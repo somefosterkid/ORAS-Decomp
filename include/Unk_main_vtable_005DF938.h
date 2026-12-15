@@ -1,0 +1,55 @@
+#ifndef UNK_MAIN_VTABLE_005DF938_H
+#define UNK_MAIN_VTABLE_005DF938_H
+
+#include "types.h"
+
+// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
+// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
+// from what the code does with them (loaded and dereferenced; the class of the function called with it).
+// Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005DE3CC
+
+struct Unk_main_vtable_005DF938 {
+    virtual ~Unk_main_vtable_005DF938();   // slots 0 and 1
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+
+    void* m_4;   // +0x4 [ldr]
+    void* m_8;   // +0x8 [ldr]
+    u8 unk_c[0x8c];
+    void* m_98;   // +0x98 [ldr]
+    u32 m_9c;   // +0x9c [str]
+    u8 unk_a0[0xc];
+    u32 m_ac;   // +0xac [ldr]
+    u8 unk_b0[0x8];
+    u8 m_b8;   // +0xb8 [ldrb,strb]
+    u8 unk_b9[0x7];
+    u32 m_c0;   // +0xc0 [str]
+    u8 m_c4;   // +0xc4 [ldrb]
+    u8 unk_c5[0x3];
+    void* m_c8;   // +0xc8 [ldr]
+    f32 m_cc;   // +0xcc [vf]
+    f32 m_d0;   // +0xd0 [vf]
+    u32 m_d4;   // +0xd4 [ldr,str]
+    u8 m_d8;   // +0xd8 [ldrb]
+    u8 m_d9;   // +0xd9 [ldrb]
+    u8 m_da;   // +0xda [ldrb,strb]
+    u8 m_db;   // +0xdb [ldrb]
+    u8 m_dc;   // +0xdc [ldrb]
+    u8 m_dd;   // +0xdd [ldrb]
+    u8 unk_de[0x2];
+    u32 m_e0;   // +0xe0 [ldr,str,strgt]
+    u32 m_e4;   // +0xe4 [ldr]
+    u8 m_e8;   // +0xe8 [ldrb,strb]
+    u8 unk_e9[0x1];
+    u16 m_ea;   // +0xea [ldrh,strh]
+    u16 m_ec;   // +0xec [ldrh]
+};
+
+#endif
