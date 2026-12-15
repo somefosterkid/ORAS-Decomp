@@ -2,6 +2,7 @@
 #define DLLFIELD_FIELDA6_H
 
 #include "types.h"
+#include "gfl/grp/RenderTargetController.h"
 
 // Field objects whose small methods ask a manager (+0xA0 of a linked object) a question.
 // Layouts are known from the accessors only.
@@ -65,5 +66,34 @@ struct FieldStage4C
     void* m_obj4C;
     u8 m_state50;
 };
+
+struct FieldSub8
+{
+    u8 m_00[0xC];
+};
+
+struct FieldRec1A
+{
+    u8 m_b00;
+    u8 m_01[7];
+    FieldSub8 m_sub08;
+    f32 m_f14;
+    u8 m_b18;
+    u8 m_b19;
+};
+
+struct FieldScreenObj
+{
+    u8 m_00[0xA8];
+    gfl::grp::RenderTargetController* m_ctlA8;
+};
+
+struct FieldHolderS
+{
+    u8 m_00[0x10];
+    FieldScreenObj* m_screen10;
+};
+
+struct FieldLatch5CC;
 
 #endif

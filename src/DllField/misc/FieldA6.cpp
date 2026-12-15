@@ -84,3 +84,34 @@ bool f_DllField_000AE4CC(FieldStage4C* self)
         sub_0035FFE0(self->m_obj4C);
     return false;
 }
+
+void sub_003F1840(int v, FieldSub8* sub);
+void f_DllField_0007444C(void* self);
+void f_DllField_00074630(FieldScreenObj* obj, int a, int b, int c);
+
+//! DllField:0x000A76F0 f_DllField_000A76F0
+void f_DllField_000A76F0(void* unused, FieldRec1A* rec, u8 v)
+{
+    rec->m_b00 = v;
+    sub_003F1840(v, &rec->m_sub08);
+    rec->m_f14 = 1.0f;
+    rec->m_b18 = 0;
+    rec->m_b19 = 0;
+}
+
+//! DllField:0x000A9100 f_DllField_000A9100
+int f_DllField_000A9100(void* self, int x)
+{
+    if (x == 0 || x == 1 || x == 2 || x == 3) {
+        f_DllField_0007444C(self);
+        return 0;
+    }
+    return 0;
+}
+
+//! DllField:0x000AC440 f_DllField_000AC440
+void f_DllField_000AC440(FieldHolderS* self)
+{
+    f_DllField_00074630(self->m_screen10, 1, 1, 1);
+    self->m_screen10->m_ctlA8->SetFlag05(0);
+}
