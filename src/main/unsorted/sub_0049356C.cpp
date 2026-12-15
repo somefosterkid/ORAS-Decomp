@@ -10,7 +10,7 @@ void Unk_main_vtable_005E17F0::sub_0049356C() {
             device->vf6();
             m_handle93C = 0;
             m_value940 = 0;
-            m_value944 = 0;
+            m_handle944 = 0;
             m_slots78[12].m_valueA4 = -1;
             m_value64 = 0;
             m_slots78[12].m_valueA8 = -1;

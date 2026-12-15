@@ -37,7 +37,7 @@ bool Unk_main_vtable_005E17F0::sub_00493AB8(const void* data) {
 
 void sub_0038C980(void* arg, void* obj, u32 flag, u32 extra);
 void sub_003917D0(void* arg, void* obj);
-void sub_003BF060(s32 handle, void* other);
+void sub_003BF060(Unk_main_005E17F0_Handle* handle, void* other);
 
 //! code.bin:0x004926F8 sub_004926F8
 void Unk_main_vtable_005E17F0::sub_004926F8(void* arg, u32 flag, u32 extra) {
@@ -87,20 +87,20 @@ void Unk_main_vtable_005E17F0::sub_00492838(void* arg) {
 }
 
 // 0x00492894 sub_00492894: DIFFER 17w (game saves r4-r8 and does not tail-call vf5); unmatched
-s32 Unk_main_vtable_005E17F0::sub_00492894(u32 unused, s32 handle) {
+s32 Unk_main_vtable_005E17F0::sub_00492894(u32 unused, Unk_main_005E17F0_Handle* handle) {
     if (m_handle93C) {
         sub_00126174(0, 0, 0);
         vf18();
     }
     m_handle93C = handle;
-    s32 h = handle;
+    Unk_main_005E17F0_Handle* h = handle;
     void* p = m_object6C;
     if (p) {
-        if (!h) return h;
+        if (!h) return 0;
         sub_003BF060(h, p);
     }
-    s32 r = m_handle93C;
-    if (r) {
+    s32 r = 0;
+    if (m_handle93C) {
         if (!m_valid1C) r = m_value14;
         else r = GetDevice()->vf5();
     }
