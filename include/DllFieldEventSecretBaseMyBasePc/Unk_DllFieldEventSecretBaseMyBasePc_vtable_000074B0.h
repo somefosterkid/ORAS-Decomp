@@ -37,10 +37,13 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0 : Unk_DllFieldEventSe
     virtual void vf8();
     u32 m_value20;
     Unk_main_vtable_005DD490 m_heap;
-    u8 unk_3C[8];
+    void* m_ptr3C;                  // +0x3C read 16 times in vf3
+    u8 unk_40[4];
     Unk_DllFieldEventSecretBaseMyBasePc_Owned* m_owned44;
     Unk_DllFieldEventSecretBaseMyBasePc_Owned* m_owned48;
-    u8 unk_4C[8];
+    u32 m_value4C;
+    u16 m_value50;
+    u16 m_value52;                  // set from the list selection (f_DllUSSecretBase_0000B134)
     s8 m_state54;
     u8 unk_55[3];
     Unk_DllFieldEventSecretBaseMyBasePc_Owned* m_owned58;
@@ -52,9 +55,12 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0 : Unk_DllFieldEventSe
     Unk_DllFieldEventSecretBaseMyBasePc_Owned* m_tableEC[32];
     Unk_DllFieldEventSecretBaseMyBasePc_Owned* m_owned16C;
     Unk_DllFieldEventSecretBaseMyBasePc_Owned* m_owned170;
-    u8 unk_174[0xC4];
-    Unk_DllFieldEventSecretBaseMyBasePc_Sub* m_sub238;
-    u8 unk_23C[0x1D];
+    u8 unk_174[0xC2];               // +0x174 sub-object passed by address in vf3; +0x200 table base
+    u8 m_value236;
+    u8 m_value237;
+    Unk_DllFieldEventSecretBaseMyBasePc_Sub* m_sub238; // +0x238 DllUSSecretBase list object (non-virtual f_DllUSSecretBase_* calls in vf3)
+    u32 m_counter23C;               // +0x23C frame counter of the wait states
+    u8 unk_240[0x19];
     u8 m_flag259;
 };
 

@@ -24,28 +24,43 @@ struct Unk_DllBox_Inner {
     u32 m_4;
     u32 m_8;
     u8 m_C;
-    u8 unk_D[0xE40 - 0xD];
+    u8 unk_D[0x7];
+    u32 m_14;  // +0x14: width from 2 function(s)
+    u8 unk_18[0x8];
+    u32 m_20;  // +0x20: width from 2 function(s)
+    void* m_24;  // +0x24: width from 5 function(s)
+    u8 unk_28[0xe18];
     Unk_DllBox_Device* m_device_E40;
 };
 
 struct Unk_DllBox_Panel {
     Unk_DllBox_Inner* m_inner;
-    u8 unk_4[0x51C - 4];
+    u8 unk_4[0x10];
+    u32 m_14;  // +0x14: width from 2 function(s)
+    u8 unk_18[0x8];
+    u32 m_20;  // +0x20: width from 2 function(s)
+    void* m_24;  // +0x24: width from 5 function(s)
+    u8 unk_28[0x4f4];
     void* m_51C;
 };
 
 struct Unk_DllBox_Info {
-    u8 unk_0[0x1C];
+    u32 m_0;  // +0x0: width from 2 function(s)
+    u8 unk_4[0x10];
+    u32 m_14;  // +0x14: width from 2 function(s)
+    u8 unk_18[0x4];
     u8** m_pool1C;
 };
 
 struct Unk_DllBox_Source {
-    u8 unk_0[0x14];
+    u32 m_0;  // +0x0: width from 2 function(s)
+    u8 unk_4[0x10];
     Unk_DllBox_Info* m_14;
 };
 
 struct Unk_DllBox_Section {
-    u8 unk_0[0xC];
+    u32 m_0;  // +0x0: width from 2 function(s)
+    u8 unk_4[0x8];
     Unk_DllBox_Info* m_infoC;
     void* m_value10;
     void* m_value14;
@@ -53,9 +68,11 @@ struct Unk_DllBox_Section {
 };
 
 struct Unk_DllBox_Owner {
-    u8 unk_0[4];
+    u32 m_0;  // +0x0: width from 2 function(s)
     Unk_DllBox_Section m_section4;
-    u8 unk_20[0x2C];
+    u32 m_20;  // +0x20: width from 2 function(s)
+    void* m_24;  // +0x24: width from 5 function(s)
+    u8 unk_28[0x24];
     void* m_4C;
     Unk_DllBox_Panel* m_panel50;
     Unk_main_vtable_005DD490 m_54;
