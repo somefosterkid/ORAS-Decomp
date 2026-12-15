@@ -2519,6 +2519,7 @@ where,symbol,source,key
 0x00325034,_ZN2nw3lyt6Layout15UnbindAnimationEPv,src/main/nw/lyt/Layout.cpp,94e58b3a6ef34c4a
 0x003253C8,_ZN2nw3lyt6Layout18SetAnimationEnableEPvb,src/main/nw/lyt/Layout.cpp,5cc362dee1cbb9b6
 0x003253E8,_ZN2nw3lyt6Layout18UnbindAllAnimationEv,src/main/nw/lyt/Layout.cpp,beac41a663458b79
+0x003253F8,Unk_main_vtable_005DBED8::vf5,src/main/unsorted/Unk_main_vtable_005DBED8.cpp,be37c285cb9ac43e
 0x00325920,_ZN2nw3lyt6Layout12CalculateMtxEPv,src/main/nw/lyt/Layout.cpp,ed7fe15140cfe404
 0x0032593C,_ZN2nw3lyt12DeleteLayoutEPv,src/main/nw/lyt/Layout.cpp,e10b9621f71d7755
 0x00326140,_ZN2nw3lyt10WindowPane14SetVertexColorEjPKj,src/main/nw/lyt/Layout.cpp,c0301d6a6586c6b9
