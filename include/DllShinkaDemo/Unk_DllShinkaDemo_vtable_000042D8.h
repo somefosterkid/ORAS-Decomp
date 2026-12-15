@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLSHINKADEMO_VTABLE_000042D8_H
 
 #include "types.h"
+#include "DllSequence/Unk_DllSequence_vtable_00019558.h"
+#include "Unk_main_vtable_005DDA20.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllShinkaDemo_vtable_000042D8_Poly {
@@ -22,8 +24,8 @@ public:
     u32 m_14;  // +0x14, 1 fn
     Unk_DllShinkaDemo_vtable_000042D8_Poly *m_18;  // +0x18, 1 fn, slots called 0x4
     Unk_DllShinkaDemo_vtable_000042D8_Poly *m_1c;  // +0x1c, 1 fn, slots called 0x4
-    Unk_DllShinkaDemo_vtable_000042D8_Poly *m_20;  // +0x20, 1 fn, slots called 0x4
-    Unk_DllShinkaDemo_vtable_000042D8_Poly *m_24;  // +0x24, 1 fn, slots called 0x4
+    Unk_main_vtable_005DDA20 *m_20;  // +0x20, 1 fn, slots called 0x4
+    Unk_DllSequence_vtable_00019558 *m_24;  // +0x24, 1 fn, slots called 0x4
     u8 unk_28[0x10];
     u32 m_38;  // +0x38, 1 fn
     u8 unk_3C[0xc];

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107464_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DF560.h"
 
 
 // module DllField; vtable of 6 slots
@@ -17,7 +18,7 @@ public:
     u8 unk_4[0x14];
     u32 m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 2 fn
+    Unk_main_vtable_005DF560 *m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
 };

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F478_H
 
 #include "types.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F080.h"
 
 
 // module DllBattleMatch; vtable of 8 slots
@@ -30,7 +31,7 @@ public:
     u8 unk_4B[0x9];
     u32 m_54;  // +0x54, 2 fn
     u32 m_58;  // +0x58, 3 fn
-    u32 m_5c;  // +0x5c, 2 fn
+    Unk_DllBattleMatch_vtable_0001F080 *m_5c;  // +0x5c, 2 fn
 };
 
 // 32-bit layout: at least 0x60 bytes (highest member seen); allocation sites disagree or are absent

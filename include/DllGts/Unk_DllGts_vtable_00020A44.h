@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020A44_H
 
 #include "types.h"
+#include "DllGts/Unk_DllGts_vtable_00020A34.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllGts_vtable_00020A44_Poly {
@@ -46,7 +47,7 @@ public:
     u8 m_39;  // +0x39, 1 fn
     u8 unk_3A[0x2];
     u32 m_3c;  // +0x3c, 1 fn
-    Unk_DllGts_vtable_00020A44_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
+    Unk_DllGts_vtable_00020A34 *m_40;  // +0x40, 2 fn, slots called 0x4
     u32 m_44;  // +0x44, 2 fn
     u8 unk_48[0x8];
     Unk_DllGts_vtable_00020A44_Poly *m_50;  // +0x50, 2 fn, slots called 0x8

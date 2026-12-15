@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSPASSAGE_VTABLE_000034A0_H
 
 #include "types.h"
+#include "DllSparring/Unk_DllSparring_vtable_00019638.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSPassage_vtable_000034A0_Poly {
@@ -91,7 +92,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     u8 unk_4[0x4];
-    void * m_8;  // +0x8, 5 fn
+    Unk_DllSparring_vtable_00019638 *m_8;  // +0x8, 5 fn
     u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn
     s8 m_14;  // +0x14, 1 fn
