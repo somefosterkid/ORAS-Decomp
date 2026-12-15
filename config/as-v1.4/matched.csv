@@ -11951,6 +11951,7 @@ code.bin:0x00431010,sub_00431010,src/main/unsorted/sub_00431010.cpp,cde2e7e765ce
 0x00433694,sub_00433694,src/main/generated/tiny_004.cpp,e83d3db216e593db
 0x00433AAC,sub_00433AAC,src/main/generated/tiny_004.cpp,34526effdb5328ab
 0x00433AB0,sub_00433AB0,src/main/generated/tiny_004.cpp,3f38b12d4375cad0
+0x00433AB4,sub_00433AB4,src/main/g6w67/Small2.cpp,79adc5a878c8f218
 0x00433AD8,sub_00433AD8,src/main/generated/tiny_004.cpp,ecad950adf58ab1a
 0x00433ADC,sub_00433ADC,src/main/generated/tiny_004.cpp,99cd2c713d345b5d
 0x00433AE0,sub_00433AE0,src/main/generated/tiny_004.cpp,fc4ec5b7b90e4d46
