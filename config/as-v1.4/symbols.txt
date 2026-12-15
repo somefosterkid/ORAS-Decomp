@@ -124,3 +124,4 @@ _ZN27Unk_DllBattleVideoSave_HeapD1Ev = DllBattleVideoSave:0x000003E0  # unknown 
 _ZN27Unk_DllBattleVideoSave_HeapC1Ev = DllBattleVideoSave:0x000003C8  # unknown identity; import veneer
 _ZN27Unk_DllBattleVideoSave_Heap5SetupEjjjj = DllBattleVideoSave:0x000003D0  # unknown identity; import veneer
 _ZN38Unk_DllBattleVideoSave_vtable_0000334CC2Ev = DllBattleVideoSave:0x000003C0  # unknown identity; import veneer
+_ZN22Unk_main_Base_002A146CD1Ev = code.bin:0x002A146C
