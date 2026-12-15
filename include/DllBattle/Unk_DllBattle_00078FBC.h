@@ -129,4 +129,20 @@ struct Unk_DllBattle_Tagged {
     void tag_small(u32 value);
 };
 
+// Small list: a nibble tag and a 4-bit count share byte 3, entries start at 4.
+struct Unk_DllBattle_SmallList {
+    u16 m_0;
+    u8 m_2;
+    u8 m_tag : 4;
+    u8 m_count : 4;
+    u32 m_items[8];
+    void push(u32 value);
+};
+
+// Packed word: byte 1 = a, bits 4..7 = b, bit 0 set, bit 28 = flag.
+struct Unk_DllBattle_PackWord {
+    u32 m_bits;
+    void pack(u32 a, u32 b, u32 flag);
+};
+
 #endif

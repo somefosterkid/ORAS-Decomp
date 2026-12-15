@@ -179,6 +179,30 @@ void Unk_DllBattle_Tagged::tag_small(u32 value) {
     }
 }
 
+//! DllBattle:0x0007A4E8 SmallList4push
+void Unk_DllBattle_SmallList::push(u32 value) {
+    if (m_count < 8) {
+        m_items[m_count++] = value;
+    }
+}
+
+
+
+
+
+// 79B48 PackWord::pack matches word for word; the ledger size (48) includes 8 bytes of a following fragment (mov r3,#0 / nop).
+//! DllBattle:0x00079B48 PackWord4pack
+void Unk_DllBattle_PackWord::pack(u32 a, u32 b, u32 flag) {
+    u32 lo = ((b << 4) & 0xF0) | 1;
+    m_bits = lo | (a << 8);
+    if (flag) {
+        m_bits |= 0x10000000;
+    } else {
+        m_bits &= ~0x10000000u;
+    }
+}
+
+
 Unk_DllBattle_Record* Unk_DllBattle_Lookup::find(u32 key) const {
     u32 r = f_DllBattle_00062210(this, key);
     return f_DllBattle_00076BF0(m_8, r);
