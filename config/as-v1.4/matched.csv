@@ -5534,6 +5534,8 @@ where,symbol,source,key
 0x0046B344,sub_0046B344,src/main/generated/tiny_004.cpp,9c54258f375b7d13
 0x0046B59C,sub_0046B59C,src/main/generated/tiny_004.cpp,e51b2bb7a1be94ed
 0x0046B644,sub_0046B644,src/main/generated/tiny_004.cpp,8f80ce1cede22a2f
+0x0046BA28,Unk_main_vtable_005E0EE0::~Unk_main_vtable_005E0EE0@D0,src/main/Unk_main_vtable_005E0EE0.cpp,8d5c2ee019b33b11
+0x0046BA64,Unk_main_vtable_005E0EE0::~Unk_main_vtable_005E0EE0@D1,src/main/Unk_main_vtable_005E0EE0.cpp,16d00a668a10c352
 0x0046BB70,sub_0046BB70,src/main/generated/tiny_004.cpp,4ef8bbbe1006a4b8
 0x0046BB7C,sub_0046BB7C,src/main/generated/tiny_005.cpp,d5629227f26d885d
 0x0046BBD8,sub_0046BBD8,src/main/generated/tiny_004.cpp,5eb3d1708f567864
