@@ -381,6 +381,20 @@ void Unk_DllBattle_Counted::addN(u32 v) {
     }
 }
 
+// DllBattle:0x0007CAF8 cmpF DIFFER 11w: game branch layout differs (switch/if/ternary forms tried)
+bool Unk_DllBattle_Lookup::cmpF(const u32* p) const {
+    s32 a = f_DllBattle_0007A934(m_1c, 0xF);
+    s32 b = f_DllBattle_0007A934(m_20, 0xF);
+    u32 mode = *p;
+    if (mode == 0) {
+        return a > b;
+    }
+    if (mode == 2) {
+        return a == b;
+    }
+    return a < b;
+}
+
 // Defined last so armcc inlines it into the accessors above.
 Unk_DllBattle_Record* Unk_DllBattle_Lookup::find(u32 key) const {
     u32 r = f_DllBattle_00062210(this, key);

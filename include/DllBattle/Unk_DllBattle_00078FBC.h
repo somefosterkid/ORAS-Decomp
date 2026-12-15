@@ -96,7 +96,8 @@ struct Unk_DllBattle_Lookup {
     Unk_DllBattle_Table* m_8;
     u8 m_pad_c[0x1C - 0xC];
     Unk_DllBattle_Record* m_1c;
-    u8 m_pad_1c2[0xC2 - 0x20];
+    Unk_DllBattle_Record* m_20;
+    u8 m_pad_1c2[0xC2 - 0x24];
     u8 m_c2;
     u8 m_c3;
     Unk_DllBattle_Record* find(u32 key) const;
@@ -127,6 +128,7 @@ struct Unk_DllBattle_Lookup {
     bool not_399C(const u32* p) const;
     bool not_85C_12(const u32* p) const;
     bool not_chk_d(const u32* p) const;
+    bool cmpF(const u32* p) const;
     bool noSlot7(const Unk_DllBattle_KeyVal* p) const;
     bool slot7(const Unk_DllBattle_KeyVal* p) const;
     bool is_chk_d(const u32* p) const;
