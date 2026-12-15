@@ -14,6 +14,30 @@ struct Unk_DllBattle_Ctx {
 };
 Unk_DllBattle_Ctx2 *sub_0014E380();
 
+struct Unk_DllBattle_Sub190 {
+    u8 unk_0[0x224];
+    u32 m_224;
+    u8 m_228;
+    u8 m_229;
+    u8 unk_22a[0x5e];
+    u8 m_288;
+    u8 unk_289[0x22f];
+    u32 m_4b8;
+    u8 unk_4bc[0xe0];
+    void* m_59c;
+    u8 unk_5a0[0x1d4];
+    void* m_774;
+};
+
+class Unk_DllBattle_vtable_000E57E0;
+bool f_DllBattle_0005D954(Unk_DllBattle_vtable_000E57E0 *self, int a);
+void f_DllBattle_0005E740(void *p);
+void sub_00371950(u32 a, u32 b, u32 c, u32 d);
+int sub_0012FAD8(void *p, int a);
+void f_DllBattle_000AB7B8(Unk_DllBattle_Sub190 *s, u32 a, u32 b);
+void sub_0014D580(void *p, int a);
+void sub_0011DA9C(void *p, int a, int b);
+
 class Unk_DllBattle_vtable_000E57E0 {
 public:
     Unk_DllBattle_vtable_000E57E0();  // a constructor, DllBattle:0004BC60: it reads nothing but this (ctors.csv)
@@ -119,6 +143,24 @@ public:
     virtual s32 vf100();  // slot 100, DllBattle:000471EC; the return type is a guess from its code
     virtual void vf101();  // slot 101, DllBattle:00041388
 
+    void f_000456C4();
+    void f_00042448();
+    u8 f_00046DE0();
+    u8 f_000472CC();
+    u16 f_00046828();
+    void f_00046D20();
+    void f_000459AC();
+    bool f_000471B4(u8 *out);
+    bool f_0003DD10();
+    bool f_0003BCFC();
+    bool f_0003EF70();
+    bool f_000485F0();
+    void f_00046854();
+    bool f_000418B4();
+    void f_00041A34(u32 a, u32 b);
+    void f_0003DA0C();
+    void f_0004263C();
+
     // data members, from how the class's functions use this (tools/fields.py)
     u8 field_4;  // +0x4, a guess: from 1 function
     u8 field_5;  // +0x5, a guess: from 2 functions
@@ -155,7 +197,8 @@ public:
     u32 field_CC;  // +0xcc, a guess: from 1 function
     u8 unk_D0[0x1c];  // +0xd0: nothing seen to use it
     u8 field_EC;  // +0xec, a guess: from 2 functions
-    u8 unk_ED[0x7];  // +0xed: nothing seen to use it
+    u8 unk_ED[0x3];
+    u32 m_f0;  // +0xf0
     f32 field_F4;  // +0xf4, a guess: from 1 function
     u32 field_F8;  // +0xf8, a guess: from 1 function
     u16 field_FC;  // +0xfc, a guess: from 1 function
@@ -177,7 +220,7 @@ public:
     void *field_184;  // +0x184, a guess: a pointer, from 2 functions
     void *field_188;  // +0x188, a guess: a pointer, from 3 functions
     void *field_18C;  // +0x18c, a guess: a pointer, from 3 functions
-    void *field_190;  // +0x190, a guess: a pointer, from 5 functions
+    Unk_DllBattle_Sub190 *field_190;  // +0x190, a guess: a pointer, from 5 functions
     void *field_194;  // +0x194, a guess: a pointer, from 3 functions
     void *field_198;  // +0x198, a guess: a pointer, from 4 functions
     void *field_19C;  // +0x19c, a guess: a pointer, from 4 functions
@@ -235,7 +278,11 @@ public:
     u32 field_69C;  // +0x69c, a guess: from 1 function
     u32 field_6A0;  // +0x6a0, a guess: from 1 function
     void *field_6A4;  // +0x6a4, a guess: a pointer, from 2 functions
-    u8 unk_6A8[0x24];  // +0x6a8: nothing seen to use it
+    u8 unk_6A8[0x10];
+    u32 m_6b8;  // +0x6b8
+    u32 m_6bc;  // +0x6bc
+    u32 m_6c0;  // +0x6c0
+    u8 unk_6C4[0x8];
     u8 field_6CC;  // +0x6cc, a guess: from 1 function
     u8 field_6CD;  // +0x6cd, a guess: from 2 functions
     u8 field_6CE[6];  // +0x6ce

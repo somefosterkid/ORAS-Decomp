@@ -23,6 +23,7 @@ struct BtlXform {
     void setScaleXYZ(float x, float y, float z);
     void setScaleAll(float s);
     void setVec40All(float s);
+    void setVec40Blend(float s, int blend);
     void mulScaleAll(float s);
     void mulScaleVec(const BtlVec3 *v);
     void mulScaleXYZ(float x, float y, float z);

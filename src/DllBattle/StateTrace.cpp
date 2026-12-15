@@ -107,3 +107,8 @@ void f_DllBattle_000482B0(void *self) {
     if (t->m_step != v) t->m_step = v;
     f_DllBattle_0005A934(self);
 }
+
+//! DllBattle:0x000456A8 f_DllBattle_000456A8
+void f_DllBattle_000456A8() {
+    TraceStep(0x680);
+}
