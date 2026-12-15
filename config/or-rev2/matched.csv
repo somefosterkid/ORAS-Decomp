@@ -11370,6 +11370,10 @@ code.bin:0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,6962746fe0a1
 0x0037D6A8,Unk_main_vtable_005DDBC0D1Ev,src/main/unsorted/Unk_main_vtable_005DDBC0.cpp,b0b4324280259f8b
 0x0037F52C,Unk_main_vtable_005DDBD0D1Ev,src/main/unsorted/Unk_main_vtable_005DDBD0.cpp,5be80d5818079048
 code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b75db
+0x00381DBC,Unk_main_vtable_005DDC24D0Ev,src/main/unsorted/Unk_main_vtable_005DDC24.cpp,6f5a387595a70f04
+0x00381E20,Unk_main_vtable_005DDC24D1Ev,src/main/unsorted/Unk_main_vtable_005DDC24.cpp,5490bd5b2ec2419b
+0x00381F6C,Unk_main_vtable_005DDC4CD0Ev,src/main/unsorted/Unk_main_vtable_005DDC4C.cpp,853c37f1bb6f709a
+0x00381FD0,Unk_main_vtable_005DDC4CD1Ev,src/main/unsorted/Unk_main_vtable_005DDC4C.cpp,8e0deee546f4246d
 0x003878E0,_ZN3gfl3grp3g3d5Light9NotifyEnvEv,src/main/gfl/grp/g3d/Light.cpp,ed30407958c7c6ee
 0x00388268,_ZN3gfl3grp3g3d5Light9UpdateEnvEv,src/main/gfl/grp/g3d/Light.cpp,2caaf8abb5363e9f
 0x00393510,_ZN3gfl3grp3g3d5Scene15SetCameraFlag08Eh,src/main/gfl/grp/g3d/Scene.cpp,4f805993a49ec400
