@@ -19,10 +19,28 @@ void sub_00362DE4(Unk_DllTownmap_Window* w, u32 a, u32 b, u32 c);
 struct Unk_DllTownmap_vtable_0000F1A4 {
     u8 unk_0[0x5c];
     Unk_DllTownmap_Window* m_window5c;
-    u8 unk_60[0x3c];
+    u8 unk_60[0x34];
+    void* m_list94;          // +0x94 lookup table (queried with an id)
+    u8 unk_98[4];
     Unk_DllTownmap_Sink* m_sink9c;
-    u8 unk_a0[4];
+    void* m_a0;              // +0xA0 flag/effect holder (called with ids 0x24, 0xE, 0xF)
     void* m_resa4;
+    bool m_a8;
+    u8 unk_a9[3];
+    u8 unk_ac[8];
+    void* m_b4;              // +0xB4..+0xC4: part objects, each has a byte flag set when selected (+0xAC/+0xB4/+0x7C)
+    void* m_b8;
+    void* m_bc;
+    void* m_c0;
+    void* m_c4;
+    u8 unk_c8[4];
+    s8 m_cc;
+    u8 unk_cd[7];
+    s32 m_d4;                // +0xD4 mode (3 = special)
+    u8 unk_d8[4];
+    s32 m_dc;                // +0xDC state (0 / 1)
+    u8 unk_e0[9];
+    bool m_e9;               // +0xE9
     void f_00002E70(u32 n);
     void f_000033C4(u32 a, u32 b);
     void f_00003434();
