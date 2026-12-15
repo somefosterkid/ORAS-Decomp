@@ -2954,6 +2954,7 @@ where,symbol,source,key
 0x00382BBC,_ZN3gfl3grp3g3d10H3dResBase19ResetVisibilityAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,0c22304b55c6fe9a
 0x00382C10,Unk_main_vtable_005DDCA0D0Ev,src/main/unsorted/Unk_main_vtable_005DDCA0.cpp,fa0326dcb0bba74a
 0x00382C5C,Unk_main_vtable_005DDCA0D1Ev,src/main/unsorted/Unk_main_vtable_005DDCA0.cpp,cc6c545ad8b722fc
+0x00383F0C,_ZN24Unk_main_vtable_005DDCC83vf4Ev,src/main/Unk_main_vtable_005DDCC8.cpp,5cc94da0b9efd75b
 0x003856A0,sub_003856A0,src/main/generated/tiny_002.cpp,b5f2f8bdc9026ab0
 0x003856A4,sub_003856A4,src/main/generated/tiny_002.cpp,901f2343c9fb22a0
 0x0038575C,sub_0038575C,src/main/generated/tiny_002.cpp,9949dbbb376cc250
@@ -2975,6 +2976,7 @@ where,symbol,source,key
 0x00388268,_ZN3gfl3grp3g3d5Light9UpdateEnvEv,src/main/gfl/grp/g3d/Light.cpp,efbec1037c995e93
 0x00389468,sub_00389468,src/main/generated/tiny_002.cpp,9b37e56add398f97
 0x00389580,sub_00389580,src/main/generated/tiny_002.cpp,46b282b523541f08
+0x0038958C,_ZN24Unk_main_vtable_005DDF4011ForEachItemEi,src/main/Unk_main_vtable_005DDF40.cpp,6cc81589204d445a
 0x00389FD4,sub_00389FD4,src/main/generated/tiny_002.cpp,c7722eff6e6df8e8
 0x0038A15C,sub_0038A15C,src/main/generated/tiny_002.cpp,8271fa79f0a9502c
 0x0038C1E4,_ZN10Unk_KeyMap6Touch1Ej,src/main/unsorted/Unk_KeyMap.cpp,d3ea2078147d2985
@@ -2983,6 +2985,7 @@ where,symbol,source,key
 0x00390274,sub_00390274,src/main/generated/tiny_002.cpp,74cb4a95c55aa0dd
 0x003902C0,sub_003902C0,src/main/generated/tiny_002.cpp,2ba50f869ee0fa56
 0x00391028,sub_00391028,src/main/generated/tiny_002.cpp,326a09569dabaca2
+0x0039122C,_ZN21Unk_main_cls_0039122C14SetEntryField8Eij,src/main/Unk_main_cls_0039122C.cpp,07b2c7ec74640a02
 0x003913A4,sub_003913A4,src/main/generated/tiny_002.cpp,b2f6e88be279f416
 0x00391410,sub_00391410,src/main/generated/tiny_002.cpp,01cac2ba6368984d
 0x0039176C,sub_0039176C,src/main/generated/tiny_002.cpp,c5d9fe874850ab7e
@@ -2992,10 +2995,12 @@ where,symbol,source,key
 0x00391AA8,sub_00391AA8,src/main/generated/tiny_002.cpp,b0f063f7bfb44e75
 0x00391CE4,sub_00391CE4,src/main/generated/tiny_002.cpp,5349126ccdc8b02f
 0x00391CE8,sub_00391CE8,src/main/generated/tiny_002.cpp,f06cd1e346f9e4e9
+0x00391D78,_ZN24Unk_main_vtable_005DDF4015SetEntryField1CEij,src/main/Unk_main_vtable_005DDF40.cpp,4878ab1df0ebbd97
 0x00391D9C,sub_00391D9C,src/main/generated/tiny_002.cpp,3399149a8f6604be
 0x00391EB0,sub_00391EB0,src/main/generated/tiny_002.cpp,e957163f6820731c
 0x00391EB4,_ZN10Unk_KeyMap6Touch3Ej,src/main/unsorted/Unk_KeyMap.cpp,9081e634a64455f6
 0x00391F64,sub_00391F64,src/main/generated/tiny_002.cpp,89779ab8ce274104
+0x00392B60,_ZN24Unk_main_vtable_005DDF403vf2Ev,src/main/Unk_main_vtable_005DDF40.cpp,fa834b23963b17ed
 0x00392EC4,_ZN24Unk_main_vtable_005DDF40D1Ev,src/main/unsorted/Unk_main_vtable_005DDF40.cpp,b9db7ffd45e96c82
 0x00393494,sub_00393494,src/main/generated/tiny_002.cpp,638685420a04dc4b
 0x00393510,_ZN3gfl3grp3g3d5Scene15SetCameraFlag08Eh,src/main/gfl/grp/g3d/Scene.cpp,4f805993a49ec400
@@ -3021,6 +3026,7 @@ where,symbol,source,key
 0x003979E8,sub_003979E8,src/main/generated/tiny_002.cpp,690602860eb6d404
 0x00397D64,_ZN3gfl3grp3g3d8H3dModel10UpdateAnimEv,src/main/gfl/grp/g3d/H3dModel.cpp,ea58e0bac5b1508a
 0x00397F0C,sub_00397F0C,src/main/generated/tiny_002.cpp,b2482e8a8c872193
+0x003989B0,_ZN21Unk_main_cls_003989B016SetRecordField20Eit,src/main/Unk_main_cls_003989B0.cpp,8f6773e563143bf5
 0x00398BE4,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldDEEjh,src/main/gfl/grp/g3d/H3dModel.cpp,5c824cc0e20dbac1
 0x00398C7C,_ZN3gfl3grp3g3d8H3dModel14SetMeshVisibleEjh,src/main/gfl/grp/g3d/H3dModel.cpp,698320bbe33d1042
 0x00399028,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldDDEjh,src/main/gfl/grp/g3d/H3dModel.cpp,1e3fc1bbedc04dcd
