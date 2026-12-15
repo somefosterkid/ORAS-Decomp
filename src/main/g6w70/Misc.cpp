@@ -51,3 +51,13 @@ void Unk_StateObj90::Finish()
     }
     m_flag130 = 0;
 }
+
+//! 0x0017849C f_main_0017849C
+bool f_main_0017849C(s32 y)
+{
+    if (y % 400 == 0)
+        return true;
+    if (y % 100 == 0)
+        return false;
+    return (y & 3) == 0;
+}
