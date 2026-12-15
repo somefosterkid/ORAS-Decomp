@@ -1,6 +1,16 @@
 #include "DllBattle/Unk_DllBattle_00078FBC.h"
 #include "DllBattle/Unk_DllBattle_Param.h"
 
+// True when the packed word has type 1 and field 0x0f.
+static inline bool isPacked78(u32 w) {
+    if ((w & 7) != 0) {
+        if ((w & 7) == 1) {
+            return ((w >> 3) & 0x3f) == 15;
+        }
+    }
+    return false;
+}
+
 u32 sub_0014EA9C(u32, u32, u32);
 
 // Accessors that map a position key to a table record and read one field of it.
@@ -135,6 +145,16 @@ bool Unk_DllBattle_Lookup::neParam(const u32* q) const {
     u8 b = q[1];
     u32 r = f_DllBattle_0007A934(rec(k), b);
     return r != q[2];
+}
+
+//! DllBattle:0x0007E4A0 Lookup7is30_78
+bool Unk_DllBattle_Lookup::is30_78(const u32* p) const {
+    return isPacked78(rec(*p)->m_30);
+}
+
+//! DllBattle:0x0007EA24 Lookup9isnt30_78
+bool Unk_DllBattle_Lookup::isnt30_78(const u32* p) const {
+    return !isPacked78(rec(*p)->m_30);
 }
 
 // Defined last so armcc inlines it into the accessors above.

@@ -25,3 +25,24 @@ u32 f_DllBattle_0007F738(u32 x, u32 y) {
     v = (v & ~0x7e00u) | ((x << 9) & 0x7e00);
     return v;
 }
+
+// Word whose low 3 bits are a type; bits 3..8 a 6-bit field.
+//! DllBattle:0x00080230 f_DllBattle_00080230
+bool f_DllBattle_00080230(u32 w) {
+    if ((w & 7) == 1) {
+        return ((w >> 3) & 0x3f) == 15;
+    }
+    return false;
+}
+
+// DIFFER (not matched, 4 forms incl. switch): 0x0007CBFC
+void f_DllBattle_0007CBFC(u32* w, u32 v) {
+    u32 t = *w & 7;
+    if (t == 1 || t == 3) {
+        *w = (*w & ~0x2000000u) | (v << 25);
+    } else if (t == 4) {
+        *w = (*w & ~0x80000000u) | (v << 31);
+    } else if (t == 2) {
+        *w = (*w & ~0x2000000u) | (v << 25);
+    }
+}

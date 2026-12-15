@@ -12,7 +12,9 @@ struct Unk_DllBattle_Record {
     u16 m_10_pad;
     u16 m_12;
     u16 m_14;
-    u8 m_pad16[0x150 - 0x16];
+    u8 m_pad16[0x30 - 0x16];
+    u32 m_30;
+    u8 m_pad34[0x150 - 0x34];
     u16 m_150;
     u8 m_pad152[0x158 - 0x152];
     u16 m_158;
@@ -74,6 +76,8 @@ struct Unk_DllBattle_Lookup {
     u8 m_c2;
     u8 m_c3;
     bool sameSideDiff() const;
+    bool is30_78(const u32* p) const;
+    bool isnt30_78(const u32* p) const;
     bool oddParam(const u32* q) const;
     bool neParam(const u32* q) const;
     u8 get16d(const u32* p) const;
