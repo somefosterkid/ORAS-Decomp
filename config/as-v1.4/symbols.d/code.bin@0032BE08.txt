@@ -2,5 +2,6 @@
 _Z28Unk_main_vtable_005DC62CD2EvPv = code.bin:0x003314A4
 _Z28Unk_main_vtable_005DC668D1EvPv = code.bin:0x003339F4
 _ZN24Unk_main_vtable_005DC7043vf2Ev = code.bin:0x0033472C
-_ZN30Unk_DllBattleVideoPlayer_PlainD1Ev = code.bin:0x0034D5E4
+_ZN31Unk_main_vtable_005DC4B4_MemberD1Ev = code.bin:0x00336240
 _ZN10Unk_Widget12sub_0034BDB4Eaj = code.bin:0x0034BDB4
+_ZN30Unk_DllBattleVideoPlayer_PlainD1Ev = code.bin:0x0034D5E4
