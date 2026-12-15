@@ -1,6 +1,10 @@
 #include "DllField/Unk_FieldScript.h"
 #include "DllField/FieldScriptArgs.h"
 struct Unk_F36Sys3;
+Unk_FSSys* sub_003FE92C();
+bool sub_004E46F0(void* obj, u16 id);
+void sub_00400DA0(void* obj, u16 id);
+void sub_00405D9C(void* obj);
 
 void sub_001E30B8(Unk_F36Sys3* obj, bool a, bool b);
 void sub_003FCAF8(void* obj, u16 a, u16 b, bool c);
