@@ -1,0 +1,42 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00107A88_H
+#define INCLUDE_UNK_DLLFIELD_VTABLE_00107A88_H
+
+#include "types.h"
+
+
+// module DllField; vtable of 9 slots
+class Unk_DllField_vtable_00107A88 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    u8 unk_4[0x14];
+    u32 m_18;  // +0x18, 1 fn
+    void * m_1c;  // +0x1c, 3 fn
+    u8 m_20;  // +0x20, 1 fn
+    u8 m_21;  // +0x21, 1 fn
+    u8 m_22;  // +0x22, 1 fn
+    u8 m_23;  // +0x23, 1 fn
+    u8 unk_24[0x18];
+    s16 m_3c;  // +0x3c, 1 fn
+    s8 m_3e;  // +0x3e, 1 fn
+    u8 unk_3F[0x1];
+    u8 m_40;  // +0x40, 1 fn
+    u8 unk_41[0xf];
+    u32 m_50;  // +0x50, 1 fn
+    u16 m_54;  // +0x54, 1 fn
+    u8 m_56;  // +0x56, 1 fn
+    u8 m_57;  // +0x57, 1 fn
+    u8 unk_58[0x4];
+    u8 m_5c;  // +0x5c, 1 fn
+};
+
+// 32-bit layout: at least 0x5d bytes (highest member seen); allocation sites disagree or are absent
+#endif

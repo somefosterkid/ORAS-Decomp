@@ -11,6 +11,7 @@ code.bin 001249CC
 code.bin 00124A14
 code.bin 001256F8
 code.bin 00125F54
+code.bin 0012CD18
 code.bin 0013E8D4
 code.bin 00145DE0
 code.bin 0014603C
@@ -103,9 +104,9 @@ code.bin 00339844
 code.bin 00339D30
 code.bin 0034A454
 code.bin 00370880
-code.bin 00397980
 code.bin 003969E8
 code.bin 00396A28
+code.bin 00397980
 code.bin 003AB724
 code.bin 003AC050
 code.bin 003B3C7C
