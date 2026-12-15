@@ -14573,7 +14573,7 @@ DllKawaigari:0x0001FCB0,_ZN5Mtx338IdentityEv,src/DllKawaigari/Mtx33.cpp,4aea7a78
 DllKawaigari:0x00020148,f_DllKawaigari_00020148,src/DllKawaigari/Stats.cpp,6dd73a526d4f9e44
 DllKawaigari:0x00021FE8,f_DllKawaigari_00021FE8,src/DllKawaigari/Approx.cpp,09533f8c7722610f
 DllKawaigari:0x00022048,f_DllKawaigari_00022048,src/DllKawaigari/Lut.cpp,472644d3d10d19da
-DllKawaigari:0x000234DC,f_DllKawaigari_000234DC,src/DllKawaigari/misc.cpp,33bda7dc9a673b6f
+DllKawaigari:0x000234DC,f_DllKawaigari_000234DC,src/DllKawaigari/Misc.cpp,33bda7dc9a673b6f
 DllKawaigari:0x000234EC,f_DllKawaigari_000234EC,src/DllKawaigari/generated/tiny_000.cpp,97f03e15f9fe37ef
 DllKawaigari:0x00037B74,f_DllKawaigari_00037B74,src/DllKawaigari/generated/tiny_000.cpp,29fadf6d3f233e75
 DllKawaigari:0x00037B78,f_DllKawaigari_00037B78,src/DllKawaigari/generated/tiny_000.cpp,d890db4537a81011
