@@ -3657,6 +3657,16 @@ where,symbol,source,key
 0x0041D3BC,24Unk_main_vtable_005DF9ECD1Ev,src/main/g6w19/Vtable_005DF9.cpp,f5ade8da878f5e9a
 0x0041DBC4,24Unk_main_vtable_005DF9FCD0Ev,src/main/g6w19/Vtable_005DF9.cpp,40207b32ba23cab1
 0x0041DC0C,24Unk_main_vtable_005DF9FCD1Ev,src/main/g6w19/Vtable_005DF9.cpp,8688ae39f3f38347
+0x0041E658,sub_0041E658,src/main/g6w67/Small.cpp,0f0a5fa0b67c6ee9
+0x0041F04C,sub_0041F04C,src/main/g6w67/Small.cpp,dc36ee4c172fb88c
+0x0042CDD0,sub_0042CDD0,src/main/g6w67/Small.cpp,55fb2a1999dccd28
+0x00432670,sub_00432670,src/main/g6w67/Small.cpp,b7adcb66cdb1e00c
+0x00435F40,sub_00435F40,src/main/g6w67/Small.cpp,d45b07900f4f186e
+0x00437B9C,sub_00437B9C,src/main/g6w67/Small.cpp,80799381426498e0
+0x00438274,sub_00438274,src/main/g6w67/Small.cpp,5adf06f5216c44db
+0x0043E100,sub_0043E100,src/main/g6w67/Small.cpp,b01b340d64c0acbf
+0x0043FE54,sub_0043FE54,src/main/g6w67/Small.cpp,2d69d8667cf607df
+0x00440A30,sub_00440A30,src/main/g6w67/Small.cpp,27604e9e9f6865da
 0x004200D0,sub_004200D0,src/main/gflnet/WirelessScanProc.cpp,e234d5a19ea0d27a
 0x004200E0,sub_004200E0,src/main/gflnet/WirelessScanProc.cpp,9b001c4c574b3ae0
 0x004202F4,sub_004202F4,src/main/unsorted/sub_004202F4.cpp,38645c561d0c3b3f
@@ -3692,6 +3702,10 @@ where,symbol,source,key
 0x0042C56C,sub_0042C56C,src/main/unsorted/sub_0042C56C.cpp,e296e104a0cf42ad
 0x0042CD00,sub_0042CD00,src/main/gflnet/NetGame.cpp,60cf5be09a423090
 0x0042CDE4,sub_0042CDE4,src/main/gflnet/NetGame.cpp,8fe3b478555a42bc
+0x0042D82C,sub_0042D82C,src/main/g6w67/DeletingDtors.cpp,d0be7185df928205
+0x00430AD0,sub_00430AD0,src/main/g6w67/DeletingDtors.cpp,faa95a7e5443577b
+0x00430E10,sub_00430E10,src/main/g6w67/DeletingDtors.cpp,4825a6b09cbb9b00
+0x0043323C,sub_0043323C,src/main/g6w67/DeletingDtors.cpp,8f864673eaff8a1b
 0x0042DB54,sub_0042DB54,src/main/gflnet/BeaconManager.cpp,d46d5eb0c66b5851
 0x0042DE54,sub_0042DE54,src/main/gflnet/BeaconManager.cpp,54ae5fa0d353102b
 0x0042E304,sub_0042E304,src/main/gflnet/BeaconManager.cpp,6e1340ea912b972f
@@ -3718,6 +3732,7 @@ where,symbol,source,key
 0x00430E98,24Unk_main_vtable_005DFFBCD1Ev,src/main/vtables/Dtors_g6w51.cpp,cce0cb04c63e99ff
 0x004408E0,24Unk_main_vtable_005E03F4D1Ev,src/main/vtables/Dtors_g6w51.cpp,389830278decd785
 0x00442AF4,24Unk_main_vtable_005E0504D1Ev,src/main/vtables/Dtors_g6w51.cpp,f311a7e780aed037
+0x00433AB4,sub_00433AB4,src/main/g6w67/Small2.cpp,79adc5a878c8f218
 0x00433AE8,_ZN6netapp10validation12IsHangulCharEj,src/main/netapp/PokemonValidation.cpp,f79946f425ef8c73
 0x00433B18,_ZN6netapp10validation12IsHangulJamoEj,src/main/netapp/PokemonValidation.cpp,4cf423da46e6b03c
 0x00433CB4,_ZN6netapp10validation17PokemonValidation6CancelEv,src/main/netapp/PokemonValidation.cpp,9f68ff02b63f8853
