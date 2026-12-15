@@ -2,6 +2,7 @@
 #define UNK_STRUCTORLAYOUTS_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 #include "Unk_DestructibleMember.h"
 #include "Unk_main_vtable_005E0D68.h"
 #include "Unk_main_vtable_005DD480.h"
@@ -183,7 +184,6 @@ UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005DAD0C);
 UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005E0DE8);
 
 // local-destructor Unk_main_vtable_005D47C0 code.bin:0x001E838C
-UNK_LAYOUT_DTOR6(Unk_main_vtable_005D47C0);
 // local-destructor Unk_DllSkyTrip_vtable_0000DF10 DllSkyTrip:0x00008458
 UNK_LAYOUT_DTOR6(Unk_DllSkyTrip_vtable_0000DF10);
 

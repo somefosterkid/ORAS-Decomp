@@ -10,7 +10,7 @@
 class Unk_DllField_vtable_00107AB4 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllField_vtable_00107AB4();
-    u8 m_unk04[0x18];
+    u8 m_unk18[4];
     Unk_FSDev* m_dev;
 };
 

@@ -1,0 +1,21 @@
+#ifndef UNK_MAIN_VTABLE_005DC1C4_H
+#define UNK_MAIN_VTABLE_005DC1C4_H
+#include "types.h"
+
+// Guessed layout: only the offsets are the game's.
+struct Unk_main_vtable_005DC1C4_Target {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual s32 vf3(u32 a);
+};
+
+struct Unk_main_vtable_005DC1C4 {
+    virtual ~Unk_main_vtable_005DC1C4();
+    Unk_main_vtable_005DC1C4_Target* m_target04;
+    u8 unk_8[0x4c];
+    u8 m_active54;
+
+    s32 QueryTarget(u32 a);
+};
+#endif
