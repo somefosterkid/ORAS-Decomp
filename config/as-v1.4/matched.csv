@@ -815,6 +815,8 @@ where,symbol,source,key
 0x001F1518,sub_001F1518,src/main/generated/tiny_000.cpp,52a7fe9c18524a69
 0x001F1618,sub_001F1618,src/main/generated/tiny_000.cpp,4a1e569e01b5b633
 0x001F1634,sub_001F1634,src/main/generated/tiny_000.cpp,efe7adef977e7b34
+0x001F40E4,_ZN17Unk_SysFileOwner811SetPositionEx,src/main/ResultChecks.cpp,5b6ae7a970957c2c
+0x001F4108,_ZN17Unk_SysFileOwner84ReadEPvj,src/main/ResultChecks.cpp,4a2d20c2dd138bc3
 0x001F41E4,sub_001F41E4,src/main/SubObjForwarders.cpp,1ab4ec068ac2d4ee
 0x001F41FC,sub_001F41FC,src/main/SubObjForwarders.cpp,a30caf3edf649adf
 0x001F4274,sub_001F4274,src/main/generated/tiny_000.cpp,c27f3967bc2c8074
@@ -825,6 +827,8 @@ where,symbol,source,key
 0x001F43EC,sub_001F43EC,src/main/generated/tiny_000.cpp,4ade07766da3b943
 0x001F4424,sub_001F4424,src/main/generated/tiny_000.cpp,83424f2a459df5e9
 0x001F4480,sub_001F4480,src/main/generated/tiny_000.cpp,f7983e9af0ea4176
+0x001F4488,_ZN17Unk_SysFileOwner44ReadEPvj,src/main/ResultChecks.cpp,3280fc091ff585bf
+0x001F44B4,_ZN17Unk_SysFileOwner44SeekExi,src/main/ResultChecks.cpp,a385db7c77d4ebb4
 0x001F44E0,sub_001F44E0,src/main/generated/tiny_000.cpp,0e3c7e2927a557c5
 0x001F44E8,sub_001F44E8,src/main/SubObjForwarders.cpp,902493444ececfd8
 0x001F4514,sub_001F4514,src/main/generated/tiny_000.cpp,fb8693f4d97ce031
