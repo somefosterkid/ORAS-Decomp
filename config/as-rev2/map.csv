@@ -45944,9 +45944,9 @@ code.bin,001E6D04,001E6D04,aligned
 code.bin,001E6F1C,001E6F1C,aligned
 code.bin,001E6F24,001E6F24,aligned
 code.bin,001E6F28,001E6F28,aligned
-code.bin,001E6F2C,001E6F2C,aligned
-code.bin,001E7094,001E7094,differs
-code.bin,001E70A4,001E709C,guess
+code.bin,001E6F2C,001E6F2C,differs
+code.bin,001E7094,001E7094,guess
+code.bin,001E70A4,001E70A4,differs
 code.bin,001E70A8,001E70A0,guess
 code.bin,001E70B0,001E70A8,moved
 code.bin,001E70D0,001E70C8,moved

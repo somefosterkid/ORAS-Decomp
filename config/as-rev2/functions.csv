@@ -5298,9 +5298,9 @@ code.bin,001E6D04,001E6F1C,536,arm,-,,,,,game?,001E6D04,aligned
 code.bin,001E6F1C,001E6F24,8,arm,-,,,,,game?,001E6F1C,aligned
 code.bin,001E6F24,001E6F28,4,arm,-,,,,,game?,001E6F24,aligned
 code.bin,001E6F28,001E6F2C,4,arm,-,,,,,game?,001E6F28,aligned
-code.bin,001E6F2C,001E7094,360,arm,-,,,,,game?,001E6F2C,aligned
-code.bin,001E7094,001E709C,16,arm,-,,,,,game?,001E7094,differs
-code.bin,001E709C,001E70A0,4,arm,-,,,,,game?,001E70A4,guess
+code.bin,001E6F2C,001E7094,360,arm,-,,,,,game?,001E6F2C,differs
+code.bin,001E7094,001E70A4,16,arm,-,,,,,game?,001E7094,guess
+code.bin,001E70A4,001E70A0,4,arm,-,,,,,game?,001E70A4,differs
 code.bin,001E70A0,001E70A8,8,arm,-,,,,,game?,001E70A8,guess
 code.bin,001E70A8,001E70C8,32,arm,-,,,,,game?,001E70B0,moved
 code.bin,001E70C8,001E70D0,8,arm,-,,,,,game?,001E70D0,moved
