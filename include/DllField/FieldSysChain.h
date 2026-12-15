@@ -7,9 +7,13 @@
 // (names and sizes are guesses; only the used offsets are the game's).
 class FieldWork {
 public:
-    u8 m_unk00[0x1BEB4];
+    u8 m_unk00[0xE80];
+    u32 m_E80;
+    u8 m_unkE84[0x1BEB4 - 0xE84];
     u32 m_1BEB4;
-    u8 m_unk1BEB8[0x1FFF8 - 0x1BEB8];
+    u8 m_unk1BEB8[0x1C8D4 - 0x1BEB8];
+    u32 m_1C8D4;
+    u8 m_unk1C8D8[0x1FFF8 - 0x1C8D8];
     u32 m_1FFF8;
 };
 
@@ -47,7 +51,9 @@ class FieldSysMgr {
 public:
     u8 m_unk00[0x1C];
     FieldSysSub1C* m_1C;
-    u8 m_unk20[0x28];
+    u8 m_unk20[0x20];
+    void* m_40;
+    u8 m_unk44[4];
     FieldMgr48* m_48;
 };
 
