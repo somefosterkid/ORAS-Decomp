@@ -27,6 +27,7 @@ struct Unk_DllBattle_Record {
     u8 m_pad16d[0x170 - 0x16d];
     u8 m_170;
 };
+s32 f_DllBattle_000777A0(const Unk_DllBattle_Record* r);
 u32 f_DllBattle_0007399C(const Unk_DllBattle_Record* r);
 u32 sub_004D15FC(u32 v);
 u32 sub_004D29A8(u32 v);
@@ -64,6 +65,12 @@ struct Unk_DllBattle_Cmp100 {
 struct Unk_DllBattle_Lookup {
     u8 m_pad0[8];
     Unk_DllBattle_Table* m_8;
+    u8 m_pad_c[0xC2 - 0xC];
+    u8 m_c2;
+    u8 m_c3;
+    bool sameSideDiff() const;
+    bool eqCeil(const u32* q) const;
+    bool neCeil(const u32* q) const;
     u16 get_c(const u32* p) const;
     u16 get_12(const u32* p) const;
     u16 get_14(const u32* p) const;
@@ -80,6 +87,21 @@ struct Unk_DllBattle_Lookup {
     bool flag16a(const u32* p) const;
     u32 call4D15FC(const u32* p) const;
     u32 call4D29A8(const u32* p) const;
+};
+
+// Owner chain 0x4 -> 0x1c -> a block with eleven u32 slots at 0x274.
+struct Unk_DllBattle_Slots274 {
+    u8 m_pad0[0x274];
+    u32 m_slots[11];
+};
+struct Unk_DllBattle_Mid1c {
+    u8 m_pad0[0x1c];
+    Unk_DllBattle_Slots274* m_1c;
+};
+struct Unk_DllBattle_Owner4 {
+    u8 m_pad0[4];
+    Unk_DllBattle_Mid1c* m_4;
+    bool slotUsed(const u32* idx) const;
 };
 
 #endif

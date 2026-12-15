@@ -1,6 +1,8 @@
 #include "DllBattle/Unk_DllBattle_00078FBC.h"
 #include "DllBattle/Unk_DllBattle_Param.h"
 
+u32 sub_0014EA9C(u32, u32, u32);
+
 // Accessors that map a position key to a table record and read one field of it.
 
 //! DllBattle:0x0007E988 Lookup5get_c
@@ -79,7 +81,39 @@ u32 Unk_DllBattle_Lookup::call4D29A8(const u32* p) const {
     return sub_004D29A8(rec(*p)->m_0);
 }
 
+// DIFFER (this/q in swapped registers, ~6 tries): 0x0007E4EC Lookup6eqCeil
+bool Unk_DllBattle_Lookup::eqCeil(const u32* q) const {
+    s32 v = f_DllBattle_000777A0(rec(q[0]));
+    u32 n = (v >> 12) + ((v & 0xfff) != 0);
+    return q[1] == n;
+}
+
+// DIFFER (this/q in swapped registers, ~6 tries): 0x0007EA74 Lookup6neCeil
+bool Unk_DllBattle_Lookup::neCeil(const u32* q) const {
+    s32 v = f_DllBattle_000777A0(rec(q[0]));
+    u32 n = (v >> 12) + ((v & 0xfff) != 0);
+    return q[1] != n;
+}
+
 // Defined last so armcc inlines it into the accessors above.
 Unk_DllBattle_Record* Unk_DllBattle_Lookup::rec(u32 key) const {
     return f_DllBattle_00076BF0(m_8, f_DllBattle_00062210(this, key));
+}
+
+//! DllBattle:0x000821C0 Lookup12sameSideDiff
+bool Unk_DllBattle_Lookup::sameSideDiff() const {
+    u32 a = m_c2;
+    u32 b = m_c3;
+    return a != b && (a & 1) == (b & 1);
+}
+
+// DIFFER (this/q in swapped registers, ~6 tries): 0x0007E9DC Owner48slotUsed
+bool Unk_DllBattle_Owner4::slotUsed(const u32* idx) const {
+    u32 i = (u8)*idx;
+    Unk_DllBattle_Slots274* s = m_4->m_1c;
+    if (i < 11) {
+        return s->m_slots[i] != 0;
+    }
+    sub_0014EA9C(0, 0, 0);
+    return false;
 }

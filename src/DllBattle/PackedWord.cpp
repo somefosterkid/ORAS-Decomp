@@ -17,3 +17,11 @@ u32 f_DllBattle_0004FDE8(u32 x, u32 y) {
     v = (v & ~0x1fffe00u) | (y << 9);
     return v;
 }
+
+//! DllBattle:0x0007F738 f_DllBattle_0007F738
+u32 f_DllBattle_0007F738(u32 x, u32 y) {
+    u32 v = 4;
+    v = (v & ~0x1f8u) | ((y << 3) & 0x1f8);
+    v = (v & ~0x7e00u) | ((x << 9) & 0x7e00);
+    return v;
+}
