@@ -12,16 +12,17 @@ struct Unk_DllBattle_Record {
     u16 m_10_pad;
     u16 m_12;
     u16 m_14;
-    u8 m_pad16[0x150 - 0x16];
+    u8 m_pad16[0x1c - 0x16];
+    u32 m_1c[38];
+    u8 m_padb4[0x150 - 0xb4];
     u16 m_150;
     u8 m_pad152[0x158 - 0x152];
     u16 m_158;
     u8 m_pad15a[0x160 - 0x15A];
     u16 m_160;
-    u8 m_pad162[0x169 - 0x162];
-    u8 m_169;
-    u8 m_16a;
-    u8 m_pad16b;
+    u8 m_pad162[0x166 - 0x162];
+    u8 m_flags166[3];
+    u8 m_flagsB[3];
     u8 m_16c;
     u8 m_16d;
     u8 m_pad16e[2];
@@ -34,6 +35,8 @@ struct Unk_DllBattle_Table;
 struct Unk_DllBattle_Record;
 s32 f_DllBattle_0007A934(Unk_DllBattle_Record* r, u32 which);
 u32 f_DllBattle_000593A0(u32 flag, u32 value);
+u32 sub_004D15FC(u32 v);
+u32 sub_004D29A8(u32 v);
 s32 f_DllBattle_000777A0(Unk_DllBattle_Record* r);
 u32 f_DllBattle_0007399C(Unk_DllBattle_Record* r);
 u32 f_DllBattle_0007A85C(Unk_DllBattle_Record* r);
@@ -83,7 +86,19 @@ struct Unk_DllBattle_Lookup {
     Unk_DllBattle_Table* m_8;
     u8 m_pad_c[0x1C - 0xC];
     Unk_DllBattle_Record* m_1c;
+    u8 m_pad_1c2[0xC2 - 0x20];
+    u8 m_c2;
+    u8 m_c3;
     Unk_DllBattle_Record* find(u32 key) const;
+    bool sameSideDiff() const;
+    bool noBitB(const u32* q) const;
+    bool hasKind(const u32* q) const;
+    bool noKind(const u32* q) const;
+    bool is30_78(const u32* p) const;
+    bool isnt30_78(const u32* p) const;
+    bool oddParam(const u32* q) const;
+    u32 call4D15FC(const u32* p) const;
+    u32 call4D29A8(const u32* p) const;
     u16 get_c(const u32* p) const;
     u16 get_12(const u32* p) const;
     u16 get_14(const u32* p) const;
@@ -116,6 +131,21 @@ struct Unk_DllBattle_Lookup {
     bool arg_eq(const Unk_DllBattle_KeyArgVal* p) const;
     bool arg_gt(const Unk_DllBattle_KeyArgVal* p) const;
     bool arg_ne(const Unk_DllBattle_KeyArgVal* p) const;
+};
+
+// Owner chain 0x4 -> 0x1c -> a block with eleven u32 slots at 0x274.
+struct Unk_DllBattle_Slots274 {
+    u8 m_pad0[0x274];
+    u32 m_slots[11];
+};
+struct Unk_DllBattle_Mid1c {
+    u8 m_pad0[0x1c];
+    Unk_DllBattle_Slots274* m_1c;
+};
+struct Unk_DllBattle_Owner4 {
+    u8 m_pad0[4];
+    Unk_DllBattle_Mid1c* m_4;
+    bool slotUsed(const u32* idx) const;
 };
 
 struct Unk_DllBattle_Tagged {
