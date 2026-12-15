@@ -4715,7 +4715,10 @@ where,symbol,source,key
 0x00435FC0,_ZN6netapp35WifiMatchingNexRatingClientListener16OnRatingCompleteEv,src/main/netapp/WifiMatching.cpp,0427e3beb315b908
 0x0043609C,_ZN6netapp12WifiMatching6UpdateEv,src/main/netapp/WifiMatching.cpp,8ce8b3280aa0be22
 0x004377F0,sub_004377F0,src/main/generated/tiny_004.cpp,70e6940c8fbacd3f
-0x00437910,sub_00437910,src/main/unsorted/sub_00437910.cpp,d0b91cebcddef540
+0x00437910,sub_00437910,src/main/unsorted/sub_00437910.cpp,3fadd8e3ffb51e54
+0x00437918,sub_00437918,src/main/unsorted/sub_00437910.cpp,dc4a191851bce626
+0x004379A8,sub_004379A8,src/main/unsorted/sub_00437910.cpp,30cf624c0c3a40c4
+0x00437A18,sub_00437A18,src/main/unsorted/sub_00437910.cpp,2023b824f1e4a351
 0x00437B9C,sub_00437B9C,src/main/g6w67/Small.cpp,80799381426498e0
 0x00437BAC,sub_00437BAC,src/main/unsorted/sub_00437BAC.cpp,71b4fe0257e10cbf
 0x00437BF0,sub_00437BF0,src/main/generated/tiny_004.cpp,05936fed91245a78
