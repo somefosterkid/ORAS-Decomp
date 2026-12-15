@@ -2,6 +2,7 @@
 #define DLLFIELD_FIELDSMALL2_H
 
 #include "types.h"
+#include "DllField/FieldW73.h"
 #include "DllField/FieldSmall.h"
 
 // more small records of DllField helpers (layouts known from their accessors only)
@@ -112,7 +113,9 @@ struct FieldHolder30
 
 struct FieldMgr64
 {
-    u8 m_00[0x64];
+    u8 m_00[0x1c];
+    FieldBigRef* m_1c;
+    u8 m_20[0x44];
     void* m_64;
 };
 

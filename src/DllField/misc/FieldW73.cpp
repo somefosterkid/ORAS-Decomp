@@ -10,12 +10,13 @@ void sub_0045D0E4(u8* p, u32 a, u32 b);
 void sub_0045D20C(u8* p, u32 a, u32 b);
 FieldMgr1C* f_Mgr1C();
 
-// unmatched (ip/r4 for the second load): f_DllField_0009B324 f_DllField_0009B324
+//! DllField:0x0009B324 f_DllField_0009B324
 s32 f_DllField_0009B324(u32 a, u32 b)
 {
     for (s32 i = 0; i < 15; i++) {
-        if (data_DllField_000F2A8C[i].m_00 == a && data_DllField_000F2A8C[i].m_04 == b)
-            return i;
+        if (data_DllField_000F2A8C[i].m_00 == a)
+            if (data_DllField_000F2A8C[i].m_04 == b)
+                return i;
     }
     return -1;
 }
@@ -309,4 +310,23 @@ s32 f_DllField_0008D428(void* unused, u32 key)
         }
     }
     return -1;
+}
+
+void sub_0045D0E4(u8* p, u32 a, u32 b);
+void sub_0045D20C(u8* p, u32 a, u32 b);
+
+// unmatched (r4/r5 swap): f_DllField_00095248 f_DllField_00095248
+void f_DllField_00095248(void* unused, const FieldCmdArgs* a)
+{
+    bool on = a->m_04 != 0;
+    u8 v = a->m_08;
+    sub_0045D0E4(&sub_003FE92C()->m_0c->m_1c->m_00->m_195e0, v, on);
+}
+
+// unmatched (r4/r5 swap): f_DllField_00095444 f_DllField_00095444
+void f_DllField_00095444(void* unused, const FieldCmdArgs* a)
+{
+    bool on = a->m_04 != 0;
+    u8 v = a->m_08;
+    sub_0045D20C(&sub_003FE92C()->m_0c->m_1c->m_00->m_195e0, v, on);
 }

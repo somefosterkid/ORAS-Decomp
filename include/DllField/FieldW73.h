@@ -8,8 +8,6 @@ struct FieldPairEnt
 {
     u32 m_00;
     u32 m_04;
-    bool Is(u32 a, u32 b) const;
-    static bool Is2(s32 i, u32 a, u32 b);
 };
 
 struct FieldBig195E0
