@@ -52,4 +52,48 @@ struct Unk_DllBattle_ArgBuf {
     bool storeArgs(u32 a, const u32* args);
 };
 
+// Unknown target of a 0x14-byte record write.
+struct Unk_DllBattle_RecordSink;
+void sub_00391978(Unk_DllBattle_RecordSink*, const void*, u32);
+void sub_0038FB10(Unk_DllBattle_RecordSink*, const void*, u32);
+
+struct Unk_DllBattle_SinkOwner {
+    u8 unk_000[0x1EC];
+    Unk_DllBattle_RecordSink* m_sink;
+};
+
+struct Unk_DllBattle_RecordSender {
+    u8 unk_00[0xB8];
+    Unk_DllBattle_SinkOwner* m_owner;
+    u8 unk_bc[8];
+    u8 m_record[0x14];
+    void send(u32 a);
+};
+
+// Fixed-capacity byte list inside a larger unknown object (count at +0x1091).
+struct Unk_DllBattle_ByteStack {
+    u8 unk_0000[0x1091];
+    u8 m_count;
+    u8 unk_1092[2];
+    u8 m_items[10];
+    void push(u8 v);
+};
+
+bool f_DllBattle_00076784(void* p, u32 a);
+
+// Holder of a pointer at +4 that is asked about rotating directions (class unknown).
+struct Unk_DllBattle_DirPicker {
+    u8 unk_0[4];
+    void* m_target;
+    u32 pick(u32 a);
+};
+
+// Forwards a 7-argument call to the object at +0xC with command id 0x37.
+struct Unk_DllBattle_Forward0C {
+    u8 unk_0[0xC];
+    void* m_c;
+    void forward37(u32 a, u32 b, u32 c, u32 d, u32 e);
+};
+void f_DllBattle_00071F78(void* p, u32 id, u32 a, u32 b, u32 c, u32 d, u32 e);
+
 #endif

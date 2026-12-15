@@ -43,3 +43,33 @@ void Unk_DllBattle_ArgList::assign(const u32* args) {
         f_DllBattle_000003A8(0, 0, 0);
     }
 }
+
+//! DllBattle:0x00029990 send
+void Unk_DllBattle_RecordSender::send(u32 a) {
+    Unk_DllBattle_RecordSink* sink = m_owner->m_sink;
+    sub_00391978(sink, m_record, sizeof(m_record));
+    sub_0038FB10(sink, m_record, a);
+}
+
+//! DllBattle:0x0001E530 push
+void Unk_DllBattle_ByteStack::push(u8 v) {
+    if (m_count < 10) {
+        m_items[m_count++] = v;
+    }
+}
+
+//! DllBattle:0x0001F09C pick
+u32 Unk_DllBattle_DirPicker::pick(u32 a) {
+    u32 n = (a + 2) & 3;
+    if (f_DllBattle_00076784(m_target, n)) {
+        return n;
+    }
+    return 4;
+}
+
+//! DllBattle:0x0001DCFC forward37
+void Unk_DllBattle_Forward0C::forward37(u32 a, u32 b, u32 c, u32 d, u32 e) {
+    void* target = m_c;
+    u32 d2 = d;
+    f_DllBattle_00071F78(target, 0x37, a, b, c, d2, e);
+}
