@@ -81,3 +81,5 @@ bool FieldIf74::vfSet8d(int, u8) { return false; }
 bool FieldIf74::vfSet89(int, u8) { return false; }
 bool FieldIf74::vfSet80(int, u8) { return false; }
 bool FieldIf74::vfSet91(int, u8) { return false; }
+
+// DB474/DCF38/DE244/DF2DC/DF78C/DF8FC (release the resource at +0x20 of the event ctx): game copies ctx to r0 first, 11-15 words differ in 6 source forms; not reproduced
