@@ -1,13 +1,5 @@
 #include "DllField/Unk_FieldHold20.h"
 
-template <int N>
-Unk_FieldHold20<N>::~Unk_FieldHold20()
-{
-    Unk_FieldHold20<N>* t = this;
-    if (t->m_20)
-        f_DllField_000708C4(t, &t->m_20);
-}
-
 //! DllField:0x000B396C _ZN15Unk_FieldHold20ILi1EED0Ev
 //! DllField:0x000B39A4 _ZN15Unk_FieldHold20ILi1EED1Ev
 template class Unk_FieldHold20<1>;
