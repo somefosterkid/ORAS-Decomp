@@ -9,16 +9,6 @@ void f_DllField_00088F3C(void *);
 void f_DllField_00083B3C(void *);
 void f_DllField_00071260(void *);
 
-//! DllField:0x00029DC0 28Unk_DllField_vtable_0010769CD1Ev
-Unk_DllField_vtable_0010769C::~Unk_DllField_vtable_0010769C() {
-    f_DllField_00088F3C(this);
-}
-
-//! DllField:0x00044108 28Unk_DllField_vtable_0010916CD1Ev
-Unk_DllField_vtable_0010916C::~Unk_DllField_vtable_0010916C() {
-    f_DllField_00083B3C(this);
-}
-
 //! DllField:0x000B12A4 28Unk_DllField_vtable_0010A9ECD1Ev
 Unk_DllField_vtable_0010A9EC::~Unk_DllField_vtable_0010A9EC() {
     this->field_14 = 0;
