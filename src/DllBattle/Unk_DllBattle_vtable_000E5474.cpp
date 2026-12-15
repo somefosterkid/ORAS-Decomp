@@ -63,3 +63,10 @@ void Unk_DllBattle_vtable_000E5474::f_0002C720(u8 a, u8 b) {
         vf72();
     }
 }
+
+// 0002D0E0: constant pool order (1.05/1.2) still differs; unmatched
+f32 Unk_DllBattle_vtable_000E5474::f_0002D0E0() {
+    if (m_194 == 0) return m_178;
+    if (m_17c == 0) return 0.65f;
+    return m_17c == 2 ? 1.05f : 1.2f;
+}
