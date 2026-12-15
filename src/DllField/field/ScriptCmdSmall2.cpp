@@ -126,7 +126,8 @@ u32 f_DllField_00052278(void* self, u32* args)
 {
     u16 a = args[1];
     u8 b = args[2];
-    sub_00402A28(sub_003FE92C()->m_sys0C->m_ref1C->m_obj18C, a, b);
+    u8 b_t51 = b;
+    sub_00402A28(sub_003FE92C()->m_sys0C->m_ref1C->m_obj18C, a, b_t51);
     return 0;
 }
 
