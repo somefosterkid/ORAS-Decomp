@@ -14234,6 +14234,15 @@ code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae
 0x0053FAC8,sub_0053FAC8,src/main/unsorted/Twins.cpp,288685dad53e3e27
 0x0053FADC,sub_0053FADC,src/main/unsorted/Twins.cpp,63c32b7a96af82ca
 0x0053FAF0,sub_0053FAF0,src/main/unsorted/Twins.cpp,d90c1e977100e75b
+0x0053FB04,f_BoundCall_0053FB04,src/main/unsorted/BoundCalls536.cpp,818255ac1d6799cf
+0x0053FB30,f_BoundCall_0053FB30,src/main/unsorted/BoundCalls536.cpp,ff3bcc95e97b767a
+0x0053FB5C,f_BoundCall_0053FB5C,src/main/unsorted/BoundCalls536.cpp,4c33aecf7d204b5e
+0x0053FB88,f_BoundCall_0053FB88,src/main/unsorted/BoundCalls536.cpp,bd9a4b8b167410cb
+0x0053FBB4,f_BoundCall_0053FBB4,src/main/unsorted/BoundCalls536.cpp,591b4a188178e5f8
+0x0053FBE0,f_BoundCall_0053FBE0,src/main/unsorted/BoundCalls536.cpp,475f06d1356051bf
+0x0053FC0C,f_BoundCall_0053FC0C,src/main/unsorted/BoundCalls536.cpp,6bcf181dd5f890b0
+0x0053FC38,f_BoundCall_0053FC38,src/main/unsorted/BoundCalls536.cpp,1d092b9be7ee75b2
+0x0053FC64,f_BoundCall_0053FC64,src/main/unsorted/BoundCalls536.cpp,d69db48e44c89980
 0x0053FCA8,sub_0053FCA8,src/main/generated/tiny_006.cpp,cdd8b1859580e717
 0x0053FCAC,sub_0053FCAC,src/main/generated/tiny_006.cpp,9edc891180c5a275
 0x0053FCC4,sub_0053FCC4,src/main/generated/tiny_006.cpp,885b37e5f39c2d22
