@@ -73,3 +73,14 @@ void Unk_DllBattle_Forward0C::forward37(u32 a, u32 b, u32 c, u32 d, u32 e) {
     u32 d2 = d;
     f_DllBattle_00071F78(target, 0x37, a, b, c, d2, e);
 }
+
+// unmatched (3w: add r1 scheduling, 8 tries): DllBattle:0x000102F4 clear
+void Unk_DllBattle_Table54::clear() {
+    m_flag94 = 0;
+    u32* t = m_table;
+    for (int i = 0; i < 14; i++) {
+        t[i] = 0;
+    }
+    t[14] = 0;
+    t[15] = 0;
+}

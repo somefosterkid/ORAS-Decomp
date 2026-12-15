@@ -7,6 +7,7 @@ extern void sub_003B5994(void* p);
 extern u32 f_DllBattle_0007969C(void* p, BtlScriptCtx* c, u32 a);
 extern void f_DllBattle_0007AFE8(void* p, u32 h, u32 x, u32 b);
 extern void f_DllBattle_0002ADF0(BtlScriptSlot* a, BtlScriptSlot* b);
+extern u32 sub_004D2D0C(void* p);
 extern bool f_DllBattle_0007AFCC(void* p);
 extern u8 data_DllBattle_000DB274[6];
 
@@ -87,4 +88,9 @@ bool BtlScriptCmd::f_DllBattle_0000B3FC(u32 a, const u32* args) {
     BtlScriptSlot* second = m_ctx->slot(i1);
     f_DllBattle_0002ADF0(second, first);
     return true;
+}
+
+//! DllBattle:0x0001D8D8 f_DllBattle_0001D8D8
+u32 BtlScriptCmd::f_DllBattle_0001D8D8(u32 index) {
+    return sub_004D2D0C(m_ctx->slot(index)->m_obj0);
 }
