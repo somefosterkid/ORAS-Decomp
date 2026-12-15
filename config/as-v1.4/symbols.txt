@@ -119,3 +119,5 @@ _ZN24Unk_main_vtable_005DC1FCD2Ev = 0x0032AF98  # unknown identity; slot 0 of it
 _ZN29Unk_DllBattle_vtable_000E623CC2Ev = DllBattle:0x00000220  # unknown identity; verified import veneer
 _ZN30Unk_DllSkyTrip_vtable_0000DF10D2Ev = DllSkyTrip:0x00008458  # unknown identity; slot 0 of its own vtable
 # END generated unknown structor imports
+_ZN33Unk_DllFieldEventSkatePipe_importC2Ev = DllFieldEventSkatePipe:0x00000288  # unknown identity; import veneer
+_ZN33Unk_DllFieldEventSkatePipe_importD2Ev = DllFieldEventSkatePipe:0x00000228  # unknown identity; import veneer
