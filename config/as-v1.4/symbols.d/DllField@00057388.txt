@@ -1,0 +1,2 @@
+# DllField@00057388: names for match.py (tools/g6/symbols.py add)
+_Z17f_DllField_000708C4PvS_ = DllField:0x000708C4
