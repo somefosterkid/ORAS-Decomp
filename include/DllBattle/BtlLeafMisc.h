@@ -28,17 +28,6 @@ struct Unk_DllBattle_CtxHolder {
     bool startFlags();
 };
 
-// Float triple scaled together, with a dirty flag at +0x4C.
-struct Unk_DllBattle_Scale34 {
-    u8 unk_00[0x34];
-    float m_34;
-    float m_38;
-    float m_3c;
-    u8 unk_40[0x0C];
-    u8 m_4c;
-    void scale(float s);
-};
-
 struct Unk_DllBattle_Obj8;
 void sub_0011DA70(Unk_DllBattle_Obj8*, u32, u32);
 void sub_00111AF4(Unk_DllBattle_Obj8*, u32, float);
@@ -48,6 +37,19 @@ struct Unk_DllBattle_Obj8User {
     Unk_DllBattle_Obj8* m_8;
     void setA(u32 a);
     void setB(u32 a, u32 n);
+};
+
+// Script-command receiver that copies up to 16 argument words (class unknown).
+struct Unk_DllBattle_ArgList {
+    u32 m_v[16];
+    u8 m_count;
+    void assign(const u32* args);
+};
+
+struct Unk_DllBattle_ArgBuf {
+    u8 unk_000[0x180];
+    Unk_DllBattle_ArgList m_list;
+    bool setArgs(u32 a, const u32* args);
 };
 
 #endif

@@ -13,14 +13,6 @@ bool Unk_DllBattle_CtxHolder::startFlags() {
     return true;
 }
 
-// DllBattle:0x00013550: armcc merges the loads into vldmia, game does vldr each (unmatched, 6 tries)
-void Unk_DllBattle_Scale34::scale(float s) {
-    m_34 *= s;
-    m_38 *= s;
-    m_3c *= s;
-    m_4c = 1;
-}
-
 //! DllBattle:0x00012B4C setA
 void Unk_DllBattle_Obj8User::setA(u32 a) {
     sub_0011DA70(m_8, a, 1);
@@ -30,4 +22,24 @@ void Unk_DllBattle_Obj8User::setA(u32 a) {
 //! DllBattle:0x00012B8C setB
 void Unk_DllBattle_Obj8User::setB(u32 a, u32 n) {
     sub_00111AF4(m_8, a, (float)n);
+}
+
+extern void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
+
+//! DllBattle:0x000056D0 setArgs
+bool Unk_DllBattle_ArgBuf::setArgs(u32 a, const u32* args) {
+    m_list.assign(args);
+    return true;
+}
+
+void Unk_DllBattle_ArgList::assign(const u32* args) {
+    u8 n = args[0];
+    m_count = n;
+    if (n < 16) {
+        for (u32 i = 0; i < n; i++) {
+            m_v[i] = args[1 + i];
+        }
+    } else {
+        f_DllBattle_000003A8(0, 0, 0);
+    }
 }
