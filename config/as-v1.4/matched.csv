@@ -3648,6 +3648,13 @@ where,symbol,source,key
 0x003B28E4,sub_003B28E4,src/main/generated/tiny_004.cpp,4df9cf02ef754de4
 0x003B2A18,sub_main_003B2A18,src/main/autoport/main_003B278C.cpp,7706214d2622db62
 0x003B3750,sub_003B3750,src/main/generated/tiny_003.cpp,937f964c485aaebf
+0x003B3C70,sub_003B3C70,src/main/unsorted/sub_003B3C70.cpp,047b0634f44773b7
+0x003B3C7C,sub_003B3C7C,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
+0x003B3CA8,sub_003B3CA8,src/main/unsorted/sub_003B3C70.cpp,7f24e7cbeec6726f
+0x003B3CB0,sub_003B3CB0,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
+0x003B3CF0,sub_003B3CF0,src/main/unsorted/sub_003B3C70.cpp,89da2c8e0dad0905
+0x003B3CF8,sub_003B3CF8,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
+0x003B3D68,sub_003B3D68,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
 0x003B3D94,Unk_main_vtable_005DE8C4D0Ev,src/main/unsorted/DeletingDtors.cpp,5d08d5ef43a25a5d
 0x003B3D98,sub_003B3D98,src/main/generated/tiny_003.cpp,663d4a18163d60fc
 0x003B41B0,sub_003B41B0,src/main/generated/fwd_003B41B0.cpp,5e8323d543e44cd3
