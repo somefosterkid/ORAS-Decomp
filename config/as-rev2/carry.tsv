@@ -36,7 +36,7 @@ DllFieldEventPlayer	77	77	668	0	0	0	0
 DllFieldEventPokeRideAction	4	4	204	0	0	0	0
 DllFieldEventScreenEffect	6	6	200	0	0	0	0
 DllFieldEventSecretBaseMyBasePc	33	33	288	0	0	0	0
-DllFieldEventSecretBaseOthersBasePc	10	10	160	0	0	0	0
+DllFieldEventSecretBaseOthersBasePc	11	11	224	0	0	0	0
 DllFieldEventSkatePipe	34	34	1428	0	0	0	0
 DllFieldEventSlopeSlip	18	18	800	0	0	0	0
 DllFieldEventTakinobori	5	5	44	0	0	0	0
