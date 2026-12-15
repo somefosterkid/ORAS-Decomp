@@ -1,3 +1,4 @@
+#define UNK_MAIN_005DD9E4_DTOR_OUT_OF_LINE
 #include "Unk_main_vtable_005DD9E4.h"
 #include "Unk_main_vtable_005DD9BC_Owner.h"
 
