@@ -362,6 +362,25 @@ bool Unk_DllBattle_Lookup::noSlot7(const Unk_DllBattle_KeyVal* p) const {
     return (0 == b);
 }
 
+//! DllBattle:0x0007CC48 Counted4setN
+void Unk_DllBattle_Counted::setN(u32 v) {
+    if (m_tag == 2 && m_n < 8) {
+        m_n = v;
+    }
+    if (m_tag == 4 && m_n < 8) {
+        m_n = v;
+    }
+}
+//! DllBattle:0x0007CBA0 Counted4addN
+void Unk_DllBattle_Counted::addN(u32 v) {
+    if (m_tag == 2 && m_n < 8) {
+        m_n += v;
+    }
+    if (m_tag == 4 && m_n < 8) {
+        m_n += v;
+    }
+}
+
 // Defined last so armcc inlines it into the accessors above.
 Unk_DllBattle_Record* Unk_DllBattle_Lookup::find(u32 key) const {
     u32 r = f_DllBattle_00062210(this, key);

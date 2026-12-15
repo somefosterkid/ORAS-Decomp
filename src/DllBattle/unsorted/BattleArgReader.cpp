@@ -94,3 +94,15 @@ void Unk_DllBattle_ArgReader::argLookup(Unk_DllBattle_FxObj* o) {
     u32 r = f_DllBattle_0007466C(o, v, 0, 0);
     f_DllBattle_00059258(o, r, 0, 1);
 }
+
+//! DllBattle:0x000899D0 ArgReader10argSignVec
+void Unk_DllBattle_ArgReader::argSignVec(Unk_DllBattle_FxObj* o) {
+    BtlVec3 v;
+    u32 mode;
+    sub_003C4F88(this, &v.x, 1);
+    sub_003C4E88(this, &mode, 1);
+    if (mode == 1 && o->m_261 != 0) {
+        v.z = -v.z;
+    }
+    sub_00139854(o->m_c8, &v);
+}

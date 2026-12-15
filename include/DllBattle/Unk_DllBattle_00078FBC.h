@@ -185,6 +185,15 @@ struct Unk_DllBattle_SmallList {
 };
 
 // Packed word: byte 1 = a, bits 4..7 = b, bit 0 set, bit 28 = flag.
+// Packed word: 3-bit tag, 6-bit count, rest unknown.
+struct Unk_DllBattle_Counted {
+    u32 m_tag : 3;
+    u32 m_n : 6;
+    u32 m_rest : 23;
+    void setN(u32 v);
+    void addN(u32 v);
+};
+
 struct Unk_DllBattle_PackWord {
     u32 m_bits;
     void pack(u32 a, u32 b, u32 flag);
