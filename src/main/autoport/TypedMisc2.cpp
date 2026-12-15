@@ -93,3 +93,24 @@ extern "C" void sub_main_00351FC4(Unk_TaskA *t, u32 v)
     sub_main_00371E90(t->m_unk28, v);
     t->m_unk54 = false;
 }
+
+//! 0x0032FC98 sub_main_0032FC98
+extern "C" void sub_main_0032FC98(Unk_ReleaseHolder *h)
+{
+    bool ready = h->m_unk51;
+    u8 c = 0;
+    if (ready) {
+        c = h->m_unk50;
+    }
+    if (ready && c != 0) {
+        Unk_ObjWord04 *o = h->m_unk34;
+        if ((o->m_unk04 & 0xfffffffe) != 0) {
+            if ((o->m_unk04 & 1) != 0) {
+                sub_main_00146078();
+            }
+            sub_main_0012403C(o->m_unk04 & 0xfffffffe);
+            o->m_unk04 = 0;
+        }
+        h->m_unk50 = 0;
+    }
+}
