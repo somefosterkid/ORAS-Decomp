@@ -123,6 +123,8 @@ struct FieldSys0C
     u8 m_10[4];
     void* m_14;
     void* m_18;
+    u8 m_1c[0x10];
+    void* m_2c;
 };
 
 struct FieldNode24
@@ -217,6 +219,7 @@ struct FieldCmdArgs
     u32 m_04;
     u32 m_08;
     u32 m_0c;
+    u32 m_10;
 };
 
 struct FieldElem44

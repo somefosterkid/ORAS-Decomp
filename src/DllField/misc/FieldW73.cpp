@@ -267,3 +267,46 @@ FieldSlotInner** f_DllField_00081040(FieldSlotTable* t, u32 key)
     }
     return 0;
 }
+
+void sub_003FDEE0(void* p, u32 a, u32 b, u32 c, u32 d);
+
+// unmatched (r5/r6 swap for the two halfwords): f_DllField_00096214 f_DllField_00096214
+u32 f_DllField_00096214(void* unused, const FieldCmdArgs* a)
+{
+    u16 y = a->m_04;
+    u16 x = a->m_08;
+    u8 z = a->m_0c;
+    u16 flag = a->m_10;
+    if (flag != 1)
+        f_DllField_00000330(0, 0, 0);
+    sub_003FDEE0(sub_003FE92C()->m_2c, 2, y, x, z);
+    return 0;
+}
+
+// unmatched (r5/r6 swap): f_DllField_000974E0 f_DllField_000974E0
+u32 f_DllField_000974E0(void* unused, const FieldCmdArgs* a)
+{
+    u16 y = a->m_04;
+    u16 x = a->m_08;
+    u8 z = a->m_0c;
+    u16 flag = a->m_10;
+    if (flag != 1)
+        f_DllField_00000330(0, 0, 0);
+    sub_003FDEE0(sub_003FE92C()->m_2c, 1, y, x, z);
+    return 0;
+}
+
+extern "C" FieldRow17 data_DllField_000F1E24[0x4c];
+
+//! DllField:0x0008D428 f_DllField_0008D428
+s32 f_DllField_0008D428(void* unused, u32 key)
+{
+    for (u32 i = 0; i < 0x4c; i++) {
+        const u16* w = data_DllField_000F1E24[i].m_w;
+        for (u32 j = 0; j < 10; j += 2) {
+            if (w[j + 7] == key || w[j + 8] == key)
+                return i;
+        }
+    }
+    return -1;
+}

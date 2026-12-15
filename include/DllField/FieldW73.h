@@ -219,4 +219,9 @@ struct FieldSlotTable
     FieldSlotA0 m_00[0x21];
 };
 
+struct FieldRow17
+{
+    u16 m_w[17];
+};
+
 #endif
