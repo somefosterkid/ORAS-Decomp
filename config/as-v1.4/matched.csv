@@ -2256,6 +2256,7 @@ where,symbol,source,key
 0x0032BEE0,sub_0032BEE0,src/main/generated/tiny_002.cpp,fb1ffad25f7d8e60
 0x0032BEE4,Unk_main_vtable_005DC32CD0Ev,src/main/unsorted/Structors.cpp,d623a30b713a0ba0
 0x0032BF00,Unk_main_vtable_005DC32CD2Ev,src/main/unsorted/Structors.cpp,3936b949ce341920
+0x0032BF10,sub_0032BF10,src/main/Unk_main_Misc32BE08.cpp,452ec18a8c24972d
 0x0032D65C,sub_0032D65C,src/main/generated/tiny_002.cpp,238f91d01b969229
 0x0032D660,sub_0032D660,src/main/generated/tiny_002.cpp,d20844fb598ef8c4
 0x0032DEE0,sub_0032DEE0,src/main/generated/tiny_002.cpp,d22ecf7faaa0f762
@@ -2297,6 +2298,7 @@ where,symbol,source,key
 0x00330750,sub_00330750,src/main/generated/tiny_002.cpp,b25f07ca7395a7fa
 0x00330754,sub_00330754,src/main/generated/tiny_002.cpp,7145d4fd85da4e53
 0x00330758,sub_00330758,src/main/generated/tiny_002.cpp,14c5bbc456e63087
+0x0033075C,_ZN22Unk_main_Owner0033075C10CallTargetEjj,src/main/Unk_main_Forwarders33000.cpp,80f5aad2ca76e594
 0x0033076C,sub_0033076C,src/main/generated/tiny_002.cpp,4871a36dd90b33a2
 0x00330944,sub_00330944,src/main/generated/tiny_002.cpp,9b3237c240cf7785
 0x00330954,sub_00330954,src/main/generated/tiny_002.cpp,d7d0f93c3977befe
@@ -2574,6 +2576,7 @@ where,symbol,source,key
 0x0034AD54,sub_0034AD54,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,99d9317cebe19ed7
 0x0034AD84,sub_0034AD84,src/main/generated/tiny_002.cpp,6976a9f6a37a1456
 0x0034ADD4,Unk_main_vtable_005DD0E4D1Ev,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,ccd40ac3d2bfd730
+0x0034AE08,_ZN19Unk_main_Slot34AE0810SetIfEmptyEjj,src/main/Unk_main_Misc32BE08.cpp,8d867a83c7052b40
 0x0034AE1C,sub_0034AE1C,src/main/unsorted/sub_0034AE1C.cpp,81029b0627b42560
 0x0034AE24,SetAll5c,src/main/unsorted/Unk_WidgetList.cpp,0ec79dbaa4e97c4d
 0x0034AE54,Set5cById,src/main/unsorted/Unk_WidgetList.cpp,a9d5a1f4ca0d3c9f
@@ -2586,6 +2589,7 @@ where,symbol,source,key
 0x0034AF28,SetModeById,src/main/unsorted/Unk_WidgetList.cpp,e1bc0b9f1f47c117
 0x0034B278,SetAll46,src/main/unsorted/Unk_WidgetList.cpp,84adcd4bfb1eb8c8
 0x0034B2A8,Set46ById,src/main/unsorted/Unk_WidgetList.cpp,7d661d3e392c2bdc
+0x0034B2E8,_ZN22Unk_main_Owner0034B2E810CallTargetEj,src/main/Unk_main_Forwarders33000.cpp,faf76108c64d6569
 0x0034B2F8,sub_0034B2F8,src/main/generated/tiny_002.cpp,9fb718d854077423
 0x0034B424,sub_0034B424,src/main/generated/tiny_002.cpp,bed76a71c15bdfae
 0x0034B7B8,sub_0034B7B8,src/main/generated/tiny_002.cpp,0e8999bc5ba170c5
