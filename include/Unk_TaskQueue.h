@@ -1,10 +1,10 @@
-#ifndef W61_QUEUE_H
-#define W61_QUEUE_H
+#ifndef UNK_TASKQUEUE_H
+#define UNK_TASKQUEUE_H
 
 #include "types.h"
 
 // Guessed shapes: only the offsets are the game's.
-struct W61_Queue {
+struct Unk_TaskQueue {
     u8 unk_0[0x10];
     void* m_head;
     u32 sub_00239198();
