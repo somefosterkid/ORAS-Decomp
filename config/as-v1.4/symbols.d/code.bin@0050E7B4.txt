@@ -1,0 +1,2 @@
+# code.bin@0050E7B4: names for match.py (tools/g6/symbols.py add)
+_ZN12Unk_main_Buf6WriteBEPKv = code.bin:0x0052F57C

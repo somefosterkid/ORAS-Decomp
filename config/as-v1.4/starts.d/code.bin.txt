@@ -65,6 +65,10 @@ code.bin 0024DD10
 code.bin 0025262C
 code.bin 00267654
 code.bin 0027159C
+code.bin 0027EA84
+code.bin 0027EC48
+code.bin 0027EEE0
+code.bin 0027F008
 code.bin 00289FA8
 code.bin 0029F768
 code.bin 002A35D8
