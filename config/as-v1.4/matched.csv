@@ -9553,6 +9553,7 @@ DllField:0x000110E8,f_DllField_000110E8,src/DllField/field/Unk_DllField_vtable_0
 DllField:0x00011318,f_DllField_00011318,src/DllField/generated/tiny_000.cpp,374e4786f4d667f8
 DllField:0x000115E0,f_DllField_000115E0,src/DllField/generated/tiny_000.cpp,3f5f477302ec778d
 DllField:0x000115F0,f_DllField_000115F0,src/DllField/generated/tiny_000.cpp,622d46d9d18ed49e
+DllField:0x00011F3C,_ZN28Unk_DllField_vtable_00106E1CD1Ev,src/DllField/field/Unk_DllField_vtable_00106E1C.cpp,3d8d98393da6979c
 DllField:0x00011FB0,f_DllField_00011FB0,src/DllField/generated/tiny_000.cpp,b6cc0d2825ee8ac5
 DllField:0x00011FE8,f_DllField_00011FE8,src/DllField/field/Misc3.cpp,097891fcfd448c60
 DllField:0x0001200C,f_DllField_0001200C,src/DllField/unsorted/f_DllField_0001200C.cpp,239933c1f2573434
@@ -9563,6 +9564,7 @@ DllField:0x00012284,f_DllField_00012284,src/DllField/generated/tiny_000.cpp,ea57
 DllField:0x000124C4,f_DllField_000124C4,src/DllField/generated/tiny_000.cpp,f8c4aa437a58f9ad
 DllField:0x0001280C,f_DllField_0001280C,src/DllField/generated/tiny_000.cpp,8b2e37f48a7cd9f3
 DllField:0x0001281C,f_DllField_0001281C,src/DllField/generated/tiny_000.cpp,ee91a14792d519a9
+DllField:0x00012980,_ZN28Unk_DllField_vtable_00106EC4D1Ev,src/DllField/field/Unk_DllField_vtable_00106EC4.cpp,a1113e5843ea4d52
 DllField:0x000129B8,f_DllField_000129B8,src/DllField/field/Misc1.cpp,d1e8c2059f4bac55
 DllField:0x00012AC8,f_DllField_00012AC8,src/DllField/generated/tiny_000.cpp,6025588b2ff5a0e6
 DllField:0x00012B00,f_DllField_00012B00,src/DllField/unsorted/f_DllField_00012B00.cpp,59ea190a2fb086a9
@@ -9576,6 +9578,7 @@ DllField:0x00013428,f_DllField_00013428,src/DllField/unsorted/f_DllField_0001342
 DllField:0x00013560,f_DllField_00013560,src/DllField/generated/tiny_000.cpp,e57d70962be1a41c
 DllField:0x000135B0,f_DllField_000135B0,src/DllField/generated/tiny_000.cpp,c6fa4d20256718c7
 DllField:0x000135C0,f_DllField_000135C0,src/DllField/generated/tiny_000.cpp,50d1aea9893ab14c
+DllField:0x000137CC,_ZN28Unk_DllField_vtable_00106F98D1Ev,src/DllField/field/Unk_DllField_vtable_00106F98.cpp,94f0116086e8efaa
 DllField:0x00013840,f_DllField_00013840,src/DllField/unsorted/f_DllField_00013840.cpp,b55142605940b2db
 DllField:0x00013878,f_DllField_00013878,src/DllField/unsorted/f_DllField_00013878.cpp,a2a9f19bffe5a5fa
 DllField:0x00013898,f_DllField_00013898,src/DllField/unsorted/f_DllField_00013898.cpp,f4d1b5e2e989b47b
@@ -9592,6 +9595,7 @@ DllField:0x00014750,Unk_DllField_derived_00014718D2Ev,src/DllField/unsorted/Unk_
 DllField:0x00014840,f_DllField_00014840,src/DllField/unsorted/f_DllField_00014840.cpp,16da2e32162b60f5
 DllField:0x00014858,f_DllField_00014858,src/DllField/unsorted/f_DllField_00014858.cpp,de43bfa2aee9a4e5
 DllField:0x0001486C,f_DllField_0001486C,src/DllField/generated/tiny_000.cpp,9e1bba9ea71f6e5b
+DllField:0x00014F70,_ZN28Unk_DllField_vtable_001070FCD1Ev,src/DllField/field/Unk_DllField_vtable_001070FC.cpp,80b5f5b28e6b2e60
 DllField:0x0001509C,f_DllField_0001509C,src/DllField/unsorted/f_DllField_0001509C.cpp,35b47eee000431f5
 DllField:0x000150D4,f_DllField_000150D4,src/DllField/unsorted/f_DllField_000150D4.cpp,ef9c3551af4ce166
 DllField:0x000150F4,f_DllField_000150F4,src/DllField/unsorted/f_DllField_000150F4.cpp,644cae62e51dabd5

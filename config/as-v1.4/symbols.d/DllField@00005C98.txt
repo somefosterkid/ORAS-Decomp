@@ -5,3 +5,7 @@ _ZN18Unk_DllField_Rec1CC1Ev = DllField:0x000153D4
 _ZN19Unk_DllField_Rec120C1Ev = DllField:0x00015548
 _ZN18Unk_DllField_Rec60C1Ev = DllField:0x00015750
 _ZN24Unk_main_vtable_005DD490D1Ev = 0x003612E8
+_ZN24Unk_main_vtable_005DCC408ReleaseAEv = 0x0033E088
+_ZN24Unk_main_vtable_005DCC408ReleaseBEv = 0x0033DC80
+_ZN24Unk_main_vtable_005DCC40D1Ev = 0x0033E2D8
+_ZN24Unk_main_vtable_005DCC40D2Ev = 0x0033E2D8
