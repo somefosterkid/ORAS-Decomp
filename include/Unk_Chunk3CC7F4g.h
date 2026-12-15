@@ -14,6 +14,8 @@ struct Unk_ChildEvent {
     u16 m_00;
     u16 m_02;
     Unk_ParentRef* m_04;
+    u8 pad_08[0xC];
+    u32 m_14;
 };
 
 struct Unk_KindFlags {
