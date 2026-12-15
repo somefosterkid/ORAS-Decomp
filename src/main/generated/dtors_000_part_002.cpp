@@ -9,11 +9,6 @@
 void sub_00139DA4(void *);
 void sub_002FFAAC(void *);
 
-//! 0x003A7ED4 24Unk_main_vtable_005DE430D1Ev
-Unk_main_vtable_005DE430::~Unk_main_vtable_005DE430() {
-    sub_00139DA4((void *)this->field_4);
-}
-
 //! 0x003AB544 24Unk_main_vtable_005DE6F4D1Ev
 //! 0x003AB50C 24Unk_main_vtable_005DE6F4D0Ev
 Unk_main_vtable_005DE6F4::~Unk_main_vtable_005DE6F4() {
@@ -32,7 +27,3 @@ Unk_main_vtable_005DE83C::~Unk_main_vtable_005DE83C() {
     if (this->field_8) { sub_002FFAAC((void *)this->field_8); this->field_8 = 0; }
 }
 
-//! 0x003B5F9C 24Unk_main_vtable_005DE8F8D1Ev
-Unk_main_vtable_005DE8F8::~Unk_main_vtable_005DE8F8() {
-    sub_002FFAAC((void *)this->field_8);
-}
