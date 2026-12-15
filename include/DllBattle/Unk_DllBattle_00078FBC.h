@@ -24,14 +24,19 @@ struct Unk_DllBattle_Record {
     u8 m_16a;
     u8 m_pad16b;
     u8 m_16c;
-    u8 m_pad16d[0x170 - 0x16d];
+    u8 m_16d;
+    u8 m_pad16e[0x170 - 0x16e];
     u8 m_170;
+    u8 m_pad171[0x208 - 0x171];
+    u16 m_208;
 };
 s32 f_DllBattle_000777A0(const Unk_DllBattle_Record* r);
+u32 f_DllBattle_0007A85C(const Unk_DllBattle_Record* r);
 u32 f_DllBattle_0007399C(const Unk_DllBattle_Record* r);
 u32 sub_004D15FC(u32 v);
 u32 sub_004D29A8(u32 v);
 
+u32 f_DllBattle_000593A0(u32 a, u32 b);
 struct Unk_DllBattle_Table;
 Unk_DllBattle_Record* f_DllBattle_00076BF0(Unk_DllBattle_Table* t, u32 key);
 
@@ -69,6 +74,13 @@ struct Unk_DllBattle_Lookup {
     u8 m_c2;
     u8 m_c3;
     bool sameSideDiff() const;
+    bool oddParam(const u32* q) const;
+    bool neParam(const u32* q) const;
+    u8 get16d(const u32* p) const;
+    bool has208(const u32* p) const;
+    bool notType(const u32* p) const;
+    bool noneSet(const u32* p) const;
+    u32 testParam(const u32* q) const;
     bool eqCeil(const u32* q) const;
     bool neCeil(const u32* q) const;
     u16 get_c(const u32* p) const;

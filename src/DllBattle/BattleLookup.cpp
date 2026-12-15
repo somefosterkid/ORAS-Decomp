@@ -57,12 +57,14 @@ bool Unk_DllBattle_Lookup::hasAny(const u32* p) const {
 
 //! DllBattle:0x0007F5D0 Lookup7flag16c
 bool Unk_DllBattle_Lookup::flag16c(const u32* p) const {
-    return (rec(*p)->m_16c & 1) != 0;
+    if (rec(*p)->m_16c & 1) return true;
+    return false;
 }
 
 //! DllBattle:0x000820E0 Lookup7flag169
 bool Unk_DllBattle_Lookup::flag169(const u32* p) const {
-    return (rec(*p)->m_169 & 1) != 0;
+    if (rec(*p)->m_169 & 1) return true;
+    return false;
 }
 
 //! DllBattle:0x00087DC0 Lookup7flag16a
@@ -93,6 +95,46 @@ bool Unk_DllBattle_Lookup::neCeil(const u32* q) const {
     s32 v = f_DllBattle_000777A0(rec(q[0]));
     u32 n = (v >> 12) + ((v & 0xfff) != 0);
     return q[1] != n;
+}
+
+//! DllBattle:0x000813A8 Lookup6get16d
+u8 Unk_DllBattle_Lookup::get16d(const u32* p) const {
+    return rec(*p)->m_16d;
+}
+
+//! DllBattle:0x0007E570 Lookup6has208
+bool Unk_DllBattle_Lookup::has208(const u32* p) const {
+    if (rec(*p)->m_208) return true;
+    return false;
+}
+
+//! DllBattle:0x0007E694 Lookup7notType
+bool Unk_DllBattle_Lookup::notType(const u32* p) const {
+    return f_DllBattle_0007A85C(rec(*p)) != 0x12;
+}
+
+//! DllBattle:0x0007EABC Lookup7noneSet
+bool Unk_DllBattle_Lookup::noneSet(const u32* p) const {
+    return f_DllBattle_0007399C(rec(*p)) == 0;
+}
+
+// DIFFER (this/q in swapped registers): 0x0007E9AC
+u32 Unk_DllBattle_Lookup::testParam(const u32* q) const {
+    return f_DllBattle_0007A934(rec(q[0]), (u8)q[1]);
+}
+
+// DIFFER (game moves q to r2 before the push; 5 forms tried): 0x0007D37C
+bool Unk_DllBattle_Lookup::oddParam(const u32* q) const {
+    u8 b = q[1];
+    return f_DllBattle_000593A0(f_DllBattle_00062210(this, q[0]) & 1, b) != 0;
+}
+
+//! DllBattle:0x0007FEEC Lookup7neParam
+bool Unk_DllBattle_Lookup::neParam(const u32* q) const {
+    u32 k = q[0];
+    u8 b = q[1];
+    u32 r = f_DllBattle_0007A934(rec(k), b);
+    return r != q[2];
 }
 
 // Defined last so armcc inlines it into the accessors above.
