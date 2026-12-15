@@ -52,11 +52,16 @@ public:
     void sub_00496D40(u32 a, u32 b);   // code.bin:00496D40
     Unk_main_005E1940_Device* GetDevice();
 
-    u8 unk_0[0x1C];
+    u8 unk_0[0xC];
+    u32 m_valueC;
+    u32 m_value10;
+    u32 m_value14;
+    u32 m_value18;
     u32 m_valid1C;
     u32 m_index20;
     u8 m_buffer24[0x40];
-    u8 unk_64[8];
+    u32 m_value64;
+    u32 m_value68;
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E1940_Slot m_slots78[14];
