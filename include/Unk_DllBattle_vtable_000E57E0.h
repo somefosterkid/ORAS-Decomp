@@ -98,6 +98,9 @@ void f_DllBattle_0004DE0C(u8 *a, u8 *b);
 void f_DllBattle_0005D648(u8 *a, void *b, u32 c, u32 d, u32 e, u32 f);
 void sub_0014D580(void *p, int a);
 void sub_0011DA9C(void *p, int a, int b);
+int f_DllBattle_00039F08(Unk_DllBattle_vtable_000E57E0 *self);
+int f_DllBattle_000AC00C(Unk_DllBattle_Sub190 *o, u32 v);
+void f_DllBattle_0004E1BC(u8 *s);
 
 class Unk_DllBattle_vtable_000E57E0 {
 public:
@@ -293,7 +296,7 @@ public:
     void *field_184;  // +0x184, a guess: a pointer, from 2 functions
     void *field_188;  // +0x188, a guess: a pointer, from 3 functions
     void *field_18C;  // +0x18c, a guess: a pointer, from 3 functions
-    Unk_DllBattle_Sub190 *field_190;  // +0x190, a guess: a pointer, from 5 functions
+    Unk_DllBattle_Sub190 *m_190;  // +0x190, a guess: a pointer, from 5 functions
     void *field_194;  // +0x194, a guess: a pointer, from 3 functions
     void *field_198;  // +0x198, a guess: a pointer, from 4 functions
     void *field_19C;  // +0x19c, a guess: a pointer, from 4 functions
@@ -372,7 +375,9 @@ public:
     u8 unk_735[0x3];  // +0x735: nothing seen to use it
     u32 field_738;  // +0x738, a guess: from 1 function
     u32 field_73C;  // +0x73c, a guess: from 1 function
-    u8 unk_740[0x10];  // +0x740: nothing seen to use it
+    u8 unk_740[0xc];  // +0x740: nothing seen to use it
+    u8 m_74c;  // +0x74c
+    u8 unk_74d[0x3];
     u32 field_750;  // +0x750, a guess: from 1 function
     u8 field_754;  // +0x754, a guess: from 1 function
     u8 unk_755[0x3];  // +0x755: nothing seen to use it
