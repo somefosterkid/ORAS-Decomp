@@ -60,11 +60,11 @@ DllPoke3Select	24	24	284	0	0	0	0
 DllPokeList	61	61	740	0	0	0	0
 DllPorocCase	69	69	620	0	0	0	0
 DllPssAssistPower	35	35	484	0	0	0	0
-DllPssCharaMenu	17	17	308	0	0	0	0
+DllPssCharaMenu	21	21	548	0	0	0	0
 DllPssConfig	30	30	540	0	0	0	0
 DllPssFavorite	20	20	452	0	0	0	0
 DllPssIconSelect	27	27	388	0	0	0	0
-DllPssMainMenu	17	17	320	0	0	0	0
+DllPssMainMenu	20	20	528	0	0	0	0
 DllPssMessageWindow	15	15	324	0	0	0	0
 DllPssPlaySelect	18	18	288	0	0	0	0
 DllPssRuleSelect	27	26	504	0	1	0	0
