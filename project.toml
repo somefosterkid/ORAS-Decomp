@@ -4,6 +4,7 @@
 [project]
 name = "oras-decomp"
 main = "as-v1.4"                 # the version of the tables, of every //! address and sub_ name
+judge = "as-rev2"                # what match.py compares with when MATCH_VERSION is unset (no v1.4 bytes here)
 own = ["game"]                   # the libraries to decompile (unknown ones are always counted too)
 
 [versions]                       # every version of the game, and the id GAME_VERSION gets (include/version.h)
