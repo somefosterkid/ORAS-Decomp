@@ -59,4 +59,4 @@ void f_DllField_00011094(Unk_DllField_vtable_00106DFC* a)
     }
 }
 
-// 00011278 (D1): 2 words off, game zeroes m_owned through r1 (ours r0); 5 source forms tried
+// 00011278 (D1): 2 words off, the game zeroes m_owned through r1 (ours r0); 8 source forms tried

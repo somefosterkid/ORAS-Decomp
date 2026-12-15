@@ -126,4 +126,50 @@ struct Unk_DllField_Armed {
     u32 m_24;
 };
 
+struct Unk_DllField_Init27D10 {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+    u32 m_10;
+    u32 m_14;
+    u32 m_18;
+    u32 m_1c;
+    u32 m_20;
+    u8 m_unk24[0x40];
+    u32 m_64;
+    u32 m_68;
+    u8 m_unk6c[4];
+    u32 m_70;
+    u32 m_74;
+    u8 m_unk78[0x10];
+    u8 m_88;
+    u8 m_89;
+    u8 m_unk8a[2];
+    u32 m_8c;
+    u32 m_90;
+    u32 m_94;
+    u8 m_unk98[8];
+    u8 m_a0;
+};
+
+struct Unk_DllField_FlagArray {
+    u8* m_flags;
+};
+
+struct Unk_DllField_Ratio {
+    u8 m_unk00[0x20];
+    void* m_20;
+    void* m_24;
+};
+
+struct Unk_DllField_Slot20 {
+    u8 m_unk00[0x24];
+    void* m_24;
+    u8 m_28;
+    u8 m_unk29[0x1b];
+    u16 m_44;
+    u8 m_46;
+};
+
 #endif

@@ -130,3 +130,77 @@ void f_DllField_0002B22C(Unk_DllField_Armed* a, void* b, u32 c)
         sub_0011F074(0, 0, 0);
     a->m_04 = 1;
 }
+
+// not matched (game fuses the first two stores into stm; 4 orders tried): DllField:0x00027D10
+void f_DllField_00027D10(Unk_DllField_Init27D10* a, u32 v)
+{
+    a->m_00 = v;
+    a->m_04 = 0;
+    a->m_08 = 0;
+    a->m_0c = 0;
+    a->m_10 = 0;
+    a->m_14 = 0;
+    a->m_18 = 0;
+    a->m_1c = 0;
+    a->m_20 = 0;
+    a->m_64 = 0;
+    a->m_68 = 0;
+    a->m_70 = 0;
+    a->m_74 = 0;
+    a->m_88 = 0;
+    a->m_89 = 2;
+    a->m_8c = 0;
+    a->m_90 = 0;
+    a->m_94 = 0;
+    a->m_a0 = 0;
+}
+
+s32 f_DllField_0008D428(Unk_DllField_FlagArray* a, u32 x);
+
+//! DllField:0x0001BA84 f_DllField_0001BA84
+void f_DllField_0001BA84(Unk_DllField_FlagArray* a, u32 x, bool on)
+{
+    s32 i = f_DllField_0008D428(a, x);
+    if (i != -1 && (u32)i < 0x5a) {
+        u8* p = a->m_flags + i;
+        if (p)
+            *p = (*p & ~4) | (on << 2);
+    } else {
+        sub_0014EA9C(0, 0, 0);
+    }
+}
+
+f32 f_DllField_00088D6C(const void* h);
+f32 f_DllField_00088D54(const void* h);
+f32 f_DllField_00088D3C(const void* h);
+f32 f_DllField_00088D24(const void* h);
+u16 sub_004E9E18(void* p, u32 v);
+
+// not matched (final vdiv lands in s1 + vmov in the game, 4 forms tried): DllField:0x0002B264
+f32 f_DllField_0002B264(Unk_DllField_Ratio* a)
+{
+    f32 n;
+    f32 d;
+    if (a->m_20) {
+        n = f_DllField_00088D6C(a->m_20);
+        d = f_DllField_00088D54(a->m_20);
+    } else {
+        n = f_DllField_00088D3C(a->m_24);
+        d = f_DllField_00088D24(a->m_24);
+    }
+    return n / d;
+}
+
+//! DllField:0x00020B30 f_DllField_00020B30
+void f_DllField_00020B30(Unk_DllField_Slot20* a, u32 i)
+{
+    if (i >= 4) {
+        sub_0014EA9C(0, 0, 0);
+    } else if (!a->m_46) {
+        u32 r = sub_004E9E18(a->m_24, (u16)i);
+        a->m_44 = r;
+        if (r == 0)
+            a->m_44 = 0xFFFF;
+        a->m_28 = 5;
+    }
+}

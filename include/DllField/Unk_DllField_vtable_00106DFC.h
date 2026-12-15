@@ -6,15 +6,14 @@
 
 class Unk_DllField_Releasable {
 public:
-    virtual ~Unk_DllField_Releasable();
+    virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void Release();
+    virtual ~Unk_DllField_Releasable();
 };
 
-// State record the 00106DFC class points at. Names guessed; offsets are the game's.
 struct Unk_DllField_Phase {
     u8 m_unk00[0x18];
     u8 m_phase;
@@ -27,7 +26,7 @@ struct Unk_DllField_ReleaseHolder {
     void Reset()
     {
         if (m_ptr) {
-            m_ptr->Release();
+            delete m_ptr;
             m_ptr = 0;
         }
     }
