@@ -2316,6 +2316,7 @@ where,symbol,source,key
 0x0030B280,sub_0030B280,src/main/generated/tiny_002.cpp,9b0871aff4f2a947
 0x0030BADC,sub_0030BADC,src/main/generated/tiny_002.cpp,648677e5e08d965c
 0x0030BAE0,sub_0030BAE0,src/main/generated/tiny_002.cpp,18f7fb29ea0607c1
+0x0030F560,_ZN16Unk_RelHolderPtr6Call28Ev,src/main/RelPtrCalls.cpp,ecb6177845a3163a
 0x0030F58C,sub_0030F58C,src/main/unsorted/sub_0030F58C.cpp,6a169d0ed3a5cb72
 0x0031010C,sub_0031010C,src/main/generated/tiny_002.cpp,854e7faa762aa5ac
 0x00310204,sub_00310204,src/main/generated/tiny_002.cpp,044ce7e1a3341f31
@@ -2323,6 +2324,8 @@ where,symbol,source,key
 0x00311268,sub_00311268,src/main/generated/tiny_002.cpp,135867c10153d98d
 0x0031135C,sub_0031135C,src/main/generated/tiny_002.cpp,fe43a4f8e64e928b
 0x0031150C,sub_0031150C,src/main/generated/tiny_002.cpp,e77e873f1d52d325
+0x00311830,_ZN15Unk_RelHolder084CallEv,src/main/RelPtrCalls.cpp,dcc1e1c90b8b9d42
+0x00311BAC,_ZN18Unk_RelHolderPtrC46CallC4Ev,src/main/RelPtrCalls.cpp,cd42db5a57d5a80d
 0x00312B08,sub_00312B08,src/main/generated/tiny_002.cpp,06b4b6a8e7a3d6fd
 0x00316E28,sub_00316E28,src/main/generated/tiny_002.cpp,c174084a9a1f7346
 0x0031CD38,sub_0031CD38,src/main/generated/tiny_002.cpp,dc2712d77d7d3ede
@@ -2333,11 +2336,13 @@ where,symbol,source,key
 0x0031FE0C,sub_0031FE0C,src/main/generated/fwd_0031FE0C.cpp,3a6631726d013a69
 0x00320228,sub_00320228,src/main/generated/fwd_00320228.cpp,38511c93d0e68db3
 0x00320800,sub_00320800,src/main/generated/tiny_002.cpp,0e81e9ff5e074edf
+0x00320A78,_ZN13Unk_DListHead8PushBackEP13Unk_DListItem,src/main/DListOwner.cpp,bac33c07c95a6ece
 0x00320AF0,sub_00320AF0,src/main/generated/tiny_002.cpp,ebe943712452955d
 0x00320B70,sub_00320B70,src/main/generated/tiny_002.cpp,b43fe2a3f31fb2e3
 0x00320E54,Unk_main_vtable_005DBDACD0Ev,src/main/unsorted/Structors.cpp,883508350bfbc125
 0x00320E58,sub_00320E58,src/main/generated/tiny_002.cpp,9638369af166b912
 0x00320F44,sub_00320F44,src/main/generated/tiny_002.cpp,fe947ecbb24d3602
+0x00322228,_ZN14Unk_DListOwner6RemoveEP13Unk_DListItem,src/main/DListOwner.cpp,cafba22417c28561
 0x00322248,sub_00322248,src/main/generated/tiny_002.cpp,8b1afecf82fcddb0
 0x00322628,_ZN2nw3lyt4Pane12SetTranslateEPK4Vec3,src/main/nw/lyt/Layout.cpp,40bed239835742d4
 0x003226DC,_ZN2nw3lyt4Pane15SetColorElementEjh,src/main/nw/lyt/Layout.cpp,b535d0dbf6fd0175
@@ -2355,7 +2360,10 @@ where,symbol,source,key
 0x00325920,_ZN2nw3lyt6Layout12CalculateMtxEPv,src/main/nw/lyt/Layout.cpp,ed7fe15140cfe404
 0x0032593C,_ZN2nw3lyt12DeleteLayoutEPv,src/main/nw/lyt/Layout.cpp,e10b9621f71d7755
 0x00326140,_ZN2nw3lyt10WindowPane14SetVertexColorEjPKj,src/main/nw/lyt/Layout.cpp,c0301d6a6586c6b9
+0x00326228,_ZN16Unk_ByteTable1487SetByteEjh,src/main/ByteTables.cpp,3569e85a4287802e
+0x003269A4,_ZN15Unk_FlagClearer5ResetEv,src/main/FlagClearer.cpp,caf0112a65d033b6
 0x003269D0,_ZN2nw3lyt11PicturePane14SetVertexColorEjPKj,src/main/nw/lyt/Layout.cpp,7fce03181217f19d
+0x003269E0,_ZN16Unk_ByteTable1407SetByteEjh,src/main/ByteTables.cpp,ee6eb172372b4a45
 0x00326EB8,_ZN2nw3lyt11TextBoxPane12SetTextColorEjPKj,src/main/nw/lyt/Material.cpp,9e64e840d900c205
 0x0032724C,sub_0032724C,src/main/generated/tiny_002.cpp,72b42308802db23d
 0x003275B8,sub_003275B8,src/main/generated/tiny_002.cpp,6a9f4afbd1957119
@@ -2385,7 +2393,10 @@ where,symbol,source,key
 0x0032A6D4,_ZN24Unk_main_vtable_005DC1C411QueryTargetEj,src/main/Unk_main_vtable_005DC1C4.cpp,6c3d9a1256d5a64c
 0x0032A8FC,sub_0032A8FC,src/main/generated/tiny_002.cpp,86628258c88b4826
 0x0032A904,sub_0032A904,src/main/generated/tiny_003.cpp,f0271c7a976336bf
+0x0032A940,_ZN14Unk_LinkedPair11SetTarget08EP14Unk_LinkTarget,src/main/LinkedPair.cpp,d3af3a925e5bb9c7
+0x0032A96C,_ZN14Unk_LinkedPair11SetTarget0CEP14Unk_LinkTarget,src/main/LinkedPair.cpp,9da0c66669de6f6c
 0x0032A998,sub_0032A998,src/main/unsorted/sub_0032A998.cpp,8ad6d1064790fb25
+0x0032ADEC,_Z12sub_0032ADECPP10Unk_Link20,src/main/ByteTables.cpp,e2f8a9c09ae266a5
 0x0032AF20,_ZN2nw3snd12Sound3DParam5ResetEv,src/main/nw/snd/Sound3D.cpp,e13ef1078cfc4a9e
 0x0032AF70,_ZN2nw3snd17Sound3DActorParam5ResetEv,src/main/nw/snd/Sound3D.cpp,b70681059b008f13
 0x0032AF88,Unk_main_vtable_005DC1FCD0Ev,src/main/unsorted/StructorBases.cpp,391f025a560ac790
