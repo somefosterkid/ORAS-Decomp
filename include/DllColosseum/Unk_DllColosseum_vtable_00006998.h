@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLCOLOSSEUM_VTABLE_00006998_H
 
 #include "types.h"
+#include "DllColosseum/Unk_DllColosseum_vtable_000069C4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllColosseum_vtable_00006998_Poly {
@@ -22,7 +23,7 @@ public:
     virtual void vf6();  // slot 6
     virtual ~Unk_DllColosseum_vtable_00006998();  // slots 7,8
     u8 unk_4[0x4];
-    void * m_8;  // +0x8, 3 fn
+    Unk_DllColosseum_vtable_000069C4 *m_8;  // +0x8, 3 fn
     Unk_DllColosseum_vtable_00006998_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
     u8 unk_10[0x10];
     u32 m_20;  // +0x20, 1 fn

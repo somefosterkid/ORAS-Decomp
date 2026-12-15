@@ -1,26 +1,25 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_00012504_H
 #define INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_00012504_H
 
 #include "types.h"
+#include "Unk_Deletable.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllUSSecretBase_vtable_00012504_Poly {
-    virtual void vf0();
-    virtual void vf1();
+void sub_003AA244(void *p);
+
+// Names are guesses; the offsets are the game's.
+struct Unk_DllUSSecretBase_vtable_00012504_Slot {
+    void *m_buf0;  // freed with sub_003AA244
+    void *m_buf1;  // freed with sub_003AA244
+    Unk_Deletable *m_obj0;
+    Unk_Deletable *m_obj1;
 };
 
-// module DllUSSecretBase; vtable of 2 slots
+// module DllUSSecretBase; vtable of 2 slots (D1, D0)
 class Unk_DllUSSecretBase_vtable_00012504 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    u32 m_4;  // +0x4, 2 fn
-    u32 m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 2 fn
-    Unk_DllUSSecretBase_vtable_00012504_Poly *m_10;  // +0x10, 2 fn, slots called 0x4
-    Unk_DllUSSecretBase_vtable_00012504_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
+    virtual ~Unk_DllUSSecretBase_vtable_00012504();
+    u32 m_4;  // +0x4
+    Unk_DllUSSecretBase_vtable_00012504_Slot m_slots[27];  // +0x8
 };
 
-// 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001FB4C_H
 
 #include "types.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F080.h"
 
 
 // module DllBattleMatch; vtable of 5 slots
@@ -27,7 +28,7 @@ public:
     u8 m_4a;  // +0x4a, 1 fn
     u8 unk_4B[0x9];
     u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
+    Unk_DllBattleMatch_vtable_0001F080 *m_58;  // +0x58, 2 fn
     u8 m_5c;  // +0x5c, 3 fn
 };
 

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DAC48_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D5AD4.h"
 #include "Unk_main_vtable_005DAD0C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -89,7 +90,7 @@ public:
     Unk_main_vtable_005DAD0C *m_70;  // +0x70, 8 fn
     Unk_main_vtable_005DAC48_Poly *m_74;  // +0x74, 7 fn, slots called 0x4
     void * m_78;  // +0x78, 5 fn
-    Unk_main_vtable_005DAD0C *m_7c;  // +0x7c, 7 fn, slots called 0x40
+    Unk_main_vtable_005DAC48_Poly *m_7c;  // +0x7c, 7 fn, slots called 0x40
     Unk_main_vtable_005DAC48_Poly *m_80;  // +0x80, 8 fn, slots called 0x2c,0x70
     Unk_main_vtable_005DAC48_Poly *m_84;  // +0x84, 6 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_88;  // +0x88, 11 fn, slots called 0x4
@@ -128,7 +129,7 @@ public:
     u32 m_140;  // +0x140, 3 fn
     u32 m_144;  // +0x144, 1 fn
     u8 unk_148[0x4];
-    u32 m_14c;  // +0x14c, 1 fn
+    Unk_main_vtable_005D5AD4 *m_14c;  // +0x14c, 1 fn
     u8 unk_150[0x40];
     Unk_main_vtable_005DAC48_Poly *m_190;  // +0x190, 1 fn, slots called 0xc
     u8 unk_194[0x4];
