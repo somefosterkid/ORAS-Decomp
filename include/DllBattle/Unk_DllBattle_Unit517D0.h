@@ -96,4 +96,48 @@ struct Unk_DllBattle_ByteReader {
     u16 m_data[1];
 };
 
+struct Unk_DllBattle_ByteWriter {
+    u32 m_pos;
+    u32 m_unk04;
+    u8 m_data[1];
+};
+
+struct Unk_DllBattle_KeyTable {
+    u32 m_start;
+    u16 m_keys[0x60];
+    u32 m_values[0x60];
+};
+
+extern "C" Unk_DllBattle_KeyTable data_DllBattle_000073D4;
+
+struct Unk_DllBattle_Global64 {
+    u8 m_pad[0x64];
+    u32 m_64;
+};
+
+extern "C" Unk_DllBattle_Global64 data_DllBattle_00109364;
+
+struct Unk_DllBattle_Battle6BC {
+    u8 m_pad[0x6bc];
+    u32 m_6bc;
+    u8 m_pad2[0x74c - 0x6bc - 4];
+    u8 m_74c;
+};
+
+struct Unk_DllBattle_Sub144 {
+    u8 m_pad[0x20];
+};
+
+struct Unk_DllBattle_Inner190 {
+    u8 m_pad[0x144];
+    Unk_DllBattle_Sub144 m_144;
+};
+
+struct Unk_DllBattle_Battle190 {
+    u8 m_pad[0x190];
+    Unk_DllBattle_Inner190 *m_190;
+    u8 m_pad2[0x770 - 0x194];
+    u32 m_770;
+};
+
 #endif
