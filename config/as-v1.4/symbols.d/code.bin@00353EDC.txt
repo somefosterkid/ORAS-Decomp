@@ -5,6 +5,7 @@ _ZN24Unk_main_vtable_005DD490D1Ev = code.bin:0x003612E8
 sub_00362580 = code.bin:0x00362580
 sub_00362DE4 = code.bin:0x00362DE4
 _ZN15Unk_Field75Sink6AcceptEj = code.bin:0x00366D34
+_Z12sub_00370A48j = code.bin:0x00370A48
 _ZN17Unk_DllField_BaseD1Ev = code.bin:0x0037865C
 _ZN17Unk_DllField_BaseD2Ev = code.bin:0x0037865C
 _ZN18Unk_DllField_BaseD1Ev = code.bin:0x0037865C
