@@ -7431,6 +7431,7 @@ where,symbol,source,key
 0x00534568,sub_00534568,src/main/unsorted/sub_00534568.cpp,3891657f92a7023c
 0x005346A0,sub_005346A0,src/main/unsorted/sub_005346A0.cpp,5e32466ca2343809
 0x005346A8,sub_005346A8,src/main/unsorted/sub_005346A8.cpp,048fa169425ec4d9
+0x0053475C,Unk_main_vtable_005D7E9C::~Unk_main_vtable_005D7E9C@D1,src/main/Unk_main_vtable_005D7E9C.cpp,f9d80bcc49ebb0cb
 0x00534B20,sub_00534B20,src/main/unsorted/sub_00534B20.cpp,63cb58b6fd8c2fb4
 0x00534B28,sub_00534B28,src/main/unsorted/sub_00534B28.cpp,f6cfdc6518fcadf6
 0x00534B30,sub_00534B30,src/main/generated/family_007.cpp,ec3028b6408ded96
