@@ -64,7 +64,7 @@ DllPssCharaMenu	21	21	548	0	0	0	0
 DllPssConfig	33	33	828	0	0	0	0
 DllPssFavorite	20	20	452	0	0	0	0
 DllPssIconSelect	27	27	388	0	0	0	0
-DllPssMainMenu	20	20	528	0	0	0	0
+DllPssMainMenu	21	21	588	0	0	0	0
 DllPssMessageWindow	15	15	324	0	0	0	0
 DllPssPlaySelect	18	18	288	0	0	0	0
 DllPssRuleSelect	27	26	504	0	1	0	0
