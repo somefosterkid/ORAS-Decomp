@@ -175,6 +175,7 @@ u32 f_DllField_000553D4(void* self, u32* args)
 {
     u32 v = args[1];
     Unk_FSObj1C* o = sub_0014E380()->m_obj1C;
-    sub_001E7680(o, v, sub_0012BCA4(8));
+    Unk_FSObj1C * o_t76 = o;
+    sub_001E7680(o_t76, v, sub_0012BCA4(8));
     return 0;
 }
