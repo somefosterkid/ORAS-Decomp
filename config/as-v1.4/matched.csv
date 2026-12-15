@@ -454,6 +454,7 @@ where,symbol,source,key
 0x00165CA8,sub_00165CA8,src/main/generated/tiny_000.cpp,ab0952c56cfe82e0
 0x00166658,24Unk_main_vtable_005DBDACC1Ev,src/main/generated/dtors_000_part_003.cpp,77c053efd3c6c098
 0x00166864,sub_00166864,src/main/generated/tiny_000.cpp,e9da1eb95fe0eb72
+0x00167370,sub_main_00167370,src/main/autoport/TypedMisc2.cpp,6393bc0669397f2a
 0x001689D4,sub_001689D4,src/main/generated/tiny_000.cpp,0477b6e96afd9b5b
 0x00168D50,sub_00168D50,src/main/generated/tiny_000.cpp,980cf84c81f8867c
 0x00168D68,sub_00168D68,src/main/generated/tiny_000.cpp,ca085f0b446e19d3
@@ -2294,6 +2295,8 @@ where,symbol,source,key
 0x002CCB18,sub_002CCB18,src/main/generated/tiny_002.cpp,a3b07b7d7d62f40d
 0x002CCB44,sub_002CCB44,src/main/generated/tiny_002.cpp,fef1e7e32677b294
 0x002CD6B8,sub_002CD6B8,src/main/unsorted/sub_002CD6B8.cpp,6519e83c697feeb6
+0x002CD9CC,sub_main_002CD9CC,src/main/autoport/TypedMisc2.cpp,45e99c5eb43c6c44
+0x002CDAA0,sub_main_002CDAA0,src/main/autoport/TypedMisc2.cpp,c48aac011f2a156b
 0x002DAEB8,sub_002DAEB8,src/main/generated/tiny_002.cpp,765af6bb24efc4d8
 0x002DBECC,sub_002DBECC,src/main/generated/fwd_002DBECC.cpp,aaadf4e29ad51c23
 0x002DBEE4,sub_002DBEE4,src/main/generated/fwd_002DBEE4.cpp,a847aedef184dd28
@@ -2985,6 +2988,7 @@ where,symbol,source,key
 0x0035188C,sub_0035188C,src/main/unsorted/Unk_Tiny65.cpp,70f02b8e1ad6d354
 0x0035189C,sub_0035189C,src/main/generated/tiny_002.cpp,db7e5ba097087c3b
 0x00351B78,sub_00351B78,src/main/generated/family_001.cpp,c4dcf9a9c6a8dc97
+0x00351FC4,sub_main_00351FC4,src/main/autoport/TypedMisc2.cpp,cb0ce093bb124503
 0x00351FFC,sub_00351FFC,src/main/generated/tiny_002.cpp,c33a04a7a9e6765a
 0x00352018,sub_00352018,src/main/generated/tiny_002.cpp,1e590e78246b5ca5
 0x003525B0,sub_003525B0,src/main/generated/tiny_002.cpp,ef15e84b80dae190
@@ -3724,6 +3728,7 @@ where,symbol,source,key
 0x003BC1EC,sub_003BC1EC,src/main/unsorted/sub_003BC1EC.cpp,33509434b4560a32
 0x003BD050,sub_003BD050,src/main/generated/tiny_003.cpp,1a1c3e005fad23f5
 0x003BD054,sub_003BD054,src/main/generated/tiny_003.cpp,2e1e1f8ae9e24ec7
+0x003BD15C,sub_main_003BD15C,src/main/autoport/TypedMisc2.cpp,8893d1f2944cf3af
 0x003BD178,sub_main_003BD178,src/main/autoport/main_003BCE80.cpp,59faaf6b3037e675
 0x003BD3F8,sub_003BD3F8,src/main/unsorted/sub_003BD3F8.cpp,c7ca0a3e6bc4372c
 0x003BD4EC,sub_003BD4EC,src/main/generated/fwd_003BD4EC.cpp,c71035f60426d089
@@ -6347,6 +6352,7 @@ where,symbol,source,key
 0x004C893C,sub_004C893C,src/main/generated/tiny_005.cpp,d9638841f30877dc
 0x004C8954,sub_004C8954,src/main/generated/tiny_005.cpp,bfb70e20f6f6dbf4
 0x004C8968,sub_004C8968,src/main/generated/tiny_005.cpp,396bae20aba8ffcb
+0x004C896C,sub_main_004C896C,src/main/autoport/TypedMisc2.cpp,901f7547195f224b
 0x004C8994,sub_004C8994,src/main/unsorted/sub_004C8994.cpp,81a3458895bea0f4
 0x004C899C,sub_004C899C,src/main/unsorted/sub_004C899C.cpp,c12a9fed7136ea86
 0x004C89A4,sub_004C89A4,src/main/unsorted/sub_004C89A4.cpp,38459f2611eaef6e
@@ -6478,6 +6484,7 @@ where,symbol,source,key
 0x004D029C,sub_004D029C,src/main/unsorted/sub_004D029C.cpp,815a68084315783f
 0x004D02A4,sub_004D02A4,src/main/generated/tiny_005.cpp,1c011a9494cb40ed
 0x004D02B4,sub_004D02B4,src/main/generated/tiny_005.cpp,0df2a7a28759ec91
+0x004D03AC,sub_main_004D03AC,src/main/autoport/TypedMisc2.cpp,23c5dd9d245960a5
 0x004D03E4,sub_main_004D03E4,src/main/autoport/main_004D01E0.cpp,2009b007256b1ca7
 0x004D0408,sub_004D0408,src/main/generated/tiny_005.cpp,420cc05a983c5770
 0x004D0424,sub_main_004D0424,src/main/autoport/main_004D0220.cpp,b28f1da8cf764301
@@ -14768,7 +14775,10 @@ DllPhotoViewer:0x000008A8,f_DllPhotoViewer_000008A8,src/DllPhotoViewer/unsorted/
 DllPhotoViewer:0x000008B0,f_DllPhotoViewer_000008B0,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_000008B0.cpp,f556008427bb00cb
 DllPhotoViewer:0x0000090C,f_DllPhotoViewer_0000090C,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_0000090C.cpp,80da654b30aa626e
 DllPhotoViewer:0x00000914,f_DllPhotoViewer_00000914,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_00000914.cpp,916b1c02f8670f10
+DllPhotoViewer:0x0000091C,sub_DllPhotoViewer_0000091C,src/DllPhotoViewer/autoport/PhotoState.cpp,c72d00221a03c44e
 DllPhotoViewer:0x00000964,f_DllPhotoViewer_00000964,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_00000964.cpp,c3b5a0650c8d0056
+DllPhotoViewer:0x0000096C,sub_DllPhotoViewer_0000096C,src/DllPhotoViewer/autoport/PhotoState.cpp,0e86262d8f304979
+DllPhotoViewer:0x000009A4,sub_DllPhotoViewer_000009A4,src/DllPhotoViewer/autoport/PhotoState.cpp,5909363340511afa
 DllPhotoViewer:0x000009C8,sub_DllPhotoViewer_000009C8,src/DllPhotoViewer/autoport/DllPhotoViewer_000009C8.cpp,10ec0f184d0d3247
 DllPhotoViewer:0x000009F8,f_DllPhotoViewer_000009F8,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_000009F8.cpp,72872adeb5aac3ab
 DllPhotoViewer:0x00000A00,f_DllPhotoViewer_00000A00,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_00000A00.cpp,f8e693083680d486
@@ -15436,7 +15446,9 @@ DllSangoZukan:0x0000FABC,f_DllSangoZukan_0000FABC,src/DllSangoZukan/unsorted/f_D
 DllSangoZukan:0x00010860,f_DllSangoZukan_00010860,src/DllSangoZukan/zk/Steps.cpp,c20033842cbbf881
 DllSangoZukan:0x000108B4,f_DllSangoZukan_000108B4,src/DllSangoZukan/unsorted/f_DllSangoZukan_000108B4.cpp,248e819bac95cd80
 DllSangoZukan:0x000108E0,f_DllSangoZukan_000108E0,src/DllSangoZukan/unsorted/f_DllSangoZukan_000108E0.cpp,18a73bf04bb872a4
+DllSangoZukan:0x000128E0,sub_DllSangoZukan_000128E0,src/DllSangoZukan/autoport/ZukanProbe.cpp,ae87466655b6c7e6
 DllSangoZukan:0x00015EC0,f_DllSangoZukan_00015EC0,src/DllSangoZukan/generated/tiny_000.cpp,57f7fea0c35fe5e8
+DllSangoZukan:0x000161D0,sub_DllSangoZukan_000161D0,src/DllSangoZukan/autoport/ZukanProbe.cpp,15b0d9d7955784d5
 DllSangoZukan:0x00018E38,f_DllSangoZukan_00018E38,src/DllSangoZukan/generated/tiny_000.cpp,b7e0fe77457cef1d
 DllSangoZukan:0x000197A0,f_DllSangoZukan_000197A0,src/DllSangoZukan/zk/Misc.cpp,51f18d6068ed1266
 DllSangoZukan:0x0001BB84,f_DllSangoZukan_0001BB84,src/DllSangoZukan/zk/Screens.cpp,69dba8d8567f6197
@@ -16567,6 +16579,7 @@ DllTownmap:0x00003410,f_DllTownmap_00003410,src/DllTownmap/generated/tiny_000.cp
 DllTownmap:0x00003424,f_DllTownmap_00003424,src/DllTownmap/generated/tiny_000.cpp,6d6bad33df54f411
 DllTownmap:0x00003434,_ZN30Unk_DllTownmap_vtable_0000F1A410f_00003434Ev,src/DllTownmap/unsorted/Unk_DllTownmap_vtable_0000F1A4.cpp,13d57a72d18ff0eb
 DllTownmap:0x00003B24,f_DllTownmap_00003B24,src/DllTownmap/unsorted/f_DllTownmap_00003B24.cpp,2b6c763e825b06b0
+DllTownmap:0x00004090,sub_DllTownmap_00004090,src/DllTownmap/autoport/TownmapState.cpp,8d2c2fa3778465de
 DllTownmap:0x0000471C,f_DllTownmap_0000471C,src/DllTownmap/generated/tiny_000.cpp,24a37b4d28e11930
 DllTownmap:0x00004CB4,f_DllTownmap_00004CB4,src/DllTownmap/generated/tiny_000.cpp,4630e62d5b505c80
 DllTownmap:0x00004E24,f_DllTownmap_00004E24,src/DllTownmap/generated/tiny_000.cpp,4c064551cb532aa2
