@@ -25,3 +25,22 @@ u8 Unk_DllBattle_vtable_000E57E0::vf88(s32 a) {
     }
     return field_6CE[a];
 }
+
+//! DllBattle:0x00046490 _ZN29Unk_DllBattle_vtable_000E57E04vf68Ej
+bool Unk_DllBattle_vtable_000E57E0::vf68(u32 a1) {
+    u32 v = vf40(a1);
+    return v == 0x6d || v == 0x6e;
+}
+
+//! DllBattle:0x000464B4 _ZN29Unk_DllBattle_vtable_000E57E04vf69Ej
+bool Unk_DllBattle_vtable_000E57E0::vf69(u32 a1) {
+    u32 v = vf40(a1);
+    return v == 0x67 || v == 0x68;
+}
+
+//! DllBattle:0x00046C5C _ZN29Unk_DllBattle_vtable_000E57E04vf70Ej
+bool Unk_DllBattle_vtable_000E57E0::vf70(u32 a1) {
+    u32 v = vf40(a1);
+    if (v == 0x67) return false;
+    return v == 0x68;
+}

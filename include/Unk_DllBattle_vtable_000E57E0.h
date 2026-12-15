@@ -169,9 +169,9 @@ public:
     virtual u8 vf65();  // slot 65, DllBattle:00046478; the return type is a guess from its code
     virtual u32 vf66();  // slot 66, DllBattle:00047A50
     virtual void vf67();  // slot 67, DllBattle:00047AF4
-    virtual bool vf68();  // slot 68, DllBattle:00046490; the return type is a guess from its code
-    virtual bool vf69();  // slot 69, DllBattle:000464B4; the return type is a guess from its code
-    virtual bool vf70();  // slot 70, DllBattle:00046C5C; the return type is a guess from its code
+    virtual bool vf68(u32 a1);  // slot 68, DllBattle:00046490; the return type is a guess from its code
+    virtual bool vf69(u32 a1);  // slot 69, DllBattle:000464B4; the return type is a guess from its code
+    virtual bool vf70(u32 a1);  // slot 70, DllBattle:00046C5C; the return type is a guess from its code
     virtual bool vf71();  // slot 71, DllBattle:000D1080; the return type is a guess from its code
     virtual u32 vf72();  // slot 72, DllBattle:0003A20C; the return type is a guess from its code
     virtual void vf73();  // slot 73, DllBattle:000D1498
