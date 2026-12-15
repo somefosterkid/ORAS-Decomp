@@ -77,7 +77,9 @@ code.bin 002A4DBC
 code.bin 002AECD8
 code.bin 002B08B4
 code.bin 002C2298
+code.bin 002C3B48
 code.bin 002C3F68
+code.bin 002C4430
 code.bin 002C8A68
 code.bin 002DBED0
 code.bin 002DBEE8

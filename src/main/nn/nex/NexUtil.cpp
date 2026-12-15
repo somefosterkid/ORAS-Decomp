@@ -1,4 +1,5 @@
 #include "types.h"
+#include "nn/nex/RecursiveMutex.h"
 
 extern "C" void sub_00132FC4(void* mutex);
 extern "C" bool sub_00170A28(void* buf, u32 a, u32 b, u16 c);
@@ -33,14 +34,6 @@ struct IntrusiveList {
 
     void InitA();
     void InitB();
-};
-
-struct RecursiveMutex {
-    u32 m_lockObj;     // +0x00
-    void* m_owner;     // +0x04
-    u32 m_lockCount;   // +0x08
-
-    void Unlock();
 };
 
 struct BufferHolder18 {
