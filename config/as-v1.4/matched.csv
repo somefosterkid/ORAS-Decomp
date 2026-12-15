@@ -10506,6 +10506,7 @@ DllContest:0x0000E9E0,f_DllContest_0000E9E0,src/DllContest/unsorted/f_DllContest
 DllContest:0x0000ECC4,f_DllContest_0000ECC4,src/DllContest/unsorted/f_DllContest_0000ECC4.cpp,bbe5cb07f079f240
 DllContest:0x0000EE38,f_DllContest_0000EE38,src/DllContest/generated/tiny_000.cpp,b32a9539bec9444e
 DllContest:0x0000EE3C,f_DllContest_0000EE3C,src/DllContest/unsorted/f_DllContest_0000EE3C.cpp,c2ef0b69799fe017
+DllContest:0x000119C4,f_DllContest_000119C4,src/DllContest/unsorted/Unk_DllContestVtable_000152D0.cpp,5ddef8e66f614f09
 DllContest:0x00011B24,f_DllContest_00011B24,src/DllContest/generated/tiny_000.cpp,35277dea83e7ea29
 DllContest:0x00011C74,f_DllContest_00011C74,src/DllContest/generated/tiny_000.cpp,8b16987f46dc8f07
 DllContest:0x00011C78,f_DllContest_00011C78,src/DllContest/generated/tiny_000.cpp,30ea2767df45b784
