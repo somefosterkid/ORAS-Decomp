@@ -29,6 +29,11 @@ flags = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_s
                                  # object files of config/flagregions.tsv were built this way
 fpreg = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_rtti"
 
+                                 # O2 / fpregO2: the same at -O2 (g6t78): Vec3 copies as ldm {x,y} + ldr z + strd with
+                                 # the copied x forwarded by vmov, float math without vldmia/vstmia merging
+O2 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O2 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
+fpregO2 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O2 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_rtti"
+
 [libraries]                      # the first namespace of a name -> the library it is from
 nn = "sdk"
 nw = "nw"
