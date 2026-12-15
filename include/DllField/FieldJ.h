@@ -41,12 +41,18 @@ public:
 
 struct FieldPad74
 {
-    u8 m_00[0x74];
+    virtual void vfPad();
+    u8 m_04[0x70];
 };
 
+// second base of the host: the game's thunks adjust this by -0x74 and store into the host
 struct FieldIf74
 {
-    u8 m_00[0xc];
+    virtual bool vfSet8d(int, u8 v);
+    virtual bool vfSet89(int, u8 v);
+    virtual bool vfSet80(int, u8 v);
+    virtual bool vfSet91(int, u8 v);
+    u8 m_04[8];
 };
 
 struct FieldHost74 : FieldPad74, FieldIf74
@@ -58,6 +64,10 @@ struct FieldHost74 : FieldPad74, FieldIf74
     u8 m_8d;
     u8 m_8e[3];
     u8 m_91;
+    virtual bool vfSet8d(int, u8 v);
+    virtual bool vfSet89(int, u8 v);
+    virtual bool vfSet80(int, u8 v);
+    virtual bool vfSet91(int, u8 v);
 };
 
 // event slot written at +0xc of an event context (tag pointer, kind, id)
@@ -77,16 +87,31 @@ struct FieldGameSys
     FieldEvMgr* m_8b4;
 };
 
+struct FieldRes;
+
+struct FieldResSlot
+{
+    u32 m_00;
+    FieldRes* m_04;
+};
+
 struct FieldEvCtx
 {
     FieldGameSys* m_00;
-    u8 m_04[8];
+    u8 m_04[4];
+    s32 m_08;
     FieldEvSlot m_0c;
+    u8 m_14[8];
+    FieldResSlot m_1c;
 };
 
 void sub_004E3B48(FieldEvMgr* mgr, FieldGameSys* g);
 
 u16 sub_0048AF80(u32 a);
+void f_DllField_00068264(FieldGameSys* g, FieldRes* r, u32 a);
+void f_DllField_00068164(FieldGameSys* g, FieldRes* r);
+void sub_003FB1B4(FieldGameSys* g, u32 a, u32 b);
+int sub_004CE1BC(FieldGameSys* g);
 
 
 extern const u8 data_000F4930[];
