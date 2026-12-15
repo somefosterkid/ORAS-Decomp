@@ -16493,6 +16493,8 @@ DllStatus:0x0000EB28,f_DllStatus_0000EB28,src/DllStatus/generated/tiny_000.cpp,6
 DllStatus:0x0000EB30,f_DllStatus_0000EB30,src/DllStatus/generated/family_000.cpp,112218ebd92ff063
 DllStatus:0x0000F0AC,f_DllStatus_0000F0AC,src/DllStatus/generated/tiny_000.cpp,7255e791c3d7c82d
 DllStrInput:0x00000904,f_DllStrInput_00000904,src/DllStrInput/generated/twins_000.cpp,cbe691e65ba1d5f4
+DllStrInput:0x00004800,Unk_DllStrInputVtable_00009614::SetMode,src/DllStrInput/unsorted/Unk_DllStrInputVtable_00009614.cpp,d69d7ca0e0193560
+DllStrInput:0x00005380,Unk_DllStrInputVtable_00009614::~Unk_DllStrInputVtable_00009614@D0,src/DllStrInput/unsorted/Unk_DllStrInputVtable_00009614.cpp,26d8a88cfe3ab578
 DllStrInput:0x00006038,sub_DllStrInput_00006038,src/DllStrInput/autoport/DllStrInput_00006038.cpp,010c5a2cc1349d36
 DllStrInput:0x00006284,f_DllStrInput_00006284,src/DllStrInput/generated/tiny_000.cpp,e9743f50ec57c032
 DllStrInput:0x00006958,f_DllStrInput_00006958,src/DllStrInput/generated/tiny_000.cpp,43fa39a6dd5dc63d
