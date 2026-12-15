@@ -7,26 +7,47 @@
 class Unk_main_vtable_005D4C40 {
 public:
     virtual ~Unk_main_vtable_005D4C40();
-    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2, code.bin:004A9C3C; the parameters are a guess from its code (types too)
-    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3, code.bin:004A9D40; the parameters are a guess from its code (types too)
-    virtual void vf4(u32 a1, u32 a2);  // slot 4, code.bin:004A9D9C; the parameters are a guess from its code (types too)
-    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5, code.bin:001FE128; the parameters are a guess from its code (types too)
-    virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6, code.bin:001FEE90; the parameters are a guess from its code (types too)
-    virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7, code.bin:001FE980; the parameters are a guess from its code (types too)
-    virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8, code.bin:001FF000; the parameters are a guess from its code (types too)
-    virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9, code.bin:001FF090; the parameters are a guess from its code (types too)
-    virtual void vf10(u32 a1, u32 a2, u32 a3);  // slot 10, code.bin:001FF114; the parameters are a guess from its code (types too)
-    virtual void vf11(u32 a1, u32 a2, u32 a3);  // slot 11, code.bin:004A9CBC; the parameters are a guess from its code (types too)
-    virtual void vf12(u32 a1, u32 a2);  // slot 12, code.bin:004A9A60; the parameters are a guess from its code (types too)
-    virtual void vf13(u32 a1);  // slot 13, code.bin:004A99E8; the parameters are a guess from its code (types too)
+    virtual s32 vf2(u32 id, u32 a2, u32 a3, void* a4);  // slot 2, code.bin:004A9C3C
+    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3, code.bin:004A9D40
+    virtual void vf4(u32 a1, u32 a2);  // slot 4, code.bin:004A9D9C
+    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5, code.bin:001FE128
+    virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6, code.bin:001FEE90
+    virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7, code.bin:001FE980
+    virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8, code.bin:001FF000
+    // slot 9: (field_4, id, 0, 0, 0, 0)
+    virtual s32 vf9(u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
+    virtual void vf10(u32 a1, u32 a2, u32 a3, u32 a4);  // slot 10, code.bin:001FF114
+    // slot 11: reads n bytes of item "which" into buf
+    virtual s32 vf11(u8* buf, u32 n, u32 which, u32 a4, u32 a5);
+    // slot 12: writes size bytes at data (field_4, id, 0x14)
+    virtual s32 vf12(const void* data, u32 size, u32 a3, u32 id, u32 a5);
+    // slot 13: reads a block (dest, size, out count, field_4, ...)
+    virtual s32 vf13(void* dest, u32 size, s32* outSize, u32 a4, u32 a5, u32 a6);
 
-    // data members, from how the class's functions use this (tools/fields.py)
-    u32 field_4;  // +0x4, a guess: from 1 function
-    u8 field_8;  // +0x8, a guess: from 1 function
-    u8 field_9;  // +0x9, a guess: from 1 function
-    u8 field_A;  // +0xa, a guess: from 1 function
-    u8 field_B;  // +0xb, a guess: from 1 function
-    u8 unk_C[0x870];  // +0xc: nothing seen to use it
+    s32 sub_001FEDB8();  // writes the 0x60 byte block back
+    s32 sub_001FEDFC();
+    s32 Dispatch(u32 id, const u8* data, u32 size);  // code.bin:001FEB60
+
+    // data members, from how the class's functions use this
+    u32 field_4;  // +0x4
+    u8 field_8;  // +0x8
+    u8 field_9;  // +0x9
+    u8 field_A;  // +0xa
+    u8 field_B;  // +0xb
+    u8 unk_C[4];
+    u16 m_magic;  // +0x10
+    u8 unk_12[6];
+    u32 m_count;  // +0x18
+    u8 m_entries[24][16];  // +0x1c
+    u8 m_block[0x40];  // +0x19c
+    u8 m_flag[4];  // +0x1dc
+    u8 unk_1E0[0x1c];
+    u16 m_h1fc;  // +0x1fc
+    u8 unk_1FE[0x1ae];
+    u16 m_h3ac;  // +0x3ac
+    u8 unk_3AE[0x1ae];
+    u16 m_h55c;  // +0x55c
+    u8 unk_55E[0x31e];
     u32 field_87C;  // +0x87c, a guess: from 1 function
     u32 field_880;  // +0x880, a guess: from 1 function
     u32 field_884;  // +0x884, a guess: from 1 function
