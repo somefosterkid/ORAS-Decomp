@@ -217,3 +217,77 @@ void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n) {
     o->m_48 = (Unk_main_Elem28 *)sub_00123574(n * sizeof(Unk_main_Elem28), h->m_4);
     sub_0015EBE0(o->m_48, o->m_44 * sizeof(Unk_main_Elem28));
 }
+
+extern u32 sub_0016B670(void *, u32);
+extern f32 sub_004C8B20(void *, u32);
+extern f32 sub_004C8E40(void *, u32);
+extern void sub_0011DA70(void *, u32, u32);
+extern void sub_0014EA9C(u32, u32, u32);
+extern u32 sub_004C7224(void *, void *);
+extern void sub_00371F80(void *);
+extern void sub_003A6B3C(void *);
+
+//! 0x00365388 sub_00365388
+void sub_00365388(Unk_main_Pair2 *o) {
+    for (u32 i = 0; i < 2; i++) {
+        if (o->m_p[i] != 0) {
+            o->m_p[i]->vf1();
+            o->m_p[i] = 0;
+        }
+    }
+}
+
+//! 0x003631FC sub_003631FC
+void sub_003631FC(Unk_main_0036527Obj *o) {
+    for (u32 i = 0; i < o->m_count; i++) {
+        if (o->m_rows[i].m_pane != 0)
+            sub_00371F80(o->m_rows[i].m_pane);
+    }
+}
+
+//! 0x00365460 sub_00365460
+f32 sub_00365460(void *unused, void *h, u32 id) {
+    if (sub_0016B670(h, id) == 0)
+        return 0.0f;
+    return sub_004C8B20(h, id);
+}
+
+//! 0x00365568 sub_00365568
+f32 sub_00365568(void *unused, void *h, u32 id) {
+    if (sub_0016B670(h, id) == 0)
+        return 0.0f;
+    return sub_004C8E40(h, id);
+}
+
+//! 0x003652A0 sub_003652A0
+void sub_003652A0(void *unused, void *h, u32 id, u32 v) {
+    if (sub_0016B670(h, id) != 0)
+        sub_0011DA70(h, id, v);
+}
+
+//! 0x00365424 sub_00365424
+void sub_00365424(void *unused, void *h, u32 id) {
+    Unk_main_LytPane *p = sub_004C9138(h, id);
+    if (p != 0) {
+        p->m_b7 &= 0xfe;
+        return;
+    }
+    sub_0014EA9C(0, 0, 0);
+}
+
+//! 0x00367270 sub_00367270
+u32 sub_00367270(Unk_main_Quad *o) {
+    if (sub_004C7224(o->m_0, o->m_4) != 0 && sub_004C7224(o->m_0, &o->m_c) != 0)
+        return 1;
+    return 0;
+}
+
+//! 0x003627CC sub_003627CC
+void sub_003627CC(Unk_main_0036Cleanup *o) {
+    if (o->m_34 != 0) {
+        sub_003A6B3C(o->m_34);
+        if (o->m_34 != 0)
+            o->m_34->vf1();
+        o->m_34 = 0;
+    }
+}

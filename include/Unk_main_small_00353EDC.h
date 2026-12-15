@@ -186,4 +186,45 @@ struct Unk_main_ArrHolder {
 void sub_00364E2C(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n);
 void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n);
 
+class Unk_main_Deletable {
+public:
+    virtual void vf0();
+    virtual void vf1();
+};
+struct Unk_main_Pair2 {
+    Unk_main_Deletable *m_p[2];
+};
+void sub_00365388(Unk_main_Pair2 *o);
+
+struct Unk_main_0036527Obj {
+    u8 m_unk0[0x1c];
+    Unk_main_LytRow *m_rows;
+    u32 m_count;
+};
+void sub_003631FC(Unk_main_0036527Obj *o);
+
+f32 sub_00365460(void *unused, void *h, u32 id);
+f32 sub_00365568(void *unused, void *h, u32 id);
+void sub_003652A0(void *unused, void *h, u32 id, u32 v);
+void sub_00365424(void *unused, void *h, u32 id);
+
+struct Unk_main_Pt3 {
+    u8 m_unk0[4];
+    u32 m_4;
+    u8 m_unk8[4];
+    u32 m_c;
+};
+struct Unk_main_Quad {
+    void *m_0;
+    u32 m_4[2];
+    u32 m_c;
+};
+u32 sub_00367270(Unk_main_Quad *o);
+
+struct Unk_main_0036Cleanup {
+    u8 m_unk0[0x34];
+    Unk_main_Deletable *m_34;
+};
+void sub_003627CC(Unk_main_0036Cleanup *o);
+
 #endif
