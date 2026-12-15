@@ -10780,7 +10780,8 @@ DllField:0x000C55F8,_ZN15Unk_FieldHold20ILi23EED0Ev,src/DllField/field/Hold20.cp
 DllField:0x000C5630,_ZN15Unk_FieldHold20ILi23EED1Ev,src/DllField/field/Hold20.cpp,bd5046b4931c2c74
 DllField:0x000C5CE8,_ZN15Unk_FieldHold20ILi24EED0Ev,src/DllField/field/Hold20.cpp,c6e618b73c1da2b0
 DllField:0x000C5D20,_ZN15Unk_FieldHold20ILi24EED1Ev,src/DllField/field/Hold20.cpp,ddbcf7c300a59155
-DllField:0x000C5E20,f_DllField_000C5E20,src/DllField/unsorted/f_DllField_000C5E20.cpp,636a50d7f48c4596
+DllField:0x000C5D54,f_DllField_000C5D54,src/DllField/unsorted/f_DllField_000C5E20.cpp,bdf615ec6177464c
+DllField:0x000C5E20,f_DllField_000C5E20,src/DllField/unsorted/f_DllField_000C5E20.cpp,c56dc5098ab40739
 DllField:0x000C5EF8,Unk_DllField_vtable_0010B040D0Ev,src/DllField/unsorted/Unk_DllField_vtable_0010B040.cpp,7bd10de7b7575d8f
 DllField:0x000C5F30,Unk_DllField_vtable_0010B040D2Ev,src/DllField/unsorted/Unk_DllField_vtable_0010B040.cpp,8c9ca9bc444cdd20
 DllField:0x000C6188,f_DllField_000C6188,src/DllField/misc/FieldA6b.cpp,dc8f01b24ca6b3e2

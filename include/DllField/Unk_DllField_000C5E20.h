@@ -9,7 +9,7 @@ struct Unk_DllField_000C5E20_A {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual u32 vf3(u32 value);
     virtual void vf4(u32 value);
 };
 
@@ -17,6 +17,7 @@ struct Unk_DllField_000C5E20 {
     u8 unk_0[0x2C];
     Unk_DllField_000C5E20_A* m_a;
     void f_DllField_000C5E20(u32 value);
+    u32 f_DllField_000C5D54(u32 value);
 };
 
 #endif
