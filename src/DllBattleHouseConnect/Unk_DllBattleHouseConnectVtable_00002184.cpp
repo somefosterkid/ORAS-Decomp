@@ -112,3 +112,44 @@ void Unk_DllBattleHouseConnectVtable_00002184::vf15(const Unk_HcMsg* msg, int si
         m_valueF8 = 0;
     }
 }
+
+// not matching yet: 3 words, register choice of the two id loads (a in r1/b in r2)
+//! DllBattleHouseConnect:0x00000934 _ZN40Unk_DllBattleHouseConnectVtable_000021848State934Ev
+u32 Unk_DllBattleHouseConnectVtable_00002184::State934() {
+    if (!f_DllBattleHouseConnect_00000200(m_session, 1)) {
+        return 7;
+    }
+    Unk_HcOwner* o = m_owner;
+    u32 flag = 0x1000A0;
+    u32 zero = 0;
+    if (o->m_mode == 0) {
+        Unk_HcPacket* p = m_bufEC;
+        if (p->m_head.m_value20 != 0) {
+            *o->m_result = 4;
+            f_DllBattleHouseConnect_00000190(m_session);
+            return 10;
+        }
+        if ((p->m_head.m_value24 != 0 && p->m_head.m_value2C > 0x1B) || p->m_head.m_value2C < 0x1A) {
+            *o->m_result = 5;
+            f_DllBattleHouseConnect_00000190(m_session);
+            return 10;
+        }
+        Unk_HcPacketId* a = &p->m_idPart;
+        Unk_HcPacketId* b = &m_bufE8->m_idPart;
+        if (b->m_id == a->m_id) {
+            Unk_HcDest* d = o->m_dest;
+            f_DllBattleHouseConnect_00000208(d->m_dataC, p->m_head.m_data30);
+            d->m_id = a->m_id;
+            d->m_value8 = p->m_head.m_value28;
+            f_DllBattleHouseConnect_00000210(d->m_target, p);
+        } else {
+            *o->m_result = 3;
+            f_DllBattleHouseConnect_00000190(m_session);
+            return 10;
+        }
+    }
+    f_DllBattleHouseConnect_00000218(m_peer);
+    f_DllBattleHouseConnect_00000220(flag, 0, 0xFFFFFFFF, 0);
+    *m_owner->m_result = zero;
+    return 8;
+}

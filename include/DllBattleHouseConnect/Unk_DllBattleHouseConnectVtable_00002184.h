@@ -40,10 +40,41 @@ struct Unk_HcPeer {
     u32 m_value10;
 };
 
+// the packet's tail: the byte at +0x1C is read as an id, the words after it as a header
+struct Unk_HcPacketId {
+    u8 unk_0[0x1C];
+    s8 m_id;          // +0x1C
+};
+struct Unk_HcPacketHead {
+    u8 unk_0[0x20];
+    u32 m_value20;
+    u32 m_value24;
+    u32 m_value28;
+    u32 m_value2C;
+    u8 m_data30[4];
+};
+
+struct Unk_HcPacket {
+    u8 unk_0[0x600];
+    union {
+        Unk_HcPacketId m_idPart;
+        Unk_HcPacketHead m_head;
+    };
+};
+
+struct Unk_HcDest {
+    void* m_target;   // +0x00
+    u8 m_id;          // +0x04
+    u8 unk_5[3];
+    u32 m_value8;
+    void* m_dataC;    // +0x0C
+};
+
 // the owner at +0x40
 struct Unk_HcOwner {
-    u32* m_state;     // +0x00 (read through +0x10 elsewhere)
-    u32 unk_4[3];
+    void* m_unk0;
+    Unk_HcDest* m_dest;  // +0x04
+    u32 unk_8[2];
     u32* m_result;    // +0x10
     u8 m_flag14;
     u8 unk_15[3];
@@ -114,6 +145,12 @@ u32 f_DllBattleHouseConnect_00000230(Unk_HcLink* l);
 bool f_DllBattleHouseConnect_00000238(Unk_HcLink* l, u32 a, void* b, u32 c, u16* d);
 void f_DllBattleHouseConnect_00000240(Unk_HcSession* s, u32 a);
 bool f_DllBattleHouseConnect_00000248(Unk_HcLink* l, void* b, u32 c);
+bool f_DllBattleHouseConnect_00000200(Unk_HcSession* s, u32 a);
+void f_DllBattleHouseConnect_00000190(Unk_HcSession* s);
+void f_DllBattleHouseConnect_00000208(void* dst, const void* src);
+void f_DllBattleHouseConnect_00000210(void* dst, Unk_HcPacket* pkt);
+void f_DllBattleHouseConnect_00000218(Unk_HcPeer* p);
+void f_DllBattleHouseConnect_00000220(u32 a, u32 b, u32 c, u32 d);
 
 struct Unk_DllBattleHouseConnectVtable_00002184 : Unk_DllBattleHouseConnectVtable_00002164,
                                                   Unk_HcIfaceA,
@@ -139,6 +176,7 @@ struct Unk_DllBattleHouseConnectVtable_00002184 : Unk_DllBattleHouseConnectVtabl
     u32 StateA74();
     u32 State670();
     u32 State560();
+    u32 State934();
 
     Unk_HcMember m_member28;
     Unk_HcOwner* m_owner;      // +0x40
@@ -165,8 +203,8 @@ struct Unk_DllBattleHouseConnectVtable_00002184 : Unk_DllBattleHouseConnectVtabl
     u32 m_curLo;              // +0xC0
     u32 m_curHi;
     Unk_HcId m_ids[4];        // +0xC8
-    void* m_bufE8;
-    void* m_bufEC;
+    Unk_HcPacket* m_bufE8;
+    Unk_HcPacket* m_bufEC;
     Unk_HcSession* m_session;  // +0xF0
     u32 m_index;               // +0xF4
     u8 m_valueF8;
