@@ -5,3 +5,5 @@ _ZN21Unk_DllKawaigari_BaseD1Ev = code.bin:0x003AF998
 _ZN21Unk_DllKawaigari_BaseD2Ev = code.bin:0x003AF998
 _ZN24Unk_main_vtable_005DE8D4C1EPv = code.bin:0x003B59E4
 _ZN24Unk_main_vtable_005DE8D4C2EPv = code.bin:0x003B59E4
+_ZN20Unk_main_Sub003B68C0D1Ev = code.bin:0x003B68C0
+_ZN21Unk_main_Sub003B68C0D1Ev = code.bin:0x003B68C0
