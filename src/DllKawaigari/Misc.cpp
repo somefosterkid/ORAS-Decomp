@@ -5,13 +5,6 @@ u32 f_DllKawaigari_000234EC(u32);
 u32 sub_0039DE78(u32, u32, u32, u32, u32, u32);
 u32 sub_002FE468(u8*);
 
-//! DllKawaigari:0x000234DC f_DllKawaigari_000234DC
-s32 f_DllKawaigari_000234DC(s32 x)
-{
-    if (x < 0) return 0;
-    return 32;
-}
-
 //! DllKawaigari:0x0000D9F0 f_DllKawaigari_0000D9F0
 u8 f_DllKawaigari_0000D9F0(u8* p, u32 i)
 {

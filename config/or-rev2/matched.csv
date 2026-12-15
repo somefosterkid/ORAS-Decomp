@@ -5573,6 +5573,7 @@ where,symbol,source,key
 0x00481010,_ZN29Unk_DllBattle_vtable_000E625C4vf51Ejf,src/main/unsorted/Unk_DllBattle_vtable_000E625C_slots.cpp,c47a666f11f52b35
 0x00482204,sub_00482204,src/main/unsorted/sub_00482204.cpp,08cc2b98ee621150
 0x0048220C,sub_0048220C,src/main/generated/tiny_004.cpp,86b7b0eb85e33ff4
+0x00482280,sub_00482280,src/DllBattle/unsorted/Unk_DllBattle_000E625C_Timer.cpp,08259ab185c7309b
 0x004822CC,sub_main_004822CC,src/main/autoport/main_004820C8.cpp,15d04d7f252e71fb
 0x004824E8,sub_main_004824E8,src/main/autoport/main_004822E4.cpp,9660824a42fb9419
 0x0048252C,sub_0048252C,src/main/generated/family_007.cpp,f1a9c9d0990bf1dc
