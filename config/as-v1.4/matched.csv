@@ -3676,6 +3676,9 @@ where,symbol,source,key
 0x003B6E30,sub_003B6E30,src/main/generated/tiny_003.cpp,249cd59460b4ab50
 0x003B70D0,sub_003B70D0,src/main/generated/tiny_003.cpp,0013ed4b81df692e
 0x003B7400,sub_003B7400,src/main/generated/tiny_003.cpp,28c83076cda9e123
+0x003B7428,sub_003B7428,src/main/item_tm_range.cpp,faf0f1a3d9675ea0
+0x003B7488,sub_003B7488,src/main/item_tm_range.cpp,18a48041e6d18a8f
+0x003B74C4,sub_003B74C4,src/main/item_tm_range.cpp,0f5322812ecec05b
 0x003B759C,sub_003B759C,src/main/generated/tiny_003.cpp,522443b740d5aa64
 0x003B75B4,sub_003B75B4,src/main/generated/tiny_003.cpp,4e749b885abf746a
 0x003B75DC,sub_003B75DC,src/main/unsorted/sub_003B75DC.cpp,95cbb0f210158d04
