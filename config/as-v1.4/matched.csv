@@ -2501,6 +2501,7 @@ where,symbol,source,key
 0x00329C48,_ZN2nw3lyt13TexCoordArray5ResetEv,src/main/nw/lyt/Material.cpp,a89f123d88e56fa9
 0x00329E70,_ZN2nw3lyt6Drawer8DrawQuadEPKNS0_5Vec2fES4_,src/main/nw/lyt/Material.cpp,05c2edc3d82bbe7a
 0x00329F7C,_ZN2nw3lyt18EqualsMaterialNameEPKcS2_,src/main/nw/lyt/Material.cpp,afd0c3b434a0a21b
+0x00329F98,_ZN24Unk_main_vtable_005DBE2012ForEachChildEPv,src/main/Unk_main_vtable_005DBE20.cpp,db860863ba07d626
 0x0032A20C,sub_0032A20C,src/main/generated/tiny_002.cpp,d09f3fe858739764
 0x0032A228,sub_0032A228,src/main/generated/tiny_002.cpp,6a4ce289b9f697d7
 0x0032A248,sub_0032A248,src/main/generated/tiny_002.cpp,f5bbb88ec5cfb697
