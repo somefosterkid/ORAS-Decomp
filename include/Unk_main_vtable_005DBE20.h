@@ -1,0 +1,64 @@
+#ifndef UNK_MAIN_VTABLE_005DBE20_H
+#define UNK_MAIN_VTABLE_005DBE20_H
+
+#include "types.h"
+
+struct Unk_main_005DBE20_Node {
+    Unk_main_005DBE20_Node* m_next;
+    Unk_main_005DBE20_Node* m_prev;
+    void* m_item;
+    u16 m_flags;
+    u8 m_active;
+};
+
+// A circular list: a count, then the end node (next/prev only).
+struct Unk_main_005DBE20_List {
+    u32 m_count;
+    Unk_main_005DBE20_Node m_end;
+};
+
+struct Unk_main_005DBE20_Child {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3(void* arg);
+};
+
+// Only the offsets are the game's.
+class Unk_main_vtable_005DBE20 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual u32 GetChildCount();
+    virtual Unk_main_005DBE20_Child* GetChild(u32 i);
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void ForEachChild(void* arg);        // slot 21
+    virtual Unk_main_005DBE20_Node* FindNode(void* item);   // slot 22
+    virtual Unk_main_005DBE20_Node* FindNodeByKey(const u32* key);   // slot 23
+
+    u8 unk_04[0x18];
+    Unk_main_005DBE20_List m_list;
+};
+
+void sub_00126174(Unk_main_005DBE20_List* list);   // code.bin:00126174, bx lr
+void sub_0032A008(Unk_main_005DBE20_List* list, void* arg);   // code.bin:0032A008, follows 00329F98
+
+void sub_00165F10(Unk_main_005DBE20_List* list);   // code.bin:00165F10
+
+#endif
