@@ -1,6 +1,6 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	19	19	1392	0	0	0	0
-DllBag	25	25	404	0	0	0	0
+DllBag	26	26	468	0	0	0	0
 DllBattle	1880	1878	63504	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	439	439	13104	0	0	0	0

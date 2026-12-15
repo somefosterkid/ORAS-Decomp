@@ -7814,6 +7814,7 @@ DllBag:0x00014368,Unk_DllBag_vtable_00015D48D0Ev,src/DllBag/unsorted/Unk_DllBag_
 DllBag:0x000143A0,Unk_DllBag_vtable_00015D48D2Ev,src/DllBag/unsorted/Unk_DllBag_vtable_00015D48.cpp,0dd2c9ab7b18beab
 DllBag:0x000143D4,f_DllBag_000143D4,src/DllBag/unsorted/f_DllBag_000143D4.cpp,18305028dfd9c882
 DllBag:0x000143DC,f_DllBag_000143DC,src/DllBag/unsorted/f_DllBag_000143DC.cpp,b0413b711ca4e3d4
+DllBag:0x000143E4,f_DllBag_000143E4,src/DllBag/unsorted/f_DllBag_000143E4.cpp,78a8efb7b4de6286
 DllBag:0x000145AC,f_DllBag_000145AC,src/DllBag/generated/tiny_000.cpp,c446d4a50b6032b2
 DllBattle:0x00002168,f_DllBattle_00002168,src/DllBattle/unsorted/f_DllBattle_00002168.cpp,a617be4fef01e594
 DllBattle:0x00002188,sub_DllBattle_00002188,src/DllBattle/autoport/DllBattle_00002118.cpp,37e98a5ddb043938
