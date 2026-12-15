@@ -9,11 +9,20 @@ extern void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
 
 struct BtlScriptSlot {
     void* m_obj0;
-    u8 unk_4[0xC];
+    u8 unk_4[0xA];
+    u16 m_h0e;
     u16 m_h10;
     u16 m_h12;
     u16 m_h14;
-    u8 unk_16[0x1F2];
+    u8 unk_16[0xEA];
+    u8 m_b100[11];
+    u8 unk_10b[0x43];
+    u16 m_h14e;
+    u16 m_h150;
+    u8 unk_152[0x17];
+    u8 m_bits169[3];
+    u8 m_bits16c[4];
+    u8 unk_170[0x98];
     u16 m_h208;
 };
 
@@ -44,6 +53,14 @@ struct BtlScriptCmd {
     bool f_DllBattle_00007B38(u32 a, const u32* args);
     bool f_DllBattle_0000CFFC(u32 a, const u32* args);
     bool f_DllBattle_00008DD8(u32 a, const u32* args);
+    bool f_DllBattle_0000C7A4(u32 a, const u32* args);
+    bool f_DllBattle_0000DE98(u32 a, const u32* args);
+    bool f_DllBattle_00009D18(u32 a, const u32* args);
+    bool f_DllBattle_00009DFC(u32 a, const u32* args);
+    bool f_DllBattle_0000B4A8(u32 a, const u32* args);
+    bool f_DllBattle_00007AC0(u32 a, const u32* args);
+    bool f_DllBattle_0000C9D4(u32 a, const u32* args);
+    bool f_DllBattle_0000C954(u32 a, const u32* args);
 };
 
 #endif

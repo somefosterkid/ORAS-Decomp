@@ -43,3 +43,90 @@ bool BtlScriptCmd::f_DllBattle_00008DD8(u32 a, const u32* args) {
     f_DllBattle_0002A904(m_ctx->slot(args[0] & 0xff));
     return true;
 }
+
+//! DllBattle:0x0000C7A4 f_DllBattle_0000C7A4
+bool BtlScriptCmd::f_DllBattle_0000C7A4(u32 a, const u32* args) {
+    u8 idx = args[0];
+    BtlScriptSlot* s = m_ctx->slot(idx);
+    s->m_h14 = args[1];
+    s->m_h12 = 0;
+    return true;
+}
+
+//! DllBattle:0x0000DE98 f_DllBattle_0000DE98
+bool BtlScriptCmd::f_DllBattle_0000DE98(u32 a, const u32* args) {
+    u8 idx = args[0];
+    BtlScriptSlot* s = m_ctx->slot(idx);
+    s->m_h14e = (u8)args[1];
+    return true;
+}
+
+//! DllBattle:0x00009D18 f_DllBattle_00009D18
+bool BtlScriptCmd::f_DllBattle_00009D18(u32 a, const u32* args) {
+    u8 idx = args[0];
+    BtlScriptSlot* s = m_ctx->slot(idx);
+    s->m_b100[4] = 6;
+    s->m_b100[5] = 6;
+    s->m_b100[6] = 6;
+    s->m_b100[7] = 6;
+    s->m_b100[8] = 6;
+    s->m_b100[9] = 6;
+    s->m_b100[10] = 6;
+    return true;
+}
+
+//! DllBattle:0x00009DFC f_DllBattle_00009DFC
+bool BtlScriptCmd::f_DllBattle_00009DFC(u32 a, const u32* args) {
+    u16 v = args[1];
+    u8 idx = args[0];
+    BtlScriptSlot* s = m_ctx->slot(idx);
+    if (v == 0) {
+        v = 1;
+    }
+    s->m_h150 = v;
+    return true;
+}
+
+//! DllBattle:0x0000B4A8 f_DllBattle_0000B4A8
+bool BtlScriptCmd::f_DllBattle_0000B4A8(u32 a, const u32* args) {
+    u8 idx = args[0];
+    BtlScriptSlot* s = m_ctx->slot(idx);
+    u8 v = args[1];
+    if (s->m_b100[0] != v && s->m_b100[1] != v) {
+        s->m_b100[2] = v;
+    }
+    return true;
+}
+
+//! DllBattle:0x00007AC0 f_DllBattle_00007AC0
+bool BtlScriptCmd::f_DllBattle_00007AC0(u32 a, const u32* args) {
+    u8 idx = args[0];
+    BtlScriptSlot* s = m_ctx->slot(idx);
+    s->m_h10 = s->m_h10 + args[1];
+    if (s->m_h10 > s->m_h0e) {
+        s->m_h10 = s->m_h0e;
+    }
+    return true;
+}
+
+//! DllBattle:0x0000C9D4 f_DllBattle_0000C9D4
+bool BtlScriptCmd::f_DllBattle_0000C9D4(u32 a, const u32* args) {
+    u8 idx = args[0];
+    BtlScriptSlot* s = m_ctx->slot(idx);
+    u8 bit = args[1];
+    u32 one = 1;
+    u8* p = s->m_bits16c;
+    p[bit >> 3] = p[bit >> 3] | (one << (bit & 7));
+    return one;
+}
+
+//! DllBattle:0x0000C954 f_DllBattle_0000C954
+bool BtlScriptCmd::f_DllBattle_0000C954(u32 a, const u32* args) {
+    u8 idx = args[0];
+    BtlScriptSlot* s = m_ctx->slot(idx);
+    u8 bit = args[1];
+    u32 one = 1;
+    u8* p = s->m_bits169;
+    p[bit >> 3] = p[bit >> 3] | (one << (bit & 7));
+    return one;
+}
