@@ -75,6 +75,7 @@ where,symbol,source,key
 0x00111E68,sub_00111E68,src/main/generated/tiny_000.cpp,20941ee3c04ecbf8
 0x00111E88,sub_00111E88,src/main/generated/tiny_000.cpp,550cb2bea45fdc73
 0x00111EAC,sub_00111EAC,src/main/generated/tiny_000.cpp,91abfe0879533329
+0x00111EB8,_ZN15Unk_Releaser64410TryReleaseEv,src/main/Releasers.cpp,2157be9926a20d7f
 0x00111F68,sub_00111F68,src/main/generated/fwd_00111F68.cpp,52eb0e2e6f05f68b
 0x00112020,sub_00112020,src/main/generated/tiny_000.cpp,87e0a0241be15ad2
 0x00112044,sub_00112044,src/main/unsorted/sub_00112044.cpp,2828b8cd2a586ef5
@@ -130,6 +131,7 @@ where,symbol,source,key
 0x0011C348,sub_0011C348,src/main/generated/tiny_000.cpp,b717f5542bc9b210
 0x0011C440,sub_0011C440,src/main/generated/tiny_000.cpp,6a6ed4197af61ba5
 0x0011C448,sub_0011C448,src/main/generated/tiny_001.cpp,25ae88dc54660e59
+0x0011C758,_ZN14Unk_Releaser1010TryReleaseEv,src/main/Releasers.cpp,b0269ea8437622fb
 0x0011C834,sub_0011C834,src/main/generated/tiny_000.cpp,98c4466028ef0d5b
 0x0011CC0C,sub_0011CC0C,src/main/generated/tiny_000.cpp,73fd1b1723c0220d
 0x0011CC40,sub_0011CC40,src/main/generated/tiny_000.cpp,81dddef0bfd9bf80
