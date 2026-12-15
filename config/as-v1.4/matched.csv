@@ -2355,11 +2355,13 @@ where,symbol,source,key
 0x0031FE0C,sub_0031FE0C,src/main/generated/fwd_0031FE0C.cpp,3a6631726d013a69
 0x00320228,sub_00320228,src/main/generated/fwd_00320228.cpp,38511c93d0e68db3
 0x00320800,sub_00320800,src/main/generated/tiny_002.cpp,0e81e9ff5e074edf
+0x00320A78,_ZN13Unk_DListHead8PushBackEP13Unk_DListItem,src/main/DListOwner.cpp,bac33c07c95a6ece
 0x00320AF0,sub_00320AF0,src/main/generated/tiny_002.cpp,ebe943712452955d
 0x00320B70,sub_00320B70,src/main/generated/tiny_002.cpp,b43fe2a3f31fb2e3
 0x00320E54,Unk_main_vtable_005DBDACD0Ev,src/main/unsorted/Structors.cpp,883508350bfbc125
 0x00320E58,sub_00320E58,src/main/generated/tiny_002.cpp,9638369af166b912
 0x00320F44,sub_00320F44,src/main/generated/tiny_002.cpp,fe947ecbb24d3602
+0x00322228,_ZN14Unk_DListOwner6RemoveEP13Unk_DListItem,src/main/DListOwner.cpp,cafba22417c28561
 0x00322248,sub_00322248,src/main/generated/tiny_002.cpp,8b1afecf82fcddb0
 0x00322628,_ZN2nw3lyt4Pane12SetTranslateEPK4Vec3,src/main/nw/lyt/Layout.cpp,40bed239835742d4
 0x003226DC,_ZN2nw3lyt4Pane15SetColorElementEjh,src/main/nw/lyt/Layout.cpp,b535d0dbf6fd0175
