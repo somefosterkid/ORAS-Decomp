@@ -159,3 +159,44 @@ u32 Unk_Table44::GetA(u32 i) const {
 }
 
 // Not matched: Unk_Entries38::Clear (0x409524) and SetState (0x409278): game uses this+i*64 as the store base register (r0<->r1) after 5 tries.
+
+#include "Unk_Bytes28.h"
+#include "Unk_Pair04.h"
+#include "Unk_Busy9F8.h"
+
+//! 0x004028AC _ZN11Unk_Bytes283SetEhiii
+void Unk_Bytes28::Set(u8 a, s32 b, s32 c, s32 d) {
+    m_28 = a;
+    if (b >= 0) {
+        m_29 = b;
+    }
+    if (c >= 0) {
+        m_2a = c;
+    }
+    if (d >= 0) {
+        m_2b = d;
+    }
+}
+
+//! 0x0040F604 _ZN10Unk_Pair043SetEjj
+void Unk_Pair04::Set(u32 a, u32 b) {
+    if (a != 0 && b != 0) {
+        m_04 = a;
+        m_08 = b;
+    } else {
+        m_04 = 0;
+        m_08 = 0;
+    }
+}
+
+//! 0x003F979C _ZN11Unk_Busy9F810TryReleaseEv
+bool Unk_Busy9F8::TryRelease() {
+    if (m_9f8 == 0) {
+        return true;
+    }
+    if (m_9fc == 0) {
+        m_9f8 = 0;
+        return true;
+    }
+    return false;
+}
