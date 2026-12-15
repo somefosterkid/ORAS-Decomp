@@ -3938,6 +3938,7 @@ where,symbol,source,key
 0x004028AC,_ZN11Unk_Bytes283SetEhiii,src/main/unsorted/Chunk3F446C.cpp,471b776969184834
 0x004028D0,sub_004028D0,src/main/unsorted/sub_004028D0.cpp,2ced226f00379b90
 0x004028D8,sub_004028D8,src/main/generated/tiny_003.cpp,031be73f013a0e44
+0x004028F4,_ZN14Unk_Counter0A84StepEv,src/main/unsorted/Unk_Counter0A8.cpp,8437773035c06e7b
 0x0040292C,sub_0040292C,src/main/generated/tiny_003.cpp,41395d562c70fbde
 0x00402948,sub_00402948,src/main/generated/tiny_003.cpp,0191b6a7c1bfadf4
 0x00402A1C,sub_00402A1C,src/main/generated/tiny_003.cpp,7a9c9a7824ded94c
@@ -3945,6 +3946,7 @@ where,symbol,source,key
 0x00402D1C,_ZN13Unk_Counter0C10AddClampedEj,src/main/unsorted/Chunk3F446C.cpp,c62ba8fa0bfcf1a6
 0x00402D40,sub_00402D40,src/main/unsorted/sub_00402D40.cpp,3366e2b28778a648
 0x00402D48,sub_00402D48,src/main/generated/tiny_003.cpp,e563e1178f514a3e
+0x00402D54,_ZNK12Unk_Handle007IsReadyEv,src/main/unsorted/Unk_Handle00.cpp,47fb1bc6f87b5c65
 0x004031B8,sub_004031B8,src/main/unsorted/Pred3F446C_g6w77.cpp,094853ac062d4cab
 0x004031CC,sub_004031CC,src/main/generated/tiny_003.cpp,a09900cfc3a17359
 0x004031D8,sub_004031D8,src/main/unsorted/Map3F446C_g6w77.cpp,3a7e2c447e3a88d1
@@ -3978,6 +3980,7 @@ where,symbol,source,key
 0x004037D4,sub_004037D4,src/main/unsorted/Pred3F446C_g6w77.cpp,a62ad061b200cbca
 0x004037E8,sub_004037E8,src/main/unsorted/Chunk3F446C.cpp,f263c74634c7e084
 0x00403818,sub_00403818,src/main/unsorted/Chunk3F446C.cpp,54978b21982b2784
+0x0040384C,sub_0040384C,src/main/unsorted/PackedKinds.cpp,ba96712785ce83d3
 0x00403894,sub_00403894,src/main/unsorted/Chunk3F446C.cpp,b1b3d27a3191eb9f
 0x004038C4,sub_004038C4,src/main/unsorted/Pred3F446C_g6w77.cpp,9d3a0c2c6f1dd2cf
 0x004038D8,sub_004038D8,src/main/unsorted/Pred3F446C_g6w77.cpp,fd2097ae6add0458
@@ -4055,17 +4058,24 @@ where,symbol,source,key
 0x00408E74,sub_00408E74,src/main/generated/tiny_003.cpp,238ffbd438752722
 0x00408E8C,sub_00408E8C,src/main/unsorted/sub_00408E8C.cpp,3141c5b88e19dc0b
 0x00409030,_ZN10Unk_Take114TakeEv,src/main/unsorted/Obj2_3F446C_g6w77.cpp,e4d834ff00316437
+0x00409278,_ZN13Unk_Entries3812SetFlagStateEjb,src/main/unsorted/Unk_Entries38.cpp,04db297e64fd3b00
 0x004092A8,sub_004092A8,src/main/generated/tiny_003.cpp,4d1fda59f7cf99d2
 0x004092B8,sub_004092B8,src/main/generated/tiny_003.cpp,4c7be81e52f05b48
+0x004092C8,_ZNK12Unk_Flags15C5IsBitEi,src/main/unsorted/Unk_Flags15C.cpp,eb4f9dae9d9d2d43
 0x004092DC,sub_004092DC,src/main/unsorted/sub_004092DC.cpp,d375c43bfad7f579
 0x004092E4,sub_004092E4,src/main/unsorted/sub_004092E4.cpp,d316a8b94c817284
+0x004092EC,_ZN12Unk_Flags15C11SetField162Ejj,src/main/unsorted/Unk_Flags15C.cpp,1c5a20eaf9512181
 0x00409308,sub_00409308,src/main/generated/tiny_003.cpp,6b3679227a06dc04
+0x00409318,_ZN12Unk_Flags15C8ClearBitEi,src/main/unsorted/Unk_Flags15C.cpp,340ffc95dae42ddb
 0x0040932C,sub_0040932C,src/main/unsorted/sub_0040932C.cpp,a9aa628cdb046dd3
 0x004093A8,_ZN12Unk_Flags15C6SetBitEiii,src/main/unsorted/Chunk3F446C.cpp,834ffc125f2726aa
+0x00409524,_ZN13Unk_Entries3810ClearStateEj,src/main/unsorted/Unk_Entries38.cpp,f42512ec4c0fd555
 0x0040954C,sub_0040954C,src/main/generated/tiny_003.cpp,e2486db375d7b654
+0x00409980,Unk_main_vtable_005DF66CD1Ev,src/main/unsorted/Unk_main_vtable_005DF66C.cpp,1557a301383aac8e
 0x00409CD0,Unk_main_vtable_005DF684D0Ev,src/main/unsorted/DeletingDtors.cpp,45ee8641c7b7ee24
 0x00409CD4,sub_00409CD4,src/main/generated/tiny_003.cpp,65226fc27aefb59b
 0x00409CD8,sub_00409CD8,src/main/generated/fwd_00409CD8.cpp,96bcb6966665ec22
+0x00409D48,_ZN11Unk_Named207SetNameEPKc,src/main/unsorted/Unk_Named20.cpp,887ed1a199e6281f
 0x0040A058,sub_0040A058,src/main/generated/tiny_003.cpp,ef06d65ac9035ca6
 0x0040A138,Unk_main_vtable_005DF758D1Ev,src/main/unsorted/Dtors_F758_a_g6w77.cpp,92817c9caaf9ea1c
 0x0040A348,sub_0040A348,src/main/generated/tiny_003.cpp,545ca8243f0e6603
@@ -4130,6 +4140,7 @@ where,symbol,source,key
 0x00411C84,Unk_main_vtable_005DF868D0Ev,src/main/unsorted/Unk_main_vtable_005DF868.cpp,5f2991c56a8373d5
 0x00411CDC,Unk_main_vtable_005DF868D1Ev,src/main/unsorted/Unk_main_vtable_005DF868.cpp,dc91348740b2c8f8
 0x00411D30,sub_00411D30,src/main/generated/tiny_003.cpp,c3daf34cebd3d5c5
+0x004123E4,sub_004123E4,src/main/unsorted/Unk_LazyBlock.cpp,3803995fe8ae4d8d
 0x00412B28,sub_00412B28,src/main/generated/tiny_003.cpp,8cf183b1442481ee
 0x004157AC,sub_004157AC,src/main/generated/tiny_003.cpp,ebce1015fdf12d5d
 0x00415B3C,sub_00415B3C,src/main/generated/tiny_003.cpp,45aaebdbf7d82741
@@ -4137,6 +4148,7 @@ where,symbol,source,key
 0x00416518,sub_00416518,src/main/generated/tiny_003.cpp,73d5ab6b284de62f
 0x00416628,sub_00416628,src/main/generated/tiny_003.cpp,0a1fea545fe55f8b
 0x00416DC8,sub_00416DC8,src/main/generated/tiny_003.cpp,a19107b67ce7b52f
+0x00416DE4,_ZN12Unk_Named20b7SetNameEPKc,src/main/unsorted/Unk_Named20.cpp,b58df7acc047ff99
 0x00417104,sub_00417104,src/main/generated/tiny_003.cpp,0cf52b8aea2db152
 0x004171F4,Unk_main_vtable_005DF758D1Ev,src/main/unsorted/Dtors_F758_b_g6w77.cpp,382d7e0527816708
 0x00417228,sub_00417228,src/main/unsorted/sub_00417228.cpp,0e27385ab14985b8
