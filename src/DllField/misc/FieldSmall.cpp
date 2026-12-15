@@ -227,3 +227,49 @@ FieldEntry* f_DllField_00068450(FieldEntryTable* t, u32 id)
     }
     return 0;
 }
+
+extern void sub_00451008(FieldWorld* w, u32 a, u32 b);
+extern void sub_0045108C(FieldWorld* w, u32 a, u32 b);
+
+//! DllField:0x00058B78 f_DllField_00058B78
+u32 f_DllField_00058B78(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 a = args[1];
+    u32 b = args[2];
+    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    sub_00451008(f_DllField_00001048()->m_1c->m_00, a, b);
+    return 0;
+}
+
+//! DllField:0x00058BBC f_DllField_00058BBC
+u32 f_DllField_00058BBC(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 a = args[1];
+    u32 b = args[2];
+    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    sub_0045108C(f_DllField_00001048()->m_1c->m_00, a, b);
+    return 0;
+}
+
+extern void sub_00451120(FieldWorld* w, u32 a, u32 b);
+extern void sub_004513E8(FieldWorld* w, u32 a, u32 b);
+
+//! DllField:0x00058C00 f_DllField_00058C00
+u32 f_DllField_00058C00(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 a = args[1];
+    u32 b = args[2];
+    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    sub_00451120(f_DllField_00001048()->m_1c->m_00, a, b);
+    return 0;
+}
+
+//! DllField:0x00059614 f_DllField_00059614
+u32 f_DllField_00059614(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 a = args[1];
+    u32 b = args[2];
+    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    sub_004513E8(f_DllField_00001048()->m_1c->m_00, a, b);
+    return 0;
+}
