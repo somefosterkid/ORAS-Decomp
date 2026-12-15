@@ -15,6 +15,8 @@ struct Unk_main_005E17F0_Info {
     u8 unk_0[0x10];
     u32 m_count10;
     Unk_main_005E17F0_Record* m_records14;
+    u8 unk_18[0x14];
+    const s16* m_table2C;
 };
 
 // a sub-object of the screen object (virtual call only)
@@ -64,6 +66,7 @@ public:
     s32 sub_004924D0(s32 index);   // slot 36
     s32 sub_004925E0(s32 id, s32 nth);   // slot 33
     Unk_main_005E17F0_Info* GetInfo();
+    s16 sub_00492F14(s32 id);   // slot 34
 
 
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
