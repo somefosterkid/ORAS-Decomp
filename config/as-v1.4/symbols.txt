@@ -125,6 +125,7 @@ _ZN27Unk_DllBattleVideoSave_HeapD1Ev = DllBattleVideoSave:0x000003E0  # unknown 
 _ZN27Unk_DllBattleVideoSave_HeapC1Ev = DllBattleVideoSave:0x000003C8  # unknown identity; import veneer
 _ZN27Unk_DllBattleVideoSave_Heap5SetupEjjjj = DllBattleVideoSave:0x000003D0  # unknown identity; import veneer
 _ZN38Unk_DllBattleVideoSave_vtable_0000334CC2Ev = DllBattleVideoSave:0x000003C0  # unknown identity; import veneer
+_ZN22Unk_main_Base_002A146CD1Ev = code.bin:0x002A146C
 _ZTV28Unk_DllField_vtable_00106A44 = DllField:0x00106A3C  # base vtable of the 00106A5C class; address point 00106A44
 _ZN33Unk_DllFieldEventSkatePipe_importC2Ev = DllFieldEventSkatePipe:0x00000288  # unknown identity; import veneer
 _ZN33Unk_DllFieldEventSkatePipe_importD2Ev = DllFieldEventSkatePipe:0x00000228  # unknown identity; import veneer
