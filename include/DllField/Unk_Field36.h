@@ -337,6 +337,11 @@ u32 sub_0045D204(void* obj);
 u32 sub_0045D314(void* obj);
 void sub_0045D188(void* obj, u8 a, u32 b);
 
+struct Unk_F57Rec {
+    u32 m_0;
+    void* m_4; // +0x04
+};
+
 struct Unk_F57Secret {
     u8 m_pad0[0x2C];
     void* m_2C; // +0x2C

@@ -206,7 +206,6 @@ void sub_003F6194(void* a, void* b, u32 c, u32 d);
 void sub_00484018(void* a, u32 b);
 void sub_00483034(void* a, void* b, void* c);
 void sub_0011F074(u32 a, u32 b, u32 c);
-struct Unk_F57Rec { u32 m_0; void* m_4; };
 Unk_F57Rec* f_DllUSSecretBase_00004F10(void* o, u16 v);
 u32 f_DllUSSecretBase_0000EB04(void* p);
 void sub_001E7B54(void* o, u16 v);
