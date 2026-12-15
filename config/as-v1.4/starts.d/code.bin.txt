@@ -115,6 +115,9 @@ code.bin 00490F74
 code.bin 004910F8
 code.bin 004912EC
 code.bin 004AA8E0
+code.bin 004D1480
+code.bin 004D14B4
+code.bin 004D14F0
 code.bin 005096E4
 code.bin 0050DF04
 code.bin 00542DDC
