@@ -90,4 +90,37 @@ struct Unk_DllField_Field588 {
     void f_DllField_000B1C18(Unk_DllField_Quad* q);
 };
 
+extern "C" int sub_0034CC1C(void* p);
+extern "C" int sub_004C5410(void* p);
+
+extern "C" u32 sub_0010E080(u32 a);
+extern "C" void* sub_004C810C(u32 a, u32 b);
+extern "C" int sub_004C79F8(void* p);
+
+struct Unk_DllField_Sink {
+    virtual void vf0(u32 code);
+};
+
+// Reports the state of the object at +0x24 to the sink at +4.
+struct Unk_DllField_Report24 {
+    u8 unk_0[4];
+    Unk_DllField_Sink* m_04;
+    u8 unk_08[0x1c];
+    void* m_24;
+    u32 f_DllField_000ACC28();
+};
+
+struct Unk_DllField_Step3C {
+    u8 unk_0[4];
+    Unk_DllField_Sink* m_04;
+    u8 unk_08[8];
+    Unk_DllField_Mid8* m_10;
+    u8 unk_14[0x28];
+    void* m_3c;
+    int m_40;
+    u8 unk_44[0x1c];
+    u8 m_60;
+    bool f_DllField_000AB5AC();
+};
+
 #endif
