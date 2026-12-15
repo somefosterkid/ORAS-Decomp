@@ -73,7 +73,7 @@ struct Unk_DllPCMenu_WorkData {
 struct Unk_DllPCMenu_Work {
     u32 unk_0;
     Unk_DllPCMenu_WorkData m_data;
-    u8 unk_1C[0xC];
+    u8 unk_18[0x10];
     Unk_DllPCMenu_IconHolder* m_icon28;
     Unk_main_vtable_005DD490 m_2C;
 };
