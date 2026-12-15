@@ -35,15 +35,6 @@ u32 f_DllField_0005FAB0(void* self, u32* args)
     return 0;
 }
 
-// not matched (r4/r5 swapped): DllField:0x00058DF0 f_DllField_00058DF0
-u32 f_DllField_00058DF0(void* self, u32* args)
-{
-    u8 b = args[2];
-    u32 a = args[1];
-    sub_0044D560(sub_003FE92C()->m_sys0C->m_obj1C->m_obj24, a, b);
-    return 0;
-}
-
 //! DllField:0x0005F7F8 f_DllField_0005F7F8
 u32 f_DllField_0005F7F8(void* self, u32* args)
 {
