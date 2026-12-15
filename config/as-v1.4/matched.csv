@@ -11979,6 +11979,7 @@ code.bin:0x00409CD0,Unk_main_vtable_005DF684D0Ev,src/main/unsorted/DeletingDtors
 0x0040AF2C,sub_0040AF2C,src/main/unsorted/Twins.cpp,0a7d829c93406888
 0x0040AF3C,sub_0040AF3C,src/main/generated/tiny_003.cpp,3caff5b85ef89b0a
 code.bin:0x0040AF50,sub_0040AF50,src/main/unsorted/sub_0040AF50.cpp,a6d8200883621837
+0x0040AFE0,_ZNK9Unk_Get068GetValueEPt,src/main/unsorted/Obj3_3F446C_g6w77.cpp,79d9f93d1042c5a5
 0x0040AFEC,sub_0040AFEC,src/main/generated/tiny_003.cpp,86d7a149bf274016
 0x0040AFF8,sub_0040AFF8,src/main/generated/tiny_003.cpp,234b576ab59f6907
 0x0040AFFC,sub_0040AFFC,src/main/generated/tiny_003.cpp,4958ae75e991597b
@@ -12011,6 +12012,7 @@ code.bin:0x004107F0,sub_004107F0,src/main/unsorted/sub_004107F0.cpp,a1756e21e50d
 0x00410C40,sub_00410C40,src/main/generated/tiny_003.cpp,62f0363d61a49634
 0x00410C58,_ZN10Unk_Bits186SetLowEj,src/main/unsorted/Chunk3F446C.cpp,f43aaf0323a80899
 0x00410DA8,sub_00410DA8,src/main/generated/tiny_003.cpp,6dfbf001254a6cf3
+0x00410E6C,_ZN10Unk_Pair407SetPairEPK11Unk_U32Pair,src/main/unsorted/Obj3_3F446C_g6w77.cpp,b813784958642901
 0x00410E7C,sub_00410E7C,src/main/generated/tiny_003.cpp,897f1cd8cd536f83
 0x00410E8C,_ZN10Unk_Flag0A7SetBoolEi,src/main/unsorted/Obj3F446C_g6w77.cpp,3051f3b80df20dbc
 0x00410F68,_ZN11Unk_Slots0F5ClearEi,src/main/unsorted/Chunk3F446C.cpp,f843920b50c6de98
