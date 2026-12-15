@@ -14,7 +14,6 @@ UNK_EMPTY_DTOR(Unk_DllField_vtable_00106C74);
 UNK_EMPTY_DTOR(Unk_DllField_vtable_00107804);
 UNK_EMPTY_DTOR(Unk_DllGts_vtable_00020348);
 UNK_EMPTY_DTOR(Unk_DllPssFavorite_vtable_00003384);
-UNK_EMPTY_DTOR(Unk_DllUSMirror_vtable_00001060);
 UNK_EMPTY_DTOR(Unk_DllUSPassage_vtable_000034E0);
 UNK_EMPTY_DTOR(Unk_DllUSSecretBase_vtable_00012310);
 UNK_EMPTY_DTOR(Unk_DllUSShrine_vtable_00001074);

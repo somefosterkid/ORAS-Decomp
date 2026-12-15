@@ -37,6 +37,26 @@ struct Unk_DllBattle_Holder9B5E0 {
     Unk_DllBattle_Child* m_child;
     void flush(Unk_DllBattle_Sink* sink);
 };
+struct Unk_DllBattle_Holder9D4B4 {
+    u8 m_pad0[0xF4];
+    Unk_DllBattle_Child* m_child;
+    void flush(Unk_DllBattle_Sink* sink);
+};
+struct Unk_DllBattle_Holder9E758 {
+    u8 m_pad0[0xF4];
+    Unk_DllBattle_Child* m_child;
+    void flush(Unk_DllBattle_Sink* sink);
+};
+struct Unk_DllBattle_Holder9FA04 {
+    u8 m_pad0[0xE0];
+    Unk_DllBattle_Child* m_child;
+    void flush(Unk_DllBattle_Sink* sink);
+};
+struct Unk_DllBattle_Holder9CA04 {
+    u8 m_pad0[0xE4];
+    Unk_DllBattle_Child* m_child;
+    void flush(Unk_DllBattle_Sink* sink);
+};
 
 struct Unk_DllBattle_Flag {
     u8 m_pad0[0x200];

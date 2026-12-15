@@ -1,0 +1,2 @@
+# DllField: names for match.py (tools/g6/symbols.py add)
+_ZN15FieldPlainOwnedD1Ev = DllField:0x00000238
