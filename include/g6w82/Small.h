@@ -21,6 +21,7 @@ struct QuadHolder {
     u8 m_81;
     u8 m_82;
     bool Set(const SrcQuad* q, u8 a, u8 b);
+    bool Set2(const SrcQuad* q, u8 b);
 };
 
 struct TwoOwned {

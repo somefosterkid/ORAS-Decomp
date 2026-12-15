@@ -81,3 +81,14 @@ s32 Counter::Check() {
     }
     return n;
 }
+
+//! 0x0043ED1C _ZN10QuadHolder4Set2EPK7SrcQuadh
+bool QuadHolder::Set2(const SrcQuad* q, u8 b) {
+    m_74 = q->m_0;
+    u32 c = q->m_c;
+    m_78 = q->m_8;
+    m_7c = c;
+    m_80 = b;
+    return true;
+}
+
