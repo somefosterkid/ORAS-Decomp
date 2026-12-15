@@ -112,7 +112,7 @@ DllUSGymFlight	7	7	68	0	0	0	0
 DllUSGymWater	15	15	80	0	0	0	0
 DllUSMirror	13	13	108	0	0	0	0
 DllUSPassage	31	31	272	0	0	0	0
-DllUSPokecen	9	9	92	0	0	0	0
+DllUSPokecen	11	11	204	0	0	0	0
 DllUSR113	8	8	48	0	0	0	0
 DllUSSecretBase	222	222	6696	0	0	0	0
 DllUSShrine	12	12	104	0	0	0	0
@@ -120,4 +120,4 @@ DllVSDemo	25	25	516	0	0	0	0
 DllWazaOboe	34	34	472	0	0	0	0
 DllWazaOmoidashi	32	32	356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	6209	6172	109872	0	37	0	0
+code.bin	6220	6183	110188	0	37	0	0

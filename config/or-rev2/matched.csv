@@ -7762,6 +7762,8 @@ DllUSPokecen:0x000002A4,f_DllUSPokecen_000002A4,src/DllUSPokecen/unsorted/f_DllU
 DllUSPokecen:0x000002AC,f_DllUSPokecen_000002AC,src/DllUSPokecen/unsorted/f_DllUSPokecen_000002AC.cpp,2df6de88ccf5732c
 DllUSPokecen:0x000002B4,f_DllUSPokecen_000002B4,src/DllUSPokecen/unsorted/f_DllUSPokecen_000002B4.cpp,f154483feb2c671e
 DllUSPokecen:0x000002C0,f_DllUSPokecen_000002C0,src/DllUSPokecen/unsorted/f_DllUSPokecen_000002C0.cpp,9bf32d573deaecd2
+DllUSPokecen:0x00000800,_ZN32Unk_DllUSPokecen_vtable_000010947SetFlagEi,src/DllUSPokecen/Unk_DllUSPokecen_vtable_00001094.cpp,dfaf360041d3b433
+DllUSPokecen:0x00000ABC,_ZN32Unk_DllUSPokecen_vtable_0000109411IsFlagClearEi,src/DllUSPokecen/Unk_DllUSPokecen_vtable_00001094.cpp,6268b54e6ea21582
 DllUSPokecen:0x00000AF8,f_DllUSPokecen_00000AF8,src/DllUSPokecen/unsorted/f_DllUSPokecen_00000AF8.cpp,28f429587662e60f
 DllUSR113:0x00000288,f_DllUSR113_00000288,src/DllUSR113/generated/tiny_000.cpp,c1186b88de97786e
 DllUSR113:0x000002A4,f_DllUSR113_000002A4,src/DllUSR113/generated/tiny_000.cpp,7e5a1bdf50a4b49b
@@ -14213,6 +14215,17 @@ code.bin:0x00536048,sub_00536048,src/main/unsorted/sub_00536048.cpp,2f022d3f435e
 code.bin:0x00536050,sub_00536050,src/main/unsorted/sub_00536050.cpp,de1f4af94b355999
 code.bin:0x005361A4,sub_005361A4,src/main/unsorted/sub_005361A4.cpp,18eb3da2cc01214a
 code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae4e51
+0x00539828,sub_00539828,src/main/Wrappers536.cpp,5416c36ec6842449
+0x00539878,sub_00539878,src/main/Wrappers536.cpp,634c0db1e0582e93
+0x00539898,sub_00539898,src/main/Wrappers536.cpp,e7ef1629a0733bb6
+0x0053A328,sub_0053A328,src/main/Wrappers536.cpp,16ccd279a9af0c55
+0x0053ABB4,sub_0053ABB4,src/main/Wrappers536.cpp,e3a63e9168bc4847
+0x0053AC78,sub_0053AC78,src/main/Wrappers536.cpp,c6cebbc0e3cf5b13
+0x0053F1D0,sub_0053F1D0,src/main/Wrappers536.cpp,9f316fe1a376bbe0
+0x0053F1E0,sub_0053F1E0,src/main/Wrappers536.cpp,1b655451ca80f585
+0x0053F268,sub_0053F268,src/main/Wrappers536.cpp,396d5e96d3e7b86a
+0x0053FE48,sub_0053FE48,src/main/Wrappers536.cpp,1ab1d9fcca9a7636
+0x005408E4,sub_005408E4,src/main/Wrappers536.cpp,5916ef73bb1b4e92
 0x0053F5A4,sub_0053F5A4,src/main/unsorted/sub_0053F5A4.cpp,ffba52ffd10c5289
 0x0053F64C,sub_0053F64C,src/main/unsorted/sub_0053F64C.cpp,f92d6b268c63b37a
 0x0053F7B8,sub_0053F7B8,src/main/unsorted/sub_0053F7B8.cpp,eb5f0d5370102744
