@@ -87,3 +87,89 @@ void f_DllField_0009018C(Unk_F36State23C* a, u16 v)
         a->m_flag = 1;
     }
 }
+
+//! DllField:0x0009651C f_DllField_0009651C
+u32 f_DllField_0009651C(void* self, u32* args)
+{
+    sub_003FCC00(sub_003FE92C()->m_obj14, (u16)args[1], (u16)args[2]);
+    return 0;
+}
+
+//! DllField:0x00095EE4 f_DllField_00095EE4
+u32 f_DllField_00095EE4(void* self, u32* args)
+{
+    u16 v = args[1];
+    sub_001E567C(sub_003FE92C()->m_sys0C->m_obj64, v != 0);
+    return 0;
+}
+
+//! DllField:0x00095210 f_DllField_00095210
+u32 f_DllField_00095210(void* self, u32* args)
+{
+    u16 v = args[1];
+    bool b = args[2] != 0;
+    sub_001E37D8(sub_003FE92C()->m_sys0C->m_obj64, (s16)v, b);
+    return 0;
+}
+
+//! DllField:0x00095504 f_DllField_00095504
+u32 f_DllField_00095504(void* self, u32* args)
+{
+    u16 v = args[1];
+    Unk_F36Sys3* o = sub_003FE92C()->m_sys0C->m_obj64;
+    if (o->m_flagAF0)
+        return sub_001E51D8(o);
+    return sub_001E480C(o, v);
+}
+
+//! DllField:0x000971CC f_DllField_000971CC
+void f_DllField_000971CC(Unk_F36Owner4* a)
+{
+    Unk_F36BufPair* b = a->m_bufs;
+    if (b->m_p0) {
+        delete b->m_p0;
+        b->m_p0 = 0;
+    }
+    if (b->m_p8) {
+        delete b->m_p8;
+        b->m_p8 = 0;
+    }
+}
+
+//! DllField:0x000A1B94 f_DllField_000A1B94
+bool f_DllField_000A1B94(int x)
+{
+    switch (x) {
+    case 1:
+    case 0x11:
+    case 0x15:
+    case 0x16:
+    case 0x17:
+    case 0x20:
+        return true;
+    }
+    return false;
+}
+
+//! DllField:0x000879FC f_DllField_000879FC
+void f_DllField_000879FC(Unk_F36Rec24* a, Unk_F36Out18* out)
+{
+    out->m_0 = a->m_4;
+    out->m_4 = a->m_8;
+    out->m_8 = a->m_c;
+    out->m_c = a->m_10;
+    out->m_18 = a->m_14;
+    out->m_10 = a->m_20;
+    out->m_14 = a->m_24;
+}
+
+//! DllField:0x000840DC f_DllField_000840DC
+bool f_DllField_000840DC(Unk_F36Table8C* a, int idx, u32 val)
+{
+    if (idx >= 0) {
+        Unk_F36Entry* e = &a->m_e[idx];
+        if (e->m_idx >= 0 && e->m_val == val)
+            return true;
+    }
+    return false;
+}

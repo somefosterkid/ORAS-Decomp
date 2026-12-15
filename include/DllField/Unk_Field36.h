@@ -109,4 +109,67 @@ struct Unk_F36Counter {
     u8 m_flag11; // +0x11
 };
 
+struct Unk_F36Sys3;
+
+struct Unk_F36Sys {
+    u8 m_pad0[0xC];
+    struct Unk_F36Sys2* m_sys0C; // +0x0C
+    u8 m_pad10[4];
+    void* m_obj14; // +0x14
+};
+
+struct Unk_F36Sys2 {
+    u8 m_pad0[0x14];
+    void* m_obj14; // +0x14
+    u8 m_pad18[0x64 - 0x18];
+    Unk_F36Sys3* m_obj64; // +0x64
+};
+
+Unk_F36Sys* sub_003FE92C();
+void sub_003FCC00(void* obj, u32 a, u32 b);
+void sub_001E567C(void* obj, bool b);
+
+struct Unk_F36Sys3 {
+    u8 m_pad0[0xAF0];
+    u8 m_flagAF0; // +0xAF0
+};
+
+struct Unk_F36BufPair {
+    u32* m_p0; // +0x00
+    u32 m_pad4;
+    u32* m_p8; // +0x08
+};
+
+struct Unk_F36Owner4 {
+    u32 m_pad0;
+    Unk_F36BufPair* m_bufs; // +0x04
+};
+
+struct Unk_F36Entry {
+    u32 m_val;     // +0x00
+    u32 m_pad4;
+    s8 m_idx;      // +0x08
+    u8 m_pad9[0x14 - 9];
+};
+
+struct Unk_F36Table8C {
+    u8 m_pad0[0x8C];
+    Unk_F36Entry m_e[1]; // +0x8C, 0x14 each
+};
+
+struct Unk_F36Rec24 {
+    u32 m_pad0;
+    u32 m_4, m_8, m_c, m_10, m_14;
+    u8 m_pad18[8];
+    u32 m_20, m_24;
+};
+
+struct Unk_F36Out18 {
+    u32 m_0, m_4, m_8, m_c, m_10, m_14, m_18;
+};
+
+void sub_001E37D8(void* obj, s16 a, bool b);
+u32 sub_001E51D8(void* obj);
+u32 sub_001E480C(void* obj, u16 v);
+
 #endif
