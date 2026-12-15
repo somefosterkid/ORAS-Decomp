@@ -333,3 +333,36 @@ u32 f_DllField_0009B23C()
 {
     return f36_pick(3, data_DllField_00141693);
 }
+
+//! DllField:0x00097AA4 f_DllField_00097AA4
+u32 f_DllField_00097AA4(void* self, u32* args)
+{
+    u16 id = args[1];
+    u16 idx = args[2];
+    Unk_F36Ent* e = sub_004E4288(sub_003FE92C()->m_obj10, id);
+    if (e && idx < 3)
+        return e->m_slot[idx].m_b;
+    return 0;
+}
+
+//! DllField:0x00097BA0 f_DllField_00097BA0
+u32 f_DllField_00097BA0(void* self, u32* args)
+{
+    u16 id = args[1];
+    u16 idx = args[2];
+    Unk_F36Ent* e = sub_004E4288(sub_003FE92C()->m_obj10, id);
+    if (e && idx < 3)
+        return e->m_slot[idx].m_a;
+    return 2000;
+}
+
+//! DllField:0x00097BE8 f_DllField_00097BE8
+u32 f_DllField_00097BE8(void* self, u32* args)
+{
+    u16 id = args[1];
+    u16 idx = args[2];
+    Unk_F36Ent* e = sub_004E4288(sub_003FE92C()->m_obj10, id);
+    if (e && idx < 3)
+        return e->m_slot[idx].m_c;
+    return 0;
+}

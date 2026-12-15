@@ -119,10 +119,14 @@ struct Unk_F36Sys {
     void* m_obj18; // +0x18
 };
 
+struct Unk_F36Slot {
+    u16 m_a, m_b, m_c; // 6 bytes per slot
+};
+
 struct Unk_F36Ent {
     u8 m_pad0[8];
     u32 m_val8; // +0x08
-    u8 m_pad0C[0x1E - 0xC];
+    Unk_F36Slot m_slot[3]; // +0x0C
     s8 m_s1E; // +0x1E
 };
 
@@ -211,5 +215,9 @@ bool sub_004E46F0(void* obj, u16 id);
 void sub_00400DA0(void* obj, u16 id);
 void sub_00405D9C(void* obj);
 void sub_0014EA9C(u32 a, u32 b, u32 c);
+
+u32 sub_0045D204(void* obj);
+u32 sub_0045D314(void* obj);
+void sub_0045D188(void* obj, u8 a, u32 b);
 
 #endif
