@@ -1,0 +1,11 @@
+//@flags: fpreg
+#include "types.h"
+#include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
+
+//! DllSparring:0x0001333C Unk_DllSparring_vtable_000198A8::~Unk_DllSparring_vtable_000198A8@D0
+//! DllSparring:0x00014278 Unk_DllSparring_vtable_000198A8::~Unk_DllSparring_vtable_000198A8@D0
+Unk_DllSparring_vtable_000198A8::~Unk_DllSparring_vtable_000198A8() {
+    if (m_owned) {
+        delete m_owned;
+    }
+}
