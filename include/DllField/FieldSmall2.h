@@ -84,4 +84,52 @@ struct FieldVecTab
     FieldVec7 m_00[5];
 };
 
+struct FieldObj1C
+{
+    u8 m_00[0x1c];
+    void* m_1c;
+    u8 m_20;
+};
+
+struct FieldObj740
+{
+    u8 m_00[0x740];
+    u8 m_740[0x3c];
+    u8 m_77c;
+};
+
+struct FieldSub64
+{
+    u8 m_00[0x64];
+    void* m_64;
+};
+
+struct FieldHolder30
+{
+    u8 m_00[0x30];
+    FieldSub64* m_30;
+};
+
+struct FieldMgr64
+{
+    u8 m_00[0x64];
+    void* m_64;
+};
+
+struct FieldSys0C
+{
+    u8 m_00[0xc];
+    FieldMgr64* m_0c;
+};
+
+struct FieldNode24
+{
+    u8 m_00[4];
+    struct FieldNode24* m_04;
+    u8 m_08[8];
+    u32 m_10;
+    u8 m_14[0x10];
+    struct FieldNode24* m_24;
+};
+
 #endif
