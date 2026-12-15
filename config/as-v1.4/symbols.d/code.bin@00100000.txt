@@ -1,0 +1,2 @@
+# code.bin@00100000: names for match.py (tools/g6/symbols.py add)
+__aeabi_vec_dtor = code.bin:0x00100294
