@@ -1,0 +1,31 @@
+#ifndef UNK_DLLSANGOZUKAN_VTABLE_00030FF8_H
+#define UNK_DLLSANGOZUKAN_VTABLE_00030FF8_H
+
+#include "Unk_ZukanLink.h"
+
+// Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
+struct Unk_DllSangoZukan_vtable_00030FF8 {
+    virtual ~Unk_DllSangoZukan_vtable_00030FF8();
+    virtual int vf2();
+    virtual int vf3();
+    virtual int vf4();
+    virtual int vf5();
+    virtual int vf6();
+    virtual int vf7();
+    virtual int vf8();
+    virtual int vf9();
+    virtual int vf10();
+    virtual int vf11();
+    virtual int vf12();
+    virtual int vf13();
+    virtual int vf14();
+    virtual int vf15();
+    virtual int vf16();
+    u8 m_index;  // +4: steps through twelve values
+    u8 unk_5[0x13];
+    Unk_ZukanLink* m_link18;  // +0x18
+    u8 unk_1C[0x640];
+    u32 m_clear65C;  // +0x65C
+};
+
+#endif
