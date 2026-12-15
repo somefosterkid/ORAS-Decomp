@@ -238,4 +238,48 @@ struct FieldClamp
     f32 m_08;
 };
 
+struct FieldRec2C
+{
+    u16 m_00;
+    u8 m_02[2];
+    u32 m_04;
+    u32 m_08;
+    f32 m_0c;
+    f32 m_10;
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;
+    f32 m_20;
+    f32 m_24;
+    f32 m_28;
+};
+
+struct FieldState04
+{
+    u8 m_00;
+    u8 m_01[3];
+    void* m_04;
+};
+
+struct FieldTriple
+{
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+};
+
+struct FieldRecB
+{
+    u16 m_00;
+    u8 m_02[2];
+    FieldTriple m_04;
+    u8 m_10[4];
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;
+    f32 m_20;
+    f32 m_24;
+    f32 m_28;
+};
+
 #endif
