@@ -6827,6 +6827,9 @@ where,symbol,source,key
 0x004E89DC,sub_004E89DC,src/main/unsorted/sub_004E89DC.cpp,c96c107d5c62b7a0
 0x004E89E4,sub_004E89E4,src/main/generated/tiny_005.cpp,100cee84a757bf15
 0x004E89F4,sub_004E89F4,src/main/unsorted/sub_004E89F4.cpp,eaa73fbbd4a1a25b
+0x004E8A98,sub_004E8A98,src/main/unsorted/sub_004E8A98.cpp,895065042a286255
+0x004E8AD8,sub_004E8AD8,src/main/unsorted/sub_004E8A98.cpp,484074057646ac5c
+0x004E8B04,sub_004E8B04,src/main/unsorted/sub_004E8A98.cpp,1690fd0801253241
 0x004E8B3C,sub_004E8B3C,src/main/generated/tiny_005.cpp,c832b1f531ef7aa1
 0x004E8B48,sub_004E8B48,src/main/generated/tiny_005.cpp,febbc3d9799dc013
 0x004E8B5C,sub_004E8B5C,src/main/generated/tiny_005.cpp,ced05f2cabedafd7
