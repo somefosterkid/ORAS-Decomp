@@ -16,6 +16,9 @@ void sub_00478204(Unk_DllBattle_Child*, u32);
 float sub_00477E6C(Unk_DllBattle_Child*);
 void sub_00476980(Unk_DllBattle_Child*, float);
 void sub_00477E8C(Unk_DllBattle_Child*, float);
+void sub_0046FDF8(Unk_DllBattle_Child*, u32, u32);
+void f_DllBattle_00062E60(struct Unk_DllBattle_vtable_000E5474*);
+void f_DllBattle_00062D88(struct Unk_DllBattle_vtable_000E5474*, u32, u32);
 void f_DllBattle_000001B8(void*);
 void f_DllBattle_00000B58(void*, Unk_DllBattle_Heap*);
 
@@ -112,9 +115,13 @@ struct Unk_DllBattle_vtable_000E5474 {
     void f_0002DD88(float a);
     void f_0002C720(u8 a, u8 b);
     f32 f_0002D0E0();
+    void f_0002C778(u32 a, u32 b);
     u8 unk_4[0x4a];
     u8 m_4e;
-    u8 unk_4f[0x115];
+    u8 unk_4f[0x71];
+    u32 m_c0;
+    s32 m_c4;
+    u8 unk_c8[0x9c];
     Unk_DllBattle_Child* m_child164;
     Unk_DllBattle_Owned* m_a;
     Unk_DllBattle_Owned* m_b;
