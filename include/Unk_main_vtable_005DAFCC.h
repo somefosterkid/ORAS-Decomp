@@ -1,0 +1,79 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_MAIN_VTABLE_005DAFCC_H
+#define INCLUDE_UNK_MAIN_VTABLE_005DAFCC_H
+
+#include "types.h"
+
+
+// module code.bin; vtable of 13 slots
+class Unk_main_vtable_005DAFCC {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6 (parameters: lower bound from code)
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
+    virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
+    virtual void vf11();  // slot 11
+    virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
+    u16 m_4;  // +0x4, 1 fn
+    u8 unk_6[0x12];
+    u32 m_18;  // +0x18, 1 fn
+    u8 unk_1C[0x3];
+    u8 m_1f;  // +0x1f, 1 fn
+    u8 unk_20[0x8];
+    u32 m_28;  // +0x28, 1 fn
+    u8 unk_2C[0x84];
+    u32 m_b0;  // +0xb0, 1 fn
+    u8 unk_B4[0x109c];
+    u16 m_1150;  // +0x1150, 4 fn
+    u8 unk_1152[0xa];
+    u16 m_115c;  // +0x115c, 1 fn
+    u8 m_115e;  // +0x115e, 1 fn
+    u8 m_115f;  // +0x115f, 1 fn
+    u32 m_1160;  // +0x1160, 1 fn
+    u32 m_1164;  // +0x1164, 1 fn
+    u8 unk_1168[0x8];
+    u32 m_1170;  // +0x1170, 1 fn
+    u8 unk_1174[0x10];
+    void * m_1184;  // +0x1184, 2 fn
+    u8 unk_1188[0xe];
+    u8 m_1196;  // +0x1196, 4 fn
+    u8 unk_1197[0x17a1];
+    u16 m_2938;  // +0x2938, 1 fn
+    u8 m_293a;  // +0x293a, 1 fn
+    u8 unk_293B[0x1];
+    u8 m_293c;  // +0x293c, 1 fn
+    u8 m_293d;  // +0x293d, 1 fn
+    u8 unk_293E[0x2];
+    u32 m_2940;  // +0x2940, 2 fn
+    u32 m_2944;  // +0x2944, 4 fn
+    u32 m_2948;  // +0x2948, 2 fn
+    u8 unk_294C[0x1];
+    u8 m_294d;  // +0x294d, 2 fn
+    u8 unk_294E[0x102];
+    u32 m_2a50;  // +0x2a50, 1 fn
+    u32 m_2a54;  // +0x2a54, 1 fn
+    u32 m_2a58;  // +0x2a58, 1 fn
+    u32 m_2a5c;  // +0x2a5c, 1 fn
+    u32 m_2a60;  // +0x2a60, 1 fn
+    u32 m_2a64;  // +0x2a64, 1 fn
+    u32 m_2a68;  // +0x2a68, 1 fn
+    u8 unk_2A6C[0x3];
+    u8 m_2a6f;  // +0x2a6f, 2 fn
+    u32 m_2a70;  // +0x2a70, 1 fn
+    u32 m_2a74;  // +0x2a74, 1 fn
+    u32 m_2a78;  // +0x2a78, 1 fn
+    u32 m_2a7c;  // +0x2a7c, 1 fn
+    u32 m_2a80;  // +0x2a80, 1 fn
+    u32 m_2a84;  // +0x2a84, 1 fn
+    u32 m_2a88;  // +0x2a88, 1 fn
+};
+
+// 32-bit layout: at least 0x2a8c bytes (highest member seen); allocation sites disagree or are absent
+#endif

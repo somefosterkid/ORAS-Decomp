@@ -1,0 +1,27 @@
+#ifndef UNK_MAIN_VTABLE_005DD0C0_H
+#define UNK_MAIN_VTABLE_005DD0C0_H
+
+#include "types.h"
+
+// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
+// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
+// from what the code does with them (loaded and dereferenced; the class of the function called with it).
+
+struct Unk_main_vtable_005DD0C0 {
+    virtual ~Unk_main_vtable_005DD0C0();   // slots 0 and 1
+    virtual void vf2();
+    virtual void vf3();
+    virtual bool vf4();
+    virtual void vf5();
+    virtual void vf6();
+
+    u32 m_4;   // +0x4 [str]
+    u8 unk_8[0x8];
+    void* m_10;   // +0x10 [ldr,str]
+    u8 unk_14[0x24];
+    u32 m_38;   // +0x38 [str]
+    u8 m_3c;   // +0x3c [ldrb]
+    u8 m_3d;   // +0x3d [ldrsb,strb]
+};
+
+#endif

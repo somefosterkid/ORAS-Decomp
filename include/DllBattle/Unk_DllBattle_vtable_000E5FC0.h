@@ -68,17 +68,66 @@ public:
     virtual void vf56();  // slot 56, DllBattle:000CF6A8
     virtual void vf57();  // slot 57, DllBattle:000CF714
     virtual void vf58();  // slot 58, DllBattle:000CF70C
-    u8 unk_4[0x4a];
+    u8 unk_4[0x8];
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u8 unk_10[0x8];
+    u32 m_18;  // typeinfer: +0x18, 1 fn
+    f32 m_1c;  // typeinfer: +0x1c, 2 fn
+    f32 m_20;  // typeinfer: +0x20, 4 fn
+    u32 m_24;  // typeinfer: +0x24, 3 fn
+    f32 m_28;  // typeinfer: +0x28, 1 fn
+    f32 m_2c;  // typeinfer: +0x2c, 3 fn
+    u32 m_30;  // typeinfer: +0x30, 2 fn
+    f32 m_34;  // typeinfer: +0x34, 4 fn
+    f32 m_38;  // typeinfer: +0x38, 4 fn
+    u32 m_3c;  // typeinfer: +0x3c, 5 fn
+    f32 m_40;  // typeinfer: +0x40, 2 fn
+    f32 m_44;  // typeinfer: +0x44, 2 fn
+    u32 m_48;  // typeinfer: +0x48, 3 fn
+    s8 m_4c;  // typeinfer: +0x4c, 22 fn
+    s8 m_4d;  // typeinfer: +0x4d, 2 fn
     u8 m_4e;  // +0x4e, 1 fn
-    u8 unk_4F[0x65];
+    s8 m_4f;  // typeinfer: +0x4f, 2 fn
+    u8 m_50;  // typeinfer: +0x50, 2 fn
+    u8 unk_51[0x3];
+    f32 m_54;  // typeinfer: +0x54, 2 fn
+    f32 m_58;  // typeinfer: +0x58, 2 fn
+    f32 m_5c;  // typeinfer: +0x5c, 2 fn
+    u8 unk_60[0x4];
+    u8 m_64;  // typeinfer: +0x64, 1 fn
+    u8 unk_65[0x1f];
+    u8 m_84;  // typeinfer: +0x84, 3 fn
+    u8 unk_85[0x3];
+    u32 m_88;  // typeinfer: +0x88, 4 fn
+    f32 m_8c;  // typeinfer: +0x8c, 3 fn
+    f32 m_90;  // typeinfer: +0x90, 3 fn
+    f32 m_94;  // typeinfer: +0x94, 3 fn
+    f32 m_98;  // typeinfer: +0x98, 3 fn
+    f32 m_9c;  // typeinfer: +0x9c, 3 fn
+    f32 m_a0;  // typeinfer: +0xa0, 3 fn
+    u8 unk_A4[0x4];
+    u32 m_a8;  // typeinfer: +0xa8, 1 fn
+    u8 m_ac;  // typeinfer: +0xac, 3 fn
+    u8 unk_AD[0x7];
     u8 m_b4;  // +0xb4, 2 fn
     u8 unk_B5[0x3];
     void *m_b8;  // +0xb8, 3 fn
-    u8 unk_BC[0x38];
+    u8 unk_BC[0x8];
+    u32 m_c4;  // typeinfer: +0xc4, 1 fn
+    u8 unk_C8[0x2c];
     u32 m_f4;  // +0xf4, 3 fn
-    u8 unk_F8[0x8];
+    u32 m_f8;  // typeinfer: +0xf8, 1 fn
+    u8 unk_FC[0x4];
     u32 m_100;  // +0x100, 1 fn
-    u8 unk_104[0x28];
+    u8 m_104;  // typeinfer: +0x104, 1 fn
+    u8 unk_105[0x3];
+    u32 m_108;  // typeinfer: +0x108, 1 fn
+    u8 unk_10C[0xc];
+    f32 m_118;  // typeinfer: +0x118, 1 fn
+    f32 m_11c;  // typeinfer: +0x11c, 1 fn
+    f32 m_120;  // typeinfer: +0x120, 1 fn
+    f32 m_124;  // typeinfer: +0x124, 1 fn
+    u8 unk_128[0x4];
     void *m_12c;  // +0x12c, 1 fn
 };
 

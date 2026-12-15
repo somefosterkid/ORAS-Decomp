@@ -21,7 +21,10 @@ public:
     u8 unk_8[0x10];  // +0x8: nothing seen to use it
     void *field_18;  // +0x18, a guess: a pointer, from 8 functions
     void *field_1C;  // +0x1c, a guess: a pointer, from 6 functions
-    u8 unk_20[0x18];  // +0x20: nothing seen to use it
+    u32 m_20;  // typeinfer: +0x20, 1 fn
+    u32 m_24;  // typeinfer: +0x24, 1 fn
+    f32 m_28;  // typeinfer: +0x28, 1 fn
+    u8 unk_2C[0xc];
     u8 field_38;  // +0x38, a guess: from 3 functions
     u8 unk_39[0xf];  // +0x39: nothing seen to use it
     u8 field_48;  // +0x48, a guess: from 1 function

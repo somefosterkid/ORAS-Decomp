@@ -1,0 +1,39 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_MAIN_VTABLE_005DE7DC_H
+#define INCLUDE_UNK_MAIN_VTABLE_005DE7DC_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DE7DC_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+
+// module code.bin; vtable of 2 slots
+class Unk_main_vtable_005DE7DC {
+public:
+    virtual ~Unk_main_vtable_005DE7DC();  // slots 0,1
+    u32 m_4;  // +0x4, 3 fn
+    Unk_main_vtable_005DE7DC_Poly *m_8;  // +0x8, 3 fn, slots called 0xc
+    u8 unk_C[0x8];
+    u32 m_14;  // +0x14, 3 fn
+    u32 m_18;  // +0x18, 3 fn
+    u8 m_1c;  // +0x1c, 1 fn
+    u8 unk_1D[0x3];
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u32 m_28;  // +0x28, 1 fn
+    u8 m_2c;  // +0x2c, 3 fn
+    u8 m_2d;  // +0x2d, 1 fn
+    u16 m_2e;  // +0x2e, 1 fn
+    u8 unk_30[0x58];
+};
+
+// allocated with size 0x88 at 5 constructor call site(s) (32-bit layout)
+#if defined(__arm__)
+static_assert(sizeof(Unk_main_vtable_005DE7DC) == 0x88, "object size from the allocation sites");
+#endif
+#endif

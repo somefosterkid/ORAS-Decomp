@@ -23,6 +23,8 @@ public:
 class Unk_main_vtable_005D5DD0 : public Unk_main_vtable_005D7688 {
 public:
     virtual ~Unk_main_vtable_005D5DD0();
+    virtual void vf6();
+    virtual void vf7();
     static void operator delete(void* p) {
         Unk_HookedBlock* b = (Unk_HookedBlock*)p - 1;
         if (b->m_hook)
