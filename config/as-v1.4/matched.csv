@@ -465,6 +465,8 @@ where,symbol,source,key
 0x0016A364,sub_main_0016A364,src/main/autoport/main_0016A3E8.cpp,6202fcfda36cc325
 0x0016A708,sub_0016A708,src/main/generated/tiny_000.cpp,d9487fee59946b69
 0x0016AC24,sub_0016AC24,src/main/generated/tiny_000.cpp,290d4960f5760410
+0x0016AC80,sub_main_0016AC80,src/main/autoport/TypedMisc1.cpp,0ec2036373e9c1dd
+0x0016AC9C,sub_main_0016AC9C,src/main/autoport/TypedMisc1.cpp,ef0c2de05b636736
 0x0016ACB8,sub_0016ACB8,src/main/unsorted/sub_0016ACB8.cpp,eee062f7bb65b9a0
 0x0016ACCC,sub_0016ACCC,src/main/generated/tiny_000.cpp,0cce2c94fb1df101
 0x0016ACDC,sub_0016ACDC,src/main/generated/tiny_000.cpp,bb2e1cce257c2fb0
@@ -2738,6 +2740,7 @@ where,symbol,source,key
 0x00337D60,sub_00337D60,src/main/generated/tiny_002.cpp,2fa4b2274f1b9a88
 0x003380BC,sub_003380BC,src/main/unsorted/UnkSmallHelpers.cpp,ad199603ec3c35b9
 0x00338134,sub_00338134,src/main/generated/tiny_002.cpp,7bf288717d37d9d2
+0x00338360,sub_main_00338360,src/main/autoport/TypedMisc1.cpp,17e01c224218e890
 0x00338AD0,sub_00338AD0,src/main/generated/fwd_00338AD0.cpp,f3cdce5443925d27
 0x00338AD4,sub_00338AD4,src/main/FwdCallees.cpp,c1f8f9a5174529f0
 0x003396F8,sub_003396F8,src/main/generated/fwd_003396F8.cpp,14bd0219ad811c3b
@@ -2939,6 +2942,7 @@ where,symbol,source,key
 0x0034B2E8,_ZN22Unk_main_Owner0034B2E810CallTargetEj,src/main/Unk_main_Forwarders33000.cpp,faf76108c64d6569
 0x0034B2F8,sub_0034B2F8,src/main/generated/tiny_002.cpp,9fb718d854077423
 0x0034B424,sub_0034B424,src/main/generated/tiny_002.cpp,bed76a71c15bdfae
+0x0034B47C,sub_main_0034B47C,src/main/autoport/TypedMisc1.cpp,aa715251ec2238e7
 0x0034B7B8,sub_0034B7B8,src/main/generated/tiny_002.cpp,0e8999bc5ba170c5
 0x0034B7BC,sub_0034B7BC,src/main/generated/tiny_002.cpp,c478555806cac7f4
 0x0034BAB8,sub_0034BAB8,src/main/generated/tiny_002.cpp,84ba90aa7d502ac8
@@ -4470,6 +4474,7 @@ where,symbol,source,key
 0x004193C4,sub_004193C4,src/main/generated/tiny_003.cpp,a3ed2195ba294ee6
 0x0041951C,sub_0041951C,src/main/generated/tiny_003.cpp,302eb3c054bd8a1b
 0x0041984C,sub_0041984C,src/main/generated/tiny_003.cpp,bd4cf0f4ced27213
+0x00419930,sub_main_00419930,src/main/autoport/TypedMisc1.cpp,df74a3bbb226b55d
 0x00419CD8,sub_00419CD8,src/main/unsorted/sub_00419CD8.cpp,e4ecd969cf3e5f45
 0x00419CE0,sub_00419CE0,src/main/generated/tiny_003.cpp,652872687c9c2086
 0x00419CEC,sub_00419CEC,src/main/generated/tiny_003.cpp,0ee8ccfdda31fc39
@@ -5187,6 +5192,7 @@ where,symbol,source,key
 0x00460E70,sub_00460E70,src/main/generated/tiny_004.cpp,6e04fc88faf2b889
 0x00460EA0,sub_00460EA0,src/main/generated/tiny_004.cpp,d2adb721e7d7fa46
 0x00460F70,sub_00460F70,src/main/generated/tiny_004.cpp,2b88eee050970dbf
+0x004613D0,sub_main_004613D0,src/main/autoport/TypedMisc1.cpp,2a93ef3e51743909
 0x004613E4,sub_004613E4,src/main/generated/tiny_004.cpp,0e23945e717144dc
 0x00461414,sub_main_00461414,src/main/autoport/main_00461210.cpp,ba9b0f92672ab550
 0x0046142C,sub_0046142C,src/main/generated/tiny_004.cpp,50f6c8a8784a1815
@@ -5497,17 +5503,21 @@ where,symbol,source,key
 0x00475E1C,sub_00475E1C,src/main/generated/tiny_004.cpp,457b9d64144ad741
 0x00475E20,sub_main_00475E20,src/main/autoport/main_00475C1C.cpp,b09582d608e6b7fe
 0x00475E4C,sub_00475E4C,src/main/generated/tiny_004.cpp,75093bd5adab3fec
+0x00475FB8,sub_main_00475FB8,src/main/autoport/TypedMisc1.cpp,541ae9d92a698515
 0x004762A4,sub_004762A4,src/main/generated/tiny_004.cpp,69f53eca5d1d4ba7
 0x00476308,sub_00476308,src/main/generated/tiny_004.cpp,6f01154465b3c15e
+0x00476438,sub_main_00476438,src/main/autoport/TypedMisc1.cpp,c7f0aba1a749d304
 0x00476B0C,sub_00476B0C,src/main/generated/tiny_004.cpp,3a7fddc7ca472bcd
 0x00476EB8,sub_00476EB8,src/main/generated/tiny_004.cpp,e8505e4e13f3eb66
 0x00477D20,sub_00477D20,src/main/generated/tiny_004.cpp,501febc1c5011ab4
 0x00479DF0,sub_00479DF0,src/main/generated/tiny_004.cpp,347a61e5697a7553
+0x0047A0DC,sub_main_0047A0DC,src/main/autoport/TypedMisc1.cpp,680d777f477d87f4
 0x0047A3C0,sub_0047A3C0,src/main/generated/tiny_004.cpp,a8d3c5a5fcae2c68
 0x0047A5A4,Unk_main_vtable_005E0F10D1Ev,src/main/unsorted/Unk_main_vtable_005E0F10.cpp,cb2c5ec24c4614d6
 0x0047BEC8,sub_0047BEC8,src/main/unsorted/sub_0047BEC8.cpp,ebd2ff3d87dd76ac
 0x0047C06C,sub_0047C06C,src/main/generated/tiny_004.cpp,2c5063b5f5de19b3
 0x0047C078,sub_0047C078,src/main/generated/tiny_004.cpp,53db933c9d418ea6
+0x0047C188,sub_main_0047C188,src/main/autoport/TypedMisc1.cpp,5ecc39b88f664d91
 0x0047C1C8,sub_0047C1C8,src/main/generated/tiny_004.cpp,d74ca67858e48136
 0x0047C1DC,sub_0047C1DC,src/main/generated/tiny_004.cpp,eefdf8b69e59633c
 0x0047C204,sub_0047C204,src/main/generated/tiny_004.cpp,02328b4eca075ed0
@@ -5803,6 +5813,7 @@ where,symbol,source,key
 0x004ABF38,sub_004ABF38,src/main/unsorted/sub_004ABF38.cpp,39d5291e4423ccc3
 0x004ABF40,sub_004ABF40,src/main/unsorted/sub_004ABF40.cpp,13563ede91bbc3e8
 0x004ABF48,sub_004ABF48,src/main/unsorted/sub_004ABF48.cpp,01d2963dec32d47b
+0x004AC050,sub_main_004AC050,src/main/autoport/TypedMisc1.cpp,6fdf41b8dca7d946
 0x004AC324,sub_004AC324,src/main/unsorted/sub_004AC324.cpp,c9380e3bd9b50590
 0x004AC468,sub_004AC468,src/main/unsorted/sub_004AC468.cpp,3774b829a61a69cb
 0x004AC600,sub_004AC600,src/main/unsorted/sub_004AC600.cpp,1abb0a681f35f3d1
@@ -6385,6 +6396,7 @@ where,symbol,source,key
 0x004CBA2C,sub_004CBA2C,src/main/generated/tiny_005.cpp,4e740bf6b4192e97
 0x004CBC0C,sub_004CBC0C,src/main/generated/tiny_005.cpp,8b75350716736f1f
 0x004CC84C,sub_main_004CC84C,src/main/autoport/main_004CC648.cpp,d83a076472247004
+0x004CCD24,sub_main_004CCD24,src/main/autoport/TypedMisc1.cpp,3373ec3efef6fac7
 0x004CCD4C,sub_004CCD4C,src/main/unsorted/sub_004CCD4C.cpp,3e76c018171ee2bb
 0x004CCD54,sub_004CCD54,src/main/generated/tiny_005.cpp,64a8b59e1e92debe
 0x004CCD64,sub_main_004CCD64,src/main/autoport/main_004CCB60.cpp,b7b05c30e17a9dfe
@@ -6697,6 +6709,8 @@ where,symbol,source,key
 0x004E6454,sub_004E6454,src/main/unsorted/sub_004E6454.cpp,6c6535eba643396c
 0x004E64B0,sub_004E64B0,src/main/unsorted/sub_004E64B0.cpp,c9150e398d734773
 0x004E67F4,sub_004E67F4,src/main/generated/tiny_005.cpp,c483132103b0c6ee
+0x004E6848,sub_main_004E6848,src/main/autoport/TypedMisc1.cpp,561b42a27d9a3448
+0x004E689C,sub_main_004E689C,src/main/autoport/TypedMisc1.cpp,f0956e442ecb4782
 0x004E6AE4,sub_004E6AE4,src/main/generated/tiny_005.cpp,8f295cca4699f25f
 0x004E6AF0,sub_004E6AF0,src/main/generated/tiny_005.cpp,e65fea3a5e021214
 0x004E6B64,sub_004E6B64,src/main/generated/tiny_005.cpp,bd24a1c1369a30c9
@@ -6716,6 +6730,7 @@ where,symbol,source,key
 0x004E6F20,sub_004E6F20,src/main/generated/tiny_005.cpp,10e0ba611926ce25
 0x004E6F24,sub_004E6F24,src/main/generated/tiny_005.cpp,7873d24f1d52447f
 0x004E6F28,sub_004E6F28,src/main/unsorted/sub_004E6F28.cpp,c20aeaa21ba422be
+0x004E6F30,sub_main_004E6F30,src/main/autoport/TypedMisc1.cpp,fe92336727b358bc
 0x004E6F54,sub_004E6F54,src/main/unsorted/sub_004E6F54.cpp,8b8480a2ca72c35d
 0x004E6F5C,sub_004E6F5C,src/main/unsorted/sub_004E6F5C.cpp,98beca44a678de22
 0x004E6F64,sub_004E6F64,src/main/unsorted/sub_004E6F64.cpp,6705043ae63a1211
@@ -6736,6 +6751,7 @@ where,symbol,source,key
 0x004E70C0,sub_004E70C0,src/main/unsorted/sub_004E70C0.cpp,5a7b9c72aa4b8950
 0x004E70C8,sub_004E70C8,src/main/generated/tiny_005.cpp,1573fc06261242a3
 0x004E7114,sub_004E7114,src/main/generated/tiny_005.cpp,2411cdd9bd090c59
+0x004E7130,sub_main_004E7130,src/main/autoport/TypedMisc1.cpp,a09835182d9dfe32
 0x004E7150,sub_004E7150,src/main/generated/tiny_005.cpp,21f571a7b71d894b
 0x004E7158,sub_004E7158,src/main/generated/tiny_005.cpp,17b7d9b0ecccf08a
 0x004E719C,sub_004E719C,src/main/unsorted/sub_004E719C.cpp,cd2f17f4204486d9
@@ -6800,6 +6816,7 @@ where,symbol,source,key
 0x004E78B4,sub_004E78B4,src/main/generated/tiny_005.cpp,58ba93983b4af2ee
 0x004E78C8,sub_004E78C8,src/main/unsorted/sub_004E78C8.cpp,5e8d43993b2f26ed
 0x004E78D0,sub_004E78D0,src/main/unsorted/sub_004E78D0.cpp,d1ad771824b7fffd
+0x004E78D8,sub_main_004E78D8,src/main/autoport/TypedMisc1.cpp,f5a412c9584c90fd
 0x004E7904,sub_004E7904,src/main/generated/tiny_005.cpp,5c4e8204d8b2a11b
 0x004E794C,sub_004E794C,src/main/unsorted/sub_004E794C.cpp,880136f397715557
 0x004E7954,sub_main_004E7954,src/main/autoport/QuadCopy.cpp,a438c147ca456af8
