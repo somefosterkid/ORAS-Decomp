@@ -1,10 +1,12 @@
 #include "types.h"
+#include "LightVec3.h"
 
 extern "C" void sub_0037DCE8(void* env);
 
 namespace gfl {
 namespace grp {
 namespace g3d {
+
 
 // Reversed from gfl::grp::g3d::Light (0x003878E0..0x00388278).
 // Class, field, and method names are guesses; offsets are the game's.
@@ -14,12 +16,6 @@ struct LightEnv {
     virtual void Slot04();
     virtual void Slot08();
     virtual void OnNotify(); // +0x0C
-};
-
-struct LightVec3 {
-    u32 m_x;
-    u32 m_y;
-    u32 m_z;
 };
 
 struct Light {
@@ -66,7 +62,7 @@ void Light::UpdateEnv() {
     }
 }
 
-//! 0x00387230 _ZN3gfl3grp3g3d5Light6SetVecEPKNS1_9LightVec3E
+//! 0x00387230 _ZN3gfl3grp3g3d5Light6SetVecEPK9LightVec3
 void Light::SetVec(const LightVec3* v) {
     Light* self = GetSelf();
     LightVec3 t = *v;
@@ -76,7 +72,7 @@ void Light::SetVec(const LightVec3* v) {
     self->m_flags88 |= 0x800;
 }
 
-//! 0x00387B84 _ZN3gfl3grp3g3d5Light7SetVec2EPKNS1_9LightVec3E
+//! 0x00387B84 _ZN3gfl3grp3g3d5Light7SetVec2EPK9LightVec3
 void Light::SetVec2(const LightVec3* v) {
     Light* self = GetSelf();
     LightVec3 t = *v;
