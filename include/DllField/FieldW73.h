@@ -103,4 +103,37 @@ struct FieldFlag31
     u32 m_60;
 };
 
+struct FieldVf1Obj
+{
+    virtual void vf0();
+    virtual void vf1();
+};
+
+struct FieldOwner1AC
+{
+    u8 m_00[0x128];
+    f32 m_128;
+    u8 m_12c[0x80];
+    FieldVf1Obj* m_1ac;
+    u8 m_1b0;
+};
+
+struct FieldStep1C
+{
+    u8 m_00[4];
+    u8 m_04;
+    u8 m_05[0x17];
+    u32 m_1c;
+    u32 m_20;
+    void* m_24;
+};
+
+struct FieldSeq10
+{
+    void* m_00;
+    u8 m_04[0xc];
+    u16 m_10;
+    u16 m_12;
+};
+
 #endif
