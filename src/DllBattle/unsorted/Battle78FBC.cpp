@@ -1,3 +1,4 @@
+// Cmp274 and Lookup members differ from the game only in register order; not matching yet.
 #include "DllBattle/Unk_DllBattle_00078FBC.h"
 
 //! DllBattle:0x0007ACEC Pair6assign
