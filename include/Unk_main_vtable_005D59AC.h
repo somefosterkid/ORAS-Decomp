@@ -9,6 +9,7 @@ class Unk_main_vtable_005D59AC {
 public:
     Unk_main_vtable_005D59AC();
     virtual ~Unk_main_vtable_005D59AC();
+    void Reset();  // code.bin:00217890
 
     u8* m_4;
     u32 m_8;
