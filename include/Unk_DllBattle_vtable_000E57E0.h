@@ -39,6 +39,84 @@ struct Unk_DllBattle_Obj {
     virtual bool vf6();
 };
 
+// Polymorphic graphics-node-like object seen through several members (vtable slot offsets 0x4..0x120 are called;
+// all members typed with it are ASSUMED to share one base class: only the called slot set differs).
+struct Unk_DllBattle_Gfx {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+};
+
 struct Unk_DllBattle_Rec234 {
     u8 unk_0[8];
     void *m_8;
@@ -262,17 +340,17 @@ public:
     u32 field_14;  // +0x14, a guess: from 6 functions
     u8 field_18;  // +0x18, a guess: from 2 functions
     u8 unk_19[0x3];  // +0x19: nothing seen to use it
-    void *field_1C;  // +0x1c, a guess: a pointer, from 4 functions
+    Unk_DllBattle_Gfx *field_1C;  // slots called through it: 0x34 | +0x1c, a guess: a pointer, from 4 functions
     u8 unk_20[0xc];  // +0x20: nothing seen to use it
     u32 field_2C;  // +0x2c, a guess: from 1 function
     u8 unk_30[0x30];  // +0x30: nothing seen to use it
     u32 field_60;  // +0x60, a guess: from 1 function
     u32 field_64;  // +0x64, a guess: from 1 function
-    void *field_68;  // +0x68, a guess: a pointer, from 2 functions
-    void *field_6C;  // +0x6c, a guess: a pointer, from 2 functions
-    void *field_70;  // +0x70, a guess: a pointer, from 2 functions
-    void *field_74;  // +0x74, a guess: a pointer, from 2 functions
-    void *field_78;  // +0x78, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_68;  // slots called through it: 0x4 | +0x68, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_6C;  // slots called through it: 0x4 | +0x6c, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_70;  // slots called through it: 0x4 | +0x70, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_74;  // slots called through it: 0x4 | +0x74, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_78;  // slots called through it: 0x4 | +0x78, a guess: a pointer, from 2 functions
     u32 field_7C;  // +0x7c, a guess: from 2 functions
     u32 field_80;  // +0x80, a guess: from 2 functions
     u8 unk_84[0x4];  // +0x84: nothing seen to use it
@@ -283,7 +361,7 @@ public:
     u8 unk_95[0xf];  // +0x95: nothing seen to use it
     u8 field_A4;  // +0xa4, a guess: from 1 function
     u8 unk_A5[0x7];  // +0xa5: nothing seen to use it
-    void *field_AC;  // +0xac, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_AC;  // slots called through it: 0x4 | +0xac, a guess: a pointer, from 2 functions
     u8 unk_B0[0x1c];  // +0xb0: nothing seen to use it
     u32 field_CC;  // +0xcc, a guess: from 1 function
     u8 unk_D0[0x1c];  // +0xd0: nothing seen to use it
@@ -294,42 +372,42 @@ public:
     u32 field_F8;  // +0xf8, a guess: from 1 function
     u16 field_FC;  // +0xfc, a guess: from 1 function
     u8 unk_FE[0x2];  // +0xfe: nothing seen to use it
-    void *field_100;  // +0x100, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Gfx *field_100;  // slots called through it: 0x4,0x8,0xc,0x1c,0x60,0x98,0xc4,0xc8,0xcc,0x120; base of a stride-4 array | +0x100, a guess: a pointer, from 2 functions
     u8 unk_104[0x8];  // +0x104: nothing seen to use it
-    void *field_10C;  // +0x10c, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Gfx *field_10C;  // slots called through it: 0x8 | +0x10c, a guess: a pointer, from 2 functions
     u8 unk_110[0x18];  // +0x110: nothing seen to use it
-    void *field_128;  // +0x128, a guess: a pointer, from 3 functions
+    Unk_DllBattle_Obj *field_128;  // slots called through it: 0x4 | +0x128, a guess: a pointer, from 3 functions
     u8 unk_12C[0x4];  // +0x12c: nothing seen to use it
     u32 field_130;  // +0x130, a guess: from 1 function
     u8 unk_134[0x20];  // +0x134: nothing seen to use it
-    void *field_154;  // +0x154, a guess: a pointer, from 2 functions
-    void *field_158;  // +0x158, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Gfx *field_154;  // slots called through it: 0x4,0xc,0x60,0xc4,0xc8; base of a stride-4 array | +0x154, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Gfx *field_158;  // slots called through it: 0xc,0x60 | +0x158, a guess: a pointer, from 2 functions
     u8 unk_15C[0x10];  // +0x15c: nothing seen to use it
-    void *field_16C;  // +0x16c, a guess: a pointer, from 2 functions
-    void *field_170;  // +0x170, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_16C;  // slots called through it: 0x4 | +0x16c, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_170;  // slots called through it: 0x4 | +0x170, a guess: a pointer, from 2 functions
     u8 unk_174[0x10];  // +0x174: nothing seen to use it
-    void *field_184;  // +0x184, a guess: a pointer, from 2 functions
-    void *field_188;  // +0x188, a guess: a pointer, from 3 functions
-    void *field_18C;  // +0x18c, a guess: a pointer, from 3 functions
+    Unk_DllBattle_Obj *field_184;  // slots called through it: 0x4 | +0x184, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Gfx *field_188;  // slots called through it: 0x4,0xc4 | +0x188, a guess: a pointer, from 3 functions
+    Unk_DllBattle_Gfx *field_18C;  // slots called through it: 0x4,0xc4 | +0x18c, a guess: a pointer, from 3 functions
     Unk_DllBattle_Sub190 *m_190;  // +0x190, a guess: a pointer, from 5 functions
     void *field_194;  // +0x194, a guess: a pointer, from 3 functions
     void *field_198;  // +0x198, a guess: a pointer, from 4 functions
     void *field_19C;  // +0x19c, a guess: a pointer, from 4 functions
     u32 field_1A0;  // +0x1a0, a guess: from 1 function
-    void *field_1A4;  // +0x1a4, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_1A4;  // slots called through it: 0x4 | +0x1a4, a guess: a pointer, from 2 functions
     u32 field_1A8;  // +0x1a8, a guess: from 1 function
     u8 unk_1AC[0x1c];  // +0x1ac: nothing seen to use it
-    void *field_1C8;  // +0x1c8, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_1C8;  // slots called through it: 0x4 | +0x1c8, a guess: a pointer, from 2 functions
     u8 unk_1CC[0xc];  // +0x1cc: nothing seen to use it
-    void *field_1D8;  // +0x1d8, a guess: a pointer, from 2 functions
-    void *field_1DC;  // +0x1dc, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_1D8;  // slots called through it: 0x4 | +0x1d8, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_1DC;  // slots called through it: 0x4 | +0x1dc, a guess: a pointer, from 2 functions
     u8 unk_1E0[0x8];  // +0x1e0: nothing seen to use it
     u32 field_1E8;  // +0x1e8, a guess: from 1 function
-    void *field_1EC;  // +0x1ec, a guess: a pointer, from 4 functions
-    void *field_1F0;  // +0x1f0, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Gfx *field_1EC;  // slots called through it: 0x4,0x10 | +0x1ec, a guess: a pointer, from 4 functions
+    Unk_DllBattle_Gfx *field_1F0;  // slots called through it: 0x48 | +0x1f0, a guess: a pointer, from 2 functions
     u32 field_1F4;  // +0x1f4, a guess: from 1 function
-    void *field_1F8;  // +0x1f8, a guess: a pointer, from 2 functions
-    void *field_1FC;  // +0x1fc, a guess: a pointer, from 4 functions
+    Unk_DllBattle_Gfx *field_1F8;  // slots called through it: 0x48 | +0x1f8, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_1FC;  // slots called through it: 0x4 | +0x1fc, a guess: a pointer, from 4 functions
     u8 unk_200[0x4];  // +0x200: nothing seen to use it
     u32 field_204;  // +0x204, a guess: from 1 function
     f32 field_208;  // +0x208, a guess: from 1 function
@@ -344,7 +422,7 @@ public:
     f32 field_23C;  // +0x23c, a guess: from 1 function
     f32 field_240;  // +0x240, a guess: from 1 function
     u8 unk_244[0x10];  // +0x244: nothing seen to use it
-    void *field_254;  // +0x254, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_254;  // slots called through it: 0x4 | +0x254, a guess: a pointer, from 2 functions
     u8 unk_258[0x9];
     u8 m_261;  // +0x261
     u8 m_262;  // +0x262
@@ -353,12 +431,12 @@ public:
     u8 unk_2CC[0x8];  // +0x2cc: nothing seen to use it
     u32 field_2D4;  // +0x2d4, a guess: from 2 functions
     u8 unk_2D8[0x16c];  // +0x2d8: nothing seen to use it
-    void *field_444;  // +0x444, a guess: a pointer, from 4 functions
+    Unk_DllBattle_Obj *field_444;  // slots called through it: 0x4 | +0x444, a guess: a pointer, from 4 functions
     u8 unk_448[0x44];  // +0x448: nothing seen to use it
-    void *field_48C;  // +0x48c, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Gfx *field_48C;  // slots called through it: 0xc4 | +0x48c, a guess: a pointer, from 2 functions
     u8 field_490;  // +0x490, a guess: from 1 function
     u8 unk_491[0x3];  // +0x491: nothing seen to use it
-    void *field_494;  // +0x494, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_494;  // slots called through it: 0x4 | +0x494, a guess: a pointer, from 2 functions
     u8 unk_498[0x1c];  // +0x498: nothing seen to use it
     u8 field_4B4;  // +0x4b4, a guess: from 1 function
     u8 field_4B5;  // +0x4b5, a guess: from 1 function
@@ -371,7 +449,7 @@ public:
     u8 unk_698[0x4];  // +0x698: nothing seen to use it
     u32 field_69C;  // +0x69c, a guess: from 1 function
     u32 field_6A0;  // +0x6a0, a guess: from 1 function
-    void *field_6A4;  // +0x6a4, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj *field_6A4;  // slots called through it: 0x4 | +0x6a4, a guess: a pointer, from 2 functions
     u8 unk_6A8[0x1];
     u8 m_6a9;  // +0x6a9
     u8 unk_6AA[0xe];
@@ -418,7 +496,7 @@ public:
     u8 unk_88C[0xbd];  // +0x88c: nothing seen to use it
     u8 field_949;  // +0x949, a guess: from 3 functions
     u8 unk_94A[0xb2];  // +0x94a: nothing seen to use it
-    void *field_9FC;  // +0x9fc, a guess: a pointer, from 4 functions
+    Unk_DllBattle_Obj *field_9FC;  // slots called through it: 0x4 | +0x9fc, a guess: a pointer, from 4 functions
     u32 field_A00;  // +0xa00, a guess: from 3 functions
     u32 field_A04;  // +0xa04, a guess: from 3 functions
     u32 field_A08;  // +0xa08, a guess: from 1 function
