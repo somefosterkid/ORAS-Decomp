@@ -499,3 +499,56 @@ u32 f_DllField_0005B52C(FieldScriptCtx* ctx, const u32* args)
     }
     return 0;
 }
+
+extern void* sub_003B63DC(void* a, u32 b);
+extern void sub_004512CC(FieldWorld* w, u32 a, void* b);
+extern void* f_DllField_0007E840(void* p);
+extern void sub_003D0048(void* a, u32 b, u32 c, u32 d, u32 e);
+extern void sub_003D0038(void* a, u32 b);
+extern void sub_003F6A88(FieldRes* r);
+extern void sub_003FB710(FieldHub* h, u32 v);
+
+// unmatched (m_0c/m_1c load order, 4 forms tried)
+// f_DllField_0005C370
+u32 f_DllField_0005C370(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 a = args[1];
+    u32 b = args[2];
+    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    FieldGameSys* g = f_DllField_00001048();
+    FieldWorld* w = g->m_1c->m_00;
+    void* r = sub_003B63DC(g->m_0c->m_1c->m_14, b);
+    sub_004512CC(w, a, r);
+    return 0;
+}
+
+// unmatched (zero-arg register choice, 4 forms tried)
+// f_DllField_0005CE00
+u32 f_DllField_0005CE00(FieldScriptCtx* ctx, const u32* args)
+{
+    bool flag = args[1] != 0;
+    void* x = f_DllField_0007E840(f_DllField_00001048()->m_0c->m_18);
+    sub_003D0048(x, 4, 0, 0, 0);
+    sub_003D0038(x, flag ? 0 : 4);
+    return 0;
+}
+
+//! DllField:0x0005F194 f_DllField_0005F194
+u32 f_DllField_0005F194(FieldScriptCtx* ctx, const u32* args)
+{
+    void* x = f_DllField_0007E840(f_DllField_00001048()->m_0c->m_18);
+    sub_003D0048(x, 0x1d, 0, 0, 0);
+    return 0;
+}
+
+//! DllField:0x0005BDF0 f_DllField_0005BDF0
+u32 f_DllField_0005BDF0(FieldMgrB* self)
+{
+    FieldGameSys* g = f_DllField_00001048();
+    FieldMgrC* c = self->m_48;
+    f_DllField_00000330(0, 0, 0);
+    if (c) sub_003F6A88(f_DllField_0008C078(c));
+    else f_DllField_00000330(0, 0, 0);
+    sub_003FB710(g->m_1c, 2);
+    return 1;
+}
