@@ -12099,6 +12099,9 @@ code.bin:0x0041B650,sub_0041B650,src/main/unsorted/sub_0041B650.cpp,9fe5e54cbc09
 code.bin:0x0041B728,sub_0041B728,src/main/unsorted/sub_0041B728.cpp,ce44d8c4b4e7a469
 code.bin:0x0041B730,sub_0041B730,src/main/unsorted/sub_0041B730.cpp,f72a8f0a28f8bd15
 code.bin:0x0041B738,sub_0041B738,src/main/unsorted/sub_0041B738.cpp,928bc6a57c9c52a5
+0x0041D3BC,24Unk_main_vtable_005DF9ECD1Ev,src/main/g6w19/Vtable_005DF9.cpp,f5ade8da878f5e9a
+0x0041DBC4,24Unk_main_vtable_005DF9FCD0Ev,src/main/g6w19/Vtable_005DF9.cpp,40207b32ba23cab1
+0x0041DC0C,24Unk_main_vtable_005DF9FCD1Ev,src/main/g6w19/Vtable_005DF9.cpp,8688ae39f3f38347
 code.bin:0x0041FD04,sub_0041FD04,src/main/unsorted/sub_0041FD04.cpp,d4c61e1190968f59
 code.bin:0x004200C8,sub_004200C8,src/main/unsorted/sub_004200C8.cpp,3f9cffea806603f3
 0x004200D0,sub_004200D0,src/main/gflnet/WirelessScanProc.cpp,e234d5a19ea0d27a
