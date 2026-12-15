@@ -25,4 +25,15 @@ struct Unk_main_vtable_005DE8D4 {
     u32 m_c;
 };
 
+
+// code.bin: bx lr (inlined by the linker); the guard of a table index
+void sub_00126174(s32 a, s32 b, s32 c);
+// true when the record just loaded into the reader is empty (0x004D3078)
+u32 sub_004D3078(Unk_main_vtable_005DE8D4* reader);
+
+// 0x00465DF8: loads record index of the table into the reader, true when it is empty
+bool Unk_main_vtable_005DE8D4_IsEmpty(Unk_main_vtable_005DE8D4_Table* table, u32 index, Unk_main_vtable_005DE8D4* reader);
+// 0x004660D4: number of non-empty records
+u32 Unk_main_vtable_005DE8D4_Count(Unk_main_vtable_005DE8D4_Table* table, Unk_main_vtable_005DE8D4* reader);
+
 #endif
