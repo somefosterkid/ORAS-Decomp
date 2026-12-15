@@ -6,12 +6,13 @@
 // Member at +0x40 with a real destructor (code.bin:003A5E9C); its layout is unknown.
 struct Unk_DllBattleMatch_Owned40 {
     ~Unk_DllBattleMatch_Owned40();
+    u8 m_unk_00[0x14];
 };
 
 // Unknown class: a virtual destructor and an owned member at +0x40.
 class Unk_DllBattleMatch_vtable_00020068 {
 public:
-    virtual ~Unk_DllBattleMatch_vtable_00020068();
+    virtual ~Unk_DllBattleMatch_vtable_00020068() {}
 
     u8 m_unk_04[0x3C];
     Unk_DllBattleMatch_Owned40 m_40;
