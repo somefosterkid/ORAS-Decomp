@@ -968,7 +968,7 @@ where,symbol,source,key
 0x00216A04,sub_00216A04,src/main/HookedDeletes.cpp,d70eb3d1a1d061f1
 0x00216A1C,sub_00216A1C,src/main/generated/tiny_001.cpp,52b5d4123f4913cd
 0x00216AA8,sub_00216AA8,src/main/generated/tiny_001.cpp,39bd004c68680990
-0x00217304,sub_00217304,src/main/SmallHelpersG6w94.cpp,86b1a02494d9dd52
+0x00217304,sub_00217304,src/main/SmallHelpersG6w94.cpp,3163489e5cf5e7a6
 0x00217618,sub_00217618,src/main/generated/tiny_001.cpp,26e1a9948cfb3304
 0x0021761C,sub_0021761C,src/main/generated/tiny_001.cpp,44f307944be67b6b
 0x00217890,_ZN24Unk_main_vtable_005D59AC5ResetEv,src/main/Unk_main_vtable_005D59AC_Reset.cpp,a364aa1f7abac67c
