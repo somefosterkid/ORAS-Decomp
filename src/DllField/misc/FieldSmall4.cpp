@@ -283,3 +283,38 @@ u32 f_DllField_000589AC()
         return 2;
     }
 }
+
+extern u32 sub_003FE47C(void* o, u32 key);
+extern u32 sub_003F92C4(void* o);
+extern void sub_00117638(FieldPartB* p);
+
+//! DllField:0x000575D4 f_DllField_000575D4
+u32 f_DllField_000575D4(FieldScriptCtx* ctx, const u32* args)
+{
+    s16 v = args[1];
+    FieldRes* res = f_DllField_0008C078(f_DllField_00001048()->m_0c->m_48);
+    if (v == -1) v = sub_003FE47C(ctx->m_44->m_90, 0x8011);
+    void* r = sub_004E3870(res, v);
+    if (r) return sub_003F92C4(r);
+    f_DllField_00000330(0, 0, 0);
+    return 0;
+}
+
+//! DllField:0x0005F550 f_DllField_0005F550
+u32 f_DllField_0005F550(FieldScriptCtx* ctx, const u32* args)
+{
+    u16 v = args[1];
+    FieldPartB* b = &f_DllField_00001048()->m_0c->m_1c->m_00->m_1beb4;
+    if (v == 0)
+    {
+        sub_00117638(b);
+        return b->m_2a0;
+    }
+    if (v == 1)
+    {
+        sub_00117638(b);
+        return b->m_2a2;
+    }
+    f_DllField_00000330(0, 0, 0);
+    return 0;
+}

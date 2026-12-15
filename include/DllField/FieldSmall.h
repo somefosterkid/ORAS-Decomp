@@ -127,7 +127,7 @@ struct FieldObjD { u8 m_00[0x24]; FieldObjC* m_24; };
 struct FieldPartF { u8 m_00; };
 struct FieldPartG { u8 m_00; };
 struct FieldPartA { u8 m_00; };
-struct FieldPartB { u8 m_00; };
+struct FieldPartB { u8 m_00[0x2a0]; u16 m_2a0; u16 m_2a2; };
 struct FieldPartC { u8 m_00; };
 struct FieldPartH { u8 m_00; };
 struct FieldWorld
@@ -146,7 +146,7 @@ struct FieldWorld
     FieldPartH m_19ddc;
     u8 m_19ddd[0x1beb4 - 0x19ddd];
     FieldPartB m_1beb4;
-    u8 m_1beb5[0x1fff8 - 0x1beb5];
+    u8 m_1c158[0x1fff8 - 0x1c158];
     FieldPartC m_1fff8;
 };
 struct FieldHub
