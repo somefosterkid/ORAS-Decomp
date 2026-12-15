@@ -8,7 +8,7 @@
 struct Unk_RegistryList;
 
 struct Unk_Registry {
-    u32 m_pad0;
+    Unk_RegistryList* m_list0;
     Unk_RegistryList* m_list4;
     Unk_RegistryList* m_list8;
     Unk_RegistryList* m_listC;

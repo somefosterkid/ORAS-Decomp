@@ -2713,6 +2713,7 @@ where,symbol,source,key
 0x00382BBC,_ZN3gfl3grp3g3d10H3dResBase19ResetVisibilityAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,0c22304b55c6fe9a
 0x00382C10,Unk_main_vtable_005DDCA0D0Ev,src/main/unsorted/Unk_main_vtable_005DDCA0.cpp,fa0326dcb0bba74a
 0x00382C5C,Unk_main_vtable_005DDCA0D1Ev,src/main/unsorted/Unk_main_vtable_005DDCA0.cpp,cc6c545ad8b722fc
+0x00383F0C,_ZN24Unk_main_vtable_005DDCC83vf4Ev,src/main/Unk_main_vtable_005DDCC8.cpp,5cc94da0b9efd75b
 0x003856A0,sub_003856A0,src/main/generated/tiny_002.cpp,b5f2f8bdc9026ab0
 0x003856A4,sub_003856A4,src/main/generated/tiny_002.cpp,901f2343c9fb22a0
 0x0038575C,sub_0038575C,src/main/generated/tiny_002.cpp,9949dbbb376cc250
@@ -2755,6 +2756,7 @@ where,symbol,source,key
 0x00391EB0,sub_00391EB0,src/main/generated/tiny_002.cpp,e957163f6820731c
 0x00391EB4,_ZN10Unk_KeyMap6Touch3Ej,src/main/unsorted/Unk_KeyMap.cpp,9081e634a64455f6
 0x00391F64,sub_00391F64,src/main/generated/tiny_002.cpp,89779ab8ce274104
+0x00392B60,_ZN24Unk_main_vtable_005DDF403vf2Ev,src/main/Unk_main_vtable_005DDF40.cpp,37592137c201962f
 0x00392EC4,_ZN24Unk_main_vtable_005DDF40D1Ev,src/main/unsorted/Unk_main_vtable_005DDF40.cpp,b9db7ffd45e96c82
 0x00393494,sub_00393494,src/main/generated/tiny_002.cpp,638685420a04dc4b
 0x00393510,_ZN3gfl3grp3g3d5Scene15SetCameraFlag08Eh,src/main/gfl/grp/g3d/Scene.cpp,4f805993a49ec400
