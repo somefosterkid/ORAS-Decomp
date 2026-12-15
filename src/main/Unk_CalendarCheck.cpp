@@ -1,9 +1,4 @@
-#include "types.h"
-
-// A date converter (code.bin 0x001462AC, split from 0x0014624C): returns a struct whose first word is a year.
-// Name and signature guessed.
-struct Unk_DateVal { s32 m_year; s32 m_4; };
-Unk_DateVal sub_001462AC(u32 a, u32 b, s32 c);
+#include "Unk_DateVal.h"
 
 // Is year/month/day a real date inside the supported year range?
 //! 0x00201D9C sub_00201D9C
