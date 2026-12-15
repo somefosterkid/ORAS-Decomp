@@ -134,8 +134,9 @@ u32 f_DllField_00052278(void* self, u32* args)
 //! DllField:0x00053E18 f_DllField_00053E18
 u32 f_DllField_00053E18(void* self, u32* args)
 {
+    u16 b ;
     u16 a = args[1];
-    u16 b = args[2];
+    b = args[2];
     sub_0046210C(&sub_003FE92C()->m_sys0C->m_ref1C->m_world->m_partE80, a, b);
     return 0;
 }
