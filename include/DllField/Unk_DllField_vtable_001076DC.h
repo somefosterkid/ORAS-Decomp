@@ -9,6 +9,10 @@ class Unk_DllField_vtable_001076DC : public Unk_main_vtable_005D47C0 {
 public:
     Unk_DllField_vtable_001076DC(void* heap);
     virtual ~Unk_DllField_vtable_001076DC();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
     u8 m_18;
     u8 m_unk19;
     u16 m_1a;
