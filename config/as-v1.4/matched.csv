@@ -3618,6 +3618,7 @@ where,symbol,source,key
 0x003ADDDC,sub_003ADDDC,src/main/unsorted/sub_003ADDDC.cpp,26959ea600cd708a
 0x003AEA74,sub_003AEA74,src/main/generated/tiny_004.cpp,f789486005849e15
 0x003AED80,sub_003AED80,src/main/generated/tiny_004.cpp,402d0820afea92dc
+0x003AF930,Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798@D0,src/main/Unk_main_vtable_005DE798.cpp,df4f37d35584c0b8
 0x003AF994,sub_003AF994,src/main/generated/tiny_003.cpp,8e14a2bfdd53adf3
 0x003AF9F8,sub_003AF9F8,src/main/generated/tiny_003.cpp,ff32ce31e0275e38
 0x003B03FC,sub_003B03FC,src/main/unsorted/sub_003B03FC.cpp,eae7bd21de6ba475
