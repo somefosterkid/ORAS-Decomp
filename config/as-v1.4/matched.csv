@@ -10114,6 +10114,7 @@ code.bin:0x00333224,sub_00333224,src/main/unsorted/sub_00333224.cpp,1699c0184981
 0x0033374C,sub_0033374C,src/main/generated/tiny_002.cpp,4dcc17d061b9205e
 0x003338CC,sub_003338CC,src/main/generated/tiny_002.cpp,43356600a1314c2e
 0x003339F0,sub_003339F0,src/main/generated/tiny_002.cpp,ceeff2a562246e78
+0x003339F4,Unk_main_vtable_005DC668D1Ev,src/main/vtable/Unk_main_vtable_005DC668.cpp,1fe5016763aab0ba
 0x00333B00,sub_00333B00,src/main/generated/tiny_002.cpp,4a7b591e3a0b3b64
 0x00333B04,sub_00333B04,src/main/generated/tiny_002.cpp,9bd7a93057c7f932
 0x00333B08,sub_00333B08,src/main/unsorted/Twins.cpp,e90fcb9d66e3c19a
