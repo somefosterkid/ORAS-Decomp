@@ -2,16 +2,18 @@
 
 //! 0x0036B800 _ZN24Unk_main_vtable_005DD4E05CheckEj
 int Unk_main_vtable_005DD4E0::Check(u32 arg) {
+    u32 a = arg;
     if (!vf10())
         return 0;
-    return sub_001F60A4(m_10 & ~1u, arg) >= 0;
+    return sub_001F60A4(m_10 & ~1u, a) >= 0;
 }
 
 //! 0x0036BD2C _ZN24Unk_main_vtable_005DD5345CheckEj
 int Unk_main_vtable_005DD534::Check(u32 arg) {
+    u32 a = arg;
     if (!vf10())
         return 0;
-    return sub_001F60A4(m_10 & ~1u, arg) >= 0;
+    return sub_001F60A4(m_10 & ~1u, a) >= 0;
 }
 
 //! 0x0036BB60 _ZN24Unk_main_vtable_005DD4E07ReleaseEv

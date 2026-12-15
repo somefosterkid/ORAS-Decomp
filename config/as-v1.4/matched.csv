@@ -2633,7 +2633,9 @@ where,symbol,source,key
 0x0036B168,sub_0036B168,src/main/unsorted/sub_0036B168.cpp,6cba68bf6254ec27
 0x0036B7BC,sub_0036B7BC,src/main/generated/tiny_002.cpp,88c3441760c77cd9
 0x0036B7D8,sub_0036B7D8,src/main/unsorted/Unk_main_small_00353EDC.cpp,4b079a5d04dc6848
-0x0036BB60,_ZN24Unk_main_vtable_005DD4E07ReleaseEv,src/main/unsorted/Unk_main_vtable_005DD4E0.cpp,d4e535bbdd411c58
+0x0036B800,_ZN24Unk_main_vtable_005DD4E05CheckEj,src/main/unsorted/Unk_main_vtable_005DD4E0.cpp,fbc848787ab1e652
+0x0036BB60,_ZN24Unk_main_vtable_005DD4E07ReleaseEv,src/main/unsorted/Unk_main_vtable_005DD4E0.cpp,2ed047af10f57100
+0x0036BD2C,_ZN24Unk_main_vtable_005DD5345CheckEj,src/main/unsorted/Unk_main_vtable_005DD4E0.cpp,81bb09142263ae70
 0x0036C204,sub_0036C204,src/main/unsorted/deleting_dtors_0035.cpp,84b2cdc441010c65
 0x0036C34C,sub_0036C34C,src/main/unsorted/sub_0036C34C.cpp,aa721c71ea548400
 0x0036C35C,sub_0036C35C,src/main/generated/tiny_002.cpp,59928b3c0753346c
@@ -2655,7 +2657,7 @@ where,symbol,source,key
 0x0036ECB4,Unk_main_vtable_005DD6ACD2Ev,src/main/unsorted/Structors.cpp,a979b01f1467f49e
 0x0036ECC4,sub_0036ECC4,src/main/unsorted/Unk_main_small_00353EDC.cpp,2550e1a5cb28ff7b
 0x0036F050,sub_0036F050,src/main/unsorted/deleting_dtors_0035.cpp,f6f92436ea5e60ab
-0x0036F27C,_ZN24Unk_main_vtable_005DD7087ReleaseEv,src/main/unsorted/Unk_main_vtable_005DD4E0.cpp,94d8f0ad570ae74c
+0x0036F27C,_ZN24Unk_main_vtable_005DD7087ReleaseEv,src/main/unsorted/Unk_main_vtable_005DD4E0.cpp,1006ff221b05b33a
 0x0036F4EC,sub_0036F4EC,src/main/unsorted/Unk_main_small_00353EDC.cpp,2d69ddebd48f7c31
 0x0036F510,sub_0036F510,src/main/generated/tiny_002.cpp,9c008ae21320d06f
 0x0036FA34,sub_0036FA34,src/main/generated/tiny_002.cpp,b8780f0d26d68524
