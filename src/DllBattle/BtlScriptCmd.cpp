@@ -136,3 +136,62 @@ bool BtlScriptCmd::f_DllBattle_0000EEB4(u32 a, const u32* args) {
     s->m_b16d[i] = v;
     return true;
 }
+
+extern void f_DllBattle_00041914(void* p);
+extern bool f_DllBattle_0003F584(void* p);
+extern void f_DllBattle_0007C6A0(void* p, u32 v);
+extern bool f_DllBattle_0007C68C(void* p);
+
+// Two-step handlers: step 0 starts something, step 1 polls it.
+//! DllBattle:0x0000C4D8 f_DllBattle_0000C4D8
+bool BtlScriptCmd::f_DllBattle_0000C4D8(u32* state, const u32* args) {
+    switch (*state) {
+    case 0:
+        f_DllBattle_00041914(m_c8);
+        ++*state;
+        break;
+    case 1:
+        if (f_DllBattle_0003F584(m_c8)) {
+            return true;
+        }
+        break;
+    }
+    return false;
+}
+
+//! DllBattle:0x000089D4 f_DllBattle_000089D4
+bool BtlScriptCmd::f_DllBattle_000089D4(u32* state, const u32* args) {
+    switch (*state) {
+    case 0:
+        f_DllBattle_0007C6A0(m_c8, 2);
+        ++*state;
+        break;
+    case 1:
+        if (f_DllBattle_0007C68C(m_c8)) {
+            return true;
+        }
+        break;
+    }
+    return false;
+}
+
+extern void* f_DllBattle_0007969C(void* a, BtlScriptCtx* ctx, u32 idx);
+extern void f_DllBattle_00077CD0(void* p, void* obj);
+extern bool f_DllBattle_00077C50(void* p, void* obj);
+
+//! DllBattle:0x00008958 f_DllBattle_00008958
+bool BtlScriptCmd::f_DllBattle_00008958(u32* state, const u32* args) {
+    void* obj = f_DllBattle_0007969C(m_0, m_ctx, args[0] & 0xff);
+    switch (*state) {
+    case 0:
+        f_DllBattle_00077CD0(m_c8, obj);
+        ++*state;
+        break;
+    case 1:
+        if (f_DllBattle_00077C50(m_c8, obj)) {
+            return true;
+        }
+        break;
+    }
+    return false;
+}

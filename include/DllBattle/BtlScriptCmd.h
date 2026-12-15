@@ -45,8 +45,11 @@ inline BtlScriptSlot* BtlScriptCtx::slot(u32 index) {
 }
 
 struct BtlScriptCmd {
-    u8 unk_0[8];
+    void* m_0;
+    u32 m_4;
     BtlScriptCtx* m_ctx;
+    u8 unk_c[0xBC];
+    void* m_c8;
 
     bool f_DllBattle_0001045C(u32 a, const u32* args);
     bool f_DllBattle_00008848(u32 a, const u32* args);
@@ -63,6 +66,9 @@ struct BtlScriptCmd {
     bool f_DllBattle_0000C9D4(u32 a, const u32* args);
     bool f_DllBattle_0000C954(u32 a, const u32* args);
     bool f_DllBattle_0000EEB4(u32 a, const u32* args);
+    bool f_DllBattle_0000C4D8(u32* state, const u32* args);
+    bool f_DllBattle_000089D4(u32* state, const u32* args);
+    bool f_DllBattle_00008958(u32* state, const u32* args);
 };
 
 #endif
