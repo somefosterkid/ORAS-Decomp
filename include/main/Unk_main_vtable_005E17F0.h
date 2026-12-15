@@ -43,9 +43,16 @@ public:
     virtual void vf18(u32 flag);
 };
 
+// 64-byte block copied as plain words
+struct Unk_main_005E17F0_Buffer {
+    u32 m_words[16];
+};
+
 struct Unk_main_005E17F0_Slot {
     Unk_main_005E17F0_Part* m_object0;
-    u8 unk_4[0xA8];
+    u8 unk_4[0xA0];
+    s32 m_valueA4;
+    s32 m_valueA8;
 };
 
 class Unk_main_vtable_005E17F0 {
@@ -67,6 +74,9 @@ public:
     s32 sub_004925E0(s32 id, s32 nth);   // slot 33
     Unk_main_005E17F0_Info* GetInfo();
     s16 sub_00492F14(s32 id);   // slot 34
+    void sub_0049356C();   // slot 9
+    void sub_004934F4();
+    void sub_004936BC(s32 kind, void* arg);
 
 
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
@@ -82,14 +92,19 @@ public:
     u32 m_flags18;
     u32 m_valid1C;
     u32 m_index20;
-    u8 m_buffer24[0x40];
-    u8 unk_64[8];
+    Unk_main_005E17F0_Buffer m_buffer24;
+    s32 m_value64;
+    s32 m_value68;
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E17F0_Slot m_slots78[13];
     u8 unk_934[8];
     s32 m_handle93C;
+    s32 m_value940;
+    s32 m_value944;
 };
+
+Unk_main_005E17F0_Buffer sub_00498E08();
 
 inline Unk_main_005E1940_Device* Unk_main_vtable_005E17F0::GetDevice() {
     Unk_main_005E1940_Device* device = 0;

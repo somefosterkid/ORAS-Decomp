@@ -8,8 +8,8 @@ void Unk_main_vtable_005E17F0::sub_00493448(const void* data) {
         Unk_main_005E1940_Device* device = GetDevice();
         if (device->vf5() >= 0) {
             const void* a_38 = data;
-            sub_00300CDC(m_buffer24, a_38, 0x40);
-            device->vf2(device->m_valueC, device->m_value10, 1, m_buffer24);
+            sub_00300CDC(&m_buffer24, a_38, 0x40);
+            device->vf2(device->m_valueC, device->m_value10, 1, &m_buffer24);
         }
     }
 }
@@ -23,7 +23,7 @@ bool Unk_main_vtable_005E17F0::sub_00493AB8(const void* data) {
     if (tmp2) {
         Unk_main_005E1940_Device* device = GetDevice();
         if (device->vf5() >= 0) {
-            bool done = device->vf2(device->m_valueC, device->m_value10, 1, m_buffer24);
+            bool done = device->vf2(device->m_valueC, device->m_value10, 1, &m_buffer24);
             if (done) {
                 Unk_main_005E1940_Device* deviceCopy = device;
                 CallHelper(this, deviceCopy);
