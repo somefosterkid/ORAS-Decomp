@@ -18,26 +18,39 @@ struct Unk_DllBattle_Record {
     u16 m_150;
     u8 m_pad152[0x158 - 0x152];
     u16 m_158;
-    u8 m_pad15a[0x160 - 0x15a];
+    u8 m_pad15a[0x160 - 0x15A];
     u16 m_160;
     u8 m_pad162[0x166 - 0x162];
     u8 m_flags166[3];
     u8 m_flagsB[3];
     u8 m_16c;
     u8 m_16d;
-    u8 m_pad16e[0x170 - 0x16e];
+    u8 m_pad16e[2];
     u8 m_170;
     u8 m_pad171[0x208 - 0x171];
     u16 m_208;
 };
-s32 f_DllBattle_000777A0(const Unk_DllBattle_Record* r);
-u32 f_DllBattle_0007A85C(const Unk_DllBattle_Record* r);
-u32 f_DllBattle_0007399C(const Unk_DllBattle_Record* r);
+
+struct Unk_DllBattle_Table;
+struct Unk_DllBattle_Record;
+s32 f_DllBattle_0007A934(Unk_DllBattle_Record* r, u32 which);
+u32 f_DllBattle_000593A0(u32 flag, u32 value);
 u32 sub_004D15FC(u32 v);
 u32 sub_004D29A8(u32 v);
+s32 f_DllBattle_000777A0(Unk_DllBattle_Record* r);
+u32 f_DllBattle_0007399C(Unk_DllBattle_Record* r);
+u32 f_DllBattle_0007A85C(Unk_DllBattle_Record* r);
 
-u32 f_DllBattle_000593A0(u32 a, u32 b);
-struct Unk_DllBattle_Table;
+// Key plus operand pair read by the two-argument lookups.
+struct Unk_DllBattle_KeyVal {
+    u32 m_key;
+    s32 m_val;
+};
+struct Unk_DllBattle_KeyArgVal {
+    u32 m_key;
+    u32 m_arg;
+    s32 m_val;
+};
 Unk_DllBattle_Record* f_DllBattle_00076BF0(Unk_DllBattle_Table* t, u32 key);
 
 struct Unk_DllBattle_Pair {
@@ -48,6 +61,7 @@ struct Unk_DllBattle_Pair {
 
 u32 f_DllBattle_00000490(u32 id);
 struct Unk_DllBattle_Lookup;
+u32 f_DllBattle_000A96C0(const Unk_DllBattle_Lookup* self, u32 key);
 u32 f_DllBattle_00062210(const Unk_DllBattle_Lookup* self, u32 key);
 
 // Comparison predicates against a value read from a pointer.
@@ -70,9 +84,12 @@ struct Unk_DllBattle_Cmp100 {
 struct Unk_DllBattle_Lookup {
     u8 m_pad0[8];
     Unk_DllBattle_Table* m_8;
-    u8 m_pad_c[0xC2 - 0xC];
+    u8 m_pad_c[0x1C - 0xC];
+    Unk_DllBattle_Record* m_1c;
+    u8 m_pad_1c2[0xC2 - 0x20];
     u8 m_c2;
     u8 m_c3;
+    Unk_DllBattle_Record* find(u32 key) const;
     bool sameSideDiff() const;
     bool noBitB(const u32* q) const;
     bool hasKind(const u32* q) const;
@@ -80,30 +97,40 @@ struct Unk_DllBattle_Lookup {
     bool is30_78(const u32* p) const;
     bool isnt30_78(const u32* p) const;
     bool oddParam(const u32* q) const;
-    bool neParam(const u32* q) const;
-    u8 get16d(const u32* p) const;
-    bool has208(const u32* p) const;
-    bool notType(const u32* p) const;
-    bool noneSet(const u32* p) const;
-    u32 testParam(const u32* q) const;
-    bool eqCeil(const u32* q) const;
-    bool neCeil(const u32* q) const;
+    u32 call4D15FC(const u32* p) const;
+    u32 call4D29A8(const u32* p) const;
     u16 get_c(const u32* p) const;
     u16 get_12(const u32* p) const;
     u16 get_14(const u32* p) const;
     u8 get_170(const u32* p) const;
-    Unk_DllBattle_Record* rec(u32 key) const;
     u16 get_150(const u32* p) const;
     u16 get_158(const u32* p) const;
     u16 get_160(const u32* p) const;
-    u32 test11(const u32* p) const;
-    u32 test12(const u32* p) const;
-    bool hasAny(const u32* p) const;
-    bool flag16c(const u32* p) const;
-    bool flag169(const u32* p) const;
-    bool flag16a(const u32* p) const;
-    u32 call4D15FC(const u32* p) const;
-    u32 call4D29A8(const u32* p) const;
+    u8 get_16d(const u32* p) const;
+    bool nz_208(const u32* p) const;
+    bool flag_16c(const u32* p) const;
+    bool flag_169(const u32* p) const;
+    bool flag_16a(const u32* p) const;
+    s32 chk_11(const u32* p) const;
+    s32 chk_12(const u32* p) const;
+    bool is_399C(const u32* p) const;
+    bool not_399C(const u32* p) const;
+    bool not_85C_12(const u32* p) const;
+    bool not_chk_d(const u32* p) const;
+    s32 chk_val(const Unk_DllBattle_KeyVal* p) const;
+    bool eq_12(const Unk_DllBattle_KeyVal* p) const;
+    bool a_gt(const u32* p) const;
+    bool a_ne(const u32* p) const;
+    bool a_lt(const u32* p) const;
+    s32 diff_1c(const Unk_DllBattle_KeyVal* p) const;
+    bool lim_lt(const Unk_DllBattle_KeyVal* p) const;
+    bool lim_gt(const Unk_DllBattle_KeyVal* p) const;
+    bool lim_eq_up(const Unk_DllBattle_KeyVal* p) const;
+    bool lim_ne_up(const Unk_DllBattle_KeyVal* p) const;
+    bool arg_lt(const Unk_DllBattle_KeyArgVal* p) const;
+    bool arg_eq(const Unk_DllBattle_KeyArgVal* p) const;
+    bool arg_gt(const Unk_DllBattle_KeyArgVal* p) const;
+    bool arg_ne(const Unk_DllBattle_KeyArgVal* p) const;
 };
 
 // Owner chain 0x4 -> 0x1c -> a block with eleven u32 slots at 0x274.
@@ -119,6 +146,33 @@ struct Unk_DllBattle_Owner4 {
     u8 m_pad0[4];
     Unk_DllBattle_Mid1c* m_4;
     bool slotUsed(const u32* idx) const;
+};
+
+struct Unk_DllBattle_Tagged {
+    u8 m_pad0[2];
+    u16 m_lo : 7;
+    u16 m_kind : 7;
+    u16 m_flag : 1;
+    u16 m_top : 1;
+    u8 m_pad4[0x20 - 4];
+    u32 m_20;
+    void tag_small(u32 value);
+};
+
+// Small list: a nibble tag and a 4-bit count share byte 3, entries start at 4.
+struct Unk_DllBattle_SmallList {
+    u16 m_0;
+    u8 m_2;
+    u8 m_tag : 4;
+    u8 m_count : 4;
+    u32 m_items[8];
+    void push(u32 value);
+};
+
+// Packed word: byte 1 = a, bits 4..7 = b, bit 0 set, bit 28 = flag.
+struct Unk_DllBattle_PackWord {
+    u32 m_bits;
+    void pack(u32 a, u32 b, u32 flag);
 };
 
 #endif
