@@ -5,6 +5,7 @@
 
 // Guessed classes: only the offsets are the game's.
 struct Unk_NavPanel;
+void sub_00126174(s32 a, s32 b, s32 c);   // code.bin: bx lr, nothing else refers to it
 
 // one cell of a panel's grid (28 bytes): a neighbour link at +0x18, a flag byte at +0xd
 struct Unk_NavCell {
@@ -28,6 +29,8 @@ struct Unk_NavPanel {
     u8 m_33;
     Unk_NavPanel* m_34;
     u32 m_38;
+
+    void SetIndex(u32 v) { if (m_14 * m_18 > v) m_2c = v; }
 
 };
 
@@ -59,6 +62,24 @@ struct Unk_NavCtl {
     u32 Confirm();
 };
 
-void sub_00126174(s32 a, s32 b, s32 c);   // code.bin: bx lr, nothing else refers to it
+
+
+inline u8* CellBase(Unk_NavPanel* p, u32 i)
+{
+    if (!(p->m_14 * p->m_18 > i)) {
+        sub_00126174(0, 0, 0);
+    }
+    return (u8*)p->m_20;
+}
+
+inline void LinkAt(Unk_NavPanel*& n, u8*& base, int i)
+{
+    n = *(Unk_NavPanel**)(&base[0x18 + i * 28]);
+}
+
+inline u8 FlagAt(u8*& base, int i)
+{
+    return base[0xd + i * 28];
+}
 
 #endif

@@ -3009,7 +3009,7 @@ where,symbol,source,key
 0x00355160,sub_00355160,src/main/generated/tiny_002.cpp,336336c1826afa24
 0x00355164,sub_00355164,src/main/generated/tiny_002.cpp,97a3d6d929721de1
 0x00355168,sub_00355168,src/main/unsorted/sub_00355168.cpp,858d9a89b765ca33
-0x00355E28,Unk_NavCtl::Enter,src/main/NavCtl.cpp,cf7a7f4d1e73c70b
+0x00355E28,Unk_NavCtl::Enter,src/main/NavCtlEnter.cpp,e8302e706bab6cc2
 0x00355E98,sub_00355E98,src/main/generated/tiny_002.cpp,6b0e09a2372ad364
 0x00355E9C,sub_00355E9C,src/main/generated/tiny_002.cpp,dbbb8f4ba27ab079
 0x003564D4,sub_003564D4,src/main/generated/tiny_002.cpp,e294dad0016da1a9
