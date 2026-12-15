@@ -1,2 +1,5 @@
 # code.bin@00127DC4: names for match.py (tools/g6/symbols.py add)
+_Z12sub_0012BADCv = code.bin:0x0012BADC
+_Z12sub_0012BCA4j = code.bin:0x0012BCA4
 sub_00145334 = code.bin:0x00145334
+_Z12sub_0014E380v = code.bin:0x0014E380
