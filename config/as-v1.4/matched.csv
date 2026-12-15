@@ -11413,7 +11413,10 @@ code.bin:0x0041D1A8,Unk_main_vtable_005DF9DCD0Ev,src/main/unsorted/DeletingDtors
 0x0041D1AC,sub_0041D1AC,src/main/generated/tiny_003.cpp,9ba3655a5e21fc2e
 0x0041D270,sub_0041D270,src/main/generated/tiny_003.cpp,b637d51d90e4443b
 0x0041D280,sub_0041D280,src/main/generated/tiny_003.cpp,4f3a2618f50488bb
+0x0041D3BC,24Unk_main_vtable_005DF9ECD1Ev,src/main/g6w19/Vtable_005DF9.cpp,f5ade8da878f5e9a
 0x0041D488,sub_0041D488,src/main/generated/tiny_003.cpp,5947646c78c64a82
+0x0041DBC4,24Unk_main_vtable_005DF9FCD0Ev,src/main/g6w19/Vtable_005DF9.cpp,40207b32ba23cab1
+0x0041DC0C,24Unk_main_vtable_005DF9FCD1Ev,src/main/g6w19/Vtable_005DF9.cpp,8688ae39f3f38347
 0x0041DCCC,sub_0041DCCC,src/main/generated/tiny_003.cpp,bc38791671b8471c
 0x0041DCE0,sub_0041DCE0,src/main/generated/tiny_003.cpp,403684d5805da337
 0x0041DCF8,sub_0041DCF8,src/main/generated/tiny_003.cpp,f6365000837af9b3
