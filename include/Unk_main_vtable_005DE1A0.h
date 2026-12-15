@@ -18,6 +18,23 @@ public:
     virtual const Unk_main_Rtti *GetRtti();  // slot 2
 };
 
+typedef float (*Unk_main_TweenFn)(void *ctx, float a, float b, float t);
+
+// the object the owner is cast to (a value tweened between two ends by a callback)
+class Unk_main_Tween : public Unk_main_Owner {
+public:
+    u8 m_pad04[0x34];
+    float m_cur;          // 0x38
+    float m_prev;         // 0x3c
+    float m_40;
+    float m_from;         // 0x44
+    float m_to;           // 0x48
+    Unk_main_TweenFn m_fn; // 0x4c
+    void *m_ctx;          // 0x50
+    u8 m_54[4];
+    u8 m_dirty;           // 0x58
+};
+
 class Unk_main_vtable_005DE1A0 {
 public:
     virtual void vf0();
@@ -25,7 +42,7 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void vf5(float t);
     virtual float vf6();
     virtual void vf7(float v);
     virtual float vf8();
@@ -37,6 +54,11 @@ public:
     virtual void vf14();
     virtual void vf15();
     virtual bool vf16();
+
+    u8 m_00[0x19];
+    u8 m_state;           // 0x1d
+    u8 m_1e[0x12];
+    Unk_main_Owner *m_owner; // 0x30
 };
 
 #endif
