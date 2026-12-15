@@ -3668,6 +3668,7 @@ where,symbol,source,key
 0x004028AC,_ZN11Unk_Bytes283SetEhiii,src/main/unsorted/Chunk3F446C.cpp,471b776969184834
 0x004028D0,sub_004028D0,src/main/unsorted/sub_004028D0.cpp,2ced226f00379b90
 0x004028D8,sub_004028D8,src/main/generated/tiny_003.cpp,031be73f013a0e44
+0x004028F4,_ZN14Unk_Counter0A84StepEv,src/main/unsorted/Unk_Counter0A8.cpp,8437773035c06e7b
 0x0040292C,sub_0040292C,src/main/generated/tiny_003.cpp,41395d562c70fbde
 0x00402948,sub_00402948,src/main/generated/tiny_003.cpp,0191b6a7c1bfadf4
 0x00402A1C,sub_00402A1C,src/main/generated/tiny_003.cpp,7a9c9a7824ded94c
@@ -3708,6 +3709,7 @@ where,symbol,source,key
 0x004037D4,sub_004037D4,src/main/unsorted/Pred3F446C_g6w77.cpp,a62ad061b200cbca
 0x004037E8,sub_004037E8,src/main/unsorted/Chunk3F446C.cpp,f263c74634c7e084
 0x00403818,sub_00403818,src/main/unsorted/Chunk3F446C.cpp,54978b21982b2784
+0x0040384C,sub_0040384C,src/main/unsorted/PackedKinds.cpp,ba96712785ce83d3
 0x00403894,sub_00403894,src/main/unsorted/Chunk3F446C.cpp,b1b3d27a3191eb9f
 0x004038C4,sub_004038C4,src/main/unsorted/Pred3F446C_g6w77.cpp,9d3a0c2c6f1dd2cf
 0x004038D8,sub_004038D8,src/main/unsorted/Pred3F446C_g6w77.cpp,fd2097ae6add0458
