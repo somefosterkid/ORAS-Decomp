@@ -2482,6 +2482,7 @@ where,symbol,source,key
 0x00329C48,_ZN2nw3lyt13TexCoordArray5ResetEv,src/main/nw/lyt/Material.cpp,a89f123d88e56fa9
 0x00329E70,_ZN2nw3lyt6Drawer8DrawQuadEPKNS0_5Vec2fES4_,src/main/nw/lyt/Material.cpp,05c2edc3d82bbe7a
 0x00329F7C,_ZN2nw3lyt18EqualsMaterialNameEPKcS2_,src/main/nw/lyt/Material.cpp,afd0c3b434a0a21b
+0x00329F98,_ZN24Unk_main_vtable_005DBE2012ForEachChildEPv,src/main/Unk_main_vtable_005DBE20.cpp,db860863ba07d626
 0x0032A20C,sub_0032A20C,src/main/generated/tiny_002.cpp,d09f3fe858739764
 0x0032A228,sub_0032A228,src/main/generated/tiny_002.cpp,6a4ce289b9f697d7
 0x0032A248,sub_0032A248,src/main/generated/tiny_002.cpp,f5bbb88ec5cfb697
@@ -4729,6 +4730,10 @@ where,symbol,source,key
 0x0043E1E8,sub_0043E1E8,src/main/generated/tiny_004.cpp,8ac919871b8f6da2
 0x0043E794,_ZN10QuadHolder3SetEPK7SrcQuadhh,src/main/g6w82/Small.cpp,1ed77bf82249765a
 0x0043EBE0,sub_0043EBE0,src/main/generated/tiny_004.cpp,cb69c83136851bf1
+0x0043EBEC,sub_0043EBEC,src/main/TimeStamp.cpp,c3d071a874ed4a73
+0x0043EC38,sub_0043EC38,src/main/TimeStamp.cpp,d902073e3e4ca615
+0x0043EC84,sub_0043EC84,src/main/TimeStamp.cpp,ff28625b303156d9
+0x0043ECD0,sub_0043ECD0,src/main/TimeStamp.cpp,0dd150eda9e6c83f
 0x0043ED1C,_ZN10QuadHolder4Set2EPK7SrcQuadh,src/main/g6w82/Small.cpp,f457873186c73cbf
 0x0043ED40,sub_0043ED40,src/main/generated/tiny_004.cpp,d4d0d8ca77cef6e4
 0x0043ED4C,sub_main_0043ED4C,src/main/autoport/main_0043EB64.cpp,9b695a7cb2f601fa
