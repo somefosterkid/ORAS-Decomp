@@ -3193,6 +3193,7 @@ where,symbol,source,key
 0x0036C35C,sub_0036C35C,src/main/generated/tiny_002.cpp,59928b3c0753346c
 0x0036DC54,sub_0036DC54,src/main/unsorted/sub_0036DC54.cpp,a176f44a3f160bf2
 0x0036DC64,sub_0036DC64,src/main/generated/tiny_002.cpp,f7af3f92535cf283
+0x0036DEEC,Unk_main_vtable_005DD5D4::vf3,src/main/Unk_main_vtable_005DD5D4.cpp,08b432463ad2d2d6
 0x0036E240,sub_0036E240,src/main/generated/family_002.cpp,362f58cce9236353
 0x0036E57C,sub_0036E57C,src/main/unsorted/Unk_main_small_00353EDC.cpp,e370fcb567593f9f
 0x0036E5C0,sub_0036E5C0,src/main/unsorted/sub_0036E5C0.cpp,3f63c78a0563222e
