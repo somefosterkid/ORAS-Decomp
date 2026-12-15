@@ -51,7 +51,7 @@ DllKawaigari	152	152	5532	0	0	0	0
 DllKawaigariArrange	9	9	292	0	0	0	0
 DllLangSelect	8	8	208	0	0	0	0
 DllLiveCup	88	88	1084	0	0	0	0
-DllNumberInput	9	9	248	0	0	0	0
+DllNumberInput	12	12	528	0	0	0	0
 DllNuts	19	19	332	0	0	0	0
 DllPCMenu	10	10	272	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	28	28	624	0	0	0	0
 DllWazaOboe	35	35	544	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7632	7608	170948	0	24	0	0
+code.bin	7635	7611	171628	0	24	0	0
