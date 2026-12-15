@@ -7,8 +7,7 @@ bool Unk_DllField_CheckAC358::f_DllField_000AC400() {
 
 //! DllField:0x000CD108 f_DllField_000CD108
 void Unk_DllField_CallCD060::f_DllField_000CD108() {
-    sub_0012BA8C();
-    if (!sub_004E6F00() && m_48)
+    if (!sub_004E6F00(sub_0012BA8C()) && m_48)
         f_DllField_0006A8D8(m_48);
 }
 
@@ -103,4 +102,30 @@ bool Unk_DllField_Step3C::f_DllField_000AB5AC() {
     if (sub_004C79F8(sub_004C810C(sub_0010E080(m_10->m_08->m_14), 0)))
         m_60 = 1;
     return false;
+}
+
+// not matched (3 words: the game puts the 0x43/0x44 blocks after the 0x45 path): DllField:0x000CCC4C
+u32 Unk_DllField_StateCmd::f_DllField_000CCC4C() {
+    f_DllField_0006CF10(m_48, 1);
+    switch (f_DllField_0006B910(&m_48->m_e0)) {
+    case 0x45:
+        f_DllField_0006A9EC(this);
+        f_DllField_0006C308(this);
+        if (sub_001256F4()) {
+            if (sub_004E6F00(m_1c->m_60->m_24))
+                return 0xf;
+            f_DllField_0006A908(&m_48->m_e0);
+            return 0x11;
+        }
+        f_DllField_0006C890(&m_48->m_e0, 1);
+        return 2;
+    case 0x43:
+        f_DllField_0006A9EC(this);
+        return 1;
+    case 0x44:
+        f_DllField_0006C3EC(&m_48->m_e0);
+        return 0x10;
+    default:
+        return 3;
+    }
 }
