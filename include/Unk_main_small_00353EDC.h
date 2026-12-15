@@ -227,4 +227,20 @@ struct Unk_main_0036Cleanup {
 };
 void sub_003627CC(Unk_main_0036Cleanup *o);
 
+Unk_main_Pair2 *sub_00365CF8(Unk_main_Pair2 *o);
+
+struct Unk_main_Twin {
+    Unk_main_Deletable *m_0;
+    Unk_main_Deletable *m_4;
+};
+Unk_main_Twin *sub_0035E5D8(Unk_main_Twin *o);
+
+void sub_003613D0(Unk_main_LytHolder *o, int row, u32 id, const Unk_main_V3 *v);
+u32 sub_00361620(Unk_main_LytHolder *o, int row, u32 id);
+void sub_003652DC(void *unused, void *h, u32 id);
+void sub_0036549C(void *unused, void *h, u32 id, u32 v);
+
+void sub_003616B0(Unk_main_LytHolder *o, int row, u32 id, u8 v);
+u32 sub_003615FC(Unk_main_LytHolder *o, int row, u32 id);
+
 #endif
