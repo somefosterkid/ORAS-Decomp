@@ -86,4 +86,57 @@ struct Unk_Vec12C {
     Vec3 m_12C;
 };
 
+struct Unk_Reset18 {
+    u8 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0C;
+    u32 m_10;
+    u32 m_14;
+    u8 m_18;
+};
+
+struct Unk_Float08 {
+    u8 pad_00[0x08];
+    f32 m_08;
+    f32 m_0C;
+};
+
+struct Unk_Entry8 {
+    u32 m_00;
+    u16 m_04;
+    u16 m_06;
+    void Clear();
+};
+
+struct Unk_Slots {
+    u32 m_00;
+    Unk_Entry8 m_04[0x20];
+};
+
+struct Unk_Rec12 {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+};
+
+struct Unk_Obj174 {
+    u8 pad_00[0x174];
+    u32 m_174;
+};
+
+struct Unk_Ctx48 {
+    u8 pad_00[0x48];
+    Unk_Obj174* m_48;
+};
+
+extern const u16 data_0058530C[0xB];
+extern Unk_Slots data_006306CC;
+extern Unk_Rec12 data_0063085C[8];
+
+u32 sub_0011F074(u32 a, u32 b, u32 c);
+void sub_0014EA9C(u32 a, u32 b, u32 c);
+void sub_0019C490(u32 v, u32 flag);
+void sub_0019C448(Unk_Obj174* o);
+
 #endif
