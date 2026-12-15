@@ -39,20 +39,29 @@ struct FieldTblEnt
     u16 m_08;
     u16 m_0a;
     u16 m_0c;
-    u16 m_0e;
-    u8 m_10[0x12];
+    u16 m_0e[9];
+    u16 m_20;
 };
 
 extern FieldTblEnt data_DllField_000F1E24[];
 
 struct FieldTblUser
 {
-    u8 m_00[0x10];
+    u8* m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
 };
 
 int f_DllField_0008D428(FieldTblUser* u);
 int sub_0014EA9C(int, int, int);
 
+u32 f_DllField_000D97F0(FieldTblUser* u);
+u32 f_DllField_000D9840(FieldTblUser* u);
+u32 f_DllField_000D9C04(FieldTblUser* u);
+u16 f_DllField_000D9890(FieldTblUser* u, int, u32 sel);
+bool sub_0012FE90(u32 a, u32 b);
+u32 sub_004EA060(u32 a);
 u16 f_DllField_000D97A8(FieldTblUser* u);
 u16 f_DllField_000D9920(FieldTblUser* u);
 u16 f_DllField_000D9A98(int, u32 idx);
