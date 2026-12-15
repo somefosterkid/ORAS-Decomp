@@ -27,7 +27,9 @@ u32 f_DllField_0004BB68(void* self, u32* args)
 {
     u16 a = args[1];
     u16 b = args[2];
-    sub_003FC3B4(sub_003FE92C()->m_obj10, a, b);
+    u16 b_t88 = b;
+    u16 a_t19 = a;
+    sub_003FC3B4(sub_003FE92C()->m_obj10, a_t19, b_t88);
     return 0;
 }
 
