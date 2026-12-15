@@ -6319,6 +6319,12 @@ where,symbol,source,key
 0x004D0C38,sub_004D0C38,src/main/unsorted/sub_004D0C38.cpp,b902c078bdba2de5
 0x004D1444,sub_004D1444,src/main/generated/tiny_005.cpp,ae618f87afc9aa43
 0x004D144C,sub_main_004D144C,src/main/autoport/main_004D1248.cpp,110df383912bd851
+0x004D1478,sub_main_004D1478,src/main/autoport/main_004D1478.cpp,f4660d96928e787b
+0x004D1480,sub_main_004D1480,src/main/autoport/main_004D1480.cpp,db6256140c72fe7f
+0x004D14AC,sub_main_004D14AC,src/main/autoport/main_004D1478.cpp,8a090cff0a295d07
+0x004D14B4,sub_main_004D14B4,src/main/autoport/main_004D1480.cpp,db6256140c72fe7f
+0x004D14E8,sub_main_004D14E8,src/main/autoport/main_004D1478.cpp,c77aa63c048746f6
+0x004D14F0,sub_main_004D14F0,src/main/autoport/main_004D1480.cpp,db6256140c72fe7f
 0x004D1534,sub_main_004D1534,src/main/autoport/main_004D1330.cpp,6525e02cb2891164
 0x004D15FC,sub_004D15FC,src/main/generated/tiny_005.cpp,cce57fccac0c8b51
 0x004D16F8,sub_004D16F8,src/main/generated/tiny_005.cpp,c7bde3841b02b9ea
@@ -6336,6 +6342,8 @@ where,symbol,source,key
 0x004D2900,sub_004D2900,src/main/generated/tiny_005.cpp,a1c8d12feb009697
 0x004D2954,sub_004D2954,src/main/generated/tiny_005.cpp,a0a0e66b2c12ff73
 0x004D2970,sub_004D2970,src/main/generated/tiny_005.cpp,68a2ee595a403ed9
+0x004D2A2C,sub_004D2A2C,src/main/autoport/main_004D2A2C.cpp,39b5515ccd15de4a
+0x004D2AB4,sub_004D2AB4,src/main/autoport/main_004D2A2C.cpp,97f56d87b59b917c
 0x004D2B98,sub_004D2B98,src/main/generated/tiny_005.cpp,2a625abb22371348
 0x004D2D0C,sub_004D2D0C,src/main/generated/tiny_005.cpp,378fcd830b418afc
 0x004D2D40,sub_004D2D40,src/main/generated/tiny_005.cpp,1582001717fe4108
