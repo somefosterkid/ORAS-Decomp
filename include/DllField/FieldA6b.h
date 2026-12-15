@@ -81,11 +81,38 @@ struct FieldCheck28
     void* m_obj28;
 };
 
+struct FieldWorldSub
+{
+    u8 m_00[4];
+};
+
+struct FieldWorld
+{
+    u8 m_00[0x14F68];
+    FieldWorldSub m_sub14F68;
+};
+
+struct FieldGuardLink
+{
+    u8 m_00[0x1C];
+    FieldWorld** m_world1C;
+};
+
+struct FieldGuardState
+{
+    u8 m_00[0x19];
+    u8 m_flag19;
+};
+
 struct FieldGuard
 {
-    u8 m_00[0x20];
+    u8 m_00[0x18];
+    FieldGuardLink* m_link18;
+    u8 m_1c[0x20 - 0x1C];
     void* m_p20;
-    u8 m_24[0x38 - 0x24];
+    void* m_p24;
+    FieldGuardState* m_state28;
+    u8 m_2c[0x38 - 0x2C];
     void* m_p38;
 };
 
@@ -164,6 +191,52 @@ struct FieldPick
     u8 m_flag39;
     u8 m_3a[0x48 - 0x3A];
     u8 m_kind48;
+};
+
+struct FieldSignal
+{
+    virtual void Signal(int code);
+};
+
+struct FieldPhase
+{
+    u8 m_00[4];
+    FieldSignal* m_sig04;
+    u8 m_08[0x20 - 0x8];
+    void* m_obj20;
+};
+
+struct FieldEntry
+{
+    u8 m_00[4];
+    u16 m_04;
+    u8 m_06[0x18 - 6];
+    void* m_p18;
+};
+
+struct FieldSlot12
+{
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+};
+
+struct FieldEntryList;
+
+struct FieldAssetHost
+{
+    u8 m_00[0xA8];
+    void* m_assets;
+};
+
+struct FieldHub
+{
+    u8 m_00[0x10];
+    FieldAssetHost* m_p10;
+    u8 m_14[0x28 - 0x14];
+    FieldEntryList* m_list28;
+    u8 m_2c[0x33C - 0x2C];
+    FieldSlot12* m_slots33C;
 };
 
 #endif

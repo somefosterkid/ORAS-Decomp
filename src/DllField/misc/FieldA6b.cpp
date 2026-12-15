@@ -146,3 +146,70 @@ int f_DllField_000B4754(FieldPick* self)
     }
     return v;
 }
+
+int sub_0034CC1C(void* p);
+int sub_004C5410(void* p);
+
+//! DllField:0x000AD6B8 f_DllField_000AD6B8
+int f_DllField_000AD6B8(FieldPhase* self)
+{
+    int r = sub_0034CC1C(self->m_obj20);
+    if (r == 0 || r == 1)
+        return r;
+    if (r == 2)
+        return 1;
+    if (r != 3)
+        return 0;
+    int s = sub_004C5410(self->m_obj20);
+    if (s == 0)
+        self->m_sig04->Signal(5);
+    else if (s == 1)
+        self->m_sig04->Signal(6);
+    else if (s == 2)
+        self->m_sig04->Signal(7);
+    return 1;
+}
+
+void sub_00462D5C(FieldWorldSub* w, int a);
+void sub_0043F078(void* p, int a, int b);
+void sub_0043D8D0(void* p);
+void sub_0012CD18(void* p, int a);
+
+//! DllField:0x000B39E0 f_DllField_000B39E0
+int f_DllField_000B39E0(FieldGuard* self)
+{
+    if (!sub_001256F4() && self->m_p20) {
+        if (self->m_p38)
+            f_DllField_00012014(self->m_p38);
+    }
+    if (f_DllField_00070880(self))
+        return 0;
+    if (self->m_state28->m_flag19 == 0)
+        return 0x47;
+    sub_00462D5C(&(*self->m_link18->m_world1C)->m_sub14F68, 1);
+    sub_0043F078(self->m_p24, 1, 4);
+    sub_0043D8D0(self->m_p24);
+    sub_0012CD18(self->m_p24, 1);
+    return 0x46;
+}
+
+u32 sub_004C6C98(FieldEntryList* l);
+FieldEntry* sub_004C6EF8(FieldEntryList* l, u32 i);
+int sub_004C6CCC(FieldEntryList* l, u32 i);
+void* sub_004C9138(void* assets, u32 id);
+void f_DllField_000735FC(void* a, FieldSlot12* s);
+void f_DllField_0007320C(FieldHub* h);
+
+// unmatched (this/i registers r4<->r5 swapped, 6 tries) f_DllField_000AD38C
+int f_DllField_000AD38C(FieldHub* self)
+{
+    for (u32 i = 0; sub_004C6C98(self->m_list28) > i; i++) {
+        FieldEntry* e = sub_004C6EF8(self->m_list28, i);
+        if (e->m_p18 && !sub_004C6CCC(self->m_list28, i)) {
+            FieldSlot12* slot = &self->m_slots33C[i];
+            f_DllField_000735FC(sub_004C9138(self->m_p10->m_assets, e->m_04), slot);
+        }
+    }
+    f_DllField_0007320C(self);
+    return 0;
+}
