@@ -1039,6 +1039,7 @@ where,symbol,source,key
 0x00216A04,sub_00216A04,src/main/HookedDeletes.cpp,d70eb3d1a1d061f1
 0x00216A1C,sub_00216A1C,src/main/generated/tiny_001.cpp,52b5d4123f4913cd
 0x00216AA8,sub_00216AA8,src/main/generated/tiny_001.cpp,39bd004c68680990
+0x00217304,sub_00217304,src/main/SmallHelpersG6w94.cpp,3163489e5cf5e7a6
 0x00217618,sub_00217618,src/main/generated/tiny_001.cpp,26e1a9948cfb3304
 0x0021761C,sub_0021761C,src/main/generated/tiny_001.cpp,44f307944be67b6b
 0x00217890,_ZN24Unk_main_vtable_005D59AC5ResetEv,src/main/Unk_main_vtable_005D59AC_Reset.cpp,a364aa1f7abac67c
@@ -1082,6 +1083,7 @@ where,symbol,source,key
 0x0021BB18,sub_0021BB18,src/main/unsorted/sub_0021BB18.cpp,a3922e54691de8a1
 0x0021BB20,sub_0021BB20,src/main/unsorted/sub_0021BB20.cpp,cf6b1dccd35bf9a4
 0x0021BD30,sub_0021BD30,src/main/generated/tiny_001.cpp,b1a52d13265526b3
+0x0021BD3C,_ZN14Unk_ModeSwitch7SetModeEii,src/main/Unk_ModeSwitch.cpp,b24254661eb36816
 0x0021BD78,sub_0021BD78,src/main/unsorted/sub_0021BD78.cpp,03dc91097ec03087
 0x0021C270,sub_0021C270,src/main/unsorted/sub_0021C270.cpp,fb07c4af40a15390
 0x0021C5A8,sub_0021C5A8,src/main/generated/tiny_001.cpp,b36a9d6e77431f4b
@@ -1095,6 +1097,7 @@ where,symbol,source,key
 0x002245D4,sub_002245D4,src/main/unsorted/sub_002245D4.cpp,b14a2be85eac8a32
 0x0022497C,sub_0022497C,src/main/g6w61/Misc.cpp,b92bcbe4d26eafbf
 0x002249CC,sub_002249CC,src/main/g6w61/Misc.cpp,9938b62a3b0e522a
+0x00224A80,_ZN24Unk_main_vtable_005D5DD0D1Ev,src/main/Unk_main_vtable_005D5DD0.cpp,102d884e5e150aa4
 0x00224F30,sub_00224F30,src/main/generated/tiny_001.cpp,a11b9c38b6417fd5
 0x00224F38,sub_00224F38,src/main/generated/tiny_001.cpp,9818a88d6867f10b
 0x00225190,sub_00225190,src/main/unsorted/sub_00225190.cpp,c234acdb0e2b78e1
@@ -1107,6 +1110,7 @@ where,symbol,source,key
 0x00226E18,sub_00226E18,src/main/generated/tiny_001.cpp,73e26150742a650a
 0x00226E1C,sub_00226E1C,src/main/generated/tiny_001.cpp,2083a1445a12c9fb
 0x00227DD4,sub_00227DD4,src/main/generated/tiny_001.cpp,0d784259c33078f4
+0x00227DD8,_ZN12Unk_TaskSlot8SetValueEii,src/main/Unk_TaskSlot.cpp,4dd1cf021d5452ea
 0x00228048,sub_00228048,src/main/unsorted/g6w54_a.cpp,b88576cfb9491a08
 0x00228228,sub_00228228,src/main/unsorted/sub_00228228.cpp,e168410cd0f81ae1
 0x002289B0,sub_002289B0,src/main/generated/tiny_001.cpp,ac7d6c13a834fc8c
@@ -1115,6 +1119,8 @@ where,symbol,source,key
 0x00228C1C,sub_00228C1C,src/main/generated/tiny_001.cpp,83207fdb9f995006
 0x00228C20,sub_00228C20,src/main/unsorted/sub_00228C20.cpp,fc2f43933674bd3d
 0x00228C50,sub_00228C50,src/main/generated/tiny_001.cpp,192c25305b08e8a8
+0x00229070,_ZN24Unk_main_vtable_005D5F28D0Ev,src/main/Unk_main_vtable_005D5F28.cpp,5d78db8ec1d5a034
+0x002290A8,_ZN24Unk_main_vtable_005D5F28D1Ev,src/main/Unk_main_vtable_005D5F28.cpp,0171827c4cf18dcc
 0x002290DC,sub_002290DC,src/main/generated/tiny_001.cpp,af311ababbe67b0c
 0x0022911C,sub_0022911C,src/main/g6w61/Misc.cpp,5c47681e81e12269
 0x002294D4,sub_002294D4,src/main/generated/tiny_001.cpp,682bbdfaf2c1162f
@@ -1165,6 +1171,8 @@ where,symbol,source,key
 0x002370A4,sub_002370A4,src/main/generated/tiny_001.cpp,56b5875cb8879c40
 0x002370A8,sub_002370A8,src/main/unsorted/sub_002370A8.cpp,bd7f50ee338915d9
 0x002370B0,sub_002370B0,src/main/ArgSwap.cpp,8994b5c821a83f32
+0x002372E4,_ZN24Unk_main_vtable_005D4E9012sub_002372E4Ev,src/main/Unk_main_vtable_005D4E90.cpp,564412d63cc1683e
+0x00237340,_ZN24Unk_main_vtable_005D4E9012sub_00237340Ev,src/main/Unk_main_vtable_005D4E90.cpp,c80cfa65c8073379
 0x00237648,sub_00237648,src/main/unsorted/g6w54_c.cpp,625f7863251a799e
 0x00237658,sub_00237658,src/main/generated/fwd_00237658.cpp,1747b50f15c2d990
 0x00237940,sub_00237940,src/main/generated/tiny_001.cpp,c8cff7db9648f251
@@ -1187,6 +1195,7 @@ where,symbol,source,key
 0x0023AD88,sub_0023AD88,src/main/generated/tiny_001.cpp,c4dc4813546b1e7d
 0x0023AECC,sub_0023AECC,src/main/unsorted/g6w54_c.cpp,c8dc838b33cebf32
 0x0023AEDC,sub_0023AEDC,src/main/generated/tiny_001.cpp,34dec131c0742d8b
+0x0023B048,_ZN12Unk_TaskSlot6UpdateEv,src/main/Unk_TaskSlot.cpp,25462d6367e3e370
 0x0023BD44,sub_0023BD44,src/main/generated/tiny_001.cpp,4f6a46e3cf67bbf4
 0x0023C350,sub_0023C350,src/main/unsorted/g6w54_c.cpp,be635206d80f7a12
 0x0023C528,sub_0023C528,src/main/unsorted/g6w54_c.cpp,c6b4523d3f262a82
