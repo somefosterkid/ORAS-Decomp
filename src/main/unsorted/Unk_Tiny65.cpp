@@ -150,3 +150,5 @@ float sub_003372A0(float lo, float hi, float v) {
         return lo;
     return v;
 }
+
+// 0x00337B48 / 0x00337BCC (wrap a float into [lo, hi) via sub_004F42B0): the game keeps the int in VFP, ours goes through r0 (4 forms tried)
