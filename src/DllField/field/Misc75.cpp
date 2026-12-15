@@ -61,4 +61,20 @@ bool f_DllField_000A7FB8(Unk_Field75Gate* g)
 
 // 000AFC18: no match (2 words: the game hoists mov r1,#4 before mov r2,#1)
 
+extern "C" u32 sub_00407EA8(void* p);
+Unk_Field75Poly* f_DllField_00072F3C(Unk_Field75Probe* p, u32 arg);
+
+//! DllField:0x000AEE64 f_DllField_000AEE64
+u32 f_DllField_000AEE64(Unk_Field75Probe* p)
+{
+    if (p->m_C0 && sub_004C5278(p->m_C0))
+        return 1;
+    if (sub_00407EA8(p->m_110))
+        return 0;
+    Unk_Field75Poly* r = f_DllField_00072F3C(p, 1);
+    if (r)
+        return r->vf8();
+    return 0;
+}
+
 // 000AC400 and 000B1B34: no match yet (return-path layout; the game keeps the key in r5)

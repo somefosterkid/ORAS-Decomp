@@ -1,4 +1,5 @@
 # DllField: names for match.py (tools/g6/symbols.py add)
+_ZTV28Unk_DllField_vtable_0010AA40 = DllField:0x0010AA38
 _ZTV15Unk_FieldHold20ILi10EE = DllField:0x0010AA48
 _ZTV15Unk_FieldHold20ILi11EE = DllField:0x0010AA48
 _ZTV15Unk_FieldHold20ILi12EE = DllField:0x0010AA48

@@ -91,4 +91,23 @@ struct Unk_Field75Mode {
     void* m_C0;
 };
 
+struct Unk_Field75Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual u32 vf8();
+};
+
+struct Unk_Field75Probe {
+    u8 m_00[0xC0];
+    void* m_C0;
+    u8 m_C4[0x4C];
+    void* m_110;
+};
+
 #endif
