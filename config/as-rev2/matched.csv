@@ -6787,6 +6787,8 @@ where,symbol,source,key
 0x004E83BC,sub_main_004E83BC,src/main/autoport/main_004E81B8.cpp,8ffb129dc9ea09ea
 0x004E8404,sub_004E8404,src/main/generated/tiny_005.cpp,9f1c55d91b9027d1
 0x004E84AC,sub_004E84AC,src/main/generated/tiny_005.cpp,6c12543c8e44e032
+0x004E84C8,Unk_BaseSlots::IsPaired,src/main/Unk_BaseSlots.cpp,22a3d30b0f4baed5
+0x004E8588,Unk_BaseWordTable::GetWords,src/main/Unk_BaseSlots.cpp,3f7c491d9938e8af
 0x004E8624,sub_004E8624,src/main/generated/tiny_005.cpp,1e12e258945833e8
 0x004E88BC,sub_004E88BC,src/main/generated/tiny_005.cpp,2b7264b5c9e412b9
 0x004E8974,sub_004E8974,src/main/unsorted/sub_004E8974.cpp,0a81eef89747277f
