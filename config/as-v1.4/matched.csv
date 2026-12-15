@@ -4972,6 +4972,7 @@ where,symbol,source,key
 0x0044D1FC,sub_0044D1FC,src/main/unsorted/sub_0044D1FC.cpp,6426e910594715e9
 0x0044D228,Unk_main_vtable_005E066CD1Ev,src/main/unsorted/Unk_main_vtable_005E066C.cpp,307d46f911cb1032
 0x0044D280,sub_0044D280,src/main/generated/tiny_004.cpp,d556444ab2d02818
+0x0044D318,Unk_main_vtable_005E067C::Unk_main_vtable_005E067C,src/main/Unk_main_vtable_005E067C.cpp,ea4ff42d03112047
 0x0044D468,sub_0044D468,src/main/generated/tiny_004.cpp,4eacdac8b910f3e9
 0x0044DEEC,sub_0044DEEC,src/main/generated/tiny_004.cpp,bb9c35e617136343
 0x0044E0CC,24Unk_main_vtable_005E068CD1Ev,src/main/generated/dtors_000_part_003.cpp,6f427c987a8fb858
