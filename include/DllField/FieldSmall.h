@@ -78,7 +78,7 @@ struct FieldMgrC
 {
     u8 m_00[0x100];
     FieldWork13B0* m_100;
-    u8 m_104[4];
+    void* m_104;
     void* m_108;
     void* m_10c;
     u8 m_110[0x54];
@@ -102,6 +102,10 @@ struct FieldGameSys
 struct FieldObj164 { u8 m_00[0xc]; u32 m_0c; };
 struct FieldRes { u8 m_00[0x36c0]; void* m_36c0; };
 struct FieldPartD { u32 m_00; u32 m_04; };
+struct FieldPartE { u8 m_00; };
+struct FieldObjB { u8 m_00[0x14]; void* m_14; };
+struct FieldObjC { u8 m_00[0x44]; FieldObjB* m_44; u8 m_48[1]; u8 m_49; };
+struct FieldObjD { u8 m_00[0x24]; FieldObjC* m_24; };
 struct FieldPartA { u8 m_00; };
 struct FieldPartB { u8 m_00; };
 struct FieldPartC { u8 m_00; };
@@ -109,7 +113,9 @@ struct FieldWorld
 {
     u8 m_00[0x12ec];
     FieldPartD m_12ec;
-    u8 m_12f4[0x197d8 - 0x12f4];
+    u8 m_12f4[0x3418 - 0x12f4];
+    FieldPartE m_3418;
+    u8 m_3419[0x197d8 - 0x3419];
     FieldPartA m_197d8;
     u8 m_197d9[0x1beb4 - 0x197d9];
     FieldPartB m_1beb4;
@@ -123,6 +129,8 @@ struct FieldHub
     void* m_14;
     u8 m_18[0xc];
     void* m_24;
+    u8 m_28[0x168];
+    void* m_190;
 };
 
 struct FieldEntry
