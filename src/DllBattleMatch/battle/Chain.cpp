@@ -100,24 +100,6 @@ bool Unk_DllBattleMatch_vtable_0001F0F8::vf14(u32 a) {
     return true;
 }
 
-//! DllBattleMatch:0x00004180 _ZN34Unk_DllBattleMatch_vtable_0001F0F84vf13Ej
-bool Unk_DllBattleMatch_vtable_0001F0F8::vf13(u32 a) {
-    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1) && sub_004C77D4(a)) {
-        m_88->vf2();
-        return false;
-    }
-    return true;
-}
-
-//! DllBattleMatch:0x00004100 _ZN34Unk_DllBattleMatch_vtable_0001F0F84vf15Ej
-bool Unk_DllBattleMatch_vtable_0001F0F8::vf15(u32 a) {
-    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1) && sub_004C86EC(a, 0x10, 0)) {
-        m_88->vf2();
-        return false;
-    }
-    return true;
-}
-
 //! DllBattleMatch:0x00002B98 _ZN34Unk_DllBattleMatch_vtable_0001EEE04vf14Ej
 bool Unk_DllBattleMatch_vtable_0001EEE0::vf14(u32 a) {
     if (m_88 && sub_00361324(m_checker, 0, m_param0)) sub_00361324(m_checker, 1, m_param1);
@@ -200,20 +182,20 @@ bool Unk_DllBattleMatch_vtable_0001EFB0::vf13(u32 a) {
 bool Unk_DllBattleMatch_vtable_0001F018::vf13(u32 a) {
     if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1)) {
         switch (a) {
-        case 0x69:
-            m_88->vf0(4);
-            return false;
-        case 0x6C:
-            m_88->vf0(3);
-            return false;
-        case 0x6F:
-            m_88->vf0(2);
+        case 0x78:
+            m_88->vf0(0);
             return false;
         case 0x72:
             m_88->vf0(1);
             return false;
-        case 0x78:
-            m_88->vf0(0);
+        case 0x6F:
+            m_88->vf0(2);
+            return false;
+        case 0x6C:
+            m_88->vf0(3);
+            return false;
+        case 0x69:
+            m_88->vf0(4);
             return false;
         case 0x81:
             m_88->vf1();
