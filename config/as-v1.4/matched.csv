@@ -11753,6 +11753,8 @@ code.bin:0x00430DE4,sub_00430DE4,src/main/unsorted/sub_00430DE4.cpp,17a66e3e9b6d
 0x00430E3C,sub_00430E3C,src/main/generated/tiny_004.cpp,9469da6be72133cf
 code.bin:0x00430E40,sub_00430E40,src/main/unsorted/sub_00430E40.cpp,072c0f39010aed56
 0x00430E48,sub_00430E48,src/main/gflnet/Wireless.cpp,bd67bddd09ef4722
+0x00430E68,24Unk_main_vtable_005DFFBCD0Ev,src/main/vtables/Dtors_g6w51.cpp,2d10d862d7ab93ee
+0x00430E98,24Unk_main_vtable_005DFFBCD1Ev,src/main/vtables/Dtors_g6w51.cpp,17aef5e733520144
 0x00430F78,sub_00430F78,src/main/gflnet/Wireless.cpp,94be5c4d236d02ee
 0x00430FC0,sub_00430FC0,src/main/gflnet/Wireless.cpp,109f0fb0a13908ae
 code.bin:0x00431010,sub_00431010,src/main/unsorted/sub_00431010.cpp,cde2e7e765ce516a
@@ -11899,6 +11901,7 @@ code.bin:0x00442314,Unk_main_vtable_005E04F4D2Ev,src/main/unsorted/Structors.cpp
 0x00442738,_ZN6netapp4http13NexHttpClient11AddListenerEPNS0_15NexHttpListenerE,src/main/netapp/NexHttpClient.cpp,f2c852cd3fea5da3
 0x004427AC,_ZN6netapp4http13NexHttpClient14RemoveListenerEPNS0_15NexHttpListenerE,src/main/netapp/NexHttpClient.cpp,4f42316e912964d0
 0x00442A4C,24Unk_main_vtable_005E0504C1Ev,src/main/generated/dtors_001.cpp,1c6c8e0378aedad8
+0x00442AF4,24Unk_main_vtable_005E0504D1Ev,src/main/vtables/Dtors_g6w51.cpp,7d7d3bc56c6eab21
 0x00442B60,_ZN6netapp4http16DeleteHttpObjectEPv,src/main/netapp/NexHttpClient.cpp,aedf100133f90ab2
 0x00443064,_ZN6netapp4http13NexHttpClient10SetField0CEjj,src/main/netapp/NexHttpClient.cpp,e201ea7eb617d4c2
 0x0044306C,_ZN6netapp4http19DeleteHttpSubObjectEPv,src/main/netapp/NexHttpClient.cpp,769b2131357a0c74
