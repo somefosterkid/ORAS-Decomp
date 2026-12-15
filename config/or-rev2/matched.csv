@@ -2822,7 +2822,13 @@ where,symbol,source,key
 0x0032EC90,_ZN2nw3snd12SoundChannel9SetFlag94Ev,src/main/nw/snd/Sound3D.cpp,dd1be49c33850453
 0x0032ED8C,_ZN2nw3snd12SoundChannel12ClearField14Ev,src/main/nw/snd/Sound3D.cpp,eb45ccfae0b0c804
 0x0032ED98,_ZN2nw3snd12SoundChannel16SetVolumeClampedEf,src/main/nw/snd/Sound3D.cpp,1a82ed534f3cd90f
+0x0032F3CC,24Unk_main_vtable_005DC3D43vf2Ej,src/main/vtable/Unk_main_vtable_005DC3D4.cpp,770a3b3e9be04249
 0x0032FAD4,sub_0032FAD4,src/main/unsorted/sub_0032FAD4.cpp,f727888c97e401f2
+0x0033103C,24Unk_main_vtable_005DC5F03vf2Ev,src/main/vtable/Unk_main_vtable_005DC5F0.cpp,a17042aadc83b52a
+0x00331070,24Unk_main_vtable_005DC5F03vf3Eij,src/main/vtable/Unk_main_vtable_005DC5F0.cpp,c7b6b92ec927cd2d
+0x003339F4,Unk_main_vtable_005DC668D1Ev,src/main/vtable/Unk_main_vtable_005DC668.cpp,1fe5016763aab0ba
+0x003342C0,24Unk_main_vtable_005DC6A43vf6Eb,src/main/vtable/Unk_main_vtable_005DC6A4.cpp,1c1483c5752a56bf
+0x0033472C,24Unk_main_vtable_005DC7043vf2Ev,src/main/vtable/Unk_main_vtable_005DC704.cpp,674b1bab698059a4
 0x00339A24,sub_00339A24,src/main/unsorted/sub_00339A24.cpp,a7b31c2edf3a7b1c
 0x00339EE4,sub_00339EE4,src/main/unsorted/sub_00339EE4.cpp,c8f994f7578971ef
 0x0033AA34,sub_0033AA34,src/main/unsorted/sub_0033AA34.cpp,88fd69c7f9d2a7c8
