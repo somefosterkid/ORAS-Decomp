@@ -114,8 +114,16 @@ struct Unk_F36Sys3;
 struct Unk_F36Sys {
     u8 m_pad0[0xC];
     struct Unk_F36Sys2* m_sys0C; // +0x0C
-    u8 m_pad10[4];
+    void* m_obj10; // +0x10
     void* m_obj14; // +0x14
+    void* m_obj18; // +0x18
+};
+
+struct Unk_F36Ent {
+    u8 m_pad0[8];
+    u32 m_val8; // +0x08
+    u8 m_pad0C[0x1E - 0xC];
+    s8 m_s1E; // +0x1E
 };
 
 struct Unk_F36Sys2 {
@@ -197,5 +205,11 @@ struct Unk_F36Pos230 {
 
 void sub_003C1220(Unk_F36Pos230* a, Unk_F36Vec3I* p, f32 v);
 void sub_003FCAF8(void* obj, u16 a, u16 b, bool c);
+
+Unk_F36Ent* sub_004E4288(void* tbl, u16 id);
+bool sub_004E46F0(void* obj, u16 id);
+void sub_00400DA0(void* obj, u16 id);
+void sub_00405D9C(void* obj);
+void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 #endif
