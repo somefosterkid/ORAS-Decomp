@@ -3875,6 +3875,7 @@ where,symbol,source,key
 0x0042288C,sub_0042288C,src/main/unsorted/sub_0042288C.cpp,cc8c6b36ec9832bb
 0x004229B8,sub_004229B8,src/main/gflnet/P2pMisc.cpp,de11d236ec8fbfc9
 0x00422C9C,sub_00422C9C,src/main/gflnet/P2pMisc.cpp,14d3b5307c03b259
+0x00422FC8,_ZN5ModeA2GoEv,src/main/g6w82/Small.cpp,86fe297318b6a44e
 0x004239B8,sub_004239B8,src/main/gflnet/P2pMisc.cpp,4ea01df3c3b8891c
 0x00423AE8,24Unk_main_vtable_005DFC08C1Ev,src/main/generated/dtors_001.cpp,efa896d79b16e771
 0x00423B54,Unk_main_vtable_005DFC08D1Ev,src/main/unsorted/Unk_main_vtable_005DFC08.cpp,2a74b410310a64db
@@ -3882,6 +3883,7 @@ where,symbol,source,key
 0x00423D30,sub_00423D30,src/main/generated/tiny_003.cpp,0347ede2d430bafc
 0x00423D34,sub_00423D34,src/main/generated/tiny_003.cpp,f0e46d1259bef3a0
 0x00424218,sub_00424218,src/main/gflnet/P2pMisc.cpp,466f293a38077c1c
+0x0042452C,_ZN5ModeB2GoEv,src/main/g6w82/Small.cpp,fa1eadc5b8e27995
 0x004246B8,sub_004246B8,src/main/unsorted/sub_004246B8.cpp,37b28a52e97e1be5
 0x004252F8,sub_004252F8,src/main/gflnet/P2pMisc.cpp,83d5a0d25bd313ea
 0x004259B8,Unk_main_vtable_005DFC38D1Ev,src/main/unsorted/Unk_main_vtable_005DFC38.cpp,500327660c20f6ba
@@ -3903,6 +3905,7 @@ where,symbol,source,key
 0x00425A78,sub_00425A78,src/main/generated/tiny_003.cpp,36ca49eebaf20826
 0x00425A7C,sub_00425A7C,src/main/generated/tiny_003.cpp,76f0d83844fd0c63
 0x00425A80,sub_00425A80,src/main/generated/tiny_003.cpp,25fef74137858f5a
+0x00426274,_ZN5ModeC2GoEv,src/main/g6w82/Small.cpp,0907f6f5e1678dd0
 0x0042698C,sub_0042698C,src/main/unsorted/sub_0042698C.cpp,ff1bfb12265fb551
 0x00428100,sub_00428100,src/main/generated/tiny_003.cpp,273e21e8e2d28556
 0x00428104,sub_00428104,src/main/generated/tiny_003.cpp,d75da9e3e4150915
@@ -3946,6 +3949,7 @@ where,symbol,source,key
 0x0042D2B4,sub_0042D2B4,src/main/generated/tiny_003.cpp,28389b5fb9e6708c
 0x0042D2D4,sub_0042D2D4,src/main/generated/tiny_003.cpp,be22833a4c5c7377
 0x0042D338,sub_0042D338,src/main/generated/tiny_003.cpp,46270040b9892f69
+0x0042D6B4,_ZN24Unk_main_vtable_005DFE00D0Ev,src/main/g6w82/Vt005DFE00.cpp,2274a8d74b56d024
 0x0042D768,sub_0042D768,src/main/gflnet/P2pMisc.cpp,c039c1e7ae6cd392
 0x0042D770,24Unk_main_vtable_005DFE10C1Ev,src/main/generated/dtors_001.cpp,01a227b9e64c7416
 0x0042D780,Unk_main_vtable_005DFE10D0Ev,src/main/unsorted/DeletingDtors.cpp,2272a27755514a81
@@ -4008,7 +4012,9 @@ where,symbol,source,key
 0x00431078,sub_00431078,src/main/gflnet/Wireless.cpp,fc18e3bf4878e0ef
 0x00431FCC,sub_00431FCC,src/main/gflnet/Wireless.cpp,28ca5a46fd4a7976
 0x00431FE0,sub_00431FE0,src/main/gflnet/Wireless.cpp,ca7ab06e395d489a
+0x004323F0,_ZN24Unk_main_vtable_005E001C4vf17EPv,src/main/g6w82/Vt005E001C.cpp,a1e40416400b991b
 0x004324A0,sub_004324A0,src/main/generated/tiny_004.cpp,238dfdaef9fbc148
+0x004324AC,_ZN24Unk_main_vtable_005E001C4vf18Ejj,src/main/g6w82/Vt005E001C.cpp,09574103b7f75442
 0x0043254C,sub_0043254C,src/main/generated/tiny_004.cpp,f14b26f9695320fb
 0x00432670,sub_00432670,src/main/g6w67/Small.cpp,b7adcb66cdb1e00c
 0x00432684,sub_00432684,src/main/generated/tiny_004.cpp,c528af8dae0735cd
@@ -4016,6 +4022,8 @@ where,symbol,source,key
 0x0043282C,sub_0043282C,src/main/generated/family_006.cpp,9f4aecab7f63001c
 0x00432840,sub_00432840,src/main/generated/tiny_004.cpp,268e471e13a957da
 0x00432850,sub_00432850,src/main/generated/tiny_004.cpp,be3eef262c04a671
+0x00432908,_ZN24Unk_main_vtable_005E001C4vf13Ev,src/main/g6w82/Vt005E001C.cpp,2abac97705739c35
+0x00433180,_ZN8TwoOwned7ReleaseEv,src/main/g6w82/Small.cpp,a45ac14370e28f89
 0x0043323C,sub_0043323C,src/main/g6w67/DeletingDtors.cpp,8f864673eaff8a1b
 0x004335D0,sub_004335D0,src/main/generated/tiny_004.cpp,758d2057860b7d4f
 0x00433694,sub_00433694,src/main/generated/tiny_004.cpp,e83d3db216e593db
@@ -4080,10 +4088,14 @@ where,symbol,source,key
 0x0043939C,_ZN6netapp12p2p_matching21P2P_ConnectionManager15CallNetGameC810EPv,src/main/netapp/P2PConnectionManager.cpp,5d54c894b2c923b3
 0x0043963C,_ZN6netapp12p2p_matching21P2P_ConnectionManager7Mark107Ev,src/main/netapp/P2PConnectionManager.cpp,23d28f04ea332701
 0x00439700,_ZN6netapp12p2p_matching23DeleteConnectionManagerEPv,src/main/netapp/P2PConnectionManager.cpp,66ef0610d01a624a
+0x0043A4A0,_ZN24Unk_main_vtable_005E02E8D1Ev,src/main/g6w82/Vt005E02E8.cpp,ca11ed6d2bda442a
 0x0043A4DC,_ZNK6netapp2ir13IrConnectBase14IsNotConnectedEv,src/main/netapp/IrConnect.cpp,b8ac2f2695053771
 0x0043A4F0,_ZN6netapp2ir13IrConnectBase11SetListenerEPv,src/main/netapp/IrConnect.cpp,166f746dd3eb9cf7
 0x0043A4F8,_ZN6netapp2ir13IrConnectBase11SetSendDataEPvj,src/main/netapp/IrConnect.cpp,f786dd0bc2126d70
+0x0043A588,_ZN8LinkUser6NotifyEv,src/main/g6w82/Small.cpp,8e4484752a2c75fd
 0x0043A7D4,_ZN6netapp2ir13IrConnectBase6CancelEv,src/main/netapp/IrConnect.cpp,2634bb001385a1a9
+0x0043A8A8,_ZN24Unk_main_vtable_005E02F8D0Ev,src/main/g6w82/Vt005E02F8.cpp,eec333572005baec
+0x0043A8FC,_ZN24Unk_main_vtable_005E02F8D1Ev,src/main/g6w82/Vt005E02F8.cpp,8e8aa84d3f0e7f53
 0x0043A94C,_ZNK6netapp2ir13IrConnectBase11GetListenerEv,src/main/netapp/IrConnect.cpp,6ba4e94da756d43c
 0x0043A954,_ZNK6netapp2ir13IrConnectBase17IsNotConnectedAltEv,src/main/netapp/IrConnect.cpp,992f3b1db0464196
 0x0043A968,_ZN6netapp2ir13IrConnectBase16SetExtraListenerEPv,src/main/netapp/IrConnect.cpp,638a9d86fc2ced69
@@ -4094,6 +4106,7 @@ where,symbol,source,key
 0x0043AF40,_ZN6netapp2ir12DeleteHelperEPvS1_,src/main/netapp/IrConnect.cpp,1909384d2e194d5b
 0x0043AF48,sub_0043AF48,src/main/generated/tiny_004.cpp,c0d886b50640f032
 0x0043AF4C,sub_0043AF4C,src/main/generated/tiny_004.cpp,a55307c16f95b477
+0x0043B010,_ZN7Counter5CheckEv,src/main/g6w82/Small.cpp,e3840a4f169ccf60
 0x0043B5F4,sub_0043B5F4,src/main/generated/tiny_004.cpp,fc2876d67b83028d
 0x0043B8AC,sub_0043B8AC,src/main/generated/tiny_004.cpp,d9d390df42ff25bb
 0x0043BDE8,sub_0043BDE8,src/main/generated/tiny_004.cpp,6955143599d345d9
@@ -4121,7 +4134,9 @@ where,symbol,source,key
 0x0043E100,sub_0043E100,src/main/g6w67/Small.cpp,b01b340d64c0acbf
 0x0043E114,sub_0043E114,src/main/generated/tiny_004.cpp,b1425138799e6988
 0x0043E1E8,sub_0043E1E8,src/main/generated/tiny_004.cpp,8ac919871b8f6da2
+0x0043E794,_ZN10QuadHolder3SetEPK7SrcQuadhh,src/main/g6w82/Small.cpp,1ed77bf82249765a
 0x0043EBE0,sub_0043EBE0,src/main/generated/tiny_004.cpp,cb69c83136851bf1
+0x0043ED1C,_ZN10QuadHolder4Set2EPK7SrcQuadh,src/main/g6w82/Small.cpp,f457873186c73cbf
 0x0043ED40,sub_0043ED40,src/main/generated/tiny_004.cpp,d4d0d8ca77cef6e4
 0x0043EE6C,sub_0043EE6C,src/main/generated/tiny_004.cpp,630439294319b233
 0x0043EF50,sub_0043EF50,src/main/generated/tiny_004.cpp,ffb20923409cf6dd
