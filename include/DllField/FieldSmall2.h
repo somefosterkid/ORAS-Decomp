@@ -122,6 +122,7 @@ struct FieldSys0C
     FieldMgr64* m_0c;
     u8 m_10[4];
     void* m_14;
+    void* m_18;
 };
 
 struct FieldNode24
