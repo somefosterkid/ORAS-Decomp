@@ -20,3 +20,6 @@ Unk_DllField_Rec60* f_DllField_000156E4(Unk_DllField_ArrayOwner* a, int n)
     a->m_4e = 0x60;
     return new (a->m_heap) Unk_DllField_Rec60[n];
 }
+
+//! DllField:0x00015248 _ZN23Unk_DllField_IndexTableC1Ev
+Unk_DllField_IndexTable::Unk_DllField_IndexTable() {}
