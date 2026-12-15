@@ -208,3 +208,39 @@ bool sub_00403818(u32 v) {
 }
 
 // Not matched: Unk_Table44 setters (0x3FE670, 0x3FE60C: this/value swap r5<->r6) and sub_004035F0 (extra mov r1,r0), 4 tries each.
+
+#include "Unk_Owner34.h"
+
+//! 0x0040025C _ZN11Unk_Owner344SetAEt
+void Unk_Owner34::SetA(u16 v) {
+    if (m_34 == 0) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    m_34->m_90->m_9c = v;
+}
+
+//! 0x004002D8 _ZN11Unk_Owner344SetBEt
+void Unk_Owner34::SetB(u16 v) {
+    if (m_34 == 0) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    m_34->m_90->m_9e = v;
+}
+
+//! 0x00403254 sub_00403254
+u32 sub_00403254(u32 v) {
+    u32 k = v >> 24;
+    if (k == 0x79) {
+        return 1;
+    }
+    if (k == 0x77) {
+        return 2;
+    }
+    if (k == 0x76) {
+        return 3;
+    }
+    if (k == 0x78) {
+        return 0;
+    }
+    return 9;
+}
