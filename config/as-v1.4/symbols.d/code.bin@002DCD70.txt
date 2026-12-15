@@ -1,0 +1,2 @@
+# code.bin@002DCD70: names for match.py (tools/g6/symbols.py add)
+_ZdaPv = code.bin:0x002FF2F8

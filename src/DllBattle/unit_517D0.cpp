@@ -1,4 +1,5 @@
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
+#include "Unk_DllBattle_vtable_000E57E0.h"
 
 //! DllBattle:0x000768C8 f_DllBattle_000768C8
 void f_DllBattle_000768C8(u32 *p, u32 a, u32 b) {
@@ -91,7 +92,7 @@ void f_DllBattle_000677E0(Unk_DllBattle_ByteWriter *w, u16 v) {
 }
 
 //! DllBattle:0x000786B8 f_DllBattle_000786B8
-void f_DllBattle_000786B8(Unk_DllBattle_Battle6BC *b) {
+void f_DllBattle_000786B8(Unk_DllBattle_vtable_000E57E0 *b) {
     Unk_DllBattle_Global64 *g = &data_DllBattle_00109364;
     u32 k = 0x106F;
     if (g->m_64 != k) {
@@ -101,10 +102,9 @@ void f_DllBattle_000786B8(Unk_DllBattle_Battle6BC *b) {
     b->m_6bc = 0;
 }
 
-extern "C" int f_DllBattle_00039F08(Unk_DllBattle_Battle6BC *b);
 
 //! DllBattle:0x00077E40 f_DllBattle_00077E40
-bool f_DllBattle_00077E40(Unk_DllBattle_Battle6BC *b) {
+bool f_DllBattle_00077E40(Unk_DllBattle_vtable_000E57E0 *b) {
     Unk_DllBattle_Global64 *g = &data_DllBattle_00109364;
     u32 k = 0x13BD;
     if (g->m_64 != k) {
@@ -113,11 +113,9 @@ bool f_DllBattle_00077E40(Unk_DllBattle_Battle6BC *b) {
     return f_DllBattle_00039F08(b) != 0;
 }
 
-extern "C" int f_DllBattle_000AC00C(Unk_DllBattle_Inner190 *o, u32 v);
-extern "C" void f_DllBattle_0004E1BC(Unk_DllBattle_Sub144 *s);
 
 //! DllBattle:0x00077604 f_DllBattle_00077604
-bool f_DllBattle_00077604(Unk_DllBattle_Battle190 *b) {
+bool f_DllBattle_00077604(Unk_DllBattle_vtable_000E57E0 *b) {
     Unk_DllBattle_Global64 *g = &data_DllBattle_00109364;
     u32 k = 0xAED;
     if (g->m_64 != k) {
@@ -145,12 +143,9 @@ void f_DllBattle_0006F5B4(Unk_DllBattle_Slots10 *s) {
     s->m_f[3] = 0;
 }
 
-extern "C" int f_DllBattle_0005D954(Unk_DllBattle_Battle6BC *b, u32 v);
-extern "C" void f_DllBattle_00061A18(Unk_DllBattle_Battle6BC *b, u32 x, u32 y);
-extern "C" void f_DllBattle_0005E740(Unk_DllBattle_Sub288 *s);
 
 //! DllBattle:0x000789E8 f_DllBattle_000789E8
-bool f_DllBattle_000789E8(Unk_DllBattle_Battle6BC *b) {
+bool f_DllBattle_000789E8(Unk_DllBattle_vtable_000E57E0 *b) {
     Unk_DllBattle_Global64 *g = &data_DllBattle_00109364;
     u32 k = 0x10F2;
     if (g->m_64 != k) {

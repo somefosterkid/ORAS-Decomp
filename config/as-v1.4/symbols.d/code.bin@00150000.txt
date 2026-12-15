@@ -2,3 +2,5 @@
 _ZN22Unk_main_Base_0028D3A0dlEPv = code.bin:0x001609E0
 _ZN24Unk_main_vtable_005D6524dlEPv = code.bin:0x001609E0
 _ZN24Unk_main_vtable_005D81E4dlEPv = code.bin:0x001609E0
+_ZNK2nn3nex7qResult9IsSuccessEv = code.bin:0x00152500
+sub_00170DAC = code.bin:0x00170DAC
