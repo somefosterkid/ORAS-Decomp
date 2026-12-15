@@ -52,9 +52,16 @@ struct Unk_FSFlag {
     u8 m_b27C;   // +0x27C
 };
 
+struct Unk_FSPartFlags : Unk_FSPart {
+    u8 m_pad4[0x62 - 4];
+    u8 m_b62;   // +0x62
+    u8 m_b63;
+    u8 m_b64;   // +0x64
+};
+
 struct Unk_FSAA0 {
     u8 m_pad0[0x1A4];
-    Unk_FSPart m_part1A4;   // +0x1A4
+    Unk_FSPartFlags m_part1A4;   // +0x1A4
 };
 
 struct Unk_FSDev100 {
@@ -81,6 +88,8 @@ struct Unk_FSSys2 {
     Unk_FSWorldRef* m_ref1C;   // +0x1C
     u8 m_pad20[0x48 - 0x20];
     Unk_FSDev* m_dev48;        // +0x48
+    u8 m_pad4C[0x64 - 0x4C];
+    struct Unk_F36Sys3* m_obj64;   // +0x64
 };
 
 struct Unk_FSBuf {
@@ -101,7 +110,8 @@ struct Unk_FSSys {
     u8 m_pad0[0xC];
     Unk_FSSys2* m_sys0C;   // +0x0C
     void* m_obj10;         // +0x10
-    u8 m_pad14[0x1C - 0x14];
+    void* m_obj14;         // +0x14
+    void* m_obj18;         // +0x18
     Unk_FSObj1C* m_obj1C;  // +0x1C
 };
 
