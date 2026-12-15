@@ -115,7 +115,6 @@ void Unk_Flags15C::SetBit(s32 a, s32 b, s32 kind) {
 }
 
 #include "Unk_Table44.h"
-#include "Unk_Entries38.h"
 
 u32 sub_0014EA9C(u32, u32, u32);
 
