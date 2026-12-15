@@ -1,0 +1,33 @@
+#ifndef DLLFIELD_UNK_DLLFIELD_VTABLE_0010AA50_H
+#define DLLFIELD_UNK_DLLFIELD_VTABLE_0010AA50_H
+
+#include "types.h"
+
+class Unk_DllField_vtable_0010AA50;
+void f_DllField_000708C4(Unk_DllField_vtable_0010AA50 *owner, void **slot);
+
+// Member at +0x8 with a real destructor (code.bin:003A5E9C, empty); layout unknown past 8 bytes.
+struct Unk_DllField_AA50Member08 {
+    ~Unk_DllField_AA50Member08();
+    u32 m_00;
+    u32 m_04;
+};
+
+// Unknown class: a virtual destructor that releases m_20 through f_DllField_000708C4.
+class Unk_DllField_vtable_0010AA50 {
+public:
+    virtual ~Unk_DllField_vtable_0010AA50();
+
+    // the release as a member armcc inlines: written out in the destructor, the load of m_20
+    // is hoisted above the vtable store (docs/g6/IDIOMS.md, destructors)
+    void ReleaseSlot20() {
+        if (m_20) f_DllField_000708C4(this, &m_20);
+    }
+
+    u32 m_04;
+    Unk_DllField_AA50Member08 m_08;
+    u32 m_10[4];
+    void *m_20;
+};
+
+#endif
