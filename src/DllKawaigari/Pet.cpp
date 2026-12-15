@@ -57,3 +57,5 @@ void Unk_KgPet::SetRange(s32 sel)
         m_538 = t + 4;
     }
 }
+
+// 0x3C54 / 0x11AC0 (same as above with fields 0x4F4/0x5AC/0x520.., sel<0 averages 0x514/0x518): game lays the b-block out differently, 55 words differ; not matched
