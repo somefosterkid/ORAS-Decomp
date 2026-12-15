@@ -864,6 +864,8 @@ where,symbol,source,key
 0x001E98B8,sub_001E98B8,src/main/ByteIndexReads.cpp,e56ea3e86b1d34ff
 0x001E98E4,sub_001E98E4,src/main/ByteIndexReads.cpp,76bbed6274497b94
 0x001E9910,sub_001E9910,src/main/generated/tiny_000.cpp,a5b04b91b73ba4dc
+0x001EA114,Unk_main_vtable_005D47E0D0Ev,src/main/unsorted/Unk_main_vtable_005D47E0.cpp,793d89d3a9c9a935
+0x001EA158,Unk_main_vtable_005D47E0D1Ev,src/main/unsorted/Unk_main_vtable_005D47E0.cpp,c1bdd598b7c9bfae
 0x001EBD8C,sub_001EBD8C,src/main/generated/tiny_000.cpp,36b6cbf241d2e14f
 0x001EBD90,sub_001EBD90,src/main/generated/tiny_000.cpp,db0223aa52967da7
 0x001EBE38,Unk_main_vtable_005D4800C2Ej,src/main/unsorted/Structors.cpp,9a7697f4007bb9d4
