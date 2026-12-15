@@ -5,14 +5,17 @@
 //! DllPssMainMenu:0x000021AC Unk_DllPssMainMenu_vtable_00003480D0Ev
 Unk_DllPssMainMenu_vtable_00003480::~Unk_DllPssMainMenu_vtable_00003480() {}
 
-// 0x1FDC: regs-only DIFFER (w/r4-r5 swapped), permute 1 min no match
+//! DllPssMainMenu:0x00001FDC _ZN34Unk_DllPssMainMenu_vtable_000034803vf3Ev
 u32 Unk_DllPssMainMenu_vtable_00003480::vf3()
 {
-    PssMainMenuWork* w = m_work;
+    PssMainMenuWork* t = m_work;
+    PssMainMenuWork* w = t;
     u32 r = f_DllPssMainMenu_000007A0(w);
     if (w->m_sub)
         w->m_sub->vf8();
-    return r == 0;
+    if (r)
+        return 0;
+    return 1;
 }
 
 //! DllPssMainMenu:0x00002050 _ZN34Unk_DllPssMainMenu_vtable_000034803vf4Ev
