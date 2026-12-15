@@ -63,4 +63,46 @@ void sub_00364BA0(Unk_main_0036F4ECObj *o);
 
 void sub_00369A20(void *o);
 
+struct Unk_main_V2 {
+    u32 a;
+    u32 b;
+};
+// a layout pane as handed out by sub_004C9138 (only the touched fields)
+struct Unk_main_LytPane {
+    u8 m_unk0[0x48];
+    Unk_main_V2 m_48;
+    u8 m_unk50[0xb4 - 0x50];
+    u8 m_b4;
+};
+struct Unk_main_LytRow {
+    void *m_pane;
+    u32 m_unk4;
+};
+struct Unk_main_LytHolder {
+    u8 m_unk0[4];
+    void *m_4;
+    u8 m_unk8[0x1c - 8];
+    Unk_main_LytRow *m_rows;  // +0x1c
+    u8 m_unk20[0x78 - 0x20];
+    u32 m_78;
+};
+void sub_003564E8(Unk_main_LytHolder *o, u8 v);
+void sub_00363198(Unk_main_LytHolder *o, int row, u32 id, const Unk_main_V2 *v);
+
+class Unk_main_VIface {
+public:
+    virtual void vf0();
+    virtual void vf1();
+};
+struct Unk_main_VObj {
+    Unk_main_VIface *m_0;
+};
+Unk_main_VObj *sub_00366324(Unk_main_VObj *o);
+
+struct Unk_main_0036B7D8Obj {
+    u8 m_unk0[0x10];
+    void *m_10;
+};
+Unk_main_0036B7D8Obj *sub_0036B7D8(Unk_main_0036B7D8Obj *o);
+
 #endif

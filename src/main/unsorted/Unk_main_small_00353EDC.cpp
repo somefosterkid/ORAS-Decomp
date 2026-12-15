@@ -87,3 +87,35 @@ void sub_00369A20(void *o) {
     void *r = sub_0012BAEC(o);
     sub_00129108(r, o);
 }
+
+extern Unk_main_LytPane *sub_004C9138(void *, u32);
+extern void sub_00139DA4(void *);
+
+//! 0x003564E8 sub_003564E8
+void sub_003564E8(Unk_main_LytHolder *o, u8 v) {
+    if (o->m_4 == 0)
+        return;
+    sub_004C9138(o->m_4, o->m_78)->m_b4 = v;
+}
+
+//! 0x00363198 sub_00363198
+void sub_00363198(Unk_main_LytHolder *o, int row, u32 id, const Unk_main_V2 *v) {
+    Unk_main_LytPane *p = sub_004C9138(o->m_rows[row].m_pane, id);
+    p->m_48 = *v;
+}
+
+//! 0x00366324 sub_00366324
+Unk_main_VObj *sub_00366324(Unk_main_VObj *o) {
+    if (o->m_0 != 0)
+        o->m_0->vf1();
+    return o;
+}
+
+//! 0x0036B7D8 sub_0036B7D8
+Unk_main_0036B7D8Obj *sub_0036B7D8(Unk_main_0036B7D8Obj *o) {
+    if (o->m_10 != 0) {
+        sub_00139DA4(o->m_10);
+        o->m_10 = 0;
+    }
+    return o;
+}
