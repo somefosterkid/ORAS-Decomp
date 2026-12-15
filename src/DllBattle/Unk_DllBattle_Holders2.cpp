@@ -1,0 +1,24 @@
+#include "DllBattle/Unk_DllBattle_Holders2.h"
+
+extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
+u32 f_DllBattle_0007A770(u32 a);
+
+//! DllBattle:0x000502B0 f_DllBattle_000502B0
+bool Unk_DllBattle_RosterHolder::f_DllBattle_000502B0(u32 i) const {
+    Unk_DllBattle_Roster11 *r = m_1c;
+    if (i < 11) {
+        return r->m_274[i] != 0;
+    }
+    sub_0014EA9C(0, 0, 0);
+    return false;
+}
+
+//! DllBattle:0x0004F878 f_DllBattle_0004F878
+Unk_DllBattle_Slot28 *Unk_DllBattle_SlotHolder::f_DllBattle_0004F878(u32 a) const {
+    u32 idx = f_DllBattle_0007A770(a);
+    Unk_DllBattle_SlotTable *t = m_08;
+    if (idx >= 4) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return &t->m_slots[idx];
+}
