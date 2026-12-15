@@ -6,9 +6,9 @@ void sub_0044FC88(u32 a, u32 b, s32 c, u32 d);
 
 void Unk_DllPssPlaySelectVtable_00002258::SetMode(u8 mode)
 {
-    m_cursor->m_mode = mode;
-    m_dirty = 1;
-    sub_0033B918(m_04, 0);
+    m_20->m_mode = mode;
+    m_25 = 1;
+    sub_0033B918(m_4, 0);
 }
 
 //! DllPssPlaySelect:0x000002E4 Unk_DllPssPlaySelectVtable_00002258::vf0
