@@ -102,7 +102,8 @@ bool BtlScriptCmd::f_DllBattle_0000B4A8(u32 a, const u32* args) {
 bool BtlScriptCmd::f_DllBattle_00007AC0(u32 a, const u32* args) {
     u8 idx = args[0];
     BtlScriptSlot* s = m_ctx->slot(idx);
-    s->m_h10 = s->m_h10 + args[1];
+    u16 d = args[1];
+    s->m_h10 = s->m_h10 + d;
     if (s->m_h10 > s->m_h0e) {
         s->m_h10 = s->m_h0e;
     }
@@ -115,8 +116,8 @@ bool BtlScriptCmd::f_DllBattle_0000C9D4(u32 a, const u32* args) {
     BtlScriptSlot* s = m_ctx->slot(idx);
     u8 bit = args[1];
     u32 one = 1;
-    u8* p = s->m_bits16c;
     u32 i = bit >> 3;
+    u8* p = s->m_bits16c;
     p[i] = p[i] | (one << (bit & 7));
     return one;
 }
@@ -127,8 +128,8 @@ bool BtlScriptCmd::f_DllBattle_0000C954(u32 a, const u32* args) {
     BtlScriptSlot* s = m_ctx->slot(idx);
     u8 bit = args[1];
     u32 one = 1;
-    u8* p = s->m_bits169;
     u32 i = bit >> 3;
+    u8* p = s->m_bits169;
     p[i] = p[i] | (one << (bit & 7));
     return one;
 }
