@@ -14788,6 +14788,8 @@ code.bin:0x0054AC74,Unk_main_vtable_005DC49CD2Ev,src/main/unsorted/Structors.cpp
 0x00552ED4,sub_00552ED4,src/main/unsorted/sub_00552ED4.cpp,6fac3801a9c336d1
 0x005533FC,sub_005533FC,src/main/unsorted/sub_005533FC.cpp,46029ea7431b5b14
 0x00553A94,sub_00553A94,src/main/unsorted/sub_00553A94.cpp,ebce51e051a4c426
+code.bin:0x00555054,_ZN9Unk_TreeP5EraseEP13Unk_TreeNodeP,src/main/unsorted/TreeErase_g6w78.cpp,87e1a68c598b62ba
+code.bin:0x00555DE8,_ZN9Unk_TreeQ5EraseEP13Unk_TreeNodeP,src/main/unsorted/TreeErase_g6w78.cpp,e37259506923212e
 0x00556914,sub_00556914,src/main/unsorted/sub_00556914.cpp,3c89fb355ed77f73
 0x00557450,f_PoolFree_00557450,src/main/g6w64/PoolTree55.cpp,e6d65178c9c83412
 0x00557E78,sub_00557E78,src/main/unsorted/sub_00557E78.cpp,10653f01f68f5bd4
