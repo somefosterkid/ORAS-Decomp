@@ -213,3 +213,22 @@ int f_DllField_000AD38C(FieldHub* self)
     f_DllField_0007320C(self);
     return 0;
 }
+
+FieldReqSink* sub_0036A88C(void* p);
+
+// unmatched (zero/const register allocation r0/r2 swapped, 4 tries) f_DllField_000C3CB4
+void f_DllField_000C3CB4(FieldReqOwner* self)
+{
+    FieldReq* r = self->m_req28;
+    r->Reset();
+    r->m_04 = self->m_2c;
+    r->m_08 = self->m_60;
+    r->m_0c = self->m_64;
+    r->m_10b = 3;
+    r->m_28 = 0xAB;
+    r->m_00 = self->m_54;
+    r->m_2c = 0;
+    r->m_2d = 0;
+    self->m_sink20 = sub_0036A88C(self->m_p1c);
+    self->m_sink20->Submit(self->m_p1c);
+}

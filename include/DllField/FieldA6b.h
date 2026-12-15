@@ -239,4 +239,71 @@ struct FieldHub
     FieldSlot12* m_slots33C;
 };
 
+struct FieldReq
+{
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+    union {
+        u32 m_10w;
+        u8 m_10b;
+    };
+    u32 m_14;
+    u32 m_18;
+    u32 m_1c;
+    u32 m_20;
+    u32 m_24;
+    u32 m_28;
+    union {
+        u32 m_2cw;
+        struct {
+            u8 m_2c;
+            u8 m_2d;
+        };
+    };
+    u32 m_30;
+    u32 m_34;
+
+    void Reset()
+    {
+        m_00 = 0;
+        m_04 = 0;
+        m_08 = 0;
+        m_0c = 0;
+        m_10w = 0;
+        m_14 = 0;
+        m_18 = 0;
+        m_1c = 0;
+        m_20 = 0;
+        m_24 = 0;
+        m_28 = 0;
+        m_2cw = 0;
+        m_30 = 0;
+        m_34 = 0;
+    }
+};
+
+struct FieldReqSink
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void Submit(void* arg);
+};
+
+struct FieldReqOwner
+{
+    u8 m_00[0x1C];
+    void* m_p1c;
+    FieldReqSink* m_sink20;
+    u8 m_24[0x28 - 0x24];
+    FieldReq* m_req28;
+    u32 m_2c;
+    u8 m_30[0x54 - 0x30];
+    u32 m_54;
+    u8 m_58[0x60 - 0x58];
+    u32 m_60;
+    u32 m_64;
+};
+
 #endif
