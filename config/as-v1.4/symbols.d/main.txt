@@ -7,3 +7,4 @@ _ZTV24Unk_main_vtable_005D7F98 = code.bin:0x005D7F90
 _ZTV24Unk_main_vtable_005D7FBC = code.bin:0x005D7FB4
 _ZTV24Unk_main_vtable_005D7FE0 = code.bin:0x005D7FD8
 _ZTV24Unk_main_vtable_005D8004 = code.bin:0x005D7FFC
+g_DllField_TypeInfo2B2D82 = code.bin:0x006172F0

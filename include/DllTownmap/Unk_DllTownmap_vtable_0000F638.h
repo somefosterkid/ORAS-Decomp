@@ -2,6 +2,7 @@
 #define DLLTOWNMAP_UNK_DLLTOWNMAP_VTABLE_0000F638_H
 
 #include "types.h"
+#include "DllTownmap/Unk_DllTownmap_vtable_0000F168.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 void f_DllTownmap_00000928(void* allocation); // frees a heap allocation (code.bin:00139DA4)
@@ -16,8 +17,8 @@ struct Unk_DllTownmap_vtable_0000F638 {
             m_allocation = 0;
         }
     }
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
+    virtual bool vf2() = 0;
+    virtual bool vf3(void* ctx) = 0;
     virtual void vf4() {}
     virtual void vf5() = 0;
     u32 m_value4;
@@ -33,11 +34,12 @@ struct Unk_DllTownmap_vtable_0000F638 {
 // Task whose vtable is at 0xF488: a heap at +0x20 and a worker at +0x24.
 struct Unk_DllTownmap_vtable_0000F488 : Unk_DllTownmap_vtable_0000F638 {
     virtual ~Unk_DllTownmap_vtable_0000F488();
-    virtual void vf2();
-    virtual void vf3();
+    virtual bool vf2();  // makes the worker
+    virtual bool vf3(void* ctx);
     virtual void vf5();
     void* m_heap;
-    void* m_worker24;
+    Unk_DllTownmap_vtable_0000F168* m_worker24;
+    float m_f28;
 };
 
 #endif

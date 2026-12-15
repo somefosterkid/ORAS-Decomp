@@ -1,6 +1,8 @@
 # code.bin@00100000: names for match.py (tools/g6/symbols.py add)
 _ZN24Unk_main_vtable_005D47C0C1EPv = 0x001094C4
 _ZN24Unk_main_vtable_005D47C0C2EPv = 0x001094C4
+__aeabi_vec_dtor = code.bin:0x00100294
+_ZN46Unk_DllFieldEventSecretBaseMyBasePc_NonVirtualD1Ev = code.bin:0x00120D7C
 __aeabi_vec_ctor_nocookie_nodtor = code.bin:0x0010018C
 __aeabi_vec_ctor_nocookie_nodtor = code.bin:0x0010018C
 __aeabi_vec_dtor = code.bin:0x00100294
