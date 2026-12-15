@@ -1,0 +1,106 @@
+#ifndef DLLFIELD_FIELDW73_H
+#define DLLFIELD_FIELDW73_H
+
+#include "types.h"
+
+// small DllField helpers (layouts known from their accessors only)
+struct FieldPairEnt
+{
+    u32 m_00;
+    u32 m_04;
+    bool Is(u32 a, u32 b) const;
+    static bool Is2(s32 i, u32 a, u32 b);
+};
+
+struct FieldBig195E0
+{
+    u8 m_00[0x195e0];
+    u8 m_195e0;
+};
+
+struct FieldBigRef
+{
+    FieldBig195E0* m_00;
+};
+
+struct FieldBig15394
+{
+    u8 m_00[0x15394];
+    u8 m_15394;
+};
+
+struct FieldBigRef2
+{
+    FieldBig15394* m_00;
+};
+
+struct FieldMgr1C
+{
+    u8 m_00[0x1c];
+    FieldBigRef* m_1c;
+};
+
+struct FieldOwner1EC
+{
+    u8 m_00[0x1ec];
+    u32 m_1ec;
+};
+
+struct FieldCmdSrc
+{
+    u8 m_00[8];
+    FieldBigRef2* m_08;
+    u32 m_0c;
+    u32 m_10;
+};
+
+struct FieldCmdSrc2
+{
+    u8 m_00[8];
+    FieldOwner1EC* m_08;
+    u32 m_0c;
+    u32 m_10;
+};
+
+struct FieldBlk12
+{
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+};
+
+struct FieldVec4E4
+{
+    u8 m_00[0x4e0];
+    u8 m_4e0;
+    FieldBlk12 m_4e4;
+};
+
+struct FieldPtrChain24
+{
+    u8 m_00[0x24];
+    struct FieldPtrChain4* m_24;
+};
+
+struct FieldPtrChain4
+{
+    u8 m_00[4];
+    struct FieldPtrChain10* m_04;
+};
+
+struct FieldPtrChain10
+{
+    u8 m_00[0x10];
+    u32 m_10;
+};
+
+struct FieldFlag31
+{
+    void* m_00;
+    u8 m_04[0x2d];
+    u8 m_31;
+    u8 m_32[0x2e];
+    u32 m_60;
+};
+
+#endif

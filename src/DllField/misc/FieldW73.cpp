@@ -1,0 +1,87 @@
+#include "DllField/FieldSmall2.h"
+#include "DllField/FieldW73.h"
+
+extern "C" FieldPairEnt data_DllField_000F2A8C[15];
+u32* sub_004E8EFC(u32 a, u32 b);
+u32* sub_004E8EBC(u32 a, u32 b);
+void sub_0045EF24(u32 v);
+void sub_0045CEA8(u8* p, u32 v);
+void sub_0045D0E4(u8* p, u32 a, u32 b);
+void sub_0045D20C(u8* p, u32 a, u32 b);
+FieldMgr1C* f_Mgr1C();
+
+// unmatched (ip/r4 for the second load): f_DllField_0009B324 f_DllField_0009B324
+s32 f_DllField_0009B324(u32 a, u32 b)
+{
+    for (s32 i = 0; i < 15; i++) {
+        if (data_DllField_000F2A8C[i].m_00 == a && data_DllField_000F2A8C[i].m_04 == b)
+            return i;
+    }
+    return -1;
+}
+
+// unmatched (value in r1 not r0): f_DllField_00096B70 f_DllField_00096B70
+void f_DllField_00096B70(FieldCmdSrc2* o)
+{
+    u32* p = sub_004E8EFC(o->m_0c, o->m_10);
+    if (*p <= 5)
+        sub_0045EF24(o->m_08->m_1ec);
+}
+
+//! DllField:0x000965AC f_DllField_000965AC
+void f_DllField_000965AC(FieldCmdSrc* o)
+{
+    u8* base = &o->m_08->m_00->m_15394;
+    u32* p = sub_004E8EBC(o->m_0c, o->m_10);
+    sub_0045CEA8(base, (u8)*p);
+}
+
+//! DllField:0x0008AEB0 f_DllField_0008AEB0
+void f_DllField_0008AEB0(FieldVec4E4* o, const FieldBlk12* v)
+{
+    o->m_4e0 = 1;
+    o->m_4e4 = *v;
+}
+
+u32 sub_0034AF0C(u32 v);
+void sub_004028D0(void* p);
+
+//! DllField:0x00092434 f_DllField_00092434
+void f_DllField_00092434(FieldPtrChain24* o)
+{
+    if (o->m_24 && o->m_24->m_04 && o->m_24->m_04->m_10)
+        sub_0034AF0C(o->m_24->m_04->m_10);
+}
+
+void sub_004028D0(void* p);
+
+// unmatched (r1/r2 swap for the constants): f_DllField_000983F0
+void f_DllField_000983F0(FieldFlag31* o)
+{
+    if (!o->m_31) {
+        o->m_31 = 1;
+        o->m_60 = 0;
+        sub_004028D0(o->m_00);
+    }
+}
+
+struct FieldHostA;
+void f_DllField_00086780(FieldHostA* h, const FieldRecB* r, int v);
+void f_DllField_0008EEE0(FieldHostA* h, const FieldRecB* r, int v);
+void f_DllField_000915C8(FieldRecB* o, const FieldTriple* src);
+
+//! DllField:0x0007F470 f_DllField_0007F470
+void f_DllField_0007F470(FieldHostA* h, const FieldTriple* t)
+{
+    FieldRecB r;
+    f_DllField_000915C8(&r, t);
+    f_DllField_00086780(h, &r, 0);
+}
+
+//! DllField:0x00087E7C f_DllField_00087E7C
+void f_DllField_00087E7C(FieldHostA* h, const FieldTriple* t)
+{
+    FieldRecB r;
+    f_DllField_000915C8(&r, t);
+    f_DllField_0008EEE0(h, &r, 0);
+}
