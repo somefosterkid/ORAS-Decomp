@@ -31,6 +31,7 @@ struct Unk_DllBattle_vtable_000E4E74 : Unk_DllBattle_vtable_000E623C {
 
 struct Unk_DllBattle_vtable_000E55D0 : Unk_DllBattle_vtable_000E623C {
     virtual ~Unk_DllBattle_vtable_000E55D0();
+    virtual void vf4();
     virtual void vf2();
     virtual void vf3();
     virtual void vf5();

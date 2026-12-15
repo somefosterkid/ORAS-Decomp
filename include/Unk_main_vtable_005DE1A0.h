@@ -16,6 +16,8 @@ public:
     virtual void vf0();
     virtual void vf1();
     virtual const Unk_main_Rtti *GetRtti();  // slot 2
+    virtual void vf3();
+    virtual void vf4();
 };
 
 typedef float (*Unk_main_TweenFn)(void *ctx, float a, float b, float t);
@@ -46,19 +48,32 @@ public:
     virtual float vf6();
     virtual void vf7(float v);
     virtual float vf8();
-    virtual void vf9();
+    virtual void vf9(float f0);
     virtual float vf10();
-    virtual void vf11();
+    virtual void vf11(float f0);
     virtual float vf12();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
     virtual bool vf16();
+    virtual void vf17();
+    virtual void vf18(u32 a1);
+    virtual void vf19();
+    virtual void vf20();
 
-    u8 m_00[0x19];
+    u8 unk_4[0x4];
+    u32 m_8;
+    u32 m_c;
+    u8 unk_10[0xd];
     u8 m_state;           // 0x1d
-    u8 m_1e[0x12];
+    u8 m_1e;
+    u8 unk_1f[0x1];
+    u32 m_20;
+    u32 m_24;
+    u32 m_28;
+    u32 m_2c;
     Unk_main_Owner *m_owner; // 0x30
+    u32 m_34;
 };
 
 #endif

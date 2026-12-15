@@ -1,0 +1,29 @@
+#ifndef UNK_MAIN_VTABLE_005E0E38_H
+#define UNK_MAIN_VTABLE_005E0E38_H
+#include "types.h"
+
+// The list the host walks: Get(i) is virtual slot 0, Count() slot 5.
+struct Unk_main_vtable_005E0E38_Source {
+    virtual u32 Get(u32 index);
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual u32 Count();
+};
+
+// The class and its field names are guesses: only the offsets are the game's.
+struct Unk_main_vtable_005E0E38 {
+    typedef u32 (Unk_main_vtable_005E0E38::*Filter)(u32 index);
+
+    virtual ~Unk_main_vtable_005E0E38();
+    virtual void Collect();
+
+    u8 m_pad04[0x10];
+    Unk_main_vtable_005E0E38_Source *m_source;
+    u32 m_list[0x400];
+    u32 m_count;
+    Filter m_filters[16];
+};
+
+#endif

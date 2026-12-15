@@ -19,10 +19,15 @@ public:
     void *field_4;  // +0x4, a guess: a pointer, from 2 functions
     u32 field_8;  // +0x8, a guess: from 1 function
     u32 field_C;  // +0xc, a guess: from 1 function
-    u8 unk_10[0x2720];  // +0x10: nothing seen to use it
+    u8 unk_10[0x10];
+    u32 m_20;  // typeinfer: +0x20, 1 fn
+    u32 m_24;  // typeinfer: +0x24, 1 fn
+    f32 m_28;  // typeinfer: +0x28, 1 fn
+    u8 unk_2C[0x2704];
     void *field_2730;  // +0x2730, a guess: a pointer, from 2 functions
     u32 field_2734;  // +0x2734, a guess: from 1 function
-    u8 unk_2738[0x1c];  // +0x2738: nothing seen to use it
+    void * m_2738;  // typeinfer: +0x2738, 1 fn
+    u8 unk_273C[0x18];
     u8 field_2754;  // +0x2754, a guess: from 1 function
 };
 
