@@ -1,0 +1,22 @@
+#ifndef DLLFIELD_UNK_DLLFIELD_VTABLE_00107794_H
+#define DLLFIELD_UNK_DLLFIELD_VTABLE_00107794_H
+
+#include "types.h"
+#include "Unk_StructorLayouts.h"
+#include "Unk_main_vtable_005DDC4C.h"
+#include "Unk_main_vtable_005DDC24.h"
+#include "Unk_main_vtable_005DDCA0.h"
+
+// Derived from Unk_main_vtable_005D47C0; holds three resource-slot members (+0x40, +0x50, +0x6C).
+// Names guessed; only the offsets are the game's.
+class Unk_DllField_vtable_00107794 : public Unk_main_vtable_005D47C0 {
+public:
+    virtual ~Unk_DllField_vtable_00107794();
+    u8 m_unk04[0x3C];
+    Unk_main_vtable_005DDC4C m_slot40;
+    Unk_main_vtable_005DDC24 m_slot50;
+    u8 m_unk60[0xC];
+    Unk_main_vtable_005DDCA0 m_slot6C;
+};
+
+#endif
