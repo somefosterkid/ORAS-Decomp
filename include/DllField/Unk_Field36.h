@@ -123,13 +123,20 @@ struct Unk_F36Sys {
 struct Unk_F57Big {
     u8 m_pad0[0x19DDC];
     u32 m_19DDC;
-    u8 m_pad19DE0[0x20400 - 0x19DE0];
+    u8 m_pad19DE0[0x1BEB4 - 0x19DE0];
+    u32 m_1BEB4;
+    u8 m_pad1BEB8[0x1FFF8 - 0x1BEB8];
+    u32 m_1FFF8;
+    u8 m_pad1FFFC[0x20400 - 0x1FFFC];
     u32 m_20400;
 };
 
 struct Unk_F57Holder1C {
     Unk_F57Big* m_big;      // +0x00
-    u8 m_pad4[0x24 - 4];
+    u8 m_pad4[4];
+    u32 m_08;               // +0x08
+    u8 m_padC[0x20 - 0xC];
+    void* m_obj20;          // +0x20
     void* m_obj24;          // +0x24
 };
 
@@ -139,9 +146,30 @@ struct Unk_F57Sub13A0 {
     void Clear();
 };
 
+struct Unk_F57Aa0 {
+    u8 m_pad0[0x1A4];
+    u32 m_1A4;
+};
+
 struct Unk_F57Obj100 {
-    u8 m_pad0[0x13A0];
+    u8 m_pad0[0xAA0];
+    struct Unk_F57Aa0* m_AA0; // +0xAA0
+    u8 m_padAA4[0x13A0 - 0xAA4];
     Unk_F57Sub13A0 m_13A0;
+};
+
+struct Unk_F57Obj164 {
+    u8 m_pad0[0xC];
+    void* m_0C; // +0x0C
+};
+
+struct Unk_F57Obj174 {
+    u8 m_pad0[0x80];
+    u8 m_state; // +0x80
+    u8 m_pad81[0xC3 - 0x81];
+    u8 m_C3;    // +0xC3
+    u8 m_pad_C4[0xCC - 0xC4];
+    u8 m_CC;    // +0xCC
 };
 
 struct Unk_F57Mgr48 {
@@ -150,8 +178,14 @@ struct Unk_F57Mgr48 {
     u8 m_pad104[4];
     void* m_obj108;          // +0x108
     void* m_obj10C;          // +0x10C
-    u8 m_pad110[0x19C - 0x110];
+    u8 m_pad110[0x164 - 0x110];
+    struct Unk_F57Obj164* m_obj164; // +0x164
+    u8 m_pad168[0x174 - 0x168];
+    struct Unk_F57Obj174* m_obj174; // +0x174
+    u8 m_pad178[0x19C - 0x178];
     void* m_obj19C;          // +0x19C
+    u8 m_pad1A0[0x1A0 - 0x1A0];
+    struct Unk_F57Secret* m_obj1A0; // +0x1A0
 };
 
 struct Unk_F57ArgPair {
@@ -279,9 +313,32 @@ u32 sub_0045D204(void* obj);
 u32 sub_0045D314(void* obj);
 void sub_0045D188(void* obj, u8 a, u32 b);
 
+struct Unk_F57Secret {
+    u8 m_pad0[0x2C];
+    void* m_2C; // +0x2C
+};
+
 struct Unk_F57FlagB7 {
-    u8 m_pad0[0xB7];
+    u8 m_pad0[0xB6];
+    u8 m_B6; // +0xB6
     u8 m_B7; // +0xB7
+};
+
+struct Unk_F57Sub44 {
+    u8 m_pad0[0x14];
+    void* m_14; // +0x14
+};
+
+struct Unk_F57Obj24 {
+    u8 m_pad0[0x44];
+    Unk_F57Sub44* m_44; // +0x44
+    u8 m_pad48[1];
+    u8 m_49;            // +0x49
+};
+
+struct Unk_F57Has24b {
+    u8 m_pad0[0x24];
+    Unk_F57Obj24* m_24; // +0x24
 };
 
 struct Unk_F57Arr68 {
@@ -328,6 +385,21 @@ struct Unk_F57EntTable {
 
 struct Unk_F57Vec3 {
     f32 m_x, m_y, m_z;
+};
+
+struct Unk_F57Has44b {
+    u8 m_pad0[0x44];
+    struct Unk_F57Has90* m_44; // +0x44
+};
+
+struct Unk_F57Has90 {
+    u8 m_pad0[0x90];
+    struct Unk_F57Obj138* m_90; // +0x90
+};
+
+struct Unk_F57Obj138 {
+    u8 m_pad0[0x138];
+    void* m_138; // +0x138
 };
 
 struct Unk_F57Aim {
