@@ -76,4 +76,19 @@ struct Unk_Field75Hold588 {
     Unk_Field75Link* m_5CC;
 };
 
+struct Unk_Field75Gate {
+    u8 m_00[0x10];
+    Unk_Field75Mid* m_10;
+    u8 m_14[0x38];
+    u8 m_4C[0xAC];
+    void* m_F8;
+    u8 m_FC[8];
+    void* m_104;
+};
+
+struct Unk_Field75Mode {
+    u8 m_00[0xC0];
+    void* m_C0;
+};
+
 #endif

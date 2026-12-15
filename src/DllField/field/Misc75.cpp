@@ -44,4 +44,21 @@ bool Unk_Field75Hold5CC::Check()
     return false;
 }
 
+extern "C" u32 sub_0010E060(void* p);
+extern "C" u32 sub_003560F0(void* p);
+extern "C" u32 sub_001EEFB4(void* p);
+extern "C" u32 sub_004C7224(u32 key, void* p);
+
+//! DllField:0x000A7FB8 f_DllField_000A7FB8
+bool f_DllField_000A7FB8(Unk_Field75Gate* g)
+{
+    if (g->m_F8 && sub_003560F0(g->m_F8))
+        return false;
+    if (g->m_104 && !sub_001EEFB4(g->m_104))
+        return false;
+    return sub_004C7224(sub_0010E060(g->m_10->m_08->m_14), g->m_4C) != 0;
+}
+
+// 000AFC18: no match (2 words: the game hoists mov r1,#4 before mov r2,#1)
+
 // 000AC400 and 000B1B34: no match yet (return-path layout; the game keeps the key in r5)
