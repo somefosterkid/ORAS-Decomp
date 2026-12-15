@@ -472,3 +472,24 @@ bool f_DllField_0007C578(Unk_F57Chk* self)
     return f_DllField_0007C5E8(self, 2, 0) && f_DllField_0007C5E8(self, 1, 0)
         && f_DllField_0007C5E8(self, 0, 0) && f_DllField_0007C5E8(self, 0, 1);
 }
+
+u32 sub_004EA704(void* o);
+void sub_004EA6D8(void* o, u8* buf);
+u32 sub_004EA70C(void* o);
+void sub_00451690(void* o, u32 a, u32 b);
+
+// not matched (r4/r5/r6 allocation): DllField:0x00059AA4 f_DllField_00059AA4
+bool f_DllField_00059AA4(void* self, u32* args)
+{
+    u32 a = args[1];
+    Unk_F36Sys* s = sub_003FE92C();
+    Unk_F57Big* big0 = s->m_obj1C->m_big;
+    Unk_F57Big* big1 = s->m_sys0C->m_obj1C->m_big;
+    u32* p = &big1->m_1FFF8;
+    u8 buf[0x28];
+    if (sub_004EA704(p) == 0xFF)
+        return false;
+    sub_004EA6D8(p, buf);
+    sub_00451690(big0, a, sub_004EA70C(p));
+    return true;
+}
