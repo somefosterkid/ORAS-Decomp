@@ -111,13 +111,17 @@ struct Unk_DllBattle_vtable_000E5474 {
     void f_0002CBD4(float a);
     void f_0002DD88(float a);
     void f_0002C720(u8 a, u8 b);
+    f32 f_0002D0E0();
     u8 unk_4[0x4a];
     u8 m_4e;
     u8 unk_4f[0x115];
     Unk_DllBattle_Child* m_child164;
     Unk_DllBattle_Owned* m_a;
     Unk_DllBattle_Owned* m_b;
-    u8 unk_170[0x22];
+    u8 unk_170[8];
+    f32 m_178;
+    u8 m_17c;
+    u8 unk_17d[0x15];
     u8 m_192;
     u8 unk_193;
     u8 m_194;
