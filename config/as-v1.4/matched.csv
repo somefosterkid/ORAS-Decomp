@@ -14303,6 +14303,8 @@ code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae
 0x00540148,sub_00540148,src/main/generated/tiny_006.cpp,b52dbd6f4f25b5cd
 0x005408E4,sub_005408E4,src/main/Wrappers536.cpp,5916ef73bb1b4e92
 0x00540A24,sub_00540A24,src/main/generated/tiny_006.cpp,2c0ae41628d4ae70
+0x00545F30,_ZNK14Unk_RawScalerA11GetFromWordEv,src/main/unsorted/RawScalers536.cpp,45336db14a6e88ed
+0x0054603C,_ZNK14Unk_RawScalerA11GetFromBitsEv,src/main/unsorted/RawScalers536.cpp,cb6dc5734c1e1bda
 code.bin:0x0054ABE0,Unk_main_vtable_005DC484D0Ev,src/main/unsorted/Structors.cpp,1759808ef7280ad6
 code.bin:0x0054ABF0,Unk_main_vtable_005DC484D2Ev,src/main/unsorted/Structors.cpp,3a78b08e4d7c20fb
 code.bin:0x0054AC64,Unk_main_vtable_005DC49CD0Ev,src/main/unsorted/Structors.cpp,ab7185d6e6500c23
