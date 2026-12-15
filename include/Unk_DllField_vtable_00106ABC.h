@@ -2,10 +2,16 @@
 #ifndef UNK_DLLFIELD_VTABLE_00106ABC_H
 #define UNK_DLLFIELD_VTABLE_00106ABC_H
 
+#include "Unk_DestructibleMember.h"
+
+void sub_001609E0(void* p);
+
 class Unk_DllField_vtable_00106ABC {
 public:
     Unk_DllField_vtable_00106ABC();  // a constructor, DllField:00005D88: it reads nothing but this (ctors.csv)
     virtual ~Unk_DllField_vtable_00106ABC();
+    static void operator delete(void* p) { sub_001609E0(p); }
+    Unk_DestructibleMember m_member;  // unknown member with an empty destructor (keeps the vtable store)
 };
 
 #endif

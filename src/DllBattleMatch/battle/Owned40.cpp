@@ -32,4 +32,5 @@
 //! DllBattleMatch:0x00018C78 Unk_DllBattleMatch_vtable_00020068D2Ev
 //! DllBattleMatch:0x000190A0 Unk_DllBattleMatch_vtable_00020068D2Ev
 //! DllBattleMatch:0x00019250 Unk_DllBattleMatch_vtable_00020068D2Ev
-Unk_DllBattleMatch_vtable_00020068::~Unk_DllBattleMatch_vtable_00020068() {}
+// The destructor is inline in the header; this makes the compiler emit its out-of-line copies.
+void f_DllBattleMatch_Owned40Emit() { Unk_DllBattleMatch_vtable_00020068 obj; }

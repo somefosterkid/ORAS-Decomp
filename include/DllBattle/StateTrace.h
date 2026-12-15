@@ -10,4 +10,10 @@ struct Unk_DllBattle_StateTrace {
 };
 extern Unk_DllBattle_StateTrace data_DllBattle_00109364;
 
+
+// The game's step marker: write the id only when it changed.
+inline void TraceStep(u32 id) {
+    if (data_DllBattle_00109364.m_step != id) data_DllBattle_00109364.m_step = id;
+}
+
 #endif

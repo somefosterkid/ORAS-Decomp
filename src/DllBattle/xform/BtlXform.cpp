@@ -67,3 +67,18 @@ void BtlXform::mulScaleXYZ(float x, float y, float z) {
 void BtlXform::setDirty() {
     m_dirty = 1;
 }
+
+// DIFFER (mov r2,#1 hoisted before cmp), 6 tries: 0x00029A50 setVec40Blend
+void BtlXform::setVec40Blend(float s, int blend) {
+    if (blend) {
+        float v = 1.0f + (s - 1.0f) * 0.5f;
+        m_vec40.x = v;
+        m_vec40.y = v;
+        m_vec40.z = v;
+    } else {
+        m_vec40.x = s;
+        m_vec40.y = s;
+        m_vec40.z = s;
+    }
+    m_dirty = 1;
+}

@@ -13,6 +13,8 @@ public:
     virtual u32 vf5();
     virtual void vf6(u32 value);
 
+    static void operator delete(void* p);
+
     u32 m_4;
     u32 *m_8;
     u8 unk_C[4];
