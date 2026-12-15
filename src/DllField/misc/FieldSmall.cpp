@@ -273,3 +273,85 @@ u32 f_DllField_00059614(FieldScriptCtx* ctx, const u32* args)
     sub_004513E8(f_DllField_00001048()->m_1c->m_00, a, b);
     return 0;
 }
+
+extern void sub_00463F28(FieldPartC* p, u32 v);
+extern u8* sub_0045BD74(FieldPartD* p, u32 n);
+extern void sub_004518D4(FieldWorld* w, u32 a, u32 b);
+extern void f_DllUSPokecen_00000800(void* p, u32 v);
+extern u32 f_DllUSPokecen_00000ABC(void* p, u32 v);
+extern void f_DllField_000189E0(FieldObj164* a, void* b, void* c, u32 d);
+extern FieldRes* f_DllField_0008C078(FieldMgrC* c);
+extern u32 f_DllField_0008786C(void* a, u32 b, u32 c);
+
+// unmatched (clamp scheduling)
+// f_DllField_00058548
+u32 f_DllField_00058548(FieldScriptCtx* ctx, const u32* args)
+{
+    s32 v = args[1];
+    FieldGameSys* g = f_DllField_00001048();
+    if (v > 12) v = 12;
+    else if (v < 0) v = 0;
+    sub_00463F28(&g->m_0c->m_1c->m_00->m_1fff8, v & 0xff);
+    return 0;
+}
+
+//! DllField:0x0005928C f_DllField_0005928C
+u32 f_DllField_0005928C(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 n = args[1];
+    FieldPartD* d = &f_DllField_00001048()->m_0c->m_1c->m_00->m_12ec;
+    u8* bits = sub_0045BD74(d, d->m_04);
+    bits[n >> 3] &= ~(1 << (n & 7));
+    return 0;
+}
+
+//! DllField:0x0005A768 f_DllField_0005A768
+u32 f_DllField_0005A768(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 a = args[1];
+    u32 b = args[2];
+    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    sub_004518D4(f_DllField_00001048()->m_1c->m_00, a, (u16)b);
+    return 0;
+}
+
+//! DllField:0x0005E960 f_DllField_0005E960
+u32 f_DllField_0005E960(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 v = args[1];
+    void* p = f_DllField_00001048()->m_0c->m_48->m_1a0;
+    if (p) f_DllUSPokecen_00000800(p, v);
+    else f_DllField_00000330(0, 0, 0);
+    return 0;
+}
+
+//! DllField:0x0005ECB0 f_DllField_0005ECB0
+u32 f_DllField_0005ECB0(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 v = args[1];
+    void* p = f_DllField_00001048()->m_0c->m_48->m_1a0;
+    if (p) return f_DllUSPokecen_00000ABC(p, v);
+    f_DllField_00000330(0, 0, 0);
+    return 1;
+}
+
+// unmatched (extra reg copies (inline accessor?))
+// f_DllField_00058288
+u32 f_DllField_00058288(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldMgrB* h = f_DllField_00001048()->m_0c;
+    FieldObj164* o = h->m_48->m_164;
+    void* r = sub_004D38E0(h->m_1c->m_14, args[1]);
+    f_DllField_000189E0(o, h->m_18, r, 0);
+    return 0;
+}
+
+// unmatched (extra reg copies (inline accessor?))
+// f_DllField_0005AF80
+u32 f_DllField_0005AF80(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldMgrC* c = f_DllField_00001048()->m_0c->m_48;
+    void* r5 = f_DllField_0008C078(c)->m_36c0;
+    u32 r = f_DllField_0008786C(r5, 0x1f, c->m_164->m_0c);
+    return r == 0;
+}

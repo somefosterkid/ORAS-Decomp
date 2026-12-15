@@ -81,7 +81,11 @@ struct FieldMgrC
     u8 m_104[4];
     void* m_108;
     void* m_10c;
-    u8 m_110[0x98];
+    u8 m_110[0x54];
+    struct FieldObj164* m_164;
+    u8 m_168[0x38];
+    void* m_1a0;
+    u8 m_1a4[4];
     void* m_1a8;
 };
 
@@ -95,12 +99,17 @@ struct FieldGameSys
     struct FieldSubSys* m_2c;
 };
 
+struct FieldObj164 { u8 m_00[0xc]; u32 m_0c; };
+struct FieldRes { u8 m_00[0x36c0]; void* m_36c0; };
+struct FieldPartD { u32 m_00; u32 m_04; };
 struct FieldPartA { u8 m_00; };
 struct FieldPartB { u8 m_00; };
 struct FieldPartC { u8 m_00; };
 struct FieldWorld
 {
-    u8 m_00[0x197d8];
+    u8 m_00[0x12ec];
+    FieldPartD m_12ec;
+    u8 m_12f4[0x197d8 - 0x12f4];
     FieldPartA m_197d8;
     u8 m_197d9[0x1beb4 - 0x197d9];
     FieldPartB m_1beb4;
