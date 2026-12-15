@@ -1,30 +1,20 @@
-#include "types.h"
-
-// The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllPssMessageWindow_000003B8(void* allocation);
-
-// the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
-struct Unk_DllPssMessageWindow_vtable_000022F8 {
-    Unk_DllPssMessageWindow_vtable_000022F8();
-    virtual ~Unk_DllPssMessageWindow_vtable_000022F8();
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() {}
-    virtual void vf5() = 0;
-    u32 m_value4;
-    u8 m_value8;
-    u8 unk_9[3];
-    u32 m_valueC;
-    u32 m_value10;
-    void* m_allocation;
-    u32 m_value18;
-    u32 m_value1C;
-};
+#include "DllPssMessageWindow/Unk_DllPssMessageWindow_vtable_000022F8.h"
 
 //! DllPssMessageWindow:0x00001AF8 Unk_DllPssMessageWindow_vtable_000022F8D2Ev
-Unk_DllPssMessageWindow_vtable_000022F8::~Unk_DllPssMessageWindow_vtable_000022F8() {
-    if (m_allocation) {
-        f_DllPssMessageWindow_000003B8(m_allocation);
-        m_allocation = 0;
+
+//! DllPssMessageWindow:0x00001A84 Unk_DllPssMessageWindow_vtable_000022CCD2Ev
+//! DllPssMessageWindow:0x00001A4C Unk_DllPssMessageWindow_vtable_000022CCD0Ev
+Unk_DllPssMessageWindow_vtable_000022CC::~Unk_DllPssMessageWindow_vtable_000022CC() {}
+
+// f_000018E8 (DllPssMessageWindow:0x000018E8) not matched: armcc lays the branch blocks out differently (15-16 words differ).
+u32 Unk_DllPssMessageWindow_vtable_000022CC::f_000018E8() {
+    Unk_DllPssMessageWindow_Inner* in = m_holder24 ? m_holder24->m_inner : 0;
+    if (!in) return 1;
+    if (in->m_flag90) {
+        if (in->m_state84 != 0) return 0;
+        if (in->m_flag91) return 1;
+        in->m_flag91 = 1;
+        return 0;
     }
+    return in->m_state84 == 5;
 }
