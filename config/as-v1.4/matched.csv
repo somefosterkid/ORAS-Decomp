@@ -3676,6 +3676,7 @@ where,symbol,source,key
 0x00402D1C,_ZN13Unk_Counter0C10AddClampedEj,src/main/unsorted/Chunk3F446C.cpp,c62ba8fa0bfcf1a6
 0x00402D40,sub_00402D40,src/main/unsorted/sub_00402D40.cpp,3366e2b28778a648
 0x00402D48,sub_00402D48,src/main/generated/tiny_003.cpp,e563e1178f514a3e
+0x00402D54,_ZNK12Unk_Handle007IsReadyEv,src/main/unsorted/Unk_Handle00.cpp,47fb1bc6f87b5c65
 0x004031B8,sub_004031B8,src/main/unsorted/Pred3F446C_g6w77.cpp,094853ac062d4cab
 0x004031CC,sub_004031CC,src/main/generated/tiny_003.cpp,a09900cfc3a17359
 0x004031D8,sub_004031D8,src/main/unsorted/Map3F446C_g6w77.cpp,3a7e2c447e3a88d1
@@ -3868,6 +3869,7 @@ where,symbol,source,key
 0x00411C84,Unk_main_vtable_005DF868D0Ev,src/main/unsorted/Unk_main_vtable_005DF868.cpp,5f2991c56a8373d5
 0x00411CDC,Unk_main_vtable_005DF868D1Ev,src/main/unsorted/Unk_main_vtable_005DF868.cpp,dc91348740b2c8f8
 0x00411D30,sub_00411D30,src/main/generated/tiny_003.cpp,c3daf34cebd3d5c5
+0x004123E4,sub_004123E4,src/main/unsorted/Unk_LazyBlock.cpp,3803995fe8ae4d8d
 0x00412B28,sub_00412B28,src/main/generated/tiny_003.cpp,8cf183b1442481ee
 0x004157AC,sub_004157AC,src/main/generated/tiny_003.cpp,ebce1015fdf12d5d
 0x00415B3C,sub_00415B3C,src/main/generated/tiny_003.cpp,45aaebdbf7d82741
