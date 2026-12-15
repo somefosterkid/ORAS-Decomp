@@ -22,6 +22,43 @@ struct FieldCmdCtx
     u8 m_10[2];
 };
 
+struct FieldResultSlot
+{
+    u8 m_00;
+    u8 m_01;
+    u8 m_02[2];
+    u8 m_04;
+    u8 m_05;
+};
+
+// command context that receives a result byte
+struct FieldCmdResult
+{
+    FieldGameSys* m_00;
+    u8 m_04[8];
+    FieldResultSlot m_0c;
+};
+
+struct FieldEvTable;
+struct FieldEvMgr
+{
+    u8 m_00[0x36c0];
+    FieldEvTable* m_36c0;
+};
+
+// command context whose +0x10 word receives a value
+struct FieldCmdOut
+{
+    FieldGameSys* m_00;
+    u8 m_04[0xc];
+    u32 m_10;
+};
+
+u32 f_DllField_00090648(FieldEvTable* t, u32 id, FieldGameSys* g);
+u32 f_DllField_00081394(FieldCmdCtx* c, u32 a, u32 b, u32 d);
+
+u8 sub_004DC00C(FieldGameSys* g);
+
 void sub_003F1840(u32 a, u32 b);
 void *f_DllField_0006F9F8(void *p);
 
