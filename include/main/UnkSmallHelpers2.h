@@ -27,8 +27,13 @@ struct Unk_Holder109C {
     Unk_Callable* m_109C;
 };
 
+struct Unk_RowInfo {
+    u8 unk_0[8];
+    u32 m_8;
+};
 struct Unk_Row34 {
-    u8 unk_0[0x19];
+    Unk_RowInfo* m_0;
+    u8 unk_4[0x15];
     s8 m_19;
     u8 unk_1A[0x34 - 0x1A];
 };

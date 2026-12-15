@@ -50,3 +50,17 @@ void sub_0034A6A8(Unk_Ptr14* p, u8 flag) {
 }
 
 // 0x0033E350 left: the game stores the float before the u16, we emit the u16 first (3 orders tried)
+
+void sub_0034D964(Unk_Index1C*, u32, u32);
+
+//! code.bin:0x0034D87C sub_0034D87C
+void sub_0034D87C(Unk_Index1C* p) {
+    u32 v = data_005F3DC0[p->m_1C].m_0->m_8;
+    if (v != 0x8B) sub_0034D964(p, v, 0);
+}
+
+//! code.bin:0x0034EBAC sub_0034EBAC
+void sub_0034EBAC(Unk_Index1C* p) {
+    u32 v = data_005F3DC0[p->m_1C].m_0->m_8;
+    if (v != 0x8B) sub_0034D964(p, v, 1);
+}
