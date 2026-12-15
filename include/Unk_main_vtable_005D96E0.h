@@ -6,6 +6,8 @@
 // Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
 // widths are the game's, names are guesses (m_unkXX). void* = loaded then dereferenced.
 // Slots 0 and 1 are the destructors; slot N sits at vtable +4*N.
+// Sibling classes (identical vtable targets / slots of theirs): Unk_main_vtable_005D8BF0 61/83.
+// The shared slots are inherited code, so the shared field offsets are a common base layout.
 class Unk_main_vtable_005D96E0 {
 public:
     virtual void vf0() = 0;  // code.bin:00290B84

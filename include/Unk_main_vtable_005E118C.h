@@ -5,6 +5,8 @@
 
 // A class that holds two arrays of fixed-size entries. Names are guesses;
 // slots 0..30 are placeholders except the ones the game's code defines here.
+// Sibling classes (identical vtable targets / slots of theirs): Unk_main_vtable_005E1318 67/73, Unk_DllField_vtable_001074DC 67/72, Unk_DllBattle_vtable_000E625C 67/72.
+// The shared slots are inherited code, so the shared field offsets are a common base layout.
 class Unk_main_vtable_005E118C {
 public:
     struct EntryA {

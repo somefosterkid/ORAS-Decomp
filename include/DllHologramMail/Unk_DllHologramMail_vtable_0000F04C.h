@@ -6,6 +6,8 @@
 // Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
 // widths are the game's, names are guesses (m_unkXX). void* = loaded then dereferenced.
 // Slots 0 and 1 are the destructors; slot N sits at vtable +4*N.
+// Sibling classes (identical vtable targets / slots of theirs): Unk_DllHologramMail_vtable_0000EDA4 21/26, Unk_DllHologramMail_vtable_0000EFB8 8/21, Unk_DllHologramMail_vtable_0000EEDC 8/17.
+// The shared slots are inherited code, so the shared field offsets are a common base layout.
 class Unk_DllHologramMail_vtable_0000F04C {
 public:
     virtual void vf0() = 0;  // DllHologramMail:0033BDE4
