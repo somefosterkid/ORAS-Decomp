@@ -154,6 +154,7 @@ struct Unk_F57Sub13A0 {
 struct Unk_F57Aa0 {
     u8 m_pad0[0x1A4];
     u32 m_1A4;
+    u32* P() { return &m_1A4; }
 };
 
 struct Unk_F57Obj100 {
@@ -177,9 +178,13 @@ struct Unk_F57Obj174 {
     u8 m_CC;    // +0xCC
 };
 
+struct Unk_F57Obj164;
 struct Unk_F57Mgr48 {
     u8 m_pad0[0x100];
     Unk_F57Obj100* m_obj100; // +0x100
+    Unk_F57Obj100* GetObj100() { return m_obj100; }
+    u32 Check(void* r, u32 id);
+    struct Unk_F57Obj164* GetObj164() { return m_obj164; }
     u8 m_pad104[4];
     void* m_obj108;          // +0x108
     void* m_obj10C;          // +0x10C
