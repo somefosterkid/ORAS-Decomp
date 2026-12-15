@@ -28,17 +28,34 @@ public:
         virtual void vf0();
     };
 
+    struct Source {
+        u8 unk_00[0x10];
+        u32 m_10;
+    };
+    struct Config {
+        u8 unk_00;
+        u8 m_01;
+        u8 unk_02[2];
+        u32 m_04;
+        u8 unk_08[0x10];
+        u32 m_18[4];
+    };
+    struct Row {
+        u32 m_00;
+        u16 m_04[6];
+    };
+
     void* m_04;
     Callback* m_08;
     u8 m_0c;
     u8 unk_0d[7];
-    void* m_14;
+    Source* m_14;
     u8 m_18;
     u8 unk_19[3];
     u32 m_1c;
     u32 m_20;
     u32 m_24;
-    u8* m_28;
+    Config* m_28;
     void* m_2c;
     void* m_30;
     void* m_34;

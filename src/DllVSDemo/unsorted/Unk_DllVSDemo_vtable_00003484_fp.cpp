@@ -58,10 +58,7 @@ void* sub_004C4DE0(void* a, u32 b);
 u32 sub_004D3620(u32 a);
 void sub_00361410(void* a, u32 b, u32 c, u32 d, u32 e);
 
-struct VSDemoRow {
-    u32 m_00;
-    u16 m_04[6];
-};
+typedef Unk_DllVSDemo_vtable_00003484::Row VSDemoRow;
 extern "C" VSDemoRow data_DllVSDemo_00003000[];
 extern "C" VSDemoRow data_DllVSDemo_00003020[];
 
@@ -73,7 +70,7 @@ static void SetFlag(Unk_DllVSDemo_vtable_00003484* o, u32 id, u32 v);
 // DllVSDemo:0x0000244C _ZN29Unk_DllVSDemo_vtable_000034844vf13Ev
 void Unk_DllVSDemo_vtable_00003484::vf13() {
     sub_004C4D44(m_04);
-    switch (m_28[1]) {
+    switch (m_28->m_01) {
     case 0: m_1c = 0; m_20 = 0; break;
     case 1: m_1c = 0; m_20 = 1; break;
     case 2: m_1c = 1; m_20 = 0; break;
@@ -86,7 +83,7 @@ void Unk_DllVSDemo_vtable_00003484::vf13() {
     SetFlag(this, 3, m_20);
     SetFlag(this, 4, m_24);
     VSDemoRow* tbl;
-    switch (m_28[1]) {
+    switch (m_28->m_01) {
     case 0:
     case 2: tbl = data_DllVSDemo_00003000; break;
     case 1:
@@ -97,7 +94,7 @@ void Unk_DllVSDemo_vtable_00003484::vf13() {
         break;
     }
     void* chk = sub_004C4D44(m_04);
-    if (m_28[1] == 0 || m_28[1] == 2) {
+    if (m_28->m_01 == 0 || m_28->m_01 == 2) {
         for (u32 i = 0; i < 2; i++)
             for (u32 j = 0; j < 6; j++)
                 sub_00361A10(chk, 3, data_DllVSDemo_00003000[i].m_04[j], 0);
@@ -106,16 +103,16 @@ void Unk_DllVSDemo_vtable_00003484::vf13() {
             for (u32 j = 0; j < 6; j++)
                 sub_00361A10(chk, 3, data_DllVSDemo_00003020[i].m_04[j], 0);
     }
-    for (u32 i = 0; i < *(u32*)(m_28 + 4); i++) {
+    for (u32 i = 0; i < m_28->m_04; i++) {
         VSDemoRow* row = &tbl[i];
-        u32 k = *(u32*)(m_28 + 0x18 + i * 4);
+        u32 k = m_28->m_18[i];
         void* c2 = sub_004C4D44(m_04);
         u32 n = sub_004D3620(k);
         for (u32 j = 0; j < 6; j++)
             if (j < n) sub_00361A10(c2, 3, row->m_04[j], 1);
     }
     sub_00370A48(2);
-    u32 w = *(u32*)((u8*)m_14 + 0x10);
+    u32 w = m_14->m_10;
     void* b = sub_004C4E08(m_04);
     sub_00371928(b, w);
     sub_00371734(b, 1);
