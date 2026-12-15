@@ -103,3 +103,55 @@ int f_DllSangoZukan_0000A270(Unk_StepCall1C* p) {
 
 
 // not matched: 0x3004 (strd of the 2,0 pair then str; compiler orders the stores the other way), 0x23D0 and 0x A6D8 (game hoists the zero before the pending test)
+
+void f_DllSangoZukan_00000180(void* p);
+
+//! DllSangoZukan:0x0000234C f_DllSangoZukan_0000234C
+int f_DllSangoZukan_0000234C(Unk_StepRelease34* p) {
+    if (p->m_first) {
+        delete p->m_first;
+        p->m_first = 0;
+    }
+    if (p->m_second) {
+        delete p->m_second;
+        p->m_second = 0;
+    }
+    if (p->m_buffer) {
+        f_DllSangoZukan_00000180(p->m_buffer);
+        p->m_buffer = 0;
+    }
+    p->m_index = (p->m_index + 1) % 12;
+    return 0;
+}
+
+//! DllSangoZukan:0x00009C80 f_DllSangoZukan_00009C80
+int f_DllSangoZukan_00009C80(Unk_StepRelease1C* p) {
+    if (p->m_first) {
+        delete p->m_first;
+        p->m_first = 0;
+    }
+    if (p->m_second) {
+        delete p->m_second;
+        p->m_second = 0;
+    }
+    if (p->m_third) {
+        delete p->m_third;
+        p->m_third = 0;
+    }
+    p->m_index = (p->m_index + 1) % 12;
+    return 0;
+}
+
+//! DllSangoZukan:0x00027D20 f_DllSangoZukan_00027D20
+int f_DllSangoZukan_00027D20(Unk_StepRelease14* p) {
+    if (p->m_first) {
+        delete p->m_first;
+        p->m_first = 0;
+    }
+    if (p->m_second) {
+        delete p->m_second;
+        p->m_second = 0;
+    }
+    p->m_index = (p->m_index + 1) % 12;
+    return 0;
+}

@@ -2,6 +2,7 @@
 #define DLLSANGOZUKAN_UNK_STEPSCREENS_H
 
 #include "types.h"
+#include "Unk_Deletable.h"
 
 // DllSangoZukan screen objects whose step function sets a field and advances the twelve-step
 // index at +4. Names guessed; only the offsets are the game's.
@@ -122,6 +123,37 @@ public:
     u32 m_mode;  // +0x34
     u32 m_arg;  // +0x38
     u32 m_extra;  // +0x3C
+};
+
+class Unk_StepRelease34 {
+public:
+    virtual ~Unk_StepRelease34();
+    u8 m_index;
+    u8 unk_5[0x1F];
+    void* m_buffer;  // +0x24
+    u8 unk_28[8];
+    Unk_Deletable* m_second;  // +0x30
+    Unk_Deletable* m_first;  // +0x34
+};
+
+class Unk_StepRelease1C {
+public:
+    virtual ~Unk_StepRelease1C();
+    u8 m_index;
+    u8 unk_5[0x17];
+    Unk_Deletable* m_first;  // +0x1C
+    u8 unk_20[8];
+    Unk_Deletable* m_second;  // +0x28
+    Unk_Deletable* m_third;  // +0x2C
+};
+
+class Unk_StepRelease14 {
+public:
+    virtual ~Unk_StepRelease14();
+    u8 m_index;
+    u8 unk_5[0xB];
+    Unk_Deletable* m_second;  // +0x10
+    Unk_Deletable* m_first;  // +0x14
 };
 
 #endif
