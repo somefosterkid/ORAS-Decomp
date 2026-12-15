@@ -10,11 +10,18 @@ void f_DllBattleMatch_0000F3B0(void* target, u32 v); // module-local
 
 // Owner at +0x14 of the step objects (guessed): a worker with a flag and a target.
 struct Unk_DllBattleMatch_SeqProc {
-    u8 m_unk_00[0xCC];
+    u8 m_unk_00[0xA8];
+    void* m_a8;
+    u8 m_unk_AC[8];
+    void* m_b4;
+    u8 m_unk_B8[0xC];
+    u8 m_c4;
+    u8 m_c5;
+    u8 m_unk_C6[6];
     void* m_cc;
     u8 m_d0;
 };
-void sub_00355F38(void* target); // code.bin:00355F38
+void sub_00355F38(void* target, u32 flag); // code.bin:00355F38
 
 class Unk_DllBattleMatch_Seq {
 public:
