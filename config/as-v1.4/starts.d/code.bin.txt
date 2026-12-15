@@ -132,6 +132,7 @@ code.bin 00490F74
 code.bin 004910F8
 code.bin 004912EC
 code.bin 00496D40
+code.bin 0049ED80
 code.bin 004AA8E0
 code.bin 004D1480
 code.bin 004D14B4
