@@ -47,7 +47,8 @@ u32 f_DllField_00051948(void* vm, const FieldScriptArgs* a) {
 u32 f_DllField_00053AAC(void* vm, const FieldScriptArgs* a) {
     FieldSysMgr* m = sub_003FE92C()->m_0C;
     u32 id = a->m_word[1] & 0xFF;
-    sub_00436510(m->m_40, id, 2, 0, 0);
+    void* p = m->m_40;
+    sub_00436510(p, id, 2, 0, 0);
     return 0;
 }
 
