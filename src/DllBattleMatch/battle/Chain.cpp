@@ -204,3 +204,44 @@ bool Unk_DllBattleMatch_vtable_0001F018::vf13(u32 a) {
     }
     return true;
 }
+
+//! DllBattleMatch:0x00019514 _ZN34Unk_DllBattleMatch_vtable_000200FCD0Ev
+//! DllBattleMatch:0x00019548 _ZN34Unk_DllBattleMatch_vtable_000200FCD2Ev
+Unk_DllBattleMatch_vtable_000200FC::~Unk_DllBattleMatch_vtable_000200FC() { Cleanup(); }
+
+//! DllBattleMatch:0x00019424 _ZN34Unk_DllBattleMatch_vtable_000200FC4vf14Ej
+bool Unk_DllBattleMatch_vtable_000200FC::vf14(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1)) {
+        switch (a) {
+        case 0x57:
+            m_88->vf0(0);
+            return false;
+        case 0x8A:
+            m_88->vf1();
+            return false;
+        }
+    }
+    return true;
+}
+
+// 2604 (vf12) not matched: the game loads m_8C into r1 before 'mov r4,r0'; ours uses r0.
+bool Unk_DllBattleMatch_vtable_0001EE64::vf12() {
+    if (m_8C) {
+        if (!sub_0041DCF8(m_78)) {
+            sub_0041E194(m_78);
+            return false;
+        }
+        sub_0041DC50(m_78, m_8C, 0, 0);
+        m_8C = 0;
+    }
+    return true;
+}
+
+//! DllBattleMatch:0x0000258C _ZN34Unk_DllBattleMatch_vtable_0001EE644vf14Ej
+bool Unk_DllBattleMatch_vtable_0001EE64::vf14(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1) && a == 0x107) {
+        m_88->vf3();
+        return false;
+    }
+    return true;
+}

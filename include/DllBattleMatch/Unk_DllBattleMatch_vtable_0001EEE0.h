@@ -10,6 +10,9 @@ u32 sub_0041EC48(Unk_Deletable* p); // code.bin:0041EC48
 u32 sub_00361324(void* checker, u32 which, u32 param); // code.bin:00361324
 u32 sub_004C77D4(u32 a); // code.bin:004C77D4
 u32 sub_004C86EC(u32 a, u32 b, u32 c); // code.bin:004C86EC
+bool sub_0041DCF8(void* proc);          // code.bin:0041DCF8
+void sub_0041DC50(void* proc, void* job, u32 a, u32 b); // code.bin:0041DC50
+void sub_0041E194(void* proc);          // code.bin:0041E194
 
 // Object driven through virtual slots 0-2 (guessed).
 class Unk_DllBattleMatch_Target {
@@ -17,6 +20,7 @@ public:
     virtual void vf0(u32 a);
     virtual void vf1();
     virtual void vf2();
+    virtual void vf3();
 };
 
 class Unk_DllBattleMatch_Base {
@@ -40,7 +44,8 @@ public:
 
     u8 m_unk_04[0x58];
     void* m_checker; // +0x5C
-    u8 m_unk_60[0x1C];
+    u8 m_unk_60[0x18];
+    void* m_78;      // +0x78
     u32 m_param0;    // +0x7C
     u32 m_param1;    // +0x80
 };
@@ -67,12 +72,25 @@ UNK_BATTLEMATCH_CHAIN(Unk_DllBattleMatch_vtable_0001EF48);
 UNK_BATTLEMATCH_CHAIN(Unk_DllBattleMatch_vtable_0001EFB0);
 UNK_BATTLEMATCH_CHAIN(Unk_DllBattleMatch_vtable_0001F018);
 
+class Unk_DllBattleMatch_vtable_000200FC : public Unk_DllBattleMatch_Base, public Unk_DllBattleMatch_Iface {
+public:
+    virtual ~Unk_DllBattleMatch_vtable_000200FC();
+    virtual bool vf13(u32 a);
+    virtual bool vf14(u32 a);
+    virtual bool vf15(u32 a);
+    Unk_DllBattleMatch_Target* m_88;
+};
+
 class Unk_DllBattleMatch_vtable_0001EE64 : public Unk_DllBattleMatch_Base, public Unk_DllBattleMatch_Iface {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001EE64();
+    virtual bool vf12();
+    virtual bool vf14(u32 a);
     virtual void vf15();
 
-    u8 m_unk_88[0xC];
+    Unk_DllBattleMatch_Target* m_88;
+    void* m_8C;
+    u8 m_unk_90[4];
     Unk_Deletable* m_owned94;
 };
 
