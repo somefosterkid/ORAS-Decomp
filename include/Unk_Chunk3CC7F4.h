@@ -176,6 +176,27 @@ struct Unk_IdVal {
     u16 m_02;
 };
 
+struct Unk_Sub274 {
+    u8 pad_00[0x274];
+    void* m_274;
+};
+
+struct Unk_Parent04 {
+    u8 pad_00[4];
+    Unk_Sub274* m_04;
+};
+
+void sub_00361A10(void* a, u32 b, u32 c, u32 d);
+void sub_00363334(void* a, u32 b, u32 c, u32 d);
+
+struct Unk_Kind0C {
+    u8 pad_00[4];
+    u32 m_04;
+    u8 pad_08[4];
+    u8 m_0C;
+    u8 m_0D;
+};
+
 extern const u16 data_0058537C[14];
 extern const Unk_IdVal data_00586E28[12];
 extern const u16 data_00585396[20];

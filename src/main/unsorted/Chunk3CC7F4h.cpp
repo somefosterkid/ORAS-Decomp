@@ -144,3 +144,43 @@ u32 sub_003D3FE8(u32 id) {
     }
     return 12;
 }
+
+//! 0x003F3EEC sub_003F3EEC
+u32 sub_003F3EEC(u32 kind) {
+    switch (kind) {
+    case 0: return 0x41;
+    case 10:
+    case 14: return 0x43;
+    case 15: return 0x44;
+    case 16: return 0x45;
+    case 17: return 0x46;
+    case 19: return 0x47;
+    }
+    return kind;
+}
+
+//! 0x003F3F3C sub_003F3F3C
+u32 sub_003F3F3C(u32 kind) {
+    switch (kind) {
+    case 0: return 0x38;
+    case 10:
+    case 14: return 0x3A;
+    case 15: return 0x3B;
+    case 16: return 0x3C;
+    case 17: return 0x3D;
+    case 19: return 0x3E;
+    }
+    return kind;
+}
+
+// not matched: 0x003E7AD8 (three calls through m_04->m_274; r4/r5 swapped)
+
+//! 0x003D2F44 sub_003D2F44
+u32 sub_003D2F44(const Unk_Kind0C* p) {
+    if (p->m_0D < 7) return 2;
+    u32 k = p->m_0C;
+    if (k == 4 || k == 0xD || k == 0xE || k == 0xF || k == 0x10 || k == 0x11 || k == 0x12 || k == 0x13) {
+        if (p->m_04 & 0x400) return 0;
+    }
+    return 1;
+}
