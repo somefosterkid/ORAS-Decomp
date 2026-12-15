@@ -80,6 +80,7 @@ where,symbol,source,key
 0x00112020,sub_00112020,src/main/generated/tiny_000.cpp,87e0a0241be15ad2
 0x00112044,sub_00112044,src/main/unsorted/sub_00112044.cpp,2828b8cd2a586ef5
 0x00112090,Unk_main_vtable_005DE60CC2Ej,src/main/unsorted/Structors.cpp,6f42b09f1fa66709
+0x001120AC,_Z12sub_001120ACP10Unk_VfObj7PvS1_S1_i,src/main/VfObj7Calls.cpp,2b4ca2474cf1ddcf
 0x001122E4,sub_001122E4,src/main/generated/tiny_000.cpp,5e50ead92385c9ba
 0x001127E8,sub_001127E8,src/main/generated/tiny_000.cpp,de2951b88f0b14eb
 0x0011290C,sub_0011290C,src/main/generated/tiny_000.cpp,e612c20f0c2d6aab
@@ -160,6 +161,7 @@ where,symbol,source,key
 0x001234C4,sub_001234C4,src/main/generated/tiny_000.cpp,a6a65037adf47c59
 0x001234DC,sub_001234DC,src/main/generated/tiny_000.cpp,3857c814dc04221e
 0x001234EC,sub_001234EC,src/main/generated/tiny_000.cpp,19e2969895b2a95e
+0x00123574,_Z12sub_00123574PvP10Unk_VfObj7,src/main/VfObj7Calls.cpp,bc2bbf8951eb19c6
 0x001236AC,sub_001236AC,src/main/unsorted/sub_001236AC.cpp,186ac99f62be9761
 0x001236C8,sub_001236C8,src/main/generated/tiny_000.cpp,b7fae856c96a07c8
 0x0012403C,sub_0012403C,src/main/generated/tiny_000.cpp,96df0a6aa55c03aa
