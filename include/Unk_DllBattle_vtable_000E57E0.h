@@ -61,7 +61,7 @@ struct Unk_DllBattle_Sub190 {
     u8 m_229;
     u8 unk_22a[0xa];
     Unk_DllBattle_Rec234 m_234;
-    u8 unk_249[0x37];
+    u8 unk_24c[0x34];
     u32 m_280;
     u8 unk_284[0x4];
     u8 m_288;
