@@ -5,7 +5,7 @@ FieldGameSys* f_DllField_00001048();
 extern void sub_004511BC(FieldWorld* w, u32 a, u32 b);
 extern void sub_0045A63C(FieldPartH* p, u32 a, u32 b, u32 c);
 extern void sub_00505CBC(FieldScriptCtx* c, u32 a, u32** out);
-extern void f_DllField_0007E790(void* o, u32 a, u32 b, int c, int d);
+extern void f_DllField_0007E790(void* o, const FieldEvParams* p, u32 b, int c, int d);
 extern void* f_DllField_0007E7C0(void* o);
 extern u8* f_DllField_00088E74(u32 a);
 extern u32 f_DllField_0007E244(void* o);
@@ -316,5 +316,22 @@ u32 f_DllField_0005F550(FieldScriptCtx* ctx, const u32* args)
         return b->m_2a2;
     }
     f_DllField_00000330(0, 0, 0);
+    return 0;
+}
+
+//! DllField:0x0005CA98 f_DllField_0005CA98
+u32 f_DllField_0005CA98(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldEvParams p;
+    FieldGameSys* g = f_DllField_00001048();
+    u32 id = args[1];
+    void* o = f_DllField_0007E7C0(g->m_0c->m_18);
+    p.m_00 = args[2];
+    p.m_02 = args[3];
+    p.m_03 = args[4];
+    p.m_04 = args[5] != 0;
+    p.m_05 = args[6] != 0;
+    p.m_08 = args[7];
+    f_DllField_0007E790(o, &p, id, -1, -1);
     return 0;
 }

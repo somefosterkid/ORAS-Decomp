@@ -86,6 +86,7 @@ struct FieldMgrB
     struct FieldMgrC* m_48;
 };
 
+struct FieldEvParams { u16 m_00; u8 m_02; u8 m_03; u8 m_04; u8 m_05; u16 m_06; u32 m_08; };
 struct FieldBuf16 { u32 m[4]; };
 struct FieldEntryBuf { u8 m_00; u8 m_01[5]; u16 m_06; u32 m_08[2]; };
 struct FieldBuf38 { u32 m[14]; };
