@@ -1,0 +1,25 @@
+#ifndef DLLFIELDDEMO_UNK_DLLFIELDDEMO_VTABLE_0000318C_H
+#define DLLFIELDDEMO_UNK_DLLFIELDDEMO_VTABLE_0000318C_H
+
+#include "DllFieldDemo/Unk_DllFieldDemo_vtable_000031B8.h"
+#include "Unk_main_vtable_005DD490.h"
+
+// The classes, their fields and names are guesses: only the offsets are the game's.
+
+// the object the demo owns
+struct Unk_DllFieldDemo_Holder {
+    u8 unk_0[0x18];
+    Unk_main_vtable_005DD490 m_18;
+};
+
+struct Unk_DllFieldDemo_vtable_0000318C : Unk_DllFieldDemo_vtable_000031B8 {
+    virtual ~Unk_DllFieldDemo_vtable_0000318C();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    void* m_20;
+    Unk_DllFieldDemo_Holder* m_24;
+};
+
+#endif
