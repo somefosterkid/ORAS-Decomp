@@ -87,6 +87,9 @@ struct FieldMgrB
 };
 
 struct FieldBuf16 { u32 m[4]; };
+struct FieldEntryBuf { u8 m_00; u8 m_01[5]; u16 m_06; u32 m_08[2]; };
+struct FieldBuf38 { u32 m[14]; };
+struct FieldObj10c { u8 m_00[0x7c]; void* m_7c; };
 struct FieldSbEntry { u8 m_00[4]; u16 m_04; };
 struct FieldSbHolder { u8 m_00[0x38]; void* m_38; };
 struct FieldMgrC
@@ -95,7 +98,7 @@ struct FieldMgrC
     FieldWork13B0* m_100;
     void* m_104;
     void* m_108;
-    void* m_10c;
+    FieldObj10c* m_10c;
     u8 m_110[0x54];
     struct FieldObj164* m_164;
     u8 m_168[0x38];

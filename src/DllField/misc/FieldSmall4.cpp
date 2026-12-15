@@ -130,3 +130,100 @@ u32 f_DllField_00058324(FieldScriptCtx* ctx, const u32* args)
     sub_003D34CC(g->m_0c->m_48, &buf, 9);
     return sub_003D2B54(&buf, sub_003D3FE8(v)) == 0;
 }
+
+extern u32 sub_004DBFB8(u32 x);
+extern void f_DllField_0008F6EC(FieldBuf38* b, void* src);
+extern void sub_004DC8D4(u32 x, u32 y, FieldBuf38* b, u32 f);
+extern void f_DllField_0008A7D8(FieldBuf38* b, u32* o1, u32* o2);
+extern void sub_004E8194(FieldPartH* p, u32 a, FieldEntryBuf* b);
+extern u32 sub_003F0160(u32 a, u32 b);
+extern void sub_0045A4FC(FieldPartH* p, u32 a, u32 b, u32 c);
+extern void* sub_004E3790(FieldRes* r, u32* it, u32 z);
+extern u32 sub_004E3430(void* p);
+extern u32 sub_003F852C(void* p);
+extern u32 sub_003F979C(void* p);
+
+// scheduling of m_10c load vs mov r0,sp
+// f_DllField_0005B234
+u32 f_DllField_0005B234(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldBuf38 buf;
+    u32 a, b;
+    FieldMgrB* m = f_DllField_00001048()->m_0c;
+    u32 x = m->m_48->m_164->m_0c;
+    u32 y = sub_004DBFB8(x);
+    FieldObj10c* o = m->m_48->m_10c;
+    f_DllField_0008F6EC(&buf, o->m_7c);
+    sub_004DC8D4(x, y, &buf, 1);
+    f_DllField_0008A7D8(&buf, &a, &b);
+    return a;
+}
+
+// same as 5B234
+// f_DllField_0005B2DC
+u32 f_DllField_0005B2DC(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldBuf38 buf;
+    u32 a, b;
+    FieldMgrB* m = f_DllField_00001048()->m_0c;
+    u32 x = m->m_48->m_164->m_0c;
+    u32 y = sub_004DBFB8(x);
+    FieldObj10c* o = m->m_48->m_10c;
+    f_DllField_0008F6EC(&buf, o->m_7c);
+    sub_004DC8D4(x, y, &buf, 1);
+    f_DllField_0008A7D8(&buf, &b, &a);
+    return a;
+}
+
+// r4/r5/r6 allocation
+// f_DllField_0005FBC8
+u32 f_DllField_0005FBC8(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldEntryBuf buf;
+    FieldPartH* p;
+    u16 a = args[1];
+    p = &f_DllField_00001048()->m_0c->m_1c->m_00->m_19ddc;
+    sub_004E8194(p, a, &buf);
+    u32 c = f_DllField_00088E74(buf.m_06)[5];
+    u16 r = sub_003F0160(buf.m_06, buf.m_00);
+    sub_0045A4FC(p, a, c, r);
+    return 0;
+}
+
+//! DllField:0x00057650 f_DllField_00057650
+u32 f_DllField_00057650(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 key = args[1];
+    FieldRes* res = f_DllField_0008C078(f_DllField_00001048()->m_0c->m_48);
+    u32 ret = 1;
+    u32 it = 0;
+    for (;;)
+    {
+        void* p = sub_004E3790(res, &it, 0);
+        if (!p) break;
+        if (key == (u32)-1 || sub_004E3430(p) == key)
+        {
+            if (!sub_003F852C(p)) ret = 0;
+        }
+    }
+    return ret;
+}
+
+//! DllField:0x0005A694 f_DllField_0005A694
+u32 f_DllField_0005A694(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 key = args[1];
+    FieldRes* res = f_DllField_0008C078(f_DllField_00001048()->m_0c->m_48);
+    u32 ret = 1;
+    u32 it = 0;
+    for (;;)
+    {
+        void* p = sub_004E3790(res, &it, 0);
+        if (!p) break;
+        if (key == (u32)-1 || sub_004E3430(p) == key)
+        {
+            if (!sub_003F979C(p)) ret = 0;
+        }
+    }
+    return ret;
+}
