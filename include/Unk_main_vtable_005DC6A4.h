@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DC6A4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DC704.h"
 
 // the object at +0x9c (guess)
 struct Unk_main_vtable_005DC6A4_Child {
@@ -12,7 +13,7 @@ struct Unk_main_vtable_005DC6A4_Child {
     void *m_target; // +0x1a4
 };
 
-class Unk_main_vtable_005DC6A4 {
+class Unk_main_vtable_005DC6A4 : public Unk_main_vtable_005DC704 {
 public:
     virtual ~Unk_main_vtable_005DC6A4();
     virtual void vf2();
@@ -21,15 +22,30 @@ public:
     virtual void vf5();
     virtual void vf6(bool state);
 
-    u8 m_unk4[9];
-    bool m_d;   // +0xd
-    u8 m_e;   // +0xe
-    bool m_f;   // +0xf
-    u8 m_unk10[0x40];
-    u8 m_50[0x4c];  // +0x50
+    u8 m_unk44[0xc];
+    u8 m_50[0xc];  // +0x50
+    u8 m_5c;
+    u8 m_5d;
+    u8 m_5e;
+    u8 m_5f;
+    float m_60;
+    u32 m_64;
+    u32 m_68;
+    s32 m_6c;
+    u8 m_unk70[8];
+    u8 m_78[0x10];
+    float m_88;
+    u8 m_unk8c[5];
+    u8 m_91;
+    u8 m_92;
+    u8 m_93;
+    u8 m_94;
+    u8 m_95;
+    u8 m_unk96[6];
     Unk_main_vtable_005DC6A4_Child *m_child;  // +0x9c
-    u8 m_unka0[2];
-    bool m_a2;  // +0xa2
+    u8 m_a0;
+    u8 m_a1;
+    u8 m_a2;
 };
 
 #endif
