@@ -158,4 +158,32 @@ extern "C" Unk_main_Globals006173F0 data_006173F0;
 void sub_0037189C(void *unused, u32 v);
 
 
+struct Unk_main_00364DE8Obj {
+    u8 m_unk0[0x24];
+    u32 m_24;
+    u8 m_28;
+    u8 m_unk29[0x38 - 0x29];
+    void *m_38;
+};
+void sub_00364DE8(Unk_main_00364DE8Obj *o);
+
+struct Unk_main_Elem24 {
+    u8 m_b[24];
+};
+struct Unk_main_Elem28 {
+    u8 m_b[28];
+};
+struct Unk_main_Heap {
+    u8 m_unk0[4];
+    void *m_4;
+};
+struct Unk_main_ArrHolder {
+    u8 m_unk0[0x40];
+    Unk_main_Elem24 *m_40;
+    u32 m_44;
+    Unk_main_Elem28 *m_48;
+};
+void sub_00364E2C(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n);
+void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n);
+
 #endif
