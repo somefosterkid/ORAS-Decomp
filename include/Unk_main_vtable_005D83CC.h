@@ -1,0 +1,78 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_MAIN_VTABLE_005D83CC_H
+#define INCLUDE_UNK_MAIN_VTABLE_005D83CC_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005D83CC_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+};
+
+// module code.bin; vtable of 17 slots
+class Unk_main_vtable_005D83CC {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9();  // slot 9
+    virtual void vf10();  // slot 10
+    virtual void vf11();  // slot 11
+    virtual void vf12();  // slot 12
+    virtual void vf13(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19, f32 f20, f32 f21, f32 f22, f32 f23);  // slot 13 (parameters: lower bound from code)
+    virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
+    virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
+    virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
+    u32 m_4;  // +0x4, 1 fn
+    u8 unk_8[0x1a];
+    u8 m_22;  // +0x22, 1 fn
+    u8 unk_23[0x25];
+    u32 m_48;  // +0x48, 1 fn
+    u8 unk_4C[0x4];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x10];
+    u32 m_68;  // +0x68, 1 fn
+    u32 m_6c;  // +0x6c, 3 fn
+    u8 unk_70[0x4];
+    Unk_main_vtable_005D83CC_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
+    u8 unk_78[0x4];
+    u32 m_7c;  // +0x7c, 1 fn
+    u32 m_80;  // +0x80, 1 fn
+    u8 unk_84[0x8];
+    Unk_main_vtable_005D83CC_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x8,0xc,0x10
+    u8 unk_90[0x84];
+    u32 m_114;  // +0x114, 1 fn
+    u8 unk_118[0x10];
+    u32 m_128;  // +0x128, 1 fn
+    u32 m_12c;  // +0x12c, 1 fn
+    u8 unk_130[0x4];
+    u32 m_134;  // +0x134, 2 fn
+    u8 unk_138[0xc];
+    u32 m_144;  // +0x144, 1 fn
+    u32 m_148;  // +0x148, 1 fn
+    u16 m_14c;  // +0x14c, 1 fn
+    u16 m_14e;  // +0x14e, 1 fn
+    u8 unk_150[0x20];
+    u32 m_170;  // +0x170, 1 fn
+    u32 m_174;  // +0x174, 1 fn
+    u8 m_178;  // +0x178, 1 fn
+    u8 unk_179[0x7];
+    u32 m_180;  // +0x180, 1 fn
+    u8 m_184;  // +0x184, 1 fn
+    u8 m_185;  // +0x185, 1 fn
+    u8 m_186;  // +0x186, 1 fn
+};
+
+// 32-bit layout: at least 0x187 bytes (highest member seen); allocation sites disagree or are absent
+#endif

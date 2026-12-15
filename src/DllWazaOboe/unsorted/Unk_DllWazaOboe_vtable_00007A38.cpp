@@ -1,41 +1,27 @@
-#include "types.h"
-
-// The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllWazaOboe_000008B0(void* allocation);
-
-// the base: its destructor frees the allocation at +0x14
-struct Unk_DllWazaOboe_vtable_00007AE0 {
-    Unk_DllWazaOboe_vtable_00007AE0();
-    virtual ~Unk_DllWazaOboe_vtable_00007AE0() {
-        if (m_allocation) {
-            f_DllWazaOboe_000008B0(m_allocation);
-            m_allocation = 0;
-        }
-    }
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() {}
-    virtual void vf5() = 0;
-    u32 m_value4;
-    u8 m_value8;
-    u8 unk_9[3];
-    u32 m_valueC;
-    u32 m_value10;
-    void* m_allocation;
-    u32 m_value18;
-    u32 m_value1C;
-};
-
-struct Unk_DllWazaOboe_vtable_00007A38 : Unk_DllWazaOboe_vtable_00007AE0 {
-    virtual ~Unk_DllWazaOboe_vtable_00007A38();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-};
+#include "DllWazaOboe/Unk_DllWazaOboe_vtable_00007A38.h"
 
 //! DllWazaOboe:0x00006788 Unk_DllWazaOboe_vtable_00007A38D0Ev
 //! DllWazaOboe:0x000067C0 Unk_DllWazaOboe_vtable_00007A38D2Ev
 Unk_DllWazaOboe_vtable_00007A38::~Unk_DllWazaOboe_vtable_00007A38() {}
+
+//! DllWazaOboe:0x00006724 _ZN31Unk_DllWazaOboe_vtable_00007A38C2Ev
+Unk_DllWazaOboe_vtable_00007A38::Unk_DllWazaOboe_vtable_00007A38() {
+    m_heap20 = 0;
+    m_heap24 = 0;
+    m_alloc28 = 0;
+    m_alloc2C = 0;
+    m_obj30 = 0;
+    m_ptr34 = 0;
+    m_ptr38 = 0;
+    m_value3C = 0;
+    m_owned40 = 0;
+    m_owned44 = 0;
+    m_owned48 = 0;
+    m_owned4C = 0;
+    m_owned50 = 0;
+    m_ptr54 = 0;
+    m_flag58 = 0;
+    m_value68 = 0;
+    m_flag6C = 0;
+    m_flag6D = 0;
+}

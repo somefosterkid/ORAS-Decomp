@@ -1,4 +1,5 @@
 #include "types.h"
+#include "nw/lyt/Material.h"
 
 extern "C" void* sub_00323038(void* obj);
 extern "C" void sub_002FFAAC(void* ptr);
@@ -7,6 +8,7 @@ extern "C" void sub_0050C0FC(void* shader, f32 x0, f32 y0, f32 x1, f32 y1);
 extern "C" void sub_0050B95C(u32 mode, u32 count, u32 type, u32 indices);
 extern "C" s32 sub_00177E80(const char* a, const char* b, u32 maxLen);
 extern "C" void sub_00141FAC(void* obj, u32 val);
+extern "C" void sub_003016E0(void* p, u32 n);
 
 namespace nw {
 namespace lyt {
@@ -14,60 +16,11 @@ namespace lyt {
 // Reversed from nw::lyt::{TextBox, Material, TexCoordArray, Drawer} (0x00326EB8..0x0032A3C8).
 // Field and method names follow NintendoWare Layout conventions; offsets are the game's.
 
-struct ColorRgba {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-};
-
 struct TextBoxPane {
     u8 m_pad0[0xD8];
     u32 m_textColorsU32[2]; // +0xD8
 
     void SetTextColor(u32 idx, const u32* color);
-};
-
-struct AnimLink {
-    u8 m_pad0[0x0E];
-    u8 m_disabled; // +0x0E
-};
-
-struct AnimTransform {
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual void Slot0C();
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual void Slot18();
-    virtual void Slot1C();
-    virtual void Unbind(void* target, u32 a); // +0x20
-};
-
-struct Material {
-    u8 m_pad4[0x0C];       // vptr at +0x00
-    ColorRgba m_colors[7]; // +0x10..+0x2B
-    u32 m_texMapCap : 2;   // +0x2C bits 0..1
-    u32 m_texSrtCap : 2;   // +0x2C bits 2..3
-    u32 m_capRest : 28;
-    u32 m_memNum;          // +0x30
-    u8* m_mem;             // +0x34
-
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual void UnbindVirt(void* anim);         // +0x0C
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual AnimLink* FindAnimLink(void* anim);  // +0x18
-    virtual AnimLink* FindAnimLink2(void* res);  // +0x1C
-
-    void UnbindAnim(AnimTransform* anim);
-    void SetColorElement(u32 idx, u8 val);
-    void SetAnimationEnable(void* anim, bool enable);
-    void SetAnimationEnableByRes(void* res, bool enable);
-    void UnbindAllAnimation();
 };
 
 struct TexCoordArray {
@@ -133,6 +86,33 @@ void Material::SetColorElement(u32 idx, u8 val) {
             m_colors[ci].a = val;
             break;
         }
+    }
+}
+
+// 0x0032911C: not matched (armcc merges the two bit-field words into an ldm/stm pair; game stores them separately)
+// _ZN2nw3lyt8Material10InitFieldsEv
+void Material::InitFields() {
+    m_colorsU32[0] = 0;
+    m_colorsU32[1] = 0xFFFFFFFF;
+    m_colorsU32[2] = 0xFFFFFFFF;
+    m_texMapCap = 0;
+    m_texSrtCap = 0;
+    m_capLow = 0;
+    m_memNum &= 0xFFFFF800;
+    m_flags4D = 0;
+    m_mem = 0;
+}
+
+// 0x00329154: not matched (register allocation: game keeps this in r5 and recomputes the list head each pass)
+// _ZN2nw3lyt8Material16NotifyAnimationsEv
+void Material::NotifyAnimations() {
+    AnimLinkHead* list = &m_animList;
+    AnimLink* l = list->m_next;
+    while (l != (AnimLink*)list) {
+        if (!l->m_disabled) {
+            l->m_transform->Animate(l->m_index, this);
+        }
+        l = l->m_next;
     }
 }
 

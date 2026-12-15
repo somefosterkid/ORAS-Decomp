@@ -12,6 +12,8 @@ struct Unk_main_vtable_005DC5F0_Slot {
 class Unk_main_vtable_005DC5F0 {
 public:
     virtual ~Unk_main_vtable_005DC5F0();
+    virtual void vf4();
+    virtual void vf5();
     virtual void vf2();                    // clears every slot
     virtual u32 vf3(s32 key, u32 value);  // sets the value of a key (adding it); returns the old value
 

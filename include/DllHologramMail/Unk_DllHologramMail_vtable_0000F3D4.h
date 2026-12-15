@@ -1,0 +1,52 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F3D4_H
+#define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F3D4_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllHologramMail_vtable_0000F3D4_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+
+// module DllHologramMail; vtable of 9 slots
+class Unk_DllHologramMail_vtable_0000F3D4 {
+public:
+    virtual ~Unk_DllHologramMail_vtable_0000F3D4();  // slots 0,1
+    virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7 (parameters: lower bound from code)
+    virtual void vf8();  // slot 8
+    void * m_4;  // +0x4, 2 fn
+    u32 m_8;  // +0x8, 2 fn
+    f32 m_c;  // +0xc, 1 fn
+    f32 m_10;  // +0x10, 1 fn
+    f32 m_14;  // +0x14, 1 fn
+    f32 m_18;  // +0x18, 1 fn
+    u32 m_1c;  // +0x1c, 3 fn
+    u32 m_20;  // +0x20, 3 fn
+    u32 m_24;  // +0x24, 2 fn
+    u32 m_28;  // +0x28, 3 fn
+    u32 m_2c;  // +0x2c, 2 fn
+    u8 m_30;  // +0x30, 3 fn
+    u8 unk_31[0x3];
+    Unk_DllHologramMail_vtable_0000F3D4_Poly *m_34;  // +0x34, 5 fn, slots called 0x4,0xc
+    Unk_DllHologramMail_vtable_0000F3D4_Poly *m_38;  // +0x38, 5 fn, slots called 0x4,0xc
+    Unk_DllHologramMail_vtable_0000F3D4_Poly *m_3c;  // +0x3c, 5 fn, slots called 0x4,0xc
+    u8 unk_40[0x68];
+    u32 m_a8;  // +0xa8, 1 fn
+    u8 m_ac;  // +0xac, 1 fn
+    u8 m_ad;  // +0xad, 1 fn
+    u8 m_ae;  // +0xae, 1 fn
+    u8 unk_AF[0x5];
+    u32 m_b4;  // +0xb4, 1 fn
+};
+
+// 32-bit layout: at least 0xb8 bytes (highest member seen); allocation sites disagree or are absent
+#endif

@@ -1,0 +1,41 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLFIELD_VTABLE_0010A998_H
+#define INCLUDE_UNK_DLLFIELD_VTABLE_0010A998_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllField_vtable_0010A998_Poly {
+    virtual void vf0();
+    virtual void vf1();
+};
+
+// module DllField; vtable of 6 slots
+class Unk_DllField_vtable_0010A998 {
+public:
+    virtual ~Unk_DllField_vtable_0010A998();  // slots 0,1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual void vf5();  // slot 5
+    u8 unk_4[0xbc];
+    Unk_DllField_vtable_0010A998_Poly *m_c0;  // +0xc0, 4 fn, slots called 0x4
+    u8 unk_C4[0x18];
+    u32 m_dc;  // +0xdc, 1 fn
+    u8 unk_E0[0x20];
+    void * m_100;  // +0x100, 1 fn
+    u8 unk_104[0x8];
+    u32 m_10c;  // +0x10c, 1 fn
+    u32 m_110;  // +0x110, 1 fn
+    u8 unk_114[0xa0];
+    u32 m_1b4;  // +0x1b4, 1 fn
+    u8 unk_1B8[0x368];
+    u8 m_520;  // +0x520, 1 fn
+    u8 unk_521[0xb];
+};
+
+// allocated with size 0x52c at 1 constructor call site(s) (32-bit layout)
+#if defined(__arm__)
+static_assert(sizeof(Unk_DllField_vtable_0010A998) == 0x52c, "object size from the allocation sites");
+#endif
+#endif
