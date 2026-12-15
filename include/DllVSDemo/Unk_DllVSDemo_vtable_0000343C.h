@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLVSDEMO_VTABLE_0000343C_H
 
 #include "types.h"
+#include "DllGts/Unk_DllGts_vtable_00020780.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllVSDemo_vtable_0000343C_Poly {
@@ -28,7 +29,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    u32 m_4;  // +0x4, 3 fn
+    Unk_DllGts_vtable_00020780 *m_4;  // +0x4, 3 fn
     Unk_DllVSDemo_vtable_0000343C_Poly *m_8;  // +0x8, 1 fn, slots called 0x0
     u8 unk_C[0x4];
     u32 m_10;  // +0x10, 2 fn

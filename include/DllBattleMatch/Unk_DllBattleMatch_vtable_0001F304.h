@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F304_H
 
 #include "types.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F080.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattleMatch_vtable_0001F304_Poly {
@@ -43,7 +44,7 @@ public:
     u8 m_49;  // +0x49, 1 fn
     u8 unk_4A[0xe];
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 2 fn
+    Unk_DllBattleMatch_vtable_0001F080 *m_5c;  // +0x5c, 2 fn
     u32 m_60;  // +0x60, 3 fn
     u8 unk_64[0xc];
     void * m_70;  // +0x70, 3 fn
