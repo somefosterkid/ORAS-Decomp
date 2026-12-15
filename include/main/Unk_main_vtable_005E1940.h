@@ -4,6 +4,17 @@
 #include "types.h"
 
 // The class and its fields are guesses: only the offsets are the game's.
+struct Unk_main_005E17F0_Entry {
+    s16 m_id;
+    u8 unk_2[4];
+};
+
+struct Unk_main_005E17F0_List {
+    u8 unk_0[0x10];
+    u32 m_count10;
+    Unk_main_005E17F0_Entry* m_entries14;
+};
+
 struct Unk_main_005E1940_Slot {
     void* m_object0;
     u8 unk_4[0xA8];
@@ -19,7 +30,7 @@ public:
     virtual void vf4();
     virtual s32 vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual struct Unk_main_005E17F0_List* vf7();
     u8 unk_4[8];
     u32 m_valueC;
     u32 m_value10;
