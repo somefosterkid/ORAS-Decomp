@@ -1,17 +1,5 @@
 #include "main/Unk_main_vtable_005E17F0.h"
 
-Unk_main_005E1940_Device* Unk_main_vtable_005E17F0::GetDevice() {
-    Unk_main_005E1940_Device* device = 0;
-    Unk_main_005E1940_Table* table = data_0062F818->m_table3C;
-    if (m_index20 < 0x14) {
-        Unk_main_005E1940_Entry* entry = table->m_entries[m_index20];
-        if (entry) device = entry->m_device20;
-    } else {
-        sub_00126174(0, 0, 0);
-    }
-    return device;
-}
-
 //! code.bin:0x00493448 sub_00493448
 void Unk_main_vtable_005E17F0::sub_00493448(const void* data) {
     u32 tmp = m_valid1C;
