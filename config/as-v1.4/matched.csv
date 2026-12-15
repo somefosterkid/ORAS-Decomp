@@ -8416,6 +8416,7 @@ code.bin:0x0016ACB8,sub_0016ACB8,src/main/unsorted/sub_0016ACB8.cpp,eee062f7bb65
 0x00177918,sub_00177918,src/main/unsorted/Twins.cpp,9947295a91a1d65b
 0x00177E04,sub_00177E04,src/main/generated/tiny_000.cpp,f730aae71438209b
 0x001781A8,sub_001781A8,src/main/generated/tiny_000.cpp,438e03914ee1c2bd
+0x00178338,sub_00178338,src/main/unsorted/Chunk177E0C.cpp,98ae48c57a5187ff
 0x001797E4,sub_001797E4,src/main/generated/tiny_000.cpp,e72d369e02749f99
 0x00179A88,sub_00179A88,src/main/generated/tiny_000.cpp,ccf08790e5c5671f
 0x00179C74,sub_00179C74,src/main/generated/tiny_000.cpp,748c0f6b323157e8
@@ -8427,6 +8428,8 @@ code.bin:0x00179D50,sub_00179D50,src/main/unsorted/sub_00179D50.cpp,53d1d22541e0
 0x0017C060,sub_0017C060,src/main/generated/tiny_000.cpp,2ec22ea9df88fb31
 0x0017CB98,sub_0017CB98,src/main/generated/tiny_000.cpp,ff49bee6743b1ba4
 0x0017CF34,sub_0017CF34,src/main/generated/tiny_000.cpp,2606ac72c5c7fc3b
+0x0017CF8C,sub_0017CF8C,src/main/unsorted/Chunk177E0C.cpp,564beba17180bf6c
+0x0017CFB0,sub_0017CFB0,src/main/unsorted/Chunk177E0C.cpp,0e9af87b9f57a485
 0x0017D690,sub_0017D690,src/main/unsorted/sub_0017D690.cpp,9c79ce74d5a77d97
 0x0017E418,sub_0017E418,src/main/generated/tiny_000.cpp,fe13ef7dfb57fc29
 0x0017E5C4,sub_0017E5C4,src/main/generated/tiny_000.cpp,d8f9d7a8b2e7571c
@@ -8436,6 +8439,10 @@ code.bin:0x00179D50,sub_00179D50,src/main/unsorted/sub_00179D50.cpp,53d1d22541e0
 0x0017FB54,sub_0017FB54,src/main/generated/tiny_000.cpp,332a33ac6bc1a3e1
 0x00180390,sub_00180390,src/main/generated/tiny_000.cpp,edbe34e8816b169e
 0x001803A4,sub_001803A4,src/main/generated/tiny_000.cpp,142e5c4a8d79bf05
+0x001805D8,_ZN15Unk_DirtyFloats6SetM38Ef,src/main/unsorted/Chunk177E0C.cpp,a5bf3a99c2f14dfd
+0x00180640,_ZN15Unk_DirtyFloats6SetM34Ef,src/main/unsorted/Chunk177E0C.cpp,e2149a5cae8e169f
+0x001806CC,_ZN15Unk_DirtyFloats6SetM30Ef,src/main/unsorted/Chunk177E0C.cpp,e51b4e02ea26db1d
+0x001807B8,_ZN15Unk_DirtyFloats6SetM28Ef,src/main/unsorted/Chunk177E0C.cpp,efc5b7627c07e7b0
 0x00180850,sub_00180850,src/main/generated/tiny_000.cpp,50cceefd18688d9d
 0x00180DA4,sub_00180DA4,src/main/generated/tiny_000.cpp,5adc59f77d3b26fc
 0x00180DB0,sub_00180DB0,src/main/generated/tiny_000.cpp,08012d979cd70be8
