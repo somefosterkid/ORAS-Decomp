@@ -5,17 +5,42 @@
 
 // Record returned by the table lookup f_DllBattle_00076BF0; only the read fields are named.
 struct Unk_DllBattle_Record {
-    u8 m_pad0[0xC];
+    u32 m_0;
+    u8 m_pad4[0xC - 4];
     u16 m_c;
     u16 m_e_pad;
     u16 m_10_pad;
     u16 m_12;
     u16 m_14;
-    u8 m_pad16[0x170 - 0x16];
+    u8 m_pad16[0x150 - 0x16];
+    u16 m_150;
+    u8 m_pad152[0x158 - 0x152];
+    u16 m_158;
+    u8 m_pad15a[0x160 - 0x15A];
+    u16 m_160;
+    u8 m_pad162[0x169 - 0x162];
+    u8 m_169;
+    u8 m_16a;
+    u8 m_pad16b;
+    u8 m_16c;
+    u8 m_16d;
+    u8 m_pad16e[2];
     u8 m_170;
+    u8 m_pad171[0x208 - 0x171];
+    u16 m_208;
 };
 
 struct Unk_DllBattle_Table;
+struct Unk_DllBattle_Record;
+u32 f_DllBattle_0007A934(Unk_DllBattle_Record* r, u32 which);
+u32 f_DllBattle_0007399C(Unk_DllBattle_Record* r);
+u32 f_DllBattle_0007A85C(Unk_DllBattle_Record* r);
+
+// Key plus operand pair read by the two-argument lookups.
+struct Unk_DllBattle_KeyVal {
+    u32 m_key;
+    u32 m_val;
+};
 Unk_DllBattle_Record* f_DllBattle_00076BF0(Unk_DllBattle_Table* t, u32 key);
 
 struct Unk_DllBattle_Pair {
@@ -53,6 +78,22 @@ struct Unk_DllBattle_Lookup {
     u16 get_12(const u32* p) const;
     u16 get_14(const u32* p) const;
     u8 get_170(const u32* p) const;
+    u16 get_150(const u32* p) const;
+    u16 get_158(const u32* p) const;
+    u16 get_160(const u32* p) const;
+    u8 get_16d(const u32* p) const;
+    bool nz_208(const u32* p) const;
+    bool flag_16c(const u32* p) const;
+    bool flag_169(const u32* p) const;
+    bool flag_16a(const u32* p) const;
+    u32 chk_11(const u32* p) const;
+    u32 chk_12(const u32* p) const;
+    bool is_399C(const u32* p) const;
+    bool not_399C(const u32* p) const;
+    bool not_85C_12(const u32* p) const;
+    bool not_chk_d(const u32* p) const;
+    u32 chk_val(const Unk_DllBattle_KeyVal* p) const;
+    bool eq_12(const Unk_DllBattle_KeyVal* p) const;
 };
 
 #endif
