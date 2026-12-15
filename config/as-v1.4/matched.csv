@@ -5484,7 +5484,9 @@ DllKawaigari:0x00013740,f_DllKawaigari_00013740,src/DllKawaigari/Small.cpp,aca46
 DllKawaigari:0x0001DE44,f_DllKawaigari_0001DE44,src/DllKawaigari/Slots.cpp,29c28b108ed426da
 DllKawaigari:0x0001DE80,f_DllKawaigari_0001DE80,src/DllKawaigari/Slots.cpp,090e9cda9b7e0277
 DllKawaigari:0x0001DECC,f_DllKawaigari_0001DECC,src/DllKawaigari/Slots.cpp,86ffeb92741e1e05
+DllKawaigari:0x0001DF04,f_DllKawaigari_0001DF04,src/DllKawaigari/Slots2.cpp,0f94223fbc17bdbf
 DllKawaigari:0x0001DF7C,f_DllKawaigari_0001DF7C,src/DllKawaigari/Slots.cpp,99604332a0bf8cd6
+DllKawaigari:0x00020148,f_DllKawaigari_00020148,src/DllKawaigari/Stats.cpp,6dd73a526d4f9e44
 DllKawaigari:0x000234DC,f_DllKawaigari_000234DC,src/DllKawaigari/Misc.cpp,080d30d2f5c1b375
 DllKawaigari:0x000234EC,f_DllKawaigari_000234EC,src/DllKawaigari/generated/tiny_000.cpp,97f03e15f9fe37ef
 DllKawaigari:0x00037B74,f_DllKawaigari_00037B74,src/DllKawaigari/generated/tiny_000.cpp,29fadf6d3f233e75
