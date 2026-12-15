@@ -11,7 +11,14 @@ struct Unk_DllBattle_Ctx2 {
 struct Unk_DllBattle_Ctx {
     u8 unk_0[0x38];
     Unk_DllBattle_Ctx2 *m_38;
+    u8 unk_3c[0x48];
+    u8 m_84[4];
+    u8 unk_88[0x78d];
+    u8 m_815;
+    bool FlagMatches(u32 f);
+    bool SlotUsed(u32 i);
 };
+struct Unk_DllBattle_SlotTable;
 Unk_DllBattle_Ctx2 *sub_0014E380();
 
 // Unknown polymorphic helper object (slot count guessed from the slots the battle controller calls).
@@ -127,7 +134,7 @@ public:
     virtual bool vf20();  // slot 20, DllBattle:000D2CD0; the return type is a guess from its code
     virtual void vf21();  // slot 21, DllBattle:0003A2E0
     virtual void vf22();  // slot 22, DllBattle:000D113C
-    virtual void vf23(u32 a1);  // slot 23, DllBattle:000D2D58; the parameters are a guess from its code (types too)
+    virtual u32 vf23(u32 a1);  // slot 23, DllBattle:000D2D58; the parameters are a guess from its code (types too)
     virtual u8 vf24();  // slot 24, DllBattle:000D10C4; the return type is a guess from its code
     virtual u8 vf25();  // slot 25, DllBattle:000D1F70; the return type is a guess from its code
     virtual void vf26();  // slot 26, DllBattle:000D2AC4
@@ -187,7 +194,7 @@ public:
     virtual void vf80(u32 a1, u32 a2, u32 a3);  // slot 80, DllBattle:0003C1F8; the parameters are a guess from its code (types too)
     virtual bool vf81();  // slot 81, DllBattle:000D2BC0; the return type is a guess from its code
     virtual void vf82();  // slot 82, DllBattle:00078E80
-    virtual void vf83();  // slot 83, DllBattle:0004E4F0
+    virtual u32 vf83();  // slot 83, DllBattle:0004E4F0
     virtual void vf84(u32 a1);  // slot 84, DllBattle:000D13D0; the parameters are a guess from its code (types too)
     virtual void vf85();  // slot 85, DllBattle:0003F93C
     virtual u8 vf86();  // slot 86, DllBattle:0003C1BC; the return type is a guess from its code
@@ -245,7 +252,7 @@ public:
     u32 field_8;  // +0x8, a guess: from 2 functions
     Unk_DllBattle_Ctx *field_C;  // +0xc, a guess: a pointer, from 58 functions
     void *field_10;  // +0x10, a guess: a pointer, from 6 functions
-    u32 field_14;  // +0x14, a guess: from 6 functions
+    Unk_DllBattle_SlotTable *field_14;  // +0x14
     u8 field_18;  // +0x18, a guess: from 2 functions
     u8 unk_19[0x3];  // +0x19: nothing seen to use it
     void *field_1C;  // +0x1c, a guess: a pointer, from 4 functions
