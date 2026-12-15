@@ -1,3 +1,4 @@
+//@flags: fpreg
 #include "DllKawaigari/Unk_DllKawaigari_vtable_000E1ED8.h"
 
 //! DllKawaigari:0x00037CE0 Unk_DllKawaigari_vtable_000E1ED8D0Ev
