@@ -27,7 +27,7 @@ DllEshop	41	41	648	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
 DllField	2893	2892	70348	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
-DllFieldDemo	17	17	432	0	0	0	0
+DllFieldDemo	19	19	636	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
 DllFieldEventEntranceIn	28	28	452	0	0	0	0
 DllFieldEventFishing	5	5	144	0	0	0	0
@@ -48,8 +48,8 @@ DllGts	240	240	5068	0	0	0	0
 DllHeading	20	20	336	0	0	0	0
 DllHologramMail	133	133	2004	0	0	0	0
 DllKawaigari	152	152	5532	0	0	0	0
-DllKawaigariArrange	9	9	292	0	0	0	0
-DllLangSelect	8	8	208	0	0	0	0
+DllKawaigariArrange	12	12	584	0	0	0	0
+DllLangSelect	11	11	532	0	0	0	0
 DllLiveCup	88	88	1084	0	0	0	0
 DllNumberInput	12	12	528	0	0	0	0
 DllNuts	19	19	332	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	28	28	624	0	0	0	0
 DllWazaOboe	35	35	544	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7635	7611	171628	0	24	0	0
+code.bin	7640	7616	172076	0	24	0	0
