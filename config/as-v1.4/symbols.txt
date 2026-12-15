@@ -126,3 +126,4 @@ _ZN27Unk_DllBattleVideoSave_Heap5SetupEjjjj = DllBattleVideoSave:0x000003D0  # u
 _ZN38Unk_DllBattleVideoSave_vtable_0000334CC2Ev = DllBattleVideoSave:0x000003C0  # unknown identity; import veneer
 _ZN33Unk_DllFieldEventSkatePipe_importC2Ev = DllFieldEventSkatePipe:0x00000288  # unknown identity; import veneer
 _ZN33Unk_DllFieldEventSkatePipe_importD2Ev = DllFieldEventSkatePipe:0x00000228  # unknown identity; import veneer
+_ZN26Unk_DllSangoZukan_Member28D1Ev = DllSangoZukan:0x000002B8  # import stub, member destructor

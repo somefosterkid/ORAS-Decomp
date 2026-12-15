@@ -13,7 +13,7 @@ DllColosseum	13	12	200	0	1	0	0
 DllCommWait	8	8	156	0	0	0	0
 DllCommendation	14	14	244	0	0	0	0
 DllConfig	9	9	152	0	0	0	0
-DllContest	135	135	1808	0	0	0	0
+DllContest	138	138	2000	0	0	0	0
 DllContestOhirome	74	74	888	0	0	0	0
 DllContestPhoto	22	22	232	0	0	0	0
 DllContestPortrait	4	4	148	0	0	0	0
@@ -46,7 +46,7 @@ DllGift	46	46	664	0	0	0	0
 DllGts	213	213	3220	0	0	0	0
 DllHeading	20	20	336	0	0	0	0
 DllHologramMail	129	129	1856	0	0	0	0
-DllKawaigari	97	97	1608	0	0	0	0
+DllKawaigari	107	107	2312	0	0	0	0
 DllKawaigariArrange	9	9	292	0	0	0	0
 DllLangSelect	8	8	208	0	0	0	0
 DllLiveCup	86	86	996	0	0	0	0
@@ -73,9 +73,9 @@ DllRandomTrade	29	29	464	0	0	0	0
 DllReport	20	20	248	0	0	0	0
 DllSangoIntro	36	36	976	0	0	0	0
 DllSangoStaffroll	25	25	636	0	0	0	0
-DllSangoZukan	137	137	3404	0	0	0	0
+DllSangoZukan	158	158	4984	0	0	0	0
 DllSecretBaseQR	44	44	552	0	0	0	0
-DllSequence	526	526	5780	0	0	0	0
+DllSequence	567	567	8976	0	0	0	0
 DllShinkaDemo	11	11	296	0	0	0	0
 DllSkyTrip	39	39	536	0	0	0	0
 DllSparring	91	91	1196	0	0	0	0
