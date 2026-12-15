@@ -3,7 +3,9 @@
 
 // Battle party member record (guessed layout).
 struct Btl_Mon {
-    u8 m_unk00[0x12];
+    u8 m_unk00[0xC];
+    u16 m_0C;
+    u8 m_unk0E[4];
     u16 m_12;
 };
 
@@ -22,4 +24,12 @@ struct Btl_Rec38 {
 struct Btl_Cmd {
     u8 m_unk00[4];
     u8 m_04;
+};
+
+// Pending-request record: flag + value (guessed).
+struct Btl_Pending {
+    u32 m_flag;
+    u32 m_value;
+
+    void Fire(u32 ctx);
 };
