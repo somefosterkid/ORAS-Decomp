@@ -2,35 +2,35 @@
 #define UNK_MAIN_VTABLE_005DE798_H
 
 #include "types.h"
+#include "Unk_VfObj7.h"
 
-// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
-// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
-// from what the code does with them (loaded and dereferenced; the class of the function called with it).
-
-struct Unk_main_vtable_005DE798 {
-    virtual ~Unk_main_vtable_005DE798();   // slots 0 and 1
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+// Slots: vf0 = D1, vf1 = D0 (deleting). Layout known only at the fields used by the matched bodies.
+class Unk_main_vtable_005DE798 {
+public:
+    virtual ~Unk_main_vtable_005DE798();
+    virtual void vf1();
+    virtual u32 vf2(u32 count);
+    virtual u32 vf3();
+    virtual u32 vf4(u32 count);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
 
-    u8 unk_4[0xc];
-    void* m_10;   // +0x10 [ldr]
-    u8 unk_14[0x8];
-    void* m_1c;   // +0x1c [ldr]
-    u8 unk_20[0x8];
-    void* m_28;   // +0x28 [ldr,str]
-    void* m_2c;   // +0x2c [ldr,str]
-    u8 unk_30[0xc];
-    void* m_3c;   // +0x3c [ldr]
-    void* m_40;   // +0x40 [ldr]
-    void* m_44;   // +0x44 [ldr]
-    u8 unk_48[0x4];
-    u16 m_4c;   // +0x4c [strh]
-    u16 m_4e;   // +0x4e [strh]
+    u8 m_04[0x0c];
+    void* m_10;
+    u8 m_14[0x08];
+    void* m_1c;
+    u8 m_20[0x08];
+    void* m_28;
+    void* m_2c;
+    u8 m_30[0x0c];
+    Unk_VfObj7* m_3c;
+    void* m_40;
+    void* m_44;
+    u8 m_48[0x04];
+    u16 m_4c;
+    u16 m_4e;
 };
 
 #endif

@@ -1,8 +1,25 @@
 #include "types.h"
-#include "main/AutoportTyped1.h"
+#include "main/Unk_Obj22.h"
+#include "main/Unk_Holder94.h"
+#include "main/Unk_Holder9c.h"
+#include "main/Unk_Loop3Owner.h"
+#include "main/Unk_SlotOwner.h"
+#include "main/Unk_TwoFlags.h"
+#include "main/Unk_ByteAt5204.h"
+#include "main/Unk_CountsReady.h"
+#include "main/Unk_BigSlot.h"
+#include "main/Unk_CounterC4.h"
+#include "main/Unk_Entry47.h"
+#include "main/Unk_EntryHolder.h"
+#include "main/Unk_PickTable.h"
+#include "main/Unk_Rec228.h"
+#include "main/Unk_RecList.h"
+#include "main/Unk_ModeHolder.h"
+#include "main/Unk_ModeBytes.h"
+#include "main/Unk_Sink29.h"
 
 extern "C" void sub_main_004719A4(Unk_Loop3Owner *o, u32 a, s32 i);
-extern "C" void sub_main_00419AEC(Unk_Counter *c);
+extern "C" void sub_main_00419AEC(Unk_CounterC4 *c);
 extern "C" void sub_main_003A67B0();
 extern "C" void sub_main_003917D0(void *a, u32 b);
 extern "C" void sub_main_0038CFB8(void *a, u32 b, u32 c);
@@ -111,7 +128,7 @@ extern "C" u32 sub_main_004E7130(Unk_BigSlot *b)
 }
 
 //! 0x00419930 sub_main_00419930
-extern "C" void sub_main_00419930(Unk_Counter *c)
+extern "C" void sub_main_00419930(Unk_CounterC4 *c)
 {
     sub_main_003A67B0();
     if (!c->m_unkc4) {

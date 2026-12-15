@@ -1,5 +1,6 @@
 #include "Vec3.h"
 #include "types.h"
+#include "nw/lyt/Pane.h"
 
 extern "C" void* sub_00323038(void* obj);
 extern "C" void* sub_00339844(void* obj);
@@ -11,47 +12,6 @@ namespace lyt {
 
 // Reversed from nw::lyt::{Pane, Layout, Window, Picture} (0x00322628..0x003269DC).
 // Field and method names follow NintendoWare Layout conventions; offsets are the game's.
-
-struct Pane {
-    u8 m_pad4[0x24];  // vptr at +0x00
-    Vec3 m_translate; // +0x28..+0x33
-    u8 m_pad34[0x80];
-    u8 m_alpha;       // +0xB4
-    u8 m_padB5[2];
-    u8 m_flag;        // +0xB7
-
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual void Slot0C();
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual void Slot18();
-    virtual void Slot1C();
-    virtual void SetColorElementImpl(u32 idx, u8 val);                // +0x20
-    virtual void Slot24();
-    virtual void Slot28();
-    virtual void Slot2C();
-    virtual void Slot30();
-    virtual void Slot34();
-    virtual void Slot38();
-    virtual void CalculateMtx(void* drawInfo);                        // +0x3C
-    virtual void Slot40();
-    virtual void BindAnimation(void* anim, bool bRecur, bool bDis);   // +0x44
-    virtual void Slot48();
-    virtual void UnbindAnimation(void* anim, bool bRecur);            // +0x4C
-    virtual void Slot50();
-    virtual void Slot54();
-    virtual void Slot58();
-    virtual void Slot5C();
-    virtual void SetAnimationEnable(void* anim, bool en, bool bRec);  // +0x60
-    virtual void Slot64();
-    virtual void Draw(void* drawInfo);                                // +0x68
-
-    void SetTranslate(const Vec3* v);
-    void SetColorElement(u32 idx, u8 val);
-    void UnbindAnimationOne(bool bRecur);
-};
 
 struct Vec2 {
     f32 x;

@@ -1,3 +1,4 @@
+//@flags: fpreg
 #include "Unk_main_vtable_005DF8C0.h"
 #include "Unk_PoolAlloc.h"
 
