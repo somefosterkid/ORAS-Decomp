@@ -87,3 +87,4 @@ u32 f_DllField_00056020(void* self, const FieldScriptArgs* args)
         sub_00463F0C(&ref->m_world->m_part1FFF8, i, 0, 0);
     return 1;
 }
+// unmatched: 0004B8E4 (word load scheduled before the last sub_003FE92C call)
