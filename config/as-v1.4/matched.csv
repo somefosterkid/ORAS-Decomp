@@ -831,6 +831,8 @@ where,symbol,source,key
 0x001F7BE4,sub_001F7BE4,src/main/generated/tiny_000.cpp,a94d62ea077555e2
 0x001F7CA8,sub_001F7CA8,src/main/generated/tiny_000.cpp,404093c18a794193
 0x001F7CAC,sub_001F7CAC,src/main/generated/tiny_000.cpp,4856334e07318135
+0x001F7CB0,_ZN16Unk_main_Owner044FreeEv,src/main/Unk_main_Owner04.cpp,8c4e53261c4e6f50
+0x001F7CD8,_ZN16Unk_main_Owner04D1Ev,src/main/Unk_main_Owner04.cpp,c742758edbf32656
 0x001F7D50,sub_001F7D50,src/main/generated/tiny_000.cpp,4bfaac207f8d1d4e
 0x001F9430,sub_001F9430,src/main/generated/tiny_000.cpp,6eece997babe2a4c
 0x001F95C8,sub_001F95C8,src/main/generated/tiny_000.cpp,9dfecb5cb1538a75
@@ -910,12 +912,14 @@ where,symbol,source,key
 0x002069BC,sub_002069BC,src/main/generated/family_008.cpp,eb233549480f5804
 0x002069D4,sub_002069D4,src/main/generated/tiny_000.cpp,5cf22437f35e8019
 0x00206A3C,sub_00206A3C,src/main/SubObjForwarders.cpp,c1d96535fc0c6675
+0x00206A54,_ZNK19Unk_main_IdHolder0C9MatchesIdEPK17Unk_main_IdRecord,src/main/Unk_main_Holder0C.cpp,f0a56eea07ea4de1
 0x00206A6C,sub_00206A6C,src/main/DeletingDtorsG6w48.cpp,5f3b2e731c57d690
 0x002078AC,sub_002078AC,src/main/generated/family_008.cpp,3fd5a44b35704eca
 0x002078C4,sub_002078C4,src/main/generated/tiny_000.cpp,3bbfb6e0864fc03d
 0x0020797C,sub_0020797C,src/main/unsorted/sub_0020797C.cpp,8388e8fedcd5dc6f
 0x00207A20,sub_00207A20,src/main/generated/family_008.cpp,fddda4bf5935b0ff
 0x00207A38,sub_00207A38,src/main/generated/tiny_000.cpp,52e33727cd203715
+0x00207A6C,_ZN17Unk_main_Holder0C6IsIdleEj,src/main/Unk_main_Holder0C.cpp,9806948e1ff27e95
 0x0020A240,sub_0020A240,src/main/unsorted/sub_0020A240.cpp,b9331992c703b8f3
 0x0020A5A0,sub_0020A5A0,src/main/unsorted/sub_0020A5A0.cpp,596f3afe95eeabd7
 0x0020ACD0,sub_0020ACD0,src/main/unsorted/sub_0020ACD0.cpp,020bbda234002671
