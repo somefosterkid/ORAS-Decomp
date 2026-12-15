@@ -3653,6 +3653,10 @@ where,symbol,source,key
 0x00431078,sub_00431078,src/main/gflnet/Wireless.cpp,fc18e3bf4878e0ef
 0x00431FCC,sub_00431FCC,src/main/gflnet/Wireless.cpp,28ca5a46fd4a7976
 0x00431FE0,sub_00431FE0,src/main/gflnet/Wireless.cpp,ca7ab06e395d489a
+0x00430E68,24Unk_main_vtable_005DFFBCD0Ev,src/main/vtables/Dtors_g6w51.cpp,c413b38e23094d64
+0x00430E98,24Unk_main_vtable_005DFFBCD1Ev,src/main/vtables/Dtors_g6w51.cpp,cce0cb04c63e99ff
+0x004408E0,24Unk_main_vtable_005E03F4D1Ev,src/main/vtables/Dtors_g6w51.cpp,389830278decd785
+0x00442AF4,24Unk_main_vtable_005E0504D1Ev,src/main/vtables/Dtors_g6w51.cpp,f311a7e780aed037
 0x00433AE8,_ZN6netapp10validation12IsHangulCharEj,src/main/netapp/PokemonValidation.cpp,f79946f425ef8c73
 0x00433B18,_ZN6netapp10validation12IsHangulJamoEj,src/main/netapp/PokemonValidation.cpp,4cf423da46e6b03c
 0x00433CB4,_ZN6netapp10validation17PokemonValidation6CancelEv,src/main/netapp/PokemonValidation.cpp,9f68ff02b63f8853
