@@ -2237,6 +2237,8 @@ where,symbol,source,key
 0x002E11E4,sub_002E11E4,src/main/unsorted/sub_002E11E4.cpp,44bba504eea2c094
 0x002E1920,sub_002E1920,src/main/generated/tiny_002.cpp,5fc534811bbc4933
 0x002E1928,sub_002E1928,src/main/generated/tiny_003.cpp,c28dedb6aedb51c3
+0x002E22F4,_Z12sub_002E22F4P11Unk_U32PairPKS_,src/main/unsorted/PairCopies_g6w117.cpp,5ec0691562e74cd4
+0x002E247C,_ZN10Unk_Pair087SetPairEPK11Unk_U32Pair,src/main/unsorted/PairCopies_g6w117.cpp,2cbefc5231c9ca8d
 0x002E2C3C,sub_002E2C3C,src/main/unsorted/sub_002E2C3C.cpp,7bf8d605fa3e6f5b
 0x002E2C44,Unk_main_vtable_005DB3C0D0Ev,src/main/unsorted/Structors.cpp,c16198ef7e2688b3
 0x002E2C54,Unk_main_vtable_005DB3C0D2Ev,src/main/unsorted/Structors.cpp,07af6cbc9e516932
