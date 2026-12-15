@@ -25,7 +25,7 @@ DllDialogCommon	20	20	448	0	0	0	0
 DllEggDemo	9	9	236	0	0	0	0
 DllEshop	41	41	648	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	2886	2886	69816	0	0	0	0
+DllField	2889	2889	70020	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	17	17	432	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -91,7 +91,7 @@ DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
 DllTitle	98	98	1836	0	0	0	0
-DllTownmap	78	78	1084	0	0	0	0
+DllTownmap	79	79	1268	0	0	0	0
 DllTradeDemo	9	9	236	0	0	0	0
 DllTradelist	40	40	868	0	0	0	0
 DllTrainerCase	42	42	736	0	0	0	0
