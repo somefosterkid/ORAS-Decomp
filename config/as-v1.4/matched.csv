@@ -968,6 +968,7 @@ where,symbol,source,key
 0x00216A04,sub_00216A04,src/main/HookedDeletes.cpp,d70eb3d1a1d061f1
 0x00216A1C,sub_00216A1C,src/main/generated/tiny_001.cpp,52b5d4123f4913cd
 0x00216AA8,sub_00216AA8,src/main/generated/tiny_001.cpp,39bd004c68680990
+0x00217304,sub_00217304,src/main/SmallHelpersG6w94.cpp,86b1a02494d9dd52
 0x00217618,sub_00217618,src/main/generated/tiny_001.cpp,26e1a9948cfb3304
 0x0021761C,sub_0021761C,src/main/generated/tiny_001.cpp,44f307944be67b6b
 0x00217890,_ZN24Unk_main_vtable_005D59AC5ResetEv,src/main/Unk_main_vtable_005D59AC_Reset.cpp,a364aa1f7abac67c
@@ -1011,6 +1012,7 @@ where,symbol,source,key
 0x0021BB18,sub_0021BB18,src/main/unsorted/sub_0021BB18.cpp,a3922e54691de8a1
 0x0021BB20,sub_0021BB20,src/main/unsorted/sub_0021BB20.cpp,cf6b1dccd35bf9a4
 0x0021BD30,sub_0021BD30,src/main/generated/tiny_001.cpp,b1a52d13265526b3
+0x0021BD3C,_ZN14Unk_ModeSwitch7SetModeEii,src/main/Unk_ModeSwitch.cpp,b24254661eb36816
 0x0021BD78,sub_0021BD78,src/main/unsorted/sub_0021BD78.cpp,03dc91097ec03087
 0x0021C270,sub_0021C270,src/main/unsorted/sub_0021C270.cpp,fb07c4af40a15390
 0x0021C5A8,sub_0021C5A8,src/main/generated/tiny_001.cpp,b36a9d6e77431f4b
@@ -1096,6 +1098,8 @@ where,symbol,source,key
 0x002370A4,sub_002370A4,src/main/generated/tiny_001.cpp,56b5875cb8879c40
 0x002370A8,sub_002370A8,src/main/unsorted/sub_002370A8.cpp,bd7f50ee338915d9
 0x002370B0,sub_002370B0,src/main/ArgSwap.cpp,8994b5c821a83f32
+0x002372E4,_ZN24Unk_main_vtable_005D4E9012sub_002372E4Ev,src/main/Unk_main_vtable_005D4E90.cpp,564412d63cc1683e
+0x00237340,_ZN24Unk_main_vtable_005D4E9012sub_00237340Ev,src/main/Unk_main_vtable_005D4E90.cpp,c80cfa65c8073379
 0x00237648,sub_00237648,src/main/unsorted/g6w54_c.cpp,625f7863251a799e
 0x00237940,sub_00237940,src/main/generated/tiny_001.cpp,c8cff7db9648f251
 0x00237B28,_ZN24Unk_main_vtable_005D6470C2Eh,src/main/g6w61/Vt6470.cpp,4fe9bd575dea36ab
