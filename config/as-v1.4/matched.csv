@@ -3302,10 +3302,10 @@ where,symbol,source,key
 0x00372980,sub_00372980,src/main/unsorted/sub_00372980.cpp,aabc12b22a24cf32
 0x00372988,sub_00372988,src/main/unsorted/sub_00372988.cpp,fd1ddfa679e7971e
 0x00372990,sub_00372990,src/main/generated/tiny_002.cpp,7fd7072f7a828d8c
-0x00372994,_ZN3gfl3grp3g3d10H3dCommand13WriteCommand0Ejjjj,src/main/gfl/grp/g3d/H3dCommand.cpp,1b9ef9e290cb6143
-0x003729B4,_ZN3gfl3grp3g3d10H3dCommand13WriteCommand1Ejjjj,src/main/gfl/grp/g3d/H3dCommand.cpp,322701cf9c84d33d
-0x003729D4,_ZN3gfl3grp3g3d10H3dCommand10EndCommandEv,src/main/gfl/grp/g3d/H3dCommand.cpp,df307e3f8d385d98
-0x00372A5C,_ZN3gfl3grp3g3d10H3dCommand10SetEnabledEb,src/main/gfl/grp/g3d/H3dCommand.cpp,ad100b243e4f3d0d
+0x00372994,_ZN3gfl3grp3g3d10H3dCommand13WriteCommand0Ejjjj,src/main/gfl/grp/g3d/H3dCommand.cpp,360153868a93efba
+0x003729B4,_ZN3gfl3grp3g3d10H3dCommand13WriteCommand1Ejjjj,src/main/gfl/grp/g3d/H3dCommand.cpp,afdd9a2b47394b8f
+0x003729D4,_ZN3gfl3grp3g3d10H3dCommand10EndCommandEv,src/main/gfl/grp/g3d/H3dCommand.cpp,3e990a5b898f677a
+0x00372A5C,_ZN3gfl3grp3g3d10H3dCommand10SetEnabledEb,src/main/gfl/grp/g3d/H3dCommand.cpp,6c4a385afeccfbf7
 0x00372B0C,sub_00372B0C,src/main/generated/tiny_002.cpp,652be4e0e7110344
 0x00372C10,sub_00372C10,src/main/generated/tiny_002.cpp,ebff1de5018d0360
 0x003742EC,Unk_main_vtable_005DDA0CD1Ev,src/main/unsorted/Unk_main_vtable_005DDA0C.cpp,faf39b8dbdb72d6a
@@ -3315,7 +3315,7 @@ where,symbol,source,key
 0x00374F48,sub_00374F48,src/main/generated/tiny_002.cpp,b8332f08b8c1c643
 0x00374F5C,sub_00374F5C,src/main/generated/tiny_002.cpp,eb3b19818d5fa38d
 0x00374F60,sub_00374F60,src/main/generated/tiny_002.cpp,8f248dad109f1fe9
-0x00375A8C,_ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv,src/main/gfl/grp/g3d/H3dCommand.cpp,a5076a4360287b02
+0x00375A8C,_ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv,src/main/gfl/grp/g3d/H3dCommand.cpp,8f7a68a3063e8388
 0x00375B58,sub_00375B58,src/main/generated/tiny_002.cpp,5783669bbbe03149
 0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,6962746fe0a10379
 0x00376890,sub_00376890,src/main/generated/tiny_002.cpp,8e60e9760900056e
@@ -17180,8 +17180,11 @@ DllUSPokecen:0x000002AC,f_DllUSPokecen_000002AC,src/DllUSPokecen/unsorted/f_DllU
 DllUSPokecen:0x000002B4,f_DllUSPokecen_000002B4,src/DllUSPokecen/unsorted/f_DllUSPokecen_000002B4.cpp,f154483feb2c671e
 DllUSPokecen:0x000002BC,f_DllUSPokecen_000002BC,src/DllUSPokecen/generated/tiny_000.cpp,05fb23ca33edfaa4
 DllUSPokecen:0x000002C0,f_DllUSPokecen_000002C0,src/DllUSPokecen/unsorted/f_DllUSPokecen_000002C0.cpp,9bf32d573deaecd2
-DllUSPokecen:0x00000800,_ZN32Unk_DllUSPokecen_vtable_000010947SetFlagEi,src/DllUSPokecen/Unk_DllUSPokecen_vtable_00001094.cpp,dfaf360041d3b433
-DllUSPokecen:0x00000ABC,_ZN32Unk_DllUSPokecen_vtable_0000109411IsFlagClearEi,src/DllUSPokecen/Unk_DllUSPokecen_vtable_00001094.cpp,6268b54e6ea21582
+DllUSPokecen:0x000003E8,_ZN32Unk_DllUSPokecen_vtable_000010943vf8Ev,src/DllUSPokecen/fpreg/Unk_DllUSPokecen_vtable_00001094.cpp,fa6db72740806dcc
+DllUSPokecen:0x00000800,_ZN32Unk_DllUSPokecen_vtable_000010947SetFlagEi,src/DllUSPokecen/Unk_DllUSPokecen_vtable_00001094.cpp,0e5503655871a5ba
+DllUSPokecen:0x000009FC,Unk_DllUSPokecen_vtable_00001094D0Ev,src/DllUSPokecen/fpreg/Unk_DllUSPokecen_vtable_00001094.cpp,ae5c3186c8411eff
+DllUSPokecen:0x00000A5C,Unk_DllUSPokecen_vtable_00001094D1Ev,src/DllUSPokecen/fpreg/Unk_DllUSPokecen_vtable_00001094.cpp,2abb3cf49a279205
+DllUSPokecen:0x00000ABC,_ZN32Unk_DllUSPokecen_vtable_0000109411IsFlagClearEi,src/DllUSPokecen/Unk_DllUSPokecen_vtable_00001094.cpp,18f6efcb8d1b40b5
 DllUSPokecen:0x00000AF8,f_DllUSPokecen_00000AF8,src/DllUSPokecen/unsorted/f_DllUSPokecen_00000AF8.cpp,28f429587662e60f
 DllUSR113:0x00000288,f_DllUSR113_00000288,src/DllUSR113/generated/tiny_000.cpp,c1186b88de97786e
 DllUSR113:0x0000028C,f_DllUSR113_0000028C,src/DllUSR113/unsorted/f_DllUSR113_0000028C.cpp,2cfe45e0daba5d97
