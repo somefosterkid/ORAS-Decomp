@@ -16,7 +16,9 @@ public:
     virtual ~Unk_DllBag_vtable_00015C68();  // slots 4,5 (D1,D0), DllBag:00011D98
     u8 unk_4[0x4];
     void *m_8;  // +0x8, 5 fn
-    u8 unk_C[0x30];
+    u8 unk_C[0x2c];
+    u16 m_38;  // typeinfer: +0x38, 1 fn
+    u8 unk_3A[0x2];
     u32 m_3c;  // +0x3c, 2 fn
     u8 unk_40[0x18];
     void *m_58;  // +0x58, 2 fn

@@ -12,6 +12,9 @@ struct Unk_main_vtable_005DC1C4_Target {
 
 struct Unk_main_vtable_005DC1C4 {
     virtual ~Unk_main_vtable_005DC1C4();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
     Unk_main_vtable_005DC1C4_Target* m_target04;
     u8 unk_8[0x4c];
     u8 m_active54;

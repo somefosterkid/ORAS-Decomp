@@ -35,6 +35,7 @@ struct Unk_DllField_ReleaseHolder {
 class Unk_DllField_vtable_00106DFC {
 public:
     virtual ~Unk_DllField_vtable_00106DFC();
+    virtual void vf5();
     void ReleaseOwned()
     {
         m_owned.Reset();

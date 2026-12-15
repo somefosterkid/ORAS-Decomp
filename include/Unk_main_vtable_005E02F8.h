@@ -8,6 +8,9 @@
 class Unk_main_vtable_005E02F8 {
 public:
     virtual ~Unk_main_vtable_005E02F8();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
 
     u8 m_pad4[8];
     void* m_c;

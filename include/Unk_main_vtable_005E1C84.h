@@ -1,0 +1,31 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_MAIN_VTABLE_005E1C84_H
+#define INCLUDE_UNK_MAIN_VTABLE_005E1C84_H
+
+#include "types.h"
+
+
+// module code.bin; vtable of 6 slots
+class Unk_main_vtable_005E1C84 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
+    virtual void vf4(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8);  // slot 4 (parameters: lower bound from code)
+    virtual void vf5();  // slot 5
+    s8 m_4;  // +0x4, 2 fn
+    u8 unk_5[0x7];
+    u32 m_c;  // +0xc, 2 fn
+    u32 m_10;  // +0x10, 4 fn
+    u8 unk_14[0x14];
+    f32 m_28;  // +0x28, 1 fn
+    u8 unk_2C[0x10];
+    u8 m_3c;  // +0x3c, 1 fn
+    u8 unk_3D[0x3];
+    u32 m_40;  // +0x40, 1 fn
+    u32 m_44;  // +0x44, 2 fn
+};
+
+// 32-bit layout: at least 0x48 bytes (highest member seen); allocation sites disagree or are absent
+#endif

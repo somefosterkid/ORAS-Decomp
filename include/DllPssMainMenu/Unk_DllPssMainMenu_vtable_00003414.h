@@ -44,10 +44,17 @@ public:
     virtual void vf15();  // slot 15, DllPssMainMenu:00001A58
     u8 unk_4[0xc];
     u32 m_10;  // +0x10, 2 fn
-    u8 unk_14[0x44];
+    u8 unk_14[0x18];
+    u8 m_2c;  // typeinfer: +0x2c, 2 fn
+    u8 m_2d;  // typeinfer: +0x2d, 4 fn
+    u8 unk_2E[0x2a];
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 3 fn
-    u8 unk_60[0x14];
+    u8 unk_60[0x5];
+    u8 m_65;  // typeinfer: +0x65, 1 fn
+    u8 m_66;  // typeinfer: +0x66, 1 fn
+    u8 unk_67[0x9];
+    f32 m_70;  // typeinfer: +0x70, 1 fn
     u32 m_74;  // +0x74, 2 fn
     Unk_DllPssMainMenu_vtable_00003414_Poly *m_78;  // +0x78, 4 fn, slots called: 0x4
     u8 m_7c;  // +0x7c, 3 fn

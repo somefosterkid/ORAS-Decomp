@@ -36,7 +36,18 @@ public:
     virtual void vf12(u32 a1);  // slot 12, DllTownmap:0000414C; parameters: lower bound from its code
     u8 unk_4[0x4];
     Unk_DllTownmap_vtable_0000F2E0_Poly *m_8;  // +0x8, 1 fn, slots called: 0x4
-    u8 unk_C[0x68];
+    u8 unk_C[0x4];
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u8 unk_14[0x18];
+    u8 m_2c;  // typeinfer: +0x2c, 2 fn
+    u8 m_2d;  // typeinfer: +0x2d, 4 fn
+    u8 unk_2E[0x2e];
+    u32 m_5c;  // typeinfer: +0x5c, 1 fn
+    u8 unk_60[0x5];
+    u8 m_65;  // typeinfer: +0x65, 1 fn
+    u8 m_66;  // typeinfer: +0x66, 1 fn
+    u8 unk_67[0x9];
+    f32 m_70;  // typeinfer: +0x70, 1 fn
     u32 m_74;  // +0x74, 2 fn
     u8 unk_78[0x4];
     u8 m_7c;  // +0x7c, 2 fn
