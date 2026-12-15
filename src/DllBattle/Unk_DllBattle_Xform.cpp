@@ -24,30 +24,6 @@ void Unk_DllBattle_Xform::SetVec1C(f32 x, f32 y, f32 z) {
     m_dirty4C = 1;
 }
 
-//! DllBattle:0x000134E8 _ZN19Unk_DllBattle_Xform9FillVec34Ef
-void Unk_DllBattle_Xform::FillVec34(f32 v) {
-    m_vec34.x = v;
-    m_vec34.y = v;
-    m_vec34.z = v;
-    m_dirty4C = 1;
-}
-
-//! DllBattle:0x000132AC _ZN19Unk_DllBattle_Xform9FillVec40Ef
-void Unk_DllBattle_Xform::FillVec40(f32 v) {
-    m_vec40.x = v;
-    m_vec40.y = v;
-    m_vec40.z = v;
-    m_dirty4C = 1;
-}
-
-//! DllBattle:0x00013550 _ZN19Unk_DllBattle_Xform10ScaleVec34Ef
-void Unk_DllBattle_Xform::ScaleVec34(f32 s) {
-    m_vec34.x *= s;
-    m_vec34.y *= s;
-    m_vec34.z *= s;
-    m_dirty4C = 1;
-}
-
 //! DllBattle:0x00013580 _ZN19Unk_DllBattle_Xform10ScaleVec34Efff
 void Unk_DllBattle_Xform::ScaleVec34(f32 x, f32 y, f32 z) {
     m_vec34.x *= x;

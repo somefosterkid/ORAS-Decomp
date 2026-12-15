@@ -21,9 +21,6 @@ public:
     void SetVec10(f32 x, f32 y, f32 z);
     void SetVec1C(f32 x, f32 y, f32 z);
     void SetVec34(f32 x, f32 y, f32 z);
-    void FillVec34(f32 v);
-    void FillVec40(f32 v);
-    void ScaleVec34(f32 s);
     void ScaleVec34(f32 x, f32 y, f32 z);
     void ScaleVec34(const Unk_DllBattle_Vec3 *s);
 };
