@@ -20,6 +20,8 @@ public:
     u8 m_flag;  // +0x5
     u8 m_unk6[0x12a];
     Unk_main_vtable_005DC668_Node *m_head;  // +0x130
+
+    void sub_00333174();
 };
 
 #endif
