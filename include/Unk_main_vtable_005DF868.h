@@ -1,18 +1,11 @@
 #ifndef UNK_MAIN_VTABLE_005DF868_H
 #define UNK_MAIN_VTABLE_005DF868_H
 
-#include "types.h"
-#include "Unk_Releasable.h"
+#include "Unk_main_vtable_005DF66C.h"
 
-// The class and its fields are guesses.
-struct Unk_main_vtable_005DF868 {
+// Same layout as Unk_main_vtable_005DF66C; its own destructor adds nothing.
+struct Unk_main_vtable_005DF868 : Unk_main_vtable_005DF66C {
     virtual ~Unk_main_vtable_005DF868();
-
-    Unk_Releasable** m_04;
-    void* m_08;
-    u8 unk_0c[8];
-    void* m_14;
-    u32 m_18;
 };
 
 #endif

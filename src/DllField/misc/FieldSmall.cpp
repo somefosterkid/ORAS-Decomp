@@ -13,13 +13,13 @@ void f_DllField_0007AFC4(FieldPair6* dst, const FieldPair6* src)
     dst->m_04 = src->m_04;
 }
 
-// unmatched (struct copy / reg order)
-// f_DllField_00068484
+//! DllField:0x00068484 f_DllField_00068484
 void f_DllField_00068484(const FieldObj20* obj, FieldCmdOut* out)
 {
-    out->m_08 = obj->m_20;
-    out->m_00 = 0;
+    u32 v = obj->m_20;
     out->m_04 = 1;
+    out->m_00 = 0;
+    out->m_08 = v;
 }
 
 //! DllField:0x000582D0 f_DllField_000582D0
