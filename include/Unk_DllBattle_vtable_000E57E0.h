@@ -228,6 +228,7 @@ public:
     void f_000478B8();
     void f_00047858();
     bool f_0003A284();
+    bool f_00039EB4();
     void f_00047CA8(u8 idx);
     void f_00045900(u8 idx, int a);
     bool f_000473C0();
