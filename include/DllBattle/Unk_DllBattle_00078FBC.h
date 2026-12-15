@@ -127,6 +127,7 @@ struct Unk_DllBattle_Lookup {
     bool not_399C(const u32* p) const;
     bool not_85C_12(const u32* p) const;
     bool not_chk_d(const u32* p) const;
+    bool noSlot7(const Unk_DllBattle_KeyVal* p) const;
     bool slot7(const Unk_DllBattle_KeyVal* p) const;
     bool is_chk_d(const u32* p) const;
     bool bitB(const Unk_DllBattle_KeyVal* p) const;

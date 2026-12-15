@@ -14,6 +14,8 @@ struct Unk_DllBattle_ArgCtx {
 struct Unk_DllBattle_FxTarget {
     u8 m_pad0[0x1fc];
     float m_1fc;
+    u8 m_200;
+    u8 m_201;
 };
 
 struct Unk_DllBattle_FxLink {
@@ -35,6 +37,8 @@ void sub_003C4E88(Unk_DllBattle_ArgReader* r, u32* out, u32 n);
 void sub_003C4F88(Unk_DllBattle_ArgReader* r, float* out, u32 n);
 void sub_00111AF4(void* p, u32 a, float f);
 void sub_00111B68(void* p, u32 a, float f);
+u32 f_DllBattle_0007466C(Unk_DllBattle_FxObj* o, u32 v, u32 a, u32 b);
+void f_DllBattle_00059258(Unk_DllBattle_FxObj* o, u32 r, u32 a, u32 b);
 void sub_0014D580(void* p, u32 v);
 void f_DllBattle_0005CCDC(Unk_DllBattle_FxObj* o, bool a, bool b);
 void f_DllBattle_0007C0D8(Unk_DllBattle_FxObj* o, const float* v);
@@ -46,6 +50,8 @@ struct Unk_DllBattle_ArgReader {
     void argVec(Unk_DllBattle_FxObj* o);
     void argLinkF1(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
     void argLinkF2(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argFlags2(Unk_DllBattle_FxObj* o);
+    void argLookup(Unk_DllBattle_FxObj* o);
     void argLink(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
 };
 

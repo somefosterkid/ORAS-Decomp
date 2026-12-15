@@ -76,3 +76,21 @@ void Unk_DllBattle_ArgReader::argLinkF2(Unk_DllBattle_FxObj* o, const Unk_DllBat
         sub_00111B68(l2->m_8, w, f);
     }
 }
+
+//! DllBattle:0x0008C9B0 ArgReader9argFlags2
+void Unk_DllBattle_ArgReader::argFlags2(Unk_DllBattle_FxObj* o) {
+    u32 a;
+    u32 b;
+    sub_003C4E88(this, &a, 1);
+    sub_003C4E88(this, &b, 1);
+    o->m_2b0->m_200 = a != 0;
+    o->m_2b0->m_201 = b != 0;
+}
+
+//! DllBattle:0x0007F230 ArgReader9argLookup
+void Unk_DllBattle_ArgReader::argLookup(Unk_DllBattle_FxObj* o) {
+    u32 v;
+    sub_003C4E88(this, &v, 1);
+    u32 r = f_DllBattle_0007466C(o, v, 0, 0);
+    f_DllBattle_00059258(o, r, 0, 1);
+}

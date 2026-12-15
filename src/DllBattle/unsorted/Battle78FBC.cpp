@@ -344,6 +344,24 @@ bool Unk_DllBattle_Lookup::slot7(const Unk_DllBattle_KeyVal* p) const {
     return (r->m_1c[i] & 7) != 0;
 }
 
+//! DllBattle:0x0007EAEC Lookup7noSlot7
+bool Unk_DllBattle_Lookup::noSlot7(const Unk_DllBattle_KeyVal* p) const {
+    const Unk_DllBattle_KeyVal* p1 = p;
+    const Unk_DllBattle_KeyVal* p2 = p1;
+    const Unk_DllBattle_KeyVal* p3 = p2;
+    const Unk_DllBattle_KeyVal* p4 = p3;
+    const Unk_DllBattle_KeyVal* q = p4;
+    Unk_DllBattle_Record* r = find(q->m_key);
+    u16 i = q->m_val;
+    if (i >= 38) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    u32 i2 = i;
+    u32 i3 = i2;
+    bool b = (r->m_1c[(u16)i3] & 7) != 0;
+    return (0 == b);
+}
+
 // Defined last so armcc inlines it into the accessors above.
 Unk_DllBattle_Record* Unk_DllBattle_Lookup::find(u32 key) const {
     u32 r = f_DllBattle_00062210(this, key);
