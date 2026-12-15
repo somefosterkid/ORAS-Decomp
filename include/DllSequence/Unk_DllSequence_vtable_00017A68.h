@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017A68_H
 
 #include "types.h"
+#include "DllRandomTrade/Unk_DllRandomTrade_vtable_000055F0.h"
 
 
 // module DllSequence; vtable of 12 slots
@@ -23,7 +24,7 @@ public:
     u8 unk_4[0x28];
     u32 m_2c;  // +0x2c, 1 fn
     u8 unk_30[0x8];
-    u32 m_38;  // +0x38, 2 fn
+    Unk_DllRandomTrade_vtable_000055F0 *m_38;  // +0x38, 2 fn
 };
 
 // 32-bit layout: at least 0x3c bytes (highest member seen); allocation sites disagree or are absent
