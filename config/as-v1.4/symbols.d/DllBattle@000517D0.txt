@@ -1,0 +1,3 @@
+# DllBattle@000517D0: names for match.py (tools/g6/symbols.py add)
+_Z16Btl_ApplyFilteredP17Unk_DllBattle_Ctxj = DllBattle:0x00078E88
+_Z17Btl_ApplyFilteredP17Unk_DllBattle_Ctxj = DllBattle:0x00078E88

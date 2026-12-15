@@ -52,3 +52,9 @@ bool Unk_DllBattle_vtable_000E57E0::f_00039EB4() {
     if (field_754 != 0 && (s32)field_758 < 0 && field_750 == 0) return true;
     return false;
 }
+
+// vf84 tail-calls the function that follows it in the game (the linker folded the branch to the next word into a NOP)
+//! DllBattle:0x000D13D0 _ZN29Unk_DllBattle_vtable_000E57E04vf84Ej
+void Unk_DllBattle_vtable_000E57E0::vf84(u32 a1) {
+    field_C->f_FilterOrFF(field_14, (u8)a1);
+}

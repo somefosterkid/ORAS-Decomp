@@ -11,6 +11,7 @@ struct Unk_DllBattle_Ctx2 {
 struct Unk_DllBattle_Ctx {
     u8 unk_0[0x38];
     Unk_DllBattle_Ctx2 *m_38;
+    u8 f_FilterOrFF(u32 a, u8 b);  // DllBattle:000D13E4
 };
 Unk_DllBattle_Ctx2 *sub_0014E380();
 
