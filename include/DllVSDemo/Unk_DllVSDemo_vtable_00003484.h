@@ -2,14 +2,65 @@
 #define DLLVSDEMO_UNK_DLLVSDEMO_VTABLE_00003484_H
 
 #include "types.h"
-#include "Unk_DllUSSecretBase_vtable_00012494.h"
 
-// The same layout as Unk_DllUSSecretBase_vtable_00012494 (written by tools/g6/genfamily.py --classes:
-// a family sibling's class, its functions matched with this class's values).
+// The offsets are the game's; the names are guesses.
 class Unk_DllVSDemo_vtable_00003484 {
 public:
     Unk_DllVSDemo_vtable_00003484();
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
     virtual ~Unk_DllVSDemo_vtable_00003484();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+
+    class Callback {
+    public:
+        virtual void vf0();
+    };
+
+    struct Source {
+        u8 unk_00[0x10];
+        u32 m_10;
+    };
+    struct Config {
+        u8 unk_00;
+        u8 m_01;
+        u8 unk_02[2];
+        u32 m_04;
+        u8 unk_08[0x10];
+        u32 m_18[4];
+    };
+    struct Row {
+        u32 m_00;
+        u16 m_04[6];
+    };
+
+    void* m_04;
+    Callback* m_08;
+    u8 m_0c;
+    u8 unk_0d[7];
+    Source* m_14;
+    u8 m_18;
+    u8 unk_19[3];
+    u32 m_1c;
+    u32 m_20;
+    u32 m_24;
+    Config* m_28;
+    void* m_2c;
+    void* m_30;
+    void* m_34;
+    void* m_38;
+    void* m_3c[4];
 };
 
 #endif
