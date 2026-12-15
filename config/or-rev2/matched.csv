@@ -2996,6 +2996,7 @@ where,symbol,source,key
 0x00355160,sub_00355160,src/main/generated/tiny_002.cpp,336336c1826afa24
 0x00355164,sub_00355164,src/main/generated/tiny_002.cpp,97a3d6d929721de1
 0x00355168,sub_00355168,src/main/unsorted/sub_00355168.cpp,858d9a89b765ca33
+0x00355E28,Unk_NavCtl::Enter,src/main/NavCtlEnter.cpp,e8302e706bab6cc2
 0x00355E98,sub_00355E98,src/main/generated/tiny_002.cpp,6b0e09a2372ad364
 0x00355E9C,sub_00355E9C,src/main/generated/tiny_002.cpp,dbbb8f4ba27ab079
 0x003564D4,sub_003564D4,src/main/generated/tiny_002.cpp,e294dad0016da1a9
@@ -4205,6 +4206,8 @@ where,symbol,source,key
 0x004024A4,_ZN13Unk_Counter407AdvanceEj,src/main/unsorted/Obj3F446C_g6w77.cpp,ae7c5d771dd6a5d5
 0x00402508,sub_main_00402508,src/main/autoport/main_0040219C.cpp,67c87d0edcfb9211
 0x004025B4,sub_004025B4,src/main/generated/tiny_003.cpp,d935291455c22f79
+0x004025C4,Unk_ActorState::SyncHandle,src/main/ActorState.cpp,7056f2d7e69fadb1
+0x00402670,Unk_ActorState::Tick,src/main/ActorState.cpp,fae55024db0cbd65
 0x00402880,sub_00402880,src/main/generated/tiny_003.cpp,7c3a0cb7ff2489e5
 0x0040288C,sub_0040288C,src/main/unsorted/sub_0040288C.cpp,a548484f849af8ab
 0x00402894,sub_00402894,src/main/generated/tiny_003.cpp,054ebf5febe554d7
