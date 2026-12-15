@@ -43,7 +43,7 @@ DllFriendEntry	13	13	188	0	0	0	0
 DllGameClearSave	7	7	132	0	0	0	0
 DllGameSync	42	42	616	0	0	0	0
 DllGift	46	46	664	0	0	0	0
-DllGts	220	220	3332	0	0	0	0
+DllGts	221	221	3368	0	0	0	0
 DllHeading	20	20	336	0	0	0	0
 DllHologramMail	129	129	1856	0	0	0	0
 DllKawaigari	145	145	5016	0	0	0	0
@@ -89,7 +89,7 @@ DllTestKawada	1	1	44	0	0	0	0
 DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
-DllTitle	93	93	1656	0	0	0	0
+DllTitle	94	94	1692	0	0	0	0
 DllTownmap	69	69	708	0	0	0	0
 DllTradeDemo	9	9	236	0	0	0	0
 DllTradelist	36	36	648	0	0	0	0
@@ -114,10 +114,10 @@ DllUSMirror	14	14	120	0	0	0	0
 DllUSPassage	31	31	272	0	0	0	0
 DllUSPokecen	11	11	204	0	0	0	0
 DllUSR113	8	8	48	0	0	0	0
-DllUSSecretBase	222	222	6696	0	0	0	0
+DllUSSecretBase	223	223	6732	0	0	0	0
 DllUSShrine	13	13	232	0	0	0	0
-DllVSDemo	25	25	516	0	0	0	0
+DllVSDemo	27	27	588	0	0	0	0
 DllWazaOboe	34	34	472	0	0	0	0
 DllWazaOmoidashi	32	32	356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7000	6980	135992	0	20	0	0
+code.bin	7003	6983	136212	0	20	0	0
