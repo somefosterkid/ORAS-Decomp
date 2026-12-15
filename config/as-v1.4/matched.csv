@@ -103,6 +103,7 @@ where,symbol,source,key
 0x001159C0,sub_001159C0,src/main/generated/tiny_000.cpp,aad85f0caf2ff907
 0x001159D0,_ZN11Unk_Query186Fetch6EPh,src/main/Misc10B.cpp,3f2da0b9479ac95b
 0x00115B40,_ZN11Unk_Query186Fetch4EPh,src/main/Misc10B.cpp,31e1999368dab207
+0x001170A4,_ZN12Unk_Closer1C6CloseAEv,src/main/Closers.cpp,01255cbcd2305165
 0x00117514,sub_00117514,src/main/generated/tiny_000.cpp,ed7a477ee1009538
 0x00117524,sub_00117524,src/main/generated/tiny_000.cpp,b4f8445ee7936782
 0x00117564,sub_00117564,src/main/generated/tiny_000.cpp,dddc32463c0a8fbe
@@ -153,6 +154,7 @@ where,symbol,source,key
 0x0011FD04,_ZN10Unk_Mode314MarkEi,src/main/Misc10B.cpp,fa34f0d8f651dde3
 0x00120E20,sub_00120E20,src/main/generated/tiny_000.cpp,9e7f33d192b7333e
 0x0012137C,sub_0012137C,src/main/generated/tiny_000.cpp,b686c87fee05e08a
+0x00122994,_ZN12Unk_Closer1C9CloseBothEv,src/main/Closers.cpp,31dc6ad14ac174cb
 0x00122D08,sub_00122D08,src/main/generated/tiny_000.cpp,67436ad2d3b66b54
 0x0012329C,sub_0012329C,src/main/generated/tiny_000.cpp,09ad8abfb6d1ca12
 0x001234C4,sub_001234C4,src/main/generated/tiny_000.cpp,a6a65037adf47c59
