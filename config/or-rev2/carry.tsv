@@ -55,7 +55,7 @@ DllNumberInput	12	12	528	0	0	0	0
 DllNuts	19	19	332	0	0	0	0
 DllPCMenu	13	13	568	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
-DllPhotoSaverSecretBase	29	29	392	0	0	0	0
+DllPhotoSaverSecretBase	30	30	424	0	0	0	0
 DllPhotoViewer	42	42	724	0	0	0	0
 DllPoke3Select	24	24	284	0	0	0	0
 DllPokeList	67	67	980	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	30	30	996	0	0	0	0
 DllWazaOboe	35	35	544	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7797	7773	181688	0	24	0	0
+code.bin	7798	7774	181788	0	24	0	0
