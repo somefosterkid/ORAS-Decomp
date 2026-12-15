@@ -1075,6 +1075,7 @@ where,symbol,source,key
 0x002068F4,sub_002068F4,src/main/generated/tiny_000.cpp,865feea89d857e69
 0x002069BC,sub_002069BC,src/main/generated/family_008.cpp,eb233549480f5804
 0x002069D4,sub_002069D4,src/main/generated/tiny_000.cpp,5cf22437f35e8019
+0x002069D8,_ZN23Unk_main_002069D8_BlockaSERKS_,src/main/FpregCopies.cpp,1c14157e64b58cbd
 0x00206A3C,sub_00206A3C,src/main/SubObjForwarders.cpp,c1d96535fc0c6675
 0x00206A54,_ZNK19Unk_main_IdHolder0C9MatchesIdEPK17Unk_main_IdRecord,src/main/Unk_main_Holder0C.cpp,f0a56eea07ea4de1
 0x00206A6C,sub_00206A6C,src/main/DeletingDtorsG6w48.cpp,5f3b2e731c57d690
@@ -3678,6 +3679,7 @@ where,symbol,source,key
 0x003C7E74,sub_main_003C7E74,src/main/autoport/main_003C7BB4.cpp,15fee35d75dd5f55
 0x003C801C,sub_main_003C801C,src/main/autoport/main_003C7D5C.cpp,7bdc959d176cc640
 0x003C8B1C,sub_003C8B1C,src/main/unsorted/sub_003C8B1C.cpp,19a49ecb0791920b
+0x003C8B24,sub_003C8B24,src/main/FpregCopies.cpp,7e89d3a4311f14ac
 0x003C8B34,sub_003C8B34,src/main/generated/tiny_003.cpp,ec78b5ee20ca5ed2
 0x003C8B50,sub_003C8B50,src/main/unsorted/sub_003C8B50.cpp,267d16fd4b4163e8
 0x003C8B58,sub_003C8B58,src/main/generated/tiny_003.cpp,fa58d45959054c59
@@ -4248,6 +4250,7 @@ where,symbol,source,key
 0x00407294,sub_00407294,src/main/unsorted/sub_00407294.cpp,06ad6ea3d677af92
 0x0040729C,sub_0040729C,src/main/generated/tiny_003.cpp,0ff6efa42d742d1f
 0x004072A0,sub_004072A0,src/main/generated/tiny_003.cpp,7860d02fa324a447
+0x004079A4,sub_004079A4,src/main/FpregCopies.cpp,e28f0d074cf8b506
 0x00407A0C,sub_00407A0C,src/main/unsorted/sub_00407A0C.cpp,5d9200a8b61a97fe
 0x00407BCC,sub_00407BCC,src/main/generated/tiny_003.cpp,55eb37589e7ef8fd
 0x00407BFC,sub_00407BFC,src/main/generated/tiny_003.cpp,fba5c0e446d917a7
@@ -6387,6 +6390,7 @@ where,symbol,source,key
 0x004D4824,sub_004D4824,src/main/unsorted/sub_004D4824.cpp,bd175478f34d7b25
 0x004D486C,sub_004D486C,src/main/generated/tiny_005.cpp,cac457d46a530c6d
 0x004D4A8C,sub_004D4A8C,src/main/generated/tiny_005.cpp,f66f8e1e8819452c
+0x004D4A94,sub_004D4A94,src/main/FpregCopies.cpp,88ddf2ae5d003efc
 0x004D4AA4,sub_004D4AA4,src/main/unsorted/sub_004D4AA4.cpp,137c2560f212d629
 0x004D4AAC,sub_004D4AAC,src/main/unsorted/sub_004D4AAC.cpp,8d1012fb35e222fa
 0x004D4AB4,sub_004D4AB4,src/main/generated/tiny_005.cpp,cf15912ec0509a5b
@@ -6632,6 +6636,7 @@ where,symbol,source,key
 0x004E7698,sub_004E7698,src/main/unsorted/sub_004E7698.cpp,d0410919384fbd0f
 0x004E76B8,sub_004E76B8,src/main/generated/tiny_005.cpp,5c663cb0bf50c86e
 0x004E76C8,sub_004E76C8,src/main/unsorted/sub_004E76C8.cpp,905376800ecbc46a
+0x004E76D0,sub_004E76D0,src/main/FpregCopies.cpp,08d5e265bbe54923
 0x004E76E0,sub_004E76E0,src/main/unsorted/sub_004E76E0.cpp,81c0a29890e335e3
 0x004E76E8,sub_004E76E8,src/main/unsorted/sub_004E76E8.cpp,93e90514566122dd
 0x004E7710,sub_004E7710,src/main/unsorted/sub_004E7710.cpp,f87d3c35955e4e61

@@ -23,7 +23,7 @@ own = ["game"]                   # the libraries to decompile (unknown ones are 
 default = "4.1/b1049"
 flags = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
 
-[flagsets]                       # per-source sets: a source's "//!flags: NAME" line (config.source_flags).
+[flagsets]                       # per-source sets: a source's "//@flags: NAME" line (config.source_flags).
                                  # fpreg: without --no_allow_fpreg_for_nonfpdata (g6t47/g6t49): int-struct
                                  # copies become vldmia/vstmia and D0s load the vtable before push; the
                                  # object files of config/flagregions.tsv were built this way
