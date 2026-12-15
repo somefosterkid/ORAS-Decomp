@@ -8,6 +8,7 @@ class Unk_main_vtable_005D81E4 {
 public:
     Unk_main_vtable_005D81E4();  // a constructor, code.bin:0023D170: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005D81E4();
+    static void operator delete(void *p);  // code.bin:001609E0
 
     // data members, from how the class's functions use this (tools/fields.py)
     u32 field_4;  // +0x4, a guess: from 1 function

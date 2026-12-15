@@ -1,0 +1,9 @@
+# main: names for match.py (tools/g6/symbols.py add)
+_ZTV24Unk_main_vtable_005D7F08 = code.bin:0x005D7F00
+_ZTV24Unk_main_vtable_005D7F2C = code.bin:0x005D7F24
+_ZTV24Unk_main_vtable_005D7F50 = code.bin:0x005D7F48
+_ZTV24Unk_main_vtable_005D7F74 = code.bin:0x005D7F6C
+_ZTV24Unk_main_vtable_005D7F98 = code.bin:0x005D7F90
+_ZTV24Unk_main_vtable_005D7FBC = code.bin:0x005D7FB4
+_ZTV24Unk_main_vtable_005D7FE0 = code.bin:0x005D7FD8
+_ZTV24Unk_main_vtable_005D8004 = code.bin:0x005D7FFC
