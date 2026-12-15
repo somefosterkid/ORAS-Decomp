@@ -14,3 +14,4 @@ void Unk_DllBattleVideoPlayer_Sheet::InitA(u32 arg) {
 }
 
 // 0x99B8 (sibling with 12 items and a clear loop) not matched: r4/r5 swap (this vs loop counter), 6 tries
+// 0x84A8 / 0x8AA8 (entry lookups by key, unrolled by 2): not matched, i/remainder registers swapped, 8 tries

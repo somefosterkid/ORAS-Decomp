@@ -4,6 +4,17 @@
 #include "types.h"
 
 struct Unk_DllBattleVideoPlayer_Heap;
+
+// a 20-byte record: a key at +0xC and two values
+struct Unk_DllBattleVideoPlayer_SheetEntry {
+    u32 m_value0;
+    u32 m_value4;
+    u32 m_value8;
+    u32 m_key;
+    u32 m_value10;
+};
+u32 sub_0014EA9C(u32, u32, u32);
+
 struct Unk_DllBattleVideoPlayer_SheetTable;
 
 void* sub_00145334(void* dst, const void* src, u32 size);
@@ -25,7 +36,7 @@ struct Unk_DllBattleVideoPlayer_Sheet {
     u8 m_pad24[4];
     u8 m_items[0x60];
     u32 m_itemCount;
-    u8 m_entries[0x104];
+    Unk_DllBattleVideoPlayer_SheetEntry m_entries[13];
     u32 m_entryCount;
 
     void InitA(u32 arg);
