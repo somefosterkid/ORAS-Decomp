@@ -7,6 +7,35 @@
 struct Unk_DllBattle_000E625C_Rec30 { u8 m_data[0x30]; };
 struct Unk_DllBattle_000E625C_Rec40 { u8 unk_0[0x10]; Unk_DllBattle_000E625C_Rec30 m_data10; };
 
+// One entry of the slot table at +0x160 (count at +0x170); vf51/vf64 write m_10/m_08.
+struct Unk_DllBattle_000E625C_Slot {
+    void* m_00;
+    u8 unk_04[4];
+    u32 m_08;
+    f32 m_0C;
+    f32 m_10;
+    u8 unk_14[4];
+    f32 m_18;
+    void* m_1C;
+};
+struct Unk_DllBattle_000E625C_Target { u8 unk_0[0xC]; u32 m_valueC; };
+struct Unk_DllBattle_000E625C_Owner { u8 unk_0[0x38]; u8 m_area38[8]; };
+struct Unk_DllBattle_000E625C_Item {
+    u8 unk_0[8];
+    u8 m_area8[8];
+    Unk_DllBattle_000E625C_Owner* m_owner10;
+    u8 m_kind14;
+    u8 unk_15[7];
+    Unk_DllBattle_000E625C_Target* m_target1C;
+    u8 unk_20[0xC];
+    float m_scale2C;
+};
+struct Unk_DllBattle_000E625C_ItemList {
+    u8 unk_0[4];
+    s32 m_count4;
+    Unk_DllBattle_000E625C_Item** m_items8;
+};
+
 struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     virtual void vf6();
     virtual void vf7();
@@ -53,7 +82,7 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual void vf51();
+    virtual void vf51(u32 index, f32 val);
     virtual void vf52();
     virtual void vf53();
     virtual void vf54();
@@ -66,12 +95,28 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     virtual void vf61();
     virtual void vf62();
     virtual void vf63();
-    virtual void vf64();
+    virtual void vf64(u32 val, u32 index);
     virtual void vf65();
     u8 unk_20[0x24];
     Unk_DllBattle_000E625C_Rec40* m_recs44;
     u8 unk_48[4];
     Unk_DllBattle_000E625C_Rec30* m_recs4C;
+    u8 unk_50[0x13C - 0x50];
+    Unk_DllBattle_000E625C_ItemList* m_items13c;
+    u8 unk_140[0x160 - 0x140];
+    Unk_DllBattle_000E625C_Slot** m_160;
+    u8 unk_164[0x170 - 0x164];
+    u32 m_170;
+
+    void sub_0039904C();   // slot 10
+
+    // the slot at index, or 0 past the count (inline: vf51/vf64 keep the table and the slot apart)
+    Unk_DllBattle_000E625C_Slot* GetSlot(u32 index) const {
+        if (index < m_170) return m_160[index];
+        return 0;
+    }
 };
+
+void sub_0056DA8C(u32 target, const void* owner, void* area, float scale);
 
 #endif

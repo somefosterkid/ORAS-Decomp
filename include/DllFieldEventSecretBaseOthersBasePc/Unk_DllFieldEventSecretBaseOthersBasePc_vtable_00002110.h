@@ -33,12 +33,16 @@ public:
     virtual u32 vf5();
     virtual u32 vf6();
 
-    u32 unk_20;
+    u8 m_flag20;   // +0x20: nonzero = already finished (read first in the update slot)
+    u8 unk_21[3];
     Unk_Obj361208 m_obj;
-    u8 unk_3C[0x44 - 0x3C];
+    void* m_heap3C;   // +0x3C: heap handle every member below is allocated from (set up in the init slot)
+    void* m_heap40;   // +0x40: second heap handle (the m_48 object's)
     Unk_DllFieldEventSecretBaseOthersBasePc_Owned* m_44;
     Unk_DllFieldEventSecretBaseOthersBasePc_Owned* m_48;
-    u8 unk_4C[0x54 - 0x4C];
+    void* m_4c;        // +0x4C: argument pair (m_4c, m_50) handed to a helper
+    u16 m_50;
+    u16 m_phase;       // +0x52: update state machine (set to 2, 3, ...)
     s8 m_state;
     u8 unk_55[3];
     Unk_DllFieldEventSecretBaseOthersBasePc_Owned* m_58;
@@ -50,9 +54,14 @@ public:
     Unk_DllFieldEventSecretBaseOthersBasePc_Owned* m_ec[32];
     Unk_DllFieldEventSecretBaseOthersBasePc_Owned* m_16c;
     Unk_DllFieldEventSecretBaseOthersBasePc_Owned* m_170;
-    u8 unk_174[0x238 - 0x174];
+    s32 m_174[32];     // +0x174: result array passed with m_6c/m_ec to the +0x238 object (entries set to -1)
+    u16 m_1f4[32];     // +0x1F4: u16 table indexed by a counter
+    u16 m_234;         // +0x234: current entry taken from m_1f4
+    u8 m_236;
+    u8 m_237;
     Unk_DllFieldEventSecretBaseOthersBasePc_Part* m_238;
-    u8 unk_23C[0x259 - 0x23C];
+    s32 m_23c;         // +0x23C: frame counter
+    u8 unk_240[0x259 - 0x240];
     u8 m_259;
 };
 

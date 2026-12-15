@@ -223,16 +223,6 @@ void f_DllField_0008EBAC(Unk_F36Pos230* a, Unk_F36Vec3I* p)
         sub_003C1220(a, &a->m_pos, a->m_val244);
 }
 
-//! DllField:0x000962BC f_DllField_000962BC
-u32 f_DllField_000962BC(void* self, u32* args)
-{
-    u32 c = args[3] != 0;
-    u16 b = args[2];
-    u16 a = args[1];
-    sub_003FCAF8(sub_003FE92C()->m_obj14, a, b, c);
-    return 0;
-}
-
 //! DllField:0x000974A0 f_DllField_000974A0
 u32 f_DllField_000974A0(void* self, u32* args)
 {

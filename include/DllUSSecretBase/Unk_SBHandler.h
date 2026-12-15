@@ -12,7 +12,8 @@ struct Unk_SBSub {
 struct Unk_SBEvent {
     u32 m_pad00;
     Unk_SBSub* m_sub; // +0x04
-    u8 m_pad08[7];
+    u32 m_08;
+    u8 m_pad0C[3];
     u8 m_flag0F;      // +0x0F
 };
 

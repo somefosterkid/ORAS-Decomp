@@ -1,6 +1,14 @@
 #include "types.h"
-#include "main/AutoportTyped1.h"
-#include "main/AutoportTyped2.h"
+#include "main/Unk_Flags89.h"
+#include "main/Unk_DLink.h"
+#include "main/Unk_Rec64.h"
+#include "main/Unk_Rec64Table.h"
+#include "main/Unk_PairSlots.h"
+#include "main/Unk_ArrayHolder.h"
+#include "main/Unk_TaskA.h"
+#include "main/Unk_TaskB.h"
+#include "main/Unk_ObjWord04.h"
+#include "main/Unk_ReleaseHolder.h"
 
 extern "C" void sub_main_00371E90(...);
 extern "C" void sub_main_0012403C(u32 v);
