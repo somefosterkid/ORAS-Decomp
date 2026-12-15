@@ -70,5 +70,6 @@ struct Unk_DllBattle_Stream {
     void read_flag(Unk_DllBattle_Flag* out);
     void read_skip(Unk_DllBattle_Sink* out);
     void read_value(Unk_DllBattle_Sink* out);
+    void read_pair();
 };
 #endif
