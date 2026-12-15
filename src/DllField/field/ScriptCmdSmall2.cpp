@@ -240,7 +240,8 @@ u32 f_DllField_00051B68(void* self, u32* args)
 {
     u16 a = args[1];
     u8 b = args[2];
-    void* p = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_sys0C->m_dev48), a);
+    u16 a_t4 = a;
+    void* p = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_sys0C->m_dev48), a_t4);
     if (p)
         sub_003F8454(p, b);
     return 0;
