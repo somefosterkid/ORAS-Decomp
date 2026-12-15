@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCC40.h"
+#include "DllField/Unk_DllField_vtable_00106DFC.h"
 
 // Second polymorphic base at +0x74. Names guessed; only the offsets are the game's.
 class Unk_DllField_Interface74 {
@@ -23,6 +24,12 @@ public:
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
+    bool Poll(void* src);
+    bool Command(s32 id);
+    u8 m_unk78[8];
+    Unk_DllField_Releasable* m_80;
+    u8 m_unk84[5];
+    u8 m_89;
 };
 
 #endif
