@@ -3151,8 +3151,8 @@ where,symbol,source,key
 0x0036549C,sub_0036549C,src/main/unsorted/Unk_main_small_00353EDC.cpp,5497e598954d3156
 0x003654DC,sub_003654DC,src/main/unsorted/Unk_main_small_00353EDC.cpp,94d29a28d8fdc27e
 0x00365568,sub_00365568,src/main/unsorted/Unk_main_small_00353EDC.cpp,26b212af8d586026
-0x00365A6C,sub_00365A6C,src/main/unsorted/Unk_main_handle_00365A6C.cpp,0315d9fed5991530
-0x00365AE8,sub_00365AE8,src/main/unsorted/Unk_main_handle_00365A6C.cpp,ad8912085694e6ed
+0x00365A6C,sub_00365A6C,src/main/unsorted/Unk_main_handle_00365A6C.cpp,86ede2250bbd8abe
+0x00365AE8,sub_00365AE8,src/main/unsorted/Unk_main_handle_00365A6C.cpp,637de8a87f7860d0
 0x00365C1C,sub_00365C1C,src/main/unsorted/Unk_main_small_00353EDC.cpp,fdce8b49bea7dd7f
 0x00365CF8,sub_00365CF8,src/main/unsorted/Unk_main_small_00353EDC.cpp,62f078d84118766d
 0x00365E4C,sub_00365E4C,src/main/unsorted/Unk_main_small_00353EDC.cpp,72b122d230329da1
@@ -5573,6 +5573,8 @@ where,symbol,source,key
 0x0047FA84,Unk_main_vtable_005E117CD0Ev,src/main/unsorted/DeletingDtors.cpp,98a0e9247115c25e
 0x0047FA88,sub_0047FA88,src/main/generated/tiny_004.cpp,0d94e4f6fb4186b2
 0x00480070,sub_00480070,src/main/generated/tiny_004.cpp,e7b7bdc5938457aa
+0x00480F14,_ZN29Unk_DllBattle_vtable_000E625C4vf64Ejj,src/main/unsorted/Unk_DllBattle_vtable_000E625C_slots.cpp,623e7da07e274e79
+0x00481010,_ZN29Unk_DllBattle_vtable_000E625C4vf51Ejf,src/main/unsorted/Unk_DllBattle_vtable_000E625C_slots.cpp,cfa80217eac940c0
 0x00482204,sub_00482204,src/main/unsorted/sub_00482204.cpp,08cc2b98ee621150
 0x0048220C,sub_0048220C,src/main/generated/tiny_004.cpp,86b7b0eb85e33ff4
 0x004822CC,sub_main_004822CC,src/main/autoport/main_004820C8.cpp,15d04d7f252e71fb

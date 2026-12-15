@@ -88,6 +88,12 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     Unk_DllBattle_000E625C_Slot** m_160;
     u8 unk_164[0x170 - 0x164];
     u32 m_170;
+
+    // the slot at index, or 0 past the count (inline: vf51/vf64 keep the table and the slot apart)
+    Unk_DllBattle_000E625C_Slot* GetSlot(u32 index) const {
+        if (index < m_170) return m_160[index];
+        return 0;
+    }
 };
 
 #endif
