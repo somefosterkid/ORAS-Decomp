@@ -1,0 +1,2 @@
+# code.bin@001C6C6C: names for match.py (tools/g6/symbols.py add)
+_ZN32Unk_DllPssConfig_vtable_00002400C2Ev = code.bin:0x001E7D04

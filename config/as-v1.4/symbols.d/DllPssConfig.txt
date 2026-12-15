@@ -1,0 +1,2 @@
+# DllPssConfig: names for match.py (tools/g6/symbols.py add)
+_ZTV32Unk_DllPssConfig_vtable_000023D4 = DllPssConfig:0x000023CC
