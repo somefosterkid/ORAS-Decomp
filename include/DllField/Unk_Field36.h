@@ -135,7 +135,9 @@ struct Unk_F57Holder1C {
     Unk_F57Big* m_big;      // +0x00
     u8 m_pad4[4];
     u32 m_08;               // +0x08
-    u8 m_padC[0x20 - 0xC];
+    u8 m_padC[0x14 - 0xC];
+    void* m_obj14;          // +0x14
+    u8 m_pad18[0x20 - 0x18];
     void* m_obj20;          // +0x20
     void* m_obj24;          // +0x24
 };
@@ -188,6 +190,25 @@ struct Unk_F57Mgr48 {
     struct Unk_F57Secret* m_obj1A0; // +0x1A0
 };
 
+struct Unk_F57ArgsF {
+    u32 m_cmd;
+    u32 m_a;
+    u32 m_b;
+    f32 m_c;
+};
+
+struct Unk_F57Obj2C {
+    u8 m_pad0[0x10];
+    void* m_10;  // +0x10
+    u8 m_pad14[0x1C - 0x14];
+    u8 m_1C;     // +0x1C
+};
+
+struct Unk_F57Self2C {
+    u8 m_pad0[0x2C];
+    Unk_F57Obj2C* m_2C; // +0x2C
+};
+
 struct Unk_F57ArgPair {
     u32 m_a;
     u32 m_b;
@@ -222,7 +243,7 @@ struct Unk_F36Ent {
 struct Unk_F36Sys2 {
     u8 m_pad0[0x14];
     void* m_obj14; // +0x14
-    u8 m_pad18[0x1C - 0x18];
+    void* m_obj18; // +0x18
     struct Unk_F57Holder1C* m_obj1C; // +0x1C
     u8 m_pad20[0x48 - 0x20];
     struct Unk_F57Mgr48* m_mgr48; // +0x48

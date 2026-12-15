@@ -225,7 +225,7 @@ u32 f_DllField_0005CC84(Unk_F57Self48* self)
     return 1;
 }
 
-//! DllField:0x0005B1E8 f_DllField_0005B1E8
+// not matched (load order): DllField:0x0005B1E8 f_DllField_0005B1E8
 u32 f_DllField_0005B1E8(void* self, u32* args)
 {
     Unk_F36Sys2* s2 = sub_003FE92C()->m_sys0C;
@@ -301,4 +301,73 @@ void f_DllField_00069524(Unk_F57Arr98* self, u32 n)
     u32 lo = p->m_B6 & 0xF;
     u32 hi = p->m_B6 & 0xF0;
     p->m_B6 = hi | (n * 3 + lo % 3);
+}
+
+void f_DllField_0001DD04(void* o, void* big, u32 a, u8 b, f32 c);
+void f_DllField_0001DDC8(void* o, void* big, u32 a, u8 b, f32 c);
+void sub_003D0048(void* o, u32 a, u32 b, u32 c, u32 d);
+void sub_003D0038(void* o, u32 a);
+void* f_DllField_0007E840(void* o);
+u32 sub_003B63DC(void* o, u32 a);
+void sub_004512CC(void* o, u32 a, u32 b);
+void sub_0048E8BC(void* o, u8 id, Unk_F57Vec3* v);
+void sub_0048E948(void* o, u8 id, u32 z);
+
+// not matched (see NEXT): DllField:0x000615C8 f_DllField_000615C8
+void f_DllField_000615C8(void* self, Unk_F57ArgsF* args)
+{
+    u32 a = args->m_a;
+    u8 b = args->m_b;
+    f32 c = args->m_c;
+    Unk_F36Sys* s = sub_003FE92C();
+    f_DllField_0001DD04(s->m_sys0C->m_mgr48->m_obj108, s->m_obj1C->m_big, a, b, c);
+}
+
+// not matched (see NEXT): DllField:0x00062148 f_DllField_00062148
+void f_DllField_00062148(void* self, Unk_F57ArgsF* args)
+{
+    u32 a = args->m_a;
+    u8 b = args->m_b;
+    f32 c = args->m_c;
+    Unk_F36Sys* s = sub_003FE92C();
+    f_DllField_0001DDC8(s->m_sys0C->m_mgr48->m_obj108, s->m_obj1C->m_big, a, b, c);
+}
+
+// not matched (see NEXT): DllField:0x0005CE00 f_DllField_0005CE00
+u32 f_DllField_0005CE00(void* self, u32* args)
+{
+    bool on = args[1] != 0;
+    void* o = f_DllField_0007E840(sub_003FE92C()->m_sys0C->m_obj18);
+    sub_003D0048(o, 4, 0, 0, 0);
+    sub_003D0038(o, on ? 0 : 4);
+    return 0;
+}
+
+// not matched (see NEXT): DllField:0x0005C370 f_DllField_0005C370
+u32 f_DllField_0005C370(void* self, u32* args)
+{
+    u32 a = args[1];
+    u32 b = args[2];
+    if (a >= 8) {
+        sub_0014EA9C(0, 0, 0);
+        a = 0;
+    }
+    Unk_F36Sys* s = sub_003FE92C();
+    Unk_F57Holder1C* h = s->m_sys0C->m_obj1C;
+    Unk_F57Big* big = s->m_obj1C->m_big;
+    sub_004512CC(big, a, sub_003B63DC(h->m_obj14, b));
+    return 0;
+}
+
+// not matched (see NEXT): DllField:0x0005C980 f_DllField_0005C980
+u32 f_DllField_0005C980(Unk_F57Self2C* self)
+{
+    Unk_F57Vec3 v = { 0.0f, 0.0f, 0.0f };
+    Unk_F57Holder1C* h = sub_003FE92C()->m_obj1C;
+    Unk_F57Obj2C* o = self->m_2C;
+    u8 id = o->m_1C;
+    sub_0048E8BC(o->m_10, id, &v);
+    sub_0048E948(o->m_10, id, 0);
+    sub_003FB710(h, 0x100);
+    return 1;
 }
