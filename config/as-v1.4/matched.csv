@@ -2989,9 +2989,11 @@ where,symbol,source,key
 0x0041DCF8,sub_0041DCF8,src/main/generated/tiny_003.cpp,f6365000837af9b3
 0x0041E5A4,sub_0041E5A4,src/main/generated/tiny_003.cpp,f0e6cea30b702da9
 0x0041E650,sub_0041E650,src/main/generated/tiny_003.cpp,e2151c3ecfac33a2
+0x0041E658,sub_0041E658,src/main/g6w67/Small.cpp,0f0a5fa0b67c6ee9
 0x0041EC48,sub_0041EC48,src/main/generated/tiny_003.cpp,bf7690ef4552405b
 0x0041EE2C,sub_0041EE2C,src/main/generated/tiny_003.cpp,1d726f7523f126e0
 0x0041EECC,sub_0041EECC,src/main/generated/tiny_003.cpp,998644374064b7df
+0x0041F04C,sub_0041F04C,src/main/g6w67/Small.cpp,dc36ee4c172fb88c
 0x0041F248,sub_0041F248,src/main/generated/tiny_003.cpp,92feaf60d79cfd6e
 0x0041F6F8,sub_0041F6F8,src/main/generated/tiny_003.cpp,94897af876c7e71c
 0x0041FD0C,sub_0041FD0C,src/main/generated/tiny_003.cpp,b88b680c2cfe5d47
@@ -3082,6 +3084,7 @@ where,symbol,source,key
 0x0042C56C,sub_0042C56C,src/main/unsorted/sub_0042C56C.cpp,e296e104a0cf42ad
 0x0042C57C,sub_0042C57C,src/main/generated/tiny_003.cpp,65b75ee6fcaf986b
 0x0042CD00,sub_0042CD00,src/main/gflnet/NetGame.cpp,60cf5be09a423090
+0x0042CDD0,sub_0042CDD0,src/main/g6w67/Small.cpp,55fb2a1999dccd28
 0x0042CDE4,sub_0042CDE4,src/main/gflnet/NetGame.cpp,8fe3b478555a42bc
 0x0042D2B4,sub_0042D2B4,src/main/generated/tiny_003.cpp,28389b5fb9e6708c
 0x0042D2D4,sub_0042D2D4,src/main/generated/tiny_003.cpp,be22833a4c5c7377
@@ -3089,6 +3092,7 @@ where,symbol,source,key
 0x0042D768,sub_0042D768,src/main/gflnet/P2pMisc.cpp,c039c1e7ae6cd392
 0x0042D770,24Unk_main_vtable_005DFE10C1Ev,src/main/generated/dtors_001.cpp,01a227b9e64c7416
 0x0042D784,sub_0042D784,src/main/generated/tiny_003.cpp,3275375dcb851f78
+0x0042D82C,sub_0042D82C,src/main/g6w67/DeletingDtors.cpp,d0be7185df928205
 0x0042DB54,sub_0042DB54,src/main/gflnet/BeaconManager.cpp,d46d5eb0c66b5851
 0x0042DE0C,sub_0042DE0C,src/main/generated/tiny_004.cpp,be2c3b178ddf4d61
 0x0042DE10,sub_0042DE10,src/main/generated/tiny_004.cpp,27a06e1f10e12cb2
@@ -3121,12 +3125,14 @@ where,symbol,source,key
 0x00430458,sub_00430458,src/main/gflnet/Manager.cpp,2180926377cdbd4c
 0x0043047C,sub_0043047C,src/main/gflnet/Manager.cpp,b5308d71465cabb7
 0x00430678,sub_00430678,src/main/gflnet/Manager.cpp,adb0b3cd4f523acd
+0x00430AD0,sub_00430AD0,src/main/g6w67/DeletingDtors.cpp,faa95a7e5443577b
 0x00430BCC,sub_00430BCC,src/main/generated/tiny_004.cpp,51ca71dbc709f999
 0x00430C94,sub_00430C94,src/main/generated/tiny_004.cpp,2311c20ae41d774b
 0x00430C98,sub_00430C98,src/main/generated/tiny_004.cpp,9f17506042dd3baf
 0x00430CD8,sub_00430CD8,src/main/generated/tiny_004.cpp,72dc9425e5311996
 0x00430DA0,sub_00430DA0,src/main/generated/tiny_004.cpp,c95231f6b3b94b10
 0x00430DA4,sub_00430DA4,src/main/generated/tiny_004.cpp,27d32ba3787ccb8f
+0x00430E10,sub_00430E10,src/main/g6w67/DeletingDtors.cpp,4825a6b09cbb9b00
 0x00430E20,sub_00430E20,src/main/gflnet/Wireless.cpp,f34270a94a192598
 0x00430E38,sub_00430E38,src/main/generated/tiny_004.cpp,fe6c0d96c6b8fe3e
 0x00430E3C,sub_00430E3C,src/main/generated/tiny_004.cpp,9469da6be72133cf
@@ -3143,14 +3149,17 @@ where,symbol,source,key
 0x00431FE0,sub_00431FE0,src/main/gflnet/Wireless.cpp,ca7ab06e395d489a
 0x004324A0,sub_004324A0,src/main/generated/tiny_004.cpp,238dfdaef9fbc148
 0x0043254C,sub_0043254C,src/main/generated/tiny_004.cpp,f14b26f9695320fb
+0x00432670,sub_00432670,src/main/g6w67/Small.cpp,b7adcb66cdb1e00c
 0x00432684,sub_00432684,src/main/generated/tiny_004.cpp,c528af8dae0735cd
 0x00432824,sub_00432824,src/main/generated/tiny_004.cpp,b28a956462ee6e71
 0x00432840,sub_00432840,src/main/generated/tiny_004.cpp,268e471e13a957da
 0x00432850,sub_00432850,src/main/generated/tiny_004.cpp,be3eef262c04a671
+0x0043323C,sub_0043323C,src/main/g6w67/DeletingDtors.cpp,8f864673eaff8a1b
 0x004335D0,sub_004335D0,src/main/generated/tiny_004.cpp,758d2057860b7d4f
 0x00433694,sub_00433694,src/main/generated/tiny_004.cpp,e83d3db216e593db
 0x00433AAC,sub_00433AAC,src/main/generated/tiny_004.cpp,34526effdb5328ab
 0x00433AB0,sub_00433AB0,src/main/generated/tiny_004.cpp,3f38b12d4375cad0
+0x00433AB4,sub_00433AB4,src/main/g6w67/Small2.cpp,79adc5a878c8f218
 0x00433AD8,sub_00433AD8,src/main/generated/tiny_004.cpp,ecad950adf58ab1a
 0x00433ADC,sub_00433ADC,src/main/generated/tiny_004.cpp,99cd2c713d345b5d
 0x00433AE0,sub_00433AE0,src/main/generated/tiny_004.cpp,fc4ec5b7b90e4d46
@@ -3169,6 +3178,7 @@ where,symbol,source,key
 0x00435F08,_ZN6netapp12WifiMatching9SetFlagA1Ev,src/main/netapp/WifiMatching.cpp,d8bc59f6f707d47d
 0x00435F14,_ZN6netapp12WifiMatching12SetFlag8AAltEv,src/main/netapp/WifiMatching.cpp,b6e33ffe270e9a2b
 0x00435F20,_ZN6netapp12WifiMatching15OnSessionJoinedEv,src/main/netapp/WifiMatching.cpp,f6beffd9688a628d
+0x00435F40,sub_00435F40,src/main/g6w67/Small.cpp,d45b07900f4f186e
 0x00435F5C,_ZN6netapp12WifiMatching9SetFlagA2Ev,src/main/netapp/WifiMatching.cpp,9547f44201b38bad
 0x00435F68,_ZN6netapp12WifiMatching16OnSessionUpdatedEv,src/main/netapp/WifiMatching.cpp,726068012c8b4456
 0x00435FAC,_ZN6netapp12WifiMatching9SetFlag8FEv,src/main/netapp/WifiMatching.cpp,d7dbb1dd0f273a72
@@ -3177,6 +3187,7 @@ where,symbol,source,key
 0x00435FC0,_ZN6netapp35WifiMatchingNexRatingClientListener16OnRatingCompleteEv,src/main/netapp/WifiMatching.cpp,0427e3beb315b908
 0x0043609C,_ZN6netapp12WifiMatching6UpdateEv,src/main/netapp/WifiMatching.cpp,8ce8b3280aa0be22
 0x004377F0,sub_004377F0,src/main/generated/tiny_004.cpp,70e6940c8fbacd3f
+0x00437B9C,sub_00437B9C,src/main/g6w67/Small.cpp,80799381426498e0
 0x00437BF0,sub_00437BF0,src/main/generated/tiny_004.cpp,05936fed91245a78
 0x004380DC,_ZN6netapp12battle_match9NetSystem11ReturnTrue0Ev,src/main/netapp/BattleMatchNetSystem.cpp,74a7b5ce31200b36
 0x004380E4,_ZN6netapp12battle_match9NetSystem10GetStateB0Ev,src/main/netapp/BattleMatchNetSystem.cpp,aca62c0ee9929382
@@ -3186,6 +3197,7 @@ where,symbol,source,key
 0x00438244,_ZN6netapp12battle_match9NetSystem14ResetAndMark3EEv,src/main/netapp/BattleMatchNetSystem.cpp,c83222a9ecf19504
 0x00438264,_ZN6netapp12battle_match9NetSystem10GetStateB1Ev,src/main/netapp/BattleMatchNetSystem.cpp,c3382a5abe1a1548
 0x0043826C,_ZN6netapp12battle_match9NetSystem9GetData68Ev,src/main/netapp/BattleMatchNetSystem.cpp,1dd564e4defe37d5
+0x00438274,sub_00438274,src/main/g6w67/Small.cpp,5adf06f5216c44db
 0x00438284,_ZN6netapp12battle_match9NetSystem15IsCountAtLeast2Ev,src/main/netapp/BattleMatchNetSystem.cpp,856802ef1dd1933d
 0x00438298,_ZN6netapp12battle_match9NetSystem9GetData58Ev,src/main/netapp/BattleMatchNetSystem.cpp,c0cff69848072dce
 0x004382E8,_ZN6netapp12battle_match9NetSystem14IncrementCountEv,src/main/netapp/BattleMatchNetSystem.cpp,d8af342f2790730a
@@ -3242,6 +3254,7 @@ where,symbol,source,key
 0x0043DE50,_ZN6netapp3pss10PssProfile7SetBit6Ev,src/main/netapp/PssProfile.cpp,e874f7bed47ac6bd
 0x0043DE5C,sub_0043DE5C,src/main/generated/tiny_004.cpp,9c8883bc7a0b3b54
 0x0043E0A8,sub_0043E0A8,src/main/generated/tiny_004.cpp,0e50086e9415ef11
+0x0043E100,sub_0043E100,src/main/g6w67/Small.cpp,b01b340d64c0acbf
 0x0043E114,sub_0043E114,src/main/generated/tiny_004.cpp,b1425138799e6988
 0x0043E1E8,sub_0043E1E8,src/main/generated/tiny_004.cpp,8ac919871b8f6da2
 0x0043EBE0,sub_0043EBE0,src/main/generated/tiny_004.cpp,cb69c83136851bf1
@@ -3250,11 +3263,13 @@ where,symbol,source,key
 0x0043EF50,sub_0043EF50,src/main/generated/tiny_004.cpp,ffb20923409cf6dd
 0x0043EF60,sub_0043EF60,src/main/generated/tiny_004.cpp,ca238cde6455a218
 0x0043F074,sub_0043F074,src/main/generated/tiny_004.cpp,9b2c5b074a41c1d1
+0x0043FE54,sub_0043FE54,src/main/g6w67/Small.cpp,2d69d8667cf607df
 0x004408E0,24Unk_main_vtable_005E03F4D1Ev,src/main/vtables/Dtors_g6w51.cpp,389830278decd785
 0x0044090C,sub_0044090C,src/main/generated/tiny_004.cpp,d518c75d19ee41c6
 0x00440910,sub_00440910,src/main/generated/tiny_004.cpp,5a64074a7af0b831
 0x00440A28,sub_00440A28,src/main/generated/tiny_004.cpp,e370fb2e3b368653
 0x00440A2C,sub_00440A2C,src/main/generated/tiny_004.cpp,469ef0f9b1349c15
+0x00440A30,sub_00440A30,src/main/g6w67/Small.cpp,27604e9e9f6865da
 0x00440B44,sub_00440B44,src/main/generated/tiny_004.cpp,c091b464d345c55c
 0x00440D78,sub_00440D78,src/main/generated/tiny_004.cpp,0c752309bd9613b4
 0x00440D7C,sub_00440D7C,src/main/generated/tiny_004.cpp,8c3c223f3a8c0f56
