@@ -1,0 +1,71 @@
+#ifndef UNK_SMALL_HELPERS2_H
+#define UNK_SMALL_HELPERS2_H
+#include "types.h"
+
+// More small helpers of the 0x0032BE08 chunk; layouts are guesses (only offsets are the game's).
+
+struct Unk_Sq14 {
+    u8 unk_0[0x14];
+    u16 m_14;
+};
+
+struct Unk_Timer5C {
+    u8 unk_0[0x5C];
+    void* m_5C;
+};
+
+class Unk_Callable {
+public:
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(u32 a);
+};
+
+struct Unk_Holder109C {
+    u8 unk_0[0x109C];
+    Unk_Callable* m_109C;
+};
+
+struct Unk_Row34 {
+    u8 unk_0[0x19];
+    s8 m_19;
+    u8 unk_1A[0x34 - 0x1A];
+};
+extern Unk_Row34 data_005F3DC0[];
+
+struct Unk_Index1C {
+    u8 unk_0[0x1C];
+    u16 m_1C;
+};
+
+struct Unk_Ptr0C {
+    u8 unk_0[0xC];
+    void* m_C;
+    u32 m_10;
+};
+
+struct Unk_Ptr8 {
+    u8 unk_0[8];
+    struct Unk_Ptr8Body* m_8;
+};
+struct Unk_Ptr8Body {
+    u8 unk_0[2];
+    u16 m_2;
+};
+
+struct Unk_Ptr14 {
+    u8 unk_0[0x14];
+    void* m_14;
+    u8 m_18;
+};
+
+struct Unk_Entry8 {
+    u16 m_0;
+    u8 unk_2[2];
+    f32 m_4;
+};
+struct Unk_EntryTable {
+    Unk_Entry8 m_e[6];
+};
+#endif
