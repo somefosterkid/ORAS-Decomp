@@ -76,7 +76,7 @@ struct Unk_main_V3 {
 struct Unk_main_LytPane {
     u8 m_unk0[0x28];
     Unk_main_V3 m_28;
-    u8 m_unk34[0x40 - 0x34];
+    Unk_main_V3 m_34;
     Unk_main_V2 m_40;
     Unk_main_V2 m_48;
     u8 m_unk50[0xb4 - 0x50];
@@ -140,5 +140,22 @@ struct Unk_main_Ptr4 {
     void *m_p[4];
 };
 void sub_0035DA00(Unk_main_Ptr4 *o);
+
+void sub_00365234(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v);
+void sub_00365C1C(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v);
+
+struct Unk_main_Ctl {
+    u8 m_0;
+    u8 m_1;
+    u8 m_unk2[0x1c - 2];
+    u32 m_1c;
+};
+struct Unk_main_Globals006173F0 {
+    u8 m_unk0[0xd0];
+    Unk_main_Ctl *m_d0;
+};
+extern "C" Unk_main_Globals006173F0 data_006173F0;
+void sub_0037189C(void *unused, u32 v);
+
 
 #endif

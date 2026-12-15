@@ -158,3 +158,33 @@ void sub_0035DA00(Unk_main_Ptr4 *o) {
         o->m_p[i] = 0;
     }
 }
+
+extern void sub_0012A10C(void *, u32);
+extern void sub_003016E0(void *, u32);
+
+//! 0x00365234 sub_00365234
+void sub_00365234(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v) {
+    Unk_main_LytPane *p = sub_004C9138(h, id);
+    if (p != 0) {
+        p->m_28 = *v;
+        p->m_b7 &= 0xcf;
+    }
+}
+
+//! 0x00365C1C sub_00365C1C
+void sub_00365C1C(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v) {
+    Unk_main_LytPane *p = sub_004C9138(h, id);
+    if (p != 0) {
+        p->m_34 = *v;
+        p->m_b7 &= 0xcf;
+    }
+}
+
+//! 0x0037189C sub_0037189C
+void sub_0037189C(void *unused, u32 v) {
+    Unk_main_Ctl *c = data_006173F0.m_d0;
+    c->m_1c = v;
+    sub_0012A10C(c, 0);
+    c->m_1 = 0;
+}
+
