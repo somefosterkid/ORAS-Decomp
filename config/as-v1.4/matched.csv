@@ -4418,6 +4418,8 @@ where,symbol,source,key
 0x0041B730,sub_0041B730,src/main/unsorted/sub_0041B730.cpp,f72a8f0a28f8bd15
 0x0041B738,sub_0041B738,src/main/unsorted/sub_0041B738.cpp,928bc6a57c9c52a5
 0x0041B744,_ZN14Unk_FlagsRef1C8SetFlag0Eb,src/main/unsorted/Obj3F446C_g6w77.cpp,9193ab25ef098a94
+0x0041B814,sub_0041B814,src/main/g6w133/Sub0041B814.cpp,8169a4c117eb6887
+0x0041B91C,_ZN20Unk_DisposableHolder7ReleaseEv,src/main/g6w133/Sub0041B91C.cpp,bcd6fd636579524b
 0x0041B96C,sub_main_0041B96C,src/main/autoport/main_0041B600.cpp,2908525b4f397ebb
 0x0041BBA0,sub_0041BBA0,src/main/generated/tiny_003.cpp,85efaafb04c451bf
 0x0041BBCC,sub_main_0041BBCC,src/main/autoport/main_0041B860.cpp,08f329585468f45a
