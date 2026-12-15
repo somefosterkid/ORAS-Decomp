@@ -9,6 +9,8 @@
 
 struct Unk_FSPart { u32 m_unk0; };   // opaque piece of the world object
 
+struct Unk_FSBitTable { u32 m_unk0; u32 m_size; };   // flag table: +4 is its size/count
+
 struct Unk_FSWorld {
     u8 m_pad0[0x2D4 - 0x0];
     Unk_FSPart m_part2D4;
@@ -16,7 +18,9 @@ struct Unk_FSWorld {
     Unk_FSPart m_partE80;
     u8 m_padE84[0xEF0 - 0xE84];
     Unk_FSPart m_partEF0;
-    u8 m_padEF4[0x3418 - 0xEF4];
+    u8 m_padEF4[0x12EC - 0xEF4];
+    Unk_FSBitTable m_table12EC;
+    u8 m_pad12F4[0x3418 - 0x12F4];
     Unk_FSPart m_part3418;
     u8 m_pad341C[0x13140 - 0x341C];
     Unk_FSPart m_part13140;
@@ -24,7 +28,9 @@ struct Unk_FSWorld {
     Unk_FSPart m_part197D8;
     u8 m_pad197DC[0x1C8D4 - 0x197DC];
     Unk_FSPart m_part1C8D4;
-    u8 m_pad1C8D8[0x27ED8 - 0x1C8D8];
+    u8 m_pad1C8D8[0x1FFF8 - 0x1C8D8];
+    Unk_FSPart m_part1FFF8;
+    u8 m_pad1FFFC[0x27ED8 - 0x1FFFC];
     Unk_FSPart m_part27ED8;
     u8 m_pad27EDC[0x2F798 - 0x27EDC];
     Unk_FSPart m_part2F798;
