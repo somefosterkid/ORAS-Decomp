@@ -3851,6 +3851,7 @@ where,symbol,source,key
 0x003DC7DC,sub_003DC7DC,src/main/unsorted/sub_003DC7DC.cpp,656e2ac6eff1fe6f
 0x003DC7EC,sub_003DC7EC,src/main/generated/tiny_003.cpp,a516ce7623794d91
 0x003DC7F0,sub_003DC7F0,src/main/generated/tiny_003.cpp,1696492b78f9d4a8
+0x003DCBDC,_ZN24Unk_main_vtable_005DF0583vf4Ev,src/main/Unk_main_vtable_005DF058.cpp,368b9f8388ebd4e0
 0x003DCEEC,_ZN24Unk_main_vtable_005DF058D2Ev,src/main/generated/family_015.cpp,4c99b9afbf84a21b
 0x003DCF20,sub_003DCF20,src/main/generated/tiny_003.cpp,1f3c7ebc232f905f
 0x003DCF98,sub_003DCF98,src/main/unsorted/Chunk3CC7F4h.cpp,aaf64199a72b1978
