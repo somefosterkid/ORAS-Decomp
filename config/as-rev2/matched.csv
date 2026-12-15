@@ -5598,6 +5598,7 @@ where,symbol,source,key
 0x0047CC1C,sub_0047CC1C,src/main/generated/tiny_004.cpp,93caaab8d3fb4c26
 0x0047CC30,sub_0047CC30,src/main/generated/tiny_004.cpp,7edb23ece30ecca8
 0x0047CD0C,Unk_main_vtable_005E1004D1Ev,src/main/unsorted/Unk_main_vtable_005E1004.cpp,5e3967afeb868e01
+0x0047DA3C,Unk_main_vtable_005E1014::vf2,src/main/unsorted/Unk_005E1014.cpp,a0d8037a92b785a4
 0x0047DAF8,24Unk_main_vtable_005E1014C1Ev,src/main/generated/dtors_001.cpp,ed2817814365698c
 0x0047DCC4,sub_main_0047DCC4,src/main/autoport/main_0047DAC0.cpp,8671ded4676506ed
 0x0047DCE0,sub_0047DCE0,src/main/generated/family_007.cpp,7a0374bb029d4ba5
@@ -5655,6 +5656,7 @@ where,symbol,source,key
 0x0048A98C,sub_0048A98C,src/main/generated/tiny_004.cpp,778c2044b853b2b7
 0x0048A9A0,sub_main_0048A9A0,src/main/autoport/main_0048A79C.cpp,8c992dfad04d1bfb
 0x0048AE18,sub_0048AE18,src/main/unsorted/sub_0048AE18.cpp,88b33124588c23c9
+0x0048AF08,Unk_main_vtable_005E1458::~Unk_main_vtable_005E1458@D1,src/main/unsorted/Unk_005E1458.cpp,69e10d6fd87758ac
 0x0048AF58,sub_0048AF58,src/main/generated/tiny_004.cpp,93c0db48675ed7a0
 0x0048AF5C,sub_0048AF5C,src/main/unsorted/sub_0048AF5C.cpp,cc5a02b6e4251cfa
 0x0048AF64,sub_0048AF64,src/main/generated/tiny_004.cpp,0bb0ebd4ee6ea418
@@ -17254,6 +17256,8 @@ DllUSSecretBase:0x000033B0,35Unk_DllUSSecretBase_vtable_00012494D0Ev,src/DllUSSe
 DllUSSecretBase:0x000033D4,35Unk_DllUSSecretBase_vtable_00012494D1Ev,src/DllUSSecretBase/fpreg/Unk_DllUSSecretBase_vtable_00012494.cpp,daa4fdd302c3aa27
 DllUSSecretBase:0x000033F8,Unk_DllUSSecretBase_vtable_00012344D0Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,df98f717cdaaa8af
 DllUSSecretBase:0x00003420,Unk_DllUSSecretBase_vtable_00012344D1Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,7b2f04e0b5c2051b
+DllUSSecretBase:0x00003448,Unk_DllUSSecretBase_vtable_00012504::~Unk_DllUSSecretBase_vtable_00012504@D0,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012504.cpp,0bb93f9615c21454
+DllUSSecretBase:0x000034E8,Unk_DllUSSecretBase_vtable_00012504::~Unk_DllUSSecretBase_vtable_00012504@D1,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012504.cpp,40d2cb85146bbe4e
 DllUSSecretBase:0x00003634,f_DllUSSecretBase_00003634,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_00003634.cpp,1c90c6259db526c5
 DllUSSecretBase:0x000036CC,f_DllUSSecretBase_000036CC,src/DllUSSecretBase/generated/tiny_000.cpp,eafaa02057bf9caf
 DllUSSecretBase:0x000036DC,f_DllUSSecretBase_000036DC,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_000036DC.cpp,71479d384975cc9c
