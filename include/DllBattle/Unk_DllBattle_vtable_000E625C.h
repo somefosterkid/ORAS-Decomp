@@ -7,6 +7,24 @@
 struct Unk_DllBattle_000E625C_Rec30 { u8 m_data[0x30]; };
 struct Unk_DllBattle_000E625C_Rec40 { u8 unk_0[0x10]; Unk_DllBattle_000E625C_Rec30 m_data10; };
 
+struct Unk_DllBattle_000E625C_Target { u8 unk_0[0xC]; u32 m_valueC; };
+struct Unk_DllBattle_000E625C_Owner { u8 unk_0[0x38]; u8 m_area38[8]; };
+struct Unk_DllBattle_000E625C_Item {
+    u8 unk_0[8];
+    u8 m_area8[8];
+    Unk_DllBattle_000E625C_Owner* m_owner10;
+    u8 m_kind14;
+    u8 unk_15[7];
+    Unk_DllBattle_000E625C_Target* m_target1C;
+    u8 unk_20[0xC];
+    float m_scale2C;
+};
+struct Unk_DllBattle_000E625C_ItemList {
+    u8 unk_0[4];
+    s32 m_count4;
+    Unk_DllBattle_000E625C_Item** m_items8;
+};
+
 struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     virtual void vf6();
     virtual void vf7();
@@ -72,6 +90,12 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     Unk_DllBattle_000E625C_Rec40* m_recs44;
     u8 unk_48[4];
     Unk_DllBattle_000E625C_Rec30* m_recs4C;
+    u8 unk_50[0xEC];
+    Unk_DllBattle_000E625C_ItemList* m_items13c;
+
+    void sub_0039904C();   // slot 10
 };
+
+void sub_0056DA8C(u32 target, const void* owner, void* area, float scale);
 
 #endif

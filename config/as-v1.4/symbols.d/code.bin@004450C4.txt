@@ -1,0 +1,3 @@
+# code.bin@004450C4: names for match.py (tools/g6/symbols.py add)
+_Z13Btl_Set451268Pvjj = code.bin:0x00451268
+_Z13Btl_Set4512CCPvjj = code.bin:0x004512CC
