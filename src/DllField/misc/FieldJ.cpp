@@ -187,3 +187,5 @@ FieldEvSlot* FieldEvSlot::Set(const void* tag, u8 kind)
     m_00 = tag;
     return this;
 }
+// DE124/DE188/DE0F0/DE14C (set slot +0xc, call sub_004E3B48(g->m_8b4, g)): game keeps r0 live, we allocate r0 for the byte; not reproduced
+// E2F4C/E3550/E4938 (phase-0 step then release): armcc loads the flag after the manager here; 8 source orders tried, not reproduced

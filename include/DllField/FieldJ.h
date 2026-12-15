@@ -69,11 +69,22 @@ struct FieldEvSlot
     FieldEvSlot* Set(const void* tag, u8 kind);
 };
 
+struct FieldEvMgr;
+
+struct FieldGameSys
+{
+    u8 m_00[0x8b4];
+    FieldEvMgr* m_8b4;
+};
+
 struct FieldEvCtx
 {
-    u8 m_00[0xc];
+    FieldGameSys* m_00;
+    u8 m_04[8];
     FieldEvSlot m_0c;
 };
+
+void sub_004E3B48(FieldEvMgr* mgr, FieldGameSys* g);
 
 u16 sub_0048AF80(u32 a);
 
@@ -83,6 +94,8 @@ extern const u8 data_000F4932[];
 extern const u8 data_000F4934[];
 extern const u8 data_000F4936[];
 extern const u8 data_000F4938[];
+extern const u8 data_000F493C[];
+extern const u8 data_000F493E[];
 extern const u8 data_000F493A[];
 extern const u8 data_000F494B[];
 extern const u8 data_000F494E[];
