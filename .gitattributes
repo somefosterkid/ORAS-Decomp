@@ -1,2 +1,3 @@
 config/*/symbols.txt merge=union
 config/*/matched.csv merge=ledger
+config/*/starts.d/*.txt merge=union
