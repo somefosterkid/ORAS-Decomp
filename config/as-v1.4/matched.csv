@@ -6352,6 +6352,8 @@ where,symbol,source,key
 0x004D2900,sub_004D2900,src/main/generated/tiny_005.cpp,a1c8d12feb009697
 0x004D2954,sub_004D2954,src/main/generated/tiny_005.cpp,a0a0e66b2c12ff73
 0x004D2970,sub_004D2970,src/main/generated/tiny_005.cpp,68a2ee595a403ed9
+0x004D2A2C,sub_004D2A2C,src/main/autoport/main_004D2A2C.cpp,39b5515ccd15de4a
+0x004D2AB4,sub_004D2AB4,src/main/autoport/main_004D2A2C.cpp,97f56d87b59b917c
 0x004D2B98,sub_004D2B98,src/main/generated/tiny_005.cpp,2a625abb22371348
 0x004D2D0C,sub_004D2D0C,src/main/generated/tiny_005.cpp,378fcd830b418afc
 0x004D2D40,sub_004D2D40,src/main/generated/tiny_005.cpp,1582001717fe4108
