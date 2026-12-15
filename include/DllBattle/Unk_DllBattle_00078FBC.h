@@ -32,14 +32,20 @@ struct Unk_DllBattle_Record {
 
 struct Unk_DllBattle_Table;
 struct Unk_DllBattle_Record;
-u32 f_DllBattle_0007A934(Unk_DllBattle_Record* r, u32 which);
+s32 f_DllBattle_0007A934(Unk_DllBattle_Record* r, u32 which);
+s32 f_DllBattle_000777A0(Unk_DllBattle_Record* r);
 u32 f_DllBattle_0007399C(Unk_DllBattle_Record* r);
 u32 f_DllBattle_0007A85C(Unk_DllBattle_Record* r);
 
 // Key plus operand pair read by the two-argument lookups.
 struct Unk_DllBattle_KeyVal {
     u32 m_key;
-    u32 m_val;
+    s32 m_val;
+};
+struct Unk_DllBattle_KeyArgVal {
+    u32 m_key;
+    u32 m_arg;
+    s32 m_val;
 };
 Unk_DllBattle_Record* f_DllBattle_00076BF0(Unk_DllBattle_Table* t, u32 key);
 
@@ -86,14 +92,25 @@ struct Unk_DllBattle_Lookup {
     bool flag_16c(const u32* p) const;
     bool flag_169(const u32* p) const;
     bool flag_16a(const u32* p) const;
-    u32 chk_11(const u32* p) const;
-    u32 chk_12(const u32* p) const;
+    s32 chk_11(const u32* p) const;
+    s32 chk_12(const u32* p) const;
     bool is_399C(const u32* p) const;
     bool not_399C(const u32* p) const;
     bool not_85C_12(const u32* p) const;
     bool not_chk_d(const u32* p) const;
-    u32 chk_val(const Unk_DllBattle_KeyVal* p) const;
+    s32 chk_val(const Unk_DllBattle_KeyVal* p) const;
     bool eq_12(const Unk_DllBattle_KeyVal* p) const;
+    bool a_gt(const u32* p) const;
+    bool a_ne(const u32* p) const;
+    bool a_lt(const u32* p) const;
+    bool lim_lt(const Unk_DllBattle_KeyVal* p) const;
+    bool lim_gt(const Unk_DllBattle_KeyVal* p) const;
+    bool lim_eq_up(const Unk_DllBattle_KeyVal* p) const;
+    bool lim_ne_up(const Unk_DllBattle_KeyVal* p) const;
+    bool arg_lt(const Unk_DllBattle_KeyArgVal* p) const;
+    bool arg_eq(const Unk_DllBattle_KeyArgVal* p) const;
+    bool arg_gt(const Unk_DllBattle_KeyArgVal* p) const;
+    bool arg_ne(const Unk_DllBattle_KeyArgVal* p) const;
 };
 
 #endif

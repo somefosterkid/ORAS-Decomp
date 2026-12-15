@@ -40,6 +40,38 @@ void Unk_DllBattle_Holder9B5E0::flush(Unk_DllBattle_Sink* sink) {
     }
 }
 
+//! DllBattle:0x0009D4B4 Holder9D4B45flush
+void Unk_DllBattle_Holder9D4B4::flush(Unk_DllBattle_Sink* sink) {
+    if (m_child) {
+        f_DllBattle_00000550(m_child);
+        f_DllBattle_0005BB9C(sink);
+    }
+}
+
+//! DllBattle:0x0009E758 Holder9E7585flush
+void Unk_DllBattle_Holder9E758::flush(Unk_DllBattle_Sink* sink) {
+    if (m_child) {
+        f_DllBattle_00000550(m_child);
+        f_DllBattle_0005BB9C(sink);
+    }
+}
+
+//! DllBattle:0x0009FA04 Holder9FA045flush
+void Unk_DllBattle_Holder9FA04::flush(Unk_DllBattle_Sink* sink) {
+    if (m_child) {
+        f_DllBattle_00000550(m_child);
+        f_DllBattle_0005BB9C(sink);
+    }
+}
+
+//! DllBattle:0x0009CA04 Holder9CA045flush
+void Unk_DllBattle_Holder9CA04::flush(Unk_DllBattle_Sink* sink) {
+    if (m_child) {
+        f_DllBattle_00000550(m_child);
+        f_DllBattle_0005BB9C(sink);
+    }
+}
+
 //! DllBattle:0x00090758 Stream9read_flag
 void Unk_DllBattle_Stream::read_flag(Unk_DllBattle_Flag* out) {
     u32 v;

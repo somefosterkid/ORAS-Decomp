@@ -73,9 +73,9 @@ bool Unk_DllBattle_Lookup::flag_169(const u32* p) const { u32 v = find(*p)->m_16
 //! DllBattle:0x00087DC0 Lookup8flag_16a
 bool Unk_DllBattle_Lookup::flag_16a(const u32* p) const { u32 v = find(*p)->m_16a & 0x20; return v != 0; }
 //! DllBattle:0x0007E3EC Lookup6chk_11
-u32 Unk_DllBattle_Lookup::chk_11(const u32* p) const { return f_DllBattle_0007A934(find(*p), 0x11); }
+s32 Unk_DllBattle_Lookup::chk_11(const u32* p) const { return f_DllBattle_0007A934(find(*p), 0x11); }
 //! DllBattle:0x0007F504 Lookup6chk_12
-u32 Unk_DllBattle_Lookup::chk_12(const u32* p) const { return f_DllBattle_0007A934(find(*p), 0x12); }
+s32 Unk_DllBattle_Lookup::chk_12(const u32* p) const { return f_DllBattle_0007A934(find(*p), 0x12); }
 //! DllBattle:0x0007E5A0 Lookup7is_399C
 bool Unk_DllBattle_Lookup::is_399C(const u32* p) const { return f_DllBattle_0007399C(find(*p)) != 0; }
 //! DllBattle:0x0007EABC Lookup8not_399C
@@ -85,9 +85,81 @@ bool Unk_DllBattle_Lookup::not_85C_12(const u32* p) const { return f_DllBattle_0
 //! DllBattle:0x0007D2B4 Lookup9not_chk_d
 bool Unk_DllBattle_Lookup::not_chk_d(const u32* p) const { bool b = f_DllBattle_0007A934(find(*p), 0xD) == 0; return !b; }
 //! DllBattle:0x0007E9AC Lookup7chk_val
-u32 Unk_DllBattle_Lookup::chk_val(const Unk_DllBattle_KeyVal* p) const { return f_DllBattle_0007A934(find(p->m_key), p->m_val & 0xFF); }
+s32 Unk_DllBattle_Lookup::chk_val(const Unk_DllBattle_KeyVal* p) const { return f_DllBattle_0007A934(find(p->m_key), p->m_val & 0xFF); }
 //! DllBattle:0x0007EB5C Lookup5eq_12
 bool Unk_DllBattle_Lookup::eq_12(const Unk_DllBattle_KeyVal* p) const { return find(p->m_key)->m_12 == p->m_val; }
+
+//! DllBattle:0x00087E1C Lookup4a_gt
+bool Unk_DllBattle_Lookup::a_gt(const u32* p) const {
+    Unk_DllBattle_Record* r = find(*p);
+    s32 x = f_DllBattle_0007A934(r, 8);
+    s32 y = f_DllBattle_0007A934(r, 0xA);
+    return x > y;
+}
+//! DllBattle:0x00089198 Lookup4a_ne
+bool Unk_DllBattle_Lookup::a_ne(const u32* p) const {
+    Unk_DllBattle_Record* r = find(*p);
+    s32 x = f_DllBattle_0007A934(r, 8);
+    s32 y = f_DllBattle_0007A934(r, 0xA);
+    return x != y;
+}
+//! DllBattle:0x000891E0 Lookup4a_lt
+bool Unk_DllBattle_Lookup::a_lt(const u32* p) const {
+    Unk_DllBattle_Record* r = find(*p);
+    s32 x = f_DllBattle_0007A934(r, 8);
+    s32 y = f_DllBattle_0007A934(r, 0xA);
+    return x < y;
+}
+//! DllBattle:0x0007D340 Lookup6lim_lt
+bool Unk_DllBattle_Lookup::lim_lt(const Unk_DllBattle_KeyVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    s32 lim = f_DllBattle_000777A0(r) >> 12;
+    return p->m_val < lim;
+}
+//! DllBattle:0x0007E534 Lookup6lim_gt
+bool Unk_DllBattle_Lookup::lim_gt(const Unk_DllBattle_KeyVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    s32 lim = f_DllBattle_000777A0(r) >> 12;
+    return p->m_val > lim;
+}
+//! DllBattle:0x0007E4EC Lookup9lim_eq_up
+bool Unk_DllBattle_Lookup::lim_eq_up(const Unk_DllBattle_KeyVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    s32 x = f_DllBattle_000777A0(r);
+    s32 lim = (x >> 12) + ((x & 0xFFF) != 0);
+    return p->m_val == lim;
+}
+//! DllBattle:0x0007EA74 Lookup9lim_ne_up
+bool Unk_DllBattle_Lookup::lim_ne_up(const Unk_DllBattle_KeyVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    s32 x = f_DllBattle_000777A0(r);
+    s32 lim = (x >> 12) + ((x & 0xFFF) != 0);
+    return p->m_val != lim;
+}
+//! DllBattle:0x0007EB94 Lookup6arg_lt
+bool Unk_DllBattle_Lookup::arg_lt(const Unk_DllBattle_KeyArgVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    s32 x = f_DllBattle_0007A934(r, p->m_arg & 0xFF);
+    return p->m_val < x;
+}
+//! DllBattle:0x0007F6B8 Lookup6arg_eq
+bool Unk_DllBattle_Lookup::arg_eq(const Unk_DllBattle_KeyArgVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    s32 x = f_DllBattle_0007A934(r, p->m_arg & 0xFF);
+    return p->m_val == x;
+}
+//! DllBattle:0x0007F6F8 Lookup6arg_gt
+bool Unk_DllBattle_Lookup::arg_gt(const Unk_DllBattle_KeyArgVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    s32 x = f_DllBattle_0007A934(r, p->m_arg & 0xFF);
+    return p->m_val > x;
+}
+//! DllBattle:0x0007FEEC Lookup6arg_ne
+bool Unk_DllBattle_Lookup::arg_ne(const Unk_DllBattle_KeyArgVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    s32 x = f_DllBattle_0007A934(r, p->m_arg & 0xFF);
+    return p->m_val != x;
+}
 
 Unk_DllBattle_Record* Unk_DllBattle_Lookup::find(u32 key) const {
     u32 r = f_DllBattle_00062210(this, key);
