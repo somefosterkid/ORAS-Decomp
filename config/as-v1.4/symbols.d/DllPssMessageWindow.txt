@@ -1,0 +1,4 @@
+# DllPssMessageWindow: names for match.py (tools/g6/symbols.py add)
+_ZN39Unk_DllPssMessageWindow_vtable_0000224C10f_000013B0Ev = DllPssMessageWindow:0x000013B0
+_ZTV39Unk_DllPssMessageWindow_vtable_0000224C = DllPssMessageWindow:0x00002244
+_ZTV39Unk_DllPssMessageWindow_vtable_000022CC = DllPssMessageWindow:0x000022C4
