@@ -30,7 +30,7 @@ DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	17	17	432	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
 DllFieldEventEntranceIn	28	28	452	0	0	0	0
-DllFieldEventFishing	3	3	60	0	0	0	0
+DllFieldEventFishing	5	5	144	0	0	0	0
 DllFieldEventFlash	7	7	160	0	0	0	0
 DllFieldEventPlayer	77	77	668	0	0	0	0
 DllFieldEventPokeRideAction	4	4	204	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	28	28	624	0	0	0	0
 DllWazaOboe	35	35	544	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7549	7529	165052	0	20	0	0
+code.bin	7555	7535	166004	0	20	0	0
