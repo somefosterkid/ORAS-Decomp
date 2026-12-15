@@ -30,8 +30,8 @@ bool BtlScriptCmd::f_DllBattle_0000CA50(u32 a, const u32* args) {
     BtlScriptSlot* s = m_ctx->slot(idx);
     u8 bit = args[1];
     u32 one = 1;
-    u8* p = s->m_bits166;
     u32 i = bit >> 3;
+    u8* p = s->m_bits166;
     p[i] = p[i] | (one << (bit & 7));
     return one;
 }

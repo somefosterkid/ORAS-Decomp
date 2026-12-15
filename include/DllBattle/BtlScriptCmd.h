@@ -61,6 +61,15 @@ inline BtlScriptSlot* BtlScriptCtx::slot(u32 index) {
     return m_slots[index];
 }
 
+// Packed 7-byte parameter block built by one command.
+struct BtlScriptParams7 {
+    u16 m_h0;
+    u16 m_h2;
+    u8 m_b4;
+    u8 m_b5;
+    u8 m_b6;
+};
+
 struct BtlScriptCmd {
     void* m_0;
     u32 m_4;
@@ -96,6 +105,12 @@ struct BtlScriptCmd {
     bool f_DllBattle_0000EDC4(u32 a, const u32* args);
     bool f_DllBattle_0000C6FC(u32 a, const u32* args);
     bool f_DllBattle_0000B51C(u32 a, const u32* args);
+    u32 f_DllBattle_0001D8D8(u32 index);
+    bool f_DllBattle_0000B3FC(u32 a, const u32* args);
+    bool f_DllBattle_00008C30(u32* state, const u32* args);
+    bool f_DllBattle_0000B5D4(u32 a, const u32* args);
+    bool f_DllBattle_0000DE08(u32 a, const u32* args);
+    bool f_DllBattle_0000C80C(u32 a, const u32* args);
     bool f_DllBattle_00007B9C(u32 a, const u32* args);
     bool f_DllBattle_0000C4D8(u32* state, const u32* args);
     bool f_DllBattle_000089D4(u32* state, const u32* args);
