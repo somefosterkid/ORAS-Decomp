@@ -5295,6 +5295,7 @@ where,symbol,source,key
 0x00465AC8,sub_00465AC8,src/main/generated/tiny_004.cpp,e61f8601d896aec1
 0x00465AFC,sub_00465AFC,src/main/generated/tiny_004.cpp,03f8c130325e392d
 0x00465B00,sub_00465B00,src/main/generated/tiny_004.cpp,f92ee33aaba2001b
+0x00465CE0,_Z12sub_00465CE0P30Unk_main_vtable_005DE8D4_TableP24Unk_main_vtable_005DE8D4j,src/main/unsorted/Unk_main_vtable_005DE8D4.cpp,e8fd6cc206066f0b
 0x00465DA0,sub_00465DA0,src/main/unsorted/sub_00465DA0.cpp,2a60596df48d166f
 0x00465DAC,sub_00465DAC,src/main/generated/tiny_004.cpp,005942e6748de0e9
 0x00465DBC,sub_main_00465DBC,src/main/autoport/main_00465BB8.cpp,9c4f46d4392f6f13
