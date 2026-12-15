@@ -10755,11 +10755,13 @@ code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b
 0x00385FC8,sub_00385FC8,src/main/generated/tiny_002.cpp,0ea48fa69e817e2e
 0x00385FCC,sub_00385FCC,src/main/generated/tiny_002.cpp,a98e618875ac27d9
 0x00386CA4,sub_00386CA4,src/main/generated/tiny_002.cpp,58b0a8bc16daa104
+0x00387230,_ZN3gfl3grp3g3d5Light6SetVecEPKNS1_9LightVec3E,src/main/gfl/grp/g3d/Light.cpp,ed91359ec9236e82
 0x003875A4,sub_003875A4,src/main/generated/tiny_002.cpp,8d77d918387d60df
 0x003875BC,sub_003875BC,src/main/generated/tiny_002.cpp,3acc36c5dbca50e7
 0x003875DC,sub_003875DC,src/main/generated/tiny_002.cpp,4bdfa13c9611f6ab
-0x003878E0,_ZN3gfl3grp3g3d5Light9NotifyEnvEv,src/main/gfl/grp/g3d/Light.cpp,ed30407958c7c6ee
-0x00388268,_ZN3gfl3grp3g3d5Light9UpdateEnvEv,src/main/gfl/grp/g3d/Light.cpp,2caaf8abb5363e9f
+0x003878E0,_ZN3gfl3grp3g3d5Light9NotifyEnvEv,src/main/gfl/grp/g3d/Light.cpp,bf7163aa2f63c9ff
+0x00387B84,_ZN3gfl3grp3g3d5Light7SetVec2EPKNS1_9LightVec3E,src/main/gfl/grp/g3d/Light.cpp,cfdb6e8b919f4c03
+0x00388268,_ZN3gfl3grp3g3d5Light9UpdateEnvEv,src/main/gfl/grp/g3d/Light.cpp,6f80fd309eb7a9b8
 0x00389468,sub_00389468,src/main/generated/tiny_002.cpp,9b37e56add398f97
 0x00389580,sub_00389580,src/main/generated/tiny_002.cpp,46b282b523541f08
 0x00389FD4,sub_00389FD4,src/main/generated/tiny_002.cpp,c7722eff6e6df8e8
