@@ -51,7 +51,8 @@ struct FieldFlagsObj
     u8 m_1c0[2];
 };
 
-struct FieldScriptCtx;
+struct FieldScriptUser { u8 m_00[0x90]; void* m_90; };
+struct FieldScriptCtx { u8 m_00[0x44]; FieldScriptUser* m_44; };
 struct FieldWorkSub
 {
     u8 m_00[0x10];
