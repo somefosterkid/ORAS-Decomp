@@ -38,3 +38,16 @@ struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
 
 //! code.bin:0x001E7D6C Unk_main_vtable_005D4794D2Ev
 Unk_main_vtable_005D4794::~Unk_main_vtable_005D4794() {}
+
+// a second class on the same base, its destructor does nothing of its own
+struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
+    virtual ~Unk_main_vtable_005DCF84();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf5();
+};
+
+//! code.bin:0x003444D0 Unk_main_vtable_005DCF84D2Ev
+Unk_main_vtable_005DCF84::~Unk_main_vtable_005DCF84() {}
+
+//! code.bin:0x00344498 Unk_main_vtable_005DCF84D0Ev
