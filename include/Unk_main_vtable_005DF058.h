@@ -10,7 +10,13 @@ struct Unk_main_vtable_005DF058 : Unk_main_vtable_005DE6F4 {
     virtual ~Unk_main_vtable_005DF058();
     virtual void vf2();
     virtual void vf3();
+    virtual void vf4();
     virtual void vf5();
+
+    u8 unk_20[0x0C];   // +0x20: nothing seen to use it
+    void* m_2c;   // +0x2c
+    u32 m_30;     // +0x30
+    void* m_34;   // +0x34
 };
 
 #endif

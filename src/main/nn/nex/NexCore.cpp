@@ -1,4 +1,5 @@
 #include "types.h"
+#include "LockedBlockReader.h"
 
 extern "C" void sub_001613F4(void* obj);
 extern "C" u32 sub_00176C04(void* obj);
@@ -68,22 +69,6 @@ struct PtrHolder08 {
     u32 Deref() const;
 };
 
-struct LockedBlockReader {
-    u8 ReadByte14();
-    u8 ReadByte19();
-    u8 ReadByte17();
-    u8 ReadByte18();
-    u32 ReadBits15();
-    u32 ReadBits05();
-    u32 ReadBits10();
-    u8 ReadByte1A();
-    u8 ReadByte1B();
-    u32 ReadBits20();
-    u32 ReadBits25();
-    u32 ReadWord08();
-    u32 ReadByte15Shift3();
-    u16 ReadU16At00();
-};
 
 //! 0x0015006C _ZNK2nn3nex9Holder1388GetSub78Ev
 u32 Holder138::GetSub78() const {

@@ -1,6 +1,17 @@
 # code.bin@00150000: names for match.py (tools/g6/symbols.py add)
+_ZNK2nn3nex7qResult9IsSuccessEv = code.bin:0x00152500
+_ZN2nn3nex17LockedBlockReader10ReadByte19Ev = code.bin:0x00152F6C
+_ZN2nn3nex17LockedBlockReader10ReadByte17Ev = code.bin:0x00152F98
+_ZN2nn3nex17LockedBlockReader10ReadByte18Ev = code.bin:0x00152FC4
+_ZN2nn3nex17LockedBlockReader10ReadBits15Ev = code.bin:0x00152FF0
+_ZN2nn3nex17LockedBlockReader10ReadBits05Ev = code.bin:0x00153024
+_ZN2nn3nex17LockedBlockReader10ReadBits10Ev = code.bin:0x00153058
+_ZN2nn3nex17LockedBlockReader10ReadByte1AEv = code.bin:0x0015308C
+_ZN2nn3nex17LockedBlockReader10ReadByte1BEv = code.bin:0x001530B8
+_ZN2nn3nex17LockedBlockReader10ReadBits20Ev = code.bin:0x001530E4
+_ZN2nn3nex17LockedBlockReader10ReadBits25Ev = code.bin:0x00153118
+__aeabi_uidivmod = code.bin:0x0015EC24
 _ZN22Unk_main_Base_0028D3A0dlEPv = code.bin:0x001609E0
 _ZN24Unk_main_vtable_005D6524dlEPv = code.bin:0x001609E0
 _ZN24Unk_main_vtable_005D81E4dlEPv = code.bin:0x001609E0
-_ZNK2nn3nex7qResult9IsSuccessEv = code.bin:0x00152500
 sub_00170DAC = code.bin:0x00170DAC
