@@ -6471,6 +6471,8 @@ where,symbol,source,key
 0x004D3940,sub_004D3940,src/main/generated/tiny_005.cpp,4faf214a2cdb7e9f
 0x004D3954,sub_004D3954,src/main/generated/tiny_005.cpp,b5a8934b67d29db5
 0x004D401C,sub_004D401C,src/main/generated/tiny_005.cpp,ffd84b00462670d5
+0x004D402C,_ZN24Unk_main_vtable_005DEB686GetTagEv,src/main/unsorted/Unk_main_vtable_005DEB68.cpp,1962f3ef138890cc
+0x004D4078,_ZN24Unk_main_vtable_005DEB685IsTagEPK20Unk_main_Tag005DE818,src/main/unsorted/Unk_main_vtable_005DEB68.cpp,38f03ebcc578cff0
 0x004D40D4,sub_004D40D4,src/main/generated/tiny_005.cpp,8c87cf6cf1e5ce43
 0x004D40D8,sub_004D40D8,src/main/unsorted/sub_004D40D8.cpp,e68c3e73bacbe7d2
 0x004D40E0,sub_004D40E0,src/main/unsorted/sub_004D40E0.cpp,ea5b9b3b2af55d4a
@@ -17205,6 +17207,8 @@ DllVSDemo:0x00001AB8,f_DllVSDemo_00001AB8,src/DllVSDemo/generated/tiny_000.cpp,3
 DllVSDemo:0x00001ABC,f_DllVSDemo_00001ABC,src/DllVSDemo/unsorted/f_DllVSDemo_00001ABC.cpp,7a0d379ba3d5c146
 DllVSDemo:0x00001B5C,f_DllVSDemo_00001B5C,src/DllVSDemo/unsorted/f_DllVSDemo_00001B5C.cpp,673abb64d9404899
 DllVSDemo:0x00001B64,f_DllVSDemo_00001B64,src/DllVSDemo/generated/tiny_000.cpp,5d8b59e9d956eb6d
+DllVSDemo:0x000022A8,_ZN29Unk_DllVSDemo_vtable_000034844vf14Ev,src/DllVSDemo/unsorted/Unk_DllVSDemo_vtable_00003484_fp.cpp,031f1123395679bf
+DllVSDemo:0x000027F4,_ZN29Unk_DllVSDemo_vtable_00003484D0Ev,src/DllVSDemo/unsorted/Unk_DllVSDemo_vtable_00003484_fp.cpp,104d00ab4edd80b5
 DllVSDemo:0x00002818,_ZN29Unk_DllVSDemo_vtable_00003484D1Ev,src/DllVSDemo/generated/family_000.cpp,706f4b4fd6083f5c
 DllVSDemo:0x00002858,f_DllVSDemo_00002858,src/DllVSDemo/generated/tiny_000.cpp,af11117dcee74e2b
 DllVSDemo:0x00002890,f_DllVSDemo_00002890,src/DllVSDemo/generated/family_001.cpp,9591bc162d7d4655
