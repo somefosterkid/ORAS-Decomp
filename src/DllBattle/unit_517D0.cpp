@@ -48,3 +48,33 @@ void f_DllBattle_0005D600(Unk_DllBattle_MonSet *s) {
         }
     }
 }
+
+//! DllBattle:0x00056F68 f_DllBattle_00056F68
+u32 f_DllBattle_00056F68(Unk_DllBattle_EntryTable *t, u32 i) {
+    if (t->m_entries[i].m_00 == 0) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return t->m_entries[i].m_02;
+}
+
+//! DllBattle:0x0005ADD4 f_DllBattle_0005ADD4
+u32 f_DllBattle_0005ADD4(Unk_DllBattle_EntryTable *t, u32 i) {
+    u8 n = t->m_count;
+    u32 k = i;
+    if (n <= k) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return t->m_entries[k].m_06;
+}
+
+//! DllBattle:0x00058C4C f_DllBattle_00058C4C
+void *f_DllBattle_00058C4C(Unk_DllBattle_ObjOwner *o, u32 i) {
+    Unk_DllBattle_ObjTable *t = o->m_table;
+    if (i >= 0x18) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    if (t->m_objs[i] == 0) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return t->m_objs[i];
+}

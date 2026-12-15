@@ -49,4 +49,51 @@ struct Unk_DllBattle_MonSet {
     Unk_DllBattle_Mon *m_mons[6];
 };
 
+struct Unk_DllBattle_Rec6 {
+    u32 m_00;
+    u16 m_04;
+};
+
+struct Unk_DllBattle_Rec5 {
+    u32 m_00;
+    u8 m_04;
+};
+
+struct Unk_DllBattle_Bits {
+    u32 m_lo : 10;
+    u32 m_a : 9;
+    u32 m_b : 9;
+    u32 m_c : 3;
+    u32 m_d : 1;
+};
+
+struct Unk_DllBattle_SrcRec {
+    u8 m_pad[0x4a];
+    u8 m_4a;
+};
+
+struct Unk_DllBattle_IdList {
+    u8 m_pad[0x7ec];
+    u8 m_ids[10];
+    u8 m_pad2[0x815 - 0x7ec - 10];
+    u8 m_id;
+    u8 m_index;
+};
+
+struct Unk_DllBattle_ObjTable {
+    u32 m_pad[0x21];
+    void *m_objs[0x18];
+};
+
+struct Unk_DllBattle_ObjOwner {
+    u8 m_pad[8];
+    Unk_DllBattle_ObjTable *m_table;
+};
+
+struct Unk_DllBattle_ByteReader {
+    u32 m_size;
+    u32 m_pos;
+    u16 m_data[1];
+};
+
 #endif
