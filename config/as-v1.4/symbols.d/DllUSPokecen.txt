@@ -1,0 +1,4 @@
+# DllUSPokecen: names for match.py (tools/g6/symbols.py add)
+_ZN18Unk_Pokecen_Elem1CD1Ev = code.bin:0x00381B94
+_ZN18Unk_Pokecen_Elem10D1Ev = code.bin:0x00381D44
+_ZN18Unk_Pokecen_ObjectD1Ev = code.bin:0x004530E4
