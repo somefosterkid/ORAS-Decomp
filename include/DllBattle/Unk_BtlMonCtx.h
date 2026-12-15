@@ -25,6 +25,11 @@ struct Btl_Cmd {
     u8 m_unk00[4];
     u8 m_04;
     u8 m_05;
+    u8 m_unk06[6];
+    u8 m_0C;
+    u8 m_unk0D[9];
+    u8 m_16;
+    u8 m_17;
 };
 
 // Pending-request record: flag + value (guessed).
