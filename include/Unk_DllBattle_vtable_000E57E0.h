@@ -8,8 +8,19 @@ struct Unk_DllBattle_Ctx2 {
     u8 unk_0[0x1c];
     u32 m_1c;
 };
+struct Unk_DllBattle_CtxRec {
+    u8 unk_0[44];
+};
+struct Unk_DllBattle_CtxCfg {
+    u8 unk_0;
+    u8 m_1;
+    u8 unk_2[0xba];
+    Unk_DllBattle_CtxRec m_bc[2];
+};
 struct Unk_DllBattle_Ctx {
-    u8 unk_0[0x38];
+    u8 unk_0[0x10];
+    Unk_DllBattle_CtxCfg *m_10;
+    u8 unk_14[0x24];
     Unk_DllBattle_Ctx2 *m_38;
     u8 unk_3c[0x48];
     u8 m_84[4];
@@ -17,6 +28,9 @@ struct Unk_DllBattle_Ctx {
     u8 m_815;
     bool FlagMatches(u32 f);
     bool SlotUsed(u32 i);
+    u8 f_FilterOrFF(u32 a, u8 b);  // DllBattle:000D13E4
+    u8 f_Plus2IfMode3(u8 a);  // DllBattle:000D1E08
+    Unk_DllBattle_CtxRec *f_Rec(u32 i);  // DllBattle:000D1E2C
 };
 struct Unk_DllBattle_SlotTable;
 Unk_DllBattle_Ctx2 *sub_0014E380();
