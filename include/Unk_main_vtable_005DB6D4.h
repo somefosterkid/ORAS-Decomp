@@ -1,0 +1,20 @@
+#ifndef UNK_MAIN_VTABLE_005DB6D4_H
+#define UNK_MAIN_VTABLE_005DB6D4_H
+
+#include "types.h"
+
+// Guessed: owns three handles, released in the destructor. Names guessed.
+class Unk_main_vtable_005DB6D4 {
+public:
+    virtual ~Unk_main_vtable_005DB6D4();
+    u32 m_4;
+    void* m_8;
+    void* m_C;
+    void* m_10;
+};
+
+// Release helpers of the handle kinds (code.bin 0x0050B314 and 0x0050B0CC). Names guessed.
+extern void sub_0050B314(u32 count, void** handle);
+extern void sub_0050B0CC(u32 count, void** handle);
+
+#endif
