@@ -2466,6 +2466,7 @@ where,symbol,source,key
 0x0033CC6C,sub_0033CC6C,src/main/generated/tiny_002.cpp,cd9108ce61f144d2
 0x0033CECC,sub_0033CECC,src/main/generated/tiny_002.cpp,f1071ed456bf0565
 0x0033CEE0,sub_0033CEE0,src/main/generated/tiny_002.cpp,06919894e32a05c0
+0x0033D1A4,_ZN24Unk_main_vtable_005DCC803vf5Ev,src/main/Unk_main_vtable_005DCC80.cpp,f70657d0de6deb7f
 0x0033D55C,sub_0033D55C,src/main/unsorted/UnkSmallHelpers4.cpp,7a67ed4a12376ebb
 0x0033D590,sub_0033D590,src/main/generated/tiny_002.cpp,88ed25702ef31f92
 0x0033D740,sub_0033D740,src/main/unsorted/sub_0033D740.cpp,30b8db8e435f9da4
