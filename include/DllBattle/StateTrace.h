@@ -1,0 +1,13 @@
+#ifndef DLLBATTLE_STATETRACE_H
+#define DLLBATTLE_STATETRACE_H
+
+#include "types.h"
+
+// A global record at DllBattle data (v1.4 00109364); +0x64 holds the id of the last step that ran.
+struct Unk_DllBattle_StateTrace {
+    u8 unk_0[0x64];
+    u32 m_step;
+};
+extern Unk_DllBattle_StateTrace data_DllBattle_00109364;
+
+#endif
