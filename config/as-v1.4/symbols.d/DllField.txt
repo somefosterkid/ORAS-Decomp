@@ -1,0 +1,2 @@
+# DllField: names for match.py (tools/g6/symbols.py add)
+_ZN25Unk_DllField_AA50Member08D1Ev = DllField:0x00000828
