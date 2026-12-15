@@ -210,3 +210,58 @@ u32 f_DllField_0008BBE4(const FieldGrid* g, const FieldVec3* v)
     u32 hi = (s32)(v->x / g->m_0c) & 0xff;
     return lo | (hi << 8);
 }
+
+void sub_001E55D8(void* p, u32 a, u32 b, u32 c);
+void sub_003FCAF8(void* p, u32 a, u32 b, bool c);
+void sub_003EBB24(f32 v);
+
+// unmatched (regs/clamp): f_DllField_00095BF0
+u32 f_DllField_00095BF0(void* unused, const FieldCmdArgs* a)
+{
+    u16 x = a->m_04;
+    u16 y = a->m_08;
+    u16 z = a->m_0c;
+    sub_001E55D8(sub_003FE92C()->m_0c->m_64, x, y, z);
+    return 0;
+}
+
+// unmatched (regs/clamp): f_DllField_000962BC
+u32 f_DllField_000962BC(void* unused, const FieldCmdArgs* a)
+{
+    u16 x = a->m_04;
+    u16 y = a->m_08;
+    bool z = a->m_0c != 0;
+    sub_003FCAF8(sub_003FE92C()->m_14, x, y, z);
+    return 0;
+}
+
+//! DllField:0x000A0B34 f_DllField_000A0B34
+FieldElem44* f_DllField_000A0B34(FieldArr44* o, u32 i)
+{
+    if (o->m_1c4 > i)
+        return &o->m_b4[i];
+    f_DllField_00000330(0, 0, 0);
+    return &o->m_b4[0];
+}
+
+// unmatched (regs/clamp): f_DllField_000881B8
+void f_DllField_000881B8(FieldClamp* o, f32 v)
+{
+    o->m_04 = v;
+    if (v <= 0.01f)
+        v = 0.01f;
+    o->m_04 = v;
+    sub_003EBB24(o->m_08);
+    o->m_00 = 1;
+}
+
+// unmatched (regs/clamp): f_DllField_00088FF4
+void f_DllField_00088FF4(FieldClamp* o, f32 v)
+{
+    o->m_04 = v;
+    if (v <= 0.01f)
+        v = 0.01f;
+    o->m_04 = v;
+    sub_003EBB24(o->m_08);
+    o->m_00 = 0;
+}

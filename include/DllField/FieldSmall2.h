@@ -120,6 +120,8 @@ struct FieldSys0C
 {
     u8 m_00[0xc];
     FieldMgr64* m_0c;
+    u8 m_10[4];
+    void* m_14;
 };
 
 struct FieldNode24
@@ -206,6 +208,34 @@ struct FieldObj48
     u32 m_b0;
     u32 m_b4;
     u32 m_b8;
+};
+
+struct FieldCmdArgs
+{
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+};
+
+struct FieldElem44
+{
+    u8 m_00[0x44];
+};
+
+struct FieldArr44
+{
+    u8 m_00[0xb4];
+    FieldElem44 m_b4[4];
+    u16 m_1c4;
+};
+
+struct FieldClamp
+{
+    u8 m_00;
+    u8 m_01[3];
+    f32 m_04;
+    f32 m_08;
 };
 
 #endif
