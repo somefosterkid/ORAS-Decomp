@@ -24,10 +24,10 @@ DllDialogCommon	20	20	448	0	0	0	0
 DllEggDemo	9	9	236	0	0	0	0
 DllEshop	40	40	544	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	2856	2856	67216	0	0	0	0
+DllField	2859	2859	67440	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	15	15	372	0	0	0	0
-DllFieldEventContactEncount	6	6	116	0	0	0	0
+DllFieldEventContactEncount	7	7	304	0	0	0	0
 DllFieldEventEntranceIn	28	28	452	0	0	0	0
 DllFieldEventFishing	3	3	60	0	0	0	0
 DllFieldEventFlash	7	7	160	0	0	0	0
