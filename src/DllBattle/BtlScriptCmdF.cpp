@@ -81,8 +81,8 @@ bool BtlScriptCmd::f_DllBattle_00008C30(u32* state, const u32* args) {
 
 //! DllBattle:0x0000B3FC f_DllBattle_0000B3FC
 bool BtlScriptCmd::f_DllBattle_0000B3FC(u32 a, const u32* args) {
-    const u32 * args_t60 = args;
-    u8 i0 = args_t60[0];
+    const u32 * argsCopy = args;
+    u8 i0 = argsCopy[0];
     BtlScriptSlot* first = m_ctx->slot(i0);
     u8 i1 = args[1];
     BtlScriptSlot* second = m_ctx->slot(i1);

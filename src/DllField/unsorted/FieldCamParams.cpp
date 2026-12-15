@@ -27,9 +27,3 @@ void Unk_FieldCamParams::f_DllField_00038B48() {
     }
 }
 
-//! DllField:0x000397C8 f_DllField_000397C8
-void Unk_FieldCamParams::f_DllField_000397C8(const FieldVec4* vec, f32 v) {
-    m_2D0 = *vec;
-    m_2E0 = v;
-    m_2E4 = 1;
-}

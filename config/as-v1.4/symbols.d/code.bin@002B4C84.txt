@@ -1,0 +1,2 @@
+# code.bin@002B4C84: names for match.py (tools/g6/symbols.py add)
+f_Code_002DBEFC = code.bin:0x002DBEFC

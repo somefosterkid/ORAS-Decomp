@@ -1,7 +1,7 @@
 #include "main/Unk_main_vtable_005E1940.h"
 #include "main/Unk_main_vtable_005E17E0.h"
 
-static void ApplyVisitor(Unk_main_vtable_005E17E0 visitor, u32 flag_t38) { visitor.sub_0049226C(flag_t38); }
+static void ApplyVisitor(Unk_main_vtable_005E17E0 visitor, u32 flagCopy) { visitor.sub_0049226C(flagCopy); }
 //! code.bin:0x00497B38 sub_00497B38
 void Unk_main_vtable_005E1940::sub_00497B38(u32 flag) {
     void*& r_object6C74 = m_object6C;

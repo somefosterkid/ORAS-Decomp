@@ -1,4 +1,5 @@
 #include "types.h"
+#include "netapp/PssActionManager.h"
 
 extern "C" void sub_001EBE00(void* target, void* data);
 extern "C" void sub_0043DE68(void* profile, u32 bit, u32 value);
@@ -7,26 +8,6 @@ namespace netapp {
 namespace pss {
 
 // Reversed from netapp::pss / PSS profile & action helpers (0x0043D2C4..0x0043DE68).
-// Class, field, and method names are guesses; offsets are the game's.
-struct PssActionManager {
-    u8 m_pad0[0x18];
-    u8 m_data[0x44];      // +0x18
-    u8 m_active;          // +0x5C
-    u8 m_pad5D[3];
-    u8 m_enabled;         // +0x60
-    u8 m_pad61[0xE00F];
-    void* m_target;       // +0xE070
-    u8 m_padE074[0x0E];
-    u8 m_flagE082;        // +0xE082
-    u8 m_padE083;
-    u8 m_ready;           // +0xE084
-
-    void StartAction();
-    void ClearReady();
-    void StopAction();
-    void SetFlagE082(u8 val);
-};
-
 struct PssPeerId {
     u32 m_principalId;          // +0x00
     u32 m_04;                   // +0x04
