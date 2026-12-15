@@ -16617,6 +16617,7 @@ DllTitle:0x0001BF3C,f_DllTitle_0001BF3C,src/DllTitle/generated/tiny_000.cpp,b549
 DllTitle:0x0001C1A4,f_DllTitle_0001C1A4,src/DllTitle/unsorted/f_DllTitle_0001C1A4.cpp,09fb6aa33d595415
 DllTitle:0x0001C1AC,f_DllTitle_0001C1AC,src/DllTitle/generated/tiny_000.cpp,c2adf4b3bc03ec51
 DllTitle:0x0001C548,f_DllTitle_0001C548,src/DllTitle/generated/tiny_000.cpp,b9107da70cc61429
+DllTitle:0x0001C5C0,Unk_DllTitle_vtable_0001F184::vf4,src/DllTitle/Title_Pool.cpp,1d8af805000647fc
 DllTitle:0x0001C90C,f_DllTitle_0001C90C,src/DllTitle/generated/tiny_000.cpp,6a6e87851e805f30
 DllTitle:0x0001CD78,f_DllTitle_0001CD78,src/DllTitle/generated/tiny_000.cpp,a0a07e1f5bea8050
 DllTitle:0x0001D090,f_DllTitle_0001D090,src/DllTitle/unsorted/f_DllTitle_0001D090.cpp,08ab5ec9bb3b9252

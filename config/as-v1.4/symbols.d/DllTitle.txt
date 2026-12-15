@@ -1,0 +1,4 @@
+# DllTitle: names for match.py (tools/g6/symbols.py add)
+f_DllTitle_0000C0B8 = DllTitle:0x0000C0B8
+_ZN16Unk_DllTitle_Pool20f_DllTitle_0001C5C8EPKhi = DllTitle:0x0001C5C8
+f_DllTitle_0001C5C8 = DllTitle:0x0001C5C8

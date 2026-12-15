@@ -4,17 +4,19 @@
 
 #include "types.h"
 
+struct Unk_DllTitle_Pool;
+
 class Unk_DllTitle_vtable_0001F184 {
 public:
     virtual ~Unk_DllTitle_vtable_0001F184();
     virtual bool vf2(u32 a1, u32 a2);  // slot 2, DllTitle:0001C42C; the parameters are a guess from its code (types too); the return type is a guess from its code
     virtual void vf3();  // slot 3, DllTitle:00012484
-    virtual bool vf4(u32 a1, u32 a2);  // slot 4, DllTitle:0001C5C0; the parameters are a guess from its code (types too); the return type is a guess from its code
+    virtual bool vf4(const u8* a1, s32 a2);  // slot 4, DllTitle:0001C5C0; the parameters are a guess from its code (types too); the return type is a guess from its code
     virtual bool vf5(u32 a1, u32 a2);  // slot 5, DllTitle:0001C560; the parameters are a guess from its code (types too); the return type is a guess from its code
     virtual void vf6();  // slot 6, DllTitle:0001C5B4
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u32 field_4;  // +0x4, a guess: from 7 functions
+    Unk_DllTitle_Pool* field_4;  // +0x4, a guess: from 7 functions
 };
 
 #endif
