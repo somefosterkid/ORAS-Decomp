@@ -27,7 +27,7 @@ public:
     u8 m_5c;
     u8 m_5d;
     u8 m_5e;
-    u8 m_5f;
+    s8 m_5f;
     float m_60;
     u32 m_64;
     u32 m_68;

@@ -17,7 +17,7 @@ void Unk_main_vtable_005DC6A4::vf6(bool state) {
     }
 }
 
-// vf2 (0x00333DF8) left: store order/pool constant differ
+// vf2 (0x00333DF8): 6-9 words off (register choice for 0x68 stm and 0x7f); 42 orderings tried
 void Unk_main_vtable_005DC6A4::vf2() {
     Unk_main_vtable_005DC704::vf2();
     m_5d = 0;
@@ -35,7 +35,7 @@ void Unk_main_vtable_005DC6A4::vf2() {
     sub_00180360(m_78);
     m_5c = 0;
     m_child = 0;
-    m_5f = 0xFF;
+    m_5f = -1;
     m_a0 = 0;
     m_a2 = 0;
     m_a1 = 1;
