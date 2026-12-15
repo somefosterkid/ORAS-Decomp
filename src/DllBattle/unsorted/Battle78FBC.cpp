@@ -130,7 +130,8 @@ bool Unk_DllBattle_Lookup::lim_gt(const Unk_DllBattle_KeyVal* p) const {
 }
 //! DllBattle:0x0007E4EC Lookup9lim_eq_up
 bool Unk_DllBattle_Lookup::lim_eq_up(const Unk_DllBattle_KeyVal* p) const {
-    Unk_DllBattle_Record* r = find(p->m_key);
+    const Unk_DllBattle_KeyVal * p_t41 = p;
+    Unk_DllBattle_Record* r = find(p_t41->m_key);
     s32 x = f_DllBattle_000777A0(r);
     s32 lim = (x >> 12) + ((x & 0xFFF) != 0);
     return p->m_val == lim;
