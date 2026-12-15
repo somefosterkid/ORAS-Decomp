@@ -10220,6 +10220,8 @@ DllBox:0x00017614,sub_DllBox_00017614,src/DllBox/autoport/DllBox_00017614.cpp,a3
 DllBox:0x00018290,f_DllBox_00018290,src/DllBox/generated/tiny_000.cpp,ff733c076bb3134a
 DllBox:0x000194F8,f_DllBox_000194F8,src/DllBox/generated/tiny_000.cpp,857d59f853f3d1b3
 DllBox:0x0001DE58,f_DllBox_0001DE58,src/DllBox/unsorted/f_DllBox_0001DE58.cpp,b4f8aaf1b50b596e
+DllBox:0x0001DE60,Unk_DllBox_vtable_0002637C::vf4,src/DllBox/unsorted/Unk_DllBox_vtable_0002637C.cpp,6287d3e7f2fd3e0b
+DllBox:0x0001DEE8,Unk_DllBox_vtable_0002637C::vf2,src/DllBox/unsorted/Unk_DllBox_vtable_0002637C.cpp,2590075d3252319e
 DllBox:0x0001F550,f_DllBox_0001F550,src/DllBox/generated/tiny_000.cpp,ed84847c274b43f9
 DllBox:0x0001F58C,f_DllBox_0001F58C,src/DllBox/unsorted/f_DllBox_0001F58C.cpp,20996e42bcd5af2a
 DllBox:0x0001F59C,f_DllBox_0001F59C,src/DllBox/generated/tiny_000.cpp,734cea150862f9f5
