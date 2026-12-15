@@ -14185,6 +14185,8 @@ code.bin:0x0052D198,sub_0052D198,src/main/unsorted/BoundCalls_g6w66.cpp,023f3e8f
 code.bin:0x0052D1D8,sub_0052D1D8,src/main/unsorted/BoundCalls_g6w66.cpp,d9fea4b0538a05c1
 0x0052D214,sub_0052D214,src/main/generated/tiny_006.cpp,d082b520657a0d63
 code.bin:0x0052D218,sub_0052D218,src/main/unsorted/BoundCalls_g6w66.cpp,cbc457c93f711186
+code.bin:0x0052D244,Unk_main_vtable_005D6B90D0Ev,src/main/unsorted/Unk_main_vtable_005D6B90.cpp,1f5d5f1f70975a91
+code.bin:0x0052D270,Unk_main_vtable_005D6B90D1Ev,src/main/unsorted/Unk_main_vtable_005D6B90.cpp,663c528f0eb2734c
 code.bin:0x0052D288,sub_0052D288,src/main/unsorted/BoundCalls_g6w66.cpp,ee75e220e06a8326
 0x0052D2C4,sub_0052D2C4,src/main/generated/tiny_006.cpp,a426e080430ee1a5
 code.bin:0x0052DBFC,Unk_main_vtable_005D6130D2Ev,src/main/unsorted/Structors.cpp,7c58128103384cbb
