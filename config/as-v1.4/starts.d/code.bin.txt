@@ -103,8 +103,14 @@ code.bin 00339844
 code.bin 00339D30
 code.bin 0034A454
 code.bin 00370880
+code.bin 003969E8
+code.bin 00396A28
 code.bin 003AB724
 code.bin 003AC050
+code.bin 003B3C7C
+code.bin 003B3CB0
+code.bin 003B3CF8
+code.bin 003B3D68
 code.bin 003B41B4
 code.bin 003BD4F0
 code.bin 00409CDC

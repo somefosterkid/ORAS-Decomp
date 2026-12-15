@@ -225,16 +225,6 @@ u32 f_DllField_00095BF0(void* unused, const FieldCmdArgs* a)
     return 0;
 }
 
-// unmatched (regs/clamp): f_DllField_000962BC
-u32 f_DllField_000962BC(void* unused, const FieldCmdArgs* a)
-{
-    u16 x = a->m_04;
-    u16 y = a->m_08;
-    bool z = a->m_0c != 0;
-    sub_003FCAF8(sub_003FE92C()->m_14, x, y, z);
-    return 0;
-}
-
 //! DllField:0x000A0B34 f_DllField_000A0B34
 FieldElem44* f_DllField_000A0B34(FieldArr44* o, u32 i)
 {
@@ -268,15 +258,6 @@ void f_DllField_00088FF4(FieldClamp* o, f32 v)
 
 void sub_001E30B8(void* p, bool a, bool b);
 void sub_00482998(void* p, int v);
-
-// unmatched (regs): f_DllField_000950B4
-u32 f_DllField_000950B4(void* unused, const FieldCmdArgs* a)
-{
-    bool x = a->m_04 != 0;
-    bool y = a->m_08 != 0;
-    sub_001E30B8(sub_003FE92C()->m_0c->m_64, x, y);
-    return 0;
-}
 
 //! DllField:0x0009F720 f_DllField_0009F720
 u32 f_DllField_0009F720(FieldState04* o)

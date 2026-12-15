@@ -12,8 +12,8 @@ void Unk_DllTownmap_vtable_0000F1A4::f_00002E70(u32 n) {
     u32 sec = n_c5 % 60;
     sub_00362580(m_window5c, 0, days, 3, 0, 1);
     G6H_2E70_377(this, hour);
-    u32 sec_t50 = sec;
-    u32 a_73 = sec_t50;
+    u32 secCopy = sec;
+    u32 a_73 = secCopy;
     sub_00362580(m_window5c, 2, a_73, 2, 0, 1);
     sub_00362DE4(m_window5c, 0, 0xa2, 0x18d);
 }

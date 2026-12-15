@@ -15,14 +15,6 @@ Unk_DllBattleVideoSave_vtable_00003320::Unk_DllBattleVideoSave_vtable_00003320(U
     m_heap.Setup(0x194 - (0x800000 >> 23), 0x300000, 0x194, 0x800000);
 }
 
-//! DllBattleVideoSave:0x00001DE8 Unk_DllBattleVideoSave_vtable_00003320D2Ev
-//! DllBattleVideoSave:0x00001D94 Unk_DllBattleVideoSave_vtable_00003320D0Ev
-//! DllBattleVideoSave:0x00001E74 Unk_DllBattleVideoSave_vtable_0000334CD0Ev
-Unk_DllBattleVideoSave_vtable_00003320::~Unk_DllBattleVideoSave_vtable_00003320()
-{
-    m_heap.Cleanup();
-}
-
 //! DllBattleVideoSave:0x00001640 f_DllBattleVideoSave_00001640
 u32 Unk_DllBattleVideoSave_vtable_00003320::f_DllBattleVideoSave_00001640()
 {

@@ -115,32 +115,32 @@ bool Unk_DllBattle_Lookup::a_lt(const u32* p) const {
 //! DllBattle:0x0007D340 Lookup6lim_lt
 bool Unk_DllBattle_Lookup::lim_lt(const Unk_DllBattle_KeyVal* p) const {
     
-    const Unk_DllBattle_KeyVal * p_t36 = p;
+    const Unk_DllBattle_KeyVal * pCopy = p;
     
-    s32 lim = f_DllBattle_000777A0((find(p_t36->m_key))) >> 12;
+    s32 lim = f_DllBattle_000777A0((find(pCopy->m_key))) >> 12;
     return p->m_val < lim;
 }
 //! DllBattle:0x0007E534 Lookup6lim_gt
 bool Unk_DllBattle_Lookup::lim_gt(const Unk_DllBattle_KeyVal* p) const {
     Unk_DllBattle_Record* r ;
-    const Unk_DllBattle_KeyVal * p_t47 = p;
-    const Unk_DllBattle_KeyVal * p_t47_t40 = p_t47;
-    r = find(p_t47_t40->m_key);
+    const Unk_DllBattle_KeyVal * pCopy2 = p;
+    const Unk_DllBattle_KeyVal * pCopy3 = pCopy2;
+    r = find(pCopy3->m_key);
     s32 lim = f_DllBattle_000777A0(r) >> 12;
     return p->m_val > lim;
 }
 //! DllBattle:0x0007E4EC Lookup9lim_eq_up
 bool Unk_DllBattle_Lookup::lim_eq_up(const Unk_DllBattle_KeyVal* p) const {
-    const Unk_DllBattle_KeyVal * p_t41 = p;
-    Unk_DllBattle_Record* r = find(p_t41->m_key);
+    const Unk_DllBattle_KeyVal * pCopy4 = p;
+    Unk_DllBattle_Record* r = find(pCopy4->m_key);
     s32 x = f_DllBattle_000777A0(r);
     s32 lim = (x >> 12) + ((x & 0xFFF) != 0);
     return p->m_val == lim;
 }
 //! DllBattle:0x0007EA74 Lookup9lim_ne_up
 bool Unk_DllBattle_Lookup::lim_ne_up(const Unk_DllBattle_KeyVal* p) const {
-    const Unk_DllBattle_KeyVal * p_t94 = p;
-    Unk_DllBattle_Record* r = find(p_t94->m_key);
+    const Unk_DllBattle_KeyVal * pCopy5 = p;
+    Unk_DllBattle_Record* r = find(pCopy5->m_key);
     s32 x = f_DllBattle_000777A0(r);
     s32 lim = (x >> 12) + ((x & 0xFFF) != 0);
     return p->m_val != lim;
