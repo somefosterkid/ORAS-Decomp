@@ -37,8 +37,8 @@ Unk_main_vtable_005DA510::Unk_main_vtable_005DA510() {}
 
 //! 0x002C20A0 24Unk_main_vtable_005DB034C1Ev
 Unk_main_vtable_005DB034::Unk_main_vtable_005DB034() {
-    this->field_C = 0;
-    this->field_E = 0;
+    this->m_C = 0;
+    this->m_E = 0;
 }
 
 //! 0x002E7068 24Unk_main_vtable_005DB43CC1Ev
@@ -46,7 +46,7 @@ Unk_main_vtable_005DB43C::Unk_main_vtable_005DB43C() {}
 
 //! 0x00360FA8 24Unk_main_vtable_005DD480C1Ev
 Unk_main_vtable_005DD480::Unk_main_vtable_005DD480() {
-    this->field_10 = 0;
+    this->m_10 = 0;
 }
 
 //! 0x0036129C 24Unk_main_vtable_005DD490C1Ev
@@ -89,7 +89,7 @@ Unk_main_vtable_005DDBD0::Unk_main_vtable_005DDBD0() {
 
 //! 0x003B07AC 24Unk_main_vtable_005DE7ECC1Ev
 Unk_main_vtable_005DE7EC::Unk_main_vtable_005DE7EC() {
-    this->field_4 = 0;
+    this->m_4 = 0;
 }
 
 //! 0x003BA368 24Unk_main_vtable_005DEA20C1Ev
@@ -159,7 +159,7 @@ Unk_main_vtable_005E0C94::Unk_main_vtable_005E0C94() {
 
 //! 0x0046644C 24Unk_main_vtable_005E0D68C1Ev
 Unk_main_vtable_005E0D68::Unk_main_vtable_005E0D68() {
-    this->field_574 = 0;
+    this->m_574 = 0;
 }
 
 //! 0x0047DAF8 24Unk_main_vtable_005E1014C1Ev

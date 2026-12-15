@@ -120,8 +120,8 @@ u32 Unk_DllBattleHouseConnectVtable_00002184::State934() {
         return 7;
     }
     Unk_HcOwner* o = m_owner;
-    u32 flag = 0x1000A0;
     u32 zero = 0;
+    u32 flag = 0x1000A0;
     if (o->m_mode == 0) {
         Unk_HcPacket* p = m_bufEC;
         if (p->m_head.m_value20 != 0) {
@@ -135,8 +135,8 @@ u32 Unk_DllBattleHouseConnectVtable_00002184::State934() {
             return 10;
         }
         Unk_HcPacketId* a = &p->m_idPart;
-        Unk_HcPacketId* b = &m_bufE8->m_idPart;
-        if (b->m_id == a->m_id) {
+        
+        if (a->m_id == (&m_bufE8->m_idPart)->m_id) {
             Unk_HcDest* d = o->m_dest;
             f_DllBattleHouseConnect_00000208(d->m_dataC, p->m_head.m_data30);
             d->m_id = a->m_id;

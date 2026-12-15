@@ -1,0 +1,2 @@
+DllBattle 0006302C
+DllBattle 000C1DFC
