@@ -2275,12 +2275,15 @@ where,symbol,source,key
 0x002FCA04,sub_002FCA04,src/main/generated/tiny_002.cpp,18b088bfa934defd
 0x002FCA08,sub_002FCA08,src/main/generated/tiny_002.cpp,bb12abac9d7d58a4
 0x002FCF38,sub_002FCF38,src/main/generated/tiny_002.cpp,da99528fbeb0c01a
+0x002FCF3C,_ZN24Unk_main_vtable_005DB83C11SendEntriesEP13Unk_EntryList,src/main/unsorted/Unk_main_vtable_005DB83C_g6w117.cpp,db69b3d2f373d53e
 0x002FCF84,sub_002FCF84,src/main/generated/tiny_002.cpp,b718a7b7e31d208f
 0x002FCF88,sub_002FCF88,src/main/generated/tiny_002.cpp,bd9a297e374396a0
 0x002FCF8C,sub_002FCF8C,src/main/generated/tiny_002.cpp,a65c74c199d5884b
 0x002FCF90,sub_002FCF90,src/main/generated/tiny_002.cpp,a867c6ccfe0547d9
 0x002FCF94,sub_002FCF94,src/main/generated/tiny_002.cpp,92177076910c190e
 0x002FCF98,sub_002FCF98,src/main/generated/tiny_002.cpp,042b19aa05c652b8
+0x002FCF9C,_ZN24Unk_main_vtable_005DB83C12SendEntriesBEP13Unk_EntryList,src/main/unsorted/Unk_main_vtable_005DB83C_g6w117.cpp,188e4b34a660b82c
+0x002FCFE4,_ZN24Unk_main_vtable_005DB83C12SendEntriesCEP13Unk_EntryList,src/main/unsorted/Unk_main_vtable_005DB83C_g6w117.cpp,cd527a79d8d65e6e
 0x002FD02C,sub_002FD02C,src/main/generated/tiny_002.cpp,f4cc924818d572b3
 0x002FD030,sub_002FD030,src/main/generated/tiny_002.cpp,d1e2c4f3b10439ae
 0x002FD034,sub_002FD034,src/main/generated/tiny_002.cpp,2a02de7c265294c1
