@@ -1003,8 +1003,12 @@ where,symbol,source,key
 0x002151D0,sub_002151D0,src/main/generated/tiny_001.cpp,36c688199e3210ec
 0x002151EC,sub_002151EC,src/main/generated/tiny_001.cpp,6e7786356a5b2813
 0x002151FC,sub_002151FC,src/main/unsorted/sub_002151FC.cpp,aee75c0379629e71
+0x00215354,_Z12sub_00215354Pv,src/main/ArgPtrForwarder.cpp,0ebc9285979fc725
+0x00215370,_Z12sub_00215354Pv,src/main/ArgPtrForwarder.cpp,6eea39b453f10e72
 0x0021538C,sub_0021538C,src/main/generated/tiny_001.cpp,9853729ad564aaa4
+0x002153E4,_Z12sub_00215354Pv,src/main/ArgPtrForwarder.cpp,68b8e48ca75ff986
 0x00215400,sub_00215400,src/main/unsorted/sub_00215400.cpp,0b9faea65cdd5a1e
+0x00215408,_Z12sub_00215354Pv,src/main/ArgPtrForwarder.cpp,fe8ae852d1766630
 0x002158F0,sub_002158F0,src/main/generated/family_000.cpp,09a426e9fce32295
 0x00215900,sub_00215900,src/main/generated/tiny_001.cpp,b7c38cd305739e83
 0x002167BC,sub_002167BC,src/main/generated/tiny_001.cpp,e4a28d5c38c648ff
