@@ -5,7 +5,7 @@ Unk_Sub14E380* sub_0014E380();
 
 void sub_00484018(void* o, u32 a);
 void sub_00483034(void* o, void* a, void* b);
-u32 sub_0012BCA4(u32 a);
+FieldCmdsBSvc* sub_0012BCA4(u32 a);
 void sub_0039C45C(void* o, u32 a);
 bool f_DllField_00094DF0(void* o);
 FieldCmdsBRes* f_DllField_0008C078(Unk_F57Mgr48* m);
@@ -19,6 +19,9 @@ void f_DllField_0009203C(void* o, u32 v);
 void sub_0014EA9C(u32 a, u32 b, u32 c);
 void sub_0044E2D0(void* o, u32 a, f32 f);
 u32 sub_004A7114(void* o, u32 a, u32 b);
+void sub_0046542C(void* o);
+void sub_00465318(void* o, void* p);
+void sub_001E7C9C(void* o, u32 v);
 
 // not matched (reg alloc: game keeps mgr in r6 and reloads obj100): DllField:0x0005FE6C f_DllField_0005FE6C
 u32 f_DllField_0005FE6C(void* self, u32* args)
@@ -133,5 +136,79 @@ u32 f_DllField_000585A4(void* self, u32* args)
 {
     u32 v = args[1];
     void* o = sub_0014E380()->m_1C;
-    return sub_004A7114(o, v, sub_0012BCA4(8));
+    return sub_004A7114(o, v, (u32)sub_0012BCA4(8));
+}
+
+void sub_0041F2B0(void* o, u32 a, u32 b, u32 c);
+void sub_0041F064(void* o, u32 a, u32 b, u32 c, u32 d);
+extern "C" u32 data_DllField_000FAB48[4];
+void f_DllField_0006D1EC(FieldCmdsBLoop* o, u32 a, u32 b, u32 c);
+
+// not matched (scheduling of the prologue (mov ip,r2 first)): DllField:0x00069378 f_DllField_00069378
+u32 f_DllField_00069378(FieldCmdsBRec20* recs, u32 idx, u32 arg, u32 extra)
+{
+    FieldCmdsBRec20* r = &recs[idx];
+    void* o = recs->m_00;
+    if (r->m_08) {
+        sub_0041F2B0(o, arg, 0, 0);
+        return 0;
+    }
+    sub_0041F064(o, idx, arg, 0, 0);
+    return 1;
+}
+
+// not matched (r4/r5 swapped, zero register shared): DllField:0x0006A44C f_DllField_0006A44C
+void f_DllField_0006A44C(FieldCmdsBLoop* self)
+{
+    self->m_B0 |= 0x1000;
+    self->m_A0 = 0;
+    for (u32 i = 0; i < 4; i++)
+        f_DllField_0006D1EC(self, self->m_74, data_DllField_000FAB48[i], 0);
+    self->m_9C = 0;
+}
+
+u32 sub_004D857C(void* o);
+extern "C" u16 data_DllField_000F8104[10];
+
+//! DllField:0x0005A520 f_DllField_0005A520
+u32 f_DllField_0005A520(void* self, u32* args)
+{
+    bool flag = args[1] != 0;
+    u32 v = sub_004D857C(sub_003FE92C()->m_sys0C->m_obj1C->m_190);
+    if (flag)
+        return 0xAD;
+    if (v >= 10) {
+        sub_0014EA9C(0, 0, 0);
+        return 0xAD;
+    }
+    return data_DllField_000F8104[v];
+}
+
+bool sub_0016B670(void* o);
+void sub_0014D580(void* o, u32 a);
+void sub_0011DA9C(void* o, u32 a, u32 b);
+void sub_00111AF4(void* o, u32 a, f32 f);
+void sub_0011DA70(void* o, u32 a, u32 b);
+
+//! DllField:0x00068E78 f_DllField_00068E78
+void f_DllField_00068E78(FieldCmdsB28* self, u32 idx)
+{
+    if (sub_0016B670(self->m_28))
+        sub_0014D580(self->m_28, idx);
+    sub_0011DA9C(self->m_28, idx, 1);
+    sub_00111AF4(self->m_28, idx, 0.0f);
+    sub_0011DA70(self->m_28, idx, 1);
+}
+
+//! DllField:0x0005F0D0 f_DllField_0005F0D0
+u32 f_DllField_0005F0D0(void* self, u32* args)
+{
+    Unk_F36Sys* s = sub_003FE92C();
+    FieldCmdsBSvc* svc = sub_0012BCA4(8);
+    Unk_F57Holder1C* h = s->m_sys0C->m_obj1C;
+    void* o = h->m_obj18;
+    sub_0046542C(o);
+    sub_00465318(o, &h->m_big->m_EB0);
+    sub_001E7C9C(h, svc->vf13());
+    return 0;
 }

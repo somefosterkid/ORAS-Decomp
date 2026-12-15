@@ -36,4 +36,45 @@ struct FieldCmdsBSelf1C {
     FieldCmdsBHub* m_1C;
 };
 
+struct FieldCmdsBRec20 {
+    void* m_00;
+    u8 m_pad4[4];
+    u16 m_08;
+    u8 m_pad0A[20 - 0x0A];
+};
+
+struct FieldCmdsBLoop {
+    u8 m_pad0[0x74];
+    u32 m_74;
+    u8 m_pad78[0x9C - 0x78];
+    u8 m_9C;
+    u8 m_pad9D[3];
+    u32 m_A0;
+    u8 m_padA4[0xB0 - 0xA4];
+    u32 m_B0;
+};
+
+struct FieldCmdsB28 {
+    u8 m_pad0[0x28];
+    void* m_28;
+};
+
+class FieldCmdsBSvc {
+public:
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual u32 vf13();
+};
+
 #endif
