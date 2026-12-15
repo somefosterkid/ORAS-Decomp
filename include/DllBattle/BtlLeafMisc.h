@@ -49,7 +49,7 @@ struct Unk_DllBattle_ArgList {
 struct Unk_DllBattle_ArgBuf {
     u8 unk_000[0x180];
     Unk_DllBattle_ArgList m_list;
-    bool setArgs(u32 a, const u32* args);
+    bool storeArgs(u32 a, const u32* args);
 };
 
 #endif

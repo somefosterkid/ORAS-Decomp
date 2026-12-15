@@ -26,8 +26,8 @@ void Unk_DllBattle_Obj8User::setB(u32 a, u32 n) {
 
 extern void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
 
-//! DllBattle:0x000056D0 setArgs
-bool Unk_DllBattle_ArgBuf::setArgs(u32 a, const u32* args) {
+//! DllBattle:0x000056D0 storeArgs
+bool Unk_DllBattle_ArgBuf::storeArgs(u32 a, const u32* args) {
     m_list.assign(args);
     return true;
 }
