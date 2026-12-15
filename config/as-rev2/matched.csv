@@ -11126,6 +11126,7 @@ DllField:0x00052068,f_DllField_00052068,src/DllField/generated/twins_113.cpp,461
 DllField:0x00052184,f_DllField_00052184,src/DllField/generated/tiny_001.cpp,9818b48cc9aac3a4
 DllField:0x00052234,f_DllField_00052234,src/DllField/unsorted/f_DllField_00052234.cpp,aa90926fadbf2a1a
 DllField:0x0005225C,f_DllField_0005225C,src/DllField/unsorted/ScriptCmdsA.cpp,070716977448d783
+DllField:0x00052278,f_DllField_00052278,src/DllField/field/ScriptCmdSmall2.cpp,dffe4822bfac8945
 DllField:0x000522AC,f_DllField_000522AC,src/DllField/unsorted/f_DllField_000522AC.cpp,afcb81fac1acc17d
 DllField:0x00052374,f_DllField_00052374,src/DllField/unsorted/f_DllField_00052374.cpp,682ac6123654dda1
 DllField:0x00052398,f_DllField_00052398,src/DllField/unsorted/ScriptCmdsG.cpp,2676cb5608c97615
