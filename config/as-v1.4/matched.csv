@@ -8790,6 +8790,7 @@ code.bin:0x00179D50,sub_00179D50,src/main/unsorted/sub_00179D50.cpp,53d1d22541e0
 0x0017CF60,f_main_0017CF60,src/main/g6w70/Unit177E.cpp,bb1b81213470086d
 0x0017CF8C,sub_0017CF8C,src/main/unsorted/Chunk177E0C.cpp,b83bfdfc7d45091f
 0x0017CFB0,sub_0017CFB0,src/main/unsorted/Chunk177E0C.cpp,997b6283807046a0
+0x0017D0C0,f_main_0017D0C0,src/main/g6w70/Misc.cpp,bba50ce6b960a9e6
 0x0017D104,f_main_0017D104,src/main/g6w70/Unit177E.cpp,fc3b5d2cab55afa6
 0x0017D690,sub_0017D690,src/main/unsorted/sub_0017D690.cpp,9c79ce74d5a77d97
 0x0017E418,sub_0017E418,src/main/generated/tiny_000.cpp,fe13ef7dfb57fc29
@@ -8809,9 +8810,13 @@ code.bin:0x00179D50,sub_00179D50,src/main/unsorted/sub_00179D50.cpp,53d1d22541e0
 0x00180850,sub_00180850,src/main/generated/tiny_000.cpp,50cceefd18688d9d
 0x00180DA4,sub_00180DA4,src/main/generated/tiny_000.cpp,5adc59f77d3b26fc
 0x00180DB0,sub_00180DB0,src/main/generated/tiny_000.cpp,08012d979cd70be8
+0x00181404,_ZN14Unk_FloatSlots4SetBEjf,src/main/g6w70/FloatSlots.cpp,664adbc586935d35
+0x001815B0,_ZN14Unk_FloatSlots4SetAEjf,src/main/g6w70/FloatSlots.cpp,41e45d4f5bc98924
+0x001815F0,_ZN14Unk_FloatSlots4SetCEjf,src/main/g6w70/FloatSlots.cpp,81261888a6ec5e0c
 0x00181AC0,sub_00181AC0,src/main/generated/tiny_000.cpp,a420a12ef1fbecde
 0x00181AE4,sub_00181AE4,src/main/generated/tiny_000.cpp,c11e1099d49dd462
 0x00181D44,sub_00181D44,src/main/generated/tiny_000.cpp,65a7081287184de6
+0x00181D50,_ZN11Unk_Counter3AddEii,src/main/g6w70/Misc.cpp,bc01a4bcf31ce66d
 0x0018228C,_ZNK14Unk_FloatScale3GetEv,src/main/unsorted/Chunk177E0C.cpp,c69513173616b191
 0x001822C4,f_main_001822C4,src/main/g6w70/Unit177E.cpp,dc7f0f27cf3a5815
 0x001822F0,_ZNK8Unk_Lerp5ValueEv,src/main/g6w70/Unit177E.cpp,86e68faf58d24c28
