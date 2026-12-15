@@ -6,6 +6,7 @@ where,symbol,source,key
 0x00107198,sub_00107198,src/main/generated/tiny_000.cpp,f144a79c640ae767
 0x001076F0,sub_001076F0,src/main/generated/tiny_000.cpp,dcab89ce4c426041
 0x00107714,sub_00107714,src/main/generated/tiny_000.cpp,5d7d5ed9f56ec9c5
+0x00107794,_Z12sub_00107794i,src/main/EntryFlagTest.cpp,fcf1e336ebdda9bf
 0x00108D40,sub_00108D40,src/main/generated/tiny_000.cpp,3d559d786c3d7e7d
 0x0010979C,sub_0010979C,src/main/generated/tiny_000.cpp,b58add9136a9aecb
 0x001097E8,sub_001097E8,src/main/generated/tiny_000.cpp,0a83128e9ff0e560
@@ -89,6 +90,8 @@ where,symbol,source,key
 0x001135B0,sub_001135B0,src/main/unsorted/Twins.cpp,cf2da7b1d3cd9c39
 0x00113E00,sub_00113E00,src/main/generated/tiny_000.cpp,70453a4e4dcb8fe7
 0x00114C44,sub_00114C44,src/main/generated/fwd_00114C44.cpp,3f912a32e808c7e7
+0x00114F74,_ZN12Unk_SlotBank8SetupBigEPv,src/main/SlotTable.cpp,b902228a9162b2fd
+0x00115000,_ZN12Unk_SlotBank5SetupEPv,src/main/SlotTable.cpp,d512bdd5d600c01a
 0x00115084,sub_00115084,src/main/generated/tiny_000.cpp,1220ccdb3a75f96a
 0x00115104,sub_00115104,src/main/generated/tiny_000.cpp,8d6facb8b284ca17
 0x0011522C,sub_0011522C,src/main/generated/tiny_000.cpp,affa5f9107002ff5
@@ -107,6 +110,8 @@ where,symbol,source,key
 0x0011777C,sub_0011777C,src/main/generated/tiny_000.cpp,9bebe38a3b235344
 0x00117780,sub_00117780,src/main/generated/tiny_000.cpp,cde125e04e04d5fd
 0x00117798,sub_00117798,src/main/generated/tiny_000.cpp,8e0e02a5e1c15ed8
+0x00117828,_ZN14Unk_ValueTable5StoreEijiPj,src/main/SlotTable.cpp,2ba917f7b85a660b
+0x00117878,_ZN14Unk_ValueTable4LoadEijiPj,src/main/SlotTable.cpp,c2705917cc160165
 0x001183A0,sub_001183A0,src/main/generated/tiny_000.cpp,31348298638211ba
 0x00118414,sub_00118414,src/main/generated/tiny_000.cpp,9b7189f6fbd1a5fc
 0x00118658,sub_00118658,src/main/unsorted/sub_00118658.cpp,5c08433fbd20677e

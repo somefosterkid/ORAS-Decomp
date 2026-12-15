@@ -150,8 +150,14 @@ struct Unk_main_Ctl {
     u8 m_unk2[0x1c - 2];
     u32 m_1c;
 };
+struct Unk_main_Entry8 {
+    u32 m_00;
+    u32 m_04;
+};
 struct Unk_main_Globals006173F0 {
-    u8 m_unk0[0xd0];
+    u8 m_unk0[0xc8];
+    Unk_main_Entry8 *m_c8;
+    s32 m_cc;
     Unk_main_Ctl *m_d0;
 };
 extern "C" Unk_main_Globals006173F0 data_006173F0;
