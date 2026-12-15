@@ -1,5 +1,6 @@
 //@flags: fpreg
 #include "main/Unk_main_vtable_005E1940.h"
+#include "main/Unk_main_vtable_005E17F0.h"
 
 //! code.bin:0x00495A54 sub_00495A54
 void Unk_main_vtable_005E1940::sub_00495A54(void* p, u32 b, u32 c) {
@@ -32,7 +33,7 @@ void Unk_main_vtable_005E1940::sub_00495ADC(u32 on) {
     }
 }
 
-static inline Unk_main_005E1940_Info* GetInfo(Unk_main_vtable_005E1940* self) {
+static inline Unk_main_005E17F0_Info* GetInfo(Unk_main_vtable_005E1940* self) {
     if (!self->m_valid1C) return self->m_info8;
     Unk_main_005E1940_Device* device = 0;
     u32 idx = self->m_index20;
@@ -48,21 +49,21 @@ static inline Unk_main_005E1940_Info* GetInfo(Unk_main_vtable_005E1940* self) {
 
 //! code.bin:0x00495B54 sub_00495B54
 s32 Unk_main_vtable_005E1940::sub_00495B54(s32 index) {
-    Unk_main_005E1940_Info* info = GetInfo(this);
+    Unk_main_005E17F0_Info* info = GetInfo(this);
     s32 result = -1;
     if (index >= 0) {
-        if (info->m_present10 && info->m_records14) result = info->m_records14[index].m_value2;
+        if (info->m_count10 && info->m_records14) result = info->m_records14[index].m_value2;
     }
     return result;
 }
 
 //! code.bin:0x00495C58 sub_00495C58
 s32 Unk_main_vtable_005E1940::sub_00495C58(s32 id, s32 nth) {
-    Unk_main_005E1940_Info* info = GetInfo(this);
+    Unk_main_005E17F0_Info* info = GetInfo(this);
     s16 count = 0;
     s32 result = -1;
     for (s16 i = 0; i < 0xe6; i++) {
-        if (info->m_present10 && info->m_records14) {
+        if (info->m_count10 && info->m_records14) {
             if (info->m_records14[i].m_id0 == id) {
                 if (count == nth) { result = i; break; }
                 count++;

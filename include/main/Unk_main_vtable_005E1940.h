@@ -19,17 +19,7 @@ struct Unk_main_005E1940_Slot {
     u8 unk_4[0xA8];
 };
 
-struct Unk_main_005E1940_Record {
-    s16 m_id0;
-    s16 m_value2;
-    s16 unk_4;
-};
-
-struct Unk_main_005E1940_Info {
-    u8 unk_0[0x10];
-    u32 m_present10;
-    Unk_main_005E1940_Record* m_records14;
-};
+struct Unk_main_005E17F0_Info;
 
 // the device a screen object talks through (virtual calls only)
 class Unk_main_005E1940_Device {
@@ -41,7 +31,7 @@ public:
     virtual void vf4();
     virtual s32 vf5();
     virtual void vf6();
-    virtual Unk_main_005E1940_Info* vf7();
+    virtual Unk_main_005E17F0_Info* vf7();
     u8 unk_4[8];
     u32 m_valueC;
     u32 m_value10;
@@ -77,7 +67,7 @@ public:
     Unk_main_005E1940_Device* GetDevice();
 
     u8 unk_0[8];
-    Unk_main_005E1940_Info* m_info8;
+    Unk_main_005E17F0_Info* m_info8;
     u8 unk_C[0xC];
     u32 m_flags18;
     u32 m_valid1C;
