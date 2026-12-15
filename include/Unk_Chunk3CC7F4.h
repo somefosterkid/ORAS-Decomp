@@ -197,6 +197,48 @@ struct Unk_Kind0C {
     u8 m_0D;
 };
 
+struct Unk_Slot20 {
+    u8 pad_00[6];
+    u16 m_06;
+    u16 m_08;
+    u16 m_0A;
+    u8 pad_0C[4];
+    u32 m_10;
+};
+
+struct Unk_SlotTable20 {
+    u8 pad_00[2];
+    u16 m_02;
+    u8 pad_04[8];
+    Unk_Slot20* m_0C;
+};
+
+struct Unk_Slot24 {
+    u8 pad_00[8];
+    u32 m_08;
+    u16 m_0C;
+    u16 m_0E;
+    u8 pad_10[4];
+    u16 m_14;
+    u8 pad_16[2];
+};
+
+struct Unk_SlotTable24 {
+    u8 pad_00[8];
+    u16 m_08;
+    u8 pad_0A[0xE];
+    Unk_Slot24* m_18;
+};
+
+struct Unk_Cols10 {
+    u16 m_00;
+    u16 m_02[4];
+};
+
+extern const Unk_Cols10 data_00585322[9];
+extern const Unk_Cols10 data_005865F0[0x2A];
+void sub_00406E94(void* self);
+
 extern const u16 data_0058537C[14];
 extern const Unk_IdVal data_00586E28[12];
 extern const u16 data_00585396[20];

@@ -184,3 +184,33 @@ u32 sub_003D2F44(const Unk_Kind0C* p) {
     }
     return 1;
 }
+
+//! 0x003DB854 sub_003DB854
+void sub_003DB854(Unk_SlotTable20* t, u32 index, u16 a, u32 b, u16 c) {
+    if (index < t->m_02 && t->m_0C) {
+        Unk_Slot20* e = &t->m_0C[index];
+        if (e->m_06 == 0) {
+            e->m_08 = a;
+            e->m_0A = c;
+            e->m_10 = b;
+            return;
+        }
+    }
+    sub_0014EA9C(0, 0, 0);
+}
+
+//! 0x003DB944 sub_003DB944
+void sub_003DB944(Unk_SlotTable24* t, u32 index, u16 a, u16 b, u16 c) {
+    if (index < t->m_08 && t->m_18) {
+        Unk_Slot24* e = &t->m_18[index];
+        if (e->m_08 == 0) {
+            e->m_0C = a;
+            e->m_0E = c;
+            e->m_14 = b;
+            return;
+        }
+    }
+    sub_0014EA9C(0, 0, 0);
+}
+
+// not matched: 0x003CCB10 (9-entry key search, game walks a pointer in r0), 0x003D4284 (nested 42x4 table loop, game keeps index math and bound 4 in registers)
