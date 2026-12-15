@@ -58,3 +58,26 @@ bool Unk_DllFieldEventSkatePipe_base::Request(SkatePipeCmd value)
     m_2e = 1;
     return true;
 }
+
+//! DllFieldEventSkatePipe:0x00000708 _ZN42Unk_DllFieldEventSkatePipe_action_00000708D0Ev
+Unk_DllFieldEventSkatePipe_action_00000708::~Unk_DllFieldEventSkatePipe_action_00000708() {}
+
+//! DllFieldEventSkatePipe:0x00000DAC _ZN42Unk_DllFieldEventSkatePipe_action_00000DACD0Ev
+Unk_DllFieldEventSkatePipe_action_00000DAC::~Unk_DllFieldEventSkatePipe_action_00000DAC() {}
+
+//! DllFieldEventSkatePipe:0x00001128 _ZN42Unk_DllFieldEventSkatePipe_action_00001128D0Ev
+Unk_DllFieldEventSkatePipe_action_00001128::~Unk_DllFieldEventSkatePipe_action_00001128() {}
+
+//! DllFieldEventSkatePipe:0x0000189C _ZN42Unk_DllFieldEventSkatePipe_action_0000189CD0Ev
+Unk_DllFieldEventSkatePipe_action_0000189C::~Unk_DllFieldEventSkatePipe_action_0000189C() {}
+
+//! DllFieldEventSkatePipe:0x00000D0C _ZN42Unk_DllFieldEventSkatePipe_action_00000DAC4PollEv
+bool Unk_DllFieldEventSkatePipe_action_00000DAC::Poll()
+{
+    bool done = false;
+    if (m_30 == 0 && f_DllFieldEventSkatePipe_00000180(m_20) != 0) {
+        f_DllFieldEventSkatePipe_00000220(0xA0001, 0, -1, 0);
+        done = true;
+    }
+    return done;
+}

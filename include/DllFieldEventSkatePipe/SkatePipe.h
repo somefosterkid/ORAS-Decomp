@@ -22,6 +22,7 @@ struct SkatePipeSub {
 
 SkatePipeSub *f_DllFieldEventSkatePipe_00000248(SkatePipeOwner *owner);
 int f_DllFieldEventSkatePipe_00000200(SkatePipeCtx *ctx);
+void f_DllFieldEventSkatePipe_00000220(u32 a, u32 b, s32 c, u32 d);
 int f_DllFieldEventSkatePipe_00000180(SkatePipeCtx *ctx);
 u32 f_DllFieldEventSkatePipe_00000188(SkatePipeCtx *ctx);
 void f_DllFieldEventSkatePipe_000002F8(SkatePipeCtx *ctx, u32 a);
@@ -76,6 +77,28 @@ struct Unk_DllFieldEventSkatePipe_vtable_000021E8 : Unk_DllFieldEventSkatePipe_b
     u8 m_30;
     u8 unk_31;
     u16 m_32;
+};
+
+// a class of this module (its vtable has no type information); the deleting destructor is at 0708
+struct Unk_DllFieldEventSkatePipe_action_00000708 : Unk_DllFieldEventSkatePipe_base {
+    virtual ~Unk_DllFieldEventSkatePipe_action_00000708();
+};
+
+// a class of this module (its vtable has no type information); the deleting destructor is at 0DAC
+struct Unk_DllFieldEventSkatePipe_action_00000DAC : Unk_DllFieldEventSkatePipe_base {
+    virtual ~Unk_DllFieldEventSkatePipe_action_00000DAC();
+    bool Poll();
+    u32 m_30;
+};
+
+// a class of this module (its vtable has no type information); the deleting destructor is at 1128
+struct Unk_DllFieldEventSkatePipe_action_00001128 : Unk_DllFieldEventSkatePipe_base {
+    virtual ~Unk_DllFieldEventSkatePipe_action_00001128();
+};
+
+// a class of this module (its vtable has no type information); the deleting destructor is at 189C
+struct Unk_DllFieldEventSkatePipe_action_0000189C : Unk_DllFieldEventSkatePipe_base {
+    virtual ~Unk_DllFieldEventSkatePipe_action_0000189C();
 };
 
 #endif
