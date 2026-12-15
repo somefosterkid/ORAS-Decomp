@@ -200,3 +200,11 @@ bool Unk_Busy9F8::TryRelease() {
     }
     return false;
 }
+
+//! 0x00403818 sub_00403818
+bool sub_00403818(u32 v) {
+    u32 k = v >> 24;
+    return k == 0x20 || k == 0x21 || k == 0x22 || k == 0x23 || k == 0x27 || k == 0x1F;
+}
+
+// Not matched: Unk_Table44 setters (0x3FE670, 0x3FE60C: this/value swap r5<->r6) and sub_004035F0 (extra mov r1,r0), 4 tries each.
