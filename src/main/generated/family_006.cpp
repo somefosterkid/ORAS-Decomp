@@ -12,24 +12,6 @@ void *sub_002B08B4(void *);
 void *sub_00228C54(void *);
 void sub_00170414(void* p, u32 a, u32 b);
 
-//! 0x00217A70 sub_00217A70
-void sub_00217A70(void *self) {
-    Unk_HookedBlock *b = (Unk_HookedBlock *)sub_002406FC(self) - 1;
-    if (b->m_hook)
-        b->m_hook(b);
-    else
-        sub_0030182C(b);
-}
-
-//! 0x0023CFDC sub_0023CFDC
-void sub_0023CFDC(void *self) {
-    Unk_HookedBlock *b = (Unk_HookedBlock *)sub_00238DD0(self) - 1;
-    if (b->m_hook)
-        b->m_hook(b);
-    else
-        sub_0030182C(b);
-}
-
 //! 0x002500B0 sub_002500B0
 void sub_002500B0(void *self) {
     Unk_HookedBlock *b = (Unk_HookedBlock *)sub_0027159C(self) - 1;
