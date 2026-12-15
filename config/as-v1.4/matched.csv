@@ -6129,6 +6129,9 @@ where,symbol,source,key
 0x004C5D7C,sub_004C5D7C,src/main/unsorted/sub_004C5D7C.cpp,d99ecbb0af260879
 0x004C5EB8,sub_004C5EB8,src/main/unsorted/sub_004C5EB8.cpp,bce0512fd43ea51f
 0x004C5EC0,sub_004C5EC0,src/main/generated/tiny_005.cpp,9c74f56fa05d403b
+0x004C5ECC,sub_004C5ECC,src/main/unsorted/sub_004C5ECC.cpp,9cb276425cf77952
+0x004C5F08,sub_004C5F08,src/main/unsorted/sub_004C5ECC.cpp,d21916ab92dccc99
+0x004C5F58,sub_004C5F58,src/main/unsorted/sub_004C5ECC.cpp,f14043c767f6a121
 0x004C6058,sub_004C6058,src/main/unsorted/sub_004C6058.cpp,7ae9c54717998e30
 0x004C6284,sub_004C6284,src/main/generated/tiny_005.cpp,56cfbe68b76c272c
 0x004C629C,sub_004C629C,src/main/unsorted/sub_004C629C.cpp,8c1526bf1e6bcbf8
