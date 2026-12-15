@@ -38,4 +38,29 @@ struct Unk_main_00365E4CObj {
 };
 void sub_00365E4C(Unk_main_00365E4CObj *o, int v);
 
+struct Unk_main_0035F938Obj {
+    u8 m_unk0[0x1da];
+    u16 m_1da[3];
+};
+void sub_0035F938(const Unk_main_0035F938Obj *o, u16 *a, u16 *b, u16 *c);
+
+struct Unk_main_0045xxxxObj {
+    u8 m_unk0[0x28];
+    u32 m_28;
+    u32 m_2c;
+    void *m_30;
+};
+u32 sub_00361FFC(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d);
+u32 sub_00362014(Unk_main_0045xxxxObj *o, u32 a, u32 b, u32 c, u32 d);
+
+struct Unk_main_0036F4ECObj {
+    u8 m_unk0[4];
+    void *m_4;
+};
+Unk_main_0036F4ECObj *sub_0036F4EC(Unk_main_0036F4ECObj *o);
+Unk_main_0036F4ECObj *sub_00372000(Unk_main_0036F4ECObj *o);
+void sub_00364BA0(Unk_main_0036F4ECObj *o);
+
+void sub_00369A20(void *o);
+
 #endif
