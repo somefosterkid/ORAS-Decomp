@@ -113,3 +113,50 @@ void Unk_Flags15C::SetBit(s32 a, s32 b, s32 kind) {
         m_15c |= m;
     }
 }
+
+#include "Unk_Table44.h"
+#include "Unk_Entries38.h"
+
+u32 sub_0014EA9C(u32, u32, u32);
+
+//! 0x003FE5DC _ZNK11Unk_Table444GetBEj
+u32 Unk_Table44::GetB(u32 i) const {
+    if (i >= 6) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return m_5c[i];
+}
+
+//! 0x00403768 sub_00403768
+bool sub_00403768(u32 v) {
+    u32 k = v >> 24;
+    return k == 0x56 || k == 0x52 || k == 0x53 || k == 0x5E || k == 0x5F;
+}
+
+//! 0x004037E8 sub_004037E8
+bool sub_004037E8(u32 v) {
+    u32 k = v >> 24;
+    return k == 0x55 || k == 0x51 || k == 0x53 || k == 0x5E || k == 0x5F;
+}
+
+//! 0x00403894 sub_00403894
+bool sub_00403894(u32 v) {
+    u32 k = v >> 24;
+    return k == 0x58 || k == 0x52 || k == 0x54 || k == 0x5E || k == 0x5F;
+}
+
+//! 0x0040395C sub_0040395C
+bool sub_0040395C(u32 v) {
+    u32 k = v >> 24;
+    return k == 0x57 || k == 0x51 || k == 0x54 || k == 0x5E || k == 0x5F;
+}
+
+//! 0x003FE640 _ZNK11Unk_Table444GetAEj
+u32 Unk_Table44::GetA(u32 i) const {
+    if (i >= 6) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return m_44[i];
+}
+
+// Not matched: Unk_Entries38::Clear (0x409524) and SetState (0x409278): game uses this+i*64 as the store base register (r0<->r1) after 5 tries.
