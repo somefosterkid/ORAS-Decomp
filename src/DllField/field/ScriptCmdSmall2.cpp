@@ -112,8 +112,9 @@ u32 f_DllField_00051B34(void* self, u32* args)
 //! DllField:0x00054D7C f_DllField_00054D7C
 u32 f_DllField_00054D7C(void* self, u32* args)
 {
+    u8 b ;
     u8 a = args[1];
-    u8 b = args[2];
+    b = args[2];
     sub_0044EA54(sub_003FE92C()->m_sys0C->m_ref1C->m_obj24, a, b);
     return 0;
 }
