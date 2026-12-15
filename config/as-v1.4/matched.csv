@@ -33,6 +33,7 @@ where,symbol,source,key
 0x0010B5C8,sub_0010B5C8,src/main/generated/tiny_000.cpp,67b34ea87cbc6551
 0x0010BAF4,sub_0010BAF4,src/main/generated/tiny_000.cpp,ba499984de6bd907
 0x0010BB14,_ZN14Unk_VfHolder3411SetAndQueryEh,src/main/Misc10B.cpp,0d06818ff6b6f7b3
+0x0010BDF8,_ZN16Unk_ModeHolder105ResetEv,src/main/ModeHolderReset.cpp,5966b5aeab759b69
 0x0010C32C,_ZN12Unk_Owner4547ReleaseEv,src/main/Misc10B.cpp,0d550d841f3cd591
 0x0010CA94,sub_0010CA94,src/main/unsorted/sub_0010CA94.cpp,531e4543d45bea4b
 0x0010D52C,sub_0010D52C,src/main/generated/tiny_000.cpp,ddaa0d88564712ad
@@ -130,6 +131,7 @@ where,symbol,source,key
 0x0011B83C,sub_0011B83C,src/main/generated/tiny_000.cpp,2f3c4bd5e45ab890
 0x0011B84C,sub_0011B84C,src/main/generated/tiny_000.cpp,7392877c9012453b
 0x0011B85C,sub_0011B85C,src/main/generated/tiny_000.cpp,45a93852b26cf9e3
+0x0011BDC8,_ZN17Unk_TaggedOwner348FreeSlotEv,src/main/TaggedOwnerFree.cpp,c61e123229e511ab
 0x0011C348,sub_0011C348,src/main/generated/tiny_000.cpp,b717f5542bc9b210
 0x0011C440,sub_0011C440,src/main/generated/tiny_000.cpp,6a6ed4197af61ba5
 0x0011C448,sub_0011C448,src/main/generated/tiny_001.cpp,25ae88dc54660e59
