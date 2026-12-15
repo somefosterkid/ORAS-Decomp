@@ -18,6 +18,7 @@ public:
     bool Check_1979C(u32 a);
     bool Check_19B7C(u32 a);
     bool Check_19D04(u32 a);
+    bool Check_196E4(u32 a);
     bool Check_195EC(u32 a);
     bool Check_19A84(u32 a);
     bool Check_19C0C(u32 a);

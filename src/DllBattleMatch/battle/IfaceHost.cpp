@@ -135,3 +135,16 @@ bool Unk_DllBattleMatch_IfaceChecked::Check_19D04(u32 a) {
     }
     return true;
 }
+
+//! DllBattleMatch:0x000196E4 _ZN31Unk_DllBattleMatch_IfaceChecked11Check_196E4Ej
+bool Unk_DllBattleMatch_IfaceChecked::Check_196E4(u32 a) {
+    Unk_DllBattleMatch_IfaceHost* d = static_cast<Unk_DllBattleMatch_IfaceHost*>(this);
+    if (d->m_04 && sub_00361324(d->m_checker, 0, d->m_param0) && sub_00361324(d->m_checker, 1, d->m_param1)) {
+        switch (a) {
+        case 0x107:
+            d->m_04->vf3();
+            return false;
+        }
+    }
+    return true;
+}
