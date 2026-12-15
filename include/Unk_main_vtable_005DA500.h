@@ -1,0 +1,16 @@
+// minimal class: what the destructor touches (tools/g6/fpclass.py); code.bin
+#ifndef UNK_MAIN_VTABLE_005DA500_H
+#define UNK_MAIN_VTABLE_005DA500_H
+
+#include "Unk_main_vtable_005DA894.h"
+void sub_001609E0(void *);
+#include "types.h"
+
+class Unk_main_vtable_005DA500 {
+public:
+    virtual ~Unk_main_vtable_005DA500();
+    static void operator delete(void *p) { sub_001609E0(p); }
+    Unk_main_vtable_005DA894 m_4;
+};
+
+#endif
