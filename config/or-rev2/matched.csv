@@ -4826,6 +4826,8 @@ where,symbol,source,key
 0x0044E674,sub_0044E674,src/main/generated/tiny_004.cpp,2bd089e432b775ca
 0x0044E8EC,sub_0044E8EC,src/main/generated/tiny_004.cpp,2b037e878c9d9db7
 0x0044E904,sub_0044E904,src/main/generated/tiny_004.cpp,1aeeb45ea285a023
+0x0044EA88,sub_0044EA88,src/main/Unk_MainTail2.cpp,be10822cf98e6c09
+0x0044EA90,sub_0044EA90,src/main/Unk_MainSlots.cpp,89bcfb26f4037b21
 0x0044EB40,sub_0044EB40,src/main/generated/tiny_004.cpp,d1ab7634978979ca
 0x0044EC14,sub_0044EC14,src/main/generated/tiny_004.cpp,c587739fedd4e7bc
 0x0044ECF8,sub_0044ECF8,src/main/generated/tiny_004.cpp,136692282676408f
@@ -5157,6 +5159,7 @@ where,symbol,source,key
 0x00463300,sub_00463300,src/main/generated/tiny_004.cpp,e76542842ffb6d8b
 0x0046330C,sub_0046330C,src/main/generated/tiny_004.cpp,4dd5c69bdb9c953b
 0x00463310,sub_00463310,src/main/generated/tiny_004.cpp,1d55f2e4bb724feb
+0x00463430,sub_00463430,src/main/Unk_PairListAll.cpp,c9aecefed532468c
 0x00463550,sub_00463550,src/main/unsorted/sub_00463550.cpp,166fea2ef1aaf679
 0x004636CC,sub_004636CC,src/main/generated/tiny_004.cpp,090deb6732f4296a
 0x004636D4,sub_004636D4,src/main/generated/tiny_004.cpp,46e0555ec23586af
