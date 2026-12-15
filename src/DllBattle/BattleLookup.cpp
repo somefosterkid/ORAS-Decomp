@@ -73,13 +73,13 @@ bool Unk_DllBattle_Lookup::flag16c(const u32* p) const {
 
 //! DllBattle:0x000820E0 Lookup7flag169
 bool Unk_DllBattle_Lookup::flag169(const u32* p) const {
-    if (rec(*p)->m_169 & 1) return true;
+    if (rec(*p)->m_flagsB[0] & 1) return true;
     return false;
 }
 
 //! DllBattle:0x00087DC0 Lookup7flag16a
 bool Unk_DllBattle_Lookup::flag16a(const u32* p) const {
-    if (rec(*p)->m_16a & 0x20) return true;
+    if (rec(*p)->m_flagsB[1] & 0x20) return true;
     return false;
 }
 
@@ -149,12 +149,41 @@ bool Unk_DllBattle_Lookup::neParam(const u32* q) const {
 
 //! DllBattle:0x0007E4A0 Lookup7is30_78
 bool Unk_DllBattle_Lookup::is30_78(const u32* p) const {
-    return isPacked78(rec(*p)->m_30);
+    return isPacked78(rec(*p)->m_1c[5]);
 }
 
 //! DllBattle:0x0007EA24 Lookup9isnt30_78
 bool Unk_DllBattle_Lookup::isnt30_78(const u32* p) const {
-    return !isPacked78(rec(*p)->m_30);
+    return !isPacked78(rec(*p)->m_1c[5]);
+}
+
+// DIFFER (this/q saved in swapped registers, ~6 forms tried): 0x0007E414 Lookup6noBitB
+bool Unk_DllBattle_Lookup::noBitB(const u32* q) const {
+    u32 k = q[0];
+    Unk_DllBattle_Record* r = rec(k);
+    u32 i = (u8)q[1];
+    u8 mask = 1 << (i & 7);
+    if (mask & r->m_flagsB[i >> 3]) return false;
+    return true;
+}
+
+// DIFFER (this/q saved in swapped registers, ~6 forms tried): 0x0007E6C4 Lookup7hasKind
+bool Unk_DllBattle_Lookup::hasKind(const u32* q) const {
+    u32 k = q[0];
+    Unk_DllBattle_Record* r = rec(k);
+    u32 i = (u16)q[1];
+    if (i >= 38) sub_0014EA9C(0, 0, 0);
+    if (r->m_1c[i] & 7) return true;
+    return false;
+}
+
+// DIFFER (this/q saved in swapped registers, ~6 forms tried): 0x0007EAEC Lookup6noKind
+bool Unk_DllBattle_Lookup::noKind(const u32* q) const {
+    u32 k = q[0];
+    Unk_DllBattle_Record* r = rec(k);
+    u32 i = (u16)q[1];
+    if (i >= 38) sub_0014EA9C(0, 0, 0);
+    return !(r->m_1c[i] & 7);
 }
 
 // Defined last so armcc inlines it into the accessors above.
