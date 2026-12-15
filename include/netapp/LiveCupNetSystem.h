@@ -34,7 +34,9 @@ struct LiveCupPacket {
 // Reversed from netapp::live_cup::NetSystem (0x0044AE54..0x0044B364, vtable 0x005E0620).
 // Field and method names are guesses; offsets are the game's.
 struct NetSystem {
-    u8 m_pad0[0x14];
+    u8 m_pad0[8];
+    u8 m_flag08;               // +0x08
+    u8 m_pad09[0x0B];
     LiveCupSession* m_session; // +0x14
     u32 m_state;               // +0x18
     u8 m_flag1C;               // +0x1C

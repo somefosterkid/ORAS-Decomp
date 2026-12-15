@@ -79,7 +79,7 @@ void NetSystem::Update() {
         if (m_flag1F == 1) {
             m_flag1D = 1;
             m_flag1C = 0;
-            *((u8*)this + 8) = 0;
+            m_flag08 = 0;
             sub_0041BBA0(sub_00139C3C(), 1);
             m_state = 0;
             m_flag1E = 0;
@@ -91,10 +91,11 @@ void NetSystem::Update() {
     if (m_state != 2 || m_flag7D7 != 1) return;
     u8* step = &m_step7D9;
     switch (m_step7D9) {
-    case 0:
+    case 0: {
         u8& ready = m_flag7D6;
         if (ready == 1) *step = 1;
         break;
+    }
     case 1: {
         u16 syncNo = 0x46;
         m_flag20 = 0;
