@@ -14704,8 +14704,11 @@ code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae
 0x0053AC78,sub_0053AC78,src/main/Wrappers536.cpp,c6cebbc0e3cf5b13
 0x0053AF60,sub_0053AF60,src/main/g6w64/Dtors536.cpp,3e84053812910c0d
 0x0053B0C0,sub_0053B0C0,src/main/g6w64/Dtors536.cpp,d6a79da42cac3b14
+code.bin:0x0053B278,_ZN16Unk_ReplyWaiterC7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,625b27d29d28d76a
 0x0053BA54,sub_0053BA54,src/main/g6w64/Dtors536.cpp,b8b0170144470220
+code.bin:0x0053BFE8,_ZN15Unk_ReplyWaiter7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,7e090b14f8265c59
 0x0053D568,sub_0053D568,src/main/g6w64/Dtors536.cpp,9ebf190504878bbb
+code.bin:0x0053DB3C,_ZN16Unk_ReplyWaiterB7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,94a14806bc117d4e
 0x0053F1D0,sub_0053F1D0,src/main/Wrappers536.cpp,9f316fe1a376bbe0
 0x0053F1E0,sub_0053F1E0,src/main/Wrappers536.cpp,1b655451ca80f585
 0x0053F268,sub_0053F268,src/main/Wrappers536.cpp,396d5e96d3e7b86a

@@ -1,0 +1,66 @@
+#ifndef UNK_NEXREPLY_H
+#define UNK_NEXREPLY_H
+
+#include "types.h"
+
+namespace nn {
+namespace nex {
+struct qResult {
+    s32 m_code;
+    s32 m_4;
+    s32 m_8;
+    bool IsSuccess() const;
+};
+} // namespace nex
+} // namespace nn
+
+struct Unk_ReplyTable;
+
+struct Unk_ReplyMgr {
+    u8 m_pad0[0x10];
+    Unk_ReplyTable *m_table;
+};
+
+// receiver of a reply for a pending request
+struct Unk_ReplyEntry;
+
+struct Unk_ReplyWaiter {
+    u8 m_pad0[0x68];
+    int m_id;
+    u8 m_pad1[0x80 - 0x6C];
+    u8 m_error[4];
+    void OnReply(const nn::nex::qResult *r);
+};
+
+// same layout, another owner class
+struct Unk_ReplyWaiterB {
+    u8 m_pad0[0x68];
+    int m_id;
+    u8 m_pad1[0x80 - 0x6C];
+    u8 m_error[4];
+    void OnReply(const nn::nex::qResult *r);
+};
+
+// reply waiter that also publishes a value to a slot on success
+struct Unk_ReplyWaiterC {
+    u8 m_pad0[0x6C];
+    int m_id;
+    u8 m_pad1[0x98 - 0x70];
+    u8 m_error[4];
+    u8 m_pad2[0x138 - 0x9C];
+    int m_value;
+    u8 m_pad3[0x150 - 0x13C];
+    int *m_slot;
+    void OnReply(const nn::nex::qResult *r);
+};
+
+Unk_ReplyMgr *sub_0017F058();
+Unk_ReplyEntry *sub_00171FCC(Unk_ReplyTable *t, int id);
+void sub_00205C84(Unk_ReplyEntry *e, nn::nex::qResult r);
+void sub_00170DAC(Unk_ReplyEntry *e, nn::nex::qResult r);
+void sub_00160B24(u8 *p, int v);
+Unk_ReplyWaiter *sub_0029F5F8(Unk_ReplyWaiter *w);
+Unk_ReplyWaiterB *sub_0029F5F8(Unk_ReplyWaiterB *w);
+Unk_ReplyWaiterC *sub_0029F5F8(Unk_ReplyWaiterC *w);
+
+#endif
