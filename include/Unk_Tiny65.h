@@ -109,22 +109,43 @@ public:
     bool sub_0033C38C();
 };
 
+class Unk_Tiny65_Child;
+
+// a pair of children that get the same virtual call
+class Unk_Tiny65_Pair {
+public:
+    u8 m_unk0[4];
+    Unk_Tiny65_Child *m_a;  // +0x4
+    Unk_Tiny65_Child *m_b;  // +0x8
+    void sub_00339EAC(u32 v);
+};
+
 // an object that forwards two calls to a child when enabled
 class Unk_Tiny65_Child {
 public:
     virtual ~Unk_Tiny65_Child();
-    virtual void vf2();
-    virtual void vf3();
+    virtual bool vf2(u32 a);
+    virtual bool vf3(u32 a);
     virtual void vf4(u32 a);
     virtual void vf5(u32 a);
+    virtual void vf6(u32 a);
+    virtual void vf7(u32 a);
+    virtual void vf8(u32 a);
+    virtual void vf9(u32 a);
+    virtual void vf10(u32 a);
+    virtual void vf11(u32 a);
+    virtual void vf12(u32 a);
 };
 
 class Unk_Tiny65_I {
 public:
     u8 m_unk0[0x14];
     Unk_Tiny65_Child *m_child;  // +0x14
-    u8 m_unk18[0x2d - 0x18];
+    u8 m_unk18[0x2c - 0x18];
+    u8 m_failed;   // +0x2c
     u8 m_enabled;  // +0x2d
+    void sub_0033BDE4(u32 a);
+    void sub_0033BE1C(u32 a);
     void sub_0033BE54(u32 a);
     void sub_0033BE80(u32 a);
 };

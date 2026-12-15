@@ -152,3 +152,25 @@ float sub_003372A0(float lo, float hi, float v) {
 }
 
 // 0x00337B48 / 0x00337BCC (wrap a float into [lo, hi) via sub_004F42B0): the game keeps the int in VFP, ours goes through r0 (4 forms tried)
+
+//! 0x0033BDE4 sub_0033BDE4
+void Unk_Tiny65_I::sub_0033BDE4(u32 a) {
+    if (m_enabled && m_child) {
+        if (!m_child->vf2(a))
+            m_failed = 1;
+    }
+}
+
+//! 0x0033BE1C sub_0033BE1C
+void Unk_Tiny65_I::sub_0033BE1C(u32 a) {
+    if (m_enabled && m_child) {
+        if (!m_child->vf3(a))
+            m_failed = 1;
+    }
+}
+
+//! 0x00339EAC sub_00339EAC
+void Unk_Tiny65_Pair::sub_00339EAC(u32 v) {
+    m_a->vf12(v);
+    m_b->vf12(v);
+}
