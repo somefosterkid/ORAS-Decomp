@@ -2735,6 +2735,7 @@ where,symbol,source,key
 0x00388268,_ZN3gfl3grp3g3d5Light9UpdateEnvEv,src/main/gfl/grp/g3d/Light.cpp,efbec1037c995e93
 0x00389468,sub_00389468,src/main/generated/tiny_002.cpp,9b37e56add398f97
 0x00389580,sub_00389580,src/main/generated/tiny_002.cpp,46b282b523541f08
+0x0038958C,_ZN24Unk_main_vtable_005DDF4011ForEachItemEi,src/main/Unk_main_vtable_005DDF40.cpp,6cc81589204d445a
 0x00389FD4,sub_00389FD4,src/main/generated/tiny_002.cpp,c7722eff6e6df8e8
 0x0038A15C,sub_0038A15C,src/main/generated/tiny_002.cpp,8271fa79f0a9502c
 0x0038C1E4,_ZN10Unk_KeyMap6Touch1Ej,src/main/unsorted/Unk_KeyMap.cpp,d3ea2078147d2985
@@ -2753,12 +2754,12 @@ where,symbol,source,key
 0x00391AA8,sub_00391AA8,src/main/generated/tiny_002.cpp,b0f063f7bfb44e75
 0x00391CE4,sub_00391CE4,src/main/generated/tiny_002.cpp,5349126ccdc8b02f
 0x00391CE8,sub_00391CE8,src/main/generated/tiny_002.cpp,f06cd1e346f9e4e9
-0x00391D78,_ZN24Unk_main_vtable_005DDF4015SetEntryField1CEij,src/main/Unk_main_vtable_005DDF40.cpp,d32d36ea7ef5c3da
+0x00391D78,_ZN24Unk_main_vtable_005DDF4015SetEntryField1CEij,src/main/Unk_main_vtable_005DDF40.cpp,4878ab1df0ebbd97
 0x00391D9C,sub_00391D9C,src/main/generated/tiny_002.cpp,3399149a8f6604be
 0x00391EB0,sub_00391EB0,src/main/generated/tiny_002.cpp,e957163f6820731c
 0x00391EB4,_ZN10Unk_KeyMap6Touch3Ej,src/main/unsorted/Unk_KeyMap.cpp,9081e634a64455f6
 0x00391F64,sub_00391F64,src/main/generated/tiny_002.cpp,89779ab8ce274104
-0x00392B60,_ZN24Unk_main_vtable_005DDF403vf2Ev,src/main/Unk_main_vtable_005DDF40.cpp,3a221c6a2bede864
+0x00392B60,_ZN24Unk_main_vtable_005DDF403vf2Ev,src/main/Unk_main_vtable_005DDF40.cpp,fa834b23963b17ed
 0x00392EC4,_ZN24Unk_main_vtable_005DDF40D1Ev,src/main/unsorted/Unk_main_vtable_005DDF40.cpp,b9db7ffd45e96c82
 0x00393494,sub_00393494,src/main/generated/tiny_002.cpp,638685420a04dc4b
 0x00393510,_ZN3gfl3grp3g3d5Scene15SetCameraFlag08Eh,src/main/gfl/grp/g3d/Scene.cpp,4f805993a49ec400
