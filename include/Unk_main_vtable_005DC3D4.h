@@ -8,7 +8,7 @@ class Unk_main_vtable_005DC3D4 {
 public:
     Unk_main_vtable_005DC3D4();  // a constructor, code.bin:00174D24: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005DC3D4();
-    virtual void vf2(u32 a1);  // slot 2, code.bin:0032F3CC; the parameters are a guess from its code (types too)
+    virtual u32 vf2(u32 size);  // slot 2, code.bin:0032F3CC: bump allocator, 32-byte aligned
 
     // data members, from how the class's functions use this (tools/fields.py)
     u32 field_4;  // +0x4, a guess: from 1 function
