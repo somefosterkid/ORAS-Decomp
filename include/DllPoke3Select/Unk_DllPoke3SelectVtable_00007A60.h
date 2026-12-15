@@ -18,7 +18,7 @@ public:
 };
 
 // allocated with size 0xa0 at 2 constructor call site(s) (32-bit layout)
-#if defined(__arm__)
-static_assert(sizeof(Unk_DllPoke3SelectVtable_00007A60) == 0xa0, "object size from the allocation sites");
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
+typedef char Unk_DllPoke3SelectVtable_00007A60_size_check[(sizeof(Unk_DllPoke3SelectVtable_00007A60) == 0xa0) ? 1 : -1];  /* object size from the allocation sites */
 #endif
 #endif

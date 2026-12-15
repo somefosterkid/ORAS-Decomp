@@ -21,7 +21,7 @@ public:
 };
 
 // allocated with size 0x34 at 2 constructor call site(s) (32-bit layout)
-#if defined(__arm__)
-static_assert(sizeof(Unk_DllUSGymFire_vtable_000021E8) == 0x34, "object size from the allocation sites");
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
+typedef char Unk_DllUSGymFire_vtable_000021E8_size_check[(sizeof(Unk_DllUSGymFire_vtable_000021E8) == 0x34) ? 1 : -1];  /* object size from the allocation sites */
 #endif
 #endif
