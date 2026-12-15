@@ -4841,6 +4841,8 @@ where,symbol,source,key
 0x0044E674,sub_0044E674,src/main/generated/tiny_004.cpp,2bd089e432b775ca
 0x0044E8EC,sub_0044E8EC,src/main/generated/tiny_004.cpp,2b037e878c9d9db7
 0x0044E904,sub_0044E904,src/main/generated/tiny_004.cpp,1aeeb45ea285a023
+0x0044EA88,sub_0044EA88,src/main/Unk_MainTail2.cpp,be10822cf98e6c09
+0x0044EA90,sub_0044EA90,src/main/Unk_MainSlots.cpp,89bcfb26f4037b21
 0x0044EB40,sub_0044EB40,src/main/generated/tiny_004.cpp,d1ab7634978979ca
 0x0044EC14,sub_0044EC14,src/main/generated/tiny_004.cpp,c587739fedd4e7bc
 0x0044ECF8,sub_0044ECF8,src/main/generated/tiny_004.cpp,136692282676408f
