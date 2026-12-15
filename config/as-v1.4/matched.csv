@@ -10689,6 +10689,8 @@ code.bin:0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,6962746fe0a1
 0x0037F4C8,24Unk_main_vtable_005DDBD0C1Ev,src/main/generated/dtors_001.cpp,6b624e5491768c0e
 0x0037F52C,Unk_main_vtable_005DDBD0D1Ev,src/main/unsorted/Unk_main_vtable_005DDBD0.cpp,5be80d5818079048
 code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b75db
+0x00380528,Unk_main_vtable_005DDBE8D0Ev,src/main/unsorted/Unk_main_vtable_005DDBE8.cpp,0dcf15b22fa199a5
+0x00380594,Unk_main_vtable_005DDBE8D1Ev,src/main/unsorted/Unk_main_vtable_005DDBE8.cpp,2bd544679a6d5709
 0x00380980,_ZN3gfl3grp3g3d22DeleteH3dShaderExStateEPv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,05d0133bae354d46
 0x00380DC4,sub_00380DC4,src/main/generated/tiny_002.cpp,2fde7dd43dfad28a
 0x00380DC8,sub_00380DC8,src/main/generated/tiny_002.cpp,0a0f9691961320dc
