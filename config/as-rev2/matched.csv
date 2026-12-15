@@ -6919,6 +6919,7 @@ where,symbol,source,key
 0x0054D1F8,sub_0054D1F8,src/main/generated/tiny_006.cpp,e69a79a926796872
 0x0054D4A4,sub_0054D4A4,src/main/generated/tiny_006.cpp,521a259756130902
 0x0054D4A8,sub_0054D4A8,src/main/generated/tiny_006.cpp,602528089614950b
+0x0054EB70,_ZN12Unk_StepLerp7AdvanceEv,src/main/g6w109/StepLerp.cpp,23919b560c406f7f
 0x0054EBDC,sub_0054EBDC,src/main/generated/tiny_006.cpp,534da26d1e94a974
 0x0054EBE0,sub_0054EBE0,src/main/generated/tiny_006.cpp,2883e7d8213286c3
 0x0054EBE4,sub_0054EBE4,src/main/generated/tiny_006.cpp,6bbe3d9d38b1aaee
