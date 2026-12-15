@@ -1,3 +1,5 @@
+#include "DllField/Unk_FieldScript.h"
+#include "DllField/FieldScriptArgs.h"
 struct Unk_F36Sys3;
 
 void sub_001E30B8(Unk_F36Sys3* obj, bool a, bool b);
@@ -42,8 +44,6 @@ u32 f_DllField_00097CC8(void* self, u32* args)
     }
     return 0;
 }
-#include "DllField/Unk_FieldScript.h"
-#include "DllField/FieldScriptArgs.h"
 
 Unk_FSSys* sub_003FE92C();
 Unk_FSPart* f_DllField_0008C078(Unk_FSDev* d);
