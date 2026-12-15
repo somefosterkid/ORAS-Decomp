@@ -574,8 +574,11 @@ where,symbol,source,key
 0x001C1748,sub_001C1748,src/main/unsorted/sub_001C1748.cpp,ef5c7c2889083147
 0x001C21FC,sub_001C21FC,src/main/generated/tiny_000.cpp,0b9048417bffdf7b
 0x001C23A0,sub_001C23A0,src/main/generated/tiny_000.cpp,8b8610a46a8ee4cd
+0x001C26E0,sub_001C26E0,src/main/CtrStream.cpp,3acd502358a0172e
+0x001C31E8,sub_001C31E8,src/main/CtrStream.cpp,df9edd8209dc7712
 0x001C3228,sub_001C3228,src/main/generated/tiny_000.cpp,42c58e18c35099a4
 0x001C3730,sub_001C3730,src/main/generated/tiny_000.cpp,2397bf414fee5b89
+0x001C3830,sub_001C3830,src/main/CtrStream.cpp,28fadc0e0a24c576
 0x001C3D58,sub_001C3D58,src/main/generated/tiny_000.cpp,3d033ba868c99d75
 0x001C3D7C,sub_001C3D7C,src/main/generated/tiny_000.cpp,cc809b93c9088e18
 0x001C3E0C,sub_001C3E0C,src/main/unsorted/sub_001C3E0C.cpp,2c1be329f96d77cc
@@ -583,7 +586,9 @@ where,symbol,source,key
 0x001C4624,sub_001C4624,src/main/unsorted/sub_001C4624.cpp,36e0c50c18e65003
 0x001C4630,sub_001C4630,src/main/unsorted/sub_001C4630.cpp,668963d34ac95565
 0x001C463C,sub_001C463C,src/main/unsorted/sub_001C463C.cpp,621f3fb23dfad978
+0x001C484C,sub_001C484C,src/main/CtrStream.cpp,d39163e992c681fa
 0x001C4934,sub_001C4934,src/main/generated/tiny_000.cpp,da444e70114484db
+0x001C4954,sub_001C4954,src/main/CtrStream.cpp,81149ab3474948a4
 0x001C4C88,sub_001C4C88,src/main/generated/tiny_000.cpp,b5966f76aaa3e671
 0x001C4D94,sub_001C4D94,src/main/unsorted/sub_001C4D94.cpp,68c47bed40148eca
 0x001C4DA0,sub_001C4DA0,src/main/unsorted/sub_001C4DA0.cpp,b009734906132fa2
@@ -2377,6 +2382,7 @@ where,symbol,source,key
 0x0032A25C,sub_0032A25C,src/main/generated/tiny_002.cpp,53d34fc2d28a4e71
 0x0032A358,sub_0032A358,src/main/generated/tiny_002.cpp,25df5700d6e68eea
 0x0032A3B8,_ZN2nw3lyt6Drawer10SetSlot1D0Ejj,src/main/nw/lyt/Material.cpp,765a7ec95efbe2db
+0x0032A6D4,_ZN24Unk_main_vtable_005DC1C411QueryTargetEj,src/main/Unk_main_vtable_005DC1C4.cpp,6c3d9a1256d5a64c
 0x0032A8FC,sub_0032A8FC,src/main/generated/tiny_002.cpp,86628258c88b4826
 0x0032A904,sub_0032A904,src/main/generated/tiny_003.cpp,f0271c7a976336bf
 0x0032A998,sub_0032A998,src/main/unsorted/sub_0032A998.cpp,8ad6d1064790fb25
