@@ -80,6 +80,8 @@ public:
     bool Step8958(int *seq, const u32 *args);
     bool Step9ADC(int *seq, const u32 *args);
     bool StepF604(int *seq, const u32 *args);
+    bool CmdSlotSet6s(u32 unused, const u32 *args);
+    bool CmdSlotRaise6(u32 unused, const u32 *args);
     bool CmdSlotAct(u32 unused, const u32 *args);
     bool CmdSlotClear14(u32 unused, const u32 *args);
     bool CmdSlotSet12(u32 unused, const u32 *args);

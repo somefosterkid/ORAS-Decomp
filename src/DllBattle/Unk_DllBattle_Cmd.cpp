@@ -234,3 +234,38 @@ bool Unk_DllBattle_Cmd::StepB050(int *seq, const u32 *args) {
     }
     return false;
 }
+
+//! DllBattle:0x00009D18 _ZN17Unk_DllBattle_Cmd12CmdSlotSet6sEjPKj
+bool Unk_DllBattle_Cmd::CmdSlotSet6s(u32 unused, const u32 *args) {
+    u8 i = args[0];
+    Unk_DllBattle_SlotTable *t = m_table;
+    if (i >= 24) f_DllBattle_000003A8(0, 0, 0);
+    if (!t->m_slot[i]) f_DllBattle_000003A8(0, 0, 0);
+    Unk_DllBattle_Slot *s = t->m_slot[i];
+    s->m_unk104[0] = 6;
+    s->m_unk104[1] = 6;
+    s->m_unk104[2] = 6;
+    s->m_unk104[3] = 6;
+    s->m_unk104[4] = 6;
+    s->m_unk104[5] = 6;
+    s->m_unk104[6] = 6;
+    return true;
+}
+
+//! DllBattle:0x0000C8A4 _ZN17Unk_DllBattle_Cmd13CmdSlotRaise6EjPKj
+bool Unk_DllBattle_Cmd::CmdSlotRaise6(u32 unused, const u32 *args) {
+    u8 i = args[0];
+    Unk_DllBattle_SlotTable *t = m_table;
+    if (i >= 24) f_DllBattle_000003A8(0, 0, 0);
+    if (!t->m_slot[i]) f_DllBattle_000003A8(0, 0, 0);
+    Unk_DllBattle_Slot *s = t->m_slot[i];
+    s8 *p = s->m_unk104;
+    if (p[0] < 6) p[0] = 6;
+    if (p[1] < 6) p[1] = 6;
+    if (p[2] < 6) p[2] = 6;
+    if (p[3] < 6) p[3] = 6;
+    if (p[4] < 6) p[4] = 6;
+    if (p[5] < 6) p[5] = 6;
+    if (p[6] < 6) p[6] = 6;
+    return true;
+}
