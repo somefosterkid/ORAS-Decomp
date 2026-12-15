@@ -9179,6 +9179,7 @@ code.bin:0x0022577C,sub_0022577C,src/main/unsorted/sub_0022577C.cpp,245e7b51df4f
 0x00228228,sub_00228228,src/main/unsorted/sub_00228228.cpp,e168410cd0f81ae1
 0x002289B0,sub_002289B0,src/main/generated/tiny_001.cpp,ac7d6c13a834fc8c
 0x00228A78,sub_00228A78,src/main/generated/tiny_001.cpp,1308e6453e1a9d31
+code.bin:0x00228A7C,sub_00228A7C,src/main/g6w61/Runner.cpp,18809fad4a5e6513
 0x00228C1C,sub_00228C1C,src/main/generated/tiny_001.cpp,83207fdb9f995006
 0x00228C20,sub_00228C20,src/main/unsorted/sub_00228C20.cpp,fc2f43933674bd3d
 0x00228C50,sub_00228C50,src/main/generated/tiny_001.cpp,192c25305b08e8a8
@@ -9192,6 +9193,7 @@ code.bin:0x0022911C,sub_0022911C,src/main/g6w61/Misc.cpp,5c47681e81e12269
 0x002299F0,sub_002299F0,src/main/unsorted/g6w54_c.cpp,2118d915c37b06c5
 0x0022A378,sub_0022A378,src/main/generated/tiny_001.cpp,fa5e22cbfc91e6c8
 0x0022CD58,sub_0022CD58,src/main/unsorted/sub_0022CD58.cpp,eecad30f2dff2522
+code.bin:0x0022D100,sub_0022D100,src/main/g6w61/Releaser.cpp,ea7b9b5ef2fa0663
 0x0022D154,sub_0022D154,src/main/generated/tiny_001.cpp,b52d125daa90a0f8
 0x0022D2E8,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_000_part_004.cpp,a749401bee83f316
 code.bin:0x0022D31C,Unk_main_vtable_005D6184D2Ev,src/main/unsorted/Structors.cpp,9111a048e946a344
