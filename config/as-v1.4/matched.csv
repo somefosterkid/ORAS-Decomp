@@ -5516,6 +5516,7 @@ where,symbol,source,key
 0x00468FB0,sub_main_00468FB0,src/main/autoport/main_00468DAC.cpp,f4ffedd27c8ddc03
 0x00469098,sub_00469098,src/main/generated/tiny_004.cpp,fd5590820b5108e2
 0x004690A4,sub_004690A4,src/main/generated/tiny_004.cpp,df5574de28d2e5ca
+0x004691E4,Unk_main_vtable_005E0E28::~Unk_main_vtable_005E0E28@D0,src/main/Unk_main_vtable_005E0E28.cpp,61c3bc343cc49868
 0x00469288,sub_00469288,src/main/generated/tiny_004.cpp,ffdaf3be10a111a6
 0x00469688,sub_00469688,src/main/generated/twins_000.cpp,1c71f8bd31095a8c
 0x004696CC,sub_main_004696CC,src/main/autoport/main_004694C8.cpp,5d23f80aabb02dd5
