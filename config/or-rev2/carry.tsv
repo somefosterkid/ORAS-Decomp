@@ -20,7 +20,7 @@ DllContestPhoto	22	22	232	0	0	0	0
 DllContestPortrait	4	4	148	0	0	0	0
 DllContestResult	78	78	976	0	0	0	0
 DllDendouDemo	13	13	428	0	0	0	0
-DllDendouPC	19	19	356	0	0	0	0
+DllDendouPC	21	21	560	0	0	0	0
 DllDialogCommon	20	20	448	0	0	0	0
 DllEggDemo	10	10	288	0	0	0	0
 DllEshop	41	41	648	0	0	0	0
@@ -53,7 +53,7 @@ DllLangSelect	11	11	532	0	0	0	0
 DllLiveCup	88	88	1084	0	0	0	0
 DllNumberInput	12	12	528	0	0	0	0
 DllNuts	19	19	332	0	0	0	0
-DllPCMenu	10	10	272	0	0	0	0
+DllPCMenu	13	13	568	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	29	29	392	0	0	0	0
 DllPhotoViewer	39	39	560	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	28	28	624	0	0	0	0
 DllWazaOboe	35	35	544	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7666	7642	173812	0	24	0	0
+code.bin	7669	7645	174296	0	24	0	0
