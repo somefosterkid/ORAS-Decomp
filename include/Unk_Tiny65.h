@@ -65,6 +65,83 @@ public:
     void sub_003485FC(u8 a, u8 b);
 };
 
+
+// a value with a previous value: +0x14 current, +0x15 previous
+class Unk_Tiny65_E {
+public:
+    u8 m_unk0[0x14];
+    u8 m_cur;   // +0x14
+    u8 m_prev;  // +0x15
+    bool sub_0034D304(u8 v);
+};
+
+// a widget-like object with dirty flags at +0x20
+class Unk_Tiny65_F {
+public:
+    u8 m_unk0[0x15];
+    u8 m_15;
+    u8 m_unk16;
+    u8 m_17;
+    u8 m_unk18[0x20 - 0x18];
+    u16 m_flags;  // +0x20
+    u8 m_unk22[0x2c - 0x22];
+    u8 m_2c;
+    u8 m_2d;
+    void sub_003317C4(u8 v);
+    void sub_003317E4(u8 v);
+    void sub_003318DC();
+};
+
+// a counter that is clamped to a maximum
+class Unk_Tiny65_G {
+public:
+    u8 m_unk0[0x164];
+    int m_164;
+    int m_168;
+    void sub_00336314(int add);
+};
+
+class Unk_Tiny65_H {
+public:
+    u8 m_unk0[0x2c];
+    int m_2c;
+    u32 m_30;
+    bool sub_0033C38C();
+};
+
+// an object that forwards two calls to a child when enabled
+class Unk_Tiny65_Child {
+public:
+    virtual ~Unk_Tiny65_Child();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(u32 a);
+    virtual void vf5(u32 a);
+};
+
+class Unk_Tiny65_I {
+public:
+    u8 m_unk0[0x14];
+    Unk_Tiny65_Child *m_child;  // +0x14
+    u8 m_unk18[0x2d - 0x18];
+    u8 m_enabled;  // +0x2d
+    void sub_0033BE54(u32 a);
+    void sub_0033BE80(u32 a);
+};
+
+// +0xc8 float, +0xa8..+0xcc flags
+class Unk_Tiny65_J {
+public:
+    u8 m_unk0[0xa8];
+    u8 m_a8;
+    u8 m_a9;
+    u8 m_unkaa[0xc8 - 0xaa];
+    float m_c8;
+    u8 m_cc;
+    void sub_00349C00();
+    void sub_00349C24();
+};
+
 float sub_00337AD8(float v, float lo);
 float sub_00337AE8(float v, float unused, float hi);
 float sub_003362FC(u32 v);
