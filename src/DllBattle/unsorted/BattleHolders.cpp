@@ -92,3 +92,11 @@ void Unk_DllBattle_Stream::read_value(Unk_DllBattle_Sink* out) {
     f_DllBattle_00000578(this, &v, 1);
     f_DllBattle_0003EB90(out, v);
 }
+
+//! DllBattle:0x0008D4C0 Stream9read_pair
+void Unk_DllBattle_Stream::read_pair() {
+    u32 a;
+    u32 b;
+    f_DllBattle_00000578(this, &a, 1);
+    f_DllBattle_00000578(this, &b, 1);
+}

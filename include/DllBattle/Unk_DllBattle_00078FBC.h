@@ -33,6 +33,7 @@ struct Unk_DllBattle_Record {
 struct Unk_DllBattle_Table;
 struct Unk_DllBattle_Record;
 s32 f_DllBattle_0007A934(Unk_DllBattle_Record* r, u32 which);
+u32 f_DllBattle_000593A0(u32 flag, u32 value);
 s32 f_DllBattle_000777A0(Unk_DllBattle_Record* r);
 u32 f_DllBattle_0007399C(Unk_DllBattle_Record* r);
 u32 f_DllBattle_0007A85C(Unk_DllBattle_Record* r);
@@ -57,6 +58,7 @@ struct Unk_DllBattle_Pair {
 
 u32 f_DllBattle_00000490(u32 id);
 struct Unk_DllBattle_Lookup;
+u32 f_DllBattle_000A96C0(const Unk_DllBattle_Lookup* self, u32 key);
 u32 f_DllBattle_00062210(const Unk_DllBattle_Lookup* self, u32 key);
 
 // Comparison predicates against a value read from a pointer.
@@ -79,6 +81,8 @@ struct Unk_DllBattle_Cmp100 {
 struct Unk_DllBattle_Lookup {
     u8 m_pad0[8];
     Unk_DllBattle_Table* m_8;
+    u8 m_pad_c[0x1C - 0xC];
+    Unk_DllBattle_Record* m_1c;
     Unk_DllBattle_Record* find(u32 key) const;
     u16 get_c(const u32* p) const;
     u16 get_12(const u32* p) const;
@@ -103,6 +107,7 @@ struct Unk_DllBattle_Lookup {
     bool a_gt(const u32* p) const;
     bool a_ne(const u32* p) const;
     bool a_lt(const u32* p) const;
+    s32 diff_1c(const Unk_DllBattle_KeyVal* p) const;
     bool lim_lt(const Unk_DllBattle_KeyVal* p) const;
     bool lim_gt(const Unk_DllBattle_KeyVal* p) const;
     bool lim_eq_up(const Unk_DllBattle_KeyVal* p) const;
@@ -111,6 +116,17 @@ struct Unk_DllBattle_Lookup {
     bool arg_eq(const Unk_DllBattle_KeyArgVal* p) const;
     bool arg_gt(const Unk_DllBattle_KeyArgVal* p) const;
     bool arg_ne(const Unk_DllBattle_KeyArgVal* p) const;
+};
+
+struct Unk_DllBattle_Tagged {
+    u8 m_pad0[2];
+    u16 m_lo : 7;
+    u16 m_kind : 7;
+    u16 m_flag : 1;
+    u16 m_top : 1;
+    u8 m_pad4[0x20 - 4];
+    u32 m_20;
+    void tag_small(u32 value);
 };
 
 #endif

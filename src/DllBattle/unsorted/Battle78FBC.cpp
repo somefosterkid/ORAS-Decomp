@@ -161,6 +161,24 @@ bool Unk_DllBattle_Lookup::arg_ne(const Unk_DllBattle_KeyArgVal* p) const {
     return p->m_val != x;
 }
 
+
+//! DllBattle:0x00086794 Lookup7diff_1c
+s32 Unk_DllBattle_Lookup::diff_1c(const Unk_DllBattle_KeyVal* p) const {
+    Unk_DllBattle_Record* r = find(p->m_key);
+    u32 v = p->m_val & 0xFF;
+    s32 a = f_DllBattle_0007A934(r, v);
+    s32 b = f_DllBattle_0007A934(m_1c, v);
+    return a - b;
+}
+
+//! DllBattle:0x0007CB7C Tagged9tag_small
+void Unk_DllBattle_Tagged::tag_small(u32 value) {
+    if (m_kind < 8) {
+        m_flag = 1;
+        m_20 = value;
+    }
+}
+
 Unk_DllBattle_Record* Unk_DllBattle_Lookup::find(u32 key) const {
     u32 r = f_DllBattle_00062210(this, key);
     return f_DllBattle_00076BF0(m_8, r);
