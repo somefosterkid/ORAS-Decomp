@@ -20,10 +20,27 @@ public:
     void* m_24;
 };
 
+// The object at +0xAA0 of the 0x100 sub-object (guessed name).
+class FieldMgrAA0 {
+public:
+    u8 m_unk00[0xE8];
+    u8 m_E8;
+    u8 m_unkE9[0x34C - 0xE9];
+    u32 m_34C;
+};
+
+class FieldMgr100 {
+public:
+    u8 m_unk00[0xAA0];
+    FieldMgrAA0* m_AA0;
+};
+
 class FieldMgr48 {
 public:
     u8 m_unk00[0x100];
-    void* m_100;
+    FieldMgr100* m_100;
+    u8 m_unk104[0x19C - 0x104];
+    void* m_19C;
 };
 
 class FieldSysMgr {
