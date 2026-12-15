@@ -4483,6 +4483,7 @@ where,symbol,source,key
 0x00415C84,sub_00415C84,src/main/generated/tiny_003.cpp,c6e4a28ed792717b
 0x00416518,sub_00416518,src/main/generated/tiny_003.cpp,73d5ab6b284de62f
 0x00416628,sub_00416628,src/main/generated/tiny_003.cpp,0a1fea545fe55f8b
+0x00416D70,Unk_main_vtable_005DF880D1Ev,src/main/unsorted/Unk_main_vtable_005DF880.cpp,b6189189bc4e8500
 0x00416DC8,sub_00416DC8,src/main/generated/tiny_003.cpp,a19107b67ce7b52f
 0x00416DE4,_ZN12Unk_Named20b7SetNameEPKc,src/main/unsorted/Unk_Named20.cpp,b58df7acc047ff99
 0x00417104,sub_00417104,src/main/generated/tiny_003.cpp,0cf52b8aea2db152
@@ -4505,6 +4506,8 @@ where,symbol,source,key
 0x004179E0,_ZN10Unk_Tick005Step2Ev,src/main/unsorted/Chunk3F446C.cpp,fe639f95a6dabf28
 0x00417A1C,_ZN10Unk_Tick004StepEv,src/main/unsorted/Chunk3F446C.cpp,d079d0238d543a60
 0x00417D90,sub_main_00417D90,src/main/autoport/main_00417A24.cpp,67ffd24dc85d01f5
+0x00417E34,Unk_main_vtable_005DF8A0D0Ev,src/main/unsorted/Unk_main_vtable_005DF8A0.cpp,a233e99c7653b3e7
+0x00417E90,Unk_main_vtable_005DF8A0D1Ev,src/main/unsorted/Unk_main_vtable_005DF8A0.cpp,96b1bf0421ae8fe1
 0x004190F8,Unk_main_vtable_005DF8C0D1Ev,src/main/unsorted/Unk_main_vtable_005DF8C0.cpp,396243c91091add5
 0x00419138,sub_00419138,src/main/generated/tiny_003.cpp,6f1c0c1f7c0fb38a
 0x00419148,sub_00419148,src/main/generated/tiny_003.cpp,d17269607a44c169
