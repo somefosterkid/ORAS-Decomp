@@ -311,3 +311,17 @@ u32 Unk_Slots40::Find(u32 key) const {
     }
     return 0;
 }
+
+//! 0x004179E0 _ZN10Unk_Tick005Step2Ev
+void Unk_Tick00::Step2() {
+    m_02++;
+    if (m_02 > 99) {
+        m_00++;
+        m_02 = 0;
+        if (m_00 >= 900) {
+            m_00 = 0;
+        }
+    }
+}
+
+// Not matched: Unk_Vec3Stack::Push (0x4024C8): game copies the 12-byte vector with vldmia/vstmia (known unresolved idiom).

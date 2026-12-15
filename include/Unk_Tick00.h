@@ -9,6 +9,7 @@ struct Unk_Tick00 {
     u16 m_02;
 
     void Step();
+    void Step2();
 };
 
 #endif
