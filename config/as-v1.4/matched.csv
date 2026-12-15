@@ -3196,6 +3196,8 @@ where,symbol,source,key
 0x0036C35C,sub_0036C35C,src/main/generated/tiny_002.cpp,59928b3c0753346c
 0x0036DC54,sub_0036DC54,src/main/unsorted/sub_0036DC54.cpp,a176f44a3f160bf2
 0x0036DC64,sub_0036DC64,src/main/generated/tiny_002.cpp,f7af3f92535cf283
+0x0036DEEC,Unk_main_vtable_005DD5D4::vf3,src/main/Unk_main_vtable_005DD5D4.cpp,5d2d367072d2c353
+0x0036DF48,Unk_main_vtable_005DD5D4::vf2,src/main/Unk_main_vtable_005DD5D4.cpp,b1a9ab8bf163bcfb
 0x0036E240,sub_0036E240,src/main/generated/family_002.cpp,362f58cce9236353
 0x0036E57C,sub_0036E57C,src/main/unsorted/Unk_main_small_00353EDC.cpp,e370fcb567593f9f
 0x0036E5C0,sub_0036E5C0,src/main/unsorted/sub_0036E5C0.cpp,3f63c78a0563222e
@@ -4831,6 +4833,7 @@ where,symbol,source,key
 0x0043939C,_ZN6netapp12p2p_matching21P2P_ConnectionManager15CallNetGameC810EPv,src/main/netapp/P2PConnectionManager.cpp,5d54c894b2c923b3
 0x0043963C,_ZN6netapp12p2p_matching21P2P_ConnectionManager7Mark107Ev,src/main/netapp/P2PConnectionManager.cpp,23d28f04ea332701
 0x00439700,_ZN6netapp12p2p_matching23DeleteConnectionManagerEPv,src/main/netapp/P2PConnectionManager.cpp,66ef0610d01a624a
+0x0043A10C,Unk_main_vtable_005E02A4::~Unk_main_vtable_005E02A4@D1,src/main/Unk_main_vtable_005E02A4.cpp,68c97b21f3b7d38e
 0x0043A460,24Unk_main_vtable_005E02E8D0Ev,src/main/fpreg/Unk_main_vtable_005E02E8.cpp,65b23da8da4397f2
 0x0043A4A0,_ZN24Unk_main_vtable_005E02E8D1Ev,src/main/fpreg/Unk_main_vtable_005E02E8.cpp,45a42c72d66cefa0
 0x0043A4DC,_ZNK6netapp2ir13IrConnectBase14IsNotConnectedEv,src/main/netapp/IrConnect.cpp,b8ac2f2695053771
