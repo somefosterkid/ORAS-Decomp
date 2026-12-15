@@ -1,6 +1,7 @@
 // chk_val and eq_12 differ from the game only in the this/p register order (r4<->r5); not matching yet.
 #include "DllBattle/Unk_DllBattle_00078FBC.h"
 #include "DllBattle/Unk_DllBattle_Param.h"
+u32 sub_0014EA9C(u32, u32, u32);
 
 //! DllBattle:0x0007ACEC Pair6assign
 void Unk_DllBattle_Pair::assign(const Unk_DllBattle_Pair* o) {
@@ -227,7 +228,6 @@ static inline bool isPacked78(u32 w) {
     return false;
 }
 
-u32 sub_0014EA9C(u32, u32, u32);
 
 //! DllBattle:0x0008018C Lookup10call4D15FC
 u32 Unk_DllBattle_Lookup::call4D15FC(const u32* p) const {
@@ -330,6 +330,18 @@ bool Unk_DllBattle_Flags18::setReq() {
         return true;
     }
     return false;
+}
+
+//! DllBattle:0x0007E6C4 Lookup5slot7
+bool Unk_DllBattle_Lookup::slot7(const Unk_DllBattle_KeyVal* p) const {
+    const Unk_DllBattle_KeyVal* p2 = p;
+    const Unk_DllBattle_KeyVal* q = p2;
+    Unk_DllBattle_Record* r = find(q->m_key);
+    u16 i = q->m_val;
+    if (i >= 38) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return (r->m_1c[i] & 7) != 0;
 }
 
 // Defined last so armcc inlines it into the accessors above.

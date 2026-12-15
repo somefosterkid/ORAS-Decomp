@@ -45,3 +45,34 @@ void Unk_DllBattle_ArgReader::argLink(Unk_DllBattle_FxObj* o, const Unk_DllBattl
         sub_0014D580(l->m_8, w);
     }
 }
+
+//! DllBattle:0x000896A0 ArgReader9argLinkF1
+void Unk_DllBattle_ArgReader::argLinkF1(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c) {
+    u32 idx = c->m_c;
+    u32 v;
+    float f;
+    sub_003C4E88(this, &v, 1);
+    sub_003C4E64(this, &f, 1);
+    Unk_DllBattle_FxLink* l = o->m_418[idx];
+    if (l) {
+        float g = f;
+        float h = g;
+        u32 w = v;
+        sub_00111AF4(l->m_8, w, h);
+    }
+}
+
+//! DllBattle:0x000896F8 ArgReader9argLinkF2
+void Unk_DllBattle_ArgReader::argLinkF2(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c) {
+    u32 v;
+    float f;
+    u32 idx = c->m_c;
+    sub_003C4E88(this, &v, 1);
+    sub_003C4E64(this, &f, 1);
+    Unk_DllBattle_FxLink* l = o->m_418[idx];
+    if (l) {
+        Unk_DllBattle_FxLink* l2 = l;
+        u32 w = v;
+        sub_00111B68(l2->m_8, w, f);
+    }
+}

@@ -33,6 +33,8 @@ struct Unk_DllBattle_FxObj {
 void sub_003C4E64(Unk_DllBattle_ArgReader* r, float* out, u32 n);
 void sub_003C4E88(Unk_DllBattle_ArgReader* r, u32* out, u32 n);
 void sub_003C4F88(Unk_DllBattle_ArgReader* r, float* out, u32 n);
+void sub_00111AF4(void* p, u32 a, float f);
+void sub_00111B68(void* p, u32 a, float f);
 void sub_0014D580(void* p, u32 v);
 void f_DllBattle_0005CCDC(Unk_DllBattle_FxObj* o, bool a, bool b);
 void f_DllBattle_0007C0D8(Unk_DllBattle_FxObj* o, const float* v);
@@ -42,6 +44,8 @@ struct Unk_DllBattle_ArgReader {
     void argMin50(Unk_DllBattle_FxObj* o);
     void argDeg(Unk_DllBattle_FxObj* o);
     void argVec(Unk_DllBattle_FxObj* o);
+    void argLinkF1(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argLinkF2(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
     void argLink(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
 };
 
