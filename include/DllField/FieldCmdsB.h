@@ -26,6 +26,20 @@ struct FieldCmdsBEntTable {
     FieldCmdsBEnt244 m_ents[1];
 };
 
+struct FieldCmdsBSlot244 {
+    u32 m_00;
+    u8 m_pad04[0x1C - 4];
+    u16 m_1C;
+    u8 m_pad1E[0x80 - 0x1E];
+    s32 m_80;
+    u8 m_pad84[244 - 0x84];
+};
+
+struct FieldCmdsBSlotTable {
+    u8 m_pad0[0x15C];
+    FieldCmdsBSlot244 m_slots[5];
+};
+
 struct FieldCmdsBHub {
     u8 m_pad0[0x24];
     void* m_24;

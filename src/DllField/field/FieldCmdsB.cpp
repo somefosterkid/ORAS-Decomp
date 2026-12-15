@@ -212,3 +212,35 @@ u32 f_DllField_0005F0D0(void* self, u32* args)
     sub_001E7C9C(h, svc->vf13());
     return 0;
 }
+
+void* f_DllField_0007E840(void* o);
+void sub_003D0048(void* o, u32 a, u32 b, u32 c, u32 d);
+void sub_003D0038(void* o, u32 a);
+
+// not matched (one instruction short, zero register shape): DllField:0x0005CE00 f_DllField_0005CE00
+u32 f_DllField_0005CE00(void* self, u32* args)
+{
+    bool flag = args[1] != 0;
+    void* o = f_DllField_0007E840(sub_003FE92C()->m_sys0C->m_obj18);
+    sub_003D0048(o, 4, 0, 0, 0);
+    sub_003D0038(o, flag ? 0 : 4);
+    return 0;
+}
+
+bool sub_0034D818(void* o);
+
+// not matched (register allocation only: game has this/best/bestVal in r6/r8/r7): DllField:0x0007E8A4 f_DllField_0007E8A4
+u32 f_DllField_0007E8A4(FieldCmdsBSlotTable* t)
+{
+    s32 best = -1;
+    s32 bestVal = 0;
+    for (s32 i = 0; i < 5; i++) {
+        if (sub_0034D818(&t->m_slots[i].m_00) && t->m_slots[i].m_80 > bestVal) {
+            best = i;
+            bestVal = t->m_slots[i].m_80;
+        }
+    }
+    if (best < 0)
+        return 0xE;
+    return t->m_slots[best].m_1C;
+}
