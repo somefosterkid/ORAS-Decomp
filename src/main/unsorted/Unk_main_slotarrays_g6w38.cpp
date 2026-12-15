@@ -18,10 +18,6 @@ void Unk_main_vtable_005D8070::vf3() {
     }
 }
 
-//! code.bin:0x00535B60 Unk_main_vtable_005D80703vf4Ei
-void Unk_main_vtable_005D8070::vf4(int index) { m_8[index] = m_default; }
-
-
 //! code.bin:0x00535E38 Unk_main_vtable_005D80B83vf3Ev
 void Unk_main_vtable_005D80B8::vf3() {
     if (m_8) {
