@@ -30,7 +30,7 @@ class Unk_main_vtable_005DD5D4 {
 public:
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(Unk_main_vtable_005DD5D4_Arg* arg);
     virtual void vf3(Unk_main_vtable_005DD5D4_Arg* arg);
 };
 
