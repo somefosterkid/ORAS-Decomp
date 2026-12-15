@@ -19,7 +19,12 @@ public:
     u8 unk_6[0x2];  // +0x6: nothing seen to use it
     u32 field_8;  // +0x8, a guess: from 1 function
     u32 field_C;  // +0xc, a guess: from 1 function
-    u8 unk_10[0x30];  // +0x10: nothing seen to use it
+    u8 unk_10[0x10];
+    u32 m_20;  // typeinfer: +0x20, 4 fn
+    u8 unk_24[0x8];
+    u32 m_2c;  // typeinfer: +0x2c, 3 fn
+    u32 m_30;  // typeinfer: +0x30, 5 fn
+    u8 unk_34[0xc];
     u32 field_40;  // +0x40, a guess: from 2 functions
     u8 unk_44[0x14];  // +0x44: nothing seen to use it
     u32 field_58;  // +0x58, a guess: from 2 functions

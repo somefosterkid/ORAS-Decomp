@@ -14,7 +14,14 @@ public:
 
     // data members, from how the class's functions use this (tools/fields.py)
     u32 field_4;  // +0x4, a guess: from 2 functions
-    u8 unk_8[0x1c];  // +0x8: nothing seen to use it
+    void * m_8;  // typeinfer: +0x8, 1 fn
+    u8 unk_C[0x4];
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u32 m_14;  // typeinfer: +0x14, 1 fn
+    u32 m_18;  // typeinfer: +0x18, 1 fn
+    u16 m_1c;  // typeinfer: +0x1c, 1 fn
+    u8 unk_1E[0x2];
+    u32 m_20;  // typeinfer: +0x20, 1 fn
     void *field_24;  // +0x24, a guess: a pointer, from 4 functions
 };
 

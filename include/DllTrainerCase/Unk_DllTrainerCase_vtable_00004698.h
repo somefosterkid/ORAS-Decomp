@@ -1,0 +1,88 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLTRAINERCASE_VTABLE_00004698_H
+#define INCLUDE_UNK_DLLTRAINERCASE_VTABLE_00004698_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllTrainerCase_vtable_00004698_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+};
+
+// module DllTrainerCase; vtable of 12 slots
+class Unk_DllTrainerCase_vtable_00004698 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9();  // slot 9
+    virtual void vf10();  // slot 10
+    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    u32 m_4;  // +0x4, 1 fn
+    u8 unk_8[0x8];
+    u32 m_10;  // +0x10, 1 fn
+    Unk_DllTrainerCase_vtable_00004698_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
+    u8 unk_18[0x4];
+    u32 m_1c;  // +0x1c, 1 fn
+    u8 unk_20[0xc];
+    u8 m_2c;  // +0x2c, 2 fn
+    u8 m_2d;  // +0x2d, 4 fn
+    u8 unk_2E[0x6];
+    Unk_DllTrainerCase_vtable_00004698_Poly *m_34;  // +0x34, 1 fn, slots called 0x4
+    Unk_DllTrainerCase_vtable_00004698_Poly *m_38;  // +0x38, 1 fn, slots called 0x4
+    Unk_DllTrainerCase_vtable_00004698_Poly *m_3c;  // +0x3c, 1 fn, slots called 0x4
+    u8 unk_40[0x18];
+    u32 m_58;  // +0x58, 1 fn
+    u32 m_5c;  // +0x5c, 2 fn
+    u8 unk_60[0x5];
+    u8 m_65;  // +0x65, 1 fn
+    u8 m_66;  // +0x66, 1 fn
+    u8 unk_67[0x9];
+    f32 m_70;  // +0x70, 1 fn
+    void * m_74;  // +0x74, 1 fn
+    void * m_78;  // +0x78, 2 fn
+    u8 unk_7C[0xc];
+    Unk_DllTrainerCase_vtable_00004698_Poly *m_88;  // +0x88, 2 fn, slots called 0x2c,0x30
+    u32 m_8c;  // +0x8c, 1 fn
+    u8 unk_90[0x8];
+    u32 m_98;  // +0x98, 1 fn
+    u8 m_9c;  // +0x9c, 1 fn
+    u8 m_9d;  // +0x9d, 1 fn
+    s8 m_9e;  // +0x9e, 1 fn
+    u8 unk_9F[0x1];
+    u32 m_a0;  // +0xa0, 2 fn
+    u32 m_a4;  // +0xa4, 1 fn
+    u8 unk_A8[0x5];
+    u8 m_ad;  // +0xad, 1 fn
+    u8 unk_AE[0x32];
+    u8 m_e0;  // +0xe0, 1 fn
+    u8 unk_E1[0x7f];
+    Unk_DllTrainerCase_vtable_00004698_Poly *m_160;  // +0x160, 1 fn, slots called 0x4
+    u8 unk_164[0x20];
+    f32 m_184;  // +0x184, 1 fn
+    u8 unk_188[0x4];
+    Unk_DllTrainerCase_vtable_00004698_Poly *m_18c;  // +0x18c, 1 fn, slots called 0x4
+    u8 unk_190[0x6];
+    s8 m_196;  // +0x196, 1 fn
+};
+
+// 32-bit layout: at least 0x197 bytes (highest member seen); allocation sites disagree or are absent
+#endif

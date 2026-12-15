@@ -20,7 +20,25 @@ public:
     u32 field_1C;  // +0x1c, a guess: from 1 function
     u32 field_20;  // +0x20, a guess: from 2 functions
     u32 field_24;  // +0x24, a guess: from 1 function
-    u8 unk_28[0x202];  // +0x28: nothing seen to use it
+    u32 m_28;  // typeinfer: +0x28, 1 fn
+    u8 unk_2C[0x4];
+    void * m_30;  // typeinfer: +0x30, 1 fn
+    u8 unk_34[0x4];
+    u8 m_38;  // typeinfer: +0x38, 1 fn
+    u8 unk_39[0x3];
+    u32 m_3c;  // typeinfer: +0x3c, 1 fn
+    u8 unk_40[0x4];
+    u32 m_44;  // typeinfer: +0x44, 2 fn
+    u32 m_48;  // typeinfer: +0x48, 2 fn
+    u8 unk_4C[0x10];
+    u32 m_5c;  // typeinfer: +0x5c, 3 fn
+    u32 m_60;  // typeinfer: +0x60, 2 fn
+    u32 m_64;  // typeinfer: +0x64, 1 fn
+    u32 m_68;  // typeinfer: +0x68, 1 fn
+    u32 m_6c;  // typeinfer: +0x6c, 1 fn
+    u8 unk_70[0x20];
+    u32 m_90;  // typeinfer: +0x90, 1 fn
+    u8 unk_94[0x196];
     u8 field_22A;  // +0x22a, a guess: from 1 function
     u8 unk_22B[0x1];  // +0x22b: nothing seen to use it
     u32 field_22C;  // +0x22c, a guess: from 1 function
