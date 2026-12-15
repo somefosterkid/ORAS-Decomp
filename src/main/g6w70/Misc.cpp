@@ -23,3 +23,31 @@ void Unk_Counter::Add(s32 mode, s32 n)
             m_fcount += (f32)n;
     }
 }
+
+#include "Unk_StateObj90.h"
+
+//! 0x00192E24 f_main_00192E24
+u32 f_main_00192E24(u32 x)
+{
+    x = x - ((x >> 1) & 0x55555555);
+    x = (x & 0x33333333) + ((x >> 2) & 0x33333333);
+    x = (x + (x >> 4)) & 0x0F0F0F0F;
+    x = x + (x >> 8);
+    x = x + (x >> 16);
+    return x & 0x3F;
+}
+
+void sub_00190F4C(void* obj, u32 v);
+
+//! 0x0018F378 _ZN14Unk_StateObj906FinishEv
+void Unk_StateObj90::Finish()
+{
+    if (m_state != 4) {
+        if (m_target) {
+            if (m_arg134 == 0)
+                sub_00190F4C(m_target, 1);
+        }
+        m_state = 4;
+    }
+    m_flag130 = 0;
+}
