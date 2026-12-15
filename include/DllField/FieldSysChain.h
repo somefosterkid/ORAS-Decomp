@@ -1,0 +1,72 @@
+#ifndef FIELDSYSCHAIN_H
+#define FIELDSYSCHAIN_H
+
+#include "types.h"
+
+// The chain code.bin:003FE92C() -> m_0C -> m_1C -> m_0 reaches the big field work area
+// (names and sizes are guesses; only the used offsets are the game's).
+class FieldWork {
+public:
+    u8 m_unk00[0xE80];
+    u32 m_E80;
+    u8 m_unkE84[0x129A0 - 0xE84];
+    u32 m_129A0;
+    u8 m_unk129A4[0x1BEB4 - 0x129A4];
+    u32 m_1BEB4;
+    u8 m_unk1BEB8[0x1C8D4 - 0x1BEB8];
+    u32 m_1C8D4;
+    u8 m_unk1C8D8[0x1FFF8 - 0x1C8D8];
+    u32 m_1FFF8;
+};
+
+class FieldSysSub1C {
+public:
+    FieldWork* m_work;  // 0x00
+    u8 m_unk04[0x20];
+    void* m_24;
+};
+
+// The object at +0xAA0 of the 0x100 sub-object (guessed name).
+class FieldMgrAA0 {
+public:
+    u8 m_unk00[0xE8];
+    u8 m_E8;
+    u8 m_unkE9[0x34C - 0xE9];
+    u32 m_34C;
+};
+
+class FieldMgr100 {
+public:
+    u8 m_unk00[0xAA0];
+    FieldMgrAA0* m_AA0;
+    u8 m_unkAA4[0xBC0 - 0xAA4];
+    void* m_BC0;
+};
+
+class FieldMgr48 {
+public:
+    u8 m_unk00[0x100];
+    FieldMgr100* m_100;
+    u8 m_unk104[0x170 - 0x104];
+    void* m_170;
+    u8 m_unk174[0x19C - 0x174];
+    void* m_19C;
+};
+
+class FieldSysMgr {
+public:
+    u8 m_unk00[0x1C];
+    FieldSysSub1C* m_1C;
+    u8 m_unk20[0x20];
+    void* m_40;
+    u8 m_unk44[4];
+    FieldMgr48* m_48;
+};
+
+class FieldSysGlobal {
+public:
+    u8 m_unk00[0xC];
+    FieldSysMgr* m_0C;
+};
+
+#endif
