@@ -6,7 +6,7 @@ DllBattleHouseConnect	25	25	300	0	0	0	0
 DllBattleMatch	278	278	4204	0	0	0	0
 DllBattlePartySelect	13	13	208	0	0	0	0
 DllBattleVideoPlayer	53	53	1092	0	0	0	0
-DllBattleVideoSave	24	24	264	0	0	0	0
+DllBattleVideoSave	29	29	888	0	0	0	0
 DllBox	22	22	456	0	0	0	0
 DllBoxSearch	21	21	356	0	0	0	0
 DllColosseum	13	12	200	0	1	0	0
