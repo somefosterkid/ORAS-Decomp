@@ -3286,7 +3286,10 @@ where,symbol,source,key
 0x00376A60,_ZN3gfl3grp3g3d18DeleteRenderSystemEPv,src/main/gfl/grp/RenderSystem.cpp,a6cd090ed5ae90d5
 0x00377C08,sub_00377C08,src/main/generated/tiny_002.cpp,7b8116f2a6d13303
 0x00377E34,_ZN3gfl3grp3g3d12RenderSystem16DrawDefaultDepthEjj,src/main/gfl/grp/RenderSystem.cpp,ec0931f02e346546
+0x0037849C,_ZN24Unk_main_vtable_005DDA9C3vf4Ev,src/main/Unk_main_vtable_005DDA9C.cpp,9ac0f8c0a6fa4fe1
 0x00378570,_ZN3gfl3grp3g3d12RenderSystem14NotifyCallbackEv,src/main/gfl/grp/RenderSystem.cpp,4147a42bbe800ca3
+0x00378608,_ZN24Unk_main_vtable_005DDA9CD0Ev,src/main/Unk_main_vtable_005DDA9C.cpp,ea55187bf62dc4be
+0x0037865C,_ZN24Unk_main_vtable_005DDA9CD1Ev,src/main/Unk_main_vtable_005DDA9C.cpp,a14ea0267d77080f
 0x0037A354,_ZN3gfl3grp3g3d10H3dResBase12ResetTextureEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,a6d123b8f25b3c3f
 0x0037A908,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward2CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,d60d93e6b76716d6
 0x0037A92C,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward1CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,e4729e41199a9b30

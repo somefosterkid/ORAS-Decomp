@@ -28,5 +28,6 @@ extern Unk_Registry* data_0062F82C;
 
 // removes an object from a registry list
 void sub_0037A420(Unk_RegistryList* list, void* object);
+void sub_0037A504(Unk_RegistryList* list, void* object);
 
 #endif

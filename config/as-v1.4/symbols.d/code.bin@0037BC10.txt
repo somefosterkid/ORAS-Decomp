@@ -1,9 +1,14 @@
 # code.bin@0037BC10: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_main_vtable_005DDC24D1Ev = 0x00381E20
+_ZN24Unk_main_vtable_005DDC4CD1Ev = 0x00381FD0
+_ZN24Unk_main_vtable_005DDCA0D1Ev = 0x00382C5C
 _ZN10Unk_KeyMap6InsertEji = code.bin:0x0038A174
 _ZN10Unk_KeyMap8SetValueEji = code.bin:0x0038A1F8
 _ZN10Unk_KeyMap9FindEntryEjPiPh = code.bin:0x0038AB6C
 _ZN10Unk_KeyMap6UpdateEji = code.bin:0x0038C230
 _ZN10Unk_KeyMap5ApplyEP15Unk_KeyMapEntryhi = code.bin:0x0038FC0C
-_ZN24Unk_main_vtable_005DDC24D1Ev = 0x00381E20
-_ZN24Unk_main_vtable_005DDC4CD1Ev = 0x00381FD0
-_ZN24Unk_main_vtable_005DDCA0D1Ev = 0x00382C5C
+_ZN24Unk_main_vtable_00394884D1Ev = code.bin:0x00394AA0
+_ZN24Unk_main_vtable_00394884D2Ev = code.bin:0x00394AA0
+_Z12sub_003A00AC24Unk_main_vtable_005DDA9C = code.bin:0x003A00AC
+_Z12sub_003A00ACP24Unk_main_vtable_00394884 = code.bin:0x003A00AC
+_Z12sub_003A00ACP24Unk_main_vtable_005DDA9C = code.bin:0x003A00AC

@@ -10,3 +10,4 @@ _ZN17Unk_DllField_BaseD1Ev = code.bin:0x0037865C
 _ZN17Unk_DllField_BaseD2Ev = code.bin:0x0037865C
 _ZN18Unk_DllField_BaseD1Ev = code.bin:0x0037865C
 _ZN18Unk_DllField_BaseD2Ev = code.bin:0x0037865C
+_Z12sub_0037A504P16Unk_RegistryListPv = code.bin:0x0037A504
