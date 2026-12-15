@@ -72,3 +72,24 @@ bool Unk_DllBattle_BitSet3::test(u32 i) const {
     u8 m = 1 << bit;
     return (m & m_b[byte]) != 0;
 }
+
+// 0004F2C0: the game indexes the entry list through a base register; not matched
+u8 Unk_DllBattle_BtlSetup::f_DllBattle_0004F2C0(u32 i) const {
+    if (i >= 10) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    const Unk_DllBattle_Entry3 *e = &m_120c.m_entries[i];
+    if (e->m_active == 0) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return e->m_id;
+}
+
+//! DllBattle:0x0005007C f_DllBattle_0005007C
+bool Unk_DllBattle_BtlSetup::f_DllBattle_0005007C() const {
+    for (int i = 0; i < 7; i += 2) {
+        if (m_104[i] < 6) return true;
+        if (i + 1 < 7 && m_104[i + 1] < 6) return true;
+    }
+    return false;
+}
