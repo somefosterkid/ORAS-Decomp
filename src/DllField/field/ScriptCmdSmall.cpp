@@ -116,7 +116,8 @@ u32 f_DllField_000505B8(void* self, u32* args)
 //! DllField:0x000554D8 f_DllField_000554D8
 u32 f_DllField_000554D8(void* self, u32* args)
 {
-    u16 a = args[1];
+    u32 * args_t39 = args;
+    u16 a = args_t39[1];
     s8 b = args[2];
     return sub_004535AC(a, b, sub_0012BCA4(8));
 }
