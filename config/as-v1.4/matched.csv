@@ -1039,6 +1039,7 @@ where,symbol,source,key
 0x00226E18,sub_00226E18,src/main/generated/tiny_001.cpp,73e26150742a650a
 0x00226E1C,sub_00226E1C,src/main/generated/tiny_001.cpp,2083a1445a12c9fb
 0x00227DD4,sub_00227DD4,src/main/generated/tiny_001.cpp,0d784259c33078f4
+0x00227DD8,_ZN12Unk_TaskSlot8SetValueEii,src/main/Unk_TaskSlot.cpp,4dd1cf021d5452ea
 0x00228048,sub_00228048,src/main/unsorted/g6w54_a.cpp,b88576cfb9491a08
 0x00228228,sub_00228228,src/main/unsorted/sub_00228228.cpp,e168410cd0f81ae1
 0x002289B0,sub_002289B0,src/main/generated/tiny_001.cpp,ac7d6c13a834fc8c
@@ -1120,6 +1121,7 @@ where,symbol,source,key
 0x0023AD88,sub_0023AD88,src/main/generated/tiny_001.cpp,c4dc4813546b1e7d
 0x0023AECC,sub_0023AECC,src/main/unsorted/g6w54_c.cpp,c8dc838b33cebf32
 0x0023AEDC,sub_0023AEDC,src/main/generated/tiny_001.cpp,34dec131c0742d8b
+0x0023B048,_ZN12Unk_TaskSlot6UpdateEv,src/main/Unk_TaskSlot.cpp,25462d6367e3e370
 0x0023BD44,sub_0023BD44,src/main/generated/tiny_001.cpp,4f6a46e3cf67bbf4
 0x0023C350,sub_0023C350,src/main/unsorted/g6w54_c.cpp,be635206d80f7a12
 0x0023C528,sub_0023C528,src/main/unsorted/g6w54_c.cpp,c6b4523d3f262a82
