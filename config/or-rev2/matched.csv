@@ -3408,6 +3408,7 @@ where,symbol,source,key
 0x00398C7C,_ZN3gfl3grp3g3d8H3dModel14SetMeshVisibleEjh,src/main/gfl/grp/g3d/H3dModel.cpp,698320bbe33d1042
 0x00398F9C,sub_main_00398F9C,src/main/autoport/main_00398D10.cpp,862f49e07286933f
 0x00399028,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldDDEjh,src/main/gfl/grp/g3d/H3dModel.cpp,1e3fc1bbedc04dcd
+0x0039904C,sub_0039904C,src/main/unsorted/sub_0039904C.cpp,6a9580fe2a1f0b01
 0x003990BC,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldDFEjh,src/main/gfl/grp/g3d/H3dModel.cpp,ed12e341ab14204b
 0x00399814,_ZN3gfl3grp3g3d8H3dModel14SetMatField114Ejh,src/main/gfl/grp/g3d/H3dModel.cpp,ddc952c73359edd1
 0x00399838,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldE1Ejh,src/main/gfl/grp/g3d/H3dModel.cpp,65432b84c0360a92
@@ -3641,6 +3642,13 @@ where,symbol,source,key
 0x003B28E4,sub_003B28E4,src/main/generated/tiny_004.cpp,4df9cf02ef754de4
 0x003B2A18,sub_main_003B2A18,src/main/autoport/main_003B278C.cpp,7706214d2622db62
 0x003B3750,sub_003B3750,src/main/generated/tiny_003.cpp,937f964c485aaebf
+0x003B3C70,sub_003B3C70,src/main/unsorted/sub_003B3C70.cpp,047b0634f44773b7
+0x003B3C7C,sub_003B3C7C,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
+0x003B3CA8,sub_003B3CA8,src/main/unsorted/sub_003B3C70.cpp,7f24e7cbeec6726f
+0x003B3CB0,sub_003B3CB0,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
+0x003B3CF0,sub_003B3CF0,src/main/unsorted/sub_003B3C70.cpp,89da2c8e0dad0905
+0x003B3CF8,sub_003B3CF8,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
+0x003B3D68,sub_003B3D68,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
 0x003B3D94,Unk_main_vtable_005DE8C4D0Ev,src/main/unsorted/DeletingDtors.cpp,5d08d5ef43a25a5d
 0x003B3D98,sub_003B3D98,src/main/generated/tiny_003.cpp,663d4a18163d60fc
 0x003B41B0,sub_003B41B0,src/main/generated/fwd_003B41B0.cpp,5e8323d543e44cd3
@@ -5716,6 +5724,7 @@ where,symbol,source,key
 0x00494D70,sub_00494D70,src/main/unsorted/sub_00494D70.cpp,805143cdb4516d78
 0x00494D78,sub_00494D78,src/main/generated/tiny_004.cpp,11fb183faa692040
 0x00494D7C,sub_00494D7C,src/main/generated/tiny_004.cpp,aea50a76451c61f4
+0x00495A54,sub_00495A54,src/main/unsorted/sub_00495A54.cpp,57194fd2cc0fd510
 0x00495BF8,sub_main_00495BF8,src/main/autoport/main_004959F4.cpp,6a12725680a7506b
 0x00495D30,sub_00495D30,src/main/generated/tiny_004.cpp,d4bf005687907cf9
 0x00495D50,sub_00495D50,src/main/generated/tiny_004.cpp,93446f476ab7dd25
