@@ -368,3 +368,86 @@ u32 sub_003615FC(Unk_main_LytHolder *o, int row, u32 id) {
         return p->m_b4;
     return 0;
 }
+
+extern void sub_0012AAA0(void *, u32, u32);
+extern u32 sub_0012FA94(void *, u32);
+extern void sub_0014D098(void *, void *, u32, u32, u32);
+
+//! 0x00371778 sub_00371778
+void sub_00371778(Unk_main_003717FCObj *o, u32 a, u32 b, u32 c, u8 d) {
+    Unk_main_Node *n = o->m_178;
+    n->m_c4 = 1;
+    if (a != 0) {
+        n->m_cc = a;
+        n->m_c8 = d;
+    }
+    if (b != 0) {
+        n->m_d0 = b;
+        n->m_c9 = d;
+    }
+    if (c != 0) {
+        n->m_d4 = c;
+        n->m_ca = d;
+    }
+}
+
+//! 0x00371824 sub_00371824
+void sub_00371824(Unk_main_003717FCObj *o, u32 a, u32 b, u32 c, u8 d) {
+    Unk_main_Node *n = o->m_178;
+    n->m_c4 = 2;
+    if (a != 0) {
+        n->m_cc = a;
+        n->m_c8 = d;
+    }
+    if (b != 0) {
+        n->m_d0 = b;
+        n->m_c9 = d;
+    }
+    if (c != 0) {
+        n->m_d4 = c;
+        n->m_ca = d;
+    }
+}
+
+//! 0x003654DC sub_003654DC
+void sub_003654DC(void *unused, void *h, u32 id, u32 v) {
+    Unk_main_LytPane *p = sub_004C9138(h, id);
+    if (p != 0) {
+        p->m_b7 = (p->m_b7 & 0xfe) | v;
+        return;
+    }
+    sub_0014EA9C(0, 0, 0);
+}
+
+//! 0x003606D0 sub_003606D0
+void sub_003606D0(Unk_main_Slots *o) {
+    for (u32 i = 0; i < 20; i++) {
+        Unk_main_Slot20 *s = &o->m_slots[i];
+        if (s->m_c == 0)
+            break;
+        s->m_e = 1;
+        s->m_f = 0;
+    }
+}
+
+//! 0x00362C58 sub_00362C58
+void sub_00362C58(Unk_main_0036Arr *o, u32 v) {
+    for (u32 i = 0; i < o->m_24; i++)
+        sub_0012AAA0(o->m_8, o->m_c[i], v);
+}
+
+//! 0x00374F08 sub_00374F08
+u32 sub_00374F08(Unk_main_ElemHolder *o, int idx, u32 v) {
+    Unk_main_ElemTab *t = o->m_4;
+    if (t == 0 || idx < 0 || t->m_6 <= idx || t->m_4 != 0)
+        return 0;
+    t->m_8[idx] = v;
+    return 1;
+}
+
+//! 0x0035744C sub_0035744C
+void sub_0035744C(Unk_main_0035744COb *o, void *x) {
+    u32 a = sub_0012FA94(x, 0);
+    u32 b = sub_0012FA94(x, 2);
+    sub_0014D098(o->m_1c, x, 0, a, b);
+}

@@ -127,11 +127,11 @@ struct Unk_main_Node {
     u8 m_unk0[0xc4];
     u32 m_c4;
     u8 m_c8;
-    u8 m_unkc9;
+    u8 m_c9;
     u8 m_ca;
     u8 m_unkcb;
     u32 m_cc;
-    u8 m_unkd0[4];
+    u32 m_d0;
     u32 m_d4;
 };
 void sub_003717FC(Unk_main_003717FCObj *o, u32 a, u32 b, u8 c);
@@ -242,5 +242,51 @@ void sub_0036549C(void *unused, void *h, u32 id, u32 v);
 
 void sub_003616B0(Unk_main_LytHolder *o, int row, u32 id, u8 v);
 u32 sub_003615FC(Unk_main_LytHolder *o, int row, u32 id);
+
+void sub_00371778(Unk_main_003717FCObj *o, u32 a, u32 b, u32 c, u8 d);
+void sub_00371824(Unk_main_003717FCObj *o, u32 a, u32 b, u32 c, u8 d);
+void sub_003654DC(void *unused, void *h, u32 id, u32 v);
+
+struct Unk_main_Slot20 {
+    u8 m_unk0[0xc];
+    u8 m_c;
+    u8 m_unkd;
+    u8 m_e;
+    u8 m_f;
+    u8 m_unk10[4];
+};
+struct Unk_main_Slots {
+    u8 m_unk0[0x48];
+    Unk_main_Slot20 m_slots[20];
+};
+void sub_003606D0(Unk_main_Slots *o);
+
+struct Unk_main_0036Arr {
+    u8 m_unk0[8];
+    void *m_8;
+    u32 *m_c;
+    u8 m_unk10[0x24 - 0x10];
+    u32 m_24;
+};
+void sub_00362C58(Unk_main_0036Arr *o, u32 v);
+
+struct Unk_main_ElemTab {
+    u8 m_unk0[4];
+    u8 m_4;
+    u8 m_unk5;
+    u16 m_6;
+    u32 *m_8;
+};
+struct Unk_main_ElemHolder {
+    u8 m_unk0[4];
+    Unk_main_ElemTab *m_4;
+};
+u32 sub_00374F08(Unk_main_ElemHolder *o, int idx, u32 v);
+
+struct Unk_main_0035744COb {
+    u8 m_unk0[0x1c];
+    void *m_1c;
+};
+void sub_0035744C(Unk_main_0035744COb *o, void *x);
 
 #endif
