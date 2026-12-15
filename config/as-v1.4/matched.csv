@@ -7771,6 +7771,7 @@ DllBattle:0x00086730,f_DllBattle_00086730,src/DllBattle/generated/tiny_000.cpp,6
 DllBattle:0x00086794,Lookup7diff_1c,src/DllBattle/unsorted/Battle78FBC.cpp,64b3815023644cbe
 DllBattle:0x00086844,Cmp2742gt,src/DllBattle/unsorted/Battle78FBC.cpp,14a52bf833e40d45
 DllBattle:0x000868B4,f_DllBattle_000868B4,src/DllBattle/unsorted/f_DllBattle_000868B4.cpp,1016181bbde9df6c
+DllBattle:0x00086E2C,ArgReader7argLink,src/DllBattle/unsorted/BattleArgReader.cpp,b774e96c7a702866
 DllBattle:0x00087D70,Lookup7get_170,src/DllBattle/unsorted/Battle78FBC.cpp,b8d9e056d28ea2d0
 DllBattle:0x00087D94,Lookup6get_14,src/DllBattle/unsorted/Battle78FBC.cpp,29a88252801df566
 DllBattle:0x00087DB8,f_DllBattle_00087DB8,src/DllBattle/generated/tiny_000.cpp,b05da60749815008
@@ -7790,9 +7791,12 @@ DllBattle:0x0008A32C,f_DllBattle_0008A32C,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x0008A334,f_DllBattle_0008A334,src/DllBattle/generated/tiny_000.cpp,e2d58e7f6894a0c8
 DllBattle:0x0008A348,Lookup7get_158,src/DllBattle/unsorted/Battle78FBC.cpp,514f5da61a263a4c
 DllBattle:0x0008A370,f_DllBattle_0008A370,src/DllBattle/generated/tiny_000.cpp,08b9a60465b55374
+DllBattle:0x0008B768,ArgReader7argFlag,src/DllBattle/unsorted/BattleArgReader.cpp,584d1f8206477cce
 DllBattle:0x0008C024,f_DllBattle_0008C024,src/DllBattle/unsorted/f_DllBattle_0008C024.cpp,273f050648a3e2ce
 DllBattle:0x0008D4C0,Stream9read_pair,src/DllBattle/unsorted/BattleHolders.cpp,2b81b7044ac80e19
 DllBattle:0x0008D93C,Stream10read_value,src/DllBattle/unsorted/BattleHolders.cpp,478105dbd685d67f
+DllBattle:0x0008DDEC,ArgReader6argVec,src/DllBattle/unsorted/BattleArgReader.cpp,600a3ca53f2e9e27
+DllBattle:0x0008EE04,ArgReader6argDeg,src/DllBattle/unsorted/BattleArgReader.cpp,e84e99cd2ba0fb97
 DllBattle:0x0008EED0,f_DllBattle_0008EED0,src/DllBattle/generated/tiny_000.cpp,c653ccab70c8fbb5
 DllBattle:0x0008F228,f_DllBattle_0008F228,src/DllBattle/unsorted/f_DllBattle_0008F228.cpp,dae1db5cf6f66d1a
 DllBattle:0x00090758,Stream9read_flag,src/DllBattle/unsorted/BattleHolders.cpp,f0cbdace88cc81eb
