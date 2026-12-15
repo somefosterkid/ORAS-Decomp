@@ -41,3 +41,42 @@ bool sub_00403B04(u32 v) {
 }
 
 // Not matched (7 single-flag tests of the same id, 0x4032B4 0x403B9C 0x403BFC 0x403E98 0x403EC0 0x403EE8 0x403F58): scheduling of cmn/lsr/mov r3 differs after 8 tries.
+
+#include "Unk_Counter0C.h"
+#include "Unk_Counter70.h"
+#include "Unk_Bits18.h"
+
+//! 0x00402D1C _ZN13Unk_Counter0C10AddClampedEj
+void Unk_Counter0C::AddClamped(u32 v) {
+    u16 n = m_0c + v;
+    m_0c = n;
+    if (n > 9999) {
+        m_0c = 9999;
+    }
+}
+
+//! 0x00405250 _ZN13Unk_Counter7010AddClampedEj
+void Unk_Counter70::AddClamped(u32 v) {
+    u32 n = m_70 + v;
+    m_70 = n;
+    if (n > 10000) {
+        m_70 = 10000;
+    }
+}
+
+//! 0x00410C58 _ZN10Unk_Bits186SetLowEj
+void Unk_Bits18::SetLow(u32 v) {
+    m_00_lo = v;
+}
+
+//! 0x004035CC sub_004035CC
+bool sub_004035CC(u32 v) {
+    u32 k = v >> 24;
+    return k == 0x6D || k == 0x6E || k == 0x61;
+}
+
+//! 0x00403938 sub_00403938
+bool sub_00403938(u32 v) {
+    u32 k = v >> 24;
+    return k == 0x86 || k == 0x92 || k == 0x93;
+}
