@@ -1,4 +1,7 @@
-#include "Unk_StructorLayouts.h"
+#include "Unk_DllBattleVideoPlayer_vtable_0000FE68.h"
 
 //! DllBattleVideoPlayer:0x00001348 Unk_DllBattleVideoPlayer_vtable_0000FE68D2Ev
 Unk_DllBattleVideoPlayer_vtable_0000FE68::~Unk_DllBattleVideoPlayer_vtable_0000FE68() {}
+
+//! DllBattleVideoPlayer:0x00001318 Unk_DllBattleVideoPlayer_vtable_0000FE68D0Ev
+//! DllBattleVideoPlayer:0x00001338 Unk_DllBattleVideoPlayer_vtable_0000FE68D0Ev
