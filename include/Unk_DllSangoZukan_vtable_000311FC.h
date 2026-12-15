@@ -1,0 +1,51 @@
+#ifndef UNK_DLLSANGOZUKAN_VTABLE_000311FC_H
+#define UNK_DLLSANGOZUKAN_VTABLE_000311FC_H
+
+#include "types.h"
+
+// The 0x68-byte helper object this class creates and owns (only its entry points are known).
+struct Unk_ZukanHelper68 {
+    u8 unk_00[0x68];
+};
+
+Unk_ZukanHelper68* sub_0046CE1C(void* mem);                       // constructor
+Unk_ZukanHelper68* sub_0046CE44(Unk_ZukanHelper68* h);            // destructor body, returns its argument
+void sub_0046C8A4(Unk_ZukanHelper68* h, void* heap, u32 a, u32 b, u32 c, u32 d);
+void sub_0046C61C(Unk_ZukanHelper68* h, u32 a, u32 b);
+void sub_0046CCA8(Unk_ZukanHelper68* h, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+void sub_0046BF20(Unk_ZukanHelper68* h);
+void* sub_001235A8(u32 size, void* heap);
+void sub_0014EA9C(u32 a, u32 b, u32 c);
+
+// Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
+struct Unk_DllSangoZukan_vtable_000311FC {
+    virtual ~Unk_DllSangoZukan_vtable_000311FC();
+    virtual int vf2();
+    virtual int vf3();
+    virtual int vf4();
+    virtual int vf5();
+    virtual int vf6();
+    virtual int vf7();
+    virtual int vf8();
+    virtual int vf9();
+    virtual int vf10();
+    virtual int vf11();
+    virtual int vf12();
+    virtual int vf13();
+    virtual int vf14();
+    virtual int vf15();
+    virtual int vf16();
+    u8 m_index;  // +4: steps through twelve values
+    u8 unk_5[3];
+    void* m_heap;  // +8
+    u32 m_c;
+    u32 m_10;
+    u32 m_14;
+    u32 m_18;
+    u32 m_1c;
+    u32 m_20;
+    u32 m_24;
+    Unk_ZukanHelper68* m_helper;  // +0x28
+};
+
+#endif
