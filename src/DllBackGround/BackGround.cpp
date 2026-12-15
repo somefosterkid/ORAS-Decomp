@@ -1,9 +1,19 @@
 #include "DllBackGround/BackGround.h"
 
+extern const s32 data_DllBackGround_000075EC[];
+extern const s32 data_DllBackGround_000075F8[];
+
 // import stubs of the module (names are placeholders)
 u32 f_DllBackGround_00000188(void *obj, s32 i);
 void f_DllBackGround_00000190(void *a, void *b, void *c, u32 d, u32 e, u32 f, u32 g);
 void f_DllBackGround_000001F8(void *a, BGHelper *b, u32 c);
+void f_DllBackGround_000001A8(void *a, BGHelper *b);
+void f_DllBackGround_000001B0(void *a, void *b);
+void f_DllBackGround_000001B8(void *a, void *b, u32 c);
+void f_DllBackGround_000001C0(void *a, void *b);
+void f_DllBackGround_00000180(u32 a, u32 b, u32 c);
+void f_DllBackGround_00003674(BackGround *self, s32 b);
+void f_DllBackGround_000002B8(void *p, u32 size);
 void f_DllBackGround_00000200(void *a, u32 b);
 void f_DllBackGround_00000198(void *a, void *b, void *c, u32 d, u32 e);
 u32 f_DllBackGround_000001F0(void *a, u32 b);
@@ -13,9 +23,7 @@ void f_DllBackGround_000002B0(void *a, void *b, void *c, u32 d, u32 e, u32 f);
 //! DllBackGround:0x0000183C _ZN10BackGround6SetVecEPK6BGVec8
 void BackGround::SetVec(const BGVec8 *p)
 {
-    for (s32 i = 0; i < 8; i++) {
-        m_11c.v[i] = p->v[i];
-    }
+    m_11c = *p;
     m_11a = 1;
 }
 
@@ -169,4 +177,71 @@ void BackGround::f_0000434C()
 void BackGround::SetD4One(s32 i)
 {
     m_6c->SetD4(i, 1.0f);
+}
+
+//! DllBackGround:0x00000834 _ZN10BackGround10f_00000834Ev
+void BackGround::f_00000834()
+{
+    if (m_251) {
+        if (m_30) {
+            f_DllBackGround_000001A8(m_18, m_30);
+        }
+        if (m_58) {
+            f_DllBackGround_000001A8(m_18, m_58);
+        }
+        if (m_60) {
+            f_DllBackGround_000001A8(m_18, m_60);
+        }
+        if (m_6c) {
+            f_DllBackGround_000001A8(m_18, m_6c);
+        }
+        if (m_da) {
+            f_DllBackGround_000001B0(m_dc, m_18);
+        }
+        f_DllBackGround_000001B8(m_18, m_104, 0);
+        f_DllBackGround_000001B8(m_18, m_100, 0);
+        for (s32 i = 0; i < 2; i++) {
+            f_DllBackGround_000001C0(m_18, m_9c[i]);
+        }
+        f_DllBackGround_000001C0(m_18, m_9c[2]);
+    }
+}
+
+//! DllBackGround:0x000004F4 _ZN10BackGround10f_000004F4Ei
+void BackGround::f_000004F4(s32 a)
+{
+    if (m_251) {
+        BGSub *sub = &m_200;
+        m_d7 = a;
+        if (m_30) {
+            m_30->v18(a);
+            m_30->v16(a);
+        }
+        if (m_58) {
+            m_58->v18(a);
+            m_58->v16(a);
+        }
+        s32 b = (sub->m_19 & m_d7) != 0;
+        if (m_60) {
+            m_60->v18(b);
+            m_60->v16(b);
+        }
+        if (m_6c) {
+            m_6c->v18(b);
+        }
+        if (m_da) {
+            f_DllBackGround_00000180(0, 0, 0);
+        }
+    }
+}
+
+// 0x000024A8 (switch with jump table) is not judgeable: match.py does not model the table's relocations.
+
+//! DllBackGround:0x00001EAC _ZN10BackGround10f_00001EACEv
+void BackGround::f_00001EAC()
+{
+    f_DllBackGround_00003674(this, 1);
+    if (m_20) {
+        f_DllBackGround_000002B8(m_20, 0x88);
+    }
 }

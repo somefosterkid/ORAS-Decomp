@@ -9,7 +9,7 @@ struct BGHelper {
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v16(s32 a); virtual void v17(); virtual void v18(s32 a); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
@@ -25,8 +25,16 @@ struct BGHelper {
     virtual f32 GetValE8(s32 i); // +0xE8
 };
 
+struct BGSub {
+    u8 m_pad00[0x19];
+    s8 m_19; // +0x19
+    u8 m_pad1A[2];
+};
+
 struct BGVec8 {
-    f32 v[8];
+    f32 v[6];
+    u32 m_idx; // +0x1C of the vector, 0x138 in the object
+    f32 v7;
 };
 
 struct BackGround {
@@ -45,9 +53,12 @@ struct BackGround {
     BGHelper *m_60; // +0x60
     u8 m_pad64[8];
     BGHelper *m_6c; // +0x6C
-    u8 m_pad70[102];
+    u8 m_pad70[44];
+    void *m_9c[3]; // +0x9C
+    u8 m_padA8[46];
     u8 m_d6; // +0xD6
-    u8 m_padD7[2];
+    s8 m_d7; // +0xD7
+    u8 m_padD8[1];
     u8 m_d9; // +0xD9
     u8 m_da; // +0xDA
     u8 m_padDB[1];
@@ -56,11 +67,15 @@ struct BackGround {
     void *m_ec; // +0xEC
     u8 m_padF0[4];
     u32 m_f4; // +0xF4
-    u8 m_padF8[34];
+    u8 m_padF8[8];
+    void *m_100; // +0x100
+    void *m_104; // +0x104
+    u8 m_pad108[18];
     u8 m_11a; // +0x11A
     u8 m_pad11B[1];
     BGVec8 m_11c; // +0x11C
-    u8 m_pad13C[224];
+    u8 m_pad13C[196];
+    BGSub m_200; // +0x200
     s32 m_21c; // +0x21C
     u32 m_220[12]; // +0x220
     u8 m_250; // +0x250
@@ -79,6 +94,9 @@ struct BackGround {
     void f_00000FE8(u32 a);
     void f_00001630(f32 v);
     void f_0000434C();
+    void f_00001EAC();
+    void f_000004F4(s32 a);
+    void f_00000834();
     void SetD4One(s32 i);
     void SetD9();
 };
