@@ -22,7 +22,10 @@ public:
     void *m_18;  // +0x18, 3 fn
     u8 unk_1C[0x4];
     u32 m_20;  // +0x20, 3 fn
-    u8 unk_24[0xb];
+    u8 unk_24[0x4];
+    u8 m_28;  // typeinfer: +0x28, 1 fn
+    u8 unk_29[0x5];
+    u8 m_2e;  // typeinfer: +0x2e, 1 fn
     u8 m_2f;  // +0x2f, 1 fn
     void *m_30;  // +0x30, 1 fn
     u8 m_34;  // +0x34, 1 fn
