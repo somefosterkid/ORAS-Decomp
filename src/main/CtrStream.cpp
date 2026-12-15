@@ -31,7 +31,7 @@ u32 sub_001C31E8(u32 a, u32 b, u32* out)
 }
 
 u32 sub_001D1FF8();
-u32 sub_001C5654(u8*, s32*, u8*, u8*);
+u32 sub_001C5654(u32*, s32*, u8*, u32*);
 void sub_001C9E48(void*);
 extern "C" CtrConnState data_00687B20;
 extern "C" CtrBufferHolder data_00617A78;
@@ -41,7 +41,7 @@ u32 sub_001C3830()
 {
     sub_001D1FF8();
     CtrConnState* s = &data_00687B20;
-    if (sub_001C5654(s->m_60, &s->m_50, s->m_7c, s->m_6c)) {
+    if (sub_001C5654(&s->m_60, &s->m_50, s->m_7c, &s->m_6c)) {
         return 1;
     }
     sub_001D1FF8();

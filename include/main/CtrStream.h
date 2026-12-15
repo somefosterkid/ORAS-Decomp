@@ -16,13 +16,24 @@ struct CtrStreamNode {
     u8 m_27;
 };
 
+struct CtrConnInfo {
+    u8 m_pad00[0x20];
+    u8 m_20[0x20];
+    u8 m_40[0x20];
+};
+
 // global state block at 0x00687B20
 struct CtrConnState {
-    u8 m_pad00[0x50];
+    u8 m_pad00[0x48];
+    CtrConnInfo* m_48;
+    u8 m_pad4c[4];
     s32 m_50;
     u8 m_pad54[0xc];
-    u8 m_60[0xc];
-    u8 m_6c[0x10];
+    u32 m_60;
+    u32 m_64;
+    void* m_68;
+    u32 m_6c;
+    u8 m_pad70[0xc];
     u8 m_7c[0x10];
 };
 
