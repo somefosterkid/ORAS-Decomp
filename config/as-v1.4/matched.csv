@@ -1398,6 +1398,8 @@ where,symbol,source,key
 0x00247B48,sub_00247B48,src/main/generated/tiny_001.cpp,5de05310e024abe4
 0x002481E4,sub_002481E4,src/main/generated/tiny_001.cpp,4c25e8e3fff5725e
 0x002482F0,sub_002482F0,src/main/unsorted/sub_002482F0.cpp,9ee919c54daac418
+0x00249BD8,_ZN24Unk_main_vtable_005D6934D0Ev,src/main/Unk_main_vtable_005D6934.cpp,7a9ea88206001aa3
+0x00249C20,_ZN24Unk_main_vtable_005D6934D1Ev,src/main/Unk_main_vtable_005D6934.cpp,7c5f8ca2fe51b340
 0x0024C904,sub_0024C904,src/main/generated/family_000.cpp,67c62010c3e58c11
 0x0024CCB4,sub_0024CCB4,src/main/generated/tiny_001.cpp,4dfd0b21e4167220
 0x0024CCC4,sub_0024CCC4,src/main/generated/tiny_001.cpp,52a99c81a8e9f74a
@@ -1454,6 +1456,9 @@ where,symbol,source,key
 0x00251224,sub_00251224,src/main/generated/family_000.cpp,73bd4f566384fa55
 0x00251234,sub_00251234,src/main/generated/tiny_001.cpp,7917b4ec35dc1eea
 0x00251500,sub_00251500,src/main/generated/tiny_001.cpp,b161043136e278ff
+0x00251504,_ZN24Unk_main_vtable_005D69343vf6EP10Unk_Stream,src/main/Unk_main_vtable_005D6934.cpp,7d457e0f50a4e24b
+0x0025152C,sub_0025152C,src/main/Unk_main_vtable_005D6934_Blob.cpp,407f5ee3e349f408
+0x00251564,_ZN24Unk_main_vtable_005D69343vf7EP10Unk_Stream,src/main/Unk_main_vtable_005D6934.cpp,c26a6ccb847a3042
 0x00251604,sub_main_00251604,src/main/autoport/main_00251418.cpp,78aec49c842ed807
 0x0025261C,sub_0025261C,src/main/generated/tiny_001.cpp,43ad9ce0f3edf1e4
 0x00252628,sub_00252628,src/main/generated/fwd_00252628.cpp,1a287513f4fc02f7

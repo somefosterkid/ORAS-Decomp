@@ -62,6 +62,8 @@ code.bin 0023C72C
 code.bin 002406FC
 code.bin 00241490
 code.bin 0024DD10
+code.bin 0025152C
+code.bin 0025158C
 code.bin 0025262C
 code.bin 00267654
 code.bin 0027159C
