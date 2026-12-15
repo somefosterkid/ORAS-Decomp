@@ -1,4 +1,4 @@
-#include "g6w82/Small.h"
+#include "main/QuadLinks.h"
 //! 0x0043E794 _ZN10QuadHolder3SetEPK7SrcQuadhh
 bool QuadHolder::Set(const SrcQuad* q, u8 a, u8 b) {
     m_74 = q->m_0;

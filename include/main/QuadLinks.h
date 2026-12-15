@@ -1,5 +1,5 @@
-#ifndef G6W82_SMALL_H
-#define G6W82_SMALL_H
+#ifndef QUADLINKS_H
+#define QUADLINKS_H
 
 #include "types.h"
 #include "gflnet/Manager.h"
