@@ -1,0 +1,57 @@
+#ifndef UNK_MAIN_VTABLE_005E118C_H
+#define UNK_MAIN_VTABLE_005E118C_H
+
+#include "types.h"
+
+// A class that holds two arrays of fixed-size entries. Names are guesses;
+// slots 0..30 are placeholders except the ones the game's code defines here.
+class Unk_main_vtable_005E118C {
+public:
+    struct EntryA {
+        u8 m_head[0x10];
+        u8 m_body[0x30];
+        void* Body() { return m_body; }
+    };
+    struct EntryB {
+        u8 m_data[0x30];
+    };
+
+    virtual void vf0() = 0;
+    virtual void vf1() = 0;
+    virtual void vf2() = 0;
+    virtual void vf3() = 0;
+    virtual void vf4() = 0;
+    virtual void vf5() = 0;
+    virtual void vf6() = 0;
+    virtual void vf7() = 0;
+    virtual void vf8() = 0;
+    virtual void vf9() = 0;
+    virtual void vf10() = 0;
+    virtual void vf11() = 0;
+    virtual void vf12() = 0;
+    virtual void vf13() = 0;
+    virtual void vf14() = 0;
+    virtual void vf15() = 0;
+    virtual void vf16() = 0;
+    virtual void vf17() = 0;
+    virtual void vf18() = 0;
+    virtual void vf19() = 0;
+    virtual void vf20() = 0;
+    virtual void vf21() = 0;
+    virtual int GetCount() = 0;  // slot 22
+    virtual void vf23() = 0;
+    virtual void vf24() = 0;
+    virtual void vf25() = 0;
+    virtual void* GetEntryB(int index);  // slot 26, code.bin:00399A38
+    virtual void vf27() = 0;
+    virtual void vf28() = 0;
+    virtual void vf29() = 0;
+    virtual void* GetEntryA(int index);  // slot 30, code.bin:00399A00
+
+    u8 m_pad4[0x40];
+    EntryA* m_entriesA;  // +0x44
+    u32 m_unk48;
+    EntryB* m_entriesB;  // +0x4C
+};
+
+#endif
