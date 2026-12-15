@@ -75,3 +75,49 @@ void* f_main_001822C4(Unk_TagOffsetPair* p)
         e = 0;
     return (u8*)p + e->m_off;
 }
+
+#include "Unk_Lerp.h"
+
+//! 0x001822F0 _ZNK8Unk_Lerp5ValueEv
+f32 Unk_Lerp::Value() const
+{
+    s32 s = m_step;
+    s32 t = m_total;
+    f32 to = m_to;
+    if (s < t) {
+        f32 from = m_from;
+        f32 d = to - from;
+        return d * (f32)s / (f32)t + from;
+    }
+    return to;
+}
+
+//! 0x0017CE74 f_main_0017CE74
+s32 f_main_0017CE74(Unk_TagOffsetPair* p)
+{
+    u32 k = 0x6801;
+    u32 t = p->m_a.m_tag;
+    Unk_TagOffset* e;
+    if (t == k)
+        e = &p->m_a;
+    else if (p->m_b.m_tag == k)
+        e = &p->m_b;
+    else
+        e = 0;
+    return e->m_off;
+}
+
+//! 0x0017CE40 f_main_0017CE40
+void* f_main_0017CE40(Unk_TagOffsetPair* p)
+{
+    u32 k = 0x6801;
+    u32 t = p->m_a.m_tag;
+    Unk_TagOffset* e;
+    if (t == k)
+        e = &p->m_a;
+    else if (p->m_b.m_tag == k)
+        e = &p->m_b;
+    else
+        e = 0;
+    return (u8*)p + e->m_off;
+}
