@@ -2548,6 +2548,7 @@ where,symbol,source,key
 0x00347D50,sub_00347D50,src/main/generated/tiny_002.cpp,8c2e991696fe8da8
 0x00347D9C,Unk_main_vtable_005DD074D0Ev,src/main/unsorted/DeletingDtors.cpp,38d56d7f25673e87
 0x00347DA0,sub_00347DA0,src/main/generated/tiny_002.cpp,0c651d76eb435ed1
+0x003485B4,_ZN26Unk_main_PaneOwner003485B419SetTranslateRoundedEPK4Vec3,src/main/Unk_main_PaneOwners.cpp,bda0b06d76766340
 0x003485FC,sub_003485FC,src/main/unsorted/Unk_Tiny65.cpp,1a80a4c78d3d0345
 0x00348610,sub_00348610,src/main/generated/tiny_002.cpp,f4f0e824611135d7
 0x00348698,sub_00348698,src/main/generated/tiny_002.cpp,f546c2ee89683fd7
@@ -2607,6 +2608,7 @@ where,symbol,source,key
 0x0034D74C,sub_0034D74C,src/main/generated/tiny_002.cpp,12cb987da9e35e43
 0x0034D87C,sub_0034D87C,src/main/unsorted/UnkSmallHelpers2.cpp,0273b730faa6a46f
 0x0034DA4C,sub_0034DA4C,src/main/generated/tiny_002.cpp,c6ffedc5643636c2
+0x0034DD9C,_ZN26Unk_main_PaneOwner0034DD9C19SetTranslateRoundedEPK4Vec3,src/main/Unk_main_PaneOwners.cpp,e3ed4c53fa51eea8
 0x0034DDE4,sub_0034DDE4,src/main/unsorted/UnkSmallHelpers2.cpp,049a9ab20b6cbf55
 0x0034DE88,sub_0034DE88,src/main/generated/tiny_002.cpp,c0d221ab85dc3b54
 0x0034E1C8,sub_0034E1C8,src/main/generated/tiny_002.cpp,880c7740223fb9c1

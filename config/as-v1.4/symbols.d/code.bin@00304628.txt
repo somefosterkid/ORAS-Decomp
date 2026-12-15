@@ -1,0 +1,2 @@
+# code.bin@00304628: names for match.py (tools/g6/symbols.py add)
+_ZN2nw3lyt4Pane12SetTranslateEPK4Vec3 = code.bin:0x00322628
