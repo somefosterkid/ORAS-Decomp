@@ -1028,6 +1028,7 @@ where,symbol,source,key
 0x002019A0,sub_002019A0,src/main/generated/tiny_000.cpp,b11e912eb151201a
 0x00201A08,sub_00201A08,src/main/generated/tiny_000.cpp,015f8be52dc8e369
 0x00201A0C,sub_00201A0C,src/main/generated/tiny_000.cpp,1d6b25686586ccc9
+0x00201D9C,sub_00201D9C,src/main/Unk_CalendarCheck.cpp,e8a896210d24e202
 0x002020C8,sub_002020C8,src/main/unsorted/sub_002020C8.cpp,d8196dbd49326292
 0x0020222C,sub_0020222C,src/main/generated/tiny_000.cpp,5c06f7fd708bee8d
 0x002024F4,sub_002024F4,src/main/generated/tiny_000.cpp,9c0c4a90fa84f592
