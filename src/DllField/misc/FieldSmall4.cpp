@@ -227,3 +227,59 @@ u32 f_DllField_0005A694(FieldScriptCtx* ctx, const u32* args)
     }
     return ret;
 }
+
+extern void f_DllField_0001E38C(void* o, u32 a, u32 b);
+extern void f_DllField_0001DB90(void* o, u32 a, u32 b);
+
+// r4/r5 swap after 4 tries
+// f_DllField_0005F778
+u32 f_DllField_0005F778(FieldScriptCtx* ctx, const u32* args)
+{
+    u8 a = args[1];
+    u32 b = args[2];
+    f_DllField_0001E38C(f_DllField_00001048()->m_0c->m_48->m_108, a, b);
+    return 0;
+}
+
+// r4/r5 swap after 4 tries
+// f_DllField_0005FAB0
+u32 f_DllField_0005FAB0(FieldScriptCtx* ctx, const u32* args)
+{
+    u8 a = args[1];
+    u32 b = args[2];
+    f_DllField_0001DB90(f_DllField_00001048()->m_0c->m_48->m_108, a, b);
+    return 0;
+}
+
+extern void* const data_DllField_000F32A8[];
+
+//! DllField:0x00078064 f_DllField_00078064
+void* f_DllField_00078064(int i)
+{
+    if (i >= 17)
+    {
+        f_DllField_00000330(0, 0, 0);
+        i = 0;
+    }
+    if (!data_DllField_000F32A8[i]) f_DllField_00000330(0, 0, 0);
+    return data_DllField_000F32A8[i];
+}
+
+//! DllField:0x000589AC f_DllField_000589AC
+u32 f_DllField_000589AC()
+{
+    switch (f_DllField_00001048()->m_0c->m_1c->m_1d0)
+    {
+    case 8:
+        return 1;
+    case 0:
+    case 2:
+    case 6:
+        return 0;
+    default:
+        f_DllField_00000330(0, 0, 0);
+    case 1:
+    case 3:
+        return 2;
+    }
+}

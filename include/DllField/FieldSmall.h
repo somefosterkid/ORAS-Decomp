@@ -158,6 +158,8 @@ struct FieldHub
     void* m_24;
     u8 m_28[0x168];
     void* m_190;
+    u8 m_194[0x3c];
+    u8 m_1d0;
 };
 
 struct FieldEntry
