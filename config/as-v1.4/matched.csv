@@ -4909,8 +4909,11 @@ where,symbol,source,key
 0x0043EF50,sub_0043EF50,src/main/generated/tiny_004.cpp,ffb20923409cf6dd
 0x0043EF60,sub_0043EF60,src/main/generated/tiny_004.cpp,ca238cde6455a218
 0x0043F074,sub_0043F074,src/main/generated/tiny_004.cpp,9b2c5b074a41c1d1
+0x0043F674,Unk_main_vtable_005E0374::vf8,src/main/unsorted/Unk_main_vtable_005E0374.cpp,f0898fd9075198f3
 0x0043FE54,sub_0043FE54,src/main/Small432670.cpp,f95076c53386c61c
 0x00440308,sub_00440308,src/main/unsorted/sub_00440308.cpp,a110097487365a1d
+0x0044068C,Unk_main_vtable_005E0374::~Unk_main_vtable_005E0374@D0,src/main/unsorted/Unk_main_vtable_005E0374.cpp,1de2f53da3f3c7f4
+0x004406D4,Unk_main_vtable_005E0374::~Unk_main_vtable_005E0374@D1,src/main/unsorted/Unk_main_vtable_005E0374.cpp,2a818f745b95ef9a
 0x004408E0,24Unk_main_vtable_005E03F4D1Ev,src/main/vtables/Dtors_005E03F4.cpp,389830278decd785
 0x0044090C,sub_0044090C,src/main/generated/tiny_004.cpp,d518c75d19ee41c6
 0x00440910,sub_00440910,src/main/generated/tiny_004.cpp,5a64074a7af0b831
