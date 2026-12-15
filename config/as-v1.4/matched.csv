@@ -3347,6 +3347,7 @@ where,symbol,source,key
 0x003875DC,sub_003875DC,src/main/generated/tiny_002.cpp,4bdfa13c9611f6ab
 0x003878E0,_ZN3gfl3grp3g3d5Light9NotifyEnvEv,src/main/gfl/grp/g3d/Light.cpp,98ee24f0c7831f50
 0x00387B84,_ZN3gfl3grp3g3d5Light7SetVec2EPK9LightVec3,src/main/gfl/grp/g3d/Light.cpp,941d06753a3c468b
+0x00387CE0,sub_main_00387CE0,src/main/autoport/Forward7.cpp,5ed43692399df878
 0x00388268,_ZN3gfl3grp3g3d5Light9UpdateEnvEv,src/main/gfl/grp/g3d/Light.cpp,efbec1037c995e93
 0x00389468,sub_00389468,src/main/generated/tiny_002.cpp,9b37e56add398f97
 0x00389580,sub_00389580,src/main/generated/tiny_002.cpp,46b282b523541f08
@@ -12441,6 +12442,7 @@ DllField:0x000CCC4C,sub_DllField_000CCC4C,src/DllField/autoport/DllField_000CCBA
 DllField:0x000CCF5C,f_DllField_000CCF5C,src/DllField/misc/FieldA6b.cpp,0d3f1c12d0710fbf
 DllField:0x000CD108,f_DllField_000CD108,src/DllField/field/Misc3.cpp,3962d43bcb52d0e3
 DllField:0x000CE368,f_DllField_000CE368,src/DllField/generated/tiny_001.cpp,ca45c46c1024158c
+DllField:0x000CE374,sub_DllField_000CE374,src/DllField/autoport/FieldToggle.cpp,5ac4de8fd474d564
 DllField:0x000CE478,f_DllField_000CE478,src/DllField/unsorted/f_DllField_000CE478.cpp,069824b72379ac96
 DllField:0x000CE490,sub_DllField_000CE490,src/DllField/autoport/DllField_000CE3E8.cpp,a113c3e8847bee58
 DllField:0x000CE740,f_DllField_000CE740,src/DllField/generated/tiny_001.cpp,cd9f65e3d9d959e7
@@ -16467,6 +16469,7 @@ DllTitle:0x0000DC14,f_DllTitle_0000DC14,src/DllTitle/generated/tiny_000.cpp,92b8
 DllTitle:0x0000DC18,f_DllTitle_0000DC18,src/DllTitle/generated/tiny_000.cpp,579dc78d86403cc8
 DllTitle:0x0000DC34,f_DllTitle_0000DC34,src/DllTitle/generated/tiny_000.cpp,c3a383f9b27e0df8
 DllTitle:0x0000E32C,f_DllTitle_0000E32C,src/DllTitle/generated/tiny_000.cpp,be27fc4dfe4987ad
+DllTitle:0x0000E884,sub_DllTitle_0000E884,src/DllTitle/autoport/TitleRing.cpp,b674d42828ea963a
 DllTitle:0x0000F1E0,f_DllTitle_0000F1E0,src/DllTitle/generated/tiny_000.cpp,a6ff43bb05fc4a3f
 DllTitle:0x00010D3C,f_DllTitle_00010D3C,src/DllTitle/generated/fwd_00010D3C.cpp,21d869bb52275f30
 DllTitle:0x00012484,f_DllTitle_00012484,src/DllTitle/generated/tiny_000.cpp,c029553b5d21cb34
