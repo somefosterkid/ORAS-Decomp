@@ -1,0 +1,2 @@
+# code.bin@0032BE08: names for match.py (tools/g6/symbols.py add)
+_ZN30Unk_DllBattleVideoPlayer_PlainD1Ev = code.bin:0x0034D5E4
