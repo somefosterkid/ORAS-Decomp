@@ -10581,10 +10581,15 @@ code.bin:0x00348F10,sub_00348F10,src/main/unsorted/sub_00348F10.cpp,f02d3bbc5add
 code.bin:0x0034A6CC,sub_0034A6CC,src/main/unsorted/sub_0034A6CC.cpp,f95ed674178af702
 code.bin:0x0034A6D4,sub_0034A6D4,src/main/unsorted/sub_0034A6D4.cpp,bfb2314b79cafa84
 0x0034A78C,sub_0034A78C,src/main/generated/tiny_002.cpp,f9b3366ea5d3775f
+0x0034AB24,sub_0034AB24,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,ef3be7e6baea0939
 0x0034AB54,sub_0034AB54,src/main/generated/tiny_002.cpp,57ebf86097d6db4e
+0x0034ACC4,sub_0034ACC4,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,32c729cf81395798
 0x0034ACF4,sub_0034ACF4,src/main/generated/tiny_002.cpp,06e0f35cc18fb276
+0x0034AD0C,sub_0034AD0C,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,80c471d8a81a86a2
 0x0034AD3C,sub_0034AD3C,src/main/generated/tiny_002.cpp,9c8c1de3cc9e7e8f
+0x0034AD54,sub_0034AD54,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,99d9317cebe19ed7
 0x0034AD84,sub_0034AD84,src/main/generated/tiny_002.cpp,6976a9f6a37a1456
+0x0034ADD4,Unk_main_vtable_005DD0E4D1Ev,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,ccd40ac3d2bfd730
 code.bin:0x0034AE1C,sub_0034AE1C,src/main/unsorted/sub_0034AE1C.cpp,81029b0627b42560
 0x0034AF04,sub_0034AF04,src/main/generated/tiny_002.cpp,a4f27ef25e07f098
 0x0034AF0C,sub_0034AF0C,src/main/generated/tiny_003.cpp,b0d451d7637b885a
