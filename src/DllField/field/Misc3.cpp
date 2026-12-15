@@ -107,3 +107,26 @@ void f_DllField_00015F04(void* a, u32 i)
     else
         sub_0014EA9C(0, 0, 0);
 }
+
+void sub_003F5B1C(Unk_DllField_Obj18* p);
+void sub_0011F074(u32 a, u32 b, u32 c);
+
+// not matched (game reloads m_18 for the tail call; ours reuses the register, 3 type forms): DllField:0x00020ED8
+void f_DllField_00020ED8(Unk_DllField_Dest* a, Unk_DllField_Src* b)
+{
+    a->m_18 = b->m_1c->m_20;
+    a->m_1c = b->m_48->m_164;
+    a->m_20 = a->m_1c->m_0c;
+    sub_003F5B1C(a->m_18);
+}
+
+// not matched (game loads m_20 before the two stores, ours after): DllField:0x0002B22C
+void f_DllField_0002B22C(Unk_DllField_Armed* a, void* b, u32 c)
+{
+    void* p = a->m_20;
+    a->m_1c = b;
+    a->m_24 = c;
+    if (p)
+        sub_0011F074(0, 0, 0);
+    a->m_04 = 1;
+}

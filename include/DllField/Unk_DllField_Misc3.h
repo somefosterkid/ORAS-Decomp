@@ -82,4 +82,48 @@ struct Unk_DllField_FriendRef {
     void* m_24;
 };
 
+struct Unk_DllField_Obj18 {
+    u32 m_00;
+};
+
+struct Unk_DllField_Rec1C {
+    u8 m_unk00[0xc];
+    void* m_0c;
+    u8 m_unk10[0x10];
+    Unk_DllField_Obj18* m_20;
+};
+
+struct Unk_DllField_Rec164 {
+    u8 m_unk00[0xc];
+    Unk_DllField_Obj18* m_0c;
+};
+
+struct Unk_DllField_Src48 {
+    u8 m_unk00[0x164];
+    Unk_DllField_Rec164* m_164;
+};
+
+struct Unk_DllField_Src {
+    u8 m_unk00[0x1c];
+    Unk_DllField_Rec1C* m_1c;
+    u8 m_unk20[0x28];
+    Unk_DllField_Src48* m_48;
+};
+
+struct Unk_DllField_Dest {
+    u8 m_unk00[0x18];
+    Unk_DllField_Obj18* m_18;
+    Unk_DllField_Rec164* m_1c;
+    Unk_DllField_Obj18* m_20;
+};
+
+struct Unk_DllField_Armed {
+    u8 m_unk00[4];
+    u8 m_04;
+    u8 m_unk05[0x17];
+    void* m_1c;
+    void* m_20;
+    u32 m_24;
+};
+
 #endif
