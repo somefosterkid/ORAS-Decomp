@@ -121,7 +121,9 @@ struct Unk_F36Sys {
 };
 
 struct Unk_F57Big {
-    u8 m_pad0[0x19DDC];
+    u8 m_pad0[0x129A0];
+    u32 m_129A0;
+    u8 m_pad129A4[0x19DDC - 0x129A4];
     u32 m_19DDC;
     u8 m_pad19DE0[0x1BEB4 - 0x19DE0];
     u32 m_1BEB4;
@@ -137,7 +139,8 @@ struct Unk_F57Holder1C {
     u32 m_08;               // +0x08
     u8 m_padC[0x14 - 0xC];
     void* m_obj14;          // +0x14
-    u8 m_pad18[0x20 - 0x18];
+    void* m_obj18;          // +0x18
+    u8 m_pad1C[0x20 - 0x1C];
     void* m_obj20;          // +0x20
     void* m_obj24;          // +0x24
 };
