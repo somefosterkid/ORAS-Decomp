@@ -229,6 +229,7 @@ where,symbol,source,key
 0x0012C89C,sub_0012C89C,src/main/generated/tiny_000.cpp,1746c6af04345d5a
 0x0012C934,sub_0012C934,src/main/generated/tiny_000.cpp,c7058f687283dd6f
 0x0012D250,sub_0012D250,src/main/generated/family_011.cpp,bf01d98f135b2ff1
+0x0012EDB0,sub_0012EDB0,src/main/Vec4Copies.cpp,0ae9900277f42179
 0x0012FC3C,sub_main_0012FC3C,src/main/autoport/main_0012FAF4.cpp,75289b0cc65f66f7
 0x0012FD4C,sub_0012FD4C,src/main/generated/tiny_000.cpp,d5ec385261859b5c
 0x0012FD84,sub_0012FD84,src/main/generated/tiny_000.cpp,2022f653501e0396
@@ -3674,6 +3675,8 @@ where,symbol,source,key
 0x003CBD90,sub_003CBD90,src/main/generated/tiny_003.cpp,cb9901150dc6393b
 0x003CBFEC,sub_003CBFEC,src/main/unsorted/sub_003CBFEC.cpp,683a48ca0f4c87e1
 0x003CC298,sub_003CC298,src/main/unsorted/sub_003CC298.cpp,36d6a575d4343e28
+0x003CC784,sub_003CC784,src/main/Vec4Copies.cpp,34e7dfd625f0c850
+0x003CC790,sub_003CC790,src/main/Vec4Copies.cpp,2bdc593ec11a652b
 0x003CC7B8,sub_003CC7B8,src/main/generated/tiny_003.cpp,f35882a7356b3394
 0x003CC7F4,sub_003CC7F4,src/main/unsorted/Chunk3CC7F4h.cpp,9145d2837bf620a7
 0x003CC834,sub_003CC834,src/main/unsorted/Chunk3CC7F4f.cpp,5c9bf7cecfbd2f9f
