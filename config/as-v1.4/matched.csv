@@ -5400,6 +5400,7 @@ where,symbol,source,key
 0x00465DA0,sub_00465DA0,src/main/unsorted/sub_00465DA0.cpp,2a60596df48d166f
 0x00465DAC,sub_00465DAC,src/main/generated/tiny_004.cpp,005942e6748de0e9
 0x00465DBC,sub_main_00465DBC,src/main/autoport/main_00465BB8.cpp,9c4f46d4392f6f13
+0x004660D4,_Z30Unk_main_vtable_005DE8D4_CountP30Unk_main_vtable_005DE8D4_TableP24Unk_main_vtable_005DE8D4,src/main/Unk_main_vtable_005DE8D4_Table.cpp,2f5bd1f73d44bf97
 0x00466144,sub_main_00466144,src/main/autoport/main_00465F40.cpp,ea08d803d3955273
 0x00466434,sub_00466434,src/main/unsorted/sub_00466434.cpp,7114dc624e95ae7c
 0x0046643C,sub_0046643C,src/main/generated/tiny_004.cpp,193ff8ff5bb955f4
