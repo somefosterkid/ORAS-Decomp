@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_Ctx2 {
     u8 unk_0[0x1c];
     u32 m_1c;
@@ -28,7 +29,7 @@ struct Unk_DllBattle_Ctx {
     u8 m_815;
     bool FlagMatches(u32 f);
     bool SlotUsed(u32 i);
-    u8 f_FilterOrFF(u32 a, u8 b);  // DllBattle:000D13E4
+    u8 f_FilterOrFF(Unk_DllBattle_SlotTable *a, u8 b);  // DllBattle:000D13E4
     u8 f_Plus2IfMode3(u8 a);  // DllBattle:000D1E08
     Unk_DllBattle_CtxRec *f_Rec(u32 i);  // DllBattle:000D1E2C
 };
