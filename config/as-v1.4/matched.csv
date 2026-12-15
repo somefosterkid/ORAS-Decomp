@@ -1068,6 +1068,7 @@ DllBattle:0x000BA5F8,f_DllBattle_000BA5F8,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x000BA60C,f_DllBattle_000BA60C,src/DllBattle/unsorted/f_DllBattle_000BA60C.cpp,911dc6471ff335ee
 DllBattle:0x000BA620,f_DllBattle_000BA620,src/DllBattle/unsorted/BattleKeyHooks5.cpp,b6ae8b654204e0e7
 DllBattle:0x000BC1CC,f_DllBattle_000BC1CC,src/DllBattle/generated/twins_012.cpp,108e4da8a99bb9c6
+DllBattle:0x000BC664,f_DllBattle_000BC664,src/DllBattle/unsorted/BattleKeyHooks8.cpp,70546a3f0d6c0190
 DllBattle:0x000BC6C0,f_DllBattle_000BC6C0,src/DllBattle/unsorted/f_DllBattle_000BC6C0.cpp,998d2414499d2d5f
 DllBattle:0x000BC6D4,f_DllBattle_000BC6D4,src/DllBattle/unsorted/f_DllBattle_000BC6D4.cpp,8eca23da15a18c1b
 DllBattle:0x000BC6E8,f_DllBattle_000BC6E8,src/DllBattle/unsorted/f_DllBattle_000BC6E8.cpp,b798028a96312154
@@ -1189,10 +1190,12 @@ DllBattle:0x000C926C,f_DllBattle_000C926C,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x000C9280,f_DllBattle_000C9280,src/DllBattle/unsorted/f_DllBattle_000C9280.cpp,ba80a4ca58fe231d
 DllBattle:0x000C9294,f_DllBattle_000C9294,src/DllBattle/unsorted/f_DllBattle_000C9294.cpp,8d1ce39b682c812b
 DllBattle:0x000C92A8,f_DllBattle_000C92A8,src/DllBattle/unsorted/f_DllBattle_000C92A8.cpp,e2731d809b3b3f85
+DllBattle:0x000C9430,f_DllBattle_000C9430,src/DllBattle/unsorted/BattleKeyHooks8.cpp,955a91ed44c2a809
 DllBattle:0x000C9578,f_DllBattle_000C9578,src/DllBattle/generated/twins_025.cpp,58207cdc420fb16a
 DllBattle:0x000C966C,f_DllBattle_000C966C,src/DllBattle/generated/twins_026.cpp,90bc0168f58636dc
 DllBattle:0x000C9698,f_DllBattle_000C9698,src/DllBattle/generated/twins_027.cpp,17ea4b1df6b7c021
 DllBattle:0x000C9808,f_DllBattle_000C9808,src/DllBattle/generated/tiny_000.cpp,0b26452f794a1ff1
+DllBattle:0x000C984C,f_DllBattle_000C984C,src/DllBattle/unsorted/BattleKeyHooks8.cpp,5b335f0aca8c0d0e
 DllBattle:0x000C98A8,f_DllBattle_000C98A8,src/DllBattle/generated/twins_028.cpp,26c662379358153b
 DllBattle:0x000C99B0,f_DllBattle_000C99B0,src/DllBattle/unsorted/BattleKeyHooks.cpp,aed638da5b8cad1f
 DllBattle:0x000C9AE4,f_DllBattle_000C9AE4,src/DllBattle/unsorted/f_DllBattle_000C9AE4.cpp,ad84b086b19d5029
