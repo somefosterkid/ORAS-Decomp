@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	19	19	1392	0	0	0	0
 DllBag	23	23	324	0	0	0	0
-DllBattle	1752	1750	54300	0	2	0	0
+DllBattle	1759	1757	54440	0	2	0	0
 DllBattleHouseConnect	29	29	568	0	0	0	0
 DllBattleMatch	374	374	10224	0	0	0	0
 DllBattlePartySelect	18	18	580	0	0	0	0
@@ -57,7 +57,7 @@ DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	28	28	252	0	0	0	0
 DllPhotoViewer	37	37	432	0	0	0	0
 DllPoke3Select	24	24	284	0	0	0	0
-DllPokeList	57	57	636	0	0	0	0
+DllPokeList	60	60	696	0	0	0	0
 DllPorocCase	69	69	620	0	0	0	0
 DllPssAssistPower	35	35	484	0	0	0	0
 DllPssCharaMenu	17	17	308	0	0	0	0
@@ -81,7 +81,7 @@ DllSkyTrip	40	40	576	0	0	0	0
 DllSparring	92	92	1224	0	0	0	0
 DllSparringMenu	23	23	340	0	0	0	0
 DllStartMenu	26	25	400	0	1	0	0
-DllStatus	40	40	508	0	0	0	0
+DllStatus	43	43	568	0	0	0	0
 DllStrInput	7	7	184	0	0	0	0
 DllSubScreenTutorial	13	13	172	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -90,7 +90,7 @@ DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
 DllTitle	94	94	1692	0	0	0	0
-DllTownmap	69	69	708	0	0	0	0
+DllTownmap	72	72	768	0	0	0	0
 DllTradeDemo	9	9	236	0	0	0	0
 DllTradelist	36	36	648	0	0	0	0
 DllTrainerCase	41	41	672	0	0	0	0
@@ -116,8 +116,8 @@ DllUSPokecen	11	11	204	0	0	0	0
 DllUSR113	8	8	48	0	0	0	0
 DllUSSecretBase	223	223	6732	0	0	0	0
 DllUSShrine	13	13	232	0	0	0	0
-DllVSDemo	27	27	588	0	0	0	0
+DllVSDemo	28	28	624	0	0	0	0
 DllWazaOboe	34	34	472	0	0	0	0
-DllWazaOmoidashi	32	32	356	0	0	0	0
+DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7009	6989	136520	0	20	0	0
+code.bin	7031	7011	137460	0	20	0	0
