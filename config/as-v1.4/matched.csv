@@ -9475,6 +9475,7 @@ code.bin:0x00217890,_ZN24Unk_main_vtable_005D59AC5ResetEv,src/main/Unk_main_vtab
 code.bin:0x002178E4,_ZN24Unk_main_vtable_005D59ACC2Ev,src/main/g6w61/Misc.cpp,1dbf80c8dd58c050
 0x00217924,sub_00217924,src/main/unsorted/sub_00217924.cpp,f15deb81a6f76b2f
 0x00217A18,sub_00217A18,src/main/generated/tiny_001.cpp,be225fa67305c907
+code.bin:0x00217A70,sub_00217A70,src/main/HookedDeletesAfterCall.cpp,d6dae9ba0de5beba
 0x00217B98,sub_00217B98,src/main/unsorted/sub_00217B98.cpp,afb494de08172573
 0x00218740,sub_00218740,src/main/unsorted/g6w54_a.cpp,bba943debe773df0
 code.bin:0x00218890,sub_00218890,src/main/SmallHelpers216.cpp,5dc8bca379ce0a02
@@ -9620,6 +9621,7 @@ code.bin:0x0023967C,_ZN24Unk_main_vtable_005D6524D2Ev,src/main/g6w61/Vt6524.cpp,
 0x0023C6DC,sub_0023C6DC,src/main/unsorted/g6w54_b.cpp,6137865eb409dd9c
 0x0023C710,sub_0023C710,src/main/generated/tiny_002.cpp,2dd00b29d4b6e30d
 0x0023CFC0,sub_0023CFC0,src/main/generated/tiny_001.cpp,a1acc797a63e0984
+code.bin:0x0023CFDC,sub_0023CFDC,src/main/HookedDeletesAfterCall.cpp,b89f34eb3cefe6ff
 code.bin:0x0023D170,_ZN24Unk_main_vtable_005D81E4D0Ev,src/main/DeletingDtors216b.cpp,88e48654c92aeb9d
 0x0023D1A0,24Unk_main_vtable_005D81E4C1Ev,src/main/generated/dtors_000_part_004.cpp,c3d57f671dc63862
 0x0023D1CC,sub_0023D1CC,src/main/generated/tiny_001.cpp,f38ce498cd6aec9a

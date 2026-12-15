@@ -1,2 +1,3 @@
 # code.bin@00216414: names for match.py (tools/g6/symbols.py add)
 sub_0021946C = code.bin:0x0021946C
+sub_00238DD0 = code.bin:0x00238DD0
