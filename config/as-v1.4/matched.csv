@@ -3070,6 +3070,8 @@ where,symbol,source,key
 0x00430E38,sub_00430E38,src/main/generated/tiny_004.cpp,fe6c0d96c6b8fe3e
 0x00430E3C,sub_00430E3C,src/main/generated/tiny_004.cpp,9469da6be72133cf
 0x00430E48,sub_00430E48,src/main/gflnet/Wireless.cpp,bd67bddd09ef4722
+0x00430E68,24Unk_main_vtable_005DFFBCD0Ev,src/main/vtables/Dtors_g6w51.cpp,c413b38e23094d64
+0x00430E98,24Unk_main_vtable_005DFFBCD1Ev,src/main/vtables/Dtors_g6w51.cpp,cce0cb04c63e99ff
 0x00430F78,sub_00430F78,src/main/gflnet/Wireless.cpp,94be5c4d236d02ee
 0x00430FC0,sub_00430FC0,src/main/gflnet/Wireless.cpp,109f0fb0a13908ae
 0x00431018,sub_00431018,src/main/gflnet/Wireless.cpp,ca171a6a94d31e1f
@@ -3187,6 +3189,7 @@ where,symbol,source,key
 0x0043EF50,sub_0043EF50,src/main/generated/tiny_004.cpp,ffb20923409cf6dd
 0x0043EF60,sub_0043EF60,src/main/generated/tiny_004.cpp,ca238cde6455a218
 0x0043F074,sub_0043F074,src/main/generated/tiny_004.cpp,9b2c5b074a41c1d1
+0x004408E0,24Unk_main_vtable_005E03F4D1Ev,src/main/vtables/Dtors_g6w51.cpp,389830278decd785
 0x0044090C,sub_0044090C,src/main/generated/tiny_004.cpp,d518c75d19ee41c6
 0x00440910,sub_00440910,src/main/generated/tiny_004.cpp,5a64074a7af0b831
 0x00440A28,sub_00440A28,src/main/generated/tiny_004.cpp,e370fb2e3b368653
@@ -3208,6 +3211,7 @@ where,symbol,source,key
 0x00442738,_ZN6netapp4http13NexHttpClient11AddListenerEPNS0_15NexHttpListenerE,src/main/netapp/NexHttpClient.cpp,f2c852cd3fea5da3
 0x004427AC,_ZN6netapp4http13NexHttpClient14RemoveListenerEPNS0_15NexHttpListenerE,src/main/netapp/NexHttpClient.cpp,4f42316e912964d0
 0x00442A4C,24Unk_main_vtable_005E0504C1Ev,src/main/generated/dtors_001.cpp,1c6c8e0378aedad8
+0x00442AF4,24Unk_main_vtable_005E0504D1Ev,src/main/vtables/Dtors_g6w51.cpp,f311a7e780aed037
 0x00442B60,_ZN6netapp4http16DeleteHttpObjectEPv,src/main/netapp/NexHttpClient.cpp,aedf100133f90ab2
 0x00443064,_ZN6netapp4http13NexHttpClient10SetField0CEjj,src/main/netapp/NexHttpClient.cpp,e201ea7eb617d4c2
 0x0044306C,_ZN6netapp4http19DeleteHttpSubObjectEPv,src/main/netapp/NexHttpClient.cpp,769b2131357a0c74
