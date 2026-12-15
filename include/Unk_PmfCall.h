@@ -32,4 +32,16 @@ struct Unk_PmfCall {
     }
 };
 
+// the same pending call without the flag, further into a bigger object
+struct Unk_PmfCallLate {
+    u8 m_unk00[0x40];
+    Unk_PmfDelegate m_dlg;                 // 0x40
+    u32 m_arg;                             // 0x4c
+
+    void Fire()
+    {
+        (m_dlg.m_obj->*m_dlg.m_pmf)(m_arg);
+    }
+};
+
 #endif
