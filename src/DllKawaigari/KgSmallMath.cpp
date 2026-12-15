@@ -22,23 +22,6 @@ u32 f_DllKawaigari_00010904(u32 x)
 
 // 0x1FB80 (3x3 fixed-point multiply, loop kept by the game): not matched
 
-u32 sub_0015EC24(u32, u32);
-
-// integer square root by Newton iteration; -21 for 0
-//! DllKawaigari:0x00006D20 f_DllKawaigari_00006D20
-s32 f_DllKawaigari_00006D20(u32 x)
-{
-    if (x == 0)
-        return -21;
-    u32 g = x;
-    u32 prev;
-    do {
-        prev = g;
-        g = (sub_0015EC24(x, g) + g) >> 1;
-    } while (g < prev);
-    return prev;
-}
-
 // 0x8C00 (byte table remap loop, 0x438 bytes downward): not matched (5 words, pointer form)
 
 //! DllKawaigari:0x000234DC f_DllKawaigari_000234DC
