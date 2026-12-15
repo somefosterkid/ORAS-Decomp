@@ -21,8 +21,9 @@ struct BtlScriptSlot {
     u16 m_h150;
     u8 unk_152[0x17];
     u8 m_bits169[3];
-    u8 m_bits16c[4];
-    u8 unk_170[0x98];
+    u8 m_bits16c[1];
+    u8 m_b16d[5];
+    u8 unk_172[0x96];
     u16 m_h208;
 };
 
@@ -61,6 +62,7 @@ struct BtlScriptCmd {
     bool f_DllBattle_00007AC0(u32 a, const u32* args);
     bool f_DllBattle_0000C9D4(u32 a, const u32* args);
     bool f_DllBattle_0000C954(u32 a, const u32* args);
+    bool f_DllBattle_0000EEB4(u32 a, const u32* args);
 };
 
 #endif
