@@ -122,7 +122,7 @@ struct Unk_Rec12 {
 
 struct Unk_Obj174 {
     u8 pad_00[0x174];
-    u32 m_174;
+    void* m_174;
 };
 
 struct Unk_Ctx48 {
@@ -147,6 +147,37 @@ struct Unk_Vec864 {
     Vec3 m_864;
 };
 
+struct Unk_Flag0 {
+    u8 m_00;
+};
+
+struct Unk_Flag14 {
+    u8 pad_00[0x14];
+    u8 m_14;
+};
+
+struct Unk_Exit0 {
+    u8 pad_00[4];
+    Unk_Flag0* m_04;
+    u8 pad_08[4];
+    u16 m_0C;
+};
+
+struct Unk_Exit14 {
+    u8 pad_00[4];
+    Unk_Flag14* m_04;
+    u8 pad_08[4];
+    u16 m_0C;
+};
+
+struct Unk_IdVal {
+    u8 m_00;
+    u8 pad_01;
+    u16 m_02;
+};
+
+extern const u16 data_0058537C[14];
+extern const Unk_IdVal data_00586E28[12];
 extern const u16 data_00585396[20];
 extern const u8 data_00581C4E[];
 
@@ -155,7 +186,9 @@ typedef bool (*Unk_Handler)(void* arg);
 extern const Unk_Pair16 data_00587350[12];
 extern const Unk_Handler data_00586DC8[12];
 void sub_0014EA9C(u32 a, u32 b, u32 c);
-void sub_0019C490(u32 v, u32 flag);
+void sub_0019C490(void* v, u32 flag);
+void sub_003D7FD8(void* a, Unk_Ctx48* ctx, u32 c);
+void sub_00139DA4(void* p);
 void sub_0019C448(Unk_Obj174* o);
 
 #endif
