@@ -13,9 +13,11 @@ void sub_00484018(Unk_FSPart* p, u16 v);
 //! DllField:0x0004DA00 f_DllField_0004DA00
 u32 f_DllField_0004DA00(void* self, u32* args)
 {
+    s16 c ;
+    u16 b ;
     u16 a = args[1];
-    u16 b = args[2];
-    s16 c = args[3];
+    b = args[2];
+    c = args[3];
     u16 d = args[4];
     sub_003DB854(sub_003FE92C()->m_sys0C->m_ref1C->m_obj1C, a, b, c, d);
     return 0;
