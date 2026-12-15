@@ -10,23 +10,51 @@
 struct Unk_FSPart { u32 m_unk0; };   // opaque piece of the world object
 
 struct Unk_FSWorld {
-    u8 m_pad0[0x2D4];
+    u8 m_pad0[0x2D4 - 0x0];
     Unk_FSPart m_part2D4;
-    u8 m_pad2D8[0xEF0 - 0x2D8];
+    u8 m_pad2D8[0xE80 - 0x2D8];
+    Unk_FSPart m_partE80;
+    u8 m_padE84[0xEF0 - 0xE84];
     Unk_FSPart m_partEF0;
     u8 m_padEF4[0x3418 - 0xEF4];
     Unk_FSPart m_part3418;
-    u8 m_pad341C[0x197D8 - 0x341C];
+    u8 m_pad341C[0x13140 - 0x341C];
+    Unk_FSPart m_part13140;
+    u8 m_pad13144[0x197D8 - 0x13144];
     Unk_FSPart m_part197D8;
-    u8 m_pad193DC[0x1C8D4 - 0x197DC];
+    u8 m_pad197DC[0x1C8D4 - 0x197DC];
     Unk_FSPart m_part1C8D4;
+    u8 m_pad1C8D8[0x27ED8 - 0x1C8D8];
+    Unk_FSPart m_part27ED8;
+    u8 m_pad27EDC[0x2F798 - 0x27EDC];
+    Unk_FSPart m_part2F798;
 };
 
-struct Unk_FSWorldRef { Unk_FSWorld* m_world; };
+struct Unk_FSWorldRef {
+    Unk_FSWorld* m_world;   // +0x00
+    u8 m_pad4[0x20 - 4];
+    void* m_obj20;          // +0x20
+    void* m_obj24;          // +0x24
+    u8 m_pad28[0x18C - 0x28];
+    void* m_obj18C;         // +0x18C
+    void* m_obj190;         // +0x190
+};
+
+struct Unk_FSFlag {
+    u8 m_pad0[0x27C];
+    u8 m_b27C;   // +0x27C
+};
+
+struct Unk_FSDev100 {
+    u8 m_pad0[0xB7C];
+    Unk_FSFlag* m_flag7C;   // +0xB7C
+    u8 m_padB80[0xBC0 - 0xB80];
+    void* m_objBC0;         // +0xBC0
+};
 
 struct Unk_FSDev {
     u8 m_pad0[0x100];
-    void* m_obj100;   // +0x100
+    Unk_FSDev100* m_obj100;   // +0x100
 };
 
 struct Unk_FSOwner48 {

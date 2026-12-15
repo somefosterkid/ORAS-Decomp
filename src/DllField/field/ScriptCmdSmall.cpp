@@ -14,7 +14,7 @@ void sub_0046704C(Unk_FSPart* p, u8 v);
 u32 sub_004636EC(Unk_FSPart* p, u16 v);
 u32 sub_00465894(Unk_FSPart* p, u8 v);
 u32 sub_00176540(Unk_FSPart* p, u8 v);
-void f_DllField_0009FBCC(void* obj, s16 v);
+void f_DllField_0009FBCC(Unk_FSDev100* obj, s16 v);
 u32 sub_004535AC(u16 a, s8 b, void* heap);
 void sub_00478B60(u16 a, u16 b, u16 c, u16 d);
 void sub_00454004(void* heap, u16 id, Unk_FSRec18* out);
@@ -108,7 +108,7 @@ u32 f_DllField_0005179C(void* self, u32* args)
 u32 f_DllField_000505B8(void* self, u32* args)
 {
     s16 v = args[1];
-    void* o = sub_003FE92C()->m_sys0C->m_dev48->m_obj100;
+    Unk_FSDev100* o = sub_003FE92C()->m_sys0C->m_dev48->m_obj100;
     f_DllField_0009FBCC(o, v);
     return 0;
 }
