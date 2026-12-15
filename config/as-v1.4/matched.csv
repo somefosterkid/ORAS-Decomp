@@ -5665,7 +5665,9 @@ where,symbol,source,key
 0x004963D8,sub_main_004963D8,src/main/autoport/main_004961D4.cpp,66334c30c713287a
 0x004967F0,sub_004967F0,src/main/generated/tiny_004.cpp,42880b36520cfa27
 0x004969CC,sub_004969CC,src/main/generated/tiny_004.cpp,bd450db92c88d71f
-0x00497B38,sub_00497B38,src/main/unsorted/sub_00497B38.cpp,54fb2a096d46b10d
+0x00496ED0,sub_00496ED0,src/main/unsorted/sub_00496ED0.cpp,83b7461a1bf8baee
+0x00497554,sub_00497554,src/main/unsorted/sub_00496ED0.cpp,f6a46e13b233e545
+0x00497B38,sub_00497B38,src/main/unsorted/sub_00497B38.cpp,c4abefef3d7f28f5
 0x00498A48,sub_00498A48,src/main/generated/family_007.cpp,5686beefef4f8169
 0x00498A58,sub_00498A58,src/main/generated/tiny_004.cpp,fd3fed2cbdd986d0
 0x00498D10,sub_00498D10,src/main/unsorted/sub_00498D10.cpp,2ea76f88f73e69d5
