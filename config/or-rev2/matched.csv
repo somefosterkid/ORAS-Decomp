@@ -3266,7 +3266,10 @@ where,symbol,source,key
 0x00376A60,_ZN3gfl3grp3g3d18DeleteRenderSystemEPv,src/main/gfl/grp/RenderSystem.cpp,a6cd090ed5ae90d5
 0x00377C08,sub_00377C08,src/main/generated/tiny_002.cpp,7b8116f2a6d13303
 0x00377E34,_ZN3gfl3grp3g3d12RenderSystem16DrawDefaultDepthEjj,src/main/gfl/grp/RenderSystem.cpp,ec0931f02e346546
+0x0037849C,_ZN24Unk_main_vtable_005DDA9C3vf4Ev,src/main/Unk_main_vtable_005DDA9C.cpp,9ac0f8c0a6fa4fe1
 0x00378570,_ZN3gfl3grp3g3d12RenderSystem14NotifyCallbackEv,src/main/gfl/grp/RenderSystem.cpp,4147a42bbe800ca3
+0x00378608,_ZN24Unk_main_vtable_005DDA9CD0Ev,src/main/Unk_main_vtable_005DDA9C.cpp,ea55187bf62dc4be
+0x0037865C,_ZN24Unk_main_vtable_005DDA9CD1Ev,src/main/Unk_main_vtable_005DDA9C.cpp,a14ea0267d77080f
 0x0037A354,_ZN3gfl3grp3g3d10H3dResBase12ResetTextureEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,a6d123b8f25b3c3f
 0x0037A908,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward2CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,d60d93e6b76716d6
 0x0037A92C,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward1CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,e4729e41199a9b30
@@ -5374,6 +5377,7 @@ where,symbol,source,key
 0x00465DA0,sub_00465DA0,src/main/unsorted/sub_00465DA0.cpp,2a60596df48d166f
 0x00465DAC,sub_00465DAC,src/main/generated/tiny_004.cpp,005942e6748de0e9
 0x00465DBC,sub_main_00465DBC,src/main/autoport/main_00465BB8.cpp,9c4f46d4392f6f13
+0x004660D4,_Z30Unk_main_vtable_005DE8D4_CountP30Unk_main_vtable_005DE8D4_TableP24Unk_main_vtable_005DE8D4,src/main/Unk_main_vtable_005DE8D4_Table.cpp,2f5bd1f73d44bf97
 0x00466144,sub_main_00466144,src/main/autoport/main_00465F40.cpp,ea08d803d3955273
 0x00466434,sub_00466434,src/main/unsorted/sub_00466434.cpp,7114dc624e95ae7c
 0x0046643C,sub_0046643C,src/main/generated/tiny_004.cpp,193ff8ff5bb955f4
@@ -15305,6 +15309,8 @@ DllSangoZukan:0x0000B270,f_DllSangoZukan_0000B270,src/DllSangoZukan/zk/Screens.c
 DllSangoZukan:0x0000B340,f_DllSangoZukan_0000B340,src/DllSangoZukan/unsorted/f_DllSangoZukan_0000B340.cpp,fcc007587565ea59
 DllSangoZukan:0x0000B36C,f_DllSangoZukan_0000B36C,src/DllSangoZukan/unsorted/f_DllSangoZukan_0000B36C.cpp,d23ab9d6dee6f5d5
 DllSangoZukan:0x0000B4D0,f_DllSangoZukan_0000B4D0,src/DllSangoZukan/generated/tiny_000.cpp,87d8f16a9c29291d
+DllSangoZukan:0x0000B4DC,Unk_DllSangoZukan_vtable_00030D00::~Unk_DllSangoZukan_vtable_00030D00@D0,src/DllSangoZukan/zk/Dtors30D00.cpp,2900ea3b90179139
+DllSangoZukan:0x0000B520,Unk_DllSangoZukan_vtable_00030D00::~Unk_DllSangoZukan_vtable_00030D00@D1,src/DllSangoZukan/zk/Dtors30D00.cpp,ed758600ceeb1920
 DllSangoZukan:0x0000B558,f_DllSangoZukan_0000B558,src/DllSangoZukan/generated/tiny_000.cpp,133a4d2424cdc4bd
 DllSangoZukan:0x0000B848,f_DllSangoZukan_0000B848,src/DllSangoZukan/zk/Misc.cpp,b5533d99a20e38fc
 DllSangoZukan:0x0000B868,f_DllSangoZukan_0000B868,src/DllSangoZukan/unsorted/f_DllSangoZukan_0000B868.cpp,2fea03eecb1ea975
