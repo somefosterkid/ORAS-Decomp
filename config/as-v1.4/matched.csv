@@ -14694,7 +14694,10 @@ code.bin:0x00536104,Unk_main_vtable_005D81003vf3Ev,src/main/unsorted/Unk_main_sl
 code.bin:0x005361A4,sub_005361A4,src/main/unsorted/sub_005361A4.cpp,18eb3da2cc01214a
 code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae4e51
 0x005370BC,sub_005370BC,src/main/g6w64/Dtors536.cpp,b7b5634f060b4208
+code.bin:0x005372D8,_ZN16Unk_ReplyWaiterE7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,113de0c8eec83505
 0x00538034,sub_00538034,src/main/g6w64/Dtors536.cpp,f1372f42c786b65f
+code.bin:0x005382C0,_ZN16Unk_ReplyWaiterD7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,a4084275f310e1e6
+code.bin:0x00538E40,_ZN16Unk_ReplyWaiterF7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,1368ead19da859ce
 0x005397CC,sub_005397CC,src/main/generated/tiny_006.cpp,0c3f678a5bb66feb
 0x00539828,sub_00539828,src/main/Wrappers536.cpp,5416c36ec6842449
 0x00539878,sub_00539878,src/main/Wrappers536.cpp,634c0db1e0582e93
@@ -14704,11 +14707,11 @@ code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae
 0x0053AC78,sub_0053AC78,src/main/Wrappers536.cpp,c6cebbc0e3cf5b13
 0x0053AF60,sub_0053AF60,src/main/g6w64/Dtors536.cpp,3e84053812910c0d
 0x0053B0C0,sub_0053B0C0,src/main/g6w64/Dtors536.cpp,d6a79da42cac3b14
-code.bin:0x0053B278,_ZN16Unk_ReplyWaiterC7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,625b27d29d28d76a
+code.bin:0x0053B278,_ZN16Unk_ReplyWaiterC7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,d8366fd59766599f
 0x0053BA54,sub_0053BA54,src/main/g6w64/Dtors536.cpp,b8b0170144470220
-code.bin:0x0053BFE8,_ZN15Unk_ReplyWaiter7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,7e090b14f8265c59
+code.bin:0x0053BFE8,_ZN15Unk_ReplyWaiter7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,076045a45aa4de3e
 0x0053D568,sub_0053D568,src/main/g6w64/Dtors536.cpp,9ebf190504878bbb
-code.bin:0x0053DB3C,_ZN16Unk_ReplyWaiterB7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,94a14806bc117d4e
+code.bin:0x0053DB3C,_ZN16Unk_ReplyWaiterB7OnReplyEPKN2nn3nex7qResultE,src/main/unsorted/Reply536_g6w78.cpp,4582b123cc6e1353
 0x0053F1D0,sub_0053F1D0,src/main/Wrappers536.cpp,9f316fe1a376bbe0
 0x0053F1E0,sub_0053F1E0,src/main/Wrappers536.cpp,1b655451ca80f585
 0x0053F268,sub_0053F268,src/main/Wrappers536.cpp,396d5e96d3e7b86a
