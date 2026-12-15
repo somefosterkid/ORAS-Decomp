@@ -31,11 +31,14 @@ where,symbol,source,key
 0x0010AE4C,24Unk_main_vtable_005DE8B0C1Ev,src/main/generated/dtors_000_part_003.cpp,d65886ec792ec2dd
 0x0010B5C8,sub_0010B5C8,src/main/generated/tiny_000.cpp,67b34ea87cbc6551
 0x0010BAF4,sub_0010BAF4,src/main/generated/tiny_000.cpp,ba499984de6bd907
+0x0010BB14,_ZN14Unk_VfHolder3411SetAndQueryEh,src/main/Misc10B.cpp,0d06818ff6b6f7b3
+0x0010C32C,_ZN12Unk_Owner4547ReleaseEv,src/main/Misc10B.cpp,0d550d841f3cd591
 0x0010CA94,sub_0010CA94,src/main/unsorted/sub_0010CA94.cpp,531e4543d45bea4b
 0x0010D52C,sub_0010D52C,src/main/generated/tiny_000.cpp,ddaa0d88564712ad
 0x0010E060,sub_0010E060,src/main/generated/tiny_000.cpp,f11d1c2a2826d278
 0x0010E080,sub_0010E080,src/main/unsorted/sub_0010E080.cpp,11a7066d1dc734da
 0x0010E090,sub_0010E090,src/main/generated/tiny_000.cpp,27f1591798e8609c
+0x0010E144,_ZN14Unk_Selector1C7GetSlotEj,src/main/Selector1C.cpp,43ee4859d632c563
 0x0010E174,sub_0010E174,src/main/generated/tiny_000.cpp,a90da25c0b0cbb2c
 0x0010E188,sub_0010E188,src/main/generated/tiny_000.cpp,4492c812719f8145
 0x0010E2AC,sub_0010E2AC,src/main/generated/tiny_000.cpp,622a4ce1a0d2e2eb
@@ -94,6 +97,8 @@ where,symbol,source,key
 0x00115988,sub_00115988,src/main/generated/tiny_001.cpp,8998e1cf19d93e97
 0x001159A0,sub_001159A0,src/main/generated/tiny_000.cpp,57a936e8deabf65b
 0x001159C0,sub_001159C0,src/main/generated/tiny_000.cpp,aad85f0caf2ff907
+0x001159D0,_ZN11Unk_Query186Fetch6EPh,src/main/Misc10B.cpp,3f2da0b9479ac95b
+0x00115B40,_ZN11Unk_Query186Fetch4EPh,src/main/Misc10B.cpp,31e1999368dab207
 0x00117514,sub_00117514,src/main/generated/tiny_000.cpp,ed7a477ee1009538
 0x00117524,sub_00117524,src/main/generated/tiny_000.cpp,b4f8445ee7936782
 0x00117564,sub_00117564,src/main/generated/tiny_000.cpp,dddc32463c0a8fbe
@@ -138,6 +143,7 @@ where,symbol,source,key
 0x0011FB10,sub_0011FB10,src/main/generated/tiny_000.cpp,a075aef28f5e073a
 0x0011FBF0,sub_0011FBF0,src/main/generated/tiny_000.cpp,d83011e3f690b448
 0x0011FCC0,sub_0011FCC0,src/main/generated/tiny_000.cpp,3b0f16cbce6fd703
+0x0011FD04,_ZN10Unk_Mode314MarkEi,src/main/Misc10B.cpp,fa34f0d8f651dde3
 0x00120E20,sub_00120E20,src/main/generated/tiny_000.cpp,9e7f33d192b7333e
 0x0012137C,sub_0012137C,src/main/generated/tiny_000.cpp,b686c87fee05e08a
 0x00122D08,sub_00122D08,src/main/generated/tiny_000.cpp,67436ad2d3b66b54
