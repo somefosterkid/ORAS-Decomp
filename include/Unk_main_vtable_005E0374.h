@@ -1,31 +1,70 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005E0374_H
 #define INCLUDE_UNK_MAIN_VTABLE_005E0374_H
 
 #include "types.h"
 
+// Unk_main_vtable_005E0374: four data-less polymorphic parts (vptrs at +0, +4, +8, +0xC) and a
+// big object; the buffer at +0x81F8 is freed by the destructor. Names are guesses; offsets are the game's.
 
-// module code.bin; vtable of 10 slots
-class Unk_main_vtable_005E0374 {
+class Unk_main_005E0374_Owner {
 public:
-    virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1(u32 a1, u32 a2, u32 a3);  // slot 1 (parameters: lower bound from code)
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
-    virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    u8 unk_4[0x10];
-    void * m_14;  // +0x14, 2 fn
-    u8 unk_18[0x4];
-    u32 m_1c;  // +0x1c, 2 fn
-    u32 m_20;  // +0x20, 3 fn
-    u8 unk_24[0x33];
-    u8 m_57;  // +0x57, 1 fn
+    u8 unk_0[0x2E];
+    signed char m_2e;
+};
+class Unk_main_005E0374_Target;
+class Unk_main_005E0374_Ctx {
+public:
+    u8 unk_0[0x1C];
+    void *m_1c;
 };
 
-// 32-bit layout: at least 0x58 bytes (highest member seen); allocation sites disagree or are absent
+class Unk_main_005E0374_P0 {
+public:
+    virtual void vf0() = 0;
+    virtual void vf1() = 0;
+    virtual ~Unk_main_005E0374_P0() {}
+    virtual int vf4() = 0;
+    virtual void vf5() = 0;
+    virtual void vf6() = 0;
+    virtual void vf7() = 0;
+    virtual int vf8() = 0;
+    virtual void vf9() = 0;
+};
+class Unk_main_005E0374_P1 {
+public:
+    virtual ~Unk_main_005E0374_P1() {}
+    virtual void p1vf2() = 0;
+};
+class Unk_main_005E0374_P2 {
+public:
+    virtual ~Unk_main_005E0374_P2() {}
+    virtual void p2vf2() = 0;
+    virtual void p2vf3() = 0;
+    virtual void p2vf4() = 0;
+    virtual void p2vf5() = 0;
+    virtual void p2vf6() = 0;
+    virtual void p2vf7() = 0;
+};
+class Unk_main_005E0374_P3 {
+public:
+    virtual ~Unk_main_005E0374_P3() {}
+};
+
+class Unk_main_vtable_005E0374 : public Unk_main_005E0374_P0,
+                                 public Unk_main_005E0374_P1,
+                                 public Unk_main_005E0374_P2,
+                                 public Unk_main_005E0374_P3 {
+public:
+    virtual ~Unk_main_vtable_005E0374();
+    u8 unk_10[4];
+    Unk_main_005E0374_Owner *m_owner;  // +0x14
+    u8 unk_18[8];
+    Unk_main_005E0374_Target *m_target;  // +0x20
+    u8 unk_24[0x81D4];
+    u8 *m_buf;  // +0x81F8
+
+    virtual int vf4();  // main:0043F5AC
+    virtual int vf8();  // main:0043F674
+};
+
 #endif
