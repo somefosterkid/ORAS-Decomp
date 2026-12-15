@@ -39,10 +39,14 @@ public:
     u8 unk_3c[0x44];
     u32 m_index;
 
+    void f_DllKawaigari_0001DE80(u32 kind, u32 bit);
+    void f_DllKawaigari_0001DE80b(u32 idx, u32 bit);
     void f_DllKawaigari_0001DF7C(u32 slot, u32 idx, u32 bit);
     void f_DllKawaigari_0001DECC(u32 slot, u32 idx, const Unk_KgVec3* pos);
     void f_DllKawaigari_0001DE44(f32 scale);
 };
+
+extern const u32 data_DllKawaigari_000E0FF0[][2];
 
 Unk_KgSlotPart* sub_004C9138(Unk_KgSlotSet* set, u32 idx);
 
