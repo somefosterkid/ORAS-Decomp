@@ -12257,13 +12257,17 @@ code.bin:0x00431010,sub_00431010,src/main/unsorted/sub_00431010.cpp,cde2e7e765ce
 0x00431078,sub_00431078,src/main/gflnet/Wireless.cpp,fc18e3bf4878e0ef
 0x00431FCC,sub_00431FCC,src/main/gflnet/Wireless.cpp,28ca5a46fd4a7976
 0x00431FE0,sub_00431FE0,src/main/gflnet/Wireless.cpp,ca7ab06e395d489a
+0x004323F0,_ZN24Unk_main_vtable_005E001C4vf17EPv,src/main/g6w82/Vt005E001C.cpp,a1e40416400b991b
 0x004324A0,sub_004324A0,src/main/generated/tiny_004.cpp,238dfdaef9fbc148
+0x004324AC,_ZN24Unk_main_vtable_005E001C4vf18Ejj,src/main/g6w82/Vt005E001C.cpp,09574103b7f75442
 0x0043254C,sub_0043254C,src/main/generated/tiny_004.cpp,f14b26f9695320fb
 0x00432670,sub_00432670,src/main/g6w67/Small.cpp,b7adcb66cdb1e00c
 0x00432684,sub_00432684,src/main/generated/tiny_004.cpp,c528af8dae0735cd
 0x00432824,sub_00432824,src/main/generated/tiny_004.cpp,b28a956462ee6e71
+0x0043282C,_ZN24Unk_main_vtable_005E001C4vf11EPKjj,src/main/g6w82/Vt005E001C.cpp,0196d90115637920
 0x00432840,sub_00432840,src/main/generated/tiny_004.cpp,268e471e13a957da
 0x00432850,sub_00432850,src/main/generated/tiny_004.cpp,be3eef262c04a671
+0x00432908,_ZN24Unk_main_vtable_005E001C4vf13Ev,src/main/g6w82/Vt005E001C.cpp,2abac97705739c35
 0x00433180,_ZN8TwoOwned7ReleaseEv,src/main/g6w82/Small.cpp,a45ac14370e28f89
 0x0043323C,sub_0043323C,src/main/g6w67/DeletingDtors.cpp,8f864673eaff8a1b
 0x004335D0,sub_004335D0,src/main/generated/tiny_004.cpp,758d2057860b7d4f
