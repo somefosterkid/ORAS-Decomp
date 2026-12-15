@@ -5626,6 +5626,8 @@ where,symbol,source,key
 0x0048AFF0,sub_0048AFF0,src/main/generated/tiny_004.cpp,e9da69e1770a69b0
 0x0048B00C,_ZN24Unk_main_vtable_005DEE443vf5Ev,src/main/vtables/Vtable_005DEE44.cpp,4b68a1ca3dc98eda
 0x0048B04C,sub_0048B04C,src/main/generated/tiny_004.cpp,6bc1e1c40f4ce72b
+0x0048B124,sub_0048B124,src/main/unsorted/sub_0048B124.cpp,e8c647c8ef7fd8ea
+0x0048B18C,sub_0048B18C,src/main/unsorted/sub_0048B18C.cpp,b5ea76dc5907a462
 0x0048B1C0,sub_0048B1C0,src/main/generated/tiny_004.cpp,ee460e55022c9dc3
 0x0048B290,sub_0048B290,src/main/generated/tiny_004.cpp,ce5abda74aea250d
 0x0048B2AC,sub_0048B2AC,src/main/generated/tiny_004.cpp,1a62f5cbe266a777
@@ -6902,6 +6904,9 @@ where,symbol,source,key
 0x004E89DC,sub_004E89DC,src/main/unsorted/sub_004E89DC.cpp,c96c107d5c62b7a0
 0x004E89E4,sub_004E89E4,src/main/generated/tiny_005.cpp,100cee84a757bf15
 0x004E89F4,sub_004E89F4,src/main/unsorted/sub_004E89F4.cpp,eaa73fbbd4a1a25b
+0x004E8A98,sub_004E8A98,src/main/unsorted/sub_004E8A98.cpp,895065042a286255
+0x004E8AD8,sub_004E8AD8,src/main/unsorted/sub_004E8A98.cpp,484074057646ac5c
+0x004E8B04,sub_004E8B04,src/main/unsorted/sub_004E8A98.cpp,1690fd0801253241
 0x004E8B3C,sub_004E8B3C,src/main/generated/tiny_005.cpp,c832b1f531ef7aa1
 0x004E8B48,sub_004E8B48,src/main/generated/tiny_005.cpp,febbc3d9799dc013
 0x004E8B5C,sub_004E8B5C,src/main/generated/tiny_005.cpp,ced05f2cabedafd7
