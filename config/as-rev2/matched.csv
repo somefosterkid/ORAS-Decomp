@@ -6020,6 +6020,7 @@ where,symbol,source,key
 0x004CD89C,sub_004CD89C,src/main/generated/tiny_005.cpp,941940dc6e571a58
 0x004CD9DC,sub_main_004CD9DC,src/main/autoport/main_004CD7D8.cpp,90990c319facb3e9
 0x004CDA3C,sub_004CDA3C,src/main/generated/tiny_005.cpp,1d86bd2f00080b2b
+0x004CDC4C,_ZN29Unk_DllBattle_vtable_000E625C4vf27Ei,src/main/unsorted/Unk_DllBattle_vtable_000E625C_tables.cpp,9405df153001b592
 0x004CE05C,sub_004CE05C,src/main/generated/tiny_005.cpp,98955574589667b6
 0x004CE068,sub_main_004CE068,src/main/autoport/main_004CDE64.cpp,07498b56ea14349a
 0x004CE674,sub_004CE674,src/main/generated/tiny_005.cpp,a4227206fed46311
