@@ -1,0 +1,62 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLFIELD_VTABLE_0010AF24_H
+#define INCLUDE_UNK_DLLFIELD_VTABLE_0010AF24_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllField_vtable_0010AF24_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+};
+
+// module DllField; vtable of 10 slots
+class Unk_DllField_vtable_0010AF24 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9();  // slot 9
+    u8 unk_4[0x18];
+    u32 m_1c;  // +0x1c, 3 fn
+    Unk_DllField_vtable_0010AF24_Poly *m_20;  // +0x20, 3 fn, slots called 0xc,0x10
+    u32 m_24;  // +0x24, 2 fn
+    void * m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
+    u8 unk_30[0x8];
+    u32 m_38;  // +0x38, 1 fn
+    Unk_DllField_vtable_0010AF24_Poly *m_3c;  // +0x3c, 1 fn, slots called 0x8
+    u8 unk_40[0x18];
+    u8 m_58;  // +0x58, 1 fn
+    u8 unk_59[0x7];
+    u8 m_60;  // +0x60, 1 fn
+    u8 unk_61[0x7];
+    u32 m_68;  // +0x68, 1 fn
+    u32 m_6c;  // +0x6c, 1 fn
+    u32 m_70;  // +0x70, 1 fn
+    u8 unk_74[0x54];
+    u32 m_c8;  // +0xc8, 1 fn
+    Unk_DllField_vtable_0010AF24_Poly *m_cc;  // +0xcc, 2 fn, slots called 0x4
+    u32 m_d0;  // +0xd0, 1 fn
+    u8 unk_D4[0x4];
+    Unk_DllField_vtable_0010AF24_Poly *m_d8;  // +0xd8, 3 fn, slots called 0x4,0xc,0x14
+    u8 unk_DC[0x42];
+    u8 m_11e;  // +0x11e, 1 fn
+    u8 m_11f;  // +0x11f, 2 fn
+    u8 m_120;  // +0x120, 2 fn
+    u8 unk_121[0x2];
+    u8 m_123;  // +0x123, 1 fn
+};
+
+// 32-bit layout: at least 0x124 bytes (highest member seen); allocation sites disagree or are absent
+#endif

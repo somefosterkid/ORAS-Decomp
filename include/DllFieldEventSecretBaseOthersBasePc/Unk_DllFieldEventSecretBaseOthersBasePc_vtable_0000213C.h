@@ -1,0 +1,31 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLFIELDEVENTSECRETBASEOTHERSBASEPC_VTABLE_0000213C_H
+#define INCLUDE_UNK_DLLFIELDEVENTSECRETBASEOTHERSBASEPC_VTABLE_0000213C_H
+
+#include "types.h"
+
+
+// module DllFieldEventSecretBaseOthersBasePc; vtable of 6 slots
+// base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
+class Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    u8 unk_4[0x14];
+    u32 m_18;  // +0x18, 2 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    u16 m_20;  // +0x20, 1 fn
+    u16 m_22;  // +0x22, 1 fn
+    void * m_24;  // +0x24, 2 fn
+    u32 m_28;  // +0x28, 1 fn
+};
+
+// allocated with size 0x2c at 1 constructor call site(s) (32-bit layout)
+#if defined(__arm__)
+static_assert(sizeof(Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C) == 0x2c, "object size from the allocation sites");
+#endif
+#endif

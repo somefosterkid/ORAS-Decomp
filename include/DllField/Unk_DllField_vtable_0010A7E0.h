@@ -1,0 +1,104 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLFIELD_VTABLE_0010A7E0_H
+#define INCLUDE_UNK_DLLFIELD_VTABLE_0010A7E0_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllField_vtable_0010A7E0_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+};
+
+// module DllField; vtable of 24 slots
+class Unk_DllField_vtable_0010A7E0 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9(u32 a1, u32 a2, u32 a3, f32 f0);  // slot 9 (parameters: lower bound from code)
+    virtual void vf10(u32 a1, u32 a2, u32 a3);  // slot 10 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2, u32 a3);  // slot 11 (parameters: lower bound from code)
+    virtual void vf12();  // slot 12
+    virtual void vf13();  // slot 13
+    virtual void vf14(u32 a1, u32 a2, u32 a3);  // slot 14 (parameters: lower bound from code)
+    virtual void vf15();  // slot 15
+    virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
+    virtual void vf17();  // slot 17
+    virtual void vf18();  // slot 18
+    virtual void vf19();  // slot 19
+    virtual void vf20(u32 a1, u32 a2);  // slot 20 (parameters: lower bound from code)
+    virtual void vf21();  // slot 21
+    virtual void vf22();  // slot 22
+    virtual void vf23(u32 a1);  // slot 23 (parameters: lower bound from code)
+    u8 m_4;  // +0x4, 3 fn
+    u8 m_5;  // +0x5, 3 fn
+    u8 m_6;  // +0x6, 7 fn
+    u8 m_7;  // +0x7, 1 fn
+    u32 m_8;  // +0x8, 3 fn
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
+    u8 unk_14[0x4];
+    u32 m_18;  // +0x18, 1 fn
+    u8 m_1c;  // +0x1c, 1 fn
+    u8 unk_1D[0x3];
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 3 fn
+    u32 m_28;  // +0x28, 3 fn
+    void * m_2c;  // +0x2c, 3 fn
+    u32 m_30;  // +0x30, 1 fn
+    Unk_DllField_vtable_0010A7E0_Poly *m_34;  // +0x34, 3 fn, slots called 0xc,0x10
+    void * m_38;  // +0x38, 3 fn
+    u32 m_3c;  // +0x3c, 1 fn
+    u32 m_40;  // +0x40, 3 fn
+    u8 unk_44[0x4];
+    Unk_DllField_vtable_0010A7E0_Poly *m_48;  // +0x48, 6 fn, slots called 0x4,0x10,0x14,0x28,0x40,0x48
+    Unk_DllField_vtable_0010A7E0_Poly *m_4c;  // +0x4c, 5 fn, slots called 0x4
+    Unk_DllField_vtable_0010A7E0_Poly *m_50;  // +0x50, 5 fn, slots called 0x4
+    u32 m_54;  // +0x54, 1 fn
+    u32 m_58;  // +0x58, 1 fn
+    u32 m_5c;  // +0x5c, 1 fn
+    u32 m_60;  // +0x60, 1 fn
+    u32 m_64;  // +0x64, 1 fn
+    u8 unk_68[0xc];
+    u8 m_74;  // +0x74, 1 fn
+    u8 unk_75[0x2f];
+    u32 m_a4;  // +0xa4, 1 fn
+    u32 m_a8;  // +0xa8, 1 fn
+    void * m_ac;  // +0xac, 2 fn
+    void * m_b0;  // +0xb0, 2 fn
+    u8 unk_B4[0x112];
+    u16 m_1c6;  // +0x1c6, 1 fn
+    u8 unk_1C8[0x2a0];
+    u32 m_468;  // +0x468, 2 fn
+    u32 m_46c;  // +0x46c, 2 fn
+    u8 unk_470[0x8];
+    u32 m_478;  // +0x478, 1 fn
+    u32 m_47c;  // +0x47c, 1 fn
+};
+
+// 32-bit layout: at least 0x480 bytes (highest member seen); allocation sites disagree or are absent
+#endif

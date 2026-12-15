@@ -1,0 +1,66 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00107254_H
+#define INCLUDE_UNK_DLLFIELD_VTABLE_00107254_H
+
+#include "types.h"
+
+
+// module DllField; vtable of 11 slots
+class Unk_DllField_vtable_00107254 {
+public:
+    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9();  // slot 9
+    virtual void vf10();  // slot 10
+    u32 m_4;  // +0x4, 1 fn
+    u8 unk_8[0x4];
+    u32 m_c;  // +0xc, 4 fn
+    u8 unk_10[0x14];
+    u8 m_24;  // +0x24, 1 fn
+    u8 unk_25[0x673];
+    u32 m_698;  // +0x698, 1 fn
+    u8 unk_69C[0x23];
+    u8 m_6bf;  // +0x6bf, 2 fn
+    u8 unk_6C0[0x80];
+    u8 m_740;  // +0x740, 1 fn
+    u8 unk_741[0x7];
+    f32 m_748;  // +0x748, 1 fn
+    f32 m_74c;  // +0x74c, 1 fn
+    u32 m_750;  // +0x750, 1 fn
+    u32 m_754;  // +0x754, 1 fn
+    u32 m_758;  // +0x758, 1 fn
+    f32 m_75c;  // +0x75c, 1 fn
+    f32 m_760;  // +0x760, 1 fn
+    u32 m_764;  // +0x764, 1 fn
+    u32 m_768;  // +0x768, 1 fn
+    f32 m_76c;  // +0x76c, 1 fn
+    f32 m_770;  // +0x770, 1 fn
+    u8 unk_774[0x8];
+    u8 m_77c;  // +0x77c, 1 fn
+    u8 unk_77D[0x7];
+    f32 m_784;  // +0x784, 1 fn
+    f32 m_788;  // +0x788, 1 fn
+    u32 m_78c;  // +0x78c, 1 fn
+    u32 m_790;  // +0x790, 1 fn
+    u32 m_794;  // +0x794, 1 fn
+    f32 m_798;  // +0x798, 1 fn
+    f32 m_79c;  // +0x79c, 1 fn
+    u32 m_7a0;  // +0x7a0, 1 fn
+    u32 m_7a4;  // +0x7a4, 1 fn
+    f32 m_7a8;  // +0x7a8, 1 fn
+    f32 m_7ac;  // +0x7ac, 1 fn
+    u8 unk_7B0[0x11];
+    s8 m_7c1;  // +0x7c1, 3 fn
+    u8 m_7c2;  // +0x7c2, 2 fn
+    u8 m_7c3;  // +0x7c3, 2 fn
+};
+
+// 32-bit layout: at least 0x7c4 bytes (highest member seen); allocation sites disagree or are absent
+#endif

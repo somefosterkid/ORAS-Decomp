@@ -7,6 +7,7 @@ void Unk_main_vtable_005DDDFC::vf14() {
         switch (e->m_type) {
         case 0: break;
         case 1: e->m_item->vf5(); break;
+        case 2: case 3: case 4: break;
         }
     }
 }
@@ -18,6 +19,7 @@ void Unk_main_vtable_005DDDFC::vf20() {
         switch (e->m_type) {
         case 0: break;
         case 1: e->m_item->vf11(); break;
+        case 2: case 3: case 4: break;
         }
     }
 }
@@ -29,6 +31,7 @@ void Unk_main_vtable_005DDDFC::vf16() {
         switch (e->m_type) {
         case 0: break;
         case 1: e->m_item->vf7(); break;
+        case 2: case 3: case 4: break;
         }
     }
 }
@@ -40,6 +43,7 @@ void Unk_main_vtable_005DDDFC::vf18() {
         switch (e->m_type) {
         case 0: break;
         case 1: e->m_item->vf9(); break;
+        case 2: case 3: case 4: break;
         }
     }
 }

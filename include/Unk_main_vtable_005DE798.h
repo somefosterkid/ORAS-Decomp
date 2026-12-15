@@ -12,10 +12,16 @@ public:
     virtual u32 vf2(u32 count);
     virtual u32 vf3();
     virtual u32 vf4(u32 count);
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
 
     u8 m_04[0x0c];
     void* m_10;
-    u8 m_14[0x14];
+    u8 m_14[0x08];
+    void* m_1c;
+    u8 m_20[0x08];
     void* m_28;
     void* m_2c;
     u8 m_30[0x0c];

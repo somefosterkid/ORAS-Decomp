@@ -12,3 +12,4 @@ _ZTV24Unk_main_vtable_005DDD98 = code.bin:0x005DDD90
 _ZTV20Unk_main_Tag005DE818 = code.bin:0x005DEA00
 _ZTVN6netapp3pss16PssActionManagerE = code.bin:0x005E035C
 g_DllField_TypeInfo2B2D82 = code.bin:0x006172F0
+g_Unk_main_Instance0062B534 = code.bin:0x0062B534

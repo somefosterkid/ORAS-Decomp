@@ -1,0 +1,35 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLCONFIG_VTABLE_00004608_H
+#define INCLUDE_UNK_DLLCONFIG_VTABLE_00004608_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllConfig_vtable_00004608_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+};
+
+// module DllConfig; vtable of 2 slots
+class Unk_DllConfig_vtable_00004608 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    u8 unk_4[0x34];
+    Unk_DllConfig_vtable_00004608_Poly *m_38;  // +0x38, 1 fn, slots called 0x4
+    u8 unk_3C[0x144];
+    Unk_DllConfig_vtable_00004608_Poly *m_180;  // +0x180, 1 fn, slots called 0x4
+    u8 unk_184[0x14];
+    Unk_DllConfig_vtable_00004608_Poly *m_198;  // +0x198, 1 fn, slots called 0x18
+    Unk_DllConfig_vtable_00004608_Poly *m_19c;  // +0x19c, 1 fn, slots called 0x4
+    Unk_DllConfig_vtable_00004608_Poly *m_1a0;  // +0x1a0, 1 fn, slots called 0x4
+    Unk_DllConfig_vtable_00004608_Poly *m_1a4;  // +0x1a4, 1 fn, slots called 0x4
+};
+
+// 32-bit layout: at least 0x1a8 bytes (highest member seen); allocation sites disagree or are absent
+#endif

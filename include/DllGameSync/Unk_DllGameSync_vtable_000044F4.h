@@ -1,0 +1,87 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLGAMESYNC_VTABLE_000044F4_H
+#define INCLUDE_UNK_DLLGAMESYNC_VTABLE_000044F4_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllGameSync_vtable_000044F4_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+};
+
+// module DllGameSync; vtable of 21 slots
+// base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+class Unk_DllGameSync_vtable_000044F4 {
+public:
+    virtual ~Unk_DllGameSync_vtable_000044F4();  // slots 0,1
+    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
+    virtual void vf10();  // slot 10
+    virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
+    virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
+    virtual void vf13();  // slot 13
+    virtual void vf14();  // slot 14
+    virtual void vf15(u32 a1, u32 a2, u32 a3);  // slot 15 (parameters: lower bound from code)
+    virtual void vf16();  // slot 16
+    virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
+    virtual void vf18(u32 a1, u32 a2);  // slot 18 (parameters: lower bound from code)
+    virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
+    virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
+    u8 unk_4[0x28];
+    u32 m_2c;  // +0x2c, 2 fn
+    u8 unk_30[0x10];
+    Unk_DllGameSync_vtable_000044F4_Poly *m_40;  // +0x40, 5 fn, slots called 0x18
+    u8 unk_44[0x4];
+    u32 m_48;  // +0x48, 1 fn
+    u8 m_4c;  // +0x4c, 1 fn
+    u8 m_4d;  // +0x4d, 1 fn
+    u8 unk_4E[0x2];
+    u8 m_50;  // +0x50, 2 fn
+    u8 unk_51[0x3];
+    u32 m_54;  // +0x54, 1 fn
+    u8 m_58;  // +0x58, 1 fn
+    u8 m_59;  // +0x59, 5 fn
+    u8 unk_5A[0x62];
+    u8 m_bc;  // +0xbc, 4 fn
+    u8 unk_BD[0x2];
+    u8 m_bf;  // +0xbf, 1 fn
+    u32 m_c0;  // +0xc0, 1 fn
+    u32 m_c4;  // +0xc4, 2 fn
+    u8 m_c8;  // +0xc8, 1 fn
+    u8 unk_C9[0xf];
+    u8 m_d8;  // +0xd8, 1 fn
+    u8 m_d9;  // +0xd9, 2 fn
+    u8 unk_DA[0x2];
+    void * m_dc;  // +0xdc, 3 fn
+    u8 m_e0;  // +0xe0, 2 fn
+    u8 m_e1;  // +0xe1, 4 fn
+    u8 unk_E2[0x12];
+    Unk_DllGameSync_vtable_000044F4_Poly *m_f4;  // +0xf4, 1 fn, slots called 0x10
+    u32 m_f8;  // +0xf8, 1 fn
+    u32 m_fc;  // +0xfc, 1 fn
+    u32 m_100;  // +0x100, 1 fn
+    u8 m_104;  // +0x104, 3 fn
+    u8 unk_105[0x3];
+    u32 m_108;  // +0x108, 1 fn
+    u8 unk_10C[0x8];
+    Unk_DllGameSync_vtable_000044F4_Poly *m_114;  // +0x114, 5 fn, slots called 0x4
+    u8 unk_118[0x19];
+    u8 m_131;  // +0x131, 1 fn
+    u8 unk_132[0x6];
+    u32 m_138;  // +0x138, 3 fn
+};
+
+// 32-bit layout: at least 0x13c bytes (highest member seen); allocation sites disagree or are absent
+#endif
