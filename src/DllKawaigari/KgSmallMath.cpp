@@ -23,9 +23,3 @@ u32 f_DllKawaigari_00010904(u32 x)
 // 0x1FB80 (3x3 fixed-point multiply, loop kept by the game): not matched
 
 // 0x8C00 (byte table remap loop, 0x438 bytes downward): not matched (5 words, pointer form)
-
-//! DllKawaigari:0x000234DC f_DllKawaigari_000234DC
-int f_DllKawaigari_000234DC(int x) {
-    if (x < 0) return 0;
-    return 0x20;
-}
