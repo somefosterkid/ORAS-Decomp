@@ -9,7 +9,6 @@ struct Unk_DllBattle_Sink;
 void f_DllBattle_00000550(Unk_DllBattle_Child* child);
 void f_DllBattle_0005BB9C(Unk_DllBattle_Sink* sink);
 void f_DllBattle_0003B794(Unk_DllBattle_Sink* sink);
-void f_DllBattle_00039DF4(Unk_DllBattle_Sink* sink, u32 value);
 void f_DllBattle_0003EB90(Unk_DllBattle_Sink* sink, u32 value);
 
 // Objects with an optional child at a fixed slot, flushed into a sink.
@@ -38,27 +37,6 @@ struct Unk_DllBattle_Holder9B5E0 {
     Unk_DllBattle_Child* m_child;
     void flush(Unk_DllBattle_Sink* sink);
 };
-struct Unk_DllBattle_Holder9D4B4 {
-    u8 m_pad0[0xF4];
-    Unk_DllBattle_Child* m_child;
-    void flush(Unk_DllBattle_Sink* sink);
-};
-struct Unk_DllBattle_Holder9E758 {
-    u8 m_pad0[0xF4];
-    Unk_DllBattle_Child* m_child;
-    void flush(Unk_DllBattle_Sink* sink);
-};
-struct Unk_DllBattle_Holder9FA04 {
-    u8 m_pad0[0xE0];
-    Unk_DllBattle_Child* m_child;
-    void flush(Unk_DllBattle_Sink* sink);
-};
-struct Unk_DllBattle_Holder9CA04 {
-    u8 m_pad0[0xE4];
-    Unk_DllBattle_Child* m_child;
-    void flush(Unk_DllBattle_Sink* sink);
-};
-
 struct Unk_DllBattle_Holder9D4B4 {
     u8 m_pad0[0xF4];
     Unk_DllBattle_Child* m_child;
