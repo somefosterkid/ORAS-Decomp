@@ -88,3 +88,17 @@ u32 f_DllField_0008BBE4(const FieldGrid* g, const FieldVec3I* v)
     u32 a = (u8)(s32)(v->m_08 / g->m_0c);
     return a | (b << 8);
 }
+
+extern "C" FieldEntry12 data_DllField_000F17DC[0x43];
+
+//! DllField:0x00088E74 f_DllField_00088E74
+FieldEntry12* f_DllField_00088E74(u32 key)
+{
+    FieldEntry12* e = data_DllField_000F17DC;
+    for (u32 i = 0; i < 0x43; i++, e++) {
+        if (e->m_00 == key)
+            return e;
+    }
+    f_DllField_00000330(0, 0, 0);
+    return data_DllField_000F17DC;
+}

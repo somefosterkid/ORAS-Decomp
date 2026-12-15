@@ -3,14 +3,14 @@
 void sub_001E30B8(Unk_F36Sys3* obj, bool a, bool b);
 void sub_003FCAF8(void* obj, u16 a, u16 b, bool c);
 
-//! DllField:0x000950B4 f_DllField_000950B4
+// unmatched (r4/r5 regs): DllField:0x000950B4 f_DllField_000950B4
 u32 f_DllField_000950B4(void* self, u32* args)
 {
     sub_001E30B8(sub_003FE92C()->m_sys0C->m_obj64, args[1] != 0, args[2] != 0);
     return 0;
 }
 
-//! DllField:0x000962BC f_DllField_000962BC
+// unmatched (r4-r6 regs): DllField:0x000962BC f_DllField_000962BC
 u32 f_DllField_000962BC(void* self, u32* args)
 {
     u16 a = args[1];

@@ -121,4 +121,11 @@ struct FieldVec3I
     f32 m_08;
 };
 
+struct FieldEntry12
+{
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+};
+
 #endif
