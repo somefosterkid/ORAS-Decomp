@@ -289,4 +289,75 @@ struct Unk_main_0035744COb {
 };
 void sub_0035744C(Unk_main_0035744COb *o, void *x);
 
+class Unk_main_Vf5 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual u32 vf5();
+};
+class Unk_main_Vf3 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_main_Callback {
+    u8 m_unk0[0x28];
+    Unk_main_Vf3 *m_28;
+    u8 m_unk2c[0x44 - 0x2c];
+    void (*m_44)(void *, u32);
+    u32 m_48;
+    void *m_4c;
+    u8 m_50;
+};
+void sub_0036E57C(Unk_main_Callback *o);
+
+struct Unk_main_SubState {
+    u8 m_unk0[0x10];
+    u32 m_10;
+    u8 m_unk14[0x46 - 0x14];
+    u8 m_46;
+    u8 m_unk47;
+    u8 m_48;
+};
+struct Unk_main_Pair38 {
+    u8 m_unk0[0x38];
+    Unk_main_SubState *m_38[2];
+    u32 m_40;
+    u32 m_44;
+};
+extern "C" Unk_main_Pair38 *data_0062F830;
+void sub_00371518(u32 mode, u32 arg);
+
+void sub_00361A10(Unk_main_LytHolder *o, int row, u32 id, u32 v);
+
+struct Unk_main_Owner38 {
+    u8 m_unk0[0x38];
+    Unk_main_Deletable *m_38;
+};
+u32 sub_00361E68(Unk_main_Owner38 *o);
+struct Unk_main_OwnerC {
+    u8 m_unk0[0xc];
+    Unk_main_Deletable *m_c;
+};
+u32 sub_0036ECC4(Unk_main_OwnerC *o);
+
+struct Unk_main_00361660Obj {
+    u8 m_unk0[0x34];
+    Unk_main_Vf5 *m_34;
+    void *m_38;
+};
+u32 sub_00361660(Unk_main_00361660Obj *o);
+
+struct Unk_main_LytPaneD8 {
+    u8 m_unk0[0xd8];
+    u32 m_d8;
+    u32 m_dc;
+};
+void sub_00362828(Unk_main_LytHolder *o, int row, u32 id, const u32 *a, const u32 *b);
+
 #endif

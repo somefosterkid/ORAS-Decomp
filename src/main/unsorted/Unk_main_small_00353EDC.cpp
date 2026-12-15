@@ -451,3 +451,89 @@ void sub_0035744C(Unk_main_0035744COb *o, void *x) {
     u32 b = sub_0012FA94(x, 2);
     sub_0014D098(o->m_1c, x, 0, a, b);
 }
+
+extern u32 sub_003560F0(void *);
+extern u32 sub_00356324(void *);
+extern void sub_00355F38(void *, u32);
+extern u32 sub_0013F8DC(void *);
+extern void sub_00370D2C(Unk_main_SubState *, u32);
+extern Unk_main_LytPaneD8 *sub_004C8CE0(void *, u32);
+
+//! 0x0036E57C sub_0036E57C
+void sub_0036E57C(Unk_main_Callback *o) {
+    if (o->m_50 != 0)
+        o->m_28->vf3();
+    if (o->m_44 != 0)
+        o->m_44(o->m_4c, o->m_48);
+}
+
+//! 0x00371518 sub_00371518
+void sub_00371518(u32 mode, u32 arg) {
+    u32 m = mode;
+    Unk_main_Pair38 *g = data_0062F830;
+    if (m == 0 || m == 2)
+        sub_00370D2C(g->m_38[0], arg);
+    if (m == 1 || m == 2)
+        sub_00370D2C(g->m_38[1], arg);
+    g->m_40 = 0;
+    g->m_44 = 0;
+}
+
+//! 0x00361A10 sub_00361A10
+void sub_00361A10(Unk_main_LytHolder *o, int row, u32 id, u32 v) {
+    u32 i = id;
+    u32 vv = v;
+    Unk_main_LytPane *p = sub_004C9138(o->m_rows[row].m_pane, i);
+    if (p != 0) {
+        p->m_b7 = (p->m_b7 & 0xfe) | vv;
+        return;
+    }
+    sub_0014EA9C(0, 0, 0);
+}
+
+//! 0x00361E68 sub_00361E68
+u32 sub_00361E68(Unk_main_Owner38 *o) {
+    if (o->m_38 != 0) {
+        if (sub_003560F0(o->m_38) != 0)
+            return 0;
+        if (o->m_38 != 0)
+            o->m_38->vf1();
+        o->m_38 = 0;
+    }
+    return 1;
+}
+
+//! 0x0036ECC4 sub_0036ECC4
+u32 sub_0036ECC4(Unk_main_OwnerC *o) {
+    if (o->m_c != 0) {
+        if (sub_0013F8DC(o->m_c) != 0)
+            return 1;
+        if (o->m_c != 0) {
+            o->m_c->vf1();
+            o->m_c = 0;
+        }
+    }
+    return 0;
+}
+
+//! 0x00361660 sub_00361660
+u32 sub_00361660(Unk_main_00361660Obj *o) {
+    u32 v = o->m_34->vf5();
+    if (o->m_38 != 0 && sub_00356324(o->m_38) == 0)
+        sub_00355F38(o->m_38, v == 2);
+    return v;
+}
+
+//! 0x00362828 sub_00362828
+void sub_00362828(Unk_main_LytHolder *o, int row, u32 id, const u32 *a, const u32 *b) {
+    u32 i = id;
+    Unk_main_LytPaneD8 *p = sub_004C8CE0(o->m_rows[row].m_pane, i);
+    if (p != 0) {
+        u32 x = *a;
+        u32 y = *b;
+        p->m_d8 = x;
+        p->m_dc = y;
+        return;
+    }
+    sub_0014EA9C(0, 0, 0);
+}
