@@ -2967,6 +2967,7 @@ where,symbol,source,key
 0x0034BABC,sub_0034BABC,src/main/generated/tiny_002.cpp,d93b738fce8f641c
 0x0034CC14,sub_0034CC14,src/main/generated/tiny_002.cpp,95c7841fc836a7f8
 0x0034CC18,sub_0034CC18,src/main/generated/tiny_002.cpp,ae55711c2da83690
+0x0034CC1C,Unk_PadState::Poll,src/main/Unk_PadState.cpp,563dc5a98a600aa5
 0x0034D0F0,sub_main_0034D0F0,src/main/autoport/main_0034CEB8.cpp,a2b25112e9f01519
 0x0034D1C8,sub_main_0034D1C8,src/main/autoport/main_0034CF90.cpp,be08f7c27a1d4a6e
 0x0034D2E0,sub_0034D2E0,src/main/unsorted/UnkSmallHelpers2.cpp,160b4d4f31c07492
