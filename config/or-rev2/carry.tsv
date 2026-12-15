@@ -67,7 +67,7 @@ DllPssIconSelect	27	27	388	0	0	0	0
 DllPssMainMenu	17	17	320	0	0	0	0
 DllPssMessageWindow	14	14	232	0	0	0	0
 DllPssPlaySelect	17	17	232	0	0	0	0
-DllPssRuleSelect	27	25	448	0	2	0	0
+DllPssRuleSelect	27	26	504	0	1	0	0
 DllPuzzle	28	28	420	0	0	0	0
 DllRandomTrade	29	29	464	0	0	0	0
 DllReport	20	20	248	0	0	0	0
