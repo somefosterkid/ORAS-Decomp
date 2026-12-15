@@ -26,27 +26,25 @@ Unk_DllBattleVideoSave_vtable_00003320::~Unk_DllBattleVideoSave_vtable_00003320(
 //! DllBattleVideoSave:0x00001640 f_DllBattleVideoSave_00001640
 u32 Unk_DllBattleVideoSave_vtable_00003320::f_DllBattleVideoSave_00001640()
 {
-    u32 done = 0;
     switch (m_value50) {
     case 0:
-        if (f_DllBattleVideoSave_00001404()) {
-            if (m_value58) {
-                m_value50 = 1;
-            } else {
-                done = 1;
-            }
+        if (!f_DllBattleVideoSave_00001404()) {
+            return 0;
         }
-        break;
-    case 1:
-        if (f_DllBattleVideoSave_00000E5C()) {
-            done = 1;
+        if (m_value58) {
+            m_value50 = 1;
+            return 0;
         }
-        break;
-    }
-    if (done) {
         m_value50 = 0;
+        return 1;
+    case 1:
+        if (!f_DllBattleVideoSave_00000E5C()) {
+            return 0;
+        }
+        m_value50 = 0;
+        return 1;
     }
-    return done;
+    return 0;
 }
 
 // 16BC still differs: the game keeps a zero in r5 across the call to 0x370 (push r4-r6)
@@ -82,6 +80,34 @@ u32 Unk_DllBattleVideoSave_vtable_00003320::f_DllBattleVideoSave_0000198C()
         }
         break;
     case 1:
+        if (f_DllBattleVideoSave_000016BC()) {
+            m_value50 = 0;
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
+//! DllBattleVideoSave:0x00001880 f_DllBattleVideoSave_00001880
+u32 Unk_DllBattleVideoSave_vtable_00003320::f_DllBattleVideoSave_00001880()
+{
+    switch (m_value50) {
+    case 0:
+        if (f_DllBattleVideoSave_0000173C()) {
+            if (m_value58) {
+                m_value50 = 1;
+            } else {
+                m_value50 = 2;
+            }
+        }
+        break;
+    case 1:
+        if (f_DllBattleVideoSave_00000E5C()) {
+            m_value50 = 2;
+        }
+        break;
+    case 2:
         if (f_DllBattleVideoSave_000016BC()) {
             m_value50 = 0;
             return 1;

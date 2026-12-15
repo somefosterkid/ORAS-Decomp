@@ -67,6 +67,8 @@ struct Unk_DllBattleVideoSave_vtable_00003320 : Unk_DllBattleVideoSave_vtable_00
     u8 m_value69;
     u32 f_DllBattleVideoSave_00001404();
     u32 f_DllBattleVideoSave_00000E5C();
+    u32 f_DllBattleVideoSave_0000173C();
+    u32 f_DllBattleVideoSave_00001880();
     u32 f_DllBattleVideoSave_00001640();
     u32 f_DllBattleVideoSave_000016BC();
     u32 f_DllBattleVideoSave_0000198C();
