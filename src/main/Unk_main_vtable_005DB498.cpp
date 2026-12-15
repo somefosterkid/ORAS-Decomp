@@ -19,7 +19,6 @@ void Unk_main_vtable_005DB498::vf5() {
         m_c->vf5();
         return;
     }
-    __nop();
     sub_0017A428();
 }
 
