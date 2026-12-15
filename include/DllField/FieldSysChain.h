@@ -39,13 +39,17 @@ class FieldMgr100 {
 public:
     u8 m_unk00[0xAA0];
     FieldMgrAA0* m_AA0;
+    u8 m_unkAA4[0xBC0 - 0xAA4];
+    void* m_BC0;
 };
 
 class FieldMgr48 {
 public:
     u8 m_unk00[0x100];
     FieldMgr100* m_100;
-    u8 m_unk104[0x19C - 0x104];
+    u8 m_unk104[0x170 - 0x104];
+    void* m_170;
+    u8 m_unk174[0x19C - 0x174];
     void* m_19C;
 };
 
