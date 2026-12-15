@@ -524,15 +524,15 @@ u32 sub_00361660(Unk_main_00361660Obj *o) {
     return v;
 }
 
+// 0x00362828: differs by 3 words (r4/r5 roles), left unmatched
 //! 0x00362828 sub_00362828
 void sub_00362828(Unk_main_LytHolder *o, int row, u32 id, const u32 *a, const u32 *b) {
     u32 i = id;
+    const u32 *bb = b;
     Unk_main_LytPaneD8 *p = sub_004C8CE0(o->m_rows[row].m_pane, i);
     if (p != 0) {
-        u32 x = *a;
-        u32 y = *b;
-        p->m_d8 = x;
-        p->m_dc = y;
+        p->m_d8 = *a;
+        p->m_dc = *bb;
         return;
     }
     sub_0014EA9C(0, 0, 0);
