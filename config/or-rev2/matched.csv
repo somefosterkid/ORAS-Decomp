@@ -4844,6 +4844,7 @@ where,symbol,source,key
 0x00441E48,sub_00441E48,src/main/generated/tiny_004.cpp,a13fa5691817d869
 0x00441E4C,sub_00441E4C,src/main/generated/tiny_004.cpp,e0ccf87ff87ed43d
 0x00441E50,sub_00441E50,src/main/generated/tiny_004.cpp,e736d67e129c94b7
+0x00441FCC,sub_00441FCC,src/main/unsorted/Unk_EntryTableUse.cpp,2538ff27feaaf4ac
 0x00442078,Unk_main_vtable_005E04E4D0Ev,src/main/unsorted/Structors.cpp,68c473c978e6b8c6
 0x00442088,Unk_main_vtable_005E04E4D2Ev,src/main/unsorted/Structors.cpp,5e715deaf9761837
 0x00442304,Unk_main_vtable_005E04F4D0Ev,src/main/unsorted/Structors.cpp,c17ecc53eaa3f518
