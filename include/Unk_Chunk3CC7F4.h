@@ -1,0 +1,89 @@
+#ifndef UNK_CHUNK3CC7F4_H
+#define UNK_CHUNK3CC7F4_H
+
+#include "types.h"
+#include "Vec3.h"
+
+// Small guessed layouts used by the tiny accessors around code.bin 0x003CC7F4.
+
+struct Unk_Mode05 {
+    u8 pad_00[0x05];
+    u8 m_05;
+};
+
+struct Unk_Quad40 {
+    u8 pad_00[0x40];
+    u16 m_40;
+    u16 m_42;
+    u16 m_44;
+    u16 m_46;
+};
+
+struct Unk_Flags04 {
+    u32 m_00;
+    u32 m_04;
+};
+
+struct Unk_Short08 {
+    u8 pad_00[0x08];
+    u16 m_08;
+};
+
+struct Unk_Short128 {
+    u8 pad_00[0x120];
+    Unk_Short08 m_120;
+};
+
+struct Unk_Byte01 {
+    u8 m_00;
+    u8 m_01;
+};
+
+struct Unk_Ptr17C {
+    u8 pad_00[0x17C];
+    Unk_Byte01* m_17C;
+};
+
+struct Unk_Deep18 {
+    u8 pad_00[0x18];
+    u32 m_18;
+};
+
+struct Unk_Deep1E4 {
+    u8 pad_00[0x1E4];
+    Unk_Deep18* m_1E4;
+};
+
+struct Unk_Deep1C {
+    u8 pad_00[0x1C];
+    Unk_Deep1E4* m_1C;
+};
+
+struct Unk_Clear19 {
+    u8 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0C;
+    u32 m_10;
+    u32 m_14;
+    u8 m_18;
+};
+
+struct Unk_UnitX {
+    f32 m_00;
+    f32 m_04;
+    f32 m_08;
+};
+
+struct Unk_FloatPairFlag {
+    f32 m_00;
+    f32 m_04;
+    u8 m_08;
+};
+
+struct Unk_Vec12C {
+    u8 pad_00[0x12C];
+    Vec3 m_12C;
+};
+
+#endif
