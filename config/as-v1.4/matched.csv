@@ -3296,6 +3296,8 @@ where,symbol,source,key
 0x003729B4,_ZN3gfl3grp3g3d10H3dCommand13WriteCommand1Ejjjj,src/main/gfl/grp/g3d/H3dCommand.cpp,322701cf9c84d33d
 0x003729D4,_ZN3gfl3grp3g3d10H3dCommand10EndCommandEv,src/main/gfl/grp/g3d/H3dCommand.cpp,df307e3f8d385d98
 0x00372A5C,_ZN3gfl3grp3g3d10H3dCommand10SetEnabledEb,src/main/gfl/grp/g3d/H3dCommand.cpp,ad100b243e4f3d0d
+0x00372A78,Unk_main_vtable_005DD9E4D0Ev,src/main/unsorted/Unk_main_vtable_005DD9E4.cpp,3b2cbdc12a9df0b4
+0x00372AC4,Unk_main_vtable_005DD9E4D1Ev,src/main/unsorted/Unk_main_vtable_005DD9E4.cpp,20b2cee819de2368
 0x00372B0C,sub_00372B0C,src/main/generated/tiny_002.cpp,652be4e0e7110344
 0x00372C10,sub_00372C10,src/main/generated/tiny_002.cpp,ebff1de5018d0360
 0x003742EC,Unk_main_vtable_005DDA0CD1Ev,src/main/unsorted/Unk_main_vtable_005DDA0C.cpp,faf39b8dbdb72d6a
