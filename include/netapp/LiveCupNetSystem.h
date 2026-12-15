@@ -46,6 +46,7 @@ struct NetSystem {
     void SetFlag1F();
     void SetFlag20();
     bool ReturnTrue1();
+    void OnReceive(void* data, u32 kind, u32 sender);
 };
 
 void DeleteLiveCupNetSystem(void* obj);
