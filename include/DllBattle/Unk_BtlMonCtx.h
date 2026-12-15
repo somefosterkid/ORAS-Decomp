@@ -11,3 +11,15 @@ struct Btl_Mon {
 struct Btl_MonCtx {
     Btl_Mon* f_DllBattle_00058C4C(u32 monId);
 };
+
+// Record holding a u16 at 0x38 (guessed).
+struct Btl_Rec38 {
+    u8 m_unk00[0x38];
+    u16 m_38;
+};
+
+// Command record built by f_DllBattle_0006FCC0 (guessed).
+struct Btl_Cmd {
+    u8 m_unk00[4];
+    u8 m_04;
+};
