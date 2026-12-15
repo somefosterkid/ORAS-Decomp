@@ -155,3 +155,82 @@ bool Unk_DllBattle_Cmd::StepF604(int *seq, const u32 *args) {
     }
     return false;
 }
+
+//! DllBattle:0x000089D4 _ZN17Unk_DllBattle_Cmd8Step89D4EPi
+bool Unk_DllBattle_Cmd::Step89D4(int *seq) {
+    switch (*seq) {
+    case 0:
+        f_DllBattle_0007C6A0(m_target, 2);
+        ++*seq;
+        break;
+    case 1:
+        if (f_DllBattle_0007C68C(m_target)) return true;
+        break;
+    }
+    return false;
+}
+
+//! DllBattle:0x000092A8 _ZN17Unk_DllBattle_Cmd8Step92A8EPi
+bool Unk_DllBattle_Cmd::Step92A8(int *seq) {
+    if (m_target) {
+        switch (*seq) {
+        case 0:
+            f_DllBattle_0007C6A0(m_target, 2);
+            ++*seq;
+            break;
+        case 1:
+            if (f_DllBattle_0007C68C(m_target)) return true;
+            break;
+        }
+        return false;
+    }
+    return true;
+}
+
+//! DllBattle:0x000086E4 _ZN17Unk_DllBattle_Cmd8Step86E4EPiPKj
+bool Unk_DllBattle_Cmd::Step86E4(int *seq, const u32 *args) {
+    switch (*seq) {
+    case 0: {
+        u32 o = f_DllBattle_0007969C(m_ctx, m_table, (u8)args[0]);
+        f_DllBattle_0003F064(m_target, o);
+        ++*seq;
+        break;
+    }
+    case 1:
+        if (f_DllBattle_0003DD10(m_target)) return true;
+        break;
+    }
+    return false;
+}
+
+//! DllBattle:0x00009B54 _ZN17Unk_DllBattle_Cmd8Step9B54EPiPKj
+bool Unk_DllBattle_Cmd::Step9B54(int *seq, const u32 *args) {
+    switch (*seq) {
+    case 0: {
+        u32 o = f_DllBattle_0007969C(m_ctx, m_table, (u8)args[0]);
+        f_DllBattle_000786B8(m_target, o);
+        ++*seq;
+        break;
+    }
+    case 1:
+        if (f_DllBattle_00078580(m_target)) return true;
+        break;
+    }
+    return false;
+}
+
+//! DllBattle:0x0000B050 _ZN17Unk_DllBattle_Cmd8StepB050EPiPKj
+bool Unk_DllBattle_Cmd::StepB050(int *seq, const u32 *args) {
+    switch (*seq) {
+    case 0: {
+        Unk_DllBattle_Obj2 *p = f_DllBattle_00078E88(m_ctx, (u8)args[0]);
+        f_DllBattle_000456E8(m_target, p, (u16)args[1]);
+        ++*seq;
+        break;
+    }
+    case 1:
+        if (f_DllBattle_00043C7C(m_target)) return true;
+        break;
+    }
+    return false;
+}

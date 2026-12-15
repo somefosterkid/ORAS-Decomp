@@ -9,6 +9,14 @@ struct Unk_DllBattle_Ctx;
 struct Unk_DllBattle_Target;
 struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_Obj2;
+void f_DllBattle_0007C6A0(Unk_DllBattle_Target *p, u32 v);
+bool f_DllBattle_0007C68C(Unk_DllBattle_Target *p);
+void f_DllBattle_0003F064(Unk_DllBattle_Target *p, u32 o);
+bool f_DllBattle_0003DD10(Unk_DllBattle_Target *p);
+void f_DllBattle_000456E8(Unk_DllBattle_Target *p, Unk_DllBattle_Obj2 *o, u16 v);
+bool f_DllBattle_00043C7C(Unk_DllBattle_Target *p);
+void f_DllBattle_0007AFE8(Unk_DllBattle_Target *p, u16 a, u32 o, u8 b);
+bool f_DllBattle_0007AFCC(Unk_DllBattle_Target *p);
 void f_DllBattle_00041914(Unk_DllBattle_Target *p);
 bool f_DllBattle_0003F584(Unk_DllBattle_Target *p);
 u32 f_DllBattle_0007969C(Unk_DllBattle_Ctx *c, Unk_DllBattle_SlotTable *t, u32 i);
@@ -63,6 +71,11 @@ public:
     Unk_DllBattle_Target *m_target;
 
     bool StepC4D8(int *seq);
+    bool Step89D4(int *seq);
+    bool Step92A8(int *seq);
+    bool Step86E4(int *seq, const u32 *args);
+    bool Step9B54(int *seq, const u32 *args);
+    bool StepB050(int *seq, const u32 *args);
     bool Step7360(int *seq, const u32 *args);
     bool Step8958(int *seq, const u32 *args);
     bool Step9ADC(int *seq, const u32 *args);
