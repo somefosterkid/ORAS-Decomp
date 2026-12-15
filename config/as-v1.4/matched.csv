@@ -2261,6 +2261,7 @@ where,symbol,source,key
 0x002EFBA0,sub_002EFBA0,src/main/unsorted/sub_002EFBA0.cpp,45df556e9eab9232
 0x002F0840,_ZN2nw3gfx9ModelStub11SetSkeletonEPv,src/main/nw/gfx/NwGfx.cpp,92eb39a4932af4a9
 0x002F0860,sub_002F0860,src/main/generated/tiny_002.cpp,367953e07b054b9b
+0x002F3E5C,_ZN24Unk_main_vtable_005DB638D1Ev,src/main/unsorted/Unk_main_vtable_005DB638_g6w117.cpp,b458e4defe6616e7
 0x002F621C,sub_002F621C,src/main/generated/tiny_002.cpp,5e7c8d377d361b1e
 0x002F6220,sub_002F6220,src/main/generated/tiny_002.cpp,af55b068b7120158
 0x002F75F0,sub_002F75F0,src/main/generated/tiny_002.cpp,9cec737c154a4db9
