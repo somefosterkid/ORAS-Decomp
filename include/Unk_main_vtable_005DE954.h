@@ -1,16 +1,18 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_MAIN_VTABLE_005DE954_H
-#define INCLUDE_UNK_MAIN_VTABLE_005DE954_H
-
+#pragma once
 #include "types.h"
 
-
-// module code.bin; vtable of 2 slots
-class Unk_main_vtable_005DE954 {
-public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+// A base class and a derived class that registers itself as the current instance.
+struct Unk_main_Base_003BD3B0 {
+    virtual ~Unk_main_Base_003BD3B0();
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
-#endif
+struct Unk_main_Instance0062B534 {
+    u32 m_value0;
+    void* m_current;
+};
+extern Unk_main_Instance0062B534 g_Unk_main_Instance0062B534;
+
+struct Unk_main_vtable_005DE954 : Unk_main_Base_003BD3B0 {
+    virtual ~Unk_main_vtable_005DE954();
+};
+

@@ -1,17 +1,17 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_MAIN_VTABLE_005DEBD8_H
-#define INCLUDE_UNK_MAIN_VTABLE_005DEBD8_H
+#ifndef UNK_MAIN_VTABLE_005DEBD8_H
+#define UNK_MAIN_VTABLE_005DEBD8_H
 
 #include "types.h"
 
+// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
+// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
+// from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
-// module code.bin; vtable of 2 slots
-class Unk_main_vtable_005DEBD8 {
-public:
-    virtual ~Unk_main_vtable_005DEBD8();  // slots 0,1
+struct Unk_main_vtable_005DEBD8 {
+    virtual ~Unk_main_vtable_005DEBD8();   // slots 0 and 1
+
     u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
+    u32 m_10;   // +0x10 [ldr]
 };
 
-// 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -1,34 +1,27 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_MAIN_VTABLE_005DB9F0_H
-#define INCLUDE_UNK_MAIN_VTABLE_005DB9F0_H
+#ifndef UNK_MAIN_VTABLE_005DB9F0_H
+#define UNK_MAIN_VTABLE_005DB9F0_H
 
 #include "types.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DB9F0_Poly {
-    virtual void vf0();
-    virtual void vf1();
+// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
+// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
+// from what the code does with them (loaded and dereferenced; the class of the function called with it).
+
+struct Unk_main_vtable_005DB9F0 {
+    virtual ~Unk_main_vtable_005DB9F0();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual bool vf6();
+
+    u32 m_4;   // +0x4 [ldr,str]
+    void* m_8;   // +0x8 [ldr,ldrb,strb]
+    f32 m_c;   // +0xc [vf]
+    f32 m_10;   // +0x10 [vf]
+    f32 m_14;   // +0x14 [vf]
+    f32 m_18;   // +0x18 [vf]
+    u32 m_1c;   // +0x1c [ldr,str]
 };
 
-// module code.bin; vtable of 7 slots
-class Unk_main_vtable_005DB9F0 {
-public:
-    virtual ~Unk_main_vtable_005DB9F0();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    Unk_main_vtable_005DB9F0_Poly *m_4;  // +0x4, 2 fn, slots called 0xc
-    u8 m_8;  // +0x8, 1 fn
-    u8 m_9;  // +0x9, 2 fn
-    u8 unk_A[0xa];
-    f32 m_14;  // +0x14, 1 fn
-    f32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 5 fn
-};
-
-// 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent
 #endif

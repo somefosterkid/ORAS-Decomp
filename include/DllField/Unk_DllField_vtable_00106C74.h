@@ -1,19 +1,18 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00106C74_H
-#define INCLUDE_UNK_DLLFIELD_VTABLE_00106C74_H
+#ifndef UNK_DLLFIELD_VTABLE_00106C74_H
+#define UNK_DLLFIELD_VTABLE_00106C74_H
 
 #include "types.h"
 
+// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
+// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
+// from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
-// module DllField; vtable of 2 slots
-class Unk_DllField_vtable_00106C74 {
-public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+struct Unk_DllField_vtable_00106C74 {
+    virtual ~Unk_DllField_vtable_00106C74();   // slots 0 and 1
+
     u8 unk_4[0x44];
-    u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
+    u32 m_48;   // +0x48 [str]
+    u32 m_4c;   // +0x4c [str]
 };
 
-// 32-bit layout: at least 0x50 bytes (highest member seen); allocation sites disagree or are absent
 #endif

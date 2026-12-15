@@ -12,6 +12,8 @@ struct Unk_Global_00612A50 {
 class Unk_main_vtable_005D5F28 {
 public:
     virtual ~Unk_main_vtable_005D5F28();
+    virtual void vf2();
+    virtual void vf3();
 };
 
 #endif

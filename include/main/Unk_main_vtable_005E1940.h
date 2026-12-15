@@ -68,12 +68,14 @@ public:
 
     u8 unk_0[8];
     Unk_main_005E17F0_Info* m_info8;
-    u8 unk_C[0xC];
+    u8 unk_C[8];
+    s32 m_value14;
     u32 m_flags18;
     u32 m_valid1C;
     u32 m_index20;
     u8 m_buffer24[0x40];
-    u8 unk_64[8];
+    u32 m_value64;
+    u32 m_value68;
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E1940_Slot m_slots78[14];

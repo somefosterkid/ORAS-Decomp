@@ -7,7 +7,20 @@
 // Shared state the town map objects read: a base pointer at +0, a table at +0x120, a word at +0x1F0.
 struct TownmapShared {
     u8* m_base;
-    u8 unk_04[0x11C];
+    void* m_4;  // +0x4: width from 5 function(s)
+    u8 unk_8[0x10];
+    void* m_18;  // +0x18: width from 5 function(s)
+    void* m_1c;  // +0x1c: width from 4 function(s)
+    u32 m_20;  // +0x20: width from 1 function(s)
+    u32 m_24;  // +0x24: width from 1 function(s)
+    f32 m_28;  // +0x28: width from 1 function(s)
+    u8 unk_2C[0xc];
+    u8 m_38;  // +0x38: width from 3 function(s)
+    u8 unk_39[0xf];
+    u8 m_48;  // +0x48: width from 1 function(s)
+    u8 unk_49[0x17];
+    u8 m_60;  // +0x60: width from 1 function(s)
+    u8 unk_61[0xbf];
     u8 m_table[0xD0];
     u32 m_1F0;
 };
@@ -59,14 +72,19 @@ struct Unk_DllTownmap_vtable_0000F168 {
     u32 m_54;
     u32 m_58;
     u8 m_5C;
-    u8 unk_5D[0xF];
+    u8 unk_5D[0x3];
+    u8 m_60;  // +0x60: width from 1 function(s)
+    u8 unk_61[0xb];
     u8 m_6C;
     static const StepFn s_steps[];
 };
 
 // the host's +0x1C points at the shared state
 struct TownmapHost {
-    u8 unk_00[0x1C];
+    void* m_0;  // +0x0: width from 3 function(s)
+    void* m_4;  // +0x4: width from 5 function(s)
+    u8 unk_8[0x10];
+    void* m_18;  // +0x18: width from 5 function(s)
     TownmapShared* m_shared;
 };
 TownmapHost* sub_001E7CDC(void* a0);

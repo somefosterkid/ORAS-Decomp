@@ -1,21 +1,32 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_DLLWAZAOBOE_VTABLE_00007AE0_H
-#define INCLUDE_UNK_DLLWAZAOBOE_VTABLE_00007AE0_H
+#ifndef DLLWAZAOBOE_UNK_DLLWAZAOBOE_VTABLE_00007AE0_H
+#define DLLWAZAOBOE_UNK_DLLWAZAOBOE_VTABLE_00007AE0_H
 
 #include "types.h"
 
+void f_DllWazaOboe_000008B0(void* allocation);
 
-// module DllWazaOboe; vtable of 6 slots
-class Unk_DllWazaOboe_vtable_00007AE0 {
-public:
-    virtual ~Unk_DllWazaOboe_vtable_00007AE0();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x10];
-    u32 m_14;  // +0x14, 4 fn
+// Names are guesses; only the offsets and slots are the game's.
+// The base: its destructor frees the allocation at +0x14.
+struct Unk_DllWazaOboe_vtable_00007AE0 {
+    Unk_DllWazaOboe_vtable_00007AE0();
+    virtual ~Unk_DllWazaOboe_vtable_00007AE0() {
+        if (m_allocation) {
+            f_DllWazaOboe_000008B0(m_allocation);
+            m_allocation = 0;
+        }
+    }
+    virtual void vf2() = 0;
+    virtual void vf3() = 0;
+    virtual void vf4() {}
+    virtual void vf5() = 0;
+    u32 m_phase;        // +0x04 step state of the task (switch in vf3/vf5)
+    u8 m_value8;
+    u8 unk_9[3];
+    u32 m_valueC;
+    u32 m_value10;
+    void* m_allocation; // +0x14
+    u32 m_value18;
+    u32 m_value1C;
 };
 
-// 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
 #endif

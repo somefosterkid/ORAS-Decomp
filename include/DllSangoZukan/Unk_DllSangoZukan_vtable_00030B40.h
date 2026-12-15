@@ -17,7 +17,18 @@ struct Unk_DllSangoZukan_Cursor {   // +0x21C: 0x14 bytes
     u32* m_c;   // -> +0x214
 };
 struct Unk_DllSangoZukan_ListObj {  // +0x19A0: 0x80 bytes
-    u8 unk_00[0x2C];
+    u32 m_0;  // +0x0: width from 3 function(s)
+    u8 m_4;  // +0x4: width from 10 function(s)
+    u8 unk_5[0x3];
+    void* m_8;  // +0x8: width from 2 function(s)
+    u32 m_c;  // +0xc: width from 2 function(s)
+    u32 m_10;  // +0x10: width from 2 function(s)
+    u32 m_14;  // +0x14: width from 2 function(s)
+    void* m_18;  // +0x18: width from 5 function(s)
+    u32 m_1c;  // +0x1c: width from 2 function(s)
+    u32 m_20;  // +0x20: width from 1 function(s)
+    u32 m_24;  // +0x24: width from 3 function(s)
+    u32 m_28;  // +0x28: width from 3 function(s)
     u16* m_2c;  // -> +0x19A4
     u16* m_30;  // -> +0x19A6
 };
@@ -63,7 +74,11 @@ public:
     void* m_unk3c;
     void* m_unk40;
     void* m_unk44;
-    u8 unk_48[0x5C - 0x48];
+    u32 m_48;  // +0x48: width from 2 function(s)
+    u8 unk_4C[0x4];
+    u32 m_50;  // +0x50: width from 3 function(s)
+    u32 m_54;  // +0x54: width from 1 function(s)
+    u32 m_58;  // +0x58: width from 1 function(s)
     u32 m_copy5c[8];                           // +0x5C..+0x78: eight words copied from ctx +0xBD4..+0xBF0
     u8 unk_7C[0x200 - 0x7C - 4];
     u32 m_unk1fc;
@@ -76,7 +91,22 @@ public:
     u32 m_unk218;
     Unk_DllSangoZukan_Cursor* m_cursor;        // +0x21C
     u32 m_unk220;
-    u8 unk_224[0x284 - 0x224];
+    u32 m_224;  // +0x224: width from 1 function(s)
+    f32 m_228;  // +0x228: width from 1 function(s)
+    f32 m_22c;  // +0x22c: width from 1 function(s)
+    u32 m_230;  // +0x230: width from 1 function(s)
+    f32 m_234;  // +0x234: width from 1 function(s)
+    u8 unk_238[0xc];
+    u32 m_244;  // +0x244: width from 1 function(s)
+    u32 m_248;  // +0x248: width from 1 function(s)
+    u32 m_24c;  // +0x24c: width from 1 function(s)
+    u32 m_250;  // +0x250: width from 1 function(s)
+    f32 m_254;  // +0x254: width from 1 function(s)
+    f32 m_258;  // +0x258: width from 1 function(s)
+    u32 m_25c;  // +0x25c: width from 1 function(s)
+    u32 m_260;  // +0x260: width from 1 function(s)
+    f32 m_264;  // +0x264: width from 1 function(s)
+    u8 unk_268[0x1c];
     s32 m_unk284;
     s16 m_entries288[1];                       // +0x288: s16 table
     u8 unk_28A[0xDF4 - 0x28A];

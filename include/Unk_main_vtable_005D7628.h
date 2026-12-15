@@ -1,32 +1,25 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_MAIN_VTABLE_005D7628_H
-#define INCLUDE_UNK_MAIN_VTABLE_005D7628_H
+#ifndef UNK_MAIN_VTABLE_005D7628_H
+#define UNK_MAIN_VTABLE_005D7628_H
 
 #include "types.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005D7628_Poly {
-    virtual void vf0();
-    virtual void vf1();
-};
+// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
+// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
+// from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
-// module code.bin; vtable of 6 slots
-class Unk_main_vtable_005D7628 {
-public:
-    virtual ~Unk_main_vtable_005D7628();  // slots 0,1
-    virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
-    u8 unk_4[0x10];
-    void * m_14;  // +0x14, 2 fn
+struct Unk_main_vtable_005D7628 {
+    virtual ~Unk_main_vtable_005D7628();   // slots 0 and 1
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+
+    u8 unk_4[0x4];
+    u8 m_8;   // +0x8 [ldrb,strb]
+    u8 unk_9[0xb];
+    u32 m_14;   // +0x14 [ldr]
     u8 unk_18[0x10];
-    Unk_main_vtable_005D7628_Poly *m_28;  // +0x28, 3 fn, slots called 0x4
-    u8 unk_2C[0x16c];
-    void * m_198;  // +0x198, 1 fn
-    u8 unk_19C[0x178];
-    u32 m_314;  // +0x314, 1 fn
+    u32 m_28;   // +0x28 [ldr,str]
 };
 
-// 32-bit layout: at least 0x318 bytes (highest member seen); allocation sites disagree or are absent
 #endif

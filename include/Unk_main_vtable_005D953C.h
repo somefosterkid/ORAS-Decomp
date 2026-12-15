@@ -1,66 +1,46 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_MAIN_VTABLE_005D953C_H
-#define INCLUDE_UNK_MAIN_VTABLE_005D953C_H
+#ifndef UNK_MAIN_VTABLE_005D953C_H
+#define UNK_MAIN_VTABLE_005D953C_H
 
 #include "types.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005D953C_Poly {
-    virtual void vf0();
-    virtual void vf1();
+// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
+// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
+// from what the code does with them (loaded and dereferenced; the class of the function called with it).
+// Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005D5F88, Unk_main_vtable_005D62C0
+
+struct Unk_main_vtable_005D953C {
+    virtual ~Unk_main_vtable_005D953C();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+
+    void* m_4;   // +0x4 [ldr]
+    u8 unk_8[0x38];
+    void* m_40;   // +0x40 [ldr,str]
 };
 
-// module code.bin; vtable of 29 slots
-// base object Unk_main_vtable_005DAC48 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_main_vtable_005D953C {
-public:
-    virtual ~Unk_main_vtable_005D953C();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13();  // slot 13
-    virtual void vf14();  // slot 14
-    virtual void vf15();  // slot 15
-    virtual void vf16();  // slot 16
-    virtual void vf17();  // slot 17
-    virtual void vf18();  // slot 18
-    virtual void vf19();  // slot 19
-    virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
-    virtual void vf21();  // slot 21
-    virtual void vf22();  // slot 22
-    virtual void vf23();  // slot 23
-    virtual void vf24();  // slot 24
-    virtual void vf25();  // slot 25
-    virtual void vf26();  // slot 26
-    virtual void vf27();  // slot 27
-    virtual void vf28();  // slot 28
-    u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x8];
-    u16 m_14;  // +0x14, 3 fn
-    u8 unk_16[0x2];
-    u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0xc];
-    Unk_main_vtable_005D953C_Poly *m_28;  // +0x28, 2 fn, slots called 0x14,0x18
-    u32 m_2c;  // +0x2c, 2 fn
-    u8 unk_30[0x10];
-    Unk_main_vtable_005D953C_Poly *m_40;  // +0x40, 3 fn, slots called 0x4
-    u8 unk_44[0x64];
-    u32 m_a8;  // +0xa8, 1 fn
-};
-
-// 32-bit layout: at least 0xac bytes (highest member seen); allocation sites disagree or are absent
 #endif

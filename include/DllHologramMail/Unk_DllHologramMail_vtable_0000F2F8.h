@@ -1,28 +1,29 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F2F8_H
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F2F8_H
 
 #include "types.h"
 
+// Unk_DllHologramMail_vtable_0000F2F8 (module DllHologramMail, as-rev2 vtable): generated from the code of its 15 vtable slots and its constructor/destructor.
+// Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
-// module DllHologramMail; vtable of 15 slots
 class Unk_DllHologramMail_vtable_0000F2F8 {
 public:
-    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual ~Unk_DllHologramMail_vtable_0000F2F8();  // slots 8,9
-    virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13();  // slot 13
-    virtual void vf14();  // slot 14
+    Unk_DllHologramMail_vtable_0000F2F8();  // constructor, DllHologramMail:0000116C
+    virtual void vf0(u32 a1);  // slot 0, DllHologramMail:0000AC14; parameters: lower bound from its code
+    virtual void vf1();  // slot 1, DllHologramMail:00007FC4
+    virtual void vf2();  // slot 2, DllHologramMail:0000B8B0
+    virtual void vf3();  // slot 3, DllHologramMail:0000B8F4
+    virtual void vf4();  // slot 4, DllHologramMail:0000B89C
+    virtual void vf5();  // slot 5, DllHologramMail:0000B88C
+    virtual void vf6();  // slot 6, DllHologramMail:00008F58
+    virtual void vf7();  // slot 7, DllHologramMail:0000B8DC
+    virtual ~Unk_DllHologramMail_vtable_0000F2F8();  // slots 8,9 (D1,D0), DllHologramMail:0000B958
+    virtual void vf10();  // slot 10, DllHologramMail:0000B8D8
+    virtual void vf11();  // slot 11, DllHologramMail:0000B8AC
+    virtual void vf12(u32 a1);  // slot 12, DllHologramMail:0000A950; parameters: lower bound from its code
+    virtual void vf13();  // slot 13, DllHologramMail:0000B870
+    virtual void vf14();  // slot 14, DllHologramMail:0000B2EC
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit build: the object is at least 0x4 bytes (highest member seen).
 #endif

@@ -1,11 +1,13 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLSPARRING_VTABLE_00019188_H
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_00019188_H
 
 #include "types.h"
-#include "DllSparring/Unk_DllSparring_vtable_00019378.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
+// Unk_DllSparring_vtable_00019188 (module DllSparring, as-rev2 vtable): generated from the code of its 18 vtable slots and its constructor/destructor.
+// Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
+
+// Polymorphic helper object reached through members of Unk_DllSparring_vtable_00019188: only the slot offsets seen called are known
+// (members typed with it are assumed to share one base class).
 struct Unk_DllSparring_vtable_00019188_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -48,42 +50,38 @@ struct Unk_DllSparring_vtable_00019188_Poly {
     virtual void vf38();
 };
 
-// module DllSparring; vtable of 18 slots
 class Unk_DllSparring_vtable_00019188 {
 public:
-    virtual ~Unk_DllSparring_vtable_00019188();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
-    virtual void vf11();  // slot 11
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13(u32 a1, f32 f0);  // slot 13 (parameters: lower bound from code)
-    virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
-    virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
-    virtual void vf16();  // slot 16
-    virtual void vf17();  // slot 17
-    s8 m_4;  // +0x4, 2 fn
-    u8 unk_5[0x3];
+    Unk_DllSparring_vtable_00019188();  // constructor, DllSparring:00000EFC
+    virtual ~Unk_DllSparring_vtable_00019188();  // slots 0,1 (D1,D0), DllSparring:0001198C
+    virtual void vf2();  // slot 2, DllSparring:00011844
+    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3, DllSparring:00011800; parameters: lower bound from its code
+    virtual void vf4(u32 a1, u32 a2);  // slot 4, DllSparring:000118A4; parameters: lower bound from its code
+    virtual void vf5();  // slot 5, DllSparring:000115C4
+    virtual void vf6();  // slot 6, DllSparring:000116B4
+    virtual void vf7();  // slot 7, DllSparring:00011470
+    virtual void vf8();  // slot 8, DllSparring:000114C8
+    virtual void vf9();  // slot 9, DllSparring:000116F8
+    virtual void vf10(u32 a1);  // slot 10, DllSparring:00011474; parameters: lower bound from its code
+    virtual void vf11();  // slot 11, DllSparring:000171E0
+    virtual void vf12(u32 a1);  // slot 12, DllSparring:0001178C; parameters: lower bound from its code
+    virtual void vf13(u32 a1, f32 f0);  // slot 13, DllSparring:00011608; parameters: lower bound from its code
+    virtual void vf14(u32 a1, u32 a2);  // slot 14, DllSparring:00011664; parameters: lower bound from its code
+    virtual void vf15();  // slot 15, DllSparring:00011430
+    virtual void vf16();  // slot 16, DllSparring:000114C0
+    virtual void vf17();  // slot 17, DllSparring:00011438
+    u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 5 fn
-    void * m_10;  // +0x10, 15 fn
+    void *m_10;  // +0x10, 15 fn
     u8 unk_14[0x4];
-    void * m_18;  // +0x18, 2 fn
+    void *m_18;  // +0x18, 2 fn
     u8 m_1c;  // +0x1c, 4 fn
     u8 m_1d;  // +0x1d, 1 fn
     u8 m_1e;  // +0x1e, 1 fn
     u8 unk_1F[0x19];
     f32 m_38;  // +0x38, 1 fn
-    u8 unk_3C[0x10];
-    f32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 1 fn
-    u8 unk_54[0x90];
+    u8 unk_3C[0xa8];
     u32 m_e4;  // +0xe4, 2 fn
     f32 m_e8;  // +0xe8, 1 fn
     u8 unk_EC[0x8];
@@ -100,25 +98,25 @@ public:
     u32 m_134;  // +0x134, 2 fn
     u32 m_138;  // +0x138, 1 fn
     u32 m_13c;  // +0x13c, 2 fn
-    void * m_140;  // +0x140, 2 fn
+    void *m_140;  // +0x140, 2 fn
     u32 m_144;  // +0x144, 1 fn
     u8 unk_148[0x4];
-    void * m_14c;  // +0x14c, 2 fn
-    Unk_DllSparring_vtable_00019188_Poly *m_150;  // +0x150, 1 fn, slots called 0x14,0x24,0x98
-    Unk_DllSparring_vtable_00019188_Poly *m_154;  // +0x154, 1 fn, slots called 0x18,0x98
-    Unk_DllSparring_vtable_00019188_Poly *m_158;  // +0x158, 1 fn, slots called 0x98
-    void * m_15c;  // +0x15c, 2 fn
-    void * m_160;  // +0x160, 2 fn
-    void * m_164;  // +0x164, 1 fn
+    void *m_14c;  // +0x14c, 2 fn
+    Unk_DllSparring_vtable_00019188_Poly *m_150;  // +0x150, 1 fn, slots called: 0x14,0x24,0x98
+    Unk_DllSparring_vtable_00019188_Poly *m_154;  // +0x154, 1 fn, slots called: 0x18,0x98
+    Unk_DllSparring_vtable_00019188_Poly *m_158;  // +0x158, 1 fn, slots called: 0x98
+    void *m_15c;  // +0x15c, 2 fn
+    void *m_160;  // +0x160, 2 fn
+    void *m_164;  // +0x164, 1 fn
     u32 m_168;  // +0x168, 2 fn
     u32 m_16c;  // +0x16c, 1 fn
-    void * m_170;  // +0x170, 2 fn
+    void *m_170;  // +0x170, 2 fn
     u32 m_174;  // +0x174, 1 fn
     u8 unk_178[0x4];
-    void * m_17c;  // +0x17c, 1 fn
+    void *m_17c;  // +0x17c, 1 fn
     u32 m_180;  // +0x180, 1 fn
-    Unk_DllSparring_vtable_00019378 *m_184;  // +0x184, 1 fn
-    void * m_188;  // +0x188, 1 fn
+    u32 m_184;  // +0x184, 1 fn
+    void *m_188;  // +0x188, 1 fn
     u8 unk_18C[0x50];
     u32 m_1dc;  // +0x1dc, 1 fn
     u8 unk_1E0[0x88];
@@ -130,5 +128,5 @@ public:
     u32 m_2bc;  // +0x2bc, 1 fn
 };
 
-// 32-bit layout: at least 0x2c0 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit build: the object is at least 0x2c0 bytes (highest member seen).
 #endif
