@@ -16,6 +16,7 @@ struct Unk_Widget {
     void SetFlag5c(u8 v);
     void SetFlag45(u8 v);
     void SetFlag46(u8 v);
+    void sub_0034BDB4(s8 mode, u32 animate);
 };
 
 class Unk_WidgetList {
@@ -31,6 +32,7 @@ public:
     void Set5cById(u32 id, u8 v);
     void Set45ById(u32 id, u8 v);
     void Set46ById(u32 id, u8 v);
+    void SetModeById(u32 id, u32 animate);
 };
 
 #endif
