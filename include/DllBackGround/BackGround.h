@@ -2,6 +2,7 @@
 #define DLLBACKGROUND_BACKGROUND_H
 
 #include "types.h"
+#include "Unk_Deletable.h"
 
 // Names guessed; only offsets are from the binary. Generated field list: see mkhdr.py (not committed).
 struct BGHelper {
@@ -23,6 +24,14 @@ struct BGHelper {
      virtual void v54(); virtual void v55();
     virtual void v56(); virtual void v57();
     virtual f32 GetValE8(s32 i); // +0xE8
+};
+
+struct BGEntry {
+    u8 m_kind;
+    u8 m_pad01[3];
+    Unk_Deletable *m_a; // +0x04
+    Unk_Deletable *m_b; // +0x08
+    u8 m_pad0C[0x4C];
 };
 
 struct BGSub {
@@ -74,7 +83,15 @@ struct BackGround {
     u8 m_11a; // +0x11A
     u8 m_pad11B[1];
     BGVec8 m_11c; // +0x11C
-    u8 m_pad13C[196];
+    u8 m_pad13C[8];
+    void *m_144[3]; // +0x144
+    Unk_Deletable *m_150; // +0x150
+    Unk_Deletable *m_154; // +0x154
+    BGEntry *m_158; // +0x158
+    u8 m_pad15C[8];
+    Unk_Deletable *m_164[3]; // +0x164
+    Unk_Deletable *m_170[3]; // +0x170
+    u8 m_pad17C[132];
     BGSub m_200; // +0x200
     s32 m_21c; // +0x21C
     u32 m_220[12]; // +0x220
@@ -94,6 +111,7 @@ struct BackGround {
     void f_00000FE8(u32 a);
     void f_00001630(f32 v);
     void f_0000434C();
+    void f_00002370();
     void f_00001EAC();
     void f_000004F4(s32 a);
     void f_00000834();
