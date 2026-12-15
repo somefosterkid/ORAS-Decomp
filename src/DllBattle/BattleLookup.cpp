@@ -1,0 +1,85 @@
+#include "DllBattle/Unk_DllBattle_00078FBC.h"
+#include "DllBattle/Unk_DllBattle_Param.h"
+
+// Accessors that map a position key to a table record and read one field of it.
+
+//! DllBattle:0x0007E988 Lookup5get_c
+u16 Unk_DllBattle_Lookup::get_c(const u32* p) const {
+    return rec(*p)->m_c;
+}
+
+//! DllBattle:0x0008210C Lookup6get_12
+u16 Unk_DllBattle_Lookup::get_12(const u32* p) const {
+    return rec(*p)->m_12;
+}
+
+//! DllBattle:0x00087D94 Lookup6get_14
+u16 Unk_DllBattle_Lookup::get_14(const u32* p) const {
+    return rec(*p)->m_14;
+}
+
+//! DllBattle:0x00087D70 Lookup7get_170
+u8 Unk_DllBattle_Lookup::get_170(const u32* p) const {
+    return rec(*p)->m_170;
+}
+
+//! DllBattle:0x0007D28C Lookup7get_150
+u16 Unk_DllBattle_Lookup::get_150(const u32* p) const {
+    return rec(*p)->m_150;
+}
+
+//! DllBattle:0x000812D0 Lookup7get_160
+u16 Unk_DllBattle_Lookup::get_160(const u32* p) const {
+    return rec(*p)->m_160;
+}
+
+//! DllBattle:0x0008A348 Lookup7get_158
+u16 Unk_DllBattle_Lookup::get_158(const u32* p) const {
+    return rec(*p)->m_158;
+}
+
+//! DllBattle:0x0007E3EC Lookup6test11
+u32 Unk_DllBattle_Lookup::test11(const u32* p) const {
+    return f_DllBattle_0007A934(rec(*p), 0x11);
+}
+
+//! DllBattle:0x0007F504 Lookup6test12
+u32 Unk_DllBattle_Lookup::test12(const u32* p) const {
+    return f_DllBattle_0007A934(rec(*p), 0x12);
+}
+
+//! DllBattle:0x0007E5A0 Lookup6hasAny
+bool Unk_DllBattle_Lookup::hasAny(const u32* p) const {
+    return f_DllBattle_0007399C(rec(*p)) != 0;
+}
+
+//! DllBattle:0x0007F5D0 Lookup7flag16c
+bool Unk_DllBattle_Lookup::flag16c(const u32* p) const {
+    return (rec(*p)->m_16c & 1) != 0;
+}
+
+//! DllBattle:0x000820E0 Lookup7flag169
+bool Unk_DllBattle_Lookup::flag169(const u32* p) const {
+    return (rec(*p)->m_169 & 1) != 0;
+}
+
+//! DllBattle:0x00087DC0 Lookup7flag16a
+bool Unk_DllBattle_Lookup::flag16a(const u32* p) const {
+    if (rec(*p)->m_16a & 0x20) return true;
+    return false;
+}
+
+//! DllBattle:0x0008018C Lookup10call4D15FC
+u32 Unk_DllBattle_Lookup::call4D15FC(const u32* p) const {
+    return sub_004D15FC(rec(*p)->m_0);
+}
+
+//! DllBattle:0x000813E4 Lookup10call4D29A8
+u32 Unk_DllBattle_Lookup::call4D29A8(const u32* p) const {
+    return sub_004D29A8(rec(*p)->m_0);
+}
+
+// Defined last so armcc inlines it into the accessors above.
+Unk_DllBattle_Record* Unk_DllBattle_Lookup::rec(u32 key) const {
+    return f_DllBattle_00076BF0(m_8, f_DllBattle_00062210(this, key));
+}

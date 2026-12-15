@@ -5,15 +5,31 @@
 
 // Record returned by the table lookup f_DllBattle_00076BF0; only the read fields are named.
 struct Unk_DllBattle_Record {
-    u8 m_pad0[0xC];
+    u32 m_0;
+    u8 m_pad4[0xC - 4];
     u16 m_c;
     u16 m_e_pad;
     u16 m_10_pad;
     u16 m_12;
     u16 m_14;
-    u8 m_pad16[0x170 - 0x16];
+    u8 m_pad16[0x150 - 0x16];
+    u16 m_150;
+    u8 m_pad152[0x158 - 0x152];
+    u16 m_158;
+    u8 m_pad15a[0x160 - 0x15a];
+    u16 m_160;
+    u8 m_pad162[0x166 - 0x162];
+    u8 m_flags166[3];
+    u8 m_169;
+    u8 m_16a;
+    u8 m_pad16b;
+    u8 m_16c;
+    u8 m_pad16d[0x170 - 0x16d];
     u8 m_170;
 };
+u32 f_DllBattle_0007399C(const Unk_DllBattle_Record* r);
+u32 sub_004D15FC(u32 v);
+u32 sub_004D29A8(u32 v);
 
 struct Unk_DllBattle_Table;
 Unk_DllBattle_Record* f_DllBattle_00076BF0(Unk_DllBattle_Table* t, u32 key);
@@ -52,6 +68,18 @@ struct Unk_DllBattle_Lookup {
     u16 get_12(const u32* p) const;
     u16 get_14(const u32* p) const;
     u8 get_170(const u32* p) const;
+    Unk_DllBattle_Record* rec(u32 key) const;
+    u16 get_150(const u32* p) const;
+    u16 get_158(const u32* p) const;
+    u16 get_160(const u32* p) const;
+    u32 test11(const u32* p) const;
+    u32 test12(const u32* p) const;
+    bool hasAny(const u32* p) const;
+    bool flag16c(const u32* p) const;
+    bool flag169(const u32* p) const;
+    bool flag16a(const u32* p) const;
+    u32 call4D15FC(const u32* p) const;
+    u32 call4D29A8(const u32* p) const;
 };
 
 #endif
