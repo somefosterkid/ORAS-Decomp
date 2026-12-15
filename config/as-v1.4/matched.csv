@@ -5684,6 +5684,8 @@ where,symbol,source,key
 0x0049211C,sub_main_0049211C,src/main/autoport/main_00491F18.cpp,78fc00576df91396
 0x004922C4,sub_004922C4,src/main/generated/tiny_004.cpp,09bcf9eef3652fd3
 0x004922C8,sub_004922C8,src/main/generated/tiny_004.cpp,6634efafe047cd6a
+0x00492458,sub_00492458,src/main/unsorted/sub_004923D0.cpp,040be55b02ac2ecc
+0x004924D0,sub_004924D0,src/main/unsorted/sub_004923D0.cpp,37aafb1bc857ca1a
 0x00492574,sub_00492574,src/main/unsorted/sub_00492574.cpp,5fc6648e6d03a12b
 0x00492580,sub_main_00492580,src/main/autoport/main_0049237C.cpp,6fd61440457a8816
 0x004926B8,sub_004926B8,src/main/generated/tiny_004.cpp,e4a3fc28e7272254

@@ -9,6 +9,8 @@ struct Unk_main_005E1940_Slot {
     u8 unk_4[0xA8];
 };
 
+struct Unk_main_005E17F0_Info;
+
 // the device a screen object talks through (virtual calls only)
 class Unk_main_005E1940_Device {
 public:
@@ -19,7 +21,7 @@ public:
     virtual void vf4();
     virtual s32 vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual Unk_main_005E17F0_Info* vf7();
     u8 unk_4[8];
     u32 m_valueC;
     u32 m_value10;
