@@ -895,6 +895,17 @@ where,symbol,source,key
 0x0020488C,sub_0020488C,src/main/DeletingDtorsG6w48.cpp,3c2d7e108f419465
 0x0020489C,sub_0020489C,src/main/generated/tiny_000.cpp,bd50428d6ce7d9ef
 0x002048A0,sub_002048A0,src/main/generated/tiny_000.cpp,e400189935e47ef6
+0x002048F8,_Z12sub_002048F8jj,src/main/SlotForwarders12.cpp,2fc6cccef4a5466c
+0x00204928,_Z12sub_00204928jj,src/main/SlotForwarders12.cpp,e9b9723198558b83
+0x00204B60,_Z12sub_00204B60jj,src/main/SlotForwarders12.cpp,51b530db0e3bcf4d
+0x00204BD0,_Z12sub_00204BD0jj,src/main/SlotForwarders12.cpp,25608c2904f60e80
+0x00204C00,_Z12sub_00204C00jj,src/main/SlotForwarders12.cpp,6986f84dab6e1d29
+0x00204C30,_Z12sub_00204C30jj,src/main/SlotForwarders12.cpp,47178b67d0d1c6eb
+0x00204C60,_Z12sub_00204C60jj,src/main/SlotForwarders12.cpp,f335739ab588eb0f
+0x00204C90,_Z12sub_00204C90jj,src/main/SlotForwarders12.cpp,a24ff6b89cb786c5
+0x00204CC0,_Z12sub_00204CC0jj,src/main/SlotForwarders12.cpp,20394cab2f9155b8
+0x00205478,_Z12sub_00205478jj,src/main/SlotForwarders12.cpp,3740fa622df02572
+0x002054A8,_Z12sub_002054A8jj,src/main/SlotForwarders12.cpp,3799922f8f346a33
 0x002055E8,sub_002055E8,src/main/unsorted/sub_002055E8.cpp,d22b2fa1776eace4
 0x00205894,sub_00205894,src/main/unsorted/sub_00205894.cpp,3bda7ce170de3dc8
 0x002058A8,sub_002058A8,src/main/unsorted/sub_002058A8.cpp,bcdbdb4583e5ff3b
