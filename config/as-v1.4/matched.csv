@@ -3700,6 +3700,9 @@ where,symbol,source,key
 0x003B6E30,sub_003B6E30,src/main/generated/tiny_003.cpp,249cd59460b4ab50
 0x003B70D0,sub_003B70D0,src/main/generated/tiny_003.cpp,0013ed4b81df692e
 0x003B7400,sub_003B7400,src/main/generated/tiny_003.cpp,28c83076cda9e123
+0x003B7428,sub_003B7428,src/main/item_tm_range.cpp,faf0f1a3d9675ea0
+0x003B7488,sub_003B7488,src/main/item_tm_range.cpp,18a48041e6d18a8f
+0x003B74C4,sub_003B74C4,src/main/item_tm_range.cpp,0f5322812ecec05b
 0x003B759C,sub_003B759C,src/main/generated/tiny_003.cpp,522443b740d5aa64
 0x003B75B4,sub_003B75B4,src/main/generated/tiny_003.cpp,4e749b885abf746a
 0x003B75DC,sub_003B75DC,src/main/unsorted/sub_003B75DC.cpp,95cbb0f210158d04
@@ -5573,6 +5576,7 @@ where,symbol,source,key
 0x0047E1A0,sub_0047E1A0,src/main/generated/fwd_0047E1A0.cpp,db4896473a63910f
 0x0047E270,sub_main_0047E270,src/main/autoport/main_0047E06C.cpp,b71454effcedcea8
 0x0047E2DC,sub_main_0047E2DC,src/main/autoport/main_0047E0D8.cpp,4f5f18013d7a7ecf
+0x0047E4AC,Unk_main_vtable_005E1100::vf9,src/main/Unk_main_vtable_005E1100.cpp,2f3c8a1e942ada20
 0x0047F500,sub_0047F500,src/main/generated/tiny_004.cpp,5e582feee69043f2
 0x0047F564,sub_0047F564,src/main/unsorted/sub_0047F564.cpp,3e7da2f1034c06d9
 0x0047F5B4,sub_0047F5B4,src/main/generated/tiny_004.cpp,e5bb4b8f18b994ff
@@ -12033,6 +12037,7 @@ DllField:0x000592E0,f_DllField_000592E0,src/DllField/misc/FieldSmall.cpp,39b0984
 DllField:0x00059304,f_DllField_00059304,src/DllField/generated/tiny_001.cpp,62c021e076458fa4
 DllField:0x000594BC,f_DllField_000594BC,src/DllField/unsorted/f_DllField_000594BC.cpp,dd3ed8203561ebce
 DllField:0x00059614,f_DllField_00059614,src/DllField/misc/FieldSmall.cpp,1388248b827b7b3a
+DllField:0x00059658,f_DllField_00059658,src/DllField/FieldDispose.cpp,fbacf9e0ce5979f2
 DllField:0x000597D4,f_DllField_000597D4,src/DllField/misc/FieldSmall4.cpp,a09775d294881b66
 DllField:0x00059BC8,f_DllField_00059BC8,src/DllField/generated/tiny_001.cpp,976d98b04bd8cb54
 DllField:0x00059BD8,f_DllField_00059BD8,src/DllField/unsorted/f_DllField_00059BD8.cpp,e47cf2f9eecc394f
