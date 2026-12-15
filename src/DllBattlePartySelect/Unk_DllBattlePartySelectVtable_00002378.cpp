@@ -50,7 +50,7 @@ bool Unk_DllBattlePartySelectVtable_00002378::Update() {
         }
         break;
     case 2:
-        if (f_DllBattlePartySelect_000001A0()) m_state = 3;
+        { u8 s = 3; if (f_DllBattlePartySelect_000001A0()) m_state = s; }
         break;
     case 3: {
         PartySelectUi* ui = m_ui;
@@ -65,8 +65,8 @@ bool Unk_DllBattlePartySelectVtable_00002378::Update() {
         }
         f_DllBattlePartySelect_000001B0(&m_sub);
         m_state = 4;
-        return false;
     }
+    // fall through
     case 4:
         return false;
     default:

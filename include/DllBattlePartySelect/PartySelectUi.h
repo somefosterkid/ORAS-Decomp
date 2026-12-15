@@ -4,6 +4,17 @@
 
 class Unk_DllBattlePartySelectVtable_00002378;
 
+struct PartySelectEntry {
+    u32 m_unk0;
+    u32 m_unk4;
+    u32 m_unk8;
+    u32 m_unkC;
+    u32 m_unk10;
+    u32 m_unk14;
+    u32 m_unk18;
+};
+extern "C" PartySelectEntry data_DllBattlePartySelect_00002064[];
+
 class PartySelectUiObject {
 public:
     virtual ~PartySelectUiObject();
@@ -30,7 +41,11 @@ public:
     u8 m_busy;
 
     void MoveCursor(int delta);
-    bool Update(u32 keys);
+    void Refresh(int c);
+    void SelectButton(int id);
+    void Select(int index);
+    bool Input(void* input);
+    bool HandleEvent(int id);
 };
 
 #endif

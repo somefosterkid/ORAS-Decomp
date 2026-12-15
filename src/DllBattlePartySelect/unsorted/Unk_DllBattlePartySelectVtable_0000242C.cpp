@@ -1,4 +1,5 @@
 #include "DllBattlePartySelect/Unk_DllBattlePartySelectVtable_0000242C.h"
 
 //! DllBattlePartySelect:0x00001584 Unk_DllBattlePartySelectVtable_0000242CD2Ev
+//! DllBattlePartySelect:0x0000154C Unk_DllBattlePartySelectVtable_0000242CD0Ev
 Unk_DllBattlePartySelectVtable_0000242C::Unk_DllBattlePartySelectVtable_0000242C() {}
