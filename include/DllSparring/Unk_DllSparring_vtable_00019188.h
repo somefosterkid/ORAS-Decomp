@@ -88,7 +88,10 @@ public:
     u8 m_1e;  // +0x1e, 1 fn
     u8 unk_1F[0x19];
     f32 m_38;  // +0x38, 1 fn
-    u8 unk_3C[0xa8];
+    u8 unk_3C[0x10];
+    f32 m_4c;  // typeinfer: +0x4c, 1 fn
+    u32 m_50;  // typeinfer: +0x50, 1 fn
+    u8 unk_54[0x90];
     u32 m_e4;  // +0xe4, 2 fn
     f32 m_e8;  // +0xe8, 1 fn
     u8 unk_EC[0x8];

@@ -27,10 +27,20 @@ public:
     virtual void vf9();  // slot 9, DllReport:000029E0
     virtual void vf10();  // slot 10, DllReport:00000750
     virtual void vf11();  // slot 11, DllReport:0033D5F0
-    u8 unk_4[0x54];
+    u8 unk_4[0xc];
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u8 unk_14[0x18];
+    u8 m_2c;  // typeinfer: +0x2c, 2 fn
+    u8 m_2d;  // typeinfer: +0x2d, 4 fn
+    u8 unk_2E[0x2a];
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 2 fn
-    u8 unk_60[0x16];
+    u8 unk_60[0x5];
+    u8 m_65;  // typeinfer: +0x65, 1 fn
+    u8 m_66;  // typeinfer: +0x66, 1 fn
+    u8 unk_67[0x9];
+    f32 m_70;  // typeinfer: +0x70, 1 fn
+    u8 unk_74[0x2];
     u8 m_76;  // +0x76, 1 fn
     u8 unk_77[0x1];
     f32 m_78;  // +0x78, 2 fn

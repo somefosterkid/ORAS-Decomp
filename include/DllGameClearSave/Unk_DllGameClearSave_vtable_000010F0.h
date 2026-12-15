@@ -28,15 +28,23 @@ public:
     virtual void vf10();  // slot 10, DllGameClearSave:00000D44
     virtual void vf11();  // slot 11, DllGameClearSave:0033D5F0
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x1c];
+    u8 unk_8[0x8];
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u8 unk_14[0x10];
     u32 m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 1 fn
-    u8 unk_2C[0xc];
+    u8 m_2c;  // typeinfer: +0x2c, 2 fn
+    u8 m_2d;  // typeinfer: +0x2d, 4 fn
+    u8 unk_2E[0xa];
     void *m_38;  // +0x38, 1 fn
     u8 unk_3C[0x1c];
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 4 fn
-    u8 unk_60[0x14];
+    u8 unk_60[0x5];
+    u8 m_65;  // typeinfer: +0x65, 1 fn
+    u8 m_66;  // typeinfer: +0x66, 1 fn
+    u8 unk_67[0x9];
+    f32 m_70;  // typeinfer: +0x70, 1 fn
     Unk_DllGameClearSave_vtable_000010F0_Poly *m_74;  // +0x74, 4 fn, slots called: 0x4
     u8 m_78;  // +0x78, 1 fn
     u8 m_79;  // +0x79, 1 fn

@@ -14,7 +14,7 @@ class Unk_DllSparring_vtable_000198A8 {
 public:
     virtual ~Unk_DllSparring_vtable_000198A8();
 
-    u32 m_4;
+    void* m_4;
     u32 m_8;
     Unk_DllSparring_Owned* m_owned0C;
 };

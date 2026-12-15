@@ -1,0 +1,24 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLPOKE3SELECTVTABLE_00007A60_H
+#define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_00007A60_H
+
+#include "types.h"
+
+
+// module DllPoke3Select; vtable of 2 slots
+class Unk_DllPoke3SelectVtable_00007A60 {
+public:
+    virtual ~Unk_DllPoke3SelectVtable_00007A60();  // slots 0,1
+    u32 m_4;  // +0x4, 1 fn
+    u8 unk_8[0x18];
+    u8 m_20;  // +0x20, 1 fn
+    u8 unk_21[0x3];
+    u32 m_24;  // +0x24, 1 fn
+    u8 unk_28[0x78];
+};
+
+// allocated with size 0xa0 at 2 constructor call site(s) (32-bit layout)
+#if defined(__arm__)
+static_assert(sizeof(Unk_DllPoke3SelectVtable_00007A60) == 0xa0, "object size from the allocation sites");
+#endif
+#endif

@@ -31,6 +31,9 @@ struct Unk_DllBattle_vtable_000E518C {
 };
 
 // Unknown class; the relocated table has 73 slots, with destructors first.
+// Inheritance (from the constructor chain): this -> Unk_DllBattle_vtable_000E5FC0 (ctor f_DllBattle_00063B34,
+// fields up to +0x138) -> Unk_DllBattle_vtable_000E50C4 (ctor f_DllBattle_00064484: six 3-float vectors
+// from +0x4, flags at +0x4c..+0x50, +0x60, +0xa4). Own fields start at +0x164 (the unk_c8 pad is base data).
 struct Unk_DllBattle_vtable_000E5474 {
     virtual ~Unk_DllBattle_vtable_000E5474();
     virtual void vf2();
