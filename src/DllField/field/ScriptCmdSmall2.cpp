@@ -198,9 +198,10 @@ u32 f_DllField_0004C34C(void* self, u32* args)
 //! DllField:0x0004C388 f_DllField_0004C388
 u32 f_DllField_0004C388(void* self, u32* args)
 {
-    u16 a = args[1];
+    
+    int a_t40 = (u16)(args[1]);
     u16 b = args[2];
-    void* p = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_sys0C->m_dev48), a);
+    void* p = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_sys0C->m_dev48), a_t40);
     if (p)
         sub_003F4C5C(p, b);
     return 0;
