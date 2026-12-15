@@ -1,2 +1,2 @@
 # DllBattle: names for match.py (tools/g6/symbols.py add)
-_ZTV15Unk_Vec3Stepper = DllBattle:0x000E61A4
+_ZTV15Unk_Vec3Stepper = DllBattle:0x000E619C
