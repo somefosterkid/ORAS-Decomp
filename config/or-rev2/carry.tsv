@@ -24,7 +24,7 @@ DllDialogCommon	20	20	448	0	0	0	0
 DllEggDemo	9	9	236	0	0	0	0
 DllEshop	40	40	544	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	2755	2754	60324	0	1	0	0
+DllField	2756	2755	60380	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	14	14	344	0	0	0	0
 DllFieldEventContactEncount	6	6	116	0	0	0	0
@@ -46,7 +46,7 @@ DllGift	46	46	664	0	0	0	0
 DllGts	220	220	3332	0	0	0	0
 DllHeading	20	20	336	0	0	0	0
 DllHologramMail	129	129	1856	0	0	0	0
-DllKawaigari	136	136	4888	0	0	0	0
+DllKawaigari	138	138	4896	0	0	0	0
 DllKawaigariArrange	9	9	292	0	0	0	0
 DllLangSelect	8	8	208	0	0	0	0
 DllLiveCup	87	87	1012	0	0	0	0
