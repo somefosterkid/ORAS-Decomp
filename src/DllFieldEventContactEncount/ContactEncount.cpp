@@ -3,9 +3,11 @@
 //! DllFieldEventContactEncount:0x00000628 ContactEncountCleanupHost_Cleanup
 void ContactEncountCleanupHost_Cleanup(ContactEncountCleanupHost* self) {
     if (self->m_48 == 0) return;
-    CEHolder* h = f_DllFieldEventContactEncount_00000228(self->m_48)->m_0c;
+    ContactEncountCleanupHost * self_t25 = self;
+    CEHolder* h = f_DllFieldEventContactEncount_00000228(self_t25->m_48)->m_0c;
     if (h == 0) return;
-    CEModelSet* set = f_DllFieldEventContactEncount_00000240(h);
+    CEHolder * h_t76 = h;
+    CEModelSet* set = f_DllFieldEventContactEncount_00000240(h_t76);
     if (set != 0) {
         f_DllFieldEventContactEncount_00000248(1.0f);
         unsigned i = 0;

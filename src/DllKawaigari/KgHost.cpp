@@ -50,10 +50,14 @@ void KgHost::SetFlag0One(s32 id, u32 v) {
 // differs: this/id/v land in other callee-saved registers
 //! DllKawaigari:0x0001D7C8 _ZN6KgHost4PlayEiji
 void KgHost::Play(s32 slot, u32 id, s32 v) {
+    s32 v_c62;
+    s32 slot_c34;
     KgBuf buf;
+    slot_c34 = slot;
+    v_c62 = v;
     f_DllKawaigari_000001F0(&buf, 0x400, m_unk10);
-    f_DllKawaigari_000001F8(m_unk3c, v, &buf);
-    void *r = f_DllKawaigari_00000200(m_slots[slot].m_handle, id);
+    f_DllKawaigari_000001F8(m_unk3c, v_c62, &buf);
+    void *r = f_DllKawaigari_00000200(m_slots[slot_c34].m_handle, id);
     if (r != 0) {
         f_DllKawaigari_00000208(r, &buf, -1);
     }

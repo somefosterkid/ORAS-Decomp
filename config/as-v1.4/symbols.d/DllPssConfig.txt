@@ -1,0 +1,6 @@
+# DllPssConfig: names for match.py (tools/g6/symbols.py add)
+_ZN32Unk_DllPssConfig_vtable_00002400C2Ev = 0x001E7D04
+_ZnwjPv = DllPssConfig:0x000001A0
+_Z25f_DllPssConfig_000003E8Pv = DllPssConfig:0x000003E8
+_ZN32Unk_DllPssConfig_vtable_0000230C23f_DllPssConfig_00000F40Ev = DllPssConfig:0x00000F40
+_ZTV32Unk_DllPssConfig_vtable_000023D4 = DllPssConfig:0x000023CC
