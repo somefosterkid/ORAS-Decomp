@@ -23,7 +23,7 @@ public:
     Unk_DllPssFavorite_vtable_00003300();  // constructor, DllPssFavorite:00001F08
     virtual void vf0();  // slot 0, DllPssFavorite:00000624
     virtual void vf1();  // slot 1, DllPssFavorite:0000044C
-    virtual void vf2();  // slot 2, DllPssFavorite:00000490
+    virtual void vf2(f32 f0, f32 f1, f32 f2, f32 f3);  // slot 2, DllPssFavorite:00000490; parameters: lower bound from its code
     virtual ~Unk_DllPssFavorite_vtable_00003300();  // slots 3,4 (D1,D0), DllPssFavorite:000006B8
     Unk_DllPssFavorite_vtable_00003300_Poly *m_4;  // +0x4, 5 fn, slots called: 0x18
     u8 unk_8[0x18];

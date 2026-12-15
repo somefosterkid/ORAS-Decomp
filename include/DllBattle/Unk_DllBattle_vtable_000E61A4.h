@@ -24,7 +24,7 @@ public:
     virtual void vf4();  // slot 4, DllBattle:000D7D04
     virtual void vf5();  // slot 5, DllBattle:000D7CFC
     virtual void vf6();  // slot 6, DllBattle:000D7CF4
-    virtual void vf7();  // slot 7, DllBattle:000D764C
+    virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7, DllBattle:000D764C; parameters: lower bound from its code
     virtual void vf8();  // slot 8, DllBattle:000D7544
     u8 unk_4[0x18];
     u32 m_1c;  // +0x1c, 1 fn

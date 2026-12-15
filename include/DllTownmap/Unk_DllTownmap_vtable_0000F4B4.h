@@ -28,8 +28,8 @@ public:
     virtual void vf9();  // slot 9, DllTownmap:0000A55C
     virtual void vf10();  // slot 10, DllTownmap:00000A64
     virtual void vf11();  // slot 11, DllTownmap:0033D5F0
-    virtual void vf12();  // slot 12, DllTownmap:00009ACC
-    virtual void vf13();  // slot 13, DllTownmap:00009BE4
+    virtual void vf12(u32 a1);  // slot 12, DllTownmap:00009ACC; parameters: lower bound from its code
+    virtual void vf13(u32 a1);  // slot 13, DllTownmap:00009BE4; parameters: lower bound from its code
     u8 unk_4[0x54];
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn

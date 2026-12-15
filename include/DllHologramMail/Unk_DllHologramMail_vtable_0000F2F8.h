@@ -9,7 +9,7 @@
 class Unk_DllHologramMail_vtable_0000F2F8 {
 public:
     Unk_DllHologramMail_vtable_0000F2F8();  // constructor, DllHologramMail:0000116C
-    virtual void vf0();  // slot 0, DllHologramMail:0000AC14
+    virtual void vf0(u32 a1);  // slot 0, DllHologramMail:0000AC14; parameters: lower bound from its code
     virtual void vf1();  // slot 1, DllHologramMail:00007FC4
     virtual void vf2();  // slot 2, DllHologramMail:0000B8B0
     virtual void vf3();  // slot 3, DllHologramMail:0000B8F4
@@ -20,7 +20,7 @@ public:
     virtual ~Unk_DllHologramMail_vtable_0000F2F8();  // slots 8,9 (D1,D0), DllHologramMail:0000B958
     virtual void vf10();  // slot 10, DllHologramMail:0000B8D8
     virtual void vf11();  // slot 11, DllHologramMail:0000B8AC
-    virtual void vf12();  // slot 12, DllHologramMail:0000A950
+    virtual void vf12(u32 a1);  // slot 12, DllHologramMail:0000A950; parameters: lower bound from its code
     virtual void vf13();  // slot 13, DllHologramMail:0000B870
     virtual void vf14();  // slot 14, DllHologramMail:0000B2EC
 };

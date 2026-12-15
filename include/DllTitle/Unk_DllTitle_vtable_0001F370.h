@@ -11,11 +11,11 @@ public:
     Unk_DllTitle_vtable_0001F370();  // constructor, DllTitle:00018CC8
     virtual void vf0();  // slot 0, DllTitle:00018DBC
     virtual void vf1();  // slot 1, DllTitle:00018D9C
-    virtual void vf2();  // slot 2, DllTitle:0001BD9C
-    virtual void vf3();  // slot 3, DllTitle:00018D18
+    virtual void vf2(u32 a1);  // slot 2, DllTitle:0001BD9C; parameters: lower bound from its code
+    virtual void vf3(u32 a1, u32 a2);  // slot 3, DllTitle:00018D18; parameters: lower bound from its code
     virtual void vf4();  // slot 4, DllTitle:0001C1A4
-    virtual void vf5();  // slot 5, DllTitle:0001BE44
-    virtual void vf6();  // slot 6, DllTitle:00018DC0
+    virtual void vf5(u32 a1);  // slot 5, DllTitle:0001BE44; parameters: lower bound from its code
+    virtual void vf6(u32 a1);  // slot 6, DllTitle:00018DC0; parameters: lower bound from its code
     u32 m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn
     u8 unk_C[0x8];

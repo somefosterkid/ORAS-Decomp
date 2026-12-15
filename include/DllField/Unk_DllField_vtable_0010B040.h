@@ -22,7 +22,7 @@ public:
     Unk_DllField_vtable_0010B040();  // constructor, DllField:000C5EB8
     virtual void vf0();  // slot 0, DllField:000C5F30
     virtual void vf1();  // slot 1, DllField:000C5EF8
-    virtual void vf2();  // slot 2, DllField:000C5E3C
+    virtual void vf2(u32 a1);  // slot 2, DllField:000C5E3C; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllField:000C5D54
     virtual void vf4();  // slot 4, DllField:000C5E20
     virtual void vf5();  // slot 5, DllField:000C5D74

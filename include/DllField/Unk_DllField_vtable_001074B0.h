@@ -12,7 +12,7 @@ public:
     virtual void vf0();  // slot 0, DllField:00028DA8
     virtual void vf1();  // slot 1, DllField:00028D98
     virtual void vf2();  // slot 2, DllField:000012B4
-    virtual void vf3();  // slot 3, DllField:00028D44
+    virtual void vf3(u32 a1);  // slot 3, DllField:00028D44; parameters: lower bound from its code
     virtual void vf4();  // slot 4, DllField:000012D8
     virtual void vf5();  // slot 5, DllField:000012BC
     virtual void vf6();  // slot 6, DllField:00028A40

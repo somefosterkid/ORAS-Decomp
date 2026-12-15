@@ -38,8 +38,8 @@ public:
     virtual void vf9();  // slot 9, DllPssMainMenu:00001A64
     virtual void vf10();  // slot 10, DllPssMainMenu:0000043C
     virtual void vf11();  // slot 11, DllPssMainMenu:0033D5F0
-    virtual void vf12();  // slot 12, DllPssMainMenu:00001810
-    virtual void vf13();  // slot 13, DllPssMainMenu:000014C4
+    virtual void vf12(u32 a1);  // slot 12, DllPssMainMenu:00001810; parameters: lower bound from its code
+    virtual void vf13(u32 a1);  // slot 13, DllPssMainMenu:000014C4; parameters: lower bound from its code
     virtual void vf14();  // slot 14, DllPssMainMenu:00001574
     virtual void vf15();  // slot 15, DllPssMainMenu:00001A58
     u8 unk_4[0xc];

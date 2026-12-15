@@ -9,7 +9,7 @@
 class Unk_DllHologramMail_vtable_0000F370 {
 public:
     Unk_DllHologramMail_vtable_0000F370();  // constructor, DllHologramMail:000089EC
-    virtual void vf0();  // slot 0, DllHologramMail:0000BB38
+    virtual void vf0(u32 a1);  // slot 0, DllHologramMail:0000BB38; parameters: lower bound from its code
     virtual void vf1();  // slot 1, DllHologramMail:00008F48
     virtual void vf2();  // slot 2, DllHologramMail:0000BC00
     virtual void vf3();  // slot 3, DllHologramMail:0000BD24

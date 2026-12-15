@@ -55,18 +55,18 @@ public:
     Unk_DllSparring_vtable_00019188();  // constructor, DllSparring:00000EFC
     virtual ~Unk_DllSparring_vtable_00019188();  // slots 0,1 (D1,D0), DllSparring:0001198C
     virtual void vf2();  // slot 2, DllSparring:00011844
-    virtual void vf3();  // slot 3, DllSparring:00011800
-    virtual void vf4();  // slot 4, DllSparring:000118A4
+    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3, DllSparring:00011800; parameters: lower bound from its code
+    virtual void vf4(u32 a1, u32 a2);  // slot 4, DllSparring:000118A4; parameters: lower bound from its code
     virtual void vf5();  // slot 5, DllSparring:000115C4
     virtual void vf6();  // slot 6, DllSparring:000116B4
     virtual void vf7();  // slot 7, DllSparring:00011470
     virtual void vf8();  // slot 8, DllSparring:000114C8
     virtual void vf9();  // slot 9, DllSparring:000116F8
-    virtual void vf10();  // slot 10, DllSparring:00011474
+    virtual void vf10(u32 a1);  // slot 10, DllSparring:00011474; parameters: lower bound from its code
     virtual void vf11();  // slot 11, DllSparring:000171E0
-    virtual void vf12();  // slot 12, DllSparring:0001178C
-    virtual void vf13();  // slot 13, DllSparring:00011608
-    virtual void vf14();  // slot 14, DllSparring:00011664
+    virtual void vf12(u32 a1);  // slot 12, DllSparring:0001178C; parameters: lower bound from its code
+    virtual void vf13(u32 a1, f32 f0);  // slot 13, DllSparring:00011608; parameters: lower bound from its code
+    virtual void vf14(u32 a1, u32 a2);  // slot 14, DllSparring:00011664; parameters: lower bound from its code
     virtual void vf15();  // slot 15, DllSparring:00011430
     virtual void vf16();  // slot 16, DllSparring:000114C0
     virtual void vf17();  // slot 17, DllSparring:00011438

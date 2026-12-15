@@ -30,10 +30,10 @@ public:
     virtual void vf9();  // slot 9, DllPssRuleSelect:00001F4C
     virtual void vf10();  // slot 10, DllPssRuleSelect:0000033C
     virtual void vf11();  // slot 11, DllPssRuleSelect:0033D5F0
-    virtual void vf12();  // slot 12, DllPssRuleSelect:0000123C
-    virtual void vf13();  // slot 13, DllPssRuleSelect:000008E8
+    virtual void vf12(u32 a1);  // slot 12, DllPssRuleSelect:0000123C; parameters: lower bound from its code
+    virtual void vf13(u32 a1);  // slot 13, DllPssRuleSelect:000008E8; parameters: lower bound from its code
     virtual void vf14();  // slot 14, DllPssRuleSelect:00001AEC
-    virtual void vf15();  // slot 15, DllPssRuleSelect:00000B20
+    virtual void vf15(u32 a1, u32 a2);  // slot 15, DllPssRuleSelect:00000B20; parameters: lower bound from its code
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x8];
     u32 m_10;  // +0x10, 1 fn

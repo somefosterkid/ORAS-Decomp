@@ -21,7 +21,7 @@ class Unk_DllBoxSearch_vtable_000068DC {
 public:
     Unk_DllBoxSearch_vtable_000068DC();  // constructor, DllBoxSearch:0000509C
     virtual ~Unk_DllBoxSearch_vtable_000068DC();  // slots 0,1 (D1,D0), DllBoxSearch:00005184
-    virtual void vf2();  // slot 2, DllBoxSearch:00005054
+    virtual void vf2(u32 a1);  // slot 2, DllBoxSearch:00005054; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllBoxSearch:00004F2C
     virtual void vf4();  // slot 4, DllBoxSearch:00004FB8
     virtual void vf5();  // slot 5, DllBoxSearch:00004FB0

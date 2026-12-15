@@ -10,7 +10,7 @@ class Unk_DllTradeDemo_vtable_000020EC {
 public:
     Unk_DllTradeDemo_vtable_000020EC();  // constructor, DllTradeDemo:000018F8
     virtual ~Unk_DllTradeDemo_vtable_000020EC();  // slots 0,1 (D1,D0), DllTradeDemo:000019F0
-    virtual void vf2();  // slot 2, DllTradeDemo:000018C8
+    virtual void vf2(u32 a1);  // slot 2, DllTradeDemo:000018C8; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllTradeDemo:00001874
     virtual void vf4();  // slot 4, DllTradeDemo:000018AC
     virtual void vf5();  // slot 5, DllTradeDemo:000018A4

@@ -33,7 +33,7 @@ public:
     virtual void vf9();  // slot 9, DllTownmap:00004240
     virtual void vf10();  // slot 10, DllTownmap:00000A64
     virtual void vf11();  // slot 11, DllTownmap:0033D5F0
-    virtual void vf12();  // slot 12, DllTownmap:0000414C
+    virtual void vf12(u32 a1);  // slot 12, DllTownmap:0000414C; parameters: lower bound from its code
     u8 unk_4[0x4];
     Unk_DllTownmap_vtable_0000F2E0_Poly *m_8;  // +0x8, 1 fn, slots called: 0x4
     u8 unk_C[0x68];

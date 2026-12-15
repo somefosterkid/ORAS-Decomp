@@ -42,7 +42,7 @@ public:
     virtual ~Unk_DllField_vtable_00107898();  // slots 0,1 (D1,D0), DllField:00030408
     virtual void vf2();  // slot 2, DllField:0002FEB4
     virtual void vf3();  // slot 3, DllField:0002FF60
-    virtual void vf4();  // slot 4, DllField:0002FFF8
+    virtual void vf4(u32 a1);  // slot 4, DllField:0002FFF8; parameters: lower bound from its code
     virtual void vf5();  // slot 5, DllField:0002FEBC
     u8 unk_4[0x14];
     u32 m_18;  // +0x18, 2 fn
