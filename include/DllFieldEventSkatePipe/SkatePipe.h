@@ -5,13 +5,23 @@
 
 // imports of the module (veneers), named by address; the object is the field's event context
 struct SkatePipeCtx;
+struct SkatePipeOwner;
+struct SkatePipeCmd {
+    u16 a;
+    u8 b;
+    u8 c;
+};
 struct SkatePipeSub {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(u32 a, u32 b);
+    u8 unk_04[8];
+    SkatePipeCtx *m_0c;
 };
 
+SkatePipeSub *f_DllFieldEventSkatePipe_00000248(SkatePipeOwner *owner);
+int f_DllFieldEventSkatePipe_00000200(SkatePipeCtx *ctx);
 int f_DllFieldEventSkatePipe_00000180(SkatePipeCtx *ctx);
 u32 f_DllFieldEventSkatePipe_00000188(SkatePipeCtx *ctx);
 void f_DllFieldEventSkatePipe_000002F8(SkatePipeCtx *ctx, u32 a);
@@ -32,16 +42,20 @@ struct Unk_DllFieldEventSkatePipe_base : Unk_DllFieldEventSkatePipe_import {
     Unk_DllFieldEventSkatePipe_base()
         : m_18(0), m_1c(0), m_20(0), m_28(0), m_2e(0) {}
     virtual ~Unk_DllFieldEventSkatePipe_base() {}
-    u32 m_18;
+    SkatePipeOwner *m_18;
     SkatePipeSub *m_1c;
     SkatePipeCtx *m_20;
     u32 m_24;
     u8 m_28;
     u8 unk_29;
-    u8 unk_2a_2c[3];
-    u8 unk_2d;
+    u16 m_2a;
+    u8 m_2c;
+    u8 m_2d;
     u8 m_2e;
     u8 m_2f;
+
+    void Setup(SkatePipeOwner *owner);
+    bool Request(SkatePipeCmd value);
 };
 
 struct Unk_DllFieldEventSkatePipe_vtable_000021BC : Unk_DllFieldEventSkatePipe_base {

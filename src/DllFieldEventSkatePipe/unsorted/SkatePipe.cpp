@@ -38,3 +38,23 @@ void Unk_DllFieldEventSkatePipe_vtable_000021BC::vf7()
     if (f_DllFieldEventSkatePipe_00000180(m_20) != 0)
         m_2f = 1;
 }
+
+//! DllFieldEventSkatePipe:0x0000123C _ZN31Unk_DllFieldEventSkatePipe_base5SetupEP14SkatePipeOwner
+void Unk_DllFieldEventSkatePipe_base::Setup(SkatePipeOwner *owner)
+{
+    m_18 = owner;
+    m_1c = f_DllFieldEventSkatePipe_00000248(m_18);
+    m_20 = m_1c->m_0c;
+}
+
+//! DllFieldEventSkatePipe:0x00001260 _ZN31Unk_DllFieldEventSkatePipe_base7RequestE12SkatePipeCmd
+bool Unk_DllFieldEventSkatePipe_base::Request(SkatePipeCmd value)
+{
+    if (f_DllFieldEventSkatePipe_00000200(m_20) == 0 || m_2e != 0)
+        return false;
+    m_2a = value.a;
+    m_2c = value.b;
+    m_2d = value.c;
+    m_2e = 1;
+    return true;
+}
