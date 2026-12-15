@@ -27,3 +27,5 @@ _ZTV15Unk_FieldHold20ILi7EE = DllField:0x0010AA48
 _ZTV15Unk_FieldHold20ILi8EE = DllField:0x0010AA48
 _ZTV15Unk_FieldHold20ILi9EE = DllField:0x0010AA48
 _ZTV17Unk_FieldDerivedA = DllField:0x0010AC6C
+__aeabi_vec_ctor_nocookie_nodtor = DllField:0x000004A0
+_ZnajP17Unk_DllField_Heap = DllField:0x000004B0
