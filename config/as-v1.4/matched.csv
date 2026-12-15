@@ -10810,6 +10810,8 @@ code.bin:0x003969A8,sub_003969A8,src/main/unsorted/sub_003969A8.cpp,192af51d6027
 0x003998B4,_ZNK3gfl3grp3g3d8H3dModel16GetTevCombineRgbEjj,src/main/gfl/grp/g3d/H3dModel.cpp,964642d5a973fbc7
 0x003998D8,_ZNK3gfl3grp3g3d8H3dModel13GetTevField07Ejj,src/main/gfl/grp/g3d/H3dModel.cpp,a4cc6756ad90daee
 0x003998FC,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldE2Ejh,src/main/gfl/grp/g3d/H3dModel.cpp,c91a693b95f4fd97
+0x00399A00,_ZN24Unk_main_vtable_005E118C9GetEntryAEi,src/main/unsorted/Unk_main_vtable_005E118C.cpp,cec89f728bf898f0
+0x00399A38,_ZN24Unk_main_vtable_005E118C9GetEntryBEi,src/main/unsorted/Unk_main_vtable_005E118C.cpp,611870ba64f9f619
 0x00399B88,_ZNK3gfl3grp3g3d8H3dModel18GetTevCombineAlphaEjj,src/main/gfl/grp/g3d/H3dModel.cpp,cbbabb2fe58d0554
 0x0039B580,_ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,36aca6d0d155d6d0
 code.bin:0x0039BF0C,Unk_main_vtable_005DE108C2Ev,src/main/unsorted/Structors.cpp,8c2794a8b48b0300
