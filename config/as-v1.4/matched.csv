@@ -2335,6 +2335,7 @@ where,symbol,source,key
 0x0030B280,sub_0030B280,src/main/generated/tiny_002.cpp,9b0871aff4f2a947
 0x0030BADC,sub_0030BADC,src/main/generated/tiny_002.cpp,648677e5e08d965c
 0x0030BAE0,sub_0030BAE0,src/main/generated/tiny_002.cpp,18f7fb29ea0607c1
+0x0030F560,_ZN16Unk_RelHolderPtr6Call28Ev,src/main/RelPtrCalls.cpp,ecb6177845a3163a
 0x0030F58C,sub_0030F58C,src/main/unsorted/sub_0030F58C.cpp,6a169d0ed3a5cb72
 0x0031010C,sub_0031010C,src/main/generated/tiny_002.cpp,854e7faa762aa5ac
 0x00310204,sub_00310204,src/main/generated/tiny_002.cpp,044ce7e1a3341f31
@@ -2342,6 +2343,8 @@ where,symbol,source,key
 0x00311268,sub_00311268,src/main/generated/tiny_002.cpp,135867c10153d98d
 0x0031135C,sub_0031135C,src/main/generated/tiny_002.cpp,fe43a4f8e64e928b
 0x0031150C,sub_0031150C,src/main/generated/tiny_002.cpp,e77e873f1d52d325
+0x00311830,_ZN15Unk_RelHolder084CallEv,src/main/RelPtrCalls.cpp,dcc1e1c90b8b9d42
+0x00311BAC,_ZN18Unk_RelHolderPtrC46CallC4Ev,src/main/RelPtrCalls.cpp,cd42db5a57d5a80d
 0x00312B08,sub_00312B08,src/main/generated/tiny_002.cpp,06b4b6a8e7a3d6fd
 0x00316E28,sub_00316E28,src/main/generated/tiny_002.cpp,c174084a9a1f7346
 0x0031CD38,sub_0031CD38,src/main/generated/tiny_002.cpp,dc2712d77d7d3ede
