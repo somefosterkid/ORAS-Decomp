@@ -14692,6 +14692,7 @@ code.bin:0x00535AC0,sub_00535AC0,src/main/unsorted/sub_00535AC0.cpp,673832d1837f
 code.bin:0x00535B70,Unk_main_vtable_005D80703vf3Ev,src/main/unsorted/Unk_main_slotarrays_g6w38.cpp,1522dd9484eb03eb
 code.bin:0x00535C10,sub_00535C10,src/main/unsorted/sub_00535C10.cpp,35b7d2cae9243baa
 code.bin:0x00535C18,sub_00535C18,src/main/unsorted/sub_00535C18.cpp,6bcda9fc7ab1e238
+0x00535C94,Unk_main_vtable_005D8070D1Ev,src/main/g6w79Dtors.cpp,0f12d2ba5d9a5859
 0x00535D00,sub_00535D00,src/main/unsorted/sub_00535D00.cpp,730399a286893949
 code.bin:0x00535D80,sub_00535D80,src/main/unsorted/sub_00535D80.cpp,b7eec2ae20cca31c
 code.bin:0x00535D88,sub_00535D88,src/main/unsorted/sub_00535D88.cpp,3ec835295be20943
@@ -14699,6 +14700,7 @@ code.bin:0x00535E28,Unk_main_vtable_005D80B83vf4Ei,src/main/unsorted/Unk_main_sl
 code.bin:0x00535E38,Unk_main_vtable_005D80B83vf3Ev,src/main/unsorted/Unk_main_slotarrays_g6w38.cpp,9030e2f286936d0a
 code.bin:0x00535ED0,sub_00535ED0,src/main/unsorted/sub_00535ED0.cpp,93bf5d7ba3191eb5
 code.bin:0x00535ED8,sub_00535ED8,src/main/unsorted/sub_00535ED8.cpp,f988c84a88b40208
+0x00535F54,Unk_main_vtable_005D80B8D1Ev,src/main/g6w79Dtors.cpp,f5e1a5ec253877f8
 0x00535FB0,sub_00535FB0,src/main/unsorted/sub_00535FB0.cpp,b8e694016fde2502
 0x00535FC0,sub_00535FC0,src/main/unsorted/sub_00535FC0.cpp,c66c9d8c910efef9
 code.bin:0x00536048,sub_00536048,src/main/unsorted/sub_00536048.cpp,2f022d3f435eedfe
@@ -14707,6 +14709,7 @@ code.bin:0x005360F0,Unk_main_vtable_005D81003vf4Ei,src/main/unsorted/Unk_main_sl
 code.bin:0x00536104,Unk_main_vtable_005D81003vf3Ev,src/main/unsorted/Unk_main_slotarrays_g6w38.cpp,5deed4eb2515c23d
 code.bin:0x005361A4,sub_005361A4,src/main/unsorted/sub_005361A4.cpp,18eb3da2cc01214a
 code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae4e51
+0x00536228,Unk_main_vtable_005D8100D1Ev,src/main/g6w79Dtors.cpp,a0e46ebab855482b
 0x005370BC,sub_005370BC,src/main/g6w64/Dtors536.cpp,b7b5634f060b4208
 0x00538034,sub_00538034,src/main/g6w64/Dtors536.cpp,f1372f42c786b65f
 0x005397CC,sub_005397CC,src/main/generated/tiny_006.cpp,0c3f678a5bb66feb
