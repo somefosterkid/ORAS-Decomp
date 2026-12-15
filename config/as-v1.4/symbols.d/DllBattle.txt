@@ -1,0 +1,4 @@
+# DllBattle: names for match.py (tools/g6/symbols.py add)
+_ZTV19Unk_Vec3LinearTrack = DllBattle:0x000E6128
+_ZTV15Unk_Vec3Stepper = DllBattle:0x000E61C8
+_ZTV17Unk_Vec3TrackBase = DllBattle:0x000E61F4
