@@ -9276,6 +9276,8 @@ code.bin:0x001F1094,Unk_main_vtable_005D4850D0Ev,src/main/unsorted/Structors.cpp
 0x001F1518,sub_001F1518,src/main/generated/tiny_000.cpp,52a7fe9c18524a69
 0x001F1618,sub_001F1618,src/main/generated/tiny_000.cpp,4a1e569e01b5b633
 0x001F1634,sub_001F1634,src/main/generated/tiny_000.cpp,efe7adef977e7b34
+code.bin:0x001F41E4,sub_001F41E4,src/main/SubObjForwarders.cpp,1ab4ec068ac2d4ee
+code.bin:0x001F41FC,sub_001F41FC,src/main/SubObjForwarders.cpp,a30caf3edf649adf
 0x001F4274,sub_001F4274,src/main/generated/tiny_000.cpp,c27f3967bc2c8074
 0x001F4278,sub_001F4278,src/main/generated/tiny_000.cpp,ffecbaf456ad7b15
 0x001F427C,sub_001F427C,src/main/generated/tiny_000.cpp,db1263b9f2d15ead
@@ -9285,11 +9287,14 @@ code.bin:0x001F1094,Unk_main_vtable_005D4850D0Ev,src/main/unsorted/Structors.cpp
 0x001F4424,sub_001F4424,src/main/generated/tiny_000.cpp,83424f2a459df5e9
 0x001F4480,sub_001F4480,src/main/generated/tiny_000.cpp,f7983e9af0ea4176
 0x001F44E0,sub_001F44E0,src/main/generated/tiny_000.cpp,0e3c7e2927a557c5
+code.bin:0x001F44E8,sub_001F44E8,src/main/SubObjForwarders.cpp,902493444ececfd8
 0x001F4514,sub_001F4514,src/main/generated/tiny_000.cpp,fb8693f4d97ce031
 0x001F4554,sub_001F4554,src/main/generated/tiny_000.cpp,62af7c58265c9c6a
 0x001F455C,sub_001F455C,src/main/generated/tiny_000.cpp,c75b3b601e4bb45a
 0x001F4588,sub_001F4588,src/main/generated/tiny_000.cpp,88a1358a7510b126
+code.bin:0x001F4640,sub_001F4640,src/main/SubObjForwarders.cpp,8ffef427528e84d1
 0x001F4658,sub_001F4658,src/main/generated/tiny_000.cpp,e745c10eb0de4080
+code.bin:0x001F4660,sub_001F4660,src/main/SubObjForwarders.cpp,a40d5cc728250e3d
 0x001F4C04,sub_001F4C04,src/main/generated/tiny_000.cpp,b3327d920adb9995
 0x001F4E88,sub_001F4E88,src/main/unsorted/sub_001F4E88.cpp,5b66ae07550c0a21
 0x001F4E94,sub_001F4E94,src/main/unsorted/sub_001F4E94.cpp,fdf2b6cbb08b23ba
@@ -9399,6 +9404,7 @@ code.bin:0x00206228,sub_00206228,src/main/unsorted/sub_00206228.cpp,2bd77dcc6aab
 0x002068F4,sub_002068F4,src/main/generated/tiny_000.cpp,865feea89d857e69
 code.bin:0x002069BC,sub_002069BC,src/main/HookedDeletes_2.cpp,28fce8811b3325fb
 0x002069D4,sub_002069D4,src/main/generated/tiny_000.cpp,5cf22437f35e8019
+code.bin:0x00206A3C,sub_00206A3C,src/main/SubObjForwarders.cpp,c1d96535fc0c6675
 0x00206A6C,sub_00206A6C,src/main/DeletingDtorsG6w48.cpp,5f3b2e731c57d690
 code.bin:0x002078AC,sub_002078AC,src/main/HookedDeletes_2.cpp,5ce186b549bcc910
 0x002078C4,sub_002078C4,src/main/generated/tiny_000.cpp,3bbfb6e0864fc03d
@@ -9430,6 +9436,7 @@ code.bin:0x0020BD1C,sub_0020BD1C,src/main/unsorted/sub_0020BD1C.cpp,8131251368bd
 0x0020BD68,sub_0020BD68,src/main/unsorted/sub_0020BD68.cpp,42c0103b57c6cf62
 0x0020BE98,sub_0020BE98,src/main/DeletingDtorsG6w48.cpp,a8830c108dc937a7
 0x0020FCDC,sub_0020FCDC,src/main/generated/tiny_000.cpp,990da52404781110
+code.bin:0x0020FCE8,sub_0020FCE8,src/main/SubObjForwarders.cpp,4ca5976a379a846f
 0x0020FD00,sub_0020FD00,src/main/generated/tiny_000.cpp,370995d126301ab8
 0x0020FD10,sub_0020FD10,src/main/DeletingDtorsG6w48.cpp,745e3b5757e63e1e
 0x0020FD20,sub_0020FD20,src/main/generated/tiny_001.cpp,ceadcbdfd07037e1
