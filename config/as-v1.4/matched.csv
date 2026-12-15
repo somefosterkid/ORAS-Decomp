@@ -2286,6 +2286,7 @@ where,symbol,source,key
 0x0033A9E8,sub_0033A9E8,src/main/unsorted/sub_0033A9E8.cpp,327d3fd86d40e729
 0x0033A9F0,sub_0033A9F0,src/main/generated/tiny_002.cpp,f79e42527040ed5b
 0x0033A9F4,sub_0033A9F4,src/main/generated/tiny_002.cpp,a9d1c4b693791c31
+0x0033AA00,sub_0033AA00,src/main/unsorted/UnkSmallHelpers4.cpp,4b1aa5d995a7a1e3
 0x0033AA34,sub_0033AA34,src/main/unsorted/sub_0033AA34.cpp,88fd69c7f9d2a7c8
 0x0033AA44,sub_0033AA44,src/main/generated/tiny_002.cpp,8829d6c1d4a9b517
 0x0033AD6C,sub_0033AD6C,src/main/unsorted/Dtors_g6w65.cpp,536292852101eec8
@@ -2316,6 +2317,7 @@ where,symbol,source,key
 0x0033CC6C,sub_0033CC6C,src/main/generated/tiny_002.cpp,cd9108ce61f144d2
 0x0033CECC,sub_0033CECC,src/main/generated/tiny_002.cpp,f1071ed456bf0565
 0x0033CEE0,sub_0033CEE0,src/main/generated/tiny_002.cpp,06919894e32a05c0
+0x0033D55C,sub_0033D55C,src/main/unsorted/UnkSmallHelpers4.cpp,7a67ed4a12376ebb
 0x0033D590,sub_0033D590,src/main/generated/tiny_002.cpp,88ed25702ef31f92
 0x0033D740,sub_0033D740,src/main/unsorted/sub_0033D740.cpp,30b8db8e435f9da4
 0x0033D748,sub_0033D748,src/main/unsorted/sub_0033D748.cpp,aefd9c57da1d7ee3
