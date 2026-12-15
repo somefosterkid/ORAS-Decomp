@@ -10764,7 +10764,9 @@ code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b
 0x00389580,sub_00389580,src/main/generated/tiny_002.cpp,46b282b523541f08
 0x00389FD4,sub_00389FD4,src/main/generated/tiny_002.cpp,c7722eff6e6df8e8
 0x0038A15C,sub_0038A15C,src/main/generated/tiny_002.cpp,8271fa79f0a9502c
+0x0038C1E4,_ZN10Unk_KeyMap6Touch1Ej,src/main/unsorted/Unk_KeyMap.cpp,290c0b886b5f397e
 0x0038CFA8,sub_0038CFA8,src/main/generated/tiny_002.cpp,bbbbd783571be401
+0x0038FBC0,_ZN10Unk_KeyMap6Touch2Ej,src/main/unsorted/Unk_KeyMap.cpp,ce4c6609c0801b78
 0x00390274,sub_00390274,src/main/generated/tiny_002.cpp,74cb4a95c55aa0dd
 0x003902C0,sub_003902C0,src/main/generated/tiny_002.cpp,2ba50f869ee0fa56
 0x00391028,sub_00391028,src/main/generated/tiny_002.cpp,326a09569dabaca2
