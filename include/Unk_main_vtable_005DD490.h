@@ -8,6 +8,7 @@ class Unk_main_vtable_005DD490 {
 public:
     Unk_main_vtable_005DD490();  // a constructor, code.bin:0036129C: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005DD490();
+    void sub_00361208();  // gives back what the object holds (code.bin:00361208)
 
     // data members, from how the class's functions use this (tools/fields.py)
     u32 field_4;  // +0x4, a guess: from 1 function
