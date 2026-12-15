@@ -6,7 +6,7 @@
 // Interface whose second virtual slot releases the object. Names guessed.
 struct Unk_Releasable {
     virtual void v0();
-    virtual void Release();
+    virtual void Release(void* p);
 };
 
 #endif
