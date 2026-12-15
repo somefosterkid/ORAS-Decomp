@@ -13867,11 +13867,12 @@ DllKawaigari:0x0001387C,f_DllKawaigari_0001387C,src/DllKawaigari/Pool.cpp,47bd17
 DllKawaigari:0x00013944,f_DllKawaigari_00013944,src/DllKawaigari/generated/fwd_00013944.cpp,bac0db7235fe53c0
 DllKawaigari:0x00013948,f_DllKawaigari_00013948,src/DllKawaigari/Kg79.cpp,df81fc89c17fdb37
 DllKawaigari:0x00013A98,f_DllKawaigari_00013A98,src/DllKawaigari/generated/fwd_00013A98.cpp,d64d0ed09164e736
-DllKawaigari:0x0001DE44,_ZN6KgHost8SetScaleEf,src/DllKawaigari/KgHost.cpp,216d566b03199745
-DllKawaigari:0x0001DE80,_ZN6KgHost12SetFlag0PairEij,src/DllKawaigari/KgHost.cpp,9564c262dbcf8dc0
-DllKawaigari:0x0001DECC,_ZN6KgHost6SetPosEiiPK4Vec3,src/DllKawaigari/KgHost.cpp,32a88ba5c4528580
+DllKawaigari:0x0001D7C8,_ZN6KgHost4PlayEiji,src/DllKawaigari/KgHost.cpp,49694b67ef5ff152
+DllKawaigari:0x0001DE44,_ZN6KgHost8SetScaleEf,src/DllKawaigari/KgHost.cpp,25e67e7c9049b81e
+DllKawaigari:0x0001DE80,_ZN6KgHost12SetFlag0PairEij,src/DllKawaigari/KgHost.cpp,7bf324724be2e553
+DllKawaigari:0x0001DECC,_ZN6KgHost6SetPosEiiPK4Vec3,src/DllKawaigari/KgHost.cpp,3773bee00e1a42a8
 DllKawaigari:0x0001DF04,f_DllKawaigari_0001DF04,src/DllKawaigari/Slots2.cpp,0f94223fbc17bdbf
-DllKawaigari:0x0001DF7C,_ZN6KgHost8SetFlag0Eiij,src/DllKawaigari/KgHost.cpp,a6869c6d466f5b54
+DllKawaigari:0x0001DF7C,_ZN6KgHost8SetFlag0Eiij,src/DllKawaigari/KgHost.cpp,0062e80b2435e462
 DllKawaigari:0x0001FCB0,_ZN5Mtx338IdentityEv,src/DllKawaigari/Mtx33.cpp,4aea7a781d155199
 DllKawaigari:0x00020148,f_DllKawaigari_00020148,src/DllKawaigari/Stats.cpp,6dd73a526d4f9e44
 DllKawaigari:0x00021FE8,f_DllKawaigari_00021FE8,src/DllKawaigari/Approx.cpp,09533f8c7722610f
