@@ -1,0 +1,42 @@
+#ifndef UNK_MAIN_VTABLE_005DAA64_H
+#define UNK_MAIN_VTABLE_005DAA64_H
+
+#include "types.h"
+
+// Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
+// widths are the game's, names are guesses (m_unkXX). void* = loaded then dereferenced.
+// Slots 0 and 1 are the destructors; slot N sits at vtable +4*N.
+class Unk_main_vtable_005DAA64 {
+public:
+    virtual void vf0() = 0;  // code.bin:002ACC6C
+    virtual void vf1() = 0;  // code.bin:002ACC5C
+    virtual void vf2() = 0;  // code.bin:004ACC58
+    virtual void vf3() = 0;  // code.bin:004ACD58
+    virtual void vf4() = 0;  // code.bin:002ABC7C
+    virtual void vf5() = 0;  // code.bin:002AB320
+    virtual void vf6() = 0;  // code.bin:00246FA8
+    virtual void vf7() = 0;  // code.bin:0024371C
+    virtual void vf8() = 0;  // code.bin:0020D6BC
+    virtual void vf9() = 0;  // code.bin:002AAE0C
+    virtual void vf10() = 0;  // code.bin:002AACE8
+    virtual void vf11() = 0;  // code.bin:002AA73C
+    virtual void vf12() = 0;  // code.bin:0024751C
+    virtual void vf13() = 0;  // code.bin:004ACD60
+    virtual void vf14() = 0;  // code.bin:00246C14
+    virtual void vf15() = 0;  // code.bin:002AAE08
+    virtual void vf16() = 0;  // code.bin:004AB1A8
+    virtual void vf17() = 0;  // code.bin:004AB1A0
+    virtual void vf18() = 0;  // code.bin:00243C5C
+
+    u8 m_pad4[0x54];  // +0x4
+    u32 m_unk58;  // +0x58
+    u8 m_pad5C[0x3C];  // +0x5C
+    u16 m_unk98;  // +0x98
+    u8 m_pad9A[0x126];  // +0x9A
+    u32 m_unk1C0;  // +0x1C0
+    u8 m_pad1C4[0x60];  // +0x1C4
+    void* m_unk224;  // +0x224
+};
+
+#endif
+
