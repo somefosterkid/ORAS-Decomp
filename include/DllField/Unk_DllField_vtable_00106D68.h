@@ -11,6 +11,10 @@
 class Unk_DllField_vtable_00106D68 : public Unk_main_vtable_005DCC40, public Unk_DllField_Interface74 {
 public:
     virtual ~Unk_DllField_vtable_00106D68();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();

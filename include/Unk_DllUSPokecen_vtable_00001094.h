@@ -2,14 +2,13 @@
 #define UNK_DLLUSPOKECEN_VTABLE_00001094_H
 
 #include "types.h"
+#include "gfl/grp/g3d/H3dCommand.h"
 
 // Members of the Pokemon Center unit whose types live in code.bin (constructor and
 // destructor are imports there). Names guessed; only their sizes are known.
-// common 0x10-byte base of the two element types; Release is a code.bin function
-struct Unk_Pokecen_ElemBase {
-    void Release();
-    u8 m_00[0x10];
-};
+// common 0x10-byte base of the two element types: a gfl::grp::g3d::H3dCommand (the call the
+// units make on each element on teardown is its EndCommand, code.bin 0x003729D4)
+typedef gfl::grp::g3d::H3dCommand Unk_Pokecen_ElemBase;
 
 struct Unk_Pokecen_Elem10 : Unk_Pokecen_ElemBase {
     Unk_Pokecen_Elem10();

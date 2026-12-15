@@ -1,0 +1,33 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLBAG_VTABLE_00015C88_H
+#define INCLUDE_UNK_DLLBAG_VTABLE_00015C88_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllBag_vtable_00015C88_Poly {
+    virtual void vf0();
+    virtual void vf1();
+};
+
+// module DllBag; vtable of 3 slots
+class Unk_DllBag_vtable_00015C88 {
+public:
+    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
+    virtual ~Unk_DllBag_vtable_00015C88();  // slots 1,2
+    u32 m_4;  // +0x4, 2 fn
+    u8 unk_8[0x4];
+    Unk_DllBag_vtable_00015C88_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
+    u8 unk_10[0x1c];
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 1 fn
+    u8 unk_34[0x24];
+    void * m_58;  // +0x58, 1 fn
+    u8 unk_5C[0x4];
+    Unk_DllBag_vtable_00015C88_Poly *m_60;  // +0x60, 3 fn, slots called 0x4
+    u8 unk_64[0x8];
+    u32 m_6c;  // +0x6c, 1 fn
+};
+
+// 32-bit layout: at least 0x70 bytes (highest member seen); allocation sites disagree or are absent
+#endif

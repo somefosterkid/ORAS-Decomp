@@ -1,0 +1,62 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_MAIN_VTABLE_005DBC38_H
+#define INCLUDE_UNK_MAIN_VTABLE_005DBC38_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DBC38_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+};
+
+// module code.bin; vtable of 13 slots
+class Unk_main_vtable_005DBC38 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
+    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
+    virtual void vf10();  // slot 10
+    virtual void vf11();  // slot 11
+    virtual void vf12();  // slot 12
+    u8 m_4;  // +0x4, 1 fn
+    u8 unk_5[0x7];
+    Unk_main_vtable_005DBC38_Poly *m_c;  // +0xc, 3 fn, slots called 0x18,0x1c
+    void * m_10;  // +0x10, 1 fn
+    u8 unk_14[0x1c];
+    s8 m_30;  // +0x30, 1 fn
+    u8 unk_31[0x3];
+    void * m_34;  // +0x34, 1 fn
+    u32 m_38;  // +0x38, 2 fn
+    u8 unk_3C[0x4c];
+    u32 m_88;  // +0x88, 2 fn
+    u8 unk_8C[0x30];
+    Unk_main_vtable_005DBC38_Poly *m_bc;  // +0xbc, 1 fn, slots called 0x0
+    u8 unk_C0[0x2c];
+    u32 m_ec;  // +0xec, 1 fn
+    f32 m_f0;  // +0xf0, 1 fn
+    f32 m_f4;  // +0xf4, 1 fn
+    u32 m_f8;  // +0xf8, 1 fn
+    u8 unk_FC[0x30];
+    u8 m_12c;  // +0x12c, 1 fn
+    u8 unk_12D[0x3];
+    void * m_130;  // +0x130, 2 fn
+    u8 unk_134[0x3c];
+    Unk_main_vtable_005DBC38_Poly *m_170;  // +0x170, 1 fn, slots called 0x0
+};
+
+// 32-bit layout: at least 0x174 bytes (highest member seen); allocation sites disagree or are absent
+#endif

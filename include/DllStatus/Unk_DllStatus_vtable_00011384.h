@@ -1,0 +1,38 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLSTATUS_VTABLE_00011384_H
+#define INCLUDE_UNK_DLLSTATUS_VTABLE_00011384_H
+
+#include "types.h"
+
+
+// module DllStatus; vtable of 3 slots
+class Unk_DllStatus_vtable_00011384 {
+public:
+    virtual ~Unk_DllStatus_vtable_00011384();  // slots 0,1
+    virtual void vf2();  // slot 2
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x18];
+    u32 m_24;  // +0x24, 1 fn
+    s8 m_28;  // +0x28, 1 fn
+    s8 m_29;  // +0x29, 1 fn
+    u8 unk_2A[0x1e];
+    void * m_48;  // +0x48, 1 fn
+    u32 m_4c;  // +0x4c, 1 fn
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u32 m_58;  // +0x58, 1 fn
+    void * m_5c;  // +0x5c, 1 fn
+    u32 m_60;  // +0x60, 1 fn
+    u32 m_64;  // +0x64, 1 fn
+    void * m_68;  // +0x68, 1 fn
+    u32 m_6c;  // +0x6c, 1 fn
+    u8 unk_70[0x4];
+    u32 m_74;  // +0x74, 1 fn
+    u32 m_78;  // +0x78, 1 fn
+    u8 unk_7C[0x14];
+    u32 m_90;  // +0x90, 1 fn
+};
+
+// 32-bit layout: at least 0x94 bytes (highest member seen); allocation sites disagree or are absent
+#endif
