@@ -173,3 +173,62 @@ bool f_DllField_000840DC(Unk_F36Table8C* a, int idx, u32 val)
     }
     return false;
 }
+
+//! DllField:0x000A1BCC f_DllField_000A1BCC
+bool f_DllField_000A1BCC(int x)
+{
+    switch (x) {
+    case 3:
+    case 0xE:
+    case 0x1B:
+    case 0x1F:
+    case 0x22:
+        return true;
+    }
+    return false;
+}
+
+//! DllField:0x000A37E0 f_DllField_000A37E0
+bool f_DllField_000A37E0(int x)
+{
+    switch (x) {
+    case 0:
+    case 6:
+    case 7:
+    case 8:
+    case 0xE:
+        return true;
+    }
+    return false;
+}
+
+//! DllField:0x00088C54 f_DllField_00088C54
+void f_DllField_00088C54(Unk_F36Owner1B0* a)
+{
+    if (a->m_has1B4) {
+        if (a->m_obj1B0)
+            delete a->m_obj1B0;
+        a->m_obj1B0 = 0;
+        a->m_has1B4 = 0;
+    }
+}
+
+//! DllField:0x0008EBAC f_DllField_0008EBAC
+void f_DllField_0008EBAC(Unk_F36Pos230* a, Unk_F36Vec3I* p)
+{
+    a->m_pos.m_x = p->m_x;
+    a->m_pos.m_y = p->m_y;
+    a->m_pos.m_z = p->m_z;
+    if (a->m_enabled)
+        sub_003C1220(a, &a->m_pos, a->m_val244);
+}
+
+//! DllField:0x000962BC f_DllField_000962BC
+u32 f_DllField_000962BC(void* self, u32* args)
+{
+    u32 c = args[3] != 0;
+    u16 b = args[2];
+    u16 a = args[1];
+    sub_003FCAF8(sub_003FE92C()->m_obj14, a, b, c);
+    return 0;
+}

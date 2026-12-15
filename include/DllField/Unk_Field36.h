@@ -172,4 +172,30 @@ void sub_001E37D8(void* obj, s16 a, bool b);
 u32 sub_001E51D8(void* obj);
 u32 sub_001E480C(void* obj, u16 v);
 
+struct Unk_F36Deletable {
+    virtual ~Unk_F36Deletable();
+};
+
+struct Unk_F36Owner1B0 {
+    u8 m_pad0[0x1B0];
+    Unk_F36Deletable* m_obj1B0; // +0x1B0
+    u8 m_has1B4;                // +0x1B4
+};
+
+struct Unk_F36Vec3I {
+    u32 m_x, m_y, m_z;
+};
+
+struct Unk_F36Pos230 {
+    u8 m_pad0[0x1D8];
+    u8 m_enabled; // +0x1D8
+    u8 m_pad1D9[0x230 - 0x1D9];
+    Unk_F36Vec3I m_pos; // +0x230
+    u8 m_pad23C[0x244 - 0x23C];
+    f32 m_val244; // +0x244
+};
+
+void sub_003C1220(Unk_F36Pos230* a, Unk_F36Vec3I* p, f32 v);
+void sub_003FCAF8(void* obj, u16 a, u16 b, bool c);
+
 #endif
