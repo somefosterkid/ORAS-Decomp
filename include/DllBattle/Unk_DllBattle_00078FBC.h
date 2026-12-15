@@ -48,6 +48,7 @@ struct Unk_DllBattle_Cmp100 {
 struct Unk_DllBattle_Lookup {
     u8 m_pad0[8];
     Unk_DllBattle_Table* m_8;
+    Unk_DllBattle_Record* find(u32 key) const;
     u16 get_c(const u32* p) const;
     u16 get_12(const u32* p) const;
     u16 get_14(const u32* p) const;
