@@ -14573,6 +14573,7 @@ DllKawaigari:0x0000B180,f_DllKawaigari_0000B180,src/DllKawaigari/unsorted/f_DllK
 DllKawaigari:0x0000B1C8,f_DllKawaigari_0000B1C8,src/DllKawaigari/KgDelta.cpp,666fd7cbc7511755
 DllKawaigari:0x0000C5A4,f_DllKawaigari_0000C5A4,src/DllKawaigari/KgMisc.cpp,8290ef00d69985ab
 DllKawaigari:0x0000CBA8,f_DllKawaigari_0000CBA8,src/DllKawaigari/KgDelta.cpp,7dc9df43ff8e3506
+DllKawaigari:0x0000CFC8,f_DllKawaigari_0000CFC8,src/DllKawaigari/KgTrig.cpp,6bf2e7bf29a7fc3a
 DllKawaigari:0x0000D9F0,f_DllKawaigari_0000D9F0,src/DllKawaigari/KgSmallMath.cpp,2ef26928c08c2ccc
 DllKawaigari:0x0000EBC8,f_DllKawaigari_0000EBC8,src/DllKawaigari/generated/tiny_000.cpp,3774b5ee2be6023f
 DllKawaigari:0x00010904,f_DllKawaigari_00010904,src/DllKawaigari/KgSmallMath.cpp,88a9ecd55d32fc16
