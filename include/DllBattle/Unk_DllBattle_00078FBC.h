@@ -14,7 +14,9 @@ struct Unk_DllBattle_Record {
     u16 m_14;
     u8 m_pad16[0x1c - 0x16];
     u32 m_1c[38];
-    u8 m_padb4[0x150 - 0xb4];
+    u8 m_padb4[0x102 - 0xb4];
+    u8 m_102;
+    u8 m_pad103[0x150 - 0x103];
     u16 m_150;
     u8 m_pad152[0x158 - 0x152];
     u16 m_158;
@@ -52,6 +54,14 @@ struct Unk_DllBattle_KeyArgVal {
     s32 m_val;
 };
 Unk_DllBattle_Record* f_DllBattle_00076BF0(Unk_DllBattle_Table* t, u32 key);
+
+// Object with a flag word at 0x18; bit 25 is a one-shot request flag.
+struct Unk_DllBattle_Flags18 {
+    u8 m_pad0[0x18];
+    u32 m_18;
+    bool takeReq();
+    bool setReq();
+};
 
 struct Unk_DllBattle_Pair {
     u32 m_a;
@@ -117,6 +127,9 @@ struct Unk_DllBattle_Lookup {
     bool not_399C(const u32* p) const;
     bool not_85C_12(const u32* p) const;
     bool not_chk_d(const u32* p) const;
+    bool is_chk_d(const u32* p) const;
+    bool bitB(const Unk_DllBattle_KeyVal* p) const;
+    bool eq_102(const Unk_DllBattle_KeyVal* p) const;
     s32 chk_val(const Unk_DllBattle_KeyVal* p) const;
     bool eq_12(const Unk_DllBattle_KeyVal* p) const;
     bool a_gt(const u32* p) const;
