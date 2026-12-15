@@ -7603,6 +7603,7 @@ DllUSContestMuseum:0x00000230,f_DllUSContestMuseum_00000230,src/DllUSContestMuse
 DllUSContestMuseum:0x00000238,f_DllUSContestMuseum_00000238,src/DllUSContestMuseum/unsorted/f_DllUSContestMuseum_00000238.cpp,f658408fa85de4c4
 DllUSContestMuseum:0x00000240,f_DllUSContestMuseum_00000240,src/DllUSContestMuseum/unsorted/f_DllUSContestMuseum_00000240.cpp,fd24bc3500366fd9
 DllUSContestMuseum:0x0000024C,f_DllUSContestMuseum_0000024C,src/DllUSContestMuseum/unsorted/f_DllUSContestMuseum_0000024C.cpp,221fa431d3129de7
+DllUSContestMuseum:0x00000254,Unk_DllUSContestMuseum_vtable_000010A47CleanupEv,src/DllUSContestMuseum/Clean.cpp,8e49d22271f3f6ef
 DllUSContestMuseum:0x000008CC,f_DllUSContestMuseum_000008CC,src/DllUSContestMuseum/unsorted/f_DllUSContestMuseum_000008CC.cpp,759551c57cf0bc46
 DllUSContestVenue:0x00000220,f_DllUSContestVenue_00000220,src/DllUSContestVenue/generated/tiny_000.cpp,26cb8f1ea3bb0a55
 DllUSContestVenue:0x00000224,f_DllUSContestVenue_00000224,src/DllUSContestVenue/generated/tiny_000.cpp,c953d14137401ac0
@@ -9762,6 +9763,8 @@ code.bin:0x002339F0,sub_002339F0,src/main/unsorted/sub_002339F0.cpp,36b30e84e6b3
 code.bin:0x00233A0C,sub_00233A0C,src/main/unsorted/sub_00233A0C.cpp,050d74916652fe3b
 code.bin:0x00233A28,sub_00233A28,src/main/unsorted/sub_00233A28.cpp,8d38765c5d68be3c
 code.bin:0x00233B20,sub_00233B20,src/main/unsorted/sub_00233B20.cpp,adcccaf1618be57e
+code.bin:0x00233D14,Unk_main_vtable_005D6208D0Ev,src/main/unsorted/Unk_main_vtable_005D6208.cpp,cb048035787d989d
+code.bin:0x00233D30,Unk_main_vtable_005D6208D1Ev,src/main/unsorted/Unk_main_vtable_005D6208.cpp,2354ac0f61b772d2
 code.bin:0x002370A8,sub_002370A8,src/main/unsorted/sub_002370A8.cpp,bd7f50ee338915d9
 0x00237B54,sub_00237B54,src/main/generated/tiny_002.cpp,41c50fde057a0060
 0x0023C710,sub_0023C710,src/main/generated/tiny_002.cpp,2dd00b29d4b6e30d
