@@ -18,7 +18,7 @@ DllContestCommon	1	1	76	0	0	0	0
 DllContestOhirome	74	74	888	0	0	0	0
 DllContestPhoto	22	22	232	0	0	0	0
 DllContestPortrait	4	4	148	0	0	0	0
-DllContestResult	78	78	976	0	0	0	0
+DllContestResult	79	79	1224	0	0	0	0
 DllDendouDemo	13	13	428	0	0	0	0
 DllDendouPC	21	21	560	0	0	0	0
 DllDialogCommon	20	20	448	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	30	30	996	0	0	0	0
 DllWazaOboe	36	36	644	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7817	7797	183524	0	20	0	0
+code.bin	7822	7802	183984	0	20	0	0
