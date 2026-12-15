@@ -2,10 +2,11 @@
 #define DLLFIELD_UNK_DLLFIELD_ARRAYNEW_H
 
 #include "types.h"
+#include <stddef.h>
 
 // Owners of a heap (+0x3c) that allocate arrays of small records. Names guessed.
 struct Unk_DllField_Heap;
-void* operator new[](unsigned int size, Unk_DllField_Heap* heap);
+void* operator new[](size_t size, Unk_DllField_Heap* heap);
 
 struct Unk_DllField_Rec1C {
     Unk_DllField_Rec1C();
