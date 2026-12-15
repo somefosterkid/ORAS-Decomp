@@ -23,6 +23,10 @@ public:
     virtual void vf3();
 };
 
+class Unk_DllBattleMatch_Base;
+void sub_0033DD4C(Unk_DllBattleMatch_Base* self, u32 a, u32 b, u32 c); // code.bin:0033DD4C
+void sub_00361A10(void* checker, u32 a, u32 b, u32 c); // code.bin:00361A10
+
 class Unk_DllBattleMatch_Base {
 public:
     virtual void vf0();
@@ -41,6 +45,8 @@ public:
     virtual bool vf14(u32 a);
 
     void Cleanup(); // code.bin:0033E088
+    void Prepare_EC38(u32 a);
+    void Prepare_ED14(u32 a);
 
     u8 m_unk_04[0x58];
     void* m_checker; // +0x5C
