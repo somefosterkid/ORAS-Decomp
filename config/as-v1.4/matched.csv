@@ -7022,6 +7022,7 @@ DllBattle:0x000418F0,f_DllBattle_000418F0,src/DllBattle/StateTrace.cpp,12282e26e
 DllBattle:0x00041914,f_DllBattle_00041914,src/DllBattle/unsorted/f_DllBattle_00041914.cpp,87b759208b6d8dcc
 DllBattle:0x00041D34,f_DllBattle_00041D34,src/DllBattle/generated/tiny_000.cpp,069e444aec30898a
 DllBattle:0x00042448,f_00042448,src/DllBattle/BattleCtrlTrace.cpp,0a053354a7df56b6
+DllBattle:0x00042810,freeBox,src/DllBattle/BtlSmallObjs.cpp,1d7e47c27b59c600
 DllBattle:0x000447A4,f_DllBattle_000447A4,src/DllBattle/unsorted/f_DllBattle_000447A4.cpp,4b019d1c00fead54
 DllBattle:0x0004502C,f_DllBattle_0004502C,src/DllBattle/unsorted/f_DllBattle_0004502C.cpp,ebe0ce82709c89f8
 DllBattle:0x000456A8,f_DllBattle_000456A8,src/DllBattle/StateTrace.cpp,9a80b5dc8c1ea9d1
