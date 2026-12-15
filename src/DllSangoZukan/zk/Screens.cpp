@@ -2,6 +2,11 @@
 
 void f_DllSangoZukan_00017B00(void* p);
 void f_DllSangoZukan_000003E8(void* p, int v);
+int f_DllSangoZukan_0001902C(void* p);
+int f_DllSangoZukan_00018E38(void* p);
+void f_DllSangoZukan_00002534(void* p);
+void f_DllSangoZukan_000031EC(void* p);
+void f_DllSangoZukan_000002A8(void* p, u32 v);
 
 //! DllSangoZukan:0x00003124 f_DllSangoZukan_00003124
 int f_DllSangoZukan_00003124(Unk_StepClearFlag* p) {
@@ -75,3 +80,26 @@ int f_DllSangoZukan_00020880(Unk_StepMarker18* p) {
     p->m_index = (p->m_index + 1) % 12;
     return 0;
 }
+
+//! DllSangoZukan:0x00004770 f_DllSangoZukan_00004770
+int f_DllSangoZukan_00004770(Unk_StepCall20* p) {
+    if (f_DllSangoZukan_0001902C(p->m_target)) {
+        return 1;
+    }
+    p->m_index = (p->m_index + 1) % 12;
+    return 0;
+}
+
+//! DllSangoZukan:0x0000A270 f_DllSangoZukan_0000A270
+int f_DllSangoZukan_0000A270(Unk_StepCall1C* p) {
+    if (f_DllSangoZukan_00018E38(p->m_target)) {
+        return 1;
+    }
+    p->m_index = (p->m_index + 1) % 12;
+    return 0;
+}
+
+
+
+
+// not matched: 0x3004 (strd of the 2,0 pair then str; compiler orders the stores the other way), 0x23D0 and 0x A6D8 (game hoists the zero before the pending test)

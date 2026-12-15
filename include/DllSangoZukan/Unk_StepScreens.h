@@ -81,4 +81,47 @@ public:
     void* m_target;  // +0x20
 };
 
+struct Unk_StepInnerTarget {
+    u8 unk_0[0x38];
+    void* m_target;  // +0x38
+};
+
+struct Unk_StepInnerOwner {
+    u8 unk_0[0x1C];
+    Unk_StepInnerTarget* m_inner;  // +0x1C
+};
+
+class Unk_StepRequest38 {
+public:
+    virtual ~Unk_StepRequest38();
+    u8 m_index;
+    u8 unk_5[0x13];
+    Unk_StepInnerOwner* m_owner;  // +0x18
+    u8 unk_1C[0x18];
+    u32 m_arg;  // +0x34
+    u8 m_pending;  // +0x38
+};
+
+class Unk_StepRequest3C {
+public:
+    virtual ~Unk_StepRequest3C();
+    u8 m_index;
+    u8 unk_5[0x13];
+    Unk_StepInnerOwner* m_owner;  // +0x18
+    u8 unk_1C[0x18];
+    u32 m_arg;  // +0x34
+    u8 unk_38[4];
+    u8 m_pending;  // +0x3C
+};
+
+class Unk_StepInit34 {
+public:
+    virtual ~Unk_StepInit34();
+    u8 m_index;
+    u8 unk_5[0x2F];
+    u32 m_mode;  // +0x34
+    u32 m_arg;  // +0x38
+    u32 m_extra;  // +0x3C
+};
+
 #endif
