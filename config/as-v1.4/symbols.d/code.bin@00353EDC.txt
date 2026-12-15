@@ -1,0 +1,2 @@
+# code.bin@00353EDC: names for match.py (tools/g6/symbols.py add)
+_ZN15Unk_Field75Sink6AcceptEj = code.bin:0x00366D34
