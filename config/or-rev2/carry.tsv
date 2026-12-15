@@ -7,7 +7,7 @@ DllBattleMatch	439	439	13104	0	0	0	0
 DllBattlePartySelect	18	18	580	0	0	0	0
 DllBattleVideoPlayer	64	64	1976	0	0	0	0
 DllBattleVideoSave	29	29	888	0	0	0	0
-DllBox	23	23	504	0	0	0	0
+DllBox	25	25	712	0	0	0	0
 DllBoxSearch	21	21	356	0	0	0	0
 DllColosseum	14	13	264	0	1	0	0
 DllCommWait	8	8	156	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	30	30	996	0	0	0	0
 DllWazaOboe	35	35	544	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7792	7768	181312	0	24	0	0
+code.bin	7797	7773	181688	0	24	0	0
