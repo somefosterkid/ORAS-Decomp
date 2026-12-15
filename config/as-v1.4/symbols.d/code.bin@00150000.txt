@@ -10,6 +10,7 @@ _ZN2nn3nex17LockedBlockReader10ReadByte1AEv = code.bin:0x0015308C
 _ZN2nn3nex17LockedBlockReader10ReadByte1BEv = code.bin:0x001530B8
 _ZN2nn3nex17LockedBlockReader10ReadBits20Ev = code.bin:0x001530E4
 _ZN2nn3nex17LockedBlockReader10ReadBits25Ev = code.bin:0x00153118
+__aeabi_uidivmod = code.bin:0x0015EC24
 _ZN22Unk_main_Base_0028D3A0dlEPv = code.bin:0x001609E0
 _ZN24Unk_main_vtable_005D6524dlEPv = code.bin:0x001609E0
 _ZN24Unk_main_vtable_005D81E4dlEPv = code.bin:0x001609E0
