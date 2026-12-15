@@ -5528,6 +5528,7 @@ where,symbol,source,key
 0x0046A364,sub_0046A364,src/main/generated/tiny_004.cpp,f2ef71a9af39aebb
 0x0046A390,sub_0046A390,src/main/generated/tiny_004.cpp,f5acc6dcb4e9d48a
 0x0046A798,sub_main_0046A798,src/main/autoport/main_0046A594.cpp,c5070d4856c0c0d4
+0x0046AAFC,Unk_main_vtable_005E0E38::Collect,src/main/Unk_main_vtable_005E0E38.cpp,3c8d390f656500fa
 0x0046AC3C,sub_0046AC3C,src/main/generated/tiny_004.cpp,98389e90e42882c0
 0x0046ACAC,sub_main_0046ACAC,src/main/autoport/main_0046AAA8.cpp,d283429db41e5a8d
 0x0046AE04,sub_main_0046AE04,src/main/autoport/main_0046AC00.cpp,2007a5b92b134e69
