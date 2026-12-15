@@ -4051,6 +4051,7 @@ where,symbol,source,key
 0x00435F40,sub_00435F40,src/main/g6w67/Small.cpp,d45b07900f4f186e
 0x00435F5C,_ZN6netapp12WifiMatching9SetFlagA2Ev,src/main/netapp/WifiMatching.cpp,9547f44201b38bad
 0x00435F68,_ZN6netapp12WifiMatching16OnSessionUpdatedEv,src/main/netapp/WifiMatching.cpp,726068012c8b4456
+0x00435F88,_ZN24Unk_main_vtable_005E01946AttachEPK28Unk_main_vtable_005E0194_Src,src/main/unsorted/Unk_main_vtable_005E0194.cpp,ee2c8eb64f0de390
 0x00435FAC,_ZN6netapp12WifiMatching9SetFlag8FEv,src/main/netapp/WifiMatching.cpp,d7dbb1dd0f273a72
 0x00435FB8,sub_00435FB8,src/main/generated/tiny_004.cpp,2366d26d702cfa31
 0x00435FBC,sub_00435FBC,src/main/generated/tiny_004.cpp,2d534c28d37a078e

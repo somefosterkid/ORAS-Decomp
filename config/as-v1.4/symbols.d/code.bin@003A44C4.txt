@@ -1,2 +1,3 @@
 # code.bin@003A44C4: names for match.py (tools/g6/symbols.py add)
 _ZN15Unk_FieldOwned8D1Ev = 0x003A5E9C
+_ZN24Unk_main_vtable_005DE48CD2Ev = code.bin:0x003A8174
