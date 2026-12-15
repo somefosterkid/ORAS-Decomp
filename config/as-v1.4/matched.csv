@@ -8991,6 +8991,8 @@ code.bin:0x002339F0,sub_002339F0,src/main/unsorted/sub_002339F0.cpp,36b30e84e6b3
 code.bin:0x00233A0C,sub_00233A0C,src/main/unsorted/sub_00233A0C.cpp,050d74916652fe3b
 code.bin:0x00233A28,sub_00233A28,src/main/unsorted/sub_00233A28.cpp,8d38765c5d68be3c
 code.bin:0x00233B20,sub_00233B20,src/main/unsorted/sub_00233B20.cpp,adcccaf1618be57e
+code.bin:0x00233D14,Unk_main_vtable_005D6208D0Ev,src/main/unsorted/Unk_main_vtable_005D6208.cpp,cb048035787d989d
+code.bin:0x00233D30,Unk_main_vtable_005D6208D1Ev,src/main/unsorted/Unk_main_vtable_005D6208.cpp,2354ac0f61b772d2
 0x00233EE8,sub_00233EE8,src/main/generated/tiny_001.cpp,02948e76078a90fa
 0x00233EFC,sub_00233EFC,src/main/generated/tiny_001.cpp,9bee74889e7325d3
 0x00235000,sub_00235000,src/main/generated/tiny_001.cpp,8f3ce181d8a3fd2f
