@@ -46,9 +46,16 @@ struct Unk_FSFlag {
     u8 m_b27C;   // +0x27C
 };
 
+struct Unk_FSPartFlags : Unk_FSPart {
+    u8 m_pad4[0x62 - 4];
+    u8 m_b62;   // +0x62
+    u8 m_b63;
+    u8 m_b64;   // +0x64
+};
+
 struct Unk_FSAA0 {
     u8 m_pad0[0x1A4];
-    Unk_FSPart m_part1A4;   // +0x1A4
+    Unk_FSPartFlags m_part1A4;   // +0x1A4
 };
 
 struct Unk_FSDev100 {
