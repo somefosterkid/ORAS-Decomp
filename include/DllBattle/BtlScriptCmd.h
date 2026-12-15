@@ -105,6 +105,7 @@ struct BtlScriptCmd {
     bool f_DllBattle_0000EDC4(u32 a, const u32* args);
     bool f_DllBattle_0000C6FC(u32 a, const u32* args);
     bool f_DllBattle_0000B51C(u32 a, const u32* args);
+    bool f_DllBattle_0000B3FC(u32 a, const u32* args);
     bool f_DllBattle_00008C30(u32* state, const u32* args);
     bool f_DllBattle_0000B5D4(u32 a, const u32* args);
     bool f_DllBattle_0000DE08(u32 a, const u32* args);
