@@ -1,0 +1,59 @@
+#ifndef INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F4B4_H
+#define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F4B4_H
+
+#include "types.h"
+
+// Unk_DllTownmap_vtable_0000F4B4 (module DllTownmap, as-rev2 vtable): generated from the code of its 14 vtable slots and its constructor/destructor.
+// Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
+
+// Polymorphic helper object reached through members of Unk_DllTownmap_vtable_0000F4B4: only the slot offsets seen called are known
+// (members typed with it are assumed to share one base class).
+struct Unk_DllTownmap_vtable_0000F4B4_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+};
+
+class Unk_DllTownmap_vtable_0000F4B4 {
+public:
+    Unk_DllTownmap_vtable_0000F4B4();  // constructor, DllTownmap:0000A770
+    virtual void vf0();  // slot 0, DllTownmap:0033BBFC
+    virtual void vf1();  // slot 1, DllTownmap:0033BC34
+    virtual void vf2();  // slot 2, DllTownmap:00000A68
+    virtual void vf3();  // slot 3, DllTownmap:0033BC98
+    virtual void vf4();  // slot 4, DllTownmap:0033BC6C
+    virtual ~Unk_DllTownmap_vtable_0000F4B4();  // slots 5,6 (D1,D0), DllTownmap:0000AAD8
+    virtual void vf7();  // slot 7, DllTownmap:004C4ADC
+    virtual void vf8();  // slot 8, DllTownmap:0000A594
+    virtual void vf9();  // slot 9, DllTownmap:0000A55C
+    virtual void vf10();  // slot 10, DllTownmap:00000A64
+    virtual void vf11();  // slot 11, DllTownmap:0033D5F0
+    virtual void vf12();  // slot 12, DllTownmap:00009ACC
+    virtual void vf13();  // slot 13, DllTownmap:00009BE4
+    u8 unk_4[0x54];
+    u32 m_58;  // +0x58, 1 fn
+    u32 m_5c;  // +0x5c, 1 fn
+    u8 unk_60[0x14];
+    u32 m_74;  // +0x74, 2 fn
+    u8 unk_78[0x4];
+    u32 m_7c;  // +0x7c, 1 fn
+    u8 unk_80[0x30];
+    u32 m_b0;  // +0xb0, 1 fn
+    f32 m_b4;  // +0xb4, 2 fn
+    f32 m_b8;  // +0xb8, 1 fn
+    u8 m_bc;  // +0xbc, 1 fn
+    u8 m_bd;  // +0xbd, 2 fn
+    u8 m_be;  // +0xbe, 1 fn
+    u8 unk_BF[0x1];
+    u32 m_c0;  // +0xc0, 1 fn
+    u8 unk_C4[0x24];
+    Unk_DllTownmap_vtable_0000F4B4_Poly *m_e8;  // +0xe8, 1 fn, slots called: 0x4,0x8
+    u32 m_ec;  // +0xec, 1 fn
+    u8 unk_F0[0x2];
+    u8 m_f2;  // +0xf2, 2 fn
+    u8 unk_F3[0x9];
+    u8 m_fc;  // +0xfc, 3 fn
+};
+
+// 32-bit build: the object is at least 0xfd bytes (highest member seen).
+#endif
