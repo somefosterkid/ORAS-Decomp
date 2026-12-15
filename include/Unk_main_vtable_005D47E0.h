@@ -11,7 +11,7 @@ struct Unk_main_vtable_005D47E0 {
     virtual ~Unk_main_vtable_005D47E0();   // slots 0 and 1
 
     u8 unk_4[0x4];
-    void* m_8;   // +0x8 [ldr,str]
+    u8* m_8;    // owned block, kept when m_c is not 1   // +0x8 [ldr,str]
     u8 m_c;   // +0xc [ldrb]
     u8 unk_d[0x33];
     u32 m_40;   // +0x40 [str]

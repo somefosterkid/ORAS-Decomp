@@ -67,7 +67,7 @@ DllPssFavorite	20	20	452	0	0	0	0
 DllPssIconSelect	31	31	876	0	0	0	0
 DllPssMainMenu	22	22	764	0	0	0	0
 DllPssMessageWindow	19	19	732	0	0	0	0
-DllPssPlaySelect	20	20	396	0	0	0	0
+DllPssPlaySelect	25	25	584	0	0	0	0
 DllPssRuleSelect	30	29	592	0	1	0	0
 DllPuzzle	32	32	808	0	0	0	0
 DllRandomTrade	29	29	464	0	0	0	0
@@ -115,10 +115,10 @@ DllUSMirror	14	14	120	0	0	0	0
 DllUSPassage	32	32	296	0	0	0	0
 DllUSPokecen	14	14	564	0	0	0	0
 DllUSR113	8	8	48	0	0	0	0
-DllUSSecretBase	252	252	8684	0	0	0	0
+DllUSSecretBase	254	254	9000	0	0	0	0
 DllUSShrine	13	13	232	0	0	0	0
 DllVSDemo	30	30	996	0	0	0	0
 DllWazaOboe	36	36	644	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7857	7837	187168	0	20	0	0
+code.bin	7863	7843	187508	0	20	0	0

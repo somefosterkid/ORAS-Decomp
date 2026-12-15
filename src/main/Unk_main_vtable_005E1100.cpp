@@ -52,7 +52,7 @@ Unk_main_vtable_005E1100::~Unk_main_vtable_005E1100()
 
 // 0x0047E518 Unk_main_vtable_005E1100::~Unk_main_vtable_005E1100@D0
 
-// 0x0047E3C8 vf7: 2 words off (r5/r6 constants 6/4 swapped) Unk_main_vtable_005E1100::vf7
+// 0x0047E3C8 (2 words off: r5/r6 6/4 swapped; permute no better) Unk_main_vtable_005E1100::vf7
 void Unk_main_vtable_005E1100::vf7()
 {
     if (m_flag == 1) {
