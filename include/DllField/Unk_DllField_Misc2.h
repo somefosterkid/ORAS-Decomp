@@ -77,4 +77,22 @@ struct Unk_DllField_Pair {
     void f_DllField_00006B08();
 };
 
+struct Unk_DllField_Chain3 {
+    u8 unk_0[0x10];
+    void* m_10;
+};
+
+struct Unk_DllField_Chain2 {
+    u8 unk_0[4];
+    Unk_DllField_Chain3* m_4;
+};
+
+u32 sub_004C5278(void* p);
+
+struct Unk_DllField_Chain1 {
+    u8 unk_0[0x24];
+    Unk_DllField_Chain2* m_24;
+    bool f_DllField_0000D8EC();
+};
+
 #endif

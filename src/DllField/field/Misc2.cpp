@@ -48,3 +48,14 @@ void Unk_DllField_Pair::f_DllField_00006B08() {
     m_first->vf9();
     m_second->vf9();
 }
+
+// not matched (armcc keeps ldrne/cmpne fused, ours splits): DllField:0x0000D8EC
+bool Unk_DllField_Chain1::f_DllField_0000D8EC() {
+    Unk_DllField_Chain2* a = m_24;
+    if (a && a->m_4) {
+        void* c = a->m_4->m_10;
+        if (c)
+            return sub_004C5278(c) != 0;
+    }
+    return false;
+}
