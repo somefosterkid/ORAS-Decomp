@@ -103,6 +103,7 @@ code.bin 00409CDC
 code.bin 0042D840
 code.bin 0043369C
 code.bin 004497E0
+code.bin 0044AD00
 code.bin 0044EA88
 code.bin 0044F2B8
 code.bin 0044FE68
