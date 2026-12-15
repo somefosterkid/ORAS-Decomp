@@ -77,3 +77,81 @@ bool Unk_DllBattle_Cmd::CmdSlotSet14Clr12(u32 unused, const u32 *args) {
     s->m_unk12 = 0;
     return true;
 }
+
+//! DllBattle:0x0000C4D8 _ZN17Unk_DllBattle_Cmd8StepC4D8EPi
+bool Unk_DllBattle_Cmd::StepC4D8(int *seq) {
+    switch (*seq) {
+    case 0:
+        f_DllBattle_00041914(m_target);
+        ++*seq;
+        break;
+    case 1:
+        if (f_DllBattle_0003F584(m_target)) return true;
+        break;
+    }
+    return false;
+}
+
+//! DllBattle:0x00007360 _ZN17Unk_DllBattle_Cmd8Step7360EPiPKj
+bool Unk_DllBattle_Cmd::Step7360(int *seq, const u32 *args) {
+    u8 a = args[0];
+    switch (*seq) {
+    case 0: {
+        u32 o = f_DllBattle_0007969C(m_ctx, m_table, a);
+        f_DllBattle_000786B8(m_target, o);
+        ++*seq;
+        break;
+    }
+    case 1:
+        if (f_DllBattle_00078580(m_target)) return true;
+        break;
+    }
+    return false;
+}
+
+//! DllBattle:0x00008958 _ZN17Unk_DllBattle_Cmd8Step8958EPiPKj
+bool Unk_DllBattle_Cmd::Step8958(int *seq, const u32 *args) {
+    u32 o = f_DllBattle_0007969C(m_ctx, m_table, (u8)args[0]);
+    switch (*seq) {
+    case 0:
+        f_DllBattle_00077CD0(m_target, o);
+        ++*seq;
+        break;
+    case 1:
+        if (f_DllBattle_00077C50(m_target, o)) return true;
+        break;
+    }
+    return false;
+}
+
+//! DllBattle:0x00009ADC _ZN17Unk_DllBattle_Cmd8Step9ADCEPiPKj
+bool Unk_DllBattle_Cmd::Step9ADC(int *seq, const u32 *args) {
+    switch (*seq) {
+    case 0: {
+        u32 o = f_DllBattle_0007969C(m_ctx, m_table, (u8)args[0]);
+        Unk_DllBattle_Obj2 *p = f_DllBattle_00078E88(m_ctx, o);
+        f_DllBattle_00046D4C(m_target, (u8)args[1], p);
+        ++*seq;
+        break;
+    }
+    case 1:
+        return true;
+    }
+    return false;
+}
+
+//! DllBattle:0x0000F604 _ZN17Unk_DllBattle_Cmd8StepF604EPiPKj
+bool Unk_DllBattle_Cmd::StepF604(int *seq, const u32 *args) {
+    switch (*seq) {
+    case 0: {
+        Unk_DllBattle_Obj2 *p = f_DllBattle_00078E88(m_ctx, (u8)args[0]);
+        f_DllBattle_00078A54(m_target, p, 0x2A9);
+        ++*seq;
+        break;
+    }
+    case 1:
+        if (f_DllBattle_000789E8(m_target)) return true;
+        break;
+    }
+    return false;
+}

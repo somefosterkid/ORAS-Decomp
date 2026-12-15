@@ -5,6 +5,21 @@
 
 void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
 struct Unk_DllBattle_Slot;
+struct Unk_DllBattle_Ctx;
+struct Unk_DllBattle_Target;
+struct Unk_DllBattle_SlotTable;
+struct Unk_DllBattle_Obj2;
+void f_DllBattle_00041914(Unk_DllBattle_Target *p);
+bool f_DllBattle_0003F584(Unk_DllBattle_Target *p);
+u32 f_DllBattle_0007969C(Unk_DllBattle_Ctx *c, Unk_DllBattle_SlotTable *t, u32 i);
+void f_DllBattle_000786B8(Unk_DllBattle_Target *p, u32 o);
+bool f_DllBattle_00078580(Unk_DllBattle_Target *p);
+void f_DllBattle_00077CD0(Unk_DllBattle_Target *p, u32 o);
+bool f_DllBattle_00077C50(Unk_DllBattle_Target *p, u32 o);
+Unk_DllBattle_Obj2 *f_DllBattle_00078E88(Unk_DllBattle_Ctx *c, u32 i);
+void f_DllBattle_00078A54(Unk_DllBattle_Target *p, Unk_DllBattle_Obj2 *o, u32 v);
+bool f_DllBattle_000789E8(Unk_DllBattle_Target *p);
+void f_DllBattle_00046D4C(Unk_DllBattle_Target *p, u32 a, Unk_DllBattle_Obj2 *o);
 void f_DllBattle_0002A904(Unk_DllBattle_Slot *p);
 void f_DllBattle_00076190(Unk_DllBattle_Slot *p, u16 v);
 void sub_003B4B88(void *p);
@@ -41,9 +56,17 @@ struct Unk_DllBattle_SlotTable {
 // Battle script command handler object (unknown identity).
 class Unk_DllBattle_Cmd {
 public:
-    u8 m_unk00[8];
+    Unk_DllBattle_Ctx *m_ctx;
+    u8 m_unk04[4];
     Unk_DllBattle_SlotTable *m_table;
+    u8 m_unk0C[0xBC];
+    Unk_DllBattle_Target *m_target;
 
+    bool StepC4D8(int *seq);
+    bool Step7360(int *seq, const u32 *args);
+    bool Step8958(int *seq, const u32 *args);
+    bool Step9ADC(int *seq, const u32 *args);
+    bool StepF604(int *seq, const u32 *args);
     bool CmdSlotAct(u32 unused, const u32 *args);
     bool CmdSlotClear14(u32 unused, const u32 *args);
     bool CmdSlotSet12(u32 unused, const u32 *args);
