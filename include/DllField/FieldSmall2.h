@@ -132,4 +132,80 @@ struct FieldNode24
     struct FieldNode24* m_24;
 };
 
+struct FieldVec3
+{
+    f32 x, y, z;
+};
+
+// polymorphic object reached from the 0x1f4 slot of the field helper
+class FieldVSlots
+{
+public:
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+};
+
+struct FieldStateSlot
+{
+    u8 m_00[4];
+    u8 m_04;
+    u8 m_05[7];
+    FieldVSlots* m_0c;
+};
+
+struct FieldHost1F4
+{
+    u8 m_00[0x1f4];
+    FieldStateSlot m_1f4;
+};
+
+struct FieldHost4
+{
+    u8 m_00[4];
+    FieldVSlots* m_04;
+};
+
+struct FieldGrid
+{
+    u8 m_00[0xc];
+    f32 m_0c;
+};
+
+struct FieldNode0
+{
+    u32 m_00;
+    u8 m_04[0x10];
+    u8 m_14;
+};
+
+struct FieldObj48
+{
+    u8 m_00[0x48];
+    void* m_48;
+    u8 m_4c[0x4c];
+    u8 m_98[5];
+    u8 m_9d;
+    u8 m_9e[0x12];
+    u32 m_b0;
+    u32 m_b4;
+    u32 m_b8;
+};
+
 #endif

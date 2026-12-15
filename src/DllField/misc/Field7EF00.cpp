@@ -143,3 +143,70 @@ u32 f_DllField_00095E70()
         r = 1;
     return r;
 }
+
+// unmatched: f_DllField_00088CCC
+void f_DllField_00088CCC(FieldHost1F4* h)
+{
+    FieldStateSlot* s = &h->m_1f4;
+    if (s->m_04 == 2)
+        s->m_0c->vf17();
+}
+
+// unmatched: f_DllField_00088CF8
+void f_DllField_00088CF8(FieldHost1F4* h)
+{
+    FieldStateSlot* s = &h->m_1f4;
+    if (s->m_04 == 2)
+        s->m_0c->vf18();
+}
+
+// unmatched: f_DllField_00083DC8
+void f_DllField_00083DC8(FieldVec3* dst, const FieldVec3* a, const FieldVec3* b)
+{
+    dst->x = a->y * b->z - a->z * b->y;
+    dst->y = a->z * b->x - a->x * b->z;
+    dst->z = a->x * b->y - a->y * b->x;
+}
+
+// unmatched: f_DllField_0008B6E8
+void f_DllField_0008B6E8(FieldHost4* h, int flag)
+{
+    if (flag) {
+        if (h->m_04)
+            h->m_04->vf05();
+    } else {
+        f_DllField_00000330(0, 0, 0);
+    }
+}
+
+void f_DllField_0006C998(void* p);
+u32 sub_004D03AC(u32 v);
+
+//! DllField:0x000934C8 f_DllField_000934C8
+bool f_DllField_000934C8(const FieldNode0* n)
+{
+    if (n->m_14 == 0 && sub_004D03AC(n->m_00))
+        return true;
+    return false;
+}
+
+//! DllField:0x0008A3D8 f_DllField_0008A3D8
+void f_DllField_0008A3D8(FieldObj48* o, u8 v)
+{
+    o->m_9d = v;
+    if (v != 0)
+        return;
+    if (o->m_48)
+        f_DllField_0006C998(o->m_48);
+    o->m_b0 = 0;
+    o->m_b4 = 0;
+    o->m_b8 = 0;
+}
+
+// unmatched: f_DllField_0008BBE4
+u32 f_DllField_0008BBE4(const FieldGrid* g, const FieldVec3* v)
+{
+    u32 lo = (s32)(v->z / g->m_0c) & 0xff;
+    u32 hi = (s32)(v->x / g->m_0c) & 0xff;
+    return lo | (hi << 8);
+}
