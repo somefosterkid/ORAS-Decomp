@@ -1,0 +1,86 @@
+#ifndef DLLBACKGROUND_BACKGROUND_H
+#define DLLBACKGROUND_BACKGROUND_H
+
+#include "types.h"
+
+// Names guessed; only offsets are from the binary. Generated field list: see mkhdr.py (not committed).
+struct BGHelper {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual f32 GetValD0(s32 i); // +0xD0
+    virtual void SetD4(s32 i, f32 v); // +0xD4
+     virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57();
+    virtual f32 GetValE8(s32 i); // +0xE8
+};
+
+struct BGVec8 {
+    f32 v[8];
+};
+
+struct BackGround {
+    virtual ~BackGround();
+    u8 m_pad04[12];
+    void *m_10; // +0x10
+    u8 m_pad14[4];
+    void *m_18; // +0x18
+    u32 m_1c; // +0x1C
+    void *m_20; // +0x20
+    u8 m_pad24[12];
+    BGHelper *m_30; // +0x30
+    u8 m_pad34[36];
+    BGHelper *m_58; // +0x58
+    u8 m_pad5C[4];
+    BGHelper *m_60; // +0x60
+    u8 m_pad64[8];
+    BGHelper *m_6c; // +0x6C
+    u8 m_pad70[102];
+    u8 m_d6; // +0xD6
+    u8 m_padD7[2];
+    u8 m_d9; // +0xD9
+    u8 m_da; // +0xDA
+    u8 m_padDB[1];
+    void *m_dc; // +0xDC
+    u8 m_padE0[12];
+    void *m_ec; // +0xEC
+    u8 m_padF0[4];
+    u32 m_f4; // +0xF4
+    u8 m_padF8[34];
+    u8 m_11a; // +0x11A
+    u8 m_pad11B[1];
+    BGVec8 m_11c; // +0x11C
+    u8 m_pad13C[224];
+    s32 m_21c; // +0x21C
+    u32 m_220[12]; // +0x220
+    u8 m_250; // +0x250
+    u8 m_251; // +0x251
+
+    void SetVec(const BGVec8 *p);
+    void f_000006AC(u32 a);
+    void f_00001E24(u32 a);
+    void f_00000660(u32 a, u32 b);
+    void f_000006E4();
+    void f_00001E60();
+    void f_00001B08(u32 a);
+    void f_000005F8(u32 a);
+    u32 f_00000F80();
+    u32 f_00001854();
+    void f_00000FE8(u32 a);
+    void f_00001630(f32 v);
+    void f_0000434C();
+    void SetD4One(s32 i);
+    void SetD9();
+};
+
+#endif
