@@ -80,3 +80,36 @@ bool sub_00403938(u32 v) {
     u32 k = v >> 24;
     return k == 0x86 || k == 0x92 || k == 0x93;
 }
+
+#include "Unk_Slots0F.h"
+#include "Unk_Tick00.h"
+#include "Unk_Flags15C.h"
+
+//! 0x00410F90 _ZN11Unk_Slots0F3SetEij
+void Unk_Slots0F::Set(s32 i, u32 v) {
+    m_0f |= 1 << i;
+    m_10[i] = v;
+}
+
+//! 0x00410F68 _ZN11Unk_Slots0F5ClearEi
+void Unk_Slots0F::Clear(s32 i) {
+    m_0f &= ~(1 << i);
+    m_10[i] = 0;
+}
+
+//! 0x00417A1C _ZN10Unk_Tick004StepEv
+void Unk_Tick00::Step() {
+    m_00++;
+    m_02 = 0;
+    if (m_00 >= 900) {
+        m_00 = 0;
+    }
+}
+
+//! 0x004093A8 _ZN12Unk_Flags15C6SetBitEiii
+void Unk_Flags15C::SetBit(s32 a, s32 b, s32 kind) {
+    if (kind == 6) {
+        u32 m = 1u << (b + a * 4 + 15);
+        m_15c |= m;
+    }
+}
