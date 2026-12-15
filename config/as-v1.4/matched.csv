@@ -7656,6 +7656,7 @@ DllUSGymElec:0x00000658,f_DllUSGymElec_00000658,src/DllUSGymElec/generated/tiny_
 DllUSGymElec:0x0000065C,f_DllUSGymElec_0000065C,src/DllUSGymElec/generated/tiny_000.cpp,512236c372795cb9
 DllUSGymElec:0x00000660,f_DllUSGymElec_00000660,src/DllUSGymElec/generated/tiny_000.cpp,8ee12cc264402b22
 DllUSGymElec:0x0000409C,f_DllUSGymElec_0000409C,src/DllUSGymElec/unsorted/f_DllUSGymElec_0000409C.cpp,297c4197925e85da
+DllUSGymEsper:0x00000C30,GymEsperStep_Init0,src/DllUSGymEsper/step/GymEsperStep.cpp,34f3c2197a2671e3
 DllUSGymEsper:0x00000C64,f_DllUSGymEsper_00000C64,src/DllUSGymEsper/unsorted/f_DllUSGymEsper_00000C64.cpp,d04c590b14485edb
 DllUSGymEsper:0x00000C6C,f_DllUSGymEsper_00000C6C,src/DllUSGymEsper/generated/tiny_000.cpp,7bcc829aff26c2dd
 DllUSGymEsper:0x00000C70,f_DllUSGymEsper_00000C70,src/DllUSGymEsper/generated/tiny_000.cpp,d0619e04ac70a87d
@@ -7667,8 +7668,10 @@ DllUSGymEsper:0x00000D14,f_DllUSGymEsper_00000D14,src/DllUSGymEsper/unsorted/f_D
 DllUSGymEsper:0x00000D1C,f_DllUSGymEsper_00000D1C,src/DllUSGymEsper/unsorted/f_DllUSGymEsper_00000D1C.cpp,143a698a78653619
 DllUSGymEsper:0x00000D24,f_DllUSGymEsper_00000D24,src/DllUSGymEsper/generated/tiny_000.cpp,807a89caf3638099
 DllUSGymEsper:0x00000D28,f_DllUSGymEsper_00000D28,src/DllUSGymEsper/unsorted/f_DllUSGymEsper_00000D28.cpp,dbdef42b658747d7
+DllUSGymEsper:0x00000D30,_ZN12GymEsperMain9SyncActorEv,src/DllUSGymEsper/step/GymEsperMain.cpp,1f4327ec6c3b9f98
 DllUSGymEsper:0x00000D7C,f_DllUSGymEsper_00000D7C,src/DllUSGymEsper/generated/tiny_000.cpp,901e61c9d90c91ac
 DllUSGymEsper:0x00001134,f_DllUSGymEsper_00001134,src/DllUSGymEsper/generated/tiny_000.cpp,85d825e91f399680
+DllUSGymEsper:0x00001138,_ZN12GymEsperMain4HideEv,src/DllUSGymEsper/step/GymEsperMain.cpp,b62ed0f301625c1d
 DllUSGymFighting:0x0000028C,f_DllUSGymFighting_0000028C,src/DllUSGymFighting/unsorted/f_DllUSGymFighting_0000028C.cpp,92cdb0b3d8bacc1a
 DllUSGymFighting:0x00000294,f_DllUSGymFighting_00000294,src/DllUSGymFighting/generated/tiny_000.cpp,15f177e3284b6778
 DllUSGymFighting:0x00000298,f_DllUSGymFighting_00000298,src/DllUSGymFighting/generated/tiny_000.cpp,b272a7c0e905afc5
@@ -11471,6 +11474,7 @@ code.bin:0x00409CD0,Unk_main_vtable_005DF684D0Ev,src/main/unsorted/DeletingDtors
 0x00409CD4,sub_00409CD4,src/main/generated/tiny_003.cpp,65226fc27aefb59b
 0x0040A058,sub_0040A058,src/main/generated/tiny_003.cpp,ef06d65ac9035ca6
 0x0040A348,sub_0040A348,src/main/generated/tiny_003.cpp,545ca8243f0e6603
+0x0040ADB8,Unk_main_vtable_005DF6B8D1Ev,src/main/unsorted/Unk_main_vtable_005DF6B8.cpp,daf646a171523ddc
 0x0040ADF8,sub_0040ADF8,src/main/generated/tiny_003.cpp,0358f35d3cc15d77
 0x0040AEC4,sub_0040AEC4,src/main/generated/tiny_003.cpp,d769b05247045d44
 0x0040AF2C,sub_0040AF2C,src/main/unsorted/Twins.cpp,0a7d829c93406888
@@ -11492,11 +11496,13 @@ code.bin:0x0040B000,sub_0040B000,src/main/unsorted/sub_0040B000.cpp,6c07e1a58db4
 0x0040D20C,sub_0040D20C,src/main/generated/tiny_003.cpp,04cd4aa6c67a2596
 code.bin:0x0040F5E8,Unk_main_vtable_005DF704D0Ev,src/main/unsorted/DeletingDtors.cpp,1a70b0a0140c2744
 0x0040F5EC,sub_0040F5EC,src/main/generated/tiny_003.cpp,12c2ae42ed22f357
+0x0040F6F0,Unk_main_vtable_005DF718D1Ev,src/main/unsorted/Unk_main_vtable_005DF718.cpp,6bebaab8fa2fba60
 0x0040F724,sub_0040F724,src/main/generated/tiny_003.cpp,894a7027350d7f0f
 0x004107C4,sub_004107C4,src/main/unsorted/sub_004107C4.cpp,9419d2ff0b45ef18
 0x004107D8,sub_004107D8,src/main/generated/tiny_003.cpp,dcc10c8d6ca3a6fe
 0x004107E4,sub_004107E4,src/main/generated/tiny_003.cpp,a5078684e8b4ad45
 code.bin:0x004107F0,sub_004107F0,src/main/unsorted/sub_004107F0.cpp,a1756e21e50d1346
+0x00410AD0,Unk_main_vtable_005DF758D1Ev,src/main/unsorted/Unk_main_vtable_005DF758.cpp,cf5c375f0fb1e1e3
 0x00410B4C,sub_00410B4C,src/main/generated/tiny_003.cpp,e37cf926a704adfa
 0x00410BAC,24Unk_main_vtable_005DF8E0C1Ev,src/main/generated/dtors_001.cpp,aab75c1cd2d91c59
 0x00410BCC,sub_00410BCC,src/main/generated/tiny_003.cpp,75e53e003db54098
@@ -11533,6 +11539,7 @@ code.bin:0x004107F0,sub_004107F0,src/main/unsorted/sub_004107F0.cpp,a1756e21e50d
 0x0041797C,sub_0041797C,src/main/unsorted/sub_0041797C.cpp,15650689b28c03a6
 0x004179A4,sub_004179A4,src/main/generated/tiny_003.cpp,5410bd450f6d7de0
 0x004179D0,sub_004179D0,src/main/generated/tiny_003.cpp,9d43131e97595738
+0x004190F8,Unk_main_vtable_005DF8C0D1Ev,src/main/unsorted/Unk_main_vtable_005DF8C0.cpp,396243c91091add5
 0x00419138,sub_00419138,src/main/generated/tiny_003.cpp,6f1c0c1f7c0fb38a
 0x00419148,sub_00419148,src/main/generated/tiny_003.cpp,d17269607a44c169
 0x004193C4,sub_004193C4,src/main/generated/tiny_003.cpp,a3ed2195ba294ee6
