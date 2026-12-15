@@ -2,6 +2,7 @@
 #define G6W82_SMALL_H
 
 #include "types.h"
+#include "gflnet/Manager.h"
 
 // Names are guesses; offsets are the game's.
 struct SrcQuad {
@@ -32,7 +33,7 @@ struct TwoOwned {
 
 struct Link4 {
     u8 m_pad0[4];
-    u32 m_4;
+    gflnet::scan::Manager* m_4;
 };
 
 struct LinkUser {

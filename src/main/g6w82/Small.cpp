@@ -23,13 +23,12 @@ void TwoOwned::Release() {
     }
 }
 
-void sub_00430458(u32 v);
 
 //! 0x0043A588 _ZN8LinkUser6NotifyEv
 bool LinkUser::Notify() {
     if (m_24) {
         m_9 = 1;
-        sub_00430458(m_24->m_4);
+        m_24->m_4->sub_00430458();
         return true;
     }
     return false;
