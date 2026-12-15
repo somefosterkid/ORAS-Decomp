@@ -2219,10 +2219,12 @@ where,symbol,source,key
 0x002C35EC,sub_002C35EC,src/main/generated/tiny_002.cpp,9c95ba526a3e1a03
 0x002C368C,sub_002C368C,src/main/generated/tiny_002.cpp,b93626309c87f34d
 0x002C386C,sub_002C386C,src/main/generated/tiny_002.cpp,bdd8f9ca0203caf9
+0x002C3B40,sub_002C3B40,src/main/unsorted/Unk_main_vtable_005DAE34_fwd.cpp,f99aa16f12173573
 0x002C3F64,sub_002C3F64,src/main/generated/fwd_002C3F64.cpp,04dc6c00a0440097
 0x002C41B8,sub_002C41B8,src/main/generated/tiny_002.cpp,bd8f90ca50b91830
 0x002C4420,sub_002C4420,src/main/generated/tiny_002.cpp,d89b44c2c7f26c91
 0x002C4424,sub_002C4424,src/main/generated/tiny_002.cpp,9d544fa7c0de5494
+0x002C4428,sub_002C4428,src/main/unsorted/Unk_main_vtable_005DAE34_fwd.cpp,8c90b64bcbf68d75
 0x002C476C,sub_002C476C,src/main/generated/tiny_002.cpp,018f24b887c62a8d
 0x002C4770,sub_002C4770,src/main/generated/tiny_002.cpp,e522e43777618b76
 0x002C4774,Unk_main_vtable_005DB100D0Ev,src/main/unsorted/DeletingDtors.cpp,809beb61d2f93fb4
