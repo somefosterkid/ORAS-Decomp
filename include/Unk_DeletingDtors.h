@@ -18,7 +18,6 @@ UNK_EMPTY_DTOR(Unk_DllUSPassage_vtable_000034E0);
 UNK_EMPTY_DTOR(Unk_DllUSSecretBase_vtable_00012310);
 UNK_EMPTY_DTOR(Unk_DllUSShrine_vtable_00001074);
 UNK_EMPTY_DTOR(Unk_main_vtable_005D4810);
-UNK_EMPTY_DTOR(Unk_main_vtable_005D4840);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DADCC);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DB100);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DB140);

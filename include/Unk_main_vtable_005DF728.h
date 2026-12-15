@@ -1,9 +1,11 @@
 #ifndef UNK_MAIN_VTABLE_005DF728_H
 #define UNK_MAIN_VTABLE_005DF728_H
 
-#include "Unk_main_vtable_005DF66C.h"
+#include "types.h"
+#include "Unk_main_vtable_005DF7B8.h"
 
-// Same layout as Unk_main_vtable_005DF66C; its own destructor adds nothing.
+// The same layout as Unk_main_vtable_005DF7B8 (written by tools/g6/genfamily.py --classes:
+// a family sibling's class, its functions matched with this class's values).
 struct Unk_main_vtable_005DF728 : Unk_main_vtable_005DF66C {
     virtual ~Unk_main_vtable_005DF728();
 };

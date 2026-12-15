@@ -70,3 +70,19 @@ f32 Unk_DllBattle_vtable_000E5474::f_0002D0E0() {
     if (m_17c == 0) return 0.65f;
     return m_17c == 2 ? 1.05f : 1.2f;
 }
+
+//! DllBattle:0x0002C778 f_0002C778
+void Unk_DllBattle_vtable_000E5474::f_0002C778(u32 a, u32 b) {
+    if (vf38()) {
+        if (a == 0) {
+            f_DllBattle_00062D88(this, b, 1);
+        } else if (a == 0x13) {
+            f_DllBattle_00062D88(this, b, 0);
+        } else {
+            sub_0046FDF8(m_child164, a, b);
+            m_c0 = a;
+            f_DllBattle_00062E60(this);
+        }
+        m_c4 = -1;
+    }
+}

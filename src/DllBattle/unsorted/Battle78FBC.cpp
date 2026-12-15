@@ -1,5 +1,6 @@
 // chk_val and eq_12 differ from the game only in the this/p register order (r4<->r5); not matching yet.
 #include "DllBattle/Unk_DllBattle_00078FBC.h"
+#include "DllBattle/Unk_DllBattle_Param.h"
 
 //! DllBattle:0x0007ACEC Pair6assign
 void Unk_DllBattle_Pair::assign(const Unk_DllBattle_Pair* o) {
@@ -69,9 +70,9 @@ bool Unk_DllBattle_Lookup::nz_208(const u32* p) const { return find(*p)->m_208 !
 //! DllBattle:0x0007F5D0 Lookup8flag_16c
 bool Unk_DllBattle_Lookup::flag_16c(const u32* p) const { u32 v = find(*p)->m_16c & 1; return v != 0; }
 //! DllBattle:0x000820E0 Lookup8flag_169
-bool Unk_DllBattle_Lookup::flag_169(const u32* p) const { u32 v = find(*p)->m_169 & 1; return v != 0; }
+bool Unk_DllBattle_Lookup::flag_169(const u32* p) const { u32 v = find(*p)->m_flagsB[0] & 1; return v != 0; }
 //! DllBattle:0x00087DC0 Lookup8flag_16a
-bool Unk_DllBattle_Lookup::flag_16a(const u32* p) const { u32 v = find(*p)->m_16a & 0x20; return v != 0; }
+bool Unk_DllBattle_Lookup::flag_16a(const u32* p) const { u32 v = find(*p)->m_flagsB[1] & 0x20; return v != 0; }
 //! DllBattle:0x0007E3EC Lookup6chk_11
 s32 Unk_DllBattle_Lookup::chk_11(const u32* p) const { return f_DllBattle_0007A934(find(*p), 0x11); }
 //! DllBattle:0x0007F504 Lookup6chk_12
@@ -112,13 +113,18 @@ bool Unk_DllBattle_Lookup::a_lt(const u32* p) const {
 }
 //! DllBattle:0x0007D340 Lookup6lim_lt
 bool Unk_DllBattle_Lookup::lim_lt(const Unk_DllBattle_KeyVal* p) const {
-    Unk_DllBattle_Record* r = find(p->m_key);
-    s32 lim = f_DllBattle_000777A0(r) >> 12;
+    
+    const Unk_DllBattle_KeyVal * p_t36 = p;
+    
+    s32 lim = f_DllBattle_000777A0((find(p_t36->m_key))) >> 12;
     return p->m_val < lim;
 }
 //! DllBattle:0x0007E534 Lookup6lim_gt
 bool Unk_DllBattle_Lookup::lim_gt(const Unk_DllBattle_KeyVal* p) const {
-    Unk_DllBattle_Record* r = find(p->m_key);
+    Unk_DllBattle_Record* r ;
+    const Unk_DllBattle_KeyVal * p_t47 = p;
+    const Unk_DllBattle_KeyVal * p_t47_t40 = p_t47;
+    r = find(p_t47_t40->m_key);
     s32 lim = f_DllBattle_000777A0(r) >> 12;
     return p->m_val > lim;
 }
@@ -203,6 +209,92 @@ void Unk_DllBattle_PackWord::pack(u32 a, u32 b, u32 flag) {
 }
 
 
+// True when the packed word has type 1 and field 0x0f.
+static inline bool isPacked78(u32 w) {
+    if ((w & 7) != 0) {
+        if ((w & 7) == 1) {
+            return ((w >> 3) & 0x3f) == 15;
+        }
+    }
+    return false;
+}
+
+u32 sub_0014EA9C(u32, u32, u32);
+
+//! DllBattle:0x0008018C Lookup10call4D15FC
+u32 Unk_DllBattle_Lookup::call4D15FC(const u32* p) const {
+    return sub_004D15FC(find(*p)->m_0);
+}
+
+//! DllBattle:0x000813E4 Lookup10call4D29A8
+u32 Unk_DllBattle_Lookup::call4D29A8(const u32* p) const {
+    return sub_004D29A8(find(*p)->m_0);
+}
+
+// DIFFER (game moves q to r2 before the push; 5 forms tried): 0x0007D37C
+bool Unk_DllBattle_Lookup::oddParam(const u32* q) const {
+    u8 b = q[1];
+    return f_DllBattle_000593A0(f_DllBattle_00062210(this, q[0]) & 1, b) != 0;
+}
+
+//! DllBattle:0x0007E4A0 Lookup7is30_78
+bool Unk_DllBattle_Lookup::is30_78(const u32* p) const {
+    return isPacked78(find(*p)->m_1c[5]);
+}
+
+//! DllBattle:0x0007EA24 Lookup9isnt30_78
+bool Unk_DllBattle_Lookup::isnt30_78(const u32* p) const {
+    return !isPacked78(find(*p)->m_1c[5]);
+}
+
+// DIFFER (this/q saved in swapped registers, ~6 forms tried): 0x0007E414 Lookup6noBitB
+bool Unk_DllBattle_Lookup::noBitB(const u32* q) const {
+    u32 k = q[0];
+    Unk_DllBattle_Record* r = find(k);
+    u32 i = (u8)q[1];
+    u8 mask = 1 << (i & 7);
+    if (mask & r->m_flagsB[i >> 3]) return false;
+    return true;
+}
+
+// DIFFER (this/q saved in swapped registers, ~6 forms tried): 0x0007E6C4 Lookup7hasKind
+bool Unk_DllBattle_Lookup::hasKind(const u32* q) const {
+    u32 k = q[0];
+    Unk_DllBattle_Record* r = find(k);
+    u32 i = (u16)q[1];
+    if (i >= 38) sub_0014EA9C(0, 0, 0);
+    if (r->m_1c[i] & 7) return true;
+    return false;
+}
+
+// DIFFER (this/q saved in swapped registers, ~6 forms tried): 0x0007EAEC Lookup6noKind
+bool Unk_DllBattle_Lookup::noKind(const u32* q) const {
+    u32 k = q[0];
+    Unk_DllBattle_Record* r = find(k);
+    u32 i = (u16)q[1];
+    if (i >= 38) sub_0014EA9C(0, 0, 0);
+    return !(r->m_1c[i] & 7);
+}
+
+//! DllBattle:0x000821C0 Lookup12sameSideDiff
+bool Unk_DllBattle_Lookup::sameSideDiff() const {
+    u32 a = m_c2;
+    u32 b = m_c3;
+    return a != b && (a & 1) == (b & 1);
+}
+
+// DIFFER (this/q in swapped registers, ~6 tries): 0x0007E9DC Owner48slotUsed
+bool Unk_DllBattle_Owner4::slotUsed(const u32* idx) const {
+    u32 i = (u8)*idx;
+    Unk_DllBattle_Slots274* s = m_4->m_1c;
+    if (i < 11) {
+        return s->m_slots[i] != 0;
+    }
+    sub_0014EA9C(0, 0, 0);
+    return false;
+}
+
+// Defined last so armcc inlines it into the accessors above.
 Unk_DllBattle_Record* Unk_DllBattle_Lookup::find(u32 key) const {
     u32 r = f_DllBattle_00062210(this, key);
     return f_DllBattle_00076BF0(m_8, r);

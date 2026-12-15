@@ -62,3 +62,45 @@ void Unk_DllBattleMatch_Machine::Step_1885C(u32 a, u32 b) {
 
 // Not done: the same step on a secondary base (this - 0x54/0x58/0x5C: 1A114 1A85C 1AC0C 1B550 1B674
 // 1B7C4 1B9A4 1BB64 1BBF0 1BD30) comes out with "sub r4,r0,#N" and "mov r5,r2" swapped.
+
+//! DllBattleMatch:0x00015094 _ZN26Unk_DllBattleMatch_Machine10Step_15094Ej
+void Unk_DllBattleMatch_Machine::Step_15094(u32 a) {
+    sub_0041B760(a, m_0c);
+    m_state38 = 7;
+}
+
+//! DllBattleMatch:0x00015380 _ZN26Unk_DllBattleMatch_Machine10Step_15380Ejj
+void Unk_DllBattleMatch_Machine::Step_15380(u32 a, u32 b) {
+    sub_004439C4(b, m_0c);
+    m_state38 = 7;
+}
+
+//! DllBattleMatch:0x0001744C _ZN26Unk_DllBattleMatch_Machine10Step_1744CEj
+void Unk_DllBattleMatch_Machine::Step_1744C(u32 a) {
+    sub_0041B760(a, m_0c);
+    m_state38 = 9;
+}
+
+//! DllBattleMatch:0x000174F4 _ZN26Unk_DllBattleMatch_Machine10Step_174F4Ejj
+void Unk_DllBattleMatch_Machine::Step_174F4(u32 a, u32 b) {
+    sub_004439C4(b, m_0c);
+    m_state38 = 9;
+}
+
+//! DllBattleMatch:0x00017650 _ZN26Unk_DllBattleMatch_Machine10Step_17650Ejj
+void Unk_DllBattleMatch_Machine::Step_17650(u32 a, u32 b) {
+    sub_0041B760(b, m_0c);
+    m_state38 = 9;
+}
+
+//! DllBattleMatch:0x00017D04 _ZN26Unk_DllBattleMatch_Machine10Step_17D04Ej
+void Unk_DllBattleMatch_Machine::Step_17D04(u32 a) {
+    sub_0041B760(a, m_0c);
+    m_state38 = 11;
+}
+
+//! DllBattleMatch:0x00017FF4 _ZN26Unk_DllBattleMatch_Machine10Step_17FF4Ejj
+void Unk_DllBattleMatch_Machine::Step_17FF4(u32 a, u32 b) {
+    sub_004439C4(b, m_0c);
+    m_state38 = 11;
+}

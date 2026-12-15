@@ -1,0 +1,17 @@
+#pragma once
+#include "types.h"
+
+// Work block returned by f_DllBattle_0006FCC0; only the bytes the hooks write are named.
+struct BattleMsgWork {
+    u8 m_00[4];
+    u8 m_04;
+    u8 m_05;
+    u8 m_06[6];
+    u8 m_0c;
+    u8 m_0d[4];
+    u8 m_11;
+    u8 m_12;
+    u8 m_13[3];
+    u8 m_16;
+    u8 m_17;
+};
