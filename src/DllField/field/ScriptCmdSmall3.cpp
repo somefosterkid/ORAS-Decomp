@@ -26,11 +26,11 @@ u32 f_DllField_0004DA00(void* self, u32* args)
 //! DllField:0x0004ED50 f_DllField_0004ED50
 u32 f_DllField_0004ED50(void* self, u32* args)
 {
-    u32 * args_t84 = args;
-    u32 * args_t1 = args_t84;
+    u32 * argsCopy = args;
+    u32 * argsCopy2 = argsCopy;
     u16 b = args[2];
     s16 c = args[3];
-    u16 a = args_t1[1];
+    u16 a = argsCopy2[1];
     u16 d = args[4];
     sub_003DB944(sub_003FE92C()->m_sys0C->m_ref1C->m_obj1C, a, b, c, d);
     return 0;
@@ -41,9 +41,9 @@ u32 f_DllField_0004F028(void* self, u32* args)
 {
     u16 b = args[2];
     s16 c = args[3];
-    u32 * args_t55 = args;
-    u32 * args_t55_t57 = args_t55;
-    u16 a = args_t55_t57[1];
+    u32 * argsCopy3 = args;
+    u32 * argsCopy4 = argsCopy3;
+    u16 a = argsCopy4[1];
     u16 d = args[4];
     sub_003DBA30(sub_003FE92C()->m_sys0C->m_ref1C->m_obj1C, a, b, c, d);
     return 0;
@@ -57,10 +57,10 @@ u32 f_DllField_0004F4B4(void* self, u32* args)
     Unk_FSPart* p = &sub_003FE92C()->m_sys0C->m_ref1C->m_world->m_partEF0;
     sub_004670BC(p, 1);
     u8 a_71 = b;
-    u8 a_t61 = a;
+    u8 aCopy = a;
     u8 a_71_t40 = a_71;
     Unk_FSPart* a_91 = p;
-    sub_00467080(a_91, a_t61, a_71_t40);
+    sub_00467080(a_91, aCopy, a_71_t40);
     return 0;
 }
 

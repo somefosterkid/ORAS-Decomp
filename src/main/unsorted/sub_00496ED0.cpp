@@ -37,8 +37,8 @@ bool Unk_main_vtable_005E1940::sub_00497554(const void* data) {
         if (device->vf5() >= 0) {
             bool done = device->vf2(device->m_valueC, device->m_value10, 1, m_buffer24);
             if (done) {
-                Unk_main_005E1940_Device * device_t2 = device;
-                CallHelper(this, device_t2);
+                Unk_main_005E1940_Device * deviceCopy = device;
+                CallHelper(this, deviceCopy);
                 return true;
             }
             return done;
