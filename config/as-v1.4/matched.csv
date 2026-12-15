@@ -3278,6 +3278,7 @@ where,symbol,source,key
 0x00385F64,sub_main_00385F64,src/main/autoport/main_00385CD8.cpp,ea35745369af0704
 0x00385FC8,sub_00385FC8,src/main/generated/tiny_002.cpp,0ea48fa69e817e2e
 0x00385FCC,sub_00385FCC,src/main/generated/tiny_002.cpp,a98e618875ac27d9
+0x00386948,_ZN24Unk_main_vtable_005DDDB85ResetEv,src/main/unsorted/Unk_main_vtable_005DDDB8.cpp,ba202ebc249826dd
 0x00386CA4,sub_00386CA4,src/main/generated/tiny_002.cpp,58b0a8bc16daa104
 0x00387230,_ZN3gfl3grp3g3d5Light6SetVecEPK9LightVec3,src/main/gfl/grp/g3d/Light.cpp,76267a1de51d0906
 0x003875A4,sub_003875A4,src/main/generated/tiny_002.cpp,8d77d918387d60df
