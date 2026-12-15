@@ -1,4 +1,4 @@
-#include "Unk_Misc67.h"
+#include "Unk_Misc43.h"
 
 extern Unk_Registry data_00617970;
 void sub_00170414(void* p, u32 a, u32 b);

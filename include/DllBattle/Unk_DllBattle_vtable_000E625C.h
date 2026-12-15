@@ -18,6 +18,23 @@ struct Unk_DllBattle_000E625C_Slot {
     f32 m_18;
     void* m_1C;
 };
+struct Unk_DllBattle_000E625C_Target { u8 unk_0[0xC]; u32 m_valueC; };
+struct Unk_DllBattle_000E625C_Owner { u8 unk_0[0x38]; u8 m_area38[8]; };
+struct Unk_DllBattle_000E625C_Item {
+    u8 unk_0[8];
+    u8 m_area8[8];
+    Unk_DllBattle_000E625C_Owner* m_owner10;
+    u8 m_kind14;
+    u8 unk_15[7];
+    Unk_DllBattle_000E625C_Target* m_target1C;
+    u8 unk_20[0xC];
+    float m_scale2C;
+};
+struct Unk_DllBattle_000E625C_ItemList {
+    u8 unk_0[4];
+    s32 m_count4;
+    Unk_DllBattle_000E625C_Item** m_items8;
+};
 
 struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     virtual void vf6();
@@ -84,10 +101,14 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     Unk_DllBattle_000E625C_Rec40* m_recs44;
     u8 unk_48[4];
     Unk_DllBattle_000E625C_Rec30* m_recs4C;
-    u8 unk_50[0x160 - 0x50];
+    u8 unk_50[0x13C - 0x50];
+    Unk_DllBattle_000E625C_ItemList* m_items13c;
+    u8 unk_140[0x160 - 0x140];
     Unk_DllBattle_000E625C_Slot** m_160;
     u8 unk_164[0x170 - 0x164];
     u32 m_170;
+
+    void sub_0039904C();   // slot 10
 
     // the slot at index, or 0 past the count (inline: vf51/vf64 keep the table and the slot apart)
     Unk_DllBattle_000E625C_Slot* GetSlot(u32 index) const {
@@ -95,5 +116,7 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
         return 0;
     }
 };
+
+void sub_0056DA8C(u32 target, const void* owner, void* area, float scale);
 
 #endif
