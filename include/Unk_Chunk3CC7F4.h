@@ -135,6 +135,25 @@ extern Unk_Slots data_006306CC;
 extern Unk_Rec12 data_0063085C[8];
 
 u32 sub_0011F074(u32 a, u32 b, u32 c);
+
+struct Unk_Pair16 {
+    u16 m_00;
+    u16 m_02;
+    u8 pad_04[0x0C];
+};
+
+struct Unk_Vec864 {
+    u8 pad_00[0x864];
+    Vec3 m_864;
+};
+
+extern const u16 data_00585396[20];
+extern const u8 data_00581C4E[];
+
+typedef bool (*Unk_Handler)(void* arg);
+
+extern const Unk_Pair16 data_00587350[12];
+extern const Unk_Handler data_00586DC8[12];
 void sub_0014EA9C(u32 a, u32 b, u32 c);
 void sub_0019C490(u32 v, u32 flag);
 void sub_0019C448(Unk_Obj174* o);

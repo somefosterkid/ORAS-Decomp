@@ -61,3 +61,35 @@ void Unk_Entry8::Clear() {
     m_04 = 0;
     m_06 = 0;
 }
+
+//! 0x003CE714 sub_003CE714
+bool sub_003CE714(u32 id) {
+    for (u32 i = 0; i < 12; i += 2) {
+        if (data_00587350[i].m_02 == id || data_00587350[i + 1].m_02 == id) return true;
+    }
+    return false;
+}
+
+// not matched: 0x003D2B54 (bounds-checked handler table call; the shared 'return true' tail is duplicated)
+
+//! 0x003CC7F4 sub_003CC7F4
+bool sub_003CC7F4(u32 id) {
+    for (u32 i = 0; i < 20; i += 2) {
+        if (data_00585396[i] == id || data_00585396[i + 1] == id) return true;
+    }
+    return false;
+}
+
+// not matched: 0x003F172C (Vec3 +=, vldr order), 0x003F1948 (s8 return gets sxtb, s32 reschedules)
+
+//! 0x003E9CA8 sub_003E9CA8
+s32 sub_003E9CA8(u32 x, u32 y) {
+    s32 n = 0;
+    for (u32 i = 0; i < 8; i++) {
+        x = data_00581C4E[x];
+        n++;
+        if (x == y) break;
+    }
+    if (n > 4) n -= 8;
+    return n;
+}
