@@ -11173,6 +11173,7 @@ DllField:0x0004D954,f_DllField_0004D954,src/DllField/unsorted/ScriptCmdsF.cpp,0b
 DllField:0x0004D990,f_DllField_0004D990,src/DllField/field/ScriptCmdSmall.cpp,43d61a6139f51c4d
 DllField:0x0004D9BC,f_DllField_0004D9BC,src/DllField/unsorted/f_DllField_0004D9BC.cpp,6bddbc1508ff1147
 DllField:0x0004D9D8,f_DllField_0004D9D8,src/DllField/unsorted/f_DllField_0004D9D8.cpp,6e9e5c46394d85d7
+DllField:0x0004DA00,f_DllField_0004DA00,src/DllField/field/ScriptCmdSmall3.cpp,746bb6307695d4d2
 DllField:0x0004DB8C,f_DllField_0004DB8C,src/DllField/field/ScriptCmdSmall2.cpp,066b2aae119f44a4
 DllField:0x0004DE10,f_DllField_0004DE10,src/DllField/generated/tiny_001.cpp,95fe0ee50b740e0a
 DllField:0x0004E1D8,f_DllField_0004E1D8,src/DllField/generated/tiny_001.cpp,0cf3ca2f1792587a
