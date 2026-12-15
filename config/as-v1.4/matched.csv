@@ -10538,7 +10538,11 @@ code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b
 0x00380DC8,sub_00380DC8,src/main/generated/tiny_002.cpp,0a0f9691961320dc
 0x00380DCC,sub_00380DCC,src/main/generated/tiny_002.cpp,4b7e8a15519cd289
 0x00381CF4,_ZN3gfl3grp3g3d10H3dResBase19ReleaseMaterialAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,478d761c7ce6459c
+0x00381DBC,Unk_main_vtable_005DDC24D0Ev,src/main/unsorted/Unk_main_vtable_005DDC24.cpp,6f5a387595a70f04
+0x00381E20,Unk_main_vtable_005DDC24D1Ev,src/main/unsorted/Unk_main_vtable_005DDC24.cpp,5490bd5b2ec2419b
 0x00381F34,_ZN3gfl3grp3g3d10H3dResBase17ResetSkeletalAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,f828bed3bde5abf4
+0x00381F6C,Unk_main_vtable_005DDC4CD0Ev,src/main/unsorted/Unk_main_vtable_005DDC4C.cpp,853c37f1bb6f709a
+0x00381FD0,Unk_main_vtable_005DDC4CD1Ev,src/main/unsorted/Unk_main_vtable_005DDC4C.cpp,8e0deee546f4246d
 0x003821DC,_ZN3gfl3grp3g3d16PostEffectConfig5ResetEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,75304595cb93c3b6
 0x00382BBC,_ZN3gfl3grp3g3d10H3dResBase19ResetVisibilityAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,0c22304b55c6fe9a
 0x003856A0,sub_003856A0,src/main/generated/tiny_002.cpp,b5f2f8bdc9026ab0
