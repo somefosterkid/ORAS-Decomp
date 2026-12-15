@@ -3422,6 +3422,7 @@ where,symbol,source,key
 0x003E4D0C,sub_003E4D0C,src/main/unsorted/sub_003E4D0C.cpp,05b5632214e615cc
 0x003E5AB8,sub_003E5AB8,src/main/generated/tiny_003.cpp,8f0416dddfb49dfc
 0x003E5ABC,sub_003E5ABC,src/main/generated/tiny_003.cpp,57183b69a65e6194
+0x003E5DD8,_Z10f_003E5DD8P18Unk_main_SceneTask,src/main/SceneTasks_003C.cpp,32a97267d1a8c9a5
 0x003E6534,sub_003E6534,src/main/generated/tiny_003.cpp,0b3ded4d0c1a3a28
 0x003E6538,sub_003E6538,src/main/generated/tiny_003.cpp,5dc6f8e01256a664
 0x003E6F90,sub_003E6F90,src/main/generated/tiny_003.cpp,d75a02494a840f88
@@ -3512,6 +3513,7 @@ where,symbol,source,key
 0x003EE088,sub_003EE088,src/main/generated/tiny_003.cpp,3b0bc210f1344ad2
 0x003EE09C,sub_003EE09C,src/main/generated/tiny_003.cpp,e30b284ee8fc02bc
 0x003EE0D0,sub_003EE0D0,src/main/unsorted/Chunk3CC7F4e.cpp,1f8855be1de4cb00
+0x003EE184,_Z10f_003EE184fff,src/main/SmallCalc_003C.cpp,3c1b7cb10347a778
 0x003EE220,sub_003EE220,src/main/generated/tiny_003.cpp,bf9a77dbea0373b6
 0x003EE27C,sub_003EE27C,src/main/unsorted/sub_003EE27C.cpp,e9a48b4e38954892
 0x003EE284,sub_003EE284,src/main/generated/tiny_003.cpp,2c604917d87804ef
@@ -3547,6 +3549,7 @@ where,symbol,source,key
 0x003EFA40,_Z10f_003EFA40PvP14Unk_main_Obj48,src/main/SmallInits_003C.cpp,baf8b56df13788a0
 0x003EFA64,sub_003EFA64,src/main/generated/tiny_003.cpp,48be84db8cf61565
 0x003EFAFC,sub_003EFAFC,src/main/generated/tiny_003.cpp,ba37866f2c121775
+0x003F0160,_Z10f_003F0160Pvj,src/main/SmallCalc_003C.cpp,d80731f3931c5525
 0x003F05B0,sub_003F05B0,src/main/unsorted/Chunk3CC7F4e.cpp,b42b149592248763
 0x003F05D8,sub_003F05D8,src/main/generated/tiny_003.cpp,2d599e1aa608fba3
 0x003F0674,sub_003F0674,src/main/generated/tiny_003.cpp,5c33c1e83767081f
