@@ -86,6 +86,9 @@ struct FieldMgrB
     struct FieldMgrC* m_48;
 };
 
+struct FieldBuf16 { u32 m[4]; };
+struct FieldSbEntry { u8 m_00[4]; u16 m_04; };
+struct FieldSbHolder { u8 m_00[0x38]; void* m_38; };
 struct FieldMgrC
 {
     u8 m_00[0x100];
@@ -96,7 +99,7 @@ struct FieldMgrC
     u8 m_110[0x54];
     struct FieldObj164* m_164;
     u8 m_168[0x38];
-    void* m_1a0;
+    struct FieldSbHolder* m_1a0;
     u8 m_1a4[4];
     void* m_1a8;
 };
@@ -123,6 +126,7 @@ struct FieldPartG { u8 m_00; };
 struct FieldPartA { u8 m_00; };
 struct FieldPartB { u8 m_00; };
 struct FieldPartC { u8 m_00; };
+struct FieldPartH { u8 m_00; };
 struct FieldWorld
 {
     u8 m_00[0x12ec];
@@ -135,7 +139,9 @@ struct FieldWorld
     FieldPartF m_129a0;
     u8 m_129a1[0x197d8 - 0x129a1];
     FieldPartA m_197d8;
-    u8 m_197d9[0x1beb4 - 0x197d9];
+    u8 m_197d9[0x19ddc - 0x197d9];
+    FieldPartH m_19ddc;
+    u8 m_19ddd[0x1beb4 - 0x19ddd];
     FieldPartB m_1beb4;
     u8 m_1beb5[0x1fff8 - 0x1beb5];
     FieldPartC m_1fff8;
