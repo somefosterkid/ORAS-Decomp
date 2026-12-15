@@ -9,7 +9,9 @@ class FieldWork {
 public:
     u8 m_unk00[0xE80];
     u32 m_E80;
-    u8 m_unkE84[0x1BEB4 - 0xE84];
+    u8 m_unkE84[0x129A0 - 0xE84];
+    u32 m_129A0;
+    u8 m_unk129A4[0x1BEB4 - 0x129A4];
     u32 m_1BEB4;
     u8 m_unk1BEB8[0x1C8D4 - 0x1BEB8];
     u32 m_1C8D4;
