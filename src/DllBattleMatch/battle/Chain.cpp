@@ -84,3 +84,141 @@ bool Unk_DllBattleMatch_vtable_0001F0F8::vf12() {
     }
     return true;
 }
+
+//! DllBattleMatch:0x000041F8 _ZN34Unk_DllBattleMatch_vtable_0001F0F84vf14Ej
+bool Unk_DllBattleMatch_vtable_0001F0F8::vf14(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1)) {
+        if (a == 0xF2) {
+            m_88->vf0(0);
+            return false;
+        }
+        if (a == 0xF8) {
+            m_88->vf1();
+            return false;
+        }
+    }
+    return true;
+}
+
+//! DllBattleMatch:0x00004180 _ZN34Unk_DllBattleMatch_vtable_0001F0F84vf13Ej
+bool Unk_DllBattleMatch_vtable_0001F0F8::vf13(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1) && sub_004C77D4(a)) {
+        m_88->vf2();
+        return false;
+    }
+    return true;
+}
+
+//! DllBattleMatch:0x00004100 _ZN34Unk_DllBattleMatch_vtable_0001F0F84vf15Ej
+bool Unk_DllBattleMatch_vtable_0001F0F8::vf15(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1) && sub_004C86EC(a, 0x10, 0)) {
+        m_88->vf2();
+        return false;
+    }
+    return true;
+}
+
+//! DllBattleMatch:0x00002B98 _ZN34Unk_DllBattleMatch_vtable_0001EEE04vf14Ej
+bool Unk_DllBattleMatch_vtable_0001EEE0::vf14(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0)) sub_00361324(m_checker, 1, m_param1);
+    return true;
+}
+
+//! DllBattleMatch:0x00002D30 _ZN34Unk_DllBattleMatch_vtable_0001EF484vf14Ej
+bool Unk_DllBattleMatch_vtable_0001EF48::vf14(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0)) sub_00361324(m_checker, 1, m_param1);
+    return true;
+}
+
+//! DllBattleMatch:0x00003004 _ZN34Unk_DllBattleMatch_vtable_0001EFB04vf14Ej
+bool Unk_DllBattleMatch_vtable_0001EFB0::vf14(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0)) sub_00361324(m_checker, 1, m_param1);
+    return true;
+}
+
+//! DllBattleMatch:0x0000330C _ZN34Unk_DllBattleMatch_vtable_0001F0184vf14Ej
+bool Unk_DllBattleMatch_vtable_0001F018::vf14(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0)) sub_00361324(m_checker, 1, m_param1);
+    return true;
+}
+
+//! DllBattleMatch:0x00002BDC _ZN34Unk_DllBattleMatch_vtable_0001EEE04vf13Ej
+bool Unk_DllBattleMatch_vtable_0001EEE0::vf13(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1)) {
+        switch (a) {
+        case 0x57:
+            m_88->vf0(0);
+            return false;
+        case 0x8A:
+            m_88->vf1();
+            return false;
+        }
+    }
+    return true;
+}
+
+//! DllBattleMatch:0x00002D74 _ZN34Unk_DllBattleMatch_vtable_0001EF484vf13Ej
+bool Unk_DllBattleMatch_vtable_0001EF48::vf13(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1)) {
+        switch (a) {
+        case 0x5A:
+            m_88->vf0(0);
+            return false;
+        case 0x5D:
+            m_88->vf0(1);
+            return false;
+        case 0x87:
+            m_88->vf1();
+            return false;
+        }
+    }
+    return true;
+}
+
+//! DllBattleMatch:0x00003048 _ZN34Unk_DllBattleMatch_vtable_0001EFB04vf13Ej
+bool Unk_DllBattleMatch_vtable_0001EFB0::vf13(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1)) {
+        switch (a) {
+        case 0x60:
+            m_88->vf0(0);
+            return false;
+        case 0x63:
+            m_88->vf0(1);
+            return false;
+        case 0x66:
+            m_88->vf0(2);
+            return false;
+        case 0x84:
+            m_88->vf1();
+            return false;
+        }
+    }
+    return true;
+}
+
+//! DllBattleMatch:0x00003358 _ZN34Unk_DllBattleMatch_vtable_0001F0184vf13Ej
+bool Unk_DllBattleMatch_vtable_0001F018::vf13(u32 a) {
+    if (m_88 && sub_00361324(m_checker, 0, m_param0) && sub_00361324(m_checker, 1, m_param1)) {
+        switch (a) {
+        case 0x69:
+            m_88->vf0(4);
+            return false;
+        case 0x6C:
+            m_88->vf0(3);
+            return false;
+        case 0x6F:
+            m_88->vf0(2);
+            return false;
+        case 0x72:
+            m_88->vf0(1);
+            return false;
+        case 0x78:
+            m_88->vf0(0);
+            return false;
+        case 0x81:
+            m_88->vf1();
+            return false;
+        }
+    }
+    return true;
+}

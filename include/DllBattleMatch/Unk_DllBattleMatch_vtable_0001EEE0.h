@@ -7,6 +7,18 @@
 // Common base of the 0001EEE0 family (its destructor is code.bin:0033E2D8).
 u32 sub_0041EC48(Unk_Deletable* p); // code.bin:0041EC48
 
+u32 sub_00361324(void* checker, u32 which, u32 param); // code.bin:00361324
+u32 sub_004C77D4(u32 a); // code.bin:004C77D4
+u32 sub_004C86EC(u32 a, u32 b, u32 c); // code.bin:004C86EC
+
+// Object driven through virtual slots 0-2 (guessed).
+class Unk_DllBattleMatch_Target {
+public:
+    virtual void vf0(u32 a);
+    virtual void vf1();
+    virtual void vf2();
+};
+
 class Unk_DllBattleMatch_Base {
 public:
     virtual void vf0();
@@ -21,12 +33,16 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual bool vf12();
-    virtual void vf13();
-    virtual void vf14();
+    virtual bool vf13(u32 a);
+    virtual bool vf14(u32 a);
 
     void Cleanup(); // code.bin:0033E088
 
-    u8 m_unk_04[0x80];
+    u8 m_unk_04[0x58];
+    void* m_checker; // +0x5C
+    u8 m_unk_60[0x1C];
+    u32 m_param0;    // +0x7C
+    u32 m_param1;    // +0x80
 };
 
 // Second base at +0x84 (its own vptr).
@@ -41,6 +57,9 @@ public:
     class Name : public Unk_DllBattleMatch_Base, public Unk_DllBattleMatch_Iface { \
     public: \
         virtual ~Name(); \
+        virtual bool vf13(u32 a); \
+        virtual bool vf14(u32 a); \
+        Unk_DllBattleMatch_Target* m_88; \
     }
 
 UNK_BATTLEMATCH_CHAIN(Unk_DllBattleMatch_vtable_0001EEE0);
@@ -87,9 +106,11 @@ class Unk_DllBattleMatch_vtable_0001F0F8 : public Unk_DllBattleMatch_Base, publi
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F0F8();
     virtual bool vf12();
-    virtual void vf15();
+    virtual bool vf13(u32 a);
+    virtual bool vf14(u32 a);
+    virtual bool vf15(u32 a);
 
-    u8 m_unk_88[4];
+    Unk_DllBattleMatch_Target* m_88;
     Unk_Deletable* m_owned8C;
 };
 
