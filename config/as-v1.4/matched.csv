@@ -2711,6 +2711,8 @@ where,symbol,source,key
 0x003719F0,sub_003719F0,src/main/generated/tiny_002.cpp,54e550a5339791ab
 0x00371A10,sub_00371A10,src/main/generated/tiny_002.cpp,04ff47c95d0b8c5a
 0x00371A80,_ZN3gfl3grp17RenderTargetTable11InvokeEntryEjjj,src/main/gfl/grp/RenderTarget.cpp,e028df0384d62a7e
+0x00371B2C,Unk_main_vtable_005DD974D1Ev,src/main/unsorted/Unk_main_vtable_005DD974.cpp,ddd273ca219bc7c9
+0x00371BDC,Unk_main_vtable_005DD990D1Ev,src/main/unsorted/Unk_main_vtable_005DD974.cpp,7a01f60a922545f4
 0x00371E18,sub_00371E18,src/main/unsorted/sub_00371E18.cpp,1d7aaf835113bd38
 0x00371E44,_ZN3gfl3grp22RenderTargetController17SetDisplayBuffersEPvS2_,src/main/gfl/grp/RenderTarget.cpp,ea94b5a865c6db90
 0x00371E5C,_ZN3gfl3grp22RenderTargetController19ClearDisplayBuffersEv,src/main/gfl/grp/RenderTarget.cpp,26e829b7ee8385d5
@@ -2738,6 +2740,7 @@ where,symbol,source,key
 0x00372C10,sub_00372C10,src/main/generated/tiny_002.cpp,ebff1de5018d0360
 0x003742EC,Unk_main_vtable_005DDA0CD1Ev,src/main/unsorted/Unk_main_vtable_005DDA0C.cpp,faf39b8dbdb72d6a
 0x00374310,_ZN3gfl3grp3g3d11BloomFilter16SetTargetIfEmptyEPv,src/main/gfl/grp/RenderSystem.cpp,a0c871b44006bab2
+0x00374EE0,Unk_main_vtable_005DDA20D1Ev,src/main/unsorted/Unk_main_vtable_005DD974.cpp,e54097c04384b21f
 0x00374F08,sub_00374F08,src/main/unsorted/Unk_main_small_00353EDC.cpp,dc9b55c6cad0d9e4
 0x00374F48,sub_00374F48,src/main/generated/tiny_002.cpp,b8332f08b8c1c643
 0x00374F5C,sub_00374F5C,src/main/generated/tiny_002.cpp,eb3b19818d5fa38d
