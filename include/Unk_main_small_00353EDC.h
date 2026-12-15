@@ -366,4 +366,9 @@ struct Unk_main_LytPaneD8 {
 };
 void sub_00362828(Unk_main_LytHolder *o, int row, u32 id, const u32 *a, const u32 *b);
 
+// 00365A6C, 00365AE8: an object whose first word is a handle (checked, then passed on)
+struct Unk_main_HandleObj {
+    void *m_00;
+};
+
 #endif
