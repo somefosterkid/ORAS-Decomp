@@ -206,7 +206,9 @@ void sub_003F6194(void* a, void* b, u32 c, u32 d);
 void sub_00484018(void* a, u32 b);
 void sub_00483034(void* a, void* b, void* c);
 void sub_0011F074(u32 a, u32 b, u32 c);
-u32 f_DllUSSecretBase_00004F10(void* o, u16 v);
+struct Unk_F57Rec { u32 m_0; void* m_4; };
+Unk_F57Rec* f_DllUSSecretBase_00004F10(void* o, u16 v);
+u32 f_DllUSSecretBase_0000EB04(void* p);
 void sub_001E7B54(void* o, u16 v);
 void sub_00450F3C(void* o, u32 a, u32 b);
 bool sub_0047CDB8(void* o);
@@ -429,4 +431,45 @@ u32 f_DllField_0005FD44(void* self, u32* args)
         sub_0011F074(0, 0, 0);
     f_DllUSSecretBase_00004B80(o->m_2C, a, b);
     return 0;
+}
+
+void sub_003CC0E4(void* o, u16 v);
+void sub_004698D8(u32 a, u32 b, void* c, void* d, u32 e);
+bool f_DllField_0007C5E8(void* self, u32 a, u32 b);
+
+// not matched (r4/r5 swap): DllField:0x0005FEB8 f_DllField_0005FEB8
+u32 f_DllField_0005FEB8(void* self, u32* args)
+{
+    u16 v = args[1];
+    if (v == 0xFFFF) {
+        sub_0014EA9C(0, 0, 0);
+    } else {
+        Unk_F36Sys2* s2 = sub_003FE92C()->m_sys0C;
+        Unk_F57Holder1C* h = s2->m_obj1C;
+        sub_003CC0E4(s2, v);
+        sub_004698D8(0x41, 0, h->m_obj14, h, 0);
+    }
+    return 0;
+}
+
+//! DllField:0x00061BB0 f_DllField_00061BB0
+u32 f_DllField_00061BB0(void* self, u32* args)
+{
+    u16 v = args[1];
+    Unk_F57Secret* o = sub_003FE92C()->m_sys0C->m_mgr48->m_obj1A0;
+    if (!o)
+        sub_0011F074(0, 0, 0);
+    Unk_F57Rec* r = f_DllUSSecretBase_00004F10(o->m_2C, v);
+    if (r)
+        return f_DllUSSecretBase_0000EB04(r->m_4);
+    sub_0014EA9C(0, 0, 0);
+    return 1;
+}
+
+struct Unk_F57Chk;
+//! DllField:0x0007C578 f_DllField_0007C578
+bool f_DllField_0007C578(Unk_F57Chk* self)
+{
+    return f_DllField_0007C5E8(self, 2, 0) && f_DllField_0007C5E8(self, 1, 0)
+        && f_DllField_0007C5E8(self, 0, 0) && f_DllField_0007C5E8(self, 0, 1);
 }
