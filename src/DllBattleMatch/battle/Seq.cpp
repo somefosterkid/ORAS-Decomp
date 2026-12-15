@@ -78,6 +78,32 @@ void Unk_DllBattleMatch_Seq::Step_10304() {
     }
 }
 
+//! DllBattleMatch:0x0001141C _ZN22Unk_DllBattleMatch_Seq10Step_1141CEv
+bool Unk_DllBattleMatch_Seq::Step_1141C() {
+    Unk_DllBattleMatch_SeqProc* p = m_proc14;
+    p->m_d0 = 1;
+    sub_00355F38(p->m_cc);
+    return true;
+}
+
+//! DllBattleMatch:0x00018C08 _ZN22Unk_DllBattleMatch_Seq10Step_18C08Ev
+bool Unk_DllBattleMatch_Seq::Step_18C08() {
+    Unk_DllBattleMatch_SeqProc* p = m_proc14;
+    p->m_d0 = 0;
+    sub_00355F38(p->m_cc);
+    return true;
+}
+
+//! DllBattleMatch:0x00018C28 _ZN22Unk_DllBattleMatch_Seq10Step_18C28Ev
+bool Unk_DllBattleMatch_Seq::Step_18C28() {
+    if (m_kind49 == 0x1A || m_kind49 == 0x18) {
+        Unk_DllBattleMatch_SeqProc* p = m_proc14;
+        p->m_d0 = 1;
+        sub_00355F38(p->m_cc);
+    }
+    return true;
+}
+
 inline void Unk_DllBattleMatch_Seq::SetIfZero(u8 v) {
     if (m_cursor48 == 0) m_cursor48 = v;
 }
