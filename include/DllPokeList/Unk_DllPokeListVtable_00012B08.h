@@ -1,0 +1,42 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLPOKELISTVTABLE_00012B08_H
+#define INCLUDE_UNK_DLLPOKELISTVTABLE_00012B08_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllPokeListVtable_00012B08_Poly {
+    virtual void vf0();
+    virtual void vf1();
+};
+
+// module DllPokeList; vtable of 9 slots
+class Unk_DllPokeListVtable_00012B08 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    u8 unk_4[0x20];
+    u32 m_24;  // +0x24, 1 fn
+    u8 unk_28[0x10];
+    u8 m_38;  // +0x38, 1 fn
+    u8 unk_39[0x27];
+    u16 m_60;  // +0x60, 1 fn
+    u8 unk_62[0x2a];
+    void * m_8c;  // +0x8c, 1 fn
+    Unk_DllPokeListVtable_00012B08_Poly *m_90;  // +0x90, 2 fn, slots called 0x4
+    Unk_DllPokeListVtable_00012B08_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
+    u8 unk_98[0x80];
+    u32 m_118;  // +0x118, 2 fn
+    u32 m_11c;  // +0x11c, 1 fn
+    u32 m_120;  // +0x120, 1 fn
+};
+
+// 32-bit layout: at least 0x124 bytes (highest member seen); allocation sites disagree or are absent
+#endif

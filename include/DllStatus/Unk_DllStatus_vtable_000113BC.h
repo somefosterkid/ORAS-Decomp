@@ -1,0 +1,59 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLSTATUS_VTABLE_000113BC_H
+#define INCLUDE_UNK_DLLSTATUS_VTABLE_000113BC_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllStatus_vtable_000113BC_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+};
+
+// module DllStatus; vtable of 9 slots
+// base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+class Unk_DllStatus_vtable_000113BC {
+public:
+    virtual ~Unk_DllStatus_vtable_000113BC();  // slots 0,1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    u32 m_4;  // +0x4, 2 fn
+    u8 unk_8[0xc];
+    u32 m_14;  // +0x14, 2 fn
+    u8 unk_18[0xc];
+    u32 m_24;  // +0x24, 1 fn
+    s8 m_28;  // +0x28, 1 fn
+    s8 m_29;  // +0x29, 1 fn
+    u8 unk_2A[0x1e];
+    Unk_DllStatus_vtable_000113BC_Poly *m_48;  // +0x48, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_000113BC_Poly *m_4c;  // +0x4c, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_000113BC_Poly *m_50;  // +0x50, 3 fn, slots called 0x4,0x8
+    u32 m_54;  // +0x54, 2 fn
+    Unk_DllStatus_vtable_000113BC_Poly *m_58;  // +0x58, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_000113BC_Poly *m_5c;  // +0x5c, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_000113BC_Poly *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_000113BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_000113BC_Poly *m_68;  // +0x68, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_000113BC_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x18
+    u8 unk_70[0x4];
+    Unk_DllStatus_vtable_000113BC_Poly *m_74;  // +0x74, 2 fn, slots called 0x4
+    Unk_DllStatus_vtable_000113BC_Poly *m_78;  // +0x78, 2 fn, slots called 0x8
+    u8 unk_7C[0x4];
+    u32 m_80;  // +0x80, 1 fn
+    u32 m_84;  // +0x84, 1 fn
+    u8 unk_88[0x8];
+    u32 m_90;  // +0x90, 1 fn
+};
+
+// 32-bit layout: at least 0x94 bytes (highest member seen); allocation sites disagree or are absent
+#endif

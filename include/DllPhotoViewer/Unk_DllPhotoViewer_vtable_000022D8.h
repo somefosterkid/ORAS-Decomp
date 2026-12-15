@@ -1,0 +1,67 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLPHOTOVIEWER_VTABLE_000022D8_H
+#define INCLUDE_UNK_DLLPHOTOVIEWER_VTABLE_000022D8_H
+
+#include "types.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllPhotoViewer_vtable_000022D8_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+};
+
+// module DllPhotoViewer; vtable of 15 slots
+// base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+class Unk_DllPhotoViewer_vtable_000022D8 {
+public:
+    virtual ~Unk_DllPhotoViewer_vtable_000022D8();  // slots 0,1
+    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    virtual void vf9();  // slot 9
+    virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
+    virtual void vf11();  // slot 11
+    virtual void vf12();  // slot 12
+    virtual void vf13();  // slot 13
+    virtual void vf14();  // slot 14
+    u8 unk_4[0x28];
+    u32 m_2c;  // +0x2c, 2 fn
+    u8 unk_30[0x10];
+    Unk_DllPhotoViewer_vtable_000022D8_Poly *m_40;  // +0x40, 4 fn, slots called 0x18
+    u8 unk_44[0x4];
+    u32 m_48;  // +0x48, 1 fn
+    u8 m_4c;  // +0x4c, 1 fn
+    u8 m_4d;  // +0x4d, 1 fn
+    u8 unk_4E[0x2];
+    u8 m_50;  // +0x50, 2 fn
+    u8 unk_51[0x3];
+    u32 m_54;  // +0x54, 1 fn
+    u8 m_58;  // +0x58, 1 fn
+    u8 m_59;  // +0x59, 3 fn
+    u8 unk_5A[0x5e];
+    u8 m_b8;  // +0xb8, 2 fn
+    u8 unk_B9[0x7];
+    u32 m_c0;  // +0xc0, 1 fn
+    u32 m_c4;  // +0xc4, 1 fn
+    u8 m_c8;  // +0xc8, 1 fn
+    u8 unk_C9[0xf];
+    u8 m_d8;  // +0xd8, 1 fn
+    u8 unk_D9[0xb];
+    u8 m_e4;  // +0xe4, 1 fn
+    u8 m_e5;  // +0xe5, 2 fn
+    u8 unk_E6[0x8e];
+    Unk_DllPhotoViewer_vtable_000022D8_Poly *m_174;  // +0x174, 2 fn, slots called 0x4
+    u32 m_178;  // +0x178, 2 fn
+};
+
+// 32-bit layout: at least 0x17c bytes (highest member seen); allocation sites disagree or are absent
+#endif

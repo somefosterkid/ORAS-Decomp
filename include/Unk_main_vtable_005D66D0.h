@@ -1,0 +1,250 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_MAIN_VTABLE_005D66D0_H
+#define INCLUDE_UNK_MAIN_VTABLE_005D66D0_H
+
+#include "types.h"
+#include "Unk_main_vtable_005DAC48.h"
+#include "Unk_main_vtable_005DAD0C.h"
+
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005D66D0_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+};
+
+// module code.bin; vtable of 2 slots
+// base object Unk_main_vtable_005D52E4 at +0x0 (its constructor is called on this before the vptr store)
+// base object Unk_main_vtable_005D66D0 at +0x0 (its constructor is called on this before the vptr store)
+// base object Unk_main_vtable_005D6F64 at +0x0 (its constructor is called on this before the vptr store)
+// base object Unk_main_vtable_005D7628 at +0x0 (its constructor is called on this before the vptr store)
+// base object Unk_main_vtable_005DA7C0 at +0x0 (its constructor is called on this before the vptr store)
+// base object Unk_main_vtable_005DAD0C at +0x0 (its constructor is called on this before the vptr store)
+// base object Unk_main_vtable_005DAC48 at +0x78 (its constructor is called on this before the vptr store)
+// base object Unk_main_vtable_005DAC48 at +0x110 (its constructor is called on this before the vptr store)
+class Unk_main_vtable_005D66D0 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    void * m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 3 fn
+    u32 m_c;  // +0xc, 1 fn
+    void * m_10;  // +0x10, 1 fn
+    Unk_main_vtable_005D66D0_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
+    u8 unk_18[0x8];
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u8 unk_28[0x18];
+    u32 m_40;  // +0x40, 2 fn
+    u8 unk_44[0x14];
+    u32 m_58;  // +0x58, 3 fn
+    u8 unk_5C[0xc];
+    void * m_68;  // +0x68, 55 fn
+    Unk_main_vtable_005DAC48 *m_6c;  // +0x6c, 56 fn, slots called 0x10,0x18,0x1c,0x20,0x24,0x28,0x2c,0x30,0x60,0x6c
+    Unk_main_vtable_005D66D0_Poly *m_70;  // +0x70, 29 fn, slots called 0x8,0xc,0x10,0x14,0x34,0x4c,0x50,0x54,0x70,0x74
+    Unk_main_vtable_005D66D0_Poly *m_74;  // +0x74, 24 fn, slots called 0x4
+    void * m_78;  // +0x78, 16 fn
+    Unk_main_vtable_005DAD0C *m_7c;  // +0x7c, 20 fn
+    Unk_main_vtable_005D66D0_Poly *m_80;  // +0x80, 17 fn, slots called 0x2c,0x70
+    void * m_84;  // +0x84, 5 fn
+    void * m_88;  // +0x88, 18 fn
+    u32 m_8c;  // +0x8c, 9 fn
+    Unk_main_vtable_005D66D0_Poly *m_90;  // +0x90, 18 fn, slots called 0x54,0x5c,0x6c
+    u32 m_94;  // +0x94, 4 fn
+    void * m_98;  // +0x98, 6 fn
+    u8 unk_9C[0x4];
+    u8 m_a0;  // +0xa0, 11 fn
+    u8 unk_A1[0x3];
+    u32 m_a4;  // +0xa4, 1 fn
+    u8 m_a8;  // +0xa8, 3 fn
+    u8 unk_A9[0x7];
+    u8 m_b0;  // +0xb0, 2 fn
+    u8 unk_B1[0x3];
+    f32 m_b4;  // +0xb4, 1 fn
+    u32 m_b8;  // +0xb8, 5 fn
+    u8 unk_BC[0x8];
+    u32 m_c4;  // +0xc4, 11 fn
+    u32 m_c8;  // +0xc8, 1 fn
+    u8 unk_CC[0x4];
+    u32 m_d0;  // +0xd0, 4 fn
+    Unk_main_vtable_005DAC48 *m_d4;  // +0xd4, 13 fn
+    Unk_main_vtable_005DAC48 *m_d8;  // +0xd8, 6 fn, slots called 0x4
+    void * m_dc;  // +0xdc, 6 fn
+    u32 m_e0;  // +0xe0, 8 fn
+    u32 m_e4;  // +0xe4, 8 fn
+    void * m_e8;  // +0xe8, 7 fn
+    u32 m_ec;  // +0xec, 2 fn
+    u32 m_f0;  // +0xf0, 9 fn
+    void * m_f4;  // +0xf4, 4 fn
+    u32 m_f8;  // +0xf8, 10 fn
+    void * m_fc;  // +0xfc, 2 fn
+    u32 m_100;  // +0x100, 7 fn
+    u32 m_104;  // +0x104, 6 fn
+    u32 m_108;  // +0x108, 8 fn
+    void * m_10c;  // +0x10c, 8 fn
+    void * m_110;  // +0x110, 12 fn
+    void * m_114;  // +0x114, 16 fn
+    void * m_118;  // +0x118, 8 fn
+    void * m_11c;  // +0x11c, 3 fn
+    void * m_120;  // +0x120, 6 fn
+    void * m_124;  // +0x124, 7 fn
+    u32 m_128;  // +0x128, 7 fn
+    u32 m_12c;  // +0x12c, 1 fn
+    void * m_130;  // +0x130, 6 fn
+    u32 m_134;  // +0x134, 4 fn
+    void * m_138;  // +0x138, 3 fn
+    u32 m_13c;  // +0x13c, 2 fn
+    u32 m_140;  // +0x140, 11 fn
+    u32 m_144;  // +0x144, 1 fn
+    u8 unk_148[0x4];
+    u32 m_14c;  // +0x14c, 1 fn
+    u32 m_150;  // +0x150, 3 fn
+    Unk_main_vtable_005D66D0_Poly *m_154;  // +0x154, 1 fn, slots called 0x4
+    u32 m_158;  // +0x158, 2 fn
+    u32 m_15c;  // +0x15c, 5 fn
+    void * m_160;  // +0x160, 2 fn
+    u32 m_164;  // +0x164, 3 fn
+    u8 m_168;  // +0x168, 1 fn
+    u8 unk_169[0x7];
+    Unk_main_vtable_005D66D0_Poly *m_170;  // +0x170, 2 fn, slots called 0x8
+    u8 m_174;  // +0x174, 1 fn
+    u8 unk_175[0x3];
+    u8 m_178;  // +0x178, 2 fn
+    u8 unk_179[0xb];
+    u32 m_184;  // +0x184, 1 fn
+    u8 unk_188[0x8];
+    Unk_main_vtable_005D66D0_Poly *m_190;  // +0x190, 11 fn, slots called 0xc
+    u8 m_194;  // +0x194, 2 fn
+    u8 unk_195[0x3];
+    Unk_main_vtable_005D66D0_Poly *m_198;  // +0x198, 16 fn, slots called 0xc
+    u32 m_19c;  // +0x19c, 3 fn
+    u32 m_1a0;  // +0x1a0, 2 fn
+    u32 m_1a4;  // +0x1a4, 1 fn
+    Unk_main_vtable_005D66D0_Poly *m_1a8;  // +0x1a8, 4 fn, slots called 0x8
+    u8 unk_1AC[0xc];
+    f32 m_1b8;  // +0x1b8, 1 fn
+    u8 unk_1BC[0x4];
+    u32 m_1c0;  // +0x1c0, 1 fn
+    u32 m_1c4;  // +0x1c4, 1 fn
+    u8 unk_1C8[0x8];
+    void * m_1d0;  // +0x1d0, 3 fn
+    u32 m_1d4;  // +0x1d4, 1 fn
+    void * m_1d8;  // +0x1d8, 6 fn
+    u32 m_1dc;  // +0x1dc, 2 fn
+    u8 unk_1E0[0xc];
+    u32 m_1ec;  // +0x1ec, 1 fn
+    u32 m_1f0;  // +0x1f0, 5 fn
+    Unk_main_vtable_005D66D0_Poly *m_1f4;  // +0x1f4, 1 fn, slots called 0xc
+    u8 unk_1F8[0x18];
+    void * m_210;  // +0x210, 1 fn
+    void * m_214;  // +0x214, 3 fn
+    u32 m_218;  // +0x218, 1 fn
+    u8 unk_21C[0x14];
+    u8 m_230;  // +0x230, 2 fn
+    u8 unk_231[0xf];
+    u8 m_240;  // +0x240, 3 fn
+    u8 unk_241[0x3];
+    u32 m_244;  // +0x244, 1 fn
+    u8 m_248;  // +0x248, 2 fn
+    u8 unk_249[0x1b];
+    u32 m_264;  // +0x264, 1 fn
+    u8 unk_268[0x1c];
+    u32 m_284;  // +0x284, 2 fn
+    u32 m_288;  // +0x288, 2 fn
+    u8 unk_28C[0x4];
+    u32 m_290;  // +0x290, 3 fn
+    u32 m_294;  // +0x294, 3 fn
+    u8 unk_298[0x20];
+    u8 m_2b8;  // +0x2b8, 2 fn
+    u8 unk_2B9[0xf];
+    u32 m_2c8;  // +0x2c8, 2 fn
+    u32 m_2cc;  // +0x2cc, 2 fn
+    u32 m_2d0;  // +0x2d0, 7 fn
+    u32 m_2d4;  // +0x2d4, 1 fn
+    u32 m_2d8;  // +0x2d8, 1 fn
+    u8 unk_2DC[0x4];
+    u32 m_2e0;  // +0x2e0, 1 fn
+    u8 unk_2E4[0x4];
+    u32 m_2e8;  // +0x2e8, 1 fn
+    u8 unk_2EC[0x4];
+    u32 m_2f0;  // +0x2f0, 1 fn
+    u32 m_2f4;  // +0x2f4, 1 fn
+    u8 unk_2F8[0x4];
+    Unk_main_vtable_005D66D0_Poly *m_2fc;  // +0x2fc, 5 fn, slots called 0x4
+    Unk_main_vtable_005D66D0_Poly *m_300;  // +0x300, 6 fn, slots called 0x4
+    u32 m_304;  // +0x304, 4 fn
+    u32 m_308;  // +0x308, 2 fn
+    u8 unk_30C[0x4];
+    u32 m_310;  // +0x310, 2 fn
+    u8 unk_314[0x4];
+    u8 m_318;  // +0x318, 1 fn
+    u8 unk_319[0x3];
+    u32 m_31c;  // +0x31c, 1 fn
+    u8 unk_320[0x1];
+    u8 m_321;  // +0x321, 1 fn
+    u8 unk_322[0xa];
+    u32 m_32c;  // +0x32c, 1 fn
+    u8 m_330;  // +0x330, 1 fn
+    u8 unk_331[0x7];
+    u32 m_338;  // +0x338, 1 fn
+    u8 unk_33C[0x8];
+    void * m_344;  // +0x344, 1 fn
+    u32 m_348;  // +0x348, 1 fn
+    u8 unk_34C[0x28];
+    u32 m_374;  // +0x374, 2 fn
+    u8 unk_378[0x8];
+    u32 m_380;  // +0x380, 1 fn
+    u8 unk_384[0x10];
+    u32 m_394;  // +0x394, 1 fn
+    u8 unk_398[0x4];
+    u32 m_39c;  // +0x39c, 1 fn
+    u8 unk_3A0[0x8];
+    u32 m_3a8;  // +0x3a8, 1 fn
+    u8 m_3ac;  // +0x3ac, 1 fn
+    u8 unk_3AD[0x2b];
+    u32 m_3d8;  // +0x3d8, 7 fn
+    u8 unk_3DC[0x4];
+    u32 m_3e0;  // +0x3e0, 6 fn
+    u32 m_3e4;  // +0x3e4, 6 fn
+    u8 unk_3E8[0x4];
+    Unk_main_vtable_005D66D0_Poly *m_3ec;  // +0x3ec, 8 fn, slots called 0x8,0xc
+    u32 m_3f0;  // +0x3f0, 4 fn
+    u32 m_3f4;  // +0x3f4, 4 fn
+    u32 m_3f8;  // +0x3f8, 2 fn
+    void * m_3fc;  // +0x3fc, 2 fn
+    u32 m_400;  // +0x400, 2 fn
+    u8 unk_404[0x4];
+    u8 m_408;  // +0x408, 2 fn
+    u8 unk_409[0x3];
+    Unk_main_vtable_005D66D0_Poly *m_40c;  // +0x40c, 2 fn, slots called 0x4
+};
+
+// 32-bit layout: at least 0x410 bytes (highest member seen); allocation size 0x2c0,d0,d8,128,1a0,318,1b0,f8,c0,98,158,88,1c0,a0,138,80 is smaller than the members seen
+#endif
