@@ -130,3 +130,23 @@ void Unk_Tiny65_J::sub_00349C24() {
     m_a9 = 0;
     m_cc = 0;
 }
+
+//! 0x003318FC sub_003318FC
+Unk_Tiny65_K *Unk_Tiny65_K::sub_003318FC() {
+    for (int i = 0; i < 2; i++) {
+        if (m_obj[i])
+            sub_0018EBA4(m_obj[i]);
+    }
+    return this;
+}
+
+// 0x00349484 (120x copy of a Vec3 into 48-byte records): the game hoists a VFP vldmia, ours ldm+vmov (6 forms tried)
+
+//! 0x003372A0 sub_003372A0
+float sub_003372A0(float lo, float hi, float v) {
+    if (v > hi)
+        return hi;
+    if (v < lo)
+        return lo;
+    return v;
+}

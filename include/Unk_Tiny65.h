@@ -142,10 +142,19 @@ public:
     void sub_00349C24();
 };
 
+// two owned objects released one after the other
+class Unk_Tiny65_K {
+public:
+    void *m_obj[2];
+    Unk_Tiny65_K *sub_003318FC();
+};
+
 float sub_00337AD8(float v, float lo);
 float sub_00337AE8(float v, float unused, float hi);
 float sub_003362FC(u32 v);
 u32 sub_00330690(u32 v);
 bool sub_0033A34C(u32 v);
+float sub_003372A0(float lo, float hi, float v);
+void sub_0018EBA4(void *obj);
 
 #endif
