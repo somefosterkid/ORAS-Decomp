@@ -6800,6 +6800,9 @@ where,symbol,source,key
 0x004E7AC8,sub_004E7AC8,src/main/unsorted/sub_004E7AC8.cpp,d45dd58908e3519c
 0x004E7AE0,sub_main_004E7AE0,src/main/autoport/main_004E78DC.cpp,9562565f5233bc23
 0x004E7AF0,sub_004E7AF0,src/main/unsorted/sub_004E7AF0.cpp,2694486988c67415
+0x004E7BA0,_ZN17Unk_main_004E7BA012sub_004E7BA0Ei,src/main/Unk_main_004E7BA0.cpp,2c4fa7a4d0f6b618
+0x004E7BD4,_ZN17Unk_main_004E7BA012sub_004E7BD4Ev,src/main/Unk_main_004E7BA0.cpp,badd2117995800d7
+0x004E7C14,_ZN17Unk_main_004E7BA012sub_004E7C14Ev,src/main/Unk_main_004E7BA0.cpp,e974e1a0ded38076
 0x004E7C50,sub_main_004E7C50,src/main/autoport/main_004E7A4C.cpp,b4c54a6635bfdb07
 0x004E7C60,sub_004E7C60,src/main/unsorted/sub_004E7C60.cpp,18982614b76da7b7
 0x004E7D8C,sub_004E7D8C,src/main/generated/tiny_005.cpp,04611a563e2062d4
