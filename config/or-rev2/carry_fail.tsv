@@ -30,5 +30,3 @@ DllField:0x0004CCA4	f_DllField_0004CCA4	src/DllField/unsorted/f_DllField_0004CCA
 DllPssRuleSelect:0x0000066C	f_DllPssRuleSelect_0000066C	src/DllPssRuleSelect/generated/tiny_000.cpp	differ	1	0	40
 DllSparringMenu:0x00005D88	f_DllSparringMenu_00005D88	src/DllSparringMenu/generated/tiny_000.cpp	differ	1	0	4
 DllStartMenu:0x00001DB8	f_DllStartMenu_00001DB8	src/DllStartMenu/generated/tiny_000.cpp	differ	1	0	4
-DllKawaigari:0x00006D20	f_DllKawaigari_00006D20	src/DllKawaigari/Misc.cpp	nosource	0	0	0
-DllKawaigari:0x000234DC	f_DllKawaigari_000234DC	src/DllKawaigari/Misc.cpp	nosource	0	0	0
