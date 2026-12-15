@@ -28,7 +28,7 @@ DllField	2398	2394	41580	0	4	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	14	14	344	0	0	0	0
 DllFieldEventContactEncount	6	6	116	0	0	0	0
-DllFieldEventEntranceIn	18	18	156	0	0	0	0
+DllFieldEventEntranceIn	28	28	452	0	0	0	0
 DllFieldEventFishing	3	3	60	0	0	0	0
 DllFieldEventFlash	7	7	160	0	0	0	0
 DllFieldEventPlayer	59	59	364	0	0	0	0
