@@ -1,14 +1,4 @@
-#include "types.h"
-
-extern const u8 data_DllKawaigari_000F1C00[256];
-
-class Unk_KgDims {
-public:
-    s32 m_w;
-    s32 m_h;
-};
-
-extern const Unk_KgDims data_DllKawaigari_000F1BF0;
+#include "Unk_DllKawaigari_Lut.h"
 
 //! DllKawaigari:0x00008C00 f_DllKawaigari_00008C00
 void f_DllKawaigari_00008C00(u8* buf)
