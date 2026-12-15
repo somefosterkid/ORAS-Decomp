@@ -53,12 +53,15 @@ struct Unk_SlotTarget {
     void *m_68;
 };
 void sub_001870BC(void *p);
+void sub_00190C44(void *p);
 
 struct Unk_SlotHolder {
     u8 m_00[0x15DC];
     Unk_SlotTarget *m_15DC[0x18];
     void Process();
     void ProcessOne(Unk_SlotTarget *t);
+    void Process2();
+    void ProcessOne2(Unk_SlotTarget *t);
 };
 
 #endif

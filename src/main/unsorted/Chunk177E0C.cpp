@@ -146,3 +146,14 @@ void Unk_SlotHolder::Process() {
 void Unk_SlotHolder::ProcessOne(Unk_SlotTarget *t) {
     sub_001870BC(t->m_68);
 }
+
+//! 0x0018E6EC _ZN14Unk_SlotHolder8Process2Ev
+void Unk_SlotHolder::Process2() {
+    for (int i = 0; i < 0x18; i++) {
+        ProcessOne2(m_15DC[i]);
+    }
+}
+
+void Unk_SlotHolder::ProcessOne2(Unk_SlotTarget *t) {
+    sub_00190C44(t->m_68);
+}
