@@ -50,6 +50,12 @@ struct Unk_DllSparring_vtable_00019188_Poly {
     virtual void vf38();
 };
 
+// Object at +0x10: only the field at +0x1D0 is known.
+struct Unk_DllSparring_vtable_00019188_Target {
+    u8 unk_0[0x1D0];
+    void *m_1D0;
+};
+
 class Unk_DllSparring_vtable_00019188 {
 public:
     Unk_DllSparring_vtable_00019188();  // constructor, DllSparring:00000EFC
@@ -70,11 +76,12 @@ public:
     virtual void vf15();  // slot 15, DllSparring:00011430
     virtual void vf16();  // slot 16, DllSparring:000114C0
     virtual void vf17();  // slot 17, DllSparring:00011438
-    u32 m_4;  // +0x4, 1 fn
+    s8 m_4;  // +0x4, 1 fn
+    u8 unk_5[0x3];
     u32 m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 5 fn
-    void *m_10;  // +0x10, 15 fn
-    u8 unk_14[0x4];
+    void *m_c;  // +0xc, 5 fn
+    Unk_DllSparring_vtable_00019188_Target *m_10;  // +0x10, 15 fn
+    u32 m_14;
     void *m_18;  // +0x18, 2 fn
     u8 m_1c;  // +0x1c, 4 fn
     u8 m_1d;  // +0x1d, 1 fn

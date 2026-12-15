@@ -1,11 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_DLLCONTESTVTABLE_00015110_H
-#define INCLUDE_UNK_DLLCONTESTVTABLE_00015110_H
-
+#pragma once
 #include "types.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllContestVtable_00015110_Poly {
+// The class, its fields and their names are guesses: only the offsets are the game's.
+
+// a heap object this class owns (virtual calls only)
+class Unk_DllContest_15110_Part {
+public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -110,32 +110,24 @@ struct Unk_DllContestVtable_00015110_Poly {
     virtual void vf101();
 };
 
-// module DllContest; vtable of 6 slots
 class Unk_DllContestVtable_00015110 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x8];
-    Unk_DllContestVtable_00015110_Poly *m_c;  // +0xc, 2 fn, slots called 0x4,0xc
-    Unk_DllContestVtable_00015110_Poly *m_10;  // +0x10, 2 fn, slots called 0x8
-    u32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x4];
-    Unk_DllContestVtable_00015110_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x34,0x194
-    u8 m_20;  // +0x20, 1 fn
-    u8 m_21;  // +0x21, 1 fn
-    u8 unk_22[0x2];
-    u32 m_24;  // +0x24, 2 fn
-    u32 m_28;  // +0x28, 2 fn
-    u32 m_2c;  // +0x2c, 2 fn
-    Unk_DllContestVtable_00015110_Poly *m_30;  // +0x30, 1 fn, slots called 0x10
-    u8 unk_34[0x10];
-    Unk_DllContestVtable_00015110_Poly *m_44;  // +0x44, 2 fn, slots called 0x4
-    Unk_DllContestVtable_00015110_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual bool f_DllContest_0000DD3C();   // slot 4
+
+    u8 unk_4[8];
+    Unk_DllContest_15110_Part* m_partC;
+    Unk_DllContest_15110_Part* m_next10;
+    u8 unk_14[8];
+    Unk_DllContest_15110_Part* m_part1C;
+    u8 m_flag20;
+    u8 m_flag21;
+    u8 unk_22[0xE];
+    Unk_DllContest_15110_Part* m_part30;
 };
 
-// 32-bit layout: at least 0x4c bytes (highest member seen); allocation sites disagree or are absent
-#endif
+bool f_DllBattle_000D2BFC();
+void f_DllBattle_0007B8AC(Unk_DllContest_15110_Part* part);

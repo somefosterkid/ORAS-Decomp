@@ -30,7 +30,7 @@ public:
 };
 
 // allocated with size 0x290 at 8 constructor call site(s) (32-bit layout)
-#if defined(__arm__)
-static_assert(sizeof(Unk_main_vtable_005DEF8C) == 0x290, "object size from the allocation sites");
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
+typedef char Unk_main_vtable_005DEF8C_size_check[(sizeof(Unk_main_vtable_005DEF8C) == 0x290) ? 1 : -1];  /* object size from the allocation sites */
 #endif
 #endif

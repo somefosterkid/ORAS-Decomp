@@ -15,6 +15,8 @@ struct Unk_main_005E17F0_Info {
     u8 unk_0[0x10];
     u32 m_count10;
     Unk_main_005E17F0_Record* m_records14;
+    u8 unk_18[0x14];
+    const s16* m_table2C;
 };
 
 // a sub-object of the screen object (virtual call only)
@@ -39,11 +41,29 @@ public:
     virtual void vf16();
     virtual void vf17();
     virtual void vf18(u32 flag);
+    virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22();
+    virtual void vf23(); virtual void vf24(); virtual void vf25();
+    virtual u32 vf26();
+    virtual void vf27();
+    virtual void vf28(s32 a, u32 b);
+};
+
+// 64-byte block copied as plain words
+struct Unk_main_005E17F0_Buffer {
+    u32 m_words[16];
+};
+
+// object released through sub_003BED24; owns a child at +0xE0
+struct Unk_main_005E17F0_Handle {
+    u8 unk_0[0xE0];
+    Unk_main_005E17F0_Handle* m_childE0;
 };
 
 struct Unk_main_005E17F0_Slot {
     Unk_main_005E17F0_Part* m_object0;
-    u8 unk_4[0xA8];
+    u8 unk_4[0xA0];
+    s32 m_valueA4;
+    s32 m_valueA8;
 };
 
 class Unk_main_vtable_005E17F0 {
@@ -57,20 +77,25 @@ public:
     void sub_004926F8(void* arg, u32 flag, u32 extra);   // slot 13
     s32 sub_00492778(s32 id);   // slot 12 (counts entries with this id)
     void sub_00492838(void* arg);   // slot 11
-    s32 sub_00492894(u32 unused, s32 handle);   // slot 17
+    s32 sub_00492894(u32 unused, Unk_main_005E17F0_Handle* handle);   // slot 17
 
     void sub_004923D0(void* a, u32 b, u32 c);   // slot 10
     void sub_00492458(u32 on);   // slot 14
     s32 sub_004924D0(s32 index);   // slot 36
     s32 sub_004925E0(s32 id, s32 nth);   // slot 33
     Unk_main_005E17F0_Info* GetInfo();
+    void sub_0049411C(u32 arg);   // slot 21
+    s16 sub_00492F14(s32 id);   // slot 34
+    void sub_0049356C();   // slot 9
+    void sub_004934F4();
+    void sub_004936BC(s32 kind, void* arg);
 
 
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
-    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
     virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
-    virtual void vf16(); virtual void vf17(); virtual void vf18();
+    virtual void vf16(); virtual void vf17(u32 a, u32 b); virtual void vf18();
 
     u8 unk_4[4];
     Unk_main_005E17F0_Info* m_info8;
@@ -79,14 +104,21 @@ public:
     u32 m_flags18;
     u32 m_valid1C;
     u32 m_index20;
-    u8 m_buffer24[0x40];
-    u8 unk_64[8];
+    Unk_main_005E17F0_Buffer m_buffer24;
+    s32 m_value64;
+    s32 m_value68;
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E17F0_Slot m_slots78[13];
     u8 unk_934[8];
-    s32 m_handle93C;
+    Unk_main_005E17F0_Handle* m_handle93C;
+    s32 m_value940;
+    Unk_main_005E17F0_Handle* m_handle944;
 };
+
+Unk_main_005E17F0_Buffer sub_00498E08();
+void sub_003BED24(Unk_main_005E17F0_Handle* handle, u32 flag);
+void sub_0039752C(void* object, void* other);
 
 inline Unk_main_005E1940_Device* Unk_main_vtable_005E17F0::GetDevice() {
     Unk_main_005E1940_Device* device = 0;

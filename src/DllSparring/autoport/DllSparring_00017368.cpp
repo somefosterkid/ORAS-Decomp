@@ -1,0 +1,24 @@
+//@flags: O2
+//! DllSparring:0x00017368 sub_DllSparring_00017368
+#include "types.h"
+
+//autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
+// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
+typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
+typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
+typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
+typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
+
+extern "C" void sub_DllSparring_00017368(undefined4 *param_1,u8 *param_2)
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  
+  uVar1 = *(undefined4 *)(param_2 + 0x40);
+  uVar2 = *(undefined4 *)(param_2 + 0x44);
+  param_1[2] = *(undefined4 *)(param_2 + 0x48);
+  *param_1 = uVar1;
+  param_1[1] = uVar2;
+  return;
+}
+
