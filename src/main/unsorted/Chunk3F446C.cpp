@@ -244,3 +244,70 @@ u32 sub_00403254(u32 v) {
     }
     return 9;
 }
+
+//! 0x00403708 sub_00403708
+u32 sub_00403708(u32 v) {
+    u32 k = v >> 24;
+    if (k == 0x97) {
+        return 1;
+    }
+    if (k == 0x95) {
+        return 2;
+    }
+    if (k == 0x94) {
+        return 3;
+    }
+    if (k == 0x96) {
+        return 0;
+    }
+    return 9;
+}
+
+//! 0x00403BC4 sub_00403BC4
+u32 sub_00403BC4(u32 v) {
+    u32 k = v >> 24;
+    if (k == 0x6C) {
+        return 1;
+    }
+    if (k == 0x6A) {
+        return 2;
+    }
+    if (k == 0x69) {
+        return 3;
+    }
+    if (k == 0x6B) {
+        return 0;
+    }
+    return 9;
+}
+
+//! 0x00403D44 sub_00403D44
+u32 sub_00403D44(u32 v) {
+    u32 k = v >> 24;
+    if (k == 0xF9) {
+        return 0;
+    }
+    if (k == 0xFA) {
+        return 1;
+    }
+    if (k == 0xF7) {
+        return 3;
+    }
+    if (k == 0xF8) {
+        return 2;
+    }
+    return 9;
+}
+
+#include "Unk_Slots40.h"
+
+//! 0x00400E94 _ZNK11Unk_Slots404FindEj
+u32 Unk_Slots40::Find(u32 key) const {
+    for (u32 i = 0; i < 5; i++) {
+        Unk_SlotItem* p = m_40[i];
+        if (p != 0 && p->m_98 == key) {
+            return p->m_a0;
+        }
+    }
+    return 0;
+}
