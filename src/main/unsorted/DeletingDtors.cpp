@@ -1,4 +1,5 @@
 #include "Unk_DeletingDtors.h"
+#include "Unk_main_vtable_005D4840.h"
 
 //! code.bin:0x001EE434 Unk_main_vtable_005D4810D0Ev
 Unk_main_vtable_005D4810::~Unk_main_vtable_005D4810() {}

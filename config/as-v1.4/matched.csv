@@ -753,6 +753,7 @@ where,symbol,source,key
 0x001EE434,Unk_main_vtable_005D4810D0Ev,src/main/unsorted/DeletingDtors.cpp,0b0e36b764950ae9
 0x001EE438,sub_001EE438,src/main/generated/tiny_000.cpp,de94f674df67148a
 0x001EE43C,sub_001EE43C,src/main/unsorted/sub_001EE43C.cpp,83de039bc35ca702
+0x001EE934,_ZN24Unk_main_vtable_005D4840C1Ej,src/main/Unk_main_vtable_005D4840.cpp,ec8b1e6458ca0659
 0x001EE960,Unk_main_vtable_005D4840D0Ev,src/main/unsorted/DeletingDtors.cpp,b4e04c04113c5ea2
 0x001EE964,sub_001EE964,src/main/generated/tiny_000.cpp,3be15cf342a64e96
 0x001EE968,sub_001EE968,src/main/generated/tiny_000.cpp,1e862ad5b4aae54d
@@ -862,7 +863,8 @@ where,symbol,source,key
 0x001FFDF0,sub_001FFDF0,src/main/generated/tiny_000.cpp,3c24e8bc11bd9456
 0x0020096C,sub_0020096C,src/main/generated/tiny_000.cpp,b548871c64a4d218
 0x00200A8C,sub_00200A8C,src/main/generated/tiny_000.cpp,1e5656275fbc7054
-0x00200AFC,sub_00200AFC,src/main/FlagBranch.cpp,ff31c43cc9c5a012
+0x00200AFC,sub_00200AFC,src/main/FlagBranch.cpp,3419d8739ce4a413
+0x00200B24,sub_00200AFC,src/main/FlagBranch.cpp,0c8f0d4718a10cc6
 0x00200B4C,sub_00200B4C,src/main/unsorted/sub_00200B4C.cpp,d052a19d15a1a59d
 0x00200B60,sub_00200B60,src/main/generated/tiny_000.cpp,a1dd8794e2c52e24
 0x00200C94,sub_00200C94,src/main/DefaultArgForwarders48.cpp,58e8c4f4e4a0781d
@@ -925,6 +927,8 @@ where,symbol,source,key
 0x0020ACD0,sub_0020ACD0,src/main/unsorted/sub_0020ACD0.cpp,020bbda234002671
 0x0020AD18,24Unk_main_vtable_005D5238D1Ev,src/main/generated/dtors_000_part_000.cpp,207af6512d106092
 0x0020AD44,sub_0020AD44,src/main/generated/tiny_000.cpp,009b2f0acb1fe261
+0x0020AD9C,Unk_main_vtable_005D6B90D0Ev,src/main/unsorted/Unk_main_vtable_005D6B90.cpp,3a17e142a117faa6
+0x0020ADC8,Unk_main_vtable_005D6B90D1Ev,src/main/unsorted/Unk_main_vtable_005D6B90.cpp,324c4fea1414d59d
 0x0020B010,sub_0020B010,src/main/DeletingDtorsG6w48.cpp,a543b47bb01335b9
 0x0020B430,sub_0020B430,src/main/generated/tiny_000.cpp,51db4ce099a61f51
 0x0020B434,sub_0020B434,src/main/generated/tiny_000.cpp,18ef3fbcc1939ab8
@@ -6351,8 +6355,8 @@ where,symbol,source,key
 0x0052D204,sub_0052D204,src/main/generated/family_007.cpp,de1b87e28e76be3d
 0x0052D214,sub_0052D214,src/main/generated/tiny_006.cpp,d082b520657a0d63
 0x0052D218,sub_0052D218,src/main/unsorted/BoundCalls_g6w66.cpp,cbc457c93f711186
-0x0052D244,Unk_main_vtable_005D6B90D0Ev,src/main/unsorted/Unk_main_vtable_005D6B90.cpp,1f5d5f1f70975a91
-0x0052D270,Unk_main_vtable_005D6B90D1Ev,src/main/unsorted/Unk_main_vtable_005D6B90.cpp,663c528f0eb2734c
+0x0052D244,Unk_main_vtable_005D6B90D0Ev,src/main/unsorted/Unk_main_vtable_005D6B90.cpp,388927393d202b67
+0x0052D270,Unk_main_vtable_005D6B90D1Ev,src/main/unsorted/Unk_main_vtable_005D6B90.cpp,7f0c948264e9f157
 0x0052D288,sub_0052D288,src/main/unsorted/BoundCalls_g6w66.cpp,ee75e220e06a8326
 0x0052D2B4,sub_0052D2B4,src/main/generated/family_007.cpp,c8e1f6cd3ce5f2e8
 0x0052D2C4,sub_0052D2C4,src/main/generated/tiny_006.cpp,a426e080430ee1a5
