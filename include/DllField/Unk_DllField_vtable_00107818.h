@@ -1,0 +1,17 @@
+#ifndef DLLFIELD_UNK_DLLFIELD_VTABLE_00107818_H
+#define DLLFIELD_UNK_DLLFIELD_VTABLE_00107818_H
+
+#include "types.h"
+#include "Unk_Deletable.h"
+#include "Unk_StructorLayouts.h"
+
+// Derived from Unk_main_vtable_005D47C0; owns a polymorphic object at +0x20.
+// Names guessed; only the offsets are the game's.
+class Unk_DllField_vtable_00107818 : public Unk_main_vtable_005D47C0 {
+public:
+    virtual ~Unk_DllField_vtable_00107818();
+    u8 m_unk04[0x1C];
+    Unk_Deletable* m_owned;
+};
+
+#endif

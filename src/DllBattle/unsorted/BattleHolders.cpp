@@ -92,3 +92,11 @@ void Unk_DllBattle_Holder9CA04::flush(Unk_DllBattle_Sink* sink) {
         f_DllBattle_0005BB9C(sink);
     }
 }
+
+//! DllBattle:0x0008D4C0 Stream9read_pair
+void Unk_DllBattle_Stream::read_pair() {
+    u32 a;
+    u32 b;
+    f_DllBattle_00000578(this, &a, 1);
+    f_DllBattle_00000578(this, &b, 1);
+}

@@ -3,6 +3,14 @@
 
 #include "types.h"
 #include "Unk_DestructibleMember.h"
+#include "Unk_main_vtable_005E0D68.h"
+#include "Unk_main_vtable_005DD480.h"
+#include "Unk_main_vtable_005DB034.h"
+#include "Unk_main_vtable_005DE7EC.h"
+#include "Unk_main_vtable_005D4850.h"
+#include "Unk_main_vtable_005DBDAC.h"
+#include "Unk_main_vtable_005DE8B0.h"
+#include "Unk_main_vtable_005D78D4.h"
 
 // Unknown classes of the small constructor/destructor pass, in every program,
 // grouped by vtable layout: slot count, whether slots 0-1 are the complete and
@@ -283,10 +291,6 @@ struct Unk_main_vtable_005DE59C {
         Name(); \
     }
 
-struct Unk_main_vtable_005D4850 {
-    virtual ~Unk_main_vtable_005D4850();
-    Unk_main_vtable_005D4850();
-};
 UNK_LAYOUT_CTOR2(Unk_main_vtable_005D4D90);
 UNK_LAYOUT_CTOR2(Unk_main_vtable_005D6BA0);
 UNK_LAYOUT_CTOR2(Unk_main_vtable_005D7668);
@@ -301,32 +305,8 @@ UNK_LAYOUT_CTOR2(Unk_main_vtable_005D7668);
     }
 
 UNK_LAYOUT_CTOR3(Unk_main_vtable_005D9D28);
-struct Unk_main_vtable_005DE8B0 {
-    virtual ~Unk_main_vtable_005DE8B0();
-    virtual void vf2();
-    Unk_main_vtable_005DE8B0();
-};
 
-// 5 slots
-struct Unk_main_vtable_005D78D4 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    Unk_main_vtable_005D78D4();
-};
 
-// 7 slots
-struct Unk_main_vtable_005DBDAC {
-    virtual ~Unk_main_vtable_005DBDAC();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    Unk_main_vtable_005DBDAC();
-};
 
 // --- Constructors that also initialise fields --------------------------------
 
@@ -372,32 +352,8 @@ struct Unk_main_vtable_005DD470 {
     u8 m_4;
 };
 
-// 2 slots; cleared u8
-struct Unk_main_vtable_005DE7EC {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_main_vtable_005DE7EC();
-    u8 m_4;
-};
 
-// 2 slots; cleared u32 at 0x10
-struct Unk_main_vtable_005DD480 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_main_vtable_005DD480();
-    u8 unk_4[0xC];
-    u32 m_10;
-};
 
-// 2 slots; cleared u16 and u8
-struct Unk_main_vtable_005DB034 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_main_vtable_005DB034();
-    u8 unk_4[8];
-    u16 m_C;
-    u8 m_E;
-};
 
 // 4 slots; cleared u32
 struct Unk_main_vtable_005DE108 {
@@ -409,17 +365,5 @@ struct Unk_main_vtable_005DE108 {
     u32 m_4;
 };
 
-// 6 slots; cleared u32 at 0x574
-struct Unk_main_vtable_005E0D68 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    Unk_main_vtable_005E0D68();
-    u8 unk_4[0x570];
-    u32 m_574;
-};
 
 #endif
