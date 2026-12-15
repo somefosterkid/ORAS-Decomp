@@ -1,10 +1,7 @@
-#include "types.h"
+#include "Unk_Rec80.h"
 
 extern "C" const char data_00599324[];
 void sub_001788F4(const char *, u32, u32, u32);
-struct Unk_Rec80 {
-    u8 m_data[0x80];
-};
 
 //! 0x0052EB9C sub_0052EB9C
 u32 sub_0052EB9C(u32 a, u32 b, u32 c)
