@@ -220,3 +220,33 @@ bool Unk_DllBattle_vtable_000E57E0::f_000485F0() {
     if (f_DllBattle_0005D954(this, 0)) return false;
     return true;
 }
+
+// DIFFER regs (r5/r6 order), 4 tries: 0x0003F7B4 f_0003F7B4
+void Unk_DllBattle_vtable_000E57E0::f_0003F7B4() {
+    TraceStep(0x1555);
+    Unk_DllBattle_Sub190 *s = field_190;
+    Unk_DllBattle_Rec234 *r = &s->m_234;
+    r->m_c = 0;
+    r->m_14 = 0;
+    f_DllBattle_0005BB9C(0);
+    f_DllBattle_0005EBD0(r->m_8, 1);
+    s->m_88->vf4(0);
+    s->m_88 = 0;
+    s->m_93 = 0;
+    f_DllBattle_0005BB9C(0);
+    f_DllBattle_0005EBD0(s->m_74, 1);
+}
+
+//! DllBattle:0x00047D48 f_00047D48
+void Unk_DllBattle_vtable_000E57E0::f_00047D48(int idx, Unk_DllBattle_Pair *tbl, u32 b) {
+    TraceStep(0x7e9);
+    m_768 = tbl;
+    m_760 = tbl[idx].m_first;
+    m_764 = b;
+    m_6bc = (idx == 0) ? 0 : 3;
+    m_6c4 = idx;
+    m_700 = idx ? m_700 : 2;
+    m_6a9 = 0;
+    m_262 = 0;
+    field_190->m_40 = idx;
+}

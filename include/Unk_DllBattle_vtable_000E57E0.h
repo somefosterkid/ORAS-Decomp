@@ -25,6 +25,14 @@ struct Unk_DllBattle_Obj {
     virtual bool vf6();
 };
 
+struct Unk_DllBattle_Rec234 {
+    u8 unk_0[8];
+    void *m_8;
+    u32 m_c;
+    u32 unk_10;
+    u8 m_14;
+};
+
 struct Unk_DllBattle_Sub190 {
     Unk_DllBattle_Obj* m_0;
     u8 unk_4[0x4];
@@ -51,7 +59,9 @@ struct Unk_DllBattle_Sub190 {
     u32 m_224;
     u8 m_228;
     u8 m_229;
-    u8 unk_22a[0x56];
+    u8 unk_22a[0xa];
+    Unk_DllBattle_Rec234 m_234;
+    u8 unk_249[0x37];
     u32 m_280;
     u8 unk_284[0x4];
     u8 m_288;
@@ -66,6 +76,11 @@ struct Unk_DllBattle_Sub190 {
     u8 unk_778[0x16c];
     Unk_DllBattle_Obj* m_8e4[6];
     void* m_8fc;
+};
+
+struct Unk_DllBattle_Pair {
+    u32 m_first;
+    u32 m_second;
 };
 
 class Unk_DllBattle_vtable_000E57E0;
@@ -206,6 +221,8 @@ public:
     void f_00041A34(u32 a, u32 b);
     void f_0003DA0C();
     void f_0004263C();
+    void f_0003F7B4();
+    void f_00047D48(int idx, Unk_DllBattle_Pair *tbl, u32 b);
     void f_00045D80(u32 a, u32 b, u32 c);
     void f_00047314();
     void f_000478B8();
@@ -337,7 +354,9 @@ public:
     u32 field_69C;  // +0x69c, a guess: from 1 function
     u32 field_6A0;  // +0x6a0, a guess: from 1 function
     void *field_6A4;  // +0x6a4, a guess: a pointer, from 2 functions
-    u8 unk_6A8[0x10];
+    u8 unk_6A8[0x1];
+    u8 m_6a9;  // +0x6a9
+    u8 unk_6AA[0xe];
     u32 m_6b8;  // +0x6b8
     u32 m_6bc;  // +0x6bc
     u32 m_6c0;  // +0x6c0
@@ -346,7 +365,9 @@ public:
     u8 field_6CC;  // +0x6cc, a guess: from 1 function
     u8 field_6CD;  // +0x6cd, a guess: from 2 functions
     u8 field_6CE[6];  // +0x6ce
-    u8 unk_6D4[0x60];  // +0x6cf: nothing seen to use it
+    u8 unk_6D4[0x2c];
+    u32 m_700;  // +0x700
+    u8 unk_704[0x30];
     u8 field_734;  // +0x734, a guess: from 1 function
     u8 unk_735[0x3];  // +0x735: nothing seen to use it
     u32 field_738;  // +0x738, a guess: from 1 function
@@ -359,7 +380,8 @@ public:
     u8 unk_75C[0x4];
     u32 m_760;  // +0x760
     u32 m_764;  // +0x764
-    u8 unk_768[0x8];
+    void* m_768;  // +0x768
+    u8 unk_76C[0x4];
     u32 m_770;  // +0x770
     u8 unk_774[0xc6];
     u8 field_83A;  // +0x83a, a guess: from 1 function
