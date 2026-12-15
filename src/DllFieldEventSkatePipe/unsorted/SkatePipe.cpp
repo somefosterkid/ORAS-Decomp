@@ -81,3 +81,46 @@ bool Unk_DllFieldEventSkatePipe_action_00000DAC::Poll()
     }
     return done;
 }
+
+//! DllFieldEventSkatePipe:0x00001060 _ZN42Unk_DllFieldEventSkatePipe_action_000011285StartEv
+bool Unk_DllFieldEventSkatePipe_action_00001128::Start()
+{
+    if (f_DllFieldEventSkatePipe_00000180(m_20) != 0) {
+        if (m_30 == 1) {
+            f_DllFieldEventSkatePipe_000002F0(m_20);
+            f_DllFieldEventSkatePipe_00000218(m_20, 2, 1);
+            f_DllFieldEventSkatePipe_00000220(0xA00A6, 0, -1, 0);
+            return true;
+        }
+        m_3e.a = 1;
+        m_3e.b = f_DllFieldEventSkatePipe_00000188(m_20);
+        m_3e.c = 1;
+        m_34 = 0;
+        Request(m_3e);
+        m_30 = 1;
+    }
+    return false;
+}
+
+// 0x000017C0 differs: the game keeps the direction in r1 across the zero stores (6 tries) _ZN42Unk_DllFieldEventSkatePipe_action_0000189C5StartEv
+bool Unk_DllFieldEventSkatePipe_action_0000189C::Start()
+{
+    m_44 = m_18->m_1a0;
+    if (f_DllFieldEventSkatePipe_00000180(m_20) != 0) {
+        if (m_30 == 1) {
+            f_DllFieldEventSkatePipe_000002F0(m_20);
+            f_DllFieldEventSkatePipe_00000218(m_20, 2, 1);
+            f_DllFieldEventSkatePipe_00000220(0xA00A6, 0, -1, 0);
+            return true;
+        }
+        m_3e.a = 1;
+        u32 dir = f_DllFieldEventSkatePipe_00000188(m_20);
+        m_3e.c = 1;
+        m_3e.b = dir;
+        m_34 = 0;
+        m_38 = 0;
+        Request(m_3e);
+        m_30 = 1;
+    }
+    return false;
+}

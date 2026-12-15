@@ -5,7 +5,10 @@
 
 // imports of the module (veneers), named by address; the object is the field's event context
 struct SkatePipeCtx;
-struct SkatePipeOwner;
+struct SkatePipeOwner {
+    u8 unk_00[0x1a0];
+    u32 m_1a0;
+};
 struct SkatePipeCmd {
     u16 a;
     u8 b;
@@ -23,6 +26,8 @@ struct SkatePipeSub {
 SkatePipeSub *f_DllFieldEventSkatePipe_00000248(SkatePipeOwner *owner);
 int f_DllFieldEventSkatePipe_00000200(SkatePipeCtx *ctx);
 void f_DllFieldEventSkatePipe_00000220(u32 a, u32 b, s32 c, u32 d);
+void f_DllFieldEventSkatePipe_000002F0(SkatePipeCtx *ctx);
+void f_DllFieldEventSkatePipe_00000218(SkatePipeCtx *ctx, u32 a, u32 b);
 int f_DllFieldEventSkatePipe_00000180(SkatePipeCtx *ctx);
 u32 f_DllFieldEventSkatePipe_00000188(SkatePipeCtx *ctx);
 void f_DllFieldEventSkatePipe_000002F8(SkatePipeCtx *ctx, u32 a);
@@ -94,11 +99,25 @@ struct Unk_DllFieldEventSkatePipe_action_00000DAC : Unk_DllFieldEventSkatePipe_b
 // a class of this module (its vtable has no type information); the deleting destructor is at 1128
 struct Unk_DllFieldEventSkatePipe_action_00001128 : Unk_DllFieldEventSkatePipe_base {
     virtual ~Unk_DllFieldEventSkatePipe_action_00001128();
+    bool Start();
+    u8 m_30;
+    u8 unk_31[3];
+    u32 m_34;
+    u8 unk_38[6];
+    SkatePipeCmd m_3e;
 };
 
 // a class of this module (its vtable has no type information); the deleting destructor is at 189C
 struct Unk_DllFieldEventSkatePipe_action_0000189C : Unk_DllFieldEventSkatePipe_base {
     virtual ~Unk_DllFieldEventSkatePipe_action_0000189C();
+    bool Start();
+    u8 m_30;
+    u8 unk_31[3];
+    u32 m_34;
+    u32 m_38;
+    u8 unk_3c[2];
+    SkatePipeCmd m_3e;
+    u32 m_44;
 };
 
 #endif
