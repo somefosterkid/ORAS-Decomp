@@ -103,7 +103,7 @@ struct Unk_Float08 {
 };
 
 struct Unk_Entry8 {
-    u32 m_00;
+    s32* m_00;
     u16 m_04;
     u16 m_06;
     void Clear();
@@ -239,10 +239,29 @@ extern const Unk_Cols10 data_00585322[9];
 extern const Unk_Cols10 data_005865F0[0x2A];
 void sub_00406E94(void* self);
 
+struct Unk_Mode04 {
+    u8 pad_00[4];
+    u8 m_04;
+};
+
+struct Unk_State23C {
+    u8 pad_00[0x23C];
+    u8 m_23C;
+};
+
+struct Unk_Holder23C {
+    u8 pad_00[4];
+    Unk_State23C* m_04;
+};
+
+void sub_0044FC88(u32 a, u32 b, s32 c, u32 d);
+void sub_0056B1D0(Unk_State23C* s);
+
 extern const u16 data_0058537C[14];
 extern const Unk_IdVal data_00586E28[12];
 extern const u16 data_00585396[20];
 extern const u8 data_00581C4E[];
+extern const u8 data_00581C56[];
 
 typedef bool (*Unk_Handler)(void* arg);
 

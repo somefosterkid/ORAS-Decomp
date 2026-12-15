@@ -214,3 +214,27 @@ void sub_003DB944(Unk_SlotTable24* t, u32 index, u16 a, u16 b, u16 c) {
 }
 
 // not matched: 0x003CCB10 (9-entry key search, game walks a pointer in r0), 0x003D4284 (nested 42x4 table loop, game keeps index math and bound 4 in registers)
+
+// not matched: 0x003DCF24 (signed step count walking two byte tables; armcc merges the two loops)
+
+// not matched: 0x003D9888 (slot search with clamp: value lands in r3 instead of r0, 5 forms tried)
+
+//! 0x003CE21C sub_003CE21C
+u32 sub_003CE21C(const Unk_Mode04* p) {
+    u32 v = p->m_04;
+    u32 r = 0;
+    if (v != 0) {
+        if (v == 1) {
+            r = 1;
+        } else if (v == 2) {
+            r = 2;
+        } else if (v == 3) {
+            r = 3;
+        } else {
+            r = 1;
+        }
+    }
+    return r;
+}
+
+// not matched: 0x003E70D4 0x003E7138 0x003E767C (state==4 -> two calls; armcc tail-calls the last one, the game uses bl + pop)
