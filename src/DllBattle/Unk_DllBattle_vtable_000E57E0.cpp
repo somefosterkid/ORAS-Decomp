@@ -58,3 +58,9 @@ bool Unk_DllBattle_vtable_000E57E0::f_00039EB4() {
 void Unk_DllBattle_vtable_000E57E0::vf84(u32 a1) {
     field_C->f_FilterOrFF(field_14, (u8)a1);
 }
+
+// vf45 tail-calls f_Plus2IfMode3, the function that follows it in the game (branch to the next word folded to a NOP)
+//! DllBattle:0x000D1DDC _ZN29Unk_DllBattle_vtable_000E57E04vf45Ev
+void Unk_DllBattle_vtable_000E57E0::vf45() {
+    field_C->f_Plus2IfMode3(vf31());
+}
