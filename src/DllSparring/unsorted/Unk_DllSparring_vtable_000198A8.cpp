@@ -1,4 +1,5 @@
 //@flags: fpreg
+#define UNK_DLLSPARRING_198A8_DTOR_OUT_OF_LINE
 #include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
 
 //! DllSparring:0x00015320 Unk_DllSparring_vtable_000198A8::~Unk_DllSparring_vtable_000198A8@D1
