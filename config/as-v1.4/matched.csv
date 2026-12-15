@@ -2380,6 +2380,7 @@ where,symbol,source,key
 0x0032593C,_ZN2nw3lyt12DeleteLayoutEPv,src/main/nw/lyt/Layout.cpp,e10b9621f71d7755
 0x00326140,_ZN2nw3lyt10WindowPane14SetVertexColorEjPKj,src/main/nw/lyt/Layout.cpp,c0301d6a6586c6b9
 0x00326228,_ZN16Unk_ByteTable1487SetByteEjh,src/main/ByteTables.cpp,3569e85a4287802e
+0x003269A4,_ZN15Unk_FlagClearer5ResetEv,src/main/FlagClearer.cpp,caf0112a65d033b6
 0x003269D0,_ZN2nw3lyt11PicturePane14SetVertexColorEjPKj,src/main/nw/lyt/Layout.cpp,7fce03181217f19d
 0x003269E0,_ZN16Unk_ByteTable1407SetByteEjh,src/main/ByteTables.cpp,ee6eb172372b4a45
 0x00326EB8,_ZN2nw3lyt11TextBoxPane12SetTextColorEjPKj,src/main/nw/lyt/Material.cpp,9e64e840d900c205
@@ -2411,6 +2412,8 @@ where,symbol,source,key
 0x0032A6D4,_ZN24Unk_main_vtable_005DC1C411QueryTargetEj,src/main/Unk_main_vtable_005DC1C4.cpp,6c3d9a1256d5a64c
 0x0032A8FC,sub_0032A8FC,src/main/generated/tiny_002.cpp,86628258c88b4826
 0x0032A904,sub_0032A904,src/main/generated/tiny_003.cpp,f0271c7a976336bf
+0x0032A940,_ZN14Unk_LinkedPair11SetTarget08EP14Unk_LinkTarget,src/main/LinkedPair.cpp,d3af3a925e5bb9c7
+0x0032A96C,_ZN14Unk_LinkedPair11SetTarget0CEP14Unk_LinkTarget,src/main/LinkedPair.cpp,9da0c66669de6f6c
 0x0032A998,sub_0032A998,src/main/unsorted/sub_0032A998.cpp,8ad6d1064790fb25
 0x0032ADEC,_Z12sub_0032ADECPP10Unk_Link20,src/main/ByteTables.cpp,e2f8a9c09ae266a5
 0x0032AF20,_ZN2nw3snd12Sound3DParam5ResetEv,src/main/nw/snd/Sound3D.cpp,e13ef1078cfc4a9e
