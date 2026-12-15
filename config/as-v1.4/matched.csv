@@ -3420,9 +3420,10 @@ where,symbol,source,key
 0x003E1CD0,sub_003E1CD0,src/main/generated/tiny_003.cpp,7a884599b64bf598
 0x003E1CE0,sub_003E1CE0,src/main/unsorted/sub_003E1CE0.cpp,a5bdf4acdacdc2a8
 0x003E4D0C,sub_003E4D0C,src/main/unsorted/sub_003E4D0C.cpp,05b5632214e615cc
+0x003E5410,_ZN17Unk_main_003E54108SetSlotsEttPv,src/main/SlotTables_003C.cpp,5cfe5a851071dc36
 0x003E5AB8,sub_003E5AB8,src/main/generated/tiny_003.cpp,8f0416dddfb49dfc
 0x003E5ABC,sub_003E5ABC,src/main/generated/tiny_003.cpp,57183b69a65e6194
-0x003E5DD8,_Z10f_003E5DD8P18Unk_main_SceneTask,src/main/SceneTasks_003C.cpp,32a97267d1a8c9a5
+0x003E5DD8,_Z10f_003E5DD8P18Unk_main_SceneTask,src/main/SceneTasks_003C.cpp,36057b656d87ffd8
 0x003E6534,sub_003E6534,src/main/generated/tiny_003.cpp,0b3ded4d0c1a3a28
 0x003E6538,sub_003E6538,src/main/generated/tiny_003.cpp,5dc6f8e01256a664
 0x003E6F90,sub_003E6F90,src/main/generated/tiny_003.cpp,d75a02494a840f88
@@ -3439,6 +3440,7 @@ where,symbol,source,key
 0x003E7870,sub_003E7870,src/main/unsorted/sub_003E7870.cpp,694df72d22e40b3c
 0x003E7878,sub_003E7878,src/main/generated/tiny_003.cpp,ccb31adcfc43ad51
 0x003E798C,sub_003E798C,src/main/unsorted/sub_003E798C.cpp,c378bafd2da078c0
+0x003E7AD8,_Z10f_003E7AD8P18Unk_main_SceneTask,src/main/SceneTasks_003C.cpp,125b41a1cb73ec27
 0x003E80BC,sub_003E80BC,src/main/generated/tiny_003.cpp,8b4a773e670e7fa1
 0x003E80C0,sub_003E80C0,src/main/generated/tiny_003.cpp,97177af5ec2279a0
 0x003E8450,sub_003E8450,src/main/unsorted/Chunk3CC7F4h.cpp,729bf7e3428ee697
@@ -3508,6 +3510,7 @@ where,symbol,source,key
 0x003ED974,sub_003ED974,src/main/unsorted/sub_003ED974.cpp,7585fe809407ee44
 0x003ED984,sub_003ED984,src/main/generated/tiny_003.cpp,16402b87fe4f8475
 0x003EDA20,sub_003EDA20,src/main/generated/tiny_003.cpp,797d4d2d58a45a97
+0x003EDACC,_ZN24Unk_main_vtable_005DEDE0D0Ev,src/main/Dtors_005DEDE0_copy.cpp,fb9b8bcb2cc1cdd4
 0x003EE074,sub_003EE074,src/main/unsorted/sub_003EE074.cpp,aff4c2f79e6e9c2c
 0x003EE084,sub_003EE084,src/main/generated/tiny_003.cpp,52e4391a9f6006bf
 0x003EE088,sub_003EE088,src/main/generated/tiny_003.cpp,3b0bc210f1344ad2
