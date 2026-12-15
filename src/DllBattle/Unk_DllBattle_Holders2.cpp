@@ -2,6 +2,7 @@
 
 extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
 u32 f_DllBattle_0007A770(u32 a);
+u32 f_DllBattle_0007A85C(Unk_DllBattle_Obj84 *o);
 
 //! DllBattle:0x000502B0 f_DllBattle_000502B0
 bool Unk_DllBattle_RosterHolder::f_DllBattle_000502B0(u32 i) const {
@@ -21,4 +22,16 @@ Unk_DllBattle_Slot28 *Unk_DllBattle_SlotHolder::f_DllBattle_0004F878(u32 a) cons
         sub_0014EA9C(0, 0, 0);
     }
     return &t->m_slots[idx];
+}
+
+//! DllBattle:0x0004EF40 f_DllBattle_0004EF40
+bool Unk_DllBattle_ObjHolder::f_DllBattle_0004EF40(u32 i) const {
+    Unk_DllBattle_ObjTable24 *t = m_08;
+    if (i >= 24) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    if (t->m_84[i] == 0) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return f_DllBattle_0007A85C(t->m_84[i]) != 0x12;
 }
