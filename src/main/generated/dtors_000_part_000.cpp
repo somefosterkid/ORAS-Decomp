@@ -17,11 +17,6 @@ void sub_001FF18C(void *);
 void sub_0020AA60(void *);
 void sub_00160F18(void *);
 
-//! 0x001F11AC 24Unk_main_vtable_005D4860D1Ev
-Unk_main_vtable_005D4860::~Unk_main_vtable_005D4860() {
-    sub_004684BC(&data_00634224);
-}
-
 //! 0x001FF320 24Unk_main_vtable_005D4C40D0Ev
 Unk_main_vtable_005D4C40::~Unk_main_vtable_005D4C40() {
     sub_001FF18C(this);
