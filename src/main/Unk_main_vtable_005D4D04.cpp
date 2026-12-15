@@ -29,3 +29,24 @@ void Unk_main_vtable_005D4D04::vf5()
     sub_004AA128(this);
     m->Unlock();
 }
+
+//! 0x0052B6A4 Unk_main_vtable_005D4D04::vf2
+void Unk_main_vtable_005D4D04::vf2(void *a)
+{
+    nn::nex::RecursiveMutex& r_mutex = m_mutex;
+    nn::nex::RecursiveMutex *m = &r_mutex;
+    Unk_main_vtable_005D4D04 *t = this;
+    sub_00160294(m);
+    sub_001608C0(t, a);
+    m->Unlock();
+}
+
+//! 0x0056C928 Unk_main_vtable_005D4D04::vf6
+void *Unk_main_vtable_005D4D04::vf6(void *a)
+{
+    nn::nex::RecursiveMutex *m = &m_mutex;
+    sub_00160294(m);
+    void *r = sub_004AA0EC(this, a);
+    m->Unlock();
+    return r;
+}
