@@ -14,27 +14,73 @@ struct Unk_DllBattle_Ctx {
 };
 Unk_DllBattle_Ctx2 *sub_0014E380();
 
+// Unknown polymorphic helper object (slot count guessed from the slots the battle controller calls).
+struct Unk_DllBattle_Obj {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(int a);
+    virtual void vf5();
+    virtual bool vf6();
+};
+
 struct Unk_DllBattle_Sub190 {
-    u8 unk_0[0x224];
+    Unk_DllBattle_Obj* m_0;
+    u8 unk_4[0x4];
+    u8 m_8;
+    u8 unk_9[0x33];
+    u32 m_3c;
+    u8 m_40;
+    u8 unk_41[0x33];
+    void* m_74;
+    u8 unk_78[0x10];
+    Unk_DllBattle_Obj* m_88;
+    u8 unk_8c[0x7];
+    u8 m_93;
+    u8 unk_94[0xb0];
+    u8 m_144;
+    u8 unk_145[0x83];
+    u8 m_1c8;
+    u8 unk_1c9[0x4];
+    u8 m_1cd;
+    u8 m_1ce;
+    u8 m_1cf;
+    u8 m_1d0;
+    u8 unk_1d1[0x53];
     u32 m_224;
     u8 m_228;
     u8 m_229;
-    u8 unk_22a[0x5e];
+    u8 unk_22a[0x56];
+    u32 m_280;
+    u8 unk_284[0x4];
     u8 m_288;
-    u8 unk_289[0x22f];
+    u8 unk_289[0x153];
+    u8 m_3dc;
+    u8 unk_3dd[0xdb];
     u32 m_4b8;
     u8 unk_4bc[0xe0];
     void* m_59c;
     u8 unk_5a0[0x1d4];
     void* m_774;
+    u8 unk_778[0x16c];
+    Unk_DllBattle_Obj* m_8e4[6];
+    void* m_8fc;
 };
 
 class Unk_DllBattle_vtable_000E57E0;
-bool f_DllBattle_0005D954(Unk_DllBattle_vtable_000E57E0 *self, int a);
+int f_DllBattle_0005D954(Unk_DllBattle_vtable_000E57E0 *self, int a);
 void f_DllBattle_0005E740(void *p);
 void sub_00371950(u32 a, u32 b, u32 c, u32 d);
 int sub_0012FAD8(void *p, int a);
 void f_DllBattle_000AB7B8(Unk_DllBattle_Sub190 *s, u32 a, u32 b);
+void f_DllBattle_0005BB9C(int a);
+void f_DllBattle_0005EBD0(void *p, int a);
+void f_DllBattle_0005D7B0(Unk_DllBattle_Sub190 *s, u32 a);
+void f_DllBattle_00061A18(Unk_DllBattle_vtable_000E57E0 *self, u32 a, u32 b);
+void f_DllBattle_0005BC68(Unk_DllBattle_Sub190 *s);
+void f_DllBattle_0004DE0C(u8 *a, u8 *b);
+void f_DllBattle_0005D648(u8 *a, void *b, u32 c, u32 d, u32 e, u32 f);
 void sub_0014D580(void *p, int a);
 void sub_0011DA9C(void *p, int a, int b);
 
@@ -152,14 +198,24 @@ public:
     void f_000459AC();
     bool f_000471B4(u8 *out);
     bool f_0003DD10();
-    bool f_0003BCFC();
-    bool f_0003EF70();
+    int f_0003BCFC();
+    int f_0003EF70();
     bool f_000485F0();
     void f_00046854();
     bool f_000418B4();
     void f_00041A34(u32 a, u32 b);
     void f_0003DA0C();
     void f_0004263C();
+    void f_00045D80(u32 a, u32 b, u32 c);
+    void f_00047314();
+    void f_000478B8();
+    void f_00047858();
+    bool f_0003A284();
+    void f_00047CA8(u8 idx);
+    void f_00045900(u8 idx, int a);
+    bool f_000473C0();
+    void f_00042714(u8 a, u8 b);
+    void f_00041A74(u32 a);
 
     // data members, from how the class's functions use this (tools/fields.py)
     u8 field_4;  // +0x4, a guess: from 1 function
@@ -254,7 +310,10 @@ public:
     f32 field_240;  // +0x240, a guess: from 1 function
     u8 unk_244[0x10];  // +0x244: nothing seen to use it
     void *field_254;  // +0x254, a guess: a pointer, from 2 functions
-    u8 unk_258[0x70];  // +0x258: nothing seen to use it
+    u8 unk_258[0x9];
+    u8 m_261;  // +0x261
+    u8 m_262;  // +0x262
+    u8 unk_263[0x65];
     u32 field_2C8;  // +0x2c8, a guess: from 4 functions
     u8 unk_2CC[0x8];  // +0x2cc: nothing seen to use it
     u32 field_2D4;  // +0x2d4, a guess: from 2 functions
@@ -282,7 +341,8 @@ public:
     u32 m_6b8;  // +0x6b8
     u32 m_6bc;  // +0x6bc
     u32 m_6c0;  // +0x6c0
-    u8 unk_6C4[0x8];
+    u32 m_6c4;  // +0x6c4
+    u8 unk_6C8[0x4];
     u8 field_6CC;  // +0x6cc, a guess: from 1 function
     u8 field_6CD;  // +0x6cd, a guess: from 2 functions
     u8 field_6CE[6];  // +0x6ce
@@ -296,7 +356,12 @@ public:
     u8 field_754;  // +0x754, a guess: from 1 function
     u8 unk_755[0x3];  // +0x755: nothing seen to use it
     u32 field_758;  // +0x758, a guess: from 1 function
-    u8 unk_75C[0xde];  // +0x75c: nothing seen to use it
+    u8 unk_75C[0x4];
+    u32 m_760;  // +0x760
+    u32 m_764;  // +0x764
+    u8 unk_768[0x8];
+    u32 m_770;  // +0x770
+    u8 unk_774[0xc6];
     u8 field_83A;  // +0x83a, a guess: from 1 function
     u8 unk_83B[0x9];  // +0x83b: nothing seen to use it
     u32 field_844;  // +0x844, a guess: from 1 function

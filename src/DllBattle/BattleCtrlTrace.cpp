@@ -63,14 +63,14 @@ bool Unk_DllBattle_vtable_000E57E0::f_0003DD10() {
 }
 
 //! DllBattle:0x0003BCFC f_0003BCFC
-bool Unk_DllBattle_vtable_000E57E0::f_0003BCFC() {
+int Unk_DllBattle_vtable_000E57E0::f_0003BCFC() {
     TraceStep(0x126d);
     if (m_6bc) return true;
     return f_DllBattle_0005D954(this, 0);
 }
 
 //! DllBattle:0x0003EF70 f_0003EF70
-bool Unk_DllBattle_vtable_000E57E0::f_0003EF70() {
+int Unk_DllBattle_vtable_000E57E0::f_0003EF70() {
     TraceStep(0x1293);
     if (m_6bc) return true;
     return f_DllBattle_0005D954(this, 0);
@@ -110,4 +110,113 @@ void Unk_DllBattle_vtable_000E57E0::f_0004263C() {
     Unk_DllBattle_Sub190 *s = field_190;
     sub_0014D580(s->m_774, 2);
     sub_0011DA9C(s->m_774, 3, 1);
+}
+
+//! DllBattle:0x00045D80 f_00045D80
+void Unk_DllBattle_vtable_000E57E0::f_00045D80(u32 a, u32 b, u32 c) {
+    TraceStep(0x7bf);
+    m_6c4 = b;
+    m_6bc = 0;
+    m_760 = a;
+    m_764 = c;
+    field_190->m_40 = b;
+    m_262 = 0;
+}
+
+//! DllBattle:0x00047314 f_00047314
+void Unk_DllBattle_vtable_000E57E0::f_00047314() {
+    TraceStep(0x8ec);
+    Unk_DllBattle_Sub190 *s = field_190;
+    s->m_88->vf4(0);
+    s->m_88 = 0;
+    s->m_93 = 0;
+    f_DllBattle_0005BB9C(0);
+    f_DllBattle_0005EBD0(s->m_74, 1);
+}
+
+//! DllBattle:0x000478B8 f_000478B8
+void Unk_DllBattle_vtable_000E57E0::f_000478B8() {
+    TraceStep(0x92f);
+    Unk_DllBattle_Sub190 *s = field_190;
+    s->m_88->vf4(0);
+    s->m_88 = 0;
+    s->m_93 = 0;
+    f_DllBattle_0005BB9C(0);
+    f_DllBattle_0005EBD0(s->m_74, 1);
+}
+
+// DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00047858 f_00047858
+void Unk_DllBattle_vtable_000E57E0::f_00047858() {
+    TraceStep(0x7b0);
+    m_760 = 0;
+    m_764 = 0;
+    Unk_DllBattle_Sub190 *s = field_190;
+    s->m_88->vf4(0);
+    s->m_88 = 0;
+    s->m_93 = 0;
+    f_DllBattle_0005BB9C(0);
+    f_DllBattle_0005EBD0(s->m_74, 1);
+}
+
+// DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x0003A284 f_0003A284
+bool Unk_DllBattle_vtable_000E57E0::f_0003A284() {
+    TraceStep(0x109d);
+    if (!f_DllBattle_0005D954(this, 0)) return false;
+    f_DllBattle_00061A18(this, 0, 0);
+    f_DllBattle_0005E740(&field_190->m_288);
+    return true;
+}
+
+// DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00047CA8 f_00047CA8
+void Unk_DllBattle_vtable_000E57E0::f_00047CA8(u8 idx) {
+    TraceStep(0x17e7);
+    f_DllBattle_0005D7B0(field_190, idx);
+    Unk_DllBattle_Obj *o = field_190->m_8e4[idx];
+    if (o) o->vf5();
+}
+
+// DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00045900 f_00045900
+void Unk_DllBattle_vtable_000E57E0::f_00045900(u8 idx, int a) {
+    TraceStep(0x17d1);
+    f_DllBattle_0005D7B0(field_190, idx);
+    Unk_DllBattle_Obj *o = field_190->m_8e4[idx];
+    if (o) o->vf4(a);
+}
+
+//! DllBattle:0x000473C0 f_000473C0
+bool Unk_DllBattle_vtable_000E57E0::f_000473C0() {
+    TraceStep(0x17bf);
+    Unk_DllBattle_Sub190 *s = field_190;
+    for (int i = 0; i < 6; i++) {
+        Unk_DllBattle_Obj *o = s->m_8e4[i];
+        if (o && o->vf6()) return true;
+    }
+    return false;
+}
+
+// DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00042714 f_00042714
+void Unk_DllBattle_vtable_000E57E0::f_00042714(u8 a, u8 b) {
+    TraceStep(0xafe);
+    m_770 = 0;
+    Unk_DllBattle_Sub190 *s = field_190;
+    f_DllBattle_0005BC68(s);
+    s->m_8 = 0;
+    s->m_1cd = 1;
+    s->m_1ce = a;
+    s->m_1cf = b;
+    s->m_1d0 = 1;
+    f_DllBattle_0004DE0C(&s->m_144, &s->m_1c8);
+}
+
+// DIFFER regs only (trace addr/const reg order vs this move), 5 tries: 0x00041A74 f_00041A74
+void Unk_DllBattle_vtable_000E57E0::f_00041A74(u32 a) {
+    TraceStep(0xa23);
+    Unk_DllBattle_Sub190 *s = field_190;
+    f_DllBattle_0005D648(&s->m_3dc, s->m_8fc, 0, a, 0, 0);
+}
+
+//! DllBattle:0x000485F0 f_000485F0
+bool Unk_DllBattle_vtable_000E57E0::f_000485F0() {
+    if (f_DllBattle_0005D954(this, 0)) return false;
+    return true;
 }
