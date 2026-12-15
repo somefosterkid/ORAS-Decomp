@@ -1,0 +1,130 @@
+#ifndef UNK_DLLKAWAIGARI_ROOT_H
+#define UNK_DLLKAWAIGARI_ROOT_H
+
+#include "types.h"
+
+// The classes, their fields and their names are guesses: only the offsets are the game's.
+
+class Unk_KawaigariActor {
+public:
+    u8 unk_0[0x2C];
+    f32 m_2c;
+};
+
+class Unk_KawaigariPart {
+public:
+    virtual void vf_0();
+    virtual void vf_4();
+    u8 unk_4[8];
+    s16 m_c;
+    u8 unk_e[0x16];
+    f32 m_24;
+    u8 unk_28[4];
+    f32 m_2c;
+};
+
+class Unk_KawaigariLink {
+public:
+    u8 unk_0[0x88];
+    void* m_88;
+};
+
+class Unk_KawaigariNode {
+public:
+    virtual void vf_0();
+    virtual void vf_4();
+    virtual void vf_8();
+    virtual void vf_c();
+    virtual void vf_10();
+    virtual void vf_14();
+    virtual void vf_18();
+    virtual void vf_1c(u32 a1);
+};
+
+class Unk_KawaigariSub {
+public:
+    u8 unk_0[0x14];
+    void* m_14;
+    void* m_18;
+    u8 unk_1c[0x4C];
+    Unk_KawaigariNode* m_68;
+};
+
+class Unk_KawaigariBufInfo {
+public:
+    u8 unk_0[0xC];
+    u32 m_c;
+};
+
+class Unk_KawaigariTable {
+public:
+    u8 unk_0[0x20];
+    u32 m_entries[1];
+};
+
+class Unk_KawaigariBuf {
+public:
+    u8 unk_0[0x20];
+    void* m_20;
+    u8 unk_24[0x14];
+    Unk_KawaigariBufInfo* m_38;
+    u8 unk_3c[0x38];
+    s32 m_74;
+    Unk_KawaigariTable* m_78;
+};
+
+class Unk_KawaigariEnv {
+public:
+    u8 unk_0[0x2C];
+    Unk_KawaigariBuf* m_2c;
+};
+
+class Unk_KawaigariSlotObj {
+public:
+    u8 unk_0[0x1C];
+    u32 m_1c;
+};
+
+class Unk_KawaigariSlot {
+public:
+    Unk_KawaigariSlotObj* m_0;
+    Unk_KawaigariSlotObj* m_4;
+};
+
+class Unk_KawaigariSlotTable {
+public:
+    // slot 0 is the header: its second word says whether the table is in use
+    Unk_KawaigariSlot m_s[43];
+};
+
+// a message block: a header word, then two values
+class Unk_KawaigariMsg {
+public:
+    u32 unk_0;
+    s32 m_4;
+    u32 m_8;
+};
+
+class Unk_KawaigariMain {
+public:
+    u8 unk_0[0x5C];
+    Unk_KawaigariSlotTable m_5c;
+    void* m_1b4;
+    Unk_KawaigariPart* m_1b8;
+    Unk_KawaigariLink* m_1bc;
+};
+
+// the object the module keeps at data_DllKawaigari_0010CD64
+class Unk_KawaigariRoot {
+public:
+    void* m_0;
+    Unk_KawaigariSub* m_4;
+    u8 unk_8[8];
+    Unk_KawaigariMain* m_10;
+    u8 unk_14[0x34];
+    Unk_KawaigariEnv* m_48;
+};
+
+extern "C" Unk_KawaigariRoot data_DllKawaigari_0010CD64;
+
+#endif
