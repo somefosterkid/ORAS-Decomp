@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_0001339C_H
 
 #include "types.h"
+#include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_000123C4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSSecretBase_vtable_0001339C_Poly {
@@ -46,7 +47,7 @@ public:
     u8 unk_11[0x3];
     void * m_14;  // +0x14, 3 fn
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_18;  // +0x18, 2 fn, slots called 0x4
-    Unk_DllUSSecretBase_vtable_0001339C_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x4
+    Unk_DllUSSecretBase_vtable_000123C4 *m_1c;  // +0x1c, 3 fn, slots called 0x4
     u32 m_20;  // +0x20, 2 fn
     u8 unk_24[0x4];
     void * m_28;  // +0x28, 2 fn

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020780_H
 
 #include "types.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000EEDC.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllGts_vtable_00020780_Poly {
@@ -13,9 +14,6 @@ struct Unk_DllGts_vtable_00020780_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
 };
 
 // module DllGts; vtable of 17 slots
@@ -74,7 +72,7 @@ public:
     u8 m_64b;  // +0x64b, 2 fn
     u8 m_64c;  // +0x64c, 3 fn
     u8 unk_64D[0x3];
-    Unk_DllGts_vtable_00020780_Poly *m_650;  // +0x650, 8 fn, slots called 0x18,0x1c,0x20,0x24
+    Unk_DllHologramMail_vtable_0000EEDC *m_650;  // +0x650, 8 fn, slots called 0x18,0x1c,0x20,0x24
 };
 
 // 32-bit layout: at least 0x654 bytes (highest member seen); allocation sites disagree or are absent
