@@ -6488,6 +6488,7 @@ where,symbol,source,key
 0x004CE8BC,sub_004CE8BC,src/main/generated/tiny_005.cpp,2bd0959806ff7517
 0x004CEAD8,sub_004CEAD8,src/main/generated/tiny_005.cpp,fd0a4e46cd4e4c7b
 0x004CEAE8,sub_004CEAE8,src/main/unsorted/sub_004CEAE8.cpp,69b9c9d3744cdaa5
+0x004CEBF8,Unk_main_vtable_005DE1A0::vf16,src/main/Unk_main_vtable_005DE1A0.cpp,982d8fb45071ad96
 0x004CED80,sub_004CED80,src/main/unsorted/sub_004CED80.cpp,3b8d896cafa3c162
 0x004CEE38,sub_004CEE38,src/main/generated/tiny_005.cpp,5fbccadaadd89b3d
 0x004CEE44,sub_004CEE44,src/main/unsorted/sub_004CEE44.cpp,9aeee3b52df0dd98
