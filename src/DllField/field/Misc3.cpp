@@ -177,7 +177,6 @@ void f_DllField_00012D04(Unk_DllField_Retarget* a)
     }
 }
 
-u32 sub_0014EA9C(u32, u32, u32);
 u32 sub_003A7FE0(void* p, u32 v);
 void* sub_003A7FF0(void* p);
 
