@@ -2266,6 +2266,8 @@ where,symbol,source,key
 0x002F75F0,sub_002F75F0,src/main/generated/tiny_002.cpp,9cec737c154a4db9
 0x002F7ADC,sub_002F7ADC,src/main/generated/tiny_002.cpp,78a40fd1f8871f7b
 0x002F83D8,sub_002F83D8,src/main/generated/fwd_002F83D8.cpp,1185b4ed11e4557e
+0x002F8834,_ZN14Unk_Forwarder812ForwardAgainEj,src/main/unsorted/Forwarder8_g6w117.cpp,13c8b3b93dd1d403
+0x002F9050,_ZN14Unk_Forwarder87ForwardEj,src/main/unsorted/Forwarder8_g6w117.cpp,b56d03905c5c6a2c
 0x002F9410,sub_002F9410,src/main/unsorted/sub_002F9410.cpp,f1062e7c3af1c04e
 0x002F9624,sub_002F9624,src/main/generated/tiny_002.cpp,4c188eabb53504d4
 0x002F9628,sub_002F9628,src/main/generated/tiny_002.cpp,d49af873d5ddeb40
