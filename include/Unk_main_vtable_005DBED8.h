@@ -1,0 +1,24 @@
+#ifndef UNK_MAIN_VTABLE_005DBED8_H
+#define UNK_MAIN_VTABLE_005DBED8_H
+
+#include "types.h"
+
+// 16-byte output buffer filled by sub_00166440. The name and layout are guesses.
+struct Unk_Buf16 {
+    u8 m_00[0x10];
+};
+
+// Virtual slots in vtable order (slot N is at +4*N). Names of unread slots are guesses.
+struct Unk_main_vtable_005DBED8 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5(u32 a1, u32 a2);
+    virtual void vf6(Unk_Buf16* out, u32 a2);
+};
+
+void sub_00166440(Unk_Buf16* out);
+
+#endif
