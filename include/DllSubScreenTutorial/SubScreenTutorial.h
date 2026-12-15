@@ -44,7 +44,6 @@ struct Unk_DllSubScreenTutorial_vtable_00002284 : Unk_DllSubScreenTutorial_vtabl
     virtual u32 vf4();
     virtual u32 vf5();
     Unk_main_vtable_005DD490 m_heap; // +0x20
-    u8 unk_21[0x17];
     Unk_DllSubScreenTutorial_Window* m_window; // +0x38
     u8* m_mode; // +0x3c
 };
