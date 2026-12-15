@@ -97,7 +97,7 @@ DllTradelist	40	40	868	0	0	0	0
 DllTrainerCase	42	42	736	0	0	0	0
 DllTrainingAppManager	9	9	164	0	0	0	0
 DllTrialDownload	30	30	560	0	0	0	0
-DllTrialHouseResult	7	7	200	0	0	0	0
+DllTrialHouseResult	10	10	496	0	0	0	0
 DllUSAreaBridge	22	22	284	0	0	0	0
 DllUSAreaFriendShip	19	19	176	0	0	0	0
 DllUSAreaTenji	16	16	168	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	28	28	624	0	0	0	0
 DllWazaOboe	35	35	544	0	0	0	0
 DllWazaOmoidashi	33	33	376	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7640	7620	172112	0	20	0	0
+code.bin	7646	7626	172964	0	20	0	0
