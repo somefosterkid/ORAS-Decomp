@@ -1,0 +1,55 @@
+#include "DllField/Unk_FieldScript.h"
+#include "DllField/FieldScriptArgs.h"
+
+Unk_FSSys* sub_003FE92C();
+Unk_FSPart* f_DllField_0008C078(Unk_FSDev* d);
+void* sub_004E3870(void* obj, u16 v);
+u32 sub_004DBFB8(void* p);
+u32 sub_004DBFD0(void* p);
+
+//! DllField:0x0004C838 f_DllField_0004C838
+u32 f_DllField_0004C838(void* self, const FieldScriptArgs* args)
+{
+    u16 a = args->m_word[1];
+    void* r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_sys0C->m_dev48), a);
+    u32 v = 9;
+    if (r) v = sub_004DBFB8(r);
+    return v;
+}
+
+//! DllField:0x00053418 f_DllField_00053418
+u32 f_DllField_00053418(void* self, const FieldScriptArgs* args)
+{
+    u16 a = args->m_word[1];
+    void* r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_sys0C->m_dev48), a);
+    u32 v = 9;
+    if (r) v = sub_004DBFD0(r);
+    return v;
+}
+
+s32 sub_003D2E48(Unk_FSWorldRef* r, s32 a, u16 b);
+u32 sub_00459C40(Unk_FSPart* p, void* heap);
+void sub_005062CC(Unk_FSSys* s, void* a, void* cb, u32 b, u32 c);
+void sub_00400294(Unk_FSSys* s);
+void sub_001E7680(void* obj, u32 v, void* heap);
+void* sub_0012BCA4(s32 id);
+Unk_FSSys* sub_003FE92C();
+
+//! DllField:0x0004EB2C f_DllField_0004EB2C
+u32 f_DllField_0004EB2C(void* self, const FieldScriptArgs* args)
+{
+    s32 a = args->m_word[1];
+    u16 b = args->m_word[2];
+    s32 r = sub_003D2E48(sub_003FE92C()->m_sys0C->m_ref1C, a, b);
+    if (a != -1) { if (r == -1) r = 0; else r = 1; }
+    return r;
+}
+
+//! DllField:0x000515B4 f_DllField_000515B4
+u32 f_DllField_000515B4(void* self, const FieldScriptArgs* args)
+{
+    Unk_FSWorldRef* ref = sub_003FE92C()->m_sys0C->m_ref1C;
+    return sub_00459C40(&ref->m_world->m_part2F798, sub_0012BCA4(8)) == 0;
+}
+
+// unmatched (this/arg register swap r4<->r6 in the game): 0004C1A0, 00051458, 0005149C (sub_004EA578/463750/4637CC on part2D4)
