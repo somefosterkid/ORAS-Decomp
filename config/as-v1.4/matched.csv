@@ -843,6 +843,8 @@ where,symbol,source,key
 0x001E720C,sub_001E720C,src/main/generated/tiny_000.cpp,7bf070a2403a6fb1
 0x001E7210,sub_001E7210,src/main/generated/tiny_000.cpp,eb5298ff118a8d76
 0x001E7284,sub_001E7284,src/main/unsorted/sub_001E7284.cpp,d48b34dbc3b5bb17
+0x001E728C,Unk_main_vtable_005D4784::vf1,src/main/unsorted/Unk_main_vtable_005D4784.cpp,ed98c0a3dde87f2a
+0x001E72CC,Unk_main_vtable_005D4784::vf0,src/main/unsorted/Unk_main_vtable_005D4784.cpp,5e0bf4934b6936e4
 0x001E764C,sub_001E764C,src/main/generated/tiny_000.cpp,a2b8c9d20749404b
 0x001E7AD0,sub_main_001E7AD0,src/main/autoport/main_001E79D8.cpp,c6fbb9347590d98b
 0x001E7B14,sub_001E7B14,src/main/generated/tiny_000.cpp,589cda9db0671080

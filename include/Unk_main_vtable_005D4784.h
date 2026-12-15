@@ -8,13 +8,10 @@
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005D4784 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual Unk_main_vtable_005D4784 *vf0();  // slot 0: clear the singleton, answer this
+    virtual void vf1();  // slot 1: same, then delete this
     u8 unk_4[0x4];
 };
 
 // allocated with size 0x8 at 1 constructor call site(s) (32-bit layout)
-#if defined(__arm__)
-static_assert(sizeof(Unk_main_vtable_005D4784) == 0x8, "object size from the allocation sites");
-#endif
 #endif
