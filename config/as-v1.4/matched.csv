@@ -9318,6 +9318,8 @@ code.bin:0x001F5210,sub_001F5210,src/main/SlotForwarders.cpp,2f1592e4ec673044
 0x001F5DF8,sub_001F5DF8,src/main/generated/tiny_000.cpp,dc9ee8cbc164de6b
 0x001F5E10,sub_001F5E10,src/main/generated/tiny_000.cpp,73a2bf389510dbff
 code.bin:0x001F6628,sub_001F6628,src/main/unsorted/sub_001F6628.cpp,f52f52ed14e9d30c
+code.bin:0x001F6630,sub_001F6630,src/main/ScopedRefCalls.cpp,3a42d379b29f741c
+code.bin:0x001F6650,sub_001F6650,src/main/ScopedRefCalls.cpp,9268b46a41de61e7
 0x001F66B4,sub_001F66B4,src/main/generated/tiny_000.cpp,3f348e6ef7aaa479
 code.bin:0x001F6F00,sub_001F6F00,src/main/unsorted/sub_001F6F00.cpp,d40f0c130a4c5518
 0x001F6F08,sub_001F6F08,src/main/generated/tiny_000.cpp,858daeca576b6016
@@ -9356,6 +9358,7 @@ code.bin:0x001F6F00,sub_001F6F00,src/main/unsorted/sub_001F6F00.cpp,d40f0c130a4c
 0x001FFDF0,sub_001FFDF0,src/main/generated/tiny_000.cpp,3c24e8bc11bd9456
 0x0020096C,sub_0020096C,src/main/generated/tiny_000.cpp,b548871c64a4d218
 0x00200A8C,sub_00200A8C,src/main/generated/tiny_000.cpp,1e5656275fbc7054
+code.bin:0x00200AFC,sub_00200AFC,src/main/FlagBranch.cpp,ff31c43cc9c5a012
 0x00200B4C,sub_00200B4C,src/main/unsorted/sub_00200B4C.cpp,d052a19d15a1a59d
 0x00200B60,sub_00200B60,src/main/generated/tiny_000.cpp,a1dd8794e2c52e24
 0x00200C94,sub_00200C94,src/main/DefaultArgForwarders48.cpp,58e8c4f4e4a0781d
