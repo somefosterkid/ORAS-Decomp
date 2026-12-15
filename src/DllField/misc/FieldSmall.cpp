@@ -84,3 +84,146 @@ int f_DllField_000574D0(FieldScriptCtx* ctx, const u32* args)
     f_DllField_000013E0(g);
     return 0;
 }
+
+extern void* sub_004D38E0(void* a, u32 b);
+extern u32 sub_004D3024(void* a, u32 b);
+extern u32 sub_004D2720(void* a, u32 b);
+extern u32 sub_004A6F7C(FieldHub* a, void* b);
+extern u32 sub_004A7114(FieldHub* a, u32 b, void* c);
+extern void* sub_0012BCA4(u32 n);
+extern FieldGameSys* sub_0014E380();
+extern u32 sub_004658A8(FieldPartA* a, u32 b);
+extern void sub_0045EAD4(FieldPartB* a, s32 b);
+
+//! DllField:0x0005EAC0 f_DllField_0005EAC0
+u32 f_DllField_0005EAC0(FieldScriptCtx* ctx, const u32* args)
+{
+    u16 v = args[1];
+    FieldGameSys* g = f_DllField_00001048();
+    void* r = sub_004D38E0(g->m_0c->m_1c->m_14, v);
+    return sub_004D3024(r, 2);
+}
+
+//! DllField:0x0005EC80 f_DllField_0005EC80
+u32 f_DllField_0005EC80(FieldScriptCtx* ctx, const u32* args)
+{
+    u16 v = args[1];
+    FieldGameSys* g = f_DllField_00001048();
+    void* r = sub_004D38E0(g->m_0c->m_1c->m_14, v);
+    return sub_004D2720(r, 8);
+}
+
+//! DllField:0x0005EDD4 f_DllField_0005EDD4
+u32 f_DllField_0005EDD4(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldGameSys* g = f_DllField_00001048();
+    void* r = sub_0012BCA4(8);
+    return sub_004A6F7C(g->m_0c->m_1c, r);
+}
+
+// r4/r5 swap after 4 tries
+// f_DllField_000585A4
+u32 f_DllField_000585A4(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 v = args[1];
+    FieldHub* h = sub_0014E380()->m_1c;
+    void* r = sub_0012BCA4(8);
+    return sub_004A7114(h, v, r);
+}
+
+//! DllField:0x0005F7AC f_DllField_0005F7AC
+u32 f_DllField_0005F7AC(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldGameSys* g = f_DllField_00001048();
+    return sub_004658A8(&g->m_0c->m_1c->m_00->m_197d8, args[1] & 0xff);
+}
+
+//! DllField:0x0005C918 f_DllField_0005C918
+u32 f_DllField_0005C918(FieldScriptCtx* ctx, const u32* args)
+{
+    s8 v = args[1];
+    sub_0045EAD4(&sub_0014E380()->m_1c->m_00->m_1beb4, v);
+    return 0;
+}
+
+extern void sub_003D6818(FieldMgrB* a, u32 b, u32 c);
+extern void sub_00400294(FieldGameSys* g);
+extern u32 sub_003B7150(u16 v);
+extern void sub_004509F4(FieldWorld* w, u32 a, u32 b);
+extern u32 sub_004EA6EC(FieldPartC* p, u32 a, u32 b);
+extern u32 sub_003CC834(u16 v);
+extern void f_DllUSAreaFriendShip_00001128(void* p, u32 a, u32 b, u32 c);
+
+//! DllField:0x00060BE4 f_DllField_00060BE4
+u32 f_DllField_00060BE4(FieldScriptCtx* ctx, const u32* args)
+{
+    u16 v = args[1];
+    FieldGameSys* g = f_DllField_00001048();
+    sub_003D6818(g->m_0c, v, 0);
+    sub_00400294(g);
+    return 0;
+}
+
+// unmatched (ldm/uxth scheduling)
+// f_DllField_000594D8
+u32 f_DllField_000594D8(FieldScriptCtx* ctx, const u32* args)
+{
+    u32 a = args[1];
+    u32 b = args[2];
+    FieldGameSys* g = f_DllField_00001048();
+    u32 r = sub_003B7150((u16)b);
+    sub_004509F4(g->m_1c->m_00, a, r);
+    return 0;
+}
+
+// unmatched (r4/r5 swap)
+// f_DllField_0005A4E8
+u32 f_DllField_0005A4E8(FieldScriptCtx* ctx, const u32* args)
+{
+    u8 b = args[2];
+    u8 a = args[1];
+    FieldGameSys* g = f_DllField_00001048();
+    return sub_004EA6EC(&g->m_0c->m_1c->m_00->m_1fff8, a, b);
+}
+
+//! DllField:0x000603A4 f_DllField_000603A4
+u32 f_DllField_000603A4(FieldScriptCtx* ctx, const u32* args)
+{
+    u16 a = args[1];
+    u8 flag = args[2];
+    if (flag) {
+        f_DllField_00000330(0, 0, 0);
+        return 0;
+    }
+    return sub_003CC834(a);
+}
+
+//! DllField:0x0005D8C0 f_DllField_0005D8C0
+u32 f_DllField_0005D8C0(FieldScriptCtx* ctx, const u32* args)
+{
+    FieldGameSys* g = f_DllField_00001048();
+    u32 a = args[1];
+    void* p = g->m_0c->m_48->m_1a8;
+    if (p) f_DllUSAreaFriendShip_00001128(p, a, 0, 0);
+    return 0;
+}
+
+//! DllField:0x0005D650 f_DllField_0005D650
+u32 f_DllField_0005D650(FieldScriptCtx* ctx, const u32* args)
+{
+    void* p = f_DllField_00001048()->m_0c->m_48->m_1a8;
+    if (p) f_DllUSAreaFriendShip_00001128(p, 0, 0, 0);
+    return 0;
+}
+
+// unmatched (index multiply 3*17 vs 51)
+// f_DllField_00068450
+FieldEntry* f_DllField_00068450(FieldEntryTable* t, u32 id)
+{
+    u32 i = id - 8;
+    if (i <= 0xa4) {
+        FieldEntry* e = &t->m_04[i];
+        if (e->m_3c != 0) return e;
+    }
+    return 0;
+}
