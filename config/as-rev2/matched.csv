@@ -3171,6 +3171,7 @@ where,symbol,source,key
 0x00355E28,Unk_NavCtl::Enter,src/main/NavCtlEnter.cpp,e8302e706bab6cc2
 0x00355E98,sub_00355E98,src/main/generated/tiny_002.cpp,6b0e09a2372ad364
 0x00355E9C,sub_00355E9C,src/main/generated/tiny_002.cpp,dbbb8f4ba27ab079
+0x00355EA0,sub_main_00355EA0,src/main/autoport/main_00355EA0.cpp,de0f782cda871a77
 0x003564D4,sub_003564D4,src/main/generated/tiny_002.cpp,e294dad0016da1a9
 0x003564E8,sub_003564E8,src/main/unsorted/Unk_main_small_00353EDC.cpp,03cd681634688c0c
 0x00356510,sub_00356510,src/main/generated/tiny_002.cpp,4236849ba089f5f8
