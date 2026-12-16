@@ -1,0 +1,15 @@
+#ifndef G6_UNK_MAIN_FLOW_0020C174_A0_H
+#define G6_UNK_MAIN_FLOW_0020C174_A0_H
+
+#include "types.h"
+
+// g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
+// offsets and widths their drafts read: 203EFC/0 20C174/0 218B14/1 242020/1 271A60/1
+struct Unk_main_flow_0020C174_A0 {
+    u8 m_pad0[0x98];
+    u16 m_98;
+    u8 m_pad1[0x12];
+    s32 m_ac;
+};
+
+#endif
