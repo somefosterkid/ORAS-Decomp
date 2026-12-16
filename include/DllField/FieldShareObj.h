@@ -19,7 +19,7 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13(void *a, u32 b, u32 c, u32 d, s32 e, u32 f);
+    virtual void vf13(void *a, void *b, u32 c, u32 d, s32 e, u32 f);
     virtual void vf14(u32 a, float b);
 };
 
