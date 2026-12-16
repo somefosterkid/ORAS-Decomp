@@ -20,8 +20,8 @@ void f_DllSangoZukan_0001C910(ZukanPaneScreen* self) {
         if (self->m_2F2 == 0) {
             Unk_DllSangoZukan_vtable_00030EB8* f = self->m_info->m_fade;
             f_DllSangoZukan_000196E4(f);
-            sub_004C8E40(f->m_34, 0);
-            sub_00111AF4(static_cast<Unk_DllBattle_Obj8*>(f->m_3c), 0);
+            f32 fv = sub_004C8E40(f->m_34, 0);
+            sub_00111AF4(static_cast<Unk_DllBattle_Obj8*>(f->m_3c), 0, fv);
             sub_0011DA9C(f->m_3c, 1, 0);
             sub_0011DA70(static_cast<Unk_DllBattle_Obj8*>(f->m_3c), 1, 1);
             sub_0011DA9C(f->m_38, 0, 0);

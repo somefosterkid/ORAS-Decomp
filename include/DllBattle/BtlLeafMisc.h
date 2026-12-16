@@ -30,8 +30,7 @@ struct Unk_DllBattle_CtxHolder {
 
 struct Unk_DllBattle_Obj8;
 void sub_0011DA70(Unk_DllBattle_Obj8*, u32, u32);
-void sub_00111AF4(Unk_DllBattle_Obj8*, u32);  // two-argument callers (DllSangoZukan)
-void sub_00111AF4(Unk_DllBattle_Obj8*, u32, float);
+void sub_00111AF4(Unk_DllBattle_Obj8*, u32, f32);
 
 struct Unk_DllBattle_Obj8User {
     u8 unk_00[8];
