@@ -48,6 +48,9 @@ public:
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
+    virtual void ForEachChild(void* arg);        // slot 21
+    virtual Unk_main_005DBE20_Node* FindNode(void* item);   // slot 22
+    virtual Unk_main_005DBE20_Node* FindNodeByKey(const u32* key);   // slot 23
     virtual void vf24(u32 a1, u32 a2, u32 a3);  // slot 24 (typeinfer: vtable of 31 slots in the binary)
     virtual void vf25(u32 a1, u32 a2, u32 a3);  // slot 25 (typeinfer: vtable of 31 slots in the binary)
     virtual void vf26(u32 a1);  // slot 26 (typeinfer: vtable of 31 slots in the binary)
@@ -55,9 +58,6 @@ public:
     virtual void vf28();  // slot 28 (typeinfer: vtable of 31 slots in the binary)
     virtual void vf29(u32 a1);  // slot 29 (typeinfer: vtable of 31 slots in the binary)
     virtual void vf30(u32 a1);  // slot 30 (typeinfer: vtable of 31 slots in the binary)
-    virtual void ForEachChild(void* arg);        // slot 21
-    virtual Unk_main_005DBE20_Node* FindNode(void* item);   // slot 22
-    virtual Unk_main_005DBE20_Node* FindNodeByKey(const u32* key);   // slot 23
 
     u8 unk_04[0x18];
     Unk_main_005DBE20_List m_list;

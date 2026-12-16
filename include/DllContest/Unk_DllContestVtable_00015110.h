@@ -116,8 +116,8 @@ public:
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf5_();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
     virtual bool f_DllContest_0000DD3C();   // slot 4
+    virtual void vf5_();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
 
     u8 unk_4[8];
     Unk_DllContest_15110_Part* m_partC;

@@ -23,6 +23,7 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
+    virtual Unk_0014D580 *GetView();  // +0x14
     virtual void vf6();  // slot 6 (typeinfer: vtable of 26 slots in the binary)
     virtual void vf7(u32 a1);  // slot 7 (typeinfer: vtable of 26 slots in the binary)
     virtual void vf8();  // slot 8 (typeinfer: vtable of 26 slots in the binary)
@@ -43,7 +44,6 @@ public:
     virtual void vf23(u32 a1);  // slot 23 (typeinfer: vtable of 26 slots in the binary)
     virtual void vf24(u32 a1);  // slot 24 (typeinfer: vtable of 26 slots in the binary)
     virtual void vf25(u32 a1);  // slot 25 (typeinfer: vtable of 26 slots in the binary)
-    virtual Unk_0014D580 *GetView();  // +0x14
 
     u8 m_unk4[0x1a8 - 4];
     void *m_1a8;

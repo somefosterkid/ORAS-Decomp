@@ -13,6 +13,7 @@ public:
     virtual ~Unk_main_vtable_005DDA9C();
     virtual void vf2();
     virtual void vf3();
+    virtual void vf4();   // 0x37849C: release everything
     virtual void vf5(u32 a1);  // slot 5 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf6();  // slot 6 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 27 slots in the binary)
@@ -35,7 +36,6 @@ public:
     virtual void vf24(u32 a1, u32 a2, u32 a3);  // slot 24 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf25(u32 a1, u32 a2, u32 a3);  // slot 25 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf26(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 26 (typeinfer: vtable of 27 slots in the binary)
-    virtual void vf4();   // 0x37849C: release everything
 
     u32 m_90;
     Unk_Deletable* m_94;

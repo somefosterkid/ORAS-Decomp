@@ -100,6 +100,8 @@ public:
     virtual void vf90();
     virtual void vf91();
     virtual void vf92();
+    virtual void vf93();  // DllBattle:00002298
+    virtual void vf94();  // DllBattle:0000222C
     virtual void vf95();  // slot 95 (typeinfer: vtable of 104 slots in the binary)
     virtual void vf96();  // slot 96 (typeinfer: vtable of 104 slots in the binary)
     virtual void vf97();  // slot 97 (typeinfer: vtable of 104 slots in the binary)
@@ -109,8 +111,6 @@ public:
     virtual void vf101();  // slot 101 (typeinfer: vtable of 104 slots in the binary)
     virtual void vf102(u32 a1, u32 a2, u32 a3);  // slot 102 (typeinfer: vtable of 104 slots in the binary)
     virtual void vf103();  // slot 103 (typeinfer: vtable of 104 slots in the binary)
-    virtual void vf93();  // DllBattle:00002298
-    virtual void vf94();  // DllBattle:0000222C
 
     u8 m_4;  // typeinfer: +0x4, 2 fn
     u8 m_5;  // typeinfer: +0x5, 3 fn
