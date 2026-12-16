@@ -24,3 +24,30 @@ void f_DllPssPlaySelect_0000091C(Unk_PssPlaySelectScreen* s) {
     sub_DllPssPlaySelect_00000238(s, 0, 0x41, 4);
     sub_DllPssPlaySelect_00000238(s, 0, 0x4A, 5);
 }
+
+#include "DllPssPlaySelect/Unk_PssPlaySelectEntry.h"
+
+extern u32 data_DllPssPlaySelect_000020C0[];
+extern Unk_PssPlaySelectEntry data_DllPssPlaySelect_00002000[];
+
+extern "C" void* sub_DllPssPlaySelect_000001D8(void* a, u32 b);
+extern "C" int sub_DllPssPlaySelect_000001E0(void* o, u32 idx, u32 kind, u32 one, u32 p, u32 q);
+extern "C" void sub_DllPssPlaySelect_000001E8(u32 a, u32 b, u32 c);
+
+//! DllPssPlaySelect:0x000004D8 f_DllPssPlaySelect_000004D8
+void f_DllPssPlaySelect_000004D8(void* arg) {
+    void* o = sub_DllPssPlaySelect_000001D8(arg, 0);
+    int s0 = 0, s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+    for (u32 i = 0; i < 6; i++) {
+        u32 q = data_DllPssPlaySelect_00002000[i].m_0;
+        s0 += sub_DllPssPlaySelect_000001E0(o, i + 8, 4, 1, data_DllPssPlaySelect_000020C0[i], q);
+        s1 += sub_DllPssPlaySelect_000001E0(o, i + 0xE, 1, 1, data_DllPssPlaySelect_000020C0[i], q);
+        s2 += sub_DllPssPlaySelect_000001E0(o, i + 0x14, 5, 1, data_DllPssPlaySelect_000020C0[i], q);
+        s3 += sub_DllPssPlaySelect_000001E0(o, i + 0x1A, 0, 1, data_DllPssPlaySelect_000020C0[i], q);
+        s4 += sub_DllPssPlaySelect_000001E0(o, i + 0x20, 3, 1, data_DllPssPlaySelect_000020C0[i], q);
+    }
+    if (s0 == 6 && s1 == 6 && s2 == 6 && s3 == 6 && s4 == 6) {
+        return;
+    }
+    sub_DllPssPlaySelect_000001E8(0, 0, 0);
+}
