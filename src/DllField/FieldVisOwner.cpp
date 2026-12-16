@@ -1,9 +1,8 @@
 //@flags: fpreg
 #include "DllField/FieldVisOwner.h"
+#include "main/Unk_main_vtable_005E1940.h"
 
 void sub_003917D0(FieldVisSys *sys, void *obj);
-void sub_0038B600(FieldVisSys *sys, void *obj, u32 a);
-void sub_0038B928(FieldVisSys *sys, void *obj, u32 a);
 
 //! DllField:0x00086E64 FieldVisOwner::SetVisible
 void FieldVisOwner::SetVisible(u8 on)
