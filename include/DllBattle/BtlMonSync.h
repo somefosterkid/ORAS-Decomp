@@ -9,7 +9,10 @@ struct BtlMonSyncMove {
     u8 m_2;
     u8 m_3;
     u8 m_4;
-    u8 m_5[9];
+    u8 m_5;
+    u16 m_6;
+    u8 m_8;
+    u8 m_9[5];
 };
 
 struct BtlMonSync {
@@ -24,7 +27,8 @@ struct BtlMonSync {
     u8 m_1c[0x10c - 0x1c];
     u8 m_10c[0x116 - 0x10c];
     BtlMonSyncMove m_116[4];
-    u8 m_14e[0x153 - 0x14e];
+    u8 m_14e[0x152 - 0x14e];
+    u8 m_152;
     u8 m_153;
     void f_DllBattle_00076C38(u32 force);
     void f_DllBattle_0002AAA0(void *dst, void *pp);
