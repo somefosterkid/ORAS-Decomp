@@ -5785,6 +5785,7 @@ where,symbol,source,key
 0x0044C7F8,sub_0044C7F8,src/main/generated/tiny_004.cpp,dc07a2732f90fec6
 0x0044C810,sub_main_0044C810,src/main/m2c/main_0044C810.cpp,a9d87ba4a1c353f5
 0x0044C8F0,sub_0044C8F0,src/main/generated/tiny_004.cpp,a7e2aa11ea649c0e
+0x0044CB38,sub_main_0044CB38,src/main/autoport/main_0044CB38.cpp,bc13365f557b224f
 0x0044CBAC,sub_main_0044CBAC,src/main/autoport/main_0044CBAC.cpp,be3dea61fbfabc08
 0x0044CF64,sub_0044CF64,src/main/unsorted/sub_0044CF64.cpp,a611aeb43470777f
 0x0044D168,sub_0044D168,src/main/unsorted/sub_0044D168.cpp,ecd5b3a3b70fac76
