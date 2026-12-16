@@ -3013,6 +3013,7 @@ where,symbol,source,key
 0x0031ABC0,sub_main_0031ABC0,src/main/landlint/main_0031ABC0.cpp,eb9490407cc2bf7c
 0x0031CD38,sub_0031CD38,src/main/generated/tiny_002.cpp,dc2712d77d7d3ede
 0x0031D3E8,sub_main_0031D3E8,src/main/landlint/O0/main_0031D3E8.cpp,be2467a782a37371
+0x0031DD6C,ResNameIndexBuild,src/main/unsorted/ResNameIndex.cpp,f286a66c80248216
 0x0031E0D0,sub_0031E0D0,src/main/generated/tiny_002.cpp,385385f1fa4bd86f
 0x0031E0E0,sub_0031E0E0,src/main/generated/tiny_002.cpp,bafff4b4a46a96b0
 0x0031E8DC,sub_0031E8DC,src/main/generated/tiny_002.cpp,8493f111533e9a22
