@@ -6773,6 +6773,7 @@ where,symbol,source,key
 0x0046FC58,sub_main_0046FC58,src/main/autoport/main_0046FC58.cpp,4455fca22e22805e
 0x0046FCA0,sub_main_0046FCA0,src/main/landlint/main_0046FCA0.cpp,d8a864cc348dceaa
 0x0046FCEC,sub_0046FCEC,src/main/generated/tiny_004.cpp,2570a5c251264ebd
+0x0046FD04,sub_0046FD04,src/main/g6w378/Toggle.cpp,7a2a77d1f2592df2
 0x0046FDF8,sub_main_0046FDF8,src/main/landlint/main_0046FDF8.cpp,b9112a0087b8b083
 0x00470EC0,sub_00470EC0,src/main/generated/tiny_004.cpp,7283627f0663d337
 0x00471848,sub_00471848,src/main/generated/tiny_004.cpp,ae75f15aebf7e693
@@ -11280,6 +11281,7 @@ DllBattle:0x000C2BF4,f_DllBattle_000C2BF4,src/DllBattle/unsorted/BattleKeyHooks6
 DllBattle:0x000C2D08,f_DllBattle_000C2D08,src/DllBattle/Btl_A0648f.cpp,04efdd65e8f67241
 DllBattle:0x000C2D44,sub_DllBattle_000C2D44,src/DllBattle/landlint/DllBattle_000C2D44.cpp,3ed0be1d5ea99d6c
 DllBattle:0x000C2DC4,sub_DllBattle_000C2DC4,src/DllBattle/m2c/DllBattle_000C2DC4.cpp,a0f90abeb06e1f54
+DllBattle:0x000C2E30,sub_DllBattle_000C2E30,src/DllBattle/Btl_G6w378b.cpp,76a208ff9cecd6a9
 DllBattle:0x000C2F30,sub_DllBattle_000C2F30,src/DllBattle/landlint/DllBattle_000C2F30.cpp,7592dc10bbaf7d23
 DllBattle:0x000C2F9C,sub_DllBattle_000C2F9C,src/DllBattle/autoport/DllBattle_000C2F9C.cpp,5c92a19e703236e3
 DllBattle:0x000C3000,f_DllBattle_000C3000,src/DllBattle/Btl_A0648f.cpp,129c092f93e9b5a4
