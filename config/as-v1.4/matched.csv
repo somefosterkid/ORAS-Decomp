@@ -5734,6 +5734,8 @@ where,symbol,source,key
 0x00440D7C,sub_00440D7C,src/main/generated/tiny_004.cpp,8c3c223f3a8c0f56
 0x00440DB8,sub_main_00440DB8,src/main/autoport/main_00440DB8.cpp,1c04a6593207fd55
 0x004412AC,sub_main_004412AC,src/main/landlint/main_004412AC.cpp,f5f09c2a2618a132
+0x004413FC,_ZN24Unk_main_vtable_005E046CD0Ev,src/main/vtables/Dtors_005E046C.cpp,88763f71494df2bd
+0x004414A4,_ZN24Unk_main_vtable_005E046CD1Ev,src/main/vtables/Dtors_005E046C.cpp,f11b87445df0f249
 0x00441834,_ZN6netapp10HasAnySlotEPv,src/main/netapp/NetAppMisc.cpp,7f9ac78dd0868415
 0x00441938,sub_main_00441938,src/main/landlint/main_00441938.cpp,bdd1118d012d7d60
 0x00441D04,sub_00441D04,src/main/generated/tiny_004.cpp,a95eef892f9ceafa
