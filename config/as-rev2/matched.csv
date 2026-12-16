@@ -5040,6 +5040,7 @@ where,symbol,source,key
 0x0043EF50,sub_0043EF50,src/main/generated/tiny_004.cpp,ffb20923409cf6dd
 0x0043EF60,sub_0043EF60,src/main/generated/tiny_004.cpp,ca238cde6455a218
 0x0043F074,sub_0043F074,src/main/generated/tiny_004.cpp,9b2c5b074a41c1d1
+0x0043F634,sub_main_0043F634,src/main/autoport/main_0043F634.cpp,4577e10b46d7fc0c
 0x0043F674,Unk_main_vtable_005E0374::vf8,src/main/unsorted/Unk_main_vtable_005E0374.cpp,f0898fd9075198f3
 0x0043FE54,sub_0043FE54,src/main/Small432670.cpp,f95076c53386c61c
 0x00440308,sub_00440308,src/main/unsorted/sub_00440308.cpp,a110097487365a1d
