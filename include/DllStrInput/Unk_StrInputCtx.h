@@ -6,7 +6,9 @@ public:
     virtual ~StrInputOwned();
 };
 struct StrInputBufA {
-    u8 m_00[0x0C];
+    u8 m_00[4];
+    void *m_4;               // +0x04
+    u8 m_08[4];
     StrInputOwned *m_c;      // +0x0C
     StrInputOwned *m_obj10;  // +0x10
     s32 m_14;                // +0x14
@@ -29,6 +31,8 @@ struct StrInputInner {
     u32 m_18;                // +0x18
     u8 m_1c[0x48 - 0x1C];
     u32 m_48;                // +0x48
+    u8 m_4c[4];
+    u32 m_50;                // +0x50
 };
 struct StrInputScreen {
     u8 m_00[4];
