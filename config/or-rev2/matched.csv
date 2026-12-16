@@ -687,6 +687,7 @@ where,symbol,source,key
 0x00187054,sub_00187054,src/main/generated/tiny_000.cpp,d376b0858d066a64
 0x001870B0,sub_001870B0,src/main/generated/tiny_000.cpp,8832bccca2e1f222
 0x0018743C,_ZN11Unk_Sha1Ctx4InitEv,src/main/unsorted/Chunk177E0C.cpp,b5bb30b222633ecb
+0x001876BC,sub_main_001876BC,src/main/autoport/main_001876BC.cpp,0b829096825ad53e
 0x00187BE8,sub_main_00187BE8,src/main/autoport/main_00187C68.cpp,591cf29ea4a3449f
 0x00187D20,sub_main_00187D20,src/main/autoport/main_00187DA0.cpp,eb5cef9bdabe014e
 0x00187D30,sub_00187D30,src/main/generated/tiny_000.cpp,7995bc697bcf9c31
