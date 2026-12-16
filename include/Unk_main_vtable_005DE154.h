@@ -20,7 +20,7 @@ struct Unk_main_vtable_005DE154 {
     u32 m_18;   // +0x18 [str]
     u8 m_1c;   // +0x1c [strb]
     u8 unk_1d[0x3];
-    void* m_20;   // +0x20 [ldr,str]
+    void** m_20;   // +0x20 [ldr,str]
     u32 m_24;   // +0x24 [str]
     u8 m_28;   // +0x28 [strb]
     u8 m_29;   // +0x29 [strb]
@@ -28,7 +28,7 @@ struct Unk_main_vtable_005DE154 {
     u32 m_2c;   // +0x2c [str]
     void* m_30;   // +0x30 [ldr,str]
     u32 m_34;   // +0x34 [str]
-    void* m_38;   // +0x38 [ldr,str]
+    u32 m_38;   // +0x38 [ldr,str]
     u8 m_3c;   // +0x3c [ldrb,strb]
 };
 
