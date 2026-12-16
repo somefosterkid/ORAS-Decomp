@@ -6,7 +6,7 @@ void* sub_00151D10(void* a, void* b);
 int sub_00366D34(void* obj, void* a);
 int sub_001256F4();
 void f_DllField_00012014(void* p);
-int f_DllField_00070880(FieldGuard* self);
+#include "proto/f_DllField_00070880.h"
 int sub_0012FAD8(void* mgr, int id);
 #include "proto/sub_0014D580.h"
 
@@ -105,11 +105,9 @@ void f_DllField_000A7740(FieldQueue* self, int arg)
     f_DllField_000A320C(self);
 }
 
-int f_DllField_00070880(FieldMach* self);
 void sub_0043EF60(void* p);
 void sub_0014EA9C(int a, int b, int c);
 int f_DllField_000B4620(FieldPick* self);
-int f_DllField_00070880(FieldPick* self);
 
 //! DllField:0x000B38F4 f_DllField_000B38F4
 int f_DllField_000B38F4(FieldMach* self)
