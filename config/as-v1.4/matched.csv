@@ -4077,6 +4077,7 @@ where,symbol,source,key
 0x00396570,sub_00396570,src/main/generated/tiny_002.cpp,df06fbb523f92b58
 0x00396580,sub_00396580,src/main/generated/tiny_002.cpp,9c22637da924a716
 0x00396598,sub_00396598,src/main/generated/tiny_002.cpp,dbbf9882a28ded18
+0x003965B0,_ZN24Unk_main_vtable_005DDFECD0Ev,src/main/Unk_main_vtable_005DDFEC_D0.cpp,edf015d5efe0dd9a
 0x00396610,_ZN24Unk_main_vtable_005DDFECD1Ev,src/main/ctorgen/main_00396610.cpp,96bc50c954b853c1
 0x003966E0,_ZN3gfl3grp3g3d8H3dModel12SetTranslateEPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,a8083520ec79d32e
 0x00396774,_ZN3gfl3grp3g3d8H3dModel8SetScaleEPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,36873eefb97ab506
