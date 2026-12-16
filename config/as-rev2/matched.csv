@@ -3807,6 +3807,7 @@ where,symbol,source,key
 0x00371F80,sub_main_00371F80,src/main/landlint/main_00371F80.cpp,cb7a673a02829725
 0x00372000,sub_00372000,src/main/unsorted/Unk_main_small_00353EDC.cpp,9a5456b9c2c2db56
 0x00372174,sub_00372174,src/main/generated/tiny_002.cpp,64d8b5b952483f1b
+0x003721A0,sub_main_003721A0,src/main/autoport/main_003721A0.cpp,9e776afb91e93a94
 0x003721EC,sub_003721EC,src/main/generated/tiny_002.cpp,c4c4f3385f779ee4
 0x0037236C,sub_0037236C,src/main/generated/tiny_002.cpp,54218ec2a10c0a28
 0x00372374,sub_00372374,src/main/generated/tiny_003.cpp,9a4d55f500b7dc6c
