@@ -5,7 +5,7 @@
 #include "DllRandomTrade/Unk_f_DllRandomTrade_0000359C_Arg0.h"
 
 u32 f_DllRandomTrade_00000188();
-u32 f_DllRandomTrade_00001E54(u8 *, u8);
+u8 *f_DllRandomTrade_00001E54(u8 *, u8);
 u32 f_DllRandomTrade_00001D78(u32);
 u32 f_DllRandomTrade_000002D0(u32);
 u32 f_DllRandomTrade_00000470();
@@ -60,10 +60,10 @@ bool f_DllRandomTrade_00000E30(u8 *a0)
 }
 
 //! DllRandomTrade:0x00000E44 f_DllRandomTrade_00000E44
-u32 f_DllRandomTrade_00000E44(u8 *a0)
+u8 *f_DllRandomTrade_00000E44(u8 *a0)
 {
     if (*(u8 *)(a0 + 299) == 0) {
-        return (u32)a0;
+        return a0;
     }
     return f_DllRandomTrade_00001E54(a0, *(u8 *)(a0 + 299));
 }

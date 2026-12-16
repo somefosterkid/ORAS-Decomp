@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllFieldEventSkatePipe/Unk_f_DllFieldEventSkatePipe_00001430_Arg0.h"
 #include "DllFieldEventSkatePipe/Unk_f_DllFieldEventSkatePipe_00001144_Arg0.h"
 
 u32 f_DllFieldEventSkatePipe_00000210(u32, u32, u32);
@@ -109,28 +110,28 @@ void f_DllFieldEventSkatePipe_000012BC()
 //! DllFieldEventSkatePipe:0x000012C0 f_DllFieldEventSkatePipe_000012C0
 void f_DllFieldEventSkatePipe_000012C0(u8 *a0, u8 *a1)
 {
-    *(u32 *)(a0 + 36) = (u32)((u8 *)*(u32 *)(a1 + 28) + 288);
+    *(u32 *)(a0 + 36) = (u32)(*(u32 *)(a1 + 28) + 288);
 }
 
 //! DllFieldEventSkatePipe:0x00001430 f_DllFieldEventSkatePipe_00001430
-void f_DllFieldEventSkatePipe_00001430(u8 *a0)
+void f_DllFieldEventSkatePipe_00001430(Unk_f_DllFieldEventSkatePipe_00001430_Arg0 *a0)
 {
-    u32 v0 = f_DllFieldEventSkatePipe_00000180(*(u32 *)(a0 + 32));
+    u32 v0 = f_DllFieldEventSkatePipe_00000180(a0->m_20);
     if (v0 == 0) {
         return;
     }
-    if (*(u16 *)(a0 + 50) >= 2) {
-        *(u8 *)(a0 + 47) = (u8)1;
+    if (a0->m_32 >= 2) {
+        a0->m_2F = (u8)1;
     }
-    if (*(u16 *)(a0 + 50) >= 2) {
+    if (a0->m_32 >= 2) {
         return;
     }
-    f_DllFieldEventSkatePipe_000002F8(*(u32 *)(a0 + 32), (u32)0x800);
-    f_DllFieldEventSkatePipe_00000300(*(u32 *)(a0 + 32), (u32)0);
-    f_DllFieldEventSkatePipe_00000310(*(u32 *)(a0 + 32), (u32)0x800);
-    u32 v5 = f_DllFieldEventSkatePipe_00000188(*(u32 *)(a0 + 32));
-    f_DllFieldEventSkatePipe_00000318(*(u32 *)(a0 + 32), (u32)0x62, v5);
-    *(u16 *)(a0 + 50) = (u16)((u8 *)*(u16 *)(a0 + 50) + 1);
+    f_DllFieldEventSkatePipe_000002F8(a0->m_20, (u32)0x800);
+    f_DllFieldEventSkatePipe_00000300(a0->m_20, (u32)0);
+    f_DllFieldEventSkatePipe_00000310(a0->m_20, (u32)0x800);
+    u32 v5 = f_DllFieldEventSkatePipe_00000188(a0->m_20);
+    f_DllFieldEventSkatePipe_00000318(a0->m_20, (u32)0x62, v5);
+    a0->m_32 = (u16)(a0->m_32 + 1);
 }
 
 //! DllFieldEventSkatePipe:0x000014AC f_DllFieldEventSkatePipe_000014AC

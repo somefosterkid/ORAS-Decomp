@@ -3,7 +3,7 @@
 #include "types.h"
 
 u32 f_DllUSGymElec_00000184();
-u32 f_DllUSGymElec_000001A4(u32, u32);
+u8 *f_DllUSGymElec_000001A4(u32, u32);
 
 //! DllUSGymElec:0x00000180 f_DllUSGymElec_00000180
 void f_DllUSGymElec_00000180()
@@ -74,10 +74,10 @@ void f_DllUSGymElec_0000065C()
 }
 
 //! DllUSGymElec:0x00000660 f_DllUSGymElec_00000660
-u32 f_DllUSGymElec_00000660(u8 *a0)
+u8 *f_DllUSGymElec_00000660(u8 *a0)
 {
     if (*(u32 *)(a0 + 16) != 3) {
-        return (u32)a0;
+        return a0;
     }
     return f_DllUSGymElec_000001A4(*(u32 *)(a0 + 4), *(u32 *)(a0 + 16));
 }

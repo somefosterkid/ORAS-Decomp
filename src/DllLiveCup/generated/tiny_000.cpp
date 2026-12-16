@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllLiveCup/Unk_f_DllLiveCup_00007648_Arg0.h"
 #include "DllLiveCup/Unk_f_DllLiveCup_000034FC_Arg0.h"
 #include "DllLiveCup/Unk_f_DllLiveCup_000042E0_Arg0.h"
 #include "DllLiveCup/Unk_f_DllLiveCup_00008FB0_Arg0.h"
@@ -263,22 +264,22 @@ void f_DllLiveCup_00006C68()
 }
 
 //! DllLiveCup:0x00007648 f_DllLiveCup_00007648
-void f_DllLiveCup_00007648(u8 *a0)
+void f_DllLiveCup_00007648(Unk_f_DllLiveCup_00007648_Arg0 *a0)
 {
-    if ((u32)((u8 *)*(u32 *)(a0 + 52) - 1) >= 0xC) {
+    if ((u32)(a0->m_34 - 1) >= 0xC) {
         return;
     }
-    if (*(u8 *)(a0 + 90) != 1) {
+    if (a0->m_5A != 1) {
         return;
     }
     f_DllLiveCup_000005A8((u32)0x60003, (u32)0, (u32)0xFFFFFFFF, (u32)0);
-    *(u8 *)(a0 + 90) = (u8)2;
+    a0->m_5A = (u8)2;
 }
 
 //! DllLiveCup:0x00007690 f_DllLiveCup_00007690
 u8 *f_DllLiveCup_00007690(u8 *a0)
 {
-    if ((u32)((u8 *)*(u32 *)(a0 + 52) - 1) >= 0xC) {
+    if ((u32)(*(u32 *)(a0 + 52) - 1) >= 0xC) {
         return a0;
     }
     if (*(u8 *)(a0 + 90) == 3) {

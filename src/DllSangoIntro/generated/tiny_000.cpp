@@ -4,7 +4,7 @@
 
 u32 f_DllSangoIntro_000001A8();
 u32 f_DllSangoIntro_00000350();
-u32 f_DllSangoIntro_00005910(u8 *, u32);
+u8 *f_DllSangoIntro_00005910(u8 *, u32);
 
 //! DllSangoIntro:0x00000AC8 f_DllSangoIntro_00000AC8
 bool f_DllSangoIntro_00000AC8()
@@ -66,10 +66,10 @@ void f_DllSangoIntro_000051C4()
 }
 
 //! DllSangoIntro:0x00006610 f_DllSangoIntro_00006610
-u32 f_DllSangoIntro_00006610(u8 *a0)
+u8 *f_DllSangoIntro_00006610(u8 *a0)
 {
     if (*(u32 *)(a0 + 96) != 1) {
-        return (u32)a0;
+        return a0;
     }
     return f_DllSangoIntro_00005910(a0, *(u32 *)(a0 + 96));
 }
