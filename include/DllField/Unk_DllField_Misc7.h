@@ -5,16 +5,55 @@
 
 // Small unnamed helper classes of DllField. Names and fields are guesses: only the offsets
 // are the game's.
+struct Unk_DllField_Heap;
+
+class Unk_DllField_Obj7 {
+public:
+    virtual ~Unk_DllField_Obj7();
+};
+
+struct Unk_DllField_Cell7 {
+    s32 m_00;
+    Unk_DllField_Obj7* m_04;
+    Unk_DllField_Obj7* m_08;
+    void* m_0c;
+};
+
 struct Unk_DllField_Entry7 {
     u8 m_flag;
     u8 m_unk01[3];
     void* m_ptr;
-    u32 m_unk08;
+    u16 m_08;
+    u16 m_0a;
+};
+
+struct Unk_DllField_Pair7 {
+    void* m_00;
+    void* m_04;
+};
+
+struct Unk_DllField_Src7 {
+    u8 m_unk00[0x34];
+    s32 m_34;
+};
+
+struct Unk_DllField_Ctx7 {
+    u8 m_unk00[0x90];
+    void* m_90;
 };
 
 struct Unk_DllField_Table7 {
-    u8 m_unk00[8];
+    u16 m_00;
+    u16 m_unk02;
+    Unk_DllField_Pair7* m_04;
     Unk_DllField_Entry7 m_entries[6];
+    s32 m_50;
+    Unk_DllField_Heap* m_54;
+    u32 m_58;
+    u32 m_5c;
+
+    void f_DllField_0001B6FC(Unk_DllField_Heap* heap, u32 v, u32 w, Unk_DllField_Src7* src, Unk_DllField_Ctx7* ctx);
+    void f_DllField_0001B870();
 };
 
 struct Unk_DllField_Node7 {
