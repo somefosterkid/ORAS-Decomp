@@ -6920,6 +6920,7 @@ where,symbol,source,key
 0x004C4A74,sub_004C4A74,src/main/unsorted/sub_004C4A74.cpp,58529766122077a5
 0x004C4A7C,sub_main_004C4A7C,src/main/landlint/main_004C4A7C.cpp,376f1db0e2332dd8
 0x004C4B40,sub_004C4B40,src/main/generated/tiny_005.cpp,9eb0e991ed7b7da9
+0x004C4B8C,sub_main_004C4B8C,src/main/autoport/main_004C4B8C.cpp,6c0673765e66bada
 0x004C4CD8,sub_004C4CD8,src/main/unsorted/sub_004C4CD8.cpp,8b574d6ee7967037
 0x004C4CE0,sub_004C4CE0,src/main/generated/tiny_005.cpp,4bb7c6d270b7f5ad
 0x004C4D00,sub_004C4D00,src/main/generated/tiny_005.cpp,a405d96be8022a74
