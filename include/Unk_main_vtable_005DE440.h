@@ -1,27 +1,49 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DE440_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DE440_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D4C24.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE440_Poly {
     virtual void vf0(u32 a1, u32 a2, u32 a3);
-    virtual void vf1(u32 a1, u32 a2);
+    virtual void vf1(u32 a1);
     virtual void vf2();
-    virtual void vf3(u32 a1);
+    virtual void vf3();
 };
 
+// the request object of vf4 (only the +0x18 word is read)
+struct Unk_main_vtable_005DE440_Arg {
+    u8 unk_0[0x18];
+    u32 m_18;
+};
+
+// a five-field scratch buffer, zeroed on construction (sub_001FBC60 releases it)
+struct Unk_main_vtable_005DE440_Buf {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u8 m_10;
+    u32 m_14;
+    Unk_main_vtable_005DE440_Buf() : m_0(0), m_4(0), m_8(0), m_c(0), m_10(0) {}
+    ~Unk_main_vtable_005DE440_Buf();
+};
+extern "C" void sub_main_001FBC60(Unk_main_vtable_005DE440_Buf* a0);
+extern "C" void sub_main_001FBCE8(Unk_main_vtable_005DE440_Buf* a0);
+inline Unk_main_vtable_005DE440_Buf::~Unk_main_vtable_005DE440_Buf() { sub_main_001FBC60(this); }
+
+class Unk_main_vtable_005DE440;
+extern "C" void sub_main_001FBFD8(Unk_main_vtable_005DE440* a0);
+
 // module code.bin; vtable of 5 slots
-class Unk_main_vtable_005DE440 {
+class Unk_main_vtable_005DE440 : public Unk_main_vtable_005D4C24 {
 public:
     virtual ~Unk_main_vtable_005DE440();  // slots 0,1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 1 fn
-    Unk_main_vtable_005DE440_Poly *m_8;  // +0x8, 3 fn, slots called 0x0,0x4
-    u8 unk_C[0x4];
+    virtual void vf2(u32 a1);  // slot 2
+    virtual void vf3(u32 a1, u32 a2);  // slot 3
+    virtual void vf4(const Unk_main_vtable_005DE440_Arg* a1);  // slot 4
     Unk_main_vtable_005DE440_Poly *m_10;  // +0x10, 3 fn, slots called 0xc
 };
 

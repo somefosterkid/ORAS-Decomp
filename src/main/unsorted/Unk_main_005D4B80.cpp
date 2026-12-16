@@ -51,3 +51,12 @@ u32 Unk_main_vtable_005D4B80::vf5(const Unk_main_vtable_005D4B80_Req* a1)
     ctx.m_handle = sub_main_004A7B64(this);
     return sub_main_001F764C(&ctx, zero, off, req);
 }
+
+//! code.bin:0x001F6338 Unk_main_vtable_005D4B80::vf11
+void Unk_main_vtable_005D4B80::vf11(u32 a1, u32 a2, u32 a3)
+{
+    unsigned long long off = m_8;
+    Unk_main_vtable_005D4B80_Ctx ctx;
+    ctx.m_handle = sub_main_004A7B64(this);
+    sub_main_001F70F0(&ctx, a1, off);
+}

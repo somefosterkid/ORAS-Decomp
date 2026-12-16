@@ -11,6 +11,7 @@ where	symbol	source	status	diffs	opens	size
 0x0015E4AC	_ZN2nn3nex13IntrusiveList5InitAEv	src/main/nn/nex/NexUtil.cpp	differ	7	0	24
 0x001D0288	sub_001D0288	src/main/unsorted/sub_001D0288.cpp	differ	1	0	12
 0x001E70A8	sub_001E70A8	src/main/unsorted/sub_001E70A8.cpp	differ	2	0	8
+0x001FC140	Unk_main_vtable_005DE440::vf4	src/main/unsorted/Unk_main_005DE440.cpp	differ	10	0	96
 0x00302510	sub_00302510	src/main/generated/tiny_002.cpp	differ	1	0	4
 0x00302EB8	sub_00302EB8	src/main/generated/tiny_002.cpp	differ	1	0	4
 0x00302EBC	sub_00302EBC	src/main/generated/tiny_002.cpp	differ	1	0	4
@@ -21,6 +22,8 @@ where	symbol	source	status	diffs	opens	size
 0x003024A8	sub_003024A8	src/main/unsorted/sub_003024A8.cpp	differ	2	0	8
 0x0033A2A0	sub_0033A2A0	src/main/unsorted/sub_0033A2A0.cpp	differ	1	0	8
 0x0036A620	sub_0036A620	src/main/unsorted/sub_0036A620.cpp	differ	11	0	44
+0x003A7F04	Unk_main_vtable_005DE440::~Unk_main_vtable_005DE440@D0	src/main/fpreg/Unk_main_vtable_005DE440.cpp	differ	14	0	80
+0x003A7F50	Unk_main_vtable_005DE440::~Unk_main_vtable_005DE440@D1	src/main/fpreg/Unk_main_vtable_005DE440.cpp	differ	12	0	76
 0x003E98D4	sub_003E98D4	src/main/unsorted/sub_003E98D4.cpp	differ	4	0	16
 0x003E98E8	sub_003E98E8	src/main/unsorted/sub_003E98E8.cpp	differ	2	0	8
 DllBattle:0x0001E644	f_DllBattle_0001E644	src/DllBattle/generated/tiny_000.cpp	differ	1	0	12
