@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005E0EF0_H
 
 #include "types.h"
+#include "main/Unk_main_ToggleIface.h"
 
 
 // module code.bin; vtable of 3 slots
@@ -25,9 +26,13 @@ public:
     u32 m_80;  // typeinfer: +0x80, 1 fn
     u8 unk_84[0xa0];
     u32 m_124;  // typeinfer: +0x124, 1 fn
-    u8 unk_128[0xac];
+    u8 unk_128[0xa8];
+    Unk_main_ToggleIface *m_1d0;
+
     void * m_1d4;  // typeinfer: +0x1d4, 1 fn
-    u8 unk_1D8[0x50];
+    u8 unk_1D8[0x4];
+    Unk_main_ToggleIface *m_1dc;
+    u8 unk_1E0[0x48];
     f32 m_228;  // typeinfer: +0x228, 1 fn
     f32 m_22c;  // typeinfer: +0x22c, 1 fn
     f32 m_230;  // typeinfer: +0x230, 1 fn
@@ -92,7 +97,8 @@ public:
     u32 m_42c;  // +0x42c, 1 fn
     u32 m_430;  // +0x430, 1 fn
     u8 m_434;  // typeinfer: +0x434, 1 fn
-    u8 unk_435[0x13];
+    u8 unk_435[0xb];
+    Unk_main_ToggleIface *m_440[2];
     void * m_448;  // typeinfer: +0x448, 2 fn
     u8 m_44c;  // typeinfer: +0x44c, 1 fn
     u8 unk_44D[0x1];
