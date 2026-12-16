@@ -23,10 +23,10 @@ public:
     void *m_8;  // 1 fn
     KgPart *m_C;  // 1 fn
     u8 unk_10[0x8];
-    u32 m_18;  // 2 fn
-    u32 m_1C;  // 2 fn
-    void *m_20;  // 1 fn
-    void *m_24;  // 2 fn
+    s32 m_18;  // 2 fn
+    s32 m_1C;  // 2 fn
+    u32 *m_20;  // 1 fn
+    u8 *m_24;  // 2 fn
     void f_DllKawaigari_000389C0();
 };
 
