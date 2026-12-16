@@ -66,7 +66,7 @@ public:
     virtual void vf50(u32 a1);  // slot 50 (parameters: lower bound from code)
     virtual void vf51(u32 a1);  // slot 51 (parameters: lower bound from code)
     virtual void vf52(u32 a1);  // slot 52 (parameters: lower bound from code)
-    virtual void vf53(u32 a1);  // slot 53 (parameters: lower bound from code)
+    virtual void vf53(u32 a1, f32 f0);  // slot 53 (parameters: lower bound from code)
     virtual void vf54(u32 a1);  // slot 54 (parameters: lower bound from code)
     virtual void vf55();  // slot 55
     virtual void vf56(u32 a1);  // slot 56 (parameters: lower bound from code)
@@ -79,7 +79,7 @@ public:
     virtual void vf63(u32 a1);  // slot 63 (parameters: lower bound from code)
     virtual void vf64(u32 a1, u32 a2);  // slot 64 (parameters: lower bound from code)
     virtual void vf65(u32 a1, u32 a2, u32 a3);  // slot 65 (parameters: lower bound from code)
-    virtual void vf66(u32 a1, u32 a2, u32 a3);  // slot 66 (parameters: lower bound from code)
+    virtual void vf66(void* a1, u32 a2, u32 a3, u32 a4, s32 a5, s32 a6);  // slot 66 (parameters: lower bound from code)
     virtual void vf67(u32 a1);  // slot 67 (parameters: lower bound from code)
     virtual void vf68(u32 a1, u32 a2);  // slot 68 (parameters: lower bound from code)
     virtual void vf69();  // slot 69
