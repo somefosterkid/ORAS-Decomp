@@ -20,8 +20,7 @@ struct Unk_main_vtable_005DF144_Poly {
 // secondary vptr at +0x18 (vtable code.bin:005DEF80, 4 slots)
 class Unk_main_vtable_005DF144 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DF144();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)

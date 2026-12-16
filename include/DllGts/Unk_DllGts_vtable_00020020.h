@@ -11,8 +11,7 @@
 //   base ...::_DDL_DataStoreMetaInfo at +0x0 (Unk_DllGts_vtable_00020050)
 class Unk_DllGts_vtable_00020020 : public Unk_DllGts_vtable_00020050 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllGts_vtable_00020020();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

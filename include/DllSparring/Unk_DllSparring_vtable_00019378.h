@@ -6,8 +6,6 @@
 
 
 // module DllSparring; vtable of 18 slots
-// base object Unk_main_vtable_005DE1FC at +0xc (its constructor is called on this before the vptr store)
-// member object Unk_main_vtable_005DE1FC at +0xc (constructed after the vptr store)
 // RTTI: ...::ActorParticleModel
 //   base actor::ActorModelBase at +0x0
 class Unk_DllSparring_vtable_00019378 {

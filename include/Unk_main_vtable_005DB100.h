@@ -13,8 +13,7 @@ class Unk_main_vtable_005DB100 : public Unk_main_vtable_005DADCC {
 public:
     Unk_main_vtable_005DB100();  // ctor code.bin:004B2294
     Unk_main_vtable_005DB100(u32 a1);  // ctor code.bin:002C41D8
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DB100();  // slots 0,1
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

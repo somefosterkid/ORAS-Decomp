@@ -17,8 +17,7 @@ struct Unk_main_vtable_005DBA74_Poly {
 //   base nw::gfx::SceneObject at +0x0
 class Unk_main_vtable_005DBA74 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DBA74();  // slots 0,1
     virtual void vf2();  // slot 2
     u8 unk_4[0x28];
     Unk_main_vtable_005DBA74_Poly *m_2c;  // +0x2c, 1 fn, slots called 0xc

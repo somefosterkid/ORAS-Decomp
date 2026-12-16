@@ -15,8 +15,7 @@ struct Unk_main_vtable_005DDA8C_Poly {
 // RTTI: ...::RenderSystem
 class Unk_main_vtable_005DDA8C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DDA8C();  // slots 0,1
     Unk_main_vtable_005DDA8C_Poly *m_4;  // +0x4, 1 fn, slots called 0x0
     u8 unk_8[0x14];
     Unk_main_vtable_005DDA8C_Poly *m_1c;  // +0x1c, 1 fn, slots called 0x0

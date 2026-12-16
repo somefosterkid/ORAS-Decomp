@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllSecretBaseQR_vtable_000054B8 {
 public:
-    Unk_DllSecretBaseQR_vtable_000054B8();  // ctor DllSecretBaseQR:00003418 DllSecretBaseQR:0000348C
     virtual ~Unk_DllSecretBaseQR_vtable_000054B8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

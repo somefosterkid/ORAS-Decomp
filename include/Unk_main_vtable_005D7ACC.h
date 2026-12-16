@@ -16,8 +16,7 @@ struct Unk_main_vtable_005D7ACC_Poly {
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D7ACC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D7ACC();  // slots 0,1
     virtual void vf2(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)

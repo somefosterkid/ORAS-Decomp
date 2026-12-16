@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllFriendEntry_vtable_00003340 {
 public:
-    Unk_DllFriendEntry_vtable_00003340();  // ctor DllFriendEntry:000024B0 DllFriendEntry:000024FC
     virtual ~Unk_DllFriendEntry_vtable_00003340();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

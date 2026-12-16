@@ -10,8 +10,7 @@
 class Unk_main_vtable_005DEDC0 {
 public:
     Unk_main_vtable_005DEDC0();  // ctor code.bin:00112AD4
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DEDC0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

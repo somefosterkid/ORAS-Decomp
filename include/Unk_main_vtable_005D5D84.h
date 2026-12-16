@@ -15,8 +15,7 @@ struct Unk_main_vtable_005D5D84_Poly {
 //   base ...::PseudoSingleton at +0x0 (Unk_main_vtable_005D65D8)
 class Unk_main_vtable_005D5D84 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D5D84();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4

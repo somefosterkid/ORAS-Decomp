@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllPuzzle_vtable_0000F56C {
 public:
-    Unk_DllPuzzle_vtable_0000F56C();  // ctor DllPuzzle:0000B3D4 DllPuzzle:0000B40C
     virtual ~Unk_DllPuzzle_vtable_0000F56C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
