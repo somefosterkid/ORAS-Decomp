@@ -15,6 +15,7 @@ struct ApproxEntry {
 extern "C" const ApproxEntry data_DllKawaigari_00044020[];
 extern "C" const ApproxEntry data_DllKawaigari_000DA000[];
 extern "C" const ApproxEntry data_DllKawaigari_00044200[];
+extern "C" const ApproxEntry data_DllKawaigari_000E0658[];
 extern "C" const ApproxEntry data_DllKawaigari_000E0838[];
 
 #endif
