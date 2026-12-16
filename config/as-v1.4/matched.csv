@@ -8250,6 +8250,7 @@ DllBattle:0x00013608,f_DllBattle_00013608,src/DllBattle/generated/tiny_000.cpp,2
 DllBattle:0x00013BC4,Unk_DllBattle_vtable_000E518CD2Ev,src/DllBattle/unsorted/SmallOwned.cpp,3f46c7af1cacb38f
 DllBattle:0x00015D64,f_DllBattle_00015D64,src/DllBattle/unsorted/f_DllBattle_00015D64.cpp,4b3d8cc2b48d259b
 DllBattle:0x00015EA4,f_DllBattle_00015EA4,src/DllBattle/unsorted/f_DllBattle_00015EA4.cpp,a3318b410ea85dfd
+DllBattle:0x00015F84,f_DllBattle_00015F84,src/DllBattle/unsorted/f_DllBattle_00015F84.cpp,ee8fc09e54ed69e3
 DllBattle:0x00016F1C,f_DllBattle_00016F1C,src/DllBattle/unsorted/f_DllBattle_00015EA4.cpp,fb07edba2229860b
 DllBattle:0x00017868,f_DllBattle_00017868,src/DllBattle/unsorted/f_DllBattle_00017868.cpp,eac100ca1bf69017
 DllBattle:0x000179F0,f_DllBattle_000179F0,src/DllBattle/generated/tiny_000.cpp,8c255ab3521bf403

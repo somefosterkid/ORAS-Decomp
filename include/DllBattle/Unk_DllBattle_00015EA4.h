@@ -30,6 +30,7 @@ struct Unk_DllBattle_00015EA4 {
 
     bool f_DllBattle_00015EA4(u32* state);
     bool f_DllBattle_00016F1C(u32* state);
+    bool f_DllBattle_00015F84(u32* state);
 };
 
 #endif
