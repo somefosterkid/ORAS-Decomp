@@ -25,7 +25,7 @@ extern "C" u32 sub_DllBattle_000470C0(Unk_sub_DllBattle_000470C0_Arg0 *param_1) 
     iVar1 = param_1->m_190;
     iVar1->m_f4 = 0;
     iVar1->m_f0 = 0;
-    sub_DllBattle_0005BB9C((Unk_main_vtable_005DE89C *)0x0);
+    sub_DllBattle_0005BB9C(0);
     sub_DllBattle_0005EBD0(iVar1->m_e4,1);
     sub_DllBattle_00036604(&param_1->m_190->m_a8);
     (param_1->m_f0) = (param_1->m_f0) + 1;

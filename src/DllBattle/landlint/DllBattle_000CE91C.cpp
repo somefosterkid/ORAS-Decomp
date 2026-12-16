@@ -101,10 +101,10 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" void sub_DllBattle_000CE91C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 arg1_c2 = arg1;
+extern "C" void sub_DllBattle_000CE91C(s32 arg0, void *arg1, s32 arg2) {
+    void *arg1_c2 = arg1;
     s32 arg2_c = arg2;
-    s32 arg1_c = arg1_c2;
+    void *arg1_c = arg1_c2;
     u16 temp_r7;
     u8 temp_r0;
 

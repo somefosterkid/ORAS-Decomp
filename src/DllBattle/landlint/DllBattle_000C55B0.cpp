@@ -93,8 +93,8 @@ typedef s64 M2C_UNK64;
 
 
 //! DllBattle:0x000C55B0 sub_DllBattle_000C55B0
-extern "C" void sub_DllBattle_000C55B0(s32 arg0, s32 arg1) {
-    s32 arg1_c24 = arg1;
+extern "C" void sub_DllBattle_000C55B0(s32 arg0, void *arg1) {
+    void *arg1_c24 = arg1;
     u8 temp_r0;
 
     if (sub_DllBattle_00071668(0x16) == 0xC) {

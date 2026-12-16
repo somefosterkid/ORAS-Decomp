@@ -79,7 +79,7 @@ void f_DllBattle_000C406C(u32 a, u32 b, u32 c) {
 }
 
 //! DllBattle:0x000C45D0 f_DllBattle_000C45D0
-void f_DllBattle_000C45D0(u32 a, u32 b, u32 c) {
+void f_DllBattle_000C45D0(u32 a, void *b, u32 c) {
     if (f_DllBattle_00071668(3) == c) {
         f_DllBattle_0006B618(0x1f, f_DllBattle_000502EC(sub_DllBattle_00050AB4(b, c)));
     }

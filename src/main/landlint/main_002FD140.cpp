@@ -9,7 +9,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 extern "C" int sub_main_002FD140(Unk_sub_main_002FD140_Arg0 *param_1, u32 param_2, int param_3) {
   int param_3_c = param_3;
   if (0 < param_3_c) {
-    if ((u32)(param_1->m_4 + param_3_c) <= param_1->m_8) {
+    if (param_1->m_4 + param_3_c <= param_1->m_8) {
       sub_main_00183FA0(param_1->m_4,param_2,param_3_c);
       param_1->m_4 = param_1->m_4 + param_3_c;
       return param_3_c;
