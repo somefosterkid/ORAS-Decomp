@@ -8316,6 +8316,7 @@ where,symbol,source,key
 0x004EBA8C,sub_004EBA8C,src/main/generated/tiny_005.cpp,6821bd162435391f
 0x004EBB0C,sub_main_004EBB0C,src/main/landlint/main_004EBB0C.cpp,fae02b5da5de021f
 0x004EBB50,sub_main_004EBB50,src/main/landlint/main_004EBB50.cpp,843fe6cd7a4d16b0
+0x004EBBD4,sub_main_004EBBD4,src/main/autoport/main_004EBBD4.cpp,8abaecbf9271ccf3
 0x004EBD3C,sub_main_004EBD3C,src/main/landlint/main_004EBD3C.cpp,68c99f39049a8d5e
 0x004EBFA8,sub_main_004EBFA8,src/main/landlint/main_004EBFA8.cpp,c9a937b5bb52bbc8
 0x004EC120,_ZN18Unk_main_ZukanBits7CountIfEjP17Unk_main_004EC59C,src/main/zb/Unk_main_ZukanBits.cpp,c871df004d970f86
