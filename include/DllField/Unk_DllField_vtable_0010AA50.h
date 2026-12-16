@@ -31,7 +31,10 @@ public:
     Unk_DllField_AA50Member08 m_08;
     u32 m_10[4];
     void *m_20;
-    u8 unk_24[0x204];  // typeinfer: highest offset the code touches
+    u8 unk_24[0x14];  // RTTI: the second base of the derived classes (PssSubProcMatchingLib) starts at +0x38; their own fields follow it
 };
+#if !defined(__LP64__) && !defined(_WIN64)
+typedef char Unk_DllField_vtable_0010AA50_size_check[(sizeof(Unk_DllField_vtable_0010AA50) == 0x38) ? 1 : -1];
+#endif
 
 #endif

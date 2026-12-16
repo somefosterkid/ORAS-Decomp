@@ -4,7 +4,13 @@
 
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
+#include "DllField/Unk_DllField_vtable_0010ABCC.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllField_vtable_0010AEB8_Poly {
+    virtual void vf0(u32 a1, u32 a2);
+    virtual void vf1(u32 a1);
+};
 
 // module DllField; vtable of 10 slots
 // RTTI: (long name, see classgraph.json)
@@ -12,10 +18,9 @@
 //   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
 //   base ...::IrConnectListener at +0x50
 //   base ...::PssIrMenuUIListener at +0x54
-// secondary vptr at +0x38 (vtable DllField:0010AED0, 2 slots)
 // secondary vptr at +0x50 (vtable DllField:0010AEE0, 5 slots)
 // secondary vptr at +0x54 (vtable DllField:0010AEFC, 2 slots)
-class Unk_DllField_vtable_0010AEB8 : public Unk_DllField_vtable_0010AA50 {
+class Unk_DllField_vtable_0010AEB8 : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
 public:
     virtual ~Unk_DllField_vtable_0010AEB8();  // slots 0,1
     virtual void vf3();  // slot 3
@@ -25,7 +30,30 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
+    u32 m_50;  // +0x50, 2 fn
+    u32 m_54;  // +0x54, 2 fn
+    u8 m_58;  // +0x58, 2 fn
+    u8 unk_59[0x7];
+    void * m_60;  // +0x60, 2 fn
+    u32 m_64;  // +0x64, 1 fn
+    u32 m_68;  // +0x68, 1 fn
+    Unk_DllField_vtable_0010AEB8_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x4
+    u32 m_70;  // +0x70, 1 fn
+    u8 unk_74[0x14];
+    u32 m_88;  // +0x88, 1 fn
+    u32 m_8c;  // +0x8c, 1 fn
+    u32 m_90;  // +0x90, 1 fn
+    u32 m_94;  // +0x94, 1 fn
+    u32 m_98;  // +0x98, 2 fn
+    u32 m_9c;  // +0x9c, 1 fn
+    u8 m_a0;  // +0xa0, 1 fn
+    u8 unk_A1[0x1];
+    u8 m_a2;  // +0xa2, 1 fn
+    u8 unk_A3[0x1];
+    u8 m_a4;  // +0xa4, 2 fn
+    u8 m_a5;  // +0xa5, 2 fn
+    u8 m_a6;  // +0xa6, 2 fn
 };
 
-// 32-bit layout: at least 0x228 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xa7 bytes (highest member seen); allocation sites disagree or are absent
 #endif

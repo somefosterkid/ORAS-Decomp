@@ -4,18 +4,28 @@
 
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
+#include "DllField/Unk_DllField_vtable_0010ABCC.h"
 
 
 // module DllField; vtable of 5 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
 //   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
-// secondary vptr at +0x38 (vtable DllField:0010AFC0, 2 slots)
-class Unk_DllField_vtable_0010AFBC : public Unk_DllField_vtable_0010AA50 {
+class Unk_DllField_vtable_0010AFBC : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
 public:
     virtual ~Unk_DllField_vtable_0010AFBC();  // slots 0,1
     virtual void vf3();  // slot 3
+    u8 m_50;  // +0x50, 1 fn
+    u8 unk_51[0x7];
+    void * m_58;  // +0x58, 1 fn
+    u8 unk_5C[0x4];
+    u32 m_60;  // +0x60, 1 fn
+    u32 m_64;  // +0x64, 1 fn
+    u8 unk_68[0x28];
+    u32 m_90;  // +0x90, 1 fn
+    u8 unk_94[0x4];
+    u8 m_98;  // +0x98, 1 fn
 };
 
-// 32-bit layout: at least 0x228 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x99 bytes (highest member seen); allocation sites disagree or are absent
 #endif

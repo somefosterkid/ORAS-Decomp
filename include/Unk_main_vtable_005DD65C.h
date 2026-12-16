@@ -37,7 +37,8 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     Unk_main_vtable_005DD65C_Poly *m_4;  // +0x4, 6 fn, slots called 0x4,0x14
+    u8 unk_8[0x24];  // pad: the next base of a derived class starts at +0x2c
 };
 
-// 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -16,7 +16,8 @@ public:
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0xb4];
     u32 m_c0;  // +0xc0, 1 fn
+    u8 unk_C4[0x18];  // pad: the next base of a derived class starts at +0xdc
 };
 
-// 32-bit layout: at least 0xc4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xdc bytes (highest member seen); allocation sites disagree or are absent
 #endif

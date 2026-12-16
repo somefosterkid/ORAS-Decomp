@@ -27,9 +27,7 @@ public:
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
-    u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x14];
+    u8 unk_1C[0x4];
     Unk_DllWazaOboe_vtable_000079AC_Poly *m_20;  // +0x20, 3 fn, slots called 0x8
     u8 unk_24[0x4];
     u32 m_28;  // +0x28, 2 fn
