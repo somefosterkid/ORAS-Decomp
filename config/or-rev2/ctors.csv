@@ -1175,7 +1175,7 @@ DllShinkaDemo,00000B18,Unk_DllShinkaDemo_vtable_000042EC,000042EC,0,dtor,Unk_Dll
 DllShinkaDemo,00000B50,Unk_DllShinkaDemo_vtable_000042EC,000042EC,0,dtor,Unk_DllShinkaDemo_vtable_000042AC,00000B50
 DllShinkaDemo,00003AE8,Unk_DllShinkaDemo_vtable_000042EC,000042EC,0,dtor,,00003AE8
 DllShinkaDemo,00003B20,Unk_DllShinkaDemo_vtable_000042EC,000042EC,0,dtor,,00003B20
-DllSkyTrip,000018E4,Unk_DllSkyTrip_vtable_0000DFCC,0000DFCC,0,ctor,,000018E4
+DllSkyTrip,000016FC,Unk_DllSkyTrip_vtable_0000DFCC,0000DFCC,0,ctor,,000016FC
 DllSkyTrip,00008458,Unk_DllSkyTrip_vtable_0000DF10,0000DF10,0,dtor,,00008458
 DllSkyTrip,0000BF68,Unk_DllSkyTrip_vtable_0000DFEC,0000DFEC,0,dtor,Unk_DllSkyTrip_vtable_0000DFA0,0000BF68
 DllSkyTrip,0000C680,Unk_DllSkyTrip_vtable_0000DFCC,0000DFCC,0,dtor,,0000C680
@@ -1581,7 +1581,7 @@ code.bin,0010B3F0,Unk_main_vtable_005DF62C,005DF43C,0,ctor,,0010B550
 code.bin,0010BD98,Unk_main_vtable_005DFBE4,005DF9F4,0,ctor,,0010BEF8
 code.bin,0010BEB0,Unk_main_vtable_005D4D04,005D4B14,0,ctor,,0010BF5C
 code.bin,0010C41C,Unk_main_vtable_005DFE5C,005DFC6C,0,ctor,,0010C4C8
-code.bin,0010C73C,Unk_main_vtable_005DFF50,005DFD60,0,ctor,,0010C734
+code.bin,0010C710,Unk_main_vtable_005DFF50,005DFD60,0,ctor,,0010C708
 code.bin,0010CA48,Unk_main_vtable_005E02A4,005E00B4,0,ctor,,0010CA40
 code.bin,0010CACC,Unk_main_vtable_005E03F4,005E0204,0,ctor,,0010CAC4
 code.bin,0010D5B4,Unk_main_vtable_005E0F10,005E0D20,0,ctor,,0010D5AC
@@ -1653,7 +1653,7 @@ code.bin,00137768,Unk_main_vtable_005DD964,005DD774,0,ctor,,00137D54
 code.bin,00137768,Unk_main_vtable_005DE33C,005DE14C,0,ctor,,00137D54
 code.bin,0013B0F8,Unk_main_vtable_005D888C,005D869C,0,ctor,,0013B6E4
 code.bin,0013E5E0,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0013EBCC
-code.bin,001438EC,Unk_main_vtable_005D4CA4,005D4AB4,0,ctor,,00143EF8
+code.bin,001438A8,Unk_main_vtable_005D4CA4,005D4AB4,0,ctor,,00143E94
 code.bin,00146404,Unk_main_vtable_005D4D4C,005887AC,0,ctor,,0014643C
 code.bin,00146974,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,001469AC
 code.bin,00146AB4,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00146AEC
@@ -2544,7 +2544,7 @@ code.bin,0027B8A0,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0027BA8C
 code.bin,0027B8A0,Unk_main_vtable_005D66D0,005D64E0,0,ctor,,0027BA8C
 code.bin,0027BCF0,Unk_main_vtable_005D66D0,005D64E0,0,ctor,,0027BEDC
 code.bin,0027C088,Unk_main_vtable_005D66D0,005D64E0,0,ctor,,0027C274
-code.bin,0027C5A4,Unk_main_vtable_005DA7C0,005DA5D0,0,ctor,,0027C790
+code.bin,0027C2EC,Unk_main_vtable_005DA7C0,005DA5D0,0,ctor,,0027C4D8
 code.bin,0027C810,Unk_main_vtable_005D8AFC,005D890C,0,ctor,,0027C9FC
 code.bin,0027C844,Unk_main_vtable_005D8AFC,005D890C,0,dtor,,0027CA30
 code.bin,0027C854,Unk_main_vtable_005D8AFC,005D890C,0,dtor,,0027CA40
@@ -2584,7 +2584,7 @@ code.bin,0027FF16,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00280102
 code.bin,0027FF80,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0028016C
 code.bin,002800D8,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,002802C4
 code.bin,00280208,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,002803F4
-code.bin,00280614,Unk_main_vtable_005D6EF8,005D6D08,0,ctor,,00280800
+code.bin,00280378,Unk_main_vtable_005D6EF8,005D6D08,0,ctor,,00280564
 code.bin,00280AF8,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00280CE4
 code.bin,00280C38,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00280E24
 code.bin,00280DA4,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00280F90
@@ -2592,8 +2592,8 @@ code.bin,00280F44,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00281130
 code.bin,00281064,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00281250
 code.bin,0028118C,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00281378
 code.bin,002812C4,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,002814B0
-code.bin,002817B4,Unk_main_vtable_005D7668,005D7478,0,ctor,,002819A0
-code.bin,002817B4,Unk_main_vtable_005DA320,005DA130,0,ctor,,002819A0
+code.bin,00281404,Unk_main_vtable_005D7668,005D7478,0,ctor,,002815F0
+code.bin,00281404,Unk_main_vtable_005DA320,005DA130,0,ctor,,002815F0
 code.bin,0028211C,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00282308
 code.bin,00282270,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0028245C
 code.bin,002823F4,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,002825E0
@@ -3052,8 +3052,8 @@ code.bin,00300BB0,Unk_main_vtable_005DB91C,005DB72C,0,dtor,,00300DC0
 code.bin,003021D8,Unk_main_vtable_005DB940,005DB750,0,ctor,,0030203C
 code.bin,00302914,Unk_main_vtable_005DB940,005DB750,0,dtor,,00302BC0
 code.bin,003029B8,Unk_main_vtable_005DB940,005DB750,0,dtor,,00302C64
-code.bin,00302A94,Unk_main_vtable_005DBD40,005DBB50,0,ctor,,00302D40
-code.bin,00302A94,Unk_main_vtable_005DB46C,005DB27C,0,ctor,,00302D40
+code.bin,00302A30,Unk_main_vtable_005DBD40,005DBB50,0,ctor,,00302CDC
+code.bin,00302A30,Unk_main_vtable_005DB46C,005DB27C,0,ctor,,00302CDC
 code.bin,00302B24,Unk_main_vtable_005DBD40,005DBB50,0,ctor,,00302DD0
 code.bin,00302B24,Unk_main_vtable_005DB46C,005DB27C,0,ctor,,00302DD0
 code.bin,003047C8,Unk_main_vtable_005DB990,005DB7A0,0,ctor,,00304AA0
@@ -3480,7 +3480,7 @@ code.bin,003B025C,Unk_main_vtable_005DE7DC,005DE5EC,0,dtor,,003B04E8
 code.bin,003B0300,Unk_main_vtable_005DE7DC,005DE5EC,0,dtor,,003B058C
 code.bin,003B0520,Unk_main_vtable_005DE7EC,005DE5FC,0,ctor,,003B07AC
 code.bin,003B0538,Unk_main_vtable_005DE7EC,005DE5FC,0,dtor,,003B07C4
-code.bin,003B0574,Unk_main_vtable_005DE7EC,005DE5FC,0,ctor,,003B0800
+code.bin,003B0570,Unk_main_vtable_005DE7EC,005DE5FC,0,ctor,,003B07FC
 code.bin,003B06F4,Unk_main_vtable_005DE80C,005DE61C,0,dtor,,003B0980
 code.bin,003B071C,Unk_main_vtable_005DE80C,005DE61C,0,dtor,,003B09A8
 code.bin,003B09F8,Unk_main_vtable_005DE81C,005DE62C,0,dtor,,003B0C84
@@ -3994,10 +3994,10 @@ code.bin,0052FD40,Unk_main_vtable_005D6184,005D5F94,0,dtor,Unk_main_vtable_005D7
 code.bin,0052FE92,Unk_main_vtable_005D6184,005D5F94,0,ctor,,00530092
 code.bin,005300BC,Unk_main_vtable_005D6374,005D6184,0,ctor,,005302BC
 code.bin,005300BC,Unk_main_vtable_005D6184,005D5F94,0,ctor,,005302BC
-code.bin,00530514,Unk_main_vtable_005D6374,005D6184,0,ctor,,00530714
-code.bin,00530514,Unk_main_vtable_005D6184,005D5F94,0,ctor,,00530714
-code.bin,00530600,Unk_main_vtable_005D6374,005D6184,0,ctor,,00530800
-code.bin,00530600,Unk_main_vtable_005D6184,005D5F94,0,ctor,,00530800
+code.bin,005304E4,Unk_main_vtable_005D6374,005D6184,0,ctor,,005306E4
+code.bin,005304E4,Unk_main_vtable_005D6184,005D5F94,0,ctor,,005306E4
+code.bin,005305E4,Unk_main_vtable_005D6374,005D6184,0,ctor,,005307E4
+code.bin,005305E4,Unk_main_vtable_005D6184,005D5F94,0,ctor,,005307E4
 code.bin,00530764,Unk_main_vtable_005D6470,005D6280,0,ctor,,00530964
 code.bin,00530764,Unk_main_vtable_005D82A8,005D80B8,0,ctor,,00530964
 code.bin,00530A28,Unk_main_vtable_005D6470,005D6280,0,ctor,,00530C28
