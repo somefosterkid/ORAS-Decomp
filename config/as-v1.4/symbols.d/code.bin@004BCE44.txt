@@ -2,5 +2,8 @@
 _ZN24Unk_main_vtable_005DD2F812sub_004C5F58Ev = code.bin:0x004C5F58
 _Z12sub_004C98CCjjj = code.bin:0x004C98CC
 _Z14Btl_Count4D19B8j = code.bin:0x004D19B8
+_Z12sub_004D2D20P24Unk_main_vtable_005DE8D4S0_ = code.bin:0x004D2D20
+_Z12sub_004D2D6CP24Unk_main_vtable_005DE8D4 = code.bin:0x004D2D6C
+_Z12sub_004D2E1CP24Unk_main_vtable_005DE8D4 = code.bin:0x004D2E1C
 _Z12sub_004D3024P24Unk_main_vtable_005DE8D4j = code.bin:0x004D3024
 _Z12sub_004D3078P24Unk_main_vtable_005DE8D4 = code.bin:0x004D3078

@@ -53,3 +53,30 @@ void Unk_003B62C8::sub_003B62D0(u32 a, u32 b) {
     }
     sub_0014EA9C(0, 0, 0);
 }
+
+//! 0x003B6484 Unk_003B62C8::sub_003B6484
+bool Unk_003B62C8::sub_003B6484() {
+    bool changed = false;
+    if (!sub_00168750(3)) {
+        u8 count = m_18;
+        u8 i = 0;
+        while (i < count) {
+            Unk_main_vtable_005DE8D4* cur = m_readers[i];
+            Unk_main_vtable_005DE8D4* prev = i != 0 ? m_readers[i - 1] : 0;
+            Unk_main_vtable_005DE8D4* next = i < count - 1 ? m_readers[i + 1] : 0;
+            if (sub_004D2D6C(cur)) {
+                if (prev != 0 && !sub_004D2E1C(prev)) {
+                    sub_004D2D20(cur, prev);
+                    changed = true;
+                }
+                if (next != 0 && !sub_004D2E1C(next)) {
+                    sub_004D2D20(cur, next);
+                    changed = true;
+                    i++;
+                }
+            }
+            i++;
+        }
+    }
+    return changed;
+}

@@ -9,6 +9,7 @@ _ZN24Unk_main_vtable_005DE8D4C1EPv = code.bin:0x003B59E4
 _ZN24Unk_main_vtable_005DE8D4C2EPv = code.bin:0x003B59E4
 _ZN20Unk_main_Sub003B68C0D1Ev = code.bin:0x003B68C0
 _ZN21Unk_main_Sub003B68C0D1Ev = code.bin:0x003B68C0
+_Z12sub_003B6E34v = code.bin:0x003B6E34
 _ZN22Unk_main_Sub003B8330D1Ev = code.bin:0x003B8330
 _ZN22Unk_main_Sub003B8330D2Ev = code.bin:0x003B8330
 _ZN22Unk_main_Base003BD3B0D1Ev = code.bin:0x003BD3B0
