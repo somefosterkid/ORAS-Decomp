@@ -8,15 +8,22 @@
 // module code.bin; vtable of 6 slots
 // RTTI: (long name, see classgraph.json)
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+struct Unk_main_vtable_005DF510_Ctx {
+    u8 pad_0[0x18];
+    void *m_18;
+    u8 pad_1c[0x2c];
+    void *m_48;
+};
+
 class Unk_main_vtable_005DF510 {
 public:
     virtual ~Unk_main_vtable_005DF510();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual u32 vf4(Unk_main_vtable_005DF510_Ctx *ctx);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
     u8 unk_4[0x14];
-    u32 m_18;  // +0x18, 1 fn
+    void *m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
 };
 
