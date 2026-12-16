@@ -39,8 +39,3 @@ inline void Unk_main_vtable_005E0504::Reset()
 void sub_00134924(u32* a, void* b, void** c);
 
 // D0 (0x004408B0): pool-load/push scheduling differs, not reproduced
-//! 0x004408E0 24Unk_main_vtable_005E03F4D1Ev
-Unk_main_vtable_005E03F4::~Unk_main_vtable_005E03F4()
-{
-    sub_00134924(&m_8, m_c, &m_c);
-}
