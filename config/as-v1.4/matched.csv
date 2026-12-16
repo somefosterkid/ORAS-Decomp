@@ -7021,6 +7021,7 @@ where,symbol,source,key
 0x004C4710,sub_main_004C4710,src/main/landlint/main_004C4710.cpp,b73bcb234dab6718
 0x004C4748,sub_main_004C4748,src/main/autoport/main_004C4748.cpp,bd6880b7084c90b4
 0x004C4824,sub_main_004C4824,src/main/autoport/main_004C4824.cpp,5788fc4feae4b64e
+0x004C4920,sub_main_004C4920,src/main/autoport/main_004C4920.cpp,6883c7bde7d2c9ba
 0x004C497C,sub_main_004C497C,src/main/landlint/main_004C497C.cpp,13329d27baae12cc
 0x004C49B4,sub_004C49B4,src/main/generated/tiny_005.cpp,ad7716afb9fb22ea
 0x004C49C4,sub_004C49C4,src/main/generated/tiny_005.cpp,06bf08a399f85da8
