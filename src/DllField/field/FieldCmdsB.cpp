@@ -188,7 +188,7 @@ u32 f_DllField_0005A520(void* self, u32* args)
 }
 
 bool sub_0016B670(void* o);
-void sub_0014D580(void* o, u32 a);
+#include "proto/sub_0014D580.h"
 void sub_0011DA9C(void* o, u32 a, u32 b);
 #include "proto/sub_0011DA70.h"
 

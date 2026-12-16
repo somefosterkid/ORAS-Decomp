@@ -61,7 +61,7 @@ struct Unk_DllPCMenu_Args {
 struct Unk_DllPCMenu_WorkData {
     u32 m_0;
     Unk_DllPCMenu_Source* m_source;
-    u32 m_8;
+    void* m_8;  // what sub_0010E080 returns
     u8 m_c;
     u8 m_d;
     u8 m_e;
@@ -78,7 +78,7 @@ struct Unk_DllPCMenu_Work {
     Unk_main_vtable_005DD490 m_2c;
 };
 
-extern "C" u32 sub_0010E080();
+#include "proto/sub_0010E080.h"
 #include "proto/sub_0012FE90.h"
 u8 sub_004EBB50(u8* a, u32 b);
 u8 sub_00462F20(u8* a, u32 b);

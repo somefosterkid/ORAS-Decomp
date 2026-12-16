@@ -10,7 +10,7 @@ void sub_003AA244(void* value);
 void sub_003630E8(u32 a, u32 b, u32 c);
 void sub_00364FF4(u32 a, u32 b);
 void sub_0035E380(void* value);
-void* sub_0010E080();
+#include "proto/sub_0010E080.h"
 #include "proto/sub_0010E060.h"
 
 

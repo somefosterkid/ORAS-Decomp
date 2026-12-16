@@ -8,7 +8,7 @@ int sub_001256F4();
 void f_DllField_00012014(void* p);
 int f_DllField_00070880(FieldGuard* self);
 int sub_0012FAD8(void* mgr, int id);
-void sub_0014D580(void* mgr, int id);
+#include "proto/sub_0014D580.h"
 
 // unmatched (sched: game loads vtable before zeroing arg, pushes r4-r6) f_DllField_000B1B34
 void f_DllField_000B1B34(FieldSinkOwner* self)

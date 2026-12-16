@@ -31,7 +31,7 @@ struct PokeListCursor {
 
 // code.bin / DllPokeList functions the cursor calls
 u32 sub_004C6564(PokeListCursor *a0);
-Unk_KgSlotSet *sub_004C6594(u8 *a0, u32 a1);
+#include "proto/sub_004C6594.h"
 void *sub_004C6588(Unk_sub_004C6588_Arg0 *a0);
 u32 f_DllPokeList_00007D48(PokeListPageState *a0, s32 a1);
 Unk_main_vtable_005DE8D4 *sub_DllPokeList_00007D08(PokeListPageState *a0, u32 a1, u32 a2);
