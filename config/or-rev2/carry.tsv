@@ -46,7 +46,7 @@ DllGameSync	47	47	1208	0	0	0	0
 DllGift	51	51	928	0	0	0	0
 DllGts	281	281	9008	0	0	0	0
 DllHeading	29	29	1672	0	0	0	0
-DllHologramMail	154	154	4652	0	0	0	0
+DllHologramMail	155	155	4940	0	0	0	0
 DllKawaigari	169	169	8024	0	0	0	0
 DllKawaigariArrange	18	18	1672	0	0	0	0
 DllLangSelect	13	13	744	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	45	45	1844	0	0	0	0
 DllWazaOmoidashi	46	46	1356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9163	9139	277592	0	24	0	0
+code.bin	9165	9141	278136	0	24	0	0
