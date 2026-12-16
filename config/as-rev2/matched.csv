@@ -3565,6 +3565,7 @@ where,symbol,source,key
 0x00394860,_ZN3gfl3grp3g3d5Scene14NotifyCallbackEv,src/main/gfl/grp/g3d/Scene.cpp,414defc2e00a3eae
 0x00394A90,sub_00394A90,src/main/generated/family_004.cpp,0b320a1fd905ce84
 0x00394B1C,sub_00394B1C,src/main/generated/tiny_002.cpp,7cf7fa910f3cb60d
+0x00394B20,sub_00394B20,src/main/unsorted/sub_00394B20.cpp,a28e034a999bf8c1
 0x00395D98,sub_00395D98,src/main/generated/tiny_002.cpp,318fd771f34bee00
 0x00395EFC,sub_00395EFC,src/main/generated/tiny_002.cpp,9298fdd3a334c2ed
 0x00395F70,_ZN24Unk_main_vtable_005DDFBCD0Ev,src/main/unsorted/Unk_main_vtable_005DDFBC.cpp,c75eb5e5efb36b22
@@ -5184,6 +5185,7 @@ where,symbol,source,key
 0x00442304,Unk_main_vtable_005E04F4D0Ev,src/main/unsorted/Structors.cpp,c17ecc53eaa3f518
 0x00442314,Unk_main_vtable_005E04F4D2Ev,src/main/unsorted/Structors.cpp,0b1577eb850a842e
 0x00442468,_ZN6netapp11EntryHolder13MarkItemFlagsEPh,src/main/netapp/NetAppMisc.cpp,e36cf461a61b0200
+0x00442628,_ZN6netapp4http13NexHttpClient10OnResponseEPNS0_15NexHttpResponseE,src/main/netapp/NexHttpResponse.cpp,0b8d5d5a09e9e265
 0x00442738,_ZN6netapp4http13NexHttpClient11AddListenerEPNS0_15NexHttpListenerE,src/main/netapp/NexHttpClient.cpp,f2c852cd3fea5da3
 0x004427AC,_ZN6netapp4http13NexHttpClient14RemoveListenerEPNS0_15NexHttpListenerE,src/main/netapp/NexHttpClient.cpp,4f42316e912964d0
 0x00442A4C,24Unk_main_vtable_005E0504C1Ev,src/main/generated/dtors_001.cpp,1c6c8e0378aedad8
