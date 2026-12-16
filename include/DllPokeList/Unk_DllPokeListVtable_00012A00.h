@@ -20,7 +20,8 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x8];
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
 };
 

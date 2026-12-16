@@ -31,9 +31,12 @@ public:
     u8 m_24;  // +0x24, 2 fn
     u8 unk_25[0x3];
     u32 m_28;  // +0x28, 2 fn
-    u8 unk_2C[0x14];
+    u8 m_2c;  // +0x2c, 3 fn
+    u8 unk_2D[0xf];
+    u32 m_3c;  // +0x3c, 2 fn
     u32 m_40;  // +0x40, 1 fn
-    u8 unk_44[0x8];
+    u32 m_44;  // +0x44, 2 fn
+    void * m_48;  // +0x48, 1 fn
     void * m_4c;  // +0x4c, 1 fn
     void * m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn

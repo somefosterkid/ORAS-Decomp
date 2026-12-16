@@ -34,7 +34,8 @@ public:
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
     virtual void vf22();  // slot 22
-    u8 unk_4[0x8];
+    u32 m_4;  // +0x4, 11 fn
+    u32 m_8;  // +0x8, 9 fn
     s8 m_c;  // +0xc, 1 fn
 };
 

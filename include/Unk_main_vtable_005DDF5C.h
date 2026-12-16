@@ -55,7 +55,11 @@ public:
     u32 m_84;  // +0x84, 3 fn
     u32 m_88;  // +0x88, 3 fn
     Unk_main_vtable_005DDF5C_Poly *m_8c;  // +0x8c, 3 fn, slots called 0x4
-    u8 unk_90[0x174];
+    u8 unk_90[0x14];
+    f32 m_a4;  // +0xa4, 5 fn
+    f32 m_a8;  // +0xa8, 5 fn
+    u32 m_ac;  // +0xac, 5 fn
+    u8 unk_B0[0x154];
 };
 
 // allocated with size 0x204 at 1 constructor call site(s) (32-bit layout)
