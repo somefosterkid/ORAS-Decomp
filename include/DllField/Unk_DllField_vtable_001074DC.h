@@ -3,7 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001074DC_H
 
 #include "types.h"
+#include "Unk_Words.h"
 
+
+struct Unk_DllField_vtable_001074DC_Pair {
+    Unk_Words<8> a;
+    Unk_Words<4> b;
+};
 
 // module DllField; vtable of 72 slots
 class Unk_DllField_vtable_001074DC {
@@ -22,7 +28,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
-    virtual void vf15(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 15 (parameters: lower bound from code)
+    virtual bool vf15(Unk_DllField_vtable_001074DC_Pair* out);  // slot 15 (parameters: lower bound from code)
     virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
     virtual void vf17();  // slot 17
     virtual void vf18(u32 a1);  // slot 18 (parameters: lower bound from code)
@@ -109,18 +115,8 @@ public:
     u32 m_78;  // +0x78, 1 fn
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
-    u32 m_84;  // +0x84, 3 fn
-    f32 m_88;  // +0x88, 2 fn
-    f32 m_8c;  // +0x8c, 2 fn
-    u32 m_90;  // +0x90, 2 fn
-    f32 m_94;  // +0x94, 2 fn
-    u32 m_98;  // +0x98, 3 fn
-    f32 m_9c;  // +0x9c, 2 fn
-    u32 m_a0;  // +0xa0, 2 fn
-    f32 m_a4;  // +0xa4, 2 fn
-    f32 m_a8;  // +0xa8, 2 fn
-    void * m_ac;  // +0xac, 4 fn
-    u32 m_b0;  // +0xb0, 2 fn
+    Unk_Words<8> m_84;  // +0x84
+    Unk_Words<4> m_a4;  // +0xa4
     u8 unk_B4[0x1c];
     u32 m_d0;  // +0xd0, 1 fn
     u8 unk_D4[0x10];

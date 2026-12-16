@@ -1,16 +1,16 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
-#ifndef INCLUDE_UNK_MAIN_VTABLE_005DECBC_H
-#define INCLUDE_UNK_MAIN_VTABLE_005DECBC_H
-
+#pragma once
 #include "types.h"
+#include "Unk_main_OwnedArray.h"
+#include "Unk_main_vtable_005DE954.h"
 
-
-// module code.bin; vtable of 2 slots
-class Unk_main_vtable_005DECBC {
-public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+// A derived class that registers itself as the current instance and owns one object kept in
+// the same global record. Names are guesses; only the offsets are the game's.
+struct Unk_main_Instance0062B52C {
+    Unk_main_Owned* m_owned;
+    void* m_current;
 };
+extern Unk_main_Instance0062B52C g_Unk_main_Instance0062B52C;
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
-#endif
+struct Unk_main_vtable_005DECBC : Unk_main_Base_003BD3B0 {
+    virtual ~Unk_main_vtable_005DECBC();
+};
