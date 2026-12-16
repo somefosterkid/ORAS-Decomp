@@ -5362,6 +5362,7 @@ where,symbol,source,key
 0x00461B88,sub_00461B88,src/main/unsorted/sub_00461B88.cpp,0cec6873cbcf66ef
 0x00461B94,sub_00461B94,src/main/generated/tiny_004.cpp,85ba466841ef62a0
 0x00461B98,sub_00461B98,src/main/generated/tiny_004.cpp,d4654ac750961a57
+0x00461B9C,Unk_main_FlagOwner::SetFlag,src/main/unsorted/Unk_main_FlagOwner.cpp,ac8adfc685715d45
 0x00461E94,sub_00461E94,src/main/generated/tiny_004.cpp,ed128df843133b5b
 0x00461ED4,sub_00461ED4,src/main/unsorted/sub_00461ED4.cpp,bb4eebca6ff34760
 0x00461F28,sub_00461F28,src/main/unsorted/sub_00461F28.cpp,dfa679088087c8dd
