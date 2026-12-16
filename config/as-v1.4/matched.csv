@@ -3189,6 +3189,7 @@ where,symbol,source,key
 0x0033DCAC,sub_0033DCAC,src/main/generated/tiny_002.cpp,bac050c3f967b9df
 0x0033DE24,sub_0033DE24,src/main/generated/tiny_002.cpp,6757c40669834087
 0x0033E088,_ZN24Unk_main_vtable_005DCC408ReleaseAEv,src/main/landlint/main_0033E088.cpp,e2f0757d64b9344d
+0x0033E2D8,Unk_main_vtable_005DCC40::~Unk_main_vtable_005DCC40@D1,src/main/unsorted/Unk_main_vtable_005DCC40.cpp,dffc04f92d6094cf
 0x0033E31C,sub_0033E31C,src/main/unsorted/sub_0033E31C.cpp,05bebbe41cc43236
 0x0033E324,sub_main_0033E324,src/main/landlint/main_0033E324.cpp,c5b0bb1891e5db62
 0x0033E350,sub_main_0033E350,src/main/landlint/main_0033E350.cpp,bcd4bf4f114a2613
