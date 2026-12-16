@@ -1,5 +1,6 @@
 //@flags: fpreg
 #include "DllField/Unk_DllField_Zone7.h"
+#include "proto/sub_00361A10.h"
 
 bool sub_001760D4(const void* a, const void* b);
 
@@ -35,7 +36,6 @@ bool Unk_DllField_Fld7::f_DllField_0000E0D4(const void* key, u8* out)
 
 extern "C" u32 data_DllField_000FD738[3];
 extern "C" Unk_DllField_Tail7 data_DllField_0014244C;
-void sub_00361A10(void* a, void* b, u32 c, u32 d);
 
 static void G6H_D704_346(Unk_DllField_Slot7* s);
 //! DllField:0x0000D704 Unk_DllField_Host7::f_DllField_0000D704

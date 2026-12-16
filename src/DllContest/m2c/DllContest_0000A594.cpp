@@ -1,5 +1,6 @@
 //! DllContest:0x0000A594 sub_DllContest_0000A594
 #include "types.h"
+#include "proto/sub_DllContest_000004C8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllContest_00000320(...);
 extern "C" s32 sub_DllContest_00000328(...);
-extern "C" f32 sub_DllContest_000004C8(s32, s32);
 extern "C" s32 sub_DllContest_000004D0(...);
 
 

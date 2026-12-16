@@ -1,14 +1,14 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_DllField_00000DF0.h"
+#include "proto/sub_DllField_00000418.h"
 #include "proto/sub_DllField_00001380.h"
 #include "proto/sub_DllField_00000D98.h"
 #include "DllField/Unk_DllField_vtable_00107464.h"
 #include "DllField/GameEventContext.h"
 
-extern "C" s32 sub_DllField_00000418(u8*);
 extern "C" s32 sub_DllField_00000BD0(void*);
 extern "C" s32 sub_DllField_00000C30(void*);
-extern "C" s32 sub_DllField_00000DF0(void*);
 extern "C" s32 sub_DllField_00001370(void*, void*, s32, s32);
 extern "C" s32 sub_DllField_00001378(void*, float*);
 extern "C" void* sub_DllField_0008AED4(s32, s32);

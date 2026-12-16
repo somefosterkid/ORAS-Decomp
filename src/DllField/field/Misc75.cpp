@@ -1,4 +1,6 @@
 #include "DllField/Unk_Field75.h"
+#include "proto/sub_003560F0.h"
+#include "proto/sub_001EEFB4.h"
 
 extern "C" void sub_003F1840(u32 v);
 extern "C" u32 f_DllField_000C6270(void* p);
@@ -45,8 +47,6 @@ bool Unk_Field75Hold5CC::Check()
 }
 
 extern "C" u32 sub_0010E060(void* p);
-extern "C" u32 sub_003560F0(void* p);
-extern "C" u32 sub_001EEFB4(void* p);
 extern "C" u32 sub_004C7224(u32 key, void* p);
 
 //! DllField:0x000A7FB8 f_DllField_000A7FB8

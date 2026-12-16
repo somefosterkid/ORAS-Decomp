@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "DllField/Unk_DllField_vtable_001074DC.h"
+#include "proto/sub_0039AE98.h"
 
 void f_DllField_00089650(void* o);
-void sub_0039AE98(void* o);
 
 //! DllField:0x0008961C Unk_DllField_vtable_001074DC::vf5
 void Unk_DllField_vtable_001074DC::vf5()

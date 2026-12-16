@@ -1,4 +1,4 @@
-// the one declaration of sub_DllBattlePartySelect_00000210 (g6t233 varext: 1 call sites agree on 4 arguments, paramcount.json)
+// the one declaration of sub_DllBattlePartySelect_00000210 (g6t257 protofix --address DllBattlePartySelect:00000210)
 #ifndef INCLUDE_PROTO_SUB_DLLBATTLEPARTYSELECT_00000210_H
 #define INCLUDE_PROTO_SUB_DLLBATTLEPARTYSELECT_00000210_H
 

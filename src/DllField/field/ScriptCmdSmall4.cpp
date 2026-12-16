@@ -1,4 +1,5 @@
 #include "DllField/Unk_FieldScript.h"
+#include "proto/sub_001E7680.h"
 #include "proto/sub_DllField_00000330.h"
 #include "DllField/FieldScriptArgs.h"
 struct Unk_F36Sys3;
@@ -55,7 +56,6 @@ s32 sub_003D2E48(Unk_FSWorldRef* r, s32 a, u16 b);
 u32 sub_00459C40(Unk_FSPart* p, void* heap);
 void sub_005062CC(Unk_FSSys* s, void* a, void* cb, u32 b, u32 c);
 void sub_00400294(Unk_FSSys* s);
-void sub_001E7680(void* obj, u32 v, void* heap);
 void* sub_0012BCA4(s32 id);
 Unk_FSSys* sub_003FE92C();
 

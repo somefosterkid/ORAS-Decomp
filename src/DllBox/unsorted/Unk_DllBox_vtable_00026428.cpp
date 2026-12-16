@@ -1,6 +1,6 @@
 #include "DllBox/Unk_DllBox_vtable_00026428.h"
+#include "proto/f_DllBox_00000298.h"
 
-void f_DllBox_00000298(void* allocation);
 
 //! DllBox:0x0001F5A8 Unk_DllBox_vtable_00026428D0Ev
 //! DllBox:0x0001F5E0 Unk_DllBox_vtable_00026428D2Ev

@@ -1,4 +1,4 @@
-// the one declaration of sub_DllField_0006D1EC (g6t233 varext: 1 call sites agree on 4 arguments, paramcount.json)
+// the one declaration of sub_DllField_0006D1EC (g6t257 protofix --address DllField:0006D1EC)
 #ifndef INCLUDE_PROTO_SUB_DLLFIELD_0006D1EC_H
 #define INCLUDE_PROTO_SUB_DLLFIELD_0006D1EC_H
 

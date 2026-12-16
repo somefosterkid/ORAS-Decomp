@@ -10,7 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int _ZN25Unk_DllField_AA50Member08D1Ev(...);
 extern "C" int sub_DllField_00000808(...);
 extern "C" int sub_DllField_00000860(...);
-extern "C" int sub_DllField_00002770(...);
+extern "C" int f_DllField_00002770(...);
 extern "C" undefined4 sub_DllField_0004FB1C(void)
 
 {
@@ -19,7 +19,7 @@ extern "C" undefined4 sub_DllField_0004FB1C(void)
   
   sub_DllField_00000860(auStack_10);
   sub_DllField_00000808(auStack_10);
-  uVar1 = sub_DllField_00002770(auStack_10);
+  uVar1 = f_DllField_00002770(auStack_10);
   _ZN25Unk_DllField_AA50Member08D1Ev(auStack_10);
   return uVar1;
 }

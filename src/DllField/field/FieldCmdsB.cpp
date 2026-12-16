@@ -1,4 +1,6 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/f_DllField_00094DF0.h"
+#include "proto/sub_DllField_0006D1EC.h"
 #include "DllField/FieldCmdsB.h"
 #include "DllField/Unk_Sub14E380.h"
 Unk_Sub14E380* sub_0014E380();
@@ -7,7 +9,6 @@ void sub_00484018(void* o, u32 a);
 void sub_00483034(void* o, void* a, void* b);
 FieldCmdsBSvc* sub_0012BCA4(u32 a);
 void sub_0039C45C(void* o, u32 a);
-bool f_DllField_00094DF0(void* o);
 FieldCmdsBRes* f_DllField_0008C078(Unk_F57Mgr48* m);
 FieldCmdsBEnt* f_DllField_00080314(void* o, u32 id, u32* out, u32 z);
 void f_DllField_0008DC1C(void* o, u32 v);
@@ -142,7 +143,6 @@ u32 f_DllField_000585A4(void* self, u32* args)
 void sub_0041F2B0(void* o, u32 a, u32 b, u32 c);
 void sub_0041F064(void* o, u32 a, u32 b, u32 c, u32 d);
 extern "C" u32 data_DllField_000FAB48[4];
-void f_DllField_0006D1EC(FieldCmdsBLoop* o, u32 a, u32 b, u32 c);
 
 // not matched (scheduling of the prologue (mov ip,r2 first)): DllField:0x00069378 f_DllField_00069378
 u32 f_DllField_00069378(FieldCmdsBRec20* recs, u32 idx, u32 arg, u32 extra)
@@ -163,7 +163,7 @@ void f_DllField_0006A44C(FieldCmdsBLoop* self)
     self->m_b0 |= 0x1000;
     self->m_a0 = 0;
     for (u32 i = 0; i < 4; i++)
-        f_DllField_0006D1EC(self, self->m_74, data_DllField_000FAB48[i], 0);
+        sub_DllField_0006D1EC(self, self->m_74, data_DllField_000FAB48[i], 0);
     self->m_9c = 0;
 }
 

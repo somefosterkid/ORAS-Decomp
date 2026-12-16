@@ -12,7 +12,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllBattle_000001A8(...);
 extern "C" int sub_DllBattle_00000A30(...);
-extern "C" int sub_DllBattle_00063F7C(...);
+extern "C" int f_DllBattle_00063F7C(...);
 extern "C" void sub_DllBattle_0002BCA8(u8 *param_1,undefined4 param_2)
 {
   uint uVar1;
@@ -21,7 +21,7 @@ extern "C" void sub_DllBattle_0002BCA8(u8 *param_1,undefined4 param_2)
   int iVar4;
   int iVar5;
   
-  sub_DllBattle_00063F7C(*(Unk_f_DllBattle_00063F7C_Arg0 **)(param_1 + 0xc));
+  f_DllBattle_00063F7C(*(Unk_f_DllBattle_00063F7C_Arg0 **)(param_1 + 0xc));
   uVar1 = sub_DllBattle_0007A934(*(Unk_main_vtable_005DF560 **)(param_1 + 0xc),0xe);
   piVar2 = *(int **)(param_1 + 4);
   iVar3 = piVar2[0x78];

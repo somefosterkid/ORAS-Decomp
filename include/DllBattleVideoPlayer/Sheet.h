@@ -42,6 +42,6 @@ struct Unk_DllBattleVideoPlayer_Sheet {
     void InitA(u32 arg);
 };
 
-void f_DllBattleVideoPlayer_00006FF8(Unk_DllBattleVideoPlayer_Sheet* s, u32 arg);
+#include "proto/sub_DllBattleVideoPlayer_00006FF8.h"
 
 #endif

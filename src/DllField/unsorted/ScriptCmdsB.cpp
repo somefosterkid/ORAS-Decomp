@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/f_DllField_0007F49C.h"
 #include "DllField/FieldScriptArgs.h"
 #include "DllField/FieldScriptVm.h"
 #include "DllField/Unk_Sub14E380.h"
@@ -7,7 +8,6 @@ union F32Bits { f32 f; u32 u; };
 
 // Names of the callees and the exact signatures are guesses; the call shapes are the game's.
 extern f32 f_DllField_0007F694(void* vm, s16 id, u32 mode, u32 k, u32 z);
-extern u32 f_DllField_0007F49C(void* vm, s16 id, u32 mode, u32 k, u32 z);
 extern void sub_0011FB10(void* p, u32 a, u32 b);
 extern void sub_003FE528(void* p, u32 a, u32 b);
 extern void sub_0014EA9C(u32 a, u32 b, u32 c);

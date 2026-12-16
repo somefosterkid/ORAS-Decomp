@@ -13,7 +13,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_DllField_00001AF8(...);
+extern "C" s32 f_DllField_00001AF8(...);
 extern "C" s32 sub_DllField_00001B00(...);
 
 
@@ -28,9 +28,9 @@ extern "C" void sub_DllField_0002E324(Unk_sub_DllField_0002E324_Arg0 *arg0) {
         temp_r0->m_0->m_4(temp_r0);
         arg0->m_3c = 0;
     }
-    sub_DllField_00001AF8(&arg0->m_40);
-    sub_DllField_00001AF8(&arg0->m_50);
-    sub_DllField_00001AF8(&arg0->m_6c);
+    f_DllField_00001AF8(&arg0->m_40);
+    f_DllField_00001AF8(&arg0->m_50);
+    f_DllField_00001AF8(&arg0->m_6c);
     if (arg0->m_18 != 0) {
         sub_DllField_00001B00(arg0->m_18);
         _ZdlPv();

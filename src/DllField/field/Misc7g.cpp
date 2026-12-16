@@ -1,9 +1,9 @@
 #include "DllField/Unk_DllField_Zone7.h"
+#include "proto/sub_00361A10.h"
 
 extern "C" Unk_DllField_Rec16_7 data_DllField_000FD0D0[3][10];
 extern "C" u32 data_DllField_000FD2B0[8][3][10];
 extern "C" Unk_DllField_Rec20_7 data_DllField_000FD670[10];
-void sub_00361A10(void* a, u32 b, u32 c, u32 d);
 
 // not matched (98w: game spills v and 3 table ptrs to stack, 8 table bases derived from one pointer; permute no gain): DllField:0x0000DEE8 Unk_DllField_Loader7::f_DllField_0000DEE8
 void Unk_DllField_Loader7::f_DllField_0000DEE8()

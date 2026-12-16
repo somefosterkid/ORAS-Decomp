@@ -1,8 +1,8 @@
 #include "DllField/FieldDisposeOwner.h"
+#include "proto/f_DllField_00094DF0.h"
 
 FieldDisposeSys *sub_003FE92C();
 void sub_0012BCA4(u32);
-bool f_DllField_00094DF0(void *buffer);
 FieldDevPart *f_DllField_0008C078(FieldDevice *dev);
 void f_DllField_00090648(void *obj, u32 id, u32 value);
 

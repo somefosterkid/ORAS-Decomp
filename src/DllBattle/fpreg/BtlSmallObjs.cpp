@@ -2,8 +2,8 @@
 // built without --no_allow_fpreg_for_nonfpdata (tools/g6/flagprobe.py): moved from BtlSmallObjs.cpp
 
 #include "DllBattle/BtlSmallObjs.h"
+#include "proto/sub_00484D4C.h"
 u32 sub_0014EA9C(u32, u32, u32);
-Unk_DllBattle_Box84c* sub_00484D4C(Unk_DllBattle_Box84c*);
 void operator delete(void*);
 void Unk_DllBattle_Scale40::setScale(bool soften, f32 v) {
     if (soften) {

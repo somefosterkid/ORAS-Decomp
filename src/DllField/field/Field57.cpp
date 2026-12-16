@@ -1,4 +1,7 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_00139DA4.h"
+#include "proto/f_DllField_0007E1E0.h"
+#include "proto/f_DllField_0006CF78.h"
 #include "proto/sub_0011F074.h"
 
 void f_DllField_0001E38C(void* o, u8 a, u32 b);
@@ -8,7 +11,6 @@ void sub_0045A4C8(void* o, u16 a);
 u32 sub_0045AFAC(void* o, u8 a);
 void sub_004500C0(u32 a, u16 b, u8 c, u32 d, u32 e);
 void sub_003FB710(void* o, u32 a);
-void f_DllField_0007E1E0(void* o);
 void f_DllField_0007E630(void* o);
 
 // not matched (game keeps the zero in r1 and returns it): DllField:0x0005F054 f_DllField_0005F054
@@ -141,7 +143,6 @@ void Unk_F57Sub13A0::Clear()
 
 u32 sub_004EA6EC(void* o, u8 a, u8 b);
 void sub_0045E424(void* o, u16 a, u16 b);
-void sub_00139DA4(void* o);
 void sub_0014EA9C(u32 a, u32 b, u32 c);
 void f_DllField_0007E2C0(struct Unk_F57Obj174* o, u8 v);
 f32 sub_004DC984(void* o);
@@ -202,7 +203,6 @@ u32 f_DllUSSecretBase_0000EB04(void* p);
 void sub_001E7B54(void* o, u16 v);
 void sub_00450F3C(void* o, u32 a, u32 b);
 bool sub_0047CDB8(void* o);
-void f_DllField_0006CF78(Unk_F57Obj174* o, u32 a, u32 b, u32 c, u32 d);
 
 //! DllField:0x0005CC84 f_DllField_0005CC84
 u32 f_DllField_0005CC84(Unk_F57Self48* self)

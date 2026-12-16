@@ -1,4 +1,7 @@
 #include "DllField/FieldA6b.h"
+#include "proto/sub_003560F0.h"
+#include "proto/sub_001EEFB4.h"
+#include "proto/f_DllField_00086FA0.h"
 
 void* sub_00151D10(void* a, void* b);
 void* sub_0010E060(void* a);
@@ -71,10 +74,7 @@ u8 f_DllField_000CCF5C(FieldStep70* self)
 }
 // owned plain object
 
-int sub_003560F0(void* p);
-int sub_001EEFB4(void* p);
 int sub_004C7224(void* a, void* b);
-void f_DllField_00086FA0(FieldVec38* out, void* a, FieldSrc7C* b, int c);
 void sub_003F26B8(void* q, FieldVec38* v);
 void sub_003F3168(void* q);
 void f_DllField_000A320C(FieldQueue* q);

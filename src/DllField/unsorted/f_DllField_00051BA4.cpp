@@ -1,10 +1,10 @@
 #include "types.h"
+#include "proto/f_DllField_00002908.h"
 // DllField AMX handler
 #include "DllField/Unk_Ctx_00051BA4.h"
 extern Unk_Ctx_00051BA4* f_DllField_00001048();
 extern void* f_DllField_000004A8(void* owner);
 extern void* f_DllField_00000B20(void* p, u32 zero);
-extern u32 f_DllField_00002908(void* p, u32 zero);
 
 //! DllField:0x00051BA4 f_DllField_00051BA4
 u32 f_DllField_00051BA4(void* vm, u32* args) {

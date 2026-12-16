@@ -1,4 +1,7 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_00139DA4.h"
+#include "proto/sub_004028D0.h"
+#include "proto/sub_0034AF0C.h"
 #include "proto/sub_DllField_00000330.h"
 #include "proto/sub_0011F074.h"
 #include "DllField/FieldW73.h"
@@ -45,8 +48,6 @@ void f_DllField_0008AEB0(FieldVec4E4* o, const FieldBlk12* v)
     o->m_4e0 = 1;
     o->m_4e4 = *v;
 }
-
-u32 sub_0034AF0C(u32 v);
 void sub_004028D0(void* p);
 
 //! DllField:0x00092434 f_DllField_00092434
@@ -56,7 +57,6 @@ void f_DllField_00092434(FieldPtrChain24* o)
         sub_0034AF0C(o->m_24->m_04->m_10);
 }
 
-void sub_004028D0(void* p);
 
 // unmatched (r1/r2 swap for the constants): f_DllField_000983F0
 void f_DllField_000983F0(FieldFlag31* o)
@@ -144,7 +144,6 @@ bool f_DllField_00087EA8(FieldStep1C* o, u32 a, u32 b)
 FieldSys0C* sub_003FE92C();
 FieldObj90* sub_004E4600(FieldSys0C* s);
 void sub_003FE528(void* p, u32 a, u32 b);
-void sub_00139DA4(void* p);
 
 //! DllField:0x00096148 f_DllField_00096148
 void f_DllField_00096148(FieldFlagCmd* o)

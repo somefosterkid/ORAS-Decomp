@@ -10,7 +10,7 @@ void Unk_DllBattleVideoPlayer_Sheet::InitA(u32 arg) {
     if (p)
         p = sub_0034D4A8(p, m_items, m_itemCount, m_heap, 0, 1);
     m_table = (Unk_DllBattleVideoPlayer_SheetTable*)p;
-    f_DllBattleVideoPlayer_00006FF8(this, arg);
+    sub_DllBattleVideoPlayer_00006FF8(this, arg);
 }
 
 // 0x99B8 (sibling with 12 items and a clear loop) not matched: r4/r5 swap (this vs loop counter), 6 tries

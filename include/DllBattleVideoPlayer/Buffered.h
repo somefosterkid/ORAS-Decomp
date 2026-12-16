@@ -4,7 +4,7 @@
 #include "types.h"
 
 void f_DllBattleVideoPlayer_00000180(void* p);
-void f_DllBattleVideoPlayer_00000188(void* p);
+#include "proto/f_DllBattleVideoPlayer_00000188.h"
 
 // a buffer that owns its allocation
 struct Unk_DllBattleVideoPlayer_Buffer {

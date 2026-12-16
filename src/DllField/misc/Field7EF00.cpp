@@ -1,4 +1,5 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_0034AF0C.h"
 #include "proto/sub_DllField_00000330.h"
 
 
@@ -104,7 +105,6 @@ u32 sub_004CA86C(void* p);
 FieldSys0C* sub_003FE92C();
 void sub_001E40C4(void* p, u32 v);
 u32 sub_001E5180(void* p);
-u32 sub_0034AF0C(u32 v);
 
 // unmatched: f_DllField_0008A40C
 u8* f_DllField_0008A40C(FieldObj1C* o)

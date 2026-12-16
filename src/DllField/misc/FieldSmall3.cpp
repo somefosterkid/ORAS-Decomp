@@ -1,8 +1,8 @@
 #include "DllField/FieldSmall3.h"
+#include "proto/sub_004028D0.h"
 #include "proto/sub_DllField_00000330.h"
 
 void sub_003BF748(void* p, s32 a, s32 b);
-void sub_004028D0(void* p);
 
 // unmatched (r2/r3 temp order): f_DllField_000915B4
 void f_DllField_000915B4(FieldPair5* dst, const FieldPair5* src)
