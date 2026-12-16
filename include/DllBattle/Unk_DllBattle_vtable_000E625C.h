@@ -122,7 +122,8 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
         if (index < m_170) return m_160[index];
         return 0;
     }
-    u8 unk_174[0x10];  // typeinfer: highest offset the code touches
+    u8 unk_174[0xc];
+    u32 m_180;  // +0x180 (g6t204: from the per-function layouts)
 };
 
 void sub_0056DA8C(u32 target, const void* owner, void* area, float scale);
