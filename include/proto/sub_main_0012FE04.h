@@ -6,6 +6,6 @@
 
 struct Unk_main_CueReader;
 
-extern "C" boolsub_main_0012FE04(struct Unk_main_CueReader *r, u32 saved);
+extern "C" bool sub_main_0012FE04(struct Unk_main_CueReader *r, u32 saved);
 
 #endif

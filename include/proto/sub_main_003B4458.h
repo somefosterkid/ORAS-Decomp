@@ -6,6 +6,6 @@
 
 struct Unk_main_CueReader;
 
-extern "C" u32sub_main_003B4458(struct Unk_main_CueReader *r, u32 kind);
+extern "C" u32 sub_main_003B4458(struct Unk_main_CueReader *r, u32 kind);
 
 #endif
