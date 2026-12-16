@@ -6447,6 +6447,7 @@ where,symbol,source,key
 0x00480070,sub_00480070,src/main/generated/tiny_004.cpp,e7b7bdc5938457aa
 0x00480F14,_ZN29Unk_DllBattle_vtable_000E625C4vf64Ejj,src/main/unsorted/Unk_DllBattle_vtable_000E625C_slots.cpp,19459f4096b0be9e
 0x00481010,_ZN29Unk_DllBattle_vtable_000E625C4vf51Ejf,src/main/unsorted/Unk_DllBattle_vtable_000E625C_slots.cpp,c47a666f11f52b35
+0x00481140,sub_main_00481140,src/main/autoport/main_00481140.cpp,a0bc4e6294175433
 0x00482204,sub_00482204,src/main/unsorted/sub_00482204.cpp,08cc2b98ee621150
 0x0048220C,sub_0048220C,src/main/generated/tiny_004.cpp,86b7b0eb85e33ff4
 0x00482280,sub_00482280,src/DllBattle/unsorted/Unk_DllBattle_000E625C_Timer.cpp,08259ab185c7309b
