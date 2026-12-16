@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x0001DDC8 sub_DllField_0001DDC8
 #include "types.h"
+#include "proto/sub_DllField_00001038.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -87,7 +88,6 @@ extern "C" u8 **sub_DllField_00000FF0(...);
 extern "C" s32 sub_DllField_00001020(...);
 extern "C" s32 sub_DllField_00001028(...);
 extern "C" s32 sub_DllField_00001030(...);
-extern "C" s32 sub_DllField_00001038(...);
 extern "C" s32 sub_DllField_00001040(...);
 extern "C" s32 sub_DllField_0008B968(...);
 

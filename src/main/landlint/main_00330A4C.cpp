@@ -1,5 +1,6 @@
 //! 0x00330A4C sub_main_00330A4C
 #include "types.h"
+#include "proto/sub_main_0012403C.h"
 #include "main/sub_main_00146078.h"
 #include "main/sub_main_0032AF70.h"
 #include "main/sub_main_0033147C.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0012403C(...);
 
 
 

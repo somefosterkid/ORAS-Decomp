@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! 0x00382B08 sub_main_00382B08
 #include "types.h"
+#include "proto/sub_main_002FF220.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_002FF220(...);
 extern "C" s32 sub_main_004B9FBC(...);
 
 

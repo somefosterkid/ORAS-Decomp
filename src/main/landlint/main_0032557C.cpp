@@ -1,5 +1,6 @@
 //! 0x0032557C sub_main_0032557C
 #include "types.h"
+#include "proto/sub_main_00329EA4.h"
 #include "main/Unk_sub_main_0032557C_temp_r0_0.h"
 #include "main/Unk_sub_main_0032557C_temp_r0.h"
 #include "main/Unk_sub_main_0032557C_Arg0.h"
@@ -12,7 +13,6 @@ typedef unsigned long long u64;
 extern "C" s32 sub_main_00320AF0(...);
 extern "C" s32 sub_main_00320AFC(...);
 extern "C" s32 sub_main_00320B70(...);
-extern "C" s32 sub_main_00329EA4(...);
 
 
 

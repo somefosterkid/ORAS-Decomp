@@ -1,5 +1,6 @@
 //! 0x00337038 sub_main_00337038
 #include "types.h"
+#include "proto/sub_main_00336C2C.h"
 #include "main/Unk_sub_main_00337038_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -11,7 +12,6 @@ extern "C" s32 sub_main_00128318(...);
 extern "C" s32 sub_main_001366E8(...);
 extern "C" s32 sub_main_00160294(...);
 extern "C" s32 sub_main_0016035C(...);
-extern "C" s32 sub_main_00336C2C(...);
 extern "C" s32 sub_main_00336C50(...);
 
 

@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! 0x0033F7CC sub_main_0033F7CC
 #include "types.h"
+#include "proto/sub_main_00129108.h"
 #include "main/sub_main_0012BAEC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -84,7 +85,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 _ZN24Unk_main_vtable_005DD49012sub_00361208Ev(...);
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_main_00129108(...);
 
 
 
