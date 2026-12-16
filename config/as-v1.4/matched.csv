@@ -3800,6 +3800,7 @@ where,symbol,source,key
 0x003A3228,sub_003A3228,src/main/generated/tiny_003.cpp,cc7a643bd010ec4b
 0x003A323C,sub_main_003A323C,src/main/landlint/main_003A323C.cpp,260ecb8219943bc6
 0x003A34B8,sub_003A34B8,src/main/PairQueue.cpp,8a831ccb689d6b96
+0x003A378C,sub_main_003A378C,src/main/autoport/main_003A378C.cpp,a063472b8d47eed3
 0x003A3834,sub_003A3834,src/main/generated/tiny_003.cpp,2322f0c1df5c4112
 0x003A4734,sub_003A4734,src/main/generated/tiny_003.cpp,3a5d4153239aac12
 0x003A4738,sub_003A4738,src/main/generated/tiny_003.cpp,8e2fb37d714634a0
