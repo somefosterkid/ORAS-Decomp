@@ -92,6 +92,7 @@ public:
     bool Step7360(int *seq, const u32 *args);
     bool Step9ADC(int *seq, const u32 *args);
     bool StepF604(int *seq, const u32 *args);
+    bool StepF414(int *seq, const u32 *args);
     bool CmdSlotRaise6(u32 unused, const u32 *args);
     bool Step7608(int *seq, const u32 *args);
     bool Step10344(int *seq, const u32 *args);
