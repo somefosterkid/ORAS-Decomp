@@ -91,7 +91,7 @@ struct FieldRes;
 
 struct FieldResSlot
 {
-    u32 m_00;
+    FieldGameSys* m_00;
     FieldRes* m_04;
 };
 

@@ -55,6 +55,7 @@ struct FieldCmdOut
 };
 
 u32 f_DllField_00090648(FieldEvTable* t, u32 id, FieldGameSys* g);
+void f_DllField_00000BD0(FieldGameSys* g);
 u32 f_DllField_00081394(FieldCmdCtx* c, u32 a, u32 b, u32 d);
 
 u8 sub_004DC00C(FieldGameSys* g);
