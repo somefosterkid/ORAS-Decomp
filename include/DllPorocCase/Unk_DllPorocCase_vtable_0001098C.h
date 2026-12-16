@@ -3,6 +3,31 @@
 #define INCLUDE_UNK_DLLPOROCCASE_VTABLE_0001098C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DD490.h"
+#include "main/Unk_004C4E10.h"
+#include "main/Unk_004C4E08.h"
+#include "main/Unk_004C4D44.h"
+#include "DllNumberInput/Unk_DllNumberInputVtable_00002570.h"
+
+
+// The work object at +0x98 (names guessed; only the offsets are the game's).
+struct Unk_DllPorocCase_Env {
+    u8 unk_0[0xc];
+    u8* m_flags;  // +0xc: the byte flags at +0x26d/+0x26e of its +0x200 block
+};
+struct Unk_DllPorocCase_Work {
+    u8 unk_0[4];
+    u32 m_4;
+    Unk_main_vtable_005DCC80_Target* m_8;
+    u8 unk_c[8];
+    Unk_DllPorocCase_Env* m_14;
+    u8 unk_18[0x80];
+    u32 m_98;
+};
+
+extern "C" s32 f_DllSequence_00014264(Unk_DllPorocCase_Env* env);
+extern "C" void f_DllPorocCase_0000928C(Unk_DllPorocCase_Work* w);
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPorocCase_vtable_0001098C_Poly {
@@ -16,48 +41,17 @@ struct Unk_DllPorocCase_vtable_0001098C_Poly {
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::View_Lower_Event
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
-class Unk_DllPorocCase_vtable_0001098C {
+class Unk_DllPorocCase_vtable_0001098C : public Unk_main_vtable_005DCC40 {
 public:
     Unk_DllPorocCase_vtable_0001098C(u32 a1, u32 a2);  // ctor DllPorocCase:00001148
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
     virtual ~Unk_DllPorocCase_vtable_0001098C();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
-    u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
-    Unk_DllPorocCase_vtable_0001098C_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
-    u8 m_2c;  // +0x2c, 3 fn
-    u8 m_2d;  // +0x2d, 4 fn
-    u8 m_2e;  // +0x2e, 1 fn
-    u8 m_2f;  // +0x2f, 1 fn
-    u8 unk_30[0x10];
-    u32 m_40;  // +0x40, 1 fn
-    u32 m_44;  // +0x44, 1 fn
-    u8 unk_48[0x4];
-    void * m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x4];
-    void * m_5c;  // +0x5c, 2 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x1];
-    u8 m_68;  // +0x68, 1 fn
-    u8 m_69;  // +0x69, 1 fn
-    s8 m_6a;  // +0x6a, 1 fn
-    u8 m_6b;  // +0x6b, 1 fn
-    u8 unk_6C[0x4];
-    f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x24];
+    Unk_main_vtable_005DD490 m_74;  // +0x74
+    u8 unk_8C[0xc];
     void * m_98;  // +0x98, 1 fn
     u8 unk_9C[0x19];
     u8 m_b5;  // +0xb5, 1 fn

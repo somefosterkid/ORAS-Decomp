@@ -6,4 +6,4 @@
 
 // the u32 at +0x5c, read
 //! code.bin:0x004C4D44 sub_004C4D44
-u32 Unk_004C4D44::sub_004C4D44() { return m_5c; }
+Unk_main_vtable_005DCC80_Target* Unk_004C4D44::sub_004C4D44() { return m_5c; }
