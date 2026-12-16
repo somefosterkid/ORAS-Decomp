@@ -4,13 +4,12 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::PlayerIconData
 class Unk_main_vtable_005E1004 {
 public:
-    Unk_main_vtable_005E1004(Unk_main_vtable_005E1930 *a1);  // ctor code.bin:0047D4BC
+    Unk_main_vtable_005E1004(u32 a1);  // ctor code.bin:0047D4BC
     virtual ~Unk_main_vtable_005E1004();  // slots 0,1
     void * m_4;  // +0x4, 1 fn
     s16 m_8;  // +0x8, 1 fn

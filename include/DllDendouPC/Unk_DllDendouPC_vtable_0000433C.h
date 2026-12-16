@@ -4,13 +4,13 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005DD6AC;
+class Unk_DllField_vtable_00107604;
 
 // module DllDendouPC; vtable of 2 slots
 // RTTI: ...::PokeModel
 class Unk_DllDendouPC_vtable_0000433C {
 public:
-    Unk_DllDendouPC_vtable_0000433C(Unk_main_vtable_005DD6AC *a1);  // ctor DllDendouPC:000027DC
+    Unk_DllDendouPC_vtable_0000433C(Unk_DllField_vtable_00107604 *a1);  // ctor DllDendouPC:000027DC
     virtual ~Unk_DllDendouPC_vtable_0000433C();  // slots 0,1
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn

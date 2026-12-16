@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
+#include "iface/Unk_iface_netapp_ir_IrConnectListener.h"
+#include "iface/Unk_iface_app_pss_pss_ir_menu_PssIrMenuUIListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010ABDC_Poly {
@@ -22,7 +24,7 @@ struct Unk_DllField_vtable_0010ABDC_Poly {
 //   base ...::PssIrMenuUIListener at +0x3c
 // secondary vptr at +0x38 (vtable DllField:0010ABF8, 5 slots)
 // secondary vptr at +0x3c (vtable DllField:0010AC14, 2 slots)
-class Unk_DllField_vtable_0010ABDC : public Unk_DllField_vtable_0010AA50 {
+class Unk_DllField_vtable_0010ABDC : public Unk_DllField_vtable_0010AA50, public Unk_iface_netapp_ir_IrConnectListener, public Unk_iface_app_pss_pss_ir_menu_PssIrMenuUIListener {
 public:
     virtual ~Unk_DllField_vtable_0010ABDC();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -33,8 +35,6 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    u32 m_38;  // +0x38, 2 fn
-    u32 m_3c;  // +0x3c, 2 fn
     u8 m_40;  // +0x40, 2 fn
     u8 unk_41[0x7];
     u32 m_48;  // +0x48, 1 fn

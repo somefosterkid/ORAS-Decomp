@@ -68,7 +68,8 @@ public:
     u8 unk_2C[0x4];
     void * m_30;  // typeinfer: +0x30, 1 fn
     void * m_34;  // typeinfer: +0x34, 1 fn
-    u8 unk_38[0x8];
+    void * m_38;  // typeinfer: +0x38, 1 fn
+    u8 unk_3C[0x4];
     u32 m_40;  // +0x40, 6 fn
     u32 m_44;  // +0x44, 5 fn
     u32 m_48;  // typeinfer: +0x48, 1 fn
@@ -77,7 +78,11 @@ public:
     f32 m_54;  // +0x54, 3 fn
     u32 m_58;  // +0x58, 3 fn
     u32 m_5c;  // typeinfer: +0x5c, 1 fn
-    u8 unk_60[0x8];
+    u32 m_60;  // typeinfer: +0x60, 1 fn
+    u8 m_64;  // typeinfer: +0x64, 3 fn
+    u8 m_65;  // typeinfer: +0x65, 3 fn
+    u8 m_66;  // typeinfer: +0x66, 1 fn
+    u8 unk_67[0x1];
     void * m_68;  // +0x68, 55 fn
     Unk_main_vtable_005DAC48 *m_6c;  // +0x6c, 56 fn, slots called 0x10,0x18,0x1c,0x20,0x24,0x28,0x2c,0x30,0x60,0x6c
     Unk_main_vtable_005D66D0_Poly *m_70;  // +0x70, 29 fn, slots called 0x8,0xc,0x10,0x14,0x34,0x4c,0x50,0x54,0x70,0x74

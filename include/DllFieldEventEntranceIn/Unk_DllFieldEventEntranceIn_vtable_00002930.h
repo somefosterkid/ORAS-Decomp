@@ -12,7 +12,12 @@
 class Unk_DllFieldEventEntranceIn_vtable_00002930 : public Unk_DllFieldEventEntranceIn_vtable_00002818 {
 public:
     virtual ~Unk_DllFieldEventEntranceIn_vtable_00002930();  // slots 0,1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
 };
 
 // 32-bit layout: at least 0x41 bytes (highest member seen); allocation sites disagree or are absent

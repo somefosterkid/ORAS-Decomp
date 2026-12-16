@@ -12,8 +12,13 @@
 class Unk_DllField_vtable_00107A1C : public Unk_DllField_vtable_001079C4 {
 public:
     virtual ~Unk_DllField_vtable_00107A1C();  // slots 0,1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
     u8 unk_41[0xf];
     u32 m_50;  // +0x50, 1 fn
     u8 unk_54[0x9];

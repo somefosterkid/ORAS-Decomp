@@ -6,7 +6,6 @@
 
 class Unk_main_vtable_005D66D0;
 class Unk_main_vtable_005DA7C0;
-class Unk_main_vtable_005DAC48;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D50E0_Poly {
     virtual void vf0();
@@ -42,9 +41,8 @@ public:
     Unk_main_vtable_005D50E0(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // ctor code.bin:0020675C
     Unk_main_vtable_005D50E0(u32 a1);  // ctor code.bin:00206718 code.bin:0020677C code.bin:0023C744 code.bin:00265008 code.bin:002A3DE0
     Unk_main_vtable_005D50E0(u32 a1, Unk_main_vtable_005DA7C0 *a2);  // ctor code.bin:0023F94C
-    Unk_main_vtable_005D50E0(u32 a1, Unk_main_vtable_005DAC48 *a2);  // ctor code.bin:0022429C code.bin:00253BFC code.bin:00551724 code.bin:0055C974
     Unk_main_vtable_005D50E0(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // ctor code.bin:0024E444
-    Unk_main_vtable_005D50E0(u32 a1, u32 a2);  // ctor code.bin:0020AF40 code.bin:00214ABC code.bin:00225208 code.bin:0022534C code.bin:00225C04 code.bin:002A16E0 code.bin:002A34E0 code.bin:0054F964 code.bin:005676DC
+    Unk_main_vtable_005D50E0(u32 a1, u32 a2);  // ctor code.bin:0020AF40 code.bin:00214ABC code.bin:0022429C code.bin:00225208 code.bin:0022534C code.bin:00225C04 code.bin:00253BFC code.bin:002A16E0 code.bin:002A34E0 code.bin:0054F964 code.bin:00551724 code.bin:0055C974 code.bin:005676DC
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     void * m_4;  // +0x4, 14 fn

@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DC690_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DC690_H
 
@@ -23,6 +23,7 @@ public:
     u32 m_38;  // +0x38, 1 fn
     void * m_3c;  // +0x3c, 1 fn
     u8 m_40;  // +0x40, 1 fn
+    u8 unk_30[0x11];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x41 bytes (highest member seen); allocation sites disagree or are absent
