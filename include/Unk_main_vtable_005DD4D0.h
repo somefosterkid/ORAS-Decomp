@@ -4,15 +4,23 @@
 
 #include "types.h"
 
+void sub_00139DA4(void* allocation);
+
+
+// owned by m_c; its destructor is out of line (sub_003D9F08)
+class Unk_main_Resource_003D9F08 {
+public:
+    ~Unk_main_Resource_003D9F08();
+};
 
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DD4D0 {
 public:
     virtual ~Unk_main_vtable_005DD4D0();  // slots 0,1
-    u32 m_4;  // +0x4, 3 fn
+    void* m_4;  // +0x4, 3 fn
     u8 unk_8[0x4];
-    u32 m_c;  // +0xc, 3 fn
-    u32 m_10;  // +0x10, 3 fn
+    Unk_main_Resource_003D9F08* m_c;  // +0xc, 3 fn
+    void* m_10;  // +0x10, 3 fn
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
