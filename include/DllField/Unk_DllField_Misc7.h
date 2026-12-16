@@ -68,4 +68,13 @@ struct Unk_DllField_Owner7 {
     Unk_DllField_Node7* m_04;
 };
 
+struct Unk_DllField_Rec22 {
+    u8 m_type;
+    u8 m_unk01[5];
+    u16 m_06;
+    u8 m_unk08[6];
+    u16 m_0e;
+    u8 m_unk10[0x12];
+};
+
 #endif
