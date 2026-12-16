@@ -1,0 +1,15 @@
+// per-function layout: fields at the offsets the code touches, pads between (g6t107 landlint)
+#ifndef INCLUDE_UNK_SUB_MAIN_001E7BB4_ARG0_H
+#define INCLUDE_UNK_SUB_MAIN_001E7BB4_ARG0_H
+
+#include "types.h"
+#include "main/Unk_sub_main_001E7BB4_temp_r0.h"
+
+struct Unk_sub_main_001E7BB4_Arg0 {
+    Unk_sub_main_001E7BB4_temp_r0 *m_0;
+    s32 m_4;
+    u8 pad_8[443];
+    s8 m_1C3;
+};
+
+#endif
