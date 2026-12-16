@@ -3623,7 +3623,6 @@ where,symbol,source,key
 0x00378570,_ZN3gfl3grp3g3d12RenderSystem14NotifyCallbackEv,src/main/gfl/grp/RenderSystem.cpp,4147a42bbe800ca3
 0x00378608,_ZN24Unk_main_vtable_005DDA9CD0Ev,src/main/Unk_main_vtable_005DDA9C.cpp,ea55187bf62dc4be
 0x0037865C,_ZN24Unk_main_vtable_005DDA9CD1Ev,src/main/Unk_main_vtable_005DDA9C.cpp,a14ea0267d77080f
-0x003787B0,sub_main_003787B0,src/main/autoport/main_003787B0.cpp,5f1d5c105e257d86
 0x00379344,_ZN24Unk_main_vtable_005DDB10C2Ev,src/main/ctorgen/main_00379344.cpp,64ff0e69044a2dfe
 0x0037A2A0,sub_main_0037A2A0,src/main/m2c/main_0037A014.cpp,0c33b6e1adc96f81
 0x0037A318,sub_main_0037A318,src/main/autoport/main_0037A318.cpp,ded9e72418596657
@@ -7425,7 +7424,6 @@ where,symbol,source,key
 0x004DFD38,sub_004DFD38,src/main/unsorted/sub_004DFD38.cpp,6608ff5d0626c03a
 0x004E0618,sub_004E0618,src/main/unsorted/sub_004E0618.cpp,60bdcd41b3b88ecb
 0x004E07A8,sub_main_004E07A8,src/main/autoport/main_004E05A4.cpp,3e7256e13aeaf359
-0x004E07DC,sub_main_004E07DC,src/main/autoport/main_004E07DC.cpp,fdc5b6e5b3a70625
 0x004E0B74,sub_004E0B74,src/main/unsorted/sub_004E0B74.cpp,1b82f52c7ca4080e
 0x004E0BB8,sub_004E0BB8,src/main/unsorted/sub_004E0BB8.cpp,10edb5e23f834a7d
 0x004E0CB0,sub_004E0CB0,src/main/unsorted/sub_004E0CB0.cpp,dcf26e6626a24a15
@@ -19017,7 +19015,6 @@ DllUSSecretBase:0x00010584,f_DllUSSecretBase_00010584,src/DllUSSecretBase/genera
 DllUSSecretBase:0x00010634,f_DllUSSecretBase_00010634,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_00010634.cpp,12cd56910c64f38b
 DllUSSecretBase:0x0001063C,f_DllUSSecretBase_0001063C,src/DllUSSecretBase/generated/tiny_000.cpp,134f4bc4ea61dd70
 DllUSSecretBase:0x00010654,f_DllUSSecretBase_00010654,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_00010654.cpp,de843826bebaaaa5
-DllUSSecretBase:0x0001069C,sub_DllUSSecretBase_0001069C,src/DllUSSecretBase/autoport/DllUSSecretBase_0001069C.cpp,00e82f6f281bc30c
 DllUSSecretBase:0x00010708,sub_DllUSSecretBase_00010708,src/DllUSSecretBase/m2c/DllUSSecretBase_00010708.cpp,1a6757ebc6e8d245
 DllUSSecretBase:0x00010720,f_DllUSSecretBase_00010720,src/DllUSSecretBase/generated/twins_000.cpp,53511e9c447574a8
 DllUSSecretBase:0x00010734,f_DllUSSecretBase_00010734,src/DllUSSecretBase/generated/twins_001.cpp,a1d8cd9c5ba5c02e
