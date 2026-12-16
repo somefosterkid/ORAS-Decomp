@@ -1,6 +1,6 @@
 #include "Unk_main_FlagOwner.h"
+#include "proto/sub_0011F074.h"
 
-extern void sub_0011F074(u32, u32, u32);
 
 //! 0x00461B9C Unk_main_FlagOwner::SetFlag
 void Unk_main_FlagOwner::SetFlag(u32 which, u32 value) {

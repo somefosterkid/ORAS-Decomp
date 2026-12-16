@@ -1,7 +1,7 @@
 #include "Unk_main_vtable_005D56B4.h"
+#include "proto/sub_00160F18.h"
 #include "Unk_DeleteHelpers.h"
 
-void sub_00160F18(void *);
 
 void Unk_main_vtable_005D56B4::operator delete(void *p) { sub_001609E0(p); }
 

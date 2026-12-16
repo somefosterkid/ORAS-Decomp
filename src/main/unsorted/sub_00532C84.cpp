@@ -1,7 +1,7 @@
 #include "Unk_PoolEntry20.h"
+#include "proto/sub_00160F18.h"
 
 extern u32 data_00612584;
-extern void sub_00160F18(void*);
 
 // destroys every element of m_array and frees the buffer
 //! 0x00532C84 sub_00532C84

@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "proto/sub_0011F074.h"
 #include "main/Unk_sub_0010BAF4_Arg0.h"
 #include "main/Unk_sub_001CF064_Arg0.h"
 #include "main/Unk_sub_00203C78_Arg0.h"
@@ -213,7 +214,6 @@ u32 sub_0012837C(u8 *);
 u32 sub_0011ED60();
 u32 sub_0010FC58(u32, u32);
 extern "C" u8 data_005B3D0C[];
-u32 sub_0011F074(u32, u32, u32);
 extern "C" u8 data_00617A64[];
 extern "C" u8 data_005B3D10[];
 u32 sub_003016E0(u32, u32);

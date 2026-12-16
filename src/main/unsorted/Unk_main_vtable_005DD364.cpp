@@ -1,4 +1,5 @@
 #include "Unk_main_vtable_005DD364.h"
+#include "proto/sub_00372174.h"
 
 // each: ask the view for its handle, set it to a row's id
 //! 0x00354714 sub_00354714
@@ -23,7 +24,6 @@ void Unk_main_vtable_005DD364::sub_00354948(int row) {
 }
 
 void sub_00139404(void *, u32);
-void sub_00372174(void *, u32);
 
 //! 0x003549C8 Unk_main_vtable_005DD364D1Ev
 Unk_main_vtable_005DD364::~Unk_main_vtable_005DD364() {

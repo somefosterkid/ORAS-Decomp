@@ -7,7 +7,7 @@
 // them; a draft that declares them variadic or with two parameters loses the r2 store. The modules reach them
 // through import stubs (sub_DllField_00000330 -> sub_0014EA9C, ...): tools/g6/protos.py gives the drafters these
 // prototypes for the stubs too (config/<version>/imports.csv).
-extern "C" void sub_0011F074(u32 a, u32 b, u32 c);
+#include "proto/sub_0011F074.h"
 extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 #endif

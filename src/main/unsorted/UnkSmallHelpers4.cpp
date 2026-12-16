@@ -1,6 +1,6 @@
 #include "main/UnkSmallHelpers4.h"
+#include "proto/sub_00372174.h"
 
-void sub_00372174(void*);
 void sub_00139DA4(void*);
 void sub_00361A10(void*, u32, u32, u32);
 void sub_00369584(void*, u32);

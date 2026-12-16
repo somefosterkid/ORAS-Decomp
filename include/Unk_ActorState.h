@@ -54,7 +54,7 @@ u32 sub_00153310(void* h);
 u32 sub_001532D8(void* h);
 u32 sub_0048AF80(u32 n);
 Unk_ActorInfo* sub_004D85F8(void* a, u32 b);
-u32 sub_0012FE90(void* a, u32 b);
+#include "proto/sub_0012FE90.h"
 }
 
 #endif

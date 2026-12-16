@@ -18,7 +18,7 @@ u32 sub_0014EA9C(u32, u32, u32);
 struct Unk_DllBattleVideoPlayer_SheetTable;
 
 void* sub_00145334(void* dst, const void* src, u32 size);
-void* sub_001235A8(u32 size, Unk_DllBattleVideoPlayer_Heap* heap);
+#include "proto/sub_001235A8.h"
 Unk_DllBattleVideoPlayer_SheetTable* sub_0034D4A8(void* self, void* items, u32 count, Unk_DllBattleVideoPlayer_Heap* heap, u32 a, u32 b);
 void sub_0034D2A0(Unk_DllBattleVideoPlayer_SheetTable* t, u32 id, u32 v);
 

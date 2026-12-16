@@ -79,7 +79,7 @@ struct Unk_DllPCMenu_Work {
 };
 
 extern "C" u32 sub_0010E080();
-u8 sub_0012FE90(u8* a, u32 b);
+#include "proto/sub_0012FE90.h"
 u8 sub_004EBB50(u8* a, u32 b);
 u8 sub_00462F20(u8* a, u32 b);
 void sub_003630E8(u32 a, u32 b, u32 c);

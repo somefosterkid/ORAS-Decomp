@@ -2,7 +2,7 @@
 #define UNK_MAIN_VTABLE_005E1100_H
 #include "types.h"
 
-u32 sub_0011F074(u32 a, u32 b, u32 c);
+#include "proto/sub_0011F074.h"
 void sub_00126174(s32 a, s32 b, s32 c);  // return-only (linker inlines the call)
 void sub_00139DA4(void *allocation);
 void sub_0047C6E0(void *allocation, u32 size);

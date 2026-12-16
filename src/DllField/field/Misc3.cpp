@@ -1,4 +1,5 @@
 #include "DllField/Unk_DllField_Misc3.h"
+#include "proto/sub_0011F074.h"
 
 // not matched (arg setup order / evaluation order): DllField:0x000AC400 f_DllField_000AC400
 bool Unk_DllField_CheckAC358::f_DllField_000AC400() {
@@ -238,7 +239,6 @@ void f_DllField_00015F04(void* a, u32 i)
 }
 
 void sub_003F5B1C(Unk_DllField_Obj18* p);
-void sub_0011F074(u32 a, u32 b, u32 c);
 
 // not matched (game reloads m_18 for the tail call; ours reuses the register, 3 type forms): DllField:0x00020ED8
 void f_DllField_00020ED8(Unk_DllField_Dest* a, Unk_DllField_Src* b)
