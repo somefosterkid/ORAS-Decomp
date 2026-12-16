@@ -14,6 +14,19 @@ void Unk_main_vtable_005DD758::vf0() {
     g_unk_halt_flag = 0;
 }
 
+//! 0x0036F9A8 Unk_main_vtable_005DD758::vf1
+void Unk_main_vtable_005DD758::vf1() {
+    if (g_unk_halt_flag == 0) {
+        for (;;) {
+            if (g_unk_halt_hooks.m_6c) {
+                g_unk_halt_hooks.m_6c(g_unk_halt_arg);
+            }
+        }
+    }
+    g_unk_halt_flag = 0;
+    delete this;
+}
+
 void Unk_main_vtable_005DD7A4::ReleaseAllocation() {
     if (m_14) {
         sub_00139DA4(m_8);
