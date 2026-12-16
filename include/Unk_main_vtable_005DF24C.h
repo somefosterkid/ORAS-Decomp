@@ -33,7 +33,7 @@ public:
     Unk_main_vtable_005DF24C_Poly *m_244;  // +0x244, 1 fn, slots called 0x8
     u32 m_248;  // +0x248, 1 fn
     u8 unk_24C[0x8];
-    u32 m_254;  // +0x254, 1 fn
+    void * m_254;  // +0x254, 1 fn
     void * m_258;  // +0x258, 1 fn
     u8 unk_25C[0x49];
     u8 m_2a5;  // +0x2a5, 1 fn

@@ -39,16 +39,16 @@ public:
     u32 m_5c;  // +0x5c, 1 fn
     u8 unk_60[0x4];
     void * m_64;  // +0x64, 1 fn
-    u32 m_68;  // +0x68, 1 fn
-    u32 m_6c;  // +0x6c, 1 fn
-    u32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
-    u32 m_78;  // +0x78, 1 fn
-    u32 m_7c;  // +0x7c, 1 fn
+    void * m_68;  // +0x68, 1 fn
+    void * m_6c;  // +0x6c, 1 fn
+    void * m_70;  // +0x70, 1 fn
+    void * m_74;  // +0x74, 1 fn
+    void * m_78;  // +0x78, 1 fn
+    void * m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
     u32 m_84;  // +0x84, 1 fn
     u32 m_88;  // +0x88, 1 fn
-    u32 m_8c;  // +0x8c, 1 fn
+    void * m_8c;  // +0x8c, 1 fn
 };
 
 // 32-bit layout: at least 0x90 bytes (highest member seen); allocation sites disagree or are absent

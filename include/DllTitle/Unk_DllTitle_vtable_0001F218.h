@@ -20,7 +20,7 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x10];
-    u32 m_14;  // +0x14, 8 fn
+    void * m_14;  // +0x14, 8 fn
     u8 unk_18[0x2c];
     Unk_DllTitle_vtable_0001F218_Poly *m_44;  // +0x44, 4 fn, slots called 0x4
     Unk_DllTitle_vtable_0001F218_Poly *m_48;  // +0x48, 4 fn, slots called 0x4

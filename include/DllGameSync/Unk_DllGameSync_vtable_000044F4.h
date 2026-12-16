@@ -77,9 +77,9 @@ public:
     u8 unk_E2[0xe];
     u32 m_f0;  // +0xf0, 1 fn
     Unk_DllGameSync_vtable_000044F4_Poly *m_f4;  // +0xf4, 2 fn, slots called 0x10
-    u32 m_f8;  // +0xf8, 1 fn
-    u32 m_fc;  // +0xfc, 1 fn
-    u32 m_100;  // +0x100, 1 fn
+    void * m_f8;  // +0xf8, 1 fn
+    void * m_fc;  // +0xfc, 1 fn
+    void * m_100;  // +0x100, 1 fn
     u8 m_104;  // +0x104, 3 fn
     u8 unk_105[0x3];
     u32 m_108;  // +0x108, 1 fn

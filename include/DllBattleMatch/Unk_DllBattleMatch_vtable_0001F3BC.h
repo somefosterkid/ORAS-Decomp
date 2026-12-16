@@ -29,7 +29,7 @@ public:
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1, u32 a2, u32 a3);  // slot 10 (parameters: lower bound from code)
     void * m_4;  // +0x4, 3 fn
-    u32 m_8;  // +0x8, 1 fn
+    void * m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 1 fn
     Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 3 fn
@@ -46,16 +46,16 @@ public:
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x3];
     u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
+    void * m_58;  // +0x58, 2 fn
     u8 unk_5C[0x4];
     u8 m_60;  // +0x60, 4 fn
     u8 unk_61[0x3];
     Unk_DllBattleMatch_vtable_0001F3BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x10
     u32 m_68;  // +0x68, 2 fn
     u32 m_6c;  // +0x6c, 2 fn
-    u32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
-    u32 m_78;  // +0x78, 1 fn
+    void * m_70;  // +0x70, 1 fn
+    void * m_74;  // +0x74, 1 fn
+    void * m_78;  // +0x78, 1 fn
     Unk_DllBattleMatch_vtable_0001F3BC_Poly *m_7c;  // +0x7c, 4 fn, slots called 0x4
     u8 unk_80[0xc];
     u32 m_8c;  // +0x8c, 3 fn

@@ -32,7 +32,7 @@ public:
     u8 m_2a;  // +0x2a, 1 fn
     u8 unk_2B[0x5];
     u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 6 fn
+    void * m_34;  // +0x34, 6 fn
 };
 
 // 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent

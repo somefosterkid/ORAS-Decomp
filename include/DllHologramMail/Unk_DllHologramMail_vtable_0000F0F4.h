@@ -55,7 +55,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 2 fn
-    u32 m_5c;  // +0x5c, 6 fn
+    void * m_5c;  // +0x5c, 6 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -66,11 +66,11 @@ public:
     void * m_7c;  // +0x7c, 1 fn
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_80;  // +0x80, 4 fn, slots called 0x8,0x10,0x14,0x18
     u8 unk_84[0x4];
-    u32 m_88;  // +0x88, 5 fn
+    void * m_88;  // +0x88, 5 fn
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_8c;  // +0x8c, 4 fn, slots called 0x18,0x1c,0x24
     u32 m_90;  // +0x90, 1 fn
     u8 unk_94[0x4];
-    u32 m_98;  // +0x98, 3 fn
+    void * m_98;  // +0x98, 3 fn
     u32 m_9c;  // +0x9c, 1 fn
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
@@ -82,7 +82,7 @@ public:
     u32 m_b0;  // +0xb0, 1 fn
     u32 m_b4;  // +0xb4, 1 fn
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_b8;  // +0xb8, 3 fn, slots called 0x4
-    u32 m_bc;  // +0xbc, 4 fn
+    void * m_bc;  // +0xbc, 4 fn
     void * m_c0;  // +0xc0, 4 fn
     u32 m_c4;  // +0xc4, 2 fn
     u32 m_c8;  // +0xc8, 3 fn

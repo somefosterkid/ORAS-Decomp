@@ -186,16 +186,16 @@ public:
     Unk_DllContestVtable_00015130_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
     Unk_DllContestVtable_00015130_Poly *m_78;  // +0x78, 1 fn, slots called 0x4
     u32 m_7c;  // +0x7c, 1 fn
-    u32 m_80;  // +0x80, 1 fn
+    void * m_80;  // +0x80, 1 fn
     u8 unk_84[0x4];
-    u32 m_88;  // +0x88, 1 fn
-    u32 m_8c;  // +0x8c, 1 fn
-    u32 m_90;  // +0x90, 1 fn
+    void * m_88;  // +0x88, 1 fn
+    void * m_8c;  // +0x8c, 1 fn
+    void * m_90;  // +0x90, 1 fn
     u8 m_94;  // +0x94, 1 fn
     u8 unk_95[0x17];
     Unk_DllContestVtable_00015130_Poly *m_ac;  // +0xac, 1 fn, slots called 0x4
     u8 unk_B0[0x1c];
-    u32 m_cc;  // +0xcc, 1 fn
+    void * m_cc;  // +0xcc, 1 fn
     u8 unk_D0[0x1c];
     u8 m_ec;  // +0xec, 1 fn
     u8 unk_ED[0xf];
@@ -206,7 +206,7 @@ public:
     u8 unk_108[0x20];
     Unk_DllContestVtable_00015130_Poly *m_128;  // +0x128, 1 fn, slots called 0x4
     u8 unk_12C[0x4];
-    u32 m_130;  // +0x130, 1 fn
+    void * m_130;  // +0x130, 1 fn
     u8 unk_134[0x38];
     Unk_DllContestVtable_00015130_Poly *m_16c;  // +0x16c, 1 fn, slots called 0x4
     Unk_DllContestVtable_00015130_Poly *m_170;  // +0x170, 1 fn, slots called 0x4
@@ -218,16 +218,16 @@ public:
     u32 m_194;  // +0x194, 1 fn
     void * m_198;  // +0x198, 1 fn
     void * m_19c;  // +0x19c, 1 fn
-    u32 m_1a0;  // +0x1a0, 1 fn
+    void * m_1a0;  // +0x1a0, 1 fn
     Unk_DllContestVtable_00015130_Poly *m_1a4;  // +0x1a4, 1 fn, slots called 0x4
-    u32 m_1a8;  // +0x1a8, 1 fn
+    void * m_1a8;  // +0x1a8, 1 fn
     u8 unk_1AC[0x1c];
     Unk_DllContestVtable_00015130_Poly *m_1c8;  // +0x1c8, 1 fn, slots called 0x4
     u8 unk_1CC[0xc];
     Unk_DllContestVtable_00015130_Poly *m_1d8;  // +0x1d8, 1 fn, slots called 0x4
     Unk_DllContestVtable_00015130_Poly *m_1dc;  // +0x1dc, 1 fn, slots called 0x4
     u8 unk_1E0[0x8];
-    u32 m_1e8;  // +0x1e8, 1 fn
+    void * m_1e8;  // +0x1e8, 1 fn
     Unk_DllContestVtable_00015130_Poly *m_1ec;  // +0x1ec, 1 fn, slots called 0x4
     u8 unk_1F0[0xc];
     Unk_DllContestVtable_00015130_Poly *m_1fc;  // +0x1fc, 1 fn, slots called 0x4
@@ -236,7 +236,7 @@ public:
     u8 unk_258[0x70];
     u32 m_2c8;  // +0x2c8, 2 fn
     u8 unk_2CC[0x8];
-    u32 m_2d4;  // +0x2d4, 1 fn
+    void * m_2d4;  // +0x2d4, 1 fn
     u8 unk_2D8[0x16c];
     Unk_DllContestVtable_00015130_Poly *m_444;  // +0x444, 1 fn, slots called 0x4
     u8 unk_448[0x44];
@@ -246,15 +246,15 @@ public:
     u8 unk_498[0x1fc];
     Unk_DllContestVtable_00015130_Poly *m_694;  // +0x694, 1 fn, slots called 0x4
     u8 unk_698[0x4];
-    u32 m_69c;  // +0x69c, 1 fn
-    u32 m_6a0;  // +0x6a0, 1 fn
+    void * m_69c;  // +0x69c, 1 fn
+    void * m_6a0;  // +0x6a0, 1 fn
     Unk_DllContestVtable_00015130_Poly *m_6a4;  // +0x6a4, 1 fn, slots called 0x4
     u8 unk_6A8[0x190];
     u8 m_838;  // +0x838, 1 fn
     u8 unk_839[0xb];
     u32 m_844;  // +0x844, 1 fn
     u8 unk_848[0x8];
-    u32 m_850;  // +0x850, 1 fn
+    void * m_850;  // +0x850, 1 fn
     u8 unk_854[0x2c];
     s8 m_880;  // +0x880, 1 fn
     s8 m_881;  // +0x881, 1 fn
@@ -265,7 +265,7 @@ public:
     u8 unk_94A[0xb2];
     Unk_DllContestVtable_00015130_Poly *m_9fc;  // +0x9fc, 2 fn, slots called 0x4
     u32 m_a00;  // +0xa00, 2 fn
-    u32 m_a04;  // +0xa04, 2 fn
+    void * m_a04;  // +0xa04, 2 fn
     u32 m_a08;  // +0xa08, 1 fn
     u32 m_a0c;  // +0xa0c, 1 fn
     u8 unk_A10[0x294];
@@ -280,11 +280,11 @@ public:
     u32 m_cc8;  // +0xcc8, 1 fn
     u8 m_ccc;  // +0xccc, 2 fn
     u8 unk_CCD[0x3];
-    u32 m_cd0;  // +0xcd0, 3 fn
-    u32 m_cd4;  // +0xcd4, 2 fn
+    void * m_cd0;  // +0xcd0, 3 fn
+    void * m_cd4;  // +0xcd4, 2 fn
     Unk_DllContestVtable_00015130_Poly *m_cd8;  // +0xcd8, 3 fn, slots called 0x4
     Unk_DllContestVtable_00015130_Poly *m_cdc;  // +0xcdc, 3 fn, slots called 0x4
-    u32 m_ce0;  // +0xce0, 3 fn
+    void * m_ce0;  // +0xce0, 3 fn
     u8 m_ce4;  // +0xce4, 1 fn
     u8 m_ce5;  // +0xce5, 1 fn
     u8 m_ce6;  // +0xce6, 1 fn

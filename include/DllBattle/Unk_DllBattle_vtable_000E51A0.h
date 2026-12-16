@@ -46,7 +46,7 @@ public:
     Unk_DllBattle_vtable_000E51A0_Poly *m_4;  // +0x4, 2 fn, slots called 0x64
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0x8];
-    u32 m_14;  // +0x14, 1 fn
+    void * m_14;  // +0x14, 1 fn
     u8 unk_18[0xa4];
     void * m_bc;  // +0xbc, 2 fn
     void * m_c0;  // +0xc0, 2 fn

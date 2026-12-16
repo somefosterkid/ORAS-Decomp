@@ -23,8 +23,8 @@ public:
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0x1c];
-    u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
+    void * m_2c;  // +0x2c, 1 fn
+    void * m_30;  // +0x30, 1 fn
     Unk_DllPokeListVtable_00012B34_Poly *m_34;  // +0x34, 1 fn, slots called 0x4
     u8 unk_38[0x4];
     Unk_DllPokeListVtable_00012B34_Poly *m_3c;  // +0x3c, 1 fn, slots called 0x4

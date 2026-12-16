@@ -11,7 +11,7 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0xd8];
-    u32 m_dc;  // +0xdc, 1 fn
+    void * m_dc;  // +0xdc, 1 fn
 };
 
 // 32-bit layout: at least 0xe0 bytes (highest member seen); allocation sites disagree or are absent

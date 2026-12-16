@@ -12,6 +12,6 @@ extern "C" s32 sub_DllContestPhoto_000004E0(...);
 
 extern "C" void sub_DllContestPhoto_00001538(Unk_DllContestPhoto_vtable_00003328 *arg0) {
     if (sub_DllContestPhoto_000004D8() != 0) {
-        sub_DllContestPhoto_000004E0(((s32)arg0->m_5c), sub_DllContestPhoto_000003F8(arg0), 0);
+        sub_DllContestPhoto_000004E0(arg0->m_5c, sub_DllContestPhoto_000003F8(arg0), 0);
     }
 }

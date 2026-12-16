@@ -48,7 +48,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 4 fn
+    void * m_5c;  // +0x5c, 4 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -60,8 +60,8 @@ public:
     u8 unk_7D[0xb];
     Unk_DllTownmap_vtable_0000F5CC_Poly *m_88;  // +0x88, 3 fn, slots called 0x1c
     u8 unk_8C[0x18];
-    u32 m_a4;  // +0xa4, 2 fn
-    u32 m_a8;  // +0xa8, 1 fn
+    void * m_a4;  // +0xa4, 2 fn
+    void * m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 2 fn
     u8 unk_B0[0x5];
     u8 m_b5;  // +0xb5, 1 fn

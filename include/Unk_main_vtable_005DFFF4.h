@@ -30,7 +30,7 @@ public:
     u32 m_14;  // +0x14, 1 fn
     void * m_18;  // +0x18, 3 fn
     Unk_main_vtable_005DFFF4_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x4
-    u32 m_20;  // +0x20, 2 fn
+    void * m_20;  // +0x20, 2 fn
     Unk_main_vtable_005DFFF4_Poly *m_24;  // +0x24, 2 fn, slots called 0x4
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn

@@ -24,7 +24,7 @@ public:
     virtual void vf13();  // slot 13
     void * m_4;  // +0x4, 3 fn
     void * m_8;  // +0x8, 5 fn
-    u32 m_c;  // +0xc, 3 fn
+    void * m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 3 fn
     u8 m_18;  // +0x18, 3 fn

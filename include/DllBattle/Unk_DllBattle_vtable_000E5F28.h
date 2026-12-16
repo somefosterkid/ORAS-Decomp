@@ -62,7 +62,7 @@ public:
     u32 m_110;  // +0x110, 1 fn
     u8 m_114;  // +0x114, 3 fn
     u8 unk_115[0x3];
-    u32 m_118;  // +0x118, 4 fn
+    void * m_118;  // +0x118, 4 fn
     u32 m_11c;  // +0x11c, 1 fn
     Unk_DllBattle_vtable_000E5F28_Poly *m_120;  // +0x120, 3 fn, slots called 0x4
     u32 m_124;  // +0x124, 2 fn

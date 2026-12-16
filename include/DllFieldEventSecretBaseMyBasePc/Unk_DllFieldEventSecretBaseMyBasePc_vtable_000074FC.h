@@ -32,7 +32,7 @@ public:
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_50;  // +0x50, 2 fn, slots called 0x4
-    u32 m_54;  // +0x54, 2 fn
+    void * m_54;  // +0x54, 2 fn
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_58;  // +0x58, 2 fn, slots called 0x4
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_5c;  // +0x5c, 2 fn, slots called 0x4
     u8 unk_60[0x4];
@@ -41,8 +41,8 @@ public:
     void * m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
     u8 unk_74[0x4];
-    u32 m_78;  // +0x78, 2 fn
-    u32 m_7c;  // +0x7c, 2 fn
+    void * m_78;  // +0x78, 2 fn
+    void * m_7c;  // +0x7c, 2 fn
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_80;  // +0x80, 2 fn, slots called 0x4
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_84;  // +0x84, 2 fn, slots called 0x4
 };

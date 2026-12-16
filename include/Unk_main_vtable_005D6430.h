@@ -38,12 +38,12 @@ public:
     u32 m_28;  // +0x28, 2 fn
     Unk_main_vtable_005D6A8C *m_2c;  // +0x2c, 2 fn
     void * m_30;  // +0x30, 2 fn
-    u32 m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 1 fn
-    u32 m_3c;  // +0x3c, 1 fn
+    void * m_34;  // +0x34, 1 fn
+    void * m_38;  // +0x38, 1 fn
+    void * m_3c;  // +0x3c, 1 fn
     Unk_main_vtable_005D6430_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
     void * m_44;  // +0x44, 2 fn
-    u32 m_48;  // +0x48, 1 fn
+    void * m_48;  // +0x48, 1 fn
 };
 
 // 32-bit layout: at least 0x4c bytes (highest member seen); allocation sites disagree or are absent

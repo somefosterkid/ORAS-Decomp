@@ -16,7 +16,7 @@ public:
     void * m_10;  // +0x10, 3 fn
     void * m_14;  // +0x14, 2 fn
     u8 unk_18[0x8];
-    u32 m_20;  // +0x20, 2 fn
+    void * m_20;  // +0x20, 2 fn
     void * m_24;  // +0x24, 2 fn
     void * m_28;  // +0x28, 2 fn
     u8 unk_2C[0x18];

@@ -3,13 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D7740_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D6B90.h"
 
 
 // module code.bin; vtable of 18 slots
-class Unk_main_vtable_005D7740 {
+class Unk_main_vtable_005D7740 : public Unk_main_vtable_005D6B90 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D7740();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -26,14 +26,7 @@ public:
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
-    u8 unk_4[0x1e];
-    u8 m_22;  // +0x22, 1 fn
-    u8 unk_23[0x25];
-    u32 m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x4];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
 };
 
-// 32-bit layout: at least 0x58 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x39c bytes (highest member seen); allocation sites disagree or are absent
 #endif

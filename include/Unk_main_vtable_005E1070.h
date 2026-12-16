@@ -30,11 +30,11 @@ public:
     u8 m_b;  // +0xb, 4 fn
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 4 fn
-    u32 m_14;  // +0x14, 4 fn
+    void * m_14;  // +0x14, 4 fn
     u32 m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 2 fn
     u32 m_20;  // +0x20, 4 fn
-    u32 m_24;  // +0x24, 3 fn
+    void * m_24;  // +0x24, 3 fn
     u32 m_28;  // +0x28, 3 fn
 };
 

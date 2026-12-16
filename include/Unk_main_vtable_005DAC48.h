@@ -121,7 +121,7 @@ public:
     Unk_main_vtable_005DAC48_Poly *m_80;  // +0x80, 8 fn, slots called 0x2c,0x70
     Unk_main_vtable_005DAC48_Poly *m_84;  // +0x84, 6 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_88;  // +0x88, 11 fn, slots called 0x4
-    u32 m_8c;  // +0x8c, 7 fn
+    void * m_8c;  // +0x8c, 7 fn
     Unk_main_vtable_005DAC48_Poly *m_90;  // +0x90, 4 fn, slots called 0x54,0x5c
     Unk_main_vtable_005DAC48_Poly *m_94;  // +0x94, 13 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_98;  // +0x98, 7 fn, slots called 0x4
@@ -142,7 +142,7 @@ public:
     u8 unk_CD[0x3];
     u8 m_d0;  // +0xd0, 5 fn
     u8 unk_D1[0x7];
-    u32 m_d8;  // +0xd8, 5 fn
+    void * m_d8;  // +0xd8, 5 fn
     u8 unk_DC[0x14];
     u8 m_f0;  // +0xf0, 1 fn
     u8 unk_F1[0x7];

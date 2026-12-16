@@ -28,7 +28,7 @@ public:
     Unk_DllWazaOboe_vtable_000079AC_Poly *m_20;  // +0x20, 3 fn, slots called 0x8
     u8 unk_24[0x4];
     u32 m_28;  // +0x28, 2 fn
-    u32 m_2c;  // +0x2c, 1 fn
+    void * m_2c;  // +0x2c, 1 fn
 };
 
 // 32-bit layout: at least 0x30 bytes (highest member seen); allocation sites disagree or are absent

@@ -3,14 +3,14 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001ED68_H
 
 #include "types.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001ED88.h"
 
 
 // module DllBattleMatch; vtable of 2 slots
-class Unk_DllBattleMatch_vtable_0001ED68 {
+class Unk_DllBattleMatch_vtable_0001ED68 : public Unk_DllBattleMatch_vtable_0001ED88 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllBattleMatch_vtable_0001ED68();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
 #endif

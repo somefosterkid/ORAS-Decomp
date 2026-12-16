@@ -25,7 +25,7 @@ public:
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 1 fn
     u8 unk_30[0xc];
-    u32 m_3c;  // +0x3c, 1 fn
+    void * m_3c;  // +0x3c, 1 fn
     Unk_main_vtable_005DD6F8_Poly *m_40;  // +0x40, 1 fn, slots called 0x4
     u8 unk_44[0x18];
     u32 m_5c;  // +0x5c, 1 fn

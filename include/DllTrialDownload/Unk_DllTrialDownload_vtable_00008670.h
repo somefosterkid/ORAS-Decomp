@@ -62,16 +62,16 @@ public:
     u8 unk_B1[0x3];
     Unk_DllTrialDownload_vtable_00008670_Poly *m_b4;  // +0xb4, 3 fn, slots called 0x4
     u8 unk_B8[0x4];
-    u32 m_bc;  // +0xbc, 3 fn
-    u32 m_c0;  // +0xc0, 3 fn
+    void * m_bc;  // +0xbc, 3 fn
+    void * m_c0;  // +0xc0, 3 fn
     u8 unk_C4[0x2];
     u8 m_c6;  // +0xc6, 2 fn
     u8 unk_C7[0x1];
-    u32 m_c8;  // +0xc8, 2 fn
+    void * m_c8;  // +0xc8, 2 fn
     u8 unk_CC[0x4];
     Unk_DllTrialDownload_vtable_00008670_Poly *m_d0;  // +0xd0, 3 fn, slots called 0x4
-    u32 m_d4;  // +0xd4, 3 fn
-    u32 m_d8;  // +0xd8, 1 fn
+    void * m_d4;  // +0xd4, 3 fn
+    void * m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn
     u8 m_e0;  // +0xe0, 1 fn
     u8 unk_E1[0x7b];

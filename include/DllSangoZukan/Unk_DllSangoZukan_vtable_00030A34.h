@@ -19,7 +19,7 @@ public:
     u8 unk_4[0xc];
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x10];
-    u32 m_24;  // +0x24, 1 fn
+    void * m_24;  // +0x24, 1 fn
     u8 unk_28[0x4];
     u8 m_2c;  // +0x2c, 1 fn
     u8 unk_2D[0x3];

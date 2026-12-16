@@ -19,7 +19,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     void * m_4;  // +0x4, 5 fn
-    u32 m_8;  // +0x8, 5 fn
+    void * m_8;  // +0x8, 5 fn
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 2 fn

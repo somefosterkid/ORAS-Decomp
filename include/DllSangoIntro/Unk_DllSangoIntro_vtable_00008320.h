@@ -17,7 +17,7 @@ public:
     virtual void vf1();  // slot 1
     u8 unk_4[0x8];
     Unk_DllSangoIntro_vtable_00008320_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
-    u32 m_10;  // +0x10, 2 fn
+    void * m_10;  // +0x10, 2 fn
 };
 
 // 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent

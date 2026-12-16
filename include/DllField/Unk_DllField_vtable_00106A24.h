@@ -3,14 +3,14 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00106A24_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_vtable_00106A5C.h"
 
 
 // module DllField; vtable of 2 slots
-class Unk_DllField_vtable_00106A24 {
+class Unk_DllField_vtable_00106A24 : public Unk_DllField_vtable_00106A5C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_00106A24();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x74 bytes (highest member seen); allocation sites disagree or are absent
 #endif

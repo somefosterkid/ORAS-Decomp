@@ -3,16 +3,14 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D8920_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D9BE8.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D8920 {
+class Unk_main_vtable_005D8920 : public Unk_main_vtable_005D9BE8 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    u8 unk_4[0x24];
-    u32 m_28;  // +0x28, 1 fn
+    virtual ~Unk_main_vtable_005D8920();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x1d8 bytes (highest member seen); allocation sites disagree or are absent
 #endif

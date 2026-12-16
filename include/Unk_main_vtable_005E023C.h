@@ -16,7 +16,7 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x38];
-    u32 m_3c;  // +0x3c, 2 fn
+    void * m_3c;  // +0x3c, 2 fn
     Unk_main_vtable_005E023C_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
     Unk_main_vtable_005E023C_Poly *m_44;  // +0x44, 2 fn, slots called 0x4
     u8 unk_48[0x14];

@@ -46,7 +46,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u8 unk_58[0x4];
-    u32 m_5c;  // +0x5c, 1 fn
+    void * m_5c;  // +0x5c, 1 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -56,7 +56,7 @@ public:
     u8 unk_78[0x4];
     s8 m_7c;  // +0x7c, 1 fn
     u8 unk_7D[0x3];
-    u32 m_80;  // +0x80, 5 fn
+    void * m_80;  // +0x80, 5 fn
     Unk_DllPhotoSaverSecretBase_vtable_0000342C_Poly *m_84;  // +0x84, 7 fn, slots called 0x4
     u8 m_88;  // +0x88, 2 fn
     u8 m_89;  // +0x89, 1 fn

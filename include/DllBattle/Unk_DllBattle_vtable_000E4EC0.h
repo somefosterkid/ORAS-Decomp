@@ -186,18 +186,18 @@ public:
     Unk_DllBattle_vtable_000E4EC0_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_78;  // +0x78, 1 fn, slots called 0x4
     u32 m_7c;  // +0x7c, 2 fn
-    u32 m_80;  // +0x80, 2 fn
+    void * m_80;  // +0x80, 2 fn
     u8 unk_84[0x4];
-    u32 m_88;  // +0x88, 1 fn
-    u32 m_8c;  // +0x8c, 2 fn
-    u32 m_90;  // +0x90, 2 fn
+    void * m_88;  // +0x88, 1 fn
+    void * m_8c;  // +0x8c, 2 fn
+    void * m_90;  // +0x90, 2 fn
     u8 m_94;  // +0x94, 2 fn
     u8 unk_95[0xf];
     u8 m_a4;  // +0xa4, 1 fn
     u8 unk_A5[0x7];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_ac;  // +0xac, 1 fn, slots called 0x4
     u8 unk_B0[0x1c];
-    u32 m_cc;  // +0xcc, 1 fn
+    void * m_cc;  // +0xcc, 1 fn
     u8 unk_D0[0x1c];
     u8 m_ec;  // +0xec, 2 fn
     u8 unk_ED[0x7];
@@ -213,7 +213,7 @@ public:
     u8 unk_114[0x14];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_128;  // +0x128, 2 fn, slots called 0x4
     u8 unk_12C[0x4];
-    u32 m_130;  // +0x130, 1 fn
+    void * m_130;  // +0x130, 1 fn
     u8 unk_134[0x20];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_154;  // +0x154, 1 fn, slots called 0xc
     Unk_DllBattle_vtable_000E4EC0_Poly *m_158;  // +0x158, 1 fn, slots called 0xc,0x60
@@ -228,16 +228,16 @@ public:
     void * m_194;  // +0x194, 2 fn
     void * m_198;  // +0x198, 2 fn
     void * m_19c;  // +0x19c, 2 fn
-    u32 m_1a0;  // +0x1a0, 1 fn
+    void * m_1a0;  // +0x1a0, 1 fn
     Unk_DllBattle_vtable_000E4EC0_Poly *m_1a4;  // +0x1a4, 1 fn, slots called 0x4
-    u32 m_1a8;  // +0x1a8, 1 fn
+    void * m_1a8;  // +0x1a8, 1 fn
     u8 unk_1AC[0x1c];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_1c8;  // +0x1c8, 1 fn, slots called 0x4
     u8 unk_1CC[0xc];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_1d8;  // +0x1d8, 1 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_1dc;  // +0x1dc, 1 fn, slots called 0x4
     u8 unk_1E0[0x8];
-    u32 m_1e8;  // +0x1e8, 1 fn
+    void * m_1e8;  // +0x1e8, 1 fn
     Unk_DllBattle_vtable_000E4EC0_Poly *m_1ec;  // +0x1ec, 2 fn, slots called 0x4,0x10
     Unk_DllBattle_vtable_000E4EC0_Poly *m_1f0;  // +0x1f0, 1 fn, slots called 0x48
     u32 m_1f4;  // +0x1f4, 1 fn
@@ -261,7 +261,7 @@ public:
     u8 unk_258[0x70];
     u32 m_2c8;  // +0x2c8, 4 fn
     u8 unk_2CC[0x8];
-    u32 m_2d4;  // +0x2d4, 2 fn
+    void * m_2d4;  // +0x2d4, 2 fn
     u8 unk_2D8[0x16c];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_444;  // +0x444, 2 fn, slots called 0x4
     u8 unk_448[0x44];
@@ -279,8 +279,8 @@ public:
     u8 unk_4BC[0x1d8];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_694;  // +0x694, 2 fn, slots called 0x4
     u8 unk_698[0x4];
-    u32 m_69c;  // +0x69c, 1 fn
-    u32 m_6a0;  // +0x6a0, 1 fn
+    void * m_69c;  // +0x69c, 1 fn
+    void * m_6a0;  // +0x6a0, 1 fn
     Unk_DllBattle_vtable_000E4EC0_Poly *m_6a4;  // +0x6a4, 1 fn, slots called 0x4
     u8 unk_6A8[0x24];
     u8 m_6cc;  // +0x6cc, 1 fn
@@ -301,7 +301,7 @@ public:
     u32 m_844;  // +0x844, 1 fn
     u8 unk_848[0x4];
     u32 m_84c;  // +0x84c, 1 fn
-    u32 m_850;  // +0x850, 1 fn
+    void * m_850;  // +0x850, 1 fn
     u8 unk_854[0x2c];
     s8 m_880;  // +0x880, 1 fn
     s8 m_881;  // +0x881, 1 fn
@@ -312,7 +312,7 @@ public:
     u8 unk_94A[0xb2];
     Unk_DllBattle_vtable_000E4EC0_Poly *m_9fc;  // +0x9fc, 2 fn, slots called 0x4
     u32 m_a00;  // +0xa00, 3 fn
-    u32 m_a04;  // +0xa04, 3 fn
+    void * m_a04;  // +0xa04, 3 fn
     u32 m_a08;  // +0xa08, 1 fn
     u32 m_a0c;  // +0xa0c, 1 fn
     u8 unk_A10[0x294];
@@ -321,10 +321,10 @@ public:
     u32 m_cac;  // +0xcac, 1 fn
     Unk_main_vtable_005DE89C *m_cb0;  // +0xcb0, 2 fn, slots called 0x8
     Unk_main_vtable_005DE89C *m_cb4;  // +0xcb4, 2 fn, slots called 0x8
-    u32 m_cb8;  // +0xcb8, 3 fn
-    u32 m_cbc;  // +0xcbc, 3 fn
-    u32 m_cc0;  // +0xcc0, 2 fn
-    u32 m_cc4;  // +0xcc4, 2 fn
+    void * m_cb8;  // +0xcb8, 3 fn
+    void * m_cbc;  // +0xcbc, 3 fn
+    void * m_cc0;  // +0xcc0, 2 fn
+    void * m_cc4;  // +0xcc4, 2 fn
     u8 m_cc8;  // +0xcc8, 2 fn
     u8 unk_CC9[0x7];
     u8 m_cd0;  // +0xcd0, 1 fn
@@ -357,7 +357,7 @@ public:
     Unk_DllBattle_vtable_000E4EC0_Poly *m_f00;  // +0xf00, 3 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_f04;  // +0xf04, 4 fn, slots called 0x4
     Unk_DllBattle_vtable_000E4EC0_Poly *m_f08;  // +0xf08, 2 fn, slots called 0x4
-    u32 m_f0c;  // +0xf0c, 4 fn
+    void * m_f0c;  // +0xf0c, 4 fn
 };
 
 // 32-bit layout: at least 0xf10 bytes (highest member seen); allocation sites disagree or are absent

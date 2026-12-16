@@ -20,7 +20,7 @@ public:
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
     Unk_DllTitle_vtable_0001F0EC_Poly *m_4;  // +0x4, 1 fn, slots called 0xc
     void * m_8;  // +0x8, 3 fn
-    u32 m_c;  // +0xc, 1 fn
+    void * m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn

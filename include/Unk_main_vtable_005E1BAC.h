@@ -33,7 +33,7 @@ public:
     u32 m_1c;  // +0x1c, 2 fn
     u8 m_20;  // +0x20, 2 fn
     u8 unk_21[0x3];
-    u32 m_24;  // +0x24, 3 fn
+    void * m_24;  // +0x24, 3 fn
     Unk_main_vtable_005E1BAC_Poly *m_28;  // +0x28, 3 fn, slots called 0x4
     u8 unk_2C[0x127c];
     u32 m_12a8;  // +0x12a8, 3 fn

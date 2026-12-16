@@ -94,7 +94,7 @@ public:
     virtual void vf13();  // slot 13
     u32 m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 3 fn
-    u32 m_c;  // +0xc, 3 fn
+    void * m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 4 fn
     Unk_DllUSGymEsper_vtable_00002178_Poly *m_14;  // +0x14, 1 fn, slots called 0xcc,0xd4,0xe8,0x100,0x108
     u32 m_18;  // +0x18, 1 fn

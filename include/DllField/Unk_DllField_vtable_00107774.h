@@ -30,7 +30,7 @@ public:
     u32 m_40;  // +0x40, 1 fn
     f32 m_44;  // +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 2 fn
+    void * m_4c;  // +0x4c, 2 fn
 };
 
 // 32-bit layout: at least 0x50 bytes (highest member seen); allocation sites disagree or are absent

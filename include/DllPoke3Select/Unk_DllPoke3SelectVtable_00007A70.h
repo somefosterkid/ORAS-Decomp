@@ -17,8 +17,8 @@ public:
     virtual void vf1();  // slot 1
     u32 m_4;  // +0x4, 2 fn
     u8 unk_8[0x4];
-    u32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 2 fn
+    void * m_c;  // +0xc, 2 fn
+    void * m_10;  // +0x10, 2 fn
     Unk_DllPoke3SelectVtable_00007A70_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
 };
 
