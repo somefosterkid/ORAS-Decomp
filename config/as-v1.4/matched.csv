@@ -2559,6 +2559,8 @@ where,symbol,source,key
 0x00320E54,Unk_main_vtable_005DBDACD0Ev,src/main/unsorted/Structors.cpp,883508350bfbc125
 0x00320E58,sub_00320E58,src/main/generated/tiny_002.cpp,9638369af166b912
 0x00320F44,sub_00320F44,src/main/generated/tiny_002.cpp,fe947ecbb24d3602
+0x00321C34,Unk_main_vtable_005DBDFC::SetName,src/main/Unk_main_vtable_005DBDFC.cpp,d22528bbdfb15399
+0x00321CDC,Unk_main_vtable_005DBDFC::~Unk_main_vtable_005DBDFC@D0,src/main/Unk_main_vtable_005DBDFC.cpp,962c2af871b1c451
 0x00322228,_ZN14Unk_DListOwner6RemoveEP13Unk_DListItem,src/main/DListOwner.cpp,cafba22417c28561
 0x00322248,sub_00322248,src/main/generated/tiny_002.cpp,8b1afecf82fcddb0
 0x00322628,_ZN2nw3lyt4Pane12SetTranslateEPK4Vec3,src/main/nw/lyt/Layout.cpp,40bed239835742d4

@@ -1,4 +1,5 @@
 # code.bin@002DCD70: names for match.py (tools/g6/symbols.py add)
 _ZdaPv = code.bin:0x002FF2F8
 __aeabi_idivmod = code.bin:0x0030093C
+_ZN22Unk_main_005DBDFC_BaseD1Ev = code.bin:0x003024A8
 __cxa_guard_acquire = code.bin:0x003031FE
