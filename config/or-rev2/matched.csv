@@ -7708,6 +7708,7 @@ where,symbol,source,key
 0x004E9ED8,sub_004E9ED8,src/main/generated/tiny_005.cpp,4dcacf8a77fc7d87
 0x004EA050,sub_004EA050,src/main/generated/tiny_005.cpp,372fd17f0fd3dda7
 0x004EA098,sub_main_004EA098,src/main/landlint/main_004EA098.cpp,4fea24cb811ffddc
+0x004EA0D0,sub_main_004EA0D0,src/main/autoport/main_004EA0D0.cpp,81399ba9f1baa3d5
 0x004EA118,sub_004EA118,src/main/generated/tiny_005.cpp,0d763fdfc273093b
 0x004EA12C,sub_004EA12C,src/main/generated/tiny_005.cpp,30b80cc20603f649
 0x004EA13C,sub_main_004EA13C,src/main/landlint/main_004EA13C.cpp,133cea3cc1940d2f
