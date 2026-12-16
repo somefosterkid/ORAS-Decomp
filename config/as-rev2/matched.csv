@@ -7891,6 +7891,10 @@ where,symbol,source,key
 0x0054D4A4,sub_0054D4A4,src/main/generated/tiny_006.cpp,521a259756130902
 0x0054D4A8,sub_0054D4A8,src/main/generated/tiny_006.cpp,602528089614950b
 0x0054E2A8,Unk_main_vtable_005DE45C::~Unk_main_vtable_005DE45C@D0,src/main/Unk_main_vtable_005DE45C.cpp,14b91c68cc213038
+0x0054E558,Unk_main_vtable_005DE46C::~Unk_main_vtable_005DE46C@D0,src/main/Unk_main_vtable_005DE46C.cpp,be861c76118479f1
+0x0054E5F0,Unk_main_vtable_005DE46C::~Unk_main_vtable_005DE46C@D1,src/main/Unk_main_vtable_005DE46C.cpp,9111ede257293792
+0x0054EA00,Unk_main_vtable_005DE47C::~Unk_main_vtable_005DE47C@D0,src/main/Unk_main_vtable_005DE47C.cpp,e6080aa6cf52abef
+0x0054EA94,Unk_main_vtable_005DE47C::~Unk_main_vtable_005DE47C@D1,src/main/Unk_main_vtable_005DE47C.cpp,f59573898431afb5
 0x0054EB70,_ZN12Unk_StepLerp7AdvanceEv,src/main/nodering/StepLerp.cpp,23919b560c406f7f
 0x0054EBDC,sub_0054EBDC,src/main/generated/tiny_006.cpp,534da26d1e94a974
 0x0054EBE0,sub_0054EBE0,src/main/generated/tiny_006.cpp,2883e7d8213286c3
@@ -16864,6 +16868,7 @@ DllStatus:0x0000A648,Unk_DllStatus_vtable_00011384D1Ev,src/DllStatus/unsorted/Un
 DllStatus:0x0000A67C,f_DllStatus_0000A67C,src/DllStatus/generated/tiny_000.cpp,b5c070040a588341
 DllStatus:0x0000A680,f_DllStatus_0000A680,src/DllStatus/generated/tiny_000.cpp,bbb397fdbbba0980
 DllStatus:0x0000A684,f_DllStatus_0000A684,src/DllStatus/generated/tiny_000.cpp,c656379811c66332
+DllStatus:0x0000BFF4,Unk_DllStatus_vtable_000113BC::vf4,src/DllStatus/unsorted/Unk_DllStatus_vtable_000113BC.cpp,4bdd5c4d2ad07589
 DllStatus:0x0000C8B4,f_DllStatus_0000C8B4,src/DllStatus/generated/tiny_000.cpp,4e18703a0e6af8be
 DllStatus:0x0000C8B8,f_DllStatus_0000C8B8,src/DllStatus/generated/tiny_000.cpp,ac2371a8e9ad9069
 DllStatus:0x0000C968,f_DllStatus_0000C968,src/DllStatus/unsorted/f_DllStatus_0000C968.cpp,ce1fd699016d59fd
