@@ -101,7 +101,7 @@ DllTrialHouseResult	12	12	628	0	0	0	0
 DllUSAreaBridge	24	24	424	0	0	0	0
 DllUSAreaFriendShip	19	19	176	0	0	0	0
 DllUSAreaTenji	16	16	168	0	0	0	0
-DllUSAreaWaterSurface	10	10	204	0	0	0	0
+DllUSAreaWaterSurface	11	11	456	0	0	0	0
 DllUSBigFourDragon	16	16	144	0	0	0	0
 DllUSContestMuseum	11	11	280	0	0	0	0
 DllUSContestVenue	13	13	484	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	45	45	1844	0	0	0	0
 DllWazaOmoidashi	46	46	1356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8794	8774	249082	0	20	0	0
+code.bin	8798	8778	249434	0	20	0	0
