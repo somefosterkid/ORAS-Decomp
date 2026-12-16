@@ -1,14 +1,8 @@
 #include "types.h"
+#include "DllContestPortrait/__attribute__.h"
 
 // Class, struct, field, and function names in this file are guesses.
 
-struct __attribute__((packed)) ContestPortraitEntry {
-    u16 species;
-    u16 form;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_c;
-};
 
 extern const ContestPortraitEntry data_DllContestPortrait_00001000[];
 
