@@ -13,6 +13,23 @@ struct Unk_DllSangoZukan_vtable_00030B8C_Poly {
     virtual void vf1();
 };
 
+// Object at +0x10: only the word at +0x20 is read (by the init).
+struct Unk_ZukanSrc10 {
+    u8 unk_00[0x20];
+    u32 m_20;
+};
+
+// Setup block the init builds on the stack for the object it stores at +0x1c.
+struct Unk_ZukanSetup1C {
+    void *m_a;
+    void *m_b;
+    Unk_DllSangoZukan_vtable_00030B8C_Poly *m_p28;
+    Unk_DllSangoZukan_vtable_00030B8C_Poly *m_p2c;
+    u8 m_flag;
+    u32 m_src20;
+    u32 m_14;
+};
+
 class Unk_DllSangoZukan_vtable_00030B8C {
 public:
     Unk_DllSangoZukan_vtable_00030B8C();  // constructor, DllSangoZukan:0001A3A4
@@ -23,7 +40,7 @@ public:
     virtual void vf5();  // slot 5, DllSangoZukan:00028850
     virtual void vf6();  // slot 6, DllSangoZukan:0002886C
     virtual void vf7();  // slot 7, DllSangoZukan:00028898
-    virtual void vf8();  // slot 8, DllSangoZukan:00009BA4
+    virtual int vf8();  // slot 8, DllSangoZukan:00009BA4
     virtual void vf9();  // slot 9, DllSangoZukan:00009D48
     virtual void vf10();  // slot 10, DllSangoZukan:00009B1C
     virtual void vf11();  // slot 11, DllSangoZukan:00009D0C
@@ -34,15 +51,15 @@ public:
     virtual void vf16();  // slot 16, DllSangoZukan:000289A0
     u8 m_4;  // +0x4, 8 fn
     u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
-    void *m_10;  // +0x10, 1 fn
+    void *m_8;  // +0x8, 1 fn
+    void *m_c;  // +0xc, 1 fn
+    Unk_ZukanSrc10 *m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
     u8 m_18;  // +0x18, 1 fn
     u8 unk_19[0x3];
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_1c;  // +0x1c, 5 fn, slots called: 0x4
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
+    void *m_20;  // +0x20, 1 fn
+    void *m_24;  // +0x24, 1 fn
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_28;  // +0x28, 2 fn, slots called: 0x4
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_2c;  // +0x2c, 2 fn, slots called: 0x4
     u32 m_30;  // +0x30, 1 fn
