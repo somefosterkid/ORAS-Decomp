@@ -38,7 +38,7 @@ DllFieldEventScreenEffect	7	7	224	0	0	0	0
 DllFieldEventSecretBaseMyBasePc	38	38	904	0	0	0	0
 DllFieldEventSecretBaseOthersBasePc	13	13	636	0	0	0	0
 DllFieldEventSkatePipe	34	34	1428	0	0	0	0
-DllFieldEventSlopeSlip	18	18	800	0	0	0	0
+DllFieldEventSlopeSlip	19	19	844	0	0	0	0
 DllFieldEventTakinobori	5	5	44	0	0	0	0
 DllFriendEntry	13	13	188	0	0	0	0
 DllGameClearSave	9	9	328	0	0	0	0
