@@ -33,11 +33,6 @@ bool Unk_DllField_Fld7::f_DllField_0000E0D4(const void* key, u8* out)
     return false;
 }
 
-struct Unk_DllField_Tail7 {
-    u16 m_00;
-    u8 m_02;
-};
-
 extern "C" u32 data_DllField_000FD738[3];
 extern "C" Unk_DllField_Tail7 data_DllField_0014244C;
 void sub_00361A10(void* a, void* b, u32 c, u32 d);

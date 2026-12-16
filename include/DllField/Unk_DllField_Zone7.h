@@ -61,6 +61,11 @@ struct Unk_DllField_Fld7 {
     bool f_DllField_0000E0D4(const void* key, u8* out);
 };
 
+struct Unk_DllField_Tail7 {
+    u16 m_00;
+    u8 m_02;
+};
+
 struct Unk_DllField_Holder7 {
     u8 m_unk00[4];
     Unk_DllField_Fld7* m_04;
