@@ -6035,6 +6035,7 @@ where,symbol,source,key
 0x004A7B58,sub_004A7B58,src/main/unsorted/sub_004A7B58.cpp,b0715d117da34e7d
 0x004A7B8C,sub_004A7B8C,src/main/generated/family_014.cpp,745b339e80ba4fa0
 0x004A7BD4,sub_004A7BD4,src/main/generated/family_014.cpp,197680831a180bdc
+0x004A7BF4,Unk_main_vtable_005D4B60::vf3,src/main/Unk_main_vtable_005D4B60.cpp,1e728cadaa4731b2
 0x004A9918,sub_004A9918,src/main/generated/tiny_005.cpp,6f272819c7f53133
 0x004A9FA8,sub_main_004A9FA8,src/main/m2c/main_004A9DA4.cpp,40d85271f5e77ddb
 0x004A9FF8,sub_main_004A9FF8,src/main/m2c/main_004A9DF4.cpp,3eeb14006703023f
