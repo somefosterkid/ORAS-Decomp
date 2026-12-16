@@ -7,15 +7,15 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005E1498_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
 };
 
 // module code.bin; vtable of 2 slots
 // RTTI: xy_system::skybox::Sky
 struct Unk_main_Sky_Elem {
     ~Unk_main_Sky_Elem();  // code.bin:0048E0C8
-    u32 m_0;
-    u32 m_4;
+    Unk_main_vtable_005E1498_Poly *m_0;
+    Unk_main_vtable_005E1498_Poly *m_4;
 };
 
 struct Unk_main_Sky_Member1C {
@@ -32,8 +32,9 @@ public:
     Unk_main_Sky_Elem m_elems[2];  // +0x4
     u8 unk_14[0x8];
     Unk_main_Sky_Member1C m_1c;  // +0x1c, holds the poly pointer at +0x24
-    u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
+    Unk_main_vtable_005E1498_Poly *m_28;  // +0x28, 1 fn
+    u8 m_2c;  // +0x2c, 1 fn
+    u8 unk_2d[3];
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
