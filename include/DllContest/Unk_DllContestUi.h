@@ -36,6 +36,13 @@ void f_DllBattle_00012E60(Unk_ContestFx* fx, u32 id);
 void f_DllBattle_00012E58(Unk_ContestFx* fx, u32 id, f32 v);
 void f_DllBattle_00012D50(Unk_ContestFx* fx, u32 id, u32 flag);
 
+// One of the four per-slot queues of the contest screen object (100 bytes each).
+struct Unk_ContestSlot {
+    u32 m_0;        // number of ids handed out so far
+    u32 m_4[3];     // ids to hand out
+    u8 unk_10[100 - 0x10];
+};
+
 // The contest screen object; the field names are guesses, only the offsets are the game's.
 class Unk_DllContestUi {
     u8 unk_0[0x18];
@@ -43,17 +50,25 @@ class Unk_DllContestUi {
     Unk_ContestFx* m_1c;
     u8 unk_20[0x10];
     void* m_30;
-    u8 unk_34[0x260 - 0x34];
+    u8 unk_34[0x90 - 0x34];
+    Unk_ContestSlot m_90[4];
+    u8 unk_220[0x260 - 0x220];
     s32 m_260;
-    u8 unk_264[0x288 - 0x264];
+    u8 m_264;
+    u8 unk_265[3];
+    s32 m_268[4];
+    s32 m_278[4];
     u32 m_288;
     u32 m_28c;
     u8 unk_290[0x2b0 - 0x290];
     s32 m_2b0;
+    u8 unk_2b4[0x2d8 - 0x2b4];
+    s32 m_2d8;
 public:
     void f_DllContest_0000B830(u32 idx, s32 mode);
     void f_DllContest_0000BA58(s32 mode);
     void f_DllContest_0000BB54(s32 kind, bool flag);
+    bool f_DllContest_0000FA20();
 };
 
 #endif
