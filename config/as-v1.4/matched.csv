@@ -375,7 +375,12 @@ where,symbol,source,key
 0x0014EB54,sub_0014EB54,src/main/generated/tiny_000.cpp,8ed4958967c7d4ec
 0x0014EBEC,sub_0014EBEC,src/main/generated/tiny_000.cpp,d3ff10c2312aac19
 0x0014F294,sub_main_0014F294,src/main/autoport/main_0014F294.cpp,a0d5b49b19fd2a39
+0x0014F318,sub_main_0014F318,src/main/m2c/main_0014F318.cpp,d0f60ee8c0bc14c3
+0x0014F350,sub_main_0014F350,src/main/m2c/main_0014F350.cpp,baff2303664e8708
+0x0014F388,sub_main_0014F388,src/main/m2c/main_0014F388.cpp,95b9656edc2f9a0b
+0x0014F800,sub_main_0014F800,src/main/m2c/main_0014F800.cpp,2a53f7f03960e450
 0x0014F840,sub_0014F840,src/main/generated/tiny_000.cpp,708e5ce279ecf085
+0x0014FAE4,sub_main_0014FAE4,src/main/m2c/main_0014FAE4.cpp,15f4d30207da1183
 0x0014FB24,sub_0014FB24,src/main/generated/tiny_000.cpp,aa369399459601cb
 0x0015006C,_ZNK2nn3nex9Holder1388GetSub78Ev,src/main/nn/nex/NexCore.cpp,a7808ad7ac544af8
 0x001501A0,_ZN2nn3nex9Holder1387CallSubEv,src/main/nn/nex/NexCore.cpp,497438b7318fc55c
@@ -6786,6 +6791,7 @@ where,symbol,source,key
 0x004D17F0,sub_004D17F0,src/main/generated/tiny_005.cpp,9d7476f45dd56775
 0x004D192C,sub_004D192C,src/main/generated/tiny_005.cpp,e829e1eba493aa8d
 0x004D19EC,sub_004D19EC,src/main/generated/tiny_005.cpp,f11fa886802f4154
+0x004D1A00,sub_main_004D1A00,src/main/m2c/main_004D1A00.cpp,ffe2ca4eeded52c6
 0x004D1A38,sub_004D1A38,src/main/generated/tiny_005.cpp,e625b81130213579
 0x004D2160,sub_004D2160,src/main/generated/tiny_005.cpp,3aeb960efa338fce
 0x004D2168,sub_main_004D2168,src/main/autoport/main_004D1F64.cpp,837b2cb87f8e337f
@@ -15321,6 +15327,7 @@ DllPoke3Select:0x00000664,f_DllPoke3Select_00000664,src/DllPoke3Select/generated
 DllPoke3Select:0x00000668,f_DllPoke3Select_00000668,src/DllPoke3Select/generated/family_000.cpp,3b1bc671befcf21f
 DllPoke3Select:0x0000077C,f_DllPoke3Select_0000077C,src/DllPoke3Select/generated/tiny_000.cpp,42a618ec068b6100
 DllPoke3Select:0x00000780,f_DllPoke3Select_00000780,src/DllPoke3Select/generated/tiny_000.cpp,2fb6f70af021e641
+DllPoke3Select:0x00000928,sub_DllPoke3Select_00000928,src/DllPoke3Select/m2c/DllPoke3Select_00000928.cpp,f4d82497e2a271bf
 DllPoke3Select:0x00000A78,f_DllPoke3Select_00000A78,src/DllPoke3Select/generated/tiny_000.cpp,32aca3b63a179275
 DllPoke3Select:0x00000F74,f_DllPoke3Select_00000F74,src/DllPoke3Select/generated/tiny_000.cpp,32dcaa27d6b805cf
 DllPoke3Select:0x00001328,Unk_DllPoke3SelectVtable_00007978::~Unk_DllPoke3SelectVtable_00007978@D0,src/DllPoke3Select/Items.cpp,4ffe6e8ab5c4623b
@@ -17875,6 +17882,8 @@ DllUSSecretBase:0x00008B80,f_DllUSSecretBase_00008B80,src/DllUSSecretBase/genera
 DllUSSecretBase:0x00009080,Unk_DllUSSecretBase_vtable_00012344D1Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,289dcf77ed45da56
 DllUSSecretBase:0x000090A8,f_DllUSSecretBase_000090A8,src/DllUSSecretBase/generated/tiny_000.cpp,1d4f6f62d917a56e
 DllUSSecretBase:0x000090AC,f_DllUSSecretBase_000090AC,src/DllUSSecretBase/generated/tiny_000.cpp,6e3e9cfe35b4f2a8
+DllUSSecretBase:0x000090B0,sub_DllUSSecretBase_000090B0,src/DllUSSecretBase/m2c/DllUSSecretBase_000090B0.cpp,d9de656bd14d4bc9
+DllUSSecretBase:0x00009744,sub_DllUSSecretBase_00009744,src/DllUSSecretBase/m2c/DllUSSecretBase_00009744.cpp,d0e087272935f917
 DllUSSecretBase:0x0000A4C8,f_DllUSSecretBase_0000A4C8,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_0000A4C8.cpp,7d8b86846323812a
 DllUSSecretBase:0x0000A4D0,f_DllUSSecretBase_0000A4D0,src/DllUSSecretBase/generated/tiny_000.cpp,991931456f61aaca
 DllUSSecretBase:0x0000A6B0,f_DllUSSecretBase_0000A6B0,src/DllUSSecretBase/generated/tiny_000.cpp,84014a40804784cd
@@ -17890,6 +17899,7 @@ DllUSSecretBase:0x0000B43C,f_DllUSSecretBase_0000B43C,src/DllUSSecretBase/genera
 DllUSSecretBase:0x0000B440,f_DllUSSecretBase_0000B440,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_0000B440.cpp,113b09f07578e4e4
 DllUSSecretBase:0x0000B448,f_DllUSSecretBase_0000B448,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_0000B448.cpp,c3990b5f6f0e1a78
 DllUSSecretBase:0x0000B450,f_DllUSSecretBase_0000B450,src/DllUSSecretBase/generated/tiny_000.cpp,187ccaef2fdf1be9
+DllUSSecretBase:0x0000B4C0,sub_DllUSSecretBase_0000B4C0,src/DllUSSecretBase/m2c/DllUSSecretBase_0000B4C0.cpp,9980350ea4949746
 DllUSSecretBase:0x0000E444,f_DllUSSecretBase_0000E444,src/DllUSSecretBase/generated/tiny_000.cpp,8c1ecb4c64a4e5bf
 DllUSSecretBase:0x0000E59C,f_DllUSSecretBase_0000E59C,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_0000E59C.cpp,df4a77b5234734e4
 DllUSSecretBase:0x0000E5A4,f_DllUSSecretBase_0000E5A4,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_0000E5A4.cpp,d83b83cac2681463
