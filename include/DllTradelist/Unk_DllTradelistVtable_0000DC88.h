@@ -20,6 +20,7 @@ struct Unk_DllTradelistVtable_0000DC88_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllTradelistVtable_0000DC88 {
 public:
+    Unk_DllTradelistVtable_0000DC88();  // ctor DllTradelist:0000B7CC
     virtual ~Unk_DllTradelistVtable_0000DC88();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

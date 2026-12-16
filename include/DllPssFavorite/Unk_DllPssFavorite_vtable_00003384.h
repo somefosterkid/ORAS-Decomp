@@ -8,6 +8,7 @@
 // module DllPssFavorite; vtable of 2 slots
 class Unk_DllPssFavorite_vtable_00003384 {
 public:
+    Unk_DllPssFavorite_vtable_00003384();  // ctor DllPssFavorite:000015B4
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x24];

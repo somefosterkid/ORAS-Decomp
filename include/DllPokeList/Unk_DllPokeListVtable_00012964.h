@@ -14,6 +14,7 @@ struct Unk_DllPokeListVtable_00012964_Poly {
 // member object Unk_main_vtable_005DD480 at +0xc (constructed after the vptr store)
 class Unk_DllPokeListVtable_00012964 {
 public:
+    Unk_DllPokeListVtable_00012964();  // ctor DllPokeList:00000918 DllPokeList:00010580 DllPokeList:000105DC DllPokeList:00010728 DllPokeList:00010784
     virtual ~Unk_DllPokeListVtable_00012964();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
     Unk_DllPokeListVtable_00012964_Poly *m_8;  // +0x8, 3 fn, slots called 0x4

@@ -4,11 +4,14 @@
 
 #include "types.h"
 
+class Unk_DllField_vtable_00107604;
 
 // module DllPoke3Select; vtable of 7 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllPoke3SelectVtable_00007898 {
 public:
+    Unk_DllPoke3SelectVtable_00007898();  // ctor DllPoke3Select:0000063C
+    Unk_DllPoke3SelectVtable_00007898(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPoke3Select:000037B4
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)

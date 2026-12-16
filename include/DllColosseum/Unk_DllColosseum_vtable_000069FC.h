@@ -21,6 +21,7 @@ struct Unk_DllColosseum_vtable_000069FC_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllColosseum_vtable_000069FC {
 public:
+    Unk_DllColosseum_vtable_000069FC();  // ctor DllColosseum:00005264
     virtual ~Unk_DllColosseum_vtable_000069FC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -8,6 +8,7 @@
 // module DllUSBigFourDragon; vtable of 14 slots
 class Unk_DllUSBigFourDragon_vtable_00001068 {
 public:
+    Unk_DllUSBigFourDragon_vtable_00001068();  // ctor DllUSBigFourDragon:000001D0
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

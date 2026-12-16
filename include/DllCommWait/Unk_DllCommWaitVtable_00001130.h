@@ -13,6 +13,7 @@ struct Unk_DllCommWaitVtable_00001130_Poly {
 // module DllCommWait; vtable of 9 slots
 class Unk_DllCommWaitVtable_00001130 {
 public:
+    Unk_DllCommWaitVtable_00001130();  // ctor DllCommWait:0000085C
     virtual ~Unk_DllCommWaitVtable_00001130();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

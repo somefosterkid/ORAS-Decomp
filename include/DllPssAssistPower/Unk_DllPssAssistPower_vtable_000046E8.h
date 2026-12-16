@@ -8,6 +8,7 @@
 // module DllPssAssistPower; vtable of 6 slots
 class Unk_DllPssAssistPower_vtable_000046E8 {
 public:
+    Unk_DllPssAssistPower_vtable_000046E8();  // ctor DllPssAssistPower:00000D64 DllPssAssistPower:00000D9C
     virtual ~Unk_DllPssAssistPower_vtable_000046E8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -8,6 +8,7 @@
 // module DllStartMenu; vtable of 6 slots
 class Unk_DllStartMenu_vtable_000022B0 {
 public:
+    Unk_DllStartMenu_vtable_000022B0();  // ctor DllStartMenu:00001B08 DllStartMenu:00001B40
     virtual ~Unk_DllStartMenu_vtable_000022B0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -8,6 +8,7 @@
 // module DllTitle; vtable of 7 slots
 class Unk_DllTitle_vtable_0001F394 {
 public:
+    Unk_DllTitle_vtable_0001F394();  // ctor DllTitle:00018E74
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

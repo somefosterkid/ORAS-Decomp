@@ -19,6 +19,7 @@ struct Unk_DllStartMenu_vtable_00002284_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllStartMenu_vtable_00002284 {
 public:
+    Unk_DllStartMenu_vtable_00002284();  // ctor DllStartMenu:00001AE4
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

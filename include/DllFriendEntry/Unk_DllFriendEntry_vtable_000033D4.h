@@ -21,6 +21,7 @@ struct Unk_DllFriendEntry_vtable_000033D4_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllFriendEntry_vtable_000033D4 {
 public:
+    Unk_DllFriendEntry_vtable_000033D4();  // ctor DllFriendEntry:00002448
     virtual ~Unk_DllFriendEntry_vtable_000033D4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

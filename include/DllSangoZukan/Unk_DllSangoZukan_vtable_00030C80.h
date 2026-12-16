@@ -25,6 +25,7 @@ struct Unk_DllSangoZukan_vtable_00030C80_Poly {
 // module DllSangoZukan; vtable of 2 slots
 class Unk_DllSangoZukan_vtable_00030C80 {
 public:
+    Unk_DllSangoZukan_vtable_00030C80();  // ctor DllSangoZukan:00008520 DllSangoZukan:0001F908
     virtual ~Unk_DllSangoZukan_vtable_00030C80();  // slots 0,1
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];

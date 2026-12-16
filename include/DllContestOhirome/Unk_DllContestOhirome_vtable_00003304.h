@@ -17,6 +17,7 @@ struct Unk_DllContestOhirome_vtable_00003304_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllContestOhirome_vtable_00003304 {
 public:
+    Unk_DllContestOhirome_vtable_00003304();  // ctor DllContestOhirome:00000944
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

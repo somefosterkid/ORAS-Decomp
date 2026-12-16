@@ -8,6 +8,7 @@
 // module DllField; vtable of 2 slots
 class Unk_DllField_vtable_001072CC {
 public:
+    Unk_DllField_vtable_001072CC(u32 a1);  // ctor DllField:0009F0B8
     virtual ~Unk_DllField_vtable_001072CC();  // slots 0,1
     u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 3 fn

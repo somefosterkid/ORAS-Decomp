@@ -15,6 +15,7 @@ struct Unk_DllStrInputVtable_00009628_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllStrInputVtable_00009628 {
 public:
+    Unk_DllStrInputVtable_00009628();  // ctor DllStrInput:000064E4
     virtual ~Unk_DllStrInputVtable_00009628();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3

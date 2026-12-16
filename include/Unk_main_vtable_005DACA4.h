@@ -20,6 +20,7 @@ struct Unk_main_vtable_005DACA4_Poly {
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DACA4 {
 public:
+    Unk_main_vtable_005DACA4();  // ctor code.bin:00294090 code.bin:002AFBB0 code.bin:002AFC08
     virtual ~Unk_main_vtable_005DACA4();  // slots 0,1
     Unk_main_vtable_005DACA4_Poly *m_4;  // +0x4, 3 fn, slots called 0x4,0x8,0x20
     Unk_main_vtable_005DACA4_Poly *m_8;  // +0x8, 4 fn, slots called 0x4

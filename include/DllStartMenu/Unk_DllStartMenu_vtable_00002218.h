@@ -18,6 +18,7 @@ struct Unk_DllStartMenu_vtable_00002218_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllStartMenu_vtable_00002218 {
 public:
+    Unk_DllStartMenu_vtable_00002218(u32 a1, u32 a2);  // ctor DllStartMenu:00001654
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

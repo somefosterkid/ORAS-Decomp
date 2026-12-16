@@ -14,6 +14,7 @@ struct Unk_DllLiveCup_vtable_0000BDD0_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllLiveCup_vtable_0000BDD0 {
 public:
+    Unk_DllLiveCup_vtable_0000BDD0();  // ctor DllLiveCup:0000351C
     virtual ~Unk_DllLiveCup_vtable_0000BDD0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

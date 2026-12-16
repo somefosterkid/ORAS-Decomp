@@ -8,6 +8,7 @@
 // module DllTrainerCase; vtable of 6 slots
 class Unk_DllTrainerCase_vtable_000047CC {
 public:
+    Unk_DllTrainerCase_vtable_000047CC();  // ctor DllTrainerCase:00000BF8 DllTrainerCase:00000C38 DllTrainerCase:00003B2C DllTrainerCase:00003B68
     virtual ~Unk_DllTrainerCase_vtable_000047CC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

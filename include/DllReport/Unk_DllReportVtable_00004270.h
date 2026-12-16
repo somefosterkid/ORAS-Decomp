@@ -29,6 +29,7 @@ struct Unk_DllReportVtable_00004270_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllReportVtable_00004270 {
 public:
+    Unk_DllReportVtable_00004270();  // ctor DllReport:00002F18
     virtual ~Unk_DllReportVtable_00004270();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

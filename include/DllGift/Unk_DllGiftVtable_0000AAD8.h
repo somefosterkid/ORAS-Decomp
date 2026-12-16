@@ -8,6 +8,7 @@
 // module DllGift; vtable of 12 slots
 class Unk_DllGiftVtable_0000AAD8 {
 public:
+    Unk_DllGiftVtable_0000AAD8();  // ctor DllGift:00001784
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

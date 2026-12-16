@@ -20,6 +20,7 @@ struct Unk_DllColosseum_vtable_00006A28_Poly {
 // module DllColosseum; vtable of 6 slots
 class Unk_DllColosseum_vtable_00006A28 {
 public:
+    Unk_DllColosseum_vtable_00006A28();  // ctor DllColosseum:000052B8 DllColosseum:00005324
     virtual ~Unk_DllColosseum_vtable_00006A28();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
