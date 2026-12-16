@@ -1,6 +1,10 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPssCharaMenu/Unk_f_DllPssCharaMenu_00000B38_Arg0.h"
+#include "DllPssCharaMenu/Unk_f_DllPssCharaMenu_00001174_Arg0.h"
+#include "DllPssCharaMenu/Unk_f_DllPssCharaMenu_00002D84_Arg0.h"
+#include "DllPssCharaMenu/Unk_f_DllPssCharaMenu_00003808_Arg0.h"
 
 u32 f_DllPssCharaMenu_000017F8(u8 *);
 u32 f_DllPssCharaMenu_00002914(u8 *);
@@ -17,18 +21,18 @@ void f_DllPssCharaMenu_00000674()
 }
 
 //! DllPssCharaMenu:0x00000B38 f_DllPssCharaMenu_00000B38
-void f_DllPssCharaMenu_00000B38(u8 *a0)
+void f_DllPssCharaMenu_00000B38(Unk_f_DllPssCharaMenu_00000B38_Arg0 *a0)
 {
-    *(u8 *)((u8 *)*(u32 *)(a0 + 4) + 28) = (u8)2;
-    *(u8 *)(a0 + 40) = (u8)1;
-    *(u8 *)(a0 + 41) = (u8)0;
+    a0->m_4->m_1C = (u8)2;
+    a0->m_28 = (u8)1;
+    a0->m_29 = (u8)0;
 }
 
 //! DllPssCharaMenu:0x00001174 f_DllPssCharaMenu_00001174
-void f_DllPssCharaMenu_00001174(u8 *a0)
+void f_DllPssCharaMenu_00001174(Unk_f_DllPssCharaMenu_00001174_Arg0 *a0)
 {
-    *(u8 *)((u8 *)*(u32 *)(a0 + 4) + 28) = (u8)3;
-    *(u8 *)(a0 + 40) = (u8)1;
+    a0->m_4->m_1C = (u8)3;
+    a0->m_28 = (u8)1;
 }
 
 //! DllPssCharaMenu:0x000017F0 f_DllPssCharaMenu_000017F0
@@ -44,9 +48,9 @@ void f_DllPssCharaMenu_0000290C(u8 *a0)
 }
 
 //! DllPssCharaMenu:0x00002D84 f_DllPssCharaMenu_00002D84
-void f_DllPssCharaMenu_00002D84(u8 *a0)
+void f_DllPssCharaMenu_00002D84(Unk_f_DllPssCharaMenu_00002D84_Arg0 *a0)
 {
-    *(u8 *)(a0 + 190) = (u8)1;
+    a0->m_BE = (u8)1;
 }
 
 //! DllPssCharaMenu:0x0000354C f_DllPssCharaMenu_0000354C
@@ -73,8 +77,8 @@ void f_DllPssCharaMenu_00003764()
 }
 
 //! DllPssCharaMenu:0x00003808 f_DllPssCharaMenu_00003808
-void f_DllPssCharaMenu_00003808(u8 *a0)
+void f_DllPssCharaMenu_00003808(Unk_f_DllPssCharaMenu_00003808_Arg0 *a0)
 {
-    *(u8 *)(a0 + 74) = (u8)1;
+    a0->m_4A = (u8)1;
 }
 

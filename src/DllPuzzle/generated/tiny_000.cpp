@@ -1,20 +1,22 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPuzzle/Unk_f_DllPuzzle_00000AD8_Arg0.h"
+#include "DllPuzzle/Unk_f_DllPuzzle_0000100C_Arg0.h"
 
 //! DllPuzzle:0x00000AD8 f_DllPuzzle_00000AD8
-void f_DllPuzzle_00000AD8(u8 *a0)
+void f_DllPuzzle_00000AD8(Unk_f_DllPuzzle_00000AD8_Arg0 *a0)
 {
-    if (*(u8 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 44) + 96) == 1) {
-        *(u8 *)(a0 + 8) = (u8)2;
+    if (a0->m_4->m_2C->m_60 == 1) {
+        a0->m_8 = (u8)2;
     }
 }
 
 //! DllPuzzle:0x0000100C f_DllPuzzle_0000100C
-void f_DllPuzzle_0000100C(u8 *a0)
+void f_DllPuzzle_0000100C(Unk_f_DllPuzzle_0000100C_Arg0 *a0)
 {
-    if (*(u8 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 44) + 96) == 1) {
-        *(u8 *)(a0 + 8) = (u8)2;
+    if (a0->m_4->m_2C->m_60 == 1) {
+        a0->m_8 = (u8)2;
     }
 }
 

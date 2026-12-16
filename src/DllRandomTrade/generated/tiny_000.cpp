@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllRandomTrade/Unk_f_DllRandomTrade_00000E58_Arg0.h"
+#include "DllRandomTrade/Unk_f_DllRandomTrade_0000359C_Arg0.h"
 
 u32 f_DllRandomTrade_00000188();
 u32 f_DllRandomTrade_00001E54(u8 *, u8);
@@ -67,10 +69,10 @@ u32 f_DllRandomTrade_00000E44(u8 *a0)
 }
 
 //! DllRandomTrade:0x00000E58 f_DllRandomTrade_00000E58
-u32 f_DllRandomTrade_00000E58(u8 *a0)
+u32 f_DllRandomTrade_00000E58(Unk_f_DllRandomTrade_00000E58_Arg0 *a0)
 {
-    *(u32 *)(a0 + 12) = 0x15;
-    *(u8 *)(a0 + 299) = (u8)1;
+    a0->m_C = 0x15;
+    a0->m_12B = (u8)1;
     return 1;
 }
 
@@ -88,11 +90,11 @@ u32 f_DllRandomTrade_00002D18(u8 *a0)
 }
 
 //! DllRandomTrade:0x0000359C f_DllRandomTrade_0000359C
-u32 f_DllRandomTrade_0000359C(u8 *a0, u32 a1, u32 a2)
+u32 f_DllRandomTrade_0000359C(Unk_f_DllRandomTrade_0000359C_Arg0 *a0, u32 a1, u32 a2)
 {
     u32 v0 = f_DllRandomTrade_00000470();
     f_DllRandomTrade_000007A8(v0, a2);
-    *(u8 *)((u8 *)*(u32 *)(a0 + 4) + 296) = (u8)1;
+    a0->m_4->m_128 = (u8)1;
     return 1;
 }
 

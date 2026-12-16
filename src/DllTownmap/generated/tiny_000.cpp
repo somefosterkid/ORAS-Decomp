@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllTownmap/Unk_f_DllTownmap_0000A55C_Arg0.h"
 
 u32 f_DllTownmap_000001F8(u32, u32);
 u32 f_DllTownmap_00002BFC(u8 *);
@@ -158,10 +159,10 @@ void f_DllTownmap_00009BDC(u8 *a0)
 }
 
 //! DllTownmap:0x0000A55C f_DllTownmap_0000A55C
-u32 f_DllTownmap_0000A55C(u8 *a0)
+u32 f_DllTownmap_0000A55C(Unk_f_DllTownmap_0000A55C_Arg0 *a0)
 {
-    f_DllTownmap_000004B8(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
-    *(u8 *)(a0 + 189) = (u8)1;
+    f_DllTownmap_000004B8(a0->m_5C, a0->m_58, (u32)0);
+    a0->m_BD = (u8)1;
     return 1;
 }
 

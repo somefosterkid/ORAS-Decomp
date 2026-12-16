@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPssAssistPower/Unk_f_DllPssAssistPower_00000A8C_Arg0.h"
+#include "DllPssAssistPower/Unk_f_DllPssAssistPower_00000E44_Arg0.h"
+#include "DllPssAssistPower/Unk_f_DllPssAssistPower_00002FF4_Arg0.h"
 
 u32 f_DllPssAssistPower_00000310(u32);
 u32 f_DllPssAssistPower_000003C0(u32);
@@ -28,9 +31,9 @@ void f_DllPssAssistPower_00000644()
 }
 
 //! DllPssAssistPower:0x00000A8C f_DllPssAssistPower_00000A8C
-void f_DllPssAssistPower_00000A8C(u8 *a0)
+void f_DllPssAssistPower_00000A8C(Unk_f_DllPssAssistPower_00000A8C_Arg0 *a0)
 {
-    f_DllPssAssistPower_00000310(*(u32 *)((u8 *)*(u32 *)(a0 + 40) + 4));
+    f_DllPssAssistPower_00000310(a0->m_28->m_4);
 }
 
 //! DllPssAssistPower:0x00000BE8 f_DllPssAssistPower_00000BE8
@@ -53,20 +56,20 @@ void f_DllPssAssistPower_00000DE0()
 }
 
 //! DllPssAssistPower:0x00000E44 f_DllPssAssistPower_00000E44
-u32 f_DllPssAssistPower_00000E44(u8 *a0, u32 a1, u32 a2)
+u32 f_DllPssAssistPower_00000E44(Unk_f_DllPssAssistPower_00000E44_Arg0 *a0, u32 a1, u32 a2)
 {
-    if (*(u32 *)(a0 + 148) == 0) {
+    if (a0->m_94 == 0) {
         return 1;
     }
-    *(u8 *)(a0 + 171) = (u8)a2;
-    if (*(u8 *)(a0 + 173) != 1) {
+    a0->m_AB = (u8)a2;
+    if (a0->m_AD != 1) {
         return 1;
     }
     u32 v1 = f_DllPssAssistPower_00000408(a1);
     if (v1 == 0) {
         return 1;
     }
-    *(u8 *)(a0 + 173) = (u8)0;
+    a0->m_AD = (u8)0;
     return 0;
 }
 
@@ -141,8 +144,8 @@ void f_DllPssAssistPower_00002FF0()
 }
 
 //! DllPssAssistPower:0x00002FF4 f_DllPssAssistPower_00002FF4
-void f_DllPssAssistPower_00002FF4(u8 *a0)
+void f_DllPssAssistPower_00002FF4(Unk_f_DllPssAssistPower_00002FF4_Arg0 *a0)
 {
-    f_DllPssAssistPower_00000310(*(u32 *)((u8 *)*(u32 *)(a0 + 36) + 4));
+    f_DllPssAssistPower_00000310(a0->m_24->m_4);
 }
 

@@ -1,6 +1,11 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_000007EC_Arg0.h"
+#include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_00000AEC_Arg0.h"
+#include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_00000DB8_Arg0.h"
+#include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_00000E84_Arg0.h"
+#include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_00003618_Arg0.h"
 
 u32 f_DllFieldEventPlayer_000001C8();
 
@@ -37,10 +42,10 @@ void f_DllFieldEventPlayer_000007E8()
 }
 
 //! DllFieldEventPlayer:0x000007EC f_DllFieldEventPlayer_000007EC
-void f_DllFieldEventPlayer_000007EC(u8 *a0, u32 a1, u8 a2)
+void f_DllFieldEventPlayer_000007EC(Unk_f_DllFieldEventPlayer_000007EC_Arg0 *a0, u32 a1, u8 a2)
 {
-    *(u32 *)(a0 + 28) = a1;
-    *(u8 *)(a0 + 32) = a2;
+    a0->m_1C = a1;
+    a0->m_20 = a2;
 }
 
 //! DllFieldEventPlayer:0x00000800 f_DllFieldEventPlayer_00000800
@@ -71,10 +76,10 @@ void f_DllFieldEventPlayer_00000AE8()
 }
 
 //! DllFieldEventPlayer:0x00000AEC f_DllFieldEventPlayer_00000AEC
-void f_DllFieldEventPlayer_00000AEC(u8 *a0, u32 a1, u8 a2)
+void f_DllFieldEventPlayer_00000AEC(Unk_f_DllFieldEventPlayer_00000AEC_Arg0 *a0, u32 a1, u8 a2)
 {
-    *(u32 *)(a0 + 28) = a1;
-    *(u8 *)(a0 + 32) = a2;
+    a0->m_1C = a1;
+    a0->m_20 = a2;
 }
 
 //! DllFieldEventPlayer:0x00000B00 f_DllFieldEventPlayer_00000B00
@@ -94,10 +99,10 @@ void f_DllFieldEventPlayer_00000DB4()
 }
 
 //! DllFieldEventPlayer:0x00000DB8 f_DllFieldEventPlayer_00000DB8
-void f_DllFieldEventPlayer_00000DB8(u8 *a0, u32 a1, u8 a2)
+void f_DllFieldEventPlayer_00000DB8(Unk_f_DllFieldEventPlayer_00000DB8_Arg0 *a0, u32 a1, u8 a2)
 {
-    *(u32 *)(a0 + 28) = a1;
-    *(u8 *)(a0 + 32) = a2;
+    a0->m_1C = a1;
+    a0->m_20 = a2;
 }
 
 //! DllFieldEventPlayer:0x00000DCC f_DllFieldEventPlayer_00000DCC
@@ -117,10 +122,10 @@ void f_DllFieldEventPlayer_00000E80()
 }
 
 //! DllFieldEventPlayer:0x00000E84 f_DllFieldEventPlayer_00000E84
-void f_DllFieldEventPlayer_00000E84(u8 *a0, u32 a1, u8 a2)
+void f_DllFieldEventPlayer_00000E84(Unk_f_DllFieldEventPlayer_00000E84_Arg0 *a0, u32 a1, u8 a2)
 {
-    *(u32 *)(a0 + 32) = a1;
-    *(u8 *)(a0 + 28) = a2;
+    a0->m_20 = a1;
+    a0->m_1C = a2;
 }
 
 //! DllFieldEventPlayer:0x000011D8 f_DllFieldEventPlayer_000011D8
@@ -203,10 +208,10 @@ void f_DllFieldEventPlayer_00003614()
 }
 
 //! DllFieldEventPlayer:0x00003618 f_DllFieldEventPlayer_00003618
-void f_DllFieldEventPlayer_00003618(u8 *a0, u32 a1, u8 a2)
+void f_DllFieldEventPlayer_00003618(Unk_f_DllFieldEventPlayer_00003618_Arg0 *a0, u32 a1, u8 a2)
 {
-    *(u32 *)(a0 + 32) = a1;
-    *(u8 *)(a0 + 28) = a2;
+    a0->m_20 = a1;
+    a0->m_1C = a2;
 }
 
 //! DllFieldEventPlayer:0x0000362C f_DllFieldEventPlayer_0000362C

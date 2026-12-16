@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllFieldEventSkatePipe/Unk_f_DllFieldEventSkatePipe_00001144_Arg0.h"
 
 u32 f_DllFieldEventSkatePipe_00000210(u32, u32, u32);
 u32 f_DllFieldEventSkatePipe_00000218(u32, u32, u32);
@@ -63,11 +64,11 @@ void f_DllFieldEventSkatePipe_00001138()
 }
 
 //! DllFieldEventSkatePipe:0x00001144 f_DllFieldEventSkatePipe_00001144
-void f_DllFieldEventSkatePipe_00001144(u8 *a0)
+void f_DllFieldEventSkatePipe_00001144(Unk_f_DllFieldEventSkatePipe_00001144_Arg0 *a0)
 {
-    u32 v0 = f_DllFieldEventSkatePipe_00000180(*(u32 *)(a0 + 32));
+    u32 v0 = f_DllFieldEventSkatePipe_00000180(a0->m_20);
     if (v0 != 0) {
-        *(u8 *)(a0 + 47) = (u8)1;
+        a0->m_2F = (u8)1;
     }
 }
 

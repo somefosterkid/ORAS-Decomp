@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPssIconSelect/Unk_f_DllPssIconSelect_00002C48_Arg0.h"
+#include "DllPssIconSelect/Unk_f_DllPssIconSelect_00002E44_Arg0.h"
 
 u32 f_DllPssIconSelect_000009B8();
 u32 f_DllPssIconSelect_00000C00();
@@ -68,23 +70,23 @@ u32 f_DllPssIconSelect_00002BCC(u8 *a0)
 }
 
 //! DllPssIconSelect:0x00002C48 f_DllPssIconSelect_00002C48
-u32 f_DllPssIconSelect_00002C48(u8 *a0, u32 a1)
+u32 f_DllPssIconSelect_00002C48(Unk_f_DllPssIconSelect_00002C48_Arg0 *a0, u32 a1)
 {
-    if (*(u32 *)(a0 + 36) != 0) {
-        *(u32 *)((u8 *)*(u32 *)(a0 + 36) + 1108) = a1;
+    if (a0->m_24 != 0) {
+        a0->m_24->m_454 = a1;
     }
     return 1;
 }
 
 //! DllPssIconSelect:0x00002E44 f_DllPssIconSelect_00002E44
-void f_DllPssIconSelect_00002E44(u8 *a0)
+void f_DllPssIconSelect_00002E44(Unk_f_DllPssIconSelect_00002E44_Arg0 *a0)
 {
-    *(u32 *)(a0 + 24) = 0;
-    *(u32 *)(a0 + 28) = 0;
-    *(u8 *)(a0 + 18) = (u8)0;
-    *(u8 *)(a0 + 19) = (u8)0;
-    *(u8 *)(a0 + 20) = (u8)0;
-    *(u16 *)(a0 + 16) = (u16)8;
+    a0->m_18 = 0;
+    a0->m_1C = 0;
+    a0->m_12 = (u8)0;
+    a0->m_13 = (u8)0;
+    a0->m_14 = (u8)0;
+    a0->m_10 = (u16)8;
 }
 
 //! DllPssIconSelect:0x00002E68 f_DllPssIconSelect_00002E68

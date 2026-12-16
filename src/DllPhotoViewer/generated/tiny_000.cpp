@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPhotoViewer/Unk_f_DllPhotoViewer_00000804_Arg0.h"
+#include "DllPhotoViewer/Unk_f_DllPhotoViewer_00000E80_Arg0.h"
 
 u32 f_DllPhotoViewer_0000069C(u8 *);
 u32 f_DllPhotoViewer_00000258(u32, u32, u32, u32);
@@ -12,10 +14,10 @@ void f_DllPhotoViewer_00000694(u8 *a0)
 }
 
 //! DllPhotoViewer:0x00000804 f_DllPhotoViewer_00000804
-u32 f_DllPhotoViewer_00000804(u8 *a0)
+u32 f_DllPhotoViewer_00000804(Unk_f_DllPhotoViewer_00000804_Arg0 *a0)
 {
-    *(u32 *)(a0 + 196) = 0xA;
-    *(u8 *)(a0 + 200) = (u8)0x16;
+    a0->m_C4 = 0xA;
+    a0->m_C8 = (u8)0x16;
     return 0x14;
 }
 
@@ -25,10 +27,10 @@ void f_DllPhotoViewer_00000AE4()
 }
 
 //! DllPhotoViewer:0x00000E80 f_DllPhotoViewer_00000E80
-u32 f_DllPhotoViewer_00000E80(u8 *a0)
+u32 f_DllPhotoViewer_00000E80(Unk_f_DllPhotoViewer_00000E80_Arg0 *a0)
 {
     f_DllPhotoViewer_00000258((u32)2, (u32)0, (u32)8, (u32)0);
-    *(u8 *)(a0 + 88) = (u8)1;
+    a0->m_58 = (u8)1;
     return 0x16;
 }
 

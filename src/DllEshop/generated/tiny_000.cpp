@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllEshop/Unk_f_DllEshop_00000974_Arg0.h"
+#include "DllEshop/Unk_f_DllEshop_00000C38_Arg0.h"
+#include "DllEshop/Unk_f_DllEshop_00001B50_Arg0.h"
 
 u32 f_DllEshop_000001F0();
 u32 f_DllEshop_000001F8(u32);
@@ -45,30 +48,30 @@ u32 f_DllEshop_00000930()
 }
 
 //! DllEshop:0x00000974 f_DllEshop_00000974
-u32 f_DllEshop_00000974(u8 *a0)
+u32 f_DllEshop_00000974(Unk_f_DllEshop_00000974_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 192) == 0) {
-        *(u8 *)(a0 + 228) = (u8)1;
+    if (a0->m_C0 == 0) {
+        a0->m_E4 = (u8)1;
         return 1;
     }
-    if (*(u32 *)(a0 + 192) == 1) {
+    if (a0->m_C0 == 1) {
         return 0x16;
     }
-    if (*(u32 *)(a0 + 192) != 2) {
+    if (a0->m_C0 != 2) {
         return 0;
     }
-    *(u32 *)(a0 + 196) = 0x1A;
-    *(u8 *)(a0 + 200) = (u8)0;
+    a0->m_C4 = 0x1A;
+    a0->m_C8 = (u8)0;
     return 0x14;
 }
 
 //! DllEshop:0x00000C38 f_DllEshop_00000C38
-u32 f_DllEshop_00000C38(u8 *a0)
+u32 f_DllEshop_00000C38(Unk_f_DllEshop_00000C38_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 192) == 0) {
-        return *(u8 *)(a0 + 185);
+    if (a0->m_C0 == 0) {
+        return a0->m_B9;
     }
-    return (*(u32 *)(a0 + 192) == 1 ? *(u8 *)(a0 + 186) : 0x13);
+    return (a0->m_C0 == 1 ? a0->m_BA : 0x13);
 }
 
 //! DllEshop:0x00001A44 f_DllEshop_00001A44
@@ -92,10 +95,10 @@ u32 f_DllEshop_00001A48(u8 *a0)
 }
 
 //! DllEshop:0x00001B50 f_DllEshop_00001B50
-u32 f_DllEshop_00001B50(u8 *a0)
+u32 f_DllEshop_00001B50(Unk_f_DllEshop_00001B50_Arg0 *a0)
 {
     f_DllEshop_00000370((u32)2, (u32)0, (u32)8, (u32)0);
-    *(u8 *)(a0 + 88) = (u8)1;
+    a0->m_58 = (u8)1;
     return 0x16;
 }
 

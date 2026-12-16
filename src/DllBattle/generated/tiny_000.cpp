@@ -1,6 +1,26 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBattle/Unk_f_DllBattle_0005CC20_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_00012D50_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_000133BC_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_00028CC8_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_0003C18C_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_00045A04_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_0004F734_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_0004F7EC_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_0004FE50_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_00050028_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_0005063C_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_00063F7C_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_0007C68C_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_0007C6F8_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_0007CA28_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_00087E64_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_000CEEF4_Arg3.h"
+#include "DllBattle/Unk_f_DllBattle_000CF60C_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_000D1FC4_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_000D339C_Arg0.h"
 
 u32 f_DllBattle_00000190();
 u32 f_DllBattle_000001D0(u32);
@@ -281,9 +301,9 @@ void f_DllBattle_00012B9C(u8 *a0)
 }
 
 //! DllBattle:0x00012D50 f_DllBattle_00012D50
-u32 f_DllBattle_00012D50(u8 *a0, u32 a1, u32 a2)
+u32 f_DllBattle_00012D50(Unk_f_DllBattle_00012D50_Arg0 *a0, u32 a1, u32 a2)
 {
-    u32 v0 = f_DllBattle_00000540(*(u32 *)(a0 + 8));
+    u32 v0 = f_DllBattle_00000540(a0->m_8);
     *(u8 *)((u8 *)v0 + 183) = (u8)((*(u8 *)((u8 *)v0 + 183) & 0xFE) | a2);
     return v0;
 }
@@ -301,10 +321,10 @@ void f_DllBattle_00012E60(u8 *a0, u32 a1)
 }
 
 //! DllBattle:0x000133BC f_DllBattle_000133BC
-void f_DllBattle_000133BC(u8 *a0, f32 f0)
+void f_DllBattle_000133BC(Unk_f_DllBattle_000133BC_Arg0 *a0, f32 f0)
 {
-    *(f32 *)(a0 + 44) = f0;
-    *(u8 *)(a0 + 76) = (u8)1;
+    a0->m_2C = f0;
+    a0->m_4C = (u8)1;
 }
 
 //! DllBattle:0x000134CC f_DllBattle_000134CC
@@ -355,9 +375,9 @@ void f_DllBattle_00028B90()
 }
 
 //! DllBattle:0x00028CC8 f_DllBattle_00028CC8
-void f_DllBattle_00028CC8(u8 *a0)
+void f_DllBattle_00028CC8(Unk_f_DllBattle_00028CC8_Arg0 *a0)
 {
-    *(u8 *)(a0 + 4) = (u8)1;
+    a0->m_4 = (u8)1;
 }
 
 //! DllBattle:0x000294F0 f_DllBattle_000294F0
@@ -632,15 +652,15 @@ void f_DllBattle_0003A624(u8 *a0)
 }
 
 //! DllBattle:0x0003C18C f_DllBattle_0003C18C
-u32 f_DllBattle_0003C18C(u8 *a0)
+u32 f_DllBattle_0003C18C(Unk_f_DllBattle_0003C18C_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 2184) == 0) {
+    if (a0->m_888 == 0) {
         return 0;
     }
-    if (*(u32 *)(a0 + 2368) != 0) {
+    if (a0->m_940 != 0) {
         return 0;
     }
-    if (*(u8 *)(a0 + 2188) == 0) {
+    if (a0->m_88C == 0) {
         return 1;
     }
     return 0;
@@ -683,11 +703,11 @@ u32 f_DllBattle_00041D34(u8 *a0)
 }
 
 //! DllBattle:0x00045A04 f_DllBattle_00045A04
-u32 f_DllBattle_00045A04(u8 *a0)
+u32 f_DllBattle_00045A04(Unk_f_DllBattle_00045A04_Arg0 *a0)
 {
-    f_DllBattle_0007DC60(*(u32 *)(a0 + 3236));
-    *(u8 *)(a0 + 2178) = (u8)0;
-    *(u8 *)(a0 + 2176) = (u8)1;
+    f_DllBattle_0007DC60(a0->m_CA4);
+    a0->m_882 = (u8)0;
+    a0->m_880 = (u8)1;
     return 1;
 }
 
@@ -770,15 +790,15 @@ void f_DllBattle_0004EEF8()
 }
 
 //! DllBattle:0x0004F734 f_DllBattle_0004F734
-u8 f_DllBattle_0004F734(u8 *a0)
+u8 f_DllBattle_0004F734(Unk_f_DllBattle_0004F734_Arg0 *a0)
 {
-    return *(u8 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 16) + 16);
+    return a0->m_4->m_10->m_10;
 }
 
 //! DllBattle:0x0004F7EC f_DllBattle_0004F7EC
-u8 f_DllBattle_0004F7EC(u8 *a0)
+u8 f_DllBattle_0004F7EC(Unk_f_DllBattle_0004F7EC_Arg0 *a0)
 {
-    return *(u8 *)((u8 *)*(u32 *)(a0 + 28) + 9);
+    return a0->m_1C->m_9;
 }
 
 //! DllBattle:0x0004FC78 f_DllBattle_0004FC78
@@ -795,9 +815,9 @@ bool f_DllBattle_0004FE08(u32 a0)
 }
 
 //! DllBattle:0x0004FE50 f_DllBattle_0004FE50
-u8 f_DllBattle_0004FE50(u8 *a0)
+u8 f_DllBattle_0004FE50(Unk_f_DllBattle_0004FE50_Arg0 *a0)
 {
-    return *(u8 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 16) + 1);
+    return a0->m_4->m_10->m_1;
 }
 
 //! DllBattle:0x0004FEFC f_DllBattle_0004FEFC
@@ -807,9 +827,9 @@ bool f_DllBattle_0004FEFC(u32 a0)
 }
 
 //! DllBattle:0x00050028 f_DllBattle_00050028
-void f_DllBattle_00050028(u8 *a0)
+void f_DllBattle_00050028(Unk_f_DllBattle_00050028_Arg0 *a0)
 {
-    f_DllBattle_00000868(*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 16));
+    f_DllBattle_00000868(a0->m_4->m_10);
 }
 
 //! DllBattle:0x00050034 f_DllBattle_00050034
@@ -853,9 +873,9 @@ void f_DllBattle_000502F8(u32 a0, u32 a1, u32 a2)
 }
 
 //! DllBattle:0x0005063C f_DllBattle_0005063C
-void f_DllBattle_0005063C(u8 *a0)
+void f_DllBattle_0005063C(Unk_f_DllBattle_0005063C_Arg0 *a0)
 {
-    *(u8 *)(a0 + 16) = (u8)6;
+    a0->m_10 = (u8)6;
 }
 
 //! DllBattle:0x0005065C f_DllBattle_0005065C
@@ -943,11 +963,11 @@ void f_DllBattle_0005C95C(u32 a0, u32 a1)
 }
 
 //! DllBattle:0x0005CC20 f_DllBattle_0005CC20
-void f_DllBattle_0005CC20(u8 *a0)
+void f_DllBattle_0005CC20(Unk_f_DllBattle_0005CC20_Arg0 *a0)
 {
-    *(u32 *)(a0 + 56) = 0;
-    *(u8 *)(a0 + 65) = (u8)0;
-    f_DllBattle_0005CC30(a0, (u32)0);
+    a0->m_38 = 0;
+    a0->m_41 = (u8)0;
+    f_DllBattle_0005CC30((u8 *)a0, (u32)0);
 }
 
 //! DllBattle:0x0005E9E4 f_DllBattle_0005E9E4
@@ -963,15 +983,15 @@ void f_DllBattle_00061B9C()
 }
 
 //! DllBattle:0x00063F7C f_DllBattle_00063F7C
-u32 f_DllBattle_00063F7C(u8 *a0)
+u32 f_DllBattle_00063F7C(Unk_f_DllBattle_00063F7C_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 4) == 0) {
-        return *(u32 *)a0;
+    if (a0->m_4 == 0) {
+        return a0->m_0;
     }
-    if ((*(u8 *)(a0 + 27) & 0x40) != 0) {
-        return *(u32 *)(a0 + 4);
+    if ((a0->m_1B & 0x40) != 0) {
+        return a0->m_4;
     }
-    return *(u32 *)a0;
+    return a0->m_0;
 }
 
 //! DllBattle:0x0006B98C f_DllBattle_0006B98C
@@ -1023,38 +1043,38 @@ u32 f_DllBattle_0007B688(u8 *a0)
 }
 
 //! DllBattle:0x0007C68C f_DllBattle_0007C68C
-bool f_DllBattle_0007C68C(u8 *a0)
+bool f_DllBattle_0007C68C(Unk_f_DllBattle_0007C68C_Arg0 *a0)
 {
-    return (*(u8 *)(a0 + 1688) == 3);
+    return (a0->m_698 == 3);
 }
 
 //! DllBattle:0x0007C6F8 f_DllBattle_0007C6F8
-void f_DllBattle_0007C6F8(u8 *a0)
+void f_DllBattle_0007C6F8(Unk_f_DllBattle_0007C6F8_Arg0 *a0)
 {
-    *(u32 *)a0 = 0;
-    *(u32 *)(a0 + 4) = 0;
-    *(u32 *)(a0 + 8) = 0;
-    *(u32 *)(a0 + 12) = 0;
-    *(u32 *)(a0 + 16) = 0;
-    *(u32 *)(a0 + 20) = 0;
-    *(u8 *)(a0 + 24) = (u8)0;
+    a0->m_0 = 0;
+    a0->m_4 = 0;
+    a0->m_8 = 0;
+    a0->m_C = 0;
+    a0->m_10 = 0;
+    a0->m_14 = 0;
+    a0->m_18 = (u8)0;
 }
 
 //! DllBattle:0x0007CA28 f_DllBattle_0007CA28
-void f_DllBattle_0007CA28(u8 *a0)
+void f_DllBattle_0007CA28(Unk_f_DllBattle_0007CA28_Arg0 *a0)
 {
-    *(u32 *)a0 = 0;
-    *(u32 *)(a0 + 4) = 0;
-    *(u32 *)(a0 + 8) = 0;
-    *(u32 *)(a0 + 12) = 0;
-    *(u8 *)(a0 + 24) = (u8)0;
-    *(u8 *)(a0 + 25) = (u8)8;
-    *(u8 *)(a0 + 27) = (u8)0;
-    *(u32 *)(a0 + 28) = 0;
-    *(u32 *)(a0 + 32) = 0;
-    *(u32 *)(a0 + 36) = 0;
-    *(u32 *)(a0 + 40) = 0;
-    *(u32 *)(a0 + 44) = 0;
+    a0->m_0 = 0;
+    a0->m_4 = 0;
+    a0->m_8 = 0;
+    a0->m_C = 0;
+    a0->m_18 = (u8)0;
+    a0->m_19 = (u8)8;
+    a0->m_1B = (u8)0;
+    a0->m_1C = 0;
+    a0->m_20 = 0;
+    a0->m_24 = 0;
+    a0->m_28 = 0;
+    a0->m_2C = 0;
 }
 
 //! DllBattle:0x0007CA64 f_DllBattle_0007CA64
@@ -1175,9 +1195,9 @@ void f_DllBattle_00087DB8(u8 *a0)
 }
 
 //! DllBattle:0x00087E64 f_DllBattle_00087E64
-bool f_DllBattle_00087E64(u8 *a0)
+bool f_DllBattle_00087E64(Unk_f_DllBattle_00087E64_Arg0 *a0)
 {
-    return (*(u8 *)(a0 + 16) == 6);
+    return (a0->m_10 == 6);
 }
 
 //! DllBattle:0x00088F2C f_DllBattle_00088F2C
@@ -1700,7 +1720,7 @@ void f_DllBattle_000CEB94()
 }
 
 //! DllBattle:0x000CEEF4 f_DllBattle_000CEEF4
-void f_DllBattle_000CEEF4(u32 a0, u32 a1, u32 a2, u8 *a3)
+void f_DllBattle_000CEEF4(u32 a0, u32 a1, u32 a2, Unk_f_DllBattle_000CEEF4_Arg3 *a3)
 {
     u32 v0 = f_DllBattle_00071668((u32)2);
     if (v0 != a2) {
@@ -1712,7 +1732,7 @@ void f_DllBattle_000CEEF4(u32 a0, u32 a1, u32 a2, u8 *a3)
     }
     u32 v2 = f_DllBattle_00058C4C(a1, a2);
     if (*(u16 *)((u8 *)v2 + 18) != 0) {
-        *(u32 *)a3 = 1;
+        a3->m_0 = 1;
     }
 }
 
@@ -1727,16 +1747,16 @@ void f_DllBattle_000CF39C()
 }
 
 //! DllBattle:0x000CF60C f_DllBattle_000CF60C
-void f_DllBattle_000CF60C(u8 *a0)
+void f_DllBattle_000CF60C(Unk_f_DllBattle_000CF60C_Arg0 *a0)
 {
-    *(u8 *)(a0 + 24) = (u8)0;
-    *(u8 *)(a0 + 25) = (u8)0;
-    *(u32 *)a0 = 0;
-    *(u32 *)(a0 + 4) = 0;
-    *(u32 *)(a0 + 8) = 0;
-    *(u32 *)(a0 + 12) = 0;
-    *(u32 *)(a0 + 16) = 0;
-    *(u32 *)(a0 + 20) = 0;
+    a0->m_18 = (u8)0;
+    a0->m_19 = (u8)0;
+    a0->m_0 = 0;
+    a0->m_4 = 0;
+    a0->m_8 = 0;
+    a0->m_C = 0;
+    a0->m_10 = 0;
+    a0->m_14 = 0;
 }
 
 //! DllBattle:0x000CF634 f_DllBattle_000CF634
@@ -1935,9 +1955,9 @@ void f_DllBattle_000D1E6C(u8 *a0)
 }
 
 //! DllBattle:0x000D1FC4 f_DllBattle_000D1FC4
-u32 f_DllBattle_000D1FC4(u8 *a0)
+u32 f_DllBattle_000D1FC4(Unk_f_DllBattle_000D1FC4_Arg0 *a0)
 {
-    return (*(u8 *)(a0 + 5) != 0 ? 1 : *(u8 *)(a0 + 5));
+    return (a0->m_5 != 0 ? 1 : 0);
 }
 
 //! DllBattle:0x000D2094 f_DllBattle_000D2094
@@ -2093,9 +2113,9 @@ u32 f_DllBattle_000D338C(u8 *a0)
 }
 
 //! DllBattle:0x000D339C f_DllBattle_000D339C
-u32 f_DllBattle_000D339C(u8 *a0)
+u32 f_DllBattle_000D339C(Unk_f_DllBattle_000D339C_Arg0 *a0)
 {
-    return *(u32 *)((u8 *)*(u32 *)(a0 + 4) + 20);
+    return a0->m_4->m_14;
 }
 
 //! DllBattle:0x000D33B8 f_DllBattle_000D33B8
