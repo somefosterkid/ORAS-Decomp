@@ -1,0 +1,61 @@
+#ifndef MAIN_CMDRUN_H
+#define MAIN_CMDRUN_H
+
+#include "types.h"
+
+struct CmdHost;
+
+struct CmdHandler {
+    u8 m_pad[0xc];
+    s32 m_index;
+    void (*m_call)(CmdHost *host, u32 arg);
+    u32 m_arg;
+};
+
+struct CmdSource {
+    u8 m_pad[0x1c];
+    u32 m_id;
+    u8 m_pad2[8];
+    u8 m_data[1];
+};
+
+struct CmdBlock {
+    u8 m_pad[8];
+    CmdSource *m_source;
+    u32 m_next;
+    u8 m_pad2[8];
+    CmdHandler *m_handler;
+    u32 *m_result;
+    u8 m_done;
+};
+
+struct CmdItem {
+    u8 m_pad[0x294];
+    f32 m_weight;
+};
+
+struct CmdHost {
+    u8 m_pad[0xa4];
+    CmdItem *m_cur;
+    u8 m_pad2[4];
+    CmdItem **m_items;
+    u8 m_pad3[8];
+    s32 m_index;
+};
+
+struct CmdCounters {
+    u8 m_pad[10];
+    u16 m_a;
+    u16 m_b;
+};
+
+extern "C" CmdCounters data_006173F0;
+extern u32 data_0062B0C4;
+extern u32 data_0061E0BC;
+
+void sub_002F3ED0(CmdHost *host);
+void sub_002F442C(CmdHost *host, u32 id, void *data);
+void sub_002F4348(CmdHost *host, u32 next, s32 flag);
+u32 sub_0017480C(f32 v);
+
+#endif
