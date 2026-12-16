@@ -1,0 +1,2 @@
+DllGameSync 000031D0
+DllGameSync 000034E8

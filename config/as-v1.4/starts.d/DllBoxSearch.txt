@@ -1,0 +1,6 @@
+DllBoxSearch 0000073C
+DllBoxSearch 000010EC
+DllBoxSearch 000012A4
+DllBoxSearch 00002594
+DllBoxSearch 00004700
+DllBoxSearch 00004790

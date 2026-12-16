@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-void sub_00160F18(void* p); // code.bin:00160F18, releases the object
+#include "proto/sub_00160F18.h"
 
 // Unknown class: a virtual destructor and a released pointer at +8.
 class Unk_DllBattleMatch_vtable_0001ED88 {

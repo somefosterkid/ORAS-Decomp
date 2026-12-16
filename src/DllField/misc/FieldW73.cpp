@@ -1,4 +1,5 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_0011F074.h"
 #include "DllField/FieldW73.h"
 
 extern "C" FieldPairEnt data_DllField_000F2A8C[15];
@@ -91,7 +92,6 @@ void sub_00482998(void* p, int v);
 void sub_00393494(void* p, f32 v);
 void sub_004CBC0C(void* p);
 int f_DllField_00000330(int a, int b, int c);
-int sub_0011F074(int a, int b, int c);
 void sub_00393494(void* p);
 
 //! DllField:0x000A01DC f_DllField_000A01DC

@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/sub_0011F074.h"
 
 extern "C" u8 data_0063106C[];
-u32 sub_0011F074(u32, u32, u32);
 u32 sub_003AA8D4(u32 v);   // the tail-call target: a jump into sub_003AA8BC
 
 //! 0x0048B18C sub_0048B18C

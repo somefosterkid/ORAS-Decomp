@@ -1,6 +1,6 @@
 #include "Unk_main_vtable_005D81E4.h"
+#include "proto/sub_00160F18.h"
 
-void sub_00160F18(void *);
 
 //! code.bin:0x0023D170 _ZN24Unk_main_vtable_005D81E4D0Ev
 Unk_main_vtable_005D81E4::~Unk_main_vtable_005D81E4() {

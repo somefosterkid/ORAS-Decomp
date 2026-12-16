@@ -1,9 +1,9 @@
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030DAC.h"
+#include "proto/sub_001235A8.h"
 
 typedef Unk_DllSangoZukan_vtable_00030DAC Zukan30DAC;
 typedef Unk_DllSangoZukan_vtable_00030DAC_Poly Zukan30DACPoly;
 
-void* sub_001235A8(u32 size, void* heap);
 void sub_00391CE8(void* p);
 int f_DllSangoZukan_0001902C(void* p);
 void f_DllSangoZukan_00029B34(Unk_DllSangoZukan_Obj1c* p, u32 v);

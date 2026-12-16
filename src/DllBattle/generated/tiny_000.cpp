@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "proto/f_DllBattle_000004A0.h"
 #include "DllBattle/Unk_f_DllBattle_00002498_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_00002EB4_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_00039DC4_Arg0.h"
@@ -154,8 +155,6 @@ u32 f_DllBattle_00001A90(u32, u32, u32, u32);
 u32 f_DllBattle_00000348(u32, u32, u32, u32);
 u32 f_DllBattle_00001730(u16);
 u32 f_DllBattle_0007FA48(u32, u32, u32);
-u32 f_DllBattle_000004A0(u16, u32);
-u32 f_DllBattle_000004A0(u32, u32);
 u32 f_DllBattle_00000550(u32);
 u32 f_DllBattle_000A96C0(u32, u32);
 extern "C" u8 data_DllBattle_000DC77C[];

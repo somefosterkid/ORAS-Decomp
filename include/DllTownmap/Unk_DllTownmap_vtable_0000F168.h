@@ -88,7 +88,7 @@ struct TownmapHost {
     TownmapShared* m_shared;
 };
 TownmapHost* sub_001E7CDC(void* a0);
-void* sub_001235A8(u32 size, void* heap);
+#include "proto/sub_001235A8.h"
 u32 sub_0033D7C4(u8* a0);
 void sub_003680C0(void* dst, void* src);
 

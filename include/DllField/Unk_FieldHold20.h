@@ -8,7 +8,7 @@ struct Unk_FieldOwned8 {
     ~Unk_FieldOwned8();
 };
 
-void f_DllField_000708C4(void* owner, void* slot);
+#include "proto/f_DllField_000708C4.h"
 
 // The game has many classes of this shape (told apart by N): a virtual destructor that
 // releases the handle at +0x20 and then destroys the sub-object at +8.

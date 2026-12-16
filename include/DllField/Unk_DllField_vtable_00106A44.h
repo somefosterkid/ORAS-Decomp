@@ -4,7 +4,7 @@
 #include "types.h"
 
 void sub_001609E0(void* p);
-void sub_00160F18(void* p);
+#include "proto/sub_00160F18.h"
 
 struct Unk_DllField_Owner {
     ~Unk_DllField_Owner() { sub_00160F18(m_ptr); }

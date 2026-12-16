@@ -46,6 +46,6 @@ struct Unk_Entry40 {
 extern const Unk_Entry40 data_005837DC[0xAE];
 
 // the game's range-check failure call (an assert whose arguments are all zero)
-u32 sub_0011F074(u32 a, u32 b, u32 c);
+#include "proto/sub_0011F074.h"
 
 #endif

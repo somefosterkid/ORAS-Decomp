@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D705C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D8BE0.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::NotificationEvent
 //   base ...::_DDL_NotificationEvent at +0x0 (Unk_main_vtable_005D8BE0)
-class Unk_main_vtable_005D705C {
+class Unk_main_vtable_005D705C : public Unk_main_vtable_005D8BE0 {
 public:
     virtual ~Unk_main_vtable_005D705C();  // slots 0,1
 };

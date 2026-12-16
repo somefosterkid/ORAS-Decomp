@@ -1,10 +1,10 @@
 //@flags: fpreg
 #include "main/Unk_004D37F0.h"
+#include "proto/sub_0011F074.h"
 
 extern bool sub_004D3078(const void*);
 extern bool sub_004D3024(const void*, u32);
 extern bool sub_004D34C0(const void*);
-extern u32 sub_0011F074(u32, u32, u32);
 extern void sub_004C98CC(u32, u32, u32);
 
 void* Unk_004D37F0::GetSlot(u32 i)

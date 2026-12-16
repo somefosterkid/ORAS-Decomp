@@ -1,6 +1,7 @@
 // written by tools/g6/genfamily.py: a matched sibling's source with this function's values; each matches
 
 #include "DllField/FieldSmall.h"
+#include "proto/sub_0011F074.h"
 int f_DllSparring_00000238(int a, int b, int c);
 FieldGameSys* f_DllSparring_00001048();
 void f_DllSparring_00002D68(FieldSubSys* s, u32 v);
@@ -50,7 +51,6 @@ extern u32 sub_0047CDB8(void* p);
 extern u32 sub_004EA060(FieldPartE* p);
 extern u32 sub_004D855C(void* p, u32 v);
 extern u32 f_DllSparring_00097FAC(void* p);
-extern void sub_0011F074(u32 a, u32 b, u32 c);
 extern void sub_003CCC84(void* p, u32 v, u32 f);
 extern void sub_003CCC8C(void* p, u32 v, u32 f);
 extern void sub_003CCC88(void* p, u32 v);

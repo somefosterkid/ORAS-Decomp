@@ -1,3 +1,4 @@
+DllKawaigari 00002140
 DllKawaigari 00003830
 DllKawaigari 00004240
 DllKawaigari 00010B54
@@ -5,3 +6,12 @@ DllKawaigari 00011464
 DllKawaigari 00011760
 DllKawaigari 00013948
 DllKawaigari 00013A9C
+DllKawaigari 0003C0F0
+DllKawaigari 000416C4
+DllKawaigari 00041824
+DllKawaigari 00041DAC
+DllKawaigari 00041ED0
+DllKawaigari 000422D0
+DllKawaigari 00042AFC
+DllKawaigari 00042C4C
+DllKawaigari 00043060

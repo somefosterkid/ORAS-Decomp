@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5BA4_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5B5C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5BA4_Poly {
@@ -43,13 +44,14 @@ public:
     u8 unk_34[0x9c];
     Unk_DllBattle_vtable_000E5BA4_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
     u32 m_d4;  // +0xd4, 1 fn
-    u32 m_d8;  // +0xd8, 2 fn
+    u8 m_d8;  // +0xd8, 2 fn
+    u8 unk_D9[0x3];
     u8 m_dc;  // +0xdc, 2 fn
     u8 unk_DD[0x3];
-    void * m_e0;  // +0xe0, 6 fn
+    gfl::grp::RenderTargetController *m_e0;  // +0xe0, 6 fn
     u32 m_e4;  // +0xe4, 2 fn
     Unk_DllBattle_vtable_000E5BA4_Poly *m_e8;  // +0xe8, 4 fn, slots called 0x4
-    void * m_ec;  // +0xec, 4 fn
+    Unk_Tiny65_E *m_ec;  // +0xec, 4 fn
     u8 m_f0;  // +0xf0, 2 fn
     u8 m_f1;  // +0xf1, 2 fn
     u8 m_f2;  // +0xf2, 2 fn

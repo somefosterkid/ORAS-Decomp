@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DE230_H
 
 #include "types.h"
+#include "Vec3.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE230_Poly {
@@ -51,9 +52,7 @@ public:
     u8 m_6;  // +0x6, 7 fn
     u8 m_7;  // +0x7, 2 fn
     void * m_8;  // +0x8, 4 fn
-    u32 m_c;  // +0xc, 4 fn
-    u32 m_10;  // +0x10, 4 fn
-    u32 m_14;  // +0x14, 4 fn
+    Vec3 m_c;  // +0xc, 4 fn (m_c, m_10, m_14 as floats)
     Unk_main_vtable_005DE230_Poly* m_18;  // +0x18, 3 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
@@ -66,7 +65,7 @@ public:
     void * m_38;  // +0x38, 3 fn
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 3 fn
-    u8 unk_44[0x4];
+    u32 m_44;  // +0x44
     Unk_main_vtable_005DE230_Poly *m_48;  // +0x48, 5 fn, slots called 0x4,0x10,0x14,0x28
     Unk_main_vtable_005DE230_Poly *m_4c;  // +0x4c, 5 fn, slots called 0x4
     Unk_main_vtable_005DE230_Poly *m_50;  // +0x50, 5 fn, slots called 0x4
@@ -75,9 +74,23 @@ public:
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 1 fn
-    u8 unk_68[0xc];
+    u32 m_68;  // +0x68
+    u32 m_6c;  // +0x6c
+    u32 m_70;  // +0x70
     u8 m_74;  // +0x74, 1 fn
-    u8 unk_75[0x2f];
+    u8 m_75;  // +0x75
+    u8 unk_76[0x2];
+    u32 m_78;  // +0x78
+    u32 m_7c;  // +0x7c
+    u32 m_80;  // +0x80
+    u32 m_84;  // +0x84
+    u32 m_88;  // +0x88
+    u8 unk_8C[0x4];
+    u32 m_90;  // +0x90
+    u32 m_94;  // +0x94
+    u32 m_98;  // +0x98
+    u32 m_9c;  // +0x9c
+    u32 m_a0;  // +0xa0
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 2 fn
     void * m_ac;  // +0xac, 2 fn

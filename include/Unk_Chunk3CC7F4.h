@@ -134,7 +134,7 @@ extern const u16 data_0058530C[0xB];
 extern Unk_Slots data_006306CC;
 extern Unk_Rec12 data_0063085C[8];
 
-u32 sub_0011F074(u32 a, u32 b, u32 c);
+#include "proto/sub_0011F074.h"
 
 struct Unk_Pair16 {
     u16 m_00;

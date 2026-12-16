@@ -1,11 +1,11 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_0011F074.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
 #include "main/Unk_004E9A68.h"
 
-u32 sub_0011F074(u32, u32, u32);
 
 //! 0x004E9A68 sub_004E9A68
 u32 Unk_004E9A68::sub_004E9A68(u32 idx)

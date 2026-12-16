@@ -46,7 +46,7 @@ public:
 };
 
 // 32-bit layout: at least 0x44 bytes (highest member seen); allocation sites disagree or are absent
-void *sub_001235A8(u32 size, void *heap);
+#include "proto/sub_001235A8.h"
 void sub_003A3498(float a, float b);
 void *sub_0012FA94(void *heap, u32 idx);
 bool sub_003717E0(void *heap, void *obj);

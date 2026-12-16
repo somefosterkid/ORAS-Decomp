@@ -6,8 +6,17 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllHologramMail_vtable_0000EF70_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllHologramMail_vtable_0000EF70_Poly();
+};
+
+struct Unk_DllHologramMail_vtable_0000EF70_Res {
+    u8 m_00[4];
+    u8 m_04;
+    ~Unk_DllHologramMail_vtable_0000EF70_Res() { m_04 = 0; }
+};
+
+struct Unk_DllHologramMail_vtable_0000EF70_Item {
+    u8 m_00[4];
 };
 
 // module DllHologramMail; vtable of 8 slots
@@ -28,21 +37,21 @@ public:
     u32 m_10;  // +0x10, 2 fn
     void * m_14;  // +0x14, 1 fn
     u8 unk_18[0x4];
-    void * m_1c;  // +0x1c, 2 fn
+    void* m_1c;  // +0x1c, 2 fn
     f32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
-    void * m_2c;  // +0x2c, 2 fn
-    void * m_30;  // +0x30, 1 fn
+    Unk_DllHologramMail_vtable_0000EF70_Res* m_2c;  // +0x2c, 2 fn
+    void* m_30;  // +0x30, 1 fn
     Unk_DllHologramMail_vtable_0000EF70_Poly *m_34;  // +0x34, 2 fn, slots called 0x4
     u8 m_38;  // +0x38, 3 fn
     u8 unk_39[0x1];
     u8 m_3a;  // +0x3a, 1 fn
     u8 unk_3B[0x1];
-    void * m_3c;  // +0x3c, 1 fn
-    void * m_40;  // +0x40, 2 fn
-    void * m_44;  // +0x44, 2 fn
-    void * m_48;  // +0x48, 1 fn
+    Unk_DllHologramMail_vtable_0000EF70_Item* m_3c;  // +0x3c, 1 fn
+    u32 m_40;  // +0x40, 2 fn
+    u32 m_44[2];  // +0x44
+    Unk_DllHologramMail_vtable_0000EF70_Item* m_4c[2];  // +0x4c
 };
 
 // 32-bit layout: at least 0x4c bytes (highest member seen); allocation sites disagree or are absent

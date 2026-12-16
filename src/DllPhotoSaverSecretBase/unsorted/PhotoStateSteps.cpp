@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_001235A8.h"
 #include <new>
 #include "Unk_StructorLayouts.h"
 #include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_000033DC.h"
@@ -6,7 +7,6 @@
 // The class, its fields and their names are guesses: only the offsets are the game's.
 extern "C" void sub_DllPhotoSaverSecretBase_000001B8(u32 a, u32 b, u32 c, u32 d);
 extern "C" int sub_DllPhotoSaverSecretBase_000001C0();
-void* sub_001235A8(u32 size, void* heap);
 extern "C" void sub_DllPhotoSaverSecretBase_000001E0(Unk_Obj361208* o, u32 a, u32 b, Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly* c, Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly* d);
 extern "C" void sub_DllPhotoSaverSecretBase_000001E8(u32 a, u32 b);
 extern "C" void sub_DllPhotoSaverSecretBase_000001F0(u32 a, u32 b, u32 c, u32 d);
