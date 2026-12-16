@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001074DC_H
 
 #include "types.h"
+
+struct FieldSlotObj;
 #include "Unk_Words.h"
 
 
@@ -79,7 +81,7 @@ public:
     virtual void vf63(u32 a1);  // slot 63 (parameters: lower bound from code)
     virtual void vf64(u32 a1, u32 a2);  // slot 64 (parameters: lower bound from code)
     virtual void vf65(u32 a1, u32 a2, u32 a3);  // slot 65 (parameters: lower bound from code)
-    virtual void vf66(void* a1, u32 a2, u32 a3, u32 a4, s32 a5, s32 a6);  // slot 66 (parameters: lower bound from code)
+    virtual void vf66(void* a1, FieldSlotObj* a2, u32 a3, u32 a4, s32 a5, s32 a6);  // slot 66 (parameters: lower bound from code)
     virtual void vf67(u32 a1);  // slot 67 (parameters: lower bound from code)
     virtual void vf68(u32 a1, u32 a2);  // slot 68 (parameters: lower bound from code)
     virtual void vf69();  // slot 69
