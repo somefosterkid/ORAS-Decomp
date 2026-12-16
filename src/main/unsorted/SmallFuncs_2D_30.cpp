@@ -5,7 +5,7 @@ extern s32 sub_002DEBE4(u32* out, void* handle);
 extern s32 sub_002DEF9C(s8* out, void* handle);
 extern s32 sub_002DE774(u32* out, void* handle, u32 arg);
 extern s32 sub_002DE7C8(s16* out, void* handle, u32 arg);
-extern void sub_00146078();
+#include "proto/sub_00146078.h"
 
 //! 0x002DE320 sub_002DE320
 u32 sub_002DE320(void* handle) {

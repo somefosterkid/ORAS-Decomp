@@ -6,7 +6,7 @@
 struct FieldFlagSet;
 
 bool sub_0016B670(FieldFlagSet* s, u32 id);
-void sub_0014D580(FieldFlagSet* s, u32 id);
+#include "proto/sub_0014D580.h"
 
 class FieldFlagOwner;
 void f_DllField_000699C4(FieldFlagOwner* o, u32 a);

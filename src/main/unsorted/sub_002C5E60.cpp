@@ -1,7 +1,7 @@
 #include "Unk_Result.h"
 
 Unk_Result sub_002C62F0(u32 a0);
-void sub_00146078();
+#include "proto/sub_00146078.h"
 
 // calls sub_002C62F0 with its own arguments and sub_00146078 when that failed
 //! 0x002C5E60 sub_002C5E60

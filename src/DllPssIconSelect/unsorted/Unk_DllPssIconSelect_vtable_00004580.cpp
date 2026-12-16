@@ -4,7 +4,7 @@
 
 extern u32 sub_0012BCA4(u32 id);
 extern void* sub_001120AC(u32 heap, u32 a, u32 b, u32 c, u32 d);
-extern void* sub_0014E380();
+#include "proto/sub_0014E380.h"
 extern u32 sub_0012BADC();
 
 inline Unk_DllPssIconSelect_vtable_000044C8::Unk_DllPssIconSelect_vtable_000044C8(Unk_PssConfig_Source* src)

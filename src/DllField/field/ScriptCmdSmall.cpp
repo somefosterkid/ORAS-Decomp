@@ -2,7 +2,7 @@
 #include "proto/sub_001E7680.h"
 
 Unk_FSSys* sub_003FE92C();
-Unk_FSSysB* sub_0014E380();
+#include "proto/sub_0014E380.h"
 void* sub_0012BCA4(s32 id);
 void sub_003FC3B4(void* obj, u16 a, u16 b);
 void sub_003FC1D8(void* obj, u16 a, u16 b);
@@ -174,7 +174,7 @@ u32 f_DllField_00054108(void* self, u32* args)
 u32 f_DllField_000553D4(void* self, u32* args)
 {
     u32 v = args[1];
-    Unk_FSObj1C* o = sub_0014E380()->m_obj1C;
+    Unk_FSObj1C* o = static_cast<Unk_FSSysB*>(sub_0014E380())->m_obj1C;
     Unk_FSObj1C * oCopy = o;
     sub_001E7680(oCopy, v, sub_0012BCA4(8));
     return 0;

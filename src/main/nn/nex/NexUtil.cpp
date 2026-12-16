@@ -4,7 +4,7 @@
 
 extern "C" void sub_00132FC4(void* mutex);
 extern "C" bool sub_00170A28(void* buf, u32 a, u32 b, u16 c);
-extern "C" void sub_00146078();
+#include "proto/sub_00146078.h"
 extern "C" void sub_00170ABC(void* buf);
 extern "C" void sub_00178358(void* buf);
 extern "C" u32 sub_00173520(u32 maxVal);

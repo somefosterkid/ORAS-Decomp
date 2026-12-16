@@ -6,8 +6,8 @@
 #include "DllDendouDemo/Unk_DllDendouDemo_vtable_00004370.h"
 
 void sub_003AA244(void* p);  // code.bin:003AA244
-extern "C" u32 sub_0010E080();
-extern "C" u32 sub_0010E060(void* source);
+#include "proto/sub_0010E080.h"
+#include "proto/sub_0010E060.h"
 
 struct Unk_DllDendouDemo_Block {
     u8* m_base;
@@ -31,8 +31,8 @@ struct Unk_DllDendouDemo_Args {
 struct Unk_DllDendouDemo_Work {
     u8 unk_0[4];
     Unk_DllDendouDemo_Source* m_source;
-    u32 m_8;
-    u32 m_c;
+    void* m_8;  // what sub_0010E080 returns
+    void* m_c;  // what sub_0010E060 returns
     u8* m_10;
     u32 m_14;
     u8 unk_18[0x14];

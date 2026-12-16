@@ -21,7 +21,7 @@ void Unk_main_vtable_005DD4E0::Release() {
     u32 t = m_10;
     if ((t & ~1u) != 0) {
         if (t & 1)
-            sub_00146078(t);
+            sub_00146078();
         sub_0012403C(m_10 & ~1u);
         m_10 = 0;
     }
@@ -33,7 +33,7 @@ void Unk_main_vtable_005DD708::Release() {
     u32 t = m_10;
     if ((t & ~1u) != 0) {
         if (t & 1)
-            sub_00146078(t);
+            sub_00146078();
         sub_0012403C(m_10 & ~1u);
         m_10 = 0;
     }

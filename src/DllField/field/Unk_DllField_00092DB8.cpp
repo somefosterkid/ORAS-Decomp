@@ -1,5 +1,6 @@
 //@flags: O2
 #include "DllField/Unk_DllField_00092DB8.h"
+#include "proto/sub_0014E380.h"
 #include "DllField/Unk_Sub14E380.h"
 
 
@@ -7,7 +8,7 @@
 void Unk_DllField_00092DB8::f_DllField_00092DB8(u32 *arg1, Unk_main_0045xxxxObj *arg2, u32 arg3)
 {
     s32 kind = sub_0033A360();
-    Unk_DllField_00092DB8_Sys *sys = (Unk_DllField_00092DB8_Sys *)sub_0014E380()->m_1c;
+    Unk_DllField_00092DB8_Sys *sys = (Unk_DllField_00092DB8_Sys *)static_cast<Unk_Sub14E380*>(sub_0014E380())->m_1c;
     void *src = sub_004A6EA0(sys->m_0c, *arg1 >> 24);
     
     sub_001001E0(m_102c, src, 0x40);

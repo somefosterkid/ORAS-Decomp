@@ -20,7 +20,7 @@ public:
     virtual ~Unk_main_vtable_005DFA2C();  // slots 0,1
     virtual u32 vf2(u32 index, const Unk_main_005DFA2C_Params *p, u32 extra);
     virtual u32 vf3(u32 index);
-    u32 m_heap;  // +0x4
+    void* m_heap;  // +0x4 (passed to sub_0010A350 as its object)
     u8 m_8;
     u8 unk_9[3];
     Unk_main_Deletable *m_c;

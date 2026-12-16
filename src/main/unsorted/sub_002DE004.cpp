@@ -1,7 +1,7 @@
 #include "Unk_Result.h"
 
 Unk_Result sub_002DEA70(u32 a0);
-void sub_00146078();
+#include "proto/sub_00146078.h"
 
 // calls sub_002DEA70 with its own arguments and sub_00146078 when that failed
 //! 0x002DE004 sub_002DE004

@@ -13,7 +13,7 @@ extern u32 sub_003F2E24(u32 a, u32 b);
 extern u32 sub_003F63EC(void* p);
 extern u32 sub_003F5B1C(void* p);
 
-extern Unk_Sub14E380* sub_0014E380();
+#include "proto/sub_0014E380.h"
 extern u32 sub_004A6EE4(void* p, u32 v);
 
 //! DllField:0x0004D5E0 f_DllField_0004D5E0
@@ -71,5 +71,5 @@ u32 f_DllField_0005225C(void* vm, const FieldScriptArgs* a) { sub_0014EA9C(0, 0,
 //! DllField:0x00053FF4 f_DllField_00053FF4
 u32 f_DllField_00053FF4(void* vm, const FieldScriptArgs* a) {
     u32 v = a->m_word[1];
-    return sub_004A6EE4(sub_0014E380()->m_1c, v);
+    return sub_004A6EE4(static_cast<Unk_Sub14E380*>(sub_0014E380())->m_1c, v);
 }

@@ -19,6 +19,6 @@ struct FieldActionEnd
 };
 
 bool sub_0016B670(FieldFlagSet* s, u32 id);
-void sub_0014D580(FieldFlagSet* s, u32 id);
+#include "proto/sub_0014D580.h"
 
 #endif

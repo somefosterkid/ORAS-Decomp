@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005DFA1C.h"
 
-extern void sub_0010A350(void *, u32);
+#include "proto/sub_0010A350.h"
 
 //! 0x0041E988 Unk_main_vtable_005DFA1C::~Unk_main_vtable_005DFA1C@D0
 Unk_main_vtable_005DFA1C::~Unk_main_vtable_005DFA1C() {

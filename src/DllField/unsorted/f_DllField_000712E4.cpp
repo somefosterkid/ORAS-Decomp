@@ -4,7 +4,7 @@
 #include "DllDendouDemo/Unk_DllDendouDemo_vtable_00004334.h"
 
 extern s32 sub_DllField_00072EC8(void* self);
-extern void sub_0010A350(u32 a, u32 b);
+#include "proto/sub_0010A350.h"
 
 // release every pending handle and allocation
 //! DllField:0x000712E4 f_DllField_000712E4

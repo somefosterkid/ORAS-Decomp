@@ -11,7 +11,7 @@
 #include "DllField/FieldCmdsB.h"
 #include "DllBattle/BtlLeafMisc.h"
 #include "DllField/Unk_Sub14E380.h"
-Unk_Sub14E380* sub_0014E380();
+#include "proto/sub_0014E380.h"
 
 FieldCmdsBSvc* sub_0012BCA4(u32 a);
 void sub_0039C45C(void* o, u32 a);
@@ -139,7 +139,7 @@ u32 f_DllField_0005CB64(FieldCmdsBSelf1C* self)
 u32 f_DllField_000585A4(void* self, u32* args)
 {
     u32 v = args[1];
-    void* o = sub_0014E380()->m_1c;
+    void* o = static_cast<Unk_Sub14E380*>(sub_0014E380())->m_1c;
     return sub_004A7114(o, v, (u32)sub_0012BCA4(8));
 }
 
@@ -188,9 +188,9 @@ u32 f_DllField_0005A520(void* self, u32* args)
 }
 
 bool sub_0016B670(void* o);
-void sub_0014D580(void* o, u32 a);
+#include "proto/sub_0014D580.h"
 void sub_0011DA9C(void* o, u32 a, u32 b);
-void sub_0011DA70(void* o, u32 a, u32 b);
+#include "proto/sub_0011DA70.h"
 
 //! DllField:0x00068E78 f_DllField_00068E78
 void f_DllField_00068E78(FieldCmdsB28* self, u32 idx)
@@ -199,7 +199,7 @@ void f_DllField_00068E78(FieldCmdsB28* self, u32 idx)
         sub_0014D580(self->m_28, idx);
     sub_0011DA9C(self->m_28, idx, 1);
     sub_00111AF4(static_cast<Unk_DllBattle_Obj8*>(self->m_28), idx, 0.0f);
-    sub_0011DA70(self->m_28, idx, 1);
+    sub_0011DA70(static_cast<Unk_DllBattle_Obj8*>(self->m_28), idx, 1);
 }
 
 //! DllField:0x0005F0D0 f_DllField_0005F0D0

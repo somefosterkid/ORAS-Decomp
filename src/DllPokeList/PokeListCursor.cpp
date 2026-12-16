@@ -10,7 +10,7 @@ void f_DllPokeList_00007E9C(PokeListCursor *self)
     PokeListPageHolder *holder = self->m_24;
     u32 idx = self->m_29;
     PokeListLayoutView *view = holder->m_3c;
-    Unk_KgSlotSet *a = sub_004C6594((u8 *)&view->m_c, 0);
+    Unk_KgSlotSet *a = static_cast<Unk_KgSlotSet *>(sub_004C6594((u8 *)&view->m_c, 0));
     void *b = sub_004C6588(&view->m_c);
     if (idx >= 6) {
         sub_0014EA9C(0, 0, 0);
@@ -19,7 +19,7 @@ void f_DllPokeList_00007E9C(PokeListCursor *self)
     if (sub_004C69D4(b, a, data_DllPokeList_000116E8[idx].m_6e)) {
         view = holder->m_3c;
         idx = self->m_29;
-        a = sub_004C6594((u8 *)&view->m_c, 0);
+        a = static_cast<Unk_KgSlotSet *>(sub_004C6594((u8 *)&view->m_c, 0));
         b = sub_004C6588(&view->m_c);
         if (idx >= 6) {
             sub_0014EA9C(0, 0, 0);
@@ -47,7 +47,7 @@ bool f_DllPokeList_00007FEC(PokeListCursor *self, s32 idx, s32 force)
                 PokeListLayoutView *view = holder->m_3c;
                 u8 raw = state->m_bytes[0x43 + page];
                 u32 sel = raw;
-                Unk_KgSlotSet *a = sub_004C6594((u8 *)&view->m_c, 0);
+                Unk_KgSlotSet *a = static_cast<Unk_KgSlotSet *>(sub_004C6594((u8 *)&view->m_c, 0));
                 void *b = sub_004C6588(&view->m_c);
                 if (sel >= 6) {
                     sub_0014EA9C(0, 0, 0);

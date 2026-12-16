@@ -2,7 +2,7 @@
 #include "proto/sub_002FF2F8.h"
 #include "Unk_main_vtable_005DF9FC.h"
 
-void sub_0010A350(void* p, int id);
+#include "proto/sub_0010A350.h"
 void sub_00139DA4(void* p);
 void sub_00174A14(u32* p);
 

@@ -9,13 +9,13 @@
 extern "C" void* sub_0012BA8C();
 extern "C" int sub_004E6F00(void* p);
 extern "C" int sub_001256F4();
-extern "C" u32 sub_0010E060(u32 a);
+#include "proto/sub_0010E060.h"
 extern "C" bool sub_00366D34(void* obj, void *a);
 extern "C" void f_DllField_0006A8D8(void* p);
 
 struct Unk_DllField_Leaf14 {
     u8 unk_0[0x14];
-    u32 m_14;
+    void* m_14;  // the owner passed to sub_0010E060
 };
 
 struct Unk_DllField_Mid8 {
@@ -94,7 +94,7 @@ struct Unk_DllField_Field588 {
 extern "C" int sub_0034CC1C(void* p);
 extern "C" int sub_004C5410(void* p);
 
-extern "C" u32 sub_0010E080(u32 a);
+extern "C" u32 sub_0010E080(void* a);
 extern "C" void* sub_004C810C(u32 a, u32 b);
 extern "C" int sub_004C79F8(void* p);
 

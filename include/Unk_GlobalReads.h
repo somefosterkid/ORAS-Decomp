@@ -7,4 +7,4 @@ extern "C" Unk_Data0060EF28 data_0060EF28;
 // Stateless object: the check reads the global selector.
 struct Unk_GlobalSelector { bool Matches(int a); };
 extern "C" void *data_0062AB58;
-void sub_00146078();
+#include "proto/sub_00146078.h"
