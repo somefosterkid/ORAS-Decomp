@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPhotoSaverSecretBase/Unk_f_DllPhotoSaverSecretBase_000009DC_Arg0.h"
 
 u32 f_DllPhotoSaverSecretBase_00000230();
 u32 f_DllPhotoSaverSecretBase_00001390(u8 *);
@@ -11,9 +12,9 @@ void f_DllPhotoSaverSecretBase_00000960()
 }
 
 //! DllPhotoSaverSecretBase:0x000009DC f_DllPhotoSaverSecretBase_000009DC
-void f_DllPhotoSaverSecretBase_000009DC(u8 *a0)
+void f_DllPhotoSaverSecretBase_000009DC(Unk_f_DllPhotoSaverSecretBase_000009DC_Arg0 *a0)
 {
-    *(u8 *)(a0 + 136) = (u8)0;
+    a0->m_88 = (u8)0;
 }
 
 //! DllPhotoSaverSecretBase:0x000009E8 f_DllPhotoSaverSecretBase_000009E8

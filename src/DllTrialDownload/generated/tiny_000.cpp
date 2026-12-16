@@ -1,6 +1,10 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllTrialDownload/Unk_f_DllTrialDownload_00001CE4_Arg0.h"
+#include "DllTrialDownload/Unk_f_DllTrialDownload_00002824_Arg0.h"
+#include "DllTrialDownload/Unk_f_DllTrialDownload_00002918_Arg0.h"
+#include "DllTrialDownload/Unk_f_DllTrialDownload_00002DDC_Arg0.h"
 
 u32 f_DllTrialDownload_00001300(u8 *);
 u32 f_DllTrialDownload_000003B8(u32, u32, u32, u32);
@@ -47,41 +51,41 @@ void f_DllTrialDownload_000012F8(u8 *a0)
 }
 
 //! DllTrialDownload:0x00001CE4 f_DllTrialDownload_00001CE4
-u32 f_DllTrialDownload_00001CE4(u8 *a0)
+u32 f_DllTrialDownload_00001CE4(Unk_f_DllTrialDownload_00001CE4_Arg0 *a0)
 {
-    return (*(u8 *)(a0 + 160) == 2 ? *(u8 *)(a0 + 184) : 5);
+    return (a0->m_A0 == 2 ? a0->m_B8 : 5);
 }
 
 //! DllTrialDownload:0x00002824 f_DllTrialDownload_00002824
-u32 f_DllTrialDownload_00002824(u8 *a0)
+u32 f_DllTrialDownload_00002824(Unk_f_DllTrialDownload_00002824_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 168) == 0) {
-        *(u8 *)(a0 + 161) = (u8)8;
-        *(u8 *)(a0 + 162) = (u8)6;
-        *(u8 *)(a0 + 163) = (u8)8;
+    if (a0->m_A8 == 0) {
+        a0->m_A1 = (u8)8;
+        a0->m_A2 = (u8)6;
+        a0->m_A3 = (u8)8;
         return 0xC;
     }
-    if (*(u32 *)(a0 + 168) == 1) {
-        *(u8 *)(a0 + 184) = (u8)6;
-        *(u32 *)(a0 + 116) = 0;
+    if (a0->m_A8 == 1) {
+        a0->m_B8 = (u8)6;
+        a0->m_74 = 0;
         return 5;
     }
-    return (*(u32 *)(a0 + 168) == 2 ? 6 : 7);
+    return (a0->m_A8 == 2 ? 6 : 7);
 }
 
 //! DllTrialDownload:0x00002918 f_DllTrialDownload_00002918
-u32 f_DllTrialDownload_00002918(u8 *a0)
+u32 f_DllTrialDownload_00002918(Unk_f_DllTrialDownload_00002918_Arg0 *a0)
 {
-    *(u32 *)(a0 + 172) = 1;
-    *(u8 *)(a0 + 176) = (u8)3;
+    a0->m_AC = 1;
+    a0->m_B0 = (u8)3;
     return 0xD;
 }
 
 //! DllTrialDownload:0x00002DDC f_DllTrialDownload_00002DDC
-u32 f_DllTrialDownload_00002DDC(u8 *a0)
+u32 f_DllTrialDownload_00002DDC(Unk_f_DllTrialDownload_00002DDC_Arg0 *a0)
 {
     f_DllTrialDownload_000003B8((u32)2, (u32)0, (u32)8, (u32)0);
-    *(u8 *)(a0 + 92) = (u8)1;
+    a0->m_5C = (u8)1;
     return 0xF;
 }
 

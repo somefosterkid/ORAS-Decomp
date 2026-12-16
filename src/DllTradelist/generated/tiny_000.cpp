@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllTradelist/Unk_f_DllTradelist_0000B3F0_Arg0.h"
+#include "DllTradelist/Unk_f_DllTradelist_0000B414_Arg0.h"
 
 u32 f_DllTradelist_00007B88(u32, u32, u32);
 u32 f_DllTradelist_00000228();
@@ -112,20 +114,20 @@ void f_DllTradelist_00009544(u8 *a0)
 }
 
 //! DllTradelist:0x0000B3F0 f_DllTradelist_0000B3F0
-u32 f_DllTradelist_0000B3F0(u8 *a0, u32 a1, u32 a2)
+u32 f_DllTradelist_0000B3F0(Unk_f_DllTradelist_0000B3F0_Arg0 *a0, u32 a1, u32 a2)
 {
     u32 v0 = f_DllTradelist_00000370();
     f_DllTradelist_00000B20(v0, a2);
-    *(u8 *)(a0 + 24) = (u8)1;
+    a0->m_18 = (u8)1;
     return 1;
 }
 
 //! DllTradelist:0x0000B414 f_DllTradelist_0000B414
-u32 f_DllTradelist_0000B414(u8 *a0, u32 a1)
+u32 f_DllTradelist_0000B414(Unk_f_DllTradelist_0000B414_Arg0 *a0, u32 a1)
 {
     u32 v0 = f_DllTradelist_00000370();
     f_DllTradelist_00000B28(v0, a1);
-    *(u8 *)(a0 + 24) = (u8)1;
+    a0->m_18 = (u8)1;
     return 1;
 }
 

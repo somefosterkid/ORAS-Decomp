@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllNuts/Unk_f_DllNuts_000031AC_Arg0.h"
+#include "DllNuts/Unk_f_DllNuts_00003388_Arg0.h"
 
 //! DllNuts:0x00000CE4 f_DllNuts_00000CE4
 void f_DllNuts_00000CE4()
@@ -23,9 +25,9 @@ void f_DllNuts_000031A8()
 }
 
 //! DllNuts:0x000031AC f_DllNuts_000031AC
-void f_DllNuts_000031AC(u8 *a0)
+void f_DllNuts_000031AC(Unk_f_DllNuts_000031AC_Arg0 *a0)
 {
-    *(u8 *)(a0 + 156) = (u8)0;
+    a0->m_9C = (u8)0;
 }
 
 //! DllNuts:0x0000337C f_DllNuts_0000337C
@@ -44,9 +46,9 @@ void f_DllNuts_00003384()
 }
 
 //! DllNuts:0x00003388 f_DllNuts_00003388
-void f_DllNuts_00003388(u8 *a0)
+void f_DllNuts_00003388(Unk_f_DllNuts_00003388_Arg0 *a0)
 {
-    *(u8 *)(a0 + 156) = (u8)0;
+    a0->m_9C = (u8)0;
 }
 
 //! DllNuts:0x000037E4 f_DllNuts_000037E4

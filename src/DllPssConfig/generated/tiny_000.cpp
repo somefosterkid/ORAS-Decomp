@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPssConfig/Unk_f_DllPssConfig_00000620_Arg0.h"
+#include "DllPssConfig/Unk_f_DllPssConfig_00000654_Arg0.h"
+#include "DllPssConfig/Unk_f_DllPssConfig_00000C64_Arg0.h"
 
 u32 f_DllPssConfig_00000414(u8 *);
 u32 f_DllPssConfig_00000248(u32, u32, u32, u32);
@@ -32,19 +35,19 @@ void f_DllPssConfig_0000040C(u8 *a0)
 }
 
 //! DllPssConfig:0x00000620 f_DllPssConfig_00000620
-u32 f_DllPssConfig_00000620(u8 *a0)
+u32 f_DllPssConfig_00000620(Unk_f_DllPssConfig_00000620_Arg0 *a0)
 {
-    *(u8 *)((u8 *)*(u32 *)(a0 + 36) + 12) = (u8)1;
+    a0->m_24->m_C = (u8)1;
     u32 v1 = f_DllPssConfig_00000248((u32)0x60008, (u32)0, (u32)0xFFFFFFFF, (u32)0);
-    *(u8 *)(a0 + 41) = (u8)1;
+    a0->m_29 = (u8)1;
     return v1;
 }
 
 //! DllPssConfig:0x00000654 f_DllPssConfig_00000654
-void f_DllPssConfig_00000654(u8 *a0)
+void f_DllPssConfig_00000654(Unk_f_DllPssConfig_00000654_Arg0 *a0)
 {
-    *(u8 *)((u8 *)*(u32 *)(a0 + 36) + 12) = (u8)3;
-    *(u8 *)(a0 + 41) = (u8)1;
+    a0->m_24->m_C = (u8)3;
+    a0->m_29 = (u8)1;
 }
 
 //! DllPssConfig:0x00000A50 f_DllPssConfig_00000A50
@@ -56,9 +59,9 @@ u32 f_DllPssConfig_00000A50(u8 *a0, u32 a1)
 }
 
 //! DllPssConfig:0x00000C64 f_DllPssConfig_00000C64
-u32 f_DllPssConfig_00000C64(u8 *a0, u32 a1, u8 a2)
+u32 f_DllPssConfig_00000C64(Unk_f_DllPssConfig_00000C64_Arg0 *a0, u32 a1, u8 a2)
 {
-    *(u8 *)(a0 + 120) = a2;
+    a0->m_78 = a2;
     return 1;
 }
 

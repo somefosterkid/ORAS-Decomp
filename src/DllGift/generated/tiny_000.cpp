@@ -1,6 +1,16 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllGift/Unk_f_DllGift_00002BA8_Arg0.h"
+#include "DllGift/Unk_f_DllGift_00002BCC_Arg0.h"
+#include "DllGift/Unk_f_DllGift_000036FC_Arg0.h"
+#include "DllGift/Unk_f_DllGift_00003FE8_Arg0.h"
+#include "DllGift/Unk_f_DllGift_00004254_Arg0.h"
+#include "DllGift/Unk_f_DllGift_000046F8_Arg0.h"
+#include "DllGift/Unk_f_DllGift_0000470C_Arg0.h"
+#include "DllGift/Unk_f_DllGift_000097A0_Arg0.h"
+#include "DllGift/Unk_f_DllGift_000097B0_Arg0.h"
+#include "DllGift/Unk_f_DllGift_000097C4_Arg0.h"
 
 u32 f_DllGift_00001398(u8 *);
 u32 f_DllGift_00002444(u8 *);
@@ -103,29 +113,29 @@ void f_DllGift_0000243C(u8 *a0)
 }
 
 //! DllGift:0x00002BA8 f_DllGift_00002BA8
-u32 f_DllGift_00002BA8(u8 *a0, u32 a1, u32 a2)
+u32 f_DllGift_00002BA8(Unk_f_DllGift_00002BA8_Arg0 *a0, u32 a1, u32 a2)
 {
     u32 v0 = f_DllGift_000001B0();
     f_DllGift_00000380(v0, a2);
-    *(u8 *)(a0 + 408) = (u8)1;
+    a0->m_198 = (u8)1;
     return 1;
 }
 
 //! DllGift:0x00002BCC f_DllGift_00002BCC
-u32 f_DllGift_00002BCC(u8 *a0, u32 a1, u32 a2, u32 a3)
+u32 f_DllGift_00002BCC(Unk_f_DllGift_00002BCC_Arg0 *a0, u32 a1, u32 a2, u32 a3)
 {
     u32 v0 = f_DllGift_000001B0();
     f_DllGift_00000360(v0, a3);
-    *(u8 *)(a0 + 408) = (u8)1;
+    a0->m_198 = (u8)1;
     return 1;
 }
 
 //! DllGift:0x000036FC f_DllGift_000036FC
-void f_DllGift_000036FC(u8 *a0, u8 a1, u32 a2)
+void f_DllGift_000036FC(Unk_f_DllGift_000036FC_Arg0 *a0, u8 a1, u32 a2)
 {
-    *(u8 *)(a0 + 400) = a1;
-    *(u8 *)(a0 + 393) = (u8)1;
-    *(u32 *)(a0 + 404) = a2;
+    a0->m_190 = a1;
+    a0->m_189 = (u8)1;
+    a0->m_194 = a2;
 }
 
 //! DllGift:0x00003EE0 f_DllGift_00003EE0
@@ -135,17 +145,17 @@ void f_DllGift_00003EE0(u8 *a0)
 }
 
 //! DllGift:0x00003FE8 f_DllGift_00003FE8
-void f_DllGift_00003FE8(u8 *a0, u8 a1)
+void f_DllGift_00003FE8(Unk_f_DllGift_00003FE8_Arg0 *a0, u8 a1)
 {
-    *(u8 *)(a0 + 400) = a1;
-    *(u8 *)(a0 + 393) = (u8)1;
+    a0->m_190 = a1;
+    a0->m_189 = (u8)1;
 }
 
 //! DllGift:0x00004254 f_DllGift_00004254
-u32 f_DllGift_00004254(u8 *a0)
+u32 f_DllGift_00004254(Unk_f_DllGift_00004254_Arg0 *a0)
 {
     f_DllGift_00000418((u32)2, (u32)0, (u32)8, (u32)0);
-    *(u8 *)(a0 + 96) = (u8)1;
+    a0->m_60 = (u8)1;
     return 0x18;
 }
 
@@ -166,15 +176,15 @@ void f_DllGift_00004530(u8 *a0)
 }
 
 //! DllGift:0x000046F8 f_DllGift_000046F8
-void f_DllGift_000046F8(u8 *a0)
+void f_DllGift_000046F8(Unk_f_DllGift_000046F8_Arg0 *a0)
 {
-    f_DllGift_00000520((*(u8 *)(a0 + 16) == 4));
+    f_DllGift_00000520((a0->m_10 == 4));
 }
 
 //! DllGift:0x0000470C f_DllGift_0000470C
-void f_DllGift_0000470C(u8 *a0)
+void f_DllGift_0000470C(Unk_f_DllGift_0000470C_Arg0 *a0)
 {
-    f_DllGift_00000528((*(u8 *)(a0 + 16) == 4));
+    f_DllGift_00000528((a0->m_10 == 4));
 }
 
 //! DllGift:0x0000602C f_DllGift_0000602C
@@ -191,22 +201,22 @@ u32 f_DllGift_00006030(u32 a0, u32 a1)
 }
 
 //! DllGift:0x000097A0 f_DllGift_000097A0
-void f_DllGift_000097A0(u8 *a0, u8 a1)
+void f_DllGift_000097A0(Unk_f_DllGift_000097A0_Arg0 *a0, u8 a1)
 {
-    *(u8 *)(a0 + 360) = a1;
-    *(u8 *)(a0 + 353) = (u8)1;
+    a0->m_168 = a1;
+    a0->m_161 = (u8)1;
 }
 
 //! DllGift:0x000097B0 f_DllGift_000097B0
-void f_DllGift_000097B0(u8 *a0)
+void f_DllGift_000097B0(Unk_f_DllGift_000097B0_Arg0 *a0)
 {
-    f_DllGift_00000520((*(u8 *)(a0 + 12) == 4));
+    f_DllGift_00000520((a0->m_C == 4));
 }
 
 //! DllGift:0x000097C4 f_DllGift_000097C4
-void f_DllGift_000097C4(u8 *a0)
+void f_DllGift_000097C4(Unk_f_DllGift_000097C4_Arg0 *a0)
 {
-    f_DllGift_00000528((*(u8 *)(a0 + 12) == 4));
+    f_DllGift_00000528((a0->m_C == 4));
 }
 
 //! DllGift:0x000097D8 f_DllGift_000097D8

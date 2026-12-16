@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllUSAreaBridge/Unk_f_DllUSAreaBridge_0000198C_Arg0.h"
 
 u32 f_DllUSAreaBridge_00000208(u32, u32, u32);
 u32 f_DllUSAreaBridge_00000220();
@@ -41,10 +42,10 @@ void f_DllUSAreaBridge_000013DC()
 }
 
 //! DllUSAreaBridge:0x0000198C f_DllUSAreaBridge_0000198C
-void f_DllUSAreaBridge_0000198C(u8 *a0)
+void f_DllUSAreaBridge_0000198C(Unk_f_DllUSAreaBridge_0000198C_Arg0 *a0)
 {
-    *(u32 *)a0 = 0;
-    *(u8 *)(a0 + 24) = (u8)0;
+    a0->m_0 = 0;
+    a0->m_18 = (u8)0;
 }
 
 //! DllUSAreaBridge:0x000019D0 f_DllUSAreaBridge_000019D0

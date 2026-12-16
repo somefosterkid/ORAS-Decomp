@@ -1,6 +1,10 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_00009E48_Arg0.h"
+#include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_00009E84_Arg0.h"
+#include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_0000AF38_Arg0.h"
+#include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_0000B864_Arg0.h"
 
 u32 f_DllBattleVideoPlayer_00000188();
 u32 f_DllBattleVideoPlayer_00000520(u32, u32, u32);
@@ -109,24 +113,24 @@ u32 f_DllBattleVideoPlayer_00008718(u8 *a0)
 }
 
 //! DllBattleVideoPlayer:0x00009E48 f_DllBattleVideoPlayer_00009E48
-u32 f_DllBattleVideoPlayer_00009E48(u8 *a0, u32 a1, u32 a2)
+u32 f_DllBattleVideoPlayer_00009E48(Unk_f_DllBattleVideoPlayer_00009E48_Arg0 *a0, u32 a1, u32 a2)
 {
     u32 v0 = f_DllBattleVideoPlayer_00000578();
     f_DllBattleVideoPlayer_00000660(v0, a2);
-    *(u8 *)(a0 + 44) = (u8)1;
+    a0->m_2C = (u8)1;
     u32 v3 = f_DllBattleVideoPlayer_00000230((u32)2, (u32)0, (u32)8, (u32)0);
-    *(u32 *)(a0 + 40) = 1;
+    a0->m_28 = 1;
     return v3;
 }
 
 //! DllBattleVideoPlayer:0x00009E84 f_DllBattleVideoPlayer_00009E84
-u32 f_DllBattleVideoPlayer_00009E84(u8 *a0, u32 a1)
+u32 f_DllBattleVideoPlayer_00009E84(Unk_f_DllBattleVideoPlayer_00009E84_Arg0 *a0, u32 a1)
 {
     u32 v0 = f_DllBattleVideoPlayer_00000578();
     f_DllBattleVideoPlayer_00000668(v0, a1);
-    *(u8 *)(a0 + 44) = (u8)1;
+    a0->m_2C = (u8)1;
     u32 v3 = f_DllBattleVideoPlayer_00000230((u32)2, (u32)0, (u32)8, (u32)0);
-    *(u32 *)(a0 + 40) = 1;
+    a0->m_28 = 1;
     return v3;
 }
 
@@ -136,9 +140,9 @@ void f_DllBattleVideoPlayer_0000AEF4()
 }
 
 //! DllBattleVideoPlayer:0x0000AF38 f_DllBattleVideoPlayer_0000AF38
-u32 f_DllBattleVideoPlayer_0000AF38(u8 *a0)
+u32 f_DllBattleVideoPlayer_0000AF38(Unk_f_DllBattleVideoPlayer_0000AF38_Arg0 *a0)
 {
-    *(u8 *)((u8 *)*(u32 *)(a0 + 1272) + 41) = (u8)0;
+    a0->m_4F8->m_29 = (u8)0;
     return 0;
 }
 
@@ -148,9 +152,9 @@ void f_DllBattleVideoPlayer_0000AF48()
 }
 
 //! DllBattleVideoPlayer:0x0000B864 f_DllBattleVideoPlayer_0000B864
-u32 f_DllBattleVideoPlayer_0000B864(u8 *a0)
+u32 f_DllBattleVideoPlayer_0000B864(Unk_f_DllBattleVideoPlayer_0000B864_Arg0 *a0)
 {
-    *(u8 *)((u8 *)*(u32 *)(a0 + 1272) + 41) = (u8)0;
+    a0->m_4F8->m_29 = (u8)0;
     return 0;
 }
 
