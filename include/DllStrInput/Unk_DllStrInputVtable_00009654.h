@@ -15,7 +15,6 @@ struct Unk_DllStrInputVtable_00009654_Poly {
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllStrInputVtable_00009654 {
 public:
-    Unk_DllStrInputVtable_00009654();  // ctor DllStrInput:000065E8 DllStrInput:00006650
     virtual ~Unk_DllStrInputVtable_00009654();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -9,7 +9,6 @@
 // RTTI: ...::DressUpIModelCore
 class Unk_main_vtable_005E1AA8 {
 public:
-    Unk_main_vtable_005E1AA8();  // ctor code.bin:00498858 code.bin:004997B8
     virtual ~Unk_main_vtable_005E1AA8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

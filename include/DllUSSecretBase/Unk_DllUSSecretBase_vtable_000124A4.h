@@ -12,7 +12,7 @@
 class Unk_DllUSSecretBase_vtable_000124A4 : public Unk_DllUSSecretBase_vtable_00012344 {
 public:
     virtual ~Unk_DllUSSecretBase_vtable_000124A4();  // slots 0,1
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent

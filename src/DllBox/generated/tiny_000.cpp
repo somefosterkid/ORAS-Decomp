@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBox/Unk_f_DllBox_00004778_Arg0.h"
 
 u32 f_DllBox_000102D8(u8 *, u32);
 u32 f_DllBox_00010390(u8 *, u32);
@@ -27,17 +28,17 @@ void f_DllBox_00000A28()
 }
 
 //! DllBox:0x00004778 f_DllBox_00004778
-u32 f_DllBox_00004778(u8 *a0)
+u32 f_DllBox_00004778(Unk_f_DllBox_00004778_Arg0 *a0)
 {
-    if (*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 36) == 2) {
-        f_DllBox_000102D8(a0, (u32)0x8D);
+    if (a0->m_4->m_24 == 2) {
+        f_DllBox_000102D8((u8 *)a0, (u32)0x8D);
         return 0x22;
     }
-    if (*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 36) == 1) {
-        f_DllBox_00010390(a0, (u32)0x8D);
+    if (a0->m_4->m_24 == 1) {
+        f_DllBox_00010390((u8 *)a0, (u32)0x8D);
         return 0x1A;
     }
-    f_DllBox_0001046C(a0, (u32)0x8D);
+    f_DllBox_0001046C((u8 *)a0, (u32)0x8D);
     return 0xA;
 }
 

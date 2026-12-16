@@ -10,8 +10,7 @@
 //   base ...::BiquadFilterCallback at +0x0
 class Unk_main_vtable_005DC4F0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DC4F0();  // slots 0,1
     virtual void vf2(f32 f0);  // slot 2 (parameters: lower bound from code)
 };
 

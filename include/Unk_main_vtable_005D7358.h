@@ -10,7 +10,7 @@
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D7358 {
 public:
-    Unk_main_vtable_005D7358();  // ctor code.bin:0017ECB0 code.bin:0052DE18 code.bin:0052E25C code.bin:0052E68C
+    Unk_main_vtable_005D7358();  // ctor code.bin:0017ECB0
     virtual ~Unk_main_vtable_005D7358();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

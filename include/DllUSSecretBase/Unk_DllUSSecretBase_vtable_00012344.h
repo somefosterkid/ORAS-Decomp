@@ -9,16 +9,16 @@
 // RTTI: ...::SecretBaseGoodsModel
 class Unk_DllUSSecretBase_vtable_00012344 {
 public:
-    Unk_DllUSSecretBase_vtable_00012344();  // ctor DllUSSecretBase:00002F54 DllUSSecretBase:00002F7C DllUSSecretBase:00003094 DllUSSecretBase:000030BC DllUSSecretBase:000033F8 DllUSSecretBase:00003420 DllUSSecretBase:0000379C DllUSSecretBase:000037C4 DllUSSecretBase:000037EC DllUSSecretBase:00003814 DllUSSecretBase:0000383C DllUSSecretBase:00003864 DllUSSecretBase:0000388C DllUSSecretBase:000038B4 DllUSSecretBase:000038DC DllUSSecretBase:00003904 DllUSSecretBase:000039C0 DllUSSecretBase:000039E8 DllUSSecretBase:00003A80 DllUSSecretBase:00003AA8 DllUSSecretBase:00003AD0 DllUSSecretBase:00003AF8 DllUSSecretBase:00003B20 DllUSSecretBase:00003B48 DllUSSecretBase:00003BA0 DllUSSecretBase:00003BC8 DllUSSecretBase:00003C58 DllUSSecretBase:00003C80 DllUSSecretBase:00003E6C DllUSSecretBase:00003E94 DllUSSecretBase:00004054 DllUSSecretBase:0000407C DllUSSecretBase:000040A4 DllUSSecretBase:000040CC DllUSSecretBase:00004448 DllUSSecretBase:00004470 DllUSSecretBase:0000452C DllUSSecretBase:00004554 DllUSSecretBase:0000457C DllUSSecretBase:000045A4 DllUSSecretBase:00004718 DllUSSecretBase:00004740 DllUSSecretBase:00004768 DllUSSecretBase:00004790 DllUSSecretBase:00004B04 DllUSSecretBase:00004B44 DllUSSecretBase:00005540 DllUSSecretBase:00005568 DllUSSecretBase:000055EC DllUSSecretBase:00005614 DllUSSecretBase:0000563C DllUSSecretBase:00005664 DllUSSecretBase:00005718 DllUSSecretBase:00005740 DllUSSecretBase:00005848 DllUSSecretBase:00005870 DllUSSecretBase:00005A24 DllUSSecretBase:00005A4C DllUSSecretBase:00005AE0 DllUSSecretBase:00005B08 DllUSSecretBase:00005D14 DllUSSecretBase:00005D3C DllUSSecretBase:00005FD0 DllUSSecretBase:00005FF8 DllUSSecretBase:000060E4 DllUSSecretBase:0000610C DllUSSecretBase:0000615C DllUSSecretBase:00006184 DllUSSecretBase:000061AC DllUSSecretBase:000061D4 DllUSSecretBase:00006568 DllUSSecretBase:00006590 DllUSSecretBase:0000676C DllUSSecretBase:00006794 DllUSSecretBase:000069D0 DllUSSecretBase:000069F8 DllUSSecretBase:00006B58 DllUSSecretBase:00006B80 DllUSSecretBase:00006CF4 DllUSSecretBase:000083EC DllUSSecretBase:00009080
+    Unk_DllUSSecretBase_vtable_00012344();  // ctor DllUSSecretBase:000083EC
     virtual ~Unk_DllUSSecretBase_vtable_00012344();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(f32 f0);  // slot 7 (parameters: lower bound from code)
-    virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
-    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
+    virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
+    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)

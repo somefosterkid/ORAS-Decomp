@@ -11,8 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_DllFieldEventEntranceIn_vtable_00002818)
 class Unk_DllFieldEventEntranceIn_vtable_00002930 : public Unk_DllFieldEventEntranceIn_vtable_00002818 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllFieldEventEntranceIn_vtable_00002930();  // slots 0,1
     virtual void vf6();  // slot 6
 };
 

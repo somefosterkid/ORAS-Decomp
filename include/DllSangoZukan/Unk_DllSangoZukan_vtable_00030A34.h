@@ -14,8 +14,7 @@ struct Unk_DllSangoZukan_vtable_00030A34_Poly {
 // RTTI: ...::PokeParadeSys
 class Unk_DllSangoZukan_vtable_00030A34 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSangoZukan_vtable_00030A34();  // slots 0,1
     virtual void vf2();  // slot 2
     u8 unk_4[0xc];
     u32 m_10;  // +0x10, 1 fn

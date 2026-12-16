@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllTradelistVtable_0000DB64 {
 public:
-    Unk_DllTradelistVtable_0000DB64();  // ctor DllTradelist:0000B82C DllTradelist:0000B880
     virtual ~Unk_DllTradelistVtable_0000DB64();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

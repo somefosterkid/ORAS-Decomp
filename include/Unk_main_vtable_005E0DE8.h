@@ -10,7 +10,6 @@
 //   base ...::SaveDataInterface at +0x0
 class Unk_main_vtable_005E0DE8 {
 public:
-    Unk_main_vtable_005E0DE8();  // ctor code.bin:00465550 code.bin:004655F8
     virtual ~Unk_main_vtable_005E0DE8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

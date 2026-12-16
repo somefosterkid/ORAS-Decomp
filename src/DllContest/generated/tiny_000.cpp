@@ -18,7 +18,7 @@ u32 f_DllContest_000001B0();
 u32 f_DllContest_000001D0();
 u32 f_DllContest_0000375C(u32);
 u32 f_DllContest_00000528(u32);
-u32 f_DllContest_000005B0();
+u8 *f_DllContest_000005B0();
 u32 f_DllContest_000005C0();
 u32 f_DllContest_00000720(u32);
 
@@ -395,7 +395,7 @@ u32 f_DllContest_00012D50(u32 a0, u32 a1)
 //! DllContest:0x00012DA4 f_DllContest_00012DA4
 u8 *f_DllContest_00012DA4()
 {
-    u32 v0 = f_DllContest_000005B0();
+    u8 *v0 = f_DllContest_000005B0();
     return (((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 28)) + 73728) + 2464);
 }
 

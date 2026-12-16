@@ -9,8 +9,7 @@
 // RTTI: ...::G3dResourceLoader
 class Unk_DllPoke3SelectVtable_000078BC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllPoke3SelectVtable_000078BC();  // slots 0,1
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn

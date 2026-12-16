@@ -17,7 +17,6 @@ struct Unk_main_vtable_005D8990_Poly {
 //   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D8990 {
 public:
-    Unk_main_vtable_005D8990();  // ctor code.bin:0026A2EC code.bin:0026A35C
     Unk_main_vtable_005D8990(u32 a1, u32 a2);  // ctor code.bin:0027B7C0
     virtual ~Unk_main_vtable_005D8990();  // slots 0,1
     virtual void vf2();  // slot 2

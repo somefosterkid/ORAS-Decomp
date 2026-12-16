@@ -34,6 +34,7 @@ struct Unk_main_vtable_005E0E38 {
     u32 m_count;
     Filter m_filters[16];
     u8 unk_109C[0xc];  // typeinfer: highest offset the code touches
+    u8 unk_10A8[0x20];  // RTTI: the next base of the derived classes starts at +0x10c8
 };
 
 #endif

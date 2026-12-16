@@ -11,8 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DA138)
 class Unk_main_vtable_005D947C : public Unk_main_vtable_005DA138 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D947C();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

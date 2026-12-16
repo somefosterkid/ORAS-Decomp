@@ -9,8 +9,7 @@
 // RTTI: (long name, see classgraph.json)
 class Unk_main_vtable_005DCEC4 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DCEC4();  // slots 0,1
     u8 unk_4[0x10];
     u32 m_14;  // +0x14, 1 fn
     u8 unk_18[0x20];

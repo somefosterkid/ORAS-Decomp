@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllSparring_vtable_00019118 {
 public:
-    Unk_DllSparring_vtable_00019118();  // ctor DllSparring:00010A08 DllSparring:00010A70
     virtual ~Unk_DllSparring_vtable_00019118();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllUSAreaFriendShip/Unk_f_DllUSAreaFriendShip_000002EC_Arg0.h"
 
 u32 f_DllUSAreaFriendShip_00001F20(u32);
 u32 f_DllUSAreaFriendShip_000001E8();
@@ -21,9 +22,9 @@ void f_DllUSAreaFriendShip_000002E0()
 }
 
 //! DllUSAreaFriendShip:0x000002EC f_DllUSAreaFriendShip_000002EC
-void f_DllUSAreaFriendShip_000002EC(u8 *a0)
+void f_DllUSAreaFriendShip_000002EC(Unk_f_DllUSAreaFriendShip_000002EC_Arg0 *a0)
 {
-    *(u8 *)a0 = (u8)0;
+    a0->m_0 = (u8)0;
 }
 
 //! DllUSAreaFriendShip:0x00000CC0 f_DllUSAreaFriendShip_00000CC0

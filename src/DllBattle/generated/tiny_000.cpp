@@ -1,6 +1,11 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBattle/Unk_f_DllBattle_00012D50_Var0.h"
+#include "DllBattle/Unk_f_DllBattle_00041D34_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_000D2238_Arg0.h"
+#include "DllBattle/Unk_f_DllBattle_000D2238_Arg1.h"
+#include "DllBattle/Unk_f_DllBattle_000D2238_Arg2.h"
 #include "DllBattle/Unk_f_DllBattle_0005CC20_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_00012D50_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000133BC_Arg0.h"
@@ -22,7 +27,7 @@
 #include "DllBattle/Unk_f_DllBattle_000D1FC4_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000D339C_Arg0.h"
 
-u32 f_DllBattle_00000190();
+u8 *f_DllBattle_00000190();
 u32 f_DllBattle_000001D0(u32);
 u32 f_DllBattle_000001B8();
 u32 f_DllBattle_00000268(u32, u32, u32, u32);
@@ -31,7 +36,7 @@ u32 f_DllBattle_00075C4C(u32, u32, u32);
 u32 f_DllBattle_000004E0(u32);
 u32 f_DllBattle_000004E8(u32);
 u32 f_DllBattle_000004F0(u32);
-u32 f_DllBattle_00000540(u32);
+u8 *f_DllBattle_00000540(u32);
 u32 f_DllBattle_000004D8(u32);
 u32 f_DllBattle_00000500(u32, u32, u32);
 u32 f_DllBattle_00073F8C(u8 *, u8 *, u32);
@@ -301,11 +306,11 @@ void f_DllBattle_00012B9C(u8 *a0)
 }
 
 //! DllBattle:0x00012D50 f_DllBattle_00012D50
-u32 f_DllBattle_00012D50(Unk_f_DllBattle_00012D50_Arg0 *a0, u32 a1, u32 a2)
+u8 *f_DllBattle_00012D50(Unk_f_DllBattle_00012D50_Arg0 *a0, u32 a1, u32 a2)
 {
-    u32 v0 = f_DllBattle_00000540(a0->m_8);
-    *(u8 *)((u8 *)v0 + 183) = (u8)((*(u8 *)((u8 *)v0 + 183) & 0xFE) | a2);
-    return v0;
+    Unk_f_DllBattle_00012D50_Var0 *v0 = (Unk_f_DllBattle_00012D50_Var0 *)f_DllBattle_00000540(a0->m_8);
+    v0->m_B7 = (u8)((v0->m_B7 & 0xFE) | a2);
+    return (u8 *)v0;
 }
 
 //! DllBattle:0x00012E58 f_DllBattle_00012E58
@@ -688,18 +693,18 @@ void f_DllBattle_0003F340(u32 a0)
 }
 
 //! DllBattle:0x00041D34 f_DllBattle_00041D34
-u8 *f_DllBattle_00041D34(u8 *a0)
+u8 *f_DllBattle_00041D34(Unk_f_DllBattle_00041D34_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 2184) == 0) {
-        return a0;
+    if (a0->m_888 == 0) {
+        return (u8 *)a0;
     }
-    if (*(u32 *)(a0 + 2368) != 0) {
-        return a0;
+    if (a0->m_940 != 0) {
+        return (u8 *)a0;
     }
-    if (*(u8 *)(a0 + 2188) == 0) {
-        *(u8 *)(a0 + 2188) = (u8)1;
+    if (a0->m_88C == 0) {
+        a0->m_88C = (u8)1;
     }
-    return a0;
+    return (u8 *)a0;
 }
 
 //! DllBattle:0x00045A04 f_DllBattle_00045A04
@@ -1919,14 +1924,14 @@ u8 *f_DllBattle_000D0DD4(u32 a0, u32 a1)
     if (a1 != 0) {
         return 0;
     }
-    u32 v0 = f_DllBattle_00000190();
+    u8 *v0 = f_DllBattle_00000190();
     return (((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 28)) + 73728) + 2464);
 }
 
 //! DllBattle:0x000D0EC4 f_DllBattle_000D0EC4
 u8 *f_DllBattle_000D0EC4()
 {
-    u32 v0 = f_DllBattle_00000190();
+    u8 *v0 = f_DllBattle_00000190();
     return (((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 28)) + 73728) + 2464);
 }
 
@@ -1982,13 +1987,13 @@ void f_DllBattle_000D20C4(u8 *a0)
 }
 
 //! DllBattle:0x000D2238 f_DllBattle_000D2238
-u32 f_DllBattle_000D2238(u8 *a0, u8 *a1, u8 *a2)
+u32 f_DllBattle_000D2238(Unk_f_DllBattle_000D2238_Arg0 *a0, Unk_f_DllBattle_000D2238_Arg1 *a1, Unk_f_DllBattle_000D2238_Arg2 *a2)
 {
-    if (*(u8 *)(a0 + 524) == 0x1F) {
+    if (a0->m_20C == 0x1F) {
         return 0;
     }
-    *(u8 *)a1 = *(u8 *)(a0 + 524);
-    *(u16 *)a2 = *(u16 *)((a0 + 512) + 10);
+    a1->m_0 = a0->m_20C;
+    a2->m_0 = a0->m_20A;
     return 1;
 }
 

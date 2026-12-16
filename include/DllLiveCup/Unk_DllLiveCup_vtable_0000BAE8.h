@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllLiveCup_vtable_0000BAE8 {
 public:
-    Unk_DllLiveCup_vtable_0000BAE8();  // ctor DllLiveCup:000035B4 DllLiveCup:00003600
     virtual ~Unk_DllLiveCup_vtable_0000BAE8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
