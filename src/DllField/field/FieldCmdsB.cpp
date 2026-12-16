@@ -9,6 +9,7 @@
 #include "proto/f_DllField_00094DF0.h"
 #include "proto/sub_DllField_0006D1EC.h"
 #include "DllField/FieldCmdsB.h"
+#include "DllBattle/BtlLeafMisc.h"
 #include "DllField/Unk_Sub14E380.h"
 Unk_Sub14E380* sub_0014E380();
 
@@ -189,7 +190,6 @@ u32 f_DllField_0005A520(void* self, u32* args)
 bool sub_0016B670(void* o);
 void sub_0014D580(void* o, u32 a);
 void sub_0011DA9C(void* o, u32 a, u32 b);
-void sub_00111AF4(void* o, u32 a, f32 f);
 void sub_0011DA70(void* o, u32 a, u32 b);
 
 //! DllField:0x00068E78 f_DllField_00068E78
@@ -198,7 +198,7 @@ void f_DllField_00068E78(FieldCmdsB28* self, u32 idx)
     if (sub_0016B670(self->m_28))
         sub_0014D580(self->m_28, idx);
     sub_0011DA9C(self->m_28, idx, 1);
-    sub_00111AF4(self->m_28, idx, 0.0f);
+    sub_00111AF4(static_cast<Unk_DllBattle_Obj8*>(self->m_28), idx, 0.0f);
     sub_0011DA70(self->m_28, idx, 1);
 }
 
