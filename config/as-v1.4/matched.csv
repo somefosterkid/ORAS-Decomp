@@ -10179,7 +10179,7 @@ DllBattle:0x00055264,f_DllBattle_00055264,src/DllBattle/generated/tiny_000.cpp,8
 DllBattle:0x00055738,f_DllBattle_00055738,src/DllBattle/generated/tiny_000.cpp,83ebb1d7e9428975
 DllBattle:0x00055BFC,f_DllBattle_00055BFC,src/DllBattle/generated/tiny_000.cpp,4d7ad9fa4ceb6307
 DllBattle:0x00056060,f_DllBattle_00056060,src/DllBattle/generated/tiny_000.cpp,462d6d274d12fd86
-DllBattle:0x00056258,f_DllBattle_00056258,src/DllBattle/unsorted/f_DllBattle_00056258.cpp,9516aac6d1b2ffad
+DllBattle:0x00056258,f_DllBattle_00056258,src/DllBattle/unsorted/f_DllBattle_00056258.cpp,6f67aab900bd89e0
 DllBattle:0x00056714,f_DllBattle_00056714,src/DllBattle/unit_517D0.cpp,d81c213d0f5f9f31
 DllBattle:0x00056AF4,f_DllBattle_00056AF4,src/DllBattle/unsorted/f_DllBattle_00056AF4.cpp,3ae83cd3d3b87267
 DllBattle:0x00056F24,sub_DllBattle_00056F24,src/DllBattle/autoport/DllBattle_00056F24.cpp,b83c4b2a927cf608
@@ -10441,9 +10441,10 @@ DllBattle:0x0009BDE4,f_DllBattle_0009BDE4,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x0009CA04,Holder9CA045flush,src/DllBattle/unsorted/BattleHolders.cpp,ad31e3908ffe5cef
 DllBattle:0x0009D20C,f_DllBattle_0009D20C,src/DllBattle/unsorted/f_DllBattle_0009D20C.cpp,8315efbd34633c19
 DllBattle:0x0009D4B4,Holder9D4B45flush,src/DllBattle/unsorted/BattleHolders.cpp,37498d2913172e08
+DllBattle:0x0009D734,Unk_DllBattle_SlotFxUser::syncSlots,src/DllBattle/BtlSlotFx.cpp,ce565dab37d5bb03
 DllBattle:0x0009D870,Unk_DllBattle_SlotFxUser::applySlot,src/DllBattle/BtlSlotFx.cpp,8c221e8f27b171ba
 DllBattle:0x0009DD44,Unk_DllBattle_SlotFxUser::showRatio,src/DllBattle/BtlSlotFx.cpp,e4f571784556cd9d
-DllBattle:0x0009DEE4,Unk_DllBattle_SlotFxUser::showHp,src/DllBattle/BtlSlotFx.cpp,1d53af14b46c35d3
+DllBattle:0x0009DEE4,Unk_DllBattle_SlotFxUser::showHp,src/DllBattle/BtlSlotFx.cpp,6926ee2cf3fa09a5
 DllBattle:0x0009E4A0,f_DllBattle_0009E4A0,src/DllBattle/unsorted/f_DllBattle_0009E4A0.cpp,8ca0a1a6fe973cdd
 DllBattle:0x0009E758,Holder9E7585flush,src/DllBattle/unsorted/BattleHolders.cpp,4af48e462533786a
 DllBattle:0x0009EB14,BtlPaneView::setup_row,src/DllBattle/unsorted/BtlPaneView.cpp,cd4caec119d10264

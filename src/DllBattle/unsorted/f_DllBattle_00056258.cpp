@@ -1,9 +1,9 @@
 #include "types.h"
 
-// The class, its fields and their names are guesses: only the offsets are the game's.
+// The field name is a guess: only the offset is the game's.
 
-#include "DllBattle/Unk_00056258.h"
+#include "DllBattle/Unk_DllBattle_Unit517D0.h"
 
 // bit 5 of the byte at +0x1B
 //! DllBattle:0x00056258 f_DllBattle_00056258
-bool Unk_00056258::f_DllBattle_00056258() { return m_flag; }
+bool Unk_DllBattle_EntryTable::f_DllBattle_00056258() { return m_flag; }
