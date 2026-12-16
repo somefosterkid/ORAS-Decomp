@@ -3552,6 +3552,7 @@ where,symbol,source,key
 0x003A2E0C,sub_003A2E0C,src/main/generated/tiny_003.cpp,0a4ccaba4f42ad85
 0x003A2E10,sub_main_003A2E10,src/main/autoport/main_003A2B84.cpp,10d324dfd949cb99
 0x003A3228,sub_003A3228,src/main/generated/tiny_003.cpp,cc7a643bd010ec4b
+0x003A34B8,sub_003A34B8,src/main/PairQueue.cpp,8a831ccb689d6b96
 0x003A3834,sub_003A3834,src/main/generated/tiny_003.cpp,2322f0c1df5c4112
 0x003A4734,sub_003A4734,src/main/generated/tiny_003.cpp,3a5d4153239aac12
 0x003A4738,sub_003A4738,src/main/generated/tiny_003.cpp,8e2fb37d714634a0
