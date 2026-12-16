@@ -5366,6 +5366,7 @@ where,symbol,source,key
 0x00461E94,sub_00461E94,src/main/generated/tiny_004.cpp,ed128df843133b5b
 0x00461ED4,sub_00461ED4,src/main/unsorted/sub_00461ED4.cpp,bb4eebca6ff34760
 0x00461F28,sub_00461F28,src/main/unsorted/sub_00461F28.cpp,dfa679088087c8dd
+0x00461F30,Unk_main_SlotList::Compact,src/main/unsorted/Unk_main_SlotList.cpp,7d7f44b62aab4c51
 0x00462158,sub_main_00462158,src/main/autoport/main_00461F54.cpp,f81964a14f2a394a
 0x004621CC,sub_004621CC,src/main/unsorted/sub_004621CC.cpp,2d9e859a615c6f8e
 0x004621D4,sub_004621D4,src/main/generated/tiny_004.cpp,03386377f0552068
