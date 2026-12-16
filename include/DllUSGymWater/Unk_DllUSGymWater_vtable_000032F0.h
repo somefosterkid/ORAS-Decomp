@@ -3,19 +3,19 @@
 #define INCLUDE_UNK_DLLUSGYMWATER_VTABLE_000032F0_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 
 // module DllUSGymWater; vtable of 6 slots
 // RTTI: ...::EventFallFromIceFloor
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllUSGymWater_vtable_000032F0 {
+class Unk_DllUSGymWater_vtable_000032F0 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllUSGymWater_vtable_000032F0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
     void * m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 1 fn
     u8 m_20;  // +0x20, 1 fn

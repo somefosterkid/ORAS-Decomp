@@ -3,13 +3,14 @@
 #define INCLUDE_UNK_DLLFIELDEVENTSECRETBASEMYBASEPC_VTABLE_000074DC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 
 // module DllFieldEventSecretBaseMyBasePc; vtable of 6 slots
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::EventSecretBasePc
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC {
+class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC : public Unk_main_vtable_005D47C0 {
 public:
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC();  // ctor DllFieldEventSecretBaseMyBasePc:0000627C
     virtual ~Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC();  // slots 0,1
@@ -17,7 +18,6 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
     u32 m_18;  // +0x18, 2 fn
     u32 m_1c;  // +0x1c, 1 fn
     u16 m_20;  // +0x20, 1 fn

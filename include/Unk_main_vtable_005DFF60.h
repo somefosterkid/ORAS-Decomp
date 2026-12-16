@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DFF60_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE48C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DFF60_Poly {
@@ -12,7 +13,7 @@ struct Unk_main_vtable_005DFF60_Poly {
 // module code.bin; vtable of 6 slots
 // RTTI: ...::FriendAddThread
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
-class Unk_main_vtable_005DFF60 {
+class Unk_main_vtable_005DFF60 : public Unk_main_vtable_005DE48C {
 public:
     virtual ~Unk_main_vtable_005DFF60();  // slots 0,1
     virtual void vf2();  // slot 2

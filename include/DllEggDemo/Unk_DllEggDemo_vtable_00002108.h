@@ -2,6 +2,7 @@
 #define DLLEGGDEMO_UNK_DLLEGGDEMO_VTABLE_00002108_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 void f_DllEggDemo_00000E74(void* p);
 void sub_0035E380(void* p);  // code.bin:0035E380
@@ -14,8 +15,8 @@ struct Unk_DllEggDemo_Work {
     void** m_1c;
 };
 
-struct Unk_DllEggDemo_vtable_00002108 {
-    u8 unk_0[0x24];
+struct Unk_DllEggDemo_vtable_00002108 : public Unk_main_vtable_005D4794 {
+    u8 unk_20[0x4];
     Unk_DllEggDemo_Work* m_work;
     void vf4();
 };

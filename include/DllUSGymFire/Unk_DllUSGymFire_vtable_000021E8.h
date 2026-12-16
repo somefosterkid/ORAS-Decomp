@@ -3,13 +3,14 @@
 #define INCLUDE_UNK_DLLUSGYMFIRE_VTABLE_000021E8_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 
 // module DllUSGymFire; vtable of 6 slots
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: field::EventGymFireMove
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllUSGymFire_vtable_000021E8 {
+class Unk_DllUSGymFire_vtable_000021E8 : public Unk_main_vtable_005D47C0 {
 public:
     Unk_DllUSGymFire_vtable_000021E8();  // ctor DllUSGymFire:00001040
     virtual ~Unk_DllUSGymFire_vtable_000021E8();  // slots 0,1
@@ -17,7 +18,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x20];
+    u8 unk_18[0xc];
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0xc];
 };
