@@ -6460,6 +6460,7 @@ where,symbol,source,key
 0x0048A904,sub_main_0048A904,src/main/landlint/main_0048A904.cpp,da7538bc098bd20e
 0x0048A98C,sub_0048A98C,src/main/generated/tiny_004.cpp,778c2044b853b2b7
 0x0048A9A0,sub_main_0048A9A0,src/main/autoport/main_0048A79C.cpp,8c992dfad04d1bfb
+0x0048A9E4,sub_main_0048A9E4,src/main/autoport/main_0048A9E4.cpp,af6f29f7d79fa3ad
 0x0048AA28,sub_main_0048AA28,src/main/landlint/main_0048AA28.cpp,0b394734e693bcdb
 0x0048AE18,sub_0048AE18,src/main/unsorted/sub_0048AE18.cpp,88b33124588c23c9
 0x0048AF08,Unk_main_vtable_005E1458::~Unk_main_vtable_005E1458@D1,src/main/unsorted/Unk_005E1458.cpp,69e10d6fd87758ac
