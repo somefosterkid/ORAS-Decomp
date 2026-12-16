@@ -44,7 +44,7 @@ void f_DllSangoZukan_0001C910(ZukanPaneScreen* self) {
         break;
     case 2:
         if (sub_0012FAD8(self->m_handle, 1) != 0 && sub_00370A04() != 0) {
-            Unk_ContestPane* t = sub_004C9138(self->m_handle, 0xBA);
+            Unk_ContestPane* t = static_cast<Unk_ContestPane*>(sub_004C9138(self->m_handle, 0xBA));
             t->m_b7 &= 0xFE;
             self->m_308 = 3;
             self->m_30C = zero;
