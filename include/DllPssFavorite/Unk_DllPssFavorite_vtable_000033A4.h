@@ -1,5 +1,6 @@
 #ifndef DLLPSSFAVORITE_UNK_DLLPSSFAVORITE_VTABLE_000033A4_H
 #define DLLPSSFAVORITE_UNK_DLLPSSFAVORITE_VTABLE_000033A4_H
+#include "types.h"
 
 #include "DllPssFavorite/Unk_DllPssFavorite_vtable_000033D0.h"
 

@@ -1,5 +1,6 @@
 #ifndef UNK_DLLSANGOZUKAN_VTABLE_00030FF8_H
 #define UNK_DLLSANGOZUKAN_VTABLE_00030FF8_H
+#include "types.h"
 
 #include "Unk_ZukanLink.h"
 

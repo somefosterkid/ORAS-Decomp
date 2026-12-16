@@ -1,5 +1,6 @@
 #ifndef UNK_DLLSANGOZUKAN_VTABLE_00030BE8_H
 #define UNK_DLLSANGOZUKAN_VTABLE_00030BE8_H
+#include "types.h"
 
 #include "Unk_DllSangoZukan_vtable_00030A5C.h"
 

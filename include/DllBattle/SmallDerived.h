@@ -1,5 +1,6 @@
 #ifndef DLLBATTLE_SMALLDERIVED_H
 #define DLLBATTLE_SMALLDERIVED_H
+#include "types.h"
 
 #include "DllBattle/Unk_DllBattle_vtable_000E623C.h"
 

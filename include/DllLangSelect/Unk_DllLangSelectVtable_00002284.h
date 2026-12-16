@@ -1,5 +1,6 @@
 #ifndef DLLLANGSELECT_UNK_DLLLANGSELECTVTABLE_00002284_H
 #define DLLLANGSELECT_UNK_DLLLANGSELECTVTABLE_00002284_H
+#include "types.h"
 
 #include "DllLangSelect/Unk_DllLangSelectVtable_000022B0.h"
 #include "Unk_main_vtable_005DD490.h"

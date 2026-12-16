@@ -1,5 +1,6 @@
 #ifndef UNK_MAIN_VTABLE_005DD4E0_H
 #define UNK_MAIN_VTABLE_005DD4E0_H
+#include "types.h"
 
 #include "Unk_main_TaggedBase.h"
 

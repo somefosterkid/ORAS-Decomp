@@ -1,5 +1,6 @@
 #ifndef DLLBOX_UNK_DLLBOX_VTABLE_0002637C_H
 #define DLLBOX_UNK_DLLBOX_VTABLE_0002637C_H
+#include "types.h"
 
 #include "DllBox/Unk_DllBox_vtable_00026428.h"
 #include "Unk_main_vtable_005DD490.h"

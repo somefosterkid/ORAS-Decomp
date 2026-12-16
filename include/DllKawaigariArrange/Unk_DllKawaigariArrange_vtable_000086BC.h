@@ -1,5 +1,6 @@
 #ifndef DLLKAWAIGARIARRANGE_UNK_DLLKAWAIGARIARRANGE_VTABLE_000086BC_H
 #define DLLKAWAIGARIARRANGE_UNK_DLLKAWAIGARIARRANGE_VTABLE_000086BC_H
+#include "types.h"
 
 #include "DllKawaigariArrange/Unk_DllKawaigariArrange_vtable_000086E8.h"
 #include "Unk_main_vtable_005DD490.h"

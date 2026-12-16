@@ -1,5 +1,6 @@
 #ifndef DLLPSSMAINMENU_UNK_DLLPSSMAINMENU_VTABLE_00003480_H
 #define DLLPSSMAINMENU_UNK_DLLPSSMAINMENU_VTABLE_00003480_H
+#include "types.h"
 
 #include "DllPssMainMenu/Unk_DllPssMainMenu_vtable_000034AC.h"
 

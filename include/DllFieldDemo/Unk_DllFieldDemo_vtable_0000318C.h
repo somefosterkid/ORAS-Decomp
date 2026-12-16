@@ -1,5 +1,6 @@
 #ifndef DLLFIELDDEMO_UNK_DLLFIELDDEMO_VTABLE_0000318C_H
 #define DLLFIELDDEMO_UNK_DLLFIELDDEMO_VTABLE_0000318C_H
+#include "types.h"
 
 #include "DllFieldDemo/Unk_DllFieldDemo_vtable_000031B8.h"
 #include "Unk_main_vtable_005DD490.h"
