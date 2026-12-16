@@ -25,7 +25,8 @@ struct Btl_Cmd {
     u8 m_unk00[4];
     u8 m_04;
     u8 m_05;
-    u8 m_unk06[6];
+    u16 m_06;
+    u8 m_08[4];
     u8 m_0c;
     u8 m_unk0D[9];
     u8 m_16;
