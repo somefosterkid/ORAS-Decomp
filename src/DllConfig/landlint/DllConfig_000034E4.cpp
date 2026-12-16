@@ -49,7 +49,7 @@ extern "C" s32 sub_DllConfig_000034E4(Unk_sub_DllConfig_000034E4_Arg0 *arg0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
         arg0->m_60 = 0;
     }
-    temp_r4 = arg0->m_5C;
+    temp_r4 = arg0->m_5c;
     if (temp_r4 != 0) {
         if (temp_r4->m_18 != 0) {
             sub_DllConfig_00000538();
@@ -63,7 +63,7 @@ extern "C" s32 sub_DllConfig_000034E4(Unk_sub_DllConfig_000034E4_Arg0 *arg0) {
         if (temp_r0_4 != 0) {
             temp_r0_4->m_0->m_4(temp_r0_4);
         }
-        temp_r0_5 = temp_r4->m_C;
+        temp_r0_5 = temp_r4->m_c;
         if (temp_r0_5 != 0) {
             temp_r0_5->m_0->m_4(temp_r0_5);
         }
@@ -75,7 +75,7 @@ extern "C" s32 sub_DllConfig_000034E4(Unk_sub_DllConfig_000034E4_Arg0 *arg0) {
         sub_DllConfig_00000548();
         sub_DllConfig_00000550();
         _ZdlPv(temp_r4);
-        arg0->m_5C = 0;
+        arg0->m_5c = 0;
     }
     sub_DllConfig_00000558(&arg0->m_20);
     return 1;

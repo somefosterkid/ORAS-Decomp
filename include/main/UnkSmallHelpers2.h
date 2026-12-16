@@ -11,7 +11,7 @@ struct Unk_Sq14 {
 
 struct Unk_Timer5C {
     u8 unk_0[0x5C];
-    void* m_5C;
+    void* m_5c;
 };
 
 class Unk_Callable {
@@ -24,7 +24,7 @@ public:
 
 struct Unk_Holder109C {
     u8 unk_0[0x109C];
-    Unk_Callable* m_109C;
+    Unk_Callable* m_109c;
 };
 
 struct Unk_RowInfo {
@@ -41,7 +41,7 @@ struct Unk_Row34 {
     s8 m_19;
     u8 unk_1A[0x28 - 0x1A];
     s32 m_28;
-    u32 m_2C;
+    u32 m_2c;
     u8 unk_30;
     u8 m_31;
     u8 unk_32[2];
@@ -50,12 +50,12 @@ extern Unk_Row34 data_005F3DC0[];
 
 struct Unk_Index1C {
     u8 unk_0[0x1C];
-    u16 m_1C;
+    u16 m_1c;
 };
 
 struct Unk_Ptr0C {
     u8 unk_0[0xC];
-    void* m_C;
+    void* m_c;
     u32 m_10;
 };
 

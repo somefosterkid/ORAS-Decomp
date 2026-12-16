@@ -9,7 +9,7 @@ void Unk_DllField_Clear14_18::f_DllField_0000A094(u32 arg) {
 // not matched (the game zeroes via r2): DllField:0x0000D5BC
 void Unk_DllField_Clear18_1C::f_DllField_0000D5BC(u32 arg) {
     m_18 = 0;
-    m_1C = 0;
+    m_1c = 0;
 }
 
 // not matched (the game zeroes via r2): DllField:0x0000D638

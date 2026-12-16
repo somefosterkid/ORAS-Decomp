@@ -12,5 +12,5 @@ extern "C" s32 sub_DllSequence_00000B20(...);
 
 extern "C" void sub_DllSequence_00011F6C(Unk_sub_DllSequence_00011F6C_Arg0 *arg0) {
     sub_DllSequence_00000B20((u8) arg0->m_40);
-    sub_DllSequence_00000A98(arg0->m_2C);
+    sub_DllSequence_00000A98(arg0->m_2c);
 }

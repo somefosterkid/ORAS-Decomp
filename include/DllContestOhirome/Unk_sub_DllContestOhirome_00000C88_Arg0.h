@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllContestOhirome_00000C88_Arg0 {
     u8 pad_0[3304];
-    s32 m_CE8;
+    s32 m_ce8;
 };
 
 #endif

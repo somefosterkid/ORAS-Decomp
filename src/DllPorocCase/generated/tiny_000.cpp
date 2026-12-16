@@ -132,8 +132,8 @@ void f_DllPorocCase_000042A4(u8 *a0)
 u32 f_DllPorocCase_000043E8(Unk_f_DllPorocCase_000043E8_Arg0 *a0)
 {
     f_DllPorocCase_000006F4((u32)0x60004, (u32)0, (u32)0xFFFFFFFF, (u32)0);
-    a0->m_DD = (u8)2;
-    a0->m_FD = (u8)0;
+    a0->m_dd = (u8)2;
+    a0->m_fd = (u8)0;
     return 0;
 }
 

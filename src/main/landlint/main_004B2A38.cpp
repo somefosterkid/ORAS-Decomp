@@ -8,5 +8,5 @@ typedef unsigned long long u64;
 
 
 extern "C" f32 sub_main_004B2A38(Unk_sub_main_004B2A38_Arg0 *arg0) {
-    return arg0->m_5C / arg0->m_4C;
+    return arg0->m_5c / arg0->m_4c;
 }

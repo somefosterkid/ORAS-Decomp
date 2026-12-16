@@ -10,7 +10,7 @@ struct Unk_sub_main_00391F0C_Arg0 {
     s32 m_4;
     s16 m_8;
     u8 pad_A[2];
-    Unk_sub_main_00391F0C_temp_r0 *m_C;
+    Unk_sub_main_00391F0C_temp_r0 *m_c;
 };
 
 #endif

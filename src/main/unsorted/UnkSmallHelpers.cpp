@@ -21,12 +21,12 @@ void sub_0032F2E4(Unk_Scaled10* o, f32 v) {
 //! code.bin:0x00334258 sub_00334258
 void sub_00334258(void* self, s32 mode, Unk_StopOwner* o) {
     if (mode == 2) sub_0018F360(self);
-    o->m_9C = 0;
+    o->m_9c = 0;
 }
 
 //! code.bin:0x0033D9FC sub_0033D9FC
 void sub_0033D9FC(Unk_Linked5C* p) {
-    if (p->m_68 && p->m_5C) sub_003631FC(p->m_5C);
+    if (p->m_68 && p->m_5c) sub_003631FC(p->m_5c);
 }
 
 //! code.bin:0x0033F1E8 sub_0033F1E8
@@ -45,5 +45,5 @@ void sub_003380BC(Unk_Slots44* p) {
     p->m_44->m_4 = 0;
     Unk_Slots44Body* b = p->m_44;
     b->m_8 = 0;
-    b->m_1C = 0;
+    b->m_1c = 0;
 }

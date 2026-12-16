@@ -7,7 +7,7 @@
 
 struct Unk_sub_main_003D612C_Arg1 {
     u8 pad_0[28];
-    Unk_sub_main_003D612C_Arg0_0 *m_1C;
+    Unk_sub_main_003D612C_Arg0_0 *m_1c;
 };
 
 #endif

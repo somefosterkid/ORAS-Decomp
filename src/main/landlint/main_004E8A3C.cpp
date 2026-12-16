@@ -12,7 +12,7 @@ typedef unsigned long long u64;
 extern "C" u8 sub_main_004E8A3C(Unk_sub_main_004E8A3C_Arg0 *arg0) {
     u8 var_r0;
 
-    var_r0 = arg0->m_2B9;
+    var_r0 = arg0->m_2b9;
     if ((u32) var_r0 >= 0x22U) {
         sub_00126174(0, 0, 0);
         var_r0 = 0;

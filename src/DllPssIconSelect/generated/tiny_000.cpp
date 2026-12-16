@@ -82,7 +82,7 @@ u32 f_DllPssIconSelect_00002C48(Unk_f_DllPssIconSelect_00002C48_Arg0 *a0, u32 a1
 void f_DllPssIconSelect_00002E44(Unk_f_DllPssIconSelect_00002E44_Arg0 *a0)
 {
     a0->m_18 = 0;
-    a0->m_1C = 0;
+    a0->m_1c = 0;
     a0->m_12 = (u8)0;
     a0->m_13 = (u8)0;
     a0->m_14 = (u8)0;

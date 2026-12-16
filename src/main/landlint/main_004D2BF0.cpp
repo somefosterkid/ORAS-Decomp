@@ -17,9 +17,9 @@ extern "C" s32 sub_main_004D2BF0(Unk_sub_main_004D2BF0_Arg0 *arg0) {
     s32 var_r5;
 
     var_r5 = 0;
-    sub_main_0012FCB4(arg0->m_C);
-    temp_r6 = sub_main_0012FCE4(arg0->m_C);
-    if (sub_main_0012FD18(arg0->m_C) != 0) {
+    sub_main_0012FCB4(arg0->m_c);
+    temp_r6 = sub_main_0012FCE4(arg0->m_c);
+    if (sub_main_0012FD18(arg0->m_c) != 0) {
         var_r5 = 2;
     } else if (temp_r6 != 0) {
         var_r5 = 1;

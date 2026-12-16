@@ -41,7 +41,7 @@ struct Unk_Byte01 {
 
 struct Unk_Ptr17C {
     u8 pad_00[0x17C];
-    Unk_Byte01* m_17C;
+    Unk_Byte01* m_17c;
 };
 
 struct Unk_Deep18 {
@@ -51,19 +51,19 @@ struct Unk_Deep18 {
 
 struct Unk_Deep1E4 {
     u8 pad_00[0x1E4];
-    Unk_Deep18* m_1E4;
+    Unk_Deep18* m_1e4;
 };
 
 struct Unk_Deep1C {
     u8 pad_00[0x1C];
-    Unk_Deep1E4* m_1C;
+    Unk_Deep1E4* m_1c;
 };
 
 struct Unk_Clear19 {
     u8 m_00;
     u32 m_04;
     u32 m_08;
-    u32 m_0C;
+    u32 m_0c;
     u32 m_10;
     u32 m_14;
     u8 m_18;
@@ -83,14 +83,14 @@ struct Unk_FloatPairFlag {
 
 struct Unk_Vec12C {
     u8 pad_00[0x12C];
-    Vec3 m_12C;
+    Vec3 m_12c;
 };
 
 struct Unk_Reset18 {
     u8 m_00;
     u32 m_04;
     u32 m_08;
-    u32 m_0C;
+    u32 m_0c;
     u32 m_10;
     u32 m_14;
     u8 m_18;
@@ -99,7 +99,7 @@ struct Unk_Reset18 {
 struct Unk_Float08 {
     u8 pad_00[0x08];
     f32 m_08;
-    f32 m_0C;
+    f32 m_0c;
 };
 
 struct Unk_Entry8 {
@@ -160,14 +160,14 @@ struct Unk_Exit0 {
     u8 pad_00[4];
     Unk_Flag0* m_04;
     u8 pad_08[4];
-    u16 m_0C;
+    u16 m_0c;
 };
 
 struct Unk_Exit14 {
     u8 pad_00[4];
     Unk_Flag14* m_04;
     u8 pad_08[4];
-    u16 m_0C;
+    u16 m_0c;
 };
 
 struct Unk_IdVal {
@@ -193,15 +193,15 @@ struct Unk_Kind0C {
     u8 pad_00[4];
     u32 m_04;
     u8 pad_08[4];
-    u8 m_0C;
-    u8 m_0D;
+    u8 m_0c;
+    u8 m_0d;
 };
 
 struct Unk_Slot20 {
     u8 pad_00[6];
     u16 m_06;
     u16 m_08;
-    u16 m_0A;
+    u16 m_0a;
     u8 pad_0C[4];
     u32 m_10;
 };
@@ -210,14 +210,14 @@ struct Unk_SlotTable20 {
     u8 pad_00[2];
     u16 m_02;
     u8 pad_04[8];
-    Unk_Slot20* m_0C;
+    Unk_Slot20* m_0c;
 };
 
 struct Unk_Slot24 {
     u8 pad_00[8];
     u32 m_08;
-    u16 m_0C;
-    u16 m_0E;
+    u16 m_0c;
+    u16 m_0e;
     u8 pad_10[4];
     u16 m_14;
     u8 pad_16[2];
@@ -246,7 +246,7 @@ struct Unk_Mode04 {
 
 struct Unk_State23C {
     u8 pad_00[0x23C];
-    u8 m_23C;
+    u8 m_23c;
 };
 
 struct Unk_Holder23C {

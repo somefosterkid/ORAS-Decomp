@@ -6,7 +6,7 @@
 
 struct Unk_sub_003EEE10_Arg0 {
     u8 pad_0[28];
-    u32 m_1C;
+    u32 m_1c;
     u16 m_20;
     u8 pad_22[2];
     u32 m_24;

@@ -71,5 +71,5 @@ u32 f_DllField_0005225C(void* vm, const FieldScriptArgs* a) { sub_0014EA9C(0, 0,
 //! DllField:0x00053FF4 f_DllField_00053FF4
 u32 f_DllField_00053FF4(void* vm, const FieldScriptArgs* a) {
     u32 v = a->m_word[1];
-    return sub_004A6EE4(sub_0014E380()->m_1C, v);
+    return sub_004A6EE4(sub_0014E380()->m_1c, v);
 }

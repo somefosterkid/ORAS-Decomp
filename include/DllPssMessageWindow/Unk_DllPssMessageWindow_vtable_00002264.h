@@ -20,7 +20,9 @@ public:
     virtual void vf14();
     u8 m_unk78[0x10];
     Unk_DllField_Releasable* m_owned;
-    u8 unk_8C[0x2a];  // typeinfer: highest offset the code touches
+    u8 unk_8C[0x7];
+    u8 m_93;  // +0x93 (g6t204: from the per-function layouts)
+    u8 unk_94[0x22];
 };
 
 #endif

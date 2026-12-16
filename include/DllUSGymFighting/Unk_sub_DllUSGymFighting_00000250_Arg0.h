@@ -7,7 +7,7 @@
 struct Unk_sub_DllUSGymFighting_00000250_Arg0 {
     u8 pad_0[24];
     s32 m_18;
-    s8 m_1C;
+    s8 m_1c;
 };
 
 #endif

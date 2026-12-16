@@ -19,13 +19,13 @@ extern "C" void sub_main_0045BAFC(Unk_sub_main_0045BAFC_Arg0 *param_1, int param
       sVar1 = param_1->m_548;
     }
     else {
-      sVar1 = param_1->m_54A;
+      sVar1 = param_1->m_54a;
     }
     if (param_3 != 0) {
       param_1->m_548 = sVar1 + 1;
     }
     else {
-      param_1->m_54A = sVar1 + 1;
+      param_1->m_54a = sVar1 + 1;
     }
   }
   return;

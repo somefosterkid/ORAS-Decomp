@@ -11,10 +11,10 @@ extern "C" s32 sub_main_0048830C(...);
 extern "C" void sub_main_004765AC(Unk_sub_main_004765AC_Arg0 *arg0) {
     s32 temp_r1;
 
-    temp_r1 = arg0->m_1D4;
-    arg0->m_2D8 = 1.0f;
-    arg0->m_2DC = 0.0f;
-    arg0->m_2E0 = 1;
+    temp_r1 = arg0->m_1d4;
+    arg0->m_2d8 = 1.0f;
+    arg0->m_2dc = 0.0f;
+    arg0->m_2e0 = 1;
     if (temp_r1 != 0) {
         sub_main_0048830C(temp_r1);
     }

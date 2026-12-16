@@ -6,8 +6,8 @@
 
 struct Unk_sub_main_004C7EA8_Arg0 {
     u8 pad_0[28];
-    u8 m_1C;
-    u8 m_1D;
+    u8 m_1c;
+    u8 m_1d;
     u8 pad_1E[18];
     f32 *m_30;
     f32 *m_34;

@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 extern "C" s32 sub_main_0011DC1C(Unk_sub_main_0011DC1C_Arg0 *arg0, u32 arg1) {
     s32 temp_r0;
 
-    temp_r0 = arg0->m_0->m_C;
+    temp_r0 = arg0->m_0->m_c;
     if (arg1 >= 2U) {
         return temp_r0 + 8;
     }

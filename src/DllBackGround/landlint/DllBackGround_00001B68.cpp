@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllBackGround_000002A8(...);
 
 extern "C" void sub_DllBackGround_00001B68(Unk_sub_DllBackGround_00001B68_Arg0 *arg0, s32 arg1, s32 arg2) {
-    if ((arg0->m_251 != 0) && (arg0->m_DA != 0)) {
-        sub_DllBackGround_000002A8(arg0->m_EC, arg0->m_10, arg0->m_18, arg1, arg2, 0);
+    if ((arg0->m_251 != 0) && (arg0->m_da != 0)) {
+        sub_DllBackGround_000002A8(arg0->m_ec, arg0->m_10, arg0->m_18, arg1, arg2, 0);
     }
 }

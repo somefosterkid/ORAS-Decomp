@@ -20,8 +20,8 @@ extern "C" void sub_main_0033DC44(Unk_sub_main_0033DC44_Arg0 *param_1, Unk_sub_m
   param_1->m_58 = unused;
   if (param_3 != 0) {
     sub_main_0037189C(unused,param_2->m_10);
-    sub_main_003A34B8(param_2->m_C,param_2->m_10);
-    param_1->m_6C = (char)param_3;
+    sub_main_003A34B8(param_2->m_c,param_2->m_10);
+    param_1->m_6c = (char)param_3;
   }
   return;
 }

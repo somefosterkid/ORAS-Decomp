@@ -14,14 +14,14 @@ void f_DllBattle_00051210(u8* dst, u32 a, u32 b);
 
 //! DllBattle:0x000AF418 f_DllBattle_000AF418
 void f_DllBattle_000AF418(u32 a, Btl_MonCtx* ctx, u32 c) {
-    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0C == 0x53) {
+    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0c == 0x53) {
         f_DllBattle_0006B618(0x2d, (u8)(f_DllBattle_00071668(0x2d) + 2));
     }
 }
 
 //! DllBattle:0x000AFD0C f_DllBattle_000AFD0C
 void f_DllBattle_000AFD0C(u32 a, Btl_MonCtx* ctx, u32 c) {
-    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0C == 0x71) {
+    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0c == 0x71) {
         f_DllBattle_0006B618(0x2d, (u8)(f_DllBattle_00071668(0x2d) + 2));
     }
 }
@@ -43,7 +43,7 @@ void f_DllBattle_000B8F54(u32 a, u32 b, u32 c) {
 void f_DllBattle_000B0904(u32 a, u32 b, u32 c) {
     if (f_DllBattle_00071668(2) == c) {
         Btl_Cmd* r = f_DllBattle_0006FCC0(b, 0xd, c);
-        r->m_0C = c;
+        r->m_0c = c;
         r->m_16 = 1;
         r->m_04 = 1;
         r->m_17 = 1;

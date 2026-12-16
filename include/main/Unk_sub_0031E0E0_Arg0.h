@@ -8,11 +8,11 @@ struct Unk_sub_0031E0E0_Arg0 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u32 m_10;
     u32 m_14;
     u32 m_18;
-    u8 m_1C;
+    u8 m_1c;
 };
 
 #endif

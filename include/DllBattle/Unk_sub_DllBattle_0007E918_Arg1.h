@@ -10,7 +10,7 @@ struct Unk_sub_DllBattle_0007E918_Arg1 {
     u8 pad_0[4];
     Unk_sub_DllBattle_0007E918_temp_r5 *m_4;
     u8 pad_8[4];
-    Unk_sub_DllBattle_0007E918_temp_r0 *m_C;
+    Unk_sub_DllBattle_0007E918_temp_r0 *m_c;
 };
 
 #endif

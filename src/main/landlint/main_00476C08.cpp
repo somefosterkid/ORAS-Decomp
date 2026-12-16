@@ -13,12 +13,12 @@ extern "C" void sub_main_00476C08(Unk_sub_main_00476C08_Arg0 *arg0) {
     s32 temp_r1;
 
     arg0->m_343 = 1;
-    arg0->m_2C4 = 0.0f;
-    arg0->m_2C8 = 0.0f;
-    arg0->m_2CC = 0.0f;
-    arg0->m_2D0 = 0.0f;
-    temp_r1 = arg0->m_1D4;
-    arg0->m_2D4 = 0.0f;
+    arg0->m_2c4 = 0.0f;
+    arg0->m_2c8 = 0.0f;
+    arg0->m_2cc = 0.0f;
+    arg0->m_2d0 = 0.0f;
+    temp_r1 = arg0->m_1d4;
+    arg0->m_2d4 = 0.0f;
     if (temp_r1 != 0) {
         sub_main_0048830C(temp_r1);
     }

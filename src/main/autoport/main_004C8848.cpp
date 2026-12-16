@@ -10,6 +10,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" bool sub_main_004C8848(Unk_sub_main_004C8848_Arg0 *param_1)
 {
-  if (!(param_1->m_178->m_C4 == 0)) return 0; return 1;
+  if (!(param_1->m_178->m_c4 == 0)) return 0; return 1;
 }
 

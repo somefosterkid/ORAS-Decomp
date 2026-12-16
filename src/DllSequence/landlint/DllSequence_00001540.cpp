@@ -19,5 +19,5 @@ extern "C" void sub_DllSequence_00001540(Unk_sub_DllSequence_00001540_Arg0 *arg0
     } else if (temp_r2 == 0) {
         var_r0 = 2;
     }
-    sub_DllSequence_00000218(var_r0, arg0->m_20 - arg0->m_1C);
+    sub_DllSequence_00000218(var_r0, arg0->m_20 - arg0->m_1c);
 }

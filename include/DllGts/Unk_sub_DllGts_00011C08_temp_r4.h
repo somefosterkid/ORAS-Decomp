@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllGts_00011C08_temp_r4 {
     u8 pad_0[156];
-    Unk_sub_DllGts_00011C08_temp_r0_2 *m_9C;
+    Unk_sub_DllGts_00011C08_temp_r0_2 *m_9c;
 };
 
 #endif

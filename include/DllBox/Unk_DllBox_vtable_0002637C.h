@@ -24,7 +24,7 @@ struct Unk_DllBox_Inner {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u8 m_C;
+    u8 m_c;
     u8 unk_D[0x7];
     u32 m_14;  // +0x14: width from 2 function(s)
     u8 unk_18[0x8];
@@ -42,7 +42,7 @@ struct Unk_DllBox_Panel {
     u32 m_20;  // +0x20: width from 2 function(s)
     void* m_24;  // +0x24: width from 5 function(s)
     u8 unk_28[0x4f4];
-    void* m_51C;
+    void* m_51c;
 };
 
 struct Unk_DllBox_Info {
@@ -74,10 +74,10 @@ struct Unk_DllBox_Owner {
     u32 m_20;  // +0x20: width from 2 function(s)
     void* m_24;  // +0x24: width from 5 function(s)
     u8 unk_28[0x24];
-    void* m_4C;
+    void* m_4c;
     Unk_DllBox_Panel* m_panel50;
     Unk_main_vtable_005DD490 m_54;
-    Unk_main_vtable_005DD490 m_6C;
+    Unk_main_vtable_005DD490 m_6c;
 };
 
 class Unk_DllBox_vtable_0002637C : public Unk_DllBox_vtable_00026428 {

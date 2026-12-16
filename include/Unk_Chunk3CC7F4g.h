@@ -22,8 +22,8 @@ struct Unk_KindFlags {
     u8 pad_00[4];
     u32 m_04;
     u8 pad_08[4];
-    u8 m_0C;
-    u8 m_0D;
+    u8 m_0c;
+    u8 m_0d;
 };
 
 #endif

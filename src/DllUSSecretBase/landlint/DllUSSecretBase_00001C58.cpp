@@ -15,10 +15,10 @@ extern "C" s32 sub_DllUSSecretBase_0000894C(...);
 //! DllUSSecretBase:0x00001C58 sub_DllUSSecretBase_00001C58
 extern "C" void sub_DllUSSecretBase_00001C58(Unk_sub_DllUSSecretBase_00001C58_Arg0 *arg0, s16 arg1, s16 arg2) {
     s16 arg1_c71 = arg1;
-    if (arg0->m_9C != 0) {
+    if (arg0->m_9c != 0) {
         arg0->m_30 = arg1_c71;
         arg0->m_32 = arg2;
-        arg0->m_C = (f32) ((0x12 * (u32)arg1_c71) + 9);
+        arg0->m_c = (f32) ((0x12 * (u32)arg1_c71) + 9);
         s16 arg2_t12 = arg2;
         arg0->m_14 = (f32) (((u32)arg2_t12 * 0x12) + 9);
         sub_DllUSSecretBase_00008900(arg0);

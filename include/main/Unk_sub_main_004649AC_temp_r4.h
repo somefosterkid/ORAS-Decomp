@@ -10,10 +10,10 @@ struct Unk_sub_main_004649AC_temp_r4 {
     s8 m_8;
     s8 m_9;
     u8 pad_A[1];
-    s8 m_B;
-    s8 m_C;
-    s8 m_D;
-    s16 m_E;
+    s8 m_b;
+    s8 m_c;
+    s8 m_d;
+    s16 m_e;
 };
 
 #endif

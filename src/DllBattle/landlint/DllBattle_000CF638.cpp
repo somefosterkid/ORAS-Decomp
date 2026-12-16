@@ -15,13 +15,13 @@ extern "C" void sub_DllBattle_000CF638(Unk_sub_DllBattle_000CF638_Arg0 *arg0, s8
     Unk_sub_DllBattle_000CF638_temp_r0 *temp_r0_2;
 
     if (arg0->m_0->m_98((u8 *)arg0) != 0) {
-        temp_r0 = arg0->m_F4;
+        temp_r0 = arg0->m_f4;
         temp_r0->m_0->m_48((u8 **)temp_r0, arg1);
-        temp_r0_2 = arg0->m_F4;
+        temp_r0_2 = arg0->m_f4;
         temp_r0_2->m_0->m_40((u8 **)temp_r0_2, arg1);
         if (arg1 != 0) {
             arg0->m_0->m_90((u8 *)arg0, 1);
         }
     }
-    arg0->m_4E = arg1;
+    arg0->m_4e = arg1;
 }

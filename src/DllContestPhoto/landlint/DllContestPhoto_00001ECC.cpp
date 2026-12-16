@@ -29,13 +29,13 @@ extern "C" s32 sub_DllContestPhoto_00001ECC(Unk_sub_DllContestPhoto_00001ECC_Arg
         temp_r0->m_0->m_18(temp_r0);
         arg0->m_68 = 0;
     }
-    if ((arg0->m_2C != 0) && (arg0->m_28 != 0)) {
+    if ((arg0->m_2c != 0) && (arg0->m_28 != 0)) {
         _ZdlPv();
         arg0->m_28 = 0;
     }
-    if (arg0->m_5C != 0) {
+    if (arg0->m_5c != 0) {
         _ZdlPv();
-        arg0->m_5C = 0;
+        arg0->m_5c = 0;
     }
     temp_r0_2 = arg0->m_58;
     if (temp_r0_2 != 0) {

@@ -15,9 +15,9 @@ extern "C" undefined4 sub_main_004D2C34(Unk_sub_main_004D2C34_Arg0 *param_1)
   uint uVar2;
   undefined4 uVar3;
   
-  cVar1 = sub_main_004D1534(param_1->m_C);
+  cVar1 = sub_main_004D1534(param_1->m_c);
   if ((cVar1 == '\0') ||
-     (uVar2 = sub_main_004D1534(param_1->m_C), (uVar2 & 0xf) != 0)) {
+     (uVar2 = sub_main_004D1534(param_1->m_c), (uVar2 & 0xf) != 0)) {
     uVar3 = 0;
   }
   else {

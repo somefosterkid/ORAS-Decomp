@@ -54,11 +54,11 @@ struct Unk_DllFatalErrorProc_vtable_0000107C : Unk_DllFatalErrorProc_vtable_0000
     void* m_30;
     FatalOwned* m_34;
     void* m_38;
-    FatalOwned* m_3C;
+    FatalOwned* m_3c;
     void* m_40;
     void* m_44;
     FatalOwned* m_48;
-    FatalOwned* m_4C;
+    FatalOwned* m_4c;
     FatalOwned* m_50;
     FatalHolder* m_54;
 };

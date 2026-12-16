@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllSequence_00011F94_Arg0 {
     u8 pad_0[44];
-    u8 m_2C;
+    u8 m_2c;
     u8 pad_2D[3];
     u8 m_30;
     u8 pad_31[3];

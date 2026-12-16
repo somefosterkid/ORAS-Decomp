@@ -8,5 +8,5 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_main_00404AD0(Unk_sub_main_00404AD0_Arg0 *arg0) {
-    arg0->m_6C = 0.0f;
+    arg0->m_6c = 0.0f;
 }

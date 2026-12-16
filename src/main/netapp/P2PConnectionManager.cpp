@@ -37,7 +37,7 @@ u32 P2P_ConnectionManager::CallNetGameIfReady(void* arg) {
 //! 0x00438DD4 _ZN6netapp12p2p_matching21P2P_ConnectionManager9SetPair28Ejj
 void P2P_ConnectionManager::SetPair28(u32 a, u32 b) {
     m_28 = a;
-    m_2C = b;
+    m_2c = b;
 }
 
 //! 0x00438DE0 _ZN6netapp12p2p_matching21P2P_ConnectionManager12CopyBuffer54EPKvj

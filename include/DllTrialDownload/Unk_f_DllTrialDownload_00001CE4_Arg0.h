@@ -6,9 +6,9 @@
 
 struct Unk_f_DllTrialDownload_00001CE4_Arg0 {
     u8 pad_0[160];
-    u8 m_A0;
+    u8 m_a0;
     u8 pad_A1[23];
-    u8 m_B8;
+    u8 m_b8;
 };
 
 #endif

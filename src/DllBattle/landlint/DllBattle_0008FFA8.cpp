@@ -24,6 +24,6 @@ extern "C" void sub_DllBattle_0008FFA8(s32 arg0, Unk_sub_DllBattle_0008FFA8_Arg1
     if (sp4 == 0.0f) {
         sp4 = 256.0f;
     }
-    sub_DllBattle_00000D20(arg1->m_1FC, sp0);
-    sub_DllBattle_00000D28(arg1->m_1FC, sp4);
+    sub_DllBattle_00000D20(arg1->m_1fc, sp0);
+    sub_DllBattle_00000D28(arg1->m_1fc, sp4);
 }

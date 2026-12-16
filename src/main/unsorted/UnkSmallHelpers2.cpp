@@ -15,22 +15,22 @@ void sub_0032F300(Unk_Sq14* p, s32 a) {
 
 //! code.bin:0x0033CAE8 sub_0033CAE8
 void sub_0033CAE8(Unk_Timer5C* p, u32 a) {
-    sub_00361410(p->m_5C, 0, a, 1, 1);
+    sub_00361410(p->m_5c, 0, a, 1, 1);
 }
 
 //! code.bin:0x00341D04 sub_00341D04
 void sub_00341D04(Unk_Holder109C* p, u32 a) {
-    if (p->m_109C) p->m_109C->vf4(a);
+    if (p->m_109c) p->m_109c->vf4(a);
 }
 
 //! code.bin:0x0034DDE4 sub_0034DDE4
 s32 sub_0034DDE4(Unk_Index1C* p) {
-    return data_005F3DC0[p->m_1C].m_19;
+    return data_005F3DC0[p->m_1c].m_19;
 }
 
 //! code.bin:0x0034D2E0 sub_0034D2E0
 void sub_0034D2E0(Unk_Ptr0C* p) {
-    if (p->m_C) sub_0015EBB0(p->m_C, p->m_10 << 2, 0xFF);
+    if (p->m_c) sub_0015EBB0(p->m_c, p->m_10 << 2, 0xFF);
 }
 
 //! code.bin:0x0033986C sub_0033986C
@@ -55,12 +55,12 @@ void sub_0034D964(Unk_Index1C*, u32, u32);
 
 //! code.bin:0x0034D87C sub_0034D87C
 void sub_0034D87C(Unk_Index1C* p) {
-    u32 v = data_005F3DC0[p->m_1C].m_0->m_8;
+    u32 v = data_005F3DC0[p->m_1c].m_0->m_8;
     if (v != 0x8B) sub_0034D964(p, v, 0);
 }
 
 //! code.bin:0x0034EBAC sub_0034EBAC
 void sub_0034EBAC(Unk_Index1C* p) {
-    u32 v = data_005F3DC0[p->m_1C].m_0->m_8;
+    u32 v = data_005F3DC0[p->m_1c].m_0->m_8;
     if (v != 0x8B) sub_0034D964(p, v, 1);
 }

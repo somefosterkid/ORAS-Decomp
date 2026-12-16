@@ -7,8 +7,8 @@
 struct Unk_sub_DllSparring_00017290_Arg1 {
     u8 pad_0[152];
     u32 m_98;
-    u32 m_9C;
-    u32 m_A0;
+    u32 m_9c;
+    u32 m_a0;
 };
 
 #endif

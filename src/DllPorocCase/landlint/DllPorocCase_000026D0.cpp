@@ -41,8 +41,8 @@ extern "C" void sub_DllPorocCase_000026D0(Unk_sub_DllPorocCase_000026D0_Arg0 *ar
     Unk_sub_DllPorocCase_000026D0_temp_r0_2 *temp_r0_2;
     Unk_sub_DllPorocCase_000026D0_temp_r0_3 *temp_r0_3;
 
-    sub_DllPorocCase_000003DC(arg0->m_C, 2, arg0->m_2C);
-    sub_DllPorocCase_0000045C(arg0->m_C->m_38, arg0->m_30);
+    sub_DllPorocCase_000003DC(arg0->m_c, 2, arg0->m_2c);
+    sub_DllPorocCase_0000045C(arg0->m_c->m_38, arg0->m_30);
     temp_r0 = arg0->m_30;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
@@ -53,19 +53,19 @@ extern "C" void sub_DllPorocCase_000026D0(Unk_sub_DllPorocCase_000026D0_Arg0 *ar
         sub_DllPorocCase_0000046C();
         _ZdlPv();
     }
-    sub_DllPorocCase_00000474(arg0->m_C);
-    sub_DllPorocCase_0000047C(arg0->m_C->m_38);
-    sub_DllPorocCase_00000484(arg0->m_C);
-    sub_DllPorocCase_0000048C(arg0->m_C);
-    sub_DllPorocCase_00000494(arg0->m_B4);
-    sub_DllPorocCase_0000049C(arg0->m_B4);
-    temp_r0_2 = arg0->m_B4;
+    sub_DllPorocCase_00000474(arg0->m_c);
+    sub_DllPorocCase_0000047C(arg0->m_c->m_38);
+    sub_DllPorocCase_00000484(arg0->m_c);
+    sub_DllPorocCase_0000048C(arg0->m_c);
+    sub_DllPorocCase_00000494(arg0->m_b4);
+    sub_DllPorocCase_0000049C(arg0->m_b4);
+    temp_r0_2 = arg0->m_b4;
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
-        arg0->m_B4 = 0;
+        arg0->m_b4 = 0;
     }
-    sub_DllPorocCase_000004A4(arg0->m_C);
-    temp_r0_3 = arg0->m_C;
+    sub_DllPorocCase_000004A4(arg0->m_c);
+    temp_r0_3 = arg0->m_c;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
     }

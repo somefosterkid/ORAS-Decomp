@@ -12,6 +12,6 @@ extern s32 sub_main_003EFA64;
 
 extern "C" void sub_main_003D4928(Unk_sub_main_003D4928_Arg0 *arg0) {
     arg0->m_24 = 0;
-    arg0->m_1C = &sub_main_003EFA64;
+    arg0->m_1c = &sub_main_003EFA64;
     arg0->m_20 = &sub_main_003EF9B4;
 }

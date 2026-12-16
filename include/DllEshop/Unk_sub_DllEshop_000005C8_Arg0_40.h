@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllEshop_000005C8_Arg0_40 {
     u8 pad_0[140];
-    char m_8C;
+    char m_8c;
 };
 
 #endif

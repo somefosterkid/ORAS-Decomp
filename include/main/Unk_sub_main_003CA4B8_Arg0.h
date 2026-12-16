@@ -8,11 +8,11 @@ struct Unk_sub_main_003CA4B8_Arg0 {
     f32 m_0;
     f32 m_4;
     f32 m_8;
-    f32 m_C;
+    f32 m_c;
     f32 m_10;
     f32 m_14;
     f32 m_18;
-    f32 m_1C;
+    f32 m_1c;
     f32 m_20;
 };
 

@@ -16,10 +16,10 @@ extern "C" undefined1 sub_main_004E9BB0(Unk_sub_main_004E9BB0_Arg0 *param_1, int
     sub_main_0011F074(0, 0, 0);
   }
   if (param_2 == 0) {
-    uVar1 = param_1->m_4->m_3D6;
+    uVar1 = param_1->m_4->m_3d6;
   }
   else if (param_2 == 1) {
-    uVar1 = param_1->m_4->m_3D7;
+    uVar1 = param_1->m_4->m_3d7;
   }
   else {
     sub_main_0011F074(0, 0, 0);

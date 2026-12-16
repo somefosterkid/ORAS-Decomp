@@ -14,7 +14,7 @@ struct Unk_sub_DllSangoZukan_0000BEA0_Arg0 {
     u8 m_36;
     s8 m_37;
     s32 m_38;
-    s32 m_3C;
+    s32 m_3c;
 };
 
 #endif

@@ -36,7 +36,7 @@ void f_DllPoke3Select_00000780()
 //! DllPoke3Select:0x00000A78 f_DllPoke3Select_00000A78
 void f_DllPoke3Select_00000A78(Unk_f_DllPoke3Select_00000A78_Arg0 *a0)
 {
-    f_DllPoke3Select_000001EC(a0->m_3C);
+    f_DllPoke3Select_000001EC(a0->m_3c);
 }
 
 //! DllPoke3Select:0x00000F74 f_DllPoke3Select_00000F74
@@ -58,7 +58,7 @@ void f_DllPoke3Select_00001A74(u8 *a0)
 //! DllPoke3Select:0x00003540 f_DllPoke3Select_00003540
 void f_DllPoke3Select_00003540(Unk_f_DllPoke3Select_00003540_Arg0 *a0)
 {
-    f_DllPoke3Select_00000394(a0->m_5C, a0->m_58, (u32)0);
+    f_DllPoke3Select_00000394(a0->m_5c, a0->m_58, (u32)0);
 }
 
 //! DllPoke3Select:0x00004604 f_DllPoke3Select_00004604

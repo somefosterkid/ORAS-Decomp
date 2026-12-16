@@ -21,7 +21,7 @@ extern "C" s32 sub_DllPssCharaMenu_00003504(Unk_sub_DllPssCharaMenu_00003504_Arg
 
     temp_r4 = arg0->m_24;
     temp_r5 = sub_DllPssCharaMenu_000007C4(temp_r4);
-    temp_r0 = temp_r4->m_C;
+    temp_r0 = temp_r4->m_c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_20(temp_r0);
     }

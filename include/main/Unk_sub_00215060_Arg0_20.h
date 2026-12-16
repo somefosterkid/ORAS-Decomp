@@ -6,7 +6,7 @@
 
 struct Unk_sub_00215060_Arg0_20 {
     u8 pad_0[12];
-    u32 m_C;
+    u32 m_c;
     u32 m_10;
 };
 

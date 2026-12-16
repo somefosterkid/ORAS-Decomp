@@ -7,9 +7,9 @@
 struct Unk_DllField_SettingsTarget {
     u8 unk_00[0x88];
     u32 m_88;
-    u8 m_8C;
-    u8 m_8D;
-    u8 m_8E;
+    u8 m_8c;
+    u8 m_8d;
+    u8 m_8e;
     u8 unk_8F;
     u32 m_90;
     u8 m_94;
@@ -24,9 +24,9 @@ struct Unk_DllField_Settings {
     Unk_DllField_SettingsTarget* m_target;
     u8 unk_64[4];
     u32 m_68;
-    u8 m_6C;
-    u8 m_6D;
-    u8 m_6E;
+    u8 m_6c;
+    u8 m_6d;
+    u8 m_6e;
     u8 unk_6F;
     u32 m_70;
     u8 m_74;

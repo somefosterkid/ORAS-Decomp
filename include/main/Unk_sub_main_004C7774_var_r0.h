@@ -8,7 +8,7 @@ struct Unk_sub_main_004C7774_var_r0 {
     u8 pad_0[9];
     u8 m_9;
     u8 pad_A[1];
-    u8 m_B;
+    u8 m_b;
 };
 
 #endif

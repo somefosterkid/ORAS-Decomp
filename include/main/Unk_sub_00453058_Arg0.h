@@ -9,7 +9,7 @@ struct Unk_sub_00453058_Arg0 {
     u32 m_4;
     u8 m_8;
     u8 pad_9[35];
-    u32 m_2C;
+    u32 m_2c;
     u32 m_30;
 };
 

@@ -6,9 +6,9 @@
 
 struct Unk_sub_003E1C2C_Arg0 {
     u8 pad_0[44];
-    u32 m_2C;
+    u32 m_2c;
     u8 pad_30[46];
-    u8 m_5E;
+    u8 m_5e;
 };
 
 #endif

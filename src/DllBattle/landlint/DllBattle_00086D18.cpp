@@ -18,5 +18,5 @@ extern "C" void sub_DllBattle_00086D18(s32 arg0, Unk_sub_DllBattle_00086D18_Arg1
         var_s0 = 50.0f;
         sp0 = 50.0f;
     }
-    arg1->m_F8 = var_s0;
+    arg1->m_f8 = var_s0;
 }

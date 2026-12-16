@@ -28,7 +28,7 @@ extern "C" void sub_DllField_000311CC(Unk_sub_DllField_000311CC_Arg0 *arg0) {
     if (var_r0 != 0) {
         var_r0 = sub_DllField_00000280(var_r0, arg0->m_34);
     }
-    arg0->m_3C = var_r0;
+    arg0->m_3c = var_r0;
     var_r0_2 = sub_DllField_000001F8(0xC, arg0->m_34);
     if (var_r0_2 != 0) {
         var_r0_2 = sub_DllField_00000280(var_r0_2, arg0->m_38);
@@ -40,7 +40,7 @@ extern "C" void sub_DllField_000311CC(Unk_sub_DllField_000311CC_Arg0 *arg0) {
     }
     arg0->m_18 = var_r0_3;
     arg0->m_90 = _ZnajP17Unk_DllField_Heap(0x78, arg0->m_34);
-    if (arg0->m_2C->m_24 != 0xB) {
+    if (arg0->m_2c->m_24 != 0xB) {
         arg0->m_28 = 2;
     }
 }

@@ -6,7 +6,7 @@
 
 struct Unk_data_00669D68 {
     u8 unk_0[0x4C];
-    s32 m_4C;
+    s32 m_4c;
     s32 m_50;
     s32 m_54;
     s32 m_58;

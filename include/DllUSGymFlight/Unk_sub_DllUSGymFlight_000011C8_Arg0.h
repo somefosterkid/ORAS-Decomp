@@ -6,8 +6,8 @@
 
 struct Unk_sub_DllUSGymFlight_000011C8_Arg0 {
     u8 pad_0[200];
-    s32 m_C8;
-    s32 m_CC;
+    s32 m_c8;
+    s32 m_cc;
 };
 
 #endif

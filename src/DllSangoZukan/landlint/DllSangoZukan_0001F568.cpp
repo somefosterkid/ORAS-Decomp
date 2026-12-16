@@ -44,7 +44,7 @@ extern "C" s32 sub_DllSangoZukan_0001F568(Unk_sub_DllSangoZukan_0001F568_Arg0 *a
         sub_DllSangoZukan_0001E678(arg0);
         break;
     }
-    if (arg0->m_3C != 0) {
+    if (arg0->m_3c != 0) {
         sub_DllSangoZukan_000004D8();
     }
     if (arg0->m_34 != 0) {

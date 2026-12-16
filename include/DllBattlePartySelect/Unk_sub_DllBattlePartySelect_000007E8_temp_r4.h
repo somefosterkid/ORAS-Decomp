@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllBattlePartySelect_000007E8_temp_r4 {
     u8 pad_0[143];
-    s8 m_8F;
+    s8 m_8f;
 };
 
 #endif

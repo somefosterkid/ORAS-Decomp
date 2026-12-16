@@ -245,7 +245,7 @@ void sub_0042D768(Unk_GflnetU64At8* self, unsigned long long val) {
     self->m_val8 = val;
 }
 
-// initializes a local object from arg->m_vec38, clears m_unk128/m_flag3, and notifies m_cb1C0
+// initializes a local object from arg->m_vec38, clears m_unk128/m_flag3, and notifies m_cb1c0
 //! 0x004222A8 sub_004222A8
 void sub_004222A8(Unk_GflnetObj22A8* self, const Unk_GflnetArg38* arg) {
     u32 local[3];
@@ -254,7 +254,7 @@ void sub_004222A8(Unk_GflnetObj22A8* self, const Unk_GflnetArg38* arg) {
     self->m_flag3 = 0;
     Unk_GflnetVec3u copy = arg->m_vec38;
     sub_00163EB4(local, &copy);
-    if (self->m_cb1C0) {
-        self->m_cb1C0->OnDone(sub_00152500(local));
+    if (self->m_cb1c0) {
+        self->m_cb1c0->OnDone(sub_00152500(local));
     }
 }

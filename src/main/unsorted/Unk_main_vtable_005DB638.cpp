@@ -4,16 +4,16 @@
 Unk_main_vtable_005DB638::~Unk_main_vtable_005DB638() {
     Unk_CloseHook hook = m_208;
     hook.m_target->OnClose(hook.m_arg);
-    if (m_C) {
-        m_C = 0;
+    if (m_c) {
+        m_c = 0;
         m_14 = 0;
     }
     if (m_10) {
         m_10 = 0;
         m_18 = 0;
     }
-    if (m_1C) {
-        m_1C = 0;
+    if (m_1c) {
+        m_1c = 0;
         m_20 = 0;
     }
     if (m_24) {

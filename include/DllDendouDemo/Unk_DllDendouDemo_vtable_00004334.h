@@ -32,11 +32,11 @@ struct Unk_DllDendouDemo_Work {
     u8 unk_0[4];
     Unk_DllDendouDemo_Source* m_source;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u8* m_10;
     u32 m_14;
     u8 unk_18[0x14];
-    Unk_main_vtable_005DD490 m_2C;
+    Unk_main_vtable_005DD490 m_2c;
 };
 
 // Names are guesses: only the offsets are the game's.

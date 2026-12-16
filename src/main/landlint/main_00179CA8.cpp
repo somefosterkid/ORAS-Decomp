@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 extern Unk_data_0068BBEC data_0068BBEC;
 
 extern "C" s32 sub_main_00179CA8(Unk_sub_main_00179CA8_Arg0 *arg0) {
-    if ((arg0->m_E == 0) && ((data_0068BBEC.m_18 == 0) || ((s32) (s8) (data_0068BBEC.m_19 - arg0->m_F) > 2))) {
+    if ((arg0->m_e == 0) && ((data_0068BBEC.m_18 == 0) || ((s32) (s8) (data_0068BBEC.m_19 - arg0->m_f) > 2))) {
         return 0;
     }
     return 1;

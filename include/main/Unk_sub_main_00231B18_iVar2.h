@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_00231B18_iVar2 {
     u8 pad_0[164];
-    s32 m_A4;
+    s32 m_a4;
 };
 
 #endif

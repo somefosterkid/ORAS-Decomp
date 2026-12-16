@@ -14,12 +14,12 @@ struct Unk_Entry48A350 {
     u8 m_07;
     u8 m_08;
     u8 m_09;
-    u8 m_0A;
-    u8 m_0B;
-    s8 m_0C;
-    u8 m_0D;
-    u8 m_0E;
-    u8 m_0F;
+    u8 m_0a;
+    u8 m_0b;
+    s8 m_0c;
+    u8 m_0d;
+    u8 m_0e;
+    u8 m_0f;
     u8 m_10;
     u8 m_11;
 };

@@ -68,13 +68,13 @@ u32 f_DllKawaigari_0000EBC8(Unk_f_DllKawaigari_0000EBC8_Arg0 *a0, Unk_f_DllKawai
         return 0xFFFFFFE1;
     }
     a0->m_58 = a1->m_8;
-    a0->m_5A = a1->m_26;
-    a0->m_5C = a1->m_12;
-    a0->m_5E = a1->m_26;
+    a0->m_5a = a1->m_26;
+    a0->m_5c = a1->m_12;
+    a0->m_5e = a1->m_26;
     a0->m_60 = a1->m_12;
-    a0->m_62 = a1->m_1C;
+    a0->m_62 = a1->m_1c;
     a0->m_64 = a1->m_8;
-    a0->m_66 = a1->m_1C;
+    a0->m_66 = a1->m_1c;
     return 0;
 }
 
@@ -329,7 +329,7 @@ u8 f_DllKawaigari_0003FC90()
 //! DllKawaigari:0x0003FD28 f_DllKawaigari_0003FD28
 u32 f_DllKawaigari_0003FD28(u32 a0, Unk_f_DllKawaigari_0003FD28_Arg1 *a1)
 {
-    f_DllKawaigari_0003C248(*(u32 *)(data_DllKawaigari_0010CD64 + 4), a1->m_8, (a1->m_C != 0));
+    f_DllKawaigari_0003C248(*(u32 *)(data_DllKawaigari_0010CD64 + 4), a1->m_8, (a1->m_c != 0));
     return 0;
 }
 

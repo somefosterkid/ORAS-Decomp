@@ -17,5 +17,5 @@ extern "C" void sub_main_0046B4EC(Unk_sub_main_0046B4EC_Arg0 *arg0, s32 arg1) {
     if (var_r0 != 0) {
         var_r0 = sub_main_0012BF74(var_r0, arg1);
     }
-    arg0->m_10CC = var_r0;
+    arg0->m_10cc = var_r0;
 }

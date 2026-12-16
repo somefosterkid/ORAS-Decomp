@@ -33,10 +33,10 @@ extern "C" void sub_DllSangoZukan_0000BEA0(Unk_sub_DllSangoZukan_0000BEA0_Arg0 *
     }
     temp_r0_2 = arg0->m_38;
     if (temp_r0_2 != 0) {
-        sub_DllSangoZukan_000007A0(temp_r0_2, arg0->m_3C, 0);
+        sub_DllSangoZukan_000007A0(temp_r0_2, arg0->m_3c, 0);
         temp_r0_3 = (Unk_sub_DllSangoZukan_0000BEA0_temp_r0_3 *)sub_DllSangoZukan_00016268(arg0);
         if (temp_r0_3 != 0) {
-            sub_DllSangoZukan_000001A0(temp_r0_3->m_1D4, temp_r0_3->m_22C);
+            sub_DllSangoZukan_000001A0(temp_r0_3->m_1d4, temp_r0_3->m_22c);
         }
     }
 }

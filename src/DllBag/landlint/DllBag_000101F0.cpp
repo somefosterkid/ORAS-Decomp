@@ -23,7 +23,7 @@ extern "C" s32 sub_DllBag_000101F0(Unk_sub_DllBag_000101F0_Arg0 *arg0) {
         return 0x16;
     }
     temp_r4 = arg0->m_58;
-    sub_DllBag_0000A710(temp_r4->m_0, &arg0->m_5C, 2, temp_r4->m_4C, temp_r4->m_50);
+    sub_DllBag_0000A710(temp_r4->m_0, &arg0->m_5c, 2, temp_r4->m_4c, temp_r4->m_50);
     sub_DllBag_0000A608(temp_r4->m_0, 0, 0);
     sub_DllBag_0000A55C(arg0);
     return 0x18;

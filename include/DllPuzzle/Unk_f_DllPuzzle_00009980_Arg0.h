@@ -6,11 +6,11 @@
 
 struct Unk_f_DllPuzzle_00009980_Arg0 {
     u8 pad_0[60];
-    u32 m_3C;
+    u32 m_3c;
     u32 m_40;
     u8 pad_44[108];
-    u32 m_B0;
-    u32 m_B4;
+    u32 m_b0;
+    u32 m_b4;
 };
 
 #endif

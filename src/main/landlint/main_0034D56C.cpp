@@ -18,7 +18,7 @@ extern "C" Unk_sub_main_0034D56C_Arg0 *sub_main_0034D56C(Unk_sub_main_0034D56C_A
     s32 temp_r0;
 
     arg0->m_0 = 0;
-    arg0->m_C = 0;
+    arg0->m_c = 0;
     arg0->m_16 = 0;
     arg0->m_17 = 3;
     arg0->m_8 = arg1;

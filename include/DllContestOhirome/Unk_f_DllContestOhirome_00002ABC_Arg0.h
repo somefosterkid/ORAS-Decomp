@@ -6,7 +6,7 @@
 
 struct Unk_f_DllContestOhirome_00002ABC_Arg0 {
     u8 pad_0[3292];
-    u8 *m_CDC;
+    u8 *m_cdc;
 };
 
 #endif

@@ -9,14 +9,14 @@
 
 struct Unk_sub_DllFieldDemo_00001C00_Arg0 {
     u8 pad_0[12];
-    Unk_sub_DllFieldDemo_00001C00_temp_r0_3 *m_C;
+    Unk_sub_DllFieldDemo_00001C00_temp_r0_3 *m_c;
     s32 m_10;
     u8 pad_14[24];
-    s32 m_2C;
+    s32 m_2c;
     Unk_sub_DllFieldDemo_00001C00_temp_r0 *m_30;
     u8 pad_34[128];
-    Unk_sub_DllFieldDemo_00001C00_temp_r0_2 *m_B4;
-    s32 m_B8;
+    Unk_sub_DllFieldDemo_00001C00_temp_r0_2 *m_b4;
+    s32 m_b8;
 };
 
 #endif

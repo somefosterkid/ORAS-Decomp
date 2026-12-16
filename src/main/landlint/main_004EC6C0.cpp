@@ -9,5 +9,5 @@ typedef unsigned long long u64;
 
 
 extern "C" u32 sub_main_004EC6C0(Unk_sub_main_004EC6C0_Arg0 *arg0) {
-    return (u32) (arg0->m_3F0 * (f32) arg0->m_3EC);
+    return (u32) (arg0->m_3f0 * (f32) arg0->m_3ec);
 }

@@ -17,9 +17,9 @@ struct Unk_ParamInit {
     float m_00;
     float m_04;
     s32 m_08;
-    u8 m_0C;
-    u8 m_0D;
-    u8 m_0E;
+    u8 m_0c;
+    u8 m_0d;
+    u8 m_0e;
     void Init();
 };
 
@@ -28,7 +28,7 @@ struct Unk_Sha1Ctx {
     u32 m_00;
     u32 m_04;
     u32 m_08;
-    u32 m_0C;
+    u32 m_0c;
     u32 m_10;
     u32 m_14;
     void Init();
@@ -39,10 +39,10 @@ struct Unk_BitRange {
     u32 m_310;
     u32 m_314;
     u8 m_318[4];
-    u32 m_31C;
+    u32 m_31c;
     u8 m_320;
     u8 m_321[0x2B];
-    u32 m_34C;
+    u32 m_34c;
     u32 m_350;
     u32 m_354;
     void Update();
@@ -57,7 +57,7 @@ void sub_00190C44(void *p);
 
 struct Unk_SlotHolder {
     u8 m_00[0x15DC];
-    Unk_SlotTarget *m_15DC[0x18];
+    Unk_SlotTarget *m_15dc[0x18];
     void Process();
     void ProcessOne(Unk_SlotTarget *t);
     void Process2();

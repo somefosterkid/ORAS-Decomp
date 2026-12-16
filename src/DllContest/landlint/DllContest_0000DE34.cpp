@@ -20,13 +20,13 @@ extern "C" void sub_DllContest_0000DE34(Unk_sub_DllContest_0000DE34_Arg0 *arg0) 
     Unk_sub_DllContest_0000DE34_temp_r0_3 *temp_r0_3;
     Unk_sub_DllContest_0000DE34_temp_r0_4 *temp_r0_4;
 
-    temp_r0 = arg0->m_C;
+    temp_r0 = arg0->m_c;
     if (temp_r0 != 0) {
-        temp_r0->m_0->m_C(temp_r0);
-        temp_r0_2 = arg0->m_C;
+        temp_r0->m_0->m_c(temp_r0);
+        temp_r0_2 = arg0->m_c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);
-            arg0->m_C = 0;
+            arg0->m_c = 0;
         }
     }
     if (arg0->m_24 != 0) {
@@ -37,9 +37,9 @@ extern "C" void sub_DllContest_0000DE34(Unk_sub_DllContest_0000DE34_Arg0 *arg0) 
         _ZdlPv();
         arg0->m_28 = 0;
     }
-    if (arg0->m_2C != 0) {
+    if (arg0->m_2c != 0) {
         _ZdlPv();
-        arg0->m_2C = 0;
+        arg0->m_2c = 0;
     }
     temp_r0_3 = arg0->m_44;
     if (temp_r0_3 != 0) {

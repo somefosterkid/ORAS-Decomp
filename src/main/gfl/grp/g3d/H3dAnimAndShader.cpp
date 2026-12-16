@@ -35,7 +35,7 @@ namespace gfl {namespace grp {namespace g3d {
 //! 0x0037A354 _ZN3gfl3grp3g3d10H3dResBase12ResetTextureEv
 void H3dResBase::ResetTexture() {
     m_08 = -1;
-    m_0C = 0;
+    m_0c = 0;
 }
 
 //! 0x0037A908 _ZN3gfl3grp3g3d14UnitAnimHolder9Forward2CEv
@@ -83,7 +83,7 @@ void H3dResBase::ReleaseMaterialAnim() {
     if (m_10 != 0) {
         sub_00139DA4(m_10);
     }
-    m_0C = 0;
+    m_0c = 0;
     m_08 = -1;
     m_10 = 0;
 }
@@ -91,7 +91,7 @@ void H3dResBase::ReleaseMaterialAnim() {
 //! 0x00381F34 _ZN3gfl3grp3g3d10H3dResBase17ResetSkeletalAnimEv
 void H3dResBase::ResetSkeletalAnim() {
     m_08 = -1;
-    m_0C = 0;
+    m_0c = 0;
 }
 
 //! 0x003821DC _ZN3gfl3grp3g3d16PostEffectConfig5ResetEv
@@ -99,14 +99,14 @@ void PostEffectConfig::Reset() {
     m_00 = 0;
     m_04 = 0;
     m_08 = 0;
-    m_0C = 0;
+    m_0c = 0;
     m_10 = 0;
 }
 
 //! 0x00382BBC _ZN3gfl3grp3g3d10H3dResBase19ResetVisibilityAnimEv
 void H3dResBase::ResetVisibilityAnim() {
     m_08 = -1;
-    m_0C = 0;
+    m_0c = 0;
 }
 
 } // namespace g3d

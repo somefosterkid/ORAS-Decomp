@@ -17,10 +17,10 @@ extern "C" s32 sub_main_001EF26C(...);
 extern "C" void sub_main_0036251C(Unk_sub_main_0036251C_Arg0 *arg0) {
     Unk_sub_main_0036251C_temp_r0 *temp_r0;
 
-    if (arg0->m_2C != 0) {
+    if (arg0->m_2c != 0) {
         sub_main_001EF26C();
         _ZdlPv();
-        arg0->m_2C = 0;
+        arg0->m_2c = 0;
     }
     if (arg0->m_30 != 0) {
         sub_main_00120D7C();

@@ -6,18 +6,18 @@
 
 struct Unk_sub_0018EB64_Arg0 {
     u8 pad_0[60];
-    u32 m_3C;
+    u32 m_3c;
     u32 m_40;
     u8 pad_44[8];
-    u32 m_4C;
+    u32 m_4c;
     u32 m_50;
     u8 pad_54[8];
-    u32 m_5C;
+    u32 m_5c;
     u32 m_60;
     u32 m_64;
     u32 m_68;
     u8 pad_6C[16];
-    u32 m_7C;
+    u32 m_7c;
     u32 m_80;
     u8 pad_84[128];
     u8 m_104;

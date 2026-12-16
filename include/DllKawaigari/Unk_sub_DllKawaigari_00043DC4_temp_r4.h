@@ -10,9 +10,9 @@ struct Unk_sub_DllKawaigari_00043DC4_temp_r4 {
     u8 pad_4[16];
     f32 m_14;
     u8 pad_18[4];
-    f32 m_1C;
+    f32 m_1c;
     u8 pad_20[42];
-    u16 m_4A;
+    u16 m_4a;
 };
 
 #endif

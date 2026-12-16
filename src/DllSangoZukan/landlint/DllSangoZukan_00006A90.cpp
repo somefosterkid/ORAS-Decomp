@@ -13,7 +13,7 @@ extern "C" s32 sub_DllSangoZukan_0000490C(...);
 extern "C" void sub_DllSangoZukan_00006A90(Unk_sub_DllSangoZukan_00006A90_Arg0 *arg0) {
     Unk_sub_DllSangoZukan_00006A90_temp_r0 *temp_r0;
 
-    temp_r0 = arg0->m_DF4;
+    temp_r0 = arg0->m_df4;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_8(temp_r0);
     }

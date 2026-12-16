@@ -11,10 +11,10 @@ extern "C" int sub_DllSequence_00000578(...);
 extern "C" void sub_DllSequence_0000920C(Unk_sub_DllSequence_0000920C_Arg0 *param_1)
 {
   sub_DllSequence_00000578
-            (param_1->m_C->m_38,param_1->m_2C,
+            (param_1->m_c->m_38,param_1->m_2c,
              param_1->m_30,
              *(undefined4 *)
-              (param_1->m_C->m_4C + param_1->m_34 * 4));
+              (param_1->m_c->m_4c + param_1->m_34 * 4));
   return;
 }
 

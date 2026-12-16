@@ -17,10 +17,10 @@ struct Unk_Field75Visitor {
 // Holds two visitors (+0x20, +0xD8) that are told the value at +0x1C.
 struct Unk_Field75Pair {
     u8 m_00[0x1C];
-    u32 m_1C;
+    u32 m_1c;
     Unk_Field75Visitor* m_20;
     u8 m_24[0xB4];
-    Unk_Field75Visitor* m_D8;
+    Unk_Field75Visitor* m_d8;
     void NotifyBoth();
 };
 
@@ -34,7 +34,7 @@ struct Unk_Field75Rec {
 
 struct Unk_Field75Hold5CC {
     u8 m_00[0x5CC];
-    Unk_DllField_Chain1* m_5CC;
+    Unk_DllField_Chain1* m_5cc;
     bool Check();
 };
 
@@ -72,23 +72,23 @@ struct Unk_Field75Link {
 struct Unk_Field75Hold588 {
     u8 m_00[0x588];
     void* m_588;
-    u8 m_58C[0x40];
-    Unk_Field75Link* m_5CC;
+    u8 m_58c[0x40];
+    Unk_Field75Link* m_5cc;
 };
 
 struct Unk_Field75Gate {
     u8 m_00[0x10];
     Unk_Field75Mid* m_10;
     u8 m_14[0x38];
-    u8 m_4C[0xAC];
-    void* m_F8;
-    u8 m_FC[8];
+    u8 m_4c[0xAC];
+    void* m_f8;
+    u8 m_fc[8];
     void* m_104;
 };
 
 struct Unk_Field75Mode {
     u8 m_00[0xC0];
-    void* m_C0;
+    void* m_c0;
 };
 
 struct Unk_Field75Poly {
@@ -105,8 +105,8 @@ struct Unk_Field75Poly {
 
 struct Unk_Field75Probe {
     u8 m_00[0xC0];
-    void* m_C0;
-    u8 m_C4[0x4C];
+    void* m_c0;
+    u8 m_c4[0x4C];
     void* m_110;
 };
 

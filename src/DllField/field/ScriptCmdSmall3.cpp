@@ -67,7 +67,7 @@ u32 f_DllField_0004F4B4(void* self, u32* args)
 //! DllField:0x0004B8E4 f_DllField_0004B8E4
 u32 f_DllField_0004B8E4(void* self, u32* args)
 {
-    sub_003FE92C()->m_obj1C->m_b4C = 0;
+    sub_003FE92C()->m_obj1C->m_b4c = 0;
     sub_003FE92C()->m_obj1C->m_b74 = 0;
     u32 v = args[1];
     sub_00484018(&sub_003FE92C()->m_sys0C->m_dev48->m_obj100->m_aa0->m_part1A4, v);

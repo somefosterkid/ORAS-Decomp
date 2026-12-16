@@ -15,11 +15,11 @@ extern "C" void sub_DllSparring_000160E8(Unk_sub_DllSparring_000160E8_Arg0 *arg0
     Unk_sub_DllSparring_000160E8_temp_r0 *temp_r0;
     Unk_sub_DllSparring_000160E8_temp_r0_2 *temp_r0_2;
 
-    temp_r0 = arg0->m_C;
+    temp_r0 = arg0->m_c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_20(temp_r0);
     }
-    temp_r0_2 = arg0->m_A4;
+    temp_r0_2 = arg0->m_a4;
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_20(temp_r0_2);
     }

@@ -9,7 +9,7 @@ struct Unk_sub_DllEggDemo_0000065C_Arg0 {
     u8 pad_0[20];
     s32 m_14;
     u8 pad_18[4];
-    Unk_sub_DllEggDemo_0000065C_Arg0_1C *m_1C;
+    Unk_sub_DllEggDemo_0000065C_Arg0_1C *m_1c;
 };
 
 #endif

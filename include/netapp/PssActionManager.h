@@ -39,7 +39,7 @@ public:
     u8 m_pad61[0xE00F];
     PssOwned *m_target;   // +0xE070
     u8 m_padE074[4];
-    unsigned long long m_E078;
+    unsigned long long m_e078;
     u8 m_state;           // +0xE080
     u8 m_flagE081;
     u8 m_flagE082;

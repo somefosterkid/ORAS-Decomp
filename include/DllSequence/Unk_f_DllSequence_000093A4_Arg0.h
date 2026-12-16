@@ -7,11 +7,11 @@
 
 struct Unk_f_DllSequence_000093A4_Arg0 {
     u8 pad_0[12];
-    Unk_f_DllSequence_000093A4_Arg0_C *m_C;
+    Unk_f_DllSequence_000093A4_Arg0_C *m_c;
     u8 pad_10[40];
     u8 m_38;
     u8 pad_39[3];
-    u32 m_3C;
+    u32 m_3c;
 };
 
 #endif

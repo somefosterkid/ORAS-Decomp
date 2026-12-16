@@ -29,13 +29,13 @@ extern "C" void sub_main_0010B458(Unk_sub_main_0010B458_Arg0 *arg0, s32 arg1) {
     Unk_sub_main_0010B458_temp_r0_2 *temp_r0_2;
 
     temp_r0 = (Unk_sub_main_0010B458_temp_r0 *)sub_main_0014E380();
-    arg0->m_10C = (s32) temp_r0->m_40;
+    arg0->m_10c = (s32) temp_r0->m_40;
     arg0->m_110 = (s32) temp_r0->m_38;
-    temp_r0_2 = temp_r0->m_1C;
+    temp_r0_2 = temp_r0->m_1c;
     arg0->m_114 = temp_r0_2;
     arg0->m_118 = (s32) (temp_r0_2->m_0 + 0x17400 + 0x388);
     arg0->m_120 = (s32) (temp_r0_2->m_0 + 0x1C800 + 0xD4);
-    arg0->m_11C = (s32) (temp_r0_2->m_0 + 0x1E800 + 0x2AC);
+    arg0->m_11c = (s32) (temp_r0_2->m_0 + 0x1E800 + 0x2AC);
     arg0->m_124 = (s32) temp_r0_2->m_18;
     arg0->m_128 = (s32) ((temp_r0_2->m_0 + 78144));
     temp_r0_3 = sub_main_001235A8(0x78, arg1);

@@ -12,7 +12,7 @@ public:
     virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
     u32 m_4;
     void* m_8;
-    void* m_C;
+    void* m_c;
     void* m_10;
 };
 

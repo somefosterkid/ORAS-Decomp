@@ -6,7 +6,7 @@
 
 struct Unk_f_DllField_000C243C_Arg0 {
     u8 pad_0[287];
-    u8 m_11F;
+    u8 m_11f;
 };
 
 #endif

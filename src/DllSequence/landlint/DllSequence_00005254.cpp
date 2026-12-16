@@ -11,7 +11,7 @@ extern "C" s32 sub_DllSequence_00000310(...);
 
 
 extern "C" void sub_DllSequence_00005254(Unk_sub_DllSequence_00005254_Arg0 *arg0) {
-    if (arg0->m_1C == arg0->m_20) {
+    if (arg0->m_1c == arg0->m_20) {
         return;
     }
     if (arg0->m_38 != 0) {

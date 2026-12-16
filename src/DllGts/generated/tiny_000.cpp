@@ -385,7 +385,7 @@ u32 f_DllGts_00003BE8(Unk_f_DllGts_00003BE8_Arg0 *a0)
         return a0->m_24;
     }
     if (a0->m_4 != 0) {
-        a0->m_1C = 0x41;
+        a0->m_1c = 0x41;
     }
     return (a0->m_4 != 0 ? 1 : 2);
 }
@@ -424,32 +424,32 @@ void f_DllGts_0000426C(Unk_f_DllGts_0000426C_Arg0 *a0)
 //! DllGts:0x00004464 f_DllGts_00004464
 void f_DllGts_00004464(Unk_f_DllGts_00004464_Arg0 *a0)
 {
-    a0->m_E0 = (u8)1;
+    a0->m_e0 = (u8)1;
 }
 
 //! DllGts:0x000044D4 f_DllGts_000044D4
 void f_DllGts_000044D4(Unk_f_DllGts_000044D4_Arg0 *a0)
 {
-    a0->m_E0 = (u8)1;
+    a0->m_e0 = (u8)1;
 }
 
 //! DllGts:0x000044E0 f_DllGts_000044E0
 void f_DllGts_000044E0(Unk_f_DllGts_000044E0_Arg0 *a0)
 {
-    a0->m_E0 = (u8)1;
+    a0->m_e0 = (u8)1;
 }
 
 //! DllGts:0x000044EC f_DllGts_000044EC
 u32 f_DllGts_000044EC(Unk_f_DllGts_000044EC_Arg0 *a0)
 {
-    a0->m_5C = 0;
+    a0->m_5c = 0;
     return 0x34;
 }
 
 //! DllGts:0x00004630 f_DllGts_00004630
 u32 f_DllGts_00004630(Unk_f_DllGts_00004630_Arg0 *a0)
 {
-    a0->m_5C = 0;
+    a0->m_5c = 0;
     return 0x28;
 }
 
@@ -467,15 +467,15 @@ u32 f_DllGts_00004B70(u8 *a0)
 //! DllGts:0x00004CEC f_DllGts_00004CEC
 u32 f_DllGts_00004CEC(Unk_f_DllGts_00004CEC_Arg0 *a0)
 {
-    f_DllGts_00010054(a0->m_14->m_8, a0->m_E4, (u32)0);
-    a0->m_E0 = (u8)0;
+    f_DllGts_00010054(a0->m_14->m_8, a0->m_e4, (u32)0);
+    a0->m_e0 = (u8)0;
     return 0x19;
 }
 
 //! DllGts:0x00004F8C f_DllGts_00004F8C
 u32 f_DllGts_00004F8C(Unk_f_DllGts_00004F8C_Arg0 *a0)
 {
-    a0->m_1C = 8;
+    a0->m_1c = 8;
     return 6;
 }
 
@@ -484,7 +484,7 @@ void f_DllGts_00004F9C(Unk_f_DllGts_00004F9C_Arg0 *a0, u32 a1, u32 a2, u32 a3)
 {
     a0->m_540 = a2;
     a0->m_544 = a3;
-    a0->m_E0 = (u8)1;
+    a0->m_e0 = (u8)1;
     f_DllGts_0000050C(a0->m_10->m_20, (u32)1);
 }
 
@@ -497,7 +497,7 @@ void f_DllGts_000052D0(u8 *a0)
 //! DllGts:0x000053F8 f_DllGts_000053F8
 u32 f_DllGts_000053F8(Unk_f_DllGts_000053F8_Arg0 *a0)
 {
-    a0->m_1C = 0x1D;
+    a0->m_1c = 0x1D;
     return 6;
 }
 
@@ -510,8 +510,8 @@ void f_DllGts_000054D8(u8 *a0)
 //! DllGts:0x00005FF0 f_DllGts_00005FF0
 u32 f_DllGts_00005FF0(Unk_f_DllGts_00005FF0_Arg0 *a0)
 {
-    f_DllGts_00010054(a0->m_14->m_8, a0->m_E4, (u32)1);
-    a0->m_E0 = (u8)0;
+    f_DllGts_00010054(a0->m_14->m_8, a0->m_e4, (u32)1);
+    a0->m_e0 = (u8)0;
     return 0x30;
 }
 
@@ -539,7 +539,7 @@ u32 f_DllGts_00007818(Unk_f_DllGts_00007818_Arg0 *a0)
 {
     u32 v0 = f_DllGts_0000038C();
     if (v0 != 0) {
-        return a0->m_1C;
+        return a0->m_1c;
     }
     if (a0->m_4 != 0) {
         a0->m_14 = 0x18;
@@ -560,7 +560,7 @@ void f_DllGts_00007C38()
 //! DllGts:0x00007D28 f_DllGts_00007D28
 void f_DllGts_00007D28(Unk_f_DllGts_00007D28_Arg0 *a0)
 {
-    a0->m_3C = (u8)1;
+    a0->m_3c = (u8)1;
 }
 
 //! DllGts:0x00007DC4 f_DllGts_00007DC4
@@ -597,7 +597,7 @@ u32 f_DllGts_0000950C(Unk_f_DllGts_0000950C_Arg0 *a0)
 {
     u32 v0 = f_DllGts_0000038C();
     if (v0 != 0) {
-        return a0->m_1C;
+        return a0->m_1c;
     }
     if (a0->m_4 != 0) {
         a0->m_14 = 6;
@@ -625,7 +625,7 @@ u32 f_DllGts_00009A00(Unk_f_DllGts_00009A00_Arg0 *a0)
 //! DllGts:0x00009A18 f_DllGts_00009A18
 void f_DllGts_00009A18(Unk_f_DllGts_00009A18_Arg0 *a0)
 {
-    a0->m_3C = (u8)1;
+    a0->m_3c = (u8)1;
 }
 
 //! DllGts:0x00009A24 f_DllGts_00009A24
@@ -809,13 +809,13 @@ void f_DllGts_00013504(u8 *a0)
 //! DllGts:0x000136FC f_DllGts_000136FC
 u32 f_DllGts_000136FC(Unk_f_DllGts_000136FC_Arg0 *a0)
 {
-    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)0);
+    f_DllGts_000007C4(a0->m_5c, a0->m_58, (u32)0);
     u32 v1 = f_DllGts_000007CC((u8 *)a0);
     f_DllGts_000007D4(a0->m_98, v1);
-    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)2);
-    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)1);
-    f_DllGts_0000091C(a0->m_C4, a0->m_58, (u32)1);
-    a0->m_8C = (u8)1;
+    f_DllGts_000007C4(a0->m_5c, a0->m_58, (u32)2);
+    f_DllGts_000007C4(a0->m_5c, a0->m_58, (u32)1);
+    f_DllGts_0000091C(a0->m_c4, a0->m_58, (u32)1);
+    a0->m_8c = (u8)1;
     return 1;
 }
 
@@ -840,7 +840,7 @@ void f_DllGts_00014684(u8 *a0)
 //! DllGts:0x00014E88 f_DllGts_00014E88
 void f_DllGts_00014E88(Unk_f_DllGts_00014E88_Arg0 *a0)
 {
-    a0->m_64C = (u8)1;
+    a0->m_64c = (u8)1;
     f_DllGts_000009CC(a0->m_650, (u32)0);
 }
 
@@ -924,7 +924,7 @@ void f_DllGts_00016C48()
 //! DllGts:0x00016D4C f_DllGts_00016D4C
 void f_DllGts_00016D4C(Unk_f_DllGts_00016D4C_Arg0 *a0)
 {
-    a0->m_3C = (u8)1;
+    a0->m_3c = (u8)1;
 }
 
 //! DllGts:0x00016D58 f_DllGts_00016D58
@@ -952,7 +952,7 @@ u32 f_DllGts_00016EC4(Unk_f_DllGts_00016EC4_Arg0 *a0)
 {
     u32 v0 = f_DllGts_0000038C();
     if (v0 != 0) {
-        return a0->m_1C;
+        return a0->m_1c;
     }
     if (a0->m_4 != 0) {
         a0->m_14 = 0xA;
@@ -973,7 +973,7 @@ void f_DllGts_00017318()
 //! DllGts:0x00017394 f_DllGts_00017394
 void f_DllGts_00017394(Unk_f_DllGts_00017394_Arg0 *a0)
 {
-    a0->m_3C = (u8)1;
+    a0->m_3c = (u8)1;
 }
 
 //! DllGts:0x000173A0 f_DllGts_000173A0
@@ -1024,13 +1024,13 @@ void f_DllGts_000190D8(u8 *a0)
 //! DllGts:0x00019468 f_DllGts_00019468
 u32 f_DllGts_00019468(Unk_f_DllGts_00019468_Arg0 *a0)
 {
-    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)0);
+    f_DllGts_000007C4(a0->m_5c, a0->m_58, (u32)0);
     u32 v1 = f_DllGts_000007CC((u8 *)a0);
-    f_DllGts_000007D4(a0->m_9C, v1);
-    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)2);
-    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)1);
-    f_DllGts_0000091C(a0->m_C8, a0->m_58, (u32)1);
-    a0->m_8C = (u8)1;
+    f_DllGts_000007D4(a0->m_9c, v1);
+    f_DllGts_000007C4(a0->m_5c, a0->m_58, (u32)2);
+    f_DllGts_000007C4(a0->m_5c, a0->m_58, (u32)1);
+    f_DllGts_0000091C(a0->m_c8, a0->m_58, (u32)1);
+    a0->m_8c = (u8)1;
     return 1;
 }
 
@@ -1082,8 +1082,8 @@ void f_DllGts_0001B0D8()
 //! DllGts:0x0001BDA8 f_DllGts_0001BDA8
 void f_DllGts_0001BDA8(Unk_f_DllGts_0001BDA8_Arg0 *a0)
 {
-    a0->m_5D8 = (u8)1;
-    f_DllGts_000009CC(a0->m_5DC, (u32)0);
+    a0->m_5d8 = (u8)1;
+    f_DllGts_000009CC(a0->m_5dc, (u32)0);
 }
 
 //! DllGts:0x0001C024 f_DllGts_0001C024
@@ -1098,19 +1098,19 @@ void f_DllGts_0001C024(u8 *a0, u32 a1, u32 a2, u32 a3)
 //! DllGts:0x0001C138 f_DllGts_0001C138
 void f_DllGts_0001C138(Unk_f_DllGts_0001C138_Arg0 *a0)
 {
-    a0->m_D8 = (u8)1;
+    a0->m_d8 = (u8)1;
 }
 
 //! DllGts:0x0001C144 f_DllGts_0001C144
 void f_DllGts_0001C144(Unk_f_DllGts_0001C144_Arg0 *a0)
 {
-    a0->m_D8 = (u8)1;
+    a0->m_d8 = (u8)1;
 }
 
 //! DllGts:0x0001C150 f_DllGts_0001C150
 void f_DllGts_0001C150(Unk_f_DllGts_0001C150_Arg0 *a0)
 {
-    a0->m_D8 = (u8)1;
+    a0->m_d8 = (u8)1;
 }
 
 //! DllGts:0x0001C524 f_DllGts_0001C524

@@ -18,7 +18,7 @@ extern "C" undefined4 sub_DllField_000129D4(Unk_sub_DllField_000129D4_Arg0 *para
     if ((param_2 != 0) && (iVar1->m_25 == '\0')) {
       return 0;
     }
-    if ((iVar1->m_20->m_C != 0) &&
+    if ((iVar1->m_20->m_c != 0) &&
        (iVar1 = (Unk_sub_DllField_000129D4_iVar1 *)sub_DllField_00000820(), iVar1 == 0)) {
       return 0;
     }

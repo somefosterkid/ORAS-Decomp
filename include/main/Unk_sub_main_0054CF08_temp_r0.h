@@ -6,11 +6,11 @@
 
 struct Unk_sub_main_0054CF08_temp_r0 {
     u8 pad_0[76];
-    f32 m_4C;
+    f32 m_4c;
     f32 m_50;
     f32 m_54;
     s32 m_58;
-    s32 m_5C;
+    s32 m_5c;
     s32 *m_60;
 };
 

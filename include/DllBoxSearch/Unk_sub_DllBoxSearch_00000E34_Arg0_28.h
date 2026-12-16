@@ -15,7 +15,7 @@ struct Unk_sub_DllBoxSearch_00000E34_Arg0_28 {
     s32 m_18;
     u8 pad_1C[44];
     Unk_sub_DllBoxSearch_00000E34_temp_r0_3 *m_48;
-    Unk_sub_DllBoxSearch_00000E34_temp_r0_2 *m_4C;
+    Unk_sub_DllBoxSearch_00000E34_temp_r0_2 *m_4c;
     u8 pad_50[8];
     Unk_sub_DllBoxSearch_00000E34_temp_r0 *m_58;
 };

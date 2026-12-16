@@ -37,7 +37,7 @@ extern "C" s32 sub_main_003DCADC(Unk_sub_main_003DCADC_Arg0 *arg0) {
     Unk_sub_main_003DCADC_temp_r0_4 *temp_r0_4;
     Unk_sub_main_003DCADC_temp_r0_5 *temp_r0_5;
 
-    sub_main_00139404(arg0->m_34, arg0->m_3C);
+    sub_main_00139404(arg0->m_34, arg0->m_3c);
     sub_main_00372174(arg0->m_34, arg0->m_40);
     temp_r0 = arg0->m_38;
     if (temp_r0 != 0) {
@@ -47,7 +47,7 @@ extern "C" s32 sub_main_003DCADC(Unk_sub_main_003DCADC_Arg0 *arg0) {
         sub_main_00120D7C();
         _ZdlPv();
     }
-    temp_r0_2 = arg0->m_4C;
+    temp_r0_2 = arg0->m_4c;
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
     }
@@ -64,9 +64,9 @@ extern "C" s32 sub_main_003DCADC(Unk_sub_main_003DCADC_Arg0 *arg0) {
         _ZdlPv();
         arg0->m_34 = 0;
     }
-    sub_main_00371864(arg0->m_2C);
+    sub_main_00371864(arg0->m_2c);
     temp_r0_5 = arg0->m_30;
-    arg0->m_2C = 0;
+    arg0->m_2c = 0;
     if (temp_r0_5 != 0) {
         temp_r0_5->m_0->m_4(temp_r0_5);
     }

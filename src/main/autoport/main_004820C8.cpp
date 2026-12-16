@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_main_004822CC(undefined4 param_1, Unk_sub_main_004822CC_Arg1 *param_2)
 {
-  param_2->m_10 = param_2->m_10 + param_2->m_C;
+  param_2->m_10 = param_2->m_10 + param_2->m_c;
   return;
 }
 

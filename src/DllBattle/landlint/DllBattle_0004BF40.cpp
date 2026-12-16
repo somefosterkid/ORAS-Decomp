@@ -13,5 +13,5 @@ extern "C" void sub_DllBattle_0004BF40(Unk_sub_DllBattle_0004BF40_Arg0 *arg0, s8
     if (arg0->m_0->m_98((u8 *)arg0) != 0) {
         sub_DllBattle_000014E0(arg0->m_108, arg1);
     }
-    arg0->m_4E = arg1;
+    arg0->m_4e = arg1;
 }

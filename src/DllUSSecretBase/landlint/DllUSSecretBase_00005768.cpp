@@ -23,11 +23,11 @@ extern "C" void sub_DllUSSecretBase_00005768(Unk_sub_DllUSSecretBase_00005768_Ar
     var_r4 = 0;
     do {
         temp_r0 = arg0->m_44;
-        if (temp_r0->m_0->m_C8((u8 **)temp_r0, var_r4) != 0) {
+        if (temp_r0->m_0->m_c8((u8 **)temp_r0, var_r4) != 0) {
             temp_r0_2 = arg0->m_44;
-            if (temp_r0_2->m_0->m_FC((u8 **)temp_r0_2, var_r4) == 0) {
+            if (temp_r0_2->m_0->m_fc((u8 **)temp_r0_2, var_r4) == 0) {
                 temp_r0_3 = arg0->m_44;
-                if (temp_r0_3->m_0->m_F8((u8 **)temp_r0_3, var_r4) == 0) {
+                if (temp_r0_3->m_0->m_f8((u8 **)temp_r0_3, var_r4) == 0) {
                     var_r6 = 0;
                 }
             }

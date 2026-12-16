@@ -43,10 +43,10 @@ extern "C" Unk_sub_DllPuzzle_00009870_Arg0 *sub_DllPuzzle_00009870(Unk_sub_DllPu
         sub_DllPuzzle_000009A0();
         _ZdlPv();
     }
-    temp_r0 = arg0->m_3C;
+    temp_r0 = arg0->m_3c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
-        arg0->m_3C = 0;
+        arg0->m_3c = 0;
     }
     temp_r0_2 = arg0->m_34;
     if (temp_r0_2 != 0) {
@@ -66,7 +66,7 @@ extern "C" Unk_sub_DllPuzzle_00009870_Arg0 *sub_DllPuzzle_00009870(Unk_sub_DllPu
     if (temp_r0_4 != 0) {
         temp_r0_4->m_0->m_4(temp_r0_4);
     }
-    if (arg0->m_1C != 0) {
+    if (arg0->m_1c != 0) {
         sub_DllPuzzle_000009B0();
         _ZdlPv();
     }

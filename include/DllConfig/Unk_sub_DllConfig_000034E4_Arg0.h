@@ -11,7 +11,7 @@ struct Unk_sub_DllConfig_000034E4_Arg0 {
     u8 pad_0[32];
     u8 m_20;
     u8 pad_21[59];
-    Unk_sub_DllConfig_000034E4_temp_r4 *m_5C;
+    Unk_sub_DllConfig_000034E4_temp_r4 *m_5c;
     Unk_sub_DllConfig_000034E4_temp_r0_2 *m_60;
     Unk_sub_DllConfig_000034E4_temp_r0 *m_64;
 };

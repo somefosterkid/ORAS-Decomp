@@ -32,12 +32,12 @@ extern "C" void sub_DllFriendEntry_00001AC0(Unk_sub_DllFriendEntry_00001AC0_Arg0
         sub_DllFriendEntry_00000318();
         sub_DllFriendEntry_00000308();
         sub_DllFriendEntry_00000320();
-        if (arg0->m_B2C != 0) {
+        if (arg0->m_b2c != 0) {
             sub_DllFriendEntry_00000198();
-            temp_r0 = arg0->m_B2C;
+            temp_r0 = arg0->m_b2c;
             if (temp_r0 != 0) {
                 temp_r0->m_0->m_4(temp_r0);
-                arg0->m_B2C = 0;
+                arg0->m_b2c = 0;
             }
         }
         temp_r0_2 = arg0->m_8;
@@ -45,10 +45,10 @@ extern "C" void sub_DllFriendEntry_00001AC0(Unk_sub_DllFriendEntry_00001AC0_Arg0
             temp_r0_2->m_0->m_18(temp_r0_2);
             arg0->m_8 = 0;
         }
-        temp_r0_3 = arg0->m_C;
+        temp_r0_3 = arg0->m_c;
         if (temp_r0_3 != 0) {
             temp_r0_3->m_0->m_18(temp_r0_3);
-            arg0->m_C = 0;
+            arg0->m_c = 0;
         }
         sub_DllFriendEntry_00000380(&arg0->m_10);
     }

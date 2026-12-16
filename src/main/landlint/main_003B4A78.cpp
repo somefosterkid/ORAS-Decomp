@@ -11,7 +11,7 @@ extern "C" s32 sub_main_00168C58(...);
 extern "C" void sub_main_003B4A78(Unk_sub_main_003B4A78_Arg0 *arg0, u32 arg1) {
     s32 temp_r0;
 
-    temp_r0 = arg0->m_C;
+    temp_r0 = arg0->m_c;
     if (arg1 > 0xFFU) {
         sub_main_00168C58(temp_r0, 0xFFU);
         return;

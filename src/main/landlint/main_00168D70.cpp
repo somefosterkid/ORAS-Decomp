@@ -14,6 +14,6 @@ extern "C" u8 *sub_main_0016BCFC(...);
 
 extern "C" void sub_main_00168D70(s32 arg0, s8 arg1) {
     sub_main_00168E3C(arg0);
-    ((Unk_sub_main_00168D70_Ret1 *)sub_main_0016BCFC(arg0, 1))->m_2F = arg1;
+    ((Unk_sub_main_00168D70_Ret1 *)sub_main_0016BCFC(arg0, 1))->m_2f = arg1;
     sub_main_00168DCC(arg0);
 }

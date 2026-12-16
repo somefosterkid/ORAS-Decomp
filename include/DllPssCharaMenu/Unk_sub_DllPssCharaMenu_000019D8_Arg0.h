@@ -6,11 +6,11 @@
 
 struct Unk_sub_DllPssCharaMenu_000019D8_Arg0 {
     u8 pad_0[181];
-    s8 m_B5;
+    s8 m_b5;
     u8 pad_B6[8];
-    u8 m_BE;
+    u8 m_be;
     u8 pad_BF[45];
-    s32 m_EC;
+    s32 m_ec;
 };
 
 #endif

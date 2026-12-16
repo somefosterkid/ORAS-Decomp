@@ -20,14 +20,14 @@ extern "C" void sub_main_002A3880(Unk_sub_main_002A3880_Arg0 *arg0, s8 arg1) {
 
     arg0->m_4 = arg1;
     if (arg1 != 0) {
-        temp_r1 = arg0->m_C;
-        temp_r0 = temp_r1->m_B0;
+        temp_r1 = arg0->m_c;
+        temp_r0 = temp_r1->m_b0;
         if (temp_r0 != 0) {
             arg0->m_5 = sub_main_0018B374(temp_r0 + 0xA4, temp_r1, 1, 0);
         }
     } else if (arg0->m_5 != 0) {
-        temp_r1_2 = arg0->m_C;
-        temp_r0_2 = temp_r1_2->m_B0;
+        temp_r1_2 = arg0->m_c;
+        temp_r0_2 = temp_r1_2->m_b0;
         if (temp_r0_2 != 0) {
             if (sub_main_0018B760(temp_r0_2 + 0xA4, temp_r1_2->m_4, 1) == 0) {
                 var_r0 = 1;

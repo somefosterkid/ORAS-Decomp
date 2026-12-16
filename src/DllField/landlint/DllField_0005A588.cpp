@@ -26,9 +26,9 @@ extern "C" s32 sub_DllField_0005A588(void) {
     u32 var_r4;
     Unk_sub_DllField_0005A588_temp_r0 *temp_r0;
 
-    temp_r0 = ((Unk_sub_DllField_0005A588_Ret1 *)sub_DllField_00001048())->m_C->m_1C;
+    temp_r0 = ((Unk_sub_DllField_0005A588_Ret1 *)sub_DllField_00001048())->m_c->m_1c;
     temp_r6 = temp_r0->m_14;
-    temp_r8 = temp_r0->m_1E8;
+    temp_r8 = temp_r0->m_1e8;
     temp_r7 = temp_r0->m_0 + 0x12000 + 0x9A0;
     temp_r0_2 = sub_DllField_00000B28(temp_r6);
     for (var_r4 = 0; var_r4 < temp_r0_2; var_r4 = var_r4 + 1) {

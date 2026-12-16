@@ -12,7 +12,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_DllPorocCase_0000E2BC(Unk_sub_DllPorocCase_0000E2BC_Arg0 *param_1)
 {
-  param_1->m_3C->m_6A = 0;
+  param_1->m_3c->m_6a = 0;
   return;
 }
 

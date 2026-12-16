@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_00168D70_Ret1 {
     u8 pad_0[47];
-    s8 m_2F;
+    s8 m_2f;
 };
 
 #endif

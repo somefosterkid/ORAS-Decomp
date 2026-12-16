@@ -39,7 +39,7 @@ struct Unk_DllContestCommon_Work {
     ContestCommonOwner* m_owner;
     ContestCommonRes* m_4;
     void* m_8;
-    void* m_C;
+    void* m_c;
     void* m_10;
     void* m_14;
     void* m_18[6];

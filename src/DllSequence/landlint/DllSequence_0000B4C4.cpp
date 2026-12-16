@@ -10,5 +10,5 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllSequence_000007C8(...);
 
 extern "C" void sub_DllSequence_0000B4C4(Unk_sub_DllSequence_0000B4C4_Arg0 *arg0) {
-    sub_DllSequence_000007C8(arg0->m_C->m_13C, arg0->m_18);
+    sub_DllSequence_000007C8(arg0->m_c->m_13c, arg0->m_18);
 }

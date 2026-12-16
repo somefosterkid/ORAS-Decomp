@@ -17,7 +17,7 @@ extern "C" s32 sub_DllField_000E4F04(Unk_sub_DllField_000E4F04_Arg0 *arg0) {
     s32 *temp_r4;
     Unk_sub_DllField_000E4F04_temp_r0 *temp_r0;
 
-    temp_r0 = (Unk_sub_DllField_000E4F04_temp_r0 *)sub_DllField_000037B8(arg0->m_C, arg0->m_10);
+    temp_r0 = (Unk_sub_DllField_000E4F04_temp_r0 *)sub_DllField_000037B8(arg0->m_c, arg0->m_10);
     if (temp_r0->m_4 == 0) {
         temp_r4 = arg0->m_8;
         if ((((temp_r0->m_0 - 0x200) - 0xD6) == 0) && (sub_DllField_00002790(*temp_r4 + 0x27C00 + 0x2D8) != 0) && (sub_DllField_00000D88(*temp_r4 + 0x13140, 0xBC2) == 0) && (sub_DllField_00000D88(*temp_r4 + 0x13140, 0xBC3) == 0)) {

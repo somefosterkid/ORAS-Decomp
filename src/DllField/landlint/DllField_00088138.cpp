@@ -20,7 +20,7 @@ extern "C" void sub_DllField_00088138(Unk_sub_DllField_00088138_Arg0 *param_1, u
   param_1->m_694 = 0;
   param_1->m_26 = 0x14;
   param_1->m_25 = param_2;
-  param_1->m_2A = param_3;
+  param_1->m_2a = param_3;
   return;
 }
 

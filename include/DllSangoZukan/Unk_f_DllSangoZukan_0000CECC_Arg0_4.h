@@ -6,7 +6,7 @@
 
 struct Unk_f_DllSangoZukan_0000CECC_Arg0_4 {
     u8 pad_0[3068];
-    u32 m_BFC;
+    u32 m_bfc;
 };
 
 #endif

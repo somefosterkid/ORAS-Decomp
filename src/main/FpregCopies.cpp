@@ -6,7 +6,7 @@
 
 //! 0x003C8B24 sub_003C8B24
 void sub_003C8B24(Unk_main_003C8B24_Owner *self, const Unk_Words<5> *src) {
-    self->m_3C = *src;
+    self->m_3c = *src;
 }
 
 //! 0x004079A4 sub_004079A4
@@ -16,7 +16,7 @@ void sub_004079A4(Unk_main_004079A4_Owner *self, const Unk_Words<4> *src) {
 
 //! 0x004D4A94 sub_004D4A94
 void sub_004D4A94(const Unk_main_003C8B24_Owner *self, Unk_Words<5> *out) {
-    *out = self->m_3C;
+    *out = self->m_3c;
 }
 
 //! 0x004E76D0 sub_004E76D0

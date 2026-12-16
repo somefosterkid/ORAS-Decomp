@@ -21,10 +21,10 @@ extern "C" s32 sub_DllTradelist_00002740(Unk_sub_DllTradelist_00002740_Arg0 *arg
     Unk_sub_DllTradelist_00002740_temp_r0 *temp_r0;
 
     temp_r0 = arg0->m_2734;
-    if (sub_DllTradelist_00000360(temp_r0->m_11D0) == 0) {
+    if (sub_DllTradelist_00000360(temp_r0->m_11d0) == 0) {
         return 0xD;
     }
-    if (temp_r0->m_11D0 != 0) {
+    if (temp_r0->m_11d0 != 0) {
         sub_DllTradelist_00000368();
         _ZdlPv();
     }

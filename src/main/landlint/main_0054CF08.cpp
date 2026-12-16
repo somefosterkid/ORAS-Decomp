@@ -15,9 +15,9 @@ extern "C" void sub_main_0054CF08(void) {
 
     temp_r0 = (Unk_sub_main_0054CF08_temp_r0 *)sub_main_00338A1C();
     temp_r0->m_60 = &data_0062F7BC;
-    temp_r0->m_4C = 3.4028235e38f;
+    temp_r0->m_4c = 3.4028235e38f;
     temp_r0->m_58 = 4;
-    temp_r0->m_5C = 0;
+    temp_r0->m_5c = 0;
     temp_r0->m_50 = 0.0f;
     temp_r0->m_54 = 0.0f;
 }

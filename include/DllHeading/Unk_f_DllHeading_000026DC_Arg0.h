@@ -6,7 +6,7 @@
 
 struct Unk_f_DllHeading_000026DC_Arg0 {
     u8 pad_0[180];
-    u8 m_B4;
+    u8 m_b4;
 };
 
 #endif

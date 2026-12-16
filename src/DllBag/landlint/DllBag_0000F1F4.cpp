@@ -44,7 +44,7 @@ extern "C" s32 sub_DllBag_0000F1F4(Unk_sub_DllBag_0000F1F4_Arg0 *arg0) {
         case 2:
         case 3:
             sub_DllBag_0000BF74(temp_r4->m_0, 0);
-            temp_r4->m_C4 = (s16) temp_r5;
+            temp_r4->m_c4 = (s16) temp_r5;
             return sub_DllBag_00002B48(arg0);
         case 4:
             return 0xF;

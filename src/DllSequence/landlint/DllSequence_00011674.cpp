@@ -11,11 +11,11 @@ extern "C" s32 sub_DllSequence_00000388(...);
 
 
 extern "C" void sub_DllSequence_00011674(Unk_sub_DllSequence_00011674_Arg0 *arg0, s32 arg1) {
-    sub_DllSequence_000001D8(arg1, &arg0->m_2C, 1);
+    sub_DllSequence_000001D8(arg1, &arg0->m_2c, 1);
     sub_DllSequence_00000388(arg1, &arg0->m_30, 0x10, 1);
     sub_DllSequence_000001D8(arg1, &arg0->m_44, 1);
     sub_DllSequence_000001D8(arg1, &arg0->m_48, 1);
-    sub_DllSequence_000001D8(arg1, &arg0->m_4C, 1);
+    sub_DllSequence_000001D8(arg1, &arg0->m_4c, 1);
     sub_DllSequence_000001D8(arg1, &arg0->m_50, 1);
     arg0->m_54 = -1;
     arg0->m_58 = 0.0f;

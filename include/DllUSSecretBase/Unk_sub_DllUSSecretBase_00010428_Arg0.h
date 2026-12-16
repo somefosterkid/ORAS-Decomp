@@ -6,9 +6,9 @@
 
 struct Unk_sub_DllUSSecretBase_00010428_Arg0 {
     u8 pad_0[58];
-    u16 m_3A;
-    u16 m_3C;
-    u16 m_3E;
+    u16 m_3a;
+    u16 m_3c;
+    u16 m_3e;
     u16 m_40;
 };
 

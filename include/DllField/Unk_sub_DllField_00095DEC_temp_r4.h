@@ -6,10 +6,10 @@
 
 struct Unk_sub_DllField_00095DEC_temp_r4 {
     u8 pad_0[2912];
-    s32 m_B60;
-    s32 m_B64;
+    s32 m_b60;
+    s32 m_b64;
     u8 pad_B68[20];
-    u8 m_B7C;
+    u8 m_b7c;
 };
 
 #endif

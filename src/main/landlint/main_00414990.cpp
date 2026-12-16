@@ -99,8 +99,8 @@ extern "C" s32 sub_main_00414990(void) {
             sub_main_00102DEC(&data_0068DDF4, &data_005B0870);
             data_0062AC90.m_0 = 1U;
         }
-        data_0062AC90.m_C = sub_main_001003E8(&data_0068DDF4);
+        data_0062AC90.m_c = sub_main_001003E8(&data_0068DDF4);
         data_0062AC90.m_3 = 1U;
     }
-    return data_0062AC90.m_C;
+    return data_0062AC90.m_c;
 }

@@ -50,9 +50,9 @@ extern "C" void sub_DllWazaOboe_000027EC(Unk_sub_DllWazaOboe_000027EC_Arg0 *arg0
         temp_r0_3->m_0->m_4(temp_r0_3);
         arg0->m_20 = 0;
     }
-    temp_r0_4 = arg0->m_2C;
+    temp_r0_4 = arg0->m_2c;
     if (temp_r0_4 != 0) {
         temp_r0_4->m_0->m_18(temp_r0_4);
-        arg0->m_2C = 0;
+        arg0->m_2c = 0;
     }
 }

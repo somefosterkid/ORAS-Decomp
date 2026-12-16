@@ -6,7 +6,7 @@
 
 struct Unk_f_DllSparring_0000F688_Arg1 {
     u8 pad_0[209];
-    u8 m_D1;
+    u8 m_d1;
 };
 
 #endif

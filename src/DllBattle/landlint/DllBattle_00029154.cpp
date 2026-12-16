@@ -51,7 +51,7 @@ extern "C" void sub_DllBattle_00029154(Unk_sub_DllBattle_00029154_Arg0 *arg0) {
         arg0->m_100 = 0;
     }
     sub_DllBattle_000008F0(arg0->m_118);
-    sub_DllBattle_000648E8(&arg0->m_C, arg0->m_4);
+    sub_DllBattle_000648E8(&arg0->m_c, arg0->m_4);
     sub_DllBattle_00000190();
     temp_r0_2 = sub_DllBattle_00000200();
     if (temp_r0_2 != 0) {
@@ -70,7 +70,7 @@ extern "C" void sub_DllBattle_00029154(Unk_sub_DllBattle_00029154_Arg0 *arg0) {
         sub_DllBattle_000008B8(temp_r0_4, 7, 7);
         sub_DllBattle_000008B8(temp_r0_4, 8, 8);
         sub_DllBattle_000008B8(temp_r0_4, 9, 9);
-        temp_r0_5 = arg0->m_4->m_0->m_3C(arg0->m_4);
+        temp_r0_5 = arg0->m_4->m_0->m_3c(arg0->m_4);
         if (temp_r0_5 != 0) {
             temp_r4 = *temp_r0_5 + 0x14C00 + 0x368;
             temp_r6 = sub_DllBattle_00000208(temp_r0_2, 1);

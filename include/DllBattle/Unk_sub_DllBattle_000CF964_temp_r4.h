@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllBattle_000CF964_temp_r4 {
     u8 pad_0[224];
-    u8 *m_E0;
+    u8 *m_e0;
 };
 
 #endif

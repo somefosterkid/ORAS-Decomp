@@ -16,7 +16,7 @@ extern "C" undefined4 sub_DllKawaigariArrange_00003384(Unk_sub_DllKawaigariArran
   undefined4 uVar2;
   
   iVar1 = sub_DllKawaigariArrange_000002B8
-                    (param_1->m_34->m_C->m_4,0,0x13);
+                    (param_1->m_34->m_c->m_4,0,0x13);
   if (!(0 == iVar1)) {
     uVar2 = 6;
     param_1->m_28 = 0;

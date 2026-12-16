@@ -13,14 +13,14 @@ extern "C" void sub_DllSangoZukan_00017FF0(Unk_sub_DllSangoZukan_00017FF0_Arg0 *
     s32 temp_s1;
 
     var_s0 = arg_s0;
-    arg0->m_2C = var_s0;
+    arg0->m_2c = var_s0;
     if (!(var_s0 >= 0.0f)) {
-        arg0->m_2C = 0.0f;
+        arg0->m_2c = 0.0f;
         return;
     }
     temp_s1 = arg0->m_20;
     if (var_s0 > (f32) temp_s1) {
         var_s0 = (f32) temp_s1;
     }
-    arg0->m_2C = var_s0;
+    arg0->m_2c = var_s0;
 }

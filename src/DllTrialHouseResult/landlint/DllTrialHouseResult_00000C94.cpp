@@ -13,7 +13,7 @@ extern "C" s32 sub_DllTrialHouseResult_00001848(...);
 
 
 extern "C" s32 sub_DllTrialHouseResult_00000C94(Unk_sub_DllTrialHouseResult_00000C94_Arg0 *arg0) {
-    if (sub_DllTrialHouseResult_00000268(arg0->m_2C->m_0->m_4, 0, arg0->m_28) == 0) {
+    if (sub_DllTrialHouseResult_00000268(arg0->m_2c->m_0->m_4, 0, arg0->m_28) == 0) {
         return 4;
     }
     return sub_DllTrialHouseResult_00001848(arg0, arg0->m_26);

@@ -16,7 +16,7 @@ extern "C" void sub_main_00491A74(Unk_sub_main_00491A74_Arg0 *arg0, s16 arg1, s8
     Unk_sub_main_00491A74_temp_r0 *temp_r0;
 
     arg0->m_14 = arg1;
-    arg0->m_1E = arg2;
+    arg0->m_1e = arg2;
     if (arg2 != 9) {
         var_r5 = 1;
     } else {
@@ -24,15 +24,15 @@ extern "C" void sub_main_00491A74(Unk_sub_main_00491A74_Arg0 *arg0, s16 arg1, s8
     }
     arg0->m_0->m_40 = var_r5;
     temp_r0 = arg0->m_10;
-    if (temp_r0->m_C == 0) {
+    if (temp_r0->m_c == 0) {
         temp_r0->m_21 = (s8) var_r5;
     } else {
         sub_00126174(0, 0, 0);
     }
     if (var_r5 == 0) {
-        temp_r0_2 = arg0->m_1C;
-        arg0->m_1C = 9U;
-        arg0->m_1D = temp_r0_2;
+        temp_r0_2 = arg0->m_1c;
+        arg0->m_1c = 9U;
+        arg0->m_1d = temp_r0_2;
     }
     arg0->m_30 = 1;
 }

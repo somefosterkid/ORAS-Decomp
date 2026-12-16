@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllSequence_00009CEC_Arg0_C {
     u8 pad_0[650];
-    u8 m_28A;
+    u8 m_28a;
 };
 
 #endif

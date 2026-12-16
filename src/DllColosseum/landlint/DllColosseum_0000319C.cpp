@@ -21,9 +21,9 @@ extern "C" void sub_DllColosseum_0000319C(Unk_sub_DllColosseum_0000319C_Arg0 *ar
     s32 temp_r7_2;
 
     temp_r7 = sub_DllColosseum_000003D8(arg0, 2);
-    sub_DllColosseum_00000400(sub_DllColosseum_000003F8(arg0->m_5C), temp_r7, 0xAA, arg0->m_7C, arg1);
+    sub_DllColosseum_00000400(sub_DllColosseum_000003F8(arg0->m_5c), temp_r7, 0xAA, arg0->m_7c, arg1);
     temp_r7_2 = sub_DllColosseum_000003D8(arg0, 2);
-    sub_DllColosseum_00000400(sub_DllColosseum_000003F8(arg0->m_5C), temp_r7_2, 0xA8, arg0->m_7C, arg1);
+    sub_DllColosseum_00000400(sub_DllColosseum_000003F8(arg0->m_5c), temp_r7_2, 0xA8, arg0->m_7c, arg1);
     sub_DllColosseum_00000270(sub_DllColosseum_00000268(arg0), 2, 0x158, arg2);
     sub_DllColosseum_00000270(sub_DllColosseum_00000268(arg0), 2, 0x159, arg2);
 }

@@ -11,9 +11,9 @@ struct Unk_sub_DllGts_00004C88_Arg0 {
     Unk_sub_DllGts_00004C88_Arg0_10 *m_10;
     Unk_sub_DllGts_00004C88_Arg0_14 *m_14;
     u8 pad_18[200];
-    s8 m_E0;
+    s8 m_e0;
     u8 pad_E1[3];
-    s32 m_E4;
+    s32 m_e4;
 };
 
 #endif

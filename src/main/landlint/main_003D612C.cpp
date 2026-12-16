@@ -13,9 +13,9 @@ extern "C" s32 sub_main_00113548(...);
 extern "C" void sub_main_003D612C(Unk_sub_main_003D612C_Arg0 *arg0, Unk_sub_main_003D612C_Arg1 *arg1) {
     u8 temp_r1;
 
-    arg0->m_0 = arg1->m_1C;
+    arg0->m_0 = arg1->m_1c;
     sub_main_00113548(&arg0->m_4);
-    arg0->m_3C = 0;
+    arg0->m_3c = 0;
     arg0->m_40 = 0;
     arg0->m_41 = 0;
     temp_r1 = arg0->m_0->m_30;
@@ -26,5 +26,5 @@ extern "C" void sub_main_003D612C(Unk_sub_main_003D612C_Arg0 *arg0, Unk_sub_main
     arg0->m_48 = 0;
     arg0->m_58 = 3;
     arg0->m_59 = 0;
-    arg0->m_5A = 1;
+    arg0->m_5a = 1;
 }

@@ -21,8 +21,8 @@ extern "C" void sub_DllField_000A61E0(Unk_sub_DllField_000A61E0_Arg0 *arg0) {
         /* fallthrough */
     case 14:
     case 15:
-        if (((arg0->m_2C - 0xFF00) - 0xFF) == 0) {
-            arg0->m_2C = sub_DllField_00090648(arg0->m_8->m_36C0, 8, arg0->m_C);
+        if (((arg0->m_2c - 0xFF00) - 0xFF) == 0) {
+            arg0->m_2c = sub_DllField_00090648(arg0->m_8->m_36c0, 8, arg0->m_c);
             return;
         }
     default:

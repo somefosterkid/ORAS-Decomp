@@ -6,7 +6,7 @@ void Unk_DllField_FlagHolder::f_DllField_00012014() {
     if (o) {
         o->m_28 = 1;
         o->m_flags->m_19 = 0;
-        o->m_flags->m_1A = 0;
+        o->m_flags->m_1a = 0;
     }
 }
 

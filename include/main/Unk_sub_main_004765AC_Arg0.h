@@ -6,11 +6,11 @@
 
 struct Unk_sub_main_004765AC_Arg0 {
     u8 pad_0[468];
-    s32 m_1D4;
+    s32 m_1d4;
     u8 pad_1D8[256];
-    f32 m_2D8;
-    f32 m_2DC;
-    s8 m_2E0;
+    f32 m_2d8;
+    f32 m_2dc;
+    s8 m_2e0;
 };
 
 #endif

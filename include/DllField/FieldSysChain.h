@@ -3,20 +3,20 @@
 
 #include "types.h"
 
-// The chain code.bin:003FE92C() -> m_0C -> m_1C -> m_0 reaches the big field work area
+// The chain code.bin:003FE92C() -> m_0c -> m_1c -> m_0 reaches the big field work area
 // (names and sizes are guesses; only the used offsets are the game's).
 class FieldWork {
 public:
     u8 m_unk00[0xE80];
-    u32 m_E80;
+    u32 m_e80;
     u8 m_unkE84[0x129A0 - 0xE84];
-    u32 m_129A0;
+    u32 m_129a0;
     u8 m_unk129A4[0x1BEB4 - 0x129A4];
-    u32 m_1BEB4;
+    u32 m_1beb4;
     u8 m_unk1BEB8[0x1C8D4 - 0x1BEB8];
-    u32 m_1C8D4;
+    u32 m_1c8d4;
     u8 m_unk1C8D8[0x1FFF8 - 0x1C8D8];
-    u32 m_1FFF8;
+    u32 m_1fff8;
 };
 
 class FieldSysSub1C {
@@ -30,17 +30,17 @@ public:
 class FieldMgrAA0 {
 public:
     u8 m_unk00[0xE8];
-    u8 m_E8;
+    u8 m_e8;
     u8 m_unkE9[0x34C - 0xE9];
-    u32 m_34C;
+    u32 m_34c;
 };
 
 class FieldMgr100 {
 public:
     u8 m_unk00[0xAA0];
-    FieldMgrAA0* m_AA0;
+    FieldMgrAA0* m_aa0;
     u8 m_unkAA4[0xBC0 - 0xAA4];
-    void* m_BC0;
+    void* m_bc0;
 };
 
 class FieldMgr48 {
@@ -50,13 +50,13 @@ public:
     u8 m_unk104[0x170 - 0x104];
     void* m_170;
     u8 m_unk174[0x19C - 0x174];
-    void* m_19C;
+    void* m_19c;
 };
 
 class FieldSysMgr {
 public:
     u8 m_unk00[0x1C];
-    FieldSysSub1C* m_1C;
+    FieldSysSub1C* m_1c;
     u8 m_unk20[0x20];
     void* m_40;
     u8 m_unk44[4];
@@ -66,7 +66,7 @@ public:
 class FieldSysGlobal {
 public:
     u8 m_unk00[0xC];
-    FieldSysMgr* m_0C;
+    FieldSysMgr* m_0c;
 };
 
 #endif

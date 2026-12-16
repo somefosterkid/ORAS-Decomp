@@ -6,10 +6,10 @@
 
 struct Unk_sub_DllUSSecretBase_00005768_temp_r0_0 {
     u8 pad_0[200];
-    s32 (*m_C8)(u8 **, u32);
+    s32 (*m_c8)(u8 **, u32);
     u8 pad_CC[44];
-    s32 (*m_F8)(u8 **, u32);
-    s32 (*m_FC)(u8 **, u32);
+    s32 (*m_f8)(u8 **, u32);
+    s32 (*m_fc)(u8 **, u32);
 };
 
 #endif

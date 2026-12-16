@@ -22,10 +22,10 @@ extern "C" void sub_DllSequence_0000DF00(Unk_sub_DllSequence_0000DF00_Arg0 *arg0
             temp_r0->m_0->m_4(temp_r0);
             arg0->m_40 = 0;
         }
-        temp_r0_2 = arg0->m_3C;
+        temp_r0_2 = arg0->m_3c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);
-            arg0->m_3C = 0;
+            arg0->m_3c = 0;
         }
         if (arg0->m_44 != 0) {
             sub_DllSequence_00000280();

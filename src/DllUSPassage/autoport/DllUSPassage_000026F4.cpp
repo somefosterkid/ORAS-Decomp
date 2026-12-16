@@ -18,7 +18,7 @@ extern "C" void sub_DllUSPassage_000026F4(Unk_sub_DllUSPassage_000026F4_Arg0 *pa
   
   uVar1 = param_1->m_4;
   uVar2 = param_1->m_8;
-  uVar3 = param_1->m_C;
+  uVar3 = param_1->m_c;
   param_2[1] = 0;
   *param_2 = 0x3f800000;
   param_2[2] = 0;

@@ -7,8 +7,8 @@
 // stores a and b and clears the state that goes with them
 //! DllBattle:0x00013244 f_DllBattle_00013244
 void Unk_DllBattle_00013244::f_DllBattle_00013244(u32 a, u32 b) {
-    m_A4 = a;
-    m_A8 = b;
+    m_a4 = a;
+    m_a8 = b;
     if (a == 0) {
         m_hasA4 = false;
     } else {
@@ -16,10 +16,10 @@ void Unk_DllBattle_00013244::f_DllBattle_00013244(u32 a, u32 b) {
         m_84 = false;
     }
     m_88 = 0;
-    m_8C = 0.0f;
+    m_8c = 0.0f;
     m_90 = 0.0f;
     m_94 = 0.0f;
     m_98 = 0.0f;
-    m_9C = 0.0f;
-    m_A0 = 0.0f;
+    m_9c = 0.0f;
+    m_a0 = 0.0f;
 }

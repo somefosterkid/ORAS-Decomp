@@ -2,8 +2,8 @@
 
 //! 0x002F85C4 _ZN24Unk_main_vtable_005DB6D4D1Ev
 Unk_main_vtable_005DB6D4::~Unk_main_vtable_005DB6D4() {
-    if (m_C) {
-        sub_0050B314(1, &m_C);
+    if (m_c) {
+        sub_0050B314(1, &m_c);
     }
     if (m_8) {
         sub_0050B314(1, &m_8);

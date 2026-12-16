@@ -14,10 +14,10 @@ extern "C" bool sub_main_003F6058(Unk_sub_main_003F6058_Arg0 *param_1)
 {
   int iVar1;
   
-  sub_main_0019C648(param_1->m_36BC);
-  iVar1 = sub_main_0019C650(param_1->m_36BC);
+  sub_main_0019C648(param_1->m_36bc);
+  iVar1 = sub_main_0019C650(param_1->m_36bc);
   if (iVar1 != 0) {
-    param_1->m_36B0 = param_1->m_36B0 | 0x40;
+    param_1->m_36b0 = param_1->m_36b0 | 0x40;
   }
   return iVar1 != 0;
 }

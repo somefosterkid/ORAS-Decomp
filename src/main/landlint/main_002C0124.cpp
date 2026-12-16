@@ -12,8 +12,8 @@ extern "C" s32 sub_main_002BD6FC(...);
 
 
 extern "C" void sub_main_002C0124(Unk_sub_main_002C0124_Arg0 *arg0, Unk_sub_main_002C0124_Arg1 *arg1) {
-    if (!((arg1->m_0 != 9) || (arg0->m_294D != 1))) {
-        sub_main_002BD6FC(arg0->m_1184, &arg1->m_C, arg1->m_A);
+    if (!((arg1->m_0 != 9) || (arg0->m_294d != 1))) {
+        sub_main_002BD6FC(arg0->m_1184, &arg1->m_c, arg1->m_a);
     } else {
         sub_main_002BBD74(arg0);
     }

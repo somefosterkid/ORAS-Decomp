@@ -9,11 +9,11 @@
 
 struct Unk_sub_DllContest_0000DE34_Arg0 {
     u8 pad_0[12];
-    Unk_sub_DllContest_0000DE34_temp_r0 *m_C;
+    Unk_sub_DllContest_0000DE34_temp_r0 *m_c;
     u8 pad_10[20];
     s32 m_24;
     s32 m_28;
-    s32 m_2C;
+    s32 m_2c;
     u8 pad_30[20];
     Unk_sub_DllContest_0000DE34_temp_r0_3 *m_44;
     Unk_sub_DllContest_0000DE34_temp_r0_4 *m_48;

@@ -9,7 +9,7 @@
 
 struct Unk_sub_DllFieldEventSecretBaseMyBasePc_00000C80_Arg0 {
     u8 pad_0[12];
-    Unk_sub_DllFieldEventSecretBaseMyBasePc_00000C80_temp_r0_3 *m_C;
+    Unk_sub_DllFieldEventSecretBaseMyBasePc_00000C80_temp_r0_3 *m_c;
     Unk_sub_DllFieldEventSecretBaseMyBasePc_00000C80_temp_r0_2 *m_10;
     Unk_sub_DllFieldEventSecretBaseMyBasePc_00000C80_temp_r0 *m_14;
 };

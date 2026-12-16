@@ -6,7 +6,7 @@
 
 struct Unk_f_DllTrialDownload_00002DDC_Arg0 {
     u8 pad_0[92];
-    u8 m_5C;
+    u8 m_5c;
 };
 
 #endif

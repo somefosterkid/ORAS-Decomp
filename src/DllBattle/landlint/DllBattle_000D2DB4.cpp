@@ -11,8 +11,8 @@ extern "C" s32 sub_DllBattle_000D1410(...);
 
 
 extern "C" s32 sub_DllBattle_000D2DB4(Unk_sub_DllBattle_000D2DB4_Arg0 *arg0, s32 arg1) {
-    if (arg0->m_C == 0) {
+    if (arg0->m_c == 0) {
         return arg1 & 1;
     }
-    return sub_DllBattle_000D1410(arg0->m_C, sub_DllBattle_0004E4F8());
+    return sub_DllBattle_000D1410(arg0->m_c, sub_DllBattle_0004E4F8());
 }

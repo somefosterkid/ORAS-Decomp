@@ -6,9 +6,9 @@
 
 struct Unk_f_DllSequence_00007764_Arg0 {
     u8 pad_0[12];
-    u8 *m_C;
+    u8 *m_c;
     u8 pad_10[12];
-    u32 m_1C;
+    u32 m_1c;
     u32 m_20;
 };
 

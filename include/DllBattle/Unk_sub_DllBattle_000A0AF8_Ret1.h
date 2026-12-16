@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllBattle_000A0AF8_Ret1 {
     u8 pad_0[28];
-    Unk_sub_DllBattle_000A0AF8_Ret1_1C *m_1C;
+    Unk_sub_DllBattle_000A0AF8_Ret1_1C *m_1c;
 };
 
 #endif

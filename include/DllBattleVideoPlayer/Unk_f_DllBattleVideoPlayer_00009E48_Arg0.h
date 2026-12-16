@@ -7,7 +7,7 @@
 struct Unk_f_DllBattleVideoPlayer_00009E48_Arg0 {
     u8 pad_0[40];
     u32 m_28;
-    u8 m_2C;
+    u8 m_2c;
 };
 
 #endif

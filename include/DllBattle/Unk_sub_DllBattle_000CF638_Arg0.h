@@ -9,9 +9,9 @@
 struct Unk_sub_DllBattle_000CF638_Arg0 {
     Unk_sub_DllBattle_000CF638_Arg0_0 *m_0;
     u8 pad_4[74];
-    s8 m_4E;
+    s8 m_4e;
     u8 pad_4F[165];
-    Unk_sub_DllBattle_000CF638_temp_r0 *m_F4;
+    Unk_sub_DllBattle_000CF638_temp_r0 *m_f4;
 };
 
 #endif

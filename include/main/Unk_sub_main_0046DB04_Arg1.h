@@ -8,9 +8,9 @@
 
 struct Unk_sub_main_0046DB04_Arg1 {
     u8 pad_0[28];
-    Unk_sub_main_0046DB04_temp_r5 *m_1C;
+    Unk_sub_main_0046DB04_temp_r5 *m_1c;
     u8 pad_20[12];
-    Unk_sub_main_0046DB04_Arg1_2C *m_2C;
+    Unk_sub_main_0046DB04_Arg1_2C *m_2c;
 };
 
 #endif

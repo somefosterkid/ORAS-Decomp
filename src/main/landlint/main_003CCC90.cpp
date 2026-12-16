@@ -16,7 +16,7 @@ extern "C" void sub_main_003CCC90(Unk_sub_main_003CCC90_Arg0 *arg0, s32 arg1) {
     if (sub_main_004EA060(arg0->m_4) != 0) {
         temp_r0 = (arg0->m_14 + 1);
         arg0->m_14 = temp_r0;
-        if ((u32) arg0->m_C <= temp_r0) {
+        if ((u32) arg0->m_c <= temp_r0) {
             arg0->m_14 = 0U;
             sub_main_0019C320(arg0, arg1);
         }

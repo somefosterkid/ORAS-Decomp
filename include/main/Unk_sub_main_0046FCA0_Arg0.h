@@ -11,7 +11,7 @@ struct Unk_sub_main_0046FCA0_Arg0 {
     u8 pad_24[797];
     u8 m_341;
     u8 pad_342[10];
-    s32 m_34C;
+    s32 m_34c;
     s8 m_350;
     u8 pad_351[215];
     s32 m_428;

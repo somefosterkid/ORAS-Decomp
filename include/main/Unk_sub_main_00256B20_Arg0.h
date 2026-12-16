@@ -9,7 +9,7 @@ struct Unk_sub_main_00256B20_Arg0 {
     u8 pad_0[104];
     s8 m_68;
     u8 pad_69[391];
-    u8 m_1F0;
+    u8 m_1f0;
     u8 pad_1F1[83];
     Unk_sub_main_00256B20_temp_r0 *m_244;
 };

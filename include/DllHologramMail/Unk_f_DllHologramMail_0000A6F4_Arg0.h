@@ -6,7 +6,7 @@
 
 struct Unk_f_DllHologramMail_0000A6F4_Arg0 {
     u8 pad_0[43];
-    u8 m_2B;
+    u8 m_2b;
     u8 pad_2C[280];
     u8 m_144;
 };

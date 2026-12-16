@@ -6,7 +6,7 @@
 
 struct Unk_f_DllContest_00012D34_Arg0 {
     u8 pad_0[3280];
-    u8 *m_CD0;
+    u8 *m_cd0;
 };
 
 #endif

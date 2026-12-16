@@ -21,10 +21,10 @@ extern "C" s32 sub_main_003442D4(Unk_sub_main_003442D4_Arg0 *arg0) {
         temp_r0->m_0->m_20(temp_r0);
         arg0->m_24 = 0;
     }
-    temp_r0_2 = arg0->m_12C;
+    temp_r0_2 = arg0->m_12c;
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
-        arg0->m_12C = 0;
+        arg0->m_12c = 0;
     }
     sub_main_003AA244(arg0->m_20);
     return 1;

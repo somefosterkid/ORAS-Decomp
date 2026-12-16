@@ -11,10 +11,10 @@ extern "C" int sub_DllColosseum_00000530(...);
 extern "C" int sub_DllColosseum_00000538(...);
 extern "C" void sub_DllColosseum_00004938(Unk_sub_DllColosseum_00004938_Arg0 *param_1)
 {
-  sub_DllColosseum_00000530(param_1->m_5C,param_1->m_58,0);
-  sub_DllColosseum_00000530(param_1->m_5C,param_1->m_58,1);
-  sub_DllColosseum_00000530(param_1->m_5C,param_1->m_58,2);
-  sub_DllColosseum_00000530(param_1->m_5C,param_1->m_58,3);
+  sub_DllColosseum_00000530(param_1->m_5c,param_1->m_58,0);
+  sub_DllColosseum_00000530(param_1->m_5c,param_1->m_58,1);
+  sub_DllColosseum_00000530(param_1->m_5c,param_1->m_58,2);
+  sub_DllColosseum_00000530(param_1->m_5c,param_1->m_58,3);
   if (param_1->m_84 != 0) {
     sub_DllColosseum_00000538(param_1->m_84,1);
     return;

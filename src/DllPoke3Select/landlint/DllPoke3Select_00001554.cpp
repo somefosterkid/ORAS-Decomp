@@ -13,15 +13,15 @@ extern "C" s32 sub_DllPoke3Select_000002F4(...);
 extern "C" void sub_DllPoke3Select_00001554(Unk_sub_DllPoke3Select_00001554_Arg0 *arg0) {
     u8 temp_r1;
 
-    temp_r1 = arg0->m_BC;
+    temp_r1 = arg0->m_bc;
     if (temp_r1 == 4) {
-        arg0->m_BC = 5U;
+        arg0->m_bc = 5U;
         return;
     }
     if (temp_r1 != 7) {
         sub_DllPoke3Select_000001D4(0, 0, 0);
         return;
     }
-    arg0->m_BC = 1U;
-    sub_DllPoke3Select_000002F4(arg0->m_5C, 0, 7, 1);
+    arg0->m_bc = 1U;
+    sub_DllPoke3Select_000002F4(arg0->m_5c, 0, 7, 1);
 }

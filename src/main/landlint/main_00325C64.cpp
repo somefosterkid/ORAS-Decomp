@@ -12,9 +12,9 @@ extern "C" Unk_sub_main_00325C64_Arg0 *sub_main_00325C64(Unk_sub_main_00325C64_A
     arg0->m_0 = 0;
     arg0->m_4 = 0;
     arg0->m_8 = 0;
-    arg0->m_A = 0;
-    arg0->m_C = 0;
-    arg0->m_E = 0;
+    arg0->m_a = 0;
+    arg0->m_c = 0;
+    arg0->m_e = 0;
     arg0->m_10 = (s32) ((arg0->m_10 & ~0xF00 & ~0x7F) | 0xE90);
     sub_main_00325A64(arg0);
     return arg0;

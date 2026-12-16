@@ -8,7 +8,7 @@ struct Unk_sub_001749FC_Arg0 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
 };
 
 #endif

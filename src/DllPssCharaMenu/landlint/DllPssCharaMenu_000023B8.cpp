@@ -38,10 +38,10 @@ extern "C" void sub_DllPssCharaMenu_000023B8(Unk_sub_DllPssCharaMenu_000023B8_Ar
         }
     }
     sub_DllPssCharaMenu_00002544(arg0);
-    temp_r0_3 = arg0->m_C;
+    temp_r0_3 = arg0->m_c;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_18(temp_r0_3);
-        arg0->m_C = 0;
+        arg0->m_c = 0;
     }
     sub_DllPssCharaMenu_00000480(&arg0->m_10);
 }

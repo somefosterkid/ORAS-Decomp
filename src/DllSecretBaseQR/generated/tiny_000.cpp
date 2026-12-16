@@ -59,8 +59,8 @@ u32 f_DllSecretBaseQR_0000166C(Unk_f_DllSecretBaseQR_0000166C_Arg0 *a0)
     if (a0->m_59 != 0x14) {
         return 1;
     }
-    if (a0->m_B8 == 0) {
-        a0->m_B8 = (u8)1;
+    if (a0->m_b8 == 0) {
+        a0->m_b8 = (u8)1;
     }
     return 0;
 }
@@ -68,10 +68,10 @@ u32 f_DllSecretBaseQR_0000166C(Unk_f_DllSecretBaseQR_0000166C_Arg0 *a0)
 //! DllSecretBaseQR:0x00002C70 f_DllSecretBaseQR_00002C70
 u32 f_DllSecretBaseQR_00002C70(Unk_f_DllSecretBaseQR_00002C70_Arg0 *a0)
 {
-    if (a0->m_C0 == 0) {
-        return a0->m_B9;
+    if (a0->m_c0 == 0) {
+        return a0->m_b9;
     }
-    return (a0->m_C0 == 1 ? a0->m_BA : 0x13);
+    return (a0->m_c0 == 1 ? a0->m_ba : 0x13);
 }
 
 //! DllSecretBaseQR:0x00002CE8 f_DllSecretBaseQR_00002CE8
@@ -80,8 +80,8 @@ u32 f_DllSecretBaseQR_00002CE8(Unk_f_DllSecretBaseQR_00002CE8_Arg0 *a0, u32 a1)
     if (a1 != 1) {
         return 1;
     }
-    if (a0->m_B8 == 0) {
-        a0->m_B8 = (u8)2;
+    if (a0->m_b8 == 0) {
+        a0->m_b8 = (u8)2;
     }
     return 0;
 }
@@ -89,8 +89,8 @@ u32 f_DllSecretBaseQR_00002CE8(Unk_f_DllSecretBaseQR_00002CE8_Arg0 *a0, u32 a1)
 //! DllSecretBaseQR:0x00003040 f_DllSecretBaseQR_00003040
 u32 f_DllSecretBaseQR_00003040(Unk_f_DllSecretBaseQR_00003040_Arg0 *a0)
 {
-    a0->m_C4 = 9;
-    a0->m_C8 = (u8)0x16;
+    a0->m_c4 = 9;
+    a0->m_c8 = (u8)0x16;
     return 0x14;
 }
 

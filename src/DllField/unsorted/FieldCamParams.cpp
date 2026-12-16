@@ -7,14 +7,14 @@ extern void sub_003C18BC(Unk_FieldCamParams* self, f32 v);
 // 38B30 (store/test order) and 397C8 (game copies the vec4 with vldmia/vstmia, ours ldm/stm) do not match.
 //! DllField:0x00038ED0 f_DllField_00038ED0
 void Unk_FieldCamParams::f_DllField_00038ED0() {
-    if (m_1D8) {
-        sub_003C18BC(this, m_1DC);
+    if (m_1d8) {
+        sub_003C18BC(this, m_1dc);
     }
 }
 
 //! DllField:0x00038B48 f_DllField_00038B48
 void Unk_FieldCamParams::f_DllField_00038B48() {
-    if (m_1D8) {
+    if (m_1d8) {
         sub_003C18BC(this, 0.0f);
     }
 }

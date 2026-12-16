@@ -40,29 +40,29 @@ extern "C" void sub_main_00346AE0(Unk_sub_main_00346AE0_Arg0 *arg0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
         arg0->m_200 = 0;
     }
-    temp_r0_3 = arg0->m_1FC;
+    temp_r0_3 = arg0->m_1fc;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
-        arg0->m_1FC = 0;
+        arg0->m_1fc = 0;
     }
-    temp_r0_4 = arg0->m_1F8;
+    temp_r0_4 = arg0->m_1f8;
     if (temp_r0_4 != 0) {
         temp_r0_4->m_0->m_4(temp_r0_4);
-        arg0->m_1F8 = 0;
+        arg0->m_1f8 = 0;
     }
-    temp_r0_5 = arg0->m_1F0;
+    temp_r0_5 = arg0->m_1f0;
     if (temp_r0_5 != 0) {
         temp_r0_5->m_0->m_4(temp_r0_5);
-        arg0->m_1F0 = 0;
+        arg0->m_1f0 = 0;
     }
-    temp_r0_6 = arg0->m_1F4;
+    temp_r0_6 = arg0->m_1f4;
     if (temp_r0_6 != 0) {
         temp_r0_6->m_0->m_4(temp_r0_6);
-        arg0->m_1F4 = 0;
+        arg0->m_1f4 = 0;
     }
-    if (arg0->m_1EC != 0) {
+    if (arg0->m_1ec != 0) {
         sub_main_00453470();
         _ZdlPv();
-        arg0->m_1EC = 0;
+        arg0->m_1ec = 0;
     }
 }

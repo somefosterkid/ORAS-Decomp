@@ -8,9 +8,9 @@ struct Unk_sub_003AB610_Arg0 {
     u8 pad_0[8];
     u8 m_8;
     u8 pad_9[1];
-    u8 m_A;
+    u8 m_a;
     u8 pad_B[1];
-    u32 m_C;
+    u32 m_c;
 };
 
 #endif

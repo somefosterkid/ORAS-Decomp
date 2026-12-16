@@ -10,7 +10,7 @@ struct Unk_sub_DllBattle_000814A4_Arg1 {
     u8 pad_0[4];
     Unk_sub_DllBattle_000814A4_temp_r4 *m_4;
     s32 m_8;
-    s32 m_C;
+    s32 m_c;
     Unk_sub_DllBattle_000814A4_Arg1_10 *m_10;
 };
 

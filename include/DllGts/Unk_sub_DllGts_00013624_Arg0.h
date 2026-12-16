@@ -6,9 +6,9 @@
 
 struct Unk_sub_DllGts_00013624_Arg0 {
     u8 pad_0[188];
-    s32 m_BC;
+    s32 m_bc;
     u8 pad_C0[4];
-    s32 m_C4;
+    s32 m_c4;
 };
 
 #endif

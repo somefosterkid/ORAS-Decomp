@@ -13,7 +13,7 @@ extern "C" Unk_sub_main_00336B44_Arg0 *sub_main_00336B44(Unk_sub_main_00336B44_A
     arg0->m_10 = 0;
     arg0->m_14 = 0.0f;
     arg0->m_18 = 1.0f;
-    arg0->m_1C = 0;
-    arg0->m_1D = 0;
+    arg0->m_1c = 0;
+    arg0->m_1d = 0;
     return arg0;
 }

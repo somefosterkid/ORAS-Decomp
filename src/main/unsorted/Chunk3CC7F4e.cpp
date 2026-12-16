@@ -26,7 +26,7 @@ void sub_003EE0D0(Unk_ScaleHalf* p, f32 a, f32 b) {
 void sub_003EE7DC(Unk_ScaleHalf2* p, f32 a, f32 b) {
     p->m_00 = a;
     p->m_04 = b;
-    p->m_1C = a * 0.5f;
+    p->m_1c = a * 0.5f;
     p->m_20 = -1.0f;
 }
 
@@ -51,12 +51,12 @@ u32 sub_003F2760(void* a, void* b) {
 
 //! 0x003F2388 sub_003F2388
 void sub_003F2388(Unk_Vec3Pair* p, u32 index) {
-    p->m_34 = p->m_1C;
-    sub_003F1840(index, &p->m_1C);
+    p->m_34 = p->m_1c;
+    sub_003F1840(index, &p->m_1c);
 }
 
 //! 0x003F23B0 sub_003F23B0
 void sub_003F23B0(Unk_Vec3Pair* p, const Vec3* v) {
-    p->m_34 = p->m_1C;
-    p->m_1C = *v;
+    p->m_34 = p->m_1c;
+    p->m_1c = *v;
 }

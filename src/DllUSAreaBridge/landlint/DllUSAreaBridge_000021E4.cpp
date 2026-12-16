@@ -13,10 +13,10 @@ extern "C" void sub_DllUSAreaBridge_000021E4(Unk_sub_DllUSAreaBridge_000021E4_Ar
     Unk_sub_DllUSAreaBridge_000021E4_temp_r0 *temp_r0;
     Unk_sub_DllUSAreaBridge_000021E4_temp_r0 *temp_r0_2;
 
-    temp_r0 = arg0->m_C;
+    temp_r0 = arg0->m_c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_14(temp_r0);
-        temp_r0_2 = arg0->m_C;
+        temp_r0_2 = arg0->m_c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);
         }

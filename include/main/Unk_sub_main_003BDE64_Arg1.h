@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_003BDE64_Arg1 {
     u8 pad_0[140];
-    f32 m_8C;
+    f32 m_8c;
     u8 pad_90[8];
     f32 m_98;
 };

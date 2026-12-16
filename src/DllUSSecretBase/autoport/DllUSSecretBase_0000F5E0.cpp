@@ -20,17 +20,17 @@ extern "C" undefined4 sub_DllUSSecretBase_0000F5E0(Unk_sub_DllUSSecretBase_0000F
   uint uVar2;
   undefined4 uStack_10;
   
-  if ((((param_1->m_3A <= param_3) &&
-       (param_3 < (uint)param_1->m_3A + (uint)param_1->m_3E)) &&
-      (param_1->m_3C <= param_4)) &&
-     (param_4 < (uint)param_1->m_40 + (uint)param_1->m_3C)) {
-    uStack_10 = param_5->m_C;
+  if ((((param_1->m_3a <= param_3) &&
+       (param_3 < (uint)param_1->m_3a + (uint)param_1->m_3e)) &&
+      (param_1->m_3c <= param_4)) &&
+     (param_4 < (uint)param_1->m_40 + (uint)param_1->m_3c)) {
+    uStack_10 = param_5->m_c;
     sub_DllUSSecretBase_000008D0(0x20,&uStack_10);
     uVar1 = sub_DllUSSecretBase_000008D8(uStack_10);
     uVar2 = sub_DllUSSecretBase_000008E0(0x20);
     sub_DllUSSecretBase_000008C8(uVar2 | uVar1,&uStack_10);
     sub_DllUSSecretBase_00000900(4,&uStack_10);
-    param_5->m_C = uStack_10;
+    param_5->m_c = uStack_10;
     return 1;
   }
   return 0;

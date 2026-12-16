@@ -13,7 +13,7 @@ extern "C" void sub_DllField_000DA5AC(Unk_sub_DllField_000DA5AC_Arg0 *param_1, u
 {
   undefined4 uVar1;
   
-  if (param_1->m_B8 != 0) {
+  if (param_1->m_b8 != 0) {
     uVar1 = sub_DllField_00005A78();
     sub_DllField_00005A80(param_2,uVar1);
     return;

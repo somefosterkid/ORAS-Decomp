@@ -27,13 +27,13 @@ extern "C" s32 sub_DllBattleMatch_00004A7C(Unk_sub_DllBattleMatch_00004A7C_Arg0 
     temp_r4 = arg0->m_24;
     sub_DllBattleMatch_000003DC();
     if (sub_DllBattleMatch_00000514() != 0) {
-        temp_r4->m_C->m_D = 1;
+        temp_r4->m_c->m_d = 1;
         sub_DllBattleMatch_000003DC();
         sub_DllBattleMatch_0000051C();
     } else {
         sub_DllBattleMatch_000003DC();
         if (sub_DllBattleMatch_00000524() != 0) {
-            temp_r4->m_C->m_C = 1;
+            temp_r4->m_c->m_c = 1;
             sub_DllBattleMatch_000003DC();
             sub_DllBattleMatch_0000051C();
         }

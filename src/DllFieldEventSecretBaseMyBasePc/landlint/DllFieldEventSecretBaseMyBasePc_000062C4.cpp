@@ -42,7 +42,7 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_000062C4(Unk_sub_DllFieldEve
 
     temp_r0 = arg0->m_18;
     if (temp_r0 != 0) {
-        temp_r0->m_0->m_C(temp_r0);
+        temp_r0->m_0->m_c(temp_r0);
         temp_r0_2 = arg0->m_18;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);
@@ -54,10 +54,10 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_000062C4(Unk_sub_DllFieldEve
         temp_r0_3->m_0->m_4(temp_r0_3);
         arg0->m_64 = 0;
     }
-    temp_r0_4 = arg0->m_5C;
+    temp_r0_4 = arg0->m_5c;
     if (temp_r0_4 != 0) {
         temp_r0_4->m_0->m_4(temp_r0_4);
-        arg0->m_5C = 0;
+        arg0->m_5c = 0;
     }
     temp_r0_5 = arg0->m_58;
     if (temp_r0_5 != 0) {
@@ -74,10 +74,10 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_000062C4(Unk_sub_DllFieldEve
         temp_r0_6->m_0->m_4(temp_r0_6);
         arg0->m_50 = 0;
     }
-    temp_r0_7 = arg0->m_4C;
+    temp_r0_7 = arg0->m_4c;
     if (temp_r0_7 != 0) {
         temp_r0_7->m_0->m_4(temp_r0_7);
-        arg0->m_4C = 0;
+        arg0->m_4c = 0;
     }
     temp_r0_8 = arg0->m_48;
     if (temp_r0_8 != 0) {
@@ -86,7 +86,7 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_000062C4(Unk_sub_DllFieldEve
     }
     temp_r0_9 = arg0->m_80;
     arg0->m_78 = 0;
-    arg0->m_7C = 0;
+    arg0->m_7c = 0;
     if (temp_r0_9 != 0) {
         temp_r0_9->m_0->m_4(temp_r0_9);
         arg0->m_80 = 0;

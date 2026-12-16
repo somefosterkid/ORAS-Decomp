@@ -9,8 +9,8 @@
 
 struct Unk_sub_main_004C7774_Arg0 {
     u8 pad_0[28];
-    u8 m_1C;
-    u8 m_1D;
+    u8 m_1c;
+    u8 m_1d;
     u8 pad_1E[18];
     Unk_sub_main_004C7774_var_r0 *m_30;
     Unk_sub_main_004C7774_var_r0 *m_34;

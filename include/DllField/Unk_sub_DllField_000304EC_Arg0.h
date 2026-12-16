@@ -11,7 +11,7 @@ struct Unk_sub_DllField_000304EC_Arg0 {
     s32 m_30;
     s32 m_34;
     s32 m_38;
-    s32 m_3C;
+    s32 m_3c;
 };
 
 #endif

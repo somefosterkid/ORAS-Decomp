@@ -14,13 +14,13 @@ extern "C" s32 _ZdlPv(...);
 extern "C" void sub_DllSequence_00012BC8(Unk_sub_DllSequence_00012BC8_Arg0 *arg0) {
     Unk_sub_DllSequence_00012BC8_temp_r0 *temp_r0;
 
-    if (arg0->m_C->m_170 != 0) {
+    if (arg0->m_c->m_170 != 0) {
         _ZdlPv();
-        arg0->m_C->m_170 = 0;
+        arg0->m_c->m_170 = 0;
     }
-    temp_r0 = arg0->m_C->m_174;
+    temp_r0 = arg0->m_c->m_174;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
-        arg0->m_C->m_174 = 0;
+        arg0->m_c->m_174 = 0;
     }
 }

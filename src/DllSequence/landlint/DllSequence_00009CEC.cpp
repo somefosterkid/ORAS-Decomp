@@ -12,10 +12,10 @@ extern "C" s32 sub_DllSequence_00009B24(...);
 
 
 extern "C" void sub_DllSequence_00009CEC(Unk_sub_DllSequence_00009CEC_Arg0 *arg0) {
-    if (arg0->m_C->m_28A != 0) {
+    if (arg0->m_c->m_28a != 0) {
         sub_DllSequence_00000220(0, 0, 0);
         return;
     }
     sub_DllSequence_00009B24(arg0);
-    arg0->m_C->m_28A = 1;
+    arg0->m_c->m_28a = 1;
 }

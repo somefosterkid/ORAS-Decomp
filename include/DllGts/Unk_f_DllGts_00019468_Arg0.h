@@ -7,13 +7,13 @@
 struct Unk_f_DllGts_00019468_Arg0 {
     u8 pad_0[88];
     u32 m_58;
-    u32 m_5C;
+    u32 m_5c;
     u8 pad_60[44];
-    u8 m_8C;
+    u8 m_8c;
     u8 pad_8D[15];
-    u32 m_9C;
+    u32 m_9c;
     u8 pad_A0[40];
-    u32 m_C8;
+    u32 m_c8;
 };
 
 #endif

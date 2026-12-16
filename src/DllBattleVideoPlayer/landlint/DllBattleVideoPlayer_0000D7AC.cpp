@@ -31,10 +31,10 @@ extern "C" void sub_DllBattleVideoPlayer_0000D7AC(Unk_sub_DllBattleVideoPlayer_0
 
     temp_r0 = arg0->m_24;
     if (temp_r0 != 0) {
-        temp_r5 = temp_r0->m_4F8;
+        temp_r5 = temp_r0->m_4f8;
         if (temp_r5 != 0) {
             temp_r4 = temp_r5->m_0;
-            if (temp_r4->m_C != 1) {
+            if (temp_r4->m_c != 1) {
                 sub_DllBattleVideoPlayer_00000A48(temp_r4->m_8, temp_r4->m_4, 1);
                 temp_r4->m_18->m_0->m_24(temp_r4->m_18);
                 sub_DllBattleVideoPlayer_00000A48(temp_r4->m_8, temp_r4->m_4, 0);
@@ -47,7 +47,7 @@ extern "C" void sub_DllBattleVideoPlayer_0000D7AC(Unk_sub_DllBattleVideoPlayer_0
                     }
                 }
             }
-            if (temp_r5->m_C != 0) {
+            if (temp_r5->m_c != 0) {
                 sub_DllBattleVideoPlayer_00000A68();
             }
             if (temp_r5->m_10 != 0) {

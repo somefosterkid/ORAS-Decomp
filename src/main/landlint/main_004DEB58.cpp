@@ -19,10 +19,10 @@ extern "C" void sub_main_004DEB58(Unk_sub_main_004DEB58_Arg0 *param_1, undefined
   }
   uVar1 = param_1->m_20;
   uVar2 = param_1->m_24;
-  *param_2 = param_1->m_1C;
+  *param_2 = param_1->m_1c;
   param_2[1] = uVar1;
   param_2[2] = uVar2;
-  if (param_1->m_E8 == 1) {
+  if (param_1->m_e8 == 1) {
     sub_main_003EF460(param_1,auStack_30);
     sub_main_00195BC0(param_2,auStack_30, param_2);
   }

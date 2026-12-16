@@ -11,5 +11,5 @@ extern "C" void sub_main_0017792C(Unk_sub_main_0017792C_Arg0 *arg0) {
     arg0->m_0 = 0.0f;
     arg0->m_4 = 0.0f;
     arg0->m_8 = 0;
-    arg0->m_C = 0;
+    arg0->m_c = 0;
 }

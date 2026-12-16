@@ -6,7 +6,7 @@
 
 struct Unk_f_DllTownmap_00003410_Arg0 {
     u8 pad_0[92];
-    u32 m_5C;
+    u32 m_5c;
 };
 
 #endif

@@ -10,7 +10,7 @@ struct Unk_sub_main_002A3880_Arg0 {
     s8 m_4;
     u8 m_5;
     u8 pad_6[6];
-    Unk_sub_main_002A3880_temp_r1 *m_C;
+    Unk_sub_main_002A3880_temp_r1 *m_c;
 };
 
 #endif

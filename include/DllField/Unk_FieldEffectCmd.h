@@ -12,7 +12,7 @@ public:
     u8 m_unk04[6];
     u8 m_a;
     u8 m_unk0B;
-    s32 m_0C;
+    s32 m_0c;
     FieldFrameCounter m_10;
 
     u32 f_DllField_00045518();

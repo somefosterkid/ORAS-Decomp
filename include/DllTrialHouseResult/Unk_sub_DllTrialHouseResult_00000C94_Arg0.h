@@ -9,7 +9,7 @@ struct Unk_sub_DllTrialHouseResult_00000C94_Arg0 {
     u8 pad_0[38];
     u16 m_26;
     s32 m_28;
-    Unk_sub_DllTrialHouseResult_00000C94_Arg0_2C *m_2C;
+    Unk_sub_DllTrialHouseResult_00000C94_Arg0_2C *m_2c;
 };
 
 #endif

@@ -33,7 +33,7 @@ struct P2P_ConnectionManager {
     void* m_slots18[3];            // +0x18: owned objects
     WifiMatching* m_wifiMatching;  // +0x24: online Wi-Fi matching controller
     u32 m_28;                      // +0x28
-    u32 m_2C;                      // +0x2C
+    u32 m_2c;                      // +0x2C
     u8 m_pad30[0x24];
     u8 m_buffer54[0xA8];           // +0x54..+0xFC
     u32 m_bufferLen;               // +0xFC

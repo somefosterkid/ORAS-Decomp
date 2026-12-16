@@ -18,7 +18,7 @@ extern "C" void sub_main_00402CA0(Unk_sub_main_00402CA0_Arg0 *arg0, Unk_sub_main
     temp_r1 = arg1->m_48;
     var_r0 = -1;
     if (temp_r1 != 0) {
-        var_r0 = ((Unk_sub_main_00402CA0_Ret1 *)sub_main_0019C360(temp_r1))->m_C->m_148;
+        var_r0 = ((Unk_sub_main_00402CA0_Ret1 *)sub_main_0019C360(temp_r1))->m_c->m_148;
     }
     arg0->m_8 = var_r0;
     arg0->m_0 = 0;

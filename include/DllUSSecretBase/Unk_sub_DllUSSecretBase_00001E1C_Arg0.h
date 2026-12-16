@@ -8,7 +8,7 @@ struct Unk_sub_DllUSSecretBase_00001E1C_Arg0 {
     u8 pad_0[16];
     f32 m_10;
     u8 pad_14[136];
-    s32 m_9C;
+    s32 m_9c;
 };
 
 #endif

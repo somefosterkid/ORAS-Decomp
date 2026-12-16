@@ -39,7 +39,7 @@ void f_DllWazaOboe_000025C4(u32 a0, u32 a1)
 //! DllWazaOboe:0x000025D8 f_DllWazaOboe_000025D8
 u32 f_DllWazaOboe_000025D8(u32 a0, u32 a1, Unk_f_DllWazaOboe_000025D8_Arg2 *a2)
 {
-    a2->m_C = (u8)1;
+    a2->m_c = (u8)1;
     return 1;
 }
 
@@ -91,7 +91,7 @@ void f_DllWazaOboe_00006880(u32 a0, u32 a1)
 //! DllWazaOboe:0x00006894 f_DllWazaOboe_00006894
 u32 f_DllWazaOboe_00006894(u32 a0, u32 a1, Unk_f_DllWazaOboe_00006894_Arg2 *a2)
 {
-    a2->m_C = (u8)1;
+    a2->m_c = (u8)1;
     return 1;
 }
 

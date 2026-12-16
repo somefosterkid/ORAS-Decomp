@@ -14,7 +14,7 @@ extern "C" void sub_DllSequence_000073E8(Unk_sub_DllSequence_000073E8_Arg0 *arg0
     s32 var_r0;
 
     sub_DllSequence_000001D8(arg1, &arg0->m_30, 1);
-    sub_DllSequence_000001D8(arg1, &arg0->m_2C, 1);
+    sub_DllSequence_000001D8(arg1, &arg0->m_2c, 1);
     sub_DllSequence_000001D8(arg1, &arg0->m_34, 1);
     sub_DllSequence_000001D8(arg1, &arg0->m_38, 1);
     sub_DllSequence_000001D8(arg1, &sp0, 1);
@@ -22,5 +22,5 @@ extern "C" void sub_DllSequence_000073E8(Unk_sub_DllSequence_000073E8_Arg0 *arg0
     if (var_r0 != 0) {
         var_r0 = 1;
     }
-    arg0->m_C->m_26D = (s8) var_r0;
+    arg0->m_c->m_26d = (s8) var_r0;
 }

@@ -15,12 +15,12 @@ extern "C" void sub_DllBattle_0007E918(s32 arg0, Unk_sub_DllBattle_0007E918_Arg1
     Unk_sub_DllBattle_0007E918_temp_r0 *temp_r0;
     Unk_sub_DllBattle_0007E918_temp_r5 *temp_r5;
 
-    arg1->m_C->m_0->m_C(arg1->m_C);
-    if (arg1->m_C->m_18 == 1) {
+    arg1->m_c->m_0->m_c(arg1->m_c);
+    if (arg1->m_c->m_18 == 1) {
         temp_r5 = arg1->m_4;
         sub_DllBattle_00000E08(&temp_r5->m_4, arg0);
-        temp_r5->m_3C = (s32) (temp_r5->m_3C - 1);
-        temp_r0 = arg1->m_C;
+        temp_r5->m_3c = (s32) (temp_r5->m_3c - 1);
+        temp_r0 = arg1->m_c;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);
         }

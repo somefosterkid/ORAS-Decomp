@@ -13,8 +13,8 @@ extern "C" s32 sub_DllFieldEventPlayer_00000428(...);
 extern "C" void sub_DllFieldEventPlayer_000034BC(Unk_sub_DllFieldEventPlayer_000034BC_Arg0 *arg0, Unk_sub_DllFieldEventPlayer_000034BC_Arg1 *arg1, s32 arg2) {
     s32 temp_r0;
 
-    arg0->m_1C = arg1;
-    temp_r0 = arg1->m_C->m_A24;
+    arg0->m_1c = arg1;
+    temp_r0 = arg1->m_c->m_a24;
     arg0->m_20 = temp_r0;
     if (temp_r0 == 0) {
         sub_DllFieldEventPlayer_00000428(0, 0, 0);

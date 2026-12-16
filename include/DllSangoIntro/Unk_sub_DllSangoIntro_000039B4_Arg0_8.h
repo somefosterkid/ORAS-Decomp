@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllSangoIntro_000039B4_Arg0_8 {
     u8 pad_0[28];
-    s32 m_1C;
+    s32 m_1c;
 };
 
 #endif

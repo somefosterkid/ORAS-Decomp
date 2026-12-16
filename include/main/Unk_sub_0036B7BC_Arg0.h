@@ -11,7 +11,7 @@ struct Unk_sub_0036B7BC_Arg0 {
     u32 m_10;
     u32 m_14;
     u8 pad_18[4];
-    u32 m_1C;
+    u32 m_1c;
     u32 m_20;
 };
 

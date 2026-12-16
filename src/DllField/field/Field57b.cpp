@@ -6,13 +6,13 @@ void f_DllField_0006CF78(Unk_F57Obj174* o, u32 a, u32 b, u32 c, u32 d);
 void f_DllField_0007E2C0(Unk_F57Obj174* o, u8 v)
 {
     if (o->m_state == v) {
-        o->m_C3 = 9;
+        o->m_c3 = 9;
         return;
     }
-    u8 c = o->m_CC;
-    o->m_C3 = v;
+    u8 c = o->m_cc;
+    o->m_c3 = v;
     if (c != 0x32) {
-        o->m_CC = 0x34;
+        o->m_cc = 0x34;
         return;
     }
     f_DllField_0006CF78(o, 0, 1, 2, 0);

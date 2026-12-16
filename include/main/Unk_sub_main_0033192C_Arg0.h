@@ -6,10 +6,10 @@
 
 struct Unk_sub_main_0033192C_Arg0 {
     u8 pad_0[440];
-    s32 m_1B8;
-    s32 m_1BC;
-    s32 m_1C0;
-    u8 m_1C4;
+    s32 m_1b8;
+    s32 m_1bc;
+    s32 m_1c0;
+    u8 m_1c4;
 };
 
 #endif

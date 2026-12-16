@@ -31,11 +31,11 @@ static void ClampMin(const Unk_Row34* row, f32& x, f32& y) {
 
 //! 0x0034DE90 _ZN18Unk_main_PaneClamp16SetClampedOffsetEPK5Vec2f
 void Unk_main_PaneClamp::SetClampedOffset(const Vec2f* v) {
-    Unk_Row34* row = &data_005F3DC0[m_1C];
+    Unk_Row34* row = &data_005F3DC0[m_1c];
     Unk_RowInfo* info = row->m_0;
     Unk_PaneSize* pane = sub_004C8C30(m_8, info->m_0);
     f32 x = v->x + m_28;
-    f32 y = v->y + m_2C;
+    f32 y = v->y + m_2c;
     ClampMin(row, x, y);
     if (pane) {
         pane->m_48 = x;

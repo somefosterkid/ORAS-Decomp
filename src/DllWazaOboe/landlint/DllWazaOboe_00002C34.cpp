@@ -21,11 +21,11 @@ extern "C" s32 sub_DllWazaOboe_00000650(...);
 
 
 extern "C" void sub_DllWazaOboe_00002C34(Unk_sub_DllWazaOboe_00002C34_Arg0 *arg0) {
-    sub_DllWazaOboe_00000628(arg0->m_2C);
+    sub_DllWazaOboe_00000628(arg0->m_2c);
     sub_DllWazaOboe_00000630(&arg0->m_30, arg0->m_28, 0);
     arg0->m_20->m_0->m_8(arg0->m_20);
-    sub_DllWazaOboe_00000638(arg0->m_2C);
-    sub_DllWazaOboe_00000640(arg0->m_2C);
+    sub_DllWazaOboe_00000638(arg0->m_2c);
+    sub_DllWazaOboe_00000640(arg0->m_2c);
     sub_DllWazaOboe_00000648(arg0->m_20, arg0->m_28, 0, 1, 0);
     sub_DllWazaOboe_00000648(arg0->m_20, arg0->m_28, 0, 1, 3);
     sub_DllWazaOboe_00000650(arg0->m_20, arg0->m_28, 0, -1);
