@@ -37,7 +37,7 @@ extern "C" u32 sub_DllColosseum_00001C2C(Unk_DllColosseum_vtable_00006998 *param
   u8 bVar1;
   int iVar2;
   int iVar3;
-  u32 uVar4;
+  void *uVar4;
   Unk_DllColosseum_vtable_000069C4 *pUVar5;
   
   bVar1 = param_1->m_2c;
