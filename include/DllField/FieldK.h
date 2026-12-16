@@ -8,6 +8,12 @@ struct FieldFlagSet;
 bool sub_0016B670(FieldFlagSet* s, u32 id);
 void sub_0014D580(FieldFlagSet* s, u32 id);
 
+class FieldFlagOwner;
+void f_DllField_000699C4(FieldFlagOwner* o, u32 a);
+void f_DllField_00074630(FieldFlagOwner* o, u32 a, u32 b, u32 c);
+u32 f_DllField_000698DC(FieldFlagOwner* o);
+void f_DllField_000697F0(FieldFlagOwner* o, u32 a);
+
 // object holding a flag set at +0x98 and a pending selection (id, counter)
 class FieldFlagOwner
 {
