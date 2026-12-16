@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLWAZAOMOIDASHI_VTABLE_00006C00_H
 #define INCLUDE_UNK_DLLWAZAOMOIDASHI_VTABLE_00006C00_H
 
@@ -42,7 +42,8 @@ public:
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x4];
     void * m_4c;  // +0x4c, 1 fn
-    u8 unk_50[0x8];
+    u32 m_50;  // typeinfer: +0x50, 1 fn
+    u32 m_54;  // typeinfer: +0x54, 1 fn
     u32 m_58;  // typeinfer: +0x58, 1 fn
     u32 m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];

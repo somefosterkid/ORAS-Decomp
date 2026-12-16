@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLRANDOMTRADE_VTABLE_000055F0_H
 
 #include "types.h"
+#include "DllRandomTrade/Unk_DllRandomTrade_vtable_000054CC.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllRandomTrade_vtable_000055F0_Poly {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void vf1(u32 a1);
+    virtual void vf2(u32 a1);
 };
 
 // module DllRandomTrade; vtable of 9 slots
@@ -41,7 +42,7 @@ public:
     void * m_78c;  // +0x78c, 2 fn
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_790;  // +0x790, 1 fn, slots called 0x4
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_794;  // +0x794, 2 fn, slots called 0x4
-    Unk_DllRandomTrade_vtable_000055F0_Poly *m_798;  // +0x798, 1 fn, slots called 0x4
+    Unk_DllRandomTrade_vtable_000054CC *m_798;  // +0x798, 1 fn, slots called 0x4
     void * m_79c;  // +0x79c, 2 fn
     void * m_7a0;  // +0x7a0, 1 fn
     u8 unk_7A4[0xe4];

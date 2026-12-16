@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSPassage_vtable_000034E0_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -22,9 +22,9 @@ struct Unk_DllUSPassage_vtable_000034E0_Poly {
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual void vf16(u32 a1, u32 a2);
     virtual void vf17();
-    virtual void vf18();
+    virtual void vf18(u32 a1, u32 a2);
 };
 
 // module DllUSPassage; vtable of 14 slots
@@ -57,7 +57,11 @@ public:
     u8 unk_28[0x7c];
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn
+    u8 unk_AC[0x10];
 };
 
-// 32-bit layout: at least 0xac bytes (highest member seen); allocation sites disagree or are absent
+// allocated with size 0xbc at 1 constructor call site(s) (32-bit layout)
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
+typedef char Unk_DllUSPassage_vtable_000034E0_size_check[(sizeof(Unk_DllUSPassage_vtable_000034E0) == 0xbc) ? 1 : -1];  /* object size from the allocation sites */
+#endif
 #endif

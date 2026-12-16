@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DE4AC_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D4D04.h"
 
 
 // module code.bin; vtable of 28 slots
@@ -42,7 +41,7 @@ public:
     u32 m_c;  // +0xc, 2 fn
     u8 unk_10[0x8];
     u32 m_18;  // +0x18, 2 fn
-    Unk_main_vtable_005D4D04 *m_1c;  // +0x1c, 16 fn
+    void * m_1c;  // +0x1c, 16 fn
 };
 
 // 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent

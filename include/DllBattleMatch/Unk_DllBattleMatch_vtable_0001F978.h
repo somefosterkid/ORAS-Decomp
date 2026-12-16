@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F978_H
 
 #include "types.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 #include "Unk_main_vtable_005D6430.h"
 
 
@@ -20,7 +21,7 @@ public:
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     u8 unk_4[0x10];
-    void * m_14;  // +0x14, 3 fn
+    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 2 fn
     u8 unk_1C[0x8];
     u32 m_24;  // +0x24, 1 fn

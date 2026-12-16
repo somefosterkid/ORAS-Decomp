@@ -9,7 +9,7 @@ struct Unk_DllLiveCup_vtable_0000BBDC_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1);
 };
 
 // module DllLiveCup; vtable of 16 slots

@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSkyTrip_vtable_0000DF70_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
 };
 
 // module DllSkyTrip; vtable of 2 slots

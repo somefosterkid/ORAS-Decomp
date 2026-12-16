@@ -56,7 +56,7 @@ struct Unk_DllUSSecretBase_vtable_00012E24_Poly {
     virtual void vf47();
     virtual void vf48();
     virtual void vf49();
-    virtual void vf50();
+    virtual void vf50(u32 a1, u32 a2);
     virtual void vf51();
     virtual void vf52();
     virtual void vf53();
@@ -68,8 +68,8 @@ struct Unk_DllUSSecretBase_vtable_00012E24_Poly {
     virtual void vf59();
     virtual void vf60();
     virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
+    virtual void vf62(u32 a1, u32 a2);
+    virtual void vf63(u32 a1, u32 a2);
 };
 
 // module DllUSSecretBase; vtable of 22 slots

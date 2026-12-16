@@ -24,7 +24,11 @@ public:
     virtual void vf13();  // slot 13
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x8];
 };
 
-// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
+// allocated with size 0x14 at 1 constructor call site(s) (32-bit layout)
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
+typedef char Unk_DllUSBigFourDragon_vtable_00001068_size_check[(sizeof(Unk_DllUSBigFourDragon_vtable_00001068) == 0x14) ? 1 : -1];  /* object size from the allocation sites */
+#endif
 #endif

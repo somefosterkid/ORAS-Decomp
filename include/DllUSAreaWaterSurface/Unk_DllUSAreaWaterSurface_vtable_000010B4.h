@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -59,7 +59,7 @@ struct Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly {
     virtual void vf50();
     virtual void vf51();
     virtual void vf52();
-    virtual void vf53();
+    virtual void vf53(u32 a1, u32 a2);
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();
@@ -70,7 +70,7 @@ struct Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly {
     virtual void vf61();
     virtual void vf62();
     virtual void vf63();
-    virtual void vf64();
+    virtual void vf64(u32 a1, u32 a2, u32 a3);
 };
 
 // module DllUSAreaWaterSurface; vtable of 14 slots

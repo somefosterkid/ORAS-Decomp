@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D4CEC_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D4D04.h"
 
 
 // module code.bin; vtable of 4 slots
@@ -13,7 +12,7 @@ public:
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    Unk_main_vtable_005D4D04 *m_4;  // +0x4, 2 fn
+    u32 m_4;  // +0x4, 2 fn
     u8 m_8;  // +0x8, 1 fn
     u8 m_9;  // +0x9, 1 fn
     s8 m_a;  // +0xa, 1 fn

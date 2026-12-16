@@ -62,7 +62,7 @@ struct Unk_DllBattle_vtable_000E5348_Poly {
     virtual void vf53();
     virtual void vf54();
     virtual void vf55();
-    virtual void vf56();
+    virtual void vf56(u32 a1);
     virtual void vf57();
     virtual void vf58();
     virtual void vf59();
@@ -82,7 +82,7 @@ struct Unk_DllBattle_vtable_000E5348_Poly {
     virtual void vf73();
     virtual void vf74();
     virtual void vf75();
-    virtual void vf76();
+    virtual void vf76(u32 a1, u32 a2, u32 a3);
 };
 
 // module DllBattle; vtable of 11 slots

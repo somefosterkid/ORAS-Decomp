@@ -7,8 +7,8 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllGts_vtable_00020804_Poly {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual void vf2(u32 a1, u32 a2);
     virtual void vf3();
 };
 

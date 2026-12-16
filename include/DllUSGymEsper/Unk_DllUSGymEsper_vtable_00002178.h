@@ -57,22 +57,22 @@ struct Unk_DllUSGymEsper_vtable_00002178_Poly {
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual void vf51();
+    virtual void vf51(u32 a1, u32 a2);
     virtual void vf52();
-    virtual void vf53();
+    virtual void vf53(u32 a1, u32 a2);
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58();
+    virtual void vf58(u32 a1, u32 a2);
     virtual void vf59();
     virtual void vf60();
     virtual void vf61();
     virtual void vf62();
     virtual void vf63();
-    virtual void vf64();
+    virtual void vf64(u32 a1, u32 a2, u32 a3);
     virtual void vf65();
-    virtual void vf66();
+    virtual void vf66(u32 a1, u32 a2, u32 a3);
 };
 
 // module DllUSGymEsper; vtable of 14 slots
@@ -99,7 +99,11 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0x175];
     u8 m_191;  // +0x191, 2 fn
+    u8 unk_192[0x2];
 };
 
-// 32-bit layout: at least 0x192 bytes (highest member seen); allocation sites disagree or are absent
+// allocated with size 0x194 at 1 constructor call site(s) (32-bit layout)
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
+typedef char Unk_DllUSGymEsper_vtable_00002178_size_check[(sizeof(Unk_DllUSGymEsper_vtable_00002178) == 0x194) ? 1 : -1];  /* object size from the allocation sites */
+#endif
 #endif

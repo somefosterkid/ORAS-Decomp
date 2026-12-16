@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F080.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 
 // module DllBattleMatch; vtable of 8 slots
@@ -21,7 +22,7 @@ public:
     u8 unk_8[0x4];
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0x4];
-    void * m_14;  // +0x14, 2 fn
+    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 2 fn
     u8 unk_18[0x24];
     u8 m_3c;  // +0x3c, 3 fn
     u8 unk_3D[0xb];

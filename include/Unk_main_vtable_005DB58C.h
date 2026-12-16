@@ -8,8 +8,8 @@
 struct Unk_main_vtable_005DB58C_Poly {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(u32 a1, u32 a2, u32 a3);
+    virtual void vf3(u32 a1, u32 a2);
 };
 
 // module code.bin; vtable of 13 slots

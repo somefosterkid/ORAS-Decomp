@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DECDC_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DECDC_H
 
@@ -28,7 +28,10 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
-    u8 unk_4[0x2c];
+    u8 unk_4[0x8];
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u8 unk_14[0x1c];
     void * m_30;  // +0x30, 1 fn
     u8 unk_34[0x8];
     Unk_main_vtable_005DECDC_Poly *m_3c;  // +0x3c, 2 fn, slots called 0x1c
