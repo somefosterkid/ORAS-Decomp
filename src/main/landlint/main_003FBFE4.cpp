@@ -1,5 +1,6 @@
 //! 0x003FBFE4 sub_main_003FBFE4
 #include "types.h"
+#include "proto/sub_main_00506390.h"
 #include "proto/sub_main_0019C848.h"
 #include "proto/sub_main_0019C850.h"
 #include "proto/sub_main_0019C858.h"
@@ -90,7 +91,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_00506390(...);
 
 
 

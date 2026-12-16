@@ -1,5 +1,6 @@
 //! DllField:0x000CE490 sub_DllField_000CE490
 #include "types.h"
+#include "proto/sub_DllField_00070A74.h"
 #include "proto/sub_DllField_0006A9EC.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -10,7 +11,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllField_0006B910(...);
 extern "C" int sub_DllField_0006CF10(...);
-extern "C" int sub_DllField_00070A74(...);
 extern "C" void sub_DllField_000B31C4(...);
 extern "C" undefined4 sub_DllField_000CE490(u8 *param_1)
 

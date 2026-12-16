@@ -1,5 +1,13 @@
 //! DllBag:0x00013A30 sub_DllBag_00013A30
 #include "types.h"
+#include "proto/sub_DllBag_00000BC8.h"
+#include "proto/sub_DllBag_00000BD0.h"
+#include "proto/sub_DllBag_00000BE8.h"
+#include "proto/sub_DllBag_00000BF0.h"
+#include "proto/sub_DllBag_00000BF8.h"
+#include "proto/sub_DllBag_00000C00.h"
+#include "proto/sub_DllBag_00000C08.h"
+#include "proto/sub_DllBag_00000C28.h"
 #include "proto/sub_DllBag_00000C10.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,18 +17,10 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int _ZdlPv(...);
 extern "C" int sub_DllBag_00000238(...);
-extern "C" int sub_DllBag_00000BC8(...);
-extern "C" int sub_DllBag_00000BD0(...);
 extern "C" int sub_DllBag_00000BD8(...);
 extern "C" int sub_DllBag_00000BE0(...);
-extern "C" int sub_DllBag_00000BE8(...);
-extern "C" int sub_DllBag_00000BF0(...);
-extern "C" int sub_DllBag_00000BF8(...);
-extern "C" int sub_DllBag_00000C00(...);
-extern "C" int sub_DllBag_00000C08(...);
 extern "C" int sub_DllBag_00000C18(...);
 extern "C" int sub_DllBag_00000C20(...);
-extern "C" int sub_DllBag_00000C28(...);
 extern "C" undefined4 sub_DllBag_00013A30(u8 *param_1)
 {
   int iVar1;

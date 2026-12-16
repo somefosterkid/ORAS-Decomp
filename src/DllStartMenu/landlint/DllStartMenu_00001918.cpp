@@ -1,5 +1,6 @@
 //! DllStartMenu:0x00001918 sub_DllStartMenu_00001918
 #include "types.h"
+#include "proto/sub_DllStartMenu_00000420.h"
 #include "proto/sub_DllStartMenu_00000428.h"
 #include "DllStartMenu/Unk_sub_DllStartMenu_00001918_temp_r0_0.h"
 #include "DllStartMenu/Unk_sub_DllStartMenu_00001918_temp_r0.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllStartMenu_00000420(...);
 
 
 extern "C" s32 sub_DllStartMenu_00001918(Unk_sub_DllStartMenu_00001918_Arg0 *arg0) {

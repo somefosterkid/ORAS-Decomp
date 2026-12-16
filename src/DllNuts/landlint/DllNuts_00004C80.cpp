@@ -1,5 +1,8 @@
 //! DllNuts:0x00004C80 sub_DllNuts_00004C80
 #include "types.h"
+#include "proto/sub_DllNuts_000001D8.h"
+#include "proto/sub_DllNuts_00000230.h"
+#include "proto/sub_DllNuts_00000540.h"
 #include "DllNuts/Unk_sub_DllNuts_00004C80_Arg0_14.h"
 #include "DllNuts/Unk_sub_DllNuts_00004C80_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,10 +10,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllNuts_000001D8(...);
 extern "C" s32 sub_DllNuts_000001E0(...);
-extern "C" s32 sub_DllNuts_00000230(...);
-extern "C" s32 sub_DllNuts_00000540(...);
 
 
 

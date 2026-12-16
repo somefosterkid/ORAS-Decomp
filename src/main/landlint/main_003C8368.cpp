@@ -1,5 +1,6 @@
 //! 0x003C8368 sub_main_003C8368
 #include "types.h"
+#include "proto/sub_main_003C7CB8.h"
 #include "main/Unk_sub_main_003C8368_Arg0_4.h"
 #include "main/Unk_sub_main_003C8368_Arg0.h"
 #include "main/Unk_sub_main_003C8368_Ret1.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_003C7CB8(...);
 extern "C" u32 sub_main_0044EA88(...);
 extern "C" u8 *sub_main_004D85F8(...);
 

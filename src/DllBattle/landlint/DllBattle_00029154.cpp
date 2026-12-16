@@ -1,5 +1,7 @@
 //! DllBattle:0x00029154 sub_DllBattle_00029154
 #include "types.h"
+#include "proto/sub_DllBattle_000008C8.h"
+#include "proto/sub_DllBattle_000008F0.h"
 #include "proto/sub_DllBattle_00000200.h"
 #include "proto/sub_DllBattle_000008B8.h"
 #include "proto/sub_DllBattle_000008C0.h"
@@ -18,8 +20,6 @@ extern "C" s32 sub_DllBattle_00000208(...);
 extern "C" s32 sub_DllBattle_00000210(...);
 extern "C" s32 sub_DllBattle_00000800(...);
 extern "C" s32 sub_DllBattle_000008A0(...);
-extern "C" s32 sub_DllBattle_000008C8(...);
-extern "C" s32 sub_DllBattle_000008F0(...);
 extern "C" s32 sub_DllBattle_000648E8(...);
 
 

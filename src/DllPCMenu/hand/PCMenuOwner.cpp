@@ -1,11 +1,11 @@
 //@flags: fpreg
 #include "DllPCMenu/PCMenuStep.h"
+#include "proto/sub_DllPCMenu_000004B8.h"
+#include "proto/sub_DllPCMenu_000004C0.h"
+#include "proto/sub_DllPCMenu_000004C8.h"
 #include "proto/sub_DllPCMenu_000004D0.h"
 #include "proto/sub_DllPCMenu_000004D8.h"
 
-extern "C" int sub_DllPCMenu_000004B8(...);
-extern "C" int sub_DllPCMenu_000004C0(...);
-extern "C" int sub_DllPCMenu_000004C8(...);
 
 //! DllPCMenu:0x000028A4 PCMenuStepOwner
 extern "C" u32 PCMenuStepOwner(PCMenuOwner *self, int arg)

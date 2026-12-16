@@ -1,5 +1,6 @@
 //! DllBattlePartySelect:0x000007E8 sub_DllBattlePartySelect_000007E8
 #include "types.h"
+#include "proto/sub_DllBattlePartySelect_00000220.h"
 #include "proto/sub_DllBattlePartySelect_00000210.h"
 #include "DllBattlePartySelect/Unk_sub_DllBattlePartySelect_000007E8_temp_r4.h"
 #include "DllBattlePartySelect/Unk_sub_DllBattlePartySelect_000007E8_Arg0_24.h"
@@ -10,7 +11,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllBattlePartySelect_00000190(...);
-extern "C" s32 sub_DllBattlePartySelect_00000220(...);
 
 
 

@@ -1,5 +1,7 @@
 //! DllField:0x0004DD28 sub_DllField_0004DD28
 #include "types.h"
+#include "proto/sub_DllField_00002508.h"
+#include "proto/sub_DllField_00002510.h"
 #include "proto/sub_DllField_00002518.h"
 #include "proto/sub_DllField_00002520.h"
 #include "DllField/sub_DllField_00000330.h"
@@ -14,8 +16,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" uint sub_DllField_00000B28(...);
 extern "C" undefined4 sub_DllField_000010A8(...);
 extern "C" uint sub_DllField_00002500(...);
-extern "C" int sub_DllField_00002508(...);
-extern "C" int sub_DllField_00002510(...);
 extern "C" undefined4 sub_DllField_0004DD28(undefined4 param_1, Unk_sub_DllField_0004DD28_Arg1 *param_2)
 {
   int iVar1;

@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! DllField:0x00092578 sub_DllField_00092578
 #include "types.h"
+#include "proto/sub_DllField_0009245C.h"
 #include "proto/sub_DllField_00000518.h"
 #include "proto/sub_DllField_00000680.h"
 #include "proto/sub_DllField_000006A8.h"
@@ -85,7 +86,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllField_00000688(...);
-extern "C" s32 sub_DllField_0009245C(...);
 
 
 

@@ -1,5 +1,6 @@
 //! DllBattleMatch:0x00017688 sub_DllBattleMatch_00017688
 #include "types.h"
+#include "proto/sub_DllBattleMatch_000006A4.h"
 #include "proto/sub_DllBattleMatch_0000069C.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
@@ -9,7 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllBattleMatch_000005CC(...);
-extern "C" int sub_DllBattleMatch_000006A4(...);
 extern "C" undefined4 sub_DllBattleMatch_00000C34(...);
 extern "C" int sub_DllBattleMatch_00000C84(...);
 extern "C" int sub_DllBattleMatch_00000C8C(...);

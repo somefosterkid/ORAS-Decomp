@@ -1,5 +1,6 @@
 //! 0x0051CF38 sub_main_0051CF38
 #include "types.h"
+#include "proto/sub_main_001CEA54.h"
 #include "proto/sub_main_0051C678.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -9,7 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_main_001CA294(...);
-extern "C" void sub_main_001CEA54(...);
 extern "C" int sub_main_001D1DC8(...);
 extern "C" void sub_main_0051C564(...);
 extern "C" undefined4 sub_main_0051CF38(u8 *param_1)

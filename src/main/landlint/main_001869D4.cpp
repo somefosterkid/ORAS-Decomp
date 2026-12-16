@@ -1,5 +1,6 @@
 //! 0x001869D4 sub_main_001869D4
 #include "types.h"
+#include "proto/sub_main_0018BF88.h"
 #include "proto/sub_main_00186E38.h"
 #include "main/Unk_sub_main_001869D4_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,7 +8,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0018BF88(...);
 
 
 extern "C" s32 sub_main_001869D4(Unk_sub_main_001869D4_Arg0 *arg0, s8 arg1) {

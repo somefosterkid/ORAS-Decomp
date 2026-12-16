@@ -1,5 +1,6 @@
 //! 0x002C0124 sub_main_002C0124
 #include "types.h"
+#include "proto/sub_main_002BD6FC.h"
 #include "proto/sub_main_002BBD74.h"
 #include "main/Unk_sub_main_002C0124_Arg1.h"
 #include "main/Unk_sub_main_002C0124_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_002BD6FC(...);
 
 
 extern "C" void sub_main_002C0124(Unk_sub_main_002C0124_Arg0 *arg0, Unk_sub_main_002C0124_Arg1 *arg1) {

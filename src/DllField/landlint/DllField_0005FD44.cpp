@@ -1,5 +1,6 @@
 //! DllField:0x0005FD44 sub_DllField_0005FD44
 #include "types.h"
+#include "proto/sub_DllField_00003320.h"
 #include "proto/sub_DllField_00000420.h"
 #include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_0005FD44_Arg1.h"
@@ -12,7 +13,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllField_00003320(...);
 
 
 

@@ -1,5 +1,6 @@
 //! DllGts:0x00006C5C sub_DllGts_00006C5C
 #include "types.h"
+#include "proto/sub_DllGts_0000F1E4.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -8,7 +9,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllGts_00000674(...);
-extern "C" void sub_DllGts_0000F1E4(...);
 extern "C" void sub_DllGts_0000F6B0(...);
 extern "C" int * sub_DllGts_00010C48(...);
 extern "C" void sub_DllGts_00010F94(...);

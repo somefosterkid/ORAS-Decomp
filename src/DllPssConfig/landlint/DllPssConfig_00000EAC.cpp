@@ -1,5 +1,6 @@
 //! DllPssConfig:0x00000EAC sub_DllPssConfig_00000EAC
 #include "types.h"
+#include "proto/sub_DllPssConfig_000002F0.h"
 #include "proto/sub_DllPssConfig_00000258.h"
 #include "DllPssConfig/Unk_sub_DllPssConfig_00000EAC_temp_r0_0.h"
 #include "DllPssConfig/Unk_sub_DllPssConfig_00000EAC_temp_r0.h"
@@ -12,7 +13,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllPssConfig_00000260(...);
-extern "C" s32 sub_DllPssConfig_000002F0(...);
 extern "C" s32 sub_DllPssConfig_000002F8(...);
 
 

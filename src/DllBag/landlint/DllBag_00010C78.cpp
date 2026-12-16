@@ -1,5 +1,6 @@
 //! DllBag:0x00010C78 sub_DllBag_00010C78
 #include "types.h"
+#include "proto/sub_DllBag_000008D0.h"
 #include "proto/sub_DllBag_0000628C.h"
 #include "DllBag/Unk_sub_DllBag_00010C78_Arg0_58_0.h"
 #include "DllBag/Unk_sub_DllBag_00010C78_Arg0_58.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBag_000008D0(...);
 
 
 extern "C" s32 sub_DllBag_00010C78(Unk_sub_DllBag_00010C78_Arg0 *arg0) {

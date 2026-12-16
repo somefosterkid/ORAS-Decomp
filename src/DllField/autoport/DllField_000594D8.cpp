@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllField:0x000594D8 sub_DllField_000594D8
 #include "types.h"
+#include "proto/sub_DllField_00002BE8.h"
 #include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_000594D8_Arg1.h"
 
@@ -10,7 +11,6 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllField_00002BE8(...);
 extern "C" undefined4 sub_DllField_00002F58(...);
 //! DllField:0x000594D8 sub_DllField_000594D8
 extern "C" undefined4 sub_DllField_000594D8(undefined4 param_1, Unk_sub_DllField_000594D8_Arg1 *param_2)

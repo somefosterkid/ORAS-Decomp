@@ -1,11 +1,11 @@
 //! DllBattle:0x000C5D6C sub_DllBattle_000C5D6C
 #include "types.h"
+#include "proto/sub_DllBattle_0008226C.h"
 #include "proto/sub_DllBattle_0006D63C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 #include "Unk_main_vtable_005DF560.h"
-extern "C" s32 sub_DllBattle_0008226C(...);
 
 
 extern "C" void sub_DllBattle_000C5D6C(Unk_main_vtable_005DF560 *arg0) {

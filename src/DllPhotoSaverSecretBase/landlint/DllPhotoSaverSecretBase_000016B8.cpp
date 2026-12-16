@@ -1,5 +1,6 @@
 //! DllPhotoSaverSecretBase:0x000016B8 sub_DllPhotoSaverSecretBase_000016B8
 #include "types.h"
+#include "proto/sub_DllPhotoSaverSecretBase_00000308.h"
 #include "proto/sub_DllPhotoSaverSecretBase_000002C8.h"
 #include "proto/sub_DllPhotoSaverSecretBase_00000348.h"
 #include "proto/sub_DllPhotoSaverSecretBase_00000390.h"
@@ -11,7 +12,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPhotoSaverSecretBase_00000308(...);
 
 
 

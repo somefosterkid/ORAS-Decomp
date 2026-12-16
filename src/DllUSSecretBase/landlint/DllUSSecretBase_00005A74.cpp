@@ -1,5 +1,6 @@
 //! DllUSSecretBase:0x00005A74 sub_DllUSSecretBase_00005A74
 #include "types.h"
+#include "proto/sub_DllUSSecretBase_00000340.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00005A74_Arg1_4.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00005A74_Arg1.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,7 +8,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s16 sub_DllUSSecretBase_00000340(...);
 extern "C" s32 sub_DllUSSecretBase_000075EC(...);
 
 

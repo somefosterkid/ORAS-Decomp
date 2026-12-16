@@ -1,5 +1,7 @@
 //! DllTitle:0x00017078 sub_DllTitle_00017078
 #include "types.h"
+#include "proto/sub_DllTitle_000005C8.h"
+#include "proto/sub_DllTitle_000005D0.h"
 #include "proto/sub_DllTitle_00000590.h"
 #include "proto/sub_DllTitle_00000598.h"
 #include "proto/sub_DllTitle_000005A8.h"
@@ -14,8 +16,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllTitle_000005A0(...);
 extern "C" s32 sub_DllTitle_000005C0(...);
-extern "C" s32 sub_DllTitle_000005C8(...);
-extern "C" s32 sub_DllTitle_000005D0(...);
 
 
 

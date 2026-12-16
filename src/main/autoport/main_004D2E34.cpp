@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! 0x004D2E34 sub_main_004D2E34
 #include "types.h"
+#include "proto/sub_main_00168A28.h"
 #include "proto/sub_main_0014FD54.h"
 #include "proto/sub_main_0016886C.h"
 #include "main/sub_main_001532E0.h"
@@ -85,7 +86,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_00168A28(...);
 
 
 

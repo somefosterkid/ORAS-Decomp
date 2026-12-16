@@ -1,6 +1,9 @@
 //@flags: fpreg
 //! DllGameClearSave:0x00000BDC sub_DllGameClearSave_00000BDC
 #include "types.h"
+#include "proto/sub_DllGameClearSave_000002F8.h"
+#include "proto/sub_DllGameClearSave_00000300.h"
+#include "proto/sub_DllGameClearSave_00000308.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -85,9 +88,6 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllGameClearSave_00000290(...);
 extern "C" s32 sub_DllGameClearSave_000002E8(...);
 extern "C" s32 sub_DllGameClearSave_000002F0(...);
-extern "C" s32 sub_DllGameClearSave_000002F8(...);
-extern "C" s32 sub_DllGameClearSave_00000300(...);
-extern "C" s32 sub_DllGameClearSave_00000308(...);
 
 
 

@@ -1,5 +1,6 @@
 //! DllTrialDownload:0x00002AE4 sub_DllTrialDownload_00002AE4
 #include "types.h"
+#include "proto/sub_DllTrialDownload_00000368.h"
 #include "proto/sub_DllTrialDownload_00000210.h"
 #include "proto/sub_DllTrialDownload_00000218.h"
 #include "proto/sub_DllTrialDownload_00000358.h"
@@ -20,7 +21,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllTrialDownload_00000220(...);
 extern "C" s32 sub_DllTrialDownload_00000360(...);
-extern "C" s32 sub_DllTrialDownload_00000368(...);
 
 
 

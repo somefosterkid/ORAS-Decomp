@@ -1,5 +1,7 @@
 //! DllField:0x00051D9C sub_DllField_00051D9C
 #include "types.h"
+#include "proto/sub_DllField_00002948.h"
+#include "proto/sub_DllField_00002958.h"
 #include "proto/sub_DllField_00002950.h"
 #include "DllField/sub_DllField_00000330.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -83,8 +85,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" u8 *sub_DllField_00001048(...);
-extern "C" s32 sub_DllField_00002948(...);
-extern "C" s32 sub_DllField_00002958(...);
 
 
 

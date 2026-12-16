@@ -1,5 +1,6 @@
 //! DllTrialDownload:0x00006C2C sub_DllTrialDownload_00006C2C
 #include "types.h"
+#include "proto/sub_DllTrialDownload_000006D0.h"
 #include "proto/sub_DllTrialDownload_000006F8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -86,7 +87,6 @@ extern "C" s32 sub_DllTrialDownload_00000258(...);
 extern "C" s32 sub_DllTrialDownload_00000268(...);
 extern "C" s32 sub_DllTrialDownload_00000270(...);
 extern "C" s32 sub_DllTrialDownload_000006C8(...);
-extern "C" s32 sub_DllTrialDownload_000006D0(...);
 extern "C" s32 sub_DllTrialDownload_000006D8(...);
 extern "C" s32 sub_DllTrialDownload_000006E0(...);
 extern "C" s32 sub_DllTrialDownload_000006E8(...);

@@ -1,5 +1,6 @@
 //! DllTradelist:0x00002740 sub_DllTradelist_00002740
 #include "types.h"
+#include "proto/sub_DllTradelist_00000378.h"
 #include "proto/sub_DllTradelist_00000368.h"
 #include "proto/sub_DllTradelist_00000370.h"
 #include "DllTradelist/Unk_sub_DllTradelist_00002740_temp_r0.h"
@@ -11,7 +12,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllTradelist_00000360(...);
-extern "C" s32 sub_DllTradelist_00000378(...);
 
 
 

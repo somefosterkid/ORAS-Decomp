@@ -1,5 +1,9 @@
 //! DllGts:0x0000A88C sub_DllGts_0000A88C
 #include "types.h"
+#include "proto/sub_DllGts_000007C4.h"
+#include "proto/sub_DllGts_000007DC.h"
+#include "proto/sub_DllGts_00000914.h"
+#include "proto/sub_DllGts_0000091C.h"
 #include "DllGts/Unk_sub_DllGts_0000A88C_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -8,12 +12,8 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllGts_000007C4(...);
 extern "C" undefined4 sub_DllGts_000007CC(...);
 extern "C" int sub_DllGts_000007D4(...);
-extern "C" int sub_DllGts_000007DC(...);
-extern "C" int sub_DllGts_00000914(...);
-extern "C" int sub_DllGts_0000091C(...);
 extern "C" void sub_DllGts_0000A88C(Unk_sub_DllGts_0000A88C_Arg0 *param_1)
 {
   undefined4 uVar1;

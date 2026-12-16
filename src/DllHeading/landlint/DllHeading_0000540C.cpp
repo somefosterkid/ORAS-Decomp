@@ -1,5 +1,6 @@
 //! DllHeading:0x0000540C sub_DllHeading_0000540C
 #include "types.h"
+#include "proto/sub_DllHeading_00000288.h"
 #include "DllHeading/Unk_sub_DllHeading_0000540C_Arg0_C_4C.h"
 #include "DllHeading/Unk_sub_DllHeading_0000540C_Arg0_C.h"
 #include "DllHeading/Unk_sub_DllHeading_0000540C_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllHeading_00000288(...);
 extern "C" s32 sub_DllHeading_00000440(...);
 
 

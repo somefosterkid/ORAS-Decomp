@@ -1,6 +1,11 @@
 //@flags: fpregO2
 //! DllHeading:0x0000484C sub_DllHeading_0000484C
 #include "types.h"
+#include "proto/sub_DllHeading_00000368.h"
+#include "proto/sub_DllHeading_00000370.h"
+#include "proto/sub_DllHeading_000003B0.h"
+#include "proto/sub_DllHeading_000003B8.h"
+#include "proto/sub_DllHeading_000005B8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,12 +86,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllHeading_00000368(...);
-extern "C" s32 sub_DllHeading_00000370(...);
-extern "C" s32 sub_DllHeading_000003B0(...);
-extern "C" s32 sub_DllHeading_000003B8(...);
 extern "C" s32 sub_DllHeading_000005B0(...);
-extern "C" s32 sub_DllHeading_000005B8(...);
 
 
 

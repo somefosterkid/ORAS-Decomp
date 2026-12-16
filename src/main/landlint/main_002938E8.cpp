@@ -1,5 +1,6 @@
 //! 0x002938E8 sub_main_002938E8
 #include "types.h"
+#include "proto/sub_main_0024F820.h"
 #include "proto/sub_main_001789EC.h"
 #include "proto/sub_main_002296DC.h"
 #include "main/Unk_sub_main_002938E8_Ret1.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0024F820(...);
 
 
 

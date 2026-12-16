@@ -1,5 +1,6 @@
 //! DllField:0x0007914C sub_DllField_0007914C
 #include "types.h"
+#include "proto/sub_DllField_000040E0.h"
 #include "proto/sub_DllField_00085C50.h"
 #include "proto/sub_DllField_00085D94.h"
 #include "proto/sub_DllField_00085E48.h"
@@ -12,7 +13,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllField_00000530(...);
 extern "C" int sub_DllField_00000558(...);
-extern "C" int sub_DllField_000040E0(...);
 extern "C" int sub_DllField_000040E8(...);
 extern "C" void sub_DllField_0007914C(int *param_1)
 {

@@ -1,5 +1,7 @@
 //! DllSangoStaffroll:0x000014FC sub_DllSangoStaffroll_000014FC
 #include "types.h"
+#include "proto/sub_DllSangoStaffroll_00000358.h"
+#include "proto/sub_DllSangoStaffroll_00000360.h"
 #include "DllSangoStaffroll/sub_DllSangoStaffroll_000001B0.h"
 #include "DllSangoStaffroll/sub_DllSangoStaffroll_000001B8.h"
 #include "DllSangoStaffroll/sub_DllSangoStaffroll_000001C0.h"
@@ -19,8 +21,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllSangoStaffroll_00000348(...);
 extern "C" s32 sub_DllSangoStaffroll_00000350(...);
-extern "C" s32 sub_DllSangoStaffroll_00000358(...);
-extern "C" s32 sub_DllSangoStaffroll_00000360(...);
 extern "C" s32 sub_DllSangoStaffroll_00000368(...);
 
 

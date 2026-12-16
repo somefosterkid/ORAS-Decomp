@@ -1,5 +1,7 @@
 //! DllGameSync:0x00002C8C sub_DllGameSync_00002C8C
 #include "types.h"
+#include "proto/sub_DllGameSync_00000460.h"
+#include "proto/sub_DllGameSync_00000468.h"
 #include "proto/sub_DllGameSync_00000238.h"
 #include "DllGameSync/Unk_DllGameSync_vtable_000044F4.h"
 
@@ -9,8 +11,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllGameSync_00000458(...);
-extern "C" int sub_DllGameSync_00000460(...);
-extern "C" int sub_DllGameSync_00000468(...);
 extern "C" void sub_DllGameSync_00002C8C(Unk_DllGameSync_vtable_000044F4 *param_1,int param_2)
 {
   int iVar1;
