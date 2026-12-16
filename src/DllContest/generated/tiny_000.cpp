@@ -1,6 +1,10 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllContest/Unk_f_DllContest_00011E68_Arg0.h"
+#include "DllContest/Unk_f_DllContest_00011E68_Arg1.h"
+#include "DllContest/Unk_f_DllContest_00012588_Arg0.h"
+#include "DllContest/Unk_f_DllContest_00012588_Arg1.h"
 #include "DllContest/Unk_f_DllContest_0000080C_Arg0.h"
 #include "DllContest/Unk_f_DllContest_00011EF4_Arg0.h"
 #include "DllContest/Unk_f_DllContest_00011EF4_Arg1.h"
@@ -264,9 +268,9 @@ bool f_DllContest_00011E40(u8 *a0, u8 *a1)
 }
 
 //! DllContest:0x00011E68 f_DllContest_00011E68
-bool f_DllContest_00011E68(u8 *a0, u8 *a1)
+bool f_DllContest_00011E68(Unk_f_DllContest_00011E68_Arg0 *a0, Unk_f_DllContest_00011E68_Arg1 *a1)
 {
-    return ((u32)(*(u8 *)((u8 *)*(u32 *)(a0 + 12) + 1) + 1) == *(s16 *)a1);
+    return ((u32)(a0->m_C->m_1 + 1) == a1->m_0);
 }
 
 //! DllContest:0x00011E88 f_DllContest_00011E88
@@ -288,9 +292,9 @@ bool f_DllContest_00011EF4(Unk_f_DllContest_00011EF4_Arg0 *a0, Unk_f_DllContest_
 }
 
 //! DllContest:0x00012588 f_DllContest_00012588
-bool f_DllContest_00012588(u8 *a0, u8 *a1)
+bool f_DllContest_00012588(Unk_f_DllContest_00012588_Arg0 *a0, Unk_f_DllContest_00012588_Arg1 *a1)
 {
-    return ((u32)(*(u8 *)((u8 *)*(u32 *)(a0 + 12) + 1) + 1) != *(s16 *)a1);
+    return ((u32)(a0->m_C->m_1 + 1) != a1->m_0);
 }
 
 //! DllContest:0x000125A8 f_DllContest_000125A8

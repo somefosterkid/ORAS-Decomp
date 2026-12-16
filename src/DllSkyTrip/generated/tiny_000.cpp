@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllSkyTrip/Unk_f_DllSkyTrip_0000417C_Arg0.h"
 
 u32 f_DllSkyTrip_00008458();
 u32 f_DllSkyTrip_00000340(u32, u32);
@@ -49,18 +50,18 @@ void f_DllSkyTrip_00004124()
 }
 
 //! DllSkyTrip:0x0000417C f_DllSkyTrip_0000417C
-void f_DllSkyTrip_0000417C(u8 *a0)
+void f_DllSkyTrip_0000417C(Unk_f_DllSkyTrip_0000417C_Arg0 *a0)
 {
-    if (*(u8 *)(a0 + 4) != 0) {
+    if (a0->m_4 != 0) {
         return;
     }
     u32 v0 = f_DllSkyTrip_00000340((u32)0xA00AA, (u32)0xFFFFFFFF);
     if (v0 == 0) {
-        *(u8 *)(a0 + 4) = (u8)(*(u8 *)(a0 + 4) + 1);
+        a0->m_4 = (u8)(a0->m_4 + 1);
         return;
     }
     f_DllSkyTrip_00000350((u32)0xA00AA, (u32)0, (u32)0xFFFFFFFF);
-    *(u8 *)(a0 + 4) = (u8)(*(u8 *)(a0 + 4) + 1);
+    a0->m_4 = (u8)(a0->m_4 + 1);
 }
 
 //! DllSkyTrip:0x000042B0 f_DllSkyTrip_000042B0
