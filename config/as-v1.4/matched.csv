@@ -3801,6 +3801,7 @@ where,symbol,source,key
 0x003A9A50,sub_003A9A50,src/main/generated/tiny_003.cpp,d08abb735abbaea7
 0x003A9A60,sub_003A9A60,src/main/generated/tiny_003.cpp,84720beba280de72
 0x003A9AD0,sub_003A9AD0,src/main/generated/tiny_003.cpp,706ebe125aef6153
+0x003A9B24,sub_main_003A9B24,src/main/autoport/main_003A9B24.cpp,70e670ccaebeb7cd
 0x003A9B54,sub_003A9B54,src/main/generated/tiny_003.cpp,c2323d10a6756b7b
 0x003A9B58,sub_003A9B58,src/main/generated/tiny_003.cpp,e2f43fd8922f7ead
 0x003A9B94,sub_main_003A9B94,src/main/autoport/main_003A9908.cpp,784a9912d7683d7c
