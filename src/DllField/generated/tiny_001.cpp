@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllField/Unk_f_DllField_00070A74_Arg0.h"
 #include "DllField/Unk_f_DllField_0004F338_Arg1.h"
 #include "DllField/Unk_f_DllField_0005530C_Arg0.h"
 #include "DllField/Unk_f_DllField_00055324_Arg0.h"
@@ -1198,9 +1199,9 @@ u32 f_DllField_00070880(u8 *a0)
 }
 
 //! DllField:0x00070A74 f_DllField_00070A74
-void f_DllField_00070A74(u8 *a0, u32 a1)
+void f_DllField_00070A74(Unk_f_DllField_00070A74_Arg0 *a0, u32 a1)
 {
-    f_DllField_00070A80(a0, *(u8 *)(a0 + 1076), a1);
+    f_DllField_00070A80((u8 *)a0, a0->m_434, a1);
 }
 
 //! DllField:0x00070D38 f_DllField_00070D38

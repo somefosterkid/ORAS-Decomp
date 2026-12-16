@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_00254E54_Arg0.h"
 #include "main/Unk_sub_002169F0_Arg0.h"
 #include "main/Unk_sub_00219974_Arg2.h"
 #include "main/Unk_sub_00219974_Arg3.h"
@@ -1301,10 +1302,10 @@ void sub_002549BC()
 }
 
 //! 0x00254E54 sub_00254E54
-void sub_00254E54(u8 *a0)
+void sub_00254E54(Unk_sub_00254E54_Arg0 *a0)
 {
-    *(u8 *)(a0 + 576) = (u8)0;
-    sub_00254E60(a0, (u32)0);
+    a0->m_240 = (u8)0;
+    sub_00254E60((u8 *)a0, (u32)0);
 }
 
 //! 0x002557D8 sub_002557D8
