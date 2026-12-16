@@ -11,8 +11,10 @@ struct Unk_DllBattle_0006F3F4 {
     u8 unk_5A[0x14];
     u8 m_count;
     u8 m_maxCount;
+    u8 m_70;
 
     void f_DllBattle_0006F3F4(u32 value);
+    void f_DllBattle_0006F4C8(u32 value);
 };
 
 #endif
