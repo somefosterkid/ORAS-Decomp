@@ -1,5 +1,6 @@
 //! DllBattleMatch:0x00014518 sub_DllBattleMatch_00014518
 #include "types.h"
+#include "DllBattleMatch/Unk_sub_DllBattleMatch_00014518_Arg0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -9,7 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined4 sub_DllBattleMatch_000003DC(...);
 extern "C" int sub_DllBattleMatch_000005E4(...);
 extern "C" int * sub_DllBattleMatch_00000754(...);
-extern "C" void sub_DllBattleMatch_00014518(u8 *param_1,int *param_2,undefined4 param_3)
+extern "C" void sub_DllBattleMatch_00014518(Unk_sub_DllBattleMatch_00014518_Arg0 *param_1, int *param_2, undefined4 param_3)
 {
   int *piVar1;
   undefined4 uVar2;
@@ -26,7 +27,7 @@ extern "C" void sub_DllBattleMatch_00014518(u8 *param_1,int *param_2,undefined4 
     sub_DllBattleMatch_000005E4(uVar2,param_3);
     uVar2 = 10;
   }
-  *(undefined4 *)(param_1 + 0x38) = uVar2;
+  param_1->m_38 = uVar2;
   return;
 }
 

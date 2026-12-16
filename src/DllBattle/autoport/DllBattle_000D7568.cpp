@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllBattle:0x000D7C7C sub_DllBattle_000D7C7C
 #include "types.h"
+#include "DllBattle/Unk_sub_DllBattle_000D7C7C_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,29 +10,29 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_DllBattle_000D7C7C(u8 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
+extern "C" void sub_DllBattle_000D7C7C(Unk_sub_DllBattle_000D7C7C_Arg0 *param_1, undefined4 *param_2, undefined4 *param_3, undefined4 param_4)
 {
   undefined4 uVar1;
   undefined4 uVar2;
   
   uVar1 = param_2[1];
   uVar2 = param_2[2];
-  *(undefined4 *)(param_1 + 4) = *param_2;
-  *(undefined4 *)(param_1 + 8) = uVar1;
-  *(undefined4 *)(param_1 + 0xc) = uVar2;
+  param_1->m_4 = *param_2;
+  param_1->m_8 = uVar1;
+  param_1->m_C = uVar2;
   uVar1 = param_2[1];
   uVar2 = param_2[2];
-  *(undefined4 *)(param_1 + 0x1c) = *param_2;
-  *(undefined4 *)(param_1 + 0x20) = uVar1;
-  *(undefined4 *)(param_1 + 0x24) = uVar2;
+  param_1->m_1C = *param_2;
+  param_1->m_20 = uVar1;
+  param_1->m_24 = uVar2;
   uVar1 = param_3[1];
   uVar2 = param_3[2];
-  *(undefined4 *)(param_1 + 0x10) = *param_3;
-  *(undefined4 *)(param_1 + 0x14) = uVar1;
-  *(undefined4 *)(param_1 + 0x18) = uVar2;
-  *(undefined4 *)(param_1 + 0x2c) = param_4;
-  *(undefined4 *)(param_1 + 0x28) = 0;
-  *(undefined1 *)(param_1 + 0x30) = 0;
+  param_1->m_10 = *param_3;
+  param_1->m_14 = uVar1;
+  param_1->m_18 = uVar2;
+  param_1->m_2C = param_4;
+  param_1->m_28 = 0;
+  param_1->m_30 = 0;
   return;
 }
 

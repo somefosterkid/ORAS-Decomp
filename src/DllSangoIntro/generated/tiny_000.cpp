@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllSangoIntro/Unk_f_DllSangoIntro_00006610_Arg0.h"
 
 u32 f_DllSangoIntro_000001A8();
 u32 f_DllSangoIntro_00000350();
@@ -66,12 +67,12 @@ void f_DllSangoIntro_000051C4()
 }
 
 //! DllSangoIntro:0x00006610 f_DllSangoIntro_00006610
-u8 *f_DllSangoIntro_00006610(u8 *a0)
+u8 *f_DllSangoIntro_00006610(Unk_f_DllSangoIntro_00006610_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 96) != 1) {
-        return a0;
+    if (a0->m_60 != 1) {
+        return (u8 *)a0;
     }
-    return f_DllSangoIntro_00005910(a0, *(u32 *)(a0 + 96));
+    return f_DllSangoIntro_00005910((u8 *)a0, a0->m_60);
 }
 
 //! DllSangoIntro:0x00006C20 f_DllSangoIntro_00006C20

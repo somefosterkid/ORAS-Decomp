@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBag/Unk_f_DllBag_00014310_Arg0.h"
 
 u32 f_DllBag_0000BCB0(u32);
 u32 f_DllBag_00000CB8(u8 *);
@@ -35,18 +36,18 @@ u32 f_DllBag_00008274(u32 a0)
 }
 
 //! DllBag:0x00014310 f_DllBag_00014310
-u32 f_DllBag_00014310(u8 *a0)
+u32 f_DllBag_00014310(Unk_f_DllBag_00014310_Arg0 *a0)
 {
-    *(u32 *)(a0 + 136) = 0;
-    f_DllBag_00000CB8(a0);
-    u32 v2 = f_DllBag_00000CC0(a0);
+    a0->m_88 = 0;
+    f_DllBag_00000CB8((u8 *)a0);
+    u32 v2 = f_DllBag_00000CC0((u8 *)a0);
     if (v2 == 0) {
         return v2;
     }
-    if (*(u32 *)(a0 + 136) == 0) {
-        *(u32 *)(a0 + 136) = 1;
+    if (a0->m_88 == 0) {
+        a0->m_88 = 1;
     }
-    return (*(u32 *)(a0 + 136) == 0 ? 1 : *(u32 *)(a0 + 136));
+    return (a0->m_88 == 0 ? 1 : a0->m_88);
 }
 
 //! DllBag:0x0001435C f_DllBag_0001435C

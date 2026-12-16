@@ -1,22 +1,23 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllKawaigariArrange/Unk_f_DllKawaigariArrange_00005060_Arg0.h"
 
 u8 *f_DllKawaigariArrange_00000398(u32, u32, u32, u32);
 
 //! DllKawaigariArrange:0x00005060 f_DllKawaigariArrange_00005060
-u8 *f_DllKawaigariArrange_00005060(u8 *a0, u32 a1)
+u8 *f_DllKawaigariArrange_00005060(Unk_f_DllKawaigariArrange_00005060_Arg0 *a0, u32 a1)
 {
     if (a1 == 0) {
-        return f_DllKawaigariArrange_00000398(*(u32 *)(a0 + 4), (u32)0, (u32)0x45, (u32)0);
+        return f_DllKawaigariArrange_00000398(a0->m_4, (u32)0, (u32)0x45, (u32)0);
     }
     if (a1 == 1) {
-        return f_DllKawaigariArrange_00000398(*(u32 *)(a0 + 4), (u32)0, (u32)0x45, (u32)1);
+        return f_DllKawaigariArrange_00000398(a0->m_4, (u32)0, (u32)0x45, (u32)1);
     }
     if (a1 != 2) {
-        return a0;
+        return (u8 *)a0;
     }
-    return f_DllKawaigariArrange_00000398(*(u32 *)(a0 + 4), (u32)0, (u32)0x45, (u32)2);
+    return f_DllKawaigariArrange_00000398(a0->m_4, (u32)0, (u32)0x45, (u32)2);
 }
 
 //! DllKawaigariArrange:0x0000794C f_DllKawaigariArrange_0000794C

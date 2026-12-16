@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x0005D340 sub_DllField_0005D340
 #include "types.h"
+#include "DllField/Unk_sub_DllField_0005D340_Arg1.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,14 +12,14 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllField_00001048(...);
 extern "C" int sub_DllField_00003138(...);
 extern "C" int sub_DllField_00003140(...);
-extern "C" undefined4 sub_DllField_0005D340(undefined4 param_1,u8 *param_2)
+extern "C" undefined4 sub_DllField_0005D340(undefined4 param_1, Unk_sub_DllField_0005D340_Arg1 *param_2)
 {
   int iVar1;
   uint uVar2;
   uint uVar3;
   
-  uVar3 = *(uint *)(param_2 + 4) & 0xffff;
-  uVar2 = *(uint *)(param_2 + 8) & 0xffff;
+  uVar3 = param_2->m_4 & 0xffff;
+  uVar2 = param_2->m_8 & 0xffff;
   iVar1 = sub_DllField_00001048();
   iVar1 = **(int **)(*(int *)(iVar1 + 0xc) + 0x1c) + 0x1beb4;
   sub_DllField_00003138(iVar1,uVar2,uVar3);

@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBox/Unk_f_DllBox_000106AC_Arg0.h"
+#include "DllBox/Unk_f_DllBox_0001F550_Arg0.h"
 #include "DllBox/Unk_f_DllBox_00004778_Arg0.h"
 
 u32 f_DllBox_000102D8(u8 *, u32);
@@ -43,17 +45,17 @@ u32 f_DllBox_00004778(Unk_f_DllBox_00004778_Arg0 *a0)
 }
 
 //! DllBox:0x000106AC f_DllBox_000106AC
-u32 f_DllBox_000106AC(u8 *a0)
+u32 f_DllBox_000106AC(Unk_f_DllBox_000106AC_Arg0 *a0)
 {
-    u32 v0 = f_DllBox_000002B8(*(u32 *)(a0 + 16), (u32)0x10, (u32)0);
+    u32 v0 = f_DllBox_000002B8(a0->m_10, (u32)0x10, (u32)0);
     if (v0 != 0) {
         return 1;
     }
-    u32 v1 = f_DllBox_000002B8(*(u32 *)(a0 + 16), (u32)0x20, (u32)0);
+    u32 v1 = f_DllBox_000002B8(a0->m_10, (u32)0x20, (u32)0);
     if (v1 != 0) {
         return 1;
     }
-    u32 v2 = f_DllBox_00000360(*(u32 *)(a0 + 20));
+    u32 v2 = f_DllBox_00000360(a0->m_14);
     if (v2 == 0) {
         return v2;
     }
@@ -71,18 +73,18 @@ void f_DllBox_000194F8()
 }
 
 //! DllBox:0x0001F550 f_DllBox_0001F550
-u32 f_DllBox_0001F550(u8 *a0)
+u32 f_DllBox_0001F550(Unk_f_DllBox_0001F550_Arg0 *a0)
 {
-    *(u32 *)(a0 + 136) = 0;
-    f_DllBox_000009E8(a0);
-    u32 v2 = f_DllBox_000009F0(a0);
+    a0->m_88 = 0;
+    f_DllBox_000009E8((u8 *)a0);
+    u32 v2 = f_DllBox_000009F0((u8 *)a0);
     if (v2 == 0) {
         return v2;
     }
-    if (*(u32 *)(a0 + 136) == 0) {
-        *(u32 *)(a0 + 136) = 1;
+    if (a0->m_88 == 0) {
+        a0->m_88 = 1;
     }
-    return (*(u32 *)(a0 + 136) == 0 ? 1 : *(u32 *)(a0 + 136));
+    return (a0->m_88 == 0 ? 1 : a0->m_88);
 }
 
 //! DllBox:0x0001F59C f_DllBox_0001F59C

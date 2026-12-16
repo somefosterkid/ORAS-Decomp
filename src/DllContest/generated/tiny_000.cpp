@@ -1,6 +1,11 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllContest/Unk_f_DllContest_0000DD28_Arg0.h"
+#include "DllContest/Unk_f_DllContest_00012CD4_Arg0.h"
+#include "DllContest/Unk_f_DllContest_00012CE0_Arg0.h"
+#include "DllContest/Unk_f_DllContest_00012D34_Arg0.h"
+#include "DllContest/Unk_f_DllContest_00012DA4_Var0.h"
 #include "DllContest/Unk_f_DllContest_00011E68_Arg0.h"
 #include "DllContest/Unk_f_DllContest_00011E68_Arg1.h"
 #include "DllContest/Unk_f_DllContest_00012588_Arg0.h"
@@ -180,12 +185,12 @@ void f_DllContest_0000DB90()
 }
 
 //! DllContest:0x0000DD28 f_DllContest_0000DD28
-u32 f_DllContest_0000DD28(u8 *a0)
+u32 f_DllContest_0000DD28(Unk_f_DllContest_0000DD28_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 28) == 0) {
-        return *(u32 *)(a0 + 28);
+    if (a0->m_1C == 0) {
+        return a0->m_1C;
     }
-    return f_DllContest_00000528(*(u32 *)(a0 + 28));
+    return f_DllContest_00000528(a0->m_1C);
 }
 
 //! DllContest:0x0000DFFC f_DllContest_0000DFFC
@@ -369,21 +374,21 @@ void f_DllContest_00012C78()
 }
 
 //! DllContest:0x00012CD4 f_DllContest_00012CD4
-s8 f_DllContest_00012CD4(u8 *a0)
+s8 f_DllContest_00012CD4(Unk_f_DllContest_00012CD4_Arg0 *a0)
 {
-    return *(s8 *)((a0 + 2048) + 128);
+    return a0->m_880;
 }
 
 //! DllContest:0x00012CE0 f_DllContest_00012CE0
-s8 f_DllContest_00012CE0(u8 *a0)
+s8 f_DllContest_00012CE0(Unk_f_DllContest_00012CE0_Arg0 *a0)
 {
-    return *(s8 *)((a0 + 2048) + 129);
+    return a0->m_881;
 }
 
 //! DllContest:0x00012D34 f_DllContest_00012D34
-u8 *f_DllContest_00012D34(u8 *a0)
+u8 *f_DllContest_00012D34(Unk_f_DllContest_00012D34_Arg0 *a0)
 {
-    return ((u8 *)*(u32 *)(a0 + 3280) + 4);
+    return (a0->m_CD0 + 4);
 }
 
 //! DllContest:0x00012D50 f_DllContest_00012D50
@@ -395,8 +400,8 @@ u32 f_DllContest_00012D50(u32 a0, u32 a1)
 //! DllContest:0x00012DA4 f_DllContest_00012DA4
 u8 *f_DllContest_00012DA4()
 {
-    u8 *v0 = f_DllContest_000005B0();
-    return (((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 28)) + 73728) + 2464);
+    Unk_f_DllContest_00012DA4_Var0 *v0 = (Unk_f_DllContest_00012DA4_Var0 *)f_DllContest_000005B0();
+    return (((u8 *)*(u32 *)(v0->m_1C) + 73728) + 2464);
 }
 
 //! DllContest:0x000133E0 f_DllContest_000133E0

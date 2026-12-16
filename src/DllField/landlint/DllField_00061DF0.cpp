@@ -1,5 +1,6 @@
 //! DllField:0x00061DF0 sub_DllField_00061DF0
 #include "types.h"
+#include "DllField/Unk_sub_DllField_00061DF0_Arg1.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -13,7 +14,7 @@ extern "C" int sub_DllField_00003400(...);
 extern "C" int sub_DllField_00003408(...);
 extern "C" int sub_DllField_00003508(...);
 extern "C" undefined4 sub_DllField_000035D0(...);
-extern "C" undefined4 sub_DllField_00061DF0(undefined4 param_1,u8 *param_2)
+extern "C" undefined4 sub_DllField_00061DF0(undefined4 param_1, Unk_sub_DllField_00061DF0_Arg1 *param_2)
 {
   int iVar1;
   int iVar2;
@@ -21,7 +22,7 @@ extern "C" undefined4 sub_DllField_00061DF0(undefined4 param_1,u8 *param_2)
   uint uVar4;
   undefined1 auStack_18 [12];
   
-  uVar4 = *(uint *)(param_2 + 4) & 0xffff;
+  uVar4 = param_2->m_4 & 0xffff;
   iVar1 = sub_DllField_00001048();
   sub_DllField_00003508(auStack_18,**(int **)(*(int *)(iVar1 + 0xc) + 0x1c) + 0x20400,uVar4);
   iVar2 = sub_DllField_00003400(auStack_18);

@@ -1,6 +1,13 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllGts/Unk_f_DllGts_000044EC_Arg0.h"
+#include "DllGts/Unk_f_DllGts_00004630_Arg0.h"
+#include "DllGts/Unk_f_DllGts_00004F8C_Arg0.h"
+#include "DllGts/Unk_f_DllGts_000053F8_Arg0.h"
+#include "DllGts/Unk_f_DllGts_00007DC4_Arg0.h"
+#include "DllGts/Unk_f_DllGts_00009A00_Arg0.h"
+#include "DllGts/Unk_f_DllGts_00011BDC_Arg0.h"
 #include "DllGts/Unk_f_DllGts_00004F9C_Arg0.h"
 #include "DllGts/Unk_f_DllGts_000136FC_Arg0.h"
 #include "DllGts/Unk_f_DllGts_00019468_Arg0.h"
@@ -432,16 +439,16 @@ void f_DllGts_000044E0(Unk_f_DllGts_000044E0_Arg0 *a0)
 }
 
 //! DllGts:0x000044EC f_DllGts_000044EC
-u32 f_DllGts_000044EC(u8 *a0)
+u32 f_DllGts_000044EC(Unk_f_DllGts_000044EC_Arg0 *a0)
 {
-    *(u32 *)(a0 + 92) = 0;
+    a0->m_5C = 0;
     return 0x34;
 }
 
 //! DllGts:0x00004630 f_DllGts_00004630
-u32 f_DllGts_00004630(u8 *a0)
+u32 f_DllGts_00004630(Unk_f_DllGts_00004630_Arg0 *a0)
 {
-    *(u32 *)(a0 + 92) = 0;
+    a0->m_5C = 0;
     return 0x28;
 }
 
@@ -465,9 +472,9 @@ u32 f_DllGts_00004CEC(Unk_f_DllGts_00004CEC_Arg0 *a0)
 }
 
 //! DllGts:0x00004F8C f_DllGts_00004F8C
-u32 f_DllGts_00004F8C(u8 *a0)
+u32 f_DllGts_00004F8C(Unk_f_DllGts_00004F8C_Arg0 *a0)
 {
-    *(u32 *)(a0 + 28) = 8;
+    a0->m_1C = 8;
     return 6;
 }
 
@@ -487,9 +494,9 @@ void f_DllGts_000052D0(u8 *a0)
 }
 
 //! DllGts:0x000053F8 f_DllGts_000053F8
-u32 f_DllGts_000053F8(u8 *a0)
+u32 f_DllGts_000053F8(Unk_f_DllGts_000053F8_Arg0 *a0)
 {
-    *(u32 *)(a0 + 28) = 0x1D;
+    a0->m_1C = 0x1D;
     return 6;
 }
 
@@ -556,9 +563,9 @@ void f_DllGts_00007D28(Unk_f_DllGts_00007D28_Arg0 *a0)
 }
 
 //! DllGts:0x00007DC4 f_DllGts_00007DC4
-u32 f_DllGts_00007DC4(u8 *a0)
+u32 f_DllGts_00007DC4(Unk_f_DllGts_00007DC4_Arg0 *a0)
 {
-    f_DllGts_000003CC(*(u32 *)(a0 + 32), (u32)1);
+    f_DllGts_000003CC(a0->m_20, (u32)1);
     return 4;
 }
 
@@ -608,9 +615,9 @@ void f_DllGts_00009984()
 }
 
 //! DllGts:0x00009A00 f_DllGts_00009A00
-u32 f_DllGts_00009A00(u8 *a0)
+u32 f_DllGts_00009A00(Unk_f_DllGts_00009A00_Arg0 *a0)
 {
-    f_DllGts_000003CC(*(u32 *)(a0 + 32), (u32)1);
+    f_DllGts_000003CC(a0->m_20, (u32)1);
     return 4;
 }
 
@@ -733,9 +740,9 @@ void f_DllGts_00011B8C(Unk_f_DllGts_00011B8C_Arg0 *a0)
 }
 
 //! DllGts:0x00011BDC f_DllGts_00011BDC
-u32 f_DllGts_00011BDC(u8 *a0)
+u32 f_DllGts_00011BDC(Unk_f_DllGts_00011BDC_Arg0 *a0)
 {
-    f_DllGts_000003CC(*(u32 *)(a0 + 36), (u32)1);
+    f_DllGts_000003CC(a0->m_24, (u32)1);
     return 3;
 }
 
