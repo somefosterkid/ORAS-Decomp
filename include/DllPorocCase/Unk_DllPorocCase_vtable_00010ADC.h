@@ -8,8 +8,14 @@
 struct Unk_DllPorocCase_vtable_00010ADC_Poly {
     virtual void vf0(u32 a1, u32 a2, u32 a3);
     virtual void vf1(u32 a1, u32 a2, u32 a3);
-    virtual void vf2(u32 a1, u32 a2, u32 a3);
+    virtual void vf2(u32 a1, u32 a2);
     virtual void vf3(u32 a1);
+};
+
+// intrusive list link (sentinel at +0x128 of the case object)
+struct Unk_PorocLink {
+    Unk_PorocLink *next;
+    Unk_PorocLink *prev;
 };
 
 // module DllPorocCase; vtable of 16 slots
@@ -18,13 +24,14 @@ struct Unk_DllPorocCase_vtable_00010ADC_Poly {
 class Unk_DllPorocCase_vtable_00010ADC {
 public:
     Unk_DllPorocCase_vtable_00010ADC();  // ctor DllPorocCase:0000ABB8
+    typedef void (Unk_DllPorocCase_vtable_00010ADC::*PorocCaseFn)();
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllPorocCase_vtable_00010ADC();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -55,7 +62,7 @@ public:
     u8 unk_80[0x4];
     u32 m_84;  // +0x84, 1 fn
     u32 m_88;  // +0x88, 2 fn
-    void * m_8c;  // +0x8c, 1 fn
+    u32 *m_8c;  // +0x8c, 1 fn
     void * m_90;  // +0x90, 1 fn
     void * m_94;  // +0x94, 1 fn
     u8 unk_98[0x8];
@@ -69,8 +76,7 @@ public:
     u8 unk_B8[0x8];
     Unk_DllPorocCase_vtable_00010ADC_Poly *m_c0;  // +0xc0, 2 fn, slots called 0x4,0x8
     u8 unk_C4[0xc];
-    u32 m_d0;  // +0xd0, 4 fn
-    u32 m_d4;  // +0xd4, 4 fn
+    void (Unk_DllPorocCase_vtable_00010ADC::*m_d0)();  // +0xd0 (pointer to member function, 8 bytes on 32-bit)
     u32 m_d8;  // +0xd8, 3 fn
     s16 m_dc;  // +0xdc, 1 fn
     u8 unk_DE[0x3e];
@@ -79,8 +85,7 @@ public:
     u8 m_11f;  // +0x11f, 1 fn
     u8 m_120;  // +0x120, 1 fn
     u8 unk_121[0x7];
-    void * m_128;  // +0x128, 3 fn
-    u8 unk_12C[0x4];
+    Unk_PorocLink m_128;  // +0x128, 3 fn (list sentinel)
     u32 m_130;  // +0x130, 2 fn
     u32 m_134;  // +0x134, 2 fn
     u32 m_138;  // +0x138, 2 fn
