@@ -78,4 +78,26 @@ struct Unk_DllField_Host7 {
     void f_DllField_0000D704();
 };
 
+struct Unk_DllField_Rec16_7 {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+};
+
+struct Unk_DllField_Rec20_7 {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+    u32 m_10;
+};
+
+struct Unk_DllField_Loader7 {
+    u8 m_unk00[0x5c];
+    void* m_5c;
+
+    void f_DllField_0000DEE8();
+};
+
 #endif
