@@ -3638,6 +3638,7 @@ where,symbol,source,key
 0x003577F4,sub_003577F4,src/main/unsorted/sub_003577F4.cpp,69f8249b5374d8ef
 0x0035797C,Unk_main_vtable_005DD408D1Ev,src/main/unsorted/Unk_main_vtable_005DD408.cpp,7d0b6f09e757fd7b
 0x00357D00,sub_main_00357D00,src/main/landlint/main_00357D00.cpp,ff2855a176cb5bc7
+0x00358224,sub_main_00358224,src/main/landlint/fpreg/main_00358224.cpp,2c0f922f4af7167a
 0x0035861C,sub_main_0035861C,src/main/m2c/main_0035861C.cpp,0f9b8e6a35b2794e
 0x00358860,sub_main_00358860,src/main/landlint/main_00358860.cpp,cdbcc9ab71b9e211
 0x00358AF0,sub_00358AF0,src/main/unsorted/Unk_main_small_00353EDC.cpp,4033494d70f02983
