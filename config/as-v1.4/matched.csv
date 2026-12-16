@@ -7840,6 +7840,7 @@ where,symbol,source,key
 0x00507E9C,sub_00507E9C,src/main/generated/tiny_006.cpp,b3801a6495cb23c3
 0x00507EB0,sub_00507EB0,src/main/generated/tiny_006.cpp,be3c55c660ccb8c1
 0x005096E0,sub_005096E0,src/main/generated/fwd_005096E0.cpp,35e56d4bde826c58
+0x0050A824,sub_main_0050A824,src/main/autoport/main_0050A824.cpp,7774a4e40e0e837d
 0x0050BEBC,sub_0050BEBC,src/main/generated/tiny_006.cpp,7b8aab7bdbce3a72
 0x0050C0A0,sub_0050C0A0,src/main/generated/tiny_006.cpp,27baa85711d8a960
 0x0050C170,sub_main_0050C170,src/main/autoport/main_0050BF68.cpp,a25760b0995903b1
