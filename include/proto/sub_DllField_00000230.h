@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllField_00000230(u32 a, u32 b, s32 c);
+struct Unk_main_vtable_005DCC80_Target;
+
+extern "C" s32 sub_DllField_00000230(Unk_main_vtable_005DCC80_Target* a, u32 b, s32 c);
 
 #endif

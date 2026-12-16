@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-void sub_0038B600(void* p, void* obj, u32 a);
+int sub_0038B600(void* p, void* obj, u32 a);
 
 #endif
