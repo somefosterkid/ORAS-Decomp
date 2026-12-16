@@ -7882,6 +7882,7 @@ where,symbol,source,key
 0x00529B08,sub_00529B08,src/main/generated/tiny_006.cpp,5d80899f9d8e9f80
 0x00529B18,sub_00529B18,src/main/generated/tiny_006.cpp,e60767056a9eb918
 0x00529B48,sub_00529B48,src/main/generated/tiny_006.cpp,de35f268b4e2bf78
+0x0052A608,sub_main_0052A608,src/main/autoport/main_0052A608.cpp,5eb3c84c4e4d6585
 0x0052A8E8,sub_main_0052A8E8,src/main/autoport/main_0052A6E0.cpp,3b885a2b71cf0c3a
 0x0052A914,sub_0052A914,src/main/generated/tiny_006.cpp,885cce4df66e613b
 0x0052B4D8,sub_0052B4D8,src/main/unsorted/sub_0052B4D8.cpp,a586cf01224648e6
