@@ -3455,11 +3455,13 @@ where,symbol,source,key
 0x00344498,Unk_main_vtable_005DCF84D0Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,a0c4c86218bcb42b
 0x003444D0,Unk_main_vtable_005DCF84D2Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,9f2275b8ff1607be
 0x00344504,sub_main_00344504,src/main/autoport/main_0034431C.cpp,f2bec6a117067392
+0x00344608,sub_main_00344608,src/main/TableCheck344608.cpp,f42c6196d037176d
 0x00344838,sub_main_00344838,src/main/landlint/main_00344838.cpp,36c0959d9e9078af
 0x00344A80,sub_00344A80,src/main/generated/tiny_002.cpp,22c913516bd2ace1
 0x00345168,sub_00345168,src/main/generated/tiny_002.cpp,b931c619c5e3dcc4
 0x00345174,sub_00345174,src/main/generated/tiny_002.cpp,f82d869ff84bdf38
 0x00345180,sub_main_00345180,src/main/autoport/main_00345180.cpp,d892a7b587e1b663
+0x003451A0,sub_main_003451A0,src/main/ScrollStateStep.cpp,2abdb2eb6e32f01b
 0x003455A4,sub_003455A4,src/main/generated/tiny_002.cpp,ee507e04319d1551
 0x0034562C,Unk_main_vtable_005DD024D0Ev,src/main/unsorted/DeletingDtors.cpp,c2f9e3698ce691bf
 0x00345630,sub_00345630,src/main/generated/tiny_002.cpp,27199f226b9ef08b
