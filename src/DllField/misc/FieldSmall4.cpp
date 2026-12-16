@@ -1,7 +1,7 @@
 #include "DllField/FieldSmall.h"
+#include "proto/sub_DllField_00000330.h"
 #include "proto/sub_0011F074.h"
 
-int f_DllField_00000330(int a, int b, int c);
 FieldGameSys* f_DllField_00001048();
 extern void sub_004511BC(FieldWorld* w, u32 a, u32 b);
 extern void sub_0045A63C(FieldPartH* p, u32 a, u32 b, u32 c);
@@ -21,7 +21,7 @@ u32 f_DllField_00058C44(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u8 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     sub_004511BC(f_DllField_00001048()->m_1c->m_00, a, b);
     return 0;
 }
@@ -67,7 +67,7 @@ u32 f_DllField_00059C88(FieldScriptCtx* ctx, const u32* args)
     {
         void* q = sub_004E3F90(r);
         if (q) f_DllField_0009018C(q, 0);
-        else f_DllField_00000330(0, 0, 0);
+        else sub_DllField_00000330(0, 0, 0);
     }
     return 0;
 }
@@ -101,7 +101,7 @@ u32 f_DllField_0005BCD8(FieldScriptCtx* ctx, const u32* args)
     {
         void* q = sub_004E3F90(r);
         if (q) return f_DllField_00090578(q);
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     }
     return 0;
 }
@@ -258,10 +258,10 @@ void* f_DllField_00078064(int i)
 {
     if (i >= 17)
     {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
         i = 0;
     }
-    if (!data_DllField_000F32A8[i]) f_DllField_00000330(0, 0, 0);
+    if (!data_DllField_000F32A8[i]) sub_DllField_00000330(0, 0, 0);
     return data_DllField_000F32A8[i];
 }
 
@@ -277,7 +277,7 @@ u32 f_DllField_000589AC()
     case 6:
         return 0;
     default:
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     case 1:
     case 3:
         return 2;
@@ -296,7 +296,7 @@ u32 f_DllField_000575D4(FieldScriptCtx* ctx, const u32* args)
     if (v == -1) v = sub_003FE47C(ctx->m_44->m_90, 0x8011);
     void* r = sub_004E3870(res, v);
     if (r) return sub_003F92C4(r);
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     return 0;
 }
 
@@ -315,7 +315,7 @@ u32 f_DllField_0005F550(FieldScriptCtx* ctx, const u32* args)
         sub_00117638(b);
         return b->m_2a2;
     }
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     return 0;
 }
 

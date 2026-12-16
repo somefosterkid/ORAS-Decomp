@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/sub_001609E0.h"
 
 // Deleting destructors (D0): complete destructor, then operator delete.
-extern void* sub_001609E0(void* p);
 extern void* sub_005370CC(void* obj);
 extern void* sub_00538044(void* obj);
 extern void* sub_0053AF70(void* obj);

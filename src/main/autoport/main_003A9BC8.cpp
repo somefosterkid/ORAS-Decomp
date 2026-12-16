@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0016035C(...);
+extern "C" s32 sub_0016035C(...);
 
 
 
@@ -101,5 +101,5 @@ extern "C" void sub_main_003A9BC8(u8 *arg0) {
     int temp_r4_t33_t63 = temp_r4_t33;
     sub_main_00160294(temp_r4_t33_t63);
     sub_main_002018D4(temp_r5, &(*p_sub_main_003A9B5496), arg0);
-    sub_main_0016035C(temp_r4);
+    sub_0016035C(temp_r4);
 }

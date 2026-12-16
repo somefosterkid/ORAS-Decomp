@@ -1,9 +1,9 @@
 #include "netapp/LiveCupNetSystem.h"
+#include "proto/sub_002FFAAC.h"
 
 extern "C" void* sub_00139C3C();
 extern "C" void sub_0041BBA0(void* obj, u32 arg);
 extern "C" void* sub_0044B364(void* obj);
-extern "C" void sub_002FFAAC(void* ptr);
 extern "C" void sub_0042C810(void* netGame, u16 syncNo);
 extern "C" u32 sub_0042D2D4(void* netGame);
 extern void sub_00126174(s32 a, s32 b, s32 c);   // return-only (a release-build assert)

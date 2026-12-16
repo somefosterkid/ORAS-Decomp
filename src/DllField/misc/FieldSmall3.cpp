@@ -1,8 +1,8 @@
 #include "DllField/FieldSmall3.h"
+#include "proto/sub_DllField_00000330.h"
 
 void sub_003BF748(void* p, s32 a, s32 b);
 void sub_004028D0(void* p);
-int f_DllField_00000330(int a, int b, int c);
 
 // unmatched (r2/r3 temp order): f_DllField_000915B4
 void f_DllField_000915B4(FieldPair5* dst, const FieldPair5* src)
@@ -77,7 +77,7 @@ void f_DllField_0008B6E8(FieldCall5* p, s32 flag, s32 unused)
         if (p->m_04)
             p->m_04->vf5(flag, unused);
     } else {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     }
 }
 
@@ -99,6 +99,6 @@ FieldEntry12* f_DllField_00088E74(u32 key)
         if (e->m_00 == key)
             return e;
     }
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     return data_DllField_000F17DC;
 }

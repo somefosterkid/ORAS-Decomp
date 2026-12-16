@@ -19,7 +19,7 @@ void sub_00477E8C(Unk_DllBattle_Child*, float);
 void sub_0046FDF8(Unk_DllBattle_Child*, u32, u32);
 void f_DllBattle_00062E60(struct Unk_DllBattle_vtable_000E5474*);
 void f_DllBattle_00062D88(struct Unk_DllBattle_vtable_000E5474*, u32, u32);
-void f_DllBattle_000001B8(void*);
+#include "proto/f_DllBattle_000001B8.h"
 void f_DllBattle_00000B58(void*, Unk_DllBattle_Heap*);
 
 struct Unk_DllBattle_vtable_000E518C {

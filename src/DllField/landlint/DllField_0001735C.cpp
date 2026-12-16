@@ -1,5 +1,6 @@
 //! DllField:0x0001735C sub_DllField_0001735C
 #include "types.h"
+#include "proto/sub_DllField_00000330.h"
 #include "DllField/sub_DllField_00000328.h"
 #include "DllField/sub_DllField_00000AD8.h"
 #include "DllField/Unk_sub_DllField_0001735C_Arg0.h"
@@ -10,7 +11,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_DllField_00000330(u32 a, u32 b, u32 c);
 
 extern "C" undefined4 sub_DllField_0001735C(Unk_sub_DllField_0001735C_Arg0 *param_1, int param_2) {
   int iVar1;

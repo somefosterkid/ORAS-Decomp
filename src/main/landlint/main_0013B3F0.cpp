@@ -8,7 +8,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_00160294(...);
-extern "C" s32 sub_main_0016035C(...);
+extern "C" s32 sub_0016035C(...);
 
 
 
@@ -19,7 +19,7 @@ extern "C" s32 sub_main_0013B3F0(Unk_sub_main_0013B3F0_Arg0 *arg0) {
     temp_r5 = &arg0->m_218;
     sub_main_00160294(temp_r5);
     arg0->m_214 = 0;
-    sub_main_0016035C(temp_r5);
+    sub_0016035C(temp_r5);
     var_r0 = sub_main_00145C20();
     if ((s32) (var_r0 & 0x80000000) >= 0) {
         var_r0 = 0;

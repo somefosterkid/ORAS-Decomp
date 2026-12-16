@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/sub_001609E0.h"
 
 // Deleting destructors (D0) of classes without a header: the complete destructor, then a delete.
-void sub_001609E0(void*);
 void* sub_0017328C(void*);
 void* sub_002117A4(void*);
 void* sub_0023765C(void*);

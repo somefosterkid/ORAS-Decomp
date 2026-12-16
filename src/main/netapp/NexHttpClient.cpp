@@ -1,8 +1,8 @@
 #include "netapp/NexHttpClient.h"
+#include "proto/sub_001609E0.h"
+#include "proto/sub_002FFAAC.h"
 
 extern "C" void* sub_00442B70(void* obj);
-extern "C" void sub_002FFAAC(void* ptr);
-extern "C" void sub_001609E0(void* ptr);
 
 namespace netapp {
 namespace http {

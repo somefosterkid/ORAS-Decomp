@@ -7,7 +7,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_00160294(...);
-extern "C" s32 sub_main_0016035C(...);
+extern "C" s32 sub_0016035C(...);
 
 
 extern "C" void sub_main_00330A1C(s32 arg0, Unk_sub_main_00330A1C_Arg1 *arg1) {
@@ -19,5 +19,5 @@ extern "C" void sub_main_00330A1C(s32 arg0, Unk_sub_main_00330A1C_Arg1 *arg1) {
     temp_r5 = &arg1->m_184;
     sub_main_00160294(temp_r5);
     arg1->m_180 = arg0;
-    sub_main_0016035C(temp_r5);
+    sub_0016035C(temp_r5);
 }

@@ -1,4 +1,5 @@
 #include "main/Unk_main_004BF194_Entry.h"
+#include "proto/sub_main_0017CFD8.h"
 #include "main/Unk_main_004BF194_Arg0.h"
 //! 0x004BF194 sub_main_004BF194
 #include "types.h"
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0017CFD8(Unk_main_004BF194_Arg0 *blob, s32 *offset, s32 id);
 
 extern "C" u8 *sub_main_004BF194(Unk_main_004BF194_Arg0 *arg0) {
     s32 sp0;

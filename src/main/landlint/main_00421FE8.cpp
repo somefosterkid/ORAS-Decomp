@@ -9,14 +9,14 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 **sub_main_0018490C(...);
+extern "C" u8 **sub_0018490C(...);
 
 
 extern "C" s32 sub_main_00421FE8(Unk_sub_main_00421FE8_Arg0 *arg0) {
     Unk_sub_main_00421FE8_temp_r0 *temp_r0;
     Unk_sub_main_00421FE8_temp_r0 *var_r0;
 
-    var_r0 = (Unk_sub_main_00421FE8_temp_r0 *)sub_main_0018490C(0x60);
+    var_r0 = (Unk_sub_main_00421FE8_temp_r0 *)sub_0018490C(0x60);
     if (var_r0 != 0) {
         var_r0 = (Unk_sub_main_00421FE8_temp_r0 *)sub_main_002A0BA0();
     }

@@ -1,6 +1,6 @@
+#include "proto/sub_002FFAAC.h"
 // RTTI-verified deleting destructor (D0) for field::EventPuzzleCall
 extern void* sub_0014EA9C(void* obj);
-extern void sub_002FFAAC(void* ptr);
 
 //! 0x003DC100 sub_003DC100
 void sub_003DC100(void* obj) {

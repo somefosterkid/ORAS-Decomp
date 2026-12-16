@@ -1,6 +1,6 @@
 #include "types.h"
+#include "proto/sub_main_00168DCC.h"
 
-extern "C" void sub_main_00168DCC(void *p);
 extern "C" void sub_main_00168E3C();
 extern "C" u8 *sub_main_0016BCFC(void *p, int i);
 extern "C" void sub_main_003A5F00(void *a, void *b);
