@@ -1325,6 +1325,7 @@ where,symbol,source,key
 0x00222DEC,_ZN18Unk_StateLinkOwner10SetEnabledEh,src/main/StateLinkOwner.cpp,4b6a1e0939d5c3b2
 0x002245D4,sub_002245D4,src/main/unsorted/sub_002245D4.cpp,b14a2be85eac8a32
 0x0022497C,sub_0022497C,src/main/taskqueue/HolderSinkQueue.cpp,3ecbfb97422ea203
+0x0022499C,sub_main_0022499C,src/main/autoport/main_0022499C.cpp,d532cae160c30e5b
 0x002249CC,sub_002249CC,src/main/taskqueue/HolderSinkQueue.cpp,d5de6a2f165cf511
 0x00224A80,_ZN24Unk_main_vtable_005D5DD0D1Ev,src/main/Unk_main_vtable_005D5DD0.cpp,102d884e5e150aa4
 0x00224F30,sub_00224F30,src/main/generated/tiny_001.cpp,a11b9c38b6417fd5
