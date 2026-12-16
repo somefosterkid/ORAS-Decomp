@@ -42,7 +42,8 @@ public:
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x4];
     void * m_4c;  // +0x4c, 1 fn
-    u8 unk_50[0xc];
+    u8 unk_50[0x8];
+    u32 m_58;  // typeinfer: +0x58, 1 fn
     u32 m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
