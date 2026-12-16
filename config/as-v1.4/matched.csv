@@ -8815,6 +8815,8 @@ DllBattle:0x000A3ED8,f_DllBattle_000A3ED8,src/DllBattle/Btl_A0648b.cpp,9e6c759b9
 DllBattle:0x000A4C38,f_DllBattle_000A4C38,src/DllBattle/Btl_A0648b.cpp,0063b2b09904ef53
 DllBattle:0x000A51B0,f_DllBattle_000A51B0,src/DllBattle/unsorted/f_DllBattle_000A51B0.cpp,15c2bbe1d98eb932
 DllBattle:0x000A51C0,f_DllBattle_000A51C0,src/DllBattle/unsorted/f_DllBattle_000A51C0.cpp,8e1ad9a30ee8a6b7
+DllBattle:0x000A699C,sub_DllBattle_000A699C,src/DllBattle/autoport/DllBattle_000A62FC.cpp,6aa69ef7ef1eac37
+DllBattle:0x000A6ADC,sub_DllBattle_000A6ADC,src/DllBattle/autoport/DllBattle_000A643C.cpp,60c10cfcbfa7c30b
 DllBattle:0x000A731C,f_DllBattle_000A731C,src/DllBattle/generated/tiny_000.cpp,adba68f961b714f6
 DllBattle:0x000A733C,sub_DllBattle_000A733C,src/DllBattle/autoport/DllBattle_000A6C9C.cpp,a1121f421e986ace
 DllBattle:0x000A7388,f_DllBattle_000A7388,src/DllBattle/unsorted/f_DllBattle_000A7388.cpp,165ced9b31ab60c1
@@ -12584,6 +12586,7 @@ DllField:0x0007108C,f_DllField_0007108C,src/DllField/generated/tiny_002.cpp,33e1
 DllField:0x00072EC8,sub_DllField_00072EC8,src/DllField/autoport/DllField_00072E20.cpp,68fda52a9b0a6e12
 DllField:0x000734F8,sub_DllField_000734F8,src/DllField/m2c/DllField_00073450.cpp,cc6125e4c51ecb46
 DllField:0x000735FC,f_DllField_000735FC,src/DllField/unsorted/f_DllField_000735FC.cpp,4fb9be0e9cc89b77
+DllField:0x00073D84,sub_DllField_00073D84,src/DllField/autoport/DllField_00073CDC.cpp,d70995d14870f79a
 DllField:0x0007412C,f_DllField_0007412C,src/DllField/field/Field57.cpp,50aa6a1660eb15ba
 DllField:0x00075858,f_DllField_00075858,src/DllField/generated/tiny_001.cpp,b18d6fa9e89860fc
 DllField:0x00075FE0,f_DllField_00075FE0,src/DllField/misc/FieldSmall.cpp,37ccd47f1345345b
@@ -14963,6 +14966,7 @@ DllHologramMail:0x0000DB8C,f_DllHologramMail_0000DB8C,src/DllHologramMail/genera
 DllHologramMail:0x0000DB90,f_DllHologramMail_0000DB90,src/DllHologramMail/generated/tiny_000.cpp,455b062e2c6fe0cc
 DllHologramMail:0x0000DB94,f_DllHologramMail_0000DB94,src/DllHologramMail/unsorted/f_DllHologramMail_0000DB94.cpp,c46a3bdd3c67a30c
 DllHologramMail:0x0000DBEC,f_DllHologramMail_0000DBEC,src/DllHologramMail/unsorted/f_DllHologramMail_0000DBEC.cpp,7e9510ca473d15f1
+DllHologramMail:0x0000DF30,sub_DllHologramMail_0000DF30,src/DllHologramMail/autoport/DllHologramMail_0000DF30.cpp,e15a8cd1a4389125
 DllHologramMail:0x0000DFA0,f_DllHologramMail_0000DFA0,src/DllHologramMail/generated/tiny_000.cpp,4d8a8cc7c0c4675d
 DllHologramMail:0x0000DFA4,f_DllHologramMail_0000DFA4,src/DllHologramMail/generated/tiny_000.cpp,0667d32d12661c0d
 DllHologramMail:0x0000DFA8,f_DllHologramMail_0000DFA8,src/DllHologramMail/unsorted/f_DllHologramMail_0000DFA8.cpp,6f35acf7a27f99fb
@@ -16053,6 +16057,7 @@ DllSangoZukan:0x00015EC0,f_DllSangoZukan_00015EC0,src/DllSangoZukan/generated/ti
 DllSangoZukan:0x000161D0,sub_DllSangoZukan_000161D0,src/DllSangoZukan/autoport/ZukanProbe.cpp,15b0d9d7955784d5
 DllSangoZukan:0x00018E38,f_DllSangoZukan_00018E38,src/DllSangoZukan/generated/tiny_000.cpp,b7e0fe77457cef1d
 DllSangoZukan:0x000197A0,f_DllSangoZukan_000197A0,src/DllSangoZukan/zk/Misc.cpp,51f18d6068ed1266
+DllSangoZukan:0x0001A040,sub_DllSangoZukan_0001A040,src/DllSangoZukan/autoport/DllSangoZukan_0001A040.cpp,c5135a6962ee6b3b
 DllSangoZukan:0x0001BAEC,sub_DllSangoZukan_0001BAEC,src/DllSangoZukan/autoport/DllSangoZukan_0001BAEC.cpp,f5bfe6156553a32d
 DllSangoZukan:0x0001BB84,f_DllSangoZukan_0001BB84,src/DllSangoZukan/zk/Screens.cpp,69dba8d8567f6197
 DllSangoZukan:0x0001BBC8,f_DllSangoZukan_0001BBC8,src/DllSangoZukan/zk/Screens.cpp,f52bdfec9c27d76f
