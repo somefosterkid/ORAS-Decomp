@@ -3,6 +3,7 @@
 #include "types.h"
 
 struct Unk_MainScene;
+struct Unk_MainObj28;
 struct Unk_MainStateSub { u8 m_00[4]; void *m_04; u8 m_08[0x10]; Unk_MainScene *m_18; };
 
 // the main-program state record at data_005F4F88 (shared by the slot helpers)
@@ -11,7 +12,7 @@ struct Unk_MainState
     s8 m_00;
     s8 m_01;
     u8 m_02[0x2];
-    s32 m_04;
+    union { s32 m_04; Unk_MainObj28 *m_04p; };
     u8 m_08[0x8];
     Unk_MainStateSub *m_10;
 };
