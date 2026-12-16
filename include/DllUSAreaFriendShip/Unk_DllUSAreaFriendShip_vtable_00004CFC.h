@@ -11,8 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_DllUSAreaFriendShip_vtable_00004C98)
 class Unk_DllUSAreaFriendShip_vtable_00004CFC : public Unk_DllUSAreaFriendShip_vtable_00004C98 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllUSAreaFriendShip_vtable_00004CFC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

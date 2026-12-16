@@ -10,8 +10,7 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DB244 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DB244();  // slots 0,1
     u32 m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn
 };
