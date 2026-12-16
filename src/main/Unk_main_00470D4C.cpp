@@ -2,12 +2,12 @@
 #include "types.h"
 #include "main/Unk_main_00470D4C.h"
 
-extern "C" void sub_main_00389FEC(...);
-extern "C" void sub_main_0038C1E4(...);
-extern "C" void sub_main_0038C980(...);
-extern "C" void sub_main_003917D0(...);
-extern "C" u32 sub_main_00391CEC(...);
-extern "C" s32 sub_main_00391D9C(...);
+#include "proto/sub_main_00389FEC.h"
+#include "proto/sub_main_0038C1E4.h"
+#include "proto/sub_main_0038C980.h"
+#include "proto/sub_main_003917D0.h"
+#include "proto/sub_main_00391CEC.h"
+#include "proto/sub_main_00391D9C.h"
 
 //! 0x00470D4C sub_main_00470D4C
 extern "C" void sub_main_00470D4C(Unk_main_00470D4C *obj, void *ctx)
