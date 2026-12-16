@@ -529,7 +529,7 @@ public:
     virtual void vf13();  // slot 13, DllBattle:0004860C
     virtual void vf14();  // slot 14, DllBattle:0003A448
     virtual void* vf15();  // slot 15, DllBattle:00038DFC
-    virtual void vf16();  // slot 16, DllBattle:000D2C38
+    virtual struct Unk_f_DllBattle_00063F7C_Arg0 *vf16(u32 a1);  // slot 16, DllBattle:000D2C38
     virtual void vf17();  // slot 17, DllBattle:0005B8B0
     virtual void vf18();  // slot 18, DllBattle:000D2E1C
     virtual void vf19(u32 a1);  // slot 19, DllBattle:000D2D8C; the parameters are a guess from its code (types too)
@@ -599,6 +599,7 @@ public:
     virtual u32 vf83();  // slot 83, DllBattle:0004E4F0
     virtual void vf84(u32 a1);  // slot 84, DllBattle:000D13D0; the parameters are a guess from its code (types too)
     virtual void vf85();  // slot 85, DllBattle:0003F93C
+    u32 f_0007466C(u32 mode, s32 n, u32 kind);  // DllBattle:0007466C
     virtual u8 vf86();  // slot 86, DllBattle:0003C1BC; the return type is a guess from its code
     virtual u8 vf87();  // slot 87, DllBattle:0003E5BC; the return type is a guess from its code
     virtual u8 vf88(s32 a1);  // slot 88, DllBattle:0003C1C4; the parameters are a guess from its code (types too); the return type is a guess from its code

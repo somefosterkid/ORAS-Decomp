@@ -73,9 +73,9 @@ bool Unk_DllBattle_vtable_000E57E0::vf74() {
 }
 
 // unmatched (same r2/r1 vtable-call register): DllBattle:0x000D2C38 _ZN29Unk_DllBattle_vtable_000E57E04vf16Ev
-void Unk_DllBattle_vtable_000E57E0::vf16() {
-    u32 v = vf83();
-    f_DllBattle_00076BEC(field_14, v);
+Unk_f_DllBattle_00063F7C_Arg0 *Unk_DllBattle_vtable_000E57E0::vf16(u32 a1) {
+    f_DllBattle_00076BEC(field_14, a1);
+    return 0;
 }
 
 //! DllBattle:0x000D2D58 _ZN29Unk_DllBattle_vtable_000E57E04vf23Ej

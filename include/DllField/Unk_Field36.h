@@ -145,7 +145,9 @@ struct Unk_F57Holder1C {
     u8 m_pad1C[0x20 - 0x1C];
     void* m_obj20;          // +0x20
     void* m_obj24;          // +0x24
-    u8 m_pad28[0x190 - 0x28];
+    u8 m_pad28[0xA4 - 0x28];
+    struct Unk_FieldMoveCtl* m_a4; // +0xA4
+    u8 m_padA8[0x190 - 0xA8];
     void* m_190;            // +0x190
 };
 
