@@ -1,5 +1,7 @@
 //! DllKawaigari:0x00037DE4 sub_DllKawaigari_00037DE4
 #include "types.h"
+#include "proto/sub_DllKawaigari_00000498.h"
+#include "proto/sub_DllKawaigari_0001FAF0.h"
 #include "DllKawaigari/Unk_sub_DllKawaigari_00037DE4_Arg0.h"
 #include "DllKawaigari/Unk_sub_DllKawaigari_00037DE4_temp_r0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,9 +9,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllKawaigari_00000498(...);
 extern "C" u8 *sub_DllKawaigari_0001FA9C(...);
-extern "C" s32 sub_DllKawaigari_0001FAF0(...);
 
 
 

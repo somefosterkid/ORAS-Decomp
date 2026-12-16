@@ -1,5 +1,6 @@
 //! DllPuzzle:0x00006F80 sub_DllPuzzle_00006F80
 #include "types.h"
+#include "proto/sub_DllPuzzle_000002A8.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,7 +10,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllPuzzle_00000190(...);
 extern "C" int sub_DllPuzzle_00000198(...);
-extern "C" int sub_DllPuzzle_000002A8(...);
 extern "C" int sub_DllPuzzle_00000788(...);
 extern "C" void sub_DllPuzzle_00006F80(u8 *param_1)
 

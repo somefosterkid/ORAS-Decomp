@@ -1,5 +1,12 @@
 //! DllSequence:0x000133C4 sub_DllSequence_000133C4
 #include "types.h"
+#include "proto/sub_DllSequence_00000248.h"
+#include "proto/sub_DllSequence_00000250.h"
+#include "proto/sub_DllSequence_00000B60.h"
+#include "proto/sub_DllSequence_00000B68.h"
+#include "proto/sub_DllSequence_00000B70.h"
+#include "proto/sub_DllSequence_00000B78.h"
+#include "proto/sub_DllSequence_00013548.h"
 #include "DllSequence/Unk_sub_DllSequence_000133C4_Arg0_C.h"
 #include "DllSequence/Unk_sub_DllSequence_000133C4_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,13 +14,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllSequence_00000248(...);
-extern "C" s32 sub_DllSequence_00000250(...);
-extern "C" s32 sub_DllSequence_00000B60(...);
-extern "C" s32 sub_DllSequence_00000B68(...);
-extern "C" s32 sub_DllSequence_00000B70(...);
-extern "C" s32 sub_DllSequence_00000B78(...);
-extern "C" s32 sub_DllSequence_00013548(...);
 
 
 

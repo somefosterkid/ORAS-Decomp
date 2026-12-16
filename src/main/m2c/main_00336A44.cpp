@@ -1,11 +1,11 @@
 //! 0x00336C2C sub_main_00336C2C
 #include "types.h"
+#include "proto/sub_main_001498F4.h"
+#include "proto/sub_main_00136EEC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 extern "C" s32 sub_main_00136E60(...);
-extern "C" s32 sub_main_00136EEC(...);
-extern "C" s32 sub_main_001498F4(...);
 
 
 

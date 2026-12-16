@@ -1,5 +1,7 @@
 //! DllWazaOmoidashi:0x000058CC sub_DllWazaOmoidashi_000058CC
 #include "types.h"
+#include "proto/sub_DllWazaOmoidashi_00002EE8.h"
+#include "proto/sub_DllWazaOmoidashi_00003254.h"
 #include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_000058CC_Arg0_4.h"
 #include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_000058CC_temp_r4.h"
 #include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_000058CC_Arg0.h"
@@ -8,8 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllWazaOmoidashi_00002EE8(...);
-extern "C" s32 sub_DllWazaOmoidashi_00003254(...);
 
 
 extern "C" void sub_DllWazaOmoidashi_000058CC(Unk_sub_DllWazaOmoidashi_000058CC_Arg0 *arg0) {

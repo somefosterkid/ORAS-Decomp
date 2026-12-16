@@ -1,5 +1,7 @@
 //! 0x00467AD4 sub_main_00467AD4
 #include "types.h"
+#include "main/sub_main_0011F074.h"
+#include "main/sub_main_0014EA9C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,8 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0011F074(...);
-extern "C" s32 sub_main_0014EA9C(...);
 
 
 //! 0x00467AD4 sub_main_00467AD4

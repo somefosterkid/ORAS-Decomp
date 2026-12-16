@@ -1,5 +1,6 @@
 //! 0x003442D4 sub_main_003442D4
 #include "types.h"
+#include "proto/sub_main_003AA244.h"
 #include "main/Unk_sub_main_003442D4_temp_r0_0.h"
 #include "main/Unk_sub_main_003442D4_temp_r0.h"
 #include "main/Unk_sub_main_003442D4_temp_r0_2_0.h"
@@ -10,7 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_003AA244(...);
 
 extern "C" s32 sub_main_003442D4(Unk_sub_main_003442D4_Arg0 *arg0) {
     Unk_sub_main_003442D4_temp_r0 *temp_r0;

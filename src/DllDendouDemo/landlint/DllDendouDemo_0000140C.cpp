@@ -1,5 +1,6 @@
 //! DllDendouDemo:0x0000140C sub_DllDendouDemo_0000140C
 #include "types.h"
+#include "proto/sub_DllDendouDemo_00000318.h"
 #include "DllDendouDemo/Unk_sub_DllDendouDemo_0000140C_temp_r0_0.h"
 #include "DllDendouDemo/Unk_sub_DllDendouDemo_0000140C_temp_r0.h"
 #include "DllDendouDemo/Unk_sub_DllDendouDemo_0000140C_temp_r4.h"
@@ -22,7 +23,6 @@ extern "C" s32 sub_DllDendouDemo_000002F8(...);
 extern "C" s32 sub_DllDendouDemo_00000300(...);
 extern "C" s32 sub_DllDendouDemo_00000308(...);
 extern "C" s32 sub_DllDendouDemo_00000310(...);
-extern "C" s32 sub_DllDendouDemo_00000318(...);
 extern "C" s32 sub_DllDendouDemo_00000328(...);
 extern "C" s32 sub_DllDendouDemo_00002BE4(...);
 

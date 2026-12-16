@@ -1,5 +1,6 @@
 //! 0x0036C0B8 sub_main_0036C0B8
 #include "types.h"
+#include "main/sub_main_00146078.h"
 #include "Unk_main_vtable_005DD4E0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -9,7 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_main_0012403C(...);
-extern "C" undefined8 sub_main_00146078(...);
 extern "C" undefined4 sub_main_001F7BEC(...);
 extern "C" byte sub_main_0036BD98(...);
 extern "C" void sub_main_0036C0B8(Unk_main_vtable_005DD534 *param_1)

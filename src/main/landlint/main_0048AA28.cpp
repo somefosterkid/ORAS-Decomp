@@ -1,5 +1,7 @@
 //! 0x0048AA28 sub_main_0048AA28
 #include "types.h"
+#include "proto/sub_main_0039D828.h"
+#include "proto/sub_main_0039E1B8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,8 +84,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 __aeabi_vec_dtor(...);
-extern "C" s32 sub_main_0039D828(...);
-extern "C" s32 sub_main_0039E1B8(...);
 
 
 

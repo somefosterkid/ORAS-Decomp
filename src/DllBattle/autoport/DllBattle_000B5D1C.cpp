@@ -1,6 +1,8 @@
 //@flags: fpreg
 //! DllBattle:0x000B5D1C sub_DllBattle_000B5D1C
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00050DC0.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/Unk_f_DllBattle_0004FE50_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -11,8 +13,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" byte sub_DllBattle_0004FE50(...);
 extern "C" bool sub_DllBattle_0004FEFC(...);
-extern "C" void sub_DllBattle_00050DC0(...);
-extern "C" uint sub_DllBattle_00071668(...);
 //! DllBattle:0x000B5D1C sub_DllBattle_000B5D1C
 extern "C" void sub_DllBattle_000B5D1C(undefined4 param_1,Unk_f_DllBattle_0004FE50_Arg0 *param_2,uint param_3)
 {

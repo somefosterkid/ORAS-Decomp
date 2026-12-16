@@ -1,5 +1,6 @@
 //! DllPssAssistPower:0x00000DE4 sub_DllPssAssistPower_00000DE4
 #include "types.h"
+#include "proto/sub_DllPssAssistPower_00000400.h"
 #include "DllPssAssistPower/Unk_sub_DllPssAssistPower_00000DE4_Arg0_94_0.h"
 #include "DllPssAssistPower/Unk_sub_DllPssAssistPower_00000DE4_Arg0_94.h"
 #include "DllPssAssistPower/Unk_sub_DllPssAssistPower_00000DE4_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPssAssistPower_00000400(...);
 
 extern "C" u8 sub_DllPssAssistPower_00000DE4(Unk_sub_DllPssAssistPower_00000DE4_Arg0 *arg0, s32 arg1) {
     u8 var_r0;

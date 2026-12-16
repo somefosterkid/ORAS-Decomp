@@ -1,5 +1,9 @@
 //! DllField:0x0004B86C sub_DllField_0004B86C
 #include "types.h"
+#include "DllField/sub_DllField_000004A8.h"
+#include "DllField/sub_DllField_00000740.h"
+#include "DllField/sub_DllField_00000B20.h"
+#include "DllField/sub_DllField_00002268.h"
 #include "DllField/Unk_sub_DllField_0004B86C_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -9,10 +13,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllField_00000310(...);
-extern "C" undefined4 sub_DllField_000004A8(...);
-extern "C" int sub_DllField_00000740(...);
-extern "C" undefined4 sub_DllField_00000B20(...);
-extern "C" undefined4 sub_DllField_00002268(...);
 extern "C" bool sub_DllField_0004B86C(Unk_sub_DllField_0004B86C_Arg0 *param_1)
 {
   undefined4 uVar1;

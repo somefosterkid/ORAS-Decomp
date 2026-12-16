@@ -1,6 +1,9 @@
 //@flags: fpreg
 //! DllField:0x0005B750 sub_DllField_0005B750
 #include "types.h"
+#include "proto/sub_DllField_000D9038.h"
+#include "DllField/sub_DllField_00001048.h"
+#include "DllField/sub_DllField_0008723C.h"
 #include "DllField/Unk_sub_DllField_0005B750_Arg1.h"
 #include "DllField/Unk_sub_DllField_0005B750_Ret1_C_48.h"
 #include "DllField/Unk_sub_DllField_0005B750_Ret1_C.h"
@@ -10,9 +13,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_DllField_00001048(...);
-extern "C" s32 sub_DllField_0008723C(...);
-extern "C" s32 sub_DllField_000D9038(...);
 
 
 

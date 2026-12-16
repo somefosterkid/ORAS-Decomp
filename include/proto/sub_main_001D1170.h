@@ -1,0 +1,9 @@
+// the one declaration of sub_main_001D1170 (g6t233 varext: 1 call sites agree on 3 arguments)
+#ifndef INCLUDE_PROTO_SUB_MAIN_001D1170_H
+#define INCLUDE_PROTO_SUB_MAIN_001D1170_H
+
+#include "types.h"
+
+extern "C" s32 sub_main_001D1170(s32 a0, s32 a1, void *a2);
+
+#endif

@@ -1,5 +1,6 @@
 //! 0x00218DC4 sub_main_00218DC4
 #include "types.h"
+#include "proto/sub_main_002AA5B4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_00258298(...);
-extern "C" s32 sub_main_002AA5B4(...);
 
 
 extern "C" void sub_main_00218DC4(void) {

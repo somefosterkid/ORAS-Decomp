@@ -1,5 +1,6 @@
 //! 0x003FF7B4 sub_main_003FF7B4
 #include "types.h"
+#include "proto/sub_main_0041951C.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -10,7 +11,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_main_0010A350(...);
 extern "C" int sub_main_0010E060(...);
 extern "C" undefined4 sub_main_0010E0A0(...);
-extern "C" int sub_main_0041951C(...);
 extern "C" undefined4 sub_main_003FF7B4(u8 *param_1)
 
 {

@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllBag:0x00009C9C sub_DllBag_00009C9C
 #include "types.h"
+#include "proto/sub_DllBag_000006F0.h"
 #include "DllBag/Unk_sub_DllBag_00009C9C_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -13,7 +14,6 @@ extern "C" int sub_DllBag_00000358(...);
 extern "C" undefined4 sub_DllBag_00000470(...);
 extern "C" undefined4 sub_DllBag_000005B8(...);
 extern "C" int sub_DllBag_000005C0(...);
-extern "C" int sub_DllBag_000006F0(...);
 extern "C" void sub_DllBag_00009C9C(Unk_sub_DllBag_00009C9C_Arg0 *param_1, undefined4 param_2, undefined4 param_3)
 {
   undefined4 uVar1;

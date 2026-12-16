@@ -1,5 +1,8 @@
 //! DllBattleVideoPlayer:0x0000D7AC sub_DllBattleVideoPlayer_0000D7AC
 #include "types.h"
+#include "proto/sub_DllBattleVideoPlayer_00000A48.h"
+#include "proto/sub_DllBattleVideoPlayer_00000A58.h"
+#include "proto/sub_DllBattleVideoPlayer_00000A60.h"
 #include "DllBattleVideoPlayer/Unk_sub_DllBattleVideoPlayer_0000D7AC_temp_r4_18_0.h"
 #include "DllBattleVideoPlayer/Unk_sub_DllBattleVideoPlayer_0000D7AC_temp_r4_18.h"
 #include "DllBattleVideoPlayer/Unk_sub_DllBattleVideoPlayer_0000D7AC_temp_r4.h"
@@ -11,10 +14,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattleVideoPlayer_00000A48(...);
 extern "C" s32 sub_DllBattleVideoPlayer_00000A50(...);
-extern "C" s32 sub_DllBattleVideoPlayer_00000A58(...);
-extern "C" s32 sub_DllBattleVideoPlayer_00000A60(...);
 extern "C" s32 sub_DllBattleVideoPlayer_00000A68(...);
 extern "C" s32 sub_DllBattleVideoPlayer_00000A70(...);
 

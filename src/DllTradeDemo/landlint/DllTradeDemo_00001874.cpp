@@ -1,5 +1,6 @@
 //! DllTradeDemo:0x00001874 sub_DllTradeDemo_00001874
 #include "types.h"
+#include "proto/sub_DllTradeDemo_00000748.h"
 #include "DllTradeDemo/Unk_sub_DllTradeDemo_00001874_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -7,7 +8,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllTradeDemo_000002D0(...);
-extern "C" s32 sub_DllTradeDemo_00000748(...);
 
 
 extern "C" s32 sub_DllTradeDemo_00001874(Unk_sub_DllTradeDemo_00001874_Arg0 *arg0) {

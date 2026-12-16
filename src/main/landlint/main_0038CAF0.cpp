@@ -1,6 +1,7 @@
 //@flags: O2
 //! 0x0038CAF0 sub_main_0038CAF0
 #include "types.h"
+#include "proto/sub_main_002FD03C.h"
 #include "main/Unk_sub_main_0038CAF0_temp_r4.h"
 #include "main/Unk_sub_main_0038CAF0_Arg0.h"
 #include "main/Unk_sub_main_0038CAF0_temp_r6_0.h"
@@ -12,7 +13,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_00126174(...);
-extern "C" s32 sub_main_002FD03C(...);
 extern "C" s32 sub_main_00374F64(...);
 
 

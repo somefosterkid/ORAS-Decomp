@@ -1,5 +1,6 @@
 //! DllFriendEntry:0x00001E70 sub_DllFriendEntry_00001E70
 #include "types.h"
+#include "proto/sub_DllFriendEntry_00000358.h"
 #include "DllFriendEntry/Unk_sub_DllFriendEntry_00001E70_temp_r0_2_0.h"
 #include "DllFriendEntry/Unk_sub_DllFriendEntry_00001E70_temp_r0_2.h"
 #include "DllFriendEntry/Unk_sub_DllFriendEntry_00001E70_temp_r0_0.h"
@@ -15,7 +16,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 **sub_DllFriendEntry_00000358(...);
 extern "C" s32 sub_DllFriendEntry_000003B0(...);
 
 

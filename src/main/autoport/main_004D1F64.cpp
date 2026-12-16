@@ -1,5 +1,6 @@
 //! 0x004D2168 sub_main_004D2168
 #include "types.h"
+#include "main/sub_main_00176E84.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,7 +10,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void sub_main_00168DCC(...);
 extern "C" void sub_main_00168E3C(...);
-extern "C" int sub_main_00176E84(...);
 extern "C" undefined2 sub_main_004D2168(undefined4 param_1)
 {
   undefined2 uVar1;

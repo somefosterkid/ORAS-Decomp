@@ -1,10 +1,10 @@
 //! 0x004718F8 sub_main_004718F8
 #include "types.h"
+#include "proto/sub_main_004711F4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 #include "Unk_main_vtable_005E0EF0.h"
-extern "C" s32 sub_main_004711F4(...);
 
 extern "C" void sub_main_004718F8(Unk_main_vtable_005E0EF0 *arg0, s8 arg1) {
     s32 temp_r2;

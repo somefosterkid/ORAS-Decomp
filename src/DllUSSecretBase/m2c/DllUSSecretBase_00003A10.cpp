@@ -1,6 +1,8 @@
 //@flags: fpreg
 //! DllUSSecretBase:0x00003A10 sub_DllUSSecretBase_00003A10
 #include "types.h"
+#include "proto/sub_DllUSSecretBase_000002B0.h"
+#include "proto/sub_DllUSSecretBase_000002B8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,8 +84,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" u8 *sub_DllUSSecretBase_000002A8(...);
-extern "C" s8 sub_DllUSSecretBase_000002B0(...);
-extern "C" s32 sub_DllUSSecretBase_000002B8(...);
 
 
 

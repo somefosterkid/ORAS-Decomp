@@ -1,5 +1,6 @@
 //! 0x00371F80 sub_main_00371F80
 #include "types.h"
+#include "proto/sub_main_0014D650.h"
 #include "main/Unk_sub_main_00371F80_temp_r0_0.h"
 #include "main/Unk_sub_main_00371F80_temp_r0.h"
 #include "main/Unk_sub_main_00371F80_temp_r4.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0014D650(...);
 
 extern "C" void sub_main_00371F80(Unk_sub_main_00371F80_Arg0 *arg0) {
     Unk_sub_main_00371F80_temp_r0 *temp_r0;

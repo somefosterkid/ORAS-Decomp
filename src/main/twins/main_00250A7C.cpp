@@ -1,6 +1,7 @@
 //! 0x00250A7C sub_main_00250A7C
 // twin of 0x004AD74C sub_main_004AD74C (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
+#include "proto/sub_main_00250BDC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_00219568(...);
-extern "C" s32 sub_main_00250BDC(...);
 
 
 extern "C" void sub_main_00250A7C(s32 arg0, s32 arg1) {

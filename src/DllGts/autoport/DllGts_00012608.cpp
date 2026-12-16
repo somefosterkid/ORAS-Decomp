@@ -1,5 +1,7 @@
 //! DllGts:0x00012608 sub_DllGts_00012608
 #include "types.h"
+#include "proto/sub_DllGts_0000CF10.h"
+#include "proto/sub_DllGts_0000D210.h"
 #include "DllGts/Unk_sub_DllGts_00012608_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -10,8 +12,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllGts_00000214(...);
 extern "C" int sub_DllGts_000003CC(...);
-extern "C" void sub_DllGts_0000CF10(...);
-extern "C" void sub_DllGts_0000D210(...);
 extern "C" undefined4 sub_DllGts_00012608(Unk_sub_DllGts_00012608_Arg0 *param_1)
 {
   undefined4 uVar1;

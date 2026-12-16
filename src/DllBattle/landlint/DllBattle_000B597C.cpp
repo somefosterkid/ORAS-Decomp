@@ -1,5 +1,7 @@
 //! DllBattle:0x000B597C sub_DllBattle_000B597C
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00050DC0.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/Unk_f_DllBattle_0004FE50_Arg0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,8 +11,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" byte sub_DllBattle_0004FE50(...);
 extern "C" bool sub_DllBattle_0004FEFC(...);
-extern "C" void sub_DllBattle_00050DC0(...);
-extern "C" uint sub_DllBattle_00071668(...);
 extern "C" void sub_DllBattle_000B597C(undefined4 param_1,Unk_f_DllBattle_0004FE50_Arg0 *param_2,uint param_3)
 {
   uint param_3_c = param_3;

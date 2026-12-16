@@ -1,5 +1,7 @@
 //! DllHologramMail:0x0000A720 sub_DllHologramMail_0000A720
 #include "types.h"
+#include "proto/sub_DllHologramMail_00000C18.h"
+#include "proto/sub_DllHologramMail_00000C10.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000A720_iVar4.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000A720_Arg0_20.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000A720_Arg0.h"
@@ -10,8 +12,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllHologramMail_00000850(...);
-extern "C" int sub_DllHologramMail_00000C10(...);
-extern "C" int sub_DllHologramMail_00000C18(...);
 extern "C" void sub_DllHologramMail_0000A720(Unk_sub_DllHologramMail_0000A720_Arg0 *param_1) {
   byte cVar1;
   int iVar2;

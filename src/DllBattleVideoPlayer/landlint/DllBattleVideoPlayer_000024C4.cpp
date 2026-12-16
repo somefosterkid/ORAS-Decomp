@@ -1,5 +1,6 @@
 //! DllBattleVideoPlayer:0x000024C4 sub_DllBattleVideoPlayer_000024C4
 #include "types.h"
+#include "proto/sub_DllBattleVideoPlayer_00001CAC.h"
 #include "DllBattleVideoPlayer/Unk_sub_DllBattleVideoPlayer_000024C4_temp_r0_2_0.h"
 #include "DllBattleVideoPlayer/Unk_sub_DllBattleVideoPlayer_000024C4_temp_r0_2.h"
 #include "DllBattleVideoPlayer/Unk_sub_DllBattleVideoPlayer_000024C4_temp_r0_0.h"
@@ -13,7 +14,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllBattleVideoPlayer_000003B0(...);
-extern "C" s32 sub_DllBattleVideoPlayer_00001CAC(...);
 
 
 

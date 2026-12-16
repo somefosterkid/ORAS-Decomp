@@ -1,5 +1,9 @@
 //! DllBattle:0x0000DA60 sub_DllBattle_0000DA60
 #include "types.h"
+#include "proto/sub_DllBattle_0003EE2C.h"
+#include "proto/sub_DllBattle_00045784.h"
+#include "proto/sub_DllBattle_0007B274.h"
+#include "proto/sub_DllBattle_00051104.h"
 #include "DllBattle/Unk_sub_DllBattle_0000DA60_Arg0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -8,11 +12,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
-extern "C" void sub_DllBattle_0003EE2C(...);
-extern "C" int sub_DllBattle_00045784(...);
-extern "C" int sub_DllBattle_00051104(...);
 extern "C" void sub_DllBattle_000788E8(...);
-extern "C" int sub_DllBattle_0007B274(...);
 extern "C" undefined4 sub_DllBattle_0000DA60(Unk_sub_DllBattle_0000DA60_Arg0 *param_1, int *param_2, uint *param_3)
 {
   int iVar1;

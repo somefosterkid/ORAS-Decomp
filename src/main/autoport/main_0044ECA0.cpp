@@ -1,6 +1,12 @@
 //@flags: fpreg
 //! 0x0044ECA0 sub_main_0044ECA0
 #include "types.h"
+#include "main/sub_main_0044BB10.h"
+#include "main/sub_main_0044C0D0.h"
+#include "main/sub_main_0044C330.h"
+#include "main/sub_main_0044C434.h"
+#include "main/sub_main_0044C494.h"
+#include "main/sub_main_0044C4D8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,12 +87,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0044BB10(...);
-extern "C" s32 sub_main_0044C0D0(...);
-extern "C" s32 sub_main_0044C330(...);
-extern "C" s32 sub_main_0044C434(...);
-extern "C" s32 sub_main_0044C494(...);
-extern "C" s32 sub_main_0044C4D8(...);
 
 
 

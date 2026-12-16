@@ -1,5 +1,6 @@
 //! DllFieldDemo:0x00000744 sub_DllFieldDemo_00000744
 #include "types.h"
+#include "proto/sub_DllFieldDemo_000001C8.h"
 #include "DllFieldDemo/Unk_sub_DllFieldDemo_00000744_temp_r4.h"
 #include "DllFieldDemo/Unk_sub_DllFieldDemo_00000744_Arg0_14.h"
 #include "DllFieldDemo/Unk_sub_DllFieldDemo_00000744_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllFieldDemo_000001C8(...);
 extern "C" s32 sub_DllFieldDemo_000001D0(...);
 
 

@@ -1,5 +1,6 @@
 //! DllReport:0x00000984 sub_DllReport_00000984
 #include "types.h"
+#include "proto/sub_DllReport_000001E8.h"
 #include "DllReport/Unk_sub_DllReport_00000984_temp_r0_4_0.h"
 #include "DllReport/Unk_sub_DllReport_00000984_temp_r0_4.h"
 #include "DllReport/Unk_sub_DllReport_00000984_temp_r0_0.h"
@@ -15,7 +16,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_DllReport_000001E8(...);
 extern "C" s32 sub_DllReport_000001F0(...);
 extern "C" s32 sub_DllReport_000001F8(...);
 extern "C" s32 sub_DllReport_00000208(...);

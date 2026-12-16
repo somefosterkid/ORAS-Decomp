@@ -1,15 +1,15 @@
 //! 0x0035E398 sub_main_0035E398
 #include "types.h"
+#include "proto/sub_main_0035066C.h"
+#include "proto/sub_main_0035163C.h"
+#include "proto/sub_main_004C5ECC.h"
+#include "proto/sub_main_004C5F08.h"
 #include "main/Unk_sub_main_0035E398_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0035066C(...);
-extern "C" s32 sub_main_0035163C(...);
-extern "C" s32 sub_main_004C5ECC(...);
-extern "C" s32 sub_main_004C5F08(...);
 
 
 

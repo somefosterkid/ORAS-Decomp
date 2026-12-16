@@ -1,5 +1,10 @@
 //! 0x0034CA84 sub_main_0034CA84
 #include "types.h"
+#include "proto/sub_main_0044FC88.h"
+#include "main/sub_main_0011DA70.h"
+#include "main/sub_main_0011DA9C.h"
+#include "main/sub_main_0014D580.h"
+#include "main/sub_main_0016B670.h"
 #include "main/Unk_sub_main_0034CA84_temp_r0_0.h"
 #include "main/Unk_sub_main_0034CA84_temp_r0.h"
 #include "main/Unk_sub_main_0034CA84_Arg0.h"
@@ -9,11 +14,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_00111AF4(s32, s32, f32);
-extern "C" s32 sub_main_0011DA70(...);
-extern "C" s32 sub_main_0011DA9C(...);
-extern "C" s32 sub_main_0014D580(...);
-extern "C" s32 sub_main_0016B670(...);
-extern "C" s32 sub_main_0044FC88(...);
 
 
 

@@ -1,5 +1,7 @@
 //! DllPCMenu:0x00001D8C sub_DllPCMenu_00001D8C
 #include "types.h"
+#include "proto/sub_DllPCMenu_00000388.h"
+#include "proto/sub_DllPCMenu_00000BB0.h"
 #include "DllPCMenu/Unk_sub_DllPCMenu_00001D8C_temp_r4_0.h"
 #include "DllPCMenu/Unk_sub_DllPCMenu_00001D8C_temp_r4.h"
 #include "DllPCMenu/Unk_sub_DllPCMenu_00001D8C_Arg0.h"
@@ -8,8 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPCMenu_00000388(...);
-extern "C" s32 sub_DllPCMenu_00000BB0(...);
 
 
 extern "C" s32 sub_DllPCMenu_00001D8C(Unk_sub_DllPCMenu_00001D8C_Arg0 *arg0) {

@@ -1,12 +1,12 @@
 //! 0x003B693C sub_main_003B693C
 #include "types.h"
+#include "main/sub_main_003016E0.h"
 #include "main/Unk_sub_main_003B693C_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_003016E0(...);
 
 extern "C" Unk_sub_main_003B693C_Arg0 *sub_main_003B693C(Unk_sub_main_003B693C_Arg0 *arg0) {
     u8 *temp_r5;

@@ -1,5 +1,6 @@
 //! DllSequence:0x000015AC sub_DllSequence_000015AC
 #include "types.h"
+#include "proto/sub_DllSequence_00000228.h"
 #include "DllSequence/Unk_sub_DllSequence_000015AC_temp_r0.h"
 #include "DllSequence/Unk_sub_DllSequence_000015AC_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -8,7 +9,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllSequence_00000220(...);
-extern "C" s32 sub_DllSequence_00000228(...);
 
 
 extern "C" void sub_DllSequence_000015AC(Unk_sub_DllSequence_000015AC_Arg0 *arg0) {

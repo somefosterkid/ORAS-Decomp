@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! 0x0020482C sub_main_0020482C
 #include "types.h"
+#include "proto/sub_main_002371A8.h"
 #include "Unk_main_vtable_005D66D0.h"
 #include "Unk_main_vtable_005DAC48.h"
 
@@ -9,7 +10,6 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" void sub_main_002371A8(...);
 extern "C" undefined4 sub_main_00237378(...);
 extern "C" void sub_main_0020482C(Unk_main_vtable_005DAC48 *param_1,int param_2,int param_3,undefined4 param_4, undefined8 param_5,undefined8 param_6,undefined4 param_7)
 {

@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllBag:0x00001EF0 sub_DllBag_00001EF0
 #include "types.h"
+#include "proto/sub_DllBag_00000330.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllBag_00000320(...);
-extern "C" s32 sub_DllBag_00000330(...);
 extern "C" s32 sub_DllBag_00000338(...);
 extern "C" s32 sub_DllBag_00000340(...);
 extern "C" s32 sub_DllBag_00000348(...);

@@ -1,0 +1,9 @@
+// the one declaration of sub_main_003BBB44 (g6t233 varext: 1 call sites agree on 1 arguments)
+#ifndef INCLUDE_PROTO_SUB_MAIN_003BBB44_H
+#define INCLUDE_PROTO_SUB_MAIN_003BBB44_H
+
+#include "types.h"
+
+extern "C" int sub_main_003BBB44(void *a0);
+
+#endif

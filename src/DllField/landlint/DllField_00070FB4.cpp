@@ -1,5 +1,6 @@
 //! DllField:0x00070FB4 sub_DllField_00070FB4
 #include "types.h"
+#include "proto/sub_DllField_0000F3CC.h"
 #include "DllField/Unk_sub_DllField_00070FB4_temp_r4.h"
 #include "DllField/Unk_sub_DllField_00070FB4_temp_r5.h"
 #include "DllField/Unk_sub_DllField_00070FB4_Arg0.h"
@@ -10,7 +11,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllField_00000520(...);
 extern "C" s32 sub_DllField_00000598(...);
-extern "C" s32 sub_DllField_0000F3CC(...);
 
 
 

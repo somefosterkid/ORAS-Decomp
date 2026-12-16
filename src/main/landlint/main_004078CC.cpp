@@ -1,14 +1,14 @@
 //! 0x004078CC sub_main_004078CC
 #include "types.h"
+#include "proto/sub_main_0036ECC4.h"
+#include "proto/sub_main_004072A4.h"
+#include "proto/sub_main_00139DA4.h"
 #include "main/Unk_sub_main_004078CC_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00139DA4(...);
-extern "C" s32 sub_main_0036ECC4(...);
-extern "C" s32 sub_main_004072A4(...);
 
 
 

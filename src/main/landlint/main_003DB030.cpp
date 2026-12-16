@@ -1,5 +1,6 @@
 //! 0x003DB030 sub_main_003DB030
 #include "types.h"
+#include "main/sub_main_0014EA9C.h"
 #include "main/Unk_sub_main_003DB030_Arg0_0.h"
 #include "main/Unk_sub_main_003DB030_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -8,7 +9,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_main_0014EA9C(...);
 extern "C" s32 sub_main_001D7C0C(...);
 extern "C" s32 sub_main_003B68C0(...);
 

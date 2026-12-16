@@ -1,6 +1,9 @@
 //@flags: fpregO2
 //! DllSparring:0x000118A4 sub_DllSparring_000118A4
 #include "types.h"
+#include "proto/sub_DllSparring_00000878.h"
+#include "proto/sub_DllSparring_00000880.h"
+#include "proto/sub_DllSparring_00000888.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,9 +85,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllSparring_00000238(...);
-extern "C" s32 sub_DllSparring_00000878(...);
-extern "C" s32 sub_DllSparring_00000880(...);
-extern "C" s32 sub_DllSparring_00000888(...);
 
 
 

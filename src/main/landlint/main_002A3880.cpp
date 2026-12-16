@@ -1,5 +1,7 @@
 //! 0x002A3880 sub_main_002A3880
 #include "types.h"
+#include "proto/sub_main_0018B760.h"
+#include "proto/sub_main_0018B374.h"
 #include "main/Unk_sub_main_002A3880_temp_r1.h"
 #include "main/Unk_sub_main_002A3880_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,8 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 sub_main_0018B374(...);
-extern "C" s32 sub_main_0018B760(...);
 
 
 extern "C" void sub_main_002A3880(Unk_sub_main_002A3880_Arg0 *arg0, s8 arg1) {
