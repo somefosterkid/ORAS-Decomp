@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_004822CC_Arg1 {
     u8 pad_0[12];
-    f32 m_C;
+    f32 m_c;
     f32 m_10;
 };
 

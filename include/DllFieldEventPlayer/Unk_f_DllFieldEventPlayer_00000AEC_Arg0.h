@@ -6,7 +6,7 @@
 
 struct Unk_f_DllFieldEventPlayer_00000AEC_Arg0 {
     u8 pad_0[28];
-    u32 m_1C;
+    u32 m_1c;
     u8 m_20;
 };
 

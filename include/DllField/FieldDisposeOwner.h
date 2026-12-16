@@ -14,9 +14,9 @@ struct FieldDisposeOwner {
     FieldDisposeBuf m_buf;   // +0x88
 };
 
-struct FieldDevInfo { u8 unk_0[0xC]; u32 m_0C; };
+struct FieldDevInfo { u8 unk_0[0xC]; u32 m_0c; };
 struct FieldDevice { u8 unk_0[0x164]; FieldDevInfo *m_info164; };
-struct FieldDevPart { u8 unk_0[0x36C0]; void *m_36C0; };
+struct FieldDevPart { u8 unk_0[0x36C0]; void *m_36c0; };
 struct FieldDevHolder { u8 unk_0[0x48]; FieldDevice *m_dev48; };
 
 struct FieldDisposeSys {

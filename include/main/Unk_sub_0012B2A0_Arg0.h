@@ -8,10 +8,10 @@ struct Unk_sub_0012B2A0_Arg0 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u8 pad_10[8];
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
     u32 m_20;
 };
 

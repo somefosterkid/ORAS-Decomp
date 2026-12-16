@@ -16,7 +16,7 @@ extern "C" s32 sub_DllNuts_00000540(...);
 
 
 extern "C" void sub_DllNuts_00004C80(Unk_sub_DllNuts_00004C80_Arg0 *arg0) {
-    sub_DllNuts_000001E0(arg0->m_C, sub_DllNuts_000001D8(arg0->m_14->m_18, 1), arg0->m_14->m_1C);
-    sub_DllNuts_00000230(&arg0->m_4, arg0->m_C, 0);
-    sub_DllNuts_00000540(arg0->m_C);
+    sub_DllNuts_000001E0(arg0->m_c, sub_DllNuts_000001D8(arg0->m_14->m_18, 1), arg0->m_14->m_1c);
+    sub_DllNuts_00000230(&arg0->m_4, arg0->m_c, 0);
+    sub_DllNuts_00000540(arg0->m_c);
 }

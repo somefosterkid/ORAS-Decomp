@@ -19,12 +19,12 @@ extern "C" void sub_main_0048A904(Unk_sub_main_0048A904_Arg0 *arg0) {
     Unk_sub_main_0048A904_temp_r0_2 *temp_r0_2;
     Unk_sub_main_0048A904_temp_r0_3 *temp_r0_3;
 
-    if (arg0->m_1C != 0) {
-        temp_r0 = arg0->m_C;
-        arg0->m_1C = 0U;
+    if (arg0->m_1c != 0) {
+        temp_r0 = arg0->m_c;
+        arg0->m_1c = 0U;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);
-            arg0->m_C = 0;
+            arg0->m_c = 0;
         }
         temp_r0_2 = arg0->m_14;
         if (temp_r0_2 != 0) {

@@ -16,7 +16,7 @@ struct Unk_sub_DllField_00006A50_Arg0 {
     Unk_sub_DllField_00006A50_temp_r0_5 *m_44;
     Unk_sub_DllField_00006A50_temp_r0_4 *m_48;
     u8 pad_4C[16];
-    Unk_sub_DllField_00006A50_temp_r0_3 *m_5C;
+    Unk_sub_DllField_00006A50_temp_r0_3 *m_5c;
     Unk_sub_DllField_00006A50_temp_r0_2 *m_60;
     Unk_sub_DllField_00006A50_temp_r0 *m_64;
 };

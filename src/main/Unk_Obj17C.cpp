@@ -10,8 +10,8 @@ u32 Unk_Obj17C::CloneSource(Unk_Heap* heap) {
         *p = *src;
     }
     m_copy = p;
-    m_14C = m_src->m_30;
-    m_16C = m_src->m_50;
+    m_14c = m_src->m_30;
+    m_16c = m_src->m_50;
     return result;
 }
 

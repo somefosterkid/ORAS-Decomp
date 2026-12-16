@@ -17,12 +17,12 @@ extern "C" int sub_DllSequence_00000820(...);
 extern "C" void sub_DllSequence_0000F0BC(Unk_sub_DllSequence_0000F0BC_Arg0 *param_1) {
   Unk_sub_DllSequence_0000F0BC_iVar1 *iVar1;
   
-  if (param_1->m_3C == '\0') {
+  if (param_1->m_3c == '\0') {
     sub_DllSequence_00000810(param_1->m_44);
     if (param_1->m_38 != 0) {
       sub_DllSequence_00000818
-                (param_1->m_44,param_1->m_C->m_C,
-                 param_1->m_C->m_6C,0x20000);
+                (param_1->m_44,param_1->m_c->m_c,
+                 param_1->m_c->m_6c,0x20000);
     }
     iVar1 = param_1->m_44->m_20;
     if (iVar1 != 0) {
@@ -30,11 +30,11 @@ extern "C" void sub_DllSequence_0000F0BC(Unk_sub_DllSequence_0000F0BC_Arg0 *para
     }
     sub_DllSequence_000007F8(param_1->m_44,0,1);
     if (param_1->m_34 == -1) {
-      param_1->m_34 = param_1->m_C->m_20;
+      param_1->m_34 = param_1->m_c->m_20;
     }
     sub_DllSequence_00000820
-              (param_1->m_44,param_1->m_C->m_C,
-               param_1->m_C->m_24,param_1->m_34,
+              (param_1->m_44,param_1->m_c->m_c,
+               param_1->m_c->m_24,param_1->m_34,
                0xffffffff,0);
   }
   return;

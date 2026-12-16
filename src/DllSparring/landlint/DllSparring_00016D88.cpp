@@ -13,7 +13,7 @@ extern "C" s32 sub_DllSparring_00016D88(Unk_sub_DllSparring_00016D88_Arg0 *arg0)
     s32 var_r1;
     Unk_sub_DllSparring_00016D88_temp_r0 *temp_r0;
 
-    temp_r0 = arg0->m_C;
+    temp_r0 = arg0->m_c;
     var_r1 = 1;
     if (temp_r0 != 0) {
         var_r1 = temp_r0->m_0->m_14(temp_r0);

@@ -13,7 +13,7 @@ extern "C" s32 sub_DllField_000694E4(f32, f32);
 extern "C" s32 sub_DllField_000D4F38(Unk_sub_DllField_000D4F38_Arg0 *arg0) {
     sub_DllField_000694E4(0.0f, 0.0f);
     sub_DllField_000693CC((u8 *)arg0, 0.0f, 0.0f);
-    arg0->m_12A = 0;
-    arg0->m_12C = 0;
+    arg0->m_12a = 0;
+    arg0->m_12c = 0;
     return 1;
 }

@@ -19,16 +19,16 @@ extern "C" void sub_DllField_000C60DC(Unk_sub_DllField_000C60DC_Arg0 *arg0, s32 
     s32 var_r0;
     s32 var_r0_2;
 
-    if (arg0->m_C4 != 0) {
+    if (arg0->m_c4 != 0) {
         sub_DllField_00000330(0, 0, 0);
     } else {
         var_r0 = sub_DllField_000001F8(0x28, arg0->m_4->m_4);
         if (var_r0 != 0) {
             var_r0 = sub_DllField_00001220(var_r0, arg1, arg0->m_4->m_4);
         }
-        arg0->m_C4 = var_r0;
+        arg0->m_c4 = var_r0;
     }
-    if (arg0->m_D0 != 0) {
+    if (arg0->m_d0 != 0) {
         sub_DllField_00000330(0, 0, 0);
         return;
     }
@@ -36,5 +36,5 @@ extern "C" void sub_DllField_000C60DC(Unk_sub_DllField_000C60DC_Arg0 *arg0, s32 
     if (var_r0_2 != 0) {
         var_r0_2 = sub_DllField_00003E10(var_r0_2, arg0->m_4->m_4);
     }
-    arg0->m_D0 = var_r0_2;
+    arg0->m_d0 = var_r0_2;
 }

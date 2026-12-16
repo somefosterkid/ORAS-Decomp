@@ -16,7 +16,7 @@ extern "C" bool sub_main_00176A70(Unk_sub_main_00176A70_Arg0 *param_1, undefined
   undefined4 *puVar1;
   undefined4 uVar2;
   
-  puVar1 = (undefined4 *)sub_main_0017CEF8(param_1->m_3C);
+  puVar1 = (undefined4 *)sub_main_0017CEF8(param_1->m_3c);
   if (puVar1 != (undefined4 *)0x0) {
     *param_3 = *puVar1;
     uVar2 = sub_main_0017CF40(puVar1);

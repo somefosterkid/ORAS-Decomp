@@ -17,7 +17,7 @@ extern "C" void sub_DllUSSecretBase_00001C44(Unk_sub_DllUSSecretBase_00001C44_Ar
   
   uVar1 = *param_2;
   uVar2 = param_2[1];
-  param_1->m_2C = param_2[2];
+  param_1->m_2c = param_2[2];
   param_1->m_24 = uVar1;
   param_1->m_28 = uVar2;
   return;

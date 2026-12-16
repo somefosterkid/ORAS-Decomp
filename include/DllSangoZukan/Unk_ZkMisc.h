@@ -15,7 +15,7 @@ struct Unk_ZkStore {  // writes through two pointers
 struct Unk_ZkCounters {  // zeroed as a block
     u8 unk_0[8];
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u16 m_10;
     u16 m_12;
     u16 m_14;

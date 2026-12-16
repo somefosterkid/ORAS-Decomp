@@ -6,7 +6,7 @@
 
 struct Unk_f_DllNuts_000031AC_Arg0 {
     u8 pad_0[156];
-    u8 m_9C;
+    u8 m_9c;
 };
 
 #endif

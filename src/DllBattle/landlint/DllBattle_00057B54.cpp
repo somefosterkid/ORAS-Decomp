@@ -34,9 +34,9 @@ extern "C" s32 sub_DllBattle_00057B54(Unk_sub_DllBattle_00057B54_Arg0 *arg0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
         arg0->m_18 = 0;
     }
-    if (arg0->m_C != 0) {
+    if (arg0->m_c != 0) {
         sub_DllBattle_000001D0();
-        arg0->m_C = 0;
+        arg0->m_c = 0;
     }
     if (arg0->m_10 != 0) {
         sub_DllBattle_000001D0();

@@ -41,7 +41,7 @@ void f_DllEshop_00000558()
 u32 f_DllEshop_00000930()
 {
     Unk_f_DllEshop_00000930_Var0 *v0 = (Unk_f_DllEshop_00000930_Var0 *)f_DllEshop_000001F0();
-    u32 v1 = f_DllEshop_000001F8(v0->m_1C);
+    u32 v1 = f_DllEshop_000001F8(v0->m_1c);
     if (v1 == 0) {
         return 4;
     }
@@ -51,28 +51,28 @@ u32 f_DllEshop_00000930()
 //! DllEshop:0x00000974 f_DllEshop_00000974
 u32 f_DllEshop_00000974(Unk_f_DllEshop_00000974_Arg0 *a0)
 {
-    if (a0->m_C0 == 0) {
-        a0->m_E4 = (u8)1;
+    if (a0->m_c0 == 0) {
+        a0->m_e4 = (u8)1;
         return 1;
     }
-    if (a0->m_C0 == 1) {
+    if (a0->m_c0 == 1) {
         return 0x16;
     }
-    if (a0->m_C0 != 2) {
+    if (a0->m_c0 != 2) {
         return 0;
     }
-    a0->m_C4 = 0x1A;
-    a0->m_C8 = (u8)0;
+    a0->m_c4 = 0x1A;
+    a0->m_c8 = (u8)0;
     return 0x14;
 }
 
 //! DllEshop:0x00000C38 f_DllEshop_00000C38
 u32 f_DllEshop_00000C38(Unk_f_DllEshop_00000C38_Arg0 *a0)
 {
-    if (a0->m_C0 == 0) {
-        return a0->m_B9;
+    if (a0->m_c0 == 0) {
+        return a0->m_b9;
     }
-    return (a0->m_C0 == 1 ? a0->m_BA : 0x13);
+    return (a0->m_c0 == 1 ? a0->m_ba : 0x13);
 }
 
 //! DllEshop:0x00001A44 f_DllEshop_00001A44

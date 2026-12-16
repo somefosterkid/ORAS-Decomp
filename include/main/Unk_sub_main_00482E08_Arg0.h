@@ -8,10 +8,10 @@
 struct Unk_sub_main_00482E08_Arg0 {
     u8 m_0;
     u8 pad_1[11];
-    s32 m_C;
+    s32 m_c;
     Unk_sub_main_00482E08_temp_r0 *m_10;
     u8 pad_14[104];
-    u8 m_7C;
+    u8 m_7c;
 };
 
 #endif

@@ -22,5 +22,5 @@ extern "C" s32 sub_main_004E9C54(Unk_sub_main_004E9C54_Arg0 *arg0, u32 arg1) {
     if (arg0->m_4 == 0) {
         sub_main_0011F074(0, 0, 0);
     }
-    return ((u8) arg0->m_4->m_3D7 >> arg1) & 1;
+    return ((u8) arg0->m_4->m_3d7 >> arg1) & 1;
 }

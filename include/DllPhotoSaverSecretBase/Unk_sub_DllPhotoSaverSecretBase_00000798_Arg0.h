@@ -7,7 +7,7 @@
 struct Unk_sub_DllPhotoSaverSecretBase_00000798_Arg0 {
     u8 pad_0[88];
     s32 m_58;
-    s32 m_5C;
+    s32 m_5c;
 };
 
 #endif

@@ -39,10 +39,10 @@ struct Unk_main_PaneClamp {
     u8 unk_0[8];
     void* m_8;
     u8 unk_C[0x10];
-    u16 m_1C;
+    u16 m_1c;
     u8 unk_1E[0x28 - 0x1E];
     f32 m_28;
-    f32 m_2C;
+    f32 m_2c;
     Unk_PaneSize* m_30;
     void ClampTranslate(Vec3* v);
     void SetClampedOffset(const Vec2f* v);

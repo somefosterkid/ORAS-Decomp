@@ -6,10 +6,10 @@
 
 struct Unk_f_DllSecretBaseQR_00002C70_Arg0 {
     u8 pad_0[185];
-    u8 m_B9;
-    u8 m_BA;
+    u8 m_b9;
+    u8 m_ba;
     u8 pad_BB[5];
-    u32 m_C0;
+    u32 m_c0;
 };
 
 #endif

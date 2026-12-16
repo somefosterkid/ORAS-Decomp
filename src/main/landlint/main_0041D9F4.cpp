@@ -14,5 +14,5 @@ extern "C" s32 sub_main_0041D9F4(Unk_sub_main_0041D9F4_Arg0 *arg0) {
     arg0->m_6 = 0;
     arg0->m_7 = 0;
     arg0->m_8 = 0;
-    return sub_main_00325C64(&arg0->m_C) - 0xC;
+    return sub_main_00325C64(&arg0->m_c) - 0xC;
 }

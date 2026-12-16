@@ -50,13 +50,13 @@ u32 Unk_DllFatalErrorProc_vtable_0000107C::vf4() {
 u32 Unk_DllFatalErrorProc_vtable_0000107C::vf5() {
     f_DllFatalErrorProc_000001A8(m_38, m_40);
     f_DllFatalErrorProc_000001B0(m_38, m_44);
-    delete m_3C;
+    delete m_3c;
     if (m_54) {
         operator delete(f_DllFatalErrorProc_000001B8(m_54));
     }
     delete m_50;
     delete m_48;
-    delete m_4C;
+    delete m_4c;
     if (m_38) {
         operator delete(f_DllFatalErrorProc_000001C0(m_38));
         m_38 = 0;

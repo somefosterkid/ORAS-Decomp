@@ -19,5 +19,5 @@ extern "C" void sub_main_0032F26C(Unk_sub_main_0032F26C_Arg0 *arg0, s32 arg1) {
     } else {
         var_s0 = (60.0f / (f32) (0x7E - arg1)) * 0.2f;
     }
-    arg0->m_C = var_s0;
+    arg0->m_c = var_s0;
 }

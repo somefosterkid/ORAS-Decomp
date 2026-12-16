@@ -23,16 +23,16 @@ extern "C" void sub_DllSparring_00011288(Unk_sub_DllSparring_00011288_Arg0 *arg0
         temp_r0->m_100 = (s32) arg2->m_0;
         temp_r0->m_104 = (s32) arg2->m_4;
         temp_r0->m_108 = (s32) arg2->m_8;
-        temp_r0->m_10C = 0.0f;
+        temp_r0->m_10c = 0.0f;
         temp_r0->m_110 = (s32) arg2->m_10;
         temp_r0->m_114 = (s32) arg2->m_14;
         temp_r0->m_118 = (s32) arg2->m_18;
-        temp_r0->m_11C = 0.0f;
+        temp_r0->m_11c = 0.0f;
         temp_r0->m_120 = (s32) arg2->m_20;
         temp_r0->m_124 = (s32) arg2->m_24;
         temp_r0->m_128 = (s32) arg2->m_28;
-        temp_r0->m_12C = 0.0f;
-        temp_r0->m_E4 = (s32) (temp_r0->m_E4 & ~4);
+        temp_r0->m_12c = 0.0f;
+        temp_r0->m_e4 = (s32) (temp_r0->m_e4 & ~4);
         sub_DllSparring_00000820(temp_r0, arg3);
     }
 }

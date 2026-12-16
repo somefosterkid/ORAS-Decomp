@@ -13,7 +13,7 @@ void f_DllField_0002AF94(Unk_f_DllField_0002AF94_Arg0 *a0)
 {
     u32 v0 = f_DllField_00001880(a0->m_34);
     if (v0 != 0) {
-        a0->m_2F = (u8)1;
+        a0->m_2f = (u8)1;
     }
 }
 

@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 extern "C" s32 sub_main_004E76A0(Unk_sub_main_004E76A0_Arg0 *arg0) {
     u8 temp_r0;
 
-    temp_r0 = arg0->m_5A;
+    temp_r0 = arg0->m_5a;
     if ((temp_r0 != 0x1A) && (temp_r0 != 0x1B)) {
         return 0;
     }

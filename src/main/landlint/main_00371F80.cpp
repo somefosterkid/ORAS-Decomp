@@ -19,6 +19,6 @@ extern "C" void sub_main_00371F80(Unk_sub_main_00371F80_Arg0 *arg0) {
     if (temp_r4->m_5 == 0) {
         sub_main_0014D650(temp_r4);
         temp_r0 = temp_r4->m_10;
-        temp_r0->m_0->m_34((u8 **)temp_r0, temp_r4->m_B8);
+        temp_r0->m_0->m_34((u8 **)temp_r0, temp_r4->m_b8);
     }
 }

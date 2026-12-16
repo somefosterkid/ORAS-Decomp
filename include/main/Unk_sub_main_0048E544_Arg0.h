@@ -6,15 +6,15 @@
 
 struct Unk_sub_main_0048E544_Arg0 {
     u8 pad_0[12];
-    s32 m_C;
+    s32 m_c;
     s32 m_10;
     s32 m_14;
     s32 m_18;
-    s32 m_1C;
+    s32 m_1c;
     s32 m_20;
     s32 m_24;
     s32 m_28;
-    f32 m_2C;
+    f32 m_2c;
     s32 m_30;
     s32 m_34;
     s8 m_38;

@@ -7,7 +7,7 @@
 struct Unk_f_DllSangoStaffroll_00003A98_Arg0 {
     u8 pad_0[104];
     u32 m_68;
-    u32 m_6C;
+    u32 m_6c;
 };
 
 #endif

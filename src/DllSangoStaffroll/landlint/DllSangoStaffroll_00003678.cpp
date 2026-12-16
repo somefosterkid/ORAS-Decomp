@@ -41,8 +41,8 @@ extern "C" void sub_DllSangoStaffroll_00003678(Unk_sub_DllSangoStaffroll_0000367
     Unk_sub_DllSangoStaffroll_00003678_temp_r0_2 *temp_r0_2;
     Unk_sub_DllSangoStaffroll_00003678_temp_r0_3 *temp_r0_3;
 
-    sub_DllSangoStaffroll_000002E0(arg0->m_C, 1, arg0->m_2C);
-    sub_DllSangoStaffroll_00000570(arg0->m_C->m_38, arg0->m_30);
+    sub_DllSangoStaffroll_000002E0(arg0->m_c, 1, arg0->m_2c);
+    sub_DllSangoStaffroll_00000570(arg0->m_c->m_38, arg0->m_30);
     temp_r0 = arg0->m_30;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
@@ -53,19 +53,19 @@ extern "C" void sub_DllSangoStaffroll_00003678(Unk_sub_DllSangoStaffroll_0000367
         sub_DllSangoStaffroll_00000580();
         _ZdlPv();
     }
-    sub_DllSangoStaffroll_00000588(arg0->m_C);
-    sub_DllSangoStaffroll_00000590(arg0->m_C->m_38);
-    sub_DllSangoStaffroll_00000598(arg0->m_C);
-    sub_DllSangoStaffroll_000005A0(arg0->m_C);
-    sub_DllSangoStaffroll_000005A8(arg0->m_B4);
-    sub_DllSangoStaffroll_000005B0(arg0->m_B4);
-    temp_r0_2 = arg0->m_B4;
+    sub_DllSangoStaffroll_00000588(arg0->m_c);
+    sub_DllSangoStaffroll_00000590(arg0->m_c->m_38);
+    sub_DllSangoStaffroll_00000598(arg0->m_c);
+    sub_DllSangoStaffroll_000005A0(arg0->m_c);
+    sub_DllSangoStaffroll_000005A8(arg0->m_b4);
+    sub_DllSangoStaffroll_000005B0(arg0->m_b4);
+    temp_r0_2 = arg0->m_b4;
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
-        arg0->m_B4 = 0;
+        arg0->m_b4 = 0;
     }
-    sub_DllSangoStaffroll_000005B8(arg0->m_C);
-    temp_r0_3 = arg0->m_C;
+    sub_DllSangoStaffroll_000005B8(arg0->m_c);
+    temp_r0_3 = arg0->m_c;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
     }

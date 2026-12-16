@@ -8,7 +8,7 @@ struct Unk_sub_main_002A3880_temp_r1 {
     u8 pad_0[4];
     u8 m_4;
     u8 pad_5[171];
-    s32 m_B0;
+    s32 m_b0;
 };
 
 #endif

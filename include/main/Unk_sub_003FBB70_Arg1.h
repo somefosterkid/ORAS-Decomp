@@ -9,7 +9,7 @@ struct Unk_sub_003FBB70_Arg1 {
     u8 pad_0[20];
     u32 m_14;
     u8 pad_18[52];
-    Unk_sub_003FBB70_Arg1_4C *m_4C;
+    Unk_sub_003FBB70_Arg1_4C *m_4c;
 };
 
 #endif

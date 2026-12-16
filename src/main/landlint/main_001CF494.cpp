@@ -26,7 +26,7 @@ extern "C" undefined4 sub_main_001CF494(Unk_sub_main_001CF494_Arg0 *param_1, int
     }
     else {
       if (param_2 == 0x10) {
-        param_1->m_1C = param_3;
+        param_1->m_1c = param_3;
       }
       else {
         if (param_2 != 0x15) {

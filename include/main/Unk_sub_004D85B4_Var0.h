@@ -6,7 +6,7 @@
 
 struct Unk_sub_004D85B4_Var0 {
     u8 pad_0[26];
-    u16 m_1A;
+    u16 m_1a;
 };
 
 #endif

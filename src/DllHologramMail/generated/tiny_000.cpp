@@ -60,10 +60,10 @@ void f_DllHologramMail_00002A68(u8 *a0)
 //! DllHologramMail:0x00002CD4 f_DllHologramMail_00002CD4
 u32 f_DllHologramMail_00002CD4(Unk_f_DllHologramMail_00002CD4_Arg0 *a0)
 {
-    if (a0->m_A0 == 0) {
+    if (a0->m_unkA0 == 0) {
         return 1;
     }
-    u32 v0 = f_DllHologramMail_000003C8(a0->m_A0, (u32)0xFFFFFFFF);
+    u32 v0 = f_DllHologramMail_000003C8(a0->m_unkA0, (u32)0xFFFFFFFF);
     return (v0 ^ 1);
 }
 
@@ -71,7 +71,7 @@ u32 f_DllHologramMail_00002CD4(Unk_f_DllHologramMail_00002CD4_Arg0 *a0)
 u32 f_DllHologramMail_00002CF8(Unk_f_DllHologramMail_00002CF8_Arg0 *a0, u32 a1)
 {
     f_DllHologramMail_00000388(a1, (u32)0, (u32)0xFFFFFFFF, (u32)0);
-    a0->m_A0 = a1;
+    a0->m_unkA0 = a1;
     return 1;
 }
 
@@ -215,7 +215,7 @@ void f_DllHologramMail_0000A00C()
 //! DllHologramMail:0x0000A010 f_DllHologramMail_0000A010
 void f_DllHologramMail_0000A010(Unk_f_DllHologramMail_0000A010_Arg0 *a0)
 {
-    a0->m_1C = (u8)9;
+    a0->m_1c = (u8)9;
 }
 
 //! DllHologramMail:0x0000A114 f_DllHologramMail_0000A114
@@ -226,7 +226,7 @@ void f_DllHologramMail_0000A114()
 //! DllHologramMail:0x0000A118 f_DllHologramMail_0000A118
 void f_DllHologramMail_0000A118(Unk_f_DllHologramMail_0000A118_Arg0 *a0)
 {
-    a0->m_2A = (u8)0;
+    a0->m_2a = (u8)0;
     a0->m_80 = (u16)0;
 }
 
@@ -257,7 +257,7 @@ void f_DllHologramMail_0000A56C(Unk_f_DllHologramMail_0000A56C_Arg0 *a0)
 u32 f_DllHologramMail_0000A5E4(Unk_f_DllHologramMail_0000A5E4_Arg0 *a0, u32 a1, u32 a2)
 {
     a0->m_30 = a2;
-    a0->m_2A = (u8)1;
+    a0->m_2a = (u8)1;
     u32 v2 = f_DllHologramMail_00000CC0();
     a0->m_144 = (u8)1;
     return v2;
@@ -271,7 +271,7 @@ void f_DllHologramMail_0000A6F0()
 //! DllHologramMail:0x0000A6F4 f_DllHologramMail_0000A6F4
 u32 f_DllHologramMail_0000A6F4(Unk_f_DllHologramMail_0000A6F4_Arg0 *a0)
 {
-    a0->m_2B = (u8)1;
+    a0->m_2b = (u8)1;
     f_DllHologramMail_00000CC8();
     a0->m_144 = (u8)0;
     return 0;
@@ -309,7 +309,7 @@ void f_DllHologramMail_0000B2E4(u8 *a0)
 //! DllHologramMail:0x0000B870 f_DllHologramMail_0000B870
 u32 f_DllHologramMail_0000B870(Unk_f_DllHologramMail_0000B870_Arg0 *a0)
 {
-    f_DllHologramMail_0000648C(a0->m_830C, (u32)0);
+    f_DllHologramMail_0000648C(a0->m_830c, (u32)0);
     return 1;
 }
 
@@ -442,10 +442,10 @@ bool f_DllHologramMail_0000C420(Unk_f_DllHologramMail_0000C420_Arg0 *a0)
 //! DllHologramMail:0x0000CD48 f_DllHologramMail_0000CD48
 u32 f_DllHologramMail_0000CD48(Unk_f_DllHologramMail_0000CD48_Arg0 *a0)
 {
-    if (a0->m_2C == 0) {
+    if (a0->m_2c == 0) {
         return 1;
     }
-    u32 v0 = f_DllHologramMail_000003C8(a0->m_2C, (u32)0xFFFFFFFF);
+    u32 v0 = f_DllHologramMail_000003C8(a0->m_2c, (u32)0xFFFFFFFF);
     return (v0 ^ 1);
 }
 
@@ -488,7 +488,7 @@ void f_DllHologramMail_0000D2A0()
 void f_DllHologramMail_0000D2A4(Unk_f_DllHologramMail_0000D2A4_Arg0 *a0)
 {
     a0->m_26 = (u8)0;
-    a0->m_7C = (u16)0;
+    a0->m_7c = (u16)0;
 }
 
 //! DllHologramMail:0x0000D2B4 f_DllHologramMail_0000D2B4
@@ -518,13 +518,13 @@ u8 *f_DllHologramMail_0000D540(u8 *a0)
 //! DllHologramMail:0x0000D588 f_DllHologramMail_0000D588
 void f_DllHologramMail_0000D588(Unk_f_DllHologramMail_0000D588_Arg0 *a0)
 {
-    a0->m_13C = (u8)1;
+    a0->m_13c = (u8)1;
 }
 
 //! DllHologramMail:0x0000D594 f_DllHologramMail_0000D594
 void f_DllHologramMail_0000D594(Unk_f_DllHologramMail_0000D594_Arg0 *a0)
 {
-    a0->m_13C = (u8)1;
+    a0->m_13c = (u8)1;
 }
 
 //! DllHologramMail:0x0000D64C f_DllHologramMail_0000D64C

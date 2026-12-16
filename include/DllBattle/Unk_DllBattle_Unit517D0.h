@@ -25,7 +25,7 @@ struct Unk_DllBattle_Entry14 {
     u16 m_06;
     u8 m_08;
     u8 m_09;
-    u8 m_0A[4];
+    u8 m_0a[4];
 };
 
 struct Unk_DllBattle_EntryTable {
@@ -137,7 +137,7 @@ struct Unk_DllBattle_Roster11 {
     u8 m_08;
     u8 m_09;
     u8 m_pad0A[2];
-    u32 m_0C[11];
+    u32 m_0c[11];
     u32 m_38[11];
     u32 m_64[11];
     u32 m_90[11][10];

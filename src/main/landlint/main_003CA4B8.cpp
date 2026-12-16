@@ -29,8 +29,8 @@ extern "C" void sub_main_003CA4B8(Unk_sub_main_003CA4B8_Arg0 *arg0, Unk_sub_main
     arg2->m_4 = (f32) (temp_s1_2 + ((arg1->m_4 - temp_s1_2) * arg_s0));
     temp_s1_3 = arg0->m_8;
     arg2->m_8 = (f32) (temp_s1_3 + ((arg1->m_8 - temp_s1_3) * arg_s0));
-    temp_s3 = arg0->m_C;
-    var_s1 = arg1->m_C - temp_s3;
+    temp_s3 = arg0->m_c;
+    var_s1 = arg1->m_c - temp_s3;
     var_r3 = (s32) var_s1;
     if (var_r3 < 0) {
         var_r3 = 0 - var_r3;
@@ -54,14 +54,14 @@ extern "C" void sub_main_003CA4B8(Unk_sub_main_003CA4B8_Arg0 *arg0, Unk_sub_main
             var_s2 += 360.0f;
         }
     }
-    arg2->m_C = (f32) (temp_s3 + (var_s1 * arg_s0));
+    arg2->m_c = (f32) (temp_s3 + (var_s1 * arg_s0));
     arg2->m_10 = (f32) (arg0->m_10 + (var_s2 * arg_s0));
     temp_s1_4 = arg0->m_14;
     arg2->m_14 = (f32) (temp_s1_4 + ((arg1->m_14 - temp_s1_4) * arg_s0));
     temp_s1_5 = arg0->m_18;
     arg2->m_18 = (f32) (temp_s1_5 + ((arg1->m_18 - temp_s1_5) * arg_s0));
-    temp_s1_6 = arg0->m_1C;
-    arg2->m_1C = (f32) (temp_s1_6 + ((arg1->m_1C - temp_s1_6) * arg_s0));
+    temp_s1_6 = arg0->m_1c;
+    arg2->m_1c = (f32) (temp_s1_6 + ((arg1->m_1c - temp_s1_6) * arg_s0));
     temp_s1_7 = arg0->m_20;
     arg2->m_20 = (f32) (temp_s1_7 + ((arg1->m_20 - temp_s1_7) * arg_s0));
 }

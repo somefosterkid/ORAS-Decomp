@@ -11,6 +11,6 @@ typedef unsigned long long u64;
 extern "C" void sub_DllContest_0000085C(Unk_sub_DllContest_0000085C_Arg0 *arg0, f32 arg_s0) {
     arg0->m_34 = arg_s0;
     arg0->m_38 = arg_s0;
-    arg0->m_3C = arg_s0;
-    arg0->m_4C = 1;
+    arg0->m_3c = arg_s0;
+    arg0->m_4c = 1;
 }

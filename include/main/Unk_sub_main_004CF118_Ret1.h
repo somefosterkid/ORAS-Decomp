@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_004CF118_Ret1 {
     u8 pad_0[60];
-    f32 m_3C;
+    f32 m_3c;
 };
 
 #endif

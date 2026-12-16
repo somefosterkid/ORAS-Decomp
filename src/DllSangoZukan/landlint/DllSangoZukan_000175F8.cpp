@@ -19,11 +19,11 @@ extern "C" void sub_DllSangoZukan_000175F8(Unk_sub_DllSangoZukan_000175F8_Arg0 *
     Unk_sub_DllSangoZukan_000175F8_temp_r0_2 *temp_r0_2;
     Unk_sub_DllSangoZukan_000175F8_temp_r0_3 *temp_r0_3;
 
-    temp_r0 = arg0->m_C;
+    temp_r0 = arg0->m_c;
     arg0->m_10 = 0;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_18(temp_r0);
-        arg0->m_C = 0;
+        arg0->m_c = 0;
     }
     temp_r0_2 = arg0->m_8;
     if (temp_r0_2 != 0) {

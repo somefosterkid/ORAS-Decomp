@@ -12,11 +12,11 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_DllFieldEventScreenEffect_00000280(Unk_sub_DllFieldEventScreenEffect_00000280_Arg0 *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6)
 {
-  param_1->m_1C = param_2;
+  param_1->m_1c = param_2;
   param_1->m_20 = param_3;
   param_1->m_24 = param_4;
   param_1->m_28 = param_5;
-  param_1->m_2C = param_6;
+  param_1->m_2c = param_6;
   return;
 }
 

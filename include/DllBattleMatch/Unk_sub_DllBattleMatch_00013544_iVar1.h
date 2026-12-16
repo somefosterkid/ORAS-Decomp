@@ -6,12 +6,12 @@
 
 struct Unk_sub_DllBattleMatch_00013544_iVar1 {
     u8 pad_0[168];
-    u32 m_A8;
+    u32 m_a8;
     u8 pad_AC[24];
-    char m_C4;
+    char m_c4;
     u8 pad_C5[7];
-    u32 m_CC;
-    u8 m_D0;
+    u32 m_cc;
+    u8 m_d0;
 };
 
 #endif

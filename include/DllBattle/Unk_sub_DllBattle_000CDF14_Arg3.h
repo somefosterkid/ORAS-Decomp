@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllBattle_000CDF14_Arg3 {
     u8 pad_0[12];
-    s32 m_C;
+    s32 m_c;
 };
 
 #endif

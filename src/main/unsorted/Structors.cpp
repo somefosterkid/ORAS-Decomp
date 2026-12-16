@@ -85,7 +85,7 @@ Unk_main_vtable_005DAC58::~Unk_main_vtable_005DAC58() {}
 Unk_main_vtable_005DAD0C::~Unk_main_vtable_005DAD0C() {}
 
 //! code.bin:0x002C20A0 Unk_main_vtable_005DB034C2Ev
-Unk_main_vtable_005DB034::Unk_main_vtable_005DB034() : m_C(0), m_E(0) {}
+Unk_main_vtable_005DB034::Unk_main_vtable_005DB034() : m_c(0), m_e(0) {}
 
 //! code.bin:0x002E2C54 Unk_main_vtable_005DB3C0D2Ev
 //! code.bin:0x002E2C44 Unk_main_vtable_005DB3C0D0Ev

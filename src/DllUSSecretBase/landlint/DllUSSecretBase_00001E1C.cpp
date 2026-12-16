@@ -11,7 +11,7 @@ extern "C" s32 sub_DllUSSecretBase_00008900(...);
 
 
 extern "C" void sub_DllUSSecretBase_00001E1C(Unk_sub_DllUSSecretBase_00001E1C_Arg0 *arg0, f32 arg_s0) {
-    if (arg0->m_9C != 0) {
+    if (arg0->m_9c != 0) {
         arg0->m_10 = arg_s0;
         sub_DllUSSecretBase_00008900();
         return;

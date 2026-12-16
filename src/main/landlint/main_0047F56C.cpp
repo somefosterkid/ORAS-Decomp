@@ -11,9 +11,9 @@ extern "C" void sub_main_0047F56C(Unk_sub_main_0047F56C_Arg0 *arg0) {
     arg0->m_0 = 0.125f;
     arg0->m_4 = 0.8f;
     arg0->m_8 = 0.2f;
-    arg0->m_C = 5.0f;
+    arg0->m_c = 5.0f;
     arg0->m_10 = 0.033282f;
-    arg0->m_1C = 1;
+    arg0->m_1c = 1;
     arg0->m_14 = 100.0f;
     arg0->m_18 = 100.0f;
 }

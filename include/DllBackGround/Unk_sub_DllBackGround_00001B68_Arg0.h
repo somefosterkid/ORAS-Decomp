@@ -10,9 +10,9 @@ struct Unk_sub_DllBackGround_00001B68_Arg0 {
     u8 pad_14[4];
     s32 m_18;
     u8 pad_1C[190];
-    u8 m_DA;
+    u8 m_da;
     u8 pad_DB[17];
-    s32 m_EC;
+    s32 m_ec;
     u8 pad_F0[353];
     u8 m_251;
 };

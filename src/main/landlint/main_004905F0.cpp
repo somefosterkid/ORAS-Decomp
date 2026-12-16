@@ -18,16 +18,16 @@ extern "C" void sub_main_004905F0(Unk_sub_main_004905F0_Arg0 *arg0) {
 
     if (arg0->m_68 != 0) {
         if (arg0->m_72 == 1) {
-            temp_r0 = arg0->m_E0;
-            temp_r0->m_0->m_CC((u8 **)temp_r0, 0, 0.0f);
-            temp_r0_2 = arg0->m_E0;
-            temp_r0_2->m_0->m_D4((u8 **)temp_r0_2, 0, 1.0f);
+            temp_r0 = arg0->m_e0;
+            temp_r0->m_0->m_cc((u8 **)temp_r0, 0, 0.0f);
+            temp_r0_2 = arg0->m_e0;
+            temp_r0_2->m_0->m_d4((u8 **)temp_r0_2, 0, 1.0f);
         }
         if (arg0->m_74 == 1) {
-            temp_r0_3 = arg0->m_E0;
-            temp_r0_3->m_0->m_CC((u8 **)temp_r0_3, 1, 0.0f);
-            temp_r0_4 = arg0->m_E0;
-            temp_r0_4->m_0->m_D4((u8 **)temp_r0_4, 1, 1.0f);
+            temp_r0_3 = arg0->m_e0;
+            temp_r0_3->m_0->m_cc((u8 **)temp_r0_3, 1, 0.0f);
+            temp_r0_4 = arg0->m_e0;
+            temp_r0_4->m_0->m_d4((u8 **)temp_r0_4, 1, 1.0f);
         }
     }
 }

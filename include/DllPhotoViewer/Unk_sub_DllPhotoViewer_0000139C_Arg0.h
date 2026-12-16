@@ -9,11 +9,11 @@
 struct Unk_sub_DllPhotoViewer_0000139C_Arg0 {
     s32 *m_0;
     u8 pad_4[88];
-    s32 m_5C;
+    s32 m_5c;
     u8 pad_60[32];
     Unk_sub_DllPhotoViewer_0000139C_temp_r0_3 *m_80;
     u8 pad_84[8];
-    Unk_sub_DllPhotoViewer_0000139C_temp_r0 *m_8C;
+    Unk_sub_DllPhotoViewer_0000139C_temp_r0 *m_8c;
     s32 m_90;
 };
 

@@ -11,7 +11,7 @@ extern "C" void sub_DllSparring_00009120(Unk_sub_DllSparring_00009120_Arg0 *arg0
     arg0->m_0 = 0;
     arg0->m_4 = 0;
     arg0->m_8 = 0;
-    arg0->m_C = 0;
+    arg0->m_c = 0;
     arg0->m_10 = 0.0f;
     arg0->m_14 = 0.0f;
     arg0->m_18 = 0;

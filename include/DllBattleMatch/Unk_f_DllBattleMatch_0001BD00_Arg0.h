@@ -6,7 +6,7 @@
 
 struct Unk_f_DllBattleMatch_0001BD00_Arg0 {
     u8 pad_0[28];
-    u8 m_1C;
+    u8 m_1c;
 };
 
 #endif

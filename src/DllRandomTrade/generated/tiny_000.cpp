@@ -61,23 +61,23 @@ void f_DllRandomTrade_00000998()
 //! DllRandomTrade:0x00000E30 f_DllRandomTrade_00000E30
 bool f_DllRandomTrade_00000E30(Unk_f_DllRandomTrade_00000E30_Arg0 *a0)
 {
-    return (a0->m_C == 0x13);
+    return (a0->m_c == 0x13);
 }
 
 //! DllRandomTrade:0x00000E44 f_DllRandomTrade_00000E44
 u8 *f_DllRandomTrade_00000E44(Unk_f_DllRandomTrade_00000E44_Arg0 *a0)
 {
-    if (a0->m_12B == 0) {
+    if (a0->m_12b == 0) {
         return (u8 *)a0;
     }
-    return f_DllRandomTrade_00001E54((u8 *)a0, a0->m_12B);
+    return f_DllRandomTrade_00001E54((u8 *)a0, a0->m_12b);
 }
 
 //! DllRandomTrade:0x00000E58 f_DllRandomTrade_00000E58
 u32 f_DllRandomTrade_00000E58(Unk_f_DllRandomTrade_00000E58_Arg0 *a0)
 {
-    a0->m_C = 0x15;
-    a0->m_12B = (u8)1;
+    a0->m_c = 0x15;
+    a0->m_12b = (u8)1;
     return 1;
 }
 
@@ -90,7 +90,7 @@ void f_DllRandomTrade_00001D70(Unk_f_DllRandomTrade_00001D70_Arg0 *a0)
 //! DllRandomTrade:0x00002D18 f_DllRandomTrade_00002D18
 u32 f_DllRandomTrade_00002D18(Unk_f_DllRandomTrade_00002D18_Arg0 *a0)
 {
-    u32 v0 = f_DllRandomTrade_000002D0(a0->m_10A4);
+    u32 v0 = f_DllRandomTrade_000002D0(a0->m_10a4);
     return (v0 ^ 1);
 }
 
@@ -106,7 +106,7 @@ u32 f_DllRandomTrade_0000359C(Unk_f_DllRandomTrade_0000359C_Arg0 *a0, u32 a1, u3
 //! DllRandomTrade:0x0000437C f_DllRandomTrade_0000437C
 u32 f_DllRandomTrade_0000437C(Unk_f_DllRandomTrade_0000437C_Arg0 *a0)
 {
-    a0->m_75C = 0;
+    a0->m_75c = 0;
     f_DllRandomTrade_00000190((u32)0x100B2);
     return 1;
 }

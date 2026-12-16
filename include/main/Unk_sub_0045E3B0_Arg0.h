@@ -6,8 +6,8 @@
 
 struct Unk_sub_0045E3B0_Arg0 {
     u8 pad_0[752];
-    u16 m_2F0;
-    u16 m_2F2;
+    u16 m_2f0;
+    u16 m_2f2;
 };
 
 #endif

@@ -14,12 +14,12 @@ extern "C" void sub_main_004412AC(Unk_sub_main_004412AC_Arg0 *arg0) {
     arg0->m_30 = 0;
     arg0->m_48 = 0;
     arg0->m_44 = 0;
-    arg0->m_4C = 3;
-    arg0->m_1FA = 0;
+    arg0->m_4c = 3;
+    arg0->m_1fa = 0;
     arg0->m_20 = 0;
     arg0->m_28 = 0;
-    arg0->m_2C = 0;
+    arg0->m_2c = 0;
     sub_main_00134924(&arg0->m_50, arg0->m_54, &arg0->m_54);
     sub_main_003016E0(&arg0->m_60, 0x190);
-    sub_main_003016E0(&arg0->m_1F0, 0xA);
+    sub_main_003016E0(&arg0->m_1f0, 0xA);
 }

@@ -16,13 +16,13 @@ extern "C" void sub_DllBattleMatch_00001608(Unk_sub_DllBattleMatch_00001608_Arg0
   undefined4 uVar1;
   
   uVar1 = sub_DllBattleMatch_000001F4();
-  sub_DllBattleMatch_00000234(param_1->m_5C,uVar1,0);
+  sub_DllBattleMatch_00000234(param_1->m_5c,uVar1,0);
   uVar1 = sub_DllBattleMatch_000001F4(param_1);
-  sub_DllBattleMatch_00000234(param_1->m_5C,uVar1,1);
+  sub_DllBattleMatch_00000234(param_1->m_5c,uVar1,1);
   uVar1 = sub_DllBattleMatch_0000023C(param_1);
   sub_DllBattleMatch_00000244(uVar1,1);
-  if ((param_1->m_CC != 0) && (param_1->m_D0 == '\x01')) {
-    sub_DllBattleMatch_0000024C(param_1->m_CC,1);
+  if ((param_1->m_cc != 0) && (param_1->m_d0 == '\x01')) {
+    sub_DllBattleMatch_0000024C(param_1->m_cc,1);
     return;
   }
   return;

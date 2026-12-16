@@ -20,6 +20,6 @@ extern "C" s32 sub_DllField_000562CC(Unk_sub_DllField_000562CC_Arg0 *arg0, Unk_s
 
     temp_r5 = arg1->m_4;
     temp_r4 = arg0->m_44->m_90;
-    sub_DllField_00002C68(*((Unk_sub_DllField_000562CC_Ret1 *)sub_DllField_00001048())->m_1C, temp_r5, temp_r4->m_134, 0, 0);
+    sub_DllField_00002C68(*((Unk_sub_DllField_000562CC_Ret1 *)sub_DllField_00001048())->m_1c, temp_r5, temp_r4->m_134, 0, 0);
     return 0;
 }

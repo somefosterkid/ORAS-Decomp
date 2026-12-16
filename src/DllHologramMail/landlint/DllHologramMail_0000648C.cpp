@@ -23,9 +23,9 @@ extern "C" void sub_DllHologramMail_0000648C(Unk_sub_DllHologramMail_0000648C_Ar
     Unk_sub_DllHologramMail_0000648C_temp_r0_2 *temp_r0_2;
     Unk_sub_DllHologramMail_0000648C_temp_r4 *temp_r4;
 
-    temp_r4 = arg0->m_8C->m_C8;
-    if (temp_r4->m_3A != arg1) {
-        temp_r4->m_3A = arg1;
+    temp_r4 = arg0->m_8c->m_c8;
+    if (temp_r4->m_3a != arg1) {
+        temp_r4->m_3a = arg1;
         temp_r0 = temp_r4->m_39;
         if (arg1 != 0) {
             if (temp_r0 == 0) {
@@ -41,10 +41,10 @@ extern "C" void sub_DllHologramMail_0000648C(Unk_sub_DllHologramMail_0000648C_Ar
                 sub_DllHologramMail_00000320();
                 temp_r4->m_14 = 0;
             }
-            temp_r0_2 = temp_r4->m_C;
+            temp_r0_2 = temp_r4->m_c;
             if (temp_r0_2 != 0) {
                 temp_r0_2->m_0->m_4(temp_r0_2);
-                temp_r4->m_C = 0;
+                temp_r4->m_c = 0;
             }
             temp_r4->m_10 = 0;
         }

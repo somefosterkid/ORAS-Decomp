@@ -15,15 +15,15 @@ extern "C" undefined4 sub_DllRandomTrade_00003534(Unk_sub_DllRandomTrade_0000353
   int iVar1;
   
   iVar1 = sub_DllRandomTrade_00000788
-                    (param_1->m_4->m_5C,1,
+                    (param_1->m_4->m_5c,1,
                      param_1->m_4->m_80);
   if (iVar1 != 0) {
     if (param_2 == 3) {
-      param_1->m_4->m_7C = 1;
+      param_1->m_4->m_7c = 1;
       return 0;
     }
     if (param_2 == 4) {
-      param_1->m_4->m_7C = 2;
+      param_1->m_4->m_7c = 2;
       return 0;
     }
   }

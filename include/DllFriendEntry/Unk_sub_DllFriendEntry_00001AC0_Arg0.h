@@ -10,10 +10,10 @@
 struct Unk_sub_DllFriendEntry_00001AC0_Arg0 {
     u8 pad_0[8];
     Unk_sub_DllFriendEntry_00001AC0_temp_r0_2 *m_8;
-    Unk_sub_DllFriendEntry_00001AC0_temp_r0_3 *m_C;
+    Unk_sub_DllFriendEntry_00001AC0_temp_r0_3 *m_c;
     u8 m_10;
     u8 pad_11[2843];
-    Unk_sub_DllFriendEntry_00001AC0_temp_r0 *m_B2C;
+    Unk_sub_DllFriendEntry_00001AC0_temp_r0 *m_b2c;
 };
 
 #endif

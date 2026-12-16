@@ -31,20 +31,20 @@ extern "C" s32 sub_DllField_0006D280(Unk_sub_DllField_0006D280_Arg0 *arg0) {
     Unk_sub_DllField_0006D280_temp_r0 *temp_r0;
 
     temp_r0 = (Unk_sub_DllField_0006D280_temp_r0 *)sub_DllField_00072F3C(arg0, 1);
-    if ((temp_r0 == 0) || (var_r0 = temp_r0->m_0->m_C(temp_r0), (var_r0 != 0))) {
+    if ((temp_r0 == 0) || (var_r0 = temp_r0->m_0->m_c(temp_r0), (var_r0 != 0))) {
         if (sub_DllField_00072EC8(arg0) != 0) {
             var_r0 = 0;
             /* Duplicate return node #11. Try simplifying control flow for better match */
             return var_r0;
         }
         temp_r0_2 = sub_DllField_000004F0(arg0->m_8->m_14);
-        if (((sub_DllField_00001990(temp_r0_2, &arg0->m_C8) != 0) || (var_r0 = sub_DllField_00003B38(temp_r0_2, &arg0->m_C8), (var_r0 != 0))) && ((arg0->m_208 == 0) || (var_r0 = sub_DllField_00003B60(), (var_r0 != 0)))) {
-            if ((arg0->m_1D4 == 0) || (sub_DllField_00003B58() != 0)) {
+        if (((sub_DllField_00001990(temp_r0_2, &arg0->m_c8) != 0) || (var_r0 = sub_DllField_00003B38(temp_r0_2, &arg0->m_c8), (var_r0 != 0))) && ((arg0->m_208 == 0) || (var_r0 = sub_DllField_00003B60(), (var_r0 != 0)))) {
+            if ((arg0->m_1d4 == 0) || (sub_DllField_00003B58() != 0)) {
                 var_r0 = 1;
                 /* Duplicate return node #11. Try simplifying control flow for better match */
                 return var_r0;
             }
-            sub_DllField_00003BC0(arg0->m_1D4);
+            sub_DllField_00003BC0(arg0->m_1d4);
             return 0;
         }
         /* Duplicate return node #11. Try simplifying control flow for better match */

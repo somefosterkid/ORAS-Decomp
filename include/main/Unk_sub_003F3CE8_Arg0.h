@@ -9,7 +9,7 @@ struct Unk_sub_003F3CE8_Arg0 {
     u32 m_830;
     u32 m_834;
     u32 m_838;
-    u32 m_83C;
+    u32 m_83c;
     u32 m_840;
     u32 m_844;
     u32 m_848;

@@ -30,13 +30,13 @@ extern "C" void sub_main_00464C78(Unk_sub_main_00464C78_Arg0 *arg0, s32 arg1) {
             sub_main_00124470(temp_r0);
             arg0->m_32 = (u16) temp_r0->m_1006;
             arg0->m_30 = (u16) temp_r0->m_1004;
-            arg0->m_2C = (s32) temp_r0->m_0;
+            arg0->m_2c = (s32) temp_r0->m_0;
             _ZdlPv(temp_r0);
         }
     } else {
         arg0->m_32 = 0U;
         arg0->m_30 = 0U;
-        arg0->m_2C = 0;
+        arg0->m_2c = 0;
     }
     arg0->m_34 = sub_main_0010F1EC();
 }

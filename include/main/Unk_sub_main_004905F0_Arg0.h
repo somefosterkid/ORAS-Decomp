@@ -12,7 +12,7 @@ struct Unk_sub_main_004905F0_Arg0 {
     u16 m_72;
     u16 m_74;
     u8 pad_76[106];
-    Unk_sub_main_004905F0_temp_r0 *m_E0;
+    Unk_sub_main_004905F0_temp_r0 *m_e0;
 };
 
 #endif

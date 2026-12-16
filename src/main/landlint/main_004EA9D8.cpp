@@ -11,7 +11,7 @@ extern "C" s32 sub_main_004A5A70(...);
 extern "C" void sub_main_004EA9D8(Unk_sub_main_004EA9D8_Arg0 *arg0, s32 arg1) {
     s32 var_r3;
 
-    if (arg0->m_D == 0) {
+    if (arg0->m_d == 0) {
         var_r3 = 1;
     } else {
         var_r3 = 0;

@@ -16,7 +16,7 @@ extern "C" void sub_DllSparring_00017354(undefined4 *param_1, Unk_sub_DllSparrin
   undefined4 uVar2;
   
   uVar1 = param_2->m_28;
-  uVar2 = param_2->m_2C;
+  uVar2 = param_2->m_2c;
   param_1[2] = param_2->m_30;
   *param_1 = uVar1;
   param_1[1] = uVar2;

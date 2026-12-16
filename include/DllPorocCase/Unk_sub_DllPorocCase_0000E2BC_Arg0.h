@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllPorocCase_0000E2BC_Arg0 {
     u8 pad_0[60];
-    Unk_sub_DllPorocCase_0000E2BC_Arg0_3C *m_3C;
+    Unk_sub_DllPorocCase_0000E2BC_Arg0_3C *m_3c;
 };
 
 #endif

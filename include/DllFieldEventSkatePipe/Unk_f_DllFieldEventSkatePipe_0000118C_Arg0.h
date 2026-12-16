@@ -6,7 +6,7 @@
 
 struct Unk_f_DllFieldEventSkatePipe_0000118C_Arg0 {
     u8 pad_0[28];
-    u8 *m_1C;
+    u8 *m_1c;
     u32 m_20;
     u8 pad_24[12];
     u8 m_30;

@@ -13,7 +13,7 @@ extern "C" f32 sub_DllBattle_0002D0E0(Unk_sub_DllBattle_0002D0E0_Arg0 *arg0) {
     if (arg0->m_194 == 0) {
         return arg0->m_178;
     }
-    temp_r0 = arg0->m_17C;
+    temp_r0 = arg0->m_17c;
     switch (temp_r0) {                              /* irregular */
     case 0:
         return 0.65f;

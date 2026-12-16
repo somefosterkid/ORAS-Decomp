@@ -11,7 +11,7 @@ struct Unk_sub_main_00371F80_temp_r4 {
     u8 pad_6[10];
     Unk_sub_main_00371F80_temp_r0 *m_10;
     u8 pad_14[164];
-    u8 m_B8;
+    u8 m_b8;
 };
 
 #endif

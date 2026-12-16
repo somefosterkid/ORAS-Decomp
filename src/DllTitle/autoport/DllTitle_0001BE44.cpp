@@ -16,9 +16,9 @@ extern "C" undefined4 sub_DllTitle_0001BE44(Unk_DllTitle_vtable_0001F370 *param_
   
   if ((((((param_2->m_4 == param_1->m_4) && (param_2->m_8 == param_1->m_8)) &&
         (param_2->m_18 == param_1->m_18)) &&
-       ((param_2->m_1A == param_1->m_1a &&
-        (param_2->m_1C == param_1->m_1c)))) &&
-      ((param_2->m_1E == param_1->m_1e &&
+       ((param_2->m_1a == param_1->m_1a &&
+        (param_2->m_1c == param_1->m_1c)))) &&
+      ((param_2->m_1e == param_1->m_1e &&
        ((param_2->m_20 == param_1->m_20 &&
         (param_2->m_22 == param_1->m_22)))))) &&
      (param_2->m_23 == param_1->m_23)) {

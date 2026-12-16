@@ -13,7 +13,7 @@ extern "C" s32 sub_DllPCMenu_000013A0(Unk_sub_DllPCMenu_000013A0_Arg0 *arg0, s32
     Unk_sub_DllPCMenu_000013A0_temp_r0 *temp_r0;
 
     temp_r0 = arg0->m_28;
-    if (temp_r0->m_2C == arg1) {
+    if (temp_r0->m_2c == arg1) {
         return 0;
     }
     if (temp_r0->m_30 == arg1) {
@@ -25,7 +25,7 @@ extern "C" s32 sub_DllPCMenu_000013A0(Unk_sub_DllPCMenu_000013A0_Arg0 *arg0, s32
     if (temp_r0->m_38 == arg1) {
         return 3;
     }
-    if (temp_r0->m_3C == arg1) {
+    if (temp_r0->m_3c == arg1) {
         return 4;
     }
     sub_DllPCMenu_000001F8(0, 0, 0);

@@ -23,7 +23,7 @@ extern "C" int sub_main_0040F510(Unk_sub_main_0040F510_Arg0 *param_1) {
   iVar1 = sub_main_00412B34(param_1->m_10,auStack_48,0);
   if (iVar1 == 0) {
     sub_main_004099D4(param_1,param_1->m_10,auStack_a0,
-                      param_1->m_1C,param_1->m_20);
+                      param_1->m_1c,param_1->m_20);
     iVar1 = (int)param_1->m_8;
   }
   return iVar1;

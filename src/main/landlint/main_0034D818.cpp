@@ -13,7 +13,7 @@ extern "C" s32 sub_main_0034D818(Unk_sub_main_0034D818_Arg0 *arg0) {
     s32 var_r0;
 
     if (arg0->m_8 != 0) {
-        var_r0 = arg0->m_30->m_B7 & 1;
+        var_r0 = arg0->m_30->m_b7 & 1;
         if (var_r0 != 0) {
             var_r0 = 1;
         }

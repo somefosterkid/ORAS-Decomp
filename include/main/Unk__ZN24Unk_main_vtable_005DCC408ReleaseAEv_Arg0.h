@@ -7,7 +7,7 @@
 
 struct Unk__ZN24Unk_main_vtable_005DCC408ReleaseAEv_Arg0 {
     u8 pad_0[92];
-    Unk__ZN24Unk_main_vtable_005DCC408ReleaseAEv_temp_r0 *m_5C;
+    Unk__ZN24Unk_main_vtable_005DCC408ReleaseAEv_temp_r0 *m_5c;
     u8 pad_60[5];
     u8 m_65;
     u8 m_66;

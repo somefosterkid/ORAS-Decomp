@@ -10,7 +10,7 @@ struct Unk_f_DllKawaigari_0000EBC8_Arg1 {
     u8 pad_A[8];
     u16 m_12;
     u8 pad_14[8];
-    u16 m_1C;
+    u16 m_1c;
     u8 pad_1E[8];
     u16 m_26;
 };

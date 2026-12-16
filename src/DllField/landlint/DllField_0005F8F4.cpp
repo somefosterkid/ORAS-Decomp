@@ -34,7 +34,7 @@ extern "C" s32 sub_DllField_0005F8F4(s32 arg0, Unk_sub_DllField_0005F8F4_Arg1 *a
     u8 temp_r0;
 
     temp_r4 = (u16) arg1->m_4;
-    sub_DllField_00001210(&sp0, (((Unk_sub_DllField_0005F8F4_Ret1 *)sub_DllField_00001048())->m_C->m_1C->m_0 + 132096), temp_r4, 0);
+    sub_DllField_00001210(&sp0, (((Unk_sub_DllField_0005F8F4_Ret1 *)sub_DllField_00001048())->m_c->m_1c->m_0 + 132096), temp_r4, 0);
     if (sub_DllField_00001218(&sp0) != 0) {
         sub_DllField_00000330(0, 0, 0);
         /* Duplicate return node #5. Try simplifying control flow for better match */

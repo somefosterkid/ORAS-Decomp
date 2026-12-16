@@ -12,9 +12,9 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_main_003FFB50(Unk_sub_main_003FFB50_Arg0 *param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6)
 {
-  param_1->m_4C = param_2;
+  param_1->m_4c = param_2;
   param_1->m_58 = param_3;
-  param_1->m_5C = param_4;
+  param_1->m_5c = param_4;
   param_1->m_60 = param_5;
   param_1->m_64 = param_6;
   return;

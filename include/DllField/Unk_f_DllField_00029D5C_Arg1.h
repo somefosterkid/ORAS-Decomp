@@ -8,7 +8,7 @@ struct Unk_f_DllField_00029D5C_Arg1 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u32 m_10;
     u32 m_14;
     u32 m_18;

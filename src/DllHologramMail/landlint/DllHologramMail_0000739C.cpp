@@ -36,12 +36,12 @@ extern "C" void sub_DllHologramMail_0000739C(Unk_sub_DllHologramMail_0000739C_Ar
         _ZdlPv();
         arg0->m_98 = 0;
     }
-    if (arg0->m_8C != 0) {
+    if (arg0->m_8c != 0) {
         sub_DllHologramMail_000007F0();
-        temp_r0 = arg0->m_8C;
+        temp_r0 = arg0->m_8c;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_18(temp_r0);
-            arg0->m_8C = 0;
+            arg0->m_8c = 0;
         }
         temp_r0_2 = arg0->m_98;
         if (temp_r0_2 != 0) {
@@ -53,12 +53,12 @@ extern "C" void sub_DllHologramMail_0000739C(Unk_sub_DllHologramMail_0000739C_Ar
         _ZdlPv();
         arg0->m_88 = 0;
     }
-    sub_DllHologramMail_00000A50(arg0->m_AC);
-    sub_DllHologramMail_00000A58(arg0->m_AC);
-    temp_r0_3 = arg0->m_AC;
+    sub_DllHologramMail_00000A50(arg0->m_ac);
+    sub_DllHologramMail_00000A58(arg0->m_ac);
+    temp_r0_3 = arg0->m_ac;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
-        arg0->m_AC = 0;
+        arg0->m_ac = 0;
     }
     sub_DllHologramMail_00000470(arg0);
 }

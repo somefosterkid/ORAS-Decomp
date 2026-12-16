@@ -21,9 +21,9 @@ extern "C" void sub_DllHologramMail_0000A720(Unk_sub_DllHologramMail_0000A720_Ar
   cVar1 = param_1->m_28;
   if (cVar1 == '\x01') {
     iVar4 = param_1->m_20->m_88;
-    if ((iVar4->m_BC != 0) && (iVar2 = sub_DllHologramMail_00000C10(), iVar2 == 0)) {
-      sub_DllHologramMail_00000850(iVar4->m_BC,1);
-      sub_DllHologramMail_00000C18(iVar4->m_BC);
+    if ((iVar4->m_bc != 0) && (iVar2 = sub_DllHologramMail_00000C10(), iVar2 == 0)) {
+      sub_DllHologramMail_00000850(iVar4->m_bc,1);
+      sub_DllHologramMail_00000C18(iVar4->m_bc);
       return;
     }
   }

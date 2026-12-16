@@ -13,7 +13,7 @@ extern "C" void sub_main_0014D9F0(Unk_sub_main_0014D9F0_Arg0 *arg0, f32 arg_s0) 
     Unk_sub_main_0014D9F0_temp_r0 *temp_r0;
     Unk_sub_main_0014D9F0_temp_r0_2 *temp_r0_2;
 
-    temp_r0 = arg0->m_4C;
+    temp_r0 = arg0->m_4c;
     if (temp_r0 != 0) {
         temp_r0_2 = temp_r0->m_10;
         if (temp_r0_2 != 0) {

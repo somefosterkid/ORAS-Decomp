@@ -16,7 +16,7 @@ extern "C" void sub_DllBattle_000CDF14(undefined4 param_1, undefined4 param_2, i
   int iVar2;
   
   iVar2 = sub_DllBattle_00071668(3);
-  if ((iVar2 == param_3) && (param_4->m_C != 0)) {
+  if ((iVar2 == param_3) && (param_4->m_c != 0)) {
     uVar1 = sub_DllBattle_00071668(0x12);
     iVar2 = sub_DllBattle_00000838(uVar1);
     if (iVar2 == 1) {

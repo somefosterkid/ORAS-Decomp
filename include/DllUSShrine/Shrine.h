@@ -11,7 +11,7 @@ struct ShrineParam {
     u32 unk_14[4];
     u32 m_24;
     u32 unk_28;
-    u32 m_2C;
+    u32 m_2c;
 };
 
 struct ShrineOwned {
@@ -54,7 +54,7 @@ struct Unk_DllUSShrine_vtable_00001074 {
     virtual void vf13();  // slot 13 (typeinfer: vtable of 14 slots in the binary)
     ShrineParam* m_param4;
     ShrineParam* m_param;
-    ShrineOwned* m_C;
+    ShrineOwned* m_c;
     ShrineOwned* m_10;
     ShrineOwned* m_14;
     ShrineOwned* m_18;

@@ -224,15 +224,15 @@ bool Unk_DllBattleMatch_vtable_000200FC::vf14(u32 a) {
     return true;
 }
 
-// 2604 (vf12) not matched: the game loads m_8C into r1 before 'mov r4,r0'; ours uses r0.
+// 2604 (vf12) not matched: the game loads m_8c into r1 before 'mov r4,r0'; ours uses r0.
 bool Unk_DllBattleMatch_vtable_0001EE64::vf12() {
-    if (m_8C) {
+    if (m_8c) {
         if (!sub_0041DCF8(m_78)) {
             sub_0041E194(m_78);
             return false;
         }
-        sub_0041DC50(m_78, m_8C, 0, 0);
-        m_8C = 0;
+        sub_0041DC50(m_78, m_8c, 0, 0);
+        m_8c = 0;
     }
     return true;
 }

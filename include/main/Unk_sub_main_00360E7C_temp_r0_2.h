@@ -9,7 +9,7 @@ struct Unk_sub_main_00360E7C_temp_r0_2 {
     Unk_sub_main_00360E7C_temp_r0_2_0 *m_0;
     s32 m_4;
     s32 m_8;
-    s32 m_C;
+    s32 m_c;
     s32 m_10;
 };
 

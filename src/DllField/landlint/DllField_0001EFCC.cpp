@@ -15,7 +15,7 @@ extern "C" Unk_sub_DllField_0001EFCC_Arg0 *sub_DllField_0001EFCC(Unk_sub_DllFiel
 
     temp_r0 = arg0->m_4;
     if (temp_r0 != 0) {
-        temp_r0->m_0->m_C(temp_r0);
+        temp_r0->m_0->m_c(temp_r0);
         temp_r0_2 = arg0->m_4;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);

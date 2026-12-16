@@ -10,8 +10,8 @@ struct Unk_sub_DllBattle_000D1FD4_Arg1 {
     s16 m_4;
     s16 m_6;
     s16 m_8;
-    s16 m_A;
-    s16 m_C;
+    s16 m_a;
+    s16 m_c;
 };
 
 #endif

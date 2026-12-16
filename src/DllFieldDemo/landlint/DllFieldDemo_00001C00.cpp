@@ -45,13 +45,13 @@ extern "C" void sub_DllFieldDemo_00001C00(Unk_sub_DllFieldDemo_00001C00_Arg0 *ar
     Unk_sub_DllFieldDemo_00001C00_temp_r0_2 *temp_r0_2;
     Unk_sub_DllFieldDemo_00001C00_temp_r0_3 *temp_r0_3;
 
-    sub_DllFieldDemo_00000450(arg0->m_C, 1, arg0->m_2C);
-    sub_DllFieldDemo_000004E8(arg0->m_B8);
-    if (arg0->m_B8 != 0) {
+    sub_DllFieldDemo_00000450(arg0->m_c, 1, arg0->m_2c);
+    sub_DllFieldDemo_000004E8(arg0->m_b8);
+    if (arg0->m_b8 != 0) {
         sub_DllFieldDemo_000004F0();
         _ZdlPv();
     }
-    sub_DllFieldDemo_000004F8(arg0->m_C->m_38, arg0->m_30);
+    sub_DllFieldDemo_000004F8(arg0->m_c->m_38, arg0->m_30);
     temp_r0 = arg0->m_30;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
@@ -62,19 +62,19 @@ extern "C" void sub_DllFieldDemo_00001C00(Unk_sub_DllFieldDemo_00001C00_Arg0 *ar
         sub_DllFieldDemo_00000508();
         _ZdlPv();
     }
-    sub_DllFieldDemo_00000510(arg0->m_C);
-    sub_DllFieldDemo_00000518(arg0->m_C->m_38);
-    sub_DllFieldDemo_00000520(arg0->m_C);
-    sub_DllFieldDemo_00000528(arg0->m_C);
-    sub_DllFieldDemo_00000530(arg0->m_B4);
-    sub_DllFieldDemo_00000538(arg0->m_B4);
-    temp_r0_2 = arg0->m_B4;
+    sub_DllFieldDemo_00000510(arg0->m_c);
+    sub_DllFieldDemo_00000518(arg0->m_c->m_38);
+    sub_DllFieldDemo_00000520(arg0->m_c);
+    sub_DllFieldDemo_00000528(arg0->m_c);
+    sub_DllFieldDemo_00000530(arg0->m_b4);
+    sub_DllFieldDemo_00000538(arg0->m_b4);
+    temp_r0_2 = arg0->m_b4;
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
-        arg0->m_B4 = 0;
+        arg0->m_b4 = 0;
     }
-    sub_DllFieldDemo_00000540(arg0->m_C);
-    temp_r0_3 = arg0->m_C;
+    sub_DllFieldDemo_00000540(arg0->m_c);
+    temp_r0_3 = arg0->m_c;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
     }

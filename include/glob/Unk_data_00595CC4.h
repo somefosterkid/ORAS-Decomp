@@ -6,15 +6,15 @@
 
 struct Unk_data_00595CC4 {
     u8 unk_0[0x1C];
-    s32 m_1C;
+    s32 m_1c;
     s32 m_20;
     s32 m_24;
     s32 m_28;
-    s32 m_2C;
+    s32 m_2c;
     s32 m_30;
     s32 m_34;
     s32 m_38;
-    s32 m_3C;
+    s32 m_3c;
     s32 m_40;
     s32 m_44;
     s32 m_48;

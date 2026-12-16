@@ -14,13 +14,13 @@ struct FieldVec4 {
 class Unk_FieldCamParams {
 public:
     u8 m_unk000[0x1D8];
-    u8 m_1D8;
+    u8 m_1d8;
     u8 m_unk1D9[3];
-    f32 m_1DC;
+    f32 m_1dc;
     u8 m_unk1E0[0x2D0 - 0x1E0];
-    FieldVec4 m_2D0;
-    f32 m_2E0;
-    u8 m_2E4;
+    FieldVec4 m_2d0;
+    f32 m_2e0;
+    u8 m_2e4;
 
     void f_DllField_00038B30(f32 v);
     void f_DllField_00038ED0();

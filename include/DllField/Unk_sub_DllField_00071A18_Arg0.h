@@ -11,11 +11,11 @@ struct Unk_sub_DllField_00071A18_Arg0 {
     Unk_sub_DllField_00071A18_Arg0_4 *m_4;
     Unk_sub_DllField_00071A18_Arg0_8 *m_8;
     u8 pad_C[184];
-    s32 m_C4;
-    s32 m_C8;
+    s32 m_c4;
+    s32 m_c8;
     u8 pad_CC[4];
-    s32 m_D0;
-    s32 m_D4;
+    s32 m_d0;
+    s32 m_d4;
 };
 
 #endif

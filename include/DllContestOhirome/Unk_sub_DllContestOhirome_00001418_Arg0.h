@@ -6,9 +6,9 @@
 
 struct Unk_sub_DllContestOhirome_00001418_Arg0 {
     u8 pad_0[3312];
-    u8 m_CF0;
+    u8 m_cf0;
     u8 pad_CF1[3];
-    s32 m_CF4;
+    s32 m_cf4;
 };
 
 #endif

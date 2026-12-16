@@ -11,7 +11,7 @@ extern "C" f32 sub_main_004CA38C(s32, s32);
 extern "C" f32 sub_main_004CBA34(Unk_sub_main_004CBA34_Arg0 *arg0) {
     s32 temp_r0;
 
-    temp_r0 = arg0->m_8C;
+    temp_r0 = arg0->m_8c;
     if (temp_r0 == 0) {
         return 0.0f;
     }

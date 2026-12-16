@@ -74,7 +74,11 @@ public:
     void * m_210;  // typeinfer: +0x210, 1 fn
     u8 unk_214[0x1dc];
     u32 m_3f0;  // typeinfer: +0x3f0, 1 fn
-    u8 unk_3F4[0x430];
+    u32 m_3f4;  // +0x3f4 (g6t204: from the per-function layouts)
+    u32 m_3f8;  // +0x3f8 (g6t204: from the per-function layouts)
+    u32 m_3fc;  // +0x3fc (g6t204: from the per-function layouts)
+    u32 m_400;  // +0x400 (g6t204: from the per-function layouts)
+    u8 unk_404[0x420];
     u32 m_824;  // typeinfer: +0x824, 1 fn
     u32 m_828;  // typeinfer: +0x828, 1 fn
     u8 unk_82C[0x38];

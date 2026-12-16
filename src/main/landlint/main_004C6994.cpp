@@ -16,7 +16,7 @@ extern "C" s32 sub_main_004C6994(s32 arg0, s32 arg1, s32 arg2) {
 
     temp_r0 = (Unk_sub_main_004C6994_temp_r0 *)sub_main_004C9138(arg1, arg2);
     if (temp_r0 != 0) {
-        var_r0 = temp_r0->m_B7 & 1;
+        var_r0 = temp_r0->m_b7 & 1;
         if (var_r0 != 0) {
             var_r0 = 1;
         }

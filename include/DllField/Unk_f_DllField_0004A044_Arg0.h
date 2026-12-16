@@ -7,7 +7,7 @@
 struct Unk_f_DllField_0004A044_Arg0 {
     u32 m_0;
     u8 pad_4[8];
-    u32 m_C;
+    u32 m_c;
 };
 
 #endif

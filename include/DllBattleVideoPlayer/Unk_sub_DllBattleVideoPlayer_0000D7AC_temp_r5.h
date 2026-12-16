@@ -8,7 +8,7 @@
 struct Unk_sub_DllBattleVideoPlayer_0000D7AC_temp_r5 {
     Unk_sub_DllBattleVideoPlayer_0000D7AC_temp_r4 *m_0;
     u8 pad_4[8];
-    s32 m_C;
+    s32 m_c;
     s32 m_10;
 };
 

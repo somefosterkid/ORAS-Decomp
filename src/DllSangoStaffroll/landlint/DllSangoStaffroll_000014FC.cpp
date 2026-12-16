@@ -59,7 +59,7 @@ extern "C" Unk_sub_DllSangoStaffroll_000014FC_Arg0 *sub_DllSangoStaffroll_000014
         temp_r0_3->m_0->m_4(temp_r0_3);
         arg0->m_8 = 0;
     }
-    if (arg0->m_A0 != 0) {
+    if (arg0->m_a0 != 0) {
         sub_DllSangoStaffroll_00000358(arg0->m_4, 1);
     }
     sub_DllSangoStaffroll_00000360(arg0->m_4);

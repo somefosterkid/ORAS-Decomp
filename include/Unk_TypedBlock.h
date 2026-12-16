@@ -14,7 +14,7 @@ struct Unk_TypedBlock {
 struct Unk_TypedPair {
     u8 m_00[0x14];
     Unk_TypedBlock m_14;
-    u8 m_1C[4];
+    u8 m_1c[4];
     Unk_TypedBlock m_20;
 };
 

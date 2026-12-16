@@ -18,5 +18,5 @@ extern "C" void sub_DllBag_0000AC10(Unk_sub_DllBag_0000AC10_Arg0 *arg0, s8 arg1)
     } else {
         sub_DllBag_000001E8(temp_r0, 2, 0x1F, 0);
     }
-    arg0->m_1D = arg1;
+    arg0->m_1d = arg1;
 }

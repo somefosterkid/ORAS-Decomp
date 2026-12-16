@@ -20,7 +20,7 @@ void f_DllBattleHouseConnect_00000300()
 //! DllBattleHouseConnect:0x00000710 f_DllBattleHouseConnect_00000710
 void f_DllBattleHouseConnect_00000710(Unk_f_DllBattleHouseConnect_00000710_Arg0 *a0)
 {
-    a0->m_55 = (u8)0xF;
+    a0->m_value55 = (u8)0xF;
 }
 
 //! DllBattleHouseConnect:0x00000820 f_DllBattleHouseConnect_00000820
@@ -31,7 +31,7 @@ void f_DllBattleHouseConnect_00000820()
 //! DllBattleHouseConnect:0x0000082C f_DllBattleHouseConnect_0000082C
 u32 f_DllBattleHouseConnect_0000082C(Unk_f_DllBattleHouseConnect_0000082C_Arg0 *a0)
 {
-    return (a0->m_B9 != 0 ? 0xF : 9);
+    return (a0->m_b9 != 0 ? 0xF : 9);
 }
 
 //! DllBattleHouseConnect:0x00000840 f_DllBattleHouseConnect_00000840
@@ -47,7 +47,7 @@ void f_DllBattleHouseConnect_00000A70()
 //! DllBattleHouseConnect:0x00000AE4 f_DllBattleHouseConnect_00000AE4
 void f_DllBattleHouseConnect_00000AE4(Unk_f_DllBattleHouseConnect_00000AE4_Arg0 *a0)
 {
-    a0->m_B9 = (u8)1;
+    a0->m_valueB9 = (u8)1;
 }
 
 //! DllBattleHouseConnect:0x00000AF0 f_DllBattleHouseConnect_00000AF0
@@ -58,15 +58,15 @@ void f_DllBattleHouseConnect_00000AF0()
 //! DllBattleHouseConnect:0x00000C24 f_DllBattleHouseConnect_00000C24
 u32 f_DllBattleHouseConnect_00000C24(Unk_f_DllBattleHouseConnect_00000C24_Arg0 *a0)
 {
-    if (a0->m_F0 == 0) {
+    if (a0->m_f0 == 0) {
         return 0xF;
     }
-    if (a0->m_F0->m_106 == 0) {
+    if (a0->m_f0->m_106 == 0) {
         return 0xA;
     }
     u32 v0 = f_DllBattleHouseConnect_000001C0();
     f_DllBattleHouseConnect_000001C8(v0);
-    a0->m_F0 = 0;
+    a0->m_f0 = 0;
     return 0xF;
 }
 

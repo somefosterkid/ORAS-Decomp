@@ -10,7 +10,7 @@ struct Unk_sub_DllGts_000038E0_iVar2 {
     u8 m_2;
     u8 pad_3[21];
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
 };
 
 #endif

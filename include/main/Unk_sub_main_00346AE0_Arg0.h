@@ -12,11 +12,11 @@
 
 struct Unk_sub_main_00346AE0_Arg0 {
     u8 pad_0[492];
-    s32 m_1EC;
-    Unk_sub_main_00346AE0_temp_r0_5 *m_1F0;
-    Unk_sub_main_00346AE0_temp_r0_6 *m_1F4;
-    Unk_sub_main_00346AE0_temp_r0_4 *m_1F8;
-    Unk_sub_main_00346AE0_temp_r0_3 *m_1FC;
+    s32 m_1ec;
+    Unk_sub_main_00346AE0_temp_r0_5 *m_1f0;
+    Unk_sub_main_00346AE0_temp_r0_6 *m_1f4;
+    Unk_sub_main_00346AE0_temp_r0_4 *m_1f8;
+    Unk_sub_main_00346AE0_temp_r0_3 *m_1fc;
     Unk_sub_main_00346AE0_temp_r0_2 *m_200;
     Unk_sub_main_00346AE0_temp_r0 *m_204;
 };

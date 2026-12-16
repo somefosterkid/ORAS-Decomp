@@ -9,7 +9,7 @@ struct Unk_f_DllSkyTrip_000084CC_Arg0 {
     u8 m_1;
     u8 m_2;
     u8 pad_3[177];
-    u8 *m_B4;
+    u8 *m_b4;
 };
 
 #endif

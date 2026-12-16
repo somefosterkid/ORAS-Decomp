@@ -6,7 +6,7 @@
 
 struct Unk_f_DllFriendEntry_00000AFC_Arg0 {
     u8 pad_0[2916];
-    u8 m_B64;
+    u8 m_b64;
 };
 
 #endif

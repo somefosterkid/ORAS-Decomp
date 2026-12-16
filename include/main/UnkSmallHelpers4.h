@@ -7,7 +7,7 @@
 struct Unk_Handle8 {
     u8 unk_0[8];
     void* m_8;
-    void* m_C;
+    void* m_c;
     u8 unk_10[4];
     s32 m_14;
 };
@@ -16,8 +16,8 @@ struct Unk_Init4 {
     u8 unk_0[4];
     u32 m_4;
     u8 unk_8[4];
-    u16 m_C;
-    u16 m_E;
+    u16 m_c;
+    u16 m_e;
     u8 unk_10[2];
     u8 m_12;
     u8 m_13;
@@ -29,9 +29,9 @@ struct Unk_Init4 {
 
 struct Unk_Owner5Cb {
     u8 unk_0[0x2D];
-    u8 m_2D;
+    u8 m_2d;
     u8 unk_2E[0x2E];
-    void* m_5C;
+    void* m_5c;
 };
 extern u32 data_005803FC;
 

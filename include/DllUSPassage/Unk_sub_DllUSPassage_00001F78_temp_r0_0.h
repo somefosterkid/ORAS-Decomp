@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllUSPassage_00001F78_temp_r0_0 {
     u8 pad_0[244];
-    s32 (*m_F4)(u8 **, s32);
+    s32 (*m_f4)(u8 **, s32);
 };
 
 #endif

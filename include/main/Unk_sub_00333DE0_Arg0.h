@@ -8,7 +8,7 @@ struct Unk_sub_00333DE0_Arg0 {
     u8 pad_0[36];
     u32 m_24;
     u8 pad_28[20];
-    u32 m_3C;
+    u32 m_3c;
 };
 
 #endif

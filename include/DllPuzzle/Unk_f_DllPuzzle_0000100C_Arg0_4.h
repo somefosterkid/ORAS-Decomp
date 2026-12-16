@@ -7,7 +7,7 @@
 
 struct Unk_f_DllPuzzle_0000100C_Arg0_4 {
     u8 pad_0[44];
-    Unk_f_DllPuzzle_0000100C_Arg0_4_2C *m_2C;
+    Unk_f_DllPuzzle_0000100C_Arg0_4_2C *m_2c;
 };
 
 #endif

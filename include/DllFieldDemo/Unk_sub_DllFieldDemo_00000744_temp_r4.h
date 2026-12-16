@@ -8,7 +8,7 @@ struct Unk_sub_DllFieldDemo_00000744_temp_r4 {
     u8 pad_0[20];
     s32 m_14;
     u8 pad_18[160];
-    s32 m_B8;
+    s32 m_b8;
 };
 
 #endif

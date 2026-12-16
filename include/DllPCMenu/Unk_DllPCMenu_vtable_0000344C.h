@@ -36,7 +36,7 @@ struct Unk_DllPCMenu_Icon {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
 };
 
 struct Unk_DllPCMenu_IconHolder {
@@ -62,10 +62,10 @@ struct Unk_DllPCMenu_WorkData {
     u32 m_0;
     Unk_DllPCMenu_Source* m_source;
     u32 m_8;
-    u8 m_C;
-    u8 m_D;
-    u8 m_E;
-    u8 m_F;
+    u8 m_c;
+    u8 m_d;
+    u8 m_e;
+    u8 m_f;
     u8 m_10;
     u8 m_11;
 };
@@ -75,7 +75,7 @@ struct Unk_DllPCMenu_Work {
     Unk_DllPCMenu_WorkData m_data;
     u8 unk_18[0x10];
     Unk_DllPCMenu_IconHolder* m_icon28;
-    Unk_main_vtable_005DD490 m_2C;
+    Unk_main_vtable_005DD490 m_2c;
 };
 
 extern "C" u32 sub_0010E080();

@@ -16,12 +16,12 @@ extern "C" void sub_DllHeading_0000540C(Unk_sub_DllHeading_0000540C_Arg0 *arg0) 
     s32 temp_r5;
 
     arg0->m_18 = 0;
-    arg0->m_1C = -1;
+    arg0->m_1c = -1;
     sub_DllHeading_00000288(&arg0->m_4, arg0->m_10, 6);
     sub_DllHeading_00000288(&arg0->m_4, arg0->m_10, 0x13);
-    temp_r5 = arg0->m_C->m_44;
+    temp_r5 = arg0->m_c->m_44;
     sub_DllHeading_00000288(&arg0->m_4, arg0->m_10, 7);
-    if (!(arg0->m_C->m_4C->m_0 != 3)) {
+    if (!(arg0->m_c->m_4c->m_0 != 3)) {
         sub_DllHeading_00000440(&arg0->m_4, arg0->m_10, 7, temp_r5, 0x34);
     } else {
         sub_DllHeading_00000440(&arg0->m_4, arg0->m_10, 7, temp_r5, 0x33);

@@ -9,7 +9,7 @@ struct Unk_sub_003EEE10_Arg1 {
     u16 m_4;
     u8 pad_6[2];
     u32 m_8;
-    u8 m_C;
+    u8 m_c;
 };
 
 #endif

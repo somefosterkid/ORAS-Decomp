@@ -15,14 +15,14 @@ extern "C" undefined4 sub_DllBattleMatch_00013544(Unk_sub_DllBattleMatch_0001354
   Unk_sub_DllBattleMatch_00013544_iVar1 *iVar1;
   
   iVar1 = param_1->m_14;
-  if (iVar1->m_C4 != '\x01') {
+  if (iVar1->m_c4 != '\x01') {
     sub_DllBattleMatch_000001BC(0, 0, 0);
   }
-  iVar1->m_C4 = 0;
-  sub_DllBattleMatch_0000032C(iVar1->m_A8);
+  iVar1->m_c4 = 0;
+  sub_DllBattleMatch_0000032C(iVar1->m_a8);
   iVar1 = param_1->m_14;
-  iVar1->m_D0 = 0;
-  sub_DllBattleMatch_000005CC(iVar1->m_CC,0);
+  iVar1->m_d0 = 0;
+  sub_DllBattleMatch_000005CC(iVar1->m_cc,0);
   return 1;
 }
 

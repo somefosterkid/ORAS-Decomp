@@ -28,9 +28,9 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00000C80(Unk_sub_DllFieldEve
         temp_r0_2->m_0->m_4(temp_r0_2);
         arg0->m_10 = 0;
     }
-    temp_r0_3 = arg0->m_C;
+    temp_r0_3 = arg0->m_c;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
-        arg0->m_C = 0;
+        arg0->m_c = 0;
     }
 }

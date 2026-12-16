@@ -86,5 +86,5 @@ extern "C" s32 sub_main_003BDE84(...);
 extern Unk_data_00595CC4 data_00595CC4;
 
 extern "C" void sub_main_003BDC60(s32 arg0) {
-    sub_main_003BDE84(arg0, data_00595CC4.m_1C, data_00595CC4.m_20, data_00595CC4.m_2C, data_00595CC4.m_30);
+    sub_main_003BDE84(arg0, data_00595CC4.m_1c, data_00595CC4.m_20, data_00595CC4.m_2c, data_00595CC4.m_30);
 }

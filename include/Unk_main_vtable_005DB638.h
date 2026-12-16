@@ -24,11 +24,11 @@ public:
     virtual void vf2_();  // slot 2 (typeinfer: vtable of 3 slots in the binary)
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u32 m_10;
     u32 m_14;
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
     u32 m_20;
     u32 m_24;
     u32 m_28;

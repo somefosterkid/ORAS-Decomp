@@ -22,14 +22,14 @@ extern "C" void sub_DllTownmap_00007A9C(Unk_sub_DllTownmap_00007A9C_Arg0 *arg0) 
     s32 sp4;
     s32 temp_r0;
 
-    if (arg0->m_B4 != 0) {
-        sub_DllTownmap_000004B8(arg0->m_5C, arg0->m_58, 0);
-        sub_DllTownmap_000005B8(arg0->m_94, arg0->m_8C, 1);
+    if (arg0->m_b4 != 0) {
+        sub_DllTownmap_000004B8(arg0->m_5c, arg0->m_58, 0);
+        sub_DllTownmap_000005B8(arg0->m_94, arg0->m_8c, 1);
         temp_r0 = arg0->m_98;
-        if ((temp_r0 != 0) && (arg0->m_9C != 0)) {
-            if (arg0->m_A0 != 0) {
+        if ((temp_r0 != 0) && (arg0->m_9c != 0)) {
+            if (arg0->m_a0 != 0) {
                 sub_DllTownmap_000001B0(temp_r0, &sp4, &sp0);
-                sub_DllTownmap_000006A0(arg0->m_9C, sp0);
+                sub_DllTownmap_000006A0(arg0->m_9c, sp0);
             }
         }
     }

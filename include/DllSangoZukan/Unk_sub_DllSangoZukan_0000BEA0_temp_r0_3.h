@@ -6,9 +6,9 @@
 
 struct Unk_sub_DllSangoZukan_0000BEA0_temp_r0_3 {
     u8 pad_0[468];
-    s32 m_1D4;
+    s32 m_1d4;
     u8 pad_1D8[84];
-    f32 m_22C;
+    f32 m_22c;
 };
 
 #endif

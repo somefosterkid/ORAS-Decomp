@@ -8,7 +8,7 @@ struct Unk_sub_DllField_0002C7AC_Arg0 {
     s32 m_0;
     s32 m_4;
     f32 m_8;
-    s8 m_C;
+    s8 m_c;
     u8 pad_D[131];
     u8 m_90;
 };

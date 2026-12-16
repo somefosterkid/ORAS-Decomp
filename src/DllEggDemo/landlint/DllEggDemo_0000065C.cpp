@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllEggDemo_0000065C(Unk_sub_DllEggDemo_0000065C_Arg0 *arg0) {
-    if (arg0->m_1C->m_0->m_2C == 1) {
+    if (arg0->m_1c->m_0->m_2c == 1) {
         arg0->m_14 = 9;
         return 5;
     }

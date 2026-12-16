@@ -27,10 +27,10 @@ void f_DllContestOhirome_00000464()
 //! DllContestOhirome:0x00000558 f_DllContestOhirome_00000558
 u32 f_DllContestOhirome_00000558(Unk_f_DllContestOhirome_00000558_Arg0 *a0)
 {
-    if (a0->m_1C == 0) {
-        return a0->m_1C;
+    if (a0->m_1c == 0) {
+        return a0->m_1c;
     }
-    return f_DllContestOhirome_00000198(a0->m_1C);
+    return f_DllContestOhirome_00000198(a0->m_1c);
 }
 
 //! DllContestOhirome:0x00000820 f_DllContestOhirome_00000820
@@ -226,7 +226,7 @@ s8 f_DllContestOhirome_00002A60(Unk_f_DllContestOhirome_00002A60_Arg0 *a0)
 //! DllContestOhirome:0x00002ABC f_DllContestOhirome_00002ABC
 u8 *f_DllContestOhirome_00002ABC(Unk_f_DllContestOhirome_00002ABC_Arg0 *a0)
 {
-    return (a0->m_CDC + 4);
+    return (a0->m_cdc + 4);
 }
 
 //! DllContestOhirome:0x00002AD8 f_DllContestOhirome_00002AD8
@@ -239,7 +239,7 @@ u32 f_DllContestOhirome_00002AD8(u32 a0, u32 a1)
 u8 *f_DllContestOhirome_00002B04()
 {
     Unk_f_DllContestOhirome_00002B04_Var0 *v0 = (Unk_f_DllContestOhirome_00002B04_Var0 *)f_DllContestOhirome_00000248();
-    return (((u8 *)*(u32 *)(v0->m_1C) + 73728) + 2464);
+    return (((u8 *)*(u32 *)(v0->m_1c) + 73728) + 2464);
 }
 
 //! DllContestOhirome:0x00002C10 f_DllContestOhirome_00002C10

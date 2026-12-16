@@ -17,7 +17,7 @@ extern "C" void sub_main_0048C788(Unk_sub_main_0048C788_Arg0 *arg0) {
     Unk_sub_main_0048C788_temp_r0_3 *temp_r0_3;
     Unk_sub_main_0048C788_temp_r0_3 *temp_r0_4;
 
-    if (arg0->m_2C != 0) {
+    if (arg0->m_2c != 0) {
         temp_r0 = arg0->m_20;
         temp_r0->m_0->m_40((u8 **)temp_r0, 0);
         temp_r0_2 = arg0->m_20;

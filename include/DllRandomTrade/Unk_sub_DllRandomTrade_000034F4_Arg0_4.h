@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllRandomTrade_000034F4_Arg0_4 {
     u8 pad_0[92];
-    u32 m_5C;
+    u32 m_5c;
     u8 pad_60[32];
     u32 m_80;
 };

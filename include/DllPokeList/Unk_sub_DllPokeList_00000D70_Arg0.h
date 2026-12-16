@@ -13,7 +13,7 @@ struct Unk_sub_DllPokeList_00000D70_Arg0 {
     Unk_sub_DllPokeList_00000D70_temp_r0_2 *m_40;
     Unk_sub_DllPokeList_00000D70_temp_r0_4 *m_44;
     s32 m_48;
-    Unk_sub_DllPokeList_00000D70_temp_r0_3 *m_4C;
+    Unk_sub_DllPokeList_00000D70_temp_r0_3 *m_4c;
     s32 m_50;
     Unk_sub_DllPokeList_00000D70_temp_r0 *m_54;
 };

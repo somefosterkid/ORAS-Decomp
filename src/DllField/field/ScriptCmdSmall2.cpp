@@ -97,7 +97,7 @@ u32 f_DllField_0004EFA4(void* self, u32* args)
 u32 f_DllField_000505E4(void* self, u32* args)
 {
     Unk_FSDev100* d = sub_003FE92C()->m_sys0C->m_dev48->m_obj100;
-    d->m_flag7C->m_b27C = args[1] != 0;
+    d->m_flag7C->m_b27c = args[1] != 0;
     return 0;
 }
 

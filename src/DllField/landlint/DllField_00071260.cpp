@@ -22,7 +22,7 @@ extern "C" void sub_DllField_00071260(Unk_sub_DllField_00071260_Arg0 *arg0) {
 
     temp_r0 = arg0->m_20;
     if (temp_r0 != 0) {
-        temp_r0->m_0->m_14((u8 **)temp_r0, arg0->m_1C);
+        temp_r0->m_0->m_14((u8 **)temp_r0, arg0->m_1c);
         temp_r0_2 = arg0->m_20;
         temp_r5 = temp_r0_2->m_10;
         if (temp_r0_2 != 0) {
@@ -32,7 +32,7 @@ extern "C" void sub_DllField_00071260(Unk_sub_DllField_00071260_Arg0 *arg0) {
             sub_DllField_00003D48(sub_DllField_00003D40(), temp_r5);
         }
         arg0->m_20 = 0;
-        arg0->m_C = 0;
+        arg0->m_c = 0;
     }
     temp_r0_3 = arg0->m_14;
     if (temp_r0_3 != 0) {

@@ -16,7 +16,7 @@ void f_DllBattle_0004EF9C(u32 a, u32 b);
 
 //! DllBattle:0x000AF638 f_DllBattle_000AF638
 void f_DllBattle_000AF638(u32 a, Btl_MonCtx* ctx, u32 c) {
-    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0C == 0x19) {
+    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0c == 0x19) {
         f_DllBattle_00050DC0(0x36, 0x2000);
     }
 }

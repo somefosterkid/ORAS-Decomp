@@ -13,7 +13,7 @@ struct Unk_sub_main_0040F510_Arg0 {
     u32 m_14;
     char m_18;
     u8 pad_19[3];
-    u32 m_1C;
+    u32 m_1c;
     u32 m_20;
 };
 

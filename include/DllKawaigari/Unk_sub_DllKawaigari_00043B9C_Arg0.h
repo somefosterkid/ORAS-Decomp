@@ -17,14 +17,14 @@ struct Unk_sub_DllKawaigari_00043B9C_Arg0 {
     s32 m_30;
     s32 m_34;
     s32 m_38;
-    Unk_sub_DllKawaigari_00043B9C_temp_r0_5 *m_3C;
+    Unk_sub_DllKawaigari_00043B9C_temp_r0_5 *m_3c;
     Unk_sub_DllKawaigari_00043B9C_temp_r0_4 *m_40;
     s32 m_44;
     Unk_sub_DllKawaigari_00043B9C_temp_r0_2 *m_48;
     u8 pad_4C[48];
-    Unk_sub_DllKawaigari_00043B9C_temp_r0_3 *m_7C;
+    Unk_sub_DllKawaigari_00043B9C_temp_r0_3 *m_7c;
     u8 pad_80[28];
-    Unk_sub_DllKawaigari_00043B9C_temp_r0 *m_9C;
+    Unk_sub_DllKawaigari_00043B9C_temp_r0 *m_9c;
 };
 
 #endif

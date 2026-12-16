@@ -187,7 +187,7 @@ u8 *f_DllLiveCup_00003740(Unk_f_DllLiveCup_00003740_Arg0 *a0)
     if (a0->m_34 != 2) {
         return (u8 *)a0;
     }
-    if (a0->m_30->m_C == 0) {
+    if (a0->m_30->m_c == 0) {
         return (u8 *)a0;
     }
     a0->m_38 = (u8)1;
@@ -277,11 +277,11 @@ void f_DllLiveCup_00007648(Unk_f_DllLiveCup_00007648_Arg0 *a0)
     if ((u32)(a0->m_34 - 1) >= 0xC) {
         return;
     }
-    if (a0->m_5A != 1) {
+    if (a0->m_5a != 1) {
         return;
     }
     f_DllLiveCup_000005A8((u32)0x60003, (u32)0, (u32)0xFFFFFFFF, (u32)0);
-    a0->m_5A = (u8)2;
+    a0->m_5a = (u8)2;
 }
 
 //! DllLiveCup:0x00007690 f_DllLiveCup_00007690
@@ -290,8 +290,8 @@ u8 *f_DllLiveCup_00007690(Unk_f_DllLiveCup_00007690_Arg0 *a0)
     if ((u32)(a0->m_34 - 1) >= 0xC) {
         return (u8 *)a0;
     }
-    if (a0->m_5A == 3) {
-        a0->m_5A = (u8)0;
+    if (a0->m_5a == 3) {
+        a0->m_5a = (u8)0;
     }
     return (u8 *)a0;
 }

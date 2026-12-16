@@ -20,11 +20,11 @@ extern "C" void sub_DllField_0003A128(Unk_sub_DllField_0003A128_Arg0 *arg0, u32 
     }
     arg0->m_8 = (s16) arg1;
     if (arg2 != 9) {
-        arg0->m_A = arg2;
+        arg0->m_a = arg2;
     } else {
-        arg0->m_A = sub_DllField_00000C30(arg0->m_0);
+        arg0->m_a = sub_DllField_00000C30(arg0->m_0);
     }
-    arg0->m_C = 0;
+    arg0->m_c = 0;
     sub_DllField_00001D68(arg0->m_0, 0x200);
     sub_DllField_00001D48(arg0->m_0, 0x400);
 }

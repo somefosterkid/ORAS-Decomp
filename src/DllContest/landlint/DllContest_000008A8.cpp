@@ -7,5 +7,5 @@ extern "C" void sub_DllContest_000008A8(Unk_sub_DllContest_000008A8_Arg0 *a0, f3
     a0->m_10.x = x;
     a0->m_10.y = y;
     a0->m_10.z = z;
-    a0->m_4C = 1;
+    a0->m_4c = 1;
 }

@@ -14,6 +14,6 @@ extern s32 data_005DC9C4;
 extern "C" void sub_main_00339824(Unk_sub_main_00339824_Arg0 *arg0) {
     arg0->m_0 = &data_005DC9C4;
     arg0->m_678 = 0;
-    arg0->m_67C = 0;
+    arg0->m_67c = 0;
     _ZdlPv();
 }

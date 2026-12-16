@@ -32,7 +32,7 @@ extern "C" s32 sub_DllFriendEntry_00002300(Unk_sub_DllFriendEntry_00002300_Arg0 
         if (temp_r0 != 0) {
             temp_r0->m_0->m_20(temp_r0);
         }
-        temp_r0_2 = temp_r4->m_C;
+        temp_r0_2 = temp_r4->m_c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_20(temp_r0_2);
         }

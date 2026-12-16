@@ -15,6 +15,6 @@ extern "C" void sub_DllTitle_000190D0(void) {
     Unk_sub_DllTitle_000190D0_temp_r0 *temp_r0;
 
     temp_r0 = (Unk_sub_DllTitle_000190D0_temp_r0 *)sub_DllTitle_00010D40();
-    temp_r0_2 = temp_r0->m_C;
+    temp_r0_2 = temp_r0->m_c;
     temp_r0_2->m_0->m_4((u8 **)temp_r0_2, (u8 *)temp_r0);
 }

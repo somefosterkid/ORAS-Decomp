@@ -13,7 +13,7 @@ extern "C" void sub_main_00256B20(Unk_sub_main_00256B20_Arg0 *arg0) {
     Unk_sub_main_00256B20_temp_r0 *temp_r0;
 
     arg0->m_68 = 1;
-    if (arg0->m_1F0 == 1) {
+    if (arg0->m_1f0 == 1) {
         temp_r0 = arg0->m_244;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_24(temp_r0);

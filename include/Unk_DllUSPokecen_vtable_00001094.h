@@ -122,15 +122,15 @@ public:
 
     void *m_04;
     void *m_08;
-    Unk_Pokecen_Object *m_0C;
+    Unk_Pokecen_Object *m_0c;
     int m_10;
     u32 m_14;
     u32 m_18;
-    s8 m_1C[2];
+    s8 m_1c[2];
     u32 m_20;
     Unk_Pokecen_Handler *m_24[2];
-    Unk_Pokecen_Elem10 m_2C[1];
-    Unk_Pokecen_Elem1C m_3C[7];
+    Unk_Pokecen_Elem10 m_2c[1];
+    Unk_Pokecen_Elem1C m_3c[7];
     Unk_Pokecen_Elem1C m_100[4];
 };
 

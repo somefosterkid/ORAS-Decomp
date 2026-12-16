@@ -22,7 +22,7 @@ extern "C" s32 sub_DllField_0004D5FC(s32 arg0, Unk_sub_DllField_0004D5FC_Arg1 *a
     u16 temp_r4;
 
     temp_r4 = (u16) arg1->m_4;
-    if (sub_DllField_000022B8(sub_DllField_0008C078(((Unk_sub_DllField_0004D5FC_Ret1 *)sub_DllField_00001048())->m_C->m_48), temp_r4) != 0) {
+    if (sub_DllField_000022B8(sub_DllField_0008C078(((Unk_sub_DllField_0004D5FC_Ret1 *)sub_DllField_00001048())->m_c->m_48), temp_r4) != 0) {
         return sub_DllField_000013D0();
     }
     sub_DllField_00000330(0, 0, 0);

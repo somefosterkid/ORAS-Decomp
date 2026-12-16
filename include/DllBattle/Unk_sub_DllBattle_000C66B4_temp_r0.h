@@ -8,7 +8,7 @@ struct Unk_sub_DllBattle_000C66B4_temp_r0 {
     s32 m_0;
     s8 m_4;
     u8 pad_5[7];
-    s8 m_C;
+    s8 m_c;
     u8 pad_D[9];
     s8 m_16;
     s8 m_17;

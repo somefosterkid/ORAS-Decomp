@@ -9,7 +9,7 @@ struct Unk_sub_main_004C41B0_Arg0 {
     u8 pad_0[36];
     f32 m_24;
     u8 pad_28[20];
-    Unk_sub_main_004C41B0_Arg0_3C *m_3C;
+    Unk_sub_main_004C41B0_Arg0_3C *m_3c;
 };
 
 #endif

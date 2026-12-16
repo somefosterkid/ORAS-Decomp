@@ -17,7 +17,7 @@ extern "C" undefined4 sub_DllRandomTrade_000034F4(Unk_sub_DllRandomTrade_000034F
   undefined4 uVar2;
   
   iVar1 = sub_DllRandomTrade_00000788
-                    (param_1->m_4->m_5C,1,
+                    (param_1->m_4->m_5c,1,
                      param_1->m_4->m_80);
   if ((iVar1 == 0) || (iVar1 = sub_DllRandomTrade_000007A0(param_2), iVar1 == 0)) {
     uVar2 = 1;

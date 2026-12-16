@@ -20,22 +20,22 @@ UNK_PACKED struct Unk_Entry40Tail {
     u32 m_00;
     u32 m_04;
     u32 m_08;
-    u16 m_0C;
+    u16 m_0c;
 };
 
 struct Unk_Block14 {
     u32 m_00;
     u32 m_04;
     u32 m_08;
-    u16 m_0C;
+    u16 m_0c;
 };
 
 struct Unk_Entry40 {
     Unk_Triple m_00;
-    u8 m_0C;
-    u8 m_0D;
-    u8 m_0E;
-    u8 m_0F;
+    u8 m_0c;
+    u8 m_0d;
+    u8 m_0e;
+    u8 m_0f;
     u8 m_10;
     u8 m_11[0xF];
     u16 m_20;

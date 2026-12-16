@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllSequence_00013520_temp_r0 {
     u8 pad_0[728];
-    s32 m_2D8;
+    s32 m_2d8;
 };
 
 #endif

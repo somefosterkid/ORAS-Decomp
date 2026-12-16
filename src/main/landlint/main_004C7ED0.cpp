@@ -11,9 +11,9 @@ typedef unsigned long long u64;
 extern "C" f32 sub_main_004C7ED0(Unk_sub_main_004C7ED0_Arg0 *arg0) {
     Unk_sub_main_004C7ED0_var_r0 *var_r0;
 
-    if (arg0->m_1C == 0) {
+    if (arg0->m_1c == 0) {
         var_r0 = arg0->m_34;
-    } else if (arg0->m_1D == 0) {
+    } else if (arg0->m_1d == 0) {
         var_r0 = arg0->m_44;
     } else {
         var_r0 = arg0->m_30;

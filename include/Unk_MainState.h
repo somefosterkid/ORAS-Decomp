@@ -23,7 +23,7 @@ void sub_003A4FAC(void *obj, u32 slot, u32 a, u32 b);
 void sub_003A560C(void *obj, u32 slot, u32 a, float f);
 extern "C" u32 data_0058E014[14];
 
-struct Unk_MainScene { u8 m_00[8]; u32 m_08; u32 m_0C; float m_10; u32 m_14; float m_18; };
+struct Unk_MainScene { u8 m_00[8]; u32 m_08; u32 m_0c; float m_10; u32 m_14; float m_18; };
 
 // slot index 0..10 of the player-slot table, +4, as the callers compute it
 static inline u32 Unk_MainSlot(u32 i)

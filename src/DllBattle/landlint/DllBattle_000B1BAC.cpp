@@ -24,7 +24,7 @@ extern "C" void sub_DllBattle_000B1BAC(s32 arg0, s32 arg1, s8 arg2) {
         temp_r0->m_16 = 1;
         temp_r0->m_4 = 4;
         temp_r0->m_17 = 1;
-        temp_r0->m_C = arg2;
+        temp_r0->m_c = arg2;
         sub_DllBattle_0006D88C(arg1, temp_r0);
     }
 }

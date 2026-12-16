@@ -8,7 +8,7 @@ struct Unk_sub_main_0033DC44_Arg0 {
     u8 pad_0[88];
     void *m_58;
     u8 pad_5C[16];
-    char m_6C;
+    char m_6c;
 };
 
 #endif

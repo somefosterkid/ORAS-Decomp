@@ -26,7 +26,7 @@ extern "C" void sub_DllSangoZukan_0001A040(Unk_sub_DllSangoZukan_0001A040_Arg0 *
     *(byte *)(iVar2 + 0xb7) = *(byte *)(iVar2 + 0xb7) & 0xfe | 1;
     uVar3 = sub_DllSangoZukan_000005D8
                       (param_1->m_18,
-                       param_1->m_1C->m_30);
+                       param_1->m_1c->m_30);
     sub_DllSangoZukan_00000640(auStack_30,uVar3,0xd);
     sub_DllSangoZukan_00018F08(uVar1,param_4,auStack_30);
     return;
@@ -40,7 +40,7 @@ extern "C" void sub_DllSangoZukan_0001A040(Unk_sub_DllSangoZukan_0001A040_Arg0 *
   *(byte *)(iVar2 + 0xb7) = *(byte *)(iVar2 + 0xb7) & 0xfe | 1;
   uVar3 = sub_DllSangoZukan_000005D8
                     (param_1->m_18,
-                     param_1->m_1C->m_30);
+                     param_1->m_1c->m_30);
   sub_DllSangoZukan_00000640(auStack_30,uVar3,0xe);
   sub_DllSangoZukan_00018F08(uVar1,param_4,auStack_30);
   return;

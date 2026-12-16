@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllBattle_00002474(Unk_sub_DllBattle_00002474_Arg0 *arg0) {
-    if (arg0->m_24->m_0->m_C(arg0->m_24) != 0) {
+    if (arg0->m_24->m_0->m_c(arg0->m_24) != 0) {
         return 0;
     }
     return 1;

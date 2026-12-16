@@ -28,16 +28,16 @@ extern "C" void sub_DllPhotoViewer_0000139C(Unk_sub_DllPhotoViewer_0000139C_Arg0
     Unk_sub_DllPhotoViewer_0000139C_temp_r0 *temp_r0;
     Unk_sub_DllPhotoViewer_0000139C_temp_r0 *temp_r0_2;
 
-    temp_r0 = arg0->m_8C;
+    temp_r0 = arg0->m_8c;
     arg0->m_0 = &data_DllPhotoViewer_00002354;
     if (temp_r0 != 0) {
         temp_r0->m_4 = 0;
         sub_DllPhotoViewer_000002B8(arg0->m_90);
-        temp_r0_2 = arg0->m_8C;
+        temp_r0_2 = arg0->m_8c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_4 = 0;
             _ZdlPv();
-            arg0->m_8C = 0;
+            arg0->m_8c = 0;
         }
     }
     temp_r0_3 = arg0->m_80;
@@ -45,7 +45,7 @@ extern "C" void sub_DllPhotoViewer_0000139C(Unk_sub_DllPhotoViewer_0000139C_Arg0
         temp_r0_3->m_0->m_4(temp_r0_3);
         arg0->m_80 = 0;
     }
-    sub_DllPhotoViewer_00000350(arg0->m_5C);
+    sub_DllPhotoViewer_00000350(arg0->m_5c);
     sub_DllPhotoViewer_00000358(arg0);
     sub_DllPhotoViewer_00000360(arg0);
     sub_DllPhotoViewer_00000368(arg0);

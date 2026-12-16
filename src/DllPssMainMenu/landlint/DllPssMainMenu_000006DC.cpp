@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllPssMainMenu_000001C8(...);
 
 extern "C" void sub_DllPssMainMenu_000006DC(Unk_sub_DllPssMainMenu_000006DC_Arg0 *arg0) {
-    arg0->m_20->m_D = 0;
+    arg0->m_20->m_d = 0;
     arg0->m_25 = 1;
     arg0->m_26 = 1;
     sub_DllPssMainMenu_000001C8(arg0->m_4, 0);

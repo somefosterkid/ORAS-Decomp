@@ -13,7 +13,7 @@ extern "C" s32 sub_main_0018BF88(...);
 extern "C" s32 sub_main_001869D4(Unk_sub_main_001869D4_Arg0 *arg0, s8 arg1) {
     s32 var_r0;
 
-    if ((arg0->m_C == 0) || (arg0->m_D != -1)) {
+    if ((arg0->m_c == 0) || (arg0->m_d != -1)) {
         /* Duplicate return node #2. Try simplifying control flow for better match */
         return 0;
     }
@@ -23,7 +23,7 @@ extern "C" s32 sub_main_001869D4(Unk_sub_main_001869D4_Arg0 *arg0, s8 arg1) {
     var_r0 = sub_main_0018BF88(sub_main_00186E38(), 1, arg1);
     if (var_r0 != 0) {
         var_r0 = 1;
-        arg0->m_D = arg1;
+        arg0->m_d = arg1;
     }
     return var_r0;
 }

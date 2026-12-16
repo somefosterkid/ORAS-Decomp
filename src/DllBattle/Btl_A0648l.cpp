@@ -69,7 +69,7 @@ void f_DllBattle_000B4E3C(u32 a, u32 b, u32 c, u32* p) {
 
 //! DllBattle:0x000BA118 f_DllBattle_000BA118
 void f_DllBattle_000BA118(u32 a, Btl_MonCtx* ctx, u32 c) {
-    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0C != 0x1B9) {
+    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0c != 0x1B9) {
         f_DllBattle_0006B618(0x42, 1);
     }
 }

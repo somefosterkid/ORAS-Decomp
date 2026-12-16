@@ -6,7 +6,7 @@
 
 struct Unk_data_00686EA0 {
     u8 unk_0[0x6C];
-    s32 m_6C;
+    s32 m_6c;
 };
 
 #endif

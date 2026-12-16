@@ -7,9 +7,9 @@
 struct Unk_sub_DllEshop_00002214_Arg0 {
     u8 pad_0[88];
     u32 m_58;
-    u32 m_5C;
+    u32 m_5c;
     u8 pad_60[28];
-    u8 m_7C;
+    u8 m_7c;
     u8 pad_7D[7];
     s32 m_84;
     s32 m_88;

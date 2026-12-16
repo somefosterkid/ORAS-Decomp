@@ -8,9 +8,9 @@ struct Unk_f_DllPssAssistPower_00000E44_Arg0 {
     u8 pad_0[148];
     u32 m_94;
     u8 pad_98[19];
-    u8 m_AB;
+    u8 m_ab;
     u8 pad_AC[1];
-    u8 m_AD;
+    u8 m_ad;
 };
 
 #endif

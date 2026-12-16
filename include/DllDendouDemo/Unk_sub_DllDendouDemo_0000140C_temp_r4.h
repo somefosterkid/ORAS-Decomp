@@ -9,7 +9,7 @@ struct Unk_sub_DllDendouDemo_0000140C_temp_r4 {
     s32 m_0;
     Unk_sub_DllDendouDemo_0000140C_temp_r0 *m_4;
     u8 pad_8[4];
-    s8 m_C;
+    s8 m_c;
 };
 
 #endif

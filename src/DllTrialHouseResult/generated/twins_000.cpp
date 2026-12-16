@@ -9,6 +9,6 @@ u32 f_DllTrialHouseResult_00000180(u8 *);
 u32 f_DllTrialHouseResult_000004C8(Unk_f_DllTrialHouseResult_000004C8_Arg0 *a0)
 {
     u32 v0 = f_DllTrialHouseResult_00000180((u8 *)a0);
-    return (v0 != 0 ? a0->m_1C : 2);
+    return (v0 != 0 ? a0->m_1c : 2);
 }
 

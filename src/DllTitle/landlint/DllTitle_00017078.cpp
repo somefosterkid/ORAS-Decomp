@@ -52,7 +52,7 @@ extern "C" s32 sub_DllTitle_00017078(Unk_sub_DllTitle_00017078_Arg0 *arg0) {
     temp_r5_2 = sub_DllTitle_000005A8();
     temp_r0 = sub_DllTitle_000005B0();
     arg0->m_28 = temp_r0;
-    arg0->m_2C = sub_DllTitle_000005B8(temp_r0, 0);
+    arg0->m_2c = sub_DllTitle_000005B8(temp_r0, 0);
     temp_r0_2 = sub_DllTitle_000005C0(temp_r5_2);
     arg0->m_30 = temp_r0_2;
     sub_DllTitle_000005C8(temp_r0_2, arg0->m_24);
@@ -62,6 +62,6 @@ extern "C" s32 sub_DllTitle_00017078(Unk_sub_DllTitle_00017078_Arg0 *arg0) {
     }
     arg0->m_34 = var_r0_3;
     arg0->m_0->m_24((u8 *)arg0);
-    arg0->m_4C = 0;
+    arg0->m_4c = 0;
     return 1;
 }

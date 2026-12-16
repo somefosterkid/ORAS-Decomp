@@ -19,6 +19,6 @@ extern "C" s32 sub_DllField_0005F5C8(s32 arg0, Unk_sub_DllField_0005F5C8_Arg1 *a
 
     temp_r5 = (u16) arg1->m_4;
     temp_r4 = (u16) arg1->m_8;
-    sub_DllField_000032A0(((Unk_sub_DllField_0005F5C8_Ret1 *)sub_DllField_00001048())->m_C->m_1C->m_0 + 0x1BC00 + 0x2B4, temp_r5, temp_r4);
+    sub_DllField_000032A0(((Unk_sub_DllField_0005F5C8_Ret1 *)sub_DllField_00001048())->m_c->m_1c->m_0 + 0x1BC00 + 0x2B4, temp_r5, temp_r4);
     return 0;
 }

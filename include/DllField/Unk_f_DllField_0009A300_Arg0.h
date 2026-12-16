@@ -8,13 +8,13 @@ struct Unk_f_DllField_0009A300_Arg0 {
     u8 pad_0[8];
     u8 m_8;
     u8 pad_9[3];
-    u32 m_C;
+    u32 m_c;
     u32 m_10;
     u32 m_14;
     u32 m_18;
-    u8 m_1C;
-    u8 m_1D;
-    u8 m_1E;
+    u8 m_1c;
+    u8 m_1d;
+    u8 m_1e;
 };
 
 #endif

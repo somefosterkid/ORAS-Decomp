@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllBag_000024A4_Arg0 {
     u8 pad_0[60];
-    s32 m_3C;
+    s32 m_3c;
     u8 pad_40[24];
     Unk_sub_DllBag_000024A4_temp_r4 *m_58;
 };

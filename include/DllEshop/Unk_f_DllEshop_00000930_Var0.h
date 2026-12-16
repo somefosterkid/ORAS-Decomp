@@ -6,7 +6,7 @@
 
 struct Unk_f_DllEshop_00000930_Var0 {
     u8 pad_0[28];
-    u32 m_1C;
+    u32 m_1c;
 };
 
 #endif

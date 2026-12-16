@@ -35,14 +35,14 @@ struct Unk_main_vtable_005DEE44 : Unk_main_vtable_005D47C0 {
     virtual void vf5();
 
     void* m_heap18;
-    void* m_1C;
+    void* m_1c;
     u8 m_20;
     u8 m_21[0xA8 - 0x21];
-    Unk_main_Sub003B68C0* m_A8;
-    Unk_main_Sub003B68C0* m_AC;
-    void* m_B0;
-    Unk_main_Owned24* m_B4;
-    Unk_main_Deletable* m_B8;
+    Unk_main_Sub003B68C0* m_a8;
+    Unk_main_Sub003B68C0* m_ac;
+    void* m_b0;
+    Unk_main_Owned24* m_b4;
+    Unk_main_Deletable* m_b8;
 };
 
 #endif

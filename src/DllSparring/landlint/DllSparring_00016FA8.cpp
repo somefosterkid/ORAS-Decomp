@@ -12,7 +12,7 @@ extern "C" void sub_DllSparring_00016FA8(Unk_sub_DllSparring_00016FA8_Arg0 *arg0
     s32 temp_r0;
 
     if (arg0->m_58 != 0) {
-        temp_r0 = arg0->m_5C;
+        temp_r0 = arg0->m_5c;
         if (temp_r0 != -1) {
             sub_DllSparring_00000918((u8) temp_r0, 0);
         }

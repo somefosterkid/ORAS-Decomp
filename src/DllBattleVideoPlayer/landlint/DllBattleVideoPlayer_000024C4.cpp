@@ -23,18 +23,18 @@ extern "C" s32 sub_DllBattleVideoPlayer_000024C4(Unk_sub_DllBattleVideoPlayer_00
     Unk_sub_DllBattleVideoPlayer_000024C4_temp_r4 *temp_r4;
     Unk_sub_DllBattleVideoPlayer_000024C4_temp_r4 *temp_r4_2;
 
-    temp_r4 = arg0->m_4F8;
-    temp_r0 = temp_r4->m_C;
+    temp_r4 = arg0->m_4f8;
+    temp_r0 = temp_r4->m_c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
-        temp_r4->m_C = 0;
+        temp_r4->m_c = 0;
     }
     temp_r0_2 = temp_r4->m_8;
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
         temp_r4->m_8 = 0;
     }
-    temp_r4_2 = arg0->m_4F8;
+    temp_r4_2 = arg0->m_4f8;
     if (temp_r4_2->m_10 != 0) {
         sub_DllBattleVideoPlayer_000003B0();
         _ZdlPv();

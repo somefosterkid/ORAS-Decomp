@@ -14,7 +14,7 @@ extern "C" void sub_main_0045E184(Unk_sub_main_0045E184_Arg0 *param_1, undefined
   *param_2 = param_1->m_444;
   *param_3 = param_1->m_445;
   *param_4 = param_1->m_446;
-  *param_5 = param_1->m_44C;
+  *param_5 = param_1->m_44c;
   *param_6 = param_1->m_448;
   return;
 }

@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllTradelist_00002740_temp_r0 {
     u8 pad_0[4560];
-    s32 m_11D0;
+    s32 m_11d0;
 };
 
 #endif

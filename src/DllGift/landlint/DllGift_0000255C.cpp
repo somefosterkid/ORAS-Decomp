@@ -9,15 +9,15 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 extern "C" undefined4 sub_DllGift_0000255C(Unk_sub_DllGift_0000255C_Arg0 *param_1) {
-  param_1->m_C9 = 0x14;
+  param_1->m_c9 = 0x14;
   if (!(param_1->m_100 == '\0')) {
-    param_1->m_19A = 1;
-    param_1->m_C9 = 0xd;
+    param_1->m_19a = 1;
+    param_1->m_c9 = 0xd;
   } else {
     param_1->m_142 = 4;
   }
-  param_1->m_CA = 1;
-  param_1->m_CB = 7;
+  param_1->m_ca = 1;
+  param_1->m_cb = 7;
   return 0x15;
 }
 

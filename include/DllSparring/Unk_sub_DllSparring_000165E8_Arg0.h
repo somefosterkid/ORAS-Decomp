@@ -8,9 +8,9 @@
 
 struct Unk_sub_DllSparring_000165E8_Arg0 {
     u8 pad_0[12];
-    Unk_sub_DllSparring_000165E8_temp_r0 *m_C;
+    Unk_sub_DllSparring_000165E8_temp_r0 *m_c;
     u8 pad_10[148];
-    Unk_sub_DllSparring_000165E8_temp_r0_2 *m_A4;
+    Unk_sub_DllSparring_000165E8_temp_r0_2 *m_a4;
 };
 
 #endif

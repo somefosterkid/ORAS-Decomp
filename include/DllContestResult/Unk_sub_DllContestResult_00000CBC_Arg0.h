@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllContestResult_00000CBC_Arg0 {
     u8 pad_0[3304];
-    s32 m_CE8;
+    s32 m_ce8;
 };
 
 #endif

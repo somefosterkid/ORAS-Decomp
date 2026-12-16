@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllHologramMail_0000A720_iVar4 {
     u8 pad_0[188];
-    s32 m_BC;
+    s32 m_bc;
 };
 
 #endif

@@ -12,7 +12,7 @@ extern "C" void sub_DllPhotoSaverSecretBase_00000798(Unk_sub_DllPhotoSaverSecret
     if (arg0->m_58 != 0) {
         sub_DllPhotoSaverSecretBase_000001D0();
     }
-    if (arg0->m_5C != 0) {
+    if (arg0->m_5c != 0) {
         sub_DllPhotoSaverSecretBase_000001D0();
     }
 }

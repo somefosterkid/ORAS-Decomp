@@ -9,11 +9,11 @@
 struct Unk_sub_DllBattle_000CF6C0_Arg0 {
     Unk_sub_DllBattle_000CF6C0_Arg0_0 *m_0;
     u8 pad_4[176];
-    u8 m_B4;
+    u8 m_b4;
     u8 pad_B5[3];
-    Unk_sub_DllBattle_000CF6C0_Arg0_B8 *m_B8;
+    Unk_sub_DllBattle_000CF6C0_Arg0_B8 *m_b8;
     u8 pad_BC[56];
-    s32 m_F4;
+    s32 m_f4;
 };
 
 #endif

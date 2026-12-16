@@ -41,12 +41,12 @@ namespace nn {namespace nex {
 
 //! 0x0015E464 _ZN2nn3nex8Handle1C6ResetAEv
 void Handle1C::ResetA() {
-    m_1C = -1;
+    m_1c = -1;
 }
 
 //! 0x0015E4A0 _ZN2nn3nex8Handle1C6ResetBEv
 void Handle1C::ResetB() {
-    m_1C = -1;
+    m_1c = -1;
 }
 
 //! 0x0015E4AC _ZN2nn3nex13IntrusiveList5InitAEv

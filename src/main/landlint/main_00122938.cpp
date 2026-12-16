@@ -11,7 +11,7 @@ extern "C" s32 sub_main_0012FA94(...);
 
 
 extern "C" void sub_main_00122938(Unk_sub_main_00122938_Arg0 *arg0) {
-    if ((arg0->m_1C != 0) && (arg0->m_4 != -1)) {
-        sub_main_0012ABCC(arg0->m_1C, arg0->m_10, 1, sub_main_0012FA94(arg0->m_10, 1), 0, 0xFFFF);
+    if ((arg0->m_1c != 0) && (arg0->m_4 != -1)) {
+        sub_main_0012ABCC(arg0->m_1c, arg0->m_10, 1, sub_main_0012FA94(arg0->m_10, 1), 0, 0xFFFF);
     }
 }

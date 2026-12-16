@@ -6,7 +6,7 @@
 
 struct Unk_f_DllPssRuleSelect_00000B20_Arg0 {
     u8 pad_0[653];
-    u8 m_28D;
+    u8 m_28d;
 };
 
 #endif

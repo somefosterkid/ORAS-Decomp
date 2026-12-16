@@ -8,7 +8,7 @@ struct Unk_f_DllSparring_00011418_Arg0 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
 };
 
 #endif

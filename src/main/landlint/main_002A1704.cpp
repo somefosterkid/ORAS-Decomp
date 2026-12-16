@@ -14,7 +14,7 @@ extern "C" Unk_sub_main_002A1704_Arg0 *sub_main_002A1704(Unk_sub_main_002A1704_A
   int iVar1;
   
   if (param_1->m_4 != 0) {
-    sub_main_00244DEC(param_1->m_4,param_1->m_C != '\0');
+    sub_main_00244DEC(param_1->m_4,param_1->m_c != '\0');
     param_1->m_4 = 0;
   }
   iVar1 = param_2->m_0;

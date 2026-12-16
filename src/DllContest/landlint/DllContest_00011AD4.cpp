@@ -19,7 +19,7 @@ extern "C" void sub_DllContest_00011AD4(Unk_sub_DllContest_00011AD4_Arg0 *arg0) 
 
     if (arg0->m_28 != 0) {
         sub_DllContest_00000710(arg0->m_20);
-        temp_r0 = arg0->m_25C;
+        temp_r0 = arg0->m_25c;
         switch (temp_r0) {                          /* irregular */
         case 1:
             sub_DllContest_00010D30(arg0);
@@ -28,6 +28,6 @@ extern "C" void sub_DllContest_00011AD4(Unk_sub_DllContest_00011AD4_Arg0 *arg0) 
             sub_DllContest_00011048(arg0);
             break;
         }
-        sub_DllContest_00000718(arg0->m_1C);
+        sub_DllContest_00000718(arg0->m_1c);
     }
 }

@@ -9,9 +9,9 @@ struct Unk_sub_DllEshop_000005C8_Arg0 {
     u8 pad_0[64];
     Unk_sub_DllEshop_000005C8_Arg0_40 *m_40;
     u8 pad_44[116];
-    u8 m_B8;
+    u8 m_b8;
     u8 pad_B9[15];
-    u8 m_C8;
+    u8 m_c8;
 };
 
 #endif

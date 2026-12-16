@@ -6,11 +6,11 @@
 
 struct Unk_sub_DllBattle_0004508C_Arg0 {
     u8 pad_0[28];
-    s32 m_1C;
+    s32 m_1c;
     u8 pad_20[664];
-    s32 m_2B8;
+    s32 m_2b8;
     u8 pad_2BC[1424];
-    s32 m_84C;
+    s32 m_84c;
 };
 
 #endif

@@ -27,9 +27,9 @@ extern "C" s32 sub_DllSecretBaseQR_00003668(Unk_sub_DllSecretBaseQR_00003668_Arg
         arg0->m_204 = 0;
     }
     arg0->m_208 = 0;
-    if (arg0->m_20C != 0) {
+    if (arg0->m_20c != 0) {
         sub_DllSecretBaseQR_00000198();
-        arg0->m_20C = 0;
+        arg0->m_20c = 0;
     }
     return 1;
 }

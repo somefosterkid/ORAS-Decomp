@@ -25,14 +25,14 @@ extern "C" void sub_DllField_00030C30(Unk_sub_DllField_00030C30_Arg0 *arg0) {
     if (var_r0 != 0) {
         var_r0 = sub_DllField_00000280(var_r0, arg0->m_24);
     }
-    arg0->m_2C = var_r0;
+    arg0->m_2c = var_r0;
     var_r0_2 = sub_DllField_000001F8(0xC, arg0->m_24);
     if (var_r0_2 != 0) {
         var_r0_2 = sub_DllField_00000280(var_r0_2, arg0->m_28);
     }
     arg0->m_30 = var_r0_2;
     arg0->m_34 = _ZnajP17Unk_DllField_Heap(0x78, arg0->m_24);
-    if (arg0->m_1C->m_24 != 0xB) {
+    if (arg0->m_1c->m_24 != 0xB) {
         arg0->m_18 = 2;
     }
 }

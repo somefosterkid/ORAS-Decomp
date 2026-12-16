@@ -26,7 +26,7 @@ extern "C" void sub_main_00330A4C(Unk_sub_main_00330A4C_Arg0 *arg0) {
             sub_main_0012403C(arg0->m_120 & ~1);
             arg0->m_120 = 0;
         }
-        sub_main_0033147C(&arg0->m_13C);
+        sub_main_0033147C(&arg0->m_13c);
         arg0->m_190 = 0U;
     }
     sub_main_0032AF70(arg0);

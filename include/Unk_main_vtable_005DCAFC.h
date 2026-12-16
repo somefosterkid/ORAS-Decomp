@@ -42,7 +42,8 @@ struct Unk_main_vtable_005DCAFC : Unk_main_005DCAFC_BaseClass {
     virtual void vf26();
 
     u32 m_4;   // +0x4 [ldr]
-    u8 unk_8[0x10];  // typeinfer: object size from the allocation sites
+    u32 m_8;  // +0x8 (g6t204: from the per-function layouts)
+    u8 unk_C[0xc];
 };
 
 #endif

@@ -10,9 +10,9 @@ struct Unk_sub_main_0033662C_Arg0 {
     s8 m_131;
     u8 m_132;
     u8 pad_133[105];
-    s32 (*m_19C)(u8 *, s32, s32);
-    s32 m_1A0;
-    s32 m_1A4;
+    s32 (*m_19c)(u8 *, s32, s32);
+    s32 m_1a0;
+    s32 m_1a4;
 };
 
 #endif

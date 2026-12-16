@@ -8,7 +8,7 @@ Unk_DllContestCommon_Work::Unk_DllContestCommon_Work(ContestCommonOwner* owner) 
     for (int i = 0; i < 6; i++) {
         m_18[i] = 0;
     }
-    m_C = 0;
+    m_c = 0;
     m_10 = 0;
     m_14 = 0;
     Setup();
@@ -19,8 +19,8 @@ Unk_DllContestCommon_Work::Unk_DllContestCommon_Work(ContestCommonOwner* owner) 
 Unk_DllContestCommon_Work::~Unk_DllContestCommon_Work() {
     f_DllContestCommon_000001A8(m_8);
     m_8 = 0;
-    f_DllContestCommon_000001A8(m_C);
-    m_C = 0;
+    f_DllContestCommon_000001A8(m_c);
+    m_c = 0;
     f_DllContestCommon_000001A8(m_10);
     m_10 = 0;
     f_DllContestCommon_000001A8(m_14);
@@ -53,7 +53,7 @@ void Unk_DllContestCommon_Work::Setup() {
         void* t = f_DllContestCommon_00000190(m_4, 1);
         void* r = f_DllContestCommon_00000198(m_owner->vf13(), t);
         f_DllContestCommon_000001A0(m_4, 1, r);
-        m_C = r;
+        m_c = r;
     }
     {
         void* t = f_DllContestCommon_00000190(m_4, 2);

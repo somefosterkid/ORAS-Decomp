@@ -11,18 +11,18 @@ struct Unk_sub_main_003892D0_Arg0 {
     u8 pad_0[132];
     s32 m_84;
     s32 m_88;
-    s32 m_8C;
+    s32 m_8c;
     Unk_sub_main_003892D0_temp_r0_3 *m_90;
     s8 m_94;
     s8 m_95;
     s8 m_96;
     s8 m_97;
     s32 m_98;
-    s32 m_9C;
-    s32 m_A0;
-    Unk_sub_main_003892D0_temp_r0_2 *m_A4;
-    Unk_sub_main_003892D0_temp_r0 *m_A8;
-    s32 m_AC;
+    s32 m_9c;
+    s32 m_a0;
+    Unk_sub_main_003892D0_temp_r0_2 *m_a4;
+    Unk_sub_main_003892D0_temp_r0 *m_a8;
+    s32 m_ac;
 };
 
 #endif

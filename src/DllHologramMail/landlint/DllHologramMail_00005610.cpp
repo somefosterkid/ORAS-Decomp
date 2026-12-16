@@ -18,6 +18,6 @@ extern "C" void sub_DllHologramMail_00005610(Unk_sub_DllHologramMail_00005610_Ar
     if (var_r0 != 0) {
         var_r0 = sub_DllHologramMail_00004D48(var_r0, arg1, arg2, arg0->m_58);
     }
-    arg0->m_C8 = var_r0;
+    arg0->m_c8 = var_r0;
     arg0->m_88 = var_r0;
 }

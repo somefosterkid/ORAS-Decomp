@@ -15,7 +15,7 @@ void sub_0043DEE0(Unk_PssTimedAction* a0, const Unk_PssVec* a1, u32 a2) {
     p->m_8 = a0->m_48;
     p->m_4 = a1->m_0;
     p->m_10 = a1->m_8;
-    p->m_1C = a2;
+    p->m_1c = a2;
     sub_001399F0(&t);
     sub_0012B724(&t);
     u32 w = sub_0012FBDC(&t);
@@ -38,7 +38,7 @@ void sub_0043DF84(Unk_PssTimedAction* a0, u32 a1, const Unk_PssVec* a2) {
     p->m_8 = a2->m_0;
     unsigned long long z = 0;
     p->m_10 = (a2->m_8);
-    p->m_C = (u32)z;
+    p->m_c = (u32)z;
     p->m_18 = z;
     p->m_20 = 3;
     sub_001399F0(&t);

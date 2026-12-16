@@ -11,7 +11,7 @@ struct Unk_sub_DllGts_00016AC4_Arg0 {
     u8 pad_5[15];
     s32 m_14;
     u8 pad_18[4];
-    s32 m_1C;
+    s32 m_1c;
     Unk_sub_DllGts_00016AC4_temp_r4 *m_20;
 };
 
