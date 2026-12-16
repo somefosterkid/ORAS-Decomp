@@ -101,7 +101,7 @@ void Unk_DllBattle_ArgReader::argSignVec(Unk_DllBattle_FxObj* o) {
     u32 mode;
     sub_003C4F88(this, &v.x, 1);
     sub_003C4E88(this, &mode, 1);
-    if (mode == 1 && o->m_261 != 0) {
+    if (mode == 1 && o->m_200.m_61 != 0) {
         v.z = -v.z;
     }
     sub_00139854(o->m_c8, &v);
