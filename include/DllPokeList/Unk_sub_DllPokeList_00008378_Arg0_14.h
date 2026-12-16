@@ -1,0 +1,11 @@
+// per-function layout: fields at the offsets the code touches, pads between (g6t107 landlint)
+#ifndef INCLUDE_UNK_SUB_DLLPOKELIST_00008378_ARG0_14_H
+#define INCLUDE_UNK_SUB_DLLPOKELIST_00008378_ARG0_14_H
+
+#include "types.h"
+
+struct Unk_sub_DllPokeList_00008378_Arg0_14 {
+    s32 m_0;
+};
+
+#endif
