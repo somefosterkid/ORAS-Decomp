@@ -11,7 +11,9 @@ public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x14];
+    u8 unk_8[0x11];
+    u8 m_19;  // typeinfer: +0x19, 1 fn
+    u8 unk_1A[0x2];
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn

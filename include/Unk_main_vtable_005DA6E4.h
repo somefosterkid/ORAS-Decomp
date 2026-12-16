@@ -9,7 +9,7 @@ struct Unk_main_vtable_005DA6E4_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1);
 };
 
 // module code.bin; vtable of 5 slots
@@ -20,7 +20,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     Unk_main_vtable_005DA6E4_Poly *m_4;  // +0x4, 2 fn, slots called 0xc
-    void * m_8;  // +0x8, 1 fn
+    u32 m_8;  // +0x8, 1 fn
     u8 unk_C[0x18];
     u32 m_24;  // +0x24, 1 fn
     u16 m_28;  // +0x28, 1 fn

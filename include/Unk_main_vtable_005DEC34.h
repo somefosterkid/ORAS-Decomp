@@ -13,9 +13,9 @@ struct Unk_main_vtable_005DEC34_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
+    virtual void vf7(u32 a1, u32 a2);
+    virtual void vf8(u32 a1, u32 a2, u32 a3);
+    virtual void vf9(u32 a1, u32 a2, u32 a3);
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
@@ -23,7 +23,7 @@ struct Unk_main_vtable_005DEC34_Poly {
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual void vf17();
+    virtual void vf17(u32 a1);
 };
 
 // module code.bin; vtable of 24 slots

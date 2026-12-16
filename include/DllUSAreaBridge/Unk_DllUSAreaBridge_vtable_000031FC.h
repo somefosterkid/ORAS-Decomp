@@ -8,13 +8,13 @@
 struct Unk_DllUSAreaBridge_vtable_000031FC_Poly {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(u32 a1);
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void vf4(u32 a1);
+    virtual void vf5(u32 a1);
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void vf8(u32 a1, u32 a2);
 };
 
 // module DllUSAreaBridge; vtable of 14 slots

@@ -20,6 +20,7 @@ public:
     Unk_DllStatus_vtable_00011360();  // constructor, DllStatus:0000A00C
     virtual ~Unk_DllStatus_vtable_00011360();  // slots 0,1 (D1,D0), DllStatus:0000A148
     virtual void vf2();  // slot 2, DllStatus:00009FB4
+    u8 unk_1C[0x4];  // typeinfer: object size from the allocation sites
 };
 
 // 32-bit build: the object is at least 0xc bytes (highest member seen).

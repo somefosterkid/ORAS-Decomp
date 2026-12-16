@@ -25,14 +25,14 @@ struct Unk_DllUSPassage_vtable_000034A0_Poly {
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void vf18();
+    virtual void vf18(u32 a1, u32 a2);
     virtual void vf19();
-    virtual void vf20();
+    virtual void vf20(u32 a1, u32 a2, u32 a3);
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void vf23(u32 a1, u32 a2);
     virtual void vf24();
-    virtual void vf25();
+    virtual void vf25(u32 a1, u32 a2, u32 a3);
     virtual void vf26();
     virtual void vf27();
     virtual void vf28();
@@ -58,9 +58,9 @@ struct Unk_DllUSPassage_vtable_000034A0_Poly {
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual void vf51();
+    virtual void vf51(u32 a1, u32 a2);
     virtual void vf52();
-    virtual void vf53();
+    virtual void vf53(u32 a1, u32 a2, u32 a3);
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();
@@ -68,10 +68,10 @@ struct Unk_DllUSPassage_vtable_000034A0_Poly {
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61();
+    virtual void vf61(u32 a1, u32 a2);
     virtual void vf62();
     virtual void vf63();
-    virtual void vf64();
+    virtual void vf64(u32 a1, u32 a2, u32 a3);
 };
 
 // module DllUSPassage; vtable of 14 slots

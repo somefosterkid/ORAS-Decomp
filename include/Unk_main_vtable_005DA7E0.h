@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DA7E0_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -30,7 +30,7 @@ struct Unk_main_vtable_005DA7E0_Poly {
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void vf24(u32 a1, u32 a2);
 };
 
 // module code.bin; vtable of 2 slots

@@ -21,7 +21,7 @@ struct Unk_DllBattleVideoPlayer_vtable_0000FEE4_Poly {
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15();
+    virtual void vf15(u32 a1);
 };
 
 // module DllBattleVideoPlayer; vtable of 9 slots

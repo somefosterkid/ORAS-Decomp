@@ -14,6 +14,7 @@ struct Unk_DllPorocCase_vtable_00010C1C_Poly {
 
 // module DllPorocCase; vtable of 13 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
+// member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllPorocCase_vtable_00010C1C {
 public:
     virtual void vf0();  // slot 0

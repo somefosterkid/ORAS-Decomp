@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DAFCC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DAE24.h"
 
 
 // module code.bin; vtable of 13 slots
@@ -57,8 +58,8 @@ public:
     u8 m_293d;  // +0x293d, 1 fn
     u8 unk_293E[0x2];
     u32 m_2940;  // +0x2940, 2 fn
-    u32 m_2944;  // +0x2944, 4 fn
-    u32 m_2948;  // +0x2948, 2 fn
+    Unk_main_vtable_005DAE24 *m_2944;  // +0x2944, 4 fn
+    Unk_main_vtable_005DAE24 *m_2948;  // +0x2948, 2 fn
     u8 unk_294C[0x1];
     u8 m_294d;  // +0x294d, 2 fn
     u8 unk_294E[0x102];

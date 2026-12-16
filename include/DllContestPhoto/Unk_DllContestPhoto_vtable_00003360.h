@@ -12,7 +12,7 @@ struct Unk_DllContestPhoto_vtable_00003360_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void vf6(u32 a1);
 };
 
 // module DllContestPhoto; vtable of 12 slots

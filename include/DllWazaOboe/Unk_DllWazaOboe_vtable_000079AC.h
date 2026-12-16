@@ -8,7 +8,7 @@
 struct Unk_DllWazaOboe_vtable_000079AC_Poly {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(u32 a1);
 };
 
 // module DllWazaOboe; vtable of 8 slots

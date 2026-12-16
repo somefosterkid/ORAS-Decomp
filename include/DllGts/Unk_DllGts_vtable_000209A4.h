@@ -10,7 +10,7 @@ struct Unk_DllGts_vtable_000209A4_Poly {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1);
 };
 
 // module DllGts; vtable of 6 slots

@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F080.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattleMatch_vtable_0001FDF0_Poly {
@@ -11,7 +12,7 @@ struct Unk_DllBattleMatch_vtable_0001FDF0_Poly {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1);
 };
 
 // module DllBattleMatch; vtable of 8 slots
@@ -29,7 +30,7 @@ public:
     u8 unk_8[0x4];
     u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 1 fn
-    void * m_14;  // +0x14, 4 fn
+    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 4 fn
     u32 m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 4 fn
     u32 m_20;  // +0x20, 1 fn

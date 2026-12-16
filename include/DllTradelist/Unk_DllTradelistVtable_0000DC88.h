@@ -13,7 +13,7 @@ struct Unk_DllTradelistVtable_0000DC88_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void vf7(u32 a1);
 };
 
 // module DllTradelist; vtable of 9 slots

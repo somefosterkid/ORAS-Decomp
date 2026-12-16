@@ -12,7 +12,7 @@ struct Unk_DllRandomTrade_vtable_0000553C_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void vf6(u32 a1);
 };
 
 // module DllRandomTrade; vtable of 13 slots

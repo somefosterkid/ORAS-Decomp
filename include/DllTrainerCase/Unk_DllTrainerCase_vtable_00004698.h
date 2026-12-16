@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTrainerCase_vtable_00004698_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -17,8 +17,8 @@ struct Unk_DllTrainerCase_vtable_00004698_Poly {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void vf11(u32 a1);
+    virtual void vf12(u32 a1);
 };
 
 // module DllTrainerCase; vtable of 12 slots

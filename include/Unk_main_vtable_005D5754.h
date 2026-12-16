@@ -33,7 +33,7 @@ struct Unk_main_vtable_005D5754_Poly {
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
-    virtual void vf27();
+    virtual void vf27(u32 a1, u32 a2, u32 a3);
 };
 
 // module code.bin; vtable of 2 slots

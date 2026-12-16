@@ -3,11 +3,12 @@
 #define INCLUDE_UNK_DLLLIVECUP_VTABLE_0000BE3C_H
 
 #include "types.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllLiveCup_vtable_0000BE3C_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
 };
 
 // module DllLiveCup; vtable of 8 slots
@@ -23,7 +24,7 @@ public:
     virtual void vf7();  // slot 7
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, 1 fn
-    void * m_10;  // +0x10, 4 fn
+    Unk_DllHologramMail_vtable_0000F0F4 *m_10;  // +0x10, 4 fn
     void * m_14;  // +0x14, 1 fn
     u8 unk_18[0xc];
     u32 m_24;  // +0x24, 1 fn

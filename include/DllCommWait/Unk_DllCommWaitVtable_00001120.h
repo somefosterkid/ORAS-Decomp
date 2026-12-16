@@ -12,7 +12,7 @@ struct Unk_DllCommWaitVtable_00001120_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void vf6(u32 a1);
 };
 
 // module DllCommWait; vtable of 2 slots

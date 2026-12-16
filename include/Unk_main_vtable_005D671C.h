@@ -11,14 +11,14 @@ struct Unk_main_vtable_005D671C_Poly {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void vf5(u32 a1, u32 a2);
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void vf12(u32 a1, u32 a2);
 };
 
 // module code.bin; vtable of 2 slots
