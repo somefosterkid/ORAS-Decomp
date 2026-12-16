@@ -2,7 +2,7 @@
 #include "types.h"
 #include "DllBattle/sub_DllBattle_0004FD94.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
-#include "Unk_main_vtable_005DF560.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -12,9 +12,9 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void f_DllBattle_0004E91C(...);
 //! DllBattle:0x000CBA34 sub_DllBattle_000CBA34
-extern "C" void sub_DllBattle_000CBA34(undefined4 param_1,Unk_main_vtable_005DF560 *param_2,uint param_3, undefined4 *param_4)
+extern "C" void sub_DllBattle_000CBA34(undefined4 param_1,Unk_DllBattle_PokeParam *param_2,uint param_3, undefined4 *param_4)
 {
-  Unk_main_vtable_005DF560* param_2_c83;
+  Unk_DllBattle_PokeParam* param_2_c83;
   uint uVar1;
   undefined4 uVar2;
   

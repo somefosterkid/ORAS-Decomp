@@ -1,14 +1,14 @@
 //! DllBattle:0x00051254 sub_DllBattle_00051254
 #include "types.h"
 #include "DllBattle/sub_DllBattle_0007A934.h"
-#include "Unk_main_vtable_005DF560.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
-extern "C" bool sub_DllBattle_00051254(Unk_main_vtable_005DF560 *param_1)
+extern "C" bool sub_DllBattle_00051254(Unk_DllBattle_PokeParam *param_1)
 {
-  Unk_main_vtable_005DF560 *param_1_c = param_1;
+  Unk_DllBattle_PokeParam *param_1_c = param_1;
   u32 uVar1;
   u32 uVar2;
   
