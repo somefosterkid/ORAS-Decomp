@@ -55,7 +55,7 @@ bool f_DllSangoStaffroll_00000D10()
 //! DllSangoStaffroll:0x00003A98 f_DllSangoStaffroll_00003A98
 u32 f_DllSangoStaffroll_00003A98(Unk_f_DllSangoStaffroll_00003A98_Arg0 *a0)
 {
-    a0->m_6C = a0->m_68;
+    a0->m_6c = a0->m_68;
     return 1;
 }
 
@@ -69,7 +69,7 @@ u32 f_DllSangoStaffroll_00003B4C(u32 a0)
 //! DllSangoStaffroll:0x00003B5C f_DllSangoStaffroll_00003B5C
 u32 f_DllSangoStaffroll_00003B5C(Unk_f_DllSangoStaffroll_00003B5C_Arg0 *a0, Unk_f_DllSangoStaffroll_00003B5C_Arg1 *a1, u32 a2)
 {
-    a0->m_84 = (a0->m_84 - a1->m_C);
+    a0->m_84 = (a0->m_84 - a1->m_c);
     return (a2 == 0 ? 1 : 2);
 }
 

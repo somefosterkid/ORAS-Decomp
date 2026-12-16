@@ -3,27 +3,27 @@
 //! code.bin:0x003D13A0 _ZN24Unk_main_vtable_005DEE44D1Ev
 //! code.bin:0x003D12E0 _ZN24Unk_main_vtable_005DEE44D0Ev
 Unk_main_vtable_005DEE44::~Unk_main_vtable_005DEE44() {
-    if (m_B8) {
-        delete m_B8;
-        m_B8 = 0;
+    if (m_b8) {
+        delete m_b8;
+        m_b8 = 0;
     }
-    if (m_B4) {
-        delete m_B4;
-        m_B4 = 0;
+    if (m_b4) {
+        delete m_b4;
+        m_b4 = 0;
     }
-    if (m_B0) {
-        ::operator delete(m_B0);
-        m_B0 = 0;
+    if (m_b0) {
+        ::operator delete(m_b0);
+        m_b0 = 0;
     }
-    if (m_AC) {
-        Unk_main_Sub003B68C0 * tmp = m_AC;
+    if (m_ac) {
+        Unk_main_Sub003B68C0 * tmp = m_ac;
         Unk_main_Sub003B68C0 * tmp2 = tmp;
         delete tmp2;
-        m_AC = 0;
+        m_ac = 0;
     }
-    if (m_A8) {
-        delete m_A8;
-        m_A8 = 0;
+    if (m_a8) {
+        delete m_a8;
+        m_a8 = 0;
     }
 }
 
@@ -48,18 +48,18 @@ void Unk_main_vtable_005DEE44::vf3(Unk_main_Ctx* ctx) {
     if (o) {
         o = sub_0044B1D0(o);
     }
-    m_B8 = o;
+    m_b8 = o;
     Unk_main_Owned24* p = (Unk_main_Owned24*)sub_001235A8(sizeof(Unk_main_Owned24), m_heap18);
     if (p) {
         p = sub_001ED83C(p, m_heap18, ctx);
     }
-    m_B4 = p;
+    m_b4 = p;
     Unk_main_Root* root = ctx->m_root;
-    m_A8 = sub_00465E58(root->m_base + 0x3994, m_heap18);
+    m_a8 = sub_00465E58(root->m_base + 0x3994, m_heap18);
     sub_003B5FC0();
     void* q = sub_0045B994(root->m_base + 0x171BC, 1);
     if (q) {
-        sub_001E8798(q, m_B0);
+        sub_001E8798(q, m_b0);
     }
     sub_0033A2A8(1);
 }
@@ -69,8 +69,8 @@ void Unk_main_vtable_005DEE44::vf5() {
     sub_0011C448(1);
     sub_0044FF04(0);
     if (m_20) {
-        sub_00139DA4(m_1C);
-        m_1C = 0;
+        sub_00139DA4(m_1c);
+        m_1c = 0;
         m_20 = 0;
     }
     sub_0048B04C();

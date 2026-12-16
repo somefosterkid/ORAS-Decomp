@@ -17,7 +17,7 @@ struct Unk_PssPayload {
     unsigned long long m_8;
     unsigned long long m_10;
     u32 m_18;
-    u8 m_1C;
+    u8 m_1c;
 };
 
 // Second payload shape (stored at +0x70 of the same record).
@@ -25,7 +25,7 @@ struct Unk_PssAction2 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     unsigned long long m_10;
     unsigned long long m_18;
     u8 m_20;

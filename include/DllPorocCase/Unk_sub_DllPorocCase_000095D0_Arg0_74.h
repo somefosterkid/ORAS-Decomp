@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllPorocCase_000095D0_Arg0_74 {
     u8 pad_0[221];
-    u8 m_DD;
+    u8 m_dd;
 };
 
 #endif

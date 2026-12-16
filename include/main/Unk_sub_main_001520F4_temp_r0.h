@@ -7,7 +7,7 @@
 
 struct Unk_sub_main_001520F4_temp_r0 {
     u8 pad_0[28];
-    Unk_sub_main_001520F4_temp_r0_1C *m_1C;
+    Unk_sub_main_001520F4_temp_r0_1C *m_1c;
     u8 pad_20[24];
     s32 m_38;
 };

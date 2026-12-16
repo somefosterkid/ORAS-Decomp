@@ -14,5 +14,5 @@ extern "C" void sub_DllBattle_000D3324(Unk_sub_DllBattle_000D3324_Arg0 *arg0) {
     Unk_sub_DllBattle_000D3324_temp_r4 *temp_r4;
 
     temp_r4 = arg0->m_4;
-    temp_r4->m_0->m_5C((u8 **)temp_r4, arg0->m_0->m_4(arg0));
+    temp_r4->m_0->m_5c((u8 **)temp_r4, arg0->m_0->m_4(arg0));
 }

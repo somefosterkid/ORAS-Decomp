@@ -8,17 +8,17 @@ struct Unk_sub_001F9430_Arg0 {
     u32 m_0;
     u32 m_4;
     u8 pad_8[4];
-    u8 m_C;
+    u8 m_c;
     u8 pad_D[135];
     u32 m_94;
     u8 pad_98[4];
-    u32 m_9C;
-    u8 m_A0;
+    u32 m_9c;
+    u8 m_a0;
     u8 pad_A1[3];
-    u32 m_A4;
-    u32 m_A8;
+    u32 m_a4;
+    u32 m_a8;
     u8 pad_AC[16];
-    u32 m_BC;
+    u32 m_bc;
 };
 
 #endif

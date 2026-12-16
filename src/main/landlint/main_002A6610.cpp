@@ -26,18 +26,18 @@ extern "C" s32 sub_main_002A6610(void) {
     if (*(u8 *)0x6124F1 != 0) {
         temp_r0 = (Unk_sub_main_002A6610_temp_r0 *)sub_main_001712AC(&data_0066AB78, 3, sub_main_00171F48());
         if (temp_r0 != 0) {
-            temp_r0_2 = temp_r0->m_C;
+            temp_r0_2 = temp_r0->m_c;
             if (temp_r0_2 != 0) {
-                var_r4 = temp_r0_2->m_C;
+                var_r4 = temp_r0_2->m_c;
             }
         }
         return var_r4 + 0x88;
     }
     temp_r0_3 = (Unk_sub_main_002A6610_temp_r0_3 *)sub_main_001712AC(&data_0066AB78, 3, sub_main_00171F48());
     if (temp_r0_3 != 0) {
-        temp_r0_4 = temp_r0_3->m_C;
+        temp_r0_4 = temp_r0_3->m_c;
         if (temp_r0_4 != 0) {
-            var_r4 = temp_r0_4->m_C;
+            var_r4 = temp_r0_4->m_c;
         }
     }
     return var_r4 + 0x58;

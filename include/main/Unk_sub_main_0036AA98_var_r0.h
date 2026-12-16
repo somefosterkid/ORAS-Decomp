@@ -7,7 +7,7 @@
 
 struct Unk_sub_main_0036AA98_var_r0 {
     u8 pad_0[28];
-    Unk_sub_main_0036AA98_Arg0 *m_1C;
+    Unk_sub_main_0036AA98_Arg0 *m_1c;
 };
 
 #endif

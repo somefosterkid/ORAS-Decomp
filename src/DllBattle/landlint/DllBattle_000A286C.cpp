@@ -14,11 +14,11 @@ extern "C" s32 sub_DllBattle_0005BB9C(...);
 
 extern "C" void sub_DllBattle_000A286C(Unk_sub_DllBattle_000A286C_Arg0 *arg0) {
     arg0->m_24 = 0;
-    arg0->m_D8 = 2;
-    arg0->m_EC = 0;
-    arg0->m_ED = 0;
-    arg0->m_EE = 0x1F;
-    sub_DllBattle_00001708(arg0->m_E8, 0);
+    arg0->m_d8 = 2;
+    arg0->m_ec = 0;
+    arg0->m_ed = 0;
+    arg0->m_ee = 0x1F;
+    sub_DllBattle_00001708(arg0->m_e8, 0);
     sub_DllBattle_0005BB9C(1);
-    sub_DllBattle_000584D4(arg0->m_DC, 0x6D);
+    sub_DllBattle_000584D4(arg0->m_dc, 0x6D);
 }

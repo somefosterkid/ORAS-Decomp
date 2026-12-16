@@ -42,7 +42,7 @@ void H3dCommand::SetEnabled(bool enable) {
 //! 0x00375A8C _ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv
 void H3dResShaderBase::Reset() {
     m_08 = -1;
-    m_0C = 0;
+    m_0c = 0;
 }
 
 } // namespace g3d

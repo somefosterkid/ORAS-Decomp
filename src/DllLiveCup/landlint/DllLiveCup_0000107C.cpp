@@ -17,9 +17,9 @@ extern "C" s32 sub_DllLiveCup_000002B0(...);
 
 
 extern "C" void sub_DllLiveCup_0000107C(Unk_sub_DllLiveCup_0000107C_Arg0 *arg0) {
-    if ((arg0->m_B4 != 0) && (sub_DllLiveCup_00000298() == 0)) {
-        if (arg0->m_B8 == 1) {
-            sub_DllLiveCup_000002A0(arg0->m_B4);
+    if ((arg0->m_b4 != 0) && (sub_DllLiveCup_00000298() == 0)) {
+        if (arg0->m_b8 == 1) {
+            sub_DllLiveCup_000002A0(arg0->m_b4);
         }
     }
     sub_DllLiveCup_000002A8(arg0);

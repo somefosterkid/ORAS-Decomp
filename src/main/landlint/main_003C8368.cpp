@@ -24,7 +24,7 @@ extern "C" u32 sub_main_003C8368(Unk_sub_main_003C8368_Arg0 *arg0) {
     } else {
         var_r3 = 0;
     }
-    temp_r5 = sub_main_003C7CB8(arg0, arg0->m_4->m_C, 1, var_r3);
+    temp_r5 = sub_main_003C7CB8(arg0, arg0->m_4->m_c, 1, var_r3);
     temp_r0 = (u32) (((Unk_sub_main_003C8368_Ret1 *)sub_main_004D85F8(arg0->m_4, 0))->m_20 & 0x4000) >> 0xE;
     if ((temp_r0 != 0) && (temp_r5 == -1)) {
         return sub_main_0044EA88(0x10004, 0x3C, 0);

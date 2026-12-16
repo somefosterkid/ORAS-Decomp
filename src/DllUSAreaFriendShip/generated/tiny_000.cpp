@@ -40,14 +40,14 @@ void f_DllUSAreaFriendShip_00000DCC(Unk_f_DllUSAreaFriendShip_00000DCC_Arg0 *a0)
     a0->m_0 = 0;
     a0->m_34 = 0;
     a0->m_4 = 0;
-    a0->m_1C = 0;
+    a0->m_1c = 0;
     a0->m_10 = 0;
     a0->m_28 = 0;
     a0->m_8 = 0;
     a0->m_20 = 0;
     a0->m_14 = 0;
-    a0->m_2C = 0;
-    a0->m_C = 0;
+    a0->m_2c = 0;
+    a0->m_c = 0;
     a0->m_24 = 0;
     a0->m_18 = 0;
     a0->m_30 = 0;
@@ -86,10 +86,10 @@ void f_DllUSAreaFriendShip_00001050()
 //! DllUSAreaFriendShip:0x00001054 f_DllUSAreaFriendShip_00001054
 u32 f_DllUSAreaFriendShip_00001054(Unk_f_DllUSAreaFriendShip_00001054_Arg0 *a0)
 {
-    if (a0->m_C == 0) {
-        return a0->m_C;
+    if (a0->m_c == 0) {
+        return a0->m_c;
     }
-    return f_DllUSAreaFriendShip_00001F20(a0->m_C);
+    return f_DllUSAreaFriendShip_00001F20(a0->m_c);
 }
 
 //! DllUSAreaFriendShip:0x00001548 f_DllUSAreaFriendShip_00001548

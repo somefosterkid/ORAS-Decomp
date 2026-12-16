@@ -15,6 +15,6 @@ extern "C" s32 sub_DllStartMenu_0000117C(...);
 
 extern "C" void sub_DllStartMenu_00000A20(Unk_sub_DllStartMenu_00000A20_Arg0 *arg0) {
     sub_DllStartMenu_0000117C(arg0->m_18, 0);
-    sub_DllStartMenu_000001B0(arg0->m_18->m_5C, 0, 0x3C, arg0->m_55);
+    sub_DllStartMenu_000001B0(arg0->m_18->m_5c, 0, 0x3C, arg0->m_55);
     sub_DllStartMenu_00000188(0x60065, 0, -1, 0);
 }

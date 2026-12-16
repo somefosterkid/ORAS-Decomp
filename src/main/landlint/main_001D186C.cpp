@@ -10,7 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_main_001D1DC8(...);
 extern "C" undefined4 sub_main_001D186C(uint param_1, Unk_sub_main_001D186C_Arg1 *param_2)
 {
-  if ((param_2 != 0) && ((param_2->m_C & 2) != 0)) {
+  if ((param_2 != 0) && ((param_2->m_c & 2) != 0)) {
     sub_main_001D1DC8(param_1);
   }
   return 0;

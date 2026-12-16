@@ -7,7 +7,7 @@
 struct Unk_sub_DllTitle_0001B928_Arg0 {
     u8 pad_0[8];
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
 };
 
 #endif

@@ -26,7 +26,7 @@ u32 f_DllField_0004C34C(void* vm, const FieldScriptArgs* a) {
     u32 q = a->m_word[2];
     u32 y = (u16)q;
     u32 x = (u16)p;
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0C->m_48), x);
+    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), x);
     if (r) {
         sub_003F4C54(r, y);
     }
@@ -38,7 +38,7 @@ u32 f_DllField_0004C388(void* vm, const FieldScriptArgs* a) {
     u32 q = a->m_word[2];
     u32 y = (u16)q;
     u32 x = (u16)p;
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0C->m_48), x);
+    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), x);
     if (r) {
         sub_003F4C5C(r, y);
     }
@@ -50,7 +50,7 @@ u32 f_DllField_0004C3C4(void* vm, const FieldScriptArgs* a) {
     u32 q = a->m_word[2];
     u32 y = (u16)q;
     u32 x = (u16)p;
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0C->m_48), x);
+    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), x);
     if (r) {
         sub_003F4C64(r, y);
     }
@@ -62,7 +62,7 @@ u32 f_DllField_0004C8F8(void* vm, const FieldScriptArgs* a) {
     u32 q = a->m_word[2];
     u32 y = q & 0xFF;
     u32 x = (u16)p;
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0C->m_48), x);
+    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), x);
     if (r) {
         sub_003F1560(r, y);
     }
@@ -72,7 +72,7 @@ u32 f_DllField_0004C8F8(void* vm, const FieldScriptArgs* a) {
 //! DllField:0x0004CDD0 f_DllField_0004CDD0
 u32 f_DllField_0004CDD0(void* vm, const FieldScriptArgs* a) {
     u32 id = (u16)a->m_word[1];
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0C->m_48), id);
+    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), id);
     if (r == 0) {
         return 0xFFFFFFFF;
     }
@@ -82,7 +82,7 @@ u32 f_DllField_0004CDD0(void* vm, const FieldScriptArgs* a) {
 //! DllField:0x0004BDA8 f_DllField_0004BDA8
 u32 f_DllField_0004BDA8(void* vm, const FieldScriptArgs* a) {
     u32 id = (u16)a->m_word[1];
-    u32* p = &sub_003FE92C()->m_0C->m_1C->m_work->m_129A0;
+    u32* p = &sub_003FE92C()->m_0c->m_1c->m_work->m_129a0;
     if (id) {
         return sub_004EAB38(p);
     }
@@ -92,13 +92,13 @@ u32 f_DllField_0004BDA8(void* vm, const FieldScriptArgs* a) {
 //! DllField:0x0004D954 f_DllField_0004D954
 u32 f_DllField_0004D954(void* vm, const FieldScriptArgs* a) {
     bool on = a->m_word[1] != 0;
-    sub_00464B34(&sub_003FE92C()->m_0C->m_1C->m_work->m_129A0, on);
+    sub_00464B34(&sub_003FE92C()->m_0c->m_1c->m_work->m_129a0, on);
     return 0;
 }
 //! DllField:0x0004F844 f_DllField_0004F844
 u32 f_DllField_0004F844(void* vm, const FieldScriptArgs* a) {
     bool on = a->m_word[1] != 0;
-    sub_00464D8C(&sub_003FE92C()->m_0C->m_1C->m_work->m_129A0, on);
+    sub_00464D8C(&sub_003FE92C()->m_0c->m_1c->m_work->m_129a0, on);
     return 0;
 }
 

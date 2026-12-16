@@ -61,15 +61,15 @@ u32 f_DllPssAssistPower_00000E44(Unk_f_DllPssAssistPower_00000E44_Arg0 *a0, u32 
     if (a0->m_94 == 0) {
         return 1;
     }
-    a0->m_AB = (u8)a2;
-    if (a0->m_AD != 1) {
+    a0->m_ab = (u8)a2;
+    if (a0->m_ad != 1) {
         return 1;
     }
     u32 v1 = f_DllPssAssistPower_00000408(a1);
     if (v1 == 0) {
         return 1;
     }
-    a0->m_AD = (u8)0;
+    a0->m_ad = (u8)0;
     return 0;
 }
 

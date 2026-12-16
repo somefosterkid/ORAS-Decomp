@@ -110,16 +110,16 @@ void Unk_ParamInit::Init() {
     m_00 = 0.0f;
     m_04 = 6.25f;
     m_08 = 0;
-    m_0C = 1;
-    m_0D = 0;
-    m_0E = 0;
+    m_0c = 1;
+    m_0d = 0;
+    m_0e = 0;
 }
 
 //! 0x0018743C _ZN11Unk_Sha1Ctx4InitEv
 void Unk_Sha1Ctx::Init() {
     m_04 = 0x67452301;
     m_08 = 0xEFCDAB89;
-    m_0C = ~m_04;
+    m_0c = ~m_04;
     m_10 = ~m_08;
     m_14 = 0;
 }
@@ -130,16 +130,16 @@ void Unk_BitRange::Update() {
     u32 a = m_310;
     u32 b = m_354;
     u32 c = m_350;
-    u32 d = m_34C;
+    u32 d = m_34c;
     m_314 = b - a;
-    m_31C = c >> 24;
+    m_31c = c >> 24;
     m_320 = (u8)(d - 0x18);
 }
 
 //! 0x0018E540 _ZN14Unk_SlotHolder7ProcessEv
 void Unk_SlotHolder::Process() {
     for (int i = 0; i < 0x18; i++) {
-        ProcessOne(m_15DC[i]);
+        ProcessOne(m_15dc[i]);
     }
 }
 
@@ -150,7 +150,7 @@ void Unk_SlotHolder::ProcessOne(Unk_SlotTarget *t) {
 //! 0x0018E6EC _ZN14Unk_SlotHolder8Process2Ev
 void Unk_SlotHolder::Process2() {
     for (int i = 0; i < 0x18; i++) {
-        ProcessOne2(m_15DC[i]);
+        ProcessOne2(m_15dc[i]);
     }
 }
 

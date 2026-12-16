@@ -9,7 +9,7 @@ namespace netapp {
 struct SmallPeerSlot {
     u8 m_pad0[0x18];
     u32 m_principalId;          // +0x18
-    u32 m_1C;                   // +0x1C
+    u32 m_1c;                   // +0x1C
     unsigned long long m_uid;   // +0x20
     u32 m_28;                   // +0x28
     u32 m_active;               // +0x2C

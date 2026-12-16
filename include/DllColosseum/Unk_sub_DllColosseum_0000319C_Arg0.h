@@ -6,9 +6,9 @@
 
 struct Unk_sub_DllColosseum_0000319C_Arg0 {
     u8 pad_0[92];
-    s32 m_5C;
+    s32 m_5c;
     u8 pad_60[28];
-    s32 m_7C;
+    s32 m_7c;
 };
 
 #endif

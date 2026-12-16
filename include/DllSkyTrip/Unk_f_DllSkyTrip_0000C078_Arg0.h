@@ -6,7 +6,7 @@
 
 struct Unk_f_DllSkyTrip_0000C078_Arg0 {
     u8 pad_0[140];
-    u32 m_8C;
+    u32 m_8c;
     u32 m_90;
 };
 

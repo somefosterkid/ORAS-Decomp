@@ -10,7 +10,7 @@ struct Unk_sub_DllWazaOboe_00002C34_Arg0 {
     Unk_sub_DllWazaOboe_00002C34_Arg0_20 *m_20;
     u8 pad_24[4];
     s32 m_28;
-    s32 m_2C;
+    s32 m_2c;
     u8 m_30;
 };
 

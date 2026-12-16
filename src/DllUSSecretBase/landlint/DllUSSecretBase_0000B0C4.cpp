@@ -12,7 +12,7 @@ extern "C" s32 sub_DllUSSecretBase_0000B0C4(Unk_sub_DllUSSecretBase_0000B0C4_Arg
     s32 var_r4;
 
     var_r4 = 1;
-    if (sub_DllUSSecretBase_00000620(arg0->m_5C) == 0) {
+    if (sub_DllUSSecretBase_00000620(arg0->m_5c) == 0) {
         var_r4 = 0;
     }
     return var_r4;

@@ -21,7 +21,7 @@ extern "C" void sub_main_0038CAF0(Unk_sub_main_0038CAF0_Arg0 *arg0, Unk_sub_main
     Unk_sub_main_0038CAF0_temp_r6 *temp_r6;
     Unk_sub_main_0038CAF0_temp_r4 *temp_r4;
 
-    temp_r4 = arg0->m_3C;
+    temp_r4 = arg0->m_3c;
     switch (arg2) {                                 /* irregular */
     case 0xF2:
         sub_main_00374F64(temp_r4);

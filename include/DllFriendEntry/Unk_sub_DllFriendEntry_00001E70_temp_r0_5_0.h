@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllFriendEntry_00001E70_temp_r0_5_0 {
     u8 pad_0[12];
-    s32 (*m_C)(s32 *, u8 **, s32);
+    s32 (*m_c)(s32 *, u8 **, s32);
 };
 
 #endif

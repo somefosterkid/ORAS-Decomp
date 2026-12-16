@@ -69,7 +69,7 @@ u32 f_DllTownmap_00001580(Unk_f_DllTownmap_00001580_Arg0 *a0)
 //! DllTownmap:0x000020E0 f_DllTownmap_000020E0
 void f_DllTownmap_000020E0(Unk_f_DllTownmap_000020E0_Arg0 *a0)
 {
-    f_DllTownmap_000001F8(a0->m_A0, (u32)1);
+    f_DllTownmap_000001F8(a0->m_a0, (u32)1);
 }
 
 //! DllTownmap:0x00002BF4 f_DllTownmap_00002BF4
@@ -81,19 +81,19 @@ void f_DllTownmap_00002BF4(u8 *a0)
 //! DllTownmap:0x00003408 f_DllTownmap_00003408
 void f_DllTownmap_00003408(Unk_f_DllTownmap_00003408_Arg0 *a0)
 {
-    f_DllTownmap_000004A8(a0->m_A0);
+    f_DllTownmap_000004A8(a0->m_a0);
 }
 
 //! DllTownmap:0x00003410 f_DllTownmap_00003410
 void f_DllTownmap_00003410(Unk_f_DllTownmap_00003410_Arg0 *a0, u32 a1)
 {
-    f_DllTownmap_000004B0(a0->m_5C, (u32)0, (u32)0xA2, a1);
+    f_DllTownmap_000004B0(a0->m_5c, (u32)0, (u32)0xA2, a1);
 }
 
 //! DllTownmap:0x00003424 f_DllTownmap_00003424
 void f_DllTownmap_00003424(Unk_f_DllTownmap_00003424_Arg0 *a0)
 {
-    f_DllTownmap_000004B8(a0->m_5C, a0->m_58, (u32)0);
+    f_DllTownmap_000004B8(a0->m_5c, a0->m_58, (u32)0);
 }
 
 //! DllTownmap:0x0000471C f_DllTownmap_0000471C
@@ -173,8 +173,8 @@ void f_DllTownmap_00009BDC(u8 *a0)
 //! DllTownmap:0x0000A55C f_DllTownmap_0000A55C
 u32 f_DllTownmap_0000A55C(Unk_f_DllTownmap_0000A55C_Arg0 *a0)
 {
-    f_DllTownmap_000004B8(a0->m_5C, a0->m_58, (u32)0);
-    a0->m_BD = (u8)1;
+    f_DllTownmap_000004B8(a0->m_5c, a0->m_58, (u32)0);
+    a0->m_bd = (u8)1;
     return 1;
 }
 
@@ -220,10 +220,10 @@ void f_DllTownmap_0000BB40(Unk_f_DllTownmap_0000BB40_Arg0 *a0)
 //! DllTownmap:0x0000BB4C f_DllTownmap_0000BB4C
 u8 *f_DllTownmap_0000BB4C(Unk_f_DllTownmap_0000BB4C_Arg0 *a0)
 {
-    if (a0->m_7C == 0) {
+    if (a0->m_7c == 0) {
         return (u8 *)a0;
     }
-    return f_DllTownmap_000004B8(a0->m_5C, a0->m_58, (u32)0);
+    return f_DllTownmap_000004B8(a0->m_5c, a0->m_58, (u32)0);
 }
 
 //! DllTownmap:0x0000C2F4 f_DllTownmap_0000C2F4

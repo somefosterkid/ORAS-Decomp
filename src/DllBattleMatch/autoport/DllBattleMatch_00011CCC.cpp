@@ -12,11 +12,11 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllBattleMatch_00011CE0(Unk_sub_DllBattleMatch_00011CE0_Arg0 *param_1, undefined4 param_2, undefined2 param_3, undefined2 param_4, undefined4 param_5, undefined1 param_6)
 {
   param_1->m_88 = param_2;
-  param_1->m_8C = param_3;
-  param_1->m_8E = param_4;
-  *(char *)(param_1->m_1C + 0xc) = (char)param_4;
-  param_1->m_1C->m_10 = param_2;
-  param_1->m_1C->m_14 = param_6;
+  param_1->m_8c = param_3;
+  param_1->m_8e = param_4;
+  *(char *)(param_1->m_1c + 0xc) = (char)param_4;
+  param_1->m_1c->m_10 = param_2;
+  param_1->m_1c->m_14 = param_6;
   param_1->m_68 = 1;
   return;
 }

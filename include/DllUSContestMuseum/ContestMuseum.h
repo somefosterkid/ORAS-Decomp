@@ -50,11 +50,11 @@ struct Unk_DllUSContestMuseum_Slot {
     u32 m_00;
     void* m_04;
     u32 m_08;
-    Unk_DllUSContestMuseum_Owned* m_0C;
+    Unk_DllUSContestMuseum_Owned* m_0c;
     u32 m_10;
     void* m_14;
     u32 m_18;
-    Unk_DllUSContestMuseum_Slot() : m_00(0), m_04(0), m_08(0), m_0C(0), m_10(0), m_14(0), m_18(0) {}
+    Unk_DllUSContestMuseum_Slot() : m_00(0), m_04(0), m_08(0), m_0c(0), m_10(0), m_14(0), m_18(0) {}
 };
 
 class Unk_DllUSContestMuseum_vtable_000010A4 {

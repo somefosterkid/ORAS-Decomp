@@ -19,7 +19,7 @@ extern "C" s32 sub_main_00425284(Unk_sub_main_00425284_Arg0 *arg0, s32 arg1) {
     if (temp_r2_c != arg1) {
         temp_r3 = arg0->m_18;
         if (temp_r3 != arg1) {
-            temp_ip = arg0->m_1C;
+            temp_ip = arg0->m_1c;
             if (temp_ip != arg1) {
                 temp_r4 = arg0->m_20;
                 if (temp_r4 != arg1) {
@@ -34,7 +34,7 @@ extern "C" s32 sub_main_00425284(Unk_sub_main_00425284_Arg0 *arg0, s32 arg1) {
                         return 1;
                     }
                     if (temp_ip == 0) {
-                        arg0->m_1C = arg1;
+                        arg0->m_1c = arg1;
                         /* Duplicate return node #17. Try simplifying control flow for better match */
                         return 1;
                     }

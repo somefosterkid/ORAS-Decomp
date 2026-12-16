@@ -6,7 +6,7 @@
 
 struct Unk_f_DllStatus_000051F0_Arg0 {
     u8 pad_0[12];
-    u32 m_C;
+    u32 m_c;
     u8 pad_10[4];
     u32 m_14;
 };

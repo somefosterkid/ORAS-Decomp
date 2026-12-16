@@ -13,7 +13,7 @@ extern "C" s32 sub_DllSangoZukan_00000B20(...);
 extern "C" void sub_DllSangoZukan_00015500(Unk_sub_DllSangoZukan_00015500_Arg0 *arg0) {
     u8 var_r0;
 
-    if (arg0->m_F0 != 0) {
+    if (arg0->m_f0 != 0) {
         sub_DllSangoZukan_00000490(arg0, 0xF, 0);
         sub_DllSangoZukan_00000B20(arg0, 0xF, 0);
         sub_DllSangoZukan_00000490(arg0, 0xE, 1);
@@ -24,10 +24,10 @@ extern "C" void sub_DllSangoZukan_00015500(Unk_sub_DllSangoZukan_00015500_Arg0 *
         sub_DllSangoZukan_00000490(arg0, 0xE, 0);
         sub_DllSangoZukan_00000B20(arg0, 0xE, 0);
     }
-    if (arg0->m_F0 == 0) {
+    if (arg0->m_f0 == 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
     }
-    arg0->m_F0 = var_r0;
+    arg0->m_f0 = var_r0;
 }

@@ -6,9 +6,9 @@
 
 struct Unk_sub_DllPoke3Select_00001554_Arg0 {
     u8 pad_0[92];
-    s32 m_5C;
+    s32 m_5c;
     u8 pad_60[92];
-    u8 m_BC;
+    u8 m_bc;
 };
 
 #endif

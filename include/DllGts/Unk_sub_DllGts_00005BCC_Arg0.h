@@ -11,7 +11,7 @@ struct Unk_sub_DllGts_00005BCC_Arg0 {
     u8 pad_14[28];
     u32 m_30;
     u8 pad_34[172];
-    char m_E0;
+    char m_e0;
 };
 
 #endif

@@ -9,7 +9,7 @@ struct Unk_sub_DllBattle_0007E834_Arg1 {
     s32 m_0;
     Unk_sub_DllBattle_0007E834_temp_r4 *m_4;
     s32 m_8;
-    u8 m_C;
+    u8 m_c;
 };
 
 #endif

@@ -48,8 +48,8 @@ extern "C" s32 sub_DllField_000576E4(Unk_sub_DllField_000576E4_Arg0 *arg0, Unk_s
     Unk_sub_DllField_000576E4_var_r4 *var_r4;
 
     temp_r4 = (s16) arg1->m_4;
-    temp_r5 = (u8) arg1->m_C;
-    if ((temp_r0 = sub_DllField_00000B30(((Unk_sub_DllField_000576E4_Ret1 *)sub_DllField_00001048())->m_C->m_1C->m_14, temp_r4)) != 0) {
+    temp_r5 = (u8) arg1->m_c;
+    if ((temp_r0 = sub_DllField_00000B30(((Unk_sub_DllField_000576E4_Ret1 *)sub_DllField_00001048())->m_c->m_1c->m_14, temp_r4)) != 0) {
         temp_sb = sub_DllField_00000B40();
         temp_r8 = sub_DllField_00001038(temp_r0);
         temp_r0_2 = sub_DllField_00000278(8);

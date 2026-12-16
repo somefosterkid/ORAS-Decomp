@@ -8,7 +8,7 @@ struct Unk_sub_00416DC8_Arg0 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u16 m_10;
 };
 

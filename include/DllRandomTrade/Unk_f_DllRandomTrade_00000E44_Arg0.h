@@ -6,7 +6,7 @@
 
 struct Unk_f_DllRandomTrade_00000E44_Arg0 {
     u8 pad_0[299];
-    u8 m_12B;
+    u8 m_12b;
 };
 
 #endif

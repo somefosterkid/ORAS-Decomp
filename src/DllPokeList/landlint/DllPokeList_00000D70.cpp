@@ -34,13 +34,13 @@ extern "C" void sub_DllPokeList_00000D70(Unk_sub_DllPokeList_00000D70_Arg0 *arg0
         temp_r0_2->m_0->m_4(temp_r0_2);
         arg0->m_40 = 0;
     }
-    if (arg0->m_4C != 0) {
+    if (arg0->m_4c != 0) {
         sub_DllPokeList_0000024C();
-        temp_r0_3 = arg0->m_4C;
+        temp_r0_3 = arg0->m_4c;
         if (temp_r0_3 != 0) {
             temp_r0_3->m_0->m_4(temp_r0_3);
         }
-        arg0->m_4C = 0;
+        arg0->m_4c = 0;
     }
     if (arg0->m_50 != 0) {
         sub_DllPokeList_00000254();

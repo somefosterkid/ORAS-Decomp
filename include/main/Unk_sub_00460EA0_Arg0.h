@@ -6,15 +6,15 @@
 
 struct Unk_sub_00460EA0_Arg0 {
     u8 pad_0[20956];
-    u32 m_51DC;
-    u32 m_51E0;
-    u32 m_51E4;
-    u32 m_51E8;
-    u32 m_51EC;
-    u32 m_51F0;
-    u32 m_51F4;
-    u32 m_51F8;
-    u32 m_51FC;
+    u32 m_51dc;
+    u32 m_51e0;
+    u32 m_51e4;
+    u32 m_51e8;
+    u32 m_51ec;
+    u32 m_51f0;
+    u32 m_51f4;
+    u32 m_51f8;
+    u32 m_51fc;
     u32 m_5200;
 };
 

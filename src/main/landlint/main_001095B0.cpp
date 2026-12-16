@@ -19,12 +19,12 @@ extern "C" Unk_sub_main_001095B0_Arg0 *sub_main_001095B0(Unk_sub_main_001095B0_A
     arg0->m_5 = 0;
     arg0->m_6 = 0;
     arg0->m_8 = 0;
-    arg0->m_C = 0;
-    arg0->m_D = 0;
-    arg0->m_E = 0;
+    arg0->m_c = 0;
+    arg0->m_d = 0;
+    arg0->m_e = 0;
     arg0->m_424 = 0;
     arg0->m_428 = 0;
-    arg0->m_42C = 0;
+    arg0->m_42c = 0;
     var_r0 = sub_main_001235A8(0x470);
     if (var_r0 != 0) {
         var_r0 = sub_main_00110DA8(var_r0, arg1);

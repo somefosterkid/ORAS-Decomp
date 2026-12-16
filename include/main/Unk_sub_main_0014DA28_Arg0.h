@@ -7,7 +7,7 @@
 
 struct Unk_sub_main_0014DA28_Arg0 {
     u8 pad_0[76];
-    Unk_sub_main_0014DA28_temp_r0 *m_4C;
+    Unk_sub_main_0014DA28_temp_r0 *m_4c;
 };
 
 #endif

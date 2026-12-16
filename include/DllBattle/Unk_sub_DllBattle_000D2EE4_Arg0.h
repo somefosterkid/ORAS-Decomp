@@ -8,7 +8,7 @@
 struct Unk_sub_DllBattle_000D2EE4_Arg0 {
     Unk_sub_DllBattle_000D2EE4_Arg0_0 *m_0;
     u8 pad_4[8];
-    s32 m_C;
+    s32 m_c;
 };
 
 #endif

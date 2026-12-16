@@ -6,9 +6,9 @@
 
 struct Unk_sub_main_004905F0_temp_r0_0 {
     u8 pad_0[204];
-    s32 (*m_CC)(u8 **, s32, f32);
+    s32 (*m_cc)(u8 **, s32, f32);
     u8 pad_D0[4];
-    s32 (*m_D4)(u8 **, s32, f32);
+    s32 (*m_d4)(u8 **, s32, f32);
 };
 
 #endif

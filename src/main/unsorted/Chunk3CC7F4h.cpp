@@ -11,7 +11,7 @@ void sub_003E85F8(Unk_Short128* p) { Unk_Short08* q = &p->m_120; q->m_08 = 0; }
 //! 0x003EC19C sub_003EC19C
 void sub_003EC19C(Unk_Float08* p) {
     p->m_08 = sub_003D4184(p->m_08);
-    p->m_0C = sub_003D4184(p->m_0C);
+    p->m_0c = sub_003D4184(p->m_0c);
 }
 
 //! 0x003D4254 sub_003D4254
@@ -96,7 +96,7 @@ s32 sub_003E9CA8(u32 x, u32 y) {
 
 //! 0x003D9F4C sub_003D9F4C
 void sub_003D9F4C(Unk_Exit14* self, Unk_Ctx48* ctx) {
-    if (self->m_04->m_14 == 0 && self->m_0C == 1) {
+    if (self->m_04->m_14 == 0 && self->m_0c == 1) {
         sub_003D7FD8(ctx->m_48->m_174, ctx, 0);
     }
     if (self->m_04) {
@@ -107,7 +107,7 @@ void sub_003D9F4C(Unk_Exit14* self, Unk_Ctx48* ctx) {
 
 //! 0x003DCF98 sub_003DCF98
 void sub_003DCF98(Unk_Exit0* self, Unk_Ctx48* ctx) {
-    if (self->m_04->m_00 == 0 && self->m_0C == 1) {
+    if (self->m_04->m_00 == 0 && self->m_0c == 1) {
         sub_003D7FD8(ctx->m_48->m_174, ctx, 0);
     }
     if (self->m_04) {
@@ -118,7 +118,7 @@ void sub_003DCF98(Unk_Exit0* self, Unk_Ctx48* ctx) {
 
 //! 0x003DCFE4 sub_003DCFE4
 void sub_003DCFE4(Unk_Exit0* self, Unk_Ctx48* ctx) {
-    if (self->m_04->m_00 == 0 && self->m_0C == 1) {
+    if (self->m_04->m_00 == 0 && self->m_0c == 1) {
         sub_003D7FD8(ctx->m_48->m_174, ctx, 0);
     }
     if (self->m_04) {
@@ -177,8 +177,8 @@ u32 sub_003F3F3C(u32 kind) {
 
 //! 0x003D2F44 sub_003D2F44
 u32 sub_003D2F44(const Unk_Kind0C* p) {
-    if (p->m_0D < 7) return 2;
-    u32 k = p->m_0C;
+    if (p->m_0d < 7) return 2;
+    u32 k = p->m_0c;
     if (k == 4 || k == 0xD || k == 0xE || k == 0xF || k == 0x10 || k == 0x11 || k == 0x12 || k == 0x13) {
         if (p->m_04 & 0x400) return 0;
     }
@@ -187,11 +187,11 @@ u32 sub_003D2F44(const Unk_Kind0C* p) {
 
 //! 0x003DB854 sub_003DB854
 void sub_003DB854(Unk_SlotTable20* t, u32 index, u16 a, u32 b, u16 c) {
-    if (index < t->m_02 && t->m_0C) {
-        Unk_Slot20* e = &t->m_0C[index];
+    if (index < t->m_02 && t->m_0c) {
+        Unk_Slot20* e = &t->m_0c[index];
         if (e->m_06 == 0) {
             e->m_08 = a;
-            e->m_0A = c;
+            e->m_0a = c;
             e->m_10 = b;
             return;
         }
@@ -204,8 +204,8 @@ void sub_003DB944(Unk_SlotTable24* t, u32 index, u16 a, u16 b, u16 c) {
     if (index < t->m_08 && t->m_18) {
         Unk_Slot24* e = &t->m_18[index];
         if (e->m_08 == 0) {
-            e->m_0C = a;
-            e->m_0E = c;
+            e->m_0c = a;
+            e->m_0e = c;
             e->m_14 = b;
             return;
         }

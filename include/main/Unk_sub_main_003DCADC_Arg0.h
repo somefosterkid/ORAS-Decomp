@@ -13,15 +13,15 @@ struct Unk_sub_main_003DCADC_Arg0 {
     u8 pad_0[36];
     s32 m_24;
     s32 m_28;
-    s32 m_2C;
+    s32 m_2c;
     Unk_sub_main_003DCADC_temp_r0_5 *m_30;
     s32 m_34;
     Unk_sub_main_003DCADC_temp_r0 *m_38;
-    s32 m_3C;
+    s32 m_3c;
     s32 m_40;
     Unk_sub_main_003DCADC_temp_r0_3 *m_44;
     Unk_sub_main_003DCADC_temp_r0_4 *m_48;
-    Unk_sub_main_003DCADC_temp_r0_2 *m_4C;
+    Unk_sub_main_003DCADC_temp_r0_2 *m_4c;
     s32 m_50;
 };
 

@@ -14,10 +14,10 @@ extern "C" s32 sub_DllSequence_0000A454(...);
 
 
 extern "C" void sub_DllSequence_00007788(Unk_sub_DllSequence_00007788_Arg0 *arg0) {
-    if (arg0->m_C->m_1A4 != 0) {
+    if (arg0->m_c->m_1a4 != 0) {
         sub_DllSequence_00000220(0, 0, 0);
         return;
     }
     sub_DllSequence_0000A454(arg0);
-    sub_DllSequence_00000518(&arg0->m_C->m_188, 1);
+    sub_DllSequence_00000518(&arg0->m_c->m_188, 1);
 }

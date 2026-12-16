@@ -20,16 +20,16 @@ u32 Unk_DllBox_vtable_0002637C::vf3(void* arg) {
     case 0:
         break;
     case 1:
-        sub_00367CE4(arg, m_owner24->m_4C);
+        sub_00367CE4(arg, m_owner24->m_4c);
         break;
     case 2:
-        sub_0036A418(arg, m_owner24->m_4C);
+        sub_0036A418(arg, m_owner24->m_4c);
         break;
     case 3:
-        sub_00368DFC(arg, m_owner24->m_4C);
+        sub_00368DFC(arg, m_owner24->m_4c);
         break;
     case 4:
-        sub_00368E60(arg, m_owner24->m_4C);
+        sub_00368E60(arg, m_owner24->m_4c);
         break;
     case 5:
         return 1;
@@ -55,14 +55,14 @@ void Unk_DllBox_vtable_0002637C::vf4() {
     Unk_DllBox_Panel* panel = m_owner24->m_panel50;
     if (panel) {
         Unk_DllBox_Inner* inner = panel->m_inner;
-        if (inner->m_C != 1) {
+        if (inner->m_c != 1) {
             inner->m_device_E40->vf9();
             sub_003630E8(inner->m_4, inner->m_0, 0);
             sub_00364FF4(inner->m_8, inner->m_0);
             sub_003630E8(inner->m_4, inner->m_0, 1);
             sub_003630E8(inner->m_4, inner->m_0, 2);
         }
-        if (panel->m_51C) sub_0035E380(panel->m_51C);
+        if (panel->m_51c) sub_0035E380(panel->m_51c);
     }
 }
 

@@ -11,11 +11,11 @@ struct Unk_sub_DllTitle_00017078_Arg0 {
     s32 m_20;
     s32 m_24;
     s32 m_28;
-    s32 m_2C;
+    s32 m_2c;
     s32 m_30;
     s32 m_34;
     u8 pad_38[20];
-    s32 m_4C;
+    s32 m_4c;
 };
 
 #endif

@@ -6,7 +6,7 @@
 
 struct Unk_f_DllGts_000044E0_Arg0 {
     u8 pad_0[224];
-    u8 m_E0;
+    u8 m_e0;
 };
 
 #endif

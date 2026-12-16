@@ -6,9 +6,9 @@
 
 struct Unk_f_DllRandomTrade_00000E58_Arg0 {
     u8 pad_0[12];
-    u32 m_C;
+    u32 m_c;
     u8 pad_10[283];
-    u8 m_12B;
+    u8 m_12b;
 };
 
 #endif

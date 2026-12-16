@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllPssCharaMenu_000012AC_Arg0_4 {
     u8 pad_0[28];
-    s8 m_1C;
+    s8 m_1c;
 };
 
 #endif

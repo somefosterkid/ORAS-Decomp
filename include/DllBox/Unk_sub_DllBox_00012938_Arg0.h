@@ -6,10 +6,10 @@
 
 struct Unk_sub_DllBox_00012938_Arg0 {
     u8 pad_0[1008];
-    u32 m_3F0;
-    u32 m_3F4;
-    u32 m_3F8;
-    u32 m_3FC;
+    u32 m_3f0;
+    u32 m_3f4;
+    u32 m_3f8;
+    u32 m_3fc;
     u32 m_400;
 };
 

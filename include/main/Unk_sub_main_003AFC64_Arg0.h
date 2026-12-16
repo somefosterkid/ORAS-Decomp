@@ -8,17 +8,17 @@ struct Unk_sub_main_003AFC64_Arg0 {
     u8 pad_0[48];
     u8 m_30;
     u8 pad_31[75];
-    s32 m_7C;
+    s32 m_7c;
     s32 m_80;
     s32 m_84;
     u8 pad_88[24];
-    f32 m_A0;
-    f32 m_A4;
-    f32 m_A8;
+    f32 m_a0;
+    f32 m_a4;
+    f32 m_a8;
     u8 pad_AC[20];
-    s32 m_C0;
+    s32 m_c0;
     u8 pad_C4[1];
-    s8 m_C5;
+    s8 m_c5;
 };
 
 #endif

@@ -7,7 +7,7 @@
 struct Unk_sub_DllCommendation_00000F5C_Arg0 {
     u8 pad_0[88];
     s32 m_58;
-    s32 m_5C;
+    s32 m_5c;
 };
 
 #endif

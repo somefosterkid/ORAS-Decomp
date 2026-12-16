@@ -8,7 +8,7 @@
 
 struct Unk_sub_DllWazaOmoidashi_00003704_Arg0 {
     u8 pad_0[124];
-    Unk_sub_DllWazaOmoidashi_00003704_temp_r4_2 *m_7C;
+    Unk_sub_DllWazaOmoidashi_00003704_temp_r4_2 *m_7c;
     u8 pad_80[4];
     Unk_sub_DllWazaOmoidashi_00003704_temp_r4 *m_84;
     u8 pad_88[8];

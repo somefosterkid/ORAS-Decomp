@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllField_000AF218_Ret1 {
     u8 pad_0[183];
-    u8 m_B7;
+    u8 m_b7;
 };
 
 #endif

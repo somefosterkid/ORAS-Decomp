@@ -16,7 +16,7 @@ extern "C" Unk_sub_main_001135E4_Arg0 *sub_main_001135E4(Unk_sub_main_001135E4_A
     arg0->m_0 = 0;
     arg0->m_4 = 0;
     arg0->m_8 = 0;
-    arg0->m_E = 0;
+    arg0->m_e = 0;
     arg0->m_10 = 0;
     arg0->m_12 = 0;
     var_r0 = sub_main_001235A8(0x78);

@@ -10,13 +10,13 @@ extern "C" s32 sub_DllBattle_00063FA0(...);
 
 extern "C" void sub_DllBattle_00063FC8(Unk_sub_DllBattle_00063FC8_Arg0 *arg0) {
     arg0->m_152 = 0U;
-    sub_DllBattle_00063FA0(&arg0->m_11C, &arg0->m_116);
-    if (arg0->m_11C != 0) {
+    sub_DllBattle_00063FA0(&arg0->m_11c, &arg0->m_116);
+    if (arg0->m_11c != 0) {
         arg0->m_152 = (u8) (arg0->m_152 + 1);
     }
     arg0->m_122 = 1;
-    sub_DllBattle_00063FA0(&arg0->m_12A, &arg0->m_124);
-    if (arg0->m_12A != 0) {
+    sub_DllBattle_00063FA0(&arg0->m_12a, &arg0->m_124);
+    if (arg0->m_12a != 0) {
         arg0->m_152 = (u8) (arg0->m_152 + 1);
     }
     arg0->m_130 = 1;
@@ -24,10 +24,10 @@ extern "C" void sub_DllBattle_00063FC8(Unk_sub_DllBattle_00063FC8_Arg0 *arg0) {
     if (arg0->m_138 != 0) {
         arg0->m_152 = (u8) (arg0->m_152 + 1);
     }
-    arg0->m_13E = 1;
+    arg0->m_13e = 1;
     sub_DllBattle_00063FA0(&arg0->m_146, &arg0->m_140);
     if (arg0->m_146 != 0) {
         arg0->m_152 = (u8) (arg0->m_152 + 1);
     }
-    arg0->m_14C = 1;
+    arg0->m_14c = 1;
 }

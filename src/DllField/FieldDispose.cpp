@@ -27,7 +27,7 @@ bool f_DllField_00059658()
 u32 f_DllField_000596DC()
 {
     FieldDevice *dev = sub_003FE92C()->m_holder0C->m_dev48;
-    void *obj = f_DllField_0008C078(dev)->m_36C0;
-    f_DllField_00090648(obj, 0x21, dev->m_info164->m_0C);
+    void *obj = f_DllField_0008C078(dev)->m_36c0;
+    f_DllField_00090648(obj, 0x21, dev->m_info164->m_0c);
     return 0;
 }

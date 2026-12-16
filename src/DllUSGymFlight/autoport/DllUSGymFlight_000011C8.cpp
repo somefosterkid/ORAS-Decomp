@@ -10,6 +10,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" bool sub_DllUSGymFlight_000011C8(Unk_sub_DllUSGymFlight_000011C8_Arg0 *param_1)
 {
-  if (!(param_1->m_C8 < param_1->m_CC)) return 0; return 1;
+  if (!(param_1->m_c8 < param_1->m_cc)) return 0; return 1;
 }
 

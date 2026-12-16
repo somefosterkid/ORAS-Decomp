@@ -14,7 +14,7 @@ struct Unk_sub_DllGts_0000E7F8_Arg0 {
     u8 pad_0[4];
     Unk_sub_DllGts_0000E7F8_temp_r0_6 *m_4;
     Unk_sub_DllGts_0000E7F8_temp_r0_5 *m_8;
-    Unk_sub_DllGts_0000E7F8_temp_r0_4 *m_C;
+    Unk_sub_DllGts_0000E7F8_temp_r0_4 *m_c;
     Unk_sub_DllGts_0000E7F8_temp_r0_3 *m_10;
     Unk_sub_DllGts_0000E7F8_temp_r0_2 *m_14;
     Unk_sub_DllGts_0000E7F8_temp_r0 *m_18;

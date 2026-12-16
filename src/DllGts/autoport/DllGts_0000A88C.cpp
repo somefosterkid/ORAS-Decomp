@@ -18,18 +18,18 @@ extern "C" void sub_DllGts_0000A88C(Unk_sub_DllGts_0000A88C_Arg0 *param_1)
 {
   undefined4 uVar1;
   
-  sub_DllGts_000007C4(param_1->m_5C,param_1->m_58,0);
+  sub_DllGts_000007C4(param_1->m_5c,param_1->m_58,0);
   uVar1 = sub_DllGts_000007CC((u8 *)param_1);
-  sub_DllGts_000007D4(param_1->m_A0,uVar1);
+  sub_DllGts_000007D4(param_1->m_a0,uVar1);
   uVar1 = sub_DllGts_000007CC((u8 *)param_1);
-  sub_DllGts_00000914(param_1->m_A4,uVar1);
-  sub_DllGts_000007C4(param_1->m_5C,param_1->m_58,2);
-  sub_DllGts_000007C4(param_1->m_5C,param_1->m_58,1);
-  if (param_1->m_9C != 0) {
-    sub_DllGts_000007DC(param_1->m_9C,1);
+  sub_DllGts_00000914(param_1->m_a4,uVar1);
+  sub_DllGts_000007C4(param_1->m_5c,param_1->m_58,2);
+  sub_DllGts_000007C4(param_1->m_5c,param_1->m_58,1);
+  if (param_1->m_9c != 0) {
+    sub_DllGts_000007DC(param_1->m_9c,1);
   }
   sub_DllGts_0000091C(param_1->m_164,param_1->m_58,1);
-  param_1->m_8C = 1;
+  param_1->m_8c = 1;
   return;
 }
 

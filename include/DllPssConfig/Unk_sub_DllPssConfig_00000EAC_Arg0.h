@@ -11,9 +11,9 @@ struct Unk_sub_DllPssConfig_00000EAC_Arg0 {
     u8 m_4;
     u8 pad_5[3];
     Unk_sub_DllPssConfig_00000EAC_temp_r0 *m_8;
-    u8 m_C;
+    u8 m_c;
     u8 pad_D[31];
-    s32 m_2C;
+    s32 m_2c;
     Unk_sub_DllPssConfig_00000EAC_temp_r0_2 *m_30;
     u8 pad_34[60];
     s32 m_70;

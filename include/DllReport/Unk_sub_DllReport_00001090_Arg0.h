@@ -10,7 +10,7 @@ struct Unk_sub_DllReport_00001090_Arg0 {
     u8 pad_74[4];
     u32 m_78;
     u8 pad_7C[72];
-    u32 m_C4;
+    u32 m_c4;
 };
 
 #endif

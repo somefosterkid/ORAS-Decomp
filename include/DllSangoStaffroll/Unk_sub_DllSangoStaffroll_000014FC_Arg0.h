@@ -16,7 +16,7 @@ struct Unk_sub_DllSangoStaffroll_000014FC_Arg0 {
     u8 pad_18[28];
     Unk_sub_DllSangoStaffroll_000014FC_temp_r0_2 *m_34;
     u8 pad_38[104];
-    u8 m_A0;
+    u8 m_a0;
 };
 
 #endif

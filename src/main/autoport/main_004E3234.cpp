@@ -33,7 +33,7 @@ extern "C" undefined4 sub_main_004E3438(Unk_sub_main_004E3438_Arg0 *param_1)
   case 0x12:
   case 0x13:
   case 0x15:
-    if (param_1->m_4C != 0) {
+    if (param_1->m_4c != 0) {
       return 1;
     }
   }

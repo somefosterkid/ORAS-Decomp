@@ -13,9 +13,9 @@ struct Unk_sub_DllField_00070584_Arg0 {
     s32 m_24;
     u8 pad_28[32];
     Unk_sub_DllField_00070584_temp_r0 *m_48;
-    s32 m_4C;
+    s32 m_4c;
     u8 pad_50[12];
-    s32 m_5C;
+    s32 m_5c;
 };
 
 #endif

@@ -12,6 +12,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" bool sub_main_004CD258(Unk_sub_main_004CD258_Arg0 *param_1, uint param_2)
 {
-  return ((uint)*(byte *)(param_1->m_5C + (param_2 >> 3)) & 1 << (param_2 & 7)) != 0;
+  return ((uint)*(byte *)(param_1->m_5c + (param_2 >> 3)) & 1 << (param_2 & 7)) != 0;
 }
 

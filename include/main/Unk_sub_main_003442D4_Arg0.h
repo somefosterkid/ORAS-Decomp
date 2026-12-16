@@ -11,7 +11,7 @@ struct Unk_sub_main_003442D4_Arg0 {
     s32 m_20;
     Unk_sub_main_003442D4_temp_r0 *m_24;
     u8 pad_28[260];
-    Unk_sub_main_003442D4_temp_r0_2 *m_12C;
+    Unk_sub_main_003442D4_temp_r0_2 *m_12c;
 };
 
 #endif

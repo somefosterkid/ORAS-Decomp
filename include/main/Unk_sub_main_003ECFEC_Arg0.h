@@ -7,7 +7,7 @@
 
 struct Unk_sub_main_003ECFEC_Arg0 {
     u8 pad_0[572];
-    Unk_sub_main_003ECFEC_Arg0_23C *m_23C;
+    Unk_sub_main_003ECFEC_Arg0_23C *m_23c;
     u8 pad_240[4];
     s32 m_244;
 };

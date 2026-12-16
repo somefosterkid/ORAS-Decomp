@@ -14,7 +14,7 @@ extern "C" void sub_main_001ED14C(Unk_sub_main_001ED14C_Arg0 *arg0, s8 arg1) {
 
     temp_r0 = arg0->m_8;
     if (temp_r0 != 0) {
-        temp_r0->m_2E40 = arg1;
+        temp_r0->m_2e40 = arg1;
         return;
     }
     sub_main_0014EA9C(0, 0, 0);

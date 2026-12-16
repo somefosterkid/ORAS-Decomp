@@ -6,7 +6,7 @@
 
 struct Unk_f_DllPssMainMenu_00001A58_Arg0 {
     u8 pad_0[124];
-    u8 m_7C;
+    u8 m_7c;
 };
 
 #endif

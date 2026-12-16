@@ -10,7 +10,7 @@ struct Unk_sub_DllTownmap_00000BE0_Arg0 {
     Unk_sub_DllTownmap_00000BE0_Arg0_0 *m_0;
     Unk_sub_DllTownmap_00000BE0_Arg0_4 *m_4;
     u8 pad_8[20];
-    s32 m_1C;
+    s32 m_1c;
 };
 
 #endif

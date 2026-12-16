@@ -6,7 +6,7 @@
 
 struct Unk_f_DllUSPassage_00000364_Arg0_18 {
     u8 pad_0[29];
-    u8 m_1D;
+    u8 m_1d;
 };
 
 #endif

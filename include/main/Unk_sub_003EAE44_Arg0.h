@@ -10,7 +10,7 @@ struct Unk_sub_003EAE44_Arg0 {
     u16 m_24;
     u8 pad_26[2];
     u32 m_28;
-    u8 m_2C;
+    u8 m_2c;
 };
 
 #endif

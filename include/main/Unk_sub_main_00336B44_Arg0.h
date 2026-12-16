@@ -9,8 +9,8 @@ struct Unk_sub_main_00336B44_Arg0 {
     s32 m_10;
     f32 m_14;
     f32 m_18;
-    s8 m_1C;
-    s8 m_1D;
+    s8 m_1c;
+    s8 m_1d;
 };
 
 #endif

@@ -41,7 +41,7 @@ extern "C" Unk_sub_DllHeading_00003980_Arg0 *sub_DllHeading_00003980(Unk_sub_Dll
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
     }
-    if (arg0->m_1C != 0) {
+    if (arg0->m_1c != 0) {
         sub_DllHeading_000004F8();
         _ZdlPv();
     }
@@ -61,10 +61,10 @@ extern "C" Unk_sub_DllHeading_00003980_Arg0 *sub_DllHeading_00003980(Unk_sub_Dll
         temp_r0_2->m_0->m_4(temp_r0_2);
         arg0->m_8 = 0;
     }
-    temp_r0_3 = arg0->m_C;
+    temp_r0_3 = arg0->m_c;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
-        arg0->m_C = 0;
+        arg0->m_c = 0;
     }
     return arg0;
 }

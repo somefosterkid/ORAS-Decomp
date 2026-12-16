@@ -104,7 +104,7 @@ extern "C" s32 sub_main_0042CD78(void) {
     if (data_00681EA0.m_50 != 0) {
         var_r0 += 1;
     }
-    if (data_00686EA0.m_6C != 0) {
+    if (data_00686EA0.m_6c != 0) {
         var_r0 += 1;
     }
     return var_r0;

@@ -10,11 +10,11 @@ struct Unk_sub_00466C04_Arg0 {
     u8 pad_136[98];
     u16 m_198;
     u8 pad_19A[98];
-    u16 m_1FC;
+    u16 m_1fc;
     u8 pad_1FE[98];
     u16 m_260;
     u8 pad_262[98];
-    u16 m_2C4;
+    u16 m_2c4;
 };
 
 #endif

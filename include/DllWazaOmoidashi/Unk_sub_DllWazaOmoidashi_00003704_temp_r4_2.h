@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllWazaOmoidashi_00003704_temp_r4_2 {
     u8 pad_0[156];
-    s32 m_9C;
+    s32 m_9c;
 };
 
 #endif

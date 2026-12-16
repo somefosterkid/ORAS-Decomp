@@ -44,7 +44,7 @@ extern "C" void sub_0048AE58(void* a, void* b);
 class Unk_FieldDerivedA : public Unk_FieldHold20<101>, public Unk_FieldBase38, public Unk_FieldBase50 {
 public:
     virtual ~Unk_FieldDerivedA();
-    void* m_5C;
+    void* m_5c;
 };
 
 template <int N>

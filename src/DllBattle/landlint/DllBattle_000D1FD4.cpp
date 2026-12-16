@@ -21,8 +21,8 @@ extern "C" void sub_DllBattle_000D1FD4(s32 *arg0, Unk_sub_DllBattle_000D1FD4_Arg
     arg1->m_4 = sub_DllBattle_00001A38(*arg0, 1);
     arg1->m_6 = sub_DllBattle_00001A38(*arg0, 2);
     arg1->m_8 = sub_DllBattle_00001A38(*arg0, 3);
-    arg1->m_A = sub_DllBattle_00001A38(*arg0, 4);
-    arg1->m_C = sub_DllBattle_00001A38(*arg0, 5);
+    arg1->m_a = sub_DllBattle_00001A38(*arg0, 4);
+    arg1->m_c = sub_DllBattle_00001A38(*arg0, 5);
     if (temp_r6 != 0) {
         var_r1 = 1;
     } else {

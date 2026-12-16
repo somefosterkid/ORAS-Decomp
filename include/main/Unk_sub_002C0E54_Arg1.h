@@ -10,12 +10,12 @@ struct Unk_sub_002C0E54_Arg1 {
     u8 m_7;
     u8 m_8;
     u8 m_9;
-    u8 m_A;
-    u8 m_B;
-    u8 m_C;
-    u8 m_D;
-    u8 m_E;
-    u8 m_F;
+    u8 m_a;
+    u8 m_b;
+    u8 m_c;
+    u8 m_d;
+    u8 m_e;
+    u8 m_f;
 };
 
 #endif

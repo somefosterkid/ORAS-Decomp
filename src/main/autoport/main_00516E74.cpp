@@ -19,7 +19,7 @@ extern "C" void sub_main_0051707C(Unk_sub_main_0051707C_Arg0 *param_1)
   *(undefined4 *)(iVar1 + 0x40) = 0;
                     /* WARNING: Could not recover jumptable at 0x00516e98. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)**(undefined4 **)(param_1->m_4 + 0x14))(param_1->m_C);
+  (*(code *)**(undefined4 **)(param_1->m_4 + 0x14))(param_1->m_c);
   return;
 }
 

@@ -18,11 +18,11 @@ struct Unk_sub_DllBattle_00036604_Arg0 {
     Unk_sub_DllBattle_00036604_temp_r0_9 *m_50;
     Unk_sub_DllBattle_00036604_temp_r0_8 *m_54;
     Unk_sub_DllBattle_00036604_temp_r0_7 *m_58;
-    Unk_sub_DllBattle_00036604_temp_r0_6 *m_5C;
+    Unk_sub_DllBattle_00036604_temp_r0_6 *m_5c;
     Unk_sub_DllBattle_00036604_temp_r0_5 *m_60;
     Unk_sub_DllBattle_00036604_temp_r0_4 *m_64;
     Unk_sub_DllBattle_00036604_temp_r0_3 *m_68;
-    Unk_sub_DllBattle_00036604_temp_r0_2 *m_6C;
+    Unk_sub_DllBattle_00036604_temp_r0_2 *m_6c;
     Unk_sub_DllBattle_00036604_temp_r0 *m_70;
 };
 

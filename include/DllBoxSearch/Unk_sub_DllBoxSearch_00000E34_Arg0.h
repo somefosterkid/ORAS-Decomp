@@ -8,7 +8,7 @@
 struct Unk_sub_DllBoxSearch_00000E34_Arg0 {
     u8 pad_0[40];
     Unk_sub_DllBoxSearch_00000E34_Arg0_28 *m_28;
-    u8 m_2C;
+    u8 m_2c;
     u8 pad_2D[23];
     s32 m_44;
     s32 m_48;

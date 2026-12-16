@@ -26,7 +26,7 @@ extern "C" s32 sub_DllLangSelect_00001310(Unk_sub_DllLangSelect_00001310_Arg0 *a
     Unk_sub_DllLangSelect_00001310_temp_r5 *temp_r5;
 
     temp_r5 = arg0->m_18->m_4;
-    if ((sub_DllLangSelect_000002A0(temp_r5->m_4, 4) != 0) && (sub_DllLangSelect_000002A8(temp_r5->m_C, 0x20, 0) != 0) && (sub_DllLangSelect_000002A8(temp_r5->m_C, 0x40, 0) != 0)) {
+    if ((sub_DllLangSelect_000002A0(temp_r5->m_4, 4) != 0) && (sub_DllLangSelect_000002A8(temp_r5->m_c, 0x20, 0) != 0) && (sub_DllLangSelect_000002A8(temp_r5->m_c, 0x40, 0) != 0)) {
         sub_DllLangSelect_000001C8(0x60001, 0, -1, 0);
         arg0->m_0->m_4 = 1;
         temp_r0 = arg0->m_0;

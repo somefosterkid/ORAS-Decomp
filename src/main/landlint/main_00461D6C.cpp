@@ -17,13 +17,13 @@ extern "C" void sub_main_00461D6C(Unk_sub_main_00461D6C_Arg0 *arg0, s32 arg1, s8
     switch (arg1) {
     case 0:
         {
-        arg0->m_4->m_3D6 = arg2;
+        arg0->m_4->m_3d6 = arg2;
         return;
         }
         break;
     case 1:
         {
-        arg0->m_4->m_3D7 = arg2;
+        arg0->m_4->m_3d7 = arg2;
         return;
         }
         break;

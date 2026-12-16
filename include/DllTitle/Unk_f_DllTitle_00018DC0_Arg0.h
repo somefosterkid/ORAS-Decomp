@@ -11,9 +11,9 @@ struct Unk_f_DllTitle_00018DC0_Arg0 {
     u8 pad_C[12];
     u8 m_18;
     u8 pad_19[1];
-    u16 m_1A;
-    u16 m_1C;
-    u16 m_1E;
+    u16 m_1a;
+    u16 m_1c;
+    u16 m_1e;
     u16 m_20;
     u8 m_22;
     u8 m_23;

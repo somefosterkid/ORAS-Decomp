@@ -11,13 +11,13 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 extern "C" undefined4 sub_DllPorocCase_000095D0(Unk_sub_DllPorocCase_000095D0_Arg0 *param_1) {
-  switch(param_1->m_7C) {
+  switch(param_1->m_7c) {
   case 0:
   case 1:
   case 2:
   case 3:
   case 5:
-    switch(param_1->m_74->m_DD) {
+    switch(param_1->m_74->m_dd) {
     case 1:
       return 1;
     case 2:

@@ -10,7 +10,7 @@ struct Unk_DirtyFloats {
     u8 m_22[2];
     float m_24;
     float m_28;
-    float m_2C;
+    float m_2c;
     float m_30;
     float m_34;
     float m_38;

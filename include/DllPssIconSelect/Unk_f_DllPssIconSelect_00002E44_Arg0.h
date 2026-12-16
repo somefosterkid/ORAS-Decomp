@@ -12,7 +12,7 @@ struct Unk_f_DllPssIconSelect_00002E44_Arg0 {
     u8 m_14;
     u8 pad_15[3];
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
 };
 
 #endif

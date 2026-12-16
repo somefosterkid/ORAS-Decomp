@@ -8,9 +8,9 @@ struct Unk_sub_0047C1DC_Arg0 {
     u8 pad_0[4];
     u32 m_4;
     u16 m_8;
-    u8 m_A;
-    u8 m_B;
-    u32 m_C;
+    u8 m_a;
+    u8 m_b;
+    u32 m_c;
     u32 m_10;
     u32 m_14;
 };

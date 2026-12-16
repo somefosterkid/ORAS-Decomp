@@ -12,7 +12,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_main_00187D20(Unk_sub_main_00187D20_Arg0 *param_1, int param_2, int param_3)
 {
-  param_1->m_1C = param_2;
+  param_1->m_1c = param_2;
   param_1->m_20 = param_2 + param_3;
   return;
 }

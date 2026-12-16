@@ -6,7 +6,7 @@
 
 struct Unk_f_DllGameSync_00002CF8_Arg0 {
     u8 pad_0[225];
-    u8 m_E1;
+    u8 m_e1;
 };
 
 #endif

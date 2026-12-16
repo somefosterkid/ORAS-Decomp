@@ -10,7 +10,7 @@ struct Unk_sub_DllBattle_00057B54_Arg0 {
     s32 *m_0;
     u8 m_4;
     u8 pad_5[7];
-    s32 m_C;
+    s32 m_c;
     s32 m_10;
     Unk_sub_DllBattle_00057B54_temp_r0 *m_14;
     Unk_sub_DllBattle_00057B54_temp_r0_2 *m_18;

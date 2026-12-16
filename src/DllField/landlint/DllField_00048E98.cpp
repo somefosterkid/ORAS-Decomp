@@ -19,7 +19,7 @@ extern "C" s32 sub_DllField_00048E98(Unk_sub_DllField_00048E98_Arg0 *arg0) {
     s32 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = sub_DllField_000822C8(arg0->m_A);
+    temp_r5 = sub_DllField_000822C8(arg0->m_a);
     temp_r0 = sub_DllField_000821D8(arg0);
     if (temp_r5 & temp_r0) {
         var_r5 = 7;
@@ -29,6 +29,6 @@ extern "C" s32 sub_DllField_00048E98(Unk_sub_DllField_00048E98_Arg0 *arg0) {
         var_r5 = 4;
     }
     sub_DllField_00001F00(arg0->m_0, 0x19);
-    sub_DllField_00049C94(arg0, arg0->m_A, var_r5, 0, 0);
+    sub_DllField_00049C94(arg0, arg0->m_a, var_r5, 0, 0);
     return 1;
 }

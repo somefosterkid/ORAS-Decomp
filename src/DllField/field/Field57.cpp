@@ -13,7 +13,7 @@ void f_DllField_0007E630(void* o);
 // not matched (game keeps the zero in r1 and returns it): DllField:0x0005F054 f_DllField_0005F054
 u32 f_DllField_0005F054(void* self, u32* args)
 {
-    sub_003FE92C()->m_sys0C->m_mgr48->m_obj100->m_13A0.Clear();
+    sub_003FE92C()->m_sys0C->m_mgr48->m_obj100->m_13a0.Clear();
     return 0;
 }
 
@@ -39,7 +39,7 @@ u32 f_DllField_0005FAB0(void* self, u32* args)
 u32 f_DllField_0005F7F8(void* self, u32* args)
 {
     u16 v = args[1];
-    sub_0045A4C8(&sub_003FE92C()->m_sys0C->m_obj1C->m_big->m_19DDC, v);
+    sub_0045A4C8(&sub_003FE92C()->m_sys0C->m_obj1C->m_big->m_19ddc, v);
     return 0;
 }
 
@@ -82,14 +82,14 @@ u32 f_DllField_0005890C(Unk_F57Self48* self)
 void f_DllField_0006D594(Unk_F57Arr68* self, u32 idx, u32 a, u8 flag)
 {
     Unk_F57FlagB7* p = sub_004C9138(self->m_68[idx], a);
-    p->m_B7 = (p->m_B7 & 0xFE) | flag;
+    p->m_b7 = (p->m_b7 & 0xFE) | flag;
 }
 
 //! DllField:0x0007412C f_DllField_0007412C
 void f_DllField_0007412C(Unk_F57Arr98* self, u32 idx, u32 a, u8 flag)
 {
     Unk_F57FlagB7* p = sub_004C9138(self->m_98[idx].m_a, a);
-    p->m_B7 = (p->m_B7 & 0xFE) | flag;
+    p->m_b7 = (p->m_b7 & 0xFE) | flag;
 }
 
 //! DllField:0x000706AC f_DllField_000706AC
@@ -113,7 +113,7 @@ Unk_F57Ent* f_DllField_00068450(Unk_F57EntTable* self, u32 id)
     u32 n = id - 8;
     if (n <= 0xA4) {
         Unk_F57Ent* e = &self->m_ents[n];
-        if (e->m_3C)
+        if (e->m_3c)
             return e;
     }
     return 0;
@@ -129,7 +129,7 @@ void f_DllField_0007E790(Unk_F57Aim* self, const Unk_F57Vec3* v, u32 a, u32 b, f
         self->m_90 = 0;
     }
     self->m_78 = a;
-    self->m_7C = b;
+    self->m_7c = b;
     self->m_80 = c;
 }
 
@@ -150,7 +150,7 @@ u32 f_DllField_0005A4E8(void* self, Unk_F57Args* args)
 {
     u8 a = args->m_pair.m_a;
     u8 b = args->m_pair.m_b;
-    return sub_004EA6EC(&sub_003FE92C()->m_sys0C->m_obj1C->m_big->m_1FFF8, a, b);
+    return sub_004EA6EC(&sub_003FE92C()->m_sys0C->m_obj1C->m_big->m_1fff8, a, b);
 }
 
 // not matched (r4/r5 swapped): DllField:0x0005F5C8 f_DllField_0005F5C8
@@ -158,7 +158,7 @@ u32 f_DllField_0005F5C8(void* self, Unk_F57Args* args)
 {
     u16 a = args->m_pair.m_a;
     u16 b = args->m_pair.m_b;
-    sub_0045E424(&sub_003FE92C()->m_sys0C->m_obj1C->m_big->m_1BEB4, a, b);
+    sub_0045E424(&sub_003FE92C()->m_sys0C->m_obj1C->m_big->m_1beb4, a, b);
     return 0;
 }
 
@@ -189,7 +189,7 @@ u32 f_DllField_0005F514(Unk_F57Has44b* self)
 //! DllField:0x0005B2A0 f_DllField_0005B2A0
 s32 f_DllField_0005B2A0()
 {
-    return (s32)sub_004DC984(sub_003FE92C()->m_sys0C->m_mgr48->m_obj164->m_0C) / 18;
+    return (s32)sub_004DC984(sub_003FE92C()->m_sys0C->m_mgr48->m_obj164->m_0c) / 18;
 }
 
 void sub_003F65CC(void* a, void* b, u32 c);
@@ -224,7 +224,7 @@ u32 f_DllField_0005B1E8(void* self, u32* args)
     Unk_F57Holder1C* h = s2->m_obj1C;
     Unk_F57Mgr48* m = s2->m_mgr48;
     void* p = h->m_obj20;
-    void* q = m->m_obj164->m_0C;
+    void* q = m->m_obj164->m_0c;
     sub_003F65CC(p, q, 1);
     sub_003F6194(p, q, 1, 0);
     return 0;
@@ -234,9 +234,9 @@ u32 f_DllField_0005B1E8(void* self, u32* args)
 u32 f_DllField_0005FE6C(void* self, u32* args)
 {
     Unk_F57Mgr48* m = sub_003FE92C()->m_sys0C->m_mgr48;
-    Unk_F57Aa0* t = m->m_obj100->m_AA0;
-    sub_00484018(&t->m_1A4, 0);
-    sub_00483034(&t->m_1A4, t, m->m_obj100);
+    Unk_F57Aa0* t = m->m_obj100->m_aa0;
+    sub_00484018(&t->m_1a4, 0);
+    sub_00483034(&t->m_1a4, t, m->m_obj100);
     return 0;
 }
 
@@ -247,7 +247,7 @@ bool f_DllField_000600B8(void* self, u32* args)
     Unk_F57Secret* o = sub_003FE92C()->m_sys0C->m_mgr48->m_obj1A0;
     if (!o)
         sub_0011F074(0, 0, 0);
-    return f_DllUSSecretBase_00004F10(o->m_2C, v) != 0;
+    return f_DllUSSecretBase_00004F10(o->m_2c, v) != 0;
 }
 
 //! DllField:0x000622B4 f_DllField_000622B4
@@ -290,9 +290,9 @@ bool f_DllField_00070664(Unk_F57Has24b* self)
 void f_DllField_00069524(Unk_F57Arr98* self, u32 n)
 {
     Unk_F57FlagB7* p = sub_004C9138(self->m_98[0].m_a, 0);
-    u32 lo = p->m_B6 & 0xF;
-    u32 hi = p->m_B6 & 0xF0;
-    p->m_B6 = hi | (n * 3 + lo % 3);
+    u32 lo = p->m_b6 & 0xF;
+    u32 hi = p->m_b6 & 0xF0;
+    p->m_b6 = hi | (n * 3 + lo % 3);
 }
 
 void f_DllField_0001DD04(void* o, void* big, u32 a, u8 b, f32 c);
@@ -356,8 +356,8 @@ u32 f_DllField_0005C980(Unk_F57Self2C* self)
 {
     Unk_F57Vec3 v = { 0.0f, 0.0f, 0.0f };
     Unk_F57Holder1C* h = sub_003FE92C()->m_obj1C;
-    Unk_F57Obj2C* o = self->m_2C;
-    u8 id = o->m_1C;
+    Unk_F57Obj2C* o = self->m_2c;
+    u8 id = o->m_1c;
     sub_0048E8BC(o->m_10, id, &v);
     sub_0048E948(o->m_10, id, 0);
     sub_003FB710(h, 0x100);
@@ -396,7 +396,7 @@ u32 f_DllField_0005A880(void* self, u32* args)
         sub_0014EA9C(0, 0, 0);
     Unk_F36Sys* s = sub_003FE92C();
     Unk_F57Holder1C* h = s->m_sys0C->m_obj1C;
-    sub_0045170C(s->m_obj1C->m_big, a, &h->m_big->m_129A0);
+    sub_0045170C(s->m_obj1C->m_big, a, &h->m_big->m_129a0);
     return 0;
 }
 
@@ -405,7 +405,7 @@ u32 f_DllField_0005D340(void* self, u32* args)
 {
     u16 a = args[1];
     u16 b = args[2];
-    u32* p = &sub_003FE92C()->m_sys0C->m_obj1C->m_big->m_1BEB4;
+    u32* p = &sub_003FE92C()->m_sys0C->m_obj1C->m_big->m_1beb4;
     sub_0045E3A0(p);
     sub_0045E3B0(p, b, a);
     return 0;
@@ -419,7 +419,7 @@ u32 f_DllField_0005FD44(void* self, u32* args)
     Unk_F57Secret* o = sub_003FE92C()->m_sys0C->m_mgr48->m_obj1A0;
     if (!o)
         sub_0011F074(0, 0, 0);
-    f_DllUSSecretBase_00004B80(o->m_2C, a, b);
+    f_DllUSSecretBase_00004B80(o->m_2c, a, b);
     return 0;
 }
 
@@ -449,7 +449,7 @@ u32 f_DllField_00061BB0(void* self, u32* args)
     Unk_F57Secret* o = sub_003FE92C()->m_sys0C->m_mgr48->m_obj1A0;
     if (!o)
         sub_0011F074(0, 0, 0);
-    Unk_F57Rec* r = f_DllUSSecretBase_00004F10(o->m_2C, v);
+    Unk_F57Rec* r = f_DllUSSecretBase_00004F10(o->m_2c, v);
     if (r)
         return f_DllUSSecretBase_0000EB04(r->m_4);
     sub_0014EA9C(0, 0, 0);
@@ -476,7 +476,7 @@ bool f_DllField_00059AA4(void* self, u32* args)
     Unk_F36Sys* s = sub_003FE92C();
     Unk_F57Big* big0 = s->m_obj1C->m_big;
     Unk_F57Big* big1 = s->m_sys0C->m_obj1C->m_big;
-    u32* p = &big1->m_1FFF8;
+    u32* p = &big1->m_1fff8;
     u8 buf[0x28];
     if (sub_004EA704(p) == 0xFF)
         return false;

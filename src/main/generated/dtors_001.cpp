@@ -37,8 +37,8 @@ Unk_main_vtable_005DA510::Unk_main_vtable_005DA510() {}
 
 //! 0x002C20A0 24Unk_main_vtable_005DB034C1Ev
 Unk_main_vtable_005DB034::Unk_main_vtable_005DB034() {
-    this->m_C = 0;
-    this->m_E = 0;
+    this->m_c = 0;
+    this->m_e = 0;
 }
 
 //! 0x002E7068 24Unk_main_vtable_005DB43CC1Ev

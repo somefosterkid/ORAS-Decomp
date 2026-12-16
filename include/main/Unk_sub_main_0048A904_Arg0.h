@@ -9,11 +9,11 @@
 
 struct Unk_sub_main_0048A904_Arg0 {
     u8 pad_0[12];
-    Unk_sub_main_0048A904_temp_r0 *m_C;
+    Unk_sub_main_0048A904_temp_r0 *m_c;
     Unk_sub_main_0048A904_temp_r0_3 *m_10;
     Unk_sub_main_0048A904_temp_r0_2 *m_14;
     s32 m_18;
-    u8 m_1C;
+    u8 m_1c;
 };
 
 #endif

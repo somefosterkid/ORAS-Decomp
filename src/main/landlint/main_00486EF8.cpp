@@ -22,13 +22,13 @@ extern "C" void sub_main_00486EF8(Unk_sub_main_00486EF8_Arg0 *arg0) {
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);
         }
-        temp_r0_2 = arg0->m_C;
+        temp_r0_2 = arg0->m_c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);
         }
         sub_main_00139DA4(arg0->m_10);
         arg0->m_8 = 0;
-        arg0->m_C = 0;
+        arg0->m_c = 0;
         arg0->m_10 = 0;
     }
 }

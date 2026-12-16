@@ -6,11 +6,11 @@
 
 struct Unk_f_DllEshop_00000974_Arg0 {
     u8 pad_0[192];
-    u32 m_C0;
-    u32 m_C4;
-    u8 m_C8;
+    u32 m_c0;
+    u32 m_c4;
+    u8 m_c8;
     u8 pad_C9[27];
-    u8 m_E4;
+    u8 m_e4;
 };
 
 #endif

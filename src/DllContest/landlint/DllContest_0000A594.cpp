@@ -18,17 +18,17 @@ extern "C" s32 sub_DllContest_000004D0(...);
 extern "C" void sub_DllContest_0000A594(Unk_sub_DllContest_0000A594_Arg0 *arg0, s32 arg1, s32 arg2) {
     s32 temp_r0;
 
-    arg0->m_2B0 = arg1;
+    arg0->m_2b0 = arg1;
     if ((arg1 != 0) && (arg1 != 2)) {
 
     } else {
-        sub_DllContest_00000320(arg0->m_1C, 1);
-        sub_DllContest_00000328(arg0->m_1C, 1);
+        sub_DllContest_00000320(arg0->m_1c, 1);
+        sub_DllContest_00000328(arg0->m_1c, 1);
         if (arg2 != 0) {
             sub_DllContest_000004D0(arg0->m_18, 1, (u32) sub_DllContest_000004C8(arg0->m_18->m_8, 1));
         }
     }
-    temp_r0 = arg0->m_2B0;
+    temp_r0 = arg0->m_2b0;
     if ((temp_r0 != 1) && (temp_r0 != 2)) {
         return;
     }

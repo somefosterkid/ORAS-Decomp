@@ -14,7 +14,7 @@ extern "C" s32 sub_main_004D26B0(...);
 
 
 extern "C" s32 sub_main_004D2CB8(Unk_sub_main_004D2CB8_Arg0 *arg0, Unk_sub_main_004D2CB8_Arg1 *arg1) {
-    if ((sub_main_004D26B0(arg0->m_C) == arg1->m_4) && (sub_main_004D22F0(arg0->m_C) == arg1->m_0) && (sub_main_004D1A00(arg0->m_C, &arg1->m_6) != 0)) {
+    if ((sub_main_004D26B0(arg0->m_c) == arg1->m_4) && (sub_main_004D22F0(arg0->m_c) == arg1->m_0) && (sub_main_004D1A00(arg0->m_c, &arg1->m_6) != 0)) {
         return 1;
     }
     return 0;

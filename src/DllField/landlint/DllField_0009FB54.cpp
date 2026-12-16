@@ -22,13 +22,13 @@ extern "C" void sub_DllField_0009FB54(Unk_sub_DllField_0009FB54_Arg0 *arg0) {
         return;
     }
     sub_DllField_00001AC8(arg0->m_4, 0);
-    sub_DllField_00004688(arg0->m_AFC, arg0->m_4);
-    temp_r0 = arg0->m_C;
+    sub_DllField_00004688(arg0->m_afc, arg0->m_4);
+    temp_r0 = arg0->m_c;
     arg0->m_4 = 0;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
     }
-    arg0->m_C = 0;
+    arg0->m_c = 0;
     arg0->m_0 = 1U;
-    arg0->m_AA4 = (s32) arg0->m_AA0;
+    arg0->m_aa4 = (s32) arg0->m_aa0;
 }

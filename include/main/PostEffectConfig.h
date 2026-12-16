@@ -11,7 +11,7 @@ struct PostEffectConfig {
     u32 m_04;
     u8 m_08;
     u8 m_pad9[3];
-    u32 m_0C;
+    u32 m_0c;
     u32 m_10;
 
     void Reset();

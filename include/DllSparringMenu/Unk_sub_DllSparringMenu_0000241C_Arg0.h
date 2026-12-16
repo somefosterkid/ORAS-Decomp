@@ -12,12 +12,12 @@
 struct Unk_sub_DllSparringMenu_0000241C_Arg0 {
     u8 pad_0[8];
     Unk_sub_DllSparringMenu_0000241C_temp_r0_4 *m_8;
-    Unk_sub_DllSparringMenu_0000241C_temp_r0_3 *m_C;
+    Unk_sub_DllSparringMenu_0000241C_temp_r0_3 *m_c;
     Unk_sub_DllSparringMenu_0000241C_temp_r0_2 *m_10;
     Unk_sub_DllSparringMenu_0000241C_temp_r0 *m_14;
     u8 pad_18[16];
     Unk_sub_DllSparringMenu_0000241C_Arg0_28 *m_28;
-    u8 m_2C;
+    u8 m_2c;
 };
 
 #endif

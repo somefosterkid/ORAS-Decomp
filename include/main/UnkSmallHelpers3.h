@@ -12,7 +12,7 @@ extern Unk_Table20 data_00580400[];
 
 struct Unk_Table16 {
     u8 unk_0[12];
-    u32 m_C;
+    u32 m_c;
 };
 extern Unk_Table16 data_0057C21C[];
 
@@ -23,17 +23,17 @@ struct Unk_Owner10 {
 
 struct Unk_Owner5C {
     u8 unk_0[0x5C];
-    void* m_5C;
+    void* m_5c;
 };
 
 struct Unk_Flags3C {
     u8 unk_0[0x3C];
-    u32 m_3C;
+    u32 m_3c;
 };
 
 struct Unk_Pane {
     u8 unk_0[0xB7];
-    u8 m_B7;
+    u8 m_b7;
 };
 struct Unk_Owner10b {
     u8 unk_0[0x10];

@@ -16,7 +16,7 @@ extern "C" void sub_main_004C4A7C(Unk_sub_main_004C4A7C_Arg0 *param_1, undefined
   iVar1 = (**(code **)((param_1->m_4->m_0 + 68)))(param_1->m_4,param_3);
   if ((iVar1 == 0) &&
      ((iVar1 = (**(code **)((param_1->m_8->m_0 + 68)))(param_1->m_8,param_3),
-      iVar1 != 0 || (param_1->m_C == '\0')))) {
+      iVar1 != 0 || (param_1->m_c == '\0')))) {
                     /* WARNING: Could not recover jumptable at 0x004c4900. Too many branches */
                     /* WARNING: Treating indirect jump as call */
     (**(code **)((param_1->m_8->m_0 + 64)))(param_1->m_8,param_2,param_3);

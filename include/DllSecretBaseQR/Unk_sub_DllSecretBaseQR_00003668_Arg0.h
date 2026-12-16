@@ -9,7 +9,7 @@ struct Unk_sub_DllSecretBaseQR_00003668_Arg0 {
     u8 pad_0[516];
     Unk_sub_DllSecretBaseQR_00003668_temp_r0 *m_204;
     s32 m_208;
-    s32 m_20C;
+    s32 m_20c;
 };
 
 #endif

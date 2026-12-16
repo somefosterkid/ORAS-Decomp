@@ -12,17 +12,17 @@ bool sub_0033CB08(Unk_Owner10* p, u32 i) {
 
 //! code.bin:0x0033C7B0 sub_0033C7B0
 void sub_0033C7B0(Unk_Owner5C* p, u32 i, u32 a) {
-    u32 v = data_0057C21C[i].m_C;
-    if (v != 0xFFFF) sub_00361A10(p->m_5C, 0, v, a);
+    u32 v = data_0057C21C[i].m_c;
+    if (v != 0xFFFF) sub_00361A10(p->m_5c, 0, v, a);
 }
 
-// 0x00337A60 left: the game loads m_3C first (8-10 words off in 5 forms)
+// 0x00337A60 left: the game loads m_3c first (8-10 words off in 5 forms)
 
 //! code.bin:0x003471BC sub_003471BC
 void sub_003471BC(Unk_Owner10b* p, u32 flag) {
     if (p->m_10) {
         Unk_Pane* pane = sub_004C9138(p->m_10, 0);
-        pane->m_B7 = (pane->m_B7 & 0xFE) | flag;
+        pane->m_b7 = (pane->m_b7 & 0xFE) | flag;
     }
 }
 

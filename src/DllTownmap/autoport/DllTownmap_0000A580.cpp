@@ -10,6 +10,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" bool sub_DllTownmap_0000A580(Unk_sub_DllTownmap_0000A580_Arg0 *param_1)
 {
-  if (!(param_1->m_B4 != 0x3f800000)) return 0; return 1;
+  if (!(param_1->m_b4 != 0x3f800000)) return 0; return 1;
 }
 

@@ -15,9 +15,9 @@ extern "C" undefined4 sub_main_00231B18(undefined4 param_1, Unk_sub_main_00231B1
   Unk_sub_main_00231B18_iVar2 *iVar2;
   
   iVar2 = (Unk_sub_main_00231B18_iVar2 *)sub_main_0018E400(param_3);
-  if ((iVar2->m_A4 != 0) && (param_2->m_88 == '\0')) {
+  if ((iVar2->m_a4 != 0) && (param_2->m_88 == '\0')) {
     if (param_3 == (Unk_main_vtable_005D66D0 *)0xa || param_3 == (Unk_main_vtable_005D66D0 *)0x2) {
-      uVar1 = param_2->m_3C;
+      uVar1 = param_2->m_3c;
       if (param_4 == 0) {
         if (((uVar1 & 0xf) == 3) && ((uVar1 & 0x10) != 0)) {
           return 9;
@@ -28,7 +28,7 @@ extern "C" undefined4 sub_main_00231B18(undefined4 param_1, Unk_sub_main_00231B1
       }
     }
     else {
-      uVar1 = param_2->m_3C & 0xf;
+      uVar1 = param_2->m_3c & 0xf;
       if (uVar1 == 2 || uVar1 == 5) {
         return 2;
       }

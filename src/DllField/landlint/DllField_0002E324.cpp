@@ -23,14 +23,14 @@ extern "C" void sub_DllField_0002E324(Unk_sub_DllField_0002E324_Arg0 *arg0) {
     Unk_sub_DllField_0002E324_temp_r0_2 *temp_r0_2;
     Unk_sub_DllField_0002E324_temp_r0_3 *temp_r0_3;
 
-    temp_r0 = arg0->m_3C;
+    temp_r0 = arg0->m_3c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
-        arg0->m_3C = 0;
+        arg0->m_3c = 0;
     }
     sub_DllField_00001AF8(&arg0->m_40);
     sub_DllField_00001AF8(&arg0->m_50);
-    sub_DllField_00001AF8(&arg0->m_6C);
+    sub_DllField_00001AF8(&arg0->m_6c);
     if (arg0->m_18 != 0) {
         sub_DllField_00001B00();
         _ZdlPv();

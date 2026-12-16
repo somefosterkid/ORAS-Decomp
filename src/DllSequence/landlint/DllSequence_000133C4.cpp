@@ -31,23 +31,23 @@ extern "C" void sub_DllSequence_000133C4(Unk_sub_DllSequence_000133C4_Arg0 *arg0
         var_r0 = sub_DllSequence_00000250(var_r0, arg0->m_4, arg1, 1);
     }
     arg0->m_14 = var_r0;
-    arg0->m_C->m_280 = 0x98;
-    arg0->m_C->m_284 = 0x69;
-    arg0->m_C->m_2F8 = 0x15;
-    if (sub_DllSequence_00000B60(arg0->m_C->m_27C, 0x98) == 0) {
-        sub_DllSequence_00000B68(arg0->m_C->m_27C, arg0->m_4, 0x98, arg3);
-        arg0->m_C->m_288 = 1;
+    arg0->m_c->m_280 = 0x98;
+    arg0->m_c->m_284 = 0x69;
+    arg0->m_c->m_2f8 = 0x15;
+    if (sub_DllSequence_00000B60(arg0->m_c->m_27c, 0x98) == 0) {
+        sub_DllSequence_00000B68(arg0->m_c->m_27c, arg0->m_4, 0x98, arg3);
+        arg0->m_c->m_288 = 1;
     }
-    if (sub_DllSequence_00000B60(arg0->m_C->m_27C, 0x69) == 0) {
-        sub_DllSequence_00000B68(arg0->m_C->m_27C, arg0->m_4, 0x69, arg3);
-        arg0->m_C->m_289 = 1;
+    if (sub_DllSequence_00000B60(arg0->m_c->m_27c, 0x69) == 0) {
+        sub_DllSequence_00000B68(arg0->m_c->m_27c, arg0->m_4, 0x69, arg3);
+        arg0->m_c->m_289 = 1;
     }
-    if (sub_DllSequence_00000B60(arg0->m_C->m_27C, 0x15) == 0) {
-        sub_DllSequence_00000B68(arg0->m_C->m_27C, arg0->m_4, 0x15, arg3);
-        arg0->m_C->m_2FC = 1;
+    if (sub_DllSequence_00000B60(arg0->m_c->m_27c, 0x15) == 0) {
+        sub_DllSequence_00000B68(arg0->m_c->m_27c, arg0->m_4, 0x15, arg3);
+        arg0->m_c->m_2fc = 1;
     }
     sub_DllSequence_00013548(arg0, arg2);
-    arg0->m_C->m_2F0 = arg2;
+    arg0->m_c->m_2f0 = arg2;
     temp_r0 = sub_DllSequence_00000B70(arg0->m_10, arg0->m_14, arg2, arg0);
     temp_r0_c = temp_r0;
     sub_DllSequence_00000B78(temp_r0_c, arg4, 1);

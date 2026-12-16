@@ -23,7 +23,7 @@ struct Unk_DllField_Clear14_18 {
 struct Unk_DllField_Clear18_1C {
     u8 unk_0[0x18];
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
     void f_DllField_0000D5BC(u32 arg);
 };
 

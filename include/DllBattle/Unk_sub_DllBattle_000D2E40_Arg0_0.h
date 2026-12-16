@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllBattle_000D2E40_Arg0_0 {
     u8 pad_0[124];
-    s32 (*m_7C)(u8 *);
+    s32 (*m_7c)(u8 *);
 };
 
 #endif

@@ -17,15 +17,15 @@ extern "C" s32 sub_main_0018CA80(...);
 extern "C" void sub_main_0033662C(Unk_sub_main_0033662C_Arg0 *arg0) {
     s32 (*temp_r3)(u8 *, s32, s32);
 
-    if (arg0->m_1A4 != 0) {
+    if (arg0->m_1a4 != 0) {
         sub_main_0018CA80();
-        sub_main_0018CA18(arg0->m_1A4);
-        temp_r3 = arg0->m_19C;
-        arg0->m_1A4 = 0;
+        sub_main_0018CA18(arg0->m_1a4);
+        temp_r3 = arg0->m_19c;
+        arg0->m_1a4 = 0;
         arg0->m_130 = 0;
         arg0->m_131 = 0;
         if (temp_r3 != 0) {
-            temp_r3((u8 *)arg0, 0, arg0->m_1A0);
+            temp_r3((u8 *)arg0, 0, arg0->m_1a0);
         }
         if (arg0->m_132 != 0) {
             arg0->m_132 = 0U;

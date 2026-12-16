@@ -22,7 +22,7 @@ struct Unk_Fishing_Event {
 
 struct Unk_Fishing_Cursor {
     u8 m_00[0x0C];
-    u32 m_0C;
+    u32 m_0c;
 };
 
 struct Unk_Fishing_Item {
@@ -46,29 +46,29 @@ struct Unk_DllFieldEventFishing_vtable_00002198 : Unk_main_vtable_005D47C0 {
     void Finalize();  // DllFieldEventFishing:000012D8
 
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
     Unk_Fishing_Event* m_20;
     Unk_Fishing_Owner* m_24;
     u32 m_28;
-    u32 m_2C;
+    u32 m_2c;
     u32 m_30;
     u32 m_34;
     Unk_Fishing_Cursor* m_38;
-    u32 m_3C;
+    u32 m_3c;
     u8 m_40;
     u32 m_44;
     u8 m_48[0x50 - 0x48];
     void* m_50;
     u32 m_54;
     u32 m_58;
-    Unk_main_vtable_005DE60C* m_5C;
+    Unk_main_vtable_005DE60C* m_5c;
     Unk_main_vtable_005DE60C* m_60;
     void* m_64[24];
-    void* m_C4;
-    u32 m_C8;
-    void* m_CC;
-    u8 m_D0[0xDC - 0xD0];
-    u32 m_DC;
+    void* m_c4;
+    u32 m_c8;
+    void* m_cc;
+    u8 m_d0[0xDC - 0xD0];
+    u32 m_dc;
 };
 
 #endif

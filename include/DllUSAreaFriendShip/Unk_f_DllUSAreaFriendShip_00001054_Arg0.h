@@ -6,7 +6,7 @@
 
 struct Unk_f_DllUSAreaFriendShip_00001054_Arg0 {
     u8 pad_0[12];
-    u32 m_C;
+    u32 m_c;
 };
 
 #endif

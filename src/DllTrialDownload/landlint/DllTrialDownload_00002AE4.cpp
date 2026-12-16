@@ -43,31 +43,31 @@ extern "C" s32 sub_DllTrialDownload_00002AE4(Unk_sub_DllTrialDownload_00002AE4_A
         temp_r0_2->m_0->m_18(temp_r0_2);
         arg0->m_40 = 0;
     }
-    temp_r0_3 = arg0->m_B4;
+    temp_r0_3 = arg0->m_b4;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
-        arg0->m_B4 = 0;
+        arg0->m_b4 = 0;
     }
-    temp_r0_4 = arg0->m_D0;
+    temp_r0_4 = arg0->m_d0;
     if (temp_r0_4 != 0) {
         temp_r0_4->m_0->m_4(temp_r0_4);
-        arg0->m_D0 = 0;
+        arg0->m_d0 = 0;
     }
-    if (arg0->m_BC != 0) {
+    if (arg0->m_bc != 0) {
         sub_DllTrialDownload_00000358();
-        arg0->m_BC = 0;
+        arg0->m_bc = 0;
     }
-    if (arg0->m_C0 != 0) {
+    if (arg0->m_c0 != 0) {
         sub_DllTrialDownload_00000358();
-        arg0->m_C0 = 0;
+        arg0->m_c0 = 0;
     }
-    if (arg0->m_D4 != 0) {
+    if (arg0->m_d4 != 0) {
         sub_DllTrialDownload_00000358();
-        arg0->m_D4 = 0;
+        arg0->m_d4 = 0;
     }
-    if (arg0->m_C8 != 0) {
+    if (arg0->m_c8 != 0) {
         sub_DllTrialDownload_00000358();
-        arg0->m_C8 = 0;
+        arg0->m_c8 = 0;
     }
     sub_DllTrialDownload_00000360(&arg0->m_28);
     if (arg0->m_48->m_0 == 0) {

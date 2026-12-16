@@ -10,7 +10,7 @@ void f_DllBattle_0004F038(u32 a, u32 b, u32 c, u32 d, u32 e);
 
 //! DllBattle:0x000A19FC f_DllBattle_000A19FC
 void f_DllBattle_000A19FC(Btl_RenderOwner* o, u8 flag) {
-    gfl::grp::RenderTargetController* c = o->m_E8;
+    gfl::grp::RenderTargetController* c = o->m_e8;
     if (c) {
         c->SetFlag05(flag);
         f_DllBattle_0005BB9C(flag);
@@ -19,7 +19,7 @@ void f_DllBattle_000A19FC(Btl_RenderOwner* o, u8 flag) {
 
 //! DllBattle:0x000A2638 f_DllBattle_000A2638
 void f_DllBattle_000A2638(Btl_RenderOwner* o, u8 flag) {
-    gfl::grp::RenderTargetController* c = o->m_DC;
+    gfl::grp::RenderTargetController* c = o->m_dc;
     if (c) {
         c->SetFlag05(flag);
         f_DllBattle_0005BB9C(flag);
@@ -37,7 +37,7 @@ void f_DllBattle_000A2FF0(Btl_RenderOwner* o, u8 flag) {
 
 //! DllBattle:0x000A4C38 f_DllBattle_000A4C38
 void f_DllBattle_000A4C38(Btl_RenderOwner* o, u8 flag) {
-    gfl::grp::RenderTargetController* c = o->m_E0;
+    gfl::grp::RenderTargetController* c = o->m_e0;
     if (c) {
         c->SetFlag05(flag);
         f_DllBattle_0005BB9C(flag);
@@ -46,7 +46,7 @@ void f_DllBattle_000A4C38(Btl_RenderOwner* o, u8 flag) {
 
 //! DllBattle:0x000A3ED8 f_DllBattle_000A3ED8
 void f_DllBattle_000A3ED8(Btl_RenderOwner* o, u8 flag) {
-    gfl::grp::RenderTargetController* c = o->m_E0;
+    gfl::grp::RenderTargetController* c = o->m_e0;
     if (c) {
         c->SetFlag05(flag);
         f_DllBattle_0005BB9C(0);

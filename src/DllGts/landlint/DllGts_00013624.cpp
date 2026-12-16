@@ -19,19 +19,19 @@ extern "C" void sub_DllGts_00013624(Unk_sub_DllGts_00013624_Arg0 *arg0, s32 arg1
     switch (arg1) {                                 /* irregular */
     case 0x41:
     case 0x7F:
-        arg0->m_BC = 2;
-        sub_DllGts_0000070C(arg0->m_C4, 1);
-        sub_DllGts_00000734(arg0->m_C4, sub_DllGts_000002A4(arg0, 1), data_DllGts_0001D574.m_8);
+        arg0->m_bc = 2;
+        sub_DllGts_0000070C(arg0->m_c4, 1);
+        sub_DllGts_00000734(arg0->m_c4, sub_DllGts_000002A4(arg0, 1), data_DllGts_0001D574.m_8);
         return;
     case 0x40:
-        arg0->m_BC = 1;
-        sub_DllGts_0000070C(arg0->m_C4, 1);
-        sub_DllGts_00000734(arg0->m_C4, sub_DllGts_000002A4(arg0, 1), data_DllGts_0001D574.m_4);
+        arg0->m_bc = 1;
+        sub_DllGts_0000070C(arg0->m_c4, 1);
+        sub_DllGts_00000734(arg0->m_c4, sub_DllGts_000002A4(arg0, 1), data_DllGts_0001D574.m_4);
         return;
     case 0x3F:
-        arg0->m_BC = 0;
-        sub_DllGts_0000070C(arg0->m_C4, 1);
-        sub_DllGts_00000734(arg0->m_C4, sub_DllGts_000002A4(arg0, 1), data_DllGts_0001D574.m_0);
+        arg0->m_bc = 0;
+        sub_DllGts_0000070C(arg0->m_c4, 1);
+        sub_DllGts_00000734(arg0->m_c4, sub_DllGts_000002A4(arg0, 1), data_DllGts_0001D574.m_0);
         return;
     }
 }

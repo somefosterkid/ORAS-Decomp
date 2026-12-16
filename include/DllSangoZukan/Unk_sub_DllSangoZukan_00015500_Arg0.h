@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllSangoZukan_00015500_Arg0 {
     u8 pad_0[240];
-    u8 m_F0;
+    u8 m_f0;
 };
 
 #endif

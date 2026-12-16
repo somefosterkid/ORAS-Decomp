@@ -28,12 +28,12 @@ struct Unk_Scaled10 {
 
 struct Unk_StopOwner {
     u8 unk_0[0x9C];
-    void* m_9C;
+    void* m_9c;
 };
 
 struct Unk_Linked5C {
     u8 unk_0[0x5C];
-    void* m_5C;
+    void* m_5c;
     u8 unk_60[8];
     u8 m_68;
 };
@@ -63,6 +63,6 @@ struct Unk_Slots44Body {
     u8 unk_6[2];
     u8 m_8;
     u8 unk_9[0x13];
-    u32 m_1C;
+    u32 m_1c;
 };
 #endif

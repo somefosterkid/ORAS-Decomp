@@ -6,7 +6,7 @@
 
 struct Unk_f_DllGift_00004504_Arg0 {
     u8 pad_0[1084];
-    u32 m_43C;
+    u32 m_43c;
 };
 
 #endif

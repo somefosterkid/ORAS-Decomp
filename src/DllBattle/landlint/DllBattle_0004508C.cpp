@@ -17,14 +17,14 @@ extern "C" s32 sub_DllBattle_00001238(...);
 extern "C" void sub_DllBattle_0004508C(Unk_sub_DllBattle_0004508C_Arg0 *arg0, s32 arg1) {
     s32 var_r0;
 
-    if (arg0->m_84C != 0) {
+    if (arg0->m_84c != 0) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
-    var_r0 = sub_DllBattle_000001E8(0x14, arg0->m_1C);
+    var_r0 = sub_DllBattle_000001E8(0x14, arg0->m_1c);
     if (var_r0 != 0) {
-        var_r0 = sub_DllBattle_00001230(var_r0, arg0->m_1C, arg0->m_2B8);
+        var_r0 = sub_DllBattle_00001230(var_r0, arg0->m_1c, arg0->m_2b8);
     }
-    arg0->m_84C = var_r0;
+    arg0->m_84c = var_r0;
     if (arg1 != 0) {
         sub_DllBattle_00001238(var_r0, 2, 1);
         return;

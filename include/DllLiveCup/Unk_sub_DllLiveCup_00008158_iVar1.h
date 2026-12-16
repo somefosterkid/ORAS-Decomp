@@ -6,10 +6,10 @@
 
 struct Unk_sub_DllLiveCup_00008158_iVar1 {
     u8 pad_0[92];
-    u32 m_5C;
+    u32 m_5c;
     u8 pad_60[84];
-    u32 m_B4;
-    u8 m_B8;
+    u32 m_b4;
+    u8 m_b8;
 };
 
 #endif

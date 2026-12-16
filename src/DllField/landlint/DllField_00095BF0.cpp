@@ -20,7 +20,7 @@ extern "C" s32 sub_DllField_00095BF0(s32 arg0, Unk_sub_DllField_00095BF0_Arg1 *a
 
     temp_r6 = (u16) arg1->m_4;
     temp_r4 = (u16) arg1->m_8;
-    temp_r5 = (u16) arg1->m_C;
-    sub_DllField_00003770(((Unk_sub_DllField_00095BF0_Ret1 *)sub_DllField_00001048())->m_C->m_64, temp_r6, temp_r4, temp_r5);
+    temp_r5 = (u16) arg1->m_c;
+    sub_DllField_00003770(((Unk_sub_DllField_00095BF0_Ret1 *)sub_DllField_00001048())->m_c->m_64, temp_r6, temp_r4, temp_r5);
     return 0;
 }

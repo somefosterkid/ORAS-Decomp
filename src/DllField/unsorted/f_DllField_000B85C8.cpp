@@ -10,9 +10,9 @@
 //! DllField:0x000B85C8 f_DllField_000B85C8
 void Unk_DllField_000B85C8::f_DllField_000B85C8() {
     if (m_20 != 0) {
-        m_20->Unk_10(m_1C);
+        m_20->Unk_10(m_1c);
     }
-    if (m_5C != 0) {
-        m_5C->Unk_10(m_1C);
+    if (m_5c != 0) {
+        m_5c->Unk_10(m_1c);
     }
 }

@@ -8,9 +8,9 @@ struct Unk_sub_DllContest_0000085C_Arg0 {
     u8 pad_0[52];
     f32 m_34;
     f32 m_38;
-    f32 m_3C;
+    f32 m_3c;
     u8 pad_40[12];
-    s8 m_4C;
+    s8 m_4c;
 };
 
 #endif

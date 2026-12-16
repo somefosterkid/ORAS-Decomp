@@ -13,7 +13,7 @@ extern "C" void sub_main_003610A0(Unk_sub_main_003610A0_Arg0 *param_1, undefined
 {
   param_1->m_4 = param_2;
   param_1->m_8 = param_3;
-  param_1->m_C = param_4;
+  param_1->m_c = param_4;
   param_1->m_10 = param_5;
   return;
 }

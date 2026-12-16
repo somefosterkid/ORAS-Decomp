@@ -9,7 +9,7 @@ struct Unk_sub_DllBattleVideoPlayer_0000D7AC_temp_r4 {
     u8 pad_0[4];
     s32 m_4;
     s32 m_8;
-    u8 m_C;
+    u8 m_c;
     u8 pad_D[3];
     s32 m_10;
     u8 pad_14[4];

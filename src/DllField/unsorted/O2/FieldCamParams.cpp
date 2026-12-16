@@ -7,8 +7,8 @@ extern void sub_003C18BC(Unk_FieldCamParams* self, f32 v);
 
 //! DllField:0x00038B30 f_DllField_00038B30
 void Unk_FieldCamParams::f_DllField_00038B30(f32 v) {
-    m_1DC = v;
-    if (m_1D8) {
+    m_1dc = v;
+    if (m_1d8) {
         sub_003C18BC(this, v);
     }
 }

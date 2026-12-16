@@ -6,7 +6,7 @@
 
 struct Unk_f_DllBattleHouseConnect_00000AE4_Arg0 {
     u8 pad_0[185];
-    u8 m_B9;
+    u8 m_b9;
 };
 
 #endif

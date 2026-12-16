@@ -11,9 +11,9 @@ extern "C" void sub_DllDendouDemo_00002454(Unk_sub_DllDendouDemo_00002454_Arg0 *
     arg0->m_0 = 0.0f;
     arg0->m_4 = 0.0f;
     arg0->m_8 = 0.0f;
-    arg0->m_C = 0.0f;
+    arg0->m_c = 0.0f;
     arg0->m_10 = 0.0f;
     arg0->m_14 = 0.0f;
     arg0->m_18 = 0.0f;
-    arg0->m_1C = 0.0f;
+    arg0->m_1c = 0.0f;
 }

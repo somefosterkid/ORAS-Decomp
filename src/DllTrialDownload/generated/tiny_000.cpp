@@ -53,31 +53,31 @@ void f_DllTrialDownload_000012F8(u8 *a0)
 //! DllTrialDownload:0x00001CE4 f_DllTrialDownload_00001CE4
 u32 f_DllTrialDownload_00001CE4(Unk_f_DllTrialDownload_00001CE4_Arg0 *a0)
 {
-    return (a0->m_A0 == 2 ? a0->m_B8 : 5);
+    return (a0->m_a0 == 2 ? a0->m_b8 : 5);
 }
 
 //! DllTrialDownload:0x00002824 f_DllTrialDownload_00002824
 u32 f_DllTrialDownload_00002824(Unk_f_DllTrialDownload_00002824_Arg0 *a0)
 {
-    if (a0->m_A8 == 0) {
-        a0->m_A1 = (u8)8;
-        a0->m_A2 = (u8)6;
-        a0->m_A3 = (u8)8;
+    if (a0->m_a8 == 0) {
+        a0->m_a1 = (u8)8;
+        a0->m_a2 = (u8)6;
+        a0->m_a3 = (u8)8;
         return 0xC;
     }
-    if (a0->m_A8 == 1) {
-        a0->m_B8 = (u8)6;
+    if (a0->m_a8 == 1) {
+        a0->m_b8 = (u8)6;
         a0->m_74 = 0;
         return 5;
     }
-    return (a0->m_A8 == 2 ? 6 : 7);
+    return (a0->m_a8 == 2 ? 6 : 7);
 }
 
 //! DllTrialDownload:0x00002918 f_DllTrialDownload_00002918
 u32 f_DllTrialDownload_00002918(Unk_f_DllTrialDownload_00002918_Arg0 *a0)
 {
-    a0->m_AC = 1;
-    a0->m_B0 = (u8)3;
+    a0->m_ac = 1;
+    a0->m_b0 = (u8)3;
     return 0xD;
 }
 
@@ -85,7 +85,7 @@ u32 f_DllTrialDownload_00002918(Unk_f_DllTrialDownload_00002918_Arg0 *a0)
 u32 f_DllTrialDownload_00002DDC(Unk_f_DllTrialDownload_00002DDC_Arg0 *a0)
 {
     f_DllTrialDownload_000003B8((u32)2, (u32)0, (u32)8, (u32)0);
-    a0->m_5C = (u8)1;
+    a0->m_5c = (u8)1;
     return 0xF;
 }
 

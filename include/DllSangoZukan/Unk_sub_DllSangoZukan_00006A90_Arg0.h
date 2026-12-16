@@ -9,7 +9,7 @@ struct Unk_sub_DllSangoZukan_00006A90_Arg0 {
     u8 pad_0[4];
     u8 m_4;
     u8 pad_5[3567];
-    Unk_sub_DllSangoZukan_00006A90_temp_r0 *m_DF4;
+    Unk_sub_DllSangoZukan_00006A90_temp_r0 *m_df4;
 };
 
 #endif

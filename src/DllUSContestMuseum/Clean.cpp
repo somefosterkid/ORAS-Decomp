@@ -15,10 +15,10 @@ void Unk_DllUSContestMuseum_vtable_000010A4::CleanupSlot(u32 i) {
             if (s->m_14) f_DllUSContestMuseum_00000180(s->m_14, s->m_10, 0);
             s = m_slots[i];
             if (s) {
-                s->m_0C->Finalize();
-                if (m_slots[i]->m_0C) {
-                    delete m_slots[i]->m_0C;
-                    m_slots[i]->m_0C = 0;
+                s->m_0c->Finalize();
+                if (m_slots[i]->m_0c) {
+                    delete m_slots[i]->m_0c;
+                    m_slots[i]->m_0c = 0;
                 }
             }
             if (m_slots[i]->m_04) {

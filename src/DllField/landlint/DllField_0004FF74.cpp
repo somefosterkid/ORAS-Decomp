@@ -17,7 +17,7 @@ extern "C" s32 sub_DllField_0004FF74(void) {
     s32 *temp_r4;
     s32 var_r0;
 
-    temp_r4 = ((Unk_sub_DllField_0004FF74_Ret1 *)sub_DllField_00001048())->m_C->m_1C;
+    temp_r4 = ((Unk_sub_DllField_0004FF74_Ret1 *)sub_DllField_00001048())->m_c->m_1c;
     var_r0 = sub_DllField_00002790(*temp_r4 + 0x27C00 + 0x2D8);
     if (var_r0 != 0) {
         var_r0 = sub_DllField_00000D88(*temp_r4 + 0x13140, 0xBC2);

@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllFieldEventPlayer_000034BC_Arg1 {
     u8 pad_0[12];
-    Unk_sub_DllFieldEventPlayer_000034BC_Arg1_C *m_C;
+    Unk_sub_DllFieldEventPlayer_000034BC_Arg1_C *m_c;
 };
 
 #endif

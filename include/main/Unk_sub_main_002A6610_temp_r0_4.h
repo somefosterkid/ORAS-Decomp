@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_002A6610_temp_r0_4 {
     u8 pad_0[12];
-    s32 m_C;
+    s32 m_c;
 };
 
 #endif

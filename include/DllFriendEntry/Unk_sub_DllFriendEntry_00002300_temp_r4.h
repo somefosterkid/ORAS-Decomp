@@ -9,7 +9,7 @@
 struct Unk_sub_DllFriendEntry_00002300_temp_r4 {
     u8 pad_0[8];
     Unk_sub_DllFriendEntry_00002300_temp_r0 *m_8;
-    Unk_sub_DllFriendEntry_00002300_temp_r0_2 *m_C;
+    Unk_sub_DllFriendEntry_00002300_temp_r0_2 *m_c;
 };
 
 #endif

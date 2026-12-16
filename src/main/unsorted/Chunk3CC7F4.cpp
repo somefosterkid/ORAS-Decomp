@@ -12,5 +12,5 @@ void sub_003CFB90(Unk_Quad40* p, u16 a, u16 b, u16 c, u16 d) {
 }
 
 //! code.bin:0x003F2FF4 sub_003F2FF4
-void sub_003F2FF4(Unk_Vec12C* p, const Vec3* v) { p->m_12C = *v; }
+void sub_003F2FF4(Unk_Vec12C* p, const Vec3* v) { p->m_12c = *v; }
 

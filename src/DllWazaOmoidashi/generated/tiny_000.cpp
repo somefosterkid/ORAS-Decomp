@@ -18,7 +18,7 @@ void f_DllWazaOmoidashi_00000708()
 //! DllWazaOmoidashi:0x00000D2C f_DllWazaOmoidashi_00000D2C
 void f_DllWazaOmoidashi_00000D2C(Unk_f_DllWazaOmoidashi_00000D2C_Arg0 *a0, u16 a1)
 {
-    a0->m_3C->m_12 = a1;
+    a0->m_3c->m_12 = a1;
     a0->m_49 = (u8)1;
 }
 

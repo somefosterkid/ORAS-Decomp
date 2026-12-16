@@ -17,11 +17,11 @@ extern "C" void sub_DllPssCharaMenu_00000E50(Unk_sub_DllPssCharaMenu_00000E50_Ar
     s32 temp_r0;
 
     if (sub_DllPssCharaMenu_00000240() != 0) {
-        arg0->m_4->m_1C = 8;
+        arg0->m_4->m_1c = 8;
         arg0->m_28 = 1;
     } else {
         sub_DllPssCharaMenu_000022CC(arg0, 0x14F);
-        temp_r0 = arg0->m_C;
+        temp_r0 = arg0->m_c;
         arg0->m_8 = 6;
         if (temp_r0 != 0) {
             sub_DllPssCharaMenu_000001D0(temp_r0, 0);

@@ -88,7 +88,7 @@ bool qResult::IsSuccess() const {
 
 //! 0x001528A0 _ZNK2nn3nex8Holder0C9GetFlag0AEv
 bool Holder0C::GetFlag0A() const {
-    return m_sub->m_0A != 0;
+    return m_sub->m_0a != 0;
 }
 
 //! 0x001528B4 _ZNK2nn3nex8Holder0C10GetField08Ev

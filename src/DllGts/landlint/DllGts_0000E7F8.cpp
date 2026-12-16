@@ -39,7 +39,7 @@ extern "C" Unk_sub_DllGts_0000E7F8_Arg0 *sub_DllGts_0000E7F8(Unk_sub_DllGts_0000
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
     }
-    temp_r0_4 = arg0->m_C;
+    temp_r0_4 = arg0->m_c;
     if (temp_r0_4 != 0) {
         temp_r0_4->m_0->m_4(temp_r0_4);
     }

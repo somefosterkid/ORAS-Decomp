@@ -33,7 +33,7 @@ struct NexHttpClient {
     u8 m_5;
     u8 m_pad6[2];
     u32 m_8;
-    u32 m_0C;                        // +0x0C
+    u32 m_0c;                        // +0x0C
     NexHttpListener* m_listeners[4]; // +0x10..+0x1C
     NexHttpData* m_20;
 

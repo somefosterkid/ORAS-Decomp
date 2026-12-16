@@ -9,7 +9,7 @@
 //! DllPuzzle:0x00000AD8 f_DllPuzzle_00000AD8
 void f_DllPuzzle_00000AD8(Unk_f_DllPuzzle_00000AD8_Arg0 *a0)
 {
-    if (a0->m_4->m_2C->m_60 == 1) {
+    if (a0->m_4->m_2c->m_60 == 1) {
         a0->m_8 = (u8)2;
     }
 }
@@ -17,7 +17,7 @@ void f_DllPuzzle_00000AD8(Unk_f_DllPuzzle_00000AD8_Arg0 *a0)
 //! DllPuzzle:0x0000100C f_DllPuzzle_0000100C
 void f_DllPuzzle_0000100C(Unk_f_DllPuzzle_0000100C_Arg0 *a0)
 {
-    if (a0->m_4->m_2C->m_60 == 1) {
+    if (a0->m_4->m_2c->m_60 == 1) {
         a0->m_8 = (u8)2;
     }
 }
@@ -55,10 +55,10 @@ void f_DllPuzzle_0000444C()
 //! DllPuzzle:0x00009980 f_DllPuzzle_00009980
 void f_DllPuzzle_00009980(Unk_f_DllPuzzle_00009980_Arg0 *a0, Unk_f_DllPuzzle_00009980_Arg1 *a1)
 {
-    a0->m_3C = a1->m_0;
+    a0->m_3c = a1->m_0;
     a0->m_40 = a1->m_4;
-    a0->m_B0 = a1->m_8;
-    a0->m_B4 = a1->m_C;
+    a0->m_b0 = a1->m_8;
+    a0->m_b4 = a1->m_c;
 }
 
 //! DllPuzzle:0x0000B440 f_DllPuzzle_0000B440

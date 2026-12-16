@@ -10,8 +10,8 @@ public:
     virtual void vf1();
     Unk_main_vtable_005DB034();
     u8 unk_4[8];
-    u16 m_C;
-    u8 m_E;
+    u16 m_c;
+    u8 m_e;
 };
 
 #endif

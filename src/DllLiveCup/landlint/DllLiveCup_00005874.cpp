@@ -13,10 +13,10 @@ extern "C" void sub_DllLiveCup_00005874(Unk_sub_DllLiveCup_00005874_Arg0 *param_
   sub_DllLiveCup_00000388(param_1,1,0x56,param_2);
   sub_DllLiveCup_00000388(param_1,1,0x5c,param_3);
   if (param_3 != 0x28) {
-    sub_DllLiveCup_00000328(param_1->m_5C,1,0x60,0);
+    sub_DllLiveCup_00000328(param_1->m_5c,1,0x60,0);
     return;
   }
-  sub_DllLiveCup_00000328(param_1->m_5C,1,0x60, 1);
+  sub_DllLiveCup_00000328(param_1->m_5c,1,0x60, 1);
   return;
 }
 

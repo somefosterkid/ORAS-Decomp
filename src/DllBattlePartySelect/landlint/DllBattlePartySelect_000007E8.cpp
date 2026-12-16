@@ -20,7 +20,7 @@ extern "C" void sub_DllBattlePartySelect_000007E8(Unk_sub_DllBattlePartySelect_0
     if (sub_DllBattlePartySelect_00000220(*arg0->m_20 + 0x3800 + 0x194, 3) != 0) {
         temp_r4 = arg0->m_4;
         sub_DllBattlePartySelect_00000210(temp_r4, 1, 3, 0x1F);
-        temp_r4->m_8F = 0;
+        temp_r4->m_8f = 0;
         return;
     }
     arg0->m_24->m_1 = 1;

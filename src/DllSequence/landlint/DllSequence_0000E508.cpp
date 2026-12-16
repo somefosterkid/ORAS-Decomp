@@ -14,6 +14,6 @@ extern "C" void sub_DllSequence_0000E508(Unk_sub_DllSequence_0000E508_Arg0 *arg0
     s32 sp0;
 
     sub_DllSequence_000001D8(arg1, &sp0, 1);
-    arg0->m_2B = (s8) sp0;
-    sub_DllSequence_000001A8(arg1, &arg0->m_2C, 1);
+    arg0->m_2b = (s8) sp0;
+    sub_DllSequence_000001A8(arg1, &arg0->m_2c, 1);
 }

@@ -16,11 +16,11 @@ void f_DllUSAreaBridge_00000BB0(Unk_f_DllUSAreaBridge_00000BB0_Arg0 *a0)
     a0->m_0 = 0;
     a0->m_4 = 0;
     a0->m_8 = 0;
-    a0->m_C = 0;
+    a0->m_c = 0;
     a0->m_10 = 0;
     a0->m_14 = 0;
     a0->m_18 = 0;
-    a0->m_1C = 0;
+    a0->m_1c = 0;
     a0->m_20 = 0;
     a0->m_24 = 0;
     a0->m_28 = 0;
@@ -58,7 +58,7 @@ void f_DllUSAreaBridge_000019D0(Unk_f_DllUSAreaBridge_000019D0_Arg0 *a0)
     a0->m_0 = 0;
     a0->m_4 = 0;
     a0->m_8 = 0;
-    a0->m_C = 0;
+    a0->m_c = 0;
 }
 
 //! DllUSAreaBridge:0x00001D14 f_DllUSAreaBridge_00001D14

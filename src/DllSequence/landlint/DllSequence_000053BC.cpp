@@ -17,12 +17,12 @@ extern "C" void sub_DllSequence_000053BC(Unk_sub_DllSequence_000053BC_Arg0 *arg0
     sub_DllSequence_000001D8(arg1, &arg0->m_30, 1);
     sub_DllSequence_000001D8(arg1, &arg0->m_34, 1);
     sub_DllSequence_000001D8(arg1, &arg0->m_38, 1);
-    sub_DllSequence_000001D8(arg1, &arg0->m_3C, 1);
+    sub_DllSequence_000001D8(arg1, &arg0->m_3c, 1);
     sub_DllSequence_000001D8(arg1, &arg0->m_40, 1);
     if (sp0 != 0) {
-        arg0->m_2C = sp0;
+        arg0->m_2c = sp0;
         return;
     }
     sub_DllSequence_00000220(0, 0, 0);
-    arg0->m_2C = 0xD0038;
+    arg0->m_2c = 0xD0038;
 }

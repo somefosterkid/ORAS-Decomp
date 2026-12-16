@@ -12,18 +12,18 @@ extern "C" undefined4 sub_DllBox_00012938(Unk_sub_DllBox_00012938_Arg0 *param_1,
 {
   switch(param_2) {
   case 0:
-    return param_1->m_3F0;
+    return param_1->m_3f0;
   case 1:
-    return param_1->m_3F4;
+    return param_1->m_3f4;
   case 2:
-    return param_1->m_3F8;
+    return param_1->m_3f8;
   case 3:
-    return param_1->m_3FC;
+    return param_1->m_3fc;
   case 4:
     return param_1->m_400;
   default:
     sub_DllBox_000001F8(0, 0, 0);
-    return param_1->m_3F0;
+    return param_1->m_3f0;
   }
 }
 

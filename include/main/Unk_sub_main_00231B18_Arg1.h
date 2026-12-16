@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_00231B18_Arg1 {
     u8 pad_0[60];
-    u16 m_3C;
+    u16 m_3c;
     u8 pad_3E[74];
     char m_88;
 };

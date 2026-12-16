@@ -13,9 +13,9 @@ extern "C" s32 sub_DllPssAssistPower_00000400(...);
 extern "C" u8 sub_DllPssAssistPower_00000DE4(Unk_sub_DllPssAssistPower_00000DE4_Arg0 *arg0, s32 arg1) {
     u8 var_r0;
 
-    var_r0 = arg0->m_AD;
+    var_r0 = arg0->m_ad;
     if (var_r0 != 1) {
-        if ((arg0->m_94 != 0) && (arg0->m_AB == 0) && (sub_DllPssAssistPower_00000400(arg1, 0x40, 0) != 0)) {
+        if ((arg0->m_94 != 0) && (arg0->m_ab == 0) && (sub_DllPssAssistPower_00000400(arg1, 0x40, 0) != 0)) {
             arg0->m_94->m_0->m_4(arg0->m_94);
         }
         var_r0 = 1;

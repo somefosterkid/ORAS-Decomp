@@ -18,7 +18,7 @@ extern "C" void sub_main_003ECFEC(Unk_sub_main_003ECFEC_Arg0 *arg0, s32 arg1) {
     s32 var_r0;
 
     temp_r6 = sub_main_0012BCA4(8);
-    var_r0 = arg0->m_23C->m_3C;
+    var_r0 = arg0->m_23c->m_3c;
     if (var_r0 == 0) {
         var_r0 = sub_main_001235A8(0x24, temp_r6);
         if (var_r0 != 0) {

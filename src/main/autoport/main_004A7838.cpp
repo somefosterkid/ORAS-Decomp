@@ -15,7 +15,7 @@ extern "C" undefined4 sub_main_004A7A3C(Unk_sub_main_004A7A3C_Arg0 *param_1, und
   undefined4 uVar1;
   
   uVar1 = param_1->m_10;
-  *param_2 = param_1->m_C;
+  *param_2 = param_1->m_c;
   param_2[1] = uVar1;
   return 0;
 }

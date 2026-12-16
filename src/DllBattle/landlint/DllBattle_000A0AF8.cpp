@@ -15,8 +15,8 @@ extern "C" s32 sub_DllBattle_00001DA8(...);
 
 
 extern "C" s32 sub_DllBattle_000A0AF8(Unk_sub_DllBattle_000A0AF8_Arg0 *arg0) {
-    if (arg0->m_20->m_0->m_3C(arg0->m_20) != 0) {
+    if (arg0->m_20->m_0->m_3c(arg0->m_20) != 0) {
         return 0;
     }
-    return sub_DllBattle_00001DA8(((Unk_sub_DllBattle_000A0AF8_Ret1 *)sub_DllBattle_00000190())->m_1C->m_180);
+    return sub_DllBattle_00001DA8(((Unk_sub_DllBattle_000A0AF8_Ret1 *)sub_DllBattle_00000190())->m_1c->m_180);
 }

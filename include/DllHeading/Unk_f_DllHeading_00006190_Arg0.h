@@ -7,7 +7,7 @@
 struct Unk_f_DllHeading_00006190_Arg0 {
     u8 pad_0[40];
     u32 m_28;
-    u32 m_2C;
+    u32 m_2c;
     u8 pad_30[96];
     u32 m_90;
     u32 m_94;

@@ -7,10 +7,10 @@
 
 struct Unk_sub_DllGts_00016AC4_temp_r4 {
     u8 pad_0[156];
-    Unk_sub_DllGts_00016AC4_temp_r4_9C *m_9C;
+    Unk_sub_DllGts_00016AC4_temp_r4_9C *m_9c;
     u8 pad_A0[4];
-    s32 m_A4;
-    s32 m_A8;
+    s32 m_a4;
+    s32 m_a8;
 };
 
 #endif

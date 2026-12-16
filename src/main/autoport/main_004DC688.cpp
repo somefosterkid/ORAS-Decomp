@@ -17,7 +17,7 @@ extern "C" void sub_main_004DC88C(Unk_sub_main_004DC88C_Arg0 *param_1, undefined
   
   uVar1 = param_1->m_114;
   uVar2 = param_1->m_118;
-  param_2[2] = param_1->m_11C;
+  param_2[2] = param_1->m_11c;
   *param_2 = uVar1;
   param_2[1] = uVar2;
   return;

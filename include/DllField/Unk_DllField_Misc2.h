@@ -8,7 +8,7 @@
 struct Unk_DllField_Flags1A {
     u8 unk_0[0x19];
     u8 m_19;
-    u8 m_1A;
+    u8 m_1a;
 };
 
 struct Unk_DllField_FlagOwner {

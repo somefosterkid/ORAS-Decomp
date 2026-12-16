@@ -6,9 +6,9 @@
 
 struct Unk_f_DllGts_0001BDA8_Arg0 {
     u8 pad_0[1496];
-    u8 m_5D8;
+    u8 m_5d8;
     u8 pad_5D9[3];
-    u32 m_5DC;
+    u32 m_5dc;
 };
 
 #endif

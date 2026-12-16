@@ -10,8 +10,8 @@ extern const u8 g_PokecenCounts[2];
 //! DllUSPokecen:0x00000800 _ZN32Unk_DllUSPokecen_vtable_000010947SetFlagEi
 void Unk_DllUSPokecen_vtable_00001094::SetFlag(int idx)
 {
-    if ((u32)idx < 2 && m_1C[idx] == 0) {
-        m_1C[idx] = 1;
+    if ((u32)idx < 2 && m_1c[idx] == 0) {
+        m_1c[idx] = 1;
         return;
     }
     f_DllUSPokecen_00000240(0, 0, 0);
@@ -21,7 +21,7 @@ void Unk_DllUSPokecen_vtable_00001094::SetFlag(int idx)
 bool Unk_DllUSPokecen_vtable_00001094::IsFlagClear(int idx)
 {
     if ((u32)idx < 2)
-        return m_1C[idx] == 0;
+        return m_1c[idx] == 0;
     f_DllUSPokecen_00000240(0, 0, 0);
     return true;
 }
@@ -31,7 +31,7 @@ void Unk_DllUSPokecen_vtable_00001094::vf4()
 {
     Unk_Pokecen_Pool *pool = f_DllUSPokecen_00000180(m_08)->m_34;
     for (int i = 0; i < 2; i++) {
-        s8 st = m_1C[i];
+        s8 st = m_1c[i];
         if (st == 1) {
             f_DllUSPokecen_00000188(pool, m_24[i], 0);
             f_DllUSPokecen_00000190(pool, m_24[i], 9);
@@ -39,13 +39,13 @@ void Unk_DllUSPokecen_vtable_00001094::vf4()
                 m_24[i]->vf51(j, 0.0f);
                 m_24[i]->vf53(j, 1.0f);
             }
-            m_1C[i] = 2;
+            m_1c[i] = 2;
             st = 2;
         }
         if (st == 2) {
             if (m_24[i]->vf61(0)) {
                 f_DllUSPokecen_00000198(pool, m_24[i]);
-                m_1C[i] = 0;
+                m_1c[i] = 0;
             }
         }
     }

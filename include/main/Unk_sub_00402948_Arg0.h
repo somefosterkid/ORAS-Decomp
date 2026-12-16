@@ -6,7 +6,7 @@
 
 struct Unk_sub_00402948_Arg0 {
     u8 pad_0[168];
-    u32 m_A8;
+    u32 m_a8;
 };
 
 #endif

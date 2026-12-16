@@ -14,14 +14,14 @@ extern "C" s32 sub_DllSequence_00000228(...);
 extern "C" void sub_DllSequence_000015AC(Unk_sub_DllSequence_000015AC_Arg0 *arg0) {
     Unk_sub_DllSequence_000015AC_temp_r0 *temp_r0;
 
-    temp_r0 = arg0->m_C;
+    temp_r0 = arg0->m_c;
     if ((s32) temp_r0->m_144 >= 0) {
         sub_DllSequence_00000220(0, 0, 0);
         return;
     }
-    sub_DllSequence_00000228(temp_r0->m_2D4, arg0->m_2C);
-    arg0->m_C->m_144 = (s32) arg0->m_2C;
+    sub_DllSequence_00000228(temp_r0->m_2d4, arg0->m_2c);
+    arg0->m_c->m_144 = (s32) arg0->m_2c;
     if (arg0->m_30 != 0) {
-        arg0->m_C->m_148 = 1;
+        arg0->m_c->m_148 = 1;
     }
 }

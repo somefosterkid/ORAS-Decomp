@@ -38,15 +38,15 @@ extern "C" void sub_main_003ECF40(Unk_sub_main_003ECF40_Arg0 *arg0) {
             arg0->m_248 = 0;
         }
     }
-    if ((arg0->m_23C->m_3C == 0) && (arg0->m_244 != 0)) {
+    if ((arg0->m_23c->m_3c == 0) && (arg0->m_244 != 0)) {
         sub_main_001ED894();
         _ZdlPv();
         arg0->m_244 = 0;
     }
     sub_main_001D7C0C(&arg0->m_24);
     if (arg0->m_20 != 0) {
-        sub_main_00139DA4(arg0->m_1C);
-        arg0->m_1C = 0;
+        sub_main_00139DA4(arg0->m_1c);
+        arg0->m_1c = 0;
         arg0->m_20 = 0U;
     }
 }

@@ -11,7 +11,7 @@ struct Unk_sub_004E7D8C_Arg0 {
     u8 pad_3[13];
     u32 m_10;
     u8 pad_14[120];
-    Unk_sub_004E7D8C_Arg0_8C *m_8C;
+    Unk_sub_004E7D8C_Arg0_8C *m_8c;
 };
 
 #endif

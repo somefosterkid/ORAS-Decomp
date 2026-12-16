@@ -8,7 +8,7 @@
 struct Unk_sub_DllReport_00000984_temp_r0_4 {
     Unk_sub_DllReport_00000984_temp_r0_4_0 *m_0;
     u8 pad_4[88];
-    s32 m_5C;
+    s32 m_5c;
 };
 
 #endif

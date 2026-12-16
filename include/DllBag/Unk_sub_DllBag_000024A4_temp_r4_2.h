@@ -11,7 +11,7 @@ struct Unk_sub_DllBag_000024A4_temp_r4_2 {
     u8 pad_0[20];
     Unk_sub_DllBag_000024A4_temp_r0_3 *m_14;
     Unk_sub_DllBag_000024A4_temp_r0_2 *m_18;
-    Unk_sub_DllBag_000024A4_temp_r0 *m_1C;
+    Unk_sub_DllBag_000024A4_temp_r0 *m_1c;
 };
 
 #endif

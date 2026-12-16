@@ -20,7 +20,7 @@ extern "C" void sub_DllField_0004223C(Unk_sub_DllField_0004223C_Arg0 *arg0, u32 
         temp_r0 = (Unk_sub_DllField_0004223C_temp_r0 *)sub_DllField_00081040(arg0);
         if (temp_r0 != 0) {
             if (temp_r0->m_5 != 0) {
-                sub_DllField_00002038(arg0->m_3C, arg1);
+                sub_DllField_00002038(arg0->m_3c, arg1);
                 return;
             }
             sub_DllField_00002038(arg0->m_38, arg1);

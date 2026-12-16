@@ -5,7 +5,7 @@
 
 struct FieldCmdsBRes {
     u8 m_pad0[0x36C0];
-    void* m_36C0;
+    void* m_36c0;
 };
 
 struct FieldCmdsBEnt {
@@ -29,7 +29,7 @@ struct FieldCmdsBEntTable {
 struct FieldCmdsBSlot244 {
     u32 m_00;
     u8 m_pad04[0x1C - 4];
-    u16 m_1C;
+    u16 m_1c;
     u8 m_pad1E[0x80 - 0x1E];
     s32 m_80;
     u8 m_pad84[244 - 0x84];
@@ -47,7 +47,7 @@ struct FieldCmdsBHub {
 
 struct FieldCmdsBSelf1C {
     u8 m_pad0[0x1C];
-    FieldCmdsBHub* m_1C;
+    FieldCmdsBHub* m_1c;
 };
 
 struct FieldCmdsBRec20 {
@@ -61,11 +61,11 @@ struct FieldCmdsBLoop {
     u8 m_pad0[0x74];
     u32 m_74;
     u8 m_pad78[0x9C - 0x78];
-    u8 m_9C;
+    u8 m_9c;
     u8 m_pad9D[3];
-    u32 m_A0;
+    u32 m_a0;
     u8 m_padA4[0xB0 - 0xA4];
-    u32 m_B0;
+    u32 m_b0;
 };
 
 struct FieldCmdsB28 {

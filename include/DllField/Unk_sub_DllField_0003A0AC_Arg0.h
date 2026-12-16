@@ -9,7 +9,7 @@ struct Unk_sub_DllField_0003A0AC_Arg0 {
     u8 pad_4[4];
     s16 m_8;
     u8 pad_A[2];
-    s32 m_C;
+    s32 m_c;
 };
 
 #endif

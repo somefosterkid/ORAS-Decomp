@@ -8,7 +8,7 @@
 struct Unk_sub_DllBattleMatch_00004A7C_temp_r4 {
     u8 pad_0[8];
     s32 m_8;
-    Unk_sub_DllBattleMatch_00004A7C_temp_r4_C *m_C;
+    Unk_sub_DllBattleMatch_00004A7C_temp_r4_C *m_c;
 };
 
 #endif

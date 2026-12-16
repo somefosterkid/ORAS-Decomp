@@ -18,7 +18,7 @@ extern "C" void sub_DllBattle_0003E994(Unk_sub_DllBattle_0003E994_Arg0 *param_1,
   
   uVar2 = *param_2;
   uVar3 = param_2[1];
-  iVar1 = param_1->m_2B0;
+  iVar1 = param_1->m_2b0;
   *(undefined4 *)(iVar1 + 0x1ec) = param_2[2];
   *(undefined4 *)(iVar1 + 0x1e4) = uVar2;
   *(undefined4 *)(iVar1 + 0x1e8) = uVar3;

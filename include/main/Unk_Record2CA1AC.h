@@ -14,11 +14,11 @@ struct Unk_Record2CA1AC {
     u8 m_f15;        // +0x15
     u8 m_pad16[2];   // +0x16..+0x17
     u32 m_f18;       // +0x18
-    u32 m_f1C;       // +0x1C
+    u32 m_f1c;       // +0x1C
     u32 m_f20;       // +0x20
     u32 m_f24;       // +0x24
     u32 m_f28;       // +0x28
-    u32 m_f2C;       // +0x2C
+    u32 m_f2c;       // +0x2C
     u16 m_f30;       // +0x30
     u16 m_f32;       // +0x32
     u8 m_f34;        // +0x34

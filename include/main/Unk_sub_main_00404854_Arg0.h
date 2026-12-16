@@ -12,14 +12,14 @@
 
 struct Unk_sub_main_00404854_Arg0 {
     u8 pad_0[12];
-    s32 m_C;
+    s32 m_c;
     s32 m_10;
     u8 pad_14[8];
-    s32 m_1C;
+    s32 m_1c;
     s32 m_20;
     Unk_sub_main_00404854_temp_r0 *m_24;
     Unk_sub_main_00404854_temp_r0_2 *m_28;
-    Unk_sub_main_00404854_temp_r0_4 *m_2C;
+    Unk_sub_main_00404854_temp_r0_4 *m_2c;
     Unk_sub_main_00404854_temp_r0_3 *m_30;
     Unk_sub_main_00404854_temp_r0_5 *m_34;
     Unk_sub_main_00404854_temp_r0_6 *m_38;

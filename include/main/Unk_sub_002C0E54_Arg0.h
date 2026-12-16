@@ -6,11 +6,11 @@
 
 struct Unk_sub_002C0E54_Arg0 {
     u8 pad_0[10558];
-    u16 m_293E;
+    u16 m_293e;
     u8 pad_2940[4];
     u32 m_2944;
     u8 pad_2948[325];
-    u8 m_2A8D;
+    u8 m_2a8d;
 };
 
 #endif

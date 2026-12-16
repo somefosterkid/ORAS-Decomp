@@ -13,7 +13,7 @@ extern "C" s32 sub_DllSequence_00000320(...);
 extern "C" void sub_DllSequence_00005288(Unk_sub_DllSequence_00005288_Arg0 *arg0) {
     s32 temp_r3;
 
-    temp_r3 = arg0->m_2C;
+    temp_r3 = arg0->m_2c;
     if (arg0->m_38 != 0) {
         sub_DllSequence_00000318(temp_r3);
         return;

@@ -22,7 +22,7 @@ extern "C" void sub_DllWazaOboe_000016A4(Unk_sub_DllWazaOboe_000016A4_Arg0 *arg0
     sub_DllWazaOboe_00000238();
     temp_r0 = sub_DllWazaOboe_00000398();
     sub_DllWazaOboe_000003A8(arg0->m_24, temp_r0, 1, sub_DllWazaOboe_000003A0(temp_r0, 1), 0);
-    if (arg0->m_8D == 0) {
+    if (arg0->m_8d == 0) {
         sub_DllWazaOboe_000003B0(arg0->m_78, temp_r0, 1);
     }
 }

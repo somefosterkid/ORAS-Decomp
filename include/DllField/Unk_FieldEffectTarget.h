@@ -7,9 +7,9 @@
 class Unk_FieldEffectTarget {
 public:
     u8 m_unk000[0x1E0];
-    u8 m_1E0;
+    u8 m_1e0;
     u8 m_unk1E1[3];
-    s32 m_1E4;
+    s32 m_1e4;
 };
 
 #endif

@@ -6,11 +6,11 @@
 
 struct Unk_sub_DllPCMenu_000013A0_temp_r0 {
     u8 pad_0[44];
-    s32 m_2C;
+    s32 m_2c;
     s32 m_30;
     s32 m_34;
     s32 m_38;
-    s32 m_3C;
+    s32 m_3c;
 };
 
 #endif

@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllField_000D010C_Arg0_1C_60 {
     u8 pad_0[28];
-    Unk_sub_DllField_000D010C_Arg0_1C_60_1C *m_1C;
+    Unk_sub_DllField_000D010C_Arg0_1C_60_1C *m_1c;
 };
 
 #endif

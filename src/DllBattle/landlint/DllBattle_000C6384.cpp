@@ -22,7 +22,7 @@ extern "C" void sub_DllBattle_000C6384(s32 arg0, s32 arg1, s8 arg2) {
             return;
         }
         temp_r0_2 = (Unk_sub_DllBattle_000C6384_temp_r0_2 *)sub_DllBattle_0006FCC0(arg1, 0xD, arg2);
-        temp_r0_2->m_C = arg2;
+        temp_r0_2->m_c = arg2;
         temp_r0_2->m_16 = 1;
         temp_r0_2->m_0 = (s32) (temp_r0_2->m_0 | 0x800000);
         temp_r0_2->m_4 = 5;

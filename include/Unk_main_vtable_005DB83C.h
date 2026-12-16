@@ -29,7 +29,7 @@ public:
     void** m_end;
 };
 
-// Guessed: forwards the entries of a list to its sink, and owns the sink when m_C is set.
+// Guessed: forwards the entries of a list to its sink, and owns the sink when m_c is set.
 class Unk_main_vtable_005DB83C {
 public:
     virtual ~Unk_main_vtable_005DB83C();
@@ -54,7 +54,7 @@ public:
     void SendEntriesC(Unk_EntryList* list);
     u32 m_4;
     Unk_EntrySink* m_8;
-    bool m_C;
+    bool m_c;
 };
 
 #endif

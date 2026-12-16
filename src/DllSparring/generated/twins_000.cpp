@@ -9,6 +9,6 @@ u32 f_DllSparring_00000278(u8 *);
 u32 f_DllSparring_00001A68(Unk_f_DllSparring_00001A68_Arg0 *a0)
 {
     u32 v0 = f_DllSparring_00000278((u8 *)a0);
-    return (v0 != 0 ? a0->m_C : 4);
+    return (v0 != 0 ? a0->m_c : 4);
 }
 

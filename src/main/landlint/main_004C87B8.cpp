@@ -17,12 +17,12 @@ extern "C" void sub_main_004C87B8(Unk_sub_main_004C87B8_Arg0 *param_1, undefined
   iVar2 = param_1->m_4;
   cVar1 = iVar2->m_18;
   if (cVar1 == '\0') {
-    *param_2 = iVar2->m_C;
+    *param_2 = iVar2->m_c;
     uVar3 = iVar2->m_12;
   }
   else {
     if (cVar1 == '\x01') {
-      uVar3 = iVar2->m_E;
+      uVar3 = iVar2->m_e;
     }
     else {
       uVar3 = iVar2->m_10;

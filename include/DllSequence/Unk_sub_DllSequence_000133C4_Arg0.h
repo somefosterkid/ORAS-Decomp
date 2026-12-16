@@ -9,7 +9,7 @@ struct Unk_sub_DllSequence_000133C4_Arg0 {
     u8 pad_0[4];
     s32 m_4;
     u8 pad_8[4];
-    Unk_sub_DllSequence_000133C4_Arg0_C *m_C;
+    Unk_sub_DllSequence_000133C4_Arg0_C *m_c;
     s32 m_10;
     s32 m_14;
     u8 pad_18[6172];

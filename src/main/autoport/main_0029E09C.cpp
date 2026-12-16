@@ -14,9 +14,9 @@ extern "C" void sub_main_0029E288(Unk_sub_main_0029E288_Arg0 *param_1, Unk_sub_m
 {
   undefined4 uVar1;
   
-  uVar1 = param_2->m_C;
+  uVar1 = param_2->m_c;
   param_1->m_8 = param_2->m_8;
-  param_1->m_C = uVar1;
+  param_1->m_c = uVar1;
   uVar1 = param_2->m_14;
   param_1->m_10 = param_2->m_10;
   param_1->m_14 = uVar1;

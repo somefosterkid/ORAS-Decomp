@@ -8,7 +8,7 @@ struct Unk_sub_main_004CF360_Arg0 {
     u8 pad_0[4];
     s32 m_4;
     u8 pad_8[4];
-    u8 m_C;
+    u8 m_c;
 };
 
 #endif

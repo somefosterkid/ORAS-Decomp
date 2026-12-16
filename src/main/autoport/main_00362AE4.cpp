@@ -18,7 +18,7 @@ extern "C" undefined4 sub_main_00362D1C(Unk_sub_main_00362D1C_Arg0 *param_1, int
   undefined4 auStack_18 [3];
   undefined4 uStack_c;
   
-  uVar1 = sub_main_004C8AC8(*(undefined4 *)(param_1->m_1C + param_2 * 8));
+  uVar1 = sub_main_004C8AC8(*(undefined4 *)(param_1->m_1c + param_2 * 8));
   uVar1 = sub_main_004C9008(uVar1,param_3,&uStack_c);
   sub_main_00149D7C(auStack_18,uVar1,uStack_c);
   return auStack_18[0];

@@ -6,9 +6,9 @@
 
 struct Unk_f_DllPorocCase_000043E8_Arg0 {
     u8 pad_0[221];
-    u8 m_DD;
+    u8 m_dd;
     u8 pad_DE[31];
-    u8 m_FD;
+    u8 m_fd;
 };
 
 #endif

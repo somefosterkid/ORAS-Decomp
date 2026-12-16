@@ -15,8 +15,8 @@ extern "C" s32 sub_main_003F413C(...);
 
 
 extern "C" void sub_main_003F1B08(Unk_sub_main_003F1B08_Arg0 *arg0, s32 arg1) {
-    sub_main_0019C330(arg1, &arg0->m_E8);
-    if (sub_main_003EFA7C(&arg0->m_E8) != 0) {
+    sub_main_0019C330(arg1, &arg0->m_e8);
+    if (sub_main_003EFA7C(&arg0->m_e8) != 0) {
         arg0->m_8 = (s32) (arg0->m_8 | 0x04000000);
     }
     if (sub_main_0019C2D8(arg1, &arg0->m_114) != 0) {

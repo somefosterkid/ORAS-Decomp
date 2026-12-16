@@ -7,7 +7,7 @@
 struct Unk_sub_DllColosseum_00004938_Arg0 {
     u8 pad_0[88];
     u32 m_58;
-    u32 m_5C;
+    u32 m_5c;
     u8 pad_60[36];
     s32 m_84;
 };

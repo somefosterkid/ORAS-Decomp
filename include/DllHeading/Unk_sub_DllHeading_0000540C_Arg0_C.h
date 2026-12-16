@@ -9,7 +9,7 @@ struct Unk_sub_DllHeading_0000540C_Arg0_C {
     u8 pad_0[68];
     s32 m_44;
     u8 pad_48[4];
-    Unk_sub_DllHeading_0000540C_Arg0_C_4C *m_4C;
+    Unk_sub_DllHeading_0000540C_Arg0_C_4C *m_4c;
 };
 
 #endif

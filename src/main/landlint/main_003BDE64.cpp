@@ -8,5 +8,5 @@ typedef unsigned long long u64;
 
 
 extern "C" f32 sub_main_003BDE64(s32 arg0, Unk_sub_main_003BDE64_Arg1 *arg1) {
-    return arg1->m_98 - arg1->m_8C;
+    return arg1->m_98 - arg1->m_8c;
 }

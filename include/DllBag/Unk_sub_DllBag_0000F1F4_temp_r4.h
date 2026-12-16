@@ -10,7 +10,7 @@ struct Unk_sub_DllBag_0000F1F4_temp_r4 {
     u8 pad_4[32];
     s32 m_24;
     u8 pad_28[156];
-    s16 m_C4;
+    s16 m_c4;
 };
 
 #endif

@@ -12,7 +12,7 @@ public:
     virtual ~Unk_DllTitle_vtable_0001F310();
 
     u32 m_pad4[10];
-    Unk_main_vtable_005DD490 m_2C;
+    Unk_main_vtable_005DD490 m_2c;
     u8 m_pad44[0x2c];
     u32 m_70;
 };

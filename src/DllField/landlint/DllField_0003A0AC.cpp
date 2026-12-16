@@ -10,7 +10,7 @@ extern "C" s32 sub_DllField_00001D48(...);
 
 extern "C" void sub_DllField_0003A0AC(Unk_sub_DllField_0003A0AC_Arg0 *arg0) {
     arg0->m_8 = 0;
-    arg0->m_C = 0;
+    arg0->m_c = 0;
     sub_DllField_00001D48(arg0->m_0, 0x200);
     sub_DllField_00001D48(arg0->m_0, 0x400);
 }
