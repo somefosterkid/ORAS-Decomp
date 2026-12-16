@@ -1,7 +1,5 @@
 //@flags: fpreg
 #include "types.h"
-#include "proto/f_DllPoke3Select_00002728.h"
-#include "proto/sub_DllPoke3Select_0000183C.h"
 #include "DllPoke3Select/Unk_DllPoke3SelectVtable_00007988.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F1A4.h"
 
@@ -28,12 +26,14 @@ Unk_DllPoke3SelectVtable_00007988::~Unk_DllPoke3SelectVtable_00007988()
     ReleaseA();
 }
 
+extern "C" void f_DllPoke3Select_0000183C(Unk_DllPoke3SelectVtable_00007988 *self);
 // the function after this one: the linker turned the tail call into a NOP
+extern "C" Unk_DllPoke3SelectVtable_00007988 *f_DllPoke3Select_00002728(Unk_DllPoke3SelectVtable_00007988_Poly *p);
 
 //! DllPoke3Select:0x00002708 Unk_DllPoke3SelectVtable_00007988::vf8
 void Unk_DllPoke3SelectVtable_00007988::vf8()
 {
     sub_0033DE28(this);
-    sub_DllPoke3Select_0000183C(this);
+    f_DllPoke3Select_0000183C(this);
     f_DllPoke3Select_00002728(m_a8);
 }

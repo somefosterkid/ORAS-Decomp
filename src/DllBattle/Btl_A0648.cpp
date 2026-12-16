@@ -1,5 +1,4 @@
 #include "types.h"
-#include "proto/f_DllBattle_000B2FAC.h"
 #include "DllBattle/Unk_BtlSlot18.h"
 
 // Battle script command thunks (guessed names).
@@ -122,6 +121,7 @@ void f_DllBattle_000B271C(u32 a, u32 b, u32 c, Btl_Slot18* p) {
     }
 }
 
+void f_DllBattle_000B2FAC(u32 a, u32 b, u32 c, Btl_Slot18* p, u32 k);
 
 //! DllBattle:0x000B2F8C f_DllBattle_000B2F8C
 void f_DllBattle_000B2F8C(u32 a, u32 b, u32 c, Btl_Slot18* p) {

@@ -1,7 +1,7 @@
 //@flags: O2
 #include "DllField/Unk_DllField_vtable_0010702C.h"
-#include "proto/sub_0033B918.h"
 
+void sub_0033B918(Unk_DllField_vtable_0010702C_Poly* p, u32 v);
 
 // DllField:0x00013A08: 12 words differ (armcc predicates the small branches, the game does not), no marker
 void Unk_DllField_vtable_0010702C::vf0() {

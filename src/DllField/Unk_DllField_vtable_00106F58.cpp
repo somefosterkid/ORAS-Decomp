@@ -1,10 +1,10 @@
 //@flags: fpreg
 #include "DllField/Unk_DllField_vtable_00106F58.h"
-#include "proto/sub_00151D10.h"
-#include "proto/sub_001760D4.h"
-#include "proto/sub_0033B918.h"
 
 u32 sub_0014E390();
+bool sub_001760D4(const void* a, const void* b);
+void sub_0033B918(Unk_DllField_vtable_00106F58_Poly* p, u32 v);
+void* sub_00151D10(u32 h, const void* key);
 bool sub_004E76B8();
 bool sub_004E7168(void* p);
 

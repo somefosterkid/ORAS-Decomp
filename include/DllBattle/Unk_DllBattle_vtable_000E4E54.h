@@ -53,5 +53,5 @@ bool sub_003717E0(void *heap, void *obj);
 void sub_00175A58(void *obj);
 void sub_003A4734();
 void f_DllBattle_0007B940(Unk_DllBattle_vtable_000E4E54_Poly *p);
-#include "proto/f_DllBattle_0007B8AC.h"
+void f_DllBattle_0007B8AC(Unk_DllBattle_vtable_000E4E54_Poly *p);
 #endif

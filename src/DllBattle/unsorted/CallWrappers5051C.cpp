@@ -1,8 +1,8 @@
 #include "types.h"
-#include "proto/f_DllBattle_000B2FAC.h"
 #include "DllBattle/BattleCallArg.h"
 
 void f_DllBattle_0005051C(u32 a, u32 b, u32 c, BattleCallArg* d, u32 e);
+void f_DllBattle_000B2FAC(u32 a, u32 b, u32 c, BattleCallArg* d, u32 e);
 
 //! DllBattle:0x000B1004 f_DllBattle_000B1004
 void f_DllBattle_000B1004(u32 a, u32 b, u32 c, BattleCallArg* d)
