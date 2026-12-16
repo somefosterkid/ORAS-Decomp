@@ -4656,6 +4656,7 @@ where,symbol,source,key
 0x0041E5A4,sub_0041E5A4,src/main/generated/tiny_003.cpp,f0e6cea30b702da9
 0x0041E650,sub_0041E650,src/main/generated/tiny_003.cpp,e2151c3ecfac33a2
 0x0041E658,sub_0041E658,src/main/Small432670.cpp,54cae7b6978ddd78
+0x0041E988,Unk_main_vtable_005DFA1C::~Unk_main_vtable_005DFA1C@D0,src/main/unsorted/Unk_main_vtable_005DFA1C.cpp,7fcc48a6c01afbf4
 0x0041EADC,Unk_main_vtable_005DFA2C::vf2,src/main/unsorted/Unk_main_vtable_005DFA2C.cpp,f1db533427e13f4d
 0x0041EC48,sub_0041EC48,src/main/generated/tiny_003.cpp,bf7690ef4552405b
 0x0041EC64,Unk_main_vtable_005DFA2C::vf3,src/main/unsorted/Unk_main_vtable_005DFA2C.cpp,575f5121937135fe
@@ -4878,6 +4879,7 @@ where,symbol,source,key
 0x00434718,sub_00434718,src/main/generated/tiny_004.cpp,c095fa74f4612d3a
 0x0043471C,sub_0043471C,src/main/generated/tiny_004.cpp,5b1946b82dc03a56
 0x00435DA0,sub_00435DA0,src/main/generated/tiny_004.cpp,d5db506feaf79207
+0x00435DA8,Unk_main_vtable_005E0194::vf12,src/main/unsorted/Unk_main_vtable_005E0194.cpp,15017ef00a97f141
 0x00435EF0,_ZN6netapp12WifiMatching9SetFlag8AEv,src/main/netapp/WifiMatching.cpp,16abb87f398005fa
 0x00435EFC,_ZN6netapp12WifiMatching9SetFlag91Ev,src/main/netapp/WifiMatching.cpp,12bb779db24ae2cd
 0x00435F08,_ZN6netapp12WifiMatching9SetFlagA1Ev,src/main/netapp/WifiMatching.cpp,d8bc59f6f707d47d
@@ -4886,7 +4888,7 @@ where,symbol,source,key
 0x00435F40,sub_00435F40,src/main/Small432670.cpp,2251362777addeb0
 0x00435F5C,_ZN6netapp12WifiMatching9SetFlagA2Ev,src/main/netapp/WifiMatching.cpp,9547f44201b38bad
 0x00435F68,_ZN6netapp12WifiMatching16OnSessionUpdatedEv,src/main/netapp/WifiMatching.cpp,726068012c8b4456
-0x00435F88,_ZN24Unk_main_vtable_005E01946AttachEPK28Unk_main_vtable_005E0194_Src,src/main/unsorted/Unk_main_vtable_005E0194.cpp,ee2c8eb64f0de390
+0x00435F88,_ZN24Unk_main_vtable_005E01946AttachEPK28Unk_main_vtable_005E0194_Src,src/main/unsorted/Unk_main_vtable_005E0194.cpp,fc1be42ef931bff4
 0x00435FAC,_ZN6netapp12WifiMatching9SetFlag8FEv,src/main/netapp/WifiMatching.cpp,d7dbb1dd0f273a72
 0x00435FB8,sub_00435FB8,src/main/generated/tiny_004.cpp,2366d26d702cfa31
 0x00435FBC,sub_00435FBC,src/main/generated/tiny_004.cpp,2d534c28d37a078e
