@@ -2,6 +2,7 @@
 #define DLLPOKELIST_UNK_DLLPOKELISTVTABLE_00012A84_H
 
 #include "types.h"
+#include "DllPokeList/PokeListWork.h"
 
 // Names are guesses; only the offsets and slots are the game's.
 struct Unk_DllPokeListVtable_00012A84 {
@@ -13,9 +14,14 @@ struct Unk_DllPokeListVtable_00012A84 {
     virtual u32 vf6();
     virtual u8 vf7();
     virtual void vf8();
-    u8 unk_4[0x34];
+    u8 unk_4[0x20];
+    PokeListWork* m_24;
+    u8 unk_28[0xd];
+    u8 m_35;
+    u8 m_36;
+    u8 unk_37[1];
     // a pointer to a member function of this class: the pending callback, null when idle
-    void (Unk_DllPokeListVtable_00012A84::*m_pending)();
+    bool (Unk_DllPokeListVtable_00012A84::*m_pending)();
     u8 unk_40[0x4];  // typeinfer: highest offset the code touches
 };
 
