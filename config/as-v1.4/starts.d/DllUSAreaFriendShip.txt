@@ -1,0 +1,2 @@
+DllUSAreaFriendShip 00001550
+DllUSAreaFriendShip 00001F20
