@@ -3,10 +3,11 @@
 #define INCLUDE_UNK_SUB_MAIN_00398DE8_ARG0_H
 
 #include "types.h"
+#include "main/Unk_sub_main_00398DE8_temp_r0.h"
 
 struct Unk_sub_main_00398DE8_Arg0 {
     u8 pad_0[108];
-    s32 m_6c;
+    Unk_sub_main_00398DE8_temp_r0 *m_6c;   // sizeof 0x174 each
 };
 
 #endif
