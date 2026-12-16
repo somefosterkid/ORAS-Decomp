@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	24	24	1888	0	0	0	0
 DllBag	33	33	1036	0	0	0	0
-DllBattle	1958	1956	70828	0	2	0	0
+DllBattle	2015	2013	76928	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	445	445	13380	0	0	0	0
 DllBattlePartySelect	24	24	908	0	0	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	12	12	348	0	0	0	0
 DllEshop	42	42	712	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	2981	2981	78520	0	0	0	0
+DllField	2985	2985	78800	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	22	22	752	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -44,7 +44,7 @@ DllFriendEntry	14	14	496	0	0	0	0
 DllGameClearSave	9	9	328	0	0	0	0
 DllGameSync	44	44	816	0	0	0	0
 DllGift	49	49	832	0	0	0	0
-DllGts	250	250	5624	0	0	0	0
+DllGts	252	252	5672	0	0	0	0
 DllHeading	24	24	1076	0	0	0	0
 DllHologramMail	147	147	3856	0	0	0	0
 DllKawaigari	156	156	6124	0	0	0	0
@@ -79,10 +79,10 @@ DllSecretBaseQR	45	45	592	0	0	0	0
 DllSequence	633	633	13932	0	0	0	0
 DllShinkaDemo	12	12	392	0	0	0	0
 DllSkyTrip	45	45	1120	0	0	0	0
-DllSparring	127	127	3820	0	0	0	0
+DllSparring	128	128	3924	0	0	0	0
 DllSparringMenu	28	28	748	0	0	0	0
 DllStartMenu	28	27	500	0	1	0	0
-DllStatus	57	57	1608	0	0	0	0
+DllStatus	60	60	1716	0	0	0	0
 DllStrInput	12	12	1104	0	0	0	0
 DllSubScreenTutorial	16	16	408	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -91,7 +91,7 @@ DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
 DllTitle	129	129	3580	0	0	0	0
-DllTownmap	87	87	1600	0	0	0	0
+DllTownmap	88	88	1644	0	0	0	0
 DllTradeDemo	11	11	488	0	0	0	0
 DllTradelist	41	41	956	0	0	0	0
 DllTrainerCase	45	45	1256	0	0	0	0
@@ -115,10 +115,10 @@ DllUSMirror	14	14	120	0	0	0	0
 DllUSPassage	34	34	564	0	0	0	0
 DllUSPokecen	14	14	564	0	0	0	0
 DllUSR113	8	8	48	0	0	0	0
-DllUSSecretBase	269	269	10384	0	0	0	0
+DllUSSecretBase	275	275	10620	0	0	0	0
 DllUSShrine	13	13	232	0	0	0	0
 DllVSDemo	34	34	1260	0	0	0	0
-DllWazaOboe	41	41	1104	0	0	0	0
+DllWazaOboe	42	42	1152	0	0	0	0
 DllWazaOmoidashi	43	43	1064	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8388	8368	223624	0	20	0	0
+code.bin	8402	8382	224568	0	20	0	0
