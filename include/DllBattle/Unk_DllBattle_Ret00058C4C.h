@@ -7,6 +7,9 @@
 struct Unk_DllBattle_Ret00058C4C {
     u8 pad_0[12];
     u16 m_c;
+
+    s16 f_DllBattle_00051230(u32 k);
+    u32 f_DllBattle_00078818(u32 a1, u32 a2);
 };
 
 #endif
