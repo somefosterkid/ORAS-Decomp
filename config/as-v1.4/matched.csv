@@ -375,6 +375,7 @@ where,symbol,source,key
 0x0014EB54,sub_0014EB54,src/main/generated/tiny_000.cpp,8ed4958967c7d4ec
 0x0014EBEC,sub_0014EBEC,src/main/generated/tiny_000.cpp,d3ff10c2312aac19
 0x0014F294,sub_main_0014F294,src/main/autoport/main_0014F294.cpp,a0d5b49b19fd2a39
+0x0014F318,sub_main_0014F318,src/main/autoport/main_0014F318.cpp,7b3d0e1e0cdb8e94
 0x0014F840,sub_0014F840,src/main/generated/tiny_000.cpp,708e5ce279ecf085
 0x0014FB24,sub_0014FB24,src/main/generated/tiny_000.cpp,aa369399459601cb
 0x0015006C,_ZNK2nn3nex9Holder1388GetSub78Ev,src/main/nn/nex/NexCore.cpp,a7808ad7ac544af8
