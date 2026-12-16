@@ -8,8 +8,23 @@
 // module code.bin; vtable of 2 slots
 // RTTI: ...::DressUpManager
 //   base (long name, see classgraph.json) at +0x0
-class Unk_main_vtable_005E1930 {
+#include "main/Unk_main_vtable_005E1100.h"
+
+class Unk_main_vtable_005E1930;
+extern "C" Unk_main_vtable_005E1930 *data_0062F818;  // the singleton instance
+
+// gfl::base::Singleton<DressUpManager>: clears the instance pointer in its destructor
+class Unk_main_Singleton_DressUpManager {
 public:
+    ~Unk_main_Singleton_DressUpManager() {
+        if (data_0062F818 == 0) sub_0011F074(0, 0, 0);
+        data_0062F818 = 0;
+    }
+};
+
+class Unk_main_vtable_005E1930 : public Unk_main_Singleton_DressUpManager {
+public:
+    void Finalize();  // code.bin:00495788
     Unk_main_vtable_005E1930(u32 a1);  // ctor code.bin:0049E680
     virtual ~Unk_main_vtable_005E1930();  // slots 0,1
 };

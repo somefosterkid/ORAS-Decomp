@@ -6530,6 +6530,7 @@ where,symbol,source,key
 0x00494D70,sub_00494D70,src/main/unsorted/sub_00494D70.cpp,805143cdb4516d78
 0x00494D78,sub_00494D78,src/main/generated/tiny_004.cpp,11fb183faa692040
 0x00494D7C,sub_00494D7C,src/main/generated/tiny_004.cpp,aea50a76451c61f4
+0x00495904,_ZN24Unk_main_vtable_005E1930D0Ev,src/main/Unk_main_vtable_005E1930.cpp,2159a9b433bb1eb6
 0x00495A54,sub_00495A54,src/main/unsorted/sub_00495A54.cpp,57194fd2cc0fd510
 0x00495BF8,sub_main_00495BF8,src/main/autoport/main_004959F4.cpp,6a12725680a7506b
 0x00495D30,sub_00495D30,src/main/generated/tiny_004.cpp,d4bf005687907cf9
