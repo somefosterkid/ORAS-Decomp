@@ -204,7 +204,7 @@ struct Unk_main_vtable_005D57A8 {
     virtual void vf7();
     virtual void vf8();
     Unk_DestructibleMember m_member;
-    u8 unk_8[0x2c];  // typeinfer: highest offset the code touches
+    u8 unk_8_t[0x2c];  // typeinfer: highest offset the code touches
 };
 
 // 12 slots
@@ -239,7 +239,7 @@ struct Unk_main_vtable_005D6C50 {
     virtual void vf11();
     virtual void vf12();
     Unk_DestructibleMember m_member;
-    u8 unk_8[0x64];  // typeinfer: highest offset the code touches
+    u8 unk_8_t_t[0x64];  // typeinfer: highest offset the code touches
 };
 
 // --- Destructor that resets fields after the vtable store -------------------
@@ -251,7 +251,7 @@ struct Unk_main_vtable_005DC5AC {
     virtual void vf3();
     virtual void vf4();
     u32 m_4;
-    u8 unk_8[0x203];  // typeinfer: highest offset the code touches
+    u8 unk_8_t_t_t[0x203];  // typeinfer: highest offset the code touches
 };
 
 // 26 slots; m_18 = -1

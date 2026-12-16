@@ -32,7 +32,7 @@ public:
     u32 m_8c;  // +0x8c, 2 fn
     u32 m_90;  // +0x90, 1 fn
     u8 unk_8[0x8c];  // typeinfer: highest offset the code touches
-    u8 unk_8[0x8c];  // typeinfer: highest offset the code touches
+    u8 unk_8_t[0x8c];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit build: the object is at least 0x94 bytes (highest member seen).

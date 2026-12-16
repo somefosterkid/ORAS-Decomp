@@ -22,7 +22,7 @@ struct Unk_DllBattleMatch_vtable_000200C0 {
     virtual bool vf12();
 
     u8 unk_84[0x32];  // typeinfer: highest offset the code touches
-    u8 unk_84[0x32];  // typeinfer: highest offset the code touches
+    u8 unk_84_t[0x32];  // typeinfer: highest offset the code touches
 };
 
 #endif

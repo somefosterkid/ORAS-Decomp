@@ -31,7 +31,7 @@ public:
     u8 unk_5C[0x28];  // +0x5c: nothing seen to use it
     void *field_84;  // +0x84, a guess: a pointer, from 4 functions
     u8 unk_8[0x80];  // typeinfer: highest offset the code touches
-    u8 unk_8[0x80];  // typeinfer: highest offset the code touches
+    u8 unk_8_t[0x80];  // typeinfer: highest offset the code touches
 };
 
 #endif

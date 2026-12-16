@@ -28,7 +28,7 @@ public:
     virtual void vf16();  // slot 16 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf17();  // slot 17 (typeinfer: vtable of 18 slots in the binary)
     int Check(u32 arg);
-    u8 unk_28[0xa];  // typeinfer: highest offset the code touches
+    u8 unk_28_t[0xa];  // typeinfer: highest offset the code touches
 };
 
 class Unk_main_vtable_005DD708 : public Unk_main_TaggedBase {
@@ -41,7 +41,7 @@ public:
     virtual void vf16();  // slot 16 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf17();  // slot 17 (typeinfer: vtable of 18 slots in the binary)
     void Release();
-    u8 unk_28[0x50];  // typeinfer: highest offset the code touches
+    u8 unk_28_t_t[0x50];  // typeinfer: highest offset the code touches
 };
 
 #endif

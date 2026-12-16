@@ -126,7 +126,7 @@ public:
     virtual bool vf12();
 
     Unk_Deletable* m_owned84;
-    u8 unk_88[0x2e];  // typeinfer: highest offset the code touches
+    u8 unk_88_t[0x2e];  // typeinfer: highest offset the code touches
 };
 
 class Unk_DllBattleMatch_vtable_0001F0F8 : public Unk_DllBattleMatch_Base, public Unk_DllBattleMatch_Iface {
