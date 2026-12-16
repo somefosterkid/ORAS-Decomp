@@ -263,7 +263,7 @@ u32 sub_003BD790(u8 *);
 u32 sub_003FBFE4(u8 *, u32);
 u8 *sub_003FC27C(u32, u32);
 u32 sub_003FD378(u32, bool);
-u32 sub_0015EBE0(u32, u32);
+u32 sub_main_0015EBE0(u32, u32);
 u8 *sub_0011FBB8(u32, u32);
 u32 sub_001E7214(u32, u32);
 u32 sub_0050630C(u8 *, u32);
@@ -2959,7 +2959,7 @@ void sub_003FD368(u32 a0, u32 a1)
 //! 0x003FE320 sub_003FE320
 u32 sub_003FE320(Unk_sub_003FE320_Arg0 *a0)
 {
-    sub_0015EBE0(a0->m_14, (a0->m_18 << 2));
+    sub_main_0015EBE0(a0->m_14, (a0->m_18 << 2));
     a0->m_1a = (u16)0;
     a0->m_20 = (u16)0;
     return 0;

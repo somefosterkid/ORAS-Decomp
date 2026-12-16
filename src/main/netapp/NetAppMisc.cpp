@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/sub_00145334.h"
 
 extern "C" bool sub_004417A4(void* obj, u32 slot);
 extern "C" void* sub_00151D10(void* mgr, void* key);
-extern "C" void sub_00145334(void* dst, const void* src, u32 size);
 
 namespace netapp {
 

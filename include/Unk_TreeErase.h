@@ -8,7 +8,7 @@ struct Unk_TreeValP {
     u32 m_0;
 };
 
-void sub_0018627C(Unk_TreeValP *v);
+#include "proto/sub_0018627C.h"
 
 struct Unk_TreeNodeP {
     u8 m_pad0[8];

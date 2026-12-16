@@ -310,7 +310,7 @@ u32 sub_00164480(u8 *, u32, u32);
 u32 sub_00165AF4(u32);
 extern "C" u8 data_0062C430[];
 u32 sub_0015EBB0(u32, u32, u32, u32);
-u32 sub_0015EBE0(u32, u32, u32, u32);
+u32 sub_main_0015EBE0(u32, u32, u32, u32);
 u32 sub_00300CDC(u32, u32, u32, u32);
 #include "glob/Unk_data_006173D4.h"
 extern "C" Unk_data_006173D4 data_006173D4;
@@ -2121,7 +2121,7 @@ u32 sub_001499B0(Unk_sub_001499B0_Arg0 *a0, u32 a1, u32 a2)
         }
         return sub_0015EBB0(a1, a2, *(u32 *)(data_0062C430 + 4), a1);
     }
-    return sub_0015EBE0(a1, a2, a2, a1);
+    return sub_main_0015EBE0(a1, a2, a2, a1);
 }
 
 //! 0x001499F4 sub_001499F4
