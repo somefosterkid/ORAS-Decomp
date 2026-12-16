@@ -16886,6 +16886,7 @@ DllStatus:0x0000A648,Unk_DllStatus_vtable_00011384D1Ev,src/DllStatus/unsorted/Un
 DllStatus:0x0000A67C,f_DllStatus_0000A67C,src/DllStatus/generated/tiny_000.cpp,b5c070040a588341
 DllStatus:0x0000A680,f_DllStatus_0000A680,src/DllStatus/generated/tiny_000.cpp,bbb397fdbbba0980
 DllStatus:0x0000A684,f_DllStatus_0000A684,src/DllStatus/generated/tiny_000.cpp,c656379811c66332
+DllStatus:0x0000BFF4,Unk_DllStatus_vtable_000113BC::vf4,src/DllStatus/unsorted/Unk_DllStatus_vtable_000113BC.cpp,4bdd5c4d2ad07589
 DllStatus:0x0000C8B4,f_DllStatus_0000C8B4,src/DllStatus/generated/tiny_000.cpp,4e18703a0e6af8be
 DllStatus:0x0000C8B8,f_DllStatus_0000C8B8,src/DllStatus/generated/tiny_000.cpp,ac2371a8e9ad9069
 DllStatus:0x0000C968,f_DllStatus_0000C968,src/DllStatus/unsorted/f_DllStatus_0000C968.cpp,ce1fd699016d59fd
