@@ -3745,6 +3745,7 @@ where,symbol,source,key
 0x003B28E0,sub_003B28E0,src/main/generated/tiny_003.cpp,637169f1fb9fa4f5
 0x003B28E4,sub_003B28E4,src/main/generated/tiny_004.cpp,4df9cf02ef754de4
 0x003B2A18,sub_main_003B2A18,src/main/autoport/main_003B278C.cpp,7706214d2622db62
+0x003B2CD0,sub_main_003B2CD0,src/main/autoport/main_003B2CD0.cpp,2b21ca405f300487
 0x003B3750,sub_003B3750,src/main/generated/tiny_003.cpp,937f964c485aaebf
 0x003B3C70,sub_003B3C70,src/main/unsorted/sub_003B3C70.cpp,047b0634f44773b7
 0x003B3C7C,sub_003B3C7C,src/main/unsorted/sub_003B3C7C.cpp,7fc0274d8d32dd69
