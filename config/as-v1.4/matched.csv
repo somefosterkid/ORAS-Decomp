@@ -4716,6 +4716,7 @@ where,symbol,source,key
 0x0041E650,sub_0041E650,src/main/generated/tiny_003.cpp,e2151c3ecfac33a2
 0x0041E658,sub_0041E658,src/main/Small432670.cpp,54cae7b6978ddd78
 0x0041E988,Unk_main_vtable_005DFA1C::~Unk_main_vtable_005DFA1C@D0,src/main/unsorted/Unk_main_vtable_005DFA1C.cpp,7fcc48a6c01afbf4
+0x0041EAA4,sub_main_0041EAA4,src/main/autoport/main_0041EAA4.cpp,b4c7bbd417b6d541
 0x0041EADC,Unk_main_vtable_005DFA2C::vf2,src/main/unsorted/Unk_main_vtable_005DFA2C.cpp,f1db533427e13f4d
 0x0041EC48,sub_0041EC48,src/main/generated/tiny_003.cpp,bf7690ef4552405b
 0x0041EC64,Unk_main_vtable_005DFA2C::vf3,src/main/unsorted/Unk_main_vtable_005DFA2C.cpp,575f5121937135fe
