@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: poke_pic::PokePicSys
 class Unk_main_vtable_005E06AC {
 public:
     virtual void vf0();  // slot 0

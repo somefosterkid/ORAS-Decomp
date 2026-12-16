@@ -13,6 +13,11 @@ struct Unk_main_vtable_005D89E0_Poly {
 };
 
 // module code.bin; vtable of 18 slots
+// RTTI: ...::JobDataStoreFileServer
+//   base ...::StepSequenceJob at +0x0
+//   base nn::nex::NonCopyable at +0x0
+//   base ...::HttpEventListener at +0x68
+// secondary vptr at +0x68 (vtable code.bin:005D8840, 6 slots)
 class Unk_main_vtable_005D89E0 {
 public:
     virtual void vf0();  // slot 0

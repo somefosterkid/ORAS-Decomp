@@ -11,6 +11,8 @@ struct Unk_main_vtable_005DA7B0_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::Relay
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DA7B0 {
 public:
     Unk_main_vtable_005DA7B0();  // ctor code.bin:00184F20 code.bin:00240614

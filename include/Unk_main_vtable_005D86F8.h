@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 16 slots
+// RTTI: ...::SessionClockExtension
+//   base ...::SystemComponent at +0x0
 class Unk_main_vtable_005D86F8 {
 public:
     virtual void vf0();  // slot 0

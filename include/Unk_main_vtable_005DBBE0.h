@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::TransformAnimBlendOp at +0x0
 class Unk_main_vtable_005DBBE0 {
 public:
     virtual void vf0();  // slot 0

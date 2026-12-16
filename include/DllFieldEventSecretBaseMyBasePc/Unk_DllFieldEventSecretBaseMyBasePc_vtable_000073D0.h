@@ -6,6 +6,8 @@
 
 
 // module DllFieldEventSecretBaseMyBasePc; vtable of 5 slots
+// RTTI: ...::StateEndFade
+//   base ...::IState at +0x0
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073D0 {
 public:
     virtual void vf0();  // slot 0

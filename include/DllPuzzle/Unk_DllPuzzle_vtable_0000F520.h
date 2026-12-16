@@ -6,6 +6,7 @@
 
 
 // module DllPuzzle; vtable of 2 slots
+// RTTI: app::puzzle::Camera
 class Unk_DllPuzzle_vtable_0000F520 {
 public:
     Unk_DllPuzzle_vtable_0000F520();  // ctor DllPuzzle:0000B018

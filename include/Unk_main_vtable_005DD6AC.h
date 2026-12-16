@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 17 slots
+// RTTI: ...::ArcFileAccessor
+//   base ...::IArcFileAccessor at +0x0
 class Unk_main_vtable_005DD6AC {
 public:
     Unk_main_vtable_005DD6AC();  // ctor code.bin:00128C24

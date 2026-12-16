@@ -3,23 +3,22 @@
 #define INCLUDE_UNK_DLLPOKELISTVTABLE_00012ADC_H
 
 #include "types.h"
+#include "DllPokeList/Unk_DllPokeListVtable_00012A00.h"
 
 
 // module DllPokeList; vtable of 9 slots
-class Unk_DllPokeListVtable_00012ADC {
+// RTTI: ...::PromotionOperator
+//   base ...::OperatorBase at +0x0 (Unk_DllPokeListVtable_00012A00)
+class Unk_DllPokeListVtable_00012ADC : public Unk_DllPokeListVtable_00012A00 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual ~Unk_DllPokeListVtable_00012ADC();  // slots 0,1
+    virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 8 (parameters: lower bound from code)
-    u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 4 fn
+    virtual void vf8();  // slot 8
     u8 unk_10[0xc];
     void * m_1c;  // +0x1c, 3 fn
     u8 unk_20[0x4];

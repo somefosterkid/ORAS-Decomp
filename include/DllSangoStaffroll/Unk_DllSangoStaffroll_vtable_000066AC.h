@@ -6,6 +6,7 @@
 
 
 // module DllSangoStaffroll; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllSangoStaffroll_vtable_000066AC {
 public:
     Unk_DllSangoStaffroll_vtable_000066AC();  // ctor DllSangoStaffroll:000053DC DllSangoStaffroll:00005414

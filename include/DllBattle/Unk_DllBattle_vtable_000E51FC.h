@@ -71,6 +71,8 @@ struct Unk_DllBattle_vtable_000E51FC_Poly {
 };
 
 // module DllBattle; vtable of 48 slots
+// RTTI: btl::BtlvParticle
+//   base btl::BtlvObject at +0x0 (Unk_DllBattle_vtable_000E50C4)
 class Unk_DllBattle_vtable_000E51FC {
 public:
     virtual void vf0();  // slot 0

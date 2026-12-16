@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nw::anim::AnimFrame
 class Unk_main_vtable_005DC9B4 {
 public:
     virtual void vf0();  // slot 0

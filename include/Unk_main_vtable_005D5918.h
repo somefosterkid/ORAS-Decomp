@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 14 slots
+// RTTI: nn::nex::SessionSpace
+//   base ...::_DUPSPACE_SessionSpace at +0x0
 class Unk_main_vtable_005D5918 : public Unk_main_vtable_005D8AFC {
 public:
     virtual ~Unk_main_vtable_005D5918();  // slots 0,1

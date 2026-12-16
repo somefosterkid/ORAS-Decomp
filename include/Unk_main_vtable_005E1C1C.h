@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::DressUpResourceManager
 class Unk_main_vtable_005E1C1C {
 public:
     virtual void vf0();  // slot 0

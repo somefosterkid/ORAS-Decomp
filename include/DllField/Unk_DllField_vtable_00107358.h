@@ -15,6 +15,8 @@ struct Unk_DllField_vtable_00107358_Poly {
 };
 
 // module DllField; vtable of 20 slots
+// RTTI: field::PositionRail
+//   base field::PositionBase at +0x0 (Unk_DllField_vtable_00107308)
 class Unk_DllField_vtable_00107358 {
 public:
     virtual void vf0();  // slot 0

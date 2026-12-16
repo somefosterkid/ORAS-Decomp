@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DA4BC : public Unk_main_vtable_005D93F0 {
 public:
     virtual ~Unk_main_vtable_005DA4BC();  // slots 0,1

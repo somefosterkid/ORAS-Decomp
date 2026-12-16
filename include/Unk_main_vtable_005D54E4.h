@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: nn::nex::CallRegister
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D5628)
 class Unk_main_vtable_005D54E4 : public Unk_main_vtable_005DAC48 {
 public:
     virtual ~Unk_main_vtable_005D54E4();  // slots 0,1

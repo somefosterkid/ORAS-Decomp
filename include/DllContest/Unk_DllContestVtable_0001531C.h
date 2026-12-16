@@ -6,6 +6,7 @@
 
 
 // module DllContest; vtable of 2 slots
+// RTTI: contest::ContestAI
 class Unk_DllContestVtable_0001531C {
 public:
     virtual void vf0();  // slot 0

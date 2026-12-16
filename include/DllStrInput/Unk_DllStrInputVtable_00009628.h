@@ -13,6 +13,8 @@ struct Unk_DllStrInputVtable_00009628_Poly {
 
 // module DllStrInput; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: app::strinput::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllStrInputVtable_00009628 {
 public:
     Unk_DllStrInputVtable_00009628();  // ctor DllStrInput:000064E4

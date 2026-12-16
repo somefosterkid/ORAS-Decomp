@@ -3,16 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DEB2C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DEB54.h"
 
 
 // module code.bin; vtable of 3 slots
-class Unk_main_vtable_005DEB2C {
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DEB54)
+class Unk_main_vtable_005DEB2C : public Unk_main_vtable_005DEB54 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

@@ -100,10 +100,11 @@ struct Unk_DllContestVtable_00014F34_Poly {
 };
 
 // module DllContest; vtable of 73 slots
+// RTTI: contest::TargetModel
+//   base btl::BtlvModelPoke at +0x0 (Unk_DllBattle_vtable_000E5474)
 class Unk_DllContestVtable_00014F34 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllContestVtable_00014F34();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(f32 f0, f32 f1, f32 f2);  // slot 4 (parameters: lower bound from code)

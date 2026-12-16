@@ -6,18 +6,19 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllHologramMail_vtable_0000EF60_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllHologramMail_vtable_0000EF60_Poly();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(u32 a1);
+    virtual void vf4();
 };
 
+
 // module DllHologramMail; vtable of 2 slots
+// RTTI: ...::PersonManager
 class Unk_DllHologramMail_vtable_0000EF60 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllHologramMail_vtable_0000EF60();  // slots 0,1
+    void sub_00003B5C();
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0x14];
@@ -25,7 +26,7 @@ public:
     u8 unk_21[0x7];
     Unk_DllHologramMail_vtable_0000EF60_Poly *m_28;  // +0x28, 1 fn, slots called 0x4
     Unk_DllHologramMail_vtable_0000EF60_Poly *m_2c;  // +0x2c, 1 fn, slots called 0x4
-    u32 m_30;  // +0x30, 1 fn
+    Unk_DllHologramMail_vtable_0000EF60_Poly **m_30;  // pairs (object, data)  // +0x30, 1 fn
     Unk_DllHologramMail_vtable_0000EF60_Poly *m_34;  // +0x34, 1 fn, slots called 0x4,0x10
 };
 

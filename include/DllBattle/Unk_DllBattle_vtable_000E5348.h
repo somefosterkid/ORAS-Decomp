@@ -86,6 +86,8 @@ struct Unk_DllBattle_vtable_000E5348_Poly {
 };
 
 // module DllBattle; vtable of 11 slots
+// RTTI: btl::BtlvGaugeSelf
+//   base btl::BtlvGaugeBase at +0x0 (Unk_DllBattle_vtable_000E5314)
 class Unk_DllBattle_vtable_000E5348 {
 public:
     virtual void vf0();  // slot 0

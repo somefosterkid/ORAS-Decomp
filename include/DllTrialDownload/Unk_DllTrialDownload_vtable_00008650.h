@@ -6,6 +6,7 @@
 
 
 // module DllTrialDownload; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllTrialDownload_vtable_00008650 {
 public:
     Unk_DllTrialDownload_vtable_00008650();  // ctor DllTrialDownload:00002F6C DllTrialDownload:00002FC8

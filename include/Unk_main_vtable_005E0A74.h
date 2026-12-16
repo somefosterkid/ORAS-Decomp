@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: ...::PssPersonalSaveData
+//   base ...::SaveDataInterface at +0x0
 class Unk_main_vtable_005E0A74 {
 public:
     Unk_main_vtable_005E0A74();  // ctor code.bin:00465550 code.bin:004655F8

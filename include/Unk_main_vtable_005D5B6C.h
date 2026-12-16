@@ -12,6 +12,8 @@ struct Unk_main_vtable_005D5B6C_Poly {
 };
 
 // module code.bin; vtable of 9 slots
+// RTTI: nn::nex::DOCallContext
+//   base nn::nex::CallContext at +0x0
 class Unk_main_vtable_005D5B6C {
 public:
     virtual void vf0();  // slot 0

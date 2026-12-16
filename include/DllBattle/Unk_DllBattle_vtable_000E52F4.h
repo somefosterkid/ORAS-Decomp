@@ -6,6 +6,8 @@
 
 
 // module DllBattle; vtable of 6 slots
+// RTTI: btl::BtlvUiTokWin
+//   base btl::BtlvUiWork at +0x0
 class Unk_DllBattle_vtable_000E52F4 {
 public:
     virtual void vf0();  // slot 0

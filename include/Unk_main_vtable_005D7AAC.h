@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: ...::JoinStationOperation
+//   base ...::StationOperation at +0x0 (Unk_main_vtable_005D6BB0)
 class Unk_main_vtable_005D7AAC : public Unk_main_vtable_005DAD0C {
 public:
     virtual ~Unk_main_vtable_005D7AAC();  // slots 0,1

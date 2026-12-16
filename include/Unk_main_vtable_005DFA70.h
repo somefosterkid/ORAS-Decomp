@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 17 slots
+// RTTI: gflnet::NetAdapter
 class Unk_main_vtable_005DFA70 {
 public:
     Unk_main_vtable_005DFA70(u32 a1);  // ctor code.bin:00421010

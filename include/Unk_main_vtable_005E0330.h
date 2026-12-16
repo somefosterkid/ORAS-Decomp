@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: ...::CecAllocator
+//   base nn::fnd::IAllocator at +0x0
 class Unk_main_vtable_005E0330 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

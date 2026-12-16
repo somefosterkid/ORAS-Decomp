@@ -7,6 +7,11 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: imgdb::SdArchiveMounter
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DF8E0)
+//   base imgdb::ArchiveMounter at +0x4
+//   base (long name, see classgraph.json) at +0x0
+// secondary vptr at +0x4 (vtable code.bin:005DF598, 6 slots)
 class Unk_main_vtable_005DF768 : public Unk_main_vtable_005DF8E0 {
 public:
     virtual ~Unk_main_vtable_005DF768();  // slots 0,1

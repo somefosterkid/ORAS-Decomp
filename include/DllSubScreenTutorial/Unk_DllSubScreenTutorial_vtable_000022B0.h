@@ -15,6 +15,10 @@ struct Unk_DllSubScreenTutorial_vtable_000022B0_Poly {
 // module DllSubScreenTutorial; vtable of 14 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::View
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::UIInputListener at +0x74
+// secondary vptr at +0x74 (vtable DllSubScreenTutorial:000022F0, 7 slots)
 class Unk_DllSubScreenTutorial_vtable_000022B0 {
 public:
     Unk_DllSubScreenTutorial_vtable_000022B0();  // ctor DllSubScreenTutorial:00000FF8

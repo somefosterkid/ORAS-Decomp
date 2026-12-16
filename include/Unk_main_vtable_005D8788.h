@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 12 slots
+// RTTI: ...::UdsSocketTransportJob
+//   base nn::nex::Job at +0x0
 class Unk_main_vtable_005D8788 : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005D8788();  // slots 0,1

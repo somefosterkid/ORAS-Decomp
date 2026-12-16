@@ -17,6 +17,8 @@ struct Unk_main_vtable_005DB66C_Poly {
 };
 
 // module code.bin; vtable of 11 slots
+// RTTI: nw::gfx::SkeletalModel
+//   base nw::gfx::Model at +0x0 (Unk_main_vtable_005DBC74)
 class Unk_main_vtable_005DB66C {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module DllSangoStaffroll; vtable of 2 slots
+// RTTI: ...::StaffrollState
 class Unk_DllSangoStaffroll_vtable_0000668C {
 public:
     virtual void vf0();  // slot 0

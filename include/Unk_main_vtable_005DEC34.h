@@ -27,6 +27,8 @@ struct Unk_main_vtable_005DEC34_Poly {
 };
 
 // module code.bin; vtable of 24 slots
+// RTTI: pead::ExpHeap
+//   base pead::Heap at +0x0 (Unk_main_vtable_005DEB68)
 class Unk_main_vtable_005DEC34 {
 public:
     Unk_main_vtable_005DEC34();  // ctor code.bin:003BCAEC

@@ -11,6 +11,8 @@ struct Unk_DllField_vtable_0010B080_Poly {
 };
 
 // module DllField; vtable of 3 slots
+// RTTI: ...::FM_Training
+//   base ...::FM_Base at +0x0 (Unk_DllField_vtable_0010B06C)
 class Unk_DllField_vtable_0010B080 {
 public:
     virtual void vf0();  // slot 0

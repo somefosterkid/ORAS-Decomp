@@ -7,6 +7,8 @@
 class Unk_main_vtable_005D79E8;
 
 // module code.bin; vtable of 2 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::IteratorOverDOs at +0x0 (Unk_main_vtable_005D6524)
 class Unk_main_vtable_005D960C {
 public:
     Unk_main_vtable_005D960C();  // ctor code.bin:00237CF4 code.bin:0023AE8C code.bin:0023B84C code.bin:00246A2C code.bin:00247DF8 code.bin:00272274 code.bin:002A89CC

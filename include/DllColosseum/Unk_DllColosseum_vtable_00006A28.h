@@ -18,6 +18,7 @@ struct Unk_DllColosseum_vtable_00006A28_Poly {
 };
 
 // module DllColosseum; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllColosseum_vtable_00006A28 {
 public:
     Unk_DllColosseum_vtable_00006A28();  // ctor DllColosseum:000052B8 DllColosseum:00005324

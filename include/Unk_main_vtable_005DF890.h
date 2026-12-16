@@ -7,6 +7,9 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: imgdb::MpLoader
+//   base imgdb::JpegMpBaseLoader at +0x0 (Unk_main_vtable_005DF758)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DF890 : public Unk_main_vtable_005DF758 {
 public:
     virtual ~Unk_main_vtable_005DF890();  // slots 0,1

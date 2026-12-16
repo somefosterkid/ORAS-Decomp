@@ -6,6 +6,10 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
+//   base ...::H3dMeshListener at +0x8
+// secondary vptr at +0x8 (vtable code.bin:005DDB74, 3 slots)
 class Unk_main_vtable_005DDD4C {
 public:
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)

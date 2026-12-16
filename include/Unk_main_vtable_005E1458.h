@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::SystemEventManager
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005E1458 {
 public:
     virtual ~Unk_main_vtable_005E1458();  // slots 0,1

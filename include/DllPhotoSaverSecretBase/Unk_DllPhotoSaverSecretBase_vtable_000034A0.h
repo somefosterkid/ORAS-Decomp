@@ -13,6 +13,8 @@ struct Unk_DllPhotoSaverSecretBase_vtable_000034A0_Poly {
 };
 
 // module DllPhotoSaverSecretBase; vtable of 16 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::PhotoSaverViewUpper at +0x0 (Unk_DllPhotoSaverSecretBase_vtable_00003394)
 class Unk_DllPhotoSaverSecretBase_vtable_000034A0 {
 public:
     virtual void vf0();  // slot 0
@@ -20,8 +22,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_DllPhotoSaverSecretBase_vtable_000034A0();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9

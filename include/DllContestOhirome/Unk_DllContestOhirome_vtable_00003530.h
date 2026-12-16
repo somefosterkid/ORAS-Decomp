@@ -11,6 +11,8 @@ struct Unk_DllContestOhirome_vtable_00003530_Poly {
 };
 
 // module DllContestOhirome; vtable of 7 slots
+// RTTI: contest::OhiromeUi
+//   base btl::BtlvUiWork at +0x0
 class Unk_DllContestOhirome_vtable_00003530 {
 public:
     virtual void vf0();  // slot 0

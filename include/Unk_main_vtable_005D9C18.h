@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 8 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DA37C)
 class Unk_main_vtable_005D9C18 : public Unk_main_vtable_005D888C {
 public:
     virtual ~Unk_main_vtable_005D9C18();  // slots 0,1

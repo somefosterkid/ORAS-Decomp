@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::boss::TaskError
 class Unk_main_vtable_005DB224 {
 public:
     Unk_main_vtable_005DB224();  // ctor code.bin:002CC320

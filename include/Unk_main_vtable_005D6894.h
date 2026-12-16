@@ -3,19 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D6894_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D6420.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005D6894_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
-};
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D6894 {
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D6420)
+class Unk_main_vtable_005D6894 : public Unk_main_vtable_005D6420 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    Unk_main_vtable_005D6894_Poly *m_4;  // +0x4, 2 fn, slots called 0x4
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

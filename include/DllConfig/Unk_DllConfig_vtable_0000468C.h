@@ -6,6 +6,7 @@
 
 
 // module DllConfig; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllConfig_vtable_0000468C {
 public:
     Unk_DllConfig_vtable_0000468C();  // ctor DllConfig:000037EC DllConfig:0000382C DllConfig:000039AC DllConfig:000039E8

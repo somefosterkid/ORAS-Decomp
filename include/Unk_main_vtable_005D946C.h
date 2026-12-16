@@ -6,6 +6,9 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::RootObject at +0x0
+//   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D946C {
 public:
     virtual void vf0();  // slot 0

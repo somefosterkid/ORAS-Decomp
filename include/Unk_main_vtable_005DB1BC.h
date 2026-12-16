@@ -6,12 +6,14 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::TaskActionBase
 class Unk_main_vtable_005DB1BC {
 public:
     Unk_main_vtable_005DB1BC();  // ctor code.bin:002C67C4
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u8 unk_4[0x14];
+    u16 m_4;  // +0x4, 1 fn
+    u8 unk_6[0x12];
     u32 m_18;  // +0x18, 1 fn
 };
 

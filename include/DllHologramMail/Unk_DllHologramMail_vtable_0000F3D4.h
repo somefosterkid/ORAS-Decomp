@@ -13,6 +13,8 @@ struct Unk_DllHologramMail_vtable_0000F3D4_Poly {
 };
 
 // module DllHologramMail; vtable of 9 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllHologramMail_vtable_0000F3D4 {
 public:
     Unk_DllHologramMail_vtable_0000F3D4(u32 a1);  // ctor DllHologramMail:0000433C

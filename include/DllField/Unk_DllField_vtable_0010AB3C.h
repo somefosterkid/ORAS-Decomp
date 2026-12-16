@@ -7,6 +7,10 @@
 
 
 // module DllField; vtable of 5 slots
+// RTTI: ...::PssSubProcTradeCatch
+//   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
+//   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
+// secondary vptr at +0x38 (vtable DllField:0010AB40, 2 slots)
 class Unk_DllField_vtable_0010AB3C : public Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010AB3C();  // slots 0,1

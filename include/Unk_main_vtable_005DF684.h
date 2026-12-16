@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: imgdb::FileWriter
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DF684 {
 public:
     Unk_main_vtable_005DF684();  // ctor code.bin:00409940

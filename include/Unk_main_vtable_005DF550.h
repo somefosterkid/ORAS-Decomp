@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::MoveModelBase
+//   base ...::TerrainInterface at +0x0
 class Unk_main_vtable_005DF550 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

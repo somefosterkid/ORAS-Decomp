@@ -14,6 +14,8 @@ struct Unk_DllVSDemo_vtable_000034CC_Poly {
 
 // module DllVSDemo; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: app::vs_demo::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllVSDemo_vtable_000034CC : public Unk_DllVSDemo_vtable_00003560 {
 public:
     Unk_DllVSDemo_vtable_000034CC();  // ctor DllVSDemo:00002974

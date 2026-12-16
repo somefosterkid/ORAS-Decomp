@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 2 slots
+// RTTI: ...::PssPersonalEventList
 class Unk_DllField_vtable_00106CA4 {
 public:
     Unk_DllField_vtable_00106CA4();  // ctor DllField:00008D4C

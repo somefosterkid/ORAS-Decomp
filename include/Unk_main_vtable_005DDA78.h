@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::IsVisibleModelFunctor at +0x0
 class Unk_main_vtable_005DDA78 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

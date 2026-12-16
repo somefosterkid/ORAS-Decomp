@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::StationProbeList
+//   base (long name, see classgraph.json) at +0x4
 class Unk_main_vtable_005D6BD0 {
 public:
     virtual void vf0();  // slot 0

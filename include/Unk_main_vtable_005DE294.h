@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
+// RTTI: ...::DebugPixelShader
+//   base gfl::grp::util::IShader at +0x0
 class Unk_main_vtable_005DE294 {
 public:
     virtual void vf0();  // slot 0

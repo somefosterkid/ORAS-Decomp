@@ -11,6 +11,10 @@ struct Unk_DllBattleMatch_vtable_0001FB68_Poly {
 };
 
 // module DllBattleMatch; vtable of 7 slots
+// RTTI: ...::ProcRankingOpponent
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+//   base (long name, see classgraph.json) at +0x54
+// secondary vptr at +0x54 (vtable DllBattleMatch:0001FB8C, 11 slots)
 class Unk_DllBattleMatch_vtable_0001FB68 {
 public:
     virtual void vf0();  // slot 0

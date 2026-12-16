@@ -6,6 +6,7 @@
 
 
 // module DllRandomTrade; vtable of 2 slots
+// RTTI: ...::RandomTradeBoxCall
 class Unk_DllRandomTrade_vtable_000054AC {
 public:
     virtual void vf0();  // slot 0

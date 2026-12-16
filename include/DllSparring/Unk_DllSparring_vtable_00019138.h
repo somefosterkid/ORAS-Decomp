@@ -7,6 +7,8 @@
 class Unk_main_vtable_005E1930;
 
 // module DllSparring; vtable of 18 slots
+// RTTI: actor::ActorH3DModel
+//   base actor::ActorModelBase at +0x0
 class Unk_DllSparring_vtable_00019138 {
 public:
     Unk_DllSparring_vtable_00019138();  // ctor DllSparring:0000DB50

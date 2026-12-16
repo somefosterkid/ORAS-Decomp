@@ -6,6 +6,8 @@
 
 
 // module DllSequence; vtable of 4 slots
+// RTTI: ...::CommandFactory
+//   base ...::ICommandFactory at +0x0
 class Unk_DllSequence_vtable_000179A8 {
 public:
     virtual void vf0();  // slot 0

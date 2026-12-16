@@ -8,6 +8,8 @@ class Unk_main_vtable_005D79E8;
 class Unk_main_vtable_005DAD0C;
 
 // module code.bin; vtable of 10 slots
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::DOOperation at +0x0 (Unk_main_vtable_005D4FDC)
 class Unk_main_vtable_005D9C40 {
 public:
     Unk_main_vtable_005D9C40(u32 a1, Unk_main_vtable_005D79E8 *a2);  // ctor code.bin:00245424

@@ -15,6 +15,8 @@ struct Unk_DllField_vtable_0010A7A4_Poly {
 };
 
 // module DllField; vtable of 13 slots
+// RTTI: field::GridRail
+//   base field::GridBase at +0x0 (Unk_DllField_vtable_0010A768)
 class Unk_DllField_vtable_0010A7A4 {
 public:
     virtual void vf0();  // slot 0

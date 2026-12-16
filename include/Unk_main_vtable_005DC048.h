@@ -10,6 +10,8 @@ struct Unk_main_vtable_005DC048_Poly {
 };
 
 // module code.bin; vtable of 35 slots
+// RTTI: nw::lyt::TextBox
+//   base nw::lyt::Pane at +0x0 (Unk_main_vtable_005DBE20)
 class Unk_main_vtable_005DC048 {
 public:
     virtual void vf0();  // slot 0

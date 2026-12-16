@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 18 slots
+// RTTI: nw::gfx::SceneTraverser
+//   base nw::gfx::ISceneVisitor at +0x0
 class Unk_main_vtable_005DB6F0 {
 public:
     virtual void vf0();  // slot 0

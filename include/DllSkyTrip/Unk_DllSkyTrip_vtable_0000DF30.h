@@ -3,18 +3,19 @@
 #define INCLUDE_UNK_DLLSKYTRIP_VTABLE_0000DF30_H
 
 #include "types.h"
+#include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DF10.h"
 
 
 // module DllSkyTrip; vtable of 6 slots
-class Unk_DllSkyTrip_vtable_0000DF30 {
+// RTTI: ...::BMLegendPoint
+//   base ...::BuildModel at +0x0 (Unk_DllSkyTrip_vtable_0000DF10)
+class Unk_DllSkyTrip_vtable_0000DF30 : public Unk_DllSkyTrip_vtable_0000DF10 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
+    virtual ~Unk_DllSkyTrip_vtable_0000DF30();  // slots 0,1
+    virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x40];
+    u8 unk_1C[0x28];
     u32 m_44;  // +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn

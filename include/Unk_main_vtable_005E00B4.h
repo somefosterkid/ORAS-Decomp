@@ -13,10 +13,11 @@ struct Unk_main_vtable_005E00B4_Poly {
 };
 
 // module code.bin; vtable of 8 slots
+// RTTI: ...::DeliveryWirelessSystem
+//   base ...::DeliverySystem at +0x0 (Unk_main_vtable_005DFFBC)
 class Unk_main_vtable_005E00B4 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005E00B4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

@@ -11,6 +11,8 @@ struct Unk_DllField_vtable_00107440_Poly {
 };
 
 // module DllField; vtable of 7 slots
+// RTTI: ...::System
+//   base ...::IButtonCallback at +0x0
 class Unk_DllField_vtable_00107440 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

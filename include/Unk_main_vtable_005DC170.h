@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 11 slots
+// RTTI: nw::lyt::Material
 class Unk_main_vtable_005DC170 {
 public:
     Unk_main_vtable_005DC170();  // ctor code.bin:00329670

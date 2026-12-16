@@ -16,6 +16,7 @@ struct Unk_DllWazaOmoidashi_vtable_00006C38_Poly {
 };
 
 // module DllWazaOmoidashi; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllWazaOmoidashi_vtable_00006C38 {
 public:
     Unk_DllWazaOmoidashi_vtable_00006C38();  // ctor DllWazaOmoidashi:00002E24 DllWazaOmoidashi:00004194 DllWazaOmoidashi:00004208

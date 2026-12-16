@@ -10,6 +10,7 @@ struct Unk_main_vtable_005DFBD4_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: gflnet::err::ErrTimeout
 class Unk_main_vtable_005DFBD4 {
 public:
     Unk_main_vtable_005DFBD4();  // ctor code.bin:00421B5C code.bin:0043132C

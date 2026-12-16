@@ -12,6 +12,8 @@ struct Unk_main_vtable_005DAF40_Poly {
 
 // module code.bin; vtable of 13 slots
 // base object Unk_main_vtable_005D50E0 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::UdsTransportAdapter
+//   base ...::TransportAdapter at +0x0 (Unk_main_vtable_005D6C50)
 class Unk_main_vtable_005DAF40 {
 public:
     Unk_main_vtable_005DAF40();  // ctor code.bin:002BE00C

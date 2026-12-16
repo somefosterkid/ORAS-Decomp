@@ -6,6 +6,12 @@
 
 
 // module DllHologramMail; vtable of 21 slots
+// RTTI: ...::NetworkBossUpdater
+//   base (long name, see classgraph.json) at +0x0
+//   base ...::BossEventListener at +0x4
+//   base ...::WifiConnectListener at +0x8
+// secondary vptr at +0x4 (vtable DllHologramMail:0000F2B4, 9 slots)
+// secondary vptr at +0x8 (vtable DllHologramMail:0000F2E0, 4 slots)
 class Unk_DllHologramMail_vtable_0000F258 {
 public:
     virtual void vf0();  // slot 0

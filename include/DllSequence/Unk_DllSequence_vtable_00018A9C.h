@@ -11,6 +11,8 @@ struct Unk_DllSequence_vtable_00018A9C_Poly {
 };
 
 // module DllSequence; vtable of 12 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00018A9C {
 public:
     virtual void vf0();  // slot 0

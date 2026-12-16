@@ -6,6 +6,7 @@
 
 
 // module DllNuts; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllNuts_vtable_0000E740 {
 public:
     Unk_DllNuts_vtable_0000E740();  // ctor DllNuts:00007C58 DllNuts:00007C90

@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::DuplicationSpaceTable
+//   base ...::PseudoSingleton at +0x0 (Unk_main_vtable_005D65D8)
 class Unk_main_vtable_005D82FC {
 public:
     virtual void vf0();  // slot 0

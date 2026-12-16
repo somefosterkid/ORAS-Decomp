@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 19 slots
+// RTTI: nn::nex::_DO_Session
+//   base nn::nex::RootDO at +0x0
 class Unk_main_vtable_005D543C : public Unk_main_vtable_005D6854 {
 public:
     virtual ~Unk_main_vtable_005D543C();  // slots 0,1

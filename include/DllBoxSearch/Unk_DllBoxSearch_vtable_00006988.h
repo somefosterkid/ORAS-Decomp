@@ -15,6 +15,7 @@ struct Unk_DllBoxSearch_vtable_00006988_Poly {
 };
 
 // module DllBoxSearch; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllBoxSearch_vtable_00006988 {
 public:
     Unk_DllBoxSearch_vtable_00006988();  // ctor DllBoxSearch:0000511C DllBoxSearch:00005184

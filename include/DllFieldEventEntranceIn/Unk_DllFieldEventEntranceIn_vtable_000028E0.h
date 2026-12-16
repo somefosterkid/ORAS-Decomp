@@ -6,6 +6,8 @@
 
 
 // module DllFieldEventEntranceIn; vtable of 8 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllFieldEventEntranceIn_vtable_00002818)
 class Unk_DllFieldEventEntranceIn_vtable_000028E0 {
 public:
     Unk_DllFieldEventEntranceIn_vtable_000028E0();  // ctor DllFieldEventEntranceIn:000005D8

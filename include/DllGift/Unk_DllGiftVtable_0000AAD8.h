@@ -6,6 +6,12 @@
 
 
 // module DllGift; vtable of 12 slots
+// RTTI: ...::WonderGiftRecv
+//   base ...::DeliveryRecvListener at +0x0
+//   base ...::DeliveryFileListFilter at +0x4
+//   base ...::DeliveryIRPowerManager at +0x8
+// secondary vptr at +0x4 (vtable DllGift:0000AB10, 3 slots)
+// secondary vptr at +0x8 (vtable DllGift:0000AB24, 1 slots)
 class Unk_DllGiftVtable_0000AAD8 {
 public:
     Unk_DllGiftVtable_0000AAD8();  // ctor DllGift:00001784

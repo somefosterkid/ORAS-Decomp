@@ -12,6 +12,7 @@ struct Unk_DllTradelistVtable_0000DB84_Poly {
 };
 
 // module DllTradelist; vtable of 2 slots
+// RTTI: ...::CommSystem
 class Unk_DllTradelistVtable_0000DB84 {
 public:
     virtual void vf0();  // slot 0

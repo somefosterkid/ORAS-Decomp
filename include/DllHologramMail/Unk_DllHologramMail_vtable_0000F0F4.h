@@ -19,6 +19,10 @@ struct Unk_DllHologramMail_vtable_0000F0F4_Poly {
 };
 
 // module DllHologramMail; vtable of 25 slots
+// RTTI: ...::NetworkMailListView
+//   base ...::MailListView at +0x0 (Unk_DllHologramMail_vtable_0000EE4C)
+// secondary vptr at +0x74 (vtable DllHologramMail:0000F160, 4 slots)
+// secondary vptr at +0x78 (vtable DllHologramMail:0000F178, 1 slots)
 class Unk_DllHologramMail_vtable_0000F0F4 {
 public:
     virtual void vf0();  // slot 0
@@ -26,8 +30,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_DllHologramMail_vtable_0000F0F4();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9

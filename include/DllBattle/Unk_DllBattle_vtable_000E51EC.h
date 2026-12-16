@@ -6,6 +6,7 @@
 
 
 // module DllBattle; vtable of 2 slots
+// RTTI: btl::BtlvUiYesno
 class Unk_DllBattle_vtable_000E51EC {
 public:
     virtual void vf0();  // slot 0

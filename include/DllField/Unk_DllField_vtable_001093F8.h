@@ -3,22 +3,18 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001093F8_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_vtable_001095EC.h"
 
 
 // module DllField; vtable of 12 slots
-class Unk_DllField_vtable_001093F8 {
+// RTTI: ...::EffectOchibaGimmick
+//   base ...::EffectKakureminoBase at +0x0 (Unk_DllField_vtable_001095EC)
+class Unk_DllField_vtable_001093F8 : public Unk_DllField_vtable_001095EC {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
-    virtual void vf10(u32 a1, u32 a2);  // slot 10 (parameters: lower bound from code)
+    virtual void vf9();  // slot 9
+    virtual void vf10(u32 a1, u32 a2, u32 a3);  // slot 10 (parameters: lower bound from code)
     virtual void vf11();  // slot 11
 };
 

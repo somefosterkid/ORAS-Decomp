@@ -11,6 +11,7 @@ struct Unk_DllField_vtable_00107B38_Poly {
 };
 
 // module DllField; vtable of 2 slots
+// RTTI: ...::FieldNutsModel
 class Unk_DllField_vtable_00107B38 {
 public:
     virtual void vf0();  // slot 0

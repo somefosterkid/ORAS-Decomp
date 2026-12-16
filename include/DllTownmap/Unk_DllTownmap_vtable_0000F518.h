@@ -6,6 +6,7 @@
 
 
 // module DllTownmap; vtable of 3 slots
+// RTTI: app::townmap::NaviUtil
 class Unk_DllTownmap_vtable_0000F518 {
 public:
     virtual void vf0();  // slot 0

@@ -11,6 +11,8 @@ struct Unk_DllBag_vtable_00015C88_Poly {
 };
 
 // module DllBag; vtable of 3 slots
+// RTTI: app::bag::GraphicWork
+//   base print::MsgCallback at +0x0
 class Unk_DllBag_vtable_00015C88 {
 public:
     Unk_DllBag_vtable_00015C88();  // ctor DllBag:0000BCB0

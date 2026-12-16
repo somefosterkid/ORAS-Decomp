@@ -22,6 +22,8 @@ struct Unk_DllBattleMatch_vtable_0001EE28_Poly {
 };
 
 // module DllBattleMatch; vtable of 13 slots
+// RTTI: ...::ParentView
+//   base ...::ViewBase at +0x0
 class Unk_DllBattleMatch_vtable_0001EE28 {
 public:
     virtual void vf0();  // slot 0

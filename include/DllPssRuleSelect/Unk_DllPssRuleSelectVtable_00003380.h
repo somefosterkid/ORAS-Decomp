@@ -6,6 +6,7 @@
 
 
 // module DllPssRuleSelect; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllPssRuleSelectVtable_00003380 {
 public:
     Unk_DllPssRuleSelectVtable_00003380();  // ctor DllPssRuleSelect:000024D8 DllPssRuleSelect:00002510

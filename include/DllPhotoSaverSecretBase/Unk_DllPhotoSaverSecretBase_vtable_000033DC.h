@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPHOTOSAVERSECRETBASE_VTABLE_000033DC_H
 #define INCLUDE_UNK_DLLPHOTOSAVERSECRETBASE_VTABLE_000033DC_H
 
@@ -18,6 +18,9 @@ struct Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly {
 };
 
 // module DllPhotoSaverSecretBase; vtable of 13 slots
+// RTTI: (long name, see classgraph.json)
+//   base app::PhotoSaverProc at +0x0
+// secondary vptr at +0x20 (vtable DllPhotoSaverSecretBase:00003418, 3 slots)
 class Unk_DllPhotoSaverSecretBase_vtable_000033DC : public Unk_DllPhotoSaverSecretBase_vtable_000034E8 {
 public:
     virtual ~Unk_DllPhotoSaverSecretBase_vtable_000033DC();  // slots 0,1

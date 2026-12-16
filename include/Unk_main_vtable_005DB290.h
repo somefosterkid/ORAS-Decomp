@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: nn::crypto::RsaContext
+//   base ...::PublicKeyContextBase at +0x0
 class Unk_main_vtable_005DB290 {
 public:
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)

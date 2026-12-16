@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 9 slots
+// RTTI: ...::EvTypeClash
+//   base ...::EvTypeBase at +0x0
 class Unk_DllField_vtable_00107C04 {
 public:
     virtual void vf0();  // slot 0

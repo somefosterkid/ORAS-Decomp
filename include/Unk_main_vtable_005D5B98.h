@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::ElectionTable
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D5B98 {
 public:
     virtual void vf0();  // slot 0

@@ -3,17 +3,20 @@
 #define INCLUDE_UNK_DLLUSAREAFRIENDSHIP_VTABLE_00004C74_H
 
 #include "types.h"
+#include "DllUSAreaFriendShip/Unk_DllUSAreaFriendShip_vtable_00004C98.h"
 
 
 // module DllUSAreaFriendShip; vtable of 7 slots
-class Unk_DllUSAreaFriendShip_vtable_00004C74 {
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllUSAreaFriendShip_vtable_00004C98)
+class Unk_DllUSAreaFriendShip_vtable_00004C74 : public Unk_DllUSAreaFriendShip_vtable_00004C98 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     u32 m_4;  // +0x4, 4 fn
     void * m_8;  // +0x8, 2 fn

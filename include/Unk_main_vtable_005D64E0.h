@@ -6,10 +6,11 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::GlobalVariables
+//   base ...::RefCountedObject at +0x0 (Unk_main_vtable_005D6B90)
 class Unk_main_vtable_005D64E0 {
 public:
-    virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D64E0();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

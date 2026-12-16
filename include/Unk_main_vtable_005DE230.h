@@ -20,6 +20,7 @@ struct Unk_main_vtable_005DE230_Poly {
 };
 
 // module code.bin; vtable of 23 slots
+// RTTI: gfl::grp::map::System
 class Unk_main_vtable_005DE230 {
 public:
     Unk_main_vtable_005DE230();  // ctor code.bin:003A10E0
@@ -79,7 +80,17 @@ public:
     u8 unk_75[0x2f];
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 2 fn
-    u8 unk_AC[0x3d8];
+    void * m_ac;  // +0xac, 2 fn
+    void * m_b0;  // +0xb0, 2 fn
+    u8 unk_B4[0x112];
+    u16 m_1c6;  // +0x1c6, 1 fn
+    u8 unk_1C8[0x2a0];
+    void * m_468;  // +0x468, 2 fn
+    u32 m_46c;  // +0x46c, 2 fn
+    u8 unk_470[0x8];
+    u32 m_478;  // +0x478, 1 fn
+    u32 m_47c;  // +0x47c, 1 fn
+    u8 unk_480[0x4];
 };
 
 // allocated with size 0x484 at 1 constructor call site(s) (32-bit layout)

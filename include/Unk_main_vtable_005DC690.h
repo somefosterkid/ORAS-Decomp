@@ -3,15 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC690_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DC62C.h"
 
 
 // module code.bin; vtable of 3 slots
-class Unk_main_vtable_005DC690 {
+// RTTI: ...::DataLoadTask
+//   base nw::snd::internal::Task at +0x0 (Unk_main_vtable_005DC62C)
+class Unk_main_vtable_005DC690 : public Unk_main_vtable_005DC62C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DC690();  // slots 0,1
     virtual void vf2();  // slot 2
-    u8 unk_4[0x18];
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x4];

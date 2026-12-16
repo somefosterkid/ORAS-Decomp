@@ -6,6 +6,7 @@
 
 
 // module DllPssAssistPower; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllPssAssistPower_vtable_000046E8 {
 public:
     Unk_DllPssAssistPower_vtable_000046E8();  // ctor DllPssAssistPower:00000D64 DllPssAssistPower:00000D9C

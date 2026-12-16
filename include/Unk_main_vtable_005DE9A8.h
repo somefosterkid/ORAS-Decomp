@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: (long name, see classgraph.json)
 class Unk_main_vtable_005DE9A8 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::IpcManager
 class Unk_main_vtable_005DB204 {
 public:
     Unk_main_vtable_005DB204();  // ctor code.bin:00500000

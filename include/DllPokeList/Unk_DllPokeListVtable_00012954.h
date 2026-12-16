@@ -6,6 +6,7 @@
 
 
 // module DllPokeList; vtable of 2 slots
+// RTTI: ...::DrawerBase
 class Unk_DllPokeListVtable_00012954 {
 public:
     virtual void vf0();  // slot 0

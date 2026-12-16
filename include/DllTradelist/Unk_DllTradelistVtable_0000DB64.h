@@ -6,6 +6,7 @@
 
 
 // module DllTradelist; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllTradelistVtable_0000DB64 {
 public:
     Unk_DllTradelistVtable_0000DB64();  // ctor DllTradelist:0000B82C DllTradelist:0000B880

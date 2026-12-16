@@ -15,6 +15,10 @@ struct Unk_main_vtable_005DCD38_Poly {
 
 // module code.bin; vtable of 15 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::GraphicWork
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::UIInputListener at +0x74
+// secondary vptr at +0x74 (vtable code.bin:005DCB8C, 7 slots)
 class Unk_main_vtable_005DCD38 {
 public:
     Unk_main_vtable_005DCD38(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:0033EA80

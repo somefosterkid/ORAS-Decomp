@@ -17,6 +17,14 @@ struct Unk_DllGiftVtable_0000AA00_Poly {
 
 // module DllGift; vtable of 21 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::WonderGiftProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+//   base ...::UIInputListener at +0x20
+//   base ...::UITouchBarListener at +0x24
+//   base ...::PGLConnectorListener at +0x28
+// secondary vptr at +0x20 (vtable DllGift:0000AA5C, 7 slots)
+// secondary vptr at +0x24 (vtable DllGift:0000AA80, 3 slots)
+// secondary vptr at +0x28 (vtable DllGift:0000AA94, 15 slots)
 class Unk_DllGiftVtable_0000AA00 {
 public:
     Unk_DllGiftVtable_0000AA00();  // ctor DllGift:00004280

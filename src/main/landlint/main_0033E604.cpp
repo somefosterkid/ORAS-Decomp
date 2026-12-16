@@ -1,0 +1,22 @@
+//! 0x0033E604 sub_main_0033E604
+#include "types.h"
+#include "main/Unk_sub_main_0033E604_Arg0.h"
+//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
+typedef long long s64;
+typedef unsigned long long u64;
+
+
+extern "C" s32 sub_main_0033B918(...);
+extern "C" s32 sub_main_0033DD4C(...);
+
+
+extern "C" void sub_main_0033E604(Unk_sub_main_0033E604_Arg0 *arg0) {
+    s32 temp_r0;
+
+    temp_r0 = arg0->m_4;
+    arg0->m_29 = 1;
+    if (temp_r0 != 0) {
+        sub_main_0033DD4C(temp_r0, 1, 0, 0x1B);
+        sub_main_0033B918(arg0->m_4, 0);
+    }
+}

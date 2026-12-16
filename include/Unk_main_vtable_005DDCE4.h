@@ -13,6 +13,8 @@ struct Unk_main_vtable_005DDCE4_Poly {
 };
 
 // module code.bin; vtable of 5 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::IMaterialIdGenerator at +0x0
 class Unk_main_vtable_005DDCE4 {
 public:
     virtual void vf0();  // slot 0

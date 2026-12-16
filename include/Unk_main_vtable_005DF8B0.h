@@ -6,6 +6,9 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: imgdb::MpDecoder
+//   base ...::JpegMpBaseDecoder at +0x0
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DF8B0 {
 public:
     virtual void vf0();  // slot 0

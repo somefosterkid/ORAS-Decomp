@@ -6,6 +6,7 @@
 
 
 // module DllStartMenu; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllStartMenu_vtable_000022B0 {
 public:
     Unk_DllStartMenu_vtable_000022B0();  // ctor DllStartMenu:00001B08 DllStartMenu:00001B40

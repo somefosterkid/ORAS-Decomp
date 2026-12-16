@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: nw::snd::internal::Task
 class Unk_main_vtable_005DC62C {
 public:
     Unk_main_vtable_005DC62C();  // ctor code.bin:0017B43C

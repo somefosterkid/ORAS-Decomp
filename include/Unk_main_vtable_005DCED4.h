@@ -3,18 +3,17 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DCED4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCE84.h"
 
 
 // module code.bin; vtable of 8 slots
-class Unk_main_vtable_005DCED4 {
+// RTTI: (long name, see classgraph.json)
+//   base ...::PssProfileCategory at +0x0 (Unk_main_vtable_005DCE84)
+class Unk_main_vtable_005DCED4 : public Unk_main_vtable_005DCE84 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual void vf4();  // slot 4
     virtual void vf7();  // slot 7
     u8 unk_4[0x10];
     s8 m_14;  // +0x14, 1 fn
