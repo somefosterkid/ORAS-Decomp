@@ -2,18 +2,10 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_000507C0_Pair {
-    u32 m_high;
-    u32 m_low;
-};
+#include "DllField/Unk_000507C0_Pair.h"
 
-struct Unk_000507C0_Item {
-    u8 unk_0[0x4];
-    Unk_000507C0_Pair m_pair;
-};
-struct Unk_000507C0 {
-    u32 f_DllField_000507C0(const Unk_000507C0_Item* item);
-};
+#include "DllField/Unk_000507C0_Item.h"
+#include "DllField/Unk_000507C0.h"
 
 // the two words at +4 and +8 of the object it is given, joined as high and low half (it does not read its own)
 //! DllField:0x000507C0 f_DllField_000507C0

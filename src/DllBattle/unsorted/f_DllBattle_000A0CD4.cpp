@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_000A0CD4 {
-    u8 unk_0[0x10];
-    u32 m_value;
-};
+#include "DllBattle/Unk_000A0CD4.h"
 
 extern Unk_000A0CD4 data_DllBattle_00104BC8;
 

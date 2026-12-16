@@ -2,19 +2,11 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_00002220_Part { u32 unk_0; };
+#include "DllBattle/Unk_00002220_Part.h"
 
-struct Unk_00002220_Child {
-    u8 unk_0[0x30];
-    Unk_00002220_Part m_part;
-};
+#include "DllBattle/Unk_00002220_Child.h"
 
-class Unk_00002220 {
-    u8 unk_0[0xD38];
-    Unk_00002220_Child* m_child;
-public:
-    Unk_00002220_Part* f_DllBattle_00002220();
-};
+#include "Unk_00002220.h"
 
 // the address of a member at +0x30 of the object at +0xD38
 //! DllBattle:0x00002220 f_DllBattle_00002220

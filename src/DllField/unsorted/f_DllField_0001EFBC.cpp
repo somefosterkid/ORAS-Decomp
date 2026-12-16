@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_0001EFBC {
-    u8 m_a;
-    u8 unk_1[0x3];
-    u32 m_b;
-    void f_DllField_0001EFBC();
-};
+#include "DllField/Unk_0001EFBC.h"
 
 // clears the byte at +0 and the word at +4
 //! DllField:0x0001EFBC f_DllField_0001EFBC

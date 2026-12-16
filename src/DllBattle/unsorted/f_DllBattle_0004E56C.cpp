@@ -2,19 +2,9 @@
 
 // Class, field and function names are guesses.
 
-struct Unk_DllBattle_0004E56C_Entry {
-    u8 unk_0[0x70];
-    s32 m_vals[7];
-};
+#include "DllBattle/Unk_DllBattle_0004E56C_Entry.h"
 
-struct Unk_DllBattle_0004E56C {
-    u8 unk_0[0x17C];
-    s32 m_count;
-    Unk_DllBattle_0004E56C_Entry* m_entries;
-
-    void f_DllBattle_00001530(s32 i, s32 v, u32 a2);
-    void f_DllBattle_0004E56C(u32 idx, u32 a2);
-};
+#include "DllBattle/Unk_DllBattle_0004E56C.h"
 
 //! DllBattle:0x0004E56C f_DllBattle_0004E56C
 void Unk_DllBattle_0004E56C::f_DllBattle_0004E56C(u32 idx, u32 a2) {

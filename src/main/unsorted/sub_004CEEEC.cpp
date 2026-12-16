@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_004CEEEC {
-    u8 unk_0[0x20];
-    u32 m_20;
-public:
-    u32 sub_004CEEEC();
-};
+#include "main/Unk_004CEEEC.h"
 
 // the u32 at +0x20, read
 //! code.bin:0x004CEEEC sub_004CEEEC

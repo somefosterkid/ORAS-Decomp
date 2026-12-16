@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_000CC264_Item {
-    u8 unk_0[0x10];
-    u32 m_value;
-};
+#include "DllBattle/Unk_000CC264_Item.h"
 
 void f_DllBattle_00051108(u32 a, u32 b, u32 c, const Unk_000CC264_Item* item);
 

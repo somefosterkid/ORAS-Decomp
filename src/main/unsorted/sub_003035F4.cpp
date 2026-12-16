@@ -1,9 +1,6 @@
 #include "Unk_BitFlag.h"
 
-struct Unk_Obj3035F4 { // guess
-    u8 pad_00[0x3C];
-    Unk_BitFlag flags_3c;
-};
+#include "main/Unk_Obj3035F4.h"
 
 //! code.bin:0x003035F4 sub_003035F4
 void sub_003035F4(Unk_Obj3035F4* obj) {

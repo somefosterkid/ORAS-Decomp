@@ -3,17 +3,9 @@
 // xy_system::sequence::CommandDepthOfFieldParamAnime virtual slot 4
 extern u32 f_DllSequence_00000430(void* ctx, void* dst);
 
-struct Unk_SeqCtx {
-    u8 pad_00[0x27C];
-    void* ptr_27c;
-};
+#include "DllSequence/Unk_SeqCtx.h"
 
-struct Unk_CmdSlot4_3C {
-    u8 pad_00[0x0C];
-    Unk_SeqCtx* ctx_0c;
-    u8 pad_10[0x2C];
-    u8 dst_3c[4];
-};
+#include "DllSequence/Unk_CmdSlot4_3C.h"
 
 //! DllSequence:0x00011048 f_DllSequence_00011048
 u32 f_DllSequence_00011048(Unk_CmdSlot4_3C* self) {

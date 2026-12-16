@@ -1,6 +1,6 @@
 #include "types.h"
 
-struct Unk_SeqCmd_0000DB64 { u8 pad_00[0x44]; void* ptr; u32 data; };
+#include "DllSequence/Unk_SeqCmd_0000DB64.h"
 extern void f_DllSequence_00000430(void* obj, void* data);
 
 //! DllSequence:0x0000DB64 f_DllSequence_0000DB64

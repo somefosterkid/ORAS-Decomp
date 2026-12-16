@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_DllBattle_00076784 {
-public:
-    u8 unk_0[0x7EC];
-    u8 m_list[10];   // +0x7EC (guess: ten ids)
-    bool f_DllBattle_00076784(u32 id);
-};
+#include "DllBattle/Unk_DllBattle_00076784.h"
 
 // whether id (only 0-3 can be present) is one of the ten listed
 //! DllBattle:0x00076784 f_DllBattle_00076784

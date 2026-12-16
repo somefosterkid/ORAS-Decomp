@@ -10,7 +10,7 @@ Unk_DllPssConfig_vtable_000023D4::~Unk_DllPssConfig_vtable_000023D4() {}
 extern u32 sub_0012BCA4(u32 id);
 extern void* sub_001120AC(u32 heap, u32 a, u32 b, u32 c, u32 d);
 extern void* sub_0014E380();
-struct Unk_PssRoot { u8 unk_0[0x14]; u32 m_14; };
+#include "DllPssConfig/Unk_PssRoot.h"
 extern u32 sub_0012BADC();
 extern void* sub_001235A8(u32 size, void* heap);
 

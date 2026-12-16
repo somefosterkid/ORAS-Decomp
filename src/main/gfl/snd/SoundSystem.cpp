@@ -1,8 +1,6 @@
 #include "types.h"
 
-struct StartResult {
-    u8 m_code;
-};
+#include "main/StartResult.h"
 
 extern "C" StartResult sub_0032B48C(void* startable, void* handle, u32 soundId, void* param);
 extern "C" void sub_0032F018(void* handle);

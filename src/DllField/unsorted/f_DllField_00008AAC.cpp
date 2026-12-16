@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_00008AAC {
-public:
-    bool f_DllField_00008AAC();
-};
+#include "DllField/Unk_00008AAC.h"
 
 // answers true
 //! DllField:0x00008AAC f_DllField_00008AAC

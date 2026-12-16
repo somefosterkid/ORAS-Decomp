@@ -12,15 +12,7 @@ struct __attribute__((packed)) ContestPortraitEntry {
 
 extern const ContestPortraitEntry data_DllContestPortrait_00001000[];
 
-class ContestPortrait {
-public:
-    u16 m_index;
-
-    ContestPortrait();
-    ~ContestPortrait();
-    bool f_DllContestPortrait_00000180(u16 species, u8 form);
-    void f_DllContestPortrait_000001D0(ContestPortraitEntry* out, u16 species, u8 form) const;
-};
+#include "DllContestPortrait/ContestPortrait.h"
 
 //! DllContestPortrait:0x00000180 f_DllContestPortrait_00000180
 bool ContestPortrait::f_DllContestPortrait_00000180(u16 species, u8 form) {

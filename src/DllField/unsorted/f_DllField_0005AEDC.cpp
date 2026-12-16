@@ -2,7 +2,7 @@
 
 struct Unk_Sub1C { u8 pad_00[0x18C]; void* ptr_18C; };
 struct Unk_Sub0C { u8 pad_00[0x1C]; Unk_Sub1C* ptr_1C; };
-struct Unk_Ctx { u8 pad_00[0x0C]; Unk_Sub0C* sub_0C; };
+#include "DllField/Unk_Ctx.h"
 extern Unk_Ctx* f_DllField_00001048();
 extern u32 f_DllField_00003050(void* obj);
 

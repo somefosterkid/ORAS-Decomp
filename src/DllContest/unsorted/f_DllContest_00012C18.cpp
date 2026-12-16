@@ -2,13 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_Contest12C {
-    u8 unk_0[0x38];
-    u8 m_38;
-    u8 m_39;
-public:
-    u32 f_DllContest_00012C18();
-};
+#include "DllContest/Unk_Contest12C.h"
 
 // when the byte at +0x39 is set, marks +0x38 and answers 1
 //! DllContest:0x00012C18 f_DllContest_00012C18

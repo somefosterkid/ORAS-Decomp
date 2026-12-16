@@ -1,36 +1,9 @@
 #include "types.h"
 
 // Names and fields are guesses; offsets are from the binary.
-struct Unk_Entry48A350 {
-    u8 m_00;
-    u8 m_01;
-    u8 m_02;
-    u8 m_03;
-    u8 m_04;
-    u8 m_05;
-    u8 m_06;
-    u8 m_07;
-    u8 m_08;
-    u8 m_09;
-    u8 m_0A;
-    u8 m_0B;
-    s8 m_0C;
-    u8 m_0D;
-    u8 m_0E;
-    u8 m_0F;
-    u8 m_10;
-    u8 m_11;
-};
+#include "main/Unk_Entry48A350.h"
 
-struct Unk_Obj48A350 {
-    u32 m_00;
-    u32 m_04;
-    u8 m_dirty;
-    u8 m_pad[3];
-    u32 m_0C;
-    Unk_Entry48A350* m_items;
-    u32 m_count;
-};
+#include "main/Unk_Obj48A350.h"
 
 extern void sub_00397508(void*, u32);
 extern void sub_00399A94(void*, u32, u32, u32, u32);

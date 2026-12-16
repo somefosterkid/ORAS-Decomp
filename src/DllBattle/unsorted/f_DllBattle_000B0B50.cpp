@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_000B0B50 {
-public:
-    void f_DllBattle_000B0B50(u32 a, u32 b);
-};
+#include "DllBattle/Unk_000B0B50.h"
 
 // The function calls another function with arguments 2, a, and b.
 // If the result equals b, it jumps to 0x50308 with arguments a and b, otherwise it returns.

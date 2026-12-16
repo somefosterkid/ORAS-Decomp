@@ -1,6 +1,6 @@
 #include "types.h"
 
-struct Unk_SeqQuad { u32 a, b, c, d; };
+#include "DllSequence/Unk_SeqQuad.h"
 struct Unk_SeqObj { u8 pad_00[0x2C]; Unk_SeqQuad quad_2C; };
 
 //! DllSequence:0x00005B98 f_DllSequence_00005B98

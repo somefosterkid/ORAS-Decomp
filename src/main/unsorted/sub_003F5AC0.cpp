@@ -1,9 +1,6 @@
 #include "Unk_RecordCollection.h"
 
-struct Unk_IfaceResult { // guess
-    u8 pad_00[0x1CC];
-    void* ptr_1cc;
-};
+#include "main/Unk_IfaceResult.h"
 
 extern Unk_IfaceResult* sub_004E3F90(Unk_Record* record);
 

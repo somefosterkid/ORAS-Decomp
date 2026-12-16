@@ -1,6 +1,6 @@
 #include "types.h"
 
-struct Unk_Sub10 { u32 pad_00; void* ptr_04; };
+#include "DllField/Unk_Sub10.h"
 struct Unk_Ctx { u8 pad_00[0x10]; Unk_Sub10* sub_10; };
 extern Unk_Ctx* f_DllField_00001048();
 extern u32 f_DllField_00002368(void* obj, u32 arg);

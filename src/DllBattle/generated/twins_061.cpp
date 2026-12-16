@@ -3,9 +3,7 @@
 #include "types.h"
 
 u32 f_DllBattle_0004E9EC(u32 a, u32 b, u32 c, u32 d, u32 e);
-struct Unk_000CB6C4 {
-    u32 f_DllBattle_000CBF0C(u32 a, u32 b, u32 c);
-};
+#include "DllBattle/Unk_000CB6C4.h"
 
 //! DllBattle:0x000CBF0C f_DllBattle_000CBF0C
 u32 Unk_000CB6C4::f_DllBattle_000CBF0C(u32 a, u32 b, u32 c) { return f_DllBattle_0004E9EC(a, b, b, c, 0xC6); }

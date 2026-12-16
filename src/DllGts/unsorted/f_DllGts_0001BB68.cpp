@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_0001BB68 {
-    u8 unk_0[0xD9];
-    u8 m_d9;
-public:
-    void f_DllGts_0001BB68(u8 v);
-};
+#include "DllGts/Unk_0001BB68.h"
 
 // the u8 at +0xd9, written
 //! DllGts:0x0001BB68 f_DllGts_0001BB68

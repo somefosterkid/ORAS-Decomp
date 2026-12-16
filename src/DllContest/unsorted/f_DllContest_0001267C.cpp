@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_ContestSub {
-    u8 unk_0[2];
-    u8 m_2;
-};
+#include "DllContest/Unk_ContestSub.h"
 
 class Unk_Contest11E {
     u8 unk_0[0xc];

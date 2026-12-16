@@ -1,7 +1,7 @@
 #include "types.h"
 
-struct Unk_VmUserData { u8 pad_00[0x90]; void* state_90; };
-struct Unk_AmxVm { u8 pad_00[0x44]; Unk_VmUserData* userData_44; };
+#include "DllField/Unk_VmUserData.h"
+#include "DllField/Unk_AmxVm.h"
 extern u32 f_DllField_00002898(void* state, u32 arg);
 
 //! DllField:0x000514E0 f_DllField_000514E0

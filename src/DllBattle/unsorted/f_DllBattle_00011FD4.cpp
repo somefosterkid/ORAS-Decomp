@@ -1,19 +1,11 @@
 #include "types.h"
 
 // Names guessed: a constant pair copied into an object with a cleared third word.
-struct Unk_00011FD4_Pair {
-    u32 m_a;
-    u32 m_b;
-};
+#include "DllBattle/Unk_00011FD4_Pair.h"
 
 extern const Unk_00011FD4_Pair data_DllBattle_000DB360;
 
-struct Unk_00011FD4 {
-    u32 m_a;
-    u32 m_b;
-    u32 m_c;
-    u32 f_DllBattle_00011FD4();
-};
+#include "DllBattle/Unk_00011FD4.h"
 
 //! DllBattle:0x00011FD4 f_DllBattle_00011FD4
 u32 Unk_00011FD4::f_DllBattle_00011FD4() {
