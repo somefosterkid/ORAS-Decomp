@@ -370,6 +370,7 @@ where,symbol,source,key
 0x0014EB30,sub_0014EB30,src/main/generated/tiny_000.cpp,9f162b1ef3ec7ae8
 0x0014EB40,sub_0014EB40,src/main/generated/tiny_000.cpp,6fb7f721928d209f
 0x0014EB54,sub_0014EB54,src/main/generated/tiny_000.cpp,8ed4958967c7d4ec
+0x0014EB68,sub_main_0014EB68,src/main/autoport/main_0014EB68.cpp,39c4d1a437380bb0
 0x0014EBEC,sub_0014EBEC,src/main/generated/tiny_000.cpp,d3ff10c2312aac19
 0x0014F294,sub_main_0014F294,src/main/autoport/main_0014F294.cpp,a0d5b49b19fd2a39
 0x0014F318,sub_main_0014F318,src/main/autoport/main_0014F318.cpp,7b3d0e1e0cdb8e94
