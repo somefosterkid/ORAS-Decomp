@@ -4,6 +4,26 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DC518_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9(u32 a1, u32 a2, u32 a3);
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16(u32 a1, u32 a2, u32 a3);
+};
 
 // module code.bin; vtable of 22 slots
 // RTTI: ...::CachedFileStream
@@ -33,7 +53,7 @@ public:
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
     u8 unk_4[0x10];
-    void * m_14;  // +0x14, 11 fn
+    Unk_main_vtable_005DC518_Poly *m_14;  // +0x14, 11 fn, slots called 0x24,0x40
     u32 m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 3 fn
     u32 m_20;  // +0x20, 1 fn

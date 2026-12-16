@@ -34,7 +34,7 @@ public:
     u32 m_b0;  // +0xb0, 1 fn
     u32 m_b4;  // +0xb4, 1 fn
     u8 unk_B8[0x1098];
-    u16 m_1150;  // +0x1150, 4 fn
+    u16 m_1150;  // +0x1150, 5 fn
     u8 unk_1152[0xa];
     u16 m_115c;  // +0x115c, 1 fn
     u8 m_115e;  // +0x115e, 1 fn

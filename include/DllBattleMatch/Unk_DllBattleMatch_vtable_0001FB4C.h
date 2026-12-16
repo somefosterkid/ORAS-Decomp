@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001FB4C_H
 
 #include "types.h"
-#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F080.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 

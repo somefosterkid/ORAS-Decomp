@@ -102,11 +102,7 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0x175];
     u8 m_191;  // +0x191, 2 fn
-    u8 unk_192[0x2];
 };
 
-// allocated with size 0x194 at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_DllUSGymEsper_vtable_00002178_size_check[(sizeof(Unk_DllUSGymEsper_vtable_00002178) == 0x194) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0x192 bytes (highest member seen); allocation sites disagree or are absent
 #endif
