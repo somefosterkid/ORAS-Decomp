@@ -12,8 +12,7 @@
 class Unk_main_vtable_005DF32C {
 public:
     Unk_main_vtable_005DF32C();  // ctor code.bin:003EAAFC
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DF32C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)

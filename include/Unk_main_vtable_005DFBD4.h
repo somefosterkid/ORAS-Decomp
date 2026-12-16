@@ -15,8 +15,7 @@ class Unk_main_vtable_005DFBD4 {
 public:
     Unk_main_vtable_005DFBD4();  // ctor code.bin:00421B5C code.bin:0043132C
     Unk_main_vtable_005DFBD4(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // ctor code.bin:004303C4
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DFBD4();  // slots 0,1
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
     u32 m_8;  // +0x8, 3 fn

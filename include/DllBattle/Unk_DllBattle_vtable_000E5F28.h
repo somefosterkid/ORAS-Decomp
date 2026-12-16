@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5F28_H
 
 #include "types.h"
-#include "DllBattle/Unk_DllBattle_vtable_000E5F98.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5F28_Poly {
@@ -26,14 +25,14 @@ struct Unk_DllBattle_vtable_000E5F28_Poly {
 // module DllBattle; vtable of 8 slots
 // RTTI: btl::app::PokeList
 //   base btl::app::IPokeList at +0x0 (Unk_DllBattle_vtable_000E5F98)
-class Unk_DllBattle_vtable_000E5F28 : public Unk_DllBattle_vtable_000E5F98 {
+class Unk_DllBattle_vtable_000E5F28 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllBattle_vtable_000E5F28();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf6();  // slot 6
+    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual void vf5(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 5 (parameters: lower bound from code)
+    virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     virtual void vf7();  // slot 7
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, 1 fn

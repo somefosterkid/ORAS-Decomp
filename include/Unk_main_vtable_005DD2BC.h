@@ -14,8 +14,7 @@ struct Unk_main_vtable_005DD2BC_Poly {
 // RTTI: ...::MenuWindowSystem
 class Unk_main_vtable_005DD2BC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DD2BC();  // slots 0,1
     u8 unk_4[0x14];
     Unk_main_vtable_005DD2BC_Poly *m_18;  // +0x18, 1 fn, slots called 0x4
     Unk_main_vtable_005DD2BC_Poly *m_1c;  // +0x1c, 1 fn, slots called 0x4

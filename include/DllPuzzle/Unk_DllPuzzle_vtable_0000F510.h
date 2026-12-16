@@ -15,8 +15,7 @@ struct Unk_DllPuzzle_vtable_0000F510_Poly {
 //   base app::util::LytUtil at +0x4
 class Unk_DllPuzzle_vtable_0000F510 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllPuzzle_vtable_0000F510();  // slots 0,1
     u8 unk_4[0xc];
     Unk_DllPuzzle_vtable_0000F510_Poly *m_10;  // +0x10, 1 fn, slots called 0x4
     u8 unk_14[0x14];

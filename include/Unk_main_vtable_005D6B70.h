@@ -10,8 +10,7 @@
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6B70 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D6B70();  // slots 0,1
     u8 unk_4[0x10];
     void * m_14;  // +0x14, 1 fn
     u8 unk_18[0x18];

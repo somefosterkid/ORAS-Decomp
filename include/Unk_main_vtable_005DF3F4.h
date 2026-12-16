@@ -11,8 +11,7 @@
 //   base ...::EventMapChangeDefault at +0x0 (Unk_main_vtable_005DF38C)
 class Unk_main_vtable_005DF3F4 : public Unk_main_vtable_005DF38C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DF3F4();  // slots 0,1
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
 };

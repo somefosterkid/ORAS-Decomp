@@ -10,8 +10,7 @@
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D5DA0 {
 public:
-    virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D5DA0();  // slots 0,1
     u8 unk_4[0x4c];
     u8 m_50;  // +0x50, 1 fn
 };

@@ -11,8 +11,7 @@
 //   base ...::PssProfileCategory at +0x0 (Unk_main_vtable_005DCE84)
 class Unk_main_vtable_005DCF5C : public Unk_main_vtable_005DCE84 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DCF5C();  // slots 0,1
     virtual void vf4();  // slot 4
     virtual void vf7();  // slot 7
     u8 unk_4[0x8];

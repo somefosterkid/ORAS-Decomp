@@ -9,8 +9,7 @@
 // RTTI: nw::anim::AnimResult
 class Unk_main_vtable_005DC898 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DC898();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

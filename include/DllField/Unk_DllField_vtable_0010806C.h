@@ -20,8 +20,7 @@ struct Unk_DllField_vtable_0010806C_Poly {
 //   base ...::BaseMotionCharacter at +0x0 (Unk_main_vtable_005DED60)
 class Unk_DllField_vtable_0010806C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_0010806C();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)

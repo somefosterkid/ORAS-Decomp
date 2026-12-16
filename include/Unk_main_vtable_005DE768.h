@@ -18,8 +18,7 @@ struct Unk_main_vtable_005DE768_Poly {
 // RTTI: ...::System
 class Unk_main_vtable_005DE768 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DE768();  // slots 0,1
     u8 unk_4[0x18];
     Unk_main_vtable_005DE768_Poly *m_1c;  // +0x1c, 1 fn, slots called 0x4,0x14
 };
