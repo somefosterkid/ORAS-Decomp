@@ -3531,7 +3531,9 @@ where,symbol,source,key
 0x003A2E08,sub_003A2E08,src/main/generated/tiny_003.cpp,4ba1d3ae9109ed21
 0x003A2E0C,sub_003A2E0C,src/main/generated/tiny_003.cpp,0a4ccaba4f42ad85
 0x003A2E10,sub_main_003A2E10,src/main/autoport/main_003A2B84.cpp,10d324dfd949cb99
+0x003A30A8,sub_003A30A8,src/main/ScreenRect.cpp,a4d6c52a87649576
 0x003A3228,sub_003A3228,src/main/generated/tiny_003.cpp,cc7a643bd010ec4b
+0x003A34B8,sub_003A34B8,src/main/PairQueue.cpp,8a831ccb689d6b96
 0x003A3834,sub_003A3834,src/main/generated/tiny_003.cpp,2322f0c1df5c4112
 0x003A4734,sub_003A4734,src/main/generated/tiny_003.cpp,3a5d4153239aac12
 0x003A4738,sub_003A4738,src/main/generated/tiny_003.cpp,8e2fb37d714634a0
@@ -5894,6 +5896,7 @@ where,symbol,source,key
 0x00496ED0,sub_00496ED0,src/main/unsorted/sub_00496ED0.cpp,3367717ff0f4fc32
 0x00497554,sub_00497554,src/main/unsorted/sub_00496ED0.cpp,ff8aac46175a8d23
 0x00497B38,sub_00497B38,src/main/unsorted/sub_00497B38.cpp,f2de11c3ff7dad7e
+0x0049804C,sub_0049804C,src/main/BlobTable.cpp,21b7a38bffa03ae7
 0x00498A48,sub_00498A48,src/main/generated/family_007.cpp,5686beefef4f8169
 0x00498A58,sub_00498A58,src/main/generated/tiny_004.cpp,fd3fed2cbdd986d0
 0x00498D10,sub_00498D10,src/main/unsorted/sub_00498D10.cpp,2ea76f88f73e69d5
