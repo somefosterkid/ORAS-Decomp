@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	28	28	3124	0	0	0	0
 DllBag	42	42	2508	0	0	0	0
-DllBattle	2112	2110	88564	0	2	0	0
+DllBattle	2116	2114	89256	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	453	453	14244	0	0	0	0
 DllBattlePartySelect	24	24	908	0	0	0	0
@@ -19,13 +19,13 @@ DllContestOhirome	79	79	1084	0	0	0	0
 DllContestPhoto	26	26	752	0	0	0	0
 DllContestPortrait	4	4	148	0	0	0	0
 DllContestResult	84	84	1812	0	0	0	0
-DllDendouDemo	16	16	812	0	0	0	0
+DllDendouDemo	17	17	1084	0	0	0	0
 DllDendouPC	23	23	684	0	0	0	0
 DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	13	13	396	0	0	0	0
 DllEshop	43	43	760	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3088	3087	90908	0	1	0	0
+DllField	3092	3091	91292	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	24	24	1072	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -35,7 +35,7 @@ DllFieldEventFlash	7	7	160	0	0	0	0
 DllFieldEventPlayer	84	84	980	0	0	0	0
 DllFieldEventPokeRideAction	4	4	204	0	0	0	0
 DllFieldEventScreenEffect	7	7	224	0	0	0	0
-DllFieldEventSecretBaseMyBasePc	41	41	1520	0	0	0	0
+DllFieldEventSecretBaseMyBasePc	42	42	1596	0	0	0	0
 DllFieldEventSecretBaseOthersBasePc	13	13	636	0	0	0	0
 DllFieldEventSkatePipe	34	34	1428	0	0	0	0
 DllFieldEventSlopeSlip	19	19	844	0	0	0	0
@@ -50,7 +50,7 @@ DllHologramMail	152	152	4432	0	0	0	0
 DllKawaigari	163	163	6820	0	0	0	0
 DllKawaigariArrange	14	14	728	0	0	0	0
 DllLangSelect	12	12	564	0	0	0	0
-DllLiveCup	93	93	1880	0	0	0	0
+DllLiveCup	94	94	1980	0	0	0	0
 DllNumberInput	13	13	560	0	0	0	0
 DllNuts	25	25	1532	0	0	0	0
 DllPCMenu	17	17	1060	0	0	0	0
@@ -61,7 +61,7 @@ DllPoke3Select	35	35	1116	0	0	0	0
 DllPokeList	80	80	2448	0	0	0	0
 DllPorocCase	83	83	1704	0	0	0	0
 DllPssAssistPower	39	39	792	0	0	0	0
-DllPssCharaMenu	28	28	1320	0	0	0	0
+DllPssCharaMenu	29	29	1352	0	0	0	0
 DllPssConfig	39	39	1372	0	0	0	0
 DllPssFavorite	24	24	724	0	0	0	0
 DllPssIconSelect	34	34	1164	0	0	0	0
@@ -79,7 +79,7 @@ DllSecretBaseQR	51	51	1152	0	0	0	0
 DllSequence	678	678	17136	0	0	0	0
 DllShinkaDemo	15	15	992	0	0	0	0
 DllSkyTrip	48	48	1432	0	0	0	0
-DllSparring	149	149	5372	0	0	0	0
+DllSparring	150	150	5480	0	0	0	0
 DllSparringMenu	30	29	1044	0	1	0	0
 DllStartMenu	32	31	784	0	1	0	0
 DllStatus	61	61	2136	0	0	0	0
@@ -107,7 +107,7 @@ DllUSContestMuseum	11	11	280	0	0	0	0
 DllUSContestVenue	13	13	484	0	0	0	0
 DllUSGymElec	26	26	344	0	0	0	0
 DllUSGymEsper	16	16	252	0	0	0	0
-DllUSGymFighting	14	14	136	0	0	0	0
+DllUSGymFighting	15	15	196	0	0	0	0
 DllUSGymFire	18	18	160	0	0	0	0
 DllUSGymFlight	8	8	92	0	0	0	0
 DllUSGymWater	17	17	112	0	0	0	0
@@ -115,10 +115,10 @@ DllUSMirror	14	14	120	0	0	0	0
 DllUSPassage	34	34	564	0	0	0	0
 DllUSPokecen	14	14	564	0	0	0	0
 DllUSR113	8	8	48	0	0	0	0
-DllUSSecretBase	286	286	11596	0	0	0	0
-DllUSShrine	13	13	232	0	0	0	0
+DllUSSecretBase	287	287	11652	0	0	0	0
+DllUSShrine	14	14	416	0	0	0	0
 DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	45	45	1844	0	0	0	0
 DllWazaOmoidashi	46	46	1356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8811	8787	251146	0	24	0	0
+code.bin	8822	8798	253102	0	24	0	0

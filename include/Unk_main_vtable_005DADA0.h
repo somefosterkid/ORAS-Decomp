@@ -8,10 +8,13 @@
 // module code.bin; vtable of 9 slots
 // RTTI: ...::ProfanityFilter
 //   base ...::ProfanityFilterBase at +0x0
+void sub_002B9578(void* obj);
+void sub_001FBC40(void* obj);
+
 class Unk_main_vtable_005DADA0 {
 public:
     Unk_main_vtable_005DADA0();  // ctor code.bin:0010F64C
-    virtual ~Unk_main_vtable_005DADA0();  // slots 0,1
+    virtual ~Unk_main_vtable_005DADA0() { sub_002B9578(this); sub_001FBC40(&m_4); }  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (parameters: lower bound from code)

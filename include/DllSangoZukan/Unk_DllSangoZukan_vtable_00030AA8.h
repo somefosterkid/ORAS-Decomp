@@ -22,8 +22,34 @@ struct Unk_DllSangoZukan_vtable_00030AA8_Poly {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual s32 vf13();
 };
+
+struct Unk_DllSangoZukan_Manager1C {
+    u8 unk_0[0x50];
+    void* m_50;
+};
+struct Unk_DllSangoZukan_Owner2C {
+    u8 unk_0[0xE0];
+    u32 m_e0;
+};
+struct Unk_DllSangoZukan_Owner30 {
+    u8 unk_0[0x20];
+    void* m_20;
+};
+// the object the zukan scene belongs to
+struct Unk_DllSangoZukan_Owner {
+    u8 unk_0[0x1C];
+    Unk_DllSangoZukan_Manager1C* m_1c;
+    u8 unk_20[0xC];
+    Unk_DllSangoZukan_Owner2C* m_2c;
+    Unk_DllSangoZukan_Owner30* m_30;
+};
+
+void sub_003471BC(void* p, s32 a);
+void sub_00139404(void* mgr, u32 handle);
+void sub_00372174(void* mgr, u32 handle);
+void sub_00139DA4(void* p);
 
 class Unk_DllSangoZukan_vtable_00030AA8 {
 public:
@@ -40,7 +66,7 @@ public:
     virtual void vf10();  // slot 10, DllSangoZukan:00002E64
     virtual void vf11();  // slot 11, DllSangoZukan:00003124
     virtual void vf12();  // slot 12, DllSangoZukan:000031C0
-    virtual void vf13();  // slot 13, DllSangoZukan:00003054
+    virtual s32 vf13();  // slot 13, DllSangoZukan:00003054
     virtual void vf14();  // slot 14, DllSangoZukan:00003194
     virtual void vf15();  // slot 15, DllSangoZukan:000288F0
     virtual void vf16();  // slot 16, DllSangoZukan:000289A0
@@ -50,10 +76,10 @@ public:
     Unk_DllSangoZukan_vtable_00030AA8_Poly *m_c;  // +0xc, 1 fn, slots called: 0x34
     Unk_DllSangoZukan_vtable_00030AA8_Poly *m_10;  // +0x10, 3 fn, slots called: 0x4
     Unk_DllSangoZukan_vtable_00030AA8_Poly *m_14;  // +0x14, 3 fn, slots called: 0x4
-    void *m_18;  // +0x18, 2 fn
+    Unk_DllSangoZukan_Owner *m_18;  // +0x18, 2 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 2 fn
+    void *m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn
     void *m_30;  // +0x30, 2 fn
@@ -64,7 +90,7 @@ public:
     u32 m_44;  // +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
     Unk_DllSangoZukan_vtable_00030AA8_Poly *m_4c;  // +0x4c, 2 fn, slots called: 0x4
-    u32 m_50;  // +0x50, 2 fn
+    u8 *m_50;  // +0x50, 2 fn
 };
 
 // 32-bit build: the object is at least 0x54 bytes (highest member seen).
