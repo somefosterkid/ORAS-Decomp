@@ -27,6 +27,10 @@ extern "C" void sub_main_003AB610(CroSceneOwner* owner, CroScene* scene);
 extern "C" u32 sub_main_0036F518(const void* path, s32 a);
 extern "C" CroScene* sub_main_0019C1A8(void* mem, u32 arg);
 extern "C" CroScene* sub_main_0019C220(void* mem);
+extern "C" CroScene* sub_main_0019C2B0(void* mem, u32 arg);
+extern "C" CroScene* sub_main_0019C028(void* mem);
+extern "C" void sub_main_0019C030(CroScene* scene, u32 arg);
+extern "C" CroScene* sub_main_0019C1D0(void* mem);
 extern "C" CroScene* sub_main_0019C1A0(void* mem, u32 arg);
 
 #endif

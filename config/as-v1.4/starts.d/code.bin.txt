@@ -644,6 +644,7 @@ code.bin 00362AA4
 code.bin 00365688
 code.bin 0036A03C
 code.bin 0036A650
+code.bin 0036A968
 code.bin 0036C84C
 code.bin 0036CB00
 code.bin 0036D1BC
