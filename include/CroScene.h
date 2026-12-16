@@ -3,6 +3,10 @@
 #define INCLUDE_CROSCENE_H
 
 #include "types.h"
+#include "proto/sub_0011F074.h"
+
+// heap allocator (same code as sub_main_0012BAFC), typed with a real heap pointer
+void* CroSceneHeapAlloc(void* heap, u32 size);
 
 struct CroSceneOwner {
     u8 m_00[4];
@@ -19,11 +23,10 @@ struct CroScene {
     u32& Cro(u32 i);
 };
 
-// heap allocator (same code as sub_main_0012BAFC), typed with a real heap pointer
-void* CroSceneHeapAlloc(void* heap, u32 size);
 extern "C" void sub_main_003AB610(CroSceneOwner* owner, CroScene* scene);
 extern "C" u32 sub_main_0036F518(const void* path, s32 a);
 extern "C" CroScene* sub_main_0019C1A8(void* mem, u32 arg);
+extern "C" CroScene* sub_main_0019C220(void* mem);
 extern "C" CroScene* sub_main_0019C1A0(void* mem, u32 arg);
 
 #endif

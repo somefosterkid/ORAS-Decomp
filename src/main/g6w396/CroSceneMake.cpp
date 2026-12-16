@@ -45,13 +45,13 @@ extern "C" void sub_main_0036A03C(CroSceneOwner* owner, u32 arg)
   sub_main_003AB610(owner, scene);
 }
 
-void CroScene::AllocCros(void* heap, u32 count)
+inline void CroScene::AllocCros(void* heap, u32 count)
 {
   m_cros = (u32*)CroSceneHeapAlloc(heap, count * 4);
   m_croCount = count;
 }
 
-u32& CroScene::Cro(u32 i)
+inline u32& CroScene::Cro(u32 i)
 {
   if (i >= m_croCount) {
     sub_0011F074(0, 0, 0);
