@@ -4,7 +4,7 @@
 struct Unk_DllBattle_TblCtl;
 struct Unk_DllBattle_TblCtlVt {
     void *m_00[8];
-    s32 (*m_20)(Unk_DllBattle_TblCtl *, u8);
+    void *(*m_20)(Unk_DllBattle_TblCtl *, u8);
     void *m_24[4];
     s32 (*m_34)(Unk_DllBattle_TblCtl *);
 };
