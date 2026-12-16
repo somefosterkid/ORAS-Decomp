@@ -50,7 +50,7 @@ struct Unk_DllBattle_SlotFxUser {
     u8 m_d9;
     u8 m_da;
     u8 m_padDB[0xF4 - 0xDB];
-    void* m_f4;
+    Unk_KgSlotSet* m_f4;
     u8 m_padF8[4];
     void* m_fc;
 

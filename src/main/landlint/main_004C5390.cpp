@@ -11,8 +11,8 @@ extern "C" u32 sub_main_004C5390(Unk_sub_main_004C5390_Arg0 *param_1, int param_
   u32 uVar2;
   
   for (uVar2 = 0; uVar2 < param_1->m_18; uVar2 = uVar2 + 1) {
-      if (*(int *)(*(int *)(param_1->m_10 + uVar2 * 4) + 4) == param_2) {
-        uVar1 = sub_main_004C5890(*(int *)(param_1->m_10 + uVar2 * 4));
+      if (param_1->m_10[uVar2]->m_4 == param_2) {
+        uVar1 = sub_main_004C5890(param_1->m_10[uVar2]);
         return uVar1;
       }
   }

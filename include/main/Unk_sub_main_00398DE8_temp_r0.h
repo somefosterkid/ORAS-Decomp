@@ -9,6 +9,7 @@ struct Unk_sub_main_00398DE8_temp_r0 {
     s32 m_e4;
     u8 pad_E8[2];
     s8 m_ea;
+    u8 pad_EB[0x89];
 };
 
 #endif

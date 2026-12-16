@@ -98,14 +98,14 @@ extern s32 data_DllBattle_000DCE05;
 extern "C" void sub_DllBattle_000BC710(s32 arg0, void * arg1, s32 arg2) {
     s32 temp_r0;
     s32 temp_r0_c;
-    u8 *temp_r6;
-    u8 *temp_r6_c;
+    Unk_DllBattle_Ret00058C4C *temp_r6;
+    Unk_DllBattle_Ret00058C4C *temp_r6_c;
     s32 var_r5;
     u32 var_r4;
 
     if (sub_DllBattle_00071668(3) == arg2) {
         var_r5 = 0;
-        temp_r6 = (u8 *)(sub_DllBattle_00058C4C(arg1, arg2));
+        temp_r6 = sub_DllBattle_00058C4C(arg1, arg2);
         temp_r6_c = temp_r6;
         var_r5 = 0;
         var_r4 = 0;

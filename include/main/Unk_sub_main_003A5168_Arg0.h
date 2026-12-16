@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_003A5168_Arg0 {
     u8 pad_0[1624];
-    s32 m_658;
+    s32 *m_658;   // m_65c entries
     u8 m_65c;
 };
 
