@@ -3,16 +3,22 @@
 #define INCLUDE_UNK_DLLSTATUS_VTABLE_00011384_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD480.h"
 
 
 // module DllStatus; vtable of 3 slots
-class Unk_DllStatus_vtable_00011384 {
+class Unk_DllStatus_vtable_00011384_Primary {
+public:
+    virtual ~Unk_DllStatus_vtable_00011384_Primary() {}
+    virtual void vf2() = 0;
+    u32 m_4;
+};
+
+class Unk_DllStatus_vtable_00011384 : public Unk_DllStatus_vtable_00011384_Primary, public Unk_main_vtable_005DD480 {
 public:
     virtual ~Unk_DllStatus_vtable_00011384();  // slots 0,1
     virtual void vf2();  // slot 2
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x18];
+    u8 unk_1C[0x8];
     u32 m_24;  // +0x24, 1 fn
     s8 m_28;  // +0x28, 1 fn
     s8 m_29;  // +0x29, 1 fn
