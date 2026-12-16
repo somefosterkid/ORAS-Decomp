@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x000734F8 sub_DllField_000734F8
 #include "types.h"
+#include "proto/sub_DllField_00003F48.h"
 #include "proto/sub_DllField_00002C70.h"
 #include "proto/sub_DllField_00003F50.h"
 #include "proto/sub_DllField_00003F58.h"
@@ -90,7 +91,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllField_00003F38(...);
-extern "C" s32 sub_DllField_00003F48(...);
 extern "C" s32 sub_DllField_00073D84(...);
 
 
@@ -117,7 +117,7 @@ extern "C" void sub_DllField_000734F8(u8 *arg0, s32 arg1) {
     sub_DllField_000AC78C(arg0, arg1);
     if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
         var_r5 = 0;
-        if (sub_DllField_00003F48() > 0) {
+        if (sub_DllField_00003F48(M2C_FIELD(arg0, s32 *, 0x28)) > 0) {
             do {
                 temp_r0_2 = sub_DllField_00003F50(M2C_FIELD(arg0, s32 *, 0x28), var_r5);
                 sub_DllField_0007412C(M2C_FIELD(arg0, u8 **, 0x10), 2, M2C_FIELD(temp_r0_2, u16 *, 6), sub_DllField_00003F58(M2C_FIELD(arg0, s32 *, 0x28), temp_r0_2));

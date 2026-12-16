@@ -153,7 +153,7 @@ extern "C" void sub_DllTrialDownload_00006C2C(u8 *arg0) {
     }
     sub_DllTrialDownload_000006D0(M2C_FIELD(arg0, s32 *, 0x5C));
     if (M2C_FIELD(arg0, u8 ***, 0x80) != 0) {
-        sub_DllTrialDownload_000006D8();
+        sub_DllTrialDownload_000006D8(M2C_FIELD(arg0, u8 ***, 0x80));
         sub_DllTrialDownload_000006E0(M2C_FIELD(arg0, u8 ***, 0x80));
         temp_r0_6 = M2C_FIELD(arg0, u8 ***, 0x80);
         if (temp_r0_6 != 0) {

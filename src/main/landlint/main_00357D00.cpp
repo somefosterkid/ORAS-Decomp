@@ -11,6 +11,6 @@ extern "C" s32 sub_main_00371E90(...);
 extern "C" void sub_main_00357D00(Unk_sub_main_00357D00_Arg0 *arg0, s8 arg1) {
     arg0->m_60 = arg1;
     if (arg0->m_61 == 1) {
-        sub_main_00371E90(arg0->m_74);
+        sub_main_00371E90(arg0->m_74, arg1);
     }
 }

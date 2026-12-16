@@ -1,5 +1,6 @@
 //! DllPorocCase:0x0000D430 sub_DllPorocCase_0000D430
 #include "types.h"
+#include "proto/sub_DllPorocCase_00000C6C.h"
 #include "proto/sub_DllPorocCase_00000C5C.h"
 #include "proto/sub_DllPorocCase_00000C64.h"
 #include "DllPorocCase/Unk_DllPorocCase_vtable_00010C1C.h"
@@ -9,7 +10,6 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllPorocCase_00000C6C(...);
 extern "C" undefined4 sub_DllPorocCase_0000D430(Unk_DllPorocCase_vtable_00010C1C *param_1,int param_2)
 {
   int iVar1;

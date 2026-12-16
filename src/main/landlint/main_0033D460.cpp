@@ -1,5 +1,6 @@
 //! 0x0033D460 sub_main_0033D460
 #include "types.h"
+#include "proto/sub_main_00139DA4.h"
 #include "proto/sub_main_00361E68.h"
 #include "main/Unk_sub_main_0033D460_temp_r0_0.h"
 #include "main/Unk_sub_main_0033D460_temp_r0.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00139DA4(...);
 extern "C" s32 sub_main_00361E20(...);
 extern "C" s32 sub_main_003622A0(...);
 extern "C" s32 sub_main_0036251C(...);
@@ -26,7 +26,7 @@ extern "C" void sub_main_0033D460(Unk_sub_main_0033D460_Arg0 *arg0) {
     Unk_sub_main_0033D460_temp_r0 *temp_r0;
 
     if (arg0->m_7c != 0) {
-        sub_main_00139DA4();
+        sub_main_00139DA4(arg0->m_7c);
         arg0->m_7c = 0;
     }
     if (arg0->m_5c != 0) {

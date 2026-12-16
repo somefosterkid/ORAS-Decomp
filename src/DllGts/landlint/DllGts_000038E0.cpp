@@ -1,5 +1,6 @@
 //! DllGts:0x000038E0 sub_DllGts_000038E0
 #include "types.h"
+#include "proto/sub_DllGts_0000034C.h"
 #include "DllGts/Unk_sub_DllGts_000038E0_iVar2.h"
 #include "DllGts/Unk_sub_DllGts_000038E0_Arg0.h"
 
@@ -9,7 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllGts_00000344(...);
-extern "C" int sub_DllGts_0000034C(...);
 extern "C" undefined4 sub_DllGts_000038E0(Unk_sub_DllGts_000038E0_Arg0 *param_1) {
   undefined4 uVar1;
   Unk_sub_DllGts_000038E0_iVar2 *iVar2;
@@ -26,7 +26,7 @@ extern "C" undefined4 sub_DllGts_000038E0(Unk_sub_DllGts_000038E0_Arg0 *param_1)
                                     auStack_10,auStack_c), iVar2 == 0)) {
       param_1->m_14 = 6;
       param_1->m_c->m_0 = 1;
-      sub_DllGts_0000034C();
+      sub_DllGts_0000034C(1);
       uVar1 = 1;
     }
     else {

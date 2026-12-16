@@ -1,5 +1,6 @@
 //! DllTitle:0x00016EF8 sub_DllTitle_00016EF8
 #include "types.h"
+#include "proto/sub_DllTitle_00000560.h"
 #include "proto/sub_DllTitle_00000568.h"
 #include "DllTitle/Unk_sub_DllTitle_00016EF8_Arg0_0.h"
 #include "DllTitle/Unk_sub_DllTitle_00016EF8_temp_r0_2_0.h"
@@ -15,7 +16,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_DllTitle_00000560(...);
 
 
 
@@ -30,7 +30,7 @@ extern "C" s32 sub_DllTitle_00016EF8(Unk_sub_DllTitle_00016EF8_Arg0 *arg0) {
         temp_r0->m_0->m_10(temp_r0);
     }
     if (arg0->m_34 != 0) {
-        sub_DllTitle_00000560();
+        sub_DllTitle_00000560(arg0->m_34);
         _ZdlPv();
     }
     sub_DllTitle_00000568(arg0->m_30);

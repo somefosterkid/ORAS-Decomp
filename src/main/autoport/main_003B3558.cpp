@@ -91,7 +91,7 @@ extern "C" s32 sub_main_00168E3C(...);
 //! 0x003B3558 sub_main_003B3558
 extern "C" void sub_main_003B3558(s32 arg0, s32 arg1) {
     s32 arg0_c97 = arg0;
-    sub_main_00168E3C();
+    sub_main_00168E3C(arg0);
     sub_main_0014E1A8(sub_main_00176E84(arg0_c97, 1), arg1);
     sub_main_00168DCC(arg0_c97);
 }

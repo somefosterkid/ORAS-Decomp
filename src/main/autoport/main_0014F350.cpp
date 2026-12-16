@@ -92,7 +92,7 @@ extern "C" void sub_main_0014F350(s32 arg0, s32 arg1) {
     s32 arg1_c11;
     u8 *temp_r0;
 
-    sub_main_00168E3C();
+    sub_main_00168E3C(arg0);
     temp_r0 = sub_main_0016BC00(arg0_c73, 1);
     arg1_c11 = arg1;
     M2C_FIELD(temp_r0, u8 *, 0xD) = (u8) ((M2C_FIELD(temp_r0, u8 *, 0xD) & ~2) | ((s32)arg1_c11 * 2));

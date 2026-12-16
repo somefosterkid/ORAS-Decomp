@@ -1,5 +1,6 @@
 //! 0x0048A904 sub_main_0048A904
 #include "types.h"
+#include "proto/sub_main_00139DA4.h"
 #include "main/Unk_sub_main_0048A904_temp_r0_0.h"
 #include "main/Unk_sub_main_0048A904_temp_r0.h"
 #include "main/Unk_sub_main_0048A904_temp_r0_3_0.h"
@@ -12,7 +13,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00139DA4(...);
 
 extern "C" void sub_main_0048A904(Unk_sub_main_0048A904_Arg0 *arg0) {
     Unk_sub_main_0048A904_temp_r0 *temp_r0;
@@ -37,7 +37,7 @@ extern "C" void sub_main_0048A904(Unk_sub_main_0048A904_Arg0 *arg0) {
             arg0->m_10 = 0;
         }
         if (arg0->m_18 != 0) {
-            sub_main_00139DA4();
+            sub_main_00139DA4(arg0->m_18);
             arg0->m_18 = 0;
         }
     }

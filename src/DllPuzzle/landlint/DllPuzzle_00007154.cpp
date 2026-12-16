@@ -16,7 +16,7 @@ extern "C" void sub_DllPuzzle_00007154(Unk_sub_DllPuzzle_00007154_Arg0 *arg0) {
     Unk_sub_DllPuzzle_00007154_temp_r0 *temp_r0;
 
     if (arg0->m_10 != 0) {
-        sub_DllPuzzle_00000770();
+        sub_DllPuzzle_00000770(arg0->m_10);
         temp_r0 = arg0->m_10;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);

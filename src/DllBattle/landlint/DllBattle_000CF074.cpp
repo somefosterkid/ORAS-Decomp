@@ -84,8 +84,8 @@ extern "C" s32 sub_DllBattle_0006B568(...);
 extern "C" s32 sub_DllBattle_0006D7CC(...);
 
 
-extern "C" void sub_DllBattle_000CF074(s32 arg0, s32 arg1, s32 arg2) {
-    if (sub_DllBattle_0006B568(arg1, arg2, 0xA) != 0) {
+extern "C" void sub_DllBattle_000CF074(s32 arg0, s32 arg1, s32 arg2, s32 af_p3) {
+    if (sub_DllBattle_0006B568(arg1, arg2, 0xA, af_p3) != 0) {
         sub_DllBattle_0006D7CC(arg1, arg2, 3, 1);
     }
 }

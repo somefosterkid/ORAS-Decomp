@@ -1,5 +1,7 @@
 //! DllConfig:0x000034E4 sub_DllConfig_000034E4
 #include "types.h"
+#include "proto/sub_DllConfig_00000548.h"
+#include "proto/sub_DllConfig_00000550.h"
 #include "DllConfig/Unk_sub_DllConfig_000034E4_temp_r0_5_0.h"
 #include "DllConfig/Unk_sub_DllConfig_000034E4_temp_r0_5.h"
 #include "DllConfig/Unk_sub_DllConfig_000034E4_temp_r0_4_0.h"
@@ -21,8 +23,6 @@ extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllConfig_00000320(...);
 extern "C" s32 sub_DllConfig_00000538(...);
 extern "C" s32 sub_DllConfig_00000540(...);
-extern "C" s32 sub_DllConfig_00000548(...);
-extern "C" s32 sub_DllConfig_00000550(...);
 extern "C" s32 sub_DllConfig_00000558(...);
 
 
@@ -71,9 +71,9 @@ extern "C" s32 sub_DllConfig_000034E4(Unk_sub_DllConfig_000034E4_Arg0 *arg0) {
             sub_DllConfig_00000540();
             _ZdlPv();
         }
-        sub_DllConfig_00000320(temp_r4->m_4);
-        sub_DllConfig_00000548();
-        sub_DllConfig_00000550();
+        s32 afret0 = sub_DllConfig_00000320(temp_r4->m_4);
+        s32 afret1 = sub_DllConfig_00000548(afret0);
+        sub_DllConfig_00000550(afret1);
         _ZdlPv(temp_r4);
         arg0->m_5c = 0;
     }

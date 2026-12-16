@@ -1,5 +1,6 @@
 //! DllTownmap:0x0000A530 sub_DllTownmap_0000A530
 #include "types.h"
+#include "proto/sub_DllTownmap_000003B8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,9 +82,8 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllTownmap_00000278(...);
-extern "C" u8 *sub_DllTownmap_000003B8(...);
 
 
 extern "C" void sub_DllTownmap_0000A530(u8 *arg0, s32 arg1, s32 arg2) {
-    sub_DllTownmap_00000278(M2C_FIELD(arg0, s32 *, 0x5C), 0, M2C_FIELD(sub_DllTownmap_000003B8(M2C_FIELD(arg0, s32 *, 0x7C)), u16 *, 0xC), arg2);
+    sub_DllTownmap_00000278(M2C_FIELD(arg0, s32 *, 0x5C), 0, M2C_FIELD(sub_DllTownmap_000003B8(M2C_FIELD(arg0, s32 *, 0x7C), arg1), u16 *, 0xC), arg2);
 }

@@ -16,7 +16,7 @@ extern "C" undefined2 sub_main_004D2650(undefined4 param_1)
   undefined2 uVar1;
   int iVar2;
   
-  sub_main_00168E3C();
+  sub_main_00168E3C(param_1);
   iVar2 = sub_main_0016BC00(param_1,0);
   uVar1 = *(undefined2 *)(iVar2 + 2);
   sub_main_00168DCC(param_1);

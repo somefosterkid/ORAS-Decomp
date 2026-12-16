@@ -1,5 +1,6 @@
 //! DllSparringMenu:0x0000241C sub_DllSparringMenu_0000241C
 #include "types.h"
+#include "proto/sub_DllSparringMenu_00000470.h"
 #include "proto/sub_DllSparringMenu_00000468.h"
 #include "proto/sub_DllSparringMenu_00005660.h"
 #include "DllSparringMenu/Unk_sub_DllSparringMenu_0000241C_temp_r0_4_0.h"
@@ -24,7 +25,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllSparringMenu_00000460(...);
-extern "C" s32 sub_DllSparringMenu_00000470(...);
 extern "C" s32 sub_DllSparringMenu_00000480(...);
 
 
@@ -65,8 +65,8 @@ extern "C" void sub_DllSparringMenu_0000241C(Unk_sub_DllSparringMenu_0000241C_Ar
             temp_r0_5->m_0->m_4(temp_r0_5);
         }
         sub_DllSparringMenu_00005660(temp_r5);
-        sub_DllSparringMenu_00000468(temp_r5->m_0);
-        sub_DllSparringMenu_00000470();
+        s32 afret0 = sub_DllSparringMenu_00000468(temp_r5->m_0);
+        sub_DllSparringMenu_00000470(afret0);
         _ZdlPv(temp_r5);
     }
     temp_r0_6 = arg0->m_28->m_4;

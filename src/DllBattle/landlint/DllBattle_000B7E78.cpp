@@ -1,5 +1,6 @@
 //! DllBattle:0x000B7E78 sub_DllBattle_000B7E78
 #include "types.h"
+#include "proto/sub_DllBattle_0004FD78.h"
 #include "DllBattle/sub_DllBattle_0006B618.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/Unk_sub_DllBattle_000B7E78_temp_r0.h"
@@ -10,7 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattle_0004FD78(...);
 extern "C" s32 sub_DllBattle_000511D8(...);
 extern "C" s32 sub_DllBattle_00051210(...);
 extern "C" s32 sub_DllBattle_00051254(...);
@@ -37,7 +37,7 @@ extern "C" void sub_DllBattle_000B7E78(s32 arg0, s32 arg1, s8 arg2) {
 
     if (sub_DllBattle_00071668(3) == arg2) {
         temp_r7 = sub_DllBattle_00058C4C(arg1, arg2);
-        if (sub_DllBattle_00051254() == 0) {
+        if (sub_DllBattle_00051254(temp_r7) == 0) {
             temp_r0 = (Unk_sub_DllBattle_000B7E78_temp_r0 *)sub_DllBattle_0006FCC0(arg1, 0xB, arg2);
             temp_r0->m_f = arg2;
             temp_r0->m_4 = 2;

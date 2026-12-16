@@ -1,5 +1,6 @@
 //! DllBattleMatch:0x00017688 sub_DllBattleMatch_00017688
 #include "types.h"
+#include "proto/sub_DllBattleMatch_00000C8C.h"
 #include "proto/sub_DllBattleMatch_000006A4.h"
 #include "proto/sub_DllBattleMatch_0000069C.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
@@ -12,7 +13,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllBattleMatch_000005CC(...);
 extern "C" undefined4 sub_DllBattleMatch_00000C34(...);
 extern "C" int sub_DllBattleMatch_00000C84(...);
-extern "C" int sub_DllBattleMatch_00000C8C(...);
 extern "C" int sub_DllBattleMatch_0000EC90(...);
 extern "C" bool sub_DllBattleMatch_00017688(u8 *param_1)
 {
@@ -32,8 +32,8 @@ extern "C" bool sub_DllBattleMatch_00017688(u8 *param_1)
     }
     uVar2 = sub_DllBattleMatch_00000C34();
     sub_DllBattleMatch_00000C84(uVar2,param_1 + 0x54);
-    sub_DllBattleMatch_00000C34();
-    sub_DllBattleMatch_00000C8C();
+    s32 afret0 = sub_DllBattleMatch_00000C34();
+    sub_DllBattleMatch_00000C8C(afret0);
     iVar1 = *(int *)(param_1 + 0x14);
     *(undefined1 *)(iVar1 + 0xd0) = 0;
     sub_DllBattleMatch_000005CC(*(undefined4 *)(iVar1 + 0xcc),0);

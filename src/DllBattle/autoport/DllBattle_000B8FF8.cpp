@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! DllBattle:0x000B8FF8 sub_DllBattle_000B8FF8
 #include "types.h"
+#include "proto/sub_DllBattle_00000440.h"
 #include "proto/sub_DllBattle_0005ADD4.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_00000440(...);
 extern "C" s32 sub_DllBattle_00058C4C(...);
 extern "C" s32 sub_DllBattle_0006D88C(...);
 extern "C" u8 *sub_DllBattle_0006FCC0(...);
@@ -104,8 +104,8 @@ extern "C" void sub_DllBattle_000B8FF8(s32 arg0, s32 arg1, s8 arg2) {
 
     if (sub_DllBattle_00071668(3) == arg2) {
         temp_r0 = sub_DllBattle_00058C4C(arg1, arg2);
-        sub_DllBattle_0005ADD4(temp_r0, 0);
-        temp_r0_2 = sub_DllBattle_00000440();
+        s32 afret0 = sub_DllBattle_0005ADD4(temp_r0, 0);
+        temp_r0_2 = sub_DllBattle_00000440(afret0);
         if (sub_DllBattle_00075DB4(temp_r0, temp_r0_2) == 0) {
             temp_r0_3 = sub_DllBattle_0006FCC0(arg1, 0x13, arg2);
             temp_r0_4 = temp_r0_2 & 0x1F;

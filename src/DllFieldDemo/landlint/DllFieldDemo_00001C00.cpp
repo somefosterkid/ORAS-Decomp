@@ -1,5 +1,7 @@
 //! DllFieldDemo:0x00001C00 sub_DllFieldDemo_00001C00
 #include "types.h"
+#include "proto/sub_DllFieldDemo_000004F0.h"
+#include "proto/sub_DllFieldDemo_00000508.h"
 #include "proto/sub_DllFieldDemo_000004E8.h"
 #include "proto/sub_DllFieldDemo_00000500.h"
 #include "proto/sub_DllFieldDemo_00000518.h"
@@ -17,9 +19,7 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllFieldDemo_00000450(...);
-extern "C" s32 sub_DllFieldDemo_000004F0(...);
 extern "C" s32 sub_DllFieldDemo_000004F8(...);
-extern "C" s32 sub_DllFieldDemo_00000508(...);
 extern "C" s32 sub_DllFieldDemo_00000510(...);
 extern "C" s32 sub_DllFieldDemo_00000520(...);
 extern "C" s32 sub_DllFieldDemo_00000528(...);
@@ -48,7 +48,7 @@ extern "C" void sub_DllFieldDemo_00001C00(Unk_sub_DllFieldDemo_00001C00_Arg0 *ar
     sub_DllFieldDemo_00000450(arg0->m_c, 1, arg0->m_2c);
     sub_DllFieldDemo_000004E8(arg0->m_b8);
     if (arg0->m_b8 != 0) {
-        sub_DllFieldDemo_000004F0();
+        sub_DllFieldDemo_000004F0(arg0->m_b8);
         _ZdlPv();
     }
     sub_DllFieldDemo_000004F8(arg0->m_c->m_38, arg0->m_30);
@@ -59,7 +59,7 @@ extern "C" void sub_DllFieldDemo_00001C00(Unk_sub_DllFieldDemo_00001C00_Arg0 *ar
     }
     sub_DllFieldDemo_00000500(arg0->m_10);
     if (arg0->m_10 != 0) {
-        sub_DllFieldDemo_00000508();
+        sub_DllFieldDemo_00000508(arg0->m_10);
         _ZdlPv();
     }
     sub_DllFieldDemo_00000510(arg0->m_c);

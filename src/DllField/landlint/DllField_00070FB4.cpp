@@ -14,7 +14,7 @@ extern "C" s32 sub_DllField_00000598(...);
 
 
 
-extern "C" void sub_DllField_00070FB4(Unk_sub_DllField_00070FB4_Arg0 *arg0) {
+extern "C" void sub_DllField_00070FB4(Unk_sub_DllField_00070FB4_Arg0 *arg0, s32 af_p1, s32 af_p2) {
     Unk_sub_DllField_00070FB4_temp_r4 *temp_r4;
     Unk_sub_DllField_00070FB4_temp_r5 *temp_r5;
 
@@ -22,7 +22,7 @@ extern "C" void sub_DllField_00070FB4(Unk_sub_DllField_00070FB4_Arg0 *arg0) {
     if (temp_r5 != 0) {
         temp_r4 = temp_r5->m_28;
         if (temp_r4 != 0) {
-            sub_DllField_00000520(&temp_r4->m_1910, 0xC8);
+            sub_DllField_00000520(&temp_r4->m_1910, 0xC8, af_p2);
             sub_DllField_00000598(&temp_r4->m_4, temp_r4->m_8, &temp_r4->m_8);
         }
         if (temp_r5->m_4 != 0) {

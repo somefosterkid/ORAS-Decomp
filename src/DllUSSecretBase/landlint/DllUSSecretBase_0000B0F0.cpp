@@ -87,6 +87,6 @@ extern "C" s32 sub_DllUSSecretBase_000003A0(...);
 
 
 extern "C" void sub_DllUSSecretBase_0000B0F0(s32 arg0) {
-    sub_DllUSSecretBase_00000628(sub_DllUSSecretBase_000003A0(), 0, 1, 0);
+    sub_DllUSSecretBase_00000628(sub_DllUSSecretBase_000003A0(arg0), 0, 1, 0);
     sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x86, 0);
 }

@@ -15,7 +15,7 @@ extern "C" u8 *sub_main_0016BC00(...);
 extern "C" u32 sub_main_0012FCE4(s32 arg0) {
     u32 temp_r4;
 
-    sub_main_00168E3C();
+    sub_main_00168E3C(arg0);
     temp_r4 = (u32) (((Unk_sub_main_0012FCE4_Ret1 *)sub_main_0016BC00(arg0, 0))->m_d & 2) >> 1;
     sub_main_00168DCC(arg0);
     return temp_r4;

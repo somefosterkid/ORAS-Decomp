@@ -15,7 +15,7 @@ extern "C" s32 sub_main_00168E3C(...);
 extern "C" s32 sub_main_004D1FDC(s32 arg0) {
     s32 var_r4;
 
-    sub_main_00168E3C();
+    sub_main_00168E3C(arg0);
     if (((Unk_sub_main_004D1FDC_Ret1 *)sub_main_00176E84(arg0, 1))->m_1b != 0) {
         var_r4 = 1;
     } else {

@@ -19,8 +19,8 @@ extern "C" s32 sub_main_004B0F5C(...);
 extern s32 data_0066AB78;
 
 extern "C" void sub_main_0025C980(Unk_sub_main_0025C980_Arg0 *arg0) {
-    sub_main_001712AC(&data_0066AB78, 4, sub_main_00171F48());
-    if (sub_main_004B0F5C() != 0) {
+    s32 afret0 = sub_main_001712AC(&data_0066AB78, 4, sub_main_00171F48(arg0));
+    if (sub_main_004B0F5C(afret0) != 0) {
         sub_main_0029F554(arg0);
         return;
     }

@@ -1,6 +1,8 @@
 //@flags: fpreg
 //! DllEggDemo:0x00000D08 sub_DllEggDemo_00000D08
 #include "types.h"
+#include "proto/sub_DllEggDemo_000003B8.h"
+#include "proto/sub_DllEggDemo_00000410.h"
 #include "proto/sub_DllEggDemo_000003B0.h"
 #include "proto/sub_DllEggDemo_00000408.h"
 #include "proto/sub_DllEggDemo_000003A0.h"
@@ -88,7 +90,6 @@ extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllEggDemo_00000340(...);
 extern "C" s32 sub_DllEggDemo_00000398(...);
 extern "C" s32 sub_DllEggDemo_000003A8(...);
-extern "C" s32 sub_DllEggDemo_000003B8(...);
 extern "C" s32 sub_DllEggDemo_000003C0(...);
 extern "C" s32 sub_DllEggDemo_000003C8(...);
 extern "C" s32 sub_DllEggDemo_000003D0(...);
@@ -98,7 +99,6 @@ extern "C" s32 sub_DllEggDemo_000003E8(...);
 extern "C" s32 sub_DllEggDemo_000003F0(...);
 extern "C" s32 sub_DllEggDemo_000003F8(...);
 extern "C" s32 sub_DllEggDemo_00000400(...);
-extern "C" s32 sub_DllEggDemo_00000410(...);
 
 
 
@@ -148,7 +148,7 @@ extern "C" u8 *sub_DllEggDemo_00000D08(u8 *arg0) {
     sub_DllEggDemo_00000340(M2C_FIELD(arg0, u8 ***, 0x10), 1, M2C_FIELD(arg0, s32 *, 0x34));
     sub_DllEggDemo_000003B0(M2C_FIELD(arg0, s32 *, 0x14));
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        sub_DllEggDemo_000003B8();
+        sub_DllEggDemo_000003B8(M2C_FIELD(arg0, s32 *, 0x14));
         _ZdlPv();
     }
     sub_DllEggDemo_000003C0(M2C_FIELD(arg0, u8 ***, 0x10));
@@ -168,7 +168,7 @@ extern "C" u8 *sub_DllEggDemo_00000D08(u8 *arg0) {
     if (temp_r0_5 != 0) {
         M2C_FIELD(*temp_r0_5, s32 (**)(...), 4)(temp_r0_5);
     }
-    sub_DllEggDemo_00000408(M2C_FIELD(arg0, s32 *, 8));
-    sub_DllEggDemo_00000410();
+    s32 afret0 = sub_DllEggDemo_00000408(M2C_FIELD(arg0, s32 *, 8));
+    sub_DllEggDemo_00000410(afret0);
     return arg0;
 }

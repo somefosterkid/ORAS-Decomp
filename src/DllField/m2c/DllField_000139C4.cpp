@@ -86,5 +86,5 @@ extern "C" s32 sub_DllField_000003F8(...);
 extern "C" void sub_DllField_000139CC(u8 *arg0) {
     M2C_FIELD(arg0, s8 *, 0x25) = 1;
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x20), s8 *, 0x1C) = 0;
-    sub_DllField_000003F8(M2C_FIELD(arg0, s32 *, 4));
+    sub_DllField_000003F8(M2C_FIELD(arg0, s32 *, 4), 0);
 }

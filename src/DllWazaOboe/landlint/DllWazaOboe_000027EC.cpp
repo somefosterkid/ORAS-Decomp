@@ -29,7 +29,7 @@ extern "C" void sub_DllWazaOboe_000027EC(Unk_sub_DllWazaOboe_000027EC_Arg0 *arg0
     Unk_sub_DllWazaOboe_000027EC_temp_r0_4 *temp_r0_4;
 
     if (arg0->m_20 != 0) {
-        sub_DllWazaOboe_00000540();
+        sub_DllWazaOboe_00000540(arg0->m_20);
         sub_DllWazaOboe_00000548(arg0->m_20);
         sub_DllWazaOboe_00000550(arg0->m_20);
         sub_DllWazaOboe_00000558(arg0->m_20);

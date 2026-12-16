@@ -94,7 +94,7 @@ extern "C" s32 sub_DllBattle_0005066C(s32 arg0, s32 arg1, u32 arg2) {
     u32 var_r4;
 
     var_r4 = arg2;
-    temp_r0 = sub_DllBattle_00058C4C();
+    temp_r0 = sub_DllBattle_00058C4C(arg0, arg1);
     if ((sub_DllBattle_0007A934(temp_r0, 0x11) == 0x52) && (var_r4 > 2U)) {
         var_r4 = var_r4 >> 1;
     }

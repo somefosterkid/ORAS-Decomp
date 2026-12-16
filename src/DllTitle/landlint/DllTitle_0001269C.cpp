@@ -11,13 +11,13 @@ extern "C" s32 sub_DllTitle_0000E3F8(...);
 extern "C" u8 *sub_DllTitle_0000E4C0(...);
 
 
-extern "C" s32 sub_DllTitle_0001269C(Unk_sub_DllTitle_0001269C_Arg0 *arg0) {
+extern "C" s32 sub_DllTitle_0001269C(Unk_sub_DllTitle_0001269C_Arg0 *arg0, s32 af_p1, s32 af_p2, s32 af_p3) {
     Unk_sub_DllTitle_0001269C_temp_r0 *temp_r0;
 
     if (arg0 == 0) {
         return 1;
     }
-    temp_r0 = (Unk_sub_DllTitle_0001269C_temp_r0 *)sub_DllTitle_0000E4C0(arg0->m_4);
+    temp_r0 = (Unk_sub_DllTitle_0001269C_temp_r0 *)sub_DllTitle_0000E4C0(arg0->m_4, af_p1, af_p2, af_p3);
     if ((temp_r0 != 0) && (temp_r0->m_10 != 0)) {
         if (sub_DllTitle_0000E3F8() == 0) {
             return 0x14;

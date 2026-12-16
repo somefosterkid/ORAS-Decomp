@@ -12,7 +12,7 @@ extern "C" void sub_DllTownmap_00004054(Unk_DllTownmap_vtable_0000F284 *arg0) {
     if (arg0->m_7c != 0) {
         sub_DllTownmap_000004B8(arg0->m_5c, arg0->m_58, 0);
         if (arg0->m_88 != 0) {
-            sub_DllTownmap_000005A8();
+            sub_DllTownmap_000005A8(arg0->m_88);
         }
     }
 }

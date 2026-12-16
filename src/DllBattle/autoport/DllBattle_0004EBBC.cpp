@@ -98,7 +98,7 @@ extern "C" void sub_DllBattle_0004EBBC(s32 arg0, s8 arg1, s8 arg2) {
     s8 arg1_c = arg1;
     u8 *temp_r0;
 
-    if (sub_DllBattle_0005BCEC(sub_DllBattle_00058C4C(), arg2_c13) != 0) {
+    if (sub_DllBattle_0005BCEC(sub_DllBattle_00058C4C(arg0, arg1), arg2_c13) != 0) {
         sub_DllBattle_00050884(arg0_c7, 1, arg1_c);
         temp_r0 = sub_DllBattle_0006FCC0(arg0_c7, 0xA, arg1_c);
         s8 arg1_t19 = arg1_c;

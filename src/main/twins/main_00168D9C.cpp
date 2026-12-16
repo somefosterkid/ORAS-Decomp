@@ -91,7 +91,7 @@ extern "C" s32 sub_main_0016BC7C(...);
 
 extern "C" void sub_main_00168D9C(s32 arg0, s32 arg1) {
     s32 arg0_c97 = arg0;
-    sub_main_00168E3C();
+    sub_main_00168E3C(arg0);
     sub_main_0014E1A8(sub_main_0016BC7C(arg0_c97, 1), arg1);
     sub_main_00168DCC(arg0_c97);
 }

@@ -25,7 +25,7 @@ extern "C" void sub_main_003D2634(Unk_sub_main_003D2634_Arg0 *arg0, Unk_sub_main
         sub_main_0019C348(arg1, 0);
     }
     if (arg0->m_4 != 0) {
-        sub_main_00139DA4();
+        sub_main_00139DA4(arg0->m_4);
         arg0->m_4 = 0;
     }
 }

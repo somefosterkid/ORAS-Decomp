@@ -1,5 +1,6 @@
 //! 0x00446688 sub_main_00446688
 #include "types.h"
+#include "main/sub_main_00153310.h"
 #include "main/sub_main_001532D8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -81,13 +82,12 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_00153310(...);
 extern "C" s32 sub_main_003B4458(...);
 
 
 
 extern "C" s32 sub_main_00446688(s32 arg0) {
-    if ((sub_main_00153310() == 0x2D0) && (sub_main_001532D8(arg0) != 0)) {
+    if ((sub_main_00153310(arg0) == 0x2D0) && (sub_main_001532D8(arg0) != 0)) {
         sub_main_003B4458(arg0, 0);
         return 1;
     }

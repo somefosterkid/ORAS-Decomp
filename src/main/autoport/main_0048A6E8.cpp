@@ -101,7 +101,7 @@ extern "C" void sub_main_0048A6E8(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, s32 a
     M2C_FIELD(arg0, s32 *, 8) = arg3;
     M2C_FIELD(arg0, s8 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 ***, 0) = arg1;
-    var_r0 = sub_main_001235A8(0x78);
+    var_r0 = sub_main_001235A8(0x78, arg1);
     if (var_r0 != 0) {
         var_r0 = sub_main_0011CA2C(var_r0, arg1, 0xAF, 0);
     }

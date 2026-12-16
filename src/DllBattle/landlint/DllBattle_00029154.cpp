@@ -43,7 +43,7 @@ extern "C" void sub_DllBattle_00029154(Unk_sub_DllBattle_00029154_Arg0 *arg0) {
     Unk_sub_DllBattle_00029154_temp_r0 *temp_r0;
 
     if (arg0->m_100 != 0) {
-        sub_DllBattle_00000800();
+        sub_DllBattle_00000800(arg0->m_100);
         temp_r0 = arg0->m_100;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);

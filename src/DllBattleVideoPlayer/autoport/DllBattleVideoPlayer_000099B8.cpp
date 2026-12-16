@@ -95,14 +95,14 @@ extern s32 data_DllBattleVideoPlayer_0000F1FC;
 extern s32 data_DllBattleVideoPlayer_0000F25C;
 
 //! DllBattleVideoPlayer:0x000099B8 sub_DllBattleVideoPlayer_000099B8
-extern "C" void sub_DllBattleVideoPlayer_000099B8(u8 *arg0, s32 arg1, u32 arg2) {
+extern "C" void sub_DllBattleVideoPlayer_000099B8(u8 *arg0, s32 arg1, u32 arg2, s32 af_p3) {
     s32 var_r0;
     u32 var_r4;
 
     M2C_FIELD(arg0, s32 *, 0x88) = 0xC;
     var_r4 = arg2;
     M2C_FIELD(arg0, s32 *, 0x190) = 0xC;
-    sub_DllBattleVideoPlayer_00000478(arg0 + 0x28, &data_DllBattleVideoPlayer_0000F1FC, 0x60);
+    sub_DllBattleVideoPlayer_00000478(arg0 + 0x28, &data_DllBattleVideoPlayer_0000F1FC, 0x60, af_p3);
     sub_DllBattleVideoPlayer_00000478(arg0 + 0x8C, &data_DllBattleVideoPlayer_0000F25C, M2C_FIELD(arg0, s32 *, 0x190) * 0x14);
     var_r0 = sub_DllBattleVideoPlayer_00000248(0x38, M2C_FIELD(arg0, s32 *, 0x14));
     if (var_r0 != 0) {

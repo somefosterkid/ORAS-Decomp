@@ -14,7 +14,7 @@ extern "C" void sub_DllSparring_00011054(Unk_sub_DllSparring_00011054_Arg0 *para
   int *piVar1;
   
   if (param_1->m_10 != -1) {
-    piVar1 = (int *)sub_DllSparring_000003C8(param_1->m_8);
+    piVar1 = (int *)sub_DllSparring_000003C8(param_1->m_8, param_1->m_10);
                     /* WARNING: Could not recover jumptable at 0x00011080. Too many branches */
                     /* WARNING: Treating indirect jump as call */
     (**(code **)(*piVar1 + 0x48))(piVar1,param_2);

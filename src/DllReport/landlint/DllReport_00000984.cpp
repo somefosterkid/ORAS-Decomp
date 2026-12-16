@@ -1,5 +1,7 @@
 //! DllReport:0x00000984 sub_DllReport_00000984
 #include "types.h"
+#include "proto/sub_DllReport_000001F8.h"
+#include "proto/sub_DllReport_00000208.h"
 #include "proto/sub_DllReport_000001E8.h"
 #include "DllReport/Unk_sub_DllReport_00000984_temp_r0_4_0.h"
 #include "DllReport/Unk_sub_DllReport_00000984_temp_r0_4.h"
@@ -17,8 +19,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllReport_000001F0(...);
-extern "C" s32 sub_DllReport_000001F8(...);
-extern "C" s32 sub_DllReport_00000208(...);
 extern "C" s32 sub_DllReport_00000210(...);
 extern "C" s32 sub_DllReport_00000218(...);
 
@@ -41,12 +41,12 @@ extern "C" s32 sub_DllReport_00000984(Unk_sub_DllReport_00000984_Arg0 *arg0) {
             return 0;
         }
         if (arg0->m_3c != 0) {
-            sub_DllReport_000001F8();
+            sub_DllReport_000001F8(arg0->m_3c);
             _ZdlPv();
             arg0->m_3c = 0;
         }
         if (arg0->m_40 != 0) {
-            sub_DllReport_000001F0();
+            sub_DllReport_000001F0(arg0->m_40);
             temp_r0 = arg0->m_40;
             if (temp_r0 != 0) {
                 temp_r0->m_0->m_4(temp_r0);
@@ -54,19 +54,19 @@ extern "C" s32 sub_DllReport_00000984(Unk_sub_DllReport_00000984_Arg0 *arg0) {
             arg0->m_40 = 0;
         }
         if (arg0->m_88 != 0) {
-            sub_DllReport_00000208();
+            sub_DllReport_00000208(arg0->m_88);
             arg0->m_88 = 0;
         }
         if (arg0->m_8c != 0) {
-            sub_DllReport_00000208();
+            sub_DllReport_00000208(arg0->m_8c);
             arg0->m_8c = 0;
         }
         if (arg0->m_90 != 0) {
-            sub_DllReport_00000208();
+            sub_DllReport_00000208(arg0->m_90);
             arg0->m_90 = 0;
         }
         if (arg0->m_a8 != 0) {
-            sub_DllReport_00000210();
+            sub_DllReport_00000210(arg0->m_a8);
             temp_r0_2 = arg0->m_a8;
             if (temp_r0_2 != 0) {
                 temp_r0_2->m_0->m_4(temp_r0_2);

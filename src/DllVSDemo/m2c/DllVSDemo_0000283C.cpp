@@ -6,8 +6,8 @@ typedef unsigned long long u64;
 #include "DllVSDemo/Unk_DllVSDemo_vtable_000034CC.h"
 extern "C" s32 sub_DllVSDemo_000007F4(...);
 
-extern "C" s32 sub_DllVSDemo_0000283C(Unk_DllVSDemo_vtable_000034CC *arg0) {
-    if (sub_DllVSDemo_000007F4(arg0->m_24) != 0) {
+extern "C" s32 sub_DllVSDemo_0000283C(Unk_DllVSDemo_vtable_000034CC *arg0, s32 af_p1) {
+    if (sub_DllVSDemo_000007F4(arg0->m_24, af_p1) != 0) {
         return 0;
     }
     return 1;

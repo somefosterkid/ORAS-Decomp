@@ -89,7 +89,7 @@ extern "C" u8 *sub_main_0016BC00(...);
 //! 0x0014F318 sub_main_0014F318
 extern "C" void sub_main_0014F318(s32 arg0, s32 arg1) {
     s32 arg0_c91 = arg0;
-    sub_main_00168E3C();
+    sub_main_00168E3C(arg0);
 
     u8 *temp_r0;
     temp_r0 = sub_main_0016BC00(arg0_c91, 1);

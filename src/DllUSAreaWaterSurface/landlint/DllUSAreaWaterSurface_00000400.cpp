@@ -1,5 +1,6 @@
 //! DllUSAreaWaterSurface:0x00000400 sub_DllUSAreaWaterSurface_00000400
 #include "types.h"
+#include "proto/sub_DllUSAreaWaterSurface_000001A0.h"
 #include "DllUSAreaWaterSurface/Unk_sub_DllUSAreaWaterSurface_00000400_temp_r0_0.h"
 #include "DllUSAreaWaterSurface/Unk_sub_DllUSAreaWaterSurface_00000400_temp_r0.h"
 #include "DllUSAreaWaterSurface/Unk_sub_DllUSAreaWaterSurface_00000400_Arg0.h"
@@ -12,7 +13,6 @@ typedef unsigned long long u64;
 extern "C" u8 *sub_DllUSAreaWaterSurface_00000188(...);
 extern "C" s32 sub_DllUSAreaWaterSurface_00000190(...);
 extern "C" s32 sub_DllUSAreaWaterSurface_00000198(...);
-extern "C" s32 sub_DllUSAreaWaterSurface_000001A0(...);
 extern "C" s32 sub_DllUSAreaWaterSurface_000001A8(...);
 
 
@@ -31,7 +31,7 @@ extern "C" void sub_DllUSAreaWaterSurface_00000400(Unk_sub_DllUSAreaWaterSurface
         }
         sub_DllUSAreaWaterSurface_00000198(&arg0->m_18);
         if (arg0->m_c != 0) {
-            sub_DllUSAreaWaterSurface_000001A0();
+            sub_DllUSAreaWaterSurface_000001A0(arg0->m_c);
             sub_DllUSAreaWaterSurface_000001A8();
         }
     }

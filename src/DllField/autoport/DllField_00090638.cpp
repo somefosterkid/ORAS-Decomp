@@ -16,7 +16,7 @@ extern "C" bool sub_DllField_000906E0(undefined4 param_1,undefined4 param_2,uint
   int iVar1;
   Unk_0008461C UStack_18;
   
-  iVar1 = sub_DllField_00084634();
+  iVar1 = sub_DllField_00084634(param_1, param_2);
   if (iVar1 != 0) {
     sub_DllField_0008461C(&UStack_18,(Unk_0008461C_Src *)(iVar1 + 0x30));
     *param_3 = UStack_18.m_a;

@@ -1,5 +1,6 @@
 //! DllField:0x0004223C sub_DllField_0004223C
 #include "types.h"
+#include "proto/sub_DllField_00081040.h"
 #include "DllField/sub_DllField_00000330.h"
 #include "DllField/Unk_sub_DllField_0004223C_temp_r0.h"
 #include "DllField/Unk_sub_DllField_0004223C_Arg0.h"
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllField_00002038(...);
-extern "C" u8 *sub_DllField_00081040(...);
 
 
 
@@ -17,7 +17,7 @@ extern "C" void sub_DllField_0004223C(Unk_sub_DllField_0004223C_Arg0 *arg0, u32 
     Unk_sub_DllField_0004223C_temp_r0 *temp_r0;
 
     if (arg1 < 0xFFFFU) {
-        temp_r0 = (Unk_sub_DllField_0004223C_temp_r0 *)sub_DllField_00081040(arg0);
+        temp_r0 = (Unk_sub_DllField_0004223C_temp_r0 *)sub_DllField_00081040(arg0, arg1);
         if (temp_r0 != 0) {
             if (temp_r0->m_5 != 0) {
                 sub_DllField_00002038(arg0->m_3c, arg1);
