@@ -7910,6 +7910,8 @@ where,symbol,source,key
 0x0054E2A8,Unk_main_vtable_005DE45C::~Unk_main_vtable_005DE45C@D0,src/main/Unk_main_vtable_005DE45C.cpp,14b91c68cc213038
 0x0054E558,Unk_main_vtable_005DE46C::~Unk_main_vtable_005DE46C@D0,src/main/Unk_main_vtable_005DE46C.cpp,be861c76118479f1
 0x0054E5F0,Unk_main_vtable_005DE46C::~Unk_main_vtable_005DE46C@D1,src/main/Unk_main_vtable_005DE46C.cpp,9111ede257293792
+0x0054EA00,Unk_main_vtable_005DE47C::~Unk_main_vtable_005DE47C@D0,src/main/Unk_main_vtable_005DE47C.cpp,e6080aa6cf52abef
+0x0054EA94,Unk_main_vtable_005DE47C::~Unk_main_vtable_005DE47C@D1,src/main/Unk_main_vtable_005DE47C.cpp,f59573898431afb5
 0x0054EB70,_ZN12Unk_StepLerp7AdvanceEv,src/main/nodering/StepLerp.cpp,23919b560c406f7f
 0x0054EBDC,sub_0054EBDC,src/main/generated/tiny_006.cpp,534da26d1e94a974
 0x0054EBE0,sub_0054EBE0,src/main/generated/tiny_006.cpp,2883e7d8213286c3
