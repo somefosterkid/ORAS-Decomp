@@ -19871,6 +19871,7 @@ DllStatus:0x0000EB30,f_DllStatus_0000EB30,src/DllStatus/generated/family_000.cpp
 DllStatus:0x0000F0AC,f_DllStatus_0000F0AC,src/DllStatus/generated/tiny_000.cpp,7255e791c3d7c82d
 DllStrInput:0x00000904,f_DllStrInput_00000904,src/DllStrInput/generated/twins_000.cpp,cbe691e65ba1d5f4
 DllStrInput:0x0000371C,sub_DllStrInput_0000371C,src/DllStrInput/m2c/DllStrInput_0000371C.cpp,17b961c7d93ff95b
+DllStrInput:0x00003EA0,sub_DllStrInput_00003EA0,src/DllStrInput/m2c/DllStrInput_00003EA0.cpp,47e1d82eda9a912c
 DllStrInput:0x00004800,Unk_DllStrInputVtable_00009614::SetMode,src/DllStrInput/unsorted/Unk_DllStrInputVtable_00009614.cpp,d69d7ca0e0193560
 DllStrInput:0x00005380,Unk_DllStrInputVtable_00009614::~Unk_DllStrInputVtable_00009614@D0,src/DllStrInput/unsorted/Unk_DllStrInputVtable_00009614.cpp,26d8a88cfe3ab578
 DllStrInput:0x000053BC,sub_DllStrInput_000053BC,src/DllStrInput/landlint/DllStrInput_000053BC.cpp,4cb8d926ff0ef0fa
