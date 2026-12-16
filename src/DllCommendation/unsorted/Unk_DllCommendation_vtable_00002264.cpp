@@ -21,6 +21,7 @@ struct Unk_DllCommendation_vtable_00002264 {
     u32 m_value1C;
 };
 
+//! DllCommendation:0x00001190 _ZN35Unk_DllCommendation_vtable_00002264D0Ev
 //! DllCommendation:0x000011C8 Unk_DllCommendation_vtable_00002264D2Ev
 Unk_DllCommendation_vtable_00002264::~Unk_DllCommendation_vtable_00002264() {
     if (m_allocation) {
