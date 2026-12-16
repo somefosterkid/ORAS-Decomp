@@ -4,26 +4,27 @@
 
 #include "types.h"
 #include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_000034E8.h"
+#include "Unk_Obj361208.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(u32 a1);
+    virtual void vf6();
 };
 
 // module DllPhotoSaverSecretBase; vtable of 13 slots
 class Unk_DllPhotoSaverSecretBase_vtable_000033DC : public Unk_DllPhotoSaverSecretBase_vtable_000034E8 {
 public:
     virtual ~Unk_DllPhotoSaverSecretBase_vtable_000033DC();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual bool vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual bool vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
@@ -35,12 +36,9 @@ public:
     void * m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x4];
     u32 m_24;  // +0x24, 2 fn
-    u8 unk_28[0x4];
-    u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0xc];
-    u32 m_40;  // +0x40, 1 fn
-    u32 m_44;  // +0x44, 1 fn
+    Unk_Obj361208 m_28;
+    u32 m_40;  // +0x40 heap id of the first helper
+    u32 m_44;  // +0x44 heap id of the second helper
     Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
     Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
     u32 m_50;  // +0x50, 2 fn

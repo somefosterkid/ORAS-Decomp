@@ -13,7 +13,7 @@
 #include "DllSangoZukan/Unk_f_DllSangoZukan_00018E38_Arg0.h"
 #include "DllSangoZukan/Unk_f_DllSangoZukan_00027EE4_Arg0.h"
 
-u32 f_DllSangoZukan_000006C8(u32, u8);
+u8 *f_DllSangoZukan_000006C8(u32, u8);
 u32 f_DllSangoZukan_000001E8();
 u32 f_DllSangoZukan_000006F0(u32);
 u32 f_DllSangoZukan_0000B560(u8 *);
@@ -41,10 +41,10 @@ void f_DllSangoZukan_0000A50C()
 }
 
 //! DllSangoZukan:0x0000B0CC f_DllSangoZukan_0000B0CC
-u32 f_DllSangoZukan_0000B0CC(u8 *a0)
+u8 *f_DllSangoZukan_0000B0CC(u8 *a0)
 {
     if (*(u8 *)(a0 + 4) == 0) {
-        return (u32)a0;
+        return a0;
     }
     return f_DllSangoZukan_000006C8(*(u32 *)((u8 *)*(u32 *)(a0 + 20) + 40), *(u8 *)(a0 + 4));
 }

@@ -10,11 +10,12 @@ class Unk_DllPhotoSaverSecretBase_vtable_000034E8 {
 public:
     Unk_DllPhotoSaverSecretBase_vtable_000034E8();  // ctor DllPhotoSaverSecretBase:000008C4 DllPhotoSaverSecretBase:00000914 DllPhotoSaverSecretBase:0000181C DllPhotoSaverSecretBase:0000186C
     virtual ~Unk_DllPhotoSaverSecretBase_vtable_000034E8();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual bool vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x10];
+    virtual bool vf5();  // slot 5
+    u32 m_4;  // step counter of the state machine
+    u8 unk_8[0xc];
     void * m_14;  // +0x14, 2 fn
 };
 
