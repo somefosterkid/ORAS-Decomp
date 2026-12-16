@@ -36,6 +36,7 @@ where,symbol,source,key
 0x0010AD38,sub_main_0010AD38,src/main/landlint/main_0010AD38.cpp,35998cdeacabd29e
 0x0010AD84,sub_0010AD84,src/main/generated/tiny_000.cpp,80cbe358fb0747fe
 0x0010AE4C,24Unk_main_vtable_005DE8B0C1Ev,src/main/generated/dtors_000_part_003.cpp,d65886ec792ec2dd
+0x0010B550,_ZN24Unk_main_vtable_005DF62CC2Ev,src/main/ctorgen/main_0010B550.cpp,55ce149b7e3d0cfb
 0x0010B5C8,sub_0010B5C8,src/main/generated/tiny_000.cpp,67b34ea87cbc6551
 0x0010BAF4,sub_0010BAF4,src/main/generated/tiny_000.cpp,ba499984de6bd907
 0x0010BB14,_ZN14Unk_VfHolder3411SetAndQueryEh,src/main/Misc10B.cpp,0d06818ff6b6f7b3
@@ -1001,6 +1002,7 @@ where,symbol,source,key
 0x001F1130,sub_001F1130,src/main/generated/tiny_000.cpp,fdb368542c2424d7
 0x001F113C,sub_001F113C,src/main/generated/tiny_000.cpp,f064e32445f65901
 0x001F1148,sub_001F1148,src/main/generated/tiny_000.cpp,82f5c9eea5fc3af0
+0x001F1154,_ZN24Unk_main_vtable_005D4860C2Ev,src/main/ctorgen/main_001F1154.cpp,a21467eca25ac4c6
 0x001F1180,24Unk_main_vtable_005D4860D0Ev,src/main/fpreg/Unk_main_vtable_005D4860.cpp,076749ac323b05eb
 0x001F11AC,24Unk_main_vtable_005D4860D1Ev,src/main/fpreg/Unk_main_vtable_005D4860.cpp,67eb599c40c007e6
 0x001F1500,sub_001F1500,src/main/generated/tiny_000.cpp,c4c8586eb1e2f995
@@ -3151,6 +3153,7 @@ where,symbol,source,key
 0x0034A6D4,sub_0034A6D4,src/main/unsorted/sub_0034A6D4.cpp,bfb2314b79cafa84
 0x0034A78C,sub_0034A78C,src/main/generated/tiny_002.cpp,f9b3366ea5d3775f
 0x0034A99C,sub_main_0034A99C,src/main/autoport/main_0034A764.cpp,9afa707944d6a2b3
+0x0034AAE0,_ZN24Unk_main_vtable_005DD0C0D1Ev,src/main/ctorgen/main_0034AAE0.cpp,c0dd56782410111e
 0x0034AB24,sub_0034AB24,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,ef3be7e6baea0939
 0x0034AB54,sub_0034AB54,src/main/generated/tiny_002.cpp,57ebf86097d6db4e
 0x0034ACC4,sub_0034ACC4,src/main/unsorted/Unk_main_vtable_005DD0E4.cpp,32c729cf81395798
@@ -3823,6 +3826,7 @@ where,symbol,source,key
 0x003A77A0,sub_003A77A0,src/main/generated/tiny_003.cpp,1c78a8da7b694ed7
 0x003A77A4,sub_main_003A77A4,src/main/autoport/main_003A7518.cpp,6b3b664130bef808
 0x003A7AFC,sub_main_003A7AFC,src/main/autoport/main_003A7870.cpp,b8c7118cbf12c75d
+0x003A7B58,_ZN24Unk_main_vtable_005DE410D1Ev,src/main/ctorgen/main_003A7B58.cpp,d4a86bd3b6c1ac27
 0x003A7EAC,24Unk_main_vtable_005DE430D0Ev,src/main/fpreg/Unk_main_vtable_005DE430.cpp,34e91d8408008989
 0x003A7ED4,24Unk_main_vtable_005DE430D1Ev,src/main/fpreg/Unk_main_vtable_005DE430.cpp,26f249d5c2846cc1
 0x003A7F04,Unk_main_vtable_005DE440::~Unk_main_vtable_005DE440@D0,src/main/fpreg/Unk_main_vtable_005DE440.cpp,90c07b3137735914
@@ -4762,6 +4766,7 @@ where,symbol,source,key
 0x00408E74,sub_00408E74,src/main/generated/tiny_003.cpp,238ffbd438752722
 0x00408E8C,sub_00408E8C,src/main/unsorted/sub_00408E8C.cpp,3141c5b88e19dc0b
 0x00409030,_ZN10Unk_Take114TakeEv,src/main/unsorted/Obj2_3F446C.cpp,e4d834ff00316437
+0x00409070,_ZN24Unk_main_vtable_005DF63CD1Ev,src/main/ctorgen/main_00409070.cpp,e8048e043ee3c8a1
 0x00409278,_ZN13Unk_Entries3812SetFlagStateEjb,src/main/unsorted/Unk_Entries38.cpp,04db297e64fd3b00
 0x004092A8,sub_004092A8,src/main/generated/tiny_003.cpp,4d1fda59f7cf99d2
 0x004092B8,sub_004092B8,src/main/generated/tiny_003.cpp,4c7be81e52f05b48
@@ -5187,6 +5192,7 @@ where,symbol,source,key
 0x00434114,_ZN6netapp10validation17PokemonValidation11NotifyErrorEPvi,src/main/netapp/PokemonValidation.cpp,aa0f9f231cb988ed
 0x004343C4,_ZN6netapp10validation17PokemonValidation14NotifyCompleteEv,src/main/netapp/PokemonValidation.cpp,02ae719712853ab9
 0x00434550,_ZN6netapp10validation17PokemonValidation13ClearListenerEv,src/main/netapp/PokemonValidation.cpp,df1dab04cd974e7d
+0x004346F4,_ZN24Unk_main_vtable_005E015CD1Ev,src/main/ctorgen/main_004346F4.cpp,b46bd8ea1c15a900
 0x00434718,sub_00434718,src/main/generated/tiny_004.cpp,c095fa74f4612d3a
 0x0043471C,sub_0043471C,src/main/generated/tiny_004.cpp,5b1946b82dc03a56
 0x00435DA0,sub_00435DA0,src/main/generated/tiny_004.cpp,d5db506feaf79207
@@ -5878,6 +5884,7 @@ where,symbol,source,key
 0x00465270,sub_00465270,src/main/unsorted/sub_00465270.cpp,a2e2830e87d29734
 0x00465278,sub_00465278,src/main/generated/tiny_004.cpp,a841dcfa07686e22
 0x00465284,sub_00465284,src/main/generated/tiny_004.cpp,095138b6e8d6872e
+0x00465294,_ZN24Unk_main_vtable_005E0CD4C2Ev,src/main/ctorgen/main_00465294.cpp,d7722e6322f35d45
 0x004652BC,Unk_main_vtable_005E0CD4D0Ev,src/main/unsorted/DeletingDtors.cpp,a187d0eed93c18ca
 0x004652C0,sub_004652C0,src/main/generated/tiny_004.cpp,1a22c4f3e33c30ec
 0x004652C4,sub_004652C4,src/main/generated/tiny_004.cpp,1992c30126aa4cb4
