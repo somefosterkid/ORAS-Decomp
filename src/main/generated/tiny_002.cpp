@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_002C0E54_Arg1.h"
+#include "main/Unk_sub_00330144_Arg0.h"
+#include "main/Unk_sub_00336CCC_Arg0.h"
 #include "main/Unk_sub_002C314C_Arg0.h"
 #include "main/Unk_sub_002C72E8_Arg0.h"
 #include "main/Unk_sub_002C79FC_Arg0.h"
@@ -309,19 +312,19 @@ void sub_002BEDC4()
 }
 
 //! 0x002C0E54 sub_002C0E54
-u32 sub_002C0E54(u8 *a0, u8 *a1)
+u32 sub_002C0E54(u8 *a0, Unk_sub_002C0E54_Arg1 *a1)
 {
-    sub_00195078(a1, *(u32 *)((a0 + 10240) + 324));
-    *(u8 *)(a1 + 6) = (u8)*(u16 *)((a0 + 10496) + 62);
-    *(u8 *)(a1 + 7) = (u8)(*(u16 *)((a0 + 10496) + 62) >> 8);
-    *(u8 *)(a1 + 8) = *(u8 *)((a0 + 10752) + 141);
-    *(u8 *)(a1 + 9) = (u8)0;
-    *(u8 *)(a1 + 10) = (u8)0;
-    *(u8 *)(a1 + 11) = (u8)0;
-    *(u8 *)(a1 + 12) = (u8)0;
-    *(u8 *)(a1 + 13) = (u8)0;
-    *(u8 *)(a1 + 14) = (u8)0;
-    *(u8 *)(a1 + 15) = (u8)0;
+    sub_00195078((u8 *)a1, *(u32 *)((a0 + 10240) + 324));
+    a1->m_6 = (u8)*(u16 *)((a0 + 10496) + 62);
+    a1->m_7 = (u8)(*(u16 *)((a0 + 10496) + 62) >> 8);
+    a1->m_8 = *(u8 *)((a0 + 10752) + 141);
+    a1->m_9 = (u8)0;
+    a1->m_A = (u8)0;
+    a1->m_B = (u8)0;
+    a1->m_C = (u8)0;
+    a1->m_D = (u8)0;
+    a1->m_E = (u8)0;
+    a1->m_F = (u8)0;
     return 0;
 }
 
@@ -1641,12 +1644,12 @@ u32 sub_0032F7EC(u8 *a0)
 }
 
 //! 0x00330144 sub_00330144
-u32 sub_00330144(u8 *a0)
+u32 sub_00330144(Unk_sub_00330144_Arg0 *a0)
 {
-    sub_0032E8D4(a0);
-    *(u32 *)(a0 + 276) = 0;
-    *(u8 *)(a0 + 284) = (u8)1;
-    *(u8 *)(a0 + 285) = (u8)0;
+    sub_0032E8D4((u8 *)a0);
+    a0->m_114 = 0;
+    a0->m_11C = (u8)1;
+    a0->m_11D = (u8)0;
     return 0;
 }
 
@@ -2083,12 +2086,12 @@ u32 sub_00336C50(u8 *a0)
 }
 
 //! 0x00336CCC sub_00336CCC
-u32 sub_00336CCC(u8 *a0)
+u32 sub_00336CCC(Unk_sub_00336CCC_Arg0 *a0)
 {
-    sub_0032E8D4(a0);
-    *(u32 *)(a0 + 276) = 0;
-    *(u8 *)(a0 + 284) = (u8)1;
-    *(u8 *)(a0 + 285) = (u8)0;
+    sub_0032E8D4((u8 *)a0);
+    a0->m_114 = 0;
+    a0->m_11C = (u8)1;
+    a0->m_11D = (u8)0;
     return 0;
 }
 

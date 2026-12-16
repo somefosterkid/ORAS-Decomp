@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllGts/Unk_f_DllGts_000136FC_Arg0.h"
+#include "DllGts/Unk_f_DllGts_00019468_Arg0.h"
 #include "DllGts/Unk_f_DllGts_00003BE8_Arg0.h"
 #include "DllGts/Unk_f_DllGts_00004200_Arg0.h"
 #include "DllGts/Unk_f_DllGts_0000426C_Arg0.h"
@@ -796,15 +798,15 @@ void f_DllGts_00013504(u8 *a0)
 }
 
 //! DllGts:0x000136FC f_DllGts_000136FC
-u32 f_DllGts_000136FC(u8 *a0)
+u32 f_DllGts_000136FC(Unk_f_DllGts_000136FC_Arg0 *a0)
 {
-    f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
-    u32 v1 = f_DllGts_000007CC(a0);
-    f_DllGts_000007D4(*(u32 *)(a0 + 152), v1);
-    f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)2);
-    f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)1);
-    f_DllGts_0000091C(*(u32 *)(a0 + 196), *(u32 *)(a0 + 88), (u32)1);
-    *(u8 *)(a0 + 140) = (u8)1;
+    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)0);
+    u32 v1 = f_DllGts_000007CC((u8 *)a0);
+    f_DllGts_000007D4(a0->m_98, v1);
+    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)2);
+    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)1);
+    f_DllGts_0000091C(a0->m_C4, a0->m_58, (u32)1);
+    a0->m_8C = (u8)1;
     return 1;
 }
 
@@ -1011,15 +1013,15 @@ void f_DllGts_000190D8(u8 *a0)
 }
 
 //! DllGts:0x00019468 f_DllGts_00019468
-u32 f_DllGts_00019468(u8 *a0)
+u32 f_DllGts_00019468(Unk_f_DllGts_00019468_Arg0 *a0)
 {
-    f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
-    u32 v1 = f_DllGts_000007CC(a0);
-    f_DllGts_000007D4(*(u32 *)(a0 + 156), v1);
-    f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)2);
-    f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)1);
-    f_DllGts_0000091C(*(u32 *)(a0 + 200), *(u32 *)(a0 + 88), (u32)1);
-    *(u8 *)(a0 + 140) = (u8)1;
+    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)0);
+    u32 v1 = f_DllGts_000007CC((u8 *)a0);
+    f_DllGts_000007D4(a0->m_9C, v1);
+    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)2);
+    f_DllGts_000007C4(a0->m_5C, a0->m_58, (u32)1);
+    f_DllGts_0000091C(a0->m_C8, a0->m_58, (u32)1);
+    a0->m_8C = (u8)1;
     return 1;
 }
 

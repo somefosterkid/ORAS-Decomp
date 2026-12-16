@@ -1,6 +1,24 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_002B3C6C_Arg1.h"
+#include "main/Unk_sub_002B3C98_Arg1.h"
+#include "main/Unk_sub_002B3CC4_Arg1.h"
+#include "main/Unk_sub_002B3D84_Arg1.h"
+#include "main/Unk_sub_002B3DB0_Arg1.h"
+#include "main/Unk_sub_002B3DDC_Arg1.h"
+#include "main/Unk_sub_002B3E08_Arg1.h"
+#include "main/Unk_sub_002B3E34_Arg1.h"
+#include "main/Unk_sub_002B3ECC_Arg1.h"
+#include "main/Unk_sub_002B3EF8_Arg1.h"
+#include "main/Unk_sub_002B3F24_Arg1.h"
+#include "main/Unk_sub_002B3F50_Arg1.h"
+#include "main/Unk_sub_002B4010_Arg1.h"
+#include "main/Unk_sub_002B403C_Arg1.h"
+#include "main/Unk_sub_002B4068_Arg1.h"
+#include "main/Unk_sub_002B40B8_Arg1.h"
+#include "main/Unk_sub_002B4108_Arg1.h"
+#include "main/Unk_sub_002B4780_Arg1.h"
 #include "main/Unk_sub_00254E54_Arg0.h"
 #include "main/Unk_sub_002169F0_Arg0.h"
 #include "main/Unk_sub_00219974_Arg2.h"
@@ -3545,162 +3563,162 @@ void sub_002B2ED4(u32 a0, u8 *a1)
 }
 
 //! 0x002B3C6C sub_002B3C6C
-u8 *sub_002B3C6C(u8 *a0, u8 *a1)
+u8 * sub_002B3C6C(u8 *a0, Unk_sub_002B3C6C_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0x11;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)4;
+    a1->m_0->m_8 = (u8)0x11;
+    a1->m_0->m_A = (u8)4;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3C98 sub_002B3C98
-u8 *sub_002B3C98(u8 *a0, u8 *a1)
+u8 * sub_002B3C98(u8 *a0, Unk_sub_002B3C98_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0x11;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)3;
+    a1->m_0->m_8 = (u8)0x11;
+    a1->m_0->m_A = (u8)3;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3CC4 sub_002B3CC4
-u8 *sub_002B3CC4(u8 *a0, u8 *a1)
+u8 * sub_002B3CC4(u8 *a0, Unk_sub_002B3CC4_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)8;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)1;
+    a1->m_0->m_8 = (u8)8;
+    a1->m_0->m_A = (u8)1;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3D84 sub_002B3D84
-u8 *sub_002B3D84(u8 *a0, u8 *a1)
+u8 * sub_002B3D84(u8 *a0, Unk_sub_002B3D84_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)8;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)2;
+    a1->m_0->m_8 = (u8)8;
+    a1->m_0->m_A = (u8)2;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3DB0 sub_002B3DB0
-u8 *sub_002B3DB0(u8 *a0, u8 *a1)
+u8 * sub_002B3DB0(u8 *a0, Unk_sub_002B3DB0_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)8;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)3;
+    a1->m_0->m_8 = (u8)8;
+    a1->m_0->m_A = (u8)3;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3DDC sub_002B3DDC
-u8 *sub_002B3DDC(u8 *a0, u8 *a1)
+u8 * sub_002B3DDC(u8 *a0, Unk_sub_002B3DDC_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0x11;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)6;
+    a1->m_0->m_8 = (u8)0x11;
+    a1->m_0->m_A = (u8)6;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3E08 sub_002B3E08
-u8 *sub_002B3E08(u8 *a0, u8 *a1)
+u8 * sub_002B3E08(u8 *a0, Unk_sub_002B3E08_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0;
-    *(u16 *)((u8 *)*(u32 *)a1 + 10) = (u16)7;
+    a1->m_0->m_8 = (u8)0;
+    a1->m_0->m_A = (u16)7;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3E34 sub_002B3E34
-u8 *sub_002B3E34(u8 *a0, u8 *a1)
+u8 * sub_002B3E34(u8 *a0, Unk_sub_002B3E34_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0x11;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)2;
+    a1->m_0->m_8 = (u8)0x11;
+    a1->m_0->m_A = (u8)2;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3ECC sub_002B3ECC
-u8 *sub_002B3ECC(u8 *a0, u8 *a1)
+u8 * sub_002B3ECC(u8 *a0, Unk_sub_002B3ECC_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)7;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)1;
+    a1->m_0->m_8 = (u8)7;
+    a1->m_0->m_A = (u8)1;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3EF8 sub_002B3EF8
-u8 *sub_002B3EF8(u8 *a0, u8 *a1)
+u8 * sub_002B3EF8(u8 *a0, Unk_sub_002B3EF8_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0;
-    *(u16 *)((u8 *)*(u32 *)a1 + 10) = (u16)0x1B;
+    a1->m_0->m_8 = (u8)0;
+    a1->m_0->m_A = (u16)0x1B;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3F24 sub_002B3F24
-u8 *sub_002B3F24(u8 *a0, u8 *a1)
+u8 * sub_002B3F24(u8 *a0, Unk_sub_002B3F24_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0;
-    *(u16 *)((u8 *)*(u32 *)a1 + 10) = (u16)0xC;
+    a1->m_0->m_8 = (u8)0;
+    a1->m_0->m_A = (u16)0xC;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B3F50 sub_002B3F50
-u8 *sub_002B3F50(u8 *a0, u8 *a1)
+u8 * sub_002B3F50(u8 *a0, Unk_sub_002B3F50_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0;
-    *(u16 *)((u8 *)*(u32 *)a1 + 10) = (u16)0xA;
+    a1->m_0->m_8 = (u8)0;
+    a1->m_0->m_A = (u16)0xA;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B4010 sub_002B4010
-u8 *sub_002B4010(u8 *a0, u8 *a1)
+u8 * sub_002B4010(u8 *a0, Unk_sub_002B4010_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0;
-    *(u16 *)((u8 *)*(u32 *)a1 + 10) = (u16)0xD;
+    a1->m_0->m_8 = (u8)0;
+    a1->m_0->m_A = (u16)0xD;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B403C sub_002B403C
-u8 *sub_002B403C(u8 *a0, u8 *a1)
+u8 * sub_002B403C(u8 *a0, Unk_sub_002B403C_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)7;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)2;
+    a1->m_0->m_8 = (u8)7;
+    a1->m_0->m_A = (u8)2;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B4068 sub_002B4068
-u8 *sub_002B4068(u8 *a0, u8 *a1)
+u8 * sub_002B4068(u8 *a0, Unk_sub_002B4068_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0;
-    *(u16 *)((u8 *)*(u32 *)a1 + 10) = (u16)9;
+    a1->m_0->m_8 = (u8)0;
+    a1->m_0->m_A = (u16)9;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B40B8 sub_002B40B8
-u8 *sub_002B40B8(u8 *a0, u8 *a1)
+u8 * sub_002B40B8(u8 *a0, Unk_sub_002B40B8_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)7;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)3;
+    a1->m_0->m_8 = (u8)7;
+    a1->m_0->m_A = (u8)3;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B4108 sub_002B4108
-u8 *sub_002B4108(u8 *a0, u8 *a1)
+u8 * sub_002B4108(u8 *a0, Unk_sub_002B4108_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)0x11;
-    *(u8 *)((u8 *)*(u32 *)a1 + 10) = (u8)5;
+    a1->m_0->m_8 = (u8)0x11;
+    a1->m_0->m_A = (u8)5;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     return 0;
 }
 
 //! 0x002B4780 sub_002B4780
-u8 *sub_002B4780(u8 *a0, u8 *a1)
+u8 * sub_002B4780(u8 *a0, Unk_sub_002B4780_Arg1 *a1)
 {
-    *(u8 *)((u8 *)*(u32 *)a1 + 8) = (u8)4;
+    a1->m_0->m_8 = (u8)4;
     *(u8 **)(a0 + 16) = (*(u8 **)(a0 + 16) + 1);
     *(u8 **)(a0 + 24) = (*(u8 **)(a0 + 24) - 1);
     return 0;
