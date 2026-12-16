@@ -1,1 +1,2 @@
 DllBattleMatch 00000184
+DllBattleMatch 0000F410
