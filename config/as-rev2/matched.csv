@@ -4970,6 +4970,7 @@ where,symbol,source,key
 0x0043ED40,sub_0043ED40,src/main/generated/tiny_004.cpp,d4d0d8ca77cef6e4
 0x0043ED4C,sub_main_0043ED4C,src/main/autoport/main_0043EB64.cpp,9b695a7cb2f601fa
 0x0043EE6C,sub_0043EE6C,src/main/generated/tiny_004.cpp,630439294319b233
+0x0043EE74,_ZN13Unk_FlagBlock6AssignEPKS_,src/main/unsorted/FlagBlock43E.cpp,c6934d381f406ebd
 0x0043EF50,sub_0043EF50,src/main/generated/tiny_004.cpp,ffb20923409cf6dd
 0x0043EF60,sub_0043EF60,src/main/generated/tiny_004.cpp,ca238cde6455a218
 0x0043F074,sub_0043F074,src/main/generated/tiny_004.cpp,9b2c5b074a41c1d1
