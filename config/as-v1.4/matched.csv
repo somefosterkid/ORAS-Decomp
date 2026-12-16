@@ -6765,6 +6765,7 @@ where,symbol,source,key
 0x004A6EC4,sub_004A6EC4,src/main/generated/tiny_004.cpp,7e497b394fe98e4d
 0x004A6ED8,sub_004A6ED8,src/main/generated/tiny_004.cpp,22e56ae82580a444
 0x004A6F60,sub_main_004A6F60,src/main/autoport/main_004A6D5C.cpp,4c2eb06b562bb69f
+0x004A6F7C,sub_main_004A6F7C,src/main/main_004A6F7C.cpp,42a21a9aaa0e1e25
 0x004A72A4,sub_main_004A72A4,src/main/autoport/main_004A70A0.cpp,039e41a36cf4ddff
 0x004A72BC,sub_004A72BC,src/main/generated/tiny_004.cpp,dae11c1646dd7187
 0x004A72C8,sub_004A72C8,src/main/generated/tiny_004.cpp,c907ef2b81ac5156
