@@ -13,6 +13,11 @@ struct Unk_DllField_vtable_00107C30_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11(u32 a1, u32 a2);
 };
 
 // module DllField; vtable of 10 slots
@@ -53,7 +58,47 @@ public:
     u32 m_140;  // +0x140, 1 fn
     u8 unk_144[0x5];
     u8 m_149;  // +0x149, 1 fn
+    u8 unk_14A[0x62];
+    Unk_DllField_vtable_00107C30_Poly *m_1ac;  // +0x1ac, 1 fn, slots called 0x4
+    u8 m_1b0;  // +0x1b0, 1 fn
+    u8 unk_1B1[0x7];
+    void * m_1b8;  // +0x1b8, 1 fn
+    void * m_1bc;  // +0x1bc, 1 fn
+    u8 m_1c0;  // +0x1c0, 1 fn
+    u8 m_1c1;  // +0x1c1, 1 fn
+    u8 unk_1C2[0x2];
+    u32 m_1c4;  // +0x1c4, 1 fn
+    u32 m_1c8;  // +0x1c8, 1 fn
+    u32 m_1cc;  // +0x1cc, 1 fn
+    u32 m_1d0;  // +0x1d0, 1 fn
+    u32 m_1d4;  // +0x1d4, 1 fn
+    u8 m_1d8;  // +0x1d8, 1 fn
+    u8 unk_1D9[0x7];
+    u8 m_1e0;  // +0x1e0, 1 fn
+    u8 unk_1E1[0x3];
+    u32 m_1e4;  // +0x1e4, 1 fn
+    f32 m_1e8;  // +0x1e8, 1 fn
+    f32 m_1ec;  // +0x1ec, 1 fn
+    f32 m_1f0;  // +0x1f0, 1 fn
+    u8 unk_1F4[0x4];
+    u8 m_1f8;  // +0x1f8, 1 fn
+    u8 unk_1F9[0x3];
+    u32 m_1fc;  // +0x1fc, 1 fn
+    Unk_DllField_vtable_00107C30_Poly *m_200;  // +0x200, 1 fn, slots called 0x2c
+    u32 m_204;  // +0x204, 1 fn
+    u32 m_208;  // +0x208, 1 fn
+    u8 unk_20C[0x9];
+    u8 m_215;  // +0x215, 1 fn
+    u8 unk_216[0x36];
+    u32 m_24c;  // +0x24c, 1 fn
+    u8 unk_250[0x20];
+    u8 m_270;  // +0x270, 1 fn
+    u8 m_271;  // +0x271, 1 fn
+    u8 unk_272[0xa];
+    u8 m_27c;  // +0x27c, 1 fn
+    u8 unk_27D[0x69];
+    s8 m_2e6;  // +0x2e6, 1 fn
 };
 
-// 32-bit layout: at least 0x14a bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2e7 bytes (highest member seen); allocation sites disagree or are absent
 #endif

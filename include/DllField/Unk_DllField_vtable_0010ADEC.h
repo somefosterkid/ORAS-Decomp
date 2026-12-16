@@ -51,7 +51,8 @@ public:
     u8 m_251;  // +0x251, 1 fn
     u8 m_252;  // +0x252, 1 fn
     u8 m_253;  // +0x253, 1 fn
+    u8 m_254;  // +0x254, 1 fn
 };
 
-// 32-bit layout: at least 0x254 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x255 bytes (highest member seen); allocation sites disagree or are absent
 #endif

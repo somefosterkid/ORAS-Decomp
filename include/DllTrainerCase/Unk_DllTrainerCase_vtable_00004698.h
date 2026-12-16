@@ -89,13 +89,26 @@ public:
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x2a];
     u8 m_e0;  // +0xe0, 1 fn
-    u8 unk_E1[0x7f];
+    u8 unk_E1[0x23];
+    u32 m_104;  // typeinfer: +0x104, 1 fn
+    u8 unk_108[0x58];
     Unk_DllTrainerCase_vtable_00004698_Poly *m_160;  // +0x160, 1 fn, slots called 0x4
-    u8 unk_164[0x20];
+    u32 m_164;  // typeinfer: +0x164, 1 fn
+    u16 m_168;  // typeinfer: +0x168, 1 fn
+    u8 m_16a;  // typeinfer: +0x16a, 1 fn
+    u8 m_16b;  // typeinfer: +0x16b, 1 fn
+    u32 m_16c;  // typeinfer: +0x16c, 1 fn
+    u32 m_170;  // typeinfer: +0x170, 1 fn
+    void * m_174;  // typeinfer: +0x174, 1 fn
+    void * m_178;  // typeinfer: +0x178, 1 fn
+    void * m_17c;  // typeinfer: +0x17c, 1 fn
+    u8 unk_180[0x4];
     f32 m_184;  // +0x184, 1 fn
     u8 unk_188[0x4];
     Unk_DllTrainerCase_vtable_00004698_Poly *m_18c;  // +0x18c, 1 fn, slots called 0x4
-    u8 unk_190[0x6];
+    u8 unk_190[0x4];
+    u8 m_194;  // typeinfer: +0x194, 1 fn
+    u8 m_195;  // typeinfer: +0x195, 1 fn
     s8 m_196;  // +0x196, 1 fn
 };
 

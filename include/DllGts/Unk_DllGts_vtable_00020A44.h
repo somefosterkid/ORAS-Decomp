@@ -60,7 +60,9 @@ public:
     u8 unk_22C[0x14];
     Unk_DllGts_vtable_00020A44_Poly *m_240;  // +0x240, 2 fn, slots called 0x4
     Unk_DllGts_vtable_00020A44_Poly *m_244;  // +0x244, 2 fn, slots called 0x4
-    u8 unk_248[0x14];
+    u8 unk_248[0x4];
+    u8 m_24c;  // +0x24c, 1 fn
+    u8 unk_24D[0xf];
     u16 m_25c;  // +0x25c, 1 fn
     u8 m_25e;  // +0x25e, 1 fn
     u8 m_25f;  // +0x25f, 1 fn

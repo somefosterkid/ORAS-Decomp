@@ -53,7 +53,21 @@ public:
     u32 m_140;  // +0x140, 1 fn
     u8 unk_144[0x5];
     u8 m_149;  // +0x149, 1 fn
+    u8 unk_14A[0x66];
+    Unk_DllField_vtable_0010806C_Poly *m_1b0;  // +0x1b0, 1 fn, slots called 0x4
+    u8 m_1b4;  // +0x1b4, 1 fn
+    u8 unk_1B5[0x7];
+    void * m_1bc;  // +0x1bc, 1 fn
+    void * m_1c0;  // +0x1c0, 1 fn
+    u32 m_1c4;  // +0x1c4, 1 fn
+    u32 m_1c8;  // +0x1c8, 1 fn
+    u8 unk_1CC[0x302];
+    u8 m_4ce;  // +0x4ce, 1 fn
+    u8 unk_4CF[0x49];
+    u8 m_518;  // +0x518, 1 fn
+    u8 unk_519[0xd];
+    s8 m_526;  // +0x526, 1 fn
 };
 
-// 32-bit layout: at least 0x14a bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x527 bytes (highest member seen); allocation sites disagree or are absent
 #endif

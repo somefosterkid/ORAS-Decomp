@@ -66,10 +66,19 @@ public:
     u8 m_be;  // +0xbe, 1 fn
     u8 unk_BF[0x1];
     u32 m_c0;  // +0xc0, 1 fn
-    u8 unk_C4[0x24];
+    f32 m_c4;  // typeinfer: +0xc4, 1 fn
+    f32 m_c8;  // typeinfer: +0xc8, 1 fn
+    u8 unk_CC[0x4];
+    f32 m_d0;  // typeinfer: +0xd0, 1 fn
+    f32 m_d4;  // typeinfer: +0xd4, 1 fn
+    u8 unk_D8[0x4];
+    f32 m_dc;  // typeinfer: +0xdc, 1 fn
+    f32 m_e0;  // typeinfer: +0xe0, 1 fn
+    u8 unk_E4[0x4];
     Unk_DllTownmap_vtable_0000F4B4_Poly *m_e8;  // +0xe8, 1 fn, slots called: 0x4,0x8
     u32 m_ec;  // +0xec, 1 fn
-    u8 unk_F0[0x2];
+    u8 unk_F0[0x1];
+    u8 m_f1;  // typeinfer: +0xf1, 1 fn
     u8 m_f2;  // +0xf2, 2 fn
     u8 unk_F3[0x9];
     u8 m_fc;  // +0xfc, 3 fn

@@ -130,6 +130,7 @@ struct Unk_main_vtable_005D8BF0 {
     u32 Send04(Unk_main_Peer *peer, const Unk_main_Req04 *r);
     u32 Send0C(Unk_main_Peer *peer, const void *a, const void *b);
     u32 Send2C(Unk_main_Peer *peer, const Unk_main_Req2C *r, const void *b);
+    u8 unk_4E[0x2a];  // typeinfer: highest offset the code touches
 };
 
 Unk_main_Mgr *sub_0017F058();

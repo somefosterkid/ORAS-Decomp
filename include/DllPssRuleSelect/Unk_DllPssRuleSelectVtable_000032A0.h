@@ -37,7 +37,10 @@ public:
     virtual void vf13();  // slot 13, DllPssRuleSelect:00000704
     virtual ~Unk_DllPssRuleSelectVtable_000032A0();  // slots 14,15 (D1,D0), DllPssRuleSelect:00000898
     Unk_DllPssRuleSelectVtable_000032A0_Poly *m_4;  // +0x4, 2 fn, slots called: 0x18
-    u8 unk_8[0x18];
+    u8 unk_8[0x4];
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u8 unk_10[0xc];
+    void * m_1c;  // typeinfer: +0x1c, 1 fn
     void *m_20;  // +0x20, 3 fn
     u8 unk_24[0x1];
     u8 m_25;  // +0x25, 3 fn

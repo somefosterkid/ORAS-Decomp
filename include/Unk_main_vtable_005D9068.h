@@ -12,7 +12,8 @@ class Unk_main_vtable_005D9068 {
 public:
     Unk_main_vtable_005D9068();  // ctor code.bin:00258480
     virtual ~Unk_main_vtable_005D9068();  // slots 0,1
+    u32 m_4;  // +0x4, 1 fn
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent
 #endif

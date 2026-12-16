@@ -38,6 +38,7 @@ public:
     Unk_DllField_Flagged *m_20;  // +0x20, 4 fn
     u8 unk_24[0x1];
     u8 m_25;  // +0x25, 4 fn
+    u8 unk_28[0x4];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit build: the object is at least 0x26 bytes (highest member seen).

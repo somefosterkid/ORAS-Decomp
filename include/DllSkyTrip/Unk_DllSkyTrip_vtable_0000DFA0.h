@@ -29,7 +29,11 @@ public:
     u32 m_4;  // +0x4, 2 fn
     u8 unk_8[0xc];
     void * m_14;  // +0x14, 1 fn
-    u8 unk_18[0x88];
+    u8 unk_18[0x78];
+    u32 m_90;  // +0x90, 1 fn
+    u32 m_94;  // +0x94, 1 fn
+    u32 m_98;  // +0x98, 1 fn
+    u32 m_9c;  // +0x9c, 1 fn
     void * m_a0;  // +0xa0, 1 fn
     u8 m_a4;  // +0xa4, 1 fn
     u8 unk_A5[0x2];
@@ -50,13 +54,25 @@ public:
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_13c;  // +0x13c, 2 fn, slots called 0x4
     u32 m_140;  // +0x140, 2 fn
     u32 m_144;  // +0x144, 2 fn
-    u8 unk_148[0x8];
+    u32 m_148;  // +0x148, 1 fn
+    u32 m_14c;  // +0x14c, 1 fn
     void * m_150;  // +0x150, 2 fn
     void * m_154;  // +0x154, 2 fn
     u8 unk_158[0x4];
     void * m_15c;  // +0x15c, 1 fn
     void * m_160;  // +0x160, 1 fn
-    u8 unk_164[0x30];
+    u32 m_164;  // +0x164, 1 fn
+    u8 m_168;  // +0x168, 1 fn
+    u8 unk_169[0x3];
+    u32 m_16c;  // +0x16c, 1 fn
+    u8 m_170;  // +0x170, 1 fn
+    u8 unk_171[0x3];
+    u32 m_174;  // +0x174, 1 fn
+    u8 unk_178[0x8];
+    u32 m_180;  // +0x180, 1 fn
+    u8 unk_184[0x8];
+    u32 m_18c;  // +0x18c, 1 fn
+    u32 m_190;  // +0x190, 1 fn
     void * m_194;  // +0x194, 1 fn
 };
 

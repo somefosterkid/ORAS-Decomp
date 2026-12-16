@@ -54,7 +54,12 @@ public:
     u32 m_30;  // +0x30, 2 fn
     void *m_34;  // +0x34, 2 fn
     void *m_38;  // +0x38, 2 fn
-    u8 unk_3C[0xe8];
+    u16 m_3c;  // typeinfer: +0x3c, 1 fn
+    u8 unk_3E[0xc];
+    u16 m_4a;  // typeinfer: +0x4a, 2 fn
+    u8 unk_4C[0x23];
+    u8 m_6f;  // typeinfer: +0x6f, 2 fn
+    u8 unk_70[0xb4];
     u32 m_124;  // +0x124, 2 fn
     u32 m_128;  // +0x128, 2 fn
     Unk_DllSangoZukan_vtable_00030F04_Poly *m_12c;  // +0x12c, 5 fn, slots called: 0x20
@@ -72,7 +77,9 @@ public:
     u8 m_149;  // +0x149, 1 fn
     u8 unk_14A[0x2];
     u32 m_14c;  // +0x14c, 1 fn
-    u8 unk_150[0xc];
+    u32 m_150;  // typeinfer: +0x150, 1 fn
+    u32 m_154;  // typeinfer: +0x154, 1 fn
+    u32 m_158;  // typeinfer: +0x158, 1 fn
     u32 m_15c;  // +0x15c, 2 fn
     u32 m_160;  // +0x160, 2 fn
     u32 m_164;  // +0x164, 2 fn

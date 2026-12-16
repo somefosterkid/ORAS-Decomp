@@ -69,9 +69,12 @@ public:
     u32 m_124;  // +0x124, 2 fn
     Unk_DllBattle_vtable_000E5F28_Poly *m_128;  // +0x128, 1 fn, slots called 0x4
     u8 m_12c;  // +0x12c, 1 fn
-    u8 unk_12D[0x1];
+    u8 m_12d;  // +0x12d, 2 fn
     u8 m_12e;  // +0x12e, 1 fn
+    u8 m_12f;  // +0x12f, 2 fn
+    u8 m_130;  // +0x130, 1 fn
+    u8 m_131;  // +0x131, 1 fn
 };
 
-// 32-bit layout: at least 0x12f bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x132 bytes (highest member seen); allocation sites disagree or are absent
 #endif

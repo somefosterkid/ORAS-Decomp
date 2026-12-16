@@ -46,7 +46,9 @@ public:
     virtual void vf5();  // slot 5, DllField:0002FEBC
     u8 unk_4[0x14];
     u32 m_18;  // +0x18, 2 fn
-    u8 unk_1C[0xc];
+    u32 m_1c;  // typeinfer: +0x1c, 1 fn
+    u32 m_20;  // typeinfer: +0x20, 1 fn
+    u32 m_24;  // typeinfer: +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, 1 fn
@@ -54,7 +56,8 @@ public:
     Unk_DllField_vtable_00107898_Poly *m_38;  // +0x38, 2 fn, slots called: 0x4
     Unk_DllField_vtable_00107898_Poly *m_3c;  // +0x3c, 2 fn, slots called: 0x4
     Unk_DllField_vtable_00107898_Poly *m_40;  // +0x40, 2 fn, slots called: 0x4,0x1c,0x60
-    u8 unk_44[0x70];  // typeinfer: object size from the allocation sites
+    u8 unk_44[0x6c];
+    void * m_b0;  // typeinfer: +0xb0, 1 fn
 };
 
 // 32-bit build: the object is at least 0x44 bytes (highest member seen).

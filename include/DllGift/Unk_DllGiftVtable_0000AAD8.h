@@ -56,7 +56,8 @@ public:
     u8 unk_19B[0x29d];
     void * m_438;  // +0x438, 1 fn
     u32 m_43c;  // +0x43c, 4 fn
-    u8 unk_440[0x15f];
+    u8 m_440;  // +0x440, 1 fn
+    u8 unk_441[0x15e];
     u8 m_59f;  // +0x59f, 1 fn
 };
 

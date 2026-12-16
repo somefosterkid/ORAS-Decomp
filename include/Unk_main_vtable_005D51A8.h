@@ -59,9 +59,11 @@ public:
     u8 m_10;  // +0x10, 3 fn
     u8 unk_11[0x53];
     void * m_64;  // +0x64, 5 fn
-    u8 unk_68[0x18];
+    u8 unk_68[0xc];
+    u32 m_74;  // +0x74, 1 fn
+    u8 unk_78[0x8];
     void * m_80;  // +0x80, 1 fn
-    u8 unk_84[0x4];
+    u32 m_84;  // +0x84, 1 fn
     u32 m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 1 fn
     u8 m_90;  // +0x90, 1 fn

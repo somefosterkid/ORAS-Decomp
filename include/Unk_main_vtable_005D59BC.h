@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D6184.h"
+#include "Unk_main_vtable_005DAC58.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D59BC_Poly {
@@ -39,14 +40,20 @@ public:
     virtual void vf16();  // slot 16
     u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0xb0];
+    u8 unk_C[0x58];
+    u32 m_64;  // +0x64, 1 fn
+    u8 unk_68[0x54];
     Unk_main_vtable_005D59BC_Poly *m_bc;  // +0xbc, 2 fn, slots called 0x8
-    u8 unk_C0[0x90];
+    u16 m_c0;  // +0xc0, 1 fn
+    u8 unk_C2[0x8a];
+    Unk_main_vtable_005DAC58 *m_14c;  // +0x14c, 1 fn, slots called 0x4
     Unk_main_vtable_005D59BC_Poly *m_150;  // +0x150, 1 fn, slots called 0x14
-    u8 unk_154[0x10];
+    Unk_main_vtable_005D59BC_Poly *m_154;  // +0x154, 1 fn, slots called 0x4
+    u8 unk_158[0xc];
     u32 m_164;  // +0x164, 1 fn
     u32 m_168;  // +0x168, 1 fn
-    u8 unk_16C[0x5c];
+    u32 m_16c;  // +0x16c, 1 fn
+    u8 unk_170[0x58];
     u8 m_1c8;  // +0x1c8, 1 fn
     u8 unk_1C9[0x13];
     void * m_1dc;  // +0x1dc, 1 fn

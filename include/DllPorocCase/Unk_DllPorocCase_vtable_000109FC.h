@@ -79,7 +79,9 @@ public:
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0xa];
     u32 m_c0;  // +0xc0, 2 fn
-    u8 unk_C4[0xc];
+    void * m_c4;  // +0xc4, 1 fn
+    u8 unk_C8[0x4];
+    void * m_cc;  // +0xcc, 1 fn
     Unk_DllPorocCase_vtable_000109FC_Poly *m_d0;  // +0xd0, 1 fn, slots called 0x4
     Unk_DllPorocCase_vtable_000109FC_Poly *m_d4;  // +0xd4, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_000109FC_Poly *m_d8;  // +0xd8, 1 fn, slots called 0x4
@@ -89,7 +91,9 @@ public:
     u32 m_e0;  // +0xe0, 1 fn
     u32 m_e4;  // +0xe4, 1 fn
     u32 m_e8;  // +0xe8, 1 fn
-    u8 unk_EC[0x11];
+    u32 m_ec;  // +0xec, 1 fn
+    u32 m_f0;  // +0xf0, 1 fn
+    u8 unk_F4[0x9];
     u8 m_fd;  // +0xfd, 1 fn
 };
 

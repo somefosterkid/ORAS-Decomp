@@ -66,6 +66,7 @@ public:
     u8 m_28d;  // +0x28d, 1 fn
     u8 unk_28E[0x1];
     u8 m_28f;  // +0x28f, 2 fn
+    u8 m_290;  // typeinfer: +0x290, 1 fn
 };
 
 // 32-bit build: the object is at least 0x290 bytes (highest member seen).

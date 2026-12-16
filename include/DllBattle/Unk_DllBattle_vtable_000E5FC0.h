@@ -116,7 +116,8 @@ public:
     void *m_b8;  // +0xb8, 3 fn
     u8 unk_BC[0x8];
     u32 m_c4;  // typeinfer: +0xc4, 1 fn
-    u8 unk_C8[0x2c];
+    void * m_c8;  // typeinfer: +0xc8, 1 fn
+    u8 unk_CC[0x28];
     u32 m_f4;  // +0xf4, 3 fn
     u32 m_f8;  // typeinfer: +0xf8, 1 fn
     u8 unk_FC[0x4];

@@ -77,11 +77,15 @@ public:
     u8 unk_A8[0xc];
     u8 m_b4;  // +0xb4, 2 fn
     u8 m_b5;  // +0xb5, 2 fn
-    u8 unk_B6[0x4de];
+    u8 unk_B6[0x4da];
+    u32 m_590;  // +0x590, 2 fn
     u8 m_594;  // +0x594, 1 fn
     u8 unk_595[0x1];
     u16 m_596;  // +0x596, 2 fn
-    u8 unk_598[0x10];
+    u16 m_598;  // +0x598, 1 fn
+    u16 m_59a;  // +0x59a, 2 fn
+    s16 m_59c;  // +0x59c, 2 fn
+    u8 unk_59E[0xa];
     Unk_DllTownmap_vtable_0000F340_Poly *m_5a8;  // +0x5a8, 1 fn, slots called 0x0
     void * m_5ac;  // +0x5ac, 2 fn
     Unk_DllTownmap_vtable_0000F340_Poly *m_5b0;  // +0x5b0, 3 fn, slots called 0x4

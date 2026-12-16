@@ -18,7 +18,10 @@ public:
     void * m_14;  // +0x14, 2 fn
     u8 unk_18[0x74];
     void * m_8c;  // +0x8c, 1 fn
+    u8 unk_90[0x24];
+    void * m_b4;  // +0xb4, 1 fn
+    void * m_b8;  // +0xb8, 1 fn
 };
 
-// 32-bit layout: at least 0x90 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xbc bytes (highest member seen); allocation sites disagree or are absent
 #endif
