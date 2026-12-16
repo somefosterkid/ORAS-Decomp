@@ -1,5 +1,6 @@
 //! 0x0036AA98 sub_main_0036AA98
 #include "types.h"
+#include "proto/sub_main_0019C0E0.h"
 #include "main/Unk_sub_main_0036AA98_Arg0.h"
 #include "main/Unk_sub_main_0036AA98_var_r0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -8,7 +9,6 @@ typedef unsigned long long u64;
 
 
 extern "C" u8 *sub_main_001235A8(...);
-extern "C" u8 *sub_main_0019C0E0(...);
 extern "C" s32 sub_main_003AB610(...);
 
 

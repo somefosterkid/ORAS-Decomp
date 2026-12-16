@@ -1,5 +1,8 @@
 //! DllBattle:0x00029154 sub_DllBattle_00029154
 #include "types.h"
+#include "proto/sub_DllBattle_00000200.h"
+#include "proto/sub_DllBattle_000008B8.h"
+#include "proto/sub_DllBattle_000008C0.h"
 #include "DllBattle/Unk_sub_DllBattle_00029154_Arg0_4_0.h"
 #include "DllBattle/Unk_sub_DllBattle_00029154_Arg0_4.h"
 #include "DllBattle/Unk_sub_DllBattle_00029154_temp_r0_0.h"
@@ -11,13 +14,10 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllBattle_00000190(...);
-extern "C" s32 sub_DllBattle_00000200(...);
 extern "C" s32 sub_DllBattle_00000208(...);
 extern "C" s32 sub_DllBattle_00000210(...);
 extern "C" s32 sub_DllBattle_00000800(...);
 extern "C" s32 sub_DllBattle_000008A0(...);
-extern "C" s32 sub_DllBattle_000008B8(...);
-extern "C" s32 sub_DllBattle_000008C0(...);
 extern "C" s32 sub_DllBattle_000008C8(...);
 extern "C" s32 sub_DllBattle_000008F0(...);
 extern "C" s32 sub_DllBattle_000648E8(...);

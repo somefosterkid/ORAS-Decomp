@@ -1,5 +1,6 @@
 //! DllField:0x00050908 sub_DllField_00050908
 #include "types.h"
+#include "proto/sub_DllField_00002808.h"
 #include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_00050908_Arg1.h"
 #include "DllField/Unk_sub_DllField_00050908_Ret1_C_1C.h"
@@ -14,7 +15,6 @@ extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
 extern "C" u32 sub_DllField_00000B28(...);
 extern "C" s32 sub_DllField_00000B38(...);
 extern "C" s32 sub_DllField_000010A8(...);
-extern "C" s32 sub_DllField_00002808(...);
 
 
 

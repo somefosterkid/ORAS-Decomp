@@ -1,5 +1,6 @@
 //! DllBox:0x0000A2D4 sub_DllBox_0000A2D4
 #include "types.h"
+#include "proto/sub_DllBox_00011584.h"
 #include "proto/sub_DllBox_000001E0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBox_00011584(...);
 extern "C" s32 sub_DllBox_000122D0(...);
 extern "C" s32 sub_DllBox_00012334(...);
 

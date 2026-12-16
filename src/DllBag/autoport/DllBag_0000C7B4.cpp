@@ -1,5 +1,6 @@
 //! DllBag:0x0000C7B4 sub_DllBag_0000C7B4
 #include "types.h"
+#include "proto/sub_DllBag_0000A7BC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllBag_00000218(...);
 extern "C" s32 sub_DllBag_00000368(...);
-extern "C" u8 *sub_DllBag_0000A7BC(...);
 
 
 

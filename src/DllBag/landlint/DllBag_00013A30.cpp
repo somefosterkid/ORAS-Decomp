@@ -1,5 +1,6 @@
 //! DllBag:0x00013A30 sub_DllBag_00013A30
 #include "types.h"
+#include "proto/sub_DllBag_00000C10.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -17,7 +18,6 @@ extern "C" int sub_DllBag_00000BF0(...);
 extern "C" int sub_DllBag_00000BF8(...);
 extern "C" int sub_DllBag_00000C00(...);
 extern "C" int sub_DllBag_00000C08(...);
-extern "C" int sub_DllBag_00000C10(...);
 extern "C" int sub_DllBag_00000C18(...);
 extern "C" int sub_DllBag_00000C20(...);
 extern "C" int sub_DllBag_00000C28(...);

@@ -1,5 +1,6 @@
 //! 0x0010B458 sub_main_0010B458
 #include "types.h"
+#include "proto/sub_main_00110E10.h"
 #include "main/sub_main_0011F074.h"
 #include "main/Unk_sub_main_0010B458_temp_r0_2.h"
 #include "main/Unk_sub_main_0010B458_Arg0.h"
@@ -11,7 +12,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00110E10(...);
 extern "C" u8 **sub_main_0011CA2C(...);
 extern "C" s32 sub_main_001235A8(...);
 extern "C" s32 sub_main_00128E4C(...);

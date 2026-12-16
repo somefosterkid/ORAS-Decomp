@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x00050A10 sub_DllField_00050A10
 #include "types.h"
+#include "proto/sub_DllField_00015F04.h"
 #include "DllField/sub_DllField_00001048.h"
 #include "DllField/sub_DllField_0008723C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllField_00015F04(...);
 
 
 

@@ -1,5 +1,7 @@
 //! DllUSGymElec:0x00002374 sub_DllUSGymElec_00002374
 #include "types.h"
+#include "proto/sub_DllUSGymElec_0000022C.h"
+#include "proto/sub_DllUSGymElec_00000234.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -8,8 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllUSGymElec_00000224(...);
-extern "C" int sub_DllUSGymElec_0000022C(...);
-extern "C" int sub_DllUSGymElec_00000234(...);
 extern "C" int sub_DllUSGymElec_0000023C(...);
 extern "C" void sub_DllUSGymElec_00002374(int param_1,int param_2,undefined4 param_3)
 

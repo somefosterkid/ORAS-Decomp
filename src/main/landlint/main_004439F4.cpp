@@ -1,5 +1,9 @@
 //! 0x004439F4 sub_main_004439F4
 #include "types.h"
+#include "proto/sub_main_00200CA8.h"
+#include "proto/sub_main_0043AF50.h"
+#include "proto/sub_main_0043B654.h"
+#include "proto/sub_main_00444A8C.h"
 #include "proto/_ZdlPv.h"
 #include "proto/sub_main_00200C14.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -83,12 +87,8 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_001235A8(...);
-extern "C" s32 sub_main_00200CA8(...);
 extern "C" s32 sub_main_003016E0(...);
-extern "C" s32 sub_main_0043AF50(...);
 extern "C" s32 sub_main_0043B600(...);
-extern "C" s32 sub_main_0043B654(...);
-extern "C" s32 sub_main_00444A8C(...);
 
 
 

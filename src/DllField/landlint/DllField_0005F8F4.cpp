@@ -1,5 +1,9 @@
 //! DllField:0x0005F8F4 sub_DllField_0005F8F4
 #include "types.h"
+#include "proto/sub_DllField_00001218.h"
+#include "proto/sub_DllField_000032B0.h"
+#include "proto/sub_DllField_000032C0.h"
+#include "proto/sub_DllField_000032C8.h"
 #include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_0005F8F4_Arg1.h"
 #include "DllField/Unk_sub_DllField_0005F8F4_Ret1_C_1C.h"
@@ -12,12 +16,8 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllField_00001210(...);
-extern "C" s32 sub_DllField_00001218(...);
 extern "C" s32 sub_DllField_00001250(...);
-extern "C" s32 sub_DllField_000032B0(...);
 extern "C" u32 sub_DllField_000032B8(...);
-extern "C" u32 sub_DllField_000032C0(...);
-extern "C" s32 sub_DllField_000032C8(...);
 
 
 

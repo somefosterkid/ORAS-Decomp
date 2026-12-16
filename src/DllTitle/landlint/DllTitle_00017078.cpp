@@ -1,5 +1,10 @@
 //! DllTitle:0x00017078 sub_DllTitle_00017078
 #include "types.h"
+#include "proto/sub_DllTitle_00000590.h"
+#include "proto/sub_DllTitle_00000598.h"
+#include "proto/sub_DllTitle_000005A8.h"
+#include "proto/sub_DllTitle_000005B0.h"
+#include "proto/sub_DllTitle_000005B8.h"
 #include "DllTitle/Unk_sub_DllTitle_00017078_Arg0_0.h"
 #include "DllTitle/Unk_sub_DllTitle_00017078_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,12 +12,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllTitle_00000590(...);
-extern "C" s32 sub_DllTitle_00000598(...);
 extern "C" s32 sub_DllTitle_000005A0(...);
-extern "C" s32 sub_DllTitle_000005A8(...);
-extern "C" s32 sub_DllTitle_000005B0(...);
-extern "C" s32 sub_DllTitle_000005B8(...);
 extern "C" s32 sub_DllTitle_000005C0(...);
 extern "C" s32 sub_DllTitle_000005C8(...);
 extern "C" s32 sub_DllTitle_000005D0(...);

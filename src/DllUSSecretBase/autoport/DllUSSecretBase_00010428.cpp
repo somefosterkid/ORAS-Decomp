@@ -1,5 +1,6 @@
 //! DllUSSecretBase:0x00010428 sub_DllUSSecretBase_00010428
 #include "types.h"
+#include "proto/sub_DllUSSecretBase_000008D0.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00010428_Arg0.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00010428_Arg4.h"
 
@@ -10,7 +11,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllUSSecretBase_000008C8(...);
-extern "C" int sub_DllUSSecretBase_000008D0(...);
 extern "C" uint sub_DllUSSecretBase_000008D8(...);
 extern "C" uint sub_DllUSSecretBase_000008E0(...);
 extern "C" undefined4 sub_DllUSSecretBase_00010428(Unk_sub_DllUSSecretBase_00010428_Arg0 *param_1, undefined4 param_2, uint param_3, uint param_4, Unk_sub_DllUSSecretBase_00010428_Arg4 *param_5)

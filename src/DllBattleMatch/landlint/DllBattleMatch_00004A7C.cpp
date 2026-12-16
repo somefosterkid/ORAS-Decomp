@@ -1,5 +1,6 @@
 //! DllBattleMatch:0x00004A7C sub_DllBattleMatch_00004A7C
 #include "types.h"
+#include "proto/sub_DllBattleMatch_00000FCC.h"
 #include "DllBattleMatch/sub_DllBattleMatch_000003DC.h"
 #include "DllBattleMatch/Unk_sub_DllBattleMatch_00004A7C_temp_r4_C.h"
 #include "DllBattleMatch/Unk_sub_DllBattleMatch_00004A7C_temp_r4.h"
@@ -13,7 +14,6 @@ extern "C" s32 sub_DllBattleMatch_00000514(...);
 extern "C" s32 sub_DllBattleMatch_0000051C(...);
 extern "C" s32 sub_DllBattleMatch_00000524(...);
 extern "C" s32 sub_DllBattleMatch_0000052C(...);
-extern "C" s32 sub_DllBattleMatch_00000FCC(...);
 
 
 

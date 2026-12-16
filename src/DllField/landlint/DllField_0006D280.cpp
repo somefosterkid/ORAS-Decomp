@@ -1,5 +1,6 @@
 //! DllField:0x0006D280 sub_DllField_0006D280
 #include "types.h"
+#include "proto/sub_DllField_00072F3C.h"
 #include "DllField/sub_DllField_000004F0.h"
 #include "DllField/Unk_sub_DllField_0006D280_temp_r0_0.h"
 #include "DllField/Unk_sub_DllField_0006D280_temp_r0.h"
@@ -16,7 +17,6 @@ extern "C" s32 sub_DllField_00003B58(...);
 extern "C" s32 sub_DllField_00003B60(...);
 extern "C" s32 sub_DllField_00003BC0(...);
 extern "C" s32 sub_DllField_00072EC8(...);
-extern "C" u8 **sub_DllField_00072F3C(...);
 
 
 

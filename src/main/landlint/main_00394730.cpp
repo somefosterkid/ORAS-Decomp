@@ -1,5 +1,6 @@
 //! 0x00394730 sub_main_00394730
 #include "types.h"
+#include "proto/sub_main_003A00AC.h"
 #include "main/Unk_sub_main_00394730_temp_r0_0.h"
 #include "main/Unk_sub_main_00394730_temp_r0.h"
 #include "main/Unk_sub_main_00394730_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_003A00AC(...);
 
 extern "C" void sub_main_00394730(Unk_sub_main_00394730_Arg0 *arg0) {
     Unk_sub_main_00394730_temp_r0 *temp_r0;

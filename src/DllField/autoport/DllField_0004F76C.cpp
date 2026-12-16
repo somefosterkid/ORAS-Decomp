@@ -1,5 +1,6 @@
 //! DllField:0x0004F7D0 sub_DllField_0004F7D0
 #include "types.h"
+#include "proto/sub_DllField_00002718.h"
 #include "DllField/sub_DllField_00001048.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -12,7 +13,6 @@ extern "C" int _ZN25Unk_DllField_AA50Member08D1Ev(...);
 extern "C" int sub_DllField_00000860(...);
 extern "C" int sub_DllField_00002688(...);
 extern "C" int sub_DllField_00002710(...);
-extern "C" int sub_DllField_00002718(...);
 extern "C" undefined4 sub_DllField_0004F7D0(void)
 
 {

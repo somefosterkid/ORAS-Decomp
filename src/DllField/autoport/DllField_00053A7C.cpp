@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x00053B24 sub_DllField_00053B24
 #include "types.h"
+#include "proto/sub_DllField_00002AD8.h"
 #include "DllField/sub_DllField_00001048.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -11,7 +12,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllField_00002AB0(...);
 extern "C" int sub_DllField_00002AC0(...);
-extern "C" int sub_DllField_00002AD8(...);
 extern "C" int sub_DllField_00002AE0(...);
 extern "C" undefined4 sub_DllField_0007E840(undefined4 param_1);
 extern "C" undefined4 sub_DllField_00053B24(void)

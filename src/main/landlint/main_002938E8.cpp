@@ -1,13 +1,13 @@
 //! 0x002938E8 sub_main_002938E8
 #include "types.h"
+#include "proto/sub_main_001789EC.h"
+#include "proto/sub_main_002296DC.h"
 #include "main/Unk_sub_main_002938E8_Ret1.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_main_001789EC(...);
-extern "C" s32 sub_main_002296DC(...);
 extern "C" s32 sub_main_0024F820(...);
 
 

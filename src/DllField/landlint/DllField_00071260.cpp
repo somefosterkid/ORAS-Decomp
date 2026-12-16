@@ -1,5 +1,6 @@
 //! DllField:0x00071260 sub_DllField_00071260
 #include "types.h"
+#include "proto/sub_DllField_00003D40.h"
 #include "DllField/Unk_sub_DllField_00071260_temp_r0_3_0.h"
 #include "DllField/Unk_sub_DllField_00071260_temp_r0_3.h"
 #include "DllField/Unk_sub_DllField_00071260_temp_r0_0.h"
@@ -10,7 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllField_00003D40(...);
 extern "C" s32 sub_DllField_00003D48(...);
 
 

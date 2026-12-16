@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllSkyTrip:0x000041CC sub_DllSkyTrip_000041CC
 #include "types.h"
+#include "proto/sub_DllSkyTrip_0000751C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllSkyTrip_00000290(...);
-extern "C" s32 sub_DllSkyTrip_0000751C(...);
 extern "C" s32 sub_DllSkyTrip_000077B8(...);
 
 

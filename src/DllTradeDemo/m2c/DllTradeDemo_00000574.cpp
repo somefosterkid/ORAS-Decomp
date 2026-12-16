@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllTradeDemo:0x00000574 sub_DllTradeDemo_00000574
 #include "types.h"
+#include "proto/sub_DllTradeDemo_00000198.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllTradeDemo_00000188(...);
 extern "C" u8 *sub_DllTradeDemo_00000190(...);
-extern "C" s32 sub_DllTradeDemo_00000198(...);
 extern "C" s32 sub_DllTradeDemo_000001A0(...);
 extern "C" s32 sub_DllTradeDemo_000001A8(...);
 extern "C" s32 sub_DllTradeDemo_000001B0(...);

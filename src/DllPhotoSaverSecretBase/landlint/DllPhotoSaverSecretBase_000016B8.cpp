@@ -1,17 +1,17 @@
 //! DllPhotoSaverSecretBase:0x000016B8 sub_DllPhotoSaverSecretBase_000016B8
 #include "types.h"
+#include "proto/sub_DllPhotoSaverSecretBase_000002C8.h"
+#include "proto/sub_DllPhotoSaverSecretBase_00000348.h"
+#include "proto/sub_DllPhotoSaverSecretBase_00000390.h"
+#include "proto/sub_DllPhotoSaverSecretBase_00000398.h"
+#include "proto/sub_DllPhotoSaverSecretBase_000003A0.h"
 #include "DllPhotoSaverSecretBase/Unk_sub_DllPhotoSaverSecretBase_000016B8_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPhotoSaverSecretBase_000002C8(...);
 extern "C" s32 sub_DllPhotoSaverSecretBase_00000308(...);
-extern "C" s32 sub_DllPhotoSaverSecretBase_00000348(...);
-extern "C" s32 sub_DllPhotoSaverSecretBase_00000390(...);
-extern "C" s32 sub_DllPhotoSaverSecretBase_00000398(...);
-extern "C" s32 sub_DllPhotoSaverSecretBase_000003A0(...);
 
 
 

@@ -1,5 +1,6 @@
 //! DllBattleMatch:0x0000EA74 sub_DllBattleMatch_0000EA74
 #include "types.h"
+#include "proto/sub_DllBattleMatch_0000057C.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -9,7 +10,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int _ZdlPv(...);
 extern "C" int sub_DllBattleMatch_00000564(...);
 extern "C" int sub_DllBattleMatch_0000056C(...);
-extern "C" int sub_DllBattleMatch_0000057C(...);
 extern "C" int sub_DllBattleMatch_000005BC(...);
 extern "C" int sub_DllBattleMatch_00000B4C(...);
 extern "C" void sub_DllBattleMatch_0000EA74(u8 *param_1,int param_2)

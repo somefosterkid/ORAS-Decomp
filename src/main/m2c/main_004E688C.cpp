@@ -1,10 +1,10 @@
 //! 0x004E6A90 sub_main_004E6A90
 #include "types.h"
+#include "proto/sub_main_00414414.h"
+#include "proto/sub_main_00415B44.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-extern "C" s32 sub_main_00414414(...);
-extern "C" s32 sub_main_00415B44(...);
 extern "C" s32 sub_main_00417988(...);
 extern "C" s32 sub_main_004179BC(...);
 

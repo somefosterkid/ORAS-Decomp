@@ -1,5 +1,6 @@
 //! 0x0051CF38 sub_main_0051CF38
 #include "types.h"
+#include "proto/sub_main_0051C678.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,7 +12,6 @@ extern "C" undefined4 sub_main_001CA294(...);
 extern "C" void sub_main_001CEA54(...);
 extern "C" int sub_main_001D1DC8(...);
 extern "C" void sub_main_0051C564(...);
-extern "C" int sub_main_0051C678(...);
 extern "C" undefined4 sub_main_0051CF38(u8 *param_1)
 
 {

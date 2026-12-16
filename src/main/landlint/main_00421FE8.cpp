@@ -1,5 +1,6 @@
 //! 0x00421FE8 sub_main_00421FE8
 #include "types.h"
+#include "proto/sub_main_002A0BA0.h"
 #include "main/Unk_sub_main_00421FE8_temp_r0_0.h"
 #include "main/Unk_sub_main_00421FE8_temp_r0.h"
 #include "main/Unk_sub_main_00421FE8_Arg0.h"
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" u8 **sub_main_0018490C(...);
-extern "C" u8 **sub_main_002A0BA0(...);
 
 
 extern "C" s32 sub_main_00421FE8(Unk_sub_main_00421FE8_Arg0 *arg0) {

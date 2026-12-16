@@ -1,5 +1,6 @@
 //! DllPssCharaMenu:0x00002544 sub_DllPssCharaMenu_00002544
 #include "types.h"
+#include "proto/sub_DllPssCharaMenu_000002D0.h"
 #include "DllPssCharaMenu/Unk_sub_DllPssCharaMenu_00002544_temp_r0_0.h"
 #include "DllPssCharaMenu/Unk_sub_DllPssCharaMenu_00002544_temp_r0.h"
 #include "DllPssCharaMenu/Unk_sub_DllPssCharaMenu_00002544_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPssCharaMenu_000002D0(...);
 extern "C" s32 sub_DllPssCharaMenu_000002D8(...);
 
 

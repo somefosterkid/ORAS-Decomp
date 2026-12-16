@@ -1,5 +1,6 @@
 //! DllPssIconSelect:0x00001004 sub_DllPssIconSelect_00001004
 #include "types.h"
+#include "proto/sub_DllPssIconSelect_00000340.h"
 #include "DllPssIconSelect/Unk_sub_DllPssIconSelect_00001004_Arg0_80_0.h"
 #include "DllPssIconSelect/Unk_sub_DllPssIconSelect_00001004_Arg0_80.h"
 #include "DllPssIconSelect/Unk_sub_DllPssIconSelect_00001004_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPssIconSelect_00000340(...);
 extern "C" s32 sub_DllPssIconSelect_00000348(...);
 
 

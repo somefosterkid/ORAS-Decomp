@@ -1,5 +1,6 @@
 //! DllLiveCup:0x00008158 sub_DllLiveCup_00008158
 #include "types.h"
+#include "proto/sub_DllLiveCup_000005A8.h"
 #include "DllLiveCup/sub_DllLiveCup_00000388.h"
 #include "DllLiveCup/Unk_sub_DllLiveCup_00008158_iVar1.h"
 #include "DllLiveCup/Unk_sub_DllLiveCup_00008158_Arg0.h"
@@ -11,7 +12,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllLiveCup_00000328(...);
 extern "C" int sub_DllLiveCup_00000580(...);
-extern "C" int sub_DllLiveCup_000005A8(...);
 extern "C" void sub_DllLiveCup_00008158(Unk_sub_DllLiveCup_00008158_Arg0 *param_1) {
   Unk_sub_DllLiveCup_00008158_iVar1 *iVar1;
   

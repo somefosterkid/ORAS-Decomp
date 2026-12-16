@@ -1,5 +1,9 @@
 //! DllField:0x0007914C sub_DllField_0007914C
 #include "types.h"
+#include "proto/sub_DllField_00085C50.h"
+#include "proto/sub_DllField_00085D94.h"
+#include "proto/sub_DllField_00085E48.h"
+#include "proto/sub_DllField_00085F24.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -10,10 +14,6 @@ extern "C" int sub_DllField_00000530(...);
 extern "C" int sub_DllField_00000558(...);
 extern "C" int sub_DllField_000040E0(...);
 extern "C" int sub_DllField_000040E8(...);
-extern "C" void sub_DllField_00085C50(...);
-extern "C" void sub_DllField_00085D94(...);
-extern "C" void sub_DllField_00085E48(...);
-extern "C" void sub_DllField_00085F24(...);
 extern "C" void sub_DllField_0007914C(int *param_1)
 {
   int iVar1;

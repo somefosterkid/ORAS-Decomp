@@ -1,5 +1,6 @@
 //! DllField:0x00094F84 sub_DllField_00094F84
 #include "types.h"
+#include "proto/sub_DllField_00003688.h"
 #include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_00094F84_Arg1.h"
 
@@ -9,7 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_DllField_00003680(...);
-extern "C" int sub_DllField_00003688(...);
 extern "C" int sub_DllField_00003690(...);
 extern "C" undefined4 sub_DllField_00094F84(undefined4 param_1, Unk_sub_DllField_00094F84_Arg1 *param_2)
 {

@@ -1,5 +1,6 @@
 //! 0x00205C84 sub_00205C84
 #include "types.h"
+#include "proto/sub_main_00178584.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,7 +81,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_00178584(...);
 
 extern "C" void sub_00205C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sub_main_00178584(arg0, 2, arg1, arg2, arg3, 1);

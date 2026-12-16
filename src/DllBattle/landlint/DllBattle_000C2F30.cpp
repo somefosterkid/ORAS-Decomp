@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllBattle:0x000C2F30 sub_DllBattle_000C2F30
 #include "types.h"
+#include "proto/sub_DllBattle_00077FC4.h"
 #include "DllBattle/sub_DllBattle_0006B618.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -84,7 +85,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllBattle_0001DCF0(...);
-extern "C" s32 sub_DllBattle_00077FC4(...);
 extern "C" s32 sub_DllBattle_000AD8A0(...);
 
 

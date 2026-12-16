@@ -1,5 +1,6 @@
 //! DllBattle:0x00095B30 sub_DllBattle_00095B30
 #include "types.h"
+#include "proto/sub_DllBattle_000952C8.h"
 #include "DllBattle/sub_DllBattle_000003A8.h"
 #include "DllBattle/Unk_sub_DllBattle_00095B30_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllBattle_00001B90(...);
 extern "C" s32 sub_DllBattle_00001DA0(...);
-extern "C" s32 sub_DllBattle_000952C8(...);
 
 
 

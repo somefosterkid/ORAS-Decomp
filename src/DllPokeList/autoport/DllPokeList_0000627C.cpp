@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllPokeList:0x0000627C sub_DllPokeList_0000627C
 #include "types.h"
+#include "proto/sub_DllPokeList_0000057C.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -10,7 +11,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_DllPokeList_000001A4(...);
 extern "C" undefined4 sub_DllPokeList_000001C4(...);
-extern "C" int sub_DllPokeList_0000057C(...);
 extern "C" int sub_DllPokeList_00000584(...);
 extern "C" void sub_DllPokeList_0000627C(u8 *param_1,undefined4 param_2,undefined4 param_3)
 {

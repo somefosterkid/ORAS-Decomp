@@ -1,5 +1,6 @@
 //! DllField:0x00059AA4 sub_DllField_00059AA4
 #include "types.h"
+#include "proto/sub_DllField_00002FA0.h"
 #include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_00059AA4_Arg1.h"
 
@@ -12,7 +13,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllField_00002F88(...);
 extern "C" int sub_DllField_00002F90(...);
 extern "C" undefined4 sub_DllField_00002F98(...);
-extern "C" int sub_DllField_00002FA0(...);
 //! DllField:0x00059AA4 sub_DllField_00059AA4
 extern "C" bool sub_DllField_00059AA4(undefined4 param_1, Unk_sub_DllField_00059AA4_Arg1 *param_2)
 {

@@ -1,5 +1,6 @@
 //! DllBattle:0x000CCB54 sub_DllBattle_000CCB54
 #include "types.h"
+#include "proto/sub_DllBattle_000AD8E0.h"
 #include "DllBattle/sub_DllBattle_000504E4.h"
 #include "DllBattle/sub_DllBattle_0006B618.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_000AD8E0(...);
 
 
 

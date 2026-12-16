@@ -1,5 +1,8 @@
 //! DllField:0x0004CEC0 sub_DllField_0004CEC0
 #include "types.h"
+#include "proto/sub_DllField_000010E0.h"
+#include "proto/sub_DllField_00002278.h"
+#include "proto/sub_DllField_00002280.h"
 #include "DllField/sub_DllField_00000330.h"
 #include "DllField/sub_DllField_00001048.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -85,10 +88,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllField_000001F8(...);
 extern "C" s32 sub_DllField_00000278(...);
 extern "C" s32 sub_DllField_000010A8(...);
-extern "C" s32 sub_DllField_000010E0(...);
 extern "C" s32 sub_DllField_00002270(...);
-extern "C" u8 **sub_DllField_00002278(...);
-extern "C" s32 sub_DllField_00002280(...);
 
 
 

@@ -1,5 +1,6 @@
 //! 0x00111B30 sub_main_00111B30
 #include "types.h"
+#include "proto/sub_main_0014D588.h"
 #include "main/Unk_sub_main_00111B30_temp_r5.h"
 #include "main/Unk_sub_main_00111B30_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,7 +8,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0014D588(...);
 
 extern "C" void sub_main_00111B30(Unk_sub_main_00111B30_Arg0 *arg0) {
     u32 var_r4;

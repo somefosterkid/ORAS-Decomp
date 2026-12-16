@@ -1,5 +1,6 @@
 //! DllBackGround:0x000041AC sub_DllBackGround_000041AC
 #include "types.h"
+#include "proto/sub_DllBackGround_00000438.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,7 +85,6 @@ extern "C" s32 sub_DllBackGround_000001B8(...);
 extern "C" s32 sub_DllBackGround_000001F8(...);
 extern "C" s32 sub_DllBackGround_00000200(...);
 extern "C" s32 sub_DllBackGround_00000250(...);
-extern "C" s32 sub_DllBackGround_00000438(...);
 extern "C" s32 sub_DllBackGround_00000440(...);
 extern "C" s32 sub_DllBackGround_00000448(...);
 extern "C" s32 sub_DllBackGround_00000450(...);

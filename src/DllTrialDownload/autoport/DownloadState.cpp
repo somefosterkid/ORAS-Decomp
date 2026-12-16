@@ -1,10 +1,10 @@
 #include "types.h"
+#include "proto/sub_DllTrialDownload_00000208.h"
+#include "proto/sub_DllTrialDownload_00000228.h"
+#include "proto/sub_DllTrialDownload_000004A8.h"
+#include "proto/sub_DllTrialDownload_000004B0.h"
 #include "DllTrialDownload/DownloadState.h"
 
-extern "C" int sub_DllTrialDownload_00000208(...);
-extern "C" void sub_DllTrialDownload_00000228(...);
-extern "C" void sub_DllTrialDownload_000004A8(...);
-extern "C" void sub_DllTrialDownload_000004B0(...);
 
 //! DllTrialDownload:0x000044C4 sub_DllTrialDownload_000044C4
 extern "C" void sub_DllTrialDownload_000044C4(DownloadState *s, u32 mode)

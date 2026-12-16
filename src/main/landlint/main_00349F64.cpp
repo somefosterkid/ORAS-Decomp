@@ -1,14 +1,14 @@
 //@flags: O2
 //! 0x00349F64 sub_main_00349F64
 #include "types.h"
+#include "proto/sub_main_0034A078.h"
+#include "proto/sub_main_00349E78.h"
 #include "main/Unk_sub_main_00349F64_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0034A078(...);
-extern "C" s32 sub_main_00349E78(...);
 
 
 extern "C" void sub_main_00349F64(Unk_sub_main_00349F64_Arg0 *arg0) {

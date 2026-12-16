@@ -1,5 +1,6 @@
 //! DllField:0x0001DB90 sub_DllField_0001DB90
 #include "types.h"
+#include "proto/sub_DllField_00001008.h"
 #include "proto/sub_DllField_00001000.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -11,7 +12,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllField_000001F8(...);
 extern "C" int sub_DllField_00000FF0(...);
 extern "C" int sub_DllField_00000FF8(...);
-extern "C" int sub_DllField_00001008(...);
 extern "C" int sub_DllField_00001010(...);
 extern "C" int sub_DllField_00001018(...);
 extern "C" uint sub_DllField_0008B968(...);

@@ -1,5 +1,6 @@
 //! 0x002A1704 sub_main_002A1704
 #include "types.h"
+#include "proto/sub_main_002A1120.h"
 #include "main/Unk_sub_main_002A1704_Arg0.h"
 #include "main/Unk_sub_main_002A1704_Arg1.h"
 
@@ -9,7 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_main_00244DEC(...);
-extern "C" int sub_main_002A1120(...);
 extern "C" Unk_sub_main_002A1704_Arg0 *sub_main_002A1704(Unk_sub_main_002A1704_Arg0 *param_1, Unk_sub_main_002A1704_Arg1 *param_2) {
   int iVar1;
   
