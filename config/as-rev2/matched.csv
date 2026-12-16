@@ -5599,6 +5599,7 @@ where,symbol,source,key
 0x0044EA90,sub_0044EA90,src/main/Unk_MainSlots.cpp,89bcfb26f4037b21
 0x0044EB40,sub_0044EB40,src/main/generated/tiny_004.cpp,d1ab7634978979ca
 0x0044EC14,sub_0044EC14,src/main/generated/tiny_004.cpp,c587739fedd4e7bc
+0x0044ECA0,sub_main_0044ECA0,src/main/autoport/main_0044ECA0.cpp,de3d349a3ce4e42e
 0x0044ECF8,sub_0044ECF8,src/main/generated/tiny_004.cpp,136692282676408f
 0x0044ED18,sub_0044ED18,src/main/generated/tiny_004.cpp,368e00c8d38745cf
 0x0044F218,sub_0044F218,src/main/generated/tiny_004.cpp,f207ed6c70b5d0db
