@@ -1,0 +1,2 @@
+# DllPCMenu: names for match.py (tools/g6/symbols.py add)
+g_PCMenuPhaseTable = DllPCMenu:0x00003010
