@@ -3492,6 +3492,7 @@ where,symbol,source,key
 0x00374F5C,sub_00374F5C,src/main/generated/tiny_002.cpp,eb3b19818d5fa38d
 0x00374F60,sub_00374F60,src/main/generated/tiny_002.cpp,8f248dad109f1fe9
 0x003759D8,sub_main_003759D8,src/main/m2c/main_0037574C.cpp,23f5c07cf572d8df
+0x00375A50,sub_main_00375A50,src/main/autoport/main_00375A50.cpp,ec9915359dafd0eb
 0x00375A8C,_ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv,src/main/gfl/grp/g3d/H3dCommand.cpp,8f7a68a3063e8388
 0x00375B58,sub_00375B58,src/main/generated/tiny_002.cpp,5783669bbbe03149
 0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,6962746fe0a10379
