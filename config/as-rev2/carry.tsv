@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	28	28	3124	0	0	0	0
 DllBag	42	42	2508	0	0	0	0
-DllBattle	2119	2117	89548	0	2	0	0
+DllBattle	2124	2122	89768	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	453	453	14244	0	0	0	0
 DllBattlePartySelect	24	24	908	0	0	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	13	13	396	0	0	0	0
 DllEshop	43	43	760	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3097	3097	92236	0	0	0	0
+DllField	3101	3101	92540	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	24	24	1072	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -45,14 +45,14 @@ DllGameClearSave	10	10	384	0	0	0	0
 DllGameSync	47	47	1208	0	0	0	0
 DllGift	51	51	928	0	0	0	0
 DllGts	278	278	8180	0	0	0	0
-DllHeading	26	26	1540	0	0	0	0
+DllHeading	28	28	1580	0	0	0	0
 DllHologramMail	152	152	4432	0	0	0	0
 DllKawaigari	163	163	6820	0	0	0	0
 DllKawaigariArrange	14	14	728	0	0	0	0
 DllLangSelect	12	12	564	0	0	0	0
 DllLiveCup	94	94	1980	0	0	0	0
 DllNumberInput	13	13	560	0	0	0	0
-DllNuts	25	25	1532	0	0	0	0
+DllNuts	26	26	1704	0	0	0	0
 DllPCMenu	17	17	1060	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	38	38	1460	0	0	0	0
@@ -76,10 +76,10 @@ DllSangoIntro	42	42	1616	0	0	0	0
 DllSangoStaffroll	36	36	1612	0	0	0	0
 DllSangoZukan	212	212	10740	0	0	0	0
 DllSecretBaseQR	51	51	1152	0	0	0	0
-DllSequence	680	680	17616	0	0	0	0
+DllSequence	681	681	17652	0	0	0	0
 DllShinkaDemo	15	15	992	0	0	0	0
-DllSkyTrip	48	48	1432	0	0	0	0
-DllSparring	150	150	5480	0	0	0	0
+DllSkyTrip	49	49	1456	0	0	0	0
+DllSparring	151	151	5524	0	0	0	0
 DllSparringMenu	30	30	1048	0	0	0	0
 DllStartMenu	32	31	784	0	1	0	0
 DllStatus	61	61	2136	0	0	0	0
@@ -91,7 +91,7 @@ DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
 DllTitle	140	140	4608	0	0	0	0
-DllTownmap	89	89	1736	0	0	0	0
+DllTownmap	90	90	1772	0	0	0	0
 DllTradeDemo	12	12	536	0	0	0	0
 DllTradelist	41	41	956	0	0	0	0
 DllTrainerCase	46	46	1324	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	45	45	1844	0	0	0	0
 DllWazaOmoidashi	46	46	1356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8831	8811	254014	0	20	0	0
+code.bin	8860	8840	255398	0	20	0	0
