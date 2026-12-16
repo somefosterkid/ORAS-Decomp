@@ -6445,6 +6445,7 @@ where,symbol,source,key
 0x00466474,sub_00466474,src/main/generated/tiny_004.cpp,bf04f375e0a0a57f
 0x00466480,sub_main_00466480,src/main/autoport/main_0046627C.cpp,be61dc1b0c656ee5
 0x004666D8,sub_004666D8,src/main/generated/tiny_004.cpp,5117705d3da0c75a
+0x004666E8,Unk_main_RankBits::SwapRanks,src/main/Unk_main_RankBits.cpp,5ac287183cd0049e
 0x0046688C,sub_main_0046688C,src/main/autoport/main_00466688.cpp,584aefe70dd694f1
 0x004668CC,sub_004668CC,src/main/unsorted/sub_004668CC.cpp,fd1ea4166df738f4
 0x004668D4,sub_004668D4,src/main/generated/tiny_004.cpp,6bb7f1da00910f97
