@@ -59,7 +59,10 @@ public:
     u32 m_18;  // +0x18, 5 fn
     u32 m_1c;  // +0x1c, 5 fn
     Unk_main_vtable_005DEC34_Poly *m_20;  // +0x20, 2 fn, slots called 0x1c,0x20,0x24,0x44
-    u8 unk_24[0x28];
+    u8 unk_24[0x1c];
+    u32 m_40;  // +0x40, 1 fn
+    u8 unk_44[0x4];
+    u32 m_48;  // +0x48, 1 fn
     s8 m_4c;  // +0x4c, 4 fn
     u8 unk_4D[0x1f];
     u32 m_6c;  // +0x6c, 9 fn

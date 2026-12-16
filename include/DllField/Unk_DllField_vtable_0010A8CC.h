@@ -38,10 +38,13 @@ public:
     u8 unk_19[0x1];
     u16 m_1a;  // +0x1a, 1 fn
     u16 m_1c;  // +0x1c, 1 fn
-    u8 unk_1E[0x6];
+    u8 unk_1E[0x2];
+    u32 m_20;  // +0x20, 1 fn
     Unk_DllField_vtable_0010A8CC_Poly *m_24;  // +0x24, 4 fn, slots called 0x4
     Unk_DllField_vtable_0010A8CC_Poly *m_28;  // +0x28, 4 fn, slots called 0x4
-    u8 unk_2C[0x310];
+    u8 unk_2C[0x2];
+    u16 m_2e;  // +0x2e, 1 fn
+    u8 unk_30[0x30c];
     u32 m_33c;  // +0x33c, 3 fn
 };
 

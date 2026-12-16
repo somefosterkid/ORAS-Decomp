@@ -31,7 +31,7 @@ public:
     u8 m_34;  // +0x34, 1 fn
     u8 unk_35[0x1];
     u8 m_36;  // +0x36, 1 fn
-    u8 unk_37[0x1];
+    u8 m_37;  // typeinfer: +0x37, 1 fn
     u32 m_38;  // +0x38, 3 fn
     void *m_3c;  // +0x3c, 3 fn
     void *m_40;  // +0x40, 2 fn

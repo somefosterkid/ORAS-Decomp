@@ -47,6 +47,7 @@ public:
     Unk_DllContest_152D0_Part* m_part2B4;
     u8 unk_2B8[0x10];
     s32 m_count2C8;
+    u8 unk_2CC[0x11];  // typeinfer: highest offset the code touches
 };
 
 void sub_00372174(void* data, s32 count);

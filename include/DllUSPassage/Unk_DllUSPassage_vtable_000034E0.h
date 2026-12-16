@@ -57,10 +57,21 @@ public:
     u32 m_1c;  // +0x1c, 1 fn
     void * m_20;  // +0x20, 4 fn
     Unk_DllUSPassage_vtable_000034E0_Poly *m_24;  // +0x24, 2 fn, slots called 0x4,0x40,0x48
-    u8 unk_28[0x7c];
+    u8 m_28;  // +0x28, 1 fn
+    u8 unk_29[0x33];
+    u32 m_5c;  // +0x5c, 1 fn
+    u32 m_60;  // +0x60, 1 fn
+    u32 m_64;  // +0x64, 1 fn
+    u32 m_68;  // +0x68, 1 fn
+    u32 m_6c;  // +0x6c, 1 fn
+    u32 m_70;  // +0x70, 1 fn
+    u8 unk_74[0x30];
     void * m_a4;  // +0xa4, 1 fn
     void * m_a8;  // +0xa8, 1 fn
+    Unk_DllUSPassage_vtable_000034E0_Poly *m_ac;  // +0xac, 1 fn, slots called 0x4
+    Unk_DllUSPassage_vtable_000034E0_Poly *m_b0;  // +0xb0, 1 fn, slots called 0x4
+    void * m_b4;  // +0xb4, 1 fn
 };
 
-// 32-bit layout: at least 0xac bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xb8 bytes (highest member seen); allocation sites disagree or are absent
 #endif

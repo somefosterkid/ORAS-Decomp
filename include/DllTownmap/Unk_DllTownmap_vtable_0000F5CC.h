@@ -69,7 +69,7 @@ public:
     u32 m_ac;  // +0xac, 2 fn
     u8 unk_B0[0x5];
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x2];
+    s16 m_b6;  // +0xb6, 2 fn
     Unk_DllTownmap_vtable_0000F5CC_Poly *m_b8;  // +0xb8, 1 fn, slots called 0x0
     u8 unk_BC[0x8];
     Unk_DllTownmap_vtable_0000F5CC_Poly *m_c4;  // +0xc4, 1 fn, slots called 0x0

@@ -28,16 +28,22 @@ public:
     u8 unk_4[0x4];
     Unk_DllColosseum_vtable_000069C4 *m_8;  // +0x8, 3 fn
     Unk_DllColosseum_vtable_00006998_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
-    u8 unk_10[0x10];
+    u8 unk_10[0x4];
+    u32 m_14;  // +0x14, 1 fn
+    u8 unk_18[0x8];
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
     void * m_28;  // +0x28, 2 fn
     u8 m_2c;  // +0x2c, 2 fn
     u8 unk_2D[0x1];
     u8 m_2e;  // +0x2e, 1 fn
-    u8 unk_2F[0x69];
+    u8 unk_2F[0x61];
+    u32 m_90;  // +0x90, 2 fn
+    u32 m_94;  // +0x94, 2 fn
     u8 m_98;  // +0x98, 1 fn
+    u8 m_99;  // +0x99, 2 fn
+    u8 m_9a;  // +0x9a, 2 fn
 };
 
-// 32-bit layout: at least 0x99 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x9b bytes (highest member seen); allocation sites disagree or are absent
 #endif

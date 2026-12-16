@@ -4,6 +4,15 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllPssMainMenu_vtable_000033D0_Poly {
+    virtual void vf0();
+    virtual void vf1(u32 a1);
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5(u32 a1, u32 a2);
+};
 
 // module DllPssMainMenu; vtable of 15 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
@@ -42,9 +51,25 @@ public:
     u32 m_38;  // +0x38, 1 fn
     u8 unk_3C[0xc];
     u32 m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x3c];
+    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4,0x14
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u32 m_58;  // +0x58, 1 fn
+    u32 m_5c;  // +0x5c, 1 fn
+    u32 m_60;  // +0x60, 1 fn
+    u32 m_64;  // +0x64, 1 fn
+    u32 m_68;  // +0x68, 1 fn
+    u32 m_6c;  // +0x6c, 1 fn
+    u32 m_70;  // +0x70, 1 fn
+    u32 m_74;  // +0x74, 1 fn
+    u32 m_78;  // +0x78, 1 fn
+    u32 m_7c;  // +0x7c, 1 fn
+    u32 m_80;  // +0x80, 1 fn
+    u32 m_84;  // +0x84, 1 fn
     void * m_88;  // +0x88, 2 fn
-    u8 unk_8C[0x28];
+    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x4,0x14
+    u8 unk_90[0x20];
+    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_b0;  // +0xb0, 1 fn, slots called 0x4
     u32 m_b4;  // +0xb4, 10 fn
 };
 

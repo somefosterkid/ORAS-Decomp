@@ -45,7 +45,9 @@ public:
     u32 m_18;  // +0x18, 2 fn
     u8 unk_1C[0x4];
     Unk_DllGts_vtable_000204C8_Poly *m_20;  // +0x20, 6 fn, slots called 0x18,0x20
-    u8 unk_24[0x18];
+    u8 unk_24[0x4];
+    u32 m_28;  // +0x28, 1 fn
+    u8 unk_2C[0x10];
     u8 m_3c;  // +0x3c, 3 fn
     u8 m_3d;  // +0x3d, 1 fn
     u8 unk_3E[0xe];

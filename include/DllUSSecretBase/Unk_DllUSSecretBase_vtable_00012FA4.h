@@ -20,7 +20,10 @@ public:
     virtual void vf19();  // slot 19
     virtual void vf21();  // slot 21
     void * m_54;  // +0x54, 5 fn
-    u8 unk_58[0x84];
+    u16 m_58;  // +0x58, 1 fn
+    u8 m_5a;  // +0x5a, 1 fn
+    u8 m_5b;  // +0x5b, 1 fn
+    u8 unk_5C[0x80];
     u8 m_dc;  // +0xdc, 3 fn
 };
 

@@ -12,7 +12,11 @@ class Unk_main_vtable_005DB130 {
 public:
     Unk_main_vtable_005DB130();  // ctor code.bin:002C66B8
     virtual ~Unk_main_vtable_005DB130();  // slots 0,1
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent
 #endif
