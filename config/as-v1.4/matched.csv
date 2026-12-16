@@ -3643,6 +3643,7 @@ where,symbol,source,key
 0x0035433C,sub_0035433C,src/main/generated/tiny_002.cpp,6a786085ba73c404
 0x00354714,sub_00354714,src/main/unsorted/Unk_main_vtable_005DD364.cpp,66dd26d87c150c1e
 0x00354744,sub_00354744,src/main/generated/tiny_002.cpp,bf89b9a88ec61680
+0x0035475C,sub_main_0035475C,src/main/autoport/main_0035475C.cpp,eda8aa3517aada38
 0x003548B8,sub_003548B8,src/main/unsorted/Unk_main_vtable_005DD364.cpp,d1db7be41fcc0871
 0x003548E8,sub_003548E8,src/main/generated/tiny_002.cpp,0005972cb8871c4f
 0x00354900,sub_00354900,src/main/unsorted/Unk_main_vtable_005DD364.cpp,bfd22f993626a592
