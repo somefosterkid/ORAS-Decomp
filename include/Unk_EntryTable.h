@@ -26,8 +26,24 @@ struct Unk_EntryTable {
     Unk_ListNode* End();
 };
 
+// the sub-struct at +0x129A0 of the owner's data (names are guesses)
+struct Unk_OwnerSel {
+    u8 unk_00[0x34];
+    u8 m_34;
+    u8 m_35;
+    u8 A() const { return m_34; }
+    u8 B() const { return m_35; }
+};
+
+struct Unk_OwnerData {
+    u8 unk_00[0x129a0];
+    Unk_OwnerSel m_129a0;
+    Unk_OwnerSel* Sel() { return &m_129a0; }
+};
+
 struct Unk_EntryOwner {
-    u8 unk_00[0x1a8];
+    Unk_OwnerData* m_0;
+    u8 unk_04[0x1a4];
     Unk_EntryTable* m_1a8;
 };
 
