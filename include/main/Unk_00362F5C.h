@@ -18,6 +18,6 @@ struct Unk_00362F5C {
 };
 
 extern "C" void sub_003666D4(u32 a, u32 b, u32 c);
-#include "proto/sub_main_00372204.h"
+void sub_00372204(void* a, u32 b, u32 c, u32 d);
 
 #endif

@@ -17,7 +17,7 @@ void Unk_00362F5C::sub_00362F5C(Unk_00362F5C_Ent* ents, u32 n)
         if (ents[j].m_0c == 1) {
             for (s32 k = 0; k < cnt; k++) {
                 u32 id = idx[k];
-                sub_main_00372204(m_08, m_0c[j], m_0c[id], 0x10000);
+                sub_00372204(m_08, m_0c[j], m_0c[id], 0x10000);
             }
         }
     }
