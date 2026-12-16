@@ -1056,6 +1056,7 @@ where,symbol,source,key
 0x001E7CF8,sub_001E7CF8,src/main/generated/tiny_000.cpp,e0ebed055ca0717b
 0x001E7CFC,sub_001E7CFC,src/main/unsorted/sub_001E7CFC.cpp,dd6905578c1e326d
 0x001E7D6C,Unk_main_vtable_005D4794D2Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,d885f2a071476bd8
+0x001E7E10,sub_main_001E7E10,src/main/autoport/main_001E7E10.cpp,e42d511a9272dfe8
 0x001E80D0,sub_main_001E80D0,src/main/autoport/main_001E80D0.cpp,e599e5d1a28a4154
 0x001E8384,Unk_main_vtable_005D47C0D0Ev,src/main/unsorted/StructorBases.cpp,0f6feeac1771ce1e
 0x001E8388,sub_001E8388,src/main/generated/tiny_000.cpp,04a9af3d45418c92
