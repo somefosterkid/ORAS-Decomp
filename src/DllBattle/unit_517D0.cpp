@@ -1,4 +1,5 @@
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
+#include "proto/sub_0014EA9C.h"
 #include "proto/sub_0011F074.h"
 #include "Unk_DllBattle_vtable_000E57E0.h"
 
@@ -10,7 +11,6 @@ void f_DllBattle_000768C8(u32 *p, u32 a, u32 b) {
     *p = v;
 }
 
-extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 //! DllBattle:0x0005B8D4 f_DllBattle_0005B8D4
 Unk_DllBattle_Slot28 *f_DllBattle_0005B8D4(Unk_DllBattle_SlotTable *t, u32 i) {

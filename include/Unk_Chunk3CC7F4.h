@@ -270,7 +270,7 @@ extern const Unk_Handler data_00586DC8[12];
 #include "proto/sub_0014EA9C.h"
 void sub_0019C490(void* v, u32 flag);
 void sub_003D7FD8(void* a, Unk_Ctx48* ctx, u32 c);
-void sub_00139DA4(void* p);
+#include "proto/sub_00139DA4.h"
 void sub_0019C448(Unk_Obj174* o);
 
 #endif

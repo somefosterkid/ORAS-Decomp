@@ -24,7 +24,7 @@ struct Unk_DllBattle_StateObj {
     void startC2();
 };
 
-void sub_0034B424(u8* p);
+#include "proto/sub_0034B424.h"
 void sub_0034B2F8(u8* p);
 void f_DllBattle_00055CBC(Unk_DllBattle_StateObj* o);
 void f_DllBattle_000557F8(Unk_DllBattle_StateObj* o);

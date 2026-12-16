@@ -256,7 +256,7 @@ u32 sub_0013727C();
 extern "C" u8 data_0062F7D0[];
 u32 sub_00137EB0(u32, u32, u32);
 u32 sub_0012A5B0();
-u32 sub_0012BCA4(u32);
+u32 sub_main_0012BCA4(u32);
 u32 sub_0012FD54(u32);
 u32 sub_0012FD8C(u32);
 u32 sub_0012FF84(u8 *);
@@ -1537,7 +1537,7 @@ void sub_0012B2A0(Unk_sub_0012B2A0_Arg0 *a0)
 //! 0x0012BC9C sub_0012BC9C
 void sub_0012BC9C()
 {
-    sub_0012BCA4((u32)8);
+    sub_main_0012BCA4((u32)8);
 }
 
 //! 0x0012C2BC sub_0012C2BC

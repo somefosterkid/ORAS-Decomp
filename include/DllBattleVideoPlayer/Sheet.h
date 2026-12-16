@@ -13,7 +13,7 @@ struct Unk_DllBattleVideoPlayer_SheetEntry {
     u32 m_key;
     u32 m_value10;
 };
-u32 sub_0014EA9C(u32, u32, u32);
+#include "proto/sub_0014EA9C.h"
 
 struct Unk_DllBattleVideoPlayer_SheetTable;
 

@@ -1,11 +1,11 @@
 //@flags: fpreg
 #include "DllField/Unk_DllField_Misc7.h"
+#include "proto/sub_0014EA9C.h"
 #include "proto/sub_001235A8.h"
 #include "DllField/Unk_DllField_ArrayNew.h"
 
 extern "C" u32 data_DllField_000F1B00[8];
 void* f_DllField_0008D960(void* obj, u32 id);
-void sub_0014EA9C(u32 a, u32 b, u32 c);
 void sub_003917D0(void* a, void* b);
 
 // not matched (REGS-ONLY 4w: sb/sl/r8 for h, data, data+4 allocated in other order; permute 2x): DllField:0x0001B6FC Unk_DllField_Table7::f_DllField_0001B6FC

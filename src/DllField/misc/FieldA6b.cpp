@@ -1,12 +1,16 @@
 #include "DllField/FieldA6b.h"
+#include "proto/sub_0014EA9C.h"
+#include "proto/sub_004C9138.h"
+#include "proto/sub_00151D10.h"
+#include "proto/sub_004C5410.h"
+#include "proto/sub_00366D34.h"
+#include "proto/sub_0034CC1C.h"
+#include "proto/sub_001256F4.h"
 #include "proto/sub_003560F0.h"
 #include "proto/sub_001EEFB4.h"
 #include "proto/f_DllField_00086FA0.h"
 
-void* sub_00151D10(void* a, void* b);
 void* sub_0010E060(void* a);
-int sub_00366D34(void* obj, void* a);
-int sub_001256F4();
 void f_DllField_00012014(void* p);
 int f_DllField_00070880(FieldGuard* self);
 int sub_0012FAD8(void* mgr, int id);
@@ -106,7 +110,6 @@ void f_DllField_000A7740(FieldQueue* self, int arg)
 
 int f_DllField_00070880(FieldMach* self);
 void sub_0043EF60(void* p);
-void sub_0014EA9C(int a, int b, int c);
 int f_DllField_000B4620(FieldPick* self);
 int f_DllField_00070880(FieldPick* self);
 
@@ -147,8 +150,6 @@ int f_DllField_000B4754(FieldPick* self)
     return v;
 }
 
-int sub_0034CC1C(void* p);
-int sub_004C5410(void* p);
 
 //! DllField:0x000AD6B8 f_DllField_000AD6B8
 int f_DllField_000AD6B8(FieldPhase* self)
@@ -196,7 +197,6 @@ int f_DllField_000B39E0(FieldGuard* self)
 u32 sub_004C6C98(FieldEntryList* l);
 FieldEntry* sub_004C6EF8(FieldEntryList* l, u32 i);
 int sub_004C6CCC(FieldEntryList* l, u32 i);
-void* sub_004C9138(void* assets, u32 id);
 void f_DllField_000735FC(void* a, FieldSlot12* s);
 void f_DllField_0007320C(FieldHub* h);
 

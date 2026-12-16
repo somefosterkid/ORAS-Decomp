@@ -4,7 +4,7 @@
 #include "types.h"
 #include "DllField/Unk_FieldVCall61.h"
 
-extern void sub_0014EA9C(u32 a, u32 b, u32 c);
+#include "proto/sub_0014EA9C.h"
 
 // Names guessed; only the offsets are the game's.
 struct Unk_FieldSelector58 {

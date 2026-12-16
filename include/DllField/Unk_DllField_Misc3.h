@@ -8,9 +8,9 @@
 // only the offsets are the game's.
 extern "C" void* sub_0012BA8C();
 extern "C" int sub_004E6F00(void* p);
-extern "C" int sub_001256F4();
+#include "proto/sub_001256F4.h"
 extern "C" u32 sub_0010E060(u32 a);
-extern "C" bool sub_00366D34(void* obj, void *a);
+#include "proto/sub_00366D34.h"
 extern "C" void f_DllField_0006A8D8(void* p);
 
 struct Unk_DllField_Leaf14 {
@@ -66,7 +66,7 @@ struct Unk_DllField_Holder24 {
     Unk_DllField_VObj* m_24;
 };
 
-extern "C" int sub_00151D10(void* p, Unk_DllField_Quad* q);
+#include "proto/sub_00151D10.h"
 extern "C" int sub_004E7168();
 extern "C" void sub_004416DC(void* p, Unk_DllField_Quad* q);
 
@@ -91,8 +91,8 @@ struct Unk_DllField_Field588 {
     void f_DllField_000B1C18(Unk_DllField_Quad* q);
 };
 
-extern "C" int sub_0034CC1C(void* p);
-extern "C" int sub_004C5410(void* p);
+#include "proto/sub_0034CC1C.h"
+#include "proto/sub_004C5410.h"
 
 extern "C" u32 sub_0010E080(u32 a);
 extern "C" void* sub_004C810C(u32 a, u32 b);
@@ -153,11 +153,11 @@ struct Unk_DllField_StateCmd {
 
 void f_DllField_0006CF10(Unk_DllField_StateMgr* m, u32 a);
 u32 f_DllField_0006B910(Unk_DllField_StateSub* s);
-void f_DllField_0006A9EC(Unk_DllField_StateCmd* c);
+#include "proto/sub_DllField_0006A9EC.h"
 void f_DllField_0006C308(Unk_DllField_StateCmd* c);
-void f_DllField_0006A908(Unk_DllField_StateSub* s);
-void f_DllField_0006C890(Unk_DllField_StateSub* s, u32 a);
-void f_DllField_0006C3EC(Unk_DllField_StateSub* s);
+#include "proto/f_DllField_0006A908.h"
+#include "proto/f_DllField_0006C890.h"
+#include "proto/f_DllField_0006C3EC.h"
 
 
 // Small unnamed helper classes of DllField. Names and fields are guesses: only the offsets

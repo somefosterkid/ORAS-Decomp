@@ -1,7 +1,7 @@
 #include "gflnet/BeaconManager.h"
+#include "proto/sub_0015EBE0.h"
 
 void* sub_00123574(u32 size, void* heap);
-void sub_0015EBE0(void* dst, u32 size);
 u16 sub_00173F0C(const void* data, u32 size, u32 seed);
 u32 sub_002C69FC(u32* unk);
 u32 sub_002C7150(u32* unk);

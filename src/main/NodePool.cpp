@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "main/NodePool.h"
+#include "proto/sub_0015EBE0.h"
 
-void sub_0015EBE0(void* p, u32 n);
 
 //? 0x003A7A00 NodePool::NodePool@C1 -- giveup: sched diff, 34w
 NodePool::NodePool(Unk_VfObj7* heap, Unk_VfObj7* heapObj, u32 count, u32 payloadSize)

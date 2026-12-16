@@ -1,4 +1,5 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_0014EA9C.h"
 #include "proto/sub_00484018.h"
 #include "proto/sub_003D0048.h"
 #include "proto/sub_003D0038.h"
@@ -20,7 +21,6 @@ bool f_DllField_0008786C(void* r, u32 id, void* v);
 void f_DllField_00090648(void* r, u32 id, void* v);
 void sub_0034824C(FieldCmdsBEnt244* e);
 void f_DllField_0009203C(void* o, u32 v);
-void sub_0014EA9C(u32 a, u32 b, u32 c);
 u32 sub_004A7114(void* o, u32 a, u32 b);
 void sub_0046542C(void* o);
 void sub_00465318(void* o, void* p);

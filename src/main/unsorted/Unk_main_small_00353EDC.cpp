@@ -1,4 +1,5 @@
 #include "Unk_main_small_00353EDC.h"
+#include "proto/sub_0015EBE0.h"
 #include "proto/sub_00356324.h"
 #include "proto/sub_001F5DF8.h"
 #include "proto/sub_002FFAAC.h"
@@ -193,7 +194,6 @@ void sub_0037189C(void *unused, u32 v) {
 extern void sub_0038E7C8(void *);
 extern void sub_0038D060(void *);
 extern void *sub_00123574(u32 size, void *heap);
-extern void sub_0015EBE0(void *p, u32 size);
 
 //! 0x00364DE8 sub_00364DE8
 void sub_00364DE8(Unk_main_00364DE8Obj *o) {

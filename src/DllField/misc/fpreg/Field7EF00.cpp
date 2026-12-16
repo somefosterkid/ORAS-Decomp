@@ -1,10 +1,10 @@
 //@flags: fpreg
 // built without --no_allow_fpreg_for_nonfpdata (tools/g6/flagprobe.py): moved from Field7EF00.cpp
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_003FCAF8.h"
 #include "proto/sub_001E30B8.h"
 
 FieldSys0C* sub_003FE92C();
-void sub_003FCAF8(void* obj, u16 a, u16 b, bool c);
 
 //! DllField:0x000950B4 _Z19f_DllField_000950B4PvPK12FieldCmdArgs
 u32 f_DllField_000950B4(void* unused, const FieldCmdArgs* a)

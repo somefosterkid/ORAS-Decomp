@@ -1,6 +1,6 @@
 #include "DllBattle/Unk_DllBattle_BtlSetup.h"
+#include "proto/sub_0014EA9C.h"
 
-extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
 u32 f_DllBattle_0006FCCC(u8 *p);
 void f_DllBattle_0006D88C(Unk_DllBattle_BtlSetup *s, u32 v);
 

@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/sub_003A8174.h"
 #include "proto/sub_002FFAAC.h"
 
 extern "C" void* sub_00376A70(void* obj);
-extern "C" void* sub_003A8174(void* obj);
 
 namespace gfl {
 namespace grp {

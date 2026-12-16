@@ -15,9 +15,9 @@ class Unk_DllBattle_vtable_000E5E68;
 void f_DllBattle_0005BB9C(u8 a);
 void f_DllBattle_000584D4(gfl::grp::RenderTargetController* c, u32 a);
 void f_DllBattle_0007CA64();
-void sub_0034B424(u8* a0);
+#include "proto/sub_0034B424.h"
 void sub_00365720(u8* self, gfl::grp::RenderTargetController* c, u32 n, u32 g, u32 id);
-void sub_0014EA9C(u32, u32, u32);
+#include "proto/sub_0014EA9C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5E68_Poly {

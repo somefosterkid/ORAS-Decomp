@@ -35,7 +35,7 @@ struct Unk_DllBattleVideoPlayer_SlotTable {
 #include "proto/sub_001ED458.h"
 #include "proto/sub_001ED458.h"
 u32 f_DllBattleVideoPlayer_00008A20(Unk_DllBattleVideoPlayer_SlotTable* t);
-u32 sub_0014EA9C(u32, u32, u32);
+#include "proto/sub_0014EA9C.h"
 #include "proto/sub_0011F074.h"
 
 // maps (kind 0-4, flag) to an id

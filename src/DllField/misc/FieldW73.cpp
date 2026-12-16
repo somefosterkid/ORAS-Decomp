@@ -1,4 +1,7 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_004E46F0.h"
+#include "proto/sub_00405D9C.h"
+#include "proto/sub_00400DA0.h"
 #include "proto/sub_003FE528.h"
 #include "proto/sub_00482998.h"
 #include "proto/sub_00139DA4.h"
@@ -189,9 +192,6 @@ void f_DllField_00096C6C(FieldFlagCmd* o)
     }
 }
 
-u32 sub_004E46F0(void* p, u32 id);
-void sub_00400DA0(void* p, u32 id);
-void sub_00405D9C(void* p);
 
 // unmatched (r4/r5 swap): f_DllField_00097CC8
 u32 f_DllField_00097CC8(void* unused, const FieldCmdArgs* a)

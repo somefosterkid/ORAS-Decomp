@@ -1,7 +1,7 @@
 #include "DllBattle/BtlSmallObjs.h"
+#include "proto/sub_0014EA9C.h"
 #include "proto/sub_00484D4C.h"
 
-u32 sub_0014EA9C(u32, u32, u32);
 void operator delete(void*);
 
 // 00029A50/00033694 setScale: soften branch computes into s1 with early mov r2,#1; 7 forms tried, DIFFER

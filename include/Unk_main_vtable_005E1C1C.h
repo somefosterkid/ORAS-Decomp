@@ -17,7 +17,7 @@ public:
 };
 
 void sub_0049F710(void* p);
-void sub_00139DA4(void* p);
+#include "proto/sub_00139DA4.h"
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
 
 // 32-bit layout: at least 0x55 bytes (highest member seen); allocation sites disagree or are absent

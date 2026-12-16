@@ -1,4 +1,5 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_0014EA9C.h"
 #include "proto/sub_0044D560.h"
 #include "proto/sub_003FB710.h"
 #include "proto/sub_00484018.h"
@@ -149,7 +150,6 @@ void Unk_F57Sub13A0::Clear()
 }
 
 void sub_0045E424(void* o, u16 a, u16 b);
-void sub_0014EA9C(u32 a, u32 b, u32 c);
 void f_DllField_0007E2C0(struct Unk_F57Obj174* o, u8 v);
 f32 sub_004DC984(void* o);
 

@@ -110,7 +110,7 @@ u32 Unk_DllField_StateCmd::f_DllField_000CCC4C() {
     f_DllField_0006CF10(m_48, 1);
     switch (f_DllField_0006B910(&m_48->m_e0)) {
     case 0x45:
-        f_DllField_0006A9EC(this);
+        sub_DllField_0006A9EC(this);
         f_DllField_0006C308(this);
         if (sub_001256F4()) {
             if (sub_004E6F00(m_1c->m_60->m_24))
@@ -121,7 +121,7 @@ u32 Unk_DllField_StateCmd::f_DllField_000CCC4C() {
         f_DllField_0006C890(&m_48->m_e0, 1);
         return 2;
     case 0x43:
-        f_DllField_0006A9EC(this);
+        sub_DllField_0006A9EC(this);
         return 1;
     case 0x44:
         f_DllField_0006C3EC(&m_48->m_e0);

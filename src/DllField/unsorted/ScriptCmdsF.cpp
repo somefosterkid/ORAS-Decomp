@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_0014EA9C.h"
 #include "DllField/FieldScriptArgs.h"
 #include "DllField/FieldSysChain.h"
 #include "DllField/Unk_FieldTblEntry36.h"
@@ -16,7 +17,6 @@ extern u32 sub_004EAB38(u32* p);
 extern u32 sub_004EAB18(u32* p);
 extern void sub_00464B34(u32* p, u32 v);
 extern void sub_00464D8C(u32* p, u32 v);
-extern void sub_0014EA9C(u32 a, u32 b, u32 c);
 extern Unk_FieldTblEntry36 data_DllField_000F906C[];
 
 // 4C34C..4C3C4, 4C8F8: r4/r5 swapped for the two operands (variants.py: 6 forms tried).

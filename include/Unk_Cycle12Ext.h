@@ -56,9 +56,9 @@ struct Unk_Cycle12Obj38 : Unk_Cycle12 {
     u8 m_flag45;
 };
 
-int f_DllSangoZukan_00028A50(void* obj);
-int f_DllSangoZukan_00000E48(void* obj);
-int f_DllSangoZukan_0001902C(void* obj);
+#include "proto/f_DllSangoZukan_00028A50.h"
+#include "proto/f_DllSangoZukan_00000E48.h"
+#include "proto/f_DllSangoZukan_0001902C.h"
 void f_DllSangoZukan_00000798(void* obj, int value);
 
 // the chain a screen follows to its sub-object: +0x10, then +0x40, then +0x34

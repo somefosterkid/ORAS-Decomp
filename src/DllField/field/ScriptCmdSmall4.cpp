@@ -1,15 +1,15 @@
 #include "DllField/Unk_FieldScript.h"
+#include "proto/sub_003FCAF8.h"
+#include "proto/sub_004E46F0.h"
+#include "proto/sub_00405D9C.h"
+#include "proto/sub_00400DA0.h"
 #include "proto/sub_001E30B8.h"
 #include "proto/sub_001E7680.h"
 #include "proto/sub_DllField_00000330.h"
 #include "DllField/FieldScriptArgs.h"
 struct Unk_F36Sys3;
 Unk_FSSys* sub_003FE92C();
-bool sub_004E46F0(void* obj, u16 id);
-void sub_00400DA0(void* obj, u16 id);
-void sub_00405D9C(void* obj);
 
-void sub_003FCAF8(void* obj, u16 a, u16 b, bool c);
 
 //! DllField:0x00097CC8 f_DllField_00097CC8
 u32 f_DllField_00097CC8(void* self, u32* args)

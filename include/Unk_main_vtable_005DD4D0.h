@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-void sub_00139DA4(void* allocation);
+#include "proto/sub_00139DA4.h"
 
 
 // owned by m_c; its destructor is out of line (sub_003D9F08)
