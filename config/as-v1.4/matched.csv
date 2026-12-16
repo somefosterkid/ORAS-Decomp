@@ -6597,6 +6597,7 @@ where,symbol,source,key
 0x00492F14,sub_00492F14,src/main/unsorted/sub_00492F14.cpp,3db8e5c15f2e6c44
 0x00493010,sub_00493010,src/main/generated/tiny_004.cpp,d9ab5d46dde81801
 0x00493448,sub_00493448,src/main/unsorted/sub_00493448.cpp,b37d5241772f92f0
+0x004934F4,sub_main_004934F4,src/main/autoport/main_004934F4.cpp,b46fe2f6789dd912
 0x0049356C,sub_0049356C,src/main/unsorted/sub_0049356C.cpp,5dfd9aa3563cffb1
 0x00493AB8,sub_00493AB8,src/main/unsorted/sub_00493448.cpp,e377a501610c60a1
 0x00494C00,sub_00494C00,src/main/generated/tiny_004.cpp,9b70c4f0089b297a
