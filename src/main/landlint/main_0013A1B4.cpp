@@ -12,7 +12,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 
 
-extern "C" void sub_main_0013A1B4(undefined4 param_1,int param_2)
+extern "C" void sub_main_0013A1B4(void *param_1,int param_2)
 {
   int iVar1;
   

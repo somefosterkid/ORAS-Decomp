@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" void sub_main_00168DCC(s32 a0);
+extern "C" void sub_main_00168DCC(void *a0);
 
 #endif
