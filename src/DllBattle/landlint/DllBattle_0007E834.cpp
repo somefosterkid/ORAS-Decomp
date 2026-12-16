@@ -1,5 +1,7 @@
 //! DllBattle:0x0007E834 sub_DllBattle_0007E834
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00000E08.h"
+#include "DllBattle/sub_DllBattle_0005D48C.h"
 #include "DllBattle/Unk_sub_DllBattle_0007E834_temp_r4.h"
 #include "DllBattle/Unk_sub_DllBattle_0007E834_Arg1.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,8 +9,8 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattle_00000E08(...);
-extern "C" s32 sub_DllBattle_0005D48C(...);
+
+
 
 
 extern "C" void sub_DllBattle_0007E834(s32 arg0, Unk_sub_DllBattle_0007E834_Arg1 *arg1) {
