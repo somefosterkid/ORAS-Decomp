@@ -10,7 +10,7 @@ class Unk_main_vtable_005DB100 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u32 m_4;  // +0x4, 1 fn
+    u32 m_4;  // +0x4, 2 fn
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

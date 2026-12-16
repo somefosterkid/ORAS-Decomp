@@ -35,13 +35,16 @@ public:
     u32 m_c0;  // +0xc0, 2 fn
     s16 m_c4;  // +0xc4, 1 fn
     u8 unk_C6[0x2];
-    u32 m_c8;  // +0xc8, 1 fn
-    u32 m_cc;  // +0xcc, 1 fn
+    u32 m_c8;  // +0xc8, 2 fn
+    u32 m_cc;  // +0xcc, 2 fn
     u32 m_d0;  // +0xd0, 1 fn
     u32 m_d4;  // +0xd4, 1 fn
     u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn
-    u8 unk_E0[0x10];
+    f32 m_e0;  // +0xe0, 2 fn
+    f32 m_e4;  // +0xe4, 2 fn
+    f32 m_e8;  // +0xe8, 2 fn
+    u8 unk_EC[0x4];
     u8 m_f0;  // +0xf0, 2 fn
     u8 m_f1;  // +0xf1, 3 fn
     u8 m_f2;  // +0xf2, 2 fn

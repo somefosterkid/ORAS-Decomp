@@ -16,6 +16,7 @@ public:
     void* m_c;
     u8 m_pad10[0x14];
     Unk_Deletable* m_24;
+    u8 unk_28[0x4];  // typeinfer: object size from the allocation sites
 };
 
 #endif

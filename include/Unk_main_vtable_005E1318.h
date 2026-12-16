@@ -155,6 +155,7 @@ public:
     u32 m_unk1D8;  // +0x1D8
     u8 m_pad1DC[0x18];  // +0x1DC
     u32 m_unk1F4;  // +0x1F4
+    u8 unk_1F8[0x38ec];  // typeinfer: highest offset the code touches
 };
 
 #endif

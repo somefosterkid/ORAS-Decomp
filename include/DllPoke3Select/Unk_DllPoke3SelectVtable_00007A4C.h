@@ -33,7 +33,9 @@ public:
     u8 m_ec;  // +0xec, 1 fn
     u8 unk_ED[0x3b];
     u8 m_128;  // +0x128, 1 fn
-    u8 unk_129[0x13];
+    u8 unk_129[0xb];
+    u32 m_134;  // typeinfer: +0x134, 1 fn
+    u32 m_138;  // typeinfer: +0x138, 1 fn
     u32 m_13c;  // +0x13c, 1 fn
 };
 

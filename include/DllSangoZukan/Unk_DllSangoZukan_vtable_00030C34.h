@@ -35,7 +35,22 @@ public:
     u8 unk_20[0x1c];
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
-    u8 unk_44[0x50];
+    u32 m_44;  // typeinfer: +0x44, 1 fn
+    u32 m_48;  // typeinfer: +0x48, 1 fn
+    u32 m_4c;  // typeinfer: +0x4c, 1 fn
+    u32 m_50;  // typeinfer: +0x50, 1 fn
+    u32 m_54;  // typeinfer: +0x54, 1 fn
+    u32 m_58;  // typeinfer: +0x58, 1 fn
+    u32 m_5c;  // typeinfer: +0x5c, 1 fn
+    u32 m_60;  // typeinfer: +0x60, 1 fn
+    u32 m_64;  // typeinfer: +0x64, 1 fn
+    u32 m_68;  // typeinfer: +0x68, 1 fn
+    u8 unk_6C[0x14];
+    u32 m_80;  // typeinfer: +0x80, 1 fn
+    u32 m_84;  // typeinfer: +0x84, 1 fn
+    u32 m_88;  // typeinfer: +0x88, 1 fn
+    u32 m_8c;  // typeinfer: +0x8c, 1 fn
+    u32 m_90;  // typeinfer: +0x90, 1 fn
     u8 m_94;  // +0x94, 2 fn
 };
 

@@ -91,7 +91,7 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 4 fn

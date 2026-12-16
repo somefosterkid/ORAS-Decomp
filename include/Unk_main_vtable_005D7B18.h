@@ -18,6 +18,7 @@ struct Unk_main_vtable_005D7B18 {
 
     u8 unk_4[0x1c];
     void* m_20;   // +0x20 [ldr]
+    u8 unk_24[0x2cc];  // typeinfer: object size from the allocation sites
 };
 
 #endif

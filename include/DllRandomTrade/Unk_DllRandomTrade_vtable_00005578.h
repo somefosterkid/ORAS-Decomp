@@ -34,7 +34,10 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2e];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -42,13 +45,15 @@ public:
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
     Unk_DllRandomTrade_vtable_00005578_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
-    u8 unk_78[0x1008];
+    u8 unk_78[0x3d];
+    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_B6[0xfca];
     u32 m_1080;  // +0x1080, 1 fn
     u8 unk_1084[0x10];
     Unk_DllRandomTrade_vtable_00005578_Poly *m_1094;  // +0x1094, 3 fn, slots called 0x4
     u32 m_1098;  // +0x1098, 2 fn
     u32 m_109c;  // +0x109c, 1 fn
-    u8 unk_10A0[0x4];
+    u32 m_10a0;  // +0x10a0, 1 fn
     Unk_DllRandomTrade_vtable_00005578_Poly *m_10a4;  // +0x10a4, 4 fn, slots called 0x4
     u32 m_10a8;  // +0x10a8, 1 fn
     u8 unk_10AC[0xa8];

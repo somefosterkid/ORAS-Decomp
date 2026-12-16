@@ -12,6 +12,7 @@ public:
     virtual ~Unk_DllField_vtable_00107818();
     u8 m_unk18[8];
     Unk_Deletable* m_owned;
+    u8 unk_24[0x18];  // typeinfer: highest offset the code touches
 };
 
 #endif

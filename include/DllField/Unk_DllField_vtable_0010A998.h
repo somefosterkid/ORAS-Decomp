@@ -21,8 +21,10 @@ public:
     u8 unk_4[0xbc];
     Unk_DllField_vtable_0010A998_Poly *m_c0;  // +0xc0, 4 fn, slots called 0x4
     u8 unk_C4[0x18];
-    u32 m_dc;  // +0xdc, 1 fn
-    u8 unk_E0[0x20];
+    u32 m_dc;  // +0xdc, 2 fn
+    u32 m_e0;  // +0xe0, 2 fn
+    u32 m_e4;  // +0xe4, 2 fn
+    u8 unk_E8[0x18];
     void * m_100;  // +0x100, 1 fn
     u8 unk_104[0x8];
     u32 m_10c;  // +0x10c, 1 fn

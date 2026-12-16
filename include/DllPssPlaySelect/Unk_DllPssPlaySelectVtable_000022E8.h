@@ -15,10 +15,14 @@ struct Unk_DllPssPlaySelect_State {
 class Unk_DllPssPlaySelectVtable_000022E8 : public Unk_DllPssPlaySelectVtable_00002314 {
 public:
     virtual ~Unk_DllPssPlaySelectVtable_000022E8();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf2() {}
     virtual void vf3() {}
     virtual void vf5() {}
     Unk_DllPssPlaySelect_State* m_24;
+    u8 unk_24[0x4];  // typeinfer: highest offset the code touches
 };
 
 #endif

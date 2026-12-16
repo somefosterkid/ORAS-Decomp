@@ -27,9 +27,9 @@ public:
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x7];
     u8 m_2b;  // +0x2b, 2 fn
-    f32 m_2c;  // +0x2c, 1 fn
-    f32 m_30;  // +0x30, 1 fn
-    f32 m_34;  // +0x34, 1 fn
+    u32 m_2c;  // +0x2c, 2 fn
+    u32 m_30;  // +0x30, 2 fn
+    u32 m_34;  // +0x34, 2 fn
 };
 
 // 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent

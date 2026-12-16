@@ -11,13 +11,22 @@ public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0xe0];
+    u8 unk_8[0x14];
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u8 unk_28[0xc0];
     u16 m_e8;  // +0xe8, 1 fn
     u8 unk_EA[0x2];
-    f32 m_ec;  // +0xec, 1 fn
-    u8 unk_F0[0x4];
-    f32 m_f4;  // +0xf4, 1 fn
-    u8 unk_F8[0x18];
+    u32 m_ec;  // +0xec, 1 fn
+    u32 m_f0;  // +0xf0, 1 fn
+    u32 m_f4;  // +0xf4, 1 fn
+    u32 m_f8;  // +0xf8, 1 fn
+    u32 m_fc;  // +0xfc, 1 fn
+    u32 m_100;  // +0x100, 1 fn
+    u32 m_104;  // +0x104, 1 fn
+    u32 m_108;  // +0x108, 1 fn
+    u32 m_10c;  // +0x10c, 1 fn
     u32 m_110;  // +0x110, 1 fn
     u8 unk_114[0x4];
     f32 m_118;  // +0x118, 1 fn

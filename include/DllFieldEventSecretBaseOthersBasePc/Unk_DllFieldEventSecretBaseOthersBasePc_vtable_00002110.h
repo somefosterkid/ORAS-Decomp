@@ -32,6 +32,8 @@ public:
     virtual void vf4();
     virtual u32 vf5();
     virtual u32 vf6();
+    virtual void vf7_();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8_();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 
     u8 m_flag20;   // +0x20: nonzero = already finished (read first in the update slot)
     u8 unk_21[3];

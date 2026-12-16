@@ -10,8 +10,9 @@ class Unk_main_vtable_005DECCC {
 public:
     virtual ~Unk_main_vtable_005DECCC();  // slots 0,1
     u8 unk_4[0x14];
-    void * m_18;  // +0x18, 1 fn
+    void * m_18;  // +0x18, 2 fn
+    u32 m_1c;  // +0x1c, 1 fn
 };
 
-// 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent
 #endif

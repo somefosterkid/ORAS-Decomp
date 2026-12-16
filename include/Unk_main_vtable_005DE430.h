@@ -10,6 +10,17 @@ public:
 
     // data members, from how the class's functions use this (tools/fields.py)
     u32 field_4;  // +0x4, a guess: from 2 functions
+    u8 m_8;  // typeinfer: +0x8, 1 fn
+    u8 unk_9[0x3];
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u32 m_14;  // typeinfer: +0x14, 1 fn
+    u32 m_18;  // typeinfer: +0x18, 1 fn
+    u32 m_1c;  // typeinfer: +0x1c, 1 fn
+    u32 m_20;  // typeinfer: +0x20, 1 fn
+    u8 m_24;  // typeinfer: +0x24, 1 fn
+    u8 m_25;  // typeinfer: +0x25, 1 fn
+    u8 m_26;  // typeinfer: +0x26, 1 fn
 };
 
 #endif

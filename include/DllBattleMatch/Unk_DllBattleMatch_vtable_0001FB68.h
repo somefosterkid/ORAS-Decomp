@@ -31,7 +31,9 @@ public:
     u8 m_3c;  // +0x3c, 2 fn
     u8 unk_3D[0xb];
     u8 m_48;  // +0x48, 2 fn
-    u8 unk_49[0x17];
+    u8 unk_49[0xf];
+    u32 m_58;  // +0x58, 2 fn
+    u32 m_5c;  // +0x5c, 2 fn
     Unk_DllBattleMatch_vtable_0001FB68_Poly *m_60;  // +0x60, 3 fn, slots called 0x4
 };
 

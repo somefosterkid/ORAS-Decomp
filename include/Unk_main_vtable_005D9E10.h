@@ -30,7 +30,9 @@ public:
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1, u32 a2);  // slot 15 (parameters: lower bound from code)
     virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
-    u8 unk_4[0x18];
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x10];
     u32 m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x2];
     u8 m_22;  // +0x22, 1 fn
@@ -46,9 +48,13 @@ public:
     Unk_main_vtable_005D9E10_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
     u8 unk_78[0xc];
     u32 m_84;  // +0x84, 1 fn
-    u8 unk_88[0xc4];
-    u32 m_14c;  // +0x14c, 1 fn
-    u8 unk_150[0x8];
+    u8 unk_88[0xb8];
+    u32 m_140;  // +0x140, 1 fn
+    u32 m_144;  // +0x144, 1 fn
+    u8 unk_148[0x4];
+    u32 m_14c;  // +0x14c, 2 fn
+    u32 m_150;  // +0x150, 1 fn
+    u8 unk_154[0x4];
     u32 m_158;  // +0x158, 1 fn
     u8 m_15c;  // +0x15c, 1 fn
 };

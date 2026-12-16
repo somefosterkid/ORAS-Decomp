@@ -49,8 +49,8 @@ public:
     Unk_DllStatus_vtable_000113BC_Poly *m_74;  // +0x74, 2 fn, slots called 0x4
     Unk_DllStatus_vtable_000113BC_Poly *m_78;  // +0x78, 2 fn, slots called 0x8
     u8 unk_7C[0x4];
-    u32 m_80;  // +0x80, 1 fn
-    u32 m_84;  // +0x84, 1 fn
+    u32 m_80;  // +0x80, 2 fn
+    u32 m_84;  // +0x84, 2 fn
     u8 unk_88[0x8];
     u32 m_90;  // +0x90, 1 fn
 };

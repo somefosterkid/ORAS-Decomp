@@ -8,6 +8,7 @@
 // a family sibling's class, its functions matched with this class's values).
 struct Unk_main_vtable_005DF728 : Unk_main_vtable_005DF66C {
     virtual ~Unk_main_vtable_005DF728();
+    u8 unk_1C[0x14];  // typeinfer: highest offset the code touches
 };
 
 #endif

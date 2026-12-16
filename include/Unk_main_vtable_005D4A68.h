@@ -44,11 +44,11 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
-    Unk_main_vtable_005D4A68_Poly *m_4;  // +0x4, 4 fn, slots called 0x3c,0x44
-    u32 m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
+    Unk_main_vtable_005D4A68_Poly *m_4;  // +0x4, 5 fn, slots called 0x3c,0x44
+    u32 m_8;  // +0x8, 3 fn
+    u32 m_c;  // +0xc, 3 fn
+    u32 m_10;  // +0x10, 2 fn
+    u32 m_14;  // +0x14, 2 fn
     u32 m_18;  // +0x18, 3 fn
 };
 

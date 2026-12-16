@@ -44,6 +44,7 @@ struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf5();
+    u8 unk_2C[0x24];  // typeinfer: object size from the allocation sites
 };
 
 #endif

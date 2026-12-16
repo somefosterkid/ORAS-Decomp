@@ -17,8 +17,8 @@ class Unk_main_vtable_005DB45C {
 public:
     virtual ~Unk_main_vtable_005DB45C();  // slots 0,1
     u8 unk_4[0x4];
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0x4];
+    void * m_8;  // +0x8, 2 fn
+    u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x4];
     Unk_main_vtable_005DB45C_Poly *m_18;  // +0x18, 2 fn, slots called 0xc

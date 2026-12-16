@@ -26,7 +26,8 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    u8 unk_4[0x3c];
+    u8 unk_4[0x38];
+    u32 m_3c;  // +0x3c, 1 fn
     Unk_main_vtable_005D6FCC_Poly *m_40;  // +0x40, 3 fn, slots called 0x4
 };
 

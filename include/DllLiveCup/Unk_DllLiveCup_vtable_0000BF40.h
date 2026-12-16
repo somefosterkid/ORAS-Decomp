@@ -23,7 +23,7 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     void * m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
+    u32 m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 2 fn
     void * m_10;  // +0x10, 3 fn
     void * m_14;  // +0x14, 2 fn

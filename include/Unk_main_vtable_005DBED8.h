@@ -17,6 +17,18 @@ struct Unk_main_vtable_005DBED8 {
     virtual void vf4();
     virtual void vf5(u32 a1, u32 a2);
     virtual void vf6(Unk_Buf16* out, u32 a2);
+    virtual void vf7(u32 a1);  // slot 7 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf9();  // slot 9 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf10();  // slot 10 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf11();  // slot 11 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf12();  // slot 12 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf13();  // slot 13 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf14();  // slot 14 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf15(u32 a1);  // slot 15 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf16(u32 a1);  // slot 16 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf17(u32 a1, u32 a2);  // slot 17 (typeinfer: vtable of 18 slots in the binary)
+    u8 unk_4[0x1c];  // typeinfer: highest offset the code touches
 };
 
 void sub_00166440(Unk_Buf16* out);

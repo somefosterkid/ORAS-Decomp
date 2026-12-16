@@ -79,6 +79,7 @@ public:
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E1940_Slot m_slots78[14];
+    u8 unk_9E0[0x14];  // typeinfer: highest offset the code touches
 };
 
 void sub_0038B600(void* p, void* obj, u32 a);

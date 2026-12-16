@@ -22,10 +22,10 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
-    Unk_DllTitle_vtable_0001F0C8_Poly *m_4;  // +0x4, 1 fn, slots called 0xc
-    u32 m_8;  // +0x8, 1 fn
+    Unk_DllTitle_vtable_0001F0C8_Poly *m_4;  // +0x4, 2 fn, slots called 0xc
+    u32 m_8;  // +0x8, 2 fn
     void * m_c;  // +0xc, 2 fn
-    u8 unk_10[0x4];
+    u32 m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
     u8 unk_18[0x18];
     u32 m_30;  // +0x30, 1 fn

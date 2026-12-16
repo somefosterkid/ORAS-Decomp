@@ -37,6 +37,9 @@ struct Unk_DllTownmap_vtable_0000F488 : Unk_DllTownmap_vtable_0000F638 {
     virtual bool vf2();  // makes the worker
     virtual bool vf3(void* ctx);
     virtual void vf5();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     void* m_heap;
     Unk_DllTownmap_vtable_0000F168* m_worker24;
     float m_f28;

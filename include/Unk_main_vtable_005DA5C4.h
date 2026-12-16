@@ -18,8 +18,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     Unk_main_vtable_005DA5C4_Poly *m_4;  // +0x4, 7 fn, slots called 0x4
-    Unk_main_vtable_005DA5C4_Poly *m_8;  // +0x8, 6 fn, slots called 0x4
-    Unk_main_vtable_005DA5C4_Poly *m_c;  // +0xc, 6 fn, slots called 0x4
+    Unk_main_vtable_005DA5C4_Poly *m_8;  // +0x8, 7 fn, slots called 0x4
+    Unk_main_vtable_005DA5C4_Poly *m_c;  // +0xc, 7 fn, slots called 0x4
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent

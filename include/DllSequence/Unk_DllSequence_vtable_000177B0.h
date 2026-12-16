@@ -22,7 +22,10 @@ public:
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 3 fn
-    u8 unk_10[0x1c];
+    u8 unk_10[0xc];
+    u32 m_1c;  // +0x1c, 2 fn
+    u32 m_20;  // +0x20, 2 fn
+    u8 unk_24[0x8];
     u32 m_2c;  // +0x2c, 2 fn
     u32 m_30;  // +0x30, 2 fn
     u32 m_34;  // +0x34, 2 fn

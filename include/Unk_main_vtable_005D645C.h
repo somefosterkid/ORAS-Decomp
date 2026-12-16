@@ -11,7 +11,8 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    u8 unk_4[0x24];
+    u32 m_4;  // +0x4, 2 fn
+    u8 unk_8[0x20];
     u32 m_28;  // +0x28, 1 fn
 };
 

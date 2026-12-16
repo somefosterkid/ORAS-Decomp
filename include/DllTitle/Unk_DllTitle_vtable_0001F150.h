@@ -14,6 +14,10 @@ public:
     virtual bool vf4(u32 a1, u32 a2);
     virtual bool vf5(u32 a1, u32 a2);
     virtual void vf6();
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 11 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 11 slots in the binary)
+    virtual void vf9();  // slot 9 (typeinfer: vtable of 11 slots in the binary)
+    virtual void vf10();  // slot 10 (typeinfer: vtable of 11 slots in the binary)
 
 
     u32 field_4;

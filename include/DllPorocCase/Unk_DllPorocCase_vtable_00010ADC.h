@@ -38,7 +38,10 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2e];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // +0x5c, 1 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -65,9 +68,9 @@ public:
     u8 unk_B8[0x8];
     Unk_DllPorocCase_vtable_00010ADC_Poly *m_c0;  // +0xc0, 2 fn, slots called 0x4,0x8
     u8 unk_C4[0xc];
-    u32 m_d0;  // +0xd0, 2 fn
-    u32 m_d4;  // +0xd4, 2 fn
-    u32 m_d8;  // +0xd8, 1 fn
+    u32 m_d0;  // +0xd0, 4 fn
+    u32 m_d4;  // +0xd4, 4 fn
+    u32 m_d8;  // +0xd8, 3 fn
     s16 m_dc;  // +0xdc, 1 fn
     u8 unk_DE[0x3e];
     u8 m_11c;  // +0x11c, 2 fn
@@ -80,7 +83,28 @@ public:
     u32 m_130;  // +0x130, 2 fn
     u32 m_134;  // +0x134, 2 fn
     u32 m_138;  // +0x138, 2 fn
+    u8 unk_13C[0x1c];
+    u32 m_158;  // +0x158, 1 fn
+    void * m_15c;  // +0x15c, 1 fn
+    u8 unk_160[0x8];
+    u32 m_168;  // +0x168, 1 fn
+    u32 m_16c;  // +0x16c, 1 fn
+    u8 unk_170[0x20];
+    Unk_DllPorocCase_vtable_00010ADC_Poly *m_190;  // +0x190, 1 fn, slots called 0x8
+    u8 unk_194[0xc];
+    u32 m_1a0;  // +0x1a0, 2 fn
+    u32 m_1a4;  // +0x1a4, 2 fn
+    u32 m_1a8;  // +0x1a8, 2 fn
+    u8 unk_1AC[0x41];
+    u8 m_1ed;  // +0x1ed, 1 fn
+    u8 unk_1EE[0x2];
+    u8 m_1f0;  // +0x1f0, 1 fn
+    u8 unk_1F1[0x3f];
+    void * m_230;  // +0x230, 1 fn
+    void * m_234;  // +0x234, 1 fn
+    u8 unk_238[0x28];
+    Unk_DllPorocCase_vtable_00010ADC_Poly *m_260;  // +0x260, 1 fn, slots called 0x4
 };
 
-// 32-bit layout: at least 0x13c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x264 bytes (highest member seen); allocation sites disagree or are absent
 #endif

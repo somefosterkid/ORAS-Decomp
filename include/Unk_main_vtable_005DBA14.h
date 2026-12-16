@@ -28,10 +28,11 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 5 fn
-    u8 unk_C[0x8];
-    u32 m_14;  // +0x14, 2 fn
+    u8 unk_C[0x4];
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0x4];
     Unk_main_vtable_005DBA14_Poly *m_20;  // +0x20, 1 fn, slots called 0xc
@@ -41,8 +42,8 @@ public:
     u32 m_38;  // +0x38, 2 fn
     u32 m_3c;  // +0x3c, 2 fn
     f32 m_40;  // +0x40, 2 fn
-    f32 m_44;  // +0x44, 1 fn
-    u32 m_48;  // +0x48, 1 fn
+    f32 m_44;  // +0x44, 2 fn
+    u32 m_48;  // +0x48, 2 fn
     u32 m_4c;  // +0x4c, 2 fn
     u32 m_50;  // +0x50, 1 fn
     void * m_54;  // +0x54, 5 fn
@@ -50,8 +51,8 @@ public:
     u8 m_59;  // +0x59, 2 fn
     u8 unk_5A[0x6];
     Unk_main_vtable_005DBA14_Poly *m_60;  // +0x60, 2 fn, slots called 0xc
-    u32 m_64;  // +0x64, 4 fn
-    u32 m_68;  // +0x68, 2 fn
+    u32 m_64;  // +0x64, 5 fn
+    u32 m_68;  // +0x68, 4 fn
     f32 m_6c;  // +0x6c, 1 fn
     Unk_main_vtable_005DBA14_Poly *m_70;  // +0x70, 1 fn, slots called 0xc
     u32 m_74;  // +0x74, 1 fn

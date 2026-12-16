@@ -14,8 +14,8 @@ struct Unk_main_vtable_005D5618_Poly {
 class Unk_main_vtable_005D5618 {
 public:
     virtual ~Unk_main_vtable_005D5618();  // slots 0,1
-    u8 unk_4[0x4];
-    Unk_main_vtable_005D5618_Poly *m_8;  // +0x8, 1 fn, slots called 0x4
+    void * m_4;  // +0x4, 1 fn
+    Unk_main_vtable_005D5618_Poly *m_8;  // +0x8, 2 fn, slots called 0x4
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

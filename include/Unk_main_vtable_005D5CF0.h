@@ -48,8 +48,8 @@ public:
     virtual void vf32(u32 a1);  // slot 32 (parameters: lower bound from code)
     virtual void vf33(u32 a1);  // slot 33 (parameters: lower bound from code)
     virtual void vf34();  // slot 34
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 3 fn
+    u32 m_4;  // +0x4, 5 fn
+    u32 m_8;  // +0x8, 4 fn
     u8 unk_C[0x7c];
     u32 m_88;  // +0x88, 2 fn
     u8 unk_8C[0x4];
@@ -90,7 +90,10 @@ public:
     void * m_210;  // +0x210, 1 fn
     u8 unk_214[0x58];
     u8 m_26c;  // +0x26c, 2 fn
-    u8 unk_26D[0xc3];
+    u8 unk_26D[0xb];
+    u32 m_278;  // +0x278, 1 fn
+    u32 m_27c;  // +0x27c, 1 fn
+    u8 unk_280[0xb0];
     u32 m_330;  // +0x330, 1 fn
     u8 unk_334[0xc];
     void * m_340;  // +0x340, 1 fn

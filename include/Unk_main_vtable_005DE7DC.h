@@ -18,7 +18,8 @@ public:
     virtual ~Unk_main_vtable_005DE7DC();  // slots 0,1
     u32 m_4;  // +0x4, 3 fn
     Unk_main_vtable_005DE7DC_Poly *m_8;  // +0x8, 3 fn, slots called 0xc
-    u8 unk_C[0x8];
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 3 fn
     u8 m_1c;  // +0x1c, 1 fn

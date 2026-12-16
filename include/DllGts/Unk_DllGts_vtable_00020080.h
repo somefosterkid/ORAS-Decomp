@@ -13,6 +13,7 @@ public:
 
     void* m_unk_04;
     void* m_08;
+    u8 unk_C[0xd5];  // typeinfer: highest offset the code touches
 };
 
 #endif

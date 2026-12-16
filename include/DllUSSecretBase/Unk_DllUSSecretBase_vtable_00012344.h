@@ -29,10 +29,10 @@ public:
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
-    u16 m_4;  // +0x4, 6 fn
-    u8 unk_6[0x2];
-    u32 m_8;  // +0x8, 80 fn
-    u8 unk_C[0xc];
+    u32 m_4;  // +0x4, 6 fn
+    u32 m_8;  // +0x8, 81 fn
+    f32 m_c;  // +0xc, 1 fn
+    u8 unk_10[0x8];
     u8 m_18;  // +0x18, 2 fn
     u8 unk_19[0x3];
     f32 m_1c;  // +0x1c, 1 fn

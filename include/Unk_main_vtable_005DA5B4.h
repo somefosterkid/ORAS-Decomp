@@ -23,14 +23,17 @@ public:
     u32 m_28;  // typeinfer: +0x28, 1 fn
     u8 unk_2C[0x4];
     void * m_30;  // typeinfer: +0x30, 1 fn
-    u8 unk_34[0x4];
+    u32 m_34;  // typeinfer: +0x34, 1 fn
     u8 m_38;  // typeinfer: +0x38, 1 fn
     u8 unk_39[0x3];
     u32 m_3c;  // typeinfer: +0x3c, 1 fn
     u8 unk_40[0x4];
     u32 m_44;  // typeinfer: +0x44, 2 fn
     u32 m_48;  // typeinfer: +0x48, 2 fn
-    u8 unk_4C[0x10];
+    u8 unk_4C[0x4];
+    u32 m_50;  // typeinfer: +0x50, 1 fn
+    u32 m_54;  // typeinfer: +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // typeinfer: +0x5c, 3 fn
     u32 m_60;  // typeinfer: +0x60, 2 fn
     u32 m_64;  // typeinfer: +0x64, 1 fn

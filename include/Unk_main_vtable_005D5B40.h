@@ -19,7 +19,8 @@ public:
     virtual void vf8();  // slot 8
     u8 unk_4[0x44];
     u32 m_48;  // +0x48, 1 fn
+    u32 m_4c;  // +0x4c, 1 fn
 };
 
-// 32-bit layout: at least 0x4c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x50 bytes (highest member seen); allocation sites disagree or are absent
 #endif

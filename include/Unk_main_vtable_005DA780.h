@@ -12,18 +12,25 @@
 class Unk_main_vtable_005DA780 {
 public:
     virtual ~Unk_main_vtable_005DA780();  // slots 0,1
-    Unk_main_vtable_005DAC48 *m_4;  // +0x4, 5 fn
-    u32 m_8;  // +0x8, 4 fn
-    u8 m_c;  // +0xc, 4 fn
-    u8 unk_D[0x3];
-    u32 m_10;  // +0x10, 2 fn
-    u8 unk_14[0x2c];
+    Unk_main_vtable_005DAC48 *m_4;  // +0x4, 7 fn
+    u32 m_8;  // +0x8, 6 fn
+    u32 m_c;  // +0xc, 6 fn
+    u32 m_10;  // +0x10, 3 fn
+    u8 m_14;  // +0x14, 2 fn
+    u8 unk_15[0x3];
+    u32 m_18;  // +0x18, 2 fn
+    u32 m_1c;  // +0x1c, 2 fn
+    u32 m_20;  // +0x20, 2 fn
+    u8 m_24;  // +0x24, 2 fn
+    u8 unk_25[0x3];
+    u32 m_28;  // +0x28, 2 fn
+    u8 unk_2C[0x14];
     u32 m_40;  // +0x40, 1 fn
     u8 unk_44[0x8];
     void * m_4c;  // +0x4c, 1 fn
     void * m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
+    u32 m_58;  // +0x58, 2 fn
     void * m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
 };

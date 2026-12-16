@@ -28,7 +28,10 @@ public:
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
-    u8 unk_4[0x28];
+    u8 unk_4[0x1c];
+    u32 m_20;  // +0x20, 2 fn
+    u32 m_24;  // +0x24, 2 fn
+    u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 2 fn
     u8 unk_30[0x10];
     Unk_main_vtable_005D47C0 *m_40;  // +0x40, 7 fn, slots called 0x18

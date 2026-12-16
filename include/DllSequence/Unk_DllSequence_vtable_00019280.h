@@ -42,7 +42,9 @@ public:
     Unk_DllSequence_vtable_00019280_Poly *m_5c;  // +0x5c, 3 fn, slots called 0x4
     Unk_DllSequence_vtable_00019280_Poly *m_60;  // +0x60, 3 fn, slots called 0x4
     u32 m_64;  // +0x64, 1 fn
-    u8 unk_68[0xc];
+    u32 m_68;  // +0x68, 1 fn
+    u32 m_6c;  // +0x6c, 1 fn
+    u32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
     u32 m_7c;  // +0x7c, 2 fn

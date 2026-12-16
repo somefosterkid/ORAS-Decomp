@@ -11,6 +11,7 @@ public:
     // data members, from how the class's functions use this (tools/fields.py)
     u8 unk_4[0x10];  // +0x4: nothing seen to use it
     u32 field_14;  // +0x14, a guess: from 2 functions
+    u8 unk_18[0x5c8];  // typeinfer: object size from the allocation sites
 };
 
 #endif

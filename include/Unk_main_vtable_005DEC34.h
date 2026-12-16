@@ -53,8 +53,8 @@ public:
     virtual void vf22(u32 a1);  // slot 22 (parameters: lower bound from code)
     virtual void vf23();  // slot 23
     u8 unk_4[0x14];
-    u32 m_18;  // +0x18, 4 fn
-    u32 m_1c;  // +0x1c, 4 fn
+    u32 m_18;  // +0x18, 5 fn
+    u32 m_1c;  // +0x1c, 5 fn
     Unk_main_vtable_005DEC34_Poly *m_20;  // +0x20, 2 fn, slots called 0x1c,0x20,0x24,0x44
     u8 unk_24[0x28];
     s8 m_4c;  // +0x4c, 4 fn

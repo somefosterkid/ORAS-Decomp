@@ -19,16 +19,16 @@ public:
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     u8 unk_4[0x40];
     u32 m_44;  // +0x44, 2 fn
-    u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 2 fn
-    u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
-    u32 m_5c;  // +0x5c, 2 fn
-    u32 m_60;  // +0x60, 2 fn
-    u32 m_64;  // +0x64, 2 fn
-    u32 m_68;  // +0x68, 2 fn
-    u32 m_6c;  // +0x6c, 2 fn
+    u32 m_48;  // +0x48, 2 fn
+    u32 m_4c;  // +0x4c, 2 fn
+    u32 m_50;  // +0x50, 4 fn
+    u32 m_54;  // +0x54, 4 fn
+    u32 m_58;  // +0x58, 4 fn
+    u32 m_5c;  // +0x5c, 4 fn
+    u32 m_60;  // +0x60, 4 fn
+    u32 m_64;  // +0x64, 4 fn
+    u32 m_68;  // +0x68, 4 fn
+    u32 m_6c;  // +0x6c, 4 fn
 };
 
 // 32-bit layout: at least 0x70 bytes (highest member seen); allocation sites disagree or are absent

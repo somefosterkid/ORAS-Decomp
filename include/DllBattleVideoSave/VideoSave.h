@@ -51,6 +51,9 @@ struct Unk_DllBattleVideoSave_Ctx {
 struct Unk_DllBattleVideoSave_vtable_00003320 : Unk_DllBattleVideoSave_vtable_0000334C {
     Unk_DllBattleVideoSave_vtable_00003320(Unk_DllBattleVideoSave_Ctx* ctx);
     virtual ~Unk_DllBattleVideoSave_vtable_00003320();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     Unk_DllBattleVideoSave_Heap m_heap; // +0x20
     u8 unk_21[0x17];
     Unk_DllBattleVideoSave_Obj* m_obj; // +0x38

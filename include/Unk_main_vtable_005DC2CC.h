@@ -32,8 +32,8 @@ public:
     virtual void vf21();  // slot 21
     u8 unk_4[0x10];
     u32 m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 3 fn
-    u32 m_1c;  // +0x1c, 3 fn
+    u32 m_18;  // +0x18, 4 fn
+    u32 m_1c;  // +0x1c, 4 fn
 };
 
 // 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent

@@ -24,6 +24,7 @@ public:
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x8];
     Unk_DllStatus_vtable_00011288_Poly *m_1c;  // +0x1c, 3 fn, slots called: 0x4
+    u8 unk_20[0x18];  // typeinfer: object size from the allocation sites
 };
 
 // 32-bit build: the object is at least 0x20 bytes (highest member seen).

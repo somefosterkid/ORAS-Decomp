@@ -40,9 +40,9 @@ public:
     virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
     virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
     u8 unk_4[0x1c];
-    u32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0x4];
-    u32 m_28;  // +0x28, 1 fn
+    u32 m_20;  // +0x20, 2 fn
+    u32 m_24;  // +0x24, 2 fn
+    u32 m_28;  // +0x28, 2 fn
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, 2 fn
     u8 unk_34[0x10];

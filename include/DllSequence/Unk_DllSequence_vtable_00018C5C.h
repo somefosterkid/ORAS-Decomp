@@ -22,9 +22,14 @@ public:
     virtual void vf11(f32 f0, f32 f1);  // slot 11 (parameters: lower bound from code)
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 2 fn
-    u8 unk_10[0x24];
-    u32 m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 1 fn
+    u8 unk_10[0x10];
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u8 unk_28[0x4];
+    u32 m_2c;  // +0x2c, 2 fn
+    u32 m_30;  // +0x30, 2 fn
+    u32 m_34;  // +0x34, 2 fn
+    u32 m_38;  // +0x38, 2 fn
 };
 
 // 32-bit layout: at least 0x3c bytes (highest member seen); allocation sites disagree or are absent

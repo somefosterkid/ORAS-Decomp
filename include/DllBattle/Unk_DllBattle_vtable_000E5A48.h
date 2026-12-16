@@ -23,9 +23,10 @@ public:
     u8 unk_C1[0x3];
     u32 m_c4;  // +0xc4, 1 fn
     u32 m_c8;  // +0xc8, 1 fn
-    u8 unk_CC[0x8];
+    u32 m_cc;  // +0xcc, 1 fn
+    u8 unk_D0[0x4];
     u32 m_d4;  // +0xd4, 1 fn
-    u8 unk_D8[0x4];
+    u32 m_d8;  // +0xd8, 1 fn
     u8 m_dc;  // +0xdc, 1 fn
 };
 
