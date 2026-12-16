@@ -7,6 +7,7 @@ _ZN24Unk_main_vtable_005DD490D1Ev = 0x003612E8
 _ZN19Unk_DllField_Owned8D1Ev = 0x003A5E9C
 _Z19f_DllField_0000D918Pvi = DllField:0x0000D920
 _Z12sub_0014E390v = DllField:0x000131A0
+_ZN12FieldViewObjC1EP15FieldViewHandlejjjj = DllField:0x000135C4
 _ZN28Unk_DllField_vtable_0010702C5CheckEv = DllField:0x00013A4C
 _ZN17Unk_DllField_Rec6C1Ev = DllField:0x00015234
 _ZN18Unk_DllField_Rec1CC1Ev = DllField:0x000153D4
