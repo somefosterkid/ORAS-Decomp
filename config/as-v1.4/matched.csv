@@ -15517,6 +15517,9 @@ DllNuts:0x00003384,f_DllNuts_00003384,src/DllNuts/generated/tiny_000.cpp,bd8aef8
 DllNuts:0x00003388,f_DllNuts_00003388,src/DllNuts/generated/tiny_000.cpp,a91c2494640acaa5
 DllNuts:0x000037E4,f_DllNuts_000037E4,src/DllNuts/generated/tiny_000.cpp,854426d8d0da20a3
 DllNuts:0x00004C80,sub_DllNuts_00004C80,src/DllNuts/landlint/DllNuts_00004C80.cpp,b080764b8d3c441e
+DllNuts:0x00004CCC,f_DllNuts_00004CCC,src/DllNuts/unsorted/f_DllNuts_00004CCC.cpp,0e75a4511f7ea869
+DllNuts:0x00004F8C,f_DllNuts_00004F8C,src/DllNuts/unsorted/f_DllNuts_00004F8C.cpp,e7d94d1c30bc313b
+DllNuts:0x000053B4,f_DllNuts_000053B4,src/DllNuts/unsorted/f_DllNuts_000053B4.cpp,e76aa4f4da9265d9
 DllNuts:0x00005E74,f_DllNuts_00005E74,src/DllNuts/generated/tiny_000.cpp,83af7b13800c45b5
 DllNuts:0x00006830,f_DllNuts_00006830,src/DllNuts/unsorted/f_DllNuts_00006830.cpp,4af33a750f597001
 DllNuts:0x00007110,sub_DllNuts_00007110,src/DllNuts/autoport/DllNuts_00007110.cpp,fb125a4b16fb9564
@@ -15601,6 +15604,7 @@ DllPhotoViewer:0x00000ADC,f_DllPhotoViewer_00000ADC,src/DllPhotoViewer/unsorted/
 DllPhotoViewer:0x00000AE4,f_DllPhotoViewer_00000AE4,src/DllPhotoViewer/generated/tiny_000.cpp,27adcc4389ae2c6d
 DllPhotoViewer:0x00000AE8,sub_DllPhotoViewer_00000AE8,src/DllPhotoViewer/autoport/DllPhotoViewer_00000AE8.cpp,7a00db1221e3042e
 DllPhotoViewer:0x00000B50,f_DllPhotoViewer_00000B50,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_00000B50.cpp,33b341adc3a19c84
+DllPhotoViewer:0x00000B6C,Unk_DllPhotoViewer_vtable_000022D8::vf2,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_00000B6C.cpp,2a5b581e73a06888
 DllPhotoViewer:0x00000E80,f_DllPhotoViewer_00000E80,src/DllPhotoViewer/generated/tiny_000.cpp,548726b5fd9aacd3
 DllPhotoViewer:0x00001050,sub_DllPhotoViewer_00001050,src/DllPhotoViewer/autoport/DllPhotoViewer_00001050.cpp,02f91d89e4de7717
 DllPhotoViewer:0x0000142C,f_DllPhotoViewer_0000142C,src/DllPhotoViewer/unsorted/f_DllPhotoViewer_0000142C.cpp,cfde1e539c0cafd1
