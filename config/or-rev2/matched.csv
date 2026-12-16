@@ -3888,6 +3888,7 @@ where,symbol,source,key
 0x003C8BA8,Unk_main_vtable_005DEDC0D0Ev,src/main/unsorted/DeletingDtors.cpp,ba625f64f3d35516
 0x003C8BAC,sub_003C8BAC,src/main/generated/tiny_003.cpp,9515e6b809927e4b
 0x003C9CF0,sub_main_003C9CF0,src/main/autoport/main_003C9A30.cpp,246d1a9b7b4aab56
+0x003C9D40,sub_003C9D40,src/main/Unk_CurveDiv.cpp,6776328d4550d5c4
 0x003CAA00,24Unk_main_vtable_005DEDE0D0Ev,src/main/generated/dtors_000_part_003.cpp,762e0735bc90793e
 0x003CAA3C,24Unk_main_vtable_005DEDE0D1Ev,src/main/generated/dtors_000_part_003.cpp,0e6f4bf261ccdf4f
 0x003CAB1C,sub_003CAB1C,src/main/unsorted/sub_003CAB1C.cpp,55c3075df2998598
