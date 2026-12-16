@@ -258,6 +258,7 @@ where,symbol,source,key
 0x00128768,sub_00128768,src/main/generated/tiny_000.cpp,f3849cac83883edd
 0x0012877C,sub_0012877C,src/main/unsorted/Twins.cpp,a14774cd87233b8e
 0x0012A1D8,sub_0012A1D8,src/main/generated/tiny_000.cpp,1455fd9fd51db26f
+0x0012A1FC,sub_main_0012A1FC,src/main/autoport/main_0012A1FC.cpp,dafd120cbd8054cd
 0x0012A5AC,sub_0012A5AC,src/main/generated/tiny_000.cpp,ff468efd952941dd
 0x0012B2A0,sub_0012B2A0,src/main/generated/tiny_000.cpp,a2ad2bb2a71c4833
 0x0012B724,sub_main_0012B724,src/main/landlint/main_0012B724.cpp,f37ae18cac7a615c
