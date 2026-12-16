@@ -1261,8 +1261,8 @@ code.bin,0012B93C,0012B94C,16,arm,-,,,,,game?,0012BACC,aligned
 code.bin,0012B94C,0012B95C,16,arm,-,,,,,game?,0012BADC,aligned
 code.bin,0012B95C,0012B96C,16,arm,-,,,,,game?,0012BAEC,aligned
 code.bin,0012B96C,0012B9A0,52,arm,-,,,,,game?,0012BAFC,aligned
-code.bin,0012B9A0,0012BB0C,364,arm,-,,,,,game?,0012BB30,aligned
-code.bin,0012BB0C,0012BB5C,8,arm,-,,,,,game?,0012BC9C,differs
+code.bin,0012B9A0,0012BB54,364,arm,-,,,,,game?,0012BB30,differs
+code.bin,0012BB54,0012BB5C,8,arm,-,,,,,game?,0012BC9C,shifted
 code.bin,0012BB5C,0012BBAC,80,arm,-,,,,,game?,0012BCA4,moved
 code.bin,0012BBAC,0012BE2C,640,arm,-,,,,,game?,0012BCF4,moved
 code.bin,0012BE2C,0012BE70,68,arm,-,,,,,game?,0012BF74,moved
@@ -2209,8 +2209,8 @@ code.bin,001608B4,001608DC,40,arm,-,,,,,game?,00160890,moved
 code.bin,001608DC,001608E4,8,arm,-,,,,,game?,001608B8,moved
 code.bin,001608E4,00160904,32,arm,-,,,,,game?,001608C0,moved
 code.bin,00160904,0016092C,40,arm,-,,,,,game?,001608E0,moved
-code.bin,0016092C,001609C4,56,arm,-,,,,,game?,00160908,guess
-code.bin,001609C4,00160A08,68,arm,-,,,,,game?,00160940,guess
+code.bin,0016092C,00160964,56,arm,-,,,,,game?,00160908,guess
+code.bin,00160964,00160A08,68,arm,-,,,,,game?,00160940,moved
 code.bin,00160A08,00160A3C,52,arm,-,,,,,game?,00160984,aligned
 code.bin,00160A3C,00160A54,24,arm,-,,,,,game?,001609B8,aligned
 code.bin,00160A54,00160A64,16,arm,-,,,,,game?,001609D0,aligned
@@ -17927,8 +17927,8 @@ code.bin,00430DF8,00430E1C,36,arm,-,,,,,game?,00431018,moved
 code.bin,00430E1C,00430E48,44,arm,-,,,,,game?,0043103C,moved
 code.bin,00430E48,00430E58,16,arm,-,,,,,game?,00431068,moved
 code.bin,00430E58,00430E7C,36,arm,-,,,,,game?,00431078,moved
-code.bin,00430E7C,00431118,668,arm,-,,,,,game?,0043109C,guess
-code.bin,00431118,00431208,180,arm,-,,,,,game?,00431338,guess
+code.bin,00430E7C,00431154,668,arm,-,,,,,game?,0043109C,guess
+code.bin,00431154,00431208,180,arm,-,,,,,game?,00431338,shifted
 code.bin,00431208,0043129C,148,arm,-,,,,,game?,004313EC,guess
 code.bin,0043129C,0043132C,144,arm,-,,,,,game?,00431480,aligned
 code.bin,0043132C,00431538,524,arm,-,,,,,game?,00431510,aligned

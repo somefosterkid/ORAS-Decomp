@@ -41917,7 +41917,7 @@ code.bin,0012BADC,0012B94C,aligned
 code.bin,0012BAEC,0012B95C,aligned
 code.bin,0012BAFC,0012B96C,aligned
 code.bin,0012BB30,0012B9A0,aligned
-code.bin,0012BC9C,0012BB0C,differs
+code.bin,0012BC9C,0012BB54,shifted
 code.bin,0012BCA4,0012BB5C,moved
 code.bin,0012BCF4,0012BBAC,moved
 code.bin,0012BF74,0012BE2C,moved
@@ -42872,7 +42872,7 @@ code.bin,001608B8,001608DC,moved
 code.bin,001608C0,001608E4,moved
 code.bin,001608E0,00160904,moved
 code.bin,00160908,0016092C,guess
-code.bin,00160940,00160964,guess
+code.bin,00160940,00160964,moved
 code.bin,00160984,00160A08,aligned
 code.bin,001609B8,00160A3C,aligned
 code.bin,001609D0,00160A54,aligned
@@ -58732,7 +58732,7 @@ code.bin,0043103C,00430E24,moved
 code.bin,00431068,00430E50,moved
 code.bin,00431078,00430E60,moved
 code.bin,0043109C,00430E84,guess
-code.bin,00431338,00431120,guess
+code.bin,00431338,0043115C,shifted
 code.bin,004313EC,00431210,guess
 code.bin,00431480,004312A4,aligned
 code.bin,00431510,00431334,aligned
