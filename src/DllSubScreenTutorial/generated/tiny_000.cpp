@@ -1,11 +1,12 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllSubScreenTutorial/Unk_f_DllSubScreenTutorial_00000538_Arg0.h"
 
 //! DllSubScreenTutorial:0x00000538 f_DllSubScreenTutorial_00000538
-u32 f_DllSubScreenTutorial_00000538(u8 *a0)
+u32 f_DllSubScreenTutorial_00000538(Unk_f_DllSubScreenTutorial_00000538_Arg0 *a0)
 {
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 56)) + 36)))(*(u32 *)(a0 + 56));
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0->m_38)[9])(a0->m_38);
     return v0;
 }
 

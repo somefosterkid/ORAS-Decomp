@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! 0x003590AC sub_main_003590AC
 #include "types.h"
+#include "main/Unk_sub_main_003590AC_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -10,13 +11,13 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void sub_main_0034B304(...);
 extern "C" int sub_main_0035A444(...);
-extern "C" void sub_main_003590AC(u8 *param_1,undefined4 param_2,undefined4 param_3)
+extern "C" void sub_main_003590AC(Unk_sub_main_003590AC_Arg0 *param_1, undefined4 param_2, undefined4 param_3)
 {
   int iVar1;
   
   iVar1 = sub_main_0035A444();
-  sub_main_0034B304(*(undefined4 *)(param_1 + 0x78),iVar1,param_3);
-  *(undefined4 *)(*(int *)(param_1 + 0x7c) + iVar1 * 4) = param_3;
+  sub_main_0034B304(param_1->m_78,iVar1,param_3);
+  *(undefined4 *)(param_1->m_7C + iVar1 * 4) = param_3;
   return;
 }
 

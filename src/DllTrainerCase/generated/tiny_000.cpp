@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllTrainerCase/Unk_f_DllTrainerCase_00000738_Arg0.h"
 #include "DllTrainerCase/Unk_f_DllTrainerCase_00000B1C_Arg0.h"
 
 u32 f_DllTrainerCase_00000198(u32, u32, u32);
@@ -10,13 +11,13 @@ u32 f_DllTrainerCase_000001D0(u32);
 u32 f_DllTrainerCase_000006A8();
 
 //! DllTrainerCase:0x00000738 f_DllTrainerCase_00000738
-u32 f_DllTrainerCase_00000738(u8 *a0, u32 a1)
+u32 f_DllTrainerCase_00000738(Unk_f_DllTrainerCase_00000738_Arg0 *a0, u32 a1)
 {
     u32 v0 = f_DllTrainerCase_00000198(a1, (u32)0x10, (u32)0);
     if (v0 != 0) {
         return 1;
     }
-    u32 v1 = f_DllTrainerCase_00003498(*(u32 *)(a0 + 8), a1);
+    u32 v1 = f_DllTrainerCase_00003498(a0->m_8, a1);
     if (v1 != 0) {
         return 0;
     }

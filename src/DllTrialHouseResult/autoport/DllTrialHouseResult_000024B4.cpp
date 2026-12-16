@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllTrialHouseResult:0x000024B4 sub_DllTrialHouseResult_000024B4
 #include "types.h"
+#include "DllTrialHouseResult/Unk_sub_DllTrialHouseResult_000024B4_Arg1.h"
 #include "DllTrialHouseResult/Unk_DllTrialHouseResultVtable_000033A0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -11,13 +12,13 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_DllTrialHouseResult_00000480(...);
 extern "C" undefined4 sub_DllTrialHouseResult_00000488(...);
-extern "C" undefined4 sub_DllTrialHouseResult_000024B4(Unk_DllTrialHouseResultVtable_000033A0 *param_1,u8 *param_2)
+extern "C" undefined4 sub_DllTrialHouseResult_000024B4(Unk_DllTrialHouseResultVtable_000033A0 *param_1, Unk_sub_DllTrialHouseResult_000024B4_Arg1 *param_2)
 {
   undefined4 uVar1;
   Unk_DllTrialHouseResult_Window *pUVar2;
   
   pUVar2 = param_1->m_window24;
-  *(undefined4 *)(pUVar2->unk_0 + 4) = *(undefined4 *)(param_2 + 0x14);
+  *(undefined4 *)(pUVar2->unk_0 + 4) = param_2->m_14;
   uVar1 = sub_DllTrialHouseResult_00000480();
   *(undefined4 *)(pUVar2->unk_0 + 8) = uVar1;
   uVar1 = sub_DllTrialHouseResult_00000488(*(undefined4 *)(pUVar2->unk_0 + 4));

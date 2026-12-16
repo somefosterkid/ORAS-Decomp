@@ -1,5 +1,6 @@
 //! DllEshop:0x00002214 sub_DllEshop_00002214
 #include "types.h"
+#include "DllEshop/Unk_sub_DllEshop_00002214_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -12,21 +13,21 @@ extern "C" int sub_DllEshop_00000480(...);
 extern "C" int sub_DllEshop_00000488(...);
 extern "C" int sub_DllEshop_00000490(...);
 extern "C" int sub_DllEshop_00000498(...);
-extern "C" void sub_DllEshop_00002214(u8 *param_1)
+extern "C" void sub_DllEshop_00002214(Unk_sub_DllEshop_00002214_Arg0 *param_1)
 {
-  sub_DllEshop_00000478(*(undefined4 *)(param_1 + 0x5c),*(undefined4 *)(param_1 + 0x58),0);
-  sub_DllEshop_00000478(*(undefined4 *)(param_1 + 0x5c),*(undefined4 *)(param_1 + 0x58),1);
-  sub_DllEshop_00000480(*(undefined4 *)(param_1 + 0x5c),0);
-  if (*(int *)(param_1 + 0x84) != 0) {
-    sub_DllEshop_00000488(*(int *)(param_1 + 0x84),0);
+  sub_DllEshop_00000478(param_1->m_5C,param_1->m_58,0);
+  sub_DllEshop_00000478(param_1->m_5C,param_1->m_58,1);
+  sub_DllEshop_00000480(param_1->m_5C,0);
+  if (param_1->m_84 != 0) {
+    sub_DllEshop_00000488(param_1->m_84,0);
   }
-  if (*(int *)(param_1 + 0x88) != 0) {
+  if (param_1->m_88 != 0) {
     sub_DllEshop_00000490();
   }
-  if (*(int *)(param_1 + 0x94) != 0) {
+  if (param_1->m_94 != 0) {
     sub_DllEshop_00000498();
   }
-  *(undefined1 *)(param_1 + 0x7c) = 1;
+  param_1->m_7C = 1;
   return;
 }
 

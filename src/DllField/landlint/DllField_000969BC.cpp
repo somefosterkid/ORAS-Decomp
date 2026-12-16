@@ -1,5 +1,6 @@
 //! DllField:0x000969BC sub_DllField_000969BC
 #include "types.h"
+#include "DllField/Unk_sub_DllField_000969BC_Arg0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -9,13 +10,13 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllField_00001048(...);
 extern "C" int sub_DllField_000013E0(...);
 extern "C" int sub_DllField_00003860(...);
-extern "C" void sub_DllField_000969BC(u8 *param_1)
+extern "C" void sub_DllField_000969BC(Unk_sub_DllField_000969BC_Arg0 *param_1)
 {
   int iVar1;
   
   sub_DllField_00001048();
   sub_DllField_000013E0();
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = param_1->m_4;
   if (*(int **)(iVar1 + 4) != (int *)0x0) {
     (**(code **)(**(int **)(iVar1 + 4) + 8))(*(int **)(iVar1 + 4));
     *(undefined4 *)(iVar1 + 4) = 0;

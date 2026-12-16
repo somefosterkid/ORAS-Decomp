@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllRandomTrade:0x000034F4 sub_DllRandomTrade_000034F4
 #include "types.h"
+#include "DllRandomTrade/Unk_sub_DllRandomTrade_000034F4_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -10,14 +11,14 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllRandomTrade_00000788(...);
 extern "C" int sub_DllRandomTrade_000007A0(...);
-extern "C" undefined4 sub_DllRandomTrade_000034F4(u8 *param_1,undefined4 param_2)
+extern "C" undefined4 sub_DllRandomTrade_000034F4(Unk_sub_DllRandomTrade_000034F4_Arg0 *param_1, undefined4 param_2)
 {
   int iVar1;
   undefined4 uVar2;
   
   iVar1 = sub_DllRandomTrade_00000788
-                    (*(undefined4 *)(*(int *)(param_1 + 4) + 0x5c),1,
-                     *(undefined4 *)(*(int *)(param_1 + 4) + 0x80));
+                    (param_1->m_4->m_5C,1,
+                     param_1->m_4->m_80);
   if ((iVar1 == 0) || (iVar1 = sub_DllRandomTrade_000007A0(param_2), iVar1 == 0)) {
     uVar2 = 1;
   }

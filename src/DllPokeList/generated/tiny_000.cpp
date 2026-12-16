@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPokeList/Unk_f_DllPokeList_0000F9EC_Arg0.h"
 
 u32 f_DllPokeList_00000184();
 u32 f_DllPokeList_000003CC(u8 *, u32, u32);
@@ -142,18 +143,18 @@ void f_DllPokeList_0000EBBC()
 }
 
 //! DllPokeList:0x0000F9EC f_DllPokeList_0000F9EC
-u32 f_DllPokeList_0000F9EC(u8 *a0)
+u32 f_DllPokeList_0000F9EC(Unk_f_DllPokeList_0000F9EC_Arg0 *a0)
 {
-    *(u32 *)(a0 + 136) = 0;
-    f_DllPokeList_000008A4(a0);
-    u32 v2 = f_DllPokeList_000008AC(a0);
+    a0->m_88 = 0;
+    f_DllPokeList_000008A4((u8 *)a0);
+    u32 v2 = f_DllPokeList_000008AC((u8 *)a0);
     if (v2 == 0) {
         return v2;
     }
-    if (*(u32 *)(a0 + 136) == 0) {
-        *(u32 *)(a0 + 136) = 1;
+    if (a0->m_88 == 0) {
+        a0->m_88 = 1;
     }
-    return (*(u32 *)(a0 + 136) == 0 ? 1 : *(u32 *)(a0 + 136));
+    return (a0->m_88 == 0 ? 1 : a0->m_88);
 }
 
 //! DllPokeList:0x0000FA38 f_DllPokeList_0000FA38

@@ -1,6 +1,12 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBattleVideoSave/Unk_f_DllBattleVideoSave_00001108_Arg0.h"
+#include "DllBattleVideoSave/Unk_f_DllBattleVideoSave_00001860_Arg0.h"
+#include "DllBattleVideoSave/Unk_f_DllBattleVideoSave_00001870_Arg0.h"
+#include "DllBattleVideoSave/Unk_f_DllBattleVideoSave_0000196C_Arg0.h"
+#include "DllBattleVideoSave/Unk_f_DllBattleVideoSave_0000197C_Arg0.h"
+#include "DllBattleVideoSave/Unk_f_DllBattleVideoSave_00001A3C_Arg0.h"
 
 u32 f_DllBattleVideoSave_00000190();
 u32 f_DllBattleVideoSave_00000E5C();
@@ -25,9 +31,9 @@ void f_DllBattleVideoSave_00000E58()
 }
 
 //! DllBattleVideoSave:0x00001108 f_DllBattleVideoSave_00001108
-void f_DllBattleVideoSave_00001108(u8 *a0)
+void f_DllBattleVideoSave_00001108(Unk_f_DllBattleVideoSave_00001108_Arg0 *a0)
 {
-    f_DllBattleVideoSave_00001110(*(u32 *)(a0 + 56));
+    f_DllBattleVideoSave_00001110(a0->m_38);
 }
 
 //! DllBattleVideoSave:0x000016B8 f_DllBattleVideoSave_000016B8
@@ -36,33 +42,33 @@ void f_DllBattleVideoSave_000016B8()
 }
 
 //! DllBattleVideoSave:0x00001860 f_DllBattleVideoSave_00001860
-void f_DllBattleVideoSave_00001860(u8 *a0)
+void f_DllBattleVideoSave_00001860(Unk_f_DllBattleVideoSave_00001860_Arg0 *a0)
 {
-    f_DllBattleVideoSave_00001200(*(u32 *)(a0 + 56), (u32)1, (u32)2);
+    f_DllBattleVideoSave_00001200(a0->m_38, (u32)1, (u32)2);
 }
 
 //! DllBattleVideoSave:0x00001870 f_DllBattleVideoSave_00001870
-void f_DllBattleVideoSave_00001870(u8 *a0)
+void f_DllBattleVideoSave_00001870(Unk_f_DllBattleVideoSave_00001870_Arg0 *a0)
 {
-    f_DllBattleVideoSave_00001200(*(u32 *)(a0 + 56), (u32)4, (u32)1);
+    f_DllBattleVideoSave_00001200(a0->m_38, (u32)4, (u32)1);
 }
 
 //! DllBattleVideoSave:0x0000196C f_DllBattleVideoSave_0000196C
-void f_DllBattleVideoSave_0000196C(u8 *a0)
+void f_DllBattleVideoSave_0000196C(Unk_f_DllBattleVideoSave_0000196C_Arg0 *a0)
 {
-    f_DllBattleVideoSave_00001200(*(u32 *)(a0 + 56), (u32)2, (u32)0);
+    f_DllBattleVideoSave_00001200(a0->m_38, (u32)2, (u32)0);
 }
 
 //! DllBattleVideoSave:0x0000197C f_DllBattleVideoSave_0000197C
-void f_DllBattleVideoSave_0000197C(u8 *a0)
+void f_DllBattleVideoSave_0000197C(Unk_f_DllBattleVideoSave_0000197C_Arg0 *a0)
 {
-    f_DllBattleVideoSave_00001200(*(u32 *)(a0 + 56), (u32)0xB, (u32)2);
+    f_DllBattleVideoSave_00001200(a0->m_38, (u32)0xB, (u32)2);
 }
 
 //! DllBattleVideoSave:0x00001A3C f_DllBattleVideoSave_00001A3C
-void f_DllBattleVideoSave_00001A3C(u8 *a0)
+void f_DllBattleVideoSave_00001A3C(Unk_f_DllBattleVideoSave_00001A3C_Arg0 *a0)
 {
-    f_DllBattleVideoSave_00001200(*(u32 *)(a0 + 56), (u32)0xA, (u32)2);
+    f_DllBattleVideoSave_00001200(a0->m_38, (u32)0xA, (u32)2);
 }
 
 //! DllBattleVideoSave:0x00001E64 f_DllBattleVideoSave_00001E64

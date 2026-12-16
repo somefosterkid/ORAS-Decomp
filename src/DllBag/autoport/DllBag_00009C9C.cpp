@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllBag:0x00009C9C sub_DllBag_00009C9C
 #include "types.h"
+#include "DllBag/Unk_sub_DllBag_00009C9C_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -13,13 +14,13 @@ extern "C" undefined4 sub_DllBag_00000470(...);
 extern "C" undefined4 sub_DllBag_000005B8(...);
 extern "C" int sub_DllBag_000005C0(...);
 extern "C" int sub_DllBag_000006F0(...);
-extern "C" void sub_DllBag_00009C9C(u8 *param_1,undefined4 param_2,undefined4 param_3)
+extern "C" void sub_DllBag_00009C9C(Unk_sub_DllBag_00009C9C_Arg0 *param_1, undefined4 param_2, undefined4 param_3)
 {
   undefined4 uVar1;
   undefined4 uVar2;
   int iVar3;
   
-  sub_DllBag_00000358(0x1a,param_2,*(undefined4 *)(*(int *)(param_1 + 8) + 0x2c),0,0);
+  sub_DllBag_00000358(0x1a,param_2,param_1->m_8->m_2C,0,0);
   uVar1 = sub_DllBag_000005B8(param_3);
   uVar2 = sub_DllBag_00000470(param_3);
   iVar3 = sub_DllBag_000006F0(uVar2,uVar1);

@@ -1,5 +1,6 @@
 //! 0x004822CC sub_main_004822CC
 #include "types.h"
+#include "main/Unk_sub_main_004822CC_Arg1.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -8,9 +9,9 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_main_004822CC(undefined4 param_1,u8 *param_2)
+extern "C" void sub_main_004822CC(undefined4 param_1, Unk_sub_main_004822CC_Arg1 *param_2)
 {
-  *(float *)(param_2 + 0x10) = *(float *)(param_2 + 0x10) + *(float *)(param_2 + 0xc);
+  param_2->m_10 = param_2->m_10 + param_2->m_C;
   return;
 }
 
