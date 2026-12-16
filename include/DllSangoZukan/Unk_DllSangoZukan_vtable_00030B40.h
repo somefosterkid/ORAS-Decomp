@@ -8,9 +8,28 @@
 // address of a table at +0x250E into the shared context). Slot 8 (0x8520) is the init, slot 4 (0x6A90)
 // the list update (scroll count in m_196c, current in m_196e), slot 0/1 the destructors (0x94C4/0x9488).
 
+struct Unk_ZukanCtx1C {  // ctx +0x1C: only a word at +0x50 is read
+    u8 unk_00[0x50];
+    u32 m_50;
+};
+struct Unk_ZukanCtx30 {  // ctx +0x30: only a word at +0x20 is read
+    u8 unk_00[0x20];
+    u32 m_20;
+};
+struct Unk_ZukanCtx34 {  // ctx +0x34: a table of words at +0xC indexed by the byte at +0xE0
+    u8 unk_00[0xC];
+    u32 m_slots[53];
+    u8 m_e0;
+};
 struct Unk_DllSangoZukan_Context {   // +0x18: shared screen context (+0x1C and +0x34 sub-objects, +0xBD4.. words)
-    u8 unk_00[8];
+    u32 m_0;  // +0x0
+    u8 unk_04[4];
     void* m_host;  // +0x8
+    u8 unk_0c[0x10];
+    Unk_ZukanCtx1C* m_1c;  // +0x1C
+    u8 unk_20[0x10];
+    Unk_ZukanCtx30* m_30;  // +0x30
+    Unk_ZukanCtx34* m_34;  // +0x34
 };
 struct Unk_ZukanObj284 {  // +0x284: only the target and its float are read
     u8 unk_00[0x18];
@@ -22,12 +41,12 @@ struct Unk_ZukanObj44 {  // +0x44: only a flag byte is read
     u8 unk_00[0xb7];
     u8 m_b7;
 };
-struct Unk_ZukanPlayer {  // +0x1990: only slot 5 is called here
+struct Unk_ZukanPlayer {  // +0x1990: only slots 4 and 5 are called here
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a);
     virtual void vf5(void* host, u32 a);
 };
 struct Unk_DllSangoZukan_Cursor {   // +0x21C: 0x14 bytes
@@ -96,7 +115,7 @@ public:
     void* m_unk40;
     Unk_ZukanObj44* m_unk44;
     u32 m_48;  // +0x48: width from 2 function(s)
-    u8 unk_4C[0x4];
+    u32 m_4c;  // +0x4C: step state
     u32 m_50;  // +0x50: width from 3 function(s)
     u32 m_54;  // +0x54: width from 1 function(s)
     u32 m_58;  // +0x58: width from 1 function(s)
@@ -141,7 +160,9 @@ public:
     u8 unk_1970[0x1990 - 0x1970];
     Unk_ZukanPlayer* m_1990;
     void* m_1994;
-    u8 unk_1998[0x19A0 - 0x1998];
+    u8 m_1998;
+    u8 unk_1999[3];
+    void* m_199c;
     Unk_DllSangoZukan_ListObj* m_list;         // +0x19A0
     u16 m_19a4;
     u16 m_19a6;
