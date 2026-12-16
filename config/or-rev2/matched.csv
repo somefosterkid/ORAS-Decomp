@@ -2187,6 +2187,7 @@ where,symbol,source,key
 0x002ACC5C,sub_002ACC5C,src/main/generated/family_000.cpp,db25a8a40496c340
 0x002AD000,Unk_main_vtable_005DAAB8D2Ev,src/main/unsorted/Structors.cpp,193a7e66a3701db0
 0x002AD0D4,sub_main_002AD0D4,src/main/autoport/main_002AD0D4.cpp,3b19a55ae65097e2
+0x002AD154,sub_main_002AD154,src/main/autoport/main_002AD154.cpp,e8f0bda563f9892b
 0x002AD194,sub_main_002AD194,src/main/autoport/main_002AD194.cpp,28a678903008496e
 0x002AD214,sub_main_002AD214,src/main/autoport/main_002AD214.cpp,08fc8640291491ba
 0x002AD254,sub_main_002AD254,src/main/autoport/main_002AD254.cpp,e7e5600f848f6930
