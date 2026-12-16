@@ -8728,6 +8728,7 @@ where,symbol,source,key
 0x0055CB40,sub_0055CB40,src/main/unsorted/sub_0055CB40.cpp,769f09be2231508e
 0x0055D6F0,sub_0055D6F0,src/main/unsorted/sub_0055D6F0.cpp,083ffce1fea44b21
 0x0055E3C4,sub_0055E3C4,src/main/unsorted/sub_0055E3C4.cpp,849a4eb599ee3886
+0x0055E7D4,sub_main_0055E7D4,src/main/autoport/main_0055E7D4.cpp,0af31dd774679a9a
 0x0055F010,sub_0055F010,src/main/unsorted/sub_0055F010.cpp,7dc2833bbdaa450d
 0x00560180,sub_00560180,src/main/unsorted/sub_00560180.cpp,623b4c97a97ca2db
 0x00560CA4,sub_00560CA4,src/main/unsorted/sub_00560CA4.cpp,fdc1549addaeeebe
