@@ -8,3 +8,7 @@ _Z12sub_004D2D6CP24Unk_main_vtable_005DE8D4 = code.bin:0x004D2D6C
 _Z12sub_004D2E1CP24Unk_main_vtable_005DE8D4 = code.bin:0x004D2E1C
 _Z12sub_004D3024P24Unk_main_vtable_005DE8D4j = code.bin:0x004D3024
 _Z12sub_004D3078P24Unk_main_vtable_005DE8D4 = code.bin:0x004D3078
+_ZNK13Unk_DrawOwner5GetIdEv = code.bin:0x004DC020
+_ZNK13Unk_DrawOwner9GetFlag58Ev = code.bin:0x004DC968
+_ZNK13Unk_DrawOwner11GetSlotMaskEj = code.bin:0x004DC98C
+_Z17DrawCodeGetHandlePvj = code.bin:0x004E3B04

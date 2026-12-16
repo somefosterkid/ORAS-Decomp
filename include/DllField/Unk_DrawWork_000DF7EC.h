@@ -4,12 +4,15 @@
 #include "types.h"
 
 struct Unk_DrawWork_000DF7EC {
-    u8 pad_00[0x08];
+    void *field_00;
+    struct Unk_DrawOwner *field_04;
     u8 codeId_08;
     u8 flag_09;
     u8 pad_0A[0x12];
-    u32 field_1C;
-    u32 field_20;
+    struct Unk_DrawStep {
+        u32 m_step;
+        void *m_obj;
+    } field_1C;
 };
 
 #endif

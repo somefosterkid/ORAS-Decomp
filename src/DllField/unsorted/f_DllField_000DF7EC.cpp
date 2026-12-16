@@ -7,7 +7,7 @@
 void* f_DllField_000DF7EC(void* self, Unk_DrawWork_000DF7EC* work) {
     work->codeId_08 = 4;
     work->flag_09 = 0;
-    work->field_1C = 0;
-    work->field_20 = 0;
+    work->field_1C.m_step = 0;
+    work->field_1C.m_obj = 0;
     return self;
 }
