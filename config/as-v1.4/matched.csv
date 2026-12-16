@@ -11450,6 +11450,7 @@ DllBattle:0x000C711C,sub_DllBattle_000C711C,src/DllBattle/landlint/DllBattle_000
 DllBattle:0x000C7484,f_DllBattle_000C7484,src/DllBattle/Btl_A0648e.cpp,b44cf5c23f3d144d
 DllBattle:0x000C74BC,sub_DllBattle_000C74BC,src/DllBattle/landlint/DllBattle_000C74BC.cpp,920eef28e9600ba1
 DllBattle:0x000C7538,f_DllBattle_000C7538,src/DllBattle/Btl_A0648m.cpp,6472af5ef83e1d89
+DllBattle:0x000C7584,sub_DllBattle_000C7584,src/DllBattle/Btl_C7584.cpp,f39c2592f5e164b4
 DllBattle:0x000C787C,f_DllBattle_000C787C,src/DllBattle/Btl_A0648o.cpp,7e4b79ee85549800
 DllBattle:0x000C79B0,f_DllBattle_000C79B0,src/DllBattle/unsorted/BattleKeyHooks.cpp,00acde963fcc2e9c
 DllBattle:0x000C79EC,f_DllBattle_000C79EC,src/DllBattle/Btl_A0648j.cpp,a05c5ca354718b07
