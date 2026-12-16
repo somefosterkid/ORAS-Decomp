@@ -100,11 +100,11 @@ typedef s64 M2C_UNK64;
 
 //! DllBattle:0x000C150C sub_DllBattle_000C150C
 extern "C" void sub_DllBattle_000C150C(s32 arg0, void * arg1, s32 arg2) {
-    u8 *temp_r0;
+    Unk_DllBattle_Ret00058C4C *temp_r0;
     u16 temp_r0_2;
 
     if ((sub_DllBattle_00071668(2) == arg2) && !(sub_DllBattle_00071668(0x23) & 0xFF)) {
-        temp_r0 = (u8 *)(sub_DllBattle_00058C4C(arg1, arg2));
+        temp_r0 = sub_DllBattle_00058C4C(arg1, arg2);
         if (sub_DllBattle_0005BCEC(temp_r0, 2) != 0) {
             sub_DllBattle_0006B618(0x23, 0x1F);
             return;
