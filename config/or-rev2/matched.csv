@@ -6414,6 +6414,7 @@ where,symbol,source,key
 0x0048C3C0,_ZN24Unk_main_vtable_005E1488D0Ev,src/main/landlint/main_0048C3C0.cpp,9ff0f573d37dcfad
 0x0048C3FC,_ZN24Unk_main_vtable_005E1488D1Ev,src/main/ctorgen/main_0048C3FC.cpp,98cf9b54fb6fc2dd
 0x0048C788,sub_main_0048C788,src/main/landlint/main_0048C788.cpp,d19c33a77e09ee7d
+0x0048CC8C,_ZN24Unk_main_vtable_005E1498D1Ev,src/main/Unk_main_vtable_005E1498.cpp,56388b73489d2fb2
 0x0048D100,sub_main_0048D100,src/main/autoport/main_0048CEFC.cpp,38f8607e9119b818
 0x0048D848,sub_0048D848,src/main/generated/tiny_004.cpp,09150d395ab97b44
 0x0048D85C,sub_main_0048D85C,src/main/autoport/main_0048D658.cpp,fbf27bc6674dcf1b
@@ -6541,6 +6542,7 @@ where,symbol,source,key
 0x00494D70,sub_00494D70,src/main/unsorted/sub_00494D70.cpp,805143cdb4516d78
 0x00494D78,sub_00494D78,src/main/generated/tiny_004.cpp,11fb183faa692040
 0x00494D7C,sub_00494D7C,src/main/generated/tiny_004.cpp,aea50a76451c61f4
+0x00495904,_ZN24Unk_main_vtable_005E1930D0Ev,src/main/Unk_main_vtable_005E1930.cpp,2159a9b433bb1eb6
 0x00495A54,sub_00495A54,src/main/unsorted/sub_00495A54.cpp,57194fd2cc0fd510
 0x00495BF8,sub_main_00495BF8,src/main/autoport/main_004959F4.cpp,6a12725680a7506b
 0x00495D30,sub_00495D30,src/main/generated/tiny_004.cpp,d4bf005687907cf9
@@ -16478,6 +16480,7 @@ DllKawaigari:0x00043FD8,f_DllKawaigari_00043FD8,src/DllKawaigari/generated/tiny_
 DllKawaigariArrange:0x00000964,f_DllKawaigariArrange_00000964,src/DllKawaigariArrange/generated/twins_000.cpp,39cd60a0db7dd51d
 DllKawaigariArrange:0x00001708,sub_DllKawaigariArrange_00001708,src/DllKawaigariArrange/landlint/DllKawaigariArrange_00001708.cpp,1af8fbbe6077f12b
 DllKawaigariArrange:0x00003384,sub_DllKawaigariArrange_00003384,src/DllKawaigariArrange/autoport/DllKawaigariArrange_00003384.cpp,f71776efc994b6cf
+DllKawaigariArrange:0x00004F78,f_DllKawaigariArrange_00004F78,src/DllKawaigariArrange/unsorted/f_DllKawaigariArrange_00004F78.cpp,f78f945780b8f13e
 DllKawaigariArrange:0x00005060,f_DllKawaigariArrange_00005060,src/DllKawaigariArrange/generated/tiny_000.cpp,93c23ede432f3014
 DllKawaigariArrange:0x0000774C,f_DllKawaigariArrange_0000774C,src/DllKawaigariArrange/unsorted/f_DllKawaigariArrange_0000774C.cpp,7e8da985b8daeadc
 DllKawaigariArrange:0x00007754,_ZN39Unk_DllKawaigariArrange_vtable_000086BC3vf4Ev,src/DllKawaigariArrange/unsorted/Unk_DllKawaigariArrange_vtable_000086BC.cpp,2eca62d27ceee498
