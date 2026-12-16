@@ -8,6 +8,7 @@ class Unk_Contest12C {
     u8 m_38;
     u8 m_39;
 public:
+    u32 f_DllContest_00012C34();
     u32 f_DllContest_00012C18();
 };
 

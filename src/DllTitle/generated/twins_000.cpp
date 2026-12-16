@@ -3,10 +3,7 @@
 #include "types.h"
 
 u32 f_DllTitle_000005E8(u32);
-struct Unk_00016A9C {
-    Unk_00016A9C* f_DllTitle_00015D50();
-    void f_DllTitle_000002D0();
-};
+#include "DllTitle/Unk_00016A9C.h"
 
 //! DllTitle:0x00017430 f_DllTitle_00017430
 u32 f_DllTitle_00017430(u32 a0)

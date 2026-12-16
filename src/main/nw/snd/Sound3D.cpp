@@ -10,82 +10,37 @@ namespace snd {
 // MemorySoundArchive, FxReverb, SoundActor} (0x0032AF20..0x0032EDB4).
 // Field and method names follow NintendoWare Sound conventions; offsets are the game's.
 
-struct Sound3DParam {
-    u8 m_pad0[0x18];
-    u32 m_18;
-    u32 m_1C;
-    u32 m_20;
-    f32 m_panRange; // +0x24: default 0.5f
-    u8 m_28;        // +0x28: default 1
-    u8 m_29;        // +0x29: default 0
+}}
+#include "main/Sound3DParam.h"
+namespace nw {namespace snd {
 
-    void Reset();
-};
+}}
+#include "main/Sound3DActorParam.h"
+namespace nw {namespace snd {
 
-struct Sound3DActorParam {
-    u32 m_00;
-    u32 m_04;
-    u32 m_08;
-    u8 m_0C; // +0x0C: default 0x2F
-    u8 m_0D; // +0x0D: default 0
+}}
+#include "main/SoundStartable.h"
+namespace nw {namespace snd {
 
-    void Reset();
-};
+}}
+#include "main/DataSlotTable.h"
+namespace nw {namespace snd {
 
-struct SoundStartable {
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual u32 StartSoundImpl(void* handle, u32 soundId, u32 a, void* startInfo); // +0x08
+}}
+#include "main/SoundDataManager.h"
+namespace nw {namespace snd {
 
-    u8 StartSound(void* handle, u32 soundId, void* startInfo);
-};
+}}
+#include "main/MemorySoundArchive.h"
+namespace nw {namespace snd {
 
-struct DataSlotTable {
-    u32 m_00;
-    void* m_slots[1]; // +0x04
-};
+}}
+#include "main/FxReverb.h"
+namespace nw {namespace snd {
 
-struct SoundDataManager {
-    u8 m_pad0[0x218];
-    DataSlotTable* m_table; // +0x218
-
-    void* SwapSlot(u32 idx, void* val);
-};
-
-struct MemorySoundArchive {
-    u8 m_pad0[0x14];
-    u32 m_14;
-    u32 m_18;
-    u32 m_1C;
-
-    void Clear();
-};
-
-struct FxReverb {
-    u8 m_pad0[0x30];
-    void* m_buf; // +0x30
-    u32 m_size;  // +0x34
-
-    bool SetBuffer(void* buf, u32 size);
-};
-
-struct SoundChannel {
-    u8 m_pad0[0x14];
-    u32 m_14; // +0x14
-    u8 m_pad18[0x38];
-    u32 m_50; // +0x50
-    u8 m_pad54[0x40];
-    u8 m_94;  // +0x94
-    u8 m_pad95[4];
-    u8 m_99;  // +0x99
-    u8 m_pad9A[0x2A];
-    f32 m_vol; // +0xC4
-
-    void SetFlag99And50(u8 flag, u32 val);
-    void SetFlag94();
-    void ClearField14();
-    void SetVolumeClamped(f32 vol);
-};
+}}
+#include "main/SoundChannel.h"
+namespace nw {namespace snd {
 
 //! 0x0032AF20 _ZN2nw3snd12Sound3DParam5ResetEv
 void Sound3DParam::Reset() {

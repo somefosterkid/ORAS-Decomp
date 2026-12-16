@@ -7,52 +7,21 @@ extern "C" void sub_00139DA4(void* ptr);
 namespace netapp {
 namespace ir {
 
-struct IrSessionHolder {
-    u32 m_00;
-    void* m_session; // +0x04
-};
+}}
+#include "main/IrSessionHolder.h"
+namespace netapp {namespace ir {
 
 // Reversed from netapp::ir::{AutoIrConnect, IrConnectOnly} (0x0043A460..0x0043A96C).
 // Field and method names are guesses; offsets are the game's.
-struct IrConnectBase {
-    u8 m_pad0[9];
-    u8 m_disconnecting;        // +0x09
-    u8 m_padA[0x0A];
-    void* m_sendBuf;           // +0x14
-    u32 m_sendSize;            // +0x18
-    u8 m_pad1C[8];
-    IrSessionHolder* m_holder; // +0x24
-    void* m_listener;          // +0x28
-    void* m_extraListener;     // +0x2C
-
-    bool IsNotConnected() const;
-    void SetListener(void* listener);
-    bool SetSendData(void* buf, u32 size);
-    bool Cancel();
-    void* GetListener() const;
-    bool IsNotConnectedAlt() const;
-    void SetExtraListener(void* listener);
-};
+}}
+#include "main/IrConnectBase.h"
+namespace netapp {namespace ir {
 
 // Reversed from netapp::ir::IrConnectRunner (0x0043A970..0x0043AF48, vtable 0x005E0314).
 // Field and method names are guesses; offsets are the game's.
-struct IrConnectRunner {
-    u8 m_pad0[4];
-    u8 m_state;         // +0x04 (5 = sending, 6 = ready, 7 = syncing, 8 = closing)
-    u8 m_pad5;
-    u16 m_syncNo;       // +0x06
-    u8 m_flag08;        // +0x08
-    u8 m_pad9[0x0B];
-    void* m_sendPtr;    // +0x14
-    u32 m_sendSize;     // +0x18
-    u8 m_pad1C[0x0C];
-    void* m_netGame;    // +0x28
-
-    bool StartSend(void* ptr, u32 size, u8 flag, u16 syncNo);
-    bool Close();
-    bool StartTimingSync(u16 syncNo);
-    bool ForceClose();
-};
+}}
+#include "main/IrConnectRunner.h"
+namespace netapp {namespace ir {
 
 //! 0x0043A4DC _ZNK6netapp2ir13IrConnectBase14IsNotConnectedEv
 bool IrConnectBase::IsNotConnected() const {

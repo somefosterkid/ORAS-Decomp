@@ -4,12 +4,7 @@
 
 #include "DllContest/Unk_ContestSub.h"
 
-class Unk_Contest11E {
-    u8 unk_0[0xc];
-    Unk_ContestSub* m_c;
-public:
-    s32 f_DllContest_00012410(const s16* other);
-};
+#include "DllContest/Unk_Contest11E.h"
 
 // compares the byte at +2 of the object at +0xc with *other
 //! DllContest:0x00012410 f_DllContest_00012410
