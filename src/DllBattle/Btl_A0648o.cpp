@@ -48,7 +48,7 @@ void f_DllBattle_000C22C4(u32 a, Btl_MonCtx* ctx, u32 c) {
 }
 
 //! DllBattle:0x000CA6E4 f_DllBattle_000CA6E4
-void f_DllBattle_000CA6E4(u32 a, u32 b, u32 c) {
+void f_DllBattle_000CA6E4(u32 a, void *b, u32 c) {
     if (f_DllBattle_00071668(4) == c && f_DllBattle_00071668(0x1b) == 1 && sub_DllBattle_0004F7EC(b) == 1) {
         f_DllBattle_00050DC0(0x36, 0x1800);
     }

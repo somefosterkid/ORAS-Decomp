@@ -13,7 +13,7 @@ extern "C" void sub_main_00362248(Unk_sub_main_00362248_Arg0 *param_1, int param
   u32 uVar3;
   
   uVar2 = 0;
-  uVar3 = *(u32 *)(param_1->m_1c + param_2 * 8);
+  uVar3 = param_1->m_1c[param_2].m_0;
   while (uVar2 < param_4) {
       iVar1 = &param_3[uVar2];
       sub_main_00371EB4(uVar3,param_3[uVar2].m_0,iVar1->m_8,

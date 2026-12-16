@@ -24,13 +24,13 @@ void Unk_DllBattle_SlotFxUser::showRatio(u32 slot) {
     f_DllBattle_00056148(et, id, &cur, &max);
     f32 ratio = (f32)cur / max;
     if (ratio > 0.5f) {
-        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, data_DllBattle_000D9528[slot].m_28[i], 1, 1);
+        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, m_f4, data_DllBattle_000D9528[slot].m_28[i], 1, 1);
     } else if (ratio > 0.25f) {
-        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, data_DllBattle_000D9528[slot].m_38[i], 1, 1);
+        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, m_f4, data_DllBattle_000D9528[slot].m_38[i], 1, 1);
     } else if (ratio > 0.0f) {
-        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, data_DllBattle_000D9528[slot].m_48[i], 1, 1);
+        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, m_f4, data_DllBattle_000D9528[slot].m_48[i], 1, 1);
     } else {
-        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, data_DllBattle_000D9528[slot].m_58[i], 1, 1);
+        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, m_f4, data_DllBattle_000D9528[slot].m_58[i], 1, 1);
     }
 }
 
@@ -44,8 +44,8 @@ void Unk_DllBattle_SlotFxUser::applySlot(s32 slot) {
     sub_003654DC(m_4, m_f4, e->m_18, 0);
     sub_003654DC(m_4, m_f4, e->m_1c, 0);
     sub_003654DC(m_4, m_f4, e->m_20, 0);
-    sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, e->m_26, 1, 1);
-    sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, e->m_24, 1, 1);
+    sub_0036531C(m_4, m_f4, e->m_26, 1, 1);
+    sub_0036531C(m_4, m_f4, e->m_24, 1, 1);
     sub_003652A0(m_4, m_f4, e->m_24, 0);
     sub_0036549C(m_4, m_f4, e->m_24, 0);
 }
@@ -62,9 +62,9 @@ void Unk_DllBattle_SlotFxUser::showHp(u32 slot) {
     u32 name = f_DllBattle_0005ADD4(et, id);
     u8 cur, max;
     f_DllBattle_00056148(et, id, &cur, &max);
-    sub_003659F0(m_4, (Unk_KgSlotSet*)m_f4, e->m_c, name);
+    sub_003659F0(m_4, m_f4, e->m_c, name);
     sub_00365720(m_4, (gfl::grp::RenderTargetController*)m_f4, e->m_10, g, 0);
-    setPaneNumber((Unk_KgSlotSet*)m_f4, e->m_14, cur, 2, 1, 1);
-    setPaneNumber((Unk_KgSlotSet*)m_f4, e->m_18, max, 2, 1, 1);
+    setPaneNumber(m_f4, e->m_14, cur, 2, 1, 1);
+    setPaneNumber(m_f4, e->m_18, max, 2, 1, 1);
     sub_00365720(m_4, (gfl::grp::RenderTargetController*)m_f4, e->m_1c, g, 0x4a);
 }

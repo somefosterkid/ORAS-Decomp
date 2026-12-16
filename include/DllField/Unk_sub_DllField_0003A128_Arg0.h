@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllField_0003A128_Arg0 {
-    s32 m_0;
+    void *m_0;
     u8 pad_4[4];
     s16 m_8;
     s8 m_a;

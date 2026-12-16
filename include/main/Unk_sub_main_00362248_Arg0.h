@@ -4,9 +4,15 @@
 
 #include "types.h"
 
+// an 8-byte entry of the m_1c table (sub_main_00362248 reads the first word)
+struct Unk_sub_main_00362248_Elem {
+    u32 m_0;
+    u8 pad_4[4];
+};
+
 struct Unk_sub_main_00362248_Arg0 {
     u8 pad_0[28];
-    s32 m_1c;
+    Unk_sub_main_00362248_Elem *m_1c;
 };
 
 #endif
