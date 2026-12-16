@@ -1,0 +1,34 @@
+// thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLBATTLE_THIS_00037334_H
+#define INCLUDE_UNK_DLLBATTLE_THIS_00037334_H
+
+#include "types.h"
+
+// module DllBattle; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
+//   00037334 00037418
+class Unk_DllBattle_this_00037334 {
+public:
+    void *m_0;  // 2 fn
+    u8 m_4;  // 2 fn
+    u8 unk_5[0x3];
+    void *m_8;  // 2 fn
+    u8 unk_C[0x1a4];
+    f32 m_1B0;  // 1 fn
+    f32 m_1B4;  // 1 fn
+    f32 m_1B8;  // 1 fn
+    u8 unk_1BC[0x4];
+    u32 m_1C0;  // 1 fn
+    u8 unk_1C4[0x20];
+    f32 m_1E4;  // 1 fn
+    f32 m_1E8;  // 1 fn
+    f32 m_1EC;  // 1 fn
+    f32 m_1F0;  // 1 fn
+    f32 m_1F4;  // 1 fn
+    f32 m_1F8;  // 1 fn
+    f32 m_1FC;  // 1 fn
+    u8 m_200;  // 1 fn
+    u8 m_201;  // 1 fn
+};
+
+// 32-bit layout: at least 0x202 bytes (highest member seen); allocation size unknown
+#endif
