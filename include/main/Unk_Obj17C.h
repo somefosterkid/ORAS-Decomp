@@ -1,0 +1,103 @@
+#ifndef INCLUDE_MAIN_UNK_OBJ17C_H
+#define INCLUDE_MAIN_UNK_OBJ17C_H
+
+#include "types.h"
+#include "Unk_Words.h"
+#include "main/Unk_Heap.h"
+#include <new>
+
+// 3x4 float matrix (12 words); the game assigns it through an out-of-line operator= (0x001452B4).
+struct Unk_Mtx34 {
+    u32 w[12];
+    Unk_Mtx34& operator=(const Unk_Mtx34& o);
+};
+
+struct Unk_Bytes4 {
+    u8 a;
+    u8 b[3];
+};
+
+// A 0xD0-byte settings block. Names are guesses; only the offsets are the game's.
+struct Unk_Block0D0 {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    s32 m_C;  // offset (from &m_C) of a heap string, 0 = none
+    u32 m_10;
+    u32 m_14;
+    u32 m_18;
+    u32 m_1C;
+    Unk_Words<4> m_20;
+    Unk_Words<8> m_30;
+    u32 m_50;
+    Unk_Mtx34 m_54;
+    Unk_Mtx34 m_84;
+    Unk_Bytes4 m_B4;
+    Unk_Words<4> m_B8;
+    u32 m_C8;
+    Unk_Bytes4 m_CC;
+
+    char* Name() { return m_C ? reinterpret_cast<char*>(&m_C) + m_C : 0; }
+};
+
+Unk_Block0D0* sub_002EBCD8(Unk_Heap* heap, const char* name);
+
+// Frees the block (and its string) unless released.
+struct Unk_BlockOwner {
+    Unk_Block0D0* m_p;
+    Unk_Heap* m_heap;
+    Unk_BlockOwner(Unk_Block0D0* p, Unk_Heap* heap) : m_p(p), m_heap(heap) {}
+    Unk_Block0D0* Release() {
+        Unk_Block0D0* p = m_p;
+        m_p = 0;
+        return p;
+    }
+    ~Unk_BlockOwner() {
+        if (m_p) {
+            char* name = m_p->Name();
+            if (name) m_heap->Free(name);
+            m_heap->Free(m_p);
+        }
+    }
+};
+
+// Base of the 0x17C-byte object; constructor is sub_002F7D04. Names are guesses.
+struct Unk_Obj17CBase {
+    Unk_Obj17CBase(Unk_Heap* heap, Unk_Block0D0* src, u32 arg);
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual u32 CloneSource(Unk_Heap* heap);  // +0x24
+    u8 m_pad4[4];
+    Unk_Block0D0* m_src;                       // +0x8
+    u8 m_padC[0x13C];
+};
+
+struct Unk_Obj17C : Unk_Obj17CBase {
+    Unk_Obj17C(Unk_Heap* heap, u32 arg, Unk_BlockOwner& owner)
+        : Unk_Obj17CBase(heap, owner.m_p, arg) {
+        Unk_Block0D0* blk = owner.Release();
+        m_copy = 0;
+        m_174 = blk;
+        m_178 = heap;
+        m_170 = 0;
+    }
+    virtual u32 CloneSource(Unk_Heap* heap);
+    Unk_Block0D0* m_copy;                      // +0x148
+    Unk_Words<8> m_14C;
+    u32 m_16C;
+    u32 m_170;
+    Unk_Block0D0* m_174;
+    Unk_Heap* m_178;
+};
+
+
+Unk_Obj17C* Unk_Obj17C_Create(u32 arg, Unk_Heap* heap);
+
+#endif
