@@ -5,7 +5,7 @@
 
 extern void sub_0018014C(void *obj, u32 arg);
 extern void sub_0037432C(void *obj, u32 arg);
-extern void sub_0050B314(u32 mode, void *p);
+#include "proto/sub_0050B314.h"
 
 // owns a sub-object at +8 that is released with sub_0018014C
 class Unk_main_vtable_005DD974 {

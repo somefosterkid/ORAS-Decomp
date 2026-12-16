@@ -1,5 +1,6 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_001235A8.h"
 
 #include "DllPhotoViewer/Unk_DllPhotoViewer_vtable_000022D8.h"
 
@@ -7,7 +8,6 @@ extern void sub_00371478(u32 mode, const float *v);
 extern void sub_00371518(u32 mode, u32 arg);
 extern u32 sub_0012BCA4(u32 id);
 extern void sub_003610B0(void *obj, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-extern void *sub_001235A8(u32 size, void *heap);
 extern Unk_DllPhotoViewer_vtable_000022D8_Poly *sub_001EBE38(void *mem, void *heap);
 extern void sub_001EBD94(Unk_DllPhotoViewer_vtable_000022D8_Poly *p, void *q);
 

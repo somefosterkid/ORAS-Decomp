@@ -1,4 +1,5 @@
 #include "DllField/FieldSmall.h"
+#include "proto/sub_0011F074.h"
 
 int f_DllField_00000330(int a, int b, int c);
 FieldGameSys* f_DllField_00001048();
@@ -362,7 +363,6 @@ extern u32 sub_0047CDB8(void* p);
 extern u32 sub_004EA060(FieldPartE* p);
 extern u32 sub_004D855C(void* p, u32 v);
 extern u32 f_DllField_00097FAC(void* p);
-extern void sub_0011F074(u32 a, u32 b, u32 c);
 
 //! DllField:0x0005C894 f_DllField_0005C894
 u32 f_DllField_0005C894(FieldScriptCtx* ctx, const u32* args)

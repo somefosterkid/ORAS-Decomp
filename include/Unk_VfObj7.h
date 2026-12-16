@@ -15,8 +15,8 @@ struct Unk_VfObj7 {
     virtual int vf7();
 };
 
-void* sub_0012BB30(Unk_VfObj7* o, void* a, int v, int flag);
-void* sub_0012BB30(Unk_VfObj7* o, u32 size, int v, int flag);
+#include "proto/sub_0012BB30.h"
+#include "proto/sub_0012BB30.h"
 void sub_00112118(void* r, void* a, void* b, void* c, int x, int y);
 
 void sub_00123574(void* a, Unk_VfObj7* o);

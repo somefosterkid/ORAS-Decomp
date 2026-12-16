@@ -1,4 +1,5 @@
 #include "Unk_main_vtable_005DEE44.h"
+#include "proto/sub_001235A8.h"
 
 //! code.bin:0x003D13A0 _ZN24Unk_main_vtable_005DEE44D1Ev
 //! code.bin:0x003D12E0 _ZN24Unk_main_vtable_005DEE44D0Ev
@@ -28,7 +29,6 @@ Unk_main_vtable_005DEE44::~Unk_main_vtable_005DEE44() {
 }
 
 void sub_0044CB38(u32 a, u32 b);
-void* sub_001235A8(u32 size, void* heap);
 Unk_main_Deletable* sub_0044B1D0(Unk_main_Deletable* mem);
 Unk_main_Owned24* sub_001ED83C(Unk_main_Owned24* mem, void* heap, Unk_main_Ctx* ctx);
 Unk_main_Sub003B68C0* sub_00465E58(u8* a, void* heap);

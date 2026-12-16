@@ -1,4 +1,5 @@
 #include <new>
+#include "proto/sub_001235A8.h"
 #include "DllPssConfig/Unk_DllPssConfig_vtable_00002400.h"
 
 //! DllPssConfig:0x00001B80 Unk_DllPssConfig_vtable_000023D4D2Ev
@@ -12,7 +13,6 @@ extern void* sub_001120AC(u32 heap, u32 a, u32 b, u32 c, u32 d);
 extern void* sub_0014E380();
 #include "DllPssConfig/Unk_PssRoot.h"
 extern u32 sub_0012BADC();
-extern void* sub_001235A8(u32 size, void* heap);
 
 inline Unk_DllPssConfig_vtable_0000230C::Unk_DllPssConfig_vtable_0000230C(Unk_PssConfig_Source* src)
 {

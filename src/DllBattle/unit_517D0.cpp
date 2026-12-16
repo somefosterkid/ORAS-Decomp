@@ -1,4 +1,5 @@
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
+#include "proto/sub_0011F074.h"
 #include "Unk_DllBattle_vtable_000E57E0.h"
 
 //! DllBattle:0x000768C8 f_DllBattle_000768C8
@@ -80,7 +81,6 @@ void *f_DllBattle_00058C4C(Unk_DllBattle_ObjOwner *o, u32 i) {
     return t->m_objs[i];
 }
 
-extern "C" void sub_0011F074(u32 a, u32 b, u32 c);
 
 //! DllBattle:0x000677E0 f_DllBattle_000677E0
 void f_DllBattle_000677E0(Unk_DllBattle_ByteWriter *w, u16 v) {

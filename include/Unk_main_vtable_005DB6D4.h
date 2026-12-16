@@ -17,7 +17,7 @@ public:
 };
 
 // Release helpers of the handle kinds (code.bin 0x0050B314 and 0x0050B0CC). Names guessed.
-extern void sub_0050B314(u32 count, void** handle);
+#include "proto/sub_0050B314.h"
 extern void sub_0050B0CC(u32 count, void** handle);
 
 #endif

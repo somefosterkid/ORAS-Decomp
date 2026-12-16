@@ -1,6 +1,6 @@
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030B8C.h"
+#include "proto/sub_001235A8.h"
 
-void* sub_001235A8(u32 size, void* heap);
 Unk_DllSangoZukan_vtable_00030B8C_Poly* sub_00112090(void* mem, void* v);
 Unk_DllSangoZukan_vtable_00030B8C_Poly* sub_000179FC(void* mem, Unk_ZukanSetup1C* setup);
 

@@ -46,12 +46,12 @@ public:
 };
 
 // 32-bit layout: at least 0x44 bytes (highest member seen); allocation sites disagree or are absent
-void *sub_001235A8(u32 size, void *heap);
+#include "proto/sub_001235A8.h"
 void sub_003A3498(float a, float b);
 void *sub_0012FA94(void *heap, u32 idx);
 bool sub_003717E0(void *heap, void *obj);
 void sub_00175A58(void *obj);
 void sub_003A4734();
 void f_DllBattle_0007B940(Unk_DllBattle_vtable_000E4E54_Poly *p);
-void f_DllBattle_0007B8AC(Unk_DllBattle_vtable_000E4E54_Poly *p);
+#include "proto/f_DllBattle_0007B8AC.h"
 #endif

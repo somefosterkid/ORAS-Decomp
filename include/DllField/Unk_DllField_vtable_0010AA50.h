@@ -4,7 +4,7 @@
 #include "types.h"
 
 class Unk_DllField_vtable_0010AA50;
-void f_DllField_000708C4(Unk_DllField_vtable_0010AA50 *owner, void **slot);
+#include "proto/f_DllField_000708C4.h"
 
 // Member at +0x8 with a real destructor (code.bin:003A5E9C, empty); layout unknown past 8 bytes.
 struct Unk_DllField_AA50Member08 {
