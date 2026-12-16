@@ -11,8 +11,7 @@
 //   base ...::_DDL_BinaryMessage at +0x0 (Unk_main_vtable_005D7374)
 class Unk_main_vtable_005D5B40 : public Unk_main_vtable_005D7374 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D5B40();  // slots 0,1
     virtual void vf8();  // slot 8
     u8 unk_28[0x20];
     u32 m_48;  // +0x48, 1 fn

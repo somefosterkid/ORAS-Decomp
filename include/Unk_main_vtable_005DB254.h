@@ -9,8 +9,7 @@
 // RTTI: ...::LibManager
 class Unk_main_vtable_005DB254 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DB254();  // slots 0,1
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 1 fn
 };
