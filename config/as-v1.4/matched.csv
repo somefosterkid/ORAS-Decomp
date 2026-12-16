@@ -4893,6 +4893,7 @@ where,symbol,source,key
 0x00435FB8,sub_00435FB8,src/main/generated/tiny_004.cpp,2366d26d702cfa31
 0x00435FBC,sub_00435FBC,src/main/generated/tiny_004.cpp,2d534c28d37a078e
 0x00435FC0,_ZN6netapp35WifiMatchingNexRatingClientListener16OnRatingCompleteEv,src/main/netapp/WifiMatching.cpp,0427e3beb315b908
+0x00435FD0,Unk_main_vtable_005E0178::vf0,src/main/unsorted/Unk_main_vtable_005E0178.cpp,4cc72f77edb3fd93
 0x0043609C,_ZN6netapp12WifiMatching6UpdateEv,src/main/netapp/WifiMatching.cpp,8ce8b3280aa0be22
 0x004377F0,sub_004377F0,src/main/generated/tiny_004.cpp,70e6940c8fbacd3f
 0x00437910,sub_00437910,src/main/unsorted/sub_00437910.cpp,3fadd8e3ffb51e54
