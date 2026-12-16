@@ -5494,6 +5494,7 @@ where,symbol,source,key
 0x0043D2FC,_ZN6netapp3pss16PssActionManager10ClearReadyEv,src/main/netapp/PssProfile.cpp,0f8465e6234ef089
 0x0043D30C,_ZN6netapp3pss16PssActionManager10StopActionEv,src/main/netapp/PssProfile.cpp,a41ee8d6c393cfb4
 0x0043D358,_ZN6netapp3pss16PssActionManager11SetFlagE082Eh,src/main/netapp/PssProfile.cpp,fad376a0049e276c
+0x0043D504,sub_main_0043D504,src/main/autoport/main_0043D504.cpp,a9036c9667fc225a
 0x0043D5C4,_ZN6netapp3pss16PssActionManagerC1Ev,src/main/netapp/PssActionManager.cpp,1cc30bed441dfdbb
 0x0043D620,sub_0043D620,src/main/generated/tiny_004.cpp,7e66424e108e6b31
 0x0043D624,sub_0043D624,src/main/generated/tiny_004.cpp,4b0586e43d84076e
