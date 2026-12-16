@@ -5,8 +5,6 @@
 #include "DllBattleVideoPlayer/Slots.h"
 #include "Unk_main_004EC59C.h"
 void sub_004E6F24(u32, u32, u32);
-extern u16 data_0058C194[3];
-extern u16 data_0058C696[15];
 
 bool Unk_main_ZukanBits::Has(u32 id) const {
     if (m_04 != MAGIC) sub_0011F074(0, 0, 0);
