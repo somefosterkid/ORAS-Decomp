@@ -6,7 +6,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_main_00338A1C(...);
+extern "C" u8 *sub_main_00338A1C(void);
 
 extern s32 data_0062F7BC;
 

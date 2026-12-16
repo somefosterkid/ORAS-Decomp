@@ -87,7 +87,7 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" u8 sub_main_003B5CB8(s32 arg0, u32 arg1, s32 *arg2) {
+extern "C" u8 sub_main_003B5CB8(void *arg0, u32 arg1, s32 *arg2) {
     s32 temp_r0;
 
     if (arg1 >= 3U) {
