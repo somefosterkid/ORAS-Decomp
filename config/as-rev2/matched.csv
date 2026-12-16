@@ -643,6 +643,7 @@ where,symbol,source,key
 0x00179CA8,sub_main_00179CA8,src/main/landlint/main_00179CA8.cpp,8d017a0e50bfc4a3
 0x00179D50,sub_00179D50,src/main/unsorted/sub_00179D50.cpp,53d1d22541e0e9ba
 0x00179D5C,sub_00179D5C,src/main/generated/tiny_000.cpp,f791d680fa097ecd
+0x0017A234,sub_main_0017A234,src/main/autoport/main_0017A234.cpp,b157098030853e28
 0x0017A820,sub_0017A820,src/main/generated/tiny_000.cpp,661bbb358512956b
 0x0017A828,f_main_0017A828,src/main/Misc177E.cpp,adc84500d4c84e7b
 0x0017AC00,sub_0017AC00,src/main/generated/tiny_000.cpp,3ca0f8fd6e0dd527
