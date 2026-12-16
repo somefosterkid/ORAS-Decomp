@@ -1,1 +1,2 @@
 DllPokeList 000035F4
+DllPokeList 0000EC90
