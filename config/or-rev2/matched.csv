@@ -723,6 +723,7 @@ where,symbol,source,key
 0x001822C4,f_main_001822C4,src/main/Misc177E.cpp,dc7f0f27cf3a5815
 0x001822F0,_ZNK8Unk_Lerp5ValueEv,src/main/Misc177E.cpp,86e68faf58d24c28
 0x001823D8,sub_001823D8,src/main/unsorted/Twins.cpp,b9e0ffbaf46b1f10
+0x001823EC,sub_main_001823EC,src/main/autoport/main_001823EC.cpp,69acb01de58732dd
 0x00183F60,sub_00183F60,src/main/generated/fwd_00183F60.cpp,501fecbbe07d50db
 0x00183F68,sub_00183F68,src/main/generated/tiny_000.cpp,629778a6db7d7c2b
 0x0018490C,sub_0018490C,src/main/generated/tiny_000.cpp,fec1ec8ed7be3f15
@@ -3245,6 +3246,7 @@ where,symbol,source,key
 0x0033F23C,sub_main_0033F23C,src/main/landlint/main_0033F23C.cpp,ee30d0834883159c
 0x0033F278,sub_0033F278,src/main/unsorted/sub_0033F278.cpp,5671d40dd9227eb4
 0x0033F280,sub_main_0033F280,src/main/landlint/main_0033F280.cpp,723935f2b85798a0
+0x0033F7CC,sub_main_0033F7CC,src/main/autoport/main_0033F7CC.cpp,75a0567a05f0dc50
 0x0034042C,_ZN24Unk_main_vtable_005DCDCCD0Ev,src/main/Unk_main_vtable_005DCDCC.cpp,c8ed94e38da2f702
 0x00340470,_ZN24Unk_main_vtable_005DCDCCD1Ev,src/main/Unk_main_vtable_005DCDCC.cpp,85a0f0dfd9a290d8
 0x003404B4,sub_003404B4,src/main/generated/tiny_002.cpp,6ee5c0fd01832643
@@ -18837,6 +18839,7 @@ DllSparring:0x000114C0,f_DllSparring_000114C0,src/DllSparring/unsorted/f_DllSpar
 DllSparring:0x000114C8,Unk_DllSparring_vtable_00019188::vf8,src/DllSparring/unsorted/Unk_DllSparring_vtable_00019188.cpp,67e981d5e2d8e3fb
 DllSparring:0x000116F8,sub_DllSparring_000116F8,src/DllSparring/landlint/DllSparring_000116F8.cpp,46185388fce070d8
 DllSparring:0x00011800,sub_DllSparring_00011800,src/DllSparring/autoport/DllSparring_00011800.cpp,0224e4954cbb40e3
+DllSparring:0x000118A4,sub_DllSparring_000118A4,src/DllSparring/autoport/DllSparring_000118A4.cpp,7f2fcea8669c21fd
 DllSparring:0x00011B04,f_DllSparring_00011B04,src/DllSparring/generated/tiny_000.cpp,04a611f94fec1f49
 DllSparring:0x00011B14,f_DllSparring_00011B14,src/DllSparring/unsorted/Twins.cpp,ad40f676705d3068
 DllSparring:0x00012D30,f_DllSparring_00012D30,src/DllSparring/unsorted/f_DllSparring_00012D30.cpp,34448889eda86211
