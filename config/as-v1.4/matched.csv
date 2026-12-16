@@ -6096,6 +6096,7 @@ where,symbol,source,key
 0x00467C40,sub_00467C40,src/main/generated/tiny_004.cpp,cd797005542d6dc5
 0x00467C44,sub_00467C44,src/main/generated/tiny_004.cpp,6eab5ae80a0d294d
 0x00468E08,sub_main_00468E08,src/main/landlint/main_00468E08.cpp,81bc886524314005
+0x00468FA0,sub_main_00468FA0,src/main/m2c/main_00468FA0.cpp,807759827fc8bc10
 0x00468FB0,sub_main_00468FB0,src/main/autoport/main_00468DAC.cpp,f4ffedd27c8ddc03
 0x00469098,sub_00469098,src/main/generated/tiny_004.cpp,fd5590820b5108e2
 0x004690A4,sub_004690A4,src/main/generated/tiny_004.cpp,df5574de28d2e5ca
@@ -10228,6 +10229,7 @@ DllBattle:0x000C6E94,f_DllBattle_000C6E94,src/DllBattle/Btl_A0648c.cpp,8d08ae37b
 DllBattle:0x000C6EC4,f_DllBattle_000C6EC4,src/DllBattle/generated/family_004.cpp,1b53073699ac1cc5
 DllBattle:0x000C6F00,sub_DllBattle_000C6F00,src/DllBattle/m2c/DllBattle_000C6F00.cpp,ff4e79c7e403929f
 DllBattle:0x000C6F70,sub_DllBattle_000C6F70,src/DllBattle/m2c/DllBattle_000C6F70.cpp,6164e119a985a520
+DllBattle:0x000C711C,sub_DllBattle_000C711C,src/DllBattle/m2c/DllBattle_000C711C.cpp,9ab1aa0e29eb0424
 DllBattle:0x000C7484,f_DllBattle_000C7484,src/DllBattle/Btl_A0648e.cpp,b44cf5c23f3d144d
 DllBattle:0x000C7538,f_DllBattle_000C7538,src/DllBattle/Btl_A0648m.cpp,6472af5ef83e1d89
 DllBattle:0x000C787C,f_DllBattle_000C787C,src/DllBattle/Btl_A0648o.cpp,7e4b79ee85549800
@@ -10502,6 +10504,7 @@ DllBattle:0x000CCF58,f_DllBattle_000CCF58,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x000CD034,f_DllBattle_000CD034,src/DllBattle/unsorted/f_DllBattle_000CD034.cpp,488f9dc75d2ca572
 DllBattle:0x000CD2E8,sub_DllBattle_000CD2E8,src/DllBattle/landlint/DllBattle_000CD2E8.cpp,f45dd522fe01258b
 DllBattle:0x000CD3D8,f_DllBattle_000CD3D8,src/DllBattle/generated/tiny_000.cpp,0b19a51ee82d729c
+DllBattle:0x000CD3E8,sub_DllBattle_000CD3E8,src/DllBattle/m2c/DllBattle_000CD3E8.cpp,250528db54d1cbfe
 DllBattle:0x000CD46C,f_DllBattle_000CD46C,src/DllBattle/unsorted/f_DllBattle_000CD46C.cpp,dec70996d2a2a2fc
 DllBattle:0x000CD4F4,sub_DllBattle_000CD4F4,src/DllBattle/landlint/DllBattle_000CD4F4.cpp,ae99fb491f78694c
 DllBattle:0x000CD500,sub_DllBattle_000CD500,src/DllBattle/m2c/DllBattle_000CD500.cpp,7d84e7df3946c7d3
