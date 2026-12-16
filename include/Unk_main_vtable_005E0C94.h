@@ -6,6 +6,10 @@
 
 class Unk_main_vtable_005E0C94 {
 public:
+    virtual void vf2_();  // slot 2 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf3_();  // slot 3 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf4_();  // slot 4 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf5_();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
     Unk_main_vtable_005E0C94();  // a constructor, code.bin:00464A10: it reads nothing but this (ctors.csv)
     virtual void vf0();  // slot 0, code.bin:00464A38
     virtual void vf1();  // slot 1, code.bin:00464A34

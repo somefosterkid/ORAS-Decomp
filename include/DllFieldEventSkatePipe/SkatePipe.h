@@ -71,9 +71,9 @@ struct Unk_DllFieldEventSkatePipe_vtable_000021BC : Unk_DllFieldEventSkatePipe_b
     virtual void vf7();
     virtual int vf8();
     virtual void vf5();  // slot 5 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf6_();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7_();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8_();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     u8 m_30;
 };
 
@@ -83,10 +83,10 @@ struct Unk_DllFieldEventSkatePipe_vtable_000021E8 : Unk_DllFieldEventSkatePipe_b
     virtual int vf6();
     virtual void vf7();
     virtual int vf8();
-    virtual void vf5();  // slot 5 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf5_();  // slot 5 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf6__();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7__();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8__();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     u8 m_30;
     u8 unk_31;
     u16 m_32;

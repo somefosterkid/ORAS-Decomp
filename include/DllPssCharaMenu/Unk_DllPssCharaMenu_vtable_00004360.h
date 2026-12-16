@@ -42,8 +42,8 @@ struct Unk_DllPssCharaMenu_vtable_00004360 : Unk_DllPssCharaMenu_vtable_0000438C
     virtual void vf4();
     virtual u32 vf5();
     virtual void vf6();
-    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7_();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8_();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     u32 m_value20;
     PssCharaMenuWork* m_work;
 };

@@ -10,6 +10,12 @@ class Unk_main_vtable_005D7688 {
 public:
     Unk_main_vtable_005D7688();  // a constructor, code.bin:00224A1C: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005D7688();
+    virtual void vf2_();  // slot 2 (typeinfer: vtable of 8 slots in the binary)
+    virtual void vf3_(u32 a1);  // slot 3 (typeinfer: vtable of 8 slots in the binary)
+    virtual void vf4_();  // slot 4 (typeinfer: vtable of 8 slots in the binary)
+    virtual void vf5_(u32 a1);  // slot 5 (typeinfer: vtable of 8 slots in the binary)
+    virtual void vf6_(u32 a1, u32 a2, u32 a3);  // slot 6 (typeinfer: vtable of 8 slots in the binary)
+    virtual void vf7_();  // slot 7 (typeinfer: vtable of 8 slots in the binary)
     virtual void vf2();  // slot 2, code.bin:001048D6
     virtual void vf3(u32 a1);  // slot 3, code.bin:00269694; the parameters are a guess from its code (types too)
     virtual void vf4();  // slot 4, code.bin:001048D6

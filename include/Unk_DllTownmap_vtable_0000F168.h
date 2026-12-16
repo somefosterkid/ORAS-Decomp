@@ -15,6 +15,13 @@ public:
     virtual void vf5(u32 a1);  // slot 5, DllTownmap:00001210; the parameters are a guess from its code (types too)
     virtual void vf6(u32 a1, f32 f0, f32 f1, f32 f2);  // slot 6, DllTownmap:000017E8; the parameters are a guess from its code (types too)
     virtual ~Unk_DllTownmap_vtable_0000F168();
+    virtual void vf2_();  // slot 2 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf3_(u32 a1, u32 a2);  // slot 3 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf4_();  // slot 4 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf5_(u32 a1);  // slot 5 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf6_(f32 f0, f32 f1, f32 f2);  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 
     // data members, from how the class's functions use this (tools/fields.py)
     void *field_4;  // +0x4, a guess: a pointer, from 10 functions

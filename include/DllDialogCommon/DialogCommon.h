@@ -89,9 +89,9 @@ struct Unk_DllDialogCommon_vtable_0000121C : Unk_DllDialogCommon_vtable_000012AC
     virtual int vf2();
     virtual int vf3();
     virtual void vf5();
-    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
-    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf6_();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7_();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8_();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     void* m_block;
     Unk_DllDialogCommon_vtable_00001208* m_window;
     DialogShared* m_shared;

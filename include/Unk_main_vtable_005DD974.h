@@ -30,9 +30,9 @@ public:
 class Unk_main_vtable_005DD990 {
 public:
     virtual ~Unk_main_vtable_005DD990();
-    virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
-    virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
-    virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf2_();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf3_();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf4_();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
 
     u8 m_unk4[0x48 - 4];
     u32 m_48;

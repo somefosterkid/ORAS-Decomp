@@ -36,9 +36,9 @@ class Unk_DllField_vtable_00106DFC {
 public:
     virtual ~Unk_DllField_vtable_00106DFC();
     virtual void vf5();
-    virtual void vf3();  // slot 3 (typeinfer: vtable of 6 slots in the binary)
-    virtual void vf4();  // slot 4 (typeinfer: vtable of 6 slots in the binary)
-    virtual void vf5();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf3_();  // slot 3 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf4_();  // slot 4 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf5_();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
     void ReleaseOwned()
     {
         m_owned.Reset();

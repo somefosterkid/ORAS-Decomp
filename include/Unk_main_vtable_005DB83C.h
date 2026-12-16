@@ -33,7 +33,7 @@ public:
 class Unk_main_vtable_005DB83C {
 public:
     virtual ~Unk_main_vtable_005DB83C();
-    virtual void vf2();  // slot 2 (typeinfer: vtable of 18 slots in the binary)
+    virtual void vf2_();  // slot 2 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf5();  // slot 5 (typeinfer: vtable of 18 slots in the binary)
