@@ -5263,6 +5263,7 @@ where,symbol,source,key
 0x0041D9F4,sub_main_0041D9F4,src/main/landlint/main_0041D9F4.cpp,dfe1af8df81da1b2
 0x0041DBC4,24Unk_main_vtable_005DF9FCD0Ev,src/main/vtables/Vtable_005DF9EC.cpp,79a069191b2847f5
 0x0041DC0C,24Unk_main_vtable_005DF9FCD1Ev,src/main/vtables/Vtable_005DF9EC.cpp,924c92da264242da
+0x0041DC50,sub_main_0041DC50,src/main/autoport/main_0041DC50.cpp,497b35b789ef7c63
 0x0041DCCC,sub_0041DCCC,src/main/generated/tiny_003.cpp,bc38791671b8471c
 0x0041DCE0,sub_0041DCE0,src/main/generated/tiny_003.cpp,403684d5805da337
 0x0041DCF8,sub_0041DCF8,src/main/generated/tiny_003.cpp,f6365000837af9b3
