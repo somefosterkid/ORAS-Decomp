@@ -38,7 +38,18 @@ struct Unk_main_vtable_005D4B80_Ctx {
     u32 m_handle;
 };
 
+// the context of the two-request calls: handle, the object's offset, the second request
+struct Unk_main_vtable_005D4B80_Ctx2 {
+    u32 m_handle;
+    Unk_main_vtable_005D4B80_Offset m_off;
+    Unk_main_vtable_005D4B80_Req m_req;
+};
+
 class Unk_main_vtable_005D4B80;
+extern "C" void sub_main_001F70F0(Unk_main_vtable_005D4B80_Ctx* a0, u32 a1, unsigned long long a2);
+extern "C" u32 sub_main_001F7350(Unk_main_vtable_005D4B80_Ctx* a0, u32 a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);
+extern "C" u32 sub_main_001F73A4(Unk_main_vtable_005D4B80_Ctx* a0, u32 a1, unsigned long long a2, Unk_main_vtable_005D4B80_Offset a3, u32 a4);
+extern "C" u32 sub_main_001F73F4(Unk_main_vtable_005D4B80_Ctx2* a0, u32 a1, unsigned long long a2, Unk_main_vtable_005D4B80_Req a3);
 extern "C" u32 sub_main_004A7B64(Unk_main_vtable_005D4B80* a0);
 extern "C" void sub_main_001F70C0(Unk_main_vtable_005D4B80_Ctx* a0, unsigned long long a1);
 extern "C" void sub_main_001F751C(Unk_main_vtable_005D4B80_Ctx* a0, u32 a1, unsigned long long a2);
@@ -52,11 +63,11 @@ public:
     virtual void vf1(u32 a1, u32 a2);  // slot 1 (parameters: lower bound from code)
     virtual u32 vf2(const Unk_main_vtable_005D4B80_Req* a1);  // slot 2 (parameters: lower bound from code)
     virtual u32 vf3(const Unk_main_vtable_005D4B80_Req* a1, const Unk_main_vtable_005D4B80_Req* a2);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual u32 vf4(const Unk_main_vtable_005D4B80_Req* a1);  // slot 4 (parameters: lower bound from code)
     virtual u32 vf5(const Unk_main_vtable_005D4B80_Req* a1);  // slot 5: request capped at 0x200
     virtual u32 vf6(const Unk_main_vtable_005D4B80_Req* a1, unsigned long long a2);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
-    virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
+    virtual u32 vf7(const Unk_main_vtable_005D4B80_Req* a1);  // slot 7 (parameters: lower bound from code)
+    virtual u32 vf8(const Unk_main_vtable_005D4B80_Req* a1, const Unk_main_vtable_005D4B80_Req* a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1, u32 a2, u32 a3);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1, u32 a2, u32 a3);  // slot 11 (parameters: lower bound from code)
