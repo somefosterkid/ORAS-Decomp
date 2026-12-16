@@ -10285,6 +10285,7 @@ DllBattle:0x0009D4B4,Holder9D4B45flush,src/DllBattle/unsorted/BattleHolders.cpp,
 DllBattle:0x0009D870,Unk_DllBattle_SlotFxUser::applySlot,src/DllBattle/BtlSlotFx.cpp,e6c8bf456ff387dc
 DllBattle:0x0009E4A0,f_DllBattle_0009E4A0,src/DllBattle/unsorted/f_DllBattle_0009E4A0.cpp,8ca0a1a6fe973cdd
 DllBattle:0x0009E758,Holder9E7585flush,src/DllBattle/unsorted/BattleHolders.cpp,4af48e462533786a
+DllBattle:0x0009EB14,BtlPaneView::setup_row,src/DllBattle/unsorted/BtlPaneView.cpp,628ac6c1a3e12ba8
 DllBattle:0x0009F640,f_DllBattle_0009F640,src/DllBattle/unsorted/f_DllBattle_0009F640.cpp,34e25685bcfebb13
 DllBattle:0x0009FA04,Holder9FA045flush,src/DllBattle/unsorted/BattleHolders.cpp,977ebc231a68c8ce
 DllBattle:0x0009FE58,f_DllBattle_0009FE58,src/DllBattle/generated/tiny_000.cpp,5f248248b19fe959
@@ -14362,6 +14363,7 @@ DllField:0x000562CC,sub_DllField_000562CC,src/DllField/landlint/DllField_000562C
 DllField:0x000564DC,f_DllField_000564DC,src/DllField/field/Field_564DC.cpp,4224951a4e71dbc7
 DllField:0x00056C64,f_DllField_00056C64,src/DllField/generated/tiny_001.cpp,ba1ed7a96a649b3d
 DllField:0x00056E24,f_DllField_00056E24,src/DllField/field/ScriptCmdSmall4.cpp,454760c40e41b9a5
+DllField:0x00056EE8,f_DllField_00056EE8,src/DllField/misc/FieldScriptSwitch.cpp,7b5d6283e3e0638e
 DllField:0x000574D0,f_DllField_000574D0,src/DllField/misc/FieldSmall.cpp,4aa96b4bf6f750bf
 DllField:0x000575D4,f_DllField_000575D4,src/DllField/misc/FieldSmall4.cpp,e60b8d58284e6648
 DllField:0x00057650,f_DllField_00057650,src/DllField/misc/FieldSmall4.cpp,d78ccd419e75cfe9
@@ -14369,6 +14371,7 @@ DllField:0x000576C8,f_DllField_000576C8,src/DllField/unsorted/f_DllField_000576C
 DllField:0x000576E4,sub_DllField_000576E4,src/DllField/landlint/DllField_000576E4.cpp,0cbd07e6bb7fd425
 DllField:0x00057870,f_DllField_00057870,src/DllField/unsorted/f_DllField_00057870.cpp,54dd7ad410d721e6
 DllField:0x00057894,f_DllField_00057894,src/DllField/misc/FieldSmall.cpp,269fdfd9568d5197
+DllField:0x000578E0,f_DllField_000578E0,src/DllField/misc/FieldScriptSwitch.cpp,454ba6ed4a297ef4
 DllField:0x000582D0,f_DllField_000582D0,src/DllField/misc/FieldSmall.cpp,ca32b686238d67f0
 DllField:0x000582EC,f_DllField_000582EC,src/DllField/generated/tiny_001.cpp,5e338cc80e10d494
 DllField:0x00058324,f_DllField_00058324,src/DllField/misc/FieldSmall4.cpp,220fb29cd8eb55ee
@@ -17724,6 +17727,7 @@ DllPorocCase:0x000043E8,f_DllPorocCase_000043E8,src/DllPorocCase/generated/tiny_
 DllPorocCase:0x000045E8,f_DllPorocCase_000045E8,src/DllPorocCase/generated/family_000.cpp,3724c22671a4a7a9
 DllPorocCase:0x000059D8,f_DllPorocCase_000059D8,src/DllPorocCase/generated/tiny_000.cpp,1003a58efe5bd0b4
 DllPorocCase:0x00005BC0,f_DllPorocCase_00005BC0,src/DllPorocCase/generated/tiny_000.cpp,837c9f0bc555292a
+DllPorocCase:0x000081FC,PorocScroll::scroll_to,src/DllPorocCase/PorocScroll.cpp,13d270fc14be4b88
 DllPorocCase:0x000095D0,sub_DllPorocCase_000095D0,src/DllPorocCase/landlint/DllPorocCase_000095D0.cpp,54ce58bfa8429ce9
 DllPorocCase:0x00009B4C,sub_DllPorocCase_00009B4C,src/DllPorocCase/m2c/DllPorocCase_00009B4C.cpp,490956d3b3b6ed41
 DllPorocCase:0x0000A128,f_DllPorocCase_0000A128,src/DllPorocCase/generated/tiny_000.cpp,fe65f5ef0f565fc2
