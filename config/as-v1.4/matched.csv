@@ -9781,6 +9781,7 @@ DllBattle:0x00076270,f_DllBattle_00076270,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x00076784,f_DllBattle_00076784,src/DllBattle/unsorted/f_DllBattle_00076784.cpp,5681be2e469604d3
 DllBattle:0x000768C8,f_DllBattle_000768C8,src/DllBattle/unit_517D0.cpp,f9818d0567c75b9a
 DllBattle:0x00077604,f_DllBattle_00077604,src/DllBattle/unit_517D0.cpp,e8fb00c0dbd004ec
+DllBattle:0x00077A8C,sub_DllBattle_00077A8C,src/DllBattle/autoport/DllBattle_00077A8C.cpp,a3487f67fe3cac59
 DllBattle:0x00077BDC,_ZNK23Unk_DllBattle_PrizeCalc13GetPrizeMoneyEv,src/DllBattle/Unk_DllBattle_PrizeCalc.cpp,6b3e9e43bb18f1fc
 DllBattle:0x00077C40,f_DllBattle_00077C40,src/DllBattle/unsorted/f_DllBattle_00077C40.cpp,715d70946b3081cf
 DllBattle:0x00077D8C,f_DllBattle_00077D8C,src/DllBattle/Unk_DllBattle_Param.cpp,c6dda3938353fad5
