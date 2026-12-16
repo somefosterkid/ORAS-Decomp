@@ -6292,6 +6292,7 @@ where,symbol,source,key
 0x0046C0B0,sub_0046C0B0,src/main/generated/tiny_004.cpp,4c6e43edd29c09af
 0x0046C974,sub_0046C974,src/main/generated/tiny_004.cpp,e6d962de019f122f
 0x0046CD2C,sub_main_0046CD2C,src/main/autoport/main_0046CB28.cpp,189f6bdf4c501526
+0x0046CD68,sub_main_0046CD68,src/main/autoport/main_0046CD68.cpp,8feb738eba1eec23
 0x0046CE44,sub_main_0046CE44,src/main/landlint/main_0046CE44.cpp,318cefd39697640f
 0x0046D7E0,sub_0046D7E0,src/main/generated/tiny_004.cpp,9da16fcacb35c66f
 0x0046D94C,sub_main_0046D94C,src/main/landlint/main_0046D94C.cpp,ebee77d0e4f862cc
