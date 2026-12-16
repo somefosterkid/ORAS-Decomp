@@ -8,7 +8,12 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 // Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005DC9E8
 
-struct Unk_main_vtable_005DCAFC {
+// the empty base destructor is code.bin:00339D30 (bx lr)
+struct Unk_main_005DCAFC_BaseClass {
+    virtual ~Unk_main_005DCAFC_BaseClass();
+};
+
+struct Unk_main_vtable_005DCAFC : Unk_main_005DCAFC_BaseClass {
     virtual ~Unk_main_vtable_005DCAFC();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();

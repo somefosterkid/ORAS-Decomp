@@ -2827,6 +2827,7 @@ where,symbol,source,key
 0x00339D2C,sub_00339D2C,src/main/generated/fwd_00339D2C.cpp,0dcf928e2fa1f5dc
 0x00339D30,sub_00339D30,src/main/FwdCallees.cpp,c1f8f9a5174529f0
 0x00339D34,sub_00339D34,src/main/generated/tiny_002.cpp,f2bd1ef40dfb768f
+0x00339D40,Unk_main_vtable_005DCAFC::~Unk_main_vtable_005DCAFC@D0,src/main/unsorted/Unk_main_vtable_005DCAFC_D0.cpp,69112b51faa08ca2
 0x00339E08,sub_main_00339E08,src/main/autoport/main_00339C20.cpp,a4edab4b7af7e432
 0x00339E6C,sub_main_00339E6C,src/main/autoport/main_00339C84.cpp,a9a45fdf3cb43f1a
 0x00339EAC,sub_00339EAC,src/main/unsorted/Unk_Tiny65.cpp,f08d21a6d2b2c45d
