@@ -610,6 +610,7 @@ where,symbol,source,key
 0x0017D104,f_main_0017D104,src/main/Misc177E.cpp,fc3b5d2cab55afa6
 0x0017D12C,sub_main_0017D12C,src/main/autoport/main_0017D1AC.cpp,1ddf676797acabac
 0x0017D690,sub_0017D690,src/main/unsorted/sub_0017D690.cpp,9c79ce74d5a77d97
+0x0017E3FC,sub_main_0017E3FC,src/main/autoport/main_0017E3FC.cpp,e257520aacb49002
 0x0017E418,sub_0017E418,src/main/generated/tiny_000.cpp,fe13ef7dfb57fc29
 0x0017E5C4,sub_0017E5C4,src/main/generated/tiny_000.cpp,d8f9d7a8b2e7571c
 0x0017E7C0,sub_0017E7C0,src/main/generated/tiny_000.cpp,269ec65bec7b22a6
