@@ -4770,6 +4770,7 @@ where,symbol,source,key
 0x00412B28,sub_00412B28,src/main/generated/tiny_003.cpp,8cf183b1442481ee
 0x004142E0,sub_main_004142E0,src/main/autoport/main_00413F74.cpp,a95b0e7bcb890747
 0x004157AC,sub_004157AC,src/main/generated/tiny_003.cpp,ebce1015fdf12d5d
+0x004157B8,Unk_ParseId4,src/main/IdString.cpp,79b7ec74082279d2
 0x00415B3C,sub_00415B3C,src/main/generated/tiny_003.cpp,45aaebdbf7d82741
 0x00415C84,sub_00415C84,src/main/generated/tiny_003.cpp,c6e4a28ed792717b
 0x00416518,sub_00416518,src/main/generated/tiny_003.cpp,73d5ab6b284de62f

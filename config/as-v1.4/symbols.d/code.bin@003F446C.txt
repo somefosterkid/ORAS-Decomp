@@ -1,0 +1,2 @@
+# code.bin@003F446C: names for match.py (tools/g6/symbols.py add)
+_Z18Unk_ParseId4NumberPKc = code.bin:0x00414414
