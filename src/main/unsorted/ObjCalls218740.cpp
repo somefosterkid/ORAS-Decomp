@@ -1,4 +1,4 @@
-extern void sub_001609E0(void* p);
+#include "proto/sub_001609E0.h"
 
 extern void* sub_00218750(void* obj);
 extern void* sub_0021A6BC(void* obj);

@@ -1,5 +1,6 @@
 //! DllField:0x00071A18 sub_DllField_00071A18
 #include "types.h"
+#include "proto/sub_DllField_00000330.h"
 #include "proto/sub_DllField_00001220.h"
 #include "proto/sub_DllField_00003E10.h"
 #include "DllField/sub_DllField_000004F0.h"
@@ -12,7 +13,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllField_000001F8(...);
-extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllField_00001990(...);
 extern "C" s32 sub_DllField_00003E18(...);
 

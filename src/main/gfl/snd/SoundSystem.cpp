@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_002FFAAC.h"
 
 #include "main/StartResult.h"
 
@@ -7,7 +8,6 @@ extern "C" void sub_0032F018(void* handle);
 extern "C" void sub_0032F1A0(void* handle);
 extern "C" void* sub_003A5648(void* obj);
 extern "C" void* sub_003A8174(void* obj);
-extern "C" void sub_002FFAAC(void* ptr);
 
 namespace gfl {
 namespace snd {

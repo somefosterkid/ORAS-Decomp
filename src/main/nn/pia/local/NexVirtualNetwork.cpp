@@ -1,6 +1,6 @@
 #include "types.h"
+#include "proto/sub_0018490C.h"
 
-extern "C" void* sub_0018490C(u32 size);
 extern "C" void* sub_002BE1F8(void* mem);
 extern "C" u32 sub_004AADF8(void* addr);
 

@@ -350,7 +350,7 @@ u32 sub_00163EB4(u8 *, u32, u32);
 u32 sub_00164714();
 u32 sub_00165CAC();
 u32 sub_00176D7C(u32);
-u32 sub_00168DCC(u8 *, u32, u32, u32);
+u32 sub_main_00168DCC(u8 *, u32, u32, u32);
 u32 sub_00168D70(u32);
 u32 sub_00168EC4(u32);
 u32 sub_00171BD4(u32);
@@ -2470,7 +2470,7 @@ void sub_00168D50(Unk_sub_00168D50_Arg0 *a0, u32 a1, u32 a2)
     a0->m_c = (u8)0;
     a0->m_4 = a2;
     a0->m_d = (u8)0;
-    sub_00168DCC((u8 *)a0, a1, a2, (u32)0);
+    sub_main_00168DCC((u8 *)a0, a1, a2, (u32)0);
 }
 
 //! 0x00168D68 sub_00168D68

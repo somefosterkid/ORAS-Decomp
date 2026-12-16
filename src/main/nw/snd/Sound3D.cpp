@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/sub_002FFAAC.h"
 
 extern "C" void* sub_00330DF4(void* obj);
-extern "C" void sub_002FFAAC(void* ptr);
 
 namespace nw {
 namespace snd {

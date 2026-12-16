@@ -3,13 +3,13 @@
 // the vtable is loaded before the push (d0early); tools/g6/fpdtors.py
 
 #include "Unk_main_vtable_005DE8F8.h"
+#include "proto/sub_002FFAAC.h"
 #include "Unk_main_vtable_005DE430.h"
 #include "Unk_main_vtable_005DE6F4.h"
 #include "Unk_main_vtable_005DE81C.h"
 #include "Unk_main_vtable_005DE83C.h"
 
 void sub_00139DA4(void *);
-void sub_002FFAAC(void *);
 
 //! 0x003B5F9C 24Unk_main_vtable_005DE8F8D1Ev
 //! 0x003B5F74 24Unk_main_vtable_005DE8F8D0Ev

@@ -1,10 +1,10 @@
 #include "types.h"
+#include "proto/sub_main_00168DCC.h"
 #include "LockedBlockReader.h"
 
 extern "C" void sub_001613F4(void* obj);
 extern "C" u32 sub_00176C04(void* obj);
 extern "C" void sub_00168E3C(void* obj);
-extern "C" void sub_00168DCC(void* obj);
 extern "C" u8* sub_0016BC00(void* obj, u32 idx);
 extern "C" u8* sub_0016BC7C(void* obj, u32 idx);
 extern "C" u8* sub_0014E380();
@@ -116,7 +116,7 @@ u32 PtrHolder08::Deref() const {
 u8 LockedBlockReader::ReadByte14() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x14];
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -124,7 +124,7 @@ u8 LockedBlockReader::ReadByte14() {
 u8 LockedBlockReader::ReadByte19() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x19];
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -132,7 +132,7 @@ u8 LockedBlockReader::ReadByte19() {
 u8 LockedBlockReader::ReadByte17() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x17];
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -140,7 +140,7 @@ u8 LockedBlockReader::ReadByte17() {
 u8 LockedBlockReader::ReadByte18() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x18];
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -149,7 +149,7 @@ u32 LockedBlockReader::ReadBits15() {
     sub_00168E3C(this);
     u32 w = *(u32*)(sub_0016BC7C(this, 0) + 0x34);
     u32 val = (w << 12) >> 27;
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -158,7 +158,7 @@ u32 LockedBlockReader::ReadBits05() {
     sub_00168E3C(this);
     u32 w = *(u32*)(sub_0016BC7C(this, 0) + 0x34);
     u32 val = (w << 22) >> 27;
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -167,7 +167,7 @@ u32 LockedBlockReader::ReadBits10() {
     sub_00168E3C(this);
     u32 w = *(u32*)(sub_0016BC7C(this, 0) + 0x34);
     u32 val = (w << 17) >> 27;
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -175,7 +175,7 @@ u32 LockedBlockReader::ReadBits10() {
 u8 LockedBlockReader::ReadByte1A() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x1A];
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -183,7 +183,7 @@ u8 LockedBlockReader::ReadByte1A() {
 u8 LockedBlockReader::ReadByte1B() {
     sub_00168E3C(this);
     u8 val = sub_0016BC00(this, 0)[0x1B];
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -192,7 +192,7 @@ u32 LockedBlockReader::ReadBits20() {
     sub_00168E3C(this);
     u32 w = *(u32*)(sub_0016BC7C(this, 0) + 0x34);
     u32 val = (w << 7) >> 27;
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -201,7 +201,7 @@ u32 LockedBlockReader::ReadBits25() {
     sub_00168E3C(this);
     u32 w = *(u32*)(sub_0016BC7C(this, 0) + 0x34);
     u32 val = (w << 2) >> 27;
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -209,7 +209,7 @@ u32 LockedBlockReader::ReadBits25() {
 u32 LockedBlockReader::ReadWord08() {
     sub_00168E3C(this);
     u32 val = *(u32*)(sub_0016BC00(this, 0) + 8);
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -217,7 +217,7 @@ u32 LockedBlockReader::ReadWord08() {
 u32 LockedBlockReader::ReadByte15Shift3() {
     sub_00168E3C(this);
     u32 val = sub_0016BC00(this, 0)[0x15] >> 3;
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 
@@ -225,7 +225,7 @@ u32 LockedBlockReader::ReadByte15Shift3() {
 u16 LockedBlockReader::ReadU16At00() {
     sub_00168E3C(this);
     u16 val = *(u16*)sub_0016BC00(this, 0);
-    sub_00168DCC(this);
+    sub_main_00168DCC(this);
     return val;
 }
 

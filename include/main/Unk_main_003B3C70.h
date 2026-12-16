@@ -4,7 +4,7 @@
 #include "types.h"
 
 // Guessed names; only offsets are the game's. A handle object that is locked (sub_00168E3C),
-// has a record edited, then finished (sub_00168DCC).
+// has a record edited, then finished (sub_main_00168DCC).
 struct Unk_main_003B3C70_Handle;
 
 struct Unk_main_003B3C70_RecA {
@@ -30,7 +30,7 @@ struct Unk_main_003B3C70_Owner {
 void sub_00168E3C(Unk_main_003B3C70_Handle* h);
 Unk_main_003B3C70_RecA* sub_0016BC00(Unk_main_003B3C70_Handle* h, u32 n);
 Unk_main_003B3C70_RecB* sub_0016BCFC(Unk_main_003B3C70_Handle* h, u32 n);
-void sub_00168DCC(Unk_main_003B3C70_Handle* h);
+#include "proto/sub_main_00168DCC.h"
 
 void sub_003B3C70(Unk_main_003B3C70_Owner* o);
 void sub_003B3C7C(Unk_main_003B3C70_Handle* h, u16 v);

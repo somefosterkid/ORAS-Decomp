@@ -4,7 +4,7 @@
 typedef long long s64;
 typedef unsigned long long u64;
 extern "C" s32 sub_main_00160294(...);
-extern "C" s32 sub_main_0016035C(...);
+extern "C" s32 sub_0016035C(...);
 
 
 extern s32 *data_00617AF0;
@@ -19,6 +19,6 @@ extern "C" s32 *sub_main_00529250(void) {
         var_r4 = data_00617AF0;
         data_00617AF0 = (s32 *) (*data_00617AF0);
     }
-    sub_main_0016035C(&data_00687CB8);
+    sub_0016035C(&data_00687CB8);
     return var_r4;
 }

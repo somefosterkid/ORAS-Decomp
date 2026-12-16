@@ -1,6 +1,6 @@
 #include "DllField/FieldSlotHost.h"
+#include "proto/sub_DllField_00000330.h"
 
-void f_DllField_00000330(u32 a, u32 b, u32 c);   // asserts (the game's Unk_PanicIfFailed-style helper)
 
 //! DllField:0x00091C08 f_DllField_00091C08
 void f_DllField_00091C08(FieldSlotHost* host, u32 idx, f32 value)
@@ -17,7 +17,7 @@ void f_DllField_00091C08(FieldSlotHost* host, u32 idx, f32 value)
             host_c->m_2c->vf53(tmp, -value);
         }
     } else {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     }
 }
 
@@ -36,6 +36,6 @@ void f_DllField_00091CE4(FieldSlotHost* host, u32 idx)
             host_c->m_2c->vf53(tmp, 0.0f);
         }
     } else {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     }
 }

@@ -1,6 +1,6 @@
+#include "proto/sub_002FFAAC.h"
 // RTTI-verified deleting destructor (D0) for field::EventMapChangeAnawohoru
 extern void* sub_0014EA9C(void* obj);
-extern void sub_002FFAAC(void* ptr);
 
 //! 0x003EE074 sub_003EE074
 void sub_003EE074(void* obj) {

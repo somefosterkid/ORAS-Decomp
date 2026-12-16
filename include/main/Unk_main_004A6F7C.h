@@ -44,7 +44,7 @@ struct Unk_main_004A6F7C_Arg0 {
 
 extern "C" {
 u32 sub_main_0012FE90(void* a, u32 b);
-void* sub_main_001235A8(u32 size, void* heap);
+#include "proto/sub_main_001235A8.h"
 Unk_main_004A6F7C_Obj* sub_main_0046917C(void* p, void* heap);
 void sub_main_004690D0(Unk_main_004A6F7C_Obj* p, void* heap);
 u32 sub_main_004EBC1C(void* a, u32 b, Unk_main_004A6F7C_Obj* c);

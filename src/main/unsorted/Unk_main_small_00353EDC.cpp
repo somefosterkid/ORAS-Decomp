@@ -1,4 +1,5 @@
 #include "Unk_main_small_00353EDC.h"
+#include "proto/sub_002FFAAC.h"
 
 //! 0x00362814 sub_00362814
 void sub_00362814(Unk_main_00362814Obj *o, int row, u8 v) {
@@ -38,7 +39,6 @@ void sub_00365E4C(Unk_main_00365E4CObj *o, int v) {
 extern u32 sub_0045079C(void *, u32, u32, u32, u32);
 extern u32 sub_004506F0(void *, u32, u32, u32, u32);
 extern void *sub_00395B48(void *);
-extern void sub_002FFAAC(void *);
 extern void *sub_00138D54(void *);
 extern void *sub_001F5DF8(void *);
 extern void *sub_0012BAEC(void *);

@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_00126174(...);
-extern "C" s32 sub_main_0016035C(...);
+extern "C" s32 sub_0016035C(...);
 
 
 
@@ -93,5 +93,5 @@ extern "C" void sub_main_0056CA20(s32 arg0) {
     temp_r4 = arg0 + 0x30;
     sub_main_00160294(temp_r4);
     sub_00126174(arg0);
-    sub_main_0016035C(temp_r4);
+    sub_0016035C(temp_r4);
 }

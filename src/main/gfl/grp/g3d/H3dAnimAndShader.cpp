@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/sub_002FFAAC.h"
 
 extern "C" void* sub_00380990(void* obj);
-extern "C" void sub_002FFAAC(void* ptr);
 extern "C" void sub_00139DA4(void* ptr);
 
 namespace gfl {

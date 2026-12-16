@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005D6934.h"
+#include "proto/sub_001609E0.h"
 
-extern void sub_001609E0(void *p);
 void Unk_main_vtable_005D63E8::operator delete(void *p) { sub_001609E0(p); }
 
 //! 0x00249C20 _ZN24Unk_main_vtable_005D6934D1Ev

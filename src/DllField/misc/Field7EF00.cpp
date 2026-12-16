@@ -1,6 +1,6 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_DllField_00000330.h"
 
-int f_DllField_00000330(int a, int b, int c);
 
 //! DllField:0x00082FE4 f_DllField_00082FE4
 void f_DllField_00082FE4(const FieldObj20* obj, FieldCmdOut* out)
@@ -84,7 +84,7 @@ void f_DllField_0008A7D8(const FieldScale* s, s32* a, s32* b)
 u16 f_DllField_000874A4(const FieldObj44* o)
 {
     if (o->m_44 == 0)
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     return o->m_44;
 }
 
@@ -94,7 +94,7 @@ void f_DllField_0007F14C(FieldVecTab* t, s32 i, const FieldVec7* v)
     if (i < 5)
         t->m_00[i] = *v;
     else
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
 }
 
 void f_DllField_000935C8(void* p, int v);
@@ -175,7 +175,7 @@ void f_DllField_0008B6E8(FieldHost4* h, int flag)
         if (h->m_04)
             h->m_04->vf05();
     } else {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     }
 }
 
@@ -230,7 +230,7 @@ FieldElem44* f_DllField_000A0B34(FieldArr44* o, u32 i)
 {
     if (o->m_1c4 > i)
         return &o->m_b4[i];
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     return &o->m_b4[0];
 }
 
@@ -263,7 +263,7 @@ void sub_00482998(void* p, int v);
 u32 f_DllField_0009F720(FieldState04* o)
 {
     if (o->m_00 & 3) {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
         return 0;
     }
     sub_00482998(o->m_04, 1);
