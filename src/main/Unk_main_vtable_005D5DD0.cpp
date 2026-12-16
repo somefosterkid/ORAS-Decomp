@@ -1,6 +1,6 @@
 #include "Unk_main_vtable_005D5DD0.h"
+#include "proto/sub_002A239C.h"
 
-void sub_002A239C(void* a);
 
 // code.bin:002247B8 (RC4-like key schedule, 212 bytes) is not matched: the game's register
 // allocation (key pointer in sb, length in fp, count-down r8) was not reproduced.

@@ -1,6 +1,6 @@
 #include "DllField/Unk_DllField_Misc6.h"
+#include "proto/sub_0044D560.h"
 
-void sub_0044D560(void* a, s32 b, s32 c);
 void sub_0048EB80(void* a);
 void* sub_0010E060(Unk_DllField_Scene6* a);
 void f_DllField_00093204(void* a, s32 b);

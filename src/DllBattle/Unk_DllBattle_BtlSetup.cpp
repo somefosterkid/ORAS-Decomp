@@ -44,7 +44,7 @@ u8 *Unk_DllBattle_BtlSetup::f_DllBattle_0005070C(u32 i) {
 }
 
 // 00050754: register allocation of the base pointer differs, unmatched
-bool Unk_DllBattle_BtlSetup::f_DllBattle_00050754(u32 i) const {
+bool Unk_DllBattle_BtlSetup::sub_DllBattle_00050754(u32 i) const {
     return m_166.test(i);
 }
 

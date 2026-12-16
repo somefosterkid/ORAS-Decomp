@@ -1,4 +1,5 @@
 #include "Unk_main_small_00353EDC.h"
+#include "proto/sub_00356324.h"
 #include "proto/sub_001F5DF8.h"
 #include "proto/sub_002FFAAC.h"
 
@@ -453,7 +454,6 @@ void sub_0035744C(Unk_main_0035744COb *o, void *x) {
 }
 
 extern u32 sub_003560F0(void *);
-extern u32 sub_00356324(void *);
 extern void sub_00355F38(void *, u32);
 extern u32 sub_0013F8DC(void *);
 extern void sub_00370D2C(Unk_main_SubState *, u32);

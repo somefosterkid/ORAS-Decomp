@@ -1,4 +1,6 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_0044D560.h"
+#include "proto/sub_003FB710.h"
 #include "proto/sub_004500C0.h"
 #include "proto/f_DllField_0007E630.h"
 #include "proto/sub_0044E2D0.h"
@@ -10,8 +12,6 @@
 extern Unk_F36Sys* sub_0014E380();
 extern u32 sub_0012BCA4(u32 a);
 extern u32 sub_004A7114(void* o, u32 a, u32 b);
-extern void sub_003FB710(void* o, u32 a);
-extern void sub_0044D560(void* o, u32 a, u32 b);
 
 //! DllField:0x000585A4 f_DllField_000585A4
 u32 f_DllField_000585A4(FieldCmdCVm* vm, const FieldScriptArgs* args)

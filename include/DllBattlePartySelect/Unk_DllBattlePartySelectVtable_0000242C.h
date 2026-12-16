@@ -2,7 +2,7 @@
 #define UNK_DLLBATTLEPARTYSELECTVTABLE_0000242C_H
 #include "types.h"
 
-void f_DllBattlePartySelect_00000260(void* allocation);
+#include "proto/f_DllBattlePartySelect_00000260.h"
 
 // Base of the party select task: owns an allocation (+0x14).
 class Unk_DllBattlePartySelectVtable_0000242C {

@@ -1,8 +1,8 @@
 #include "main/UnkSmallHelpers.h"
+#include "proto/sub_003A3834.h"
 
 void sub_0018F360(void*);
 void sub_0033E970(void*);
-void sub_003A3834(void*);
 void sub_003631FC(void*);
 
 //! code.bin:0x00339A0C sub_00339A0C

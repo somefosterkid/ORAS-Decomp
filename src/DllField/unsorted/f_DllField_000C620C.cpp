@@ -1,9 +1,9 @@
 #include "types.h"
+#include "proto/f_DllField_00001990.h"
 
 // Class, field and function names are guesses.
 
 extern void* f_DllField_000004F0(void* a0);
-extern u32 f_DllField_00001990(void* a0, void* a1);
 
 #include "DllField/Unk_DllField_000C620C_Sub.h"
 

@@ -267,7 +267,7 @@ typedef bool (*Unk_Handler)(void* arg);
 
 extern const Unk_Pair16 data_00587350[12];
 extern const Unk_Handler data_00586DC8[12];
-void sub_0014EA9C(u32 a, u32 b, u32 c);
+#include "proto/sub_0014EA9C.h"
 void sub_0019C490(void* v, u32 flag);
 void sub_003D7FD8(void* a, Unk_Ctx48* ctx, u32 c);
 void sub_00139DA4(void* p);

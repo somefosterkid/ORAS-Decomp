@@ -190,7 +190,7 @@ extern "C" u8 data_DllBattle_000DD984[];
 extern "C" u8 data_DllBattle_000DD98C[];
 extern "C" u8 data_DllBattle_000DD994[];
 extern "C" u8 data_DllBattle_000E0A98[];
-u32 f_DllBattle_00050754(u32, u32);
+u32 sub_DllBattle_00050754(u32, u32);
 u32 f_DllBattle_0004FD94(u32);
 u32 f_DllBattle_0004E91C(u32, u32, u32);
 u32 f_DllBattle_000003A8(u32, u32, u32);
@@ -1733,7 +1733,7 @@ void f_DllBattle_000C9808(u32 a0, u32 a1, u32 a2, Unk_f_DllBattle_000C9808_Arg3 
         return;
     }
     u32 v1 = f_DllBattle_00058C4C(a1, a2);
-    u32 v2 = f_DllBattle_00050754(v1, (u32)0);
+    u32 v2 = sub_DllBattle_00050754(v1, (u32)0);
     if (v2 != 0) {
         a3->m_0 = 1;
     }

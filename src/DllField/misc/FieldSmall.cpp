@@ -1,4 +1,6 @@
 #include "DllField/FieldSmall.h"
+#include "proto/sub_003FB710.h"
+#include "proto/sub_004EA060.h"
 #include "proto/sub_003D0048.h"
 #include "proto/sub_003D0038.h"
 #include "proto/sub_004EA6EC.h"
@@ -363,7 +365,6 @@ u32 f_DllField_0005AF80(FieldScriptCtx* ctx, const u32* args)
 
 extern void sub_00451B58(FieldWorld* w, u32 a, u32 b, u32 c);
 extern void sub_0045183C(FieldWorld* w, u32 a, u32 b);
-extern u32 sub_004EA060(FieldPartE* p);
 extern u32 sub_004D855C(void* p, u32 v);
 extern u32 f_DllField_00097FAC(void* p);
 
@@ -506,7 +507,6 @@ extern void* sub_003B63DC(void* a, u32 b);
 extern void sub_004512CC(FieldWorld* w, u32 a, void* b);
 extern void* f_DllField_0007E840(void* p);
 extern void sub_003F6A88(FieldRes* r);
-extern void sub_003FB710(FieldHub* h, u32 v);
 
 // unmatched (m_0c/m_1c load order, 4 forms tried)
 // f_DllField_0005C370

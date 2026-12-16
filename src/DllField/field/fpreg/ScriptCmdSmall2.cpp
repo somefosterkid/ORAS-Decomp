@@ -2,6 +2,7 @@
 // built without --no_allow_fpreg_for_nonfpdata (tools/g6/flagprobe.py): moved from ScriptCmdSmall2.cpp
 
 #include "DllField/Unk_FieldScript.h"
+#include "proto/sub_0044D560.h"
 #include "proto/sub_004792D0.h"
 #include "proto/sub_0044EA54.h"
 #include "proto/sub_004EA578.h"
@@ -20,7 +21,6 @@ Unk_FSSys* sub_003FE92C();
 void* sub_0012BCA4(s32 id);
 Unk_FSPart* f_DllField_0008C078(Unk_FSDev* d);
 void* sub_004E3870(void* obj, u16 v);
-void sub_0044D560(void* obj, u32 a, u32 b);
 void sub_0046210C(Unk_FSPart* p, u16 a, u16 b);
 void sub_003F4C54(void* obj, u16 v);
 void sub_003F4C5C(void* obj, u16 v);

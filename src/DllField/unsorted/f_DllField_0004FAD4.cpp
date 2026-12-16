@@ -1,10 +1,10 @@
 #include "DllField/Unk_FieldQuery.h"
+#include "proto/f_DllField_00000828.h"
 #include "proto/f_DllField_00002770.h"
 
 Unk_FieldRoot* f_DllField_00001048();
 void f_DllField_00000860(void* tmp);
 void f_DllField_00002688(void* mgr, void* tmp);
-void f_DllField_00000828(void* tmp);
 
 // queries a temporary handle from f_DllField_00001048()->m_subC->m_sub1C and cleans it up
 //! DllField:0x0004FAD4 f_DllField_0004FAD4

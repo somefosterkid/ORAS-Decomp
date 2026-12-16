@@ -2,6 +2,8 @@
 // built without --no_allow_fpreg_for_nonfpdata (tools/g6/flagprobe.py): moved from Field57.cpp
 
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_0044D560.h"
+#include "proto/sub_003FB710.h"
 #include "proto/sub_004500C0.h"
 #include "proto/f_DllField_0007E630.h"
 #include "proto/sub_0045AFAC.h"
@@ -9,8 +11,6 @@
 #include "proto/f_DllField_0007E1E0.h"
 void f_DllField_0001E38C(void* o, u8 a, u32 b);
 void f_DllField_0001DB90(void* o, u8 a, u32 b);
-void sub_0044D560(void* o, u32 a, u8 b);
-void sub_003FB710(void* o, u32 a);
 u32 f_DllField_0005F054(void* self, u32* args)
 {
     sub_003FE92C()->m_sys0C->m_mgr48->m_obj100->m_13a0.Clear();

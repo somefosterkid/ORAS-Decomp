@@ -15,7 +15,7 @@ void sub_0046C61C(Unk_ZukanHelper68* h, u32 a, u32 b);
 void sub_0046CCA8(Unk_ZukanHelper68* h, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 void sub_0046BF20(Unk_ZukanHelper68* h);
 #include "proto/sub_001235A8.h"
-void sub_0014EA9C(u32 a, u32 b, u32 c);
+#include "proto/sub_0014EA9C.h"
 
 // Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
 struct Unk_DllSangoZukan_vtable_000311FC {

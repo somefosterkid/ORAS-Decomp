@@ -9,8 +9,8 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 * sub_main_00173254(...);
-extern "C" undefined4 * sub_main_0017328C(...);
-extern "C" undefined4 sub_main_001797F0(...);
+extern "C" undefined4 * sub_0017328C(...);
+extern "C" undefined4 sub_001797F0(...);
 extern "C" undefined4 sub_main_002AE6EC(...);
 extern "C" undefined4 sub_main_002AE684(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 {
@@ -19,9 +19,9 @@ extern "C" undefined4 sub_main_002AE684(undefined4 param_1,undefined4 param_2,un
   
   sub_main_00173254(auStack_38);
   uVar1 = sub_main_002FF220(param_3);
-  sub_main_001797F0(auStack_38,param_3,uVar1,0xffffffff);
+  sub_001797F0(auStack_38,param_3,uVar1,0xffffffff);
   uVar1 = sub_main_002AE6EC(param_1,param_2,auStack_38,param_4);
-  sub_main_0017328C(auStack_38);
+  sub_0017328C(auStack_38);
   return uVar1;
 }
 

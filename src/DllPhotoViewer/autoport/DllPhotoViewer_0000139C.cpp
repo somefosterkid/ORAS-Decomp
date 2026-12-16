@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_DllPhotoViewer_000002B8(...);
+extern "C" s32 f_DllPhotoViewer_000002B8(...);
 extern "C" s32 sub_DllPhotoViewer_00000350(...);
 extern "C" s32 sub_DllPhotoViewer_00000358(...);
 extern "C" s32 sub_DllPhotoViewer_00000360(...);
@@ -104,7 +104,7 @@ extern "C" void sub_DllPhotoViewer_0000139C(u8 *arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &data_DllPhotoViewer_00002354;
     if (temp_r0 != 0) {
         M2C_FIELD(temp_r0, s8 *, 4) = 0;
-        sub_DllPhotoViewer_000002B8(M2C_FIELD(arg0, s32 *, 0x90));
+        f_DllPhotoViewer_000002B8(M2C_FIELD(arg0, s32 *, 0x90));
         temp_r0_2 = M2C_FIELD(arg0, u8 **, 0x8C);
         if (temp_r0_2 != 0) {
             M2C_FIELD(temp_r0_2, s8 *, 4) = 0;

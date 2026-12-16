@@ -1,4 +1,6 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_0044D560.h"
+#include "proto/sub_003FB710.h"
 #include "proto/sub_00484018.h"
 #include "proto/sub_004500C0.h"
 #include "proto/sub_003D0048.h"
@@ -17,8 +19,6 @@
 
 void f_DllField_0001E38C(void* o, u8 a, u32 b);
 void f_DllField_0001DB90(void* o, u8 a, u32 b);
-void sub_0044D560(void* o, u32 a, u8 b);
-void sub_003FB710(void* o, u32 a);
 
 // not matched (game keeps the zero in r1 and returns it): DllField:0x0005F054 f_DllField_0005F054
 u32 f_DllField_0005F054(void* self, u32* args)

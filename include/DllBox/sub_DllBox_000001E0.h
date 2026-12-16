@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllBox_000001E0(u32 a0);
+#include "proto/sub_DllBox_000001E0.h"
 
 #endif
