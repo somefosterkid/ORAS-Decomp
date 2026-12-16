@@ -2385,6 +2385,7 @@ where,symbol,source,key
 0x002B5F4C,sub_002B5F4C,src/main/unsorted/sub_002B5F4C.cpp,98f62cea53c8a0e6
 0x002B5F54,sub_002B5F54,src/main/generated/tiny_001.cpp,2087ead07139fb6f
 0x002B63FC,sub_002B63FC,src/main/unsorted/sub_002B63FC.cpp,ded73b0d2d2436a7
+0x002B8268,sub_main_002B8268,src/main/autoport/main_002B8268.cpp,7938e9deb7671542
 0x002B83DC,sub_002B83DC,src/main/unsorted/Twins.cpp,03a1b479b8176f27
 0x002BA6EC,Unk_main_vtable_005DADCCD0Ev,src/main/unsorted/DeletingDtors.cpp,2509a44a6cef521f
 0x002BA6F0,sub_002BA6F0,src/main/generated/tiny_001.cpp,f9a8131deeb6e7bb
