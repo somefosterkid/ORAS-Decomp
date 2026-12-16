@@ -7,6 +7,18 @@
 // slots 0..30 are placeholders except the ones the game's code defines here.
 // Sibling classes (identical vtable targets / slots of theirs): Unk_main_vtable_005E1318 67/73, Unk_DllField_vtable_001074DC 67/72, Unk_DllBattle_vtable_000E625C 67/72.
 // The shared slots are inherited code, so the shared field offsets are a common base layout.
+struct F32x8 {
+    f32 v[8];
+};
+struct F32x4 {
+    f32 v[4];
+};
+
+struct F32Blocks {
+    F32x8 a;
+    F32x4 b;
+};
+
 class Unk_main_vtable_005E118C {
 public:
     struct EntryA {
@@ -23,7 +35,7 @@ public:
     virtual void vf2() = 0;
     virtual void vf3() = 0;
     virtual void vf4() = 0;
-    virtual void vf5() = 0;
+    virtual Unk_main_vtable_005E118C* vf5() = 0;  // resets the state at +0x160..0x178; returns this
     virtual void vf6() = 0;
     virtual void vf7() = 0;
     virtual void vf8() = 0;
@@ -33,7 +45,7 @@ public:
     virtual void vf12() = 0;
     virtual void vf13() = 0;
     virtual void vf14() = 0;
-    virtual void vf15() = 0;
+    virtual int vf15(F32Blocks* out) = 0;  // copies the two float blocks at +0x84 and +0xa4 to out
     virtual void vf16() = 0;
     virtual void vf17() = 0;
     virtual void vf18() = 0;
@@ -118,16 +130,8 @@ public:
     u32 m_unk78;  // +0x78
     u32 m_unk7C;  // +0x7C
     void* m_unk80;  // +0x80
-    u32 m_unk84;  // +0x84
-    u8 m_pad88[0x8];  // +0x88
-    u32 m_unk90;  // +0x90
-    u8 m_pad94[0x4];  // +0x94
-    u32 m_unk98;  // +0x98
-    u8 m_pad9C[0x4];  // +0x9C
-    u32 m_unkA0;  // +0xA0
-    u8 m_padA4[0x8];  // +0xA4
-    u32 m_unkAC;  // +0xAC
-    u32 m_unkB0;  // +0xB0
+    F32x8 m_block84;  // +0x84
+    F32x4 m_blockA4;  // +0xA4
     u8 m_padB4[0x8];  // +0xB4
     u32 m_unkBC;  // +0xBC
     u8 m_padC0[0x18];  // +0xC0
