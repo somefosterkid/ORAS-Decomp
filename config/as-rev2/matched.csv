@@ -4606,6 +4606,7 @@ where,symbol,source,key
 0x003D2B40,sub_003D2B40,src/main/unsorted/Chunk3CC7F4c.cpp,be894c553998224b
 0x003D2B94,sub_003D2B94,src/main/unsorted/Chunk3CC7F4g.cpp,53fac196a70498f7
 0x003D2C8C,sub_003D2C8C,src/main/generated/family_011.cpp,047552c45c332bf8
+0x003D2D78,sub_003D2D78,src/main/Unk_sub_003D2D78.cpp,0ca5d3851b32d1ed
 0x003D2F44,sub_003D2F44,src/main/unsorted/Chunk3CC7F4h.cpp,45c680790459188f
 0x003D30F4,sub_003D30F4,src/main/unsorted/Chunk3CC7F4g.cpp,fea1ff29575f91e1
 0x003D327C,sub_003D327C,src/main/unsorted/Chunk3CC7F4g.cpp,0fc7cf2316ee246f
@@ -6616,6 +6617,8 @@ where,symbol,source,key
 0x0047E270,sub_main_0047E270,src/main/autoport/main_0047E06C.cpp,b71454effcedcea8
 0x0047E2DC,sub_main_0047E2DC,src/main/autoport/main_0047E0D8.cpp,4f5f18013d7a7ecf
 0x0047E4AC,Unk_main_vtable_005E1100::vf9,src/main/Unk_main_vtable_005E1100.cpp,2f3c8a1e942ada20
+0x0047F24C,Unk_main_vtable_005E1144::~Unk_main_vtable_005E1144@D0,src/main/Unk_main_vtable_005E1144_dtor.cpp,d3ad4824da28b53c
+0x0047F2A0,Unk_main_vtable_005E1144::~Unk_main_vtable_005E1144@D1,src/main/Unk_main_vtable_005E1144_dtor.cpp,098a7a4dbef87538
 0x0047F378,sub_main_0047F378,src/main/landlint/main_0047F378.cpp,e4a01f97574701f7
 0x0047F500,sub_0047F500,src/main/generated/tiny_004.cpp,5e582feee69043f2
 0x0047F564,sub_0047F564,src/main/unsorted/sub_0047F564.cpp,3e7da2f1034c06d9
