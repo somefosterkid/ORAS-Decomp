@@ -2,6 +2,7 @@
 #define MAIN_UNK_MAIN_VTABLE_005E1940_H
 
 #include "types.h"
+#include "DllBattleVideoPlayer/Slots.h"
 
 // The class and its fields are guesses: only the offsets are the game's.
 class Unk_main_005E1940_SlotObject {
@@ -12,14 +13,27 @@ public:
     virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
     virtual void vf16(); virtual void vf17();
     virtual void vf18(u32 flag);
+    virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22();
+    virtual void vf23(); virtual void vf24(); virtual void vf25();
+    virtual u32 vf26();
+    virtual void vf27();
+    virtual void vf28(s32 a, u32 b);
 };
 
 struct Unk_main_005E1940_Slot {
     Unk_main_005E1940_SlotObject* m_object0;
-    u8 unk_4[0xA8];
+    u8 unk_4[0xA0];
+    s32 m_valueA4;
+    s32 m_valueA8;
 };
 
 struct Unk_main_005E17F0_Info;
+struct Unk_main_005E17F0_Handle;
+
+// 64-byte block copied as plain words
+struct Unk_main_005E17F0_Buffer {
+    u32 m_words[16];
+};
 
 // the device a screen object talks through (virtual calls only)
 class Unk_main_005E1940_Device {
@@ -53,12 +67,27 @@ struct Unk_main_005E1940_Manager {
     Unk_main_005E1940_Table* m_table3C;
 };
 
+struct Unk_main_005E1940_Source {
+    u8 unk_0[4];
+    s16 m_index4;
+    const void* m_data8;
+};
+struct Unk_main_005E1940_Matrix { u8 unk_0[0x10]; };
+extern "C" Unk_main_005E1940_Matrix data_0062FC34[];
+s32 sub_0049F564(Unk_main_005E1940_Table* table, const Unk_main_005E1940_Source* src);
+void sub_0012EF50(void* dst, const void* src);
+
 class Unk_main_vtable_005E1940 {
 public:
+    void sub_00496AF4(u32 b, u32 c, const Unk_main_005E1940_Source* src);   // slot 2
     void sub_00497B38(u32 flag);   // slot 15
     void sub_00496ED0(const void* data);   // slot 7
     bool sub_00497554(const void* data);   // slot 8
 
+    void sub_00497BB8(u32 arg);   // slot 21
+    void sub_00496FF4();   // slot 9
+    void sub_00496F7C();
+    void sub_00497144(u32 count, void* slots);
     void sub_00496D40(u32 a, u32 b);   // code.bin:00496D40
     void sub_00495A54(void* p, u32 b, u32 c);   // slot 10
     void sub_00495ADC(u32 on);   // slot 14
@@ -67,26 +96,48 @@ public:
     s32 sub_004964EC(s32 id, s32 nth);   // slot 35
     Unk_main_005E1940_Device* GetDevice();
 
-    u8 unk_0[8];
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
+    virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual void vf16(); virtual void vf17(u32 a, u32 b); virtual void vf18();
+    u8 unk_4[4];
     Unk_main_005E17F0_Info* m_info8;
     u8 unk_C[8];
     s32 m_value14;
     u32 m_flags18;
     u32 m_valid1C;
     u32 m_index20;
-    u8 m_buffer24[0x40];
+    Unk_main_005E17F0_Buffer m_buffer24;
     u32 m_value64;
     u32 m_value68;
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E1940_Slot m_slots78[14];
-    u8 unk_9E0[0x14];  // typeinfer: highest offset the code touches
+    u8 unk_9E0[8];
+    Unk_main_005E17F0_Handle* m_handle9E8;
+    s32 m_value9EC;
+    Unk_main_005E17F0_Handle* m_handle9F0;
 };
 
+Unk_main_005E17F0_Buffer sub_0049EF14();
 void sub_0038B600(void* p, void* obj, u32 a);
 void sub_0038B928(void* p, void* obj, u32 a);
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
 void sub_00300CDC(void* dst, const void* src, u32 n);   // memcpy
 extern "C" Unk_main_005E1940_Manager* data_0062F818;
+
+inline Unk_main_005E1940_Device* Unk_main_vtable_005E1940::GetDevice() {
+    Unk_main_005E1940_Device* device = 0;
+    u32 idx = m_index20;
+    Unk_main_005E1940_Table* table = data_0062F818->m_table3C;
+    if (idx < 0x14) {
+        Unk_main_005E1940_Entry* entry = table->m_entries[idx];
+        if (entry) device = entry->m_device20;
+    } else {
+        sub_00126174(0, 0, 0);
+    }
+    return device;
+}
 
 #endif
