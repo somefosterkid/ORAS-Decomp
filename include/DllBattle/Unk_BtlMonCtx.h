@@ -18,6 +18,9 @@ struct Btl_MonCtx {
 struct Btl_Rec38 {
     u8 m_unk00[0x38];
     u16 m_38;
+    // g6t294: out of line in its own file (src/DllBattle/removed/): armlink inlined every call (73 'mov r0, rX;
+    // ldrh r0, [r0, #0x38]' sites) and dropped the body, so callers must call it, not read m_38
+    u16 GetM38() const;
 };
 
 // Command record built by f_DllBattle_0006FCC0 (guessed).
