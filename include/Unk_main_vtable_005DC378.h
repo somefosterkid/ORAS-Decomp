@@ -18,13 +18,18 @@ public:
     virtual void vf5();  // slot 5
     u8 unk_4[0x8];
     f32 m_c;  // +0xc, 1 fn
-    u8 unk_10[0x4];
+    f32 m_10;  // +0x10, 1 fn
     f32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x14];
+    f32 m_18;  // +0x18, 1 fn
+    f32 m_1c;  // +0x1c, 1 fn
+    u8 unk_20[0x4];
+    f32 m_24;  // +0x24, 1 fn
+    f32 m_28;  // +0x28, 1 fn
     u8 m_2c;  // +0x2c, 1 fn
-    u8 unk_2D[0x3];
+    u8 m_2d;  // +0x2d, 1 fn
+    u8 unk_2E[0x2];
     u32 m_30;  // +0x30, 3 fn
-    u8 unk_34[0x4];
+    u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn

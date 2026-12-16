@@ -4,6 +4,13 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DFF1C_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(u32 a1);
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
+};
 
 // module code.bin; vtable of 6 slots
 // RTTI: ...::WifiConnectThread
@@ -17,7 +24,10 @@ public:
     virtual void vf5();  // slot 5
     u8 unk_4[0x24];
     u8 m_28;  // +0x28, 1 fn
-    u8 unk_29[0x13];
+    u8 unk_29[0x3];
+    Unk_main_vtable_005DFF1C_Poly *m_2c;  // +0x2c, 1 fn, slots called 0x8,0xc
+    void * m_30;  // +0x30, 1 fn
+    u8 unk_34[0x8];
     u32 m_3c;  // +0x3c, 2 fn
 };
 

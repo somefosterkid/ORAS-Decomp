@@ -14,6 +14,10 @@ struct Unk_main_vtable_005DB66C_Poly {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7(u32 a1);
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11(u32 a1);
 };
 
 // module code.bin; vtable of 11 slots
@@ -76,9 +80,11 @@ public:
     u32 m_208;  // +0x208, 1 fn
     u32 m_20c;  // +0x20c, 1 fn
     u32 m_210;  // +0x210, 1 fn
-    u8 unk_214[0x14];
+    u8 unk_214[0xc];
+    Unk_main_vtable_005DB66C_Poly *m_220;  // +0x220, 2 fn, slots called 0xc,0x1c,0x2c
+    u8 unk_224[0x4];
     Unk_main_vtable_005DB66C_Poly *m_228;  // +0x228, 1 fn, slots called 0x0
-    u8 unk_22C[0x4];
+    u32 m_22c;  // +0x22c, 1 fn
     u8 m_230;  // +0x230, 1 fn
 };
 

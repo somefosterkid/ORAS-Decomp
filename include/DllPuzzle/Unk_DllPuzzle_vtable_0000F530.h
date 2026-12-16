@@ -38,20 +38,51 @@ public:
     Unk_DllPuzzle_vtable_0000F530_Poly *m_38;  // +0x38, 2 fn, slots called 0x4
     u32 m_3c;  // +0x3c, 1 fn
     void * m_40;  // +0x40, 2 fn
-    u8 unk_44[0xc];
+    u8 m_44;  // +0x44, 1 fn
+    u8 m_45;  // +0x45, 2 fn
+    u8 unk_46[0x2];
+    u32 m_48;  // +0x48, 3 fn
+    u32 m_4c;  // +0x4c, 3 fn
     u32 m_50;  // +0x50, 1 fn
-    u8 unk_54[0x8];
+    u32 m_54;  // +0x54, 2 fn
+    u8 m_58;  // +0x58, 2 fn
+    u8 unk_59[0x3];
     u32 m_5c;  // +0x5c, 1 fn
-    u8 unk_60[0x49];
+    u32 m_60;  // +0x60, 3 fn
+    u32 m_64;  // +0x64, 3 fn
+    u32 m_68;  // +0x68, 3 fn
+    f32 m_6c;  // +0x6c, 3 fn
+    f32 m_70;  // +0x70, 3 fn
+    f32 m_74;  // +0x74, 3 fn
+    f32 m_78;  // +0x78, 3 fn
+    f32 m_7c;  // +0x7c, 3 fn
+    u32 m_80;  // +0x80, 3 fn
+    u32 m_84;  // +0x84, 3 fn
+    u8 m_88;  // +0x88, 4 fn
+    u8 unk_89[0x3];
+    u32 m_8c;  // +0x8c, 3 fn
+    u32 m_90;  // +0x90, 3 fn
+    u8 unk_94[0x4];
+    void * m_98;  // +0x98, 3 fn
+    u32 m_9c;  // +0x9c, 3 fn
+    u32 m_a0;  // +0xa0, 3 fn
+    u8 m_a4;  // +0xa4, 3 fn
+    u8 m_a5;  // +0xa5, 3 fn
+    u8 m_a6;  // +0xa6, 3 fn
+    u8 m_a7;  // +0xa7, 3 fn
+    u8 m_a8;  // +0xa8, 3 fn
     u8 m_a9;  // +0xa9, 1 fn
     u8 m_aa;  // +0xaa, 1 fn
-    u8 unk_AB[0x2];
+    u8 m_ab;  // +0xab, 3 fn
+    u8 m_ac;  // +0xac, 3 fn
     u8 m_ad;  // +0xad, 2 fn
     u8 unk_AE[0x2];
     u32 m_b0;  // +0xb0, 1 fn
-    u8 unk_B4[0x5];
+    u32 m_b4;  // +0xb4, 4 fn
+    u8 m_b8;  // +0xb8, 2 fn
     u8 m_b9;  // +0xb9, 1 fn
-    u8 unk_BA[0x6];
+    u8 unk_BA[0x2];
+    u32 m_bc;  // +0xbc, 2 fn
     void * m_c0;  // +0xc0, 3 fn
     Unk_DllPuzzle_vtable_0000F530_Poly *m_c4;  // +0xc4, 3 fn, slots called 0x4
     Unk_DllPuzzle_vtable_0000F530_Poly *m_c8;  // +0xc8, 4 fn, slots called 0x4

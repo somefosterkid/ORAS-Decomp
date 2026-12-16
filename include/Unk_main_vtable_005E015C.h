@@ -25,11 +25,19 @@ public:
     void * m_1380;  // +0x1380, 4 fn
     u8 unk_1384[0x200];
     u32 m_1584;  // +0x1584, 1 fn
-    u8 unk_1588[0x14];
+    u8 unk_1588[0x10];
+    void * m_1598;  // +0x1598, 2 fn
     u32 m_159c;  // +0x159c, 1 fn
     u32 m_15a0;  // +0x15a0, 1 fn
     u32 m_15a4;  // +0x15a4, 1 fn
-    u8 unk_15A8[0x1510];
+    u8 unk_15A8[0x40];
+    u32 m_15e8;  // +0x15e8, 1 fn
+    u32 m_15ec;  // +0x15ec, 1 fn
+    u8 unk_15F0[0x14bc];
+    u8 m_2aac;  // +0x2aac, 1 fn
+    u8 unk_2AAD[0x3];
+    u32 m_2ab0;  // +0x2ab0, 1 fn
+    u32 m_2ab4;  // +0x2ab4, 1 fn
 };
 
 // allocated with size 0x2ab8 at 1 constructor call site(s) (32-bit layout)

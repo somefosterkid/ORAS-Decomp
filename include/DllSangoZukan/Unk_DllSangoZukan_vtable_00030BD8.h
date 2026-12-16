@@ -13,7 +13,8 @@ public:
     u32 m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 2 fn
-    u8 unk_10[0x10];
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u8 unk_14[0xc];
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x24];
     u32 m_48;  // +0x48, 1 fn

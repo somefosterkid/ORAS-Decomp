@@ -34,7 +34,8 @@ public:
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 1 fn
     Unk_main_vtable_005D6430_Poly *m_14;  // +0x14, 1 fn, slots called 0x4,0x1c,0x20
-    u8 unk_18[0x8];
+    u8 unk_18[0x4];
+    Unk_main_vtable_005D6430_Poly *m_1c;  // +0x1c, 1 fn, slots called 0x14
     u32 m_20;  // +0x20, 2 fn
     void * m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 2 fn
@@ -46,7 +47,9 @@ public:
     Unk_main_vtable_005D6430_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
     void * m_44;  // +0x44, 2 fn
     void * m_48;  // +0x48, 1 fn
+    u8 unk_4C[0x18];
+    u8 m_64;  // +0x64, 1 fn
 };
 
-// 32-bit layout: at least 0x4c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x65 bytes (highest member seen); allocation sites disagree or are absent
 #endif

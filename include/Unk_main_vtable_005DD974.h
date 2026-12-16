@@ -17,6 +17,7 @@ public:
 
     u32 m_4;
     u32 m_8;
+    u8 unk_C[0x10];  // typeinfer: highest offset the code touches
 };
 
 // released with sub_0037432C(this, 0)

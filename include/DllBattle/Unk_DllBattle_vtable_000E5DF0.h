@@ -56,7 +56,7 @@ public:
     u8 m_f1;  // +0xf1, 2 fn
     u8 m_f2;  // +0xf2, 2 fn
     u8 m_f3;  // +0xf3, 2 fn
-    u8 unk_F4[0x4];
+    void * m_f4;  // +0xf4, 1 fn
     u16 m_f8;  // +0xf8, 1 fn
     u8 unk_FA[0x2];
     u32 m_fc;  // +0xfc, 1 fn

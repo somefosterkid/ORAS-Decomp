@@ -50,7 +50,9 @@ public:
     u8 unk_2E[0x9e];
     Unk_DllContestResultVtable_0000476C_Holder *m_cc;  // +0xcc, 2 fn, slots called 0x4
     Unk_DllContestResultVtable_0000476C_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
-    u8 unk_D4[0x18];
+    u8 unk_D4[0x10];
+    u32 m_e4;  // typeinfer: +0xe4, 1 fn
+    u32 m_e8;  // typeinfer: +0xe8, 1 fn
     u32 m_ec;  // +0xec, 2 fn
 };
 

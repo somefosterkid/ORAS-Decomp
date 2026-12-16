@@ -10,7 +10,10 @@ public:
     virtual ~Unk_main_vtable_005E0610();
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u8 unk_4[0x10];  // +0x4: nothing seen to use it
+    u32 m_4;  // typeinfer: +0x4, 1 fn
+    u32 m_8;  // typeinfer: +0x8, 1 fn
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u32 m_10;  // typeinfer: +0x10, 1 fn
     u8 field_14;  // +0x14, a guess: from 1 function
     u8 field_15;  // +0x15, a guess: from 1 function
     u8 unk_16[0x2];  // +0x16: nothing seen to use it

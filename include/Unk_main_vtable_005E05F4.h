@@ -22,7 +22,10 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    u8 unk_4[0xb4];
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 1 fn
+    u8 unk_10[0xa8];
     void * m_b8;  // +0xb8, 1 fn
     void * m_bc;  // +0xbc, 1 fn
     u32 m_c0;  // +0xc0, 3 fn
@@ -32,7 +35,8 @@ public:
     u8 m_ca;  // +0xca, 2 fn
     u8 m_cb;  // +0xcb, 2 fn
     Unk_main_vtable_005E05F4_Poly *m_cc;  // +0xcc, 2 fn, slots called 0xc
-    u8 unk_D0[0x8];
+    u32 m_d0;  // +0xd0, 1 fn
+    u8 unk_D4[0x4];
 };
 
 // allocated with size 0xd8 at 1 constructor call site(s) (32-bit layout)

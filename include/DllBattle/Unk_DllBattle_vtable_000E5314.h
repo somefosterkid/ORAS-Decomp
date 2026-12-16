@@ -111,7 +111,7 @@ public:
     void * m_24;  // +0x24, 1 fn
     Unk_DllBattle_vtable_000E5314_Poly *m_28;  // +0x28, 1 fn, slots called 0x28
     void * m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x4];
+    void * m_30;  // +0x30, 1 fn
     u8 m_34;  // +0x34, 1 fn
     u8 m_35;  // +0x35, 2 fn
     u8 unk_36[0x6];

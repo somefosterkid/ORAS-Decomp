@@ -5,6 +5,28 @@
 #include "types.h"
 
 class Unk_main_vtable_005E1930;
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllDendouDemo_vtable_00004360_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18(u32 a1, u32 a2);
+};
 
 // module DllDendouDemo; vtable of 2 slots
 // RTTI: ...::PokeModel
@@ -17,9 +39,22 @@ public:
     u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn
     void * m_14;  // +0x14, 2 fn
-    u8 unk_18[0x40];
+    void * m_18;  // +0x18, 1 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u8 unk_24[0x14];
+    void * m_38;  // +0x38, 1 fn
+    void * m_3c;  // +0x3c, 1 fn
+    u32 m_40;  // +0x40, 1 fn
+    void * m_44;  // +0x44, 1 fn
+    Unk_DllDendouDemo_vtable_00004360_Poly *m_48;  // +0x48, 1 fn, slots called 0x48
+    void * m_4c;  // +0x4c, 1 fn
+    u8 unk_50[0x8];
     void * m_58;  // +0x58, 1 fn
+    u8 unk_5C[0x4];
+    void * m_60;  // +0x60, 1 fn
+    u32 m_64;  // +0x64, 1 fn
 };
 
-// 32-bit layout: at least 0x5c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x68 bytes (highest member seen); allocation sites disagree or are absent
 #endif
