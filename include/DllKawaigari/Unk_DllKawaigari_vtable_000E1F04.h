@@ -12,7 +12,7 @@ struct Unk_DllKawaigari_vtable_000E1F04_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void vf6(u32 a1, u32 a2);
 };
 
 // module DllKawaigari; vtable of 4 slots

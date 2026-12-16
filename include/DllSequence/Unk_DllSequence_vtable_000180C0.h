@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_000180C0_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -24,7 +24,7 @@ struct Unk_DllSequence_vtable_000180C0_Poly {
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void vf18();
+    virtual void vf18(u32 a1, u32 a2);
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
@@ -46,12 +46,12 @@ struct Unk_DllSequence_vtable_000180C0_Poly {
     virtual void vf37();
     virtual void vf38();
     virtual void vf39();
-    virtual void vf40();
+    virtual void vf40(u32 a1);
     virtual void vf41();
-    virtual void vf42();
+    virtual void vf42(u32 a1, u32 a2);
     virtual void vf43();
     virtual void vf44();
-    virtual void vf45();
+    virtual void vf45(u32 a1, u32 a2, u32 a3);
     virtual void vf46();
     virtual void vf47();
     virtual void vf48();
@@ -71,7 +71,7 @@ struct Unk_DllSequence_vtable_000180C0_Poly {
     virtual void vf62();
     virtual void vf63();
     virtual void vf64();
-    virtual void vf65();
+    virtual void vf65(u32 a1, u32 a2, u32 a3);
 };
 
 // module DllSequence; vtable of 12 slots

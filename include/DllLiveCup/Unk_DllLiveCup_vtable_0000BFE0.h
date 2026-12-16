@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLLIVECUP_VTABLE_0000BFE0_H
 
 #include "types.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 
 // module DllLiveCup; vtable of 5 slots
@@ -16,7 +17,7 @@ public:
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
-    void * m_10;  // +0x10, 2 fn
+    Unk_DllHologramMail_vtable_0000F0F4 *m_10;  // +0x10, 2 fn
     u8 unk_14[0x20];
     u32 m_34;  // +0x34, 1 fn
     u8 m_38;  // +0x38, 1 fn

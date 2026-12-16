@@ -59,7 +59,7 @@ struct Unk_DllUSGymWater_vtable_000032D0_Poly {
     virtual void vf50();
     virtual void vf51();
     virtual void vf52();
-    virtual void vf53();
+    virtual void vf53(u32 a1, u32 a2);
 };
 
 // module DllUSGymWater; vtable of 6 slots

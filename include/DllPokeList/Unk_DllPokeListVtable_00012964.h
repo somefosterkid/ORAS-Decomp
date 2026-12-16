@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPokeListVtable_00012964_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1, u32 a2, u32 a3);
 };
 
 // module DllPokeList; vtable of 2 slots

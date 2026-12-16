@@ -3,14 +3,15 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F7DC_H
 
 #include "types.h"
+#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattleMatch_vtable_0001F7DC_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1);
 };
 
 // module DllBattleMatch; vtable of 13 slots
@@ -33,7 +34,7 @@ public:
     void * m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 2 fn
     u8 unk_10[0x4];
-    void * m_14;  // +0x14, 4 fn
+    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 4 fn
     u32 m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x18];

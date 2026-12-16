@@ -7,10 +7,10 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllHologramMail_vtable_0000EF60_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1);
 };
 
 // module DllHologramMail; vtable of 2 slots

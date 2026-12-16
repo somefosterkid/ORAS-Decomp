@@ -14,7 +14,7 @@ struct Unk_DllFriendEntry_vtable_000033D4_Poly {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void vf8(u32 a1);
 };
 
 // module DllFriendEntry; vtable of 9 slots

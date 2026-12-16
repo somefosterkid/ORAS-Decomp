@@ -3,11 +3,12 @@
 #define INCLUDE_UNK_DLLCONTESTVTABLE_00015130_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE89C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestVtable_00015130_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -295,7 +296,7 @@ public:
     u8 m_cec;  // +0xcec, 1 fn
     u8 m_ced;  // +0xced, 1 fn
     u8 unk_CEE[0x2];
-    Unk_DllContestVtable_00015130_Poly *m_cf0;  // +0xcf0, 2 fn, slots called 0x8
+    Unk_main_vtable_005DE89C *m_cf0;  // +0xcf0, 2 fn, slots called 0x8
     void * m_cf4;  // +0xcf4, 4 fn
 };
 

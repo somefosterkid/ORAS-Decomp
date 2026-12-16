@@ -6,12 +6,12 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A878_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void vf0(u32 a1, u32 a2);
+    virtual void vf1(u32 a1);
+    virtual void vf2(u32 a1, u32 a2);
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void vf4(u32 a1, u32 a2);
+    virtual void vf5(u32 a1);
 };
 
 // module DllField; vtable of 13 slots

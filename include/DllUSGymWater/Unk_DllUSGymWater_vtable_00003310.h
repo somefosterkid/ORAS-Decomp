@@ -8,10 +8,10 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymWater_vtable_00003310_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
+    virtual void vf4(u32 a1);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -25,7 +25,7 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void vf18();
+    virtual void vf18(u32 a1, u32 a2);
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
@@ -58,9 +58,9 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual void vf51();
+    virtual void vf51(u32 a1, u32 a2);
     virtual void vf52();
-    virtual void vf53();
+    virtual void vf53(u32 a1, u32 a2);
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();
@@ -71,9 +71,9 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
     virtual void vf61();
     virtual void vf62();
     virtual void vf63();
-    virtual void vf64();
+    virtual void vf64(u32 a1, u32 a2, u32 a3);
     virtual void vf65();
-    virtual void vf66();
+    virtual void vf66(u32 a1, u32 a2, u32 a3);
 };
 
 // module DllUSGymWater; vtable of 14 slots

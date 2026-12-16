@@ -28,7 +28,7 @@ struct Unk_main_vtable_005D729C_Poly {
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
+    virtual void vf22(u32 a1, u32 a2);
 };
 
 // module code.bin; vtable of 7 slots

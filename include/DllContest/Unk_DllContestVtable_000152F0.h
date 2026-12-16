@@ -7,10 +7,10 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestVtable_000152F0_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1);
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void vf3(u32 a1);
+    virtual void vf4(u32 a1);
 };
 
 // module DllContest; vtable of 9 slots

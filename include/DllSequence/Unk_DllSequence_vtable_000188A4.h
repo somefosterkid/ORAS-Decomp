@@ -16,8 +16,8 @@ struct Unk_DllSequence_vtable_000188A4_Poly {
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
+    virtual void vf10(u32 a1, u32 a2, u32 a3);
+    virtual void vf11(u32 a1, u32 a2);
 };
 
 // module DllSequence; vtable of 12 slots

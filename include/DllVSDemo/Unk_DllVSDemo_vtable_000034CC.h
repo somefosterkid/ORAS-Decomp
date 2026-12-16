@@ -8,7 +8,7 @@
 struct Unk_DllVSDemo_vtable_000034CC_Poly {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(u32 a1);
 };
 
 // module DllVSDemo; vtable of 9 slots

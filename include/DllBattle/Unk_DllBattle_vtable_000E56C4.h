@@ -8,7 +8,7 @@
 struct Unk_DllBattle_vtable_000E56C4_Poly {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(u32 a1);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

@@ -6,6 +6,7 @@
 
 
 // module DllBattle; vtable of 6 slots
+class Unk_DllBattle_vtable_000E4E54;
 class Unk_DllBattle_vtable_000E4E14 {
 public:
     virtual void vf0();  // slot 0
@@ -14,13 +15,10 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    void * m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x8];
-    u32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x8];
-    u32 m_20;  // +0x20, 1 fn
+    Unk_DllBattle_vtable_000E4E54 *m_4;  // +0x4 owner
+    u32 m_8;  // +0x8
+    Unk_DllBattle_vtable_000E4E14() { m_4 = 0; m_8 = 0; }
 };
 
-// 32-bit layout: at least 0x24 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0xC bytes; allocation sites disagree or are absent
 #endif

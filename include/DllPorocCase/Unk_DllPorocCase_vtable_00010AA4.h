@@ -58,16 +58,11 @@ public:
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x5d2];
     u32 m_688;  // +0x688, 1 fn
-    u8 unk_68C[0x6c];
-    u32 m_6f8;  // +0x6f8, 1 fn
-    u8 unk_6FC[0x4];
-    u32 m_700;  // +0x700, 1 fn
-    s8 m_704;  // +0x704, 1 fn
-    s8 m_705;  // +0x705, 1 fn
-    s8 m_706;  // +0x706, 1 fn
-    s8 m_707;  // +0x707, 1 fn
-    s8 m_708;  // +0x708, 1 fn
+    u8 unk_68C[0x20];
 };
 
-// 32-bit layout: at least 0x709 bytes (highest member seen); allocation size 0x6ac is smaller than the members seen
+// allocated with size 0x6ac at 1 constructor call site(s) (32-bit layout)
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
+typedef char Unk_DllPorocCase_vtable_00010AA4_size_check[(sizeof(Unk_DllPorocCase_vtable_00010AA4) == 0x6ac) ? 1 : -1];  /* object size from the allocation sites */
+#endif
 #endif

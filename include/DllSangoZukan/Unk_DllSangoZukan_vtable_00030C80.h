@@ -10,7 +10,7 @@ struct Unk_DllSangoZukan_vtable_00030C80_Poly {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1, u32 a2);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -19,7 +19,7 @@ struct Unk_DllSangoZukan_vtable_00030C80_Poly {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void vf13(u32 a1);
 };
 
 // module DllSangoZukan; vtable of 2 slots

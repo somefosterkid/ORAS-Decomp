@@ -1,2 +1,3 @@
 # code.bin@003CC7F4: names for match.py (tools/g6/symbols.py add)
 _ZN17Unk_main_003D05E45SetupEhiiif = code.bin:0x003D05E4
+_ZN9Unk_Curve4EvalEffi = code.bin:0x003EF238

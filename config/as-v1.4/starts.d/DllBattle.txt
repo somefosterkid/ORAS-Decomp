@@ -1,13 +1,14 @@
 DllBattle 0006302C
 DllBattle 00076BEC
 DllBattle 00079B70
+DllBattle 0007B940
 DllBattle 0007CD58
 DllBattle 0007D3E4
 DllBattle 000C1DFC
 DllBattle 000D10AC
 DllBattle 000D1104
-DllBattle 000D1840
 DllBattle 000D13E4
 DllBattle 000D1410
+DllBattle 000D1840
 DllBattle 000D1E08
 DllBattle 000D1E2C

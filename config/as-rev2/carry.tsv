@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	23	23	1820	0	0	0	0
 DllBag	27	27	584	0	0	0	0
-DllBattle	1923	1921	67444	0	2	0	0
+DllBattle	1928	1926	68156	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	440	440	13124	0	0	0	0
 DllBattlePartySelect	20	20	644	0	0	0	0
@@ -34,7 +34,7 @@ DllFieldEventFishing	5	5	144	0	0	0	0
 DllFieldEventFlash	7	7	160	0	0	0	0
 DllFieldEventPlayer	79	79	736	0	0	0	0
 DllFieldEventPokeRideAction	4	4	204	0	0	0	0
-DllFieldEventScreenEffect	6	6	200	0	0	0	0
+DllFieldEventScreenEffect	7	7	224	0	0	0	0
 DllFieldEventSecretBaseMyBasePc	38	38	904	0	0	0	0
 DllFieldEventSecretBaseOthersBasePc	13	13	636	0	0	0	0
 DllFieldEventSkatePipe	34	34	1428	0	0	0	0
@@ -74,7 +74,7 @@ DllRandomTrade	31	31	632	0	0	0	0
 DllReport	21	21	272	0	0	0	0
 DllSangoIntro	40	40	1288	0	0	0	0
 DllSangoStaffroll	33	33	1100	0	0	0	0
-DllSangoZukan	193	193	8264	0	0	0	0
+DllSangoZukan	194	194	8332	0	0	0	0
 DllSecretBaseQR	45	45	592	0	0	0	0
 DllSequence	615	615	12624	0	0	0	0
 DllShinkaDemo	12	12	392	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	34	34	1260	0	0	0	0
 DllWazaOboe	37	37	800	0	0	0	0
 DllWazaOmoidashi	38	38	744	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8058	8038	201828	0	20	0	0
+code.bin	8069	8049	202424	0	20	0	0

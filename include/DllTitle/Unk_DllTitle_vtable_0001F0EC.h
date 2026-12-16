@@ -9,7 +9,7 @@ struct Unk_DllTitle_vtable_0001F0EC_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1, u32 a2);
 };
 
 // module DllTitle; vtable of 3 slots

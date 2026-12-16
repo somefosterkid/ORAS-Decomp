@@ -12,7 +12,7 @@ struct Unk_main_vtable_005DF5B0_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void vf6(u32 a1, u32 a2);
 };
 
 // module code.bin; vtable of 5 slots

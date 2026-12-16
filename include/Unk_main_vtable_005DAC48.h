@@ -3,35 +3,34 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DAC48_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D5AD4.h"
 #include "Unk_main_vtable_005DAD0C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DAC48_Poly {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual void vf2(u32 a1, u32 a2);
+    virtual void vf3(u32 a1);
     virtual void vf4();
-    virtual void vf5();
+    virtual void vf5(u32 a1, u32 a2);
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
+    virtual void vf10(u32 a1);
+    virtual void vf11(u32 a1);
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual void vf16(u32 a1);
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void vf21();
+    virtual void vf21(u32 a1);
     virtual void vf22();
-    virtual void vf23();
+    virtual void vf23(u32 a1, u32 a2, u32 a3);
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
@@ -132,7 +131,7 @@ public:
     u32 m_140;  // +0x140, 3 fn
     u32 m_144;  // +0x144, 1 fn
     u8 unk_148[0x4];
-    Unk_main_vtable_005D5AD4 *m_14c;  // +0x14c, 1 fn
+    u32 m_14c;  // +0x14c, 1 fn
     u8 unk_150[0x8];
     u32 m_158;  // +0x158, 1 fn
     u32 m_15c;  // +0x15c, 1 fn
@@ -163,5 +162,5 @@ public:
     u32 m_bf4;  // +0xbf4, 1 fn
 };
 
-// 32-bit layout: at least 0xbf8 bytes (highest member seen); allocation size 0x50,44,e0,28,54,c is smaller than the members seen
+// 32-bit layout: at least 0xbf8 bytes (highest member seen); allocation size 0x44,50,e0,28,54,c is smaller than the members seen
 #endif
