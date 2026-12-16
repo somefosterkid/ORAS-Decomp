@@ -5,6 +5,22 @@
 #include "types.h"
 #include "Unk_Deletable.h"
 
+// element of Unk_main_vtable_005E1014::field_10 (slots guessed from the callers)
+struct Unk_PoolItem : Unk_Deletable {
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual s32 vf5();
+    virtual s32 vf6();
+    virtual void vf7();
+};
+
+// element of field_18
+struct Unk_SlotListener {
+    virtual void vf0(s32 id);
+    virtual void vf1(s32 id);
+};
+
 class Unk_main_vtable_005E1014 {
 public:
     Unk_main_vtable_005E1014();  // a constructor, code.bin:0047DAF8: it reads nothing but this (ctors.csv)
@@ -14,13 +30,13 @@ public:
     // data members, from how the class's functions use this (tools/fields.py)
     void *field_4;  // +0x4, a guess: from 4 functions
     s16 field_8;  // +0x8, a guess: from 7 functions
-    u8 field_A;  // +0xa, a guess: from 4 functions
-    u8 field_B;  // +0xb, a guess: from 4 functions
+    s8 field_A;  // +0xa, a guess: from 4 functions
+    s8 field_B;  // +0xb, a guess: from 4 functions
     u8 field_C;  // +0xc, a guess: from 3 functions
     u8 unk_D[0x3];  // +0xd: nothing seen to use it
-    Unk_Deletable **field_10;  // +0x10, a guess: a pointer, from 7 functions
+    Unk_PoolItem **field_10;  // +0x10, a guess: a pointer, from 7 functions
     Unk_Deletable *field_14;  // +0x14, a guess: a pointer, from 7 functions
-    u8 *field_18;  // +0x18, a guess: from 4 functions
+    Unk_SlotListener **field_18;  // +0x18, a guess: from 4 functions
 };
 
 #endif
