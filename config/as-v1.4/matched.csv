@@ -3133,6 +3133,7 @@ where,symbol,source,key
 0x0033195C,sub_0033195C,src/main/generated/tiny_002.cpp,b9f523a186bf447f
 0x00331990,sub_00331990,src/main/generated/tiny_002.cpp,eea49a4fda557871
 0x00331A24,sub_00331A24,src/main/generated/tiny_002.cpp,118007d9e3421b3c
+0x0033217C,Unk_main_vtable_005DC640::vf2,src/main/unsorted/StreamTask.cpp,58ad8de0c6d4d102
 0x00332264,sub_00332264,src/main/unsorted/DeletingDtorsPlain.cpp,349e2926efecc852
 0x00332308,sub_00332308,src/main/unsorted/DeletingDtorsPlain.cpp,c12a41fbf456ef74
 0x00332318,sub_00332318,src/main/generated/tiny_002.cpp,6eefa1f22b85349d
