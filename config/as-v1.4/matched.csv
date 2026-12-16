@@ -2927,6 +2927,7 @@ where,symbol,source,key
 0x003362F8,sub_003362F8,src/main/generated/tiny_002.cpp,85a2ceeecd527e66
 0x003362FC,sub_003362FC,src/main/unsorted/Unk_Tiny65.cpp,e2eb9c918919f0fb
 0x00336314,sub_00336314,src/main/unsorted/Unk_Tiny65.cpp,58ec8a789474a063
+0x00336334,sub_main_00336334,src/main/autoport/main_00336334.cpp,9d4bf2051b9f5726
 0x003363BC,sub_003363BC,src/main/generated/tiny_002.cpp,811637a0e95568ec
 0x0033662C,sub_main_0033662C,src/main/landlint/main_0033662C.cpp,4486702a681a15e6
 0x003368FC,sub_003368FC,src/main/generated/tiny_002.cpp,c6e553323066b883
