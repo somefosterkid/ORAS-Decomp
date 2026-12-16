@@ -4,13 +4,15 @@
 
 #include "types.h"
 
+void sub_00139DA4(void* allocation);
+
 
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DD7A4 {
 public:
     virtual ~Unk_main_vtable_005DD7A4();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 3 fn
+    void* m_8;  // +0x8, 3 fn, released with sub_00139DA4
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 3 fn
     u8 m_14;  // +0x14, 3 fn
@@ -31,6 +33,7 @@ public:
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
+    void ReleaseAllocation();
 };
 
 // 32-bit layout: at least 0x48 bytes (highest member seen); allocation sites disagree or are absent

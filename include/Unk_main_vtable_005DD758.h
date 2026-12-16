@@ -5,6 +5,14 @@
 #include "types.h"
 
 
+struct Unk_main_HaltHooks {
+    u8 m_unk0[0x6c];
+    void (*m_6c)(const void* arg);  // +0x6c, called forever once the halt flag was clear
+};
+extern s32 g_unk_halt_flag;  // data_0062F824
+extern Unk_main_HaltHooks g_unk_halt_hooks;  // data_006173F0
+extern const u8 g_unk_halt_arg[];  // data_005A551C
+
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DD758 {
 public:

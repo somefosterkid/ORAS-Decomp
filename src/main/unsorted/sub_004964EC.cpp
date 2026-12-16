@@ -1,0 +1,43 @@
+//@flags: fpreg
+#include "main/Unk_main_vtable_005E1940.h"
+#include "main/Unk_main_vtable_005E17F0.h"
+
+static inline Unk_main_005E17F0_Info* GetInfo(Unk_main_vtable_005E1940* self) {
+    if (!self->m_valid1C) return self->m_info8;
+    Unk_main_005E1940_Device* device = 0;
+    u32 idx = self->m_index20;
+    Unk_main_005E1940_Table* table = data_0062F818->m_table3C;
+    if (idx < 0x14) {
+        Unk_main_005E1940_Entry* entry = table->m_entries[idx];
+        if (entry) device = entry->m_device20;
+    } else {
+        sub_00126174(0, 0, 0);
+    }
+    return device->vf7();
+}
+
+//! code.bin:0x004964EC sub_004964EC
+s32 Unk_main_vtable_005E1940::sub_004964EC(s32 id, s32 nth) {
+    Unk_main_005E17F0_Info* info = GetInfo(this);
+    const s16* table = info->m_table2C;
+    const s8* base = (const s8*)table;
+    u32 n = (u32)((base + table[0]) - base) >> 1;
+    const s8* p;
+    if (n) {
+        const s8* e; s32 k = -2 + n * 2; e = base + *(const s16*)(base + k);
+        if (((e - base) & 3) != 0) e += 2;
+        p = e;
+    } else {
+        sub_00126174(0, 0, 0);
+        p = 0;
+    }
+    p += 4;
+    s16 count = 0;
+    for (s16 i = 0; i < 7; i++) {
+        if (p[i] == id) {
+            if (count == nth) return i;
+            count++;
+        }
+    }
+    return -1;
+}
