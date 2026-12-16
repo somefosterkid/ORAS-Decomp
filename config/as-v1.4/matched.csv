@@ -3427,7 +3427,7 @@ where,symbol,source,key
 0x0033E930,sub_0033E930,src/main/generated/tiny_002.cpp,c5b577bb99f69a0b
 0x0033E93C,sub_main_0033E93C,src/main/landlint/main_0033E93C.cpp,72837ce3e643ea55
 0x0033EF50,sub_main_0033EF50,src/main/landlint/main_0033EF50.cpp,db219d1eb9666c55
-0x0033EFA8,sub_main_0033EFA8,src/main/m2c/main_0033EFA8.cpp,f85bf26247ec7d7b
+0x0033EFA8,sub_main_0033EFA8,src/main/m2c/main_0033EFA8.cpp,388bd12a4282f149
 0x0033F050,sub_main_0033F050,src/main/landlint/main_0033F050.cpp,3e1624b015950899
 0x0033F1E8,sub_0033F1E8,src/main/unsorted/UnkSmallHelpers.cpp,b3a8475a84610128
 0x0033F204,sub_0033F204,src/main/generated/tiny_002.cpp,c2359c5392d1e224
@@ -3475,6 +3475,7 @@ where,symbol,source,key
 0x00344504,sub_main_00344504,src/main/autoport/main_0034431C.cpp,f2bec6a117067392
 0x00344608,sub_main_00344608,src/main/TableCheck344608.cpp,f42c6196d037176d
 0x00344838,sub_main_00344838,src/main/landlint/main_00344838.cpp,36c0959d9e9078af
+0x00344948,sub_main_00344948,src/main/FieldPlayerInit344948.cpp,f1f630292df0c854
 0x00344A80,sub_00344A80,src/main/generated/tiny_002.cpp,22c913516bd2ace1
 0x00345168,sub_00345168,src/main/generated/tiny_002.cpp,b931c619c5e3dcc4
 0x00345174,sub_00345174,src/main/generated/tiny_002.cpp,f82d869ff84bdf38
