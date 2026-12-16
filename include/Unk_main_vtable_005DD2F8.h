@@ -23,7 +23,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_main_vtable_005DD2F8();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -32,6 +32,12 @@ public:
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
+
+    typedef void (Unk_main_vtable_005DD2F8::*State)();
+    void sub_0033DE28();
+    void sub_00353A2C();
+    void sub_003535D8();
+    s32 sub_004C5F58();
     u8 unk_4[0xc];
     u32 m_10;  // +0x10, 1 fn
     Unk_main_vtable_005DD2F8_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
@@ -66,8 +72,7 @@ public:
     u8 unk_AC[0x8];
     Unk_main_vtable_005DD2F8_Poly *m_b4;  // +0xb4, 2 fn, slots called 0x4,0x8
     u8 unk_B8[0x4];
-    u32 m_bc;  // +0xbc, 4 fn
-    u32 m_c0;  // +0xc0, 4 fn
+    State m_state;  // +0xbc/+0xc0, pointer to member (ptr, adj)
     u32 m_c4;  // +0xc4, 3 fn
     s16 m_c8;  // +0xc8, 1 fn
     u8 unk_CA[0x3e];

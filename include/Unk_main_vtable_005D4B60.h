@@ -3,6 +3,10 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D4B60_H
 
 #include "types.h"
+#include "Unk_ScopedRef.h"
+#include "Unk_Result.h"
+
+void sub_001F79EC(Unk_ScopedRef* ref, int arg);
 
 
 // module code.bin; vtable of 6 slots
@@ -14,7 +18,7 @@ public:
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u32 m_4;  // +0x4, 6 fn
+    void* m_4;  // +0x4, 6 fn
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

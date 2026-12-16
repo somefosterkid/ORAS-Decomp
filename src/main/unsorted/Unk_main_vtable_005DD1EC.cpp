@@ -2,6 +2,7 @@
 #include "main/Unk_main_vtable_005DD1EC.h"
 
 //! 0x0034CF8C Unk_main_vtable_005DD1EC::~Unk_main_vtable_005DD1EC@D0
+//! 0x0034D040 _ZN24Unk_main_vtable_005DD1ECD1Ev
 Unk_main_vtable_005DD1EC::~Unk_main_vtable_005DD1EC() {
     if (m_object28) {
         delete m_object28;
