@@ -1,2 +1,4 @@
 DllKawaigariArrange 000018DC
+DllKawaigariArrange 00002C80
+DllKawaigariArrange 00002D94
 DllKawaigariArrange 00003C0C

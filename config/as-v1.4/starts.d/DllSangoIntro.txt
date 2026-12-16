@@ -1,1 +1,3 @@
 DllSangoIntro 00003F30
+DllSangoIntro 0000425C
+DllSangoIntro 00005910

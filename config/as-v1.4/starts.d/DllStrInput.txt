@@ -1,0 +1,8 @@
+DllStrInput 0000197C
+DllStrInput 00001BB0
+DllStrInput 00001C88
+DllStrInput 00001CAC
+DllStrInput 00001CC8
+DllStrInput 00004900
+DllStrInput 00005590
+DllStrInput 00005D74
