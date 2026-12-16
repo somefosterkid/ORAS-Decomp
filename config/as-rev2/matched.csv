@@ -8963,6 +8963,7 @@ DllBattle:0x0007F5D0,Lookup8flag_16c,src/DllBattle/unsorted/Battle78FBC.cpp,6ed9
 DllBattle:0x0007F6B8,Lookup6arg_eq,src/DllBattle/unsorted/Battle78FBC.cpp,d3d6a46060990736
 DllBattle:0x0007F6F8,Lookup6arg_gt,src/DllBattle/unsorted/Battle78FBC.cpp,df44ef7b09e888eb
 DllBattle:0x0007F738,f_DllBattle_0007F738,src/DllBattle/PackedWord.cpp,8552ad27a3d6ba11
+DllBattle:0x0007F83C,sub_DllBattle_0007F83C,src/DllBattle/autoport/DllBattle_0007F83C.cpp,776c649dcc15d122
 DllBattle:0x0007FA40,f_DllBattle_0007FA40,src/DllBattle/generated/tiny_000.cpp,a1a25cb52a1b08e0
 DllBattle:0x0007FBB8,f_DllBattle_0007FBB8,src/DllBattle/generated/tiny_000.cpp,f3c204289d2eecd1
 DllBattle:0x0007FBBC,f_DllBattle_0007FBBC,src/DllBattle/generated/tiny_000.cpp,9d9883cd1d602607
