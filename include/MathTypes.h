@@ -1,0 +1,33 @@
+#ifndef MATHTYPES_H
+#define MATHTYPES_H
+
+#include "types.h"
+#include "Vec3.h"
+#include "Unk_Vec4f.h"
+#include "main/Vec2.h"
+
+// The shared float vector/matrix types (g6t191). A whole-object copy of one of these is a plain
+// assignment a = b: armcc 4.1 gives ldm/stm or ldrd/strd under the default flags and vldmia/vstmia
+// (16+ bytes) under //@flags: fpreg (docs/g6/IDIOMS.md "Copies"). Vec3 (include/Vec3.h), nw::lyt::Vec2
+// (include/main/Vec2.h) and Unk_Vec4f (loads-first operator=: vldmia under both sets) live in their own
+// headers; the names are guesses.
+
+// Four floats with the implicit copy (Unk_Vec4f is the same layout with a loads-first operator=).
+struct Vec4 {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+};
+
+// A 3x4 float matrix (rows of four: a 3x3 rotation and a translation column).
+struct Mtx34 {
+    f32 m[3][4];
+};
+
+// A 4x4 float matrix.
+struct Mtx44 {
+    f32 m[4][4];
+};
+
+#endif
