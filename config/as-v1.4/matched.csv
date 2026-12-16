@@ -6012,6 +6012,7 @@ where,symbol,source,key
 0x0046178C,sub_main_0046178C,src/main/landlint/main_0046178C.cpp,1694d3ea9660dab3
 0x004618CC,sub_main_004618CC,src/main/landlint/main_004618CC.cpp,dd3b0e891b99b310
 0x00461910,sub_main_00461910,src/main/landlint/main_00461910.cpp,339335b109f8e67e
+0x00461954,sub_main_00461954,src/main/autoport/main_00461954.cpp,af8541f23fef8f6c
 0x00461AA0,sub_main_00461AA0,src/main/landlint/main_00461AA0.cpp,679871704d0010b9
 0x00461B00,sub_main_00461B00,src/main/landlint/main_00461B00.cpp,e0bba4f520a5847e
 0x00461B88,sub_00461B88,src/main/unsorted/sub_00461B88.cpp,0cec6873cbcf66ef
