@@ -9,8 +9,7 @@
 // RTTI: ...::ZukanMsg
 class Unk_DllSangoZukan_vtable_00030F50 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSangoZukan_vtable_00030F50();  // slots 0,1
     u8 unk_4[0xd8];
     void * m_dc;  // +0xdc, 1 fn
 };

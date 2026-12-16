@@ -16,8 +16,7 @@ struct Unk_main_vtable_005D7348_Poly {
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D7348 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D7348();  // slots 0,1
     u8 unk_4[0x4];
     Unk_main_vtable_005D7348_Poly *m_8;  // +0x8, 1 fn, slots called 0x8
     u8 unk_C[0x4];

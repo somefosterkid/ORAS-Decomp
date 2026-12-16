@@ -12,8 +12,7 @@
 //   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D60F4 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D60F4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

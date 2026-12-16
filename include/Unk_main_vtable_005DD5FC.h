@@ -24,8 +24,7 @@ struct Unk_main_vtable_005DD5FC_Poly {
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
 class Unk_main_vtable_005DD5FC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DD5FC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

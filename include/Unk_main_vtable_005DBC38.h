@@ -15,8 +15,7 @@ struct Unk_main_vtable_005DBC38_Poly {
 //   base nw::gfx::TransformNode at +0x0 (Unk_main_vtable_005DB6A0)
 class Unk_main_vtable_005DBC38 : public Unk_main_vtable_005DB6A0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DBC38();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf11();  // slot 11

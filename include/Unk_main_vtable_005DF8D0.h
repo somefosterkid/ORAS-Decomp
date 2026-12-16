@@ -9,7 +9,6 @@
 // RTTI: (long name, see classgraph.json)
 class Unk_main_vtable_005DF8D0 {
 public:
-    Unk_main_vtable_005DF8D0();  // ctor code.bin:0040C76C code.bin:0040C80C
     virtual ~Unk_main_vtable_005DF8D0();  // slots 0,1
     u8 m_4;  // +0x4, 1 fn
     u8 m_5;  // +0x5, 1 fn

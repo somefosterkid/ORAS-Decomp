@@ -10,8 +10,7 @@
 class Unk_main_vtable_005DD074 {
 public:
     Unk_main_vtable_005DD074();  // ctor code.bin:00347B28
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DD074();  // slots 0,1
     u8 unk_4[0x8];
     u16 m_c;  // +0xc, 1 fn
     u16 m_e;  // +0xe, 1 fn

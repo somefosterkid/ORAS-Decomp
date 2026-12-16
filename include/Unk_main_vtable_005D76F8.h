@@ -11,8 +11,7 @@
 //   base ...::JobNATCheckBase at +0x0 (Unk_main_vtable_005D6534)
 class Unk_main_vtable_005D76F8 : public Unk_main_vtable_005D6534 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D76F8();  // slots 0,1
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15

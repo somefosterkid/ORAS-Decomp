@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllContestResultVtable_000044F0 {
 public:
-    Unk_DllContestResultVtable_000044F0();  // ctor DllContestResult:00000998 DllContestResult:000009D0
     virtual ~Unk_DllContestResultVtable_000044F0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A9FC_H
 
 #include "types.h"
-#include "DllField/Unk_DllField_vtable_0010B06C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A9FC_Poly {
@@ -22,14 +21,14 @@ struct Unk_DllField_vtable_0010A9FC_Poly {
 //   base ...::PssTopListUIListener at +0x57c
 // secondary vptr at +0xe0 (vtable DllField:0010AA00, 2 slots)
 // secondary vptr at +0x57c (vtable DllField:0010AA10, 4 slots)
-class Unk_DllField_vtable_0010A9FC : public Unk_DllField_vtable_0010B06C {
+class Unk_DllField_vtable_0010A9FC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_0010A9FC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    u8 unk_C4[0x1c];
+    u32 m_4;  // +0x4, 1 fn
+    u8 unk_8[0xd8];
     u32 m_e0;  // +0xe0, 1 fn
     u8 unk_E4[0xc];
     u32 m_f0;  // +0xf0, 1 fn

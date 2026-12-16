@@ -312,6 +312,8 @@ struct Unk_DllField_Init27D10 {
 
 struct Unk_DllField_FlagArray {
     u8* m_flags;
+    u8 m_unk04[0xc];
+    u32 m_10;
 };
 
 struct Unk_DllField_Ratio {

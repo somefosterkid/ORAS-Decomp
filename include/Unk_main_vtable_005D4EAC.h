@@ -15,8 +15,7 @@ struct Unk_main_vtable_005D4EAC_Poly {
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D4EAC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D4EAC();  // slots 0,1
     Unk_main_vtable_005D4EAC_Poly *m_4;  // +0x4, 1 fn, slots called 0x4
     u8 unk_8[0x3c];
     void * m_44;  // +0x44, 1 fn

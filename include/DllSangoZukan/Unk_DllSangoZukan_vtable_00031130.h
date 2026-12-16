@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllSangoZukan_vtable_00031130 {
 public:
-    Unk_DllSangoZukan_vtable_00031130();  // ctor DllSangoZukan:00026628 DllSangoZukan:00026678
     virtual ~Unk_DllSangoZukan_vtable_00031130();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

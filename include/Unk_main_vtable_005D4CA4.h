@@ -10,7 +10,7 @@
 //   base nn::fnd::HeapBase at +0x0
 class Unk_main_vtable_005D4CA4 {
 public:
-    Unk_main_vtable_005D4CA4();  // ctor code.bin:001438EC code.bin:001F58E8 code.bin:001F5970 code.bin:001F6A94 code.bin:001F6B1C code.bin:0052B5E4
+    Unk_main_vtable_005D4CA4();  // ctor code.bin:001438EC code.bin:001F58E8 code.bin:001F5970 code.bin:001F6A94 code.bin:001F6B1C
     virtual ~Unk_main_vtable_005D4CA4();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
