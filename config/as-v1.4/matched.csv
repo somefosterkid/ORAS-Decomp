@@ -9891,6 +9891,7 @@ DllBattle:0x0001E530,push,src/DllBattle/BtlLeafMisc.cpp,1669c5b34127eba4
 DllBattle:0x0001E624,f_DllBattle_0001E624,src/DllBattle/unsorted/f_DllBattle_0001E624.cpp,6009c462e1285066
 DllBattle:0x0001E644,f_DllBattle_0001E644,src/DllBattle/generated/tiny_000.cpp,257959a920493a9b
 DllBattle:0x0001F09C,pick,src/DllBattle/BtlLeafMisc.cpp,9ea2ec12a174843f
+DllBattle:0x00020D3C,f_DllBattle_00020D3C,src/DllBattle/BtlRecList.cpp,2c5023884de59d15
 DllBattle:0x00024528,sub_DllBattle_00024528,src/DllBattle/m2c/DllBattle_000242B8.cpp,167335faf8329f45
 DllBattle:0x00028B84,f_DllBattle_00028B84,src/DllBattle/unsorted/f_DllBattle_00028B84.cpp,d77481fb0a57a54c
 DllBattle:0x00028B8C,f_DllBattle_00028B8C,src/DllBattle/generated/tiny_000.cpp,e0dc8a172e4a2d4c
