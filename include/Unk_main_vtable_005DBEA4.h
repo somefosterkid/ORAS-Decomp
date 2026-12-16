@@ -11,7 +11,7 @@ struct Unk_main_005DBEA4_Node {
     Unk_main_005DBEA4_Node* m_next;
 };
 
-#include "proto/sub_00165F10.h"
+void sub_00165F10(void* alloc, void* node);   // code.bin:00165F10, destroys a node
 void sub_00166864(void* p);                   // code.bin:00166864, frees a node
 
 struct Unk_main_vtable_005DBEA4 {

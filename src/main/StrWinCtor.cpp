@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005DE3CC.h"
-#include "proto/sub_0012BB30.h"
 
+void* sub_0012BB30(Unk_main_vtable_005DE3CC_Poly* o, u32 size, int v, int flag);
 
 //? 0x003A72FC Unk_main_vtable_005DE3CC::Unk_main_vtable_005DE3CC@C1
 Unk_main_vtable_005DE3CC::Unk_main_vtable_005DE3CC(void* a14, u32 count, u8 b23, Unk_main_vtable_005DE3CC_Poly* heap, u32 c, u8 flag2a)

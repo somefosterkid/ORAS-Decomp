@@ -132,4 +132,4 @@ public:
 };
 
 bool f_DllBattle_000D2BFC();
-#include "proto/f_DllBattle_0007B8AC.h"
+void f_DllBattle_0007B8AC(Unk_DllContest_15110_Part* part);
