@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005E1930;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_00011478_Poly {
     virtual void vf0();
@@ -13,6 +14,8 @@ struct Unk_DllStatus_vtable_00011478_Poly {
 // module DllStatus; vtable of 3 slots
 class Unk_DllStatus_vtable_00011478 {
 public:
+    Unk_DllStatus_vtable_00011478();  // ctor DllStatus:0000E9C0 DllStatus:0000EA28
+    Unk_DllStatus_vtable_00011478(Unk_main_vtable_005E1930 *a1);  // ctor DllStatus:0000E010
     virtual ~Unk_DllStatus_vtable_00011478();  // slots 0,1
     virtual void vf2();  // slot 2
     u8 m_4;  // +0x4, 1 fn

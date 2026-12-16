@@ -8,6 +8,7 @@
 // module DllBattle; vtable of 6 slots
 class Unk_DllBattle_vtable_000E5084 {
 public:
+    Unk_DllBattle_vtable_000E5084();  // ctor DllBattle:00003118
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

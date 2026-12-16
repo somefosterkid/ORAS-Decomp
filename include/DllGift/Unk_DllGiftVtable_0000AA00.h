@@ -19,6 +19,7 @@ struct Unk_DllGiftVtable_0000AA00_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllGiftVtable_0000AA00 {
 public:
+    Unk_DllGiftVtable_0000AA00();  // ctor DllGift:00004280
     virtual ~Unk_DllGiftVtable_0000AA00();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)

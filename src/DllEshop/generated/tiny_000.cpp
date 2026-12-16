@@ -7,7 +7,7 @@
 
 u32 f_DllEshop_000001F0();
 u32 f_DllEshop_000001F8(u32);
-u32 f_DllEshop_00000348(u32);
+u32 f_DllEshop_00000348(u8 *);
 u32 f_DllEshop_00000238(u32);
 u32 f_DllEshop_00000370(u32, u32, u32, u32);
 
@@ -83,13 +83,13 @@ void f_DllEshop_00001A44()
 u32 f_DllEshop_00001A48(u8 *a0)
 {
     if (*(u32 *)(a0 + 64) == 0) {
-        f_DllEshop_00000348((u32)(a0 + 40));
+        f_DllEshop_00000348((a0 + 40));
         f_DllEshop_00000238((u32)0xA);
         return 1;
     }
     ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 64)) + 24)))(*(u32 *)(a0 + 64));
     *(u32 *)(a0 + 64) = 0;
-    f_DllEshop_00000348((u32)(a0 + 40));
+    f_DllEshop_00000348((a0 + 40));
     f_DllEshop_00000238((u32)0xA);
     return 1;
 }

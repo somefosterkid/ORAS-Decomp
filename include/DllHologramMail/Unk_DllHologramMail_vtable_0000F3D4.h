@@ -15,6 +15,7 @@ struct Unk_DllHologramMail_vtable_0000F3D4_Poly {
 // module DllHologramMail; vtable of 9 slots
 class Unk_DllHologramMail_vtable_0000F3D4 {
 public:
+    Unk_DllHologramMail_vtable_0000F3D4(u32 a1);  // ctor DllHologramMail:0000433C
     virtual ~Unk_DllHologramMail_vtable_0000F3D4();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3

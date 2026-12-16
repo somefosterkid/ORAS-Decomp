@@ -148,8 +148,8 @@ u32 sub_004B7544(u32, u32, u32, u32);
 u32 sub_004B7B50(u32, u32, u32, u32);
 u32 sub_004C0960(u8 *, u32, u8);
 u32 sub_004C09D4(u8 *, u8);
-u32 sub_004C0318(u32, u32);
-u32 sub_004C040C(u32, u32, u32, u32);
+u32 sub_004C0318(u8 *, u32);
+u32 sub_004C040C(u8 *, u32, u32, u32);
 u32 sub_00176688(u32, u32);
 u32 sub_004BFD2C(u32);
 u32 sub_004B2488(u32);
@@ -194,7 +194,7 @@ extern "C" u8 data_00617880[];
 extern "C" u8 data_006178C0[];
 extern "C" u8 data_00617918[];
 u32 sub_00152EFC(u32);
-u32 sub_0011BFE4(u32, u32);
+u32 sub_0011BFE4(u8 *, u32);
 u32 sub_004BEF74(u32, u32, u8);
 u32 sub_004BEF88(u32, u32, u8);
 u32 sub_004CF360(u32, u8 *, u32, u32);
@@ -215,7 +215,7 @@ u32 sub_00152F40(u32);
 u32 sub_004D26B0(u32);
 extern "C" u8 data_00617A64[];
 u32 sub_001532E0(u32);
-u32 sub_004D09E8(u32, u32);
+u32 sub_004D09E8(u32, u8 *);
 u32 sub_003B33D0(u32);
 u32 sub_004D09C8(u32, u32);
 u32 sub_00153318(u32);
@@ -229,7 +229,7 @@ u32 sub_001531AC(u32);
 u32 sub_004D3638(u32, u32, u32);
 u32 sub_004D3964(u32, u8 *, u32);
 extern "C" u8 data_0062B52C[];
-u32 sub_004A97F4(u32, u32);
+u32 sub_004A97F4(u8 *, u32);
 u32 sub_0044E60C(u32);
 u32 sub_0019C9A0();
 u32 sub_0019C9A8();
@@ -250,7 +250,7 @@ u32 sub_004E3F90(u32);
 u32 sub_0019C768(u8 *);
 u32 sub_0012FE90(u8 *);
 u32 sub_0011FBB8(u32, u32);
-u32 sub_004E5E8C(u32);
+u32 sub_004E5E8C(u8 *);
 u32 sub_001256F4();
 u32 sub_004E7AD8(u32);
 u32 sub_003A5F00(u32, u8 *, u32);
@@ -1012,7 +1012,7 @@ u32 sub_004C027C(u8 *a0, u32 a1)
     if (*(u32 *)(a0 + 4) == 0) {
         return 0;
     }
-    sub_004C0318((u32)(a0 + 4), a1);
+    sub_004C0318((a0 + 4), a1);
     return 1;
 }
 
@@ -1022,7 +1022,7 @@ u32 sub_004C02C4(u8 *a0, u32 a1, u32 a2, u32 a3)
     if (*(u32 *)(a0 + 4) == 0) {
         return 0;
     }
-    sub_004C040C((u32)(a0 + 4), a1, a2, a3);
+    sub_004C040C((a0 + 4), a1, a2, a3);
     return 1;
 }
 
@@ -2151,7 +2151,7 @@ void sub_004CF154(u8 *a0)
 //! 0x004CF15C sub_004CF15C
 u32 sub_004CF15C(u8 *a0, u32 a1)
 {
-    u32 v0 = sub_0011BFE4((u32)((a0 + 1024) + 296), a1);
+    u32 v0 = sub_0011BFE4(((a0 + 1024) + 296), a1);
     return *(u32 *)((u8 *)v0);
 }
 
@@ -2323,7 +2323,7 @@ u32 sub_004D2954(u8 *a0, u32 a1)
 bool sub_004D2970(u8 *a0)
 {
     u32 v0 = sub_001532E0(*(u32 *)(a0 + 12));
-    u32 v1 = sub_004D09E8(*(u32 *)data_00617A64, (u32)a0);
+    u32 v1 = sub_004D09E8(*(u32 *)data_00617A64, a0);
     return (v0 != v1);
 }
 
@@ -2427,7 +2427,7 @@ void sub_004D40D4()
 //! 0x004D486C sub_004D486C
 u32 sub_004D486C(u32 a0, u32 a1)
 {
-    u32 v0 = sub_004A97F4((u32)((u8 *)*(u32 *)data_0062B52C + 36), a1);
+    u32 v0 = sub_004A97F4(((u8 *)*(u32 *)data_0062B52C + 36), a1);
     return *(u32 *)((u8 *)v0 + 100);
 }
 
@@ -3010,11 +3010,11 @@ u32 sub_004E6B84(u8 *a0)
     if ((*(u32 *)(a0 + 40) & 1) == 0) {
         return 1;
     }
-    u32 v0 = sub_004E5E8C((u32)(a0 + 20));
+    u32 v0 = sub_004E5E8C((a0 + 20));
     if (v0 != 0) {
         return 0;
     }
-    u32 v1 = sub_004E5E8C((u32)(a0 + 28));
+    u32 v1 = sub_004E5E8C((a0 + 28));
     if (v1 == 0) {
         return 1;
     }

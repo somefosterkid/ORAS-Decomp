@@ -8,6 +8,7 @@
 // module DllTradeDemo; vtable of 6 slots
 class Unk_DllTradeDemo_vtable_00002118 {
 public:
+    Unk_DllTradeDemo_vtable_00002118();  // ctor DllTradeDemo:00001970 DllTradeDemo:000019F0
     virtual ~Unk_DllTradeDemo_vtable_00002118();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

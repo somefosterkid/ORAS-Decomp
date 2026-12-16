@@ -13,6 +13,7 @@ struct Unk_DllLiveCup_vtable_0000BB54_Poly {
 // module DllLiveCup; vtable of 2 slots
 class Unk_DllLiveCup_vtable_0000BB54 {
 public:
+    Unk_DllLiveCup_vtable_0000BB54();  // ctor DllLiveCup:00000B2C
     virtual ~Unk_DllLiveCup_vtable_0000BB54();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn

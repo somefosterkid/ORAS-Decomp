@@ -16,6 +16,7 @@ struct Unk_DllPorocCase_vtable_0001098C_Poly {
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllPorocCase_vtable_0001098C {
 public:
+    Unk_DllPorocCase_vtable_0001098C(u32 a1, u32 a2);  // ctor DllPorocCase:00001148
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

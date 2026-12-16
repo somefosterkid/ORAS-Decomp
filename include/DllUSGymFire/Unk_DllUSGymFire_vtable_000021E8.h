@@ -9,6 +9,7 @@
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllUSGymFire_vtable_000021E8 {
 public:
+    Unk_DllUSGymFire_vtable_000021E8();  // ctor DllUSGymFire:00001040
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

@@ -5,7 +5,7 @@
 u32 f_DllSkyTrip_00008458();
 u32 f_DllSkyTrip_00000340(u32, u32);
 u32 f_DllSkyTrip_00000350(u32, u32, u32);
-u32 f_DllSkyTrip_00000808(u32);
+u32 f_DllSkyTrip_00000808(u8 *);
 
 //! DllSkyTrip:0x00000D00 f_DllSkyTrip_00000D00
 void f_DllSkyTrip_00000D00()
@@ -140,7 +140,7 @@ void f_DllSkyTrip_00008B58()
 //! DllSkyTrip:0x0000B8C8 f_DllSkyTrip_0000B8C8
 u8 *f_DllSkyTrip_0000B8C8(u8 *a0)
 {
-    u32 v0 = f_DllSkyTrip_00000808((u32)(a0 + 8));
+    u32 v0 = f_DllSkyTrip_00000808((a0 + 8));
     return ((u8 *)v0 - 8);
 }
 

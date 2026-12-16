@@ -15,6 +15,7 @@ struct Unk_main_vtable_005DB45C_Poly {
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DB45C {
 public:
+    Unk_main_vtable_005DB45C(u32 a1, u32 a2);  // ctor code.bin:0031CB54
     virtual ~Unk_main_vtable_005DB45C();  // slots 0,1
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 2 fn

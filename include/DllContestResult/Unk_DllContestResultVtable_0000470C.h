@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLCONTESTRESULTVTABLE_0000470C_H
 #define INCLUDE_UNK_DLLCONTESTRESULTVTABLE_0000470C_H
 
@@ -20,6 +20,7 @@ public:
     Unk_DllContestResultVtable_00004510 * m_4;  // +0x4
     u32 m_8;  // +0x8, step
     u8 m_c;  // +0xc, done flag
+    u8 unk_10[0x30];  // typeinfer: highest offset the code touches
 };
 
 inline Unk_DllContestResultVtable_0000470C::Unk_DllContestResultVtable_0000470C()

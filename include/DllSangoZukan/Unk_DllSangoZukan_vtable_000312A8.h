@@ -8,6 +8,7 @@
 // module DllSangoZukan; vtable of 2 slots
 class Unk_DllSangoZukan_vtable_000312A8 {
 public:
+    Unk_DllSangoZukan_vtable_000312A8(u32 a1);  // ctor DllSangoZukan:00001BB4
     virtual ~Unk_DllSangoZukan_vtable_000312A8();  // slots 0,1
     void * m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 3 fn

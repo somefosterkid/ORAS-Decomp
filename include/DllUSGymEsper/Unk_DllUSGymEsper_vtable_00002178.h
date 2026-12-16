@@ -78,6 +78,7 @@ struct Unk_DllUSGymEsper_vtable_00002178_Poly {
 // module DllUSGymEsper; vtable of 14 slots
 class Unk_DllUSGymEsper_vtable_00002178 {
 public:
+    Unk_DllUSGymEsper_vtable_00002178();  // ctor DllUSGymEsper:00001288
     virtual ~Unk_DllUSGymEsper_vtable_00002178();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

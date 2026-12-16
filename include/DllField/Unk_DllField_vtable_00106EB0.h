@@ -19,6 +19,7 @@ struct Unk_DllField_vtable_00106EB0_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllField_vtable_00106EB0 {
 public:
+    Unk_DllField_vtable_00106EB0();  // ctor DllField:00012B20
     virtual void vf0();  // slot 0
     virtual ~Unk_DllField_vtable_00106EB0();  // slots 1,2
     Unk_DllField_vtable_00106EB0_Poly *m_4;  // +0x4, 2 fn, slots called 0x18

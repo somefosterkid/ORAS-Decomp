@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005E1930;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSparring_vtable_000197D8_Poly {
     virtual void vf0();
@@ -54,6 +55,7 @@ struct Unk_DllSparring_vtable_000197D8_Poly {
 // module DllSparring; vtable of 50 slots
 class Unk_DllSparring_vtable_000197D8 {
 public:
+    Unk_DllSparring_vtable_000197D8(Unk_main_vtable_005E1930 *a1);  // ctor DllSparring:00010FCC
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

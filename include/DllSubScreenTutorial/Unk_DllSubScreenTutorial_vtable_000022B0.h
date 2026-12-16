@@ -17,6 +17,7 @@ struct Unk_DllSubScreenTutorial_vtable_000022B0_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllSubScreenTutorial_vtable_000022B0 {
 public:
+    Unk_DllSubScreenTutorial_vtable_000022B0();  // ctor DllSubScreenTutorial:00000FF8
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

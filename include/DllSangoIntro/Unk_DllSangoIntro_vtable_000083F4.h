@@ -8,6 +8,7 @@
 // module DllSangoIntro; vtable of 6 slots
 class Unk_DllSangoIntro_vtable_000083F4 {
 public:
+    Unk_DllSangoIntro_vtable_000083F4();  // ctor DllSangoIntro:00006AF4 DllSangoIntro:00006B44
     virtual ~Unk_DllSangoIntro_vtable_000083F4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

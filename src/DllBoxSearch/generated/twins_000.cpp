@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-u32 f_DllBoxSearch_00000180(u32);
+u32 f_DllBoxSearch_00000180(u8 *);
 
 //! DllBoxSearch:0x000005C0 f_DllBoxSearch_000005C0
 u32 f_DllBoxSearch_000005C0(u8 *a0)
 {
-    u32 v0 = f_DllBoxSearch_00000180((u32)a0);
+    u32 v0 = f_DllBoxSearch_00000180(a0);
     return (v0 != 0 ? *(u32 *)(a0 + 0x20) : 2);
 }
 

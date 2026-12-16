@@ -13,8 +13,8 @@ u32 f_DllBattleVideoPlayer_00000578();
 u32 f_DllBattleVideoPlayer_00000660(u32, u32);
 u32 f_DllBattleVideoPlayer_00000230(u32, u32, u32, u32);
 u32 f_DllBattleVideoPlayer_00000668(u32, u32);
-u32 f_DllBattleVideoPlayer_00000AB0(u32);
-u32 f_DllBattleVideoPlayer_00000AB8(u32);
+u32 f_DllBattleVideoPlayer_00000AB0(u8 *);
+u32 f_DllBattleVideoPlayer_00000AB8(u8 *);
 u32 f_DllBattleVideoPlayer_00000AC0();
 
 //! DllBattleVideoPlayer:0x00000B14 f_DllBattleVideoPlayer_00000B14
@@ -181,8 +181,8 @@ u32 f_DllBattleVideoPlayer_0000D9C4(u8 *a0, u32 a1)
 u32 f_DllBattleVideoPlayer_0000D9D8(u8 *a0)
 {
     *(u32 *)(a0 + 136) = 0;
-    f_DllBattleVideoPlayer_00000AB0((u32)a0);
-    u32 v2 = f_DllBattleVideoPlayer_00000AB8((u32)a0);
+    f_DllBattleVideoPlayer_00000AB0(a0);
+    u32 v2 = f_DllBattleVideoPlayer_00000AB8(a0);
     if (v2 == 0) {
         return v2;
     }

@@ -16,6 +16,7 @@ struct Unk_main_vtable_005DD2F8_Poly {
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005DD2F8 {
 public:
+    Unk_main_vtable_005DD2F8();  // ctor code.bin:003541E4
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

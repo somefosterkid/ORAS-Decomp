@@ -8,6 +8,7 @@
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005D95FC {
 public:
+    Unk_main_vtable_005D95FC();  // ctor code.bin:0024EAA8
     virtual ~Unk_main_vtable_005D95FC();  // slots 0,1
 };
 

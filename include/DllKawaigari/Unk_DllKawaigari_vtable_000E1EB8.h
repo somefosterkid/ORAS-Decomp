@@ -8,6 +8,7 @@
 // module DllKawaigari; vtable of 6 slots
 class Unk_DllKawaigari_vtable_000E1EB8 {
 public:
+    Unk_DllKawaigari_vtable_000E1EB8();  // ctor DllKawaigari:0003FC24 DllKawaigari:0003FC5C
     virtual ~Unk_DllKawaigari_vtable_000E1EB8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

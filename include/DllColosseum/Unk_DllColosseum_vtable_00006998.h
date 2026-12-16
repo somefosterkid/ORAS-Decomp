@@ -14,6 +14,7 @@ struct Unk_DllColosseum_vtable_00006998_Poly {
 // module DllColosseum; vtable of 9 slots
 class Unk_DllColosseum_vtable_00006998 {
 public:
+    Unk_DllColosseum_vtable_00006998();  // ctor DllColosseum:00005198
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

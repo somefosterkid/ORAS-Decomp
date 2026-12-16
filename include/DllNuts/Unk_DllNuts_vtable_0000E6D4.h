@@ -8,6 +8,7 @@
 // module DllNuts; vtable of 2 slots
 class Unk_DllNuts_vtable_0000E6D4 {
 public:
+    Unk_DllNuts_vtable_0000E6D4();  // ctor DllNuts:00007780
     virtual ~Unk_DllNuts_vtable_0000E6D4();  // slots 0,1
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 2 fn

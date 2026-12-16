@@ -8,6 +8,7 @@
 // module DllFieldEventEntranceIn; vtable of 8 slots
 class Unk_DllFieldEventEntranceIn_vtable_000028E0 {
 public:
+    Unk_DllFieldEventEntranceIn_vtable_000028E0();  // ctor DllFieldEventEntranceIn:000005D8
     virtual ~Unk_DllFieldEventEntranceIn_vtable_000028E0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

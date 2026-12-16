@@ -28,6 +28,7 @@ struct Unk_DllBattleVideoPlayer_vtable_0000FEE4_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllBattleVideoPlayer_vtable_0000FEE4 {
 public:
+    Unk_DllBattleVideoPlayer_vtable_0000FEE4();  // ctor DllBattleVideoPlayer:0000D930
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

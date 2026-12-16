@@ -8,6 +8,7 @@
 // module code.bin; vtable of 9 slots
 class Unk_main_vtable_005DADA0 {
 public:
+    Unk_main_vtable_005DADA0();  // ctor code.bin:0010F64C code.bin:003A489C code.bin:003A491C
     virtual ~Unk_main_vtable_005DADA0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)

@@ -63,6 +63,7 @@ struct Unk_DllUSGymFighting_vtable_00001174_Poly {
 // module DllUSGymFighting; vtable of 14 slots
 class Unk_DllUSGymFighting_vtable_00001174 {
 public:
+    Unk_DllUSGymFighting_vtable_00001174();  // ctor DllUSGymFighting:00000B98
     virtual ~Unk_DllUSGymFighting_vtable_00001174();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -8,6 +8,7 @@
 // module DllTrialDownload; vtable of 6 slots
 class Unk_DllTrialDownload_vtable_00008650 {
 public:
+    Unk_DllTrialDownload_vtable_00008650();  // ctor DllTrialDownload:00002F6C DllTrialDownload:00002FC8
     virtual ~Unk_DllTrialDownload_vtable_00008650();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

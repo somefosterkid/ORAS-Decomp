@@ -9,6 +9,7 @@
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllPssMainMenu_vtable_000033D0 {
 public:
+    Unk_DllPssMainMenu_vtable_000033D0();  // ctor DllPssMainMenu:000020C8
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

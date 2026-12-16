@@ -19,6 +19,7 @@ struct Unk_DllCommWaitVtable_00001120_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllCommWaitVtable_00001120 {
 public:
+    Unk_DllCommWaitVtable_00001120();  // ctor DllCommWait:0000085C
     virtual ~Unk_DllCommWaitVtable_00001120();  // slots 0,1
     Unk_DllCommWaitVtable_00001120_Poly *m_4;  // +0x4, 2 fn, slots called 0x18
 };

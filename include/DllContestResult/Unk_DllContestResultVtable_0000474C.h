@@ -8,6 +8,7 @@
 // module DllContestResult; vtable of 6 slots
 class Unk_DllContestResultVtable_0000474C {
 public:
+    Unk_DllContestResultVtable_0000474C();  // ctor DllContestResult:00001BFC
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

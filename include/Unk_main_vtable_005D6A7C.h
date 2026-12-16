@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DAD0C.h"
 
+class Unk_main_vtable_005D79E8;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D6A7C_Poly {
     virtual void vf0();
@@ -38,6 +39,11 @@ struct Unk_main_vtable_005D6A7C_Poly {
 // base object Unk_main_vtable_005DAC48 at +0x5c (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005D6A7C {
 public:
+    Unk_main_vtable_005D6A7C();  // ctor code.bin:002057C4 code.bin:0020581C code.bin:002447FC code.bin:0024610C code.bin:00246DC0 code.bin:002474C4 code.bin:0024751C code.bin:00254FFC code.bin:00271C6C code.bin:00271CD0 code.bin:0029450C code.bin:00294578 code.bin:002A33E8
+    Unk_main_vtable_005D6A7C(u32 a1);  // ctor code.bin:00243A74 code.bin:0024733C code.bin:0024CDE4 code.bin:0024D050
+    Unk_main_vtable_005D6A7C(u32 a1, Unk_main_vtable_005D79E8 *a2);  // ctor code.bin:0022DB5C code.bin:00245424
+    Unk_main_vtable_005D6A7C(u32 a1, Unk_main_vtable_005DAD0C *a2);  // ctor code.bin:00294424
+    Unk_main_vtable_005D6A7C(u32 a1, u32 a2);  // ctor code.bin:0022D8C0
     virtual ~Unk_main_vtable_005D6A7C();  // slots 0,1
     u8 unk_4[0x18];
     void * m_1c;  // +0x1c, 1 fn

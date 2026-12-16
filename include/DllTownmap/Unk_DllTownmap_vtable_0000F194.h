@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F194_Poly {
     virtual void vf0();
@@ -13,6 +14,7 @@ struct Unk_DllTownmap_vtable_0000F194_Poly {
 // module DllTownmap; vtable of 2 slots
 class Unk_DllTownmap_vtable_0000F194 {
 public:
+    Unk_DllTownmap_vtable_0000F194(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllTownmap:00003510
     virtual ~Unk_DllTownmap_vtable_0000F194();  // slots 0,1
     u8 unk_4[0x8];
     Unk_DllTownmap_vtable_0000F194_Poly *m_c;  // +0xc, 2 fn, slots called 0x4

@@ -22,6 +22,7 @@ struct Unk_DllHologramMail_vtable_0000EE4C_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllHologramMail_vtable_0000EE4C {
 public:
+    Unk_DllHologramMail_vtable_0000EE4C();  // ctor DllHologramMail:00008E4C
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

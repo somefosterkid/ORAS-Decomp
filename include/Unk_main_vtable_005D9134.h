@@ -8,6 +8,8 @@
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005D9134 {
 public:
+    Unk_main_vtable_005D9134();  // ctor code.bin:00285ED8 code.bin:0028A1D4
+    Unk_main_vtable_005D9134(u32 a1);  // ctor code.bin:005708BC
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     void * m_4;  // +0x4, 2 fn

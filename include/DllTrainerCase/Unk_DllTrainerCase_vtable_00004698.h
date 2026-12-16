@@ -18,7 +18,17 @@ struct Unk_DllTrainerCase_vtable_00004698_Poly {
     virtual void vf9();
     virtual void vf10();
     virtual void vf11(u32 a1);
-    virtual void vf12(u32 a1);
+    virtual void vf12();
+};
+
+// Records reached through +0x78 / +0x7c. Names guessed; only the offsets are the game's.
+struct Unk_DllTrainerCase_Rec78 {
+    u8 unk_0[0x38];
+    void* m_38;
+};
+struct Unk_DllTrainerCase_Rec7C {
+    u8 unk_0[4];
+    u32 m_4;
 };
 
 // module DllTrainerCase; vtable of 12 slots
@@ -60,8 +70,8 @@ public:
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
     void * m_74;  // +0x74, 1 fn
-    void * m_78;  // +0x78, 2 fn
-    u32 m_7c;  // +0x7c, 2 fn
+    Unk_DllTrainerCase_Rec78 *m_78;  // +0x78, 2 fn
+    Unk_DllTrainerCase_Rec7C *m_7c;  // +0x7c, 2 fn
     u8 unk_80[0x8];
     Unk_DllTrainerCase_vtable_00004698_Poly *m_88;  // +0x88, 2 fn, slots called 0x2c,0x30
     u32 m_8c;  // +0x8c, 1 fn

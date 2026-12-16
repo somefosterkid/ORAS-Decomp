@@ -12,10 +12,12 @@ class Unk_main_Resource_003D9F08 {
 public:
     ~Unk_main_Resource_003D9F08();
 };
+class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DD4D0 {
 public:
+    Unk_main_vtable_005DD4D0(Unk_main_vtable_005E1930 *a1);  // ctor code.bin:00366CE4
     virtual ~Unk_main_vtable_005DD4D0();  // slots 0,1
     void* m_4;  // +0x4, 3 fn
     u8 unk_8[0x4];
