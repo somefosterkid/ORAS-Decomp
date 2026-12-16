@@ -43,9 +43,9 @@ u32 f_DllKawaigari_000029F8()
 }
 
 //! DllKawaigari:0x00003B6C f_DllKawaigari_00003B6C
-u32 f_DllKawaigari_00003B6C(u8 *a0)
+u8 *f_DllKawaigari_00003B6C(u8 *a0)
 {
-    *(u32 *)(a0 + 3240) = (u32)(a0 + 2160);
+    *(u8 **)(a0 + 3240) = (a0 + 2160);
     return 0;
 }
 

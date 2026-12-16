@@ -56,7 +56,7 @@ void f_DllUSPassage_000003B4()
 //! DllUSPassage:0x000003C0 f_DllUSPassage_000003C0
 void f_DllUSPassage_000003C0(u8 *a0, u8 *a1)
 {
-    *(u32 *)(a0 + 24) = (u32)a1;
+    *(u8 **)(a0 + 24) = a1;
     *(u32 *)(a0 + 32) = *(u32 *)(a1 + 416);
 }
 
