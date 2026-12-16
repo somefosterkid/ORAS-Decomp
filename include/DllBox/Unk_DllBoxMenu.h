@@ -5,6 +5,8 @@ struct Unk_DllBoxMenuOwner {
     u32 m_00;
     u8 pad_04[0x20];
     u32 m_24;
+    u8 pad_28[8];
+    u16 m_30;
 };
 struct Unk_DllBoxSlot {
     u8 pad_00[0x1C];
@@ -26,11 +28,15 @@ struct Unk_DllBoxMenuCursor {
     u8 m_1e;
     u8 pad_1f;
     s16 m_20;
+    u8 pad_22[0x1A];
+    u32 m_3c;
 };
 struct Unk_DllBoxMenu {
     u8 pad_00[4];
     Unk_DllBoxMenuCursor m_04;
-    u8 pad_28[0x28];
+    u32 m_44;
+    u32 m_48;
+    u8 pad_4c[4];
     Unk_DllBoxMenuView *m_50;
     u32 m_54;
 };
