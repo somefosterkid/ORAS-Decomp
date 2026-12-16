@@ -4548,6 +4548,7 @@ where,symbol,source,key
 0x003BB1F4,sub_003BB1F4,src/main/generated/tiny_003.cpp,e37f2c01ccc73c16
 0x003BB214,sub_003BB214,src/main/generated/tiny_003.cpp,173deb3cfa4050c5
 0x003BB228,sub_003BB228,src/main/generated/tiny_003.cpp,1cc8f96486974408
+0x003BB758,sub_main_003BB758,src/main/autoport/main_003BB758.cpp,d3fe5416e6de7fc1
 0x003BB808,sub_003BB808,src/main/generated/tiny_003.cpp,0d2c933973ecd1d4
 0x003BB920,sub_003BB920,src/main/generated/fwd_000.cpp,37b868740cc5dedb
 0x003BBB38,sub_003BBB38,src/main/generated/tiny_003.cpp,31aacb1c5839d917
