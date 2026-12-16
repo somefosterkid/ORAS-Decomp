@@ -5,12 +5,20 @@
 
 // Unnamed DllField object whose constructor is f_DllField_0007E168 (size 0xA4). Only the
 // offsets are the game's; names are guesses.
-struct Unk_DllField_FlagBlock7DA;
+
+struct Unk_DllField_Cfg7DA {
+    u8 m_unk00[0xC];
+    u16 m_0C;
+};
 
 struct Unk_DllField_Holder7DA {
-    Unk_DllField_FlagBlock7DA* m_00;
-    u8 m_unk04[0x24];
-    void* m_28;
+    u8* m_00;
+    u8 m_unk04[0x10];
+    void* m_14;
+    u8 m_unk18[0x10];
+    Unk_DllField_Cfg7DA* m_28;
+    u8 m_unk2C[0x158];
+    u32 m_184;
 };
 
 struct Unk_DllField_Ctx7DA {
