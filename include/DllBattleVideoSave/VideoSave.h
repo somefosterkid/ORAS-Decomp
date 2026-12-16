@@ -37,7 +37,29 @@ struct Unk_DllBattleVideoSave_Heap {
     void Cleanup();
 };
 
-struct Unk_DllBattleVideoSave_Obj;
+// Imported helpers used by f_DllBattleVideoSave_00001110 (other modules).
+s32 f_DllBattleVideoSave_00000330(void* p);
+s32 f_DllBattleVideoSave_000001E8(void* p, u32 a, u32 b);
+void f_DllBattleVideoSave_00000338(void* p, u32 a);
+void f_DllBattleVideoSave_000001F0(u32 a, u32 b, s32 c, u32 d);
+void f_DllBattleVideoSave_00000340(void* p, u32 a, u32 b, u32 c, u32 d);
+
+struct Unk_DllBattleVideoSave_Obj {
+    u8 unk_0[0x24];
+    void* m_value24;
+    void* m_value28;
+    u8 unk_2C[0x30];
+    void* m_value5C;
+    u8 unk_60[0x18];
+    u8 m_value78;
+    u8 unk_79[0x17];
+    u8 m_value90;
+    u8 unk_91[0xB];
+    u8 m_value9C;
+    u8 unk_9D[3];
+    void* m_valueA0;
+    u8 m_valueA4;
+};
 void f_DllBattleVideoSave_00001200(Unk_DllBattleVideoSave_Obj* obj, u32 a, u32 b);
 u32 f_DllBattleVideoSave_00001110(Unk_DllBattleVideoSave_Obj* obj);
 void f_DllBattleVideoSave_00000368(void* p, u32 id);
