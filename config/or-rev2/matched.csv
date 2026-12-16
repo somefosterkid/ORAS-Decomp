@@ -5070,6 +5070,7 @@ where,symbol,source,key
 0x003EFA40,_Z10f_003EFA40PvP14Unk_main_Obj48,src/main/SmallInits_003C.cpp,baf8b56df13788a0
 0x003EFA64,sub_003EFA64,src/main/generated/tiny_003.cpp,48be84db8cf61565
 0x003EFAFC,sub_003EFAFC,src/main/generated/tiny_003.cpp,ba37866f2c121775
+0x003EFD18,sub_003EFD18,src/main/EventLaunch_003EFD18.cpp,dbd886470883a9c1
 0x003F0160,_Z10f_003F0160Pvj,src/main/SmallCalc_003C.cpp,d80731f3931c5525
 0x003F05B0,sub_003F05B0,src/main/unsorted/Chunk3CC7F4e.cpp,b42b149592248763
 0x003F05D8,sub_003F05D8,src/main/generated/tiny_003.cpp,2d599e1aa608fba3
@@ -5201,6 +5202,7 @@ where,symbol,source,key
 0x0040025C,_ZN11Unk_Owner344SetAEt,src/main/unsorted/Chunk3F446C.cpp,a649a7be05d08635
 0x00400294,sub_00400294,src/main/generated/tiny_003.cpp,aedb290a1edd9fb7
 0x004002D8,_ZN11Unk_Owner344SetBEt,src/main/unsorted/Chunk3F446C.cpp,4663ee2aee61a861
+0x00400420,SeqRunner::Update,src/main/SeqRunner_00400420.cpp,5b7f9e196cd3197d
 0x004005A4,sub_main_004005A4,src/main/autoport/main_004005A4.cpp,d99a03363336f26b
 0x00400D78,sub_main_00400D78,src/main/landlint/main_00400D78.cpp,7e04508fa0362e13
 0x00400E94,_ZNK11Unk_Slots404FindEj,src/main/unsorted/Chunk3F446C.cpp,6f39d66cca511731
