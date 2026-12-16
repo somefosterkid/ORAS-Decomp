@@ -4503,6 +4503,7 @@ where,symbol,source,key
 0x003DAB5C,sub_003DAB5C,src/main/unsorted/sub_003DAB5C.cpp,9ee85a0613ff5608
 0x003DAB64,sub_003DAB64,src/main/unsorted/sub_003DAB64.cpp,0695e18ded7745f4
 0x003DAF30,sub_003DAF30,src/main/unsorted/sub_003DAF30.cpp,f2f4324837adaf32
+0x003DAF38,Unk_003DAF30::sub_003DAF38,src/main/Unk_003DAF38.cpp,4e42ff18d53ef313
 0x003DB030,sub_main_003DB030,src/main/landlint/main_003DB030.cpp,53a0e380b5333c87
 0x003DB098,sub_003DB098,src/main/unsorted/sub_003DB098.cpp,07311dfcc2620c05
 0x003DB0A0,sub_003DB0A0,src/main/generated/tiny_003.cpp,eec3f042c6b02216
@@ -13949,6 +13950,7 @@ DllField:0x00084634,sub_DllField_00084634,src/DllField/landlint/DllField_0008463
 DllField:0x00084678,sub_DllField_00084678,src/DllField/landlint/DllField_00084678.cpp,7ee5d165b64d872d
 DllField:0x000869B0,f_DllField_000869B0,src/DllField/misc/FieldW73.cpp,9cc3cf6dcc98764b
 DllField:0x00086E50,f_DllField_00086E50,src/DllField/generated/tiny_001.cpp,3f0ae4ad95add495
+DllField:0x00086E64,FieldVisOwner::SetVisible,src/DllField/FieldVisOwner.cpp,90db33573bc9c5ba
 DllField:0x000871B4,f_DllField_000871B4,src/DllField/misc/FieldSmall3.cpp,5177cee7533bd342
 DllField:0x000871F4,f_DllField_000871F4,src/DllField/unsorted/f_DllField_000871F4.cpp,c09701e98b0a1063
 DllField:0x00087210,f_DllField_00087210,src/DllField/generated/tiny_001.cpp,2b7b24b3a725b3aa
@@ -14113,8 +14115,10 @@ DllField:0x000A069C,f_DllField_000A069C,src/DllField/generated/tiny_001.cpp,bedf
 DllField:0x000A0990,f_DllField_000A0990,src/DllField/generated/tiny_001.cpp,45fcdcb054e41e4a
 DllField:0x000A0994,f_DllField_000A0994,src/DllField/generated/tiny_001.cpp,fbe835322032ab8f
 DllField:0x000A0998,sub_DllField_000A0998,src/DllField/landlint/DllField_000A0998.cpp,6ae360a733377593
+DllField:0x000A0A24,Unk_DllField_vtable_0010A7E0::vf12,src/DllField/MapBlockStep.cpp,3b7f0646abdbfbdd
 DllField:0x000A0B34,f_DllField_000A0B34,src/DllField/misc/Field7EF00.cpp,d45cc9ea9d411e4c
 DllField:0x000A0BF4,f_DllField_000A0BF4,src/DllField/generated/tiny_001.cpp,9eb689b9d65c5b6e
+DllField:0x000A0D80,Unk_DllField_vtable_0010A7E0::vf16,src/DllField/MapBlockStep.cpp,058c5e370989ebff
 DllField:0x000A1260,f_DllField_000A1260,src/DllField/unsorted/f_DllField_000A1260.cpp,163888e7086f598a
 DllField:0x000A170C,f_DllField_000A170C,src/DllField/unsorted/f_DllField_000A170C.cpp,0d2bcb57e542513f
 DllField:0x000A1B74,f_DllField_000A1B74,src/DllField/unsorted/f_DllField_000A1B74.cpp,44f6b3aab8049f4c
