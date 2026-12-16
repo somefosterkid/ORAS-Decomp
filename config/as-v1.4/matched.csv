@@ -7417,6 +7417,7 @@ where,symbol,source,key
 0x004B9B20,sub_004B9B20,src/main/unsorted/sub_004B9B20.cpp,06908d808ccfbd56
 0x004B9B2C,sub_004B9B2C,src/main/unsorted/sub_004B9B2C.cpp,e2b85b698ae91079
 0x004B9D48,sub_004B9D48,src/main/unsorted/sub_004B9D48.cpp,12453741e9a2f9c7
+0x004BC03C,sub_main_004BC03C,src/main/unsorted/Unk_KeyAnim.cpp,4a3a1c803f535873
 0x004BCC8C,sub_004BCC8C,src/main/generated/tiny_005.cpp,c4eb8ea8d4fd02e8
 0x004BCC9C,sub_004BCC9C,src/main/generated/tiny_005.cpp,34c5e46cc9265e6b
 0x004BCD00,sub_004BCD00,src/main/unsorted/sub_004BCD00.cpp,e3f448a9d3c65c92
@@ -9484,7 +9485,8 @@ where,symbol,source,key
 0x0056D3F8,sub_0056D3F8,src/main/unsorted/sub_0056D3F8.cpp,2a75058075f149e3
 0x0056D400,sub_0056D400,src/main/unsorted/sub_0056D400.cpp,65ce22fa03a5a719
 0x0056D408,sub_0056D408,src/main/unsorted/sub_0056D408.cpp,253843be3c09aadf
-0x0056D5E8,Unk_KeyLerp3::Sample,src/main/unsorted/Unk_KeyLerp.cpp,df76fa78397d21f5
+0x0056D4E8,Unk_KeyLerp4::Sample,src/main/unsorted/Unk_KeyLerp.cpp,cd1cd1b81a601686
+0x0056D5E8,Unk_KeyLerp3::Sample,src/main/unsorted/Unk_KeyLerp.cpp,d926c34b0580b5d0
 0x0056DE40,sub_0056DE40,src/main/unsorted/sub_0056DE40.cpp,11ae32d993b2390d
 0x0056DE48,sub_0056DE48,src/main/unsorted/sub_0056DE48.cpp,405695323b28414f
 0x0056DE50,sub_0056DE50,src/main/unsorted/sub_0056DE50.cpp,50682a1161595a7f
