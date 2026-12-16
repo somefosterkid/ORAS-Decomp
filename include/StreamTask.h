@@ -23,4 +23,17 @@ struct StreamSrc {
     u8 m_55;
 };
 
+
+struct StreamWork {
+    u8 m_00[0xc];
+    u8 m_0c[0x258];
+};
+struct StreamNode {
+    u8 m_00[0xc];
+    u8 m_0c[4];
+};
+struct StreamTarget {
+    u8 m_00[0x18];
+    u8 m_18;
+};
 #endif

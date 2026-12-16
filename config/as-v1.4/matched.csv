@@ -3157,6 +3157,7 @@ where,symbol,source,key
 0x00333B04,sub_00333B04,src/main/generated/tiny_002.cpp,9bd7a93057c7f932
 0x00333B08,sub_00333B08,src/main/unsorted/Twins.cpp,e90fcb9d66e3c19a
 0x00333B18,sub_main_00333B18,src/main/autoport/main_00333B18.cpp,60b4d0409162e54a
+0x00333C94,Unk_main_vtable_005DC690::vf2,src/main/unsorted/StreamTask2.cpp,b66beb3a3307ceb3
 0x00333DB0,sub_00333DB0,src/main/unsorted/DeletingDtorsPlain.cpp,9765144b4f4f00a9
 0x00333DC0,sub_00333DC0,src/main/generated/tiny_002.cpp,3b7d48967f68d823
 0x00333DC4,sub_main_00333DC4,src/main/landlint/main_00333DC4.cpp,3f5c8a87e2a716af

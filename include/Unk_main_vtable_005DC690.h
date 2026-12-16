@@ -14,7 +14,7 @@ public:
     virtual ~Unk_main_vtable_005DC690();  // slots 0,1
     virtual void vf2();  // slot 2
     u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 1 fn
+    struct StreamNode* m_20;  // +0x20, 1 fn
     u8 unk_24[0x4];
     u32 m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 1 fn
