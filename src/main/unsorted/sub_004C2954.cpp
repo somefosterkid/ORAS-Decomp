@@ -1,6 +1,6 @@
 #include "types.h"
+#include "proto/sub_004C2634.h"
 
-extern bool sub_004C2634(void* op, void* dst, const void* src, s32 count, u32 mask);
 
 //! code.bin:0x004C2954 sub_004C2954
 bool sub_004C2954(void* op, void* dst, const void* src) {

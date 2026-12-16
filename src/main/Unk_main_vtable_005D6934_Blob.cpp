@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005D6934.h"
+#include "proto/sub_00179A88.h"
 
-extern Unk_StreamBuf *sub_00179A88(Unk_Stream *s);
 extern u32 sub_001797F0(Unk_StreamBuf *b, u32 data, u32 len, u32 flag);
 
 //! 0x0025152C sub_0025152C

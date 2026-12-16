@@ -867,8 +867,8 @@ u8 f_DllBattle_0004F734(Unk_f_DllBattle_0004F734_Arg0 *a0)
     return a0->m_4->m_10->m_10;
 }
 
-//! DllBattle:0x0004F7EC f_DllBattle_0004F7EC
-u8 f_DllBattle_0004F7EC(Unk_f_DllBattle_0004F7EC_Arg0 *a0)
+//! DllBattle:0x0004F7EC sub_DllBattle_0004F7EC
+u8 sub_DllBattle_0004F7EC(Unk_f_DllBattle_0004F7EC_Arg0 *a0)
 {
     return a0->m_1c->m_9;
 }

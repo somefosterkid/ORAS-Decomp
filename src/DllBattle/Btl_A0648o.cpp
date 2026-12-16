@@ -1,4 +1,6 @@
 #include "types.h"
+#include "proto/f_DllBattle_0004F8B8.h"
+#include "proto/sub_DllBattle_0004F7EC.h"
 #include "DllBattle/Unk_BtlMonCtx.h"
 
 u32 f_DllBattle_00071668(u8 key);
@@ -7,10 +9,8 @@ void f_DllBattle_00050DC0(u32 a, u32 b);
 void f_DllBattle_000508A8(u32 a);
 void f_DllBattle_00050884(Btl_MonCtx* a, u32 b, u32 c);
 s32 f_DllBattle_000777A0(Btl_Mon* m);
-void f_DllBattle_0004F8B8(u32* v, u32 k);
 u32 f_DllBattle_000504E4(u32 a, u32 b);
 u32 f_DllBattle_0007399C(Btl_Mon* m);
-u32 f_DllBattle_0004F7EC(u32 a);
 
 // B4C04/B9C8C/CA1F8/CAD7C: shapes known, only argument register assignment (r4/r5/r6/r7 order) differs
 //! DllBattle:0x000B879C f_DllBattle_000B879C
@@ -49,7 +49,7 @@ void f_DllBattle_000C22C4(u32 a, Btl_MonCtx* ctx, u32 c) {
 
 //! DllBattle:0x000CA6E4 f_DllBattle_000CA6E4
 void f_DllBattle_000CA6E4(u32 a, u32 b, u32 c) {
-    if (f_DllBattle_00071668(4) == c && f_DllBattle_00071668(0x1b) == 1 && f_DllBattle_0004F7EC(b) == 1) {
+    if (f_DllBattle_00071668(4) == c && f_DllBattle_00071668(0x1b) == 1 && sub_DllBattle_0004F7EC(b) == 1) {
         f_DllBattle_00050DC0(0x36, 0x1800);
     }
 }

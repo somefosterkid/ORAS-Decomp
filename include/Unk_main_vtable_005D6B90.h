@@ -4,7 +4,7 @@
 #include "types.h"
 #include "Unk_HookedBlock.h"
 
-void sub_0030182C(void *);
+#include "proto/sub_0030182C.h"
 
 // Object freed through the hook in front of it (see Unk_HookedBlock); only m_4 is known.
 class Unk_main_vtable_005D6B90 {

@@ -1,4 +1,6 @@
 #include "types.h"
+#include "proto/sub_003B5CA4.h"
+#include "proto/f_DllBattle_000B2FAC.h"
 #include "DllBattle/Unk_BtlMonCtx.h"
 #include "DllBattle/Unk_BtlSlot18.h"
 
@@ -11,8 +13,6 @@ u32 f_DllBattle_0004FD94(u32 a);
 u32 f_DllBattle_0004F9EC(u32 a);
 Btl_Cmd* f_DllBattle_0006FCC0(u32 a, u32 b, u32 c);
 void f_DllBattle_0006D88C(u32 a, Btl_Cmd* c);
-void f_DllBattle_000B2FAC(u32 a, u32 b, u32 c, Btl_Slot18* p, u32 k);
-u32 sub_003B5CA4(u16 v);
 
 //! DllBattle:0x000B1704 f_DllBattle_000B1704
 void f_DllBattle_000B1704(u32 a, u32 b, u32 c, Btl_Slot18* d) {

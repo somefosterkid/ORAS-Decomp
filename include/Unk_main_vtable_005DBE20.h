@@ -67,6 +67,6 @@ public:
 void sub_00126174(Unk_main_005DBE20_List* list);   // code.bin:00126174, bx lr
 void sub_0032A008(Unk_main_005DBE20_List* list, void* arg);   // code.bin:0032A008, follows 00329F98
 
-void sub_00165F10(Unk_main_005DBE20_List* list);   // code.bin:00165F10
+#include "proto/sub_00165F10.h"
 
 #endif

@@ -1,4 +1,6 @@
 #include "DllBackGround/BackGround.h"
+#include "proto/f_DllBackGround_000002A8.h"
+#include "proto/f_DllBackGround_00000200.h"
 #include "proto/f_DllBackGround_00003674.h"
 #include "proto/f_DllBackGround_000003A0.h"
 #include "proto/f_DllBackGround_00000398.h"
@@ -18,9 +20,7 @@ extern const s32 data_DllBackGround_000075F8[];
 // import stubs of the module (names are placeholders)
 void f_DllBackGround_000001F8(void *a, BGHelper *b, u32 c);
 void f_DllBackGround_000001B8(void *a, void *b, u32 c);
-void f_DllBackGround_00000200(void *a, u32 b);
 u32 f_DllBackGround_000001F0(void *a, u32 b);
-void f_DllBackGround_000002A8(void *a, void *b, void *c, u32 d, u32 e, u32 f);
 
 //! DllBackGround:0x000006AC _ZN10BackGround10f_000006ACEj
 void BackGround::f_000006AC(u32 a)

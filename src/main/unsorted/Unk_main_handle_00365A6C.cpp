@@ -1,8 +1,8 @@
 #include "Unk_main_small_00353EDC.h"
+#include "proto/sub_003B0D1C.h"
 
 void sub_00126174(u32 a, u32 b, u32 c);
 void sub_003B0CF0(void *p, u32 v);
-void sub_003B0D1C(void *p, u32 v);
 u32 sub_004C8CE0(void *row, u32 x);
 u32 sub_004195F4(u32 r, void *p, u32 c);
 u32 sub_0014EA9C(u32 a, u32 b, u32 c);

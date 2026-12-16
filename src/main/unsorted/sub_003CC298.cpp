@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_004D3094.h"
 
 // Names and fields are guesses; offsets and bit widths are from the binary.
 #include "main/Unk_PackedPoke3CC298.h"
@@ -8,7 +9,6 @@ extern u32 sub_0013F928(const void*);
 extern bool sub_004D3024(const void*, u32);
 extern u16 sub_004D16E4(const void*);
 extern u16 sub_00153310(const void*);
-extern u16 sub_004D3094(const void*);
 extern u8 sub_004D192C(const void*);
 extern u32 sub_004D2BF0(const void*);
 extern u32 sub_004D16F8(const void*);

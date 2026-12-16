@@ -2,6 +2,8 @@
 // built without --no_allow_fpreg_for_nonfpdata (tools/g6/flagprobe.py): moved from BackGround.cpp
 
 #include "DllBackGround/BackGround.h"
+#include "proto/f_DllBackGround_000002A8.h"
+#include "proto/f_DllBackGround_00000200.h"
 #include "proto/f_DllBackGround_00003674.h"
 #include "proto/f_DllBackGround_000003A0.h"
 #include "proto/f_DllBackGround_00000398.h"
@@ -18,9 +20,7 @@ extern const s32 data_DllBackGround_000075EC[];
 extern const s32 data_DllBackGround_000075F8[];
 void f_DllBackGround_000001F8(void *a, BGHelper *b, u32 c);
 void f_DllBackGround_000001B8(void *a, void *b, u32 c);
-void f_DllBackGround_00000200(void *a, u32 b);
 u32 f_DllBackGround_000001F0(void *a, u32 b);
-void f_DllBackGround_000002A8(void *a, void *b, void *c, u32 d, u32 e, u32 f);
 
 //! DllBackGround:0x0000183C _ZN10BackGround6SetVecEPK6BGVec8
 void BackGround::SetVec(const BGVec8 *p)

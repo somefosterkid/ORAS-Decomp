@@ -1,6 +1,6 @@
 #include "Unk_AllocHeader.h"
+#include "proto/sub_002406FC.h"
 
-void* sub_002406FC(void* obj);
 void sub_0030182C(Unk_AllocHeader* header);
 
 // runs sub_002406FC on obj and frees the allocation via its 8-byte header callback or sub_0030182C

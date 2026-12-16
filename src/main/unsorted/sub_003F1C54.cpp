@@ -1,6 +1,6 @@
 #include "Unk_RecordCollection.h"
+#include "proto/sub_0019C558.h"
 
-extern void sub_0019C558(u32 arg, void* sub);
 extern bool sub_003EFA7C(void* sub);
 
 //! code.bin:0x003F1C54 sub_003F1C54

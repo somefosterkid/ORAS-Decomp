@@ -30,7 +30,7 @@ bool f_DllBattle_000789E8(Unk_DllBattle_Target *p);
 void f_DllBattle_00046D4C(Unk_DllBattle_Target *p, u32 a, Unk_DllBattle_Obj2 *o);
 void f_DllBattle_0002A904(Unk_DllBattle_Slot *p);
 void f_DllBattle_00076190(Unk_DllBattle_Slot *p, u16 v);
-void sub_003B4B88(void *p);
+#include "proto/sub_003B4B88.h"
 
 struct Unk_DllBattle_Slot {
     void *m_unk00;

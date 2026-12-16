@@ -1,4 +1,4 @@
-// the one declaration of sub_main_0033A2A8 (g6t233 varext: 1 call sites agree on 1 arguments)
+// the one declaration of sub_main_0033A2A8 (g6t257 protofix --address code.bin:0033A2A8)
 #ifndef INCLUDE_PROTO_SUB_MAIN_0033A2A8_H
 #define INCLUDE_PROTO_SUB_MAIN_0033A2A8_H
 

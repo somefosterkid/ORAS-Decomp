@@ -1,14 +1,14 @@
 #include "types.h"
+#include "proto/sub_002A4DBC.h"
+#include "proto/sub_0024FB14.h"
+#include "proto/sub_0023765C.h"
 #include "proto/sub_001609E0.h"
 
 // Deleting destructors (D0) of classes without a header: the complete destructor, then a delete.
 void* sub_0017328C(void*);
 void* sub_002117A4(void*);
-void* sub_0023765C(void*);
-void* sub_0024FB14(void*);
 void* sub_002509E4(void*);
 void* sub_0029F768(void*);
-void* sub_002A4DBC(void*);
 
 //! 0x0020488C sub_0020488C
 void sub_0020488C(void* obj)

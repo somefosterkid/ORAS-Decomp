@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_main_001D05B8.h"
 
 extern s32 sub_002DEBE4(u32* out, void* handle);
 extern s32 sub_002DEF9C(s8* out, void* handle);
@@ -39,14 +40,13 @@ s16 sub_002DDC6C(void* handle, u32 arg) {
 }
 
 extern struct Unk_Services { u32 m_0; u32 m_4; u32 m_8; u32 m_c; } data_00616EDC;
-extern void sub_001D05B8();
 extern void sub_001CF064();
 extern void sub_001D012C();
 extern void sub_002C38C4();
 
 //! 0x002DFCB8 sub_002DFCB8
 void sub_002DFCB8() {
-    if (data_00616EDC.m_c) sub_001D05B8();
+    if (data_00616EDC.m_c) sub_main_001D05B8();
     if (data_00616EDC.m_8) sub_001CF064();
     if (data_00616EDC.m_4) sub_001D012C();
     sub_002C38C4();

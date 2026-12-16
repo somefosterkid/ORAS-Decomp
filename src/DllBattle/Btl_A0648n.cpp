@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_003B5CA4.h"
 #include "DllBattle/Unk_BtlMonCtx.h"
 
 u32 f_DllBattle_00071668(u8 key);
@@ -8,7 +9,6 @@ u32 f_DllBattle_0005BCEC(Btl_Mon* m, u32 k);
 u32 f_DllBattle_00050B20(u32 a);
 void f_DllBattle_0007CC48(u32* v, u32 k);
 u32 sub_003B5E28(u16 v, u32 k);
-u32 sub_003B5CA4(u16 v);
 
 static void SetIfFlagClear(u32 c, u32* p, u32 k);
 

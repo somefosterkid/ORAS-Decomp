@@ -85,7 +85,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBackGround_00000200(...);
+extern "C" s32 f_DllBackGround_00000200(...);
 extern "C" s32 sub_DllBackGround_00000440(...);
 extern "C" s32 sub_DllBackGround_00000448(...);
 extern "C" s32 sub_DllBackGround_00000450(...);
@@ -160,6 +160,6 @@ extern "C" void sub_DllBackGround_000041AC(u8 *arg0) {
             sub_DllBackGround_000001B8(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD((temp_r6 + 0x94), s32 *, 0x6C), M2C_FIELD(temp_r6, s32 *, 0x94));
             var_r5 += 1;
         } while (var_r5 < 2);
-        sub_DllBackGround_00000200(M2C_FIELD(arg0, s32 *, 0x18), 0xF1);
+        f_DllBackGround_00000200(M2C_FIELD(arg0, s32 *, 0x18), 0xF1);
     }
 }

@@ -26,7 +26,7 @@ struct Unk_DllBattle_Holder2b0 {
     void copyPos(const BtlVec3 *v);
 };
 
-void sub_003B4B88(void *p);
+#include "proto/sub_003B4B88.h"
 
 struct Unk_DllBattle_Countdown {
     void *m_owner;
