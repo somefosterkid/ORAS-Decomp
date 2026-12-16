@@ -18,6 +18,7 @@ struct Unk_DllBattle_ArgCtx {
     u8 m_pad0[4];
     Unk_DllBattle_Range m_4;
     u32 m_c;
+    u32 m_10;
 };
 
 struct Unk_DllBattle_FxTarget {

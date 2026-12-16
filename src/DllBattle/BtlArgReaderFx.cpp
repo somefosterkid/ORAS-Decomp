@@ -50,3 +50,5 @@ void Unk_DllBattle_ArgReader::argFxFlag2(Unk_DllBattle_FxObj* o) {
         i++;
     } while (i < n);
 }
+
+// DllBattle:0x0008E6FC argAttach: DIFFER 18w only under fpregO2 (24w fpreg); stack frame 0x54 vs 0x4c, permute tried
