@@ -6233,6 +6233,7 @@ where,symbol,source,key
 0x004A7A8C,sub_main_004A7A8C,src/main/autoport/main_004A7888.cpp,512c691c3e580d23
 0x004A7AA0,_ZN21Unk_SysFileSizeOwner47GetSizeEv,src/main/ResultChecks.cpp,f26ea4e7ac96c0c8
 0x004A7ACC,sub_004A7ACC,src/main/generated/tiny_005.cpp,42720a55e9d7f229
+0x004A7AD4,sub_main_004A7AD4,src/main/autoport/main_004A7AD4.cpp,5ba65fb59a4de1b3
 0x004A7ADC,sub_main_004A7ADC,src/main/autoport/main_004A78D8.cpp,0c0c8d091c21c92c
 0x004A7AF0,_ZN22Unk_SysFileSizeOwner4b7GetSizeEv,src/main/ResultChecks.cpp,c552bc8c206d4ed7
 0x004A7B44,sub_004A7B44,src/main/generated/tiny_005.cpp,12ff3d2c538f7cfe
