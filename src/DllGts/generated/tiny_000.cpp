@@ -27,7 +27,7 @@
 #include "DllGts/Unk_f_DllGts_0001C150_Arg0.h"
 
 u32 f_DllGts_00000184();
-u32 f_DllGts_0000031C(u32);
+u32 f_DllGts_0000031C(u8 *);
 u32 f_DllGts_0000038C();
 u32 f_DllGts_000003DC(u32, u32, u32, u32);
 u32 f_DllGts_000004D4();
@@ -51,7 +51,7 @@ u32 f_DllGts_0000CF10(u32, u32);
 u32 f_DllGts_000131F0(u8 *);
 u32 f_DllGts_0001350C(u8 *);
 u32 f_DllGts_000007C4(u32, u32, u32);
-u32 f_DllGts_000007CC(u32);
+u32 f_DllGts_000007CC(u8 *);
 u32 f_DllGts_000007D4(u32, u32);
 u32 f_DllGts_0000091C(u32, u32, u32);
 u32 f_DllGts_00013DD8(u8 *);
@@ -290,7 +290,7 @@ void f_DllGts_00003508()
 //! DllGts:0x0000350C f_DllGts_0000350C
 u32 f_DllGts_0000350C(u8 *a0)
 {
-    f_DllGts_0000031C((u32)(a0 + 32));
+    f_DllGts_0000031C((a0 + 32));
     return *(u32 *)(a0 + 20);
 }
 
@@ -352,7 +352,7 @@ void f_DllGts_00003770()
 //! DllGts:0x00003774 f_DllGts_00003774
 u32 f_DllGts_00003774(u8 *a0)
 {
-    f_DllGts_0000031C((u32)(a0 + 32));
+    f_DllGts_0000031C((a0 + 32));
     return *(u32 *)(a0 + 20);
 }
 
@@ -799,7 +799,7 @@ void f_DllGts_00013504(u8 *a0)
 u32 f_DllGts_000136FC(u8 *a0)
 {
     f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
-    u32 v1 = f_DllGts_000007CC((u32)a0);
+    u32 v1 = f_DllGts_000007CC(a0);
     f_DllGts_000007D4(*(u32 *)(a0 + 152), v1);
     f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)2);
     f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)1);
@@ -869,7 +869,7 @@ void f_DllGts_000169D4()
 //! DllGts:0x000169D8 f_DllGts_000169D8
 u32 f_DllGts_000169D8(u8 *a0)
 {
-    f_DllGts_0000031C((u32)(a0 + 32));
+    f_DllGts_0000031C((a0 + 32));
     return *(u32 *)(a0 + 20);
 }
 
@@ -1014,7 +1014,7 @@ void f_DllGts_000190D8(u8 *a0)
 u32 f_DllGts_00019468(u8 *a0)
 {
     f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
-    u32 v1 = f_DllGts_000007CC((u32)a0);
+    u32 v1 = f_DllGts_000007CC(a0);
     f_DllGts_000007D4(*(u32 *)(a0 + 156), v1);
     f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)2);
     f_DllGts_000007C4(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)1);

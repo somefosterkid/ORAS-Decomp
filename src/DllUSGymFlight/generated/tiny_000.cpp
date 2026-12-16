@@ -18,13 +18,13 @@ void f_DllUSGymFlight_000011C4()
 }
 
 //! DllUSGymFlight:0x00001B30 f_DllUSGymFlight_00001B30
-u32 f_DllUSGymFlight_00001B30(u8 *a0)
+u8 *f_DllUSGymFlight_00001B30(u8 *a0)
 {
     if (*(u32 *)(a0 + 184) == 0) {
-        return (u32)a0;
+        return a0;
     }
     *(u8 *)(a0 + 241) = (u8)1;
     *(u8 *)(a0 + 24) = (u8)0;
-    return (u32)a0;
+    return a0;
 }
 

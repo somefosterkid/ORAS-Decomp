@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-u32 f_DllPCMenu_000001B8(u32);
+u32 f_DllPCMenu_000001B8(u8 *);
 
 //! DllPCMenu:0x000006DC f_DllPCMenu_000006DC
 u32 f_DllPCMenu_000006DC(u8 *a0)
 {
-    u32 v0 = f_DllPCMenu_000001B8((u32)a0);
+    u32 v0 = f_DllPCMenu_000001B8(a0);
     return (v0 != 0 ? *(u32 *)(a0 + 0x20) : 2);
 }
 

@@ -47,16 +47,16 @@ u32 sub_005097C0(u32, u32);
 u32 sub_0050C0A8(u32);
 extern "C" u8 data_005F63F4[];
 extern "C" u8 data_00631208[];
-u32 sub_00160294(u32);
-u32 sub_0016035C(u32);
+u32 sub_00160294(u8 *);
+u32 sub_0016035C(u8 *);
 extern "C" u8 data_0061E0BC[];
-u32 sub_00124330(u32);
+u32 sub_00124330(u8 *);
 u32 sub_00146078();
 u32 sub_001CF3AC(u32, u32, u32);
 u32 sub_001CF360(u32);
 u32 sub_001D15C4(u32);
 u32 sub_001D1DC8();
-u32 sub_001D06FC(u32, u32, u32);
+u32 sub_001D06FC(u8 *, u8 *, u32);
 extern "C" u8 data_00617AF0[];
 extern "C" u8 data_00687BF8[];
 extern "C" u8 data_005F66C0[];
@@ -368,9 +368,9 @@ u32 sub_0050C9D8(u8 *a0, u8 *a1)
     if (a0 == 0) {
         return (u32)a0;
     }
-    sub_00160294((u32)data_00631208);
+    sub_00160294(data_00631208);
     *(u32 *)a1 = *(u32 *)(a0 + 56);
-    sub_0016035C((u32)data_00631208);
+    sub_0016035C(data_00631208);
     return 1;
 }
 
@@ -398,24 +398,24 @@ u32 sub_0050DE40(u8 *a0)
         return (u32)a0;
     }
     *(u32 *)a0 = 0;
-    u32 v1 = sub_00124330((u32)a0);
+    u32 v1 = sub_00124330(a0);
     *(u32 *)(a0 + 4) = 0;
     *(u32 *)(a0 + 8) = 0;
     return v1;
 }
 
 //! 0x0050DF28 sub_0050DF28
-u32 sub_0050DF28(u8 *a0)
+u8 *sub_0050DF28(u8 *a0)
 {
     if (a0 == 0) {
-        return (u32)a0;
+        return a0;
     }
     *(u32 *)a0 = 0;
     *(u32 *)(a0 + 4) = 0;
     *(u32 *)(a0 + 8) = 0;
     *(u32 *)(a0 + 12) = 0;
     *(u8 *)(a0 + 16) = (u8)0;
-    return (u32)a0;
+    return a0;
 }
 
 //! 0x0050DFA8 sub_0050DFA8
@@ -477,7 +477,7 @@ u32 sub_00520FE4(u32 a0, u32 a1, Unk_sub_00520FE4_Arg2 *a2)
 //! 0x00521718 sub_00521718
 u32 sub_00521718(u8 *a0, u8 *a1, u32 a2)
 {
-    u32 v0 = sub_001D06FC((u32)a0, (u32)a1, a2);
+    u32 v0 = sub_001D06FC(a0, a1, a2);
     *(u32 *)(a1 + 12) = *(u32 *)(a0 + 12);
     return v0;
 }
@@ -517,12 +517,12 @@ u8 *sub_00529B48()
 //! 0x0052A914 sub_0052A914
 u32 sub_0052A914(u32 a0)
 {
-    sub_00160294((u32)data_00687CAC);
+    sub_00160294(data_00687CAC);
     if (*(u32 *)((u8 *)((u32)data_00687C34 + (a0 << 2))) == 0) {
-        sub_0016035C((u32)(data_00687C34 + 120));
+        sub_0016035C((data_00687C34 + 120));
         return 0;
     }
-    sub_0016035C((u32)(data_00687C34 + 120));
+    sub_0016035C((data_00687C34 + 120));
     return *(u32 *)((u8 *)((u32)data_00687C34 + (a0 << 2)));
 }
 

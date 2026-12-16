@@ -4,7 +4,7 @@
 
 u32 f_DllKawaigari_00000188(u32, u32);
 extern "C" u8 data_DllKawaigari_000F1BE8[];
-u32 f_DllKawaigari_00000478(u32, u32);
+u32 f_DllKawaigari_00000478(u8 *, u32);
 u32 f_DllKawaigari_00000310(u8 *);
 u32 f_DllKawaigari_00000488();
 u32 f_DllKawaigari_0001EE04(u32);
@@ -108,7 +108,7 @@ void f_DllKawaigari_00037B7C()
 //! DllKawaigari:0x00037B80 f_DllKawaigari_00037B80
 u32 f_DllKawaigari_00037B80(u8 *a0, u32 a1)
 {
-    u32 v0 = f_DllKawaigari_00000478((u32)a0, a1);
+    u32 v0 = f_DllKawaigari_00000478(a0, a1);
     *(u32 *)(a0 + 72) = (u32)a0;
     return v0;
 }

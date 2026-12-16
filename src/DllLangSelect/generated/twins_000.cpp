@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-u32 f_DllLangSelect_000001B0(u32);
+u32 f_DllLangSelect_000001B0(u8 *);
 
 //! DllLangSelect:0x000005B8 f_DllLangSelect_000005B8
 u32 f_DllLangSelect_000005B8(u8 *a0)
 {
-    u32 v0 = f_DllLangSelect_000001B0((u32)a0);
+    u32 v0 = f_DllLangSelect_000001B0(a0);
     return (v0 != 0 ? *(u32 *)(a0 + 0x14) : 2);
 }
 
