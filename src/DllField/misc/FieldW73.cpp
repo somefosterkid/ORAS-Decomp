@@ -1,4 +1,5 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_004028D0.h"
 #include "proto/sub_004E46F0.h"
 #include "proto/sub_00405D9C.h"
 #include "proto/sub_00400DA0.h"
@@ -53,7 +54,6 @@ void f_DllField_0008AEB0(FieldVec4E4* o, const FieldBlk12* v)
     o->m_4e0 = 1;
     o->m_4e4 = *v;
 }
-void sub_004028D0(void* p);
 
 //! DllField:0x00092434 f_DllField_00092434
 void f_DllField_00092434(FieldPtrChain24* o)

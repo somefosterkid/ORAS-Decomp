@@ -1,6 +1,5 @@
 #include "DllBattle/BtlScriptCmd.h"
 
-extern void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
 extern void f_DllBattle_00076B00(BtlScriptSlot* s, u32 a, u32 b);
 extern void f_DllBattle_00075FD0(BtlScriptSlot* s, const BtlScriptParams7* p);
 extern void sub_003B5994(void* p);

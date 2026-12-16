@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
+#include "proto/f_DllBattle_000003A8.h"
 struct Unk_DllBattle_Slot;
 struct Unk_DllBattle_Ctx;
 struct Unk_DllBattle_Target;

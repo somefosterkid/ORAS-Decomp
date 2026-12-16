@@ -4,7 +4,6 @@ typedef Unk_main_vtable_005DE8D4 Slot;
 typedef Unk_main_vtable_005DE8D4_Table Table;
 typedef Unk_main_vtable_005DE8D4_Record Record;
 
-extern void sub_00126174(s32 a, s32 b, s32 c);   // return-only (a release-build assert)
 
 //! 0x00465CE0 _Z12sub_00465CE0P30Unk_main_vtable_005DE8D4_TableP24Unk_main_vtable_005DE8D4j
 void sub_00465CE0(Table* table, Slot* slot, u32 index)

@@ -29,7 +29,7 @@ struct Unk_DllBattle_CtxHolder {
 };
 
 struct Unk_DllBattle_Obj8;
-void sub_0011DA70(Unk_DllBattle_Obj8*, u32, u32);
+#include "proto/sub_0011DA70.h"
 void sub_00111AF4(Unk_DllBattle_Obj8*, u32, f32);
 
 struct Unk_DllBattle_Obj8User {

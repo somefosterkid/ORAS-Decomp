@@ -5,7 +5,7 @@
 
 // Names are guesses: script command handlers take a u32 argument list whose first
 // byte selects one of 24 slot objects of the context at +8.
-extern void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
+#include "proto/f_DllBattle_000003A8.h"
 
 // 14-byte entry of the slot's four-element table at +0x116 (names guessed).
 struct BtlScriptMoveSlot {

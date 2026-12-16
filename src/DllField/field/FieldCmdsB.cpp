@@ -190,7 +190,7 @@ u32 f_DllField_0005A520(void* self, u32* args)
 bool sub_0016B670(void* o);
 void sub_0014D580(void* o, u32 a);
 void sub_0011DA9C(void* o, u32 a, u32 b);
-void sub_0011DA70(void* o, u32 a, u32 b);
+#include "proto/sub_0011DA70.h"
 
 //! DllField:0x00068E78 f_DllField_00068E78
 void f_DllField_00068E78(FieldCmdsB28* self, u32 idx)
@@ -199,7 +199,7 @@ void f_DllField_00068E78(FieldCmdsB28* self, u32 idx)
         sub_0014D580(self->m_28, idx);
     sub_0011DA9C(self->m_28, idx, 1);
     sub_00111AF4(static_cast<Unk_DllBattle_Obj8*>(self->m_28), idx, 0.0f);
-    sub_0011DA70(self->m_28, idx, 1);
+    sub_0011DA70(static_cast<Unk_DllBattle_Obj8*>(self->m_28), idx, 1);
 }
 
 //! DllField:0x0005F0D0 f_DllField_0005F0D0

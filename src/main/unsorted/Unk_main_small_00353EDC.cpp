@@ -223,7 +223,7 @@ void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n) {
 extern u32 sub_0016B670(void *, u32);
 extern f32 sub_004C8B20(void *, u32);
 extern f32 sub_004C8E40(void *, u32);
-extern void sub_0011DA70(void *, u32, u32);
+#include "proto/sub_0011DA70.h"
 extern void sub_0014EA9C(u32, u32, u32);
 extern u32 sub_004C7224(void *, void *);
 extern void sub_00371F80(void *);
@@ -264,7 +264,7 @@ f32 sub_00365568(void *unused, void *h, u32 id) {
 //! 0x003652A0 sub_003652A0
 void sub_003652A0(void *unused, void *h, u32 id, u32 v) {
     if (sub_0016B670(h, id) != 0)
-        sub_0011DA70(h, id, v);
+        sub_0011DA70(static_cast<Unk_DllBattle_Obj8*>(h), id, v);
 }
 
 //! 0x00365424 sub_00365424
