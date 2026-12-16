@@ -26,6 +26,7 @@ struct Unk_DllBattle_Params12 {
 class Unk_DllBattle_vtable_000E5EE0;
 u32 f_DllBattle_000A1A24(Unk_DllBattle_vtable_000E5EE0* self);
 void sub_003016E0(void* dst, u32 size, u32 a, void* b);
+void sub_003016E0(void* dst, u32 size);  // two-argument callers (field)
 void f_DllBattle_00053594(Unk_DllBattle_vtable_000E5EE0* self, u8 a, u8 b);
 void f_DllBattle_00053500(Unk_DllBattle_vtable_000E5EE0* self);
 void f_DllBattle_000533B4(Unk_DllBattle_vtable_000E5EE0* self);
