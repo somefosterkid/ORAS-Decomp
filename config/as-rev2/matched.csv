@@ -978,6 +978,7 @@ where,symbol,source,key
 0x001F6338,Unk_main_vtable_005D4B80::vf11,src/main/unsorted/Unk_main_005D4B80.cpp,5d82ca5207f12d41
 0x001F6534,Unk_main_vtable_005D4B80::vf10,src/main/unsorted/Unk_main_005D4B80.cpp,09961e7c305257d7
 0x001F6568,Unk_main_vtable_005D4B80::vf9,src/main/unsorted/Unk_main_005D4B80.cpp,d653ede86a9b44d1
+0x001F6600,sub_main_001F6600,src/main/autoport/main_001F6600.cpp,29d1516d0e4c0cb1
 0x001F6628,sub_001F6628,src/main/unsorted/sub_001F6628.cpp,f52f52ed14e9d30c
 0x001F6630,sub_001F6630,src/main/ScopedRefCalls.cpp,3a42d379b29f741c
 0x001F6650,sub_001F6650,src/main/ScopedRefCalls.cpp,9268b46a41de61e7
