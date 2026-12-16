@@ -13574,12 +13574,14 @@ DllField:0x0002FF60,sub_DllField_0002FF60,src/DllField/landlint/DllField_0002FF6
 DllField:0x00030440,f_DllField_00030440,src/DllField/unsorted/f_DllField_00030440.cpp,0b110174e59bbbb4
 DllField:0x00030448,sub_DllField_00030448,src/DllField/landlint/DllField_00030448.cpp,49e4d0b511bc0d83
 DllField:0x000304EC,sub_DllField_000304EC,src/DllField/landlint/DllField_000304EC.cpp,1e543c548ade94c9
+DllField:0x00030AA4,Unk_32A2C_Arg0::f_DllField_00030AA4,src/DllField/FieldDirChain.cpp,7d231c03abc97da5
 DllField:0x00030BC0,f_DllField_00030BC0,src/DllField/unsorted/f_DllField_00030BC0.cpp,bf375a2ce14c1a15
 DllField:0x00030BCC,f_DllField_00030BCC,src/DllField/unsorted/f_DllField_00030BCC.cpp,18a5e6ee863e07a0
 DllField:0x00030BD4,f_DllField_00030BD4,src/DllField/unsorted/f_DllField_00030BD4.cpp,7d3e05f20e11858a
 DllField:0x00030C30,sub_DllField_00030C30,src/DllField/landlint/DllField_00030C30.cpp,176729032bf65ee9
 DllField:0x00030EB8,f_DllField_00030EB8,src/DllField/unsorted/f_DllField_00030EB8.cpp,1d348bb8a7677259
 DllField:0x00030EC8,f_DllField_00030EC8,src/DllField/generated/tiny_000.cpp,c6922e085ddef966
+DllField:0x00030ECC,FieldDirChain::f_DllField_00030ECC,src/DllField/FieldDirChain.cpp,05857993cc6a6e07
 DllField:0x00031100,f_DllField_00031100,src/DllField/generated/tiny_000.cpp,9a2136f0189f5f85
 DllField:0x0003110C,f_DllField_0003110C,src/DllField/unsorted/f_DllField_0003110C.cpp,90f8a08d2c9d867e
 DllField:0x00031114,sub_DllField_00031114,src/DllField/autoport/DllField_000310C4.cpp,98049e985c7c77ac
@@ -17346,6 +17348,7 @@ DllKawaigari:0x0003850C,sub_DllKawaigari_0003850C,src/DllKawaigari/autoport/DllK
 DllKawaigari:0x00038590,32Unk_DllKawaigari_vtable_000E1E80D0Ev,src/DllKawaigari/generated/dtors_000.cpp,ac2636dbac0e8a24
 DllKawaigari:0x000385B0,32Unk_DllKawaigari_vtable_000E1E80D1Ev,src/DllKawaigari/generated/dtors_000.cpp,022e85462d67db5e
 DllKawaigari:0x000385D0,f_DllKawaigari_000385D0,src/DllKawaigari/generated/tiny_000.cpp,74a784d487a98976
+DllKawaigari:0x000389C0,Unk_DllKawaigari_this_000385D4::f_DllKawaigari_000389C0,src/DllKawaigari/KgPartSet.cpp,6f5ef87872424d20
 DllKawaigari:0x00038E74,sub_DllKawaigari_00038E74,src/DllKawaigari/autoport/DllKawaigari_00038E74.cpp,74155ec0b13c4478
 DllKawaigari:0x00038F20,32Unk_DllKawaigari_vtable_000E1E9CD0Ev,src/DllKawaigari/generated/dtors_000.cpp,d7ce7798e0e66e8c
 DllKawaigari:0x00038F3C,32Unk_DllKawaigari_vtable_000E1E9CD1Ev,src/DllKawaigari/generated/dtors_000.cpp,e3d4b89a15447a50
