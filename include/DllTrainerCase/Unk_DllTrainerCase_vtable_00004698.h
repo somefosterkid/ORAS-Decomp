@@ -82,7 +82,7 @@ public:
     s8 m_9e;  // +0x9e, 1 fn
     u8 unk_9F[0x1];
     u32 m_a0;  // +0xa0, 2 fn
-    u32 m_a4;  // +0xa4, 1 fn
+    s32 m_a4;  // +0xa4, 1 fn
     u8 unk_A8[0x5];
     u8 m_ad;  // +0xad, 1 fn
     u8 unk_AE[0x7];
