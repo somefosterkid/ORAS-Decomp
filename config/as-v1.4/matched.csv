@@ -803,6 +803,7 @@ where,symbol,source,key
 0x001CA9D0,sub_main_001CA9D0,src/main/landlint/main_001CA9D0.cpp,a8ae7e590eb73e05
 0x001CAA18,sub_main_001CAA18,src/main/autoport/main_001CAA18.cpp,a311495bf49c3dcc
 0x001CAA4C,sub_main_001CAA4C,src/main/autoport/main_001CAA4C.cpp,883af3b77f637c1f
+0x001CBAAC,sub_main_001CBAAC,src/main/autoport/main_001CBAAC.cpp,c36f270696fc45ad
 0x001CBF00,sub_001CBF00,src/main/generated/tiny_000.cpp,c41b890ff75840cb
 0x001CC10C,sub_main_001CC10C,src/main/autoport/main_001CC10C.cpp,b76ea6fa1b86ee4c
 0x001CD0DC,sub_main_001CD0DC,src/main/autoport/main_001CD0DC.cpp,8b421ba17d33add3
