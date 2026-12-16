@@ -17614,6 +17614,7 @@ DllUSPassage:0x00001534,f_DllUSPassage_00001534,src/DllUSPassage/generated/tiny_
 DllUSPassage:0x00001F6C,Unk_DllUSPassage_vtable_000034E0D0Ev,src/DllUSPassage/unsorted/DeletingDtors.cpp,a166921ae9a639a4
 DllUSPassage:0x00001F70,f_DllUSPassage_00001F70,src/DllUSPassage/generated/tiny_000.cpp,b2706fe46b3c272f
 DllUSPassage:0x00001F74,f_DllUSPassage_00001F74,src/DllUSPassage/generated/tiny_000.cpp,702e165218e61490
+DllUSPassage:0x00001FD4,Unk_DllUSPassage_vtable_00003520::vf8,src/DllUSPassage/unsorted/f_DllUSPassage_00001FD4.cpp,0aff3fe5a58b88c2
 DllUSPassage:0x00002548,f_DllUSPassage_00002548,src/DllUSPassage/unsorted/f_DllUSPassage_00002548.cpp,60c35b92096c5214
 DllUSPassage:0x000026C4,f_DllUSPassage_000026C4,src/DllUSPassage/generated/tiny_000.cpp,0fdcdcf47b21eddb
 DllUSPassage:0x000026C8,f_DllUSPassage_000026C8,src/DllUSPassage/generated/tiny_000.cpp,b93e0f6ab48732cd
