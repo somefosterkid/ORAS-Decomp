@@ -1,6 +1,17 @@
 #include "DllBattle/BtlSlotFx.h"
 #include "Unk_main_small_00353EDC.h"
 #include "Unk_DllKawaigari_Slots.h"
+#include "DllBattle/Unk_DllBattle_Unit517D0.h"
+#include "proto/sub_0014EA9C.h"
+#include <stdint.h>
+
+Unk_DllBattle_EntryTable* Unk_DllBattle_SlotFxUser::entryTable() {
+    if (m_20 == 0) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    u32 v = m_20->getSides()->f_DllBattle_00061A04(m_da);
+    return (Unk_DllBattle_EntryTable*)(uintptr_t)v;
+}
 
 //! DllBattle:0x0009D870 Unk_DllBattle_SlotFxUser::applySlot
 void Unk_DllBattle_SlotFxUser::applySlot(s32 slot) {
