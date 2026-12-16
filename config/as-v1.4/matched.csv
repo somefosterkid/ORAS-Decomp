@@ -10745,8 +10745,9 @@ DllContest:0x0000A0F4,f_DllContest_0000A0F4,src/DllContest/unsorted/f_DllContest
 DllContest:0x0000A4D0,sub_DllContest_0000A4D0,src/DllContest/m2c/DllContest_0000A4D0.cpp,824de1bea94c899d
 DllContest:0x0000A654,sub_DllContest_0000A654,src/DllContest/m2c/DllContest_0000A654.cpp,0b3cdca890194b86
 DllContest:0x0000B7E0,sub_DllContest_0000B7E0,src/DllContest/autoport/DllContest_0000B7E0.cpp,688f44353212f499
-DllContest:0x0000BA58,Unk_DllContestUi::f_DllContest_0000BA58,src/DllContest/contest/Ui.cpp,a7ce7c8e80b90a99
-DllContest:0x0000BB54,Unk_DllContestUi::f_DllContest_0000BB54,src/DllContest/contest/Ui.cpp,4db79e66318cb612
+DllContest:0x0000B830,Unk_DllContestUi::f_DllContest_0000B830,src/DllContest/contest/Ui.cpp,a893322e368e108b
+DllContest:0x0000BA58,Unk_DllContestUi::f_DllContest_0000BA58,src/DllContest/contest/Ui.cpp,9b70f3c96ece9c54
+DllContest:0x0000BB54,Unk_DllContestUi::f_DllContest_0000BB54,src/DllContest/contest/Ui.cpp,1152f30be7687dde
 DllContest:0x0000D940,f_DllContest_0000D940,src/DllContest/unsorted/f_DllContest_0000D940.cpp,ff83345e49c57e7c
 DllContest:0x0000D948,f_DllContest_0000D948,src/DllContest/generated/tiny_000.cpp,1765a91df307cf75
 DllContest:0x0000DA28,f_DllContest_0000DA28,src/DllContest/generated/tiny_000.cpp,7fae593ac0130d76

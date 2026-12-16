@@ -51,6 +51,7 @@ class Unk_DllContestUi {
     u8 unk_290[0x2b0 - 0x290];
     s32 m_2b0;
 public:
+    void f_DllContest_0000B830(u32 idx, s32 mode);
     void f_DllContest_0000BA58(s32 mode);
     void f_DllContest_0000BB54(s32 kind, bool flag);
 };
