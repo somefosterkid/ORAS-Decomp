@@ -7,6 +7,16 @@
 namespace netapp {
 namespace p2p_matching {
 
+// Opaque owned objects, deleted through their virtual destructors (D0 at vtable +4 / +8).
+struct DeletableA {
+    virtual ~DeletableA();
+};
+
+struct DeletableB {
+    virtual void Slot0();
+    virtual ~DeletableB();
+};
+
 struct LocalMatchManager {
     u8 m_pad0[0x12C];
     void* m_listener; // +0x12C
@@ -15,11 +25,12 @@ struct LocalMatchManager {
 // Reversed from netapp::p2p_matching::P2P_ConnectionManager (0x00438D64..0x00439E00, vtable 0x005E0288).
 // Field and method names are guesses; offsets are the game's.
 struct P2P_ConnectionManager {
-    u8 m_pad0[0x0C];
+    const void* m_vtable;          // +0x00
+    u8 m_pad4[8];
     void* m_errMgr;                // +0x0C: gflnet::err::ErrManager*
     LocalMatchManager* m_localMgr; // +0x10
     void* m_localNetGame;          // +0x14: gflnet::p2p::NetGame* (local wireless)
-    u8 m_pad18[0x0C];
+    void* m_slots18[3];            // +0x18: owned objects
     WifiMatching* m_wifiMatching;  // +0x24: online Wi-Fi matching controller
     u32 m_28;                      // +0x28
     u32 m_2C;                      // +0x2C
