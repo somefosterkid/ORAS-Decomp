@@ -112,6 +112,7 @@ where,symbol,source,key
 0x001170A4,_ZN12Unk_Closer1C6CloseAEv,src/main/Closers.cpp,01255cbcd2305165
 0x00117514,sub_00117514,src/main/generated/tiny_000.cpp,ed7a477ee1009538
 0x00117524,sub_00117524,src/main/generated/tiny_000.cpp,b4f8445ee7936782
+0x00117550,sub_main_00117550,src/main/autoport/main_00117550.cpp,723d50d04be6da37
 0x00117564,sub_00117564,src/main/generated/tiny_000.cpp,dddc32463c0a8fbe
 0x0011758C,sub_0011758C,src/main/generated/tiny_000.cpp,f47627bbdb2cb847
 0x001176DC,sub_main_001176DC,src/main/autoport/main_0011775C.cpp,a4d9b10693c1a7f5
