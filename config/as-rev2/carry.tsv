@@ -25,7 +25,7 @@ DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	14	14	760	0	0	0	0
 DllEshop	43	43	760	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3158	3158	99924	0	0	0	0
+DllField	3159	3159	100052	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	24	24	1072	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -40,11 +40,11 @@ DllFieldEventSecretBaseOthersBasePc	13	13	636	0	0	0	0
 DllFieldEventSkatePipe	34	34	1428	0	0	0	0
 DllFieldEventSlopeSlip	19	19	844	0	0	0	0
 DllFieldEventTakinobori	6	6	408	0	0	0	0
-DllFriendEntry	19	19	952	0	0	0	0
+DllFriendEntry	21	21	1080	0	0	0	0
 DllGameClearSave	10	10	384	0	0	0	0
 DllGameSync	48	48	1300	0	0	0	0
 DllGift	51	51	928	0	0	0	0
-DllGts	284	284	9528	0	0	0	0
+DllGts	285	285	9596	0	0	0	0
 DllHeading	29	29	1672	0	0	0	0
 DllHologramMail	158	158	5056	0	0	0	0
 DllKawaigari	172	172	8268	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	48	48	1732	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9330	9310	290022	0	20	0	0
+code.bin	9356	9336	290456	0	20	0	0
