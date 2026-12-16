@@ -6121,6 +6121,7 @@ where,symbol,source,key
 0x0044E2AC,24Unk_main_vtable_005E069CD1Ev,src/main/ctorgen/main_0044E284.cpp,fcb3d0616d0eeb57
 0x0044E2D0,sub_0044E2D0,src/main/generated/tiny_004.cpp,4ca9aaa79d635932
 0x0044E358,sub_0044E358,src/main/generated/tiny_004.cpp,7ed320b6384cd781
+0x0044E360,sub_main_0044E360,src/main/landlint/fpreg/main_0044E360.cpp,d19f2088b7df1cad
 0x0044E674,sub_0044E674,src/main/generated/tiny_004.cpp,2bd089e432b775ca
 0x0044E8EC,sub_0044E8EC,src/main/generated/tiny_004.cpp,2b037e878c9d9db7
 0x0044E904,sub_0044E904,src/main/generated/tiny_004.cpp,1aeeb45ea285a023
