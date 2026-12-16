@@ -4,7 +4,7 @@
 
 // Command record kind 0xB built by f_DllBattle_0006FCC0 (guessed layout).
 struct Btl_CmdKindB {
-    u8 m_00[4];
+    u32 m_00;
     u16 m_04;
     u8 m_06[2];
     s32 m_08;
