@@ -7,11 +7,16 @@
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
+class Unk_main_Obj_005DE400 {
+public:
+    virtual ~Unk_main_Obj_005DE400();
+};
+
 struct Unk_main_vtable_005DE400 {
     virtual ~Unk_main_vtable_005DE400();   // slots 0 and 1
 
     u8 unk_4[0x4];
-    u32 m_8;   // +0x8 [ldr,str]
+    Unk_main_Obj_005DE400* m_8;   // +0x8 [ldr,str]
     u8 m_c;   // +0xc [strb]
     u8 unk_d[0x3];
     u32 m_10;   // +0x10 [str]
