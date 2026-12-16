@@ -13,9 +13,9 @@ DllColosseum	20	19	1844	0	1	0	0
 DllCommWait	11	11	320	0	0	0	0
 DllCommendation	18	18	536	0	0	0	0
 DllConfig	13	13	616	0	0	0	0
-DllContest	159	159	4520	0	0	0	0
+DllContest	160	160	4992	0	0	0	0
 DllContestCommon	1	1	76	0	0	0	0
-DllContestOhirome	79	79	1084	0	0	0	0
+DllContestOhirome	80	80	1340	0	0	0	0
 DllContestPhoto	27	27	908	0	0	0	0
 DllContestPortrait	4	4	148	0	0	0	0
 DllContestResult	85	85	1932	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	45	45	1844	0	0	0	0
 DllWazaOmoidashi	48	48	1732	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9302	9282	288050	0	20	0	0
+code.bin	9303	9283	288114	0	20	0	0
