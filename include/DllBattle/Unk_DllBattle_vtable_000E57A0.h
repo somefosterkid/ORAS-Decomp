@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E57A0_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE48C.h"
 
 
 // module DllBattle; vtable of 6 slots
 // RTTI: ...::StartThread
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
-class Unk_DllBattle_vtable_000E57A0 {
+class Unk_DllBattle_vtable_000E57A0 : public Unk_main_vtable_005DE48C {
 public:
     virtual ~Unk_DllBattle_vtable_000E57A0();  // slots 0,1
     virtual void vf2();  // slot 2

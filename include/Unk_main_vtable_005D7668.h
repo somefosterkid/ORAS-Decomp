@@ -3,8 +3,9 @@
 #define UNK_MAIN_VTABLE_005D7668_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D9400.h"
 
-class Unk_main_vtable_005D7668 {
+class Unk_main_vtable_005D7668 : public Unk_main_vtable_005D9400 {
 public:
     Unk_main_vtable_005D7668();  // a constructor, code.bin:0026950C: it reads nothing but this (ctors.csv)
     virtual void vf0();  // slot 0, code.bin:00269520

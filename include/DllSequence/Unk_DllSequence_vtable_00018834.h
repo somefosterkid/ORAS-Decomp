@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00018834_H
 
 #include "types.h"
+#include "DllSequence/Unk_DllSequence_vtable_000183D0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_00018834_Poly {
@@ -77,7 +78,7 @@ struct Unk_DllSequence_vtable_00018834_Poly {
 // module DllSequence; vtable of 12 slots
 // RTTI: ...::CommandCreateMonsBallEx
 //   base ...::CommandCreateMonsBall at +0x0 (Unk_DllSequence_vtable_000183D0)
-class Unk_DllSequence_vtable_00018834 {
+class Unk_DllSequence_vtable_00018834 : public Unk_DllSequence_vtable_000183D0 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -91,29 +92,6 @@ public:
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    u8 unk_4[0x8];
-    void * m_c;  // +0xc, 4 fn
-    u32 m_10;  // +0x10, 2 fn
-    u8 unk_14[0x4];
-    u32 m_18;  // +0x18, 2 fn
-    u32 m_1c;  // +0x1c, 2 fn
-    u32 m_20;  // +0x20, 2 fn
-    u8 unk_24[0x6];
-    u8 m_2a;  // +0x2a, 1 fn
-    u8 unk_2B[0x1];
-    u32 m_2c;  // +0x2c, 2 fn
-    u8 unk_30[0x4];
-    u32 m_34;  // +0x34, 1 fn
-    Unk_DllSequence_vtable_00018834_Poly *m_38;  // +0x38, 3 fn, slots called 0x4
-    Unk_DllSequence_vtable_00018834_Poly *m_3c;  // +0x3c, 4 fn, slots called 0x4,0x48,0x104
-    u32 m_40;  // +0x40, 1 fn
-    u32 m_44;  // +0x44, 1 fn
-    u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 1 fn
-    void * m_54;  // +0x54, 1 fn
-    void * m_58;  // +0x58, 2 fn
-    u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
 };
 
