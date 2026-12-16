@@ -5,7 +5,7 @@
 #include "proto/sub_0011F074.h"
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030AA8.h"
 
-void sub_0010A350(void* p, s32 id);
+#include "proto/sub_0010A350.h"
 
 inline void Unk_sub_001EEEE0_Arg0::DoRelease() {
     switch (m_10) {

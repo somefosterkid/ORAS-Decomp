@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005E1014.h"
 
-void sub_0010A350(void *p, int id);
+#include "proto/sub_0010A350.h"
 
 //! 0x0047DA3C Unk_main_vtable_005E1014::vf2
 void Unk_main_vtable_005E1014::vf2()

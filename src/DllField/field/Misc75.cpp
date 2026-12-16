@@ -46,8 +46,8 @@ bool Unk_Field75Hold5CC::Check()
     return false;
 }
 
-extern "C" u32 sub_0010E060(void* p);
-extern "C" u32 sub_004C7224(u32 key, void* p);
+#include "proto/sub_0010E060.h"
+extern "C" u32 sub_004C7224(void* key, void* p);
 
 //! DllField:0x000A7FB8 f_DllField_000A7FB8
 bool f_DllField_000A7FB8(Unk_Field75Gate* g)

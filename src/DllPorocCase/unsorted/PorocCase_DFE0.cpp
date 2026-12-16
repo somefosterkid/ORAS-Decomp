@@ -3,7 +3,7 @@
 #include "DllPorocCase/Unk_DllPorocCase_vtable_00010CB8.h"
 
 extern "C" void sub_002FF2F8(u32 a);
-extern "C" void sub_0010A350(u32 a, u32 b);
+#include "proto/sub_0010A350.h"
 
 //! DllPorocCase:0x0000DFE0 Unk_DllPorocCase_vtable_00010CB8::~Unk_DllPorocCase_vtable_00010CB8@D0
 Unk_DllPorocCase_vtable_00010CB8::~Unk_DllPorocCase_vtable_00010CB8()

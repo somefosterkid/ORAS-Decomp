@@ -13,7 +13,7 @@ struct Unk_DllPorocCase_vtable_00010CB8_Poly {
 class Unk_DllPorocCase_vtable_00010CB8 {
 public:
     virtual ~Unk_DllPorocCase_vtable_00010CB8();  // slots 0,1
-    u32 m_4;  // +0x4, 2 fn
+    void* m_4;  // +0x4, 2 fn (an object: passed to sub_0010A350)
     Unk_DllPorocCase_vtable_00010CB8_Poly *m_8;  // +0x8, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010CB8_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
     u8 unk_10[0x4];

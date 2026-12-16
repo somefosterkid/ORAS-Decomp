@@ -31,7 +31,7 @@ u32 Unk_main_vtable_005DFA2C::vf3(u32 index) {
     return sub_00354F50(m_c, index);
 }
 
-extern void sub_0010A350(u32, u32);
+#include "proto/sub_0010A350.h"
 
 //! 0x0041F4CC Unk_main_vtable_005DFA2C::~Unk_main_vtable_005DFA2C@D0
 Unk_main_vtable_005DFA2C::~Unk_main_vtable_005DFA2C() {

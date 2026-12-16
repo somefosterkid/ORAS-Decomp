@@ -2,7 +2,7 @@
 #include "proto/sub_0044D560.h"
 
 void sub_0048EB80(void* a);
-void* sub_0010E060(Unk_DllField_Scene6* a);
+#include "proto/sub_0010E060.h"
 void f_DllField_00093204(void* a, s32 b);
 void f_DllField_000930BC(void* a, s32 b);
 

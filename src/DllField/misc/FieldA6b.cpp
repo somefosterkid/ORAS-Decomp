@@ -2,7 +2,7 @@
 #include "DllField/FieldA6b.h"
 
 void* sub_00151D10(void* a, void* b);
-void* sub_0010E060(void* a);
+#include "proto/sub_0010E060.h"
 int sub_00366D34(void* obj, void* a);
 int sub_001256F4();
 void f_DllField_00012014(void* p);
