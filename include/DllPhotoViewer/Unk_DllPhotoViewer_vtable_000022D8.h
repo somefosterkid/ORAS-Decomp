@@ -20,7 +20,7 @@ struct Unk_DllPhotoViewer_vtable_000022D8_Poly {
 class Unk_DllPhotoViewer_vtable_000022D8 {
 public:
     virtual ~Unk_DllPhotoViewer_vtable_000022D8();  // slots 0,1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual bool vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
@@ -28,7 +28,7 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
+    virtual bool vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
@@ -37,7 +37,7 @@ public:
     u32 m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 2 fn
     u8 unk_28[0x4];
-    u32 m_2c;  // +0x2c, 2 fn
+    void *m_2c;  // +0x2c, 2 fn
     u8 unk_30[0x10];
     Unk_DllPhotoViewer_vtable_000022D8_Poly *m_40;  // +0x40, 4 fn, slots called 0x18
     u8 unk_44[0x4];
@@ -50,7 +50,8 @@ public:
     u32 m_54;  // +0x54, 1 fn
     u8 m_58;  // +0x58, 1 fn
     u8 m_59;  // +0x59, 3 fn
-    u8 unk_5A[0x5e];
+    u8 unk_5A[0x2];
+    s32 m_5c[0x17];  // +0x5c, per-page cursor
     u8 m_b8;  // +0xb8, 2 fn
     u8 unk_B9[0x7];
     u32 m_c0;  // +0xc0, 1 fn
@@ -63,7 +64,7 @@ public:
     u8 m_e5;  // +0xe5, 2 fn
     u8 unk_E6[0x8e];
     Unk_DllPhotoViewer_vtable_000022D8_Poly *m_174;  // +0x174, 2 fn, slots called 0x4
-    u32 m_178;  // +0x178, 2 fn
+    void *m_178;  // +0x178, 2 fn
 };
 
 // 32-bit layout: at least 0x17c bytes (highest member seen); allocation sites disagree or are absent
