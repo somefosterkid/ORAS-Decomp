@@ -481,17 +481,17 @@ void f_DllBattleMatch_0000569C(Unk_f_DllBattleMatch_0000569C_Arg0 *a0)
 }
 
 //! DllBattleMatch:0x00005E38 f_DllBattleMatch_00005E38
-u32 f_DllBattleMatch_00005E38(u8 *a0)
+u8 *f_DllBattleMatch_00005E38(u8 *a0)
 {
     if (*(u32 *)(a0 + 56) == 0) {
         *(u32 *)(a0 + 56) = 1;
-        return (u32)a0;
+        return a0;
     }
     if (*(u32 *)(a0 + 56) != 2) {
-        return (u32)a0;
+        return a0;
     }
     *(u32 *)(a0 + 56) = 3;
-    return (u32)a0;
+    return a0;
 }
 
 //! DllBattleMatch:0x00005E5C f_DllBattleMatch_00005E5C

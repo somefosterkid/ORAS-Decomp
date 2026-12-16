@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-u32 f_DllBox_000001A0(u32);
+u32 f_DllBox_000001A0(u8 *);
 
 //! DllBox:0x00000CB0 f_DllBox_00000CB0
 u32 f_DllBox_00000CB0(u8 *a0)
 {
-    u32 v0 = f_DllBox_000001A0((u32)a0);
+    u32 v0 = f_DllBox_000001A0(a0);
     return (v0 != 0 ? *(u32 *)(a0 + 0x44) : 2);
 }
 

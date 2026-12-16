@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-u32 f_DllBoxSearch_000005A8(u32);
-u32 f_DllBoxSearch_000005B0(u32);
+u32 f_DllBoxSearch_000005A8(u8 *);
+u32 f_DllBoxSearch_000005B0(u8 *);
 u32 f_DllBoxSearch_000005B8();
 
 //! DllBoxSearch:0x00002378 f_DllBoxSearch_00002378
@@ -29,8 +29,8 @@ u32 f_DllBoxSearch_000051E4(u8 *a0, u32 a1)
 u32 f_DllBoxSearch_000051F8(u8 *a0)
 {
     *(u32 *)(a0 + 136) = 0;
-    f_DllBoxSearch_000005A8((u32)a0);
-    u32 v2 = f_DllBoxSearch_000005B0((u32)a0);
+    f_DllBoxSearch_000005A8(a0);
+    u32 v2 = f_DllBoxSearch_000005B0(a0);
     if (v2 == 0) {
         return v2;
     }

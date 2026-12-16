@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-u32 f_DllReport_00000180(u32);
+u32 f_DllReport_00000180(u8 *);
 
 //! DllReport:0x00000758 f_DllReport_00000758
 u32 f_DllReport_00000758(u8 *a0)
 {
-    u32 v0 = f_DllReport_00000180((u32)a0);
+    u32 v0 = f_DllReport_00000180(a0);
     return (v0 != 0 ? *(u32 *)(a0 + 0x54) : 2);
 }
 

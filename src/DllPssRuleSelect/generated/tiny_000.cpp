@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPssRuleSelect/Unk_f_DllPssRuleSelect_00000380_Arg0.h"
 #include "DllPssRuleSelect/Unk_f_DllPssRuleSelect_0000066C_Arg0.h"
 #include "DllPssRuleSelect/Unk_f_DllPssRuleSelect_00000694_Arg0.h"
 #include "DllPssRuleSelect/Unk_f_DllPssRuleSelect_000006A4_Arg0.h"
@@ -9,7 +10,7 @@
 #include "DllPssRuleSelect/Unk_f_DllPssRuleSelect_00000704_Arg0.h"
 #include "DllPssRuleSelect/Unk_f_DllPssRuleSelect_00000B20_Arg0.h"
 
-u32 f_DllPssRuleSelect_000003AC(u32);
+u32 f_DllPssRuleSelect_000003AC(u8 *);
 u32 f_DllPssRuleSelect_000001E8(u32, u32, u32, u32);
 u32 f_DllPssRuleSelect_0000123C(u8 *);
 u32 f_DllPssRuleSelect_00001AEC(u8 *);
@@ -26,14 +27,14 @@ void f_DllPssRuleSelect_0000033C()
 }
 
 //! DllPssRuleSelect:0x00000380 f_DllPssRuleSelect_00000380
-u32 f_DllPssRuleSelect_00000380(u8 *a0)
+u32 f_DllPssRuleSelect_00000380(Unk_f_DllPssRuleSelect_00000380_Arg0 *a0)
 {
-    u32 v0 = f_DllPssRuleSelect_000003AC((u32)a0);
+    u32 v0 = f_DllPssRuleSelect_000003AC((u8 *)a0);
     if (v0 == 0) {
         return v0;
     }
-    *(u8 *)(a0 + 37) = (u8)1;
-    *(u8 *)((u8 *)*(u32 *)(a0 + 32) + 28) = (u8)2;
+    a0->m_25 = (u8)1;
+    a0->m_20->m_1C = (u8)2;
     return 2;
 }
 

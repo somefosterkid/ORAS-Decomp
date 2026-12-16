@@ -3,7 +3,7 @@
 #include "types.h"
 #include "DllReport/Unk_f_DllReport_00002444_Arg0.h"
 
-u32 f_DllReport_00000984(u32);
+u32 f_DllReport_00000984(u8 *);
 
 //! DllReport:0x00000750 f_DllReport_00000750
 void f_DllReport_00000750()
@@ -18,7 +18,7 @@ void f_DllReport_00000754()
 //! DllReport:0x00000E44 f_DllReport_00000E44
 u32 f_DllReport_00000E44(u8 *a0)
 {
-    u32 v0 = f_DllReport_00000984((u32)a0);
+    u32 v0 = f_DllReport_00000984(a0);
     return (v0 != 0 ? *(u32 *)(a0 + 80) : 1);
 }
 

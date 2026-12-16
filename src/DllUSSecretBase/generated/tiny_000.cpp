@@ -36,7 +36,7 @@
 #include "DllUSSecretBase/Unk_f_DllUSSecretBase_0000B128_Arg0.h"
 
 u32 f_DllUSSecretBase_000001A0(u32);
-u32 f_DllUSSecretBase_00000270(u32);
+u32 f_DllUSSecretBase_00000270(u8 *);
 u32 f_DllUSSecretBase_00000298(u32, u32);
 u32 f_DllUSSecretBase_000002A0(u32);
 u32 f_DllUSSecretBase_00000300(u32, u32);
@@ -56,7 +56,7 @@ u32 f_DllUSSecretBase_00000448(u32);
 u32 f_DllUSSecretBase_000008A8(u32);
 u32 f_DllUSSecretBase_00000440(u16);
 u32 f_DllUSSecretBase_00000188(u16);
-u32 f_DllUSSecretBase_00007B34(u32, u32);
+u32 f_DllUSSecretBase_00007B34(u32, u8 *);
 u32 f_DllUSSecretBase_000008E8(u32);
 u32 f_DllUSSecretBase_000008F8(u32);
 u32 f_DllUSSecretBase_00006FE4(u8 *, u32, u32, u8);
@@ -136,7 +136,7 @@ void f_DllUSSecretBase_000015AC()
 //! DllUSSecretBase:0x00002E40 f_DllUSSecretBase_00002E40
 u8 *f_DllUSSecretBase_00002E40(u8 *a0)
 {
-    u32 v0 = f_DllUSSecretBase_00000270((u32)(a0 + 28));
+    u32 v0 = f_DllUSSecretBase_00000270((a0 + 28));
     return ((u8 *)v0 - 28);
 }
 
@@ -531,7 +531,7 @@ void f_DllUSSecretBase_0000EE14(u8 *a0)
 //! DllUSSecretBase:0x0000EE1C f_DllUSSecretBase_0000EE1C
 u32 f_DllUSSecretBase_0000EE1C(u8 *a0, u32 a1)
 {
-    f_DllUSSecretBase_00007B34(a1, (u32)(a0 + 58));
+    f_DllUSSecretBase_00007B34(a1, (a0 + 58));
     return a1;
 }
 
