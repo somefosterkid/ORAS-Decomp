@@ -51,12 +51,12 @@ DllKawaigari	176	176	8796	0	0	0	0
 DllKawaigariArrange	19	19	1812	0	0	0	0
 DllLangSelect	13	13	744	0	0	0	0
 DllLiveCup	100	100	2904	0	0	0	0
-DllNumberInput	13	13	560	0	0	0	0
+DllNumberInput	15	15	1184	0	0	0	0
 DllNuts	28	28	2052	0	0	0	0
 DllPCMenu	20	20	1448	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	41	41	1868	0	0	0	0
-DllPhotoViewer	48	48	1492	0	0	0	0
+DllPhotoViewer	50	50	2060	0	0	0	0
 DllPoke3Select	40	40	1304	0	0	0	0
 DllPokeList	87	87	4100	0	0	0	0
 DllPorocCase	95	95	3188	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	48	48	1732	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9640	9617	310056	0	23	0	0
+code.bin	9641	9618	310272	0	23	0	0
