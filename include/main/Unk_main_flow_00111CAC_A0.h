@@ -3,8 +3,8 @@
 
 #include "types.h"
 
-// g6t272 typeclus.py: the argument class of 4 functions linked by argument flow (typelink.py); fields at the
-// offsets and widths their drafts read: 11DB88/0 111CAC/0 12ADD4/0 12AC6C/0
+// g6t272 typeclus.py: the argument class of 3 functions linked by argument flow (typelink.py); fields at the
+// offsets and widths their drafts read: 111CAC/0 11DB88/0 12ADD4/0
 struct Unk_main_flow_00111CAC_A0 {
     u8 m_pad0[0x4];
     u32 m_4;

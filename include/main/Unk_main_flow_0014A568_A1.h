@@ -4,7 +4,7 @@
 #include "types.h"
 
 // g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
-// offsets and widths their drafts read: 16B580/0 14A568/1 16B580/1 16B518/0 16B5EC/0
+// offsets and widths their drafts read: 14A568/1 16B580/0 16B580/1 16B518/0 16B5EC/0
 struct Unk_main_flow_0014A568_A1 {
     u32 m_0;
     u8 m_pad0[0x4];

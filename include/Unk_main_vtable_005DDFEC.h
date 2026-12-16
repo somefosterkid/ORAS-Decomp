@@ -10,8 +10,8 @@
 struct Unk_main_vtable_005DDFEC {
     virtual ~Unk_main_vtable_005DDFEC();   // slots 0 and 1
 
-    void* m_4;   // +0x4 [ldr,str]
-    void* m_8;   // +0x8 [ldr,str]
+    u32 m_4;   // +0x4 [ldr,str]
+    u32 m_8;   // +0x8 [ldr,str]
     u32 m_c;   // +0xc [ldr,str]
     u8 unk_10[0xc];
     void* m_1c;   // +0x1c [ldr]
