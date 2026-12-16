@@ -4158,6 +4158,7 @@ where,symbol,source,key
 0x003B28DC,Unk_main_vtable_005DE8B0D0Ev,src/main/unsorted/Structors.cpp,ee01a401e1373005
 0x003B28E0,sub_003B28E0,src/main/generated/tiny_003.cpp,637169f1fb9fa4f5
 0x003B28E4,sub_003B28E4,src/main/generated/tiny_004.cpp,4df9cf02ef754de4
+0x003B28E8,sub_003B28E8,src/main/Factory003B28E8.cpp,5c2bdd84ec5a6cef
 0x003B2A18,sub_main_003B2A18,src/main/autoport/main_003B278C.cpp,7706214d2622db62
 0x003B2CD0,sub_main_003B2CD0,src/main/autoport/main_003B2CD0.cpp,2b21ca405f300487
 0x003B2CFC,sub_main_003B2CFC,src/main/autoport/main_003B2CFC.cpp,c3e47d514da1258f
