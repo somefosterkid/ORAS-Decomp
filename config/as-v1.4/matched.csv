@@ -18765,6 +18765,7 @@ DllSparring:0x00006618,f_DllSparring_00006618,src/DllSparring/generated/tiny_000
 DllSparring:0x00008E30,f_DllSparring_00008E30,src/DllSparring/unsorted/Twins.cpp,bcdc7f3e39967f51
 DllSparring:0x00008E44,sub_DllSparring_00008E44,src/DllSparring/landlint/DllSparring_00008E44.cpp,3822d8aed7fac030
 DllSparring:0x00009120,sub_DllSparring_00009120,src/DllSparring/landlint/DllSparring_00009120.cpp,7a56a9c9dbfe4289
+DllSparring:0x0000A3F8,sub_DllSparring_0000A3F8,src/DllSparring/autoport/DllSparring_0000A3F8.cpp,8d2ae2a392ba5f4c
 DllSparring:0x0000A828,Unk_SparringTable::find,src/DllSparring/fpreg_f_DllSparring_0000A828.cpp,ef7bd58ec9397185
 DllSparring:0x0000A988,f_DllSparring_0000A988,src/DllSparring/fpreg_f_DllSparring_0000A988.cpp,0ce5425950870b24
 DllSparring:0x0000AA5C,Unk_SparringTable::release,src/DllSparring/fpreg_f_DllSparring_0000AA5C.cpp,f8810bffad7b898c
