@@ -13,5 +13,5 @@ public:
     virtual ~Unk_DllGts_vtable_00020120();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xe1 bytes (highest member seen); allocation sites disagree or are absent
 #endif

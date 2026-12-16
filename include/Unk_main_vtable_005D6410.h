@@ -3,14 +3,15 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D6410_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D6184.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: N2nn3nex14qProtectedListINS0_10StationURLEEE; base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005D6410 {
+class Unk_main_vtable_005D6410 : public Unk_main_vtable_005D6184 {
 public:
     virtual ~Unk_main_vtable_005D6410();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x10b5 bytes (highest member seen); allocation sites disagree or are absent
 #endif

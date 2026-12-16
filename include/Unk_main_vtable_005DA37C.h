@@ -3,12 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DA37C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D6BE0.h"
+#include "Unk_main_vtable_005D888C.h"
 
 
 // module code.bin; vtable of 8 slots
 // RTTI: nn::nex::_DDL_ActivePlayerSubscriptionData; base nn::nex::SubscriptionData at +0x0 (Unk_main_vtable_005D6BE0)
-class Unk_main_vtable_005DA37C : public Unk_main_vtable_005D6BE0 {
+class Unk_main_vtable_005DA37C : public Unk_main_vtable_005D888C {
 public:
     virtual ~Unk_main_vtable_005DA37C();  // slots 0,1
     virtual void vf2();  // slot 2

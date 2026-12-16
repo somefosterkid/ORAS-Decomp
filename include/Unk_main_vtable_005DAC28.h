@@ -3,12 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DAC28_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DA7F0.h"
+#include "Unk_main_vtable_005D6B90.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: nn::nex::PacketIn; base nn::nex::Packet at +0x0 (Unk_main_vtable_005DA7F0)
-class Unk_main_vtable_005DAC28 : public Unk_main_vtable_005DA7F0 {
+class Unk_main_vtable_005DAC28 : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005DAC28();  // slots 0,1
 };

@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00106CB4_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D4794.h"
+#include "DllField/Unk_DllField_vtable_00106CA4.h"
+#include "DllField/Unk_DllField_vtable_00107190.h"
 
 
 // module DllField; vtable of 9 slots
 // RTTI: app::pss::pss_top_list::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllField_vtable_00106CB4 : public Unk_main_vtable_005D4794 {
+class Unk_DllField_vtable_00106CB4 : public Unk_DllField_vtable_00107190 {
 public:
     virtual ~Unk_DllField_vtable_00106CB4();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -16,7 +17,12 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    u8 unk_18[0x8];
+    u32 m_20;  // +0x20, 1 fn
+    Unk_DllField_vtable_00106CA4 *m_24;  // +0x24, 3 fn, slots called 0x10
 };
 
-// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent
 #endif

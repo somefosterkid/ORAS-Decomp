@@ -3,21 +3,32 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DDF5C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DE1FC.h"
 
 class Unk_main_vtable_005E1930;
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DDF5C_Poly {
+    virtual void vf0();
+    virtual void vf1(u32 a1);
+    virtual void vf2();
+};
 
 // module code.bin; vtable of 22 slots
 // base object Unk_main_vtable_005DE1FC at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: gfl::grp::g3d::Camera; base gfl::grp::g3d::SceneNode at +0x0 (Unk_main_vtable_005DE1FC)
-class Unk_main_vtable_005DDF5C : public Unk_main_vtable_005DE1FC {
+class Unk_main_vtable_005DDF5C {
 public:
     Unk_main_vtable_005DDF5C();  // ctor code.bin:003947B8
     Unk_main_vtable_005DDF5C(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:0038DF08
     virtual ~Unk_main_vtable_005DDF5C();  // slots 0,1
     virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
+    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
+    virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2, u32 a3);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
@@ -29,7 +40,21 @@ public:
     virtual void vf19();  // slot 19
     virtual void vf20(u32 a1);  // slot 20 (parameters: lower bound from code)
     virtual void vf21();  // slot 21
-    u8 unk_A4[0x160];
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 1 fn
+    u8 unk_10[0x10];
+    Unk_main_vtable_005DDF5C_Poly *m_20;  // +0x20, 4 fn, slots called 0x8
+    void * m_24;  // +0x24, 1 fn
+    u32 m_28;  // +0x28, 2 fn
+    u8 unk_2C[0xc];
+    void * m_38;  // +0x38, 1 fn
+    u8 unk_3C[0x44];
+    u32 m_80;  // +0x80, 3 fn
+    u32 m_84;  // +0x84, 3 fn
+    u32 m_88;  // +0x88, 3 fn
+    Unk_main_vtable_005DDF5C_Poly *m_8c;  // +0x8c, 3 fn, slots called 0x4
+    u8 unk_90[0x174];
 };
 
 // allocated with size 0x204 at 1 constructor call site(s) (32-bit layout)

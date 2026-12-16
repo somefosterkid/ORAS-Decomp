@@ -3,19 +3,19 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D6160_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DAD0C.h"
 
 
 // module code.bin; vtable of 7 slots
 // RTTI: nn::nex::MatchOperation; base nn::nex::DupSpaceOperation at +0x0
-class Unk_main_vtable_005D6160 {
+class Unk_main_vtable_005D6160 : public Unk_main_vtable_005DAD0C {
 public:
     virtual ~Unk_main_vtable_005D6160();  // slots 0,1
-    virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x88 bytes (highest member seen); allocation sites disagree or are absent
 #endif

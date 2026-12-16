@@ -14,5 +14,5 @@ public:
     virtual void vf3();  // slot 3
 };
 
-// 32-bit layout: at least 0x60 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x39c bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLCONTESTVTABLE_000152F0_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D4794.h"
+#include "DllContest/Unk_DllContestVtable_00014F04.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestVtable_000152F0_Poly {
@@ -17,7 +17,7 @@ struct Unk_DllContestVtable_000152F0_Poly {
 // module DllContest; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: contest::MainProc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllContestVtable_000152F0 : public Unk_main_vtable_005D4794 {
+class Unk_DllContestVtable_000152F0 : public Unk_DllContestVtable_00014F04 {
 public:
     Unk_DllContestVtable_000152F0();  // ctor DllContest:00011D98
     virtual ~Unk_DllContestVtable_000152F0();  // slots 0,1
@@ -26,6 +26,10 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    u8 unk_18[0x10];
+    u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn
     Unk_DllContestVtable_000152F0_Poly *m_30;  // +0x30, 4 fn, slots called 0x4,0xc,0x10
     u8 unk_34[0x4];

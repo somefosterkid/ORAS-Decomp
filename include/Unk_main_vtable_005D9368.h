@@ -3,12 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9368_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D4FDC.h"
+#include "Unk_main_vtable_005DAD0C.h"
 
 
 // module code.bin; vtable of 10 slots
 // RTTI: nn::nex::RemoveFromStoreOperation; base nn::nex::DOOperation at +0x0 (Unk_main_vtable_005D4FDC)
-class Unk_main_vtable_005D9368 : public Unk_main_vtable_005D4FDC {
+class Unk_main_vtable_005D9368 : public Unk_main_vtable_005DAD0C {
 public:
     Unk_main_vtable_005D9368();  // ctor code.bin:0025C7EC code.bin:002AD640
     Unk_main_vtable_005D9368(u32 a1, u32 a2);  // ctor code.bin:00243668
@@ -16,6 +16,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
 };

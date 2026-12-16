@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLSKYTRIP_VTABLE_0000DFA0_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSkyTrip_vtable_0000DFA0_Poly {
@@ -16,7 +15,7 @@ struct Unk_DllSkyTrip_vtable_0000DFA0_Poly {
 
 // module DllSkyTrip; vtable of 9 slots
 // RTTI: app::skyTrip::MainProc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllSkyTrip_vtable_0000DFA0 : public Unk_main_vtable_005D4794 {
+class Unk_DllSkyTrip_vtable_0000DFA0 {
 public:
     virtual ~Unk_DllSkyTrip_vtable_0000DFA0();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -24,7 +23,12 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    u8 unk_2C[0x74];
+    virtual void vf7();  // slot 7
+    virtual void vf8();  // slot 8
+    u32 m_4;  // +0x4, 2 fn
+    u8 unk_8[0xc];
+    void * m_14;  // +0x14, 1 fn
+    u8 unk_18[0x88];
     void * m_a0;  // +0xa0, 1 fn
     u8 m_a4;  // +0xa4, 1 fn
     u8 unk_A5[0x2];

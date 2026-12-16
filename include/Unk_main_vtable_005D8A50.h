@@ -3,16 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D8A50_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D9BE8.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005D8A50_Poly {
-    virtual void vf0();
-    virtual void vf1();
-};
 
 // module code.bin; vtable of 14 slots
 // RTTI: N2nn3nex22JobDataStorePostObjectINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEEE; base nn::nex::StepSequenceJob at +0x0; base nn::nex::NonCopyable at +0x0
-class Unk_main_vtable_005D8A50 {
+class Unk_main_vtable_005D8A50 : public Unk_main_vtable_005D9BE8 {
 public:
     virtual ~Unk_main_vtable_005D8A50();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -27,23 +23,6 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19, f32 f20);  // slot 13 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x16];
-    u8 m_22;  // +0x22, 1 fn
-    u8 unk_23[0x5];
-    void * m_28;  // +0x28, 2 fn
-    u8 unk_2C[0x1c];
-    u32 m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x4];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x18];
-    Unk_main_vtable_005D8A50_Poly *m_70;  // +0x70, 2 fn, slots called 0x4
-    u8 unk_74[0x14c];
-    u32 m_1c0;  // +0x1c0, 2 fn
-    u8 unk_1C4[0x10];
-    Unk_main_vtable_005D8A50_Poly *m_1d4;  // +0x1d4, 2 fn, slots called 0x4
 };
 
 // 32-bit layout: at least 0x1d8 bytes (highest member seen); allocation sites disagree or are absent

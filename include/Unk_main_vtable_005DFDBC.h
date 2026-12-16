@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DFDBC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE6F4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DFDBC_Poly {
@@ -12,19 +13,14 @@ struct Unk_main_vtable_005DFDBC_Poly {
 
 // module code.bin; vtable of 6 slots
 // RTTI: gflnet::p2p::P2pWirelessProc; base gflnet::p2p::P2pBaseProcess at +0x0
-class Unk_main_vtable_005DFDBC {
+class Unk_main_vtable_005DFDBC : public Unk_main_vtable_005DE6F4 {
 public:
     virtual ~Unk_main_vtable_005DFDBC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x4];
-    u8 m_8;  // +0x8, 1 fn
-    u8 unk_9[0x13];
-    void * m_1c;  // +0x1c, 2 fn
-    void * m_20;  // +0x20, 2 fn
-    u8 unk_24[0x14];
+    u8 unk_2C[0xc];
     u8 m_38;  // +0x38, 1 fn
     u8 unk_39[0x4f];
     Unk_main_vtable_005DFDBC_Poly *m_88;  // +0x88, 1 fn, slots called 0x4
