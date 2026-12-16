@@ -14248,6 +14248,7 @@ DllField:0x00056004,f_DllField_00056004,src/DllField/unsorted/f_DllField_0005600
 DllField:0x00056020,f_DllField_00056020,src/DllField/field/ScriptCmdSmall4.cpp,5ab046679cb90a7d
 DllField:0x00056104,f_DllField_00056104,src/DllField/unsorted/ScriptCmdsD.cpp,ab5d6a75bd72a358
 DllField:0x000562CC,sub_DllField_000562CC,src/DllField/landlint/DllField_000562CC.cpp,77a0947b4c014976
+DllField:0x000564DC,f_DllField_000564DC,src/DllField/field/Field_564DC.cpp,4224951a4e71dbc7
 DllField:0x00056C64,f_DllField_00056C64,src/DllField/generated/tiny_001.cpp,ba1ed7a96a649b3d
 DllField:0x00056E24,f_DllField_00056E24,src/DllField/field/ScriptCmdSmall4.cpp,454760c40e41b9a5
 DllField:0x000574D0,f_DllField_000574D0,src/DllField/misc/FieldSmall.cpp,4aa96b4bf6f750bf
@@ -17583,6 +17584,9 @@ DllPorocCase:0x00002340,sub_DllPorocCase_00002340,src/DllPorocCase/m2c/DllPorocC
 DllPorocCase:0x000024E4,sub_DllPorocCase_000024E4,src/DllPorocCase/autoport/DllPorocCase_000024E4.cpp,669a5c4179d1ca8a
 DllPorocCase:0x000026D0,sub_DllPorocCase_000026D0,src/DllPorocCase/landlint/DllPorocCase_000026D0.cpp,3503c9e2ee74264f
 DllPorocCase:0x000027C4,sub_DllPorocCase_000027C4,src/DllPorocCase/autoport/DllPorocCase_000027C4.cpp,6e5149b9094f9cfd
+DllPorocCase:0x0000291C,Unk_DllPorocCase_vtable_0001098C::vf9,src/DllPorocCase/unsorted/PorocCase_291C.cpp,fa2d659acc4f2e87
+DllPorocCase:0x000029EC,Unk_DllPorocCase_vtable_0001098C::~Unk_DllPorocCase_vtable_0001098C@D0,src/DllPorocCase/unsorted/PorocCase_291C.cpp,838bbdb764d0f56f
+DllPorocCase:0x00002A2C,Unk_DllPorocCase_vtable_0001098C::~Unk_DllPorocCase_vtable_0001098C@D1,src/DllPorocCase/unsorted/PorocCase_291C.cpp,b5b9f7964dc122b6
 DllPorocCase:0x00002A6C,Unk_DllPorocCase_vtable_000109C4::vf9,src/DllPorocCase/unsorted/Unk_DllPorocCase_vtable_000109C4.cpp,b178a1f69eff8c16
 DllPorocCase:0x00002E78,sub_DllPorocCase_00002E78,src/DllPorocCase/landlint/DllPorocCase_00002E78.cpp,ed9608a2b976a86f
 DllPorocCase:0x000035A0,sub_DllPorocCase_000035A0,src/DllPorocCase/landlint/DllPorocCase_000035A0.cpp,6577b2f53f597cd2
