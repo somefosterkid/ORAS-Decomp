@@ -8010,6 +8010,7 @@ where,symbol,source,key
 0x0052B4F4,sub_0052B4F4,src/main/generated/tiny_006.cpp,c89dfc51da20a84e
 0x0052B650,sub_0052B650,src/main/generated/tiny_006.cpp,cb09477bfbbdad79
 0x0052B6A4,Unk_main_vtable_005D4D04::vf2,src/main/Unk_main_vtable_005D4D04.cpp,11ae96b94ac8f3b0
+0x0052B6D4,sub_main_0052B6D4,src/main/autoport/main_0052B6D4.cpp,1c78e83c3bd27b93
 0x0052B760,Unk_main_vtable_005D4C80::~Unk_main_vtable_005D4C80@D0,src/main/Unk_main_vtable_005D4C80.cpp,339b94e70dba2a75
 0x0052B788,Unk_main_vtable_005D4C80::~Unk_main_vtable_005D4C80@D1,src/main/Unk_main_vtable_005D4C80.cpp,6425dae1fe6ac745
 0x0052B9C0,sub_0052B9C0,src/main/unsorted/HookedDeletes.cpp,0335f4611ddc049b
