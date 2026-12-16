@@ -5,12 +5,23 @@
 #include "types.h"
 
 
+struct Unk_DllPuzzle_vtable_0000F55C_Owner {
+    u8 unk_0[0x28];
+    void * m_28;  // +0x28
+};
+
+struct Unk_DllPuzzle_vtable_0000F55C_Entry {
+    u32 m_0;  // nonzero = live
+    u8 unk_4[0xc];
+};
+
 // module DllPuzzle; vtable of 2 slots
 class Unk_DllPuzzle_vtable_0000F55C {
 public:
     virtual ~Unk_DllPuzzle_vtable_0000F55C();  // slots 0,1
-    void * m_4;  // +0x4, 3 fn
-    u8 unk_8[0xd0];
+    Unk_DllPuzzle_vtable_0000F55C_Owner * m_4;  // +0x4, 3 fn
+    Unk_DllPuzzle_vtable_0000F55C_Entry m_8[3];  // +0x8
+    u8 unk_38[0xa0];
 };
 
 // allocated with size 0xd8 at 1 constructor call site(s) (32-bit layout)

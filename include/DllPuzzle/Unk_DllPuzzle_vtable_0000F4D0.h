@@ -17,7 +17,8 @@ public:
     void * m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
     Unk_DllPuzzle_vtable_0000F4D0_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
-    u8 unk_10[0xc];
+    Unk_DllPuzzle_vtable_0000F4D0_Poly *m_10[2];  // +0x10
+    u8 unk_18[0x4];
     u32 m_1c;  // +0x1c, 1 fn
 };
 

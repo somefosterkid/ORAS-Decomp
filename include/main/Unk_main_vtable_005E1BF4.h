@@ -7,7 +7,6 @@ void sub_0049ED80(void *obj);
 
 struct Unk_main_vtable_005E1BF4 {
     virtual ~Unk_main_vtable_005E1BF4() { sub_0049ED80(this); }
-    u8 unk_4[0x1d];  // typeinfer: highest offset the code touches
 };
 
 #endif

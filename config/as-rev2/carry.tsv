@@ -57,7 +57,7 @@ DllPCMenu	13	13	568	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	31	31	480	0	0	0	0
 DllPhotoViewer	42	42	724	0	0	0	0
-DllPoke3Select	26	26	616	0	0	0	0
+DllPoke3Select	26	24	284	0	0	2	0
 DllPokeList	68	68	1096	0	0	0	0
 DllPorocCase	77	77	848	0	0	0	0
 DllPssAssistPower	36	36	616	0	0	0	0
@@ -69,7 +69,7 @@ DllPssMainMenu	22	22	764	0	0	0	0
 DllPssMessageWindow	19	19	732	0	0	0	0
 DllPssPlaySelect	25	25	584	0	0	0	0
 DllPssRuleSelect	31	30	636	0	1	0	0
-DllPuzzle	36	36	1100	0	0	0	0
+DllPuzzle	36	32	808	0	0	4	0
 DllRandomTrade	31	31	632	0	0	0	0
 DllReport	21	21	272	0	0	0	0
 DllSangoIntro	40	40	1288	0	0	0	0
@@ -82,7 +82,7 @@ DllSkyTrip	41	41	612	0	0	0	0
 DllSparring	117	117	2656	0	0	0	0
 DllSparringMenu	28	28	748	0	0	0	0
 DllStartMenu	28	27	500	0	1	0	0
-DllStatus	49	49	952	0	0	0	0
+DllStatus	49	46	760	0	0	3	0
 DllStrInput	10	10	800	0	0	0	0
 DllSubScreenTutorial	16	16	408	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -119,6 +119,6 @@ DllUSSecretBase	257	257	9100	0	0	0	0
 DllUSShrine	13	13	232	0	0	0	0
 DllVSDemo	34	34	1260	0	0	0	0
 DllWazaOboe	37	37	800	0	0	0	0
-DllWazaOmoidashi	36	36	504	0	0	0	0
+DllWazaOmoidashi	36	35	460	0	0	1	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7987	7967	193936	0	20	0	0
+code.bin	7987	7960	193588	0	20	7	0
