@@ -6800,6 +6800,7 @@ where,symbol,source,key
 0x004A6EC4,sub_004A6EC4,src/main/generated/tiny_004.cpp,7e497b394fe98e4d
 0x004A6ED8,sub_004A6ED8,src/main/generated/tiny_004.cpp,22e56ae82580a444
 0x004A6F60,sub_main_004A6F60,src/main/autoport/main_004A6D5C.cpp,4c2eb06b562bb69f
+0x004A6F7C,sub_main_004A6F7C,src/main/main_004A6F7C.cpp,42a21a9aaa0e1e25
 0x004A72A4,sub_main_004A72A4,src/main/autoport/main_004A70A0.cpp,039e41a36cf4ddff
 0x004A72BC,sub_004A72BC,src/main/generated/tiny_004.cpp,dae11c1646dd7187
 0x004A72C8,sub_004A72C8,src/main/generated/tiny_004.cpp,c907ef2b81ac5156
@@ -16520,6 +16521,7 @@ DllHologramMail:0x000047EC,f_DllHologramMail_000047EC,src/DllHologramMail/unsort
 DllHologramMail:0x000047FC,Unk_DllHologramMail_vtable_0000EF60::~Unk_DllHologramMail_vtable_0000EF60@D1,src/DllHologramMail/Unk_DllHologramMail_vtable_0000EF60.cpp,33d5ff0ffc616c69
 DllHologramMail:0x00004B1C,sub_DllHologramMail_00004B1C,src/DllHologramMail/m2c/DllHologramMail_00004B1C.cpp,12205058bfa38611
 DllHologramMail:0x00004E8C,f_DllHologramMail_00004E8C,src/DllHologramMail/unsorted/f_DllHologramMail_00004E8C.cpp,7977f7b691f3ffd6
+DllHologramMail:0x00004E9C,Unk_DllHologramMail_vtable_0000EF70::~Unk_DllHologramMail_vtable_0000EF70@D1,src/DllHologramMail/Unk_DllHologramMail_vtable_0000EF70.cpp,eae840f214fea05f
 DllHologramMail:0x00005010,f_DllHologramMail_00005010,src/DllHologramMail/unsorted/f_DllHologramMail_00005010.cpp,248feefbec745237
 DllHologramMail:0x00005020,f_DllHologramMail_00005020,src/DllHologramMail/generated/tiny_000.cpp,5628d3259fb5a4c6
 DllHologramMail:0x00005024,f_DllHologramMail_00005024,src/DllHologramMail/unsorted/f_DllHologramMail_00005024.cpp,5222e08ff132c861
