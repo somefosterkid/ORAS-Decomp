@@ -4567,6 +4567,7 @@ where,symbol,source,key
 0x00402498,sub_00402498,src/main/generated/tiny_003.cpp,17ea9f6c05fcb821
 0x004024A4,_ZN13Unk_Counter407AdvanceEj,src/main/unsorted/Obj3F446C.cpp,ae7c5d771dd6a5d5
 0x00402508,sub_main_00402508,src/main/autoport/main_0040219C.cpp,67c87d0edcfb9211
+0x00402564,sub_main_00402564,src/main/autoport/main_00402564.cpp,6443a8e752862377
 0x004025B4,sub_004025B4,src/main/generated/tiny_003.cpp,d935291455c22f79
 0x004025C4,Unk_ActorState::SyncHandle,src/main/ActorState.cpp,7056f2d7e69fadb1
 0x00402670,Unk_ActorState::Tick,src/main/ActorState.cpp,fae55024db0cbd65
