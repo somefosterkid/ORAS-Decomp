@@ -3,7 +3,7 @@
 // slot 26 (kind 6)
 //! 0x0027EA84 _ZN15Unk_main_Sender6Send06EP13Unk_main_PeerPK14Unk_main_Req06
 u32 Unk_main_Sender::Send06(Unk_main_Peer *peer, const Unk_main_Req06 *r) {
-    Unk_main_Mgr *g = sub_0017F058();
+    Unk_main_Mgr *g = static_cast<Unk_main_Mgr *>(sub_0017F058());
     Unk_main_Ctx *c = g ? g->m_c : 0;
     Unk_main_Guard guard(c->m_58);
     Unk_main_Buf buf;
@@ -36,7 +36,7 @@ u32 Unk_main_Sender::Send06(Unk_main_Peer *peer, const Unk_main_Req06 *r) {
 //! 0x0027EC48 _ZN15Unk_main_Sender6Send04EP13Unk_main_PeerPK14Unk_main_Req04
 u32 Unk_main_Sender::Send04(Unk_main_Peer *peer, const Unk_main_Req04 *r) {
     const Unk_main_Req04 *tmp;
-    Unk_main_Mgr *g = sub_0017F058();
+    Unk_main_Mgr *g = static_cast<Unk_main_Mgr *>(sub_0017F058());
     Unk_main_Ctx *c = g ? g->m_c : 0;
     Unk_main_Guard guard(c->m_58);
     Unk_main_Buf buf;
@@ -57,7 +57,7 @@ u32 Unk_main_Sender::Send04(Unk_main_Peer *peer, const Unk_main_Req04 *r) {
 // kind 0x2c
 //! 0x0027F008 _ZN15Unk_main_Sender6Send2CEP13Unk_main_PeerPK14Unk_main_Req2CPKv
 u32 Unk_main_Sender::Send2C(Unk_main_Peer *peer, const Unk_main_Req2C *r, const void *b) {
-    Unk_main_Mgr *g = sub_0017F058();
+    Unk_main_Mgr *g = static_cast<Unk_main_Mgr *>(sub_0017F058());
     Unk_main_Ctx *c = g ? g->m_c : 0;
     Unk_main_Guard guard(c->m_58);
     Unk_main_Buf buf;

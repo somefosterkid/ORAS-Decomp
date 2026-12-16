@@ -133,7 +133,7 @@ struct Unk_main_vtable_005D8BF0 {
     u8 unk_4E[0x2a];  // typeinfer: highest offset the code touches
 };
 
-Unk_main_Mgr *sub_0017F058();
+#include "proto/sub_0017F058.h"
 void sub_00283264();
 void sub_00283268();
 void sub_00283668();

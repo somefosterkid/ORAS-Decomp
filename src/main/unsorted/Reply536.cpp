@@ -2,7 +2,7 @@
 
 //! code.bin:0x0053BFE8 _ZN15Unk_ReplyWaiter7OnReplyEPKN2nn3nex7qResultE
 void Unk_ReplyWaiter::OnReply(const nn::nex::qResult *r) {
-    Unk_ReplyMgr *g = sub_0017F058();
+    Unk_ReplyMgr *g = static_cast<Unk_ReplyMgr *>(sub_0017F058());
     int id = m_id;
     Unk_ReplyEntry *e = sub_00171FCC(g->m_table, id);
     if (e) {
@@ -18,7 +18,7 @@ void Unk_ReplyWaiter::OnReply(const nn::nex::qResult *r) {
 
 //! code.bin:0x0053DB3C _ZN16Unk_ReplyWaiterB7OnReplyEPKN2nn3nex7qResultE
 void Unk_ReplyWaiterB::OnReply(const nn::nex::qResult *r) {
-    Unk_ReplyMgr *g = sub_0017F058();
+    Unk_ReplyMgr *g = static_cast<Unk_ReplyMgr *>(sub_0017F058());
     int id = m_id;
     Unk_ReplyEntry *e = sub_00171FCC(g->m_table, id);
     if (e) {
@@ -34,7 +34,7 @@ void Unk_ReplyWaiterB::OnReply(const nn::nex::qResult *r) {
 
 //! code.bin:0x0053B278 _ZN16Unk_ReplyWaiterC7OnReplyEPKN2nn3nex7qResultE
 void Unk_ReplyWaiterC::OnReply(const nn::nex::qResult *r) {
-    Unk_ReplyMgr *g = sub_0017F058();
+    Unk_ReplyMgr *g = static_cast<Unk_ReplyMgr *>(sub_0017F058());
     int id = m_id;
     Unk_ReplyEntry *e = sub_00171FCC(g->m_table, id);
     if (e) {
@@ -53,7 +53,7 @@ void Unk_ReplyWaiterC::OnReply(const nn::nex::qResult *r) {
 
 //! code.bin:0x005382C0 _ZN16Unk_ReplyWaiterD7OnReplyEPKN2nn3nex7qResultE
 void Unk_ReplyWaiterD::OnReply(const nn::nex::qResult *r) {
-    Unk_ReplyMgr *g = sub_0017F058();
+    Unk_ReplyMgr *g = static_cast<Unk_ReplyMgr *>(sub_0017F058());
     int id = m_id;
     Unk_ReplyEntry *e = sub_00171FCC(g->m_table, id);
     if (e) {
@@ -71,7 +71,7 @@ void Unk_ReplyWaiterD::OnReply(const nn::nex::qResult *r) {
 
 //! code.bin:0x005372D8 _ZN16Unk_ReplyWaiterE7OnReplyEPKN2nn3nex7qResultE
 void Unk_ReplyWaiterE::OnReply(const nn::nex::qResult *r) {
-    Unk_ReplyMgr *g = sub_0017F058();
+    Unk_ReplyMgr *g = static_cast<Unk_ReplyMgr *>(sub_0017F058());
     int id = m_id;
     Unk_ReplyEntry *e = sub_00171FCC(g->m_table, id);
     if (e) {
@@ -90,7 +90,7 @@ void Unk_ReplyWaiterE::OnReply(const nn::nex::qResult *r) {
 
 //! code.bin:0x00538E40 _ZN16Unk_ReplyWaiterF7OnReplyEPKN2nn3nex7qResultE
 void Unk_ReplyWaiterF::OnReply(const nn::nex::qResult *r) {
-    Unk_ReplyMgr *g = sub_0017F058();
+    Unk_ReplyMgr *g = static_cast<Unk_ReplyMgr *>(sub_0017F058());
     int id = m_id;
     Unk_ReplyEntry *e = sub_00171FCC(g->m_table, id);
     if (e) {
