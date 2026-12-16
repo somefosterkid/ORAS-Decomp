@@ -43,10 +43,10 @@ DllFieldEventTakinobori	5	5	44	0	0	0	0
 DllFriendEntry	14	14	496	0	0	0	0
 DllGameClearSave	9	9	328	0	0	0	0
 DllGameSync	44	44	816	0	0	0	0
-DllGift	49	49	832	0	0	0	0
-DllGts	257	257	5816	0	0	0	0
-DllHeading	24	24	1076	0	0	0	0
-DllHologramMail	147	147	3856	0	0	0	0
+DllGift	50	50	892	0	0	0	0
+DllGts	259	259	5912	0	0	0	0
+DllHeading	25	25	1304	0	0	0	0
+DllHologramMail	148	148	3928	0	0	0	0
 DllKawaigari	156	156	6124	0	0	0	0
 DllKawaigariArrange	14	14	728	0	0	0	0
 DllLangSelect	12	12	564	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	34	34	1260	0	0	0	0
 DllWazaOboe	42	42	1152	0	0	0	0
 DllWazaOmoidashi	46	46	1356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8514	8494	230776	0	20	0	0
+code.bin	8516	8496	230936	0	20	0	0
