@@ -2,12 +2,12 @@
 //! DllPuzzle:0x00006264 sub_DllPuzzle_00006264
 #include "types.h"
 #include "DllPuzzle/PuzzleWidget.h"
+#include "DllPuzzle/sub_DllPuzzle_00000388.h"
+#include "DllPuzzle/sub_DllPuzzle_000003B0.h"
+#include "DllPuzzle/sub_DllPuzzle_000003B8.h"
+#include "DllPuzzle/sub_DllPuzzle_000003C0.h"
+#include "DllPuzzle/sub_DllPuzzle_000003D0.h"
 
-extern "C" s32 sub_DllPuzzle_00000388(PuzzleWidgetSub *a, s32 b, s32 c);
-extern "C" s32 sub_DllPuzzle_000003B0(s32 a, s32 b);
-extern "C" s32 sub_DllPuzzle_000003B8(PuzzleWidgetSub *a, s32 b, s32 c);
-extern "C" s32 sub_DllPuzzle_000003C0(PuzzleWidgetSub *a, s32 b, s32 c, s32 d, s32 e);
-extern "C" s32 sub_DllPuzzle_000003D0(PuzzleWidgetSub *a, s32 b, s32 c);
 extern "C" s32 sub_DllPuzzle_000003E0(s32 a, s32 b, s32 c, s32 d);
 extern "C" s32 sub_DllPuzzle_00000720(PuzzleWidgetSub *a, s32 b, s32 c, s32 d);
 extern "C" f32 sub_DllPuzzle_00000728(PuzzleWidgetSub *a, s32 b, s32 c);
