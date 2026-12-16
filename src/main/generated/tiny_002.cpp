@@ -277,7 +277,7 @@ u32 sub_00361EBC(u32, u32, u32);
 u32 sub_00362B00(u32);
 u32 sub_0033DE28();
 u32 sub_003AA244(u32);
-u32 sub_004C86EC(void *, u32, u32);
+u32 sub_004C86EC(u32, u32, u32);
 u32 sub_003405EC(u8 *);
 u32 sub_00341B34(u32, u32);
 u32 sub_00341960(u32, u32);
@@ -2569,7 +2569,7 @@ u32 sub_003404B4(Unk_sub_003404B4_Arg0 *a0, u32 a1)
     if (a0->m_109c == 0) {
         return 1;
     }
-    u32 v0 = sub_004C86EC((void *)a1, (u32)0x40, (u32)0);
+    u32 v0 = sub_004C86EC(a1, (u32)0x40, (u32)0);
     if (v0 == 0) {
         return 1;
     }

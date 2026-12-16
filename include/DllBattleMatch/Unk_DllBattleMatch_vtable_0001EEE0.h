@@ -9,7 +9,7 @@ u32 sub_0041EC48(Unk_Deletable* p); // code.bin:0041EC48
 
 u32 sub_00361324(void* checker, u32 which, u32 param); // code.bin:00361324
 u32 sub_004C77D4(u32 a); // code.bin:004C77D4
-u32 sub_004C86EC(void *a, u32 b, u32 c); // code.bin:004C86EC
+u32 sub_004C86EC(u32 a, u32 b, u32 c); // code.bin:004C86EC
 bool sub_0041DCF8(void* proc);          // code.bin:0041DCF8
 void sub_0041DC50(void* proc, void* job, u32 a, u32 b); // code.bin:0041DC50
 void sub_0041E194(void* proc);          // code.bin:0041E194
