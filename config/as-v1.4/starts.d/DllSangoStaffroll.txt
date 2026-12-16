@@ -1,2 +1,4 @@
 DllSangoStaffroll 00002228
 DllSangoStaffroll 00002410
+DllSangoStaffroll 00002BCC
+DllSangoStaffroll 0000305C
