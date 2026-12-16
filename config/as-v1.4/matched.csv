@@ -675,6 +675,7 @@ where,symbol,source,key
 0x00179A88,sub_00179A88,src/main/generated/tiny_000.cpp,ccf08790e5c5671f
 0x00179C74,sub_00179C74,src/main/generated/tiny_000.cpp,748c0f6b323157e8
 0x00179CA8,sub_main_00179CA8,src/main/landlint/main_00179CA8.cpp,8d017a0e50bfc4a3
+0x00179CF0,sub_main_00179CF0,src/main/autoport/main_00179CF0.cpp,92fa6bd2b0331e77
 0x00179D50,sub_00179D50,src/main/unsorted/sub_00179D50.cpp,53d1d22541e0e9ba
 0x00179D5C,sub_00179D5C,src/main/generated/tiny_000.cpp,f791d680fa097ecd
 0x0017A234,sub_main_0017A234,src/main/autoport/main_0017A234.cpp,b157098030853e28
