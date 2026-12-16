@@ -20,7 +20,7 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x10];
-    u32 m_14;  // +0x14, 2 fn
+    void * m_14;  // +0x14, 2 fn
     u8 unk_18[0x5c4];
     Unk_DllTrainingAppManager_vtable_000010EC_Poly *m_5dc;  // +0x5dc, 2 fn, slots called 0x4
 };

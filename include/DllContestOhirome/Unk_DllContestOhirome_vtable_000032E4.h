@@ -128,7 +128,7 @@ public:
     u8 m_20;  // +0x20, 1 fn
     u8 m_21;  // +0x21, 1 fn
     u8 unk_22[0x2];
-    u32 m_24;  // +0x24, 2 fn
+    void * m_24;  // +0x24, 2 fn
     u8 unk_28[0x8];
     Unk_DllContestOhirome_vtable_000032E4_Poly *m_30;  // +0x30, 1 fn, slots called 0x10
 };

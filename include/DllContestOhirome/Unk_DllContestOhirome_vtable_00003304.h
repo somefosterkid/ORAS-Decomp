@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLCONTESTOHIROME_VTABLE_00003304_H
 
 #include "types.h"
+#include "DllContestOhirome/Unk_DllContestOhirome_vtable_000032C4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestOhirome_vtable_00003304_Poly {
@@ -15,11 +16,10 @@ struct Unk_DllContestOhirome_vtable_00003304_Poly {
 
 // module DllContestOhirome; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_DllContestOhirome_vtable_00003304 {
+class Unk_DllContestOhirome_vtable_00003304 : public Unk_DllContestOhirome_vtable_000032C4 {
 public:
     Unk_DllContestOhirome_vtable_00003304();  // ctor DllContestOhirome:00000944
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllContestOhirome_vtable_00003304();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -27,8 +27,6 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x10];
-    u32 m_14;  // +0x14, 2 fn
     u8 unk_18[0x10];
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn

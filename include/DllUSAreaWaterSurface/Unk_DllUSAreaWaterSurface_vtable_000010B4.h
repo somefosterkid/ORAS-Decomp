@@ -92,7 +92,7 @@ public:
     virtual void vf13();  // slot 13
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 4 fn
-    u32 m_c;  // +0xc, 3 fn
+    void * m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 4 fn
     u8 m_14;  // +0x14, 1 fn
     u8 m_15;  // +0x15, 1 fn

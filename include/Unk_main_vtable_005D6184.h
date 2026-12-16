@@ -56,7 +56,7 @@ public:
     u8 unk_91[0xf];
     Unk_main_vtable_005D6184_Poly *m_a0;  // +0xa0, 1 fn, slots called 0x4
     u8 unk_A4[0x8];
-    u32 m_ac;  // +0xac, 1 fn
+    void * m_ac;  // +0xac, 1 fn
     u8 unk_B0[0x20];
     Unk_main_vtable_005D6184_Poly *m_d0;  // +0xd0, 1 fn, slots called 0x4
     u8 unk_D4[0x10];

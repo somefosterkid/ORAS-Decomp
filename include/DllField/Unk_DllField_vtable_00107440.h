@@ -30,12 +30,12 @@ public:
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
     Unk_DllField_vtable_00107440_Poly *m_38;  // +0x38, 1 fn, slots called 0x4
-    u32 m_3c;  // +0x3c, 1 fn
+    void * m_3c;  // +0x3c, 1 fn
     Unk_DllField_vtable_00107440_Poly *m_40;  // +0x40, 1 fn, slots called 0x4
     u16 m_44;  // +0x44, 1 fn
     u8 m_46;  // +0x46, 1 fn
     u8 unk_47[0x9];
-    u32 m_50;  // +0x50, 1 fn
+    void * m_50;  // +0x50, 1 fn
     Unk_DllField_vtable_00107440_Poly *m_54;  // +0x54, 1 fn, slots called 0x4
     Unk_DllField_vtable_00107440_Poly *m_58;  // +0x58, 1 fn, slots called 0x4
     u16 m_5c;  // +0x5c, 1 fn

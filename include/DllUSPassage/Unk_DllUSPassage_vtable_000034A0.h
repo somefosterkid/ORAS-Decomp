@@ -97,7 +97,7 @@ public:
     u32 m_10;  // +0x10, 1 fn
     s8 m_14;  // +0x14, 1 fn
     u8 unk_15[0x3];
-    u32 m_18;  // +0x18, 3 fn
+    void * m_18;  // +0x18, 3 fn
     u8 m_1c;  // +0x1c, 2 fn
     s8 m_1d;  // +0x1d, 2 fn
     u8 unk_1E[0x2];
@@ -123,7 +123,7 @@ public:
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 2 fn
-    u32 m_b0;  // +0xb0, 1 fn
+    void * m_b0;  // +0xb0, 1 fn
     u32 m_b4;  // +0xb4, 1 fn
 };
 

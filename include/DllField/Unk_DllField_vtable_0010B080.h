@@ -24,7 +24,7 @@ public:
     Unk_DllField_vtable_0010B080_Poly *m_f0;  // +0xf0, 1 fn, slots called 0x4
     u8 unk_F4[0x28];
     Unk_DllField_vtable_0010B080_Poly *m_11c;  // +0x11c, 1 fn, slots called 0x4
-    u32 m_120;  // +0x120, 1 fn
+    void * m_120;  // +0x120, 1 fn
     u8 unk_124[0x13c];
     void * m_260;  // +0x260, 1 fn
 };

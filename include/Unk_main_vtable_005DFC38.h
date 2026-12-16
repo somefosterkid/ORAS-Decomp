@@ -13,7 +13,7 @@ public:
     u8 unk_4[0x134];
     void * m_138;  // +0x138, 1 fn
     u8 unk_13C[0x64];
-    u32 m_1a0;  // +0x1a0, 1 fn
+    void * m_1a0;  // +0x1a0, 1 fn
 };
 
 // 32-bit layout: at least 0x1a4 bytes (highest member seen); allocation sites disagree or are absent

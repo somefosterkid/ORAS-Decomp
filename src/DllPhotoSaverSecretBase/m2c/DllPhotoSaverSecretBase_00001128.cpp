@@ -12,6 +12,6 @@ extern "C" s32 sub_DllPhotoSaverSecretBase_00000248(...);
 
 extern "C" void sub_DllPhotoSaverSecretBase_00001128(Unk_DllPhotoSaverSecretBase_vtable_00003394 *arg0) {
     if (sub_DllPhotoSaverSecretBase_00000238() != 0) {
-        sub_DllPhotoSaverSecretBase_00000248(((s32)arg0->m_5c), sub_DllPhotoSaverSecretBase_00000240(arg0), 0);
+        sub_DllPhotoSaverSecretBase_00000248(arg0->m_5c, sub_DllPhotoSaverSecretBase_00000240(arg0), 0);
     }
 }

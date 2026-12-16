@@ -25,8 +25,8 @@ public:
     void * m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 1 fn
     void * m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
+    void * m_18;  // +0x18, 1 fn
+    void * m_1c;  // +0x1c, 1 fn
     Unk_DllContestOhirome_vtable_00003530_Poly *m_20;  // +0x20, 3 fn, slots called 0x4
     u8 m_24;  // +0x24, 3 fn
     u8 unk_25[0x3];

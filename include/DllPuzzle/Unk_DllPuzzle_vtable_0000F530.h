@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPUZZLE_VTABLE_0000F530_H
 
 #include "types.h"
+#include "DllPuzzle/Unk_DllPuzzle_vtable_0000F56C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPuzzle_vtable_0000F530_Poly {
@@ -12,11 +13,10 @@ struct Unk_DllPuzzle_vtable_0000F530_Poly {
 
 // module DllPuzzle; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_DllPuzzle_vtable_0000F530 {
+class Unk_DllPuzzle_vtable_0000F530 : public Unk_DllPuzzle_vtable_0000F56C {
 public:
     Unk_DllPuzzle_vtable_0000F530();  // ctor DllPuzzle:0000B358
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllPuzzle_vtable_0000F530();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -24,9 +24,6 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u32 m_4;  // +0x4, 2 fn
-    u8 unk_8[0xc];
-    u32 m_14;  // +0x14, 2 fn
     u8 unk_18[0x8];
     u8 m_20;  // +0x20, 3 fn
     u8 m_21;  // +0x21, 1 fn

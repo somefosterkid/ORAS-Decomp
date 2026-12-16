@@ -11,9 +11,9 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x258];
-    u32 m_25c;  // +0x25c, 1 fn
+    void * m_25c;  // +0x25c, 1 fn
     u32 m_260;  // +0x260, 1 fn
-    u32 m_264;  // +0x264, 1 fn
+    void * m_264;  // +0x264, 1 fn
     u32 m_268;  // +0x268, 1 fn
 };
 

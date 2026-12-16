@@ -33,7 +33,7 @@ public:
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x8];
-    u32 m_2c;  // +0x2c, 3 fn
+    void * m_2c;  // +0x2c, 3 fn
     Unk_DllSequence_vtable_00019520_Poly *m_30;  // +0x30, 3 fn, slots called 0x4
     u8 unk_34[0x4];
     u32 m_38;  // +0x38, 1 fn

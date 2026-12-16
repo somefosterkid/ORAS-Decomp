@@ -27,7 +27,7 @@ public:
     u8 unk_29[0x3];
     Unk_main_vtable_005DE35C_Poly *m_2c;  // +0x2c, 1 fn, slots called 0x0
     u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
+    void * m_34;  // +0x34, 1 fn
 };
 
 // 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent

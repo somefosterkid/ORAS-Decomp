@@ -14,11 +14,11 @@ public:
     Unk_main_vtable_005DD044(Unk_main_vtable_005E1930 *a1, Unk_main_vtable_005E1930 *a2);  // ctor code.bin:0034F880
     virtual ~Unk_main_vtable_005DD044();  // slots 0,1
     u32 m_4;  // +0x4, 4 fn
-    u32 m_8;  // +0x8, 2 fn
+    void * m_8;  // +0x8, 2 fn
     u8 unk_C[0x10];
     u8 m_1c;  // +0x1c, 2 fn
     u8 unk_1D[0x3];
-    u32 m_20;  // +0x20, 2 fn
+    void * m_20;  // +0x20, 2 fn
     u8 unk_24[0xc];
     u32 m_30;  // +0x30, 2 fn
 };

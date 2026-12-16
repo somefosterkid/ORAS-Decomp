@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLCONFIG_VTABLE_00004650_H
 
 #include "types.h"
+#include "DllConfig/Unk_DllConfig_vtable_0000468C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllConfig_vtable_00004650_Poly {
@@ -12,10 +13,9 @@ struct Unk_DllConfig_vtable_00004650_Poly {
 };
 
 // module DllConfig; vtable of 9 slots
-class Unk_DllConfig_vtable_00004650 {
+class Unk_DllConfig_vtable_00004650 : public Unk_DllConfig_vtable_0000468C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllConfig_vtable_00004650();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -23,7 +23,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x20];
+    u8 unk_18[0xc];
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0x1c];
     u32 m_44;  // +0x44, 1 fn

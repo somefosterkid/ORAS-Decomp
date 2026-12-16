@@ -40,7 +40,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 2 fn
+    void * m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -50,7 +50,7 @@ public:
     u8 unk_78[0x4];
     u8 m_7c;  // +0x7c, 2 fn
     u8 unk_7D[0xb];
-    u32 m_88;  // +0x88, 1 fn
+    void * m_88;  // +0x88, 1 fn
     u16 m_8c;  // +0x8c, 1 fn
     u8 unk_8E[0x27];
     u8 m_b5;  // +0xb5, 1 fn

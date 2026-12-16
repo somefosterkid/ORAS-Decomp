@@ -28,11 +28,11 @@ public:
     u8 m_ab8;  // +0xab8, 1 fn
     u8 m_ab9;  // +0xab9, 1 fn
     u8 unk_ABA[0x3a];
-    u32 m_af4;  // +0xaf4, 1 fn
+    void * m_af4;  // +0xaf4, 1 fn
     u8 unk_AF8[0x4];
-    u32 m_afc;  // +0xafc, 1 fn
+    void * m_afc;  // +0xafc, 1 fn
     u8 unk_B00[0x6c];
-    u32 m_b6c;  // +0xb6c, 1 fn
+    void * m_b6c;  // +0xb6c, 1 fn
 };
 
 // 32-bit layout: at least 0xb70 bytes (highest member seen); allocation sites disagree or are absent

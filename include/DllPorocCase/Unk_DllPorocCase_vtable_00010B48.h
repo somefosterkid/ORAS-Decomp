@@ -29,7 +29,7 @@ public:
     u8 unk_29[0x7];
     u32 m_30;  // +0x30, 1 fn
     u8 unk_34[0x10];
-    u32 m_44;  // +0x44, 2 fn
+    void * m_44;  // +0x44, 2 fn
     Unk_DllPorocCase_vtable_00010B48_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B48_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B48_Poly *m_50;  // +0x50, 2 fn, slots called 0x4

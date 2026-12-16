@@ -53,11 +53,11 @@ public:
     u8 unk_15[0x3];
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 4 fn
+    void * m_20;  // +0x20, 4 fn
     Unk_DllUSPassage_vtable_000034E0_Poly *m_24;  // +0x24, 2 fn, slots called 0x4,0x40,0x48
     u8 unk_28[0x7c];
-    u32 m_a4;  // +0xa4, 1 fn
-    u32 m_a8;  // +0xa8, 1 fn
+    void * m_a4;  // +0xa4, 1 fn
+    void * m_a8;  // +0xa8, 1 fn
     u8 unk_AC[0x10];
 };
 

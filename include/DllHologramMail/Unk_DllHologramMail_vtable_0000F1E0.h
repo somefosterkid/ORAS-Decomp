@@ -30,7 +30,7 @@ public:
     void * m_18;  // +0x18, 2 fn
     u8 m_1c;  // +0x1c, 4 fn
     u8 unk_1D[0x3];
-    u32 m_20;  // +0x20, 1 fn
+    void * m_20;  // +0x20, 1 fn
     u8 unk_24[0x5];
     u8 m_29;  // +0x29, 1 fn
     u8 m_2a;  // +0x2a, 2 fn

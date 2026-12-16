@@ -3,15 +3,15 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001072DC_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_vtable_00107190.h"
 
 
 // module DllField; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_DllField_vtable_001072DC {
+class Unk_DllField_vtable_001072DC : public Unk_DllField_vtable_00107190 {
 public:
     Unk_DllField_vtable_001072DC();  // ctor DllField:0001C9A8
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_001072DC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -19,9 +19,6 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u32 m_4;  // +0x4, 4 fn
-    u8 unk_8[0xc];
-    u32 m_14;  // +0x14, 2 fn
     u8 unk_18[0x4];
     void * m_1c;  // +0x1c, 3 fn
     void * m_20;  // +0x20, 1 fn

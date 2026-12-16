@@ -15,7 +15,7 @@ public:
     Unk_main_vtable_005DDA20 *m_8;  // +0x8, 3 fn, slots called 0x4
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0x2e90];
-    u32 m_2ea0;  // +0x2ea0, 1 fn
+    void * m_2ea0;  // +0x2ea0, 1 fn
 };
 
 // 32-bit layout: at least 0x2ea4 bytes (highest member seen); allocation sites disagree or are absent

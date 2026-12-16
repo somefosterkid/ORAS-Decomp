@@ -30,7 +30,7 @@ public:
     u8 m_c;  // +0xc, 5 fn
     u8 unk_D[0x3];
     Unk_main_vtable_005D64F0_Poly *m_10;  // +0x10, 2 fn, slots called 0xc,0x10
-    u32 m_14;  // +0x14, 6 fn
+    void * m_14;  // +0x14, 6 fn
     u8 m_18;  // +0x18, 1 fn
     u8 unk_19[0x3];
     u32 m_1c;  // +0x1c, 1 fn

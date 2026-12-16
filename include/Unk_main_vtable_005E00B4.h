@@ -29,7 +29,7 @@ public:
     u32 m_c;  // +0xc, 2 fn
     Unk_main_vtable_005E00B4_Poly *m_10;  // +0x10, 3 fn, slots called 0xc
     Unk_main_vtable_005E00B4_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
-    u32 m_18;  // +0x18, 3 fn
+    void * m_18;  // +0x18, 3 fn
     Unk_main_vtable_005E00B4_Poly *m_1c;  // +0x1c, 2 fn, slots called 0x4
 };
 

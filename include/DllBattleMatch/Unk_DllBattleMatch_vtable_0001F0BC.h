@@ -41,14 +41,14 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u8 unk_58[0x4];
-    u32 m_5c;  // +0x5c, 2 fn
+    void * m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
     u8 unk_74[0x4];
-    u32 m_78;  // +0x78, 2 fn
+    void * m_78;  // +0x78, 2 fn
     u8 unk_7C[0x8];
     u32 m_84;  // +0x84, 2 fn
     u8 unk_88[0x2d];

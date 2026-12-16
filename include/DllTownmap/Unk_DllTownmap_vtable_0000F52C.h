@@ -47,7 +47,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 4 fn
+    void * m_5c;  // +0x5c, 4 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -56,14 +56,14 @@ public:
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
     u32 m_7c;  // +0x7c, 1 fn
-    u32 m_80;  // +0x80, 2 fn
+    void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F52C_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
     u8 unk_88[0x4];
     u32 m_8c;  // +0x8c, 1 fn
     u8 unk_90[0x4];
     Unk_DllTownmap_vtable_0000F52C_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
-    u32 m_98;  // +0x98, 4 fn
-    u32 m_9c;  // +0x9c, 2 fn
+    void * m_98;  // +0x98, 4 fn
+    void * m_9c;  // +0x9c, 2 fn
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn

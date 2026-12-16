@@ -7,6 +7,6 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllStartMenu_000003D0(...);
 
 extern "C" void sub_DllStartMenu_00001638(Unk_DllStartMenu_vtable_00002218 *arg0) {
-    sub_DllStartMenu_000003D0(((s32)arg0->m_5c), ((s32)arg0->m_58), 0);
-    sub_DllStartMenu_000003D0(((s32)arg0->m_5c), ((s32)arg0->m_58), 1);
+    sub_DllStartMenu_000003D0(arg0->m_5c, arg0->m_58, 0);
+    sub_DllStartMenu_000003D0(arg0->m_5c, arg0->m_58, 1);
 }

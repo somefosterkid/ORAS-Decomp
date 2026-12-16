@@ -27,7 +27,7 @@ public:
     virtual void vf8();  // slot 8
     u32 m_4;  // +0x4, 2 fn
     u8 unk_8[0xc];
-    u32 m_14;  // +0x14, 1 fn
+    void * m_14;  // +0x14, 1 fn
     u8 unk_18[0x88];
     void * m_a0;  // +0xa0, 1 fn
     u8 m_a4;  // +0xa4, 1 fn
@@ -35,15 +35,15 @@ public:
     u8 m_a7;  // +0xa7, 1 fn
     u8 m_a8;  // +0xa8, 2 fn
     u8 unk_A9[0x7];
-    u32 m_b0;  // +0xb0, 1 fn
+    void * m_b0;  // +0xb0, 1 fn
     void * m_b4;  // +0xb4, 2 fn
-    u32 m_b8;  // +0xb8, 2 fn
+    void * m_b8;  // +0xb8, 2 fn
     u32 m_bc;  // +0xbc, 2 fn
     u32 m_c0;  // +0xc0, 1 fn
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_c4;  // +0xc4, 1 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_c8;  // +0xc8, 1 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_cc;  // +0xcc, 1 fn, slots called 0x4
-    u32 m_d0;  // +0xd0, 3 fn
+    void * m_d0;  // +0xd0, 3 fn
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_d4;  // +0xd4, 2 fn, slots called 0x10
     u8 unk_D8[0x64];
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_13c;  // +0x13c, 2 fn, slots called 0x4
@@ -53,10 +53,10 @@ public:
     void * m_150;  // +0x150, 2 fn
     void * m_154;  // +0x154, 2 fn
     u8 unk_158[0x4];
-    u32 m_15c;  // +0x15c, 1 fn
-    u32 m_160;  // +0x160, 1 fn
+    void * m_15c;  // +0x15c, 1 fn
+    void * m_160;  // +0x160, 1 fn
     u8 unk_164[0x30];
-    u32 m_194;  // +0x194, 1 fn
+    void * m_194;  // +0x194, 1 fn
 };
 
 // 32-bit layout: at least 0x198 bytes (highest member seen); allocation sites disagree or are absent

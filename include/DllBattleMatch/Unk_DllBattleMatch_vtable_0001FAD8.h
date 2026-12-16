@@ -45,14 +45,14 @@ public:
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x3];
     u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
+    void * m_58;  // +0x58, 2 fn
     u8 unk_5C[0x4];
     u8 m_60;  // +0x60, 3 fn
     u8 unk_61[0x3];
     Unk_DllBattleMatch_vtable_0001FAD8_Poly *m_64;  // +0x64, 3 fn, slots called 0x10
     u32 m_68;  // +0x68, 2 fn
     u32 m_6c;  // +0x6c, 2 fn
-    u32 m_70;  // +0x70, 2 fn
+    void * m_70;  // +0x70, 2 fn
 };
 
 // 32-bit layout: at least 0x74 bytes (highest member seen); allocation sites disagree or are absent

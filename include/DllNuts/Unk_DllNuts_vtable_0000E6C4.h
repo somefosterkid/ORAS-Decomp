@@ -16,7 +16,7 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 2 fn
+    void * m_8;  // +0x8, 2 fn
     u8 unk_C[0x88];
     Unk_DllNuts_vtable_0000E6C4_Poly *m_94;  // +0x94, 2 fn, slots called 0x4
     Unk_DllNuts_vtable_0000E6C4_Poly *m_98;  // +0x98, 2 fn, slots called 0x4

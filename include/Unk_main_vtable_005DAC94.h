@@ -11,13 +11,13 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 1 fn
+    void * m_8;  // +0x8, 1 fn
     u8 unk_C[0xc];
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0xc];
     u32 m_28;  // +0x28, 1 fn
     u8 unk_2C[0x4];
-    u32 m_30;  // +0x30, 1 fn
+    void * m_30;  // +0x30, 1 fn
 };
 
 // 32-bit layout: at least 0x34 bytes (highest member seen); allocation sites disagree or are absent

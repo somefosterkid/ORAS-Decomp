@@ -21,8 +21,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     u8 unk_4[0xb4];
-    u32 m_b8;  // +0xb8, 1 fn
-    u32 m_bc;  // +0xbc, 1 fn
+    void * m_b8;  // +0xb8, 1 fn
+    void * m_bc;  // +0xbc, 1 fn
     u32 m_c0;  // +0xc0, 3 fn
     Unk_main_vtable_005E05F4_Poly *m_c4;  // +0xc4, 4 fn, slots called 0x8
     u8 unk_C8[0x1];

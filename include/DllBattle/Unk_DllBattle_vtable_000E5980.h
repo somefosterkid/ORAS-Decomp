@@ -170,7 +170,7 @@ public:
     u8 unk_D2[0x2];
     u32 m_d4;  // +0xd4, 1 fn
     u8 unk_D8[0x30];
-    u32 m_108;  // +0x108, 3 fn
+    void * m_108;  // +0x108, 3 fn
 };
 
 // 32-bit layout: at least 0x10c bytes (highest member seen); allocation sites disagree or are absent

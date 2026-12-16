@@ -46,7 +46,7 @@ public:
     u32 m_3c;  // +0x3c, 2 fn
     Unk_DllSequence_vtable_00018408_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
     Unk_DllSequence_vtable_00018408_Poly *m_44;  // +0x44, 5 fn, slots called 0x4,0x14
-    u32 m_48;  // +0x48, 2 fn
+    void * m_48;  // +0x48, 2 fn
     u32 m_4c;  // +0x4c, 1 fn
 };
 

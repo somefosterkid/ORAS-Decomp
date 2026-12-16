@@ -41,7 +41,7 @@ public:
     u8 unk_3A[0x2];
     Unk_DllSequence_vtable_00018A9C_Poly *m_3c;  // +0x3c, 2 fn, slots called 0x4
     Unk_DllSequence_vtable_00018A9C_Poly *m_40;  // +0x40, 5 fn, slots called 0x4
-    u32 m_44;  // +0x44, 2 fn
+    void * m_44;  // +0x44, 2 fn
 };
 
 // 32-bit layout: at least 0x48 bytes (highest member seen); allocation sites disagree or are absent

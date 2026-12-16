@@ -31,7 +31,7 @@ public:
     virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u32 m_4;  // +0x4, 1 fn
+    void * m_4;  // +0x4, 1 fn
     u8 unk_8[0x8];
     u32 m_10;  // +0x10, 1 fn
     Unk_DllDialogCommon_vtable_00001248_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
@@ -42,7 +42,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 2 fn
+    void * m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn

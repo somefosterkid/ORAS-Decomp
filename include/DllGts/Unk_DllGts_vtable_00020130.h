@@ -3,14 +3,14 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020130_H
 
 #include "types.h"
+#include "DllGts/Unk_DllGts_vtable_000201C0.h"
 
 
 // module DllGts; vtable of 2 slots
-class Unk_DllGts_vtable_00020130 {
+class Unk_DllGts_vtable_00020130 : public Unk_DllGts_vtable_000201C0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllGts_vtable_00020130();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x68 bytes (highest member seen); allocation sites disagree or are absent
 #endif

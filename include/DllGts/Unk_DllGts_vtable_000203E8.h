@@ -63,12 +63,12 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u8 unk_54[0x8];
     u32 m_5c;  // +0x5c, 1 fn
-    u32 m_60;  // +0x60, 1 fn
+    void * m_60;  // +0x60, 1 fn
     u8 unk_64[0x7c];
     u8 m_e0;  // +0xe0, 10 fn
     u8 unk_E1[0x3];
-    u32 m_e4;  // +0xe4, 1 fn
-    u32 m_e8;  // +0xe8, 1 fn
+    void * m_e4;  // +0xe4, 1 fn
+    void * m_e8;  // +0xe8, 1 fn
     u8 unk_EC[0x29c];
     u8 m_388;  // +0x388, 2 fn
     u8 m_389;  // +0x389, 1 fn

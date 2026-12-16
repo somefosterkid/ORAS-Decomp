@@ -22,10 +22,10 @@ public:
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 3 fn
     u32 m_14;  // +0x14, 3 fn
-    u32 m_18;  // +0x18, 2 fn
+    void * m_18;  // +0x18, 2 fn
     u8 unk_1C[0x4];
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 2 fn
+    void * m_20;  // +0x20, 2 fn
+    void * m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 2 fn

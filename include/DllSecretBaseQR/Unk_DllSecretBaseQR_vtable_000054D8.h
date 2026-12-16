@@ -65,7 +65,7 @@ public:
     u8 unk_E6[0xc6];
     u32 m_1ac;  // +0x1ac, 1 fn
     u8 unk_1B0[0x20];
-    u32 m_1d0;  // +0x1d0, 3 fn
+    void * m_1d0;  // +0x1d0, 3 fn
     u8 unk_1D4[0x1];
     u8 m_1d5;  // +0x1d5, 1 fn
 };

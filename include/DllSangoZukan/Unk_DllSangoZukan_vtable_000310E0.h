@@ -72,7 +72,7 @@ public:
     u8 unk_7C[0x8];
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_84;  // +0x84, 3 fn, slots called 0x4
     u8 unk_88[0x4];
-    u32 m_8c;  // +0x8c, 1 fn
+    void * m_8c;  // +0x8c, 1 fn
     u8 unk_90[0xc];
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_a0;  // +0xa0, 1 fn, slots called 0x4

@@ -22,15 +22,15 @@ public:
     u8 unk_4[0x14];
     void * m_18;  // +0x18, 3 fn
     u8 unk_1C[0x4];
-    u32 m_20;  // +0x20, 1 fn
+    void * m_20;  // +0x20, 1 fn
     u8 unk_24[0x4];
     u8 m_28;  // +0x28, 1 fn
     u8 unk_29[0x5];
     u8 m_2e;  // +0x2e, 1 fn
     s8 m_2f;  // +0x2f, 2 fn
     void * m_30;  // +0x30, 3 fn
-    u32 m_34;  // +0x34, 4 fn
-    u32 m_38;  // +0x38, 2 fn
+    void * m_34;  // +0x34, 4 fn
+    void * m_38;  // +0x38, 2 fn
     u8 m_3c;  // +0x3c, 1 fn
     u8 unk_3D[0x3];
 };

@@ -18,7 +18,7 @@ public:
     Unk_main_vtable_005D9BF8();  // ctor code.bin:0027A7C4 code.bin:0027A814 code.bin:0027A854 code.bin:0028C090 code.bin:0028C18C code.bin:0028C23C
     virtual ~Unk_main_vtable_005D9BF8();  // slots 0,1
     u8 unk_4[0x24];
-    u32 m_28;  // +0x28, 4 fn
+    void * m_28;  // +0x28, 4 fn
     u8 unk_2C[0x44];
     Unk_main_vtable_005D9BF8_Poly *m_70;  // +0x70, 2 fn, slots called 0x4
     u8 unk_74[0xe8];

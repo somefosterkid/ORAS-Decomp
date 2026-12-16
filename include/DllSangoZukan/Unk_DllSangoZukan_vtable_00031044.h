@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00031044_H
 
 #include "types.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_vtable_00031130.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoZukan_vtable_00031044_Poly {
@@ -19,10 +20,9 @@ struct Unk_DllSangoZukan_vtable_00031044_Poly {
 };
 
 // module DllSangoZukan; vtable of 9 slots
-class Unk_DllSangoZukan_vtable_00031044 {
+class Unk_DllSangoZukan_vtable_00031044 : public Unk_DllSangoZukan_vtable_00031130 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSangoZukan_vtable_00031044();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -30,10 +30,10 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x18];
+    u8 unk_18[0x4];
     void * m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 2 fn
+    void * m_20;  // +0x20, 2 fn
+    void * m_24;  // +0x24, 2 fn
     Unk_DllSangoZukan_vtable_00031044_Poly *m_28;  // +0x28, 2 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_00031044_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x4
     u8 unk_30[0x18];

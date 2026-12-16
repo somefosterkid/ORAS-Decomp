@@ -31,7 +31,7 @@ public:
     u32 m_c;  // +0xc, 3 fn
     u8 unk_10[0x4];
     Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 5 fn
+    void * m_18;  // +0x18, 5 fn
     u8 unk_1C[0x4];
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn

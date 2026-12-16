@@ -3,13 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB44C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DB43C.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005DB44C {
+class Unk_main_vtable_005DB44C : public Unk_main_vtable_005DB43C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DB44C();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

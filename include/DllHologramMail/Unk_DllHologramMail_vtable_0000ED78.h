@@ -35,7 +35,7 @@ public:
     u8 unk_8[0x14];
     void * m_1c;  // +0x1c, 2 fn
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_20;  // +0x20, 4 fn, slots called 0x18
-    u32 m_24;  // +0x24, 2 fn
+    void * m_24;  // +0x24, 2 fn
     u8 unk_28[0x2];
     u8 m_2a;  // +0x2a, 2 fn
     u8 unk_2B[0x9];
