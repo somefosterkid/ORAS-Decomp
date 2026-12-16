@@ -5002,6 +5002,7 @@ where,symbol,source,key
 0x00408868,sub_00408868,src/main/generated/tiny_003.cpp,9d8d58895f057089
 0x004088AC,sub_004088AC,src/main/generated/tiny_003.cpp,377e28dfeab7bff4
 0x00408DDC,sub_00408DDC,src/main/unsorted/sub_00408DDC.cpp,4b797b6457fdec43
+0x00408DE4,sub_main_00408DE4,src/main/autoport/main_00408DE4.cpp,9479c626f1a96f25
 0x00408E4C,sub_00408E4C,src/main/generated/tiny_003.cpp,13836b887c9aaee0
 0x00408E58,sub_00408E58,src/main/generated/tiny_003.cpp,b346efa6ac1f15d8
 0x00408E68,sub_00408E68,src/main/generated/tiny_003.cpp,0ee7d6542de33be8
