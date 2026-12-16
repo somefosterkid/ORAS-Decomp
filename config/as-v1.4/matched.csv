@@ -3099,6 +3099,7 @@ where,symbol,source,key
 0x00339A24,sub_00339A24,src/main/unsorted/sub_00339A24.cpp,a7b31c2edf3a7b1c
 0x00339AD8,sub_00339AD8,src/main/unsorted/Unk_Tiny65.cpp,5a5e3d9d443de990
 0x00339AEC,sub_00339AEC,src/main/unsorted/Unk_Tiny65.cpp,153805add5ce1fa1
+0x00339B74,sub_main_00339B74,src/main/autoport/main_00339B74.cpp,bec45077d00aa070
 0x00339D28,sub_00339D28,src/main/generated/tiny_002.cpp,ae88296083f1c0a0
 0x00339D2C,sub_00339D2C,src/main/generated/fwd_00339D2C.cpp,0dcf928e2fa1f5dc
 0x00339D30,sub_00339D30,src/main/FwdCallees.cpp,c1f8f9a5174529f0
