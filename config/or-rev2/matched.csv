@@ -10223,7 +10223,9 @@ DllBattle:0x0008A348,Lookup7get_158,src/DllBattle/unsorted/Battle78FBC.cpp,c6b16
 DllBattle:0x0008A370,f_DllBattle_0008A370,src/DllBattle/generated/tiny_000.cpp,08b9a60465b55374
 DllBattle:0x0008B768,ArgReader7argFlag,src/DllBattle/unsorted/BattleArgReader.cpp,037b3f3a3ebe5fc0
 DllBattle:0x0008C024,f_DllBattle_0008C024,src/DllBattle/unsorted/f_DllBattle_0008C024.cpp,273f050648a3e2ce
+DllBattle:0x0008C8E0,f_DllBattle_0008C8E0,src/DllBattle/BtlFxFollow.cpp,f4b4e84c4ce7255c
 DllBattle:0x0008C9B0,ArgReader9argFlags2,src/DllBattle/unsorted/BattleArgReader.cpp,407838086e247849
+DllBattle:0x0008CDEC,Unk_DllBattle_ArgReader::argAddPos,src/DllBattle/BtlArgReaderAdd.cpp,6f7f5d62bd2fc883
 DllBattle:0x0008D4C0,Stream9read_pair,src/DllBattle/unsorted/BattleHolders.cpp,2b81b7044ac80e19
 DllBattle:0x0008D93C,Stream10read_value,src/DllBattle/unsorted/BattleHolders.cpp,478105dbd685d67f
 DllBattle:0x0008DDEC,ArgReader6argVec,src/DllBattle/unsorted/BattleArgReader.cpp,7e1eb80609c3aa60
