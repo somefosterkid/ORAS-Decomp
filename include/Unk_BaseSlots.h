@@ -24,10 +24,24 @@ public:
     Unk_BaseEntry m_640[30];
 };
 
+struct Unk_BaseWordRef {
+    u16 id;
+    u8 m_2[10];
+};
+
+struct Unk_BaseWordList {
+    u16 m_0;
+    u16 m_2;
+    Unk_BaseWordRef m_4[28];
+};
+
 class Unk_BaseWordTable {
 public:
     bool GetWords(u32 i, Unk_SlotWords *out) const;
-    u8 m_0000[0x7a80];
+    bool FindSlot(u8 *out) const;
+    u8 m_0000[0x32c];
+    Unk_BaseWordList m_32c;
+    u8 m_480[0x7a80 - 0x480];
     Unk_SlotWords m_7a80[5];
 };
 #endif

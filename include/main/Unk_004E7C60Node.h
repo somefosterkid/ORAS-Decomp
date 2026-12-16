@@ -34,7 +34,7 @@ public:
     virtual void Slot64();
     virtual void Slot68();
     virtual int Slot6C();
-    virtual int Slot70(int idx);
+    virtual Unk_004E7C60Node* Slot70(int idx);
     virtual int Slot74();
     virtual void Slot78();
     virtual void Slot7C();
