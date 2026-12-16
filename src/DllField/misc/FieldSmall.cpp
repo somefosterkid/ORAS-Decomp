@@ -1,7 +1,7 @@
 #include "DllField/FieldSmall.h"
+#include "proto/sub_DllField_00000330.h"
 #include "proto/sub_0011F074.h"
 
-int f_DllField_00000330(int a, int b, int c);
 FieldGameSys* f_DllField_00001048();
 void f_DllField_00002D68(FieldSubSys* s, u32 v);
 void f_DllField_000013E0(FieldGameSys* g);
@@ -26,14 +26,14 @@ void f_DllField_00068484(const FieldObj20* obj, FieldCmdOut* out)
 //! DllField:0x000582D0 f_DllField_000582D0
 int f_DllField_000582D0()
 {
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     return 0;
 }
 
 //! DllField:0x0005F7DC f_DllField_0005F7DC
 int f_DllField_0005F7DC()
 {
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     return 0;
 }
 
@@ -193,7 +193,7 @@ u32 f_DllField_000603A4(FieldScriptCtx* ctx, const u32* args)
     u16 a = args[1];
     u8 flag = args[2];
     if (flag) {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
         return 0;
     }
     return sub_003CC834(a);
@@ -237,7 +237,7 @@ u32 f_DllField_00058B78(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u32 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     sub_00451008(f_DllField_00001048()->m_1c->m_00, a, b);
     return 0;
 }
@@ -247,7 +247,7 @@ u32 f_DllField_00058BBC(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u32 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     sub_0045108C(f_DllField_00001048()->m_1c->m_00, a, b);
     return 0;
 }
@@ -260,7 +260,7 @@ u32 f_DllField_00058C00(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u32 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     sub_00451120(f_DllField_00001048()->m_1c->m_00, a, b);
     return 0;
 }
@@ -270,7 +270,7 @@ u32 f_DllField_00059614(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u32 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     sub_004513E8(f_DllField_00001048()->m_1c->m_00, a, b);
     return 0;
 }
@@ -311,7 +311,7 @@ u32 f_DllField_0005A768(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u32 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     sub_004518D4(f_DllField_00001048()->m_1c->m_00, a, (u16)b);
     return 0;
 }
@@ -322,7 +322,7 @@ u32 f_DllField_0005E960(FieldScriptCtx* ctx, const u32* args)
     u32 v = args[1];
     void* p = f_DllField_00001048()->m_0c->m_48->m_1a0;
     if (p) f_DllUSPokecen_00000800(p, v);
-    else f_DllField_00000330(0, 0, 0);
+    else sub_DllField_00000330(0, 0, 0);
     return 0;
 }
 
@@ -332,7 +332,7 @@ u32 f_DllField_0005ECB0(FieldScriptCtx* ctx, const u32* args)
     u32 v = args[1];
     void* p = f_DllField_00001048()->m_0c->m_48->m_1a0;
     if (p) return f_DllUSPokecen_00000ABC(p, v);
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     return 1;
 }
 
@@ -369,7 +369,7 @@ u32 f_DllField_0005C894(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u32 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     sub_00451B58(f_DllField_00001048()->m_1c->m_00, a, b, 1);
     return 0;
 }
@@ -379,7 +379,7 @@ u32 f_DllField_00057894(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u8 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     sub_0045183C(f_DllField_00001048()->m_1c->m_00, a, b);
     return 0;
 }
@@ -439,7 +439,7 @@ u32 f_DllField_00060104(FieldScriptCtx* ctx, const u32* args)
 u32 f_DllField_0005A880(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     FieldGameSys* g = f_DllField_00001048();
     FieldHub* h2 = g->m_0c->m_1c;
     FieldHub* h1 = g->m_1c;
@@ -452,7 +452,7 @@ u32 f_DllField_00058AD4(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u32 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     FieldGameSys* g = f_DllField_00001048();
     sub_00450EF8(g->m_1c->m_00, a, &g->m_0c->m_1c->m_00->m_3550, b);
     return 0;
@@ -473,7 +473,7 @@ u32 f_DllField_0005FAE4(FieldScriptCtx* ctx, const u32* args)
     void* x = ctx->m_44->m_90;
     void* r = sub_004E3870(f_DllField_0008C078(h->m_48), v);
     if (r) sub_003FE2FC(x, r);
-    else f_DllField_00000330(0, 0, 0);
+    else sub_DllField_00000330(0, 0, 0);
     return 0;
 }
 
@@ -492,7 +492,7 @@ u32 f_DllField_0005B52C(FieldScriptCtx* ctx, const u32* args)
     u32 a = args[1];
     u16 b = args[2];
     if (a >= 8) {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     } else {
         sub_0012BCA4(8);
         sub_00450E64(f_DllField_00001048()->m_1c->m_00, a, b);
@@ -514,7 +514,7 @@ u32 f_DllField_0005C370(FieldScriptCtx* ctx, const u32* args)
 {
     u32 a = args[1];
     u32 b = args[2];
-    if (a >= 8) f_DllField_00000330(0, 0, 0);
+    if (a >= 8) sub_DllField_00000330(0, 0, 0);
     FieldGameSys* g = f_DllField_00001048();
     FieldWorld* w = g->m_1c->m_00;
     void* r = sub_003B63DC(g->m_0c->m_1c->m_14, b);
@@ -546,9 +546,9 @@ u32 f_DllField_0005BDF0(FieldMgrB* self)
 {
     FieldGameSys* g = f_DllField_00001048();
     FieldMgrC* c = self->m_48;
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     if (c) sub_003F6A88(f_DllField_0008C078(c));
-    else f_DllField_00000330(0, 0, 0);
+    else sub_DllField_00000330(0, 0, 0);
     sub_003FB710(g->m_1c, 2);
     return 1;
 }

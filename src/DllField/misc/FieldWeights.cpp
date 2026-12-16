@@ -1,6 +1,6 @@
 #include "types.h"
+#include "proto/sub_DllField_00000330.h"
 
-int f_DllField_00000330(int a, int b, int c);
 u32 sub_0048AF80(u32 n);
 
 extern "C" u8 data_DllField_00141690[];
@@ -21,7 +21,7 @@ static u32 PickWeighted(s32 count, const u8* weights)
         if (roll < sum)
             return i;
     }
-    f_DllField_00000330(0, 0, 0);
+    sub_DllField_00000330(0, 0, 0);
     return 0;
 }
 

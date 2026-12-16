@@ -1,11 +1,11 @@
 #include "Vec3.h"
+#include "proto/sub_002FFAAC.h"
 #include "types.h"
 #include "nw/lyt/Pane.h"
 
 extern "C" void* sub_00323038(void* obj);
 extern "C" void* sub_00339844(void* obj);
 extern "C" void* sub_0032594C(void* obj);
-extern "C" void sub_002FFAAC(void* ptr);
 
 namespace nw {
 namespace lyt {

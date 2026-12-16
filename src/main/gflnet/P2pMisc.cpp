@@ -1,4 +1,5 @@
 #include "Unk_ResultRetry.h"
+#include "proto/sub_0016035C.h"
 #include "types.h"
 
 // Reversed from gflnet P2P/error/timer/listener helpers (0x00421D20..0x0042D768).
@@ -15,7 +16,6 @@ void sub_00160C10();
 u32 sub_00160C30();
 u32 sub_00161F68(u32 err);
 void sub_00160294(void* mutex);
-void sub_0016035C(void* mutex);
 void sub_00163BAC(Unk_GflnetTick* out);
 void sub_00163EB4(void* dst, const void* src);
 u32 sub_001713D0(void* obj);

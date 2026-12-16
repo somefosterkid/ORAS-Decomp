@@ -1,8 +1,8 @@
+#include "proto/sub_002FFAAC.h"
 // deleting destructors (D0) whose complete destructor is an out-of-line function that returns this
 extern void* sub_0042D840(void* obj);
 extern void* sub_00430AE0(void* obj);
 extern void* sub_0043324C(void* obj);
-extern void sub_002FFAAC(void* ptr);
 
 //! 0x0042D82C sub_0042D82C
 void sub_0042D82C(void* obj) {

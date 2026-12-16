@@ -81,11 +81,11 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0018490C(...);
+extern "C" s32 sub_0018490C(...);
 
 
 extern "C" void sub_main_004B02C0(void) {
-    if (sub_main_0018490C(0x68) != 0) {
+    if (sub_0018490C(0x68) != 0) {
         sub_main_0026CD7C();
     }
 }

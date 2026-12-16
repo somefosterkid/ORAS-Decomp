@@ -1,5 +1,6 @@
 //! DllField:0x00059CE4 sub_DllField_00059CE4
 #include "types.h"
+#include "proto/sub_DllField_00000330.h"
 #include "proto/sub_DllField_00002FB8.h"
 #include "proto/sub_DllField_00002FC0.h"
 #include "DllField/sub_DllField_00001048.h"
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllField_000010A8(...);
 extern "C" s32 sub_DllField_00002F58(...);
 extern "C" s32 sub_DllField_00002FC8(...);

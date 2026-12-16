@@ -1,4 +1,5 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_DllField_00000330.h"
 #include "proto/sub_0011F074.h"
 #include "DllField/FieldW73.h"
 
@@ -91,14 +92,13 @@ void f_DllField_00087E7C(FieldHostA* h, const FieldTriple* t)
 void sub_00482998(void* p, int v);
 void sub_00393494(void* p, f32 v);
 void sub_004CBC0C(void* p);
-int f_DllField_00000330(int a, int b, int c);
 void sub_00393494(void* p);
 
 //! DllField:0x000A01DC f_DllField_000A01DC
 void f_DllField_000A01DC(FieldState04* o)
 {
     if (o->m_00 & 3) {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
         return;
     }
     o->m_00 = 8;
@@ -110,7 +110,7 @@ void f_DllField_000A01DC(FieldState04* o)
 void f_DllField_000A0164(FieldState04* o)
 {
     if (o->m_00 & 3) {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
         return;
     }
     o->m_00 = 0x40;
@@ -203,7 +203,7 @@ u32 f_DllField_00097CC8(void* unused, const FieldCmdArgs* a)
         sub_00400DA0(p, id);
         sub_00405D9C(p);
     } else {
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     }
     return 0;
 }
@@ -279,7 +279,7 @@ u32 f_DllField_00096214(void* unused, const FieldCmdArgs* a)
     u8 z = a->m_0c;
     u16 flag = a->m_10;
     if (flag != 1)
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     sub_003FDEE0(sub_003FE92C()->m_2c, 2, y, x, z);
     return 0;
 }
@@ -292,7 +292,7 @@ u32 f_DllField_000974E0(void* unused, const FieldCmdArgs* a)
     u8 z = a->m_0c;
     u16 flag = a->m_10;
     if (flag != 1)
-        f_DllField_00000330(0, 0, 0);
+        sub_DllField_00000330(0, 0, 0);
     sub_003FDEE0(sub_003FE92C()->m_2c, 1, y, x, z);
     return 0;
 }
