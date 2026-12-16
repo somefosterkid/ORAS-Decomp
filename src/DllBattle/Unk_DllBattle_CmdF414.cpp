@@ -8,7 +8,6 @@ extern const u8 data_DllBattle_000DC636[];
 
 //! DllBattle:0x0000F414 _ZN17Unk_DllBattle_Cmd8StepF414EPiPKj
 bool Unk_DllBattle_Cmd::StepF414(int *seq, const u32 *args) {
-    u32 f_DllBattle_00076270(u32 a, const u8 *s, u32 n); // the free form; the Unk_0004F7F8* headers guess a member
     switch (*seq) {
     case 0: {
         if (m_next == &Unk_DllBattle_Cmd::Step7608) return true;
