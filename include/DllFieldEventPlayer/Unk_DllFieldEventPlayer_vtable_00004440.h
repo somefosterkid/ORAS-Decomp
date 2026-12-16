@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELDEVENTPLAYER_VTABLE_00004440_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllFieldEventPlayer_vtable_00004440_Poly {
@@ -16,7 +17,7 @@ struct Unk_DllFieldEventPlayer_vtable_00004440_Poly {
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: (long name, see classgraph.json)
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllFieldEventPlayer_vtable_00004440 {
+class Unk_DllFieldEventPlayer_vtable_00004440 : public Unk_main_vtable_005D47C0 {
 public:
     Unk_DllFieldEventPlayer_vtable_00004440();  // ctor DllFieldEventPlayer:00003814
     virtual ~Unk_DllFieldEventPlayer_vtable_00004440();  // slots 0,1
@@ -24,7 +25,6 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
     u32 m_18;  // +0x18, 1 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
