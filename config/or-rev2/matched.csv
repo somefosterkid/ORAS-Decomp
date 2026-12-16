@@ -14850,6 +14850,7 @@ DllGift:0x00009640,f_DllGift_00009640,src/DllGift/unsorted/f_DllGift_00009640.cp
 DllGift:0x00009648,f_DllGift_00009648,src/DllGift/unsorted/f_DllGift_00009648.cpp,3fcfdc9eafd6d99b
 DllGift:0x000096FC,f_DllGift_000096FC,src/DllGift/unsorted/f_DllGift_000096FC.cpp,f41574bb48ed7d21
 DllGift:0x00009704,f_DllGift_00009704,src/DllGift/unsorted/f_DllGift_00009704.cpp,9bad5d006214c9f2
+DllGift:0x0000978C,sub_DllGift_0000978C,src/DllGift/autoport/DllGift_0000978C.cpp,3ffa513a6a2a3439
 DllGift:0x000097A0,f_DllGift_000097A0,src/DllGift/generated/tiny_000.cpp,6a24d2d901c75c73
 DllGift:0x000097B0,f_DllGift_000097B0,src/DllGift/generated/tiny_000.cpp,cc55769978731ac8
 DllGift:0x000097C4,f_DllGift_000097C4,src/DllGift/generated/tiny_000.cpp,ba36f5b7ada82025
