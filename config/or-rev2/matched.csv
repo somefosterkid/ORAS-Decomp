@@ -9811,6 +9811,7 @@ DllBattle:0x00050738,f_DllBattle_00050738,src/DllBattle/generated/tiny_000.cpp,f
 DllBattle:0x00050744,f_DllBattle_00050744,src/DllBattle/generated/tiny_000.cpp,8efcf8d16fa7e05a
 DllBattle:0x00050884,f_DllBattle_00050884,src/DllBattle/Unk_DllBattle_BtlSetup.cpp,3373fc5f8daba80c
 DllBattle:0x000508A8,f_DllBattle_000508A8,src/DllBattle/unsorted/f_DllBattle_000508A8.cpp,5d7336e57698548f
+DllBattle:0x00050B84,f_DllBattle_00050B84,src/DllBattle/BtlCheckTrigger.cpp,2a85a6b4ff0cb232
 DllBattle:0x00050EC8,_ZN21Unk_DllBattle_Words1c7setWordEjj,src/DllBattle/fpreg/BtlSmallObjs.cpp,e8ee5823ed5b7445
 DllBattle:0x000510C0,_ZNK21Unk_DllBattle_Range145rangeEj,src/DllBattle/fpreg/BtlSmallObjs.cpp,0a1eb1599a192788
 DllBattle:0x00051104,f_DllBattle_00051104,src/DllBattle/generated/tiny_000.cpp,c9e748c3aaf66ea2
@@ -9896,6 +9897,7 @@ DllBattle:0x00076134,_ZN22Unk_DllBattle_SlotBank9ClearSlotEh,src/DllBattle/Unk_D
 DllBattle:0x00076270,f_DllBattle_00076270,src/DllBattle/unsorted/f_DllBattle_00076270.cpp,278914993c844e7d
 DllBattle:0x00076784,f_DllBattle_00076784,src/DllBattle/unsorted/f_DllBattle_00076784.cpp,5681be2e469604d3
 DllBattle:0x000768C8,f_DllBattle_000768C8,src/DllBattle/unit_517D0.cpp,f9818d0567c75b9a
+DllBattle:0x00076C38,f_DllBattle_00076C38,src/DllBattle/BtlMonSync.cpp,a95dd432cbaf6775
 DllBattle:0x00077604,f_DllBattle_00077604,src/DllBattle/unit_517D0.cpp,e8fb00c0dbd004ec
 DllBattle:0x00077A8C,sub_DllBattle_00077A8C,src/DllBattle/autoport/DllBattle_00077A8C.cpp,a3487f67fe3cac59
 DllBattle:0x00077BDC,_ZNK23Unk_DllBattle_PrizeCalc13GetPrizeMoneyEv,src/DllBattle/Unk_DllBattle_PrizeCalc.cpp,6b3e9e43bb18f1fc
