@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_0033CA44;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSecretBaseQR_vtable_000054D8_Poly {
     virtual void vf0();
@@ -13,6 +15,8 @@ struct Unk_DllSecretBaseQR_vtable_000054D8_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
+    u8 unk_4[0x1f0];
+    Unk_0033CA44 *m_1f4;  // +0x1f4
 };
 
 // module DllSecretBaseQR; vtable of 16 slots
@@ -29,8 +33,8 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
-    virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
+    virtual bool vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
+    virtual bool vf11(void* a1);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
@@ -52,7 +56,9 @@ public:
     u32 m_54;  // +0x54, 1 fn
     u8 m_58;  // +0x58, 1 fn
     u8 m_59;  // +0x59, 5 fn
-    u8 unk_5A[0x5e];
+    u8 unk_5A[0x2];
+    s32 m_5c[4];  // +0x5c, indexed by m_59
+    u8 unk_6C[0x4c];
     u8 m_b8;  // +0xb8, 2 fn
     u8 unk_B9[0x2];
     u8 m_bb;  // +0xbb, 1 fn
