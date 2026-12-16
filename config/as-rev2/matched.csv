@@ -4998,6 +4998,7 @@ where,symbol,source,key
 0x003EBBE4,sub_003EBBE4,src/main/generated/tiny_003.cpp,126bcd89f6e692d4
 0x003EBDEC,sub_003EBDEC,src/main/unsorted/sub_003EBDEC.cpp,d6fc1f243a85f82e
 0x003EBDFC,sub_003EBDFC,src/main/generated/tiny_003.cpp,eba6077c1b4b5283
+0x003EBE00,sub_main_003EBE00,src/main/Unk_003EBE00.cpp,11299f9fe661e56a
 0x003EC188,sub_003EC188,src/main/unsorted/sub_003EC188.cpp,018c501fbc6e0bb4
 0x003EC198,sub_003EC198,src/main/generated/tiny_003.cpp,890e7853f27b059c
 0x003EC19C,sub_003EC19C,src/main/unsorted/Chunk3CC7F4h.cpp,c7a047ced5cd3b37
