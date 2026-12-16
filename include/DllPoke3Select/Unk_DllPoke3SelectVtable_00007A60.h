@@ -6,6 +6,12 @@
 
 class Unk_DllField_vtable_00107604;
 
+// element of the two-entry array at +0x28 (0x3c bytes; its destructor is DllPoke3Select:00000664)
+struct Unk_DllPoke3SelectVtable_00007A60_Elem {
+    ~Unk_DllPoke3SelectVtable_00007A60_Elem();
+    u8 unk_0[0x3c];
+};
+
 // module DllPoke3Select; vtable of 2 slots
 // RTTI: ...::Camera
 class Unk_DllPoke3SelectVtable_00007A60 {
@@ -17,7 +23,7 @@ public:
     u8 m_20;  // +0x20, 1 fn
     u8 unk_21[0x3];
     u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x78];
+    Unk_DllPoke3SelectVtable_00007A60_Elem m_28[2];
 };
 
 // allocated with size 0xa0 at 2 constructor call site(s) (32-bit layout)

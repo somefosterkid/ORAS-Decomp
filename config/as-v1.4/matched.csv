@@ -3088,6 +3088,8 @@ where,symbol,source,key
 0x003436B8,sub_003436B8,src/main/generated/tiny_002.cpp,27f612190651489a
 0x003436C8,sub_003436C8,src/main/generated/tiny_002.cpp,9bbc4df01aeb78ac
 0x003436CC,sub_003436CC,src/main/generated/tiny_002.cpp,3019fcc15c6951ad
+0x003440E8,Unk_main_OwnerProc4C::~Unk_main_OwnerProc4C@D0,src/main/unsorted/Unk_main_OwnerProc4C.cpp,8ff7c3c66f1dc428
+0x00344154,Unk_main_OwnerProc4C::~Unk_main_OwnerProc4C@D1,src/main/unsorted/Unk_main_OwnerProc4C.cpp,a89ad12067e6ea00
 0x00344328,sub_main_00344328,src/main/autoport/main_00344140.cpp,dac6c108c41dce92
 0x00344360,sub_00344360,src/main/unsorted/sub_00344360.cpp,b8c915847eae77fa
 0x00344498,Unk_main_vtable_005DCF84D0Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,a0c4c86218bcb42b
@@ -15981,6 +15983,8 @@ DllPoke3Select:0x00002814,sub_DllPoke3Select_00002814,src/DllPoke3Select/twins/D
 DllPoke3Select:0x00003540,f_DllPoke3Select_00003540,src/DllPoke3Select/generated/tiny_000.cpp,96cf16f07e91d281
 DllPoke3Select:0x00003F08,Unk_DllPoke3SelectVtable_00007A4C::~Unk_DllPoke3SelectVtable_00007A4C@D0,src/DllPoke3Select/unsorted_Poke3Select_dtor.cpp,25bba75c6f44d9de
 DllPoke3Select:0x00003F3C,Unk_DllPoke3SelectVtable_00007A4C::~Unk_DllPoke3SelectVtable_00007A4C@D1,src/DllPoke3Select/unsorted_Poke3Select_dtor.cpp,cb95092067065440
+DllPoke3Select:0x00003F70,Unk_DllPoke3SelectVtable_00007A60::~Unk_DllPoke3SelectVtable_00007A60@D0,src/DllPoke3Select/Poke3SelectCamera.cpp,65ab23a4b7e49057
+DllPoke3Select:0x00003FA4,Unk_DllPoke3SelectVtable_00007A60::~Unk_DllPoke3SelectVtable_00007A60@D1,src/DllPoke3Select/Poke3SelectCamera.cpp,127d0f5833464bff
 DllPoke3Select:0x000045EC,f_DllPoke3Select_000045EC,src/DllPoke3Select/unsorted/f_DllPoke3Select_000045EC.cpp,fb9c4948353e5917
 DllPoke3Select:0x000045F4,f_DllPoke3Select_000045F4,src/DllPoke3Select/unsorted/f_DllPoke3Select_000045F4.cpp,c405913bee851842
 DllPoke3Select:0x000045FC,f_DllPoke3Select_000045FC,src/DllPoke3Select/unsorted/f_DllPoke3Select_000045FC.cpp,2f0db0a6dcffe55e
