@@ -16,7 +16,10 @@ public:
     void ReleaseB();
     u8 m_unk04[0xc];
     void* m_owned;
-    u8 m_unk14[0x60];
+    u8 m_unk14[0x58 - 0x14];
+    u32 m_58;
+    u32 m_5c;
+    u8 m_unk60[0x14];
 };
 
 #endif
