@@ -378,6 +378,7 @@ where,symbol,source,key
 0x00137BE0,sub_main_00137BE0,src/main/landlint/main_00137BE0.cpp,8e2ea7b082cd50d5
 0x00137EAC,sub_00137EAC,src/main/generated/tiny_000.cpp,87e11f319532fd89
 0x00138E18,sub_00138E18,src/main/generated/tiny_000.cpp,d7f4faf558fc3c3e
+0x00139854,sub_main_00139854,src/main/autoport/main_00139854.cpp,626a80e3b4cf2b94
 0x001398E0,sub_main_001398E0,src/main/autoport/main_001398E0.cpp,b8659dbacb0c4a46
 0x00139968,sub_main_00139968,src/main/autoport/main_00139968.cpp,ca105042f339d4e3
 0x00139C3C,sub_00139C3C,src/main/unsorted/sub_00139C3C.cpp,a245ab632e4474b2
