@@ -3075,6 +3075,8 @@ where,symbol,source,key
 0x003436B8,sub_003436B8,src/main/generated/tiny_002.cpp,27f612190651489a
 0x003436C8,sub_003436C8,src/main/generated/tiny_002.cpp,9bbc4df01aeb78ac
 0x003436CC,sub_003436CC,src/main/generated/tiny_002.cpp,3019fcc15c6951ad
+0x003440E8,Unk_main_OwnerProc4C::~Unk_main_OwnerProc4C@D0,src/main/unsorted/Unk_main_OwnerProc4C.cpp,8ff7c3c66f1dc428
+0x00344154,Unk_main_OwnerProc4C::~Unk_main_OwnerProc4C@D1,src/main/unsorted/Unk_main_OwnerProc4C.cpp,a89ad12067e6ea00
 0x00344328,sub_main_00344328,src/main/autoport/main_00344140.cpp,dac6c108c41dce92
 0x00344360,sub_00344360,src/main/unsorted/sub_00344360.cpp,b8c915847eae77fa
 0x00344498,Unk_main_vtable_005DCF84D0Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,a0c4c86218bcb42b
