@@ -50,10 +50,10 @@ DllHologramMail	160	160	5224	0	0	0	0
 DllKawaigari	174	174	8344	0	0	0	0
 DllKawaigariArrange	19	19	1812	0	0	0	0
 DllLangSelect	13	13	744	0	0	0	0
-DllLiveCup	99	99	2760	0	0	0	0
+DllLiveCup	100	100	2904	0	0	0	0
 DllNumberInput	13	13	560	0	0	0	0
 DllNuts	26	26	1704	0	0	0	0
-DllPCMenu	18	18	1144	0	0	0	0
+DllPCMenu	19	19	1344	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	40	40	1712	0	0	0	0
 DllPhotoViewer	48	48	1492	0	0	0	0
@@ -64,7 +64,7 @@ DllPssAssistPower	44	44	2168	0	0	0	0
 DllPssCharaMenu	31	31	1628	0	0	0	0
 DllPssConfig	39	39	1372	0	0	0	0
 DllPssFavorite	24	24	724	0	0	0	0
-DllPssIconSelect	35	35	1348	0	0	0	0
+DllPssIconSelect	36	36	1552	0	0	0	0
 DllPssMainMenu	24	24	1132	0	0	0	0
 DllPssMessageWindow	24	24	1604	0	0	0	0
 DllPssPlaySelect	27	27	1148	0	0	0	0
@@ -76,7 +76,7 @@ DllSangoIntro	46	46	2124	0	0	0	0
 DllSangoStaffroll	37	37	1868	0	0	0	0
 DllSangoZukan	233	233	13976	0	0	0	0
 DllSecretBaseQR	54	54	1392	0	0	0	0
-DllSequence	690	690	18320	0	0	0	0
+DllSequence	691	691	18384	0	0	0	0
 DllShinkaDemo	17	17	1100	0	0	0	0
 DllSkyTrip	53	53	2268	0	0	0	0
 DllSparring	160	160	6208	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	48	48	1732	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9442	9418	297576	0	24	0	0
+code.bin	9444	9420	297612	0	24	0	0
