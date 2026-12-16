@@ -107,6 +107,7 @@ code.bin 00370880
 code.bin 003969E8
 code.bin 00396A28
 code.bin 00397980
+code.bin 003A7DEC
 code.bin 003AB724
 code.bin 003AC050
 code.bin 003B3C7C
