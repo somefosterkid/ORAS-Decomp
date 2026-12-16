@@ -17777,6 +17777,7 @@ DllTestNagihashi:0x00000180,f_DllTestNagihashi_00000180,src/DllTestNagihashi/uns
 DllTestPGL:0x00000180,f_DllTestPGL_00000180,src/DllTestPGL/unsorted/f_DllTestPGL_00000180.cpp,c7932ec3498eddc7
 DllTestSuzuki:0x00000180,f_DllTestSuzuki_00000180,src/DllTestSuzuki/unsorted/f_DllTestSuzuki_00000180.cpp,4bb9957b6b861d69
 DllTitle:0x0000D5B4,sub_DllTitle_0000D5B4,src/DllTitle/autoport/DllTitle_0000D5B4.cpp,ffb3d42f972ebba7
+DllTitle:0x0000D5F4,sub_DllTitle_0000D5F4,src/DllTitle/autoport/DllTitle_0000D5F4.cpp,ab307ddc354362f8
 DllTitle:0x0000D608,sub_DllTitle_0000D608,src/DllTitle/autoport/DllTitle_0000D608.cpp,a64658857f859568
 DllTitle:0x0000D7E8,sub_DllTitle_0000D7E8,src/DllTitle/autoport/DllTitle_0000D7E8.cpp,7f8fd004df855c2d
 DllTitle:0x0000D818,f_DllTitle_0000D818,src/DllTitle/unsorted/f_DllTitle_0000D818.cpp,3606d0fe94c198c7
