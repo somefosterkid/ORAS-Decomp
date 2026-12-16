@@ -30,3 +30,36 @@ void f_DllBattle_000C42B8(u32 a, Btl_MonCtx* ctx, u32 c, u8* p) {
         }
     }
 }
+
+u8 f_DllBattle_0004F734(Btl_MonCtx* a);
+u8 f_DllBattle_0004F7EC(Btl_MonCtx* a);
+
+//! DllBattle:0x000C4D28 f_DllBattle_000C4D28
+u32 f_DllBattle_000C4D28(Btl_MonCtx* ctx, u8* out1, u8* out2) {
+    u8 x, y;
+    u32 r;
+    u32 t = f_DllBattle_0004F734(ctx);
+    switch (t) {
+    case 1:  x = 1; y = 6; r = 1; break;
+    default: x = 0; y = 1; r = 0; break;
+    case 2:  x = 2; y = 0; r = 6; break;
+    case 3:  x = 0; y = 2; r = 7; break;
+    case 4:  x = 1; y = 1; r = 5; break;
+    case 5:  x = 1; y = 5; r = 2; break;
+    case 6:
+    case 7:  x = 0; y = 3; r = (t == 6) ? 3 : 4; break;
+    case 8:  x = 0; y = 4; r = 10; break;
+    case 9:  x = 2; y = 0; r = 11; break;
+    case 10: x = 2; y = 0; r = 12; break;
+    case 11: x = 1; y = 5; r = 13; break;
+    case 12: x = 2; y = 0; r = 14; break;
+    }
+    switch (f_DllBattle_0004F7EC(ctx)) {
+    case 1: x = 0; y = 2; r = 7; break;
+    case 2: x = 1; y = 3; r = 8; break;
+    case 3: x = 0; y = 1; r = 9; break;
+    }
+    if (out1 != 0) *out1 = x;
+    if (out2 != 0) *out2 = y;
+    return r;
+}
