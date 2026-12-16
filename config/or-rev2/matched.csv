@@ -3843,6 +3843,8 @@ where,symbol,source,key
 0x003686A0,sub_main_003686A0,src/main/autoport/main_00368458.cpp,a225e897be0c1139
 0x00368C58,sub_00368C58,src/main/unsorted/sub_00368C58.cpp,6c6a36bee89107a1
 0x00369A20,sub_00369A20,src/main/unsorted/Unk_main_small_00353EDC.cpp,9c84616388178aa4
+0x00369F68,sub_main_00369F68,src/main/g6w396/CroSceneMake.cpp,7604635632d741f5
+0x0036A03C,sub_main_0036A03C,src/main/g6w396/CroSceneMake.cpp,de5b9ac891e03d00
 0x0036A174,sub_main_0036A174,src/main/landlint/main_0036A174.cpp,21798cd6356f33a4
 0x0036A1A0,sub_0036A1A0,src/main/unsorted/sub_0036A1A0.cpp,6d696bedc8359dd3
 0x0036A224,sub_0036A224,src/main/generated/tiny_002.cpp,e14fc2758a46e263
