@@ -1,9 +1,9 @@
 #include "types.h"
 
-struct Unk_Sub100 { u8 pad_00[0xBC0]; void* ptr_BC0; };
-struct Unk_Sub48 { u8 pad_00[0x100]; Unk_Sub100* ptr_100; };
+#include "DllField/Unk_Sub100.h"
+#include "DllField/Unk_Sub48.h"
 struct Unk_Sub0C { u8 pad_00[0x48]; Unk_Sub48* ptr_48; };
-struct Unk_Ctx { u8 pad_00[0x0C]; Unk_Sub0C* sub_0C; };
+#include "DllField/Unk_Ctx.h"
 extern Unk_Ctx* f_DllField_00001048();
 extern u32 f_DllField_00003110(void* obj);
 

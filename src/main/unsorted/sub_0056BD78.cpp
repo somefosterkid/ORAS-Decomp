@@ -2,20 +2,9 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_Fwd0056BD78_Obj {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(u32 a0);
-};
+#include "main/Unk_Fwd0056BD78_Obj.h"
 
-struct Unk_Fwd0056BD78 {
-    u8 unk_0[0xC];
-    Unk_Fwd0056BD78_Obj* m_p;
-    void sub_0056BD78(u32 a0);
-};
+#include "main/Unk_Fwd0056BD78.h"
 
 // calls virtual slot 5 of the member at +0xc when it is there
 //! code.bin:0x0056BD78 sub_0056BD78

@@ -2,14 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_000073F8 {
-    u8 unk_0[0x4];
-    f32 m_a;
-    f32 m_b;
-    f32 m_c;
-    f32 m_d;
-    void f_DllField_000073F8();
-};
+#include "DllField/Unk_000073F8.h"
 
 // clears the floats at +4 to +0x10
 //! DllField:0x000073F8 f_DllField_000073F8

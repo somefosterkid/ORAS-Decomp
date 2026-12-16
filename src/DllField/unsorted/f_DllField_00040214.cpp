@@ -2,10 +2,7 @@
 
 // The classes, the table and their names are guesses: only the addresses are the game's.
 
-class Unk_DllField_00040214_Obj {
-public:
-    virtual ~Unk_DllField_00040214_Obj();
-};
+#include "DllField/Unk_DllField_00040214_Obj.h"
 
 extern Unk_DllField_00040214_Obj* data_DllField_00000310[0x104];
 

@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_000062B4 {
-    u8 unk_0[0x6C];
-    u32 m_6c;
-public:
-    void f_DllFieldEventSecretBaseMyBasePc_000062B4(u32 v);
-};
+#include "DllFieldEventSecretBaseMyBasePc/Unk_000062B4.h"
 
 // the u32 at +0x6c, written
 //! DllFieldEventSecretBaseMyBasePc:0x000062B4 f_DllFieldEventSecretBaseMyBasePc_000062B4

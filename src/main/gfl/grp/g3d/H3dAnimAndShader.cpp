@@ -12,67 +12,25 @@ namespace g3d {
 // H3dResMaterialAnim, H3dResSkeletalAnim, G3DPostEffectSystem, H3dResVisibilityAnim}
 // (0x0037A354..0x00382BD0). Class/field/method names are guesses; offsets are the game's.
 
-struct H3dResBase {
-    u8 m_pad0[8];
-    s32 m_08;   // +0x08
-    u32 m_0C;   // +0x0C
-    void* m_10; // +0x10
+}}}
+#include "main/H3dResBase.h"
+namespace gfl {namespace grp {namespace g3d {
 
-    void ResetTexture();
-    void ReleaseMaterialAnim();
-    void ResetSkeletalAnim();
-    void ResetVisibilityAnim();
-};
+}}}
+#include "main/AnimTarget.h"
+namespace gfl {namespace grp {namespace g3d {
 
-struct AnimTarget {
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual void Slot0C();
-    virtual void Slot10();
-    virtual void Slot14();       // +0x14
-    virtual void Slot18();
-    virtual void Slot1C();       // +0x1C
-    virtual void Slot20();
-    virtual void Slot24();
-    virtual void Slot28();
-    virtual void Slot2C();       // +0x2C
-    virtual void Slot30();
-    virtual void Slot34();       // +0x34
-    virtual void Slot38();
-    virtual void Slot3C();
-    virtual void Slot40();
-    virtual void Slot44();
-    virtual void Slot48(u32 a);  // +0x48
-};
+}}}
+#include "main/AnimNode.h"
+namespace gfl {namespace grp {namespace g3d {
 
-struct AnimNode {
-    u8 m_pad0[8];
-    AnimTarget* m_target; // +0x08
-};
+}}}
+#include "main/UnitAnimHolder.h"
+namespace gfl {namespace grp {namespace g3d {
 
-struct UnitAnimHolder {
-    u8 m_pad0[0x24];
-    s32 m_count;      // +0x24
-    AnimNode* m_head; // +0x28
-
-    void Forward2C();
-    void Forward1C();
-    void Forward34();
-    void Forward48(u32 a);
-    void Forward14();
-};
-
-struct PostEffectConfig {
-    u32 m_00;
-    u32 m_04;
-    u8 m_08;
-    u8 m_pad9[3];
-    u32 m_0C;
-    u32 m_10;
-
-    void Reset();
-};
+}}}
+#include "main/PostEffectConfig.h"
+namespace gfl {namespace grp {namespace g3d {
 
 //! 0x0037A354 _ZN3gfl3grp3g3d10H3dResBase12ResetTextureEv
 void H3dResBase::ResetTexture() {

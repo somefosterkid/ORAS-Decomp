@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_000032BC {
-    u8 unk_0[0xCC4];
-    u32 m_cc4;
-public:
-    u32 f_DllContestResult_000032BC();
-};
+#include "DllContestResult/Unk_000032BC.h"
 
 // the u32 at +0xcc4, read
 //! DllContestResult:0x000032BC f_DllContestResult_000032BC

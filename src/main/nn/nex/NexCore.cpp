@@ -21,18 +21,13 @@ namespace nex {
 // Reversed from nn::nex core and adjacent helper functions (0x0015006C..0x001584B8).
 // Class, field, and method names are guesses; offsets are the game's.
 
-struct Sub78 {
-    u8 m_pad0[0x78];
-    u32 m_78; // +0x78
-};
+}}
+#include "main/Sub78.h"
+namespace nn {namespace nex {
 
-struct Holder138 {
-    u8 m_pad0[0x138];
-    Sub78* m_sub; // +0x138
-
-    u32 GetSub78() const;
-    void CallSub();
-};
+}}
+#include "main/Holder138.h"
+namespace nn {namespace nex {
 
 struct qResult {
     s32 m_code; // +0x00: >= 0 means success
@@ -40,34 +35,21 @@ struct qResult {
     bool IsSuccess() const;
 };
 
-struct Sub0C {
-    u8 m_pad0[8];
-    u16 m_08; // +0x08
-    u8 m_0A;  // +0x0A
-};
+}}
+#include "main/Sub0C.h"
+namespace nn {namespace nex {
 
-struct Holder0C {
-    u8 m_pad0[0x0C];
-    Sub0C* m_sub; // +0x0C
+}}
+#include "main/Holder0C.h"
+namespace nn {namespace nex {
 
-    bool GetFlag0A() const;
-    u16 GetField08() const;
-};
+}}
+#include "main/Flagged04.h"
+namespace nn {namespace nex {
 
-struct Flagged04 {
-    u32 m_00;
-    void* m_ptr; // +0x04
-    u8 m_flag;   // +0x08
-
-    u32 GetIfFlag() const;
-};
-
-struct PtrHolder08 {
-    u8 m_pad0[8];
-    u32* m_ptr; // +0x08
-
-    u32 Deref() const;
-};
+}}
+#include "main/PtrHolder08.h"
+namespace nn {namespace nex {
 
 
 //! 0x0015006C _ZNK2nn3nex9Holder1388GetSub78Ev

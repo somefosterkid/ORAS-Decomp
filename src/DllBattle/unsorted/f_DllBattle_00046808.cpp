@@ -2,10 +2,7 @@
 
 // The class and its fields are guesses: the data is at the address the game reads.
 
-struct Unk_BattleSingle {
-    u8 unk_0[0x64];
-    u32 m_64;
-};
+#include "DllBattle/Unk_BattleSingle.h"
 
 extern Unk_BattleSingle data_DllBattle_00109364;
 

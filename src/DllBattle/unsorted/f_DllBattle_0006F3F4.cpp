@@ -4,17 +4,7 @@
 
 extern void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
 
-struct Unk_DllBattle_0006F3F4 {
-    u32 m_arr[10];
-    u16 m_28[10];
-    u16 m_3c[10];
-    u8 m_50[10];
-    u8 unk_5A[0x14];
-    u8 m_count;
-    u8 m_maxCount;
-
-    void f_DllBattle_0006F3F4(u32 value);
-};
+#include "DllBattle/Unk_DllBattle_0006F3F4.h"
 
 // appends value if not already present (up to 10 entries) and updates m_maxCount
 //! DllBattle:0x0006F3F4 f_DllBattle_0006F3F4

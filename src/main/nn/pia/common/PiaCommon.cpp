@@ -9,26 +9,17 @@ namespace common {
 
 // Reversed from nn::pia::common helpers (0x002C254C..0x002C3358).
 // Class, field, and method names are guesses; offsets are the game's.
-struct ResultWord {
-    u32 m_value;
+}}}
+#include "main/ResultWord.h"
+namespace nn {namespace pia {namespace common {
 
-    bool IsPiaModule() const;
-};
+}}}
+#include "main/HandleHolder18.h"
+namespace nn {namespace pia {namespace common {
 
-struct HandleHolder18 {
-    u8 m_pad0[0x18];
-    s32 m_handle; // +0x18
-
-    void ResetHandle();
-};
-
-struct ActiveFlagHolder {
-    u8 m_active; // +0x00
-    u8 m_pad1[0x3B];
-    s32 m_id;    // +0x3C
-
-    void ResetIfActive();
-};
+}}}
+#include "main/ActiveFlagHolder.h"
+namespace nn {namespace pia {namespace common {
 
 //! 0x002C254C _ZNK2nn3pia6common10ResultWord11IsPiaModuleEv
 bool ResultWord::IsPiaModule() const {

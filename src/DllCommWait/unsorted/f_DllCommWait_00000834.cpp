@@ -2,29 +2,11 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_Fwd00000834_Obj {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-};
+#include "DllCommWait/Unk_Fwd00000834_Obj.h"
 
-struct Unk_Fwd00000834_Step1 {
-    u8 unk_0[0x4];
-    Unk_Fwd00000834_Obj* m_p;
-};
+#include "DllCommWait/Unk_Fwd00000834_Step1.h"
 
-struct Unk_Fwd00000834 {
-    u8 unk_0[0x24];
-    Unk_Fwd00000834_Step1* m_p;
-    void f_DllCommWait_00000834();
-};
+#include "DllCommWait/Unk_Fwd00000834.h"
 
 // calls virtual slot 9 of the object reached through the pointers at +0x24, +0x4,
 // when there is one

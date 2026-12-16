@@ -2,15 +2,9 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_Fwd000048E0_Obj {
-    virtual void vf0();
-};
+#include "DllPoke3Select/Unk_Fwd000048E0_Obj.h"
 
-struct Unk_Fwd000048E0 {
-    u8 unk_0[0xC];
-    Unk_Fwd000048E0_Obj* m_p;
-    void f_DllPoke3Select_000048E0();
-};
+#include "DllPoke3Select/Unk_Fwd000048E0.h"
 
 // calls virtual slot 0 of the member at +0xc when it is there
 //! DllPoke3Select:0x000048E0 f_DllPoke3Select_000048E0

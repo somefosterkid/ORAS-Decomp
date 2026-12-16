@@ -8,13 +8,9 @@ namespace g3d {
 // Reversed from gfl::grp::g3d::H3dCommand (0x00372960..0x00372A80) and H3dResShader (0x00375A8C).
 // Field and method names are guesses; offsets are the game's.
 
-struct H3dResShaderBase {
-    u8 m_pad0[8];
-    s32 m_08; // +0x08
-    u32 m_0C; // +0x0C
-
-    void Reset();
-};
+}}}
+#include "main/H3dResShaderBase.h"
+namespace gfl {namespace grp {namespace g3d {
 
 //! 0x00372994 _ZN3gfl3grp3g3d10H3dCommand13WriteCommand0Ejjjj
 void H3dCommand::WriteCommand0(u32 a, u32 b, u32 cmd, u32 d) {

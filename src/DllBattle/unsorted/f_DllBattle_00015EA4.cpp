@@ -2,37 +2,9 @@
 
 // Class, field and function names are guesses.
 
-struct Unk_DllBattle_00015EA4_Info {
-    u8 unk_0[0x4A];
-    u8 m_4a;
-};
+#include "DllBattle/Unk_DllBattle_00015EA4_Info.h"
 
-struct Unk_DllBattle_00015EA4 {
-    typedef bool (Unk_DllBattle_00015EA4::*StateFunc)(u32* step);
-
-    u8 unk_0[0x10];
-    Unk_DllBattle_00015EA4_Info* m_info;
-    u8 unk_14[0x38];
-    u32 m_step;
-    u8 unk_50[0x79C];
-    u8 m_arr[10];
-    u8 unk_7F6[0x1E];
-    u8 m_814;
-    u8 m_815;
-    u8 m_816;
-
-    u8 findIdx(u8 target) {
-        for (u8 i = 0; i < 10; ++i) {
-            if (m_arr[i] == target) {
-                return i;
-            }
-        }
-        return 10;
-    }
-
-    bool f_DllBattle_00015EA4(u32* state);
-    bool f_DllBattle_00016F1C(u32* state);
-};
+#include "DllBattle/Unk_DllBattle_00015EA4.h"
 
 extern const Unk_DllBattle_00015EA4::StateFunc data_DllBattle_000DBF70[6];
 extern const Unk_DllBattle_00015EA4::StateFunc data_DllBattle_000DBFD0[6];

@@ -2,17 +2,9 @@
 
 // The classes, their fields and the callee's parameters are guesses.
 
-struct Unk_DllSequence_00011030_Inner {
-    u8 unk_0[0xC];
-    u32 m_C;
-};
+#include "DllSequence/Unk_DllSequence_00011030_Inner.h"
 
-struct Unk_DllSequence_00011030 {
-    u8 unk_0[0xC];
-    Unk_DllSequence_00011030_Inner* m_C;
-    u8 unk_10[0x28];
-    u32 m_38;
-};
+#include "DllSequence/Unk_DllSequence_00011030.h"
 
 extern void f_DllSequence_00000418(u32 a0, u32 a1, u32 a2);
 

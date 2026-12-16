@@ -8,41 +8,19 @@ namespace nn {
 namespace pia {
 namespace local {
 
-struct UdsMigrationNodeInfoFull {
-    void* m_vtable;               // +0x00
-    u8 m_active;                  // +0x04
-    u8 m_pad5[3];
-    u16 m_nodeId;                 // +0x08
-    u16 m_0A;                     // +0x0A
-    u32 m_0C;                     // +0x0C
-    unsigned long long m_tick;    // +0x10
+}}}
+#include "main/UdsMigrationNodeInfoFull.h"
+namespace nn {namespace pia {namespace local {
 
-    void Reset();
-};
-
-struct MigrationStateHolder {
-    void* m_vtable; // +0x00
-    u8 m_state;     // +0x04
-};
+}}}
+#include "main/MigrationStateHolder.h"
+namespace nn {namespace pia {namespace local {
 
 // Reversed from nn::pia::local::UdsNode (0x002BEDC8..0x002C1E80, vtable 0x005DAFCC).
 // Field and method names are guesses; offsets are the game's.
-struct UdsNode {
-    u8 m_pad0[0x1154];
-    u32 m_1154;                         // +0x1154
-    u32 m_1158;                         // +0x1158
-    u8 m_pad115C[0x28];
-    MigrationStateHolder* m_migMgr;     // +0x1184
-    u8 m_pad1188[0x17C5];
-    u8 m_migrationEnabled;              // +0x294D
-    u8 m_pad294E[0x121];
-    u8 m_flag2A6F;                      // +0x2A6F
-    void* m_obj2A70;                    // +0x2A70
-
-    bool IsMigrationReady();
-    void Dispatch2A70(void* arg);
-    void SetPair1154(u32 a, u32 b);
-};
+}}}
+#include "main/UdsNode.h"
+namespace nn {namespace pia {namespace local {
 
 //! 0x002BE3A8 _ZN2nn3pia5local24UdsMigrationNodeInfoFull5ResetEv
 void UdsMigrationNodeInfoFull::Reset() {

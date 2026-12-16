@@ -6,15 +6,13 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllHologramMail_vtable_0000F3A0_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllHologramMail_vtable_0000F3A0_Poly();
 };
 
 // module DllHologramMail; vtable of 2 slots
 class Unk_DllHologramMail_vtable_0000F3A0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllHologramMail_vtable_0000F3A0();  // slots 0 and 1
     u8 unk_4[0x10];
     Unk_DllHologramMail_vtable_0000F3A0_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
     Unk_DllHologramMail_vtable_0000F3A0_Poly *m_18;  // +0x18, 2 fn, slots called 0x4

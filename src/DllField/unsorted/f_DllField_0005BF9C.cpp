@@ -1,9 +1,9 @@
 #include "types.h"
 // DllField AMX handler
-struct Unk_Ctx_0005BF9C_A { u8 pad_00[0x1FFF8]; u8 sub_1fff8[4]; };
-struct Unk_Ctx_0005BF9C_B { Unk_Ctx_0005BF9C_A* ptr_00; };
-struct Unk_Ctx_0005BF9C_C { u8 pad_00[0x1C]; Unk_Ctx_0005BF9C_B* ptr_1c; };
-struct Unk_Ctx_0005BF9C { u8 pad_00[0x0C]; Unk_Ctx_0005BF9C_C* owner_0c; };
+#include "DllField/Unk_Ctx_0005BF9C_A.h"
+#include "DllField/Unk_Ctx_0005BF9C_B.h"
+#include "DllField/Unk_Ctx_0005BF9C_C.h"
+#include "DllField/Unk_Ctx_0005BF9C.h"
 extern Unk_Ctx_0005BF9C* f_DllField_00001048();
 extern u32 f_DllField_000030D0(void* p);
 

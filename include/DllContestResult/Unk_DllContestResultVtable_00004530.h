@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_DllContestResultVtable_00004510;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestResultVtable_00004530_Poly {
     virtual void vf0();
@@ -19,7 +21,7 @@ class Unk_DllContestResultVtable_00004530 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
+    virtual bool vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
@@ -29,9 +31,9 @@ public:
     u8 unk_4[0x10];
     u32 m_14;  // +0x14, 2 fn
     u8 unk_18[0x10];
-    u32 m_28;  // +0x28, 2 fn
-    u32 m_2c;  // +0x2c, 2 fn
-    Unk_DllContestResultVtable_00004530_Poly *m_30;  // +0x30, 4 fn, slots called 0x4,0xc,0x10
+    void * m_28;  // +0x28, 2 fn
+    void * m_2c;  // +0x2c, 2 fn
+    Unk_DllContestResultVtable_00004510 *m_30;  // +0x30, 4 fn, slots called 0x4,0xc,0x10
     u8 unk_34[0x4];
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn

@@ -1,6 +1,6 @@
 #include "types.h"
 // DllField AMX handler (uses VM+0x44 state)
-struct Unk_AmxVm_00051BC8 { u8 pad_00[0x44]; void* state_44; };
+#include "DllField/Unk_AmxVm_00051BC8.h"
 extern void* f_DllField_00001048();
 extern void f_DllField_00002910(void* ctx, void* state, u32 arg);
 

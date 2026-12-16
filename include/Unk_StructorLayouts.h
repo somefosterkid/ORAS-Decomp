@@ -1,6 +1,7 @@
 #ifndef UNK_STRUCTORLAYOUTS_H
 #define UNK_STRUCTORLAYOUTS_H
 
+#include "Unk_main_vtable_005DD470.h"
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 #include "Unk_DestructibleMember.h"
@@ -358,12 +359,6 @@ struct Unk_main_vtable_005DE60C {
     u8 m_8;
 };
 
-// 2 slots; u8 argument
-struct Unk_main_vtable_005DD470 {
-    virtual ~Unk_main_vtable_005DD470();
-    Unk_main_vtable_005DD470(u8 a);
-    u8 m_4;
-};
 
 
 

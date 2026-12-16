@@ -5,29 +5,28 @@
 #include "types.h"
 
 
-// module DllContestResult; vtable of 6 slots
+class Unk_DllContestResultVtable_00004510;
+
+// module DllContestResult; vtable of 6 slots; a 0x10-byte step task owned by a 4510 object
 class Unk_DllContestResultVtable_0000470C {
 public:
+    inline Unk_DllContestResultVtable_0000470C();
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual bool vf4();  // slot 4
     virtual void vf5();  // slot 5
-    void * m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u8 m_c;  // +0xc, 1 fn
-    u8 unk_D[0x3];
-    u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x10];
-    u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x4];
-    u32 m_38;  // +0x38, 1 fn
-    u32 m_3c;  // +0x3c, 1 fn
+    Unk_DllContestResultVtable_00004510 * m_4;  // +0x4
+    u32 m_8;  // +0x8, step
+    u8 m_c;  // +0xc, done flag
 };
 
-// 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent
+inline Unk_DllContestResultVtable_0000470C::Unk_DllContestResultVtable_0000470C()
+{
+    m_4 = 0;
+    m_8 = 0;
+    m_c = 0;
+}
+
 #endif

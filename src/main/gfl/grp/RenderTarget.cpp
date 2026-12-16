@@ -9,18 +9,13 @@ namespace grp {
 // Reversed from gfl::grp::RenderTarget and display buffer helpers (0x00371A80..0x00371EB4).
 // Class, field, and method names are guesses; offsets are the game's.
 
-struct RenderTargetEntry {
-    u32 m_00;
-    u8 m_active;     // +0x04
-    u8 m_pad5[0x3B]; // total size 0x40
-};
+}}
+#include "main/RenderTargetEntry.h"
+namespace gfl {namespace grp {
 
-struct RenderTargetTable {
-    RenderTargetEntry* m_entries; // +0x00
-    u16 m_count;                  // +0x04
-
-    void InvokeEntry(u32 idx, u32 a, u32 b);
-};
+}}
+#include "main/RenderTargetTable.h"
+namespace gfl {namespace grp {
 
 //! 0x00371A80 _ZN3gfl3grp17RenderTargetTable11InvokeEntryEjjj
 void RenderTargetTable::InvokeEntry(u32 idx, u32 a, u32 b) {

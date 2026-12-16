@@ -2,14 +2,9 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_0002B8DC_Part { u32 unk_0; };
+#include "DllSangoZukan/Unk_0002B8DC_Part.h"
 
-class Unk_0002B8DC {
-    u8 unk_0[0x4];
-    Unk_0002B8DC_Part m_part;
-public:
-    Unk_0002B8DC_Part* f_DllSangoZukan_0002B8DC();
-};
+#include "DllSangoZukan/Unk_0002B8DC.h"
 
 // the address of a member at +0x4
 //! DllSangoZukan:0x0002B8DC f_DllSangoZukan_0002B8DC

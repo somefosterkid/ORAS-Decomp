@@ -8,31 +8,13 @@ namespace netapp {
 namespace pss {
 
 // Reversed from netapp::pss / PSS profile & action helpers (0x0043D2C4..0x0043DE68).
-struct PssPeerId {
-    u32 m_principalId;          // +0x00
-    u32 m_04;                   // +0x04
-    unsigned long long m_uid;   // +0x08
+}}
+#include "main/PssPeerId.h"
+namespace netapp {namespace pss {
 
-    bool IsValid() const;
-    bool IsUidAtLeast(const PssPeerId* other) const;
-};
-
-struct PssProfile {
-    u32 m_flags;                // +0x00
-    u8 m_pad4[0x64];
-    unsigned long long m_uid;   // +0x68
-    u32 m_words[10];            // +0x70..+0x94
-    u8 m_pad98[0x30];
-    u32 m_statusFlags;          // +0xC8
-
-    unsigned long long GetUid() const;
-    u32 GetTopFlag() const;
-    void SetUid(unsigned long long uid);
-    void ClearWords();
-    void ClearMidFlags();
-    void SetFlag80();
-    void SetBit6();
-};
+}}
+#include "main/PssProfile.h"
+namespace netapp {namespace pss {
 
 //! 0x0043D2C4 _ZN6netapp3pss16PssActionManager11StartActionEv
 void PssActionManager::StartAction() {

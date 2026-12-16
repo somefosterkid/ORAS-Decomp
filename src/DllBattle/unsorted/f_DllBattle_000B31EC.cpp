@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_000B31EC_Item {
-    u8 unk_0[0x18];
-    u32 m_value;
-};
+#include "DllBattle/Unk_000B31EC_Item.h"
 
 void f_DllBattle_000503FC(u32 a, u32 b, u32 c, u32 d);
 

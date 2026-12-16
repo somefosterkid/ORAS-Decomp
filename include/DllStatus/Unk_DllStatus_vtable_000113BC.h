@@ -7,12 +7,25 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_000113BC_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
-    virtual void vf2(u32 a1);
+    virtual void vf1();
+    virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(u32 a1);
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    bool m_4;  // +0x4: non-zero when the child is active
+};
+
+// the child at +0x68 (guessed layout: only the offsets are the game's)
+struct Unk_DllStatus_vtable_000113BC_Child68 : Unk_DllStatus_vtable_000113BC_Poly {
+    u8 unk_5[0x53];
+    void* m_58;  // +0x58
+    u32 m_5c;  // +0x5c
+    u8 unk_60[0xbc];
+    bool m_11c;  // +0x11c
 };
 
 // module DllStatus; vtable of 9 slots
@@ -43,7 +56,7 @@ public:
     Unk_DllStatus_vtable_000113BC_Poly *m_5c;  // +0x5c, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
-    Unk_DllStatus_vtable_000113BC_Poly *m_68;  // +0x68, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_000113BC_Child68 *m_68;  // +0x68, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x18
     u8 unk_70[0x4];
     Unk_DllStatus_vtable_000113BC_Poly *m_74;  // +0x74, 2 fn, slots called 0x4

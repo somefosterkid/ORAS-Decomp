@@ -2,14 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_00003ED0 {
-    u8 unk_0[0x8];
-    u32 m_a;
-    u32 m_b;
-    u8 m_c;
-    u8 m_d;
-    void f_DllBattle_00003ED0();
-};
+#include "DllBattle/Unk_00003ED0.h"
 
 // clears the words at +8 and +0xC and the bytes at +0x10 and +0x11
 //! DllBattle:0x00003ED0 f_DllBattle_00003ED0

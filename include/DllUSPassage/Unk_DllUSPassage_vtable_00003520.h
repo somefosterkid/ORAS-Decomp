@@ -98,7 +98,7 @@ public:
     Unk_DllUSPassage_vtable_00003520_Poly *m_10;  // +0x10, 2 fn, slots called 0x4,0x10
     Unk_DllUSPassage_vtable_00003520_Poly *m_14;  // +0x14, 2 fn, slots called 0x4,0x10
     Unk_DllUSPassage_vtable_00003520_Poly *m_18;  // +0x18, 2 fn, slots called 0x4,0x10
-    u32 m_1c;  // +0x1c, 3 fn
+    void * m_1c;  // +0x1c, 3 fn
     void * m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn

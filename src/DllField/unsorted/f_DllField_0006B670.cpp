@@ -2,13 +2,7 @@
 
 // Class and field names are guesses.
 
-struct Unk_DllField_0006B670 {
-    u8 unk_0[0x80];
-    u8 m_cur;
-    u8 m_mask;
-
-    u8 f_DllField_0006B670(s8 delta);
-};
+#include "DllField/Unk_DllField_0006B670.h"
 
 //! DllField:0x0006B670 f_DllField_0006B670
 u8 Unk_DllField_0006B670::f_DllField_0006B670(s8 delta) {

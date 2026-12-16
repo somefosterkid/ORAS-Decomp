@@ -2,12 +2,7 @@
 
 // Class, field and function names are guesses.
 
-struct Unk_DllBattle_00076090 {
-    u32 m_arr[6];
-    u8 m_count;
-
-    s32 f_DllBattle_00076090(u32 value);
-};
+#include "DllBattle/Unk_DllBattle_00076090.h"
 
 // linear search in a 6-element u32 array, returning index or -1
 //! DllBattle:0x00076090 f_DllBattle_00076090

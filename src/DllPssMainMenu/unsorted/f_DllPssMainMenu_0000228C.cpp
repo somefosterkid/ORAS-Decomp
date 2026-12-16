@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_0000228C {
-    u8 unk_0[0xD9];
-    u8 m_d9;
-public:
-    void f_DllPssMainMenu_0000228C(u8 v);
-};
+#include "DllPssMainMenu/Unk_0000228C.h"
 
 // the u8 at +0xd9, written
 //! DllPssMainMenu:0x0000228C f_DllPssMainMenu_0000228C

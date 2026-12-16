@@ -8,29 +8,17 @@ namespace gfx {
 // Reversed from nw::gfx (NintendoWare 3DS GFX, 0x002E7000..0x002F34BC).
 // Class, field, and method names are guesses; offsets are the game's.
 
-struct Handle00 {
-    s32 m_id; // +0x00
+}}
+#include "main/Handle00.h"
+namespace nw {namespace gfx {
 
-    void Reset();
-};
+}}
+#include "main/AnimBindingStub.h"
+namespace nw {namespace gfx {
 
-struct AnimBindingStub {
-    u8 m_pad0[8];
-    void* m_08; // +0x08
-
-    void Clear08();
-    u32 Set08ReturnZero(void* p);
-};
-
-struct ModelStub {
-    u8 m_pad0[0x58];
-    u8 m_dirty58;   // +0x58
-    u8 m_dirty59;   // +0x59
-    u8 m_pad5A[2];
-    void* m_skel;   // +0x5C
-
-    void SetSkeleton(void* skel);
-};
+}}
+#include "main/ModelStub.h"
+namespace nw {namespace gfx {
 
 //! 0x002E7000 _ZN2nw3gfx8Handle005ResetEv
 void Handle00::Reset() {

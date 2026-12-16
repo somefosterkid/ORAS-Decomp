@@ -1,16 +1,9 @@
 #include "types.h"
 
 // savedata::FieldRockData virtual slot 5 (reset 84 Vec3f positions to -1.0f)
-struct Unk_RockVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
+#include "main/Unk_RockVec3.h"
 
-struct Unk_FieldRockData {
-    void* vptr;
-    Unk_RockVec3 pos[0x54];
-};
+#include "main/Unk_FieldRockData.h"
 
 //! code.bin:0x0045C38C sub_0045C38C
 void sub_0045C38C(Unk_FieldRockData* self) {

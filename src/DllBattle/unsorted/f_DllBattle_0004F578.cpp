@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_0004F578 {
-    u32 m_value;
-    u32 f_DllBattle_0004F578();
-};
+#include "DllBattle/Unk_0004F578.h"
 
 // bits 8-23 of the word at +0 when its low 4 bits are 1, else 0
 //! DllBattle:0x0004F578 f_DllBattle_0004F578

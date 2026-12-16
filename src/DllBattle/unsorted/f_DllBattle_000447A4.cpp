@@ -15,10 +15,7 @@ struct Unk_BattleSingle {
 
 extern Unk_BattleSingle data_DllBattle_00109364;
 
-struct Unk_DllBattle_000447A4 {
-    u8 unk_0[0x74E];
-    bool m_74E;
-};
+#include "DllBattle/Unk_DllBattle_000447A4.h"
 
 // gives the singleton's word at +0x64 the value 0xC04, then raises the flag at +0x74E
 //! DllBattle:0x000447A4 f_DllBattle_000447A4

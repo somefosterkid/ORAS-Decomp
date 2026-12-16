@@ -2,20 +2,9 @@
 
 // Class, field and function names are guesses.
 
-struct Unk_DllBattle_000D36F8_Entry {
-    u32 m_val;
-    u16 m_key;
-    u8 unk_6;
-    u8 m_flag;
-};
+#include "DllBattle/Unk_DllBattle_000D36F8_Entry.h"
 
-struct Unk_DllBattle_000D36F8 {
-    s32 m_head;
-    Unk_DllBattle_000D36F8_Entry m_entries[400];
-
-    bool f_DllBattle_000D36F8(u16 key, u32 val);
-    u16 f_DllBattle_000D37BC(u32 val);
-};
+#include "DllBattle/Unk_DllBattle_000D36F8.h"
 
 // reverse search in a 400-entry ring buffer for (key, val), stopping at head or key == 0
 //! DllBattle:0x000D36F8 f_DllBattle_000D36F8

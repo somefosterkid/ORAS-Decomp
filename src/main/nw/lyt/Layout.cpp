@@ -13,49 +13,21 @@ namespace lyt {
 // Reversed from nw::lyt::{Pane, Layout, Window, Picture} (0x00322628..0x003269DC).
 // Field and method names follow NintendoWare Layout conventions; offsets are the game's.
 
-struct Vec2 {
-    f32 x;
-    f32 y;
+}}
+#include "main/Vec2.h"
+namespace nw {namespace lyt {
 
-    void SetZero();
-};
+}}
+#include "main/Layout.h"
+namespace nw {namespace lyt {
 
-struct Layout {
-    u8 m_pad4[0x0C];  // vptr at +0x00
-    Pane* m_rootPane; // +0x10
+}}
+#include "main/WindowPane.h"
+namespace nw {namespace lyt {
 
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual void Slot0C();
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual void Slot18();
-    virtual void Slot1C();
-    virtual void Slot20();
-    virtual void UnbindAnimationVirt(void* anim); // +0x24
-
-    void Draw(void* drawInfo);
-    void BindAnimation(void* anim);
-    void UnbindAnimation(void* anim);
-    void SetAnimationEnable(void* anim, bool enable);
-    void UnbindAllAnimation();
-    void CalculateMtx(void* drawInfo);
-};
-
-struct WindowPane {
-    u8 m_pad0[0x148];
-    u32 m_vtxColors[4]; // +0x148
-
-    void SetVertexColor(u32 idx, const u32* color);
-};
-
-struct PicturePane {
-    u8 m_pad0[0x140];
-    u32 m_vtxColors[4]; // +0x140
-
-    void SetVertexColor(u32 idx, const u32* color);
-};
+}}
+#include "main/PicturePane.h"
+namespace nw {namespace lyt {
 
 //! 0x00322628 _ZN2nw3lyt4Pane12SetTranslateEPK4Vec3
 void Pane::SetTranslate(const Vec3* v) {

@@ -1,14 +1,8 @@
 #include "types.h"
 
-struct Unk_VmUserData { // guess: VM+0x44
-    u8 pad_00[0x90];
-    void* state_90;
-};
+#include "DllField/Unk_VmUserData.h"
 
-struct Unk_AmxVm { // guess
-    u8 pad_00[0x44];
-    Unk_VmUserData* userData_44;
-};
+#include "DllField/Unk_AmxVm.h"
 
 extern u32 f_DllField_00002878(void* vmState, u32 key);
 

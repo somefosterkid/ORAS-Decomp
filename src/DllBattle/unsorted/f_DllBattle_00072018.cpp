@@ -2,17 +2,9 @@
 
 // Struct, field and function names are guesses.
 
-struct Unk_DllBattle_00072018_Entry {
-    u8 m_active;
-    u8 unk_1;
-    u8 m_id;
-};
+#include "DllBattle/Unk_DllBattle_00072018_Entry.h"
 
-struct Unk_DllBattle_00072018 {
-    Unk_DllBattle_00072018_Entry m_entries[10];
-
-    u8 f_DllBattle_00072018(u8 id);
-};
+#include "DllBattle/Unk_DllBattle_00072018.h"
 
 // finds first active entry matching id, or returns 10
 //! DllBattle:0x00072018 f_DllBattle_00072018

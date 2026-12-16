@@ -6,21 +6,19 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DFA1C_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_main_vtable_005DFA1C_Poly();  // slots 0,1
 };
 
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DFA1C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    u32 m_4;  // +0x4, 2 fn
+    virtual ~Unk_main_vtable_005DFA1C();  // slots 0,1
+    void *m_4;  // +0x4, 2 fn
     Unk_main_vtable_005DFA1C_Poly *m_8;  // +0x8, 2 fn, slots called 0x4
     Unk_main_vtable_005DFA1C_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
     u8 unk_10[0x4];
     Unk_main_vtable_005DFA1C_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
-    u32 m_18;  // +0x18, 2 fn
+    u8 *m_18;  // +0x18, 2 fn
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

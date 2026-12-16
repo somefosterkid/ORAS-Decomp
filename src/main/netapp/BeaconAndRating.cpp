@@ -11,27 +11,17 @@ namespace beacon {
 
 // Reversed from netapp::beacon::GFEachOther (0x004497C8..0x00449964, vtable 0x005E05F4).
 // Field and method names are guesses; offsets are the game's.
-struct GFEachOther {
-    u8 m_pad0[0xC4];
-    void* m_session; // +0xC4
+}}
+#include "main/GFEachOther.h"
+namespace netapp {namespace beacon {
 
-    bool IsStopped() const;
-    bool Stop();
-};
+}}
+#include "main/BeaconCallCtx.h"
+namespace netapp {namespace beacon {
 
-struct BeaconCallCtx {
-    u8 m_pad0[0x10];
-    u8 m_state; // +0x10
-};
-
-struct BeaconCallHolder {
-    u8 m_pad0[0x15];
-    u8 m_active;          // +0x15
-    u8 m_pad16[2];
-    BeaconCallCtx* m_ctx; // +0x18
-
-    bool CancelPending();
-};
+}}
+#include "main/BeaconCallHolder.h"
+namespace netapp {namespace beacon {
 
 //! 0x004497C8 _ZNK6netapp6beacon11GFEachOther9IsStoppedEv
 bool GFEachOther::IsStopped() const {
@@ -61,13 +51,9 @@ namespace rating {
 
 // Reversed from netapp::rating::NexRatingClient (0x0044A998..0x0044ACA8, vtable 0x005E0610).
 // Field and method names are guesses; offsets are the game's.
-struct NexRatingClient {
-    void* m_vtable;       // +0x00
-    void* m_listeners[4]; // +0x04..+0x13
-
-    bool AddListener(void* listener);
-    void RemoveListener(void* listener);
-};
+}}
+#include "main/NexRatingClient.h"
+namespace netapp {namespace rating {
 
 //! 0x0044A998 _ZN6netapp6rating15NexRatingClient11AddListenerEPv
 bool NexRatingClient::AddListener(void* listener) {
