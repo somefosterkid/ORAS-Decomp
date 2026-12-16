@@ -82,14 +82,14 @@ u32 f_DllField_0005890C(Unk_F57Self48* self)
 //! DllField:0x0006D594 f_DllField_0006D594
 void f_DllField_0006D594(Unk_F57Arr68* self, u32 idx, u32 a, u8 flag)
 {
-    Unk_F57FlagB7* p = sub_004C9138(self->m_68[idx], a);
+    Unk_F57FlagB7* p = static_cast<Unk_F57FlagB7*>(sub_004C9138(self->m_68[idx], a));
     p->m_b7 = (p->m_b7 & 0xFE) | flag;
 }
 
 //! DllField:0x0007412C f_DllField_0007412C
 void f_DllField_0007412C(Unk_F57Arr98* self, u32 idx, u32 a, u8 flag)
 {
-    Unk_F57FlagB7* p = sub_004C9138(self->m_98[idx].m_a, a);
+    Unk_F57FlagB7* p = static_cast<Unk_F57FlagB7*>(sub_004C9138(self->m_98[idx].m_a, a));
     p->m_b7 = (p->m_b7 & 0xFE) | flag;
 }
 
@@ -289,7 +289,7 @@ bool f_DllField_00070664(Unk_F57Has24b* self)
 //! DllField:0x00069524 f_DllField_00069524
 void f_DllField_00069524(Unk_F57Arr98* self, u32 n)
 {
-    Unk_F57FlagB7* p = sub_004C9138(self->m_98[0].m_a, 0);
+    Unk_F57FlagB7* p = static_cast<Unk_F57FlagB7*>(sub_004C9138(self->m_98[0].m_a, 0));
     u32 lo = p->m_b6 & 0xF;
     u32 hi = p->m_b6 & 0xF0;
     p->m_b6 = hi | (n * 3 + lo % 3);

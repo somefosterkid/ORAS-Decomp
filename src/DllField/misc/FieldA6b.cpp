@@ -1,3 +1,4 @@
+#include "proto/sub_004C9138.h"
 #include "DllField/FieldA6b.h"
 
 void* sub_00151D10(void* a, void* b);
@@ -196,7 +197,6 @@ int f_DllField_000B39E0(FieldGuard* self)
 u32 sub_004C6C98(FieldEntryList* l);
 FieldEntry* sub_004C6EF8(FieldEntryList* l, u32 i);
 int sub_004C6CCC(FieldEntryList* l, u32 i);
-void* sub_004C9138(void* assets, u32 id);
 void f_DllField_000735FC(void* a, FieldSlot12* s);
 void f_DllField_0007320C(FieldHub* h);
 

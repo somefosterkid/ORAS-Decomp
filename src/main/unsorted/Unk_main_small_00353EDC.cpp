@@ -1,3 +1,4 @@
+#include "proto/sub_004C9138.h"
 #include "Unk_main_small_00353EDC.h"
 #include "proto/sub_002FFAAC.h"
 
@@ -88,19 +89,18 @@ void sub_00369A20(void *o) {
     sub_00129108(r, o);
 }
 
-extern Unk_main_LytPane *sub_004C9138(void *, u32);
 extern void sub_00139DA4(void *);
 
 //! 0x003564E8 sub_003564E8
 void sub_003564E8(Unk_main_LytHolder *o, u8 v) {
     if (o->m_4 == 0)
         return;
-    sub_004C9138(o->m_4, o->m_78)->m_b4 = v;
+    static_cast<Unk_main_LytPane*>(sub_004C9138(o->m_4, o->m_78))->m_b4 = v;
 }
 
 //! 0x00363198 sub_00363198
 void sub_00363198(Unk_main_LytHolder *o, int row, u32 id, const Unk_main_V2 *v) {
-    Unk_main_LytPane *p = sub_004C9138(o->m_rows[row].m_pane, id);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(o->m_rows[row].m_pane, id));
     p->m_48 = *v;
 }
 
@@ -122,7 +122,7 @@ Unk_main_0036B7D8Obj *sub_0036B7D8(Unk_main_0036B7D8Obj *o) {
 
 //! 0x00358AF0 sub_00358AF0
 void sub_00358AF0(Unk_main_LytHolder *o, u32 id, const Unk_main_V3 *v) {
-    Unk_main_LytPane *p = sub_004C9138(o->m_4, id);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(o->m_4, id));
     if (p != 0) {
         p->m_28 = *v;
         p->m_b7 &= 0xcf;
@@ -131,7 +131,7 @@ void sub_00358AF0(Unk_main_LytHolder *o, u32 id, const Unk_main_V3 *v) {
 
 //! 0x003631C8 sub_003631C8
 void sub_003631C8(Unk_main_LytHolder *o, int row, u32 id, const Unk_main_V2 *v) {
-    Unk_main_LytPane *p = sub_004C9138(o->m_rows[row].m_pane, id);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(o->m_rows[row].m_pane, id));
     p->m_40 = *v;
     p->m_b7 &= 0xcf;
 }
@@ -164,7 +164,7 @@ extern void sub_003016E0(void *, u32);
 
 //! 0x00365234 sub_00365234
 void sub_00365234(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v) {
-    Unk_main_LytPane *p = sub_004C9138(h, id);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(h, id));
     if (p != 0) {
         p->m_28 = *v;
         p->m_b7 &= 0xcf;
@@ -173,7 +173,7 @@ void sub_00365234(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3
 
 //! 0x00365C1C sub_00365C1C
 void sub_00365C1C(void *unused, Unk_main_LytHolder *h, u32 id, const Unk_main_V3 *v) {
-    Unk_main_LytPane *p = sub_004C9138(h, id);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(h, id));
     if (p != 0) {
         p->m_34 = *v;
         p->m_b7 &= 0xcf;
@@ -267,7 +267,7 @@ void sub_003652A0(void *unused, void *h, u32 id, u32 v) {
 
 //! 0x00365424 sub_00365424
 void sub_00365424(void *unused, void *h, u32 id) {
-    Unk_main_LytPane *p = sub_004C9138(h, id);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(h, id));
     if (p != 0) {
         p->m_b7 &= 0xfe;
         return;
@@ -318,7 +318,7 @@ Unk_main_Twin *sub_0035E5D8(Unk_main_Twin *o) {
 //! 0x003613D0 sub_003613D0
 void sub_003613D0(Unk_main_LytHolder *o, int row, u32 id, const Unk_main_V3 *v) {
     u32 i = id;
-    Unk_main_LytPane *p = sub_004C9138(o->m_rows[row].m_pane, i);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(o->m_rows[row].m_pane, i));
     if (p != 0) {
         p->m_28 = *v;
         p->m_b7 &= 0xcf;
@@ -337,7 +337,7 @@ u32 sub_00361620(Unk_main_LytHolder *o, int row, u32 id) {
 
 //! 0x003652DC sub_003652DC
 void sub_003652DC(void *unused, void *h, u32 id) {
-    Unk_main_LytPane *p = sub_004C9138(h, id);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(h, id));
     if (p != 0) {
         p->m_b7 = (p->m_b7 & 0xfe) | 1;
         return;
@@ -355,7 +355,7 @@ void sub_0036549C(void *unused, void *h, u32 id, u32 v) {
 void sub_003616B0(Unk_main_LytHolder *o, int row, u32 id, u8 v) {
     u32 i = id;
     u8 vv = v;
-    Unk_main_LytPane *p = sub_004C9138(o->m_rows[row].m_pane, i);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(o->m_rows[row].m_pane, i));
     if (p)
         p->m_b4 = vv;
 }
@@ -363,7 +363,7 @@ void sub_003616B0(Unk_main_LytHolder *o, int row, u32 id, u8 v) {
 //! 0x003615FC sub_003615FC
 u32 sub_003615FC(Unk_main_LytHolder *o, int row, u32 id) {
     u32 i = id;
-    Unk_main_LytPane *p = sub_004C9138(o->m_rows[row].m_pane, i);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(o->m_rows[row].m_pane, i));
     if (p)
         return p->m_b4;
     return 0;
@@ -411,7 +411,7 @@ void sub_00371824(Unk_main_003717FCObj *o, u32 a, u32 b, u32 c, u8 d) {
 
 //! 0x003654DC sub_003654DC
 void sub_003654DC(void *unused, void *h, u32 id, u32 v) {
-    Unk_main_LytPane *p = sub_004C9138(h, id);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(h, id));
     if (p != 0) {
         p->m_b7 = (p->m_b7 & 0xfe) | v;
         return;
@@ -483,7 +483,7 @@ void sub_00371518(u32 mode, u32 arg) {
 void sub_00361A10(Unk_main_LytHolder *o, int row, u32 id, u32 v) {
     u32 i = id;
     u32 vv = v;
-    Unk_main_LytPane *p = sub_004C9138(o->m_rows[row].m_pane, i);
+    Unk_main_LytPane* p = static_cast<Unk_main_LytPane*>(sub_004C9138(o->m_rows[row].m_pane, i));
     if (p != 0) {
         p->m_b7 = (p->m_b7 & 0xfe) | vv;
         return;

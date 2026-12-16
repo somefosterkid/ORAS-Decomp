@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllRandomTrade_00000270(s32 a0, s32 a1, s32 a2);
+extern "C" s32 sub_DllRandomTrade_00000270(s32 a0, u32 a1, s32 a2);
 
 #endif

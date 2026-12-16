@@ -1,3 +1,4 @@
+#include "proto/sub_004C9138.h"
 #include "Unk_PaneBounds.h"
 #include "Unk_DllKawaigari_Slots.h"
 

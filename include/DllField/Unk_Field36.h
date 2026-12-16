@@ -1,6 +1,7 @@
 #ifndef DLLFIELD_UNK_FIELD36_H
 #define DLLFIELD_UNK_FIELD36_H
 
+#include "proto/sub_004C9138.h"
 #include "types.h"
 
 // Guessed layouts; only the offsets are the game's.
@@ -451,6 +452,5 @@ struct Unk_F57Aim {
     u8 m_90;
 };
 
-Unk_F57FlagB7* sub_004C9138(void* o, u32 a);
 
 #endif

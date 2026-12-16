@@ -1,8 +1,8 @@
+#include "proto/sub_004C9138.h"
 #include "main/UnkSmallHelpers3.h"
 
 u32 sub_004C5410(void*);
 void sub_00361A10(void*, u32, u32, u32);
-Unk_Pane* sub_004C9138(void*, u32);
 void sub_0014A134(void*, void*);
 
 //! code.bin:0x0033CB08 sub_0033CB08
@@ -21,7 +21,7 @@ void sub_0033C7B0(Unk_Owner5C* p, u32 i, u32 a) {
 //! code.bin:0x003471BC sub_003471BC
 void sub_003471BC(Unk_Owner10b* p, u32 flag) {
     if (p->m_10) {
-        Unk_Pane* pane = sub_004C9138(p->m_10, 0);
+        Unk_Pane* pane = static_cast<Unk_Pane*>(sub_004C9138(p->m_10, 0));
         pane->m_b7 = (pane->m_b7 & 0xFE) | flag;
     }
 }
