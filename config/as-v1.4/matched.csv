@@ -6922,6 +6922,7 @@ where,symbol,source,key
 0x00494D78,sub_00494D78,src/main/generated/tiny_004.cpp,11fb183faa692040
 0x00494D7C,sub_00494D7C,src/main/generated/tiny_004.cpp,aea50a76451c61f4
 0x00495904,_ZN24Unk_main_vtable_005E1930D0Ev,src/main/Unk_main_vtable_005E1930.cpp,2159a9b433bb1eb6
+0x00495958,Unk_main_vtable_005E1930::~Unk_main_vtable_005E1930@D1,src/main/Unk_main_vtable_005E1930.cpp,50ad45078bbab822
 0x004959A8,sub_main_004959A8,src/main/autoport/main_004959A8.cpp,74be140003d8ef34
 0x00495A54,sub_00495A54,src/main/unsorted/sub_00495A54.cpp,57194fd2cc0fd510
 0x00495BF8,sub_main_00495BF8,src/main/autoport/main_004959F4.cpp,6a12725680a7506b
