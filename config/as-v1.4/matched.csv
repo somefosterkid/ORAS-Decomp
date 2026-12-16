@@ -4728,6 +4728,7 @@ where,symbol,source,key
 0x0040F724,sub_0040F724,src/main/generated/tiny_003.cpp,894a7027350d7f0f
 0x0040F76C,_ZN24Unk_main_vtable_005DF728D0Ev,src/main/generated/family_013.cpp,549049292d6d2c6c
 0x0040F7C4,_ZN24Unk_main_vtable_005DF728D1Ev,src/main/generated/family_013.cpp,a047c9bb6d8af62c
+0x00410188,sub_main_00410188,src/main/autoport/main_00410188.cpp,423e7f3f04704225
 0x004107C4,sub_004107C4,src/main/unsorted/sub_004107C4.cpp,9419d2ff0b45ef18
 0x004107D8,sub_004107D8,src/main/generated/tiny_003.cpp,dcc10c8d6ca3a6fe
 0x004107E4,sub_004107E4,src/main/generated/tiny_003.cpp,a5078684e8b4ad45
