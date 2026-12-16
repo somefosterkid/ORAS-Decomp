@@ -11,12 +11,13 @@ struct Unk_DllPoke3SelectVtable_00007978_Poly {
 };
 
 // module DllPoke3Select; vtable of 2 slots
+void sub_002FF2F8(void* p);
+
 class Unk_DllPoke3SelectVtable_00007978 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    u32 m_4;  // +0x4, 2 fn
-    u32 m_8;  // +0x8, 2 fn
+    virtual ~Unk_DllPoke3SelectVtable_00007978();  // slots 0,1
+    s32 m_4;  // +0x4: number of entries in m_8
+    Unk_DllPoke3SelectVtable_00007978_Poly **m_8;  // +0x8: allocated array of owned objects
     Unk_DllPoke3SelectVtable_00007978_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
 };
 
