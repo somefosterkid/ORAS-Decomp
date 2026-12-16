@@ -3507,6 +3507,7 @@ where,symbol,source,key
 0x00378608,_ZN24Unk_main_vtable_005DDA9CD0Ev,src/main/Unk_main_vtable_005DDA9C.cpp,ea55187bf62dc4be
 0x0037865C,_ZN24Unk_main_vtable_005DDA9CD1Ev,src/main/Unk_main_vtable_005DDA9C.cpp,a14ea0267d77080f
 0x0037A2A0,sub_main_0037A2A0,src/main/m2c/main_0037A014.cpp,0c33b6e1adc96f81
+0x0037A318,sub_main_0037A318,src/main/autoport/main_0037A318.cpp,ded9e72418596657
 0x0037A354,_ZN3gfl3grp3g3d10H3dResBase12ResetTextureEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,a6d123b8f25b3c3f
 0x0037A908,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward2CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,d60d93e6b76716d6
 0x0037A92C,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward1CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,e4729e41199a9b30
