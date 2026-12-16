@@ -40,8 +40,7 @@ struct Unk_main_vtable_005D82EC_Poly {
 class Unk_main_vtable_005D82EC : public Unk_main_vtable_005D9A4C {
 public:
     Unk_main_vtable_005D82EC();  // ctor code.bin:002721B8 code.bin:00423A04
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D82EC();  // slots 0,1
     u32 m_8;  // +0x8, 1 fn
     Unk_main_vtable_005D82EC_Poly *m_c;  // +0xc, 2 fn, slots called 0x60
     u32 m_10;  // +0x10, 2 fn
