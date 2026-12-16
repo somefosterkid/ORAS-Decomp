@@ -5686,6 +5686,7 @@ where,symbol,source,key
 0x0043B5F4,sub_0043B5F4,src/main/generated/tiny_004.cpp,fc2876d67b83028d
 0x0043B600,sub_main_0043B600,src/main/landlint/main_0043B600.cpp,36c247def167ac03
 0x0043B8AC,sub_0043B8AC,src/main/generated/tiny_004.cpp,d9d390df42ff25bb
+0x0043BCD4,sub_main_0043BCD4,src/main/autoport/main_0043BCD4.cpp,5932d8714241e08c
 0x0043BDE8,sub_0043BDE8,src/main/generated/tiny_004.cpp,6955143599d345d9
 0x0043BDFC,sub_main_0043BDFC,src/main/landlint/main_0043BDFC.cpp,4db573e79d19eeac
 0x0043C3C8,sub_main_0043C3C8,src/main/landlint/main_0043C3C8.cpp,2fd5256e97610f15
