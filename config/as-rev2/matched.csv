@@ -9300,6 +9300,7 @@ DllBattle:0x0003C18C,f_DllBattle_0003C18C,src/DllBattle/generated/tiny_000.cpp,b
 DllBattle:0x0003C1BC,f_DllBattle_0003C1BC,src/DllBattle/unsorted/f_DllBattle_0003C1BC.cpp,4c7066440d143c9e
 DllBattle:0x0003C1C4,_ZN29Unk_DllBattle_vtable_000E57E04vf88Ei,src/DllBattle/Unk_DllBattle_vtable_000E57E0.cpp,e09a25669ac27449
 DllBattle:0x0003CF30,f_DllBattle_0003CF30,src/DllBattle/unsorted/f_DllBattle_0003CF30.cpp,0c7c133459b7f181
+DllBattle:0x0003D4FC,Unk_DllBattle_0003D4FC::f_DllBattle_0003D4FC,src/DllBattle/unsorted/f_DllBattle_0003D4FC.cpp,bf33e2d08de2babc
 DllBattle:0x0003DD10,f_0003DD10,src/DllBattle/BattleCtrlTrace.cpp,87b9cd232cbdd4f0
 DllBattle:0x0003E5BC,f_DllBattle_0003E5BC,src/DllBattle/unsorted/f_DllBattle_0003E5BC.cpp,f361df238af67d69
 DllBattle:0x0003E6F0,f_DllBattle_0003E6F0,src/DllBattle/unsorted/f_DllBattle_0003E6F0.cpp,a384959351ff3dd5
@@ -18388,9 +18389,11 @@ DllSkyTrip:0x000046E0,f_DllSkyTrip_000046E0,src/DllSkyTrip/generated/tiny_000.cp
 DllSkyTrip:0x00004DF4,sub_DllSkyTrip_00004DF4,src/DllSkyTrip/landlint/DllSkyTrip_00004DF4.cpp,6b7ab5a0a99e5307
 DllSkyTrip:0x000050E8,f_DllSkyTrip_000050E8,src/DllSkyTrip/generated/tiny_000.cpp,8d27f82689a8d7a0
 DllSkyTrip:0x00006218,sub_DllSkyTrip_00006218,src/DllSkyTrip/m2c/DllSkyTrip_00006218.cpp,4ab57e54290f8cf0
+DllSkyTrip:0x00008334,f_DllSkyTrip_00008334,src/DllSkyTrip/unsorted/f_DllSkyTrip_00008334.cpp,df4ac5b0568ffa8f
 DllSkyTrip:0x00008454,f_DllSkyTrip_00008454,src/DllSkyTrip/generated/tiny_000.cpp,9a5097d7ff05edde
 DllSkyTrip:0x000084CC,f_DllSkyTrip_000084CC,src/DllSkyTrip/generated/tiny_000.cpp,86addf2727f69abd
 DllSkyTrip:0x00008570,f_DllSkyTrip_00008570,src/DllSkyTrip/generated/tiny_000.cpp,bedceb2f68d17f06
+DllSkyTrip:0x00008930,f_DllSkyTrip_00008930,src/DllSkyTrip/unsorted/f_DllSkyTrip_00008930.cpp,cee310889c482d61
 DllSkyTrip:0x00008B3C,f_DllSkyTrip_00008B3C,src/DllSkyTrip/generated/tiny_000.cpp,f25e24475aff83f1
 DllSkyTrip:0x00008B40,f_DllSkyTrip_00008B40,src/DllSkyTrip/generated/tiny_000.cpp,9127624ab33ba6f6
 DllSkyTrip:0x00008B44,f_DllSkyTrip_00008B44,src/DllSkyTrip/generated/tiny_000.cpp,9dd9b6d0e4aa50f4
