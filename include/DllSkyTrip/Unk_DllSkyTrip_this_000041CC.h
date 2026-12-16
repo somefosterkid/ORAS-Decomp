@@ -3,19 +3,86 @@
 #define INCLUDE_UNK_DLLSKYTRIP_THIS_000041CC_H
 
 #include "types.h"
+#include "Vec3.h"
+#include "proto/sub_DllSkyTrip_0000751C.h"
+
+// A SkyTrip model controller: slot 61 (+0xf4) polls whether animation number "which" has finished.
+struct SkyTripModelCtl {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual bool IsAnimDone(u32 which);
+};
 
 // module DllSkyTrip; 17 functions pass this pointer to each other unchanged (15 unmatched), no vtable/ctor seed:
 //   000041CC 000042E4 000045D4 00004E5C 000050EC 00005290 00005430 00006788 00006C58 00006F0C 0000704C 00007130 ...
 class Unk_DllSkyTrip_this_000041CC {
 public:
+    void f_000042E4();
     u8 m_0;  // 1 fn
     u8 m_1;  // 5 fn
     u8 m_2;  // 4 fn
     u8 m_3;  // 1 fn
     u8 unk_4[0x8];
-    u32 m_C;  // 8 fn
-    u32 m_10;  // 6 fn
-    u32 m_14;  // 8 fn
+    Vec3 m_C;  // 8 fn: scale handed to the models
     u32 m_18;  // 1 fn
     u32 m_1C;  // 1 fn
     u32 m_20;  // 1 fn
@@ -34,7 +101,7 @@ public:
     u32 m_54;  // 1 fn
     u32 m_58;  // 1 fn
     u32 m_5C;  // 1 fn
-    u32 m_60;  // 11 fn
+    f32 m_60;  // 11 fn
     u32 m_64;  // 2 fn
     f32 m_68;  // 1 fn
     u8 unk_6C[0xc];
@@ -54,8 +121,8 @@ public:
     u32 m_A8;  // 1 fn
     u32 m_AC;  // 1 fn
     u32 m_B0;  // 1 fn
-    void *m_B4;  // 5 fn
-    u8 unk_B8[0xa8];
+    SkyTripModelCtl *m_B4[2];  // 5 fn
+    u8 unk_BC[0xa4];
     u32 m_160;  // 3 fn
     void *m_164;  // 5 fn
     void *m_168;  // 1 fn
