@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-void* sub_00145334(void* dst, const void* src, u32 n);
+extern "C" void sub_00145334(void* dst, const void* src, u32 size);
 
 #endif

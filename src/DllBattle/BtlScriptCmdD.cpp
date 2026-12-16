@@ -1,7 +1,7 @@
 #include "DllBattle/BtlScriptCmd.h"
+#include "proto/f_DllBattle_00076190.h"
 #include "proto/f_DllBattle_00000400.h"
 
-extern void f_DllBattle_00076190(BtlScriptSlot* s, u32 v);
 
 //! DllBattle:0x00008758 f_DllBattle_00008758
 bool BtlScriptCmd::f_DllBattle_00008758(u32 a, const u32* args) {

@@ -222,11 +222,11 @@ u32 sub_0012FF84(u8 *);
 u32 sub_00128768();
 u32 sub_002FF2F8(u32);
 u32 sub_00123574(u32, u32);
-u32 sub_0015EBE0(u32, u32);
+u32 sub_main_0015EBE0(u32, u32);
 u32 sub_003A5F00(u32, u8 *, u32);
 u32 sub_004CF360(u32, u8 *, u32, u32);
 u32 sub_00300CDC(u32, u8 *, u32);
-u32 sub_0015EBE0(u8 *, u32);
+u32 sub_main_0015EBE0(u8 *, u32);
 u32 sub_0016A9C8(u8 *, u8 *, u8);
 u32 sub_00145334(u8 *, u8 *, u32);
 extern "C" u8 data_00589CC4[];
@@ -2288,7 +2288,7 @@ u8 *sub_00463EAC(Unk_sub_00463EAC_Arg0 *a0)
 {
     u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0)[3])((u8 *)a0);
     u32 v1 = ((u32 (*)(u8 *))(*(void ***)a0)[4])((u8 *)a0);
-    sub_0015EBE0(v0, v1);
+    sub_main_0015EBE0(v0, v1);
     a0->m_260 = (u8)0;
     return 0;
 }
@@ -2611,7 +2611,7 @@ void sub_00464D04(Unk_sub_00464D04_Arg0 *a0)
 //! 0x00464D10 sub_00464D10
 void sub_00464D10(u8 *a0)
 {
-    sub_0015EBE0(((a0 + 256) + 46), (u32)0x22);
+    sub_main_0015EBE0(((a0 + 256) + 46), (u32)0x22);
 }
 
 //! 0x00464D78 sub_00464D78
@@ -3226,7 +3226,7 @@ void sub_0047A3C0()
 //! 0x0047C06C sub_0047C06C
 void sub_0047C06C(Unk_sub_0047C06C_Arg0 *a0)
 {
-    sub_0015EBE0(a0->m_14, (u32)0x2000);
+    sub_main_0015EBE0(a0->m_14, (u32)0x2000);
 }
 
 //! 0x0047C078 sub_0047C078

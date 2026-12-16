@@ -1,5 +1,5 @@
 #include "types.h"
-#include "proto/sub_0015EBE0.h"
+#include "proto/sub_main_0015EBE0.h"
 
 // savedata::TrainingSaveData virtual slot 5 (clear via GetData() / GetSize())
 
@@ -9,5 +9,5 @@
 void sub_0045EFE8(Unk_SaveDataSlot5* self) {
     void* data = self->GetData();
     u32 size = self->GetSize();
-    sub_0015EBE0(data, size);
+    sub_main_0015EBE0(data, size);
 }

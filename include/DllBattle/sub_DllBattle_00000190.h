@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_DllBattle_00000190(void);
+#include "proto/sub_DllBattle_00000190.h"
 
 #endif

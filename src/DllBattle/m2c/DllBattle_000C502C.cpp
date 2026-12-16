@@ -82,12 +82,12 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_0004FE50(...);
+extern "C" s32 f_DllBattle_0004FE50(...);
 
 
 
 extern "C" void sub_DllBattle_000C502C(s32 arg0, s32 arg1, s32 arg2) {
-    if (((sub_DllBattle_0004FE50(arg1) == 0) || (sub_DllBattle_0004FE50(arg1) == 3)) && (sub_DllBattle_00071668(2) == arg2) && (sub_DllBattle_00071668(0x23) == 0)) {
+    if (((f_DllBattle_0004FE50(arg1) == 0) || (f_DllBattle_0004FE50(arg1) == 3)) && (sub_DllBattle_00071668(2) == arg2) && (sub_DllBattle_00071668(0x23) == 0)) {
         sub_DllBattle_0006B618(0x23, 0x1F);
     }
 }

@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "main/NodePool.h"
+#include "proto/sub_main_0015EBE0.h"
 
-void sub_0015EBE0(void* p, u32 n);
 
 //? 0x003A7A00 NodePool::NodePool@C1 -- giveup: sched diff, 34w
 NodePool::NodePool(Unk_VfObj7* heap, Unk_VfObj7* heapObj, u32 count, u32 payloadSize)
@@ -59,7 +59,7 @@ NodePoolNode* NodePool::alloc(u32 arg, u32 size, u32 key)
         n->m_heap = 1;
     } else {
         n->m_data = n + 1;
-        sub_0015EBE0(n + 1, size);
+        sub_main_0015EBE0(n + 1, size);
         n->m_heap = 0;
     }
     NodePoolNode* p = m_head.m_next;

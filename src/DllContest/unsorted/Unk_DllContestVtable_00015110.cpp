@@ -10,7 +10,7 @@ bool Unk_DllContestVtable_00015110::f_DllContest_0000DD3C() {
         if (m_part30) m_part30->vf4();
         if (m_part1C && !m_flag21) {
             if (f_DllBattle_000D2BFC()) m_part1C->vf101();
-            f_DllBattle_0007B8AC(m_part1C);
+            sub_DllBattle_0007B8AC(m_part1C);
             m_part1C->vf13();
         }
         return m_flag20 == 0;

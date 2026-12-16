@@ -8,7 +8,7 @@ bool Unk_DllBattle_vtable_000E4E54::vf3() {
     if (!nxt) {
         if (cur) cur->vf3();
         if (m_8 && !m_19) {
-            f_DllBattle_0007B8AC(m_8);
+            sub_DllBattle_0007B8AC(m_8);
             m_8->vf13();
         }
         return m_18 == 0;

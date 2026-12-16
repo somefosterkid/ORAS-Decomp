@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_main_004C9138(s32 a0, s32 a1);
+#include "proto/sub_main_004C9138.h"
 
 #endif

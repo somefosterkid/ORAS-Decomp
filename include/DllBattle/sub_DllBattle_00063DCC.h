@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_00063DCC(void *a0);
+#include "proto/sub_DllBattle_00063DCC.h"
 
 #endif

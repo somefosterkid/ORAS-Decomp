@@ -1,5 +1,6 @@
 //! DllBattle:0x000031C8 sub_DllBattle_000031C8
 #include "types.h"
+#include "proto/sub_DllBattle_0007B8AC.h"
 #include "DllBattle/sub_DllBattle_000002B8.h"
 #include "DllBattle/Unk_sub_DllBattle_000031C8_Arg0_8_0.h"
 #include "DllBattle/Unk_sub_DllBattle_000031C8_Arg0_8.h"
@@ -14,7 +15,6 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_DllBattle_0007B8AC(void *a0, u32 a1);
 
 
 extern "C" s32 sub_DllBattle_000031C8(Unk_sub_DllBattle_000031C8_Arg0 *arg0) {
