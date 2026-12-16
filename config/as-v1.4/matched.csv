@@ -3709,6 +3709,7 @@ where,symbol,source,key
 0x003B03FC,sub_003B03FC,src/main/unsorted/sub_003B03FC.cpp,eae7bd21de6ba475
 0x003B0788,sub_003B0788,src/main/generated/tiny_003.cpp,c2d0be6ca9bb6a53
 0x003B07AC,24Unk_main_vtable_005DE7ECC1Ev,src/main/generated/dtors_001.cpp,8095c27956959d3c
+0x003B0830,sub_main_003B0830,src/main/m2c/main_003B05A4.cpp,49548c50eb0fbc70
 0x003B0BA4,sub_main_003B0BA4,src/main/autoport/main_003B0918.cpp,bccedc9255f9977a
 0x003B0C20,sub_003B0C20,src/main/generated/tiny_003.cpp,b7875f8663619849
 0x003B0C50,sub_003B0C50,src/main/generated/tiny_003.cpp,3ce58e464e0abb94
