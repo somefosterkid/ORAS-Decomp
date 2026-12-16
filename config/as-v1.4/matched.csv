@@ -300,6 +300,7 @@ where,symbol,source,key
 0x0013A730,sub_0013A730,src/main/generated/tiny_000.cpp,a2550adda81d2685
 0x0013A758,sub_0013A758,src/main/generated/tiny_000.cpp,6d67219661d08042
 0x0013B3F0,sub_main_0013B3F0,src/main/landlint/main_0013B3F0.cpp,2ab4ded68ee13833
+0x0013B4E4,sub_main_0013B4E4,src/main/autoport/main_0013B4E4.cpp,6df4b3f222994d51
 0x0013D214,sub_0013D214,src/main/generated/tiny_000.cpp,c8ffd2a52ad334a9
 0x0013E870,sub_0013E870,src/main/generated/tiny_000.cpp,ef63ccaa17d17d7a
 0x0013E8D0,sub_0013E8D0,src/main/generated/fwd_0013E8D0.cpp,122ccaf51149903e
