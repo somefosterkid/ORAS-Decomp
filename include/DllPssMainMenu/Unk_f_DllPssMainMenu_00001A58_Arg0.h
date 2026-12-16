@@ -1,12 +1,9 @@
-// per-function argument layout: fields at the offsets the code touches, pads between (g6t99 rawoff.py)
+// per-function argument layout folded into its class (g6t192 tools/g6/argfold.py): the function is a method of Unk_DllPssMainMenu_vtable_00003414
 #ifndef INCLUDE_UNK_F_DLLPSSMAINMENU_00001A58_ARG0_H
 #define INCLUDE_UNK_F_DLLPSSMAINMENU_00001A58_ARG0_H
 
-#include "types.h"
+#include "DllPssMainMenu/Unk_DllPssMainMenu_vtable_00003414.h"
 
-struct Unk_f_DllPssMainMenu_00001A58_Arg0 {
-    u8 pad_0[124];
-    u8 m_7c;
-};
+typedef Unk_DllPssMainMenu_vtable_00003414 Unk_f_DllPssMainMenu_00001A58_Arg0;
 
 #endif

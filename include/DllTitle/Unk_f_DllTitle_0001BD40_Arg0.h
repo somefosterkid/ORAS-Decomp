@@ -1,18 +1,9 @@
-// per-function argument layout: fields at the offsets the code touches, pads between (g6t99 rawoff.py)
+// per-function argument layout folded into its class (g6t192 tools/g6/argfold.py): the function is a method of Unk_DllTitle_vtable_0001F34C
 #ifndef INCLUDE_UNK_F_DLLTITLE_0001BD40_ARG0_H
 #define INCLUDE_UNK_F_DLLTITLE_0001BD40_ARG0_H
 
-#include "types.h"
+#include "DllTitle/Unk_DllTitle_vtable_0001F34C.h"
 
-struct Unk_f_DllTitle_0001BD40_Arg0 {
-    u8 pad_0[4];
-    u32 m_4;
-    u32 m_8;
-    u8 pad_C[12];
-    u8 m_18;
-    u8 pad_19[3];
-    u32 m_1c;
-    u32 m_20;
-};
+typedef Unk_DllTitle_vtable_0001F34C Unk_f_DllTitle_0001BD40_Arg0;
 
 #endif
