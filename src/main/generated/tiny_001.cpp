@@ -52,7 +52,7 @@ u32 sub_0011A794();
 u32 sub_00126100();
 extern "C" u8 data_005F5014[];
 u32 sub_00126040();
-u32 sub_00124330(u8 *);
+u8 *sub_00124330(u8 *);
 u32 sub_0016CE44(u8 *, u32);
 u32 sub_0017957C(u32);
 u32 sub_00190BA0(u32, u32);
@@ -122,7 +122,7 @@ u32 sub_004AF390(u8 *);
 u32 sub_002A35D8();
 extern "C" u8 data_005D8384[];
 u32 sub_0023AEE0(u8 *, u8 *);
-u32 sub_0024DA38(u8 *, u32);
+u8 *sub_0024DA38(u8 *, u32);
 u32 sub_0027B618();
 u32 sub_0027BA44();
 u32 sub_00288100(u8 *, u32, u32, u32);
@@ -2085,10 +2085,10 @@ void sub_00278D1C()
 }
 
 //! 0x00279CAC sub_00279CAC
-u32 sub_00279CAC(u8 *a0)
+u8 *sub_00279CAC(u8 *a0)
 {
     if (*(u8 *)(a0 + 100) == 0) {
-        return (u32)a0;
+        return a0;
     }
     *(u8 *)(a0 + 4) = (u8)1;
     return sub_0024DA38((a0 + 72), (u32)0xFFFFFFFF);

@@ -72,7 +72,7 @@ extern "C" u8 data_006173F0[];
 u32 sub_003A8174();
 u32 sub_003A5F00(u32, u8 *, u32);
 u32 sub_003A6794(u32);
-u32 sub_00170414(u8 *, u8);
+u8 *sub_00170414(u8 *, u8);
 u32 sub_0014E93C(u32, u32, u32, u32);
 u32 sub_003AA24C(u32, u32);
 u32 sub_002DBED0();
@@ -586,10 +586,10 @@ void sub_003A8144()
 }
 
 //! 0x003A8148 sub_003A8148
-u32 sub_003A8148(u8 *a0)
+u8 *sub_003A8148(u8 *a0)
 {
     if (*(u8 *)(a0 + 36) == 0) {
-        return (u32)a0;
+        return a0;
     }
     return sub_00170414((a0 + 20), *(u8 *)(a0 + 36));
 }

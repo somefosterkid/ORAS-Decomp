@@ -7,7 +7,7 @@ u32 f_DllTownmap_000001F8(u32, u32);
 u32 f_DllTownmap_00002BFC(u8 *);
 u32 f_DllTownmap_000004A8(u32);
 u32 f_DllTownmap_000004B0(u32, u32, u32, u32);
-u32 f_DllTownmap_000004B8(u32, u32, u32);
+u8 *f_DllTownmap_000004B8(u32, u32, u32);
 u32 f_DllTownmap_00004724(u8 *);
 u32 f_DllTownmap_00004E2C(u8 *);
 u32 f_DllTownmap_00004F70(u8 *);
@@ -206,10 +206,10 @@ void f_DllTownmap_0000BB40(u8 *a0)
 }
 
 //! DllTownmap:0x0000BB4C f_DllTownmap_0000BB4C
-u32 f_DllTownmap_0000BB4C(u8 *a0)
+u8 *f_DllTownmap_0000BB4C(u8 *a0)
 {
     if (*(u8 *)(a0 + 124) == 0) {
-        return (u32)a0;
+        return a0;
     }
     return f_DllTownmap_000004B8(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
 }
