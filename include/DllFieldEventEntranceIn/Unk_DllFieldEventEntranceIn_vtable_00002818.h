@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELDEVENTENTRANCEIN_VTABLE_00002818_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 
 // module DllFieldEventEntranceIn; vtable of 8 slots
 // RTTI: (long name, see classgraph.json)
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllFieldEventEntranceIn_vtable_00002818 {
+class Unk_DllFieldEventEntranceIn_vtable_00002818 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllFieldEventEntranceIn_vtable_00002818();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -17,7 +18,6 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u8 unk_4[0x14];
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x1];

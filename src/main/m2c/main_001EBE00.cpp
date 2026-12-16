@@ -1,5 +1,6 @@
 //! 0x001EBE00 sub_main_001EBE00
 #include "types.h"
+#include "main/sub_main_0014E380.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_00145334(...);
-extern "C" u8 *sub_main_0014E380(...);
 
 
 extern "C" void sub_main_001EBE00(s32 arg0, u8 *arg1) {

@@ -1,5 +1,6 @@
 //! DllBattle:0x000BCC4C sub_DllBattle_000BCC4C
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0006D88C.h"
 #include "proto/sub_DllBattle_0004FDE8.h"
 #include "proto/sub_DllBattle_000501B4.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
@@ -86,7 +87,6 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllBattle_00050754(...);
 extern "C" s32 sub_DllBattle_00058C4C(...);
 extern "C" s32 sub_DllBattle_0005BCEC(...);
-extern "C" s32 sub_DllBattle_0006D88C(...);
 extern "C" u8 *sub_DllBattle_0006FCC0(...);
 extern "C" s32 sub_DllBattle_000D20CC(...);
 
@@ -99,7 +99,7 @@ extern "C" s32 sub_DllBattle_000D20CC(...);
 
 
 //! DllBattle:0x000BCC4C sub_DllBattle_000BCC4C
-extern "C" void sub_DllBattle_000BCC4C(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllBattle_000BCC4C(s32 arg0, u8 *arg1, s32 arg2) {
     s32 var_r7;
     s32 temp_r0_2;
     s32 temp_r0_3;

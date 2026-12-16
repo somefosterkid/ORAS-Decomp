@@ -1,6 +1,7 @@
 #ifndef UNK_DLLKAWAIGARI_SLOTS_H
 #define UNK_DLLKAWAIGARI_SLOTS_H
 
+#include "proto/sub_004C9138.h"
 #include "types.h"
 
 // The classes, their fields and their names are guesses: only the offsets are the game's.
@@ -75,6 +76,5 @@ void* sub_004C8CE0(Unk_KgSlotSet*, u32);
 void sub_004195F4(void*, Unk_KgTmp*, s32);
 void sub_0036531C(void*, Unk_KgSlotSet*, u32, u32, u32);
 void sub_0036526C(void*, Unk_KgSlotSet*, u32);
-Unk_KgSlotPart* sub_004C9138(Unk_KgSlotSet* set, u32 idx);
 
 #endif

@@ -697,7 +697,7 @@ void f_DllBattle_00037880(u32 a0, Unk_f_DllBattle_00037880_Arg1 *a1)
 //! DllBattle:0x00039DC4 f_DllBattle_00039DC4
 u32 f_DllBattle_00039DC4(Unk_f_DllBattle_00039DC4_Arg0 *a0)
 {
-    if (a0->m_949 != 0) {
+    if (a0->field_949 != 0) {
         return 0;
     }
     u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0)[73])((u8 *)a0);
@@ -2086,13 +2086,13 @@ bool f_DllBattle_000D2B84(u8 *a0)
 //! DllBattle:0x000D2BDC f_DllBattle_000D2BDC
 s8 f_DllBattle_000D2BDC(Unk_f_DllBattle_000D2BDC_Arg0 *a0)
 {
-    return a0->m_880;
+    return a0->field_880;
 }
 
 //! DllBattle:0x000D2C2C f_DllBattle_000D2C2C
 s8 f_DllBattle_000D2C2C(Unk_f_DllBattle_000D2C2C_Arg0 *a0)
 {
-    return a0->m_881;
+    return a0->field_881;
 }
 
 //! DllBattle:0x000D2CA8 f_DllBattle_000D2CA8

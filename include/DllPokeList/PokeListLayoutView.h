@@ -19,7 +19,10 @@ struct PokeListPaneRow {
     u32 m_3c;
     u32 m_40[4];
     u32 m_50;
-    u32 m_54[7];
+    u32 m_54[6];
+    u8 m_6c[2];
+    u8 m_6e;
+    u8 m_6f;
 };
 
 // partial layout: the layout object sits at +0xC

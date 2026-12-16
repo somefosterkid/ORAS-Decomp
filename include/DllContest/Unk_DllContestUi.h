@@ -1,6 +1,7 @@
 #ifndef DLLCONTEST_UNK_DLLCONTESTUI_H
 #define DLLCONTEST_UNK_DLLCONTESTUI_H
 
+#include "proto/sub_004C9138.h"
 #include "types.h"
 #include "Vec3.h"
 
@@ -24,7 +25,6 @@ struct Unk_ContestPane {
     u8 m_b7;
 };
 
-Unk_ContestPane* sub_004C9138(void* set, u32 idx);
 void sub_0044FC88(u32 a, u32 b, s32 c, u32 d);
 void sub_0014EA9C(u32 a, u32 b, u32 c);
 f32 sub_004C8E40(void* o, u32 id);

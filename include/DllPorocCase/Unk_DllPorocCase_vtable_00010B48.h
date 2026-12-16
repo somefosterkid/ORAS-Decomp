@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPOROCCASE_VTABLE_00010B48_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPorocCase_vtable_00010B48_Poly {
@@ -13,7 +14,7 @@ struct Unk_DllPorocCase_vtable_00010B48_Poly {
 // module DllPorocCase; vtable of 9 slots
 // RTTI: app::poroc_case::Proc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllPorocCase_vtable_00010B48 {
+class Unk_DllPorocCase_vtable_00010B48 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllPorocCase_vtable_00010B48();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -23,7 +24,6 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x1c];
     void * m_20;  // +0x20, 2 fn
     void * m_24;  // +0x24, 2 fn
     s8 m_28;  // +0x28, 2 fn

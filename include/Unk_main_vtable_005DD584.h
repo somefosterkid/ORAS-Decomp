@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD584_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE48C.h"
 
 
 // module code.bin; vtable of 6 slots
 // RTTI: gfl::fs::SetupThread
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
-class Unk_main_vtable_005DD584 {
+class Unk_main_vtable_005DD584 : public Unk_main_vtable_005DE48C {
 public:
     virtual ~Unk_main_vtable_005DD584();  // slots 0,1
     virtual void vf2();  // slot 2

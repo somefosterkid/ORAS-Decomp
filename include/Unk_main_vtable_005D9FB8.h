@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9FB8_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D92D0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D9FB8_Poly {
@@ -18,7 +19,7 @@ struct Unk_main_vtable_005D9FB8_Poly {
 // module code.bin; vtable of 23 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D92D0)
-class Unk_main_vtable_005D9FB8 {
+class Unk_main_vtable_005D9FB8 : public Unk_main_vtable_005D92D0 {
 public:
     virtual ~Unk_main_vtable_005D9FB8();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -42,15 +43,7 @@ public:
     virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
     virtual void vf21();  // slot 21
     virtual void vf22(u32 a1, u32 a2, u32 a3);  // slot 22 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x8];
-    void * m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 4 fn
-    u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0xc];
-    Unk_main_vtable_005D9FB8_Poly *m_28;  // +0x28, 2 fn, slots called 0x14,0x18
-    u32 m_2c;  // +0x2c, 2 fn
-    u8 unk_30[0x48];
+    u8 unk_68[0x10];
     void * m_78;  // +0x78, 1 fn
 };
 

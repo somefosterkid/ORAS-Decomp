@@ -1,0 +1,9 @@
+// callee prototype (g6t195): parameter count from paramcount.json, types from the call sites
+#ifndef INCLUDE_SUB_MAIN_00280E2C_H
+#define INCLUDE_SUB_MAIN_00280E2C_H
+
+#include "types.h"
+
+extern "C" s32 sub_main_00280E2C(s32 a0);
+
+#endif

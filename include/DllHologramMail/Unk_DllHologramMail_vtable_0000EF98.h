@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000EF98_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE48C.h"
 
 
 // module DllHologramMail; vtable of 6 slots
 // RTTI: ...::JpegDecodeThread
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
-class Unk_DllHologramMail_vtable_0000EF98 {
+class Unk_DllHologramMail_vtable_0000EF98 : public Unk_main_vtable_005DE48C {
 public:
     virtual ~Unk_DllHologramMail_vtable_0000EF98();  // slots 0,1
     virtual void vf2();  // slot 2

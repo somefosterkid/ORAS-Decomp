@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLKAWAIGARI_VTABLE_000E1FF4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE48C.h"
 
 
 // module DllKawaigari; vtable of 6 slots
 // RTTI: ...::FacialRecognition
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
-class Unk_DllKawaigari_vtable_000E1FF4 {
+class Unk_DllKawaigari_vtable_000E1FF4 : public Unk_main_vtable_005DE48C {
 public:
     virtual ~Unk_DllKawaigari_vtable_000E1FF4();  // slots 0,1
     virtual void vf2();  // slot 2

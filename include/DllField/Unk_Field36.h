@@ -1,6 +1,7 @@
 #ifndef DLLFIELD_UNK_FIELD36_H
 #define DLLFIELD_UNK_FIELD36_H
 
+#include "proto/sub_004C9138.h"
 #include "types.h"
 
 // Guessed layouts; only the offsets are the game's.
@@ -336,13 +337,13 @@ struct Unk_F36Pos230 {
 };
 
 void sub_003C1220(Unk_F36Pos230* a, Unk_F36Vec3I* p, f32 v);
-#include "proto/sub_003FCAF8.h"
+void sub_003FCAF8(void* obj, u16 a, u16 b, bool c);
 
 Unk_F36Ent* sub_004E4288(void* tbl, u16 id);
-#include "proto/sub_004E46F0.h"
-#include "proto/sub_00400DA0.h"
-#include "proto/sub_00405D9C.h"
-#include "proto/sub_0014EA9C.h"
+bool sub_004E46F0(void* obj, u16 id);
+void sub_00400DA0(void* obj, u16 id);
+void sub_00405D9C(void* obj);
+void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 u32 sub_0045D204(void* obj);
 u32 sub_0045D314(void* obj);
@@ -451,6 +452,5 @@ struct Unk_F57Aim {
     u8 m_90;
 };
 
-#include "proto/sub_004C9138.h"
 
 #endif

@@ -1,5 +1,7 @@
 //! 0x002A6610 sub_main_002A6610
 #include "types.h"
+#include "main/sub_main_001712AC.h"
+#include "main/sub_main_00171F48.h"
 #include "main/Unk_sub_main_002A6610_temp_r0_2.h"
 #include "main/Unk_sub_main_002A6610_temp_r0.h"
 #include "main/Unk_sub_main_002A6610_temp_r0_4.h"
@@ -9,8 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_main_001712AC(...);
-extern "C" s32 sub_main_00171F48(...);
 
 
 extern s32 data_0066AB78;
