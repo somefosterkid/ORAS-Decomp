@@ -88,11 +88,7 @@ public:
     u8 unk_124[0xc];
     Unk_DllUSGymFighting_vtable_00001174_Poly *m_130;  // +0x130, 1 fn, slots called 0xcc
     u8 m_134;  // +0x134, 3 fn
-    u8 unk_135[0x3];
 };
 
-// allocated with size 0x138 at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_DllUSGymFighting_vtable_00001174_size_check[(sizeof(Unk_DllUSGymFighting_vtable_00001174) == 0x138) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0x135 bytes (highest member seen); allocation sites disagree or are absent
 #endif

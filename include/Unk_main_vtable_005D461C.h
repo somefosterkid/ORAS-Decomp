@@ -30,7 +30,7 @@ public:
     virtual void vf11();  // slot 11
     u8 unk_4[0x38];
     Unk_main_vtable_005DAC48 *m_3c;  // +0x3c, 3 fn, slots called 0x4
-    Unk_main_vtable_005D461C_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
+    Unk_main_vtable_005D461C_Poly *m_40;  // +0x40, 3 fn, slots called 0x4
 };
 
 // 32-bit layout: at least 0x44 bytes (highest member seen); allocation sites disagree or are absent

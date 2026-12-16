@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DE524_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DE59C.h"
+#include "Unk_StructorLayouts.h"
 
 
 // module code.bin; vtable of 28 slots

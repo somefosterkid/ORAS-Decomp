@@ -11,27 +11,33 @@
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6374 {
 public:
-    Unk_main_vtable_005D6374();  // ctor code.bin:00235778 code.bin:005300B4 code.bin:0053050C code.bin:005305F8
+    Unk_main_vtable_005D6374();  // ctor code.bin:00235778 code.bin:005300B4 code.bin:005304DC code.bin:005305DC
     virtual ~Unk_main_vtable_005D6374();  // slots 0,1
     u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 1 fn
+    u32 m_8;  // +0x8, 3 fn
     u8 unk_C[0x4];
-    u32 m_10;  // +0x10, 1 fn
+    u32 m_10;  // +0x10, 3 fn
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0x10];
+    u8 unk_24[0x4];
+    u32 m_28;  // +0x28, 2 fn
+    u8 unk_2C[0x8];
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
-    u8 unk_3C[0xb0];
+    u8 unk_3C[0x8];
+    u32 m_44;  // +0x44, 2 fn
+    u32 m_48;  // +0x48, 2 fn
+    u8 unk_4C[0x9c];
+    u32 m_e8;  // +0xe8, 2 fn
     u32 m_ec;  // +0xec, 1 fn
     u8 m_f0;  // +0xf0, 1 fn
     u8 unk_F1[0x3];
     u32 m_f4;  // +0xf4, 1 fn
     u32 m_f8;  // +0xf8, 1 fn
     u32 m_fc;  // +0xfc, 1 fn
-    u8 unk_100[0x4];
+    u32 m_100;  // +0x100, 2 fn
     u8 m_104;  // +0x104, 1 fn
     u8 unk_105[0x3];
     u32 m_108;  // +0x108, 1 fn
@@ -40,7 +46,9 @@ public:
     u32 m_114;  // +0x114, 1 fn
     u16 m_118;  // +0x118, 1 fn
     u16 m_11a;  // +0x11a, 1 fn
-    u8 unk_11C[0x1c];
+    u32 m_11c;  // +0x11c, 2 fn
+    u32 m_120;  // +0x120, 2 fn
+    u8 unk_124[0x14];
     u32 m_138;  // +0x138, 1 fn
     u8 unk_13C[0x14];
     u32 m_150;  // +0x150, 1 fn
