@@ -5,7 +5,7 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
-extern "C" u32 sub_main_00469720(s32 arg0) {
+extern "C" u32 sub_main_00469720(void *arg0) {
     u32 var_r0;
 
     var_r0 = sub_main_004D2720(arg0, 0xC) + 0x26;

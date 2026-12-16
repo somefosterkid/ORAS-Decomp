@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_NexReply.h"
+#include "netapp/NexHttpResponse.h"
 
 namespace netapp {
 namespace http {
@@ -12,12 +13,6 @@ struct NexHttpData {
     u8 m_4;
 };
 
-struct NexHttpResponse {
-    u8 m_pad0[0x10];
-    u8 m_10;
-    u8 m_pad1[0x38 - 0x11];
-    nn::nex::qResult m_38;
-};
 
 // Listener interface for netapp::http::NexHttpClient (names are guesses).
 struct NexHttpListener {

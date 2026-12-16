@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	28	28	3124	0	0	0	0
 DllBag	50	50	3928	0	0	0	0
-DllBattle	2247	2245	105772	0	2	0	0
+DllBattle	2250	2248	106644	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	468	468	15932	0	0	0	0
 DllBattlePartySelect	24	24	908	0	0	0	0
@@ -23,7 +23,7 @@ DllDendouDemo	17	17	1084	0	0	0	0
 DllDendouPC	24	24	748	0	0	0	0
 DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	14	14	760	0	0	0	0
-DllEshop	43	43	760	0	0	0	0
+DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
 DllField	3177	3177	102896	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
@@ -53,9 +53,9 @@ DllLangSelect	13	13	744	0	0	0	0
 DllLiveCup	100	100	2904	0	0	0	0
 DllNumberInput	13	13	560	0	0	0	0
 DllNuts	26	26	1704	0	0	0	0
-DllPCMenu	19	19	1344	0	0	0	0
+DllPCMenu	20	20	1448	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
-DllPhotoSaverSecretBase	40	40	1712	0	0	0	0
+DllPhotoSaverSecretBase	41	41	1868	0	0	0	0
 DllPhotoViewer	48	48	1492	0	0	0	0
 DllPoke3Select	38	38	1288	0	0	0	0
 DllPokeList	86	86	3872	0	0	0	0
@@ -90,7 +90,7 @@ DllTestKawada	1	1	44	0	0	0	0
 DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
-DllTitle	148	148	4888	0	0	0	0
+DllTitle	149	149	4924	0	0	0	0
 DllTownmap	101	101	3988	0	0	0	0
 DllTradeDemo	12	12	536	0	0	0	0
 DllTradelist	45	45	1492	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	48	48	1732	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9481	9461	300644	0	20	0	0
+code.bin	9494	9474	302076	0	20	0	0
