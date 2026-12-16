@@ -28,13 +28,13 @@ public:
     u32 m_14;  // +0x14, 1 fn
     u8 m_18;  // +0x18, 1 fn
     u8 unk_19[0xb];
-    u32 m_24;  // +0x24, 3 fn
-    u32 m_28;  // +0x28, 2 fn
+    void * m_24;  // +0x24, 3 fn
+    void * m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 1 fn
     u8 unk_30[0x18];
     u32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 2 fn
+    void * m_50;  // +0x50, 2 fn
     u8 m_54;  // +0x54, 1 fn
     u8 m_55;  // +0x55, 1 fn
     u8 m_56;  // +0x56, 1 fn

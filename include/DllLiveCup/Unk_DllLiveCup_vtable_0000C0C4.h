@@ -33,7 +33,7 @@ public:
     u8 m_39;  // +0x39, 2 fn
     u8 unk_3A[0x12];
     u32 m_4c;  // +0x4c, 2 fn
-    u32 m_50;  // +0x50, 2 fn
+    void * m_50;  // +0x50, 2 fn
     void * m_54;  // +0x54, 3 fn
     void * m_58;  // +0x58, 3 fn
     Unk_DllLiveCup_vtable_0000C0C4_Poly *m_5c;  // +0x5c, 2 fn, slots called 0x4

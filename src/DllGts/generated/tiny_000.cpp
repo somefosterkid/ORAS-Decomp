@@ -82,7 +82,7 @@ void f_DllGts_00000EBC()
 //! DllGts:0x00000EC0 f_DllGts_00000EC0
 u32 f_DllGts_00000EC0(u8 *a0)
 {
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)a0 + 12)))((u32)a0);
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0)[3])((u8 *)a0);
     return v0;
 }
 
@@ -898,7 +898,7 @@ u32 f_DllGts_00016BFC(u8 *a0, u32 a1)
     if (a1 != 1) {
         return (u32)a0;
     }
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)a0 + 4)))((u32)a0);
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0)[1])((u8 *)a0);
     return v0;
 }
 

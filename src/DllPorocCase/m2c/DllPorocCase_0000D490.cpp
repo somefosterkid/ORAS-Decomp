@@ -14,7 +14,7 @@ extern "C" s32 sub_DllPorocCase_00000C74(...);
 
 extern "C" void sub_DllPorocCase_0000D490(Unk_DllPorocCase_vtable_00010C1C *arg0) {
     if (sub_DllPorocCase_000004D4() != 0) {
-        sub_DllPorocCase_000004E4(((s32)arg0->m_5c), sub_DllPorocCase_0000021C(arg0), 0);
-        sub_DllPorocCase_00000C74(((s32)arg0->m_5c), 0);
+        sub_DllPorocCase_000004E4(arg0->m_5c, sub_DllPorocCase_0000021C(arg0), 0);
+        sub_DllPorocCase_00000C74(arg0->m_5c, 0);
     }
 }

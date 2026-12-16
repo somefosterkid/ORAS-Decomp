@@ -22,7 +22,7 @@ public:
     u8 unk_20[0x240];
     u32 m_260;  // +0x260, 1 fn
     u8 unk_264[0x10];
-    u32 m_274;  // +0x274, 1 fn
+    void * m_274;  // +0x274, 1 fn
 };
 
 // 32-bit layout: at least 0x278 bytes (highest member seen); allocation sites disagree or are absent

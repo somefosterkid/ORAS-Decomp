@@ -13,7 +13,7 @@ public:
     Unk_main_vtable_005DDC80(u32 a1, u32 a2);  // ctor code.bin:00399880
     virtual ~Unk_main_vtable_005DDC80();  // slots 0,1
     u32 m_4;  // +0x4, 2 fn
-    u32 m_8;  // +0x8, 2 fn
+    void * m_8;  // +0x8, 2 fn
     u8 unk_C[0x130];
     u32 m_13c;  // +0x13c, 2 fn
 };

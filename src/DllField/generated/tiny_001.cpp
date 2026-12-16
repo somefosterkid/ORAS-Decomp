@@ -1326,9 +1326,9 @@ u32 f_DllField_00088F00(u32 a0, Unk_f_DllField_00088F00_Arg1 *a1)
     if (a0 >= 0x5A) {
         return 0;
     }
-    a1->m_0 = *(u32 *)((u8 *)((u32)data_DllField_000F1458 + ((a0 + (a0 << 2)) << 1)));
-    a1->m_4 = *(u32 *)((u8 *)((u32)data_DllField_000F1458 + ((a0 + (a0 << 2)) << 1)) + 4);
-    a1->m_8 = *(u16 *)((u8 *)((u32)data_DllField_000F1458 + ((a0 + (a0 << 2)) << 1)) + 8);
+    a1->m_0 = *(u32 *)((u8 *)((u8 *)data_DllField_000F1458 + ((a0 + (a0 << 2)) << 1)));
+    a1->m_4 = *(u32 *)((u8 *)((u8 *)data_DllField_000F1458 + ((a0 + (a0 << 2)) << 1)) + 4);
+    a1->m_8 = *(u16 *)((u8 *)((u8 *)data_DllField_000F1458 + ((a0 + (a0 << 2)) << 1)) + 8);
     return 1;
 }
 

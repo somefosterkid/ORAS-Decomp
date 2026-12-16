@@ -7,6 +7,6 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllSubScreenTutorial_000002D0(...);
 
 extern "C" void sub_DllSubScreenTutorial_00000F48(Unk_DllSubScreenTutorial_vtable_000022B0 *arg0) {
-    sub_DllSubScreenTutorial_000002D0(((s32)arg0->m_5c), ((s32)arg0->m_58), 0);
-    sub_DllSubScreenTutorial_000002D0(((s32)arg0->m_5c), ((s32)arg0->m_58), 1);
+    sub_DllSubScreenTutorial_000002D0(arg0->m_5c, arg0->m_58, 0);
+    sub_DllSubScreenTutorial_000002D0(arg0->m_5c, arg0->m_58, 1);
 }

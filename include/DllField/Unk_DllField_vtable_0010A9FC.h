@@ -40,7 +40,7 @@ public:
     u32 m_57c;  // +0x57c, 1 fn
     u32 m_580;  // +0x580, 1 fn
     u8 unk_584[0x4];
-    u32 m_588;  // +0x588, 2 fn
+    void * m_588;  // +0x588, 2 fn
     u8 unk_58C[0x4];
     Unk_DllField_vtable_0010A9FC_Poly *m_590;  // +0x590, 1 fn, slots called 0x4
     u8 unk_594[0x38];

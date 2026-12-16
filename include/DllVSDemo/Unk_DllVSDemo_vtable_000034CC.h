@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLVSDEMO_VTABLE_000034CC_H
 
 #include "types.h"
+#include "DllVSDemo/Unk_DllVSDemo_vtable_00003560.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllVSDemo_vtable_000034CC_Poly {
@@ -13,20 +14,17 @@ struct Unk_DllVSDemo_vtable_000034CC_Poly {
 
 // module DllVSDemo; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_DllVSDemo_vtable_000034CC {
+class Unk_DllVSDemo_vtable_000034CC : public Unk_DllVSDemo_vtable_00003560 {
 public:
     Unk_DllVSDemo_vtable_000034CC();  // ctor DllVSDemo:00002974
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual ~Unk_DllVSDemo_vtable_000034CC();  // slots 0,1
+    virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x10];
-    u32 m_14;  // +0x14, 2 fn
     u8 unk_18[0x8];
     u32 m_20;  // +0x20, 2 fn
     Unk_DllVSDemo_vtable_000034CC_Poly *m_24;  // +0x24, 4 fn, slots called 0x8

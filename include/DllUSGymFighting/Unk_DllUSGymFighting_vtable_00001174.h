@@ -79,7 +79,7 @@ public:
     virtual void vf13();  // slot 13
     u32 m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 5 fn
-    u32 m_c;  // +0xc, 3 fn
+    void * m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 3 fn
     u8 unk_14[0x10c];
     Unk_DllUSGymFighting_vtable_00001174_Poly *m_120;  // +0x120, 1 fn, slots called 0xcc

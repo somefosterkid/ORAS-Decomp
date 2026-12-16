@@ -29,16 +29,16 @@ public:
     u32 m_98;  // +0x98, 1 fn
     u8 unk_9C[0x4];
     void * m_a0;  // +0xa0, 1 fn
-    u32 m_a4;  // +0xa4, 1 fn
-    u32 m_a8;  // +0xa8, 1 fn
-    u32 m_ac;  // +0xac, 1 fn
+    void * m_a4;  // +0xa4, 1 fn
+    void * m_a8;  // +0xa8, 1 fn
+    void * m_ac;  // +0xac, 1 fn
     u32 m_b0;  // +0xb0, 1 fn
-    u32 m_b4;  // +0xb4, 1 fn
+    void * m_b4;  // +0xb4, 1 fn
     u32 m_b8;  // +0xb8, 1 fn
-    u32 m_bc;  // +0xbc, 1 fn
-    u32 m_c0;  // +0xc0, 1 fn
-    u32 m_c4;  // +0xc4, 1 fn
-    u32 m_c8;  // +0xc8, 1 fn
+    void * m_bc;  // +0xbc, 1 fn
+    void * m_c0;  // +0xc0, 1 fn
+    void * m_c4;  // +0xc4, 1 fn
+    void * m_c8;  // +0xc8, 1 fn
 };
 
 // 32-bit layout: at least 0xcc bytes (highest member seen); allocation sites disagree or are absent

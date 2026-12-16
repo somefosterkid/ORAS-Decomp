@@ -46,7 +46,7 @@ public:
     u16 m_d4;  // +0xd4, 2 fn
     u8 m_d6;  // +0xd6, 2 fn
     u8 unk_D7[0x1];
-    u32 m_d8;  // +0xd8, 6 fn
+    void * m_d8;  // +0xd8, 6 fn
     u32 m_dc;  // +0xdc, 2 fn
     Unk_DllBattle_vtable_000E5B5C_Poly *m_e0;  // +0xe0, 5 fn, slots called 0x4
     u32 m_e4;  // +0xe4, 3 fn

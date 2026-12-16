@@ -19,7 +19,7 @@ public:
     u8 m_29;  // +0x29, 1 fn
     u8 unk_2A[0x2];
     void * m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 2 fn
+    void * m_30;  // +0x30, 2 fn
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn

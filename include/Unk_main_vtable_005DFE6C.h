@@ -15,11 +15,11 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x24];
-    u32 m_28;  // +0x28, 1 fn
+    void * m_28;  // +0x28, 1 fn
     u8 m_2c;  // +0x2c, 1 fn
     u8 unk_2D[0x3];
     u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 3 fn
+    void * m_34;  // +0x34, 3 fn
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
     u8 unk_40[0x28];

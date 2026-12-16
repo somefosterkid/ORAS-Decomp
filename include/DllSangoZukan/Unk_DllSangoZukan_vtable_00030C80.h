@@ -39,9 +39,9 @@ public:
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
+    void * m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 1 fn
+    void * m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 2 fn
     u32 m_40;  // +0x40, 1 fn
     void * m_44;  // +0x44, 1 fn
@@ -59,21 +59,21 @@ public:
     u32 m_204;  // +0x204, 1 fn
     u32 m_208;  // +0x208, 1 fn
     u8 unk_20C[0x10];
-    u32 m_21c;  // +0x21c, 1 fn
-    u32 m_220;  // +0x220, 1 fn
+    void * m_21c;  // +0x21c, 1 fn
+    void * m_220;  // +0x220, 1 fn
     u8 unk_224[0x60];
-    u32 m_284;  // +0x284, 1 fn
+    void * m_284;  // +0x284, 1 fn
     u8 unk_288[0x3b4];
-    u32 m_63c;  // +0x63c, 1 fn
-    u32 m_640;  // +0x640, 1 fn
+    void * m_63c;  // +0x63c, 1 fn
+    void * m_640;  // +0x640, 1 fn
     u8 unk_644[0x24];
     u32 m_668;  // +0x668, 1 fn
     u8 unk_66C[0x40];
     void * m_6ac;  // +0x6ac, 1 fn
     u8 unk_6B0[0x744];
-    u32 m_df4;  // +0xdf4, 1 fn
+    void * m_df4;  // +0xdf4, 1 fn
     u8 unk_DF8[0xba8];
-    u32 m_19a0;  // +0x19a0, 1 fn
+    void * m_19a0;  // +0x19a0, 1 fn
 };
 
 // 32-bit layout: at least 0x19a4 bytes (highest member seen); allocation sites disagree or are absent

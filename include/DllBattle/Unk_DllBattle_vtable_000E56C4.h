@@ -165,7 +165,7 @@ public:
     u32 m_a8;  // +0xa8, 2 fn
     u8 m_ac;  // +0xac, 3 fn
     u8 unk_AD[0x3];
-    u32 m_b0;  // +0xb0, 1 fn
+    void * m_b0;  // +0xb0, 1 fn
     u32 m_b4;  // +0xb4, 1 fn
     u8 m_b8;  // +0xb8, 1 fn
     u8 unk_B9[0x3];

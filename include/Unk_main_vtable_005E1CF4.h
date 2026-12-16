@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005E1CF4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005E1BF4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005E1CF4_Poly {
@@ -11,26 +12,17 @@ struct Unk_main_vtable_005E1CF4_Poly {
 };
 
 // module code.bin; vtable of 8 slots
-class Unk_main_vtable_005E1CF4 {
+class Unk_main_vtable_005E1CF4 : public Unk_main_vtable_005E1BF4 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
+    virtual ~Unk_main_vtable_005E1CF4();  // slots 0,1
+    virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u32 m_4;  // +0x4, 2 fn
-    u32 m_8;  // +0x8, 3 fn
-    u32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 2 fn
-    u32 m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u8 m_20;  // +0x20, 1 fn
     u8 unk_21[0x3];
-    u32 m_24;  // +0x24, 1 fn
+    void * m_24;  // +0x24, 1 fn
     Unk_main_vtable_005E1CF4_Poly *m_28;  // +0x28, 1 fn, slots called 0x4
     u8 unk_2C[0x13ec];
     u32 m_1418;  // +0x1418, 1 fn

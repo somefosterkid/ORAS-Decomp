@@ -35,8 +35,8 @@ public:
     Unk_main_vtable_005DD8CC_Poly *m_30;  // +0x30, 1 fn, slots called 0x8
     Unk_main_vtable_005DD8CC_Poly *m_34;  // +0x34, 1 fn, slots called 0x8
     u8 unk_38[0x68];
-    u32 m_a0;  // +0xa0, 2 fn
-    u32 m_a4;  // +0xa4, 2 fn
+    void * m_a0;  // +0xa0, 2 fn
+    void * m_a4;  // +0xa4, 2 fn
 };
 
 // 32-bit layout: at least 0xa8 bytes (highest member seen); allocation sites disagree or are absent

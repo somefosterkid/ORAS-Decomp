@@ -16,7 +16,7 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     Unk_DllPokeListVtable_00012BE4_Poly *m_4;  // +0x4, 1 fn, slots called 0x4
-    u32 m_8;  // +0x8, 1 fn
+    void * m_8;  // +0x8, 1 fn
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

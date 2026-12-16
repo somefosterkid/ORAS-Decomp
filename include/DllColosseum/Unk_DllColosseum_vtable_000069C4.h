@@ -37,7 +37,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 3 fn
+    void * m_5c;  // +0x5c, 3 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -48,7 +48,7 @@ public:
     Unk_DllColosseum_vtable_000069C4_Poly *m_80;  // +0x80, 2 fn, slots called 0x4
     Unk_DllColosseum_vtable_000069C4_Poly *m_84;  // +0x84, 2 fn, slots called 0x4
     Unk_DllColosseum_vtable_000069C4_Poly *m_88;  // +0x88, 2 fn, slots called 0x4
-    u32 m_8c;  // +0x8c, 1 fn
+    void * m_8c;  // +0x8c, 1 fn
     u8 unk_90[0x10];
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];

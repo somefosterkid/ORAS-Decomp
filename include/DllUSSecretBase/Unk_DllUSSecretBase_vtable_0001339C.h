@@ -48,7 +48,7 @@ public:
     void * m_14;  // +0x14, 3 fn
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_18;  // +0x18, 2 fn, slots called 0x4
     Unk_DllUSSecretBase_vtable_000123C4 *m_1c;  // +0x1c, 3 fn, slots called 0x4
-    u32 m_20;  // +0x20, 2 fn
+    void * m_20;  // +0x20, 2 fn
     u8 unk_24[0x4];
     void * m_28;  // +0x28, 2 fn
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_2c;  // +0x2c, 5 fn, slots called 0x4
@@ -56,7 +56,7 @@ public:
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_34;  // +0x34, 3 fn, slots called 0x4
     void * m_38;  // +0x38, 5 fn
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_3c;  // +0x3c, 2 fn, slots called 0x34
-    u32 m_40;  // +0x40, 2 fn
+    void * m_40;  // +0x40, 2 fn
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_44;  // +0x44, 2 fn, slots called 0x4
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
     Unk_DllUSSecretBase_vtable_0001339C_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
@@ -71,7 +71,7 @@ public:
     u32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
     u8 unk_78[0x144];
-    u32 m_1bc;  // +0x1bc, 2 fn
+    void * m_1bc;  // +0x1bc, 2 fn
     void * m_1c0;  // +0x1c0, 3 fn
     void * m_1c4;  // +0x1c4, 5 fn
 };

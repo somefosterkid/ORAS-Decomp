@@ -32,7 +32,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 1 fn
+    void * m_4;  // +0x4, 1 fn
     u8 unk_8[0x8];
     u32 m_10;  // +0x10, 1 fn
     Unk_DllField_vtable_0010704C_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
@@ -45,7 +45,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 4 fn
+    void * m_5c;  // +0x5c, 4 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn

@@ -37,7 +37,7 @@ public:
     u8 unk_49[0x1];
     u8 m_4a;  // +0x4a, 1 fn
     u8 unk_4B[0xd];
-    u32 m_58;  // +0x58, 2 fn
+    void * m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 3 fn
     u8 unk_64[0x4];

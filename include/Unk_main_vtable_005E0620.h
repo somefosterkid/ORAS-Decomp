@@ -38,7 +38,7 @@ public:
     Unk_main_vtable_005E0620_Poly *m_7c0;  // +0x7c0, 1 fn, slots called 0x4
     u32 m_7c4;  // +0x7c4, 1 fn
     u32 m_7c8;  // +0x7c8, 1 fn
-    u32 m_7cc;  // +0x7cc, 1 fn
+    void * m_7cc;  // +0x7cc, 1 fn
     u8 unk_7D0[0x6];
     u8 m_7d6;  // +0x7d6, 1 fn
     u8 m_7d7;  // +0x7d7, 1 fn

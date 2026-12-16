@@ -39,7 +39,7 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     u8 unk_4[0x10];
-    u32 m_14;  // +0x14, 2 fn
+    void * m_14;  // +0x14, 2 fn
     u8 unk_18[0x8];
     Unk_DllReportVtable_00004270_Poly *m_20;  // +0x20, 5 fn, slots called 0x40
 };

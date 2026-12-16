@@ -17,12 +17,12 @@ public:
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x10];
     void * m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
+    void * m_1c;  // +0x1c, 1 fn
     u8 m_20;  // +0x20, 1 fn
     u8 unk_21[0xf];
     u32 m_30;  // +0x30, 1 fn
     u8 unk_34[0x4];
-    u32 m_38;  // +0x38, 1 fn
+    void * m_38;  // +0x38, 1 fn
     u8 unk_3C[0xc];
     u32 m_48;  // +0x48, 2 fn
     u32 m_4c;  // +0x4c, 1 fn

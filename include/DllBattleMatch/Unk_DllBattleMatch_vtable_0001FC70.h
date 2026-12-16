@@ -39,7 +39,7 @@ public:
     u8 unk_4B[0x9];
     u32 m_54;  // +0x54, 2 fn
     u32 m_58;  // +0x58, 2 fn
-    u32 m_5c;  // +0x5c, 2 fn
+    void * m_5c;  // +0x5c, 2 fn
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 3 fn
     u8 m_68;  // +0x68, 2 fn

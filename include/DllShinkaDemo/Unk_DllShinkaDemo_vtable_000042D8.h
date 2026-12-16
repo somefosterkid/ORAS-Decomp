@@ -27,7 +27,7 @@ public:
     Unk_main_vtable_005DDA20 *m_20;  // +0x20, 1 fn, slots called 0x4
     Unk_DllSequence_vtable_00019558 *m_24;  // +0x24, 1 fn, slots called 0x4
     u8 unk_28[0x10];
-    u32 m_38;  // +0x38, 1 fn
+    void * m_38;  // +0x38, 1 fn
     u8 unk_3C[0xc];
     Unk_DllShinkaDemo_vtable_000042D8_Poly *m_48;  // +0x48, 1 fn, slots called 0x4
     Unk_DllShinkaDemo_vtable_000042D8_Poly *m_4c;  // +0x4c, 1 fn, slots called 0x4
@@ -36,7 +36,7 @@ public:
     Unk_DllShinkaDemo_vtable_000042D8_Poly *m_6c;  // +0x6c, 1 fn, slots called 0x4
     Unk_DllShinkaDemo_vtable_000042D8_Poly *m_70;  // +0x70, 1 fn, slots called 0x4
     Unk_DllShinkaDemo_vtable_000042D8_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
-    u32 m_78;  // +0x78, 1 fn
+    void * m_78;  // +0x78, 1 fn
 };
 
 // 32-bit layout: at least 0x7c bytes (highest member seen); allocation sites disagree or are absent

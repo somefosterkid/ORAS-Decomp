@@ -51,7 +51,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 4 fn
+    void * m_5c;  // +0x5c, 4 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -81,7 +81,7 @@ public:
     u8 unk_200[0x4];
     Unk_DllSecretBaseQR_vtable_00005558_Poly *m_204;  // +0x204, 1 fn, slots called 0x4
     u32 m_208;  // +0x208, 2 fn
-    u32 m_20c;  // +0x20c, 2 fn
+    void * m_20c;  // +0x20c, 2 fn
     u32 m_210;  // +0x210, 1 fn
     Unk_DllSecretBaseQR_vtable_00005558_Poly *m_214;  // +0x214, 2 fn, slots called 0x4
 };

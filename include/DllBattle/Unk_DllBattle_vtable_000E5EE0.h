@@ -32,7 +32,7 @@ public:
     u8 m_e0;  // +0xe0, 2 fn
     u8 unk_E1[0x3];
     u32 m_e4;  // +0xe4, 1 fn
-    u32 m_e8;  // +0xe8, 6 fn
+    void * m_e8;  // +0xe8, 6 fn
     u32 m_ec;  // +0xec, 2 fn
     Unk_DllBattle_vtable_000E5EE0_Poly *m_f0;  // +0xf0, 4 fn, slots called 0x4
     u32 m_f4;  // +0xf4, 3 fn

@@ -7,6 +7,6 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllDialogCommon_00000220(...);
 
 extern "C" void sub_DllDialogCommon_000008D0(Unk_DllDialogCommon_vtable_00001248 *arg0) {
-    sub_DllDialogCommon_00000220(((s32)arg0->m_5c), ((s32)arg0->m_58), 0);
-    sub_DllDialogCommon_00000220(((s32)arg0->m_5c), ((s32)arg0->m_58), 1);
+    sub_DllDialogCommon_00000220(arg0->m_5c, arg0->m_58, 0);
+    sub_DllDialogCommon_00000220(arg0->m_5c, arg0->m_58, 1);
 }

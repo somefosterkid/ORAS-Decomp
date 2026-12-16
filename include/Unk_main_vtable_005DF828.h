@@ -3,13 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF828_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DF900.h"
 
 
 // module code.bin; vtable of 6 slots
-class Unk_main_vtable_005DF828 {
+class Unk_main_vtable_005DF828 : public Unk_main_vtable_005DF900 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DF828();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

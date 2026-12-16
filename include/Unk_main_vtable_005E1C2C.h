@@ -13,7 +13,7 @@ public:
     u8 m_4;  // +0x4, 2 fn
     s8 m_5;  // +0x5, 2 fn
     u8 unk_6[0x2];
-    u32 m_8;  // +0x8, 2 fn
+    void * m_8;  // +0x8, 2 fn
     void * m_c;  // +0xc, 2 fn
     void * m_10;  // +0x10, 2 fn
 };

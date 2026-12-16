@@ -43,7 +43,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 2 fn
+    void * m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -55,7 +55,7 @@ public:
     u8 unk_8D[0x3];
     Unk_DllGts_vtable_00020548_Poly *m_90;  // +0x90, 2 fn, slots called 0x8
     u8 unk_94[0x4];
-    u32 m_98;  // +0x98, 2 fn
+    void * m_98;  // +0x98, 2 fn
     Unk_DllGts_vtable_00020548_Poly *m_9c;  // +0x9c, 4 fn, slots called 0x4
     u8 unk_A0[0x15];
     u8 m_b5;  // +0xb5, 1 fn

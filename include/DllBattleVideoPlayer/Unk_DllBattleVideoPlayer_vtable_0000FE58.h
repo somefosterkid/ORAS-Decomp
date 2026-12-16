@@ -3,13 +3,13 @@
 #define INCLUDE_UNK_DLLBATTLEVIDEOPLAYER_VTABLE_0000FE58_H
 
 #include "types.h"
+#include "DllBattleVideoPlayer/Unk_DllBattleVideoPlayer_vtable_0000FE68.h"
 
 
 // module DllBattleVideoPlayer; vtable of 2 slots
-class Unk_DllBattleVideoPlayer_vtable_0000FE58 {
+class Unk_DllBattleVideoPlayer_vtable_0000FE58 : public Unk_DllBattleVideoPlayer_vtable_0000FE68 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllBattleVideoPlayer_vtable_0000FE58();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

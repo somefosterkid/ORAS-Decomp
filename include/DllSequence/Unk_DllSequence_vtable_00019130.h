@@ -38,7 +38,7 @@ public:
     u8 unk_32[0x2];
     Unk_DllSequence_vtable_00019130_Poly *m_34;  // +0x34, 2 fn, slots called 0x4
     Unk_DllSequence_vtable_00019130_Poly *m_38;  // +0x38, 5 fn, slots called 0x4
-    u32 m_3c;  // +0x3c, 2 fn
+    void * m_3c;  // +0x3c, 2 fn
 };
 
 // 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent

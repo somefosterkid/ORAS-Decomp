@@ -18,13 +18,13 @@ public:
     Unk_main_vtable_005DA56C();  // ctor code.bin:00296E5C code.bin:00296F58 code.bin:0029E8D4 code.bin:0029E91C code.bin:0029E95C
     virtual ~Unk_main_vtable_005DA56C();  // slots 0,1
     u8 unk_4[0x18];
-    u32 m_1c;  // +0x1c, 3 fn
+    void * m_1c;  // +0x1c, 3 fn
     u8 unk_20[0x48];
     u32 m_68;  // +0x68, 1 fn
     u8 unk_6C[0x8];
     Unk_main_vtable_005DA56C_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
     u8 unk_78[0xd4];
-    u32 m_14c;  // +0x14c, 1 fn
+    void * m_14c;  // +0x14c, 1 fn
     u8 unk_150[0x18];
 };
 

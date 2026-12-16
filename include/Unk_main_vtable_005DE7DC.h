@@ -18,12 +18,12 @@ class Unk_main_vtable_005DE7DC {
 public:
     Unk_main_vtable_005DE7DC(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:003B0208
     virtual ~Unk_main_vtable_005DE7DC();  // slots 0,1
-    u32 m_4;  // +0x4, 3 fn
+    void * m_4;  // +0x4, 3 fn
     Unk_main_vtable_005DE7DC_Poly *m_8;  // +0x8, 3 fn, slots called 0xc
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 3 fn
-    u32 m_18;  // +0x18, 3 fn
+    void * m_14;  // +0x14, 3 fn
+    void * m_18;  // +0x18, 3 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
     u32 m_20;  // +0x20, 1 fn

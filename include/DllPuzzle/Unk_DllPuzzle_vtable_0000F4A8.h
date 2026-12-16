@@ -26,7 +26,7 @@ public:
     virtual void vf7();  // slot 7
     void * m_4;  // +0x4, 7 fn
     u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    void * m_c;  // +0xc, 1 fn
     u8 unk_10[0xc];
     u32 m_1c;  // +0x1c, 1 fn
     s8 m_20;  // +0x20, 1 fn
