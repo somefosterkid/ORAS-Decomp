@@ -22,10 +22,15 @@ public:
     void *m_00;
     u8 unk_04[4];
     u32 m_08;
-    u8 unk_0C[0x10];
+    u8 unk_0C[4];
+    s32 m_10;  // state index
+    u8 unk_14[8];
     Unk_DllEggDemoPair *m_1C;
     u8 m_20[4];  // sub-object start (passed by address)
     void *m_24;  // heap
+
+    typedef s32 (Unk_DllEggDemoCtx::*State)();
+    s32 Run();
 };
 
 #endif
