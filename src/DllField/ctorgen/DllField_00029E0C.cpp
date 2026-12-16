@@ -1,3 +1,5 @@
+//@flags: fpreg
+//! DllField:0x00029DE4 Unk_DllField_vtable_001076AC::~Unk_DllField_vtable_001076AC@D0
 //! DllField:0x00029E0C _ZN28Unk_DllField_vtable_001076ACD1Ev
 #include "types.h"
 #include "proto/sub_DllField_000019B0.h"
