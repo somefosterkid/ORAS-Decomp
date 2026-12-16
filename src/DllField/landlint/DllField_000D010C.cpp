@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllField:0x000D010C sub_DllField_000D010C
 #include "types.h"
+#include "DllField/sub_DllField_00003AF8.h"
 #include "DllField/Unk_sub_DllField_000D010C_Arg0_1C_60_1C.h"
 #include "DllField/Unk_sub_DllField_000D010C_Arg0_1C_60.h"
 #include "DllField/Unk_sub_DllField_000D010C_Arg0_1C.h"
@@ -10,7 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllField_00003AF8(...);
 extern "C" s32 sub_DllField_0006C308(...);
 extern "C" s32 sub_DllField_0006C9AC(...);
 extern "C" s32 sub_DllField_000B2F48(...);
