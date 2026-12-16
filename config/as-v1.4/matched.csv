@@ -3873,6 +3873,7 @@ where,symbol,source,key
 0x00375A50,sub_main_00375A50,src/main/autoport/main_00375A50.cpp,ec9915359dafd0eb
 0x00375A8C,_ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv,src/main/gfl/grp/g3d/H3dCommand.cpp,8f7a68a3063e8388
 0x00375B58,sub_00375B58,src/main/generated/tiny_002.cpp,5783669bbbe03149
+0x00376424,sub_00376424,src/main/CmdRun.cpp,700d19694e81e57d
 0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,6962746fe0a10379
 0x00376890,sub_00376890,src/main/generated/tiny_002.cpp,8e60e9760900056e
 0x00376894,sub_00376894,src/main/generated/tiny_002.cpp,3f4420c43ec4b407
