@@ -9860,6 +9860,7 @@ DllBattle:0x0001D9EC,f_DllBattle_0001D9EC,src/DllBattle/generated/tiny_000.cpp,6
 DllBattle:0x0001DCF0,f_DllBattle_0001DCF0,src/DllBattle/unsorted/f_DllBattle_0001DCF0.cpp,2a8d03def7617177
 DllBattle:0x0001DCFC,forward37,src/DllBattle/BtlLeafMisc.cpp,3cface91bd7e3e5c
 DllBattle:0x0001DD38,f_DllBattle_0001DD38,src/DllBattle/generated/tiny_000.cpp,3aefcc4768aad86f
+DllBattle:0x0001E340,Unk_BattleActCtx::checkAction,src/DllBattle/BattleActCheck.cpp,c693b1983bde8c57
 DllBattle:0x0001E530,push,src/DllBattle/BtlLeafMisc.cpp,1669c5b34127eba4
 DllBattle:0x0001E624,f_DllBattle_0001E624,src/DllBattle/unsorted/f_DllBattle_0001E624.cpp,6009c462e1285066
 DllBattle:0x0001F09C,pick,src/DllBattle/BtlLeafMisc.cpp,9ea2ec12a174843f
