@@ -11,8 +11,8 @@ struct Btl_CmdRecord {
         struct { u8 m_04; u8 m_05; u8 m_06; u8 m_07; u8 m_08; u8 m_09[3]; u8 m_0c; };
         struct { u16 m_04w; u8 m_06b; u8 m_07b; u8 m_08b[3]; u8 m_0b; };
         Unk_00051210 m_04sub;
+        u8 m_04pad[0x10];
     };
-    u8 m_0d[7];
     s32 m_14;
     s32 m_18;
 };
