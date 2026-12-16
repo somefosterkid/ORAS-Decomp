@@ -6,15 +6,13 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPorocCase_vtable_00010CB8_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllPorocCase_vtable_00010CB8_Poly();
 };
 
 // module DllPorocCase; vtable of 2 slots
 class Unk_DllPorocCase_vtable_00010CB8 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllPorocCase_vtable_00010CB8();  // slots 0,1
     u32 m_4;  // +0x4, 2 fn
     Unk_DllPorocCase_vtable_00010CB8_Poly *m_8;  // +0x8, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010CB8_Poly *m_c;  // +0xc, 2 fn, slots called 0x4

@@ -5,6 +5,7 @@ _Z28Unk_main_vtable_005DC668D1EvPv = code.bin:0x003339F4
 _ZN24Unk_main_vtable_005DC7043vf2Ev = code.bin:0x0033472C
 _ZN31Unk_main_vtable_005DC4B4_MemberD1Ev = code.bin:0x00336240
 _ZN24Unk_main_vtable_005DD2F812sub_0033DE28Ev = code.bin:0x0033DE28
+_ZN27Unk_main_005DCAFC_BaseClassD1Ev = code.bin:0x00339D2C
 _ZN23Unk_DllBattleMatch_Base7CleanupEv = code.bin:0x0033E088
 _ZN23Unk_DllBattleMatch_BaseD1Ev = code.bin:0x0033E2D8
 sub_0033E970 = code.bin:0x0033E970

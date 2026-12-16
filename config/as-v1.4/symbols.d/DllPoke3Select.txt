@@ -1,0 +1,2 @@
+# DllPoke3Select: names for match.py (tools/g6/symbols.py add)
+_ZN22Unk_DllPoke3SelectItemD1Ev = DllPoke3Select:0x00000664
