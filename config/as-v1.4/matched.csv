@@ -3253,6 +3253,7 @@ where,symbol,source,key
 0x0033F23C,sub_main_0033F23C,src/main/landlint/main_0033F23C.cpp,ee30d0834883159c
 0x0033F278,sub_0033F278,src/main/unsorted/sub_0033F278.cpp,5671d40dd9227eb4
 0x0033F280,sub_main_0033F280,src/main/landlint/main_0033F280.cpp,723935f2b85798a0
+0x0033F7CC,sub_main_0033F7CC,src/main/autoport/main_0033F7CC.cpp,75a0567a05f0dc50
 0x0034042C,_ZN24Unk_main_vtable_005DCDCCD0Ev,src/main/Unk_main_vtable_005DCDCC.cpp,c8ed94e38da2f702
 0x00340470,_ZN24Unk_main_vtable_005DCDCCD1Ev,src/main/Unk_main_vtable_005DCDCC.cpp,85a0f0dfd9a290d8
 0x003404B4,sub_003404B4,src/main/generated/tiny_002.cpp,6ee5c0fd01832643
