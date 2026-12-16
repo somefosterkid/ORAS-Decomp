@@ -529,6 +529,7 @@ where,symbol,source,key
 0x00176A70,sub_main_00176A70,src/main/autoport/main_00176AE8.cpp,21a561950019772d
 0x00176CF0,sub_00176CF0,src/main/generated/tiny_000.cpp,7087b7ccba7ff855
 0x001771EC,sub_001771EC,src/main/generated/tiny_000.cpp,aa6bc76de2c1169e
+0x00177208,sub_main_00177208,src/main/autoport/main_00177208.cpp,9ba38e123e1103c7
 0x0017727C,sub_0017727C,src/main/generated/tiny_000.cpp,44e58e26ea74b67f
 0x001776D0,sub_001776D0,src/main/generated/tiny_000.cpp,34e037ad7b424f5c
 0x001778F4,sub_main_001778F4,src/main/autoport/main_00177974.cpp,209e828b15ff2a03
