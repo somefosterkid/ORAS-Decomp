@@ -3480,6 +3480,7 @@ where,symbol,source,key
 0x00399A00,_ZN24Unk_main_vtable_005E118C9GetEntryAEi,src/main/unsorted/Unk_main_vtable_005E118C.cpp,cec89f728bf898f0
 0x00399A38,_ZN24Unk_main_vtable_005E118C9GetEntryBEi,src/main/unsorted/Unk_main_vtable_005E118C.cpp,611870ba64f9f619
 0x00399B88,_ZNK3gfl3grp3g3d8H3dModel18GetTevCombineAlphaEjj,src/main/gfl/grp/g3d/H3dModel.cpp,cbbabb2fe58d0554
+0x0039AE98,Unk_main_vtable_005E118C::vf5,src/main/unsorted/Unk_main_vtable_005E118C_slots.cpp,0bdb688490bad426
 0x0039B580,_ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,36aca6d0d155d6d0
 0x0039BB44,24Unk_main_vtable_005DDFFCD0Ev,src/main/fpreg/Unk_main_vtable_005DDFFC.cpp,67881080808d22da
 0x0039BB80,_ZN24Unk_main_vtable_005DDFFCD1Ev,src/main/fpreg/Unk_main_vtable_005DDFFC.cpp,424319c8ead822da
@@ -6587,6 +6588,7 @@ where,symbol,source,key
 0x004CCF50,sub_main_004CCF50,src/main/autoport/main_004CCD4C.cpp,ca6fe349cf84541c
 0x004CCFD8,sub_main_004CCFD8,src/main/autoport/main_004CCDD4.cpp,fd07a00d506f7ead
 0x004CCFF0,sub_004CCFF0,src/main/generated/tiny_005.cpp,19f39bc18a52e93c
+0x004CD070,Unk_main_vtable_005E118C::vf15,src/main/unsorted/Unk_main_vtable_005E118C_slots.cpp,6593f939a36705fa
 0x004CD168,sub_main_004CD168,src/main/autoport/main_004CCF64.cpp,6532e2fff32492db
 0x004CD1B8,sub_004CD1B8,src/main/generated/tiny_005.cpp,69d4cd450cf2369f
 0x004CD258,sub_main_004CD258,src/main/autoport/main_004CD054.cpp,703b57aafa899a4d
@@ -15194,6 +15196,7 @@ DllPokeList:0x0000627C,sub_DllPokeList_0000627C,src/DllPokeList/autoport/DllPoke
 DllPokeList:0x000066A4,f_DllPokeList_000066A4,src/DllPokeList/generated/tiny_000.cpp,6510458105669756
 DllPokeList:0x00007E5C,f_DllPokeList_00007E5C,src/DllPokeList/generated/tiny_000.cpp,c5c47aad84cacc27
 DllPokeList:0x00008F98,f_DllPokeList_00008F98,src/DllPokeList/generated/tiny_000.cpp,0a4bc8469635ce48
+DllPokeList:0x00008FA0,Unk_DllPokeListVtable_00012994::~Unk_DllPokeListVtable_00012994@D1,src/DllPokeList/PokeListDtor.cpp,b2fdeabf67914f08
 DllPokeList:0x0000BFF4,f_DllPokeList_0000BFF4,src/DllPokeList/generated/family_000.cpp,dca25e7c83f08313
 DllPokeList:0x0000C004,f_DllPokeList_0000C004,src/DllPokeList/generated/tiny_000.cpp,4ab4bbf7d039f72d
 DllPokeList:0x0000C5B8,f_DllPokeList_0000C5B8,src/DllPokeList/generated/family_000.cpp,c46284a864e66618
