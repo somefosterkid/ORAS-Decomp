@@ -13,7 +13,12 @@ class Unk_DllFieldEventEntranceIn_vtable_000028E0 : public Unk_DllFieldEventEntr
 public:
     Unk_DllFieldEventEntranceIn_vtable_000028E0();  // ctor DllFieldEventEntranceIn:000005D8
     virtual ~Unk_DllFieldEventEntranceIn_vtable_000028E0();  // slots 0,1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
     u8 unk_41[0x13];
     u32 m_54;  // +0x54, 1 fn
     u16 m_58;  // +0x58, 1 fn

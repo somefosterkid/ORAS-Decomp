@@ -4,7 +4,6 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005DAC48;
 
 // module code.bin; vtable of 2 slots
 // RTTI: (long name, see classgraph.json)
@@ -12,7 +11,7 @@ class Unk_main_vtable_005DAC48;
 class Unk_main_vtable_005D961C {
 public:
     Unk_main_vtable_005D961C();  // ctor code.bin:001D8D4C code.bin:0022E79C code.bin:00244A40 code.bin:00265B18 code.bin:00273328 code.bin:002AB964 code.bin:00427DD8 code.bin:00428660 code.bin:0053ADD0 code.bin:0053AE50
-    Unk_main_vtable_005D961C(u32 a1, Unk_main_vtable_005DAC48 *a2);  // ctor code.bin:0028D254
+    Unk_main_vtable_005D961C(u32 a1, u32 a2);  // ctor code.bin:0028D254
     virtual ~Unk_main_vtable_005D961C();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 2 fn

@@ -5,7 +5,6 @@
 #include "types.h"
 #include "Unk_main_vtable_005DAC48.h"
 
-class Unk_main_vtable_005D79E8;
 
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005D52E4 at +0x0 (its constructor is called on this before the vptr store)
@@ -16,8 +15,7 @@ class Unk_main_vtable_005DA780 {
 public:
     Unk_main_vtable_005DA780();  // ctor code.bin:0023B668 code.bin:00248ACC code.bin:002A115C code.bin:002A119C code.bin:002A1214 code.bin:002AA208 code.bin:00572664
     Unk_main_vtable_005DA780(u32 a1);  // ctor code.bin:00219AE0 code.bin:00239270
-    Unk_main_vtable_005DA780(u32 a1, Unk_main_vtable_005D79E8 *a2);  // ctor code.bin:002392DC
-    Unk_main_vtable_005DA780(u32 a1, u32 a2);  // ctor code.bin:00248E80
+    Unk_main_vtable_005DA780(u32 a1, u32 a2);  // ctor code.bin:002392DC code.bin:00248E80
     virtual ~Unk_main_vtable_005DA780();  // slots 0,1
     Unk_main_vtable_005DAC48 *m_4;  // +0x4, 7 fn
     u32 m_8;  // +0x8, 6 fn

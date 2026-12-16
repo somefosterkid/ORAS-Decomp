@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005D66D0;
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::UdsMessage
@@ -11,7 +12,7 @@
 class Unk_main_vtable_005DAE24 {
 public:
     Unk_main_vtable_005DAE24();  // ctor code.bin:002BAF7C
-    Unk_main_vtable_005DAE24(u32 a1, u32 a2);  // ctor code.bin:002BAF30
+    Unk_main_vtable_005DAE24(u32 a1, Unk_main_vtable_005D66D0 *a2);  // ctor code.bin:002BAF30
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x5dc];

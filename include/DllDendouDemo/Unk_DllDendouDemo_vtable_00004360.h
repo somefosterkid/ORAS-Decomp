@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005E1930;
+class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllDendouDemo_vtable_00004360_Poly {
     virtual void vf0();
@@ -32,7 +32,7 @@ struct Unk_DllDendouDemo_vtable_00004360_Poly {
 // RTTI: ...::PokeModel
 class Unk_DllDendouDemo_vtable_00004360 {
 public:
-    Unk_DllDendouDemo_vtable_00004360(Unk_main_vtable_005E1930 *a1);  // ctor DllDendouDemo:00002974
+    Unk_DllDendouDemo_vtable_00004360(Unk_DllField_vtable_00107604 *a1);  // ctor DllDendouDemo:00002974
     virtual ~Unk_DllDendouDemo_vtable_00004360();  // slots 0,1
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn

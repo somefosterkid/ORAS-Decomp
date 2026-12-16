@@ -12,6 +12,10 @@
 class Unk_DllFieldEventEntranceIn_vtable_00002890 : public Unk_DllFieldEventEntranceIn_vtable_00002818 {
 public:
     virtual ~Unk_DllFieldEventEntranceIn_vtable_00002890();  // slots 0,1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     u8 unk_41[0x13];
