@@ -5349,6 +5349,7 @@ where,symbol,source,key
 0x00407C48,sub_00407C48,src/main/unsorted/sub_00407C48.cpp,634d5ef14b1d09c5
 0x00407C50,sub_00407C50,src/main/unsorted/sub_00407C50.cpp,ac398809d1b6d85a
 0x00407C58,sub_00407C58,src/main/unsorted/sub_00407C58.cpp,d2ebf118f92fa60b
+0x00407DB8,sub_main_00407DB8,src/main/Unk_main_CueReader.cpp,8627945d6842ab73
 0x00407E88,sub_00407E88,src/main/unsorted/sub_00407E88.cpp,45c22c241f28f4b0
 0x00407E90,sub_00407E90,src/main/unsorted/sub_00407E90.cpp,5ed575e0eef8a543
 0x00407E98,sub_00407E98,src/main/generated/tiny_003.cpp,a495e9867f8a1f38
