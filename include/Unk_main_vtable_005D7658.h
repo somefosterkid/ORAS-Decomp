@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::DataStorePermission; base nn::nex::_DDL_DataStorePermission at +0x0 (Unk_main_vtable_005D93F0)
 class Unk_main_vtable_005D7658 : public Unk_main_vtable_005D93F0 {
 public:
     Unk_main_vtable_005D7658();  // ctor code.bin:00269218

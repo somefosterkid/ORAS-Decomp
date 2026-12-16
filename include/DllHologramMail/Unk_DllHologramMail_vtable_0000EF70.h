@@ -11,6 +11,7 @@ struct Unk_DllHologramMail_vtable_0000EF70_Poly {
 };
 
 // module DllHologramMail; vtable of 8 slots
+// RTTI: app::hologrammail::CameraBackGround; base app::hologrammail::BackGround at +0x0
 class Unk_DllHologramMail_vtable_0000EF70 {
 public:
     virtual void vf0();  // slot 0

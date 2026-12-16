@@ -6,6 +6,7 @@
 
 
 // module DllUSSecretBase; vtable of 2 slots
+// RTTI: field::secretBase::HoldGoodsSet
 class Unk_DllUSSecretBase_vtable_00012310 {
 public:
     Unk_DllUSSecretBase_vtable_00012310();  // ctor DllUSSecretBase:00000E58

@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D5618_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: N2nn3nex12ItemRegisterINS0_13DOCallContextEE8IteratorE; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D5618 {
 public:
     Unk_main_vtable_005D5618();  // ctor code.bin:0020F09C code.bin:0052C324

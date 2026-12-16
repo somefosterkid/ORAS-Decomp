@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: nw::snd::SoundArchivePlayer::SequenceNoteOnCallback; base nw::snd::internal::driver::NoteOnCallback at +0x0
 class Unk_main_vtable_005DC34C {
 public:
     virtual void vf0();  // slot 0

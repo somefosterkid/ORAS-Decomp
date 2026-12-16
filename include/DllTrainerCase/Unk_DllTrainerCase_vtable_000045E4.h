@@ -6,6 +6,7 @@
 
 
 // module DllTrainerCase; vtable of 13 slots
+// RTTI: app::trainercase::BadgeViewController; base app::trainercase::ViewController at +0x0
 class Unk_DllTrainerCase_vtable_000045E4 {
 public:
     virtual void vf0();  // slot 0

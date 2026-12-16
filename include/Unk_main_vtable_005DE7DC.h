@@ -14,6 +14,7 @@ struct Unk_main_vtable_005DE7DC_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: gfl::imagedb::ImageDBAccessor
 class Unk_main_vtable_005DE7DC {
 public:
     Unk_main_vtable_005DE7DC(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:003B0208

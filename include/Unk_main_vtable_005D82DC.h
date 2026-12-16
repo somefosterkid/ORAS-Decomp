@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D82DC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D9A3C.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D82DC {
+// RTTI: nn::nex::DataStorePasswordInfo; base nn::nex::_DDL_DataStorePasswordInfo at +0x0 (Unk_main_vtable_005D9A3C)
+class Unk_main_vtable_005D82DC : public Unk_main_vtable_005D9A3C {
 public:
     Unk_main_vtable_005D82DC();  // ctor code.bin:00272194 code.bin:00284B58
     Unk_main_vtable_005D82DC(u32 a1);  // ctor code.bin:00570250

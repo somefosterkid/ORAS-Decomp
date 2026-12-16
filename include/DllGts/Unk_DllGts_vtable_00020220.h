@@ -6,6 +6,7 @@
 
 
 // module DllGts; vtable of 2 slots
+// RTTI: nn::nex::_DDL_GlobalTradeStationSearchPokemonParam; base nn::nex::RootObject at +0x0
 class Unk_DllGts_vtable_00020220 {
 public:
     Unk_DllGts_vtable_00020220();  // ctor DllGts:000018A4 DllGts:000018CC DllGts:0000B384 DllGts:0000D6B8 DllGts:00011E9C

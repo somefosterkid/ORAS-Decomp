@@ -10,6 +10,7 @@ struct Unk_main_vtable_005DFF80_Poly {
 };
 
 // module code.bin; vtable of 6 slots
+// RTTI: gflnet::friends::FriendLoginThread; base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
 class Unk_main_vtable_005DFF80 {
 public:
     virtual void vf0();  // slot 0

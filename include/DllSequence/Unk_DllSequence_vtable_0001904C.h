@@ -6,6 +6,7 @@
 
 
 // module DllSequence; vtable of 12 slots
+// RTTI: xy_system::sequence::CommandPlayBGMPushPopControl; base xy_system::sequence::ICommand at +0x0
 class Unk_DllSequence_vtable_0001904C {
 public:
     virtual void vf0();  // slot 0

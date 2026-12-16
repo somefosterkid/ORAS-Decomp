@@ -11,6 +11,7 @@ struct Unk_DllSequence_vtable_000181D8_Poly {
 };
 
 // module DllSequence; vtable of 12 slots
+// RTTI: xy_system::sequence::CommandPlayAnimation; base xy_system::sequence::ICommand at +0x0
 class Unk_DllSequence_vtable_000181D8 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 8 slots
+// RTTI: nn::nex::MD5KeyDerivation; base nn::nex::KeyDerivation at +0x0
 class Unk_main_vtable_005D6A54 {
 public:
     virtual void vf0();  // slot 0

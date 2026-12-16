@@ -7,6 +7,7 @@
 
 
 // module DllFieldEventSecretBaseMyBasePc; vtable of 5 slots
+// RTTI: field::secretBase::layout::StateCursorMove; base field::secretBase::layout::IState at +0x0
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007440 {
 public:
     virtual void vf0();  // slot 0

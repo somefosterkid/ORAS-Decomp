@@ -7,6 +7,7 @@
 
 
 // module DllPuzzle; vtable of 8 slots
+// RTTI: app::puzzle::ParticleObject; base app::puzzle::ContingencyObject at +0x0 (Unk_DllPuzzle_vtable_0000F4A8)
 class Unk_DllPuzzle_vtable_0000F480 : public Unk_DllPuzzle_vtable_0000F4A8 {
 public:
     virtual ~Unk_DllPuzzle_vtable_0000F480();  // slots 0,1

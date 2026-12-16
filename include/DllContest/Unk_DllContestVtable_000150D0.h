@@ -6,6 +6,7 @@
 
 
 // module DllContest; vtable of 6 slots
+// RTTI: contest::AppealEffectCommand; base N7contest6ISceneINS_4MainEEE at +0x0
 class Unk_DllContestVtable_000150D0 {
 public:
     virtual void vf0();  // slot 0

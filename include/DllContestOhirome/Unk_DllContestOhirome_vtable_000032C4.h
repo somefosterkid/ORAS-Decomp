@@ -6,6 +6,7 @@
 
 
 // module DllContestOhirome; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllContestOhirome_vtable_000032C4 {
 public:
     Unk_DllContestOhirome_vtable_000032C4();  // ctor DllContestOhirome:00000980 DllContestOhirome:000009B8

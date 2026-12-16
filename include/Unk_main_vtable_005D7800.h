@@ -19,6 +19,7 @@ struct Unk_main_vtable_005D7800_Poly {
 };
 
 // module code.bin; vtable of 5 slots
+// RTTI: nn::nex::LANSessionDiscovery::DiscoveryStream; base nn::nex::Stream at +0x0
 class Unk_main_vtable_005D7800 {
 public:
     virtual void vf0();  // slot 0

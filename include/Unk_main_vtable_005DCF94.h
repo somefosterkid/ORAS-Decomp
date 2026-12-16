@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DCF94_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DE6F4.h"
+#include "Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DCF94_Poly {
@@ -12,7 +12,8 @@ struct Unk_main_vtable_005DCF94_Poly {
 };
 
 // module code.bin; vtable of 9 slots
-class Unk_main_vtable_005DCF94 : public Unk_main_vtable_005DE6F4 {
+// RTTI: app::pss::pss_profile::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+class Unk_main_vtable_005DCF94 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_main_vtable_005DCF94();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -20,8 +21,6 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn

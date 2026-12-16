@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::WKHandle; base nn::nex::DOHandle at +0x4
 class Unk_main_vtable_005DAC94 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,9 @@
 
 
 // module DllField; vtable of 11 slots
+// RTTI: field::subscreen::pss::subproc::PssBattleReceiveIrMenu; base field::subscreen::pss::subproc::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50); base netapp::ir::IrConnectListener at +0x38; base app::pss::pss_ir_menu::PssIrMenuUIListener at +0x3c
+// secondary vptr at +0x38 (vtable DllField:0010ABF8, 5 slots)
+// secondary vptr at +0x3c (vtable DllField:0010AC14, 2 slots)
 class Unk_DllField_vtable_0010ABDC : public Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010ABDC();  // slots 0,1

@@ -6,6 +6,7 @@
 
 
 // module DllBattle; vtable of 2 slots
+// RTTI: xy_system::DrawUtil::H3dShaderChangeFn
 class Unk_DllBattle_vtable_000E6384 {
 public:
     virtual void vf0();  // slot 0

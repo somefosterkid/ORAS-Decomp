@@ -6,6 +6,7 @@
 
 
 // module DllFieldEventEntranceIn; vtable of 8 slots
+// RTTI: field::EventEntranceInPerformanceUPLADDER; base field::EventEntranceInPerformanceBase at +0x0 (Unk_DllFieldEventEntranceIn_vtable_00002818)
 class Unk_DllFieldEventEntranceIn_vtable_000028B8 {
 public:
     Unk_DllFieldEventEntranceIn_vtable_000028B8();  // ctor DllFieldEventEntranceIn:00000560

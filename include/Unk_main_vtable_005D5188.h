@@ -13,6 +13,7 @@ struct Unk_main_vtable_005D5188_Poly {
 };
 
 // module code.bin; vtable of 6 slots
+// RTTI: nn::nex::NotDOFilter; base nn::nex::DOFilter at +0x0
 class Unk_main_vtable_005D5188 {
 public:
     virtual void vf0();  // slot 0

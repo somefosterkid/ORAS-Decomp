@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: gflnet::p2p::NetGameBase
 class Unk_main_vtable_005DFD84 {
 public:
     Unk_main_vtable_005DFD84(u32 a1);  // ctor code.bin:0042AF24

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 5 slots
+// RTTI: field::EventShopBuyCall::YesNoState; base field::EventShopBuyCall::IState at +0x0
 class Unk_main_vtable_005DF188 {
 public:
     virtual void vf0();  // slot 0

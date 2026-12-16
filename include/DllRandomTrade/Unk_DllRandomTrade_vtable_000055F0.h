@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllRandomTrade/Unk_DllRandomTrade_vtable_000054CC.h"
+#include "Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllRandomTrade_vtable_000055F0_Poly {
@@ -13,19 +14,15 @@ struct Unk_DllRandomTrade_vtable_000055F0_Poly {
 };
 
 // module DllRandomTrade; vtable of 9 slots
-class Unk_DllRandomTrade_vtable_000055F0 {
+// RTTI: netapp::randomtrade::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+class Unk_DllRandomTrade_vtable_000055F0 : public Unk_main_vtable_005D4794 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllRandomTrade_vtable_000055F0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    u8 unk_4[0x24];
-    Unk_DllRandomTrade_vtable_000055F0_Poly *m_28;  // +0x28, 2 fn, slots called 0x8
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x8
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_30;  // +0x30, 2 fn, slots called 0x4
     u32 m_34;  // +0x34, 1 fn

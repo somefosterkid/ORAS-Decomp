@@ -16,6 +16,7 @@ struct Unk_DllField_vtable_0010806C_Poly {
 };
 
 // module DllField; vtable of 10 slots
+// RTTI: field::mmodel::Move3DSubObject; base proj::motion::BaseMotionCharacter at +0x0 (Unk_main_vtable_005DED60)
 class Unk_DllField_vtable_0010806C {
 public:
     virtual void vf0();  // slot 0

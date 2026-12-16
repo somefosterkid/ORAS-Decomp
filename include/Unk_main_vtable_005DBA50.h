@@ -13,6 +13,7 @@ struct Unk_main_vtable_005DBA50_Poly {
 };
 
 // module code.bin; vtable of 7 slots
+// RTTI: nw::gfx::LookAtTargetViewUpdater; base nw::gfx::CameraViewUpdater at +0x0
 class Unk_main_vtable_005DBA50 {
 public:
     Unk_main_vtable_005DBA50();  // ctor code.bin:00306DF4 code.bin:00306ECC

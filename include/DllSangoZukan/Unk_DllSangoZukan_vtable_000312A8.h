@@ -6,6 +6,7 @@
 
 
 // module DllSangoZukan; vtable of 2 slots
+// RTTI: N7zk_util8LinkListIN11poke_parade17PokeParadeReqInfoENS1_14PokeParadeType7ReqDescENS1_35PokeParadeReqListCompIsEqualFunctorEEE
 class Unk_DllSangoZukan_vtable_000312A8 {
 public:
     Unk_DllSangoZukan_vtable_000312A8(u32 a1);  // ctor DllSangoZukan:00001BB4

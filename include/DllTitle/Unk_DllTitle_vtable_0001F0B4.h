@@ -6,6 +6,7 @@
 
 
 // module DllTitle; vtable of 3 slots
+// RTTI: MoLiveDemuxerMemoryCtr; base MoLive::Memory at +0x0
 class Unk_DllTitle_vtable_0001F0B4 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

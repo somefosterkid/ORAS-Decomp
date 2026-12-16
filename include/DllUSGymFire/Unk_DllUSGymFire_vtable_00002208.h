@@ -14,6 +14,7 @@ struct Unk_DllUSGymFire_vtable_00002208_Poly {
 };
 
 // module DllUSGymFire; vtable of 14 slots
+// RTTI: field::FieldUniqueSequenceGymFire; base field::FieldUniqueSequence at +0x0
 class Unk_DllUSGymFire_vtable_00002208 {
 public:
     virtual void vf0();  // slot 0

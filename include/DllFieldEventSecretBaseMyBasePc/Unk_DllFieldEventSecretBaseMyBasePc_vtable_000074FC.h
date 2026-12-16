@@ -14,6 +14,7 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly {
 };
 
 // module DllFieldEventSecretBaseMyBasePc; vtable of 6 slots
+// RTTI: field::EventSecretBaseGoodsLayout; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC {
 public:
     virtual void vf0();  // slot 0

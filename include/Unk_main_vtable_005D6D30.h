@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 25 slots
+// RTTI: nn::nex::_DOC_DefaultCell; base N2nn3nex15DOClassTemplateINS0_15_DO_DefaultCellENS0_11_DOC_RootDOEEE at +0x0
 class Unk_main_vtable_005D6D30 {
 public:
     virtual void vf0();  // slot 0

@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D57E4_Poly {
 };
 
 // module code.bin; vtable of 40 slots
+// RTTI: nn::nex::SecureStream; base nn::nex::ConnectionOrientedStream at +0x0
 class Unk_main_vtable_005D57E4 {
 public:
     virtual void vf0();  // slot 0

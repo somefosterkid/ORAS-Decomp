@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9134_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D9F68.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D9134 {
+// RTTI: nn::nex::DataStorePersistenceInfo; base nn::nex::_DDL_DataStorePersistenceInfo at +0x0 (Unk_main_vtable_005D9F68)
+class Unk_main_vtable_005D9134 : public Unk_main_vtable_005D9F68 {
 public:
     Unk_main_vtable_005D9134();  // ctor code.bin:00285ED8 code.bin:0028A1D4
     Unk_main_vtable_005D9134(u32 a1);  // ctor code.bin:005708BC

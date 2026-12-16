@@ -6,6 +6,7 @@
 
 
 // module DllSangoZukan; vtable of 4 slots
+// RTTI: app::sango_zukan::ZukanTownmapViewListener; base app::townmap::MapViewListener at +0x0
 class Unk_DllSangoZukan_vtable_00030E0C {
 public:
     virtual void vf0();  // slot 0

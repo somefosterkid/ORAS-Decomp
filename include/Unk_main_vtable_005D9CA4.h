@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: nn::nex::IsADuplicationMasterDOFilter; base nn::nex::DOFilter at +0x0
 class Unk_main_vtable_005D9CA4 {
 public:
     virtual void vf0();  // slot 0

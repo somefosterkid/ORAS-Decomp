@@ -3,39 +3,24 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D6F84_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D76B0.h"
 
 
 // module code.bin; vtable of 16 slots
-class Unk_main_vtable_005D6F84 {
+// RTTI: nn::nex::JobConnectStation; base nn::nex::JobChangeConnection at +0x0 (Unk_main_vtable_005D76B0)
+class Unk_main_vtable_005D6F84 : public Unk_main_vtable_005D76B0 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    u8 unk_4[0x1e];
-    u8 m_22;  // +0x22, 1 fn
-    u8 unk_23[0x25];
-    u32 m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x4];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x10];
-    u8 m_68;  // +0x68, 3 fn
-    u8 unk_69[0x7];
-    void * m_70;  // +0x70, 1 fn
-    u8 unk_74[0x18];
+    u8 unk_7D[0xf];
     u8 m_8c;  // +0x8c, 1 fn
     u8 unk_8D[0x2b];
     u8 m_b8;  // +0xb8, 1 fn

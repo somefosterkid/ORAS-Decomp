@@ -6,6 +6,7 @@
 
 
 // module DllStatus; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllStatus_vtable_0001149C {
 public:
     Unk_DllStatus_vtable_0001149C();  // ctor DllStatus:0000C818 DllStatus:0000C868

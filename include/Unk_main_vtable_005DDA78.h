@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: gfl::grp::g3d::RenderSystem::ModelUserParameterCheckFunctor; base nw::gfx::ISceneUpdater::IsVisibleModelFunctor at +0x0
 class Unk_main_vtable_005DDA78 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

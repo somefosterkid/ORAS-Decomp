@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 17 slots
+// RTTI: pead::MainThread; base pead::Thread at +0x0
 class Unk_main_vtable_005DE908 {
 public:
     virtual void vf0();  // slot 0

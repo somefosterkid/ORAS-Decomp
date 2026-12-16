@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: field::EventGameStart; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DEF4C {
 public:
     Unk_main_vtable_005DEF4C();  // ctor code.bin:003D5098

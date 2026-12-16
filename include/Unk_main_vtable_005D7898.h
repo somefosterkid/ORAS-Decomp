@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D7898_Poly {
 };
 
 // module code.bin; vtable of 13 slots
+// RTTI: nn::nex::VirtualSocketDriver::Socket; base nn::nex::SocketDriver::Socket at +0x0
 class Unk_main_vtable_005D7898 {
 public:
     virtual void vf0();  // slot 0

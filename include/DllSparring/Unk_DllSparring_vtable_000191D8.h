@@ -7,6 +7,7 @@
 
 
 // module DllSparring; vtable of 50 slots
+// RTTI: actor::SparringBossActor; base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_000191D8 : public Unk_DllSparring_vtable_000198A8 {
 public:
     virtual ~Unk_DllSparring_vtable_000191D8();  // slots 0,1

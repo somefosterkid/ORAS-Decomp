@@ -11,6 +11,7 @@ struct Unk_DllSequence_vtable_00019280_Poly {
 };
 
 // module DllSequence; vtable of 12 slots
+// RTTI: xy_system::sequence::CommandPokeModelFollowSkelAnime; base xy_system::sequence::ICommand at +0x0
 class Unk_DllSequence_vtable_00019280 {
 public:
     virtual void vf0();  // slot 0

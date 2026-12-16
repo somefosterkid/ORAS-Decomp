@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 7 slots
+// RTTI: field::FieldUnit; base field::PlayerActionQueueCallBack at +0x0; base field::mmodel::AttrCheckInterface at +0x4
+// secondary vptr at +0x4 (vtable DllField:0010A854, 1 slots)
 class Unk_DllField_vtable_0010A848 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

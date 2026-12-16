@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: nn::nex::MatchMakingClient; base nn::nex::ServiceClient at +0x0
 class Unk_main_vtable_005D7008 {
 public:
     virtual void vf0();  // slot 0

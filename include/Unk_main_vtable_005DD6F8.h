@@ -11,6 +11,7 @@ struct Unk_main_vtable_005DD6F8_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: gfl::fs::ArcFile
 class Unk_main_vtable_005DD6F8 {
 public:
     virtual void vf0();  // slot 0

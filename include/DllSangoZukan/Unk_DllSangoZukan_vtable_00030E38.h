@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030E38_H
 
 #include "types.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_vtable_0003126C.h"
 
 
 // module DllSangoZukan; vtable of 5 slots
-class Unk_DllSangoZukan_vtable_00030E38 {
+// RTTI: app::sango_zukan::ZukanInfoGrpSetFuncTrifle; base zk_util::GrpSetFuncTrifleBase at +0x0 (Unk_DllSangoZukan_vtable_0003126C)
+class Unk_DllSangoZukan_vtable_00030E38 : public Unk_DllSangoZukan_vtable_0003126C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

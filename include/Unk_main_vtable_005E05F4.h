@@ -13,6 +13,7 @@ struct Unk_main_vtable_005E05F4_Poly {
 };
 
 // module code.bin; vtable of 5 slots
+// RTTI: netapp::beacon::GFEachOther; base xynet::XyNetInterface at +0x0
 class Unk_main_vtable_005E05F4 {
 public:
     Unk_main_vtable_005E05F4();  // ctor code.bin:00115114

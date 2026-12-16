@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: N2nn3nex10LiteBufferILi16EEE; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D4DA0 {
 public:
     virtual void vf0();  // slot 0

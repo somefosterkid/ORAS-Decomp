@@ -12,6 +12,7 @@ struct Unk_main_vtable_005D461C_Poly {
 };
 
 // module code.bin; vtable of 12 slots
+// RTTI: JobExecuteDelayedRMC; base nn::nex::Job at +0x0
 class Unk_main_vtable_005D461C {
 public:
     virtual void vf0();  // slot 0

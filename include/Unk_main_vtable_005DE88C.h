@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: pml::personal::GrowTable
 class Unk_main_vtable_005DE88C {
 public:
     virtual void vf0();  // slot 0

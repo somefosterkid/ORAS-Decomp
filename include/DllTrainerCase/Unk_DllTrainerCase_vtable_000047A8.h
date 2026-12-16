@@ -6,6 +6,7 @@
 
 
 // module DllTrainerCase; vtable of 7 slots
+// RTTI: N3gfl4math9TransBaseIfEE
 class Unk_DllTrainerCase_vtable_000047A8 {
 public:
     virtual void vf0();  // slot 0

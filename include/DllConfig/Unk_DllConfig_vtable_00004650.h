@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLCONFIG_VTABLE_00004650_H
 
 #include "types.h"
-#include "DllConfig/Unk_DllConfig_vtable_0000468C.h"
+#include "Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllConfig_vtable_00004650_Poly {
@@ -13,7 +13,9 @@ struct Unk_DllConfig_vtable_00004650_Poly {
 };
 
 // module DllConfig; vtable of 9 slots
-class Unk_DllConfig_vtable_00004650 : public Unk_DllConfig_vtable_0000468C {
+// RTTI: app::config::Process; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794); base app::util::Heap at +0x20 (Unk_main_vtable_005DD490)
+// secondary vptr at +0x20 (vtable DllConfig:0000467C, 2 slots)
+class Unk_DllConfig_vtable_00004650 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllConfig_vtable_00004650();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -21,11 +23,7 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    u8 unk_18[0xc];
-    u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x1c];
+    u8 unk_2C[0x18];
     u32 m_44;  // +0x44, 1 fn
     void * m_48;  // +0x48, 1 fn
     u8 unk_4C[0x7];

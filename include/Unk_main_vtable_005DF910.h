@@ -12,6 +12,7 @@ struct Unk_main_vtable_005DF910_Poly {
 };
 
 // module code.bin; vtable of 8 slots
+// RTTI: N5movie11ParentSceneINS_13MovieProcBaseEEE; base N5movie6ISceneINS_13MovieProcBaseEEE at +0x0
 class Unk_main_vtable_005DF910 {
 public:
     Unk_main_vtable_005DF910();  // ctor code.bin:00367E04

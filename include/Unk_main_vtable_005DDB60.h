@@ -14,6 +14,7 @@ struct Unk_main_vtable_005DDB60_Poly {
 };
 
 // module code.bin; vtable of 22 slots
+// RTTI: gfl::grp::g3d::UnitAnimation; base gfl::grp::g3d::IAnimation at +0x0
 class Unk_main_vtable_005DDB60 {
 public:
     virtual void vf0();  // slot 0

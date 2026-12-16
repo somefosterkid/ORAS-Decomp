@@ -3,11 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D7AAC_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DAD0C.h"
+#include "Unk_main_vtable_005D6BB0.h"
 
 
 // module code.bin; vtable of 6 slots
-class Unk_main_vtable_005D7AAC : public Unk_main_vtable_005DAD0C {
+// RTTI: nn::nex::JoinStationOperation; base nn::nex::StationOperation at +0x0 (Unk_main_vtable_005D6BB0)
+class Unk_main_vtable_005D7AAC : public Unk_main_vtable_005D6BB0 {
 public:
     virtual ~Unk_main_vtable_005D7AAC();  // slots 0,1
     virtual void vf3();  // slot 3

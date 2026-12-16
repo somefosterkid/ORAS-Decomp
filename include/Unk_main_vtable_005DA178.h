@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::DataStoreGetSpecificMetaParamV1; base nn::nex::_DDL_DataStoreGetSpecificMetaParamV1 at +0x0 (Unk_main_vtable_005DA4CC)
 class Unk_main_vtable_005DA178 : public Unk_main_vtable_005DA4CC {
 public:
     virtual ~Unk_main_vtable_005DA178();  // slots 0,1

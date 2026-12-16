@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: nw::anim::AnimBlendOpVector3; base nw::anim::AnimBlendOp at +0x0
 class Unk_main_vtable_005DC95C {
 public:
     virtual void vf0();  // slot 0

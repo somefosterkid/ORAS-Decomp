@@ -27,6 +27,7 @@ struct Unk_main_vtable_005DAEA0_Poly {
 };
 
 // module code.bin; vtable of 18 slots
+// RTTI: nn::pia::local::UdsEventThread; base nn::pia::common::Thread at +0x0
 class Unk_main_vtable_005DAEA0 {
 public:
     Unk_main_vtable_005DAEA0();  // ctor code.bin:002BC7F8

@@ -62,6 +62,7 @@ struct Unk_DllBattle_vtable_000E51CC_Poly {
 };
 
 // module DllBattle; vtable of 6 slots
+// RTTI: btl::BtlvUiTimer; base btl::BtlvUiWork at +0x0
 class Unk_DllBattle_vtable_000E51CC {
 public:
     virtual void vf0();  // slot 0

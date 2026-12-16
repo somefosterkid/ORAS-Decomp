@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::http::Connection; base N2nn4util11ADLFireWall11NonCopyableINS_4http10ConnectionEEE at +0x0
 class Unk_main_vtable_005DB244 {
 public:
     virtual void vf0();  // slot 0

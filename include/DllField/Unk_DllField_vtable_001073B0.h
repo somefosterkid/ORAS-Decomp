@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 6 slots
+// RTTI: field::MapFileSimple; base gfl::grp::map::FileControl at +0x0
 class Unk_DllField_vtable_001073B0 {
 public:
     virtual void vf0();  // slot 0

@@ -17,6 +17,7 @@ struct Unk_main_vtable_005DE3CC_Poly {
 };
 
 // module code.bin; vtable of 11 slots
+// RTTI: gfl::str::StrWin
 class Unk_main_vtable_005DE3CC {
 public:
     Unk_main_vtable_005DE3CC(u32 a1, u32 a2);  // ctor code.bin:003A7070

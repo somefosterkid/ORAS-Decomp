@@ -7,6 +7,7 @@
 
 
 // module DllGts; vtable of 2 slots
+// RTTI: nn::nex::GlobalTradeStationDownloadMyPokemonParam; base nn::nex::_DDL_GlobalTradeStationDownloadMyPokemonParam at +0x0 (Unk_DllGts_vtable_000202A0)
 class Unk_DllGts_vtable_000201E0 : public Unk_DllGts_vtable_000202A0 {
 public:
     virtual ~Unk_DllGts_vtable_000201E0();  // slots 0,1

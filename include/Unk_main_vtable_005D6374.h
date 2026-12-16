@@ -7,6 +7,7 @@
 
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005D6184 at +0x1c (its constructor is called on this before the vptr store)
+// RTTI: nn::nex::StreamSettings; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6374 {
 public:
     Unk_main_vtable_005D6374();  // ctor code.bin:00235778 code.bin:005300B4 code.bin:0053050C code.bin:005305F8

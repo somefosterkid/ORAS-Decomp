@@ -13,6 +13,7 @@ struct Unk_DllShinkaDemo_vtable_000042D8_Poly {
 };
 
 // module DllShinkaDemo; vtable of 3 slots
+// RTTI: app::shinka_demo::Viewer; base print::MsgCallback at +0x0
 class Unk_DllShinkaDemo_vtable_000042D8 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

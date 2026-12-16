@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 10 slots
+// RTTI: field::mmodel::FieldMoveModelEffectMegaBangle; base field::mmodel::MoveModelEffectBase at +0x0
 class Unk_DllField_vtable_0010A030 {
 public:
     virtual void vf0();  // slot 0

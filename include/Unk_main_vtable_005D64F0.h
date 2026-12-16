@@ -15,6 +15,7 @@ struct Unk_main_vtable_005D64F0_Poly {
 };
 
 // module code.bin; vtable of 7 slots
+// RTTI: nn::nex::HighLevelStream; base nn::nex::Stream at +0x0
 class Unk_main_vtable_005D64F0 {
 public:
     Unk_main_vtable_005D64F0();  // ctor code.bin:00264064 code.bin:002640E8

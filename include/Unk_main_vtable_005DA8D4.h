@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: N2nn3nex6qChainIPNS0_16BandwidthCounterENS0_18DefaultChainPolicyIS3_EEEE; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DA8D4 {
 public:
     virtual ~Unk_main_vtable_005DA8D4();  // slots 0,1

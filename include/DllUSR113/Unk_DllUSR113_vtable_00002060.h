@@ -6,6 +6,7 @@
 
 
 // module DllUSR113; vtable of 14 slots
+// RTTI: field::FieldUniqueSequenceOchiba; base field::FieldUniqueSequence at +0x0
 class Unk_DllUSR113_vtable_00002060 {
 public:
     virtual void vf0();  // slot 0

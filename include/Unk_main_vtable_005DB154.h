@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::boss::TaskIdList
 class Unk_main_vtable_005DB154 {
 public:
     Unk_main_vtable_005DB154();  // ctor code.bin:0010F8D8

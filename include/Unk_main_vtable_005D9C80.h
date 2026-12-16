@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::DataStoreCompleteUpdateParam; base nn::nex::_DDL_DataStoreCompleteUpdateParam at +0x0
 class Unk_main_vtable_005D9C80 {
 public:
     virtual void vf0();  // slot 0

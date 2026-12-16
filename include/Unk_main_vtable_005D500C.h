@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 19 slots
+// RTTI: nn::nex::DefaultCell; base nn::nex::_DO_DefaultCell at +0x0 (Unk_main_vtable_005D67AC)
 class Unk_main_vtable_005D500C : public Unk_main_vtable_005D67AC {
 public:
     Unk_main_vtable_005D500C();  // ctor code.bin:00250CF0

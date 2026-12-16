@@ -6,6 +6,7 @@
 
 
 // module DllStatus; vtable of 2 slots
+// RTTI: app::status::BallIcon
 class Unk_DllStatus_vtable_000113E8 {
 public:
     virtual void vf0();  // slot 0

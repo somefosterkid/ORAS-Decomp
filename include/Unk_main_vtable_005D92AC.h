@@ -7,6 +7,7 @@
 
 // module code.bin; vtable of 7 slots
 // base object Unk_main_vtable_005DAC48 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: nn::nex::MatchmakeExtensionClient; base nn::nex::MatchMakingClient at +0x0 (Unk_main_vtable_005D7008)
 class Unk_main_vtable_005D92AC {
 public:
     Unk_main_vtable_005D92AC();  // ctor code.bin:0028CDE4

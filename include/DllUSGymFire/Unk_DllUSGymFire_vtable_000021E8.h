@@ -7,6 +7,7 @@
 
 // module DllUSGymFire; vtable of 6 slots
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: field::EventGymFireMove; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllUSGymFire_vtable_000021E8 {
 public:
     Unk_DllUSGymFire_vtable_000021E8();  // ctor DllUSGymFire:00001040

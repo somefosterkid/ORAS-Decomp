@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::RankingRankData; base nn::nex::_DDL_RankingRankData at +0x0 (Unk_main_vtable_005D81E4)
 class Unk_main_vtable_005D65E8 : public Unk_main_vtable_005D81E4 {
 public:
     virtual ~Unk_main_vtable_005D65E8();  // slots 0,1

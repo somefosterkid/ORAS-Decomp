@@ -11,6 +11,7 @@ struct Unk_DllHeading_vtable_00015280_Poly {
 };
 
 // module DllHeading; vtable of 2 slots
+// RTTI: app::heading::BgDown; base app::util::LytUtil at +0x4
 class Unk_DllHeading_vtable_00015280 {
 public:
     virtual void vf0();  // slot 0

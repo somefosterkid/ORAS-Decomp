@@ -6,6 +6,7 @@
 
 
 // module DllGts; vtable of 2 slots
+// RTTI: nn::nex::DataStorePersistenceInitParam; base nn::nex::_DDL_DataStorePersistenceInitParam at +0x0
 class Unk_DllGts_vtable_000200E0 {
 public:
     virtual void vf0();  // slot 0

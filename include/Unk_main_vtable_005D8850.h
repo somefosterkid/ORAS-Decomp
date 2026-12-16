@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: nn::nex::_DDL_MatchmakeSession; base nn::nex::Gathering at +0x0
 class Unk_main_vtable_005D8850 {
 public:
     virtual void vf0();  // slot 0

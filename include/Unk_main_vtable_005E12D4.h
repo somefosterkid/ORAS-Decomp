@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: xy_system::XYEvolveManager; base pml::pokepara::EvolveManager at +0x0 (Unk_main_vtable_005DE8B0)
 class Unk_main_vtable_005E12D4 {
 public:
     virtual void vf0();  // slot 0

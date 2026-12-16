@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: gfl::grp::g3d::internal::CallbackConstraintOfSkeleton; base N2nw2ut5Slot2IvPNS_3gfx8SkeletonEiNS_2os10IAllocatorEEE at +0x0
 class Unk_main_vtable_005DE178 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

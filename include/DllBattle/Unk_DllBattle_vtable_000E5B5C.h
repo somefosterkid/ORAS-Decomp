@@ -25,6 +25,7 @@ struct Unk_DllBattle_vtable_000E5B5C_Poly {
 };
 
 // module DllBattle; vtable of 7 slots
+// RTTI: btl::app::ItemCategory; base btl::app::IItemCategory at +0x0
 class Unk_DllBattle_vtable_000E5B5C {
 public:
     virtual void vf0();  // slot 0

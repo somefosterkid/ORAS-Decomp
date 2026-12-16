@@ -11,6 +11,7 @@ struct Unk_DllPokeListVtable_00012BE4_Poly {
 };
 
 // module DllPokeList; vtable of 2 slots
+// RTTI: app::pokelist::LocalWork
 class Unk_DllPokeListVtable_00012BE4 {
 public:
     virtual void vf0();  // slot 0

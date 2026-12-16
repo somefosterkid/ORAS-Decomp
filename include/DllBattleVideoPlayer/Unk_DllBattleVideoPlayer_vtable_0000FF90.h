@@ -6,6 +6,7 @@
 
 
 // module DllBattleVideoPlayer; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllBattleVideoPlayer_vtable_0000FF90 {
 public:
     Unk_DllBattleVideoPlayer_vtable_0000FF90();  // ctor DllBattleVideoPlayer:0000D958 DllBattleVideoPlayer:0000D990

@@ -8,6 +8,7 @@
 // module code.bin; vtable of 15 slots
 // base object Unk_main_vtable_005D66D0 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DAC48 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: nn::nex::JobDataStoreGetRating; base nn::nex::StepSequenceJob at +0x0; base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D84A4 {
 public:
     Unk_main_vtable_005D84A4();  // ctor code.bin:002750C0

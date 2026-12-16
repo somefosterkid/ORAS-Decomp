@@ -6,6 +6,7 @@
 
 
 // module DllUSBigFourDragon; vtable of 14 slots
+// RTTI: field::FieldUniqueSequenceBigFourDragon; base field::FieldUniqueSequence at +0x0
 class Unk_DllUSBigFourDragon_vtable_00001068 {
 public:
     Unk_DllUSBigFourDragon_vtable_00001068();  // ctor DllUSBigFourDragon:000001D0

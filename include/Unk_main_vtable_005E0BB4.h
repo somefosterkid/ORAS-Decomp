@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: savedata::MYITEM; base savedata::SaveDataInterface at +0x0
 class Unk_main_vtable_005E0BB4 {
 public:
     Unk_main_vtable_005E0BB4();  // ctor code.bin:00463894

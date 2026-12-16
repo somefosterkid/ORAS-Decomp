@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_DLLUSAREAFRIENDSHIP_VTABLE_00004CFC_H
 
 #include "types.h"
+#include "DllUSAreaFriendShip/Unk_DllUSAreaFriendShip_vtable_00004C98.h"
 
 
 // module DllUSAreaFriendShip; vtable of 7 slots
-class Unk_DllUSAreaFriendShip_vtable_00004CFC {
+// RTTI: field::FieldFriendShipDemoCharacterWaitType; base field::FieldFriendShipDemoCharacterBase at +0x0 (Unk_DllUSAreaFriendShip_vtable_00004C98)
+class Unk_DllUSAreaFriendShip_vtable_00004CFC : public Unk_DllUSAreaFriendShip_vtable_00004C98 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

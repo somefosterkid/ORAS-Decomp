@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::StationInfo; base nn::nex::_DS_StationInfo at +0x0 (Unk_main_vtable_005D6864)
 class Unk_main_vtable_005D5348 : public Unk_main_vtable_005D6864 {
 public:
     virtual ~Unk_main_vtable_005D5348();  // slots 0,1

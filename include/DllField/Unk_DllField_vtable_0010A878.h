@@ -15,6 +15,9 @@ struct Unk_DllField_vtable_0010A878_Poly {
 };
 
 // module DllField; vtable of 13 slots
+// RTTI: field::subscreen::pmn::PMN_TvNavi; base field::subscreen::pmn::PMN_Base at +0x0; base field::subscreen::pmn::PMN_UiListener at +0x8; base print::MsgCallback at +0xc
+// secondary vptr at +0x8 (vtable DllField:0010A89C, 1 slots)
+// secondary vptr at +0xc (vtable DllField:0010A8A8, 1 slots)
 class Unk_DllField_vtable_0010A878 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

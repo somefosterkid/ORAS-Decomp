@@ -3,11 +3,11 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D68A4_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D6A7C.h"
 
 
 // module code.bin; vtable of 19 slots
-class Unk_main_vtable_005D68A4 : public Unk_main_vtable_005D6A7C {
+// RTTI: nn::nex::DuplicatedObject; base nn::nex::StateMachine at +0x0
+class Unk_main_vtable_005D68A4 {
 public:
     virtual ~Unk_main_vtable_005D68A4();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -29,5 +29,5 @@ public:
     virtual void vf18();  // slot 18
 };
 
-// 32-bit layout: at least 0xb9 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
 #endif

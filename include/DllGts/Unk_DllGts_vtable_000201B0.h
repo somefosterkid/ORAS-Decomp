@@ -3,14 +3,15 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_000201B0_H
 
 #include "types.h"
+#include "DllGts/Unk_DllGts_vtable_00020260.h"
 
 
 // module DllGts; vtable of 2 slots
-class Unk_DllGts_vtable_000201B0 {
+// RTTI: nn::nex::GlobalTradeStationSearchPokemonResult; base nn::nex::_DDL_GlobalTradeStationSearchPokemonResult at +0x0 (Unk_DllGts_vtable_00020260)
+class Unk_DllGts_vtable_000201B0 : public Unk_DllGts_vtable_00020260 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u32 m_4;  // +0x4, 2 fn
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

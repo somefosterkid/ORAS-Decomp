@@ -6,6 +6,7 @@
 
 
 // module DllPorocCase; vtable of 7 slots
+// RTTI: N3gfl4math10TransLinerIfEE; base N3gfl4math9TransBaseIfEE at +0x0
 class Unk_DllPorocCase_vtable_00010C74 {
 public:
     virtual void vf0();  // slot 0

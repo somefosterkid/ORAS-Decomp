@@ -7,6 +7,7 @@
 
 
 // module DllGts; vtable of 2 slots
+// RTTI: nn::nex::DataStoreRatingInfoWithSlot; base nn::nex::_DDL_DataStoreRatingInfoWithSlot at +0x0 (Unk_DllGts_vtable_00020140)
 class Unk_DllGts_vtable_000200C0 : public Unk_DllGts_vtable_00020140 {
 public:
     virtual ~Unk_DllGts_vtable_000200C0();  // slots 0,1

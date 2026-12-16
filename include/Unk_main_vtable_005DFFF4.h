@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DFFF4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DFFBC.h"
 
 class Unk_main_vtable_005E1930;
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -12,24 +13,15 @@ struct Unk_main_vtable_005DFFF4_Poly {
 };
 
 // module code.bin; vtable of 8 slots
-class Unk_main_vtable_005DFFF4 {
+// RTTI: gflnet::delivery::DeliveryIRSystem; base gflnet::delivery::DeliverySystem at +0x0 (Unk_main_vtable_005DFFBC)
+class Unk_main_vtable_005DFFF4 : public Unk_main_vtable_005DFFBC {
 public:
     Unk_main_vtable_005DFFF4(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:00431F10
     virtual ~Unk_main_vtable_005DFFF4();  // slots 0,1
-    virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
+    virtual void vf4();  // slot 4
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u8 m_4;  // +0x4, 5 fn
-    u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 5 fn
-    u32 m_c;  // +0xc, 4 fn
-    void * m_10;  // +0x10, 2 fn
-    u32 m_14;  // +0x14, 1 fn
-    void * m_18;  // +0x18, 3 fn
-    Unk_main_vtable_005DFFF4_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x4
     void * m_20;  // +0x20, 2 fn
     Unk_main_vtable_005DFFF4_Poly *m_24;  // +0x24, 2 fn, slots called 0x4
     u32 m_28;  // +0x28, 2 fn

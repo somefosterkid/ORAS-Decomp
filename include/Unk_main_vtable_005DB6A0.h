@@ -3,26 +3,17 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB6A0_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DBD7C.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DB6A0_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-};
 
 // module code.bin; vtable of 11 slots
-class Unk_main_vtable_005DB6A0 {
+// RTTI: nw::gfx::TransformNode; base nw::gfx::SceneNode at +0x0 (Unk_main_vtable_005DBD7C)
+class Unk_main_vtable_005DB6A0 : public Unk_main_vtable_005DBD7C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
@@ -30,18 +21,6 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    u8 m_4;  // +0x4, 1 fn
-    u8 unk_5[0x7];
-    Unk_main_vtable_005DB6A0_Poly *m_c;  // +0xc, 3 fn, slots called 0x18,0x1c
-    void * m_10;  // +0x10, 1 fn
-    u8 unk_14[0x4];
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x10];
-    s8 m_30;  // +0x30, 1 fn
-    u8 unk_31[0x3];
-    void * m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 2 fn
     u8 unk_3C[0x4c];
     u32 m_88;  // +0x88, 2 fn
     u8 unk_8C[0x60];

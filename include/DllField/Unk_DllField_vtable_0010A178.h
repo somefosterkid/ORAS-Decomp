@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 16 slots
+// RTTI: field::mmodel::FieldMoveModelEffectIconQuestion; base field::mmodel::FieldMoveModelEffectIconBase at +0x0 (Unk_DllField_vtable_00109E18)
 class Unk_DllField_vtable_0010A178 {
 public:
     virtual void vf0();  // slot 0

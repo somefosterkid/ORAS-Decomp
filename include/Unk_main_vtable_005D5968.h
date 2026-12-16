@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: nn::nex::StateMachine::QSimpleEvent; base nn::nex::StateMachine::QEvent at +0x0
 class Unk_main_vtable_005D5968 {
 public:
     virtual void vf0();  // slot 0

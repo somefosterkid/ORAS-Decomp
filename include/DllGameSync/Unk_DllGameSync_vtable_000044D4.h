@@ -6,6 +6,7 @@
 
 
 // module DllGameSync; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllGameSync_vtable_000044D4 {
 public:
     Unk_DllGameSync_vtable_000044D4();  // ctor DllGameSync:0000311C DllGameSync:00003178

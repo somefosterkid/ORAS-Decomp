@@ -6,6 +6,7 @@
 
 
 // module DllUSSecretBase; vtable of 2 slots
+// RTTI: field::secretBase::SecretBaseOnFieldGoodsManager
 class Unk_DllUSSecretBase_vtable_00012C94 {
 public:
     virtual ~Unk_DllUSSecretBase_vtable_00012C94();  // slots 0,1

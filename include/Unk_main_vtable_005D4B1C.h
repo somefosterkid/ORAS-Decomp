@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 15 slots
+// RTTI: nn::fs::CTR::MPCore::detail::FileServerArchive::File; base nn::fs::CTR::MPCore::detail::IFile at +0x0; base nn::os::HandleObject at +0x4
 class Unk_main_vtable_005D4B1C {
 public:
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)

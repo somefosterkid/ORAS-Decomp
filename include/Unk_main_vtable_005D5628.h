@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: N2nn3nex12ItemRegisterINS0_13DOCallContextEEE; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D5628 {
 public:
     virtual void vf0();  // slot 0

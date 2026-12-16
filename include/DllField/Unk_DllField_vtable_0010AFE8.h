@@ -7,6 +7,8 @@
 
 
 // module DllField; vtable of 5 slots
+// RTTI: field::subscreen::pss::subproc::PssSubProcBattleRequestWithBeacon; base field::subscreen::pss::subproc::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50); base field::subscreen::pss::subproc::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
+// secondary vptr at +0x38 (vtable DllField:0010AFEC, 2 slots)
 class Unk_DllField_vtable_0010AFE8 : public Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010AFE8();  // slots 0,1

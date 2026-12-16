@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSTATUS_VTABLE_000112DC_H
 
 #include "types.h"
+#include "DllStatus/Unk_DllStatus_vtable_000113A8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_000112DC_Poly {
@@ -11,7 +12,10 @@ struct Unk_DllStatus_vtable_000112DC_Poly {
 };
 
 // module DllStatus; vtable of 3 slots
-class Unk_DllStatus_vtable_000112DC {
+// RTTI: app::status::Info; base app::status::IDrawer at +0x0 (Unk_DllStatus_vtable_000113A8); base app::util::G2dLayoutContainer at +0x8 (Unk_main_vtable_005DD480); base app::util::Controller at +0x1c (Unk_main_vtable_005DD470)
+// secondary vptr at +0x8 (vtable DllStatus:000112F0, 2 slots)
+// secondary vptr at +0x1c (vtable DllStatus:00011300, 2 slots)
+class Unk_DllStatus_vtable_000112DC : public Unk_DllStatus_vtable_000113A8 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

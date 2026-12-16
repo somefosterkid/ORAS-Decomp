@@ -3,18 +3,17 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D8950_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DAD0C.h"
+#include "Unk_main_vtable_005D4FDC.h"
 
 
 // module code.bin; vtable of 10 slots
-class Unk_main_vtable_005D8950 : public Unk_main_vtable_005DAD0C {
+// RTTI: nn::nex::FaultRecoveryOperation; base nn::nex::DOOperation at +0x0 (Unk_main_vtable_005D4FDC)
+class Unk_main_vtable_005D8950 : public Unk_main_vtable_005D4FDC {
 public:
     virtual ~Unk_main_vtable_005D8950();  // slots 0,1
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
 };

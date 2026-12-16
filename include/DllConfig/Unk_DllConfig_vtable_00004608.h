@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLCONFIG_VTABLE_00004608_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD480.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllConfig_vtable_00004608_Poly {
@@ -16,11 +17,11 @@ struct Unk_DllConfig_vtable_00004608_Poly {
 };
 
 // module DllConfig; vtable of 2 slots
-class Unk_DllConfig_vtable_00004608 {
+// RTTI: app::config::SettingListLayout; base app::util::G2dLayoutContainer at +0x0 (Unk_main_vtable_005DD480); base app::util::LytUtil at +0x14
+class Unk_DllConfig_vtable_00004608 : public Unk_main_vtable_005DD480 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    u8 unk_4[0x34];
+    virtual ~Unk_DllConfig_vtable_00004608();  // slots 0,1
+    u8 unk_14[0x24];
     Unk_DllConfig_vtable_00004608_Poly *m_38;  // +0x38, 1 fn, slots called 0x4
     u8 unk_3C[0x144];
     Unk_DllConfig_vtable_00004608_Poly *m_180;  // +0x180, 1 fn, slots called 0x4

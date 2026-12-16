@@ -28,6 +28,7 @@ struct Unk_DllUSPassage_vtable_000034E0_Poly {
 };
 
 // module DllUSPassage; vtable of 14 slots
+// RTTI: field::FieldUniqueSequenceFameRoom; base field::FieldUniqueSequence at +0x0
 class Unk_DllUSPassage_vtable_000034E0 {
 public:
     Unk_DllUSPassage_vtable_000034E0();  // ctor DllUSPassage:00001EF0

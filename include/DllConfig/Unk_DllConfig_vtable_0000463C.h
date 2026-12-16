@@ -6,6 +6,7 @@
 
 
 // module DllConfig; vtable of 3 slots
+// RTTI: app::config::IDrawer
 class Unk_DllConfig_vtable_0000463C {
 public:
     virtual void vf0();  // slot 0

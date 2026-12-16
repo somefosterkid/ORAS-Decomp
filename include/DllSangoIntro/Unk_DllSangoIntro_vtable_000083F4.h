@@ -6,6 +6,7 @@
 
 
 // module DllSangoIntro; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllSangoIntro_vtable_000083F4 {
 public:
     Unk_DllSangoIntro_vtable_000083F4();  // ctor DllSangoIntro:00006AF4 DllSangoIntro:00006B44

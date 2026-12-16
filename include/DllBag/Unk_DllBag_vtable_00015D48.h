@@ -15,6 +15,7 @@ struct Unk_DllBag_vtable_00015D48_Poly {
 };
 
 // module DllBag; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllBag_vtable_00015D48 {
 public:
     Unk_DllBag_vtable_00015D48();  // ctor DllBag:0001420C DllBag:00014274

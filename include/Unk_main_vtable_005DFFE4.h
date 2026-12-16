@@ -11,6 +11,7 @@ struct Unk_main_vtable_005DFFE4_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: gflnet::delivery::DeliveryManager; base N3gfl4base9SingletonIN6gflnet8delivery15DeliveryManagerEEE at +0x0
 class Unk_main_vtable_005DFFE4 {
 public:
     virtual void vf0();  // slot 0

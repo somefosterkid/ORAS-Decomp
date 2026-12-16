@@ -32,6 +32,7 @@ struct Unk_main_vtable_005DCB70_Poly {
 };
 
 // module code.bin; vtable of 26 slots
+// RTTI: nw::font::PairFont; base nw::font::Font at +0x0
 class Unk_main_vtable_005DCB70 {
 public:
     virtual void vf0();  // slot 0

@@ -12,6 +12,7 @@ struct Unk_DllColosseum_vtable_00006998_Poly {
 };
 
 // module DllColosseum; vtable of 9 slots
+// RTTI: app::colosseum::MainSystem; base app::ui::UIInputListener at +0x0
 class Unk_DllColosseum_vtable_00006998 {
 public:
     Unk_DllColosseum_vtable_00006998();  // ctor DllColosseum:00005198

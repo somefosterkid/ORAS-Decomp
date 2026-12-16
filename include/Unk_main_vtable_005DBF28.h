@@ -20,6 +20,7 @@ struct Unk_main_vtable_005DBF28_Poly {
 };
 
 // module code.bin; vtable of 35 slots
+// RTTI: nw::lyt::Window; base nw::lyt::Pane at +0x0 (Unk_main_vtable_005DBE20)
 class Unk_main_vtable_005DBF28 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: N2nn3nex14LiteByteStreamILi20EEE; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6130 {
 public:
     Unk_main_vtable_005D6130(u32 a1, u32 a2);  // ctor code.bin:002329FC

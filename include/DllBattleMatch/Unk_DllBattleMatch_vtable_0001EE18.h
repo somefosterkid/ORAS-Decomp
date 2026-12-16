@@ -6,6 +6,7 @@
 
 
 // module DllBattleMatch; vtable of 2 slots
+// RTTI: netapp::battle_match::MainSystem
 class Unk_DllBattleMatch_vtable_0001EE18 {
 public:
     virtual void vf0();  // slot 0

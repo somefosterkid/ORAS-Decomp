@@ -8,6 +8,9 @@
 
 
 // module DllBattleMatch; vtable of 10 slots
+// RTTI: netapp::battle_match::proc::ProcCheckCommunity; base netapp::battle_match::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068); base netapp::battle_match::BattleMatchUIListener at +0x54; base gflnet::nex::NexCommunityListener at +0x58
+// secondary vptr at +0x54 (vtable DllBattleMatch:0001F9A8, 4 slots)
+// secondary vptr at +0x58 (vtable DllBattleMatch:0001F9C0, 6 slots)
 class Unk_DllBattleMatch_vtable_0001F978 {
 public:
     virtual void vf0();  // slot 0

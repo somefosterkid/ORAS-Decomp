@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: nn::nex::ResultRange; base nn::nex::_DDL_ResultRange at +0x0
 class Unk_main_vtable_005D5320 {
 public:
     virtual void vf0();  // slot 0

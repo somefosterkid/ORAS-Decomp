@@ -6,6 +6,7 @@
 
 
 // module DllTitle; vtable of 4 slots
+// RTTI: mw::mo::helper::MobiclipCodecInstantiation; base mw::mo::helper::CodecInstantiation at +0x0
 class Unk_DllTitle_vtable_0001F114 {
 public:
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: N2nw3gfx29PriorMaterialRenderKeyFactoryIyNS0_18BasicRenderElementIyE13ZeroQuantizerEEE; base N2nw3gfx21BasicRenderKeyFactoryIyEE at +0x0
 class Unk_main_vtable_005DBBB0 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 5 slots
+// RTTI: nn::nex::ThreadVariableRoot; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D7358 {
 public:
     Unk_main_vtable_005D7358();  // ctor code.bin:0017ECB0 code.bin:0052DE18 code.bin:0052E25C code.bin:0052E68C

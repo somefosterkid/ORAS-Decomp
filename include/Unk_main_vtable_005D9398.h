@@ -3,17 +3,18 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9398_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DAD0C.h"
 
 
 // module code.bin; vtable of 6 slots
-class Unk_main_vtable_005D9398 : public Unk_main_vtable_005DAD0C {
+// RTTI: nn::nex::RendezVousLoginOperation; base nn::nex::RendezVousOperation at +0x0
+class Unk_main_vtable_005D9398 {
 public:
     virtual ~Unk_main_vtable_005D9398();  // slots 0,1
+    virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
 };
 
-// 32-bit layout: at least 0x88 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -6,6 +6,7 @@
 
 
 // module DllTrainerCase; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllTrainerCase_vtable_000047CC {
 public:
     Unk_DllTrainerCase_vtable_000047CC();  // ctor DllTrainerCase:00000BF8 DllTrainerCase:00000C38 DllTrainerCase:00003B2C DllTrainerCase:00003B68

@@ -6,6 +6,7 @@
 
 
 // module DllTitle; vtable of 6 slots
+// RTTI: movie::Mobiclipper; base gfl::base::AppletInterface at +0x0
 class Unk_DllTitle_vtable_0001F238 {
 public:
     virtual void vf0();  // slot 0

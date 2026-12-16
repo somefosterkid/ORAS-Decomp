@@ -3,13 +3,14 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D7130_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D9068.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D7130 {
+// RTTI: nn::nex::DataStoreRatingLog; base nn::nex::_DDL_DataStoreRatingLog at +0x0 (Unk_main_vtable_005D9068)
+class Unk_main_vtable_005D7130 : public Unk_main_vtable_005D9068 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D7130();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

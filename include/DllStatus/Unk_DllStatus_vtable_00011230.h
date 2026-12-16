@@ -12,6 +12,8 @@ struct Unk_DllStatus_vtable_00011230_Poly {
 };
 
 // module DllStatus; vtable of 3 slots
+// RTTI: app::status::RibbonList; base app::status::IDrawer at +0x0 (Unk_DllStatus_vtable_000113A8); base app::util::LytUtil at +0x8; base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
+// secondary vptr at +0x10 (vtable DllStatus:00011244, 2 slots)
 class Unk_DllStatus_vtable_00011230 {
 public:
     Unk_DllStatus_vtable_00011230();  // ctor DllStatus:0000E7D8 DllStatus:0000E840

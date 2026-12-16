@@ -7,6 +7,7 @@
 
 
 // module DllBattleMatch; vtable of 2 slots
+// RTTI: nn::nex::DataStorePermission; base nn::nex::_DDL_DataStorePermission at +0x0 (Unk_DllBattleMatch_vtable_0001ED88)
 class Unk_DllBattleMatch_vtable_0001ED68 : public Unk_DllBattleMatch_vtable_0001ED88 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001ED68();  // slots 0,1

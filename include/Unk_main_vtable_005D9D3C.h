@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9D3C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D5DB0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D9D3C_Poly {
@@ -11,31 +12,14 @@ struct Unk_main_vtable_005D9D3C_Poly {
 };
 
 // module code.bin; vtable of 6 slots
-class Unk_main_vtable_005D9D3C {
+// RTTI: nn::nex::QueuingSocketTransportBuffer; base nn::nex::QueuingSocket at +0x0 (Unk_main_vtable_005D5DB0)
+class Unk_main_vtable_005D9D3C : public Unk_main_vtable_005D5DB0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3();  // slot 3
+    virtual ~Unk_main_vtable_005D9D3C();  // slots 0,1
+    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
-    u8 unk_4[0x3c];
-    u8 m_40;  // +0x40, 1 fn
-    u8 unk_41[0x3];
-    void * m_44;  // +0x44, 2 fn
-    void * m_48;  // +0x48, 2 fn
-    u8 unk_4C[0x4];
-    u8 m_50;  // +0x50, 1 fn
-    u8 m_51;  // +0x51, 1 fn
-    u8 unk_52[0x6];
-    f32 m_58;  // +0x58, 1 fn
-    f32 m_5c;  // +0x5c, 1 fn
-    f32 m_60;  // +0x60, 1 fn
-    f32 m_64;  // +0x64, 1 fn
-    f32 m_68;  // +0x68, 1 fn
-    f32 m_6c;  // +0x6c, 1 fn
-    f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0xd4];
+    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
+    u8 unk_78[0xd0];
     s8 m_148;  // +0x148, 1 fn
     u8 unk_149[0x43];
     void * m_18c;  // +0x18c, 1 fn

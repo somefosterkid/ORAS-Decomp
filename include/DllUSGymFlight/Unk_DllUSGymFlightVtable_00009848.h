@@ -6,6 +6,7 @@
 
 
 // module DllUSGymFlight; vtable of 14 slots
+// RTTI: field::FieldUniqueSequenceGymFlight; base field::FieldUniqueSequence at +0x0
 class Unk_DllUSGymFlightVtable_00009848 {
 public:
     virtual void vf0();  // slot 0

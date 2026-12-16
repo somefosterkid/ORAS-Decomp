@@ -11,6 +11,7 @@ struct Unk_DllNuts_vtable_0000E6C4_Poly {
 };
 
 // module DllNuts; vtable of 2 slots
+// RTTI: app::nuts2::Model
 class Unk_DllNuts_vtable_0000E6C4 {
 public:
     virtual void vf0();  // slot 0

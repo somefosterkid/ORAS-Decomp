@@ -3,18 +3,17 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBB00_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DB46C.h"
+#include "Unk_main_vtable_005DB7EC.h"
 
 
 // module code.bin; vtable of 9 slots
-class Unk_main_vtable_005DBB00 : public Unk_main_vtable_005DB46C {
+// RTTI: nw::gfx::TransformAnimInterpolator; base nw::gfx::AnimInterpolator at +0x0 (Unk_main_vtable_005DB7EC)
+class Unk_main_vtable_005DBB00 : public Unk_main_vtable_005DB7EC {
 public:
     virtual ~Unk_main_vtable_005DBB00();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf6();  // slot 6
-    u8 unk_3C[0x4];
-    u8 m_40;  // +0x40, 1 fn
 };
 
-// 32-bit layout: at least 0x41 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x43 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -3,29 +3,26 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107254_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DF560.h"
+#include "DllField/Unk_DllField_vtable_0010A848.h"
 
 
 // module DllField; vtable of 11 slots
-class Unk_DllField_vtable_00107254 {
+// RTTI: field::PlayerGrid; base field::FieldUnit at +0x0 (Unk_DllField_vtable_0010A848); base field::CCameraGameTargetInterface at +0x698
+// secondary vptr at +0x4 (vtable DllField:00107270, 1 slots)
+// secondary vptr at +0x698 (vtable DllField:0010727C, 4 slots)
+class Unk_DllField_vtable_00107254 : public Unk_DllField_vtable_0010A848 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
+    virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x4];
-    Unk_main_vtable_005DF560 *m_c;  // +0xc, 4 fn
-    u8 unk_10[0x14];
-    u8 m_24;  // +0x24, 1 fn
-    u8 unk_25[0x673];
+    u8 unk_697[0x1];
     u32 m_698;  // +0x698, 1 fn
     u8 unk_69C[0x23];
     u8 m_6bf;  // +0x6bf, 2 fn

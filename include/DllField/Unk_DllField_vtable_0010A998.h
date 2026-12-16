@@ -11,6 +11,10 @@ struct Unk_DllField_vtable_0010A998_Poly {
 };
 
 // module DllField; vtable of 6 slots
+// RTTI: field::subscreen::pmn::FM_Pmn; base field::subscreen::FM_Base at +0x0 (Unk_DllField_vtable_0010B06C); base field::subscreen::pmn::PMN_UiListener at +0xdc; base field::subscreen::pmn::PMN_UiRequest at +0xe0; base field::subscreen::pmn::TvNaviListener at +0xe4
+// secondary vptr at +0xdc (vtable DllField:0010A9A0, 1 slots)
+// secondary vptr at +0xe0 (vtable DllField:0010A9AC, 1 slots)
+// secondary vptr at +0xe4 (vtable DllField:0010A9B8, 1 slots)
 class Unk_DllField_vtable_0010A998 {
 public:
     Unk_DllField_vtable_0010A998(u32 a1, u32 a2);  // ctor DllField:000B0B9C

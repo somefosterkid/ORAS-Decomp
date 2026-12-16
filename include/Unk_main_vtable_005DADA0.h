@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: nn::ngc::CTR::ProfanityFilter; base nn::ngc::CTR::ProfanityFilterBase at +0x0
 class Unk_main_vtable_005DADA0 {
 public:
     Unk_main_vtable_005DADA0();  // ctor code.bin:0010F64C code.bin:003A489C code.bin:003A491C

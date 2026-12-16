@@ -6,6 +6,7 @@
 
 
 // module DllPoke3Select; vtable of 2 slots
+// RTTI: app::poke3select::G3dResourceLoader
 class Unk_DllPoke3SelectVtable_000078BC {
 public:
     virtual void vf0();  // slot 0

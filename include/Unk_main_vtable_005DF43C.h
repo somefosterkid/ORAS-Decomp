@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: field::RailSystemCameraBehind; base field::RailSystem at +0x0 (Unk_main_vtable_005DEDE0)
 class Unk_main_vtable_005DF43C : public Unk_main_vtable_005DEDE0 {
 public:
     virtual ~Unk_main_vtable_005DF43C();  // slots 0,1

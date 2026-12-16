@@ -6,6 +6,7 @@
 
 
 // module DllBattleVideoSave; vtable of 9 slots
+// RTTI: app::battle_video_save::ParentView::ViewListener; base app::ui::UIInputListener at +0x0
 class Unk_DllBattleVideoSave_vtable_000032BC {
 public:
     virtual void vf0();  // slot 0

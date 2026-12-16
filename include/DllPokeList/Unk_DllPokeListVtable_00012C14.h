@@ -6,6 +6,7 @@
 
 
 // module DllPokeList; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllPokeListVtable_00012C14 {
 public:
     Unk_DllPokeListVtable_00012C14();  // ctor DllPokeList:0000E3F0 DllPokeList:0000E438

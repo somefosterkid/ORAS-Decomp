@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: N2nn3nex19BasicUpdateProtocolINS0_5RangeEEE; base nn::nex::UpdateProtocol at +0x0
 class Unk_main_vtable_005D758C {
 public:
     Unk_main_vtable_005D758C();  // ctor code.bin:00250F0C

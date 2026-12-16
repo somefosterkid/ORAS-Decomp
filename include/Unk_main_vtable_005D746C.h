@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: N2nn3nex19BasicUpdateProtocolINS0_11StationInfoEEE; base nn::nex::UpdateProtocol at +0x0
 class Unk_main_vtable_005D746C {
 public:
     virtual void vf0();  // slot 0

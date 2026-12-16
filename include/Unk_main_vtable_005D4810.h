@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: extsavedata::PlayerPhotoIconSaveData
 class Unk_main_vtable_005D4810 {
 public:
     Unk_main_vtable_005D4810();  // ctor code.bin:001EE1E4

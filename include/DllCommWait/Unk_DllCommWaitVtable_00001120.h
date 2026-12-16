@@ -17,6 +17,7 @@ struct Unk_DllCommWaitVtable_00001120_Poly {
 
 // module DllCommWait; vtable of 2 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: netapp::comm_wait::MainSystem
 class Unk_DllCommWaitVtable_00001120 {
 public:
     Unk_DllCommWaitVtable_00001120();  // ctor DllCommWait:0000085C

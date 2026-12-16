@@ -8,6 +8,7 @@ class Unk_DllField_vtable_00107604;
 
 // module DllPoke3Select; vtable of 7 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: app::poke3select::TransCurve; base N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE at +0x0
 class Unk_DllPoke3SelectVtable_00007898 {
 public:
     Unk_DllPoke3SelectVtable_00007898();  // ctor DllPoke3Select:0000063C

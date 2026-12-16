@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D8750_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D96B0.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D8750 {
+// RTTI: nn::nex::StationIdentification; base nn::nex::_DS_StationIdentification at +0x0 (Unk_main_vtable_005D96B0)
+class Unk_main_vtable_005D8750 : public Unk_main_vtable_005D96B0 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

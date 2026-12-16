@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::DataStorePrepareGetParam; base nn::nex::_DDL_DataStorePrepareGetParam at +0x0 (Unk_main_vtable_005D9F78)
 class Unk_main_vtable_005D9144 : public Unk_main_vtable_005D9F78 {
 public:
     virtual ~Unk_main_vtable_005D9144();  // slots 0,1

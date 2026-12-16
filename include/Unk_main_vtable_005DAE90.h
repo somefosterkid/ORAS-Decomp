@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::pia::local::UdsMessageIn; base nn::nex::VirtualMessageIn at +0x0 (Unk_main_vtable_005D6CBC)
 class Unk_main_vtable_005DAE90 {
 public:
     virtual void vf0();  // slot 0

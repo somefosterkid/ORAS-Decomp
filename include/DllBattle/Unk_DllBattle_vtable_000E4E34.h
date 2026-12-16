@@ -6,6 +6,7 @@
 
 
 // module DllBattle; vtable of 6 slots
+// RTTI: app::travelPokeDemo::trpk_MainScene; base N3app14travelPokeDemo11trpk_ISceneINS0_9trpk_MainEEE at +0x0
 class Unk_DllBattle_vtable_000E4E34 {
 public:
     virtual void vf0();  // slot 0

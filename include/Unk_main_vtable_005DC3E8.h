@@ -6,11 +6,11 @@
 
 
 // module code.bin; vtable of 13 slots
+// RTTI: nw::snd::internal::StreamSound; base nw::snd::internal::BasicSound at +0x0 (Unk_main_vtable_005DC398)
 class Unk_main_vtable_005DC3E8 {
 public:
     virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
+    virtual ~Unk_main_vtable_005DC3E8();  // slots 1,2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

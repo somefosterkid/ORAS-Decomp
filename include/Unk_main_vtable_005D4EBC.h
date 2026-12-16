@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: N2nn3nex10TimedQueueINS0_15NetworkEmulator13NetworkPacketEEE; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D4EBC {
 public:
     virtual void vf0();  // slot 0

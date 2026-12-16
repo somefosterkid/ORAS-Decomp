@@ -15,6 +15,7 @@ struct Unk_main_vtable_005DD65C_Poly {
 };
 
 // module code.bin; vtable of 18 slots
+// RTTI: gfl::fs::File
 class Unk_main_vtable_005DD65C {
 public:
     virtual void vf0();  // slot 0

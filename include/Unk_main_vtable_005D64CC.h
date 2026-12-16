@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: nn::nex::GlobalDiscovery; base nn::nex::OperationCallback at +0x0
 class Unk_main_vtable_005D64CC {
 public:
     virtual void vf0();  // slot 0

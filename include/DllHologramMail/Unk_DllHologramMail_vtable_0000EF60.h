@@ -14,6 +14,7 @@ struct Unk_DllHologramMail_vtable_0000EF60_Poly {
 };
 
 // module DllHologramMail; vtable of 2 slots
+// RTTI: app::hologrammail::PersonManager
 class Unk_DllHologramMail_vtable_0000EF60 {
 public:
     virtual void vf0();  // slot 0

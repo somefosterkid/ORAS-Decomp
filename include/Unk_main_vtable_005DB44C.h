@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nw::ut::FrameHeap; base nw::ut::HeapBase at +0x0 (Unk_main_vtable_005DB43C)
 class Unk_main_vtable_005DB44C : public Unk_main_vtable_005DB43C {
 public:
     virtual ~Unk_main_vtable_005DB44C();  // slots 0,1

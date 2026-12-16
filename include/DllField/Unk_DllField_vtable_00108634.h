@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 4 slots
+// RTTI: N5field6mmodel18ActionCmdAnimationILNS0_4AcmdE121ELNS0_10DrawStatusE117ELNS0_22ActionCmdAnimationModeE1EEE; base field::mmodel::ActionCmdBase at +0x0
 class Unk_DllField_vtable_00108634 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,7 @@
 
 
 // module DllBattleMatch; vtable of 2 slots
+// RTTI: nn::nex::DataStoreRatingInitParamWithSlot; base nn::nex::_DDL_DataStoreRatingInitParamWithSlot at +0x0 (Unk_DllBattleMatch_vtable_0001EDE8)
 class Unk_DllBattleMatch_vtable_0001EDD8 : public Unk_DllBattleMatch_vtable_0001EDE8 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001EDD8();  // slots 0,1

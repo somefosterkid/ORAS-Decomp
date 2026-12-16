@@ -6,6 +6,7 @@
 
 
 // module DllTownmap; vtable of 4 slots
+// RTTI: app::tool::PaneList::CallBack
 class Unk_DllTownmap_vtable_0000F150 {
 public:
     virtual void vf0();  // slot 0

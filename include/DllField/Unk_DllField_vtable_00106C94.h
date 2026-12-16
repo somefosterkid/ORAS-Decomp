@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 2 slots
+// RTTI: app::pss::pss_top_list::CharacterPaneManager
 class Unk_DllField_vtable_00106C94 {
 public:
     virtual void vf0();  // slot 0

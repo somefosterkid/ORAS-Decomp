@@ -11,6 +11,7 @@ struct Unk_DllTrainingAppManager_vtable_000010EC_Poly {
 };
 
 // module DllTrainingAppManager; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllTrainingAppManager_vtable_000010EC {
 public:
     Unk_DllTrainingAppManager_vtable_000010EC();  // ctor DllTrainingAppManager:00000BA8 DllTrainingAppManager:00000C50

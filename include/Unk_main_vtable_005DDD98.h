@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: gfl::grp::g3d::H3dCommandListenerReadTexture0; base gfl::grp::g3d::H3dCommandListener at +0x0
 class Unk_main_vtable_005DDD98 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: app::tool::TalkCursorWindow; base app::tool::TalkWindow at +0x0 (Unk_main_vtable_005DD084)
 class Unk_main_vtable_005DD2CC : public Unk_main_vtable_005DD084 {
 public:
     virtual ~Unk_main_vtable_005DD2CC();  // slots 0,1

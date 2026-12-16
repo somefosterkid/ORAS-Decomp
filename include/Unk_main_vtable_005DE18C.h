@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: gfl::grp::g3d::internal::CallbackConstraintOfTransformNode; base N2nw2ut5Slot2IvPNS_3gfx13TransformNodeEPNS2_12SceneContextENS_2os10IAllocatorEEE at +0x0
 class Unk_main_vtable_005DE18C {
 public:
     virtual void vf0();  // slot 0

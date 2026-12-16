@@ -11,6 +11,7 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007494_Poly {
 };
 
 // module DllFieldEventSecretBaseMyBasePc; vtable of 5 slots
+// RTTI: field::secretBase::layout::StateCursorMoveWithGoodsAdd; base field::secretBase::layout::IState at +0x0
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007494 {
 public:
     virtual void vf0();  // slot 0

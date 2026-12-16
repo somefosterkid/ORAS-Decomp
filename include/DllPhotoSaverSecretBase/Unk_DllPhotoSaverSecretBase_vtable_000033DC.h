@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLPHOTOSAVERSECRETBASE_VTABLE_000033DC_H
 
 #include "types.h"
-#include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_000034E8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly {
@@ -17,7 +16,9 @@ struct Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly {
 };
 
 // module DllPhotoSaverSecretBase; vtable of 13 slots
-class Unk_DllPhotoSaverSecretBase_vtable_000033DC : public Unk_DllPhotoSaverSecretBase_vtable_000034E8 {
+// RTTI: app::PhotoSaverProc_SecretBase; base app::PhotoSaverProc at +0x0
+// secondary vptr at +0x20 (vtable DllPhotoSaverSecretBase:00003418, 3 slots)
+class Unk_DllPhotoSaverSecretBase_vtable_000033DC {
 public:
     virtual ~Unk_DllPhotoSaverSecretBase_vtable_000033DC();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -31,7 +32,8 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    u8 unk_18[0x4];
+    u32 m_4;  // +0x4, 2 fn
+    u8 unk_8[0x14];
     void * m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x4];
     u32 m_24;  // +0x24, 2 fn

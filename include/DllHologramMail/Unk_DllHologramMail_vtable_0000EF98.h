@@ -6,6 +6,7 @@
 
 
 // module DllHologramMail; vtable of 6 slots
+// RTTI: app::hologrammail::JpegDecodeThread; base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
 class Unk_DllHologramMail_vtable_0000EF98 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,7 @@
 class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 2 slots
+// RTTI: pml::personal::MegaEvolveTableCache
 class Unk_main_vtable_005DE87C {
 public:
     Unk_main_vtable_005DE87C(Unk_main_vtable_005E1930 *a1);  // ctor code.bin:0011F364

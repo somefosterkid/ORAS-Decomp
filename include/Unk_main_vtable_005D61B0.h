@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: nn::nex::PRUDPMessageV0; base nn::nex::PRUDPMessageInterface at +0x0; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D61B0 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module DllSequence; vtable of 12 slots
+// RTTI: xy_system::sequence::CommandPaneFollowModel; base xy_system::sequence::ICommand at +0x0
 class Unk_DllSequence_vtable_0001871C {
 public:
     virtual void vf0();  // slot 0

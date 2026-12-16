@@ -21,6 +21,7 @@ struct Unk_main_vtable_005D6430_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: N2nn3nex15AnyObjectHolderINS0_9GatheringENS0_6StringEEE; base N2nn3nex6HolderINS0_9GatheringEEE at +0x4
 class Unk_main_vtable_005D6430 {
 public:
     Unk_main_vtable_005D6430();  // ctor code.bin:001C16CC code.bin:0029C96C code.bin:00425714 code.bin:00426D84

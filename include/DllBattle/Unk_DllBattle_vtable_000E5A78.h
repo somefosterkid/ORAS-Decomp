@@ -23,6 +23,7 @@ struct Unk_DllBattle_vtable_000E5A78_Poly {
 };
 
 // module DllBattle; vtable of 7 slots
+// RTTI: btl::app::PokeStatus; base btl::app::IPokeStatus at +0x0
 class Unk_DllBattle_vtable_000E5A78 {
 public:
     virtual void vf0();  // slot 0

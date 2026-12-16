@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 16 slots
+// RTTI: nn::nex::StationManager; base nn::nex::SystemComponent at +0x0
 class Unk_main_vtable_005D631C {
 public:
     virtual void vf0();  // slot 0

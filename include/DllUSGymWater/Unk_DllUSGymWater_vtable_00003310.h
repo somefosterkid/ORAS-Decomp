@@ -77,6 +77,7 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
 };
 
 // module DllUSGymWater; vtable of 14 slots
+// RTTI: field::FieldUniqueSequenceGymWater; base field::FieldUniqueSequence at +0x0
 class Unk_DllUSGymWater_vtable_00003310 {
 public:
     virtual void vf0();  // slot 0

@@ -11,6 +11,7 @@ struct Unk_DllSangoIntro_vtable_00008320_Poly {
 };
 
 // module DllSangoIntro; vtable of 2 slots
+// RTTI: app::sango_intro::IntroMsg
 class Unk_DllSangoIntro_vtable_00008320 {
 public:
     virtual void vf0();  // slot 0

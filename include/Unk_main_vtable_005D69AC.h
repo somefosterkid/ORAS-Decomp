@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D69AC_Poly {
 };
 
 // module code.bin; vtable of 13 slots
+// RTTI: nn::nex::JobManageAccount; base nn::nex::StepSequenceJob at +0x0
 class Unk_main_vtable_005D69AC {
 public:
     virtual void vf0();  // slot 0

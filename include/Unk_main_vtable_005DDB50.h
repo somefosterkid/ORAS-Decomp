@@ -7,6 +7,7 @@
 class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 2 slots
+// RTTI: gfl::grp::g3d::ObjectManager
 class Unk_main_vtable_005DDB50 {
 public:
     Unk_main_vtable_005DDB50(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:0037A340

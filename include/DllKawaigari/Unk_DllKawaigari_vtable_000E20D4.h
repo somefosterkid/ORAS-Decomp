@@ -3,19 +3,16 @@
 #define INCLUDE_UNK_DLLKAWAIGARI_VTABLE_000E20D4_H
 
 #include "types.h"
+#include "DllKawaigari/Unk_DllKawaigari_vtable_000E1F94.h"
 
 
 // module DllKawaigari; vtable of 4 slots
-class Unk_DllKawaigari_vtable_000E20D4 {
+// RTTI: kawaigari::LoveLook; base kawaigari::LoveLookBase at +0x0 (Unk_DllKawaigari_vtable_000E1F94)
+class Unk_DllKawaigari_vtable_000E20D4 : public Unk_DllKawaigari_vtable_000E1F94 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    u32 m_4;  // +0x4, 1 fn
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0x2];
-    u8 m_e;  // +0xe, 1 fn
 };
 
 // 32-bit layout: at least 0xf bytes (highest member seen); allocation sites disagree or are absent

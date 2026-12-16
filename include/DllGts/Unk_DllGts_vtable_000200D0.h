@@ -6,6 +6,7 @@
 
 
 // module DllGts; vtable of 2 slots
+// RTTI: nn::nex::GlobalTradeStationRecordKey; base nn::nex::_DDL_GlobalTradeStationRecordKey at +0x0
 class Unk_DllGts_vtable_000200D0 {
 public:
     virtual void vf0();  // slot 0

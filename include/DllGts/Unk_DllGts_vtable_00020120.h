@@ -3,14 +3,14 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020120_H
 
 #include "types.h"
+#include "DllGts/Unk_DllGts_vtable_000201A0.h"
 
 
 // module DllGts; vtable of 2 slots
-class Unk_DllGts_vtable_00020120 {
+// RTTI: nn::nex::DataStoreChangeMetaCompareParam; base nn::nex::_DDL_DataStoreChangeMetaCompareParam at +0x0 (Unk_DllGts_vtable_000201A0)
+class Unk_DllGts_vtable_00020120 : public Unk_DllGts_vtable_000201A0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    u32 m_4;  // +0x4, 1 fn
+    virtual ~Unk_DllGts_vtable_00020120();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

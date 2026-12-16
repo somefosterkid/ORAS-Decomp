@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: gflnet::p2p::P2pAutoScanThread; base gflnet::base::NetThread at +0x0
 class Unk_main_vtable_005DFDDC {
 public:
     virtual void vf0();  // slot 0

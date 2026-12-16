@@ -6,6 +6,7 @@
 
 
 // module DllPuzzle; vtable of 2 slots
+// RTTI: app::puzzle::BgUp; base app::util::LytUtil at +0x4
 class Unk_DllPuzzle_vtable_0000F4F0 {
 public:
     Unk_DllPuzzle_vtable_0000F4F0();  // ctor DllPuzzle:0000304C

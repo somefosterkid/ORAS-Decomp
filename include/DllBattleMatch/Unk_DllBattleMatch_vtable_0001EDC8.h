@@ -6,6 +6,7 @@
 
 
 // module DllBattleMatch; vtable of 2 slots
+// RTTI: nn::nex::_DDL_DataStorePreparePostParam; base nn::nex::RootObject at +0x0
 class Unk_DllBattleMatch_vtable_0001EDC8 {
 public:
     virtual void vf0();  // slot 0

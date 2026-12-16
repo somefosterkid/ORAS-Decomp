@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLWAZAOBOE_VTABLE_0000797C_H
 
 #include "types.h"
+#include "DllWazaOboe/Unk_DllWazaOboe_vtable_000079F0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllWazaOboe_vtable_0000797C_Poly {
@@ -18,7 +19,8 @@ struct Unk_DllWazaOboe_vtable_0000797C_Poly {
 };
 
 // module DllWazaOboe; vtable of 4 slots
-class Unk_DllWazaOboe_vtable_0000797C {
+// RTTI: app::wazaoboe::LowerContest; base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0); base app::util::LytUtil at +0x1c
+class Unk_DllWazaOboe_vtable_0000797C : public Unk_DllWazaOboe_vtable_000079F0 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

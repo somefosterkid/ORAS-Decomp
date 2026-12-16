@@ -6,6 +6,7 @@
 
 
 // module DllContestOhirome; vtable of 6 slots
+// RTTI: contest::Ohirome_FinalizeScene; base N7contest6ISceneINS_11OhiromeMainEEE at +0x0
 class Unk_DllContestOhirome_vtable_00003510 {
 public:
     virtual void vf0();  // slot 0

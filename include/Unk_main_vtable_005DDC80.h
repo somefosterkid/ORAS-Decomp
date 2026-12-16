@@ -7,6 +7,7 @@
 class Unk_main_vtable_005DDA20;
 
 // module code.bin; vtable of 2 slots
+// RTTI: gfl::grp::g3d::H3dAnimationManager
 class Unk_main_vtable_005DDC80 {
 public:
     Unk_main_vtable_005DDC80(Unk_main_vtable_005DDA20 *a1);  // ctor code.bin:00397760

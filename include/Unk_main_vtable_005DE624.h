@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: gfl::heap::FndAllocator; base nn::fnd::IAllocator at +0x0
 class Unk_main_vtable_005DE624 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 5 slots
+// RTTI: nn::nex::EventLog; base nn::nex::Log at +0x0 (Unk_main_vtable_005DA5C4)
 class Unk_main_vtable_005DABCC : public Unk_main_vtable_005DA5C4 {
 public:
     virtual ~Unk_main_vtable_005DABCC();  // slots 0,1

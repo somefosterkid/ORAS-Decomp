@@ -23,6 +23,7 @@ struct Unk_DllBattle_vtable_000E5BA4_Poly {
 };
 
 // module DllBattle; vtable of 7 slots
+// RTTI: btl::app::RepairCommand; base btl::app::IRepairCommand at +0x0
 class Unk_DllBattle_vtable_000E5BA4 {
 public:
     virtual void vf0();  // slot 0

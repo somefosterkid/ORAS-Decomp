@@ -6,6 +6,7 @@
 
 
 // module DllContestResult; vtable of 6 slots
+// RTTI: contest::Result_FinalizeScene; base N7contest6ISceneINS_10ResultMainEEE at +0x0
 class Unk_DllContestResultVtable_0000474C {
 public:
     Unk_DllContestResultVtable_0000474C();  // ctor DllContestResult:00001BFC

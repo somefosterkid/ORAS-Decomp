@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: xynet::vct::XyNetVct
 class Unk_main_vtable_005DF9DC {
 public:
     Unk_main_vtable_005DF9DC();  // ctor code.bin:0041CE10

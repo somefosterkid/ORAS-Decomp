@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 22 slots
+// RTTI: nw::snd::internal::CachedFileStream; base nw::io::FileStream at +0x0
 class Unk_main_vtable_005DC518 {
 public:
     virtual void vf0();  // slot 0

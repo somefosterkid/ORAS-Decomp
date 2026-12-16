@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001ED78_H
 
 #include "types.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001EDB8.h"
 
 
 // module DllBattleMatch; vtable of 2 slots
-class Unk_DllBattleMatch_vtable_0001ED78 {
+// RTTI: nn::nex::DataStoreRatingInitParam; base nn::nex::_DDL_DataStoreRatingInitParam at +0x0 (Unk_DllBattleMatch_vtable_0001EDB8)
+class Unk_DllBattleMatch_vtable_0001ED78 : public Unk_DllBattleMatch_vtable_0001EDB8 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

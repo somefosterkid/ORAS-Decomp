@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: xy_system::skybox::Skybox
 class Unk_main_vtable_005E14A8 {
 public:
     Unk_main_vtable_005E14A8(u32 a1);  // ctor code.bin:0010D9E0

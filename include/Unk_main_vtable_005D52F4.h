@@ -3,14 +3,15 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D52F4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DA780.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D52F4 {
+// RTTI: N2nn3nex11RefTemplateINS0_7StationEEE; base nn::nex::DORef at +0x0 (Unk_main_vtable_005DA780)
+class Unk_main_vtable_005D52F4 : public Unk_main_vtable_005DA780 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D52F4();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x64 bytes (highest member seen); allocation sites disagree or are absent
 #endif

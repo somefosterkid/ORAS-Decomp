@@ -7,6 +7,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::DataStoreReqPostInfo; base nn::nex::_DDL_DataStoreReqPostInfo at +0x0 (Unk_main_vtable_005D964C)
 class Unk_main_vtable_005D79A4 : public Unk_main_vtable_005D964C {
 public:
     virtual ~Unk_main_vtable_005D79A4();  // slots 0,1

@@ -17,6 +17,7 @@ struct Unk_main_vtable_005D6184_Poly {
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005DAC58 at +0x48 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005D6184 at +0xa8 (its constructor is called on this before the vptr store)
+// RTTI: nn::nex::MutexPrimitive; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6184 {
 public:
     Unk_main_vtable_005D6184();  // ctor code.bin:0018B220 code.bin:0020A3E4 code.bin:00211204 code.bin:00225598 code.bin:002269D4 code.bin:002277CC code.bin:00228A68 code.bin:0022CB9C code.bin:0023340C code.bin:00233448 code.bin:002353CC code.bin:00235408 code.bin:00235898 code.bin:002358E8 code.bin:00237728 code.bin:00237758 code.bin:00240614 code.bin:00241610 code.bin:00241B7C code.bin:00241C30 code.bin:00252C98 code.bin:00264A90 code.bin:00265204 code.bin:0026D504 code.bin:0026E334 code.bin:0026E38C code.bin:0026E970 code.bin:00279B14 code.bin:00279C00 code.bin:002928C0 code.bin:002A0760 code.bin:002A64D8 code.bin:002AFEE8 code.bin:002B1FE8 code.bin:0052DE18 code.bin:0052E25C code.bin:0052E68C code.bin:0052E7F8 code.bin:0052E850 code.bin:0052FB30 code.bin:0052FBC4 code.bin:0052FD38 code.bin:005300B4 code.bin:0053050C code.bin:005305F8

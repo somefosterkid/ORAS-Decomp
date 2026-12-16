@@ -8,6 +8,7 @@
 
 
 // module code.bin; vtable of 10 slots
+// RTTI: nn::nex::FetchContext; base nn::nex::ActiveDOCallContext at +0x0
 class Unk_main_vtable_005D55BC {
 public:
     virtual void vf0();  // slot 0

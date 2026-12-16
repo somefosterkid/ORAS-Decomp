@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: netapp::subscription::SubscriptionNotificationListener; base nn::nex::NotificationEventHandler at +0x0
 class Unk_main_vtable_005E02D4 {
 public:
     virtual void vf0();  // slot 0

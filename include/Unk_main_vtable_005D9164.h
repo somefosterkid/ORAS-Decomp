@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D9164_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::DistanceComputationCache; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D9164 {
 public:
     Unk_main_vtable_005D9164();  // ctor code.bin:002AC864 code.bin:002ACA80

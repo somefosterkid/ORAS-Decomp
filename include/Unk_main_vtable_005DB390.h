@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: N2nn6crypto3AesILj16EEE; base nn::crypto::BlockCipher at +0x0
 class Unk_main_vtable_005DB390 {
 public:
     virtual void vf0();  // slot 0

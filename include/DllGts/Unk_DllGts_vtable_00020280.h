@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020280_H
 
 #include "types.h"
+#include "DllGts/Unk_DllGts_vtable_000202E0.h"
 
 
 // module DllGts; vtable of 2 slots
-class Unk_DllGts_vtable_00020280 {
+// RTTI: nn::nex::GlobalTradeStationPrepareTradePokemonResult; base nn::nex::_DDL_GlobalTradeStationPrepareTradePokemonResult at +0x0 (Unk_DllGts_vtable_000202E0)
+class Unk_DllGts_vtable_00020280 : public Unk_DllGts_vtable_000202E0 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

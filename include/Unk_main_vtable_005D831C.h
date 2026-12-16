@@ -3,15 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D831C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D645C.h"
 
 
 // module code.bin; vtable of 3 slots
-class Unk_main_vtable_005D831C {
+// RTTI: nn::nex::ForcedCriticalSection; base nn::nex::CriticalSection at +0x0 (Unk_main_vtable_005D645C)
+class Unk_main_vtable_005D831C : public Unk_main_vtable_005D645C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D831C();  // slots 0,1
     virtual void vf2();  // slot 2
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
 #endif

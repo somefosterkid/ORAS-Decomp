@@ -7,6 +7,7 @@
 
 // module DllPssCharaMenu; vtable of 12 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: app::pss::pss_charamenu::MainSystem; base app::pss::pss_charamenu::PssCharaMenuUIListener at +0x0
 class Unk_DllPssCharaMenu_vtable_000042BC {
 public:
     Unk_DllPssCharaMenu_vtable_000042BC();  // ctor DllPssCharaMenu:00003608

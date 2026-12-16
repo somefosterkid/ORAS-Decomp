@@ -6,6 +6,7 @@
 
 
 // module DllTitle; vtable of 13 slots
+// RTTI: MoLiveReaderCtr; base MoLive::Reader at +0x0
 class Unk_DllTitle_vtable_0001F078 {
 public:
     virtual void vf0();  // slot 0

@@ -12,6 +12,7 @@ struct Unk_DllPokeListVtable_000129C4_Poly {
 };
 
 // module DllPokeList; vtable of 2 slots
+// RTTI: app::pokelist::StaticWork
 class Unk_DllPokeListVtable_000129C4 {
 public:
     Unk_DllPokeListVtable_000129C4(u32 a1, Unk_main_vtable_005E1930 *a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // ctor DllPokeList:00002288

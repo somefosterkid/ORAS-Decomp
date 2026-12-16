@@ -6,6 +6,7 @@
 
 
 // module DllFieldEventEntranceIn; vtable of 8 slots
+// RTTI: field::EventEntranceInPerformanceBase; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventEntranceIn_vtable_00002818 {
 public:
     virtual void vf0();  // slot 0

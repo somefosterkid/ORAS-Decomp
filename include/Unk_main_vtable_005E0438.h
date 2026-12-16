@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 11 slots
+// RTTI: netapp::pss::PssBattleMatchingInfo; base netapp::pss::PssMatchingInfoInterface at +0x0
 class Unk_main_vtable_005E0438 {
 public:
     Unk_main_vtable_005E0438();  // ctor code.bin:00114B8C

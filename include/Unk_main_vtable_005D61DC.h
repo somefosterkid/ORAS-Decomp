@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: nn::nex::PRUDPMessageV1; base nn::nex::PRUDPMessageInterface at +0x0; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D61DC {
 public:
     Unk_main_vtable_005D61DC();  // ctor code.bin:0018592C

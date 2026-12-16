@@ -7,6 +7,7 @@
 
 
 // module DllUSSecretBase; vtable of 22 slots
+// RTTI: field::secretBase::SecretBaseGoodsModelKokunoMugen; base field::secretBase::SecretBaseGoodsModel at +0x0 (Unk_DllUSSecretBase_vtable_00012344)
 class Unk_DllUSSecretBase_vtable_00012E84 : public Unk_DllUSSecretBase_vtable_00012344 {
 public:
     virtual ~Unk_DllUSSecretBase_vtable_00012E84();  // slots 0,1

@@ -6,6 +6,7 @@
 
 
 // module DllBattle; vtable of 2 slots
+// RTTI: btl::PokeListManager
 class Unk_DllBattle_vtable_000E57D0 {
 public:
     virtual void vf0();  // slot 0

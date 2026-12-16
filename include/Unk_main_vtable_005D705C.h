@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::NotificationEvent; base nn::nex::_DDL_NotificationEvent at +0x0 (Unk_main_vtable_005D8BE0)
 class Unk_main_vtable_005D705C {
 public:
     virtual void vf0();  // slot 0

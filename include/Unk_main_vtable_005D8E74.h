@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D8E74_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D9DC0.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D8E74 {
+// RTTI: nn::nex::DataStoreNotificationV1; base nn::nex::_DDL_DataStoreNotificationV1 at +0x0 (Unk_main_vtable_005D9DC0)
+class Unk_main_vtable_005D8E74 : public Unk_main_vtable_005D9DC0 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

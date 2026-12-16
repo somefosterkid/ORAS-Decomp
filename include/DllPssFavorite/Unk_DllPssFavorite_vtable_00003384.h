@@ -6,6 +6,7 @@
 
 
 // module DllPssFavorite; vtable of 2 slots
+// RTTI: app::pss::pss_favorite::FavoritePane
 class Unk_DllPssFavorite_vtable_00003384 {
 public:
     Unk_DllPssFavorite_vtable_00003384();  // ctor DllPssFavorite:000015B4

@@ -12,6 +12,7 @@ struct Unk_DllRandomTrade_vtable_000054BC_Poly {
 };
 
 // module DllRandomTrade; vtable of 2 slots
+// RTTI: netapp::randomtrade::RandomTradeDemoCall
 class Unk_DllRandomTrade_vtable_000054BC {
 public:
     virtual void vf0();  // slot 0

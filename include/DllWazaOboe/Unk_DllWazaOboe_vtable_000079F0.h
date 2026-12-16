@@ -6,6 +6,7 @@
 
 
 // module DllWazaOboe; vtable of 4 slots
+// RTTI: app::wazaoboe::Base
 class Unk_DllWazaOboe_vtable_000079F0 {
 public:
     virtual void vf0();  // slot 0

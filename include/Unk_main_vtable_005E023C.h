@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005E023C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005E022C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005E023C_Poly {
@@ -11,7 +12,8 @@ struct Unk_main_vtable_005E023C_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005E023C {
+// RTTI: netapp::assist_power::AssistPowerManager; base netapp::assist_power::PowerPoint at +0x0 (Unk_main_vtable_005E022C)
+class Unk_main_vtable_005E023C : public Unk_main_vtable_005E022C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

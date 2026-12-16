@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: N2nn3nex8CallbackINS0_15StepSequenceJobEPNS2_4StepEEE; base nn::nex::CallbackRoot at +0x0
 class Unk_main_vtable_005DAAD8 {
 public:
     virtual void vf0();  // slot 0

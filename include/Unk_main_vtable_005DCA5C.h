@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: N2nw4font16TagProcessorBaseIcEE
 class Unk_main_vtable_005DCA5C {
 public:
     virtual void vf0();  // slot 0

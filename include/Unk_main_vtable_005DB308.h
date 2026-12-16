@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 11 slots
+// RTTI: nn::crypto::CcmEncryptor; base nn::crypto::AuthenticatedEncryptor at +0x0
 class Unk_main_vtable_005DB308 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: nn::nex::LogDeviceConsole; base nn::nex::LogDevice at +0x0
 class Unk_main_vtable_005D6A20 {
 public:
     virtual void vf0();  // slot 0

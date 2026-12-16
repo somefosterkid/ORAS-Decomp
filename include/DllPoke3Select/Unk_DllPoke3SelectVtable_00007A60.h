@@ -7,6 +7,7 @@
 class Unk_DllField_vtable_00107604;
 
 // module DllPoke3Select; vtable of 2 slots
+// RTTI: app::poke3select::Camera
 class Unk_DllPoke3SelectVtable_00007A60 {
 public:
     Unk_DllPoke3SelectVtable_00007A60(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPoke3Select:00002664

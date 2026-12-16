@@ -13,6 +13,7 @@ struct Unk_main_vtable_005DA6E4_Poly {
 };
 
 // module code.bin; vtable of 5 slots
+// RTTI: N2nn3nex45DataStoreCheckConsistencyEventListenerAdaptorINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEEE; base N2nn3nex39DataStoreGetObjectEventListenerTemplateIyEE at +0x0; base nn::nex::RootObject at +0x0; base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005DA6E4 {
 public:
     Unk_main_vtable_005DA6E4();  // ctor code.bin:0053D9A4

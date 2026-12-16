@@ -6,6 +6,7 @@
 
 
 // module DllGts; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllGts_vtable_000202F0 {
 public:
     Unk_DllGts_vtable_000202F0();  // ctor DllGts:0001BAC4 DllGts:0001BB18

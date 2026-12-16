@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 12 slots
+// RTTI: N2nn3nex13MethodCallJobINS0_14MatchOperationEiNS0_3JobEEE; base nn::nex::Job at +0x0
 class Unk_main_vtable_005D5C38 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module DllTradeDemo; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllTradeDemo_vtable_00002118 {
 public:
     Unk_DllTradeDemo_vtable_00002118();  // ctor DllTradeDemo:00001970 DllTradeDemo:000019F0

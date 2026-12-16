@@ -16,6 +16,7 @@ struct Unk_main_vtable_005D5F88_Poly {
 };
 
 // module code.bin; vtable of 22 slots
+// RTTI: nn::nex::ClientProtocol; base nn::nex::Protocol at +0x0
 class Unk_main_vtable_005D5F88 {
 public:
     Unk_main_vtable_005D5F88();  // ctor code.bin:00178DFC

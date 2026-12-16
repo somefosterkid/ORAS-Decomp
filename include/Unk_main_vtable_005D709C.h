@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 25 slots
+// RTTI: nn::nex::_DOC_SessionClock; base N2nn3nex15DOClassTemplateINS0_16_DO_SessionClockENS0_11_DOC_RootDOEEE at +0x0
 class Unk_main_vtable_005D709C {
 public:
     virtual void vf0();  // slot 0

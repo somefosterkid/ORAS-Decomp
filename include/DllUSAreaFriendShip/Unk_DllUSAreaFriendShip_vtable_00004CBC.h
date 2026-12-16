@@ -6,6 +6,7 @@
 
 
 // module DllUSAreaFriendShip; vtable of 14 slots
+// RTTI: field::FieldUniqueSequenceAreaFriendShip; base field::FieldUniqueSequence at +0x0
 class Unk_DllUSAreaFriendShip_vtable_00004CBC {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: nw::snd::SoundActor; base nw::snd::SoundStartable at +0x0
 class Unk_main_vtable_005DC1A4 {
 public:
     virtual void vf0();  // slot 0

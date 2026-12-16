@@ -3,31 +3,17 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF3F4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DF38C.h"
 
 
 // module code.bin; vtable of 8 slots
-class Unk_main_vtable_005DF3F4 {
+// RTTI: field::EventMapChangeTeleport; base field::EventMapChangeDefault at +0x0 (Unk_main_vtable_005DF38C)
+class Unk_main_vtable_005DF3F4 : public Unk_main_vtable_005DF38C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
-    u8 unk_4[0x14];
-    u32 m_18;  // +0x18, 1 fn
-    u8 m_1c;  // +0x1c, 1 fn
-    u8 m_1d;  // +0x1d, 1 fn
-    u8 unk_1E[0x43];
-    u8 m_61;  // +0x61, 1 fn
-    u8 unk_62[0x1];
-    u8 m_63;  // +0x63, 1 fn
-    u8 m_64;  // +0x64, 1 fn
-    u8 unk_65[0x14];
-    u8 m_79;  // +0x79, 1 fn
-    u8 m_7a;  // +0x7a, 1 fn
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
 };
 
 // 32-bit layout: at least 0x7b bytes (highest member seen); allocation sites disagree or are absent

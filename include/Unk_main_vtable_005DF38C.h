@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 8 slots
+// RTTI: field::EventMapChangeDefault; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF38C {
 public:
     virtual void vf0();  // slot 0

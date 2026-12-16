@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 2 slots
+// RTTI: field::FieldReverbManager
 class Unk_DllField_vtable_001076AC {
 public:
     Unk_DllField_vtable_001076AC();  // ctor DllField:0009BBCC

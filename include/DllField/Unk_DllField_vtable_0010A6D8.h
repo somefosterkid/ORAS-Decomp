@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 7 slots
+// RTTI: field::script::PostmanActionPoke; base field::script::PostmanAction at +0x0
 class Unk_DllField_vtable_0010A6D8 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: N2nn3nex12ObjectThreadINS0_15SocketTransportEPvEE; base nn::nex::ObjectThreadRoot at +0x0
 class Unk_main_vtable_005D56EC {
 public:
     virtual void vf0();  // slot 0

@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB88C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DBD04.h"
 
 
 // module code.bin; vtable of 13 slots
-class Unk_main_vtable_005DB88C {
+// RTTI: nw::gfx::StandardSkeleton; base nw::gfx::Skeleton at +0x0 (Unk_main_vtable_005DBD04)
+class Unk_main_vtable_005DB88C : public Unk_main_vtable_005DBD04 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -23,5 +25,5 @@ public:
     virtual void vf12();  // slot 12
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -6,6 +6,7 @@
 
 
 // module DllPorocCase; vtable of 2 slots
+// RTTI: app::poroc_case::MenuCursor
 class Unk_DllPorocCase_vtable_0001090C {
 public:
     virtual void vf0();  // slot 0

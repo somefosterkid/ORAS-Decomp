@@ -3,36 +3,17 @@
 #define INCLUDE_UNK_DLLFIELDEVENTENTRANCEIN_VTABLE_00002840_H
 
 #include "types.h"
+#include "DllFieldEventEntranceIn/Unk_DllFieldEventEntranceIn_vtable_00002818.h"
 
 
 // module DllFieldEventEntranceIn; vtable of 8 slots
-class Unk_DllFieldEventEntranceIn_vtable_00002840 {
+// RTTI: field::EventEntranceInPerformanceDOOR; base field::EventEntranceInPerformanceBase at +0x0 (Unk_DllFieldEventEntranceIn_vtable_00002818)
+class Unk_DllFieldEventEntranceIn_vtable_00002840 : public Unk_DllFieldEventEntranceIn_vtable_00002818 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u8 unk_4[0x14];
-    u32 m_18;  // +0x18, 1 fn
-    void * m_1c;  // +0x1c, 3 fn
-    u8 unk_20[0x1];
-    u8 m_21;  // +0x21, 1 fn
-    u8 m_22;  // +0x22, 1 fn
-    u8 m_23;  // +0x23, 2 fn
-    u32 m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 1 fn
-    s16 m_3c;  // +0x3c, 1 fn
-    s8 m_3e;  // +0x3e, 1 fn
-    u8 unk_3F[0x1];
-    u8 m_40;  // +0x40, 1 fn
     u8 m_41;  // +0x41, 1 fn
     u8 unk_42[0x2];
     f32 m_44;  // +0x44, 1 fn

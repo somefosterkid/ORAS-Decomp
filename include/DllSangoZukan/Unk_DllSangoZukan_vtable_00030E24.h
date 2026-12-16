@@ -6,6 +6,7 @@
 
 
 // module DllSangoZukan; vtable of 3 slots
+// RTTI: app::sango_zukan::ZukanDrumTouchBarListener; base app::ui::UITouchBarListener at +0x0
 class Unk_DllSangoZukan_vtable_00030E24 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

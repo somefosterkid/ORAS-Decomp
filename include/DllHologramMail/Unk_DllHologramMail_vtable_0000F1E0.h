@@ -6,6 +6,8 @@
 
 
 // module DllHologramMail; vtable of 17 slots
+// RTTI: app::hologrammail::boss::NetworkBossLoader; base app::hologrammail::NetworkParentViewListener at +0x0; base gflnet::boss::BossEventListener at +0x4
+// secondary vptr at +0x4 (vtable DllHologramMail:0000F22C, 9 slots)
 class Unk_DllHologramMail_vtable_0000F1E0 {
 public:
     virtual void vf0();  // slot 0

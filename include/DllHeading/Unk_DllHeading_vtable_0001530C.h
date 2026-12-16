@@ -6,6 +6,7 @@
 
 
 // module DllHeading; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllHeading_vtable_0001530C {
 public:
     Unk_DllHeading_vtable_0001530C();  // ctor DllHeading:00008824 DllHeading:0000885C

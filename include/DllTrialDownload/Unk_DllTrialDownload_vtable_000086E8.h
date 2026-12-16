@@ -6,6 +6,8 @@
 
 
 // module DllTrialDownload; vtable of 11 slots
+// RTTI: netapp::trial::TrialDownloadRecv; base gflnet::delivery::DeliveryRecvListener at +0x0; base gflnet::delivery::DeliveryFileListFilter at +0x4
+// secondary vptr at +0x4 (vtable DllTrialDownload:0000871C, 3 slots)
 class Unk_DllTrialDownload_vtable_000086E8 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

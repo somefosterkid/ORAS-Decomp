@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 27 slots
+// RTTI: nw::font::ResFontBase; base nw::font::Font at +0x0
 class Unk_main_vtable_005DC9E8 {
 public:
     Unk_main_vtable_005DC9E8();  // ctor code.bin:0011C274

@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D99F4_Poly {
 };
 
 // module code.bin; vtable of 8 slots
+// RTTI: nn::nex::TransportBufferMultiThread; base nn::nex::TransportBufferThreadInterface at +0x0
 class Unk_main_vtable_005D99F4 {
 public:
     virtual void vf0();  // slot 0

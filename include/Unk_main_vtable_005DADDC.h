@@ -3,14 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DADDC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DADCC.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005DADDC {
+// RTTI: nn::nwm::BeaconScanResultReader; base nn::nwm::ScanResultReaderBase at +0x0 (Unk_main_vtable_005DADCC)
+class Unk_main_vtable_005DADDC : public Unk_main_vtable_005DADCC {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
 #endif

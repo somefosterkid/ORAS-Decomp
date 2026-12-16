@@ -11,6 +11,7 @@ struct Unk_main_vtable_005DEEA4_Poly {
 };
 
 // module code.bin; vtable of 6 slots
+// RTTI: field::EventBattleDll; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DEEA4 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module DllEggDemo; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllEggDemo_vtable_00002134 {
 public:
     Unk_DllEggDemo_vtable_00002134();  // ctor DllEggDemo:00001614 DllEggDemo:00001694

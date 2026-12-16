@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::TransportStreamManager; base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D8B6C {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

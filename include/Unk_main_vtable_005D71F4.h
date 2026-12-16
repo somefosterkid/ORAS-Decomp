@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D71F4_Poly {
 };
 
 // module code.bin; vtable of 13 slots
+// RTTI: nn::nex::JobTerminateDOCore; base nn::nex::StepSequenceJob at +0x0
 class Unk_main_vtable_005D71F4 {
 public:
     virtual void vf0();  // slot 0

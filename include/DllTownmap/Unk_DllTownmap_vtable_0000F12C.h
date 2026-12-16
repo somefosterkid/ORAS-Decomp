@@ -6,6 +6,7 @@
 
 
 // module DllTownmap; vtable of 7 slots
+// RTTI: app::ui::UIInputListener
 class Unk_DllTownmap_vtable_0000F12C {
 public:
     virtual void vf0();  // slot 0

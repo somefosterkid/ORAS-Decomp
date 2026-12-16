@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D787C_Poly {
 };
 
 // module code.bin; vtable of 5 slots
+// RTTI: nn::nex::ProtocolCallContext; base nn::nex::CallContext at +0x0
 class Unk_main_vtable_005D787C {
 public:
     Unk_main_vtable_005D787C();  // ctor code.bin:001625B4 code.bin:00298DC4

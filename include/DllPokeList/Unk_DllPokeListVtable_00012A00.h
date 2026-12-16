@@ -7,6 +7,7 @@
 
 // module DllPokeList; vtable of 9 slots
 // base object Unk_main_vtable_005DD470 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: app::pokelist::OperatorBase; base app::util::Controller at +0x0 (Unk_main_vtable_005DD470)
 class Unk_DllPokeListVtable_00012A00 {
 public:
     Unk_DllPokeListVtable_00012A00();  // ctor DllPokeList:0000662C

@@ -13,6 +13,7 @@ struct Unk_main_vtable_005DCCE8_Poly {
 };
 
 // module code.bin; vtable of 12 slots
+// RTTI: app::ui::UIView; base app::ui::UIResponder at +0x0 (Unk_main_vtable_005DCC40)
 class Unk_main_vtable_005DCCE8 {
 public:
     virtual void vf0();  // slot 0
@@ -20,8 +21,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_main_vtable_005DCCE8();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9

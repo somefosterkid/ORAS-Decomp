@@ -12,6 +12,7 @@ struct Unk_main_vtable_005DD82C_Poly {
 };
 
 // module code.bin; vtable of 6 slots
+// RTTI: gfl::ui::DeviceManager
 class Unk_main_vtable_005DD82C {
 public:
     Unk_main_vtable_005DD82C();  // ctor code.bin:0010A6EC code.bin:0036FFBC

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::fs::Directory; base N2nn4util11ADLFireWall11NonCopyableINS_2fs9DirectoryEEE at +0x0; base nn::fs::detail::DirectoryBase at +0x4
 class Unk_main_vtable_005D4C14 {
 public:
     virtual void vf0();  // slot 0

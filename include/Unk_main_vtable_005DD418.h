@@ -3,10 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD418_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD3F4.h"
 
 
 // module code.bin; vtable of 3 slots
-class Unk_main_vtable_005DD418 {
+// RTTI: app::tool::TimeIcon; base app::tool::Cursor at +0x0 (Unk_main_vtable_005DD3F4)
+class Unk_main_vtable_005DD418 : public Unk_main_vtable_005DD3F4 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

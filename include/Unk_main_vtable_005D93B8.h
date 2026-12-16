@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::SharedSessionDescription; base nn::nex::_DS_SharedSessionDescription at +0x0
 class Unk_main_vtable_005D93B8 {
 public:
     virtual void vf0();  // slot 0

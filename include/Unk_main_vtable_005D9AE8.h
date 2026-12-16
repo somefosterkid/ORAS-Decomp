@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 17 slots
+// RTTI: nn::nex::ClientProtocolRequestBroker; base nn::nex::ProtocolRequestBrokerInterface at +0x0
 class Unk_main_vtable_005D9AE8 {
 public:
     virtual void vf0();  // slot 0

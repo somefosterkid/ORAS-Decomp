@@ -11,6 +11,7 @@ struct Unk_main_vtable_005D75B0_Poly {
 };
 
 // module code.bin; vtable of 16 slots
+// RTTI: nn::nex::CallContextRegister; base nn::nex::SystemComponent at +0x0
 class Unk_main_vtable_005D75B0 {
 public:
     virtual void vf0();  // slot 0

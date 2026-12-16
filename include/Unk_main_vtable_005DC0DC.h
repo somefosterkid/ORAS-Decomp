@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 31 slots
+// RTTI: nw::lyt::Bounding; base nw::lyt::Pane at +0x0 (Unk_main_vtable_005DBE20)
 class Unk_main_vtable_005DC0DC {
 public:
     Unk_main_vtable_005DC0DC(u32 a1, u32 a2);  // ctor code.bin:003276EC

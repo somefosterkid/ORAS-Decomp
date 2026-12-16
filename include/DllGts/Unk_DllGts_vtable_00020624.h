@@ -18,6 +18,8 @@ struct Unk_DllGts_vtable_00020624_Poly {
 };
 
 // module DllGts; vtable of 15 slots
+// RTTI: netapp::gts::ResultMainSystem; base netapp::gts::GtsSubSystem at +0x0; base netapp::gts::nex::NexGlobalTradeStationClientListener at +0x8
+// secondary vptr at +0x8 (vtable DllGts:00020668, 10 slots)
 class Unk_DllGts_vtable_00020624 {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: gfl::grp::g3d::UserData
 class Unk_main_vtable_005DE168 {
 public:
     Unk_main_vtable_005DE168();  // ctor code.bin:0039DFAC code.bin:004CAA50
