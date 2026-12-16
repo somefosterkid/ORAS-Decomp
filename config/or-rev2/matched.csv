@@ -19700,6 +19700,7 @@ DllTownmap:0x0000AB08,f_DllTownmap_0000AB08,src/DllTownmap/generated/tiny_000.cp
 DllTownmap:0x0000AB0C,f_DllTownmap_0000AB0C,src/DllTownmap/generated/tiny_000.cpp,b7d097cef5f272fe
 DllTownmap:0x0000AD30,f_DllTownmap_0000AD30,src/DllTownmap/generated/tiny_000.cpp,f6560a77287a589a
 DllTownmap:0x0000B138,f_DllTownmap_0000B138,src/DllTownmap/generated/tiny_000.cpp,49bfddc418066162
+DllTownmap:0x0000B13C,_ZN30Unk_DllTownmap_vtable_0000F52C4vf14EiP12TownmapEntryii,src/DllTownmap/unsorted/Unk_DllTownmap_vtable_0000F52C.cpp,0dae1a2d7b9ef00e
 DllTownmap:0x0000B320,f_DllTownmap_0000B320,src/DllTownmap/generated/tiny_000.cpp,f9ec05ad3fee1c5c
 DllTownmap:0x0000B324,sub_DllTownmap_0000B324,src/DllTownmap/landlint/DllTownmap_0000B324.cpp,fd1393e540bc8ac8
 DllTownmap:0x0000B610,f_DllTownmap_0000B610,src/DllTownmap/unsorted/f_DllTownmap_0000B610.cpp,f4a1a6ef47c3463d
