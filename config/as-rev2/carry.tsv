@@ -74,7 +74,7 @@ DllRandomTrade	31	31	632	0	0	0	0
 DllReport	21	21	272	0	0	0	0
 DllSangoIntro	41	41	1372	0	0	0	0
 DllSangoStaffroll	33	33	1100	0	0	0	0
-DllSangoZukan	200	200	9228	0	0	0	0
+DllSangoZukan	205	205	10216	0	0	0	0
 DllSecretBaseQR	45	45	592	0	0	0	0
 DllSequence	633	633	13932	0	0	0	0
 DllShinkaDemo	12	12	392	0	0	0	0
@@ -90,7 +90,7 @@ DllTestKawada	1	1	44	0	0	0	0
 DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
-DllTitle	128	128	3400	0	0	0	0
+DllTitle	129	129	3580	0	0	0	0
 DllTownmap	87	87	1600	0	0	0	0
 DllTradeDemo	11	11	488	0	0	0	0
 DllTradelist	41	41	956	0	0	0	0
