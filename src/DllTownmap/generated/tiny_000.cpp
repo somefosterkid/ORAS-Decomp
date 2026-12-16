@@ -1,6 +1,17 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllTownmap/Unk_f_DllTownmap_00001580_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_000020E0_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_00003408_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_00003410_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_00003424_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_00008E44_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_0000BB40_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_0000C524_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_0000C658_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_0000C774_Arg0.h"
+#include "DllTownmap/Unk_f_DllTownmap_0000CF84_Arg0.h"
 #include "DllTownmap/Unk_f_DllTownmap_0000BB4C_Arg0.h"
 #include "DllTownmap/Unk_f_DllTownmap_0000A55C_Arg0.h"
 
@@ -49,16 +60,16 @@ void f_DllTownmap_00000A68()
 }
 
 //! DllTownmap:0x00001580 f_DllTownmap_00001580
-u32 f_DllTownmap_00001580(u8 *a0)
+u32 f_DllTownmap_00001580(Unk_f_DllTownmap_00001580_Arg0 *a0)
 {
-    *(u32 *)(a0 + 16) = 6;
+    a0->m_10 = 6;
     return 0;
 }
 
 //! DllTownmap:0x000020E0 f_DllTownmap_000020E0
-void f_DllTownmap_000020E0(u8 *a0)
+void f_DllTownmap_000020E0(Unk_f_DllTownmap_000020E0_Arg0 *a0)
 {
-    f_DllTownmap_000001F8(*(u32 *)(a0 + 160), (u32)1);
+    f_DllTownmap_000001F8(a0->m_A0, (u32)1);
 }
 
 //! DllTownmap:0x00002BF4 f_DllTownmap_00002BF4
@@ -68,21 +79,21 @@ void f_DllTownmap_00002BF4(u8 *a0)
 }
 
 //! DllTownmap:0x00003408 f_DllTownmap_00003408
-void f_DllTownmap_00003408(u8 *a0)
+void f_DllTownmap_00003408(Unk_f_DllTownmap_00003408_Arg0 *a0)
 {
-    f_DllTownmap_000004A8(*(u32 *)(a0 + 160));
+    f_DllTownmap_000004A8(a0->m_A0);
 }
 
 //! DllTownmap:0x00003410 f_DllTownmap_00003410
-void f_DllTownmap_00003410(u8 *a0, u32 a1)
+void f_DllTownmap_00003410(Unk_f_DllTownmap_00003410_Arg0 *a0, u32 a1)
 {
-    f_DllTownmap_000004B0(*(u32 *)(a0 + 92), (u32)0, (u32)0xA2, a1);
+    f_DllTownmap_000004B0(a0->m_5C, (u32)0, (u32)0xA2, a1);
 }
 
 //! DllTownmap:0x00003424 f_DllTownmap_00003424
-void f_DllTownmap_00003424(u8 *a0)
+void f_DllTownmap_00003424(Unk_f_DllTownmap_00003424_Arg0 *a0)
 {
-    f_DllTownmap_000004B8(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
+    f_DllTownmap_000004B8(a0->m_5C, a0->m_58, (u32)0);
 }
 
 //! DllTownmap:0x0000471C f_DllTownmap_0000471C
@@ -142,9 +153,9 @@ void f_DllTownmap_00008E40()
 }
 
 //! DllTownmap:0x00008E44 f_DllTownmap_00008E44
-void f_DllTownmap_00008E44(u8 *a0)
+void f_DllTownmap_00008E44(Unk_f_DllTownmap_00008E44_Arg0 *a0)
 {
-    f_DllTownmap_00000198(*(u32 *)(a0 + 132), (u32)0);
+    f_DllTownmap_00000198(a0->m_84, (u32)0);
 }
 
 //! DllTownmap:0x00009AC4 f_DllTownmap_00009AC4
@@ -201,9 +212,9 @@ void f_DllTownmap_0000B80C(u8 *a0)
 }
 
 //! DllTownmap:0x0000BB40 f_DllTownmap_0000BB40
-void f_DllTownmap_0000BB40(u8 *a0)
+void f_DllTownmap_0000BB40(Unk_f_DllTownmap_0000BB40_Arg0 *a0)
 {
-    f_DllTownmap_00000198(*(u32 *)(a0 + 136), (u32)0);
+    f_DllTownmap_00000198(a0->m_88, (u32)0);
 }
 
 //! DllTownmap:0x0000BB4C f_DllTownmap_0000BB4C
@@ -221,21 +232,21 @@ void f_DllTownmap_0000C2F4()
 }
 
 //! DllTownmap:0x0000C524 f_DllTownmap_0000C524
-void f_DllTownmap_0000C524(u8 *a0)
+void f_DllTownmap_0000C524(Unk_f_DllTownmap_0000C524_Arg0 *a0)
 {
-    f_DllTownmap_00000198(*(u32 *)(a0 + 16), (u32)0);
+    f_DllTownmap_00000198(a0->m_10, (u32)0);
 }
 
 //! DllTownmap:0x0000C658 f_DllTownmap_0000C658
-void f_DllTownmap_0000C658(u8 *a0)
+void f_DllTownmap_0000C658(Unk_f_DllTownmap_0000C658_Arg0 *a0)
 {
-    f_DllTownmap_00000198(*(u32 *)(a0 + 20), (u32)0);
+    f_DllTownmap_00000198(a0->m_14, (u32)0);
 }
 
 //! DllTownmap:0x0000C774 f_DllTownmap_0000C774
-void f_DllTownmap_0000C774(u8 *a0)
+void f_DllTownmap_0000C774(Unk_f_DllTownmap_0000C774_Arg0 *a0)
 {
-    f_DllTownmap_000001F8(*(u32 *)(a0 + 40), (u32)1);
+    f_DllTownmap_000001F8(a0->m_28, (u32)1);
 }
 
 //! DllTownmap:0x0000C868 f_DllTownmap_0000C868
@@ -269,9 +280,9 @@ void f_DllTownmap_0000CF74()
 }
 
 //! DllTownmap:0x0000CF84 f_DllTownmap_0000CF84
-void f_DllTownmap_0000CF84(u8 *a0)
+void f_DllTownmap_0000CF84(Unk_f_DllTownmap_0000CF84_Arg0 *a0)
 {
-    f_DllTownmap_000004A8(*(u32 *)(a0 + 36));
+    f_DllTownmap_000004A8(a0->m_24);
 }
 
 //! DllTownmap:0x0000CFFC f_DllTownmap_0000CFFC

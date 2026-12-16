@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllUSAreaTenji/Unk_f_DllUSAreaTenji_00000324_Arg1.h"
 
 u32 f_DllUSAreaTenji_000001FC();
 u32 f_DllUSAreaTenji_000001FC(u32);
@@ -42,9 +43,9 @@ void f_DllUSAreaTenji_000001F8()
 }
 
 //! DllUSAreaTenji:0x00000324 f_DllUSAreaTenji_00000324
-u32 f_DllUSAreaTenji_00000324(u32 a0, u8 *a1)
+u32 f_DllUSAreaTenji_00000324(u32 a0, Unk_f_DllUSAreaTenji_00000324_Arg1 *a1)
 {
-    if ((*(u32 *)(a1 + 72) & 8) == 0) {
+    if ((a1->m_48 & 8) == 0) {
         return 0;
     }
     f_DllUSAreaTenji_000001FC(a0);

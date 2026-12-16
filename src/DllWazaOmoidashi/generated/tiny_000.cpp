@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllWazaOmoidashi/Unk_f_DllWazaOmoidashi_00001DDC_Arg0.h"
 #include "DllWazaOmoidashi/Unk_f_DllWazaOmoidashi_00000D2C_Arg0.h"
 #include "DllWazaOmoidashi/Unk_f_DllWazaOmoidashi_000018A8_Arg0.h"
 #include "DllWazaOmoidashi/Unk_f_DllWazaOmoidashi_000058AC_Arg0.h"
@@ -28,9 +29,9 @@ void f_DllWazaOmoidashi_000018A8(Unk_f_DllWazaOmoidashi_000018A8_Arg0 *a0)
 }
 
 //! DllWazaOmoidashi:0x00001DDC f_DllWazaOmoidashi_00001DDC
-void f_DllWazaOmoidashi_00001DDC(u8 *a0)
+void f_DllWazaOmoidashi_00001DDC(Unk_f_DllWazaOmoidashi_00001DDC_Arg0 *a0)
 {
-    f_DllWazaOmoidashi_000002D0(*(u32 *)(a0 + 64));
+    f_DllWazaOmoidashi_000002D0(a0->m_40);
 }
 
 //! DllWazaOmoidashi:0x00002340 f_DllWazaOmoidashi_00002340

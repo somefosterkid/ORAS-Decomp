@@ -1,5 +1,6 @@
 //! 0x003E5988 sub_main_003E5988
 #include "types.h"
+#include "main/Unk_sub_main_003E5988_Arg0.h"
 #include "Unk_main_small_00353EDC.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,11 +12,11 @@ extern "C" void _ZdlPv(...);
 extern "C" int sub_main_003588C4(...);
 extern "C" undefined8 sub_main_00361A10(...);
 extern "C" void sub_main_003E5AC0(...);
-extern "C" void sub_main_003E5988(u8 *param_1)
+extern "C" void sub_main_003E5988(Unk_sub_main_003E5988_Arg0 *param_1)
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = param_1->m_4;
   sub_main_00361A10(*(Unk_main_LytHolder **)(iVar1 + 0x274),0,0x71,0);
   if (*(int *)(iVar1 + 0x254) != 0) {
     sub_main_003588C4();

@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPoke3Select/Unk_f_DllPoke3Select_00000A78_Arg0.h"
+#include "DllPoke3Select/Unk_f_DllPoke3Select_00003540_Arg0.h"
+#include "DllPoke3Select/Unk_f_DllPoke3Select_000047B4_Arg0.h"
 
 u32 f_DllPoke3Select_00000184();
 u32 f_DllPoke3Select_000001EC(u32);
@@ -31,9 +34,9 @@ void f_DllPoke3Select_00000780()
 }
 
 //! DllPoke3Select:0x00000A78 f_DllPoke3Select_00000A78
-void f_DllPoke3Select_00000A78(u8 *a0)
+void f_DllPoke3Select_00000A78(Unk_f_DllPoke3Select_00000A78_Arg0 *a0)
 {
-    f_DllPoke3Select_000001EC(*(u32 *)(a0 + 60));
+    f_DllPoke3Select_000001EC(a0->m_3C);
 }
 
 //! DllPoke3Select:0x00000F74 f_DllPoke3Select_00000F74
@@ -53,9 +56,9 @@ void f_DllPoke3Select_00001A74(u8 *a0)
 }
 
 //! DllPoke3Select:0x00003540 f_DllPoke3Select_00003540
-void f_DllPoke3Select_00003540(u8 *a0)
+void f_DllPoke3Select_00003540(Unk_f_DllPoke3Select_00003540_Arg0 *a0)
 {
-    f_DllPoke3Select_00000394(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
+    f_DllPoke3Select_00000394(a0->m_5C, a0->m_58, (u32)0);
 }
 
 //! DllPoke3Select:0x00004604 f_DllPoke3Select_00004604
@@ -84,8 +87,8 @@ void f_DllPoke3Select_000046A4()
 }
 
 //! DllPoke3Select:0x000047B4 f_DllPoke3Select_000047B4
-void f_DllPoke3Select_000047B4(u8 *a0)
+void f_DllPoke3Select_000047B4(Unk_f_DllPoke3Select_000047B4_Arg0 *a0)
 {
-    f_DllPoke3Select_00002B4C(*(u32 *)(a0 + 8));
+    f_DllPoke3Select_00002B4C(a0->m_8);
 }
 

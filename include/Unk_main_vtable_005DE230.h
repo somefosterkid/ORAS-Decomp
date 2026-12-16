@@ -31,7 +31,7 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7 (parameters: lower bound from code)
-    virtual void vf8();  // slot 8
+    virtual s32 vf8();  // slot 8
     virtual void vf9(u32 a1, u32 a2, u32 a3, f32 f0);  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1, u32 a2, u32 a3);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1, u32 a2, u32 a3);  // slot 11 (parameters: lower bound from code)
@@ -54,7 +54,7 @@ public:
     u32 m_c;  // +0xc, 4 fn
     u32 m_10;  // +0x10, 4 fn
     u32 m_14;  // +0x14, 4 fn
-    void * m_18;  // +0x18, 3 fn
+    Unk_main_vtable_005DE230_Poly* m_18;  // +0x18, 3 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
     u32 m_20;  // +0x20, 1 fn

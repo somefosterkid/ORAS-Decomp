@@ -1,4 +1,4 @@
-// per-function layout: fields at the offsets the code touches, pads between (g6t107 landlint)
+// per-function argument layout: fields at the offsets the code touches, pads between (g6t99 rawoff.py)
 #ifndef INCLUDE_UNK_SUB_DLLFIELD_000C61CC_ARG3_H
 #define INCLUDE_UNK_SUB_DLLFIELD_000C61CC_ARG3_H
 
@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllField_000C61CC_Arg3 {
     u8 pad_0[16];
-    s32 m_10;
+    u32 m_10;
 };
 
 #endif

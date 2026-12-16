@@ -1,6 +1,12 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllKawaigari/Unk_f_DllKawaigari_0000EBC8_Arg0.h"
+#include "DllKawaigari/Unk_f_DllKawaigari_0000EBC8_Arg1.h"
+#include "DllKawaigari/Unk_f_DllKawaigari_00010924_Arg0.h"
+#include "DllKawaigari/Unk_f_DllKawaigari_00010924_Arg1.h"
+#include "DllKawaigari/Unk_f_DllKawaigari_0003FD28_Arg1.h"
+#include "DllKawaigari/Unk_f_DllKawaigari_0003FFE0_Arg1.h"
 #include "DllKawaigari/Unk_f_DllKawaigari_0003FFC0_Arg1.h"
 #include "DllKawaigari/Unk_f_DllKawaigari_00040318_Arg1.h"
 #include "DllKawaigari/Unk_f_DllKawaigari_00040D00_Arg1.h"
@@ -53,7 +59,7 @@ u8 *f_DllKawaigari_00003B6C(u8 *a0)
 }
 
 //! DllKawaigari:0x0000EBC8 f_DllKawaigari_0000EBC8
-u32 f_DllKawaigari_0000EBC8(u8 *a0, u8 *a1)
+u32 f_DllKawaigari_0000EBC8(Unk_f_DllKawaigari_0000EBC8_Arg0 *a0, Unk_f_DllKawaigari_0000EBC8_Arg1 *a1)
 {
     if (a0 == 0) {
         return 0xFFFFFFD7;
@@ -61,21 +67,21 @@ u32 f_DllKawaigari_0000EBC8(u8 *a0, u8 *a1)
     if (a1 == 0) {
         return 0xFFFFFFE1;
     }
-    *(u16 *)(a0 + 88) = *(u16 *)(a1 + 8);
-    *(u16 *)(a0 + 90) = *(u16 *)(a1 + 38);
-    *(u16 *)(a0 + 92) = *(u16 *)(a1 + 18);
-    *(u16 *)(a0 + 94) = *(u16 *)(a1 + 38);
-    *(u16 *)(a0 + 96) = *(u16 *)(a1 + 18);
-    *(u16 *)(a0 + 98) = *(u16 *)(a1 + 28);
-    *(u16 *)(a0 + 100) = *(u16 *)(a1 + 8);
-    *(u16 *)(a0 + 102) = *(u16 *)(a1 + 28);
+    a0->m_58 = a1->m_8;
+    a0->m_5A = a1->m_26;
+    a0->m_5C = a1->m_12;
+    a0->m_5E = a1->m_26;
+    a0->m_60 = a1->m_12;
+    a0->m_62 = a1->m_1C;
+    a0->m_64 = a1->m_8;
+    a0->m_66 = a1->m_1C;
     return 0;
 }
 
 //! DllKawaigari:0x00010924 f_DllKawaigari_00010924
-u32 f_DllKawaigari_00010924(u8 *a0, u8 *a1)
+u32 f_DllKawaigari_00010924(Unk_f_DllKawaigari_00010924_Arg0 *a0, Unk_f_DllKawaigari_00010924_Arg1 *a1)
 {
-    return (*(u32 *)a0 == *(u32 *)a1 ? 0 : ((s32)*(u32 *)a0 < (s32)*(u32 *)a1 ? 0xFFFFFFFF : ((s32)*(u32 *)a0 > (s32)*(u32 *)a1 ? 1 : *(u32 *)a0)));
+    return (a0->m_0 == a1->m_0 ? 0 : ((s32)a0->m_0 < (s32)a1->m_0 ? 0xFFFFFFFF : ((s32)a0->m_0 > (s32)a1->m_0 ? 1 : a0->m_0)));
 }
 
 //! DllKawaigari:0x000234EC f_DllKawaigari_000234EC
@@ -321,9 +327,9 @@ u8 f_DllKawaigari_0003FC90()
 }
 
 //! DllKawaigari:0x0003FD28 f_DllKawaigari_0003FD28
-u32 f_DllKawaigari_0003FD28(u32 a0, u8 *a1)
+u32 f_DllKawaigari_0003FD28(u32 a0, Unk_f_DllKawaigari_0003FD28_Arg1 *a1)
 {
-    f_DllKawaigari_0003C248(*(u32 *)(data_DllKawaigari_0010CD64 + 4), *(u32 *)(a1 + 8), (*(u32 *)(a1 + 12) != 0));
+    f_DllKawaigari_0003C248(*(u32 *)(data_DllKawaigari_0010CD64 + 4), a1->m_8, (a1->m_C != 0));
     return 0;
 }
 
@@ -346,9 +352,9 @@ void f_DllKawaigari_0003FFC0(u32 a0, Unk_f_DllKawaigari_0003FFC0_Arg1 *a1)
 }
 
 //! DllKawaigari:0x0003FFE0 f_DllKawaigari_0003FFE0
-void f_DllKawaigari_0003FFE0(u32 a0, u8 *a1)
+void f_DllKawaigari_0003FFE0(u32 a0, Unk_f_DllKawaigari_0003FFE0_Arg1 *a1)
 {
-    f_DllKawaigari_00000BA0(*(u32 *)(a1 + 4), (u32)0xFFFFFFFF);
+    f_DllKawaigari_00000BA0(a1->m_4, (u32)0xFFFFFFFF);
 }
 
 //! DllKawaigari:0x00040318 f_DllKawaigari_00040318

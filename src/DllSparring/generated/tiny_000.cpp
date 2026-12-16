@@ -1,6 +1,13 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllSparring/Unk_f_DllSparring_00006618_Arg0.h"
+#include "DllSparring/Unk_f_DllSparring_00010804_Arg2.h"
+#include "DllSparring/Unk_f_DllSparring_00011418_Arg0.h"
+#include "DllSparring/Unk_f_DllSparring_00011B04_Arg0.h"
+#include "DllSparring/Unk_f_DllSparring_0001548C_Arg0.h"
+#include "DllSparring/Unk_f_DllSparring_00016F40_Arg0.h"
+#include "DllSparring/Unk_f_DllSparring_000172F0_Arg0.h"
 #include "DllSparring/Unk_f_DllSparring_00011034_Arg0.h"
 #include "DllSparring/Unk_f_DllSparring_0000F688_Arg1.h"
 #include "DllSparring/Unk_f_DllSparring_00010144_Arg1.h"
@@ -25,7 +32,7 @@ u32 f_DllSparring_00001A84(u32 a0)
 }
 
 //! DllSparring:0x00006618 f_DllSparring_00006618
-u32 f_DllSparring_00006618(u8 *a0)
+u32 f_DllSparring_00006618(Unk_f_DllSparring_00006618_Arg0 *a0)
 {
     u32 v0 = f_DllSparring_00000278();
     if (v0 == 0) {
@@ -33,7 +40,7 @@ u32 f_DllSparring_00006618(u8 *a0)
     }
     u32 v1 = f_DllSparring_00000450();
     if (v1 == 0) {
-        return *(u32 *)(a0 + 12);
+        return a0->m_C;
     }
     return 5;
 }
@@ -60,9 +67,9 @@ u8 *f_DllSparring_00010478(u8 *a0, u32 a1, u8 *a2)
 }
 
 //! DllSparring:0x00010804 f_DllSparring_00010804
-void f_DllSparring_00010804(u32 a0, u32 a1, u8 *a2)
+void f_DllSparring_00010804(u32 a0, u32 a1, Unk_f_DllSparring_00010804_Arg2 *a2)
 {
-    f_DllSparring_000002E0(*(u32 *)a2, (u32)0, (u32)0xFFFFFFFF);
+    f_DllSparring_000002E0(a2->m_0, (u32)0, (u32)0xFFFFFFFF);
 }
 
 //! DllSparring:0x00010970 f_DllSparring_00010970
@@ -93,12 +100,12 @@ void f_DllSparring_00011034(Unk_f_DllSparring_00011034_Arg0 *a0)
 }
 
 //! DllSparring:0x00011418 f_DllSparring_00011418
-void f_DllSparring_00011418(u8 *a0)
+void f_DllSparring_00011418(Unk_f_DllSparring_00011418_Arg0 *a0)
 {
-    *(u32 *)a0 = 0;
-    *(u32 *)(a0 + 4) = 0;
-    *(u32 *)(a0 + 8) = 0;
-    *(u32 *)(a0 + 12) = 0;
+    a0->m_0 = 0;
+    a0->m_4 = 0;
+    a0->m_8 = 0;
+    a0->m_C = 0;
 }
 
 //! DllSparring:0x00011438 f_DllSparring_00011438
@@ -127,10 +134,10 @@ void f_DllSparring_00011470()
 }
 
 //! DllSparring:0x00011B04 f_DllSparring_00011B04
-void f_DllSparring_00011B04(u8 *a0)
+void f_DllSparring_00011B04(Unk_f_DllSparring_00011B04_Arg0 *a0)
 {
-    *(u32 *)a0 = 0xFFFFFFFF;
-    *(u32 *)(a0 + 4) = 0;
+    a0->m_0 = 0xFFFFFFFF;
+    a0->m_4 = 0;
 }
 
 //! DllSparring:0x000133AC f_DllSparring_000133AC
@@ -159,12 +166,12 @@ u32 f_DllSparring_00014480(u8 *a0)
 }
 
 //! DllSparring:0x0001548C f_DllSparring_0001548C
-void f_DllSparring_0001548C(u8 *a0)
+void f_DllSparring_0001548C(Unk_f_DllSparring_0001548C_Arg0 *a0)
 {
-    *(u32 *)(a0 + 4) = 0;
-    *(u32 *)a0 = 0xFFFFFFFF;
-    *(u32 *)(a0 + 8) = 0;
-    *(u32 *)(a0 + 12) = 0;
+    a0->m_4 = 0;
+    a0->m_0 = 0xFFFFFFFF;
+    a0->m_8 = 0;
+    a0->m_C = 0;
 }
 
 //! DllSparring:0x00016840 f_DllSparring_00016840
@@ -179,9 +186,9 @@ u32 f_DllSparring_00016840(u8 *a0)
 }
 
 //! DllSparring:0x00016F40 f_DllSparring_00016F40
-void f_DllSparring_00016F40(u8 *a0, f32 f0)
+void f_DllSparring_00016F40(Unk_f_DllSparring_00016F40_Arg0 *a0, f32 f0)
 {
-    *(f32 *)(a0 + 80) = f0;
+    a0->m_50 = f0;
 }
 
 //! DllSparring:0x00016F98 f_DllSparring_00016F98
@@ -208,8 +215,8 @@ void f_DllSparring_000172A4(u32 a0, u8 *a1)
 }
 
 //! DllSparring:0x000172F0 f_DllSparring_000172F0
-f32 f_DllSparring_000172F0(u8 *a0)
+f32 f_DllSparring_000172F0(Unk_f_DllSparring_000172F0_Arg0 *a0)
 {
-    return *(f32 *)(a0 + 80);
+    return a0->m_50;
 }
 

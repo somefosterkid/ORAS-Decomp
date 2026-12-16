@@ -110,6 +110,7 @@ code.bin 00397980
 code.bin 003A7DEC
 code.bin 003AB724
 code.bin 003AC050
+code.bin 003B08F8
 code.bin 003B3C7C
 code.bin 003B3CB0
 code.bin 003B3CF8

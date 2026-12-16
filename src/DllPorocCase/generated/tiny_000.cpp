@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPorocCase/Unk_f_DllPorocCase_000059D8_Arg0.h"
 #include "DllPorocCase/Unk_f_DllPorocCase_000043E8_Arg0.h"
 
 u32 f_DllPorocCase_00000184();
@@ -137,9 +138,9 @@ u32 f_DllPorocCase_000043E8(Unk_f_DllPorocCase_000043E8_Arg0 *a0)
 }
 
 //! DllPorocCase:0x000059D8 f_DllPorocCase_000059D8
-u32 f_DllPorocCase_000059D8(u8 *a0, u32 a1)
+u32 f_DllPorocCase_000059D8(Unk_f_DllPorocCase_000059D8_Arg0 *a0, u32 a1)
 {
-    *(u32 *)(a0 + 312) = a1;
+    a0->m_138 = a1;
     return 1;
 }
 

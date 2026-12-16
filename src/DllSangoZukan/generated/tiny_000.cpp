@@ -1,6 +1,12 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllSangoZukan/Unk_f_DllSangoZukan_0000B190_Arg0.h"
+#include "DllSangoZukan/Unk_f_DllSangoZukan_00022EFC_Arg0.h"
+#include "DllSangoZukan/Unk_f_DllSangoZukan_0002A0EC_Arg0.h"
+#include "DllSangoZukan/Unk_f_DllSangoZukan_0002A5C4_Arg1.h"
+#include "DllSangoZukan/Unk_f_DllSangoZukan_0002A898_Arg0.h"
+#include "DllSangoZukan/Unk_f_DllSangoZukan_0002A8AC_Arg0.h"
 #include "DllSangoZukan/Unk_f_DllSangoZukan_0000B0CC_Arg0.h"
 #include "DllSangoZukan/Unk_f_DllSangoZukan_00000FF8_Arg0.h"
 #include "DllSangoZukan/Unk_f_DllSangoZukan_0000B4D0_Arg0.h"
@@ -62,12 +68,12 @@ void f_DllSangoZukan_0000B164()
 }
 
 //! DllSangoZukan:0x0000B190 f_DllSangoZukan_0000B190
-u32 f_DllSangoZukan_0000B190(u8 *a0)
+u32 f_DllSangoZukan_0000B190(Unk_f_DllSangoZukan_0000B190_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 32) == 0) {
-        return *(u32 *)(a0 + 32);
+    if (a0->m_20 == 0) {
+        return a0->m_20;
     }
-    return f_DllSangoZukan_000006F0(*(u32 *)(a0 + 32));
+    return f_DllSangoZukan_000006F0(a0->m_20);
 }
 
 //! DllSangoZukan:0x0000B4D0 f_DllSangoZukan_0000B4D0
@@ -174,10 +180,10 @@ u32 f_DllSangoZukan_00018E38(Unk_f_DllSangoZukan_00018E38_Arg0 *a0)
 }
 
 //! DllSangoZukan:0x00022EFC f_DllSangoZukan_00022EFC
-bool f_DllSangoZukan_00022EFC(u8 *a0)
+bool f_DllSangoZukan_00022EFC(Unk_f_DllSangoZukan_00022EFC_Arg0 *a0)
 {
-    f_DllSangoZukan_00024928(a0);
-    return (*(u32 *)(a0 + 96) == 0);
+    f_DllSangoZukan_00024928((u8 *)a0);
+    return (a0->m_60 == 0);
 }
 
 //! DllSangoZukan:0x000277CC f_DllSangoZukan_000277CC
@@ -293,32 +299,32 @@ void f_DllSangoZukan_00028A4C()
 }
 
 //! DllSangoZukan:0x0002A0EC f_DllSangoZukan_0002A0EC
-u32 f_DllSangoZukan_0002A0EC(u8 *a0)
+u32 f_DllSangoZukan_0002A0EC(Unk_f_DllSangoZukan_0002A0EC_Arg0 *a0)
 {
-    return (*(u32 *)(a0 + 4) != 0 ? 1 : *(u32 *)(a0 + 4));
+    return (a0->m_4 != 0 ? 1 : 0);
 }
 
 //! DllSangoZukan:0x0002A5C4 f_DllSangoZukan_0002A5C4
-u32 f_DllSangoZukan_0002A5C4(u32 a0, u8 *a1)
+u32 f_DllSangoZukan_0002A5C4(u32 a0, Unk_f_DllSangoZukan_0002A5C4_Arg1 *a1)
 {
-    if (*(u32 *)a1 == 0) {
-        return *(u32 *)a1;
+    if (a1->m_0 == 0) {
+        return a1->m_0;
     }
-    f_DllSangoZukan_00000180(*(u32 *)a1);
-    *(u32 *)a1 = 0;
+    f_DllSangoZukan_00000180(a1->m_0);
+    a1->m_0 = 0;
     return 0;
 }
 
 //! DllSangoZukan:0x0002A898 f_DllSangoZukan_0002A898
-bool f_DllSangoZukan_0002A898(u8 *a0)
+bool f_DllSangoZukan_0002A898(Unk_f_DllSangoZukan_0002A898_Arg0 *a0)
 {
-    return (*(u32 *)(a0 + 112) == 0);
+    return (a0->m_70 == 0);
 }
 
 //! DllSangoZukan:0x0002A8AC f_DllSangoZukan_0002A8AC
-bool f_DllSangoZukan_0002A8AC(u8 *a0)
+bool f_DllSangoZukan_0002A8AC(Unk_f_DllSangoZukan_0002A8AC_Arg0 *a0)
 {
-    return (*(u32 *)(a0 + 112) == 4);
+    return (a0->m_70 == 4);
 }
 
 //! DllSangoZukan:0x0002B2CC f_DllSangoZukan_0002B2CC

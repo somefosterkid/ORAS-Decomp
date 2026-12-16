@@ -24,29 +24,29 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     u8 unk_21[0x3];
-    void * m_24;  // +0x24, 1 fn
-    Unk_main_vtable_005E1CF4_Poly *m_28;  // +0x28, 1 fn, slots called 0x4
+    void * m_24;  // +0x24, 2 fn
+    Unk_main_vtable_005E1CF4_Poly *m_28;  // +0x28, 2 fn, slots called 0x4
     u8 unk_2C[0x13ec];
-    u32 m_1418;  // +0x1418, 1 fn
-    u32 m_141c;  // +0x141c, 1 fn
-    u32 m_1420;  // +0x1420, 1 fn
-    u32 m_1424;  // +0x1424, 1 fn
-    u32 m_1428;  // +0x1428, 1 fn
-    u32 m_142c;  // +0x142c, 1 fn
-    u32 m_1430;  // +0x1430, 1 fn
-    u32 m_1434;  // +0x1434, 1 fn
-    u32 m_1438;  // +0x1438, 1 fn
-    u32 m_143c;  // +0x143c, 1 fn
-    u32 m_1440;  // +0x1440, 1 fn
-    u32 m_1444;  // +0x1444, 1 fn
-    u32 m_1448;  // +0x1448, 1 fn
-    u32 m_144c;  // +0x144c, 1 fn
-    u32 m_1450;  // +0x1450, 1 fn
-    u32 m_1454;  // +0x1454, 1 fn
-    u8 m_1458;  // +0x1458, 1 fn
-    u8 m_1459;  // +0x1459, 1 fn
+    u32 m_1418;  // +0x1418, 2 fn
+    u32 m_141c;  // +0x141c, 2 fn
+    u32 m_1420;  // +0x1420, 2 fn
+    u32 m_1424;  // +0x1424, 2 fn
+    u32 m_1428;  // +0x1428, 2 fn
+    u32 m_142c;  // +0x142c, 2 fn
+    u32 m_1430;  // +0x1430, 2 fn
+    u32 m_1434;  // +0x1434, 2 fn
+    u32 m_1438;  // +0x1438, 2 fn
+    u32 m_143c;  // +0x143c, 2 fn
+    u32 m_1440;  // +0x1440, 2 fn
+    u32 m_1444;  // +0x1444, 2 fn
+    u32 m_1448;  // +0x1448, 2 fn
+    u32 m_144c;  // +0x144c, 2 fn
+    u32 m_1450;  // +0x1450, 2 fn
+    u32 m_1454;  // +0x1454, 2 fn
+    u8 m_1458;  // +0x1458, 2 fn
+    u8 m_1459;  // +0x1459, 2 fn
     u8 unk_145A[0xb03];
-    u8 m_1f5d;  // +0x1f5d, 1 fn
+    u8 m_1f5d;  // +0x1f5d, 2 fn
 };
 
 // 32-bit layout: at least 0x1f5e bytes (highest member seen); allocation sites disagree or are absent

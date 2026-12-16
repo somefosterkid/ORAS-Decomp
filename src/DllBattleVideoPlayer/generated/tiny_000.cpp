@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_00008718_Arg0.h"
+#include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_0000D9C4_Arg0.h"
+#include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_0000D9D8_Arg0.h"
 #include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_00009E48_Arg0.h"
 #include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_00009E84_Arg0.h"
 #include "DllBattleVideoPlayer/Unk_f_DllBattleVideoPlayer_0000AF38_Arg0.h"
@@ -95,17 +98,17 @@ void f_DllBattleVideoPlayer_00001304()
 }
 
 //! DllBattleVideoPlayer:0x00008718 f_DllBattleVideoPlayer_00008718
-u32 f_DllBattleVideoPlayer_00008718(u8 *a0)
+u32 f_DllBattleVideoPlayer_00008718(Unk_f_DllBattleVideoPlayer_00008718_Arg0 *a0)
 {
-    u32 v0 = f_DllBattleVideoPlayer_00000520(*(u32 *)(a0 + 12), (u32)0x10, (u32)0);
+    u32 v0 = f_DllBattleVideoPlayer_00000520(a0->m_C, (u32)0x10, (u32)0);
     if (v0 != 0) {
         return 1;
     }
-    u32 v1 = f_DllBattleVideoPlayer_00000520(*(u32 *)(a0 + 12), (u32)0x20, (u32)0);
+    u32 v1 = f_DllBattleVideoPlayer_00000520(a0->m_C, (u32)0x20, (u32)0);
     if (v1 != 0) {
         return 1;
     }
-    u32 v2 = f_DllBattleVideoPlayer_000006F8(*(u32 *)(a0 + 16));
+    u32 v2 = f_DllBattleVideoPlayer_000006F8(a0->m_10);
     if (v2 == 0) {
         return v2;
     }
@@ -169,27 +172,27 @@ void f_DllBattleVideoPlayer_0000B9C8()
 }
 
 //! DllBattleVideoPlayer:0x0000D9C4 f_DllBattleVideoPlayer_0000D9C4
-u32 f_DllBattleVideoPlayer_0000D9C4(u8 *a0, u32 a1)
+u32 f_DllBattleVideoPlayer_0000D9C4(Unk_f_DllBattleVideoPlayer_0000D9C4_Arg0 *a0, u32 a1)
 {
     if (a1 == 1) {
-        *(u32 *)(a0 + 136) = 2;
+        a0->m_88 = 2;
     }
     return 0;
 }
 
 //! DllBattleVideoPlayer:0x0000D9D8 f_DllBattleVideoPlayer_0000D9D8
-u32 f_DllBattleVideoPlayer_0000D9D8(u8 *a0)
+u32 f_DllBattleVideoPlayer_0000D9D8(Unk_f_DllBattleVideoPlayer_0000D9D8_Arg0 *a0)
 {
-    *(u32 *)(a0 + 136) = 0;
-    f_DllBattleVideoPlayer_00000AB0(a0);
-    u32 v2 = f_DllBattleVideoPlayer_00000AB8(a0);
+    a0->m_88 = 0;
+    f_DllBattleVideoPlayer_00000AB0((u8 *)a0);
+    u32 v2 = f_DllBattleVideoPlayer_00000AB8((u8 *)a0);
     if (v2 == 0) {
         return v2;
     }
-    if (*(u32 *)(a0 + 136) == 0) {
-        *(u32 *)(a0 + 136) = 1;
+    if (a0->m_88 == 0) {
+        a0->m_88 = 1;
     }
-    return (*(u32 *)(a0 + 136) == 0 ? 1 : *(u32 *)(a0 + 136));
+    return (a0->m_88 == 0 ? 1 : a0->m_88);
 }
 
 //! DllBattleVideoPlayer:0x0000DA24 f_DllBattleVideoPlayer_0000DA24

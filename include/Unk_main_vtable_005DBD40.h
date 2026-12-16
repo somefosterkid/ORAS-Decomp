@@ -17,7 +17,8 @@ struct Unk_main_vtable_005DBD40_Poly {
 //   base nw::gfx::AnimBlender at +0x0 (Unk_main_vtable_005DB46C)
 class Unk_main_vtable_005DBD40 {
 public:
-    Unk_main_vtable_005DBD40();  // ctor code.bin:00302A94 code.bin:00302B24 code.bin:00378578
+    Unk_main_vtable_005DBD40();  // ctor code.bin:00302B24 code.bin:00378578
+    Unk_main_vtable_005DBD40(u32 a1, u32 a2);  // ctor code.bin:00302A30
     virtual ~Unk_main_vtable_005DBD40();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)

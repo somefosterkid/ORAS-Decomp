@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllUSGymFighting/Unk_f_DllUSGymFighting_00000298_Arg0.h"
 
 u32 f_DllUSGymFighting_00000190();
 
@@ -10,9 +11,9 @@ void f_DllUSGymFighting_00000294()
 }
 
 //! DllUSGymFighting:0x00000298 f_DllUSGymFighting_00000298
-void f_DllUSGymFighting_00000298(u8 *a0)
+void f_DllUSGymFighting_00000298(Unk_f_DllUSGymFighting_00000298_Arg0 *a0)
 {
-    *(u32 *)(a0 + 32) = 0;
+    a0->m_20 = 0;
 }
 
 //! DllUSGymFighting:0x000003EC f_DllUSGymFighting_000003EC
