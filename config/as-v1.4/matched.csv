@@ -3473,6 +3473,7 @@ where,symbol,source,key
 0x00344498,Unk_main_vtable_005DCF84D0Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,a0c4c86218bcb42b
 0x003444D0,Unk_main_vtable_005DCF84D2Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,9f2275b8ff1607be
 0x00344504,sub_main_00344504,src/main/autoport/main_0034431C.cpp,f2bec6a117067392
+0x00344608,sub_main_00344608,src/main/TableCheck344608.cpp,f42c6196d037176d
 0x00344838,sub_main_00344838,src/main/landlint/main_00344838.cpp,36c0959d9e9078af
 0x00344A80,sub_00344A80,src/main/generated/tiny_002.cpp,22c913516bd2ace1
 0x00345168,sub_00345168,src/main/generated/tiny_002.cpp,b931c619c5e3dcc4
