@@ -221,7 +221,8 @@ u32 sub_00113548(u8 *);
 u32 sub_00113E04();
 extern "C" u8 data_005F4F88[];
 u32 sub_00117550(u32, u32);
-extern "C" u8 data_00617130[];
+#include "glob/Unk_data_00617130.h"
+extern Unk_data_00617130 data_00617130;
 extern "C" u8 data_0062AB58[];
 u32 sub_0011A2E4();
 extern "C" u8 data_0061E410[];
@@ -1066,7 +1067,7 @@ void sub_00117798(u8 *a0)
 //! 0x001183A0 sub_001183A0
 u32 sub_001183A0()
 {
-    return *(u32 *)(data_00617130 + 16);
+    return (u32)data_00617130.m_10;
 }
 
 //! 0x00118414 sub_00118414

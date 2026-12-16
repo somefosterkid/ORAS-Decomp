@@ -4,17 +4,52 @@
 
 #include "types.h"
 
+#include "Vec3.h"
+#include <stddef.h>
+#include <new>
+
+// one 0x1C-byte track slot
+struct Unk_main_vtable_005DD23C_Slot {
+    u8 m_active;
+    u8 m_done;
+    u16 m_pad2;
+    u32 m_count;
+    Vec3 *m_dst;
+    float m_from[3];
+    u32 m_index;
+    Unk_main_vtable_005DD23C_Slot();
+};
+
+class Unk_main_Heap;
+void *operator new[](size_t size, Unk_main_Heap *heap);
+
+typedef float (*Unk_main_vtable_005DD23C_Ease)(u32 count, u32 total);
+
+struct Unk_main_vtable_005DD23C_Range {
+    u32 m_total;
+    u32 m_num;
+};
+
+struct Unk_main_vtable_005DD23C_Bufs {
+    Vec3 *m_targets;
+    Vec3 *m_buf;
+};
+
+struct Unk_main_vtable_005DD23C_Init {
+    Unk_main_vtable_005DD23C_Range m_range;
+    Unk_main_vtable_005DD23C_Bufs m_bufs;
+    Unk_main_vtable_005DD23C_Ease m_ease;
+};
+
 class Unk_main_vtable_005DD23C {
 public:
+    Unk_main_vtable_005DD23C(Unk_main_Heap *heap, const Unk_main_vtable_005DD23C_Init *init);
     virtual ~Unk_main_vtable_005DD23C();
 
-    // data members, from how the class's functions use this (tools/fields.py)
-    u32 field_4;  // +0x4, a guess: from 2 functions
-    u32 m_8;  // typeinfer: +0x8, 1 fn
-    u32 m_c;  // typeinfer: +0xc, 1 fn
-    u32 m_10;  // typeinfer: +0x10, 1 fn
-    u32 m_14;  // typeinfer: +0x14, 1 fn
-    u32 m_18;  // typeinfer: +0x18, 1 fn
+    Unk_main_vtable_005DD23C_Slot *field_4;  // +0x4
+    Unk_main_vtable_005DD23C_Range m_range;  // +0x8
+    Unk_main_vtable_005DD23C_Bufs m_bufs;  // +0x10
+    Unk_main_vtable_005DD23C_Ease m_ease;  // +0x18
 };
 
 #endif

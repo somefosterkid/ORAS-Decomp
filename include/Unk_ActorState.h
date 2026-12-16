@@ -4,7 +4,11 @@
 #include "types.h"
 
 // Guessed classes: only the offsets are the game's.
-struct Unk_ActorHandle;                 // opaque
+struct Unk_ActorHandle {                // list of actors (only the count is known)
+    u8 m_pad0[0x18];
+    u8 m_18;
+    u8 GetCount() { return m_18; }
+};
 struct Unk_ActorSub { u8 unk_0[0x28]; void* m_28; };
 struct Unk_ActorInfo { u8 unk_0[0x1e]; u16 m_1e; };
 struct Unk_ActorCtxNode { u8 unk_0[0x104]; void* m_104; u8 unk_108[0x1d4 - 0x108]; void* m_1d4; };
