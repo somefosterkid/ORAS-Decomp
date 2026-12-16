@@ -1,5 +1,6 @@
 //! DllBattle:0x00046628 sub_DllBattle_00046628
 #include "types.h"
+#include "proto/sub_DllBattle_00000248.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,7 +10,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllBattle_00000208(...);
 extern "C" int sub_DllBattle_00000210(...);
-extern "C" int sub_DllBattle_00000248(...);
 extern "C" int sub_DllBattle_00000250(...);
 extern "C" undefined4 sub_DllBattle_00046628(int *param_1)
 

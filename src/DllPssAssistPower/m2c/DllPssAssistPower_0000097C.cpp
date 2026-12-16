@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllPssAssistPower:0x0000097C sub_DllPssAssistPower_0000097C
 #include "types.h"
+#include "DllPssAssistPower/sub_DllPssAssistPower_00000370.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllPssAssistPower_00000370(...);
 
 extern "C" void sub_DllPssAssistPower_0000097C(u8 *arg0) {
     M2C_FIELD(arg0, s8 *, 0x2D) = 1;

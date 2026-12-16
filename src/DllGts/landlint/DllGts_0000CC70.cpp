@@ -1,6 +1,8 @@
 //@flags: fpreg
 //! DllGts:0x0000CC70 sub_DllGts_0000CC70
 #include "types.h"
+#include "proto/sub_DllGts_0000020C.h"
+#include "proto/sub_DllGts_0000021C.h"
 #include "DllGts/Unk_sub_DllGts_0000CC70_Arg0_78.h"
 #include "DllGts/Unk_sub_DllGts_0000CC70_Arg0.h"
 #include "DllGts/Unk_sub_DllGts_0000CC70_var_r5_0.h"
@@ -11,9 +13,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllGts_00000204(...);
-extern "C" u8 **sub_DllGts_0000020C(...);
 extern "C" s32 sub_DllGts_00000214(...);
-extern "C" s32 sub_DllGts_0000021C(...);
 extern "C" s32 sub_DllGts_0000022C(...);
 extern "C" s32 sub_DllGts_000003E4(...);
 

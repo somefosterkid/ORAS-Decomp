@@ -1,5 +1,7 @@
 //! DllHologramMail:0x0000648C sub_DllHologramMail_0000648C
 #include "types.h"
+#include "proto/sub_DllHologramMail_00000928.h"
+#include "proto/sub_DllHologramMail_00006CBC.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000648C_temp_r0_2_0.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000648C_temp_r0_2.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000648C_temp_r4.h"
@@ -12,8 +14,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllHologramMail_00000320(...);
 extern "C" s32 sub_DllHologramMail_00000920(...);
-extern "C" s32 sub_DllHologramMail_00000928(...);
-extern "C" s32 sub_DllHologramMail_00006CBC(...);
 
 
 

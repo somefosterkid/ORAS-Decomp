@@ -1,5 +1,8 @@
 //! 0x00464C78 sub_main_00464C78
 #include "types.h"
+#include "proto/sub_main_0010F1EC.h"
+#include "proto/sub_main_00124470.h"
+#include "main/sub_main_003016E0.h"
 #include "main/Unk_sub_main_00464C78_Arg0.h"
 #include "main/Unk_sub_main_00464C78_temp_r0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -8,10 +11,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s8 sub_main_0010F1EC(...);
-extern "C" s32 sub_main_00124470(...);
 extern "C" u8 *sub_main_0013FA78(...);
-extern "C" s32 sub_main_003016E0(...);
 
 
 

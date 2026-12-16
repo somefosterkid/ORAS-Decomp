@@ -1,0 +1,9 @@
+// the one declaration of sub_DllPCMenu_00000260 (g6t233 varext: 4 call sites agree on 4 arguments, paramcount.json)
+#ifndef INCLUDE_PROTO_SUB_DLLPCMENU_00000260_H
+#define INCLUDE_PROTO_SUB_DLLPCMENU_00000260_H
+
+#include "types.h"
+
+extern "C" s32 sub_DllPCMenu_00000260(s32 a0, s32 a1, s32 a2, s32 a3);
+
+#endif

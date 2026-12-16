@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllStatus:0x00009334 sub_DllStatus_00009334
 #include "types.h"
+#include "DllStatus/sub_DllStatus_00000290.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllStatus_00000290(...);
 extern "C" s32 sub_DllStatus_000009C8(...);
 extern "C" s32 sub_DllStatus_000009D0(...);
 extern "C" s32 sub_DllStatus_000009D8(...);

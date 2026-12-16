@@ -1,5 +1,6 @@
 //! DllBattle:0x0007F4C4 sub_DllBattle_0007F4C4
 #include "types.h"
+#include "proto/sub_DllBattle_00001C48.h"
 #include "DllBattle/Unk_sub_DllBattle_0007F4C4_Arg2.h"
 #include "DllBattle/Unk_sub_DllBattle_0007F4C4_Arg1_0.h"
 #include "DllBattle/Unk_sub_DllBattle_0007F4C4_Arg1.h"
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllBattle_00000578(...);
-extern "C" s32 sub_DllBattle_00001C48(...);
 
 
 extern "C" void sub_DllBattle_0007F4C4(s32 arg0, Unk_sub_DllBattle_0007F4C4_Arg1 *arg1, Unk_sub_DllBattle_0007F4C4_Arg2 *arg2) {

@@ -1,5 +1,6 @@
 //! DllBattle:0x000CF6C0 sub_DllBattle_000CF6C0
 #include "types.h"
+#include "proto/sub_DllBattle_00000A98.h"
 #include "DllBattle/Unk_sub_DllBattle_000CF6C0_Arg0_0.h"
 #include "DllBattle/Unk_sub_DllBattle_000CF6C0_Arg0_B8.h"
 #include "DllBattle/Unk_sub_DllBattle_000CF6C0_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattle_00000A98(...);
 
 extern "C" void sub_DllBattle_000CF6C0(Unk_sub_DllBattle_000CF6C0_Arg0 *arg0) {
     if ((arg0->m_0->m_98((u8 *)arg0) != 0) && (arg0->m_b4 != 0)) {

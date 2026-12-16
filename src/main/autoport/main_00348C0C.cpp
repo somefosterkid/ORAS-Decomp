@@ -1,5 +1,6 @@
 //! 0x00348E44 sub_main_00348E44
 #include "types.h"
+#include "proto/sub_main_004C8A0C.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,7 +10,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_main_0012FA94(int param_1,uint param_2);
 extern "C" void sub_main_0014D098(int param_1,int param_2,uint param_3,int param_4,int param_5);
-extern "C" int sub_main_004C8A0C(...);
 extern "C" void sub_main_00348E44(u8 *param_1,undefined4 param_2,int param_3)
 
 {

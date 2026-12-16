@@ -1,15 +1,15 @@
 //! 0x0033662C sub_main_0033662C
 #include "types.h"
+#include "proto/sub_main_001808E8.h"
+#include "proto/sub_main_001677B8.h"
+#include "proto/sub_main_0018CA80.h"
 #include "main/Unk_sub_main_0033662C_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_001677B8(...);
-extern "C" s32 sub_main_001808E8(...);
 extern "C" s32 sub_main_0018CA18(...);
-extern "C" s32 sub_main_0018CA80(...);
 
 
 

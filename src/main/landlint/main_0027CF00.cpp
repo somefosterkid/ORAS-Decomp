@@ -1,5 +1,7 @@
 //! 0x0027CF00 sub_main_0027CF00
 #include "types.h"
+#include "proto/sub_main_0017F058.h"
+#include "proto/sub_main_0056D18C.h"
 #include "main/Unk_sub_main_0027CF00_temp_r0.h"
 #include "main/Unk_sub_main_0027CF00_Ret1_10_0.h"
 #include "main/Unk_sub_main_0027CF00_Ret1_10.h"
@@ -9,8 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_main_0017F058(...);
-extern "C" u8 *sub_main_0056D18C(...);
 
 
 extern "C" s32 sub_main_0027CF00(void) {

@@ -1,5 +1,6 @@
 //! 0x003ECFEC sub_main_003ECFEC
 #include "types.h"
+#include "main/sub_main_0012BCA4.h"
 #include "main/Unk_sub_main_003ECFEC_Arg0_23C.h"
 #include "main/Unk_sub_main_003ECFEC_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -8,7 +9,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_001235A8(...);
-extern "C" s32 sub_main_0012BCA4(...);
 extern "C" s32 sub_main_001ED83C(...);
 
 

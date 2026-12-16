@@ -1,15 +1,15 @@
 //! 0x001ED458 sub_main_001ED458
 #include "types.h"
+#include "proto/sub_main_0010E090.h"
+#include "proto/sub_main_001EAB1C.h"
+#include "proto/sub_main_001EC9A0.h"
+#include "proto/sub_main_001EA3C8.h"
 #include "main/Unk_sub_main_001ED458_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0010E090(...);
-extern "C" s32 sub_main_001EA3C8(...);
-extern "C" s32 sub_main_001EAB1C(...);
-extern "C" s32 sub_main_001EC9A0(...);
 
 
 

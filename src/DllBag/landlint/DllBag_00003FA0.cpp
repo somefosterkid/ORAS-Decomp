@@ -1,5 +1,8 @@
 //! DllBag:0x00003FA0 sub_DllBag_00003FA0
 #include "types.h"
+#include "proto/sub_DllBag_00000250.h"
+#include "proto/sub_DllBag_00000268.h"
+#include "proto/sub_DllBag_000004C0.h"
 #include "DllBag/Unk_sub_DllBag_00003FA0_temp_r4.h"
 #include "DllBag/Unk_sub_DllBag_00003FA0_Arg0_58.h"
 #include "DllBag/Unk_sub_DllBag_00003FA0_Arg0.h"
@@ -8,9 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBag_00000250(...);
-extern "C" s32 sub_DllBag_00000268(...);
-extern "C" s32 sub_DllBag_000004C0(...);
 
 
 

@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! 0x00459648 sub_main_00459648
 #include "types.h"
+#include "proto/_ZN24Unk_main_vtable_005DE8D4C1EPv.h"
 #include "Unk_main_vtable_005DE8D4.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -9,7 +10,6 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int * _ZN24Unk_main_vtable_005DE8D4C1EPv(...);
 extern "C" Unk_main_vtable_005DE8D4 * sub_main_0013FA78(...);
 extern "C" undefined4 sub_main_004596D4(...);
 extern "C" undefined4 sub_main_00459648(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5)

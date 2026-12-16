@@ -1,5 +1,10 @@
 //! DllShinkaDemo:0x00000E68 sub_DllShinkaDemo_00000E68
 #include "types.h"
+#include "proto/sub_DllShinkaDemo_000001D0.h"
+#include "proto/sub_DllShinkaDemo_00000298.h"
+#include "proto/sub_DllShinkaDemo_000002A0.h"
+#include "proto/sub_DllShinkaDemo_000002A8.h"
+#include "proto/sub_DllShinkaDemo_000002B0.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00000E68_Arg0.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00000E68_Arg2.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00000E68_var_r5_0.h"
@@ -9,12 +14,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 **sub_DllShinkaDemo_000001D0(...);
 extern "C" s32 sub_DllShinkaDemo_00000290(...);
-extern "C" u8 **sub_DllShinkaDemo_00000298(...);
-extern "C" s32 sub_DllShinkaDemo_000002A0(...);
-extern "C" s32 sub_DllShinkaDemo_000002A8(...);
-extern "C" s32 sub_DllShinkaDemo_000002B0(...);
 extern "C" s32 sub_DllShinkaDemo_000002B8(...);
 
 

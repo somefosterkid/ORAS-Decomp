@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllTrainerCase:0x00002670 sub_DllTrainerCase_00002670
 #include "types.h"
+#include "proto/sub_DllTrainerCase_000003D8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,7 +85,6 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllTrainerCase_00000310(...);
 extern "C" s32 sub_DllTrainerCase_00000318(...);
 extern "C" s32 sub_DllTrainerCase_00000330(...);
-extern "C" u16 sub_DllTrainerCase_000003D8(...);
 extern "C" u8 sub_DllTrainerCase_000003E0(...);
 
 

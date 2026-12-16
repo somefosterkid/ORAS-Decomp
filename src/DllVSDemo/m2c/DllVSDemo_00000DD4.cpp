@@ -1,12 +1,12 @@
 //! DllVSDemo:0x00000DD4 sub_DllVSDemo_00000DD4
 #include "types.h"
+#include "proto/sub_DllVSDemo_00000280.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 #include "DllVSDemo/Unk_DllVSDemo_vtable_000033F4.h"
 extern "C" s32 sub_DllVSDemo_00000230(...);
 extern "C" s32 sub_DllVSDemo_00000268(...);
-extern "C" s32 sub_DllVSDemo_00000280(...);
 
 
 

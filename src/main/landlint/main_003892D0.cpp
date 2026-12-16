@@ -1,5 +1,6 @@
 //! 0x003892D0 sub_main_003892D0
 #include "types.h"
+#include "proto/sub_main_003A00AC.h"
 #include "main/Unk_sub_main_003892D0_temp_r0_3_0.h"
 #include "main/Unk_sub_main_003892D0_temp_r0_3.h"
 #include "main/Unk_sub_main_003892D0_temp_r0_2_0.h"
@@ -13,7 +14,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_main_003A00AC(...);
 
 
 extern "C" void sub_main_003892D0(Unk_sub_main_003892D0_Arg0 *arg0) {

@@ -1,5 +1,16 @@
 //! 0x003FBFE4 sub_main_003FBFE4
 #include "types.h"
+#include "proto/sub_main_00506390.h"
+#include "proto/sub_main_0019C848.h"
+#include "proto/sub_main_0019C850.h"
+#include "proto/sub_main_0019C858.h"
+#include "proto/sub_main_0019C860.h"
+#include "proto/sub_main_0019C868.h"
+#include "proto/sub_main_0019C870.h"
+#include "proto/sub_main_0019C878.h"
+#include "proto/sub_main_0019C880.h"
+#include "proto/sub_main_0019C888.h"
+#include "proto/sub_main_0019C890.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,17 +91,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 *sub_main_0019C848(...);
-extern "C" s32 *sub_main_0019C850(...);
-extern "C" s32 *sub_main_0019C858(...);
-extern "C" s32 *sub_main_0019C860(...);
-extern "C" s32 *sub_main_0019C868(...);
-extern "C" s32 *sub_main_0019C870(...);
-extern "C" s32 *sub_main_0019C878(...);
-extern "C" s32 *sub_main_0019C880(...);
-extern "C" s32 *sub_main_0019C888(...);
-extern "C" s32 *sub_main_0019C890(...);
-extern "C" s32 sub_main_00506390(...);
 
 
 

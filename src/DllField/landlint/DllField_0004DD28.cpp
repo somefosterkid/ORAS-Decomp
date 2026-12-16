@@ -1,5 +1,11 @@
 //! DllField:0x0004DD28 sub_DllField_0004DD28
 #include "types.h"
+#include "proto/sub_DllField_00002508.h"
+#include "proto/sub_DllField_00002510.h"
+#include "proto/sub_DllField_00002518.h"
+#include "proto/sub_DllField_00002520.h"
+#include "DllField/sub_DllField_00000330.h"
+#include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_0004DD28_Arg1.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -7,15 +13,9 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllField_00000330(...);
 extern "C" uint sub_DllField_00000B28(...);
-extern "C" int sub_DllField_00001048(...);
 extern "C" undefined4 sub_DllField_000010A8(...);
 extern "C" uint sub_DllField_00002500(...);
-extern "C" int sub_DllField_00002508(...);
-extern "C" int sub_DllField_00002510(...);
-extern "C" int sub_DllField_00002518(...);
-extern "C" int sub_DllField_00002520(...);
 extern "C" undefined4 sub_DllField_0004DD28(undefined4 param_1, Unk_sub_DllField_0004DD28_Arg1 *param_2)
 {
   int iVar1;

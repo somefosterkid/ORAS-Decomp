@@ -1,6 +1,8 @@
 //@flags: fpreg
 //! DllPssMainMenu:0x00000F48 sub_DllPssMainMenu_00000F48
 #include "types.h"
+#include "DllPssMainMenu/sub_DllPssMainMenu_00000210.h"
+#include "DllPssMainMenu/sub_DllPssMainMenu_000002B0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,9 +83,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllPssMainMenu_00000210(...);
 extern "C" s32 sub_DllPssMainMenu_00000218(...);
-extern "C" s32 sub_DllPssMainMenu_000002B0(...);
 
 
 

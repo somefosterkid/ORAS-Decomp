@@ -1,5 +1,6 @@
 //! DllFieldEventPlayer:0x000034BC sub_DllFieldEventPlayer_000034BC
 #include "types.h"
+#include "proto/sub_DllFieldEventPlayer_00000428.h"
 #include "DllFieldEventPlayer/Unk_sub_DllFieldEventPlayer_000034BC_Arg1_C.h"
 #include "DllFieldEventPlayer/Unk_sub_DllFieldEventPlayer_000034BC_Arg1.h"
 #include "DllFieldEventPlayer/Unk_sub_DllFieldEventPlayer_000034BC_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllFieldEventPlayer_00000428(...);
 
 extern "C" void sub_DllFieldEventPlayer_000034BC(Unk_sub_DllFieldEventPlayer_000034BC_Arg0 *arg0, Unk_sub_DllFieldEventPlayer_000034BC_Arg1 *arg1, s32 arg2) {
     s32 temp_r0;

@@ -1,5 +1,9 @@
 //! DllTrialDownload:0x00002AE4 sub_DllTrialDownload_00002AE4
 #include "types.h"
+#include "proto/sub_DllTrialDownload_00000368.h"
+#include "proto/sub_DllTrialDownload_00000210.h"
+#include "proto/sub_DllTrialDownload_00000218.h"
+#include "proto/sub_DllTrialDownload_00000358.h"
 #include "DllTrialDownload/Unk_sub_DllTrialDownload_00002AE4_temp_r0_2_0.h"
 #include "DllTrialDownload/Unk_sub_DllTrialDownload_00002AE4_temp_r0_2.h"
 #include "DllTrialDownload/Unk_sub_DllTrialDownload_00002AE4_temp_r0_0.h"
@@ -15,12 +19,8 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllTrialDownload_00000210(...);
-extern "C" s32 sub_DllTrialDownload_00000218(...);
 extern "C" s32 sub_DllTrialDownload_00000220(...);
-extern "C" s32 sub_DllTrialDownload_00000358(...);
 extern "C" s32 sub_DllTrialDownload_00000360(...);
-extern "C" s32 sub_DllTrialDownload_00000368(...);
 
 
 

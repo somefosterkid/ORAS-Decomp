@@ -1,5 +1,6 @@
 //! 0x00405ED4 sub_main_00405ED4
 #include "types.h"
+#include "proto/sub_main_003FE270.h"
 #include "main/Unk_sub_main_00405ED4_temp_r4.h"
 #include "main/Unk_sub_main_00405ED4_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,7 +8,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s16 *sub_main_003FE270(...);
 
 extern "C" void sub_main_00405ED4(Unk_sub_main_00405ED4_Arg0 *arg0) {
     s16 *temp_r0;

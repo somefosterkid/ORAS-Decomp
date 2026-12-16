@@ -1,5 +1,8 @@
 //! DllGts:0x00005844 sub_DllGts_00005844
 #include "types.h"
+#include "proto/sub_DllGts_0000049C.h"
+#include "proto/sub_DllGts_000004DC.h"
+#include "proto/sub_DllGts_00000574.h"
 #include "DllGts/Unk_sub_DllGts_00005844_Arg0_10.h"
 #include "DllGts/Unk_sub_DllGts_00005844_Arg0_14.h"
 #include "DllGts/Unk_sub_DllGts_00005844_temp_r0_0.h"
@@ -12,10 +15,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllGts_000003C4(...);
-extern "C" s32 sub_DllGts_0000049C(...);
 extern "C" s32 sub_DllGts_000004D4(...);
-extern "C" s32 sub_DllGts_000004DC(...);
-extern "C" s32 sub_DllGts_00000574(...);
 
 
 

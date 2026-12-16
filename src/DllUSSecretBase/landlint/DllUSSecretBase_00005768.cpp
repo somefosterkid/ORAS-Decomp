@@ -1,5 +1,7 @@
 //! DllUSSecretBase:0x00005768 sub_DllUSSecretBase_00005768
 #include "types.h"
+#include "DllUSSecretBase/sub_DllUSSecretBase_00000290.h"
+#include "DllUSSecretBase/sub_DllUSSecretBase_00008290.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00005768_temp_r0_0.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00005768_temp_r0.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00005768_Arg0.h"
@@ -8,8 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllUSSecretBase_00000290(...);
-extern "C" s32 sub_DllUSSecretBase_00008290(...);
 
 
 extern "C" void sub_DllUSSecretBase_00005768(Unk_sub_DllUSSecretBase_00005768_Arg0 *arg0) {

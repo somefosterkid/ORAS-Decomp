@@ -1,5 +1,7 @@
 //! 0x0036251C sub_main_0036251C
 #include "types.h"
+#include "proto/sub_main_00120D7C.h"
+#include "proto/sub_main_001EF26C.h"
 #include "main/Unk_sub_main_0036251C_temp_r0_0.h"
 #include "main/Unk_sub_main_0036251C_temp_r0.h"
 #include "main/Unk_sub_main_0036251C_Arg0.h"
@@ -9,8 +11,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_main_00120D7C(...);
-extern "C" s32 sub_main_001EF26C(...);
 
 
 

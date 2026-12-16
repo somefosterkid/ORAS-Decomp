@@ -1,8 +1,8 @@
 //! 0x0010B550 _ZN24Unk_main_vtable_005DF62CC2Ev
 #include "types.h"
+#include "main/sub_main_003016E0.h"
 #include "Unk_main_vtable_005DF62C.h"
 // ctorgen (g6t135): the vptr store is the compiler's, from the class declaration
-extern "C" s32 sub_main_003016E0(...);
 
 Unk_main_vtable_005DF62C::Unk_main_vtable_005DF62C() {
     m_10c = 0;

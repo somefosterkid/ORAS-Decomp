@@ -1,6 +1,7 @@
 //! 0x0050C57C sub_main_0050C57C
 // twin of 0x0050C598 sub_main_0050C598 (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
+#include "proto/sub_main_001FC358.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_001FC358(...);
 
 extern "C" s32 sub_main_0050C57C(void) {
     s32 var_r4;

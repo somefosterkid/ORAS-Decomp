@@ -1,6 +1,14 @@
 //@flags: fpregO2
 //! 0x0044CB38 sub_main_0044CB38
 #include "types.h"
+#include "main/sub_main_0044BCE0.h"
+#include "main/sub_main_0044BE98.h"
+#include "main/sub_main_0044C0D0.h"
+#include "main/sub_main_0044C114.h"
+#include "main/sub_main_0044C330.h"
+#include "main/sub_main_0044C434.h"
+#include "main/sub_main_0044C494.h"
+#include "main/sub_main_0044C4D8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,14 +89,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0044BCE0(...);
-extern "C" s32 sub_main_0044BE98(...);
-extern "C" s32 sub_main_0044C0D0(...);
-extern "C" s32 sub_main_0044C114(...);
-extern "C" s32 sub_main_0044C330(...);
-extern "C" s32 sub_main_0044C434(...);
-extern "C" s32 sub_main_0044C494(...);
-extern "C" s32 sub_main_0044C4D8(...);
 
 
 

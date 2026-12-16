@@ -1,5 +1,6 @@
 //! DllPuzzle:0x00007154 sub_DllPuzzle_00007154
 #include "types.h"
+#include "proto/sub_DllPuzzle_000001F8.h"
 #include "DllPuzzle/Unk_sub_DllPuzzle_00007154_temp_r0_0.h"
 #include "DllPuzzle/Unk_sub_DllPuzzle_00007154_temp_r0.h"
 #include "DllPuzzle/Unk_sub_DllPuzzle_00007154_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPuzzle_000001F8(...);
 extern "C" s32 sub_DllPuzzle_00000770(...);
 
 

@@ -1,5 +1,6 @@
 //! DllWazaOmoidashi:0x00003704 sub_DllWazaOmoidashi_00003704
 #include "types.h"
+#include "proto/sub_DllWazaOmoidashi_000005B8.h"
 #include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_00003704_temp_r4_2.h"
 #include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_00003704_temp_r4.h"
 #include "DllWazaOmoidashi/Unk_sub_DllWazaOmoidashi_00003704_Arg0.h"
@@ -10,7 +11,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllWazaOmoidashi_00000180(...);
 extern "C" s32 sub_DllWazaOmoidashi_00000488(...);
-extern "C" s32 sub_DllWazaOmoidashi_000005B8(...);
 
 
 

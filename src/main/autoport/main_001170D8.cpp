@@ -1,6 +1,14 @@
 //@flags: fpreg
 //! 0x001170D8 sub_main_001170D8
 #include "types.h"
+#include "proto/sub_main_0011CC18.h"
+#include "proto/sub_main_00125818.h"
+#include "proto/sub_main_0012BA9C.h"
+#include "proto/sub_main_0012C948.h"
+#include "proto/sub_main_0012C9D0.h"
+#include "proto/sub_main_00160280.h"
+#include "proto/sub_main_00160294.h"
+#include "main/sub_main_0012BCA4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,14 +89,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0011CC18(...);
-extern "C" s32 sub_main_00125818(...);
-extern "C" s32 sub_main_0012BA9C(...);
-extern "C" s32 sub_main_0012BCA4(...);
-extern "C" s32 sub_main_0012C948(...);
-extern "C" s32 sub_main_0012C9D0(...);
-extern "C" s32 sub_main_00160280(...);
-extern "C" s32 sub_main_00160294(...);
 extern "C" s32 sub_main_0016035C(...);
 extern "C" s32 sub_main_001753A4(...);
 

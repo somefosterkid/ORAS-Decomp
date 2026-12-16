@@ -1,6 +1,7 @@
 //@flags: O2
 //! 0x003FDC98 sub_main_003FDC98
 #include "types.h"
+#include "main/sub_main_003016E0.h"
 #include "main/Unk_sub_main_003FDC98_Arg2_1C.h"
 #include "main/Unk_sub_main_003FDC98_Arg2.h"
 #include "main/Unk_sub_main_003FDC98_Arg0.h"
@@ -10,7 +11,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_001235A8(...);
-extern "C" s32 sub_main_003016E0(...);
 extern "C" s32 sub_main_004690D0(...);
 extern "C" s32 sub_main_0046917C(...);
 

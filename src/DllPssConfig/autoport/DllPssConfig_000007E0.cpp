@@ -1,5 +1,7 @@
 //! DllPssConfig:0x000007E0 sub_DllPssConfig_000007E0
 #include "types.h"
+#include "proto/sub_DllPssConfig_00000280.h"
+#include "proto/sub_DllPssConfig_00000278.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -7,8 +9,6 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllPssConfig_00000278(...);
-extern "C" int sub_DllPssConfig_00000280(...);
 extern "C" void sub_DllPssConfig_000007E0(u8 *param_1)
 
 {

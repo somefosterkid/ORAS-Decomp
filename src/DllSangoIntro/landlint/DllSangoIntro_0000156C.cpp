@@ -1,5 +1,7 @@
 //! DllSangoIntro:0x0000156C sub_DllSangoIntro_0000156C
 #include "types.h"
+#include "proto/sub_DllSangoIntro_00000340.h"
+#include "proto/sub_DllSangoIntro_00000360.h"
 #include "DllSangoIntro/Unk_sub_DllSangoIntro_0000156C_temp_r0_3_0.h"
 #include "DllSangoIntro/Unk_sub_DllSangoIntro_0000156C_temp_r0_3.h"
 #include "DllSangoIntro/Unk_sub_DllSangoIntro_0000156C_temp_r0_0.h"
@@ -15,10 +17,8 @@ typedef unsigned long long u64;
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllSangoIntro_000002B8(...);
 extern "C" s32 sub_DllSangoIntro_00000338(...);
-extern "C" s32 sub_DllSangoIntro_00000340(...);
 extern "C" s32 sub_DllSangoIntro_00000348(...);
 extern "C" s32 sub_DllSangoIntro_00000358(...);
-extern "C" s32 sub_DllSangoIntro_00000360(...);
 extern "C" s32 sub_DllSangoIntro_00000368(...);
 extern "C" s32 sub_DllSangoIntro_00000370(...);
 extern "C" s32 sub_DllSangoIntro_00000378(...);

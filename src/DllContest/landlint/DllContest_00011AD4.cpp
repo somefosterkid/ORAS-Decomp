@@ -1,5 +1,7 @@
 //! DllContest:0x00011AD4 sub_DllContest_00011AD4
 #include "types.h"
+#include "proto/sub_DllContest_00010D30.h"
+#include "proto/sub_DllContest_00011048.h"
 #include "DllContest/Unk_sub_DllContest_00011AD4_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -8,8 +10,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllContest_00000710(...);
 extern "C" s32 sub_DllContest_00000718(...);
-extern "C" s32 sub_DllContest_00010D30(...);
-extern "C" s32 sub_DllContest_00011048(...);
 
 
 
