@@ -5,6 +5,13 @@
 
 // A polymorphic base that owns an object at +0x10 (released through its virtual slot 1). Names
 // guessed; only the offsets are the game's.
+// What the base owns: only the slot called on release is known.
+class Unk_main_vtable_005DCC40_Owned {
+public:
+    virtual void vf0();
+    virtual void Release();
+};
+
 class Unk_main_vtable_005DCC40 {
 public:
     virtual ~Unk_main_vtable_005DCC40();
@@ -15,7 +22,7 @@ public:
     void ReleaseA();
     void ReleaseB();
     u8 m_unk04[0xc];
-    void* m_owned;
+    Unk_main_vtable_005DCC40_Owned* m_owned;
     u8 m_unk14[0x58 - 0x14];
     u32 m_58;
     u32 m_5c;
