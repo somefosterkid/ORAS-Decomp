@@ -4970,6 +4970,7 @@ where,symbol,source,key
 0x004043B4,sub_004043B4,src/main/unsorted/sub_004043B4.cpp,57e2406d65b29081
 0x00404854,sub_main_00404854,src/main/landlint/main_00404854.cpp,07973652d5226b92
 0x0040493C,sub_main_0040493C,src/main/landlint/main_0040493C.cpp,6079c96e4ff9f6ea
+0x00404964,sub_main_00404964,src/main/autoport/main_00404964.cpp,d29bf09b46023ecc
 0x00404AD0,sub_main_00404AD0,src/main/landlint/main_00404AD0.cpp,76fa6da2a0cb70d5
 0x00404D98,sub_00404D98,src/main/generated/tiny_003.cpp,ef06700d33c0cec9
 0x00405234,sub_00405234,src/main/generated/tiny_003.cpp,5392e00de38ed3ee
