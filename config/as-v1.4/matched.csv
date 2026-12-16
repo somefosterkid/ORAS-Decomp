@@ -17268,6 +17268,7 @@ DllSkyTrip:0x0000385C,Unk_DllSkyTrip_vtable_0000DF70::~Unk_DllSkyTrip_vtable_000
 DllSkyTrip:0x000038F0,Unk_DllSkyTrip_vtable_0000DF70::~Unk_DllSkyTrip_vtable_0000DF70@D1,src/DllSkyTrip/shared/DllSkyTrip_Unk_DF70.cpp,02b22e4f4007bf52
 DllSkyTrip:0x00004124,f_DllSkyTrip_00004124,src/DllSkyTrip/generated/tiny_000.cpp,a61eccd78e63e8dd
 DllSkyTrip:0x0000417C,f_DllSkyTrip_0000417C,src/DllSkyTrip/generated/tiny_000.cpp,bca5e9d4b7ad862c
+DllSkyTrip:0x000041CC,sub_DllSkyTrip_000041CC,src/DllSkyTrip/autoport/DllSkyTrip_000041CC.cpp,68eab0fb8fdb93b9
 DllSkyTrip:0x000042B0,f_DllSkyTrip_000042B0,src/DllSkyTrip/generated/tiny_000.cpp,9ac6252fc3d27ad0
 DllSkyTrip:0x000043B4,f_DllSkyTrip_000043B4,src/DllSkyTrip/generated/tiny_000.cpp,51950577b58acdca
 DllSkyTrip:0x000043B8,f_DllSkyTrip_000043B8,src/DllSkyTrip/generated/tiny_000.cpp,10102579dab6965c
