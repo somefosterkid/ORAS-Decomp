@@ -3827,6 +3827,7 @@ where,symbol,source,key
 0x003B5F74,24Unk_main_vtable_005DE8F8D0Ev,src/main/fpreg/Unk_main_vtable_005DE8F8.cpp,3e0ef56784f045c6
 0x003B5F9C,24Unk_main_vtable_005DE8F8D1Ev,src/main/fpreg/Unk_main_vtable_005DE8F8.cpp,55ddd9da565aa187
 0x003B6014,sub_003B6014,src/main/generated/tiny_003.cpp,df6507ebae6e4231
+0x003B61FC,Unk_003B62C8::sub_003B61FC,src/main/unsorted/sub_003B61FC.cpp,a3611e61f25a0c7a
 0x003B62C8,sub_003B62C8,src/main/unsorted/sub_003B62C8.cpp,55fc42c2e9515423
 0x003B6620,sub_003B6620,src/main/unsorted/sub_003B6620.cpp,1b498639966079e9
 0x003B6938,sub_003B6938,src/main/generated/tiny_003.cpp,e47ab567cefce41b
