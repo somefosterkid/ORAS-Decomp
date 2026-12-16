@@ -5,7 +5,7 @@ DllBattle	2134	2132	91200	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	453	453	14244	0	0	0	0
 DllBattlePartySelect	24	24	908	0	0	0	0
-DllBattleVideoPlayer	66	66	2288	0	0	0	0
+DllBattleVideoPlayer	67	67	2480	0	0	0	0
 DllBattleVideoSave	30	30	972	0	0	0	0
 DllBox	38	38	2340	0	0	0	0
 DllBoxSearch	22	22	624	0	0	0	0
@@ -96,7 +96,7 @@ DllTradeDemo	12	12	536	0	0	0	0
 DllTradelist	41	41	956	0	0	0	0
 DllTrainerCase	46	46	1324	0	0	0	0
 DllTrainingAppManager	9	9	164	0	0	0	0
-DllTrialDownload	32	32	956	0	0	0	0
+DllTrialDownload	33	33	1272	0	0	0	0
 DllTrialHouseResult	12	12	628	0	0	0	0
 DllUSAreaBridge	26	26	600	0	0	0	0
 DllUSAreaFriendShip	19	19	176	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	45	45	1844	0	0	0	0
 DllWazaOmoidashi	46	46	1356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8976	8952	264654	0	24	0	0
+code.bin	8977	8953	264834	0	24	0	0
