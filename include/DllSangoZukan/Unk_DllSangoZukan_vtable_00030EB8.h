@@ -19,7 +19,7 @@ struct Unk_DllSangoZukan_vtable_00030EB8_Poly {
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual int vf10();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
@@ -37,7 +37,7 @@ public:
     virtual void vf7();  // slot 7, DllSangoZukan:00028898
     virtual void vf8();  // slot 8, DllSangoZukan:0000D374
     virtual void vf9();  // slot 9, DllSangoZukan:0000D8E0
-    virtual void vf10();  // slot 10, DllSangoZukan:0000D0A0
+    virtual int vf10();  // slot 10, DllSangoZukan:0000D0A0
     virtual void vf11();  // slot 11, DllSangoZukan:0000D83C
     virtual void vf12();  // slot 12, DllSangoZukan:0000D938
     virtual void vf13();  // slot 13, DllSangoZukan:0000D778
@@ -57,11 +57,11 @@ public:
     f32 m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 3 fn
     u32 m_30;  // +0x30, 2 fn
-    u32 m_34;  // +0x34, 5 fn
-    u32 m_38;  // +0x38, 5 fn
-    u32 m_3c;  // +0x3c, 5 fn
-    u32 m_40;  // +0x40, 5 fn
-    u32 m_44;  // +0x44, 4 fn
+    void* m_34;  // +0x34, 5 fn
+    void* m_38;  // +0x38, 5 fn
+    void* m_3c;  // +0x3c, 5 fn
+    void* m_40;  // +0x40, 5 fn
+    void* m_44;  // +0x44, 4 fn
     void *m_48;  // +0x48, 2 fn
     void *m_4c;  // +0x4c, 2 fn
     void *m_50;  // +0x50, 3 fn
@@ -70,7 +70,8 @@ public:
     u8 m_5c;  // +0x5c, 3 fn
     u8 unk_5D[0x3];
     u32 m_60;  // +0x60, 2 fn
-    u32 m_64;  // +0x64, 2 fn
+    u8 m_64;  // +0x64, 2 fn
+    u8 unk_65[0x3];
     u8 m_68;  // +0x68, 1 fn
     u8 unk_69[0x33];
     f32 m_9c;  // +0x9c, 1 fn
