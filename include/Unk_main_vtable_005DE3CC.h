@@ -13,14 +13,19 @@ struct Unk_main_vtable_005DE3CC_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7(u32 a1);
+    virtual int vf7();
+};
+
+struct Unk_main_vtable_005DE3CC_Slot {
+    u32 m_0;
+    u8 pad_4[100];
 };
 
 // module code.bin; vtable of 11 slots
 // RTTI: gfl::str::StrWin
 class Unk_main_vtable_005DE3CC {
 public:
-    Unk_main_vtable_005DE3CC(u32 a1, u32 a2);  // ctor code.bin:003A7070
+    Unk_main_vtable_005DE3CC(void* a14, u32 count, u8 b23, Unk_main_vtable_005DE3CC_Poly* heap, u32 c, u8 flag2a);  // ctor code.bin:003A7070
     virtual ~Unk_main_vtable_005DE3CC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
@@ -31,7 +36,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    u32 m_4;  // +0x4, 4 fn
+    Unk_main_vtable_005DE3CC_Slot* m_4;  // +0x4, 4 fn
     Unk_main_vtable_005DE3CC_Poly *m_8;  // +0x8, 4 fn, slots called 0x4
     u32 m_c;  // +0xc, 2 fn
     Unk_main_vtable_005DE3CC_Poly *m_10;  // +0x10, 2 fn, slots called 0x1c
