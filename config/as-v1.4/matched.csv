@@ -2698,6 +2698,7 @@ where,symbol,source,key
 0x00328FEC,sub_main_00328FEC,src/main/m2c/main_00328E04.cpp,0786a38683a1c2d0
 0x00328FFC,sub_00328FFC,src/main/generated/tiny_002.cpp,00d3c51b124a88e2
 0x00329004,sub_00329004,src/main/generated/tiny_002.cpp,c29fddd8842b33e0
+0x0032900C,sub_main_0032900C,src/main/autoport/main_0032900C.cpp,fa761f240102db9e
 0x003290C4,_ZN2nw3lyt8Material18SetAnimationEnableEPvb,src/main/nw/lyt/Material.cpp,ad709487d6bb7e5f
 0x003290E8,_ZN2nw3lyt8Material23SetAnimationEnableByResEPvb,src/main/nw/lyt/Material.cpp,7f1882e0d28d1c78
 0x0032910C,_ZN2nw3lyt8Material18UnbindAllAnimationEv,src/main/nw/lyt/Material.cpp,3c56b4721677d74c
