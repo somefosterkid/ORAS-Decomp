@@ -4,7 +4,6 @@
 
 #include "types.h"
 #include "proto/sub_0011F074.h"
-#include "proto/sub_00139DA4.h"
 #include "main/Unk_main_vtable_005E0FD0.h"
 
 u32 sub_004C7224(u32 a, void *b);
