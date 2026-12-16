@@ -22,24 +22,37 @@ struct Unk_KeyF4 {
     f32 w;
 };
 
-f32 sub_004BBF0C();
 
-struct Unk_KeyLerp4 {
+// g6t315: the time range and wrap mode every key track starts with
+struct Unk_KeyRange {
     f32 m_start;       // +0
     f32 m_end;         // +4
-    u32 m_unk_08;
-    Unk_KeyF4 *m_keys; // +c
-
-    void Sample(Unk_KeyF4 *out);
+    u32 m_unk_08;      // +8 wrap mode (byte)
 };
 
-struct Unk_KeyLerp3 {
-    f32 m_start;       // +0
-    f32 m_end;         // +4
-    u32 m_unk_08;
+// reads the track's start, end and wrap mode and the time in s0: the time wrapped into the track
+f32 sub_004BBF0C(Unk_KeyRange *track, f32 time);
+
+// g6t315: a key track whose sampler is picked from a table by two bytes (+c, +d); the table entry gets the
+// time offset into the track
+struct Unk_KeyAnim : Unk_KeyRange {
+    u8 m_table;   // +c
+    u8 m_entry;   // +d
+};
+
+typedef void (*Unk_KeyAnimFn)(Unk_KeyAnim *anim, f32 t);
+extern "C" Unk_KeyAnimFn const data_0061730C[][8];
+
+struct Unk_KeyLerp4 : Unk_KeyRange {
+    Unk_KeyF4 *m_keys; // +c
+
+    void Sample(Unk_KeyF4 *out, f32 time);
+};
+
+struct Unk_KeyLerp3 : Unk_KeyRange {
     Unk_KeyF3 *m_keys; // +c
 
-    void Sample(Unk_KeyF3 *out);
+    void Sample(Unk_KeyF3 *out, f32 time);
 };
 
 #endif

@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_0014DA0C_temp_r0 {
     u8 pad_0[16];
-    s32 m_10;
+    void *m_10;
 };
 
 #endif
