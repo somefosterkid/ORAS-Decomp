@@ -117,7 +117,7 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual bool vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x8];
     Unk_DllContestResultVtable_00004510_Poly *m_c;  // +0xc, 2 fn, slots called 0x4,0xc,0x10
