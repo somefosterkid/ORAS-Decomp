@@ -2637,6 +2637,7 @@ where,symbol,source,key
 0x0032B7A4,_ZN2nw3snd23DestroySoundDataManagerEPv,src/main/nw/snd/Sound3D.cpp,d871fb8d4405d156
 0x0032BD24,sub_0032BD24,src/main/generated/tiny_002.cpp,dc8c7f3ab28b4b09
 0x0032BD34,sub_0032BD34,src/main/generated/tiny_003.cpp,41fa9356017aa927
+0x0032BE60,sub_main_0032BE60,src/main/autoport/main_0032BE60.cpp,9d38bfef38578362
 0x0032BE98,sub_0032BE98,src/main/generated/tiny_002.cpp,04a0c05f03eef9ff
 0x0032BEC8,_ZN2nw3snd18MemorySoundArchive5ClearEv,src/main/nw/snd/Sound3D.cpp,b73ce0d21bc927f0
 0x0032BEDC,sub_0032BEDC,src/main/generated/tiny_002.cpp,efdc6bfe6b24c4a8
