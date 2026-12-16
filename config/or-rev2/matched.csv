@@ -6578,6 +6578,7 @@ where,symbol,source,key
 0x00486EF8,sub_main_00486EF8,src/main/landlint/main_00486EF8.cpp,32e912f40d408a8a
 0x004882EC,sub_004882EC,src/main/generated/tiny_004.cpp,43992be3d3ca7d14
 0x00488308,sub_00488308,src/main/generated/tiny_004.cpp,354dbb99100ce676
+0x0048830C,sub_main_0048830C,src/main/autoport/main_0048830C.cpp,c5cd6a57fe2095ee
 0x0048840C,sub_main_0048840C,src/main/autoport/QuadCopy.cpp,92bd7b3d78da1006
 0x0048842C,sub_0048842C,src/main/generated/tiny_004.cpp,ef2d07b881bb7331
 0x00488564,sub_00488564,src/main/generated/tiny_004.cpp,82549d50354f73f8
