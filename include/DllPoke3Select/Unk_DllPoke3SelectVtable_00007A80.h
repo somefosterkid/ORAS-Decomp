@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllPoke3SelectVtable_00007A80 {
 public:
-    Unk_DllPoke3SelectVtable_00007A80();  // ctor DllPoke3Select:00000BF0 DllPoke3Select:00000C4C
     virtual ~Unk_DllPoke3SelectVtable_00007A80();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

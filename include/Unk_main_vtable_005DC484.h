@@ -10,7 +10,7 @@
 //   base ...::SoundFrameCallback at +0x0
 class Unk_main_vtable_005DC484 {
 public:
-    Unk_main_vtable_005DC484();  // ctor code.bin:001278A0 code.bin:0032DCA8 code.bin:0032DCD0
+    Unk_main_vtable_005DC484();  // ctor code.bin:001278A0
     virtual ~Unk_main_vtable_005DC484();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

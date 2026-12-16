@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllGameSync_vtable_000044D4 {
 public:
-    Unk_DllGameSync_vtable_000044D4();  // ctor DllGameSync:0000311C DllGameSync:00003178
     virtual ~Unk_DllGameSync_vtable_000044D4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

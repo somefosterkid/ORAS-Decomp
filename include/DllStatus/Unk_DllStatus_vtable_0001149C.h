@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllStatus_vtable_0001149C {
 public:
-    Unk_DllStatus_vtable_0001149C();  // ctor DllStatus:0000C818 DllStatus:0000C868
     virtual ~Unk_DllStatus_vtable_0001149C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

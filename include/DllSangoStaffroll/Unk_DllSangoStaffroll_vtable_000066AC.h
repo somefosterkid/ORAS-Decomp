@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllSangoStaffroll_vtable_000066AC {
 public:
-    Unk_DllSangoStaffroll_vtable_000066AC();  // ctor DllSangoStaffroll:000053DC DllSangoStaffroll:00005414
     virtual ~Unk_DllSangoStaffroll_vtable_000066AC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -19,7 +19,7 @@ struct Unk_DllWazaOmoidashi_vtable_00006C38_Poly {
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllWazaOmoidashi_vtable_00006C38 {
 public:
-    Unk_DllWazaOmoidashi_vtable_00006C38();  // ctor DllWazaOmoidashi:00002E24 DllWazaOmoidashi:00004194 DllWazaOmoidashi:00004208
+    Unk_DllWazaOmoidashi_vtable_00006C38();  // ctor DllWazaOmoidashi:00002E24
     virtual ~Unk_DllWazaOmoidashi_vtable_00006C38();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
