@@ -1474,6 +1474,7 @@ where,symbol,source,key
 0x00242374,Unk_main_vtable_005D6854D2Ev,src/main/unsorted/Structors.cpp,a53664eb8f83007c
 0x00242394,Unk_main_vtable_005D6864D2Ev,src/main/unsorted/Structors.cpp,c4e7e530df27ea41
 0x00242450,sub_00242450,src/main/unsorted/sub_00242450.cpp,d5bba54502c2a6e4
+0x00242554,sub_main_00242554,src/main/autoport/main_00242554.cpp,869b6f2a7e130835
 0x00242EF0,sub_00242EF0,src/main/generated/tiny_001.cpp,05afe501d4abcd84
 0x00243400,sub_00243400,src/main/generated/tiny_001.cpp,3600b0199111ad73
 0x0024371C,sub_main_0024371C,src/main/landlint/main_0024371C.cpp,093df23f13534e07
