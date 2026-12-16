@@ -6,6 +6,8 @@
 
 
 // module DllKawaigari; vtable of 10 slots
+// RTTI: kawaigari::LoveHome
+//   base ...::SystemEventListener at +0x0
 class Unk_DllKawaigari_vtable_000E20A4 {
 public:
     virtual void vf0();  // slot 0

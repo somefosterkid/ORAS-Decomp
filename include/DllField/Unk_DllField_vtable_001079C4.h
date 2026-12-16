@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 9 slots
+// RTTI: (long name, see classgraph.json)
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllField_vtable_001079C4 {
 public:
     virtual void vf0();  // slot 0
@@ -23,7 +25,16 @@ public:
     u8 m_20;  // +0x20, 1 fn
     u8 m_21;  // +0x21, 1 fn
     u8 m_22;  // +0x22, 1 fn
-    u8 unk_23[0x1d];
+    u8 m_23;  // +0x23, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 1 fn
+    u32 m_34;  // +0x34, 1 fn
+    u32 m_38;  // +0x38, 1 fn
+    s16 m_3c;  // +0x3c, 1 fn
+    s8 m_3e;  // +0x3e, 1 fn
+    u8 unk_3F[0x1];
     u8 m_40;  // +0x40, 1 fn
 };
 

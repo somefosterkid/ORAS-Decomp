@@ -12,6 +12,7 @@ struct Unk_main_vtable_005DD460_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: app::tool::ZukanNavi
 class Unk_main_vtable_005DD460 {
 public:
     Unk_main_vtable_005DD460(Unk_main_vtable_005E1930 *a1);  // ctor code.bin:003607AC

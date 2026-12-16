@@ -7,6 +7,8 @@
 
 
 // module DllUSSecretBase; vtable of 22 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::SecretBaseGoodsModel at +0x0 (Unk_DllUSSecretBase_vtable_00012344)
 class Unk_DllUSSecretBase_vtable_000124A4 : public Unk_DllUSSecretBase_vtable_00012344 {
 public:
     virtual ~Unk_DllUSSecretBase_vtable_000124A4();  // slots 0,1

@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::SoundFrameCallback at +0x0
 class Unk_main_vtable_005DC484 {
 public:
     Unk_main_vtable_005DC484();  // ctor code.bin:001278A0 code.bin:0032DCA8 code.bin:0032DCD0

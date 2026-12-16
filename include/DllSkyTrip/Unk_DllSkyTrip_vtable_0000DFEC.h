@@ -11,6 +11,7 @@ struct Unk_DllSkyTrip_vtable_0000DFEC_Poly {
 };
 
 // module DllSkyTrip; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllSkyTrip_vtable_0000DFEC {
 public:
     Unk_DllSkyTrip_vtable_0000DFEC();  // ctor DllSkyTrip:0000BF68

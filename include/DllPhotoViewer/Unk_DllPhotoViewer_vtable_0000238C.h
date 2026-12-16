@@ -6,6 +6,7 @@
 
 
 // module DllPhotoViewer; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllPhotoViewer_vtable_0000238C {
 public:
     Unk_DllPhotoViewer_vtable_0000238C();  // ctor DllPhotoViewer:00000F9C DllPhotoViewer:00000FF8

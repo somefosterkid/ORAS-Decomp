@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 14 slots
+// RTTI: ...::FieldUniqueSequenceNone
+//   base ...::FieldUniqueSequence at +0x0
 class Unk_DllField_vtable_00107838 {
 public:
     virtual void vf0();  // slot 0

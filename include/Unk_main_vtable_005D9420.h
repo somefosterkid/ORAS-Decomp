@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::Gathering at +0x0
 class Unk_main_vtable_005D9420 {
 public:
     virtual void vf0();  // slot 0

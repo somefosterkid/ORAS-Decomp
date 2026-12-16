@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: app::ui::UIPlayerIcon
+//   base ...::PlayerIconEventListener at +0x0
 class Unk_main_vtable_005DCC68 {
 public:
     Unk_main_vtable_005DCC68(u32 a1, u32 a2);  // ctor code.bin:0033C1C4

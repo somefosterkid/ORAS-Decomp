@@ -59,7 +59,8 @@ u32 sub_001D1DC8();
 u32 sub_001D06FC(u8 *, u8 *, u32);
 extern "C" u8 data_00617AF0[];
 extern "C" u8 data_00687BF8[];
-extern "C" u8 data_005F66C0[];
+#include "glob/Unk_data_005F66C0.h"
+extern "C" Unk_data_005F66C0 data_005F66C0;
 extern "C" u8 data_006482E4[];
 u32 sub_001A4070(u8 *, u32);
 u32 sub_001A45F8(u8 *, u32);
@@ -499,8 +500,8 @@ u32 sub_00529B08(u32 a0)
 //! 0x00529B18 sub_00529B18
 u32 sub_00529B18()
 {
-    *(u32 *)(data_005F66C0 + 32) = 0;
-    if (*(u8 *)(data_005F66C0 + 20) == 1) {
+    data_005F66C0.m_20 = 0;
+    if (data_005F66C0.m_14 == 1) {
         return sub_001A4070(data_006482E4, (u32)0);
     }
     return sub_001A45F8(data_006482E4, (u32)0);

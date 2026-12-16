@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::PssWindowScroll
 class Unk_main_vtable_005DD024 {
 public:
     Unk_main_vtable_005DD024(u32 a1);  // ctor code.bin:003453C8

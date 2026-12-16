@@ -26,6 +26,8 @@ struct Unk_DllPssRuleSelectVtable_00003354_Poly {
 };
 
 // module DllPssRuleSelect; vtable of 9 slots
+// RTTI: ...::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllPssRuleSelectVtable_00003354 : public Unk_DllPssRuleSelectVtable_00003380 {
 public:
     virtual ~Unk_DllPssRuleSelectVtable_00003354();  // slots 0,1

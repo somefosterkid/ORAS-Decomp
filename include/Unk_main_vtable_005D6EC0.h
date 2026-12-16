@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 8 slots
+// RTTI: ...::ConnectionManager
+//   base ...::TransportEventHandler at +0x0
 class Unk_main_vtable_005D6EC0 : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005D6EC0();  // slots 0,1

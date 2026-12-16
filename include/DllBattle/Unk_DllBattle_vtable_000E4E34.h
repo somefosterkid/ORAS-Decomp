@@ -6,6 +6,8 @@
 
 
 // module DllBattle; vtable of 6 slots
+// RTTI: ...::trpk_MainScene
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllBattle_vtable_000E4E34 {
 public:
     virtual void vf0();  // slot 0

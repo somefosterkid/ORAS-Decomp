@@ -15,6 +15,8 @@ struct Unk_DllGameSync_vtable_000045B8_Poly {
 // module DllGameSync; vtable of 12 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::GameSyncView
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllGameSync_vtable_000045B8 {
 public:
     Unk_DllGameSync_vtable_000045B8();  // ctor DllGameSync:00003894

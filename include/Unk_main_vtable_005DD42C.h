@@ -3,10 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD42C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD3F4.h"
 
 
 // module code.bin; vtable of 3 slots
-class Unk_main_vtable_005DD42C {
+// RTTI: app::tool::MsgCursor
+//   base app::tool::Cursor at +0x0 (Unk_main_vtable_005DD3F4)
+class Unk_main_vtable_005DD42C : public Unk_main_vtable_005DD3F4 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::WazaStringSort
+//   base ...::StringSortBinary at +0x0
 class Unk_main_vtable_005E12C4 {
 public:
     Unk_main_vtable_005E12C4();  // ctor code.bin:00482354

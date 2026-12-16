@@ -6,6 +6,8 @@
 
 
 // module DllContest; vtable of 6 slots
+// RTTI: ...::ApParticleManager
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllContestVtable_000150B0 {
 public:
     Unk_DllContestVtable_000150B0();  // ctor DllContest:000064DC

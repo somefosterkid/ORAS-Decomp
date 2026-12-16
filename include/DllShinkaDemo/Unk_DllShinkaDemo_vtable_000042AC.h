@@ -8,6 +8,8 @@
 
 // module DllShinkaDemo; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::ShinkaDemo
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllShinkaDemo_vtable_000042AC : public Unk_DllShinkaDemo_vtable_000042EC {
 public:
     Unk_DllShinkaDemo_vtable_000042AC();  // ctor DllShinkaDemo:00000ADC

@@ -12,6 +12,10 @@ struct Unk_main_vtable_005E0620_Poly {
 };
 
 // module code.bin; vtable of 10 slots
+// RTTI: ...::NetSystem
+//   base xynet::XyNetInterface at +0x0
+//   base ...::IrConnectListener at +0x4
+// secondary vptr at +0x4 (vtable code.bin:005E0460, 5 slots)
 class Unk_main_vtable_005E0620 {
 public:
     virtual void vf0();  // slot 0

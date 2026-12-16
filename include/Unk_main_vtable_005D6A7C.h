@@ -37,6 +37,8 @@ struct Unk_main_vtable_005D6A7C_Poly {
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005DAC48 at +0x34 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DAC48 at +0x5c (its constructor is called on this before the vptr store)
+// RTTI: ...::MasterStationRef
+//   base nn::nex::DORef at +0x0 (Unk_main_vtable_005DA780)
 class Unk_main_vtable_005D6A7C {
 public:
     Unk_main_vtable_005D6A7C();  // ctor code.bin:002057C4 code.bin:0020581C code.bin:002447FC code.bin:0024610C code.bin:00246DC0 code.bin:002474C4 code.bin:0024751C code.bin:00254FFC code.bin:00271C6C code.bin:00271CD0 code.bin:0029450C code.bin:00294578 code.bin:002A33E8

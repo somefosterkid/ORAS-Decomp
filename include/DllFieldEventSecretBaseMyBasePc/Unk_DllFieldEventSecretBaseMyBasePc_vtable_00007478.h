@@ -11,6 +11,8 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007478_Poly {
 };
 
 // module DllFieldEventSecretBaseMyBasePc; vtable of 5 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::IState at +0x0
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_00007478 {
 public:
     virtual void vf0();  // slot 0

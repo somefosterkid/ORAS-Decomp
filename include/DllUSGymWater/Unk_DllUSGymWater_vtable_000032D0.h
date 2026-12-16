@@ -63,6 +63,8 @@ struct Unk_DllUSGymWater_vtable_000032D0_Poly {
 };
 
 // module DllUSGymWater; vtable of 6 slots
+// RTTI: ...::EventIceFloorClear
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllUSGymWater_vtable_000032D0 {
 public:
     virtual void vf0();  // slot 0

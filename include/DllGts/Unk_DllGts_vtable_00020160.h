@@ -7,6 +7,8 @@
 
 
 // module DllGts; vtable of 2 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllGts_vtable_00020210)
 class Unk_DllGts_vtable_00020160 : public Unk_DllGts_vtable_00020210 {
 public:
     virtual ~Unk_DllGts_vtable_00020160();  // slots 0,1

@@ -16,6 +16,8 @@ struct Unk_main_vtable_005D59BC_Poly {
 };
 
 // module code.bin; vtable of 17 slots
+// RTTI: nn::nex::UDPTransport
+//   base ...::SocketTransport at +0x0
 class Unk_main_vtable_005D59BC {
 public:
     virtual void vf0();  // slot 0

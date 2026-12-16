@@ -13,6 +13,8 @@ struct Unk_DllField_vtable_001077D4_Poly {
 };
 
 // module DllField; vtable of 6 slots
+// RTTI: ...::EventFieldSkillSwimOff
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllField_vtable_001077D4 {
 public:
     virtual void vf0();  // slot 0

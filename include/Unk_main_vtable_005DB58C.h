@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 13 slots
+// RTTI: nw::gfx::AnimEvaluator
+//   base ...::BaseAnimEvaluator at +0x0 (Unk_main_vtable_005DB8C8)
 class Unk_main_vtable_005DB58C : public Unk_main_vtable_005DC980 {
 public:
     virtual ~Unk_main_vtable_005DB58C();  // slots 0,1

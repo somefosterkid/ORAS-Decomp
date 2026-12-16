@@ -13,6 +13,8 @@ struct Unk_DllSangoStaffroll_vtable_00006660_Poly {
 
 // module DllSangoStaffroll; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::StaffrollProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllSangoStaffroll_vtable_00006660 : public Unk_DllSangoStaffroll_vtable_000066AC {
 public:
     Unk_DllSangoStaffroll_vtable_00006660();  // ctor DllSangoStaffroll:000053A4

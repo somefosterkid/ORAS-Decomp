@@ -18,6 +18,8 @@ struct Unk_DllUSAreaBridge_vtable_000031FC_Poly {
 };
 
 // module DllUSAreaBridge; vtable of 14 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSAreaBridge_vtable_000031FC {
 public:
     virtual void vf0();  // slot 0

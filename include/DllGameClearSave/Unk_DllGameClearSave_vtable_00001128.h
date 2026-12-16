@@ -6,6 +6,7 @@
 
 
 // module DllGameClearSave; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllGameClearSave_vtable_00001128 {
 public:
     Unk_DllGameClearSave_vtable_00001128();  // ctor DllGameClearSave:00000918 DllGameClearSave:0000096C

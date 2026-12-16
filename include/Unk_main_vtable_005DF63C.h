@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 10 slots
+// RTTI: ...::PlayData
+//   base ...::SystemEventListener at +0x0
 class Unk_main_vtable_005DF63C {
 public:
     Unk_main_vtable_005DF63C(u32 a1);  // ctor code.bin:001136C8

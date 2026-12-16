@@ -1,0 +1,34 @@
+#ifndef INCLUDE_UNK_DLLTITLE_FILETABLE_H
+#define INCLUDE_UNK_DLLTITLE_FILETABLE_H
+
+#include "types.h"
+
+// Allocator-like object: slot 3 (+0xc) frees a block.
+struct Unk_DllTitle_Allocator {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3(void* block);
+};
+
+// One 0x70-byte slot of the file table.
+struct Unk_DllTitle_FileSlot {
+    void* m_0;
+    void* m_4;
+    u8 unk_08[0x58];
+    u64 m_60;
+    u8 unk_68[8];
+};
+
+// The module's global file table (data_DllTitle_00022DA0).
+struct Unk_DllTitle_FileTable {
+    u8 unk_00[8];
+    Unk_DllTitle_Allocator* m_alloc;  // +0x8
+    Unk_DllTitle_FileSlot* m_slots;   // +0xc
+    u8 unk_10[0x20];
+    u32 m_count;  // +0x30
+};
+
+extern Unk_DllTitle_FileTable data_DllTitle_00022DA0;
+
+#endif

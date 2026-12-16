@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 19 slots
+// RTTI: ...::DuplicatedObject
+//   base nn::nex::StateMachine at +0x0
 class Unk_main_vtable_005D68A4 : public Unk_main_vtable_005D6A7C {
 public:
     virtual ~Unk_main_vtable_005D68A4();  // slots 0,1

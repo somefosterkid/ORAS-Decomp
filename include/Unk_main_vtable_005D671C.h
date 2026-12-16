@@ -22,6 +22,8 @@ struct Unk_main_vtable_005D671C_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::Use
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D671C {
 public:
     virtual void vf0();  // slot 0

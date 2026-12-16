@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: ...::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_main_vtable_005DCDA0 : public Unk_main_vtable_005DE6F4 {
 public:
     virtual ~Unk_main_vtable_005DCDA0();  // slots 0,1

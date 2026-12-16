@@ -15,6 +15,8 @@ struct Unk_DllFriendEntry_vtable_0000339C_Poly {
 // module DllFriendEntry; vtable of 12 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::DialogViewWork
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllFriendEntry_vtable_0000339C {
 public:
     Unk_DllFriendEntry_vtable_0000339C();  // ctor DllFriendEntry:00002030

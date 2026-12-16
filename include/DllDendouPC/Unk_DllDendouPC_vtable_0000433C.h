@@ -7,6 +7,7 @@
 class Unk_main_vtable_005DD6AC;
 
 // module DllDendouPC; vtable of 2 slots
+// RTTI: ...::PokeModel
 class Unk_DllDendouPC_vtable_0000433C {
 public:
     Unk_DllDendouPC_vtable_0000433C(Unk_main_vtable_005DD6AC *a1);  // ctor DllDendouPC:000027DC

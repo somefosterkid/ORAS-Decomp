@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 10 slots
+// RTTI: ...::EffectBreathing
+//   base ...::MoveModelEffectBase at +0x0
 class Unk_DllField_vtable_00108010 {
 public:
     virtual void vf0();  // slot 0

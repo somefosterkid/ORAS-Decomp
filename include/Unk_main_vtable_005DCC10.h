@@ -11,6 +11,7 @@ struct Unk_main_vtable_005DCC10_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::EffectSystem
 class Unk_main_vtable_005DCC10 {
 public:
     Unk_main_vtable_005DCC10();  // ctor code.bin:0033AB20

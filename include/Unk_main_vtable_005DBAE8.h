@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::IMaterialActivator at +0x0
 class Unk_main_vtable_005DBAE8 {
 public:
     virtual void vf0();  // slot 0

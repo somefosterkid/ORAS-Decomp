@@ -12,6 +12,7 @@ struct Unk_DllTownmap_vtable_0000F194_Poly {
 };
 
 // module DllTownmap; vtable of 2 slots
+// RTTI: ...::NaviLayout
 class Unk_DllTownmap_vtable_0000F194 {
 public:
     Unk_DllTownmap_vtable_0000F194(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllTownmap:00003510

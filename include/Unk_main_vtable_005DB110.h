@@ -3,21 +3,17 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB110_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DADEC.h"
 
 
 // module code.bin; vtable of 6 slots
-class Unk_main_vtable_005DB110 {
+// RTTI: (long name, see classgraph.json)
+//   base ...::BeaconDescriptionReader at +0x0 (Unk_main_vtable_005DADEC)
+class Unk_main_vtable_005DB110 : public Unk_main_vtable_005DADEC {
 public:
     Unk_main_vtable_005DB110();  // ctor code.bin:002C4488 code.bin:002C44D4 code.bin:004B23E0 code.bin:004B246C
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 4 fn
-    void * m_8;  // +0x8, 3 fn
+    virtual ~Unk_main_vtable_005DB110();  // slots 0,1
 };
 
-// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent
 #endif

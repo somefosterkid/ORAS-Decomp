@@ -3,10 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D7374_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D53A4.h"
 
 
 // module code.bin; vtable of 8 slots
-class Unk_main_vtable_005D7374 {
+// RTTI: ...::_DDL_BinaryMessage
+//   base nn::nex::UserMessage at +0x0 (Unk_main_vtable_005D53A4)
+class Unk_main_vtable_005D7374 : public Unk_main_vtable_005D53A4 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -18,5 +21,5 @@ public:
     virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent
 #endif

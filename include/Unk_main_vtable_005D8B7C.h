@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 10 slots
+// RTTI: ...::UpdateDataSetOperation
+//   base nn::nex::DOOperation at +0x0 (Unk_main_vtable_005D4FDC)
 class Unk_main_vtable_005D8B7C : public Unk_main_vtable_005DAD0C {
 public:
     virtual ~Unk_main_vtable_005D8B7C();  // slots 0,1

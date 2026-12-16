@@ -14,11 +14,12 @@ struct Unk_main_vtable_005DC728_Poly {
 
 // module code.bin; vtable of 3 slots
 // base object Unk_main_vtable_005DC668 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::MmlSequenceTrack
+//   base ...::SequenceTrack at +0x0 (Unk_main_vtable_005DC668)
 class Unk_main_vtable_005DC728 {
 public:
     Unk_main_vtable_005DC728();  // ctor code.bin:003345CC
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DC728();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     u8 unk_4[0x1c];
     void * m_20;  // +0x20, 1 fn

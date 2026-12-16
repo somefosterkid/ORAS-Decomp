@@ -6,6 +6,8 @@
 
 
 // module DllContestResult; vtable of 6 slots
+// RTTI: ...::Result_FinalizeScene
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllContestResultVtable_0000474C {
 public:
     Unk_DllContestResultVtable_0000474C();  // ctor DllContestResult:00001BFC

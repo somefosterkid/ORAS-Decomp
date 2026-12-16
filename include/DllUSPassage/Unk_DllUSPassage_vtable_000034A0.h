@@ -75,6 +75,8 @@ struct Unk_DllUSPassage_vtable_000034A0_Poly {
 };
 
 // module DllUSPassage; vtable of 14 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSPassage_vtable_000034A0 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,8 @@
 
 // module code.bin; vtable of 9 slots
 // base object Unk_main_vtable_005DAC48 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::MatchmakeSession
+//   base ...::_DDL_MatchmakeSession at +0x0 (Unk_main_vtable_005D8850)
 class Unk_main_vtable_005D6A8C {
 public:
     Unk_main_vtable_005D6A8C();  // ctor code.bin:0024CF88 code.bin:0028CCA0

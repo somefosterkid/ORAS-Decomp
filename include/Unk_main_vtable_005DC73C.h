@@ -7,6 +7,10 @@
 
 // module code.bin; vtable of 10 slots
 // base object Unk_main_vtable_005DC704 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::StreamSoundPlayer
+//   base ...::BasicSoundPlayer at +0x0 (Unk_main_vtable_005DC704)
+//   base ...::PlayerCallback at +0x44
+// secondary vptr at +0x44 (vtable code.bin:005DC57C, 5 slots)
 class Unk_main_vtable_005DC73C {
 public:
     Unk_main_vtable_005DC73C();  // ctor code.bin:001757E8

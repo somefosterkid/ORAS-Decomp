@@ -14,10 +14,11 @@ struct Unk_DllSkyTrip_vtable_0000DFA0_Poly {
 };
 
 // module DllSkyTrip; vtable of 9 slots
+// RTTI: app::skyTrip::MainProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllSkyTrip_vtable_0000DFA0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSkyTrip_vtable_0000DFA0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

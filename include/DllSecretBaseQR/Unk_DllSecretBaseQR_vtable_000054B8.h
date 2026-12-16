@@ -6,6 +6,7 @@
 
 
 // module DllSecretBaseQR; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllSecretBaseQR_vtable_000054B8 {
 public:
     Unk_DllSecretBaseQR_vtable_000054B8();  // ctor DllSecretBaseQR:00003418 DllSecretBaseQR:0000348C

@@ -3,14 +3,17 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D7648_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D65D8.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D7648 {
+// RTTI: ...::ConnectivityManager
+//   base ...::PseudoSingleton at +0x0 (Unk_main_vtable_005D65D8)
+class Unk_main_vtable_005D7648 : public Unk_main_vtable_005D65D8 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u8 unk_4[0x24];
+    u8 unk_11[0x17];
     u8 m_28;  // +0x28, 2 fn
 };
 

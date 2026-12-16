@@ -8,6 +8,8 @@
 
 
 // module code.bin; vtable of 10 slots
+// RTTI: ...::MigrationContext
+//   base ...::ActiveDOCallContext at +0x0
 class Unk_main_vtable_005D6AC8 {
 public:
     virtual void vf0();  // slot 0

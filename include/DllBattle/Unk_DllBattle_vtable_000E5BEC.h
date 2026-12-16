@@ -23,6 +23,8 @@ struct Unk_DllBattle_vtable_000E5BEC_Poly {
 };
 
 // module DllBattle; vtable of 7 slots
+// RTTI: ...::WazaWasureList
+//   base btl::app::IWazaList at +0x0
 class Unk_DllBattle_vtable_000E5BEC {
 public:
     virtual void vf0();  // slot 0

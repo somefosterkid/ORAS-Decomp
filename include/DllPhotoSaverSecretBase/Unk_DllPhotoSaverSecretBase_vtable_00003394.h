@@ -14,6 +14,8 @@ struct Unk_DllPhotoSaverSecretBase_vtable_00003394_Poly {
 
 // module DllPhotoSaverSecretBase; vtable of 16 slots
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::PhotoSaverViewUpper
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllPhotoSaverSecretBase_vtable_00003394 {
 public:
     Unk_DllPhotoSaverSecretBase_vtable_00003394();  // ctor DllPhotoSaverSecretBase:000004B0 DllPhotoSaverSecretBase:00001548 DllPhotoSaverSecretBase:00002108 DllPhotoSaverSecretBase:0000214C

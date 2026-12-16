@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: ...::PiaBeaconSender
+//   base ...::BeaconSender at +0x0
 class Unk_main_vtable_005E0124 {
 public:
     virtual void vf0();  // slot 0

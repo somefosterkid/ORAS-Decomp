@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DEB18)
 class Unk_main_vtable_005DE9CC {
 public:
     Unk_main_vtable_005DE9CC();  // ctor code.bin:00501264

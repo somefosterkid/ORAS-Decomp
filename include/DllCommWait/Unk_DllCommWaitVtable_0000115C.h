@@ -15,6 +15,8 @@ struct Unk_DllCommWaitVtable_0000115C_Poly {
 // module DllCommWait; vtable of 12 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::ViewWork
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllCommWaitVtable_0000115C {
 public:
     Unk_DllCommWaitVtable_0000115C(u32 a1, u32 a2);  // ctor DllCommWait:00000BAC

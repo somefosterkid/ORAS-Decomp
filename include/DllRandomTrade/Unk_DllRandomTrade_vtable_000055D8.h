@@ -6,6 +6,8 @@
 
 
 // module DllRandomTrade; vtable of 4 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllRandomTrade_vtable_000055D8 {
 public:
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)

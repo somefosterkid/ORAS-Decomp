@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 15 slots
+// RTTI: ...::SingleProcessManager
+//   base ...::IProcessManager at +0x0
 class Unk_main_vtable_005DD154 {
 public:
     virtual void vf0();  // slot 0

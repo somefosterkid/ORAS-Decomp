@@ -15,6 +15,12 @@ struct Unk_DllBattleMatch_vtable_0001FE30_Poly {
 };
 
 // module DllBattleMatch; vtable of 16 slots
+// RTTI: ...::ProcRegulationDownload
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+//   base ...::BossEventListener at +0x54
+//   base ...::PGLConnectorListener at +0x58
+// secondary vptr at +0x54 (vtable DllBattleMatch:0001FE78, 9 slots)
+// secondary vptr at +0x58 (vtable DllBattleMatch:0001FEA4, 15 slots)
 class Unk_DllBattleMatch_vtable_0001FE30 {
 public:
     virtual void vf0();  // slot 0

@@ -12,6 +12,8 @@ struct Unk_main_vtable_005E0288_Poly {
 };
 
 // module code.bin; vtable of 5 slots
+// RTTI: ...::P2P_ConnectionManager
+//   base xynet::XyNetInterface at +0x0
 class Unk_main_vtable_005E0288 {
 public:
     virtual void vf0();  // slot 0

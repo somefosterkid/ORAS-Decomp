@@ -6,6 +6,8 @@
 
 
 // module DllTitle; vtable of 7 slots
+// RTTI: MoLive::StreamAudio
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllTitle_vtable_0001F34C {
 public:
     Unk_DllTitle_vtable_0001F34C();  // ctor DllTitle:00018BBC

@@ -16,6 +16,8 @@ struct Unk_DllContestOhirome_vtable_00003304_Poly {
 
 // module DllContestOhirome; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: contest::OhiromeProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllContestOhirome_vtable_00003304 : public Unk_DllContestOhirome_vtable_000032C4 {
 public:
     Unk_DllContestOhirome_vtable_00003304();  // ctor DllContestOhirome:00000944

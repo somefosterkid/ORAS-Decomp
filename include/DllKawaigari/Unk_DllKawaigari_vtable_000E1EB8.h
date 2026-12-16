@@ -6,6 +6,7 @@
 
 
 // module DllKawaigari; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllKawaigari_vtable_000E1EB8 {
 public:
     Unk_DllKawaigari_vtable_000E1EB8();  // ctor DllKawaigari:0003FC24 DllKawaigari:0003FC5C

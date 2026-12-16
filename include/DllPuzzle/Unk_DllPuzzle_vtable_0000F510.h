@@ -11,6 +11,8 @@ struct Unk_DllPuzzle_vtable_0000F510_Poly {
 };
 
 // module DllPuzzle; vtable of 2 slots
+// RTTI: app::puzzle::BgDown
+//   base app::util::LytUtil at +0x4
 class Unk_DllPuzzle_vtable_0000F510 {
 public:
     virtual void vf0();  // slot 0

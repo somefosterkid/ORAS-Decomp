@@ -11,10 +11,11 @@ struct Unk_DllPorocCase_vtable_00010B48_Poly {
 };
 
 // module DllPorocCase; vtable of 9 slots
+// RTTI: app::poroc_case::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllPorocCase_vtable_00010B48 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllPorocCase_vtable_00010B48();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

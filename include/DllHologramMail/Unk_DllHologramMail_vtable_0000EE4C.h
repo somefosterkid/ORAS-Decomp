@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+struct HmEntry;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllHologramMail_vtable_0000EE4C_Poly {
     virtual void vf0();
@@ -13,13 +15,19 @@ struct Unk_DllHologramMail_vtable_0000EE4C_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
-    virtual void vf7(u32 a1);
+    virtual u32 vf7();
     virtual void vf8();
     virtual void vf9(u32 a1);
 };
 
 // module DllHologramMail; vtable of 25 slots
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::MailListView
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::CallBack at +0x74
+//   base ...::TouchbarViewListener at +0x78
+// secondary vptr at +0x74 (vtable DllHologramMail:0000EEB8, 4 slots)
+// secondary vptr at +0x78 (vtable DllHologramMail:0000EED0, 1 slots)
 class Unk_DllHologramMail_vtable_0000EE4C {
 public:
     Unk_DllHologramMail_vtable_0000EE4C();  // ctor DllHologramMail:00008E4C
@@ -29,7 +37,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllHologramMail_vtable_0000EE4C();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual u32 vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -39,13 +47,13 @@ public:
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
-    virtual void vf17(u32 a1, u32 a2, u32 a3);  // slot 17 (parameters: lower bound from code)
+    virtual void vf17(int unused, const HmEntry *table, u32 index, int arg);  // slot 17 (parameters: lower bound from code)
     virtual void vf18();  // slot 18
     virtual void vf19(u32 a1);  // slot 19 (parameters: lower bound from code)
     virtual void vf20();  // slot 20
-    virtual void vf21();  // slot 21
-    virtual void vf22();  // slot 22
-    virtual void vf23();  // slot 23
+    virtual void vf21(u32 a1);  // slot 21
+    virtual int vf22(int arg);  // slot 22
+    virtual void vf23(int arg, int value);  // slot 23
     virtual void vf24();  // slot 24
     u8 unk_4[0x10];
     Unk_DllHologramMail_vtable_0000EE4C_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc

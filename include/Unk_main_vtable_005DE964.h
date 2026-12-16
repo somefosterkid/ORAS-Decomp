@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: pead::PrintStreamSrc
+//   base pead::StreamSrc at +0x0
 class Unk_main_vtable_005DE964 {
 public:
     virtual void vf0();  // slot 0

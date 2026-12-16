@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 18 slots
+// RTTI: field::PositionBase
 class Unk_DllField_vtable_00107308 {
 public:
     virtual void vf0();  // slot 0
@@ -26,7 +27,13 @@ public:
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
-    u8 unk_4[0x1c];
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, 2 fn
+    f32 m_c;  // +0xc, 3 fn
+    u8 unk_10[0x4];
+    u32 m_14;  // +0x14, 11 fn
+    u32 m_18;  // +0x18, 12 fn
+    u8 unk_1C[0x4];
     u32 m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 2 fn

@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 16 slots
+// RTTI: ...::JobNATCheckBase
+//   base ...::StepSequenceJob at +0x0
 class Unk_main_vtable_005D6534 {
 public:
     virtual void vf0();  // slot 0
@@ -24,14 +26,18 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    u8 unk_4[0x1e];
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x16];
     u8 m_22;  // +0x22, 1 fn
     u8 unk_23[0x25];
     u32 m_48;  // +0x48, 1 fn
     u8 unk_4C[0x4];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x1b8];
+    u8 unk_58[0xc4];
+    u32 m_11c;  // +0x11c, 1 fn
+    u8 unk_120[0xf0];
     u32 m_210;  // +0x210, 1 fn
     u32 m_214;  // +0x214, 1 fn
 };

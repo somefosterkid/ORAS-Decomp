@@ -6,6 +6,8 @@
 
 
 // module DllUSSecretBase; vtable of 3 slots
+// RTTI: ...::SecretBaseMapper
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllUSSecretBase_vtable_00012320 {
 public:
     virtual void vf0();  // slot 0

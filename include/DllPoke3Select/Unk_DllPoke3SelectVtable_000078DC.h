@@ -17,6 +17,10 @@ struct Unk_DllPoke3SelectVtable_000078DC_Poly {
 
 // module DllPoke3Select; vtable of 10 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: app::poke3select::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+//   base ...::ViewListener at +0x20
+// secondary vptr at +0x20 (vtable DllPoke3Select:0000790C, 1 slots)
 class Unk_DllPoke3SelectVtable_000078DC {
 public:
     Unk_DllPoke3SelectVtable_000078DC();  // ctor DllPoke3Select:00000B90

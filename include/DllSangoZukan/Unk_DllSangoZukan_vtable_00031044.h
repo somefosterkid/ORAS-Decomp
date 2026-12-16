@@ -20,6 +20,8 @@ struct Unk_DllSangoZukan_vtable_00031044_Poly {
 };
 
 // module DllSangoZukan; vtable of 9 slots
+// RTTI: ...::ZukanProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllSangoZukan_vtable_00031044 : public Unk_DllSangoZukan_vtable_00031130 {
 public:
     virtual ~Unk_DllSangoZukan_vtable_00031044();  // slots 0,1

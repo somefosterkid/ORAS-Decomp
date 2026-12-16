@@ -6,10 +6,11 @@
 
 
 // module code.bin; vtable of 12 slots
+// RTTI: ...::JobProcessMessageList
+//   base nn::nex::PeriodicJob at +0x0 (Unk_main_vtable_005D525C)
 class Unk_main_vtable_005D8524 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D8524();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

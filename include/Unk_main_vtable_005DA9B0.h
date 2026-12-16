@@ -11,6 +11,9 @@ struct Unk_main_vtable_005DA9B0_Poly {
 };
 
 // module code.bin; vtable of 14 slots
+// RTTI: nn::nex::JobHttp
+//   base ...::StepSequenceJob at +0x0
+//   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005DA9B0 {
 public:
     virtual void vf0();  // slot 0

@@ -13,10 +13,11 @@ struct Unk_DllRandomTrade_vtable_000055F0_Poly {
 };
 
 // module DllRandomTrade; vtable of 9 slots
+// RTTI: ...::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllRandomTrade_vtable_000055F0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllRandomTrade_vtable_000055F0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

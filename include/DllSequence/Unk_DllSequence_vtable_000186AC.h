@@ -6,6 +6,8 @@
 
 
 // module DllSequence; vtable of 12 slots
+// RTTI: ...::CommandMoveParticleAbs
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_000186AC {
 public:
     virtual void vf0();  // slot 0

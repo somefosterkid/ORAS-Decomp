@@ -16,6 +16,8 @@ struct Unk_DllBattleMatch_vtable_0001F0BC_Poly {
 // module DllBattleMatch; vtable of 13 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::OpponentView
+//   base ...::ViewBase at +0x0
 class Unk_DllBattleMatch_vtable_0001F0BC {
 public:
     Unk_DllBattleMatch_vtable_0001F0BC(Unk_DllField_vtable_00107604 *a1);  // ctor DllBattleMatch:00001868

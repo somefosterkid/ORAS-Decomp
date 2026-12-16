@@ -13,6 +13,8 @@ struct Unk_DllBattle_vtable_000E61D0_Poly {
 };
 
 // module DllBattle; vtable of 9 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllBattle_vtable_000E61D0 {
 public:
     Unk_DllBattle_vtable_000E61D0(u32 a1, u32 a2, f32 f0);  // ctor DllBattle:000620D0

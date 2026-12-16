@@ -6,6 +6,7 @@
 
 
 // module DllPoke3Select; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllPoke3SelectVtable_00007A80 {
 public:
     Unk_DllPoke3SelectVtable_00007A80();  // ctor DllPoke3Select:00000BF0 DllPoke3Select:00000C4C

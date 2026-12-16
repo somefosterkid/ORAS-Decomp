@@ -14,6 +14,10 @@ struct Unk_DllVSDemo_vtable_000034F8_Poly {
 
 // module DllVSDemo; vtable of 15 slots
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: app::vs_demo::MainView
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::UIInputListener at +0x74
+// secondary vptr at +0x74 (vtable DllVSDemo:0000353C, 7 slots)
 class Unk_DllVSDemo_vtable_000034F8 {
 public:
     virtual void vf0();  // slot 0

@@ -22,6 +22,8 @@ struct Unk_main_vtable_005D84E8_Poly {
 };
 
 // module code.bin; vtable of 13 slots
+// RTTI: ...::JobProcessJoinRequest
+//   base ...::StepSequenceJob at +0x0
 class Unk_main_vtable_005D84E8 {
 public:
     virtual void vf0();  // slot 0

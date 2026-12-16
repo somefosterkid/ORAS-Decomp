@@ -14,6 +14,8 @@ struct Unk_main_vtable_005DDB60_Poly {
 };
 
 // module code.bin; vtable of 22 slots
+// RTTI: ...::UnitAnimation
+//   base ...::IAnimation at +0x0
 class Unk_main_vtable_005DDB60 {
 public:
     virtual void vf0();  // slot 0

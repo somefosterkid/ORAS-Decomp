@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 12 slots
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::PeriodicJob at +0x0 (Unk_main_vtable_005D525C)
 class Unk_main_vtable_005D5C70 : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005D5C70();  // slots 0,1

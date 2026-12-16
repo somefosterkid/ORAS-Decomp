@@ -6,6 +6,7 @@
 
 
 // module DllSangoZukan; vtable of 2 slots
+// RTTI: zk_util::GrpSet
 class Unk_DllSangoZukan_vtable_00031298 {
 public:
     Unk_DllSangoZukan_vtable_00031298();  // ctor DllSangoZukan:00029E30

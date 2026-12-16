@@ -7,6 +7,12 @@
 
 
 // module DllBattleMatch; vtable of 15 slots
+// RTTI: ...::ProcUpdateFreebattle
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+//   base ...::BattleMatchUIListener at +0x54
+//   base ...::BossEventListener at +0x58
+// secondary vptr at +0x54 (vtable DllBattleMatch:0001FCB4, 4 slots)
+// secondary vptr at +0x58 (vtable DllBattleMatch:0001FCCC, 9 slots)
 class Unk_DllBattleMatch_vtable_0001FC70 {
 public:
     virtual void vf0();  // slot 0

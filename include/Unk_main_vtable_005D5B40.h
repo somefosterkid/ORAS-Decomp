@@ -3,21 +3,18 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D5B40_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D7374.h"
 
 
 // module code.bin; vtable of 9 slots
-class Unk_main_vtable_005D5B40 {
+// RTTI: nn::nex::BinaryMessage
+//   base ...::_DDL_BinaryMessage at +0x0 (Unk_main_vtable_005D7374)
+class Unk_main_vtable_005D5B40 : public Unk_main_vtable_005D7374 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
     virtual void vf8();  // slot 8
-    u8 unk_4[0x44];
+    u8 unk_28[0x20];
     u32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn
 };

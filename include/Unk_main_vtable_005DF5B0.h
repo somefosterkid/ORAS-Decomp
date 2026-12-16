@@ -16,6 +16,8 @@ struct Unk_main_vtable_005DF5B0_Poly {
 };
 
 // module code.bin; vtable of 5 slots
+// RTTI: ...::InteractiveObject
+//   base ...::ScriptObject at +0x0
 class Unk_main_vtable_005DF5B0 {
 public:
     virtual void vf0();  // slot 0

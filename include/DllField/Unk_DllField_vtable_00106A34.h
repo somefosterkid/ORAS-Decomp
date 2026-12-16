@@ -3,10 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00106A34_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_vtable_00106A8C.h"
 
 
 // module DllField; vtable of 2 slots
-class Unk_DllField_vtable_00106A34 {
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_00106A8C)
+class Unk_DllField_vtable_00106A34 : public Unk_DllField_vtable_00106A8C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

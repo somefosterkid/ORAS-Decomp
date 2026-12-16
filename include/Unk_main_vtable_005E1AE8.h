@@ -38,6 +38,8 @@ struct Unk_main_vtable_005E1AE8_Poly {
 };
 
 // module code.bin; vtable of 39 slots
+// RTTI: ...::DressUpBattleHeroine
+//   base ...::DressUpIHeroine at +0x0 (Unk_main_vtable_005E1940)
 class Unk_main_vtable_005E1AE8 {
 public:
     virtual void vf0();  // slot 0

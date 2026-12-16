@@ -13,6 +13,8 @@ struct Unk_main_vtable_005DCCE8_Poly {
 };
 
 // module code.bin; vtable of 12 slots
+// RTTI: app::ui::UIView
+//   base app::ui::UIResponder at +0x0 (Unk_main_vtable_005DCC40)
 class Unk_main_vtable_005DCCE8 {
 public:
     virtual void vf0();  // slot 0
@@ -20,8 +22,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_main_vtable_005DCCE8();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
@@ -54,7 +55,37 @@ public:
     u8 m_6b;  // +0x6b, 1 fn
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x41];
+    u8 unk_74[0x5];
+    u8 m_79;  // +0x79, 5 fn
+    u8 m_7a;  // +0x7a, 2 fn
+    u8 unk_7B[0x2];
+    u8 m_7d;  // +0x7d, 2 fn
+    u8 m_7e;  // +0x7e, 2 fn
+    u8 unk_7F[0x6];
+    u8 m_85;  // +0x85, 2 fn
+    u8 m_86;  // +0x86, 2 fn
+    u8 unk_87[0x2];
+    u8 m_89;  // +0x89, 2 fn
+    u8 unk_8A[0x3];
+    u8 m_8d;  // +0x8d, 1 fn
+    u8 unk_8E[0x3];
+    u8 m_91;  // +0x91, 2 fn
+    u8 m_92;  // +0x92, 1 fn
+    u8 m_93;  // +0x93, 2 fn
+    u8 unk_94[0x9];
+    u8 m_9d;  // +0x9d, 1 fn
+    u8 unk_9E[0x3];
+    u8 m_a1;  // +0xa1, 1 fn
+    u8 m_a2;  // +0xa2, 1 fn
+    u8 m_a3;  // +0xa3, 2 fn
+    u8 unk_A4[0x5];
+    u8 m_a9;  // +0xa9, 2 fn
+    s16 m_aa;  // +0xaa, 1 fn
+    u8 unk_AC[0x1];
+    u8 m_ad;  // +0xad, 1 fn
+    u8 m_ae;  // +0xae, 1 fn
+    u8 m_af;  // +0xaf, 1 fn
+    u8 unk_B0[0x5];
     u8 m_b5;  // +0xb5, 1 fn
 };
 

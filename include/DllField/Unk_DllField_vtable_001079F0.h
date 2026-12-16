@@ -3,37 +3,19 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001079F0_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_vtable_001079C4.h"
 
 
 // module DllField; vtable of 9 slots
-class Unk_DllField_vtable_001079F0 {
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_001079C4)
+class Unk_DllField_vtable_001079F0 : public Unk_DllField_vtable_001079C4 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x14];
-    u32 m_18;  // +0x18, 1 fn
-    void * m_1c;  // +0x1c, 4 fn
-    u8 m_20;  // +0x20, 1 fn
-    u8 m_21;  // +0x21, 1 fn
-    u8 m_22;  // +0x22, 1 fn
-    u8 m_23;  // +0x23, 1 fn
-    u32 m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
-    u32 m_38;  // +0x38, 1 fn
-    s16 m_3c;  // +0x3c, 1 fn
-    s8 m_3e;  // +0x3e, 1 fn
-    u8 unk_3F[0x1];
-    u8 m_40;  // +0x40, 1 fn
     u8 m_41;  // +0x41, 2 fn
     u8 unk_42[0x2];
     f32 m_44;  // +0x44, 2 fn

@@ -6,6 +6,7 @@
 
 
 // module DllPuzzle; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllPuzzle_vtable_0000F56C {
 public:
     Unk_DllPuzzle_vtable_0000F56C();  // ctor DllPuzzle:0000B3D4 DllPuzzle:0000B40C

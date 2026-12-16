@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 2 slots
+// RTTI: field::FieldAreaEnv
 class Unk_DllField_vtable_001072CC {
 public:
     Unk_DllField_vtable_001072CC(u32 a1);  // ctor DllField:0009F0B8

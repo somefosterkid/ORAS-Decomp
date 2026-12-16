@@ -6,6 +6,7 @@
 
 
 // module DllPssFavorite; vtable of 2 slots
+// RTTI: ...::FavoritePaneManager
 class Unk_DllPssFavorite_vtable_00003394 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,8 @@
 
 
 // module DllBattleMatch; vtable of 5 slots
+// RTTI: ...::ProcSessionLeft
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 class Unk_DllBattleMatch_vtable_0001F7A4 {
 public:
     virtual void vf0();  // slot 0

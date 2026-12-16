@@ -6,6 +6,7 @@
 
 
 // module DllSangoZukan; vtable of 7 slots
+// RTTI: (long name, see classgraph.json)
 class Unk_DllSangoZukan_vtable_0003110C {
 public:
     virtual void vf0();  // slot 0

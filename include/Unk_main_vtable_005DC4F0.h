@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: ...::BiquadFilterHpf
+//   base ...::BiquadFilterCallback at +0x0
 class Unk_main_vtable_005DC4F0 {
 public:
     virtual void vf0();  // slot 0

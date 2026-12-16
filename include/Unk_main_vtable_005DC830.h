@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: ...::MmlParser
 class Unk_main_vtable_005DC830 {
 public:
     virtual void vf0();  // slot 0

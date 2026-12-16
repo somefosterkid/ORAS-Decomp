@@ -7,6 +7,11 @@
 
 
 // module DllField; vtable of 11 slots
+// RTTI: field::PlayerGrid
+//   base field::FieldUnit at +0x0 (Unk_DllField_vtable_0010A848)
+//   base (long name, see classgraph.json) at +0x698
+// secondary vptr at +0x4 (vtable DllField:00107270, 1 slots)
+// secondary vptr at +0x698 (vtable DllField:0010727C, 4 slots)
 class Unk_DllField_vtable_00107254 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

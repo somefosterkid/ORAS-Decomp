@@ -6,6 +6,8 @@
 
 
 // module DllPorocCase; vtable of 2 slots
+// RTTI: ...::InnerProc
+//   base ...::Callback at +0x0
 class Unk_DllPorocCase_vtable_00010C64 {
 public:
     virtual void vf0();  // slot 0

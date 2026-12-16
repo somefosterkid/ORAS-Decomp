@@ -6,6 +6,7 @@
 
 
 // module DllBattle; vtable of 2 slots
+// RTTI: btl::app::BattleCursor
 class Unk_DllBattle_vtable_000E5B4C {
 public:
     virtual void vf0();  // slot 0

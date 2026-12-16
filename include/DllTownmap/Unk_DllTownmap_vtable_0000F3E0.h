@@ -17,6 +17,14 @@ struct Unk_DllTownmap_vtable_0000F3E0_Poly {
 };
 
 // module DllTownmap; vtable of 20 slots
+// RTTI: ...::TrainerEyeView
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::UIInputListener at +0x74 (Unk_DllTownmap_vtable_0000F12C)
+//   base ...::CallBack at +0x78 (Unk_DllTownmap_vtable_0000F150)
+//   base app::townmap::NaviUtil at +0x7c (Unk_DllTownmap_vtable_0000F518)
+// secondary vptr at +0x74 (vtable DllTownmap:0000F438, 7 slots)
+// secondary vptr at +0x78 (vtable DllTownmap:0000F45C, 4 slots)
+// secondary vptr at +0x7c (vtable DllTownmap:0000F474, 3 slots)
 class Unk_DllTownmap_vtable_0000F3E0 {
 public:
     virtual void vf0();  // slot 0
@@ -24,8 +32,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_DllTownmap_vtable_0000F3E0();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9

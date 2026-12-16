@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 4 slots
+// RTTI: ...::ActionCmdDirRotate4F
+//   base ...::ActionCmdBase at +0x0
 class Unk_DllField_vtable_001094CC {
 public:
     virtual void vf0();  // slot 0

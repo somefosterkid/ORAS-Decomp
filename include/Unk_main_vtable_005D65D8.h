@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::PseudoSingleton
+//   base ...::InstanceControl at +0x0
 class Unk_main_vtable_005D65D8 {
 public:
     Unk_main_vtable_005D65D8();  // ctor code.bin:0017EC24 code.bin:0017F584 code.bin:00185F88 code.bin:00257C48

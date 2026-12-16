@@ -11,6 +11,7 @@ struct Unk_main_vtable_005E0514_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::NexHttpResponse
 class Unk_main_vtable_005E0514 {
 public:
     Unk_main_vtable_005E0514();  // ctor code.bin:004422B8

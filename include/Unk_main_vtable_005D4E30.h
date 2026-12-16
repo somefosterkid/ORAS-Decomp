@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 10 slots
+// RTTI: nn::nex::RMCContext
+//   base ...::ActiveDOCallContext at +0x0
 class Unk_main_vtable_005D4E30 {
 public:
     virtual void vf0();  // slot 0

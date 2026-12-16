@@ -26,6 +26,7 @@ struct Unk_DllReportVtable_0000429C_Poly {
 };
 
 // module DllReport; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllReportVtable_0000429C {
 public:
     Unk_DllReportVtable_0000429C();  // ctor DllReport:00002F58 DllReport:00002FB8

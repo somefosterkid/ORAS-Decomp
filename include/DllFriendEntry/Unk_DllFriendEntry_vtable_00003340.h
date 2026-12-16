@@ -6,6 +6,7 @@
 
 
 // module DllFriendEntry; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllFriendEntry_vtable_00003340 {
 public:
     Unk_DllFriendEntry_vtable_00003340();  // ctor DllFriendEntry:000024B0 DllFriendEntry:000024FC

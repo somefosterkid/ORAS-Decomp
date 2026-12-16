@@ -3,10 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D6B80_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D887C.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D6B80 {
+// RTTI: ...::RVConnectionData
+//   base ...::_DDL_RVConnectionData at +0x0 (Unk_main_vtable_005D887C)
+class Unk_main_vtable_005D6B80 : public Unk_main_vtable_005D887C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
