@@ -36,8 +36,8 @@ struct Unk_DllBattle_FxLink {
 struct Unk_DllBattle_FxSlot {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual const float* vf2();
+    virtual void vf3(const float* v);
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(const float* v);
@@ -51,11 +51,15 @@ struct Unk_DllBattle_FxSlot {
 struct Unk_DllBattle_FxObj {
     u8 m_pad0[0xc8];
     void* m_c8;
-    u8 m_padcc[0xf8 - 0xcc];
+    u8 m_padcc[0xed - 0xcc];
+    u8 m_ed;
+    u8 m_padee[0xf8 - 0xee];
     float m_f8;
     u8 m_padfc[0x194 - 0xfc];
     void* m_194;
-    u8 m_pad198[0x261 - 0x198];
+    u8 m_pad198[0x1ec - 0x198];
+    void* m_1ec;
+    u8 m_pad1f0[0x261 - 0x1f0];
     u8 m_261;
     u8 m_pad262[0x2b0 - 0x262];
     Unk_DllBattle_FxTarget* m_2b0;
@@ -82,6 +86,8 @@ void f_DllBattle_0007C0D8(Unk_DllBattle_FxObj* o, const float* v);
 
 // An effect entity found by index; only the slots the argument readers call are typed (slot guesses).
 struct Unk_DllBattle_FxEntity {
+    u8 m_pad4[0xf4 - 4];
+    s32 m_f4;
     virtual void vf0();
     virtual void vf1();
     virtual const float* vf2();
