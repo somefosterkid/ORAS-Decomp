@@ -31,29 +31,6 @@ struct Unk_main_vtable_005DE8D4 {
 };
 
 
-// An object of 0x1C bytes built by sub_001129FC; items are appended to it by sub_003B6754.
-struct Unk_main_ItemList {
-    u8 unk_0[0x1C];
-};
-
-// An item made from a record reader; deleted through vtable slot 2 like the reader.
-struct Unk_main_Item {
-    virtual void vf0();
-    virtual void vf1();
-    virtual ~Unk_main_Item();
-};
-
-// 0x001129FC: constructs the list in the memory given
-Unk_main_ItemList* sub_001129FC(void* mem, void* heap);
-void sub_003B662C();
-// 0x0013FA78: allocates (size, heap, align flag)
-void* sub_0013FA78(u32 size, void* heap, u32 flag);
-// 0x003B27CC: builds the item of a reader in the memory given
-Unk_main_Item* sub_003B27CC(void* mem, void* heap, Unk_main_vtable_005DE8D4* reader);
-void sub_003B6754(Unk_main_ItemList* list, Unk_main_Item* item);
-// 0x00465E58: one item per non-empty record of the table
-Unk_main_ItemList* Unk_main_vtable_005DE8D4_Table_BuildList(Unk_main_vtable_005DE8D4_Table* table, void* heap);
-
 // code.bin: bx lr (inlined by the linker); the guard of a table index
 void sub_00126174(s32 a, s32 b, s32 c);
 // true when the record just loaded into the reader is empty (0x004D3078)
