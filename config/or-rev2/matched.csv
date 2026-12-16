@@ -8142,6 +8142,7 @@ where,symbol,source,key
 0x004EAB8C,sub_004EAB8C,src/main/unsorted/sub_004EAB8C.cpp,d8e8fb7584bbcf79
 0x004EAB94,sub_004EAB94,src/main/unsorted/sub_004EAB94.cpp,0a5edfabefce31e3
 0x004EAB9C,sub_main_004EAB9C,src/main/autoport/main_004EA998.cpp,bd508d8f39392a0a
+0x004EABA8,Unk_main_vtable_005E0D14::vf6,src/main/SaveDataCheck.cpp,33bf49e1be2790d4
 0x004EAD6C,sub_main_004EAD6C,src/main/landlint/main_004EAD6C.cpp,875c9fd17b99e09f
 0x004EADA8,sub_main_004EADA8,src/main/landlint/main_004EADA8.cpp,8dc028ae141c615a
 0x004EAEDC,sub_004EAEDC,src/main/generated/tiny_005.cpp,c993fc091687dcde
