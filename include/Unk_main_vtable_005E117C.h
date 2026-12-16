@@ -21,8 +21,6 @@ public:
     u32 field_20;  // +0x20, a guess: from 1 function
     u8 unk_24[0x4];  // +0x24: nothing seen to use it
     u32 field_28;  // +0x28, a guess: from 1 function
-    u8 unk_4_t[0x28];  // typeinfer: highest offset the code touches
-    u8 unk_4_t_t[0x28];  // typeinfer: highest offset the code touches
 };
 
 #endif

@@ -8,7 +8,6 @@ public:
     Unk_main_vtable_005D9F78();  // a constructor, code.bin:0028A3E4: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005D9F78();
     u8 unk_8[0x15c];  // typeinfer: highest offset the code touches
-    u8 unk_8_t[0x15c];  // typeinfer: highest offset the code touches
 };
 
 #endif

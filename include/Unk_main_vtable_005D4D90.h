@@ -10,7 +10,6 @@ public:
     virtual void vf1();  // slot 1, code.bin:00203A84
     u32 m_4;  // typeinfer: +0x4, 1 fn
     u32 m_8;  // typeinfer: +0x8, 1 fn
-    u8 unk_4[0x8];  // typeinfer: highest offset the code touches
 };
 
 #endif

@@ -32,7 +32,6 @@ struct Unk_DllSangoZukan_vtable_00030A5C {
     u8 unk_5[0x23];
     Unk_DllSangoZukan_Member28 m_member28;
     u8 unk_2C[0xd];  // typeinfer: highest offset the code touches
-    u8 unk_38[0x1];  // typeinfer: highest offset the code touches
 };
 
 #endif

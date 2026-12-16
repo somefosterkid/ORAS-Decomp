@@ -32,8 +32,6 @@ public:
     float m_38;
     float m_3c;
     u32 m_40;
-    u8 unk_8[0xf8];  // typeinfer: highest offset the code touches
-    u8 unk_8_t[0xf8];  // typeinfer: highest offset the code touches
 };
 
 #endif

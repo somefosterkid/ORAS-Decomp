@@ -23,6 +23,5 @@ struct Unk_main_vtable_005DC1C4 {
 
     s32 QueryTarget(u32 a);
     u8 unk_58[0x2a];  // typeinfer: highest offset the code touches
-    u8 unk_80[0x2];  // typeinfer: highest offset the code touches
 };
 #endif
