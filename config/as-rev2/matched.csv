@@ -3875,6 +3875,7 @@ where,symbol,source,key
 0x003C1C40,sub_003C1C40,src/main/generated/tiny_003.cpp,e05241d353dce586
 0x003C1CC4,sub_003C1CC4,src/main/generated/tiny_004.cpp,88e580d4939392a1
 0x003C4C44,sub_003C4C44,src/main/unsorted/Twins.cpp,c6d351486a660c59
+0x003C4FC4,sub_main_003C4FC4,src/main/autoport/main_003C4FC4.cpp,05c9504acf518e24
 0x003C57CC,sub_main_003C57CC,src/main/autoport/main_003C550C.cpp,ac77f40cd41057a3
 0x003C6408,sub_003C6408,src/main/generated/tiny_003.cpp,caf48cd7b945ccf0
 0x003C6C94,sub_main_003C6C94,src/main/autoport/main_003C69D4.cpp,fdb258e4826d4d3c
