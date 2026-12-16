@@ -16027,6 +16027,7 @@ DllKawaigari:0x0003FD58,f_DllKawaigari_0003FD58,src/DllKawaigari/unsorted/f_DllK
 DllKawaigari:0x0003FF44,f_DllKawaigari_0003FF44,src/DllKawaigari/unsorted/f_DllKawaigari_0003FF44.cpp,02b55284b2c9bcb9
 DllKawaigari:0x0003FF4C,f_DllKawaigari_0003FF4C,src/DllKawaigari/generated/tiny_000.cpp,47ec4bc187e0e470
 DllKawaigari:0x0003FF60,f_DllKawaigari_0003FF60,src/DllKawaigari/generated/tiny_000.cpp,724cd4b3723e28d3
+DllKawaigari:0x0003FF74,sub_DllKawaigari_0003FF74,src/DllKawaigari/autoport/DllKawaigari_0003FF74.cpp,3aa570a21be7a4bb
 DllKawaigari:0x0003FFC0,f_DllKawaigari_0003FFC0,src/DllKawaigari/generated/tiny_000.cpp,6b0da2e0a59c6a90
 DllKawaigari:0x0003FFE0,f_DllKawaigari_0003FFE0,src/DllKawaigari/generated/tiny_000.cpp,c81948ec8516fcc6
 DllKawaigari:0x00040318,f_DllKawaigari_00040318,src/DllKawaigari/generated/tiny_000.cpp,4ee17b6f7079b2bf
