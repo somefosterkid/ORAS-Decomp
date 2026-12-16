@@ -8,8 +8,20 @@ struct AssistPowerPanel {
     void *m_5c;
     u8 m_60[0x90 - 0x60];
     void *m_90;
-    u8 m_94[0xad - 0x94];
+    u8 m_94[0xa5 - 0x94];
+    u8 m_a5;
+    u8 m_a6[0xad - 0xa6];
     u8 m_ad;
+    u8 m_ae[0xb8 - 0xae];
+    u8 m_b8[8];
+};
+
+// 28-byte rows of the power table (data_DllPssAssistPower_00004008).
+struct AssistPowerRow {
+    int m_00;
+    int m_04;
+    int m_08;
+    int m_0c[4];
 };
 
 struct AssistPowerInfo {
