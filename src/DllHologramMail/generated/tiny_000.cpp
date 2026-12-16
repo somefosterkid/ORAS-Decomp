@@ -1,6 +1,10 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllHologramMail/Unk_f_DllHologramMail_00002CD4_Arg0.h"
+#include "DllHologramMail/Unk_f_DllHologramMail_00002CF8_Arg0.h"
+#include "DllHologramMail/Unk_f_DllHologramMail_0000B870_Arg0.h"
+#include "DllHologramMail/Unk_f_DllHologramMail_0000CD48_Arg0.h"
 #include "DllHologramMail/Unk_f_DllHologramMail_0000B88C_Arg0.h"
 #include "DllHologramMail/Unk_f_DllHologramMail_0000B89C_Arg0.h"
 #include "DllHologramMail/Unk_f_DllHologramMail_0000B8DC_Arg0.h"
@@ -54,20 +58,20 @@ void f_DllHologramMail_00002A68(u8 *a0)
 }
 
 //! DllHologramMail:0x00002CD4 f_DllHologramMail_00002CD4
-u32 f_DllHologramMail_00002CD4(u8 *a0)
+u32 f_DllHologramMail_00002CD4(Unk_f_DllHologramMail_00002CD4_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 160) == 0) {
+    if (a0->m_A0 == 0) {
         return 1;
     }
-    u32 v0 = f_DllHologramMail_000003C8(*(u32 *)(a0 + 160), (u32)0xFFFFFFFF);
+    u32 v0 = f_DllHologramMail_000003C8(a0->m_A0, (u32)0xFFFFFFFF);
     return (v0 ^ 1);
 }
 
 //! DllHologramMail:0x00002CF8 f_DllHologramMail_00002CF8
-u32 f_DllHologramMail_00002CF8(u8 *a0, u32 a1)
+u32 f_DllHologramMail_00002CF8(Unk_f_DllHologramMail_00002CF8_Arg0 *a0, u32 a1)
 {
     f_DllHologramMail_00000388(a1, (u32)0, (u32)0xFFFFFFFF, (u32)0);
-    *(u32 *)(a0 + 160) = a1;
+    a0->m_A0 = a1;
     return 1;
 }
 
@@ -303,9 +307,9 @@ void f_DllHologramMail_0000B2E4(u8 *a0)
 }
 
 //! DllHologramMail:0x0000B870 f_DllHologramMail_0000B870
-u32 f_DllHologramMail_0000B870(u8 *a0)
+u32 f_DllHologramMail_0000B870(Unk_f_DllHologramMail_0000B870_Arg0 *a0)
 {
-    f_DllHologramMail_0000648C(*(u32 *)((a0 + 32768) + 780), (u32)0);
+    f_DllHologramMail_0000648C(a0->m_830C, (u32)0);
     return 1;
 }
 
@@ -436,12 +440,12 @@ bool f_DllHologramMail_0000C420(Unk_f_DllHologramMail_0000C420_Arg0 *a0)
 }
 
 //! DllHologramMail:0x0000CD48 f_DllHologramMail_0000CD48
-u32 f_DllHologramMail_0000CD48(u8 *a0)
+u32 f_DllHologramMail_0000CD48(Unk_f_DllHologramMail_0000CD48_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 44) == 0) {
+    if (a0->m_2C == 0) {
         return 1;
     }
-    u32 v0 = f_DllHologramMail_000003C8(*(u32 *)(a0 + 44), (u32)0xFFFFFFFF);
+    u32 v0 = f_DllHologramMail_000003C8(a0->m_2C, (u32)0xFFFFFFFF);
     return (v0 ^ 1);
 }
 

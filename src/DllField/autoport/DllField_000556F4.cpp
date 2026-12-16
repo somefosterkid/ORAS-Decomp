@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x0005579C sub_DllField_0005579C
 #include "types.h"
+#include "DllField/Unk_sub_DllField_0005579C_Arg1.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -12,7 +13,7 @@ extern "C" int sub_DllField_00001048(...);
 extern "C" int sub_DllField_00002AC0(...);
 extern "C" undefined1 * sub_DllField_00002BF0(...);
 extern "C" undefined4 sub_DllField_0007E840(undefined4 param_1);
-extern "C" undefined4 sub_DllField_0005579C(undefined4 param_1,u8 *param_2)
+extern "C" undefined4 sub_DllField_0005579C(undefined4 param_1, Unk_sub_DllField_0005579C_Arg1 *param_2)
 {
   int iVar1;
   undefined4 uVar2;
@@ -20,8 +21,8 @@ extern "C" undefined4 sub_DllField_0005579C(undefined4 param_1,u8 *param_2)
   undefined4 uVar4;
   undefined4 uVar5;
   
-  uVar4 = *(undefined4 *)(param_2 + 4);
-  uVar5 = *(undefined4 *)(param_2 + 8);
+  uVar4 = param_2->m_4;
+  uVar5 = param_2->m_8;
   iVar1 = sub_DllField_00001048();
   uVar2 = sub_DllField_0007E840(*(undefined4 *)(*(int *)(iVar1 + 0xc) + 0x18));
   sub_DllField_00002AC0(uVar2,4);

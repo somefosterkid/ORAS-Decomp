@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBoxSearch/Unk_f_DllBoxSearch_000051E4_Arg0.h"
+#include "DllBoxSearch/Unk_f_DllBoxSearch_000051F8_Arg0.h"
 
 u32 f_DllBoxSearch_000005A8(u8 *);
 u32 f_DllBoxSearch_000005B0(u8 *);
@@ -17,27 +19,27 @@ void f_DllBoxSearch_00003484()
 }
 
 //! DllBoxSearch:0x000051E4 f_DllBoxSearch_000051E4
-u32 f_DllBoxSearch_000051E4(u8 *a0, u32 a1)
+u32 f_DllBoxSearch_000051E4(Unk_f_DllBoxSearch_000051E4_Arg0 *a0, u32 a1)
 {
     if (a1 == 1) {
-        *(u32 *)(a0 + 136) = 2;
+        a0->m_88 = 2;
     }
     return 0;
 }
 
 //! DllBoxSearch:0x000051F8 f_DllBoxSearch_000051F8
-u32 f_DllBoxSearch_000051F8(u8 *a0)
+u32 f_DllBoxSearch_000051F8(Unk_f_DllBoxSearch_000051F8_Arg0 *a0)
 {
-    *(u32 *)(a0 + 136) = 0;
-    f_DllBoxSearch_000005A8(a0);
-    u32 v2 = f_DllBoxSearch_000005B0(a0);
+    a0->m_88 = 0;
+    f_DllBoxSearch_000005A8((u8 *)a0);
+    u32 v2 = f_DllBoxSearch_000005B0((u8 *)a0);
     if (v2 == 0) {
         return v2;
     }
-    if (*(u32 *)(a0 + 136) == 0) {
-        *(u32 *)(a0 + 136) = 1;
+    if (a0->m_88 == 0) {
+        a0->m_88 = 1;
     }
-    return (*(u32 *)(a0 + 136) == 0 ? 1 : *(u32 *)(a0 + 136));
+    return (a0->m_88 == 0 ? 1 : a0->m_88);
 }
 
 //! DllBoxSearch:0x00005244 f_DllBoxSearch_00005244

@@ -60,11 +60,7 @@ public:
     u8 unk_28[0x7c];
     void * m_a4;  // +0xa4, 1 fn
     void * m_a8;  // +0xa8, 1 fn
-    u8 unk_AC[0x10];
 };
 
-// allocated with size 0xbc at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_DllUSPassage_vtable_000034E0_size_check[(sizeof(Unk_DllUSPassage_vtable_000034E0) == 0xbc) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0xac bytes (highest member seen); allocation sites disagree or are absent
 #endif

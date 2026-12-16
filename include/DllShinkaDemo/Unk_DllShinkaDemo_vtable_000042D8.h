@@ -4,7 +4,7 @@
 
 #include "types.h"
 #include "DllSequence/Unk_DllSequence_vtable_00019558.h"
-#include "Unk_main_vtable_005DDA20.h"
+#include "Unk_main_vtable_005DD974.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllShinkaDemo_vtable_000042D8_Poly {

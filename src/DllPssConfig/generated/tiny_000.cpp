@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPssConfig/Unk_f_DllPssConfig_00001A08_Arg0.h"
+#include "DllPssConfig/Unk_f_DllPssConfig_00000A50_Arg0.h"
+#include "DllPssConfig/Unk_f_DllPssConfig_00001730_Arg0.h"
 #include "DllPssConfig/Unk_f_DllPssConfig_00000620_Arg0.h"
 #include "DllPssConfig/Unk_f_DllPssConfig_00000654_Arg0.h"
 #include "DllPssConfig/Unk_f_DllPssConfig_00000C64_Arg0.h"
@@ -51,10 +54,10 @@ void f_DllPssConfig_00000654(Unk_f_DllPssConfig_00000654_Arg0 *a0)
 }
 
 //! DllPssConfig:0x00000A50 f_DllPssConfig_00000A50
-u32 f_DllPssConfig_00000A50(u8 *a0, u32 a1)
+u32 f_DllPssConfig_00000A50(Unk_f_DllPssConfig_00000A50_Arg0 *a0, u32 a1)
 {
-    f_DllPssConfig_000002B0((((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 112) + 20) + 28)) + 73728) + 2464), (a1 ^ 1));
-    *(u8 *)((u8 *)*(u32 *)(a0 + 36) + 13) = (u8)1;
+    f_DllPssConfig_000002B0((((u8 *)*(u32 *)(a0->m_70->m_14->m_1C) + 73728) + 2464), (a1 ^ 1));
+    a0->m_24->m_D = (u8)1;
     return 1;
 }
 
@@ -72,9 +75,9 @@ void f_DllPssConfig_00001450(u8 *a0)
 }
 
 //! DllPssConfig:0x00001730 f_DllPssConfig_00001730
-void f_DllPssConfig_00001730(u8 *a0)
+void f_DllPssConfig_00001730(Unk_f_DllPssConfig_00001730_Arg0 *a0)
 {
-    f_DllPssConfig_00000358(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
+    f_DllPssConfig_00000358(a0->m_5C, a0->m_58, (u32)0);
 }
 
 //! DllPssConfig:0x00001740 f_DllPssConfig_00001740
@@ -84,14 +87,14 @@ void f_DllPssConfig_00001740()
 }
 
 //! DllPssConfig:0x00001A08 f_DllPssConfig_00001A08
-u32 f_DllPssConfig_00001A08(u8 *a0)
+u32 f_DllPssConfig_00001A08(Unk_f_DllPssConfig_00001A08_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 36) == 0) {
-        f_DllPssConfig_000003C0(*(u32 *)(a0 + 32));
+    if (a0->m_24 == 0) {
+        f_DllPssConfig_000003C0(a0->m_20);
         return 1;
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36)) + 40)))(*(u32 *)(a0 + 36));
-    f_DllPssConfig_000003C0(*(u32 *)(a0 + 32));
+    ((u32 (*)(u8 *))(*(void ***)a0->m_24)[10])(a0->m_24);
+    f_DllPssConfig_000003C0(a0->m_20);
     return 1;
 }
 

@@ -3,12 +3,10 @@
 #define INCLUDE_UNK_F_DLLSEQUENCE_00009418_ARG0_H
 
 #include "types.h"
-#include "DllSequence/Unk_f_DllSequence_00009418_Arg0_0.h"
 #include "DllSequence/Unk_f_DllSequence_00009418_Arg0_C.h"
 
 struct Unk_f_DllSequence_00009418_Arg0 {
-    Unk_f_DllSequence_00009418_Arg0_0 *m_0;
-    u8 pad_4[8];
+    u8 pad_0[12];
     Unk_f_DllSequence_00009418_Arg0_C *m_C;
     u8 pad_10[40];
     u8 m_38;

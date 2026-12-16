@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001077F4_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DDA20.h"
+#include "Unk_main_vtable_005DD974.h"
 
 
 // module DllField; vtable of 2 slots

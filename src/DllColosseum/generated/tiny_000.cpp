@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllColosseum/Unk_f_DllColosseum_00005170_Arg0.h"
 
 u32 f_DllColosseum_00003670(u32);
 
@@ -25,12 +26,12 @@ void f_DllColosseum_0000062C()
 }
 
 //! DllColosseum:0x00005170 f_DllColosseum_00005170
-u32 f_DllColosseum_00005170(u8 *a0)
+u32 f_DllColosseum_00005170(Unk_f_DllColosseum_00005170_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 36) == 0) {
+    if (a0->m_24 == 0) {
         return 1;
     }
-    u32 v0 = f_DllColosseum_00003670(*(u32 *)(a0 + 36));
+    u32 v0 = f_DllColosseum_00003670(a0->m_24);
     if (v0 != 0) {
         return 0;
     }

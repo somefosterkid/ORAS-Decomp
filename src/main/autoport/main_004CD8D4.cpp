@@ -1,5 +1,6 @@
 //! 0x004CDAD8 sub_main_004CDAD8
 #include "types.h"
+#include "main/Unk_sub_main_004CDAD8_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -8,9 +9,9 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" bool sub_main_004CDAD8(u8 *param_1,int param_2,uint param_3)
+extern "C" bool sub_main_004CDAD8(Unk_sub_main_004CDAD8_Arg0 *param_1, int param_2, uint param_3)
 {
-  return (*(uint *)(*(int *)(param_1 + 0x80) + param_2 * 0x10) >> ((param_3 & 0x1f) << 3) & 0xff) !=
+  return (*(uint *)(param_1->m_80 + param_2 * 0x10) >> ((param_3 & 0x1f) << 3) & 0xff) !=
          0;
 }
 

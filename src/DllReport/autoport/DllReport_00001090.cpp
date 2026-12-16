@@ -1,5 +1,6 @@
 //! DllReport:0x00001090 sub_DllReport_00001090
 #include "types.h"
+#include "DllReport/Unk_sub_DllReport_00001090_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -8,11 +9,11 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_DllReport_00001090(u8 *param_1,undefined4 param_2,undefined4 param_3)
+extern "C" void sub_DllReport_00001090(Unk_sub_DllReport_00001090_Arg0 *param_1, undefined4 param_2, undefined4 param_3)
 {
-  *(undefined1 *)(param_1 + 0x73) = 1;
-  *(undefined4 *)(param_1 + 0x78) = param_3;
-  *(undefined4 *)(param_1 + 0xc4) = 0xf;
+  param_1->m_73 = 1;
+  param_1->m_78 = param_3;
+  param_1->m_C4 = 0xf;
   return;
 }
 

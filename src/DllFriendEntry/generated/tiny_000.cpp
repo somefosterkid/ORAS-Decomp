@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllFriendEntry/Unk_f_DllFriendEntry_00002798_Arg0.h"
 #include "DllFriendEntry/Unk_f_DllFriendEntry_00000AFC_Arg0.h"
 #include "DllFriendEntry/Unk_f_DllFriendEntry_00001BFC_Arg0.h"
 
@@ -46,8 +47,8 @@ u32 f_DllFriendEntry_00001BFC(Unk_f_DllFriendEntry_00001BFC_Arg0 *a0)
 }
 
 //! DllFriendEntry:0x00002798 f_DllFriendEntry_00002798
-void f_DllFriendEntry_00002798(u8 *a0)
+void f_DllFriendEntry_00002798(Unk_f_DllFriendEntry_00002798_Arg0 *a0)
 {
-    f_DllFriendEntry_000003B8(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
+    f_DllFriendEntry_000003B8(a0->m_5C, a0->m_58, (u32)0);
 }
 

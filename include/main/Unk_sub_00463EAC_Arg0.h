@@ -3,11 +3,9 @@
 #define INCLUDE_UNK_SUB_00463EAC_ARG0_H
 
 #include "types.h"
-#include "main/Unk_sub_00463EAC_Arg0_0.h"
 
 struct Unk_sub_00463EAC_Arg0 {
-    Unk_sub_00463EAC_Arg0_0 *m_0;
-    u8 pad_4[604];
+    u8 pad_0[608];
     u8 m_260;
 };
 

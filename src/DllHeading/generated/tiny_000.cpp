@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllHeading/Unk_f_DllHeading_00006190_Arg0.h"
+#include "DllHeading/Unk_f_DllHeading_00006190_Arg1.h"
 #include "DllHeading/Unk_f_DllHeading_000026DC_Arg0.h"
 #include "DllHeading/Unk_f_DllHeading_000028B8_Arg0.h"
 
@@ -62,12 +64,12 @@ void f_DllHeading_00003A6C()
 }
 
 //! DllHeading:0x00006190 f_DllHeading_00006190
-void f_DllHeading_00006190(u8 *a0, u8 *a1)
+void f_DllHeading_00006190(Unk_f_DllHeading_00006190_Arg0 *a0, Unk_f_DllHeading_00006190_Arg1 *a1)
 {
-    *(u32 *)(a0 + 40) = *(u32 *)a1;
-    *(u32 *)(a0 + 44) = *(u32 *)(a1 + 4);
-    *(u32 *)(a0 + 144) = *(u32 *)(a1 + 8);
-    *(u32 *)(a0 + 148) = *(u32 *)(a1 + 12);
+    a0->m_28 = a1->m_0;
+    a0->m_2C = a1->m_4;
+    a0->m_90 = a1->m_8;
+    a0->m_94 = a1->m_C;
 }
 
 //! DllHeading:0x00009C2C f_DllHeading_00009C2C

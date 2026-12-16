@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllUSPassage/Unk_f_DllUSPassage_00000334_Arg0.h"
+#include "DllUSPassage/Unk_f_DllUSPassage_00000334_Arg1.h"
+#include "DllUSPassage/Unk_f_DllUSPassage_000003DC_Arg0.h"
 #include "DllUSPassage/Unk_f_DllUSPassage_00000364_Arg0.h"
 
 u32 f_DllUSPassage_00000184();
@@ -13,9 +16,9 @@ void f_DllUSPassage_00000180()
 }
 
 //! DllUSPassage:0x00000334 f_DllUSPassage_00000334
-void f_DllUSPassage_00000334(u8 *a0, u8 *a1)
+void f_DllUSPassage_00000334(Unk_f_DllUSPassage_00000334_Arg0 *a0, Unk_f_DllUSPassage_00000334_Arg1 *a1)
 {
-    *(u32 *)(a0 + 24) = *(u32 *)(a1 + 416);
+    a0->m_18 = a1->m_1A0;
 }
 
 //! DllUSPassage:0x00000348 f_DllUSPassage_00000348
@@ -67,10 +70,10 @@ void f_DllUSPassage_000003D8()
 }
 
 //! DllUSPassage:0x000003DC f_DllUSPassage_000003DC
-void f_DllUSPassage_000003DC(u8 *a0)
+void f_DllUSPassage_000003DC(Unk_f_DllUSPassage_000003DC_Arg0 *a0)
 {
-    *(u32 *)(a0 + 36) = 0;
-    *(u32 *)((a0 + 36) + 4) = 0xA;
+    a0->m_24 = 0;
+    a0->m_28 = 0xA;
 }
 
 //! DllUSPassage:0x00000604 f_DllUSPassage_00000604

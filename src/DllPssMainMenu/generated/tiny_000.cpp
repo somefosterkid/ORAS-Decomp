@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPssMainMenu/Unk_f_DllPssMainMenu_00001A64_Arg0.h"
 #include "DllPssMainMenu/Unk_f_DllPssMainMenu_00000940_Arg0.h"
 #include "DllPssMainMenu/Unk_f_DllPssMainMenu_00001574_Arg0.h"
 #include "DllPssMainMenu/Unk_f_DllPssMainMenu_00001A58_Arg0.h"
@@ -58,9 +59,9 @@ void f_DllPssMainMenu_00001A58(Unk_f_DllPssMainMenu_00001A58_Arg0 *a0)
 }
 
 //! DllPssMainMenu:0x00001A64 f_DllPssMainMenu_00001A64
-void f_DllPssMainMenu_00001A64(u8 *a0)
+void f_DllPssMainMenu_00001A64(Unk_f_DllPssMainMenu_00001A64_Arg0 *a0)
 {
-    f_DllPssMainMenu_00000358(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
+    f_DllPssMainMenu_00000358(a0->m_5C, a0->m_58, (u32)0);
 }
 
 //! DllPssMainMenu:0x00002018 f_DllPssMainMenu_00002018
