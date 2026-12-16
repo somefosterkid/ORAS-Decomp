@@ -31,6 +31,7 @@ struct Unk_32A2C_Arg0 {
     bool f_DllField_00032A2C(u32 a1);
     void f_DllField_00032708();
     void f_DllField_00032824(u32 a1);
+    void f_DllField_00030AA4();
 };
 
 #endif
