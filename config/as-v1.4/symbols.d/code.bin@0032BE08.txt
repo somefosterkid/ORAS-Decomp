@@ -7,5 +7,6 @@ _ZN31Unk_main_vtable_005DC4B4_MemberD1Ev = code.bin:0x00336240
 _ZN23Unk_DllBattleMatch_Base7CleanupEv = code.bin:0x0033E088
 _ZN23Unk_DllBattleMatch_BaseD1Ev = code.bin:0x0033E2D8
 sub_0033E970 = code.bin:0x0033E970
+_ZN22Unk_DllStatus_Member24D1Ev = code.bin:0x00349BE8
 _ZN10Unk_Widget12sub_0034BDB4Eaj = code.bin:0x0034BDB4
 _ZN30Unk_DllBattleVideoPlayer_PlainD1Ev = code.bin:0x0034D5E4

@@ -16836,6 +16836,9 @@ DllStatus:0x00000CBC,f_DllStatus_00000CBC,src/DllStatus/generated/tiny_000.cpp,9
 DllStatus:0x00000CC0,f_DllStatus_00000CC0,src/DllStatus/generated/tiny_000.cpp,9d1c54fd6065d8d6
 DllStatus:0x00000CC4,f_DllStatus_00000CC4,src/DllStatus/generated/tiny_000.cpp,1d1451e0c614a7ec
 DllStatus:0x00000CC8,f_DllStatus_00000CC8,src/DllStatus/unsorted/f_DllStatus_00000CC8.cpp,3eed3240c3fb201f
+DllStatus:0x00002A40,Unk_DllStatus_vtable_00011254::vf2,src/DllStatus/Unk_DllStatus_vtable_00011254.cpp,7876f04b04cb7908
+DllStatus:0x00002D48,Unk_DllStatus_vtable_00011254::~Unk_DllStatus_vtable_00011254@D0,src/DllStatus/Unk_DllStatus_vtable_00011254.cpp,6ea28e4acff259cf
+DllStatus:0x00002D84,Unk_DllStatus_vtable_00011254::~Unk_DllStatus_vtable_00011254@D1,src/DllStatus/Unk_DllStatus_vtable_00011254.cpp,14979007a665773d
 DllStatus:0x00004FB4,f_DllStatus_00004FB4,src/DllStatus/generated/tiny_000.cpp,56c383abe82a89a8
 DllStatus:0x000051F0,f_DllStatus_000051F0,src/DllStatus/generated/tiny_000.cpp,57a0756f6c51a3ce
 DllStatus:0x00005204,f_DllStatus_00005204,src/DllStatus/generated/tiny_000.cpp,9fe3748212d90d62
