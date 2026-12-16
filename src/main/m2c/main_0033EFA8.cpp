@@ -100,7 +100,7 @@ extern "C" void sub_main_0033EFA8(u8 *arg0, s32 arg1, s32 arg2) {
                 break;
             case 1:
                 {
-                sub_main_00362580(M2C_FIELD(temp_r4, s32 *, 0x5C), 0, arg2, 1, 2, 1);
+                sub_main_00362580(M2C_FIELD(temp_r4, void **, 0x5C), 0, arg2, 1, 2, 1);
                 sub_main_0033DD4C(temp_r4, 1, 0, 0x167);
                 return;
                 }

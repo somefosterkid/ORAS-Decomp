@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u64 sub_main_00361A10(u32 a0, s32 a1, s32 a2, void *a3);
+extern "C" u64 sub_main_00361A10(void *a0, s32 a1, s32 a2, void *a3);
 
 #endif
