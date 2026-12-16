@@ -17144,6 +17144,8 @@ DllHeading:0x000028B4,f_DllHeading_000028B4,src/DllHeading/generated/tiny_000.cp
 DllHeading:0x000028B8,f_DllHeading_000028B8,src/DllHeading/generated/tiny_000.cpp,5c56d3d375ff7c65
 DllHeading:0x00002A6C,sub_DllHeading_00002A6C,src/DllHeading/autoport/DllHeading_00002A6C.cpp,8a2acca0169eb4c0
 DllHeading:0x00002AD0,f_DllHeading_00002AD0,src/DllHeading/generated/tiny_000.cpp,d5513333cba47cba
+DllHeading:0x00002AD4,Unk_DllHeading_vtable_00015270::~Unk_DllHeading_vtable_00015270@D0,src/DllHeading/unsorted/Unk_DllHeading_vtable_00015270.cpp,c24a79a9fde85541
+DllHeading:0x00002B84,Unk_DllHeading_vtable_00015270::~Unk_DllHeading_vtable_00015270@D1,src/DllHeading/unsorted/Unk_DllHeading_vtable_00015270.cpp,581b32151cf137f4
 DllHeading:0x00003980,sub_DllHeading_00003980,src/DllHeading/landlint/DllHeading_00003980.cpp,ecfc75862d5241dc
 DllHeading:0x00003A6C,f_DllHeading_00003A6C,src/DllHeading/generated/tiny_000.cpp,1ef8a444850d5ddc
 DllHeading:0x0000484C,sub_DllHeading_0000484C,src/DllHeading/m2c/DllHeading_0000484C.cpp,549049bbc2f3e0b2
