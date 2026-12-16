@@ -15545,6 +15545,7 @@ DllPuzzle:0x00001860,Unk_DllPuzzle_vtable_0000F4D0::~Unk_DllPuzzle_vtable_0000F4
 DllPuzzle:0x000018D4,Unk_DllPuzzle_vtable_0000F4D0::~Unk_DllPuzzle_vtable_0000F4D0@D1,src/DllPuzzle/unsorted/Unk_DllPuzzle_vtable_0000F4D0.cpp,2814d61ffc17658c
 DllPuzzle:0x00001E1C,Unk_DllPuzzle_vtable_0000F4E0::~Unk_DllPuzzle_vtable_0000F4E0@D0,src/DllPuzzle/unsorted/Unk_DllPuzzle_vtable_0000F4E0.cpp,9852a68518f2d6d6
 DllPuzzle:0x0000444C,f_DllPuzzle_0000444C,src/DllPuzzle/generated/tiny_000.cpp,4cbd6db73b15b25e
+DllPuzzle:0x00004AF4,Unk_DllPuzzle_vtable_0000F500::~Unk_DllPuzzle_vtable_0000F500@D0,src/DllPuzzle/unsorted/Unk_DllPuzzle_vtable_0000F500.cpp,6aca7d3335fed707
 DllPuzzle:0x00006F80,sub_DllPuzzle_00006F80,src/DllPuzzle/autoport/DllPuzzle_00006F80.cpp,955e98c1eb6da2ae
 DllPuzzle:0x00008660,f_DllPuzzle_00008660,src/DllPuzzle/unsorted/f_DllPuzzle_00008660.cpp,0cc338d652d3ddd7
 DllPuzzle:0x00009980,f_DllPuzzle_00009980,src/DllPuzzle/generated/tiny_000.cpp,574e6054bd80e90c
