@@ -3732,6 +3732,7 @@ where,symbol,source,key
 0x00399A00,_ZN24Unk_main_vtable_005E118C9GetEntryAEi,src/main/unsorted/Unk_main_vtable_005E118C.cpp,cec89f728bf898f0
 0x00399A38,_ZN24Unk_main_vtable_005E118C9GetEntryBEi,src/main/unsorted/Unk_main_vtable_005E118C.cpp,611870ba64f9f619
 0x00399B88,_ZNK3gfl3grp3g3d8H3dModel18GetTevCombineAlphaEjj,src/main/gfl/grp/g3d/H3dModel.cpp,cbbabb2fe58d0554
+0x00399CD0,sub_main_00399CD0,src/main/autoport/main_00399CD0.cpp,5bcf03976c151269
 0x0039AE98,Unk_main_vtable_005E118C::vf5,src/main/unsorted/Unk_main_vtable_005E118C_slots.cpp,0bdb688490bad426
 0x0039B580,_ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,36aca6d0d155d6d0
 0x0039BB44,24Unk_main_vtable_005DDFFCD0Ev,src/main/fpreg/Unk_main_vtable_005DDFFC.cpp,67881080808d22da
