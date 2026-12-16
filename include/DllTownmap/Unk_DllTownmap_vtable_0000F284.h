@@ -16,6 +16,10 @@ struct Unk_DllTownmap_vtable_0000F284_Poly {
 // module DllTownmap; vtable of 12 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::MessageView
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::UIInputListener at +0x74 (Unk_DllTownmap_vtable_0000F12C)
+// secondary vptr at +0x74 (vtable DllTownmap:0000F2BC, 7 slots)
 class Unk_DllTownmap_vtable_0000F284 {
 public:
     Unk_DllTownmap_vtable_0000F284(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllTownmap:00003510

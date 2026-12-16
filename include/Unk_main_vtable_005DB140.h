@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: nn::boss::TaskAction
+//   base ...::TaskActionBase at +0x0 (Unk_main_vtable_005DB1BC)
 class Unk_main_vtable_005DB140 {
 public:
     Unk_main_vtable_005DB140();  // ctor code.bin:002C67C4

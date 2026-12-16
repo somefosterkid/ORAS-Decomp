@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 13 slots
+// RTTI: field::GridVector
+//   base field::GridBase at +0x0 (Unk_DllField_vtable_0010A768)
 class Unk_DllField_vtable_001071DC {
 public:
     virtual void vf0();  // slot 0

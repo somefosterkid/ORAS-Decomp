@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::TokuseiStringSort
+//   base ...::StringSortBinary at +0x0
 class Unk_main_vtable_005E12F8 {
 public:
     Unk_main_vtable_005E12F8();  // ctor code.bin:00484B88

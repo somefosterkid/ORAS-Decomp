@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: pead::Event
+//   base pead::IDisposer at +0x0
 class Unk_main_vtable_005DEBC8 {
 public:
     virtual void vf0();  // slot 0

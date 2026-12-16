@@ -11,6 +11,8 @@ struct Unk_main_vtable_005DAC58_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::SpinTest
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DAC58 {
 public:
     Unk_main_vtable_005DAC58();  // ctor code.bin:001DF870 code.bin:00205AD4 code.bin:0024D84C

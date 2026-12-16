@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: ...::SelectionMaster
+//   base nn::nex::SelectionCache at +0x0 (Unk_main_vtable_005D629C)
 class Unk_main_vtable_005D6618 {
 public:
     virtual void vf0();  // slot 0

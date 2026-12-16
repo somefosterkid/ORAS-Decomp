@@ -11,6 +11,7 @@ struct Unk_DllLiveCup_vtable_0000BB54_Poly {
 };
 
 // module DllLiveCup; vtable of 2 slots
+// RTTI: ...::ProcManager
 class Unk_DllLiveCup_vtable_0000BB54 {
 public:
     Unk_DllLiveCup_vtable_0000BB54();  // ctor DllLiveCup:00000B2C

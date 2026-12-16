@@ -32,6 +32,8 @@ struct Unk_main_vtable_005D7140_Poly {
 };
 
 // module code.bin; vtable of 14 slots
+// RTTI: ...::JobConnectEndPoint
+//   base ...::StepSequenceJob at +0x0
 class Unk_main_vtable_005D7140 {
 public:
     virtual void vf0();  // slot 0

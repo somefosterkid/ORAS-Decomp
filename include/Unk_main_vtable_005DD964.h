@@ -7,6 +7,7 @@
 class Unk_main_vtable_005DD974;
 
 // module code.bin; vtable of 2 slots
+// RTTI: gfl::grp::RenderTarget
 class Unk_main_vtable_005DD964 {
 public:
     Unk_main_vtable_005DD964();  // ctor code.bin:00137768

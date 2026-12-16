@@ -6,6 +6,8 @@
 
 
 // module DllGts; vtable of 4 slots
+// RTTI: nn::nex::ResultRange
+//   base ...::_DDL_ResultRange at +0x0
 class Unk_DllGts_vtable_00020008 {
 public:
     virtual void vf0();  // slot 0

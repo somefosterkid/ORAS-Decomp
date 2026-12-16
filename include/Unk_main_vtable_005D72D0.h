@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: ...::NATTraversalStream
+//   base ...::HighLevelStream at +0x0 (Unk_main_vtable_005D64F0)
 class Unk_main_vtable_005D72D0 : public Unk_main_vtable_005D64F0 {
 public:
     virtual ~Unk_main_vtable_005D72D0();  // slots 0,1

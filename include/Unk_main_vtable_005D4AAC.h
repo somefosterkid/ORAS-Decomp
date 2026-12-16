@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: ...::Directory
+//   base ...::IDirectory at +0x0
 class Unk_main_vtable_005D4AAC {
 public:
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)

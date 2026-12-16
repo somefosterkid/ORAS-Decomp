@@ -16,6 +16,12 @@ struct Unk_DllPoke3SelectVtable_00007918_Poly {
 };
 
 // module DllPoke3Select; vtable of 15 slots
+// RTTI: app::poke3select::View
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::ViewListener at +0x74
+//   base ...::ViewListener at +0x78
+// secondary vptr at +0x74 (vtable DllPoke3Select:0000795C, 2 slots)
+// secondary vptr at +0x78 (vtable DllPoke3Select:0000796C, 1 slots)
 class Unk_DllPoke3SelectVtable_00007918 {
 public:
     virtual void vf0();  // slot 0
@@ -23,8 +29,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_DllPoke3SelectVtable_00007918();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9

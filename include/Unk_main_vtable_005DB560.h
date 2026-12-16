@@ -10,6 +10,8 @@ struct Unk_main_vtable_005DB560_Poly {
 };
 
 // module code.bin; vtable of 9 slots
+// RTTI: nw::gfx::SceneUpdater
+//   base nw::gfx::ISceneUpdater at +0x0
 class Unk_main_vtable_005DB560 {
 public:
     virtual void vf0();  // slot 0

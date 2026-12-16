@@ -6,6 +6,7 @@
 
 
 // module DllLiveCup; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllLiveCup_vtable_0000BAE8 {
 public:
     Unk_DllLiveCup_vtable_0000BAE8();  // ctor DllLiveCup:000035B4 DllLiveCup:00003600

@@ -11,6 +11,7 @@ struct Unk_DllTitle_vtable_0001F218_Poly {
 };
 
 // module DllTitle; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllTitle_vtable_0001F218 {
 public:
     Unk_DllTitle_vtable_0001F218();  // ctor DllTitle:0001714C DllTitle:000171D8 DllTitle:000172FC DllTitle:0001738C DllTitle:00018A64 DllTitle:00018A9C

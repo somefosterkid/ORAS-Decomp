@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: ...::CriticalSection
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D645C : public Unk_main_vtable_005D6184 {
 public:
     virtual ~Unk_main_vtable_005D645C();  // slots 0,1

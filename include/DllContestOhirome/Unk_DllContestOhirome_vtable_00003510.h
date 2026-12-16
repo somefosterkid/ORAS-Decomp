@@ -6,6 +6,8 @@
 
 
 // module DllContestOhirome; vtable of 6 slots
+// RTTI: ...::Ohirome_FinalizeScene
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllContestOhirome_vtable_00003510 {
 public:
     virtual void vf0();  // slot 0

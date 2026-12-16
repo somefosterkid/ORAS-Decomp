@@ -6,6 +6,9 @@
 
 
 // module code.bin; vtable of 23 slots
+// RTTI: nn::nex::HttpConnection
+//   base nn::nex::RootObject at +0x0
+//   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D6054 {
 public:
     virtual void vf0();  // slot 0

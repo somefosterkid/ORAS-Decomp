@@ -16,6 +16,8 @@ struct Unk_DllKawaigari_vtable_000E1FDC_Poly {
 };
 
 // module DllKawaigari; vtable of 4 slots
+// RTTI: ...::LoveMotionRepeat
+//   base kawaigari::LoveBase at +0x0 (Unk_DllKawaigari_vtable_000E2074)
 class Unk_DllKawaigari_vtable_000E1FDC {
 public:
     virtual void vf0();  // slot 0

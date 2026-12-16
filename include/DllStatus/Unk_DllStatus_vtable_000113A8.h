@@ -6,6 +6,7 @@
 
 
 // module DllStatus; vtable of 3 slots
+// RTTI: app::status::IDrawer
 class Unk_DllStatus_vtable_000113A8 {
 public:
     virtual void vf0();  // slot 0

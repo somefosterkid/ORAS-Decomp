@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: ...::DressUpIModelCore
 class Unk_main_vtable_005E1AA8 {
 public:
     Unk_main_vtable_005E1AA8();  // ctor code.bin:00498858 code.bin:004997B8

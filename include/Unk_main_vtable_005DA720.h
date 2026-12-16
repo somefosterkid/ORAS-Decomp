@@ -11,10 +11,11 @@ struct Unk_main_vtable_005DA720_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::Core
+//   base ...::RefCountedObject at +0x0 (Unk_main_vtable_005D6B90)
 class Unk_main_vtable_005DA720 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DA720();  // slots 0,1
     u8 unk_4[0x8];
     Unk_main_vtable_005DA720_Poly *m_c;  // +0xc, 1 fn, slots called 0x4
     u32 m_10;  // +0x10, 1 fn

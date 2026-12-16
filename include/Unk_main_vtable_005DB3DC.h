@@ -21,6 +21,8 @@ struct Unk_main_vtable_005DB3DC_Poly {
 };
 
 // module code.bin; vtable of 22 slots
+// RTTI: nw::io::RomFileStream
+//   base nw::io::FileStream at +0x0
 class Unk_main_vtable_005DB3DC {
 public:
     virtual void vf0();  // slot 0

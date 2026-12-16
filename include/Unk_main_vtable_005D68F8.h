@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 13 slots
+// RTTI: ...::DuplicationSpace
 class Unk_main_vtable_005D68F8 {
 public:
     Unk_main_vtable_005D68F8();  // ctor code.bin:002166F4 code.bin:002167BC code.bin:002167D8

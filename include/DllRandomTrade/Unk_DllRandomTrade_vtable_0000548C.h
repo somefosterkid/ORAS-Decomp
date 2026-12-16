@@ -12,6 +12,7 @@ struct Unk_DllRandomTrade_vtable_0000548C_Poly {
 };
 
 // module DllRandomTrade; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllRandomTrade_vtable_0000548C {
 public:
     Unk_DllRandomTrade_vtable_0000548C();  // ctor DllRandomTrade:000044E8

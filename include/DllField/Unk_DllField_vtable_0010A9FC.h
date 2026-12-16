@@ -15,6 +15,12 @@ struct Unk_DllField_vtable_0010A9FC_Poly {
 };
 
 // module DllField; vtable of 5 slots
+// RTTI: ...::FM_Pss
+//   base ...::FM_Base at +0x0 (Unk_DllField_vtable_0010B06C)
+//   base ...::PssProc at +0xe0 (Unk_DllField_vtable_0010AA40)
+//   base ...::PssTopListUIListener at +0x57c
+// secondary vptr at +0xe0 (vtable DllField:0010AA00, 2 slots)
+// secondary vptr at +0x57c (vtable DllField:0010AA10, 4 slots)
 class Unk_DllField_vtable_0010A9FC {
 public:
     virtual void vf0();  // slot 0

@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 16 slots
+// RTTI: ...::JobCheckCurrentPort
+//   base ...::JobNATCheckBase at +0x0 (Unk_main_vtable_005D6534)
 class Unk_main_vtable_005D76F8 {
 public:
     virtual void vf0();  // slot 0

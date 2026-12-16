@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: ...::ParticleCollection
+//   base nw::gfx::GfxObject at +0x0
 class Unk_main_vtable_005DB940 {
 public:
     virtual ~Unk_main_vtable_005DB940();  // slots 0,1

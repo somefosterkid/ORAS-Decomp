@@ -6,6 +6,7 @@
 
 
 // module DllContest; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllContestVtable_00014F04 {
 public:
     Unk_DllContestVtable_00014F04();  // ctor DllContest:00011DD4 DllContest:00011E0C

@@ -14,6 +14,10 @@ struct Unk_main_vtable_005DF144_Poly {
 };
 
 // module code.bin; vtable of 9 slots
+// RTTI: field::EventPssProclink
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+//   base (long name, see classgraph.json) at +0x18
+// secondary vptr at +0x18 (vtable code.bin:005DEF80, 4 slots)
 class Unk_main_vtable_005DF144 {
 public:
     virtual void vf0();  // slot 0

@@ -9,6 +9,8 @@ struct Unk_main_vtable_005D56C4_Poly {
 };
 
 // module code.bin; vtable of 3 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::ObjectThreadRoot at +0x0
 class Unk_main_vtable_005D56C4 {
 public:
     virtual void vf0();  // slot 0

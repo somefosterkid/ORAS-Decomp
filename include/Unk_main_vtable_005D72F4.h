@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::RatingSessionToken
+//   base ...::_DDL_RatingSessionToken at +0x0 (Unk_main_vtable_005D9078)
 class Unk_main_vtable_005D72F4 {
 public:
     virtual void vf0();  // slot 0

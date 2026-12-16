@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::NexDataStoreClient
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DFC38 {
 public:
     Unk_main_vtable_005DFC38();  // ctor code.bin:00421FA8

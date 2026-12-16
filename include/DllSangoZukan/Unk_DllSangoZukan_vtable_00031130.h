@@ -6,6 +6,7 @@
 
 
 // module DllSangoZukan; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllSangoZukan_vtable_00031130 {
 public:
     Unk_DllSangoZukan_vtable_00031130();  // ctor DllSangoZukan:00026628 DllSangoZukan:00026678

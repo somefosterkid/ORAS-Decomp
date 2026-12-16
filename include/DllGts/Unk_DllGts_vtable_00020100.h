@@ -6,6 +6,8 @@
 
 
 // module DllGts; vtable of 2 slots
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::RootObject at +0x0
 class Unk_DllGts_vtable_00020100 {
 public:
     virtual void vf0();  // slot 0

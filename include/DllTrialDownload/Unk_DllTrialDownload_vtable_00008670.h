@@ -13,6 +13,12 @@ struct Unk_DllTrialDownload_vtable_00008670_Poly {
 
 // module DllTrialDownload; vtable of 14 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::TrialDownloadProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+//   base ...::UIInputListener at +0x20
+//   base ...::UITouchBarListener at +0x24
+// secondary vptr at +0x20 (vtable DllTrialDownload:000086B0, 7 slots)
+// secondary vptr at +0x24 (vtable DllTrialDownload:000086D4, 3 slots)
 class Unk_DllTrialDownload_vtable_00008670 {
 public:
     Unk_DllTrialDownload_vtable_00008670();  // ctor DllTrialDownload:00002E08

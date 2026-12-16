@@ -7,6 +7,7 @@
 class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::EvolutionTableCache
 class Unk_main_vtable_005DE86C {
 public:
     Unk_main_vtable_005DE86C(Unk_main_vtable_005E1930 *a1);  // ctor code.bin:0011F2E8

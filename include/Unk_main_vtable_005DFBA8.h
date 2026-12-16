@@ -12,6 +12,11 @@ struct Unk_main_vtable_005DFBA8_Poly {
 };
 
 // module code.bin; vtable of 6 slots
+// RTTI: gflnet::err::ErrManager
+//   base (long name, see classgraph.json) at +0x0
+//   base ...::NexErrorListener at +0x0
+//   base ...::WifiDisconnectListener at +0x4
+// secondary vptr at +0x4 (vtable code.bin:005DF9D8, 1 slots)
 class Unk_main_vtable_005DFBA8 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,7 @@
 class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 2 slots
+// RTTI: app::tool::MenuCursor
 class Unk_main_vtable_005DD054 {
 public:
     Unk_main_vtable_005DD054();  // ctor code.bin:00347528

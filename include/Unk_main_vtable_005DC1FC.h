@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: nw::snd::SoundArchive
 class Unk_main_vtable_005DC1FC {
 public:
     Unk_main_vtable_005DC1FC();  // ctor code.bin:0014A214

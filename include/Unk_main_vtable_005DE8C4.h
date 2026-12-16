@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: pml::pokepara::Accessor
 class Unk_main_vtable_005DE8C4 {
 public:
     Unk_main_vtable_005DE8C4();  // ctor code.bin:0014FBA4

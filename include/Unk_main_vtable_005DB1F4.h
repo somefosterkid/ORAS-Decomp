@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::boss::NsData
 class Unk_main_vtable_005DB1F4 {
 public:
     Unk_main_vtable_005DB1F4();  // ctor code.bin:002C8C10

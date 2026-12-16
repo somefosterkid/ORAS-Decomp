@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: nn::nex::InstanceTable
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D5BA8 {
 public:
     virtual ~Unk_main_vtable_005D5BA8();  // slots 0,1

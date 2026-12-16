@@ -6,6 +6,7 @@
 
 
 // module DllContest; vtable of 2 slots
+// RTTI: contest::MsgManager
 class Unk_DllContestVtable_00014F24 {
 public:
     virtual void vf0();  // slot 0

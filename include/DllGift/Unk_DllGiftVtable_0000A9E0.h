@@ -6,6 +6,7 @@
 
 
 // module DllGift; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllGiftVtable_0000A9E0 {
 public:
     Unk_DllGiftVtable_0000A9E0();  // ctor DllGift:00004444 DllGift:000044A4

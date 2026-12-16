@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: savedata::Config
+//   base ...::SaveDataInterface at +0x0
 class Unk_main_vtable_005E0B54 {
 public:
     virtual void vf0();  // slot 0

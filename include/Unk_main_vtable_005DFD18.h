@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::NexP2pStationManager
 class Unk_main_vtable_005DFD18 {
 public:
     Unk_main_vtable_005DFD18();  // ctor code.bin:00428008

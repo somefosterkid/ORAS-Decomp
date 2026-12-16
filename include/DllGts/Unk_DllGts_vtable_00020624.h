@@ -18,6 +18,10 @@ struct Unk_DllGts_vtable_00020624_Poly {
 };
 
 // module DllGts; vtable of 15 slots
+// RTTI: ...::ResultMainSystem
+//   base ...::GtsSubSystem at +0x0
+//   base (long name, see classgraph.json) at +0x8
+// secondary vptr at +0x8 (vtable DllGts:00020668, 10 slots)
 class Unk_DllGts_vtable_00020624 {
 public:
     virtual void vf0();  // slot 0

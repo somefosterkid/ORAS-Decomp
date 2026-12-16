@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 25 slots
+// RTTI: ...::_DOC_IDGenerator
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D6D9C {
 public:
     virtual void vf0();  // slot 0

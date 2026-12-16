@@ -6,6 +6,7 @@
 
 
 // module DllContest; vtable of 2 slots
+// RTTI: contest::ComboManager
 class Unk_DllContestVtable_00015060 {
 public:
     virtual void vf0();  // slot 0

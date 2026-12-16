@@ -21,6 +21,8 @@ struct Unk_main_vtable_005D6430_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x4
 class Unk_main_vtable_005D6430 {
 public:
     Unk_main_vtable_005D6430();  // ctor code.bin:001C16CC code.bin:0029C96C code.bin:00425714 code.bin:00426D84

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::ScanResultReaderBase
 class Unk_main_vtable_005DADCC {
 public:
     Unk_main_vtable_005DADCC(u32 a1);  // ctor code.bin:002BA4D4

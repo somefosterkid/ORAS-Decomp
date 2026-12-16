@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: ...::XyErrTrgInterface
+//   base ...::ErrTrgInterface at +0x0
 class Unk_main_vtable_005DF9A4 {
 public:
     virtual void vf0();  // slot 0

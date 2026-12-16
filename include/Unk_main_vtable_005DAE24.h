@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::UdsMessage
+//   base ...::RootObject at +0x0
 class Unk_main_vtable_005DAE24 {
 public:
     Unk_main_vtable_005DAE24();  // ctor code.bin:002BAF7C

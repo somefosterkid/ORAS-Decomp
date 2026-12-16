@@ -3,10 +3,13 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020190_H
 
 #include "types.h"
+#include "DllGts/Unk_DllGts_vtable_00020240.h"
 
 
 // module DllGts; vtable of 2 slots
-class Unk_DllGts_vtable_00020190 {
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllGts_vtable_00020240)
+class Unk_DllGts_vtable_00020190 : public Unk_DllGts_vtable_00020240 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

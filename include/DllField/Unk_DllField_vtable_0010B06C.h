@@ -6,6 +6,7 @@
 
 
 // module DllField; vtable of 3 slots
+// RTTI: ...::FM_Base
 class Unk_DllField_vtable_0010B06C {
 public:
     virtual void vf0();  // slot 0

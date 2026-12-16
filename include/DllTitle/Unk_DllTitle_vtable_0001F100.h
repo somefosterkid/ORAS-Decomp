@@ -13,6 +13,8 @@ struct Unk_DllTitle_vtable_0001F100_Poly {
 };
 
 // module DllTitle; vtable of 3 slots
+// RTTI: ...::PcmAudioPresentation
+//   base ...::AudioPresentationBuffer at +0x0
 class Unk_DllTitle_vtable_0001F100 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

@@ -11,6 +11,7 @@ struct Unk_main_vtable_005DD2BC_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::MenuWindowSystem
 class Unk_main_vtable_005DD2BC {
 public:
     virtual void vf0();  // slot 0

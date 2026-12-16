@@ -8,6 +8,7 @@ class Unk_main_vtable_005DECDC;
 class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 2 slots
+// RTTI: app::tool::LytTexData
 class Unk_main_vtable_005DD044 {
 public:
     Unk_main_vtable_005DD044(Unk_main_vtable_005E1930 *a1, Unk_main_vtable_005DECDC *a2);  // ctor code.bin:00354D94

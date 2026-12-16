@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: ...::KeyedChecksumAlgorithm
+//   base ...::ChecksumAlgorithm at +0x0
 class Unk_main_vtable_005D8AD0 {
 public:
     virtual void vf0();  // slot 0

@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 10 slots
+// RTTI: nn::nex::RVNATRelay
+//   base ...::NATRelayInterface at +0x0
 class Unk_main_vtable_005D4E60 {
 public:
     virtual void vf0();  // slot 0

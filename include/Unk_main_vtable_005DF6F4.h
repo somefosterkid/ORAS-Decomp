@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: imgdb::ImageDatabase
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DF8D0)
 class Unk_main_vtable_005DF6F4 {
 public:
     Unk_main_vtable_005DF6F4();  // ctor code.bin:0040C710

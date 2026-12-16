@@ -20,6 +20,7 @@ struct Unk_main_vtable_005DE230_Poly {
 };
 
 // module code.bin; vtable of 23 slots
+// RTTI: gfl::grp::map::System
 class Unk_main_vtable_005DE230 {
 public:
     Unk_main_vtable_005DE230();  // ctor code.bin:003A10E0

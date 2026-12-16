@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 3 slots
+// RTTI: ...::SangoBeaconReceiver
+//   base ...::ForceDisconnectListener at +0x0
 class Unk_DllField_vtable_0010AB0C {
 public:
     virtual void vf0();  // slot 0

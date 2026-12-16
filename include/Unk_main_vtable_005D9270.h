@@ -6,6 +6,9 @@
 
 
 // module code.bin; vtable of 13 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::StepSequenceJob at +0x0
+//   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D9270 {
 public:
     virtual void vf0();  // slot 0

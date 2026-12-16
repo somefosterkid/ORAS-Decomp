@@ -6,6 +6,7 @@
 
 
 // module DllShinkaDemo; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllShinkaDemo_vtable_000042EC {
 public:
     Unk_DllShinkaDemo_vtable_000042EC();  // ctor DllShinkaDemo:00000B18 DllShinkaDemo:00000B50

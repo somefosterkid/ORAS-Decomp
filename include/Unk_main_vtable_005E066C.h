@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: xy_snd::VoicePlayer
 class Unk_main_vtable_005E066C {
 public:
     Unk_main_vtable_005E066C();  // ctor code.bin:0011577C

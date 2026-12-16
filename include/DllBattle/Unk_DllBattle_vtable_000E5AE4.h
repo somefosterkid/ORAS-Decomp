@@ -6,6 +6,8 @@
 
 
 // module DllBattle; vtable of 9 slots
+// RTTI: btl::app::IWazaSelect
+//   base btl::app::AppBase at +0x0
 class Unk_DllBattle_vtable_000E5AE4 {
 public:
     virtual void vf0();  // slot 0

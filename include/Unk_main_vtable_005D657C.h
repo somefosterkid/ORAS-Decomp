@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 12 slots
+// RTTI: ...::JobProcessFault
+//   base nn::nex::Job at +0x0
 class Unk_main_vtable_005D657C {
 public:
     virtual void vf0();  // slot 0

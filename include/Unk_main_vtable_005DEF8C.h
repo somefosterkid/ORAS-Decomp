@@ -7,6 +7,8 @@
 
 // module code.bin; vtable of 6 slots
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: field::EventBattleCall
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DEF8C {
 public:
     Unk_main_vtable_005DEF8C();  // ctor code.bin:003DB520

@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: app::tool::ScrollBar
 class Unk_main_vtable_005DD450 {
 public:
     virtual void vf0();  // slot 0

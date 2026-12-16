@@ -19,6 +19,8 @@ struct Unk_main_vtable_005D5640_Poly {
 };
 
 // module code.bin; vtable of 12 slots
+// RTTI: nn::nex::JobDeriveKey
+//   base nn::nex::Job at +0x0
 class Unk_main_vtable_005D5640 {
 public:
     Unk_main_vtable_005D5640(Unk_main_vtable_005D66D0 *a1, Unk_main_vtable_005D66D0 *a2);  // ctor code.bin:002532B0

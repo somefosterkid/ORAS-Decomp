@@ -13,6 +13,8 @@ struct Unk_DllColosseum_vtable_000069C4_Poly {
 };
 
 // module DllColosseum; vtable of 12 slots
+// RTTI: ...::GraphicWork
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllColosseum_vtable_000069C4 {
 public:
     virtual void vf0();  // slot 0
@@ -20,8 +22,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_DllColosseum_vtable_000069C4();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9

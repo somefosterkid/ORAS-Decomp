@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: ...::PersistentGathering
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D9420)
 class Unk_main_vtable_005D7850 {
 public:
     virtual void vf0();  // slot 0

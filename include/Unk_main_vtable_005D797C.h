@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: ...::CompressionAlgorithm
+//   base nn::nex::PluginObject at +0x0
 class Unk_main_vtable_005D797C : public Unk_main_vtable_005D6184 {
 public:
     virtual ~Unk_main_vtable_005D797C();  // slots 0,1

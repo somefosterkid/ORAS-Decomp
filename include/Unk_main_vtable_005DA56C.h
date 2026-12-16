@@ -13,6 +13,8 @@ struct Unk_main_vtable_005DA56C_Poly {
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005D66D0 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DA894 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DA56C {
 public:
     Unk_main_vtable_005DA56C();  // ctor code.bin:00296E5C code.bin:00296F58 code.bin:0029E8D4 code.bin:0029E91C code.bin:0029E95C

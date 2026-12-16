@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 4 slots
+// RTTI: ...::PssProfileEnqueteFrame
 class Unk_main_vtable_005DCEAC {
 public:
     virtual void vf0();  // slot 0

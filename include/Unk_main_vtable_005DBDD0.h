@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: ...::AnimTransformBasic
+//   base nw::lyt::AnimTransform at +0x0
 class Unk_main_vtable_005DBDD0 {
 public:
     Unk_main_vtable_005DBDD0();  // ctor code.bin:00321940

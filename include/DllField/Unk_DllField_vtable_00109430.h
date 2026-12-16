@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 7 slots
+// RTTI: ...::MoveCodeTrainerPair
+//   base ...::MoveCodeBase at +0x0
 class Unk_DllField_vtable_00109430 {
 public:
     virtual void vf0();  // slot 0

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D82EC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D9A4C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D82EC_Poly {
@@ -34,12 +35,13 @@ struct Unk_main_vtable_005D82EC_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005D82EC {
+// RTTI: ...::DataStoreSearchResult
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D9A4C)
+class Unk_main_vtable_005D82EC : public Unk_main_vtable_005D9A4C {
 public:
     Unk_main_vtable_005D82EC();  // ctor code.bin:002721B8 code.bin:00423A04
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 1 fn
     Unk_main_vtable_005D82EC_Poly *m_c;  // +0xc, 2 fn, slots called 0x60
     u32 m_10;  // +0x10, 2 fn

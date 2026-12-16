@@ -23,6 +23,7 @@ struct Unk_DllSangoZukan_vtable_00030C80_Poly {
 };
 
 // module DllSangoZukan; vtable of 2 slots
+// RTTI: ...::ZukanScrollBar
 class Unk_DllSangoZukan_vtable_00030C80 {
 public:
     Unk_DllSangoZukan_vtable_00030C80();  // ctor DllSangoZukan:00008520 DllSangoZukan:0001F908

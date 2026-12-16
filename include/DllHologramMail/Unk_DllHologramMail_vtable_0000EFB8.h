@@ -16,6 +16,12 @@ struct Unk_DllHologramMail_vtable_0000EFB8_Poly {
 };
 
 // module DllHologramMail; vtable of 21 slots
+// RTTI: ...::NetworkParentView
+//   base ...::IParentView at +0x0
+//   base ...::MailListViewListener at +0x7c
+//   base ...::HologramViewListener at +0x80
+// secondary vptr at +0x7c (vtable DllHologramMail:0000F014, 7 slots)
+// secondary vptr at +0x80 (vtable DllHologramMail:0000F038, 3 slots)
 class Unk_DllHologramMail_vtable_0000EFB8 {
 public:
     virtual void vf0();  // slot 0

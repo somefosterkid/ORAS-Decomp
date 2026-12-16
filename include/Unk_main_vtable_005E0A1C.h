@@ -6,6 +6,10 @@
 
 
 // module code.bin; vtable of 8 slots
+// RTTI: ...::AccessPointSaveData
+//   base ...::SaveDataInterface at +0x0
+//   base ...::AccessPointHistoryBase at +0x4
+// secondary vptr at +0x4 (vtable code.bin:005E0854, 2 slots)
 class Unk_main_vtable_005E0A1C {
 public:
     virtual void vf0();  // slot 0

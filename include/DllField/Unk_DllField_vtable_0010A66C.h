@@ -6,6 +6,8 @@
 
 
 // module DllField; vtable of 16 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_00109E18)
 class Unk_DllField_vtable_0010A66C {
 public:
     virtual void vf0();  // slot 0

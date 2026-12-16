@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: field::PlayerWork
 class Unk_main_vtable_005DEDC0 {
 public:
     Unk_main_vtable_005DEDC0();  // ctor code.bin:00112AD4

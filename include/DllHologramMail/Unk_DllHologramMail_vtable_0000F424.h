@@ -6,6 +6,7 @@
 
 
 // module DllHologramMail; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllHologramMail_vtable_0000F424 {
 public:
     Unk_DllHologramMail_vtable_0000F424();  // ctor DllHologramMail:00001D84 DllHologramMail:00001DD8

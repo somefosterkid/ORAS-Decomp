@@ -15,6 +15,10 @@ struct Unk_DllDialogCommon_vtable_00001248_Poly {
 // module DllDialogCommon; vtable of 14 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: app::dialog::ViewWork
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::UIInputListener at +0x74
+// secondary vptr at +0x74 (vtable DllDialogCommon:00001288, 7 slots)
 class Unk_DllDialogCommon_vtable_00001248 {
 public:
     Unk_DllDialogCommon_vtable_00001248(u32 a1, u32 a2);  // ctor DllDialogCommon:00000900

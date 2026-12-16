@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 10 slots
+// RTTI: nw::gfx::SceneNode
+//   base nw::gfx::SceneObject at +0x0
 class Unk_main_vtable_005DBD7C {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

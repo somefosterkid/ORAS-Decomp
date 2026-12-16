@@ -17,6 +17,12 @@ struct Unk_DllGameSync_vtable_000044F4_Poly {
 
 // module DllGameSync; vtable of 21 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::GameSyncProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+//   base ...::UIInputListener at +0x20
+//   base ...::PGLConnectorListener at +0x24
+// secondary vptr at +0x20 (vtable DllGameSync:00004550, 7 slots)
+// secondary vptr at +0x24 (vtable DllGameSync:00004574, 15 slots)
 class Unk_DllGameSync_vtable_000044F4 {
 public:
     Unk_DllGameSync_vtable_000044F4();  // ctor DllGameSync:00002FD4

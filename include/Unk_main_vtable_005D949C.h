@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 13 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::JobProcessProtocolEvent at +0x0 (Unk_main_vtable_005D8F24)
 class Unk_main_vtable_005D949C : public Unk_main_vtable_005DAD0C {
 public:
     virtual ~Unk_main_vtable_005D949C();  // slots 0,1

@@ -6,6 +6,7 @@
 
 
 // module DllCommWait; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllCommWaitVtable_00001100 {
 public:
     Unk_DllCommWaitVtable_00001100();  // ctor DllCommWait:000008F4 DllCommWait:00000940

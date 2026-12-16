@@ -6,6 +6,11 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: ...::NexHttpConnection
+//   base ...::HttpEventListener at +0x0
+//   base ...::NexHttpResponse at +0x4 (Unk_main_vtable_005E0514)
+//   base nn::nex::RootObject at +0x0
+// secondary vptr at +0x4 (vtable code.bin:005E0354, 2 slots)
 class Unk_main_vtable_005E0524 {
 public:
     virtual void vf0();  // slot 0

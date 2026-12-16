@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 8 slots
+// RTTI: ...::TransportBufferThread
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D8760 : public Unk_main_vtable_005D6184 {
 public:
     virtual ~Unk_main_vtable_005D8760();  // slots 0,1

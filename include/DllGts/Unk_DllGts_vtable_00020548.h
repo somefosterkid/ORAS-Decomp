@@ -15,6 +15,10 @@ struct Unk_DllGts_vtable_00020548_Poly {
 // module DllGts; vtable of 16 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::EnterGraphicWork
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
+//   base ...::UIInputListener at +0x74
+// secondary vptr at +0x74 (vtable DllGts:00020590, 7 slots)
 class Unk_DllGts_vtable_00020548 {
 public:
     Unk_DllGts_vtable_00020548();  // ctor DllGts:00009E94

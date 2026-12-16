@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 9 slots
+// RTTI: nn::nex::GameSession
+//   base ...::_DDL_GameSession at +0x0
 class Unk_main_vtable_005D5060 {
 public:
     virtual void vf0();  // slot 0

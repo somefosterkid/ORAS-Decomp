@@ -6,6 +6,8 @@
 
 
 // module DllBattleVideoPlayer; vtable of 2 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllBattleVideoPlayer_vtable_0000FDD8 {
 public:
     virtual void vf0();  // slot 0

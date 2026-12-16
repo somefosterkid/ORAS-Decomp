@@ -75,6 +75,8 @@ struct Unk_DllSequence_vtable_00018834_Poly {
 };
 
 // module DllSequence; vtable of 12 slots
+// RTTI: ...::CommandCreateMonsBallEx
+//   base ...::CommandCreateMonsBall at +0x0 (Unk_DllSequence_vtable_000183D0)
 class Unk_DllSequence_vtable_00018834 {
 public:
     virtual void vf0();  // slot 0

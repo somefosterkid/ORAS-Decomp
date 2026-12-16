@@ -15,6 +15,8 @@ struct Unk_DllPorocCase_vtable_00010AA4_Poly {
 
 // module DllPorocCase; vtable of 12 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: ...::View_Upper_Status
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllPorocCase_vtable_00010AA4 {
 public:
     Unk_DllPorocCase_vtable_00010AA4(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPorocCase:00004E90

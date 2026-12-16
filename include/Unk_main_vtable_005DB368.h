@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 8 slots
+// RTTI: ...::SwAesCtrContext
+//   base ...::SwAesContextBase at +0x0
 class Unk_main_vtable_005DB368 {
 public:
     virtual void vf0();  // slot 0

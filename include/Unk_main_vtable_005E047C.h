@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 11 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005E047C {
 public:
     virtual void vf0(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 0 (parameters: lower bound from code)

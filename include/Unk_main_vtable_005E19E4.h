@@ -6,10 +6,11 @@
 
 
 // module code.bin; vtable of 6 slots
+// RTTI: ...::DressUpIHeroCore
+//   base ...::DressUpIModelCore at +0x0 (Unk_main_vtable_005E1AA8)
 class Unk_main_vtable_005E19E4 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005E19E4();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8);  // slot 4 (parameters: lower bound from code)

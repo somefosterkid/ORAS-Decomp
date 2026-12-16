@@ -76,6 +76,8 @@ struct Unk_DllUSGymEsper_vtable_00002178_Poly {
 };
 
 // module DllUSGymEsper; vtable of 14 slots
+// RTTI: (long name, see classgraph.json)
+//   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSGymEsper_vtable_00002178 {
 public:
     Unk_DllUSGymEsper_vtable_00002178();  // ctor DllUSGymEsper:00001288

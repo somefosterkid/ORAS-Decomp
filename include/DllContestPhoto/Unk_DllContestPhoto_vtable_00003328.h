@@ -16,6 +16,8 @@ struct Unk_DllContestPhoto_vtable_00003328_Poly {
 // module DllContestPhoto; vtable of 12 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::View_Upper
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllContestPhoto_vtable_00003328 {
 public:
     Unk_DllContestPhoto_vtable_00003328(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllContestPhoto:000015D4

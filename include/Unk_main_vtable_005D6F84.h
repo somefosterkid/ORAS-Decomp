@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 16 slots
+// RTTI: ...::JobConnectStation
+//   base ...::JobChangeConnection at +0x0 (Unk_main_vtable_005D76B0)
 class Unk_main_vtable_005D6F84 {
 public:
     virtual void vf0();  // slot 0

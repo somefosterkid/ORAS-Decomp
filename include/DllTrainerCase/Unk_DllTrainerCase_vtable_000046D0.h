@@ -6,6 +6,8 @@
 
 
 // module DllTrainerCase; vtable of 6 slots
+// RTTI: ...::System
+//   base ...::Listener at +0x0
 class Unk_DllTrainerCase_vtable_000046D0 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

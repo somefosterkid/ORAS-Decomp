@@ -3,10 +3,13 @@
 #define INCLUDE_UNK_DLLBATTLEVIDEOPLAYER_VTABLE_0000FDE8_H
 
 #include "types.h"
+#include "DllBattleVideoPlayer/Unk_DllBattleVideoPlayer_vtable_0000FE38.h"
 
 
 // module DllBattleVideoPlayer; vtable of 2 slots
-class Unk_DllBattleVideoPlayer_vtable_0000FDE8 {
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllBattleVideoPlayer_vtable_0000FE38)
+class Unk_DllBattleVideoPlayer_vtable_0000FDE8 : public Unk_DllBattleVideoPlayer_vtable_0000FE38 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

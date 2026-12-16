@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::H3dShaderChangeFn
 class Unk_main_vtable_005E17D0 {
 public:
     virtual void vf0();  // slot 0

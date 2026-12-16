@@ -28,10 +28,11 @@ struct Unk_DllField_vtable_0010A7E0_Poly {
 };
 
 // module DllField; vtable of 24 slots
+// RTTI: field::MapBlock
+//   base gfl::grp::map::System at +0x0 (Unk_main_vtable_005DE230)
 class Unk_DllField_vtable_0010A7E0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_0010A7E0();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

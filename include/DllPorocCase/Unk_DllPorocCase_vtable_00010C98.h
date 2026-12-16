@@ -11,6 +11,7 @@ struct Unk_DllPorocCase_vtable_00010C98_Poly {
 };
 
 // module DllPorocCase; vtable of 6 slots
+// RTTI: gfl::proc::BaseProcess
 class Unk_DllPorocCase_vtable_00010C98 {
 public:
     Unk_DllPorocCase_vtable_00010C98();  // ctor DllPorocCase:0000B7E8

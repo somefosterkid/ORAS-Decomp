@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 12 slots
+// RTTI: ...::HeroIcon
+//   base ...::PlayerIcon at +0x0 (Unk_main_vtable_005E0FD0)
 class Unk_main_vtable_005E1144 {
 public:
     Unk_main_vtable_005E1144();  // ctor code.bin:0047EFB4

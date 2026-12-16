@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 3 slots
+// RTTI: app::tool::Cursor
 class Unk_main_vtable_005DD3F4 {
 public:
     virtual void vf0();  // slot 0

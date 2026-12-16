@@ -7,6 +7,8 @@
 
 // module code.bin; vtable of 3 slots
 // base object Unk_main_vtable_005D6470 at +0x0 (its constructor is called on this before the vptr store)
+// RTTI: (long name, see classgraph.json)
+//   base ...::DDLDeclarations at +0x0 (Unk_main_vtable_005D6470)
 class Unk_main_vtable_005DA4EC {
 public:
     Unk_main_vtable_005DA4EC();  // ctor code.bin:0029F10C code.bin:00502AB8 code.bin:005338B8

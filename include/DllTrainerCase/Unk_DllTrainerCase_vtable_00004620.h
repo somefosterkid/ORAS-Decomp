@@ -13,6 +13,8 @@ struct Unk_DllTrainerCase_vtable_00004620_Poly {
 };
 
 // module DllTrainerCase; vtable of 13 slots
+// RTTI: ...::TrainerViewController
+//   base ...::ViewController at +0x0
 class Unk_DllTrainerCase_vtable_00004620 {
 public:
     virtual void vf0();  // slot 0

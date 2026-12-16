@@ -11,6 +11,7 @@ struct Unk_DllHeading_vtable_00015270_Poly {
 };
 
 // module DllHeading; vtable of 2 slots
+// RTTI: app::heading::Model
 class Unk_DllHeading_vtable_00015270 {
 public:
     virtual void vf0();  // slot 0

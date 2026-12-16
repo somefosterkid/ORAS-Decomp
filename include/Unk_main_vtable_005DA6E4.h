@@ -13,6 +13,10 @@ struct Unk_main_vtable_005DA6E4_Poly {
 };
 
 // module code.bin; vtable of 5 slots
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
+//   base nn::nex::RootObject at +0x0
+//   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005DA6E4 {
 public:
     Unk_main_vtable_005DA6E4();  // ctor code.bin:0053D9A4

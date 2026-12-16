@@ -11,6 +11,7 @@ struct Unk_DllUSSecretBase_vtable_00012334_Poly {
 };
 
 // module DllUSSecretBase; vtable of 2 slots
+// RTTI: ...::SecretBasePCModel
 class Unk_DllUSSecretBase_vtable_00012334 {
 public:
     virtual void vf0();  // slot 0

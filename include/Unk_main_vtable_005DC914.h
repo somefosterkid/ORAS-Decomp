@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
+// RTTI: ...::AnimBlendOpTexture
+//   base nw::anim::AnimBlendOp at +0x0
 class Unk_main_vtable_005DC914 {
 public:
     virtual void vf0();  // slot 0

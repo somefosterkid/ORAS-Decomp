@@ -6,6 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: app::tool::ScrollPane
 class Unk_main_vtable_005DD074 {
 public:
     Unk_main_vtable_005DD074();  // ctor code.bin:00347B28

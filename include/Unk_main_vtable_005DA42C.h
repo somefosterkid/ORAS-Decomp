@@ -3,10 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DA42C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DA688.h"
 
 
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005DA42C {
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DA688)
+class Unk_main_vtable_005DA42C : public Unk_main_vtable_005DA688 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

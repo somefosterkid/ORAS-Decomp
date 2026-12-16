@@ -17,6 +17,8 @@ struct Unk_DllRandomTrade_vtable_00005500_Poly {
 // module DllRandomTrade; vtable of 13 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
+// RTTI: ...::RandomTradeYesNoView
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllRandomTrade_vtable_00005500 {
 public:
     Unk_DllRandomTrade_vtable_00005500(Unk_DllField_vtable_00107604 *a1, Unk_DllSparring_vtable_00019638 *a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // ctor DllRandomTrade:000013C0

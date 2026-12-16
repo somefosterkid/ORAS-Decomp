@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
+// RTTI: ...::PokemonValidation
+//   base ...::NexHttpClientListener at +0x0
 class Unk_main_vtable_005E015C {
 public:
     Unk_main_vtable_005E015C();  // ctor code.bin:0043440C

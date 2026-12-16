@@ -11,10 +11,12 @@ struct Unk_DllStatus_vtable_000112BC_Poly {
 };
 
 // module DllStatus; vtable of 2 slots
+// RTTI: ...::RibbonListLayout
+//   base ...::G2dLayoutContainer at +0x0 (Unk_main_vtable_005DD480)
+//   base app::util::LytUtil at +0x14
 class Unk_DllStatus_vtable_000112BC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllStatus_vtable_000112BC();  // slots 0,1
     u8 unk_4[0xf0];
     Unk_DllStatus_vtable_000112BC_Poly *m_f4;  // +0xf4, 2 fn, slots called 0x4
     u8 unk_F8[0xd4];

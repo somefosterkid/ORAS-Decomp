@@ -6,6 +6,8 @@
 
 
 // module code.bin; vtable of 25 slots
+// RTTI: nn::nex::_DOC_Session
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D5A68 {
 public:
     virtual void vf0();  // slot 0

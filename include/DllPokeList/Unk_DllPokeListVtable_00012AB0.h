@@ -6,10 +6,11 @@
 
 
 // module DllPokeList; vtable of 9 slots
+// RTTI: ...::SodateyaOperator
+//   base ...::OperatorBase at +0x0 (Unk_DllPokeListVtable_00012A00)
 class Unk_DllPokeListVtable_00012AB0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllPokeListVtable_00012AB0();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

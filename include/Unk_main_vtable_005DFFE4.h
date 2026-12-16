@@ -11,6 +11,8 @@ struct Unk_main_vtable_005DFFE4_Poly {
 };
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::DeliveryManager
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DFFE4 {
 public:
     virtual void vf0();  // slot 0

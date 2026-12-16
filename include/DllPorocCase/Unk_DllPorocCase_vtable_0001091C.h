@@ -16,6 +16,8 @@ struct Unk_DllPorocCase_vtable_0001091C_Poly {
 };
 
 // module DllPorocCase; vtable of 12 slots
+// RTTI: ...::View_Lower
+//   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllPorocCase_vtable_0001091C {
 public:
     virtual void vf0();  // slot 0
@@ -23,8 +25,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_DllPorocCase_vtable_0001091C();  // slots 5,6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9

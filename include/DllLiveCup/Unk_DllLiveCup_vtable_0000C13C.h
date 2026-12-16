@@ -6,6 +6,7 @@
 
 
 // module DllLiveCup; vtable of 5 slots
+// RTTI: ...::ProcBase
 class Unk_DllLiveCup_vtable_0000C13C {
 public:
     virtual void vf0();  // slot 0

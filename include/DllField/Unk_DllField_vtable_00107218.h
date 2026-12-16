@@ -6,10 +6,13 @@
 
 
 // module DllField; vtable of 10 slots
+// RTTI: field::MsgWinUnit
+//   base app::tool::TalkWindow at +0x0 (Unk_main_vtable_005DD084)
+//   base print::MsgCallback at +0x6c
+// secondary vptr at +0x6c (vtable DllField:00107230, 1 slots)
 class Unk_DllField_vtable_00107218 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_00107218();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

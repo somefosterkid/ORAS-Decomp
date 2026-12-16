@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
+// RTTI: ...::DataStoreReqUpdateInfo
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D9BF8)
 class Unk_main_vtable_005D8930 : public Unk_main_vtable_005D9BF8 {
 public:
     virtual ~Unk_main_vtable_005D8930();  // slots 0,1

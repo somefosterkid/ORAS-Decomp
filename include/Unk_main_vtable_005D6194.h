@@ -7,6 +7,8 @@
 
 
 // module code.bin; vtable of 5 slots
+// RTTI: nn::nex::ObjDupProtocol
+//   base ...::EndPointEventHandler at +0x0
 class Unk_main_vtable_005D6194 : public Unk_main_vtable_005DAC48 {
 public:
     virtual ~Unk_main_vtable_005D6194();  // slots 0,1
