@@ -3,11 +3,21 @@
 
 #include "types.h"
 
+struct Unk_DllBattle_Obj8;
+
 // an entry of a widget list: an id and a few flag bytes (guess)
 struct Unk_Widget {
     u8 m_unk0[4];
     u32 m_id;  // +0x4
-    u8 m_unk8[0x45 - 8];
+    Unk_DllBattle_Obj8* m_pane;  // +0x8 the pane holder the mode switch drives
+    u8 m_unkC[0x14 - 0xC];
+    u32 m_shown;  // +0x14 the pane id on show
+    u8 m_unk18[0x24 - 0x18];
+    u32 m_paneA;  // +0x24
+    u32 m_paneB;  // +0x28
+    u8 m_unk2C[0x35 - 0x2C];
+    s8 m_mode;  // +0x35
+    u8 m_unk36[0x45 - 0x36];
     u8 m_flag45;  // +0x45
     u8 m_flag46;  // +0x46
     u8 m_unk47[0x5c - 0x47];
