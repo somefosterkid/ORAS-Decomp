@@ -22,6 +22,7 @@ DllBattle 0004DE0C
 DllBattle 0004EAC4
 DllBattle 0004EF08
 DllBattle 0004F10C
+DllBattle 0004F204
 DllBattle 000503FC
 DllBattle 00050B84
 DllBattle 000535EC
