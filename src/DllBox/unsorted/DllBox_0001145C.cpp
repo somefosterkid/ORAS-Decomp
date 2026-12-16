@@ -1,13 +1,10 @@
 //@flags: fpreg
 #include "types.h"
+#include "DllBox/Unk_DllBoxPane.h"
 
 extern "C" void sub_0014EA9C(int a, int b, int c);
 extern "C" void sub_0033D590(void* obj, int idx, int on);
 
-struct Unk_DllBoxPane {
-    u8 m_00[0xE40];
-    void* m_E40;
-};
 
 static inline void SetFlag(Unk_DllBoxPane* pane, int idx, int v)
 {
