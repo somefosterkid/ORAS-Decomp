@@ -15,11 +15,19 @@ struct Unk_32A2C_Obj {
     u8 m_1a4[4];
 };
 
+struct Unk_32A2C_Cell {
+    u16 m_0;
+    u8 m_2;
+    u8 m_3;
+};
+
 struct Unk_32A2C_Arg0 {
     u8 m_pad0[0x18];
     u32 m_18;
     Unk_32A2C_Sub* m_1c;
     Unk_32A2C_Obj* m_20;
+    u8 m_pad24[0x34 - 0x24];
+    Unk_32A2C_Cell* m_34;
     bool f_DllField_00032A2C(u32 a1);
     void f_DllField_00032708();
     void f_DllField_00032824(u32 a1);

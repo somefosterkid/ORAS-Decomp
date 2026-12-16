@@ -53,3 +53,33 @@ bool Unk_32A2C_Arg0::f_DllField_00032A2C(u32 a1)
     }
     return false;
 }
+
+extern "C" void sub_DllField_000019E0(u32 a0, Unk_32A2C_Cell* a1, u32 a2);
+
+static void SetFirstFlag(Unk_32A2C_Arg0* self);
+//! DllField:0x00032708 Unk_32A2C_Arg0::f_DllField_00032708
+void Unk_32A2C_Arg0::f_DllField_00032708()
+{
+    m_34[0].m_0 = 1;
+    m_34[0].m_2 = 1;
+    SetFirstFlag(this);
+    u32 i = 1;
+    do {
+        m_34[i].m_0 = 1;
+        m_34[i].m_3 = 1;
+        switch (m_34[i - 1].m_2) {
+        case 0: m_34[i].m_2 = 4; break;
+        case 4: m_34[i].m_2 = 2; break;
+        case 2: m_34[i].m_2 = 6; break;
+        case 6: m_34[i].m_2 = 1; break;
+        case 1: m_34[i].m_2 = 7; break;
+        case 7: m_34[i].m_2 = 3; break;
+        case 3: m_34[i].m_2 = 5; break;
+        case 5: m_34[i].m_2 = 0; break;
+        }
+        i = (i + 1) & 0xFF;
+    } while (i < 0x1E);
+    sub_DllField_000019E0(m_1c->m_c, m_34, 0x1E);
+}
+static void SetFirstFlag(Unk_32A2C_Arg0* self) { self->m_34[0].m_3 = 1; }
+
