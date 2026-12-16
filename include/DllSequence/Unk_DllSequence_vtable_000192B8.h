@@ -6,6 +6,8 @@
 
 
 // module DllSequence; vtable of 12 slots
+class Unk_DllBattle_ArgReader;
+
 class Unk_DllSequence_vtable_000192B8 {
 public:
     virtual void vf0();  // slot 0
@@ -20,6 +22,7 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
+    void ReadColor(Unk_DllBattle_ArgReader* r);  // DllSequence:00011B18
     u8 unk_4[0xc];
     u32 m_10;  // +0x10, 3 fn
     u8 unk_14[0x4];
