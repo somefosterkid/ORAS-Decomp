@@ -1,0 +1,19 @@
+//! 0x002AC23C sub_main_002AC23C
+#include "types.h"
+#include "main/Unk_sub_main_002AC23C_Ret1.h"
+//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
+typedef long long s64;
+typedef unsigned long long u64;
+
+
+extern "C" u8 *sub_main_001712AC(...);
+extern "C" s32 sub_main_00171F48(...);
+extern "C" s32 sub_main_0017F424(...);
+
+
+
+extern s32 data_0066AB78;
+
+extern "C" void sub_main_002AC23C(s32 arg0) {
+    sub_main_0017F424(((Unk_sub_main_002AC23C_Ret1 *)sub_main_001712AC(&data_0066AB78, 4, sub_main_00171F48()))->m_30 + 0x18, arg0);
+}
