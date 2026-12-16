@@ -10,6 +10,24 @@ struct Unk_DllContestResultVtable_0000476C_Poly {
     virtual void vf1();
 };
 
+struct Unk_DllContestResultVtable_0000476C_Ctx2 {
+    u8 unk_0[0x80];
+    void * m_80;  // +0x80
+};
+
+struct Unk_DllContestResultVtable_0000476C_Ctx {
+    u8 unk_0[0x1c];
+    Unk_DllContestResultVtable_0000476C_Ctx2 * m_1c;  // +0x1c
+};
+
+// owned object: vtable (slot 1 = deleting dtor), a child at +0x8
+struct Unk_DllContestResultVtable_0000476C_Holder {
+    virtual void vf0();
+    virtual void vf1();
+    u8 unk_4[0x4];
+    Unk_DllContestResultVtable_0000476C_Poly *m_8;  // +0x8, slots called 0x4
+};
+
 // module DllContestResult; vtable of 6 slots
 class Unk_DllContestResultVtable_0000476C {
 public:
@@ -21,9 +39,8 @@ public:
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     void * m_4;  // +0x4, 3 fn
     u8 unk_8[0x4];
-    void * m_c;  // +0xc, 3 fn
-    void * m_10;  // +0x10, 1 fn
-    void * m_14;  // +0x14, 1 fn
+    Unk_DllContestResultVtable_0000476C_Ctx * m_c;  // +0xc, 3 fn
+    void * m_10[2];  // +0x10, 1 fn
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     Unk_DllContestResultVtable_0000476C_Poly *m_20;  // +0x20, 3 fn, slots called 0x4
@@ -31,7 +48,7 @@ public:
     u8 m_2c;  // +0x2c, 3 fn
     u8 m_2d;  // +0x2d, 1 fn
     u8 unk_2E[0x9e];
-    Unk_DllContestResultVtable_0000476C_Poly *m_cc;  // +0xcc, 2 fn, slots called 0x4
+    Unk_DllContestResultVtable_0000476C_Holder *m_cc;  // +0xcc, 2 fn, slots called 0x4
     Unk_DllContestResultVtable_0000476C_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
     u8 unk_D4[0x18];
     u32 m_ec;  // +0xec, 2 fn
