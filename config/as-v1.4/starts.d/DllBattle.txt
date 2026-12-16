@@ -4,6 +4,10 @@ DllBattle 00079B70
 DllBattle 0007B940
 DllBattle 0007CD58
 DllBattle 0007D3E4
+DllBattle 00094E30
+DllBattle 00096080
+DllBattle 00099244
+DllBattle 000A0DC0
 DllBattle 000C1DFC
 DllBattle 000D10AC
 DllBattle 000D1104
