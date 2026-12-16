@@ -1,4 +1,5 @@
 # main: names for match.py (tools/g6/symbols.py add)
+g_unk_halt_arg = code.bin:0x005A55FC
 _ZTV24Unk_main_vtable_005D4C80 = code.bin:0x005D4C78
 _ZTV24Unk_main_vtable_005D7F08 = code.bin:0x005D7F00
 _ZTV24Unk_main_vtable_005D7F2C = code.bin:0x005D7F24
@@ -20,5 +21,7 @@ _ZTVN6netapp3pss16PssActionManagerE = code.bin:0x005E035C
 _ZTV24Unk_main_vtable_005E1BF4 = code.bin:0x005E1BEC
 _ZTV24Unk_main_vtable_005E1C5C = code.bin:0x005E1C54
 g_DllField_TypeInfo2B2D82 = code.bin:0x006172F0
+g_unk_halt_hooks = code.bin:0x006173F0
 g_Unk_main_Instance0062B52C = code.bin:0x0062B52C
 g_Unk_main_Instance0062B534 = code.bin:0x0062B534
+g_unk_halt_flag = code.bin:0x0062F824
