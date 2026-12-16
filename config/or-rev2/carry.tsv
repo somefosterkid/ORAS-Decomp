@@ -82,7 +82,7 @@ DllSkyTrip	44	44	1044	0	0	0	0
 DllSparring	124	124	3120	0	0	0	0
 DllSparringMenu	28	27	744	0	1	0	0
 DllStartMenu	28	27	500	0	1	0	0
-DllStatus	56	56	1584	0	0	0	0
+DllStatus	57	57	1608	0	0	0	0
 DllStrInput	12	12	1104	0	0	0	0
 DllSubScreenTutorial	16	16	408	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	34	34	1260	0	0	0	0
 DllWazaOboe	41	41	1104	0	0	0	0
 DllWazaOmoidashi	43	43	1064	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8356	8332	221372	0	24	0	0
+code.bin	8364	8340	221740	0	24	0	0
