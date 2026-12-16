@@ -203,6 +203,7 @@ where,symbol,source,key
 0x00120D18,sub_main_00120D18,src/main/autoport/main_00120BF0.cpp,52144ced4f9d0f0a
 0x00120D50,sub_main_00120D50,src/main/autoport/main_00120C28.cpp,ea113c3d97544d84
 0x00120E20,sub_00120E20,src/main/generated/tiny_000.cpp,9e7f33d192b7333e
+0x001210F8,sub_main_001210F8,src/main/autoport/main_001210F8.cpp,1d9151946125e680
 0x0012137C,sub_0012137C,src/main/generated/tiny_000.cpp,b686c87fee05e08a
 0x00122938,sub_main_00122938,src/main/landlint/main_00122938.cpp,204f876283b1920d
 0x00122994,_ZN12Unk_Closer1C9CloseBothEv,src/main/Closers.cpp,31dc6ad14ac174cb
