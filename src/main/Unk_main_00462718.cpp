@@ -1,6 +1,6 @@
 #include "main/Unk_BitPair3.h"
 
-u32 sub_0011F074(u32, u32, u32);
+#include "DllBattleVideoPlayer/Slots.h"
 
 //! 0x00462718 sub_00462718
 void sub_00462718(Unk_BitHolder3* h, Unk_BitSrc3* src)
