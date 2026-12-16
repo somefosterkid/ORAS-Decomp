@@ -3149,6 +3149,8 @@ where,symbol,source,key
 0x0033F23C,sub_main_0033F23C,src/main/landlint/main_0033F23C.cpp,ee30d0834883159c
 0x0033F278,sub_0033F278,src/main/unsorted/sub_0033F278.cpp,5671d40dd9227eb4
 0x0033F280,sub_main_0033F280,src/main/landlint/main_0033F280.cpp,723935f2b85798a0
+0x0034042C,_ZN24Unk_main_vtable_005DCDCCD0Ev,src/main/Unk_main_vtable_005DCDCC.cpp,c8ed94e38da2f702
+0x00340470,_ZN24Unk_main_vtable_005DCDCCD1Ev,src/main/Unk_main_vtable_005DCDCC.cpp,85a0f0dfd9a290d8
 0x003404B4,sub_003404B4,src/main/generated/tiny_002.cpp,6ee5c0fd01832643
 0x003405E4,sub_003405E4,src/main/generated/tiny_002.cpp,86051dca2b6685f6
 0x00340CB0,sub_00340CB0,src/main/generated/tiny_002.cpp,4ef43ce26e1b0a0e
@@ -7054,6 +7056,7 @@ where,symbol,source,key
 0x004C2940,sub_004C2940,src/main/unsorted/sub_004C2940.cpp,15ad224468950be9
 0x004C2954,sub_004C2954,src/main/unsorted/sub_004C2954.cpp,8a272d5cd415e00b
 0x004C2C10,sub_main_004C2C10,src/main/landlint/main_004C2C10.cpp,5827871a4e698e3d
+0x004C2C7C,sub_main_004C2C7C,src/main/unsorted/main_004C2C7C.cpp,e1f229b0174f096f
 0x004C41B0,sub_main_004C41B0,src/main/landlint/main_004C41B0.cpp,f1d9362f2fce526c
 0x004C41DC,sub_main_004C41DC,src/main/landlint/main_004C41DC.cpp,6939fb28ef7f9098
 0x004C4208,sub_main_004C4208,src/main/landlint/main_004C4208.cpp,285b1188c1a9eba3
@@ -16354,6 +16357,8 @@ DllKawaigari:0x0001DE80,_ZN6KgHost12SetFlag0PairEij,src/DllKawaigari/KgHost.cpp,
 DllKawaigari:0x0001DECC,_ZN6KgHost6SetPosEiiPK4Vec3,src/DllKawaigari/KgHost.cpp,3773bee00e1a42a8
 DllKawaigari:0x0001DF04,f_DllKawaigari_0001DF04,src/DllKawaigari/Slots2.cpp,0f94223fbc17bdbf
 DllKawaigari:0x0001DF7C,_ZN6KgHost8SetFlag0Eiij,src/DllKawaigari/KgHost.cpp,0062e80b2435e462
+DllKawaigari:0x0001EB30,f_DllKawaigari_0001EB30,src/DllKawaigari/unsorted/f_DllKawaigari_0001EB30.cpp,f638ba46b19af5e9
+DllKawaigari:0x0001EC4C,f_DllKawaigari_0001EC4C,src/DllKawaigari/unsorted/f_DllKawaigari_0001EC4C.cpp,eec95d6db0ea008a
 DllKawaigari:0x0001FA34,sub_DllKawaigari_0001FA34,src/DllKawaigari/autoport/DllKawaigari_0001FA34.cpp,560da318d7199afc
 DllKawaigari:0x0001FCB0,_ZN5Mtx338IdentityEv,src/DllKawaigari/Mtx33.cpp,4aea7a781d155199
 DllKawaigari:0x00020148,f_DllKawaigari_00020148,src/DllKawaigari/Stats.cpp,6dd73a526d4f9e44
