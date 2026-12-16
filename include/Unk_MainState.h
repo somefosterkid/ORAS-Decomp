@@ -10,7 +10,9 @@ struct Unk_MainState
 {
     s8 m_00;
     s8 m_01;
-    u8 m_02[14];
+    u8 m_02[0x2];
+    s32 m_04;
+    u8 m_08[0x8];
     Unk_MainStateSub *m_10;
 };
 
