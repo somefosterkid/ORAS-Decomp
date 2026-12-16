@@ -31,7 +31,7 @@ bool Unk_DllBattleMatch_IfaceChecked::Check_19A40(u32 a) {
 //! DllBattleMatch:0x000195EC _ZN31Unk_DllBattleMatch_IfaceChecked11Check_195ECEj
 bool Unk_DllBattleMatch_IfaceChecked::Check_195EC(u32 a) {
     Unk_DllBattleMatch_IfaceHost* d = static_cast<Unk_DllBattleMatch_IfaceHost*>(this);
-    if (d->m_04 && sub_00361324(d->m_checker, 0, d->m_param0) && sub_00361324(d->m_checker, 1, d->m_param1) && sub_004C86EC(a, 0x10, 0)) {
+    if (d->m_04 && sub_00361324(d->m_checker, 0, d->m_param0) && sub_00361324(d->m_checker, 1, d->m_param1) && sub_004C86EC((void *)a, 0x10, 0)) {
         d->m_04->vf2();
         return false;
     }
@@ -41,7 +41,7 @@ bool Unk_DllBattleMatch_IfaceChecked::Check_195EC(u32 a) {
 //! DllBattleMatch:0x00019A84 _ZN31Unk_DllBattleMatch_IfaceChecked11Check_19A84Ej
 bool Unk_DllBattleMatch_IfaceChecked::Check_19A84(u32 a) {
     Unk_DllBattleMatch_IfaceHost* d = static_cast<Unk_DllBattleMatch_IfaceHost*>(this);
-    if (d->m_04 && sub_00361324(d->m_checker, 0, d->m_param0) && sub_00361324(d->m_checker, 1, d->m_param1) && sub_004C86EC(a, 0x10, 0)) {
+    if (d->m_04 && sub_00361324(d->m_checker, 0, d->m_param0) && sub_00361324(d->m_checker, 1, d->m_param1) && sub_004C86EC((void *)a, 0x10, 0)) {
         d->m_04->vf2();
         return false;
     }
@@ -51,7 +51,7 @@ bool Unk_DllBattleMatch_IfaceChecked::Check_19A84(u32 a) {
 //! DllBattleMatch:0x00019C0C _ZN31Unk_DllBattleMatch_IfaceChecked11Check_19C0CEj
 bool Unk_DllBattleMatch_IfaceChecked::Check_19C0C(u32 a) {
     Unk_DllBattleMatch_IfaceHost* d = static_cast<Unk_DllBattleMatch_IfaceHost*>(this);
-    if (d->m_04 && sub_00361324(d->m_checker, 0, d->m_param0) && sub_00361324(d->m_checker, 1, d->m_param1) && sub_004C86EC(a, 0x10, 0)) {
+    if (d->m_04 && sub_00361324(d->m_checker, 0, d->m_param0) && sub_00361324(d->m_checker, 1, d->m_param1) && sub_004C86EC((void *)a, 0x10, 0)) {
         d->m_04->vf2();
         return false;
     }

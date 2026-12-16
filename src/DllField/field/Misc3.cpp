@@ -3,7 +3,7 @@
 
 // not matched (arg setup order / evaluation order): DllField:0x000AC400 f_DllField_000AC400
 bool Unk_DllField_CheckAC358::f_DllField_000AC400() {
-    return !m_28 || sub_00366D34(m_28, sub_0010E060(m_10->m_08->m_14));
+    return !m_28 || sub_00366D34(m_28, (void *)(sub_0010E060(m_10->m_08->m_14)));
 }
 
 //! DllField:0x000CD108 f_DllField_000CD108
