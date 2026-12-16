@@ -77,28 +77,17 @@ public:
     u8 m_unk38[0x90];
     Unk_DllBattle_Target *m_target;
 
-    bool StepC4D8(int *seq);
-    bool Step89D4(int *seq);
     bool Step92A8(int *seq);
     bool Step86E4(int *seq, const u32 *args);
     bool Step9B54(int *seq, const u32 *args);
     bool StepB050(int *seq, const u32 *args);
     bool Step7360(int *seq, const u32 *args);
-    bool Step8958(int *seq, const u32 *args);
     bool Step9ADC(int *seq, const u32 *args);
     bool StepF604(int *seq, const u32 *args);
-    bool CmdSlotSet6s(u32 unused, const u32 *args);
     bool CmdSlotRaise6(u32 unused, const u32 *args);
     bool Step7608(int *seq, const u32 *args);
     bool Step10344(int *seq, const u32 *args);
     bool CmdSlotClearFlags(u32 unused, const u32 *args);
-    bool CmdSlotAct(u32 unused, const u32 *args);
-    bool CmdSlotClear14(u32 unused, const u32 *args);
-    bool CmdSlotSet12(u32 unused, const u32 *args);
-    bool CmdSlotClear208(u32 unused, const u32 *args);
-    bool CmdSlotClear10Call(u32 unused, const u32 *args);
-    bool CmdSlotCall76190(u32 unused, const u32 *args);
-    bool CmdSlotSet14Clr12(u32 unused, const u32 *args);
 };
 
 #endif
