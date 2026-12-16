@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_0013A71C_Var0.h"
+#include "main/Unk_sub_00176598_Var0.h"
 #include "main/Unk_sub_00111E88_Arg0.h"
 #include "main/Unk_sub_0013A758_Arg0.h"
 #include "main/Unk_sub_0014D074_Arg0.h"
@@ -164,7 +166,7 @@ u32 sub_001478A4(u8 *, u32);
 extern "C" u8 data_006173B4[];
 u32 sub_0015E210(u8 *, u8 *, u32);
 u32 sub_00133150(u8 *);
-u32 sub_00139C4C();
+u8 *sub_00139C4C();
 u32 sub_0013E878(u8 *);
 u32 sub_0013E92C();
 u32 sub_0013E988();
@@ -234,7 +236,7 @@ u32 sub_0015EB50(u8 *);
 u32 sub_0015EBB0(u8 *, u32, u32);
 u32 sub_0016C414();
 u32 sub_001608C0(u8 *);
-u32 sub_00188828(u8 *);
+u8 *sub_00188828(u8 *);
 u32 sub_00172588(u32);
 extern "C" u8 data_005DA730[];
 u32 sub_00163EB4(u8 *, u32, u32);
@@ -282,7 +284,7 @@ u32 sub_00177E80(u32, u32, u32);
 extern "C" u8 data_0062B398[];
 u32 sub_00128E4C(u32, u32, u32);
 u32 sub_00176130(u32);
-u32 sub_001789EC();
+u8 *sub_001789EC();
 u32 sub_001003E0(u32);
 u32 sub_0016AC28(u32);
 u32 sub_0017849C(u32);
@@ -1687,11 +1689,11 @@ void sub_00138E18(u8 *a0)
 }
 
 //! 0x0013A71C sub_0013A71C
-u32 sub_0013A71C()
+u8 *sub_0013A71C()
 {
-    u32 v0 = sub_00139C4C();
-    *(u8 *)((u8 *)v0 + 75) = (u8)0;
-    return v0;
+    Unk_sub_0013A71C_Var0 *v0 = (Unk_sub_0013A71C_Var0 *)sub_00139C4C();
+    v0->m_4B = (u8)0;
+    return (u8 *)v0;
 }
 
 //! 0x0013A730 sub_0013A730
@@ -2280,14 +2282,14 @@ void sub_001608B8(u8 *a0)
 //! 0x00160C10 sub_00160C10
 u32 sub_00160C10()
 {
-    u32 v0 = sub_00188828(((u8 *)*(u32 *)(data_006124E0 + 356) + 264));
+    u8 *v0 = sub_00188828(((u8 *)*(u32 *)(data_006124E0 + 356) + 264));
     return *(u32 *)((u8 *)v0);
 }
 
 //! 0x00160C30 sub_00160C30
 u32 sub_00160C30()
 {
-    u32 v0 = sub_00188828(((u8 *)*(u32 *)(data_006124E0 + 356) + 172));
+    u8 *v0 = sub_00188828(((u8 *)*(u32 *)(data_006124E0 + 356) + 172));
     return *(u32 *)((u8 *)v0);
 }
 
@@ -2716,8 +2718,8 @@ u32 sub_0017657C(u8 *a0, u32 a1)
 //! 0x00176598 sub_00176598
 u32 sub_00176598()
 {
-    u32 v0 = sub_001789EC();
-    return *(u32 *)((u8 *)v0 + 12);
+    Unk_sub_00176598_Var0 *v0 = (Unk_sub_00176598_Var0 *)sub_001789EC();
+    return v0->m_C;
 }
 
 //! 0x001765F8 sub_001765F8
@@ -3296,7 +3298,7 @@ u32 sub_001CF360(u8 *a0)
     if (*(u32 *)((u8 *)*(u32 *)(a0 + 24) + 16) == 0) {
         return 0x271B;
     }
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)(a0 + 24) + 16)))((u32)a0);
+    u32 v0 = ((u32 (*)(u8 *))(*(u32 *)((u8 *)*(u32 *)(a0 + 24) + 16)))(a0);
     return v0;
 }
 

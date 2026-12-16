@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllUSPassage/Unk_f_DllUSPassage_00000364_Arg0.h"
 
 u32 f_DllUSPassage_00000184();
 u32 f_DllUSPassage_0000018C();
@@ -23,9 +24,9 @@ void f_DllUSPassage_00000348()
 }
 
 //! DllUSPassage:0x00000364 f_DllUSPassage_00000364
-bool f_DllUSPassage_00000364(u8 *a0)
+bool f_DllUSPassage_00000364(Unk_f_DllUSPassage_00000364_Arg0 *a0)
 {
-    return (*(u8 *)((u8 *)*(u32 *)(a0 + 24) + 29) == 0xB);
+    return (a0->m_18->m_1D == 0xB);
 }
 
 //! DllUSPassage:0x0000038C f_DllUSPassage_0000038C

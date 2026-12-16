@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllBattle/Unk_f_DllBattle_00012D50_Var0.h"
 #include "DllBattle/Unk_f_DllBattle_00041D34_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000D2238_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000D2238_Arg1.h"
@@ -26,7 +27,7 @@
 #include "DllBattle/Unk_f_DllBattle_000D1FC4_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000D339C_Arg0.h"
 
-u32 f_DllBattle_00000190();
+u8 *f_DllBattle_00000190();
 u32 f_DllBattle_000001D0(u32);
 u32 f_DllBattle_000001B8();
 u32 f_DllBattle_00000268(u32, u32, u32, u32);
@@ -35,7 +36,7 @@ u32 f_DllBattle_00075C4C(u32, u32, u32);
 u32 f_DllBattle_000004E0(u32);
 u32 f_DllBattle_000004E8(u32);
 u32 f_DllBattle_000004F0(u32);
-u32 f_DllBattle_00000540(u32);
+u8 *f_DllBattle_00000540(u32);
 u32 f_DllBattle_000004D8(u32);
 u32 f_DllBattle_00000500(u32, u32, u32);
 u32 f_DllBattle_00073F8C(u8 *, u8 *, u32);
@@ -305,11 +306,11 @@ void f_DllBattle_00012B9C(u8 *a0)
 }
 
 //! DllBattle:0x00012D50 f_DllBattle_00012D50
-u32 f_DllBattle_00012D50(Unk_f_DllBattle_00012D50_Arg0 *a0, u32 a1, u32 a2)
+u8 *f_DllBattle_00012D50(Unk_f_DllBattle_00012D50_Arg0 *a0, u32 a1, u32 a2)
 {
-    u32 v0 = f_DllBattle_00000540(a0->m_8);
-    *(u8 *)((u8 *)v0 + 183) = (u8)((*(u8 *)((u8 *)v0 + 183) & 0xFE) | a2);
-    return v0;
+    Unk_f_DllBattle_00012D50_Var0 *v0 = (Unk_f_DllBattle_00012D50_Var0 *)f_DllBattle_00000540(a0->m_8);
+    v0->m_B7 = (u8)((v0->m_B7 & 0xFE) | a2);
+    return (u8 *)v0;
 }
 
 //! DllBattle:0x00012E58 f_DllBattle_00012E58
@@ -1923,14 +1924,14 @@ u8 *f_DllBattle_000D0DD4(u32 a0, u32 a1)
     if (a1 != 0) {
         return 0;
     }
-    u32 v0 = f_DllBattle_00000190();
+    u8 *v0 = f_DllBattle_00000190();
     return (((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 28)) + 73728) + 2464);
 }
 
 //! DllBattle:0x000D0EC4 f_DllBattle_000D0EC4
 u8 *f_DllBattle_000D0EC4()
 {
-    u32 v0 = f_DllBattle_00000190();
+    u8 *v0 = f_DllBattle_00000190();
     return (((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 28)) + 73728) + 2464);
 }
 

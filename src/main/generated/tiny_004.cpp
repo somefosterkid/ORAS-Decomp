@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_00441E50_Var0.h"
 #include "main/Unk_sub_0045BB38_Arg0.h"
 #include "main/Unk_sub_0046142C_Arg0.h"
 #include "main/Unk_sub_004625C4_Arg0.h"
@@ -60,7 +61,7 @@ u32 sub_00200D8C();
 u32 sub_004425F8(u32);
 u32 sub_0043DE68(u32, u32, u32);
 u32 sub_00145334(u32, u32, u32);
-u32 sub_0014E380();
+u8 *sub_0014E380();
 u32 sub_00441E7C(u32, u32, u32, u32);
 extern "C" u8 data_00589120[];
 extern "C" u8 data_00589100[];
@@ -100,7 +101,7 @@ u32 sub_00139A34(u32);
 u32 sub_00459B78(u32, u32, u32, u32);
 u32 sub_00300CDC(u8 *, u32, u32);
 u32 sub_003016E0(u8 *, u32);
-u32 sub_0045B7DC(u32, u32, u32);
+u8 *sub_0045B7DC(u32, u32, u32);
 u32 sub_003B3750(u32, u8 *, u32);
 u32 sub_003016E0(u32, u32);
 u32 sub_003016E0();
@@ -139,8 +140,8 @@ u32 sub_00482FD8();
 extern "C" u8 data_005A573C[];
 u32 sub_00145334(u32, u32, u32, u32);
 u32 sub_00488108(u8 *);
-u32 sub_00395FB8(u8 *);
-u32 sub_0048AF80(u32);
+u8 *sub_00395FB8(u8 *);
+u8 *sub_0048AF80(u32);
 extern "C" u8 data_0063106C[];
 u32 sub_0010AC98(u32);
 u32 sub_0010AC98();
@@ -691,8 +692,8 @@ void sub_00441E4C()
 //! 0x00441E50 sub_00441E50
 void sub_00441E50(u32 a0, u32 a1)
 {
-    u32 v0 = sub_0014E380();
-    sub_00441E7C(*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 28) + 424), a0, (u32)0x2000, a1);
+    Unk_sub_00441E50_Var0 *v0 = (Unk_sub_00441E50_Var0 *)sub_0014E380();
+    sub_00441E7C(v0->m_1C->m_1A8, a0, (u32)0x2000, a1);
 }
 
 //! 0x00443310 sub_00443310
@@ -1107,7 +1108,7 @@ void sub_0045B7BC(u8 *a0, u32 a1)
 //! 0x0045B7CC sub_0045B7CC
 u16 sub_0045B7CC(u32 a0, u32 a1, u32 a2)
 {
-    u32 v0 = sub_0045B7DC(a0, a1, a2);
+    u8 *v0 = sub_0045B7DC(a0, a1, a2);
     return *(u16 *)((u8 *)v0);
 }
 
@@ -1270,7 +1271,7 @@ void sub_0045C020()
 //! 0x0045C024 sub_0045C024
 bool sub_0045C024()
 {
-    u32 v0 = sub_0014E380();
+    u8 *v0 = sub_0014E380();
     return (*(u32 *)(((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 28)) + 35840) + 312) == 0x64);
 }
 
@@ -3267,7 +3268,7 @@ void sub_004854D0()
 u8 *sub_004882EC(u8 *a0)
 {
     sub_00488108(a0);
-    u32 v1 = sub_00395FB8((a0 + 40));
+    u8 *v1 = sub_00395FB8((a0 + 40));
     return ((u8 *)v1 - 40);
 }
 

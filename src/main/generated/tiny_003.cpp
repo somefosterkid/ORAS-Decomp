@@ -1,6 +1,10 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_003FCC00_Var0.h"
+#include "main/Unk_sub_0041AC44_Var0.h"
+#include "main/Unk_sub_0041AC58_Var0.h"
+#include "main/Unk_sub_0041BBA0_Var0.h"
 #include "main/Unk_sub_003F755C_Arg0.h"
 #include "main/Unk_sub_003FF5C0_Arg0.h"
 #include "main/Unk_sub_003FC12C_Arg0.h"
@@ -150,13 +154,13 @@ u32 sub_0019C628(u8 *);
 u32 sub_0019C840(u8 *);
 u32 sub_003BD790(u8 *);
 u32 sub_003FBFE4(u8 *, u32);
-u32 sub_003FC27C(u32, u32);
+u8 *sub_003FC27C(u32, u32);
 u32 sub_003FD378(u32, bool);
 u32 sub_0015EBE0(u32, u32);
-u32 sub_0011FBB8(u32, u32);
+u8 *sub_0011FBB8(u32, u32);
 u32 sub_001E7214(u32, u32);
 u32 sub_0050630C(u8 *, u32);
-u32 sub_0048AF80(u32);
+u8 *sub_0048AF80(u32);
 u32 sub_00404F2C(u8 *);
 u32 sub_0040570C(u32, u32);
 u32 sub_00405DAC(u32, u32);
@@ -187,8 +191,8 @@ u32 sub_0041753C(u32, u32, u32);
 u32 sub_0014DFEC(u32);
 extern "C" u8 data_005F4F00[];
 extern "C" u8 data_0058B9E4[];
-u32 sub_0052B308(u32);
-u32 sub_00139C4C();
+u8 *sub_0052B308(u32);
+u8 *sub_00139C4C();
 extern "C" u8 data_0062F7DC[];
 u32 sub_0041C520();
 u32 sub_0041C8D8(u32);
@@ -2832,11 +2836,11 @@ void sub_003FC1D4()
 }
 
 //! 0x003FCC00 sub_003FCC00
-u32 sub_003FCC00(Unk_sub_003FCC00_Arg0 *a0, u32 a1, u16 a2)
+u8 *sub_003FCC00(Unk_sub_003FCC00_Arg0 *a0, u32 a1, u16 a2)
 {
-    u32 v0 = sub_003FC27C(a0->m_4, a1);
-    *(u16 *)((u8 *)v0 + 2) = a2;
-    return v0;
+    Unk_sub_003FCC00_Var0 *v0 = (Unk_sub_003FCC00_Var0 *)sub_003FC27C(a0->m_4, a1);
+    v0->m_2 = a2;
+    return (u8 *)v0;
 }
 
 //! 0x003FD368 sub_003FD368
@@ -2866,9 +2870,9 @@ u32 sub_003FE450(u8 *a0)
 }
 
 //! 0x003FE7A4 sub_003FE7A4
-u32 sub_003FE7A4(Unk_sub_003FE7A4_Arg0 *a0, u16 a1)
+u8 *sub_003FE7A4(Unk_sub_003FE7A4_Arg0 *a0, u16 a1)
 {
-    u32 v0 = sub_0011FBB8(a0->m_0, a0->m_4);
+    u8 *v0 = sub_0011FBB8(a0->m_0, a0->m_4);
     *(u16 *)((u8 *)v0) = a1;
     return v0;
 }
@@ -2951,7 +2955,7 @@ void sub_004028D8(u8 *a0, f32 f0)
 //! 0x0040292C sub_0040292C
 void sub_0040292C(Unk_sub_0040292C_Arg0 *a0)
 {
-    u32 v0 = sub_0048AF80((u32)0x1E);
+    u8 *v0 = sub_0048AF80((u32)0x1E);
     a0->m_4C = (u32)((u8 *)v0 + 30);
 }
 
@@ -3597,19 +3601,19 @@ void sub_00419CEC(u8 a0)
 }
 
 //! 0x0041AC44 sub_0041AC44
-u32 sub_0041AC44(u32 a0)
+u8 *sub_0041AC44(u32 a0)
 {
-    u32 v0 = sub_0052B308(a0);
-    *(u8 *)((u8 *)v0 + 78) = (u8)1;
-    return v0;
+    Unk_sub_0041AC44_Var0 *v0 = (Unk_sub_0041AC44_Var0 *)sub_0052B308(a0);
+    v0->m_4E = (u8)1;
+    return (u8 *)v0;
 }
 
 //! 0x0041AC58 sub_0041AC58
-u32 sub_0041AC58(u32 a0)
+u8 *sub_0041AC58(u32 a0)
 {
-    u32 v0 = sub_0052B308(a0);
-    *(u8 *)((u8 *)v0 + 77) = (u8)1;
-    return v0;
+    Unk_sub_0041AC58_Var0 *v0 = (Unk_sub_0041AC58_Var0 *)sub_0052B308(a0);
+    v0->m_4D = (u8)1;
+    return (u8 *)v0;
 }
 
 //! 0x0041AC74 sub_0041AC74
@@ -3641,11 +3645,11 @@ void sub_0041B6C0(Unk_sub_0041B6C0_Arg0 *a0)
 }
 
 //! 0x0041BBA0 sub_0041BBA0
-u32 sub_0041BBA0(u32 a0, u8 a1)
+u8 *sub_0041BBA0(u32 a0, u8 a1)
 {
-    u32 v0 = sub_00139C4C();
-    *(u8 *)((u8 *)v0 + 71) = a1;
-    return v0;
+    Unk_sub_0041BBA0_Var0 *v0 = (Unk_sub_0041BBA0_Var0 *)sub_00139C4C();
+    v0->m_47 = a1;
+    return (u8 *)v0;
 }
 
 //! 0x0041BD24 sub_0041BD24

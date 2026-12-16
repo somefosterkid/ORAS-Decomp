@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllField/Unk_f_DllField_0005BC30_Var1.h"
 #include "DllField/Unk_f_DllField_0005521C_Arg1.h"
 #include "DllField/Unk_f_DllField_000776D4_Arg0.h"
 #include "DllField/Unk_f_DllField_0007B018_Arg0.h"
@@ -116,7 +117,7 @@ u32 f_DllField_0007E2AC(u32, u32);
 u32 f_DllField_00002FA8(u32, u32);
 u32 f_DllField_0008786C(u32, u32, u32);
 u32 f_DllField_000030A0(u32);
-u32 f_DllField_000030B8(u32, u32, u32);
+u8 *f_DllField_000030B8(u32, u32, u32);
 u32 f_DllField_0007E1E0(u32);
 u32 f_DllField_000030C0(u32);
 u32 f_DllField_00000328(u32, u32, u32, u32);
@@ -1063,8 +1064,8 @@ u32 f_DllField_0005B79C()
 u8 f_DllField_0005BC30()
 {
     u32 v0 = f_DllField_00001048();
-    u32 v1 = f_DllField_000030B8(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 12) + 28) + 40), (u32)3, (u32)0);
-    return *(u8 *)((u8 *)v1 + 4);
+    Unk_f_DllField_0005BC30_Var1 *v1 = (Unk_f_DllField_0005BC30_Var1 *)f_DllField_000030B8(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 12) + 28) + 40), (u32)3, (u32)0);
+    return v1->m_4;
 }
 
 //! DllField:0x0005BCA0 f_DllField_0005BCA0

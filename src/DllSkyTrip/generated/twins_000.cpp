@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-u32 f_DllSkyTrip_00000810(u8 *);
+u8 *f_DllSkyTrip_00000810(u8 *);
 
 //! DllSkyTrip:0x0000B8DC f_DllSkyTrip_0000B8DC
 u8 *f_DllSkyTrip_0000B8DC(u8 *a0)
 {
-    u32 v0 = f_DllSkyTrip_00000810((a0 + 8));
+    u8 *v0 = f_DllSkyTrip_00000810((a0 + 8));
     return ((u8 *)v0 - 8);
 }
 

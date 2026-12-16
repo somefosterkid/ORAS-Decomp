@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllGift/Unk_f_DllGift_00006030_Var0.h"
+#include "DllGift/Unk_f_DllGift_000097D8_Var0.h"
 #include "DllGift/Unk_f_DllGift_00002BA8_Arg0.h"
 #include "DllGift/Unk_f_DllGift_00002BCC_Arg0.h"
 #include "DllGift/Unk_f_DllGift_000036FC_Arg0.h"
@@ -23,7 +25,7 @@ u32 f_DllGift_00004DB0(u8 *, u32);
 u32 f_DllGift_00004538(u8 *);
 u32 f_DllGift_00000520(bool);
 u32 f_DllGift_00000528(bool);
-u32 f_DllGift_000006E0();
+u8 *f_DllGift_000006E0();
 
 //! DllGift:0x00000B00 f_DllGift_00000B00
 void f_DllGift_00000B00()
@@ -193,11 +195,11 @@ void f_DllGift_0000602C()
 }
 
 //! DllGift:0x00006030 f_DllGift_00006030
-u32 f_DllGift_00006030(u32 a0, u32 a1)
+u8 *f_DllGift_00006030(u32 a0, u32 a1)
 {
-    u32 v0 = f_DllGift_000006E0();
-    *(u32 *)((u8 *)v0 + 40) = a1;
-    return v0;
+    Unk_f_DllGift_00006030_Var0 *v0 = (Unk_f_DllGift_00006030_Var0 *)f_DllGift_000006E0();
+    v0->m_28 = a1;
+    return (u8 *)v0;
 }
 
 //! DllGift:0x000097A0 f_DllGift_000097A0
@@ -220,10 +222,10 @@ void f_DllGift_000097C4(Unk_f_DllGift_000097C4_Arg0 *a0)
 }
 
 //! DllGift:0x000097D8 f_DllGift_000097D8
-u32 f_DllGift_000097D8(u32 a0, u32 a1)
+u8 *f_DllGift_000097D8(u32 a0, u32 a1)
 {
-    u32 v0 = f_DllGift_000006E0();
-    *(u32 *)((u8 *)v0 + 40) = a1;
-    return v0;
+    Unk_f_DllGift_000097D8_Var0 *v0 = (Unk_f_DllGift_000097D8_Var0 *)f_DllGift_000006E0();
+    v0->m_28 = a1;
+    return (u8 *)v0;
 }
 
