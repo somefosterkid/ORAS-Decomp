@@ -90,7 +90,7 @@ DllTestKawada	1	1	44	0	0	0	0
 DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
-DllTitle	144	144	4708	0	0	0	0
+DllTitle	145	145	4716	0	0	0	0
 DllTownmap	95	95	2588	0	0	0	0
 DllTradeDemo	12	12	536	0	0	0	0
 DllTradelist	43	43	1228	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	45	45	1844	0	0	0	0
 DllWazaOmoidashi	46	46	1356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9181	9157	279536	0	24	0	0
+code.bin	9184	9160	279608	0	24	0	0
