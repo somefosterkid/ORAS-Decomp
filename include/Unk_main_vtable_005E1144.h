@@ -6,7 +6,7 @@
 #include "proto/sub_0011F074.h"
 #include "main/Unk_main_vtable_005E0FD0.h"
 
-u32 sub_004C7224(u32 a, void *b);
+u32 sub_004C7224(void *a, void *b);
 u32 sub_00133218(u32 a, u32 b);
 
 // HeroIcon (RTTI), derived from PlayerIcon (Unk_main_vtable_005E0FD0, fields +0x4..+0x17)
