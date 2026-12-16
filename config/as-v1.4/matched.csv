@@ -4032,6 +4032,7 @@ where,symbol,source,key
 0x00390274,sub_00390274,src/main/generated/tiny_002.cpp,74cb4a95c55aa0dd
 0x00390278,sub_main_00390278,src/main/m2c/main_0038FFEC.cpp,59fa195064ecb6f7
 0x003902C0,sub_003902C0,src/main/generated/tiny_002.cpp,2ba50f869ee0fa56
+0x003903D4,sub_003903D4,src/main/ListenerSetFlags.cpp,9f34865c2f54c233
 0x00391028,sub_00391028,src/main/generated/tiny_002.cpp,326a09569dabaca2
 0x0039122C,_ZN21Unk_main_cls_0039122C14SetEntryField8Eij,src/main/Unk_main_cls_0039122C.cpp,07b2c7ec74640a02
 0x00391254,_ZN21Unk_main_cls_0039125411FreeEntriesEv,src/main/fpreg/Unk_main_cls_00391254.cpp,f9d2c7cb5c81ce9a
