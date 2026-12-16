@@ -7,10 +7,10 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSPassage_vtable_00003520_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(u32 a1);
+    virtual void vf4();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -57,22 +57,22 @@ struct Unk_DllUSPassage_vtable_00003520_Poly {
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
-    virtual void vf51(u32 a1, u32 a2);
-    virtual void vf52(u32 a1, u32 a2);
-    virtual void vf53(u32 a1, u32 a2);
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();
-    virtual void vf57(u32 a1, u32 a2);
-    virtual void vf58(u32 a1, u32 a2);
+    virtual void vf57();
+    virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(u32 a1, u32 a2);
+    virtual void vf61();
     virtual void vf62();
     virtual void vf63();
-    virtual void vf64(u32 a1, u32 a2, u32 a3);
+    virtual void vf64();
     virtual void vf65();
-    virtual void vf66(u32 a1, u32 a2, u32 a3);
+    virtual void vf66();
 };
 
 // module DllUSPassage; vtable of 14 slots

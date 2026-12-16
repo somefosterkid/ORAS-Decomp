@@ -6,19 +6,17 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSkyTrip_vtable_0000DF70_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllSkyTrip_vtable_0000DF70_Poly();
 };
 
 // module DllSkyTrip; vtable of 2 slots
 class Unk_DllSkyTrip_vtable_0000DF70 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSkyTrip_vtable_0000DF70();  // slots 0 (D1) and 1 (D0)
     u8 unk_4[0x10];
     Unk_DllSkyTrip_vtable_0000DF70_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DF70_Poly *m_18;  // +0x18, 2 fn, slots called 0x4
-    u8 unk_1C[0xc];
+    Unk_DllSkyTrip_vtable_0000DF70_Poly *m_1c[3];  // +0x1C
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn
 };

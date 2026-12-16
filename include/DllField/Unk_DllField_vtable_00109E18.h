@@ -5,6 +5,31 @@
 #include "types.h"
 
 
+// objects the step state keeps; only their destructor slot (+4) is called
+struct Unk_DllField_vtable_00109E18_Obj {
+    virtual ~Unk_DllField_vtable_00109E18_Obj();
+};
+
+// the per-step state (offsets only)
+struct Unk_DllField_vtable_00109E18_State {
+    u8 unk_0[0x4];
+    Unk_DllField_vtable_00109E18_Obj** m_4;  // +0x4, array allocated with new[]
+    Unk_DllField_vtable_00109E18_Obj* m_8;   // +0x8
+    u16 m_c;                                 // +0xc, step counter
+};
+
+struct Unk_DllField_vtable_00109E18_Env {
+    u8 unk_0[0x34];
+    void* m_34;  // +0x34
+};
+
+struct Unk_DllField_vtable_00109E18_Ctx {
+    u8 unk_0[0x14];
+    Unk_DllField_vtable_00109E18_Env* m_14;  // +0x14
+};
+
+extern "C" void sub_DllField_003917D0(void* a0, Unk_DllField_vtable_00109E18_Obj* a1);
+
 // module DllField; vtable of 16 slots
 class Unk_DllField_vtable_00109E18 {
 public:
@@ -14,11 +39,11 @@ public:
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
+    virtual u32 vf6(Unk_DllField_vtable_00109E18_State* a1, Unk_DllField_vtable_00109E18_Ctx* a2);  // slot 6: one step, 1 when done
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
+    virtual u32 vf10();  // slot 10: number of entries
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13

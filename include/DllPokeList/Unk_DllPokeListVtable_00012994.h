@@ -8,7 +8,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPokeListVtable_00012994_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
 };
 
 // primary base (vptr at +0); the secondary bases Unk_main_vtable_005DD480 (+0xc) and Unk_main_vtable_005DD470 (+0x20) follow

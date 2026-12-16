@@ -9,10 +9,10 @@ class Unk_DllContestResultVtable_00004530;
 
 struct Unk_DllContestResultVtable_00004510_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
-    virtual void vf2(u32 a1);
-    virtual void vf3(u32 a1);
-    virtual void vf4(u32 a1);
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -21,7 +21,7 @@ struct Unk_DllContestResultVtable_00004510_Poly {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13(u32 a1);
+    virtual void vf13();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -109,7 +109,7 @@ struct Unk_DllContestResultVtable_00004510_Poly {
     virtual void vf98();
     virtual void vf99();
     virtual void vf100();
-    virtual void vf101(u32 a1);
+    virtual void vf101();
 };
 
 // module DllContestResult; vtable of 6 slots
