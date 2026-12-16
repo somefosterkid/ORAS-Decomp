@@ -7741,6 +7741,7 @@ where,symbol,source,key
 0x004F91A4,sub_004F91A4,src/main/unsorted/sub_004F91A4.cpp,4b62c09776e69f41
 0x004FA34C,sub_004FA34C,src/main/unsorted/sub_004FA34C.cpp,e946fba5f2caff28
 0x004FA364,sub_004FA364,src/main/unsorted/sub_004FA364.cpp,1840ed370872c98a
+0x004FA3DC,sub_main_004FA3DC,src/main/autoport/main_004FA3DC.cpp,cdb5b5d7971ed13e
 0x004FAF98,sub_004FAF98,src/main/unsorted/sub_004FAF98.cpp,c0d36f55eb162920
 0x004FAFAC,sub_004FAFAC,src/main/unsorted/sub_004FAFAC.cpp,402e67c85ff947b5
 0x004FAFC0,sub_004FAFC0,src/main/unsorted/sub_004FAFC0.cpp,e6d54910ae24043e
