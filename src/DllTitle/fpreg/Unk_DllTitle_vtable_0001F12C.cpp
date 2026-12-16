@@ -3,10 +3,10 @@
 // the vtable is loaded before the push (d0early); tools/g6/fpdtors.py
 
 #include "Unk_DllTitle_vtable_0001F12C.h"
+#include "proto/f_DllTitle_000124E0.h"
+#include "proto/f_DllTitle_0001248C.h"
 #include "Unk_DllTitle_vtable_0001F184.h"
 
-void f_DllTitle_000124E0(void *);
-void f_DllTitle_0001248C(void *);
 
 //! DllTitle:0x00015B1C 28Unk_DllTitle_vtable_0001F12CD1Ev
 //! DllTitle:0x00015AF4 28Unk_DllTitle_vtable_0001F12CD0Ev

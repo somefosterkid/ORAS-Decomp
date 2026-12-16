@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/sub_0039DE78.h"
 
 
-u32 sub_0039DE78(u32, u32, u32, u32, u32, u32);
 u32 f_DllKawaigari_000234EC(u32);
 u32 f_DllKawaigari_000029F8();
 u32 f_DllKawaigari_00011548(u32, u32, u32, u32, u32);

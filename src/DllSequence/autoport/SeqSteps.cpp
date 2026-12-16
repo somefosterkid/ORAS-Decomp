@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/sub_DllSequence_00000A68.h"
 #include "proto/sub_DllSequence_0000A85C.h"
 #include "DllSequence/SeqStep.h"
 
-extern "C" void sub_DllSequence_00000A68(u32 v);
 extern "C" void sub_DllSequence_00000A70();
 extern "C" void sub_DllSequence_00000A78(u32 v);
 

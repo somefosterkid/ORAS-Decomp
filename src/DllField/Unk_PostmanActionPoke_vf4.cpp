@@ -1,16 +1,16 @@
 #include "DllField/Unk_DllField_vtable_0010A6D8.h"
+#include "proto/sub_004E8E80.h"
+#include "proto/sub_004E8DC8.h"
+#include "proto/sub_0046F8A0.h"
+#include "proto/sub_00467B5C.h"
+#include "proto/sub_0046713C.h"
+#include "proto/sub_0045FB7C.h"
 #include "proto/sub_003B6754.h"
 #include "proto/sub_003B35CC.h"
 #include "proto/sub_0010D53C.h"
 #include "DllField/Unk_PostmanPoke.h"
 #include "Unk_ActorState.h"
 
-Unk_PostmanOwner* sub_004E8DC8(u32 a, u32 b);
-Unk_PostmanPokeData* sub_004E8E80(u32 a, u32 b);
-Unk_PostmanPokeObj* sub_0045FB7C(Unk_PostmanPokeData* d, u32 a, u32 b);
-void sub_0046F8A0(Unk_PostmanPokeObj* o, u32 a, u32 y, u32 m, u32 d);
-void sub_0046713C(void* w, Unk_PostmanPokeObj* o);
-void sub_00467B5C(void* w, u32 id);
 
 //! DllField:0x00095FE4 Unk_DllField_vtable_0010A6D8::vf4
 void Unk_DllField_vtable_0010A6D8::vf4() {

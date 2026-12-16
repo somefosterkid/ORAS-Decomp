@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllWazaOboe_000008B0.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllWazaOboe_000008B0(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 struct Unk_DllWazaOboe_vtable_00007AE0 {

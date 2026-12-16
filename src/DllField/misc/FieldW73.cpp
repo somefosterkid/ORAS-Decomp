@@ -1,4 +1,5 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_00482998.h"
 #include "proto/sub_00139DA4.h"
 #include "proto/sub_004028D0.h"
 #include "proto/sub_0034AF0C.h"
@@ -89,7 +90,6 @@ void f_DllField_00087E7C(FieldHostA* h, const FieldTriple* t)
     f_DllField_0008EEE0(h, &r, 0);
 }
 
-void sub_00482998(void* p, int v);
 void sub_00393494(void* p, f32 v);
 void sub_004CBC0C(void* p);
 void sub_00393494(void* p);

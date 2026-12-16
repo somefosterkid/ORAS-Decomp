@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllTrainerCase_00000188(void *a0, s32 a1, s32 a2);
+#include "proto/sub_DllTrainerCase_00000188.h"
 
 #endif

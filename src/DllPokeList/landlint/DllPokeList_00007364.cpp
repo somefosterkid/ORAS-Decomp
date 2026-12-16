@@ -1,13 +1,13 @@
 //@flags: fpreg
 //! DllPokeList:0x00007364 sub_DllPokeList_00007364
 #include "types.h"
+#include "proto/sub_DllPokeList_000001A4.h"
 #include "proto/sub_DllPokeList_000002BC.h"
 #include "DllPokeList/Unk_PokeListSel.h"
 #include "DllPokeList/sub_DllPokeList_00000264.h"
 
 extern "C" void* f_DllPokeList_00009A60(Unk_PokeListSel* sel, u32 idx);
 extern "C" s32 sub_DllPokeList_0000028C(void* p);
-extern "C" s32 sub_DllPokeList_000001A4(void* p, u32 a);
 extern "C" void sub_DllPokeList_000002A4(void* p, s32 a, u32 b);
 extern Unk_PokeListRec data_DllPokeList_000116E8[];
 

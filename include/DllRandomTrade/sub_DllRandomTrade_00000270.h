@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllRandomTrade_00000270(s32 a0, u32 a1, s32 a2);
+#include "proto/sub_DllRandomTrade_00000270.h"
 
 #endif

@@ -1,4 +1,7 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_00483034.h"
+#include "proto/sub_00463F28.h"
+#include "proto/sub_0044E2D0.h"
 #include "proto/f_DllField_00094DF0.h"
 #include "proto/sub_DllField_0006D1EC.h"
 #include "DllField/FieldCmdsB.h"
@@ -6,7 +9,6 @@
 Unk_Sub14E380* sub_0014E380();
 
 void sub_00484018(void* o, u32 a);
-void sub_00483034(void* o, void* a, void* b);
 FieldCmdsBSvc* sub_0012BCA4(u32 a);
 void sub_0039C45C(void* o, u32 a);
 FieldCmdsBRes* f_DllField_0008C078(Unk_F57Mgr48* m);
@@ -14,11 +16,9 @@ FieldCmdsBEnt* f_DllField_00080314(void* o, u32 id, u32* out, u32 z);
 void f_DllField_0008DC1C(void* o, u32 v);
 bool f_DllField_0008786C(void* r, u32 id, void* v);
 void f_DllField_00090648(void* r, u32 id, void* v);
-void sub_00463F28(void* o, u32 v);
 void sub_0034824C(FieldCmdsBEnt244* e);
 void f_DllField_0009203C(void* o, u32 v);
 void sub_0014EA9C(u32 a, u32 b, u32 c);
-void sub_0044E2D0(void* o, u32 a, f32 f);
 u32 sub_004A7114(void* o, u32 a, u32 b);
 void sub_0046542C(void* o);
 void sub_00465318(void* o, void* p);

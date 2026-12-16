@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllSangoStaffroll_000006A0.h"
 #include "DllSangoStaffroll/Unk_DllSangoStaffroll_vtable_000066AC.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllSangoStaffroll_000006A0(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 

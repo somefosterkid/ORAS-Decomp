@@ -1,10 +1,10 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_0044E2D0.h"
 #include "DllField/FieldScriptArgs.h"
 #include "DllField/FieldCmdsC.h"
 
 
 
-extern void sub_0044E2D0(void* o, u32 a, f32 f);
 extern Unk_F36Sys* sub_0014E380();
 extern u32 sub_0012BCA4(u32 a);
 extern u32 sub_004A7114(void* o, u32 a, u32 b);

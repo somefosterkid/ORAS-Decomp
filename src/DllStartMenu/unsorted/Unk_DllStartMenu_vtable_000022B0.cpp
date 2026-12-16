@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllStartMenu_00000478.h"
 #include "DllStartMenu/Unk_DllStartMenu_vtable_000022B0.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllStartMenu_00000478(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 

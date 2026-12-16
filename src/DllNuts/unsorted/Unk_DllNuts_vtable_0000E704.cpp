@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllNuts_00000700.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllNuts_00000700(void* allocation);
 
 // the base: its destructor frees the allocation at +0x14
 struct Unk_DllNuts_vtable_0000E740 {

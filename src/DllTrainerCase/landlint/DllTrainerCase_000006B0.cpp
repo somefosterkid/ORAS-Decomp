@@ -1,5 +1,6 @@
 //! DllTrainerCase:0x000006B0 sub_DllTrainerCase_000006B0
 #include "types.h"
+#include "proto/sub_DllTrainerCase_0000258C.h"
 #include "DllTrainerCase/sub_DllTrainerCase_00000180.h"
 #include "DllTrainerCase/sub_DllTrainerCase_00000188.h"
 #include "DllTrainerCase/sub_DllTrainerCase_00000190.h"
@@ -15,7 +16,6 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_DllTrainerCase_0000258C(void *a0, s32 a1);
 
 
 

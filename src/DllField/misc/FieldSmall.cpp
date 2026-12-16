@@ -1,4 +1,9 @@
 #include "DllField/FieldSmall.h"
+#include "proto/sub_004EA6EC.h"
+#include "proto/sub_0047CDB8.h"
+#include "proto/sub_00463F28.h"
+#include "proto/sub_0045170C.h"
+#include "proto/sub_004509F4.h"
 #include "proto/sub_DllField_00000330.h"
 #include "proto/sub_0011F074.h"
 
@@ -150,8 +155,6 @@ u32 f_DllField_0005C918(FieldScriptCtx* ctx, const u32* args)
 extern void sub_003D6818(FieldMgrB* a, u32 b, u32 c);
 extern void sub_00400294(FieldGameSys* g);
 extern u32 sub_003B7150(u16 v);
-extern void sub_004509F4(FieldWorld* w, u32 a, u32 b);
-extern u32 sub_004EA6EC(FieldPartC* p, u32 a, u32 b);
 extern u32 sub_003CC834(u16 v);
 extern void f_DllUSAreaFriendShip_00001128(void* p, u32 a, u32 b, u32 c);
 
@@ -275,7 +278,6 @@ u32 f_DllField_00059614(FieldScriptCtx* ctx, const u32* args)
     return 0;
 }
 
-extern void sub_00463F28(FieldPartC* p, u32 v);
 extern u8* sub_0045BD74(FieldPartD* p, u32 n);
 extern void sub_004518D4(FieldWorld* w, u32 a, u32 b);
 extern void f_DllUSPokecen_00000800(void* p, u32 v);
@@ -359,7 +361,6 @@ u32 f_DllField_0005AF80(FieldScriptCtx* ctx, const u32* args)
 
 extern void sub_00451B58(FieldWorld* w, u32 a, u32 b, u32 c);
 extern void sub_0045183C(FieldWorld* w, u32 a, u32 b);
-extern u32 sub_0047CDB8(void* p);
 extern u32 sub_004EA060(FieldPartE* p);
 extern u32 sub_004D855C(void* p, u32 v);
 extern u32 f_DllField_00097FAC(void* p);
@@ -420,7 +421,6 @@ u32 f_DllField_0005BBE8(FieldScriptCtx* ctx, const u32* args)
 extern void sub_003CCC84(void* p, u32 v, u32 f);
 extern void sub_003CCC8C(void* p, u32 v, u32 f);
 extern void sub_003CCC88(void* p, u32 v);
-extern void sub_0045170C(FieldWorld* w, u32 a, FieldPartF* p);
 extern void sub_00450EF8(FieldWorld* w, u32 a, FieldPartG* p, u32 b);
 
 //! DllField:0x00060104 f_DllField_00060104
