@@ -5153,6 +5153,7 @@ where,symbol,source,key
 0x00439700,_ZN6netapp12p2p_matching23DeleteConnectionManagerEPv,src/main/netapp/P2PConnectionManager.cpp,66ef0610d01a624a
 0x00439710,sub_00439710,src/main/netapp/P2PConnectionManagerDtor.cpp,2b54d615566e72c7
 0x00439AD8,sub_00439AD8,src/main/Vf3Fwd439.cpp,83348be9761095f1
+0x00439BE0,sub_main_00439BE0,src/main/autoport/main_00439BE0.cpp,9f9e22bf7fa646c1
 0x0043A10C,Unk_main_vtable_005E02A4::~Unk_main_vtable_005E02A4@D1,src/main/Unk_main_vtable_005E02A4.cpp,68c97b21f3b7d38e
 0x0043A460,24Unk_main_vtable_005E02E8D0Ev,src/main/fpreg/Unk_main_vtable_005E02E8.cpp,65b23da8da4397f2
 0x0043A4A0,_ZN24Unk_main_vtable_005E02E8D1Ev,src/main/fpreg/Unk_main_vtable_005E02E8.cpp,45a42c72d66cefa0
@@ -13338,6 +13339,7 @@ DllField:0x000DB288,f_DllField_000DB288,src/DllField/generated/tiny_001.cpp,f560
 DllField:0x000DB28C,f_DllField_000DB28C,src/DllField/generated/tiny_001.cpp,d9d4890a97806c91
 DllField:0x000DB290,f_DllField_000DB290,src/DllField/generated/tiny_001.cpp,9d31f004959ebd81
 DllField:0x000DB294,f_DllField_000DB294,src/DllField/unsorted/f_DllField_000DB294.cpp,76f4a00bad33630d
+DllField:0x000DB29C,sub_DllField_000DB29C,src/DllField/autoport/DllField_000DB29C.cpp,bc929a694c2a7431
 DllField:0x000DB2E8,f_DllField_000DB2E8,src/DllField/unsorted/f_DllField_000DB2E8.cpp,7829a1a9606a6558
 DllField:0x000DB2F4,f_DllField_000DB2F4,src/DllField/generated/tiny_001.cpp,bba43e52c9298e8b
 DllField:0x000DB2F8,f_DllField_000DB2F8,src/DllField/generated/tiny_001.cpp,a3d8861b206f9a31
