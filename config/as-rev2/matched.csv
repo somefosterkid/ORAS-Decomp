@@ -220,6 +220,7 @@ where,symbol,source,key
 0x0012A1D8,sub_0012A1D8,src/main/generated/tiny_000.cpp,1455fd9fd51db26f
 0x0012A5AC,sub_0012A5AC,src/main/generated/tiny_000.cpp,ff468efd952941dd
 0x0012B2A0,sub_0012B2A0,src/main/generated/tiny_000.cpp,a2ad2bb2a71c4833
+0x0012B7B4,Unk_main_vtable_005DE3BC::~Unk_main_vtable_005DE3BC@D1,src/main/unsorted/Unk_main_vtable_005DE3BC.cpp,41dc5f69e8265a39
 0x0012BA8C,sub_0012BA8C,src/main/unsorted/sub_0012BA8C.cpp,59def2cae75a28bf
 0x0012BA9C,sub_0012BA9C,src/main/unsorted/sub_0012BA9C.cpp,2150d0316d0efce2
 0x0012BAAC,sub_0012BAAC,src/main/unsorted/sub_0012BAAC.cpp,c1250f21390e75f3
