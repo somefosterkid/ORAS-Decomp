@@ -48,6 +48,11 @@ struct Unk_DllBattle_FxSlot {
     u8 m_d8;
 };
 
+struct Unk_DllBattle_FxFlags {
+    u8 m_pad0[0x61];
+    u8 m_61;
+};
+
 struct Unk_DllBattle_FxObj {
     u8 m_pad0[0xc8];
     void* m_c8;
@@ -59,13 +64,14 @@ struct Unk_DllBattle_FxObj {
     void* m_194;
     u8 m_pad198[0x1ec - 0x198];
     void* m_1ec;
-    u8 m_pad1f0[0x261 - 0x1f0];
-    u8 m_261;
+    u8 m_pad1f0[0x200 - 0x1f0];
+    Unk_DllBattle_FxFlags m_200;
     u8 m_pad262[0x2b0 - 0x262];
     Unk_DllBattle_FxTarget* m_2b0;
     u8 m_pad2b4[0x2d8 - 0x2b4];
     s32 m_2d8[10];
-    u32* m_300[20];
+    Unk_DllBattle_FxEntity** m_300[10];
+    u8 m_pad328[0x28];
     u32* m_350[50];
     Unk_DllBattle_FxLink* m_418[13];
     Unk_DllBattle_FxEntity** m_44c[5];
@@ -122,7 +128,7 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf31();
     virtual void vf32();
     virtual void vf33();
-    virtual void vf34();
+    virtual void vf34(bool a);
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
@@ -155,8 +161,11 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf64();
     virtual void vf65();
     virtual void vf66();
-    virtual void vf67();
+    virtual void vf67(float f);
     virtual void vf68(bool a, u32 b);
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71(bool a);
 };
 Unk_DllBattle_FxEntity* f_DllBattle_00074614(Unk_DllBattle_FxObj* o, u32 id);
 void f_DllBattle_0005D04C(void* host, Unk_DllBattle_FxEntity* e, const float* pos, float* v, s32 range);
@@ -175,6 +184,8 @@ struct Unk_DllBattle_ArgReader {
     void argLink(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
     void argFxFlag(Unk_DllBattle_FxObj* o);
     void argAddPos(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argFxFloat(Unk_DllBattle_FxObj* o);
+    void argFxFlag2(Unk_DllBattle_FxObj* o);
 };
 
 #endif
