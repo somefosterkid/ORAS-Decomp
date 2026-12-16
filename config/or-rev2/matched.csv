@@ -1141,6 +1141,7 @@ where,symbol,source,key
 0x001F6628,sub_001F6628,src/main/unsorted/sub_001F6628.cpp,f52f52ed14e9d30c
 0x001F6630,sub_001F6630,src/main/ScopedRefCalls.cpp,3a42d379b29f741c
 0x001F6650,sub_001F6650,src/main/ScopedRefCalls.cpp,9268b46a41de61e7
+0x001F6670,sub_main_001F6670,src/main/autoport/main_001F6670.cpp,78d4d8cad16b8211
 0x001F66B4,sub_001F66B4,src/main/generated/tiny_000.cpp,3f348e6ef7aaa479
 0x001F6730,sub_main_001F6730,src/main/autoport/main_001F6730.cpp,55c6de4018c08ad4
 0x001F6F00,sub_001F6F00,src/main/unsorted/sub_001F6F00.cpp,d40f0c130a4c5518
