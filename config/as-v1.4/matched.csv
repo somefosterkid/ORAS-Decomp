@@ -5940,6 +5940,7 @@ where,symbol,source,key
 0x0046E4AC,sub_main_0046E4AC,src/main/m2c/main_0046E2A8.cpp,8522a411bce6da7c
 0x0046E6AC,sub_main_0046E6AC,src/main/m2c/main_0046E4A8.cpp,e7db5e746677da08
 0x0046E6DC,sub_main_0046E6DC,src/main/m2c/main_0046E4D8.cpp,553f214db9dd772b
+0x0046E724,sub_main_0046E724,src/main/autoport/main_0046E724.cpp,0eb2ea0a214b4037
 0x0046EF94,sub_0046EF94,src/main/generated/tiny_004.cpp,432b569f5d8fedc5
 0x0046FCA0,sub_main_0046FCA0,src/main/landlint/main_0046FCA0.cpp,d8a864cc348dceaa
 0x0046FCEC,sub_0046FCEC,src/main/generated/tiny_004.cpp,2570a5c251264ebd
