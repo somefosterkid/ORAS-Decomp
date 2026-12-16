@@ -1,2 +1,5 @@
 module,start
+code.bin,0015E474
 code.bin,00303304
+code.bin,0033CA74
+code.bin,0042CB30
