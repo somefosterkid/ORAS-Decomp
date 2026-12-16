@@ -11,8 +11,6 @@ where	symbol	source	status	diffs	opens	size
 0x0015E4AC	_ZN2nn3nex13IntrusiveList5InitAEv	src/main/nn/nex/NexUtil.cpp	differ	7	0	24
 0x001D0288	sub_001D0288	src/main/unsorted/sub_001D0288.cpp	differ	1	0	12
 0x001E70A8	sub_001E70A8	src/main/unsorted/sub_001E70A8.cpp	differ	2	0	8
-0x001E728C	Unk_main_vtable_005D4784::vf1	src/main/unsorted/Unk_main_vtable_005D4784.cpp	error	0	0	0
-0x001E72CC	Unk_main_vtable_005D4784::vf0	src/main/unsorted/Unk_main_vtable_005D4784.cpp	error	0	0	0
 0x00302510	sub_00302510	src/main/generated/tiny_002.cpp	differ	1	0	4
 0x00302EB8	sub_00302EB8	src/main/generated/tiny_002.cpp	differ	1	0	4
 0x00302EBC	sub_00302EBC	src/main/generated/tiny_002.cpp	differ	1	0	4
