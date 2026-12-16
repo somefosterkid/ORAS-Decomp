@@ -2464,6 +2464,7 @@ where,symbol,source,key
 0x002C7A74,sub_002C7A74,src/main/generated/tiny_002.cpp,c340f10c50f54fef
 0x002C7D34,sub_002C7D34,src/main/unsorted/sub_002C7D34.cpp,bdabdb39d4f0f9ef
 0x002C7D44,sub_002C7D44,src/main/generated/tiny_002.cpp,9c24ba798561c385
+0x002C8A3C,sub_main_002C8A3C,src/main/autoport/main_002C8A3C.cpp,9e4ab8388b60ed18
 0x002C8A60,sub_002C8A60,src/main/generated/tiny_002.cpp,2db1ee2a1ee39025
 0x002C8A64,sub_002C8A64,src/main/generated/fwd_002C8A64.cpp,57abd983abc9a67b
 0x002C8A68,sub_002C8A68,src/main/FwdCallees.cpp,c1f8f9a5174529f0
