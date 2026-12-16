@@ -13,6 +13,14 @@ struct Unk_DllPoke3SelectVtable_00007A4C_Poly {
     virtual void vf1();
 };
 
+// element of the +0x80 array (0x3c bytes); its destructor is empty (DllPoke3Select:00000664)
+struct Unk_DllPoke3SelectItem {
+    ~Unk_DllPoke3SelectItem();
+    u8 unk_0[0x30];
+    u8 m_30;
+    u8 unk_31[0xb];
+};
+
 class Unk_DllPoke3SelectVtable_00007A4C {
 public:
     Unk_DllPoke3SelectVtable_00007A4C();  // constructor, DllPoke3Select:00002130
@@ -27,13 +35,7 @@ public:
     u8 unk_70[0x8];
     Unk_DllPoke3SelectVtable_00007A4C_Poly *m_78;  // +0x78, 2 fn, slots called: 0x0,0x4
     void *m_7c;  // +0x7c, 2 fn
-    u8 unk_80[0x30];
-    u8 m_b0;  // +0xb0, 1 fn
-    u8 unk_B1[0x3b];
-    u8 m_ec;  // +0xec, 1 fn
-    u8 unk_ED[0x3b];
-    u8 m_128;  // +0x128, 1 fn
-    u8 unk_129[0xb];
+    Unk_DllPoke3SelectItem m_80[3];  // +0x80, 0x3c each; m_b0, m_ec, m_128 are their +0x30 flags
     u32 m_134;  // typeinfer: +0x134, 1 fn
     u32 m_138;  // typeinfer: +0x138, 1 fn
     u32 m_13c;  // +0x13c, 1 fn
