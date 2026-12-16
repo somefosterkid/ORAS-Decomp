@@ -14720,6 +14720,8 @@ DllField:0x0006D3B0,f_DllField_0006D3B0,src/DllField/generated/tiny_001.cpp,ae8e
 DllField:0x0006D594,f_DllField_0006D594,src/DllField/field/Field57.cpp,b77bfdba868d41b3
 DllField:0x0006E170,sub_DllField_0006E170,src/DllField/landlint/DllField_0006E170.cpp,362f61eaaf601d72
 DllField:0x0006EA5C,_ZN14FieldSlotPairs10f_0006EA5CEjjjj,src/DllField/misc/FieldSlotPairs.cpp,730562771ed54321
+DllField:0x0006F11C,f_DllField_0006F11C,src/DllField/FieldNetReqA.cpp,dc067c93d540fc37
+DllField:0x0006F3E4,f_DllField_0006F3E4,src/DllField/FieldNetReqB.cpp,577c517c723cac15
 DllField:0x0006F9F0,f_DllField_0006F9F0,src/DllField/generated/tiny_001.cpp,ac357a71ce2ff0ff
 DllField:0x0006FAE0,f_DllField_0006FAE0,src/DllField/generated/tiny_001.cpp,3e32eabf7ad45654
 DllField:0x00070584,sub_DllField_00070584,src/DllField/landlint/DllField_00070584.cpp,113980d7131d264b
