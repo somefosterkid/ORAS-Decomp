@@ -15,6 +15,16 @@ struct Unk_DllField_vtable_00106B4C_Poly {
     virtual void vf6(u32 a1);
 };
 
+struct DFItem { u8 m_pad[0x28]; };  // 0x28-byte record (names guessed)
+struct DFSlot {  // 0x2C bytes on the 3DS
+    DFItem *m_item;
+    u8 m_pad04[0x18];
+    s32 m_1c;
+    s32 m_20;
+    s32 m_24;
+};
+struct DFKeyPair { u32 m_a; u32 m_pad4; u32 m_b; u32 m_padC; };  // 16 entries at data 000FCBA0
+
 // module DllField; vtable of 20 slots
 // RTTI: ...::Select1View
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
@@ -77,16 +87,22 @@ public:
     u8 unk_AD[0x7];
     u32 m_b4;  // +0xb4, 1 fn
     Unk_DllField_vtable_00106B4C_Poly *m_b8;  // +0xb8, 1 fn, slots called 0x4
-    u8 unk_BC[0x104];
+    u8 unk_BC[8];
+    s32 m_c4[16][3];  // +0xc4, [0] = item index
+    u8 unk_184[0x3c];
     u8 m_1c0;  // +0x1c0, 3 fn
     u8 m_1c1;  // +0x1c1, 4 fn
     u8 m_1c2;  // +0x1c2, 2 fn
     u8 unk_1C3[0x1];
     Unk_DllField_vtable_00106B4C_Poly *m_1c4;  // +0x1c4, 3 fn, slots called 0x4
-    u8 unk_1C8[0x1040];
+    u8 unk_1C8[0xc];
+    DFItem m_1d4[103];  // +0x1d4
+    u8 unk_11EC[0x1c];
     Unk_DllField_vtable_00106B4C_Poly *m_1208;  // +0x1208, 2 fn, slots called 0x4
     u16 m_120c;  // +0x120c, 2 fn
-    u8 unk_120E[0x2c6];
+    u8 unk_120E[2];
+    DFSlot m_1210[16];  // +0x1210
+    u8 unk_14D0[4];
     f32 m_14d4;  // +0x14d4, 1 fn
     u8 unk_14D8[0x4];
     f32 m_14dc;  // +0x14dc, 1 fn
