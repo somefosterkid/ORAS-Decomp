@@ -3,10 +3,14 @@
 
 // Battle party member record (guessed layout).
 struct Btl_Mon {
-    u8 m_unk00[0xC];
+    u32 m_00;
+    u8 m_unk04[8];
     u16 m_0c;
-    u8 m_unk0E[4];
+    u8 m_unk0E[2];
+    u16 m_10;
     u16 m_12;
+    u8 m_unk14[5];
+    u8 m_19;
 };
 
 // Battle context that hands out member records by id (guessed).
