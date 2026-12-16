@@ -6505,7 +6505,9 @@ where,symbol,source,key
 0x004963D8,sub_main_004963D8,src/main/autoport/main_004961D4.cpp,66334c30c713287a
 0x004967F0,sub_004967F0,src/main/generated/tiny_004.cpp,42880b36520cfa27
 0x004969CC,sub_004969CC,src/main/generated/tiny_004.cpp,bd450db92c88d71f
+0x00496AF4,sub_00496AF4,src/main/unsorted/sub_00496AF4.cpp,03fd425c87ea5373
 0x00496ED0,sub_00496ED0,src/main/unsorted/sub_00496ED0.cpp,3367717ff0f4fc32
+0x00496FF4,sub_00496FF4,src/main/unsorted/sub_00496FF4.cpp,3e97f1e617394a02
 0x00497554,sub_00497554,src/main/unsorted/sub_00496ED0.cpp,ff8aac46175a8d23
 0x00497B38,sub_00497B38,src/main/unsorted/sub_00497B38.cpp,f2de11c3ff7dad7e
 0x0049804C,sub_0049804C,src/main/BlobTable.cpp,21b7a38bffa03ae7
