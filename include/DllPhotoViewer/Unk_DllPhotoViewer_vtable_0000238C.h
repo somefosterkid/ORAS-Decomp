@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllPhotoViewer_vtable_0000238C {
 public:
-    Unk_DllPhotoViewer_vtable_0000238C();  // ctor DllPhotoViewer:00000F9C DllPhotoViewer:00000FF8
     virtual ~Unk_DllPhotoViewer_vtable_0000238C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -11,8 +11,7 @@
 //   base nn::nex::Selection at +0x0 (Unk_main_vtable_005DAD7C)
 class Unk_main_vtable_005D629C : public Unk_main_vtable_005DAD7C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D629C();  // slots 0,1
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6

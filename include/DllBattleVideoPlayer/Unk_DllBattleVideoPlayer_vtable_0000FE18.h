@@ -11,8 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_DllBattleVideoPlayer_vtable_0000FE48)
 class Unk_DllBattleVideoPlayer_vtable_0000FE18 : public Unk_DllBattleVideoPlayer_vtable_0000FE48 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllBattleVideoPlayer_vtable_0000FE18();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent

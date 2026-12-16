@@ -11,8 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_001079C4)
 class Unk_DllField_vtable_00107B0C : public Unk_DllField_vtable_001079C4 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_00107B0C();  // slots 0,1
     virtual void vf7();  // slot 7
 };
 

@@ -14,8 +14,7 @@ struct Unk_main_vtable_005DD6F8_Poly {
 // RTTI: gfl::fs::ArcFile
 class Unk_main_vtable_005DD6F8 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DD6F8();  // slots 0,1
     u8 unk_4[0x8];
     Unk_main_vtable_005DD6F8_Poly *m_c;  // +0xc, 1 fn, slots called 0x4
     u32 m_10;  // +0x10, 1 fn

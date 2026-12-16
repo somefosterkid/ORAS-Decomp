@@ -15,8 +15,7 @@ struct Unk_main_vtable_005DE37C_Poly {
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DE37C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DE37C();  // slots 0,1
     u8 unk_4[0x63c];
     Unk_main_vtable_005DE37C_Poly *m_640;  // +0x640, 1 fn, slots called 0x4
     u8 unk_644[0x10];

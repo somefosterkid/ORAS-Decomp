@@ -1,0 +1,37 @@
+//! DllBattle:0x0002BCA8 sub_DllBattle_0002BCA8
+#include "types.h"
+#include "DllBattle/Unk_f_DllBattle_00063F7C_Arg0.h"
+#include "Unk_main_vtable_005DF560.h"
+
+// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
+typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
+typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
+typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
+typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
+extern "C" int sub_DllBattle_000001A8(...);
+extern "C" int sub_DllBattle_000009A0(...);
+extern "C" int sub_DllBattle_00000A30(...);
+extern "C" int sub_DllBattle_00063F7C(...);
+extern "C" uint sub_DllBattle_0007A934(...);
+extern "C" void sub_DllBattle_0002BCA8(u8 *param_1,undefined4 param_2)
+{
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  
+  sub_DllBattle_00063F7C(*(Unk_f_DllBattle_00063F7C_Arg0 **)(param_1 + 0xc));
+  uVar1 = sub_DllBattle_0007A934(*(Unk_main_vtable_005DF560 **)(param_1 + 0xc),0xe);
+  piVar2 = *(int **)(param_1 + 4);
+  iVar3 = piVar2[0x78];
+  iVar4 = piVar2[0x79];
+  iVar5 = piVar2[0x7a];
+  (**(code **)(*piVar2 + 0x130))(piVar2,iVar3,0x13);
+  sub_DllBattle_00000A30(iVar5,0,param_2,3,1,1);
+  sub_DllBattle_00000A30(iVar5,1,uVar1,3,1,1);
+  sub_DllBattle_000001A8(iVar5,iVar4,iVar3);
+  sub_DllBattle_000009A0(*(undefined4 *)(param_1 + 0x5c),iVar4,0xffffffff);
+  return;
+}
+

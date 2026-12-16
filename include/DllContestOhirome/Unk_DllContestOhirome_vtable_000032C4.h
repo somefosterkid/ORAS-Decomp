@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllContestOhirome_vtable_000032C4 {
 public:
-    Unk_DllContestOhirome_vtable_000032C4();  // ctor DllContestOhirome:00000980 DllContestOhirome:000009B8
     virtual ~Unk_DllContestOhirome_vtable_000032C4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

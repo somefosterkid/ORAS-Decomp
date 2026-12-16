@@ -12,12 +12,9 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    u32 m_4;  // +0x4, 1 fn
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0xb4];
+    u8 unk_4[0xbc];
     u32 m_c0;  // +0xc0, 1 fn
-    u8 unk_C4[0x1c];  // pad: the next base of a derived class starts at +0xe0
 };
 
-// 32-bit layout: at least 0xe0 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xc4 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -15,7 +15,6 @@ struct Unk_DllRandomTrade_vtable_0000548C_Poly {
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllRandomTrade_vtable_0000548C {
 public:
-    Unk_DllRandomTrade_vtable_0000548C();  // ctor DllRandomTrade:000044E8
     virtual ~Unk_DllRandomTrade_vtable_0000548C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

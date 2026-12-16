@@ -10,8 +10,7 @@
 //   base nn::nex::RootObject at +0x0
 class Unk_DllField_vtable_00106A9C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_00106A9C();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
 };
 

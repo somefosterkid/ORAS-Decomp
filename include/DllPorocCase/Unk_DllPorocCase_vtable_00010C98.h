@@ -14,7 +14,6 @@ struct Unk_DllPorocCase_vtable_00010C98_Poly {
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllPorocCase_vtable_00010C98 {
 public:
-    Unk_DllPorocCase_vtable_00010C98();  // ctor DllPorocCase:0000B7E8
     virtual ~Unk_DllPorocCase_vtable_00010C98();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

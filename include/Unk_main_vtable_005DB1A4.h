@@ -13,8 +13,7 @@
 class Unk_main_vtable_005DB1A4 : public Unk_main_vtable_005DB140 {
 public:
     Unk_main_vtable_005DB1A4();  // ctor code.bin:002C70D4
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DB1A4();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
 };

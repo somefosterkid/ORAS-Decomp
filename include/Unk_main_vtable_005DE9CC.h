@@ -11,8 +11,7 @@
 class Unk_main_vtable_005DE9CC {
 public:
     Unk_main_vtable_005DE9CC();  // ctor code.bin:00501264
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DE9CC();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
     void * m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn

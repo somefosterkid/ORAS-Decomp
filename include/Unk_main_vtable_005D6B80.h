@@ -11,8 +11,7 @@
 //   base ...::_DDL_RVConnectionData at +0x0 (Unk_main_vtable_005D887C)
 class Unk_main_vtable_005D6B80 : public Unk_main_vtable_005D887C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D6B80();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
