@@ -13216,10 +13216,12 @@ DllField:0x00032694,f_DllField_00032694,src/DllField/unsorted/f_DllField_0003269
 DllField:0x000326A4,f_DllField_000326A4,src/DllField/generated/tiny_000.cpp,f17a0df8548e03f0
 DllField:0x000326F4,f_DllField_000326F4,src/DllField/unsorted/f_DllField_000326F4.cpp,a7204093201fd0ff
 DllField:0x00032704,f_DllField_00032704,src/DllField/generated/tiny_000.cpp,a39ee4bb1a39a56b
+DllField:0x00032708,Unk_32A2C_Arg0::f_DllField_00032708,src/DllField/share_g6w301_e.cpp,d247ac9b10fe3b52
 DllField:0x0003293C,f_DllField_0003293C,src/DllField/unsorted/f_DllField_0003293C.cpp,47e5de3c40da7ab1
 DllField:0x00032948,f_DllField_00032948,src/DllField/unsorted/f_DllField_00032948.cpp,6a7a743a513fdc8f
 DllField:0x00032950,f_DllField_00032950,src/DllField/unsorted/f_DllField_00032950.cpp,d81d2cda316b138e
 DllField:0x000329AC,sub_DllField_000329AC,src/DllField/landlint/DllField_000329AC.cpp,5911686688ffa57d
+DllField:0x00032A2C,Unk_32A2C_Arg0::f_DllField_00032A2C,src/DllField/share_g6w301_e.cpp,d6cf41cd78379aa1
 DllField:0x00032B80,f_DllField_00032B80,src/DllField/unsorted/f_DllField_00032B80.cpp,a651096136716bb9
 DllField:0x00032B90,f_DllField_00032B90,src/DllField/generated/tiny_000.cpp,18fc03b2c6810428
 DllField:0x00032B94,f_DllField_00032B94,src/DllField/generated/tiny_000.cpp,4ce8efa7f5b30f16
@@ -15366,6 +15368,7 @@ DllField:0x000E5EDC,f_DllField_000E5EDC,src/DllField/unsorted/Twins.cpp,33cfe37d
 DllField:0x000E5EF0,f_DllField_000E5EF0,src/DllField/generated/twins_009.cpp,932b0ecc319b45cd
 DllField:0x000E5FC0,f_DllField_000E5FC0,src/DllField/unsorted/f_DllField_000E5FC0.cpp,d6679e7a8fd7fb04
 DllField:0x000E61D0,f_DllField_000E61D0,src/DllField/generated/twins_010.cpp,948f394698c9d8e6
+DllField:0x000E62CC,f_DllField_000E62CC,src/DllField/share_g6w301_a.cpp,10166869b9d144a3
 DllField:0x000E655C,sub_DllField_000E655C,src/DllField/autoport/DllField_000E64B4.cpp,1cf5b28c1d9205ca
 DllField:0x000E6730,sub_DllField_000E6730,src/DllField/landlint/DllField_000E6730.cpp,22f8c46944c3b3ab
 DllField:0x000E704C,f_DllField_000E704C,src/DllField/unsorted/f_DllField_000E704C.cpp,2ee60094ea8ca1a0
