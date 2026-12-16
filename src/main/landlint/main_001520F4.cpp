@@ -1,5 +1,6 @@
 //! 0x001520F4 sub_main_001520F4
 #include "types.h"
+#include "main/sub_main_0014E380.h"
 #include "proto/sub_main_00151D10.h"
 #include "proto/sub_main_0016A3CC.h"
 #include "main/Unk_sub_main_001520F4_temp_r0_1C.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_main_0014E380(...);
 
 
 

@@ -1,5 +1,6 @@
 //! DllBattle:0x000B7E78 sub_DllBattle_000B7E78
 #include "types.h"
+#include "DllBattle/sub_DllBattle_000511D8.h"
 #include "proto/sub_DllBattle_0004FD78.h"
 #include "DllBattle/sub_DllBattle_0006B618.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
@@ -11,7 +12,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattle_000511D8(...);
 extern "C" s32 sub_DllBattle_00051210(...);
 extern "C" s32 sub_DllBattle_00051254(...);
 extern "C" s32 sub_DllBattle_00058C4C(...);

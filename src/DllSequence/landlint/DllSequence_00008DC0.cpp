@@ -1,5 +1,6 @@
 //! DllSequence:0x00008DC0 sub_DllSequence_00008DC0
 #include "types.h"
+#include "DllSequence/sub_DllSequence_00000280.h"
 #include "DllSequence/Unk_sub_DllSequence_00008DC0_temp_r0_0.h"
 #include "DllSequence/Unk_sub_DllSequence_00008DC0_temp_r0.h"
 #include "DllSequence/Unk_sub_DllSequence_00008DC0_temp_r0_2_0.h"
@@ -10,7 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllSequence_00000280(...);
 
 extern "C" void sub_DllSequence_00008DC0(Unk_sub_DllSequence_00008DC0_Arg0 *arg0) {
     Unk_sub_DllSequence_00008DC0_temp_r0 *temp_r0;

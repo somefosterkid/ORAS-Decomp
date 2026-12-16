@@ -1,5 +1,6 @@
 //! DllBattle:0x000C94F8 sub_DllBattle_000C94F8
 #include "types.h"
+#include "DllBattle/sub_DllBattle_000511D8.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -8,7 +9,6 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" void sub_DllBattle_000511D8(...);
 extern "C" int sub_DllBattle_00051210(...);
 extern "C" void sub_DllBattle_0006D88C(...);
 extern "C" int sub_DllBattle_0006FCC0(...);

@@ -1,5 +1,7 @@
 //! DllPoke3Select:0x00000928 sub_DllPoke3Select_00000928
 #include "types.h"
+#include "DllPoke3Select/sub_DllPoke3Select_000001CC.h"
+#include "DllPoke3Select/sub_DllPoke3Select_000033C8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,8 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u8 *sub_DllPoke3Select_000001CC(...);
-extern "C" s32 sub_DllPoke3Select_000033C8(...);
 
 
 //! DllPoke3Select:0x00000928 sub_DllPoke3Select_00000928

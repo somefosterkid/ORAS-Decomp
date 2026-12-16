@@ -1,5 +1,6 @@
 //! DllBattle:0x000C74BC sub_DllBattle_000C74BC
 #include "types.h"
+#include "DllBattle/sub_DllBattle_000004A8.h"
 #include "proto/sub_DllBattle_000AD990.h"
 #include "DllBattle/sub_DllBattle_0006B618.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_000004A8(...);
 
 
 
