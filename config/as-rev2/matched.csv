@@ -3260,6 +3260,7 @@ where,symbol,source,key
 0x0036130C,sub_0036130C,src/main/unsorted/sub_0036130C.cpp,b40c700f4e7200f6
 0x00361314,sub_00361314,src/main/unsorted/sub_00361314.cpp,ba030258a7702674
 0x0036131C,sub_0036131C,src/main/unsorted/sub_0036131C.cpp,e37f5cd3d475eac2
+0x00361324,sub_main_00361324,src/main/autoport/main_00361324.cpp,db96fd18690babae
 0x003613B8,sub_003613B8,src/main/generated/fwd_000.cpp,dff2ace9c2685fa2
 0x003613C8,sub_003613C8,src/main/generated/tiny_002.cpp,b3f5b53e80d42795
 0x003613D0,sub_003613D0,src/main/unsorted/Unk_main_small_00353EDC.cpp,6b354418a2892a92
