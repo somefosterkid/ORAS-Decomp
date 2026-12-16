@@ -58,7 +58,7 @@ DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	40	40	1712	0	0	0	0
 DllPhotoViewer	48	48	1492	0	0	0	0
 DllPoke3Select	38	38	1288	0	0	0	0
-DllPokeList	82	82	2612	0	0	0	0
+DllPokeList	84	84	3188	0	0	0	0
 DllPorocCase	88	88	2016	0	0	0	0
 DllPssAssistPower	41	41	944	0	0	0	0
 DllPssCharaMenu	31	31	1628	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	45	45	1844	0	0	0	0
 DllWazaOmoidashi	48	48	1732	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9300	9276	287686	0	24	0	0
+code.bin	9301	9277	287910	0	24	0	0
