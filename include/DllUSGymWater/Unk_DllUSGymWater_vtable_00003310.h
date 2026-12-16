@@ -81,8 +81,7 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
 //   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSGymWater_vtable_00003310 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllUSGymWater_vtable_00003310();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
