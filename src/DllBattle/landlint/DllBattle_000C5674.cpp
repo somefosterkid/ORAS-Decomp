@@ -4,7 +4,7 @@
 #include "proto/sub_DllBattle_0004FE60.h"
 #include "DllBattle/sub_DllBattle_00050DC0.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
-#include "Unk_main_vtable_005DF560.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
@@ -12,7 +12,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 
 
-extern "C" void sub_DllBattle_000C5674(u32 param_1, Unk_main_vtable_005DF560 *param_2)
+extern "C" void sub_DllBattle_000C5674(u32 param_1, Unk_DllBattle_PokeParam *param_2)
 {
   u8 uVar1;
   u16 sVar2;

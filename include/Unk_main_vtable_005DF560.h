@@ -96,37 +96,8 @@ public:
     u32 m_9fc;  // typeinfer: +0x9fc, 1 fn
     u8 unk_A00[0x18];
     void * m_a18;  // typeinfer: +0xa18, 1 fn
-    u8 unk_A1C[0x288];
-    u8 m_ca4;  // typeinfer: +0xca4, 1 fn
-    u8 unk_CA5[0x10b];
-    u8 m_db0;  // typeinfer: +0xdb0, 1 fn
-    u8 unk_DB1[0x3];
-    void * m_db4;  // typeinfer: +0xdb4, 4 fn
-    u8 unk_DB8[0x8];
-    void * m_dc0;  // typeinfer: +0xdc0, 1 fn
-    u8 unk_DC4[0x2bc];
-    u32 m_1080;  // typeinfer: +0x1080, 1 fn
-    u32 m_1084;  // typeinfer: +0x1084, 1 fn
-    u8 unk_1088[0x4];
-    u8 m_108c;  // typeinfer: +0x108c, 2 fn
-    u8 unk_108D[0x4];
-    u8 m_1091;  // typeinfer: +0x1091, 1 fn
-    u8 unk_1092[0x1];
-    u8 m_1093;  // typeinfer: +0x1093, 5 fn
-    u8 unk_1094[0x168];
-    u32 m_11fc;  // typeinfer: +0x11fc, 2 fn
-    u32 m_1200;  // typeinfer: +0x1200, 2 fn
-    u32 m_1204;  // typeinfer: +0x1204, 2 fn
-    u32 m_1208;  // typeinfer: +0x1208, 2 fn
-    u8 unk_120C[0x4];
-    u32 m_1210;  // typeinfer: +0x1210, 1 fn
-    u8 unk_1214[0x30];
-    u32 m_1244;  // typeinfer: +0x1244, 2 fn
-    u32 m_1248;  // typeinfer: +0x1248, 2 fn
-    u8 unk_124C[0x14];
-    void * m_1260;  // typeinfer: +0x1260, 1 fn
-    u8 unk_1264[0x4];
-    void * m_1268;  // typeinfer: +0x1268, 2 fn
+    // g6t377: fields +0xCA4..+0x126B removed: field::mmodel::MoveModel is 0xAB0 bytes (MoveModel.h); they were
+    // battle-side objects glued to this class by typelink through mistyped DllBattle sources
 };
 
 // 32-bit layout: at least 0x11c bytes (highest member seen); allocation sites disagree or are absent
