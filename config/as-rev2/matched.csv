@@ -5704,6 +5704,7 @@ where,symbol,source,key
 0x004648A4,sub_004648A4,src/main/generated/tiny_004.cpp,5bf0c4bc6e093d53
 0x004648A8,sub_004648A8,src/main/generated/tiny_004.cpp,dfd49b995cf97383
 0x004648AC,sub_004648AC,src/main/unsorted/sub_004648AC.cpp,92fd26e221ddf18a
+0x00464974,sub_main_00464974,src/main/autoport/main_00464974.cpp,186ed6e21ee8d2dc
 0x00464998,sub_00464998,src/main/unsorted/sub_00464998.cpp,2a92487393f35224
 0x004649A0,sub_004649A0,src/main/generated/tiny_004.cpp,50a26c416488764f
 0x00464A10,24Unk_main_vtable_005E0C94C1Ev,src/main/generated/dtors_001.cpp,6723a6411565408d
