@@ -109,7 +109,7 @@ void f_DllKawaigari_00037B7C()
 u32 f_DllKawaigari_00037B80(u8 *a0, u32 a1)
 {
     u32 v0 = f_DllKawaigari_00000478(a0, a1);
-    *(u32 *)(a0 + 72) = (u32)a0;
+    *(u8 **)(a0 + 72) = a0;
     return v0;
 }
 

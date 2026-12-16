@@ -153,7 +153,7 @@ void f_DllSparring_00013624(u8 *a0)
 //! DllSparring:0x00014480 f_DllSparring_00014480
 u32 f_DllSparring_00014480(u8 *a0)
 {
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)a0 + 40)))((u32)a0);
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0)[10])((u8 *)a0);
     return (v0 != 0 ? 2 : v0);
 }
 
