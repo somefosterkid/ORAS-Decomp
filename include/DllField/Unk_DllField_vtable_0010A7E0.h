@@ -22,7 +22,7 @@ struct Unk_DllField_vtable_0010A7E0_Poly {
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16(u32 a1, u32 a2);
+    virtual void vf16(u32 a1, void *heap);
     virtual void vf17();
     virtual void vf18(u32 a1, u32 a2);
 };
@@ -63,7 +63,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1, u32 a2, u32 a3);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
+    virtual void vf16(u32 a1, void *heap);  // slot 16 (parameters: lower bound from code)
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
