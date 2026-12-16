@@ -6769,6 +6769,7 @@ where,symbol,source,key
 0x004D17F0,sub_004D17F0,src/main/generated/tiny_005.cpp,9d7476f45dd56775
 0x004D192C,sub_004D192C,src/main/generated/tiny_005.cpp,e829e1eba493aa8d
 0x004D19EC,sub_004D19EC,src/main/generated/tiny_005.cpp,f11fa886802f4154
+0x004D1A00,sub_main_004D1A00,src/main/autoport/main_004D1A00.cpp,360cc34021c1da5d
 0x004D1A38,sub_004D1A38,src/main/generated/tiny_005.cpp,e625b81130213579
 0x004D2160,sub_004D2160,src/main/generated/tiny_005.cpp,3aeb960efa338fce
 0x004D2168,sub_main_004D2168,src/main/autoport/main_004D1F64.cpp,837b2cb87f8e337f
