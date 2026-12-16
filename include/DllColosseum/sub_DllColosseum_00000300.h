@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllColosseum_00000300(u32 a0, s32 a1, s32 a2);
+extern "C" int sub_DllColosseum_00000300(void *a0, s32 a1, s32 a2);
 
 #endif

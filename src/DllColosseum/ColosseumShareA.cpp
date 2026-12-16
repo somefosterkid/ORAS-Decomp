@@ -19,12 +19,12 @@ extern "C" void f_DllColosseum_000041B8(void *self, void *list)
         sub_DllColosseum_000039CC(self, (u8)(i + 6), (u8)(i + 6), e);
     }
     for (; (s32)i < 6; i++) {
-        void *h = (void *)sub_DllColosseum_00000268(self);
+        void *h = sub_DllColosseum_00000268(self);
         const u32 *row = data_DllColosseum_000064B4.m_row[i];
         sub_DllColosseum_00000270(h, 2, row[0], 0);
-        sub_DllColosseum_00000270((void *)sub_DllColosseum_00000268(self), 2, row[1], 0);
-        sub_DllColosseum_00000270((void *)sub_DllColosseum_00000268(self), 2, row[2], 0);
-        sub_DllColosseum_00000270((void *)sub_DllColosseum_00000268(self), 2, row[3], 0);
-        sub_DllColosseum_00000270((void *)sub_DllColosseum_00000268(self), 2, row[4], 0);
+        sub_DllColosseum_00000270(sub_DllColosseum_00000268(self), 2, row[1], 0);
+        sub_DllColosseum_00000270(sub_DllColosseum_00000268(self), 2, row[2], 0);
+        sub_DllColosseum_00000270(sub_DllColosseum_00000268(self), 2, row[3], 0);
+        sub_DllColosseum_00000270(sub_DllColosseum_00000268(self), 2, row[4], 0);
     }
 }
