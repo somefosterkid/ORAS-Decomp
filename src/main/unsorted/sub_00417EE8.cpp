@@ -1,9 +1,8 @@
 //! 0x00417EE8 sub_main_00417EE8
 #include "types.h"
+#include "main/PointerEval.h"
 
-// the next function (its tail call was removed by the linker: mid-body nop)
-extern "C" s32 sub_main_00417EF0(...);
-
-extern "C" s32 sub_main_00417EE8(s32 arg0) {
-    return sub_main_00417EF0(arg0, 0);
+// tail glue: the call to the next function is kept (the linker folded it)
+bool sub_main_00417EE8(PointerSampleB *s) {
+    return sub_main_00417EF0(s, 0);
 }
