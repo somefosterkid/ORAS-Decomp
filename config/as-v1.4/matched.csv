@@ -10183,6 +10183,7 @@ DllBattle:0x00050B84,f_DllBattle_00050B84,src/DllBattle/BtlCheckTrigger.cpp,2a85
 DllBattle:0x00050EC8,_ZN21Unk_DllBattle_Words1c7setWordEjj,src/DllBattle/fpreg/BtlSmallObjs.cpp,e8ee5823ed5b7445
 DllBattle:0x000510C0,_ZNK21Unk_DllBattle_Range145rangeEj,src/DllBattle/fpreg/BtlSmallObjs.cpp,0a1eb1599a192788
 DllBattle:0x00051104,f_DllBattle_00051104,src/DllBattle/generated/tiny_000.cpp,c9e748c3aaf66ea2
+DllBattle:0x00051108,f_DllBattle_00051108,src/DllBattle/BtlNodePool.cpp,02e132d87364cb91
 DllBattle:0x00051210,f_DllBattle_00051210,src/DllBattle/unsorted/f_DllBattle_00051210.cpp,72fc284c2b169a5b
 DllBattle:0x00051230,f_DllBattle_00051230,src/DllBattle/Unk_DllBattle_Mon7A934.cpp,288594c327ad5740
 DllBattle:0x00051254,sub_DllBattle_00051254,src/DllBattle/landlint/DllBattle_00051254.cpp,c5fb4cd4ebdc542a
