@@ -19682,6 +19682,9 @@ DllTownmap:0x00004E24,f_DllTownmap_00004E24,src/DllTownmap/generated/tiny_000.cp
 DllTownmap:0x00004F68,f_DllTownmap_00004F68,src/DllTownmap/generated/tiny_000.cpp,8e074bae23488255
 DllTownmap:0x00005074,f_DllTownmap_00005074,src/DllTownmap/generated/tiny_000.cpp,0e1cc22287f51450
 DllTownmap:0x000051A4,f_DllTownmap_000051A4,src/DllTownmap/generated/tiny_000.cpp,1ba60c8c1f8058af
+DllTownmap:0x00006F68,f_DllTownmap_00006F68,src/DllTownmap/g6w326/f_DllTownmap_00006F68.cpp,3a36d2dcf6e118c5
+DllTownmap:0x0000705C,f_DllTownmap_0000705C,src/DllTownmap/g6w326/f_DllTownmap_0000705C.cpp,55a55ea60f0d3047
+DllTownmap:0x00007130,f_DllTownmap_00007130,src/DllTownmap/g6w326/f_DllTownmap_00007130.cpp,13948f4ed9da14f4
 DllTownmap:0x00007A98,f_DllTownmap_00007A98,src/DllTownmap/generated/tiny_000.cpp,e3fc2834c052c3f5
 DllTownmap:0x00007A9C,sub_DllTownmap_00007A9C,src/DllTownmap/landlint/DllTownmap_00007A9C.cpp,c104eee49fe915c3
 DllTownmap:0x00007DFC,f_DllTownmap_00007DFC,src/DllTownmap/unsorted/f_DllTownmap_00007DFC.cpp,9386d59ecd4e1775
