@@ -983,6 +983,7 @@ where,symbol,source,key
 0x001F6630,sub_001F6630,src/main/ScopedRefCalls.cpp,3a42d379b29f741c
 0x001F6650,sub_001F6650,src/main/ScopedRefCalls.cpp,9268b46a41de61e7
 0x001F66B4,sub_001F66B4,src/main/generated/tiny_000.cpp,3f348e6ef7aaa479
+0x001F6730,sub_main_001F6730,src/main/autoport/main_001F6730.cpp,55c6de4018c08ad4
 0x001F6F00,sub_001F6F00,src/main/unsorted/sub_001F6F00.cpp,d40f0c130a4c5518
 0x001F6F08,sub_001F6F08,src/main/generated/tiny_000.cpp,858daeca576b6016
 0x001F6F0C,sub_001F6F0C,src/main/unsorted/sub_001F6F0C.cpp,b01a3cb620dce94c
