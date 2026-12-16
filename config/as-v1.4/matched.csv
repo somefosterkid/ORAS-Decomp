@@ -3323,6 +3323,7 @@ where,symbol,source,key
 0x0034FC04,sub_0034FC04,src/main/generated/tiny_002.cpp,6e03ada40f386d8f
 0x0034FF90,Unk_main_vtable_005DD22CD1Ev,src/main/unsorted/Unk_main_vtable_005DD22C.cpp,704b0ffe58e4f91a
 0x0035037C,sub_0035037C,src/main/generated/tiny_002.cpp,1a245b89aa9ce505
+0x00350380,_ZN24Unk_main_vtable_005DD23CC1EP13Unk_main_HeapPK29Unk_main_vtable_005DD23C_Init,src/main/fpreg/Unk_main_vtable_005DD23C.cpp,ba17746b96a51833
 0x00350464,24Unk_main_vtable_005DD23CD0Ev,src/main/fpreg/Unk_main_vtable_005DD23C.cpp,757833a057034210
 0x0035048C,24Unk_main_vtable_005DD23CD1Ev,src/main/fpreg/Unk_main_vtable_005DD23C.cpp,d9131017b1912dd4
 0x0035066C,sub_0035066C,src/main/generated/tiny_002.cpp,cd6bc8e4c369757e
