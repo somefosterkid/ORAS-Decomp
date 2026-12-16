@@ -3933,6 +3933,7 @@ where,symbol,source,key
 0x0038AB48,sub_main_0038AB48,src/main/autoport/main_0038A8BC.cpp,436beb762155207e
 0x0038AB5C,sub_main_0038AB5C,src/main/landlint/main_0038AB5C.cpp,da7ea63142e287ea
 0x0038B520,sub_main_0038B520,src/main/autoport/main_0038B294.cpp,087ac6b5b3840b97
+0x0038BAC0,Unk_main_SlotSetter::SetSlot,src/main/Unk_main_SlotSetter.cpp,7c02e543ce29f606
 0x0038C00C,sub_main_0038C00C,src/main/autoport/main_0038BD80.cpp,80339820ddd52b4e
 0x0038C1E4,_ZN10Unk_KeyMap6Touch1Ej,src/main/unsorted/Unk_KeyMap.cpp,d3ea2078147d2985
 0x0038CAF0,sub_main_0038CAF0,src/main/landlint/main_0038CAF0.cpp,abb62f9b7939f27e
