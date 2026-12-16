@@ -10278,6 +10278,7 @@ DllBattle:0x0009BDE4,f_DllBattle_0009BDE4,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x0009CA04,Holder9CA045flush,src/DllBattle/unsorted/BattleHolders.cpp,ad31e3908ffe5cef
 DllBattle:0x0009D20C,f_DllBattle_0009D20C,src/DllBattle/unsorted/f_DllBattle_0009D20C.cpp,8315efbd34633c19
 DllBattle:0x0009D4B4,Holder9D4B45flush,src/DllBattle/unsorted/BattleHolders.cpp,37498d2913172e08
+DllBattle:0x0009D870,Unk_DllBattle_SlotFxUser::applySlot,src/DllBattle/BtlSlotFx.cpp,e6c8bf456ff387dc
 DllBattle:0x0009E4A0,f_DllBattle_0009E4A0,src/DllBattle/unsorted/f_DllBattle_0009E4A0.cpp,8ca0a1a6fe973cdd
 DllBattle:0x0009E758,Holder9E7585flush,src/DllBattle/unsorted/BattleHolders.cpp,4af48e462533786a
 DllBattle:0x0009F640,f_DllBattle_0009F640,src/DllBattle/unsorted/f_DllBattle_0009F640.cpp,34e25685bcfebb13
@@ -17152,6 +17153,7 @@ DllKawaigari:0x0001DF04,f_DllKawaigari_0001DF04,src/DllKawaigari/Slots2.cpp,0f94
 DllKawaigari:0x0001DF7C,_ZN6KgHost8SetFlag0Eiij,src/DllKawaigari/KgHost.cpp,0062e80b2435e462
 DllKawaigari:0x0001EB30,f_DllKawaigari_0001EB30,src/DllKawaigari/unsorted/f_DllKawaigari_0001EB30.cpp,f638ba46b19af5e9
 DllKawaigari:0x0001EC4C,f_DllKawaigari_0001EC4C,src/DllKawaigari/unsorted/f_DllKawaigari_0001EC4C.cpp,eec95d6db0ea008a
+DllKawaigari:0x0001F2C8,Unk_DllKawaigari_this_0001DFAC::f_DllKawaigari_0001F2C8,src/DllKawaigari/KgThis.cpp,1145c60586303cf3
 DllKawaigari:0x0001FA34,sub_DllKawaigari_0001FA34,src/DllKawaigari/autoport/DllKawaigari_0001FA34.cpp,560da318d7199afc
 DllKawaigari:0x0001FAF0,sub_DllKawaigari_0001FAF0,src/DllKawaigari/landlint/DllKawaigari_0001FAF0.cpp,ef2afbce434a23bb
 DllKawaigari:0x0001FCB0,_ZN5Mtx338IdentityEv,src/DllKawaigari/Mtx33.cpp,4aea7a781d155199
