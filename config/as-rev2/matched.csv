@@ -5379,6 +5379,7 @@ where,symbol,source,key
 0x0044C7F8,sub_0044C7F8,src/main/generated/tiny_004.cpp,dc07a2732f90fec6
 0x0044C810,sub_main_0044C810,src/main/m2c/main_0044C810.cpp,a9d87ba4a1c353f5
 0x0044C8F0,sub_0044C8F0,src/main/generated/tiny_004.cpp,a7e2aa11ea649c0e
+0x0044CBAC,sub_main_0044CBAC,src/main/autoport/main_0044CBAC.cpp,be3dea61fbfabc08
 0x0044CF64,sub_0044CF64,src/main/unsorted/sub_0044CF64.cpp,a611aeb43470777f
 0x0044D168,sub_0044D168,src/main/unsorted/sub_0044D168.cpp,ecd5b3a3b70fac76
 0x0044D1FC,sub_0044D1FC,src/main/unsorted/sub_0044D1FC.cpp,6426e910594715e9
@@ -5725,6 +5726,7 @@ where,symbol,source,key
 0x00462C14,sub_00462C14,src/main/generated/tiny_004.cpp,ff3efdbb8834cdfa
 0x00462C74,sub_00462C74,src/main/unsorted/sub_00462C74.cpp,3ec1ae0407aa4e1c
 0x00462C7C,sub_00462C7C,src/main/generated/tiny_004.cpp,ddbec92b03ab8538
+0x00462C88,sub_main_00462C88,src/main/autoport/main_00462C88.cpp,520da1e6ddd25481
 0x00462CA4,sub_main_00462CA4,src/main/autoport/main_00462CA4.cpp,53dfd522a97efe88
 0x00462CC0,sub_00462CC0,src/main/generated/tiny_004.cpp,9c35a7555c241bcb
 0x00462CDC,sub_00462CDC,src/main/generated/tiny_004.cpp,28c4071b869e0fc0
@@ -8498,6 +8500,7 @@ DllBackGround:0x00001E24,_ZN10BackGround10f_00001E24Ej,src/DllBackGround/BackGro
 DllBackGround:0x00001E60,_ZN10BackGround10f_00001E60Ev,src/DllBackGround/BackGround.cpp,ec8fce7e015d7816
 DllBackGround:0x00001EAC,_ZN10BackGround10f_00001EACEv,src/DllBackGround/BackGround.cpp,02e323593004da0e
 DllBackGround:0x00002370,_ZN10BackGround10f_00002370Ev,src/DllBackGround/fpreg/BackGround.cpp,37f582bba3f4ca14
+DllBackGround:0x000041AC,sub_DllBackGround_000041AC,src/DllBackGround/autoport/DllBackGround_000041AC.cpp,2353f10b5a15a70f
 DllBackGround:0x0000434C,_ZN10BackGround10f_0000434CEv,src/DllBackGround/BackGround.cpp,3c397799a1a19835
 DllBackGround:0x000045E4,Unk_DllBackGround_vtable_0000762C::~Unk_DllBackGround_vtable_0000762C@D0,src/DllBackGround/unsorted/Unk_DllBackGround_vtable_0000762C.cpp,87d2e26554093532
 DllBackGround:0x00004614,Unk_DllBackGround_vtable_0000762C::~Unk_DllBackGround_vtable_0000762C@D1,src/DllBackGround/unsorted/Unk_DllBackGround_vtable_0000762C.cpp,f6aa36c4a6291657
@@ -8756,6 +8759,7 @@ DllBattle:0x0002CF00,f_DllBattle_0002CF00,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x0002D0D4,f_DllBattle_0002D0D4,src/DllBattle/generated/tiny_000.cpp,f0b6ca78652e76aa
 DllBattle:0x0002D0DC,f_DllBattle_0002D0DC,src/DllBattle/generated/tiny_000.cpp,dd82be1cc2d0a970
 DllBattle:0x0002D11C,f_0002D11C,src/DllBattle/Unk_DllBattle_vtable_000E5474.cpp,a2266d2bb5389308
+DllBattle:0x0002DC34,sub_DllBattle_0002DC34,src/DllBattle/autoport/DllBattle_0002DC34.cpp,45248a075df80914
 DllBattle:0x0002DD50,f_0002DD50,src/DllBattle/Unk_DllBattle_vtable_000E5474.cpp,e2a950e9d0615c33
 DllBattle:0x0002DD88,f_0002DD88,src/DllBattle/Unk_DllBattle_vtable_000E5474.cpp,fd02570e728dac3f
 DllBattle:0x0002DEB8,Unk_DllBattle_vtable_000E5474D2Ev,src/DllBattle/unsorted/SmallOwned.cpp,c8c2c5380d332467
