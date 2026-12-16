@@ -55,6 +55,7 @@ where,symbol,source,key
 0x0010E2AC,sub_0010E2AC,src/main/generated/tiny_000.cpp,622a4ce1a0d2e2eb
 0x0010E328,sub_0010E328,src/main/generated/tiny_000.cpp,13d3add1a93aa30f
 0x0010EB4C,sub_0010EB4C,src/main/generated/tiny_000.cpp,fc508b8ee759e0a6
+0x0010EC40,sub_main_0010EC40,src/main/autoport/main_0010EC40.cpp,3d1ddec987e311c7
 0x0010EE68,sub_0010EE68,src/main/unsorted/sub_0010EE68.cpp,21b3d8177b192aa4
 0x0010EECC,sub_0010EECC,src/main/generated/tiny_000.cpp,7103a6aa60e71e3c
 0x0010EF34,sub_0010EF34,src/main/generated/tiny_000.cpp,055050237c625da5
