@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_004C5278_Arg0.h"
 #include "main/Unk_sub_004AE0B8_Arg0.h"
 #include "main/Unk_sub_004C810C_Arg0.h"
 #include "main/Unk_sub_004C9138_Arg0.h"
@@ -150,21 +151,21 @@ u32 sub_004C02A0(Unk_sub_004C02A0_Arg0 *a0)
 }
 
 //! 0x004C5278 sub_004C5278
-u32 sub_004C5278(u8 *a0)
+u32 sub_004C5278(Unk_sub_004C5278_Arg0 *a0)
 {
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 40)) + 40)))(*(u32 *)(a0 + 40));
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0->m_28)[10])(a0->m_28);
     if (v0 != 0) {
         return 4;
     }
-    u32 v1 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 40)) + 32)))(*(u32 *)(a0 + 40));
+    u32 v1 = ((u32 (*)(u8 *))(*(void ***)a0->m_28)[8])(a0->m_28);
     if (v1 != 0) {
         return 3;
     }
-    u32 v2 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 40)) + 36)))(*(u32 *)(a0 + 40));
+    u32 v2 = ((u32 (*)(u8 *))(*(void ***)a0->m_28)[9])(a0->m_28);
     if (v2 != 0) {
         return 1;
     }
-    u32 v3 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 40)) + 12)))(*(u32 *)(a0 + 40));
+    u32 v3 = ((u32 (*)(u8 *))(*(void ***)a0->m_28)[3])(a0->m_28);
     return (v3 != 0 ? 2 : v3);
 }
 

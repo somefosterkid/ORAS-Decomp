@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllFieldEventSkatePipe/Unk_f_DllFieldEventSkatePipe_0000118C_Arg0.h"
 #include "DllFieldEventSkatePipe/Unk_f_DllFieldEventSkatePipe_0000068C_Arg0.h"
 #include "DllFieldEventSkatePipe/Unk_f_DllFieldEventSkatePipe_000006C0_Arg0.h"
 #include "DllFieldEventSkatePipe/Unk_f_DllFieldEventSkatePipe_00001024_Arg0.h"
@@ -90,17 +91,17 @@ u32 f_DllFieldEventSkatePipe_00001164(Unk_f_DllFieldEventSkatePipe_00001164_Arg0
 }
 
 //! DllFieldEventSkatePipe:0x0000118C f_DllFieldEventSkatePipe_0000118C
-u32 f_DllFieldEventSkatePipe_0000118C(u8 *a0)
+u32 f_DllFieldEventSkatePipe_0000118C(Unk_f_DllFieldEventSkatePipe_0000118C_Arg0 *a0)
 {
-    ((u32 (*)(u32, u32, u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 28)) + 12)))(*(u32 *)(a0 + 28), (u32)0, (u32)0);
-    u32 v1 = f_DllFieldEventSkatePipe_00000180(*(u32 *)(a0 + 32));
+    ((u32 (*)(u8 *, u32, u32))(*(void ***)a0->m_1C)[3])(a0->m_1C, (u32)0, (u32)0);
+    u32 v1 = f_DllFieldEventSkatePipe_00000180(a0->m_20);
     if (v1 == 0) {
         return v1;
     }
-    f_DllFieldEventSkatePipe_00000308(*(u32 *)(a0 + 32), *(u8 *)(a0 + 48));
-    f_DllFieldEventSkatePipe_00000310(*(u32 *)(a0 + 32), (u32)0x800);
-    u32 v4 = f_DllFieldEventSkatePipe_00000188(*(u32 *)(a0 + 32));
-    f_DllFieldEventSkatePipe_00000318(*(u32 *)(a0 + 32), (u32)0x25, v4);
+    f_DllFieldEventSkatePipe_00000308(a0->m_20, a0->m_30);
+    f_DllFieldEventSkatePipe_00000310(a0->m_20, (u32)0x800);
+    u32 v4 = f_DllFieldEventSkatePipe_00000188(a0->m_20);
+    f_DllFieldEventSkatePipe_00000318(a0->m_20, (u32)0x25, v4);
     return 1;
 }
 

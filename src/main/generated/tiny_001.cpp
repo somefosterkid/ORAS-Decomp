@@ -1,6 +1,13 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_00215060_Arg0.h"
+#include "main/Unk_sub_00215190_Arg0.h"
+#include "main/Unk_sub_002151C0_Arg0.h"
+#include "main/Unk_sub_002151EC_Arg0.h"
+#include "main/Unk_sub_002337C8_Arg0.h"
+#include "main/Unk_sub_00233998_Arg0.h"
+#include "main/Unk_sub_00271548_Arg0.h"
 #include "main/Unk_sub_00133150_Arg0.h"
 #include "main/Unk_sub_0016CE38_Arg0.h"
 #include "main/Unk_sub_00171BD4_Arg0.h"
@@ -461,27 +468,27 @@ void sub_00214B78(u8 *a0)
 }
 
 //! 0x00215060 sub_00215060
-u32 sub_00215060(u8 *a0)
+u32 sub_00215060(Unk_sub_00215060_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 32) == 0) {
+    if (a0->m_20 == 0) {
         u32 v0 = ((u32 (*)(u8 *, u32, u32))(*(void ***)a0)[36])((u8 *)a0, (u32)0, (u32)0);
         return v0;
     }
-    u32 v0 = ((u32 (*)(u8 *, u32, u32))(*(void ***)a0)[36])((u8 *)a0, *(u32 *)((u8 *)*(u32 *)(a0 + 32) + 16), *(u32 *)((u8 *)*(u32 *)(a0 + 32) + 12));
+    u32 v0 = ((u32 (*)(u8 *, u32, u32))(*(void ***)a0)[36])((u8 *)a0, a0->m_20->m_10, a0->m_20->m_C);
     return v0;
 }
 
 //! 0x00215190 sub_00215190
-u32 sub_00215190(u8 *a0)
+u32 sub_00215190(Unk_sub_00215190_Arg0 *a0)
 {
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 20)) + 84)))(*(u32 *)(a0 + 20));
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0->m_14)[21])(a0->m_14);
     return v0;
 }
 
 //! 0x002151C0 sub_002151C0
-u32 sub_002151C0(u8 *a0)
+u32 sub_002151C0(Unk_sub_002151C0_Arg0 *a0)
 {
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 20)) + 60)))(*(u32 *)(a0 + 20));
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0->m_14)[15])(a0->m_14);
     return v0;
 }
 
@@ -493,9 +500,9 @@ bool sub_002151D0(u32 a0, u32 a1)
 }
 
 //! 0x002151EC sub_002151EC
-u32 sub_002151EC(u8 *a0)
+u32 sub_002151EC(Unk_sub_002151EC_Arg0 *a0)
 {
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 20)) + 88)))(*(u32 *)(a0 + 20));
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0->m_14)[22])(a0->m_14);
     return v0;
 }
 
@@ -885,12 +892,12 @@ void sub_0023235C()
 }
 
 //! 0x002337C8 sub_002337C8
-u32 sub_002337C8(u8 *a0)
+u32 sub_002337C8(Unk_sub_002337C8_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 144) == 0) {
+    if (a0->m_90 == 0) {
         return 1;
     }
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 144)) + 28)))(*(u32 *)(a0 + 144));
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0->m_90)[7])(a0->m_90);
     return v0;
 }
 
@@ -900,12 +907,12 @@ void sub_002338AC()
 }
 
 //! 0x00233998 sub_00233998
-u32 sub_00233998(u8 *a0)
+u32 sub_00233998(Unk_sub_00233998_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 144) == 0) {
+    if (a0->m_90 == 0) {
         return 1;
     }
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 144)) + 52)))(*(u32 *)(a0 + 144));
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0->m_90)[13])(a0->m_90);
     return v0;
 }
 
@@ -1986,10 +1993,10 @@ void sub_00271434()
 }
 
 //! 0x00271548 sub_00271548
-u16 sub_00271548(u8 *a0)
+u16 sub_00271548(Unk_sub_00271548_Arg0 *a0)
 {
     ((u32 (*)(u8 *))(*(void ***)a0)[15])((u8 *)a0);
-    return *(u16 *)(a0 + 20);
+    return a0->m_14;
 }
 
 //! 0x00271B70 sub_00271B70

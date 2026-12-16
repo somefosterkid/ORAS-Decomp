@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllLiveCup/Unk_f_DllLiveCup_00002088_Arg0.h"
+#include "DllLiveCup/Unk_f_DllLiveCup_0000262C_Arg0.h"
+#include "DllLiveCup/Unk_f_DllLiveCup_00002918_Arg0.h"
 #include "DllLiveCup/Unk_f_DllLiveCup_00004060_Arg0.h"
 #include "DllLiveCup/Unk_f_DllLiveCup_00004094_Arg0.h"
 #include "DllLiveCup/Unk_f_DllLiveCup_00005D6C_Arg0.h"
@@ -66,16 +69,16 @@ void f_DllLiveCup_00001E90()
 }
 
 //! DllLiveCup:0x00002088 f_DllLiveCup_00002088
-u32 f_DllLiveCup_00002088(u8 *a0, u32 a1)
+u32 f_DllLiveCup_00002088(Unk_f_DllLiveCup_00002088_Arg0 *a0, u32 a1)
 {
-    if (*(u32 *)(a0 + 132) == 0) {
+    if (a0->m_84 == 0) {
         return 1;
     }
     u32 v0 = f_DllLiveCup_000003C8(a1, (u32)0x10, (u32)0);
     if (v0 == 0) {
         return 1;
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 132)) + 12)))(*(u32 *)(a0 + 132));
+    ((u32 (*)(u8 *))(*(void ***)a0->m_84)[3])(a0->m_84);
     return 0;
 }
 
@@ -102,16 +105,16 @@ void f_DllLiveCup_0000242C()
 }
 
 //! DllLiveCup:0x0000262C f_DllLiveCup_0000262C
-u32 f_DllLiveCup_0000262C(u8 *a0, u32 a1)
+u32 f_DllLiveCup_0000262C(Unk_f_DllLiveCup_0000262C_Arg0 *a0, u32 a1)
 {
-    if (*(u32 *)(a0 + 132) == 0) {
+    if (a0->m_84 == 0) {
         return 1;
     }
     u32 v0 = f_DllLiveCup_000003D0(a1);
     if (v0 == 0) {
         return 1;
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 132)) + 12)))(*(u32 *)(a0 + 132));
+    ((u32 (*)(u8 *))(*(void ***)a0->m_84)[3])(a0->m_84);
     return 0;
 }
 
@@ -127,19 +130,19 @@ void f_DllLiveCup_000027A8()
 }
 
 //! DllLiveCup:0x00002918 f_DllLiveCup_00002918
-u32 f_DllLiveCup_00002918(u8 *a0, u32 a1)
+u32 f_DllLiveCup_00002918(Unk_f_DllLiveCup_00002918_Arg0 *a0, u32 a1)
 {
-    if (*(u32 *)(a0 + 132) == 0) {
+    if (a0->m_84 == 0) {
         return 1;
     }
-    if (*(u8 *)(a0 + 136) != 1) {
+    if (a0->m_88 != 1) {
         return 1;
     }
     u32 v0 = f_DllLiveCup_000003C8(a1, (u32)0x20, (u32)0);
     if (v0 == 0) {
         return 1;
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 132)) + 8)))(*(u32 *)(a0 + 132));
+    ((u32 (*)(u8 *))(*(void ***)a0->m_84)[2])(a0->m_84);
     return 0;
 }
 

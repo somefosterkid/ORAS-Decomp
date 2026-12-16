@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllPssPlaySelect/Unk_f_DllPssPlaySelect_00000D44_Arg0.h"
 #include "DllPssPlaySelect/Unk_f_DllPssPlaySelect_000007C4_Arg0.h"
 #include "DllPssPlaySelect/Unk_f_DllPssPlaySelect_000004CC_Arg0.h"
 
@@ -50,14 +51,14 @@ void f_DllPssPlaySelect_000007D4()
 }
 
 //! DllPssPlaySelect:0x00000D44 f_DllPssPlaySelect_00000D44
-u32 f_DllPssPlaySelect_00000D44(u8 *a0)
+u32 f_DllPssPlaySelect_00000D44(Unk_f_DllPssPlaySelect_00000D44_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 36) == 0) {
-        f_DllPssPlaySelect_000002A0(*(u32 *)(a0 + 32));
+    if (a0->m_24 == 0) {
+        f_DllPssPlaySelect_000002A0(a0->m_20);
         return 1;
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36)) + 28)))(*(u32 *)(a0 + 36));
-    f_DllPssPlaySelect_000002A0(*(u32 *)(a0 + 32));
+    ((u32 (*)(u8 *))(*(void ***)a0->m_24)[7])(a0->m_24);
+    f_DllPssPlaySelect_000002A0(a0->m_20);
     return 1;
 }
 

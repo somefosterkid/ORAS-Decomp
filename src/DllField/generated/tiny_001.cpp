@@ -1,6 +1,11 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllField/Unk_f_DllField_000D8F2C_Arg0.h"
+#include "DllField/Unk_f_DllField_000E404C_Arg1.h"
+#include "DllField/Unk_f_DllField_000E4710_Arg1.h"
+#include "DllField/Unk_f_DllField_000E9038_Arg0.h"
+#include "DllField/Unk_f_DllField_000E92A0_Arg0.h"
 #include "DllField/Unk_f_DllField_0004A71C_Arg0.h"
 #include "DllField/Unk_f_DllField_0004B5F4_Arg0.h"
 #include "DllField/Unk_f_DllField_0004BE10_Arg1.h"
@@ -2305,12 +2310,12 @@ void f_DllField_000D8EA8()
 }
 
 //! DllField:0x000D8F2C f_DllField_000D8F2C
-u32 f_DllField_000D8F2C(u8 *a0)
+u32 f_DllField_000D8F2C(Unk_f_DllField_000D8F2C_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 148) == 0) {
-        return *(u32 *)(a0 + 32);
+    if (a0->m_94 == 0) {
+        return a0->m_20;
     }
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 148)) + 36)))(*(u32 *)(a0 + 148));
+    u32 v0 = ((u32 (*)(u8 *))(*(void ***)a0->m_94)[9])(a0->m_94);
     return v0;
 }
 
@@ -3198,16 +3203,16 @@ void f_DllField_000E3C48()
 }
 
 //! DllField:0x000E404C f_DllField_000E404C
-u32 f_DllField_000E404C(u32 a0, u8 *a1)
+u32 f_DllField_000E404C(u32 a0, Unk_f_DllField_000E404C_Arg1 *a1)
 {
-    u32 v0 = ((u32 (*)(u32, u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a1 + 8)) + 244)))(*(u32 *)(a1 + 8), (u32)1);
+    u32 v0 = ((u32 (*)(u8 *, u32))(*(void ***)a1->m_8)[61])(a1->m_8, (u32)1);
     return (v0 != 0 ? 1 : v0);
 }
 
 //! DllField:0x000E4710 f_DllField_000E4710
-u32 f_DllField_000E4710(u32 a0, u8 *a1)
+u32 f_DllField_000E4710(u32 a0, Unk_f_DllField_000E4710_Arg1 *a1)
 {
-    u32 v0 = ((u32 (*)(u32, u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a1 + 4)) + 244)))(*(u32 *)(a1 + 4), (u32)0);
+    u32 v0 = ((u32 (*)(u8 *, u32))(*(void ***)a1->m_4)[61])(a1->m_4, (u32)0);
     return (v0 != 0 ? 1 : v0);
 }
 
@@ -3294,38 +3299,38 @@ void f_DllField_000E8AAC()
 }
 
 //! DllField:0x000E9038 f_DllField_000E9038
-u32 f_DllField_000E9038(u8 *a0, u32 a1)
+u32 f_DllField_000E9038(Unk_f_DllField_000E9038_Arg0 *a0, u32 a1)
 {
-    if (*(u32 *)(a0 + 8) == 0) {
+    if (a0->m_8 == 0) {
         return 1;
     }
     if (a1 == 0x21) {
-        ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 8)))))(*(u32 *)(a0 + 8));
+        ((u32 (*)(u8 *))(*(void ***)a0->m_8)[0])(a0->m_8);
         return 0;
     }
     if (a1 == 0x27) {
-        ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 8)) + 4)))(*(u32 *)(a0 + 8));
+        ((u32 (*)(u8 *))(*(void ***)a0->m_8)[1])(a0->m_8);
         return 0;
     }
     if (a1 == 0x3C) {
-        ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 8)) + 8)))(*(u32 *)(a0 + 8));
+        ((u32 (*)(u8 *))(*(void ***)a0->m_8)[2])(a0->m_8);
         return 0;
     }
     return 1;
 }
 
 //! DllField:0x000E92A0 f_DllField_000E92A0
-u32 f_DllField_000E92A0(u8 *a0, u32 a1)
+u32 f_DllField_000E92A0(Unk_f_DllField_000E92A0_Arg0 *a0, u32 a1)
 {
-    if (*(u32 *)(a0 + 4) == 0) {
+    if (a0->m_4 == 0) {
         return 1;
     }
     if (a1 == 2) {
-        ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 4)))))(*(u32 *)(a0 + 4));
+        ((u32 (*)(u8 *))(*(void ***)a0->m_4)[0])(a0->m_4);
         return 0;
     }
     if (a1 == 0xB) {
-        ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 4)) + 8)))(*(u32 *)(a0 + 4));
+        ((u32 (*)(u8 *))(*(void ***)a0->m_4)[2])(a0->m_4);
         return 0;
     }
     return 1;
