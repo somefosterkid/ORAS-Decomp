@@ -3,34 +3,20 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005E1144_H
 
 #include "types.h"
+#include "proto/sub_0011F074.h"
+#include "main/Unk_main_vtable_005E0FD0.h"
 
+u32 sub_004C7224(u32 a, void *b);
+u32 sub_00133218(u32 a, u32 b);
 
-// module code.bin; vtable of 12 slots
-// RTTI: ...::HeroIcon
-//   base ...::PlayerIcon at +0x0 (Unk_main_vtable_005E0FD0)
-class Unk_main_vtable_005E1144 {
+// HeroIcon (RTTI), derived from PlayerIcon (Unk_main_vtable_005E0FD0, fields +0x4..+0x17)
+class Unk_main_vtable_005E1144 : public Unk_main_vtable_005E0FD0 {
 public:
-    Unk_main_vtable_005E1144();  // ctor code.bin:0047EFB4
     virtual ~Unk_main_vtable_005E1144();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3(f32 f0, f32 f1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
+    virtual void vf9();
     virtual void vf11();  // slot 11
-    void * m_4;  // +0x4, 7 fn
-    u16 m_8;  // +0x8, 5 fn
-    s8 m_a;  // +0xa, 12 fn
-    u8 m_b;  // +0xb, 7 fn
-    u32 m_c;  // +0xc, 5 fn
-    u32 m_10;  // +0x10, 6 fn
-    void * m_14;  // +0x14, 7 fn
     s8 m_18;  // +0x18, 4 fn
-    u8 m_19;  // +0x19, 4 fn
+    s8 m_19;  // +0x19, 4 fn
     s8 m_1a;  // +0x1a, 2 fn
     u8 unk_1B[0x1];
     u32 m_1c;  // +0x1c, 2 fn
@@ -49,8 +35,8 @@ public:
     u32 m_50;  // +0x50, 2 fn
     u32 m_54;  // +0x54, 2 fn
     u32 m_58;  // +0x58, 2 fn
-    u32 m_5c;  // +0x5c, 4 fn
-    u32 m_60;  // +0x60, 3 fn
+    s32 m_5c;  // +0x5c, 4 fn
+    s32 m_60;  // +0x60, 3 fn
     void * m_64;  // +0x64, 3 fn
     u32 m_68;  // +0x68, 3 fn
 };
