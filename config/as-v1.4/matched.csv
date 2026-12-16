@@ -5816,6 +5816,7 @@ where,symbol,source,key
 0x0044D228,Unk_main_vtable_005E066CD1Ev,src/main/unsorted/Unk_main_vtable_005E066C.cpp,307d46f911cb1032
 0x0044D280,sub_0044D280,src/main/generated/tiny_004.cpp,d556444ab2d02818
 0x0044D288,sub_main_0044D288,src/main/landlint/main_0044D288.cpp,a46a080dc7865317
+0x0044D2D4,Unk_main_vtable_005E067C::~Unk_main_vtable_005E067C@D0,src/main/Unk_main_vtable_005E067C.cpp,c9dc04494a197e26
 0x0044D318,Unk_main_vtable_005E067C::Unk_main_vtable_005E067C,src/main/Unk_main_vtable_005E067C.cpp,ea4ff42d03112047
 0x0044D468,sub_0044D468,src/main/generated/tiny_004.cpp,4eacdac8b910f3e9
 0x0044DE70,sub_main_0044DE70,src/main/landlint/main_0044DE70.cpp,a8cfbfce0edefa8a
