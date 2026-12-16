@@ -4121,6 +4121,8 @@ where,symbol,source,key
 0x0039C1E8,sub_main_0039C1E8,src/main/autoport/main_0039BF5C.cpp,8ccd722f645a138c
 0x0039D210,sub_main_0039D210,src/main/autoport/main_0039CF84.cpp,cc526536d53c0f60
 0x0039D358,_ZN24Unk_main_vtable_005DE120D1Ev,src/main/unsorted/Unk_main_vtable_005DE120.cpp,eebe82a88f4ea7bd
+0x0039E134,Unk_main_vtable_005DE154::~Unk_main_vtable_005DE154@D0,src/main/Unk_main_vtable_005DE154_D0.cpp,a86c38d115a58a4a
+0x0039E1B8,Unk_main_vtable_005DE154::~Unk_main_vtable_005DE154@D1,src/main/Unk_main_vtable_005DE154.cpp,7a984e7087513022
 0x0039E258,Unk_main_vtable_005DE168D0Ev,src/main/unsorted/DeletingDtors.cpp,a1efeeec6e2ad3d0
 0x0039E25C,sub_0039E25C,src/main/generated/tiny_002.cpp,2ba2b5d3f5bc42cc
 0x0039EAD4,sub_0039EAD4,src/main/generated/family_004.cpp,ebc7b36aaa34b160
