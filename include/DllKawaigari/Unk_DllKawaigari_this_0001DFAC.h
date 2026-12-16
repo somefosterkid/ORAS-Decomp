@@ -23,6 +23,8 @@ public:
     void *m_1BC;  // 1 fn
     u8 unk_1C0[0xc];
     u32 m_1CC;  // 1 fn
+
+    bool f_DllKawaigari_0001F2C8(u32 mode);
 };
 
 // 32-bit layout: at least 0x1d0 bytes (highest member seen); allocation size unknown

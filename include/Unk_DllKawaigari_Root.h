@@ -41,6 +41,7 @@ public:
     virtual void vf_1c(u32 a1);
 };
 
+struct Unk_DllBattle_Child;
 class Unk_KawaigariSub {
 public:
     u8 unk_0[0x14];
@@ -48,6 +49,8 @@ public:
     void* m_18;
     u8 unk_1c[0x4C];
     Unk_KawaigariNode* m_68;
+    u8 unk_6c[0x8C];
+    Unk_DllBattle_Child* m_f8;
 };
 
 class Unk_KawaigariBufInfo {
