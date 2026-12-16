@@ -1,0 +1,68 @@
+//! 0x00346AE0 sub_main_00346AE0
+#include "types.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_5_0.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_5.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_6_0.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_6.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_4_0.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_4.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_3_0.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_3.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_2_0.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_2.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0_0.h"
+#include "main/Unk_sub_main_00346AE0_temp_r0.h"
+#include "main/Unk_sub_main_00346AE0_Arg0.h"
+//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
+typedef long long s64;
+typedef unsigned long long u64;
+
+
+extern "C" s32 _ZdlPv(...);
+extern "C" s32 sub_main_00453470(...);
+
+
+extern "C" void sub_main_00346AE0(Unk_sub_main_00346AE0_Arg0 *arg0) {
+    Unk_sub_main_00346AE0_temp_r0 *temp_r0;
+    Unk_sub_main_00346AE0_temp_r0_2 *temp_r0_2;
+    Unk_sub_main_00346AE0_temp_r0_3 *temp_r0_3;
+    Unk_sub_main_00346AE0_temp_r0_4 *temp_r0_4;
+    Unk_sub_main_00346AE0_temp_r0_5 *temp_r0_5;
+    Unk_sub_main_00346AE0_temp_r0_6 *temp_r0_6;
+
+    temp_r0 = arg0->m_204;
+    if (temp_r0 != 0) {
+        temp_r0->m_0->m_4(temp_r0);
+        arg0->m_204 = 0;
+    }
+    temp_r0_2 = arg0->m_200;
+    if (temp_r0_2 != 0) {
+        temp_r0_2->m_0->m_4(temp_r0_2);
+        arg0->m_200 = 0;
+    }
+    temp_r0_3 = arg0->m_1FC;
+    if (temp_r0_3 != 0) {
+        temp_r0_3->m_0->m_4(temp_r0_3);
+        arg0->m_1FC = 0;
+    }
+    temp_r0_4 = arg0->m_1F8;
+    if (temp_r0_4 != 0) {
+        temp_r0_4->m_0->m_4(temp_r0_4);
+        arg0->m_1F8 = 0;
+    }
+    temp_r0_5 = arg0->m_1F0;
+    if (temp_r0_5 != 0) {
+        temp_r0_5->m_0->m_4(temp_r0_5);
+        arg0->m_1F0 = 0;
+    }
+    temp_r0_6 = arg0->m_1F4;
+    if (temp_r0_6 != 0) {
+        temp_r0_6->m_0->m_4(temp_r0_6);
+        arg0->m_1F4 = 0;
+    }
+    if (arg0->m_1EC != 0) {
+        sub_main_00453470();
+        _ZdlPv();
+        arg0->m_1EC = 0;
+    }
+}
