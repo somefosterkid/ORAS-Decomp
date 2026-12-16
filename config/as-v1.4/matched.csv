@@ -9355,6 +9355,7 @@ DllBattle:0x0005A7A0,Unk_DllBattle_vtable_000E6178D2Ev,src/DllBattle/Unk_DllBatt
 DllBattle:0x0005ADD4,f_DllBattle_0005ADD4,src/DllBattle/unit_517D0.cpp,a62fdd0852565314
 DllBattle:0x0005B8D4,f_DllBattle_0005B8D4,src/DllBattle/unit_517D0.cpp,0f7c7534f9579106
 DllBattle:0x0005BA4C,f_DllBattle_0005BA4C,src/DllBattle/unsorted/ByteFill.cpp,03544002226c775a
+DllBattle:0x0005BC04,sub_DllBattle_0005BC04,src/DllBattle/autoport/DllBattle_0005BC04.cpp,8ad9f70dfc118eb5
 DllBattle:0x0005BCEC,f_DllBattle_0005BCEC,src/DllBattle/unit_517D0.cpp,2229b44d9c556892
 DllBattle:0x0005C39C,f_DllBattle_0005C39C,src/DllBattle/unsorted/f_DllBattle_0005C39C.cpp,269efadd9507b805
 DllBattle:0x0005C95C,f_DllBattle_0005C95C,src/DllBattle/generated/tiny_000.cpp,14053779c0038b31
