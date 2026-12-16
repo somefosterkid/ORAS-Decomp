@@ -109,7 +109,7 @@ void f_DllFieldEventSkatePipe_000012BC()
 //! DllFieldEventSkatePipe:0x000012C0 f_DllFieldEventSkatePipe_000012C0
 void f_DllFieldEventSkatePipe_000012C0(u8 *a0, u8 *a1)
 {
-    *(u32 *)(a0 + 36) = (u32)((u8 *)*(u32 *)(a1 + 28) + 288);
+    *(u32 *)(a0 + 36) = (u32)(*(u32 *)(a1 + 28) + 288);
 }
 
 //! DllFieldEventSkatePipe:0x00001430 f_DllFieldEventSkatePipe_00001430
@@ -130,7 +130,7 @@ void f_DllFieldEventSkatePipe_00001430(u8 *a0)
     f_DllFieldEventSkatePipe_00000310(*(u32 *)(a0 + 32), (u32)0x800);
     u32 v5 = f_DllFieldEventSkatePipe_00000188(*(u32 *)(a0 + 32));
     f_DllFieldEventSkatePipe_00000318(*(u32 *)(a0 + 32), (u32)0x62, v5);
-    *(u16 *)(a0 + 50) = (u16)((u8 *)*(u16 *)(a0 + 50) + 1);
+    *(u16 *)(a0 + 50) = (u16)(*(u16 *)(a0 + 50) + 1);
 }
 
 //! DllFieldEventSkatePipe:0x000014AC f_DllFieldEventSkatePipe_000014AC

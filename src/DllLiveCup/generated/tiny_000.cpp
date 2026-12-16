@@ -265,7 +265,7 @@ void f_DllLiveCup_00006C68()
 //! DllLiveCup:0x00007648 f_DllLiveCup_00007648
 void f_DllLiveCup_00007648(u8 *a0)
 {
-    if ((u32)((u8 *)*(u32 *)(a0 + 52) - 1) >= 0xC) {
+    if ((u32)(*(u32 *)(a0 + 52) - 1) >= 0xC) {
         return;
     }
     if (*(u8 *)(a0 + 90) != 1) {
@@ -278,7 +278,7 @@ void f_DllLiveCup_00007648(u8 *a0)
 //! DllLiveCup:0x00007690 f_DllLiveCup_00007690
 u8 *f_DllLiveCup_00007690(u8 *a0)
 {
-    if ((u32)((u8 *)*(u32 *)(a0 + 52) - 1) >= 0xC) {
+    if ((u32)(*(u32 *)(a0 + 52) - 1) >= 0xC) {
         return a0;
     }
     if (*(u8 *)(a0 + 90) == 3) {
