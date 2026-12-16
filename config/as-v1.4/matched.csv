@@ -3814,7 +3814,9 @@ where,symbol,source,key
 0x003B5754,sub_003B5754,src/main/generated/tiny_003.cpp,42567be2838617a5
 0x003B575C,sub_003B575C,src/main/generated/tiny_003.cpp,94c2a0e8e7174a26
 0x003B5958,sub_main_003B5958,src/main/m2c/main_003B56CC.cpp,cc3a57e61ff0ccf0
+0x003B5ACC,Unk_main_vtable_005DE8D4::~Unk_main_vtable_005DE8D4@D0,src/main/Unk_main_vtable_005DE8D4.cpp,5463268b79afbae0
 0x003B5B34,sub_003B5B34,src/main/generated/tiny_003.cpp,8ac6f78d73cd99a0
+0x003B5B38,Unk_main_vtable_005DE8D4::~Unk_main_vtable_005DE8D4@D1,src/main/Unk_main_vtable_005DE8D4.cpp,cba8cadf6884bfae
 0x003B5BD4,sub_003B5BD4,src/main/generated/tiny_003.cpp,74b0242c2e3683bb
 0x003B5C8C,sub_003B5C8C,src/main/generated/tiny_003.cpp,a507a0229ad5da70
 0x003B5CA4,sub_003B5CA4,src/main/generated/tiny_003.cpp,81ff396713322fcf

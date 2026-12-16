@@ -14,15 +14,20 @@ struct Unk_main_vtable_005DE8D4_Table {
     Unk_main_vtable_005DE8D4_Record m_records[6];
 };
 
+// The object held at +0xC: destroyed through its virtual destructor (vtable slot 1 is the deleting one).
+struct Unk_main_vtable_005DE8D4_Child {
+    virtual ~Unk_main_vtable_005DE8D4_Child();
+};
+
 // The class, its fields and names are guesses; only the offsets and slots are the game's (size 0x10).
 struct Unk_main_vtable_005DE8D4 {
     Unk_main_vtable_005DE8D4(void* heap);   // code.bin:0x003B59E4
     virtual void Load(Unk_main_vtable_005DE8D4_Record* record);   // slot 0
     virtual void vf1();
     virtual ~Unk_main_vtable_005DE8D4();     // slot 2 (deleting)
-    u32 m_4;
-    u32 m_8;
-    u32 m_c;
+    u8* m_4;
+    u8* m_8;
+    Unk_main_vtable_005DE8D4_Child* m_c;
 };
 
 
