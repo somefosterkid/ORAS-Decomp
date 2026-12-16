@@ -1,0 +1,11 @@
+//! 0x0029C3C0 sub_main_0029C3C0
+#include "types.h"
+//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
+typedef long long s64;
+typedef unsigned long long u64;
+extern "C" s32 sub_main_001797E4(...);
+
+extern "C" void sub_main_0029C3C0(s32 arg0, s32 arg1) {
+    sub_main_001797E4(arg0, arg1 + 8, 8);
+    sub_main_001797E4(arg0, arg1 + 0x10, 4);
+}
