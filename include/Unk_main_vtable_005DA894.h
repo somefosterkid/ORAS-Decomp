@@ -7,6 +7,7 @@
 class Unk_main_vtable_005DA894 {
 public:
     Unk_main_vtable_005DA894();  // a constructor, code.bin:0017F3C8: it reads nothing but this (ctors.csv)
+    Unk_main_vtable_005DA894(const Unk_main_vtable_005DA894& other);  // code.bin:0017F3C8+: 0018BEE4
     virtual ~Unk_main_vtable_005DA894();
 
     // data members, from how the class's functions use this (tools/fields.py)
