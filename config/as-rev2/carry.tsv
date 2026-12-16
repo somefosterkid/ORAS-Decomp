@@ -69,7 +69,7 @@ DllPssMainMenu	23	23	800	0	0	0	0
 DllPssMessageWindow	20	20	844	0	0	0	0
 DllPssPlaySelect	25	25	584	0	0	0	0
 DllPssRuleSelect	32	31	664	0	1	0	0
-DllPuzzle	36	36	1100	0	0	0	0
+DllPuzzle	37	37	1196	0	0	0	0
 DllRandomTrade	31	31	632	0	0	0	0
 DllReport	21	21	272	0	0	0	0
 DllSangoIntro	41	41	1372	0	0	0	0
