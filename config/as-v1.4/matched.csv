@@ -2286,6 +2286,7 @@ where,symbol,source,key
 0x002A4DA8,sub_002A4DA8,src/main/generated/family_000.cpp,18a2e0f82a955dfc
 0x002A4DB8,sub_002A4DB8,src/main/generated/fwd_002A4DB8.cpp,78d5ee7d8b019156
 0x002A58F0,sub_002A58F0,src/main/unsorted/sub_002A58F0.cpp,666b23a76ebe9257
+0x002A5B74,sub_main_002A5B74,src/main/autoport/main_002A5B74.cpp,9419083084ea96e4
 0x002A6610,sub_main_002A6610,src/main/landlint/main_002A6610.cpp,d70837afa930c301
 0x002A6694,sub_002A6694,src/main/unsorted/sub_002A6694.cpp,a86f80b047622769
 0x002AA630,sub_002AA630,src/main/generated/family_000.cpp,6f5ca025aca737f1
