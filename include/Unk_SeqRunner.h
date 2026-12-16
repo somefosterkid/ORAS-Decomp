@@ -41,12 +41,53 @@ struct SeqManagerInner {
     s32 m_14;
 };
 
+struct SeqLimit {
+    u8 pad_00[0xc];
+    u16 m_0c;
+};
+
+struct SeqConfig {
+    u8 pad_00[0x28];
+    SeqLimit* m_28;
+};
+
+struct SeqRoot {
+    u8 pad_00[0x1c];
+    SeqConfig* m_1c;
+};
+
 // the global state block (data_005F46FC)
 struct SeqGlobals {
     u8 pad_00[0xc];
-    void* m_0c;
+    SeqRoot* m_0c;
     u8 pad_10[0xc];
     SeqManagerInner* m_1c;
+};
+
+// the entry description built on the stack by SeqSlots::Add
+struct SeqEntryInit {
+    u8 m_00;
+    s32 m_04;
+    u32 m_08;
+    u32 m_0c;
+    u32 m_10;
+    u16 m_14;
+    u16 m_16;
+    u32 m_18;
+    u16 m_1c;
+};
+
+// five slots of (id, value); 0xFFFF marks a free slot
+class SeqSlots {
+public:
+    u8 pad_00[8];
+    u32 m_08;
+    u32 m_0c;
+    u8 pad_10[8];
+    u32 m_18[5];
+    u32 m_2c[5];
+
+    u32 Add(u32 id);
 };
 
 class SeqRunner {
