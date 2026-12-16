@@ -6,4 +6,4 @@
 
 // the u32 at +0x10, read
 //! code.bin:0x004E7C60 sub_004E7C60
-u32 Unk_004E7C60::sub_004E7C60() { return m_10; }
+Unk_004E7C60Node* Unk_004E7C60::sub_004E7C60() { return m_10; }

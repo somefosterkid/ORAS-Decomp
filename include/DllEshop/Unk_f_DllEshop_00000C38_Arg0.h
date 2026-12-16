@@ -1,0 +1,15 @@
+// per-function argument layout: fields at the offsets the code touches, pads between (g6t99 rawoff.py)
+#ifndef INCLUDE_UNK_F_DLLESHOP_00000C38_ARG0_H
+#define INCLUDE_UNK_F_DLLESHOP_00000C38_ARG0_H
+
+#include "types.h"
+
+struct Unk_f_DllEshop_00000C38_Arg0 {
+    u8 pad_0[185];
+    u8 m_B9;
+    u8 m_BA;
+    u8 pad_BB[5];
+    u32 m_C0;
+};
+
+#endif

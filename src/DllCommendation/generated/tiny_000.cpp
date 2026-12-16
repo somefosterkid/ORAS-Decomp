@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllCommendation/Unk_f_DllCommendation_00000A94_Arg0.h"
+#include "DllCommendation/Unk_f_DllCommendation_00000AC0_Arg0.h"
 
 u32 f_DllCommendation_00000290(u32, u32, u32);
 u32 f_DllCommendation_00000298(u32);
@@ -13,21 +15,21 @@ u32 f_DllCommendation_00000500(u8 *a0)
 }
 
 //! DllCommendation:0x00000A94 f_DllCommendation_00000A94
-bool f_DllCommendation_00000A94(u8 *a0, u32 a1)
+bool f_DllCommendation_00000A94(Unk_f_DllCommendation_00000A94_Arg0 *a0, u32 a1)
 {
     u32 v0 = f_DllCommendation_00000290(a1, (u32)0x30, (u32)0);
     if (v0 != 0) {
-        *(u8 *)(a0 + 136) = (u8)1;
+        a0->m_88 = (u8)1;
     }
     return (v0 == 0);
 }
 
 //! DllCommendation:0x00000AC0 f_DllCommendation_00000AC0
-bool f_DllCommendation_00000AC0(u8 *a0, u32 a1)
+bool f_DllCommendation_00000AC0(Unk_f_DllCommendation_00000AC0_Arg0 *a0, u32 a1)
 {
     u32 v0 = f_DllCommendation_00000298(a1);
     if (v0 != 0) {
-        *(u8 *)(a0 + 136) = (u8)1;
+        a0->m_88 = (u8)1;
     }
     return (v0 == 0);
 }

@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllStatus/Unk_f_DllStatus_0000537C_Arg0.h"
+#include "DllStatus/Unk_f_DllStatus_00008DD0_Arg2.h"
+#include "DllStatus/Unk_f_DllStatus_0000E984_Arg2.h"
 
 extern "C" u8 data_DllStatus_00015530[];
 u32 f_DllStatus_00005F70(u32, u32);
@@ -62,9 +65,9 @@ u32 f_DllStatus_00005358(u8 *a0, u8 *a1)
 }
 
 //! DllStatus:0x0000537C f_DllStatus_0000537C
-u8 *f_DllStatus_0000537C(u8 *a0, u8 *a1)
+u8 * f_DllStatus_0000537C(Unk_f_DllStatus_0000537C_Arg0 *a0, u8 *a1)
 {
-    u32 v0 = f_DllStatus_000005C8(*(u32 *)(a0 + 8));
+    u32 v0 = f_DllStatus_000005C8(a0->m_8);
     return (a1 != 0 ? (a1 - 1) : ((u8 *)(a1 != 0 ? (u32)(a1 - 1) : v0) - 1));
 }
 
@@ -104,9 +107,9 @@ void f_DllStatus_00008DCC()
 }
 
 //! DllStatus:0x00008DD0 f_DllStatus_00008DD0
-u32 f_DllStatus_00008DD0(u32 a0, u32 a1, u8 *a2)
+u32 f_DllStatus_00008DD0(u32 a0, u32 a1, Unk_f_DllStatus_00008DD0_Arg2 *a2)
 {
-    *(u8 *)(a2 + 12) = (u8)1;
+    a2->m_C = (u8)1;
     return 1;
 }
 
@@ -167,9 +170,9 @@ void f_DllStatus_0000E970(u32 a0, u32 a1)
 }
 
 //! DllStatus:0x0000E984 f_DllStatus_0000E984
-u32 f_DllStatus_0000E984(u32 a0, u32 a1, u8 *a2)
+u32 f_DllStatus_0000E984(u32 a0, u32 a1, Unk_f_DllStatus_0000E984_Arg2 *a2)
 {
-    *(u8 *)(a2 + 12) = (u8)1;
+    a2->m_C = (u8)1;
     return 1;
 }
 

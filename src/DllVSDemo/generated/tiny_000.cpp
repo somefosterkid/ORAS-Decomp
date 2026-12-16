@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllVSDemo/Unk_f_DllVSDemo_000004C8_Arg0.h"
 
 u32 f_DllVSDemo_00000198(u32, u32);
 u32 f_DllVSDemo_00000378(u32);
@@ -21,10 +22,10 @@ void f_DllVSDemo_00000420()
 }
 
 //! DllVSDemo:0x000004C8 f_DllVSDemo_000004C8
-u32 f_DllVSDemo_000004C8(u8 *a0)
+u32 f_DllVSDemo_000004C8(Unk_f_DllVSDemo_000004C8_Arg0 *a0)
 {
-    f_DllVSDemo_00000198(*(u32 *)(a0 + 4), (u32)0);
-    *(u8 *)(a0 + 36) = (u8)1;
+    f_DllVSDemo_00000198(a0->m_4, (u32)0);
+    a0->m_24 = (u8)1;
     return 1;
 }
 

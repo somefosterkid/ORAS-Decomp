@@ -1,6 +1,10 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllWazaOmoidashi/Unk_f_DllWazaOmoidashi_00000D2C_Arg0.h"
+#include "DllWazaOmoidashi/Unk_f_DllWazaOmoidashi_000018A8_Arg0.h"
+#include "DllWazaOmoidashi/Unk_f_DllWazaOmoidashi_000058AC_Arg0.h"
+#include "DllWazaOmoidashi/Unk_f_DllWazaOmoidashi_000058C0_Arg0.h"
 
 u32 f_DllWazaOmoidashi_000002D0(u32);
 u32 f_DllWazaOmoidashi_00002E24(u8 *);
@@ -11,16 +15,16 @@ void f_DllWazaOmoidashi_00000708()
 }
 
 //! DllWazaOmoidashi:0x00000D2C f_DllWazaOmoidashi_00000D2C
-void f_DllWazaOmoidashi_00000D2C(u8 *a0, u16 a1)
+void f_DllWazaOmoidashi_00000D2C(Unk_f_DllWazaOmoidashi_00000D2C_Arg0 *a0, u16 a1)
 {
-    *(u16 *)((u8 *)*(u32 *)(a0 + 60) + 18) = a1;
-    *(u8 *)(a0 + 73) = (u8)1;
+    a0->m_3C->m_12 = a1;
+    a0->m_49 = (u8)1;
 }
 
 //! DllWazaOmoidashi:0x000018A8 f_DllWazaOmoidashi_000018A8
-void f_DllWazaOmoidashi_000018A8(u8 *a0)
+void f_DllWazaOmoidashi_000018A8(Unk_f_DllWazaOmoidashi_000018A8_Arg0 *a0)
 {
-    *(u8 *)(a0 + 72) = (u8)1;
+    a0->m_48 = (u8)1;
 }
 
 //! DllWazaOmoidashi:0x00001DDC f_DllWazaOmoidashi_00001DDC
@@ -101,15 +105,15 @@ void f_DllWazaOmoidashi_000056C4()
 }
 
 //! DllWazaOmoidashi:0x000058AC f_DllWazaOmoidashi_000058AC
-void f_DllWazaOmoidashi_000058AC(u8 *a0, u16 a1)
+void f_DllWazaOmoidashi_000058AC(Unk_f_DllWazaOmoidashi_000058AC_Arg0 *a0, u16 a1)
 {
-    *(u16 *)((u8 *)*(u32 *)(a0 + 4) + 18) = a1;
-    *(u8 *)(a0 + 17) = (u8)1;
+    a0->m_4->m_12 = a1;
+    a0->m_11 = (u8)1;
 }
 
 //! DllWazaOmoidashi:0x000058C0 f_DllWazaOmoidashi_000058C0
-void f_DllWazaOmoidashi_000058C0(u8 *a0)
+void f_DllWazaOmoidashi_000058C0(Unk_f_DllWazaOmoidashi_000058C0_Arg0 *a0)
 {
-    *(u8 *)(a0 + 16) = (u8)1;
+    a0->m_10 = (u8)1;
 }
 

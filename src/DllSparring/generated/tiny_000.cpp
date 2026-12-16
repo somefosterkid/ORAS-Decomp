@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllSparring/Unk_f_DllSparring_0000F688_Arg1.h"
+#include "DllSparring/Unk_f_DllSparring_00010144_Arg1.h"
 
 u32 f_DllSparring_000045AC(u32);
 u32 f_DllSparring_00005A5C(u32);
@@ -36,16 +38,16 @@ u32 f_DllSparring_00006618(u8 *a0)
 }
 
 //! DllSparring:0x0000F688 f_DllSparring_0000F688
-u32 f_DllSparring_0000F688(u32 a0, u8 *a1)
+u32 f_DllSparring_0000F688(u32 a0, Unk_f_DllSparring_0000F688_Arg1 *a1)
 {
-    *(u8 *)(a1 + 209) = (u8)1;
+    a1->m_D1 = (u8)1;
     return 1;
 }
 
 //! DllSparring:0x00010144 f_DllSparring_00010144
-u32 f_DllSparring_00010144(u32 a0, u8 *a1)
+u32 f_DllSparring_00010144(u32 a0, Unk_f_DllSparring_00010144_Arg1 *a1)
 {
-    *(u8 *)(a1 + 208) = (u8)1;
+    a1->m_D0 = (u8)1;
     return 1;
 }
 
