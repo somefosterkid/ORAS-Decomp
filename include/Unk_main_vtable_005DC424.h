@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC424_H
 
 #include "types.h"
+#include "FsFileHandle.h"
 
 
 // module code.bin; vtable of 22 slots
@@ -19,7 +20,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
+    virtual s32 vf9(void *dst, u32 size);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
@@ -35,13 +36,13 @@ public:
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
     u8 unk_C[0x28];
-    void * m_34;  // +0x34, 3 fn
-    u8 unk_38[0x4];
+    FsFileHandle * m_34;  // +0x34, 3 fn
+    u8 m_38[0x4];  // +0x38 lock
     u32 m_3c;  // +0x3c, 2 fn
     u32 m_40;  // +0x40, 2 fn
     u32 m_44;  // +0x44, 2 fn
-    u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
+    void (*m_48)(void *, void *);  // +0x48 error callback
+    void * m_4c;  // +0x4c callback argument
     u8 m_50;  // +0x50, 2 fn
     u8 m_51;  // +0x51, 2 fn
     u8 m_52;  // +0x52, 1 fn

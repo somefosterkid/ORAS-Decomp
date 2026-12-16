@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSAREAFRIENDSHIP_VTABLE_00004C74_H
 
 #include "types.h"
+#include "DllUSAreaFriendShip/Unk_DllUSAreaFriendShip_Entry.h"
 #include "DllUSAreaFriendShip/Unk_DllUSAreaFriendShip_vtable_00004C98.h"
 
 
@@ -17,13 +18,13 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    u32 m_4;  // +0x4, 4 fn
+    Unk_DllUSAreaFriendShip_Entry * m_4;  // +0x4, 4 fn
     void * m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 2 fn
     u8 unk_10[0x4];
     u32 m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 1 fn
-    void * m_1c;  // +0x1c, 4 fn
+    Unk_DllUSAreaFriendShip_List * m_1c;  // +0x1c, 4 fn
     u32 m_20;  // +0x20, 4 fn
     u8 unk_24[0x1d];
     u8 m_41;  // +0x41, 1 fn
