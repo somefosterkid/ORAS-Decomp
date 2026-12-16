@@ -6058,6 +6058,7 @@ where,symbol,source,key
 0x00462158,sub_main_00462158,src/main/autoport/main_00461F54.cpp,f81964a14f2a394a
 0x004621CC,sub_004621CC,src/main/unsorted/sub_004621CC.cpp,2d9e859a615c6f8e
 0x004621D4,sub_004621D4,src/main/generated/tiny_004.cpp,03386377f0552068
+0x004621E0,sub_004621E0,src/main/Unk_main_004621E0.cpp,e7f9c51db26693bf
 0x004622CC,sub_004622CC,src/main/unsorted/sub_004622CC.cpp,e72c18e61ba7ac42
 0x00462388,sub_00462388,src/main/generated/tiny_004.cpp,a7e7517e4dbcd665
 0x0046238C,sub_0046238C,src/main/generated/tiny_004.cpp,60dfd4916ec17fb8
@@ -6073,6 +6074,7 @@ where,symbol,source,key
 0x00462654,sub_00462654,src/main/generated/tiny_004.cpp,33940e53ac8fc310
 0x00462660,sub_00462660,src/main/generated/tiny_004.cpp,fe5ef479fc5123c9
 0x00462664,sub_00462664,src/main/generated/tiny_004.cpp,36786c1c952f994e
+0x00462718,sub_00462718,src/main/Unk_main_00462718.cpp,613110d2c7d3d45a
 0x00462818,sub_00462818,src/main/generated/tiny_004.cpp,38705a8a309ea261
 0x0046281C,sub_0046281C,src/main/unsorted/sub_0046281C.cpp,5939365aa9a31076
 0x00462824,sub_main_00462824,src/main/landlint/main_00462824.cpp,6dc63c6447859a5f
@@ -17525,6 +17527,8 @@ DllSangoIntro:0x0000112C,sub_DllSangoIntro_0000112C,src/DllSangoIntro/m2c/DllSan
 DllSangoIntro:0x00001380,sub_DllSangoIntro_00001380,src/DllSangoIntro/autoport/DllSangoIntro_00001380.cpp,0a3cb2fbc7a17a59
 DllSangoIntro:0x0000156C,sub_DllSangoIntro_0000156C,src/DllSangoIntro/landlint/DllSangoIntro_0000156C.cpp,6306de1bc64ee924
 DllSangoIntro:0x00001660,sub_DllSangoIntro_00001660,src/DllSangoIntro/autoport/DllSangoIntro_00001660.cpp,9abd06bd1acea3b2
+DllSangoIntro:0x00001808,Unk_DllSangoIntro_vtable_00008320::~Unk_DllSangoIntro_vtable_00008320@D0,src/DllSangoIntro/unsorted/fpreg/Unk_DllSangoIntro_vtable_00008320.cpp,b8a6a93ec8846638
+DllSangoIntro:0x00001898,Unk_DllSangoIntro_vtable_00008320::~Unk_DllSangoIntro_vtable_00008320@D1,src/DllSangoIntro/unsorted/fpreg/Unk_DllSangoIntro_vtable_00008320.cpp,14bcc0b4b4f48abd
 DllSangoIntro:0x00003420,sub_DllSangoIntro_00003420,src/DllSangoIntro/autoport/DllSangoIntro_00003420.cpp,04620894cca5f2f7
 DllSangoIntro:0x000039B4,sub_DllSangoIntro_000039B4,src/DllSangoIntro/landlint/DllSangoIntro_000039B4.cpp,c49135570ca1cc1e
 DllSangoIntro:0x00003F28,f_DllSangoIntro_00003F28,src/DllSangoIntro/generated/tiny_000.cpp,c9f53d86614c23b5

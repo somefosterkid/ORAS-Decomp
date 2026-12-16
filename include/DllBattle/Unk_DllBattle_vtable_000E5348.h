@@ -3,6 +3,14 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5348_H
 
 #include "types.h"
+#include "DllBattle/Unk_f_DllBattle_00063F7C_Arg0.h"
+
+// two-float record at +0x48 of the gauge object (x = fill value, y = untouched)
+struct Unk_DllBattle_GaugeRec {
+    u8 m_00[0x48];
+    float m_48;
+    float m_4c;
+};
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5348_Poly {
@@ -103,7 +111,7 @@ public:
     virtual void vf10();  // slot 10
     Unk_DllBattle_vtable_000E5348_Poly *m_4;  // +0x4, 4 fn, slots called 0xe0,0x130
     u8 unk_8[0x4];
-    void * m_c;  // +0xc, 5 fn
+    Unk_f_DllBattle_00063F7C_Arg0 * m_c;  // +0xc, 5 fn
     u8 m_10;  // +0x10, 2 fn
     u8 unk_11[0x24];
     u8 m_35;  // +0x35, 1 fn
@@ -117,7 +125,7 @@ public:
     u32 m_54;  // +0x54, 2 fn
     u32 m_58;  // +0x58, 4 fn
     void * m_5c;  // +0x5c, 1 fn
-    void * m_60;  // +0x60, 2 fn
+    Unk_DllBattle_GaugeRec * m_60;  // +0x60, 2 fn
     u8 m_64;  // +0x64, 4 fn
     u8 unk_65[0x3];
     u32 m_68;  // +0x68, 3 fn
