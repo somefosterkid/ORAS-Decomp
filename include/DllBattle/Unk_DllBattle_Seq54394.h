@@ -13,7 +13,35 @@ struct Unk_DllBattle_Obj20 {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual s32 Lookup(u8 key);
+    virtual void *Lookup(u8 key);
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual s32 Query();
+};
+
+struct Unk_DllBattle_Ent55E04 {
+    u8 m_0;
+    s32 m_4;
+    s32 m_8;
+    s32 m_c;
+};
+
+struct Unk_DllBattle_Ent55F54 {
+    u8 m_00;
+    u8 pad_01[7];
+    s32 m_08;
+    s32 m_0c;
+    s32 m_10;
+    s32 m_14;
+};
+
+struct Unk_DllBattle_Team55F54 {
+    u8 pad_00;
+    u8 m_01[7];
+    Unk_DllBattle_Ent55F54 m_08[10];
+    u8 pad_f8[0x30];
 };
 
 struct Unk_DllBattle_Seq54394 {
@@ -38,7 +66,9 @@ struct Unk_DllBattle_Seq54394 {
     u8 m_de;
     u8 pad_df[5];
     s32 m_e4;
-    u8 pad_e8[12];
+    u8 pad_e8[4];
+    s32 m_ec;
+    u8 pad_f0[4];
     s32 m_f4;
     u8 pad_f8[8];
     s32 m_100;
