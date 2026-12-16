@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005E0DE8_H
 
 #include "types.h"
+struct SaveBlock;
 
 
 // module code.bin; vtable of 6 slots
@@ -15,7 +16,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0xe6];
+    SaveBlock *m_block;  // +0x4
+    u8 unk_8[0xe2];
     u16 m_ea;  // +0xea, 1 fn
     u8 unk_EC[0xe04];
     u32 m_ef0;  // +0xef0, 1 fn
