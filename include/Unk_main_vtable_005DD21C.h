@@ -2,6 +2,9 @@
 #define UNK_MAIN_VTABLE_005DD21C_H
 
 #include "types.h"
+#include "Unk_main_OwnedArray.h"
+
+void sub_00139DA4(void* allocation);
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
@@ -11,7 +14,7 @@ struct Unk_main_vtable_005DD21C {
     virtual ~Unk_main_vtable_005DD21C();   // slots 0 and 1
 
     u8 unk_4[0x4];
-    void* m_8;   // +0x8 [ldr,str]
+    Unk_main_Owned* m_8;   // +0x8 [ldr,str]
     void* m_c;   // +0xc [ldr,str]
     void* m_10;   // +0x10 [ldr,str]
 };

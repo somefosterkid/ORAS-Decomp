@@ -3042,6 +3042,8 @@ where,symbol,source,key
 0x0034EBAC,sub_0034EBAC,src/main/unsorted/UnkSmallHelpers2.cpp,eb27969f563d9925
 0x0034EBDC,sub_0034EBDC,src/main/generated/tiny_002.cpp,c65943af51c6dc28
 0x0034EBE0,sub_0034EBE0,src/main/generated/tiny_002.cpp,413bc1562f0de941
+0x0034FB38,Unk_main_vtable_005DD21C::~Unk_main_vtable_005DD21C@D0,src/main/Unk_main_vtable_005DD21C.cpp,0b925e591772cf13
+0x0034FBA0,Unk_main_vtable_005DD21C::~Unk_main_vtable_005DD21C@D1,src/main/Unk_main_vtable_005DD21C.cpp,f0cca366343684fc
 0x0034FC04,sub_0034FC04,src/main/generated/tiny_002.cpp,6e03ada40f386d8f
 0x0034FF90,Unk_main_vtable_005DD22CD1Ev,src/main/unsorted/Unk_main_vtable_005DD22C.cpp,704b0ffe58e4f91a
 0x0035037C,sub_0035037C,src/main/generated/tiny_002.cpp,1a245b89aa9ce505
