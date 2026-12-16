@@ -4034,6 +4034,7 @@ where,symbol,source,key
 0x00390274,sub_00390274,src/main/generated/tiny_002.cpp,74cb4a95c55aa0dd
 0x00390278,sub_main_00390278,src/main/m2c/main_0038FFEC.cpp,59fa195064ecb6f7
 0x003902C0,sub_003902C0,src/main/generated/tiny_002.cpp,2ba50f869ee0fa56
+0x003903D4,sub_003903D4,src/main/ListenerSetFlags.cpp,9f34865c2f54c233
 0x00391028,sub_00391028,src/main/generated/tiny_002.cpp,326a09569dabaca2
 0x0039122C,_ZN21Unk_main_cls_0039122C14SetEntryField8Eij,src/main/Unk_main_cls_0039122C.cpp,07b2c7ec74640a02
 0x00391254,_ZN21Unk_main_cls_0039125411FreeEntriesEv,src/main/fpreg/Unk_main_cls_00391254.cpp,f9d2c7cb5c81ce9a
@@ -14489,6 +14490,7 @@ DllField:0x0007E99C,f_DllField_0007E99C,src/DllField/field/FieldCmdsB.cpp,e75f75
 DllField:0x0007E9B8,f_DllField_0007E9B8,src/DllField/field/FieldCmdsB.cpp,c41c2b8e784c8b93
 DllField:0x0007F2E8,f_DllField_0007F2E8,src/DllField/unsorted/f_DllField_0007F2E8.cpp,6a3c53afaea84ddb
 DllField:0x0007F470,f_DllField_0007F470,src/DllField/misc/FieldW73.cpp,aa3ef75e48f65ca3
+DllField:0x0008047C,Unk_FieldAttach::f_DllField_0008047C,src/DllField/FieldAttach.cpp,c8e8c8514b77c1f8
 DllField:0x00081040,f_DllField_00081040,src/DllField/misc/FieldW73.cpp,00702f36952147a6
 DllField:0x00081D90,f_DllField_00081D90,src/DllField/unsorted/f_DllField_00081D90.cpp,db1caf14d6ae9c2d
 DllField:0x000822C8,sub_DllField_000822C8,src/DllField/autoport/DllField_00082220.cpp,50db0ec4c92cd7d3
@@ -14662,6 +14664,7 @@ DllField:0x0009D454,f_DllField_0009D454,src/DllField/unsorted/f_DllField_0009D45
 DllField:0x0009E038,f_DllField_0009E038,src/DllField/generated/tiny_001.cpp,51cfa9def2aefe31
 DllField:0x0009F5EC,f_DllField_0009F5EC,src/DllField/misc/Field7EF00.cpp,1919bee14c92b0bd
 DllField:0x0009F60C,f_DllField_0009F60C,src/DllField/unsorted/f_DllField_0009F60C.cpp,7e0237bba15e9e74
+DllField:0x0009F620,Unk_FieldPartSet::f_DllField_0009F620,src/DllField/FieldPartSetFree.cpp,30d5ff6dcd97592f
 DllField:0x0009F720,f_DllField_0009F720,src/DllField/misc/Field7EF00.cpp,e14d7f9f3a71d854
 DllField:0x0009F768,sub_DllField_0009F768,src/DllField/autoport/DllField_0009F6C0.cpp,d00b578ae4909305
 DllField:0x0009F7B4,f_DllField_0009F7B4,src/DllField/misc/Field7EF00.cpp,38ad1018d003da91
@@ -17672,6 +17675,8 @@ DllPorocCase:0x0000CAD0,sub_DllPorocCase_0000CAD0,src/DllPorocCase/autoport/DllP
 DllPorocCase:0x0000CFA4,f_DllPorocCase_0000CFA4,src/DllPorocCase/generated/family_000.cpp,c41f910f71e415fe
 DllPorocCase:0x0000D430,sub_DllPorocCase_0000D430,src/DllPorocCase/autoport/DllPorocCase_0000D430.cpp,b1eaefa47414fd1d
 DllPorocCase:0x0000D490,sub_DllPorocCase_0000D490,src/DllPorocCase/m2c/DllPorocCase_0000D490.cpp,601fa6fc0098d91d
+DllPorocCase:0x0000D5F8,Unk_DllPorocCase_vtable_00010C1C::~Unk_DllPorocCase_vtable_00010C1C@D0,src/DllPorocCase/PorocCaseDtor.cpp,e68f7805454510f0
+DllPorocCase:0x0000D678,Unk_DllPorocCase_vtable_00010C1C::~Unk_DllPorocCase_vtable_00010C1C@D1,src/DllPorocCase/PorocCaseDtor.cpp,cbc62f35f777acb5
 DllPorocCase:0x0000DEC4,f_DllPorocCase_0000DEC4,src/DllPorocCase/unsorted/f_DllPorocCase_0000DEC4.cpp,8793dccdc9fb72cf
 DllPorocCase:0x0000DECC,f_DllPorocCase_0000DECC,src/DllPorocCase/unsorted/f_DllPorocCase_0000DECC.cpp,e6187dfb5900de00
 DllPorocCase:0x0000DED4,f_DllPorocCase_0000DED4,src/DllPorocCase/generated/tiny_000.cpp,952deef5ea85abde
@@ -20418,6 +20423,7 @@ DllUSSecretBase:0x00006FE0,f_DllUSSecretBase_00006FE0,src/DllUSSecretBase/genera
 DllUSSecretBase:0x00006FE4,f_DllUSSecretBase_00006FE4,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_00006FE4.cpp,dbc82c8ac78557c3
 DllUSSecretBase:0x00007214,sub_DllUSSecretBase_00007214,src/DllUSSecretBase/landlint/DllUSSecretBase_00007214.cpp,27e50a9cc8dcb4a5
 DllUSSecretBase:0x000073F8,f_DllUSSecretBase_000073F8,src/DllUSSecretBase/generated/tiny_000.cpp,55e48cbf2e0c2227
+DllUSSecretBase:0x000074E8,f_DllUSSecretBase_000074E8,src/DllUSSecretBase/sbturn.cpp,fb8d52e57b74658e
 DllUSSecretBase:0x00008494,f_DllUSSecretBase_00008494,src/DllUSSecretBase/generated/tiny_000.cpp,cfc664e378f088db
 DllUSSecretBase:0x0000894C,f_DllUSSecretBase_0000894C,src/DllUSSecretBase/fpreg/SecretBaseGrid.cpp,98b4fc806d0a07ce
 DllUSSecretBase:0x00008A48,f_DllUSSecretBase_00008A48,src/DllUSSecretBase/fpreg/SecretBaseGrid.cpp,652235b83926d7ff

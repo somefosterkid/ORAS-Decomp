@@ -25,7 +25,7 @@ DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	14	14	760	0	0	0	0
 DllEshop	43	43	760	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3174	3174	102212	0	0	0	0
+DllField	3176	3176	102692	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	24	24	1072	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -59,7 +59,7 @@ DllPhotoSaverSecretBase	40	40	1712	0	0	0	0
 DllPhotoViewer	48	48	1492	0	0	0	0
 DllPoke3Select	38	38	1288	0	0	0	0
 DllPokeList	86	86	3872	0	0	0	0
-DllPorocCase	91	91	2352	0	0	0	0
+DllPorocCase	93	93	2592	0	0	0	0
 DllPssAssistPower	44	44	2168	0	0	0	0
 DllPssCharaMenu	31	31	1628	0	0	0	0
 DllPssConfig	39	39	1372	0	0	0	0
@@ -115,10 +115,10 @@ DllUSMirror	14	14	120	0	0	0	0
 DllUSPassage	37	37	836	0	0	0	0
 DllUSPokecen	14	14	564	0	0	0	0
 DllUSR113	8	8	48	0	0	0	0
-DllUSSecretBase	293	293	12320	0	0	0	0
+DllUSSecretBase	294	294	12544	0	0	0	0
 DllUSShrine	14	14	416	0	0	0	0
 DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	48	48	1732	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9437	9417	296612	0	20	0	0
+code.bin	9438	9418	296840	0	20	0	0
