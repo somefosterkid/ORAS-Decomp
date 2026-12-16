@@ -7622,6 +7622,7 @@ where,symbol,source,key
 0x004CBA2C,sub_004CBA2C,src/main/generated/tiny_005.cpp,4e740bf6b4192e97
 0x004CBA34,sub_main_004CBA34,src/main/landlint/main_004CBA34.cpp,14561580ecd22561
 0x004CBA54,sub_main_004CBA54,src/main/landlint/main_004CBA54.cpp,4d96ef3c47b3cfd1
+0x004CBBD8,sub_main_004CBBD8,src/main/autoport/main_004CBBD8.cpp,fac7cf66c63635cf
 0x004CBC0C,sub_004CBC0C,src/main/generated/tiny_005.cpp,8b75350716736f1f
 0x004CC584,sub_main_004CC584,src/main/landlint/main_004CC584.cpp,cf9be02a8dfd11e9
 0x004CC84C,sub_main_004CC84C,src/main/autoport/main_004CC648.cpp,d83a076472247004
