@@ -27,3 +27,5 @@ void Unk_main_vtable_005DBDFC::SetName(u32 a1, const char* name, u32 a3)
     tmp2 = tmp3;
     sub_00323128(&m_4, m_3c, tmp2, m_bc, tmp);
 }
+
+// 0x00321BCC (Handle::Load) not matched: the game calls sub_00149EFC with bl, we tail-call; best 11w
