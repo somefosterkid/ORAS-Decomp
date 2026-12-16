@@ -87,6 +87,7 @@ where,symbol,source,key
 0x00112090,Unk_main_vtable_005DE60CC2Ej,src/main/unsorted/Structors.cpp,6f42b09f1fa66709
 0x001120AC,_Z12sub_001120ACP10Unk_VfObj7PvS1_S1_i,src/main/VfObj7Calls.cpp,2b4ca2474cf1ddcf
 0x001122E4,sub_001122E4,src/main/generated/tiny_000.cpp,5e50ead92385c9ba
+0x00112794,sub_main_00112794,src/main/autoport/main_00112794.cpp,2e97ab15fea4c37a
 0x001127E8,sub_001127E8,src/main/generated/tiny_000.cpp,de2951b88f0b14eb
 0x0011290C,sub_0011290C,src/main/generated/tiny_000.cpp,e612c20f0c2d6aab
 0x0011291C,sub_0011291C,src/main/generated/tiny_000.cpp,fee6d840ca6c135e
