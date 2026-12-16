@@ -1,4 +1,4 @@
-// the one declaration of sub_DllContestPhoto_000004E0 (g6t233 varext: 3 call sites agree on 3 arguments, paramcount.json)
+// the one declaration of sub_DllContestPhoto_000004E0 (g6t257 protofix --address DllContestPhoto:000004E0)
 #ifndef INCLUDE_PROTO_SUB_DLLCONTESTPHOTO_000004E0_H
 #define INCLUDE_PROTO_SUB_DLLCONTESTPHOTO_000004E0_H
 

@@ -36,7 +36,7 @@ bool Unk_DllBattle_StepRunner::f_DllBattle_0007AD6C() {
         Unk_DllBattle_StepRunner_Job *job = m_190;
         if (!job->m_a0) {
             job->m_a0 = 1;
-            f_DllBattle_0005C3DC(job->m_5c, &job->m_a1);
+            sub_DllBattle_0005C3DC(job->m_5c, &job->m_a1);
             job->m_8 = 1;
         }
         m_f0 = 0;

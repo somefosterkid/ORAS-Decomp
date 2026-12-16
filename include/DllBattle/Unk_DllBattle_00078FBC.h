@@ -69,7 +69,7 @@ struct Unk_DllBattle_Pair {
     void assign(const Unk_DllBattle_Pair* o);
 };
 
-u32 f_DllBattle_00000490(u32 id);
+#include "proto/f_DllBattle_00000490.h"
 struct Unk_DllBattle_Lookup;
 u32 f_DllBattle_000A96C0(const Unk_DllBattle_Lookup* self, u32 key);
 u32 f_DllBattle_00062210(const Unk_DllBattle_Lookup* self, u32 key);

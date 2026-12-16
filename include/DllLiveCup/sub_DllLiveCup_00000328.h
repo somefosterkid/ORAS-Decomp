@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllLiveCup_00000328(void *a0, s32 a1, s32 a2, s32 a3);
+#include "proto/sub_DllLiveCup_00000328.h"
 
 #endif

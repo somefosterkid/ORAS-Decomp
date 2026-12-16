@@ -1,4 +1,4 @@
-// the one declaration of sub_DllSparring_00000808 (g6t233 varext: 2 call sites agree on 4 arguments, paramcount.json)
+// the one declaration of sub_DllSparring_00000808 (g6t257 protofix --address DllSparring:00000808)
 #ifndef INCLUDE_PROTO_SUB_DLLSPARRING_00000808_H
 #define INCLUDE_PROTO_SUB_DLLSPARRING_00000808_H
 

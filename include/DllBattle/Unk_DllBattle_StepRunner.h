@@ -38,5 +38,5 @@ public:
 
 bool f_DllBattle_000AB448(Unk_DllBattle_StepRunner_Job *job);
 bool f_DllBattle_0005C618(Unk_DllBattle_StepRunner_Job *job);
-void f_DllBattle_0005C3DC(void *a, void *b);
+#include "proto/sub_DllBattle_0005C3DC.h"
 #endif

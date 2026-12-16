@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u32 sub_DllBattle_00000490(...);
+extern "C" u32 f_DllBattle_00000490(...);
 
 //! DllBattle:0x000615FC sub_DllBattle_000615FC
 extern "C" f32 sub_DllBattle_000615FC(f32 arg_s0, f32 arg_s1) {
@@ -91,5 +91,5 @@ extern "C" f32 sub_DllBattle_000615FC(f32 arg_s0, f32 arg_s1) {
     if (temp_s0 == 0.0f) {
         return arg_s0;
     }
-    return arg_s0 + ((f32) sub_DllBattle_00000490((u32) (temp_s0 * 100.0f)) * 0.01f);
+    return arg_s0 + ((f32) f_DllBattle_00000490((u32) (temp_s0 * 100.0f)) * 0.01f);
 }

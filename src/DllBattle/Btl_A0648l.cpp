@@ -1,10 +1,10 @@
 #include "types.h"
+#include "proto/f_DllBattle_0004EF9C.h"
 #include "DllBattle/Unk_BtlMonCtx.h"
 
 u32 f_DllBattle_00071668(u8 key);
 u32 f_DllBattle_0006B618(u32 a, u32 b);
 void f_DllBattle_00050DC0(u32 a, u32 b);
-void f_DllBattle_0004EF9C(u32 a, u32 b);
 u32 f_DllBattle_00050EB0(u32 a, u32 b);
 u32 f_DllBattle_00051254(Btl_Mon* m);
 u32 f_DllBattle_0005BCEC(Btl_Mon* m, u32 k);

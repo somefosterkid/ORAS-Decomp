@@ -1,10 +1,10 @@
 #include "types.h"
+#include "proto/f_DllBattle_0004F038.h"
 
 // Battle key/value helpers: f_DllBattle_00071668 reads a key, f_DllBattle_0006B618 writes one.
 u32 f_DllBattle_00071668(u8 key);
 void f_DllBattle_0006B618(u32 key, u32 val);
 void f_DllBattle_00051108(u32 a);
-void f_DllBattle_0004F038(u32 a, u32 b, u32 c, u32 d, u32 e);
 
 //! DllBattle:0x000C58C0 f_DllBattle_000C58C0
 void f_DllBattle_000C58C0() { f_DllBattle_0006B618(0x3E, f_DllBattle_00071668(0x3E) + 1); }

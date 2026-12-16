@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllContest_00000328(s32 a0, s32 a1);
+#include "proto/sub_DllContest_00000328.h"
 
 #endif

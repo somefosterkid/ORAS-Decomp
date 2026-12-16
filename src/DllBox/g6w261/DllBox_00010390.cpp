@@ -1,17 +1,17 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_DllBox_000122D0.h"
+#include "proto/sub_DllBox_00011A14.h"
+#include "proto/sub_DllBox_00010C3C.h"
 #include "DllBox/Unk_DllBoxMenu.h"
 
 extern u8 data_DllBox_000211A0[];
 extern u8 data_DllBox_00021188[];
-extern "C" void sub_DllBox_00010C3C(Unk_DllBoxUiCtx *, u8 *, u32, u32 *);
 extern "C" void sub_DllBox_000118B4(Unk_DllBoxMenu *, u32, s32);
 extern "C" u32 sub_DllBox_000001E0(u32);
 extern "C" u32 sub_DllBox_00012334(Unk_DllBoxSlot *, u32);
-extern "C" void sub_DllBox_000122D0(Unk_DllBoxMenu *, u32, u32, u32);
 extern "C" void sub_DllBox_000132B4(u8 *, u32, s32, u32);
 extern "C" void sub_DllBox_00010FFC(Unk_DllBoxUiCtx *, u8 *, u32, u32);
-extern "C" void sub_DllBox_00011A14(Unk_DllBoxUiCtx *, u32, u32 *, u32, u32);
 
 //! DllBox:0x00010390 sub_DllBox_00010390
 extern "C" void sub_DllBox_00010390(Unk_DllBoxMenu *a0, s32 delta)
