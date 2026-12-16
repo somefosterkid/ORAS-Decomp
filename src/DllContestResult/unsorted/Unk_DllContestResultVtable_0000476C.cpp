@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "DllContestResult/Unk_DllContestResultVtable_0000476C.h"
+#include "proto/sub_00372174.h"
 
 extern "C" s32 sub_0041EC48(void*);
-extern "C" void sub_00372174(void*, u32);
 extern "C" void f_DllBattle_000648E8(void*, void*);
 
 //! DllContestResult:0x00002B3C Unk_DllContestResultVtable_0000476C::vf3

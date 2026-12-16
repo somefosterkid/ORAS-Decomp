@@ -50,5 +50,5 @@ public:
     u8 unk_2CC[0x11];  // typeinfer: highest offset the code touches
 };
 
-void sub_00372174(void* data, s32 count);
+#include "proto/sub_00372174.h"
 void f_DllBattle_000648E8(void* buffer, void* owner);

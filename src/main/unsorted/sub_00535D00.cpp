@@ -1,6 +1,6 @@
 #include "Unk_OwnedBuffer.h"
+#include "proto/sub_00160F18.h"
 
-void sub_00160F18(void* buffer);
 
 // gives the buffer back with sub_00160F18, when there is one, and forgets it
 //! 0x00535D00 sub_00535D00

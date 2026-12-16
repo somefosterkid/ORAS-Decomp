@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "DllSparring/Unk_SparringRoster.h"
+#include "proto/sub_0011F074.h"
 
-void sub_0011F074(u32, u32, u32);
 
 //! DllSparring:0x0000A828 Unk_SparringTable::find
 Unk_SparringObj* Unk_SparringTable::find(u32 key, u32 sub) {

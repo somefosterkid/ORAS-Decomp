@@ -48,7 +48,7 @@ struct Unk_DllSangoZukan_Owner {
 
 void sub_003471BC(void* p, s32 a);
 void sub_00139404(void* mgr, u32 handle);
-void sub_00372174(void* mgr, u32 handle);
+#include "proto/sub_00372174.h"
 void sub_00139DA4(void* p);
 
 class Unk_DllSangoZukan_vtable_00030AA8 {

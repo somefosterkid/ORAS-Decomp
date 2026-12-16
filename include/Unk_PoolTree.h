@@ -37,7 +37,7 @@ struct Unk_ResValue {
 };
 
 void sub_0056E45C(u32* tail);
-void sub_00160F18(u32 res);
+#include "proto/sub_00160F18.h"
 void sub_0018627C(Unk_ResValue* v);
 
 #endif
