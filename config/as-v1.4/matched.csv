@@ -5417,6 +5417,7 @@ where,symbol,source,key
 0x00415C84,sub_00415C84,src/main/generated/tiny_003.cpp,c6e4a28ed792717b
 0x00416518,sub_00416518,src/main/generated/tiny_003.cpp,73d5ab6b284de62f
 0x00416628,sub_00416628,src/main/generated/tiny_003.cpp,0a1fea545fe55f8b
+0x00416780,sub_00416780,src/main/Sub416780.cpp,b89b23444ce1467c
 0x00416C58,sub_main_00416C58,src/main/autoport/main_004168EC.cpp,dd7cb040d43eb3d0
 0x00416D14,Unk_main_vtable_005DF880D0Ev,src/main/unsorted/Unk_main_vtable_005DF880.cpp,633f0920ba59cb37
 0x00416D70,Unk_main_vtable_005DF880D1Ev,src/main/unsorted/Unk_main_vtable_005DF880.cpp,68ac51c0dccc9fa0
@@ -5977,6 +5978,9 @@ where,symbol,source,key
 0x00449928,_ZN24Unk_main_vtable_005E05F4D0Ev,src/main/ctorgen/main_00449928.cpp,be21c7ab3443d337
 0x00449964,_ZN24Unk_main_vtable_005E05F4D1Ev,src/main/ctorgen/main_00449928.cpp,a8db56f129c223e6
 0x00449BE4,_ZN6netapp6beacon16BeaconCallHolder13CancelPendingEv,src/main/netapp/BeaconAndRating.cpp,7525ea612c3d8ded
+0x0044A628,_ZN6netapp6rating16NexRatingRequest11OnResponse1EPNS_4http15NexHttpResponseE,src/main/netapp/NexRatingResponse.cpp,1734f6a4c9809337
+0x0044A720,_ZN6netapp6rating16NexRatingRequest11OnResponse2EPNS_4http15NexHttpResponseE,src/main/netapp/NexRatingResponse.cpp,3d44cc472ff838b3
+0x0044A818,_ZN6netapp6rating16NexRatingRequest11OnResponse3EPNS_4http15NexHttpResponseE,src/main/netapp/NexRatingResponse.cpp,e89b2765b934f615
 0x0044A998,_ZN6netapp6rating15NexRatingClient11AddListenerEPv,src/main/netapp/BeaconAndRating.cpp,beeab93891df0a58
 0x0044AA0C,_ZN6netapp6rating15NexRatingClient14RemoveListenerEPv,src/main/netapp/BeaconAndRating.cpp,254bffe21e011b26
 0x0044AC50,24Unk_main_vtable_005E0610C1Ev,src/main/generated/dtors_001.cpp,2a326ec0e87e2224
