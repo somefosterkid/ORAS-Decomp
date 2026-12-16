@@ -25,9 +25,9 @@ public:
     u32 m_38;  // 3 fn
     u32 m_3C;  // 3 fn
     u8 unk_40[0x2e50];
-    u32 m_2E90;  // 2 fn
+    class Unk_DllField_vtable_00107C30 **m_2E90;  // 2 fn
     u32 m_2E94;  // 2 fn
-    u32 m_2E98;  // 1 fn
+    class FieldH3dHolder **m_2E98;  // 1 fn
     u32 m_2E9C;  // 1 fn
     void *m_2EA0;  // 1 fn
     u8 unk_2EA4[0x4];
