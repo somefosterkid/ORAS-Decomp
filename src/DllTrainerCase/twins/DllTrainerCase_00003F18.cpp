@@ -1,5 +1,5 @@
 //! DllTrainerCase:0x00003F18 sub_DllTrainerCase_00003F18
-// twin of DllBattle:0x000D7C7C sub_DllBattle_000D7C7C (tools/g6/twins.py, distance 0)
+// twin of DllBattle:0x000D7C7C sub_DllBattle_000D7C7C (tools/g6/twinxfer.py, distance 0)
 //@flags: fpreg
 #include "types.h"
 

@@ -1,5 +1,5 @@
 //! 0x00498FA4 sub_00498FA4
-// twin of 0x0049804C sub_0049804C (tools/g6/twins.py, distance 3)
+// twin of 0x0049804C sub_0049804C (tools/g6/twinxfer.py, distance 3)
 //@flags: fpreg
 #include "types.h"
 #include "main/Unk_main_BlobTable.h"

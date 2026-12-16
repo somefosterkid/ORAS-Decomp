@@ -1,5 +1,5 @@
 //! 0x001D0FAC sub_main_001D0FAC
-// twin of 0x001D0FF4 sub_main_001D0FF4 (tools/g6/twins.py, distance 0)
+// twin of 0x001D0FF4 sub_main_001D0FF4 (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)

@@ -1,5 +1,5 @@
 //! 0x002AEFF4 sub_main_002AEFF4
-// twin of 0x002AEDF0 sub_main_002AEDF0 (tools/g6/twins.py, distance 0)
+// twin of 0x002AEDF0 sub_main_002AEDF0 (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;

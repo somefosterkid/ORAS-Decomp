@@ -1,5 +1,5 @@
 //! DllGts:0x0000B990 sub_DllGts_0000B990
-// twin of DllGts:0x000188F0 sub_DllGts_000188F0 (tools/g6/twins.py, distance 0)
+// twin of DllGts:0x000188F0 sub_DllGts_000188F0 (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;

@@ -1,5 +1,5 @@
 //! 0x00365974 sub_00365974
-// twin of 0x00365A6C sub_00365A6C (tools/g6/twins.py, distance 2)
+// twin of 0x00365A6C sub_00365A6C (tools/g6/twinxfer.py, distance 2)
 #include "Unk_main_small_00353EDC.h"
 
 void sub_00126174(u32 a, u32 b, u32 c);

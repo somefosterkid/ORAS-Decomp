@@ -1,5 +1,5 @@
 //! 0x004BE940 sub_main_004BE940
-// twin of 0x0032900C sub_main_0032900C (tools/g6/twins.py, distance 0)
+// twin of 0x0032900C sub_main_0032900C (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later

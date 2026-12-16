@@ -1,5 +1,5 @@
 //! DllUSSecretBase:0x00010748 sub_DllUSSecretBase_00010748
-// twin of DllUSPassage:0x000026F4 sub_DllUSPassage_000026F4 (tools/g6/twins.py, distance 0)
+// twin of DllUSPassage:0x000026F4 sub_DllUSPassage_000026F4 (tools/g6/twinxfer.py, distance 0)
 //@flags: fpreg
 #include "types.h"
 

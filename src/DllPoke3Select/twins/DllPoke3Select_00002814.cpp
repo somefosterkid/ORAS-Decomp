@@ -1,5 +1,5 @@
 //! DllPoke3Select:0x00002814 sub_DllPoke3Select_00002814
-// twin of DllBattle:0x000D7C7C sub_DllBattle_000D7C7C (tools/g6/twins.py, distance 0)
+// twin of DllBattle:0x000D7C7C sub_DllBattle_000D7C7C (tools/g6/twinxfer.py, distance 0)
 //@flags: fpreg
 #include "types.h"
 

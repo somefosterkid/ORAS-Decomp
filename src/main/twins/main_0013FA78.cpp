@@ -1,5 +1,5 @@
 //! 0x0013FA78 sub_main_0013FA78
-// twin of 0x004F2D98 sub_main_004F2D98 (tools/g6/twins.py, distance 0)
+// twin of 0x004F2D98 sub_main_004F2D98 (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
 #include "main/Unk_sub_main_004F2D98_Arg1_0.h"
 #include "main/Unk_sub_main_004F2D98_Arg1.h"

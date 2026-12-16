@@ -1,5 +1,5 @@
 //! 0x002AD3B0 sub_main_002AD3B0
-// twin of 0x002AD0D4 sub_main_002AD0D4 (tools/g6/twins.py, distance 2)
+// twin of 0x002AD0D4 sub_main_002AD0D4 (tools/g6/twinxfer.py, distance 2)
 #include "types.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later

@@ -1,5 +1,5 @@
 //! 0x002907E8 sub_main_002907E8
-// twin of 0x002905A0 sub_main_002905A0 (tools/g6/twins.py, distance 0)
+// twin of 0x002905A0 sub_main_002905A0 (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
 #include "Unk_main_vtable_005DAC48.h"
 

@@ -1,5 +1,5 @@
 //! 0x0010D578 sub_0010D578
-// twin of 0x0048B18C sub_0048B18C (tools/g6/twins.py, distance 1)
+// twin of 0x0048B18C sub_0048B18C (tools/g6/twinxfer.py, distance 1)
 #include "types.h"
 
 extern "C" u8 data_0063106C[];

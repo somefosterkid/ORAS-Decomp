@@ -1,5 +1,5 @@
 //! DllField:0x00011F74 sub_DllField_00011F74
-// twin of DllBattlePartySelect:0x00000904 sub_DllBattlePartySelect_00000904 (tools/g6/twins.py, distance 1)
+// twin of DllBattlePartySelect:0x00000904 sub_DllBattlePartySelect_00000904 (tools/g6/twinxfer.py, distance 1)
 //@flags: O2
 #include "types.h"
 #include "DllBattlePartySelect/PartySelectUi.h"
