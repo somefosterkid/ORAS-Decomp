@@ -1516,6 +1516,7 @@ where,symbol,source,key
 0x00247B48,sub_00247B48,src/main/generated/tiny_001.cpp,5de05310e024abe4
 0x002481E4,sub_002481E4,src/main/generated/tiny_001.cpp,4c25e8e3fff5725e
 0x002482F0,sub_002482F0,src/main/unsorted/sub_002482F0.cpp,9ee919c54daac418
+0x00248E8C,sub_main_00248E8C,src/main/autoport/main_00248E8C.cpp,c49184b566361f0a
 0x00249BD8,_ZN24Unk_main_vtable_005D6934D0Ev,src/main/Unk_main_vtable_005D6934.cpp,7a9ea88206001aa3
 0x00249C20,_ZN24Unk_main_vtable_005D6934D1Ev,src/main/Unk_main_vtable_005D6934.cpp,7c5f8ca2fe51b340
 0x0024C904,sub_0024C904,src/main/generated/family_000.cpp,67c62010c3e58c11
