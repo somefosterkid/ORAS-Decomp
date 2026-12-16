@@ -4882,6 +4882,7 @@ where,symbol,source,key
 0x003EF0B8,sub_003EF0B8,src/main/unsorted/sub_003EF0B8.cpp,41d0b0714762e8c9
 0x003EF0C0,sub_003EF0C0,src/main/generated/tiny_003.cpp,e38c35b332c434b4
 0x003EF0C4,sub_003EF0C4,src/main/generated/tiny_003.cpp,3bb6c77bf74e92c9
+0x003EF0C8,Unk_main_vtable_005DF510::vf4,src/main/Unk_main_vtable_005DF510.cpp,6aae22d0a96c2e34
 0x003EF1A8,sub_003EF1A8,src/main/unsorted/sub_003EF1A8.cpp,a70cf5038613d969
 0x003EF1B8,sub_003EF1B8,src/main/generated/tiny_003.cpp,62dbbcd69c386994
 0x003EF440,sub_003EF440,src/main/generated/tiny_003.cpp,9bced1d7b83bc90e
