@@ -1,12 +1,14 @@
 //@flags: fpreg
 #include "Unk_KeyLerp.h"
 
-static inline f32 TimeOffset(Unk_KeyLerp3 *self);
+static inline f32 TimeOffset(Unk_KeyLerp3 *self, f32 time);
 
 //! code.bin:0x0056D5E8 Unk_KeyLerp3::Sample
-void Unk_KeyLerp3::Sample(Unk_KeyF3 *out)
+void Unk_KeyLerp3::Sample(Unk_KeyF3 *out, f32 time)
 {
-    f32 t = TimeOffset(this);
+    f32 time_c = time;
+    f32 tmp = time_c;
+    f32 t = TimeOffset(this, tmp);
     u32 i = (u32)t;
     f32 frac;
     f32 end;
@@ -29,4 +31,4 @@ void Unk_KeyLerp3::Sample(Unk_KeyF3 *out)
     out->z = c->z + frac * (b->z - c->z);
 }
 
-static inline f32 TimeOffset(Unk_KeyLerp3 *self) { return sub_004BBF0C() - self->m_start; }
+static inline f32 TimeOffset(Unk_KeyLerp3 *self, f32 time) { return sub_004BBF0C(self, time) - self->m_start; }

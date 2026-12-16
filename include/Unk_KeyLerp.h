@@ -22,7 +22,6 @@ struct Unk_KeyF4 {
     f32 w;
 };
 
-f32 sub_004BBF0C();
 
 struct Unk_KeyLerp4 {
     f32 m_start;       // +0
@@ -39,7 +38,10 @@ struct Unk_KeyLerp3 {
     u32 m_unk_08;
     Unk_KeyF3 *m_keys; // +c
 
-    void Sample(Unk_KeyF3 *out);
+    void Sample(Unk_KeyF3 *out, f32 time);
 };
+
+// g6t315: reads this (start +0, end +4, wrap mode byte +8) and the time in s0: the time wrapped into the track
+f32 sub_004BBF0C(Unk_KeyLerp3 *track, f32 time);
 
 #endif
