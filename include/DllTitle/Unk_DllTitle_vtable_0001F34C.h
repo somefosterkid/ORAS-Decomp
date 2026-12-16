@@ -11,7 +11,7 @@
 class Unk_DllTitle_vtable_0001F34C {
 public:
     Unk_DllTitle_vtable_0001F34C();  // ctor DllTitle:00018BBC
-    virtual void vf0();  // slot 0
+    virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)

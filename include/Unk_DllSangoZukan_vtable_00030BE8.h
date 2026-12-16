@@ -71,6 +71,7 @@ struct Unk_DllSangoZukan_vtable_00030BE8 {
     gfl::grp::g3d::BloomFilter* m_bloom;  // +0x30
     Unk_ZukanLayer* m_layer;  // +0x34
     u8 unk_38[0x5d4];
+    u8 unk_60C[0x2c];  // typeinfer: highest offset the code touches
 };
 
 #endif
