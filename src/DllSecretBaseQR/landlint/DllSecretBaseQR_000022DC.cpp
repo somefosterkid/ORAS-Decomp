@@ -1,5 +1,7 @@
 //! DllSecretBaseQR:0x000022DC sub_DllSecretBaseQR_000022DC
 #include "types.h"
+#include "proto/sub_DllSecretBaseQR_00000198.h"
+#include "proto/sub_DllSecretBaseQR_00000448.h"
 #include "proto/sub_DllSecretBaseQR_00000438.h"
 #include "proto/sub_DllSecretBaseQR_00000440.h"
 #include "proto/sub_DllSecretBaseQR_00000450.h"
@@ -12,8 +14,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllSecretBaseQR_00000198(...);
-extern "C" s32 sub_DllSecretBaseQR_00000448(...);
 
 
 

@@ -1,5 +1,6 @@
 //! DllBag:0x000024A4 sub_DllBag_000024A4
 #include "types.h"
+#include "proto/sub_DllBag_000003A0.h"
 #include "proto/sub_DllBag_0000C104.h"
 #include "DllBag/Unk_sub_DllBag_000024A4_temp_r4_0.h"
 #include "DllBag/Unk_sub_DllBag_000024A4_temp_r0_3_0.h"
@@ -18,7 +19,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllBag_00000398(...);
-extern "C" s32 sub_DllBag_000003A0(...);
 
 
 

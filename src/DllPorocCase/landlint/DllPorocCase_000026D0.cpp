@@ -1,5 +1,6 @@
 //! DllPorocCase:0x000026D0 sub_DllPorocCase_000026D0
 #include "types.h"
+#include "proto/sub_DllPorocCase_0000046C.h"
 #include "proto/sub_DllPorocCase_00000464.h"
 #include "proto/sub_DllPorocCase_0000047C.h"
 #include "DllPorocCase/Unk_sub_DllPorocCase_000026D0_temp_r0_3_0.h"
@@ -17,7 +18,6 @@ typedef unsigned long long u64;
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllPorocCase_000003DC(...);
 extern "C" s32 sub_DllPorocCase_0000045C(...);
-extern "C" s32 sub_DllPorocCase_0000046C(...);
 extern "C" s32 sub_DllPorocCase_00000474(...);
 extern "C" s32 sub_DllPorocCase_00000484(...);
 extern "C" s32 sub_DllPorocCase_0000048C(...);

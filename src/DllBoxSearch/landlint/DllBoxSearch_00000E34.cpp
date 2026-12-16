@@ -1,5 +1,6 @@
 //! DllBoxSearch:0x00000E34 sub_DllBoxSearch_00000E34
 #include "types.h"
+#include "proto/sub_DllBoxSearch_000002A8.h"
 #include "proto/sub_DllBoxSearch_000002B8.h"
 #include "proto/sub_DllBoxSearch_00004D20.h"
 #include "DllBoxSearch/Unk_sub_DllBoxSearch_00000E34_temp_r0_4_0.h"
@@ -19,7 +20,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_DllBoxSearch_000002A8(...);
 extern "C" s32 sub_DllBoxSearch_000002C0(...);
 
 

@@ -1,5 +1,7 @@
 //! DllLiveCup:0x0000107C sub_DllLiveCup_0000107C
 #include "types.h"
+#include "proto/sub_DllLiveCup_00000298.h"
+#include "proto/sub_DllLiveCup_000002B0.h"
 #include "proto/sub_DllLiveCup_000002A0.h"
 #include "proto/sub_DllLiveCup_000002A8.h"
 #include "DllLiveCup/Unk_sub_DllLiveCup_0000107C_Arg0.h"
@@ -9,8 +11,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllLiveCup_00000258(...);
-extern "C" s32 sub_DllLiveCup_00000298(...);
-extern "C" s32 sub_DllLiveCup_000002B0(...);
 
 
 

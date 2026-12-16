@@ -1,5 +1,6 @@
 //! DllGts:0x0000A88C sub_DllGts_0000A88C
 #include "types.h"
+#include "proto/sub_DllGts_000007D4.h"
 #include "proto/sub_DllGts_000007C4.h"
 #include "proto/sub_DllGts_000007DC.h"
 #include "proto/sub_DllGts_00000914.h"
@@ -13,7 +14,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_DllGts_000007CC(...);
-extern "C" int sub_DllGts_000007D4(...);
 extern "C" void sub_DllGts_0000A88C(Unk_sub_DllGts_0000A88C_Arg0 *param_1)
 {
   undefined4 uVar1;

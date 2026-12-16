@@ -1,5 +1,10 @@
 //! DllHologramMail:0x0000CD6C sub_DllHologramMail_0000CD6C
 #include "types.h"
+#include "proto/sub_DllHologramMail_00000820.h"
+#include "proto/sub_DllHologramMail_00000A60.h"
+#include "proto/sub_DllHologramMail_00000A68.h"
+#include "proto/sub_DllHologramMail_00000A70.h"
+#include "proto/sub_DllHologramMail_00007504.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,12 +88,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllHologramMail_000004E0(...);
 extern "C" s32 sub_DllHologramMail_000004E8(...);
 extern "C" s32 sub_DllHologramMail_00000678(...);
-extern "C" s32 sub_DllHologramMail_00000820(...);
-extern "C" s32 sub_DllHologramMail_00000A60(...);
-extern "C" s32 sub_DllHologramMail_00000A68(...);
-extern "C" s32 sub_DllHologramMail_00000A70(...);
 extern "C" s32 sub_DllHologramMail_00000A78(...);
-extern "C" s32 sub_DllHologramMail_00007504(...);
 
 
 

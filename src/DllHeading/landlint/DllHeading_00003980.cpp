@@ -1,5 +1,10 @@
 //! DllHeading:0x00003980 sub_DllHeading_00003980
 #include "types.h"
+#include "proto/sub_DllHeading_000004F0.h"
+#include "proto/sub_DllHeading_000004F8.h"
+#include "proto/sub_DllHeading_00000500.h"
+#include "proto/sub_DllHeading_00000510.h"
+#include "proto/sub_DllHeading_00000518.h"
 #include "DllHeading/Unk_sub_DllHeading_00003980_temp_r0_2_0.h"
 #include "DllHeading/Unk_sub_DllHeading_00003980_temp_r0_2.h"
 #include "DllHeading/Unk_sub_DllHeading_00003980_temp_r0_3_0.h"
@@ -14,12 +19,7 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllHeading_000002C8(...);
-extern "C" s32 sub_DllHeading_000004F0(...);
-extern "C" s32 sub_DllHeading_000004F8(...);
-extern "C" s32 sub_DllHeading_00000500(...);
 extern "C" s32 sub_DllHeading_00000508(...);
-extern "C" s32 sub_DllHeading_00000510(...);
-extern "C" s32 sub_DllHeading_00000518(...);
 
 
 

@@ -1,5 +1,7 @@
 //! DllHologramMail:0x0000739C sub_DllHologramMail_0000739C
 #include "types.h"
+#include "proto/sub_DllHologramMail_00000948.h"
+#include "proto/sub_DllHologramMail_00000A48.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000739C_temp_r0_0.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000739C_temp_r0.h"
 #include "DllHologramMail/Unk_sub_DllHologramMail_0000739C_temp_r0_3_0.h"
@@ -14,8 +16,6 @@ extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllHologramMail_00000470(...);
 extern "C" s32 sub_DllHologramMail_000004D0(...);
 extern "C" s32 sub_DllHologramMail_000007F0(...);
-extern "C" s32 sub_DllHologramMail_00000948(...);
-extern "C" s32 sub_DllHologramMail_00000A48(...);
 extern "C" s32 sub_DllHologramMail_00000A50(...);
 extern "C" s32 sub_DllHologramMail_00000A58(...);
 

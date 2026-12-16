@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllTitle:0x00017EA8 sub_DllTitle_00017EA8
 #include "types.h"
+#include "proto/sub_DllTitle_000006A8.h"
 #include "proto/sub_DllTitle_000006A0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -85,7 +86,6 @@ typedef s64 M2C_UNK64;
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllTitle_000002A0(...);
 extern "C" s32 sub_DllTitle_00000698(...);
-extern "C" s32 sub_DllTitle_000006A8(...);
 extern "C" s32 sub_DllTitle_000006B0(...);
 extern "C" s32 sub_DllTitle_000006B8(...);
 extern "C" s32 sub_DllTitle_000006C0(...);

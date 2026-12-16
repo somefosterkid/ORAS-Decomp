@@ -1,5 +1,6 @@
 //! DllSparring:0x0000ED04 sub_DllSparring_0000ED04
 #include "types.h"
+#include "proto/sub_DllSparring_0000AEC4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" u8 **sub_DllSparring_0000A828(...);
-extern "C" s32 sub_DllSparring_0000AEC4(...);
 
 
 extern "C" void sub_DllSparring_0000ED04(u8 *arg0, s32 arg1, u8 *arg2, s32 af_p3) {

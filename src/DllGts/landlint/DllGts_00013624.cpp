@@ -1,5 +1,6 @@
 //! DllGts:0x00013624 sub_DllGts_00013624
 #include "types.h"
+#include "proto/sub_DllGts_00000734.h"
 #include "proto/sub_DllGts_0000070C.h"
 #include "DllGts/Unk_sub_DllGts_00013624_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -8,7 +9,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllGts_000002A4(...);
-extern "C" s32 sub_DllGts_00000734(...);
 
 
 

@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! DllWazaOmoidashi:0x000029F8 sub_DllWazaOmoidashi_000029F8
 #include "types.h"
+#include "proto/sub_DllWazaOmoidashi_000004F8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,7 +85,6 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllWazaOmoidashi_00000260(...);
 extern "C" s32 sub_DllWazaOmoidashi_000003E0(...);
 extern "C" s32 sub_DllWazaOmoidashi_000004F0(...);
-extern "C" s32 sub_DllWazaOmoidashi_000004F8(...);
 extern "C" s32 sub_DllWazaOmoidashi_00000500(...);
 
 

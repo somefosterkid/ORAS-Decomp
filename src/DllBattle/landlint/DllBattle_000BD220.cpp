@@ -1,5 +1,6 @@
 //! DllBattle:0x000BD220 sub_DllBattle_000BD220
 #include "types.h"
+#include "proto/sub_DllBattle_0004F6B4.h"
 #include "proto/sub_DllBattle_0004F5AC.h"
 #include "DllBattle/sub_DllBattle_000504E4.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
@@ -84,7 +85,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllBattle_0001E530(...);
-extern "C" s32 sub_DllBattle_0004F6B4(...);
 extern "C" s32 sub_DllBattle_00079690(...);
 
 

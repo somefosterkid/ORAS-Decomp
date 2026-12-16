@@ -1,5 +1,7 @@
 //! DllBattleMatch:0x00001818 sub_DllBattleMatch_00001818
 #include "types.h"
+#include "proto/sub_DllBattleMatch_00000274.h"
+#include "proto/sub_DllBattleMatch_0000028C.h"
 #include "proto/sub_DllBattleMatch_0000027C.h"
 #include "proto/sub_DllBattleMatch_00000284.h"
 #include "DllBattleMatch/Unk_sub_DllBattleMatch_00001818_Arg0.h"
@@ -9,8 +11,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllBattleMatch_0000023C(...);
-extern "C" s32 sub_DllBattleMatch_00000274(...);
-extern "C" s32 sub_DllBattleMatch_0000028C(...);
 
 
 

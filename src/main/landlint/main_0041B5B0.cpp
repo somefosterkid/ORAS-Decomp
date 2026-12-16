@@ -1,5 +1,6 @@
 //! 0x0041B5B0 sub_main_0041B5B0
 #include "types.h"
+#include "main/sub_main_0012C8D4.h"
 #include "main/sub_main_0011EC64.h"
 #include "main/sub_main_00139C4C.h"
 #include "main/Unk_sub_main_0041B5B0_Arg0.h"
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_00126174(...);
-extern "C" s32 sub_main_0012C8D4(...);
 
 
 

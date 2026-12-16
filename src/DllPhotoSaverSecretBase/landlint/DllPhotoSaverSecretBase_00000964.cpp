@@ -1,5 +1,8 @@
 //! DllPhotoSaverSecretBase:0x00000964 sub_DllPhotoSaverSecretBase_00000964
 #include "types.h"
+#include "proto/sub_DllPhotoSaverSecretBase_00000210.h"
+#include "proto/sub_DllPhotoSaverSecretBase_00000220.h"
+#include "proto/sub_DllPhotoSaverSecretBase_00000228.h"
 #include "DllPhotoSaverSecretBase/Unk_sub_DllPhotoSaverSecretBase_00000964_temp_r0_0.h"
 #include "DllPhotoSaverSecretBase/Unk_sub_DllPhotoSaverSecretBase_00000964_temp_r0.h"
 #include "DllPhotoSaverSecretBase/Unk_sub_DllPhotoSaverSecretBase_00000964_Arg0.h"
@@ -9,10 +12,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_DllPhotoSaverSecretBase_00000210(...);
 extern "C" s32 sub_DllPhotoSaverSecretBase_00000218(...);
-extern "C" s32 sub_DllPhotoSaverSecretBase_00000220(...);
-extern "C" s32 sub_DllPhotoSaverSecretBase_00000228(...);
 extern "C" s32 sub_DllPhotoSaverSecretBase_00000230(...);
 
 

@@ -1,5 +1,7 @@
 //! DllFieldDemo:0x00001C00 sub_DllFieldDemo_00001C00
 #include "types.h"
+#include "proto/sub_DllFieldDemo_000004F0.h"
+#include "proto/sub_DllFieldDemo_00000508.h"
 #include "proto/sub_DllFieldDemo_000004E8.h"
 #include "proto/sub_DllFieldDemo_00000500.h"
 #include "proto/sub_DllFieldDemo_00000518.h"
@@ -17,9 +19,7 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllFieldDemo_00000450(...);
-extern "C" s32 sub_DllFieldDemo_000004F0(...);
 extern "C" s32 sub_DllFieldDemo_000004F8(...);
-extern "C" s32 sub_DllFieldDemo_00000508(...);
 extern "C" s32 sub_DllFieldDemo_00000510(...);
 extern "C" s32 sub_DllFieldDemo_00000520(...);
 extern "C" s32 sub_DllFieldDemo_00000528(...);

@@ -1,5 +1,8 @@
 //! DllGameSync:0x00002D08 sub_DllGameSync_00002D08
 #include "types.h"
+#include "proto/sub_DllGameSync_00000180.h"
+#include "proto/sub_DllGameSync_00000470.h"
+#include "proto/sub_DllGameSync_00001E04.h"
 #include "DllGameSync/Unk_sub_DllGameSync_00002D08_temp_r0_3_0.h"
 #include "DllGameSync/Unk_sub_DllGameSync_00002D08_temp_r0_3.h"
 #include "DllGameSync/Unk_sub_DllGameSync_00002D08_temp_r0_2_0.h"
@@ -12,11 +15,8 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllGameSync_00000180(...);
-extern "C" s32 sub_DllGameSync_00000470(...);
 extern "C" s32 sub_DllGameSync_00000478(...);
 extern "C" s32 sub_DllGameSync_00000480(...);
-extern "C" s32 sub_DllGameSync_00001E04(...);
 
 
 

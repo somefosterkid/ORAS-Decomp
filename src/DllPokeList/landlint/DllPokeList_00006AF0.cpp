@@ -1,5 +1,6 @@
 //! DllPokeList:0x00006AF0 sub_DllPokeList_00006AF0
 #include "types.h"
+#include "proto/sub_DllPokeList_0000062C.h"
 #include "proto/sub_DllPokeList_0000051C.h"
 #include "proto/sub_DllPokeList_00000624.h"
 #include "proto/sub_DllPokeList_00000634.h"
@@ -14,7 +15,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPokeList_0000062C(...);
 extern "C" s32 sub_DllPokeList_0000063C(...);
 
 

@@ -1,5 +1,6 @@
 //! DllKawaigari:0x00037DE4 sub_DllKawaigari_00037DE4
 #include "types.h"
+#include "proto/sub_DllKawaigari_0001FA9C.h"
 #include "proto/sub_DllKawaigari_00000498.h"
 #include "proto/sub_DllKawaigari_0001FAF0.h"
 #include "DllKawaigari/Unk_sub_DllKawaigari_00037DE4_Arg0.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_DllKawaigari_0001FA9C(...);
 
 
 

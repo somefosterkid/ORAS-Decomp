@@ -1,10 +1,10 @@
 //! 0x0046E6DC sub_main_0046E6DC
 #include "types.h"
+#include "main/sub_main_00153310.h"
 #include "main/sub_main_001532D8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-extern "C" s32 sub_main_00153310(...);
 
 
 extern "C" s32 sub_main_0046E6DC(s32 arg0) {

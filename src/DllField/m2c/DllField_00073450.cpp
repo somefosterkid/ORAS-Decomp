@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x000734F8 sub_DllField_000734F8
 #include "types.h"
+#include "proto/sub_DllField_00003F48.h"
 #include "proto/sub_DllField_00002C70.h"
 #include "proto/sub_DllField_00003F50.h"
 #include "proto/sub_DllField_00003F58.h"
@@ -90,7 +91,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllField_00003F38(...);
-extern "C" s32 sub_DllField_00003F48(...);
 extern "C" s32 sub_DllField_00073D84(...);
 
 

@@ -1,5 +1,6 @@
 //! 0x0033D460 sub_main_0033D460
 #include "types.h"
+#include "proto/sub_main_00139DA4.h"
 #include "proto/sub_main_00361E68.h"
 #include "main/Unk_sub_main_0033D460_temp_r0_0.h"
 #include "main/Unk_sub_main_0033D460_temp_r0.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00139DA4(...);
 extern "C" s32 sub_main_00361E20(...);
 extern "C" s32 sub_main_003622A0(...);
 extern "C" s32 sub_main_0036251C(...);

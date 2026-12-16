@@ -1,5 +1,6 @@
 //! DllField:0x000CF13C sub_DllField_000CF13C
 #include "types.h"
+#include "proto/sub_DllField_000B2A3C.h"
 #include "DllField/Unk_sub_DllField_000CF13C_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -10,7 +11,6 @@ extern "C" s32 sub_DllField_0006A44C(...);
 extern "C" s32 sub_DllField_0006B910(...);
 extern "C" s32 sub_DllField_0006C7D0(...);
 extern "C" s32 sub_DllField_0006CF10(...);
-extern "C" s32 sub_DllField_000B2A3C(...);
 
 
 

@@ -1,5 +1,6 @@
 //! DllField:0x00010DBC sub_DllField_00010DBC
 #include "types.h"
+#include "proto/sub_DllField_0000FEB0.h"
 #include "proto/sub_DllField_00000858.h"
 #include "DllField/Unk_sub_DllField_00010DBC_temp_r0_0.h"
 #include "DllField/Unk_sub_DllField_00010DBC_temp_r0.h"
@@ -11,7 +12,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllField_0000FEB0(...);
 
 
 extern "C" s32 sub_DllField_00010DBC(Unk_sub_DllField_00010DBC_Arg0 *arg0, s32 af_p1) {

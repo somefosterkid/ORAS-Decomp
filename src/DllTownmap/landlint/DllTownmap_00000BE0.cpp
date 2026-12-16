@@ -1,5 +1,6 @@
 //! DllTownmap:0x00000BE0 sub_DllTownmap_00000BE0
 #include "types.h"
+#include "proto/sub_DllTownmap_000001C0.h"
 #include "proto/sub_DllTownmap_000001C8.h"
 #include "DllTownmap/Unk_sub_DllTownmap_00000BE0_Arg0_0.h"
 #include "DllTownmap/Unk_sub_DllTownmap_00000BE0_Arg0_4.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllTownmap_000001C0(...);
 
 
 extern "C" void sub_DllTownmap_00000BE0(Unk_sub_DllTownmap_00000BE0_Arg0 *arg0, s32 arg1, s32 af_p2, s32 af_p3) {

@@ -1,5 +1,6 @@
 //! DllField:0x0004223C sub_DllField_0004223C
 #include "types.h"
+#include "proto/sub_DllField_00081040.h"
 #include "DllField/sub_DllField_00000330.h"
 #include "DllField/Unk_sub_DllField_0004223C_temp_r0.h"
 #include "DllField/Unk_sub_DllField_0004223C_Arg0.h"
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllField_00002038(...);
-extern "C" u8 *sub_DllField_00081040(...);
 
 
 

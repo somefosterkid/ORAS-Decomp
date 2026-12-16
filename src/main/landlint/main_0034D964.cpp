@@ -1,5 +1,6 @@
 //! 0x0034D964 sub_main_0034D964
 #include "types.h"
+#include "main/sub_main_004C9138.h"
 #include "main/sub_main_0014EA9C.h"
 #include "main/Unk_sub_main_0034D964_Arg0.h"
 #include "main/Unk_sub_main_0034D964_temp_r0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_main_004C9138(...);
 
 
 extern "C" void sub_main_0034D964(Unk_sub_main_0034D964_Arg0 *arg0, s32 arg1, s32 arg2) {

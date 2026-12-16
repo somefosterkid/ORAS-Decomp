@@ -1,5 +1,7 @@
 //! DllFieldEventPlayer:0x000029A8 sub_DllFieldEventPlayer_000029A8
 #include "types.h"
+#include "proto/sub_DllFieldEventPlayer_00000408.h"
+#include "proto/sub_DllFieldEventPlayer_000002B0.h"
 #include "DllFieldEventPlayer/Unk_sub_DllFieldEventPlayer_000029A8_Arg0.h"
 #include "DllFieldEventPlayer/Unk_sub_DllFieldEventPlayer_000029A8_Arg1.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -8,8 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllFieldEventPlayer_000002A0(...);
-extern "C" s32 sub_DllFieldEventPlayer_000002B0(...);
-extern "C" s32 sub_DllFieldEventPlayer_00000408(...);
 
 
 

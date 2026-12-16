@@ -1,5 +1,9 @@
 //! DllKawaigari:0x00043B9C sub_DllKawaigari_00043B9C
 #include "types.h"
+#include "proto/sub_DllKawaigari_00000D98.h"
+#include "proto/sub_DllKawaigari_00000DA0.h"
+#include "proto/sub_DllKawaigari_00000DA8.h"
+#include "proto/sub_DllKawaigari_00000DB0.h"
 #include "DllKawaigari/Unk_sub_DllKawaigari_00043B9C_temp_r0_5_0.h"
 #include "DllKawaigari/Unk_sub_DllKawaigari_00043B9C_temp_r0_5.h"
 #include "DllKawaigari/Unk_sub_DllKawaigari_00043B9C_temp_r0_4_0.h"
@@ -18,10 +22,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllKawaigari_00000310(...);
-extern "C" s32 sub_DllKawaigari_00000D98(...);
-extern "C" s32 sub_DllKawaigari_00000DA0(...);
-extern "C" s32 sub_DllKawaigari_00000DA8(...);
-extern "C" s32 sub_DllKawaigari_00000DB0(...);
 
 
 

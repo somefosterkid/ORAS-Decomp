@@ -1,5 +1,6 @@
 //! DllFieldEventSecretBaseMyBasePc:0x000062C4 sub_DllFieldEventSecretBaseMyBasePc_000062C4
 #include "types.h"
+#include "proto/sub_DllFieldEventSecretBaseMyBasePc_00000310.h"
 #include "DllFieldEventSecretBaseMyBasePc/Unk_sub_DllFieldEventSecretBaseMyBasePc_000062C4_temp_r0_0.h"
 #include "DllFieldEventSecretBaseMyBasePc/Unk_sub_DllFieldEventSecretBaseMyBasePc_000062C4_temp_r0.h"
 #include "DllFieldEventSecretBaseMyBasePc/Unk_sub_DllFieldEventSecretBaseMyBasePc_000062C4_temp_r0_8_0.h"
@@ -25,7 +26,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_DllFieldEventSecretBaseMyBasePc_00000310(...);
 
 
 extern "C" void sub_DllFieldEventSecretBaseMyBasePc_000062C4(Unk_sub_DllFieldEventSecretBaseMyBasePc_000062C4_Arg0 *arg0) {

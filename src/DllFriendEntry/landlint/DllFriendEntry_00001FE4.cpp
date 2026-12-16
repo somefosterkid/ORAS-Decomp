@@ -1,5 +1,6 @@
 //! DllFriendEntry:0x00001FE4 sub_DllFriendEntry_00001FE4
 #include "types.h"
+#include "proto/sub_DllFriendEntry_000003D0.h"
 #include "DllFriendEntry/Unk_DllFriendEntry_vtable_0000339C.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,7 +10,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllFriendEntry_00000208(...);
 extern "C" int sub_DllFriendEntry_00000218(...);
-extern "C" int sub_DllFriendEntry_000003D0(...);
 extern "C" int sub_DllFriendEntry_000003D8(...);
 extern "C" void sub_DllFriendEntry_00001FE4(Unk_DllFriendEntry_vtable_0000339C *param_1)
 {
