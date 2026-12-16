@@ -1,0 +1,19 @@
+#ifndef G6_UNK_DLLKAWAIGARIARRANGE_FLOW_00003DF0_A0_H
+#define G6_UNK_DLLKAWAIGARIARRANGE_FLOW_00003DF0_A0_H
+
+#include "types.h"
+
+// g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
+// offsets and widths their drafts read: 3DF0/0 471C/0 659C/0 72C0/0 5060/0
+struct Unk_DllKawaigariArrange_flow_00003DF0_A0 {
+    u8 m_pad0[0x4];
+    s32 m_4;
+    u8 m_pad1[0x4];
+    s32 m_c;
+    s32 m_10;
+    u8 m_pad2[0x18];
+    s32 m_2c;
+    s32 m_30;
+};
+
+#endif
