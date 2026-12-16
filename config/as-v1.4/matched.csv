@@ -3649,6 +3649,7 @@ where,symbol,source,key
 0x00362014,sub_00362014,src/main/unsorted/Unk_main_small_00353EDC.cpp,0c0933fb08084e32
 0x00362034,sub_main_00362034,src/main/landlint/main_00362034.cpp,e57b3b7437af66f2
 0x00362248,sub_main_00362248,src/main/landlint/main_00362248.cpp,9d58cf9c6d2d490c
+0x003622A0,sub_main_003622A0,src/main/main_003622A0.cpp,b8a76aeb01e7f3e9
 0x003623E0,sub_003623E0,src/main/generated/tiny_002.cpp,14e1ea230b49d4e7
 0x00362404,sub_main_00362404,src/main/autoport/main_003621CC.cpp,273473c986b29850
 0x0036251C,sub_main_0036251C,src/main/landlint/main_0036251C.cpp,7ace2c8dcc8761bd

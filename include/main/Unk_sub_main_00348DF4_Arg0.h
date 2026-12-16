@@ -13,7 +13,7 @@ struct Unk_sub_main_00348DF4_Arg0 {
     u8 pad_1A[2];
     Unk_sub_main_00348DF4_Arg0_1C *m_1c;
     u8 pad_20[4];
-    u32 m_24;
+    void *m_24;
     u32 m_28;
     u8 pad_2C[48];
     u32 m_5c;
