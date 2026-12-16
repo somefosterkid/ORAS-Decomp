@@ -4,13 +4,7 @@
 
 #include "DllBattle/Unk_DllBattle_000648E8.h"
 
-struct Unk_0002A554 {
-    u8 unk_0[0x4];
-    Unk_DllBattle_000648E8_Arg* m_arg;
-    u8 unk_8[0x4];
-    Unk_DllBattle_000648E8 m_part;
-    void f_DllBattle_0002A554();
-};
+#include "DllBattle/Unk_0002A554.h"
 
 // calls f_DllBattle_000648E8 of the member at +0xC with the pointer at +4
 //! DllBattle:0x0002A554 f_DllBattle_0002A554

@@ -2,16 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_00002168 {
-    u32 m_a;
-    u32 m_b;
-    u16 m_c;
-    u16 m_d;
-    u16 m_e;
-    u16 m_f;
-public:
-    void f_DllBattle_00002168();
-};
+#include "DllBattle/Unk_00002168.h"
 
 // sets all fields to zero
 //! DllBattle:0x00002168 f_DllBattle_00002168

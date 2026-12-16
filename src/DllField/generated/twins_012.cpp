@@ -4,14 +4,7 @@
 
 extern void f_DllField_00001F00(void* a0, u32 a1);
 extern void f_DllField_00001D50(void* a0, u8 a1);
-struct Unk_DllField_000EC0C8 {
-    void* m_0;
-    u8 unk_4[6];
-    u8 m_a;
-    u8 unk_b;
-    s32 m_c;
-    u32 f_DllField_000EC164();
-};
+#include "DllField/Unk_DllField_000EC0C8.h"
 
 //! DllField:0x000EC164 f_DllField_000EC164
 u32 Unk_DllField_000EC0C8::f_DllField_000EC164() {

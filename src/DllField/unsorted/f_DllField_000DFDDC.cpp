@@ -4,19 +4,9 @@
 
 extern u32 f_DllField_00002068(void* a0, void* a1);
 
-struct Unk_DllField_000DFDDC_Entry {
-    u8 m_0;
-    u8 m_1;
-    u8 unk_2[2];
-    u8 m_4[0xC];
-};
+#include "DllField/Unk_DllField_000DFDDC_Entry.h"
 
-struct Unk_DllField_000DFDDC {
-    u8 unk_0[0x2D50];
-    Unk_DllField_000DFDDC_Entry m_entries[0x14];
-
-    bool f_DllField_000DFDDC(void* key);
-};
+#include "DllField/Unk_DllField_000DFDDC.h"
 
 //! DllField:0x000DFDDC f_DllField_000DFDDC
 bool Unk_DllField_000DFDDC::f_DllField_000DFDDC(void* key) {

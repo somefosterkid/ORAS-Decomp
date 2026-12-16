@@ -2,16 +2,9 @@
 
 // Class, field and function names are guesses.
 
-struct Unk_DllBattle_0004EC34_Elem {
-    u8 unk_0[0x19];
-    u8 m_id;
-};
+#include "DllBattle/Unk_DllBattle_0004EC34_Elem.h"
 
-struct Unk_DllBattle_0004EC34 {
-    void f_DllBattle_0006B408(u32* iter);
-    bool f_DllBattle_0006B2AC(u32* iter, Unk_DllBattle_0004EC34_Elem** out);
-    u8 f_DllBattle_0004EC34(u8 a1, u8* out);
-};
+#include "DllBattle/Unk_DllBattle_0004EC34.h"
 
 //! DllBattle:0x0004EC34 f_DllBattle_0004EC34
 u8 Unk_DllBattle_0004EC34::f_DllBattle_0004EC34(u8 a1, u8* out) {

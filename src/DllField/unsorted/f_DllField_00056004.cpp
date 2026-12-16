@@ -1,6 +1,6 @@
 #include "types.h"
 
-struct Unk_Ctx { u8 pad_00[0x0C]; void* sub_0C; };
+#include "DllField/Unk_Ctx.h"
 extern Unk_Ctx* f_DllField_00001048();
 extern void f_DllField_0001F6B0(void* sub, s32 arg);
 

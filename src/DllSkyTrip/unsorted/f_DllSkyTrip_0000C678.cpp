@@ -2,14 +2,9 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_0000C678_Part { u32 unk_0; };
+#include "DllSkyTrip/Unk_0000C678_Part.h"
 
-class Unk_0000C678 {
-    u8 unk_0[0x50];
-    Unk_0000C678_Part m_part;
-public:
-    Unk_0000C678_Part* f_DllSkyTrip_0000C678();
-};
+#include "DllSkyTrip/Unk_0000C678.h"
 
 // the address of a member at +0x50
 //! DllSkyTrip:0x0000C678 f_DllSkyTrip_0000C678

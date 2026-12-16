@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_00503464 {
-public:
-    s32 sub_00503464();
-};
+#include "main/Unk_00503464.h"
 
 // answers -1 (an "invalid" or "none" value, a guess)
 //! code.bin:0x00503464 sub_00503464

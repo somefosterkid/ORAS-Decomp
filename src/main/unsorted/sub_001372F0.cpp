@@ -11,13 +11,7 @@ extern void sub_00154E2C(u32, void*);
 extern s32 sub_00141C6C(u32, const char*);
 
 // Names and fields are guesses; only offsets are from the binary.
-struct Unk_ShaderProgram1372F0 {
-    u32 m_program;            // +0x00
-    u32 m_buffers[21];        // +0x04..+0x54
-    s32 m_uniforms[35];       // +0x58..+0xE0
-    u32 m_padE4[2];           // +0xE4..+0xE8
-    u8 m_initialized;         // +0xEC
-};
+#include "main/Unk_ShaderProgram1372F0.h"
 
 // creates, links, and caches 35 uniform locations for a PICA200 shader program
 //! 0x001372F0 sub_001372F0

@@ -5,24 +5,11 @@
 extern void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
 extern void f_DllBattle_000753CC();
 
-struct Unk_DllBattle_000750D8_Sub {
-    u8 unk_0[0x1782];
-    u8 m_1782;
-    u8 m_1783;
-};
+#include "DllBattle/Unk_DllBattle_000750D8_Sub.h"
 
-struct Unk_DllBattle_000750D8_Entry {
-    Unk_DllBattle_000750D8_Sub* m_sub;
-    u8 unk_4[7];
-    u8 m_flag;
-};
+#include "DllBattle/Unk_DllBattle_000750D8_Entry.h"
 
-struct Unk_DllBattle_000750D8 {
-    u8 unk_0[0x1C];
-    Unk_DllBattle_000750D8_Entry m_entries[4];
-
-    void f_DllBattle_000750D8();
-};
+#include "DllBattle/Unk_DllBattle_000750D8.h"
 
 //! DllBattle:0x000750D8 f_DllBattle_000750D8
 void Unk_DllBattle_000750D8::f_DllBattle_000750D8() {

@@ -2,19 +2,9 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_FieldClearE1C1C {
-    u8 unk_0[0xc];
-    u8 m_c;
-    u8 m_d;
-    u8 m_e;
-    u8 m_f;
-    u32 m_10;
-};
+#include "DllField/Unk_FieldClearE1C1C.h"
 
-class Unk_FieldClearItE1C1C {
-public:
-    void f_DllField_000E1C1C(Unk_FieldClearE1C1C* p);
-};
+#include "DllField/Unk_FieldClearItE1C1C.h"
 
 // empties the four bytes at +0xc and the word at +0x10
 //! DllField:0x000E1C1C f_DllField_000E1C1C

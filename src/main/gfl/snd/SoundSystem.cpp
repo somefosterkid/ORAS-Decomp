@@ -1,8 +1,6 @@
 #include "types.h"
 
-struct StartResult {
-    u8 m_code;
-};
+#include "main/StartResult.h"
 
 extern "C" StartResult sub_0032B48C(void* startable, void* handle, u32 soundId, void* param);
 extern "C" void sub_0032F018(void* handle);
@@ -17,45 +15,17 @@ namespace snd {
 // Reversed from gfl::snd::{SoundSystem, SoundDataManagerThread} (0x003A4F74..0x003A60A4).
 // Field and method names are guesses; offsets are the game's.
 
-struct SoundHandle {
-    void* m_sound;
+}}
+#include "main/SoundHandle.h"
+namespace gfl {namespace snd {
 
-    void Stop() {
-        if (m_sound != 0) {
-            sub_0032F018(m_sound);
-        }
-    }
-    void Pause() {
-        if (m_sound != 0) {
-            sub_0032F1A0(m_sound);
-        }
-    }
-};
+}}
+#include "main/SoundSystem.h"
+namespace gfl {namespace snd {
 
-struct SoundSystem {
-    u8 m_pad0[0x528];
-    u8 m_player[0x130];     // +0x528: nw::snd::SoundArchivePlayer
-    SoundHandle* m_handles; // +0x658: array of nw::snd::SoundHandle
-    u8 m_handleCount;       // +0x65C
-
-    bool StartSound(u32 idx, u32 soundId, void* param);
-    void StopHandle(u32 idx);
-    void PauseHandle(u32 idx);
-};
-
-struct SoundDataManagerThread {
-    u8 m_pad4[0x3B]; // vptr at +0x00
-    u8 m_stopping;   // +0x3F
-
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual void Slot0C();
-    virtual void Slot10();
-    virtual u32 PollStatus(); // +0x14
-
-    void WaitStop();
-};
+}}
+#include "main/SoundDataManagerThread.h"
+namespace gfl {namespace snd {
 
 //! 0x003A4F74 _ZN3gfl3snd11SoundSystem10StartSoundEjjPv
 bool SoundSystem::StartSound(u32 idx, u32 soundId, void* param) {

@@ -6,14 +6,9 @@ extern u32 f_DllBattle_00071668(u8 key);
 extern void f_DllBattle_000508A8(void* a0);
 extern void f_DllBattle_0006B618(u32 a0, u32 a1);
 
-struct Unk_DllBattle_AbilityMon {
-    u32 f_DllBattle_00078818(u32 a1, u32 a2);
-};
+#include "DllBattle/Unk_DllBattle_AbilityMon.h"
 
-struct Unk_DllBattle_AbilityCtx {
-    Unk_DllBattle_AbilityMon* f_DllBattle_00058C4C(u8 monId);
-    void f_DllBattle_00050884(u32 a1, u8 monId);
-};
+#include "DllBattle/Unk_DllBattle_AbilityCtx.h"
 
 static inline bool IsTargetMon(u8 monId) {
     u32 count = f_DllBattle_00071668(5);

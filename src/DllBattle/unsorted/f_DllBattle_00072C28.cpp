@@ -3,13 +3,7 @@
 // Poll/release DllBattle .bss+0x7AFC state
 extern u32 f_DllBattle_000019F0(void* ptr, u32 arg);
 
-struct Unk_BattleBss7AFC {
-    void* ptr_00;
-    u8 pad_04[0x0F];
-    u8 flag_13;
-    u8 pad_14[0x08];
-    u32 field_1c;
-};
+#include "DllBattle/Unk_BattleBss7AFC.h"
 
 static Unk_BattleBss7AFC s_state; // guess: DllBattle .bss+0x7AFC
 

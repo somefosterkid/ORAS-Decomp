@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_00004604 {
-    u8 unk_0[0xD9];
-    u8 m_d9;
-public:
-    void f_DllRandomTrade_00004604(u8 v);
-};
+#include "DllRandomTrade/Unk_00004604.h"
 
 // the u8 at +0xd9, written
 //! DllRandomTrade:0x00004604 f_DllRandomTrade_00004604

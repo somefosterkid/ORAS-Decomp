@@ -1,10 +1,6 @@
 #include "Unk_BitFlag.h"
 
-struct Unk_BlendBool { // guess
-    u8 pad_00[0x04];
-    Unk_BitFlag flags_04;
-    s8 val_08;
-};
+#include "main/Unk_BlendBool.h"
 
 //! code.bin:0x004C27BC sub_004C27BC
 bool sub_004C27BC(void* unused, Unk_BlendBool* dst, void* unused2, const Unk_BlendBool* src) {

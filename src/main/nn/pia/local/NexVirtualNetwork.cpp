@@ -9,24 +9,15 @@ namespace pia {
 namespace local {
 
 // Reversed from nn::pia::local::UdsTransportAdapter (vtable 0x005DAF40).
-struct UdsTransportAdapter {
-    virtual ~UdsTransportAdapter();
-
-    bool IsValidAddress(void* addr);
-};
+}}}
+#include "main/UdsTransportAdapter.h"
+namespace nn {namespace pia {namespace local {
 
 // Reversed from nn::pia::local::NexVirtualNetwork (0x002BCCAC..0x002BD10C, vtable 0x005DAEF0).
 // Field and method names are guesses; offsets are the game's.
-struct NexVirtualNetwork {
-    void* m_vtable;                  // +0x00
-    UdsTransportAdapter* m_adapter;  // +0x04
-    u16 m_08;                        // +0x08
-    u16 m_localNodeId;               // +0x0A
-
-    UdsTransportAdapter* GetOrCreateAdapter();
-    void DestroyAdapter();
-    bool IsDifferentNodeId(u16 nodeId) const;
-};
+}}}
+#include "main/NexVirtualNetwork.h"
+namespace nn {namespace pia {namespace local {
 
 //! 0x002BCCAC _ZN2nn3pia5local17NexVirtualNetwork18GetOrCreateAdapterEv
 UdsTransportAdapter* NexVirtualNetwork::GetOrCreateAdapter() {

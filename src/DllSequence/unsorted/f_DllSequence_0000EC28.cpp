@@ -1,6 +1,6 @@
 #include "types.h"
 
-struct Unk_SeqCmd_0000EC28 { u8 pad_00[0x64]; void* ptr; u32 data; };
+#include "DllSequence/Unk_SeqCmd_0000EC28.h"
 extern void f_DllSequence_00000430(void* obj, void* data);
 
 //! DllSequence:0x0000EC28 f_DllSequence_0000EC28

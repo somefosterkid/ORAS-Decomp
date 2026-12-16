@@ -4,9 +4,7 @@
 // Reversed from gflnet P2P/error/timer/listener helpers (0x00421D20..0x0042D768).
 // Struct, virtual slot and field names are guesses; only the offsets and slot indices are the game's.
 
-struct Unk_GflnetTick {
-    unsigned long long m_tick;
-};
+#include "main/Unk_GflnetTick.h"
 
 void sub_001191FC(void* obj);
 void sub_00145C20();
@@ -29,156 +27,53 @@ u32 sub_003AB5A0(void* self);
 u32 sub_003AB5B0(void* self);
 void sub_00425460(void* obj);
 
-struct Unk_GflnetTimer {
-    u8 m_pad0[8];
-    unsigned long long m_startTick; // +0x08
-    u8 m_pad10[5];
-    bool m_flag15;                  // +0x15
-};
+#include "main/Unk_GflnetTimer.h"
 
-struct Unk_GflnetDeletable {
-    virtual ~Unk_GflnetDeletable();
-    u32 m_unk4;
-    u32 m_unk8;
-};
+#include "main/Unk_GflnetDeletable.h"
 
-struct Unk_GflnetOwner1A0 {
-    u8 m_pad0[0x12C];
-    Unk_GflnetDeletable* m_obj12C;  // +0x12C
-    u8 m_pad130[0x70];
-    Unk_GflnetDeletable* m_obj1A0;  // +0x1A0
-};
+#include "main/Unk_GflnetOwner1A0.h"
 
-struct Unk_GflnetListener1C {
-    virtual void vf0();
-    virtual void OnEvent(u32 val);  // slot 1 (+0x04)
-};
+#include "main/Unk_GflnetListener1C.h"
 
-struct Unk_GflnetListener24 {
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
-    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
-    virtual void vf8(); virtual void vf9();
-    virtual void OnEvent10(void* arg, u32 val); // slot 10 (+0x28)
-};
+#include "main/Unk_GflnetListener24.h"
 
-struct Unk_GflnetListener14 {
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
-    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
-    virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
-    virtual void OnEvent12(void* arg, u32 val); // slot 12 (+0x30)
-};
+#include "main/Unk_GflnetListener14.h"
 
-struct Unk_GflnetArg4 {
-    u32 m_unk0;
-    u32 m_val4;
-};
+#include "main/Unk_GflnetArg4.h"
 
-struct Unk_GflnetListeners1C {
-    u8 m_pad0[0x1C];
-    Unk_GflnetListener1C* m_listeners[4]; // +0x1C
-};
+#include "main/Unk_GflnetListeners1C.h"
 
-struct Unk_GflnetListeners24 {
-    u8 m_pad0[0x24];
-    Unk_GflnetListener24* m_listeners[4]; // +0x24
-};
+#include "main/Unk_GflnetListeners24.h"
 
-struct Unk_GflnetListeners14 {
-    u8 m_pad0[0x14];
-    Unk_GflnetListener14* m_listeners[4]; // +0x14
-};
+#include "main/Unk_GflnetListeners14.h"
 
-struct Unk_GflnetQuad24 {
-    u32 m_w0;
-    u32 m_w1;
-    u32 m_w2;
-    u32 m_w3;
-    u32 m_w4;
-    u32 m_w5;
-};
+#include "main/Unk_GflnetQuad24.h"
 
-struct Unk_GflnetDualTick {
-    u32 m_unk0;
-    u32 m_unk4;
-    unsigned long long m_tick8;     // +0x08
-    unsigned long long m_tick10;    // +0x10
-};
+#include "main/Unk_GflnetDualTick.h"
 
-struct Unk_GflnetState108 {
-    u8 m_pad0[0x10];
-    u32 m_unk10;                    // +0x10
-    u8 m_pad14[0xF3];
-    s8 m_state107;                  // +0x107
-    s8 m_state108;                  // +0x108
-    u8 m_pad109[0x27];
-    u8 m_mode130;                   // +0x130
-};
+#include "main/Unk_GflnetState108.h"
 
-struct Unk_GflnetPeerId {
-    u32 m_unk0;
-    u32 m_unk4;
-    unsigned long long m_id;
-};
+#include "main/Unk_GflnetPeerId.h"
 
-struct Unk_GflnetPeerTable {
-    u8 m_pad0[0x80];
-    unsigned long long m_peers[16]; // +0x80
-    u8 m_pad100[4];
-    bool m_flag104;                 // +0x104
-};
+#include "main/Unk_GflnetPeerTable.h"
 
-struct Unk_GflnetOwnerFC {
-    u8 m_pad0[0xFC];
-    Unk_GflnetDeletable* m_objFC;   // +0xFC
-};
+#include "main/Unk_GflnetOwnerFC.h"
 
-struct Unk_GflnetU64At8 {
-    u32 m_unk0;
-    u32 m_unk4;
-    unsigned long long m_val8;
-};
+#include "main/Unk_GflnetU64At8.h"
 
-struct Unk_GflnetVec3u {
-    u32 a, b, c;
-};
+#include "main/Unk_GflnetVec3u.h"
 
-struct Unk_GflnetArg38 {
-    u8 m_pad0[0x38];
-    Unk_GflnetVec3u m_vec38;
-};
+#include "main/Unk_GflnetArg38.h"
 
-struct Unk_GflnetCb1C0 {
-    virtual void OnDone(u32 val);
-};
+#include "main/Unk_GflnetCb1C0.h"
 
-struct Unk_GflnetListener5 {
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
-    virtual void OnError5(void* msg, u32 code); // slot 5 (+0x14)
-};
+#include "main/Unk_GflnetListener5.h"
 
-struct Unk_GflnetOwner1C {
-    u8 m_pad0[0x1C];
-    Unk_GflnetListener5* m_listener1C; // +0x1C
-};
+#include "main/Unk_GflnetOwner1C.h"
 
-struct Unk_GflnetObj22A8 {
-    u8 m_pad0[3];
-    u8 m_flag3;
-    u8 m_pad4[0x124];
-    u32 m_unk128;
-    u8 m_pad12C[0x94];
-    Unk_GflnetCb1C0* m_cb1C0;
-};
+#include "main/Unk_GflnetObj22A8.h"
 
-struct Unk_GflnetService218 {
-    u32 m_unk0;
-    u32 m_unk4;
-    u8 m_pad8[0x208];
-    u8 m_flag210;
-    u8 m_pad211[3];
-    u32 m_unk214;
-    u32 m_mutex218;
-};
+#include "main/Unk_GflnetService218.h"
 
 // clears the flag at +0x15
 //! 0x00421D20 sub_00421D20

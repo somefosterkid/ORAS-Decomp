@@ -4,13 +4,7 @@
 
 #include "Vec3.h"
 
-struct Unk_000735FC {
-    u8 unk_0[0x28];
-    Vec3 m_pos;
-    u8 unk_34[0x83];
-    u8 m_flags;
-    void f_DllField_000735FC(const Vec3& pos);
-};
+#include "DllField/Unk_000735FC.h"
 
 // sets the vector at +0x28 and clears bits 4 and 5 of the byte at +0xB7
 //! DllField:0x000735FC f_DllField_000735FC

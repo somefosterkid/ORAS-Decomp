@@ -2,10 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_003ADDDC {
-public:
-    u32 sub_003ADDDC(u32 value);
-};
+#include "main/Unk_003ADDDC.h"
 
 // returns its argument
 //! code.bin:0x003ADDDC sub_003ADDDC

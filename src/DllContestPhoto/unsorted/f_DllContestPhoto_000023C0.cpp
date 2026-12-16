@@ -2,12 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-class Unk_000023C0 {
-    u8 unk_0[0xD9];
-    u8 m_d9;
-public:
-    void f_DllContestPhoto_000023C0(u8 v);
-};
+#include "DllContestPhoto/Unk_000023C0.h"
 
 // the u8 at +0xd9, written
 //! DllContestPhoto:0x000023C0 f_DllContestPhoto_000023C0

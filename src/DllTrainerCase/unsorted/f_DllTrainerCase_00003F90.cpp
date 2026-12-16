@@ -2,14 +2,9 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_00003F90_Part { u32 unk_0; };
+#include "DllTrainerCase/Unk_00003F90_Part.h"
 
-class Unk_00003F90 {
-    u8 unk_0[0x10];
-    Unk_00003F90_Part m_part;
-public:
-    Unk_00003F90_Part* f_DllTrainerCase_00003F90();
-};
+#include "DllTrainerCase/Unk_00003F90.h"
 
 // the address of a member at +0x10
 //! DllTrainerCase:0x00003F90 f_DllTrainerCase_00003F90

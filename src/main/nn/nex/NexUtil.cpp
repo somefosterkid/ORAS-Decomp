@@ -15,51 +15,29 @@ namespace nex {
 // Reversed from nn::nex core utilities, mutex, and socket helpers (0x0015E464..0x00161098).
 // Class, field, and method names are guesses; offsets are the game's.
 
-struct Handle1C {
-    u8 m_pad0[0x1C];
-    s32 m_1C; // +0x1C
+}}
+#include "main/Handle1C.h"
+namespace nn {namespace nex {
 
-    void ResetA();
-    void ResetB();
-};
+}}
+#include "main/ListNode.h"
+namespace nn {namespace nex {
 
-struct ListNode {
-    ListNode* m_next;
-    ListNode* m_prev;
-};
+}}
+#include "main/IntrusiveList.h"
+namespace nn {namespace nex {
 
-struct IntrusiveList {
-    u32 m_size;      // +0x00
-    ListNode m_head; // +0x04
+}}
+#include "main/BufferHolder18.h"
+namespace nn {namespace nex {
 
-    void InitA();
-    void InitB();
-};
+}}
+#include "main/NexCallCtx.h"
+namespace nn {namespace nex {
 
-struct BufferHolder18 {
-    u8 m_pad0[0x18];
-    void* m_buf; // +0x18
-    u8 m_pad1C[0x38];
-    u32 m_count; // +0x54
-
-    void Init(u32 a, u32 b, u32 c);
-    void Release();
-    void Destroy();
-};
-
-struct NexCallCtx {
-    u8 m_pad0[0x10];
-    u8 m_state; // +0x10
-};
-
-struct CallCtxHolder {
-    u8 m_pad0[3];
-    u8 m_active;       // +0x03
-    u8 m_pad4[0x124];
-    NexCallCtx* m_ctx; // +0x128
-
-    bool CancelPending();
-};
+}}
+#include "main/CallCtxHolder.h"
+namespace nn {namespace nex {
 
 //! 0x0015E464 _ZN2nn3nex8Handle1C6ResetAEv
 void Handle1C::ResetA() {

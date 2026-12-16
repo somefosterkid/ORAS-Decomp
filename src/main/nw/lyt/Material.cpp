@@ -16,42 +16,25 @@ namespace lyt {
 // Reversed from nw::lyt::{TextBox, Material, TexCoordArray, Drawer} (0x00326EB8..0x0032A3C8).
 // Field and method names follow NintendoWare Layout conventions; offsets are the game's.
 
-struct TextBoxPane {
-    u8 m_pad0[0xD8];
-    u32 m_textColorsU32[2]; // +0xD8
+}}
+#include "main/TextBoxPane.h"
+namespace nw {namespace lyt {
 
-    void SetTextColor(u32 idx, const u32* color);
-};
+}}
+#include "main/TexCoordArray.h"
+namespace nw {namespace lyt {
 
-struct TexCoordArray {
-    u8 m_cap;     // +0x00
-    u8 m_num;     // +0x01
-    u16 m_pad2;
-    void* m_data; // +0x04
+}}
+#include "main/Vec2f.h"
+namespace nw {namespace lyt {
 
-    void Free();
-    void Reset();
-};
+}}
+#include "main/DrawerState.h"
+namespace nw {namespace lyt {
 
-struct Vec2f {
-    f32 x;
-    f32 y;
-};
-
-struct DrawerState {
-    u8 m_pad0[0x1B4];
-    void* m_shader; // +0x1B4
-};
-
-struct Drawer {
-    u8 m_pad0[0x80];
-    DrawerState* m_state; // +0x80
-    u8 m_pad84[0x14C];
-    void* m_slots1D0[4];  // +0x1D0
-
-    void DrawQuad(const Vec2f* p1, const Vec2f* p2);
-    void SetSlot1D0(u32 idx, u32 val);
-};
+}}
+#include "main/Drawer.h"
+namespace nw {namespace lyt {
 
 //! 0x00326EB8 _ZN2nw3lyt11TextBoxPane12SetTextColorEjPKj
 void TextBoxPane::SetTextColor(u32 idx, const u32* color) {

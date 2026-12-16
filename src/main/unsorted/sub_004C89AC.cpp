@@ -2,14 +2,9 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_004C89AC_Part { u32 unk_0; };
+#include "main/Unk_004C89AC_Part.h"
 
-class Unk_004C89AC {
-    u8 unk_0[0x8];
-    Unk_004C89AC_Part m_part;
-public:
-    Unk_004C89AC_Part* sub_004C89AC();
-};
+#include "main/Unk_004C89AC.h"
 
 // the address of a member at +0x8
 //! code.bin:0x004C89AC sub_004C89AC

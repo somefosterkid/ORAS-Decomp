@@ -2,13 +2,8 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_0002BACC_Pos {
-    f32 x;
-    f32 y;
-};
-struct Unk_0002BACC {
-    void f_DllBattle_0002BACC(Unk_0002BACC_Pos* out);
-};
+#include "DllBattle/Unk_0002BACC_Pos.h"
+#include "DllBattle/Unk_0002BACC.h"
 
 // writes the point (-94, -54) out
 //! DllBattle:0x0002BACC f_DllBattle_0002BACC

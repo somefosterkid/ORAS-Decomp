@@ -4,14 +4,7 @@
 
 extern u32 f_DllField_00001DE0(void* a0);
 
-struct Unk_DllField_0007E244 {
-    u8 unk_0[0x30];
-    u16 m_count;
-    u8 unk_32[0x12];
-    void** m_items;
-
-    bool f_DllField_0007E244();
-};
+#include "DllField/Unk_DllField_0007E244.h"
 
 //! DllField:0x0007E244 f_DllField_0007E244
 bool Unk_DllField_0007E244::f_DllField_0007E244() {

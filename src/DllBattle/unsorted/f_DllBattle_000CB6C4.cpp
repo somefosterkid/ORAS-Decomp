@@ -4,9 +4,7 @@
 
 u32 f_DllBattle_0004E9EC(u32 a, u32 b, u32 c, u32 d, u32 e);
 
-struct Unk_000CB6C4 {
-    u32 f_DllBattle_000CB6C4(u32 a, u32 b, u32 c);
-};
+#include "DllBattle/Unk_000CB6C4.h"
 
 // calls f_DllBattle_0004E9EC with its arguments (the second twice) and 0xCC; its own object is unused
 //! DllBattle:0x000CB6C4 f_DllBattle_000CB6C4

@@ -2,14 +2,9 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_000D7D14_Part { u32 unk_0; };
+#include "DllBattle/Unk_000D7D14_Part.h"
 
-class Unk_000D7D14 {
-    u8 unk_0[0x4];
-    Unk_000D7D14_Part m_part;
-public:
-    Unk_000D7D14_Part* f_DllBattle_000D7D14();
-};
+#include "DllBattle/Unk_000D7D14.h"
 
 // the address of a member at +0x4
 //! DllBattle:0x000D7D14 f_DllBattle_000D7D14

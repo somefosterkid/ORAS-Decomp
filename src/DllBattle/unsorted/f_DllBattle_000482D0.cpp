@@ -2,11 +2,7 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_000482D0 {
-    u8 unk_0[0x740];
-    u8 m_count;
-    bool f_DllBattle_000482D0();
-};
+#include "DllBattle/Unk_000482D0.h"
 
 // whether the byte at +0x740 is not zero
 //! DllBattle:0x000482D0 f_DllBattle_000482D0

@@ -4,13 +4,7 @@
 
 #include "Vec3.h"
 
-struct Unk_00036EB8 {
-    u8 unk_0[0xCC];
-    bool m_set;
-    u8 unk_CD[0x3];
-    Vec3 m_pos;
-    void f_DllField_00036EB8(const Vec3& pos);
-};
+#include "DllField/Unk_00036EB8.h"
 
 // sets the vector at +0xD0 and the flag at +0xCC
 //! DllField:0x00036EB8 f_DllField_00036EB8

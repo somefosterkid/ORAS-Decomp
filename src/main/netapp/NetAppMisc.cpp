@@ -7,46 +7,25 @@ extern "C" void sub_00145334(void* dst, const void* src, u32 size);
 namespace netapp {
 
 // Peer identity tuple used by netapp session/PSS matching helpers (names are guesses).
-struct PeerId {
-    u32 m_principalId;          // +0x00
-    u32 m_04;                   // +0x04
-    unsigned long long m_uid;   // +0x08
-};
+}
+#include "main/PeerId.h"
+namespace netapp {
 
-struct FlaggedEntry {
-    u8 m_pad0[0xC8];
-    u32 m_flags;                // +0xC8
-};
+}
+#include "main/FlaggedEntry.h"
+namespace netapp {
 
-struct LargePeerSlot {
-    u8 m_pad0[0x1B8];
-    u32 m_principalId;          // +0x1B8
-    u32 m_1BC;                  // +0x1BC
-    unsigned long long m_uid;   // +0x1C0
-    u32 m_1C8;                  // +0x1C8
-    u32 m_active;               // +0x1CC
+}
+#include "main/LargePeerSlot.h"
+namespace netapp {
 
-    void ClearIfPeer(const PeerId* peer);
-    void CopyPayload(const void* src);
-};
+}
+#include "main/SmallPeerSlot.h"
+namespace netapp {
 
-struct SmallPeerSlot {
-    u8 m_pad0[0x18];
-    u32 m_principalId;          // +0x18
-    u32 m_1C;                   // +0x1C
-    unsigned long long m_uid;   // +0x20
-    u32 m_28;                   // +0x28
-    u32 m_active;               // +0x2C
-
-    void ClearIfPeer(const PeerId* peer);
-};
-
-struct EntryHolder {
-    u8 m_pad0[0x38];
-    void* m_mgr;                // +0x38
-
-    void MarkItemFlags(u8* item);
-};
+}
+#include "main/EntryHolder.h"
+namespace netapp {
 
 //! 0x00441834 _ZN6netapp10HasAnySlotEPv
 bool HasAnySlot(void* obj) {
