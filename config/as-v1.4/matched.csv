@@ -3672,6 +3672,7 @@ where,symbol,source,key
 0x003989B0,_ZN21Unk_main_cls_003989B016SetRecordField20Eit,src/main/Unk_main_cls_003989B0.cpp,8f6773e563143bf5
 0x00398BB4,sub_main_00398BB4,src/main/autoport/main_00398BB4.cpp,3700add2b674b724
 0x00398BE4,_ZN3gfl3grp3g3d8H3dModel13SetMatFieldDEEjh,src/main/gfl/grp/g3d/H3dModel.cpp,5c824cc0e20dbac1
+0x00398C08,sub_main_00398C08,src/main/autoport/main_00398C08.cpp,63921360c4d571e2
 0x00398C7C,_ZN3gfl3grp3g3d8H3dModel14SetMeshVisibleEjh,src/main/gfl/grp/g3d/H3dModel.cpp,698320bbe33d1042
 0x00398DB8,sub_main_00398DB8,src/main/autoport/main_00398DB8.cpp,5fb5e86f05046d3e
 0x00398F9C,sub_main_00398F9C,src/main/autoport/main_00398D10.cpp,862f49e07286933f
