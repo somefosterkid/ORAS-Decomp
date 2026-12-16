@@ -11117,6 +11117,7 @@ DllContest:0x00000844,f_DllBattle_000134D0,src/DllContest/unsorted/f_DllBattle_0
 DllContest:0x00000888,f_DllContest_00000888,src/DllContest/unsorted/f_DllContest_00000888.cpp,4b1ea1ea286c1b87
 DllContest:0x00000890,f_DllBattle_000135B0,src/DllContest/unsorted/f_DllBattle_000135B0.cpp,b53a7addf0d167b8
 DllContest:0x000008BC,f_DllBattle_000135DC,src/DllContest/unsorted/f_DllBattle_000135DC.cpp,d866e0c0ff51024d
+DllContest:0x000008D4,sub_DllContest_000008D4,src/DllContest/autoport/DllContest_000008D4.cpp,cad2cfa1f50aeb5f
 DllContest:0x000008E8,f_DllContest_000008E8,src/DllContest/unsorted/f_DllContest_000008E8.cpp,0b3e00975f5968b1
 DllContest:0x000008F0,f_DllContest_000008F0,src/DllContest/unsorted/f_DllContest_000008F0.cpp,2cf7d24ba8d6edd3
 DllContest:0x000008F8,f_DllContest_000008F8,src/DllContest/unsorted/Twins.cpp,46aebc9b9661a319
