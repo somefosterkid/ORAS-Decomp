@@ -8,7 +8,7 @@ extern "C" u32 sub_00176C04(void* obj);
 extern "C" void sub_00168E3C(void* obj);
 extern "C" u8* sub_0016BC00(void* obj, u32 idx);
 extern "C" u8* sub_0016BC7C(void* obj, u32 idx);
-extern "C" u8* sub_0014E380();
+#include "proto/sub_0014E380.h"
 extern "C" u32 sub_0016A664(void* table, u32 key);
 extern "C" u32 sub_0016A4B4(void* table, u32 key);
 extern "C" u32 sub_00164810(void* a, u32 b, u32 c, u32 d, u32 e);
@@ -64,14 +64,14 @@ void Holder138::CallSub() {
 
 //! 0x001520C4 _ZN2nn3nex15CheckTableEntryEj
 bool CheckTableEntry(u32 key) {
-    u8* root = *(u8**)(sub_0014E380() + 0x1C);
+    u8* root = *(u8**)(static_cast<u8*>(sub_0014E380()) + 0x1C);
     u8* base = *(u8**)root;
     return sub_0016A664(base + 0xDB70, key) != 0;
 }
 
 //! 0x00152178 _ZN2nn3nex13GetTableEntryEj
 u32 GetTableEntry(u32 key) {
-    u8* root = *(u8**)(sub_0014E380() + 0x1C);
+    u8* root = *(u8**)(static_cast<u8*>(sub_0014E380()) + 0x1C);
     u8* base = *(u8**)root;
     return sub_0016A4B4(base + 0xDB70, key);
 }

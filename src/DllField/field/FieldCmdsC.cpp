@@ -9,7 +9,7 @@
 
 
 
-extern Unk_F36Sys* sub_0014E380();
+#include "proto/sub_0014E380.h"
 extern u32 sub_0012BCA4(u32 a);
 extern u32 sub_004A7114(void* o, u32 a, u32 b);
 
@@ -18,7 +18,7 @@ u32 f_DllField_000585A4(FieldCmdCVm* vm, const FieldScriptArgs* args)
 {
     void* o;
     u32 v = args->m_word[1];
-    o = sub_0014E380()->m_obj1C;
+    o = static_cast<Unk_F36Sys*>(sub_0014E380())->m_obj1C;
     return sub_004A7114(o, v, sub_0012BCA4(8));
 }
 

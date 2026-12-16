@@ -101,7 +101,7 @@ extern u32 sub_004D2720(void* a, u32 b);
 extern u32 sub_004A6F7C(FieldHub* a, void* b);
 extern u32 sub_004A7114(FieldHub* a, u32 b, void* c);
 extern void* sub_0012BCA4(u32 n);
-extern FieldGameSys* sub_0014E380();
+#include "proto/sub_0014E380.h"
 extern u32 sub_004658A8(FieldPartA* a, u32 b);
 extern void sub_0045EAD4(FieldPartB* a, s32 b);
 
@@ -136,7 +136,7 @@ u32 f_DllField_0005EDD4(FieldScriptCtx* ctx, const u32* args)
 u32 f_DllField_000585A4(FieldScriptCtx* ctx, const u32* args)
 {
     u32 v = args[1];
-    FieldHub* h = sub_0014E380()->m_1c;
+    FieldHub* h = static_cast<FieldGameSys*>(sub_0014E380())->m_1c;
     void* r = sub_0012BCA4(8);
     return sub_004A7114(h, v, r);
 }
@@ -152,7 +152,7 @@ u32 f_DllField_0005F7AC(FieldScriptCtx* ctx, const u32* args)
 u32 f_DllField_0005C918(FieldScriptCtx* ctx, const u32* args)
 {
     s8 v = args[1];
-    sub_0045EAD4(&sub_0014E380()->m_1c->m_00->m_1beb4, v);
+    sub_0045EAD4(&static_cast<FieldGameSys*>(sub_0014E380())->m_1c->m_00->m_1beb4, v);
     return 0;
 }
 

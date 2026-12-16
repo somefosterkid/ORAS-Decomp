@@ -1,4 +1,5 @@
 #include "Unk_DllBattle_vtable_000E57E0.h"
+#include "proto/sub_0014E380.h"
 #include "proto/f_DllBattle_0005B8D4.h"
 
 // 0003A20C vf72: vtable load scheduling differs, gave up
@@ -13,7 +14,7 @@ u32 Unk_DllBattle_vtable_000E57E0::vf66() {
 
 //! DllBattle:0x00038DFC _ZN29Unk_DllBattle_vtable_000E57E04vf15Ev
 void* Unk_DllBattle_vtable_000E57E0::vf15() {
-    Unk_DllBattle_Ctx2 *c = field_C ? field_C->m_38 : sub_0014E380();
+    Unk_DllBattle_Ctx2 *c = field_C ? field_C->m_38 : static_cast<Unk_DllBattle_Ctx2*>(sub_0014E380());
     return c->m_1c;
 }
 

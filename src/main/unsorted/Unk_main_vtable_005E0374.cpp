@@ -11,7 +11,7 @@ Unk_main_vtable_005E0374::~Unk_main_vtable_005E0374() {
 }
 
 extern int sub_0012CD18(Unk_main_vtable_005E0374 *self, u32 flag);
-extern Unk_main_005E0374_Ctx *sub_0014E380();
+#include "proto/sub_0014E380.h"
 extern void sub_0043D8EC(Unk_main_005E0374_Target *target, void *ctxField);
 
 // 0x0043F5AC: game saves r4 + pops lr before the tail call (10w off, unmatched)
@@ -28,6 +28,6 @@ int Unk_main_vtable_005E0374::vf8() {
     if (r != 0)
         return r;
     Unk_main_005E0374_Target *t = m_target;
-    sub_0043D8EC(t, sub_0014E380()->m_1c);
+    sub_0043D8EC(t, static_cast<Unk_main_005E0374_Ctx*>(sub_0014E380())->m_1c);
     return sub_0012CD18(this, 1);
 }

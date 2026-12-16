@@ -5,7 +5,7 @@
 // Names and fields are guesses; offsets and bit widths are from the binary.
 #include "main/Unk_PackedPoke3CC298.h"
 
-extern void sub_0014E380(const void*, Unk_PackedPoke3CC298*);
+#include "proto/sub_0014E380.h"
 extern u32 sub_0013F928(const void*);
 extern bool sub_004D3024(const void*, u32);
 extern u16 sub_004D16E4(const void*);
@@ -29,7 +29,7 @@ extern u32 sub_004D1560(const void*, u32);
 // packs a Pokemon's fields into a compact record
 //! 0x003CC298 sub_003CC298
 void sub_003CC298(const void* poke, Unk_PackedPoke3CC298* dst) {
-    sub_0014E380(poke, dst);
+    sub_0014E380();
     dst->m_word00 = sub_0013F928(poke);
     dst->m_bits04_0 = 0;
     dst->m_bit04_2 = sub_004D3024(poke, 1);

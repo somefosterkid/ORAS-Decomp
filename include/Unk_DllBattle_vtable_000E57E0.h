@@ -107,7 +107,6 @@ struct Unk_DllBattle_Ctx {
     Unk_DllBattle_CtxRec *f_Rec(u32 i);  // DllBattle:000D1E2C
 };
 struct Unk_DllBattle_SlotTable;
-Unk_DllBattle_Ctx2 *sub_0014E380();
 
 // Unknown polymorphic helper object (slot count guessed from the slots the battle controller calls).
 struct Unk_DllBattle_Obj {

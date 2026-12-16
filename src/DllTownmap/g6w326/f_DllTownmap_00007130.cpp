@@ -1,5 +1,6 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_0014E380.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F1A4.h"
 
 #include "Unk_DllBattle_vtable_000E57E0.h"
@@ -12,7 +13,7 @@ extern Unk_DllTownmap_Entry00005EE4* f_DllTownmap_00005EE4(void* a, u32 b);
 //! DllTownmap:0x00007130 f_DllTownmap_00007130
 int f_DllTownmap_00007130(Unk_DllTownmap_vtable_0000F1A4* self)
 {
-    if (sub_0012FE90(*(u8**)sub_0014E380()->m_1c + 0x13140, 0xAA2) == 0) return 0;
+    if (sub_0012FE90(*(u8**)static_cast<Unk_DllBattle_Ctx2*>(sub_0014E380())->m_1c + 0x13140, 0xAA2) == 0) return 0;
     int i = 0;
     if (sub_004C6C98(self->m_list94) > 0) {
         do {

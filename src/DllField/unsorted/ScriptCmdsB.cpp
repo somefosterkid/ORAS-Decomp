@@ -12,7 +12,7 @@ union F32Bits { f32 f; u32 u; };
 extern f32 f_DllField_0007F694(void* vm, s16 id, u32 mode, u32 k, u32 z);
 extern void sub_0011FB10(void* p, u32 a, u32 b);
 extern void* sub_0012BCA4(u32 heap);
-extern Unk_Sub14E380* sub_0014E380();
+#include "proto/sub_0014E380.h"
 extern u32 sub_001E7308(void* a, void* b);
 
 //! DllField:0x0004BAF4 f_DllField_0004BAF4
@@ -89,6 +89,6 @@ u32 f_DllField_000513B0(void* vm, const FieldScriptArgs* a) {
 
 //! DllField:0x0005533C f_DllField_0005533C
 u32 f_DllField_0005533C(void* vm, const FieldScriptArgs* a) {
-    void* p = sub_0014E380()->m_1c;
+    void* p = static_cast<Unk_Sub14E380*>(sub_0014E380())->m_1c;
     return sub_001E7308(p, sub_0012BCA4(8));
 }

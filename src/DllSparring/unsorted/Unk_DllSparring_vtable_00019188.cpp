@@ -2,7 +2,7 @@
 #include "proto/sub_0014EA9C.h"
 #include "DllSparring/Unk_DllSparring_vtable_00019188.h"
 
-u32 sub_0014E380();
+#include "proto/sub_0014E380.h"
 u32 sub_00117514();
 void sub_00477D24(void* a, void* b, u32 c, u32 d, s32 e, u32 f);
 void sub_00470F1C(void* a, void* b, u32 c, u32 d);
