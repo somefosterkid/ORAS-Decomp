@@ -5890,9 +5890,11 @@ where,symbol,source,key
 0x0043963C,_ZN6netapp12p2p_matching21P2P_ConnectionManager7Mark107Ev,src/main/netapp/P2PConnectionManager.cpp,23d28f04ea332701
 0x00439700,_ZN6netapp12p2p_matching23DeleteConnectionManagerEPv,src/main/netapp/P2PConnectionManager.cpp,66ef0610d01a624a
 0x00439710,sub_00439710,src/main/netapp/P2PConnectionManagerDtor.cpp,2b54d615566e72c7
+0x004399F4,sub_004399F4,src/main/NexSession439.cpp,b32192a15a4172de
 0x00439AD8,sub_00439AD8,src/main/Vf3Fwd439.cpp,83348be9761095f1
 0x00439BE0,sub_main_00439BE0,src/main/autoport/main_00439BE0.cpp,9f9e22bf7fa646c1
 0x00439BF8,sub_main_00439BF8,src/main/landlint/main_00439BF8.cpp,cf31ad540ba16728
+0x00439CDC,sub_00439CDC,src/main/NexSession439.cpp,7c5ec43f1db76faf
 0x0043A10C,Unk_main_vtable_005E02A4::~Unk_main_vtable_005E02A4@D1,src/main/Unk_main_vtable_005E02A4.cpp,68c97b21f3b7d38e
 0x0043A160,Unk_main_vtable_005E02D4::vf2,src/main/Unk_main_vtable_005E02D4.cpp,d0bb36a157bba8e8
 0x0043A460,24Unk_main_vtable_005E02E8D0Ev,src/main/fpreg/Unk_main_vtable_005E02E8.cpp,65b23da8da4397f2
@@ -9864,6 +9866,7 @@ DllBattle:0x0001E340,Unk_BattleActCtx::checkAction,src/DllBattle/BattleActCheck.
 DllBattle:0x0001E530,push,src/DllBattle/BtlLeafMisc.cpp,1669c5b34127eba4
 DllBattle:0x0001E624,f_DllBattle_0001E624,src/DllBattle/unsorted/f_DllBattle_0001E624.cpp,6009c462e1285066
 DllBattle:0x0001F09C,pick,src/DllBattle/BtlLeafMisc.cpp,9ea2ec12a174843f
+DllBattle:0x00020D3C,f_DllBattle_00020D3C,src/DllBattle/BtlRecList.cpp,2c5023884de59d15
 DllBattle:0x00024528,sub_DllBattle_00024528,src/DllBattle/m2c/DllBattle_000242B8.cpp,167335faf8329f45
 DllBattle:0x00028B84,f_DllBattle_00028B84,src/DllBattle/unsorted/f_DllBattle_00028B84.cpp,d77481fb0a57a54c
 DllBattle:0x00028B8C,f_DllBattle_00028B8C,src/DllBattle/generated/tiny_000.cpp,e0dc8a172e4a2d4c
@@ -13371,6 +13374,7 @@ DllField:0x00012B00,f_DllField_00012B00,src/DllField/unsorted/f_DllField_00012B0
 DllField:0x00012B20,f_DllField_00012B20,src/DllField/unsorted/f_DllField_00012B20.cpp,9de4df91b3b1843a
 DllField:0x00012BBC,Unk_DllField_derived_00012BBCD0Ev,src/DllField/unsorted/Unk_DllField_derived.cpp,45f775e884c4b52a
 DllField:0x00012BF4,Unk_DllField_derived_00012BBCD2Ev,src/DllField/unsorted/Unk_DllField_derived.cpp,6147452a8f44487b
+DllField:0x00012C28,FieldViewTask::Start,src/DllField/FieldViewTaskStart.cpp,d9ebb57f1626d49e
 DllField:0x00012E7C,f_DllField_00012E7C,src/DllField/generated/tiny_000.cpp,54cb9b7ff597fa4d
 DllField:0x00012EB4,f_DllField_00012EB4,src/DllField/unsorted/f_DllField_00012EB4.cpp,01e4108f871aae3c
 DllField:0x00012F20,f_DllField_00012F20,src/DllField/generated/tiny_000.cpp,e47916cb2c3b448c
