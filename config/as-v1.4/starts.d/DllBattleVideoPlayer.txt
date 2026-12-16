@@ -1,1 +1,2 @@
 DllBattleVideoPlayer 000018D8
+DllBattleVideoPlayer 00008454

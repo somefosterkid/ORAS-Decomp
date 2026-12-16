@@ -1,0 +1,3 @@
+DllSparring 00007910
+DllSparring 000091B8
+DllSparring 0000EA6C
