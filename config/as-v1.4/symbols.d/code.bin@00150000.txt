@@ -1,4 +1,5 @@
 # code.bin@00150000: names for match.py (tools/g6/symbols.py add)
+_Z12sub_00151D10jPKv = code.bin:0x00151D10
 _ZNK2nn3nex7qResult9IsSuccessEv = code.bin:0x00152500
 _ZN2nn3nex17LockedBlockReader10ReadByte19Ev = code.bin:0x00152F6C
 _ZN2nn3nex17LockedBlockReader10ReadByte17Ev = code.bin:0x00152F98
@@ -33,3 +34,4 @@ _ZN21Unk_main_Member17328CD1Ev = code.bin:0x0017328C
 _ZN12Unk_main_Buf4InitEji = code.bin:0x001735A0
 _ZN14Unk_main_Guard7ReleaseEv = code.bin:0x0017363C
 _ZN14Unk_main_GuardC1EPh = code.bin:0x001736A0
+_Z12sub_001760D4PKvS0_ = code.bin:0x001760D4
