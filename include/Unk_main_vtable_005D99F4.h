@@ -15,8 +15,7 @@ struct Unk_main_vtable_005D99F4_Poly {
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D99F4 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D99F4();  // slots 0,1
     virtual void vf2(f32 f0, f32 f1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)

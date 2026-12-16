@@ -10,8 +10,7 @@
 //   base ...::DisposeCallback at +0x0
 class Unk_main_vtable_005DC81C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DC81C();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 1 fn

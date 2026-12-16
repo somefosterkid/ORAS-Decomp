@@ -33,6 +33,7 @@ struct Unk_main_vtable_005DCC80 {
     u8 unk_60[0x18];
     Unk_main_vtable_005DCC80_Listener* m_listener78;
     u8 unk_7C[0x8];  // RTTI: the next base of the derived classes starts at +0x84
+    u8 unk_84[0x32];  // typeinfer: highest offset the code touches
 };
 
 // 46 entries of five words (the table at data_00580400)

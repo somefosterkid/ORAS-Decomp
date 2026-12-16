@@ -9,8 +9,7 @@
 // RTTI: ...::CharacterPaneManager
 class Unk_DllField_vtable_00106C94 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllField_vtable_00106C94();  // slots 0,1
     u8 unk_4[0x1c];
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x3900];

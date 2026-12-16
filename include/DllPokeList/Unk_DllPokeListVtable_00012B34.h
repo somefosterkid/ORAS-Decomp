@@ -3,8 +3,6 @@
 #define INCLUDE_UNK_DLLPOKELISTVTABLE_00012B34_H
 
 #include "types.h"
-#include "DllPokeList/Unk_DllPokeListVtable_00012954.h"
-#include "Unk_main_vtable_005DD470.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPokeListVtable_00012B34_Poly {
@@ -22,11 +20,13 @@ struct Unk_DllPokeListVtable_00012B34_Poly {
 //   base ...::DrawerBase at +0x0 (Unk_DllPokeListVtable_00012954)
 //   base app::util::Controller at +0xc (Unk_main_vtable_005DD470)
 //   base app::util::LytUtil at +0x14
-class Unk_DllPokeListVtable_00012B34 : public Unk_DllPokeListVtable_00012954, public Unk_main_vtable_005DD470 {
+// secondary vptr at +0xc (vtable DllPokeList:00012B44, 2 slots)
+class Unk_DllPokeListVtable_00012B34 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    u8 unk_14[0x18];
+    virtual ~Unk_DllPokeListVtable_00012B34();  // slots 0,1
+    u8 unk_4[0x8];
+    u32 m_c;  // +0xc, 1 fn
+    u8 unk_10[0x1c];
     void * m_2c;  // +0x2c, 1 fn
     void * m_30;  // +0x30, 1 fn
     Unk_DllPokeListVtable_00012B34_Poly *m_34;  // +0x34, 1 fn, slots called 0x4

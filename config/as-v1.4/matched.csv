@@ -3714,6 +3714,7 @@ where,symbol,source,key
 0x00396570,sub_00396570,src/main/generated/tiny_002.cpp,df06fbb523f92b58
 0x00396580,sub_00396580,src/main/generated/tiny_002.cpp,9c22637da924a716
 0x00396598,sub_00396598,src/main/generated/tiny_002.cpp,dbbf9882a28ded18
+0x00396610,_ZN24Unk_main_vtable_005DDFECD1Ev,src/main/ctorgen/main_00396610.cpp,96bc50c954b853c1
 0x003966E0,_ZN3gfl3grp3g3d8H3dModel12SetTranslateEPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,a8083520ec79d32e
 0x00396774,_ZN3gfl3grp3g3d8H3dModel8SetScaleEPK4Vec3,src/main/gfl/grp/g3d/H3dModel.cpp,36873eefb97ab506
 0x003968C0,sub_main_003968C0,src/main/autoport/main_00396634.cpp,78abfce1d59057c7
@@ -3975,6 +3976,7 @@ where,symbol,source,key
 0x003B0788,sub_003B0788,src/main/generated/tiny_003.cpp,c2d0be6ca9bb6a53
 0x003B07AC,24Unk_main_vtable_005DE7ECC1Ev,src/main/generated/dtors_001.cpp,8095c27956959d3c
 0x003B0830,sub_main_003B0830,src/main/m2c/main_003B05A4.cpp,49548c50eb0fbc70
+0x003B0980,_ZN24Unk_main_vtable_005DE80CD0Ev,src/main/ctorgen/main_003B0980.cpp,66ba28ca3865f5f2
 0x003B0BA4,sub_main_003B0BA4,src/main/autoport/main_003B0918.cpp,bccedc9255f9977a
 0x003B0C20,sub_003B0C20,src/main/generated/tiny_003.cpp,b7875f8663619849
 0x003B0C50,sub_003B0C50,src/main/generated/tiny_003.cpp,3ce58e464e0abb94
@@ -4788,7 +4790,8 @@ where,symbol,source,key
 0x00408E74,sub_00408E74,src/main/generated/tiny_003.cpp,238ffbd438752722
 0x00408E8C,sub_00408E8C,src/main/unsorted/sub_00408E8C.cpp,3141c5b88e19dc0b
 0x00409030,_ZN10Unk_Take114TakeEv,src/main/unsorted/Obj2_3F446C.cpp,e4d834ff00316437
-0x00409070,_ZN24Unk_main_vtable_005DF63CD1Ev,src/main/ctorgen/main_00409070.cpp,e8048e043ee3c8a1
+0x00409044,_ZN24Unk_main_vtable_005DF63CD0Ev,src/main/ctorgen/main_00409070.cpp,18997e009b79b962
+0x00409070,_ZN24Unk_main_vtable_005DF63CD1Ev,src/main/ctorgen/main_00409070.cpp,9f20a5f0dc1d84a2
 0x00409278,_ZN13Unk_Entries3812SetFlagStateEjb,src/main/unsorted/Unk_Entries38.cpp,04db297e64fd3b00
 0x004092A8,sub_004092A8,src/main/generated/tiny_003.cpp,4d1fda59f7cf99d2
 0x004092B8,sub_004092B8,src/main/generated/tiny_003.cpp,4c7be81e52f05b48
@@ -5400,6 +5403,8 @@ where,symbol,source,key
 0x004497C8,_ZNK6netapp6beacon11GFEachOther9IsStoppedEv,src/main/netapp/BeaconAndRating.cpp,d32210f413a9d229
 0x004497DC,sub_004497DC,src/main/generated/fwd_004497DC.cpp,d1443cabdff79383
 0x004498F8,_ZN6netapp6beacon11GFEachOther4StopEv,src/main/netapp/BeaconAndRating.cpp,65aeb0854616e3f7
+0x00449928,_ZN24Unk_main_vtable_005E05F4D0Ev,src/main/ctorgen/main_00449928.cpp,be21c7ab3443d337
+0x00449964,_ZN24Unk_main_vtable_005E05F4D1Ev,src/main/ctorgen/main_00449928.cpp,a8db56f129c223e6
 0x00449BE4,_ZN6netapp6beacon16BeaconCallHolder13CancelPendingEv,src/main/netapp/BeaconAndRating.cpp,7525ea612c3d8ded
 0x0044A998,_ZN6netapp6rating15NexRatingClient11AddListenerEPv,src/main/netapp/BeaconAndRating.cpp,beeab93891df0a58
 0x0044AA0C,_ZN6netapp6rating15NexRatingClient14RemoveListenerEPv,src/main/netapp/BeaconAndRating.cpp,254bffe21e011b26

@@ -9,7 +9,7 @@
 // RTTI: ...::DuplicationSpace
 class Unk_main_vtable_005D68F8 {
 public:
-    Unk_main_vtable_005D68F8();  // ctor code.bin:002166F4 code.bin:002167BC code.bin:002167D8
+    Unk_main_vtable_005D68F8();  // ctor code.bin:002166F4
     virtual ~Unk_main_vtable_005D68F8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

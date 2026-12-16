@@ -9,7 +9,6 @@
 // RTTI: gfl::proc::BaseProcess
 class Unk_DllNuts_vtable_0000E740 {
 public:
-    Unk_DllNuts_vtable_0000E740();  // ctor DllNuts:00007C58 DllNuts:00007C90
     virtual ~Unk_DllNuts_vtable_0000E740();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

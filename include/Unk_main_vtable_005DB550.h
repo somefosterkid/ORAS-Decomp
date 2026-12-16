@@ -17,8 +17,7 @@ struct Unk_main_vtable_005DB550_Poly {
 //   base nw::gfx::GfxObject at +0x0
 class Unk_main_vtable_005DB550 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DB550();  // slots 0,1
     u8 unk_4[0xd8];
     u32 m_dc;  // +0xdc, 1 fn
     u32 m_e0;  // +0xe0, 1 fn
