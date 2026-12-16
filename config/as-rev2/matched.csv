@@ -3986,6 +3986,7 @@ where,symbol,source,key
 0x003A8418,sub_main_003A8418,src/main/landlint/main_003A8418.cpp,665a4902f2b3c7da
 0x003A843C,sub_main_003A843C,src/main/landlint/main_003A843C.cpp,95982102f105374a
 0x003A8B94,sub_main_003A8B94,src/main/autoport/QuadCopy.cpp,10bed0f348ac5dbf
+0x003A8C24,sub_main_003A8C24,src/main/autoport/main_003A8C24.cpp,e098ade11514f089
 0x003A94C0,sub_main_003A94C0,src/main/m2c/main_003A94C0.cpp,79bdfbfe27eea7af
 0x003A959C,sub_003A959C,src/main/generated/tiny_003.cpp,af41266cbf664610
 0x003A9A50,sub_003A9A50,src/main/generated/tiny_003.cpp,d08abb735abbaea7
