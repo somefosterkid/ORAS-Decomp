@@ -36,3 +36,15 @@ struct StrInputScreen {
     u8 m_50[0x64 - 0x04 - sizeof(StrInputInner)];
     StrInputHolder *m_64;    // +0x64
 };
+// the key-entry screen of sub_DllStrInput_00003F78 (used members only)
+struct StrInputKeys {
+    u8 m_00[4];
+    struct KeyRow {
+        u8 m_00[0x24];
+        u16 m_chars[(0x58 - 0x24) / 2];  // +0x24 (+0x28 in the screen)
+        u32 m_count;                     // +0x58 (+0x5C in the screen)
+    } m_in;
+};
+extern u8 data_DllStrInput_00007010[];
+extern u8 data_DllStrInput_00007734[];
+extern u8 data_DllStrInput_00007744[];
