@@ -2853,6 +2853,7 @@ where,symbol,source,key
 0x0032A358,sub_0032A358,src/main/generated/tiny_002.cpp,25df5700d6e68eea
 0x0032A3B8,_ZN2nw3lyt6Drawer10SetSlot1D0Ejj,src/main/nw/lyt/Material.cpp,765a7ec95efbe2db
 0x0032A6D4,_ZN24Unk_main_vtable_005DC1C411QueryTargetEj,src/main/Unk_main_vtable_005DC1C4.cpp,6c3d9a1256d5a64c
+0x0032A770,sub_main_0032A770,src/main/autoport/main_0032A770.cpp,2f6ce8128d7cfe47
 0x0032A8FC,sub_0032A8FC,src/main/generated/tiny_002.cpp,86628258c88b4826
 0x0032A904,sub_0032A904,src/main/generated/tiny_003.cpp,f0271c7a976336bf
 0x0032A940,_ZN14Unk_LinkedPair11SetTarget08EP14Unk_LinkTarget,src/main/LinkedPair.cpp,d3af3a925e5bb9c7
