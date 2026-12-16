@@ -8,7 +8,7 @@ Unk_main_vtable_005DF6A8::~Unk_main_vtable_005DF6A8() {
     if (m_52 != 0 && m_54 != 0) {
         (*sub_0040B000())->Free(m_54);
     }
-    m_c = 0;
+    m_8.m_4 = 0;
     (*sub_0040B000())->Free(m_18);
-    m_c = 0;
+    m_8.m_4 = 0;
 }
