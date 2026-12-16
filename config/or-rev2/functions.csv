@@ -2181,8 +2181,8 @@ code.bin,0016000C,00160012,6,thumb,-,,,,,game?,0016000C,aligned
 code.bin,00160012,00160014,2,thumb,-,,,,,game?,00160012,aligned
 code.bin,00160014,0016001A,6,thumb,-,,,,,game?,00160014,aligned
 code.bin,0016001A,00160020,6,thumb,-,,,,,game?,0016001A,aligned
-code.bin,00160020,00160080,60,thumb,-,,,,,game?,00160020,differs
-code.bin,00160080,001600B0,48,thumb,-,,,,,game?,0016005C,shifted
+code.bin,00160020,0016005C,60,thumb,-,,,,,game?,00160020,aligned
+code.bin,0016005C,001600B0,48,thumb,-,,,,,game?,0016005C,differs
 code.bin,001600B0,001600B4,4,arm,-,,,,,game?,0016008C,moved
 code.bin,001600B4,00160178,196,thumb,-,,,,,game?,00160090,moved
 code.bin,00160178,0016022C,180,arm,-,,,,,game?,00160154,moved
@@ -11182,8 +11182,8 @@ code.bin,0030549C,003054AA,14,thumb,-,,,,,game?,00305780,guess
 code.bin,003054AA,003054D6,44,thumb,-,,,,,game?,0030578E,guess
 code.bin,003054D6,003054E8,18,thumb,-,,,,,game?,003057BA,guess
 code.bin,003054E8,003054F2,10,thumb,-,,,,,game?,003057CC,guess
-code.bin,003054F2,0030560C,30,thumb,-,,,,,game?,003057D6,guess
-code.bin,0030560C,00305628,28,thumb,-,,,,,game?,003057F4,shifted
+code.bin,003054F2,00305510,30,thumb,-,,,,,game?,003057D6,guess
+code.bin,00305510,00305628,28,thumb,-,,,,,game?,003057F4,guess
 code.bin,00305628,0030563C,20,thumb,-,,,,,game?,00305810,guess
 code.bin,0030563C,00305720,228,arm,-,,,,,game?,00305824,aligned
 code.bin,00305720,00305758,56,arm,-,,,,,game?,00305908,aligned

@@ -42844,7 +42844,7 @@ code.bin,00160012,00160012,aligned
 code.bin,00160014,00160014,aligned
 code.bin,0016001A,0016001A,aligned
 code.bin,00160020,00160020,aligned
-code.bin,0016005C,00160080,shifted
+code.bin,0016005C,0016005C,differs
 code.bin,0016008C,001600B0,moved
 code.bin,00160090,001600B4,moved
 code.bin,00160154,00160178,moved
@@ -51968,7 +51968,7 @@ code.bin,0030578E,003054AA,guess
 code.bin,003057BA,003054D6,guess
 code.bin,003057CC,003054E8,guess
 code.bin,003057D6,003054F2,guess
-code.bin,003057F4,0030560C,shifted
+code.bin,003057F4,00305510,guess
 code.bin,00305810,00305628,guess
 code.bin,00305824,0030563C,aligned
 code.bin,00305908,00305720,aligned
