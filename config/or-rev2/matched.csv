@@ -5055,6 +5055,7 @@ where,symbol,source,key
 0x00430E48,sub_00430E48,src/main/gflnet/Wireless.cpp,bd67bddd09ef4722
 0x00430E68,24Unk_main_vtable_005DFFBCD0Ev,src/main/vtables/Dtors_005E03F4.cpp,c413b38e23094d64
 0x00430E98,24Unk_main_vtable_005DFFBCD1Ev,src/main/vtables/Dtors_005E03F4.cpp,cce0cb04c63e99ff
+0x00430F44,sub_main_00430F44,src/main/m2c/main_00430F44.cpp,d5b0ca83bc23d2e6
 0x00430F78,sub_00430F78,src/main/gflnet/Wireless.cpp,94be5c4d236d02ee
 0x00430FC0,sub_00430FC0,src/main/gflnet/Wireless.cpp,109f0fb0a13908ae
 0x00431010,sub_00431010,src/main/unsorted/sub_00431010.cpp,cde2e7e765ce516a
