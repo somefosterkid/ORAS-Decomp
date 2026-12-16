@@ -2,6 +2,7 @@ where,symbol,source,key
 0x00102384,sub_00102384,src/main/generated/tiny_000.cpp,d1d0dc96f420a312
 0x00102388,sub_00102388,src/main/generated/fwd_00102388.cpp,d87fea268aade2e3
 0x00103758,sub_main_00103758,src/main/landlint/main_00103758.cpp,64f4c9b418defc5b
+0x00103D6E,sub_main_00103D6E,src/main/autoport/main_00103D6E.cpp,3706130a27263089
 0x00103D7C,sub_main_00103D7C,src/main/autoport/main_00103D7C.cpp,9bfa04d717cd90ee
 0x00104048,sub_main_00104048,src/main/landlint/main_00104048.cpp,a1fff4dee9573027
 0x00104074,sub_main_00104074,src/main/landlint/main_00104074.cpp,b4f3c3e089fd83c9
@@ -14235,12 +14236,14 @@ DllField:0x0007B018,f_DllField_0007B018,src/DllField/generated/tiny_001.cpp,405d
 DllField:0x0007B02C,f_DllField_0007B02C,src/DllField/unsorted/f_DllField_0007B02C.cpp,72b12bd88192b743
 DllField:0x0007C578,f_DllField_0007C578,src/DllField/field/Field57.cpp,fd2c466feca93441
 DllField:0x0007DA40,f_DllField_0007DA40,src/DllField/field/Enc7DA.cpp,122d793afdd7e2ed
+DllField:0x0007E090,f_DllField_0007E090,src/DllField/unsorted/FieldIconLookup.cpp,185e904c7d368184
 DllField:0x0007E168,sub_DllField_0007E168,src/DllField/autoport/DllField_0007E0C0.cpp,ce02dc995df77197
 DllField:0x0007E228,sub_DllField_0007E228,src/DllField/landlint/DllField_0007E228.cpp,cf657f9ea67f29b1
 DllField:0x0007E244,f_DllField_0007E244,src/DllField/unsorted/f_DllField_0007E244.cpp,946b579c27384282
 DllField:0x0007E2AC,f_DllField_0007E2AC,src/DllField/unsorted/f_DllField_0007E2AC.cpp,815f8674f4dbf072
 DllField:0x0007E2C0,f_DllField_0007E2C0,src/DllField/field/Field57b.cpp,38a863c9023c254f
 DllField:0x0007E4A4,f_DllField_0007E4A4,src/DllField/generated/tiny_001.cpp,f5fe88f7070d2d8a
+DllField:0x0007E504,FieldTaskState::Init,src/DllField/unsorted/FieldTaskState.cpp,2776ac3c9f5c4432
 DllField:0x0007E788,f_DllField_0007E788,src/DllField/generated/tiny_002.cpp,3de74a699f346231
 DllField:0x0007E910,f_DllField_0007E910,src/DllField/generated/tiny_001.cpp,71a3e1549000ca9e
 DllField:0x0007E99C,f_DllField_0007E99C,src/DllField/field/FieldCmdsB.cpp,e75f753a05e37eec
