@@ -3775,6 +3775,7 @@ where,symbol,source,key
 0x003B3D94,Unk_main_vtable_005DE8C4D0Ev,src/main/unsorted/DeletingDtors.cpp,5d08d5ef43a25a5d
 0x003B3D98,sub_003B3D98,src/main/generated/tiny_003.cpp,663d4a18163d60fc
 0x003B41B0,sub_003B41B0,src/main/generated/fwd_003B41B0.cpp,5e8323d543e44cd3
+0x003B4B88,sub_main_003B4B88,src/main/m2c/main_003B48FC.cpp,4fa9dac6c644484a
 0x003B5040,sub_main_003B5040,src/main/autoport/main_003B4DB4.cpp,4243e1645529539d
 0x003B5084,sub_main_003B5084,src/main/autoport/main_003B4DF8.cpp,91bdf8f61bbc7101
 0x003B51C0,sub_main_003B51C0,src/main/autoport/main_003B4F34.cpp,f848ac97e2f2887c
