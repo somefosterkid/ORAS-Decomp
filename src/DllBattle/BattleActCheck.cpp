@@ -1,9 +1,13 @@
 #include "DllBattle/Unk_BattleActCtx.h"
 #include "proto/sub_0014EA9C.h"
+#include "DllBattle/sub_DllBattle_0007A934.h"
+#include "proto/sub_DllBattle_000715CC.h"
+#include "proto/sub_DllBattle_0007180C.h"
+#include "proto/sub_DllBattle_000718D0.h"
+#include "proto/sub_003B4B88.h"
 
 extern "C" s32 sub_DllBattle_00069C34(Unk_BattleActCtx* ctx, Btl_Mon* a, Btl_Mon* b, u32 c);
 extern "C" s32 sub_DllBattle_00071934(Unk_BattleActCtx* ctx, Unk_BattleActSub* sub);
-extern "C" s32 sub_DllBattle_0007A934(Btl_Mon* m, u32 k);
 
 //! DllBattle:0x0001E340 Unk_BattleActCtx::checkAction
 bool Unk_BattleActCtx::checkAction(const Unk_BattleActCmd* cmd) {

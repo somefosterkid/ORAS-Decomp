@@ -15,7 +15,8 @@ struct Unk_BattleActMonTable {
 struct Unk_BattleActCtx {
     u8 m_00[8];
     Unk_BattleActMonTable* m_08;
-    u8 m_0C[0x1200];
+    void* m_0C;
+    u8 m_10[0x11FC];
     Unk_DllBattle_00072018 m_120C;
 
     bool checkAction(const struct Unk_BattleActCmd* cmd);
@@ -32,6 +33,21 @@ struct Unk_BattleActCmd {
     u8 m_06;
     u8 m_07;
     Unk_BattleActSub m_08;
+};
+
+struct Unk_BattleActCmdB {
+    u32 m_00_lo : 8;
+    u32 m_slot : 5;
+    u32 m_00_hi : 19;
+    u8 m_04;
+    u8 m_05;
+    u16 m_06;
+    Unk_BattleActSub m_08;
+};
+
+struct Unk_BattleActTarget {
+    Btl_Mon* m_00;
+    u16 m_04;
 };
 
 #endif
