@@ -16,7 +16,7 @@ public:
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual bool vf6();  // slot 6 (g6w305: returns done)
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     u8 unk_4[0x1c];
