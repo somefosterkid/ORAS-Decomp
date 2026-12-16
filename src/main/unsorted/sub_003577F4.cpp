@@ -6,4 +6,4 @@
 
 // the u32 at +0x1c, written
 //! code.bin:0x003577F4 sub_003577F4
-void Unk_003577F4::sub_003577F4(u32 v) { m_1c = v; }
+void Unk_003577F4::sub_003577F4(void* v) { m_1c = v; }
