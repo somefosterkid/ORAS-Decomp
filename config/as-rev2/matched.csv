@@ -3075,6 +3075,7 @@ where,symbol,source,key
 0x00333B00,sub_00333B00,src/main/generated/tiny_002.cpp,4a7b591e3a0b3b64
 0x00333B04,sub_00333B04,src/main/generated/tiny_002.cpp,9bd7a93057c7f932
 0x00333B08,sub_00333B08,src/main/unsorted/Twins.cpp,e90fcb9d66e3c19a
+0x00333B18,sub_main_00333B18,src/main/autoport/main_00333B18.cpp,60b4d0409162e54a
 0x00333DB0,sub_00333DB0,src/main/unsorted/DeletingDtorsPlain.cpp,9765144b4f4f00a9
 0x00333DC0,sub_00333DC0,src/main/generated/tiny_002.cpp,3b7d48967f68d823
 0x00333DC4,sub_main_00333DC4,src/main/landlint/main_00333DC4.cpp,3f5c8a87e2a716af
@@ -5449,6 +5450,7 @@ where,symbol,source,key
 0x0042889C,sub_0042889C,src/main/generated/tiny_003.cpp,5d3d8e0b307ceced
 0x0042890C,sub_0042890C,src/main/gflnet/P2pMisc.cpp,1e03adb6904b8ca4
 0x00428918,sub_00428918,src/main/gflnet/P2pMisc.cpp,d317d1ca2ad30fe1
+0x00428974,sub_main_00428974,src/main/autoport/main_00428974.cpp,f47d791b3239e392
 0x00428C28,sub_00428C28,src/main/generated/tiny_003.cpp,5a86b7d2cb2968cc
 0x00428FBC,sub_00428FBC,src/main/gflnet/P2pMisc.cpp,d332957fe32bbd34
 0x00429140,sub_00429140,src/main/unsorted/sub_00429140.cpp,68c92dd303bf2768
@@ -5664,6 +5666,7 @@ where,symbol,source,key
 0x0043B5F4,sub_0043B5F4,src/main/generated/tiny_004.cpp,fc2876d67b83028d
 0x0043B600,sub_main_0043B600,src/main/landlint/main_0043B600.cpp,36c247def167ac03
 0x0043B8AC,sub_0043B8AC,src/main/generated/tiny_004.cpp,d9d390df42ff25bb
+0x0043BCD4,sub_main_0043BCD4,src/main/autoport/main_0043BCD4.cpp,5932d8714241e08c
 0x0043BDE8,sub_0043BDE8,src/main/generated/tiny_004.cpp,6955143599d345d9
 0x0043BDFC,sub_main_0043BDFC,src/main/landlint/main_0043BDFC.cpp,4db573e79d19eeac
 0x0043C3C8,sub_main_0043C3C8,src/main/landlint/main_0043C3C8.cpp,2fd5256e97610f15
@@ -17672,6 +17675,7 @@ DllRandomTrade:0x00000E44,f_DllRandomTrade_00000E44,src/DllRandomTrade/generated
 DllRandomTrade:0x00000E58,f_DllRandomTrade_00000E58,src/DllRandomTrade/generated/tiny_000.cpp,cdd856873f9d6f69
 DllRandomTrade:0x00000E70,Unk_DllRandomTrade_vtable_000054CCD0Ev,src/DllRandomTrade/unsorted/Structors.cpp,b73a401fa3516e5d
 DllRandomTrade:0x00000E80,Unk_DllRandomTrade_vtable_000054CCD2Ev,src/DllRandomTrade/unsorted/Structors.cpp,c226cbf86862d6a3
+DllRandomTrade:0x00000FF8,sub_DllRandomTrade_00000FF8,src/DllRandomTrade/autoport/DllRandomTrade_00000FF8.cpp,03e397c469ac52e3
 DllRandomTrade:0x00001030,f_DllRandomTrade_00001030,src/DllRandomTrade/unsorted/f_DllRandomTrade_00001030.cpp,9421847d04e63a02
 DllRandomTrade:0x00001038,sub_DllRandomTrade_00001038,src/DllRandomTrade/landlint/DllRandomTrade_00001038.cpp,082054dca27417ef
 DllRandomTrade:0x00001128,f_DllRandomTrade_00001128,src/DllRandomTrade/unsorted/f_DllRandomTrade_00001128.cpp,d9b4f683ce77a5e1
