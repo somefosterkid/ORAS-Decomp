@@ -24,7 +24,7 @@ class Unk_DllTitle_vtable_0001F100 {
 public:
     virtual bool vf0(Unk_DllTitle_vtable_0001F100_Poly* heap, Unk_DllTitle_FileInfo* info, u32 count, u32 mode);  // open
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
+    virtual bool vf2(const void* src, u32 size);  // write
     Unk_DllTitle_vtable_0001F100_Poly *m_4;  // +0x4, 2 fn, slots called 0xc
     Unk_DllTitle_FileInfo *m_8;  // +0x8
     s32 m_c;  // +0xc: file handle (-1 = none)
