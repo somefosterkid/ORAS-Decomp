@@ -5349,6 +5349,7 @@ where,symbol,source,key
 0x00407C48,sub_00407C48,src/main/unsorted/sub_00407C48.cpp,634d5ef14b1d09c5
 0x00407C50,sub_00407C50,src/main/unsorted/sub_00407C50.cpp,ac398809d1b6d85a
 0x00407C58,sub_00407C58,src/main/unsorted/sub_00407C58.cpp,d2ebf118f92fa60b
+0x00407DB8,sub_main_00407DB8,src/main/Unk_main_CueReader.cpp,8627945d6842ab73
 0x00407E88,sub_00407E88,src/main/unsorted/sub_00407E88.cpp,45c22c241f28f4b0
 0x00407E90,sub_00407E90,src/main/unsorted/sub_00407E90.cpp,5ed575e0eef8a543
 0x00407E98,sub_00407E98,src/main/generated/tiny_003.cpp,a495e9867f8a1f38
@@ -9830,6 +9831,7 @@ DllBattle:0x0000EEB4,f_DllBattle_0000EEB4,src/DllBattle/BtlScriptCmd.cpp,8b1f377
 DllBattle:0x0000EF38,f_DllBattle_0000EF38,src/DllBattle/unsorted/f_DllBattle_0000EF38.cpp,e9f3d58279631a29
 DllBattle:0x0000F414,_ZN17Unk_DllBattle_Cmd8StepF414EPiPKj,src/DllBattle/Unk_DllBattle_CmdF414.cpp,dde0de38b10bd6e7
 DllBattle:0x0000F604,_ZN17Unk_DllBattle_Cmd8StepF604EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,6828358494dfb151
+DllBattle:0x0000F8C8,_ZN17Unk_DllBattle_Cmd8StepF8C8EPiPKj,src/DllBattle/Unk_DllBattle_Cmd2.cpp,ed2b187342dc3566
 DllBattle:0x0000F9AC,f_DllBattle_0000F9AC,src/DllBattle/generated/tiny_000.cpp,17886861ff0f77a4
 DllBattle:0x0000F9D0,f_DllBattle_0000F9D0,src/DllBattle/unsorted/f_DllBattle_0000F9D0.cpp,fe3eb2c1f59f6947
 DllBattle:0x0000F9EC,f_DllBattle_0000F9EC,src/DllBattle/unsorted/f_DllBattle_0000F9EC.cpp,5e115cc70652b5e5

@@ -29,6 +29,10 @@ void f_DllBattle_00078A54(Unk_DllBattle_Target *p, Unk_DllBattle_Obj2 *o, u32 v)
 bool f_DllBattle_000789E8(Unk_DllBattle_Target *p);
 void f_DllBattle_00046D4C(Unk_DllBattle_Target *p, u32 a, Unk_DllBattle_Obj2 *o);
 void f_DllBattle_0002A904(Unk_DllBattle_Slot *p);
+u32 f_DllBattle_00076270(u32 a, const u8 *s, u32 n);
+extern const u8 data_DllBattle_000DC636[];
+bool f_DllBattle_00047D28(Unk_DllBattle_Target *p);
+void f_DllBattle_00047DD4(Unk_DllBattle_Target *p, u32 n, u8 b, const u8 *buf, u32 c);
 #include "proto/f_DllBattle_00076190.h"
 #include "proto/sub_003B4B88.h"
 
@@ -76,6 +80,10 @@ public:
     StepFn m_next;
     u8 m_unk38[0x90];
     Unk_DllBattle_Target *m_target;
+    u8 m_unkCC[0xb4];
+    u32 m_list180[16];
+    u8 m_unk1C0[4];
+    u32 *m_list1C4;
 
     bool Step92A8(int *seq);
     bool Step86E4(int *seq, const u32 *args);
@@ -89,6 +97,7 @@ public:
     bool Step7608(int *seq, const u32 *args);
     bool Step10344(int *seq, const u32 *args);
     bool CmdSlotClearFlags(u32 unused, const u32 *args);
+    bool StepF8C8(int *seq, const u32 *args);
 };
 
 #endif
