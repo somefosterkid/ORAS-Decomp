@@ -29,7 +29,7 @@ struct Unk_DllField_vtable_00109A80_Ctx {
     Unk_DllField_vtable_00109A80_Env* m_14;  // +0x14
 };
 
-extern "C" void sub_DllField_003917D0(void* a0, Unk_DllField_vtable_00109A80_Obj* a1);
+#include "proto/sub_DllField_003917D0.h"
 
 // module DllField; vtable of 12 slots
 class Unk_DllField_vtable_00109A80 {

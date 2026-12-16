@@ -8,7 +8,7 @@ u32 Unk_main_Sender::Send0C(Unk_main_Peer *peer, const void *a, const void *b) {
     const void * tmp = b;
     const void* tmp2 = tmp;
     const void* tmp3 = tmp2;
-    Unk_main_Mgr *g = sub_0017F058();
+    Unk_main_Mgr *g = static_cast<Unk_main_Mgr *>(sub_0017F058());
     Unk_main_Ctx *c = g ? g->m_c : 0;
     Unk_main_Guard guard(c->m_58);
     Unk_main_Buf buf;

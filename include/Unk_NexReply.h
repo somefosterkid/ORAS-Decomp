@@ -101,11 +101,11 @@ struct Unk_ReplyWaiterF {
     void Complete();
 };
 
-Unk_ReplyMgr *sub_0017F058();
+#include "proto/sub_0017F058.h"
 Unk_ReplyEntry *sub_00171FCC(Unk_ReplyTable *t, int id);
 void sub_00205C84(Unk_ReplyEntry *e, nn::nex::qResult r);
 void sub_00170DAC(Unk_ReplyEntry *e, nn::nex::qResult r);
-void sub_00160B24(u8 *p, int v);
+#include "proto/sub_00160B24.h"
 Unk_ReplyWaiter *sub_0029F5F8(Unk_ReplyWaiter *w);
 Unk_ReplyWaiterB *sub_0029F5F8(Unk_ReplyWaiterB *w);
 Unk_ReplyWaiterC *sub_0029F5F8(Unk_ReplyWaiterC *w);
