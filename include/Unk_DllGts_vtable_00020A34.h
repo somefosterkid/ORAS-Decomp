@@ -6,7 +6,12 @@
 class Unk_DllGts_vtable_00020A34 {
 public:
     virtual ~Unk_DllGts_vtable_00020A34();
-    u8 unk_4[0x1c];
+    u32 m_4;  // typeinfer: +0x4, 1 fn
+    u32 m_8;  // typeinfer: +0x8, 1 fn
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u8 m_14;  // typeinfer: +0x14, 1 fn
+    u8 unk_15[0xb];
     u32 m_20;  // typeinfer: +0x20, 1 fn
     u8 unk_24[0xc];
     u8 m_30;  // typeinfer: +0x30, 1 fn

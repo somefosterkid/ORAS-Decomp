@@ -60,7 +60,9 @@ public:
     void * m_74;  // +0x74, 1 fn
     void * m_78;  // +0x78, 1 fn
     Unk_DllBattleMatch_vtable_0001F3BC_Poly *m_7c;  // +0x7c, 4 fn, slots called 0x4
-    u8 unk_80[0xc];
+    u32 m_80;  // +0x80, 1 fn
+    u32 m_84;  // +0x84, 1 fn
+    u32 m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 3 fn
     u32 m_90;  // +0x90, 2 fn
 };

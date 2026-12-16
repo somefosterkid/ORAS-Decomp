@@ -15,9 +15,16 @@ public:
     Unk_DllSparring_vtable_000193C8(Unk_main_vtable_005E1930 *a1);  // ctor DllSparring:00010C94
     virtual ~Unk_DllSparring_vtable_000193C8();  // slots 0,1
     virtual void vf2();  // slot 2
-    u8 unk_A8[0x4];
+    u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 1 fn
-    u8 unk_B0[0x1c];
+    u32 m_b0;  // +0xb0, 1 fn
+    u32 m_b4;  // +0xb4, 1 fn
+    u32 m_b8;  // +0xb8, 1 fn
+    u32 m_bc;  // +0xbc, 1 fn
+    u32 m_c0;  // +0xc0, 1 fn
+    u8 m_c4;  // +0xc4, 1 fn
+    u8 unk_C5[0x3];
+    u32 m_c8;  // +0xc8, 1 fn
     u32 m_cc;  // +0xcc, 1 fn
     u32 m_d0;  // +0xd0, 1 fn
     u32 m_d4;  // +0xd4, 1 fn

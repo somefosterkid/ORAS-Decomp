@@ -76,10 +76,19 @@ public:
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0x8];
     u32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0xe0];
+    u8 unk_18[0xb0];
+    u32 m_c8;  // +0xc8, 1 fn
+    u8 unk_CC[0xc];
+    u32 m_d8;  // +0xd8, 1 fn
+    u32 m_dc;  // +0xdc, 1 fn
+    u32 m_e0;  // +0xe0, 1 fn
+    u8 unk_E4[0xc];
+    u32 m_f0;  // +0xf0, 1 fn
+    u32 m_f4;  // +0xf4, 1 fn
     u8 m_f8;  // +0xf8, 1 fn
     u8 m_f9;  // +0xf9, 1 fn
-    u8 unk_FA[0x6];
+    u8 unk_FA[0x2];
+    void * m_fc;  // +0xfc, 1 fn
     Unk_DllBattle_vtable_000E51CC_Poly *m_100;  // +0x100, 2 fn, slots called 0x4
     u32 m_104;  // +0x104, 1 fn
     u32 m_108;  // +0x108, 1 fn
@@ -88,7 +97,9 @@ public:
     u8 m_114;  // +0x114, 1 fn
     u8 unk_115[0x3];
     u32 m_118;  // +0x118, 2 fn
-    u8 unk_11C[0x3];
+    u8 m_11c;  // +0x11c, 1 fn
+    u8 m_11d;  // +0x11d, 1 fn
+    u8 unk_11E[0x1];
     u8 m_11f;  // +0x11f, 1 fn
 };
 

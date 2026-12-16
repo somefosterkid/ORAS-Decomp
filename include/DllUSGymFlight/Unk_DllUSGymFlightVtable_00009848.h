@@ -32,10 +32,10 @@ public:
     u8 m_19;  // +0x19, 2 fn
     u8 unk_1A[0x9e];
     void * m_b8;  // +0xb8, 3 fn
-    u8 unk_BC[0x4];
+    u32 m_bc;  // +0xbc, 3 fn
     u32 m_c0;  // +0xc0, 2 fn
     s16 m_c4;  // +0xc4, 1 fn
-    u8 unk_C6[0x2];
+    u16 m_c6;  // +0xc6, 1 fn
     u32 m_c8;  // +0xc8, 2 fn
     u32 m_cc;  // +0xcc, 2 fn
     u32 m_d0;  // +0xd0, 1 fn

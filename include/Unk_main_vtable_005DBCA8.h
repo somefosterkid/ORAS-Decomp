@@ -53,7 +53,13 @@ public:
     u8 m_12c;  // +0x12c, 1 fn
     u8 unk_12D[0x3];
     u32 m_130;  // +0x130, 1 fn
-    u8 unk_134[0x134];
+    u8 unk_134[0x10c];
+    u32 m_240;  // +0x240, 1 fn
+    u8 unk_244[0x14];
+    Unk_main_vtable_005DBCA8_Poly *m_258;  // +0x258, 1 fn, slots called 0x10
+    u8 unk_25C[0x4];
+    Unk_main_vtable_005DBCA8_Poly *m_260;  // +0x260, 1 fn, slots called 0x10
+    u8 unk_264[0x4];
     Unk_main_vtable_005DBCA8_Poly *m_268;  // +0x268, 1 fn, slots called 0x0
     u32 m_26c;  // +0x26c, 1 fn
     u8 unk_270[0x28];

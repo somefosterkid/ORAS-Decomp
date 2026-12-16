@@ -24,7 +24,8 @@ public:
     u8 m_4c;  // +0x4c, 1 fn
     u8 m_4d;  // +0x4d, 1 fn
     u8 m_4e;  // +0x4e, 1 fn
-    u8 unk_4F[0x5];
+    u8 m_4f;  // +0x4f, 1 fn
+    u8 unk_50[0x4];
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn

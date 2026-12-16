@@ -29,7 +29,10 @@ public:
     u8 unk_20[0xc];
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x14];
+    u32 m_34;  // +0x34, 1 fn
+    u32 m_38;  // +0x38, 1 fn
+    u32 m_3c;  // +0x3c, 1 fn
+    u8 unk_40[0x8];
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_50;  // +0x50, 2 fn, slots called 0x4

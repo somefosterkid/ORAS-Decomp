@@ -28,7 +28,13 @@ public:
     u32 m_60;  // +0x60, 1 fn
     u8 unk_64[0x8];
     u8 m_6c;  // +0x6c, 1 fn
-    u8 unk_6D[0x10b];
+    u8 unk_6D[0x5f];
+    u32 m_cc;  // +0xcc, 1 fn
+    u8 unk_D0[0x70];
+    u8 m_140;  // +0x140, 2 fn
+    u8 unk_141[0x1];
+    u8 m_142;  // +0x142, 1 fn
+    u8 unk_143[0x35];
     u8 m_178;  // +0x178, 1 fn
     u8 unk_179[0xbf];
     u32 m_238;  // +0x238, 1 fn

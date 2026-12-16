@@ -46,7 +46,15 @@ public:
     u32 m_3c;  // +0x3c, 2 fn
     u32 m_40;  // +0x40, 1 fn
     void * m_44;  // +0x44, 1 fn
-    u8 unk_48[0x14];
+    void * m_48;  // +0x48, 1 fn
+    u16 m_4c;  // +0x4c, 2 fn
+    u8 m_4e;  // +0x4e, 3 fn
+    u8 m_4f;  // +0x4f, 2 fn
+    s8 m_50;  // +0x50, 2 fn
+    u8 unk_51[0x7];
+    u8 m_58;  // +0x58, 1 fn
+    u8 unk_59[0x1];
+    s16 m_5a;  // +0x5a, 1 fn
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 1 fn
@@ -55,7 +63,40 @@ public:
     u32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
-    u8 unk_7C[0x184];
+    u16 m_7c;  // +0x7c, 1 fn
+    u8 m_7e;  // +0x7e, 1 fn
+    u8 unk_7F[0xb5];
+    u8 m_134;  // +0x134, 1 fn
+    u8 m_135;  // +0x135, 1 fn
+    u8 m_136;  // +0x136, 1 fn
+    u8 unk_137[0x1];
+    s16 m_138;  // +0x138, 2 fn
+    u8 unk_13A[0x4];
+    u16 m_13e;  // +0x13e, 1 fn
+    u32 m_140;  // +0x140, 2 fn
+    u32 m_144;  // +0x144, 1 fn
+    u32 m_148;  // +0x148, 1 fn
+    u8 unk_14C[0x8];
+    u32 m_154;  // +0x154, 1 fn
+    u32 m_158;  // +0x158, 1 fn
+    u32 m_15c;  // +0x15c, 1 fn
+    u8 unk_160[0x8];
+    u32 m_168;  // +0x168, 1 fn
+    u32 m_16c;  // +0x16c, 1 fn
+    u32 m_170;  // +0x170, 1 fn
+    u8 unk_174[0x8];
+    u32 m_17c;  // +0x17c, 1 fn
+    u32 m_180;  // +0x180, 1 fn
+    u32 m_184;  // +0x184, 1 fn
+    u8 unk_188[0x8];
+    u32 m_190;  // +0x190, 1 fn
+    u32 m_194;  // +0x194, 1 fn
+    u32 m_198;  // +0x198, 1 fn
+    u8 unk_19C[0x8];
+    u32 m_1a4;  // +0x1a4, 1 fn
+    u32 m_1a8;  // +0x1a8, 1 fn
+    u32 m_1ac;  // +0x1ac, 1 fn
+    u8 unk_1B0[0x50];
     u32 m_200;  // +0x200, 1 fn
     u32 m_204;  // +0x204, 1 fn
     u32 m_208;  // +0x208, 1 fn
@@ -64,12 +105,47 @@ public:
     void * m_220;  // +0x220, 1 fn
     u8 unk_224[0x60];
     void * m_284;  // +0x284, 1 fn
-    u8 unk_288[0x3b4];
+    u8 unk_288[0x364];
+    s16 m_5ec;  // +0x5ec, 2 fn
+    u16 m_5ee;  // +0x5ee, 1 fn
+    u8 m_5f0;  // +0x5f0, 1 fn
+    u8 unk_5F1[0x3];
+    u16 m_5f4;  // +0x5f4, 1 fn
+    u8 unk_5F6[0x2];
+    u16 m_5f8;  // +0x5f8, 1 fn
+    u8 unk_5FA[0x2];
+    u16 m_5fc;  // +0x5fc, 1 fn
+    u8 unk_5FE[0x2];
+    u16 m_600;  // +0x600, 1 fn
+    u8 unk_602[0x2];
+    u16 m_604;  // +0x604, 1 fn
+    u8 unk_606[0x2];
+    u16 m_608;  // +0x608, 1 fn
+    u8 unk_60A[0x2];
+    u16 m_60c;  // +0x60c, 1 fn
+    u8 m_60e;  // +0x60e, 1 fn
+    u8 unk_60F[0x15];
+    void * m_624;  // +0x624, 1 fn
+    void * m_628;  // +0x628, 1 fn
+    u8 unk_62C[0x4];
+    void * m_630;  // +0x630, 1 fn
+    u8 unk_634[0x4];
+    u32 m_638;  // +0x638, 1 fn
     void * m_63c;  // +0x63c, 1 fn
     void * m_640;  // +0x640, 1 fn
     u8 unk_644[0x24];
     u32 m_668;  // +0x668, 1 fn
-    u8 unk_66C[0x40];
+    u8 unk_66C[0x1];
+    u8 m_66d;  // +0x66d, 1 fn
+    u8 m_66e;  // +0x66e, 1 fn
+    u8 unk_66F[0x21];
+    void * m_690;  // +0x690, 2 fn
+    u32 m_694;  // +0x694, 1 fn
+    Unk_DllSangoZukan_vtable_00030C80_Poly *m_698;  // +0x698, 1 fn, slots called 0x10
+    void * m_69c;  // +0x69c, 1 fn
+    u8 unk_6A0[0xa];
+    u8 m_6aa;  // +0x6aa, 1 fn
+    u8 unk_6AB[0x1];
     void * m_6ac;  // +0x6ac, 1 fn
     u8 unk_6B0[0x744];
     void * m_df4;  // +0xdf4, 1 fn

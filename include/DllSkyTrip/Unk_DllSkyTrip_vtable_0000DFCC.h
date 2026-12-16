@@ -18,7 +18,13 @@ public:
     f32 m_20;  // +0x20, 1 fn
     f32 m_24;  // +0x24, 1 fn
     f32 m_28;  // +0x28, 1 fn
-    u8 unk_2C[0x24];
+    f32 m_2c;  // typeinfer: +0x2c, 1 fn
+    f32 m_30;  // typeinfer: +0x30, 1 fn
+    f32 m_34;  // typeinfer: +0x34, 1 fn
+    u32 m_38;  // typeinfer: +0x38, 1 fn
+    u32 m_3c;  // typeinfer: +0x3c, 1 fn
+    u32 m_40;  // typeinfer: +0x40, 1 fn
+    u8 unk_44[0xc];
     u8 m_50;  // +0x50, 2 fn
     u8 unk_51[0x1b];
     u32 m_6c;  // +0x6c, 1 fn

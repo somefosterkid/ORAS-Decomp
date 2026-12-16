@@ -44,9 +44,15 @@ public:
     u8 unk_6C[0x2a];
     u8 m_96;  // +0x96, 2 fn
     u8 m_97;  // +0x97, 1 fn
-    u8 unk_98[0x5];
+    u8 m_98;  // +0x98, 1 fn
+    u8 unk_99[0x1];
+    u16 m_9a;  // +0x9a, 1 fn
+    u8 m_9c;  // +0x9c, 1 fn
     u8 m_9d;  // +0x9d, 1 fn
-    u8 unk_9E[0xe];
+    u8 unk_9E[0x2];
+    u32 m_a0;  // +0xa0, 1 fn
+    u32 m_a4;  // +0xa4, 1 fn
+    u32 m_a8;  // +0xa8, 1 fn
     u8 m_ac;  // +0xac, 1 fn
     u8 unk_AD[0x5e9];
     u8 m_696;  // +0x696, 1 fn

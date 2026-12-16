@@ -30,7 +30,8 @@ public:
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x8
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_30;  // +0x30, 2 fn, slots called 0x4
     u32 m_34;  // +0x34, 1 fn
-    u8 unk_38[0x375];
+    u8 unk_38[0x374];
+    u8 m_3ac;  // +0x3ac, 1 fn
     u8 m_3ad;  // +0x3ad, 1 fn
     u8 unk_3AE[0x3ae];
     u32 m_75c;  // +0x75c, 2 fn

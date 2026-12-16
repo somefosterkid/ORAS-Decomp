@@ -26,4 +26,7 @@ public:
     u32 sub_004EC654();
 };
 
+// The same entry called with a third argument (ZukanBits::CountIf passes one).
+u32 sub_004EC59C(Unk_main_004EC59C* t, u32 i, u32 extra);
+
 #endif

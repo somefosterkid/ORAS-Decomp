@@ -30,12 +30,14 @@ public:
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x6];
     u8 m_2a;  // +0x2a, 1 fn
-    u8 unk_2B[0x11];
+    u8 unk_2B[0xd];
+    u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
     f32 m_44;  // +0x44, 1 fn
     void * m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x8];
+    u32 m_4c;  // +0x4c, 1 fn
+    u32 m_50;  // +0x50, 1 fn
     Unk_main_vtable_005E14A8 *m_54;  // +0x54, 4 fn
 };
 

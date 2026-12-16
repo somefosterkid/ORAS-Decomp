@@ -92,7 +92,9 @@ public:
     u8 m_10c;  // +0x10c, 1 fn
     u8 unk_10D[0x7];
     Unk_DllGameSync_vtable_000044F4_Poly *m_114;  // +0x114, 5 fn, slots called 0x4
-    u8 unk_118[0x19];
+    u8 unk_118[0x14];
+    u32 m_12c;  // +0x12c, 1 fn
+    u8 unk_130[0x1];
     u8 m_131;  // +0x131, 1 fn
     u8 unk_132[0x6];
     u32 m_138;  // +0x138, 3 fn

@@ -4,6 +4,11 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005E14A8_Poly {
+    virtual void vf0();
+    virtual void vf1(u32 a1);
+};
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::Skybox
@@ -13,7 +18,30 @@ public:
     virtual ~Unk_main_vtable_005E14A8();  // slots 0,1
     f32 m_4;  // +0x4, 1 fn
     f32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x4];
+    u8 m_10;  // +0x10, 1 fn
+    u8 unk_11[0xb];
+    u8 m_1c;  // +0x1c, 1 fn
+    u8 unk_1D[0x7];
+    u8 m_24;  // +0x24, 2 fn
+    u8 unk_25[0x1b];
+    u32 m_40;  // +0x40, 3 fn
+    u8 m_44;  // +0x44, 3 fn
+    u8 unk_45[0x3];
+    Unk_main_vtable_005E14A8_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
+    Unk_main_vtable_005E14A8_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
+    Unk_main_vtable_005E14A8_Poly *m_50;  // +0x50, 1 fn, slots called 0x4
+    Unk_main_vtable_005E14A8_Poly *m_54;  // +0x54, 2 fn, slots called 0x4
+    u32 m_58;  // +0x58, 2 fn
+    void * m_5c;  // +0x5c, 3 fn
+    u32 m_60;  // +0x60, 2 fn
+    void * m_64;  // +0x64, 3 fn
+    u32 m_68;  // +0x68, 2 fn
+    u8 unk_6C[0x8];
+    void * m_74;  // +0x74, 1 fn
+    u8 unk_78[0x4];
+    void * m_7c;  // +0x7c, 1 fn
 };
 
-// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x80 bytes (highest member seen); allocation sites disagree or are absent
 #endif

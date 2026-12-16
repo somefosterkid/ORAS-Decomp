@@ -15,7 +15,10 @@ public:
     virtual ~Unk_main_vtable_005DDC80();  // slots 0,1
     u32 m_4;  // +0x4, 2 fn
     void * m_8;  // +0x8, 2 fn
-    u8 unk_C[0x130];
+    u8 unk_C[0x124];
+    u32 m_130;  // +0x130, 1 fn
+    u32 m_134;  // +0x134, 1 fn
+    u32 m_138;  // +0x138, 1 fn
     u32 m_13c;  // +0x13c, 2 fn
 };
 

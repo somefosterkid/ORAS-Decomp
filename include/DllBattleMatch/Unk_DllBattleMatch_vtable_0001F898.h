@@ -59,7 +59,7 @@ public:
     u32 m_58;  // +0x58, 2 fn
     void * m_5c;  // +0x5c, 2 fn
     void * m_60;  // +0x60, 2 fn
-    u8 unk_64[0x4];
+    u32 m_64;  // +0x64, 1 fn
     u8 m_68;  // +0x68, 2 fn
     u8 unk_69[0x3];
     Unk_DllBattleMatch_vtable_0001F898_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x10
