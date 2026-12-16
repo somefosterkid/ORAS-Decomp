@@ -9724,7 +9724,7 @@ DllBattle:0x00003ED0,f_DllBattle_00003ED0,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x0000497C,f_DllBattle_0000497C,src/DllBattle/generated/tiny_000.cpp,6ed88c2fc7e0ad5e
 DllBattle:0x00004980,f_DllBattle_00004980,src/DllBattle/generated/tiny_000.cpp,8d017bb77617dbe0
 DllBattle:0x000056D0,storeArgs,src/DllBattle/BtlLeafMisc.cpp,91d103cd90f83a30
-DllBattle:0x00007360,_ZN17Unk_DllBattle_Cmd8Step7360EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,532f464820bb0532
+DllBattle:0x00007360,_ZN17Unk_DllBattle_Cmd8Step7360EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,69a3d4f03a09be95
 DllBattle:0x00007B38,f_DllBattle_00007B38,src/DllBattle/BtlScriptCmd.cpp,8649fdac3e714bbb
 DllBattle:0x00007B9C,f_DllBattle_00007B9C,src/DllBattle/BtlScriptCmdE.cpp,db1ea744c7ba7101
 DllBattle:0x000086E4,_ZN17Unk_DllBattle_Cmd8Step86E4EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,9807706b98c3bb47
@@ -9738,7 +9738,7 @@ DllBattle:0x00009ADC,_ZN17Unk_DllBattle_Cmd8Step9ADCEPiPKj,src/DllBattle/Unk_Dll
 DllBattle:0x00009B54,_ZN17Unk_DllBattle_Cmd8Step9B54EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,e272c73a63cd3d06
 DllBattle:0x00009BC8,f_DllBattle_00009BC8,src/DllBattle/BtlScriptCmdB.cpp,eb1c9d03e4ecb43f
 DllBattle:0x00009D18,f_DllBattle_00009D18,src/DllBattle/BtlScriptCmd.cpp,70b7515c702ea3aa
-DllBattle:0x0000B050,_ZN17Unk_DllBattle_Cmd8StepB050EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,21b80a7ed8060c40
+DllBattle:0x0000B050,_ZN17Unk_DllBattle_Cmd8StepB050EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,c2b0df89089b13fe
 DllBattle:0x0000B3FC,f_DllBattle_0000B3FC,src/DllBattle/BtlScriptCmdF.cpp,0afda3fa28634928
 DllBattle:0x0000B4A8,f_DllBattle_0000B4A8,src/DllBattle/BtlScriptCmd.cpp,db9b16778daf38d4
 DllBattle:0x0000B51C,f_DllBattle_0000B51C,src/DllBattle/BtlScriptCmdE.cpp,5f101ba27b5b58ae
@@ -9748,7 +9748,7 @@ DllBattle:0x0000C4D8,f_DllBattle_0000C4D8,src/DllBattle/BtlScriptCmd.cpp,3452a09
 DllBattle:0x0000C52C,sub_DllBattle_0000C52C,src/DllBattle/autoport/DllBattle_0000C4BC.cpp,2a5ec8477c121a66
 DllBattle:0x0000C6FC,f_DllBattle_0000C6FC,src/DllBattle/BtlScriptCmdD.cpp,bc93c83ab3a81e7d
 DllBattle:0x0000C7A4,f_DllBattle_0000C7A4,src/DllBattle/BtlScriptCmd.cpp,400a9005ff2438f7
-DllBattle:0x0000C8A4,_ZN17Unk_DllBattle_Cmd13CmdSlotRaise6EjPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,ecf1a4854893a737
+DllBattle:0x0000C8A4,_ZN17Unk_DllBattle_Cmd13CmdSlotRaise6EjPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,af02f3c70113ca38
 DllBattle:0x0000C954,f_DllBattle_0000C954,src/DllBattle/BtlScriptCmd.cpp,818f7945f33f29cf
 DllBattle:0x0000C9D4,f_DllBattle_0000C9D4,src/DllBattle/BtlScriptCmd.cpp,9b9e0b654876edb4
 DllBattle:0x0000CA50,f_DllBattle_0000CA50,src/DllBattle/BtlScriptCmdC.cpp,478131a3251a40c9
@@ -9768,11 +9768,12 @@ DllBattle:0x0000EDC4,f_DllBattle_0000EDC4,src/DllBattle/BtlScriptCmdD.cpp,05be97
 DllBattle:0x0000EE54,f_DllBattle_0000EE54,src/DllBattle/BtlScriptCmd.cpp,08a7d091f7c47564
 DllBattle:0x0000EEB4,f_DllBattle_0000EEB4,src/DllBattle/BtlScriptCmd.cpp,8b1f377838a2a33c
 DllBattle:0x0000EF38,f_DllBattle_0000EF38,src/DllBattle/unsorted/f_DllBattle_0000EF38.cpp,e9f3d58279631a29
-DllBattle:0x0000F604,_ZN17Unk_DllBattle_Cmd8StepF604EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,93ca2abd9cfa14a4
+DllBattle:0x0000F604,_ZN17Unk_DllBattle_Cmd8StepF604EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,6828358494dfb151
 DllBattle:0x0000F9AC,f_DllBattle_0000F9AC,src/DllBattle/generated/tiny_000.cpp,17886861ff0f77a4
 DllBattle:0x0000F9D0,f_DllBattle_0000F9D0,src/DllBattle/unsorted/f_DllBattle_0000F9D0.cpp,fe3eb2c1f59f6947
 DllBattle:0x0000F9EC,f_DllBattle_0000F9EC,src/DllBattle/unsorted/f_DllBattle_0000F9EC.cpp,5e115cc70652b5e5
 DllBattle:0x000102DC,f_DllBattle_000102DC,src/DllBattle/unsorted/Twins.cpp,c90d80e0d74a2654
+DllBattle:0x00010344,_ZN17Unk_DllBattle_Cmd9Step10344EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,c9b54b33910a4906
 DllBattle:0x0001045C,f_DllBattle_0001045C,src/DllBattle/BtlScriptCmd.cpp,d3e0e527154e014a
 DllBattle:0x000111B0,f_DllBattle_000111B0,src/DllBattle/unsorted/Twins.cpp,217d7beb72a18fc3
 DllBattle:0x000111C8,f_DllBattle_000111C8,src/DllBattle/unsorted/f_DllBattle_000111C8.cpp,888b514ae1fed213
