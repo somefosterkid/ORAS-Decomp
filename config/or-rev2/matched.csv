@@ -867,6 +867,7 @@ where,symbol,source,key
 0x001E8514,sub_main_001E8514,src/main/autoport/main_001E841C.cpp,8e3ebe3dd47a05a2
 0x001E8738,sub_001E8738,src/main/unsorted/sub_001E8738.cpp,5474306c3baffdda
 0x001E8798,sub_main_001E8798,src/main/m2c/main_001E86A0.cpp,ebca64766dfd69f9
+0x001E8CC4,sub_main_001E8CC4,src/main/autoport/main_001E8CC4.cpp,dbcafeedc254c187
 0x001E988C,sub_001E988C,src/main/ByteIndexReads.cpp,27c34dc730b4fc83
 0x001E98B8,sub_001E98B8,src/main/ByteIndexReads.cpp,e56ea3e86b1d34ff
 0x001E98E4,sub_001E98E4,src/main/ByteIndexReads.cpp,76bbed6274497b94
