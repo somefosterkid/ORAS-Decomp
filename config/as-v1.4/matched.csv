@@ -15229,6 +15229,7 @@ DllGts:0x000044EC,f_DllGts_000044EC,src/DllGts/generated/tiny_000.cpp,88a3e02826
 DllGts:0x00004568,sub_DllGts_00004568,src/DllGts/autoport/DllGts_00004568.cpp,4c93385fced3a53b
 DllGts:0x00004630,f_DllGts_00004630,src/DllGts/generated/tiny_000.cpp,511b580959b3ccaa
 DllGts:0x00004960,sub_DllGts_00004960,src/DllGts/twins/DllGts_00004960.cpp,d21d7f1459503ea3
+DllGts:0x000049DC,sub_DllGts_000049DC,src/DllGts/autoport/DllGts_000049DC.cpp,a255c5c30fa956ba
 DllGts:0x00004A0C,sub_DllGts_00004A0C,src/DllGts/autoport/DllGts_00004A0C.cpp,918a495999e2dd00
 DllGts:0x00004B70,f_DllGts_00004B70,src/DllGts/generated/tiny_000.cpp,b38f968311ff7704
 DllGts:0x00004C88,sub_DllGts_00004C88,src/DllGts/landlint/DllGts_00004C88.cpp,b21d1158291e9fa6
