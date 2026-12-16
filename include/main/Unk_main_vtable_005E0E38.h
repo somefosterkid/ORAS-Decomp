@@ -18,12 +18,22 @@ struct Unk_main_vtable_005E0E38 {
 
     virtual ~Unk_main_vtable_005E0E38();
     virtual void Collect();
+    virtual void vf3(u32 a1);  // slot 3 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf4();  // slot 4 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf5(u32 a1);  // slot 5 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf9();  // slot 9 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf10(u32 a1, u32 a2);  // slot 10 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf11(u32 a1);  // slot 11 (typeinfer: vtable of 12 slots in the binary)
 
     u8 m_pad04[0x10];
     Unk_main_vtable_005E0E38_Source *m_source;
     u32 m_list[0x400];
     u32 m_count;
     Filter m_filters[16];
+    u8 unk_109C[0xc];  // typeinfer: highest offset the code touches
 };
 
 #endif

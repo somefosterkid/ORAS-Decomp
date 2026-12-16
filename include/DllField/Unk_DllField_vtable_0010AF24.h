@@ -36,7 +36,9 @@ public:
     u8 unk_30[0x8];
     u32 m_38;  // +0x38, 1 fn
     Unk_DllField_vtable_0010AF24_Poly *m_3c;  // +0x3c, 1 fn, slots called 0x8
-    u8 unk_40[0x18];
+    u8 unk_40[0x10];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
     u8 m_58;  // +0x58, 1 fn
     u8 unk_59[0x7];
     u8 m_60;  // +0x60, 1 fn

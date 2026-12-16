@@ -16,11 +16,11 @@ struct Unk_main_vtable_005DC980_Poly {
 class Unk_main_vtable_005DC980 {
 public:
     virtual ~Unk_main_vtable_005DC980();  // slots 0,1
-    Unk_main_vtable_005DC980_Poly *m_4;  // +0x4, 5 fn, slots called 0xc
+    Unk_main_vtable_005DC980_Poly *m_4;  // +0x4, 6 fn, slots called 0xc
     u32 m_8;  // +0x8, 3 fn
     void * m_c;  // +0xc, 4 fn
-    Unk_main_vtable_005DC980_Poly *m_10;  // +0x10, 3 fn, slots called 0xc
-    Unk_main_vtable_005DC980_Poly *m_14;  // +0x14, 3 fn, slots called 0x8,0xc
+    Unk_main_vtable_005DC980_Poly *m_10;  // +0x10, 6 fn, slots called 0xc
+    Unk_main_vtable_005DC980_Poly *m_14;  // +0x14, 6 fn, slots called 0x8,0xc
     u32 m_18;  // +0x18, 6 fn
     void * m_1c;  // +0x1c, 2 fn
     Unk_main_vtable_005DC980_Poly *m_20;  // +0x20, 6 fn, slots called 0xc
@@ -32,7 +32,8 @@ public:
     f32 m_38;  // +0x38, 1 fn
     f32 m_3c;  // +0x3c, 1 fn
     f32 m_40;  // +0x40, 1 fn
-    u8 unk_44[0x8];
+    f32 m_44;  // +0x44, 1 fn
+    f32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
@@ -42,8 +43,8 @@ public:
     u8 unk_5B[0x1];
     u32 m_5c;  // +0x5c, 3 fn
     Unk_main_vtable_005DC980_Poly *m_60;  // +0x60, 2 fn, slots called 0xc
-    u32 m_64;  // +0x64, 2 fn
-    u32 m_68;  // +0x68, 3 fn
+    u32 m_64;  // +0x64, 4 fn
+    u32 m_68;  // +0x68, 4 fn
     u32 m_6c;  // +0x6c, 3 fn
     Unk_main_vtable_005DC980_Poly *m_70;  // +0x70, 2 fn, slots called 0xc
     Unk_main_vtable_005DC980_Poly *m_74;  // +0x74, 2 fn, slots called 0xc

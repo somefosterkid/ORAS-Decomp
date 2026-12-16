@@ -31,6 +31,7 @@ public:
     Unk_main_vtable_005DDCC8_Item* m_item20;
 
     void ReleaseItem();
+    u8 unk_24[0x18];  // typeinfer: highest offset the code touches
 };
 
 #endif

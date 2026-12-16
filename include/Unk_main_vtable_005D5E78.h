@@ -34,7 +34,10 @@ public:
     void * m_18;  // +0x18, 1 fn
     u8 unk_1C[0x18];
     void * m_34;  // +0x34, 1 fn
-    u8 unk_38[0x78];
+    u8 unk_38[0x8];
+    u32 m_40;  // +0x40, 1 fn
+    u32 m_44;  // +0x44, 1 fn
+    u8 unk_48[0x68];
     Unk_main_vtable_005D5E78_Poly *m_b0;  // +0xb0, 1 fn, slots called 0x20,0x24,0x28
     u32 m_b4;  // +0xb4, 1 fn
 };

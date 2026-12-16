@@ -20,6 +20,8 @@ public:
     // data members, from how the class's functions use this (tools/fields.py)
     u8 unk_4[0x4];  // +0x4: nothing seen to use it
     ::Unk_main_vtable_005DA5B4 field_8;  // +0x8, a guess: an object, from 2 functions
+    u8 unk_10[0x38c];  // typeinfer: highest offset the code touches
+    u8 unk_10[0x38c];  // typeinfer: highest offset the code touches
 };
 
 #endif

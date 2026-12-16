@@ -15,8 +15,8 @@ struct Unk_DllPokeListVtable_00012964_Poly {
 class Unk_DllPokeListVtable_00012964 {
 public:
     virtual ~Unk_DllPokeListVtable_00012964();  // slots 0,1
-    u8 unk_4[0x4];
-    Unk_DllPokeListVtable_00012964_Poly *m_8;  // +0x8, 2 fn, slots called 0x4
+    u32 m_4;  // +0x4, 1 fn
+    Unk_DllPokeListVtable_00012964_Poly *m_8;  // +0x8, 3 fn, slots called 0x4
     u32 m_c;  // +0xc, 2 fn
     u8 unk_10[0x4];
     u32 m_14;  // +0x14, 2 fn

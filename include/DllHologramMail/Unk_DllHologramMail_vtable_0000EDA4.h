@@ -79,6 +79,7 @@ public:
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
+    virtual void vf25();  // slot 25 (typeinfer: vtable of 26 slots in the binary)
 
     u8 unk_04[0x58 - 0x04];
     void* m_58;                               // +0x58

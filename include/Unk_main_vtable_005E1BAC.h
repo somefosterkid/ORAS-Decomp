@@ -22,9 +22,9 @@ public:
     virtual void vf7();  // slot 7
     u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 4 fn
-    u32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 3 fn
+    u32 m_c;  // +0xc, 3 fn
+    u32 m_10;  // +0x10, 3 fn
+    u32 m_14;  // +0x14, 4 fn
     u32 m_18;  // +0x18, 2 fn
     u32 m_1c;  // +0x1c, 2 fn
     u8 m_20;  // +0x20, 2 fn
@@ -33,7 +33,22 @@ public:
     Unk_main_vtable_005E1BAC_Poly *m_28;  // +0x28, 3 fn, slots called 0x4
     u8 unk_2C[0x127c];
     u32 m_12a8;  // +0x12a8, 3 fn
-    u8 unk_12AC[0x40];
+    u32 m_12ac;  // +0x12ac, 3 fn
+    u32 m_12b0;  // +0x12b0, 3 fn
+    u32 m_12b4;  // +0x12b4, 3 fn
+    u32 m_12b8;  // +0x12b8, 3 fn
+    u32 m_12bc;  // +0x12bc, 3 fn
+    u32 m_12c0;  // +0x12c0, 3 fn
+    u32 m_12c4;  // +0x12c4, 3 fn
+    u32 m_12c8;  // +0x12c8, 3 fn
+    u32 m_12cc;  // +0x12cc, 3 fn
+    u32 m_12d0;  // +0x12d0, 3 fn
+    u32 m_12d4;  // +0x12d4, 3 fn
+    u32 m_12d8;  // +0x12d8, 3 fn
+    u32 m_12dc;  // +0x12dc, 3 fn
+    u32 m_12e0;  // +0x12e0, 3 fn
+    u32 m_12e4;  // +0x12e4, 3 fn
+    u32 m_12e8;  // +0x12e8, 3 fn
     u8 m_12ec;  // +0x12ec, 4 fn
     u8 m_12ed;  // +0x12ed, 3 fn
     u8 unk_12EE[0xb03];
@@ -41,10 +56,12 @@ public:
     u8 unk_1DF2[0x242];
     u32 m_2034;  // +0x2034, 1 fn
     u32 m_2038;  // +0x2038, 1 fn
-    u8 unk_203C[0x8];
+    u32 m_203c;  // +0x203c, 1 fn
+    u32 m_2040;  // +0x2040, 1 fn
     u32 m_2044;  // +0x2044, 1 fn
     u32 m_2048;  // +0x2048, 1 fn
-    u8 unk_204C[0x8];
+    u32 m_204c;  // +0x204c, 1 fn
+    u32 m_2050;  // +0x2050, 1 fn
 };
 
 // allocated with size 0x2054 at 2 constructor call site(s) (32-bit layout)

@@ -12,6 +12,8 @@ public:
     // data members, from how the class's functions use this (tools/fields.py)
     void *field_4;  // +0x4, a guess: a pointer, from 4 functions
     u32 field_8;  // +0x8, a guess: from 3 functions
+    u8 unk_8[0x8];  // typeinfer: highest offset the code touches
+    u8 unk_8[0x8];  // typeinfer: highest offset the code touches
 };
 
 #endif

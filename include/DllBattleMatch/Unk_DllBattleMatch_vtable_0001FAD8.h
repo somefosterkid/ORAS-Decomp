@@ -49,7 +49,8 @@ public:
     u8 m_60;  // +0x60, 3 fn
     u8 unk_61[0x3];
     Unk_DllBattleMatch_vtable_0001FAD8_Poly *m_64;  // +0x64, 3 fn, slots called 0x10
-    u8 unk_68[0x8];
+    u32 m_68;  // +0x68, 2 fn
+    u32 m_6c;  // +0x6c, 2 fn
     u32 m_70;  // +0x70, 2 fn
 };
 

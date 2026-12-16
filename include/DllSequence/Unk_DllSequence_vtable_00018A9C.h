@@ -28,8 +28,8 @@ public:
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 6 fn
     u8 unk_10[0xc];
-    u32 m_1c;  // +0x1c, 2 fn
-    u32 m_20;  // +0x20, 1 fn
+    u32 m_1c;  // +0x1c, 3 fn
+    u32 m_20;  // +0x20, 2 fn
     u8 unk_24[0x6];
     u8 m_2a;  // +0x2a, 1 fn
     u8 unk_2B[0x1];

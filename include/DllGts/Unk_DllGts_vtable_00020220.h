@@ -11,8 +11,8 @@ public:
     virtual ~Unk_DllGts_vtable_00020220();  // slots 0,1
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 1 fn
-    void * m_c;  // +0xc, 2 fn
-    void * m_10;  // +0x10, 2 fn
+    void * m_c;  // +0xc, 3 fn
+    void * m_10;  // +0x10, 3 fn
     void * m_14;  // +0x14, 2 fn
     u8 unk_18[0x8];
     u32 m_20;  // +0x20, 2 fn

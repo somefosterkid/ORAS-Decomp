@@ -6,6 +6,8 @@ class Unk_main_vtable_005D6864 {
 public:
     Unk_main_vtable_005D6864();  // a constructor, code.bin:0020B458: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005D6864();
+    u8 unk_8[0x220];  // typeinfer: highest offset the code touches
+    u8 unk_8[0x220];  // typeinfer: highest offset the code touches
 };
 
 #endif

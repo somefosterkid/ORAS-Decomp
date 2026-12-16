@@ -50,6 +50,9 @@ struct Unk_DllSparringMenu_vtable_00006AF0 : Unk_DllSparringMenu_vtable_00006BA0
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 
     void* m_heap20;
     Unk_DllSparringMenu_Work* m_work24;

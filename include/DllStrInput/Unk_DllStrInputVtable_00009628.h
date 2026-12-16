@@ -29,7 +29,10 @@ public:
     u32 m_20;  // +0x20, 2 fn
     Unk_DllStrInputVtable_00009628_Poly *m_24;  // +0x24, 5 fn, slots called 0x8
     void * m_28;  // +0x28, 2 fn
+    u8 unk_2C[0x4];
+    u32 m_30;  // +0x30, 1 fn
+    u32 m_34;  // +0x34, 1 fn
 };
 
-// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent
 #endif

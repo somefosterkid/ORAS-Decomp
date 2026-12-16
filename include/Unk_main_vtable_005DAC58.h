@@ -12,16 +12,17 @@ struct Unk_main_vtable_005DAC58_Poly {
 class Unk_main_vtable_005DAC58 {
 public:
     virtual ~Unk_main_vtable_005DAC58();  // slots 0,1
-    u16 m_4;  // +0x4, 1 fn
-    u8 unk_6[0x2];
-    u32 m_8;  // +0x8, 2 fn
+    u32 m_4;  // +0x4, 4 fn
+    u32 m_8;  // +0x8, 4 fn
     Unk_main_vtable_005DAC58_Poly *m_c;  // +0xc, 1 fn, slots called 0x-8
-    u8 m_10;  // +0x10, 1 fn
-    u8 unk_11[0x7];
+    u32 m_10;  // +0x10, 2 fn
+    u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0xc];
+    u8 unk_24[0x4];
+    u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
     u8 m_30;  // +0x30, 1 fn
 };
 

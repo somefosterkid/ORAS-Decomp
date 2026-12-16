@@ -40,9 +40,9 @@ public:
     u8 unk_25[0xa7];
     Unk_DllBattle_vtable_000E5EBC_Poly *m_cc;  // +0xcc, 3 fn, slots called 0x4
     Unk_DllBattle_vtable_000E5EBC_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
-    u8 unk_D4[0x5];
-    u8 m_d9;  // +0xd9, 1 fn
-    u8 unk_DA[0x6];
+    u32 m_d4;  // +0xd4, 1 fn
+    u32 m_d8;  // +0xd8, 1 fn
+    u32 m_dc;  // +0xdc, 1 fn
     u32 m_e0;  // +0xe0, 1 fn
     u8 m_e4;  // +0xe4, 2 fn
     u8 unk_E5[0x3];

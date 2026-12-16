@@ -33,29 +33,28 @@ class Unk_main_vtable_005D50E0 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    void * m_4;  // +0x4, 13 fn
-    Unk_main_vtable_005D50E0_Poly *m_8;  // +0x8, 13 fn, slots called 0xc,0x24
-    void * m_c;  // +0xc, 10 fn
-    u32 m_10;  // +0x10, 8 fn
-    void * m_14;  // +0x14, 6 fn
-    void * m_18;  // +0x18, 5 fn
-    void * m_1c;  // +0x1c, 4 fn
-    u32 m_20;  // +0x20, 4 fn
+    void * m_4;  // +0x4, 14 fn
+    Unk_main_vtable_005D50E0_Poly *m_8;  // +0x8, 15 fn, slots called 0xc,0x24
+    void * m_c;  // +0xc, 12 fn
+    u32 m_10;  // +0x10, 11 fn
+    void * m_14;  // +0x14, 8 fn
+    void * m_18;  // +0x18, 7 fn
+    void * m_1c;  // +0x1c, 6 fn
+    u32 m_20;  // +0x20, 5 fn
     void * m_24;  // +0x24, 3 fn
     u32 m_28;  // +0x28, 3 fn
     void * m_2c;  // +0x2c, 5 fn
-    void * m_30;  // +0x30, 4 fn
-    void * m_34;  // +0x34, 2 fn
+    void * m_30;  // +0x30, 5 fn
+    void * m_34;  // +0x34, 3 fn
     u32 m_38;  // +0x38, 4 fn
     void * m_3c;  // +0x3c, 4 fn
-    u32 m_40;  // +0x40, 3 fn
-    u16 m_44;  // +0x44, 1 fn
-    u8 unk_46[0x2];
+    u32 m_40;  // +0x40, 5 fn
+    u32 m_44;  // +0x44, 3 fn
     void * m_48;  // +0x48, 4 fn
     void * m_4c;  // +0x4c, 4 fn
-    u32 m_50;  // +0x50, 2 fn
-    u8 unk_54[0x4];
-    u32 m_58;  // +0x58, 2 fn
+    u32 m_50;  // +0x50, 4 fn
+    u32 m_54;  // +0x54, 3 fn
+    u32 m_58;  // +0x58, 3 fn
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
     void * m_64;  // +0x64, 3 fn
@@ -78,20 +77,22 @@ public:
     u32 m_b4;  // +0xb4, 2 fn
     u8 unk_B8[0xc];
     u32 m_c4;  // +0xc4, 1 fn
-    u8 unk_C8[0xc];
-    u8 m_d4;  // +0xd4, 1 fn
-    u8 unk_D5[0x3];
+    u8 unk_C8[0x8];
+    u32 m_d0;  // +0xd0, 1 fn
+    u32 m_d4;  // +0xd4, 2 fn
     u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn
     u32 m_e0;  // +0xe0, 1 fn
     u32 m_e4;  // +0xe4, 1 fn
     u8 unk_E8[0xc];
     u32 m_f4;  // +0xf4, 2 fn
-    u8 unk_F8[0xc];
-    void * m_104;  // +0x104, 1 fn
-    u8 unk_108[0x4];
-    u8 m_10c;  // +0x10c, 1 fn
-    u8 unk_10D[0xb];
+    u8 unk_F8[0x8];
+    u32 m_100;  // +0x100, 1 fn
+    void * m_104;  // +0x104, 2 fn
+    u32 m_108;  // +0x108, 1 fn
+    u32 m_10c;  // +0x10c, 2 fn
+    u32 m_110;  // +0x110, 1 fn
+    u32 m_114;  // +0x114, 1 fn
     u32 m_118;  // +0x118, 1 fn
     u8 unk_11C[0x40];
     u32 m_15c;  // +0x15c, 1 fn

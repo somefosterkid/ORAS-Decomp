@@ -6,6 +6,8 @@ class Unk_DllGts_vtable_00020140 {
 public:
     Unk_DllGts_vtable_00020140();  // a constructor, DllGts:00001780: it reads nothing but this (ctors.csv)
     virtual ~Unk_DllGts_vtable_00020140();
+    u8 unk_8[0xd9];  // typeinfer: highest offset the code touches
+    u8 unk_8[0xd9];  // typeinfer: highest offset the code touches
 };
 
 #endif

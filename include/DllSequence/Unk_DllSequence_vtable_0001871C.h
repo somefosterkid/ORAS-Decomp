@@ -23,9 +23,20 @@ public:
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
-    u8 unk_14[0x20];
+    u8 unk_14[0x18];
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
+    void * m_38;  // +0x38, 1 fn
+    u8 unk_3C[0x1c];
+    u32 m_58;  // +0x58, 1 fn
+    u32 m_5c;  // +0x5c, 1 fn
+    u8 unk_60[0x4];
+    void * m_64;  // +0x64, 1 fn
+    u8 unk_68[0x1c];
+    u32 m_84;  // +0x84, 1 fn
+    u32 m_88;  // +0x88, 1 fn
 };
 
-// 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x8c bytes (highest member seen); allocation sites disagree or are absent
 #endif

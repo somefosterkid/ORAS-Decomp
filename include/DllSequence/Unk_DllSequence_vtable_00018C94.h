@@ -20,7 +20,10 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    u8 unk_4[0x30];
+    u8 unk_4[0x1c];
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u8 unk_28[0xc];
     u32 m_34;  // +0x34, 1 fn
 };
 

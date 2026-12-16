@@ -6,6 +6,7 @@
 class Unk_main_vtable_005D52D4 : public Unk_main_Base_002A146C {
 public:
     virtual ~Unk_main_vtable_005D52D4();
+    u8 unk_4[0x42];  // typeinfer: highest offset the code touches
 };
 
 #endif

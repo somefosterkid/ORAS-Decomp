@@ -20,6 +20,7 @@ struct Unk_main_vtable_005D7628 {
     u32 m_14;   // +0x14 [ldr]
     u8 unk_18[0x10];
     u32 m_28;   // +0x28 [ldr,str]
+    u8 unk_2C[0x2ec];  // typeinfer: highest offset the code touches
 };
 
 #endif

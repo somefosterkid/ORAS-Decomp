@@ -12,6 +12,9 @@ struct Unk_DllBattleMatch_Owned40 {
 // Unknown class: a virtual destructor and an owned member at +0x40.
 class Unk_DllBattleMatch_vtable_00020068 {
 public:
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
     virtual ~Unk_DllBattleMatch_vtable_00020068() {}
 
     u8 m_unk_04[0x3C];

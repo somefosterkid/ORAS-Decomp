@@ -21,6 +21,7 @@ class Unk_main_vtable_005E02A4 : public Unk_main_vtable_005E02A4_Pri, public Unk
 public:
     virtual ~Unk_main_vtable_005E02A4();
     virtual void vf6();
+    u8 unk_8[0x384];  // typeinfer: highest offset the code touches
 };
 
 #endif

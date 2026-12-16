@@ -36,7 +36,9 @@ public:
     u32 m_38;  // +0x38, 2 fn
     u8 unk_3C[0x4];
     Unk_DllField_vtable_0010AEB8_Poly *m_40;  // +0x40, 1 fn, slots called 0x8
-    u8 unk_44[0x14];
+    u8 unk_44[0xc];
+    u32 m_50;  // +0x50, 2 fn
+    u32 m_54;  // +0x54, 2 fn
     u8 m_58;  // +0x58, 2 fn
     u8 unk_59[0x7];
     u32 m_60;  // +0x60, 2 fn
@@ -44,8 +46,12 @@ public:
     u32 m_68;  // +0x68, 1 fn
     Unk_DllField_vtable_0010AEB8_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x4
     u32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x24];
-    u32 m_98;  // +0x98, 1 fn
+    u8 unk_74[0x14];
+    u32 m_88;  // +0x88, 1 fn
+    u32 m_8c;  // +0x8c, 1 fn
+    u32 m_90;  // +0x90, 1 fn
+    u32 m_94;  // +0x94, 1 fn
+    u32 m_98;  // +0x98, 2 fn
     u32 m_9c;  // +0x9c, 1 fn
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x1];

@@ -23,11 +23,8 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u8 m_4;  // +0x4, 3 fn
-    u8 unk_5[0x1];
-    u8 m_6;  // +0x6, 1 fn
-    u8 m_7;  // +0x7, 1 fn
-    u32 m_8;  // +0x8, 2 fn
+    u32 m_4;  // +0x4, 4 fn
+    u32 m_8;  // +0x8, 3 fn
     u8 m_c;  // +0xc, 2 fn
     u8 unk_D[0x3];
     Unk_main_vtable_005D72D0_Poly *m_10;  // +0x10, 1 fn, slots called 0xc,0x10

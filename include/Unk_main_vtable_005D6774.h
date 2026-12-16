@@ -17,11 +17,12 @@ public:
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 1 fn
-    u8 unk_10[0x4];
-    void * m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 2 fn
-    void * m_1c;  // +0x1c, 1 fn
+    f32 m_10;  // +0x10, 1 fn
+    void * m_14;  // +0x14, 3 fn
+    u32 m_18;  // +0x18, 3 fn
+    void * m_1c;  // +0x1c, 2 fn
+    f32 m_20;  // +0x20, 1 fn
 };
 
-// 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x24 bytes (highest member seen); allocation sites disagree or are absent
 #endif

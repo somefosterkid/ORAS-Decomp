@@ -41,6 +41,9 @@ struct Unk_DllDendouPC_vtable_00004290 : Unk_DllDendouPC_vtable_0000434C {
     void* m_heap20;
     Unk_DllDendouPC_Work* m_work;
     virtual ~Unk_DllDendouPC_vtable_00004290();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 };
 
 #endif

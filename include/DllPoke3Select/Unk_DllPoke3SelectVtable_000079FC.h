@@ -35,7 +35,9 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2a];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];
@@ -52,7 +54,9 @@ public:
     u8 unk_94[0x8];
     Unk_DllPoke3SelectVtable_000079FC_Poly *m_9c;  // +0x9c, 2 fn, slots called 0x4
     Unk_DllPoke3SelectVtable_000079FC_Poly *m_a0;  // +0xa0, 3 fn, slots called 0x4
-    u8 unk_A4[0x44];
+    u8 unk_A4[0x11];
+    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_B6[0x32];
     f32 m_e8;  // +0xe8, 1 fn
     u32 m_ec;  // +0xec, 1 fn
     u32 m_f0;  // +0xf0, 3 fn

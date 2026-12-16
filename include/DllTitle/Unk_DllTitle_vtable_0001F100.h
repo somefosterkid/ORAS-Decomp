@@ -18,13 +18,13 @@ public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
-    Unk_DllTitle_vtable_0001F100_Poly *m_4;  // +0x4, 1 fn, slots called 0xc
-    void * m_8;  // +0x8, 2 fn
+    Unk_DllTitle_vtable_0001F100_Poly *m_4;  // +0x4, 2 fn, slots called 0xc
+    Unk_DllTitle_vtable_0001F100_Poly *m_8;  // +0x8, 3 fn, slots called 0xc
     u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 3 fn
     u32 m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x4];
+    u32 m_18;  // +0x18, 2 fn
+    u32 m_1c;  // +0x1c, 2 fn
     u32 m_20;  // +0x20, 2 fn
     u8 m_24;  // +0x24, 1 fn
     u8 m_25;  // +0x25, 1 fn

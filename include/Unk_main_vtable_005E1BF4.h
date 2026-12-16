@@ -14,7 +14,9 @@ public:
     s8 m_5;  // +0x5, 1 fn
     u8 unk_6[0x2];
     u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0xc];
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
+    u8 unk_14[0x4];
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u8 m_20;  // +0x20, 1 fn

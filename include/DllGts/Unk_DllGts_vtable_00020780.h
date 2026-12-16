@@ -42,7 +42,9 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2a];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 4 fn
     u8 unk_60[0x5];
@@ -50,7 +52,9 @@ public:
     u8 m_66;  // +0x66, 1 fn
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x10];
+    u32 m_74;  // +0x74, 1 fn
+    u32 m_78;  // +0x78, 1 fn
+    u8 unk_7C[0x8];
     u32 m_84;  // +0x84, 3 fn
     Unk_DllGts_vtable_00020780_Poly *m_88;  // +0x88, 4 fn, slots called 0x4,0x8,0xc,0x10,0x14,0x18
     Unk_DllGts_vtable_00020780_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x4
@@ -58,7 +62,9 @@ public:
     u32 m_94;  // +0x94, 3 fn
     u8 unk_98[0x4];
     u32 m_9c;  // +0x9c, 1 fn
-    u8 unk_A0[0xe0];
+    u8 unk_A0[0x15];
+    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_B6[0xca];
     Unk_DllGts_vtable_00020780_Poly *m_180;  // +0x180, 3 fn, slots called 0x4
     Unk_DllGts_vtable_00020780_Poly *m_184;  // +0x184, 4 fn, slots called 0x4
     Unk_DllGts_vtable_00020780_Poly *m_188;  // +0x188, 2 fn, slots called 0x4

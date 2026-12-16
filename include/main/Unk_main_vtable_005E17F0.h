@@ -96,6 +96,26 @@ public:
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
     virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
     virtual void vf16(); virtual void vf17(u32 a, u32 b); virtual void vf18();
+    virtual void vf19();  // slot 19 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf20(u32 a1);  // slot 20 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf21(u32 a1);  // slot 21 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf22();  // slot 22 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf23();  // slot 23 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf24();  // slot 24 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf25();  // slot 25 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf26(u32 a1);  // slot 26 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf27();  // slot 27 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf28(u32 a1);  // slot 28 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf29();  // slot 29 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf30();  // slot 30 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf31();  // slot 31 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf32(u32 a1);  // slot 32 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf33(u32 a1, u32 a2);  // slot 33 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf34(u32 a1);  // slot 34 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf35(u32 a1, u32 a2);  // slot 35 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf36(u32 a1);  // slot 36 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf37(u32 a1);  // slot 37 (typeinfer: vtable of 39 slots in the binary)
+    virtual void vf38();  // slot 38 (typeinfer: vtable of 39 slots in the binary)
 
     u8 unk_4[4];
     Unk_main_005E17F0_Info* m_info8;

@@ -28,7 +28,11 @@ public:
     u8 field_38;  // +0x38, a guess: from 3 functions
     u8 unk_39[0xf];  // +0x39: nothing seen to use it
     u8 field_48;  // +0x48, a guess: from 1 function
-    u8 unk_49[0x17];  // +0x49: nothing seen to use it
+    u8 unk_49[0x3];
+    f32 m_4c;  // typeinfer: +0x4c, 1 fn
+    f32 m_50;  // typeinfer: +0x50, 1 fn
+    f32 m_54;  // typeinfer: +0x54, 1 fn
+    u8 unk_58[0x8];
     u8 field_60;  // +0x60, a guess: from 1 function
 };
 

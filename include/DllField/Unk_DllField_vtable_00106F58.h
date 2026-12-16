@@ -26,8 +26,8 @@ public:
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     virtual void vf7();  // slot 7
-    u8 unk_4[0x4];
-    Unk_DllField_vtable_00106F58_Poly *m_8;  // +0x8, 3 fn, slots called 0x18
+    u32 m_4;  // +0x4, 2 fn
+    Unk_DllField_vtable_00106F58_Poly *m_8;  // +0x8, 4 fn, slots called 0x18
     u8 unk_C[0x18];
     void * m_24;  // +0x24, 8 fn
     u8 unk_28[0x1];

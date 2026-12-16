@@ -24,7 +24,9 @@ public:
     u32 m_1584;  // +0x1584, 1 fn
     u8 unk_1588[0x14];
     u32 m_159c;  // +0x159c, 1 fn
-    u8 unk_15A0[0x1518];
+    u32 m_15a0;  // +0x15a0, 1 fn
+    u32 m_15a4;  // +0x15a4, 1 fn
+    u8 unk_15A8[0x1510];
 };
 
 // allocated with size 0x2ab8 at 1 constructor call site(s) (32-bit layout)

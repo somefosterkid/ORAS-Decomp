@@ -13,6 +13,7 @@ public:
     void* m_c;
     u32 m_10;
     u32 m_14;
+    u8 unk_18[0x10];  // typeinfer: object size from the allocation sites
 };
 
 #endif

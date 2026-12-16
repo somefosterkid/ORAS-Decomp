@@ -244,9 +244,9 @@ public:
     Unk_DllBattle_vtable_000E4EC0_Poly *m_1fc;  // +0x1fc, 2 fn, slots called 0x4
     u8 unk_200[0x4];
     u32 m_204;  // +0x204, 1 fn
-    f32 m_208;  // +0x208, 1 fn
-    f32 m_20c;  // +0x20c, 1 fn
-    f32 m_210;  // +0x210, 1 fn
+    u32 m_208;  // +0x208, 1 fn
+    u32 m_20c;  // +0x20c, 1 fn
+    u32 m_210;  // +0x210, 1 fn
     u8 unk_214[0xc];
     f32 m_220;  // +0x220, 1 fn
     f32 m_224;  // +0x224, 1 fn

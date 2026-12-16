@@ -20,6 +20,7 @@ public:
     virtual ~Unk_main_vtable_005DD4A0();
 
     Unk_main_Owned **m_4;
+    u8 unk_8[0x38];  // typeinfer: object size from the allocation sites
 };
 
 #endif

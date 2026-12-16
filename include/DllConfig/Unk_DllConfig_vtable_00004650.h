@@ -40,8 +40,8 @@ public:
     Unk_DllConfig_vtable_00004650_Poly *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
     Unk_DllConfig_vtable_00004650_Poly *m_64;  // +0x64, 3 fn, slots called 0x4
     u8 unk_68[0x4];
-    u32 m_6c;  // +0x6c, 1 fn
-    u32 m_70;  // +0x70, 1 fn
+    u32 m_6c;  // +0x6c, 2 fn
+    u32 m_70;  // +0x70, 2 fn
     u32 m_74;  // +0x74, 1 fn
 };
 

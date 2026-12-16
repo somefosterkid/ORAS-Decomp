@@ -92,6 +92,8 @@ struct Unk_DllPCMenu_vtable_0000344C : Unk_DllPCMenu_vtable_00003478 {
     virtual ~Unk_DllPCMenu_vtable_0000344C();
     virtual bool vf2(Unk_DllPCMenu_Args* args);
     virtual void vf4();
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 };
 
 #endif

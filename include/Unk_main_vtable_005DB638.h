@@ -21,6 +21,7 @@ struct Unk_CloseHook {
 class Unk_main_vtable_005DB638 {
 public:
     virtual ~Unk_main_vtable_005DB638();
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 3 slots in the binary)
     u32 m_4;
     u32 m_8;
     u32 m_C;

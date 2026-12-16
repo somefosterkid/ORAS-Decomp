@@ -21,7 +21,10 @@ public:
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    u8 unk_4[0x28];
+    u8 unk_4[0x18];
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u8 unk_24[0x8];
     u32 m_2c;  // +0x2c, 1 fn
     u8 unk_30[0x8];
     Unk_DllRandomTrade_vtable_000055F0 *m_38;  // +0x38, 2 fn

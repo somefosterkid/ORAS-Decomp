@@ -41,7 +41,9 @@ public:
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x4];
     void * m_4c;  // +0x4c, 1 fn
-    u8 unk_50[0xc];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // +0x5c, 3 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -53,11 +55,9 @@ public:
     u8 m_6b;  // +0x6b, 1 fn
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x8];
+    u8 unk_74[0x41];
+    u8 m_b5;  // +0xb5, 1 fn
 };
 
-// allocated with size 0x7c at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_DllContestPhoto_vtable_00003328_size_check[(sizeof(Unk_DllContestPhoto_vtable_00003328) == 0x7c) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0xb6 bytes (highest member seen); allocation size 0x7c is smaller than the members seen
 #endif

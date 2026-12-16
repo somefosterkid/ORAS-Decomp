@@ -49,6 +49,9 @@ void sub_00298B90(void* a, Unk_main_vtable_005D4E90_Dest* b);
 class Unk_main_vtable_005D4E90 {
 public:
     virtual ~Unk_main_vtable_005D4E90();
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
 
     void sub_00237340(); // code.bin:00237340
     void sub_002372E4(); // code.bin:002372E4
@@ -58,6 +61,7 @@ public:
     u8 m_unk_7c[8];
     Unk_main_vtable_005D4E90_Dest* m_84;
     s32 m_88;
+    u8 unk_8C[0x20];  // typeinfer: highest offset the code touches
 };
 
 #endif

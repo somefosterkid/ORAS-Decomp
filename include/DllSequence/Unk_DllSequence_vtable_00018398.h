@@ -23,7 +23,10 @@ public:
     virtual void vf11();  // slot 11
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 5 fn
-    u8 unk_10[0x1a];
+    u8 unk_10[0xc];
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u8 unk_24[0x6];
     u8 m_2a;  // +0x2a, 1 fn
     u8 unk_2B[0x11];
     u32 m_3c;  // +0x3c, 1 fn

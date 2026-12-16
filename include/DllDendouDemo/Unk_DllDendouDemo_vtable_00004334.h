@@ -45,6 +45,8 @@ struct Unk_DllDendouDemo_vtable_00004334 : Unk_DllDendouDemo_vtable_00004370 {
     Unk_DllDendouDemo_Work* m_work;
     virtual ~Unk_DllDendouDemo_vtable_00004334();
     virtual bool vf2(Unk_DllDendouDemo_Args* args);
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 };
 
 #endif

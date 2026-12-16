@@ -26,6 +26,7 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     Unk_ZukanLink* m_link18;  // +0x18
     u8 unk_1C[0x640];
     u32 m_clear65C;  // +0x65C
+    u8 unk_660[0x50];  // typeinfer: highest offset the code touches
 };
 
 #endif

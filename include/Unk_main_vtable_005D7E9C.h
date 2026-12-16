@@ -12,6 +12,9 @@ public:
     virtual ~Unk_main_vtable_005D7E9C();
     virtual void vf2();
     virtual void vf3();
+    virtual void vf4(u32 a1);  // slot 4 (typeinfer: vtable of 7 slots in the binary)
+    virtual void vf5();  // slot 5 (typeinfer: vtable of 7 slots in the binary)
+    virtual void vf6(u32 a1);  // slot 6 (typeinfer: vtable of 7 slots in the binary)
 
     u32 m_4;
     Unk_PoolEntry20* m_array;  // +8

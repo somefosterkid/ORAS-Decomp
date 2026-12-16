@@ -35,8 +35,8 @@ public:
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn
     void * m_14;  // +0x14, 3 fn
-    u8 unk_18[0x4];
-    Unk_DllSangoZukan_vtable_00031070_Poly *m_1c;  // +0x1c, 5 fn, slots called 0x4
+    u32 m_18;  // +0x18, 1 fn
+    Unk_DllSangoZukan_vtable_00031070_Poly *m_1c;  // +0x1c, 6 fn, slots called 0x4
     void * m_20;  // +0x20, 2 fn
     u8 unk_24[0x4];
     u32 m_28;  // +0x28, 1 fn

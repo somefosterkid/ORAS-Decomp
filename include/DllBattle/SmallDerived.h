@@ -27,6 +27,7 @@ struct Unk_DllBattle_vtable_000E4E74 : Unk_DllBattle_vtable_000E623C {
     virtual void vf7();
     virtual void vf8();
     Unk_DllBattle_vtable_000E4E74();
+    u8 unk_20[0x8];  // typeinfer: highest offset the code touches
 };
 
 struct Unk_DllBattle_vtable_000E55D0 : Unk_DllBattle_vtable_000E623C {
@@ -49,6 +50,7 @@ struct Unk_DllBattle_vtable_000E55D0 : Unk_DllBattle_vtable_000E623C {
     u32 m_c;
     u32 m_d;
     Unk_DllBattle_vtable_000E55D0();
+    u8 unk_48[0x40];  // typeinfer: highest offset the code touches
 };
 
 #endif

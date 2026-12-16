@@ -20,7 +20,10 @@ public:
     u8 unk_14[0x8];
     u8 m_1c;  // +0x1c, 1 fn
     u8 m_1d;  // +0x1d, 1 fn
-    u8 unk_1E[0x12];
+    u8 unk_1E[0x6];
+    u32 m_24;  // +0x24, 1 fn
+    u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
 };
 

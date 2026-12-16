@@ -29,6 +29,9 @@ struct Unk_DllLangSelectVtable_00002284 : Unk_DllLangSelectVtable_000022B0 {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     void* m_20;
     Unk_DllLangSelect_Holder* m_24;
 };

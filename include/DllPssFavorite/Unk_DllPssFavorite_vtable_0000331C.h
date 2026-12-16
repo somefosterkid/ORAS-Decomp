@@ -37,7 +37,9 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2a];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 3 fn
     u8 unk_60[0x5];
@@ -53,7 +55,9 @@ public:
     Unk_DllPssFavorite_vtable_0000331C_Poly *m_80;  // +0x80, 2 fn, slots called 0x0,0x8
     u8 unk_84[0x4];
     u32 m_88;  // +0x88, 1 fn
+    u8 unk_8C[0x29];
+    u8 m_b5;  // +0xb5, 1 fn
 };
 
-// 32-bit layout: at least 0x8c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
 #endif

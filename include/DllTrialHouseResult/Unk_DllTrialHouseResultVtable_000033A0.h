@@ -36,6 +36,9 @@ struct Unk_DllTrialHouseResultVtable_000033A0 : Unk_DllTrialHouseResultVtable_00
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 
     void* m_heap20;
     Unk_DllTrialHouseResult_Window* m_window24;

@@ -36,6 +36,9 @@ public:
 class Unk_DllBattleMatch_vtable_0001F1A0 : public Unk_DllBattleMatch_vtable_0001EDF8 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F1A0();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 
     void* m_heap;
     Unk_Deletable* m_worker24;

@@ -37,7 +37,9 @@ public:
     u8 m_2d;  // typeinfer: +0x2d, 4 fn
     u8 unk_2E[0xa];
     void *m_38;  // +0x38, 1 fn
-    u8 unk_3C[0x1c];
+    u8 unk_3C[0x14];
+    u32 m_50;  // typeinfer: +0x50, 1 fn
+    u32 m_54;  // typeinfer: +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 4 fn
     u8 unk_60[0x5];
@@ -48,6 +50,8 @@ public:
     Unk_DllGameClearSave_vtable_000010F0_Poly *m_74;  // +0x74, 4 fn, slots called: 0x4
     u8 m_78;  // +0x78, 1 fn
     u8 m_79;  // +0x79, 1 fn
+    u8 unk_7C[0x3a];  // typeinfer: highest offset the code touches
+    u8 unk_B4[0x2];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit build: the object is at least 0x7a bytes (highest member seen).

@@ -24,14 +24,14 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     Unk_main_vtable_005D6430_Poly *m_4;  // +0x4, 5 fn, slots called 0x4
-    u32 m_8;  // +0x8, 2 fn
+    u32 m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 1 fn
     Unk_main_vtable_005D6430_Poly *m_14;  // +0x14, 1 fn, slots called 0x4,0x1c,0x20
     u8 unk_18[0x8];
     u32 m_20;  // +0x20, 2 fn
     void * m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 1 fn
+    u32 m_28;  // +0x28, 2 fn
     Unk_main_vtable_005D6A8C *m_2c;  // +0x2c, 2 fn
     void * m_30;  // +0x30, 2 fn
     u32 m_34;  // +0x34, 1 fn

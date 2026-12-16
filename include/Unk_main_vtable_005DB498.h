@@ -53,6 +53,7 @@ public:
     s8 m_30;
     u8 unk_31[7];
     u32 m_38;
+    u8 unk_3C[0x34];  // typeinfer: highest offset the code touches
 };
 
 void sub_0017A428();

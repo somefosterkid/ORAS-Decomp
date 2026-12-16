@@ -14,6 +14,8 @@ public:
     void *field_4;  // +0x4, a guess: a pointer, from 2 functions
     u32 field_8;  // +0x8, a guess: from 1 function
     u32 field_C;  // +0xc, a guess: from 1 function
+    u8 unk_4[0xe8];  // typeinfer: highest offset the code touches
+    u8 unk_4[0xe8];  // typeinfer: highest offset the code touches
 };
 
 #endif

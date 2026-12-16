@@ -9,11 +9,14 @@
 class Unk_DllSangoZukan_vtable_000312A8 {
 public:
     virtual ~Unk_DllSangoZukan_vtable_000312A8();  // slots 0,1
-    void * m_4;  // +0x4, 2 fn
-    u32 m_8;  // +0x8, 2 fn
+    void * m_4;  // +0x4, 3 fn
+    u32 m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 1 fn
-    u8 unk_14[0x10];
+    u32 m_14;  // +0x14, 1 fn
+    u32 m_18;  // +0x18, 1 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
     u8 m_2c;  // +0x2c, 1 fn

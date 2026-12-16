@@ -21,6 +21,7 @@ public:
 
     u8 m_unk_4[4];
     Unk_main_vtable_005D6524_Cont m_8;
+    u8 unk_18[0x60];  // typeinfer: highest offset the code touches
 };
 
 #endif

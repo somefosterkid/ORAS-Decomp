@@ -23,8 +23,8 @@ public:
     virtual void vf7();  // slot 7
     u32 m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 3 fn
-    u32 m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 1 fn
+    u32 m_c;  // +0xc, 2 fn
+    u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
@@ -34,7 +34,22 @@ public:
     Unk_main_vtable_005E1CA4_Poly *m_28;  // +0x28, 2 fn, slots called 0x4
     u8 unk_2C[0x127c];
     u32 m_12a8;  // +0x12a8, 2 fn
-    u8 unk_12AC[0x40];
+    u32 m_12ac;  // +0x12ac, 2 fn
+    u32 m_12b0;  // +0x12b0, 2 fn
+    u32 m_12b4;  // +0x12b4, 2 fn
+    u32 m_12b8;  // +0x12b8, 2 fn
+    u32 m_12bc;  // +0x12bc, 2 fn
+    u32 m_12c0;  // +0x12c0, 2 fn
+    u32 m_12c4;  // +0x12c4, 2 fn
+    u32 m_12c8;  // +0x12c8, 2 fn
+    u32 m_12cc;  // +0x12cc, 2 fn
+    u32 m_12d0;  // +0x12d0, 2 fn
+    u32 m_12d4;  // +0x12d4, 2 fn
+    u32 m_12d8;  // +0x12d8, 2 fn
+    u32 m_12dc;  // +0x12dc, 2 fn
+    u32 m_12e0;  // +0x12e0, 2 fn
+    u32 m_12e4;  // +0x12e4, 2 fn
+    u32 m_12e8;  // +0x12e8, 2 fn
     u8 m_12ec;  // +0x12ec, 3 fn
     u8 m_12ed;  // +0x12ed, 2 fn
     u8 unk_12EE[0xb03];

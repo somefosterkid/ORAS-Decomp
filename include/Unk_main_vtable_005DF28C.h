@@ -35,7 +35,8 @@ public:
     u8 m_61;  // +0x61, 1 fn
     u8 m_62;  // +0x62, 1 fn
     u8 m_63;  // +0x63, 1 fn
-    u8 unk_64[0x8];
+    u32 m_64;  // +0x64, 1 fn
+    u32 m_68;  // +0x68, 1 fn
     u8 m_6c;  // +0x6c, 1 fn
     u8 unk_6D[0xb];
     u8 m_78;  // +0x78, 1 fn

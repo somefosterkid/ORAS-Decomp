@@ -12,6 +12,7 @@ public:
     void* m_4;
     u8 m_8;
     Unk_Deletable* m_c;
+    u8 unk_10[0x4];  // typeinfer: highest offset the code touches
 };
 
 #endif

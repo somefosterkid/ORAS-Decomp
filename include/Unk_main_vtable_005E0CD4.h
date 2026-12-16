@@ -20,7 +20,12 @@ public:
     u8 m_d;  // +0xd, 1 fn
     u8 m_e;  // +0xe, 1 fn
     u8 m_f;  // +0xf, 1 fn
-    u8 unk_10[0x18];
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
+    u32 m_18;  // +0x18, 1 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 1 fn
     u16 m_30;  // +0x30, 1 fn

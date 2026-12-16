@@ -30,17 +30,21 @@ public:
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x4];
     u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x10];
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u8 unk_24[0x8];
     u32 m_2c;  // +0x2c, 3 fn
     Unk_DllSequence_vtable_00019014_Poly *m_30;  // +0x30, 3 fn, slots called 0x4
     u8 unk_34[0x4];
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
-    u8 unk_40[0x4];
+    u32 m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0xc];
     f32 m_54;  // +0x54, 1 fn
+    f32 m_58;  // +0x58, 1 fn
+    f32 m_5c;  // +0x5c, 1 fn
 };
 
-// 32-bit layout: at least 0x58 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x60 bytes (highest member seen); allocation sites disagree or are absent
 #endif

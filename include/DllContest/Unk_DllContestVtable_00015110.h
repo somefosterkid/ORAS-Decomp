@@ -116,6 +116,7 @@ public:
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
+    virtual void vf5();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
     virtual bool f_DllContest_0000DD3C();   // slot 4
 
     u8 unk_4[8];
@@ -127,6 +128,7 @@ public:
     u8 m_flag21;
     u8 unk_22[0xE];
     Unk_DllContest_15110_Part* m_part30;
+    u8 unk_34[0x18];  // typeinfer: highest offset the code touches
 };
 
 bool f_DllBattle_000D2BFC();

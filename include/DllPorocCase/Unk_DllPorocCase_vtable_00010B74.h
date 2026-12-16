@@ -51,7 +51,9 @@ public:
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x4];
     void * m_4c;  // +0x4c, 1 fn
-    u8 unk_50[0xc];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -63,7 +65,9 @@ public:
     u8 m_6b;  // +0x6b, 1 fn
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x24];
+    u32 m_74;  // +0x74, 1 fn
+    u32 m_78;  // +0x78, 1 fn
+    u8 unk_7C[0x1c];
     Unk_DllPorocCase_vtable_00010B74_Poly *m_98;  // +0x98, 1 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B74_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x4
     u32 m_a0;  // +0xa0, 1 fn

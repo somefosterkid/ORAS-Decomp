@@ -2,11 +2,16 @@
 #ifndef UNK_MAIN_VTABLE_005D4D90_H
 #define UNK_MAIN_VTABLE_005D4D90_H
 
+#include "types.h"
+
 class Unk_main_vtable_005D4D90 {
 public:
     Unk_main_vtable_005D4D90();  // a constructor, code.bin:00203A74: it reads nothing but this (ctors.csv)
     virtual void vf0();  // slot 0, code.bin:00203A9C
     virtual void vf1();  // slot 1, code.bin:00203A84
+    u32 m_4;  // typeinfer: +0x4, 1 fn
+    u32 m_8;  // typeinfer: +0x8, 1 fn
+    u8 unk_4[0x8];  // typeinfer: highest offset the code touches
 };
 
 #endif

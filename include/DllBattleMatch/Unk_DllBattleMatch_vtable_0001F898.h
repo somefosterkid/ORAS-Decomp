@@ -48,14 +48,17 @@ public:
     u8 m_4a;  // +0x4a, 1 fn
     u8 unk_4B[0x5];
     u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0xb];
+    u8 unk_51[0x3];
+    u32 m_54;  // +0x54, 2 fn
+    u32 m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, 2 fn
     void * m_60;  // +0x60, 2 fn
     u8 unk_64[0x4];
     u8 m_68;  // +0x68, 2 fn
     u8 unk_69[0x3];
     Unk_DllBattleMatch_vtable_0001F898_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x10
-    u8 unk_70[0x8];
+    u32 m_70;  // +0x70, 2 fn
+    u32 m_74;  // +0x74, 2 fn
     Unk_main_vtable_005D6430 *m_78;  // +0x78, 2 fn, slots called 0x4
     u8 m_7c;  // +0x7c, 2 fn
     u8 unk_7D[0x3];

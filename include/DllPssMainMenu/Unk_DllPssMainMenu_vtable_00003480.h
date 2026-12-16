@@ -48,6 +48,8 @@ struct Unk_DllPssMainMenu_vtable_00003480 : Unk_DllPssMainMenu_vtable_000034AC {
     virtual void vf4();
     virtual u32 vf5();
     virtual void vf6();
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     u32 m_value20;
     PssMainMenuWork* m_work;
 };

@@ -31,7 +31,10 @@ public:
     u8 unk_10[0x4];
     void * m_14;  // +0x14, 2 fn
     u32 m_18;  // +0x18, 5 fn
-    u8 unk_1C[0x1c];
+    u8 unk_1C[0x4];
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u8 unk_28[0x10];
     u32 m_38;  // +0x38, 5 fn
     u8 m_3c;  // +0x3c, 5 fn
     u8 unk_3D[0xb];

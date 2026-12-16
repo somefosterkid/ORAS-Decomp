@@ -12,6 +12,7 @@ public:
     virtual ~Unk_DllField_vtable_00106ABC();
     static void operator delete(void* p) { sub_001609E0(p); }
     Unk_DestructibleMember m_member;  // unknown member with an empty destructor (keeps the vtable store)
+    u8 unk_8[0x6c];  // typeinfer: highest offset the code touches
 };
 
 #endif

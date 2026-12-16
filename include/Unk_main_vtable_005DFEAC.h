@@ -24,7 +24,10 @@ public:
     u8 unk_849[0x3];
     u32 m_84c;  // +0x84c, 3 fn
     u32 m_850;  // +0x850, 1 fn
+    u8 unk_854[0xc];
+    u32 m_860;  // +0x860, 2 fn
+    u32 m_864;  // +0x864, 2 fn
 };
 
-// 32-bit layout: at least 0x854 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x868 bytes (highest member seen); allocation sites disagree or are absent
 #endif

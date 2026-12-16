@@ -31,6 +31,7 @@ public:
     u8 m_48[0x04];
     u16 m_4c;
     u16 m_4e;
+    u8 unk_50[0x1];  // typeinfer: highest offset the code touches
 };
 
 #endif

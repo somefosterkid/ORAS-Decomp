@@ -10,7 +10,9 @@ class Unk_main_vtable_005E0114 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u8 unk_4[0xc];
+    u32 m_4;  // +0x4, 2 fn
+    u32 m_8;  // +0x8, 2 fn
+    u8 unk_C[0x4];
     u32 m_10;  // +0x10, 2 fn
 };
 

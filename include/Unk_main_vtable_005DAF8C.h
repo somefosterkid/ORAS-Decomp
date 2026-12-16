@@ -14,7 +14,10 @@ public:
     u8 unk_5[0x3];
     u16 m_8;  // +0x8, 1 fn
     u16 m_a;  // +0xa, 1 fn
+    u8 unk_C[0x4];
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
 };
 
-// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -16,6 +16,8 @@ public:
     u32 field_BB0;  // +0xbb0, a guess: from 1 function
     u8 unk_BB4[0x44];  // +0xbb4: nothing seen to use it
     void *field_BF8;  // +0xbf8, a guess: a pointer, from 2 functions
+    u8 unk_8[0xbf4];  // typeinfer: highest offset the code touches
+    u8 unk_8[0xbf4];  // typeinfer: highest offset the code touches
 };
 
 #endif

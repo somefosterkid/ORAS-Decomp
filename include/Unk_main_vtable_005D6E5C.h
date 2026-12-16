@@ -38,6 +38,8 @@ public:
     u8 m_padE[0x3A];  // +0xE
     u32 m_unk48;  // +0x48
     u8 m_unk4C;  // +0x4C
+    u8 unk_50[0x1065];  // typeinfer: highest offset the code touches
+    u8 unk_10B4[0x1];  // typeinfer: highest offset the code touches
 };
 
 #endif

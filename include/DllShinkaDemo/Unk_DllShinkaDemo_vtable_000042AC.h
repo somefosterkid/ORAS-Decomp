@@ -27,7 +27,9 @@ public:
     u32 m_20;  // +0x20, 2 fn
     void * m_24;  // +0x24, 3 fn
     void * m_28;  // +0x28, 4 fn
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 1 fn
 };
 
-// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x34 bytes (highest member seen); allocation sites disagree or are absent
 #endif

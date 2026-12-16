@@ -55,7 +55,10 @@ public:
     f32 m_2b0;  // +0x2b0, 1 fn
     u8 unk_2B4[0x14];
     void *m_2c8;  // +0x2c8, 1 fn
-    u8 unk_2CC[0x906];
+    u8 unk_2CC[0xc];
+    u32 m_2d8;  // typeinfer: +0x2d8, 1 fn
+    u32 m_2dc;  // typeinfer: +0x2dc, 1 fn
+    u8 unk_2E0[0x8f2];
     u8 m_bd2;  // +0xbd2, 1 fn
     u8 m_bd3;  // +0xbd3, 1 fn
 };
