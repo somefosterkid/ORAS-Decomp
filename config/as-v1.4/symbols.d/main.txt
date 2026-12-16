@@ -14,6 +14,7 @@ _ZTV10Unk_Obj17C = code.bin:0x005DB4FC
 _ZTV20Unk_main_OwnerProc4C = code.bin:0x005DCF7C
 _ZTV24Unk_main_vtable_005DDD98 = code.bin:0x005DDD90
 _ZTV20Unk_main_Tag005DE818 = code.bin:0x005DEA00
+_ZTV12Unk_003EBE00 = code.bin:0x005DF3AC
 Unk_main_vtable_005E022C = code.bin:0x005E022C
 Unk_main_vtable_005E023C = code.bin:0x005E023C
 Unk_main_vtable_005E0288 = code.bin:0x005E0288
