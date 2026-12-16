@@ -6,6 +6,12 @@
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
 #include "DllField/Unk_DllField_vtable_0010ABCC.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllField_vtable_0010AFE8_Poly {
+    virtual void vf0(u32 a1, u32 a2);
+    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual void vf2(u32 a1, u32 a2, u32 a3);
+};
 
 // module DllField; vtable of 5 slots
 // RTTI: (long name, see classgraph.json)
@@ -15,6 +21,8 @@ class Unk_DllField_vtable_0010AFE8 : public Unk_DllField_vtable_0010AA50, public
 public:
     virtual ~Unk_DllField_vtable_0010AFE8();  // slots 0,1
     virtual void vf3();  // slot 3
+    Unk_DllField_vtable_0010AFE8_Poly *m_3c;  // +0x3c, 1 fn, slots called 0x8
+    u8 unk_40[0x10];
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0xb];
     u8 m_5c;  // +0x5c, 1 fn

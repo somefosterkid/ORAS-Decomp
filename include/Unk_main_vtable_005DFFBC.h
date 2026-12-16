@@ -19,7 +19,6 @@ public:
     u8 m_flag;
     u32 m_8;
     u32 m_c;
-    u8 unk_10[0x10];  // typeinfer: highest offset the code touches
 };
 
 #endif

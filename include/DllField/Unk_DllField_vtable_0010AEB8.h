@@ -10,6 +10,7 @@
 struct Unk_DllField_vtable_0010AEB8_Poly {
     virtual void vf0(u32 a1, u32 a2);
     virtual void vf1(u32 a1);
+    virtual void vf2(u32 a1);
 };
 
 // module DllField; vtable of 10 slots
@@ -30,6 +31,9 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
+    u8 unk_3C[0x4];
+    Unk_DllField_vtable_0010AEB8_Poly *m_40;  // +0x40, 1 fn, slots called 0x8
+    u8 unk_44[0xc];
     u32 m_50;  // +0x50, 2 fn
     u32 m_54;  // +0x54, 2 fn
     u8 m_58;  // +0x58, 2 fn

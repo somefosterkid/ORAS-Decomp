@@ -15,6 +15,9 @@ class Unk_DllField_vtable_0010AF90 : public Unk_DllField_vtable_0010AA50, public
 public:
     virtual ~Unk_DllField_vtable_0010AF90();  // slots 0,1
     virtual void vf3();  // slot 3
+    u8 unk_3C[0xc];
+    u32 m_48;  // +0x48, 1 fn
+    u8 unk_4C[0x4];
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x7];
     u32 m_58;  // +0x58, 1 fn

@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
+#include "DllLiveCup/Unk_DllLiveCup_vtable_0000C13C.h"
 
 
 // module DllLiveCup; vtable of 8 slots
@@ -11,7 +12,7 @@
 //   base ...::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
 //   base ...::LiveCupUIListener at +0x4c
 // secondary vptr at +0x4c (vtable DllLiveCup:0000C0AC, 4 slots)
-class Unk_DllLiveCup_vtable_0000C084 {
+class Unk_DllLiveCup_vtable_0000C084 : public Unk_DllLiveCup_vtable_0000C13C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

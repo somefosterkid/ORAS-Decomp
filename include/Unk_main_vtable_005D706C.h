@@ -16,7 +16,9 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
 };
 
-// 32-bit layout: at least 0x39c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent
 #endif
