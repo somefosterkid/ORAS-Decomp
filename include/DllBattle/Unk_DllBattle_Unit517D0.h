@@ -29,10 +29,15 @@ struct Unk_DllBattle_Entry14 {
 };
 
 struct Unk_DllBattle_EntryTable {
-    u8 m_pad[0x116];
+    u32 m_0;
+    u8 m_pad[0x116 - 4];
     Unk_DllBattle_Entry14 m_entries[4];
     u8 m_pad2[0x152 - 0x116 - 14 * 4];
     u8 m_count;
+
+    // one-instruction getters armlink inlined at every call and dropped (src/DllBattle/removed/EntryTable.cpp)
+    u32 GetM0() const;
+    u8 GetCount() const;
 };
 
 struct Unk_DllBattle_Mon {
