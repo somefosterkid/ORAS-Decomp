@@ -17921,6 +17921,7 @@ DllPokeList:0x00010844,f_DllPokeList_00010844,src/DllPokeList/unsorted/Twins.cpp
 DllPokeList:0x000109BC,f_DllPokeList_000109BC,src/DllPokeList/generated/tiny_000.cpp,ab885801fb5a8447
 DllPorocCase:0x00000180,f_DllPorocCase_00000180,src/DllPorocCase/generated/tiny_000.cpp,79b5d48761cac772
 DllPorocCase:0x00000CB4,f_DllPorocCase_00000CB4,src/DllPorocCase/generated/tiny_000.cpp,24a30d516f133dcd
+DllPorocCase:0x00000DDC,_Z14PorocStatBoostP9PorocStatPvijj,src/DllPorocCase/unsorted/PorocCase_DDC.cpp,6215c7913e2e2927
 DllPorocCase:0x00001144,f_DllPorocCase_00001144,src/DllPorocCase/generated/tiny_000.cpp,052e389fc29acbac
 DllPorocCase:0x0000148C,f_DllPorocCase_0000148C,src/DllPorocCase/generated/tiny_000.cpp,43c94f30f9ee6484
 DllPorocCase:0x00001944,f_DllPorocCase_00001944,src/DllPorocCase/generated/tiny_000.cpp,f34e851fe6bc28b5
