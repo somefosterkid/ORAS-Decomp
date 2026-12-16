@@ -6663,6 +6663,7 @@ where,symbol,source,key
 0x0046BB7C,sub_0046BB7C,src/main/generated/tiny_005.cpp,d5629227f26d885d
 0x0046BBD8,sub_0046BBD8,src/main/generated/tiny_004.cpp,5eb3d1708f567864
 0x0046BC90,sub_main_0046BC90,src/main/landlint/main_0046BC90.cpp,fab43879c8766807
+0x0046BCAC,sub_main_0046BCAC,src/main/landlint/main_0046BCAC.cpp,c2dfb980c589942a
 0x0046BF20,sub_main_0046BF20,src/main/autoport/main_0046BF20.cpp,80b133d058d50b24
 0x0046C0B0,sub_0046C0B0,src/main/generated/tiny_004.cpp,4c6e43edd29c09af
 0x0046C5CC,sub_main_0046C5CC,src/main/landlint/main_0046C5CC.cpp,48737668d3ecdd60
