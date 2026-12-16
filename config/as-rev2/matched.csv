@@ -4769,6 +4769,7 @@ where,symbol,source,key
 0x0040025C,_ZN11Unk_Owner344SetAEt,src/main/unsorted/Chunk3F446C.cpp,a649a7be05d08635
 0x00400294,sub_00400294,src/main/generated/tiny_003.cpp,aedb290a1edd9fb7
 0x004002D8,_ZN11Unk_Owner344SetBEt,src/main/unsorted/Chunk3F446C.cpp,4663ee2aee61a861
+0x004005A4,sub_main_004005A4,src/main/autoport/main_004005A4.cpp,d99a03363336f26b
 0x00400E94,_ZNK11Unk_Slots404FindEj,src/main/unsorted/Chunk3F446C.cpp,6f39d66cca511731
 0x0040103C,sub_main_0040103C,src/main/autoport/main_00400CD0.cpp,1074e03dfa0c722b
 0x00401244,sub_00401244,src/main/generated/family_005.cpp,27e4b7a5283bf4f8
