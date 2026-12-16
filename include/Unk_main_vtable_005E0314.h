@@ -20,17 +20,15 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    u8 m_4;  // +0x4, 3 fn
-    u8 unk_5[0x1];
-    u16 m_6;  // +0x6, 2 fn
+    u32 m_4;  // +0x4, 4 fn
     u8 m_8;  // +0x8, 3 fn
     u8 unk_9[0x3];
-    u32 m_c;  // +0xc, 4 fn
-    u32 m_10;  // +0x10, 1 fn
+    u32 m_c;  // +0xc, 5 fn
+    u32 m_10;  // +0x10, 3 fn
     u32 m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 3 fn
-    u32 m_1c;  // +0x1c, 2 fn
-    u8 unk_20[0x4];
+    u32 m_1c;  // +0x1c, 3 fn
+    u32 m_20;  // +0x20, 1 fn
     Unk_main_vtable_005E0314_Poly *m_24;  // +0x24, 5 fn, slots called 0x4
     Unk_main_vtable_005E0314_Poly *m_28;  // +0x28, 4 fn, slots called 0x4
     Unk_main_vtable_005E0314_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x0,0x8,0xc,0x10

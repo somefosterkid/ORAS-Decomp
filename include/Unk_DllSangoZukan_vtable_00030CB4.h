@@ -21,9 +21,12 @@ struct Unk_DllSangoZukan_vtable_00030CB4 {
     virtual int vf12();
     virtual int vf13();
     virtual int vf14();
+    virtual void vf15();  // slot 15 (typeinfer: vtable of 17 slots in the binary)
+    virtual void vf16();  // slot 16 (typeinfer: vtable of 17 slots in the binary)
     u8 m_index;  // +4: steps through twelve values
     u8 unk_5[0x1B];
     void* m_object20;
+    u8 unk_24[0x94];  // typeinfer: highest offset the code touches
 };
 
 #endif

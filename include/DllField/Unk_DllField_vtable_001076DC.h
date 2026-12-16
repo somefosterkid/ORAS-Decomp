@@ -18,6 +18,7 @@ public:
     u16 m_1a;
     s32 m_1c;
     u16 m_20;
+    u8 unk_24[0x8];  // typeinfer: object size from the allocation sites
 };
 
 #endif

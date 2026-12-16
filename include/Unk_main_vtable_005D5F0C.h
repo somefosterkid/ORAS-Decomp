@@ -15,7 +15,10 @@ public:
     virtual void vf4();  // slot 4
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x2c];
+    u32 m_38;  // +0x38, 1 fn
+    u32 m_3c;  // +0x3c, 1 fn
 };
 
-// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent
 #endif

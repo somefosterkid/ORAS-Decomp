@@ -44,7 +44,9 @@ public:
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x4];
     void * m_4c;  // +0x4c, 1 fn
-    u8 unk_50[0xc];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // +0x5c, 3 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -60,7 +62,9 @@ public:
     Unk_DllRandomTrade_vtable_0000553C_Poly *m_78;  // +0x78, 3 fn, slots called 0x18
     u8 unk_7C[0x25];
     u8 m_a1;  // +0xa1, 1 fn
+    u8 unk_A2[0x13];
+    u8 m_b5;  // +0xb5, 1 fn
 };
 
-// 32-bit layout: at least 0xa2 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
 #endif

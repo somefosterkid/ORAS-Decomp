@@ -28,6 +28,7 @@ struct Unk_DllBattle_vtable_000E518C {
     u32 unk_4;
     Unk_DllBattle_Owned* m_child;
     void* m_buffer;
+    u8 unk_10[0x9f8];  // typeinfer: highest offset the code touches
 };
 
 // Unknown class; the relocated table has 73 slots, with destructors first.
@@ -139,6 +140,7 @@ struct Unk_DllBattle_vtable_000E5474 {
     u8 unk_196[6];
     void* m_allocation;
     Unk_DllBattle_Heap* m_heap;
+    u8 unk_1A4[0x864];  // typeinfer: highest offset the code touches
 };
 
 #endif

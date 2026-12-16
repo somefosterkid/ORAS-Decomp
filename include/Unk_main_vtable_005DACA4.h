@@ -23,7 +23,8 @@ public:
     virtual ~Unk_main_vtable_005DACA4();  // slots 0,1
     Unk_main_vtable_005DACA4_Poly *m_4;  // +0x4, 3 fn, slots called 0x4,0x8,0x20
     Unk_main_vtable_005DACA4_Poly *m_8;  // +0x8, 4 fn, slots called 0x4
-    u8 unk_C[0x8];
+    u32 m_c;  // +0xc, 2 fn
+    u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 2 fn
 };
 

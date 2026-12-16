@@ -13,6 +13,10 @@ public:
     virtual void vf3();  // slot 3, code.bin:00464998
     virtual s32 vf4();  // slot 4, code.bin:004648AC; the return type is a guess from its code
     virtual void vf5();  // slot 5, code.bin:0012137C
+    virtual void vf2_();  // slot 2 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf3_();  // slot 3 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf4_();  // slot 4 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf5_();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
 };
 
 #endif

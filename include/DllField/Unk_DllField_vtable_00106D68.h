@@ -26,6 +26,7 @@ public:
     virtual void vf14();
     u8 m_unk78[0x10];
     Unk_DllField_Releasable* m_owned;
+    u8 unk_8C[0x2a];  // typeinfer: highest offset the code touches
 };
 
 #endif

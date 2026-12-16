@@ -17,13 +17,13 @@ public:
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x4];
+    u32 m_c;  // +0xc, 1 fn
     void * m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 2 fn
     u8 m_18;  // +0x18, 4 fn
     u8 unk_19[0x3];
-    u32 m_1c;  // +0x1c, 2 fn
-    u32 m_20;  // +0x20, 2 fn
+    u32 m_1c;  // +0x1c, 3 fn
+    u32 m_20;  // +0x20, 3 fn
 };
 
 // 32-bit layout: at least 0x24 bytes (highest member seen); allocation sites disagree or are absent

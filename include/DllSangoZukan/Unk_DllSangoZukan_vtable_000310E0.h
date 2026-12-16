@@ -37,17 +37,17 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7 (parameters: lower bound from code)
     virtual void vf8();  // slot 8
-    f32 m_4;  // +0x4, 1 fn
-    f32 m_8;  // +0x8, 1 fn
-    f32 m_c;  // +0xc, 1 fn
-    f32 m_10;  // +0x10, 1 fn
-    f32 m_14;  // +0x14, 1 fn
-    f32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 3 fn
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_20;  // +0x20, 3 fn, slots called 0x34
-    u32 m_24;  // +0x24, 3 fn
+    u32 m_4;  // +0x4, 2 fn
+    u32 m_8;  // +0x8, 2 fn
+    u32 m_c;  // +0xc, 2 fn
+    u32 m_10;  // +0x10, 3 fn
+    u32 m_14;  // +0x14, 3 fn
+    u32 m_18;  // +0x18, 3 fn
+    u32 m_1c;  // +0x1c, 4 fn
+    Unk_DllSangoZukan_vtable_000310E0_Poly *m_20;  // +0x20, 4 fn, slots called 0x34
+    u32 m_24;  // +0x24, 4 fn
     u32 m_28;  // +0x28, 4 fn
-    u32 m_2c;  // +0x2c, 3 fn
+    u32 m_2c;  // +0x2c, 4 fn
     u8 m_30;  // +0x30, 3 fn
     u8 unk_31[0x3];
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_34;  // +0x34, 5 fn, slots called 0x4,0xc

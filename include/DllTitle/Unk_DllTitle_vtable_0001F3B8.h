@@ -11,6 +11,7 @@ public:
     virtual int Read(const u8 *buf, int size);
     virtual void vf4();
     virtual bool IsEqual(const Unk_DllTitle_vtable_0001F3B8 *o);
+    virtual void vf6(u32 a1);  // slot 6 (typeinfer: vtable of 7 slots in the binary)
 
     int WriteVarint(u8 *buf);
 

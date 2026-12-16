@@ -14,8 +14,34 @@ struct Unk_DllPokeListVtable_000129C4_Poly {
 class Unk_DllPokeListVtable_000129C4 {
 public:
     virtual ~Unk_DllPokeListVtable_000129C4();  // slots 0,1
-    u8 unk_4[0x64];
-    Unk_DllPokeListVtable_000129C4_Poly *m_68;  // +0x68, 2 fn, slots called 0x4
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
+    u32 m_18;  // +0x18, 1 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u8 m_24;  // +0x24, 1 fn
+    u8 unk_25[0x3];
+    u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 1 fn
+    u32 m_34;  // +0x34, 1 fn
+    u32 m_38;  // +0x38, 1 fn
+    u32 m_3c;  // +0x3c, 1 fn
+    u16 m_40;  // +0x40, 1 fn
+    u8 m_42;  // +0x42, 1 fn
+    u8 unk_43[0x9];
+    u16 m_4c;  // +0x4c, 1 fn
+    u16 m_4e;  // +0x4e, 1 fn
+    u32 m_50;  // +0x50, 1 fn
+    u16 m_54;  // +0x54, 1 fn
+    u8 unk_56[0x6];
+    f32 m_5c;  // +0x5c, 1 fn
+    u32 m_60;  // +0x60, 1 fn
+    f32 m_64;  // +0x64, 1 fn
+    Unk_DllPokeListVtable_000129C4_Poly *m_68;  // +0x68, 3 fn, slots called 0x4
 };
 
 // allocated with size 0x6c at 1 constructor call site(s) (32-bit layout)

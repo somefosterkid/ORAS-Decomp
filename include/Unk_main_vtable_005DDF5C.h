@@ -37,15 +37,17 @@ public:
     virtual void vf20(u32 a1);  // slot 20 (parameters: lower bound from code)
     virtual void vf21();  // slot 21
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x18];
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 1 fn
+    u8 unk_10[0x10];
     Unk_main_vtable_005DDF5C_Poly *m_20;  // +0x20, 4 fn, slots called 0x8
     void * m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 2 fn
     u8 unk_2C[0xc];
     void * m_38;  // +0x38, 1 fn
     u8 unk_3C[0x44];
-    u32 m_80;  // +0x80, 2 fn
-    u32 m_84;  // +0x84, 2 fn
+    u32 m_80;  // +0x80, 3 fn
+    u32 m_84;  // +0x84, 3 fn
     u32 m_88;  // +0x88, 3 fn
     Unk_main_vtable_005DDF5C_Poly *m_8c;  // +0x8c, 3 fn, slots called 0x4
     u8 unk_90[0x174];

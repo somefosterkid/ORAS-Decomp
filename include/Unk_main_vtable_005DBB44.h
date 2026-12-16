@@ -26,7 +26,9 @@ public:
     u8 m_9;  // +0x9, 2 fn
     u8 unk_A[0x2];
     f32 m_c;  // +0xc, 1 fn
-    u8 unk_10[0xc];
+    f32 m_10;  // +0x10, 1 fn
+    f32 m_14;  // +0x14, 1 fn
+    f32 m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 5 fn
 };
 

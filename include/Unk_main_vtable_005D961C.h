@@ -10,9 +10,11 @@ class Unk_main_vtable_005D961C {
 public:
     virtual ~Unk_main_vtable_005D961C();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x2];
-    u8 m_a;  // +0xa, 1 fn
-    u8 unk_B[0x15];
+    u32 m_8;  // +0x8, 2 fn
+    u32 m_c;  // +0xc, 2 fn
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
+    u8 unk_18[0x8];
     void * m_20;  // +0x20, 1 fn
     u8 unk_24[0x4];
     u8 m_28;  // +0x28, 1 fn

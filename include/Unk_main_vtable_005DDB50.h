@@ -9,9 +9,11 @@
 class Unk_main_vtable_005DDB50 {
 public:
     virtual ~Unk_main_vtable_005DDB50();  // slots 0,1
-    u8 unk_4[0x8];
-    void * m_c;  // +0xc, 2 fn
-    void * m_10;  // +0x10, 2 fn
+    u32 m_4;  // +0x4, 1 fn
+    u8 m_8;  // +0x8, 1 fn
+    u8 unk_9[0x3];
+    void * m_c;  // +0xc, 3 fn
+    void * m_10;  // +0x10, 3 fn
 };
 
 // 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent

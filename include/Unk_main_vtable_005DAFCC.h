@@ -30,7 +30,8 @@ public:
     u32 m_28;  // +0x28, 1 fn
     u8 unk_2C[0x84];
     u32 m_b0;  // +0xb0, 1 fn
-    u8 unk_B4[0x109c];
+    u32 m_b4;  // +0xb4, 1 fn
+    u8 unk_B8[0x1098];
     u16 m_1150;  // +0x1150, 4 fn
     u8 unk_1152[0xa];
     u16 m_115c;  // +0x115c, 1 fn
@@ -38,9 +39,13 @@ public:
     u8 m_115f;  // +0x115f, 1 fn
     u32 m_1160;  // +0x1160, 1 fn
     u32 m_1164;  // +0x1164, 1 fn
-    u8 unk_1168[0x8];
+    u32 m_1168;  // +0x1168, 1 fn
+    u32 m_116c;  // +0x116c, 1 fn
     u32 m_1170;  // +0x1170, 1 fn
-    u8 unk_1174[0x10];
+    u32 m_1174;  // +0x1174, 1 fn
+    u32 m_1178;  // +0x1178, 1 fn
+    u32 m_117c;  // +0x117c, 1 fn
+    u32 m_1180;  // +0x1180, 1 fn
     void * m_1184;  // +0x1184, 2 fn
     u8 unk_1188[0xe];
     u8 m_1196;  // +0x1196, 4 fn
@@ -73,7 +78,10 @@ public:
     u32 m_2a80;  // +0x2a80, 1 fn
     u32 m_2a84;  // +0x2a84, 1 fn
     u32 m_2a88;  // +0x2a88, 1 fn
+    u8 unk_2A8C[0xc];
+    u32 m_2a98;  // +0x2a98, 1 fn
+    u32 m_2a9c;  // +0x2a9c, 1 fn
 };
 
-// 32-bit layout: at least 0x2a8c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2aa0 bytes (highest member seen); allocation sites disagree or are absent
 #endif

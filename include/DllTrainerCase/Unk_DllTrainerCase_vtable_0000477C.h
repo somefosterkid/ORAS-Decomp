@@ -48,6 +48,7 @@ public:
     Unk_DllTrainerCase_vtable_0000477C_Poly *m_160;  // +0x160, 1 fn, slots called: 0x4
     u8 unk_164[0x28];
     Unk_DllTrainerCase_vtable_0000477C_Poly *m_18c;  // +0x18c, 1 fn, slots called: 0x4
+    u8 unk_190[0x88];  // typeinfer: object size from the allocation sites
 };
 
 // 32-bit build: the object is at least 0x190 bytes (highest member seen).

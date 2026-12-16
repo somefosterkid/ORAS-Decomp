@@ -8,6 +8,7 @@
 class Unk_DllSangoZukan_vtable_00030A48 {
 public:
     virtual ~Unk_DllSangoZukan_vtable_00030A48();
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 3 slots in the binary)
 
     u32 m_04[7];
     Unk_Deletable* m_20;

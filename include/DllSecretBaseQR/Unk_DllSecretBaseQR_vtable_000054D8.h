@@ -34,7 +34,10 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    u8 unk_4[0x28];
+    u8 unk_4[0x1c];
+    u32 m_20;  // +0x20, 2 fn
+    u32 m_24;  // +0x24, 2 fn
+    u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 1 fn
     u8 unk_30[0x10];
     Unk_DllSecretBaseQR_vtable_000054D8_Poly *m_40;  // +0x40, 6 fn, slots called 0x18

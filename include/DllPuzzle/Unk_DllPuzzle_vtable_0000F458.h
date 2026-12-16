@@ -21,7 +21,7 @@ public:
     u32 m_c;  // +0xc, 3 fn
     u8 unk_10[0x4];
     u32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x4];
+    u32 m_18;  // typeinfer: +0x18, 1 fn
     u32 m_1c;  // +0x1c, 2 fn
     u8 m_20;  // +0x20, 2 fn
     u8 unk_21[0x3];

@@ -21,7 +21,7 @@ public:
     u32 m_4;  // +0x4, 2 fn
     u8 unk_8[0x4];
     Unk_main_vtable_005DBCF0_Poly *m_c;  // +0xc, 2 fn, slots called 0xc
-    u8 unk_10[0x4];
+    u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 2 fn
 };
 

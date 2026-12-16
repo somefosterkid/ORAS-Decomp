@@ -10,6 +10,20 @@ class Unk_DllVSDemo_vtable_000033F4 {
 public:
     Unk_DllVSDemo_vtable_000033F4();
     virtual ~Unk_DllVSDemo_vtable_000033F4();
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf3();  // slot 3 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf4();  // slot 4 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf5();  // slot 5 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf9();  // slot 9 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf10();  // slot 10 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf11();  // slot 11 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf12();  // slot 12 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf13();  // slot 13 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf14();  // slot 14 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf15();  // slot 15 (typeinfer: vtable of 16 slots in the binary)
 
     // Fields seen in the module's slots (9 = build, 10 = release, 13 = setup); offsets are the game's,
     // names are guesses. vtable 0x33F4 has 16 slots, slots 0-6 are empty stubs.

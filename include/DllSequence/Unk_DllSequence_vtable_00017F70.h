@@ -22,7 +22,10 @@ public:
     virtual void vf11();  // slot 11
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 2 fn
+    u8 unk_10[0xc];
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
 };
 
-// 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x24 bytes (highest member seen); allocation sites disagree or are absent
 #endif

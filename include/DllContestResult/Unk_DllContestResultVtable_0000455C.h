@@ -130,9 +130,15 @@ struct Unk_DllContestResultVtable_0000455C {
     virtual void vf94();
     virtual void vf95();
     virtual int GetMode();
+    virtual void vf97(u32 a1, u32 a2, u32 a3);  // slot 97 (typeinfer: vtable of 102 slots in the binary)
+    virtual void vf98();  // slot 98 (typeinfer: vtable of 102 slots in the binary)
+    virtual void vf99();  // slot 99 (typeinfer: vtable of 102 slots in the binary)
+    virtual void vf100();  // slot 100 (typeinfer: vtable of 102 slots in the binary)
+    virtual void vf101();  // slot 101 (typeinfer: vtable of 102 slots in the binary)
     u8 unk_4[0xfc];
     Unk_DllContestResultActor* m_actors[21];
     Unk_DllContestResultActor* m_actors2[21];
     u8 unk_1a8[0x120];
     int m_count;
+    u8 unk_2CC[0xa30];  // typeinfer: highest offset the code touches
 };

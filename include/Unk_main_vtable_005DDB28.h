@@ -15,9 +15,9 @@ public:
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u32 m_4;  // +0x4, 3 fn
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 2 fn
+    u32 m_4;  // +0x4, 6 fn
+    u32 m_8;  // +0x8, 3 fn
+    u32 m_c;  // +0xc, 3 fn
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent

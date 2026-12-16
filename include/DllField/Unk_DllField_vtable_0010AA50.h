@@ -17,6 +17,9 @@ struct Unk_DllField_AA50Member08 {
 class Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010AA50();
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
 
     // the release as a member armcc inlines: written out in the destructor, the load of m_20
     // is hoisted above the vtable store (docs/g6/IDIOMS.md, destructors)
@@ -28,6 +31,7 @@ public:
     Unk_DllField_AA50Member08 m_08;
     u32 m_10[4];
     void *m_20;
+    u8 unk_24[0x204];  // typeinfer: highest offset the code touches
 };
 
 #endif

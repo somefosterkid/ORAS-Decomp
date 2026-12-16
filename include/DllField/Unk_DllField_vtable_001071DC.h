@@ -21,17 +21,19 @@ public:
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
-    u8 unk_4[0xc];
-    f32 m_10;  // +0x10, 3 fn
-    f32 m_14;  // +0x14, 1 fn
-    f32 m_18;  // +0x18, 3 fn
-    u8 unk_1C[0x4];
-    f32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0x4];
-    u32 m_28;  // +0x28, 1 fn
-    f32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x4];
-    u32 m_34;  // +0x34, 4 fn
+    u32 m_4;  // +0x4, 2 fn
+    u32 m_8;  // +0x8, 2 fn
+    f32 m_c;  // +0xc, 3 fn
+    f32 m_10;  // +0x10, 6 fn
+    f32 m_14;  // +0x14, 4 fn
+    f32 m_18;  // +0x18, 6 fn
+    f32 m_1c;  // +0x1c, 3 fn
+    u32 m_20;  // +0x20, 5 fn
+    u32 m_24;  // +0x24, 5 fn
+    u32 m_28;  // +0x28, 5 fn
+    u32 m_2c;  // +0x2c, 5 fn
+    u32 m_30;  // +0x30, 5 fn
+    u32 m_34;  // +0x34, 5 fn
 };
 
 // 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent

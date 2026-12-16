@@ -54,6 +54,7 @@ public:
     Unk_DllField_vtable_00107898_Poly *m_38;  // +0x38, 2 fn, slots called: 0x4
     Unk_DllField_vtable_00107898_Poly *m_3c;  // +0x3c, 2 fn, slots called: 0x4
     Unk_DllField_vtable_00107898_Poly *m_40;  // +0x40, 2 fn, slots called: 0x4,0x1c,0x60
+    u8 unk_44[0x70];  // typeinfer: object size from the allocation sites
 };
 
 // 32-bit build: the object is at least 0x44 bytes (highest member seen).

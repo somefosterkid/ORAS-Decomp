@@ -20,7 +20,9 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
-    u8 unk_4[0x5c];
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x54];
     u16 m_60;  // +0x60, 1 fn
     u8 unk_62[0x2];
     u32 m_64;  // +0x64, 1 fn

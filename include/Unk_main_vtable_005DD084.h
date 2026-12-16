@@ -22,6 +22,7 @@ public:
 
     u8 m_unk4[0x1c - 4];
     Unk_main_vtable_005DD084_Owned *m_owned;  // +0x1c
+    u8 unk_20[0x40];  // typeinfer: highest offset the code touches
 };
 
 #endif

@@ -32,7 +32,9 @@ public:
     u8 unk_14[0x18];
     u8 m_2c;  // typeinfer: +0x2c, 2 fn
     u8 m_2d;  // typeinfer: +0x2d, 4 fn
-    u8 unk_2E[0x2a];
+    u8 unk_2E[0x22];
+    u32 m_50;  // typeinfer: +0x50, 1 fn
+    u32 m_54;  // typeinfer: +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 2 fn
     u8 unk_60[0x5];

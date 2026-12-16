@@ -59,15 +59,15 @@ public:
     u8 m_6;  // +0x6, 7 fn
     u8 m_7;  // +0x7, 1 fn
     u32 m_8;  // +0x8, 3 fn
-    u32 m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 1 fn
-    u8 unk_14[0x4];
-    u32 m_18;  // +0x18, 1 fn
+    u32 m_c;  // +0xc, 3 fn
+    u32 m_10;  // +0x10, 3 fn
+    u32 m_14;  // +0x14, 3 fn
+    u32 m_18;  // +0x18, 2 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
     u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 3 fn
-    u32 m_28;  // +0x28, 3 fn
+    u32 m_24;  // +0x24, 4 fn
+    u32 m_28;  // +0x28, 4 fn
     void * m_2c;  // +0x2c, 3 fn
     u32 m_30;  // +0x30, 1 fn
     Unk_DllField_vtable_0010A7E0_Poly *m_34;  // +0x34, 3 fn, slots called 0xc,0x10

@@ -72,6 +72,7 @@ struct Unk_DllBattle_vtable_000E50C4 {
     u32 m_60;
     u8 unk_64[0x40];
     u32 m_a4;
+    u8 unk_A8[0x5];  // typeinfer: highest offset the code touches
 };
 
 #endif

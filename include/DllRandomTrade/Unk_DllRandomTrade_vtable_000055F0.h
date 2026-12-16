@@ -34,7 +34,7 @@ public:
     u32 m_75c;  // +0x75c, 2 fn
     u8 unk_760[0x4];
     u32 m_764;  // +0x764, 1 fn
-    u8 unk_768[0x4];
+    u32 m_768;  // +0x768, 1 fn
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_76c;  // +0x76c, 1 fn, slots called 0x4
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_770;  // +0x770, 1 fn, slots called 0x4
     u8 unk_774[0x18];

@@ -29,6 +29,7 @@ struct Unk_DllSequence_vtable_00018CCC {
     Unk_DllSequence_Pair m_34;
     u8 unk_3C[4];
     u8 m_40[4];
+    u8 unk_44[0x28];  // typeinfer: highest offset the code touches
 };
 
 void sub_0039924C(u32 a, Unk_DllSequence_Pair b, void* d);

@@ -37,8 +37,9 @@ public:
     u32 m_74;  // +0x74, 5 fn
     void * m_78;  // +0x78, 1 fn
     u32 m_7c;  // +0x7c, 2 fn
-    u32 m_80;  // +0x80, 1 fn
+    u32 m_80;  // +0x80, 2 fn
+    f32 m_84;  // +0x84, 1 fn
 };
 
-// 32-bit layout: at least 0x84 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x88 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -22,6 +22,13 @@ public:
     u32 m_14;  // typeinfer: +0x14, 1 fn
     void *field_18;  // +0x18, a guess: a pointer, from 4 functions
     u32 field_1C;  // +0x1c, a guess: from 1 function
+    u8 unk_20[0x8];
+    void * m_28;  // typeinfer: +0x28, 1 fn
+    u8 unk_2C[0x4];
+    u32 m_30;  // typeinfer: +0x30, 1 fn
+    u32 m_34;  // typeinfer: +0x34, 1 fn
+    u32 m_38;  // typeinfer: +0x38, 1 fn
+    u32 m_3c;  // typeinfer: +0x3c, 1 fn
 };
 
 #endif

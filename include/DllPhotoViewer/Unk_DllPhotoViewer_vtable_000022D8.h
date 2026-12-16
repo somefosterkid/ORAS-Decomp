@@ -33,7 +33,10 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
-    u8 unk_4[0x28];
+    u8 unk_4[0x1c];
+    u32 m_20;  // +0x20, 2 fn
+    u32 m_24;  // +0x24, 2 fn
+    u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 2 fn
     u8 unk_30[0x10];
     Unk_DllPhotoViewer_vtable_000022D8_Poly *m_40;  // +0x40, 4 fn, slots called 0x18

@@ -43,7 +43,9 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2a];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 4 fn
     u8 unk_60[0x5];
@@ -52,7 +54,8 @@ public:
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
-    u8 unk_78[0x8];
+    u32 m_78;  // +0x78, 1 fn
+    u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F52C_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
     u8 unk_88[0x4];
@@ -67,7 +70,9 @@ public:
     u8 unk_A8[0x4];
     u8 m_ac;  // +0xac, 2 fn
     u8 m_ad;  // +0xad, 1 fn
-    u8 unk_AE[0x646];
+    u8 unk_AE[0x7];
+    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_B6[0x63e];
     u8 m_6f4;  // +0x6f4, 1 fn
     u8 unk_6F5[0x1];
     u16 m_6f6;  // +0x6f6, 1 fn

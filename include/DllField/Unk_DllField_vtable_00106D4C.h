@@ -26,6 +26,7 @@ public:
     u8 m_unk2c[4];
     Unk_DllField_Owned8 m_30;
     Unk_DllField_Owned8 m_38;
+    u8 unk_40[0xa];  // typeinfer: highest offset the code touches
 };
 
 #endif

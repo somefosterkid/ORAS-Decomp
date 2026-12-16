@@ -1,5 +1,6 @@
 #ifndef DLLFIELDDEMO_UNK_DLLFIELDDEMO_VTABLE_0000318C_H
 #define DLLFIELDDEMO_UNK_DLLFIELDDEMO_VTABLE_0000318C_H
+#include "types.h"
 
 #include "DllFieldDemo/Unk_DllFieldDemo_vtable_000031B8.h"
 #include "Unk_main_vtable_005DD490.h"
@@ -18,6 +19,9 @@ struct Unk_DllFieldDemo_vtable_0000318C : Unk_DllFieldDemo_vtable_000031B8 {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     void* m_20;
     Unk_DllFieldDemo_Holder* m_24;
 };

@@ -11,6 +11,9 @@ struct Unk_main_vtable_005DFD94 : Unk_main_vtable_005DE6F4 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf5();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 8 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 8 slots in the binary)
+    u8 unk_2C[0xa];  // typeinfer: highest offset the code touches
 };
 
 #endif

@@ -23,7 +23,7 @@ public:
     void *m_58;  // +0x58, 1 fn
     void *m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
-    u8 unk_64[0x4];
+    u32 m_64;  // typeinfer: +0x64, 1 fn
     u8 m_68;  // +0x68, 1 fn
     u8 unk_69[0x7];
     u32 m_70;  // +0x70, 1 fn

@@ -12,6 +12,7 @@ struct Unk_DllField_vtable_00106A5C {
 
     u8 unk_4[0x4];
     void* m_8;   // +0x8 [ldr]
+    u8 unk_C[0x68];  // typeinfer: highest offset the code touches
 };
 
 #endif

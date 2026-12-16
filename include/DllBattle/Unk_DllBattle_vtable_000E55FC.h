@@ -121,21 +121,23 @@ public:
     virtual void vf45(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 45 (parameters: lower bound from code)
     virtual void vf46();  // slot 46
     virtual void vf47(u32 a1);  // slot 47 (parameters: lower bound from code)
-    u8 unk_4[0x8];
-    u32 m_c;  // +0xc, 2 fn
-    u8 unk_10[0x8];
-    u32 m_18;  // +0x18, 1 fn
-    f32 m_1c;  // +0x1c, 2 fn
-    f32 m_20;  // +0x20, 4 fn
-    u32 m_24;  // +0x24, 3 fn
-    f32 m_28;  // +0x28, 1 fn
-    f32 m_2c;  // +0x2c, 3 fn
+    u32 m_4;  // +0x4, 3 fn
+    u32 m_8;  // +0x8, 3 fn
+    u32 m_c;  // +0xc, 3 fn
+    u32 m_10;  // +0x10, 2 fn
+    u32 m_14;  // +0x14, 2 fn
+    u32 m_18;  // +0x18, 2 fn
+    u32 m_1c;  // +0x1c, 5 fn
+    u32 m_20;  // +0x20, 8 fn
+    u32 m_24;  // +0x24, 5 fn
+    u32 m_28;  // +0x28, 2 fn
+    u32 m_2c;  // +0x2c, 4 fn
     u32 m_30;  // +0x30, 2 fn
-    f32 m_34;  // +0x34, 4 fn
-    f32 m_38;  // +0x38, 4 fn
-    u32 m_3c;  // +0x3c, 5 fn
-    f32 m_40;  // +0x40, 2 fn
-    f32 m_44;  // +0x44, 2 fn
+    u32 m_34;  // +0x34, 7 fn
+    u32 m_38;  // +0x38, 7 fn
+    u32 m_3c;  // +0x3c, 7 fn
+    u32 m_40;  // +0x40, 3 fn
+    u32 m_44;  // +0x44, 3 fn
     u32 m_48;  // +0x48, 3 fn
     s8 m_4c;  // +0x4c, 22 fn
     s8 m_4d;  // +0x4d, 2 fn
@@ -152,14 +154,14 @@ public:
     u8 m_84;  // +0x84, 3 fn
     u8 unk_85[0x3];
     u32 m_88;  // +0x88, 4 fn
-    f32 m_8c;  // +0x8c, 3 fn
-    f32 m_90;  // +0x90, 3 fn
-    f32 m_94;  // +0x94, 3 fn
-    f32 m_98;  // +0x98, 3 fn
-    f32 m_9c;  // +0x9c, 3 fn
-    f32 m_a0;  // +0xa0, 3 fn
-    Unk_DllBattle_vtable_000E55FC_Poly *m_a4;  // +0xa4, 1 fn, slots called 0xf4
-    u32 m_a8;  // +0xa8, 1 fn
+    f32 m_8c;  // +0x8c, 4 fn
+    f32 m_90;  // +0x90, 4 fn
+    f32 m_94;  // +0x94, 4 fn
+    f32 m_98;  // +0x98, 4 fn
+    f32 m_9c;  // +0x9c, 4 fn
+    f32 m_a0;  // +0xa0, 4 fn
+    Unk_DllBattle_vtable_000E55FC_Poly *m_a4;  // +0xa4, 2 fn, slots called 0xf4
+    u32 m_a8;  // +0xa8, 2 fn
     u8 m_ac;  // +0xac, 3 fn
 };
 

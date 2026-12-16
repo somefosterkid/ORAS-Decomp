@@ -38,9 +38,7 @@ class Unk_main_vtable_005D82EC {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u8 m_4;  // +0x4, 1 fn
-    u8 m_5;  // +0x5, 1 fn
-    u8 unk_6[0x2];
+    u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 1 fn
     Unk_main_vtable_005D82EC_Poly *m_c;  // +0xc, 2 fn, slots called 0x60
     u32 m_10;  // +0x10, 2 fn

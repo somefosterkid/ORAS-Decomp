@@ -12,7 +12,9 @@ public:
     virtual ~Unk_main_vtable_005D6374();  // slots 0,1
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0xc];
+    u8 unk_C[0x4];
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
@@ -30,7 +32,9 @@ public:
     u8 m_104;  // +0x104, 1 fn
     u8 unk_105[0x3];
     u32 m_108;  // +0x108, 1 fn
-    u8 unk_10C[0xc];
+    u8 unk_10C[0x4];
+    u32 m_110;  // +0x110, 1 fn
+    u32 m_114;  // +0x114, 1 fn
     u16 m_118;  // +0x118, 1 fn
     u16 m_11a;  // +0x11a, 1 fn
     u8 unk_11C[0x1c];
@@ -60,7 +64,15 @@ public:
     u8 m_190;  // +0x190, 1 fn
     u8 unk_191[0x7];
     u32 m_198;  // +0x198, 1 fn
+    f32 m_19c;  // +0x19c, 1 fn
+    f32 m_1a0;  // +0x1a0, 1 fn
+    f32 m_1a4;  // +0x1a4, 1 fn
+    f32 m_1a8;  // +0x1a8, 1 fn
+    f32 m_1ac;  // +0x1ac, 1 fn
+    f32 m_1b0;  // +0x1b0, 1 fn
+    f32 m_1b4;  // +0x1b4, 1 fn
+    f32 m_1b8;  // +0x1b8, 1 fn
 };
 
-// 32-bit layout: at least 0x19c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x1bc bytes (highest member seen); allocation sites disagree or are absent
 #endif

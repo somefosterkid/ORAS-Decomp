@@ -13,6 +13,10 @@ public:
     virtual void vf5();
     virtual void vf6();
     Unk_main_vtable_005DBDAC();
+    u32 m_4;  // typeinfer: +0x4, 1 fn
+    u32 m_8;  // typeinfer: +0x8, 1 fn
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u32 m_10;  // typeinfer: +0x10, 1 fn
 };
 
 #endif

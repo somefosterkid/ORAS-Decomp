@@ -248,6 +248,7 @@ struct Unk_main_vtable_005DC5AC {
     virtual void vf3();
     virtual void vf4();
     u32 m_4;
+    u8 unk_8[0x203];  // typeinfer: highest offset the code touches
 };
 
 // 26 slots; m_18 = -1
@@ -322,6 +323,18 @@ UNK_LAYOUT_CTOR3(Unk_main_vtable_005D9D28);
 
 struct Unk_DllUSAreaTenji_vtable_0000108C {
     virtual ~Unk_DllUSAreaTenji_vtable_0000108C();
+    virtual void vf2_();  // slot 2 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf3_();  // slot 3 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf4_();  // slot 4 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf5_();  // slot 5 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf6_();  // slot 6 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf7_();  // slot 7 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf8_();  // slot 8 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf9_();  // slot 9 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf10_();  // slot 10 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf11_(u32 a1);  // slot 11 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf12_();  // slot 12 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf13_();  // slot 13 (typeinfer: vtable of 14 slots in the binary)
     Unk_DllUSAreaTenji_vtable_0000108C(u32 a);
     u32 m_4;
     u32 m_8;

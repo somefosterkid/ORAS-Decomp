@@ -15,12 +15,11 @@ public:
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 1 fn
-    u16 m_8;  // +0x8, 1 fn
-    u16 m_a;  // +0xa, 1 fn
-    u16 m_c;  // +0xc, 1 fn
-    u16 m_e;  // +0xe, 1 fn
-    u8 unk_10[0xac];
+    u32 m_4;  // +0x4, 2 fn
+    u32 m_8;  // +0x8, 2 fn
+    u32 m_c;  // +0xc, 2 fn
+    u32 m_10;  // +0x10, 2 fn
+    u8 unk_14[0xa8];
     u16 m_bc;  // +0xbc, 1 fn
 };
 

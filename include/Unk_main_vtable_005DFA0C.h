@@ -14,9 +14,9 @@ struct Unk_main_vtable_005DFA0C_Poly {
 class Unk_main_vtable_005DFA0C {
 public:
     virtual ~Unk_main_vtable_005DFA0C();  // slots 0,1
-    Unk_main_vtable_005DFA0C_Poly *m_4;  // +0x4, 2 fn, slots called 0x4
-    void * m_8;  // +0x8, 2 fn
-    u8 unk_C[0x4];
+    Unk_main_vtable_005DFA0C_Poly *m_4;  // +0x4, 3 fn, slots called 0x4
+    void * m_8;  // +0x8, 3 fn
+    u32 m_c;  // +0xc, 1 fn
 };
 
 // allocated with size 0x10 at 10 constructor call site(s) (32-bit layout)

@@ -47,7 +47,9 @@ public:
     u8 unk_14[0x18];
     u8 m_2c;  // typeinfer: +0x2c, 2 fn
     u8 m_2d;  // typeinfer: +0x2d, 4 fn
-    u8 unk_2E[0x2a];
+    u8 unk_2E[0x22];
+    u32 m_50;  // typeinfer: +0x50, 1 fn
+    u32 m_54;  // typeinfer: +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 3 fn
     u8 unk_60[0x5];
@@ -60,6 +62,8 @@ public:
     u8 m_7c;  // +0x7c, 3 fn
     u8 unk_7D[0x3];
     Unk_DllPssMainMenu_vtable_00003414_Poly *m_80;  // +0x80, 1 fn, slots called: 0x0,0x4,0x8,0xc,0x10,0x14,0x18,0x1c,0x20,0x28,0x2c,0x30
+    u8 unk_84[0x31];
+    u8 m_b5;  // typeinfer: +0xb5, 1 fn
 };
 
 // 32-bit build: the object is at least 0x84 bytes (highest member seen).

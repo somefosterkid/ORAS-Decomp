@@ -58,14 +58,19 @@ public:
     u32 m_ac;  // +0xac, 1 fn
     u32 m_b0;  // +0xb0, 1 fn
     u32 m_b4;  // +0xb4, 1 fn
-    u8 unk_B8[0x10];
+    u32 m_b8;  // +0xb8, 1 fn
+    u32 m_bc;  // +0xbc, 1 fn
+    f32 m_c0;  // +0xc0, 1 fn
+    f32 m_c4;  // +0xc4, 1 fn
     f32 m_c8;  // +0xc8, 1 fn
     u32 m_cc;  // +0xcc, 1 fn
     u8 m_d0;  // +0xd0, 1 fn
     u8 unk_D1[0x3];
     u32 m_d4;  // +0xd4, 1 fn
     f32 m_d8;  // +0xd8, 1 fn
-    u8 unk_DC[0xc];
+    f32 m_dc;  // +0xdc, 1 fn
+    f32 m_e0;  // +0xe0, 1 fn
+    f32 m_e4;  // +0xe4, 1 fn
     u32 m_e8;  // +0xe8, 2 fn
 };
 

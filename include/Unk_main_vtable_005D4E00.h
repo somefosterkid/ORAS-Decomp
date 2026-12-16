@@ -10,8 +10,15 @@ class Unk_main_vtable_005D4E00 {
 public:
     virtual ~Unk_main_vtable_005D4E00();  // slots 0,1
     u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 3 fn
+    u32 m_8;  // +0x8, 4 fn
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
+    u32 m_18;  // +0x18, 1 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
 };
 
-// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent
 #endif

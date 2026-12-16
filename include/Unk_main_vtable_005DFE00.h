@@ -17,6 +17,12 @@ extern Unk_main_vtable_005DFE00_Global data_00617970;
 class Unk_main_vtable_005DFE00 {
 public:
     virtual ~Unk_main_vtable_005DFE00();
+    u8 unk_4[0x418];
+    u32 m_41c;  // typeinfer: +0x41c, 1 fn
+    u32 m_420;  // typeinfer: +0x420, 1 fn
+    u8 unk_424[0x4];
+    u32 m_428;  // typeinfer: +0x428, 1 fn
+    u8 unk_42C[0x3c];
 };
 
 #endif

@@ -11,6 +11,7 @@ public:
 
     u8 m_unk_04[0x18];
     Unk_Deletable* m_owned1C;
+    u8 unk_20[0xc];  // typeinfer: highest offset the code touches
 };
 
 #endif

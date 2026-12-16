@@ -51,6 +51,7 @@ struct Unk_DllUSShrine_vtable_00001074 {
     virtual u32 vf10();
     virtual u32 vf11();
     virtual u32 vf12();
+    virtual void vf13();  // slot 13 (typeinfer: vtable of 14 slots in the binary)
     ShrineParam* m_param4;
     ShrineParam* m_param;
     ShrineOwned* m_C;

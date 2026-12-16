@@ -17,7 +17,8 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual ~Unk_main_vtable_005DF63C();  // slots 8,9
-    u8 unk_4[0x8];
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
     u8 m_10;  // +0x10, 1 fn
     u8 m_11;  // +0x11, 1 fn
@@ -25,7 +26,9 @@ public:
     u8 m_2c;  // +0x2c, 1 fn
     u8 unk_2D[0x3];
     u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0xc];
+    u8 unk_34[0x4];
+    u32 m_38;  // +0x38, 2 fn
+    u32 m_3c;  // +0x3c, 2 fn
     u32 m_40;  // +0x40, 1 fn
     u8 unk_44[0x8];
     u32 m_4c;  // +0x4c, 1 fn

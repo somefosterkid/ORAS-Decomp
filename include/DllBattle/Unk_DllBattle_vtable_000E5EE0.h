@@ -26,8 +26,8 @@ public:
     u8 m_24;  // +0x24, 2 fn
     u8 unk_25[0xab];
     Unk_DllBattle_vtable_000E5EE0_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
-    u8 m_d4;  // +0xd4, 2 fn
-    u8 unk_D5[0x7];
+    u32 m_d4;  // +0xd4, 2 fn
+    u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 2 fn
     u8 m_e0;  // +0xe0, 2 fn
     u8 unk_E1[0x3];

@@ -52,15 +52,17 @@ public:
     virtual void vf31();  // slot 31
     virtual void vf32();  // slot 32
     virtual void vf33(u32 a1);  // slot 33 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 3 fn
-    Unk_main_vtable_005D51A8_Poly *m_8;  // +0x8, 3 fn, slots called 0x18
+    u32 m_4;  // +0x4, 10 fn
+    Unk_main_vtable_005D51A8_Poly *m_8;  // +0x8, 9 fn, slots called 0x18
     void * m_c;  // +0xc, 3 fn
     u8 m_10;  // +0x10, 3 fn
     u8 unk_11[0x53];
     void * m_64;  // +0x64, 5 fn
     u8 unk_68[0x18];
     void * m_80;  // +0x80, 1 fn
-    u8 unk_84[0xc];
+    u8 unk_84[0x4];
+    u32 m_88;  // +0x88, 1 fn
+    u32 m_8c;  // +0x8c, 1 fn
     u8 m_90;  // +0x90, 1 fn
     u8 unk_91[0x7];
     u16 m_98;  // +0x98, 1 fn
@@ -69,9 +71,9 @@ public:
     u8 unk_C0[0x18];
     void * m_d8;  // +0xd8, 2 fn
     u8 unk_DC[0x8];
-    void * m_e4;  // +0xe4, 2 fn
-    u32 m_e8;  // +0xe8, 2 fn
-    u8 unk_EC[0x4];
+    void * m_e4;  // +0xe4, 3 fn
+    u32 m_e8;  // +0xe8, 3 fn
+    u32 m_ec;  // +0xec, 1 fn
     Unk_main_vtable_005D51A8_Poly *m_f0;  // +0xf0, 1 fn, slots called 0xc,0x10,0x14
     u8 m_f4;  // +0xf4, 1 fn
     u8 unk_F5[0x3];

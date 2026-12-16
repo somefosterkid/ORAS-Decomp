@@ -40,7 +40,9 @@ public:
     u8 unk_14[0x18];
     u8 m_2c;  // typeinfer: +0x2c, 2 fn
     u8 m_2d;  // typeinfer: +0x2d, 4 fn
-    u8 unk_2E[0x2a];
+    u8 unk_2E[0x22];
+    u32 m_50;  // typeinfer: +0x50, 1 fn
+    u32 m_54;  // typeinfer: +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 4 fn
     u8 unk_60[0x5];
@@ -52,7 +54,9 @@ public:
     void *m_78;  // +0x78, 2 fn
     u8 unk_7C[0x4];
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_80;  // +0x80, 4 fn, slots called: 0x4
-    u8 unk_84[0x1f8];
+    u8 unk_84[0x31];
+    u8 m_b5;  // typeinfer: +0xb5, 1 fn
+    u8 unk_B6[0x1c6];
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_27c;  // +0x27c, 3 fn, slots called: 0x4,0x10
     u8 m_280;  // +0x280, 2 fn
     u8 unk_281[0x3];

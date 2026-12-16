@@ -10,7 +10,8 @@ class Unk_main_vtable_005DA698 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
+    u32 m_4;  // +0x4, 2 fn
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent
 #endif
