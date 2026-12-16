@@ -30,7 +30,8 @@ struct Unk_DllBattle_Ent55E04 {
 
 struct Unk_DllBattle_Ent55F54 {
     u8 m_00;
-    u8 pad_01[7];
+    u8 pad_01[3];
+    s32 m_04;
     s32 m_08;
     s32 m_0c;
     s32 m_10;
@@ -38,7 +39,7 @@ struct Unk_DllBattle_Ent55F54 {
 };
 
 struct Unk_DllBattle_Team55F54 {
-    u8 pad_00;
+    u8 m_00;
     u8 m_01[7];
     Unk_DllBattle_Ent55F54 m_08[10];
     u8 pad_f8[0x30];
