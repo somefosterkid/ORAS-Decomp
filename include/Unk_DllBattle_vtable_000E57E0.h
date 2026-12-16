@@ -17,7 +17,7 @@ struct Unk_DllBattle_Ctx2 {
     u32 m_14;  // +0x14: width from 6 function(s)
     u8 m_18;  // +0x18: width from 1 function(s)
     u8 unk_19[0x3];
-    u32 m_1c;
+    void* m_1c;
 };
 struct Unk_DllBattle_CtxRec {
     void* m_0;  // +0x0: width from 35 function(s)
@@ -528,7 +528,7 @@ public:
     virtual void vf12();  // slot 12, DllBattle:0003A200
     virtual void vf13();  // slot 13, DllBattle:0004860C
     virtual void vf14();  // slot 14, DllBattle:0003A448
-    virtual u32 vf15();  // slot 15, DllBattle:00038DFC
+    virtual void* vf15();  // slot 15, DllBattle:00038DFC
     virtual void vf16();  // slot 16, DllBattle:000D2C38
     virtual void vf17();  // slot 17, DllBattle:0005B8B0
     virtual void vf18();  // slot 18, DllBattle:000D2E1C

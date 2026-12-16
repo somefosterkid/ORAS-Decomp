@@ -11,7 +11,7 @@ u32 Unk_DllBattle_vtable_000E57E0::vf66() {
 }
 
 //! DllBattle:0x00038DFC _ZN29Unk_DllBattle_vtable_000E57E04vf15Ev
-u32 Unk_DllBattle_vtable_000E57E0::vf15() {
+void* Unk_DllBattle_vtable_000E57E0::vf15() {
     Unk_DllBattle_Ctx2 *c = field_C ? field_C->m_38 : sub_0014E380();
     return c->m_1c;
 }
