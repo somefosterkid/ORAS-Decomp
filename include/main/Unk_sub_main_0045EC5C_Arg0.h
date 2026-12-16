@@ -10,13 +10,13 @@ struct Unk_sub_main_0045EC5C_Arg0 {
     u8 pad_5[91];
     u32 m_60;
     u8 pad_64[96];
-    u32 m_C4;
+    u32 m_c4;
     u8 pad_C8[232];
-    u32 m_1B0;
+    u32 m_1b0;
     u8 pad_1B4[232];
-    u32 m_29C;
+    u32 m_29c;
     u8 pad_2A0[88];
-    u32 m_2F8;
+    u32 m_2f8;
 };
 
 #endif
