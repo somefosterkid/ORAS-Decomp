@@ -13397,6 +13397,7 @@ DllField:0x00012B00,f_DllField_00012B00,src/DllField/unsorted/f_DllField_00012B0
 DllField:0x00012B20,f_DllField_00012B20,src/DllField/unsorted/f_DllField_00012B20.cpp,9de4df91b3b1843a
 DllField:0x00012BBC,Unk_DllField_derived_00012BBCD0Ev,src/DllField/unsorted/Unk_DllField_derived.cpp,45f775e884c4b52a
 DllField:0x00012BF4,Unk_DllField_derived_00012BBCD2Ev,src/DllField/unsorted/Unk_DllField_derived.cpp,6147452a8f44487b
+DllField:0x00012C28,FieldViewTask::Start,src/DllField/FieldViewTaskStart.cpp,d9ebb57f1626d49e
 DllField:0x00012E7C,f_DllField_00012E7C,src/DllField/generated/tiny_000.cpp,54cb9b7ff597fa4d
 DllField:0x00012EB4,f_DllField_00012EB4,src/DllField/unsorted/f_DllField_00012EB4.cpp,01e4108f871aae3c
 DllField:0x00012F20,f_DllField_00012F20,src/DllField/generated/tiny_000.cpp,e47916cb2c3b448c
