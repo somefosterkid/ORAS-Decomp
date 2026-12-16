@@ -5530,6 +5530,7 @@ where,symbol,source,key
 0x00417D90,sub_main_00417D90,src/main/autoport/main_00417A24.cpp,67ffd24dc85d01f5
 0x00417E34,Unk_main_vtable_005DF8A0D0Ev,src/main/unsorted/Unk_main_vtable_005DF8A0.cpp,a233e99c7653b3e7
 0x00417E90,Unk_main_vtable_005DF8A0D1Ev,src/main/unsorted/Unk_main_vtable_005DF8A0.cpp,96b1bf0421ae8fe1
+0x00417EE8,sub_main_00417EE8,src/main/unsorted/sub_00417EE8.cpp,51c731d355a5e506
 0x004190B4,Unk_main_vtable_005DF8C0D0Ev,src/main/unsorted/Unk_main_vtable_005DF8C0.cpp,293e586e2970562a
 0x004190F8,Unk_main_vtable_005DF8C0D1Ev,src/main/unsorted/Unk_main_vtable_005DF8C0.cpp,acd27baa91bf2551
 0x00419138,sub_00419138,src/main/generated/tiny_003.cpp,6f1c0c1f7c0fb38a
