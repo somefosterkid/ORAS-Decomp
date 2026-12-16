@@ -1,5 +1,7 @@
 //! DllBattle:0x000BE21C sub_DllBattle_000BE21C
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0006D88C.h"
+#include "DllBattle/sub_DllBattle_00058C4C.h"
 #include "DllBattle/sub_DllBattle_000511D8.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -83,8 +85,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllBattle_00051210(...);
-extern "C" u8 *sub_DllBattle_00058C4C(...);
-extern "C" s32 sub_DllBattle_0006D88C(...);
 extern "C" u8 *sub_DllBattle_0006FCC0(...);
 
 
@@ -92,12 +92,12 @@ extern "C" u8 *sub_DllBattle_0006FCC0(...);
 
 
 
-extern "C" void sub_DllBattle_000BE21C(s32 arg0, s32 arg1, s8 arg2) {
+extern "C" void sub_DllBattle_000BE21C(s32 arg0, u8 *arg1, s8 arg2) {
     s8 var_r6;
     u8 *temp_r0;
     u8 *temp_r0_2;
 
-    temp_r0 = sub_DllBattle_00058C4C(arg1, arg2);
+    temp_r0 = (u8 *)(sub_DllBattle_00058C4C(arg1, arg2));
     if ((M2C_FIELD(temp_r0, u16 *, 0xC) == 0x288) && (sub_DllBattle_00071668(3) == arg2)) {
         if (M2C_FIELD(temp_r0, u8 *, 0x153) != 0) {
             var_r6 = 0;

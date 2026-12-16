@@ -1,5 +1,8 @@
 //! DllBattle:0x000C915C sub_DllBattle_000C915C
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0006D88C.h"
+#include "DllBattle/sub_DllBattle_00058C4C.h"
+#include "DllBattle/sub_DllBattle_0004FD94.h"
 #include "proto/sub_DllBattle_0004F314.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/Unk_sub_DllBattle_000C915C_temp_r0.h"
@@ -8,10 +11,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattle_0004FD94(...);
 extern "C" s32 sub_DllBattle_00050884(...);
-extern "C" s32 sub_DllBattle_00058C4C(...);
-extern "C" s32 sub_DllBattle_0006D88C(...);
 extern "C" u8 *sub_DllBattle_0006FCC0(...);
 extern "C" s32 sub_DllBattle_0007399C(...);
 
@@ -22,7 +22,7 @@ extern "C" s32 sub_DllBattle_0007399C(...);
 
 
 
-extern "C" void sub_DllBattle_000C915C(s32 arg0, s32 arg1, s8 arg2) {
+extern "C" void sub_DllBattle_000C915C(s32 arg0, u8 *arg1, s8 arg2) {
     Unk_sub_DllBattle_000C915C_temp_r0 *temp_r0;
 
     if (sub_DllBattle_00071668(2) == arg2) {
