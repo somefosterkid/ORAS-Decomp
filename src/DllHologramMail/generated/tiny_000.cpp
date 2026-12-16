@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllHologramMail/Unk_f_DllHologramMail_0000B88C_Arg0.h"
+#include "DllHologramMail/Unk_f_DllHologramMail_0000B89C_Arg0.h"
+#include "DllHologramMail/Unk_f_DllHologramMail_0000B8DC_Arg0.h"
 #include "DllHologramMail/Unk_f_DllHologramMail_00009600_Arg0.h"
 #include "DllHologramMail/Unk_f_DllHologramMail_0000A010_Arg0.h"
 #include "DllHologramMail/Unk_f_DllHologramMail_0000A118_Arg0.h"
@@ -307,15 +310,15 @@ u32 f_DllHologramMail_0000B870(u8 *a0)
 }
 
 //! DllHologramMail:0x0000B88C f_DllHologramMail_0000B88C
-void f_DllHologramMail_0000B88C(u8 *a0)
+void f_DllHologramMail_0000B88C(Unk_f_DllHologramMail_0000B88C_Arg0 *a0)
 {
-    *(u8 *)((a0 + 32768) + 836) = (u8)0xF;
+    a0->m_8344 = (u8)0xF;
 }
 
 //! DllHologramMail:0x0000B89C f_DllHologramMail_0000B89C
-void f_DllHologramMail_0000B89C(u8 *a0)
+void f_DllHologramMail_0000B89C(Unk_f_DllHologramMail_0000B89C_Arg0 *a0)
 {
-    *(u8 *)((a0 + 32768) + 836) = (u8)4;
+    a0->m_8344 = (u8)4;
 }
 
 //! DllHologramMail:0x0000B8AC f_DllHologramMail_0000B8AC
@@ -329,10 +332,10 @@ void f_DllHologramMail_0000B8D8()
 }
 
 //! DllHologramMail:0x0000B8DC f_DllHologramMail_0000B8DC
-void f_DllHologramMail_0000B8DC(u8 *a0)
+void f_DllHologramMail_0000B8DC(Unk_f_DllHologramMail_0000B8DC_Arg0 *a0)
 {
-    if (*(u8 *)((a0 + 32768) + 788) == 7) {
-        *(u8 *)((a0 + 32768) + 788) = (u8)8;
+    if (a0->m_8314 == 7) {
+        a0->m_8314 = (u8)8;
     }
 }
 

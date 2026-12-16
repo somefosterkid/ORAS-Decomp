@@ -1,6 +1,11 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "main/Unk_sub_0045BB38_Arg0.h"
+#include "main/Unk_sub_0046142C_Arg0.h"
+#include "main/Unk_sub_004625C4_Arg0.h"
+#include "main/Unk_sub_0046FCEC_Arg0.h"
+#include "main/Unk_sub_00470EC0_Arg0.h"
 #include "main/Unk_sub_00463F54_Arg0.h"
 #include "main/Unk_sub_003FBB70_Arg1.h"
 #include "main/Unk_sub_0043471C_Arg0.h"
@@ -1130,10 +1135,10 @@ u8 *sub_0045BA84(u8 *a0)
 }
 
 //! 0x0045BB38 sub_0045BB38
-void sub_0045BB38(u8 *a0)
+void sub_0045BB38(Unk_sub_0045BB38_Arg0 *a0)
 {
-    if (*(u8 *)(a0 + 1479) < 0xFF) {
-        *(u8 *)((a0 + 1280) + 199) = (u8)(*(u8 *)(a0 + 1479) + 1);
+    if (a0->m_5C7 < 0xFF) {
+        a0->m_5C7 = (u8)(a0->m_5C7 + 1);
     }
 }
 
@@ -1811,9 +1816,9 @@ u32 sub_004613E4(u8 *a0)
 }
 
 //! 0x0046142C sub_0046142C
-void sub_0046142C(u8 *a0)
+void sub_0046142C(Unk_sub_0046142C_Arg0 *a0)
 {
-    *(u8 *)((a0 + 20480) + 516) = (u8)0;
+    a0->m_5204 = (u8)0;
 }
 
 //! 0x00461538 sub_00461538
@@ -1885,9 +1890,9 @@ u32 sub_004625B0(u32 a0, u32 a1, u8 a2)
 }
 
 //! 0x004625C4 sub_004625C4
-void sub_004625C4(u8 *a0, u32 a1)
+void sub_004625C4(Unk_sub_004625C4_Arg0 *a0, u32 a1)
 {
-    *(u8 *)((a0 + 1024) + 65) = (u8)(*(u8 *)(a0 + 1089) | (a1 & 0x7F));
+    a0->m_441 = (u8)(a0->m_441 | (a1 & 0x7F));
 }
 
 //! 0x004625E0 sub_004625E0
@@ -2993,36 +2998,36 @@ u32 sub_0046EF94(u32 a0)
 }
 
 //! 0x0046FCEC sub_0046FCEC
-u8 *sub_0046FCEC(u8 *a0, u32 a1)
+u8 *sub_0046FCEC(Unk_sub_0046FCEC_Arg0 *a0, u32 a1)
 {
-    if (*(u8 *)(a0 + 833) == 0) {
-        return a0;
+    if (a0->m_341 == 0) {
+        return (u8 *)a0;
     }
-    return sub_003C1220(*(u32 *)(a0 + 32), a1, *(u8 *)(a0 + 833));
+    return sub_003C1220(a0->m_20, a1, a0->m_341);
 }
 
 //! 0x00470EC0 sub_00470EC0
-void sub_00470EC0(u8 *a0)
+void sub_00470EC0(Unk_sub_00470EC0_Arg0 *a0)
 {
-    *(u32 *)a0 = 0;
-    *(u8 *)(a0 + 4) = (u8)1;
-    *(u32 *)(a0 + 8) = 0xFFFFFFFF;
-    *(u8 *)(a0 + 12) = (u8)0;
-    *(u8 *)(a0 + 13) = (u8)0;
-    *(u8 *)(a0 + 14) = (u8)0;
-    *(u8 *)(a0 + 15) = (u8)1;
-    *(u8 *)(a0 + 16) = (u8)0;
-    *(u8 *)(a0 + 17) = (u8)1;
-    *(u32 *)(a0 + 20) = 0;
-    *(u32 *)(a0 + 24) = 0;
-    *(u32 *)(a0 + 28) = 0;
-    *(u32 *)((a0 + 28) + 4) = 0xFFFFFFFF;
-    *(u8 *)(a0 + 36) = (u8)0;
-    *(u32 *)(a0 + 40) = 0;
-    *(u8 *)(a0 + 44) = (u8)0;
-    *(u32 *)(a0 + 48) = 0;
-    *(u32 *)((a0 + 48) + 4) = 1;
-    *(u8 *)(a0 + 56) = (u8)0;
+    a0->m_0 = 0;
+    a0->m_4 = (u8)1;
+    a0->m_8 = 0xFFFFFFFF;
+    a0->m_C = (u8)0;
+    a0->m_D = (u8)0;
+    a0->m_E = (u8)0;
+    a0->m_F = (u8)1;
+    a0->m_10 = (u8)0;
+    a0->m_11 = (u8)1;
+    a0->m_14 = 0;
+    a0->m_18 = 0;
+    a0->m_1C = 0;
+    a0->m_20 = 0xFFFFFFFF;
+    a0->m_24 = (u8)0;
+    a0->m_28 = 0;
+    a0->m_2C = (u8)0;
+    a0->m_30 = 0;
+    a0->m_34 = 1;
+    a0->m_38 = (u8)0;
 }
 
 //! 0x00471848 sub_00471848

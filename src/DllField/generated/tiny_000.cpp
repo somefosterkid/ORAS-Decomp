@@ -1,6 +1,9 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllField/Unk_f_DllField_00038B1C_Arg0.h"
+#include "DllField/Unk_f_DllField_0003B694_Arg0.h"
+#include "DllField/Unk_f_DllField_000401E8_Arg0.h"
 #include "DllField/Unk_f_DllField_000397E4_Arg0.h"
 #include "DllField/Unk_f_DllField_00045558_Arg0.h"
 #include "DllField/Unk_f_DllField_0004557C_Arg0.h"
@@ -1120,12 +1123,12 @@ void f_DllField_00038680()
 }
 
 //! DllField:0x00038B1C f_DllField_00038B1C
-u8 *f_DllField_00038B1C(u8 *a0)
+u8 *f_DllField_00038B1C(Unk_f_DllField_00038B1C_Arg0 *a0)
 {
-    if (*(u8 *)(a0 + 472) == 0) {
-        return a0;
+    if (a0->m_1D8 == 0) {
+        return (u8 *)a0;
     }
-    return f_DllField_00001E90(a0, *(u8 *)(a0 + 472));
+    return f_DllField_00001E90((u8 *)a0, a0->m_1D8);
 }
 
 //! DllField:0x000397E4 f_DllField_000397E4
@@ -1485,12 +1488,12 @@ void f_DllField_0003B32C()
 }
 
 //! DllField:0x0003B694 f_DllField_0003B694
-u8 *f_DllField_0003B694(u8 *a0)
+u8 *f_DllField_0003B694(Unk_f_DllField_0003B694_Arg0 *a0)
 {
-    if (*(u8 *)(a0 + 460) == 0) {
-        return a0;
+    if (a0->m_1CC == 0) {
+        return (u8 *)a0;
     }
-    return f_DllField_00001E98(a0, *(u8 *)(a0 + 460));
+    return f_DllField_00001E98((u8 *)a0, a0->m_1CC);
 }
 
 //! DllField:0x0003B7A8 f_DllField_0003B7A8
@@ -1533,12 +1536,12 @@ void f_DllField_0003C1E0()
 }
 
 //! DllField:0x000401E8 f_DllField_000401E8
-u32 f_DllField_000401E8(u8 *a0)
+u32 f_DllField_000401E8(Unk_f_DllField_000401E8_Arg0 *a0)
 {
-    if (*(u16 *)(a0 + 8) >= 0x104) {
-        return *(u16 *)(a0 + 8);
+    if (a0->m_8 >= 0x104) {
+        return a0->m_8;
     }
-    u32 v0 = ((u32 (*)(u32, u8 *))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)((u8 *)data_DllField_00000310 + (*(u16 *)(a0 + 8) << 2)))) + 12)))(*(u32 *)((u8 *)((u8 *)data_DllField_00000310 + (*(u16 *)(a0 + 8) << 2))), a0);
+    u32 v0 = ((u32 (*)(u32, u8 *))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)((u8 *)data_DllField_00000310 + (a0->m_8 << 2)))) + 12)))(*(u32 *)((u8 *)((u8 *)data_DllField_00000310 + (a0->m_8 << 2))), (u8 *)a0);
     return v0;
 }
 
