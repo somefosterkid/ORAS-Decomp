@@ -7938,6 +7938,9 @@ where,symbol,source,key
 0x0054AC64,Unk_main_vtable_005DC49CD0Ev,src/main/unsorted/Structors.cpp,ab7185d6e6500c23
 0x0054AC74,Unk_main_vtable_005DC49CD2Ev,src/main/unsorted/Structors.cpp,4e061d353d936fea
 0x0054B2D0,f_Dequant_0054B2D0,src/main/nodering/Dequant54B.cpp,02408adb6837747c
+0x0054B304,f_Dequant_0054B304,src/main/nodering/O2/Dequant54B.cpp,7e747b0551384947
+0x0054B3DC,f_Dequant_0054B3DC,src/main/nodering/O2/Dequant54B.cpp,6f8794c09eb9fd00
+0x0054B40C,f_Dequant_0054B40C,src/main/nodering/O2/Dequant54B.cpp,6eb13fcf78f492a4
 0x0054D1F4,sub_0054D1F4,src/main/generated/tiny_006.cpp,d091de08115d2bee
 0x0054D1F8,sub_0054D1F8,src/main/generated/tiny_006.cpp,e69a79a926796872
 0x0054D4A4,sub_0054D4A4,src/main/generated/tiny_006.cpp,521a259756130902
