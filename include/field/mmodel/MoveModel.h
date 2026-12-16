@@ -45,9 +45,26 @@ public:
     u8 sub_90[0x2C];             // +0x90..+0xBB (used in 0x003F1C54)
     u8 sub_bc[0x2C];             // +0xBC..+0xE7 (used in 0x003F1644)
     u16 unk_e8;                  // +0xE8: checked == 1 in 0x003F1BD8 / 0x003F48BC
-    u8 pad_ea[0x36];             // +0xEA..+0x11F
+    u16 unk_ea;                  // +0xEA
+    f32 f_ec;                    // +0xEC..+0x107: floats
+    f32 f_f0;                    // +0xF0
+    f32 f_f4;                    // +0xF4
+    f32 f_f8;                    // +0xF8
+    f32 f_fc;                    // +0xFC
+    f32 f_100;                   // +0x100
+    f32 f_104;                   // +0x104
+    f32 f_108;                   // +0x108: float read by the move updates (0x004E13D8 / 0x004DDDF4)
+    f32 f_10c;                   // +0x10C
+    f32 f_110;                   // +0x110: float read by the move updates (0x004E13D8 / 0x004DDDF4)
+    Unk_Vec3f vec_114;           // +0x114: 3-float vector (0x004DCF08 / 0x004DFBBC)
     Unk_Vec3f vec_120;           // +0x120: 3-float vector (0x003F1C08)
-    u8 pad_12c[0x24];            // +0x12C..+0x14F
+    f32 f_12c;                   // +0x12C
+    Unk_Vec3f vec_130;           // +0x130: 3-float vector (0x004DE818)
+    s32 unk_13c;                 // +0x13C
+    s32 unk_140;                 // +0x140
+    s32 unk_144;                 // +0x144
+    u32 unk_148;                 // +0x148
+    u32 unk_14c;                 // +0x14C
     u8 unk_150;                  // +0x150: clamped <= 5 in 0x003F19DC
     u8 unk_151;                  // +0x151: clamped <= 5 in 0x003F1A0C
     u8 lockMask_152;             // +0x152: bitmask guarding flags_04 bit 3 (0x003F4B08)
@@ -60,7 +77,15 @@ public:
     f32 f_880;                   // +0x880: float (0x003F16E8)
     u8 pad_884[3];               // +0x884..+0x886
     u8 drawCode_887;             // +0x887: DrawCodeBase table index (< 7, name is a guess)
-    u8 pad_888[0x18];            // +0x888..+0x89F
+    s32 unk_888;                 // +0x888
+    s32 unk_88c;                 // +0x88C
+    s8 unk_890;                  // +0x890: bytes read in 0x004DE818
+    s8 unk_891;                  // +0x891
+    s8 unk_892;                  // +0x892
+    u8 unk_893;                  // +0x893
+    s32 unk_894;                 // +0x894
+    s32 unk_898;                 // +0x898
+    void* ptr_89c;               // +0x89C: object pointer, its +0x08 passed to 0x004E436C / 0x004E43CC
     void* ptr_8a0;               // +0x8A0: used in 0x003EF460 (+0x7C)
     u8* ptr_8a4;                 // +0x8A4: cleared in 0x0012C578 / 0x004E3BBC
     u8 pad_8a8[0x0C];            // +0x8A8..+0x8B3
