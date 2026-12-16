@@ -3234,6 +3234,7 @@ where,symbol,source,key
 0x0033E930,sub_0033E930,src/main/generated/tiny_002.cpp,c5b577bb99f69a0b
 0x0033E93C,sub_main_0033E93C,src/main/landlint/main_0033E93C.cpp,72837ce3e643ea55
 0x0033EF50,sub_main_0033EF50,src/main/landlint/main_0033EF50.cpp,db219d1eb9666c55
+0x0033EFA8,sub_main_0033EFA8,src/main/m2c/main_0033EFA8.cpp,f85bf26247ec7d7b
 0x0033F050,sub_main_0033F050,src/main/landlint/main_0033F050.cpp,3e1624b015950899
 0x0033F1E8,sub_0033F1E8,src/main/unsorted/UnkSmallHelpers.cpp,b3a8475a84610128
 0x0033F204,sub_0033F204,src/main/generated/tiny_002.cpp,c2359c5392d1e224
@@ -9289,6 +9290,8 @@ DllBattle:0x0000CC38,f_DllBattle_0000CC38,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x0000CF54,f_DllBattle_0000CF54,src/DllBattle/BtlScriptCmdB.cpp,6f48ca6bbe205abc
 DllBattle:0x0000CFFC,f_DllBattle_0000CFFC,src/DllBattle/BtlScriptCmd.cpp,c1eb42d17a296b0e
 DllBattle:0x0000D0E8,f_DllBattle_0000D0E8,src/DllBattle/BtlScriptCmdB.cpp,db8922766d0e0a75
+DllBattle:0x0000DA60,sub_DllBattle_0000DA60,src/DllBattle/autoport/DllBattle_0000DA60.cpp,ccecd90a7b91eb9d
+DllBattle:0x0000DD54,sub_DllBattle_0000DD54,src/DllBattle/autoport/DllBattle_0000DD54.cpp,a416d0c87a8f4d52
 DllBattle:0x0000DE08,f_DllBattle_0000DE08,src/DllBattle/BtlScriptCmdF.cpp,2568c96c2f209c75
 DllBattle:0x0000DE98,f_DllBattle_0000DE98,src/DllBattle/BtlScriptCmd.cpp,6a9c8435b4b17817
 DllBattle:0x0000DF00,f_DllBattle_0000DF00,src/DllBattle/BtlScriptCmdC.cpp,290bd70d4f58a980
@@ -16928,6 +16931,7 @@ DllPCMenu:0x00001410,sub_DllPCMenu_00001410,src/DllPCMenu/landlint/DllPCMenu_000
 DllPCMenu:0x00001D8C,sub_DllPCMenu_00001D8C,src/DllPCMenu/landlint/DllPCMenu_00001D8C.cpp,7c575189ea93ea13
 DllPCMenu:0x00001DCC,sub_DllPCMenu_00001DCC,src/DllPCMenu/autoport/DllPCMenu_00001DCC.cpp,799c63c50623f67e
 DllPCMenu:0x000022CC,sub_DllPCMenu_000022CC,src/DllPCMenu/autoport/DllPCMenu_000022CC.cpp,6b1a1641ab501b59
+DllPCMenu:0x000023D0,sub_DllPCMenu_000023D0,src/DllPCMenu/autoport/DllPCMenu_000023D0.cpp,ffe6cab908af4274
 DllPCMenu:0x000028A4,PCMenuStepOwner,src/DllPCMenu/hand/PCMenuOwner.cpp,1980ce0cc1f24bee
 DllPCMenu:0x0000297C,f_DllPCMenu_0000297C,src/DllPCMenu/unsorted/f_DllPCMenu_0000297C.cpp,e9672b8e1ace064c
 DllPCMenu:0x00002984,_ZN29Unk_DllPCMenu_vtable_0000344C3vf4Ev,src/DllPCMenu/unsorted/Unk_DllPCMenu_vtable_0000344C.cpp,07e42187a2eb6a59
@@ -17200,6 +17204,7 @@ DllPorocCase:0x0000C760,f_DllPorocCase_0000C760,src/DllPorocCase/generated/tiny_
 DllPorocCase:0x0000C87C,f_DllPorocCase_0000C87C,src/DllPorocCase/generated/tiny_000.cpp,6730e93fa377ac02
 DllPorocCase:0x0000CAD0,sub_DllPorocCase_0000CAD0,src/DllPorocCase/autoport/DllPorocCase_0000CAD0.cpp,02bfb80b1cc45cd9
 DllPorocCase:0x0000CFA4,f_DllPorocCase_0000CFA4,src/DllPorocCase/generated/family_000.cpp,c41f910f71e415fe
+DllPorocCase:0x0000D430,sub_DllPorocCase_0000D430,src/DllPorocCase/autoport/DllPorocCase_0000D430.cpp,b1eaefa47414fd1d
 DllPorocCase:0x0000D490,sub_DllPorocCase_0000D490,src/DllPorocCase/m2c/DllPorocCase_0000D490.cpp,601fa6fc0098d91d
 DllPorocCase:0x0000DEC4,f_DllPorocCase_0000DEC4,src/DllPorocCase/unsorted/f_DllPorocCase_0000DEC4.cpp,8793dccdc9fb72cf
 DllPorocCase:0x0000DECC,f_DllPorocCase_0000DECC,src/DllPorocCase/unsorted/f_DllPorocCase_0000DECC.cpp,e6187dfb5900de00
@@ -18652,6 +18657,7 @@ DllShinkaDemo:0x00000B50,Unk_DllShinkaDemo_vtable_000042ACD2Ev,src/DllShinkaDemo
 DllShinkaDemo:0x00000E68,sub_DllShinkaDemo_00000E68,src/DllShinkaDemo/landlint/DllShinkaDemo_00000E68.cpp,989df165ef9789d4
 DllShinkaDemo:0x00000FDC,f_DllShinkaDemo_00000FDC,src/DllShinkaDemo/unsorted/f_DllShinkaDemo_00000FDC.cpp,f521d732989df566
 DllShinkaDemo:0x00000FE4,f_DllShinkaDemo_00000FE4,src/DllShinkaDemo/unsorted/f_DllShinkaDemo_00000FE4.cpp,298439eb7f90c7aa
+DllShinkaDemo:0x00000FEC,sub_DllShinkaDemo_00000FEC,src/DllShinkaDemo/autoport/DllShinkaDemo_00000FEC.cpp,1fa38d99c2a9b83c
 DllShinkaDemo:0x00001044,sub_DllShinkaDemo_00001044,src/DllShinkaDemo/landlint/DllShinkaDemo_00001044.cpp,4d5027f92e5d4a57
 DllShinkaDemo:0x00001790,f_DllShinkaDemo_00001790,src/DllShinkaDemo/unsorted/f_DllShinkaDemo_00001790.cpp,94b885a8f7ca7056
 DllShinkaDemo:0x00002228,sub_DllShinkaDemo_00002228,src/DllShinkaDemo/landlint/DllShinkaDemo_00002228.cpp,7e865faa0a343cc7
