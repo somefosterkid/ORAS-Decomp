@@ -9,7 +9,7 @@ Unk_main_vtable_005DE440::~Unk_main_vtable_005DE440()
 {
     sub_main_001FBFD8(this);
     if (m_10 != 0) {
-        m_10->vf3(0);
+        m_10->vf3();
         m_10 = 0;
     }
 }
