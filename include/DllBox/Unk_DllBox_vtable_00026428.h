@@ -6,7 +6,7 @@
 // The class, its fields and their names are guesses: only the offsets are the game's.
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 struct Unk_DllBox_Source;
-void f_DllBox_00000298(void* allocation);
+#include "proto/f_DllBox_00000298.h"
 
 struct Unk_DllBox_vtable_00026428 {
     Unk_DllBox_vtable_00026428();

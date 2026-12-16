@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_main_0012403C.h"
 #include "main/Unk_Flags89.h"
 #include "main/Unk_DLink.h"
 #include "main/Unk_Rec64.h"
@@ -11,7 +12,6 @@
 #include "main/Unk_ReleaseHolder.h"
 
 extern "C" void sub_main_00371E90(...);
-extern "C" void sub_main_0012403C(u32 v);
 extern "C" void sub_main_00146078();
 
 //! 0x003BD15C sub_main_003BD15C

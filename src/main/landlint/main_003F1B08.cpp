@@ -2,7 +2,7 @@
 #include "types.h"
 #include "proto/sub_main_0019C2D8.h"
 #include "proto/sub_main_0019C330.h"
-#include "proto/sub_main_003EFA7C.h"
+#include "proto/sub_003EFA7C.h"
 #include "proto/sub_main_003F413C.h"
 #include "main/Unk_sub_main_003F1B08_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -16,7 +16,7 @@ typedef unsigned long long u64;
 
 extern "C" void sub_main_003F1B08(Unk_sub_main_003F1B08_Arg0 *arg0, s32 arg1) {
     sub_main_0019C330(arg1, &arg0->m_e8);
-    if (sub_main_003EFA7C(&arg0->m_e8) != 0) {
+    if (sub_003EFA7C(&arg0->m_e8) != 0) {
         arg0->m_8 = (s32) (arg0->m_8 | 0x04000000);
     }
     if (sub_main_0019C2D8(arg1, &arg0->m_114) != 0) {

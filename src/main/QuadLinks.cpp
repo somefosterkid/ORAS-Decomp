@@ -1,4 +1,5 @@
 #include "main/QuadLinks.h"
+#include "proto/sub_00160B24.h"
 //! 0x0043E794 _ZN10QuadHolder3SetEPK7SrcQuadhh
 bool QuadHolder::Set(const SrcQuad* q, u8 a, u8 b) {
     m_74 = q->m_0;
@@ -34,7 +35,6 @@ bool LinkUser::Notify() {
     return false;
 }
 
-u32 sub_00160B24(Mode10* p, u32 v);
 
 //! 0x00422FC8 _ZN5ModeA2GoEv
 u32 ModeA::Go() {

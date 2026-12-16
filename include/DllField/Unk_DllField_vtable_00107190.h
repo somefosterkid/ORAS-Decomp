@@ -4,7 +4,7 @@
 #include "types.h"
 
 // Unknown allocator function, identified through the relocated import veneer.
-void f_DllField_000002D8(void* allocation);
+#include "proto/f_DllField_000002D8.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 // The destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does.

@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/sub_00323038.h"
 #include "proto/sub_002FFAAC.h"
 #include "nw/lyt/Material.h"
 
-extern "C" void* sub_00323038(void* obj);
 extern "C" void sub_00166864(void* ptr);
 extern "C" void sub_0050C0FC(void* shader, f32 x0, f32 y0, f32 x1, f32 y1);
 extern "C" void sub_0050B95C(u32 mode, u32 count, u32 type, u32 indices);

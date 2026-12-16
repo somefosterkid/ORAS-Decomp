@@ -9,7 +9,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int _ZN21Unk_main_Member17328CD1Ev(...);
 extern "C" int sub_main_00173254(...);
-extern "C" int sub_main_002A239C(...);
+extern "C" int sub_002A239C(...);
 extern "C" undefined4 sub_main_00253A40(u8 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5)
 {
   int iVar1;
@@ -22,7 +22,7 @@ extern "C" undefined4 sub_main_00253A40(u8 *param_1,undefined4 param_2,undefined
       _ZN21Unk_main_Member17328CD1Ev(auStack_30);
       return 0;
     }
-    sub_main_002A239C(param_4,auStack_30);
+    sub_002A239C(param_4,auStack_30);
     _ZN21Unk_main_Member17328CD1Ev(auStack_30);
   }
   return 1;

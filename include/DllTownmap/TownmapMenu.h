@@ -63,7 +63,7 @@ extern "C" int sub_DllTownmap_00000978(void *a0, s32 a1, u32 a2);
 extern "C" int sub_DllTownmap_00000498(void *a0, s32 a1, u32 a2, u32 a3);
 extern "C" int sub_DllTownmap_00000570(void *a0, s32 a1, u32 a2);
 extern "C" int sub_DllTownmap_00000698(void *a0, s32 a1, u32 a2, u32 a3);
-extern "C" int sub_DllTownmap_00000358(void *a0, s32 a1, u32 a2, u32 a3, u32 a4);
+#include "proto/sub_DllTownmap_00000358.h"
 extern "C" int sub_DllTownmap_00000260(void *a0, u32 a1, u32 *a2);
 extern "C" int sub_DllTownmap_00000210(u32 a, u32 b, u32 c);
 // 12-byte payload of one icon.

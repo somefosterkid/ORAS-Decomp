@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-void f_DllSangoZukan_000003E8(void* object, int value);
+#include "proto/f_DllSangoZukan_000003E8.h"
 
 // Guessed class: only the offsets are the game's. Slots 0 to 14 of the vtable.
 struct Unk_DllSangoZukan_vtable_00030CB4 {

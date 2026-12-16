@@ -1,7 +1,7 @@
 #include "main/Unk_main_vtable_005E17F0.h"
+#include "proto/sub_0038B928.h"
+#include "proto/sub_0038B600.h"
 
-void sub_0038B600(void* a, void* obj, u32 b);
-void sub_0038B928(void* a, void* obj, u32 c);
 
 // unmatched (regs/extra movs of arg copies): 0x004923D0
 void Unk_main_vtable_005E17F0::sub_004923D0(void* a, u32 b, u32 c) {

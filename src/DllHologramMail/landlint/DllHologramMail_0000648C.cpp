@@ -13,7 +13,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllHologramMail_00000320(...);
+extern "C" s32 f_DllHologramMail_00000320(...);
 
 
 
@@ -38,7 +38,7 @@ extern "C" void sub_DllHologramMail_0000648C(Unk_sub_DllHologramMail_0000648C_Ar
             }
             temp_r4->m_39 = 0U;
             if (temp_r4->m_14 != 0) {
-                sub_DllHologramMail_00000320();
+                f_DllHologramMail_00000320();
                 temp_r4->m_14 = 0;
             }
             temp_r0_2 = temp_r4->m_c;

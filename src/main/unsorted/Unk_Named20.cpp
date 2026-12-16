@@ -1,6 +1,6 @@
 #include "Unk_Named20.h"
+#include "proto/sub_001003E8.h"
 
-u32 sub_001003E8(const char* s);
 
 // keeps the caller's string when it is short enough, else an empty one
 //! 0x00409D48 _ZN11Unk_Named207SetNameEPKc

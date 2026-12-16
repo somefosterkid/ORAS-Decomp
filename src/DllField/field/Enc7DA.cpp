@@ -1,11 +1,15 @@
 //@flags: fpreg
 #include "DllField/Unk_DllField_Enc7DA.h"
+#include "proto/sub_DllField_00004280.h"
+#include "proto/sub_DllField_00001038.h"
+#include "proto/sub_DllField_00001000.h"
+#include "proto/sub_DllField_00004268.h"
+#include "proto/sub_DllField_000010A8.h"
+#include "proto/sub_DllField_00000B40.h"
 
 extern "C" int sub_DllField_00000D88(void* flags, int id);
 extern "C" u32 sub_DllField_00000BF8(int range);
 extern "C" Unk_DllField_Rec7DA* sub_DllField_000030B8(void* p, int a, int b);
-extern "C" int sub_DllField_00004268(void* p);
-extern "C" int sub_DllField_00004280(void* p, int a, int b);
 
 //! DllField:0x0007DA40 f_DllField_0007DA40
 int f_DllField_0007DA40(Unk_DllField_Enc7DA* self, void* arg)
@@ -47,14 +51,10 @@ int f_DllField_0007DA40(Unk_DllField_Enc7DA* self, void* arg)
 // not matched: f_DllField_0007DD5C (type-effect branch layout: game emits 80/20/30 blocks in that order, ours 30 first; 4 forms)
 // not matched: f_DllField_0007DC4C (switch: game keeps base in r1 and 4 regs, ours pushes r7/r8; 3 forms)
 
-extern "C" int sub_DllField_00000B40();
 extern "C" int sub_DllField_00000D88(void* flags, int id);
-extern "C" int sub_DllField_00001000(void* p);
-extern "C" int sub_DllField_00001038(void* p);
 extern "C" int sub_DllField_00001058(void* p);
 extern "C" int sub_DllField_00001060(void* p, int a, int b, int c);
 extern "C" int sub_DllField_00001068(void* p);
-extern "C" void* sub_DllField_000010A8(void* p, int kind);
 extern "C" int sub_DllField_00001548(void* p);
 extern "C" int sub_DllField_000025C0(void* p);
 extern "C" int sub_DllField_00002C30(void* p);

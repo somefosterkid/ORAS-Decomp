@@ -1,10 +1,10 @@
 //@flags: O2
 #include "types.h"
+#include "proto/sub_DllBattle_00076DB0.h"
 #include "DllBattle/sub_DllBattle_00058C4C.h"
 #include "DllBattle/sub_DllBattle_0006B618.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 
-extern "C" u32 sub_DllBattle_00076DB0(void *p);
 
 // 15-bit packed type triple (5 bits each)
 static inline u32 Type0(u32 v) { return v & 0x1f; }

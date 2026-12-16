@@ -1,7 +1,7 @@
 #include "DllField/Unk_DllField_Misc4.h"
+#include "proto/sub_004C5278.h"
 
 void f_DllField_0009203C(Unk_DllField_Slots* p, s32 i, s32 v);
-u32 sub_004C5278(void* p);
 u32 sub_003F5B1C(s32 p);
 
 // not matched: the game saves r4 for a zero it keeps in a register (36 vs 44 bytes): DllField:0x000152C0

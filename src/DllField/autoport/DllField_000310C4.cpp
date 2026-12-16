@@ -10,7 +10,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int _ZdlPv(...);
-extern "C" int sub_DllField_00000530(...);
+extern "C" int f_DllField_00000530(...);
 extern "C" int sub_DllField_00001B00(...);
 extern "C" int sub_DllField_00001BE0(...);
 extern "C" void sub_DllField_00031114(Unk_DllField_vtable_001078F8 *param_1)
@@ -19,7 +19,7 @@ extern "C" void sub_DllField_00031114(Unk_DllField_vtable_001078F8 *param_1)
   int iVar2;
   
   if (param_1->m_90 != 0) {
-    sub_DllField_00000530();
+    f_DllField_00000530();
     param_1->m_90 = 0;
   }
   pUVar1 = param_1->m_44;

@@ -1,10 +1,10 @@
 #include "types.h"
+#include "proto/sub_DllSequence_00000A68.h"
+#include "proto/sub_DllSequence_0000A85C.h"
 #include "DllSequence/SeqStep.h"
 
-extern "C" void sub_DllSequence_00000A68(u32 v);
 extern "C" void sub_DllSequence_00000A70();
 extern "C" void sub_DllSequence_00000A78(u32 v);
-extern "C" void sub_DllSequence_0000A85C(void *step, u32 a, u32 b, void *c, u32 d, u32 e);
 
 //! DllSequence:0x00010BA4 sub_DllSequence_00010BA4
 extern "C" void sub_DllSequence_00010BA4(SeqCueStep *s)

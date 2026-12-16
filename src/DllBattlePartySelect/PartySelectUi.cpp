@@ -1,7 +1,7 @@
 #include "DllBattlePartySelect/PartySelectUi.h"
+#include "proto/f_DllBattlePartySelect_00000190.h"
 #include "DllBattlePartySelect/Unk_DllBattlePartySelectVtable_00002378.h"
 
-void f_DllBattlePartySelect_00000190(PartySelectUi* ui, int arg);
 void* f_DllBattlePartySelect_000001E8(PartySelectUi* ui, int arg);
 void f_DllBattlePartySelect_000001F0(void* view, void* a, u32 b);
 bool f_DllBattlePartySelect_00000268(void* input, int mask, int arg);

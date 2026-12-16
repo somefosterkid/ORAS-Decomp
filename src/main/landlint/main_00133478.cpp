@@ -1,5 +1,6 @@
 //! 0x00133478 sub_main_00133478
 #include "types.h"
+#include "proto/sub_main_002FF220.h"
 #include "main/sub_main_00133D4C.h"
 #include "main/sub_main_00133E70.h"
 #include "main/sub_main_00146078.h"
@@ -86,7 +87,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" s32 sub_main_002FF220(s32 a0);
 
 
 

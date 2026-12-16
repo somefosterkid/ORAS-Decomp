@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllShinkaDemo_00000210.h"
 #include "DllShinkaDemo/Unk_DllShinkaDemo_vtable_000042EC.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllShinkaDemo_00000210(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 

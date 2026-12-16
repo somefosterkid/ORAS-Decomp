@@ -1,12 +1,12 @@
 #include "types.h"
+#include "proto/sub_DllBattle_0008226C.h"
+#include "proto/sub_DllBattle_0006D63C.h"
 
 u32 f_DllBattle_00071668(u8 key);
 void f_DllBattle_00050DC0(u32 a, u32 b);
 u32 f_DllBattle_0004FEFC(u8 a);
 void f_DllBattle_0004EBBC(u32 a, u32 b, u32 c);
 void f_DllBattle_0004ECC0(u32 a, u32 b, u32 c, u32 d, u32 e);
-u32 f_DllBattle_0008226C(u8 a, u32 b);
-void f_DllBattle_0006D63C(void* a);
 
 
 // B61D0 (table lookup, inlined helper with this-less arg shuffle) not matched

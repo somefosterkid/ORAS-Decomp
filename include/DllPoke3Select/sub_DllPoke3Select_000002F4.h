@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPoke3Select_000002F4(s32 a0, s32 a1, s32 a2, s32 a3);
+#include "proto/sub_DllPoke3Select_000002F4.h"
 
 #endif

@@ -1,12 +1,12 @@
 #include "types.h"
+#include "proto/sub_0053A51C.h"
+#include "proto/sub_0053A18C.h"
+#include "proto/sub_00539A38.h"
 #include "Unk_Forwarder.h"
 
 // Default-argument forwarders: each calls a neighbouring overload with zeroes appended.
-void sub_0053A18C(int, int, int, int, int, int);
-void sub_0053A51C(int, int, int, int, int, int, int);
 void sub_0053A3C8(int, int, int, int, int, int, int, int);
 void sub_005398B8(int, int, int, int, int, int, int, int);
-void sub_00539A38(int, int, int, int, int, int, int, int);
 void sub_00539BB8(int, int, int, int, int);
 void sub_0053FD18(void *, u32 *, u32 *, int);
 

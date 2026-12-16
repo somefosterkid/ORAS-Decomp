@@ -1,10 +1,10 @@
 #include "Unk_DllUSPokecen_vtable_00001094.h"
+#include "proto/f_DllUSPokecen_00000240.h"
+#include "proto/f_DllUSPokecen_00000198.h"
+#include "proto/f_DllUSPokecen_00000190.h"
+#include "proto/f_DllUSPokecen_00000188.h"
+#include "proto/f_DllUSPokecen_00000180.h"
 
-void f_DllUSPokecen_00000240(u32, u32, u32);
-Unk_Pokecen_Manager *f_DllUSPokecen_00000180(void *);
-void f_DllUSPokecen_00000188(Unk_Pokecen_Pool *, Unk_Pokecen_Handler *, u32);
-void f_DllUSPokecen_00000190(Unk_Pokecen_Pool *, Unk_Pokecen_Handler *, u32);
-void f_DllUSPokecen_00000198(Unk_Pokecen_Pool *, Unk_Pokecen_Handler *);
 extern const u8 g_PokecenCounts[2];
 
 //! DllUSPokecen:0x00000800 _ZN32Unk_DllUSPokecen_vtable_000010947SetFlagEi

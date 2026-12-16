@@ -1,10 +1,10 @@
 #include "proto/sub_002FFAAC.h"
+#include "proto/sub_0036F060.h"
 // Deleting destructors (D0): run the complete destructor, then operator delete.
 extern void* sub_0035E258(void* obj);
 extern void* sub_0036C214(void* obj);
 extern void* sub_0036E250(void* obj);
 extern void* sub_0036EB94(void* obj);
-extern void* sub_0036F060(void* obj);
 extern void* sub_00370248(void* obj);
 extern void* sub_00370880(void* obj);
 

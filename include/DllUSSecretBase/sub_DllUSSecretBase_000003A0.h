@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllUSSecretBase_000003A0(u32 a0);
+#include "proto/sub_DllUSSecretBase_000003A0.h"
 
 #endif

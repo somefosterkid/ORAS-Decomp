@@ -51,7 +51,7 @@ struct Unk_DllBattle_BtlSetup {
     u8 f_DllBattle_0004FA68(u32 i) const;
     u32 f_DllBattle_0004FF0C(u32 i) const;
     u8 *f_DllBattle_0005070C(u32 i);
-    bool f_DllBattle_00050754(u32 i) const;
+    bool sub_DllBattle_00050754(u32 i) const;
     bool f_DllBattle_00050988(u32 i) const;
     u8 f_DllBattle_0004F4C0(u32 i) const;
     void f_DllBattle_00050884();

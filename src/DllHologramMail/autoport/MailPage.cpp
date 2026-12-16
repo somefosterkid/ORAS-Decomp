@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/sub_DllHologramMail_00000210.h"
 #include "DllHologramMail/MailPage.h"
 
-extern "C" void sub_DllHologramMail_00000210(void *res, u32 a, u32 id, u32 v);
 
 //! DllHologramMail:0x000062A4 sub_DllHologramMail_000062A4
 extern "C" void sub_DllHologramMail_000062A4(MailPage *p, u32 v)

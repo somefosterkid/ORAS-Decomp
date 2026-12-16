@@ -504,7 +504,7 @@ void f_DllBattle_0005D7B0(Unk_DllBattle_Sub190 *s, u32 a);
 void f_DllBattle_00061A18(Unk_DllBattle_vtable_000E57E0 *self, u32 a, u32 b);
 void f_DllBattle_0005BC68(Unk_DllBattle_Sub190 *s);
 void f_DllBattle_0004DE0C(u8 *a, u8 *b);
-void f_DllBattle_0005D648(u8 *a, void *b, u32 c, u32 d, u32 e, u32 f);
+#include "proto/f_DllBattle_0005D648.h"
 void sub_0014D580(void *p, int a);
 void sub_0011DA9C(void *p, int a, int b);
 int f_DllBattle_00039F08(Unk_DllBattle_vtable_000E57E0 *self);

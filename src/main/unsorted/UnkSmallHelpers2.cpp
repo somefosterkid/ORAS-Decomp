@@ -1,8 +1,8 @@
 #include "main/UnkSmallHelpers2.h"
+#include "proto/sub_0015EBB0.h"
 
 void sub_0032F224(void*, f32);
 void sub_00361410(void*, u32, u32, u32, u32);
-void sub_0015EBB0(void*, u32, u32);
 u32 sub_004C4344();
 void sub_0046FD04(void*, u32, u32);
 void sub_0014EA9C(u32, u32, u32);

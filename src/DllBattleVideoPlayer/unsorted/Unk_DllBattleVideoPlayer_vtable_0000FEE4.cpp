@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllBattleVideoPlayer_00000AA8.h"
 #include "DllBattleVideoPlayer/Fee4Types.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllBattleVideoPlayer_00000AA8(void* allocation);
 
 // the base: its destructor frees the allocation at +0x14
 struct Unk_DllBattleVideoPlayer_vtable_0000FF90 {

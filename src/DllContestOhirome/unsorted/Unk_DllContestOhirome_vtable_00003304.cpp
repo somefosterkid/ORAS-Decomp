@@ -1,9 +1,9 @@
 #include "types.h"
+#include "proto/f_DllContestOhirome_00000180.h"
 #include "DllContestOhirome/Unk_DllContestOhirome_vtable_000032C4.h"
 #include "DllContestOhirome/Unk_DllContestOhirome_vtable_00003304.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllContestOhirome_00000180(void* allocation);
 
 // the base: its destructor frees the allocation at +0x14
 Unk_DllContestOhirome_vtable_000032C4::~Unk_DllContestOhirome_vtable_000032C4() {

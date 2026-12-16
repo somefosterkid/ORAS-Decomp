@@ -4,7 +4,7 @@
 #include "types.h"
 #include "Unk_main_OwnedArray.h"
 
-void sub_00139DA4(void* allocation);
+#include "proto/sub_00139DA4.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed

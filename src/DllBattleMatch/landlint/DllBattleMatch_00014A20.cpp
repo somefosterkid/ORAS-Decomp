@@ -1,5 +1,6 @@
 //! DllBattleMatch:0x00014A20 sub_DllBattleMatch_00014A20
 #include "types.h"
+#include "proto/sub_DllBattleMatch_000001BC.h"
 #include "DllBattleMatch/sub_DllBattleMatch_0000032C.h"
 #include "DllBattleMatch/sub_DllBattleMatch_0000068C.h"
 #include "DllBattleMatch/sub_DllBattleMatch_00000694.h"
@@ -11,7 +12,6 @@
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-extern "C" void sub_DllBattleMatch_000001BC(u32 a, u32 b, u32 c);
 
 
 

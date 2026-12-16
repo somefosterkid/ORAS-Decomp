@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllBattle_0006B568(void *a0, u32 a1, s32 a2, s32 a3);
+#include "proto/sub_DllBattle_0006B568.h"
 
 #endif

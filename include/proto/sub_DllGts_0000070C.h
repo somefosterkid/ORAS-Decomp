@@ -1,4 +1,4 @@
-// the one declaration of sub_DllGts_0000070C (g6t233 varext: 3 call sites agree on 2 arguments, paramcount.json)
+// the one declaration of sub_DllGts_0000070C (g6t257 protofix --address DllGts:0000070C)
 #ifndef INCLUDE_PROTO_SUB_DLLGTS_0000070C_H
 #define INCLUDE_PROTO_SUB_DLLGTS_0000070C_H
 

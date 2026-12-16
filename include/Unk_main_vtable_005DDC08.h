@@ -14,7 +14,7 @@ struct Unk_main_vtable_005DDC08_Buffer {
     u32 m_word[6];
 };
 
-void sub_00139DA4(void* handle);  // releases a slot's handle
+#include "proto/sub_00139DA4.h"
 
 class Unk_main_vtable_005DDC08 {
 public:

@@ -1,6 +1,6 @@
 #include "Unk_DllBattle_vtable_000E57E0.h"
+#include "proto/sub_0014EA9C.h"
 
-extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 //! DllBattle:0x000D10AC _ZN17Unk_DllBattle_Ctx11FlagMatchesEj
 bool Unk_DllBattle_Ctx::FlagMatches(u32 f) {

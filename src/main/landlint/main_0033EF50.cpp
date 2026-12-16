@@ -8,7 +8,7 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_main_00356324(...);
+extern "C" int sub_00356324(...);
 extern "C" int sub_main_003564D4(...);
 extern "C" bool sub_main_0033EF50(Unk_sub_main_0033EF50_Arg0 *param_1)
 {
@@ -21,7 +21,7 @@ extern "C" bool sub_main_0033EF50(Unk_sub_main_0033EF50_Arg0 *param_1)
   if (*(int **)(iVar3 + 4) != (int *)0x0) {
     (**(code **)(**(int **)(iVar3 + 4) + 0x20))(*(int **)(iVar3 + 4));
   }
-  if ((*(int *)(iVar3 + 8) != 0) && (iVar2 = sub_main_00356324(), iVar2 == 0)) {
+  if ((*(int *)(iVar3 + 8) != 0) && (iVar2 = sub_00356324(), iVar2 == 0)) {
     sub_main_003564D4(*(byte **)(iVar3 + 8));
   }
   if (iVar1 != 0) return 0; return 1;

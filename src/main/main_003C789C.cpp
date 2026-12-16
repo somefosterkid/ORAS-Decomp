@@ -1,8 +1,8 @@
 //@flags: fpreg
 //! 0x003C789C sub_003C789C
 #include "main/Unk_sub_003C789C_Arg0.h"
+#include "proto/sub_003CBD8C.h"
 
-void sub_003CBD8C(u32, u32, u32);
 
 bool sub_003C789C(Unk_sub_003C789C_Arg0* p, u32 t) {
     switch (p->m_04) {

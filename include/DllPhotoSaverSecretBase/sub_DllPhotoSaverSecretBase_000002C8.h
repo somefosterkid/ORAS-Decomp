@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPhotoSaverSecretBase_000002C8(void);
+#include "proto/sub_DllPhotoSaverSecretBase_000002C8.h"
 
 #endif

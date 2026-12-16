@@ -5,7 +5,7 @@
 
 // Guessed class: only offsets are the game's. Its destructor undoes something the
 // object holds when the byte at +4 is set, then destroys the member at +0x28.
-void f_DllSangoZukan_000002B0(int a, int b, int c);
+#include "proto/sub_DllSangoZukan_000002B0.h"
 
 struct Unk_DllSangoZukan_Member28 {
     ~Unk_DllSangoZukan_Member28();

@@ -1,11 +1,11 @@
 #include "netapp/BattleMatchNetSystem.h"
+#include "proto/sub_0041BBA0.h"
 #include "proto/sub_002FFAAC.h"
 
 extern "C" void* sub_00139C4C();
 extern "C" void sub_004216A8(void* obj);
 extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
 extern "C" void* sub_00139C3C();
-extern "C" void sub_0041BBA0(void* obj, u32 arg);
 extern "C" void* sub_00438C88(void* obj);
 
 namespace netapp {

@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-void sub_00139DA4(void* allocation);
+#include "proto/sub_00139DA4.h"
 
 
 // module code.bin; vtable of 2 slots

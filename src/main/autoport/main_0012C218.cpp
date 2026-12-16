@@ -84,7 +84,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_00126174(...);
-extern "C" s32 sub_main_0015EBE0(...);
+extern "C" s32 sub_0015EBE0(...);
 
 
 
@@ -104,7 +104,7 @@ extern "C" void sub_main_0012C218(u8 *arg0) {
                 sub_00126174(0, 0, 0);
             }
         }
-        sub_main_0015EBE0(M2C_FIELD(arg0, s32 *, 4), 0x1C);
+        sub_0015EBE0(M2C_FIELD(arg0, s32 *, 4), 0x1C);
         if ((temp_r5 == 0) && ((M2C_FIELD(arg0, s8 *, 0xD) = 0, sub_main_00168DCC(arg0), ((u8) M2C_FIELD(arg0, s8 *, 0xD) != 0)) || (M2C_FIELD(arg0, u8 *, 0xC) == 0))) {
             sub_main_0014EA9C(0, 0, 0);
         }

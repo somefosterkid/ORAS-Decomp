@@ -1,8 +1,8 @@
 //! DllPssAssistPower:0x00001CA8 sub_DllPssAssistPower_00001CA8
 #include "types.h"
+#include "proto/sub_DllPssAssistPower_000002E0.h"
 #include "DllPssAssistPower/AssistPowerMenu.h"
 
-extern "C" int sub_DllPssAssistPower_000002E0(void *obj, int a, int b, int c);
 extern "C" int sub_DllPssAssistPower_000002E8(void *obj, int a);
 extern "C" int sub_DllPssAssistPower_00000310(void *obj);
 extern "C" int sub_DllPssAssistPower_00000418(void *obj, int a, int b, int c);

@@ -27,9 +27,9 @@ struct ShrineHolder {
 };
 
 void* f_DllUSShrine_00000180(ShrineParam* p);
-void f_DllUSShrine_00000188(void* a);
-void f_DllUSShrine_00000190(void* a, ShrineOwned* b);
-void* f_DllUSShrine_00000198(ShrineOwned* a);
+#include "proto/f_DllUSShrine_00000188.h"
+#include "proto/f_DllUSShrine_00000190.h"
+#include "proto/f_DllUSShrine_00000198.h"
 void* f_DllUSShrine_000001B0(u32 size, void* heap);
 void* f_DllUSShrine_00000218(void* p, void* heap, u32 a, u32 b, const u32* c, u32 d);
 void f_DllUSShrine_00000208(ShrineOwned* a, u32 b, u32 c);

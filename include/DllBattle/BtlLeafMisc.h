@@ -79,7 +79,7 @@ struct Unk_DllBattle_ByteStack {
     void push(u8 v);
 };
 
-bool f_DllBattle_00076784(void* p, u32 a);
+#include "proto/f_DllBattle_00076784.h"
 
 // Holder of a pointer at +4 that is asked about rotating directions (class unknown).
 struct Unk_DllBattle_DirPicker {

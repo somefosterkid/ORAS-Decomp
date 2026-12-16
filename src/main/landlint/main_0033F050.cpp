@@ -7,13 +7,13 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00356324(...);
+extern "C" s32 sub_00356324(...);
 
 extern "C" s32 sub_main_0033F050(Unk_sub_main_0033F050_Arg0 *arg0, s32 arg1) {
     Unk_sub_main_0033F050_temp_r0 *temp_r0;
 
     temp_r0 = arg0->m_24;
-    if ((temp_r0 != 0) && (((arg1 != 0) && (temp_r0->m_29 == 0)) || ((temp_r0->m_8 != 0) && (sub_main_00356324() != 0)))) {
+    if ((temp_r0 != 0) && (((arg1 != 0) && (temp_r0->m_29 == 0)) || ((temp_r0->m_8 != 0) && (sub_00356324() != 0)))) {
         return 0;
     }
     return 1;

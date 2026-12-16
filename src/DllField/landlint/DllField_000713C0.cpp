@@ -9,8 +9,8 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int _ZdlPv(...);
-extern "C" int sub_DllField_000002D8(...);
-extern "C" int sub_DllField_00001990(...);
+extern "C" int f_DllField_000002D8(...);
+extern "C" int f_DllField_00001990(...);
 extern "C" int sub_DllField_00003B38(...);
 extern "C" bool sub_DllField_000713C0(u8 *param_1)
 {
@@ -18,10 +18,10 @@ extern "C" bool sub_DllField_000713C0(u8 *param_1)
   int iVar2;
   
   uVar1 = sub_DllField_000004F0(*(undefined4 *)(*(int *)(param_1 + 8) + 0x14));
-  iVar2 = sub_DllField_00001990(uVar1,param_1 + 200);
+  iVar2 = f_DllField_00001990(uVar1,param_1 + 200);
   if ((iVar2 != 0) || (iVar2 = sub_DllField_00003B38(uVar1,param_1 + 200), uVar1 = 0, iVar2 != 0)) {
     if (*(int *)(param_1 + 200) != 0) {
-      sub_DllField_000002D8();
+      f_DllField_000002D8();
     }
     if (*(int *)(param_1 + 0xd0) != 0) {
       _ZN15FieldPlainOwnedD1Ev();

@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllBattleMatch_0000023C(void);
+#include "proto/sub_DllBattleMatch_0000023C.h"
 
 #endif

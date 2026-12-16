@@ -1,5 +1,6 @@
 //! DllBattleMatch:0x00013D5C sub_DllBattleMatch_00013D5C
 #include "types.h"
+#include "proto/sub_DllBattleMatch_000005CC.h"
 #include "DllBattleMatch/sub_DllBattleMatch_00000194.h"
 #include "DllBattleMatch/sub_DllBattleMatch_000001BC.h"
 #include "DllBattleMatch/sub_DllBattleMatch_0000032C.h"
@@ -16,7 +17,6 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 
 
-extern "C" int sub_DllBattleMatch_000005CC(u32 a0, s32 a1);
 
 
 

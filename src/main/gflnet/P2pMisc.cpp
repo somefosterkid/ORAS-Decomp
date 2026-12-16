@@ -1,4 +1,5 @@
 #include "Unk_ResultRetry.h"
+#include "proto/sub_main_00145C20.h"
 #include "proto/sub_0016035C.h"
 #include "types.h"
 
@@ -8,7 +9,6 @@
 #include "main/Unk_GflnetTick.h"
 
 void sub_001191FC(void* obj);
-void sub_00145C20();
 u32 sub_001467B4(void* arg);
 void sub_00147190(void* dst, const u8* src);
 u32 sub_00152500(void* obj);

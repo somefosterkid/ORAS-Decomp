@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_00163FDC(s32 a0);
+#include "proto/sub_main_00163FDC.h"
 
 #endif

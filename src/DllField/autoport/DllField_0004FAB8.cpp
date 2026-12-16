@@ -9,17 +9,17 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int _ZN25Unk_DllField_AA50Member08D1Ev(...);
 extern "C" int sub_DllField_00000808(...);
-extern "C" int sub_DllField_00000860(...);
-extern "C" int sub_DllField_00002770(...);
+extern "C" int f_DllField_00000860(...);
+extern "C" int f_DllField_00002770(...);
 extern "C" undefined4 sub_DllField_0004FB1C(void)
 
 {
   undefined4 uVar1;
   undefined1 auStack_10 [8];
   
-  sub_DllField_00000860(auStack_10);
+  f_DllField_00000860(auStack_10);
   sub_DllField_00000808(auStack_10);
-  uVar1 = sub_DllField_00002770(auStack_10);
+  uVar1 = f_DllField_00002770(auStack_10);
   _ZN25Unk_DllField_AA50Member08D1Ev(auStack_10);
   return uVar1;
 }

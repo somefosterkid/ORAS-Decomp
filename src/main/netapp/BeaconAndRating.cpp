@@ -1,9 +1,9 @@
 #include "types.h"
+#include "proto/sub_00160B24.h"
 
 extern "C" void* sub_0012BA8C();
 extern "C" void sub_0041B5E4(void* mgr, s32 arg);
 extern "C" void sub_00430108(void* session);
-extern "C" bool sub_00160B24(void* callCtx, u32 state);
 
 namespace netapp {
 

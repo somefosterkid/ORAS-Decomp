@@ -1,9 +1,9 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_DllBox_00000518.h"
 #include "DllBox/Unk_DllBoxPaneState.h"
 #include "DllBox/sub_DllBox_000001B8.h"
 
-extern "C" void sub_DllBox_00000518(Unk_DllBoxPaneTarget *, u32);
 
 //! DllBox:0x000106FC sub_DllBox_000106FC
 extern "C" void sub_DllBox_000106FC(Unk_DllBoxPaneState *a0)

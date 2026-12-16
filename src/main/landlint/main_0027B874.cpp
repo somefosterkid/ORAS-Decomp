@@ -81,11 +81,11 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_0017874C(...);
-extern "C" s32 sub_main_00184910(...);
+extern "C" s32 sub_00184910(...);
 
 
 extern "C" void sub_main_0027B874(void) {
-    if (sub_main_00184910(0x60) != 0) {
+    if (sub_00184910(0x60) != 0) {
         sub_main_0017874C();
     }
 }

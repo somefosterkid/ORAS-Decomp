@@ -1,4 +1,5 @@
 #include "Unk_DllBattle_vtable_000E57E0.h"
+#include "proto/sub_0014EA9C.h"
 
 u32 Btl_FilterEvent(Unk_DllBattle_Ctx *c, Unk_DllBattle_SlotTable *a, u8 b);
 u8 Btl_ApplyFiltered(Unk_DllBattle_Ctx *c, u32 a);
@@ -10,7 +11,6 @@ u8 Unk_DllBattle_Ctx::f_FilterOrFF(Unk_DllBattle_SlotTable *a, u8 b) {
     return Btl_ApplyFiltered(this, r);
 }
 
-void sub_0014EA9C(u32 a, u32 b, u32 c);
 u8 Btl_Sub75B9C(Unk_DllBattle_Ctx *c, u8 a);
 
 //! DllBattle:0x000D1E08 _ZN17Unk_DllBattle_Ctx14f_Plus2IfMode3Eh

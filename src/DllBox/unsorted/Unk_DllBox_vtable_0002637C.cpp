@@ -1,11 +1,11 @@
 #include "DllBox/Unk_DllBox_vtable_0002637C.h"
+#include "proto/sub_0014EA9C.h"
 
 u32 f_DllBox_00017644(Unk_DllBox_Owner* owner);
 void sub_00367CE4(void* arg, void* value);
 void sub_0036A418(void* arg, void* value);
 void sub_00368DFC(void* arg, void* value);
 void sub_00368E60(void* arg, void* value);
-void sub_0014EA9C(s32 a, s32 b, s32 c);
 void sub_003AA244(void* value);
 void sub_003630E8(u32 a, u32 b, u32 c);
 void sub_00364FF4(u32 a, u32 b);

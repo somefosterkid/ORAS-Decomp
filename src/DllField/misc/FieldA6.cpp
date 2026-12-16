@@ -1,10 +1,10 @@
 #include "DllField/FieldA6.h"
+#include "proto/sub_0035FFE0.h"
+#include "proto/sub_0035F178.h"
 
 int sub_0012FAD8(FieldFlagMgr* mgr, int id);
 void f_DllField_0000D918(void* obj, int flag);
 void f_DllField_00071164(void* obj, int flag);
-void sub_0035F178(void* obj);
-void sub_0035FFE0(void* obj);
 
 //! DllField:0x000A8170 f_DllField_000A8170
 bool f_DllField_000A8170(FieldHolder10* self)

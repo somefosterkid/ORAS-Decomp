@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllField_000002D8.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllField_000002D8(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 struct Unk_DllField_vtable_00107190 {

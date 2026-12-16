@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllFatalErrorProc_00000180.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllFatalErrorProc_00000180(void* allocation);
 
 #include "DllFatalErrorProc/FatalErrorProc.h"
 

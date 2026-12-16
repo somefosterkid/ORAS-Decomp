@@ -1,9 +1,9 @@
 //! DllPokeList:0x00007250 sub_DllPokeList_00007250
 #include "types.h"
+#include "proto/sub_DllPokeList_000001A4.h"
 #include "DllPokeList/Unk_PokeListSel.h"
 #include "DllPokeList/sub_DllPokeList_00000264.h"
 
-extern "C" s32 sub_DllPokeList_000001A4(void* p, u32 a);
 extern "C" s32 sub_DllPokeList_00000454(void* p, s32 a, u32 b);
 extern Unk_PokeListRec data_DllPokeList_000116E8[];
 

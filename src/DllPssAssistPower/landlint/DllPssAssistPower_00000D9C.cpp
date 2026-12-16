@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllPssAssistPower_000003F0.h"
 #include "DllPssAssistPower/Unk_DllPssAssistPower_vtable_000046E8.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllPssAssistPower_000003F0(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 

@@ -1,7 +1,7 @@
 // chk_val and eq_12 differ from the game only in the this/p register order (r4<->r5); not matching yet.
 #include "DllBattle/Unk_DllBattle_00078FBC.h"
+#include "proto/sub_0014EA9C.h"
 #include "DllBattle/Unk_DllBattle_Param.h"
-u32 sub_0014EA9C(u32, u32, u32);
 
 //! DllBattle:0x0007ACEC Pair6assign
 void Unk_DllBattle_Pair::assign(const Unk_DllBattle_Pair* o) {

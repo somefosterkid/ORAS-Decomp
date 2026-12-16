@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_main_00372174(void *a0, u32 a1);
+#include "proto/sub_main_00372174.h"
 
 #endif
