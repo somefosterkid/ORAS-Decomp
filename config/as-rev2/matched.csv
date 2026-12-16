@@ -3672,6 +3672,7 @@ where,symbol,source,key
 0x003A60A4,sub_003A60A4,src/main/generated/tiny_003.cpp,09affc0a9ac1c849
 0x003A6784,sub_003A6784,src/main/unsorted/sub_003A6784.cpp,7c0d62137e20dfe6
 0x003A678C,sub_003A678C,src/main/generated/tiny_003.cpp,286bff4a433a5907
+0x003A6794,sub_main_003A6794,src/main/autoport/main_003A6794.cpp,f31753adc402d4be
 0x003A67B0,sub_003A67B0,src/main/generated/tiny_003.cpp,abb5a2b8ac52bb67
 0x003A67C0,sub_003A67C0,src/main/unsorted/sub_003A67C0.cpp,6399737ac22db454
 0x003A67C8,sub_003A67C8,src/main/unsorted/sub_003A67C8.cpp,33eba798aecf8703
