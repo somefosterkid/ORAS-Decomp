@@ -1,0 +1,26 @@
+#ifndef INCLUDE_UNK_DLLBAG_MAINSYSTEMWORK_H
+#define INCLUDE_UNK_DLLBAG_MAINSYSTEMWORK_H
+
+#include "types.h"
+
+// g6t374: the object app::bag::MainSystem (Unk_DllBag_vtable_00015C68) keeps at +0x8 (m_8).
+// Fields from the access widths of every MainSystem method's draft (both games); the four
+// words at +0x2c..+0x38 are only passed on as the first argument of other functions, so they
+// are object pointers. Names are offsets: the meaning is not known yet.
+struct Unk_DllBag_MainSystemWork {
+    u8 m_0;  // compared with 0/1/2 (a mode), 40 reads
+    u8 m_1;  // low 4 bits used
+    u16 m_2;
+    u8 unk_4[0x20];
+    s32 m_24;
+    u8 unk_28[0x4];
+    void *m_2c;
+    void *m_30;
+    void *m_34;
+    void *m_38;
+    u32 m_3c;
+    u8 unk_40[0x2];
+    u16 m_42;
+};
+
+#endif
