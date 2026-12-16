@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC73C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DC704.h"
 
 
 // module code.bin; vtable of 10 slots
@@ -12,7 +11,7 @@
 //   base ...::BasicSoundPlayer at +0x0 (Unk_main_vtable_005DC704)
 //   base ...::PlayerCallback at +0x44
 // secondary vptr at +0x44 (vtable code.bin:005DC57C, 5 slots)
-class Unk_main_vtable_005DC73C : public Unk_main_vtable_005DC704 {
+class Unk_main_vtable_005DC73C {
 public:
     Unk_main_vtable_005DC73C();  // ctor code.bin:001757E8
     virtual ~Unk_main_vtable_005DC73C();  // slots 0,1
@@ -24,6 +23,12 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
+    u8 unk_4[0x8];
+    u8 m_c;  // +0xc, 2 fn
+    u8 m_d;  // +0xd, 4 fn
+    u8 m_e;  // +0xe, 3 fn
+    u8 m_f;  // +0xf, 1 fn
+    u8 unk_10[0x34];
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x8];
     u8 m_50;  // +0x50, 3 fn
