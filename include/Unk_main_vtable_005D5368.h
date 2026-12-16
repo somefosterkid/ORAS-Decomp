@@ -11,8 +11,7 @@
 //   base ...::_DDL_TextMessage at +0x0 (Unk_main_vtable_005D6CDC)
 class Unk_main_vtable_005D5368 : public Unk_main_vtable_005D6CDC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D5368();  // slots 0,1
     virtual void vf8();  // slot 8
 };
 
