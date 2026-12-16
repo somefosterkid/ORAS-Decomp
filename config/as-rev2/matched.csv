@@ -125,6 +125,7 @@ where,symbol,source,key
 0x001159D0,_ZN11Unk_Query186Fetch6EPh,src/main/Misc10B.cpp,3f2da0b9479ac95b
 0x00115B40,_ZN11Unk_Query186Fetch4EPh,src/main/Misc10B.cpp,31e1999368dab207
 0x001170A4,_ZN12Unk_Closer1C6CloseAEv,src/main/Closers.cpp,01255cbcd2305165
+0x001170D8,sub_main_001170D8,src/main/autoport/main_001170D8.cpp,ba8896b39595dd1a
 0x00117514,sub_00117514,src/main/generated/tiny_000.cpp,ed7a477ee1009538
 0x00117524,sub_00117524,src/main/generated/tiny_000.cpp,b4f8445ee7936782
 0x00117550,sub_main_00117550,src/main/autoport/main_00117550.cpp,723d50d04be6da37
