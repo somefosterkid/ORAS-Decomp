@@ -14,7 +14,8 @@ public:
     virtual ~Unk_DllField_vtable_0010AC58();  // slots 0,1
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
+    u32 m_38;  // +0x38, 1 fn
 };
 
-// 32-bit layout: at least 0x228 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x3c bytes (highest member seen); allocation sites disagree or are absent
 #endif

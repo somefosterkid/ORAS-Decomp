@@ -12,7 +12,8 @@ public:
     void* m_04;
     u8 m_08[0x428];
     FieldSmallDeletable* m_430;
-    u8 unk_434[0x1a9];  // typeinfer: highest offset the code touches
+    u8 unk_434[0x68];  // RTTI: the next base of the derived classes starts at +0x49c
+    u8 unk_49C[0x141];  // typeinfer: highest offset the code touches
 };
 
 #endif
