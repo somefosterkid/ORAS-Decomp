@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005E1BAC_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005E1BF4.h"
+
+void sub_0049E510(void *obj);
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005E1BAC_Poly {
@@ -11,7 +14,7 @@ struct Unk_main_vtable_005E1BAC_Poly {
 };
 
 // module code.bin; vtable of 8 slots
-class Unk_main_vtable_005E1BAC {
+class Unk_main_vtable_005E1BAC : public Unk_main_vtable_005E1BF4 {
 public:
     Unk_main_vtable_005E1BAC();  // ctor code.bin:0049E4E8 code.bin:004A58DC code.bin:004A5918 code.bin:004A5970 code.bin:004A59AC
     virtual ~Unk_main_vtable_005E1BAC();  // slots 0,1
