@@ -10,7 +10,7 @@ extern "C" void* sub_0012BA8C();
 extern "C" int sub_004E6F00(void* p);
 extern "C" int sub_001256F4();
 extern "C" u32 sub_0010E060(u32 a);
-extern "C" bool sub_00366D34(void* obj, u32 a);
+extern "C" bool sub_00366D34(void* obj, void *a);
 extern "C" void f_DllField_0006A8D8(void* p);
 
 struct Unk_DllField_Leaf14 {

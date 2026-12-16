@@ -16,8 +16,8 @@ extern "C" undefined4 sub_DllField_000E53E0(undefined4 param_1,u8 *param_2)
   undefined4 uVar2;
   
   uVar2 = *(undefined4 *)(*(int *)(param_2 + 0x1c) + 0x28);
-  iVar1 = sub_DllField_00004280(uVar2,3,0);
-  if ((iVar1 == 0) || (iVar1 = sub_DllField_000030B8(uVar2,3,0), iVar1 == 0)) {
+  iVar1 = sub_DllField_00004280((void *)uVar2,3,0);
+  if ((iVar1 == 0) || (iVar1 = sub_DllField_000030B8((void *)uVar2,3,0), iVar1 == 0)) {
     uVar2 = 0;
   }
   else {

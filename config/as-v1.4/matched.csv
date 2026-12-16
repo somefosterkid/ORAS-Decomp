@@ -13213,6 +13213,7 @@ DllField:0x0002ADB4,f_DllField_0002ADB4,src/DllField/generated/tiny_000.cpp,9022
 DllField:0x0002ADB8,f_DllField_0002ADB8,src/DllField/unsorted/f_DllField_0002ADB8.cpp,211fadfe74b83248
 DllField:0x0002ADC0,f_DllField_0002ADC0,src/DllField/field/Misc3.cpp,f451cda56c3b042e
 DllField:0x0002ADDC,f_DllField_0002ADDC,src/DllField/generated/tiny_000.cpp,f66d916a8dd128ad
+DllField:0x0002AE78,_ZN28Unk_DllField_vtable_001076FC3vf6Ev,src/DllField/hand/DllField_0002AE78.cpp,c35c6ce002bd00db
 DllField:0x0002AF7C,f_DllField_0002AF7C,src/DllField/unsorted/f_DllField_0002AF7C.cpp,9d490d5e7140f85b
 DllField:0x0002AF8C,f_DllField_0002AF8C,src/DllField/generated/tiny_000.cpp,dd5cb427daed0261
 DllField:0x0002AF90,f_DllField_0002AF90,src/DllField/generated/tiny_000.cpp,3fbf3264f8b4781c

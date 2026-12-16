@@ -35,7 +35,7 @@ bool f_DllField_000E0DD0(u32, FieldCmdCtx* c, u32 a2)
 {
     u8* p = c->m_10;
     sub_004E3F90(c->m_00);
-    sub_003F1840(p[1], a2);
+    sub_003F1840(p[1], (Unk_Vec3f *)a2);
     return true;
 }
 
@@ -44,7 +44,7 @@ bool f_DllField_000E1404(u32, FieldCmdCtx* c, u32 a2)
 {
     u8* p = c->m_10;
     sub_004E3F90(c->m_00);
-    sub_003F1840(p[1], a2);
+    sub_003F1840(p[1], (Unk_Vec3f *)a2);
     return true;
 }
 

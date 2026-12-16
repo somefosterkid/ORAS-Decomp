@@ -114,11 +114,11 @@ bool Unk_DllBattle_Cmd::Step8958(int *seq, const u32 *args) {
     u32 o = f_DllBattle_0007969C(m_ctx, m_table, (u8)args[0]);
     switch (*seq) {
     case 0:
-        f_DllBattle_00077CD0(m_target, o);
+        f_DllBattle_00077CD0(m_target, (void *)o);
         ++*seq;
         break;
     case 1:
-        if (f_DllBattle_00077C50(m_target, o)) return true;
+        if (f_DllBattle_00077C50(m_target, (void *)o)) return true;
         break;
     }
     return false;

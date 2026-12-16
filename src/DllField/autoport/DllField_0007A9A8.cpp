@@ -102,9 +102,9 @@ extern "C" void sub_DllField_0007A9A8(u8 *arg0) {
     s32 temp_r5;
     s32 temp_r5_2;
 
-    temp_r5 = sub_DllField_00000C30(M2C_FIELD(arg0, s32 *, 0xC));
+    temp_r5 = sub_DllField_00000C30(M2C_FIELD(arg0, void **, 0xC));
     sub_DllField_00004218(M2C_FIELD(arg0, u8 **, 8), M2C_FIELD(arg0, s32 *, 0xC));
-    sub_DllField_000197BC(arg0, temp_r5, sub_DllField_00000C30(M2C_FIELD(arg0, s32 *, 0xC)));
+    sub_DllField_000197BC(arg0, temp_r5, sub_DllField_00000C30(M2C_FIELD(arg0, void **, 0xC)));
     sub_DllField_00004220(M2C_FIELD(arg0, u8 **, 8), M2C_FIELD(arg0, s32 *, 0xC));
     temp_r5_2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), s32 *, 0x36C0);
     if (M2C_FIELD(arg0, s32 *, 0x738) == 0xFFFF) {

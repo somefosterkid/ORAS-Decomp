@@ -17,7 +17,7 @@ struct Unk_sub_main_004412AC_Arg0 {
     s32 m_4c;
     u8 m_50;
     u8 pad_51[3];
-    s32 m_54;
+    void *m_54;
     u8 pad_58[8];
     u8 m_60;
     u8 pad_61[399];
