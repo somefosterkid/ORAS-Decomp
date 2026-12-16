@@ -39,7 +39,11 @@ struct Unk_DllBattle_Slot {
     u16 m_unk10;
     u16 m_unk12;
     u16 m_unk14;
-    u8 m_unk16[0xEA];
+    u8 m_unk16[6];
+    u32 m_flag[0x26];
+    u8 m_unkB4[9];
+    u8 m_unkBD;
+    u8 m_unkBE[0x42];
     u8 m_unk100;
     u8 m_unk101;
     u8 m_unk102;
@@ -64,31 +68,26 @@ struct Unk_DllBattle_SlotTable {
 // Battle script command handler object (unknown identity).
 class Unk_DllBattle_Cmd {
 public:
+    typedef bool (Unk_DllBattle_Cmd::*StepFn)(int *seq, const u32 *args);
     Unk_DllBattle_Ctx *m_ctx;
     u8 m_unk04[4];
     Unk_DllBattle_SlotTable *m_table;
-    u8 m_unk0C[0xBC];
+    u8 m_unk0C[0x24];
+    StepFn m_next;
+    u8 m_unk38[0x90];
     Unk_DllBattle_Target *m_target;
 
-    bool StepC4D8(int *seq);
-    bool Step89D4(int *seq);
     bool Step92A8(int *seq);
     bool Step86E4(int *seq, const u32 *args);
     bool Step9B54(int *seq, const u32 *args);
     bool StepB050(int *seq, const u32 *args);
     bool Step7360(int *seq, const u32 *args);
-    bool Step8958(int *seq, const u32 *args);
     bool Step9ADC(int *seq, const u32 *args);
     bool StepF604(int *seq, const u32 *args);
-    bool CmdSlotSet6s(u32 unused, const u32 *args);
     bool CmdSlotRaise6(u32 unused, const u32 *args);
-    bool CmdSlotAct(u32 unused, const u32 *args);
-    bool CmdSlotClear14(u32 unused, const u32 *args);
-    bool CmdSlotSet12(u32 unused, const u32 *args);
-    bool CmdSlotClear208(u32 unused, const u32 *args);
-    bool CmdSlotClear10Call(u32 unused, const u32 *args);
-    bool CmdSlotCall76190(u32 unused, const u32 *args);
-    bool CmdSlotSet14Clr12(u32 unused, const u32 *args);
+    bool Step7608(int *seq, const u32 *args);
+    bool Step10344(int *seq, const u32 *args);
+    bool CmdSlotClearFlags(u32 unused, const u32 *args);
 };
 
 #endif
