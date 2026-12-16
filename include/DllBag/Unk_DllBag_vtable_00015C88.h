@@ -13,6 +13,7 @@ struct Unk_DllBag_vtable_00015C88_Poly {
 // module DllBag; vtable of 3 slots
 class Unk_DllBag_vtable_00015C88 {
 public:
+    Unk_DllBag_vtable_00015C88();  // ctor DllBag:0000BCB0
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual ~Unk_DllBag_vtable_00015C88();  // slots 1,2
     u32 m_4;  // +0x4, 2 fn

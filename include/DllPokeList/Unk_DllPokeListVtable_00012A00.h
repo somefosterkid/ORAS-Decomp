@@ -9,6 +9,7 @@
 // base object Unk_main_vtable_005DD470 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllPokeListVtable_00012A00 {
 public:
+    Unk_DllPokeListVtable_00012A00();  // ctor DllPokeList:0000662C
     virtual ~Unk_DllPokeListVtable_00012A00();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

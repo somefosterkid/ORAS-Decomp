@@ -13,6 +13,7 @@ struct Unk_DllField_vtable_0010AAA4_Poly {
 // module DllField; vtable of 3 slots
 class Unk_DllField_vtable_0010AAA4 {
 public:
+    Unk_DllField_vtable_0010AAA4();  // ctor DllField:000B6590
     virtual void vf0();  // slot 0
     virtual ~Unk_DllField_vtable_0010AAA4();  // slots 1,2
     u8 unk_4[0xc];

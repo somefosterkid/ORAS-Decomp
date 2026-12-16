@@ -18,6 +18,7 @@ struct Unk_DllStartMenu_vtable_000021F4_Poly {
 // module DllStartMenu; vtable of 7 slots
 class Unk_DllStartMenu_vtable_000021F4 {
 public:
+    Unk_DllStartMenu_vtable_000021F4();  // ctor DllStartMenu:00001998
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

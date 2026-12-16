@@ -15,6 +15,7 @@ struct Unk_DllTrialDownload_vtable_00008670_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllTrialDownload_vtable_00008670 {
 public:
+    Unk_DllTrialDownload_vtable_00008670();  // ctor DllTrialDownload:00002E08
     virtual ~Unk_DllTrialDownload_vtable_00008670();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3

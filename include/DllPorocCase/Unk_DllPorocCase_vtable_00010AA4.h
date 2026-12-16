@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPorocCase_vtable_00010AA4_Poly {
     virtual void vf0();
@@ -16,6 +17,7 @@ struct Unk_DllPorocCase_vtable_00010AA4_Poly {
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllPorocCase_vtable_00010AA4 {
 public:
+    Unk_DllPorocCase_vtable_00010AA4(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPorocCase:00004E90
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

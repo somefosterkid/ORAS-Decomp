@@ -17,6 +17,7 @@ struct Unk_DllGts_vtable_00020548_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllGts_vtable_00020548 {
 public:
+    Unk_DllGts_vtable_00020548();  // ctor DllGts:00009E94
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

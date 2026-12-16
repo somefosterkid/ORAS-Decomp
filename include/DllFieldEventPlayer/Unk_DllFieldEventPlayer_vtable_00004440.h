@@ -16,6 +16,7 @@ struct Unk_DllFieldEventPlayer_vtable_00004440_Poly {
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllFieldEventPlayer_vtable_00004440 {
 public:
+    Unk_DllFieldEventPlayer_vtable_00004440();  // ctor DllFieldEventPlayer:00003814
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

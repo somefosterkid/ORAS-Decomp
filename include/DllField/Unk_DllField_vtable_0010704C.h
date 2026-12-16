@@ -17,6 +17,7 @@ struct Unk_DllField_vtable_0010704C_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllField_vtable_0010704C {
 public:
+    Unk_DllField_vtable_0010704C(u32 a1, u32 a2);  // ctor DllField:00014158
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

@@ -16,6 +16,7 @@ struct Unk_DllPuzzle_vtable_0000F4A8_Poly {
 // module DllPuzzle; vtable of 8 slots
 class Unk_DllPuzzle_vtable_0000F4A8 {
 public:
+    Unk_DllPuzzle_vtable_0000F4A8();  // ctor DllPuzzle:00000F28 DllPuzzle:00000F9C DllPuzzle:000012C4 DllPuzzle:00001354 DllPuzzle:00001754
     virtual ~Unk_DllPuzzle_vtable_0000F4A8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

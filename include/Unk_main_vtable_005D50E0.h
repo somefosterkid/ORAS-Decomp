@@ -4,6 +4,9 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005D66D0;
+class Unk_main_vtable_005DA7C0;
+class Unk_main_vtable_005DAC48;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D50E0_Poly {
     virtual void vf0();
@@ -31,6 +34,15 @@ struct Unk_main_vtable_005D50E0_Poly {
 // base object Unk_main_vtable_005D50E0 at +0x294 (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005D50E0 {
 public:
+    Unk_main_vtable_005D50E0();  // ctor code.bin:00178570 code.bin:00184F20 code.bin:0018AC28 code.bin:002052EC code.bin:00205374 code.bin:002067AC code.bin:00208844 code.bin:0023C544 code.bin:0023E97C code.bin:0023F334 code.bin:0023FAB8 code.bin:00249FB0 code.bin:002503EC code.bin:0025874C code.bin:002617E8 code.bin:00261F50 code.bin:0026223C code.bin:00268BD0 code.bin:0026CE54 code.bin:0026E7C4 code.bin:00279614 code.bin:00291DC4 code.bin:00294D2C code.bin:002A1640 code.bin:002A2EE8 code.bin:002A3440 code.bin:002A3710 code.bin:004AD2CC code.bin:0052B860 code.bin:0052BB30
+    Unk_main_vtable_005D50E0(Unk_main_vtable_005D66D0 *a1);  // ctor code.bin:00207FA8
+    Unk_main_vtable_005D50E0(Unk_main_vtable_005D66D0 *a1, u32 a2);  // ctor code.bin:00253970 code.bin:0027C898
+    Unk_main_vtable_005D50E0(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // ctor code.bin:0020675C
+    Unk_main_vtable_005D50E0(u32 a1);  // ctor code.bin:00206718 code.bin:0020677C code.bin:0023C744 code.bin:00265008 code.bin:002A3DE0
+    Unk_main_vtable_005D50E0(u32 a1, Unk_main_vtable_005DA7C0 *a2);  // ctor code.bin:0023F94C
+    Unk_main_vtable_005D50E0(u32 a1, Unk_main_vtable_005DAC48 *a2);  // ctor code.bin:0022429C code.bin:00253BFC code.bin:00551724 code.bin:0055C974
+    Unk_main_vtable_005D50E0(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // ctor code.bin:0024E444
+    Unk_main_vtable_005D50E0(u32 a1, u32 a2);  // ctor code.bin:0020AF40 code.bin:00214ABC code.bin:00225208 code.bin:0022534C code.bin:00225C04 code.bin:002A16E0 code.bin:002A34E0 code.bin:0054F964 code.bin:005676DC
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     void * m_4;  // +0x4, 14 fn

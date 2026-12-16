@@ -8,6 +8,7 @@
 // module DllCommWait; vtable of 6 slots
 class Unk_DllCommWaitVtable_00001100 {
 public:
+    Unk_DllCommWaitVtable_00001100();  // ctor DllCommWait:000008F4 DllCommWait:00000940
     virtual ~Unk_DllCommWaitVtable_00001100();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

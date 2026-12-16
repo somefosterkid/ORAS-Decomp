@@ -30,6 +30,7 @@ struct Unk_DllUSPassage_vtable_000034E0_Poly {
 // module DllUSPassage; vtable of 14 slots
 class Unk_DllUSPassage_vtable_000034E0 {
 public:
+    Unk_DllUSPassage_vtable_000034E0();  // ctor DllUSPassage:00001EF0
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

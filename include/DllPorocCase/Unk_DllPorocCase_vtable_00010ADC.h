@@ -17,6 +17,7 @@ struct Unk_DllPorocCase_vtable_00010ADC_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllPorocCase_vtable_00010ADC {
 public:
+    Unk_DllPorocCase_vtable_00010ADC();  // ctor DllPorocCase:0000ABB8
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

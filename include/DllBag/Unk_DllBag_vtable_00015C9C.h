@@ -18,6 +18,7 @@ struct Unk_DllBag_vtable_00015C9C_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllBag_vtable_00015C9C {
 public:
+    Unk_DllBag_vtable_00015C9C();  // ctor DllBag:000141A0
     virtual ~Unk_DllBag_vtable_00015C9C();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)

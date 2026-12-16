@@ -9,6 +9,7 @@
 // base object Unk_main_vtable_005D6470 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005DA124 {
 public:
+    Unk_main_vtable_005DA124();  // ctor code.bin:0029A334 code.bin:004F8FE8 code.bin:00532820
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

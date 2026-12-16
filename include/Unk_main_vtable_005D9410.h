@@ -17,6 +17,8 @@ struct Unk_main_vtable_005D9410_Poly {
 // base object Unk_main_vtable_005D6B90 at +0x150 (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005D9410 {
 public:
+    Unk_main_vtable_005D9410();  // ctor code.bin:00269338 code.bin:0026937C code.bin:002693B4 code.bin:00284080 code.bin:002962B0 code.bin:002962F4 code.bin:0029EAD0 code.bin:0029EB14 code.bin:00536DB8 code.bin:00536EC4 code.bin:00537CF0 code.bin:00537E3C code.bin:0053B764 code.bin:0053B85C
+    Unk_main_vtable_005D9410(u32 a1, u32 a2);  // ctor code.bin:00296168
     virtual ~Unk_main_vtable_005D9410();  // slots 0,1
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];

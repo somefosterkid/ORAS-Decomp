@@ -19,6 +19,7 @@ struct Unk_DllKawaigari_vtable_000E20EC_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllKawaigari_vtable_000E20EC {
 public:
+    Unk_DllKawaigari_vtable_000E20EC();  // ctor DllKawaigari:0003FBF4
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

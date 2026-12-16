@@ -8,6 +8,7 @@
 // module DllHeading; vtable of 2 slots
 class Unk_DllHeading_vtable_00015260 {
 public:
+    Unk_DllHeading_vtable_00015260();  // ctor DllHeading:00001AF4
     virtual ~Unk_DllHeading_vtable_00015260();  // slots 0,1
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 2 fn

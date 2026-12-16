@@ -8,6 +8,7 @@
 // module DllPuzzle; vtable of 2 slots
 class Unk_DllPuzzle_vtable_0000F4F0 {
 public:
+    Unk_DllPuzzle_vtable_0000F4F0();  // ctor DllPuzzle:0000304C
     virtual ~Unk_DllPuzzle_vtable_0000F4F0();  // slots 0,1
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 2 fn

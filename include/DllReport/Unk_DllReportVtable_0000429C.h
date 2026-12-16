@@ -28,6 +28,7 @@ struct Unk_DllReportVtable_0000429C_Poly {
 // module DllReport; vtable of 6 slots
 class Unk_DllReportVtable_0000429C {
 public:
+    Unk_DllReportVtable_0000429C();  // ctor DllReport:00002F58 DllReport:00002FB8
     virtual ~Unk_DllReportVtable_0000429C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
