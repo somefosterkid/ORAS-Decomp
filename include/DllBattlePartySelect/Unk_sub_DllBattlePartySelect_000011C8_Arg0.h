@@ -7,7 +7,7 @@
 struct Unk_sub_DllBattlePartySelect_000011C8_Arg0 {
     u8 pad_0[88];
     s32 m_58;
-    s32 m_5C;
+    s32 m_5c;
     u8 pad_60[36];
     s32 m_84;
 };

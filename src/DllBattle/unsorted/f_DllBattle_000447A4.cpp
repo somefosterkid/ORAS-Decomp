@@ -21,5 +21,5 @@ extern Unk_BattleSingle data_DllBattle_00109364;
 //! DllBattle:0x000447A4 f_DllBattle_000447A4
 void f_DllBattle_000447A4(Unk_DllBattle_000447A4* a0) {
     data_DllBattle_00109364.Set(0xC04);
-    a0->m_74E = true;
+    a0->m_74e = true;
 }

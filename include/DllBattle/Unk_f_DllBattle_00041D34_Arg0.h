@@ -7,7 +7,7 @@
 struct Unk_f_DllBattle_00041D34_Arg0 {
     u8 pad_0[2184];
     u32 m_888;
-    u8 m_88C;
+    u8 m_88c;
     u8 pad_88D[179];
     u32 m_940;
 };

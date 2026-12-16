@@ -11,9 +11,9 @@ struct Unk_f_DllTitle_000190F4_Arg1 {
     u8 pad_C[12];
     u8 m_18;
     u8 pad_19[1];
-    u16 m_1A;
-    u16 m_1C;
-    u16 m_1E;
+    u16 m_1a;
+    u16 m_1c;
+    u16 m_1e;
     u16 m_20;
     u8 m_22;
     u8 m_23;
@@ -21,8 +21,8 @@ struct Unk_f_DllTitle_000190F4_Arg1 {
     u8 m_25;
     u16 m_26;
     u16 m_28;
-    u16 m_2A;
-    u16 m_2C;
+    u16 m_2a;
+    u16 m_2c;
 };
 
 #endif

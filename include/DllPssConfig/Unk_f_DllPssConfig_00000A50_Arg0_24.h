@@ -6,7 +6,7 @@
 
 struct Unk_f_DllPssConfig_00000A50_Arg0_24 {
     u8 pad_0[13];
-    u8 m_D;
+    u8 m_d;
 };
 
 #endif

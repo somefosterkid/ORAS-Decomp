@@ -17,9 +17,9 @@ extern "C" s32 sub_DllBattleMatch_0000028C(...);
 
 
 extern "C" void sub_DllBattleMatch_00001818(Unk_sub_DllBattleMatch_00001818_Arg0 *arg0) {
-    if ((arg0->m_CC != 0) && (sub_DllBattleMatch_00000274() == 0)) {
-        if (arg0->m_D0 == 1) {
-            sub_DllBattleMatch_0000027C(arg0->m_CC);
+    if ((arg0->m_cc != 0) && (sub_DllBattleMatch_00000274() == 0)) {
+        if (arg0->m_d0 == 1) {
+            sub_DllBattleMatch_0000027C(arg0->m_cc);
         }
     }
     sub_DllBattleMatch_00000284(arg0);

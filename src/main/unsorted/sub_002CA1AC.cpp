@@ -16,13 +16,13 @@ u32 sub_002CA1AC(Unk_Record2CA1AC* dst) {
     sub_002CA678(0x20, &dst->m_f15, sizeof(dst->m_f15));
     sub_002CA678(0x21, &dst->m_f13, sizeof(dst->m_f13));
     sub_002CA678(0x23, &dst->m_f18, sizeof(dst->m_f18));
-    sub_002CA678(0x25, &dst->m_f1C, sizeof(dst->m_f1C));
+    sub_002CA678(0x25, &dst->m_f1c, sizeof(dst->m_f1c));
     sub_002CA678(0x26, &dst->m_f20, sizeof(dst->m_f20));
     sub_002CA678(0x27, &dst->m_f24, sizeof(dst->m_f24));
     sub_002CA678(0x28, dst->m_f00, sizeof(dst->m_f00));
     sub_002CA678(0x29, dst->m_f08, sizeof(dst->m_f08));
     sub_002CA678(0x2A, &dst->m_f28, sizeof(dst->m_f28));
-    sub_002CA678(0x2B, &dst->m_f2C, sizeof(dst->m_f2C));
+    sub_002CA678(0x2B, &dst->m_f2c, sizeof(dst->m_f2c));
     sub_002CA678(0x2C, &dst->m_f34, sizeof(dst->m_f34));
     sub_002CA678(0x2D, &dst->m_f30, sizeof(dst->m_f30));
     sub_002CA678(0x2E, &dst->m_f32, sizeof(dst->m_f32));

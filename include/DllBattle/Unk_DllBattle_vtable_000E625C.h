@@ -13,11 +13,11 @@ struct Unk_DllBattle_000E625C_Slot {
     void* m_00;
     u8 unk_04[4];
     u32 m_08;
-    f32 m_0C;
+    f32 m_0c;
     f32 m_10;
     u8 unk_14[4];
     f32 m_18;
-    void* m_1C;
+    void* m_1c;
 };
 struct Unk_DllBattle_000E625C_Target { u8 unk_0[0xC]; u32 m_valueC; };
 struct Unk_DllBattle_000E625C_Owner { u8 unk_0[0x38]; u8 m_area38[8]; };

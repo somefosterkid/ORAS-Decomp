@@ -1,5 +1,8 @@
 //! DllBag:0x00010EF8 sub_DllBag_00010EF8
 #include "types.h"
+#include "DllBag/sub_DllBag_000001E8.h"
+#include "DllBag/sub_DllBag_000087AC.h"
+#include "DllBag/sub_DllBag_0000BEFC.h"
 #include "DllBag/Unk_sub_DllBag_00010EF8_temp_r4_0.h"
 #include "DllBag/Unk_sub_DllBag_00010EF8_temp_r4.h"
 #include "DllBag/Unk_sub_DllBag_00010EF8_Arg0.h"
@@ -8,9 +11,9 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBag_000001E8(...);
-extern "C" s32 sub_DllBag_000087AC(...);
-extern "C" s32 sub_DllBag_0000BEFC(...);
+
+
+
 
 
 

@@ -12,7 +12,7 @@ extern "C" int sub_DllGts_000004FC(...);
 extern "C" undefined4 sub_DllGts_00005BCC(Unk_sub_DllGts_00005BCC_Arg0 *param_1) {
   undefined4 uVar1;
   
-  if (param_1->m_E0 == '\x01') {
+  if (param_1->m_e0 == '\x01') {
     sub_DllGts_000004FC(param_1->m_10->m_0,param_1->m_30);
     uVar1 = 0x13;
   }

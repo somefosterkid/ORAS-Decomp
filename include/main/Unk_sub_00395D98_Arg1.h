@@ -6,7 +6,7 @@
 
 struct Unk_sub_00395D98_Arg1 {
     u8 pad_0[29];
-    u8 m_1D;
+    u8 m_1d;
     u8 pad_1E[2];
     u32 m_20;
 };

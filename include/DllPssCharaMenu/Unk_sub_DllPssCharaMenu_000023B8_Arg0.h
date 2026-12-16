@@ -8,7 +8,7 @@
 
 struct Unk_sub_DllPssCharaMenu_000023B8_Arg0 {
     u8 pad_0[12];
-    Unk_sub_DllPssCharaMenu_000023B8_temp_r0_3 *m_C;
+    Unk_sub_DllPssCharaMenu_000023B8_temp_r0_3 *m_c;
     u8 m_10;
     u8 pad_11[31];
     s32 m_30;

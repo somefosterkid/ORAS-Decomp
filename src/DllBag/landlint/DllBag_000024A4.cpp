@@ -42,12 +42,12 @@ extern "C" void sub_DllBag_000024A4(Unk_sub_DllBag_000024A4_Arg0 *arg0) {
             _ZdlPv();
             arg0->m_58->m_18 = 0;
         }
-        sub_DllBag_0000C104(arg0, arg0->m_3C);
+        sub_DllBag_0000C104(arg0, arg0->m_3c);
         temp_r5 = temp_r4->m_4;
-        temp_r0 = temp_r5->m_1C;
+        temp_r0 = temp_r5->m_1c;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);
-            temp_r5->m_1C = 0;
+            temp_r5->m_1c = 0;
         }
         temp_r5_2 = temp_r4->m_4;
         temp_r0_2 = temp_r5_2->m_18;

@@ -15,9 +15,9 @@ extern "C" int sub_DllEshop_00000490(...);
 extern "C" int sub_DllEshop_00000498(...);
 extern "C" void sub_DllEshop_00002214(Unk_sub_DllEshop_00002214_Arg0 *param_1)
 {
-  sub_DllEshop_00000478(param_1->m_5C,param_1->m_58,0);
-  sub_DllEshop_00000478(param_1->m_5C,param_1->m_58,1);
-  sub_DllEshop_00000480(param_1->m_5C,0);
+  sub_DllEshop_00000478(param_1->m_5c,param_1->m_58,0);
+  sub_DllEshop_00000478(param_1->m_5c,param_1->m_58,1);
+  sub_DllEshop_00000480(param_1->m_5c,0);
   if (param_1->m_84 != 0) {
     sub_DllEshop_00000488(param_1->m_84,0);
   }
@@ -27,7 +27,7 @@ extern "C" void sub_DllEshop_00002214(Unk_sub_DllEshop_00002214_Arg0 *param_1)
   if (param_1->m_94 != 0) {
     sub_DllEshop_00000498();
   }
-  param_1->m_7C = 1;
+  param_1->m_7c = 1;
   return;
 }
 

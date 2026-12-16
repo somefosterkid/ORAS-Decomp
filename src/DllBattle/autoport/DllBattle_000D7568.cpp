@@ -19,10 +19,10 @@ extern "C" void sub_DllBattle_000D7C7C(Unk_sub_DllBattle_000D7C7C_Arg0 *param_1,
   uVar2 = param_2[2];
   param_1->m_4 = *param_2;
   param_1->m_8 = uVar1;
-  param_1->m_C = uVar2;
+  param_1->m_c = uVar2;
   uVar1 = param_2[1];
   uVar2 = param_2[2];
-  param_1->m_1C = *param_2;
+  param_1->m_1c = *param_2;
   param_1->m_20 = uVar1;
   param_1->m_24 = uVar2;
   uVar1 = param_3[1];
@@ -30,7 +30,7 @@ extern "C" void sub_DllBattle_000D7C7C(Unk_sub_DllBattle_000D7C7C_Arg0 *param_1,
   param_1->m_10 = *param_3;
   param_1->m_14 = uVar1;
   param_1->m_18 = uVar2;
-  param_1->m_2C = param_4;
+  param_1->m_2c = param_4;
   param_1->m_28 = 0;
   param_1->m_30 = 0;
   return;

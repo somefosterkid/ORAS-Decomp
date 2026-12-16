@@ -19,8 +19,8 @@ extern "C" void sub_main_00405ED4(Unk_sub_main_00405ED4_Arg0 *arg0) {
 
     temp_r4 = arg0->m_4;
     temp_r8 = arg0->m_8;
-    temp_r6 = sub_main_003FE270(temp_r8, arg0->m_C);
-    temp_r7 = sub_main_003FE270(temp_r8, arg0->m_E);
+    temp_r6 = sub_main_003FE270(temp_r8, arg0->m_c);
+    temp_r7 = sub_main_003FE270(temp_r8, arg0->m_e);
     temp_r0 = sub_main_003FE270(temp_r8, arg0->m_10);
     temp_r2 = temp_r4->m_33;
     switch (temp_r2) {                              /* irregular */

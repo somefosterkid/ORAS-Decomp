@@ -41,19 +41,19 @@ extern "C" void sub_main_00360E7C(Unk_sub_main_00360E7C_Arg0 *arg0) {
             _ZdlPv();
             temp_r5->m_18 = 0;
         }
-        arg0->m_C->m_4 = 0;
-        arg0->m_C->m_8 = 0;
-        arg0->m_C->m_C = 0;
-        arg0->m_C->m_10 = 0;
+        arg0->m_c->m_4 = 0;
+        arg0->m_c->m_8 = 0;
+        arg0->m_c->m_c = 0;
+        arg0->m_c->m_10 = 0;
         temp_r0 = arg0->m_10;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);
             arg0->m_10 = 0;
         }
-        temp_r0_2 = arg0->m_C;
+        temp_r0_2 = arg0->m_c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);
-            arg0->m_C = 0;
+            arg0->m_c = 0;
         }
         temp_r0_3 = arg0->m_8;
         if (temp_r0_3 != 0) {

@@ -8,7 +8,7 @@ struct Unk_f_DllBattle_00063F7C_Arg0 {
     u32 m_0;
     u32 m_4;
     u8 pad_8[19];
-    u8 m_1B;
+    u8 m_1b;
 };
 
 #endif

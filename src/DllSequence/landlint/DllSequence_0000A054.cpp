@@ -16,10 +16,10 @@ extern "C" void sub_DllSequence_0000A054(Unk_sub_DllSequence_0000A054_Arg0 *arg0
     Unk_sub_DllSequence_0000A054_temp_r0 *temp_r0;
     Unk_sub_DllSequence_0000A054_temp_r0_2 *temp_r0_2;
 
-    temp_r0 = arg0->m_3C;
+    temp_r0 = arg0->m_3c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
-        arg0->m_3C = 0;
+        arg0->m_3c = 0;
         temp_r0_2 = arg0->m_38;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);

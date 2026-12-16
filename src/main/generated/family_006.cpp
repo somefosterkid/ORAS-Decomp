@@ -62,7 +62,7 @@ void sub_0043282C(Unk_Link170414* o, u32* src, u32 v)
 {
     u32 x = *src;
     o->m_38 = x;
-    o->m_5C = v;
+    o->m_5c = v;
     sub_00170414(&o->m_30, x, v);
 }
 

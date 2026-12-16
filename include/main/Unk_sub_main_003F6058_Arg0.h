@@ -6,9 +6,9 @@
 
 struct Unk_sub_main_003F6058_Arg0 {
     u8 pad_0[14000];
-    u32 m_36B0;
+    u32 m_36b0;
     u8 pad_36B4[8];
-    u32 m_36BC;
+    u32 m_36bc;
 };
 
 #endif

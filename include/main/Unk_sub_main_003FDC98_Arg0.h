@@ -9,11 +9,11 @@ struct Unk_sub_main_003FDC98_Arg0 {
     Unk_sub_main_003FDC98_Arg2 *m_0;
     s32 m_4;
     s32 m_8;
-    s32 m_C;
+    s32 m_c;
     s8 m_10;
     s8 m_11;
     u8 pad_12[10];
-    s32 m_1C;
+    s32 m_1c;
     u8 m_20;
 };
 

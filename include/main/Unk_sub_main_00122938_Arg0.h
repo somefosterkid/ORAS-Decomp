@@ -10,7 +10,7 @@ struct Unk_sub_main_00122938_Arg0 {
     u8 pad_8[8];
     s32 m_10;
     u8 pad_14[8];
-    s32 m_1C;
+    s32 m_1c;
 };
 
 #endif

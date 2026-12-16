@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllKawaigariArrange_00003384_Arg0_34 {
     u8 pad_0[12];
-    Unk_sub_DllKawaigariArrange_00003384_Arg0_34_C *m_C;
+    Unk_sub_DllKawaigariArrange_00003384_Arg0_34_C *m_c;
 };
 
 #endif

@@ -9,7 +9,7 @@ struct Unk_sub_DllContest_000008A8_Arg0 {
     u8 pad_0[0x10];
     Vec3 m_10;
     u8 pad_1C[0x30];
-    u8 m_4C;
+    u8 m_4c;
 };
 
 #endif

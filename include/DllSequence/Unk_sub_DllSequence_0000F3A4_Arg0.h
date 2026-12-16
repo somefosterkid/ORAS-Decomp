@@ -9,7 +9,7 @@ struct Unk_sub_DllSequence_0000F3A4_Arg0 {
     s32 m_10;
     u8 pad_14[4];
     s32 m_18;
-    s32 m_1C;
+    s32 m_1c;
     s32 m_20;
 };
 

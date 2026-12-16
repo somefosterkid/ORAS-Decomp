@@ -20,10 +20,10 @@ extern "C" void sub_main_00364640(Unk_sub_main_00364640_Arg0 *arg0) {
 
     sub_main_0038CFA8(arg0->m_38);
     sub_main_0038B2EC(arg0->m_38);
-    temp_r0 = arg0->m_3C;
+    temp_r0 = arg0->m_3c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_4(temp_r0);
-        arg0->m_3C = 0;
+        arg0->m_3c = 0;
     }
     temp_r0_2 = arg0->m_38;
     if (temp_r0_2 != 0) {

@@ -19,12 +19,12 @@ extern "C" void sub_DllLiveCup_00008158(Unk_sub_DllLiveCup_00008158_Arg0 *param_
     sub_DllLiveCup_000005A8(0x60000,0,0xffffffff, 0);
     iVar1 = param_1->m_54;
     sub_DllLiveCup_00000388(iVar1,1,1,0x16);
-    sub_DllLiveCup_00000328(iVar1->m_5C,1,0x7b, 1);
-    sub_DllLiveCup_00000328(iVar1->m_5C,1,0x82,0);
-    sub_DllLiveCup_00000328(iVar1->m_5C,1,0x7f,0);
+    sub_DllLiveCup_00000328(iVar1->m_5c,1,0x7b, 1);
+    sub_DllLiveCup_00000328(iVar1->m_5c,1,0x82,0);
+    sub_DllLiveCup_00000328(iVar1->m_5c,1,0x7f,0);
     iVar1 = param_1->m_10;
-    iVar1->m_B8 = 1;
-    sub_DllLiveCup_00000580(iVar1->m_B4,1);
+    iVar1->m_b8 = 1;
+    sub_DllLiveCup_00000580(iVar1->m_b4,1);
     param_1->m_34 = 1;
   }
   return;

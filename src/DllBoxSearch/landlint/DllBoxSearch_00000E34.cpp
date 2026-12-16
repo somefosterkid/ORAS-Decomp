@@ -39,7 +39,7 @@ extern "C" s32 sub_DllBoxSearch_00000E34(Unk_sub_DllBoxSearch_00000E34_Arg0 *arg
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);
         }
-        temp_r0_2 = arg0->m_28->m_4C;
+        temp_r0_2 = arg0->m_28->m_4c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);
         }
@@ -65,7 +65,7 @@ extern "C" s32 sub_DllBoxSearch_00000E34(Unk_sub_DllBoxSearch_00000E34_Arg0 *arg
         arg0->m_28 = 0;
         sub_DllBoxSearch_000002B8(arg0->m_48);
         sub_DllBoxSearch_000002B8(arg0->m_44);
-        sub_DllBoxSearch_000002C0(&arg0->m_2C);
+        sub_DllBoxSearch_000002C0(&arg0->m_2c);
         var_r0 = 1;
     }
     return var_r0;

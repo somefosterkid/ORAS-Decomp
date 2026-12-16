@@ -10,7 +10,7 @@ struct Unk_sub_DllPorocCase_000095D0_Arg0 {
     u8 pad_0[116];
     Unk_sub_DllPorocCase_000095D0_Arg0_74 *m_74;
     Unk_sub_DllPorocCase_000095D0_Arg0_78 *m_78;
-    s8 m_7C;
+    s8 m_7c;
 };
 
 #endif

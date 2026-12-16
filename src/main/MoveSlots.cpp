@@ -9,7 +9,7 @@ extern u16 sub_00153344(const void*, u32);
 // unmatched (13w, regs): 0x003B24C8 sub_003B24C8
 void sub_003B24C8(Unk_MoveSlots* self, Unk_Pair* p)
 {
-    sub_0014EB80(self->m_18, self->m_1A);
+    sub_0014EB80(self->m_18, self->m_1a);
     u32 n = sub_0014EB30();
     for (u32 i = 0; i < n; i++) {
         s32 f0 = 0;

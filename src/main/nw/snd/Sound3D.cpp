@@ -45,7 +45,7 @@ namespace nw {namespace snd {
 //! 0x0032AF20 _ZN2nw3snd12Sound3DParam5ResetEv
 void Sound3DParam::Reset() {
     m_18 = 0;
-    m_1C = 0;
+    m_1c = 0;
     m_20 = 0;
     m_panRange = 0.5f;
     m_28 = 1;
@@ -55,8 +55,8 @@ void Sound3DParam::Reset() {
 //! 0x0032AF70 _ZN2nw3snd17Sound3DActorParam5ResetEv
 void Sound3DActorParam::Reset() {
     m_04 = 0;
-    m_0C = 0x2F;
-    m_0D = 0;
+    m_0c = 0x2F;
+    m_0d = 0;
 }
 
 //! 0x0032B48C _ZN2nw3snd14SoundStartable10StartSoundEPvjS2_
@@ -89,7 +89,7 @@ void* DestroySoundDataManager(void* obj) {
 void MemorySoundArchive::Clear() {
     m_14 = 0;
     m_18 = 0;
-    m_1C = 0;
+    m_1c = 0;
 }
 
 //! 0x0032E54C _ZN2nw3snd8FxReverb9SetBufferEPvj

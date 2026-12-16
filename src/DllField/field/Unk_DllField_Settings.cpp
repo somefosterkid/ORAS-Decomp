@@ -5,10 +5,10 @@ void Unk_DllField_Settings::Set6D(u8 v) {
     Unk_DllField_SettingsTarget* t = m_target;
     u8 w = v;
     if (t) {
-        t->m_8D = w;
+        t->m_8d = w;
         f_DllField_00093AA0(t);
     }
-    m_6D = w;
+    m_6d = w;
 }
 
 //! DllField:0x00006970 _ZN21Unk_DllField_Settings5Set70Ej
@@ -27,10 +27,10 @@ void Unk_DllField_Settings::Set6C(u8 v) {
     Unk_DllField_SettingsTarget* t = m_target;
     u8 w = v;
     if (t) {
-        t->m_8C = w;
+        t->m_8c = w;
         f_DllField_00093AA0(t);
     }
-    m_6C = w;
+    m_6c = w;
 }
 
 //! DllField:0x000069D8 _ZN21Unk_DllField_Settings5Set68Ej
@@ -49,10 +49,10 @@ void Unk_DllField_Settings::Set6E(u8 v) {
     Unk_DllField_SettingsTarget* t = m_target;
     u8 w = v;
     if (t) {
-        t->m_8E = w;
+        t->m_8e = w;
         f_DllField_00093AA0(t);
     }
-    m_6E = w;
+    m_6e = w;
 }
 
 //! DllField:0x00006A20 _ZN21Unk_DllField_Settings5Set74Eh

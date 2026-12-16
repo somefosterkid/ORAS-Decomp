@@ -8,7 +8,7 @@ struct Unk_sub_DllSequence_0000C728_temp_r0 {
     u8 pad_0[56];
     s32 m_38;
     u8 pad_3C[562];
-    u8 m_26E;
+    u8 m_26e;
 };
 
 #endif

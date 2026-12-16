@@ -15,14 +15,14 @@ extern "C" void sub_DllBattle_00057478(Unk_sub_DllBattle_00057478_Arg0 *arg0, s3
     s32 temp_r6;
 
     temp_r6 = data_DllBattle_00104AC8.m_4;
-    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_E0, 0x18, temp_r6, 0);
-    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_E0, 0x2C, temp_r6, 0xE);
-    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_E0, 0x32, temp_r6, 0xF);
-    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_E0, 0x30, temp_r6, 0x10);
-    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_E0, 0x1C, temp_r6, 0x4A);
+    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_e0, 0x18, temp_r6, 0);
+    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_e0, 0x2C, temp_r6, 0xE);
+    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_e0, 0x32, temp_r6, 0xF);
+    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_e0, 0x30, temp_r6, 0x10);
+    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_e0, 0x1C, temp_r6, 0x4A);
     if (arg1 != 4) {
-        sub_DllBattle_000016B8(&arg0->m_4, arg0->m_E0, 0x38, temp_r6, 0x3B);
+        sub_DllBattle_000016B8(&arg0->m_4, arg0->m_e0, 0x38, temp_r6, 0x3B);
         return;
     }
-    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_E0, 0x38, temp_r6, 0x43);
+    sub_DllBattle_000016B8(&arg0->m_4, arg0->m_e0, 0x38, temp_r6, 0x43);
 }

@@ -34,7 +34,7 @@ u32 f_DllPssRuleSelect_00000380(Unk_f_DllPssRuleSelect_00000380_Arg0 *a0)
         return v0;
     }
     a0->m_25 = (u8)1;
-    a0->m_20->m_1C = (u8)2;
+    a0->m_20->m_1c = (u8)2;
     return 2;
 }
 
@@ -42,7 +42,7 @@ u32 f_DllPssRuleSelect_00000380(Unk_f_DllPssRuleSelect_00000380_Arg0 *a0)
 void f_DllPssRuleSelect_0000066C(Unk_f_DllPssRuleSelect_0000066C_Arg0 *a0)
 {
     a0->m_25 = (u8)1;
-    a0->m_20->m_1C = (u8)1;
+    a0->m_20->m_1c = (u8)1;
     f_DllPssRuleSelect_000001E8((u32)0x60008, (u32)0, (u32)0xFFFFFFFF, (u32)0);
 }
 
@@ -112,7 +112,7 @@ u32 f_DllPssRuleSelect_00000714(u8 *a0)
 //! DllPssRuleSelect:0x00000B20 f_DllPssRuleSelect_00000B20
 u32 f_DllPssRuleSelect_00000B20(Unk_f_DllPssRuleSelect_00000B20_Arg0 *a0, u32 a1, u8 a2)
 {
-    a0->m_28D = a2;
+    a0->m_28d = a2;
     return 1;
 }
 

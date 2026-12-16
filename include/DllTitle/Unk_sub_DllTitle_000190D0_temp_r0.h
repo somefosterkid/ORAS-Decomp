@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllTitle_000190D0_temp_r0 {
     u8 pad_0[12];
-    Unk_sub_DllTitle_000190D0_temp_r0_2 *m_C;
+    Unk_sub_DllTitle_000190D0_temp_r0_2 *m_c;
 };
 
 #endif

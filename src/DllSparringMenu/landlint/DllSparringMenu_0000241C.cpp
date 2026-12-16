@@ -49,7 +49,7 @@ extern "C" void sub_DllSparringMenu_0000241C(Unk_sub_DllSparringMenu_0000241C_Ar
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_4(temp_r0_2);
     }
-    temp_r0_3 = arg0->m_C;
+    temp_r0_3 = arg0->m_c;
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
     }
@@ -75,5 +75,5 @@ extern "C" void sub_DllSparringMenu_0000241C(Unk_sub_DllSparringMenu_0000241C_Ar
     }
     _ZdlPv(arg0->m_28);
     arg0->m_28 = 0;
-    sub_DllSparringMenu_00000480(&arg0->m_2C);
+    sub_DllSparringMenu_00000480(&arg0->m_2c);
 }

@@ -12,7 +12,7 @@ struct Unk_sub_main_0048C788_Arg0 {
     u8 pad_C[20];
     Unk_sub_main_0048C788_temp_r0 *m_20;
     u8 pad_24[8];
-    u8 m_2C;
+    u8 m_2c;
 };
 
 #endif

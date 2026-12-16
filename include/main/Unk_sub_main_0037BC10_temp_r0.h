@@ -6,16 +6,16 @@
 
 struct Unk_sub_main_0037BC10_temp_r0 {
     u8 pad_0[944];
-    f32 m_3B0;
-    f32 m_3B4;
-    f32 m_3B8;
-    f32 m_3BC;
-    f32 m_3C0;
-    f32 m_3C4;
-    f32 m_3C8;
-    f32 m_3CC;
+    f32 m_3b0;
+    f32 m_3b4;
+    f32 m_3b8;
+    f32 m_3bc;
+    f32 m_3c0;
+    f32 m_3c4;
+    f32 m_3c8;
+    f32 m_3cc;
     u8 pad_3D0[16];
-    s8 m_3E0;
+    s8 m_3e0;
 };
 
 #endif

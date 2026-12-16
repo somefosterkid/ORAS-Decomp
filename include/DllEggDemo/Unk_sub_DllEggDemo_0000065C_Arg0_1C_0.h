@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllEggDemo_0000065C_Arg0_1C_0 {
     u8 pad_0[44];
-    u8 m_2C;
+    u8 m_2c;
 };
 
 #endif

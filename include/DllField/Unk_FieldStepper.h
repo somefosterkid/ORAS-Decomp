@@ -7,7 +7,7 @@
 class Unk_FieldStepper {
 public:
     u8 m_unk00[0xC];
-    s32 m_0C;
+    s32 m_0c;
     u8 m_10;
     s8 m_11;
     s8 m_12;

@@ -11,7 +11,7 @@ struct Unk_sub_DllPssIconSelect_00001004_Arg0 {
     u8 pad_14[108];
     Unk_sub_DllPssIconSelect_00001004_Arg0_80 *m_80;
     u8 pad_84[6];
-    u8 m_8A;
+    u8 m_8a;
 };
 
 #endif

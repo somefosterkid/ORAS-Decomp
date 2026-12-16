@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllField_0005FD44_Ret1_C_48 {
     u8 pad_0[416];
-    Unk_sub_DllField_0005FD44_temp_r4 *m_1A0;
+    Unk_sub_DllField_0005FD44_temp_r4 *m_1a0;
 };
 
 #endif

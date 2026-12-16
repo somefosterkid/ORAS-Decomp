@@ -11,6 +11,6 @@ extern "C" void sub_main_00336B18(Unk_sub_main_00336B18_Arg0 *arg0) {
     arg0->m_14 = 0.0f;
     arg0->m_18 = 1.0f;
     arg0->m_10 = 0;
-    arg0->m_1C = 0;
-    arg0->m_1D = 0;
+    arg0->m_1c = 0;
+    arg0->m_1d = 0;
 }

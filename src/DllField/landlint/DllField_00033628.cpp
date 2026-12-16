@@ -24,7 +24,7 @@ extern "C" void sub_DllField_00033628(Unk_sub_DllField_00033628_Arg0 *arg0) {
     if (var_r0 != 0) {
         var_r0 = sub_DllField_00000280(var_r0, arg0->m_24);
     }
-    arg0->m_2C = var_r0;
+    arg0->m_2c = var_r0;
     var_r0_2 = sub_DllField_000001F8(0xC, arg0->m_24);
     if (var_r0_2 != 0) {
         var_r0_2 = sub_DllField_00000280(var_r0_2, arg0->m_28);

@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllUSAreaBridge_00002224_Arg0 {
     u8 pad_0[12];
-    Unk_sub_DllUSAreaBridge_00002224_temp_r0 *m_C;
+    Unk_sub_DllUSAreaBridge_00002224_temp_r0 *m_c;
 };
 
 #endif

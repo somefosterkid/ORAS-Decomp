@@ -9,7 +9,7 @@ struct Unk_sub_DllBattleVideoPlayer_000024C4_Arg0 {
     u8 pad_0[36];
     s32 m_24;
     u8 pad_28[1232];
-    Unk_sub_DllBattleVideoPlayer_000024C4_temp_r4 *m_4F8;
+    Unk_sub_DllBattleVideoPlayer_000024C4_temp_r4 *m_4f8;
 };
 
 #endif

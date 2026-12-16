@@ -9,7 +9,7 @@ struct Unk_sub_DllBag_00003FA0_Arg0_58 {
     u8 pad_0[4];
     Unk_sub_DllBag_00003FA0_temp_r4 *m_4;
     u8 pad_8[1908];
-    s32 m_77C;
+    s32 m_77c;
 };
 
 #endif

@@ -10,12 +10,12 @@ struct Unk_sub_DllField_0009FB54_Arg0 {
     u8 pad_1[3];
     s32 m_4;
     u8 pad_8[4];
-    Unk_sub_DllField_0009FB54_temp_r0 *m_C;
+    Unk_sub_DllField_0009FB54_temp_r0 *m_c;
     u8 pad_10[2704];
-    s32 m_AA0;
-    s32 m_AA4;
+    s32 m_aa0;
+    s32 m_aa4;
     u8 pad_AA8[84];
-    s32 m_AFC;
+    s32 m_afc;
 };
 
 #endif

@@ -12,14 +12,14 @@ typedef unsigned long long u64;
 extern Unk_data_00669D68 data_00669D68;
 
 extern "C" void sub_main_0023E5F0(Unk_sub_main_0023E5F0_Arg0 *arg0) {
-    arg0->m_2D4 = 0;
-    arg0->m_2D8 = 0;
-    arg0->m_2DC = 0;
-    arg0->m_2E0 = 0;
-    arg0->m_2E4 = 0;
+    arg0->m_2d4 = 0;
+    arg0->m_2d8 = 0;
+    arg0->m_2dc = 0;
+    arg0->m_2e0 = 0;
+    arg0->m_2e4 = 0;
     arg0->m_158 = 0;
-    arg0->m_15C = 0;
-    data_00669D68.m_4C = 0;
+    arg0->m_15c = 0;
+    data_00669D68.m_4c = 0;
     data_00669D68.m_50 = 0;
     data_00669D68.m_54 = 0;
     data_00669D68.m_58 = 0;

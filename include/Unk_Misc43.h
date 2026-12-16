@@ -20,15 +20,15 @@ public:
     u32 m_34;
     u32 m_38;
     u8 unk_3C[0x20];
-    u32 m_5C;
+    u32 m_5c;
 };
 
 class Unk_Flag8A {
 public:
     u8 unk_0[0x8A];
-    u8 m_8A;
+    u8 m_8a;
     u8 unk_8B[0x15];
-    u8 m_A0;
+    u8 m_a0;
 };
 
 class Unk_QuadHolder {
@@ -42,7 +42,7 @@ public:
 class Unk_QuadSrc {
 public:
     u8 unk_0[0xA0];
-    Unk_Quad m_A0;
+    Unk_Quad m_a0;
 };
 
 class Unk_HexaHolder {
@@ -54,7 +54,7 @@ public:
 class Unk_Target0D04 {
 public:
     u8 unk_0[0xD04];
-    u8 m_D04;
+    u8 m_d04;
 };
 
 class Unk_Flag57 {
@@ -68,7 +68,7 @@ public:
 class Unk_Short0C0 {
 public:
     u8 unk_0[0xC0];
-    u16 m_C0;
+    u16 m_c0;
 };
 
 class Unk_Slot0C {
@@ -76,13 +76,13 @@ public:
     u32 unk_0;
     u32 unk_4;
     void* m_8;
-    void* m_C;
+    void* m_c;
 };
 
 class Unk_Registry60 {
 public:
     u8 unk_0[0x1C];
-    u32 m_1C;
+    u32 m_1c;
 };
 
 class Unk_Registry {

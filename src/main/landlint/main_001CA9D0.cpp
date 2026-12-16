@@ -15,8 +15,8 @@ extern "C" void sub_main_001CA9D0(Unk_sub_main_001CA9D0_Arg0 *arg0, s32 arg1) {
         return;
     }
     sub_main_001CBAAC(&arg0->m_4);
-    sub_main_001CBAAC(&arg0->m_1C, arg1);
-    if (arg0->m_3C & 1) {
+    sub_main_001CBAAC(&arg0->m_1c, arg1);
+    if (arg0->m_3c & 1) {
         sub_main_001CF630(arg0, arg0->m_0);
     }
 }

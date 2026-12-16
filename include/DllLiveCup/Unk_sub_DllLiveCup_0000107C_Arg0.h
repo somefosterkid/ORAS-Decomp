@@ -6,8 +6,8 @@
 
 struct Unk_sub_DllLiveCup_0000107C_Arg0 {
     u8 pad_0[180];
-    s32 m_B4;
-    u8 m_B8;
+    s32 m_b4;
+    u8 m_b8;
 };
 
 #endif

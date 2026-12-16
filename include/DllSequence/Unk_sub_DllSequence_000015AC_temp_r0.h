@@ -9,7 +9,7 @@ struct Unk_sub_DllSequence_000015AC_temp_r0 {
     s32 m_144;
     s8 m_148;
     u8 pad_149[395];
-    s32 m_2D4;
+    s32 m_2d4;
 };
 
 #endif

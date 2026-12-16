@@ -9,10 +9,10 @@ struct Unk_sub_main_00349F64_Arg0 {
     f32 m_94;
     f32 m_98;
     u8 pad_9C[12];
-    u8 m_A8;
-    u8 m_A9;
+    u8 m_a8;
+    u8 m_a9;
     u8 pad_AA[26];
-    f32 m_C4;
+    f32 m_c4;
 };
 
 #endif

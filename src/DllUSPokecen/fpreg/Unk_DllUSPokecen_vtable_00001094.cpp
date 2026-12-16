@@ -22,12 +22,12 @@ void Unk_DllUSPokecen_vtable_00001094::vf8()
             delete m_24[i];
         m_24[i] = 0;
     }
-    m_2C[0].EndCommand();
+    m_2c[0].EndCommand();
     for (i = 0; i < 7; i++)
-        m_3C[i].EndCommand();
+        m_3c[i].EndCommand();
     for (i = 0; i < 4; i++)
         m_100[i].EndCommand();
-    if (m_0C)
-        delete m_0C;
-    m_0C = 0;
+    if (m_0c)
+        delete m_0c;
+    m_0c = 0;
 }

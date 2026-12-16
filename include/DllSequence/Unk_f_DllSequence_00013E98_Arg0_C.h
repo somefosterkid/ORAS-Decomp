@@ -6,7 +6,7 @@
 
 struct Unk_f_DllSequence_00013E98_Arg0_C {
     u8 pad_0[744];
-    u32 m_2E8;
+    u32 m_2e8;
 };
 
 #endif

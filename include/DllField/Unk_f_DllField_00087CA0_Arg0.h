@@ -9,7 +9,7 @@ struct Unk_f_DllField_00087CA0_Arg0 {
     u8 pad_2[2];
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u32 m_10;
     u32 m_14;
     u8 pad_18[8];
@@ -17,7 +17,7 @@ struct Unk_f_DllField_00087CA0_Arg0 {
     u32 m_24;
     u8 pad_28[16];
     u32 m_38;
-    u32 m_3C;
+    u32 m_3c;
     u32 m_40;
 };
 

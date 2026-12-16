@@ -45,7 +45,7 @@ extern "C" void sub_main_00370C7C(Unk_sub_main_00370C7C_Arg0 *arg0, s8 arg1, s8 
             { arg0->m_64 = var_r1; break; }
         }
     }
-    if (arg0->m_5C != 0) {
+    if (arg0->m_5c != 0) {
         sub_main_00370A94(arg0, arg0->m_64);
     }
 }

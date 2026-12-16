@@ -11,9 +11,9 @@ extern "C" s32 sub_main_003A3334(...);
 
 
 extern "C" void _ZN24Unk_main_vtable_005DCC408ReleaseBEv(Unk__ZN24Unk_main_vtable_005DCC408ReleaseBEv_Arg0 *arg0) {
-    if (arg0->m_6C != 0) {
+    if (arg0->m_6c != 0) {
         sub_main_003A3334();
         sub_main_00371864(arg0->m_58);
-        arg0->m_6C = 0U;
+        arg0->m_6c = 0U;
     }
 }

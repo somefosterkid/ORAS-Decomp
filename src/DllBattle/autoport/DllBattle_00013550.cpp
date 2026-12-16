@@ -15,8 +15,8 @@ extern "C" void sub_DllBattle_00013550(Unk_sub_DllBattle_00013550_Arg0 *param_1,
 
   param_1->m_34 = param_1->m_34 * in_s0;
   param_1->m_38 = param_1->m_38 * in_s0;
-  param_1->m_3C = param_1->m_3C * in_s0;
-  param_1->m_4C = 1;
+  param_1->m_3c = param_1->m_3c * in_s0;
+  param_1->m_4c = 1;
   return;
 }
 

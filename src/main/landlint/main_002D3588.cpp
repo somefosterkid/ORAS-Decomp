@@ -11,10 +11,10 @@ extern "C" s32 sub_main_002D3218(...);
 extern "C" s32 sub_main_002D3588(Unk_sub_main_002D3588_Arg0 *arg0) {
     s32 var_r1;
 
-    if (arg0->m_69D != 0) {
+    if (arg0->m_69d != 0) {
         var_r1 = 0x45;
     } else {
         var_r1 = 0x3F;
     }
-    return sub_main_002D3218(&arg0->m_724, &arg0->m_6C4, 0x5B01CD, 6, 0, var_r1) + 0x10;
+    return sub_main_002D3218(&arg0->m_724, &arg0->m_6c4, 0x5B01CD, 6, 0, var_r1) + 0x10;
 }

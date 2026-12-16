@@ -23,7 +23,7 @@ extern "C" void sub_main_004C7A80(Unk_sub_main_004C7A80_Arg0 *arg0, Unk_sub_main
     } else {
         arg1->m_0 = 0.0f;
     }
-    if ((arg1->m_0 == 0.0f) && (arg0->m_C != 0)) {
+    if ((arg1->m_0 == 0.0f) && (arg0->m_c != 0)) {
         temp_r2_2 = arg0->m_8->m_0;
         if (temp_r2_2 & 0x20000000) {
             arg1->m_0 = -1.0f;
@@ -39,7 +39,7 @@ extern "C" void sub_main_004C7A80(Unk_sub_main_004C7A80_Arg0 *arg0, Unk_sub_main
     } else {
         arg1->m_4 = 0.0f;
     }
-    if ((arg1->m_4 == 0.0f) && (arg0->m_C != 0)) {
+    if ((arg1->m_4 == 0.0f) && (arg0->m_c != 0)) {
         temp_r0 = arg0->m_8->m_0;
         if (temp_r0 & 0x80000000) {
             arg1->m_4 = -1.0f;

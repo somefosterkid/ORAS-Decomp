@@ -20,7 +20,7 @@ extern "C" void sub_DllBag_00009C9C(Unk_sub_DllBag_00009C9C_Arg0 *param_1, undef
   undefined4 uVar2;
   int iVar3;
   
-  sub_DllBag_00000358(0x1a,param_2,param_1->m_8->m_2C,0,0);
+  sub_DllBag_00000358(0x1a,param_2,param_1->m_8->m_2c,0,0);
   uVar1 = sub_DllBag_000005B8(param_3);
   uVar2 = sub_DllBag_00000470(param_3);
   iVar3 = sub_DllBag_000006F0(uVar2,uVar1);

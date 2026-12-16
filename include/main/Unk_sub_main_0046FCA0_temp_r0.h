@@ -8,7 +8,7 @@
 struct Unk_sub_main_0046FCA0_temp_r0 {
     Unk_sub_main_0046FCA0_temp_r0_0 *m_0;
     u8 pad_4[70];
-    u16 m_4A;
+    u16 m_4a;
 };
 
 #endif

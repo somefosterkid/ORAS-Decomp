@@ -14,7 +14,7 @@ extern "C" undefined4 sub_DllTitle_0001B928(Unk_sub_DllTitle_0001B928_Arg0 *para
 {
   undefined4 uVar1;
   
-  uVar1 = param_1->m_C;
+  uVar1 = param_1->m_c;
   *param_2 = param_1->m_8;
   param_2[1] = uVar1;
   return 0;

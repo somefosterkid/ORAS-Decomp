@@ -25,6 +25,6 @@ extern "C" void sub_DllPuzzle_00007154(Unk_sub_DllPuzzle_00007154_Arg0 *arg0) {
         sub_DllPuzzle_000001F8(arg0->m_14);
         arg0->m_14 = 0;
         arg0->m_20 = 0;
-        arg0->m_1C = 0xFFFF;
+        arg0->m_1c = 0xFFFF;
     }
 }

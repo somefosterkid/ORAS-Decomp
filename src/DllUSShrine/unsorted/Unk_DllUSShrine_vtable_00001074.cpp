@@ -12,18 +12,18 @@ Unk_DllUSShrine_vtable_00001074::Unk_DllUSShrine_vtable_00001074(ShrineParam* pa
     if (p) {
         p = f_DllUSShrine_00000218(p, heap, r5, 6, &data_DllUSShrine_00001000, 8);
     }
-    m_C = (ShrineOwned*)p;
+    m_c = (ShrineOwned*)p;
 }
 
 //! DllUSShrine:0x000004A0 _ZN31Unk_DllUSShrine_vtable_000010743vf2Ev
 u32 Unk_DllUSShrine_vtable_00001074::vf2() {
     switch (m_state) {
     case 0:
-        f_DllUSShrine_00000208(m_C, (u32)0x129, 0);
+        f_DllUSShrine_00000208(m_c, (u32)0x129, 0);
         m_state++;
         break;
     case 1:
-        if (f_DllUSShrine_00000210(m_C)) {
+        if (f_DllUSShrine_00000210(m_c)) {
             m_state++;
             return 1;
         }
@@ -49,7 +49,7 @@ u32 Unk_DllUSShrine_vtable_00001074::vf8() {
         f_DllUSShrine_00000190(r5, m_18);
         delete m_18;
     }
-    if (m_C) {
-        operator delete(f_DllUSShrine_00000198(m_C));
+    if (m_c) {
+        operator delete(f_DllUSShrine_00000198(m_c));
     }
 }

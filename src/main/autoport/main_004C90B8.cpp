@@ -11,8 +11,8 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" undefined4 sub_main_004C92BC(Unk_sub_main_004C92BC_Arg0 *param_1, uint param_2)
 {
-  if (((int)param_2 >= 0) && (param_2 < param_1->m_C->m_10)) {
-    return **(undefined4 **)(param_1->m_C->m_C + param_2 * 4);
+  if (((int)param_2 >= 0) && (param_2 < param_1->m_c->m_10)) {
+    return **(undefined4 **)(param_1->m_c->m_c + param_2 * 4);
   }
   return 0;
 }

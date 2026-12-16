@@ -16,7 +16,7 @@ struct Unk_TwoWords3 {
     u8 pad_00[0x10];
     Unk_Words3 m_10;
     u8 pad_1C[0x10];
-    Unk_Words3 m_2C;
+    Unk_Words3 m_2c;
 };
 
 struct Unk_Clear20 {
@@ -38,13 +38,13 @@ struct Unk_ScaleHalf2 {
     f32 m_00;
     f32 m_04;
     u8 pad_08[0x14];
-    f32 m_1C;
+    f32 m_1c;
     f32 m_20;
 };
 
 struct Unk_Vec3Pair {
     u8 pad_00[0x1C];
-    Vec3 m_1C;
+    Vec3 m_1c;
     u8 pad_28[0xC];
     Vec3 m_34;
 };

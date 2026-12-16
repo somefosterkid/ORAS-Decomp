@@ -15,5 +15,5 @@ extern "C" s32 sub_DllHologramMail_0000658C(...);
 extern "C" void sub_DllHologramMail_0000999C(Unk_sub_DllHologramMail_0000999C_Arg0 *arg0, s32 arg1) {
     sub_DllHologramMail_00000C40(arg1, arg0->m_18->m_4);
     sub_DllHologramMail_0000658C(arg0->m_14->m_88, 0x1C);
-    arg0->m_1C = 8;
+    arg0->m_1c = 8;
 }

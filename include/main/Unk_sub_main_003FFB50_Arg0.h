@@ -6,10 +6,10 @@
 
 struct Unk_sub_main_003FFB50_Arg0 {
     u8 pad_0[76];
-    u32 m_4C;
+    u32 m_4c;
     u8 pad_50[8];
     u32 m_58;
-    u32 m_5C;
+    u32 m_5c;
     u32 m_60;
     u32 m_64;
 };

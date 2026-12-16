@@ -35,20 +35,20 @@ void f_DllFriendEntry_000004D0()
 //! DllFriendEntry:0x00000AFC f_DllFriendEntry_00000AFC
 u32 f_DllFriendEntry_00000AFC(Unk_f_DllFriendEntry_00000AFC_Arg0 *a0)
 {
-    a0->m_B64 = (u8)1;
+    a0->m_b64 = (u8)1;
     return 1;
 }
 
 //! DllFriendEntry:0x00001BFC f_DllFriendEntry_00001BFC
 u32 f_DllFriendEntry_00001BFC(Unk_f_DllFriendEntry_00001BFC_Arg0 *a0)
 {
-    a0->m_2D = (u8)1;
+    a0->m_2d = (u8)1;
     return 6;
 }
 
 //! DllFriendEntry:0x00002798 f_DllFriendEntry_00002798
 void f_DllFriendEntry_00002798(Unk_f_DllFriendEntry_00002798_Arg0 *a0)
 {
-    f_DllFriendEntry_000003B8(a0->m_5C, a0->m_58, (u32)0);
+    f_DllFriendEntry_000003B8(a0->m_5c, a0->m_58, (u32)0);
 }
 

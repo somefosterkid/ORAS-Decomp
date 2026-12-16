@@ -13,7 +13,7 @@ void f_DllField_0007E1E0(void* o);
 void f_DllField_0007E630(void* o);
 u32 f_DllField_0005F054(void* self, u32* args)
 {
-    sub_003FE92C()->m_sys0C->m_mgr48->m_obj100->m_13A0.Clear();
+    sub_003FE92C()->m_sys0C->m_mgr48->m_obj100->m_13a0.Clear();
     return 0;
 }
 u32 f_DllField_0005F778(void* self, u32* args)

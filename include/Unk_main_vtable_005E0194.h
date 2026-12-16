@@ -29,7 +29,7 @@ public:
 
     u8 unk_0[0x89];
     u8 m_89;
-    u8 m_8A;
+    u8 m_8a;
     u8 unk_8B[6];
     u8 m_91;
     u8 m_92;

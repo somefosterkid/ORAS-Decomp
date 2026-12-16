@@ -6,7 +6,7 @@
 
 struct Unk_f_DllBattle_00012D50_Var0 {
     u8 pad_0[183];
-    u8 m_B7;
+    u8 m_b7;
 };
 
 #endif

@@ -17,9 +17,9 @@ void f_DllField_000A76F0(void* unused, Unk_Field75Rec* rec, u8 v)
 void f_DllField_000C25CC(Unk_Field75Pair* p)
 {
     if (p->m_20)
-        p->m_20->vf4(p->m_1C);
-    if (p->m_D8)
-        p->m_D8->vf4(p->m_1C);
+        p->m_20->vf4(p->m_1c);
+    if (p->m_d8)
+        p->m_d8->vf4(p->m_1c);
 }
 
 void f_DllField_0007444C(Unk_Field75Obj* o);
@@ -39,7 +39,7 @@ bool Unk_Field75Hold5CC::Check()
 {
     if (f_DllField_000C6270(this))
         return true;
-    if (m_5CC && m_5CC->f_DllField_0000D8EC())
+    if (m_5cc && m_5cc->f_DllField_0000D8EC())
         return true;
     return false;
 }
@@ -52,11 +52,11 @@ extern "C" u32 sub_004C7224(u32 key, void* p);
 //! DllField:0x000A7FB8 f_DllField_000A7FB8
 bool f_DllField_000A7FB8(Unk_Field75Gate* g)
 {
-    if (g->m_F8 && sub_003560F0(g->m_F8))
+    if (g->m_f8 && sub_003560F0(g->m_f8))
         return false;
     if (g->m_104 && !sub_001EEFB4(g->m_104))
         return false;
-    return sub_004C7224(sub_0010E060(g->m_10->m_08->m_14), g->m_4C) != 0;
+    return sub_004C7224(sub_0010E060(g->m_10->m_08->m_14), g->m_4c) != 0;
 }
 
 // 000AFC18: no match (2 words: the game hoists mov r1,#4 before mov r2,#1)
@@ -67,7 +67,7 @@ Unk_Field75Poly* f_DllField_00072F3C(Unk_Field75Probe* p, u32 arg);
 //! DllField:0x000AEE64 f_DllField_000AEE64
 u32 f_DllField_000AEE64(Unk_Field75Probe* p)
 {
-    if (p->m_C0 && sub_004C5278(p->m_C0))
+    if (p->m_c0 && sub_004C5278(p->m_c0))
         return 1;
     if (sub_00407EA8(p->m_110))
         return 0;

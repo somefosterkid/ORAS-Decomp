@@ -21,7 +21,7 @@ extern "C" void sub_main_0046DB04(Unk_sub_main_0046DB04_Arg0 *arg0, Unk_sub_main
     u8 temp_r1_2;
     Unk_sub_main_0046DB04_temp_r5 *temp_r5;
 
-    temp_r5 = arg1->m_1C;
+    temp_r5 = arg1->m_1c;
     arg0->m_0 = 0;
     arg0->m_1 = 0;
     arg0->m_2 = 0;
@@ -56,7 +56,7 @@ extern "C" void sub_main_0046DB04(Unk_sub_main_0046DB04_Arg0 *arg0, Unk_sub_main
         arg0->m_0 = 1;
         break;
     }
-    temp_r1_2 = arg1->m_2C->m_1C;
+    temp_r1_2 = arg1->m_2c->m_1c;
     if ((temp_r1_2 != 1) && (temp_r1_2 != 2) && (temp_r1_2 != 7)) {
         return;
     }

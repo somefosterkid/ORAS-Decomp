@@ -13,7 +13,7 @@ extern "C" bool sub_main_004D3464(Unk_sub_main_004D3464_Arg0 *param_1)
 {
   byte cVar1;
   
-  cVar1 = sub_main_004D24E0(param_1->m_C);
+  cVar1 = sub_main_004D24E0(param_1->m_c);
   return cVar1 != '\0';
 }
 

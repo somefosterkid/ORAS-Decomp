@@ -49,7 +49,7 @@ struct Unk_FSWorldRef {
 
 struct Unk_FSFlag {
     u8 m_pad0[0x27C];
-    u8 m_b27C;   // +0x27C
+    u8 m_b27c;   // +0x27C
 };
 
 struct Unk_FSPartFlags : Unk_FSPart {
@@ -99,7 +99,7 @@ struct Unk_FSBuf {
 
 struct Unk_FSObj1C {
     u8 m_pad0[0x4C];
-    u8 m_b4C;            // +0x4C
+    u8 m_b4c;            // +0x4C
     u8 m_pad4D[0x74 - 0x4D];
     u8 m_b74;            // +0x74
     u8 m_pad75[0x88 - 0x75];

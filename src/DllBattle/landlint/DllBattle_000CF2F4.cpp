@@ -10,5 +10,5 @@ extern "C" s32 sub_DllBattle_00001EE8(int, float);
 
 extern "C" void sub_DllBattle_000CF2F4(Unk_sub_DllBattle_000CF2F4_Arg0 *arg0) {
     sub_DllBattle_00001EE8(0xA, 1.0f);
-    arg0->m_C = 1.0f;
+    arg0->m_c = 1.0f;
 }

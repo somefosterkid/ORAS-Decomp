@@ -6,9 +6,9 @@
 
 struct Unk_f_DllBattle_00050160_Arg0 {
     u8 pad_0[284];
-    u16 m_11C;
+    u16 m_11c;
     u8 pad_11E[12];
-    u16 m_12A;
+    u16 m_12a;
     u8 pad_12C[12];
     u16 m_138;
     u8 pad_13A[12];

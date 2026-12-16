@@ -21,7 +21,7 @@ extern "C" void sub_DllSequence_0000FDD0(Unk_sub_DllSequence_0000FDD0_Arg0 *para
     sub_DllSequence_000009E8(iVar1);
     sub_DllSequence_00000968(iVar1);
     sub_DllSequence_00000970(iVar1,0);
-    param_1->m_2B = 1;
+    param_1->m_2b = 1;
   }
   return;
 }

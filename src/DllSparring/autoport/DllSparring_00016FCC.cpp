@@ -18,7 +18,7 @@ extern "C" void sub_DllSparring_00016FCC(Unk_sub_DllSparring_00016FCC_Arg0 *para
   uVar1 = *param_2;
   uVar2 = param_2[1];
   param_1->m_24 = param_2[2];
-  param_1->m_1C = uVar1;
+  param_1->m_1c = uVar1;
   param_1->m_20 = uVar2;
   return;
 }

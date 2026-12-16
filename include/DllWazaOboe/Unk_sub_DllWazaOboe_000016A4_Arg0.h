@@ -10,7 +10,7 @@ struct Unk_sub_DllWazaOboe_000016A4_Arg0 {
     u8 pad_28[80];
     s32 m_78;
     u8 pad_7C[17];
-    u8 m_8D;
+    u8 m_8d;
 };
 
 #endif

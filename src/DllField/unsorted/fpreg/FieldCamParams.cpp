@@ -7,7 +7,7 @@ extern void sub_003C18BC(Unk_FieldCamParams* self, f32 v);
 
 //! DllField:0x000397C8 f_DllField_000397C8
 void Unk_FieldCamParams::f_DllField_000397C8(const FieldVec4* vec, f32 v) {
-    m_2D0 = *vec;
-    m_2E0 = v;
-    m_2E4 = 1;
+    m_2d0 = *vec;
+    m_2e0 = v;
+    m_2e4 = 1;
 }

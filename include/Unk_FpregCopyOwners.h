@@ -6,7 +6,7 @@
 // owners of word blocks copied whole by small setters/getters of code.bin (types not known yet)
 struct Unk_main_003C8B24_Owner {
     u8 unk_0[0x3c];
-    Unk_Words<5> m_3C;
+    Unk_Words<5> m_3c;
 };
 
 struct Unk_main_004079A4_Owner {

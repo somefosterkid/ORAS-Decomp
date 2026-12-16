@@ -46,6 +46,10 @@ DllBattle 000A34B8
 DllBattle 000A8514
 DllBattle 000B61DC
 DllBattle 000C0E28
+DllBattle 00094E30
+DllBattle 00096080
+DllBattle 00099244
+DllBattle 000A0DC0
 DllBattle 000C1DFC
 DllBattle 000D0044
 DllBattle 000D0EF8

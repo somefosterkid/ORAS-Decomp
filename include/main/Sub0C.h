@@ -8,7 +8,7 @@ namespace nex {
 struct Sub0C {
     u8 m_pad0[8];
     u16 m_08; // +0x08
-    u8 m_0A;  // +0x0A
+    u8 m_0a;  // +0x0A
 };
 }
 }

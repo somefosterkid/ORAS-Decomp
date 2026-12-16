@@ -8,7 +8,7 @@ struct Unk_f_DllLiveCup_00007690_Arg0 {
     u8 pad_0[52];
     u32 m_34;
     u8 pad_38[34];
-    u8 m_5A;
+    u8 m_5a;
 };
 
 #endif

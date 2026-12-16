@@ -42,13 +42,13 @@ extern "C" void sub_main_00404854(Unk_sub_main_00404854_Arg0 *arg0) {
     if (temp_r0_3 != 0) {
         temp_r0_3->m_0->m_4(temp_r0_3);
     }
-    temp_r0_4 = arg0->m_2C;
+    temp_r0_4 = arg0->m_2c;
     arg0->m_30 = 0;
     if (temp_r0_4 != 0) {
         temp_r0_4->m_0->m_4(temp_r0_4);
     }
     temp_r0_5 = arg0->m_34;
-    arg0->m_2C = 0;
+    arg0->m_2c = 0;
     if (temp_r0_5 != 0) {
         temp_r0_5->m_0->m_4(temp_r0_5);
     }
@@ -60,10 +60,10 @@ extern "C" void sub_main_00404854(Unk_sub_main_00404854_Arg0 *arg0) {
     arg0->m_38 = 0;
     sub_main_003AA244(arg0->m_20);
     arg0->m_20 = 0;
-    sub_main_003AA244(arg0->m_1C);
-    arg0->m_1C = 0;
+    sub_main_003AA244(arg0->m_1c);
+    arg0->m_1c = 0;
     sub_main_003AA244(arg0->m_10);
     arg0->m_10 = 0;
-    sub_main_003AA244(arg0->m_C);
-    arg0->m_C = 0;
+    sub_main_003AA244(arg0->m_c);
+    arg0->m_c = 0;
 }

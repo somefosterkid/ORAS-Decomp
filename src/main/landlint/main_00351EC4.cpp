@@ -13,7 +13,7 @@ extern "C" void sub_main_00351EC4(Unk_sub_main_00351EC4_Arg0 *arg0, s32 arg1, s3
     s32 temp_r0;
 
     sub_main_00371E44(arg0->m_58);
-    temp_r0 = arg0->m_6C->m_4;
+    temp_r0 = arg0->m_6c->m_4;
     if (temp_r0 != 0) {
         sub_main_00371E44(temp_r0, arg1, arg2);
     }

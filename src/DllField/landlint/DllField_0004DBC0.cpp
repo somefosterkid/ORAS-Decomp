@@ -29,7 +29,7 @@ extern "C" s32 sub_DllField_0004DBC0(s32 arg0, Unk_sub_DllField_0004DBC0_Arg1 *a
 
     temp_r4 = arg1->m_4;
     temp_r4_c = temp_r4;
-    temp_r0 = ((Unk_sub_DllField_0004DBC0_Ret1 *)sub_DllField_00001048())->m_C->m_1C;
+    temp_r0 = ((Unk_sub_DllField_0004DBC0_Ret1 *)sub_DllField_00001048())->m_c->m_1c;
     temp_r6 = temp_r0->m_14;
     temp_r5 = temp_r0->m_0 + 0x12000 + 0x9A0;
     temp_r5_c = temp_r5;

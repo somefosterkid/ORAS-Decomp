@@ -23,5 +23,5 @@ extern "C" s32 sub_DllField_0004FE04(s32 arg0, Unk_sub_DllField_0004FE04_Arg1 *a
         sub_DllField_00000330(0, 0, 0);
         return 0;
     }
-    return sub_DllField_00002780((((Unk_sub_DllField_0004FE04_Ret1 *)sub_DllField_00001048())->m_C->m_1C->m_0 + 132096), temp_r4);
+    return sub_DllField_00002780((((Unk_sub_DllField_0004FE04_Ret1 *)sub_DllField_00001048())->m_c->m_1c->m_0 + 132096), temp_r4);
 }

@@ -6,9 +6,9 @@
 
 struct Unk_sub_0041984C_Arg0 {
     u8 pad_0[184];
-    u8 m_B8;
+    u8 m_b8;
     u8 pad_B9[7];
-    u32 m_C0;
+    u32 m_c0;
 };
 
 #endif

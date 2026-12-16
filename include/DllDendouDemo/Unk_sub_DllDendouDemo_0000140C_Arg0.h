@@ -10,7 +10,7 @@
 struct Unk_sub_DllDendouDemo_0000140C_Arg0 {
     u8 pad_0[40];
     Unk_sub_DllDendouDemo_0000140C_Arg0_28 *m_28;
-    u8 m_2C;
+    u8 m_2c;
     u8 pad_2D[3];
     Unk_sub_DllDendouDemo_0000140C_Arg0_30 *m_30;
     Unk_sub_DllDendouDemo_0000140C_Arg0_34 *m_34;

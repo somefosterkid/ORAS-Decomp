@@ -10,5 +10,5 @@ typedef unsigned long long u64;
 
 
 extern "C" f32 sub_main_004C41DC(Unk_sub_main_004C41DC_Arg0 *arg0) {
-    return (f32) arg0->m_3C->m_0->m_10(arg0->m_3C) * arg0->m_28;
+    return (f32) arg0->m_3c->m_0->m_10(arg0->m_3c) * arg0->m_28;
 }

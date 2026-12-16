@@ -29,7 +29,7 @@ extern "C" void sub_main_0032557C(Unk_sub_main_0032557C_Arg0 *arg0, Unk_sub_main
             sub_main_00320AFC(temp_r6, &arg1->m_4);
             arg1->m_84 = arg0;
             temp_r0 = arg0->m_10;
-            temp_r0->m_0->m_6C((u8 **)temp_r0, (u8 *)arg1);
+            temp_r0->m_0->m_6c((u8 **)temp_r0, (u8 *)arg1);
             sub_main_00329EA4();
             arg1->m_84 = 0;
         }

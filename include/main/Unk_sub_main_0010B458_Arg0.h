@@ -9,11 +9,11 @@ struct Unk_sub_main_0010B458_Arg0 {
     u8 pad_0[4];
     u8 m_4;
     u8 pad_5[263];
-    s32 m_10C;
+    s32 m_10c;
     s32 m_110;
     Unk_sub_main_0010B458_temp_r0_2 *m_114;
     s32 m_118;
-    s32 m_11C;
+    s32 m_11c;
     s32 m_120;
     s32 m_124;
     s32 m_128;

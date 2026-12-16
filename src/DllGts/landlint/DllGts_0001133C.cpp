@@ -16,13 +16,13 @@ extern "C" void sub_DllGts_0001133C(Unk_sub_DllGts_0001133C_Arg0 *param_1, int p
   
   uVar1 = sub_DllGts_000001F4(param_1->m_14);
   sub_DllGts_00000254(uVar1,param_1->m_28,
-                      *(undefined4 *)(param_1->m_E4 + param_2 * 0xc),param_3);
+                      *(undefined4 *)(param_1->m_e4 + param_2 * 0xc),param_3);
   uVar1 = sub_DllGts_000001F4(param_1->m_14);
   sub_DllGts_00000254(uVar1,param_1->m_28,
-                      *(undefined4 *)(param_1->m_E4 + param_2 * 0xc + 4),param_4);
+                      *(undefined4 *)(param_1->m_e4 + param_2 * 0xc + 4),param_4);
   uVar1 = sub_DllGts_000001F4(param_1->m_14);
   sub_DllGts_00000254(uVar1,param_1->m_28,
-                      *(undefined4 *)(param_1->m_E4 + param_2 * 0xc + 8),param_5);
+                      *(undefined4 *)(param_1->m_e4 + param_2 * 0xc + 8),param_5);
   return;
 }
 

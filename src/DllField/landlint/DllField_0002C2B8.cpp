@@ -16,13 +16,13 @@ extern "C" void sub_DllField_0002C2B8(Unk_sub_DllField_0002C2B8_Arg0 *param_1, u
   uVar1 = param_2[1];
   uVar2 = param_2[2];
   param_1->m_18 = *param_2;
-  param_1->m_1C = uVar1;
+  param_1->m_1c = uVar1;
   param_1->m_20 = uVar2;
   param_1->m_24 = param_3;
   uVar1 = param_4[1];
   param_1->m_28 = *param_4;
-  param_1->m_2C = uVar1;
-  if (param_1->m_C != '\0') {
+  param_1->m_2c = uVar1;
+  if (param_1->m_c != '\0') {
     sub_DllField_00000330(0, 0, 0);
   }
   param_1->m_4 = param_1->m_4 | 2;

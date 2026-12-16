@@ -23,15 +23,15 @@ extern "C" Unk_sub_main_003FDC98_Arg0 *sub_main_003FDC98(Unk_sub_main_003FDC98_A
     arg0->m_10 = arg3;
     arg0->m_11 = 0;
     arg0->m_0 = arg2;
-    arg0->m_4 = (s32) (arg2->m_1C->m_0 + 0x13400 + 0x248);
-    arg0->m_8 = (s32) ((arg2->m_1C->m_0 + 78144));
+    arg0->m_4 = (s32) (arg2->m_1c->m_0 + 0x13400 + 0x248);
+    arg0->m_8 = (s32) ((arg2->m_1c->m_0 + 78144));
     var_r0 = sub_main_001235A8(0x28);
     if (var_r0 != 0) {
         var_r0 = sub_main_0046917C(var_r0, arg1);
     }
-    arg0->m_C = var_r0;
+    arg0->m_c = var_r0;
     sub_main_004690D0(var_r0, arg1);
-    arg0->m_1C = 0;
+    arg0->m_1c = 0;
     sub_main_003016E0(&arg0->m_20, 0x100);
     return arg0;
 }

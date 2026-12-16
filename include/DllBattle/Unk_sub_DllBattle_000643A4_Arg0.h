@@ -11,7 +11,7 @@ struct Unk_sub_DllBattle_000643A4_Arg0 {
     u8 pad_8[8];
     u32 m_10;
     u8 pad_14[184];
-    char m_CC;
+    char m_cc;
 };
 
 #endif

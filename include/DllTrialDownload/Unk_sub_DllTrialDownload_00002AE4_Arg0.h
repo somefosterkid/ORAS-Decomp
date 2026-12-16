@@ -17,15 +17,15 @@ struct Unk_sub_DllTrialDownload_00002AE4_Arg0 {
     Unk_sub_DllTrialDownload_00002AE4_temp_r0 *m_44;
     Unk_sub_DllTrialDownload_00002AE4_Arg0_48 *m_48;
     u8 pad_4C[104];
-    Unk_sub_DllTrialDownload_00002AE4_temp_r0_3 *m_B4;
+    Unk_sub_DllTrialDownload_00002AE4_temp_r0_3 *m_b4;
     u8 pad_B8[4];
-    s32 m_BC;
-    s32 m_C0;
+    s32 m_bc;
+    s32 m_c0;
     u8 pad_C4[4];
-    s32 m_C8;
+    s32 m_c8;
     u8 pad_CC[4];
-    Unk_sub_DllTrialDownload_00002AE4_temp_r0_4 *m_D0;
-    s32 m_D4;
+    Unk_sub_DllTrialDownload_00002AE4_temp_r0_4 *m_d0;
+    s32 m_d4;
 };
 
 #endif

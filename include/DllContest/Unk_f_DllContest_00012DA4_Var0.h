@@ -6,7 +6,7 @@
 
 struct Unk_f_DllContest_00012DA4_Var0 {
     u8 pad_0[28];
-    u8 *m_1C;
+    u8 *m_1c;
 };
 
 #endif

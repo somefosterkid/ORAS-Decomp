@@ -41,7 +41,7 @@ void DeleteHttpObject(void* obj) {
 //! 0x00443064 _ZN6netapp4http13NexHttpClient10SetField0CEjj
 void NexHttpClient::SetField0C(u32 unused, u32 value) {
     (void)unused;
-    m_0C = value;
+    m_0c = value;
 }
 
 //! 0x0044306C _ZN6netapp4http19DeleteHttpSubObjectEPv

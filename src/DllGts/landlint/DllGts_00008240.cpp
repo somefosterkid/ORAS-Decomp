@@ -10,6 +10,6 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllGts_0000ED84(...);
 
 extern "C" s32 sub_DllGts_00008240(Unk_sub_DllGts_00008240_Arg0 *arg0) {
-    sub_DllGts_0000ED84(arg0->m_20, &arg0->m_24, 4, 0, (s32) arg0->m_C->m_227, 0);
+    sub_DllGts_0000ED84(arg0->m_20, &arg0->m_24, 4, 0, (s32) arg0->m_c->m_227, 0);
     return 5;
 }

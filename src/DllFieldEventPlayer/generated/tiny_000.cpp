@@ -45,7 +45,7 @@ void f_DllFieldEventPlayer_000007E8()
 //! DllFieldEventPlayer:0x000007EC f_DllFieldEventPlayer_000007EC
 void f_DllFieldEventPlayer_000007EC(Unk_f_DllFieldEventPlayer_000007EC_Arg0 *a0, u32 a1, u8 a2)
 {
-    a0->m_1C = a1;
+    a0->m_1c = a1;
     a0->m_20 = a2;
 }
 
@@ -79,7 +79,7 @@ void f_DllFieldEventPlayer_00000AE8()
 //! DllFieldEventPlayer:0x00000AEC f_DllFieldEventPlayer_00000AEC
 void f_DllFieldEventPlayer_00000AEC(Unk_f_DllFieldEventPlayer_00000AEC_Arg0 *a0, u32 a1, u8 a2)
 {
-    a0->m_1C = a1;
+    a0->m_1c = a1;
     a0->m_20 = a2;
 }
 
@@ -102,7 +102,7 @@ void f_DllFieldEventPlayer_00000DB4()
 //! DllFieldEventPlayer:0x00000DB8 f_DllFieldEventPlayer_00000DB8
 void f_DllFieldEventPlayer_00000DB8(Unk_f_DllFieldEventPlayer_00000DB8_Arg0 *a0, u32 a1, u8 a2)
 {
-    a0->m_1C = a1;
+    a0->m_1c = a1;
     a0->m_20 = a2;
 }
 
@@ -126,7 +126,7 @@ void f_DllFieldEventPlayer_00000E80()
 void f_DllFieldEventPlayer_00000E84(Unk_f_DllFieldEventPlayer_00000E84_Arg0 *a0, u32 a1, u8 a2)
 {
     a0->m_20 = a1;
-    a0->m_1C = a2;
+    a0->m_1c = a2;
 }
 
 //! DllFieldEventPlayer:0x000011D8 f_DllFieldEventPlayer_000011D8
@@ -181,8 +181,8 @@ void f_DllFieldEventPlayer_0000217C()
 //! DllFieldEventPlayer:0x0000297C f_DllFieldEventPlayer_0000297C
 void f_DllFieldEventPlayer_0000297C(Unk_f_DllFieldEventPlayer_0000297C_Arg0 *a0, u32 a1, u32 a2, u8 a3)
 {
-    a0->m_BC = a1;
-    a0->m_C0 = a2;
+    a0->m_bc = a1;
+    a0->m_c0 = a2;
     a0->m_138 = a3;
 }
 
@@ -212,7 +212,7 @@ void f_DllFieldEventPlayer_00003614()
 void f_DllFieldEventPlayer_00003618(Unk_f_DllFieldEventPlayer_00003618_Arg0 *a0, u32 a1, u8 a2)
 {
     a0->m_20 = a1;
-    a0->m_1C = a2;
+    a0->m_1c = a2;
 }
 
 //! DllFieldEventPlayer:0x0000362C f_DllFieldEventPlayer_0000362C

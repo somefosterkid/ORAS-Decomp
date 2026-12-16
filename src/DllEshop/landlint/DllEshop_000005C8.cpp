@@ -10,9 +10,9 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 extern "C" undefined1 sub_DllEshop_000005C8(Unk_sub_DllEshop_000005C8_Arg0 *param_1) {
-  if ((param_1->m_40->m_8C == '\0') &&
-     (param_1->m_B8 == '\x01' || param_1->m_B8 == '\x02')) {
-    return param_1->m_C8;
+  if ((param_1->m_40->m_8c == '\0') &&
+     (param_1->m_b8 == '\x01' || param_1->m_b8 == '\x02')) {
+    return param_1->m_c8;
   }
   return 0x14;
 }

@@ -26,7 +26,7 @@ namespace nn {namespace pia {namespace local {
 void UdsMigrationNodeInfoFull::Reset() {
     m_active = 0;
     m_nodeId = 0;
-    m_0A = 0;
+    m_0a = 0;
     m_tick = 0;
 }
 

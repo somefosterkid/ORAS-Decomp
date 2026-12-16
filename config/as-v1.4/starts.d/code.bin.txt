@@ -99,6 +99,14 @@ code.bin 0019B530
 code.bin 0019CB94
 code.bin 0019CBDC
 code.bin 001CDB04
+code.bin 0016B2E0
+code.bin 00170C0C
+code.bin 0017151C
+code.bin 00171A44
+code.bin 00176AB4
+code.bin 0017835C
+code.bin 00183F64
+code.bin 00190BA8
 code.bin 001CE5AC
 code.bin 001CE5F0
 code.bin 001D4428
@@ -303,6 +311,9 @@ code.bin 00362AA4
 code.bin 0036A650
 code.bin 0036CB00
 code.bin 0036DEC0
+code.bin 00351244
+code.bin 003517C0
+code.bin 00362AA4
 code.bin 00370880
 code.bin 00371690
 code.bin 0037A988
@@ -336,6 +347,7 @@ code.bin 003B2C1C
 code.bin 003B2D54
 code.bin 003B2E14
 code.bin 003B2EA4
+code.bin 003B2C1C
 code.bin 003B2ED8
 code.bin 003B2F3C
 code.bin 003B30B8
@@ -423,6 +435,7 @@ code.bin 0045EF2C
 code.bin 0045EF60
 code.bin 0045F040
 code.bin 0045F094
+code.bin 0045EDB4
 code.bin 0045F0E8
 code.bin 00462448
 code.bin 00467114
@@ -471,6 +484,11 @@ code.bin 004C5890
 code.bin 004CF07C
 code.bin 004D0480
 code.bin 004D0724
+code.bin 004AA998
+code.bin 004BED08
+code.bin 004BFD74
+code.bin 004C04A0
+code.bin 004C05B4
 code.bin 004D1480
 code.bin 004D14B4
 code.bin 004D14F0
@@ -482,6 +500,8 @@ code.bin 004D1790
 code.bin 004D1900
 code.bin 004D1960
 code.bin 004D1A94
+code.bin 004D1790
+code.bin 004D19C0
 code.bin 004D1AC8
 code.bin 004D1B00
 code.bin 004D1C04
@@ -510,6 +530,11 @@ code.bin 004D26E0
 code.bin 004D3594
 code.bin 004E52D0
 code.bin 004EB028
+code.bin 004D2134
+code.bin 004D219C
+code.bin 004D22B4
+code.bin 004D24A4
+code.bin 004D2684
 code.bin 005096E4
 code.bin 005097C0
 code.bin 0050A848

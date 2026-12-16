@@ -6,7 +6,7 @@
 
 struct Unk_f_DllUSSecretBase_0000B0E4_Arg0 {
     u8 pad_0[240];
-    u8 m_F0;
+    u8 m_f0;
 };
 
 #endif

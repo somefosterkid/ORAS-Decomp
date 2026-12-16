@@ -96,7 +96,7 @@ public:
     virtual void vf15();
 
     Unk_DllBattleMatch_Target* m_88;
-    void* m_8C;
+    void* m_8c;
     u8 m_unk_90[4];
     Unk_Deletable* m_owned94;
 };

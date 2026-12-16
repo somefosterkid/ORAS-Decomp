@@ -27,23 +27,23 @@ extern "C" u8 sub_DllField_000D010C(Unk_sub_DllField_000D010C_Arg0 *arg0) {
         if (temp_r0 != 0) {
             sub_DllField_000B2F48(temp_r0 + 0xE0);
         }
-        arg0->m_B0 = 0;
-        arg0->m_B4 = 0;
-        arg0->m_B8 = 0;
-        var_r0 = arg0->m_CC;
+        arg0->m_b0 = 0;
+        arg0->m_b4 = 0;
+        arg0->m_b8 = 0;
+        var_r0 = arg0->m_cc;
         /* Duplicate return node #6. Try simplifying control flow for better match */
         return var_r0;
     }
-    if (!(arg0->m_B4 & 0x08000000)) {
+    if (!(arg0->m_b4 & 0x08000000)) {
         var_r0 = 4;
         return var_r0;
     }
-    arg0->m_B0 = 0;
-    arg0->m_B4 = 0;
-    arg0->m_B8 = 0;
-    arg0->m_A0 = 0;
+    arg0->m_b0 = 0;
+    arg0->m_b4 = 0;
+    arg0->m_b8 = 0;
+    arg0->m_a0 = 0;
     sub_DllField_0006C308(arg0);
-    if (sub_DllField_00003AF8(arg0->m_1C->m_60->m_1C->m_0 + 0x14C00 + 0x368) != 0) {
+    if (sub_DllField_00003AF8(arg0->m_1c->m_60->m_1c->m_0 + 0x14C00 + 0x368) != 0) {
         return 1U;
     }
     return 0x11U;

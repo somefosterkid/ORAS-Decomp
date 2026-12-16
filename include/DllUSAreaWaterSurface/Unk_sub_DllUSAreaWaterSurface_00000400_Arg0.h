@@ -8,7 +8,7 @@
 struct Unk_sub_DllUSAreaWaterSurface_00000400_Arg0 {
     u8 pad_0[8];
     s32 m_8;
-    s32 m_C;
+    s32 m_c;
     s32 m_10;
     u8 pad_14[4];
     u8 m_18;

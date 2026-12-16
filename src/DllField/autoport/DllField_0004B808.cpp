@@ -19,7 +19,7 @@ extern "C" bool sub_DllField_0004B86C(Unk_sub_DllField_0004B86C_Arg0 *param_1)
   int iVar2;
   undefined4 uVar3;
   
-  uVar3 = param_1->m_C;
+  uVar3 = param_1->m_c;
   uVar1 = sub_DllField_000004A8(uVar3);
   uVar1 = sub_DllField_00000B20(uVar1,0);
   uVar3 = sub_DllField_000004A8(uVar3);

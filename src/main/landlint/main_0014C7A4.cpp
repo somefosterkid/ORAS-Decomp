@@ -16,5 +16,5 @@ extern "C" void sub_main_0014C7A4(Unk_sub_main_0014C7A4_Arg0 *arg0, Unk_sub_main
     arg0->m_0 = (f32) ((arg1->m_0 * temp_s1) + (arg2->m_0 * arg_s0));
     arg0->m_4 = (f32) ((arg1->m_4 * temp_s1) + (arg2->m_4 * arg_s0));
     arg0->m_8 = (f32) ((arg1->m_8 * temp_s1) + (arg2->m_8 * arg_s0));
-    arg0->m_C = (f32) ((arg1->m_C * temp_s1) + (arg2->m_C * arg_s0));
+    arg0->m_c = (f32) ((arg1->m_c * temp_s1) + (arg2->m_c * arg_s0));
 }

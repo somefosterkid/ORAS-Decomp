@@ -14,7 +14,7 @@ extern "C" Unk_sub_main_00329E1C_Arg0 *sub_main_00329E1C(Unk_sub_main_00329E1C_A
     arg0->m_0 = 0;
     arg0->m_4 = 0;
     arg0->m_8 = 0;
-    arg0->m_C = 0;
+    arg0->m_c = 0;
     arg0->m_12 = 0;
     arg0->m_10 = 0;
     arg0->m_26 = 0;

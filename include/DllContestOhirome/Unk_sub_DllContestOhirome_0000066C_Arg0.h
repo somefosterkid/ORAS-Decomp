@@ -7,7 +7,7 @@
 
 struct Unk_sub_DllContestOhirome_0000066C_Arg0 {
     u8 pad_0[12];
-    Unk_sub_DllContestOhirome_0000066C_temp_r0 *m_C;
+    Unk_sub_DllContestOhirome_0000066C_temp_r0 *m_c;
     u8 pad_10[20];
     s32 m_24;
 };

@@ -44,13 +44,13 @@ void sub_0048A350(Unk_Obj48A350* self, void* dst) {
         sub_00399BD0(dst, i, e->m_07);
         sub_003997D8(dst, i, e->m_08);
         sub_00399CD0(dst, i, e->m_09);
-        sub_00398C08(dst, i, e->m_0A);
-        sub_00398E20(dst, i, e->m_0B);
+        sub_00398C08(dst, i, e->m_0a);
+        sub_00398E20(dst, i, e->m_0b);
         sub_00399814(dst, i, e->m_10);
-        sub_00398DB8(dst, i, e->m_0C);
-        sub_00399838(dst, i, e->m_0D);
-        sub_003998FC(dst, i, e->m_0E);
-        sub_0039985C(dst, i, e->m_0F);
+        sub_00398DB8(dst, i, e->m_0c);
+        sub_00399838(dst, i, e->m_0d);
+        sub_003998FC(dst, i, e->m_0e);
+        sub_0039985C(dst, i, e->m_0f);
         sub_00398C7C(dst, i, e->m_11);
     }
     self->m_dirty = 0;

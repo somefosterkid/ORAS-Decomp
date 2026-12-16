@@ -27,7 +27,7 @@ extern "C" s32 sub_DllField_00050908(s32 arg0, Unk_sub_DllField_00050908_Arg1 *a
     u32 temp_r4;
 
     temp_r4 = arg1->m_4;
-    temp_r5 = ((Unk_sub_DllField_00050908_Ret1 *)sub_DllField_00001048())->m_C->m_1C->m_14;
+    temp_r5 = ((Unk_sub_DllField_00050908_Ret1 *)sub_DllField_00001048())->m_c->m_1c->m_14;
     if (sub_DllField_00000B28(temp_r5) <= temp_r4) {
         sub_DllField_00000330(0, 0, 0);
         /* Duplicate return node #2. Try simplifying control flow for better match */

@@ -8,11 +8,11 @@
 struct Unk_sub_DllField_000329AC_Arg0 {
     u8 pad_0[24];
     s32 m_18;
-    Unk_sub_DllField_000329AC_Arg0_1C *m_1C;
+    Unk_sub_DllField_000329AC_Arg0_1C *m_1c;
     u8 pad_20[4];
     s32 m_24;
     s32 m_28;
-    s32 m_2C;
+    s32 m_2c;
     s32 m_30;
     s32 m_34;
 };

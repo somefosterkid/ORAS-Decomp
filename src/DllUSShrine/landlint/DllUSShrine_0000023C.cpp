@@ -40,7 +40,7 @@ extern "C" void sub_DllUSShrine_0000023C(Unk_DllUSShrine_vtable_00001074 *param_
       delete pSVar2;
     }
   }
-  if (param_1->m_C != (ShrineOwned *)0x0) {
+  if (param_1->m_c != (ShrineOwned *)0x0) {
     sub_DllUSShrine_00000198();
     _ZdlPv();
     return;

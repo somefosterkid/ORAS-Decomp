@@ -13,6 +13,6 @@ extern "C" void sub_DllSparring_00011384(Unk_sub_DllSparring_00011384_Arg0 *arg0
 
     temp_r1 = arg0->m_10;
     if (temp_r1 != -1) {
-        sub_DllSparring_000005C0(arg0->m_8, temp_r1, arg1, arg0->m_C);
+        sub_DllSparring_000005C0(arg0->m_8, temp_r1, arg1, arg0->m_c);
     }
 }

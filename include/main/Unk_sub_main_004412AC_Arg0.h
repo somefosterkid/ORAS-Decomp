@@ -9,21 +9,21 @@ struct Unk_sub_main_004412AC_Arg0 {
     s32 m_20;
     u8 pad_24[4];
     s32 m_28;
-    s32 m_2C;
+    s32 m_2c;
     s8 m_30;
     u8 pad_31[19];
     s32 m_44;
     s32 m_48;
-    s32 m_4C;
+    s32 m_4c;
     u8 m_50;
     u8 pad_51[3];
     s32 m_54;
     u8 pad_58[8];
     u8 m_60;
     u8 pad_61[399];
-    u8 m_1F0;
+    u8 m_1f0;
     u8 pad_1F1[9];
-    s8 m_1FA;
+    s8 m_1fa;
 };
 
 #endif

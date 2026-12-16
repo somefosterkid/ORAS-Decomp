@@ -89,6 +89,6 @@ u32 f_DllField_000513B0(void* vm, const FieldScriptArgs* a) {
 
 //! DllField:0x0005533C f_DllField_0005533C
 u32 f_DllField_0005533C(void* vm, const FieldScriptArgs* a) {
-    void* p = sub_0014E380()->m_1C;
+    void* p = sub_0014E380()->m_1c;
     return sub_001E7308(p, sub_0012BCA4(8));
 }

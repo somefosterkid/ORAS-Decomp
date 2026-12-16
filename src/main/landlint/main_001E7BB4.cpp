@@ -27,6 +27,6 @@ extern "C" s32 sub_main_001E7BB4(Unk_sub_main_001E7BB4_Arg0 *arg0) {
         return 5;
     }
     sub_main_001E7790(arg0);
-    arg0->m_1C3 = 1;
+    arg0->m_1c3 = 1;
     return 0;
 }

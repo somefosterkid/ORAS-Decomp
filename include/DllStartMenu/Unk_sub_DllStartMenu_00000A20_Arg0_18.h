@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllStartMenu_00000A20_Arg0_18 {
     u8 pad_0[92];
-    s32 m_5C;
+    s32 m_5c;
 };
 
 #endif

@@ -16,13 +16,13 @@ extern void sub_003F1C20(void* p, u32 id);
 //! DllField:0x000530C8 f_DllField_000530C8
 u32 f_DllField_000530C8(FieldScriptVm* vm, const FieldScriptArgs* a) {
     FieldScriptWork* w = vm->m_44->m_90;
-    sub_004E8C44(&sub_003FE92C()->m_0C->m_1C->m_work->m_1BEB4, w->m_134);
+    sub_004E8C44(&sub_003FE92C()->m_0c->m_1c->m_work->m_1beb4, w->m_134);
     return 0;
 }
 //! DllField:0x000530FC f_DllField_000530FC
 u32 f_DllField_000530FC(FieldScriptVm* vm, const FieldScriptArgs* a) {
     FieldScriptWork* w = vm->m_44->m_90;
-    sub_004CF34C(&sub_003FE92C()->m_0C->m_1C->m_work->m_1BEB4, w->m_134);
+    sub_004CF34C(&sub_003FE92C()->m_0c->m_1c->m_work->m_1beb4, w->m_134);
     return 0;
 }
 
@@ -33,7 +33,7 @@ u32 f_DllField_00054D7C(void* vm, const FieldScriptArgs* a) {
     u32 q = a->m_word[2];
     u32 x = p & 0xFF;
     u32 y = q & 0xFF;
-    sub_0044EA54(sub_003FE92C()->m_0C->m_1C->m_24, x, y);
+    sub_0044EA54(sub_003FE92C()->m_0c->m_1c->m_24, x, y);
     return 0;
 }
 
@@ -41,7 +41,7 @@ u32 f_DllField_00054D7C(void* vm, const FieldScriptArgs* a) {
 u32 f_DllField_0004FA28(void* vm, const FieldScriptArgs* a) {
     u32 id = a->m_word[1] & 0xFF;
     u16 out;
-    sub_004EA6B4(&sub_003FE92C()->m_0C->m_1C->m_work->m_1FFF8, id, &out);
+    sub_004EA6B4(&sub_003FE92C()->m_0c->m_1c->m_work->m_1fff8, id, &out);
     return out;
 }
 

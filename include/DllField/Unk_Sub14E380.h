@@ -7,7 +7,7 @@
 class Unk_Sub14E380 {
 public:
     u8 m_unk00[0x1C];
-    void* m_1C;
+    void* m_1c;
 };
 
 #endif

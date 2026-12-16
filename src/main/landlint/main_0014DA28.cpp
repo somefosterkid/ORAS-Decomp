@@ -14,7 +14,7 @@ extern "C" void sub_main_0014DA28(Unk_sub_main_0014DA28_Arg0 *arg0, s32 arg1) {
     Unk_sub_main_0014DA28_temp_r0 *temp_r0;
     Unk_sub_main_0014DA28_temp_r0_2 *temp_r0_2;
 
-    temp_r0 = arg0->m_4C;
+    temp_r0 = arg0->m_4c;
     if (temp_r0 != 0) {
         temp_r0_2 = temp_r0->m_10;
         if (temp_r0_2 != 0) {

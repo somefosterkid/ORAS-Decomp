@@ -9,9 +9,9 @@ struct Unk_sub_main_004B24D0_Arg2 {
     s32 m_4;
     u8 m_8;
     u8 pad_9[3];
-    s32 m_C;
+    s32 m_c;
     u8 pad_10[15];
-    u8 m_1F;
+    u8 m_1f;
 };
 
 #endif

@@ -20,6 +20,6 @@ extern "C" s32 sub_DllReport_00002298(Unk_sub_DllReport_00002298_Arg0 *arg0) {
         return 0x10;
     }
     arg0->m_98 = sub_DllReport_00000588(0x96);
-    arg0->m_9C = 0;
+    arg0->m_9c = 0;
     return 0x10;
 }

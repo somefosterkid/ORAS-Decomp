@@ -6,12 +6,12 @@
 
 struct Unk_f_DllField_0009E038_Arg0 {
     u8 pad_0[92];
-    u8 m_5C;
+    u8 m_5c;
     u8 pad_5D[127];
-    u16 m_DC;
-    u16 m_DE;
+    u16 m_dc;
+    u16 m_de;
     u8 pad_E0[252];
-    u8 m_1DC;
+    u8 m_1dc;
 };
 
 #endif

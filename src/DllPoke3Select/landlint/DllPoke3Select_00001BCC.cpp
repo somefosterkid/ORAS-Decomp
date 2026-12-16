@@ -11,6 +11,6 @@ extern "C" s32 sub_DllPoke3Select_0000039C(...);
 
 
 extern "C" void sub_DllPoke3Select_00001BCC(Unk_sub_DllPoke3Select_00001BCC_Arg0 *arg0) {
-    sub_DllPoke3Select_00000394(arg0->m_5C, arg0->m_58, 0);
-    sub_DllPoke3Select_0000039C(arg0->m_B8);
+    sub_DllPoke3Select_00000394(arg0->m_5c, arg0->m_58, 0);
+    sub_DllPoke3Select_0000039C(arg0->m_b8);
 }

@@ -7,7 +7,7 @@
 
 struct Unk_f_DllSequence_0000BBBC_Arg0 {
     u8 pad_0[12];
-    Unk_f_DllSequence_0000BBBC_Arg0_C *m_C;
+    Unk_f_DllSequence_0000BBBC_Arg0_C *m_c;
     u8 pad_10[48];
     u8 m_40;
 };

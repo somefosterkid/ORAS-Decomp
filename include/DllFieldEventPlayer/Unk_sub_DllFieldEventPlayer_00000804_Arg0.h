@@ -7,7 +7,7 @@
 struct Unk_sub_DllFieldEventPlayer_00000804_Arg0 {
     u8 pad_0[24];
     u32 m_18;
-    s32 m_1C;
+    s32 m_1c;
 };
 
 #endif

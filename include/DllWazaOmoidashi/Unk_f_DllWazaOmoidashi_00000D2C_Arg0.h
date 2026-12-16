@@ -7,7 +7,7 @@
 
 struct Unk_f_DllWazaOmoidashi_00000D2C_Arg0 {
     u8 pad_0[60];
-    Unk_f_DllWazaOmoidashi_00000D2C_Arg0_3C *m_3C;
+    Unk_f_DllWazaOmoidashi_00000D2C_Arg0_3C *m_3c;
     u8 pad_40[9];
     u8 m_49;
 };

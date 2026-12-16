@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_DllSequence_00012988(Unk_sub_DllSequence_00012988_Arg0 *arg0) {
-    if (arg0->m_1C != arg0->m_20) {
-        arg0->m_0->m_1C(arg0);
+    if (arg0->m_1c != arg0->m_20) {
+        arg0->m_0->m_1c(arg0);
     }
 }

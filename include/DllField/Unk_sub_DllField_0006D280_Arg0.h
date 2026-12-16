@@ -9,9 +9,9 @@ struct Unk_sub_DllField_0006D280_Arg0 {
     u8 pad_0[8];
     Unk_sub_DllField_0006D280_Arg0_8 *m_8;
     u8 pad_C[188];
-    u8 m_C8;
+    u8 m_c8;
     u8 pad_C9[267];
-    s32 m_1D4;
+    s32 m_1d4;
     u8 pad_1D8[48];
     s32 m_208;
 };

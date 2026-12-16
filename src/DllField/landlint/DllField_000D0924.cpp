@@ -14,10 +14,10 @@ extern "C" undefined4 sub_DllField_000D0924(Unk_sub_DllField_000D0924_Arg0 *para
   int iVar1;
   
   sub_DllField_0006CF10(param_1->m_48,1);
-  if ((param_1->m_9D != '\0') &&
+  if ((param_1->m_9d != '\0') &&
      (iVar1 = sub_DllField_0006B910((param_1->m_48 + 224)), iVar1 == 0x68)) {
-    param_1->m_B4 = param_1->m_B4 | 0x80000;
-    param_1->m_A0 = 0;
+    param_1->m_b4 = param_1->m_b4 | 0x80000;
+    param_1->m_a0 = 0;
     return 1;
   }
   return 0x26;

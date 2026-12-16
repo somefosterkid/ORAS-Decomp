@@ -7,7 +7,7 @@
 struct Unk_f_DllNuts_00005E74_Arg0 {
     u8 pad_0[40];
     u32 m_28;
-    u32 m_2C;
+    u32 m_2c;
     u8 pad_30[36];
     u32 m_54;
     u32 m_58;

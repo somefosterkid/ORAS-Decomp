@@ -44,6 +44,6 @@ struct Unk_DllSparring_vtable_00019708 : Unk_DllSparring_vtable_000198A8 {
     u8 m_94;
     s8 m_95;
     u8 unk_96[0xe];
-    Unk_DllSparring_vtable_00019708_Owned* m_A4;
+    Unk_DllSparring_vtable_00019708_Owned* m_a4;
     u32 m_a8;
 };

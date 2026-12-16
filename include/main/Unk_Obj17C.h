@@ -22,22 +22,22 @@ struct Unk_Block0D0 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    s32 m_C;  // offset (from &m_C) of a heap string, 0 = none
+    s32 m_c;  // offset (from &m_c) of a heap string, 0 = none
     u32 m_10;
     u32 m_14;
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
     Unk_Words<4> m_20;
     Unk_Words<8> m_30;
     u32 m_50;
     Unk_Mtx34 m_54;
     Unk_Mtx34 m_84;
-    Unk_Bytes4 m_B4;
-    Unk_Words<4> m_B8;
-    u32 m_C8;
-    Unk_Bytes4 m_CC;
+    Unk_Bytes4 m_b4;
+    Unk_Words<4> m_b8;
+    u32 m_c8;
+    Unk_Bytes4 m_cc;
 
-    char* Name() { return m_C ? reinterpret_cast<char*>(&m_C) + m_C : 0; }
+    char* Name() { return m_c ? reinterpret_cast<char*>(&m_c) + m_c : 0; }
 };
 
 Unk_Block0D0* sub_002EBCD8(Unk_Heap* heap, const char* name);
@@ -90,8 +90,8 @@ struct Unk_Obj17C : Unk_Obj17CBase {
     }
     virtual u32 CloneSource(Unk_Heap* heap);
     Unk_Block0D0* m_copy;                      // +0x148
-    Unk_Words<8> m_14C;
-    u32 m_16C;
+    Unk_Words<8> m_14c;
+    u32 m_16c;
     u32 m_170;
     Unk_Block0D0* m_174;
     Unk_Heap* m_178;

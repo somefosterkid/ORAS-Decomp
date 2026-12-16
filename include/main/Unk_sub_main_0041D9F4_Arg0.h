@@ -10,7 +10,7 @@ struct Unk_sub_main_0041D9F4_Arg0 {
     s8 m_6;
     s8 m_7;
     s32 m_8;
-    u8 m_C;
+    u8 m_c;
 };
 
 #endif

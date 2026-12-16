@@ -8,7 +8,7 @@ struct Unk_sub_main_00329E1C_Arg0 {
     s32 m_0;
     s32 m_4;
     s32 m_8;
-    s32 m_C;
+    s32 m_c;
     s16 m_10;
     s16 m_12;
     u8 m_14;

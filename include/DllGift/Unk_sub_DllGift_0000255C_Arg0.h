@@ -6,15 +6,15 @@
 
 struct Unk_sub_DllGift_0000255C_Arg0 {
     u8 pad_0[201];
-    u8 m_C9;
-    u8 m_CA;
-    u8 m_CB;
+    u8 m_c9;
+    u8 m_ca;
+    u8 m_cb;
     u8 pad_CC[52];
     char m_100;
     u8 pad_101[65];
     u8 m_142;
     u8 pad_143[87];
-    u8 m_19A;
+    u8 m_19a;
 };
 
 #endif

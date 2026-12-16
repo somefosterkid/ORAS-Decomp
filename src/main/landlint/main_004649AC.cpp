@@ -28,8 +28,8 @@ extern "C" void sub_main_004649AC(Unk_sub_main_004649AC_Arg0 *arg0, s32 arg1) {
     temp_r4->m_4 = sub_main_0016AC24(arg1);
     temp_r4->m_8 = sub_main_0013E9F0(arg1);
     temp_r4->m_9 = sub_main_0013E928(arg1);
-    temp_r4->m_B = sub_main_0013E984(arg1);
-    temp_r4->m_C = sub_main_0013EA4C(arg1);
-    temp_r4->m_D = sub_main_0013EABC(arg1);
-    temp_r4->m_E = sub_main_0013E8D0(arg1);
+    temp_r4->m_b = sub_main_0013E984(arg1);
+    temp_r4->m_c = sub_main_0013EA4C(arg1);
+    temp_r4->m_d = sub_main_0013EABC(arg1);
+    temp_r4->m_e = sub_main_0013E8D0(arg1);
 }

@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllField_0005FD44_temp_r4 {
     u8 pad_0[44];
-    s32 m_2C;
+    s32 m_2c;
 };
 
 #endif

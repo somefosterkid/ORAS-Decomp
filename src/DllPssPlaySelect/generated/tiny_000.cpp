@@ -28,7 +28,7 @@ void f_DllPssPlaySelect_000002E0()
 //! DllPssPlaySelect:0x000004CC f_DllPssPlaySelect_000004CC
 u32 f_DllPssPlaySelect_000004CC(Unk_f_DllPssPlaySelect_000004CC_Arg0 *a0, u32 a1, u8 a2)
 {
-    a0->m_7E = a2;
+    a0->m_7e = a2;
     return 1;
 }
 
@@ -41,7 +41,7 @@ void f_DllPssPlaySelect_00000608(u8 *a0)
 //! DllPssPlaySelect:0x000007C4 f_DllPssPlaySelect_000007C4
 void f_DllPssPlaySelect_000007C4(Unk_f_DllPssPlaySelect_000007C4_Arg0 *a0)
 {
-    f_DllPssPlaySelect_00000200(a0->m_5C, a0->m_58, (u32)0);
+    f_DllPssPlaySelect_00000200(a0->m_5c, a0->m_58, (u32)0);
 }
 
 //! DllPssPlaySelect:0x000007D4 f_DllPssPlaySelect_000007D4

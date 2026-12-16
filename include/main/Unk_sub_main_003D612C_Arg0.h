@@ -9,7 +9,7 @@ struct Unk_sub_main_003D612C_Arg0 {
     Unk_sub_main_003D612C_Arg0_0 *m_0;
     u8 m_4;
     u8 pad_5[55];
-    s8 m_3C;
+    s8 m_3c;
     u8 pad_3D[3];
     s8 m_40;
     s8 m_41;
@@ -22,7 +22,7 @@ struct Unk_sub_main_003D612C_Arg0 {
     u8 pad_4C[12];
     s8 m_58;
     s8 m_59;
-    s8 m_5A;
+    s8 m_5a;
 };
 
 #endif

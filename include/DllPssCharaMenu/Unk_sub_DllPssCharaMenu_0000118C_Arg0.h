@@ -10,7 +10,7 @@ struct Unk_sub_DllPssCharaMenu_0000118C_Arg0 {
     Unk_sub_DllPssCharaMenu_0000118C_Arg0_4 *m_4;
     s8 m_8;
     u8 pad_9[3];
-    s32 m_C;
+    s32 m_c;
     u8 pad_10[24];
     s8 m_28;
 };

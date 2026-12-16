@@ -18,11 +18,11 @@ extern "C" s32 sub_DllBattle_0009938C(...);
 
 extern "C" void sub_DllBattle_00099DB0(Unk_sub_DllBattle_00099DB0_Arg0 *arg0) {
     sub_DllBattle_0009938C();
-    sub_DllBattle_00001DA0(arg0->m_FC, arg0->m_E2);
-    sub_DllBattle_00001B90(arg0->m_FC);
+    sub_DllBattle_00001DA0(arg0->m_fc, arg0->m_e2);
+    sub_DllBattle_00001B90(arg0->m_fc);
     sub_DllBattle_0009912C(arg0);
     if (arg0->m_104 == 2) {
-        if (arg0->m_E3 == 8) {
+        if (arg0->m_e3 == 8) {
             sub_DllBattle_000003A8(0, 0, 0);
         }
         arg0->m_24 = 1;

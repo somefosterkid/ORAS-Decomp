@@ -7,10 +7,10 @@
 
 struct Unk_sub_DllKawaigariArrange_00001708_temp_r4 {
     u8 pad_0[12];
-    Unk_sub_DllKawaigariArrange_00001708_temp_r4_C *m_C;
+    Unk_sub_DllKawaigariArrange_00001708_temp_r4_C *m_c;
     u8 pad_10[24];
     s16 m_28;
-    u16 m_2A;
+    u16 m_2a;
     u8 pad_2C[10];
     u16 m_36;
 };

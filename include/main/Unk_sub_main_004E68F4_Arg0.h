@@ -10,7 +10,7 @@ struct Unk_sub_main_004E68F4_Arg0 {
     u8 pad_5[15];
     s32 m_14;
     s32 m_18;
-    s32 m_1C;
+    s32 m_1c;
     s32 m_20;
     s32 m_24;
 };

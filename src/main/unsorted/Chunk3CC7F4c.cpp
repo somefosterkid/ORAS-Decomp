@@ -36,7 +36,7 @@ bool sub_003D2B40(const Unk_Flags04* p, u32 bit) { return (p->m_04 & (1u << bit)
 
 //! code.bin:0x003E85E8 sub_003E85E8
 Unk_Byte01* sub_003E85E8(Unk_Ptr17C* p) {
-    Unk_Byte01* q = p->m_17C;
+    Unk_Byte01* q = p->m_17c;
     q->m_01 = 1;
     return q;
 }

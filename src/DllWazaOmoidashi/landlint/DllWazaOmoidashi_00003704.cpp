@@ -21,14 +21,14 @@ extern "C" void sub_DllWazaOmoidashi_00003704(Unk_sub_DllWazaOmoidashi_00003704_
     if (arg0->m_90 != 0) {
         temp_r4 = arg0->m_84;
         if (sub_DllWazaOmoidashi_00000180(temp_r4) != 0) {
-            sub_DllWazaOmoidashi_00000488(temp_r4->m_A0, 1);
-            sub_DllWazaOmoidashi_000005B8(temp_r4->m_A0);
+            sub_DllWazaOmoidashi_00000488(temp_r4->m_a0, 1);
+            sub_DllWazaOmoidashi_000005B8(temp_r4->m_a0);
         }
     } else {
-        temp_r4_2 = arg0->m_7C;
+        temp_r4_2 = arg0->m_7c;
         if (sub_DllWazaOmoidashi_00000180(temp_r4_2) != 0) {
-            sub_DllWazaOmoidashi_00000488(temp_r4_2->m_9C, 1);
-            sub_DllWazaOmoidashi_000005B8(temp_r4_2->m_9C);
+            sub_DllWazaOmoidashi_00000488(temp_r4_2->m_9c, 1);
+            sub_DllWazaOmoidashi_000005B8(temp_r4_2->m_9c);
         }
     }
 }

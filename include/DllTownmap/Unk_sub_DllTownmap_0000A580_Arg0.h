@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllTownmap_0000A580_Arg0 {
     u8 pad_0[180];
-    s32 m_B4;
+    s32 m_b4;
 };
 
 #endif

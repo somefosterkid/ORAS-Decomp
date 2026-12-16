@@ -11,7 +11,7 @@ struct Unk_f_DllSangoZukan_00027EE4_Arg0 {
     u8 pad_12[2];
     u32 m_14;
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
 };
 
 #endif

@@ -24,7 +24,7 @@ extern "C" void sub_DllPssConfig_00000EAC(Unk_sub_DllPssConfig_00000EAC_Arg0 *ar
     Unk_sub_DllPssConfig_00000EAC_temp_r0_2 *temp_r0_2;
     Unk_sub_DllPssConfig_00000EAC_temp_r0_2 *temp_r0_3;
 
-    sub_DllPssConfig_000002F0(arg0->m_2C, &arg0->m_4);
+    sub_DllPssConfig_000002F0(arg0->m_2c, &arg0->m_4);
     temp_r0 = arg0->m_8;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_18(temp_r0);
@@ -43,5 +43,5 @@ extern "C" void sub_DllPssConfig_00000EAC(Unk_sub_DllPssConfig_00000EAC_Arg0 *ar
             sub_DllPssConfig_00000260(sub_DllPssConfig_00000258(), temp_r5);
         }
     }
-    sub_DllPssConfig_000002F8(&arg0->m_C);
+    sub_DllPssConfig_000002F8(&arg0->m_c);
 }

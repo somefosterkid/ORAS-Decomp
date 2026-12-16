@@ -15,13 +15,13 @@ extern "C" s32 sub_main_004E7DBC(Unk_sub_main_004E7DBC_Arg0 *arg0) {
     Unk_sub_main_004E7DBC_temp_r0 *temp_r0;
     Unk_sub_main_004E7DBC_temp_r0_2 *temp_r0_2;
 
-    temp_r0_2 = arg0->m_8C;
+    temp_r0_2 = arg0->m_8c;
     if ((temp_r0_2 == 0) || (temp_r0_2->m_18 != 6)) {
         sub_00126174(0, 0, 0);
     }
-    temp_r0 = arg0->m_1C;
+    temp_r0 = arg0->m_1c;
     if (temp_r0 != 0) {
-        return temp_r0->m_4A - 2;
+        return temp_r0->m_4a - 2;
     }
     sub_00126174(0, 0, 0);
     return -1;

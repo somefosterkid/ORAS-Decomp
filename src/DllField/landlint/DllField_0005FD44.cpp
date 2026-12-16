@@ -23,10 +23,10 @@ extern "C" s32 sub_DllField_0005FD44(s32 arg0, Unk_sub_DllField_0005FD44_Arg1 *a
 
     temp_r6 = (u16) arg1->m_4;
     temp_r5 = (u16) arg1->m_8;
-    temp_r4 = ((Unk_sub_DllField_0005FD44_Ret1 *)sub_DllField_00001048())->m_C->m_48->m_1A0;
+    temp_r4 = ((Unk_sub_DllField_0005FD44_Ret1 *)sub_DllField_00001048())->m_c->m_48->m_1a0;
     if (temp_r4 == 0) {
         sub_DllField_00000420(0, 0, 0);
     }
-    sub_DllField_00003320(temp_r4->m_2C, temp_r6, temp_r5);
+    sub_DllField_00003320(temp_r4->m_2c, temp_r6, temp_r5);
     return 0;
 }

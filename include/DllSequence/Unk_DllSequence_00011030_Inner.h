@@ -5,7 +5,7 @@
 
 struct Unk_DllSequence_00011030_Inner {
     u8 unk_0[0xC];
-    u32 m_C;
+    u32 m_c;
 };
 
 #endif

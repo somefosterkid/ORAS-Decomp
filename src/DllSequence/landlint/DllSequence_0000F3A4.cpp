@@ -13,7 +13,7 @@ extern "C" void sub_DllSequence_0000F3A4(Unk_sub_DllSequence_0000F3A4_Arg0 *para
   int iVar1;
   
   iVar1 = *(int *)(param_1->m_10 + param_1->m_18 * 0x18 + 0xc);
-  if ((iVar1 != 0) && (param_1->m_1C != param_1->m_20)) {
+  if ((iVar1 != 0) && (param_1->m_1c != param_1->m_20)) {
     sub_DllSequence_00000968(iVar1);
     return;
   }

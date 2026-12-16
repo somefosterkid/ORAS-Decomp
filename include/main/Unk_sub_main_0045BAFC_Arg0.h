@@ -8,7 +8,7 @@ struct Unk_sub_main_0045BAFC_Arg0 {
     u8 pad_0[1350];
     s16 m_546;
     s16 m_548;
-    s16 m_54A;
+    s16 m_54a;
 };
 
 #endif

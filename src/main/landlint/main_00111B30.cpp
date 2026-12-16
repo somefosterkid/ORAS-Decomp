@@ -15,7 +15,7 @@ extern "C" void sub_main_00111B30(Unk_sub_main_00111B30_Arg0 *arg0) {
 
     var_r4 = 0;
     temp_r5 = arg0->m_4;
-    while ((u32) temp_r5->m_AC > var_r4) {
+    while ((u32) temp_r5->m_ac > var_r4) {
             sub_main_0014D588(temp_r5, var_r4);
             var_r4 += 1;
         }

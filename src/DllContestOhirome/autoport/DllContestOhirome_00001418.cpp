@@ -12,6 +12,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" int sub_DllContestOhirome_00001418(Unk_sub_DllContestOhirome_00001418_Arg0 *param_1)
 {
-  return (uint)param_1->m_CF0 * 0xc + 0x40 + param_1->m_CF4;
+  return (uint)param_1->m_cf0 * 0xc + 0x40 + param_1->m_cf4;
 }
 

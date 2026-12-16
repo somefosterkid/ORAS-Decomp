@@ -13,9 +13,9 @@ struct Unk_sub_DllGameSync_00002D08_Arg0 {
     u8 pad_29[23];
     Unk_sub_DllGameSync_00002D08_temp_r0_3 *m_40;
     u8 pad_44[176];
-    Unk_sub_DllGameSync_00002D08_temp_r0_2 *m_F4;
-    s32 m_F8;
-    s32 m_FC;
+    Unk_sub_DllGameSync_00002D08_temp_r0_2 *m_f4;
+    s32 m_f8;
+    s32 m_fc;
     s32 m_100;
     u8 pad_104[16];
     Unk_sub_DllGameSync_00002D08_temp_r0 *m_114;

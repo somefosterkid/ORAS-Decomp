@@ -13,7 +13,7 @@ extern "C" void sub_DllReport_00001090(Unk_sub_DllReport_00001090_Arg0 *param_1,
 {
   param_1->m_73 = 1;
   param_1->m_78 = param_3;
-  param_1->m_C4 = 0xf;
+  param_1->m_c4 = 0xf;
   return;
 }
 

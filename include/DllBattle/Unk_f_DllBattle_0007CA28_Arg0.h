@@ -8,17 +8,17 @@ struct Unk_f_DllBattle_0007CA28_Arg0 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u8 pad_10[8];
     u8 m_18;
     u8 m_19;
     u8 pad_1A[1];
-    u8 m_1B;
-    u32 m_1C;
+    u8 m_1b;
+    u32 m_1c;
     u32 m_20;
     u32 m_24;
     u32 m_28;
-    u32 m_2C;
+    u32 m_2c;
 };
 
 #endif

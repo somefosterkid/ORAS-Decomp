@@ -19,7 +19,7 @@ extern "C" void sub_main_001520F4(s32 arg0) {
     Unk_sub_main_001520F4_temp_r0 *temp_r0;
 
     temp_r0 = (Unk_sub_main_001520F4_temp_r0 *)sub_main_0014E380();
-    temp_r4 = temp_r0->m_1C->m_0 + 0xD000 + 0xB70;
+    temp_r4 = temp_r0->m_1c->m_0 + 0xD000 + 0xB70;
     temp_r0_2 = sub_main_00151D10(temp_r0->m_38, arg0);
     if (temp_r0_2 != 0) {
         sub_main_0016A3CC(temp_r4, temp_r0_2, 1);

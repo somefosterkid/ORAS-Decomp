@@ -7,7 +7,7 @@
 
 struct Unk_f_DllBattleHouseConnect_00000C24_Arg0 {
     u8 pad_0[240];
-    Unk_f_DllBattleHouseConnect_00000C24_Arg0_F0 *m_F0;
+    Unk_f_DllBattleHouseConnect_00000C24_Arg0_F0 *m_f0;
 };
 
 #endif

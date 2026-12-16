@@ -6,8 +6,8 @@
 
 struct Unk_sub_main_004C87B8_iVar2 {
     u8 pad_0[12];
-    u16 m_C;
-    u16 m_E;
+    u16 m_c;
+    u16 m_e;
     u16 m_10;
     u16 m_12;
     u16 m_14;

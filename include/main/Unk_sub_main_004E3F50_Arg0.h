@@ -7,11 +7,11 @@
 
 struct Unk_sub_main_004E3F50_Arg0 {
     u8 pad_0[28];
-    s32 m_1C;
+    s32 m_1c;
     u8 pad_20[2236];
-    u8 m_8DC;
+    u8 m_8dc;
     u8 pad_8DD[311];
-    Unk_sub_main_004E3F50_temp_r3 *m_A14;
+    Unk_sub_main_004E3F50_temp_r3 *m_a14;
 };
 
 #endif

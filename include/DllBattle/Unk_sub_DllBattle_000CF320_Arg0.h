@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllBattle_000CF320_Arg0 {
     u8 pad_0[12];
-    f32 m_C;
+    f32 m_c;
 };
 
 #endif

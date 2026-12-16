@@ -16,7 +16,7 @@ extern "C" void sub_DllFieldEventPlayer_000009B8(Unk_sub_DllFieldEventPlayer_000
   uint param_4_c27;
   uint uVar1;
   
-  param_1->m_1C = param_2;
+  param_1->m_1c = param_2;
   undefined4 param_2_t51 = param_2;
   uVar1 = sub_DllFieldEventPlayer_000001D8(param_2_t51);
   param_4_c27 = param_4;

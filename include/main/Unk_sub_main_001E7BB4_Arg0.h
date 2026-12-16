@@ -9,7 +9,7 @@ struct Unk_sub_main_001E7BB4_Arg0 {
     Unk_sub_main_001E7BB4_temp_r0 *m_0;
     s32 m_4;
     u8 pad_8[443];
-    s8 m_1C3;
+    s8 m_1c3;
 };
 
 #endif

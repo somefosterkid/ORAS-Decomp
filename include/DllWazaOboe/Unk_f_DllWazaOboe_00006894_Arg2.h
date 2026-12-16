@@ -6,7 +6,7 @@
 
 struct Unk_f_DllWazaOboe_00006894_Arg2 {
     u8 pad_0[12];
-    u8 m_C;
+    u8 m_c;
 };
 
 #endif

@@ -53,7 +53,7 @@ struct Unk_DllSparring_vtable_00019188_Poly {
 // Object at +0x10: only the field at +0x1D0 is known.
 struct Unk_DllSparring_vtable_00019188_Target {
     u8 unk_0[0x1D0];
-    void *m_1D0;
+    void *m_1d0;
 };
 
 class Unk_DllSparring_vtable_00019188 {

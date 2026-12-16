@@ -113,7 +113,7 @@ void sub_004AA128()
 //! 0x004AE0B8 sub_004AE0B8
 bool sub_004AE0B8(Unk_sub_004AE0B8_Arg0 *a0)
 {
-    return (a0->m_1C == 0x40);
+    return (a0->m_1c == 0x40);
 }
 
 //! 0x004B2848 sub_004B2848
@@ -135,7 +135,7 @@ u32 sub_004B2878(Unk_sub_004B2878_Arg0 *a0)
         return 0;
     }
     if (a0->m_0->m_44 == 0) {
-        return a0->m_0->m_1A;
+        return a0->m_0->m_1a;
     }
     return 0;
 }
@@ -371,7 +371,7 @@ void sub_0050BEBC(u32 a0)
 //! 0x0050C0A0 sub_0050C0A0
 void sub_0050C0A0(Unk_sub_0050C0A0_Arg0 *a0)
 {
-    sub_0050C0A8(a0->m_2D0);
+    sub_0050C0A8(a0->m_2d0);
 }
 
 //! 0x0050C5B4 sub_0050C5B4
@@ -440,7 +440,7 @@ u8 *sub_0050DF28(Unk_sub_0050DF28_Arg0 *a0)
     a0->m_0 = 0;
     a0->m_4 = 0;
     a0->m_8 = 0;
-    a0->m_C = 0;
+    a0->m_c = 0;
     a0->m_10 = (u8)0;
     return (u8 *)a0;
 }
@@ -505,7 +505,7 @@ u32 sub_00520FE4(u32 a0, u32 a1, Unk_sub_00520FE4_Arg2 *a2)
 u32 sub_00521718(Unk_sub_00521718_Arg0 *a0, Unk_sub_00521718_Arg1 *a1, u32 a2)
 {
     u32 v0 = sub_001D06FC((u8 *)a0, (u8 *)a1, a2);
-    a1->m_C = a0->m_C;
+    a1->m_c = a0->m_c;
     return v0;
 }
 
@@ -1018,10 +1018,10 @@ void sub_0056BCFC()
 //! 0x0056C9E8 sub_0056C9E8
 u32 sub_0056C9E8(Unk_sub_0056C9E8_Arg0 *a0, u32 a1)
 {
-    if (a0->m_1C > a1) {
+    if (a0->m_1c > a1) {
         return 0;
     }
-    if ((a0->m_20 + a0->m_1C) > a1) {
+    if ((a0->m_20 + a0->m_1c) > a1) {
         return 1;
     }
     return 0;

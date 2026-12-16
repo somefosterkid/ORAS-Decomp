@@ -19,9 +19,9 @@ extern "C" void sub_main_003D2634(Unk_sub_main_003D2634_Arg0 *arg0, Unk_sub_main
     Unk_sub_main_003D2634_temp_r1 *temp_r1;
 
     temp_r1 = arg0->m_4;
-    if ((temp_r1->m_42 == 0) && (temp_r1->m_40 == 0) && (arg0->m_C == 1)) {
+    if ((temp_r1->m_42 == 0) && (temp_r1->m_40 == 0) && (arg0->m_c == 1)) {
         sub_main_003D7FD8(arg1->m_48->m_174, arg1, 0);
-    } else if (arg0->m_E == 1) {
+    } else if (arg0->m_e == 1) {
         sub_main_0019C348(arg1, 0);
     }
     if (arg0->m_4 != 0) {

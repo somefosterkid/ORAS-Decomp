@@ -7,7 +7,7 @@
 
 struct Unk_f_DllContest_00012588_Arg0 {
     u8 pad_0[12];
-    Unk_f_DllContest_00012588_Arg0_C *m_C;
+    Unk_f_DllContest_00012588_Arg0_C *m_c;
 };
 
 #endif

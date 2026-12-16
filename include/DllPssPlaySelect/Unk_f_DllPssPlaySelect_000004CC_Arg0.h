@@ -6,7 +6,7 @@
 
 struct Unk_f_DllPssPlaySelect_000004CC_Arg0 {
     u8 pad_0[126];
-    u8 m_7E;
+    u8 m_7e;
 };
 
 #endif

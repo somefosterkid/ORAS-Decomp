@@ -14,7 +14,7 @@ extern "C" void sub_DllFieldEventPlayer_00000804(Unk_sub_DllFieldEventPlayer_000
   byte cVar1;
   undefined4 uVar2;
   
-  cVar1 = *(char *)(param_1->m_1C + 0x24);
+  cVar1 = *(char *)(param_1->m_1c + 0x24);
   if (cVar1 != '\x01' && cVar1 != '\x02') {
     if (cVar1 == '\x03' || cVar1 == '\f') {
       uVar2 = 1;

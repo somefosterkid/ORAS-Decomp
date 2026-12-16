@@ -12,6 +12,6 @@ extern "C" s32 sub_DllSequence_00000C08(...);
 extern "C" void sub_DllSequence_00013C84(Unk_sub_DllSequence_00013C84_Arg0 *arg0, s32 arg1) {
     Unk_sub_DllSequence_00013C84_temp_r0 *temp_r0;
 
-    temp_r0 = arg0->m_C;
-    sub_DllSequence_00000C08(&temp_r0->m_188, arg1, temp_r0->m_C, temp_r0->m_10);
+    temp_r0 = arg0->m_c;
+    sub_DllSequence_00000C08(&temp_r0->m_188, arg1, temp_r0->m_c, temp_r0->m_10);
 }

@@ -30,7 +30,7 @@ extern "C" void sub_DllField_000304EC(Unk_sub_DllField_000304EC_Arg0 *arg0) {
     if (var_r0_2 != 0) {
         var_r0_2 = sub_DllField_00000280(var_r0_2, arg0->m_34);
     }
-    arg0->m_3C = var_r0_2;
+    arg0->m_3c = var_r0_2;
     var_r0_3 = sub_DllField_000001F8(0x40, arg0->m_30);
     if (var_r0_3 != 0) {
         var_r0_3 = sub_DllField_00001B08(var_r0_3, arg0->m_30, arg0->m_34, 5, 0, 8);

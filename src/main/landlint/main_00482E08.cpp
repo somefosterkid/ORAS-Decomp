@@ -19,8 +19,8 @@ extern "C" s32 sub_main_00482E08(Unk_sub_main_00482E08_Arg0 *arg0) {
         if (temp_r0 != 0) {
             temp_r0->m_0->m_4(temp_r0);
         }
-        arg0->m_C = -1;
+        arg0->m_c = -1;
         arg0->m_10 = 0;
     }
-    return sub_main_00395FB8(&arg0->m_7C) - 0x7C;
+    return sub_main_00395FB8(&arg0->m_7c) - 0x7C;
 }

@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_00491A74_temp_r0 {
     u8 pad_0[12];
-    s32 m_C;
+    s32 m_c;
     u8 pad_10[17];
     s8 m_21;
 };

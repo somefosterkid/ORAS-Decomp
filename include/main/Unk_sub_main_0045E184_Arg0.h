@@ -11,7 +11,7 @@ struct Unk_sub_main_0045E184_Arg0 {
     u8 m_446;
     u8 pad_447[1];
     u32 m_448;
-    u8 m_44C;
+    u8 m_44c;
 };
 
 #endif

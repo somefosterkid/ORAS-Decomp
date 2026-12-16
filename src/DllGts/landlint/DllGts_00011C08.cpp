@@ -26,13 +26,13 @@ extern "C" s32 sub_DllGts_00011C08(Unk_sub_DllGts_00011C08_Arg0 *arg0) {
     arg0->m_50 = 0x58;
     sub_DllGts_000003CC(arg0->m_24, 1);
     temp_r4 = arg0->m_24;
-    if (temp_r4->m_9C != 0) {
+    if (temp_r4->m_9c != 0) {
         sub_DllGts_000003C4();
-        temp_r0_2 = temp_r4->m_9C;
+        temp_r0_2 = temp_r4->m_9c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_4(temp_r0_2);
         }
-        temp_r4->m_9C = 0;
+        temp_r4->m_9c = 0;
     }
     return 0x19;
 }

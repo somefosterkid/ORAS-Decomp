@@ -8,12 +8,12 @@ struct Unk_sub_003F5458_Arg0 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_C;
+    u32 m_c;
     u32 m_10;
     u8 m_14;
     u8 pad_15[3];
     u32 m_18;
-    u32 m_1C;
+    u32 m_1c;
     u32 m_20;
 };
 

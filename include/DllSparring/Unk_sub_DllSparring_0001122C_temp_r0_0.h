@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllSparring_0001122C_temp_r0_0 {
     u8 pad_0[212];
-    s32 (*m_D4)(u8 **, s32, f32);
+    s32 (*m_d4)(u8 **, s32, f32);
 };
 
 #endif

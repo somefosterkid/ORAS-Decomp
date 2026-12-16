@@ -4,5 +4,5 @@
 // scheduled differently (str of the vtable before mov r0,r4 in the game). Not matched yet.
 Unk_FieldDerivedA::~Unk_FieldDerivedA()
 {
-    sub_0048AE58(m_5C, static_cast<Unk_FieldBase50*>(this));
+    sub_0048AE58(m_5c, static_cast<Unk_FieldBase50*>(this));
 }

@@ -13,7 +13,7 @@ struct Unk_sub_DllWazaOboe_000027EC_Arg0 {
     Unk_sub_DllWazaOboe_000027EC_temp_r0_3 *m_20;
     Unk_sub_DllWazaOboe_000027EC_temp_r0_2 *m_24;
     Unk_sub_DllWazaOboe_000027EC_temp_r0 *m_28;
-    Unk_sub_DllWazaOboe_000027EC_temp_r0_4 *m_2C;
+    Unk_sub_DllWazaOboe_000027EC_temp_r0_4 *m_2c;
 };
 
 #endif

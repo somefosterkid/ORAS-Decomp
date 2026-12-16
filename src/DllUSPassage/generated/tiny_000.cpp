@@ -18,7 +18,7 @@ void f_DllUSPassage_00000180()
 //! DllUSPassage:0x00000334 f_DllUSPassage_00000334
 void f_DllUSPassage_00000334(Unk_f_DllUSPassage_00000334_Arg0 *a0, Unk_f_DllUSPassage_00000334_Arg1 *a1)
 {
-    a0->m_18 = a1->m_1A0;
+    a0->m_18 = a1->m_1a0;
 }
 
 //! DllUSPassage:0x00000348 f_DllUSPassage_00000348
@@ -29,7 +29,7 @@ void f_DllUSPassage_00000348()
 //! DllUSPassage:0x00000364 f_DllUSPassage_00000364
 bool f_DllUSPassage_00000364(Unk_f_DllUSPassage_00000364_Arg0 *a0)
 {
-    return (a0->m_18->m_1D == 0xB);
+    return (a0->m_18->m_1d == 0xB);
 }
 
 //! DllUSPassage:0x0000038C f_DllUSPassage_0000038C

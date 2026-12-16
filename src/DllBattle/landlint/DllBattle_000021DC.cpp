@@ -9,5 +9,5 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllBattle_00000188(...);
 
 extern "C" void sub_DllBattle_000021DC(Unk_sub_DllBattle_000021DC_Arg0 *arg0, s32 arg1, s32 arg2) {
-    sub_DllBattle_00000188(arg0->m_CF8, arg2, arg1);
+    sub_DllBattle_00000188(arg0->m_cf8, arg2, arg1);
 }

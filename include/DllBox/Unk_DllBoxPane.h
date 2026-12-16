@@ -3,5 +3,5 @@
 
 struct Unk_DllBoxPane {
     u8 m_00[0xE40];
-    void* m_E40;
+    void* m_e40;
 };

@@ -27,14 +27,14 @@ extern "C" void sub_main_0034CA84(Unk_sub_main_0034CA84_Arg0 *arg0) {
     Unk_sub_main_0034CA84_temp_r0 *temp_r0;
 
     if (arg0->m_36 == 0) {
-        temp_r5 = arg0->m_1C;
+        temp_r5 = arg0->m_1c;
         if ((arg0->m_14 != temp_r5) && (sub_main_0016B670(arg0->m_8, temp_r5) != 0)) {
             sub_main_0014D580(arg0->m_8, temp_r5);
         }
     }
     temp_r0 = arg0->m_30;
     if (temp_r0 != 0) {
-        temp_r0->m_0->m_C((u8 **)temp_r0, arg0->m_4);
+        temp_r0->m_0->m_c((u8 **)temp_r0, arg0->m_4);
     }
     temp_r5_2 = arg0->m_20;
     if (arg0->m_14 != temp_r5_2) {
@@ -44,7 +44,7 @@ extern "C" void sub_main_0034CA84(Unk_sub_main_0034CA84_Arg0 *arg0) {
         sub_main_0011DA70(arg0->m_8, temp_r5_2, 1);
         sub_main_00111AF4(arg0->m_8, temp_r5_2, 0.0f);
     }
-    temp_r0_2 = arg0->m_2C;
+    temp_r0_2 = arg0->m_2c;
     if (temp_r0_2 != -1) {
         sub_main_0044FC88(temp_r0_2, 0, -1, 0);
     }

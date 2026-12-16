@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_004D1FDC_Ret1 {
     u8 pad_0[27];
-    u8 m_1B;
+    u8 m_1b;
 };
 
 #endif

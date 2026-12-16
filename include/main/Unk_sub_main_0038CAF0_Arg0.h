@@ -7,7 +7,7 @@
 
 struct Unk_sub_main_0038CAF0_Arg0 {
     u8 pad_0[60];
-    Unk_sub_main_0038CAF0_temp_r4 *m_3C;
+    Unk_sub_main_0038CAF0_temp_r4 *m_3c;
 };
 
 #endif

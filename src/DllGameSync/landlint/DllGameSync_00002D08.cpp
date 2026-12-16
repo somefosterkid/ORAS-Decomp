@@ -39,18 +39,18 @@ extern "C" s32 sub_DllGameSync_00002D08(Unk_sub_DllGameSync_00002D08_Arg0 *arg0)
                 arg0->m_114 = 0;
             }
         }
-        temp_r0_2 = arg0->m_F4;
+        temp_r0_2 = arg0->m_f4;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_0->m_10(temp_r0_2);
-            arg0->m_F4 = 0;
+            arg0->m_f4 = 0;
         }
-        if (arg0->m_F8 != 0) {
+        if (arg0->m_f8 != 0) {
             sub_DllGameSync_00000180();
-            arg0->m_F8 = 0;
+            arg0->m_f8 = 0;
         }
-        if (arg0->m_FC != 0) {
+        if (arg0->m_fc != 0) {
             sub_DllGameSync_00000180();
-            arg0->m_FC = 0;
+            arg0->m_fc = 0;
         }
         if (arg0->m_100 != 0) {
             sub_DllGameSync_00000180();

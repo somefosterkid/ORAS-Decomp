@@ -11,5 +11,5 @@ extern "C" f32 sub_DllSequence_00000C48(s32);
 
 extern "C" void sub_DllSequence_00013EBC(Unk_sub_DllSequence_00013EBC_Arg0 *arg0) {
     arg0->m_28 = 1;
-    arg0->m_C->m_2C0 = sub_DllSequence_00000C48(0x40001);
+    arg0->m_c->m_2c0 = sub_DllSequence_00000C48(0x40001);
 }

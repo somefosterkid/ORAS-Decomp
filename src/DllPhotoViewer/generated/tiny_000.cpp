@@ -16,8 +16,8 @@ void f_DllPhotoViewer_00000694(u8 *a0)
 //! DllPhotoViewer:0x00000804 f_DllPhotoViewer_00000804
 u32 f_DllPhotoViewer_00000804(Unk_f_DllPhotoViewer_00000804_Arg0 *a0)
 {
-    a0->m_C4 = 0xA;
-    a0->m_C8 = (u8)0x16;
+    a0->m_c4 = 0xA;
+    a0->m_c8 = (u8)0x16;
     return 0x14;
 }
 

@@ -55,5 +55,5 @@ void Unk_main_vtable_005E0194::vf12(const nn::nex::qResult *res, u32 arg) {
         }
     }
     m_91 = 1;
-    m_8A = 1;
+    m_8a = 1;
 }

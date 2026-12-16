@@ -13,9 +13,9 @@ extern "C" s32 _ZdlPv(...);
 extern "C" void sub_DllSequence_00010AE0(Unk_sub_DllSequence_00010AE0_Arg0 *arg0) {
     Unk_sub_DllSequence_00010AE0_temp_r0 *temp_r0;
 
-    if (arg0->m_2C != 0) {
+    if (arg0->m_2c != 0) {
         _ZdlPv();
-        arg0->m_2C = 0;
+        arg0->m_2c = 0;
     }
     temp_r0 = arg0->m_30;
     if (temp_r0 != 0) {

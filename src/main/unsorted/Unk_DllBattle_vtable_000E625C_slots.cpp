@@ -9,7 +9,7 @@ void sub_00396A28(Unk_DllBattle_vtable_000E625C* self, u32 a, f32 v);
 //! 0x00480F14 _ZN29Unk_DllBattle_vtable_000E625C4vf64Ejj
 void Unk_DllBattle_vtable_000E625C::vf64(u32 val, u32 index) {
     Unk_DllBattle_000E625C_Slot* slot = GetSlot(index);
-    if (slot && slot->m_1C) {
+    if (slot && slot->m_1c) {
         slot->m_08 = val;
         return;
     }
@@ -19,7 +19,7 @@ void Unk_DllBattle_vtable_000E625C::vf64(u32 val, u32 index) {
 //! 0x00481010 _ZN29Unk_DllBattle_vtable_000E625C4vf51Ejf
 void Unk_DllBattle_vtable_000E625C::vf51(u32 index, f32 val) {
     Unk_DllBattle_000E625C_Slot* slot = GetSlot(index);
-    if (slot && slot->m_1C) {
+    if (slot && slot->m_1c) {
         slot->m_10 = val;
         return;
     }

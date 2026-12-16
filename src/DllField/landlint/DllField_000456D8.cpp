@@ -17,13 +17,13 @@ extern "C" s32 sub_DllField_000822C8(...);
 extern "C" s32 sub_DllField_000456D8(Unk_sub_DllField_000456D8_Arg0 *arg0) {
     s32 var_r5;
 
-    if (sub_DllField_000822C8(arg0->m_A) != 0) {
+    if (sub_DllField_000822C8(arg0->m_a) != 0) {
         var_r5 = 0x14;
     } else {
         var_r5 = 0xE;
     }
     sub_DllField_00001F00(arg0->m_0, 0x6A);
     sub_DllField_00000EB0(arg0->m_0, 1, 0);
-    sub_DllField_0008212C(arg0, arg0->m_A, var_r5, 0, 0, 1);
+    sub_DllField_0008212C(arg0, arg0->m_a, var_r5, 0, 0, 1);
     return 1;
 }

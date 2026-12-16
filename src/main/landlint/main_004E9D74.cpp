@@ -13,5 +13,5 @@ extern "C" u16 sub_main_004E9D74(Unk_sub_main_004E9D74_Arg0 *arg0) {
     if (arg0->m_4 == 0) {
         sub_main_0011F074(0, 0, 0);
     }
-    return arg0->m_4->m_3D4;
+    return arg0->m_4->m_3d4;
 }

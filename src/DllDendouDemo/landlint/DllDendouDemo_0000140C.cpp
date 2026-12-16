@@ -42,7 +42,7 @@ extern "C" s32 sub_DllDendouDemo_0000140C(Unk_sub_DllDendouDemo_0000140C_Arg0 *a
     Unk_sub_DllDendouDemo_0000140C_temp_r4 *temp_r4;
 
     temp_r4 = arg0->m_28->m_0;
-    temp_r4->m_C = 1;
+    temp_r4->m_c = 1;
     var_r0 = sub_DllDendouDemo_00002BE4(temp_r4);
     if (var_r0 != 0) {
         if (temp_r4->m_4 != 0) {
@@ -73,7 +73,7 @@ extern "C" s32 sub_DllDendouDemo_0000140C(Unk_sub_DllDendouDemo_0000140C_Arg0 *a
         if (arg0->m_34->m_0->m_18(arg0->m_34) == 0) {
             sub_DllDendouDemo_00000270(0, 0, 0);
         }
-        sub_DllDendouDemo_00000328(&arg0->m_2C);
+        sub_DllDendouDemo_00000328(&arg0->m_2c);
         var_r0 = 1;
     }
     return var_r0;

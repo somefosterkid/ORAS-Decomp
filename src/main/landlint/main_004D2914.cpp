@@ -15,7 +15,7 @@ extern "C" u8 sub_main_004D2914(Unk_sub_main_004D2914_Arg0 *arg0) {
     var_r5 = 0;
     var_r4 = 0;
     do {
-        if (sub_main_0015334C(arg0->m_C, var_r4) != 0) {
+        if (sub_main_0015334C(arg0->m_c, var_r4) != 0) {
             var_r5 += 1;
         }
         var_r4 += 1;

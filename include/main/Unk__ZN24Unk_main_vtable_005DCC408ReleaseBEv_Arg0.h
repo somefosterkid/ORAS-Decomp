@@ -8,7 +8,7 @@ struct Unk__ZN24Unk_main_vtable_005DCC408ReleaseBEv_Arg0 {
     u8 pad_0[88];
     s32 m_58;
     u8 pad_5C[16];
-    u8 m_6C;
+    u8 m_6c;
 };
 
 #endif

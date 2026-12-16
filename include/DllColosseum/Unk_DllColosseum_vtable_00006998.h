@@ -9,6 +9,16 @@
 struct Unk_DllColosseum_vtable_00006998_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
+    u8 unk_4[0x19];
+    u8 m_1d;  // +0x1d
+};
+
+struct Unk_DllColosseum_vtable_00006998_Sub28 {
+    u8 m_0;
+    u8 unk_1[3];
+    u32 m_4;
+    u8 unk_8[0x10];
+    void *m_18[4];
 };
 
 // module DllColosseum; vtable of 9 slots
@@ -25,6 +35,9 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual ~Unk_DllColosseum_vtable_00006998();  // slots 7,8
+    void f_DllColosseum_00001048();
+    bool f_DllColosseum_00002744();
+    bool f_DllColosseum_00002938(int limit);
     u8 unk_4[0x4];
     Unk_DllColosseum_vtable_000069C4 *m_8;  // +0x8, 3 fn
     Unk_DllColosseum_vtable_00006998_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
@@ -33,13 +46,12 @@ public:
     u8 unk_18[0x8];
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
-    void * m_28;  // +0x28, 2 fn
+    Unk_DllColosseum_vtable_00006998_Sub28 *m_28;  // +0x28, 2 fn
     u8 m_2c;  // +0x2c, 2 fn
     u8 unk_2D[0x1];
     u8 m_2e;  // +0x2e, 1 fn
     u8 unk_2F[0x61];
-    u32 m_90;  // +0x90, 2 fn
-    u32 m_94;  // +0x94, 2 fn
+    u64 m_90;  // +0x90, 2 fn
     u8 m_98;  // +0x98, 1 fn
     u8 m_99;  // +0x99, 2 fn
     u8 m_9a;  // +0x9a, 2 fn

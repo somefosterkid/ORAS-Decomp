@@ -9,7 +9,7 @@ PssActionManager::PssActionManager() {
     m_flagE082 = 0;
     m_flagE081 = 0;
     m_ready = 0;
-    m_E078 = 0;
+    m_e078 = 0;
     m_04 = 0;
     m_08 = 0;
     m_0c = 0;

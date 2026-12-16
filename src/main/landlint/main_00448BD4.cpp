@@ -13,7 +13,7 @@ extern "C" s32 sub_main_0016035C(...);
 extern "C" void sub_main_00448BD4(Unk_sub_main_00448BD4_Arg0 *arg0) {
     u8 *temp_r5;
 
-    temp_r5 = &arg0->m_2C;
+    temp_r5 = &arg0->m_2c;
     sub_main_00160294(temp_r5);
     arg0->m_14 = 1;
     sub_main_0016035C(temp_r5);

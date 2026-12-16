@@ -10,7 +10,7 @@ struct Unk_sub_main_001135E4_Arg0 {
     s32 m_4;
     s32 m_8;
     u8 pad_C[2];
-    s16 m_E;
+    s16 m_e;
     s16 m_10;
     s16 m_12;
 };

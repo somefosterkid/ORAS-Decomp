@@ -23,7 +23,7 @@ extern "C" s32 sub_main_001E7378(Unk_sub_main_001E7378_Arg0 *arg0, s32 arg1) {
     temp_r0 = temp_r0_2->m_0->m_18((u8 **)temp_r0_2, 0);
     if (temp_r0 == 1) {
         sub_main_001E7790(arg0);
-        arg0->m_1C3 = 1;
+        arg0->m_1c3 = 1;
     }
     return temp_r0;
 }
