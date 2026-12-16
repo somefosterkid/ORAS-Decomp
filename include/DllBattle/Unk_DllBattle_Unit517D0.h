@@ -106,6 +106,8 @@ struct Unk_DllBattle_KeyTable {
     u32 m_start;
     u16 m_keys[0x60];
     u32 m_values[0x60];
+    u8 m_pad244[0x544 - 0x244];
+    u8 m_state[0x60];
 };
 
 extern "C" Unk_DllBattle_KeyTable data_DllBattle_000073D4;

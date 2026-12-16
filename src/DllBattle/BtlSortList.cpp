@@ -1,6 +1,8 @@
 //@flags: fpreg
 #include "DllBattle/BtlSortList.h"
 #include "DllBattle/Unk_DllBattle_NodeList.h"
+#include "DllBattle/Unk_DllBattle_Unit517D0.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
 u16 f_DllBattle_0006D414(void* ctx, void* mon, bool flag);
 u32 f_DllBattle_000003E0(u32 a, u32 b);
@@ -32,4 +34,42 @@ void f_DllBattle_0006B1B8(BtlSortList* list, void* ctx)
             }
         }
     }
+}
+
+
+static s32 FindKeySlot(Unk_DllBattle_KeyTable* t, u32 id)
+{
+    if (id == 0 || id == 1) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    for (u32 i = t->m_start; i < 0x60 && t->m_keys[i] != 0; i++) {
+        if (t->m_keys[i] == id) {
+            return (s32)i;
+        }
+    }
+    sub_0014EA9C(0, 0, 0);
+    return -1;
+}
+
+// unmatched (panic block layout, 53w): DllBattle:0x0006B618 f_DllBattle_0006B618
+bool f_DllBattle_0006B618(u32 id, u32 value)
+{
+    Unk_DllBattle_KeyTable* t = &data_DllBattle_000073D4;
+    s32 i = FindKeySlot(t, id);
+    if (i < 0) {
+        return false;
+    }
+    u8 st = t->m_state[i];
+    if (st == 0 || st == 1) {
+        t->m_keys[i] = id;
+        t->m_values[i] = value;
+        if (t->m_state[i] == 1) {
+            t->m_state[i] = 2;
+        }
+        return true;
+    }
+    if (st == 3 || st == 4) {
+        sub_0014EA9C(0, 0, 0);
+    }
+    return false;
 }
