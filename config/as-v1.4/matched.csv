@@ -7979,6 +7979,7 @@ where,symbol,source,key
 0x004EB004,sub_004EB004,src/main/generated/tiny_005.cpp,4632c47976924828
 0x004EB014,sub_004EB014,src/main/unsorted/sub_004EB014.cpp,f2aca8b524e35632
 0x004EBA8C,sub_004EBA8C,src/main/generated/tiny_005.cpp,6821bd162435391f
+0x004EC120,_ZN18Unk_main_ZukanBits7CountIfEjP17Unk_main_004EC59C,src/main/zb/Unk_main_ZukanBits.cpp,c871df004d970f86
 0x004EC654,_ZN17Unk_main_004EC5E012sub_004EC654Ev,src/main/Unk_main_004EC59C.cpp,33c6f54c377b1535
 0x004EC684,sub_004EC684,src/main/unsorted/sub_004EC684.cpp,7c82fd127be2e243
 0x004EC6C0,sub_main_004EC6C0,src/main/landlint/main_004EC6C0.cpp,f2903c3ed4c9d834
