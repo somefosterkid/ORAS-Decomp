@@ -645,6 +645,7 @@ where,symbol,source,key
 0x0018CC80,sub_main_0018CC80,src/main/landlint/main_0018CC80.cpp,070872c3d36b5ec4
 0x0018CCE4,f_main_0018CCE4,src/main/Misc177E.cpp,85c628d24c413a25
 0x0018CCFC,sub_0018CCFC,src/main/generated/tiny_000.cpp,74afad405c310feb
+0x0018D0C8,sub_main_0018D0C8,src/main/autoport/main_0018D0C8.cpp,d5a834ea78800acc
 0x0018E4B4,sub_0018E4B4,src/main/generated/tiny_000.cpp,eaab38e5e421e702
 0x0018E540,_ZN14Unk_SlotHolder7ProcessEv,src/main/unsorted/Chunk177E0C.cpp,b7399aeb39564fa0
 0x0018E6EC,_ZN14Unk_SlotHolder8Process2Ev,src/main/unsorted/Chunk177E0C.cpp,c52c5c91c0cd9b87
