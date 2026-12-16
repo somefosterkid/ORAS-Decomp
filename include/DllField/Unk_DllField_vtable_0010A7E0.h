@@ -10,8 +10,8 @@ struct Unk_DllField_vtable_0010A7E0_Poly {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(u32 a1);
-    virtual void vf5(u32 a1);
+    virtual void vf4();
+    virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
@@ -25,6 +25,22 @@ struct Unk_DllField_vtable_0010A7E0_Poly {
     virtual void vf16(u32 a1, u32 a2);
     virtual void vf17();
     virtual void vf18(u32 a1, u32 a2);
+};
+
+// the map system the block feeds (offsets only)
+struct Unk_DllField_vtable_0010A7E0_Sys {
+    u8 unk_0[0x34];
+    void *m_34;  // +0x34
+    u8 unk_38[0xa58];
+    u8 m_a90;  // +0xa90
+};
+
+// the block's part object (offsets only)
+struct Unk_DllField_vtable_0010A7E0_Part {
+    u8 unk_0[0x29];
+    u8 m_29;  // +0x29
+    u8 unk_2a[0x1a];
+    u32 m_44;  // +0x44, flags
 };
 
 // module DllField; vtable of 24 slots
@@ -77,8 +93,8 @@ public:
     u32 m_40;  // +0x40, 3 fn
     u8 unk_44[0x4];
     Unk_DllField_vtable_0010A7E0_Poly *m_48;  // +0x48, 6 fn, slots called 0x4,0x10,0x14,0x28,0x40,0x48
-    Unk_DllField_vtable_0010A7E0_Poly *m_4c;  // +0x4c, 5 fn, slots called 0x4
-    Unk_DllField_vtable_0010A7E0_Poly *m_50;  // +0x50, 5 fn, slots called 0x4
+    void *m_4c;  // +0x4c, 5 fn, slots called 0x4
+    Unk_DllField_vtable_0010A7E0_Part *m_50;  // +0x50, 5 fn, slots called 0x4
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn
@@ -90,7 +106,7 @@ public:
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn
     void * m_ac;  // +0xac, 2 fn
-    void * m_b0;  // +0xb0, 2 fn
+    Unk_DllField_vtable_0010A7E0_Sys *m_b0;  // +0xb0, 2 fn
     u8 unk_B4[0x112];
     u16 m_1c6;  // +0x1c6, 1 fn
     u8 unk_1C8[0x2a0];
