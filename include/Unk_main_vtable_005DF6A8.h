@@ -5,14 +5,27 @@
 #include "types.h"
 
 
+// the 0x10-byte buffer object inside the class (its fields are not known beyond the flag byte)
+struct Unk_main_vtable_005DF6A8_Buf {
+    u8 unk_0[4];
+    u8 m_4;   // +0x4 (the class's +0xc), cleared when the block is released
+    u8 unk_5[0xb];
+};
+
+// The part of the class that its inlined base constructor sets up (a guess: the base is polymorphic, its
+// vtable store is overwritten by the class's own).
+class Unk_main_vtable_005DF6A8_Base {
+public:
+    Unk_main_vtable_005DF6A8_Base() : m_4(&m_8) {}
+    virtual ~Unk_main_vtable_005DF6A8_Base() {}
+    Unk_main_vtable_005DF6A8_Buf* m_4;  // +0x4, points at m_8
+    Unk_main_vtable_005DF6A8_Buf m_8;   // +0x8
+};
+
 // module code.bin; vtable of 2 slots
-class Unk_main_vtable_005DF6A8 {
+class Unk_main_vtable_005DF6A8 : public Unk_main_vtable_005DF6A8_Base {
 public:
     virtual ~Unk_main_vtable_005DF6A8();  // slots 0,1
-    u32 m_4;  // +0x4, 2 fn
-    u8 unk_8[0x4];
-    u8 m_c;  // +0xc, 4 fn
-    u8 unk_D[0xb];
     void* m_18;  // +0x18, 4 fn
     u32 m_1c;  // +0x1c, 2 fn
     u32 m_20;  // +0x20, 2 fn
