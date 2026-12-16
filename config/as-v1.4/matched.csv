@@ -3702,6 +3702,7 @@ where,symbol,source,key
 0x00366D44,sub_00366D44,src/main/generated/tiny_002.cpp,2c518eefc3c60e10
 0x00366E5C,sub_00366E5C,src/main/generated/tiny_002.cpp,fab26a237a3ba04c
 0x00366F80,Unk_main_vtable_005DD4D0::~Unk_main_vtable_005DD4D0@D0,src/main/Unk_main_vtable_005DD4D0.cpp,543470b9ac4c7f57
+0x00366FEC,Unk_main_vtable_005DD4D0::~Unk_main_vtable_005DD4D0@D1,src/main/Unk_main_vtable_005DD4D0.cpp,c8ff7c2fb368f7c5
 0x0036714C,sub_0036714C,src/main/generated/tiny_002.cpp,0b8cecf6e09eafdb
 0x00367270,sub_00367270,src/main/unsorted/Unk_main_small_00353EDC.cpp,1122bd313781d4f4
 0x00367388,sub_main_00367388,src/main/autoport/main_00367150.cpp,16588fea25509939
