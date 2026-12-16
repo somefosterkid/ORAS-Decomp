@@ -28,8 +28,7 @@ struct Unk_DllUSSecretBase_vtable_0001339C_Poly {
 //   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSSecretBase_vtable_0001339C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllUSSecretBase_vtable_0001339C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

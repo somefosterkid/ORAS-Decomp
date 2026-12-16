@@ -14,8 +14,7 @@
 // secondary vptr at +0x4c (vtable DllLiveCup:0000C028, 4 slots)
 class Unk_DllLiveCup_vtable_0000BFFC : public Unk_DllLiveCup_vtable_0000C13C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllLiveCup_vtable_0000BFFC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
