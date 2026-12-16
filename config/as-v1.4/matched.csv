@@ -15433,6 +15433,9 @@ DllNuts:0x00003380,f_DllNuts_00003380,src/DllNuts/generated/tiny_000.cpp,77be369
 DllNuts:0x00003384,f_DllNuts_00003384,src/DllNuts/generated/tiny_000.cpp,bd8aef8c16867027
 DllNuts:0x00003388,f_DllNuts_00003388,src/DllNuts/generated/tiny_000.cpp,a91c2494640acaa5
 DllNuts:0x000037E4,f_DllNuts_000037E4,src/DllNuts/generated/tiny_000.cpp,854426d8d0da20a3
+DllNuts:0x00004CCC,f_DllNuts_00004CCC,src/DllNuts/unsorted/f_DllNuts_00004CCC.cpp,0e75a4511f7ea869
+DllNuts:0x00004F8C,f_DllNuts_00004F8C,src/DllNuts/unsorted/f_DllNuts_00004F8C.cpp,e7d94d1c30bc313b
+DllNuts:0x000053B4,f_DllNuts_000053B4,src/DllNuts/unsorted/f_DllNuts_000053B4.cpp,e76aa4f4da9265d9
 DllNuts:0x00005E74,f_DllNuts_00005E74,src/DllNuts/generated/tiny_000.cpp,83af7b13800c45b5
 DllNuts:0x00006830,f_DllNuts_00006830,src/DllNuts/unsorted/f_DllNuts_00006830.cpp,4af33a750f597001
 DllNuts:0x00007110,sub_DllNuts_00007110,src/DllNuts/autoport/DllNuts_00007110.cpp,fb125a4b16fb9564
