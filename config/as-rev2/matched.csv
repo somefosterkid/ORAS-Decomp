@@ -5632,6 +5632,7 @@ where,symbol,source,key
 0x00462818,sub_00462818,src/main/generated/tiny_004.cpp,38705a8a309ea261
 0x0046281C,sub_0046281C,src/main/unsorted/sub_0046281C.cpp,5939365aa9a31076
 0x00462968,sub_00462968,src/main/generated/tiny_004.cpp,14ac611745d25522
+0x00462970,sub_main_00462970,src/main/autoport/main_00462970.cpp,c2888dcf3613d50b
 0x004629AC,sub_004629AC,src/main/generated/tiny_004.cpp,51b57e4db712e33c
 0x00462B18,sub_00462B18,src/main/generated/tiny_004.cpp,956e11fb26fb036b
 0x00462B28,sub_00462B28,src/main/generated/tiny_004.cpp,732c368fb41ff928
