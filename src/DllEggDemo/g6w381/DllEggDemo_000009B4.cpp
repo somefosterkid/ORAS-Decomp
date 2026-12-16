@@ -1,7 +1,6 @@
 //@flags: fpreg
 #include "types.h"
 #include "DllEggDemo/Unk_DllEggDemoScene.h"
-extern "C" void _ZdlPv(void *);
 
 extern "C" void *sub_DllEggDemo_00000190(u32 size, void *heap);
 extern "C" Unk_DllEggDemoObj *sub_DllEggDemo_00000230(void *mem, u32 size, void *heap);
@@ -55,7 +54,7 @@ extern "C" void sub_DllEggDemo_000009B4(Unk_DllEggDemoScene *a0, Unk_DllEggDemoI
         node->v04();
     }
     if (ctl != 0) {
-        _ZdlPv(sub_DllEggDemo_00000270(ctl));
+        delete (u8 *)sub_DllEggDemo_00000270(ctl);
     }
     if (view != 0) {
         view->v04();
