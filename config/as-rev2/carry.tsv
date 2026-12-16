@@ -32,7 +32,7 @@ DllFieldEventContactEncount	7	7	304	0	0	0	0
 DllFieldEventEntranceIn	28	28	452	0	0	0	0
 DllFieldEventFishing	5	5	144	0	0	0	0
 DllFieldEventFlash	7	7	160	0	0	0	0
-DllFieldEventPlayer	80	80	776	0	0	0	0
+DllFieldEventPlayer	81	81	824	0	0	0	0
 DllFieldEventPokeRideAction	4	4	204	0	0	0	0
 DllFieldEventScreenEffect	7	7	224	0	0	0	0
 DllFieldEventSecretBaseMyBasePc	38	38	904	0	0	0	0
