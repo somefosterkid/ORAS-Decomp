@@ -17313,6 +17313,8 @@ DllPokeList:0x0000090C,f_DllPokeList_0000090C,src/DllPokeList/generated/tiny_000
 DllPokeList:0x00000910,f_DllPokeList_00000910,src/DllPokeList/generated/tiny_000.cpp,be9c6567488bf6cc
 DllPokeList:0x00000914,f_DllPokeList_00000914,src/DllPokeList/generated/tiny_000.cpp,133169f11d0c1161
 DllPokeList:0x00000D70,sub_DllPokeList_00000D70,src/DllPokeList/landlint/DllPokeList_00000D70.cpp,7bdc7b84946c162f
+DllPokeList:0x00000FD0,f_DllPokeList_00000FD0,src/DllPokeList/PokeListPanes.cpp,15702b8c389e1c9d
+DllPokeList:0x000010F0,f_DllPokeList_000010F0,src/DllPokeList/PokeListPanes.cpp,6ac2fee270c1e265
 DllPokeList:0x00001DE0,f_DllPokeList_00001DE0,src/DllPokeList/generated/family_000.cpp,c208568941711a02
 DllPokeList:0x000021A0,f_DllPokeList_000021A0,src/DllPokeList/generated/tiny_000.cpp,9ccc7d6fb7051154
 DllPokeList:0x000021A4,sub_DllPokeList_000021A4,src/DllPokeList/autoport/QuadCopy.cpp,ff6b1f5838a08e86
