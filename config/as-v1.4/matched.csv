@@ -719,6 +719,7 @@ where,symbol,source,key
 0x001822C4,f_main_001822C4,src/main/Misc177E.cpp,dc7f0f27cf3a5815
 0x001822F0,_ZNK8Unk_Lerp5ValueEv,src/main/Misc177E.cpp,86e68faf58d24c28
 0x001823D8,sub_001823D8,src/main/unsorted/Twins.cpp,b9e0ffbaf46b1f10
+0x001823EC,sub_main_001823EC,src/main/autoport/main_001823EC.cpp,69acb01de58732dd
 0x00183F60,sub_00183F60,src/main/generated/fwd_00183F60.cpp,501fecbbe07d50db
 0x00183F68,sub_00183F68,src/main/generated/tiny_000.cpp,629778a6db7d7c2b
 0x0018490C,sub_0018490C,src/main/generated/tiny_000.cpp,fec1ec8ed7be3f15
