@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllRandomTrade/Unk_f_DllRandomTrade_00000E44_Arg0.h"
 #include "DllRandomTrade/Unk_f_DllRandomTrade_00000E58_Arg0.h"
 #include "DllRandomTrade/Unk_f_DllRandomTrade_0000359C_Arg0.h"
 
@@ -60,12 +61,12 @@ bool f_DllRandomTrade_00000E30(u8 *a0)
 }
 
 //! DllRandomTrade:0x00000E44 f_DllRandomTrade_00000E44
-u8 *f_DllRandomTrade_00000E44(u8 *a0)
+u8 *f_DllRandomTrade_00000E44(Unk_f_DllRandomTrade_00000E44_Arg0 *a0)
 {
-    if (*(u8 *)(a0 + 299) == 0) {
-        return a0;
+    if (a0->m_12B == 0) {
+        return (u8 *)a0;
     }
-    return f_DllRandomTrade_00001E54(a0, *(u8 *)(a0 + 299));
+    return f_DllRandomTrade_00001E54((u8 *)a0, a0->m_12B);
 }
 
 //! DllRandomTrade:0x00000E58 f_DllRandomTrade_00000E58

@@ -1,11 +1,12 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllEshop/Unk_f_DllEshop_00000930_Var0.h"
 #include "DllEshop/Unk_f_DllEshop_00000974_Arg0.h"
 #include "DllEshop/Unk_f_DllEshop_00000C38_Arg0.h"
 #include "DllEshop/Unk_f_DllEshop_00001B50_Arg0.h"
 
-u32 f_DllEshop_000001F0();
+u8 *f_DllEshop_000001F0();
 u32 f_DllEshop_000001F8(u32);
 u32 f_DllEshop_00000348(u8 *);
 u32 f_DllEshop_00000238(u32);
@@ -39,8 +40,8 @@ void f_DllEshop_00000558()
 //! DllEshop:0x00000930 f_DllEshop_00000930
 u32 f_DllEshop_00000930()
 {
-    u32 v0 = f_DllEshop_000001F0();
-    u32 v1 = f_DllEshop_000001F8(*(u32 *)((u8 *)v0 + 28));
+    Unk_f_DllEshop_00000930_Var0 *v0 = (Unk_f_DllEshop_00000930_Var0 *)f_DllEshop_000001F0();
+    u32 v1 = f_DllEshop_000001F8(v0->m_1C);
     if (v1 == 0) {
         return 4;
     }

@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllUSSecretBase/Unk_f_DllUSSecretBase_0000E444_Arg0.h"
 #include "DllUSSecretBase/Unk_f_DllUSSecretBase_000056F4_Arg0.h"
 #include "DllUSSecretBase/Unk_f_DllUSSecretBase_000056F4_Arg1.h"
 #include "DllUSSecretBase/Unk_f_DllUSSecretBase_00005ABC_Arg0.h"
@@ -36,7 +37,7 @@
 #include "DllUSSecretBase/Unk_f_DllUSSecretBase_0000B128_Arg0.h"
 
 u32 f_DllUSSecretBase_000001A0(u32);
-u32 f_DllUSSecretBase_00000270(u8 *);
+u8 *f_DllUSSecretBase_00000270(u8 *);
 u32 f_DllUSSecretBase_00000298(u32, u32);
 u32 f_DllUSSecretBase_000002A0(u32);
 u32 f_DllUSSecretBase_00000300(u32, u32);
@@ -136,7 +137,7 @@ void f_DllUSSecretBase_000015AC()
 //! DllUSSecretBase:0x00002E40 f_DllUSSecretBase_00002E40
 u8 *f_DllUSSecretBase_00002E40(u8 *a0)
 {
-    u32 v0 = f_DllUSSecretBase_00000270((a0 + 28));
+    u8 *v0 = f_DllUSSecretBase_00000270((a0 + 28));
     return ((u8 *)v0 - 28);
 }
 
@@ -486,13 +487,13 @@ void f_DllUSSecretBase_0000B450()
 }
 
 //! DllUSSecretBase:0x0000E444 f_DllUSSecretBase_0000E444
-u32 f_DllUSSecretBase_0000E444(u8 *a0)
+u32 f_DllUSSecretBase_0000E444(Unk_f_DllUSSecretBase_0000E444_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 4) == 0) {
+    if (a0->m_4 == 0) {
         return 0;
     }
-    if (*(u16 *)((a0 + 256) + 64) == 0) {
-        u32 v0 = f_DllUSSecretBase_00000448(*(u16 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 4) + 4));
+    if (a0->m_140 == 0) {
+        u32 v0 = f_DllUSSecretBase_00000448(a0->m_4->m_4->m_4);
         return (v0 != 0 ? 1 : v0);
     }
     return 0;
