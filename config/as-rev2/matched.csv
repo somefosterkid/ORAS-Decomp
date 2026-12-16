@@ -2416,6 +2416,7 @@ where,symbol,source,key
 0x002AD214,sub_main_002AD214,src/main/autoport/main_002AD214.cpp,08fc8640291491ba
 0x002AD254,sub_main_002AD254,src/main/autoport/main_002AD254.cpp,e7e5600f848f6930
 0x002AD3B0,sub_main_002AD3B0,src/main/twins/main_002AD3B0.cpp,f6ebd7121aa68e52
+0x002AD4E0,sub_main_002AD4E0,src/main/autoport/main_002AD4E0.cpp,e8df515c2cf240de
 0x002AD7B0,sub_main_002AD7B0,src/main/autoport/main_002AD5C4.cpp,2072acc802baf5a5
 0x002AD800,sub_002AD800,src/main/generated/tiny_001.cpp,50b8e19d3502b0b7
 0x002AD810,sub_002AD810,src/main/generated/tiny_001.cpp,d69072a43c5bdf08
@@ -18027,6 +18028,7 @@ DllSangoZukan:0x00009B88,f_DllSangoZukan_00009B88,src/DllSangoZukan/unsorted/f_D
 DllSangoZukan:0x00009BA4,Unk_DllSangoZukan_vtable_00030B8C::vf8,src/DllSangoZukan/unsorted/Unk_DllSangoZukan_vtable_00030B8C.cpp,582a4e6229e92b76
 DllSangoZukan:0x00009C80,f_DllSangoZukan_00009C80,src/DllSangoZukan/zk/Screens.cpp,ef66bd611bef9749
 DllSangoZukan:0x00009D0C,f_DllSangoZukan_00009D0C,src/DllSangoZukan/zk/Screens.cpp,b4c13098670879e9
+DllSangoZukan:0x00009D48,sub_DllSangoZukan_00009D48,src/DllSangoZukan/autoport/DllSangoZukan_00009D48.cpp,1d92979fb6a35361
 DllSangoZukan:0x0000A244,f_DllSangoZukan_0000A244,src/DllSangoZukan/unsorted/f_DllSangoZukan_0000A244.cpp,26babe902c5e6322
 DllSangoZukan:0x0000A270,f_DllSangoZukan_0000A270,src/DllSangoZukan/zk/Screens.cpp,a2c837ffd86372c1
 DllSangoZukan:0x0000A410,Unk_DllSangoZukan_vtable_00030BD8::~Unk_DllSangoZukan_vtable_00030BD8@D0,src/DllSangoZukan/unsorted/Unk_DllSangoZukan_vtable_00030BD8.cpp,a3cb74f05816b373
