@@ -25,7 +25,9 @@ struct Unk_PostmanPokeObj {
 };
 
 struct Unk_PostmanWorld {
-    u8 m_pad00[0x13648];
+    u8 m_pad00[0x129A0];
+    u8 m_129a0;
+    u8 m_pad129a1[0x13648 - 0x129A1];
     u8 m_13648;
 };
 
