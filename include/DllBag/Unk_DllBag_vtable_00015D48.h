@@ -17,6 +17,7 @@ struct Unk_DllBag_vtable_00015D48_Poly {
 // module DllBag; vtable of 6 slots
 class Unk_DllBag_vtable_00015D48 {
 public:
+    Unk_DllBag_vtable_00015D48();  // ctor DllBag:0001420C DllBag:00014274
     virtual ~Unk_DllBag_vtable_00015D48();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

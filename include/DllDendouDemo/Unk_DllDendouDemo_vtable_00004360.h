@@ -4,10 +4,12 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005E1930;
 
 // module DllDendouDemo; vtable of 2 slots
 class Unk_DllDendouDemo_vtable_00004360 {
 public:
+    Unk_DllDendouDemo_vtable_00004360(Unk_main_vtable_005E1930 *a1);  // ctor DllDendouDemo:00002974
     virtual ~Unk_DllDendouDemo_vtable_00004360();  // slots 0,1
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn

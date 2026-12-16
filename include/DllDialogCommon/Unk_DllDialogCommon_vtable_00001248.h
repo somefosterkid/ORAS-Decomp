@@ -17,6 +17,7 @@ struct Unk_DllDialogCommon_vtable_00001248_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllDialogCommon_vtable_00001248 {
 public:
+    Unk_DllDialogCommon_vtable_00001248(u32 a1, u32 a2);  // ctor DllDialogCommon:00000900
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

@@ -22,6 +22,7 @@ struct Unk_DllHologramMail_vtable_0000ED78_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllHologramMail_vtable_0000ED78 {
 public:
+    Unk_DllHologramMail_vtable_0000ED78();  // ctor DllHologramMail:00001CFC
     virtual ~Unk_DllHologramMail_vtable_0000ED78();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

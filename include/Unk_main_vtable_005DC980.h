@@ -15,6 +15,9 @@ struct Unk_main_vtable_005DC980_Poly {
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DC980 {
 public:
+    Unk_main_vtable_005DC980();  // ctor code.bin:002F08DC code.bin:002F09CC code.bin:002F0AA4 code.bin:002FBF44 code.bin:002FDDC0 code.bin:002FDE3C code.bin:00306608 code.bin:00306CF8
+    Unk_main_vtable_005DC980(u32 a1);  // ctor code.bin:002F22B4 code.bin:00306C0C
+    Unk_main_vtable_005DC980(u32 a1, u32 a2);  // ctor code.bin:002FB708
     virtual ~Unk_main_vtable_005DC980();  // slots 0,1
     Unk_main_vtable_005DC980_Poly *m_4;  // +0x4, 6 fn, slots called 0xc
     u32 m_8;  // +0x8, 3 fn

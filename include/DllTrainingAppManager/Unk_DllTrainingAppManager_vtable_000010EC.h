@@ -13,6 +13,7 @@ struct Unk_DllTrainingAppManager_vtable_000010EC_Poly {
 // module DllTrainingAppManager; vtable of 6 slots
 class Unk_DllTrainingAppManager_vtable_000010EC {
 public:
+    Unk_DllTrainingAppManager_vtable_000010EC();  // ctor DllTrainingAppManager:00000BA8 DllTrainingAppManager:00000C50
     virtual ~Unk_DllTrainingAppManager_vtable_000010EC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

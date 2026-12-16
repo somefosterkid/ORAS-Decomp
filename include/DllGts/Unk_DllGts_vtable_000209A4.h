@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005E1930;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllGts_vtable_000209A4_Poly {
     virtual void vf0();
@@ -16,6 +17,8 @@ struct Unk_DllGts_vtable_000209A4_Poly {
 // module DllGts; vtable of 6 slots
 class Unk_DllGts_vtable_000209A4 {
 public:
+    Unk_DllGts_vtable_000209A4();  // ctor DllGts:0000623C
+    Unk_DllGts_vtable_000209A4(Unk_main_vtable_005E1930 *a1);  // ctor DllGts:0000F1E4
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)

@@ -8,6 +8,7 @@
 // module DllEggDemo; vtable of 6 slots
 class Unk_DllEggDemo_vtable_00002134 {
 public:
+    Unk_DllEggDemo_vtable_00002134();  // ctor DllEggDemo:00001614 DllEggDemo:00001694
     virtual ~Unk_DllEggDemo_vtable_00002134();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -8,6 +8,7 @@
 // module DllContest; vtable of 6 slots
 class Unk_DllContestVtable_00014F04 {
 public:
+    Unk_DllContestVtable_00014F04();  // ctor DllContest:00011DD4 DllContest:00011E0C
     virtual ~Unk_DllContestVtable_00014F04();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

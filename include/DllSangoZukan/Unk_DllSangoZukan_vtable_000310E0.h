@@ -29,6 +29,7 @@ struct Unk_DllSangoZukan_vtable_000310E0_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 class Unk_DllSangoZukan_vtable_000310E0 {
 public:
+    Unk_DllSangoZukan_vtable_000310E0();  // ctor DllSangoZukan:0000B93C DllSangoZukan:0000B9CC DllSangoZukan:00024928
     virtual ~Unk_DllSangoZukan_vtable_000310E0();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3

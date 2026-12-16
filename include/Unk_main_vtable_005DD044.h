@@ -4,10 +4,14 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DECDC;
+class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DD044 {
 public:
+    Unk_main_vtable_005DD044(Unk_main_vtable_005E1930 *a1, Unk_main_vtable_005DECDC *a2);  // ctor code.bin:00354D94
+    Unk_main_vtable_005DD044(Unk_main_vtable_005E1930 *a1, Unk_main_vtable_005E1930 *a2);  // ctor code.bin:0034F880
     virtual ~Unk_main_vtable_005DD044();  // slots 0,1
     u32 m_4;  // +0x4, 4 fn
     u32 m_8;  // +0x8, 2 fn

@@ -36,6 +36,7 @@ struct Unk_main_vtable_005D82EC_Poly {
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005D82EC {
 public:
+    Unk_main_vtable_005D82EC();  // ctor code.bin:002721B8 code.bin:00423A04
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u32 m_4;  // +0x4, 3 fn

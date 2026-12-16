@@ -4,6 +4,7 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DAC48;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D5754_Poly {
     virtual void vf0();
@@ -39,6 +40,8 @@ struct Unk_main_vtable_005D5754_Poly {
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005D5754 {
 public:
+    Unk_main_vtable_005D5754();  // ctor code.bin:00211EE0 code.bin:0022AC04 code.bin:002557B0 code.bin:002563C4 code.bin:002760F8
+    Unk_main_vtable_005D5754(u32 a1, Unk_main_vtable_005DAC48 *a2);  // ctor code.bin:00230A1C
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u32 m_4;  // +0x4, 2 fn

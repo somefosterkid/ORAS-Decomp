@@ -10,6 +10,7 @@
 // member object Unk_main_vtable_005DE1FC at +0xc (constructed after the vptr store)
 class Unk_DllSparring_vtable_00019378 {
 public:
+    Unk_DllSparring_vtable_00019378();  // ctor DllSparring:0000DB50
     virtual ~Unk_DllSparring_vtable_00019378();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)

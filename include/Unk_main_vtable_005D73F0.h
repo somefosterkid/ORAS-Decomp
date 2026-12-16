@@ -8,6 +8,8 @@
 // module code.bin; vtable of 10 slots
 class Unk_main_vtable_005D73F0 {
 public:
+    Unk_main_vtable_005D73F0();  // ctor code.bin:00243880 code.bin:00246DC0
+    Unk_main_vtable_005D73F0(u32 a1);  // ctor code.bin:002453A8
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

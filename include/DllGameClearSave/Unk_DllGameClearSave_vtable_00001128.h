@@ -8,6 +8,7 @@
 // module DllGameClearSave; vtable of 6 slots
 class Unk_DllGameClearSave_vtable_00001128 {
 public:
+    Unk_DllGameClearSave_vtable_00001128();  // ctor DllGameClearSave:00000918 DllGameClearSave:0000096C
     virtual ~Unk_DllGameClearSave_vtable_00001128();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

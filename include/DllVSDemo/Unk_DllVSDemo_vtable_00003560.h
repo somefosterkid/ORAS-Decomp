@@ -8,6 +8,7 @@
 // module DllVSDemo; vtable of 6 slots
 class Unk_DllVSDemo_vtable_00003560 {
 public:
+    Unk_DllVSDemo_vtable_00003560();  // ctor DllVSDemo:000029A0 DllVSDemo:000029D8
     virtual ~Unk_DllVSDemo_vtable_00003560();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

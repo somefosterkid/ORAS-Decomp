@@ -8,6 +8,7 @@
 // module DllPssRuleSelect; vtable of 6 slots
 class Unk_DllPssRuleSelectVtable_00003380 {
 public:
+    Unk_DllPssRuleSelectVtable_00003380();  // ctor DllPssRuleSelect:000024D8 DllPssRuleSelect:00002510
     virtual ~Unk_DllPssRuleSelectVtable_00003380();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

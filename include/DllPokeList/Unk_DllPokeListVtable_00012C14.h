@@ -8,6 +8,7 @@
 // module DllPokeList; vtable of 6 slots
 class Unk_DllPokeListVtable_00012C14 {
 public:
+    Unk_DllPokeListVtable_00012C14();  // ctor DllPokeList:0000E3F0 DllPokeList:0000E438
     virtual ~Unk_DllPokeListVtable_00012C14();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

@@ -30,6 +30,7 @@ public:
     virtual void vf2();  // slot 2, DllStatus:00002A40
     u8 unk_1C[0x8];
     Unk_DllStatus_Member24 m_24;  // +0x24
+    u8 unk_2BC[0x70];  // typeinfer: object size from the allocation sites
 };
 
 #endif

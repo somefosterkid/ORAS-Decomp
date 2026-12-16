@@ -4,6 +4,9 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005D79E8;
+class Unk_main_vtable_005DA7C0;
+class Unk_main_vtable_005DAC48;
 
 // module code.bin; vtable of 6 slots
 // base object Unk_main_vtable_005D6B90 at +0x0 (its constructor is called on this before the vptr store)
@@ -11,6 +14,9 @@
 // base object Unk_main_vtable_005DAC48 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005D6F64 {
 public:
+    Unk_main_vtable_005D6F64();  // ctor code.bin:00237CF4 code.bin:0023AE8C code.bin:0023B84C code.bin:00246A2C code.bin:00247DF8 code.bin:0024EAA8 code.bin:00254798 code.bin:0025DD48 code.bin:00272274 code.bin:002A89CC code.bin:0053ADD0 code.bin:0053AE50
+    Unk_main_vtable_005D6F64(Unk_main_vtable_005DAC48 *a1, Unk_main_vtable_005DA7C0 *a2);  // ctor code.bin:00248338
+    Unk_main_vtable_005D6F64(u32 a1, Unk_main_vtable_005D79E8 *a2);  // ctor code.bin:0020FB38
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

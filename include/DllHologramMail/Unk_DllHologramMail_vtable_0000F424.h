@@ -8,6 +8,7 @@
 // module DllHologramMail; vtable of 6 slots
 class Unk_DllHologramMail_vtable_0000F424 {
 public:
+    Unk_DllHologramMail_vtable_0000F424();  // ctor DllHologramMail:00001D84 DllHologramMail:00001DD8
     virtual ~Unk_DllHologramMail_vtable_0000F424();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

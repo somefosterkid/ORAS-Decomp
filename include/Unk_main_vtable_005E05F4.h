@@ -15,6 +15,7 @@ struct Unk_main_vtable_005E05F4_Poly {
 // module code.bin; vtable of 5 slots
 class Unk_main_vtable_005E05F4 {
 public:
+    Unk_main_vtable_005E05F4();  // ctor code.bin:00115114
     virtual ~Unk_main_vtable_005E05F4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

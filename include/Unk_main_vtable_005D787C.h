@@ -13,6 +13,7 @@ struct Unk_main_vtable_005D787C_Poly {
 // module code.bin; vtable of 5 slots
 class Unk_main_vtable_005D787C {
 public:
+    Unk_main_vtable_005D787C();  // ctor code.bin:001625B4 code.bin:00298DC4
     virtual ~Unk_main_vtable_005D787C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)

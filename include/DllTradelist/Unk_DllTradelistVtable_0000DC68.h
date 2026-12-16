@@ -16,6 +16,7 @@ struct Unk_DllTradelistVtable_0000DC68_Poly {
 // module DllTradelist; vtable of 6 slots
 class Unk_DllTradelistVtable_0000DC68 {
 public:
+    Unk_DllTradelistVtable_0000DC68();  // ctor DllTradelist:000051B0 DllTradelist:00005298
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)

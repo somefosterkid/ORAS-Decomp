@@ -8,6 +8,7 @@
 // module DllPhotoSaverSecretBase; vtable of 6 slots
 class Unk_DllPhotoSaverSecretBase_vtable_000034E8 {
 public:
+    Unk_DllPhotoSaverSecretBase_vtable_000034E8();  // ctor DllPhotoSaverSecretBase:000008C4 DllPhotoSaverSecretBase:00000914 DllPhotoSaverSecretBase:0000181C DllPhotoSaverSecretBase:0000186C
     virtual ~Unk_DllPhotoSaverSecretBase_vtable_000034E8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

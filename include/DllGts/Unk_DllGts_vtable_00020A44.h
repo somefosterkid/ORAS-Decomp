@@ -25,6 +25,7 @@ struct Unk_DllGts_vtable_00020A44_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_DllGts_vtable_00020A44 {
 public:
+    Unk_DllGts_vtable_00020A44();  // ctor DllGts:0001BA64
     virtual ~Unk_DllGts_vtable_00020A44();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3

@@ -18,6 +18,7 @@ struct Unk_main_vtable_005D62C0_Poly {
 // module code.bin; vtable of 21 slots
 class Unk_main_vtable_005D62C0 {
 public:
+    Unk_main_vtable_005D62C0();  // ctor code.bin:00171964
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

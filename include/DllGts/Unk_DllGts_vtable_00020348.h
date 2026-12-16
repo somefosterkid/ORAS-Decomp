@@ -8,6 +8,7 @@
 // module DllGts; vtable of 2 slots
 class Unk_DllGts_vtable_00020348 {
 public:
+    Unk_DllGts_vtable_00020348();  // ctor DllGts:000029E8
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0xe];
