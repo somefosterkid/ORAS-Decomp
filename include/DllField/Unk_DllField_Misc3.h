@@ -37,8 +37,8 @@ struct Unk_DllField_CallCD060 {
     void f_DllField_000CD108();
 };
 
-extern "C" void sub_0034AF28(void* p, u32 a, u32 b);
-extern "C" void sub_0034B07C(void* p, u32 a, u32 b);
+#include "proto/sub_0034AF28.h"
+#include "proto/sub_0034B07C.h"
 void f_DllField_0007412C(Unk_F57Arr98* self, u32 idx, u32 a, u8 flag);
 
 // Script command handler host (the slot array at 0x98 is shared with the F57 helpers).

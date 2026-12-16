@@ -4,6 +4,12 @@
 #include "Unk_DllKawaigari_Slots.h"
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
 #include "proto/sub_0014EA9C.h"
+#include "proto/sub_0014E380.h"
+#include "proto/sub_0010E080.h"
+#include "proto/sub_00117550.h"
+#include "proto/sub_004C8604.h"
+#include "proto/sub_0034AF28.h"
+#include "proto/sub_0034B07C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
 Unk_DllBattle_EntryTable* Unk_DllBattle_SlotFxUser::entryTable() {
@@ -67,4 +73,30 @@ void Unk_DllBattle_SlotFxUser::showHp(u32 slot) {
     setPaneNumber(m_f4, e->m_14, cur, 2, 1, 1);
     setPaneNumber(m_f4, e->m_18, max, 2, 1, 1);
     sub_00365720(m_4, (gfl::grp::RenderTargetController*)m_f4, e->m_1c, g, 0x4a);
+}
+
+// the first n slots' panes switched off or on (inlined into syncSlots)
+void Unk_DllBattle_SlotFxUser::setSlotPanes(u32 n, bool off) {
+    for (u32 i = 0; i < n; i++) {
+        if (off) sub_0034AF28(m_fc, data_DllBattle_000D9528[i].m_4, 0);
+        else sub_0034B07C(m_fc, data_DllBattle_000D9528[i].m_4, 0);
+    }
+}
+
+// every slot's panes on or off: off when m_d9 is clear and the entry table's flag or the device's 0x100 test fails.
+// the count is a call (EntryTable::GetCount, inlined by armlink: 2 pads after the previous bl), and
+// sub_0014E380() is called with its result discarded (g6t349)
+//! DllBattle:0x0009D734 Unk_DllBattle_SlotFxUser::syncSlots
+void Unk_DllBattle_SlotFxUser::syncSlots() {
+    u32 n = entryTable()->GetCount();
+    u8 d9 = m_d9;   // read once into a local: armcc then loads it before keeping the count (g6t355)
+    bool off = false;
+    if (d9 == 0) {
+        if (!entryTable()->f_DllBattle_00056258()) off = true;
+        else {
+            sub_0014E380();
+            if (!sub_004C8604(sub_00117550(sub_0010E080(), 1), 0x100, 0)) off = true;
+        }
+    }
+    setSlotPanes(n, off);
 }

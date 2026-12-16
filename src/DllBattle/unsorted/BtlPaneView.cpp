@@ -6,6 +6,12 @@
 #include "Unk_DllKawaigari_Slots.h"
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
 #include "proto/sub_0014EA9C.h"
+#include "proto/sub_0014E380.h"
+#include "proto/sub_0010E080.h"
+#include "proto/sub_00117550.h"
+#include "proto/sub_004C8604.h"
+#include "proto/sub_0034AF28.h"
+#include "proto/sub_0034B07C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
 extern BtlPaneRow data_DllBattle_000D99FC[];
@@ -70,4 +76,28 @@ void BtlPaneView::show_hp(u32 idx) {
     setPaneNumber(m_f4, r->m_14, cur, 2, 1, 1);
     setPaneNumber(m_f4, r->m_18, max, 2, 1, 1);
     sub_00365720((u8*)&m_4, (gfl::grp::RenderTargetController*)m_f4, r->m_1c, g, 0x4a);
+}
+
+// the first n rows' panes switched off or on (inlined into syncSlots)
+void BtlPaneView::setSlotPanes(u32 n, bool off) {
+    for (u32 i = 0; i < n; i++) {
+        if (off) sub_0034AF28(m_fc, data_DllBattle_000D99FC[i].m_4, 0);
+        else sub_0034B07C(m_fc, data_DllBattle_000D99FC[i].m_4, 0);
+    }
+}
+
+// the twin of Unk_DllBattle_SlotFxUser::syncSlots (DllBattle 0x9D734) on this view's row table
+//! DllBattle:0x0009E9D8 BtlPaneView::syncSlots
+void BtlPaneView::syncSlots() {
+    u32 n = entryTable()->GetCount();
+    u8 d9 = m_d9;
+    bool off = false;
+    if (d9 == 0) {
+        if (!entryTable()->f_DllBattle_00056258()) off = true;
+        else {
+            sub_0014E380();
+            if (!sub_004C8604(sub_00117550(sub_0010E080(), 1), 0x100, 0)) off = true;
+        }
+    }
+    setSlotPanes(n, off);
 }
