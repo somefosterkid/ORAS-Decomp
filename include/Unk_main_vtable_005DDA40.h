@@ -10,7 +10,7 @@ struct Unk_main_vtable_005DDA40_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: gfl::grp::g3d::SceneSystem
+// RTTI: ...::SceneSystem
 class Unk_main_vtable_005DDA40 {
 public:
     virtual void vf0();  // slot 0

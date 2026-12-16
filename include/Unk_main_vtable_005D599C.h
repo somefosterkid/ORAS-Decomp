@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::StationState; base nn::nex::_DS_StationState at +0x0
+// RTTI: nn::nex::StationState
+//   base ...::_DS_StationState at +0x0
 class Unk_main_vtable_005D599C {
 public:
     virtual void vf0();  // slot 0

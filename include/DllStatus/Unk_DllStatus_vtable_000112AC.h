@@ -6,7 +6,7 @@
 
 
 // module DllStatus; vtable of 2 slots
-// RTTI: app::status::PokemonContainer
+// RTTI: ...::PokemonContainer
 class Unk_DllStatus_vtable_000112AC {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 4 slots
-// RTTI: field::mmodel::ActionCmdJump1G16F; base field::mmodel::ActionCmdBase at +0x0
+// RTTI: ...::ActionCmdJump1G16F
+//   base ...::ActionCmdBase at +0x0
 class Unk_DllField_vtable_00108FC4 {
 public:
     virtual void vf0();  // slot 0

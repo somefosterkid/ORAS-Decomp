@@ -15,7 +15,8 @@ struct Unk_main_vtable_005E0314_Poly {
 };
 
 // module code.bin; vtable of 5 slots
-// RTTI: netapp::ir::IrConnectRunner; base xynet::XyNetInterface at +0x0
+// RTTI: ...::IrConnectRunner
+//   base xynet::XyNetInterface at +0x0
 class Unk_main_vtable_005E0314 {
 public:
     Unk_main_vtable_005E0314();  // ctor code.bin:0044AFCC

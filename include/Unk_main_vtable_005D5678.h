@@ -6,7 +6,9 @@
 
 
 // module code.bin; vtable of 13 slots
-// RTTI: nn::nex::JobTerminate; base nn::nex::StepSequenceJob at +0x0; base nn::nex::NonCopyable at +0x0
+// RTTI: nn::nex::JobTerminate
+//   base ...::StepSequenceJob at +0x0
+//   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D5678 {
 public:
     virtual void vf0();  // slot 0

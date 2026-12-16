@@ -23,7 +23,8 @@ struct Unk_DllGts_vtable_00020A44_Poly {
 
 // module DllGts; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: netapp::gts::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: netapp::gts::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllGts_vtable_00020A44 {
 public:
     Unk_DllGts_vtable_00020A44();  // ctor DllGts:0001BA64

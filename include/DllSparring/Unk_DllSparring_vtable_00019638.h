@@ -34,7 +34,8 @@ struct Unk_DllSparring_vtable_00019638_Poly {
 };
 
 // module DllSparring; vtable of 50 slots
-// RTTI: actor::SparringPlayerActor; base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
+// RTTI: ...::SparringPlayerActor
+//   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_00019638 : public Unk_DllSparring_vtable_000198A8 {
 public:
     virtual ~Unk_DllSparring_vtable_00019638();  // slots 0,1

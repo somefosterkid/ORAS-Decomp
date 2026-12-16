@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: nn::nex::OutputEmulationDevice; base nn::nex::EmulationDevice at +0x0
+// RTTI: ...::OutputEmulationDevice
+//   base ...::EmulationDevice at +0x0
 class Unk_main_vtable_005D8638 {
 public:
     virtual void vf0();  // slot 0

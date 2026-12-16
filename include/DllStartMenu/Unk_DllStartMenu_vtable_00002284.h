@@ -18,7 +18,8 @@ struct Unk_DllStartMenu_vtable_00002284_Poly {
 
 // module DllStartMenu; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: app::title_menu::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: app::title_menu::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllStartMenu_vtable_00002284 : public Unk_DllStartMenu_vtable_000022B0 {
 public:
     Unk_DllStartMenu_vtable_00002284();  // ctor DllStartMenu:00001AE4

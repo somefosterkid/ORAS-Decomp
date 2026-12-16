@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: gflnet::p2p::IrP2pThread; base gflnet::base::NetThread at +0x0
+// RTTI: ...::IrP2pThread
+//   base gflnet::base::NetThread at +0x0
 class Unk_main_vtable_005DFD60 {
 public:
     virtual void vf0();  // slot 0

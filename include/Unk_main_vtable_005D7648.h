@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::ConnectivityManager; base nn::nex::PseudoSingleton at +0x0 (Unk_main_vtable_005D65D8)
+// RTTI: ...::ConnectivityManager
+//   base ...::PseudoSingleton at +0x0 (Unk_main_vtable_005D65D8)
 class Unk_main_vtable_005D7648 : public Unk_main_vtable_005D65D8 {
 public:
     virtual void vf0();  // slot 0

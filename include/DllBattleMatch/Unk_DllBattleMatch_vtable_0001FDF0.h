@@ -16,7 +16,9 @@ struct Unk_DllBattleMatch_vtable_0001FDF0_Poly {
 };
 
 // module DllBattleMatch; vtable of 8 slots
-// RTTI: netapp::battle_match::proc::ProcIllegalCheckServer; base netapp::battle_match::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068); base netapp::validation::PokemonValidationListener at +0x54
+// RTTI: ...::ProcIllegalCheckServer
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+//   base (long name, see classgraph.json) at +0x54
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001FE18, 4 slots)
 class Unk_DllBattleMatch_vtable_0001FDF0 {
 public:

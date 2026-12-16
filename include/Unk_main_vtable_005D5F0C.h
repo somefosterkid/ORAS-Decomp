@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: nn::nex::WorkerThreads; base nn::nex::RootObject at +0x0
+// RTTI: nn::nex::WorkerThreads
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D5F0C {
 public:
     virtual void vf0();  // slot 0

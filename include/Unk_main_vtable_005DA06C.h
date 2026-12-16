@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::MatchmakeSessionSearchCriteria; base nn::nex::_DDL_MatchmakeSessionSearchCriteria at +0x0 (Unk_main_vtable_005DA41C)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DA41C)
 class Unk_main_vtable_005DA06C : public Unk_main_vtable_005DA41C {
 public:
     virtual void vf0();  // slot 0

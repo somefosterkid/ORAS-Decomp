@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: nn::nex::JoinSessionOperation; base nn::nex::SessionOperation at +0x0
+// RTTI: ...::JoinSessionOperation
+//   base ...::SessionOperation at +0x0
 class Unk_main_vtable_005D7A8C : public Unk_main_vtable_005DAD0C {
 public:
     virtual ~Unk_main_vtable_005D7A8C();  // slots 0,1

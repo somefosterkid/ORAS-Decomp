@@ -11,7 +11,8 @@ struct Unk_DllBattle_vtable_000E5A9C_Poly {
 };
 
 // module DllBattle; vtable of 7 slots
-// RTTI: btl::app::PosSelect2; base btl::app::IPosSelect2 at +0x0
+// RTTI: btl::app::PosSelect2
+//   base btl::app::IPosSelect2 at +0x0
 class Unk_DllBattle_vtable_000E5A9C {
 public:
     virtual void vf0();  // slot 0

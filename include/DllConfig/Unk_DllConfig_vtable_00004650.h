@@ -13,7 +13,9 @@ struct Unk_DllConfig_vtable_00004650_Poly {
 };
 
 // module DllConfig; vtable of 9 slots
-// RTTI: app::config::Process; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794); base app::util::Heap at +0x20 (Unk_main_vtable_005DD490)
+// RTTI: app::config::Process
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+//   base app::util::Heap at +0x20 (Unk_main_vtable_005DD490)
 // secondary vptr at +0x20 (vtable DllConfig:0000467C, 2 slots)
 class Unk_DllConfig_vtable_00004650 : public Unk_DllConfig_vtable_0000468C {
 public:

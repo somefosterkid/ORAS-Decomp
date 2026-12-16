@@ -19,7 +19,9 @@ struct Unk_DllWazaOboe_vtable_00007A08_Poly {
 };
 
 // module DllWazaOboe; vtable of 4 slots
-// RTTI: app::wazaoboe::Lower; base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0); base app::util::LytUtil at +0x1c
+// RTTI: app::wazaoboe::Lower
+//   base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0)
+//   base app::util::LytUtil at +0x1c
 class Unk_DllWazaOboe_vtable_00007A08 : public Unk_DllWazaOboe_vtable_000079F0 {
 public:
     virtual void vf0();  // slot 0

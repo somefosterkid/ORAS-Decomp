@@ -13,7 +13,8 @@ struct Unk_main_vtable_005DBB44_Poly {
 };
 
 // module code.bin; vtable of 7 slots
-// RTTI: nw::gfx::PerspectiveProjectionUpdater; base nw::gfx::CameraProjectionUpdater at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::CameraProjectionUpdater at +0x0
 class Unk_main_vtable_005DBB44 {
 public:
     Unk_main_vtable_005DBB44();  // ctor code.bin:0030A59C code.bin:0030A698

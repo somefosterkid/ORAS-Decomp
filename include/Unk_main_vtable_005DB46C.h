@@ -13,7 +13,8 @@ struct Unk_main_vtable_005DB46C_Poly {
 };
 
 // module code.bin; vtable of 9 slots
-// RTTI: nw::gfx::AnimBlender; base nw::gfx::AnimObject at +0x0
+// RTTI: nw::gfx::AnimBlender
+//   base nw::gfx::AnimObject at +0x0
 class Unk_main_vtable_005DB46C {
 public:
     Unk_main_vtable_005DB46C();  // ctor code.bin:002FC694 code.bin:002FC738 code.bin:00302A94 code.bin:00302B24 code.bin:0030A354 code.bin:0030A430 code.bin:0030A4D4 code.bin:0031B164 code.bin:0031B1E0 code.bin:00378578

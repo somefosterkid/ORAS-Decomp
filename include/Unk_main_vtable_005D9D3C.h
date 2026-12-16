@@ -12,7 +12,8 @@ struct Unk_main_vtable_005D9D3C_Poly {
 };
 
 // module code.bin; vtable of 6 slots
-// RTTI: nn::nex::QueuingSocketTransportBuffer; base nn::nex::QueuingSocket at +0x0 (Unk_main_vtable_005D5DB0)
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::QueuingSocket at +0x0 (Unk_main_vtable_005D5DB0)
 class Unk_main_vtable_005D9D3C : public Unk_main_vtable_005D5DB0 {
 public:
     virtual ~Unk_main_vtable_005D9D3C();  // slots 0,1

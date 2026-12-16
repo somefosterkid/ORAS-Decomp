@@ -13,7 +13,8 @@ struct Unk_main_vtable_005DBA74_Poly {
 };
 
 // module code.bin; vtable of 3 slots
-// RTTI: nw::gfx::SceneEnvironmentSetting; base nw::gfx::SceneObject at +0x0
+// RTTI: ...::SceneEnvironmentSetting
+//   base nw::gfx::SceneObject at +0x0
 class Unk_main_vtable_005DBA74 {
 public:
     virtual void vf0();  // slot 0

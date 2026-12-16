@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::PacketBufferPacketIn; base nn::nex::PacketIn at +0x0 (Unk_main_vtable_005DAC28)
+// RTTI: ...::PacketBufferPacketIn
+//   base nn::nex::PacketIn at +0x0 (Unk_main_vtable_005DAC28)
 class Unk_main_vtable_005D7AF8 : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005D7AF8();  // slots 0,1

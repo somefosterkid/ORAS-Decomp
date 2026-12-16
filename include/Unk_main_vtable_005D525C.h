@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 12 slots
-// RTTI: nn::nex::PeriodicJob; base nn::nex::Job at +0x0
+// RTTI: nn::nex::PeriodicJob
+//   base nn::nex::Job at +0x0
 class Unk_main_vtable_005D525C : public Unk_main_vtable_005D6B90 {
 public:
     Unk_main_vtable_005D525C();  // ctor code.bin:0020AB6C code.bin:002676CC

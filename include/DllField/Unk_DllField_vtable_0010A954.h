@@ -11,7 +11,9 @@ struct Unk_DllField_vtable_0010A954_Poly {
 };
 
 // module DllField; vtable of 12 slots
-// RTTI: field::subscreen::pmn::PMN_ZukanNavi; base field::subscreen::pmn::PMN_Base at +0x0; base field::subscreen::pmn::PMN_UiListener at +0x8
+// RTTI: ...::PMN_ZukanNavi
+//   base ...::PMN_Base at +0x0
+//   base ...::PMN_UiListener at +0x8
 // secondary vptr at +0x8 (vtable DllField:0010A974, 1 slots)
 class Unk_DllField_vtable_0010A954 {
 public:

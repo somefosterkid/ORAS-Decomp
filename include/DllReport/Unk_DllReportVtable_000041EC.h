@@ -6,7 +6,8 @@
 
 
 // module DllReport; vtable of 17 slots
-// RTTI: app::report::MainSystem; base netapp::pgl::PGLConnectorListener at +0x0
+// RTTI: app::report::MainSystem
+//   base ...::PGLConnectorListener at +0x0
 class Unk_DllReportVtable_000041EC {
 public:
     virtual void vf0();  // slot 0

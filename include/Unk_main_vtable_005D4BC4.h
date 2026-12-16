@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 18 slots
-// RTTI: nn::fs::CTR::MPCore::detail::ContentRomFsArchive; base nn::fs::CTR::MPCore::detail::RomFsArchive at +0x0 (Unk_main_vtable_005D4ACC)
+// RTTI: ...::ContentRomFsArchive
+//   base ...::RomFsArchive at +0x0 (Unk_main_vtable_005D4ACC)
 class Unk_main_vtable_005D4BC4 : public Unk_main_vtable_005D4ACC {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

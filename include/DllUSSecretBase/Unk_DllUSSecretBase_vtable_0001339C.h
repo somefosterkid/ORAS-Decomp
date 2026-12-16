@@ -24,7 +24,8 @@ struct Unk_DllUSSecretBase_vtable_0001339C_Poly {
 };
 
 // module DllUSSecretBase; vtable of 14 slots
-// RTTI: field::FieldUniqueSequenceSecretBase; base field::FieldUniqueSequence at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSSecretBase_vtable_0001339C {
 public:
     virtual void vf0();  // slot 0

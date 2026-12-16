@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 13 slots
-// RTTI: nn::pia::local::UdsNode; base nn::pia::local::UdsNodeBase at +0x0 (Unk_main_vtable_005DAE34)
+// RTTI: nn::pia::local::UdsNode
+//   base ...::UdsNodeBase at +0x0 (Unk_main_vtable_005DAE34)
 class Unk_main_vtable_005DAFCC {
 public:
     virtual ~Unk_main_vtable_005DAFCC();  // slots 0,1

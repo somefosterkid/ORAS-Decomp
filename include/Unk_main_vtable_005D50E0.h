@@ -32,7 +32,8 @@ struct Unk_main_vtable_005D50E0_Poly {
 // base object Unk_main_vtable_005D50E0 at +0x54 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005D50E0 at +0x284 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005D50E0 at +0x294 (its constructor is called on this before the vptr store)
-// RTTI: nn::nex::InetAddress; base nn::nex::RootObject at +0x0
+// RTTI: nn::nex::InetAddress
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D50E0 {
 public:
     Unk_main_vtable_005D50E0();  // ctor code.bin:00178570 code.bin:00184F20 code.bin:0018AC28 code.bin:002052EC code.bin:00205374 code.bin:002067AC code.bin:00208844 code.bin:0023C544 code.bin:0023E97C code.bin:0023F334 code.bin:0023FAB8 code.bin:00249FB0 code.bin:002503EC code.bin:0025874C code.bin:002617E8 code.bin:00261F50 code.bin:0026223C code.bin:00268BD0 code.bin:0026CE54 code.bin:0026E7C4 code.bin:00279614 code.bin:00291DC4 code.bin:00294D2C code.bin:002A1640 code.bin:002A2EE8 code.bin:002A3440 code.bin:002A3710 code.bin:004AD2CC code.bin:0052B860 code.bin:0052BB30

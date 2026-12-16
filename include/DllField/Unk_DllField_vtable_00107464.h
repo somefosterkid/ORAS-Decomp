@@ -7,7 +7,8 @@
 
 
 // module DllField; vtable of 6 slots
-// RTTI: field::EventDebonScope; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+// RTTI: field::EventDebonScope
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllField_vtable_00107464 {
 public:
     virtual void vf0();  // slot 0

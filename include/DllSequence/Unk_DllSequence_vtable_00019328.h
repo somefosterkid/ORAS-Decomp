@@ -7,7 +7,8 @@
 
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandPreparePlayBGMControlFade; base xy_system::sequence::CommandPreparePlayBGMControl at +0x0 (Unk_DllSequence_vtable_00019084)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllSequence_vtable_00019084)
 class Unk_DllSequence_vtable_00019328 : public Unk_DllSequence_vtable_00019084 {
 public:
     virtual void vf0();  // slot 0

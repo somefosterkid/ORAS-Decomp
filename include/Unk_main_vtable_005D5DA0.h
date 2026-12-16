@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::ProfilingUnit; base nn::nex::RootObject at +0x0
+// RTTI: nn::nex::ProfilingUnit
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D5DA0 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

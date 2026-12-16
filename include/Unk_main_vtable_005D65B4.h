@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: nn::nex::MessagingClient; base nn::nex::ServiceClient at +0x0
+// RTTI: ...::MessagingClient
+//   base nn::nex::ServiceClient at +0x0
 class Unk_main_vtable_005D65B4 {
 public:
     virtual void vf0();  // slot 0

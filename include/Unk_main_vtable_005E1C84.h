@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: xy_system::dress_up::DressUpBattleHeroineCore; base xy_system::dress_up::DressUpIHeroineCore at +0x0 (Unk_main_vtable_005E1AC8)
+// RTTI: (long name, see classgraph.json)
+//   base ...::DressUpIHeroineCore at +0x0 (Unk_main_vtable_005E1AC8)
 class Unk_main_vtable_005E1C84 : public Unk_main_vtable_005E1AC8 {
 public:
     virtual ~Unk_main_vtable_005E1C84();  // slots 0,1

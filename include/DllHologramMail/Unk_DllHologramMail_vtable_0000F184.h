@@ -6,7 +6,9 @@
 
 
 // module DllHologramMail; vtable of 11 slots
-// RTTI: app::hologrammail::boss::NetworkBossConfig; base app::hologrammail::NetworkParentViewListener at +0x0; base xy_system::event::SystemEventListener at +0x4
+// RTTI: ...::NetworkBossConfig
+//   base (long name, see classgraph.json) at +0x0
+//   base ...::SystemEventListener at +0x4
 // secondary vptr at +0x4 (vtable DllHologramMail:0000F1B8, 8 slots)
 class Unk_DllHologramMail_vtable_0000F184 {
 public:

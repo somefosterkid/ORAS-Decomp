@@ -7,7 +7,10 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: imgdb::TwlNandArchiveMounter; base N5imgdb9SingletonINS_21TwlNandArchiveMounterEEE at +0x0 (Unk_main_vtable_005DF900); base imgdb::ArchiveMounter at +0x4; base N2nn4util11ADLFireWall11NonCopyableIN5imgdb21TwlNandArchiveMounterEEE at +0x0
+// RTTI: ...::TwlNandArchiveMounter
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DF900)
+//   base imgdb::ArchiveMounter at +0x4
+//   base (long name, see classgraph.json) at +0x0
 // secondary vptr at +0x4 (vtable code.bin:005DF658, 6 slots)
 class Unk_main_vtable_005DF828 : public Unk_main_vtable_005DF900 {
 public:

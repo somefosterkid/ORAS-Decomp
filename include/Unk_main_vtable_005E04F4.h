@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: netapp::pss::PssPlayerPhotoIconManager
+// RTTI: (long name, see classgraph.json)
 class Unk_main_vtable_005E04F4 {
 public:
     Unk_main_vtable_005E04F4();  // ctor code.bin:001150C8

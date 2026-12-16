@@ -12,7 +12,8 @@ class Unk_main_vtable_005DAC48;
 // base object Unk_main_vtable_005D6B90 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DA780 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DAC48 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: nn::nex::IsAKindOfDOFilter; base nn::nex::DOFilter at +0x0
+// RTTI: ...::IsAKindOfDOFilter
+//   base nn::nex::DOFilter at +0x0
 class Unk_main_vtable_005D6F64 {
 public:
     Unk_main_vtable_005D6F64();  // ctor code.bin:00237CF4 code.bin:0023AE8C code.bin:0023B84C code.bin:00246A2C code.bin:00247DF8 code.bin:0024EAA8 code.bin:00254798 code.bin:0025DD48 code.bin:00272274 code.bin:002A89CC code.bin:0053ADD0 code.bin:0053AE50

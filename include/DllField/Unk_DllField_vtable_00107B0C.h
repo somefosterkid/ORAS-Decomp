@@ -7,7 +7,8 @@
 
 
 // module DllField; vtable of 9 slots
-// RTTI: field::EventEntranceOutPerformanceONLY_SCRIPT; base field::EventEntranceOutPerformanceBase at +0x0 (Unk_DllField_vtable_001079C4)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_001079C4)
 class Unk_DllField_vtable_00107B0C : public Unk_DllField_vtable_001079C4 {
 public:
     virtual void vf0();  // slot 0

@@ -111,7 +111,8 @@ struct Unk_DllContestOhirome_vtable_000032E4_Poly {
 };
 
 // module DllContestOhirome; vtable of 6 slots
-// RTTI: contest::OhiromeMain; base N7contest6ISceneINS_11OhiromeMainEEE at +0x0
+// RTTI: contest::OhiromeMain
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllContestOhirome_vtable_000032E4 {
 public:
     virtual void vf0();  // slot 0

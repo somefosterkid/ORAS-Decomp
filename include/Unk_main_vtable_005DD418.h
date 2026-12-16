@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: app::tool::TimeIcon; base app::tool::Cursor at +0x0 (Unk_main_vtable_005DD3F4)
+// RTTI: app::tool::TimeIcon
+//   base app::tool::Cursor at +0x0 (Unk_main_vtable_005DD3F4)
 class Unk_main_vtable_005DD418 : public Unk_main_vtable_005DD3F4 {
 public:
     virtual void vf0();  // slot 0

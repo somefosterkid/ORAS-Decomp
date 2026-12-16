@@ -16,7 +16,8 @@ struct Unk_DllContestVtable_000152F0_Poly {
 
 // module DllContest; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: contest::MainProc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: contest::MainProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllContestVtable_000152F0 : public Unk_DllContestVtable_00014F04 {
 public:
     Unk_DllContestVtable_000152F0();  // ctor DllContest:00011D98

@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: gfl::ui::CTR_DeviceManager; base gfl::ui::DeviceManager at +0x0 (Unk_main_vtable_005DD82C)
+// RTTI: ...::CTR_DeviceManager
+//   base gfl::ui::DeviceManager at +0x0 (Unk_main_vtable_005DD82C)
 class Unk_main_vtable_005DD8CC : public Unk_main_vtable_005DD82C {
 public:
     virtual ~Unk_main_vtable_005DD8CC();  // slots 0,1

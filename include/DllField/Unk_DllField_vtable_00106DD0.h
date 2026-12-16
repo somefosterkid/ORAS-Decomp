@@ -15,7 +15,8 @@ struct Unk_DllField_vtable_00106DD0_Poly {
 };
 
 // module DllField; vtable of 9 slots
-// RTTI: app::pss::pss_user_notify::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: ...::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllField_vtable_00106DD0 : public Unk_DllField_vtable_00107190 {
 public:
     virtual ~Unk_DllField_vtable_00106DD0();  // slots 0,1

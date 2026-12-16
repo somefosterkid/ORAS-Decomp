@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: gflnet::base::TransferedIDReceiver
+// RTTI: ...::TransferedIDReceiver
 class Unk_main_vtable_005DFE3C {
 public:
     virtual void vf0();  // slot 0

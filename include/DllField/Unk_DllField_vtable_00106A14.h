@@ -7,7 +7,8 @@
 
 
 // module DllField; vtable of 2 slots
-// RTTI: N2nn3nex11RefTemplateINS0_7StationEEE; base nn::nex::DORef at +0x0 (Unk_main_vtable_005DA780)
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::DORef at +0x0 (Unk_main_vtable_005DA780)
 class Unk_DllField_vtable_00106A14 : public Unk_main_vtable_005DA780 {
 public:
     virtual ~Unk_DllField_vtable_00106A14();  // slots 0,1

@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: gfl::fs::BackupSystem; base N3gfl4base9SingletonINS_2fs12BackupSystemEEE at +0x0
+// RTTI: gfl::fs::BackupSystem
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DD5A4 {
 public:
     virtual ~Unk_main_vtable_005DD5A4();  // slots 0,1

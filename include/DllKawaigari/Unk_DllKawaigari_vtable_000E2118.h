@@ -6,7 +6,8 @@
 
 
 // module DllKawaigari; vtable of 5 slots
-// RTTI: kawaigari::PawnTask; base proj::pawn::PawnObject at +0x0
+// RTTI: kawaigari::PawnTask
+//   base proj::pawn::PawnObject at +0x0
 class Unk_DllKawaigari_vtable_000E2118 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,8 @@
 
 
 // module DllBattle; vtable of 8 slots
-// RTTI: btl::app::IPokeList; base btl::app::AppBase at +0x0
+// RTTI: btl::app::IPokeList
+//   base btl::app::AppBase at +0x0
 class Unk_DllBattle_vtable_000E5F98 {
 public:
     virtual void vf0();  // slot 0

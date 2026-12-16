@@ -16,7 +16,8 @@ struct Unk_main_vtable_005D92D0_Poly {
 };
 
 // module code.bin; vtable of 23 slots
-// RTTI: nn::nex::NotificationEventManager; base nn::nex::_Proto_NotificationProtocolServer at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D92D0 {
 public:
     virtual void vf0();  // slot 0

@@ -27,7 +27,8 @@ struct Unk_DllReportVtable_00004270_Poly {
 
 // module DllReport; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: app::report::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: app::report::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllReportVtable_00004270 {
 public:
     Unk_DllReportVtable_00004270();  // ctor DllReport:00002F18

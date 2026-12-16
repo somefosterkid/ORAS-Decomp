@@ -3,17 +3,32 @@
 #define INCLUDE_UNK_DLLTITLE_VTABLE_0001F0EC_H
 
 #include "types.h"
-#include "DllTitle/Unk_DllTitle_vtable_0001F100.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllTitle_vtable_0001F0EC_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3(u32 a1, u32 a2);
+};
 
 // module DllTitle; vtable of 3 slots
-// RTTI: mw::mo::helper::AacAudioPresentation; base mw::mo::helper::PcmAudioPresentation at +0x0 (Unk_DllTitle_vtable_0001F100)
-class Unk_DllTitle_vtable_0001F0EC : public Unk_DllTitle_vtable_0001F100 {
+// RTTI: ...::AacAudioPresentation
+//   base ...::PcmAudioPresentation at +0x0 (Unk_DllTitle_vtable_0001F100)
+class Unk_DllTitle_vtable_0001F0EC {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
-    u8 unk_26[0x42];
+    Unk_DllTitle_vtable_0001F0EC_Poly *m_4;  // +0x4, 1 fn, slots called 0xc
+    void * m_8;  // +0x8, 3 fn
+    void * m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
+    u32 m_18;  // +0x18, 1 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u8 unk_24[0x44];
     u32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn

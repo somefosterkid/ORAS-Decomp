@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: app::tool::ButtonManager::Button
+// RTTI: ...::Button
 class Unk_main_vtable_005DD1DC {
 public:
     virtual void vf0();  // slot 0

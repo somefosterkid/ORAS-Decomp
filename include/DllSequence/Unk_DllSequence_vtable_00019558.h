@@ -12,7 +12,8 @@ struct Unk_DllSequence_vtable_00019558_Poly {
 };
 
 // module DllSequence; vtable of 3 slots
-// RTTI: xy_system::sequence::Player; base tool::seqeditor::SeqFileCallback at +0x0
+// RTTI: ...::Player
+//   base ...::SeqFileCallback at +0x0
 class Unk_DllSequence_vtable_00019558 {
 public:
     virtual void vf0();  // slot 0

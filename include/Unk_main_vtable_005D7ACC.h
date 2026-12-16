@@ -11,7 +11,9 @@ struct Unk_main_vtable_005D7ACC_Poly {
 };
 
 // module code.bin; vtable of 9 slots
-// RTTI: nn::nex::PRUDPMessageSelector; base nn::nex::PRUDPMessageInterface at +0x0; base nn::nex::RootObject at +0x0
+// RTTI: ...::PRUDPMessageSelector
+//   base ...::PRUDPMessageInterface at +0x0
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D7ACC {
 public:
     virtual void vf0();  // slot 0

@@ -14,7 +14,8 @@ struct Unk_DllTradelistVtable_0000DC68_Poly {
 };
 
 // module DllTradelist; vtable of 6 slots
-// RTTI: netapp::tradelist::TradelistPokemonValidation; base netapp::validation::PokemonValidationListener at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllTradelistVtable_0000DC68 {
 public:
     Unk_DllTradelistVtable_0000DC68();  // ctor DllTradelist:000051B0 DllTradelist:00005298

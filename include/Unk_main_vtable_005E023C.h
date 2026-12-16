@@ -12,7 +12,8 @@ struct Unk_main_vtable_005E023C_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: netapp::assist_power::AssistPowerManager; base netapp::assist_power::PowerPoint at +0x0 (Unk_main_vtable_005E022C)
+// RTTI: ...::AssistPowerManager
+//   base ...::PowerPoint at +0x0 (Unk_main_vtable_005E022C)
 class Unk_main_vtable_005E023C : public Unk_main_vtable_005E022C {
 public:
     virtual void vf0();  // slot 0

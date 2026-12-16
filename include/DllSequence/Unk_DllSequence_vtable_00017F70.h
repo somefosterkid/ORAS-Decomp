@@ -6,7 +6,8 @@
 
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandDepthOfField; base xy_system::sequence::ICommand at +0x0
+// RTTI: ...::CommandDepthOfField
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00017F70 {
 public:
     virtual void vf0();  // slot 0

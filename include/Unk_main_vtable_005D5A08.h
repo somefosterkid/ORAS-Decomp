@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::URLProbeList; base N2nn3nex5qListINS0_8URLProbeEEE at +0x4
+// RTTI: nn::nex::URLProbeList
+//   base (long name, see classgraph.json) at +0x4
 class Unk_main_vtable_005D5A08 {
 public:
     virtual void vf0();  // slot 0

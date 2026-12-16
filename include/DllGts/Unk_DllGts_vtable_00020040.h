@@ -7,7 +7,8 @@
 
 
 // module DllGts; vtable of 2 slots
-// RTTI: nn::nex::DataStoreRatingInfo; base nn::nex::_DDL_DataStoreRatingInfo at +0x0 (Unk_DllGts_vtable_00020090)
+// RTTI: ...::DataStoreRatingInfo
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllGts_vtable_00020090)
 class Unk_DllGts_vtable_00020040 : public Unk_DllGts_vtable_00020090 {
 public:
     virtual void vf0();  // slot 0

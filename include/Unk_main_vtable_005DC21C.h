@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: nw::snd::Sound3DEngine; base nw::snd::internal::ISound3DEngine at +0x0
+// RTTI: nw::snd::Sound3DEngine
+//   base ...::ISound3DEngine at +0x0
 class Unk_main_vtable_005DC21C {
 public:
     Unk_main_vtable_005DC21C();  // ctor code.bin:0032B08C

@@ -8,7 +8,8 @@
 
 // module code.bin; vtable of 6 slots
 // base object Unk_main_vtable_005DC1FC at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: nw::snd::MemorySoundArchive; base nw::snd::SoundArchive at +0x0 (Unk_main_vtable_005DC1FC)
+// RTTI: ...::MemorySoundArchive
+//   base nw::snd::SoundArchive at +0x0 (Unk_main_vtable_005DC1FC)
 class Unk_main_vtable_005DC32C : public Unk_main_vtable_005DC1FC {
 public:
     Unk_main_vtable_005DC32C();  // ctor code.bin:00127878

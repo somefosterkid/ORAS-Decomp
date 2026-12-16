@@ -6,7 +6,7 @@
 
 
 // module DllUSSecretBase; vtable of 2 slots
-// RTTI: field::secretBase::GoodsWork
+// RTTI: ...::GoodsWork
 class Unk_DllUSSecretBase_vtable_00013304 {
 public:
     virtual void vf0();  // slot 0

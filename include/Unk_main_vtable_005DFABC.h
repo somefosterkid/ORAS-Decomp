@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: gflnet::GlobalAccess; base N3gfl4base9SingletonIN6gflnet12GlobalAccessEEE at +0x0
+// RTTI: gflnet::GlobalAccess
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DFABC {
 public:
     Unk_main_vtable_005DFABC();  // ctor code.bin:0011391C

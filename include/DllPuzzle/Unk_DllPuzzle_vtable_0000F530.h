@@ -13,7 +13,8 @@ struct Unk_DllPuzzle_vtable_0000F530_Poly {
 
 // module DllPuzzle; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: app::puzzle::Process; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: app::puzzle::Process
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllPuzzle_vtable_0000F530 : public Unk_DllPuzzle_vtable_0000F56C {
 public:
     Unk_DllPuzzle_vtable_0000F530();  // ctor DllPuzzle:0000B358

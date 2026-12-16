@@ -7,7 +7,8 @@
 
 
 // module DllField; vtable of 5 slots
-// RTTI: field::subscreen::pss::subproc::PssSubProcAssistPower; base field::subscreen::pss::subproc::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
+// RTTI: ...::PssSubProcAssistPower
+//   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
 class Unk_DllField_vtable_0010AB68 : public Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010AB68();  // slots 0,1

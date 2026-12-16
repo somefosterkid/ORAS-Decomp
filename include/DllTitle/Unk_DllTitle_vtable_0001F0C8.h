@@ -13,7 +13,8 @@ struct Unk_DllTitle_vtable_0001F0C8_Poly {
 };
 
 // module DllTitle; vtable of 7 slots
-// RTTI: mw::mo::helper::GlVideoPresentation; base mw::mo::helper::VideoPresentationBuffer at +0x0
+// RTTI: ...::GlVideoPresentation
+//   base ...::VideoPresentationBuffer at +0x0
 class Unk_DllTitle_vtable_0001F0C8 {
 public:
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)

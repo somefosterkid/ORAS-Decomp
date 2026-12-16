@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: nw::lyt::Drawer; base nw::font::RectDrawer at +0x0
+// RTTI: nw::lyt::Drawer
+//   base nw::font::RectDrawer at +0x0
 class Unk_main_vtable_005DBEB4 {
 public:
     Unk_main_vtable_005DBEB4();  // ctor code.bin:00324C20

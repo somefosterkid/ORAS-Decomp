@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
-// RTTI: N6gflnet3nex19CallContextCallbackINS0_20NexMatchMakingClientEEE; base N2nn3nex8CallbackIN6gflnet3nex20NexMatchMakingClientEPNS0_11CallContextEEE at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DFCF0 {
 public:
     virtual void vf0();  // slot 0

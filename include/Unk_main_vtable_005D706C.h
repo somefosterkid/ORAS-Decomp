@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: nn::nex::PRUDPUserProtocol; base nn::nex::EndPointEventHandler at +0x0
+// RTTI: ...::PRUDPUserProtocol
+//   base ...::EndPointEventHandler at +0x0
 class Unk_main_vtable_005D706C : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005D706C();  // slots 0,1

@@ -20,7 +20,8 @@ struct Unk_main_vtable_005DD5FC_Poly {
 };
 
 // module code.bin; vtable of 6 slots
-// RTTI: gfl::fs::FileAccessThread; base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
+// RTTI: ...::FileAccessThread
+//   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
 class Unk_main_vtable_005DD5FC {
 public:
     virtual void vf0();  // slot 0

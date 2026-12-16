@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: field::subscreen::pss::interfare_guide::InterfareGuideManager
+// RTTI: ...::InterfareGuideManager
 class Unk_main_vtable_005DF62C {
 public:
     Unk_main_vtable_005DF62C();  // ctor code.bin:0010B3F0

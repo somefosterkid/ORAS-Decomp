@@ -7,7 +7,8 @@
 
 
 // module DllBattleVideoPlayer; vtable of 2 slots
-// RTTI: nn::nex::DataStorePreparePostParam; base nn::nex::_DDL_DataStorePreparePostParam at +0x0 (Unk_DllBattleVideoPlayer_vtable_0000FE48)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllBattleVideoPlayer_vtable_0000FE48)
 class Unk_DllBattleVideoPlayer_vtable_0000FE18 : public Unk_DllBattleVideoPlayer_vtable_0000FE48 {
 public:
     virtual void vf0();  // slot 0

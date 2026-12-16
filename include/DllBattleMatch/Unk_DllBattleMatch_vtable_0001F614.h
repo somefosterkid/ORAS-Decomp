@@ -7,7 +7,10 @@
 
 
 // module DllBattleMatch; vtable of 9 slots
-// RTTI: netapp::battle_match::proc::ProcWebBrowser; base netapp::battle_match::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068); base netapp::battle_match::BattleMatchUIListener at +0x54; base xy_system::event::SystemEventListener at +0x58
+// RTTI: ...::ProcWebBrowser
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+//   base ...::BattleMatchUIListener at +0x54
+//   base ...::SystemEventListener at +0x58
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001F640, 4 slots)
 // secondary vptr at +0x58 (vtable DllBattleMatch:0001F658, 8 slots)
 class Unk_DllBattleMatch_vtable_0001F614 {

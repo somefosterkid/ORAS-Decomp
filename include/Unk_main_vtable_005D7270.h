@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 9 slots
-// RTTI: nn::nex::MD5ChecksumWithKey; base nn::nex::KeyedChecksumAlgorithm at +0x0 (Unk_main_vtable_005D8AD0)
+// RTTI: ...::MD5ChecksumWithKey
+//   base ...::KeyedChecksumAlgorithm at +0x0 (Unk_main_vtable_005D8AD0)
 class Unk_main_vtable_005D7270 : public Unk_main_vtable_005D8AD0 {
 public:
     virtual void vf0();  // slot 0

@@ -16,7 +16,8 @@ struct Unk_DllStartMenu_vtable_000021F4_Poly {
 };
 
 // module DllStartMenu; vtable of 7 slots
-// RTTI: app::title_menu::MainSystem; base app::title_menu::TitleMenuUIListener at +0x0
+// RTTI: ...::MainSystem
+//   base ...::TitleMenuUIListener at +0x0
 class Unk_DllStartMenu_vtable_000021F4 {
 public:
     Unk_DllStartMenu_vtable_000021F4();  // ctor DllStartMenu:00001998

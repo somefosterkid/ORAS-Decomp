@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: gfl::grp::util::RgbTextureMapPixelShader; base gfl::grp::util::IShader at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base gfl::grp::util::IShader at +0x0
 class Unk_main_vtable_005DE2E8 {
 public:
     virtual void vf0();  // slot 0

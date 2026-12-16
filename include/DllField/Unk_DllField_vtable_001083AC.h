@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 8 slots
-// RTTI: field::mmodel::MoveCodeFishing2; base field::mmodel::MoveCodeBase at +0x0
+// RTTI: ...::MoveCodeFishing2
+//   base ...::MoveCodeBase at +0x0
 class Unk_DllField_vtable_001083AC {
 public:
     virtual void vf0();  // slot 0

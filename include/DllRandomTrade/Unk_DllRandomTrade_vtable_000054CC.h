@@ -6,7 +6,8 @@
 
 
 // module DllRandomTrade; vtable of 5 slots
-// RTTI: netapp::randomtrade::RandomTradeNetCheck; base xynet::XyNetInterface at +0x0
+// RTTI: ...::RandomTradeNetCheck
+//   base xynet::XyNetInterface at +0x0
 class Unk_DllRandomTrade_vtable_000054CC {
 public:
     virtual ~Unk_DllRandomTrade_vtable_000054CC();  // slots 0,1

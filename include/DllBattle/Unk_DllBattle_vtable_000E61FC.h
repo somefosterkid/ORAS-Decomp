@@ -6,7 +6,7 @@
 
 
 // module DllBattle; vtable of 7 slots
-// RTTI: N3gfl4math9TransBaseIfEE
+// RTTI: (long name, see classgraph.json)
 class Unk_DllBattle_vtable_000E61FC {
 public:
     virtual void vf0();  // slot 0

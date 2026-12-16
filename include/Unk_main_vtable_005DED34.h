@@ -17,7 +17,8 @@ struct Unk_main_vtable_005DED34_Poly {
 };
 
 // module code.bin; vtable of 9 slots
-// RTTI: proj::motion::MotionReplace; base gfl::motion::MotionBase at +0x0 (Unk_main_vtable_005DE798)
+// RTTI: ...::MotionReplace
+//   base gfl::motion::MotionBase at +0x0 (Unk_main_vtable_005DE798)
 class Unk_main_vtable_005DED34 {
 public:
     virtual ~Unk_main_vtable_005DED34();  // slots 0,1

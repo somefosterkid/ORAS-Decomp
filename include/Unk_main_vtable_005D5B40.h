@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 9 slots
-// RTTI: nn::nex::BinaryMessage; base nn::nex::_DDL_BinaryMessage at +0x0 (Unk_main_vtable_005D7374)
+// RTTI: nn::nex::BinaryMessage
+//   base ...::_DDL_BinaryMessage at +0x0 (Unk_main_vtable_005D7374)
 class Unk_main_vtable_005D5B40 : public Unk_main_vtable_005D7374 {
 public:
     virtual void vf0();  // slot 0

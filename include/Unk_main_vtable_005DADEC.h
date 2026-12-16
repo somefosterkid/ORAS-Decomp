@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: nn::nwm::BeaconDescriptionReader; base nn::nwm::BssDescriptionReaderBase at +0x0
+// RTTI: ...::BeaconDescriptionReader
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DADEC {
 public:
     Unk_main_vtable_005DADEC();  // ctor code.bin:002BA5A8

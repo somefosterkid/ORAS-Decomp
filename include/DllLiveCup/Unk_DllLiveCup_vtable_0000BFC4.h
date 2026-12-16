@@ -8,7 +8,8 @@
 
 
 // module DllLiveCup; vtable of 5 slots
-// RTTI: netapp::live_cup::proc::ProcMatchingCheck; base netapp::live_cup::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
+// RTTI: ...::ProcMatchingCheck
+//   base ...::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
 class Unk_DllLiveCup_vtable_0000BFC4 : public Unk_DllLiveCup_vtable_0000C13C {
 public:
     virtual void vf0();  // slot 0

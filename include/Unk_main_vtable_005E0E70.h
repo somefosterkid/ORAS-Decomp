@@ -16,7 +16,9 @@ struct Unk_main_vtable_005E0E70_Poly {
 
 // module code.bin; vtable of 18 slots
 // base object Unk_main_vtable_005E0E28 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: poke_tool::PersonalSort; base poke_tool::PokemonSort at +0x0 (Unk_main_vtable_005E0E38); base poke_tool::PokemonSort::IOriginalData at +0x10c8
+// RTTI: poke_tool::PersonalSort
+//   base poke_tool::PokemonSort at +0x0 (Unk_main_vtable_005E0E38)
+//   base ...::IOriginalData at +0x10c8
 // secondary vptr at +0x10c8 (vtable code.bin:005E0CD0, 6 slots)
 class Unk_main_vtable_005E0E70 {
 public:

@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nw::gfx::RenderContext; base nw::gfx::GfxObject at +0x0
+// RTTI: nw::gfx::RenderContext
+//   base nw::gfx::GfxObject at +0x0
 class Unk_main_vtable_005DB64C {
 public:
     virtual void vf0();  // slot 0

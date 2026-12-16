@@ -13,7 +13,8 @@ struct Unk_main_vtable_005DB45C_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: nw::gfx::AnimBinding; base nw::gfx::GfxObject at +0x0
+// RTTI: nw::gfx::AnimBinding
+//   base nw::gfx::GfxObject at +0x0
 class Unk_main_vtable_005DB45C {
 public:
     Unk_main_vtable_005DB45C(u32 a1, u32 a2);  // ctor code.bin:0031CB54

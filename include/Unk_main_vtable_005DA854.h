@@ -11,7 +11,8 @@ struct Unk_main_vtable_005DA854_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::Router; base nn::nex::RootObject at +0x0
+// RTTI: nn::nex::Router
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DA854 {
 public:
     virtual void vf0();  // slot 0

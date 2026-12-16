@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: nw::snd::internal::driver::StreamLoader::StreamHeaderLoadTask; base nw::snd::internal::Task at +0x0 (Unk_main_vtable_005DC62C)
+// RTTI: ...::StreamHeaderLoadTask
+//   base nw::snd::internal::Task at +0x0 (Unk_main_vtable_005DC62C)
 class Unk_main_vtable_005DC654 : public Unk_main_vtable_005DC62C {
 public:
     virtual ~Unk_main_vtable_005DC654();  // slots 0,1

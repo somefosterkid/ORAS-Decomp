@@ -6,7 +6,8 @@
 
 
 // module DllTitle; vtable of 7 slots
-// RTTI: MoLive::StreamTimeline; base MoLive::Stream at +0x0
+// RTTI: MoLive::StreamTimeline
+//   base MoLive::Stream at +0x0
 class Unk_DllTitle_vtable_0001F394 {
 public:
     Unk_DllTitle_vtable_0001F394();  // ctor DllTitle:00018E74

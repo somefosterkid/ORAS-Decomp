@@ -13,7 +13,8 @@ struct Unk_DllRandomTrade_vtable_000055F0_Poly {
 };
 
 // module DllRandomTrade; vtable of 9 slots
-// RTTI: netapp::randomtrade::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: ...::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllRandomTrade_vtable_000055F0 {
 public:
     virtual ~Unk_DllRandomTrade_vtable_000055F0();  // slots 0,1

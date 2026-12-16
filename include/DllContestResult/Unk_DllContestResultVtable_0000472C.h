@@ -6,7 +6,8 @@
 
 
 // module DllContestResult; vtable of 6 slots
-// RTTI: contest::Result_MainScene; base N7contest6ISceneINS_10ResultMainEEE at +0x0
+// RTTI: ...::Result_MainScene
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllContestResultVtable_0000472C {
 public:
     virtual void vf0();  // slot 0

@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: nn::nex::LeaveSessionOperation; base nn::nex::SessionOperation at +0x0
+// RTTI: ...::LeaveSessionOperation
+//   base ...::SessionOperation at +0x0
 class Unk_main_vtable_005D8598 : public Unk_main_vtable_005DAD0C {
 public:
     virtual ~Unk_main_vtable_005D8598();  // slots 0,1

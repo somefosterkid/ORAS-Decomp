@@ -6,7 +6,8 @@
 
 
 // module DllBattleMatch; vtable of 5 slots
-// RTTI: netapp::battle_match::proc::ProcError; base netapp::battle_match::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+// RTTI: ...::ProcError
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 class Unk_DllBattleMatch_vtable_00020030 {
 public:
     virtual void vf0();  // slot 0

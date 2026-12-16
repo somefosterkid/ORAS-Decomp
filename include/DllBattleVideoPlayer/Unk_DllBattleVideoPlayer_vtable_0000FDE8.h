@@ -7,7 +7,8 @@
 
 
 // module DllBattleVideoPlayer; vtable of 2 slots
-// RTTI: nn::nex::DataStoreRatingInitParam; base nn::nex::_DDL_DataStoreRatingInitParam at +0x0 (Unk_DllBattleVideoPlayer_vtable_0000FE38)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllBattleVideoPlayer_vtable_0000FE38)
 class Unk_DllBattleVideoPlayer_vtable_0000FDE8 : public Unk_DllBattleVideoPlayer_vtable_0000FE38 {
 public:
     virtual void vf0();  // slot 0

@@ -7,7 +7,8 @@
 
 
 // module DllSangoZukan; vtable of 7 slots
-// RTTI: N3gfl4math10TransLinerIfEE; base N3gfl4math9TransBaseIfEE at +0x0 (Unk_DllSangoZukan_vtable_0003110C)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllSangoZukan_vtable_0003110C)
 class Unk_DllSangoZukan_vtable_000310BC : public Unk_DllSangoZukan_vtable_0003110C {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 10 slots
-// RTTI: field::mmodel::EffectDivingBubble; base field::mmodel::MoveModelEffectBase at +0x0
+// RTTI: ...::EffectDivingBubble
+//   base ...::MoveModelEffectBase at +0x0
 class Unk_DllField_vtable_001090F4 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: xy_system::ItemStringSort; base xy_system::StringSortBinary at +0x0
+// RTTI: ...::ItemStringSort
+//   base ...::StringSortBinary at +0x0
 class Unk_main_vtable_005E12B4 {
 public:
     Unk_main_vtable_005E12B4();  // ctor code.bin:00482300

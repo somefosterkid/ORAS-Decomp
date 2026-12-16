@@ -7,7 +7,8 @@
 
 
 // module DllGts; vtable of 2 slots
-// RTTI: nn::nex::DataStorePreparePostParam; base nn::nex::_DDL_DataStorePreparePostParam at +0x0 (Unk_DllGts_vtable_00020110)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllGts_vtable_00020110)
 class Unk_DllGts_vtable_000200A0 : public Unk_DllGts_vtable_00020110 {
 public:
     virtual void vf0();  // slot 0

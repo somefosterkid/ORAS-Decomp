@@ -18,7 +18,8 @@ struct Unk_DllGts_vtable_000208B4_Poly {
 };
 
 // module DllGts; vtable of 14 slots
-// RTTI: netapp::gts::TakebackMainSystem; base netapp::gts::GtsSubSystem at +0x0
+// RTTI: ...::TakebackMainSystem
+//   base ...::GtsSubSystem at +0x0
 class Unk_DllGts_vtable_000208B4 {
 public:
     virtual void vf0();  // slot 0

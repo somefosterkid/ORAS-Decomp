@@ -12,7 +12,8 @@ struct Unk_main_vtable_005DFDBC_Poly {
 };
 
 // module code.bin; vtable of 6 slots
-// RTTI: gflnet::p2p::P2pWirelessProc; base gflnet::p2p::P2pBaseProcess at +0x0
+// RTTI: ...::P2pWirelessProc
+//   base ...::P2pBaseProcess at +0x0
 class Unk_main_vtable_005DFDBC : public Unk_main_vtable_005DE6F4 {
 public:
     virtual ~Unk_main_vtable_005DFDBC();  // slots 0,1

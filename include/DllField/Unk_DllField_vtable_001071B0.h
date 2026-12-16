@@ -8,7 +8,8 @@
 // module DllField; vtable of 9 slots
 // member object Unk_main_vtable_005DD9BC at +0x254 (constructed after the vptr store)
 // member object Unk_main_vtable_005DD9BC at +0x4fc (constructed after the vptr store)
-// RTTI: proj::motion::MotionModel; base gfl::motion::MotionBase at +0x0 (Unk_main_vtable_005DE798)
+// RTTI: ...::MotionModel
+//   base gfl::motion::MotionBase at +0x0 (Unk_main_vtable_005DE798)
 class Unk_DllField_vtable_001071B0 {
 public:
     Unk_DllField_vtable_001071B0();  // ctor DllField:00039990 DllField:0003BFB4

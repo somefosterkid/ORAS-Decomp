@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: app::pss::pss_profile::PssProfileFreeWordManager
+// RTTI: (long name, see classgraph.json)
 class Unk_main_vtable_005DCEFC {
 public:
     virtual void vf0();  // slot 0

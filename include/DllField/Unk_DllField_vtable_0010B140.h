@@ -6,7 +6,7 @@
 
 
 // module DllField; vtable of 2 slots
-// RTTI: field::subscreen::kawaigari::KawaigariPokeList
+// RTTI: ...::KawaigariPokeList
 class Unk_DllField_vtable_0010B140 {
 public:
     virtual void vf0();  // slot 0

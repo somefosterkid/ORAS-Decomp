@@ -11,7 +11,8 @@ struct Unk_DllSequence_vtable_00019130_Poly {
 };
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandDepthOfFieldParamAnime; base xy_system::sequence::ICommand at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00019130 {
 public:
     virtual void vf0();  // slot 0

@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::ConnectionInfo; base nn::nex::_DS_ConnectionInfo at +0x0 (Unk_main_vtable_005D73B0)
+// RTTI: nn::nex::ConnectionInfo
+//   base ...::_DS_ConnectionInfo at +0x0 (Unk_main_vtable_005D73B0)
 class Unk_main_vtable_005D6044 : public Unk_main_vtable_005D73B0 {
 public:
     virtual void vf0();  // slot 0

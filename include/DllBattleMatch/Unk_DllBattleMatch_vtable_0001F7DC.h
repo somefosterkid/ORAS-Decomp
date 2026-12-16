@@ -15,7 +15,10 @@ struct Unk_DllBattleMatch_vtable_0001F7DC_Poly {
 };
 
 // module DllBattleMatch; vtable of 13 slots
-// RTTI: netapp::battle_match::proc::ProcIntervalCheck; base netapp::battle_match::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068); base gflnet::nex::NexCommunityListener at +0x54; base netapp::pgl::PGLConnectorListener at +0x58
+// RTTI: ...::ProcIntervalCheck
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+//   base ...::NexCommunityListener at +0x54
+//   base ...::PGLConnectorListener at +0x58
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001F818, 6 slots)
 // secondary vptr at +0x58 (vtable DllBattleMatch:0001F838, 15 slots)
 class Unk_DllBattleMatch_vtable_0001F7DC {

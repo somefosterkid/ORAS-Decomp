@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: nw::gfx::LightSet; base nw::gfx::GfxObject at +0x0
+// RTTI: nw::gfx::LightSet
+//   base nw::gfx::GfxObject at +0x0
 class Unk_main_vtable_005DBCDC {
 public:
     virtual void vf0();  // slot 0

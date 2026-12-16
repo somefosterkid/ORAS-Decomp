@@ -16,7 +16,9 @@ struct Unk_DllConfig_vtable_00004608_Poly {
 };
 
 // module DllConfig; vtable of 2 slots
-// RTTI: app::config::SettingListLayout; base app::util::G2dLayoutContainer at +0x0 (Unk_main_vtable_005DD480); base app::util::LytUtil at +0x14
+// RTTI: ...::SettingListLayout
+//   base ...::G2dLayoutContainer at +0x0 (Unk_main_vtable_005DD480)
+//   base app::util::LytUtil at +0x14
 class Unk_DllConfig_vtable_00004608 {
 public:
     virtual ~Unk_DllConfig_vtable_00004608();  // slots 0,1

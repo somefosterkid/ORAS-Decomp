@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: gfl::ngc::NGWordChecker; base N3gfl4base9SingletonINS_3ngc13NGWordCheckerEEE at +0x0
+// RTTI: gfl::ngc::NGWordChecker
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DE34C {
 public:
     Unk_main_vtable_005DE34C();  // ctor code.bin:0010A9A4

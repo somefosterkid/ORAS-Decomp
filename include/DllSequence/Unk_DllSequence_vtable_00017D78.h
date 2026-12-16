@@ -11,7 +11,8 @@ struct Unk_DllSequence_vtable_00017D78_Poly {
 };
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandCreateLight; base xy_system::sequence::ICommand at +0x0
+// RTTI: ...::CommandCreateLight
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00017D78 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 26 slots
-// RTTI: app::tool::MenuWindowDrawer
+// RTTI: ...::MenuWindowDrawer
 class Unk_main_vtable_005DD24C {
 public:
     virtual void vf0();  // slot 0

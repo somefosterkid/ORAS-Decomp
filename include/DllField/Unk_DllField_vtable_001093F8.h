@@ -7,7 +7,8 @@
 
 
 // module DllField; vtable of 12 slots
-// RTTI: field::mmodel::EffectOchibaGimmick; base field::mmodel::EffectKakureminoBase at +0x0 (Unk_DllField_vtable_001095EC)
+// RTTI: ...::EffectOchibaGimmick
+//   base ...::EffectKakureminoBase at +0x0 (Unk_DllField_vtable_001095EC)
 class Unk_DllField_vtable_001093F8 : public Unk_DllField_vtable_001095EC {
 public:
     virtual void vf0();  // slot 0

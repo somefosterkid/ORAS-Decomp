@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: N4pead15FixedSafeStringILi128EEE; base N4pead19FixedSafeStringBaseIcLi128EEE at +0x0 (Unk_main_vtable_005DEB2C)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DEB2C)
 class Unk_main_vtable_005DE9E0 : public Unk_main_vtable_005DEB2C {
 public:
     virtual void vf0();  // slot 0

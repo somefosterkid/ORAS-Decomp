@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::ProtocolRegistry; base nn::nex::RootObject at +0x0
+// RTTI: ...::ProtocolRegistry
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6B70 {
 public:
     virtual void vf0();  // slot 0

@@ -7,7 +7,9 @@
 
 
 // module DllBattleMatch; vtable of 8 slots
-// RTTI: netapp::battle_match::proc::ProcSelectModeCup; base netapp::battle_match::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068); base netapp::battle_match::BattleMatchUIListener at +0x54
+// RTTI: ...::ProcSelectModeCup
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+//   base ...::BattleMatchUIListener at +0x54
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001F960, 4 slots)
 class Unk_DllBattleMatch_vtable_0001F938 {
 public:

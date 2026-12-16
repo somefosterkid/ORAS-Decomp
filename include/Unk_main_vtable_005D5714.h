@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: N2nn3nex12ObjectThreadINS0_26TransportBufferMultiThreadEiEE; base nn::nex::ObjectThreadRoot at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::ObjectThreadRoot at +0x0
 class Unk_main_vtable_005D5714 {
 public:
     virtual void vf0();  // slot 0

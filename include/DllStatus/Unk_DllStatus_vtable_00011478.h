@@ -12,7 +12,10 @@ struct Unk_DllStatus_vtable_00011478_Poly {
 };
 
 // module DllStatus; vtable of 3 slots
-// RTTI: app::status::WazaList; base app::status::IDrawer at +0x0 (Unk_DllStatus_vtable_000113A8); base app::util::LytUtil at +0x8; base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
+// RTTI: app::status::WazaList
+//   base app::status::IDrawer at +0x0 (Unk_DllStatus_vtable_000113A8)
+//   base app::util::LytUtil at +0x8
+//   base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
 // secondary vptr at +0x10 (vtable DllStatus:0001148C, 2 slots)
 class Unk_DllStatus_vtable_00011478 {
 public:

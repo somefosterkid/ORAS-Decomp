@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 9 slots
-// RTTI: field::mmodel::EvTypeTrDiving; base field::mmodel::EvTypeBase at +0x0
+// RTTI: ...::EvTypeTrDiving
+//   base ...::EvTypeBase at +0x0
 class Unk_DllField_vtable_00107EC8 {
 public:
     virtual void vf0();  // slot 0

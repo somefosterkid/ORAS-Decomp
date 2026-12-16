@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: gflnet::wifi::WifiSystem; base N3gfl4base9SingletonIN6gflnet4wifi10WifiSystemEEE at +0x0
+// RTTI: ...::WifiSystem
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DFF0C {
 public:
     virtual void vf0();  // slot 0

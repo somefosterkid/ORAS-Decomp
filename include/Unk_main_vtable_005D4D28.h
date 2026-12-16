@@ -7,7 +7,9 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: N2nn3fnd16UnitHeapTemplateINS_2os10LockPolicy6ObjectINS2_15CriticalSectionEEEEE; base nn::fnd::UnitHeapBase at +0x0 (Unk_main_vtable_005D4CA4); base N2nn2os10LockPolicy6ObjectINS0_15CriticalSectionEE10LockObjectE at +0x30
+// RTTI: (long name, see classgraph.json)
+//   base nn::fnd::UnitHeapBase at +0x0 (Unk_main_vtable_005D4CA4)
+//   base (long name, see classgraph.json) at +0x30
 class Unk_main_vtable_005D4D28 : public Unk_main_vtable_005D4CA4 {
 public:
     virtual ~Unk_main_vtable_005D4D28();  // slots 0,1

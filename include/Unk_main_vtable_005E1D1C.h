@@ -12,7 +12,8 @@ struct Unk_main_vtable_005E1D1C_Poly {
 };
 
 // module code.bin; vtable of 8 slots
-// RTTI: xy_system::dress_up::DressUpBattleHeroineResource; base xy_system::dress_up::DressUpIHeroineResource at +0x0 (Unk_main_vtable_005E1C5C)
+// RTTI: (long name, see classgraph.json)
+//   base ...::DressUpIHeroineResource at +0x0 (Unk_main_vtable_005E1C5C)
 class Unk_main_vtable_005E1D1C : public Unk_main_vtable_005E1BF4 {
 public:
     virtual ~Unk_main_vtable_005E1D1C();  // slots 0,1

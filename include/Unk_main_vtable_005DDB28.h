@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 8 slots
-// RTTI: gfl::grp::g3d::H3dResTexture; base gfl::grp::g3d::H3dContent at +0x0 (Unk_main_vtable_005DD9BC)
+// RTTI: ...::H3dResTexture
+//   base ...::H3dContent at +0x0 (Unk_main_vtable_005DD9BC)
 class Unk_main_vtable_005DDB28 {
 public:
     Unk_main_vtable_005DDB28();  // ctor code.bin:0037A0DC

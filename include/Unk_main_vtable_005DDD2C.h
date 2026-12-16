@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: gfl::grp::g3d::H3dCommandListenerReadShader; base gfl::grp::g3d::H3dCommandListener at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::H3dCommandListener at +0x0
 class Unk_main_vtable_005DDD2C {
 public:
     virtual void vf0();  // slot 0

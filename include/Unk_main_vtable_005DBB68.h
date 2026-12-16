@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: nw::gfx::TransformAnimBlendOpAccScale; base nw::gfx::TransformAnimBlendOp at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::TransformAnimBlendOp at +0x0
 class Unk_main_vtable_005DBB68 {
 public:
     virtual void vf0();  // slot 0

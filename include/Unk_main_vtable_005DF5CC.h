@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: field::script::AIObject; base field::script::ScriptObject at +0x0
+// RTTI: field::script::AIObject
+//   base ...::ScriptObject at +0x0
 class Unk_main_vtable_005DF5CC {
 public:
     virtual void vf0();  // slot 0

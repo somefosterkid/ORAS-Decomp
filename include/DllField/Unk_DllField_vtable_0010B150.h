@@ -6,7 +6,7 @@
 
 
 // module DllField; vtable of 2 slots
-// RTTI: xy_system::DrawUtil::H3dToonShadeChangeFn
+// RTTI: ...::H3dToonShadeChangeFn
 class Unk_DllField_vtable_0010B150 {
 public:
     virtual void vf0();  // slot 0

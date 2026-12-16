@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: gflnet::NetWirlessInitThread; base gflnet::base::NetThread at +0x0
+// RTTI: ...::NetWirlessInitThread
+//   base gflnet::base::NetThread at +0x0
 class Unk_main_vtable_005DFAF8 {
 public:
     virtual void vf0();  // slot 0

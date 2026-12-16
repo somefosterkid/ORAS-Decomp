@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: gflnet::Ir; base gflnet::Base at +0x0
+// RTTI: gflnet::Ir
+//   base gflnet::Base at +0x0
 class Unk_main_vtable_005DFB40 {
 public:
     virtual void vf0();  // slot 0

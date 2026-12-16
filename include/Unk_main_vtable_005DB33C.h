@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 9 slots
-// RTTI: nn::crypto::Sha256Context; base nn::crypto::ShaBlock512BitContext at +0x0
+// RTTI: ...::Sha256Context
+//   base ...::ShaBlock512BitContext at +0x0
 class Unk_main_vtable_005DB33C {
 public:
     virtual void vf0();  // slot 0

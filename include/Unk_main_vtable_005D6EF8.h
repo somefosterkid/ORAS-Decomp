@@ -9,7 +9,8 @@
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005DA320 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DA894 at +0x18 (its constructor is called on this before the vptr store)
-// RTTI: nn::nex::DataStoreMetaInfo; base nn::nex::_DDL_DataStoreMetaInfo at +0x0 (Unk_main_vtable_005D8BD0)
+// RTTI: ...::DataStoreMetaInfo
+//   base ...::_DDL_DataStoreMetaInfo at +0x0 (Unk_main_vtable_005D8BD0)
 class Unk_main_vtable_005D6EF8 : public Unk_main_vtable_005D8BD0 {
 public:
     Unk_main_vtable_005D6EF8();  // ctor code.bin:00253F98 code.bin:0025408C code.bin:00286D30 code.bin:00292B80

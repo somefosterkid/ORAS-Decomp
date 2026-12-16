@@ -6,7 +6,8 @@
 
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandMoveCameraAbs; base xy_system::sequence::ICommand at +0x0
+// RTTI: ...::CommandMoveCameraAbs
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_000180F8 {
 public:
     virtual void vf0();  // slot 0

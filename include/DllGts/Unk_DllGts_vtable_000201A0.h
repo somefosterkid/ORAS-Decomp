@@ -7,7 +7,8 @@
 
 
 // module DllGts; vtable of 2 slots
-// RTTI: nn::nex::_DDL_DataStoreChangeMetaCompareParam; base nn::nex::RootObject at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::RootObject at +0x0
 class Unk_DllGts_vtable_000201A0 : public Unk_DllGts_vtable_00020080 {
 public:
     virtual ~Unk_DllGts_vtable_000201A0();  // slots 0,1

@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: nn::nex::Scheduler::SchedulerWorkerThread; base nn::nex::WorkerThreads at +0x0 (Unk_main_vtable_005D5F0C)
+// RTTI: ...::SchedulerWorkerThread
+//   base nn::nex::WorkerThreads at +0x0 (Unk_main_vtable_005D5F0C)
 class Unk_main_vtable_005DAD50 : public Unk_main_vtable_005D5F0C {
 public:
     virtual void vf0();  // slot 0

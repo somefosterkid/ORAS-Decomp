@@ -27,7 +27,8 @@ struct Unk_DllSangoZukan_vtable_000310E0_Poly {
 // base object Unk_DllSangoZukan_vtable_00030EB8 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_DllSangoZukan_vtable_00030F60 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
-// RTTI: N3gfl4math8TransVecINS0_10TransLinerIfEEEE; base N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllSangoZukan_vtable_000310E0 {
 public:
     Unk_DllSangoZukan_vtable_000310E0();  // ctor DllSangoZukan:0000B93C DllSangoZukan:0000B9CC DllSangoZukan:00024928

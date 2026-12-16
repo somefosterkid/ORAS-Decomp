@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStoreGetNotificationUrlParam; base nn::nex::_DDL_DataStoreGetNotificationUrlParam at +0x0 (Unk_main_vtable_005DA500)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DA500)
 class Unk_main_vtable_005DA22C {
 public:
     virtual void vf0();  // slot 0

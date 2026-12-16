@@ -6,7 +6,8 @@
 
 
 // module DllNuts; vtable of 2 slots
-// RTTI: app::nuts2::Reward; base app::util::LytUtil at +0x4
+// RTTI: app::nuts2::Reward
+//   base app::util::LytUtil at +0x4
 class Unk_DllNuts_vtable_0000E6E4 {
 public:
     Unk_DllNuts_vtable_0000E6E4();  // ctor DllNuts:000055C0

@@ -16,7 +16,8 @@ struct Unk_main_vtable_005D85D8_Poly {
 };
 
 // module code.bin; vtable of 22 slots
-// RTTI: nn::nex::MessageDeliveryServer; base nn::nex::_Proto_MessageDeliveryProtocolServer at +0x0
+// RTTI: ...::MessageDeliveryServer
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D85D8 {
 public:
     Unk_main_vtable_005D85D8();  // ctor code.bin:00161C74 code.bin:0023C34C

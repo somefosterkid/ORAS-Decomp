@@ -27,7 +27,8 @@ struct Unk_main_vtable_005D4A68_Poly {
 };
 
 // module code.bin; vtable of 15 slots
-// RTTI: nn::fs::CTR::MPCore::detail::RomFsArchive::File; base nn::fs::CTR::MPCore::detail::IFile at +0x0
+// RTTI: ...::File
+//   base ...::IFile at +0x0
 class Unk_main_vtable_005D4A68 {
 public:
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)

@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 3 slots
-// RTTI: field::subscreen::pss::subproc::SangoBeaconReceiver; base netapp::pss::ForceDisconnectListener at +0x0
+// RTTI: ...::SangoBeaconReceiver
+//   base ...::ForceDisconnectListener at +0x0
 class Unk_DllField_vtable_0010AB0C {
 public:
     virtual void vf0();  // slot 0

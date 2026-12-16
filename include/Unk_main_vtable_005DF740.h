@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
-// RTTI: imgdb::PictureDbRecord; base imgdb::ImageDbRecord at +0x0
+// RTTI: imgdb::PictureDbRecord
+//   base imgdb::ImageDbRecord at +0x0
 class Unk_main_vtable_005DF740 {
 public:
     virtual void vf0();  // slot 0

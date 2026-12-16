@@ -6,7 +6,8 @@
 
 
 // module DllBattle; vtable of 5 slots
-// RTTI: gfl::pawn::Pawn; base gfl::pawn::PawnBase at +0x0 (Unk_main_vtable_005DE6D8)
+// RTTI: gfl::pawn::Pawn
+//   base gfl::pawn::PawnBase at +0x0 (Unk_main_vtable_005DE6D8)
 class Unk_DllBattle_vtable_000E6220 {
 public:
     virtual ~Unk_DllBattle_vtable_000E6220();  // slots 0,1

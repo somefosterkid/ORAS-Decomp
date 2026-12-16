@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
-// RTTI: gfl::imagedb::MyAllocator; base nn::fnd::IAllocator at +0x0
+// RTTI: ...::MyAllocator
+//   base nn::fnd::IAllocator at +0x0
 class Unk_main_vtable_005DE7C4 {
 public:
     virtual void vf0();  // slot 0

@@ -38,7 +38,8 @@ struct Unk_main_vtable_005D5754_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::PacketBuffer; base nn::nex::Buffer at +0x0 (Unk_main_vtable_005DA7C0)
+// RTTI: nn::nex::PacketBuffer
+//   base nn::nex::Buffer at +0x0 (Unk_main_vtable_005DA7C0)
 class Unk_main_vtable_005D5754 {
 public:
     Unk_main_vtable_005D5754();  // ctor code.bin:00211EE0 code.bin:0022AC04 code.bin:002557B0 code.bin:002563C4 code.bin:002760F8

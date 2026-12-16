@@ -11,7 +11,8 @@ struct Unk_main_vtable_005D7900_Poly {
 };
 
 // module code.bin; vtable of 7 slots
-// RTTI: nn::nex::AuthenticationClient; base nn::nex::ServiceClient at +0x0
+// RTTI: ...::AuthenticationClient
+//   base nn::nex::ServiceClient at +0x0
 class Unk_main_vtable_005D7900 {
 public:
     virtual void vf0();  // slot 0

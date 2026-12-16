@@ -6,7 +6,8 @@
 
 
 // module DllBattle; vtable of 6 slots
-// RTTI: app::capture::InitScene; base N3app7capture6ISceneINS0_4MainEEE at +0x0
+// RTTI: app::capture::InitScene
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllBattle_vtable_000E5084 {
 public:
     Unk_DllBattle_vtable_000E5084();  // ctor DllBattle:00003118

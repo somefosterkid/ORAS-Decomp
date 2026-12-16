@@ -13,7 +13,9 @@ struct Unk_DllPokeListVtable_00012BF4_Poly {
 
 // module DllPokeList; vtable of 2 slots
 // base object Unk_main_vtable_005DD470 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: app::pokelist::SubDrawer; base app::pokelist::DrawerBase at +0x0 (Unk_DllPokeListVtable_00012954); base app::util::G2dLayoutContainer at +0xc (Unk_main_vtable_005DD480)
+// RTTI: ...::SubDrawer
+//   base ...::DrawerBase at +0x0 (Unk_DllPokeListVtable_00012954)
+//   base ...::G2dLayoutContainer at +0xc (Unk_main_vtable_005DD480)
 // secondary vptr at +0xc (vtable DllPokeList:00012C04, 2 slots)
 class Unk_DllPokeListVtable_00012BF4 {
 public:

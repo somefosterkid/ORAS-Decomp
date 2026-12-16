@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: gfl::grp::g3d::H3dCommand
+// RTTI: ...::H3dCommand
 class Unk_main_vtable_005DD9AC {
 public:
     Unk_main_vtable_005DD9AC(u32 a1);  // ctor code.bin:00375BB0

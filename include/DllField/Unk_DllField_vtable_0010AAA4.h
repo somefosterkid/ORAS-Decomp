@@ -11,7 +11,8 @@ struct Unk_DllField_vtable_0010AAA4_Poly {
 };
 
 // module DllField; vtable of 3 slots
-// RTTI: field::subscreen::pss::subproc::SangoBeaconSender; base netapp::pss::ForceDisconnectListener at +0x0
+// RTTI: ...::SangoBeaconSender
+//   base ...::ForceDisconnectListener at +0x0
 class Unk_DllField_vtable_0010AAA4 {
 public:
     Unk_DllField_vtable_0010AAA4();  // ctor DllField:000B6590

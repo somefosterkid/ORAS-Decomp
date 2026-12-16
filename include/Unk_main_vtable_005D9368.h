@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 10 slots
-// RTTI: nn::nex::RemoveFromStoreOperation; base nn::nex::DOOperation at +0x0 (Unk_main_vtable_005D4FDC)
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::DOOperation at +0x0 (Unk_main_vtable_005D4FDC)
 class Unk_main_vtable_005D9368 : public Unk_main_vtable_005DAD0C {
 public:
     Unk_main_vtable_005D9368();  // ctor code.bin:0025C7EC code.bin:002AD640

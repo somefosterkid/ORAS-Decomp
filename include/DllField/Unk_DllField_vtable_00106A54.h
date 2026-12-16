@@ -7,7 +7,8 @@
 
 
 // module DllField; vtable of 2 slots
-// RTTI: nn::nex::DataStorePreparePostParam; base nn::nex::_DDL_DataStorePreparePostParam at +0x0 (Unk_DllField_vtable_00106A9C)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_00106A9C)
 class Unk_DllField_vtable_00106A54 : public Unk_DllField_vtable_00106A9C {
 public:
     virtual void vf0();  // slot 0

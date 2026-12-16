@@ -12,7 +12,9 @@ struct Unk_main_vtable_005D8990_Poly {
 
 // module code.bin; vtable of 18 slots
 // base object Unk_main_vtable_005D66D0 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: nn::nex::JobCallContextCallback; base nn::nex::StepSequenceJob at +0x0; base nn::nex::NonCopyable at +0x0
+// RTTI: ...::JobCallContextCallback
+//   base ...::StepSequenceJob at +0x0
+//   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D8990 {
 public:
     Unk_main_vtable_005D8990();  // ctor code.bin:0026A2EC code.bin:0026A35C

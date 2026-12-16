@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 14 slots
-// RTTI: nn::nex::JobCTRLogin; base nn::nex::JobLogin at +0x0
+// RTTI: nn::nex::JobCTRLogin
+//   base nn::nex::JobLogin at +0x0
 class Unk_main_vtable_005D5110 {
 public:
     virtual void vf0();  // slot 0

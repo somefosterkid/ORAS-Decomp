@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::pia::local::UdsAckRequestMessage; base nn::pia::local::UdsAckMessage at +0x0
+// RTTI: ...::UdsAckRequestMessage
+//   base ...::UdsAckMessage at +0x0
 class Unk_main_vtable_005DAF7C {
 public:
     virtual void vf0();  // slot 0

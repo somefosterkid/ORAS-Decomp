@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: battleinst::EventBattleInstCallBattleVideo; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+// RTTI: (long name, see classgraph.json)
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005D4704 {
 public:
     virtual void vf0();  // slot 0

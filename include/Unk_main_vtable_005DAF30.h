@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::pia::local::UdsMigrationManager; base nn::pia::common::RootObject at +0x0
+// RTTI: ...::UdsMigrationManager
+//   base ...::RootObject at +0x0
 class Unk_main_vtable_005DAF30 {
 public:
     virtual void vf0();  // slot 0

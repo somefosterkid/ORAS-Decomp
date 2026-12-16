@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 9 slots
-// RTTI: field::mmodel::DrawCodeNormal; base field::mmodel::DrawCodeBase at +0x0
+// RTTI: ...::DrawCodeNormal
+//   base ...::DrawCodeBase at +0x0
 class Unk_DllField_vtable_00107E6C {
 public:
     virtual void vf0();  // slot 0

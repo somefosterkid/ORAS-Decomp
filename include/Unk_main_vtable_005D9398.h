@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: nn::nex::RendezVousLoginOperation; base nn::nex::RendezVousOperation at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::RendezVousOperation at +0x0
 class Unk_main_vtable_005D9398 : public Unk_main_vtable_005DAD0C {
 public:
     virtual ~Unk_main_vtable_005D9398();  // slots 0,1

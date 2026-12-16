@@ -13,7 +13,7 @@ struct Unk_main_vtable_005DC980_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: nw::anim::AnimFrameController
+// RTTI: ...::AnimFrameController
 class Unk_main_vtable_005DC980 {
 public:
     Unk_main_vtable_005DC980();  // ctor code.bin:002F08DC code.bin:002F09CC code.bin:002F0AA4 code.bin:002FBF44 code.bin:002FDDC0 code.bin:002FDE3C code.bin:00306608 code.bin:00306CF8

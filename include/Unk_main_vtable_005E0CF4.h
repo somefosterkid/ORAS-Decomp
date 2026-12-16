@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: savedata::PlayTime; base savedata::SaveDataInterface at +0x0
+// RTTI: savedata::PlayTime
+//   base ...::SaveDataInterface at +0x0
 class Unk_main_vtable_005E0CF4 {
 public:
     Unk_main_vtable_005E0CF4();  // ctor code.bin:00115C74

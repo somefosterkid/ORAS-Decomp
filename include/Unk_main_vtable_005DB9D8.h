@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
-// RTTI: nw::gfx::ParticleSceneUpdater; base nw::gfx::GfxObject at +0x0
+// RTTI: ...::ParticleSceneUpdater
+//   base nw::gfx::GfxObject at +0x0
 class Unk_main_vtable_005DB9D8 {
 public:
     virtual void vf0();  // slot 0

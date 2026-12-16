@@ -6,7 +6,8 @@
 
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandFadeInEx; base xy_system::sequence::ICommand at +0x0
+// RTTI: ...::CommandFadeInEx
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00017B10 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: netapp::validation::PokemonValidation; base netapp::http::NexHttpClientListener at +0x0
+// RTTI: ...::PokemonValidation
+//   base ...::NexHttpClientListener at +0x0
 class Unk_main_vtable_005E015C {
 public:
     Unk_main_vtable_005E015C();  // ctor code.bin:0043440C

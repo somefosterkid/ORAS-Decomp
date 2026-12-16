@@ -6,7 +6,8 @@
 
 
 // module DllUSAreaFriendShip; vtable of 7 slots
-// RTTI: field::FieldFriendShipDemoCharacterBase; base field::IFieldFriendShipDemoCharacter at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllUSAreaFriendShip_vtable_00004C98 {
 public:
     virtual void vf0();  // slot 0

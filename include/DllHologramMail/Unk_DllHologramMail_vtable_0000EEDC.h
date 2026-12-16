@@ -13,7 +13,9 @@ struct Unk_DllHologramMail_vtable_0000EEDC_Poly {
 };
 
 // module DllHologramMail; vtable of 17 slots
-// RTTI: app::hologrammail::TouchbarView; base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80); base app::ui::UITouchBarListener at +0x84
+// RTTI: ...::TouchbarView
+//   base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80)
+//   base ...::UITouchBarListener at +0x84
 // secondary vptr at +0x74 (vtable DllHologramMail:0000EF28, 7 slots)
 // secondary vptr at +0x84 (vtable DllHologramMail:0000EF4C, 3 slots)
 class Unk_DllHologramMail_vtable_0000EEDC {

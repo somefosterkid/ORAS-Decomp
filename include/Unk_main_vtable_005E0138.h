@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: gflnet::wireless::WirelessBeaconSender; base gflnet::base::BeaconSender at +0x0
+// RTTI: ...::WirelessBeaconSender
+//   base ...::BeaconSender at +0x0
 class Unk_main_vtable_005E0138 {
 public:
     virtual void vf0();  // slot 0

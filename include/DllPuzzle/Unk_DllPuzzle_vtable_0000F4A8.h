@@ -14,7 +14,7 @@ struct Unk_DllPuzzle_vtable_0000F4A8_Poly {
 };
 
 // module DllPuzzle; vtable of 8 slots
-// RTTI: app::puzzle::ContingencyObject
+// RTTI: ...::ContingencyObject
 class Unk_DllPuzzle_vtable_0000F4A8 {
 public:
     Unk_DllPuzzle_vtable_0000F4A8();  // ctor DllPuzzle:00000F28 DllPuzzle:00000F9C DllPuzzle:000012C4 DllPuzzle:00001354 DllPuzzle:00001754

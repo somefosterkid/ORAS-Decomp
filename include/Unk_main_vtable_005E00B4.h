@@ -13,7 +13,8 @@ struct Unk_main_vtable_005E00B4_Poly {
 };
 
 // module code.bin; vtable of 8 slots
-// RTTI: gflnet::delivery::DeliveryWirelessSystem; base gflnet::delivery::DeliverySystem at +0x0 (Unk_main_vtable_005DFFBC)
+// RTTI: ...::DeliveryWirelessSystem
+//   base ...::DeliverySystem at +0x0 (Unk_main_vtable_005DFFBC)
 class Unk_main_vtable_005E00B4 {
 public:
     virtual ~Unk_main_vtable_005E00B4();  // slots 0,1

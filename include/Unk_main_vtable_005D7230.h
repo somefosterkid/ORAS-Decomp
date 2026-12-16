@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 14 slots
-// RTTI: nn::nex::JobTerminateFacade; base nn::nex::StepSequenceJob at +0x0
+// RTTI: ...::JobTerminateFacade
+//   base ...::StepSequenceJob at +0x0
 class Unk_main_vtable_005D7230 {
 public:
     virtual void vf0();  // slot 0

@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 17 slots
-// RTTI: gflnet::dev::IrAdapter; base gflnet::NetAdapter at +0x0 (Unk_main_vtable_005DFA70)
+// RTTI: gflnet::dev::IrAdapter
+//   base gflnet::NetAdapter at +0x0 (Unk_main_vtable_005DFA70)
 class Unk_main_vtable_005DFB5C : public Unk_main_vtable_005DFA70 {
 public:
     Unk_main_vtable_005DFB5C(u32 a1);  // ctor code.bin:00421010

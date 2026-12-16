@@ -13,7 +13,9 @@ struct Unk_main_vtable_005DC238_Poly {
 };
 
 // module code.bin; vtable of 6 slots
-// RTTI: nw::snd::Sound3DManager; base nw::snd::internal::BasicSound::AmbientParamUpdateCallback at +0x0; base nw::snd::internal::BasicSound::AmbientArgAllocatorCallback at +0x4
+// RTTI: nw::snd::Sound3DManager
+//   base (long name, see classgraph.json) at +0x0
+//   base (long name, see classgraph.json) at +0x4
 // secondary vptr at +0x4 (vtable code.bin:005DC068, 4 slots)
 class Unk_main_vtable_005DC238 {
 public:

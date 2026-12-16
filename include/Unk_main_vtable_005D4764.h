@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: gamesystem::GameProcManager; base gfl::proc::Manager at +0x0
+// RTTI: ...::GameProcManager
+//   base gfl::proc::Manager at +0x0
 class Unk_main_vtable_005D4764 {
 public:
     virtual void vf0();  // slot 0

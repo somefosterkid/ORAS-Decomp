@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::RatingStats; base nn::nex::_DDL_RatingStats at +0x0 (Unk_main_vtable_005D6CCC)
+// RTTI: nn::nex::RatingStats
+//   base ...::_DDL_RatingStats at +0x0 (Unk_main_vtable_005D6CCC)
 class Unk_main_vtable_005D5294 : public Unk_main_vtable_005D6CCC {
 public:
     virtual void vf0();  // slot 0

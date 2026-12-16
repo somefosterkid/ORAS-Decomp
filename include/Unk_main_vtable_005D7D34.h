@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: N2nn3nex20PseudoGlobalVariableINS0_30SessionClockExtDDLDeclarationsEEE; base nn::nex::PseudoGlobalVariableRoot at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D7D34 {
 public:
     virtual void vf0();  // slot 0

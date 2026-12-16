@@ -12,7 +12,7 @@ struct Unk_DllColosseum_vtable_00006988_Poly {
 };
 
 // module DllColosseum; vtable of 2 slots
-// RTTI: app::colosseum::CommSystem
+// RTTI: ...::CommSystem
 class Unk_DllColosseum_vtable_00006988 {
 public:
     Unk_DllColosseum_vtable_00006988(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor DllColosseum:000009BC

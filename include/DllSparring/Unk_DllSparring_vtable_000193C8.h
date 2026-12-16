@@ -8,7 +8,8 @@
 class Unk_main_vtable_005E1930;
 
 // module DllSparring; vtable of 50 slots
-// RTTI: actor::SparringEnemyActor; base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
+// RTTI: ...::SparringEnemyActor
+//   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_000193C8 : public Unk_DllSparring_vtable_000198A8 {
 public:
     Unk_DllSparring_vtable_000193C8(Unk_main_vtable_005E1930 *a1);  // ctor DllSparring:00010C94

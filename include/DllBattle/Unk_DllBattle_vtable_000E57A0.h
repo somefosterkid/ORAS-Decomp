@@ -6,7 +6,8 @@
 
 
 // module DllBattle; vtable of 6 slots
-// RTTI: btl::BtlvUiActSelect::StartThread; base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
+// RTTI: ...::StartThread
+//   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
 class Unk_DllBattle_vtable_000E57A0 {
 public:
     virtual void vf0();  // slot 0

@@ -12,7 +12,8 @@ struct Unk_DllVSDemo_vtable_0000343C_Poly {
 };
 
 // module DllVSDemo; vtable of 16 slots
-// RTTI: app::vs_demo::PokemonListView; base app::vs_demo::SubView at +0x0
+// RTTI: ...::PokemonListView
+//   base app::vs_demo::SubView at +0x0
 class Unk_DllVSDemo_vtable_0000343C {
 public:
     virtual void vf0();  // slot 0

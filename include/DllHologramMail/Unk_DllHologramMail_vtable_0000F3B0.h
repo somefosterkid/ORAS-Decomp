@@ -7,7 +7,8 @@
 
 
 // module DllHologramMail; vtable of 7 slots
-// RTTI: N3gfl4math10TransLinerIfEE; base N3gfl4math9TransBaseIfEE at +0x0 (Unk_DllHologramMail_vtable_0000F400)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllHologramMail_vtable_0000F400)
 class Unk_DllHologramMail_vtable_0000F3B0 : public Unk_DllHologramMail_vtable_0000F400 {
 public:
     virtual void vf0();  // slot 0

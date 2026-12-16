@@ -12,7 +12,10 @@ struct Unk_DllConfig_vtable_000045E4_Poly {
 };
 
 // module DllConfig; vtable of 3 slots
-// RTTI: app::config::SettingList; base app::config::IDrawer at +0x0 (Unk_DllConfig_vtable_0000463C); base app::util::LytUtil at +0x8; base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
+// RTTI: ...::SettingList
+//   base app::config::IDrawer at +0x0 (Unk_DllConfig_vtable_0000463C)
+//   base app::util::LytUtil at +0x8
+//   base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
 // secondary vptr at +0x10 (vtable DllConfig:000045F8, 2 slots)
 class Unk_DllConfig_vtable_000045E4 : public Unk_DllConfig_vtable_0000463C {
 public:

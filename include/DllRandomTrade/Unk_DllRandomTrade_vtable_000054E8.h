@@ -6,7 +6,8 @@
 
 
 // module DllRandomTrade; vtable of 4 slots
-// RTTI: netapp::randomtrade::RandomTradeProcSave; base netapp::randomtrade::RandomTradeSaveInterface at +0x0
+// RTTI: ...::RandomTradeProcSave
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllRandomTrade_vtable_000054E8 {
 public:
     virtual void vf0();  // slot 0

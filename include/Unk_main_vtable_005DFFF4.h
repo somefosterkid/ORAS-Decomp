@@ -12,7 +12,8 @@ struct Unk_main_vtable_005DFFF4_Poly {
 };
 
 // module code.bin; vtable of 8 slots
-// RTTI: gflnet::delivery::DeliveryIRSystem; base gflnet::delivery::DeliverySystem at +0x0 (Unk_main_vtable_005DFFBC)
+// RTTI: ...::DeliveryIRSystem
+//   base ...::DeliverySystem at +0x0 (Unk_main_vtable_005DFFBC)
 class Unk_main_vtable_005DFFF4 {
 public:
     Unk_main_vtable_005DFFF4(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:00431F10

@@ -6,7 +6,8 @@
 
 
 // module DllRandomTrade; vtable of 7 slots
-// RTTI: netapp::randomtrade::RandomTradeYesNoListener; base app::ui::UIInputListener at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::UIInputListener at +0x0
 class Unk_DllRandomTrade_vtable_000055B4 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

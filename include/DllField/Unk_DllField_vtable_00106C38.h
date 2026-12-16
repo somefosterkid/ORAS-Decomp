@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 6 slots
-// RTTI: app::battle_house::Event; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+// RTTI: ...::Event
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllField_vtable_00106C38 {
 public:
     virtual void vf0();  // slot 0

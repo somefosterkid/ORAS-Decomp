@@ -15,7 +15,7 @@ struct Unk_main_vtable_005DE768_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: gfl::device::camera::System
+// RTTI: ...::System
 class Unk_main_vtable_005DE768 {
 public:
     virtual void vf0();  // slot 0

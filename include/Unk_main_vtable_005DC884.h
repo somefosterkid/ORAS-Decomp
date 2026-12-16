@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: nw::snd::SoundHeap; base nw::snd::SoundMemoryAllocatable at +0x0
+// RTTI: nw::snd::SoundHeap
+//   base ...::SoundMemoryAllocatable at +0x0
 class Unk_main_vtable_005DC884 {
 public:
     Unk_main_vtable_005DC884();  // ctor code.bin:001283BC

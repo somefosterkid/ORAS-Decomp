@@ -16,7 +16,11 @@ struct Unk_DllField_vtable_0010AF24_Poly {
 };
 
 // module DllField; vtable of 10 slots
-// RTTI: field::subscreen::pss::subproc::PssSubProcBattleRequestWithIR; base field::subscreen::pss::subproc::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50); base field::subscreen::pss::subproc::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC); base netapp::ir::IrConnectListener at +0x50; base app::pss::pss_ir_menu::PssIrMenuUIListener at +0x54
+// RTTI: (long name, see classgraph.json)
+//   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
+//   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
+//   base ...::IrConnectListener at +0x50
+//   base ...::PssIrMenuUIListener at +0x54
 // secondary vptr at +0x38 (vtable DllField:0010AF3C, 2 slots)
 // secondary vptr at +0x50 (vtable DllField:0010AF4C, 5 slots)
 // secondary vptr at +0x54 (vtable DllField:0010AF68, 2 slots)

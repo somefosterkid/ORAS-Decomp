@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::SessionDiscoveryTable; base nn::nex::RootObject at +0x0
+// RTTI: ...::SessionDiscoveryTable
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D8740 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: gflnet::delivery::DeliveryWirelessBeaconSplitter
+// RTTI: (long name, see classgraph.json)
 class Unk_main_vtable_005E0114 {
 public:
     virtual void vf0();  // slot 0

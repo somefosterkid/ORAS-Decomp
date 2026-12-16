@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 22 slots
-// RTTI: nn::nex::NATTraversalReportInternalProtocolClient; base nn::nex::ClientProtocol at +0x0 (Unk_main_vtable_005D5F88)
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::ClientProtocol at +0x0 (Unk_main_vtable_005D5F88)
 class Unk_main_vtable_005DA600 : public Unk_main_vtable_005D5F88 {
 public:
     virtual ~Unk_main_vtable_005DA600();  // slots 0,1

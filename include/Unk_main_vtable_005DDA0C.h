@@ -11,7 +11,7 @@ struct Unk_main_vtable_005DDA0C_Poly {
 };
 
 // module code.bin; vtable of 3 slots
-// RTTI: gfl::grp::g3d::BloomFilter
+// RTTI: ...::BloomFilter
 class Unk_main_vtable_005DDA0C {
 public:
     Unk_main_vtable_005DDA0C(u32 a1, u32 a2);  // ctor code.bin:00381DA4

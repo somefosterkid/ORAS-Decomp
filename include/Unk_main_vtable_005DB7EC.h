@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 9 slots
-// RTTI: nw::gfx::AnimInterpolator; base nw::gfx::AnimBlender at +0x0 (Unk_main_vtable_005DB46C)
+// RTTI: ...::AnimInterpolator
+//   base nw::gfx::AnimBlender at +0x0 (Unk_main_vtable_005DB46C)
 class Unk_main_vtable_005DB7EC : public Unk_main_vtable_005DB46C {
 public:
     virtual ~Unk_main_vtable_005DB7EC();  // slots 0,1

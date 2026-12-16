@@ -6,7 +6,8 @@
 
 
 // module DllKawaigari; vtable of 5 slots
-// RTTI: PFIDFunc; base AttributeFunc at +0x0
+// RTTI: PFIDFunc
+//   base AttributeFunc at +0x0
 class Unk_DllKawaigari_vtable_000E1E64 {
 public:
     virtual ~Unk_DllKawaigari_vtable_000E1E64();  // slots 0,1

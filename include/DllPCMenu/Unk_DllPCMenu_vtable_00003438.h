@@ -11,7 +11,8 @@ struct Unk_DllPCMenu_vtable_00003438_Poly {
 };
 
 // module DllPCMenu; vtable of 3 slots
-// RTTI: app::pc_menu::GraphicWork; base print::MsgCallback at +0x0
+// RTTI: ...::GraphicWork
+//   base print::MsgCallback at +0x0
 class Unk_DllPCMenu_vtable_00003438 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)

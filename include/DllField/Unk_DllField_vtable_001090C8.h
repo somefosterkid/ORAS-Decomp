@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 9 slots
-// RTTI: field::mmodel::DrawCodeVanishMesh; base field::mmodel::DrawCodeBase at +0x0
+// RTTI: ...::DrawCodeVanishMesh
+//   base ...::DrawCodeBase at +0x0
 class Unk_DllField_vtable_001090C8 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,9 @@
 
 
 // module DllTrialDownload; vtable of 11 slots
-// RTTI: netapp::trial::TrialDownloadRecv; base gflnet::delivery::DeliveryRecvListener at +0x0; base gflnet::delivery::DeliveryFileListFilter at +0x4
+// RTTI: ...::TrialDownloadRecv
+//   base ...::DeliveryRecvListener at +0x0
+//   base ...::DeliveryFileListFilter at +0x4
 // secondary vptr at +0x4 (vtable DllTrialDownload:0000871C, 3 slots)
 class Unk_DllTrialDownload_vtable_000086E8 {
 public:

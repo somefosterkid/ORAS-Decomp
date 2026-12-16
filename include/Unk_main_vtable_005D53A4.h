@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 8 slots
-// RTTI: nn::nex::UserMessage; base nn::nex::_DDL_UserMessage at +0x0 (Unk_main_vtable_005D6D08)
+// RTTI: nn::nex::UserMessage
+//   base ...::_DDL_UserMessage at +0x0 (Unk_main_vtable_005D6D08)
 class Unk_main_vtable_005D53A4 : public Unk_main_vtable_005D6D08 {
 public:
     virtual void vf0();  // slot 0

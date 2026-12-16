@@ -19,7 +19,8 @@ struct Unk_DllFriendEntry_vtable_000033D4_Poly {
 
 // module DllFriendEntry; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: netapp::friend_entry::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: ...::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllFriendEntry_vtable_000033D4 {
 public:
     Unk_DllFriendEntry_vtable_000033D4();  // ctor DllFriendEntry:00002448

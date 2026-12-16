@@ -7,7 +7,8 @@
 
 
 // module DllKawaigari; vtable of 10 slots
-// RTTI: kawaigari::Player; base kawaigari::BaseCommandCharacter at +0x0 (Unk_DllKawaigari_vtable_000E2014)
+// RTTI: kawaigari::Player
+//   base ...::BaseCommandCharacter at +0x0 (Unk_DllKawaigari_vtable_000E2014)
 class Unk_DllKawaigari_vtable_000E2044 : public Unk_DllKawaigari_vtable_000E2014 {
 public:
     virtual ~Unk_DllKawaigari_vtable_000E2044();  // slots 0,1

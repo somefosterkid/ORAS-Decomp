@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: nn::nex::DupSpaceExtension::DupSpaceOperationCallback; base nn::nex::OperationCallback at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::OperationCallback at +0x0
 class Unk_main_vtable_005D6F08 {
 public:
     virtual void vf0();  // slot 0

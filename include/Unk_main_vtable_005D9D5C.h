@@ -8,7 +8,8 @@
 
 // module code.bin; vtable of 22 slots
 // base object Unk_main_vtable_005D5F88 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: nn::nex::TicketGrantingProtocolClient; base nn::nex::ClientProtocol at +0x0 (Unk_main_vtable_005D5F88)
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::ClientProtocol at +0x0 (Unk_main_vtable_005D5F88)
 class Unk_main_vtable_005D9D5C : public Unk_main_vtable_005D5F88 {
 public:
     Unk_main_vtable_005D9D5C();  // ctor code.bin:002960E0

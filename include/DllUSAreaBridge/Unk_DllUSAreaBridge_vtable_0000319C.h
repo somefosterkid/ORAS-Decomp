@@ -76,7 +76,8 @@ struct Unk_DllUSAreaBridge_vtable_0000319C_Poly {
 };
 
 // module DllUSAreaBridge; vtable of 10 slots
-// RTTI: field::CWaterBridge; base field::CBridgeBase at +0x0
+// RTTI: field::CWaterBridge
+//   base field::CBridgeBase at +0x0
 class Unk_DllUSAreaBridge_vtable_0000319C {
 public:
     virtual void vf0();  // slot 0

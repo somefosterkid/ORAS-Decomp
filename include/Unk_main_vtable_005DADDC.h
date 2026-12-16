@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nwm::BeaconScanResultReader; base nn::nwm::ScanResultReaderBase at +0x0 (Unk_main_vtable_005DADCC)
+// RTTI: ...::BeaconScanResultReader
+//   base ...::ScanResultReaderBase at +0x0 (Unk_main_vtable_005DADCC)
 class Unk_main_vtable_005DADDC : public Unk_main_vtable_005DADCC {
 public:
     virtual void vf0();  // slot 0

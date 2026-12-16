@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: nn::nex::CoreDOFilter; base nn::nex::DOFilter at +0x0
+// RTTI: nn::nex::CoreDOFilter
+//   base nn::nex::DOFilter at +0x0
 class Unk_main_vtable_005D54FC {
 public:
     virtual void vf0();  // slot 0

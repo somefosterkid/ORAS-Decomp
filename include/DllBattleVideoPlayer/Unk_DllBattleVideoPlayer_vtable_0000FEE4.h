@@ -27,7 +27,8 @@ struct Unk_DllBattleVideoPlayer_vtable_0000FEE4_Poly {
 
 // module DllBattleVideoPlayer; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: app::battle_video_player::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: ...::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllBattleVideoPlayer_vtable_0000FEE4 : public Unk_DllBattleVideoPlayer_vtable_0000FF90 {
 public:
     Unk_DllBattleVideoPlayer_vtable_0000FEE4();  // ctor DllBattleVideoPlayer:0000D930

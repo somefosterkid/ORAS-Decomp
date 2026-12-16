@@ -61,7 +61,8 @@ struct Unk_DllUSGymFighting_vtable_00001174_Poly {
 };
 
 // module DllUSGymFighting; vtable of 14 slots
-// RTTI: field::FieldUniqueSequenceGymFighting; base field::FieldUniqueSequence at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSGymFighting_vtable_00001174 {
 public:
     Unk_DllUSGymFighting_vtable_00001174();  // ctor DllUSGymFighting:00000B98

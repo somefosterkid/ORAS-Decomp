@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::UtilitySubsystem; base nn::nex::RootObject at +0x0
+// RTTI: ...::UtilitySubsystem
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6CAC {
 public:
     Unk_main_vtable_005D6CAC();  // ctor code.bin:00250620

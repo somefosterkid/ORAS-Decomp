@@ -13,7 +13,9 @@ struct Unk_DllPokeListVtable_00012B64_Poly {
 };
 
 // module DllPokeList; vtable of 16 slots
-// RTTI: app::pokelist::TouchBar; base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80); base app::ui::UITouchBarListener at +0x84
+// RTTI: app::pokelist::TouchBar
+//   base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80)
+//   base ...::UITouchBarListener at +0x84
 // secondary vptr at +0x74 (vtable DllPokeList:00012BAC, 7 slots)
 // secondary vptr at +0x84 (vtable DllPokeList:00012BD0, 3 slots)
 class Unk_DllPokeListVtable_00012B64 {

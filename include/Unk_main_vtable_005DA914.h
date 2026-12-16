@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: N2nn3nex6qChainIPNS0_6PacketENS0_15ChainPolicyTempIS3_EEEE; base nn::nex::RootObject at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DA914 {
 public:
     Unk_main_vtable_005DA914();  // ctor code.bin:00222FC0

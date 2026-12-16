@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::_DDL_DataStoreRatingLog; base nn::nex::RootObject at +0x0
+// RTTI: ...::_DDL_DataStoreRatingLog
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D9068 {
 public:
     Unk_main_vtable_005D9068();  // ctor code.bin:00258480

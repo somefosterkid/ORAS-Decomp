@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::ErrorDescriptionTable; base nn::nex::RootObject at +0x0
+// RTTI: ...::ErrorDescriptionTable
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D830C {
 public:
     Unk_main_vtable_005D830C(u32 a1);  // ctor code.bin:00273268

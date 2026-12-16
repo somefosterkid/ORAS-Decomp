@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::GlobalTradeStationDownloadPokemonResult; base nn::nex::_DDL_GlobalTradeStationDownloadPokemonResult at +0x0 (Unk_main_vtable_005DA6B8)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DA6B8)
 class Unk_main_vtable_005DA55C : public Unk_main_vtable_005DA6B8 {
 public:
     virtual void vf0();  // slot 0

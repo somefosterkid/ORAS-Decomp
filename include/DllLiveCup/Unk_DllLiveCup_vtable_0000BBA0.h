@@ -15,7 +15,8 @@ struct Unk_DllLiveCup_vtable_0000BBA0_Poly {
 
 // module DllLiveCup; vtable of 13 slots
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
-// RTTI: netapp::live_cup::GuideViewUpper; base netapp::live_cup::ViewBase at +0x0
+// RTTI: ...::GuideViewUpper
+//   base ...::ViewBase at +0x0
 class Unk_DllLiveCup_vtable_0000BBA0 {
 public:
     Unk_DllLiveCup_vtable_0000BBA0(Unk_DllField_vtable_00107604 *a1);  // ctor DllLiveCup:000010CC

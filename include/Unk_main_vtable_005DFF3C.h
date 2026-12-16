@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: gflnet::Manager; base gfl::proc::Manager at +0x0
+// RTTI: gflnet::Manager
+//   base gfl::proc::Manager at +0x0
 class Unk_main_vtable_005DFF3C {
 public:
     Unk_main_vtable_005DFF3C();  // ctor code.bin:0042FEF4 code.bin:0042FF34

@@ -7,7 +7,7 @@
 
 
 // module DllField; vtable of 2 slots
-// RTTI: field::MoveModelShadowManager
+// RTTI: ...::MoveModelShadowManager
 class Unk_DllField_vtable_001077F4 {
 public:
     Unk_DllField_vtable_001077F4();  // ctor DllField:00043620

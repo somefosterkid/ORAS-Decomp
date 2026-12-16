@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DefaultCellParameter; base nn::nex::_DS_DefaultCellParameter at +0x0
+// RTTI: ...::DefaultCellParameter
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D79B4 {
 public:
     virtual void vf0();  // slot 0

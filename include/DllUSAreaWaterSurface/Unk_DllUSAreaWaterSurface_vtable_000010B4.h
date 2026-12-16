@@ -74,7 +74,8 @@ struct Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly {
 };
 
 // module DllUSAreaWaterSurface; vtable of 14 slots
-// RTTI: field::FieldUniqueSequenceAreaWaterSurface; base field::FieldUniqueSequence at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSAreaWaterSurface_vtable_000010B4 {
 public:
     virtual void vf0();  // slot 0

@@ -7,7 +7,8 @@
 
 
 // module DllTitle; vtable of 11 slots
-// RTTI: movie::MovieProcBase; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: movie::MovieProcBase
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllTitle_vtable_0001F2A8 : public Unk_DllTitle_vtable_0001F218 {
 public:
     virtual ~Unk_DllTitle_vtable_0001F2A8();  // slots 0,1

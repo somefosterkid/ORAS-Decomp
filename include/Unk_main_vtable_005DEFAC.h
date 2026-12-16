@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 9 slots
-// RTTI: field::EventFieldClose; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+// RTTI: field::EventFieldClose
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DEFAC {
 public:
     virtual void vf0();  // slot 0

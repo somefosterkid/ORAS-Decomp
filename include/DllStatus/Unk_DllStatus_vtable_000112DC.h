@@ -12,7 +12,10 @@ struct Unk_DllStatus_vtable_000112DC_Poly {
 };
 
 // module DllStatus; vtable of 3 slots
-// RTTI: app::status::Info; base app::status::IDrawer at +0x0 (Unk_DllStatus_vtable_000113A8); base app::util::G2dLayoutContainer at +0x8 (Unk_main_vtable_005DD480); base app::util::Controller at +0x1c (Unk_main_vtable_005DD470)
+// RTTI: app::status::Info
+//   base app::status::IDrawer at +0x0 (Unk_DllStatus_vtable_000113A8)
+//   base ...::G2dLayoutContainer at +0x8 (Unk_main_vtable_005DD480)
+//   base app::util::Controller at +0x1c (Unk_main_vtable_005DD470)
 // secondary vptr at +0x8 (vtable DllStatus:000112F0, 2 slots)
 // secondary vptr at +0x1c (vtable DllStatus:00011300, 2 slots)
 class Unk_DllStatus_vtable_000112DC : public Unk_DllStatus_vtable_000113A8 {

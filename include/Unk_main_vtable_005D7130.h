@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStoreRatingLog; base nn::nex::_DDL_DataStoreRatingLog at +0x0 (Unk_main_vtable_005D9068)
+// RTTI: ...::DataStoreRatingLog
+//   base ...::_DDL_DataStoreRatingLog at +0x0 (Unk_main_vtable_005D9068)
 class Unk_main_vtable_005D7130 : public Unk_main_vtable_005D9068 {
 public:
     virtual ~Unk_main_vtable_005D7130();  // slots 0,1

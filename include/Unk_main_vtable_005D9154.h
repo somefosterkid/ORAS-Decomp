@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStoreRatingInitParam; base nn::nex::_DDL_DataStoreRatingInitParam at +0x0 (Unk_main_vtable_005D9F88)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D9F88)
 class Unk_main_vtable_005D9154 : public Unk_main_vtable_005D9F88 {
 public:
     virtual void vf0();  // slot 0

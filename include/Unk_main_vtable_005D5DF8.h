@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: nn::nex::RankingClient; base nn::nex::ServiceClient at +0x0
+// RTTI: nn::nex::RankingClient
+//   base nn::nex::ServiceClient at +0x0
 class Unk_main_vtable_005D5DF8 {
 public:
     virtual void vf0();  // slot 0

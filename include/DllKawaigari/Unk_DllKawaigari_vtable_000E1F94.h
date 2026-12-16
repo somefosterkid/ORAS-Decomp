@@ -7,7 +7,8 @@
 
 
 // module DllKawaigari; vtable of 4 slots
-// RTTI: kawaigari::LoveLookBase; base kawaigari::LoveBase at +0x0 (Unk_DllKawaigari_vtable_000E2074)
+// RTTI: kawaigari::LoveLookBase
+//   base kawaigari::LoveBase at +0x0 (Unk_DllKawaigari_vtable_000E2074)
 class Unk_DllKawaigari_vtable_000E1F94 : public Unk_DllKawaigari_vtable_000E2074 {
 public:
     virtual void vf0();  // slot 0

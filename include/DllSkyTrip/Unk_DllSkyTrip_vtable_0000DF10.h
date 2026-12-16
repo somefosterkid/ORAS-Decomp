@@ -11,7 +11,7 @@ struct Unk_DllSkyTrip_vtable_0000DF10_Poly {
 };
 
 // module DllSkyTrip; vtable of 6 slots
-// RTTI: app::skyTrip::BuildModel
+// RTTI: ...::BuildModel
 class Unk_DllSkyTrip_vtable_0000DF10 {
 public:
     virtual ~Unk_DllSkyTrip_vtable_0000DF10();  // slots 0,1

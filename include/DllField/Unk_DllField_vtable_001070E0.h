@@ -17,7 +17,8 @@ struct Unk_DllField_vtable_001070E0_Poly {
 
 // module DllField; vtable of 5 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: app::pss::pss_interfare_window::MainSystem; base app::pss::pss_interfare_window::PssInterfareWindowUIListener at +0x0
+// RTTI: ...::MainSystem
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllField_vtable_001070E0 {
 public:
     Unk_DllField_vtable_001070E0();  // ctor DllField:000150AC

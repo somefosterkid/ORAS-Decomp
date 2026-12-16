@@ -6,7 +6,8 @@
 
 
 // module DllUSAreaBridge; vtable of 10 slots
-// RTTI: field::CSuspensionBridge; base field::CBridgeBase at +0x0
+// RTTI: ...::CSuspensionBridge
+//   base field::CBridgeBase at +0x0
 class Unk_DllUSAreaBridge_vtable_000031CC {
 public:
     virtual void vf0();  // slot 0

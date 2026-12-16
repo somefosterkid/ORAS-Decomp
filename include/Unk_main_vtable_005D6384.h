@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: N2nn3nex14ThreadVariableINS0_5qListINS0_15SecurityContextEEEEE; base nn::nex::ThreadVariableRoot at +0x0 (Unk_main_vtable_005D7358)
+// RTTI: (long name, see classgraph.json)
+//   base ...::ThreadVariableRoot at +0x0 (Unk_main_vtable_005D7358)
 class Unk_main_vtable_005D6384 : public Unk_main_vtable_005D7358 {
 public:
     virtual ~Unk_main_vtable_005D6384();  // slots 0,1

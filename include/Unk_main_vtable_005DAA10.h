@@ -3,17 +3,47 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DAA10_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D543C.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DAA10_Poly {
+    virtual void vf0();
+    virtual void vf1(u32 a1, u32 a2, u32 a3);
+};
 
 // module code.bin; vtable of 19 slots
-// RTTI: nn::nex::Session; base nn::nex::_DO_Session at +0x0 (Unk_main_vtable_005D543C)
-class Unk_main_vtable_005DAA10 : public Unk_main_vtable_005D543C {
+// RTTI: nn::nex::Session
+//   base nn::nex::_DO_Session at +0x0 (Unk_main_vtable_005D543C)
+class Unk_main_vtable_005DAA10 {
 public:
     virtual ~Unk_main_vtable_005DAA10();  // slots 0,1
-    virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
-    virtual void vf13();  // slot 13
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual void vf5();  // slot 5
+    virtual void vf6();  // slot 6
+    virtual void vf7();  // slot 7
+    virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
+    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
+    virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
+    virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
+    virtual void vf12();  // slot 12
+    virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)
+    virtual void vf14();  // slot 14
+    virtual void vf15();  // slot 15
+    virtual void vf16();  // slot 16
+    virtual void vf17();  // slot 17
+    virtual void vf18();  // slot 18
+    u8 unk_4[0x1c];
+    u32 m_20;  // +0x20, 1 fn
+    u8 unk_24[0xb8c];
+    u32 m_bb0;  // +0xbb0, 1 fn
+    u8 unk_BB4[0x30];
+    u32 m_be4;  // +0xbe4, 1 fn
+    u32 m_be8;  // +0xbe8, 1 fn
+    u32 m_bec;  // +0xbec, 1 fn
+    u32 m_bf0;  // +0xbf0, 1 fn
+    u32 m_bf4;  // +0xbf4, 1 fn
+    Unk_main_vtable_005DAA10_Poly *m_bf8;  // +0xbf8, 2 fn, slots called 0x4
 };
 
 // 32-bit layout: at least 0xbfc bytes (highest member seen); allocation sites disagree or are absent

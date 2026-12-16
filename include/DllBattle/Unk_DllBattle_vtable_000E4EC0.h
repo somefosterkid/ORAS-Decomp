@@ -60,7 +60,8 @@ struct Unk_DllBattle_vtable_000E4EC0_Poly {
 };
 
 // module DllBattle; vtable of 103 slots
-// RTTI: app::capture::Viewer; base btl::BattleViewSystem at +0x0 (Unk_DllBattle_vtable_000E57E0)
+// RTTI: app::capture::Viewer
+//   base btl::BattleViewSystem at +0x0 (Unk_DllBattle_vtable_000E57E0)
 class Unk_DllBattle_vtable_000E4EC0 {
 public:
     virtual void vf0();  // slot 0

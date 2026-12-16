@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 18 slots
-// RTTI: nn::nex::JobProtocolCallContextCallback; base nn::nex::JobCallContextCallback at +0x0 (Unk_main_vtable_005D8990)
+// RTTI: (long name, see classgraph.json)
+//   base ...::JobCallContextCallback at +0x0 (Unk_main_vtable_005D8990)
 class Unk_main_vtable_005DA01C : public Unk_main_vtable_005D8990 {
 public:
     virtual ~Unk_main_vtable_005DA01C();  // slots 0,1

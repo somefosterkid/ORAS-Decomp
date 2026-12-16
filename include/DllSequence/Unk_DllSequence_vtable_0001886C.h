@@ -11,7 +11,8 @@ struct Unk_DllSequence_vtable_0001886C_Poly {
 };
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandDistortionEffect; base xy_system::sequence::ICommand at +0x0
+// RTTI: ...::CommandDistortionEffect
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_0001886C {
 public:
     virtual void vf0();  // slot 0

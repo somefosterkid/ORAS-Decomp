@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: nn::nex::OnlineCoreDDLDeclarations; base nn::nex::DDLDeclarations at +0x0 (Unk_main_vtable_005D6470)
+// RTTI: (long name, see classgraph.json)
+//   base ...::DDLDeclarations at +0x0 (Unk_main_vtable_005D6470)
 class Unk_main_vtable_005D95C8 {
 public:
     Unk_main_vtable_005D95C8();  // ctor code.bin:0028FCBC code.bin:004FEE80 code.bin:00531A78

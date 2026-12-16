@@ -15,7 +15,9 @@ struct Unk_DllBattleMatch_vtable_0001FAD8_Poly {
 };
 
 // module DllBattleMatch; vtable of 10 slots
-// RTTI: netapp::battle_match::proc::ProcBattleBoxUpload; base netapp::battle_match::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068); base netapp::pgl::PGLConnectorListener at +0x54
+// RTTI: ...::ProcBattleBoxUpload
+//   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
+//   base ...::PGLConnectorListener at +0x54
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001FB08, 15 slots)
 class Unk_DllBattleMatch_vtable_0001FAD8 {
 public:

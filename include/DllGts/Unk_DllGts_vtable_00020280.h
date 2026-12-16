@@ -7,7 +7,8 @@
 
 
 // module DllGts; vtable of 2 slots
-// RTTI: nn::nex::GlobalTradeStationPrepareTradePokemonResult; base nn::nex::_DDL_GlobalTradeStationPrepareTradePokemonResult at +0x0 (Unk_DllGts_vtable_000202E0)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllGts_vtable_000202E0)
 class Unk_DllGts_vtable_00020280 : public Unk_DllGts_vtable_000202E0 {
 public:
     virtual void vf0();  // slot 0

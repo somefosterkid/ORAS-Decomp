@@ -22,7 +22,8 @@ struct Unk_DllLiveCup_vtable_0000BB18_Poly {
 };
 
 // module DllLiveCup; vtable of 13 slots
-// RTTI: netapp::live_cup::ParentView; base netapp::live_cup::ViewBase at +0x0
+// RTTI: ...::ParentView
+//   base ...::ViewBase at +0x0
 class Unk_DllLiveCup_vtable_0000BB18 {
 public:
     virtual void vf0();  // slot 0

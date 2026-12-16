@@ -8,7 +8,8 @@
 
 // module code.bin; vtable of 4 slots
 // base object Unk_main_vtable_005DB140 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: nn::boss::NsaDownloadAction; base nn::boss::TaskAction at +0x0 (Unk_main_vtable_005DB140)
+// RTTI: ...::NsaDownloadAction
+//   base nn::boss::TaskAction at +0x0 (Unk_main_vtable_005DB140)
 class Unk_main_vtable_005DB1CC : public Unk_main_vtable_005DB140 {
 public:
     Unk_main_vtable_005DB1CC();  // ctor code.bin:002C7B30

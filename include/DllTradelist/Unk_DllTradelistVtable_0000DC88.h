@@ -18,7 +18,8 @@ struct Unk_DllTradelistVtable_0000DC88_Poly {
 
 // module DllTradelist; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: netapp::tradelist::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: netapp::tradelist::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllTradelistVtable_0000DC88 {
 public:
     Unk_DllTradelistVtable_0000DC88();  // ctor DllTradelist:0000B7CC

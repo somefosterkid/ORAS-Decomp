@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
-// RTTI: nn::nwm::CTR::BeaconReader; base nn::nwm::CTR::BssReader at +0x0
+// RTTI: ...::BeaconReader
+//   base nn::nwm::CTR::BssReader at +0x0
 class Unk_main_vtable_005DAE0C {
 public:
     virtual void vf0();  // slot 0

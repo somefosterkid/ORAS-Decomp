@@ -11,7 +11,7 @@ struct Unk_DllPoke3SelectVtable_00007A70_Poly {
 };
 
 // module DllPoke3Select; vtable of 2 slots
-// RTTI: app::poke3select::Graphics
+// RTTI: ...::Graphics
 class Unk_DllPoke3SelectVtable_00007A70 {
 public:
     virtual void vf0();  // slot 0

@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStoreKeyValue; base nn::nex::_DDL_DataStoreKeyValue at +0x0 (Unk_main_vtable_005D8BC0)
+// RTTI: ...::DataStoreKeyValue
+//   base ...::_DDL_DataStoreKeyValue at +0x0 (Unk_main_vtable_005D8BC0)
 class Unk_main_vtable_005D6EE8 : public Unk_main_vtable_005D8BC0 {
 public:
     virtual void vf0();  // slot 0

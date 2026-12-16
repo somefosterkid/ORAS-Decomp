@@ -6,7 +6,9 @@
 
 
 // module code.bin; vtable of 4 slots
-// RTTI: gfl::grp::g3d::EdgeMapPostRenderCallbackSlot; base N2nw2ut5Slot3IvPNS_3gfx5ModelENS2_3res7ResMeshEPNS2_13RenderContextENS_2os10IAllocatorEEE at +0x0; base gfl::grp::g3d::H3dMeshListener at +0x8
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
+//   base ...::H3dMeshListener at +0x8
 // secondary vptr at +0x8 (vtable code.bin:005DDB74, 3 slots)
 class Unk_main_vtable_005DDD4C {
 public:

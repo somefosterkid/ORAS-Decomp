@@ -6,7 +6,7 @@
 
 
 // module DllLiveCup; vtable of 2 slots
-// RTTI: netapp::live_cup::MainSystem
+// RTTI: ...::MainSystem
 class Unk_DllLiveCup_vtable_0000BB08 {
 public:
     virtual void vf0();  // slot 0

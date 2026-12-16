@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 12 slots
-// RTTI: nn::nex::SessionClock::JobSendPulse; base nn::nex::Job at +0x0
+// RTTI: ...::JobSendPulse
+//   base nn::nex::Job at +0x0
 class Unk_main_vtable_005D588C {
 public:
     virtual void vf0();  // slot 0

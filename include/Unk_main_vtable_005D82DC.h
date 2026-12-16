@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStorePasswordInfo; base nn::nex::_DDL_DataStorePasswordInfo at +0x0 (Unk_main_vtable_005D9A3C)
+// RTTI: ...::DataStorePasswordInfo
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D9A3C)
 class Unk_main_vtable_005D82DC : public Unk_main_vtable_005D9A3C {
 public:
     Unk_main_vtable_005D82DC();  // ctor code.bin:00272194 code.bin:00284B58

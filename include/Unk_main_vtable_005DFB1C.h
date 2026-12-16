@@ -10,7 +10,8 @@ struct Unk_main_vtable_005DFB1C_Poly {
 };
 
 // module code.bin; vtable of 7 slots
-// RTTI: gflnet::NetWirelessCycleThread; base gflnet::base::NetThread at +0x0
+// RTTI: ...::NetWirelessCycleThread
+//   base gflnet::base::NetThread at +0x0
 class Unk_main_vtable_005DFB1C {
 public:
     virtual void vf0();  // slot 0

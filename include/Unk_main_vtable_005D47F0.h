@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: extsavedata::HologramMailData
+// RTTI: ...::HologramMailData
 class Unk_main_vtable_005D47F0 {
 public:
     virtual void vf0();  // slot 0

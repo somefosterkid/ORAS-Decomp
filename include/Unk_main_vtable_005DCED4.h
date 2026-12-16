@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 8 slots
-// RTTI: app::pss::pss_profile::PssProfileEnqueteCategory; base app::pss::pss_profile::PssProfileCategory at +0x0 (Unk_main_vtable_005DCE84)
+// RTTI: (long name, see classgraph.json)
+//   base ...::PssProfileCategory at +0x0 (Unk_main_vtable_005DCE84)
 class Unk_main_vtable_005DCED4 : public Unk_main_vtable_005DCE84 {
 public:
     virtual void vf0();  // slot 0

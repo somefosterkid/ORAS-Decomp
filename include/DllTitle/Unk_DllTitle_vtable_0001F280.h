@@ -11,7 +11,8 @@ struct Unk_DllTitle_vtable_0001F280_Poly {
 };
 
 // module DllTitle; vtable of 8 slots
-// RTTI: movie::MobiclipScene; base N5movie11IChildSceneINS_13MovieProcBaseEEE at +0x0
+// RTTI: movie::MobiclipScene
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllTitle_vtable_0001F280 {
 public:
     virtual void vf0();  // slot 0

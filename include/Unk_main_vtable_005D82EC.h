@@ -35,7 +35,8 @@ struct Unk_main_vtable_005D82EC_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStoreSearchResult; base nn::nex::_DDL_DataStoreSearchResult at +0x0 (Unk_main_vtable_005D9A4C)
+// RTTI: ...::DataStoreSearchResult
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D9A4C)
 class Unk_main_vtable_005D82EC : public Unk_main_vtable_005D9A4C {
 public:
     Unk_main_vtable_005D82EC();  // ctor code.bin:002721B8 code.bin:00423A04

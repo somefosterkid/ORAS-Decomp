@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::pia::local::UdsMessage; base nn::pia::common::RootObject at +0x0
+// RTTI: ...::UdsMessage
+//   base ...::RootObject at +0x0
 class Unk_main_vtable_005DAE24 {
 public:
     Unk_main_vtable_005DAE24();  // ctor code.bin:002BAF7C

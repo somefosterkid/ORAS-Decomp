@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: savedata::SaveLoadControlThread; base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
+// RTTI: ...::SaveLoadControlThread
+//   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
 class Unk_main_vtable_005E0AD4 {
 public:
     virtual void vf0();  // slot 0

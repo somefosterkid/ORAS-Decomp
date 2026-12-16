@@ -14,7 +14,8 @@ struct Unk_main_vtable_005DB604_Poly {
 };
 
 // module code.bin; vtable of 11 slots
-// RTTI: nw::gfx::ParticleModel; base nw::gfx::Model at +0x0 (Unk_main_vtable_005DBC74)
+// RTTI: nw::gfx::ParticleModel
+//   base nw::gfx::Model at +0x0 (Unk_main_vtable_005DBC74)
 class Unk_main_vtable_005DB604 : public Unk_main_vtable_005DBC74 {
 public:
     virtual void vf0();  // slot 0

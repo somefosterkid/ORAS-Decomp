@@ -6,7 +6,7 @@
 
 
 // module DllGts; vtable of 2 slots
-// RTTI: netapp::gts::player_icon::CharacterPaneManager
+// RTTI: ...::CharacterPaneManager
 class Unk_DllGts_vtable_00020358 {
 public:
     virtual void vf0();  // slot 0

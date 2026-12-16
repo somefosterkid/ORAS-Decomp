@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 13 slots
-// RTTI: nn::nex::JobBackEndServicesTerminate; base nn::nex::StepSequenceJob at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::StepSequenceJob at +0x0
 class Unk_main_vtable_005D9B84 {
 public:
     virtual void vf0();  // slot 0

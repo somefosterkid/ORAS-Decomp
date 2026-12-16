@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 22 slots
-// RTTI: nn::nex::RatingProtocolClient; base nn::nex::ClientProtocol at +0x0 (Unk_main_vtable_005D5F88)
+// RTTI: ...::RatingProtocolClient
+//   base nn::nex::ClientProtocol at +0x0 (Unk_main_vtable_005D5F88)
 class Unk_main_vtable_005D8138 : public Unk_main_vtable_005D5F88 {
 public:
     virtual ~Unk_main_vtable_005D8138();  // slots 0,1

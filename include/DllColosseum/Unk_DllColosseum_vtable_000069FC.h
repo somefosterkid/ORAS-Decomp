@@ -19,7 +19,8 @@ struct Unk_DllColosseum_vtable_000069FC_Poly {
 
 // module DllColosseum; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: app::colosseum::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: app::colosseum::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllColosseum_vtable_000069FC {
 public:
     Unk_DllColosseum_vtable_000069FC();  // ctor DllColosseum:00005264

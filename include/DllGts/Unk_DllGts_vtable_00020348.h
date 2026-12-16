@@ -6,7 +6,7 @@
 
 
 // module DllGts; vtable of 2 slots
-// RTTI: netapp::gts::player_icon::CharacterPane
+// RTTI: ...::CharacterPane
 class Unk_DllGts_vtable_00020348 {
 public:
     Unk_DllGts_vtable_00020348();  // ctor DllGts:000029E8

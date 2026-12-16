@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 10 slots
-// RTTI: nn::nex::AddToStoreOperation; base nn::nex::DOOperation at +0x0 (Unk_main_vtable_005D4FDC)
+// RTTI: ...::AddToStoreOperation
+//   base nn::nex::DOOperation at +0x0 (Unk_main_vtable_005D4FDC)
 class Unk_main_vtable_005D73F0 : public Unk_main_vtable_005DAD0C {
 public:
     Unk_main_vtable_005D73F0();  // ctor code.bin:00243880 code.bin:00246DC0

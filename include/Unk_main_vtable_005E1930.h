@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: xy_system::dress_up::DressUpManager; base N3gfl4base9SingletonIN9xy_system8dress_up14DressUpManagerEEE at +0x0
+// RTTI: ...::DressUpManager
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005E1930 {
 public:
     Unk_main_vtable_005E1930(u32 a1);  // ctor code.bin:0049E680

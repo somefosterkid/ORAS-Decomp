@@ -7,7 +7,8 @@
 
 // module DllFieldEventSecretBaseOthersBasePc; vtable of 6 slots
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: field::EventSecretBaseOtherPc; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+// RTTI: ...::EventSecretBaseOtherPc
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C {
 public:
     Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C();  // ctor DllFieldEventSecretBaseOthersBasePc:00001D9C

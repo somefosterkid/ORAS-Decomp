@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: N2nn3nex20PseudoGlobalVariableINS0_22MatchOperationTriggersEEE; base nn::nex::PseudoGlobalVariableRoot at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D7BF0 : public Unk_main_vtable_005D8AFC {
 public:
     virtual ~Unk_main_vtable_005D7BF0();  // slots 0,1

@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::http::detail::LibManager
+// RTTI: ...::LibManager
 class Unk_main_vtable_005DB254 {
 public:
     virtual void vf0();  // slot 0

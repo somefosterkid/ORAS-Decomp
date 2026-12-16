@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStoreFileServerObjectInfo; base nn::nex::_DDL_DataStoreFileServerObjectInfo at +0x0 (Unk_main_vtable_005DA3EC)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DA3EC)
 class Unk_main_vtable_005D9DD0 : public Unk_main_vtable_005D9410 {
 public:
     virtual ~Unk_main_vtable_005D9DD0();  // slots 0,1

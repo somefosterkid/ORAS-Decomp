@@ -7,7 +7,8 @@
 
 
 // module DllFieldEventEntranceIn; vtable of 8 slots
-// RTTI: field::EventEntranceInPerformanceSecretBase; base field::EventEntranceInPerformanceBase at +0x0 (Unk_DllFieldEventEntranceIn_vtable_00002818)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllFieldEventEntranceIn_vtable_00002818)
 class Unk_DllFieldEventEntranceIn_vtable_00002908 : public Unk_DllFieldEventEntranceIn_vtable_00002818 {
 public:
     virtual void vf0();  // slot 0

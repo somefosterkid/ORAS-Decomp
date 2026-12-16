@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 19 slots
-// RTTI: nn::nex::_DOC_HostMigrationNotifier; base N2nn3nex15DOClassTemplateINS0_25_DO_HostMigrationNotifierENS0_11_DOC_RootDOEEE at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D9A5C {
 public:
     virtual void vf0();  // slot 0

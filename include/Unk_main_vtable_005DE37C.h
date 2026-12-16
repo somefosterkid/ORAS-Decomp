@@ -11,7 +11,8 @@ struct Unk_main_vtable_005DE37C_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: gfl::snd::SoundSystem; base N3gfl4base9SingletonINS_3snd11SoundSystemEEE at +0x0
+// RTTI: gfl::snd::SoundSystem
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DE37C {
 public:
     virtual void vf0();  // slot 0

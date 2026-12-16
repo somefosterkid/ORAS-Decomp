@@ -11,7 +11,8 @@ struct Unk_DllCommWaitVtable_00001130_Poly {
 };
 
 // module DllCommWait; vtable of 9 slots
-// RTTI: netapp::comm_wait::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: netapp::comm_wait::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllCommWaitVtable_00001130 {
 public:
     Unk_DllCommWaitVtable_00001130();  // ctor DllCommWait:0000085C

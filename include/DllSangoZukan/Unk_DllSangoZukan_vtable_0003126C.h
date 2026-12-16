@@ -6,7 +6,7 @@
 
 
 // module DllSangoZukan; vtable of 5 slots
-// RTTI: zk_util::GrpSetFuncTrifleBase
+// RTTI: ...::GrpSetFuncTrifleBase
 class Unk_DllSangoZukan_vtable_0003126C {
 public:
     virtual void vf0();  // slot 0

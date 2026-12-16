@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 8 slots
-// RTTI: field::EventMapChangeTeleport; base field::EventMapChangeDefault at +0x0 (Unk_main_vtable_005DF38C)
+// RTTI: ...::EventMapChangeTeleport
+//   base ...::EventMapChangeDefault at +0x0 (Unk_main_vtable_005DF38C)
 class Unk_main_vtable_005DF3F4 : public Unk_main_vtable_005DF38C {
 public:
     virtual void vf0();  // slot 0

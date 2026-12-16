@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 19 slots
-// RTTI: nn::nex::_DO_PromotionReferee; base nn::nex::RootDO at +0x0
+// RTTI: ...::_DO_PromotionReferee
+//   base nn::nex::RootDO at +0x0
 class Unk_main_vtable_005D81F4 {
 public:
     Unk_main_vtable_005D81F4();  // ctor code.bin:0027A540

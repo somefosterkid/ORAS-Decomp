@@ -6,7 +6,8 @@
 
 
 // module DllSequence; vtable of 13 slots
-// RTTI: xy_system::sequence::CommandCreatePokeModel; base xy_system::sequence::ICommand at +0x0
+// RTTI: ...::CommandCreatePokeModel
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00018638 {
 public:
     virtual void vf0();  // slot 0

@@ -11,7 +11,8 @@ struct Unk_main_vtable_005DAA00_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::Network; base nn::nex::RefCountedObject at +0x0 (Unk_main_vtable_005D6B90)
+// RTTI: nn::nex::Network
+//   base ...::RefCountedObject at +0x0 (Unk_main_vtable_005D6B90)
 class Unk_main_vtable_005DAA00 {
 public:
     virtual ~Unk_main_vtable_005DAA00();  // slots 0,1

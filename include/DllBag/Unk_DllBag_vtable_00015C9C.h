@@ -16,7 +16,8 @@ struct Unk_DllBag_vtable_00015C9C_Poly {
 
 // module DllBag; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: app::bag::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: app::bag::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllBag_vtable_00015C9C {
 public:
     Unk_DllBag_vtable_00015C9C();  // ctor DllBag:000141A0

@@ -13,7 +13,8 @@ struct Unk_main_vtable_005DBD6C_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: nw::gfx::AnimGroup; base nw::gfx::GfxObject at +0x0
+// RTTI: nw::gfx::AnimGroup
+//   base nw::gfx::GfxObject at +0x0
 class Unk_main_vtable_005DBD6C {
 public:
     virtual void vf0();  // slot 0

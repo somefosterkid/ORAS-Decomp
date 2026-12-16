@@ -7,7 +7,8 @@
 
 
 // module DllField; vtable of 2 slots
-// RTTI: nn::nex::DataStorePermission; base nn::nex::_DDL_DataStorePermission at +0x0 (Unk_DllField_vtable_00106A5C)
+// RTTI: ...::DataStorePermission
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_00106A5C)
 class Unk_DllField_vtable_00106A24 : public Unk_DllField_vtable_00106A5C {
 public:
     virtual ~Unk_DllField_vtable_00106A24();  // slots 0,1

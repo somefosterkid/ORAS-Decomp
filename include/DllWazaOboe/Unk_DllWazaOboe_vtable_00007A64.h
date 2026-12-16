@@ -13,7 +13,9 @@ struct Unk_DllWazaOboe_vtable_00007A64_Poly {
 };
 
 // module DllWazaOboe; vtable of 15 slots
-// RTTI: app::wazaoboe::Touchbar; base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80); base app::ui::UITouchBarListener at +0x84
+// RTTI: app::wazaoboe::Touchbar
+//   base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80)
+//   base ...::UITouchBarListener at +0x84
 // secondary vptr at +0x74 (vtable DllWazaOboe:00007AA8, 7 slots)
 // secondary vptr at +0x84 (vtable DllWazaOboe:00007ACC, 3 slots)
 class Unk_DllWazaOboe_vtable_00007A64 {

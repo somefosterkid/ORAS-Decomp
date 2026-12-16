@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
-// RTTI: N2nw3gfx26PriorDepthRenderKeyFactoryIyNS0_18BasicRenderElementIyE26ReverseDepth24bitQuantizerEEE; base N2nw3gfx21BasicRenderKeyFactoryIyEE at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DBB2C {
 public:
     virtual void vf0();  // slot 0

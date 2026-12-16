@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: field::EventRentalBattleCall; base field::EventBattleCall at +0x0 (Unk_main_vtable_005DEF8C)
+// RTTI: ...::EventRentalBattleCall
+//   base field::EventBattleCall at +0x0 (Unk_main_vtable_005DEF8C)
 class Unk_main_vtable_005DF3B4 : public Unk_main_vtable_005DEF8C {
 public:
     virtual void vf0();  // slot 0

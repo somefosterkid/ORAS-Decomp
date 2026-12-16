@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 19 slots
-// RTTI: nn::nex::HostMigrationNotifier; base nn::nex::_DO_HostMigrationNotifier at +0x0 (Unk_main_vtable_005D965C)
+// RTTI: ...::HostMigrationNotifier
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D965C)
 class Unk_main_vtable_005D8330 {
 public:
     Unk_main_vtable_005D8330();  // ctor code.bin:00292EF4

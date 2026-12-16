@@ -6,7 +6,8 @@
 
 
 // module DllPorocCase; vtable of 2 slots
-// RTTI: app::poroc_case::blender::InnerProc; base app::poroc_case::blender::View_Lower::Callback at +0x0
+// RTTI: ...::InnerProc
+//   base ...::Callback at +0x0
 class Unk_DllPorocCase_vtable_00010C64 {
 public:
     virtual void vf0();  // slot 0

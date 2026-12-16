@@ -18,7 +18,8 @@ struct Unk_DllKawaigari_vtable_000E20EC_Poly {
 
 // module DllKawaigari; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: kawaigari::MainProc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: kawaigari::MainProc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllKawaigari_vtable_000E20EC : public Unk_DllKawaigari_vtable_000E1EB8 {
 public:
     Unk_DllKawaigari_vtable_000E20EC();  // ctor DllKawaigari:0003FBF4

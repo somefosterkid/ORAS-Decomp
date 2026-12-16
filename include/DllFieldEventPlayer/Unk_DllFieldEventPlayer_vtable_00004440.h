@@ -14,7 +14,8 @@ struct Unk_DllFieldEventPlayer_vtable_00004440_Poly {
 
 // module DllFieldEventPlayer; vtable of 6 slots
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: field::EventPlayerStealthyStepsOff; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+// RTTI: (long name, see classgraph.json)
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventPlayer_vtable_00004440 {
 public:
     Unk_DllFieldEventPlayer_vtable_00004440();  // ctor DllFieldEventPlayer:00003814

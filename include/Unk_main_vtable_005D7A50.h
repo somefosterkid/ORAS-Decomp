@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 13 slots
-// RTTI: nn::nex::JobListenOnWellKnown; base nn::nex::Job at +0x0
+// RTTI: ...::JobListenOnWellKnown
+//   base nn::nex::Job at +0x0
 class Unk_main_vtable_005D7A50 {
 public:
     virtual void vf0();  // slot 0

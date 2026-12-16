@@ -13,7 +13,9 @@ struct Unk_DllWazaOboe_vtable_000079AC_Poly {
 };
 
 // module DllWazaOboe; vtable of 8 slots
-// RTTI: app::wazaoboe::PokemonDrawer; base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0); base app::tool::BoxPokeModelListener at +0x1c
+// RTTI: ...::PokemonDrawer
+//   base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0)
+//   base ...::BoxPokeModelListener at +0x1c
 // secondary vptr at +0x1c (vtable DllWazaOboe:000079D4, 5 slots)
 class Unk_DllWazaOboe_vtable_000079AC : public Unk_DllWazaOboe_vtable_000079F0 {
 public:

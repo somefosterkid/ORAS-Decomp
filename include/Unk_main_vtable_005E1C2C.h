@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: xy_system::dress_up::DressUpDataCacheManager; base N3gfl4base9SingletonIN9xy_system8dress_up23DressUpDataCacheManagerEEE at +0x0
+// RTTI: ...::DressUpDataCacheManager
+//   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005E1C2C {
 public:
     virtual void vf0();  // slot 0

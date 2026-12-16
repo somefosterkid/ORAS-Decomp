@@ -7,7 +7,9 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: N2nn3fnd15ExpHeapTemplateINS_2os10LockPolicy6NoLockEEE; base nn::fnd::ExpHeapBase at +0x0 (Unk_main_vtable_005D4C80); base nn::os::LockPolicy::NoLock::LockObject at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base nn::fnd::ExpHeapBase at +0x0 (Unk_main_vtable_005D4C80)
+//   base ...::LockObject at +0x0
 class Unk_main_vtable_005D4CC8 : public Unk_main_vtable_005D4C80 {
 public:
     Unk_main_vtable_005D4CC8();  // ctor code.bin:004FF468

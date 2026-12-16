@@ -6,7 +6,8 @@
 
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandPlayAttackAnimePoke; base xy_system::sequence::ICommand at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00018EC4 {
 public:
     virtual void vf0();  // slot 0

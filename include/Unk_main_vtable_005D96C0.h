@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStoreChangeMetaParamV1; base nn::nex::_DDL_DataStoreChangeMetaParamV1 at +0x0 (Unk_main_vtable_005DA21C)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DA21C)
 class Unk_main_vtable_005D96C0 : public Unk_main_vtable_005DA21C {
 public:
     virtual void vf0();  // slot 0

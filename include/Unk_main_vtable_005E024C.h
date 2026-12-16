@@ -12,7 +12,10 @@ struct Unk_main_vtable_005E024C_Poly {
 };
 
 // module code.bin; vtable of 7 slots
-// RTTI: netapp::battle_match::NetSystem; base xynet::XyNetInterface at +0x0; base gflnet::nex::NexUtilityListener at +0x4; base gflnet::err::ErrSessionLeftListener at +0x8
+// RTTI: ...::NetSystem
+//   base xynet::XyNetInterface at +0x0
+//   base ...::NexUtilityListener at +0x4
+//   base ...::ErrSessionLeftListener at +0x8
 // secondary vptr at +0x4 (vtable code.bin:005E0080, 1 slots)
 // secondary vptr at +0x8 (vtable code.bin:005E008C, 1 slots)
 class Unk_main_vtable_005E024C {

@@ -15,7 +15,8 @@ struct Unk_DllGts_vtable_000209A4_Poly {
 };
 
 // module DllGts; vtable of 6 slots
-// RTTI: netapp::gts::GtsPokemonValidation; base netapp::validation::PokemonValidationListener at +0x0
+// RTTI: ...::GtsPokemonValidation
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllGts_vtable_000209A4 {
 public:
     Unk_DllGts_vtable_000209A4();  // ctor DllGts:0000623C

@@ -11,7 +11,8 @@ struct Unk_main_vtable_005DBC38_Poly {
 };
 
 // module code.bin; vtable of 13 slots
-// RTTI: nw::gfx::Light; base nw::gfx::TransformNode at +0x0 (Unk_main_vtable_005DB6A0)
+// RTTI: nw::gfx::Light
+//   base nw::gfx::TransformNode at +0x0 (Unk_main_vtable_005DB6A0)
 class Unk_main_vtable_005DBC38 : public Unk_main_vtable_005DB6A0 {
 public:
     virtual void vf0();  // slot 0

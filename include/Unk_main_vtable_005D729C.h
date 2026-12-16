@@ -32,7 +32,8 @@ struct Unk_main_vtable_005D729C_Poly {
 };
 
 // module code.bin; vtable of 7 slots
-// RTTI: nn::nex::NATTraversalClient; base nn::nex::ServiceClient at +0x0
+// RTTI: ...::NATTraversalClient
+//   base nn::nex::ServiceClient at +0x0
 class Unk_main_vtable_005D729C {
 public:
     virtual void vf0();  // slot 0

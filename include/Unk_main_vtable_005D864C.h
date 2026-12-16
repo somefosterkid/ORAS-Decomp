@@ -11,7 +11,8 @@ struct Unk_main_vtable_005D864C_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::PacketBufferPacketOut; base nn::nex::PacketOut at +0x0
+// RTTI: ...::PacketBufferPacketOut
+//   base nn::nex::PacketOut at +0x0
 class Unk_main_vtable_005D864C {
 public:
     virtual void vf0();  // slot 0

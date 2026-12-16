@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 7 slots
-// RTTI: field::mmodel::MoveCodeRouteTwoPoint; base field::mmodel::MoveCodeBase at +0x0
+// RTTI: ...::MoveCodeRouteTwoPoint
+//   base ...::MoveCodeBase at +0x0
 class Unk_DllField_vtable_001097A8 {
 public:
     virtual void vf0();  // slot 0

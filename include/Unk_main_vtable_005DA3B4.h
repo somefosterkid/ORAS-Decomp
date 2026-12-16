@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 12 slots
-// RTTI: nn::nex::JobCheckVirtualNetworkDisconnected; base nn::nex::Job at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::Job at +0x0
 class Unk_main_vtable_005DA3B4 {
 public:
     virtual void vf0();  // slot 0

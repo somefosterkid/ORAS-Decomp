@@ -11,7 +11,7 @@ struct Unk_main_vtable_005E046C_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// RTTI: netapp::pss::PssInformationMessage
+// RTTI: ...::PssInformationMessage
 class Unk_main_vtable_005E046C {
 public:
     virtual void vf0();  // slot 0

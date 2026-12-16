@@ -17,7 +17,8 @@ struct Unk_DllPhotoSaverSecretBase_vtable_000033DC_Poly {
 };
 
 // module DllPhotoSaverSecretBase; vtable of 13 slots
-// RTTI: app::PhotoSaverProc_SecretBase; base app::PhotoSaverProc at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base app::PhotoSaverProc at +0x0
 // secondary vptr at +0x20 (vtable DllPhotoSaverSecretBase:00003418, 3 slots)
 class Unk_DllPhotoSaverSecretBase_vtable_000033DC : public Unk_DllPhotoSaverSecretBase_vtable_000034E8 {
 public:

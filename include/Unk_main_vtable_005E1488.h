@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: xy_system::skybox::FloatCloud
+// RTTI: ...::FloatCloud
 class Unk_main_vtable_005E1488 {
 public:
     Unk_main_vtable_005E1488();  // ctor code.bin:0048CCC4

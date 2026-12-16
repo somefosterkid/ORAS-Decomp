@@ -23,7 +23,8 @@ struct Unk_main_vtable_005DF0C4_Poly {
 };
 
 // module code.bin; vtable of 6 slots
-// RTTI: field::EventContestCall; base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+// RTTI: field::EventContestCall
+//   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF0C4 {
 public:
     virtual void vf0();  // slot 0

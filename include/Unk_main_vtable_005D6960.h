@@ -14,7 +14,8 @@ struct Unk_main_vtable_005D6960_Poly {
 
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005D50E0 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: nn::nex::IORequestContext; base nn::nex::RootObject at +0x0
+// RTTI: ...::IORequestContext
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6960 {
 public:
     Unk_main_vtable_005D6960(Unk_main_vtable_005D50E0 *a1, Unk_main_vtable_005D66D0 *a2);  // ctor code.bin:00220C2C

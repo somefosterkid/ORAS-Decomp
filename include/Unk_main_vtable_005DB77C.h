@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: nw::gfx::OffScreenBuffer; base nw::gfx::IRenderTarget at +0x0
+// RTTI: ...::OffScreenBuffer
+//   base nw::gfx::IRenderTarget at +0x0
 class Unk_main_vtable_005DB77C {
 public:
     virtual void vf0();  // slot 0

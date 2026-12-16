@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 11 slots
-// RTTI: savedata::SaveData; base savedata::ISaveDataTotal at +0x0
+// RTTI: savedata::SaveData
+//   base ...::ISaveDataTotal at +0x0
 class Unk_main_vtable_005E0D14 : public Unk_main_vtable_005E0DE8 {
 public:
     virtual ~Unk_main_vtable_005E0D14();  // slots 0,1

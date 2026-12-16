@@ -14,7 +14,8 @@ struct Unk_main_vtable_005DDF5C_Poly {
 
 // module code.bin; vtable of 22 slots
 // base object Unk_main_vtable_005DE1FC at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: gfl::grp::g3d::Camera; base gfl::grp::g3d::SceneNode at +0x0 (Unk_main_vtable_005DE1FC)
+// RTTI: gfl::grp::g3d::Camera
+//   base ...::SceneNode at +0x0 (Unk_main_vtable_005DE1FC)
 class Unk_main_vtable_005DDF5C {
 public:
     Unk_main_vtable_005DDF5C();  // ctor code.bin:003947B8

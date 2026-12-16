@@ -11,7 +11,8 @@ struct Unk_DllStatus_vtable_000112CC_Poly {
 };
 
 // module DllStatus; vtable of 2 slots
-// RTTI: app::status::ContestWazaListLayout; base app::util::G2dLayoutContainer at +0x0 (Unk_main_vtable_005DD480)
+// RTTI: ...::ContestWazaListLayout
+//   base ...::G2dLayoutContainer at +0x0 (Unk_main_vtable_005DD480)
 class Unk_DllStatus_vtable_000112CC {
 public:
     virtual ~Unk_DllStatus_vtable_000112CC();  // slots 0,1

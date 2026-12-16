@@ -7,7 +7,8 @@
 
 
 // module DllSkyTrip; vtable of 6 slots
-// RTTI: app::skyTrip::BMLegendPoint; base app::skyTrip::BuildModel at +0x0 (Unk_DllSkyTrip_vtable_0000DF10)
+// RTTI: ...::BMLegendPoint
+//   base ...::BuildModel at +0x0 (Unk_DllSkyTrip_vtable_0000DF10)
 class Unk_DllSkyTrip_vtable_0000DF30 : public Unk_DllSkyTrip_vtable_0000DF10 {
 public:
     virtual ~Unk_DllSkyTrip_vtable_0000DF30();  // slots 0,1

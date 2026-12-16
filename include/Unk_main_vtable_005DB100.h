@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::uds::CTR::ScanResultReaderInternal; base nn::nwm::ScanResultReaderBase at +0x0 (Unk_main_vtable_005DADCC)
+// RTTI: (long name, see classgraph.json)
+//   base ...::ScanResultReaderBase at +0x0 (Unk_main_vtable_005DADCC)
 class Unk_main_vtable_005DB100 : public Unk_main_vtable_005DADCC {
 public:
     Unk_main_vtable_005DB100();  // ctor code.bin:004B2294

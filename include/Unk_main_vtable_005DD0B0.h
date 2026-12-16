@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: app::tool::ScrollValue; base app::tool::Interpolation at +0x0 (Unk_main_vtable_005DD1FC)
+// RTTI: app::tool::ScrollValue
+//   base ...::Interpolation at +0x0 (Unk_main_vtable_005DD1FC)
 class Unk_main_vtable_005DD0B0 : public Unk_main_vtable_005DD1FC {
 public:
     virtual void vf0();  // slot 0

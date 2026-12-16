@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 19 slots
-// RTTI: nn::nex::PromotionReferee; base nn::nex::_DO_PromotionReferee at +0x0 (Unk_main_vtable_005D81F4)
+// RTTI: ...::PromotionReferee
+//   base ...::_DO_PromotionReferee at +0x0 (Unk_main_vtable_005D81F4)
 class Unk_main_vtable_005D6B1C : public Unk_main_vtable_005D81F4 {
 public:
     virtual void vf0();  // slot 0

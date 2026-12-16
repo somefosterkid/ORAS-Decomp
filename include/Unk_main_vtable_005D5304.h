@@ -19,7 +19,8 @@ struct Unk_main_vtable_005D5304_Poly {
 };
 
 // module code.bin; vtable of 5 slots
-// RTTI: nn::nex::RelayStream; base nn::nex::Stream at +0x0
+// RTTI: nn::nex::RelayStream
+//   base nn::nex::Stream at +0x0
 class Unk_main_vtable_005D5304 {
 public:
     virtual void vf0();  // slot 0

@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::pia::local::UdsPrepareMigrationMessage; base nn::pia::local::UdsUpdateMigrationInfoMessage at +0x0 (Unk_main_vtable_005DAFBC)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DAFBC)
 class Unk_main_vtable_005DAFAC : public Unk_main_vtable_005DAFBC {
 public:
     virtual void vf0();  // slot 0

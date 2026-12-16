@@ -3,16 +3,18 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D82FC_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D65D8.h"
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DuplicationSpaceTable; base nn::nex::PseudoSingleton at +0x0 (Unk_main_vtable_005D65D8)
-class Unk_main_vtable_005D82FC : public Unk_main_vtable_005D65D8 {
+// RTTI: ...::DuplicationSpaceTable
+//   base ...::PseudoSingleton at +0x0 (Unk_main_vtable_005D65D8)
+class Unk_main_vtable_005D82FC {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u8 unk_11[0x3];
+    u32 m_4;  // +0x4, 1 fn
+    u8 unk_8[0x8];
+    void * m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
 };
 

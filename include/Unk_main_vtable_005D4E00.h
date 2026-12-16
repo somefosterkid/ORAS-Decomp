@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::LocalClock; base nn::nex::RootObject at +0x0
+// RTTI: nn::nex::LocalClock
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D4E00 {
 public:
     Unk_main_vtable_005D4E00();  // ctor code.bin:00203910 code.bin:00250620 code.bin:002A23F0 code.bin:002A2460 code.bin:002A2490

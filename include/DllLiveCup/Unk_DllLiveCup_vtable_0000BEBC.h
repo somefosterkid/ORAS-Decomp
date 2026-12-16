@@ -13,7 +13,9 @@ struct Unk_DllLiveCup_vtable_0000BEBC_Poly {
 };
 
 // module DllLiveCup; vtable of 9 slots
-// RTTI: netapp::live_cup::proc::ProcRockCheck; base netapp::live_cup::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C); base netapp::live_cup::LiveCupUIListener at +0x4c
+// RTTI: ...::ProcRockCheck
+//   base ...::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
+//   base ...::LiveCupUIListener at +0x4c
 // secondary vptr at +0x4c (vtable DllLiveCup:0000BEE8, 4 slots)
 class Unk_DllLiveCup_vtable_0000BEBC : public Unk_DllLiveCup_vtable_0000C13C {
 public:

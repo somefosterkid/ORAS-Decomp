@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 6 slots
-// RTTI: nn::uds::CTR::NetworkDescriptionReaderInternal; base nn::nwm::BeaconDescriptionReader at +0x0 (Unk_main_vtable_005DADEC)
+// RTTI: (long name, see classgraph.json)
+//   base ...::BeaconDescriptionReader at +0x0 (Unk_main_vtable_005DADEC)
 class Unk_main_vtable_005DB110 : public Unk_main_vtable_005DADEC {
 public:
     Unk_main_vtable_005DB110();  // ctor code.bin:002C4488 code.bin:002C44D4 code.bin:004B23E0 code.bin:004B246C

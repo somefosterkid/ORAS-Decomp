@@ -20,7 +20,8 @@ struct Unk_DllVSDemo_vtable_000033E0_Poly {
 };
 
 // module DllVSDemo; vtable of 3 slots
-// RTTI: app::vs_demo::MainSystem; base app::vs_demo::VSDemoUIListener at +0x0
+// RTTI: ...::MainSystem
+//   base ...::VSDemoUIListener at +0x0
 class Unk_DllVSDemo_vtable_000033E0 {
 public:
     virtual void vf0();  // slot 0

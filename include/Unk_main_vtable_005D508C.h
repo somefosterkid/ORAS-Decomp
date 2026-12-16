@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 19 slots
-// RTTI: nn::nex::IDGenerator; base nn::nex::_DO_IDGenerator at +0x0
+// RTTI: nn::nex::IDGenerator
+//   base ...::_DO_IDGenerator at +0x0
 class Unk_main_vtable_005D508C {
 public:
     virtual void vf0();  // slot 0

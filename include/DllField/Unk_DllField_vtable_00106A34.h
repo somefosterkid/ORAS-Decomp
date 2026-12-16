@@ -7,7 +7,8 @@
 
 
 // module DllField; vtable of 2 slots
-// RTTI: nn::nex::DataStoreRatingInitParam; base nn::nex::_DDL_DataStoreRatingInitParam at +0x0 (Unk_DllField_vtable_00106A8C)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_00106A8C)
 class Unk_DllField_vtable_00106A34 : public Unk_DllField_vtable_00106A8C {
 public:
     virtual void vf0();  // slot 0

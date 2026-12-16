@@ -7,7 +7,8 @@
 
 
 // module DllSangoZukan; vtable of 7 slots
-// RTTI: app::sango_zukan::ZukanGrpSetFunc; base zk_util::GrpSetFuncBase at +0x0 (Unk_DllSangoZukan_vtable_00031248)
+// RTTI: ...::ZukanGrpSetFunc
+//   base zk_util::GrpSetFuncBase at +0x0 (Unk_DllSangoZukan_vtable_00031248)
 class Unk_DllSangoZukan_vtable_00030C90 : public Unk_DllSangoZukan_vtable_00031248 {
 public:
     virtual void vf0();  // slot 0

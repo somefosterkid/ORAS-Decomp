@@ -7,7 +7,8 @@
 
 
 // module DllBattleVideoPlayer; vtable of 2 slots
-// RTTI: nn::nex::DataStorePermission; base nn::nex::_DDL_DataStorePermission at +0x0 (Unk_DllBattleVideoPlayer_vtable_0000FDF8)
+// RTTI: ...::DataStorePermission
+//   base (long name, see classgraph.json) at +0x0 (Unk_DllBattleVideoPlayer_vtable_0000FDF8)
 class Unk_DllBattleVideoPlayer_vtable_0000FDA8 : public Unk_DllBattleVideoPlayer_vtable_0000FDF8 {
 public:
     virtual ~Unk_DllBattleVideoPlayer_vtable_0000FDA8();  // slots 0,1

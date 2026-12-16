@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 17 slots
-// RTTI: field::mmodel::FieldMoveModelEffectFootPrintCycleJump; base field::mmodel::FieldMoveModelEffectUnderFootBase at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0
 class Unk_DllField_vtable_0010A5D8 {
 public:
     virtual void vf0();  // slot 0

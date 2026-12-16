@@ -17,7 +17,10 @@ struct Unk_DllPokeListVtable_00012B34_Poly {
 };
 
 // module DllPokeList; vtable of 2 slots
-// RTTI: app::pokelist::Drawer; base app::pokelist::DrawerBase at +0x0 (Unk_DllPokeListVtable_00012954); base app::util::Controller at +0xc (Unk_main_vtable_005DD470); base app::util::LytUtil at +0x14
+// RTTI: app::pokelist::Drawer
+//   base ...::DrawerBase at +0x0 (Unk_DllPokeListVtable_00012954)
+//   base app::util::Controller at +0xc (Unk_main_vtable_005DD470)
+//   base app::util::LytUtil at +0x14
 // secondary vptr at +0xc (vtable DllPokeList:00012B44, 2 slots)
 class Unk_DllPokeListVtable_00012B34 : public Unk_DllPokeListVtable_00012954 {
 public:

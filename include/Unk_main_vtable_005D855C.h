@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 13 slots
-// RTTI: nn::nex::JobTicketManagerLogin; base nn::nex::StepSequenceJob at +0x0
+// RTTI: ...::JobTicketManagerLogin
+//   base ...::StepSequenceJob at +0x0
 class Unk_main_vtable_005D855C {
 public:
     virtual void vf0();  // slot 0

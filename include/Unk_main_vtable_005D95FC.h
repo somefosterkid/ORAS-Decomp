@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: N2nn3nex25SelectionIteratorTemplateINS0_16PromotionRefereeEEE; base nn::nex::IteratorOverDOs at +0x0 (Unk_main_vtable_005D6524)
+// RTTI: (long name, see classgraph.json)
+//   base ...::IteratorOverDOs at +0x0 (Unk_main_vtable_005D6524)
 class Unk_main_vtable_005D95FC {
 public:
     Unk_main_vtable_005D95FC();  // ctor code.bin:0024EAA8

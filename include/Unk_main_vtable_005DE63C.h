@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 28 slots
-// RTTI: gfl::heap::GflHeapBaseLower; base gfl::heap::CtrHeapBase at +0x0
+// RTTI: ...::GflHeapBaseLower
+//   base gfl::heap::CtrHeapBase at +0x0
 class Unk_main_vtable_005DE63C : public Unk_main_vtable_005DE59C {
 public:
     virtual ~Unk_main_vtable_005DE63C();  // slots 0,1

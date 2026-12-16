@@ -14,7 +14,8 @@ struct Unk_DllField_vtable_00106C0C_Poly {
 };
 
 // module DllField; vtable of 9 slots
-// RTTI: app::battle_house::SubWindowBattleHouseSelectProc; base field::SubWindowProc at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base field::SubWindowProc at +0x0
 class Unk_DllField_vtable_00106C0C : public Unk_DllField_vtable_00107190 {
 public:
     virtual ~Unk_DllField_vtable_00106C0C();  // slots 0,1

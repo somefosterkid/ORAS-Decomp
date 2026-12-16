@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 11 slots
-// RTTI: nn::crypto::CcmDecryptor; base nn::crypto::AuthenticatedDecryptor at +0x0
+// RTTI: ...::CcmDecryptor
+//   base ...::AuthenticatedDecryptor at +0x0
 class Unk_main_vtable_005DB2D4 {
 public:
     virtual void vf0();  // slot 0

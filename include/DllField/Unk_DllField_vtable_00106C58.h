@@ -12,7 +12,8 @@ struct Unk_DllField_vtable_00106C58_Poly {
 };
 
 // module DllField; vtable of 5 slots
-// RTTI: app::pss::pss_top_list::MainSystem; base netapp::pss::PssPersonalListener at +0x0
+// RTTI: ...::MainSystem
+//   base ...::PssPersonalListener at +0x0
 class Unk_DllField_vtable_00106C58 {
 public:
     virtual void vf0();  // slot 0

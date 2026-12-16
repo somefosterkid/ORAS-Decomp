@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 4 slots
-// RTTI: N2nn3fnd15ExpHeapTemplateINS_2os10LockPolicy6ObjectINS2_15CriticalSectionEEEE9AllocatorE; base nn::fnd::IAllocator at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base nn::fnd::IAllocator at +0x0
 class Unk_main_vtable_005D4CEC {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)

@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::boss::FgOnlyTask; base nn::boss::Task at +0x0
+// RTTI: nn::boss::FgOnlyTask
+//   base nn::boss::Task at +0x0
 class Unk_main_vtable_005DB130 {
 public:
     Unk_main_vtable_005DB130();  // ctor code.bin:002C66B8

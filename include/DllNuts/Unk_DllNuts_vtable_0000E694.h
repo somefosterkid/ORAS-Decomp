@@ -11,7 +11,8 @@ struct Unk_DllNuts_vtable_0000E694_Poly {
 };
 
 // module DllNuts; vtable of 2 slots
-// RTTI: app::nuts2::BackgroundFront; base app::util::LytUtil at +0x4
+// RTTI: ...::BackgroundFront
+//   base app::util::LytUtil at +0x4
 class Unk_DllNuts_vtable_0000E694 {
 public:
     virtual void vf0();  // slot 0

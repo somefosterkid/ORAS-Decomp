@@ -19,7 +19,8 @@ struct Unk_DllGts_vtable_000204C8_Poly {
 
 // module DllGts; vtable of 14 slots
 // base object Unk_main_vtable_005DD490 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: netapp::gts::InputMainSystem; base netapp::gts::GtsSubSystem at +0x0
+// RTTI: ...::InputMainSystem
+//   base ...::GtsSubSystem at +0x0
 class Unk_DllGts_vtable_000204C8 {
 public:
     Unk_DllGts_vtable_000204C8(u32 a1);  // ctor DllGts:00008BB4

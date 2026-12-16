@@ -13,7 +13,9 @@ struct Unk_DllStatus_vtable_000113F8_Poly {
 };
 
 // module DllStatus; vtable of 16 slots
-// RTTI: app::status::Touchbar; base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80); base app::ui::UITouchBarListener at +0x84
+// RTTI: app::status::Touchbar
+//   base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80)
+//   base ...::UITouchBarListener at +0x84
 // secondary vptr at +0x74 (vtable DllStatus:00011440, 7 slots)
 // secondary vptr at +0x84 (vtable DllStatus:00011464, 3 slots)
 class Unk_DllStatus_vtable_000113F8 {

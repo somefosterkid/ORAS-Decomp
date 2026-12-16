@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 3 slots
-// RTTI: nw::snd::internal::driver::WaveSoundLoader::DataLoadTask; base nw::snd::internal::Task at +0x0 (Unk_main_vtable_005DC62C)
+// RTTI: ...::DataLoadTask
+//   base nw::snd::internal::Task at +0x0 (Unk_main_vtable_005DC62C)
 class Unk_main_vtable_005DC690 : public Unk_main_vtable_005DC62C {
 public:
     virtual ~Unk_main_vtable_005DC690();  // slots 0,1

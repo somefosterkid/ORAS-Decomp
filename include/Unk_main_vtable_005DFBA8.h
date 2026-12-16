@@ -12,7 +12,10 @@ struct Unk_main_vtable_005DFBA8_Poly {
 };
 
 // module code.bin; vtable of 6 slots
-// RTTI: gflnet::err::ErrManager; base N3gfl4base9SingletonIN6gflnet3err10ErrManagerEEE at +0x0; base gflnet::nex::NexErrorListener at +0x0; base gflnet::wifi::WifiDisconnectListener at +0x4
+// RTTI: gflnet::err::ErrManager
+//   base (long name, see classgraph.json) at +0x0
+//   base ...::NexErrorListener at +0x0
+//   base ...::WifiDisconnectListener at +0x4
 // secondary vptr at +0x4 (vtable code.bin:005DF9D8, 1 slots)
 class Unk_main_vtable_005DFBA8 {
 public:

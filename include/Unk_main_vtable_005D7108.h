@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 8 slots
-// RTTI: nn::nex::AuthenticationInfo; base nn::nex::_DDL_AuthenticationInfo at +0x0 (Unk_main_vtable_005D9040)
+// RTTI: ...::AuthenticationInfo
+//   base ...::_DDL_AuthenticationInfo at +0x0 (Unk_main_vtable_005D9040)
 class Unk_main_vtable_005D7108 : public Unk_main_vtable_005D9040 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,8 @@
 
 
 // module DllField; vtable of 9 slots
-// RTTI: field::EventGymFightingMove; base field::EventForceMovingFloor at +0x0
+// RTTI: ...::EventGymFightingMove
+//   base ...::EventForceMovingFloor at +0x0
 class Unk_DllField_vtable_001076FC {
 public:
     virtual void vf0();  // slot 0

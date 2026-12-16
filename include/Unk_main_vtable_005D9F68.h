@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::_DDL_DataStorePersistenceInfo; base nn::nex::RootObject at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D9F68 {
 public:
     virtual void vf0();  // slot 0

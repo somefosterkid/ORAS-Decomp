@@ -14,7 +14,8 @@ struct Unk_main_vtable_005DC728_Poly {
 
 // module code.bin; vtable of 3 slots
 // base object Unk_main_vtable_005DC668 at +0x0 (its constructor is called on this before the vptr store)
-// RTTI: nw::snd::internal::driver::MmlSequenceTrack; base nw::snd::internal::driver::SequenceTrack at +0x0 (Unk_main_vtable_005DC668)
+// RTTI: ...::MmlSequenceTrack
+//   base ...::SequenceTrack at +0x0 (Unk_main_vtable_005DC668)
 class Unk_main_vtable_005DC728 {
 public:
     Unk_main_vtable_005DC728();  // ctor code.bin:003345CC

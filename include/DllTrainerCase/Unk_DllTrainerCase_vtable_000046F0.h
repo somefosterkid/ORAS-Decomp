@@ -13,7 +13,8 @@ struct Unk_DllTrainerCase_vtable_000046F0_Poly {
 };
 
 // module DllTrainerCase; vtable of 15 slots
-// RTTI: app::trainercase::Touchbar; base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80)
+// RTTI: ...::Touchbar
+//   base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80)
 // secondary vptr at +0x74 (vtable DllTrainerCase:00004734, 7 slots)
 class Unk_DllTrainerCase_vtable_000046F0 {
 public:

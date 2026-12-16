@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 5 slots
-// RTTI: nw::snd::internal::driver::MmlSequenceTrackAllocator; base nw::snd::internal::driver::SequenceTrackAllocator at +0x0
+// RTTI: (long name, see classgraph.json)
+//   base ...::SequenceTrackAllocator at +0x0
 class Unk_main_vtable_005DC800 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,7 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::uds::CTR::NetworkDescriptionReader
+// RTTI: (long name, see classgraph.json)
 class Unk_main_vtable_005DB0F0 {
 public:
     virtual void vf0();  // slot 0

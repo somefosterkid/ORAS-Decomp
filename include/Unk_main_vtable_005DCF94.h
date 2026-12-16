@@ -12,7 +12,8 @@ struct Unk_main_vtable_005DCF94_Poly {
 };
 
 // module code.bin; vtable of 9 slots
-// RTTI: app::pss::pss_profile::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: ...::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_main_vtable_005DCF94 : public Unk_main_vtable_005DE6F4 {
 public:
     virtual ~Unk_main_vtable_005DCF94();  // slots 0,1

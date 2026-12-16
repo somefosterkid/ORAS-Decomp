@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: N2nn3nex16CustomDataHolderINS0_18AuthenticationInfoEEE; base N2nn3nex15AnyObjectHolderINS0_4DataENS0_6StringEEE at +0x0 (Unk_main_vtable_005D6420)
+// RTTI: (long name, see classgraph.json)
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D6420)
 class Unk_main_vtable_005D6894 : public Unk_main_vtable_005D6420 {
 public:
     virtual void vf0();  // slot 0

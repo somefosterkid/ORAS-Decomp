@@ -8,7 +8,9 @@
 
 
 // module DllLiveCup; vtable of 9 slots
-// RTTI: netapp::live_cup::proc::ProcStandbyBattle; base netapp::live_cup::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C); base netapp::live_cup::LiveCupUIListener at +0x4c
+// RTTI: ...::ProcStandbyBattle
+//   base ...::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
+//   base ...::LiveCupUIListener at +0x4c
 // secondary vptr at +0x4c (vtable DllLiveCup:0000C028, 4 slots)
 class Unk_DllLiveCup_vtable_0000BFFC : public Unk_DllLiveCup_vtable_0000C13C {
 public:

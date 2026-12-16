@@ -11,7 +11,8 @@ struct Unk_main_vtable_005D5CF0_Poly {
 };
 
 // module code.bin; vtable of 35 slots
-// RTTI: nn::nex::PRUDPEndPoint; base nn::nex::EndPoint at +0x0
+// RTTI: nn::nex::PRUDPEndPoint
+//   base nn::nex::EndPoint at +0x0
 class Unk_main_vtable_005D5CF0 {
 public:
     virtual void vf0();  // slot 0

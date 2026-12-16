@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 7 slots
-// RTTI: nn::fnd::UnitHeapBase; base nn::fnd::HeapBase at +0x0
+// RTTI: nn::fnd::UnitHeapBase
+//   base nn::fnd::HeapBase at +0x0
 class Unk_main_vtable_005D4CA4 {
 public:
     Unk_main_vtable_005D4CA4();  // ctor code.bin:001438EC code.bin:001F58E8 code.bin:001F5970 code.bin:001F6A94 code.bin:001F6B1C code.bin:0052B5E4

@@ -12,7 +12,8 @@ struct Unk_main_vtable_005DA5C4_Poly {
 };
 
 // module code.bin; vtable of 5 slots
-// RTTI: nn::nex::Log; base nn::nex::RootObject at +0x0
+// RTTI: nn::nex::Log
+//   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DA5C4 {
 public:
     Unk_main_vtable_005DA5C4();  // ctor code.bin:00173130 code.bin:002AE29C code.bin:002AE318 code.bin:002AEF9C code.bin:002AF018

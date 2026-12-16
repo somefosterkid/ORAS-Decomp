@@ -6,7 +6,8 @@
 
 
 // module DllSequence; vtable of 12 slots
-// RTTI: xy_system::sequence::CommandStartPlayBGM; base xy_system::sequence::ICommand at +0x0
+// RTTI: ...::CommandStartPlayBGM
+//   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00018050 {
 public:
     virtual void vf0();  // slot 0

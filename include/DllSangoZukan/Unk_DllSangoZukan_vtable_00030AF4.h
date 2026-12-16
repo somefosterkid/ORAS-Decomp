@@ -11,7 +11,8 @@ struct Unk_DllSangoZukan_vtable_00030AF4_Poly {
 };
 
 // module DllSangoZukan; vtable of 17 slots
-// RTTI: app::sango_zukan::ZukanParade; base zk_util::WaitFlowBase at +0x0
+// RTTI: ...::ZukanParade
+//   base zk_util::WaitFlowBase at +0x0
 class Unk_DllSangoZukan_vtable_00030AF4 {
 public:
     Unk_DllSangoZukan_vtable_00030AF4();  // ctor DllSangoZukan:000115B0

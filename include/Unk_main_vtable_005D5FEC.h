@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 16 slots
-// RTTI: nn::nex::ComponentState; base nn::nex::SystemComponent at +0x0
+// RTTI: nn::nex::ComponentState
+//   base ...::SystemComponent at +0x0
 class Unk_main_vtable_005D5FEC {
 public:
     virtual void vf0();  // slot 0

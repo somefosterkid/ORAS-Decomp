@@ -6,7 +6,7 @@
 
 
 // module DllSangoStaffroll; vtable of 2 slots
-// RTTI: app::sango_staffroll::StaffrollName
+// RTTI: ...::StaffrollName
 class Unk_DllSangoStaffroll_vtable_00006650 {
 public:
     Unk_DllSangoStaffroll_vtable_00006650(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4);  // ctor DllSangoStaffroll:000051A8

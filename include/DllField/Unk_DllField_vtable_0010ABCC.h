@@ -6,7 +6,7 @@
 
 
 // module DllField; vtable of 2 slots
-// RTTI: field::subscreen::pss::subproc::PssSubProcMatchingLib
+// RTTI: ...::PssSubProcMatchingLib
 class Unk_DllField_vtable_0010ABCC {
 public:
     virtual void vf0();  // slot 0

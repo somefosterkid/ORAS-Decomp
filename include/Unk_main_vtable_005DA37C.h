@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 8 slots
-// RTTI: nn::nex::_DDL_ActivePlayerSubscriptionData; base nn::nex::SubscriptionData at +0x0 (Unk_main_vtable_005D6BE0)
+// RTTI: (long name, see classgraph.json)
+//   base ...::SubscriptionData at +0x0 (Unk_main_vtable_005D6BE0)
 class Unk_main_vtable_005DA37C : public Unk_main_vtable_005D888C {
 public:
     virtual ~Unk_main_vtable_005DA37C();  // slots 0,1

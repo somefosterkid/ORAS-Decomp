@@ -6,7 +6,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::pia::local::UdsMigrationNodeInfo; base nn::pia::common::RootObject at +0x0
+// RTTI: ...::UdsMigrationNodeInfo
+//   base ...::RootObject at +0x0
 class Unk_main_vtable_005DAF8C {
 public:
     Unk_main_vtable_005DAF8C();  // ctor code.bin:002BE1D8

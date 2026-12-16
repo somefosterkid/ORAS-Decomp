@@ -6,7 +6,8 @@
 
 
 // module DllBoxSearch; vtable of 6 slots
-// RTTI: app::box_search::MainSystem; base app::tool::PaneList::CallBack at +0x0
+// RTTI: ...::MainSystem
+//   base ...::CallBack at +0x0
 class Unk_DllBoxSearch_vtable_000068BC {
 public:
     virtual void vf0();  // slot 0

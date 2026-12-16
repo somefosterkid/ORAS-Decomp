@@ -12,7 +12,8 @@ struct Unk_DllPokeListVtable_00012B08_Poly {
 };
 
 // module DllPokeList; vtable of 9 slots
-// RTTI: app::pokelist::Proc; base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
+// RTTI: app::pokelist::Proc
+//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllPokeListVtable_00012B08 : public Unk_DllPokeListVtable_00012C14 {
 public:
     virtual ~Unk_DllPokeListVtable_00012B08();  // slots 0,1

@@ -7,7 +7,8 @@
 
 
 // module code.bin; vtable of 2 slots
-// RTTI: nn::nex::DataStoreNotificationV1; base nn::nex::_DDL_DataStoreNotificationV1 at +0x0 (Unk_main_vtable_005D9DC0)
+// RTTI: ...::DataStoreNotificationV1
+//   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D9DC0)
 class Unk_main_vtable_005D8E74 : public Unk_main_vtable_005D9DC0 {
 public:
     virtual void vf0();  // slot 0

@@ -6,7 +6,7 @@
 
 
 // module DllDendouDemo; vtable of 2 slots
-// RTTI: app::dendou_demo::PlayerModel
+// RTTI: ...::PlayerModel
 class Unk_DllDendouDemo_vtable_00004324 {
 public:
     virtual void vf0();  // slot 0
