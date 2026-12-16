@@ -535,6 +535,7 @@ where,symbol,source,key
 0x00173214,sub_00173214,src/main/generated/tiny_000.cpp,92772b870fa89d45
 0x00173244,sub_00173244,src/main/generated/tiny_000.cpp,0e4003f528c711d2
 0x00173288,sub_00173288,src/main/generated/tiny_000.cpp,9d9297b11fc9a309
+0x001734C4,sub_main_001734C4,src/main/autoport/main_001734C4.cpp,78f18a5297e3aad9
 0x00173514,sub_main_00173514,src/main/autoport/main_0017358C.cpp,3e783496d15515c0
 0x00173A54,sub_00173A54,src/main/generated/tiny_000.cpp,aabff75f4fa319aa
 0x00173A64,sub_00173A64,src/main/generated/tiny_000.cpp,06cf8003d624ce74
