@@ -3248,6 +3248,8 @@ where,symbol,source,key
 0x0036FA38,sub_0036FA38,src/main/generated/tiny_002.cpp,1cafacad8b7a237b
 0x0036FA3C,sub_0036FA3C,src/main/generated/tiny_002.cpp,2a2fe0f7e3ffcbdc
 0x0036FB7C,sub_0036FB7C,src/main/generated/family_003.cpp,da915f0777ce22ac
+0x0036FB8C,Unk_main_vtable_005DD7A4::~Unk_main_vtable_005DD7A4@D0,src/main/Unk_main_vtable_005DD7A4.cpp,a1c2444df0d19418
+0x0036FBD0,Unk_main_vtable_005DD7A4::~Unk_main_vtable_005DD7A4@D1,src/main/Unk_main_vtable_005DD7A4.cpp,96805bd336b035e3
 0x0036FC10,sub_0036FC10,src/main/generated/tiny_002.cpp,e7f6948d91d32a0b
 0x0036FC14,sub_0036FC14,src/main/generated/tiny_002.cpp,0661cda4165812cd
 0x0036FC18,sub_0036FC18,src/main/generated/tiny_002.cpp,5d127fca0391d9ee
