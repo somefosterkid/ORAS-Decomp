@@ -20,7 +20,7 @@ public:
     }
 
     u32 m_4; void reset();
-    u8 unk_8[0x394];  // typeinfer: highest offset the code touches
+    u8 unk_8[0x18];  // RTTI: the next base of the derived classes starts at +0x20
 };
 
 #endif

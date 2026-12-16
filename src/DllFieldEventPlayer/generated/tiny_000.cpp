@@ -1,6 +1,7 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_0000297C_Arg0.h"
 #include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_000007EC_Arg0.h"
 #include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_00000AEC_Arg0.h"
 #include "DllFieldEventPlayer/Unk_f_DllFieldEventPlayer_00000DB8_Arg0.h"
@@ -178,11 +179,11 @@ void f_DllFieldEventPlayer_0000217C()
 }
 
 //! DllFieldEventPlayer:0x0000297C f_DllFieldEventPlayer_0000297C
-void f_DllFieldEventPlayer_0000297C(u8 *a0, u32 a1, u32 a2, u8 a3)
+void f_DllFieldEventPlayer_0000297C(Unk_f_DllFieldEventPlayer_0000297C_Arg0 *a0, u32 a1, u32 a2, u8 a3)
 {
-    *(u32 *)(a0 + 188) = a1;
-    *(u32 *)((a0 + 188) + 4) = a2;
-    *(u8 *)(a0 + 312) = a3;
+    a0->m_BC = a1;
+    a0->m_C0 = a2;
+    a0->m_138 = a3;
 }
 
 //! DllFieldEventPlayer:0x000034B8 f_DllFieldEventPlayer_000034B8

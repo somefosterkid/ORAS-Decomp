@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllStatus/Unk_DllStatus_vtable_000113A8.h"
+#include "Unk_main_vtable_005DD470.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_00011310_Poly {
@@ -21,9 +22,8 @@ struct Unk_DllStatus_vtable_00011310_Poly {
 //   base app::status::IDrawer at +0x0 (Unk_DllStatus_vtable_000113A8)
 //   base app::util::Controller at +0x8 (Unk_main_vtable_005DD470)
 //   base ...::BoxPokeModelListener at +0x10
-// secondary vptr at +0x8 (vtable DllStatus:00011334, 2 slots)
 // secondary vptr at +0x10 (vtable DllStatus:00011344, 5 slots)
-class Unk_DllStatus_vtable_00011310 : public Unk_DllStatus_vtable_000113A8 {
+class Unk_DllStatus_vtable_00011310 : public Unk_DllStatus_vtable_000113A8, public Unk_main_vtable_005DD470 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -32,9 +32,6 @@ public:
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x40];
     void * m_54;  // +0x54, 1 fn

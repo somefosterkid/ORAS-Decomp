@@ -12,8 +12,8 @@
 class Unk_DllUSSecretBase_vtable_00012B74 : public Unk_DllUSSecretBase_vtable_00012344 {
 public:
     virtual ~Unk_DllUSSecretBase_vtable_00012B74();  // slots 0,1
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
-    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
+    virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
+    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf21();  // slot 21
     u16 m_54;  // +0x54, 1 fn
     u8 m_56;  // +0x56, 1 fn

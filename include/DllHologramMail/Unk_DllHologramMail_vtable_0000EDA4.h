@@ -105,6 +105,7 @@ public:
     u8 m_bd;
     u8 unk_BE[2];
     void* m_c0;                               // +0xC0
+    u8 unk_C4[0x38];  // RTTI: the next base of the derived classes starts at +0xfc
 };
 
 #endif
