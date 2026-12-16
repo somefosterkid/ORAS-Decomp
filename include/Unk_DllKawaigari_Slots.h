@@ -76,5 +76,6 @@ void* sub_004C8CE0(Unk_KgSlotSet*, u32);
 void sub_004195F4(void*, Unk_KgTmp*, s32);
 void sub_0036531C(void*, Unk_KgSlotSet*, u32, u32, u32);
 void sub_0036526C(void*, Unk_KgSlotSet*, u32);
+void sub_003659F0(void*, Unk_KgSlotSet*, u32, u32);
 
 #endif

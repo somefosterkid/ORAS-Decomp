@@ -26,7 +26,13 @@ struct BtlPaneRow {
 
 // battle layout view: a layout object at +4 and a handle at +0xF4
 struct BtlPaneView {
-    u8 m_pad0[4];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    // number value into pane of set (digits, then two flags)
+    virtual void setPaneNumber(Unk_KgSlotSet* set, u32 pane, u32 value, u32 digits, u32 a, u32 b);
     u32 m_4;
     u8 m_pad8[0x20 - 8];
     Unk_DllBattle_SideSource* m_20;
@@ -35,6 +41,9 @@ struct BtlPaneView {
     u8 m_padDB[0xF4 - 0xDB];
     Unk_KgSlotSet* m_f4;
     void setup_row(u32 idx);
+    Unk_DllBattle_EntryTable* entryTable();
+    void show_ratio(u32 idx);
+    void show_hp(u32 idx);
 
 };
 

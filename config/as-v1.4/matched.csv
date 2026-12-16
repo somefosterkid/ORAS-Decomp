@@ -10417,6 +10417,8 @@ DllBattle:0x00098938,Holder989385flush,src/DllBattle/unsorted/BattleHolders.cpp,
 DllBattle:0x00098E98,f_DllBattle_00098E98,src/DllBattle/unsorted/f_DllBattle_00098E98.cpp,f1db3450a6404dba
 DllBattle:0x0009923C,sub_DllBattle_0009923C,src/DllBattle/landlint/DllBattle_0009923C.cpp,e69ffbb30b3f9505
 DllBattle:0x000992D4,Holder992D45flush,src/DllBattle/unsorted/BattleHolders.cpp,41e27cbdaaffa4e2
+DllBattle:0x00099980,BtlPaneView99::show_ratio,src/DllBattle/unsorted/BtlPaneView99.cpp,56bf9be6fc1bd792
+DllBattle:0x00099B24,BtlPaneView99::show_hp,src/DllBattle/unsorted/BtlPaneView99.cpp,9c972da5ce8ecc76
 DllBattle:0x00099DB0,sub_DllBattle_00099DB0,src/DllBattle/landlint/DllBattle_00099DB0.cpp,13dbb02d6b4a4bb2
 DllBattle:0x0009A1A4,f_DllBattle_0009A1A4,src/DllBattle/unsorted/f_DllBattle_0009A1A4.cpp,d516fd6f48739a4c
 DllBattle:0x0009A888,Holder9A8885flush,src/DllBattle/unsorted/BattleHolders.cpp,84d5cc73820f9ff5
@@ -10426,10 +10428,14 @@ DllBattle:0x0009BDE4,f_DllBattle_0009BDE4,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x0009CA04,Holder9CA045flush,src/DllBattle/unsorted/BattleHolders.cpp,ad31e3908ffe5cef
 DllBattle:0x0009D20C,f_DllBattle_0009D20C,src/DllBattle/unsorted/f_DllBattle_0009D20C.cpp,8315efbd34633c19
 DllBattle:0x0009D4B4,Holder9D4B45flush,src/DllBattle/unsorted/BattleHolders.cpp,37498d2913172e08
-DllBattle:0x0009D870,Unk_DllBattle_SlotFxUser::applySlot,src/DllBattle/BtlSlotFx.cpp,e6c8bf456ff387dc
+DllBattle:0x0009D870,Unk_DllBattle_SlotFxUser::applySlot,src/DllBattle/BtlSlotFx.cpp,8c221e8f27b171ba
+DllBattle:0x0009DD44,Unk_DllBattle_SlotFxUser::showRatio,src/DllBattle/BtlSlotFx.cpp,e4f571784556cd9d
+DllBattle:0x0009DEE4,Unk_DllBattle_SlotFxUser::showHp,src/DllBattle/BtlSlotFx.cpp,1d53af14b46c35d3
 DllBattle:0x0009E4A0,f_DllBattle_0009E4A0,src/DllBattle/unsorted/f_DllBattle_0009E4A0.cpp,8ca0a1a6fe973cdd
 DllBattle:0x0009E758,Holder9E7585flush,src/DllBattle/unsorted/BattleHolders.cpp,4af48e462533786a
-DllBattle:0x0009EB14,BtlPaneView::setup_row,src/DllBattle/unsorted/BtlPaneView.cpp,628ac6c1a3e12ba8
+DllBattle:0x0009EB14,BtlPaneView::setup_row,src/DllBattle/unsorted/BtlPaneView.cpp,cd4caec119d10264
+DllBattle:0x0009EF2C,BtlPaneView::show_ratio,src/DllBattle/unsorted/BtlPaneView.cpp,d7b29491b205bf8e
+DllBattle:0x0009F0CC,BtlPaneView::show_hp,src/DllBattle/unsorted/BtlPaneView.cpp,cb881b34f4ca7383
 DllBattle:0x0009F640,f_DllBattle_0009F640,src/DllBattle/unsorted/f_DllBattle_0009F640.cpp,34e25685bcfebb13
 DllBattle:0x0009FA04,Holder9FA045flush,src/DllBattle/unsorted/BattleHolders.cpp,977ebc231a68c8ce
 DllBattle:0x0009FE58,f_DllBattle_0009FE58,src/DllBattle/generated/tiny_000.cpp,5f248248b19fe959

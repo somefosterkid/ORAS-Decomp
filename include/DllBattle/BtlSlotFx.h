@@ -37,7 +37,13 @@ struct Unk_DllBattle_SideSource {
 };
 
 struct Unk_DllBattle_SlotFxUser {
-    u8 m_pad0[4];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    // number value into pane of set (digits, then two flags)
+    virtual void setPaneNumber(Unk_KgSlotSet* set, u32 pane, u32 value, u32 digits, u32 a, u32 b);
     u8 m_4[0x1C];
     Unk_DllBattle_SideSource* m_20;
     u8 m_pad24[0xD9 - 0x24];
@@ -51,6 +57,8 @@ struct Unk_DllBattle_SlotFxUser {
     void applySlot(s32 slot);
 
     Unk_DllBattle_EntryTable* entryTable();
+    void showRatio(u32 slot);
+    void showHp(u32 slot);
 };
 
 u32 f_DllBattle_0005ADD4(Unk_DllBattle_EntryTable* t, u32 i);
