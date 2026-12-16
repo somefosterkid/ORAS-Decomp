@@ -16,3 +16,16 @@ bool Unk_ParseId4(const char *s, int *out)
     if (out) *out = n;
     return true;
 }
+
+// ---- UTF-16 variants ----
+int Unk_WStrLen(const u16 *s);            // 0x001003E8
+int Unk_ParseId4NumberW(const u16 *s);    // 0x004144C8
+bool Unk_ParseId4W(const u16 *s, int *out);
+
+//! 0x00415894 Unk_ParseId8W
+bool Unk_ParseId8W(const u16 *s, int *out)
+{
+    int len = Unk_WStrLen(s);
+    if (len >= 8 && (len < 9 || s[8] == '.')) return Unk_ParseId4W(s, out);
+    return false;
+}
