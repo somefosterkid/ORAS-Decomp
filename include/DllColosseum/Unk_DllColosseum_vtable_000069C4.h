@@ -31,7 +31,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
     u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
+    void *m_10;  // +0x10, 1 fn
     Unk_DllColosseum_vtable_000069C4_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
