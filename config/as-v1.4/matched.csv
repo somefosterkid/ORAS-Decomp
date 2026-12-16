@@ -9829,6 +9829,7 @@ DllBattle:0x0000EE54,f_DllBattle_0000EE54,src/DllBattle/BtlScriptCmd.cpp,08a7d09
 DllBattle:0x0000EEB4,f_DllBattle_0000EEB4,src/DllBattle/BtlScriptCmd.cpp,8b1f377838a2a33c
 DllBattle:0x0000EF38,f_DllBattle_0000EF38,src/DllBattle/unsorted/f_DllBattle_0000EF38.cpp,e9f3d58279631a29
 DllBattle:0x0000F604,_ZN17Unk_DllBattle_Cmd8StepF604EPiPKj,src/DllBattle/Unk_DllBattle_Cmd.cpp,6828358494dfb151
+DllBattle:0x0000F8C8,_ZN17Unk_DllBattle_Cmd8StepF8C8EPiPKj,src/DllBattle/Unk_DllBattle_Cmd2.cpp,ed2b187342dc3566
 DllBattle:0x0000F9AC,f_DllBattle_0000F9AC,src/DllBattle/generated/tiny_000.cpp,17886861ff0f77a4
 DllBattle:0x0000F9D0,f_DllBattle_0000F9D0,src/DllBattle/unsorted/f_DllBattle_0000F9D0.cpp,fe3eb2c1f59f6947
 DllBattle:0x0000F9EC,f_DllBattle_0000F9EC,src/DllBattle/unsorted/f_DllBattle_0000F9EC.cpp,5e115cc70652b5e5

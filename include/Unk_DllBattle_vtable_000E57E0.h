@@ -100,6 +100,8 @@ struct Unk_DllBattle_Ctx {
     u8 m_84[4];
     u8 unk_88[0x78d];
     u8 m_815;
+    u8 unk_816[6];
+    u8 m_81c;
     bool FlagMatches(u32 f);
     bool SlotUsed(u32 i);
     u8 f_FilterOrFF(Unk_DllBattle_SlotTable *a, u8 b);  // DllBattle:000D13E4
