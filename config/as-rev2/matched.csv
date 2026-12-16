@@ -5957,6 +5957,8 @@ where,symbol,source,key
 0x00460858,sub_00460858,src/main/generated/tiny_004.cpp,0faaf308e1299aaf
 0x00460868,sub_00460868,src/main/unsorted/sub_00460868.cpp,15a54f0754664b47
 0x00460870,sub_00460870,src/main/generated/tiny_004.cpp,7eda47b908fe25dd
+0x00460880,_ZN24Unk_main_vtable_005E0A74D0Ev,src/main/ctorgen/main_00460880.cpp,97eaddf0cae0edd6
+0x004608B0,_ZN24Unk_main_vtable_005E0A74D1Ev,src/main/ctorgen/main_00460880.cpp,2873bc16ee1c0f7d
 0x004608DC,sub_004608DC,src/main/unsorted/sub_004608DC.cpp,e5a629a8d84ef3e9
 0x00460ACC,sub_00460ACC,src/main/unsorted/sub_00460ACC.cpp,c5fff59f0a4c4f3a
 0x00460AD4,sub_00460AD4,src/main/generated/tiny_004.cpp,975ab7c2664c238d
