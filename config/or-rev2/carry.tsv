@@ -19,13 +19,13 @@ DllContestOhirome	77	77	960	0	0	0	0
 DllContestPhoto	26	26	752	0	0	0	0
 DllContestPortrait	4	4	148	0	0	0	0
 DllContestResult	83	83	1776	0	0	0	0
-DllDendouDemo	15	15	756	0	0	0	0
-DllDendouPC	22	22	628	0	0	0	0
+DllDendouDemo	16	16	812	0	0	0	0
+DllDendouPC	23	23	684	0	0	0	0
 DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	12	12	348	0	0	0	0
 DllEshop	42	42	712	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3026	3025	83788	0	1	0	0
+DllField	3028	3027	83868	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	22	22	752	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -47,7 +47,7 @@ DllGift	50	50	892	0	0	0	0
 DllGts	262	262	6412	0	0	0	0
 DllHeading	25	25	1304	0	0	0	0
 DllHologramMail	148	148	3928	0	0	0	0
-DllKawaigari	159	159	6568	0	0	0	0
+DllKawaigari	161	161	6668	0	0	0	0
 DllKawaigariArrange	14	14	728	0	0	0	0
 DllLangSelect	12	12	564	0	0	0	0
 DllLiveCup	92	92	1844	0	0	0	0
