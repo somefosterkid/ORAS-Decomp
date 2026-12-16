@@ -42,10 +42,16 @@ public:
     u8 unk_1A[0x6];
     void *m_20;  // +0x20, heap
     u8 unk_24[0x1c];
-    u32 m_40;  // +0x40, 3 fn
+    void *m_40;  // +0x40, 3 fn
 };
 
 // 32-bit layout: at least 0x44 bytes (highest member seen); allocation sites disagree or are absent
 void *sub_001235A8(u32 size, void *heap);
+void sub_003A3498(float a, float b);
+void *sub_0012FA94(void *heap, u32 idx);
+bool sub_003717E0(void *heap, void *obj);
+void sub_00175A58(void *obj);
+void sub_003A4734();
+void f_DllBattle_0007B940(Unk_DllBattle_vtable_000E4E54_Poly *p);
 void f_DllBattle_0007B8AC(Unk_DllBattle_vtable_000E4E54_Poly *p);
 #endif
