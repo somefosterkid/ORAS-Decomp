@@ -26,9 +26,16 @@ struct Unk_main_SlotTable {
     Unk_main_Slot8 m_9c;
 };
 
+struct Unk_NexHeap;
+
 struct Unk_main_Registry {
-    u8 m_0[0x164];
+    u8 m_0[4];
+    u8 m_4;                  // nonzero: the heap needs no lock
+    u8 m_5[0x164 - 5];
     Unk_main_SlotTable *m_164;
+    u8 m_168[0x1d0 - 0x168 - sizeof(Unk_main_SlotTable*) + 4];
+    Unk_NexHeap* m_1d0;
+    Unk_NexHeap* m_1d4;
 };
 
 struct Unk_main_Triple {
