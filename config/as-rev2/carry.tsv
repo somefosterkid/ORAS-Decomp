@@ -6,7 +6,7 @@ DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	468	468	15932	0	0	0	0
 DllBattlePartySelect	24	24	908	0	0	0	0
 DllBattleVideoPlayer	68	68	2508	0	0	0	0
-DllBattleVideoSave	31	31	1092	0	0	0	0
+DllBattleVideoSave	32	32	1316	0	0	0	0
 DllBox	49	49	3500	0	0	0	0
 DllBoxSearch	24	24	924	0	0	0	0
 DllColosseum	21	20	2100	0	1	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	18	18	1656	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3204	3204	107080	0	0	0	0
+DllField	3206	3206	107736	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	25	25	1120	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
