@@ -56,6 +56,7 @@ public:
     u8 unk_3C[0x34];  // typeinfer: highest offset the code touches
 };
 
-void sub_0017A428();
+struct Unk_Mtx34;
+const Unk_Mtx34* sub_0017A428();
 
 #endif
