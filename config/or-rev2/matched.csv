@@ -2710,6 +2710,7 @@ where,symbol,source,key
 0x0032B2AC,Unk_main_vtable_005DC21CD0Ev,src/main/unsorted/DeletingDtors.cpp,f0a05c2a865bf377
 0x0032B2B0,sub_0032B2B0,src/main/generated/tiny_002.cpp,e4ed6c35d8cdbe12
 0x0032B2B4,sub_0032B2B4,src/main/generated/tiny_002.cpp,ff6899e902877f64
+0x0032B354,sub_main_0032B354,src/main/autoport/main_0032B354.cpp,5fe80e3b8141e6f2
 0x0032B48C,_ZN2nw3snd14SoundStartable10StartSoundEPvjS2_,src/main/nw/snd/Sound3D.cpp,d42a77438101badd
 0x0032B4FC,sub_0032B4FC,src/main/generated/tiny_002.cpp,ad76f9760a5983f3
 0x0032B708,_ZN2nw3snd16SoundDataManager8SwapSlotEjPv,src/main/nw/snd/Sound3D.cpp,4d381d6a0a6ad380
