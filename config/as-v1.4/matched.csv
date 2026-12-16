@@ -7151,6 +7151,7 @@ where,symbol,source,key
 0x004D2D6C,sub_main_004D2D6C,src/main/autoport/main_004D2B68.cpp,b9b39cda8de2b850
 0x004D2DAC,sub_004D2DAC,src/main/generated/tiny_005.cpp,6306f8fc21994750
 0x004D2E1C,sub_main_004D2E1C,src/main/autoport/main_004D2C18.cpp,b70bdbe32cf937e4
+0x004D2E34,sub_main_004D2E34,src/main/autoport/main_004D2E34.cpp,99d4e22f31e10f78
 0x004D2F48,sub_004D2F48,src/main/generated/tiny_005.cpp,a3cd1f2909c1d6aa
 0x004D3078,sub_004D3078,src/main/generated/tiny_005.cpp,002ebedeb5b84531
 0x004D3094,sub_004D3094,src/main/generated/tiny_005.cpp,3c99b06897f04393
