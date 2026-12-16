@@ -7038,6 +7038,7 @@ where,symbol,source,key
 0x004D2A2C,sub_004D2A2C,src/main/autoport/main_004D2A2C.cpp,39b5515ccd15de4a
 0x004D2AB4,sub_004D2AB4,src/main/autoport/main_004D2A2C.cpp,97f56d87b59b917c
 0x004D2B98,sub_004D2B98,src/main/generated/tiny_005.cpp,2a625abb22371348
+0x004D2BA0,sub_main_004D2BA0,src/main/autoport/main_004D2BA0.cpp,134c63f55e0b5e6d
 0x004D2BF0,sub_main_004D2BF0,src/main/landlint/main_004D2BF0.cpp,31203474bda0357b
 0x004D2C34,sub_main_004D2C34,src/main/autoport/main_004D2A30.cpp,289f5bb8a9a146a7
 0x004D2CB8,sub_main_004D2CB8,src/main/landlint/main_004D2CB8.cpp,7eb6fa9fa2add7c2
