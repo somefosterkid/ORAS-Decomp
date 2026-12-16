@@ -15549,6 +15549,7 @@ DllPCMenu:0x000006DC,f_DllPCMenu_000006DC,src/DllPCMenu/generated/twins_000.cpp,
 DllPCMenu:0x00001D8C,sub_DllPCMenu_00001D8C,src/DllPCMenu/landlint/DllPCMenu_00001D8C.cpp,7c575189ea93ea13
 DllPCMenu:0x00001DCC,sub_DllPCMenu_00001DCC,src/DllPCMenu/autoport/DllPCMenu_00001DCC.cpp,799c63c50623f67e
 DllPCMenu:0x000022CC,sub_DllPCMenu_000022CC,src/DllPCMenu/autoport/DllPCMenu_000022CC.cpp,6b1a1641ab501b59
+DllPCMenu:0x000028A4,PCMenuStepOwner,src/DllPCMenu/hand/PCMenuOwner.cpp,1980ce0cc1f24bee
 DllPCMenu:0x0000297C,f_DllPCMenu_0000297C,src/DllPCMenu/unsorted/f_DllPCMenu_0000297C.cpp,e9672b8e1ace064c
 DllPCMenu:0x00002984,_ZN29Unk_DllPCMenu_vtable_0000344C3vf4Ev,src/DllPCMenu/unsorted/Unk_DllPCMenu_vtable_0000344C.cpp,07e42187a2eb6a59
 DllPCMenu:0x00002B1C,Unk_DllPCMenu_vtable_0000344CD0Ev,src/DllPCMenu/unsorted/Unk_DllPCMenu_vtable_0000344C.cpp,974537faca612ff1
