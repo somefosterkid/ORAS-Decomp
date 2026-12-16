@@ -131,9 +131,9 @@ u32 f_DllField_00070D40(u8 *);
 u32 f_DllField_00075864(u32, u32, u32);
 u8 *f_DllField_0008EBE0(u8 *, u8, u32);
 u32 f_DllField_00001EA8(u8 *);
-u32 f_DllField_00001E90(u8 *, u8);
-u32 f_DllField_00001E98(u32);
-u32 f_DllField_00001E90(u32);
+u8 *f_DllField_00001E90(u8 *, u8);
+u8 *f_DllField_00001E98(u32);
+u8 *f_DllField_00001E90(u32);
 u32 f_DllField_00000C30(u32);
 u32 f_DllField_00004458(u32);
 u32 f_DllField_000004F0(u32);
@@ -180,7 +180,7 @@ u32 f_DllField_000ADD40(u8 *);
 u32 f_DllField_000B0504(u8 *);
 u32 f_DllField_000B8F60(u8 *);
 u32 f_DllField_000B9D48(u8 *);
-u32 f_DllField_000B1560(u32, u8);
+u8 *f_DllField_000B1560(u32, u8);
 u32 f_DllField_0006CF10(u32, u32);
 u32 f_DllField_0006B910(u8 *);
 u32 f_DllField_0006C890(u8 *, u32);
@@ -1239,10 +1239,10 @@ void f_DllField_0007AFD8(u8 *a0)
 }
 
 //! DllField:0x0007B018 f_DllField_0007B018
-u32 f_DllField_0007B018(u8 *a0)
+u8 *f_DllField_0007B018(u8 *a0)
 {
     if (*(u8 *)(a0 + 460) == 0) {
-        return (u32)a0;
+        return a0;
     }
     return f_DllField_00001E90(a0, *(u8 *)(a0 + 460));
 }
@@ -1257,19 +1257,19 @@ u32 f_DllField_0007E4A4(Unk_f_DllField_0007E4A4_Arg0 *a0)
 }
 
 //! DllField:0x0007E910 f_DllField_0007E910
-u32 f_DllField_0007E910(u8 *a0)
+u8 *f_DllField_0007E910(u8 *a0)
 {
     if (*(u32 *)(a0 + 428) == 0) {
-        return *(u32 *)(a0 + 428);
+        return *(u8 **)(a0 + 428);
     }
     return f_DllField_00001E98(*(u32 *)(a0 + 428));
 }
 
 //! DllField:0x00086E50 f_DllField_00086E50
-u32 f_DllField_00086E50(u8 *a0)
+u8 *f_DllField_00086E50(u8 *a0)
 {
     if (*(u32 *)(a0 + 428) == 0) {
-        return *(u32 *)(a0 + 428);
+        return *(u8 **)(a0 + 428);
     }
     return f_DllField_00001E90(*(u32 *)(a0 + 428));
 }
@@ -2102,13 +2102,13 @@ u8 *f_DllField_000CA2F0(u8 *a0, u32 a1)
 }
 
 //! DllField:0x000CB344 f_DllField_000CB344
-u32 f_DllField_000CB344(u8 *a0)
+u8 *f_DllField_000CB344(u8 *a0)
 {
     if (*(u8 *)(a0 + 128) != 2) {
-        return (u32)a0;
+        return a0;
     }
     if (*(u32 *)(a0 + 72) == 0) {
-        return *(u32 *)(a0 + 72);
+        return *(u8 **)(a0 + 72);
     }
     return f_DllField_000B1560(*(u32 *)(a0 + 72), *(u8 *)(a0 + 128));
 }

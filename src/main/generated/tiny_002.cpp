@@ -49,7 +49,7 @@
 #include "main/Unk_sub_00395EFC_Arg0.h"
 
 u32 sub_0024127C(u8 *);
-u32 sub_00133948(u32, u32);
+u8 *sub_00133948(u32, u32);
 u32 sub_002C2298();
 u32 sub_00195078(u8 *, u32);
 extern "C" u8 data_0062B4C8[];
