@@ -47,8 +47,8 @@ bool Unk_DllBattle_vtable_000E57E0::vf70(u32 a1) {
 
 //! DllBattle:0x00039EB4 f_00039EB4
 bool Unk_DllBattle_vtable_000E57E0::f_00039EB4() {
-    if (field_738 != 0) return true;
-    if ((field_73C & 1) && field_73C != 0) return true;
+    if (m_738.m_first != 0) return true;
+    if ((m_738.m_second & 1) && m_738.m_second != 0) return true;
     if (field_754 != 0 && (s32)field_758 < 0 && field_750 == 0) return true;
     return false;
 }
