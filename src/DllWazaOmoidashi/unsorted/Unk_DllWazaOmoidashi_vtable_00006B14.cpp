@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "DllWazaOmoidashi/Unk_DllWazaOmoidashi_vtable_00006B14.h"
+#include "proto/sub_003630E8.h"
 
 s8 sub_004C4E10(Unk_DllWazaOmoidashi_vtable_00006B14* self);
-void sub_003630E8(u32 target, u32 param, u32 flags);
 void* sub_0012FA94(u32 heap, u32 idx);
 void sub_003494B0(void* dst, void* src);
 

@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllPorocCase_00000AFC.h"
 #include "DllPorocCase/Unk_DllPorocCase_vtable_00010C98.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllPorocCase_00000AFC(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 

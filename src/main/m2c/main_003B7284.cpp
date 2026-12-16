@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_00128E98(...);
-extern "C" s32 sub_main_0036F060(...);
+extern "C" s32 sub_0036F060(...);
 
 
 
@@ -102,6 +102,6 @@ extern "C" void sub_main_003B7284(u8 **arg0) {
         data_006179F4 = sub_main_0012BAFC(temp_r0_c, 0x308);
         sub_main_00128E98(sp0, temp_r0_c, M2C_FIELD(data_00617A68, s32 *, 0x40), 1);
         sub_main_00128E4C(sp0, M2C_FIELD(data_00617A68, s32 *, 0x44), data_006179F4);
-        sub_main_0036F060(sp0);
+        sub_0036F060(sp0);
     }
 }

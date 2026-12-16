@@ -1,7 +1,7 @@
 #include "proto/sub_001609E0.h"
+#include "proto/sub_0023765C.h"
 
 extern void* sub_002351AC(void* obj);
-extern void* sub_0023765C(void* obj);
 extern void* sub_0023AEE0(void* obj);
 extern void* sub_0023C360(void* obj);
 extern void* sub_0023C538(void* obj);

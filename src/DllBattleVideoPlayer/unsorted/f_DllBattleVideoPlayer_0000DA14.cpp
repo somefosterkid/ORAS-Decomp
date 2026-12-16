@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllBattleVideoPlayer_00000340.h"
 
 void* f_DllBattleVideoPlayer_00000AC0(void* a0);
-void f_DllBattleVideoPlayer_00000340(void* a0);
 
 // calls f_DllBattleVideoPlayer_00000AC0 and forwards its return value to f_DllBattleVideoPlayer_00000340
 //! DllBattleVideoPlayer:0x0000DA14 f_DllBattleVideoPlayer_0000DA14

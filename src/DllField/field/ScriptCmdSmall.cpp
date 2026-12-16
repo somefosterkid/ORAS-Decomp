@@ -1,4 +1,5 @@
 #include "DllField/Unk_FieldScript.h"
+#include "proto/sub_001E7680.h"
 
 Unk_FSSys* sub_003FE92C();
 Unk_FSSysB* sub_0014E380();
@@ -20,7 +21,6 @@ void sub_00478B60(u16 a, u16 b, u16 c, u16 d);
 void sub_00454004(void* heap, u16 id, Unk_FSRec18* out);
 Unk_FSPart* f_DllField_0008C078(Unk_FSDev* d);
 void sub_003F6800(Unk_FSPart* p, void* heap);
-void sub_001E7680(void* obj, u32 v, void* heap);
 
 //! DllField:0x0004BB68 f_DllField_0004BB68
 u32 f_DllField_0004BB68(void* self, u32* args)

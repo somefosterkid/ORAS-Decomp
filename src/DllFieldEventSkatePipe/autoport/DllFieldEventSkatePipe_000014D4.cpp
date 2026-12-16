@@ -13,7 +13,7 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllFieldEventSkatePipe_00000308(...);
+extern "C" int f_DllFieldEventSkatePipe_00000308(...);
 extern "C" bool sub_DllFieldEventSkatePipe_000014D4(u8 *param_1)
 
 {
@@ -22,7 +22,7 @@ extern "C" bool sub_DllFieldEventSkatePipe_000014D4(u8 *param_1)
   
   iVar1 = sub_DllFieldEventSkatePipe_00000180(*(undefined4 *)(param_1 + 0x20));
   if (iVar1 != 0) {
-    sub_DllFieldEventSkatePipe_00000308
+    f_DllFieldEventSkatePipe_00000308
               (*(undefined4 *)(param_1 + 0x20),*(undefined1 *)(param_1 + 0x30));
     sub_DllFieldEventSkatePipe_00000310(*(undefined4 *)(param_1 + 0x20),0x800);
     sub_DllFieldEventSkatePipe_000002F8(*(undefined4 *)(param_1 + 0x20),0x800);

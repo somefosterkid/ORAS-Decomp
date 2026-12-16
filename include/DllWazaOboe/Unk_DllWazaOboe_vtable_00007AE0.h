@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-void f_DllWazaOboe_000008B0(void* allocation);
+#include "proto/f_DllWazaOboe_000008B0.h"
 
 // Names are guesses; only the offsets and slots are the game's.
 // The base: its destructor frees the allocation at +0x14.

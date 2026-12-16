@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllField_00070D40.h"
+#include "proto/f_DllField_0006FAE8.h"
+#include "proto/f_DllField_0006644C.h"
 
-void *f_DllField_00070D40(void *p);
-void *f_DllField_0006FAE8(void *p);
-void f_DllField_0006644C(void *p);
 
 //! DllField:0x000E9788 f_DllField_000E9788
 void f_DllField_000E9788(u8 *self)

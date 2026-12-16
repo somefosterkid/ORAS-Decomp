@@ -1,6 +1,6 @@
 #include "types.h"
+#include "proto/sub_0021946C.h"
 
-void sub_0021946C(void *a, void *b);
 
 //! code.bin:0x002370B0 sub_002370B0
 void sub_002370B0(void *a, void *b) {

@@ -1,8 +1,8 @@
 //@flags: fpreg
 //! DllPssAssistPower:0x00001DF8 sub_DllPssAssistPower_00001DF8
 #include "types.h"
+#include "proto/sub_DllPssAssistPower_000003A0.h"
 
-extern "C" void sub_DllPssAssistPower_000003A0(int a, int b, int c);
 extern "C" void *sub_DllPssAssistPower_000004D8(void *obj, int a);
 extern "C" int sub_DllPssAssistPower_000004E0(void *obj, int a, int b, int c, int d, int e);
 

@@ -1,5 +1,6 @@
 //! DllField:0x00089394 sub_DllField_00089394
 #include "types.h"
+#include "proto/sub_DllField_000893AC.h"
 #include "DllField/sub_DllField_00004580.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -86,7 +87,6 @@ typedef s64 M2C_UNK64;
 
 
 // the function after this one (a tail call the linker made a NOP)
-extern "C" s32 sub_DllField_000893AC(s32 a0);
 extern "C" s32 sub_DllField_00089394(s32 arg0, s32 af_p1) {
     sub_DllField_00004580(arg0, af_p1);
     return sub_DllField_000893AC(arg0);

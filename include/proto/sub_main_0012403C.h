@@ -1,4 +1,4 @@
-// the one declaration of sub_main_0012403C (g6t233 varext, from src/main/autoport/TypedMisc2.cpp)
+// the one declaration of sub_main_0012403C (g6t257 protofix --address code.bin:0012403C)
 #ifndef INCLUDE_PROTO_SUB_MAIN_0012403C_H
 #define INCLUDE_PROTO_SUB_MAIN_0012403C_H
 

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_001D1DC8.h"
 #include "main/CtrStream.h"
 #include "main/CtrFile.h"
 
@@ -53,7 +54,6 @@ u32 sub_001C3830()
     return 0;
 }
 
-void sub_001D1DC8(void*);
 
 //! 0x001C4954 sub_001C4954
 void sub_001C4954(CtrFile* f)

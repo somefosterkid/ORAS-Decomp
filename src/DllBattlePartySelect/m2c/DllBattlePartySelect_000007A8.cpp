@@ -81,10 +81,10 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattlePartySelect_00000190(...);
+extern "C" s32 f_DllBattlePartySelect_00000190(...);
 
 extern "C" void sub_DllBattlePartySelect_000007A8(u8 *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x24), s8 *, 1) = 0;
     M2C_FIELD(arg0, s8 *, 0x29) = 1;
-    sub_DllBattlePartySelect_00000190(M2C_FIELD(arg0, s32 *, 4), 0);
+    f_DllBattlePartySelect_00000190(M2C_FIELD(arg0, s32 *, 4), 0);
 }

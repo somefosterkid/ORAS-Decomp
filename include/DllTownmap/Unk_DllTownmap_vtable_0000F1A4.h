@@ -11,6 +11,45 @@ struct Unk_DllTownmap_Sink {
     virtual void vf3(u32 a, u32 b);
 };
 
+struct Unk_DllTownmap_Entry00005EE4 {
+    u8 pad_0[0x140];
+    u32 m_140;
+    u32 m_144;
+};
+
+struct Unk_DllTownmap_Ref00007130 {
+    u16 m_0;
+    u8 pad_2[2];
+    u16 m_4;
+};
+
+struct Unk_DllTownmap_Row {
+    u32 m_id;
+    u8 pad_4[6];
+    u8 m_flag;
+    u8 pad_b[0x28 - 0xb];
+};
+
+struct Unk_DllTownmap_Table {
+    u8 pad_0[0xb8];
+    Unk_DllTownmap_Row m_rows[31];
+    u32 m_590;
+};
+
+struct Unk_DllTownmap_RowB {
+    u16 m_id;
+    u8 pad_2[2];
+    u32 m_flag;
+    u8 pad_8[0xa0 - 8];
+};
+
+struct Unk_DllTownmap_TableB {
+    u8 pad_0[0xb4];
+    Unk_DllTownmap_RowB m_rows[1];
+    u8 pad_154[0x32b0 - 0xb4 - 0xa0];
+    u32 m_32b0;
+};
+
 // a text/number window that shows values; guessed from the call shapes
 struct Unk_DllTownmap_Window;
 void sub_00362580(Unk_DllTownmap_Window* w, u32 field, u32 value, u32 digits, u32 a, u32 b);
@@ -28,9 +67,9 @@ struct Unk_DllTownmap_vtable_0000F1A4 {
     bool m_a8;
     u8 unk_a9[3];
     u8 unk_ac[8];
-    void* m_b4;              // +0xB4..+0xC4: part objects, each has a byte flag set when selected (+0xAC/+0xB4/+0x7C)
+    Unk_DllTownmap_TableB* m_b4;   // +0xB4..+0xC4: part objects, each has a byte flag set when selected (+0xAC/+0xB4/+0x7C)
     void* m_b8;
-    void* m_bc;
+    Unk_DllTownmap_Table* m_bc;
     void* m_c0;
     void* m_c4;
     u8 unk_c8[4];

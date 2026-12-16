@@ -1,10 +1,10 @@
 #include "Unk_HookedBlock.h"
+#include "proto/sub_0028D284.h"
 #include "Unk_main_vtable_005D8070.h"
 #include "Unk_main_vtable_005D80B8.h"
 #include "Unk_main_vtable_005D8100.h"
 
 extern "C" u8 data_006126A8;
-void sub_0028D284(void *, void *);
 void sub_0030182C(void *);
 
 static inline void FreeHooked(Unk_HookedBlock *b)

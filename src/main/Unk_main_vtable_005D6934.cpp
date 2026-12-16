@@ -1,5 +1,8 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005D6934.h"
+#include "proto/sub_001797F0.h"
+#include "proto/sub_0021946C.h"
+#include "proto/sub_00179A88.h"
 #include "proto/sub_001609E0.h"
 
 void Unk_main_vtable_005D63E8::operator delete(void *p) { sub_001609E0(p); }
@@ -9,9 +12,6 @@ void Unk_main_vtable_005D63E8::operator delete(void *p) { sub_001609E0(p); }
 Unk_main_vtable_005D6934::~Unk_main_vtable_005D6934() {}
 
 extern void sub_002192C4(Unk_Stream *s, Unk_main_vtable_005D63E8 *o);
-extern void sub_0021946C(Unk_Stream *s, Unk_main_vtable_005D63E8 *o);
-extern Unk_StreamBuf *sub_00179A88(Unk_Stream *s);
-extern u32 sub_001797F0(Unk_StreamBuf *b, u32 data, u32 len, u32 flag);
 extern void sub_0025152C(Unk_Stream *s, Unk_main_Blob *b);
 extern void sub_0025158C(Unk_Stream *s, Unk_main_Blob *b);
 

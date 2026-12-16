@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "DllField/FieldTeardown.h"
+#include "proto/sub_003AA244.h"
 
-void sub_003AA244(void* p);
 void sub_0040570C(FieldTeardownChild* c, u32 a);
 
 //! DllField:0x0008BC18 f_DllField_0008BC18

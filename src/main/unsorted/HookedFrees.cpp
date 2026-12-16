@@ -1,8 +1,8 @@
 #include "Unk_HookedBlock.h"
+#include "proto/sub_0052BDD0.h"
+#include "proto/sub_0024DD10.h"
 
 void sub_0030182C(void *);
-void *sub_0024DD10(void *);
-void *sub_0052BDD0(void *);
 
 //! code.bin:0x0052CED4 sub_0052CED4
 void sub_0052CED4(void *self) {

@@ -151,7 +151,7 @@ float sub_003372A0(float lo, float hi, float v) {
     return v;
 }
 
-// 0x00337B48 / 0x00337BCC (wrap a float into [lo, hi) via sub_004F42B0): the game keeps the int in VFP, ours goes through r0 (4 forms tried)
+// 0x00337B48 / 0x00337BCC (wrap a float into [lo, hi) via sub_main_004F42B0): the game keeps the int in VFP, ours goes through r0 (4 forms tried)
 
 //! 0x0033BDE4 sub_0033BDE4
 void Unk_Tiny65_I::sub_0033BDE4(u32 a) {

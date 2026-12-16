@@ -11,6 +11,6 @@ public:
     u32 m_count;     // +0x8, nonzero: m_handle is live (guess)
 };
 
-void sub_00139DA4(void *handle);
+#include "proto/sub_00139DA4.h"
 
 #endif

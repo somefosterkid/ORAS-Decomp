@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllBattle/BtlXform.h"
+#include "DllBattle/BtlLeafMisc.h"
 
 // Script argument stream: sub_003C4Exx/4Fxx read typed values out of it.
 struct Unk_DllBattle_ArgReader;
@@ -66,7 +67,6 @@ struct Unk_DllBattle_FxObj {
 void sub_003C4E64(Unk_DllBattle_ArgReader* r, float* out, u32 n);
 void sub_003C4E88(Unk_DllBattle_ArgReader* r, u32* out, u32 n);
 void sub_003C4F88(Unk_DllBattle_ArgReader* r, float* out, u32 n);
-void sub_00111AF4(void* p, u32 a, float f);
 void sub_00111B68(void* p, u32 a, float f);
 u32 f_DllBattle_0007466C(Unk_DllBattle_FxObj* o, u32 v, u32 a, u32 b);
 void f_DllBattle_00059258(Unk_DllBattle_FxObj* o, u32 r, u32 a, u32 b);

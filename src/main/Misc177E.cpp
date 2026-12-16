@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_00145334.h"
 #include "Unk_Link.h"
 #include "Unk_DList.h"
 #include "Unk_OffsetPack.h"
@@ -39,7 +40,6 @@ void* Unk_OffsetPack::Find(u32 id) const
     return (void*)(b + h->m_e[id].m_off);
 }
 
-void* sub_00145334(void* dst, const void* src, u32 n);
 
 //! 0x0017D104 f_main_0017D104
 void f_main_0017D104(const Unk_Blob194* src, Unk_Blob194* dst)

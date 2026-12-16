@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_DllPhotoViewer_000002B8(...);
+extern "C" s32 f_DllPhotoViewer_000002B8(...);
 extern "C" s32 sub_DllPhotoViewer_00000350(...);
 extern "C" s32 sub_DllPhotoViewer_00000358(...);
 extern "C" s32 sub_DllPhotoViewer_00000360(...);
@@ -32,7 +32,7 @@ extern "C" void sub_DllPhotoViewer_0000139C(Unk_sub_DllPhotoViewer_0000139C_Arg0
     arg0->m_0 = &data_DllPhotoViewer_00002354;
     if (temp_r0 != 0) {
         temp_r0->m_4 = 0;
-        sub_DllPhotoViewer_000002B8(arg0->m_90);
+        f_DllPhotoViewer_000002B8(arg0->m_90);
         temp_r0_2 = arg0->m_8c;
         if (temp_r0_2 != 0) {
             temp_r0_2->m_4 = 0;

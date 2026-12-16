@@ -1,6 +1,6 @@
 #include "DllField/Unk_DllField_Misc5.h"
+#include "proto/sub_DllField_00011118.h"
 
-s32 f_DllField_00011118(Unk_DllField_Owner* p);
 s32 f_DllField_00012D50(Unk_DllField_Owner* p);
 void sub_00486898(void* p);
 

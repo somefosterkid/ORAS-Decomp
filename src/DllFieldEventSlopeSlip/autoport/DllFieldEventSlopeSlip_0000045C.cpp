@@ -80,7 +80,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u8 *sub_DllFieldEventSlopeSlip_00000180(...);
+extern "C" u8 *f_DllFieldEventSlopeSlip_00000180(...);
 
 //! DllFieldEventSlopeSlip:0x0000045C sub_DllFieldEventSlopeSlip_0000045C
 extern "C" void sub_DllFieldEventSlopeSlip_0000045C(u8 *arg0, s32 arg1, s8 arg2) {
@@ -90,7 +90,7 @@ extern "C" void sub_DllFieldEventSlopeSlip_0000045C(u8 *arg0, s32 arg1, s8 arg2)
     arg0_c5 = arg0;
 
     M2C_FIELD(arg0_c5, s32 *, 0x18) = arg1;
-    temp_r0 = sub_DllFieldEventSlopeSlip_00000180(arg1);
+    temp_r0 = f_DllFieldEventSlopeSlip_00000180(arg1);
     M2C_FIELD(arg0_c5, u8 **, 0x28) = temp_r0;
     M2C_FIELD(arg0_c5, s32 *, 0x1C) = (s32) M2C_FIELD(temp_r0, s32 *, 0xC);
     M2C_FIELD(arg0_c5, s8 *, 0x24) = arg2;

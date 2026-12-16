@@ -13,7 +13,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" Unk_main_vtable_005DF560 * sub_DllBattle_00058C4C(...);
-extern "C" int sub_DllBattle_00075DB4(...);
+extern "C" int f_DllBattle_00075DB4(...);
 //! DllBattle:0x000CC8B4 sub_DllBattle_000CC8B4
 extern "C" void sub_DllBattle_000CC8B4(undefined4 param_1,Unk_DllBattle_ObjOwner *param_2,uint param_3,undefined4 *param_4)
 {
@@ -34,7 +34,7 @@ extern "C" void sub_DllBattle_000CC8B4(undefined4 param_1,Unk_DllBattle_ObjOwner
     Unk_DllBattle_ObjOwner * param_2_t26 ;
     param_2_t26 = param_2;
     pUVar3 = sub_DllBattle_00058C4C(param_2_t26,a_51);
-    iVar4 = sub_DllBattle_00075DB4(pUVar3,0xb);
+    iVar4 = f_DllBattle_00075DB4(pUVar3,0xb);
     if ((((iVar4 != 0) && (uVar5 = sub_DllBattle_00071668(2), uVar5 == uVar2)) &&
         (uVar5 = sub_DllBattle_00071668(3), uVar5 != uVar2)) &&
        (iVar4 = sub_DllBattle_00071668(0x21), iVar4 < 0)) {

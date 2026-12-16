@@ -1,10 +1,10 @@
 //@flags: fpreg
 #include "Unk_MoveSlots.h"
+#include "proto/sub_00153344.h"
 
 extern void sub_0014EB80(u32, u32);
 extern u32 sub_0014EB30();
 extern u16 sub_0014EBEC(u16);
-extern u16 sub_00153344(const void*, u32);
 
 // unmatched (13w, regs): 0x003B24C8 sub_003B24C8
 void sub_003B24C8(Unk_MoveSlots* self, Unk_Pair* p)

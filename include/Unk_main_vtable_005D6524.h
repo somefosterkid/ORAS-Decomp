@@ -1,7 +1,7 @@
 #ifndef UNK_MAIN_VTABLE_005D6524_H
 #define UNK_MAIN_VTABLE_005D6524_H
 
-void sub_001609E0(void *);
+#include "proto/sub_001609E0.h"
 
 #include "types.h"
 

@@ -10,9 +10,9 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int _ZN25Unk_DllField_AA50Member08D1Ev(...);
-extern "C" int sub_DllField_00000860(...);
-extern "C" int sub_DllField_00002688(...);
-extern "C" int sub_DllField_00002710(...);
+extern "C" int f_DllField_00000860(...);
+extern "C" int f_DllField_00002688(...);
+extern "C" int f_DllField_00002710(...);
 extern "C" undefined4 sub_DllField_0004F7D0(void)
 
 {
@@ -22,9 +22,9 @@ extern "C" undefined4 sub_DllField_0004F7D0(void)
   
   iVar1 = sub_DllField_00001048();
   uVar2 = *(undefined4 *)(*(int *)(iVar1 + 0xc) + 0x1c);
-  sub_DllField_00000860(auStack_10);
-  sub_DllField_00002688(uVar2,auStack_10);
-  uVar2 = sub_DllField_00002710(auStack_10);
+  f_DllField_00000860(auStack_10);
+  f_DllField_00002688(uVar2,auStack_10);
+  uVar2 = f_DllField_00002710(auStack_10);
   uVar2 = sub_DllField_00002718(uVar2,1);
   _ZN25Unk_DllField_AA50Member08D1Ev(auStack_10);
   return uVar2;

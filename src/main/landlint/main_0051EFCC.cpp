@@ -8,7 +8,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_001CF360(...);
-extern "C" s32 sub_main_001D1DC8(...);
+extern "C" s32 sub_001D1DC8(...);
 extern "C" s32 sub_main_001D1E0C(...);
 
 
@@ -27,13 +27,13 @@ extern "C" s32 sub_main_0051EFCC(Unk_sub_main_0051EFCC_Arg0 *arg0) {
             }
         } else if (temp_r0 == 0) {
             if (arg0->m_18 != 0) {
-                sub_main_001D1DC8();
+                sub_001D1DC8();
                 arg0->m_18 = 0;
             }
             if (arg0->m_4 != 0) {
                 sub_main_001D0130();
             }
-            sub_main_001D1DC8(arg0);
+            sub_001D1DC8(arg0);
         }
     }
     return 0;

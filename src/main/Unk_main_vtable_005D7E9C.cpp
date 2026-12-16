@@ -1,9 +1,9 @@
 #include "Unk_main_vtable_005D7E9C.h"
+#include "proto/sub_0028D284.h"
 #include "proto/sub_00160F18.h"
 
 extern "C" u8 data_006126A8[];
 extern u32 data_00612584;
-void sub_0028D284(void* registry, void* obj);
 
 //! 0x0053475C Unk_main_vtable_005D7E9C::~Unk_main_vtable_005D7E9C@D1
 Unk_main_vtable_005D7E9C::~Unk_main_vtable_005D7E9C() {

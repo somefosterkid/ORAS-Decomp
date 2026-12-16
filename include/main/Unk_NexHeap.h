@@ -50,7 +50,7 @@ struct Unk_NexHeap {
 };
 
 void sub_003B6E34();
-void* sub_00184910(u32 size);
+#include "proto/sub_00184910.h"
 void* sub_003B6B04(u32 size);
 void* sub_003B6EC8(u32 size);
 

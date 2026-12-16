@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllHeading_000006E8.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllHeading_000006E8(void* allocation);
 
 // the base: its destructor frees the allocation at +0x14
 struct Unk_DllHeading_vtable_0001530C {

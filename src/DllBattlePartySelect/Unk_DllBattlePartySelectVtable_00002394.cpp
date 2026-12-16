@@ -1,7 +1,7 @@
 #include "DllBattlePartySelect/Unk_DllBattlePartySelectVtable_00002394.h"
+#include "proto/f_DllBattlePartySelect_00000260.h"
 
 void f_DllBattlePartySelect_00000258(PartySelectHeapObject* heap);
-void f_DllBattlePartySelect_00000260(void* allocation);
 
 // 0xA40 and 0xA8C: the deleting and the complete destructor
 //! DllBattlePartySelect:0x00000A40 _ZN39Unk_DllBattlePartySelectVtable_00002394D0Ev

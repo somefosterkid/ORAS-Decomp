@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-void f_DllPssPlaySelect_000002C0(void* allocation);
+#include "proto/f_DllPssPlaySelect_000002C0.h"
 
 // The base's destructor is inline here, so a derived destructor in the same unit inlines it too.
 // The class's fields and their names are guesses: only the offsets are the game's.

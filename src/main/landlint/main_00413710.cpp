@@ -82,7 +82,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_main_001003CC(...);
-extern "C" s32 sub_main_001003E8(...);
+extern "C" s32 sub_001003E8(...);
 
 
 
@@ -99,7 +99,7 @@ extern "C" s32 sub_main_00413710(void) {
             sub_main_00102DEC(&data_0068DE20, &data_005B0870);
             data_0062AC90.m_2 = 1U;
         }
-        data_0062AC90.m_14 = sub_main_001003E8(&data_0068DE20);
+        data_0062AC90.m_14 = sub_001003E8(&data_0068DE20);
         data_0062AC90.m_5 = 1U;
     }
     return data_0062AC90.m_14;

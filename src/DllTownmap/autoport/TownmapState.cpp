@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/sub_DllTownmap_000004C0.h"
 #include "DllTownmap/TownmapState.h"
 
-extern "C" void sub_DllTownmap_000004C0(TownmapState *s);
 extern "C" s16 sub_DllTownmap_00003D34(TownmapState *s);
 extern "C" s16 sub_DllTownmap_00003E78(TownmapState *s);
 

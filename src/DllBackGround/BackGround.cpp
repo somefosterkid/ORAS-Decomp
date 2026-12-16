@@ -1,26 +1,26 @@
 #include "DllBackGround/BackGround.h"
+#include "proto/f_DllBackGround_000002A8.h"
+#include "proto/f_DllBackGround_00000200.h"
+#include "proto/f_DllBackGround_00003674.h"
+#include "proto/f_DllBackGround_000003A0.h"
+#include "proto/f_DllBackGround_00000398.h"
+#include "proto/f_DllBackGround_000002B8.h"
+#include "proto/f_DllBackGround_000002B0.h"
+#include "proto/f_DllBackGround_000001C0.h"
+#include "proto/f_DllBackGround_000001B0.h"
+#include "proto/f_DllBackGround_000001A8.h"
+#include "proto/f_DllBackGround_00000198.h"
+#include "proto/f_DllBackGround_00000190.h"
+#include "proto/f_DllBackGround_00000188.h"
+#include "proto/f_DllBackGround_00000180.h"
 
 extern const s32 data_DllBackGround_000075EC[];
 extern const s32 data_DllBackGround_000075F8[];
 
 // import stubs of the module (names are placeholders)
-u32 f_DllBackGround_00000188(void *obj, s32 i);
-void f_DllBackGround_00000190(void *a, void *b, void *c, u32 d, u32 e, u32 f, u32 g);
 void f_DllBackGround_000001F8(void *a, BGHelper *b, u32 c);
-void f_DllBackGround_000001A8(void *a, BGHelper *b);
-void f_DllBackGround_000001B0(void *a, void *b);
 void f_DllBackGround_000001B8(void *a, void *b, u32 c);
-void f_DllBackGround_000001C0(void *a, void *b);
-void f_DllBackGround_00000180(u32 a, u32 b, u32 c);
-void f_DllBackGround_00003674(BackGround *self, s32 b);
-void f_DllBackGround_000002B8(void *p, u32 size);
-void f_DllBackGround_00000398(void *p);
-void f_DllBackGround_000003A0(void *p);
-void f_DllBackGround_00000200(void *a, u32 b);
-void f_DllBackGround_00000198(void *a, void *b, void *c, u32 d, u32 e);
 u32 f_DllBackGround_000001F0(void *a, u32 b);
-void f_DllBackGround_000002A8(void *a, void *b, void *c, u32 d, u32 e, u32 f);
-void f_DllBackGround_000002B0(void *a, void *b, void *c, u32 d, u32 e, u32 f);
 
 //! DllBackGround:0x000006AC _ZN10BackGround10f_000006ACEj
 void BackGround::f_000006AC(u32 a)

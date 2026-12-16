@@ -1,4 +1,5 @@
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
+#include "proto/f_DllBattle_00075DB4.h"
 
 // Battle hook helpers: the actor given by key 4 is tested, then a key is set or a message queued.
 u32 f_DllBattle_00071668(u8 key);
@@ -6,7 +7,6 @@ void f_DllBattle_0006B618(u32 key, u32 val);
 void f_DllBattle_00050DC0(u32 key, u32 val);
 Unk_DllBattle_FlagTable* f_DllBattle_00058C4C(u32 a, u32 b);
 bool f_DllBattle_00050988(Unk_DllBattle_FlagTable* t, u32 i);
-bool f_DllBattle_00075DB4(Unk_DllBattle_FlagTable* t, u32 i);
 bool f_DllBattle_0005BCEC(Unk_DllBattle_FlagTable* t, u32 i);
 
 //! DllBattle:0x000B915C f_DllBattle_000B915C

@@ -1,9 +1,9 @@
 #include "types.h"
+#include "proto/f_DllVSDemo_000003A8.h"
 #include "DllVSDemo/Unk_DllVSDemo_vtable_00003560.h"
 #include "DllVSDemo/Unk_DllVSDemo_vtable_000034CC.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllVSDemo_000003A8(void* allocation);
 
 // the base: its destructor frees the allocation at +0x14
 Unk_DllVSDemo_vtable_00003560::~Unk_DllVSDemo_vtable_00003560() {

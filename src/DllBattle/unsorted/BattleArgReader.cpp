@@ -58,7 +58,7 @@ void Unk_DllBattle_ArgReader::argLinkF1(Unk_DllBattle_FxObj* o, const Unk_DllBat
         float g = f;
         float h = g;
         u32 w = v;
-        sub_00111AF4(l->m_8, w, h);
+        sub_00111AF4(static_cast<Unk_DllBattle_Obj8*>(l->m_8), w, h);
     }
 }
 

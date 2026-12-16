@@ -1,4 +1,4 @@
-// the one declaration of sub_DllPoke3Select_000002F4 (g6t233 varext: 1 call sites agree on 4 arguments, paramcount.json)
+// the one declaration of sub_DllPoke3Select_000002F4 (g6t257 protofix --address DllPoke3Select:000002F4)
 #ifndef INCLUDE_PROTO_SUB_DLLPOKE3SELECT_000002F4_H
 #define INCLUDE_PROTO_SUB_DLLPOKE3SELECT_000002F4_H
 

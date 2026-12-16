@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_0014EA9C.h"
 #include "DllField/FieldScriptArgs.h"
 #include "DllField/Unk_Sub14E380.h"
 
@@ -11,7 +12,6 @@ extern u32 sub_003F2E08(u32 a, u32 b);
 extern u32 sub_003F2E24(u32 a, u32 b);
 extern u32 sub_003F63EC(void* p);
 extern u32 sub_003F5B1C(void* p);
-extern void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 extern Unk_Sub14E380* sub_0014E380();
 extern u32 sub_004A6EE4(void* p, u32 v);

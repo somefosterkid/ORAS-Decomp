@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_00160B24.h"
 #include "nn/nex/RecursiveMutex.h"
 
 extern "C" void sub_00132FC4(void* mutex);
@@ -6,7 +7,6 @@ extern "C" bool sub_00170A28(void* buf, u32 a, u32 b, u16 c);
 extern "C" void sub_00146078();
 extern "C" void sub_00170ABC(void* buf);
 extern "C" void sub_00178358(void* buf);
-extern "C" bool sub_00160B24(void* ctx, u32 state);
 extern "C" u32 sub_00173520(u32 maxVal);
 
 namespace nn {

@@ -10,7 +10,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattlePartySelect_00000190(...);
+extern "C" s32 f_DllBattlePartySelect_00000190(...);
 
 
 
@@ -24,7 +24,7 @@ extern "C" void sub_DllBattlePartySelect_000007E8(Unk_sub_DllBattlePartySelect_0
         return;
     }
     arg0->m_24->m_1 = 1;
-    sub_DllBattlePartySelect_00000190(arg0->m_4, 0);
+    f_DllBattlePartySelect_00000190(arg0->m_4, 0);
     arg0->m_29 = 1;
-    sub_DllBattlePartySelect_00000190(arg0->m_4, 0);
+    f_DllBattlePartySelect_00000190(arg0->m_4, 0);
 }

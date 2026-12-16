@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u32 sub_DllField_00003AF8(s32 a0);
+#include "proto/sub_DllField_00003AF8.h"
 
 #endif

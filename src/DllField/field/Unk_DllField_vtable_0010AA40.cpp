@@ -1,6 +1,6 @@
 #include "DllField/Unk_DllField_vtable_0010AA40.h"
+#include "proto/sub_003AA244.h"
 
-extern "C" void sub_003AA244(void* p);
 
 //! DllField:0x000B37AC _ZN28Unk_DllField_vtable_0010AA40D0Ev
 //! DllField:0x000B3800 _ZN28Unk_DllField_vtable_0010AA40D1Ev

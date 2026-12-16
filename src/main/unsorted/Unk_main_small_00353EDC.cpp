@@ -1,6 +1,10 @@
 #include "proto/sub_004C9138.h"
 #include "Unk_main_small_00353EDC.h"
+#include "proto/sub_0015EBE0.h"
+#include "proto/sub_00356324.h"
+#include "proto/sub_001F5DF8.h"
 #include "proto/sub_002FFAAC.h"
+#include "DllBattle/BtlLeafMisc.h"
 
 //! 0x00362814 sub_00362814
 void sub_00362814(Unk_main_00362814Obj *o, int row, u8 v) {
@@ -41,7 +45,6 @@ extern u32 sub_0045079C(void *, u32, u32, u32, u32);
 extern u32 sub_004506F0(void *, u32, u32, u32, u32);
 extern void *sub_00395B48(void *);
 extern void *sub_00138D54(void *);
-extern void *sub_001F5DF8(void *);
 extern void *sub_0012BAEC(void *);
 extern void sub_00129108(void *, void *);
 
@@ -192,7 +195,6 @@ void sub_0037189C(void *unused, u32 v) {
 extern void sub_0038E7C8(void *);
 extern void sub_0038D060(void *);
 extern void *sub_00123574(u32 size, void *heap);
-extern void sub_0015EBE0(void *p, u32 size);
 
 //! 0x00364DE8 sub_00364DE8
 void sub_00364DE8(Unk_main_00364DE8Obj *o) {
@@ -293,7 +295,6 @@ void sub_003627CC(Unk_main_0036Cleanup *o) {
 }
 
 extern u32 sub_004C8AD4(void *, u32);
-extern void sub_00111AF4(void *, u32, f32);
 
 //! 0x00365CF8 sub_00365CF8
 Unk_main_Pair2 *sub_00365CF8(Unk_main_Pair2 *o) {
@@ -348,7 +349,7 @@ void sub_003652DC(void *unused, void *h, u32 id) {
 //! 0x0036549C sub_0036549C
 void sub_0036549C(void *unused, void *h, u32 id, u32 v) {
     if (sub_0016B670(h, id) != 0)
-        sub_00111AF4(h, id, (f32)v);
+        sub_00111AF4(static_cast<Unk_DllBattle_Obj8*>(h), id, (f32)v);
 }
 
 //! 0x003616B0 sub_003616B0
@@ -453,7 +454,6 @@ void sub_0035744C(Unk_main_0035744COb *o, void *x) {
 }
 
 extern u32 sub_003560F0(void *);
-extern u32 sub_00356324(void *);
 extern void sub_00355F38(void *, u32);
 extern u32 sub_0013F8DC(void *);
 extern void sub_00370D2C(Unk_main_SubState *, u32);

@@ -7,7 +7,7 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" undefined4 * sub_main_0015EBB0(...);
+extern "C" undefined4 * sub_0015EBB0(...);
 extern "C" undefined1 * sub_main_001351E0(undefined1 *param_1)
 
 {
@@ -20,7 +20,7 @@ extern "C" undefined1 * sub_main_001351E0(undefined1 *param_1)
   param_1[8] = 0;
   param_1[9] = 0;
   param_1[10] = 0;
-  sub_main_0015EBB0(param_1 + 0xb,2,0xffffffff);
+  sub_0015EBB0(param_1 + 0xb,2,0xffffffff);
   *(undefined2 *)(param_1 + 5) = 0;
   return param_1;
 }

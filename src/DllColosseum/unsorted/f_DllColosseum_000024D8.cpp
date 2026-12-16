@@ -1,10 +1,10 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_DllColosseum_00000260.h"
+#include "proto/sub_DllColosseum_00000270.h"
 #include "DllColosseum/Unk_DllColosseum_vtable_000069C4.h"
 
-extern "C" void sub_DllColosseum_00000260(Unk_DllColosseum_vtable_000069C4 *view, int a, int b, int c);
 extern "C" void *sub_DllColosseum_00000268(Unk_DllColosseum_vtable_000069C4 *view);
-extern "C" void sub_DllColosseum_00000270(void *h, int a, int b, int c);
 extern "C" void sub_DllColosseum_00000360(void *p, int a, int b, int c, int d);
 
 //! DllColosseum:0x000024D8 f_DllColosseum_000024D8

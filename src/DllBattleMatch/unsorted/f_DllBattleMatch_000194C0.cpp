@@ -1,6 +1,6 @@
 #include "DllBattleMatch/Unk_MatchReady.h"
+#include "proto/f_DllBattleMatch_0000035C.h"
 
-bool f_DllBattleMatch_0000035C(void* checker, u32 slot, u32 param);
 void f_DllBattleMatch_000001C4(Unk_BattleMatchReady* self, bool ready);
 void f_DllBattleMatch_00000284(Unk_BattleMatchReady* self);
 

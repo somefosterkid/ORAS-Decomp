@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllSangoZukan_00002534(void *a0, s32 a1, s32 a2);
+#include "proto/sub_DllSangoZukan_00002534.h"
 
 #endif

@@ -1,6 +1,6 @@
 //! DllUSSecretBase:0x0000F7CC sub_DllUSSecretBase_0000F7CC
 #include "types.h"
-#include "proto/sub_DllUSSecretBase_000008B8.h"
+#include "proto/f_DllUSSecretBase_000008B8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -92,7 +92,7 @@ extern "C" s32 sub_DllUSSecretBase_0000F7CC(u8 *arg0, u32 arg1, u32 arg2) {
         if (((u32) temp_r3 <= arg1) && (arg1 < (u32) (temp_r3 + M2C_FIELD(arg0, u16 *, 0x3E)))) {
             temp_r1 = M2C_FIELD(arg0, u16 *, 0x3C);
             if ((temp_r1 <= arg2) && (arg2 < (u32) (temp_r1 + M2C_FIELD(arg0, u16 *, 0x40)))) {
-                return sub_DllUSSecretBase_000008B8(M2C_FIELD(arg0, u16 *, 4));
+                return f_DllUSSecretBase_000008B8(M2C_FIELD(arg0, u16 *, 4));
             }
         }
     }

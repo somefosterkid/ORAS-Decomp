@@ -1,15 +1,15 @@
 //@flags: O2
 //! DllBattleMatch:0x00010A70 sub_DllBattleMatch_00010A70
 #include "types.h"
+#include "proto/sub_DllBattleMatch_000001BC.h"
+#include "proto/sub_DllBattleMatch_000005CC.h"
 #include "DllBattleMatch/sub_DllBattleMatch_0000032C.h"
 #include "DllBattleMatch/Unk_sub_DllBattleMatch_00010A70_iVar1.h"
 #include "DllBattleMatch/Unk_sub_DllBattleMatch_00010A70_Arg0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-extern "C" void sub_DllBattleMatch_000001BC(u32 a, u32 b, u32 c);
 
-extern "C" int sub_DllBattleMatch_000005CC(u32 a0, s32 a1);
 extern "C" u32 sub_DllBattleMatch_00010A70(Unk_sub_DllBattleMatch_00010A70_Arg0 *param_1) {
   Unk_sub_DllBattleMatch_00010A70_iVar1 *iVar1;
   

@@ -7,6 +7,6 @@ struct PartySelectSub {
     u8 m_data[0x18];
 };
 
-void f_DllBattlePartySelect_000001B0(PartySelectSub* sub);
+#include "proto/f_DllBattlePartySelect_000001B0.h"
 
 #endif

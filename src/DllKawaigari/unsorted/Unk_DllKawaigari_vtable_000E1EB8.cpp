@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllKawaigari_00000480.h"
 #include "DllKawaigari/Unk_DllKawaigari_vtable_000E1EB8.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllKawaigari_00000480(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 

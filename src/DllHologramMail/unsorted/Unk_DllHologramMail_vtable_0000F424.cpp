@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllHologramMail_00000320.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F424.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllHologramMail_00000320(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 

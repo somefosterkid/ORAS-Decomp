@@ -1,12 +1,12 @@
 #include "proto/sub_001609E0.h"
+#include "proto/sub_002A4DBC.h"
+#include "proto/sub_0024FB14.h"
 
 extern void* sub_00218750(void* obj);
 extern void* sub_0021A6BC(void* obj);
 extern void* sub_002227CC(void* obj);
 extern void* sub_00228058(void* obj);
 extern void* sub_00229978(void* obj);
-extern void* sub_0024FB14(void* obj);
-extern void* sub_002A4DBC(void* obj);
 
 //! 0x00218740 sub_00218740
 void sub_00218740(void* obj) {

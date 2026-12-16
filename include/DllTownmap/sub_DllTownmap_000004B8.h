@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllTownmap_000004B8(s32 a0, s32 a1, s32 a2);
+#include "proto/sub_DllTownmap_000004B8.h"
 
 #endif

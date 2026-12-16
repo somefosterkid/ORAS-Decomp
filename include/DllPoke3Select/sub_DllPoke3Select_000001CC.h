@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_DllPoke3Select_000001CC(void *a0);
+#include "proto/sub_DllPoke3Select_000001CC.h"
 
 #endif

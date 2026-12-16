@@ -1,12 +1,12 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_00128200.h"
 #include "Unk_main_vtable_005DC640.h"
 #include "StreamTask.h"
 
 extern StreamHost* sub_00167314();
 extern StreamMsg* sub_00136570(StreamHost* h, u32 n);
 extern void sub_0013679C(StreamHost* h, StreamMsg* m);
-extern void sub_00128200(StreamHost* h, u32 v);
 //softfp-evidence: 0x0033217C vf2 (this fn) stores the float at [sp] before bl 0x33214c
 extern __softfp s8 sub_00332334(StreamSrc* s, StreamMsg* m, void* a, u32 b, f32 c);
 //softfp-evidence: 0x0033217C vf2 (this fn) stores the float at [sp] before bl 0x3328fc

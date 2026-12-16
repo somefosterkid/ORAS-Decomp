@@ -1,6 +1,6 @@
 #include "DllField/FieldJ.h"
+#include "proto/f_DllField_0006644C.h"
 
-void f_DllField_0006644C(FieldEvCtx* c);
 
 //! DllField:0x000E2EF8 f_DllField_000E2EF8
 f32 f_DllField_000E2EF8()
