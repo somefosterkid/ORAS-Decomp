@@ -7,6 +7,7 @@
 
 // Script argument stream: sub_003C4Exx/4Fxx read typed values out of it.
 struct Unk_DllBattle_ArgReader;
+struct Unk_DllBattle_FxEntity;
 
 struct Unk_DllBattle_Range {
     s32 m_begin;
@@ -52,7 +53,9 @@ struct Unk_DllBattle_FxObj {
     void* m_c8;
     u8 m_padcc[0xf8 - 0xcc];
     float m_f8;
-    u8 m_padfc[0x261 - 0xfc];
+    u8 m_padfc[0x194 - 0xfc];
+    void* m_194;
+    u8 m_pad198[0x261 - 0x198];
     u8 m_261;
     u8 m_pad262[0x2b0 - 0x262];
     Unk_DllBattle_FxTarget* m_2b0;
@@ -60,7 +63,9 @@ struct Unk_DllBattle_FxObj {
     s32 m_2d8[10];
     u32* m_300[20];
     u32* m_350[50];
-    Unk_DllBattle_FxLink* m_418[23];
+    Unk_DllBattle_FxLink* m_418[13];
+    Unk_DllBattle_FxEntity** m_44c[5];
+    s32 m_460[5];
     Unk_DllBattle_FxSlot* m_474[1];
 };
 
@@ -79,8 +84,8 @@ void f_DllBattle_0007C0D8(Unk_DllBattle_FxObj* o, const float* v);
 struct Unk_DllBattle_FxEntity {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual const float* vf2();
+    virtual void vf3(const float* v);
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
@@ -148,6 +153,7 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf68(bool a, u32 b);
 };
 Unk_DllBattle_FxEntity* f_DllBattle_00074614(Unk_DllBattle_FxObj* o, u32 id);
+void f_DllBattle_0005D04C(void* host, Unk_DllBattle_FxEntity* e, const float* pos, float* v, s32 range);
 s32 f_DllBattle_0005BA64(Unk_DllBattle_FxObj* o, u32 a);
 
 struct Unk_DllBattle_ArgReader {
@@ -162,6 +168,7 @@ struct Unk_DllBattle_ArgReader {
     void argSignVec(Unk_DllBattle_FxObj* o);
     void argLink(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
     void argFxFlag(Unk_DllBattle_FxObj* o);
+    void argAddPos(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
 };
 
 #endif

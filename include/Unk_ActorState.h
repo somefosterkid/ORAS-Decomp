@@ -43,8 +43,8 @@ struct Unk_ActorState {
     void Tick(Unk_ActorCtx* ctx);
 };
 
+#include "Unk_MainState.h"   // declares sub_00126174 (C++ linkage)
 extern "C" {
-void sub_00126174(s32 a, s32 b, s32 c);     // code.bin: bx lr, nothing else refers to it
 void sub_0019C8A0(void* a, u32 b, u32 c);
 void sub_0019C8C0();
 u32 sub_0019C8C8(void* a, Unk_ActorCtx* b);

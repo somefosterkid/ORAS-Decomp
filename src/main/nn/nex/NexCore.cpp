@@ -1,4 +1,5 @@
 #include "types.h"
+#include "nn_nex_qResult.h"
 #include "proto/sub_main_00168DCC.h"
 #include "LockedBlockReader.h"
 
@@ -28,12 +29,6 @@ namespace nn {namespace nex {
 }}
 #include "main/Holder138.h"
 namespace nn {namespace nex {
-
-struct qResult {
-    s32 m_code; // +0x00: >= 0 means success
-
-    bool IsSuccess() const;
-};
 
 }}
 #include "main/Sub0C.h"

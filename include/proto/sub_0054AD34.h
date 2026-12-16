@@ -6,6 +6,6 @@
 
 struct Unk_Dequant;
 
-const u16* sub_0054AD34(Unk_Dequant* p);
+const u16* sub_0054AD34(Unk_Dequant* p, f32 t);
 
 #endif
