@@ -11,7 +11,7 @@ extern "C" int sub_DllField_000018D0(...);
 extern "C" void sub_DllField_0002B14C(int param_1,int param_2)
 
 {
-  sub_DllField_000018D0();
+  sub_DllField_000018D0(param_1, param_2);
   *(int *)(param_1 + 0x30) = param_2;
   *(undefined4 *)(param_1 + 0x34) =
        *(undefined4 *)(*(int *)(*(int *)(param_2 + 0x48) + 0x164) + 0xc);

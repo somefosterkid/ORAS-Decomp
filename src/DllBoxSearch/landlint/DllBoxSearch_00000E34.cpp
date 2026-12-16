@@ -48,7 +48,7 @@ extern "C" s32 sub_DllBoxSearch_00000E34(Unk_sub_DllBoxSearch_00000E34_Arg0 *arg
             temp_r0_3->m_0->m_4(temp_r0_3);
         }
         if (arg0->m_28->m_18 != 0) {
-            sub_DllBoxSearch_000002A8();
+            sub_DllBoxSearch_000002A8(arg0->m_28->m_18);
             _ZdlPv();
         }
         temp_r0_4 = arg0->m_28->m_4->m_14;

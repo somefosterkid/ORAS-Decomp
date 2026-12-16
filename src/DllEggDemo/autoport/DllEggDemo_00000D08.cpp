@@ -148,7 +148,7 @@ extern "C" u8 *sub_DllEggDemo_00000D08(u8 *arg0) {
     sub_DllEggDemo_00000340(M2C_FIELD(arg0, u8 ***, 0x10), 1, M2C_FIELD(arg0, s32 *, 0x34));
     sub_DllEggDemo_000003B0(M2C_FIELD(arg0, s32 *, 0x14));
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        sub_DllEggDemo_000003B8();
+        sub_DllEggDemo_000003B8(M2C_FIELD(arg0, s32 *, 0x14));
         _ZdlPv();
     }
     sub_DllEggDemo_000003C0(M2C_FIELD(arg0, u8 ***, 0x10));
@@ -168,7 +168,7 @@ extern "C" u8 *sub_DllEggDemo_00000D08(u8 *arg0) {
     if (temp_r0_5 != 0) {
         M2C_FIELD(*temp_r0_5, s32 (**)(...), 4)(temp_r0_5);
     }
-    sub_DllEggDemo_00000408(M2C_FIELD(arg0, s32 *, 8));
-    sub_DllEggDemo_00000410();
+    s32 afret0 = sub_DllEggDemo_00000408(M2C_FIELD(arg0, s32 *, 8));
+    sub_DllEggDemo_00000410(afret0);
     return arg0;
 }

@@ -15,7 +15,7 @@ extern "C" void sub_main_003590AC(Unk_sub_main_003590AC_Arg0 *param_1, undefined
 {
   int iVar1;
   
-  iVar1 = sub_main_0035A444();
+  iVar1 = sub_main_0035A444(param_1, param_2);
   sub_main_0034B304(param_1->m_78,iVar1,param_3);
   *(undefined4 *)(param_1->m_7c + iVar1 * 4) = param_3;
   return;

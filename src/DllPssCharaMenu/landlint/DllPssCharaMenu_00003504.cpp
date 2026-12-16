@@ -14,13 +14,13 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllPssCharaMenu_000007C4(...);
 
 
-extern "C" s32 sub_DllPssCharaMenu_00003504(Unk_sub_DllPssCharaMenu_00003504_Arg0 *arg0) {
+extern "C" s32 sub_DllPssCharaMenu_00003504(Unk_sub_DllPssCharaMenu_00003504_Arg0 *arg0, s32 af_p1, s32 af_p2, s32 af_p3) {
     s32 temp_r5;
     Unk_sub_DllPssCharaMenu_00003504_temp_r0 *temp_r0;
     Unk_sub_DllPssCharaMenu_00003504_temp_r4 *temp_r4;
 
     temp_r4 = arg0->m_24;
-    temp_r5 = sub_DllPssCharaMenu_000007C4(temp_r4);
+    temp_r5 = sub_DllPssCharaMenu_000007C4(temp_r4, af_p1, af_p2, af_p3);
     temp_r0 = temp_r4->m_c;
     if (temp_r0 != 0) {
         temp_r0->m_0->m_20(temp_r0);

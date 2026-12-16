@@ -11,9 +11,9 @@ extern "C" int sub_DllFriendEntry_000003D0(...);
 extern "C" int sub_DllFriendEntry_00000488(...);
 extern "C" void sub_DllFriendEntry_000027A8(Unk_DllFriendEntry_vtable_00003400 *param_1)
 {
-  sub_DllFriendEntry_000003D0();
+  sub_DllFriendEntry_000003D0(param_1);
   if (param_1->m_78 != (Unk_DllFriendEntry_vtable_00003400_Poly *)0x0) {
-    sub_DllFriendEntry_00000488();
+    sub_DllFriendEntry_00000488(param_1->m_78);
     return;
   }
   return;

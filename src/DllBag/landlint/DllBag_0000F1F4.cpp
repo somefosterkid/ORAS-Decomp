@@ -24,12 +24,12 @@ extern "C" s32 sub_DllBag_0000AC64(...);
 
 
 
-extern "C" s32 sub_DllBag_0000F1F4(Unk_sub_DllBag_0000F1F4_Arg0 *arg0) {
+extern "C" s32 sub_DllBag_0000F1F4(Unk_sub_DllBag_0000F1F4_Arg0 *arg0, s32 af_p1) {
     u32 temp_r5;
     Unk_sub_DllBag_0000F1F4_temp_r4 *temp_r4;
 
     temp_r4 = arg0->m_58;
-    sub_DllBag_000002A8(temp_r4->m_24);
+    sub_DllBag_000002A8(temp_r4->m_24, af_p1);
     sub_DllBag_000002B0(temp_r4->m_24);
     if (sub_DllBag_000002B8(temp_r4->m_24) != 0) {
         temp_r5 = sub_DllBag_000002C0(temp_r4->m_24);

@@ -11,6 +11,6 @@ extern "C" s32 sub_DllBattlePartySelect_00000330(...);
 
 
 extern "C" void sub_DllBattlePartySelect_00001204(Unk_sub_DllBattlePartySelect_00001204_Arg0 *arg0) {
-    sub_DllBattlePartySelect_00000330();
+    sub_DllBattlePartySelect_00000330(arg0);
     sub_DllBattlePartySelect_00000338(arg0->m_84);
 }

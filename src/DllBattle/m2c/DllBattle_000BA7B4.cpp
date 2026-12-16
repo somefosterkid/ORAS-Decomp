@@ -96,7 +96,7 @@ extern "C" void sub_DllBattle_000BA7B4(s32 arg0, s32 arg1, s32 arg2) {
     if (sub_DllBattle_00071668(3) == arg2) {
         temp_r0 = sub_DllBattle_0006FCC0(arg1, 0x1C, arg2);
         M2C_FIELD(temp_r0, s8 *, 4) = 5;
-        M2C_FIELD(temp_r0, s32 *, 8) = sub_DllBattle_0004FD78();
+        M2C_FIELD(temp_r0, s32 *, 8) = sub_DllBattle_0004FD78(5);
         sub_DllBattle_00051210(temp_r0 + 0xC, 1, 0x78);
         sub_DllBattle_0006D88C(arg1, temp_r0);
     }

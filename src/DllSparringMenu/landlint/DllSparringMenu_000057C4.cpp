@@ -10,10 +10,10 @@ extern "C" s32 sub_DllSparringMenu_00000638(...);
 extern "C" s32 sub_DllSparringMenu_00004E24(...);
 
 
-extern "C" s32 sub_DllSparringMenu_000057C4(Unk_sub_DllSparringMenu_000057C4_Arg0 *arg0) {
+extern "C" s32 sub_DllSparringMenu_000057C4(Unk_sub_DllSparringMenu_000057C4_Arg0 *arg0, s32 af_p1) {
     s32 temp_r0;
 
-    temp_r0 = sub_DllSparringMenu_00004E24(arg0->m_24);
+    temp_r0 = sub_DllSparringMenu_00004E24(arg0->m_24, af_p1);
     if ((temp_r0 != 0) && (temp_r0 != 1)) {
         sub_DllSparringMenu_00000638(0, 0, 0);
         return 1;

@@ -26,7 +26,7 @@ extern "C" void sub_DllSecretBaseQR_000022DC(Unk_sub_DllSecretBaseQR_000022DC_Ar
     sub_DllSecretBaseQR_00000438(sub_DllSecretBaseQR_00000430(), &arg0->m_78);
     sub_DllSecretBaseQR_00000440(arg0->m_1f4, 1, 0);
     if (arg0->m_208 != 0) {
-        sub_DllSecretBaseQR_00000448();
+        sub_DllSecretBaseQR_00000448(arg0->m_208);
         sub_DllSecretBaseQR_00000450(arg0->m_208);
     }
     temp_r0 = arg0->m_204;
@@ -36,7 +36,7 @@ extern "C" void sub_DllSecretBaseQR_000022DC(Unk_sub_DllSecretBaseQR_000022DC_Ar
     }
     arg0->m_208 = 0;
     if (arg0->m_20c != 0) {
-        sub_DllSecretBaseQR_00000198();
+        sub_DllSecretBaseQR_00000198(arg0->m_20c);
         arg0->m_20c = 0;
     }
 }

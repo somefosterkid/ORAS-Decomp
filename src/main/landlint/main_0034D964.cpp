@@ -15,7 +15,7 @@ extern "C" void sub_main_0034D964(Unk_sub_main_0034D964_Arg0 *arg0, s32 arg1, s3
     Unk_sub_main_0034D964_temp_r0 *temp_r0;
 
     if (arg0->m_8 != 0) {
-        temp_r0 = (Unk_sub_main_0034D964_temp_r0 *)sub_main_004C9138();
+        temp_r0 = (Unk_sub_main_0034D964_temp_r0 *)sub_main_004C9138(arg0->m_8, arg1);
         temp_r0->m_b7 = (u8) ((temp_r0->m_b7 & 0xFE) | arg2);
         return;
     }

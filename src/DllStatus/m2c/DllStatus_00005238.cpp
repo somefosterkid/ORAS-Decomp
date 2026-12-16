@@ -85,5 +85,5 @@ extern "C" s32 sub_DllStatus_00000598(...);
 
 
 extern "C" void sub_DllStatus_00005238(u8 *arg0, s32 arg1, s32 arg2) {
-    sub_DllStatus_00000590(sub_DllStatus_00000598(M2C_FIELD(arg0, s32 *, 8)), arg2);
+    sub_DllStatus_00000590(sub_DllStatus_00000598(M2C_FIELD(arg0, s32 *, 8), arg1), arg2);
 }

@@ -88,7 +88,7 @@ extern "C" void sub_DllField_0001BB78(s32 *arg0, s32 arg1, s32 arg2) {
     u32 temp_r0;
     u8 *temp_r0_2;
 
-    temp_r0 = sub_DllField_0008D428();
+    temp_r0 = sub_DllField_0008D428(arg0, arg1);
     if ((temp_r0 != -1U) && (temp_r0 < 0x5AU)) {
         temp_r0_2 = (u8 *) (temp_r0 + *arg0);
         if (temp_r0_2 != 0) {

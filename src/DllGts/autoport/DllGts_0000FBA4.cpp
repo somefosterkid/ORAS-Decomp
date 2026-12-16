@@ -17,7 +17,7 @@ extern "C" void sub_DllGts_0000FBA4(int param_1)
   undefined1 auStack_20 [12];
   undefined1 auStack_14 [4];
   
-  uVar1 = sub_DllGts_00000C1C();
+  uVar1 = sub_DllGts_00000C1C(param_1);
   auStack_14[0] = 0;
   sub_DllGts_00000C24(auStack_20,auStack_14);
   uVar3 = 0;

@@ -8,6 +8,6 @@ extern "C" s32 sub_DllField_000893AC(...);
 
 
 extern "C" void sub_DllField_00028FE0(s32 arg0) {
-    sub_DllField_00001910();
+    sub_DllField_00001910(arg0);
     sub_DllField_000893AC(arg0);
 }

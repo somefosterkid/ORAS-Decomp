@@ -12,14 +12,14 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllCommWait_00000340(...);
-extern "C" bool sub_DllCommWait_000007D4(Unk_DllBattlePartySelectVtable_00002394 *param_1)
+extern "C" bool sub_DllCommWait_000007D4(Unk_DllBattlePartySelectVtable_00002394 *param_1, s32 af_p1)
 {
   int iVar1;
   PartySelectUi *self;
   Unk_DllBattlePartySelectVtable_00002378 *pUVar2;
   
   pUVar2 = param_1->m_proc;
-  iVar1 = sub_DllCommWait_00000340(pUVar2);
+  iVar1 = sub_DllCommWait_00000340(pUVar2, af_p1);
   self = pUVar2->m_ui;
   if (self != (PartySelectUi *)0x0) {
     self->vf8();

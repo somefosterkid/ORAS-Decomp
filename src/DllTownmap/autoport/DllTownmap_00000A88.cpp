@@ -11,7 +11,7 @@ extern "C" void sub_DllTownmap_00000C3C(...);
 extern "C" undefined4 sub_DllTownmap_00000A88(u8 *param_1)
 
 {
-  sub_DllTownmap_00000C3C();
+  sub_DllTownmap_00000C3C(param_1);
   *(undefined4 *)(param_1 + 0xc) = 0;
   return *(undefined4 *)(param_1 + 0x10);
 }

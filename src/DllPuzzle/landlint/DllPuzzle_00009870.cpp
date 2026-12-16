@@ -40,7 +40,7 @@ extern "C" Unk_sub_DllPuzzle_00009870_Arg0 *sub_DllPuzzle_00009870(Unk_sub_DllPu
 
     sub_DllPuzzle_00000998(arg0->m_28);
     if (arg0->m_28 != 0) {
-        sub_DllPuzzle_000009A0();
+        sub_DllPuzzle_000009A0(arg0->m_28);
         _ZdlPv();
     }
     temp_r0 = arg0->m_3c;
@@ -59,7 +59,7 @@ extern "C" Unk_sub_DllPuzzle_00009870_Arg0 *sub_DllPuzzle_00009870(Unk_sub_DllPu
         arg0->m_30 = 0;
     }
     if (arg0->m_24 != 0) {
-        sub_DllPuzzle_000009A8();
+        sub_DllPuzzle_000009A8(arg0->m_24);
         _ZdlPv();
     }
     temp_r0_4 = arg0->m_20;
@@ -67,15 +67,15 @@ extern "C" Unk_sub_DllPuzzle_00009870_Arg0 *sub_DllPuzzle_00009870(Unk_sub_DllPu
         temp_r0_4->m_0->m_4(temp_r0_4);
     }
     if (arg0->m_1c != 0) {
-        sub_DllPuzzle_000009B0();
+        sub_DllPuzzle_000009B0(arg0->m_1c);
         _ZdlPv();
     }
     if (arg0->m_18 != 0) {
         sub_DllPuzzle_000009B8();
         _ZdlPv();
     }
-    sub_DllPuzzle_000002C8(arg0->m_14);
-    sub_DllPuzzle_000009C0();
-    sub_DllPuzzle_000009C8();
+    s32 afret0 = sub_DllPuzzle_000002C8(arg0->m_14);
+    s32 afret1 = sub_DllPuzzle_000009C0(afret0);
+    sub_DllPuzzle_000009C8(afret1);
     return arg0;
 }

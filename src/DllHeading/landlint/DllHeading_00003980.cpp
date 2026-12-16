@@ -34,7 +34,7 @@ extern "C" Unk_sub_DllHeading_00003980_Arg0 *sub_DllHeading_00003980(Unk_sub_Dll
     Unk_sub_DllHeading_00003980_temp_r0_3 *temp_r0_3;
 
     if (arg0->m_48 != 0) {
-        sub_DllHeading_000004F0();
+        sub_DllHeading_000004F0(arg0->m_48);
         _ZdlPv();
     }
     temp_r0 = arg0->m_44;
@@ -42,20 +42,20 @@ extern "C" Unk_sub_DllHeading_00003980_Arg0 *sub_DllHeading_00003980(Unk_sub_Dll
         temp_r0->m_0->m_4(temp_r0);
     }
     if (arg0->m_1c != 0) {
-        sub_DllHeading_000004F8();
+        sub_DllHeading_000004F8(arg0->m_1c);
         _ZdlPv();
     }
     if (arg0->m_18 != 0) {
-        sub_DllHeading_00000500();
+        sub_DllHeading_00000500(arg0->m_18);
         _ZdlPv();
     }
     if (arg0->m_14 != 0) {
         sub_DllHeading_00000508();
         _ZdlPv();
     }
-    sub_DllHeading_000002C8(arg0->m_10);
-    sub_DllHeading_00000510();
-    sub_DllHeading_00000518();
+    s32 afret0 = sub_DllHeading_000002C8(arg0->m_10);
+    s32 afret1 = sub_DllHeading_00000510(afret0);
+    sub_DllHeading_00000518(afret1);
     temp_r0_2 = arg0->m_8;
     if (temp_r0_2 != 0) {
         temp_r0_2->m_0->m_4(temp_r0_2);

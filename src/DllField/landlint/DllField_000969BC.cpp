@@ -14,8 +14,8 @@ extern "C" void sub_DllField_000969BC(Unk_sub_DllField_000969BC_Arg0 *param_1)
 {
   int iVar1;
   
-  sub_DllField_00001048();
-  sub_DllField_000013E0();
+  s32 afret0 = sub_DllField_00001048();
+  sub_DllField_000013E0(afret0);
   iVar1 = param_1->m_4;
   if (*(int **)(iVar1 + 4) != (int *)0x0) {
     (**(code **)(**(int **)(iVar1 + 4) + 8))(*(int **)(iVar1 + 4));

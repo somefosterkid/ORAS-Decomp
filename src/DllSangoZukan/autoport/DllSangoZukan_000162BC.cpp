@@ -96,7 +96,7 @@ extern "C" s32 sub_DllSangoZukan_000162BC(s32 arg0, s32 arg1, s32 arg2) {
     u8 *temp_r0_3;
 
     var_r5 = 0;
-    temp_r0 = sub_DllSangoZukan_0001A320();
+    temp_r0 = sub_DllSangoZukan_0001A320(arg0, arg1);
     if ((temp_r0 != 0) && (M2C_FIELD(temp_r0, u8 *, 0x10) == 2)) {
         temp_r0_2 = M2C_FIELD(temp_r0, u8 **, 0x18);
         M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (u8) ((M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xFE) | arg2);

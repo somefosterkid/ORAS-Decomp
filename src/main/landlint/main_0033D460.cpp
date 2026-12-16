@@ -26,7 +26,7 @@ extern "C" void sub_main_0033D460(Unk_sub_main_0033D460_Arg0 *arg0) {
     Unk_sub_main_0033D460_temp_r0 *temp_r0;
 
     if (arg0->m_7c != 0) {
-        sub_main_00139DA4();
+        sub_main_00139DA4(arg0->m_7c);
         arg0->m_7c = 0;
     }
     if (arg0->m_5c != 0) {

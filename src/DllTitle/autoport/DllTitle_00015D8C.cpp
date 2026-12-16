@@ -12,7 +12,7 @@ extern "C" int sub_DllTitle_00000220(...);
 extern "C" int * sub_DllTitle_00015D8C(int *param_1)
 
 {
-  sub_DllTitle_00000218();
+  sub_DllTitle_00000218(param_1);
   if (*param_1 != 0) {
     sub_DllTitle_00000220();
     *param_1 = 0;

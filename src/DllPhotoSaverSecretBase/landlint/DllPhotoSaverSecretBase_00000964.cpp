@@ -24,7 +24,7 @@ extern "C" void sub_DllPhotoSaverSecretBase_00000964(Unk_sub_DllPhotoSaverSecret
     Unk_sub_DllPhotoSaverSecretBase_00000964_temp_r0 *temp_r0;
 
     if (arg0->m_80 != 0) {
-        sub_DllPhotoSaverSecretBase_00000210();
+        sub_DllPhotoSaverSecretBase_00000210(arg0->m_80);
         _ZdlPv();
         arg0->m_80 = 0;
     }
@@ -33,9 +33,9 @@ extern "C" void sub_DllPhotoSaverSecretBase_00000964(Unk_sub_DllPhotoSaverSecret
         temp_r0->m_0->m_4(temp_r0);
         arg0->m_84 = 0;
     }
-    sub_DllPhotoSaverSecretBase_00000218(arg0);
-    sub_DllPhotoSaverSecretBase_00000220();
-    sub_DllPhotoSaverSecretBase_00000218(arg0);
-    sub_DllPhotoSaverSecretBase_00000228();
+    s32 afret0 = sub_DllPhotoSaverSecretBase_00000218(arg0);
+    sub_DllPhotoSaverSecretBase_00000220(afret0);
+    s32 afret1 = sub_DllPhotoSaverSecretBase_00000218(arg0);
+    sub_DllPhotoSaverSecretBase_00000228(afret1);
     sub_DllPhotoSaverSecretBase_00000230(arg0);
 }

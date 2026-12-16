@@ -20,8 +20,8 @@ extern "C" void sub_DllBattle_000C8FAC(undefined4 param_1,undefined4 param_2,int
   
   iVar2 = sub_DllBattle_00071668(4);
   if (iVar2 == param_3) {
-    sub_DllBattle_0004FD94(param_2);
-    iVar2 = sub_DllBattle_0004F9EC();
+    s32 afret0 = sub_DllBattle_0004FD94(param_2);
+    iVar2 = sub_DllBattle_0004F9EC(afret0);
     if (iVar2 != 0) {
       sVar1 = sub_DllBattle_00071668(0x1e);
       iVar2 = sub_DllBattle_0004FE40(sVar1);

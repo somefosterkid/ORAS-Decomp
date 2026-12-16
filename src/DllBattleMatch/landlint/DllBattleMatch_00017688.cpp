@@ -32,8 +32,8 @@ extern "C" bool sub_DllBattleMatch_00017688(u8 *param_1)
     }
     uVar2 = sub_DllBattleMatch_00000C34();
     sub_DllBattleMatch_00000C84(uVar2,param_1 + 0x54);
-    sub_DllBattleMatch_00000C34();
-    sub_DllBattleMatch_00000C8C();
+    s32 afret0 = sub_DllBattleMatch_00000C34();
+    sub_DllBattleMatch_00000C8C(afret0);
     iVar1 = *(int *)(param_1 + 0x14);
     *(undefined1 *)(iVar1 + 0xd0) = 0;
     sub_DllBattleMatch_000005CC(*(undefined4 *)(iVar1 + 0xcc),0);

@@ -84,8 +84,8 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllBattle_0006B568(...);
 
 
-extern "C" void sub_DllBattle_000CC4A0(s32 arg0, s32 arg1, s32 arg2) {
-    if (sub_DllBattle_0006B568(arg1, arg2, 0xC) != 0) {
+extern "C" void sub_DllBattle_000CC4A0(s32 arg0, s32 arg1, s32 arg2, s32 af_p3) {
+    if (sub_DllBattle_0006B568(arg1, arg2, 0xC, af_p3) != 0) {
         sub_DllBattle_0004EAC4(arg1, arg2, 4);
     }
 }

@@ -37,7 +37,7 @@ extern "C" void sub_main_0048A904(Unk_sub_main_0048A904_Arg0 *arg0) {
             arg0->m_10 = 0;
         }
         if (arg0->m_18 != 0) {
-            sub_main_00139DA4();
+            sub_main_00139DA4(arg0->m_18);
             arg0->m_18 = 0;
         }
     }

@@ -30,7 +30,7 @@ extern "C" s32 sub_DllTitle_00016EF8(Unk_sub_DllTitle_00016EF8_Arg0 *arg0) {
         temp_r0->m_0->m_10(temp_r0);
     }
     if (arg0->m_34 != 0) {
-        sub_DllTitle_00000560();
+        sub_DllTitle_00000560(arg0->m_34);
         _ZdlPv();
     }
     sub_DllTitle_00000568(arg0->m_30);

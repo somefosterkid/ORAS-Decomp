@@ -50,7 +50,7 @@ extern "C" void sub_DllSangoIntro_0000156C(Unk_sub_DllSangoIntro_0000156C_Arg0 *
     }
     sub_DllSangoIntro_00000340(arg0->m_10);
     if (arg0->m_10 != 0) {
-        sub_DllSangoIntro_00000348();
+        sub_DllSangoIntro_00000348(arg0->m_10);
         _ZdlPv();
     }
     sub_DllSangoIntro_00000358(arg0->m_c);

@@ -85,6 +85,6 @@ extern "C" s32 sub_DllBattleMatch_0000E928(...);
 
 
 extern "C" void sub_DllBattleMatch_000086B8(s32 arg0) {
-    sub_DllBattleMatch_0000E928();
+    sub_DllBattleMatch_0000E928(arg0);
     sub_DllBattleMatch_000007DC(arg0 + 0x60);
 }

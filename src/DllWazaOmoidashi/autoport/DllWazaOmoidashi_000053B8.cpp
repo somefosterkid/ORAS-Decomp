@@ -94,7 +94,7 @@ extern "C" s32 sub_DllWazaOmoidashi_000053B8(u8 *arg0) {
     s32 var_r0;
     s32 var_r5;
 
-    temp_r6 = sub_DllWazaOmoidashi_00000700();
+    temp_r6 = sub_DllWazaOmoidashi_00000700(arg0);
     if (sub_DllWazaOmoidashi_000003E0(M2C_FIELD(arg0_c49, s32 *, 0x98)) != 0) {
         var_r5 = 1;
     } else {

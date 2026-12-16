@@ -91,7 +91,7 @@ extern "C" s32 sub_DllBattle_0004FD94(...);
 extern "C" void sub_DllBattle_000C1628(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r4;
 
-    if ((sub_DllBattle_00071668(3) == arg2) && ((temp_r4 = sub_DllBattle_0004FD94(arg1), (sub_DllBattle_0004F314() != 0)) || (temp_r4 == 3) || (temp_r4 == 4))) {
+    if ((sub_DllBattle_00071668(3) == arg2) && ((temp_r4 = sub_DllBattle_0004FD94(arg1), (sub_DllBattle_0004F314(temp_r4) != 0)) || (temp_r4 == 3) || (temp_r4 == 4))) {
         sub_DllBattle_00050DC0(0x32, 0x800);
     }
 }

@@ -39,7 +39,7 @@ extern "C" void sub_DllField_00070584(Unk_sub_DllField_00070584_Arg0 *arg0, s32 
 
     temp_r6 = sub_DllField_000005C8(arg0->m_18->m_38);
     if (arg0->m_48 != 0) {
-        sub_DllField_00003D88();
+        sub_DllField_00003D88(arg0->m_48);
         temp_r0 = arg0->m_48;
         if (temp_r0 != 0) {
             temp_r0->m_0->m_8(temp_r0);

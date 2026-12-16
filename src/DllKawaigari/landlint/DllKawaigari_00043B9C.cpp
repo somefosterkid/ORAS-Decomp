@@ -50,23 +50,23 @@ extern "C" Unk_sub_DllKawaigari_00043B9C_Arg0 *sub_DllKawaigari_00043B9C(Unk_sub
     }
     sub_DllKawaigari_00000310(arg0->m_38);
     if (arg0->m_30 != 0) {
-        sub_DllKawaigari_00000D98();
+        sub_DllKawaigari_00000D98(arg0->m_30);
         _ZdlPv();
     }
     if (arg0->m_34 != 0) {
-        sub_DllKawaigari_00000D98();
+        sub_DllKawaigari_00000D98(arg0->m_34);
         _ZdlPv();
     }
     if (arg0->m_24 != 0) {
-        sub_DllKawaigari_00000DA0();
+        sub_DllKawaigari_00000DA0(arg0->m_24);
         _ZdlPv();
     }
     if (arg0->m_20 != 0) {
-        sub_DllKawaigari_00000DA8();
+        sub_DllKawaigari_00000DA8(arg0->m_20);
         _ZdlPv();
     }
     if (arg0->m_44 != 0) {
-        sub_DllKawaigari_00000DB0();
+        sub_DllKawaigari_00000DB0(arg0->m_44);
         _ZdlPv();
     }
     temp_r0_4 = arg0->m_40;

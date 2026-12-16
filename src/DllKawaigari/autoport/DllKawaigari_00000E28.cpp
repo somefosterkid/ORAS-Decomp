@@ -9,13 +9,13 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllKawaigari_00000198(...);
 //! DllKawaigari:0x00000E28 sub_DllKawaigari_00000E28
-extern "C" undefined4 sub_DllKawaigari_00000E28(int param_1,undefined1 param_2)
+extern "C" undefined4 sub_DllKawaigari_00000E28(int param_1,undefined1 param_2, s32 af_p2, s32 af_p3)
 {
   undefined1 param_2_c71;
   int param_1_c92 = param_1;
   int iVar1;
   
-  iVar1 = sub_DllKawaigari_00000198();
+  iVar1 = sub_DllKawaigari_00000198(param_1, param_2, af_p2, af_p3);
   int param_1_c92_t69 = param_1_c92;
   param_2_c71 = param_2;
   *(undefined1 *)(param_1_c92_t69 + iVar1) = param_2_c71;

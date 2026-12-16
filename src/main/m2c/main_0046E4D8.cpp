@@ -11,7 +11,7 @@ extern "C" s32 sub_main_0046E6DC(s32 arg0) {
     s32 temp_r0;
     s32 temp_r4;
 
-    temp_r4 = sub_main_00153310();
+    temp_r4 = sub_main_00153310(arg0);
     temp_r0 = sub_main_001532D8(arg0);
     if (temp_r4 != 0x2CC) {
         if (((temp_r4 - 0x200) - 0x86) == 0) {

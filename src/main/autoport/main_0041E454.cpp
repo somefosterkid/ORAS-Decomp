@@ -91,7 +91,7 @@ extern "C" void sub_main_0041E454(u8 *arg0, s32 arg1, s32 arg2) {
     u8* arg0_c61;
     s32 var_r0;
 
-    var_r0 = sub_main_001235A8(0x78);
+    var_r0 = sub_main_001235A8(0x78, arg1);
     if (var_r0 != 0) {
         var_r0 = sub_main_0011CA2C(var_r0, arg1_c88, 0x5C, arg2_c85);
     }

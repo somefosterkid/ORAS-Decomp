@@ -23,7 +23,7 @@ extern "C" s32 sub_DllSangoZukan_00002E64(Unk_sub_DllSangoZukan_00002E64_Arg0 *a
         sub_DllSangoZukan_00002EB4(arg0);
         break;
     case 2:
-        sub_DllSangoZukan_000027F4(arg0);
+        sub_DllSangoZukan_000027F4(arg0, arg0->m_34);
         break;
     case 3:
         sub_DllSangoZukan_00002AB8(arg0);

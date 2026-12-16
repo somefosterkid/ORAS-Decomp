@@ -86,8 +86,8 @@ extern "C" void sub_DllBattle_000BB158(s32 arg0, s32 arg1, s8 arg2) {
         }
         temp_r0_3 = var_r4 & 0x1F;
         temp_r4 = temp_r0_3 | (temp_r0_3 << 5) | 0x4800;
-        sub_DllBattle_00058C4C(arg1, arg2);
-        if (sub_DllBattle_00076DB0() != temp_r4) {
+        s32 afret0 = sub_DllBattle_00058C4C(arg1, arg2);
+        if (sub_DllBattle_00076DB0(afret0) != temp_r4) {
             temp_r0_4 = (Unk_sub_DllBattle_000BB158_temp_r0_4 *)sub_DllBattle_0006FCC0(arg1, 0x13, arg2);
             temp_r0_4->m_4 = temp_r4;
             temp_r0_4->m_6 = arg2;

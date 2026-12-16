@@ -14,7 +14,7 @@ extern "C" int sub_DllField_000412F0(undefined4 *param_1)
 {
   int iVar1;
   
-  iVar1 = sub_DllField_000812EC();
+  iVar1 = sub_DllField_000812EC(param_1);
   if (iVar1 == 1) {
     sub_DllField_00001F00(*param_1,0);
   }

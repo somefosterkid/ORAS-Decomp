@@ -17,6 +17,6 @@ extern "C" s32 sub_main_0012C8D4(...);
 extern "C" void sub_main_0041B5B0(Unk_sub_main_0041B5B0_Arg0 *arg0, s32 arg1) {
     arg0->m_8 = arg1;
     sub_00126174(sub_main_0011EC64(), 0);
-    sub_main_00139C4C();
-    sub_main_0012C8D4();
+    s32 afret0 = sub_main_00139C4C();
+    sub_main_0012C8D4(afret0);
 }

@@ -104,8 +104,8 @@ extern "C" void sub_DllBattle_000B8FF8(s32 arg0, s32 arg1, s8 arg2) {
 
     if (sub_DllBattle_00071668(3) == arg2) {
         temp_r0 = sub_DllBattle_00058C4C(arg1, arg2);
-        sub_DllBattle_0005ADD4(temp_r0, 0);
-        temp_r0_2 = sub_DllBattle_00000440();
+        s32 afret0 = sub_DllBattle_0005ADD4(temp_r0, 0);
+        temp_r0_2 = sub_DllBattle_00000440(afret0);
         if (sub_DllBattle_00075DB4(temp_r0, temp_r0_2) == 0) {
             temp_r0_3 = sub_DllBattle_0006FCC0(arg1, 0x13, arg2);
             temp_r0_4 = temp_r0_2 & 0x1F;

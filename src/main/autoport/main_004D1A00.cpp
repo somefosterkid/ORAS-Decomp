@@ -94,7 +94,7 @@ extern "C" s32 sub_main_004D1A00(s32 arg0, s32 arg1) {
     s32 temp_r4;
     s32 arg0_c17 = arg0;
 
-    sub_main_00168E3C();
+    sub_main_00168E3C(arg0);
     s32 arg1_t64 = arg1;
     arg1_c11 = arg1_t64;
     temp_r4 = sub_main_003A7708(sub_main_0016BCFC(arg0_c17, 0), arg1_c11);

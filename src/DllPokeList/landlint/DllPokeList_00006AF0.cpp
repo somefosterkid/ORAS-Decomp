@@ -39,7 +39,7 @@ extern "C" void sub_DllPokeList_00006AF0(Unk_sub_DllPokeList_00006AF0_Arg0 *arg0
         }
         sub_DllPokeList_0000051C();
         temp_r5 = sub_DllPokeList_00000624();
-        sub_DllPokeList_0000062C();
+        sub_DllPokeList_0000062C(temp_r5);
         sub_DllPokeList_00000634(temp_r5);
         sub_DllPokeList_0000063C(&temp_r4->m_8);
     }

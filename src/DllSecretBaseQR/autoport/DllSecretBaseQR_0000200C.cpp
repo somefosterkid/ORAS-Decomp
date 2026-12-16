@@ -14,7 +14,7 @@ extern "C" undefined4 sub_DllSecretBaseQR_0000203C(u8 *param_1)
   
   *(undefined4 *)(param_1 + 0xc4) = 6;
   *(undefined1 *)(param_1 + 200) = 3;
-  uVar1 = sub_DllSecretBaseQR_000001A8();
+  uVar1 = sub_DllSecretBaseQR_000001A8(3);
   *(undefined8 *)(param_1 + 0xd0) = uVar1;
   return 0x14;
 }

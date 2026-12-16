@@ -12,7 +12,7 @@ extern "C" undefined8 sub_main_00300CDC(...);
 extern "C" void sub_main_003C4FC4(u8 *param_1,undefined4 param_2,int param_3,int param_4)
 {
   int param_3_c33 = param_3;
-  sub_main_00300CDC(param_2,*(undefined4 *)(param_1 + 0xc));
+  sub_main_00300CDC(param_2,*(undefined4 *)(param_1 + 0xc), param_3);
   if (param_4 != 0) {
     *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + param_3_c33;
   }

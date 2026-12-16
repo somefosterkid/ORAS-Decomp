@@ -23,7 +23,7 @@ extern "C" s32 sub_DllSangoZukan_00021C1C(...);
 extern "C" s32 sub_DllSangoZukan_0001F568(Unk_sub_DllSangoZukan_0001F568_Arg0 *arg0) {
     s32 temp_r0;
 
-    sub_DllSangoZukan_0001DDBC();
+    sub_DllSangoZukan_0001DDBC(arg0);
     if ((s32) arg0->m_660 >= 9) {
         sub_DllSangoZukan_00012D50(arg0);
     }

@@ -7,7 +7,7 @@ extern "C" s32 sub_DllField_00001930(...);
 extern "C" s32 sub_DllField_000893AC(...);
 
 
-extern "C" void sub_DllField_00029120(s32 arg0) {
-    sub_DllField_00001930();
+extern "C" void sub_DllField_00029120(s32 arg0, s32 af_p1, s32 af_p2) {
+    sub_DllField_00001930(arg0, af_p1, af_p2);
     sub_DllField_000893AC(arg0);
 }

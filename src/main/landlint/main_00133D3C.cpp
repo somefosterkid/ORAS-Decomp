@@ -86,6 +86,6 @@ extern "C" s32 sub_main_00109854(...);
 
 // the function after this one (a tail call the linker made a NOP)
 extern "C" s32 sub_main_00133D4C(...);
-extern "C" s32 sub_main_00133D3C(void) {
-    return sub_main_00133D4C(sub_main_00109854());
+extern "C" s32 sub_main_00133D3C(s32 af_p0) {
+    return sub_main_00133D4C(sub_main_00109854(af_p0));
 }

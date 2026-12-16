@@ -50,7 +50,7 @@ extern "C" void sub_DllPorocCase_000026D0(Unk_sub_DllPorocCase_000026D0_Arg0 *ar
     }
     sub_DllPorocCase_00000464(arg0->m_10);
     if (arg0->m_10 != 0) {
-        sub_DllPorocCase_0000046C();
+        sub_DllPorocCase_0000046C(arg0->m_10);
         _ZdlPv();
     }
     sub_DllPorocCase_00000474(arg0->m_c);

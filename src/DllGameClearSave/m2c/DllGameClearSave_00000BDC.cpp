@@ -99,7 +99,7 @@ extern "C" void sub_DllGameClearSave_00000BDC(Unk_DllGameClearSave_vtable_000010
     s32 temp_r5;
     u8 temp_r1;
 
-    sub_DllGameClearSave_000002E8();
+    sub_DllGameClearSave_000002E8(self);
     sub_DllGameClearSave_000002F0(self->m_74);
     if (self->m_79 == 0) {
         temp_r0 = sub_DllGameClearSave_000002F8(self->m_5c);

@@ -26,7 +26,7 @@ extern "C" void sub_DllSequence_0000A054(Unk_sub_DllSequence_0000A054_Arg0 *arg0
             arg0->m_38 = 0;
         }
         if (arg0->m_58 != 0) {
-            sub_DllSequence_00000280();
+            sub_DllSequence_00000280(arg0->m_58);
             arg0->m_58 = 0;
         }
     }

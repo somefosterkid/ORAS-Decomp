@@ -12,7 +12,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllField_000018D0(...);
 extern "C" void sub_DllField_00028D44(Unk_sub_DllField_00028D44_Arg0 *param_1, undefined4 param_2)
 {
-  sub_DllField_000018D0();
+  sub_DllField_000018D0(param_1, param_2);
   param_1->m_3c = param_2;
   return;
 }

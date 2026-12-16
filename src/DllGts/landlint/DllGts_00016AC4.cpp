@@ -12,11 +12,11 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllGts_0000038C(...);
 
 
-extern "C" s32 sub_DllGts_00016AC4(Unk_sub_DllGts_00016AC4_Arg0 *arg0) {
+extern "C" s32 sub_DllGts_00016AC4(Unk_sub_DllGts_00016AC4_Arg0 *arg0, s32 af_p1, s32 af_p2) {
     s32 temp_r0;
     Unk_sub_DllGts_00016AC4_temp_r4 *temp_r4;
 
-    if (sub_DllGts_0000038C() != 0) {
+    if (sub_DllGts_0000038C(arg0, af_p1, af_p2) != 0) {
         return arg0->m_1c;
     }
     if (arg0->m_4 == 0) {

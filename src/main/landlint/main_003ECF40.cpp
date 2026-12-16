@@ -39,7 +39,7 @@ extern "C" void sub_main_003ECF40(Unk_sub_main_003ECF40_Arg0 *arg0) {
         }
     }
     if ((arg0->m_23c->m_3c == 0) && (arg0->m_244 != 0)) {
-        sub_main_001ED894();
+        sub_main_001ED894(arg0->m_244);
         _ZdlPv();
         arg0->m_244 = 0;
     }

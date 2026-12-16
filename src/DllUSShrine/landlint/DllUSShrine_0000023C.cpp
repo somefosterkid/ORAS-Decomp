@@ -41,7 +41,7 @@ extern "C" void sub_DllUSShrine_0000023C(Unk_DllUSShrine_vtable_00001074 *param_
     }
   }
   if (param_1->m_c != (ShrineOwned *)0x0) {
-    sub_DllUSShrine_00000198();
+    sub_DllUSShrine_00000198(param_1->m_c);
     _ZdlPv();
     return;
   }

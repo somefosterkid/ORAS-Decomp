@@ -26,7 +26,7 @@ extern "C" undefined4 sub_DllGts_000038E0(Unk_sub_DllGts_000038E0_Arg0 *param_1)
                                     auStack_10,auStack_c), iVar2 == 0)) {
       param_1->m_14 = 6;
       param_1->m_c->m_0 = 1;
-      sub_DllGts_0000034C();
+      sub_DllGts_0000034C(1);
       uVar1 = 1;
     }
     else {

@@ -26,8 +26,8 @@ extern "C" void sub_DllBattle_000C915C(s32 arg0, s32 arg1, s8 arg2) {
     Unk_sub_DllBattle_000C915C_temp_r0 *temp_r0;
 
     if (sub_DllBattle_00071668(2) == arg2) {
-        sub_DllBattle_0004FD94(arg1);
-        if (sub_DllBattle_0004F314() != 0) {
+        s32 afret0 = sub_DllBattle_0004FD94(arg1);
+        if (sub_DllBattle_0004F314(afret0) != 0) {
             sub_DllBattle_00058C4C(arg1, arg2);
             if (sub_DllBattle_0007399C() != 0) {
                 sub_DllBattle_00050884(arg1, 1, arg2);

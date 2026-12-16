@@ -32,7 +32,7 @@ extern "C" void sub_DllField_0002E324(Unk_sub_DllField_0002E324_Arg0 *arg0) {
     sub_DllField_00001AF8(&arg0->m_50);
     sub_DllField_00001AF8(&arg0->m_6c);
     if (arg0->m_18 != 0) {
-        sub_DllField_00001B00();
+        sub_DllField_00001B00(arg0->m_18);
         _ZdlPv();
         arg0->m_18 = 0;
     }

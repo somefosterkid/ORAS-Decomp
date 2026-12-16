@@ -50,7 +50,7 @@ extern "C" void sub_DllSangoStaffroll_00003678(Unk_sub_DllSangoStaffroll_0000367
     }
     sub_DllSangoStaffroll_00000578(arg0->m_10);
     if (arg0->m_10 != 0) {
-        sub_DllSangoStaffroll_00000580();
+        sub_DllSangoStaffroll_00000580(arg0->m_10);
         _ZdlPv();
     }
     sub_DllSangoStaffroll_00000588(arg0->m_c);

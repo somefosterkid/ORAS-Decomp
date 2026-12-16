@@ -18,7 +18,7 @@ extern "C" s32 sub_DllSecretBaseQR_00003668(Unk_sub_DllSecretBaseQR_00003668_Arg
     Unk_sub_DllSecretBaseQR_00003668_temp_r0 *temp_r0;
 
     if (arg0->m_208 != 0) {
-        sub_DllSecretBaseQR_00000448();
+        sub_DllSecretBaseQR_00000448(arg0->m_208);
         sub_DllSecretBaseQR_00000450(arg0->m_208);
     }
     temp_r0 = arg0->m_204;
@@ -28,7 +28,7 @@ extern "C" s32 sub_DllSecretBaseQR_00003668(Unk_sub_DllSecretBaseQR_00003668_Arg
     }
     arg0->m_208 = 0;
     if (arg0->m_20c != 0) {
-        sub_DllSecretBaseQR_00000198();
+        sub_DllSecretBaseQR_00000198(arg0->m_20c);
         arg0->m_20c = 0;
     }
     return 1;

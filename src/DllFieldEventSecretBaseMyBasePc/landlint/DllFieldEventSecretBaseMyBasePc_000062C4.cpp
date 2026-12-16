@@ -65,7 +65,7 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_000062C4(Unk_sub_DllFieldEve
         arg0->m_58 = 0;
     }
     if (arg0->m_54 != 0) {
-        sub_DllFieldEventSecretBaseMyBasePc_00000310();
+        sub_DllFieldEventSecretBaseMyBasePc_00000310(arg0->m_54);
         _ZdlPv();
         arg0->m_54 = 0;
     }

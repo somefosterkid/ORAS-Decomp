@@ -35,11 +35,11 @@ extern "C" s32 sub_DllBattle_00057B54(Unk_sub_DllBattle_00057B54_Arg0 *arg0) {
         arg0->m_18 = 0;
     }
     if (arg0->m_c != 0) {
-        sub_DllBattle_000001D0();
+        sub_DllBattle_000001D0(arg0->m_c);
         arg0->m_c = 0;
     }
     if (arg0->m_10 != 0) {
-        sub_DllBattle_000001D0();
+        sub_DllBattle_000001D0(arg0->m_10);
         arg0->m_10 = 0;
     }
     return sub_DllBattle_00001758(&arg0->m_4) - 4;

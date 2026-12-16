@@ -18,7 +18,7 @@ extern "C" void sub_DllSparring_00011288(Unk_sub_DllSparring_00011288_Arg0 *arg0
     Unk_sub_DllSparring_00011288_temp_r0 *temp_r0;
 
     if (arg0->m_10 != -1) {
-        temp_r0 = (Unk_sub_DllSparring_00011288_temp_r0 *)sub_DllSparring_000003C8(arg0->m_8);
+        temp_r0 = (Unk_sub_DllSparring_00011288_temp_r0 *)sub_DllSparring_000003C8(arg0->m_8, arg0->m_10);
         sub_DllSparring_00000818(temp_r0, arg1);
         temp_r0->m_100 = (s32) arg2->m_0;
         temp_r0->m_104 = (s32) arg2->m_4;

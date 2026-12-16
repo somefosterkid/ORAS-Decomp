@@ -88,13 +88,13 @@ extern "C" s32 sub_DllSkyTrip_000077B8(...);
 
 
 //! DllSkyTrip:0x000041CC sub_DllSkyTrip_000041CC
-extern "C" void sub_DllSkyTrip_000041CC(u8 *arg0) {
+extern "C" void sub_DllSkyTrip_000041CC(u8 *arg0, s32 af_p1, s32 af_p2, s32 af_p3) {
     u32 var_r4;
 
     M2C_FIELD(arg0, f32 *, 0x60) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
-    sub_DllSkyTrip_000077B8();
+    sub_DllSkyTrip_000077B8(arg0, af_p1, af_p2, af_p3);
     var_r4 = 0;
     do {
         sub_DllSkyTrip_00000290(M2C_FIELD((arg0 + (var_r4 * 4)), s32 *, 0xB4), arg0 + 0xC);

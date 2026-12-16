@@ -31,7 +31,7 @@ extern "C" void sub_DllUSAreaWaterSurface_00000400(Unk_sub_DllUSAreaWaterSurface
         }
         sub_DllUSAreaWaterSurface_00000198(&arg0->m_18);
         if (arg0->m_c != 0) {
-            sub_DllUSAreaWaterSurface_000001A0();
+            sub_DllUSAreaWaterSurface_000001A0(arg0->m_c);
             sub_DllUSAreaWaterSurface_000001A8();
         }
     }

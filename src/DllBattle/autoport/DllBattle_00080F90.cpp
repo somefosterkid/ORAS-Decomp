@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllBattle_00000880(...);
 extern "C" int sub_DllBattle_00001C90(...);
 //! DllBattle:0x00080F90 sub_DllBattle_00080F90
-extern "C" void sub_DllBattle_00080F90(undefined4 param_1)
+extern "C" void sub_DllBattle_00080F90(undefined4 param_1, s32 af_p1, s32 af_p2)
 {
   undefined1 auStack_70 [68];
   undefined4 auStack_2c[9];
@@ -25,7 +25,7 @@ extern "C" void sub_DllBattle_00080F90(undefined4 param_1)
   auStack_2c[6] = 0;
   auStack_2c[7] = 0;
   auStack_2c[8] = 0;
-  sub_DllBattle_00000880(auStack_70,0x44);
+  sub_DllBattle_00000880(auStack_70,0x44, af_p2);
   sub_DllBattle_00001C90(param_1,auStack_2c,0x20,1);
   sub_DllBattle_00001C90(param_1,auStack_70,0x40,1);
   return;

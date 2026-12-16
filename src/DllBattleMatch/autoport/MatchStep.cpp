@@ -17,7 +17,7 @@ extern "C" u32 sub_DllBattleMatch_00013598(MatchStep *s)
     w = s->m_unk14;
     s->m_unk54 = w->m_unka8;
     w->m_unkd0 = true;
-    sub_DllBattleMatch_000005CC(w->m_unkcc);
+    sub_DllBattleMatch_000005CC(w->m_unkcc, 1);
     return 1;
 }
 

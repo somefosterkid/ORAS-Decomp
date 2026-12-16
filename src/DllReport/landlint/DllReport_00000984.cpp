@@ -41,12 +41,12 @@ extern "C" s32 sub_DllReport_00000984(Unk_sub_DllReport_00000984_Arg0 *arg0) {
             return 0;
         }
         if (arg0->m_3c != 0) {
-            sub_DllReport_000001F8();
+            sub_DllReport_000001F8(arg0->m_3c);
             _ZdlPv();
             arg0->m_3c = 0;
         }
         if (arg0->m_40 != 0) {
-            sub_DllReport_000001F0();
+            sub_DllReport_000001F0(arg0->m_40);
             temp_r0 = arg0->m_40;
             if (temp_r0 != 0) {
                 temp_r0->m_0->m_4(temp_r0);
@@ -54,19 +54,19 @@ extern "C" s32 sub_DllReport_00000984(Unk_sub_DllReport_00000984_Arg0 *arg0) {
             arg0->m_40 = 0;
         }
         if (arg0->m_88 != 0) {
-            sub_DllReport_00000208();
+            sub_DllReport_00000208(arg0->m_88);
             arg0->m_88 = 0;
         }
         if (arg0->m_8c != 0) {
-            sub_DllReport_00000208();
+            sub_DllReport_00000208(arg0->m_8c);
             arg0->m_8c = 0;
         }
         if (arg0->m_90 != 0) {
-            sub_DllReport_00000208();
+            sub_DllReport_00000208(arg0->m_90);
             arg0->m_90 = 0;
         }
         if (arg0->m_a8 != 0) {
-            sub_DllReport_00000210();
+            sub_DllReport_00000210(arg0->m_a8);
             temp_r0_2 = arg0->m_a8;
             if (temp_r0_2 != 0) {
                 temp_r0_2->m_0->m_4(temp_r0_2);

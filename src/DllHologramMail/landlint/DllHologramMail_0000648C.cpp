@@ -33,7 +33,7 @@ extern "C" void sub_DllHologramMail_0000648C(Unk_sub_DllHologramMail_0000648C_Ar
             }
         } else if (temp_r0 != 0) {
             if (temp_r4->m_10 != 0) {
-                sub_DllHologramMail_00000920();
+                sub_DllHologramMail_00000920(temp_r4->m_10);
                 sub_DllHologramMail_00000928(temp_r4->m_10);
             }
             temp_r4->m_39 = 0U;

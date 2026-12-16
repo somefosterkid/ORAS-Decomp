@@ -16,7 +16,7 @@ extern "C" undefined4 sub_main_001E8514(u8 *param_1,int *param_2)
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = sub_main_001235A8(0x10);
+  iVar1 = sub_main_001235A8(0x10, param_2);
   if (iVar1 == 0) {
     uVar2 = 0;
   }

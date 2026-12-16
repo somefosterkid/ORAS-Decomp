@@ -93,7 +93,7 @@ extern "C" s32 sub_DllField_000E49A8(s32 arg0, s32 *arg1, s32 arg2) {
     s32* arg1_c10 = arg1;
     s32 var_r0;
 
-    sub_DllField_00065C68();
+    sub_DllField_00065C68(arg0, arg1, arg2);
     sub_DllField_00065AC0(arg0, arg1_c10, arg2);
     sub_DllField_000659C0(arg0, arg1_c10, arg2);
     var_r0 = sub_DllField_00005AB0(*arg1_c10);

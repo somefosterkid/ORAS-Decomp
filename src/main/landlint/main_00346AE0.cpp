@@ -61,7 +61,7 @@ extern "C" void sub_main_00346AE0(Unk_sub_main_00346AE0_Arg0 *arg0) {
         arg0->m_1f4 = 0;
     }
     if (arg0->m_1ec != 0) {
-        sub_main_00453470();
+        sub_main_00453470(arg0->m_1ec);
         _ZdlPv();
         arg0->m_1ec = 0;
     }

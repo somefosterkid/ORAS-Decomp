@@ -11,6 +11,6 @@ extern "C" s32 sub_DllSangoZukan_000006C0(...);
 
 extern "C" void sub_DllSangoZukan_0000B0A4(Unk_sub_DllSangoZukan_0000B0A4_Arg0 *arg0) {
     if (arg0->m_4 != 0) {
-        sub_DllSangoZukan_000006C0(arg0->m_14->m_28, arg0->m_8, arg0->m_10);
+        sub_DllSangoZukan_000006C0(arg0->m_14->m_28, arg0->m_8, arg0->m_10, arg0->m_14->m_28);
     }
 }

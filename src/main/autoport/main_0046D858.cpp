@@ -14,7 +14,7 @@ extern "C" bool sub_main_0046DA5C(undefined4 param_1)
 {
   int iVar1;
   
-  iVar1 = sub_main_00153310();
+  iVar1 = sub_main_00153310(param_1);
   sub_main_001532D8(param_1);
   return iVar1 != 0x2d0 && iVar1 != 0x2d1;
 }

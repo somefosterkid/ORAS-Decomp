@@ -92,7 +92,7 @@ extern "C" void sub_main_0048A9E4(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r0;
 
     if (M2C_FIELD(&data_005F4174, s32 *, 8) == 0) {
-        var_r0 = sub_main_001235A8(0x130);
+        var_r0 = sub_main_001235A8(0x130, arg1);
         if (var_r0 != 0) {
             var_r0 = sub_main_0048AA78(var_r0, arg0, arg2);
         }

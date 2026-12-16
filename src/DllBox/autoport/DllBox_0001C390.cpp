@@ -17,7 +17,7 @@ extern "C" undefined4 sub_DllBox_0001C390(undefined4 param_1,undefined4 param_2,
   undefined8 uVar4;
   undefined8 uVar5;
   
-  uVar4 = sub_DllBox_00000340();
+  uVar4 = sub_DllBox_00000340(param_1, param_2);
   uVar2 = (uint)((ulonglong)uVar4 >> 0x20);
   uVar5 = sub_DllBox_00000340(param_4,param_2);
   iVar3 = (int)((ulonglong)uVar5 >> 0x20);

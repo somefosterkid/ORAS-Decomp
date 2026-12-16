@@ -87,6 +87,6 @@ extern "C" s32 sub_DllPoke3Select_000033C8(...);
 //! DllPoke3Select:0x00000928 sub_DllPoke3Select_00000928
 extern "C" void sub_DllPoke3Select_00000928(u8 *arg0, s32 arg1) {
     u8* arg0_c97 = arg0;
-    sub_DllPoke3Select_000033C8(M2C_FIELD(arg0_c97, s32 *, 0x40), *M2C_FIELD(sub_DllPoke3Select_000001CC(), s32 **, 0x1C) + 0x13140, arg1);
+    sub_DllPoke3Select_000033C8(M2C_FIELD(arg0_c97, s32 *, 0x40), *M2C_FIELD(sub_DllPoke3Select_000001CC(arg0), s32 **, 0x1C) + 0x13140, arg1);
     M2C_FIELD(arg0_c97, s8 *, 0x48) = 1;
 }

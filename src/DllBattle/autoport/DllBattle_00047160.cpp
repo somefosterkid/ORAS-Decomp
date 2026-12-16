@@ -23,8 +23,8 @@ extern "C" undefined4 sub_DllBattle_00046628(int *param_1)
     uVar2 = sub_DllBattle_00000208(param_1[0xae],0);
     iVar1 = sub_DllBattle_00000248(uVar2,0x30,0);
     if (iVar1 == 0) {
-      sub_DllBattle_00000210(param_1[0xae],0);
-      iVar1 = sub_DllBattle_00000250();
+      s32 afret0 = sub_DllBattle_00000210(param_1[0xae],0);
+      iVar1 = sub_DllBattle_00000250(afret0);
       if (iVar1 == 0) {
         return 0;
       }

@@ -7,6 +7,6 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllUSSecretBase_000003A0(...);
 
 
-extern "C" void sub_DllUSSecretBase_00010708(void) {
-    sub_DllUSSecretBase_00000928(sub_DllUSSecretBase_000003A0(), 0, 0x86);
+extern "C" void sub_DllUSSecretBase_00010708(s32 af_p0) {
+    sub_DllUSSecretBase_00000928(sub_DllUSSecretBase_000003A0(af_p0), 0, 0x86);
 }

@@ -90,7 +90,7 @@ extern "C" s32 sub_main_00168E3C(...);
 extern "C" void sub_main_003B3874(s32 arg0, s8 arg1) {
     s8 arg1_c47 = arg1;
     s32 arg0_c54 = arg0;
-    sub_main_00168E3C();
+    sub_main_00168E3C(arg0);
     M2C_FIELD(sub_main_00176E84(arg0_c54, 1), s8 *, 0x2E) = arg1_c47;
     sub_main_00168DCC(arg0_c54);
 }

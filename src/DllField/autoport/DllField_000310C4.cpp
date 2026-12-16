@@ -33,7 +33,7 @@ extern "C" void sub_DllField_00031114(Unk_DllField_vtable_001078F8 *param_1)
     iVar2 = iVar2 + 1;
   } while (iVar2 < 2);
   if (param_1->m_18 != 0) {
-    sub_DllField_00001B00();
+    sub_DllField_00001B00(param_1->m_18);
     _ZdlPv();
     param_1->m_18 = 0;
   }

@@ -15,7 +15,7 @@ extern "C" void sub_DllField_000A0998(u8 *param_1,int param_2)
   int *piVar1;
   int iVar2;
   
-  sub_DllField_00004DA0(param_1 + 0x214);
+  sub_DllField_00004DA0(param_1 + 0x214, param_2);
   sub_DllField_00001EA8(param_1 + 0x214,param_2);
   piVar1 = *(int **)(param_1 + 0x48);
   (**(code **)(*piVar1 + 0x40))(piVar1,param_2);

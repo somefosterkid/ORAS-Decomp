@@ -13,10 +13,10 @@ extern "C" int sub_DllRandomTrade_00000288(...);
 extern "C" int sub_DllRandomTrade_00000290(...);
 extern "C" void sub_DllRandomTrade_00001038(Unk_DllRandomTrade_vtable_00005500 *param_1)
 {
-  sub_DllRandomTrade_00000288();
+  sub_DllRandomTrade_00000288(param_1);
   sub_DllRandomTrade_00000260(param_1);
-  sub_DllRandomTrade_00000278();
-  sub_DllRandomTrade_00000290();
+  s32 afret0 = sub_DllRandomTrade_00000278();
+  sub_DllRandomTrade_00000290(afret0);
   return;
 }
 

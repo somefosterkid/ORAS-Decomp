@@ -13,7 +13,7 @@ extern "C" s32 sub_DllField_00003990(...);
 extern "C" void sub_DllField_00069088(Unk_sub_DllField_00069088_Arg0 *arg0, s32 arg1) {
     s32 temp_r5;
 
-    if ((arg1 != -1) && (sub_DllField_000016F0(arg0->m_4) != 0)) {
+    if ((arg1 != -1) && (sub_DllField_000016F0(arg0->m_4, arg1) != 0)) {
         sub_DllField_00003990(arg0->m_4, arg1);
     }
     if ((arg0->m_10 != 0) && (temp_r5 = arg1 + 4, (temp_r5 != -1))) {

@@ -27,7 +27,7 @@ extern "C" s32 sub_DllField_000CEF80(Unk_sub_DllField_000CEF80_Arg0 *arg0) {
         var_r0 = 0x19;
         return var_r0;
     case 0x5F:
-        sub_DllField_0006A4A0(arg0->m_48 + 0xE0, arg0->m_11e);
+        sub_DllField_0006A4A0(arg0->m_48 + 0xE0, arg0->m_11e, arg0->m_48);
         var_r0 = 0x1C;
         /* Duplicate return node #5. Try simplifying control flow for better match */
         return var_r0;

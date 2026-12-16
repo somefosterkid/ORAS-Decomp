@@ -38,7 +38,7 @@ extern "C" void sub_DllBag_000024A4(Unk_sub_DllBag_000024A4_Arg0 *arg0) {
             sub_DllBag_00000398();
         }
         if (arg0->m_58->m_18 != 0) {
-            sub_DllBag_000003A0();
+            sub_DllBag_000003A0(arg0->m_58->m_18);
             _ZdlPv();
             arg0->m_58->m_18 = 0;
         }

@@ -10,12 +10,12 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_DllRandomTrade_00000278(...);
 extern "C" undefined4 sub_DllRandomTrade_000004B0(...);
-extern "C" void sub_DllRandomTrade_00001D04(undefined4 param_1)
+extern "C" void sub_DllRandomTrade_00001D04(undefined4 param_1, s32 af_p1)
 {
   undefined4 uVar1;
   undefined4 uVar2;
   
-  uVar1 = sub_DllRandomTrade_000004B0();
+  uVar1 = sub_DllRandomTrade_000004B0(param_1, af_p1);
   uVar2 = sub_DllRandomTrade_00000278(param_1);
   sub_DllRandomTrade_000004B8(uVar2,uVar1);
   uVar1 = sub_DllRandomTrade_00000278(param_1);

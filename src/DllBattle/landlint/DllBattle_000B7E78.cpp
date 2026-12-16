@@ -37,7 +37,7 @@ extern "C" void sub_DllBattle_000B7E78(s32 arg0, s32 arg1, s8 arg2) {
 
     if (sub_DllBattle_00071668(3) == arg2) {
         temp_r7 = sub_DllBattle_00058C4C(arg1, arg2);
-        if (sub_DllBattle_00051254() == 0) {
+        if (sub_DllBattle_00051254(temp_r7) == 0) {
             temp_r0 = (Unk_sub_DllBattle_000B7E78_temp_r0 *)sub_DllBattle_0006FCC0(arg1, 0xB, arg2);
             temp_r0->m_f = arg2;
             temp_r0->m_4 = 2;

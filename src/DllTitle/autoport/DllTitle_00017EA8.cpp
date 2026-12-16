@@ -125,7 +125,7 @@ extern "C" void sub_DllTitle_00017EA8(u8 *arg0) {
     }
     sub_DllTitle_000006A0(M2C_FIELD(arg0, s32 *, 0x5C));
     if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
-        sub_DllTitle_000006A8();
+        sub_DllTitle_000006A8(M2C_FIELD(arg0, s32 *, 0x5C));
         _ZdlPv();
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }

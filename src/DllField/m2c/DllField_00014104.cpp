@@ -11,7 +11,7 @@ extern "C" s32 sub_DllField_00000508(...);
 
 
 extern "C" void sub_DllField_00014154(Unk_DllField_vtable_0010704C *arg0) {
-    sub_DllField_00000488();
+    sub_DllField_00000488(arg0);
     if ((arg0->m_90 != 0) && (sub_DllField_00000308(arg0->m_5c, 1, arg0->m_8c) != 0)) {
         arg0->m_90 = 0U;
         sub_DllField_00000508(arg0->m_5c, 1, arg0->m_8c, 0);
