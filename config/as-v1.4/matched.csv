@@ -955,6 +955,7 @@ where,symbol,source,key
 0x001E5674,sub_001E5674,src/main/unsorted/sub_001E5674.cpp,d461ae0c47d66f96
 0x001E567C,sub_001E567C,src/main/unsorted/sub_001E567C.cpp,4c4766a496cd5b02
 0x001E576C,sub_main_001E576C,src/main/autoport/main_001E576C.cpp,4907a8e7741714a0
+0x001E5AE8,sub_main_001E5AE8,src/main/autoport/main_001E5AE8.cpp,6d3e6baf8d11ad5b
 0x001E5D44,sub_001E5D44,src/main/unsorted/sub_001E5D44.cpp,7e25ccd7f0a88536
 0x001E5D4C,sub_001E5D4C,src/main/generated/tiny_000.cpp,4dd7cb0facfa4b69
 0x001E5D50,sub_001E5D50,src/main/generated/tiny_000.cpp,973b0d80b20065a1
