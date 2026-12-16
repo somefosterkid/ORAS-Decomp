@@ -25,7 +25,7 @@ DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	12	12	348	0	0	0	0
 DllEshop	42	42	712	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	2998	2997	80300	0	1	0	0
+DllField	2999	2998	80392	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	22	22	752	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -79,7 +79,7 @@ DllSecretBaseQR	45	45	592	0	0	0	0
 DllSequence	633	633	13932	0	0	0	0
 DllShinkaDemo	12	12	392	0	0	0	0
 DllSkyTrip	45	45	1120	0	0	0	0
-DllSparring	128	128	3924	0	0	0	0
+DllSparring	129	129	3996	0	0	0	0
 DllSparringMenu	28	27	744	0	1	0	0
 DllStartMenu	28	27	500	0	1	0	0
 DllStatus	60	60	1716	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	34	34	1260	0	0	0	0
 DllWazaOboe	42	42	1152	0	0	0	0
 DllWazaOmoidashi	46	46	1356	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	8524	8500	231418	0	24	0	0
+code.bin	8525	8501	231538	0	24	0	0
