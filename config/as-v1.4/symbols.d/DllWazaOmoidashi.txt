@@ -1,0 +1,2 @@
+# DllWazaOmoidashi: names for match.py (tools/g6/symbols.py add)
+_ZTV27Unk_DllWazaOmoidashi_Window = DllWazaOmoidashi:0x00006BF8
