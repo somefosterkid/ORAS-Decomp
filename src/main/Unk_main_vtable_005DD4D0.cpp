@@ -1,6 +1,7 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005DD4D0.h"
 
+//! 0x00366FEC Unk_main_vtable_005DD4D0::~Unk_main_vtable_005DD4D0@D1
 //! 0x00366F80 Unk_main_vtable_005DD4D0::~Unk_main_vtable_005DD4D0@D0
 Unk_main_vtable_005DD4D0::~Unk_main_vtable_005DD4D0()
 {
