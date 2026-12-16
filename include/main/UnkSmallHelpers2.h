@@ -28,14 +28,23 @@ struct Unk_Holder109C {
 };
 
 struct Unk_RowInfo {
-    u8 unk_0[8];
+    u32 m_0;
+    s32 m_4;
     u32 m_8;
 };
 struct Unk_Row34 {
     Unk_RowInfo* m_0;
-    u8 unk_4[0x15];
+    u8 unk_4[0xC];
+    f32 m_10;
+    f32 m_14;
+    u8 unk_18;
     s8 m_19;
-    u8 unk_1A[0x34 - 0x1A];
+    u8 unk_1A[0x28 - 0x1A];
+    s32 m_28;
+    u32 m_2C;
+    u8 unk_30;
+    u8 m_31;
+    u8 unk_32[2];
 };
 extern Unk_Row34 data_005F3DC0[];
 
