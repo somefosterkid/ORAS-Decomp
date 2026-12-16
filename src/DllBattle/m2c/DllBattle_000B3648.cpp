@@ -7,7 +7,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 extern "C" s32 sub_DllBattle_00050884(...);
 extern "C" s32 sub_DllBattle_000508A8(...);
-extern "C" s32 sub_DllBattle_00058C4C(...);
+extern "C" void *sub_DllBattle_00058C4C(...);
 
 
 

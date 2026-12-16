@@ -1,12 +1,12 @@
 //! DllBattle:0x000CAF80 sub_DllBattle_000CAF80
 #include "types.h"
+#include "proto/sub_DllBattle_00078818.h"
 #include "DllBattle/sub_DllBattle_0006D88C.h"
 #include "DllBattle/sub_DllBattle_0006FCC0.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/sub_DllBattle_00058C4C.h"
 #include "DllBattle/sub_DllBattle_00063DCC.h"
 
-extern "C" s32 sub_DllBattle_00078818(void *a0, s32 a1, s32 a2);
 extern "C" s32 sub_DllBattle_00050884(void *a0, s32 a1, u32 a2);
 
 extern "C" void sub_DllBattle_000CAF80(u32 param_1, void *param_2, u32 param_3)
