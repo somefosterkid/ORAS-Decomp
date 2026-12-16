@@ -5968,6 +5968,7 @@ where,symbol,source,key
 0x0044D288,sub_main_0044D288,src/main/landlint/main_0044D288.cpp,a46a080dc7865317
 0x0044D2D4,Unk_main_vtable_005E067C::~Unk_main_vtable_005E067C@D0,src/main/Unk_main_vtable_005E067C.cpp,c9dc04494a197e26
 0x0044D318,Unk_main_vtable_005E067C::Unk_main_vtable_005E067C,src/main/Unk_main_vtable_005E067C.cpp,ea4ff42d03112047
+0x0044D414,sub_main_0044D414,src/main/landlint/main_0044D414.cpp,a6b5bdc85bb9e32f
 0x0044D468,sub_0044D468,src/main/generated/tiny_004.cpp,4eacdac8b910f3e9
 0x0044DE70,sub_main_0044DE70,src/main/landlint/main_0044DE70.cpp,a8cfbfce0edefa8a
 0x0044DEEC,sub_0044DEEC,src/main/generated/tiny_004.cpp,bb9c35e617136343
@@ -16792,6 +16793,7 @@ DllGts:0x0001BC48,f_DllGts_0001BC48,src/DllGts/unsorted/f_DllGts_0001BC48.cpp,61
 DllGts:0x0001BCB0,f_DllGts_0001BCB0,src/DllGts/unsorted/f_DllGts_0001BCB0.cpp,7596e8007a059315
 DllGts:0x0001BCB8,f_DllGts_0001BCB8,src/DllGts/unsorted/Twins.cpp,877ed809e4f13d0f
 DllGts:0x0001BCC8,f_DllGts_0001BCC8,src/DllGts/unsorted/f_DllGts_0001BCC8.cpp,23e5202ce1f0b371
+DllGts:0x0001BCD0,sub_DllGts_0001BCD0,src/DllGts/landlint/DllGts_0001BCD0.cpp,8958f1b84b9dc5fe
 DllGts:0x0001BDA8,f_DllGts_0001BDA8,src/DllGts/generated/tiny_000.cpp,222062d294e77cd4
 DllGts:0x0001BE1C,f_DllGts_0001BE1C,src/DllGts/unsorted/f_DllGts_0001BE1C.cpp,2a1451d1dd7a8556
 DllGts:0x0001BE24,f_DllGts_0001BE24,src/DllGts/unsorted/Twins.cpp,56f0526fcb288b04
@@ -17141,6 +17143,7 @@ DllKawaigari:0x00040378,f_DllKawaigari_00040378,src/DllKawaigari/generated/tiny_
 DllKawaigari:0x00040410,f_DllKawaigari_00040410,src/DllKawaigari/unsorted/f_DllKawaigari_00040410.cpp,cf65eb420bef2ea8
 DllKawaigari:0x00040478,f_DllKawaigari_00040478,src/DllKawaigari/unsorted/f_DllKawaigari_00040478.cpp,4f9a629cc5a37071
 DllKawaigari:0x000404B8,f_DllKawaigari_000404B8,src/DllKawaigari/unsorted/f_DllKawaigari_000404B8.cpp,77aad1859a3a3252
+DllKawaigari:0x0004053C,sub_DllKawaigari_0004053C,src/DllKawaigari/landlint/DllKawaigari_0004053C.cpp,45a52eddd3cbc55f
 DllKawaigari:0x000406E4,f_DllKawaigari_000406E4,src/DllKawaigari/generated/tiny_000.cpp,6b1c9f436bc7aaf3
 DllKawaigari:0x00040858,sub_DllKawaigari_00040858,src/DllKawaigari/autoport/DllKawaigari_00040858.cpp,c69bdb004d2d4bcf
 DllKawaigari:0x00040C78,f_DllKawaigari_00040C78,src/DllKawaigari/unsorted/f_DllKawaigari_00040C78.cpp,6cadb2247f357bc8
