@@ -13,7 +13,7 @@ DllColosseum	15	14	384	0	1	0	0
 DllCommWait	8	8	156	0	0	0	0
 DllCommendation	16	16	436	0	0	0	0
 DllConfig	10	10	184	0	0	0	0
-DllContest	144	144	2504	0	0	0	0
+DllContest	146	146	3012	0	0	0	0
 DllContestCommon	1	1	76	0	0	0	0
 DllContestOhirome	76	76	940	0	0	0	0
 DllContestPhoto	23	23	288	0	0	0	0
@@ -57,7 +57,7 @@ DllPCMenu	13	13	568	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	31	31	480	0	0	0	0
 DllPhotoViewer	42	42	724	0	0	0	0
-DllPoke3Select	24	24	284	0	0	0	0
+DllPoke3Select	26	26	616	0	0	0	0
 DllPokeList	68	68	1096	0	0	0	0
 DllPorocCase	77	77	848	0	0	0	0
 DllPssAssistPower	36	36	616	0	0	0	0
