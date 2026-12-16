@@ -4248,6 +4248,7 @@ where,symbol,source,key
 0x003BDD28,sub_main_003BDD28,src/main/landlint/main_003BDD28.cpp,900fd0c9ad5c35e0
 0x003BDE64,sub_main_003BDE64,src/main/landlint/main_003BDE64.cpp,3482b0fda6d96d58
 0x003BDE74,sub_main_003BDE74,src/main/landlint/main_003BDE74.cpp,60876ef9b444af42
+0x003BE234,sub_main_003BE234,src/main/autoport/main_003BE234.cpp,1dc1d39b25c6cf57
 0x003BE334,sub_003BE334,src/main/generated/tiny_003.cpp,361e41db7d34fa09
 0x003BEE58,sub_003BEE58,src/main/generated/tiny_004.cpp,77b132a7879a7d8b
 0x003BF4E4,sub_003BF4E4,src/main/generated/tiny_003.cpp,9060d6d24f79bc5d
