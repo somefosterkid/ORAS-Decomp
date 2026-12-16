@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_DllBox_000001F8.h"
 #include "DllBox/Unk_DllBoxTriple.h"
 
-extern "C" void sub_DllBox_000001F8(u32, u32, u32);
 extern "C" Unk_DllBoxTriple sub_DllBox_00000390(u32, u32, u32);
 extern Unk_DllBoxIdPair data_DllBox_00020498[];
 extern Unk_DllBoxIdPair data_DllBox_000203A8[];

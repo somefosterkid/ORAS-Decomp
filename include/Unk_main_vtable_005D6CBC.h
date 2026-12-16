@@ -3,7 +3,7 @@
 #define UNK_MAIN_VTABLE_005D6CBC_H
 
 #include "Unk_main_vtable_005DAAC8.h"
-void sub_001609E0(void *);
+#include "proto/sub_001609E0.h"
 #include "types.h"
 
 class Unk_main_vtable_005D6CBC {

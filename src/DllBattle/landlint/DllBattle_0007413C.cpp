@@ -1,5 +1,6 @@
 //! DllBattle:0x0007413C sub_DllBattle_0007413C
 #include "types.h"
+#include "proto/sub_DllBattle_00001240.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,7 +81,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_00001240(f32 *, f32 *, f32);
 
 extern "C" void sub_DllBattle_0007413C(f32 *arg0, f32 *arg1, f32 arg_s0) {
     f32 sp0;

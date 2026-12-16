@@ -5,9 +5,9 @@
 typedef long long s64;
 typedef unsigned long long u64;
 #include "DllDialogCommon/Unk_DllDialogCommon_vtable_00001248.h"
-extern "C" s32 sub_main_003630E8(...);
+extern "C" s32 sub_003630E8(...);
 
 extern "C" void sub_main_003630BC(Unk_DllDialogCommon_vtable_00001248 *arg0) {
-    sub_main_003630E8(arg0->m_5c, arg0->m_58, 0);
-    sub_main_003630E8(arg0->m_5c, arg0->m_58, 1);
+    sub_003630E8(arg0->m_5c, arg0->m_58, 0);
+    sub_003630E8(arg0->m_5c, arg0->m_58, 1);
 }

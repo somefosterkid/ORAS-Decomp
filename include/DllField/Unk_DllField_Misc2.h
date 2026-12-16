@@ -87,7 +87,7 @@ struct Unk_DllField_Chain2 {
     Unk_DllField_Chain3* m_4;
 };
 
-u32 sub_004C5278(void* p);
+#include "proto/sub_004C5278.h"
 
 struct Unk_DllField_Chain1 {
     u8 unk_0[0x24];

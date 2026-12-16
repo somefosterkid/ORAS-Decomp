@@ -3,7 +3,7 @@
 
 #include "Unk_DestructibleMember.h"
 
-void f_DllBattleVideoPlayer_00000188(void* p);
+#include "proto/f_DllBattleVideoPlayer_00000188.h"
 
 class Unk_DllBattleVideoPlayer_vtable_0000FE68 {
 public:

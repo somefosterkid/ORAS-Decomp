@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllContestResult_00000180.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
-void f_DllContestResult_00000180(void* allocation);
 
 // the base: its destructor frees the allocation at +0x14
 struct Unk_DllContestResultVtable_000044F0 {

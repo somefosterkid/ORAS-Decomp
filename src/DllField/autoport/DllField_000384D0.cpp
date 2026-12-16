@@ -84,7 +84,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllField_00000558(...);
+extern "C" s32 f_DllField_00000558(...);
 extern "C" s32 sub_DllField_00001E78(...);
 extern "C" s32 sub_DllField_00001E80(...);
 
@@ -136,8 +136,8 @@ extern "C" u8 *sub_DllField_000384D0(u8 *arg0) {
         M2C_FIELD(*temp_r0_4, s32 (**)(...), 4)(temp_r0_4);
         M2C_FIELD(arg0, u8 ***, 0x20) = 0;
     }
-    sub_DllField_00000558(M2C_FIELD(arg0, s32 *, 0x1C));
-    sub_DllField_00000558(M2C_FIELD(arg0, s32 *, 0x18));
+    f_DllField_00000558(M2C_FIELD(arg0, s32 *, 0x1C));
+    f_DllField_00000558(M2C_FIELD(arg0, s32 *, 0x18));
     sub_DllField_00000720(arg0 + 0x13C, &sub_DllField_00017610, 0xF4, 6);
     return arg0;
 }

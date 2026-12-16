@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_DllBattle_00050754.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/sub_DllBattle_0006B618.h"
 #include "DllBattle/sub_DllBattle_00058C4C.h"
@@ -85,7 +86,6 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllBattle_00000438();
 extern "C" s32 sub_DllBattle_0004F578(s32 *a);
 extern "C" s32 sub_DllBattle_0004F6B4(void *a, s32 b, s32 *c);
-extern "C" s32 sub_DllBattle_00050754(void *a, s32 b);
 extern "C" s32 sub_DllBattle_00051210(s32 a, s32 b, s32 c);
 
 

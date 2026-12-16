@@ -1,7 +1,7 @@
 #include "DllFieldEventSlopeSlip/SlopeSlip.h"
+#include "proto/f_DllFieldEventSlopeSlip_00000180.h"
 
 // import stubs of the module (names are placeholders)
-FieldActorMgr* f_DllFieldEventSlopeSlip_00000180(FieldContext* ctx);
 FieldActorState* f_DllFieldEventSlopeSlip_00000188(FieldActor* a);
 u32 f_DllFieldEventSlopeSlip_00000190();
 void f_DllFieldEventSlopeSlip_00000198(int s, int a, int b);

@@ -1,4 +1,8 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_003FCAF8.h"
+#include "proto/sub_001E30B8.h"
+#include "proto/sub_00482998.h"
+#include "proto/sub_0034AF0C.h"
 #include "proto/sub_DllField_00000330.h"
 
 
@@ -104,7 +108,6 @@ u32 sub_004CA86C(void* p);
 FieldSys0C* sub_003FE92C();
 void sub_001E40C4(void* p, u32 v);
 u32 sub_001E5180(void* p);
-u32 sub_0034AF0C(u32 v);
 
 // unmatched: f_DllField_0008A40C
 u8* f_DllField_0008A40C(FieldObj1C* o)
@@ -212,7 +215,6 @@ u32 f_DllField_0008BBE4(const FieldGrid* g, const FieldVec3* v)
 }
 
 void sub_001E55D8(void* p, u32 a, u32 b, u32 c);
-void sub_003FCAF8(void* p, u32 a, u32 b, bool c);
 void sub_003EBB24(f32 v);
 
 // unmatched (regs/clamp): f_DllField_00095BF0
@@ -256,8 +258,6 @@ void f_DllField_00088FF4(FieldClamp* o, f32 v)
     o->m_00 = 0;
 }
 
-void sub_001E30B8(void* p, bool a, bool b);
-void sub_00482998(void* p, int v);
 
 //! DllField:0x0009F720 f_DllField_0009F720
 u32 f_DllField_0009F720(FieldState04* o)

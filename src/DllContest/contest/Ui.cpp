@@ -4,8 +4,8 @@
 void Unk_DllContestUi::f_DllContest_0000B830(u32 idx, s32 mode)
 {
     if (mode == 1) {
-        Unk_ContestPane* src = sub_004C9138(m_30, idx + 0x199);
-        Unk_ContestPane* dst = sub_004C9138(m_30, 0x190);
+        Unk_ContestPane* src = static_cast<Unk_ContestPane*>(sub_004C9138(m_30, idx + 0x199));
+        Unk_ContestPane* dst = static_cast<Unk_ContestPane*>(sub_004C9138(m_30, 0x190));
         // the three loads first, then the stores: one vldmia/vstmia pair (operator= splits the store)
         f32 x = src->m_28.x, y = src->m_28.y, z = src->m_28.z;
         dst->m_28.x = x;

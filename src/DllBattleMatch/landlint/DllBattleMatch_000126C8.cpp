@@ -1,5 +1,6 @@
 //! DllBattleMatch:0x000126C8 sub_DllBattleMatch_000126C8
 #include "types.h"
+#include "proto/sub_DllBattleMatch_000001BC.h"
 #include "DllBattleMatch/sub_DllBattleMatch_0000032C.h"
 #include "DllBattleMatch/sub_DllBattleMatch_0001203C.h"
 #include "DllBattleMatch/Unk_sub_DllBattleMatch_000126C8_iVar1.h"
@@ -10,7 +11,6 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllBattleMatch_000001BC(u32 a, u32 b, u32 c);
 
 
 extern "C" bool sub_DllBattleMatch_000126C8(Unk_sub_DllBattleMatch_000126C8_Arg0 *param_1) {

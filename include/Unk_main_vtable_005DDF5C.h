@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DDF5C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE1FC.h"
 
 class Unk_main_vtable_005E1930;
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -16,7 +17,7 @@ struct Unk_main_vtable_005DDF5C_Poly {
 // base object Unk_main_vtable_005DE1FC at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: gfl::grp::g3d::Camera
 //   base ...::SceneNode at +0x0 (Unk_main_vtable_005DE1FC)
-class Unk_main_vtable_005DDF5C {
+class Unk_main_vtable_005DDF5C : public Unk_main_vtable_005DE1FC {
 public:
     Unk_main_vtable_005DDF5C();  // ctor code.bin:003947B8
     Unk_main_vtable_005DDF5C(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:0038DF08

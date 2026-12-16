@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_001CF630(void *a0, s32 a1);
+#include "proto/sub_main_001CF630.h"
 
 #endif

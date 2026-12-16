@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/f_DllBattle_0004F038.h"
 #include "DllBattle/Unk_BtlRenderOwner.h"
 
 u32 f_DllBattle_00071668(u8 key);
@@ -6,7 +7,6 @@ void f_DllBattle_0006B618(u32 a0, u32 a1);
 void f_DllBattle_0005BB9C(u8 a);
 u32 f_DllBattle_000504E4(u8 a, u32 b);
 void f_DllBattle_00051108(u32 a);
-void f_DllBattle_0004F038(u32 a, u32 b, u32 c, u32 d, u32 e);
 
 //! DllBattle:0x000A19FC f_DllBattle_000A19FC
 void f_DllBattle_000A19FC(Btl_RenderOwner* o, u8 flag) {

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "Unk_HookedBlock.h"
 
-void sub_0030182C(void*);
+#include "proto/sub_0030182C.h"
 
 // Guessed: base of the 005D5DD0 class; owns a member at +8 that has a destructor.
 struct Unk_main_vtable_005D7688_Member {

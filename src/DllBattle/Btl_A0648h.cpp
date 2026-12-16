@@ -1,16 +1,16 @@
 #include "types.h"
+#include "proto/sub_DllBattle_00050AB4.h"
+#include "proto/f_DllBattle_0004F8B8.h"
+#include "proto/f_DllBattle_0004FF5C.h"
 #include "DllBattle/Unk_BtlMonCtx.h"
 
 u32 f_DllBattle_00071668(u8 key);
 u32 f_DllBattle_0006B618(u32 a, u32 b);
 void f_DllBattle_000508A8(u32 a);
 void f_DllBattle_00050884(u32 a, u32 b, u32 c);
-void f_DllBattle_0004F8B8(u32* v, u32 k);
-u32 f_DllBattle_0004FF5C(u32 a);
 u32 f_DllBattle_000A73AC(Btl_Mon* m);
 u32 f_DllBattle_0004FE34(u32 a, u32 b);
 u32 f_DllBattle_000C4D28(u32 a, u32 b, u32 c);
-u32 f_DllBattle_00050AB4(u32 a, u32 b);
 u32 f_DllBattle_000502EC(u32 a);
 
 //! DllBattle:0x000BA2A8 f_DllBattle_000BA2A8
@@ -81,7 +81,7 @@ void f_DllBattle_000C406C(u32 a, u32 b, u32 c) {
 //! DllBattle:0x000C45D0 f_DllBattle_000C45D0
 void f_DllBattle_000C45D0(u32 a, u32 b, u32 c) {
     if (f_DllBattle_00071668(3) == c) {
-        f_DllBattle_0006B618(0x1f, f_DllBattle_000502EC(f_DllBattle_00050AB4(b, c)));
+        f_DllBattle_0006B618(0x1f, f_DllBattle_000502EC(sub_DllBattle_00050AB4(b, c)));
     }
 }
 

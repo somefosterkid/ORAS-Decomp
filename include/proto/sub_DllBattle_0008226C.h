@@ -1,4 +1,4 @@
-// the one declaration of sub_DllBattle_0008226C (g6t233 varext: 1 call sites agree on 2 arguments, paramcount.json)
+// the one declaration of sub_DllBattle_0008226C (g6t257 protofix --address DllBattle:0008226C)
 #ifndef INCLUDE_PROTO_SUB_DLLBATTLE_0008226C_H
 #define INCLUDE_PROTO_SUB_DLLBATTLE_0008226C_H
 

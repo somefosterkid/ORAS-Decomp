@@ -1,4 +1,6 @@
 #include "types.h"
+#include "proto/sub_0035FFE0.h"
+#include "proto/sub_0035F178.h"
 #include "DllField/FieldSmall.h"
 
 // Small field-module helpers. Class names are unknown: only the offsets are the game's.
@@ -63,8 +65,6 @@ bool f_DllField_000B1584(FieldSmallHolder5CC* self) {
     return true;
 }
 
-void sub_0035F178(void* obj);
-void sub_0035FFE0(void* obj);
 
 //! DllField:0x000AE4CC f_DllField_000AE4CC
 u32 f_DllField_000AE4CC(FieldSmallHolder4C* self) {

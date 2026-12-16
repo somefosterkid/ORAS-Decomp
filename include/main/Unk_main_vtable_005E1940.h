@@ -141,8 +141,8 @@ public:
 };
 
 Unk_main_005E17F0_Buffer sub_0049EF14();
-void sub_0038B600(void* p, void* obj, u32 a);
-void sub_0038B928(void* p, void* obj, u32 a);
+#include "proto/sub_0038B600.h"
+#include "proto/sub_0038B928.h"
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
 void sub_00300CDC(void* dst, const void* src, u32 n);   // memcpy
 extern "C" Unk_main_005E1940_Manager* data_0062F818;

@@ -8,7 +8,7 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllField_00001990(...);
+extern "C" int f_DllField_00001990(...);
 extern "C" int sub_DllField_00003B38(...);
 extern "C" undefined4 sub_DllField_00072EC8(int param_1)
 
@@ -25,7 +25,7 @@ extern "C" undefined4 sub_DllField_00072EC8(int param_1)
   do {
     iVar4 = param_1 + uVar3 * 0x14;
     if (((*(int *)(iVar4 + 0xc) != -1) &&
-        (iVar2 = sub_DllField_00001990(uVar1,iVar4 + 0x14), iVar2 == 0)) &&
+        (iVar2 = f_DllField_00001990(uVar1,iVar4 + 0x14), iVar2 == 0)) &&
        (iVar4 = sub_DllField_00003B38(uVar1,iVar4 + 0x14), iVar4 == 0)) {
       uVar5 = 1;
     }

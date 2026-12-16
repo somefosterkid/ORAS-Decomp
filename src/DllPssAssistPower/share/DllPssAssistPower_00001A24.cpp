@@ -1,10 +1,10 @@
 //@flags: fpreg
 //! DllPssAssistPower:0x00001A24 sub_DllPssAssistPower_00001A24
 #include "types.h"
+#include "proto/sub_DllPssAssistPower_000003A0.h"
+#include "proto/sub_DllPssAssistPower_000002E0.h"
 #include "DllPssAssistPower/AssistPowerMenu.h"
 
-extern "C" int sub_DllPssAssistPower_000002E0(void *obj, int a, int b, int c);
-extern "C" void sub_DllPssAssistPower_000003A0(int a, int b, int c);
 extern "C" void sub_DllPssAssistPower_00000450(void *obj, int a);
 extern "C" int sub_DllPssAssistPower_00000528(void *obj, int a, int b);
 extern AssistPowerRow data_DllPssAssistPower_00004008[8];

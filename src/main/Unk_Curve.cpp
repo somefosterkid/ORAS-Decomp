@@ -1,9 +1,9 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_003CBD8C.h"
 #include <math.h>
 #include "Unk_Curve.h"
 
-extern "C" void sub_003CBD8C(u32, u32, u32);
 
 inline float Unk_Curve::Lookup(s32 i, s32 k)
 {

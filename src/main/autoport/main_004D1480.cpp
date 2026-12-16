@@ -1,10 +1,10 @@
 #include "types.h"
+#include "proto/sub_main_0014E278.h"
 #include "proto/sub_main_00168DCC.h"
 
 extern "C" void sub_main_00168E3C();
 extern "C" u8 *sub_main_0016BCFC(void *p, int i);
 extern "C" void sub_main_003A5F00(void *a, void *b);
-extern "C" void sub_main_0014E278(void *a, void *b, u32 n);
 
 //! 0x004D1480 sub_main_004D1480
 u8 sub_main_004D1480(void *p)

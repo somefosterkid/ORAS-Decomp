@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllPoke3Select_0000018C.h"
 #include "DllPoke3Select/Unk_DllPoke3SelectVtable_00007A80.h"
 
-void f_DllPoke3Select_0000018C(void* allocation);
 
 
 //! DllPoke3Select:0x000046A8 _ZN33Unk_DllPoke3SelectVtable_00007A80D0Ev

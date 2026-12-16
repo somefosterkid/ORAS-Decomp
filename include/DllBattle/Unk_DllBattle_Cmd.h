@@ -24,13 +24,13 @@ void f_DllBattle_000786B8(Unk_DllBattle_Target *p, u32 o);
 bool f_DllBattle_00078580(Unk_DllBattle_Target *p);
 void f_DllBattle_00077CD0(Unk_DllBattle_Target *p, void *o);
 bool f_DllBattle_00077C50(Unk_DllBattle_Target *p, void *o);
-Unk_DllBattle_Obj2 *f_DllBattle_00078E88(Unk_DllBattle_Ctx *c, u32 i);
+#include "proto/f_DllBattle_00078E88.h"
 void f_DllBattle_00078A54(Unk_DllBattle_Target *p, Unk_DllBattle_Obj2 *o, u32 v);
 bool f_DllBattle_000789E8(Unk_DllBattle_Target *p);
 void f_DllBattle_00046D4C(Unk_DllBattle_Target *p, u32 a, Unk_DllBattle_Obj2 *o);
 void f_DllBattle_0002A904(Unk_DllBattle_Slot *p);
 void f_DllBattle_00076190(Unk_DllBattle_Slot *p, u16 v);
-void sub_003B4B88(void *p);
+#include "proto/sub_003B4B88.h"
 
 struct Unk_DllBattle_Slot {
     void *m_unk00;

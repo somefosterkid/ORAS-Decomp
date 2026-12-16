@@ -1,5 +1,6 @@
 //! 0x003B7284 sub_main_003B7284
 #include "types.h"
+#include "main/sub_main_00128E4C.h"
 #include "proto/sub_main_0012BAFC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -81,9 +82,8 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_00128E4C(...);
 extern "C" s32 sub_main_00128E98(...);
-extern "C" s32 sub_main_0036F060(...);
+extern "C" s32 sub_0036F060(...);
 
 
 
@@ -102,6 +102,6 @@ extern "C" void sub_main_003B7284(u8 **arg0) {
         data_006179F4 = sub_main_0012BAFC(temp_r0_c, 0x308);
         sub_main_00128E98(sp0, temp_r0_c, M2C_FIELD(data_00617A68, s32 *, 0x40), 1);
         sub_main_00128E4C(sp0, M2C_FIELD(data_00617A68, s32 *, 0x44), data_006179F4);
-        sub_main_0036F060(sp0);
+        sub_0036F060(sp0);
     }
 }

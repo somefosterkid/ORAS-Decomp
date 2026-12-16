@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPokeList_00000264(s32 a0, s32 a1, s32 a2);
+#include "proto/sub_DllPokeList_00000264.h"
 
 #endif

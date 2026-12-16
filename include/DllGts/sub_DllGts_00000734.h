@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllGts_00000734(s32 a0, s32 a1, s32 a2, s32 a3);
+#include "proto/sub_DllGts_00000734.h"
 
 #endif

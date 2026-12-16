@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "Unk_DllBattle_vtable_000E57E0.h"
+#include "proto/f_DllBattle_00063F7C.h"
 #include "DllBattle/Unk_f_DllBattle_00063F7C_Arg0.h"
 
-u32 f_DllBattle_00063F7C(Unk_f_DllBattle_00063F7C_Arg0 *a0);
 extern "C" u32 sub_00168F1C(u32 a);
 extern "C" u32 sub_004D1560(u32 a, u32 b);
 

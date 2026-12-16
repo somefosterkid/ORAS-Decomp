@@ -1,6 +1,6 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/f_DllField_0006CF78.h"
 
-void f_DllField_0006CF78(Unk_F57Obj174* o, u32 a, u32 b, u32 c, u32 d);
 
 //! DllField:0x0007E2C0 f_DllField_0007E2C0
 void f_DllField_0007E2C0(Unk_F57Obj174* o, u8 v)

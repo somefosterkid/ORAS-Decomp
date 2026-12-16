@@ -1,13 +1,13 @@
 #include "DllBattlePartySelect/Unk_DllBattlePartySelectVtable_00002378.h"
+#include "proto/f_DllBattlePartySelect_000001B0.h"
+#include "proto/f_DllBattlePartySelect_00000190.h"
+#include "proto/sub_DllBattlePartySelect_00000210.h"
 
 void* f_DllBattlePartySelect_00000180();
 bool f_DllBattlePartySelect_00000188(void* a, int b);
-void f_DllBattlePartySelect_00000190(PartySelectUi* ui, int arg);
 void f_DllBattlePartySelect_00000198(int a, int b, int c, int d);
 bool f_DllBattlePartySelect_000001A0();
 bool f_DllBattlePartySelect_000001A8();
-void f_DllBattlePartySelect_000001B0(PartySelectSub* sub);
-void f_DllBattlePartySelect_00000210(PartySelectUi* ui, int a, int b, int c);
 bool f_DllBattlePartySelect_00000220(PartySelectInfo* info, int arg);
 
 //! DllBattlePartySelect:0x000007A8 _ZN39Unk_DllBattlePartySelectVtable_000023783vf2Ev
@@ -24,7 +24,7 @@ void Unk_DllBattlePartySelectVtable_00002378::vf1() {
 void Unk_DllBattlePartySelectVtable_00002378::vf0() {
     if (f_DllBattlePartySelect_00000220(m_context->m_core->GetInfo(), 3)) {
         PartySelectUi* ui = m_ui;
-        f_DllBattlePartySelect_00000210(ui, 1, 3, 31);
+        sub_DllBattlePartySelect_00000210(ui, 1, 3, 31);
         ui->m_busy = 0;
         return;
     }

@@ -13,7 +13,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllField_00001990(...);
+extern "C" s32 f_DllField_00001990(...);
 extern "C" s32 sub_DllField_00003B38(...);
 extern "C" s32 sub_DllField_00003BC0(...);
 extern "C" s32 sub_DllField_00072EC8(...);
@@ -38,7 +38,7 @@ extern "C" s32 sub_DllField_0006D280(Unk_sub_DllField_0006D280_Arg0 *arg0) {
             return var_r0;
         }
         temp_r0_2 = sub_DllField_000004F0(arg0->m_8->m_14);
-        if (((sub_DllField_00001990(temp_r0_2, &arg0->m_c8) != 0) || (var_r0 = sub_DllField_00003B38(temp_r0_2, &arg0->m_c8), (var_r0 != 0))) && ((arg0->m_208 == 0) || (var_r0 = sub_DllField_00003B60(arg0->m_208), (var_r0 != 0)))) {
+        if (((f_DllField_00001990(temp_r0_2, &arg0->m_c8) != 0) || (var_r0 = sub_DllField_00003B38(temp_r0_2, &arg0->m_c8), (var_r0 != 0))) && ((arg0->m_208 == 0) || (var_r0 = sub_DllField_00003B60(arg0->m_208), (var_r0 != 0)))) {
             if ((arg0->m_1d4 == 0) || (sub_DllField_00003B58(arg0->m_1d4) != 0)) {
                 var_r0 = 1;
                 /* Duplicate return node #11. Try simplifying control flow for better match */

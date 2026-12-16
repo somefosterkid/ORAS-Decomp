@@ -1,7 +1,7 @@
 #include "DllSangoZukan/Unk_StepObject.h"
+#include "proto/f_DllSangoZukan_00028A50.h"
+#include "proto/f_DllSangoZukan_00000E48.h"
 
-int f_DllSangoZukan_00000E48(void* p);
-int f_DllSangoZukan_00028A50(void* p);
 
 // deletes the owned object, then steps the index on to the next of twelve; always 0
 //! DllSangoZukan:0x0000466C f_DllSangoZukan_0000466C

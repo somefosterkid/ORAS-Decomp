@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllColosseum_00000260(void *a0, s32 a1, s32 a2, s32 a3);
+#include "proto/sub_DllColosseum_00000260.h"
 
 #endif

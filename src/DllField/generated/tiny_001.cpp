@@ -257,7 +257,7 @@ u8 *f_DllField_000B1560(u32, u8);
 u32 f_DllField_0006CF10(u32, u32);
 u32 f_DllField_0006B910(u8 *);
 u32 f_DllField_0006C890(u8 *, u32);
-u32 f_DllField_0006A9EC(u8 *);
+u32 sub_DllField_0006A9EC(u8 *);
 u32 f_DllField_0006A44C(u8 *);
 u32 f_DllField_000009B8(u32);
 u32 f_DllField_00003FE8(u8 *, u32);
@@ -2210,7 +2210,7 @@ u32 f_DllField_000CF394(u8 *a0)
     if (v1 != 0x29) {
         return 0xC;
     }
-    f_DllField_0006A9EC(a0);
+    sub_DllField_0006A9EC(a0);
     return 1;
 }
 

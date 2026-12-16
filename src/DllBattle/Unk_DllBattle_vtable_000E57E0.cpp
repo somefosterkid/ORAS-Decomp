@@ -1,4 +1,5 @@
 #include "Unk_DllBattle_vtable_000E57E0.h"
+#include "proto/f_DllBattle_0005B8D4.h"
 
 // 0003A20C vf72: vtable load scheduling differs, gave up
 
@@ -59,7 +60,6 @@ bool f_DllBattle_000D102C(Unk_DllBattle_Ctx *c, u32 i);
 u32 f_DllBattle_000D1840(Unk_DllBattle_Ctx *c, u32 i);
 u8 f_DllBattle_000D1448(Unk_DllBattle_Ctx *c, u32 i);
 u32 f_DllBattle_00076BEC(Unk_DllBattle_SlotTable *t, u32 i);
-Unk_DllBattle_Slot28 *f_DllBattle_0005B8D4(Unk_DllBattle_SlotTable *t, u32 i);
 
 // unmatched (regs-only: game calls vf83 through r2, we use r1): DllBattle:0x000D1080 _ZN29Unk_DllBattle_vtable_000E57E04vf71Ev
 bool Unk_DllBattle_vtable_000E57E0::vf71() {

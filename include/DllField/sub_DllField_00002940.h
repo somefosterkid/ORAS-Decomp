@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllField_00002940(void *a0);
+#include "proto/sub_DllField_00002940.h"
 
 #endif

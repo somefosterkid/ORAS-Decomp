@@ -1,10 +1,10 @@
 #include "types.h"
+#include "proto/sub_003F1C20.h"
 #include "DllField/Unk_FieldEffectCmd.h"
 
 // Names of the callees and the exact signatures are guesses; the call shapes are the game's.
 extern Unk_FieldEffectTarget* sub_004E3F90(void* p);
 extern void f_DllField_00082534(void* self, u32 a, u32 b, u32 c);
-extern void sub_003F1C20(void* p, u32 id);
 
 //! DllField:0x00045B18 f_DllField_00045B18
 u32 Unk_FieldEffectCmd::f_DllField_00045B18() {

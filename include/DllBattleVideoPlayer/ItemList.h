@@ -17,6 +17,6 @@ struct Unk_DllBattleVideoPlayer_ItemList {
     u32 FindKey(u32 key);
 };
 
-u32 sub_0014EA9C(u32, u32, u32);
+#include "proto/sub_0014EA9C.h"
 
 #endif

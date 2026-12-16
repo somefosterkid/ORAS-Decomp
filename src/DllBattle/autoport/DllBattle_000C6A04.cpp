@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllBattle:0x000C6A04 sub_DllBattle_000C6A04
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0006D88C.h"
 #include "proto/sub_DllBattle_00050374.h"
 #include "proto/sub_DllBattle_00080230.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
@@ -86,7 +87,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllBattle_00050884(...);
 extern "C" s32 sub_DllBattle_00058C4C(...);
-extern "C" s32 sub_DllBattle_0006D88C(...);
 extern "C" u8 *sub_DllBattle_0006FCC0(...);
 
 
@@ -96,7 +96,7 @@ extern "C" u8 *sub_DllBattle_0006FCC0(...);
 
 
 //! DllBattle:0x000C6A04 sub_DllBattle_000C6A04
-extern "C" void sub_DllBattle_000C6A04(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllBattle_000C6A04(s32 arg0, u8 *arg1, s32 arg2) {
     u8 temp_r0_c;
     int temp_r8;
     s32 temp_sl;

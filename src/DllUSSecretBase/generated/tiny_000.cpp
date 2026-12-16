@@ -54,7 +54,7 @@ u32 f_DllUSSecretBase_00000300(u32, u32);
 u32 f_DllUSSecretBase_00000308(u32);
 u8 *f_DllUSSecretBase_00008B88(u8 *, u32);
 u8 *f_DllUSSecretBase_00008B88(u32, u32);
-u32 f_DllUSSecretBase_0000769C(u8 *, u32, u32, u32);
+u32 sub_DllUSSecretBase_0000769C(u8 *, u32, u32, u32);
 u32 f_DllUSSecretBase_000075EC(u8 *, u32, u32, u32);
 u32 f_DllUSSecretBase_00007420(u8 *, u32, u32, u32);
 u32 f_DllUSSecretBase_00007420(u32, u32, u32, u32);
@@ -298,7 +298,7 @@ void f_DllUSSecretBase_000056F4(Unk_f_DllUSSecretBase_000056F4_Arg0 *a0, Unk_f_D
 {
     a0->m_54 = (u8)a1->m_4->m_8;
     a1->m_4->m_8 = (u16)0;
-    f_DllUSSecretBase_0000769C((u8 *)a0, (u32)0, a1->m_8, (u32)0);
+    sub_DllUSSecretBase_0000769C((u8 *)a0, (u32)0, a1->m_8, (u32)0);
 }
 
 //! DllUSSecretBase:0x00005820 f_DllUSSecretBase_00005820

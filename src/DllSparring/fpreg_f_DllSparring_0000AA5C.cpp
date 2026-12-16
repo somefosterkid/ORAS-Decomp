@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "DllSparring/Unk_SparringRoster.h"
+#include "proto/sub_0014EA9C.h"
 
 void f_DllSparring_0000AE54(Unk_SparringTable*, s32);
-void sub_0014EA9C(u32, u32, u32);
 
 //! DllSparring:0x0000AA5C Unk_SparringTable::release
 void Unk_SparringTable::release(u32 key, u32 a, u32 b) {

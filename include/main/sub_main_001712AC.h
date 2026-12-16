@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_main_001712AC(void *a0, s32 a1, s32 a2);
+#include "proto/sub_main_001712AC.h"
 
 #endif

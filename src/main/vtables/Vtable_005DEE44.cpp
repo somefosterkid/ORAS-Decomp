@@ -1,4 +1,5 @@
 #include "Unk_main_vtable_005DEE44.h"
+#include "proto/sub_main_0033A2A8.h"
 #include "proto/sub_001235A8.h"
 
 //! code.bin:0x003D13A0 _ZN24Unk_main_vtable_005DEE44D1Ev
@@ -35,7 +36,6 @@ Unk_main_Sub003B68C0* sub_00465E58(u8* a, void* heap);
 void sub_003B5FC0();
 void* sub_0045B994(u8* a, u32 b);
 void sub_001E8798(void* a, void* b);
-u32 sub_0033A2A8(u32 a);
 void sub_0011C448(u32 a);
 void sub_0044FF04(u32 a);
 void sub_00139DA4(void* p);
@@ -61,7 +61,7 @@ void Unk_main_vtable_005DEE44::vf3(Unk_main_Ctx* ctx) {
     if (q) {
         sub_001E8798(q, m_b0);
     }
-    sub_0033A2A8(1);
+    sub_main_0033A2A8(1);
 }
 
 //! code.bin:0x0048B00C _ZN24Unk_main_vtable_005DEE443vf5Ev

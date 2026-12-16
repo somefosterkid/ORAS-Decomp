@@ -62,7 +62,7 @@ u8 sub_004DC00C(FieldGameSys* g);
 
 struct Unk_Vec3f;
 void sub_003F1840(u32 a, Unk_Vec3f *b);
-void *f_DllField_0006F9F8(void *p);
+#include "proto/f_DllField_0006F9F8.h"
 
 FieldEvActor* sub_004E3F90(FieldGameSys* g);
 void sub_004DC968(u32 a);

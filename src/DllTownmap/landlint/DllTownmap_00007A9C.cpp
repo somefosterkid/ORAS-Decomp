@@ -1,5 +1,6 @@
 //! DllTownmap:0x00007A9C sub_DllTownmap_00007A9C
 #include "types.h"
+#include "proto/sub_DllTownmap_000006A0.h"
 #include "DllTownmap/sub_DllTownmap_000001B0.h"
 #include "DllTownmap/sub_DllTownmap_000004B8.h"
 #include "DllTownmap/sub_DllTownmap_000005B8.h"
@@ -12,7 +13,6 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_DllTownmap_000006A0(s32, float);
 
 
 

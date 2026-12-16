@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/sub_DllSangoZukan_0001A288.h"
 #include "DllSangoZukan/ZukanProbe.h"
 
 extern "C" ZukanKindRec *sub_DllSangoZukan_000116F8();
-extern "C" ZukanValueRec *sub_DllSangoZukan_0001A288();
 
 //! DllSangoZukan:0x000128E0 sub_DllSangoZukan_000128E0
 extern "C" u32 sub_DllSangoZukan_000128E0()

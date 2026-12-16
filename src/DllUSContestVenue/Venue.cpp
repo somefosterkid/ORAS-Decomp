@@ -1,11 +1,11 @@
 #include "Unk_DllUSContestVenue_vtable_00001078.h"
+#include "proto/f_DllUSContestVenue_00000210.h"
+#include "proto/f_DllUSContestVenue_000001B8.h"
+#include "proto/f_DllUSContestVenue_00000190.h"
+#include "proto/f_DllUSContestVenue_00000188.h"
+#include "proto/f_DllUSContestVenue_00000180.h"
 
-void* f_DllUSContestVenue_000001B8(unsigned size, Unk_VenueHeap* heap);
 
-void f_DllUSContestVenue_00000180(void* a, u32 b, int c);
-void f_DllUSContestVenue_00000188(u32 a);
-void f_DllUSContestVenue_00000190(Unk_VenueObj* o, int a);
-Unk_VenueObj* f_DllUSContestVenue_00000210(Unk_VenueObj* o, void* h, int a, int b, int c, int d);
 
 //! DllUSContestVenue:0x000006E0 37Unk_DllUSContestVenue_vtable_00001078C1EP12Unk_VenueCtx
 Unk_DllUSContestVenue_vtable_00001078::Unk_DllUSContestVenue_vtable_00001078(Unk_VenueCtx* ctx)

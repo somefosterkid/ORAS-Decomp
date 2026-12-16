@@ -1,6 +1,6 @@
 #include "types.h"
+#include "proto/sub_0014EA9C.h"
 
-void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 //! DllField:0x0001C544 f_DllField_0001C544
 u32 f_DllField_0001C544(u32 a, u32 b)

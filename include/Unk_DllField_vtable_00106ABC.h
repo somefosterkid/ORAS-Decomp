@@ -5,7 +5,7 @@
 
 #include "Unk_DestructibleMember.h"
 
-void sub_001609E0(void* p);
+#include "proto/sub_001609E0.h"
 
 class Unk_DllField_vtable_00106ABC {
 public:

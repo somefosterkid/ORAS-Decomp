@@ -1,10 +1,10 @@
 //@flags: fpreg
 #include "DllField/FieldH3dHolder.h"
+#include "proto/sub_0039AE98.h"
+#include "proto/f_DllField_00001AF8.h"
 
 void f_DllField_0008BEA4(void* a, s32 b, void* c);
-void f_DllField_00001AF8(void* a);
 void sub_003917D0(void* a, void* b);
-void sub_0039AE98(void* a);
 
 //! DllField:0x00082328 FieldH3dHolder::f_DllField_00082328
 void FieldH3dHolder::f_DllField_00082328()

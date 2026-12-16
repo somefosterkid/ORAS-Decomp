@@ -1,7 +1,7 @@
 #include "Unk_main_vtable_005DC668.h"
+#include "proto/sub_0018F378.h"
+#include "proto/sub_0018EF2C.h"
 
-void sub_0018EF2C(void *);
-void sub_0018F378(Unk_main_vtable_005DC668_Node *);
 void sub_0018F360(Unk_main_vtable_005DC668_Node *);
 void sub_0018F360(Unk_main_vtable_005DC668_Node *);
 

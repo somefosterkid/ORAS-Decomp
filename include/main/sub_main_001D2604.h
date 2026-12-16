@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_main_001D2604(s32 a0);
+#include "proto/sub_main_001D2604.h"
 
 #endif

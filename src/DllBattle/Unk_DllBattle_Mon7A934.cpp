@@ -1,8 +1,8 @@
 #include "DllBattle/Unk_BtlMonCtx.h"
+#include "proto/sub_0014EA9C.h"
 
 u32 f_DllBattle_0007A934(Btl_Mon *m, u32 k);
 u32 sub_0015EC24(u32 a, u32 b);
-extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 // 00051254: this/result register assignment (r4/r5) differs, unmatched
 bool f_DllBattle_00051254(Btl_Mon *m) {

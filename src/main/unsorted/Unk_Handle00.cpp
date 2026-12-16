@@ -1,6 +1,6 @@
 #include "Unk_Handle00.h"
+#include "proto/sub_0036EEFC.h"
 
-u32 sub_0036EEFC(void* h);
 u32 sub_0036ECC4(void* h);
 
 // valid and not busy

@@ -64,14 +64,14 @@ struct FieldTblUser
 };
 
 int f_DllField_0008D428(FieldTblUser* u);
-int sub_0014EA9C(int, int, int);
+#include "proto/sub_0014EA9C.h"
 
 u32 f_DllField_000D97F0(FieldTblUser* u);
 u32 f_DllField_000D9840(FieldTblUser* u);
 u32 f_DllField_000D9C04(FieldTblUser* u);
 u16 f_DllField_000D9890(FieldTblUser* u, int, u32 sel);
 #include "proto/sub_0012FE90.h"
-u32 sub_004EA060(void *a);
+#include "proto/sub_004EA060.h"
 u16 f_DllField_000D97A8(FieldTblUser* u);
 u16 f_DllField_000D9920(FieldTblUser* u);
 u16 f_DllField_000D9A98(int, u32 idx);

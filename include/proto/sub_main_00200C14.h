@@ -1,4 +1,4 @@
-// the one declaration of sub_main_00200C14 (g6t233 varext, from src/main/landlint/main_001F1A00.cpp)
+// the one declaration of sub_main_00200C14 (g6t257 protofix --address code.bin:00200C14)
 #ifndef INCLUDE_PROTO_SUB_MAIN_00200C14_H
 #define INCLUDE_PROTO_SUB_MAIN_00200C14_H
 

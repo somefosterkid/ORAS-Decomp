@@ -1,12 +1,12 @@
 //@flags: fpreg
 //! DllField:0x0002AE78 _ZN28Unk_DllField_vtable_001076FC3vf6Ev
 #include "types.h"
+#include "proto/sub_DllField_00000DF0.h"
 #include "DllField/Unk_DllField_vtable_001076FC.h"
 #include "DllFieldEventSkatePipe/SkatePipe.h"
 
 #include "DllField/sub_DllField_00000328.h"
 #include "DllField/sub_DllField_00000C30.h"
-extern "C" s32 sub_DllField_00000DF0(void *a0);
 extern "C" void sub_DllField_000018B8(void *a0);
 extern "C" bool sub_DllField_00001850(Unk_DllField_vtable_001076FC *self, SkatePipeCmd cmd);
 

@@ -1,9 +1,9 @@
 //@flags: fpreg
 #include "DllStatus/Unk_DllStatus_vtable_00011360.h"
+#include "proto/sub_004C6594.h"
+#include "proto/sub_00360E7C.h"
 
-void sub_00360E7C(void*);
 extern u32 sub_0012FA94(void*, u32);
-extern void* sub_004C6594(void*, u32);
 extern void sub_0014D098(void*, void*, u32, u32, u32);
 extern "C" void* data_DllStatus_00015530;
 

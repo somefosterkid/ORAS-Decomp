@@ -1,9 +1,9 @@
 #include "types.h"
+#include "proto/f_DllKawaigari_000234EC.h"
+#include "proto/sub_002FE468.h"
+#include "proto/sub_0039DE78.h"
 #include <math.h>
 
-u32 f_DllKawaigari_000234EC(u32);
-u32 sub_0039DE78(u32, u32, u32, u32, u32, u32);
-u32 sub_002FE468(u8*);
 
 //! DllKawaigari:0x0000D9F0 f_DllKawaigari_0000D9F0
 u8 f_DllKawaigari_0000D9F0(u8* p, u32 i)

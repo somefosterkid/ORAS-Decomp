@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllSequence_00000280(s32 a0);
+#include "proto/sub_DllSequence_00000280.h"
 
 #endif

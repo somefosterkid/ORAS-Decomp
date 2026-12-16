@@ -7,13 +7,13 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_main_00184910(...);
+extern "C" u8 *sub_00184910(...);
 
 
 extern "C" void sub_main_002058B8(s32 arg0) {
     Unk_sub_main_002058B8_var_r0 *var_r0;
 
-    var_r0 = (Unk_sub_main_002058B8_var_r0 *)sub_main_00184910(0x128);
+    var_r0 = (Unk_sub_main_002058B8_var_r0 *)sub_00184910(0x128);
     if (var_r0 != 0) {
         var_r0 = (Unk_sub_main_002058B8_var_r0 *)sub_main_00241C50();
     }

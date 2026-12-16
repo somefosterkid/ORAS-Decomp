@@ -1,12 +1,12 @@
 //! DllLiveCup:0x00005EA8 sub_DllLiveCup_00005EA8
 #include "types.h"
+#include "proto/sub_DllLiveCup_00000580.h"
 #include "DllLiveCup/sub_DllLiveCup_00000668.h"
 #include "DllLiveCup/Unk_sub_DllLiveCup_00005EA8_iVar2.h"
 #include "DllLiveCup/Unk_sub_DllLiveCup_00005EA8_Arg0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-extern "C" int sub_DllLiveCup_00000580(u32 a0, s32 a1);
 
 extern "C" void sub_DllLiveCup_00005EA8(Unk_sub_DllLiveCup_00005EA8_Arg0 *param_1) {
   u32 uVar1;

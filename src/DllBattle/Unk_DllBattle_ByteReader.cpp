@@ -1,6 +1,6 @@
 #include "DllBattle/Unk_DllBattle_ByteReader.h"
+#include "proto/sub_0014EA9C.h"
 
-extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
 
 //! DllBattle:0x0005169C f_DllBattle_0005169C
 u32 Unk_DllBattle_ByteReader::f_DllBattle_0005169C() {

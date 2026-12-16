@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllRandomTrade/Unk_DllRandomTrade_vtable_000054CC.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllRandomTrade_vtable_000055F0_Poly {
@@ -15,7 +16,7 @@ struct Unk_DllRandomTrade_vtable_000055F0_Poly {
 // module DllRandomTrade; vtable of 9 slots
 // RTTI: ...::Proc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllRandomTrade_vtable_000055F0 {
+class Unk_DllRandomTrade_vtable_000055F0 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllRandomTrade_vtable_000055F0();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -25,7 +26,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x24];
+    u8 unk_20[0x8];
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_28;  // +0x28, 2 fn, slots called 0x8
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x8
     Unk_DllRandomTrade_vtable_000055F0_Poly *m_30;  // +0x30, 2 fn, slots called 0x4

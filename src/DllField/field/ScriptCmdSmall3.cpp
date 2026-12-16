@@ -1,6 +1,7 @@
 // WIP: all five differ only in register allocation (r4/r5/r6/r7 order of the unpacked args);
 // declaration order (all 24 permutations of 4DA00) and direct-argument forms did not help.
 #include "DllField/Unk_FieldScript.h"
+#include "proto/sub_00484018.h"
 
 Unk_FSSys* sub_003FE92C();
 void sub_003DB854(void* obj, u16 a, u16 b, s16 c, u16 d);
@@ -8,7 +9,6 @@ void sub_003DB944(void* obj, u16 a, u16 b, s16 c, u16 d);
 void sub_003DBA30(void* obj, u16 a, u16 b, s16 c, u16 d);
 void sub_004670BC(Unk_FSPart* p, u32 v);
 void sub_00467080(Unk_FSPart* p, u8 a, u8 b);
-void sub_00484018(Unk_FSPart* p, u16 v);
 
 //! DllField:0x0004DA00 f_DllField_0004DA00
 u32 f_DllField_0004DA00(void* self, u32* args)

@@ -1,8 +1,8 @@
 #include "types.h"
+#include "proto/f_DllField_00003820.h"
 
 struct Unk_Ctx { u8 pad_00[0x2C]; void* sub_2C; };
 extern Unk_Ctx* f_DllField_00001048();
-extern u32 f_DllField_00003820(void* obj, u32 arg);
 
 //! DllField:0x00096294 f_DllField_00096294
 u32 f_DllField_00096294(void* vm, const u32* args) {

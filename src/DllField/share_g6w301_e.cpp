@@ -1,5 +1,7 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_DllField_000019E0.h"
+#include "proto/sub_DllField_00000550.h"
 #include "DllField/sub_DllField_00000328.h"
 #include "DllField/Unk_f_DllField_00032A2C.h"
 
@@ -7,7 +9,6 @@ extern "C" void sub_DllField_00088138(Unk_32A2C_Sub* a0, u32 a1, u32 a2);
 extern "C" s32 sub_DllField_000019E8(u32 a0);
 extern "C" s32 sub_DllField_00001C28(u8* a0);
 extern "C" void sub_DllField_00000568(u32 a0, u32 a1, u32 a2, u32 a3);
-extern "C" s32 sub_DllField_00000550(u8* a0);
 extern "C" void sub_DllField_00001568(u8* a0, u32 a1);
 
 //! DllField:0x00032A2C Unk_32A2C_Arg0::f_DllField_00032A2C
@@ -54,7 +55,6 @@ bool Unk_32A2C_Arg0::f_DllField_00032A2C(u32 a1)
     return false;
 }
 
-extern "C" void sub_DllField_000019E0(u32 a0, Unk_32A2C_Cell* a1, u32 a2);
 
 static void SetFirstFlag(Unk_32A2C_Arg0* self);
 //! DllField:0x00032708 Unk_32A2C_Arg0::f_DllField_00032708
