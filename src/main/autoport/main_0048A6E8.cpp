@@ -106,7 +106,7 @@ extern "C" void sub_main_0048A6E8(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3, s32 a
         var_r0 = sub_main_0011CA2C(var_r0, arg1, 0xAF, 0);
     }
     M2C_FIELD(arg0, s32 *, 0xC) = var_r0;
-    sub_main_0036EF58(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(*arg1, s32 (**)(u8 **), 0x34)(arg1), arg1);
+    sub_main_0036EF58(M2C_FIELD(arg0, void **, 0xC), M2C_FIELD(*arg1, s32 (**)(u8 **), 0x34)(arg1), arg1);
     var_r0_2 = sub_main_001235A8(0x4C, arg1);
     if (var_r0_2 != 0) {
         var_r0_2 = sub_main_00374E7C();
