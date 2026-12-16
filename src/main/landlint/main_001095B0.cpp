@@ -6,9 +6,9 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" void sub_main_00110D94(s32 obj, s32 a, s32 b, s32 c, s32 d, s32 e);
-extern "C" s32 sub_main_00110DA8(s32 obj, s32 arg);
-extern "C" s32 sub_main_001235A8(u32 size);
+extern "C" s32 sub_main_00110D94(...);
+extern "C" s32 sub_main_00110DA8(...);
+extern "C" s32 sub_main_001235A8(...);
 
 
 

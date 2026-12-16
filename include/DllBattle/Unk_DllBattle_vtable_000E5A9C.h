@@ -3,6 +3,10 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5A9C_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_Misc3.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
+
+u32 sub_004C69D4(void* a, void* b, u32 c);
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5A9C_Poly {
@@ -22,6 +26,7 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6 (parameters: lower bound from code)
+    void Begin();
     u8 unk_4[0x18];
     u32 m_1c;  // +0x1c, 2 fn
     u8 unk_20[0x4];
@@ -37,7 +42,7 @@ public:
     u32 m_e0;  // +0xe0, 1 fn
     u8 m_e4;  // +0xe4, 2 fn
     u8 unk_E5[0x3];
-    u32 m_e8;  // +0xe8, 6 fn
+    void * m_e8;  // +0xe8, 6 fn
     u32 m_ec;  // +0xec, 2 fn
     Unk_DllBattle_vtable_000E5A9C_Poly *m_f0;  // +0xf0, 5 fn, slots called 0x4
     u32 m_f4;  // +0xf4, 3 fn
