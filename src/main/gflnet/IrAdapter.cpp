@@ -4,7 +4,7 @@ u32 sub_0010EE38(u32* event, long long timeout);
 u32 sub_001FACEC();
 u32 sub_001FAEB8();
 void sub_001FBAB4();
-void sub_00146078();
+#include "proto/sub_00146078.h"
 
 // sets m_flag6C and returns true
 //! 0x0042104C sub_0042104C

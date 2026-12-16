@@ -1,7 +1,7 @@
 #include "Unk_ResultRetry.h"
 
 Unk_ResultVal sub_002DE930(u32 a0, u32 a1);
-void sub_00146078(u32 flag);
+#include "proto/sub_00146078.h"
 
 // retries sub_002DE930 up to twice, handling specific nn::Result codes
 //! 0x002DDE0C sub_002DDE0C
@@ -23,7 +23,7 @@ Unk_ResultVal sub_002DDE0C(u32 a0, u32 a1) {
         }
         u32 f = res.m_value >> 31;
         if (f) {
-            sub_00146078(f);
+            sub_00146078();
         }
     }
     if (i < 2) {

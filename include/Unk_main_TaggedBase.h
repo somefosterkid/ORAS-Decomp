@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-extern void sub_00146078(u32 tagged);
+#include "proto/sub_00146078.h"
 extern void sub_0012403C(u32 handle);
 extern int sub_001F60A4(u32 handle, u32 arg);
 
