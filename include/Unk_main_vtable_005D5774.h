@@ -11,8 +11,7 @@
 //   base ...::_DDL_RankingStats at +0x0 (Unk_main_vtable_005D708C)
 class Unk_main_vtable_005D5774 : public Unk_main_vtable_005D708C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D5774();  // slots 0,1
     u32 m_8;  // +0x8, 1 fn
 };
 

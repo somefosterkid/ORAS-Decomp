@@ -21,8 +21,7 @@ struct Unk_DllBattleMatch_vtable_0001FBC0_Poly {
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001FBEC, 15 slots)
 class Unk_DllBattleMatch_vtable_0001FBC0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllBattleMatch_vtable_0001FBC0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
