@@ -4515,6 +4515,7 @@ where,symbol,source,key
 0x003DAB5C,sub_003DAB5C,src/main/unsorted/sub_003DAB5C.cpp,9ee85a0613ff5608
 0x003DAB64,sub_003DAB64,src/main/unsorted/sub_003DAB64.cpp,0695e18ded7745f4
 0x003DAF30,sub_003DAF30,src/main/unsorted/sub_003DAF30.cpp,f2f4324837adaf32
+0x003DAF38,Unk_003DAF30::sub_003DAF38,src/main/Unk_003DAF38.cpp,4e42ff18d53ef313
 0x003DB030,sub_main_003DB030,src/main/landlint/main_003DB030.cpp,53a0e380b5333c87
 0x003DB098,sub_003DB098,src/main/unsorted/sub_003DB098.cpp,07311dfcc2620c05
 0x003DB0A0,sub_003DB0A0,src/main/generated/tiny_003.cpp,eec3f042c6b02216
