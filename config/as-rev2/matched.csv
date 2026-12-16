@@ -9875,6 +9875,7 @@ DllBattle:0x00080230,f_DllBattle_00080230,src/DllBattle/PackedWord.cpp,6daf2a681
 DllBattle:0x00080828,f_DllBattle_00080828,src/DllBattle/generated/tiny_000.cpp,1644916488fc154a
 DllBattle:0x0008082C,f_DllBattle_0008082C,src/DllBattle/generated/tiny_000.cpp,c72bed488e27c9e7
 DllBattle:0x00080830,sub_DllBattle_00080830,src/DllBattle/m2c/DllBattle_00080830.cpp,0f790385134f2b83
+DllBattle:0x00080F90,sub_DllBattle_00080F90,src/DllBattle/autoport/DllBattle_00080F90.cpp,16883de8a64f7b96
 DllBattle:0x000812D0,Lookup7get_160,src/DllBattle/unsorted/Battle78FBC.cpp,ddb8b77b8b41ed9d
 DllBattle:0x000812F8,SlotOwner10slot_value,src/DllBattle/unsorted/BattleMisc78.cpp,3801d70202b93a5a
 DllBattle:0x000813A8,Lookup7get_16d,src/DllBattle/unsorted/Battle78FBC.cpp,d8cad5b09785d9ec
@@ -17847,6 +17848,7 @@ DllSangoZukan:0x0000A760,f_DllSangoZukan_0000A760,src/DllSangoZukan/unsorted/f_D
 DllSangoZukan:0x0000A78C,f_DllSangoZukan_0000A78C,src/DllSangoZukan/unsorted/f_DllSangoZukan_0000A78C.cpp,cd908dc8bdf59eee
 DllSangoZukan:0x0000A7FC,Unk_DllSangoZukan_vtable_00030BE8D1Ev,src/DllSangoZukan/unsorted/Unk_DllSangoZukan_vtable_00030BE8.cpp,67ebd2ba9e614f6d
 DllSangoZukan:0x0000A9E0,f_DllSangoZukan_0000A9E0,src/DllSangoZukan/unsorted/f_DllSangoZukan_0000A9E0.cpp,f11ccbb12a7f135d
+DllSangoZukan:0x0000AA0C,sub_DllSangoZukan_0000AA0C,src/DllSangoZukan/autoport/DllSangoZukan_0000AA0C.cpp,8a29869e4bda83f1
 DllSangoZukan:0x0000AA74,f_DllSangoZukan_0000AA74,src/DllSangoZukan/unsorted/f_DllSangoZukan_0000AA74.cpp,558c976e6424dcdb
 DllSangoZukan:0x0000B0A4,sub_DllSangoZukan_0000B0A4,src/DllSangoZukan/landlint/DllSangoZukan_0000B0A4.cpp,afdf3f61c6e6f388
 DllSangoZukan:0x0000B0CC,f_DllSangoZukan_0000B0CC,src/DllSangoZukan/generated/tiny_000.cpp,f55ca6138d08e867
