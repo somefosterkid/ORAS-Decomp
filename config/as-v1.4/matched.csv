@@ -7892,6 +7892,7 @@ where,symbol,source,key
 0x004E8F6C,sub_004E8F6C,src/main/generated/tiny_005.cpp,dc5a428a27c603ba
 0x004E919C,sub_main_004E919C,src/main/landlint/main_004E919C.cpp,798d596f7ff8f547
 0x004E9298,sub_main_004E9298,src/main/landlint/main_004E9298.cpp,24eea7907c459dce
+0x004E937C,sub_main_004E937C,src/main/autoport/main_004E937C.cpp,a8e9cf184c1d647c
 0x004E93B8,sub_main_004E93B8,src/main/landlint/main_004E93B8.cpp,56233ae1c940875c
 0x004E93F8,sub_main_004E93F8,src/main/landlint/main_004E93F8.cpp,2d55cc1c49fc99bc
 0x004E94AC,sub_main_004E94AC,src/main/landlint/main_004E94AC.cpp,2d98680d87c1c51f
