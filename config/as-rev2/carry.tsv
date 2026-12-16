@@ -69,7 +69,7 @@ DllPssMainMenu	22	22	764	0	0	0	0
 DllPssMessageWindow	19	19	732	0	0	0	0
 DllPssPlaySelect	25	25	584	0	0	0	0
 DllPssRuleSelect	30	29	592	0	1	0	0
-DllPuzzle	32	32	808	0	0	0	0
+DllPuzzle	36	36	1100	0	0	0	0
 DllRandomTrade	31	31	632	0	0	0	0
 DllReport	21	21	272	0	0	0	0
 DllSangoIntro	40	40	1288	0	0	0	0
@@ -82,7 +82,7 @@ DllSkyTrip	41	41	612	0	0	0	0
 DllSparring	117	117	2656	0	0	0	0
 DllSparringMenu	28	28	748	0	0	0	0
 DllStartMenu	27	26	456	0	1	0	0
-DllStatus	43	43	568	0	0	0	0
+DllStatus	46	46	760	0	0	0	0
 DllStrInput	10	10	800	0	0	0	0
 DllSubScreenTutorial	15	15	364	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	30	30	996	0	0	0	0
 DllWazaOboe	37	37	800	0	0	0	0
 DllWazaOmoidashi	34	34	420	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	7983	7963	193324	0	20	0	0
+code.bin	7985	7965	193796	0	20	0	0
