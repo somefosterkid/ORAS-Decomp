@@ -1,0 +1,103 @@
+#ifndef DLLFIELD_UNK_DLLFIELD_ZONE7_H
+#define DLLFIELD_UNK_DLLFIELD_ZONE7_H
+
+#include "types.h"
+#include <stddef.h>
+
+// Field zone with an intrusive list of actors. Names are guesses: only the offsets are the game's.
+struct Unk_DllField_Link7 {
+    Unk_DllField_Link7* m_next;
+    Unk_DllField_Link7* m_prev;
+};
+
+struct Unk_DllField_Rect7 {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+};
+
+struct Unk_DllField_List7 {
+    u32 m_count;
+    Unk_DllField_Link7 m_head;
+};
+
+struct Unk_DllField_Actor7 {
+    u8 m_unk00[8];
+    Unk_DllField_Rect7 m_rect;
+    u8 m_unk18[0x20];
+    u32 m_flags;
+    u8 m_unk3c[0xc];
+    Unk_DllField_Link7 m_link;
+};
+
+struct Unk_DllField_Slot7 {
+    u8 m_unk00[0x2c];
+    u16 m_2c;
+    u8 m_unk2e[10];
+    u32 m_38;
+    u8 m_unk3c[0x14];
+};
+
+struct Unk_DllField_Zone7 {
+    void* m_00;
+    void* m_04;
+    void* m_08;
+    u8 m_unk0c[0x1c];
+    void* m_28;
+    u8 m_unk2c[0xc9c];
+    Unk_DllField_Slot7 m_slots[100];
+    u8 m_unk2c08[0x3920 - 0x2c08];
+    Unk_DllField_List7 m_list;
+};
+
+struct Unk_DllField_Fld7 {
+    u8 m_unk00[0x78];
+    u8 m_78;
+    u8 m_79;
+    u8 m_unk7a[10];
+    Unk_DllField_Zone7* m_zones[3];
+
+    bool f_DllField_0000E0D4(const void* key, u8* out);
+};
+
+struct Unk_DllField_Tail7 {
+    u16 m_00;
+    u8 m_02;
+};
+
+struct Unk_DllField_Holder7 {
+    u8 m_unk00[4];
+    Unk_DllField_Fld7* m_04;
+};
+
+struct Unk_DllField_Host7 {
+    u8 m_unk00[0x24];
+    Unk_DllField_Holder7* m_24;
+
+    void f_DllField_0000D704();
+};
+
+struct Unk_DllField_Rec16_7 {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+};
+
+struct Unk_DllField_Rec20_7 {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+    u32 m_10;
+};
+
+struct Unk_DllField_Loader7 {
+    u8 m_unk00[0x5c];
+    void* m_5c;
+
+    void f_DllField_0000DEE8();
+};
+
+#endif
