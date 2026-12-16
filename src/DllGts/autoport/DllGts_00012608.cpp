@@ -1,5 +1,6 @@
 //! DllGts:0x00012608 sub_DllGts_00012608
 #include "types.h"
+#include "DllGts/Unk_sub_DllGts_00012608_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,18 +12,18 @@ extern "C" int sub_DllGts_00000214(...);
 extern "C" int sub_DllGts_000003CC(...);
 extern "C" void sub_DllGts_0000CF10(...);
 extern "C" void sub_DllGts_0000D210(...);
-extern "C" undefined4 sub_DllGts_00012608(u8 *param_1)
+extern "C" undefined4 sub_DllGts_00012608(Unk_sub_DllGts_00012608_Arg0 *param_1)
 {
   undefined4 uVar1;
   
-  sub_DllGts_0000D210(*(undefined4 *)(param_1 + 0x24),5);
-  uVar1 = *(undefined4 *)(param_1 + 0x24);
+  sub_DllGts_0000D210(param_1->m_24,5);
+  uVar1 = param_1->m_24;
   sub_DllGts_00000214(uVar1,1,0x87,0x28);
   sub_DllGts_00000214(uVar1,1,0x92,0x29);
   sub_DllGts_00000214(uVar1,1,0x96,0x2a);
-  *(undefined1 *)(param_1 + 0x48) = 0;
-  sub_DllGts_0000CF10(*(undefined4 *)(param_1 + 0x24),5);
-  sub_DllGts_000003CC(*(undefined4 *)(param_1 + 0x24),1);
+  param_1->m_48 = 0;
+  sub_DllGts_0000CF10(param_1->m_24,5);
+  sub_DllGts_000003CC(param_1->m_24,1);
   return 0x14;
 }
 

@@ -1,5 +1,7 @@
 //! DllUSSecretBase:0x00010428 sub_DllUSSecretBase_00010428
 #include "types.h"
+#include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00010428_Arg0.h"
+#include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00010428_Arg4.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,22 +13,22 @@ extern "C" int sub_DllUSSecretBase_000008C8(...);
 extern "C" int sub_DllUSSecretBase_000008D0(...);
 extern "C" uint sub_DllUSSecretBase_000008D8(...);
 extern "C" uint sub_DllUSSecretBase_000008E0(...);
-extern "C" undefined4 sub_DllUSSecretBase_00010428(u8 *param_1,undefined4 param_2,uint param_3,uint param_4,u8 *param_5)
+extern "C" undefined4 sub_DllUSSecretBase_00010428(Unk_sub_DllUSSecretBase_00010428_Arg0 *param_1, undefined4 param_2, uint param_3, uint param_4, Unk_sub_DllUSSecretBase_00010428_Arg4 *param_5)
 {
   uint uVar1;
   uint uVar2;
   undefined4 uStack_10;
   
-  if ((((*(ushort *)(param_1 + 0x3a) <= param_3) &&
-       (param_3 < (uint)*(ushort *)(param_1 + 0x3a) + (uint)*(ushort *)(param_1 + 0x3e))) &&
-      (*(ushort *)(param_1 + 0x3c) <= param_4)) &&
-     (param_4 < (uint)*(ushort *)(param_1 + 0x40) + (uint)*(ushort *)(param_1 + 0x3c))) {
-    uStack_10 = *(undefined4 *)(param_5 + 0xc);
+  if ((((param_1->m_3A <= param_3) &&
+       (param_3 < (uint)param_1->m_3A + (uint)param_1->m_3E)) &&
+      (param_1->m_3C <= param_4)) &&
+     (param_4 < (uint)param_1->m_40 + (uint)param_1->m_3C)) {
+    uStack_10 = param_5->m_C;
     sub_DllUSSecretBase_000008D0(0,&uStack_10);
     uVar1 = sub_DllUSSecretBase_000008D8(uStack_10);
     uVar2 = sub_DllUSSecretBase_000008E0(0);
     sub_DllUSSecretBase_000008C8((uVar2 | uVar1) & 0xfffffffe,&uStack_10);
-    *(undefined4 *)(param_5 + 0xc) = uStack_10;
+    param_5->m_C = uStack_10;
     return 1;
   }
   return 0;

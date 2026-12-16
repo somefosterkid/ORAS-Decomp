@@ -1,5 +1,6 @@
 //! DllBattle:0x000CC64C sub_DllBattle_000CC64C
 #include "types.h"
+#include "DllBattle/Unk_sub_DllBattle_000CC64C_Arg3.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,7 +10,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_DllBattle_0006B618(uint param_1,uint param_2);
 extern "C" int sub_DllBattle_00071668(uint param_1);
-extern "C" void sub_DllBattle_000CC64C(undefined4 param_1,undefined4 param_2,int param_3,u8 *param_4)
+extern "C" void sub_DllBattle_000CC64C(undefined4 param_1, undefined4 param_2, int param_3, Unk_sub_DllBattle_000CC64C_Arg3 *param_4)
 {
   ushort sVar1;
   int iVar2;
@@ -18,10 +19,10 @@ extern "C" void sub_DllBattle_000CC64C(undefined4 param_1,undefined4 param_2,int
   iVar2 = sub_DllBattle_00071668(2);
   if (iVar2 == param_3) {
     sVar1 = sub_DllBattle_00071668(0x12);
-    *(undefined4 *)(param_4 + 8) = 0;
+    param_4->m_8 = 0;
     if ((sVar1 == 0x16b) && (iVar2 = sub_DllBattle_00071668(2), iVar2 == param_3)) {
       uVar3 = sub_DllBattle_0006B618(0x23,0x13);
-      *(undefined4 *)(param_4 + 8) = uVar3;
+      param_4->m_8 = uVar3;
     }
   }
   return;

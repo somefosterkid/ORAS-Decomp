@@ -1,5 +1,6 @@
 //! 0x00233D50 sub_main_00233D50
 #include "types.h"
+#include "main/Unk_sub_main_00233D50_Arg0.h"
 #include "main/Unk_163EB4.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,12 +10,12 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void sub_main_00163EB4(...);
 extern "C" int sub_main_004AD130(...);
-extern "C" void sub_main_00233D50(u8 *param_1,uint param_2,uint param_3,uint param_4)
+extern "C" void sub_main_00233D50(Unk_sub_main_00233D50_Arg0 *param_1, uint param_2, uint param_3, uint param_4)
 {
   int iVar1;
   Unk_163EB4 UStack_20;
   
-  iVar1 = sub_main_004AD130(*(int *)(param_1 + 0x28) + 0x2c);
+  iVar1 = sub_main_004AD130(param_1->m_28 + 0x2c);
   UStack_20.m_0 = param_2;
   UStack_20.m_4 = param_3;
   UStack_20.m_8 = param_4;

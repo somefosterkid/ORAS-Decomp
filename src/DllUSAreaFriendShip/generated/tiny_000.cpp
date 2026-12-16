@@ -1,6 +1,8 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllUSAreaFriendShip/Unk_f_DllUSAreaFriendShip_00000DCC_Arg0.h"
+#include "DllUSAreaFriendShip/Unk_f_DllUSAreaFriendShip_00001054_Arg0.h"
 #include "DllUSAreaFriendShip/Unk_f_DllUSAreaFriendShip_000002EC_Arg0.h"
 
 u32 f_DllUSAreaFriendShip_00001F20(u32);
@@ -33,22 +35,22 @@ void f_DllUSAreaFriendShip_00000CC0()
 }
 
 //! DllUSAreaFriendShip:0x00000DCC f_DllUSAreaFriendShip_00000DCC
-void f_DllUSAreaFriendShip_00000DCC(u8 *a0)
+void f_DllUSAreaFriendShip_00000DCC(Unk_f_DllUSAreaFriendShip_00000DCC_Arg0 *a0)
 {
-    *(u32 *)a0 = 0;
-    *(u32 *)(a0 + 52) = 0;
-    *(u32 *)(a0 + 4) = 0;
-    *(u32 *)(a0 + 28) = 0;
-    *(u32 *)(a0 + 16) = 0;
-    *(u32 *)(a0 + 40) = 0;
-    *(u32 *)(a0 + 8) = 0;
-    *(u32 *)(a0 + 32) = 0;
-    *(u32 *)(a0 + 20) = 0;
-    *(u32 *)(a0 + 44) = 0;
-    *(u32 *)(a0 + 12) = 0;
-    *(u32 *)(a0 + 36) = 0;
-    *(u32 *)(a0 + 24) = 0;
-    *(u32 *)(a0 + 48) = 0;
+    a0->m_0 = 0;
+    a0->m_34 = 0;
+    a0->m_4 = 0;
+    a0->m_1C = 0;
+    a0->m_10 = 0;
+    a0->m_28 = 0;
+    a0->m_8 = 0;
+    a0->m_20 = 0;
+    a0->m_14 = 0;
+    a0->m_2C = 0;
+    a0->m_C = 0;
+    a0->m_24 = 0;
+    a0->m_18 = 0;
+    a0->m_30 = 0;
 }
 
 //! DllUSAreaFriendShip:0x00000E0C f_DllUSAreaFriendShip_00000E0C
@@ -82,12 +84,12 @@ void f_DllUSAreaFriendShip_00001050()
 }
 
 //! DllUSAreaFriendShip:0x00001054 f_DllUSAreaFriendShip_00001054
-u32 f_DllUSAreaFriendShip_00001054(u8 *a0)
+u32 f_DllUSAreaFriendShip_00001054(Unk_f_DllUSAreaFriendShip_00001054_Arg0 *a0)
 {
-    if (*(u32 *)(a0 + 12) == 0) {
-        return *(u32 *)(a0 + 12);
+    if (a0->m_C == 0) {
+        return a0->m_C;
     }
-    return f_DllUSAreaFriendShip_00001F20(*(u32 *)(a0 + 12));
+    return f_DllUSAreaFriendShip_00001F20(a0->m_C);
 }
 
 //! DllUSAreaFriendShip:0x00001548 f_DllUSAreaFriendShip_00001548

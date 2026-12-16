@@ -1,6 +1,10 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
 #include "types.h"
+#include "DllRandomTrade/Unk_f_DllRandomTrade_00000E30_Arg0.h"
+#include "DllRandomTrade/Unk_f_DllRandomTrade_00001D70_Arg0.h"
+#include "DllRandomTrade/Unk_f_DllRandomTrade_00002D18_Arg0.h"
+#include "DllRandomTrade/Unk_f_DllRandomTrade_0000437C_Arg0.h"
 #include "DllRandomTrade/Unk_f_DllRandomTrade_00000E44_Arg0.h"
 #include "DllRandomTrade/Unk_f_DllRandomTrade_00000E58_Arg0.h"
 #include "DllRandomTrade/Unk_f_DllRandomTrade_0000359C_Arg0.h"
@@ -55,9 +59,9 @@ void f_DllRandomTrade_00000998()
 }
 
 //! DllRandomTrade:0x00000E30 f_DllRandomTrade_00000E30
-bool f_DllRandomTrade_00000E30(u8 *a0)
+bool f_DllRandomTrade_00000E30(Unk_f_DllRandomTrade_00000E30_Arg0 *a0)
 {
-    return (*(u32 *)(a0 + 12) == 0x13);
+    return (a0->m_C == 0x13);
 }
 
 //! DllRandomTrade:0x00000E44 f_DllRandomTrade_00000E44
@@ -78,15 +82,15 @@ u32 f_DllRandomTrade_00000E58(Unk_f_DllRandomTrade_00000E58_Arg0 *a0)
 }
 
 //! DllRandomTrade:0x00001D70 f_DllRandomTrade_00001D70
-void f_DllRandomTrade_00001D70(u8 *a0)
+void f_DllRandomTrade_00001D70(Unk_f_DllRandomTrade_00001D70_Arg0 *a0)
 {
-    f_DllRandomTrade_00001D78(*(u32 *)(a0 + 4));
+    f_DllRandomTrade_00001D78(a0->m_4);
 }
 
 //! DllRandomTrade:0x00002D18 f_DllRandomTrade_00002D18
-u32 f_DllRandomTrade_00002D18(u8 *a0)
+u32 f_DllRandomTrade_00002D18(Unk_f_DllRandomTrade_00002D18_Arg0 *a0)
 {
-    u32 v0 = f_DllRandomTrade_000002D0(*(u32 *)((a0 + 4096) + 164));
+    u32 v0 = f_DllRandomTrade_000002D0(a0->m_10A4);
     return (v0 ^ 1);
 }
 
@@ -100,9 +104,9 @@ u32 f_DllRandomTrade_0000359C(Unk_f_DllRandomTrade_0000359C_Arg0 *a0, u32 a1, u3
 }
 
 //! DllRandomTrade:0x0000437C f_DllRandomTrade_0000437C
-u32 f_DllRandomTrade_0000437C(u8 *a0)
+u32 f_DllRandomTrade_0000437C(Unk_f_DllRandomTrade_0000437C_Arg0 *a0)
 {
-    *(u32 *)(a0 + 1884) = 0;
+    a0->m_75C = 0;
     f_DllRandomTrade_00000190((u32)0x100B2);
     return 1;
 }

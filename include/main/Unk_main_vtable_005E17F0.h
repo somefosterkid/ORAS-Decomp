@@ -49,11 +49,6 @@ public:
     virtual void vf28(s32 a, u32 b);
 };
 
-// 64-byte block copied as plain words
-struct Unk_main_005E17F0_Buffer {
-    u32 m_words[16];
-};
-
 // object released through sub_003BED24; owns a child at +0xE0
 struct Unk_main_005E17F0_Handle {
     u8 unk_0[0xE0];

@@ -1,5 +1,6 @@
 //! DllPokeList:0x00008A40 sub_DllPokeList_00008A40
 #include "types.h"
+#include "DllPokeList/Unk_sub_DllPokeList_00008A40_Arg0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -9,7 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllPokeList_00000264(u32 a, u32 b, u32 c);
 extern "C" int sub_DllPokeList_00000484(...);
 extern "C" int sub_DllPokeList_000004BC(...);
-extern "C" void sub_DllPokeList_00008A40(u8 *param_1)
+extern "C" void sub_DllPokeList_00008A40(Unk_sub_DllPokeList_00008A40_Arg0 *param_1)
 {
   uint uVar1;
   uint uVar2;
@@ -22,7 +23,7 @@ extern "C" void sub_DllPokeList_00008A40(u8 *param_1)
       sub_DllPokeList_00000264(0, 0, 0);
     }
     else {
-      iVar3 = *(int *)(param_1 + 0x24);
+      iVar3 = param_1->m_24;
       if (uVar2 == 0) {
         sub_DllPokeList_00000484(*(undefined4 *)(iVar3 + 0x58),0);
       }

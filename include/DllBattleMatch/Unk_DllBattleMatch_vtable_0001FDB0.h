@@ -22,17 +22,17 @@ public:
     virtual void vf7();  // slot 7
     void * m_4;  // +0x4, 1 fn
     u8 unk_8[0xc];
-    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 2 fn
+    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 3 fn
     u8 unk_18[0x20];
     u32 m_38;  // +0x38, 3 fn
-    u8 m_3c;  // +0x3c, 1 fn
+    u8 m_3c;  // +0x3c, 2 fn
     u8 unk_3D[0xb];
-    u8 m_48;  // +0x48, 1 fn
+    u8 m_48;  // +0x48, 2 fn
     u8 unk_49[0x1];
-    u8 m_4a;  // +0x4a, 1 fn
+    u8 m_4a;  // +0x4a, 2 fn
     u8 unk_4B[0x9];
     u32 m_54;  // +0x54, 2 fn
-    void * m_58;  // +0x58, 4 fn
+    void * m_58;  // +0x58, 5 fn
 };
 
 // 32-bit layout: at least 0x5c bytes (highest member seen); allocation sites disagree or are absent

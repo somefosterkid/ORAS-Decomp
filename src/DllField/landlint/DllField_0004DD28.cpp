@@ -1,5 +1,6 @@
 //! DllField:0x0004DD28 sub_DllField_0004DD28
 #include "types.h"
+#include "DllField/Unk_sub_DllField_0004DD28_Arg1.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -15,7 +16,7 @@ extern "C" int sub_DllField_00002508(...);
 extern "C" int sub_DllField_00002510(...);
 extern "C" int sub_DllField_00002518(...);
 extern "C" int sub_DllField_00002520(...);
-extern "C" undefined4 sub_DllField_0004DD28(undefined4 param_1,u8 *param_2)
+extern "C" undefined4 sub_DllField_0004DD28(undefined4 param_1, Unk_sub_DllField_0004DD28_Arg1 *param_2)
 {
   int iVar1;
   uint uVar2;
@@ -24,9 +25,9 @@ extern "C" undefined4 sub_DllField_0004DD28(undefined4 param_1,u8 *param_2)
   uint uVar5;
   undefined4 uVar6;
   
-  uVar5 = *(uint *)(param_2 + 4);
-  uVar3 = *(uint *)(param_2 + 8);
-  uVar4 = *(uint *)(param_2 + 0xc) & 0xffff;
+  uVar5 = param_2->m_4;
+  uVar3 = param_2->m_8;
+  uVar4 = param_2->m_C & 0xffff;
   iVar1 = sub_DllField_00001048();
   uVar6 = *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0xc) + 0x1c) + 0x14);
   uVar2 = sub_DllField_00000B28(uVar6);

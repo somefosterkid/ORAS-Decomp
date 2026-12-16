@@ -17,7 +17,8 @@ struct Unk_main_vtable_005DB46C_Poly {
 //   base nw::gfx::AnimObject at +0x0
 class Unk_main_vtable_005DB46C {
 public:
-    Unk_main_vtable_005DB46C();  // ctor code.bin:00302A94 code.bin:00302B24 code.bin:0030A354 code.bin:00378578
+    Unk_main_vtable_005DB46C();  // ctor code.bin:00302B24 code.bin:0030A354 code.bin:00378578
+    Unk_main_vtable_005DB46C(u32 a1, u32 a2);  // ctor code.bin:00302A30
     virtual ~Unk_main_vtable_005DB46C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)

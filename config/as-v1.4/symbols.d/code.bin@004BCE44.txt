@@ -1,6 +1,7 @@
 # code.bin@004BCE44: names for match.py (tools/g6/symbols.py add)
 _ZN24Unk_main_vtable_005DD2F812sub_004C5F58Ev = code.bin:0x004C5F58
 _Z12sub_004C98CCjjj = code.bin:0x004C98CC
+_Z12sub_004D0054PvS_ = code.bin:0x004D0054
 _Z14Btl_Count4D19B8j = code.bin:0x004D19B8
 _Z12sub_004D2D20P24Unk_main_vtable_005DE8D4S0_ = code.bin:0x004D2D20
 _Z12sub_004D2D6CP24Unk_main_vtable_005DE8D4 = code.bin:0x004D2D6C

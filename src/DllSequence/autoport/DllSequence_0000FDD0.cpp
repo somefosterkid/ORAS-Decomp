@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllSequence:0x0000FDD0 sub_DllSequence_0000FDD0
 #include "types.h"
+#include "DllSequence/Unk_sub_DllSequence_0000FDD0_Arg0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,16 +12,16 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllSequence_00000968(...);
 extern "C" int sub_DllSequence_00000970(...);
 extern "C" int sub_DllSequence_000009E8(...);
-extern "C" void sub_DllSequence_0000FDD0(u8 *param_1)
+extern "C" void sub_DllSequence_0000FDD0(Unk_sub_DllSequence_0000FDD0_Arg0 *param_1)
 {
   int iVar1;
   
-  iVar1 = *(int *)(*(int *)(param_1 + 0x10) + *(int *)(param_1 + 0x18) * 0x18 + 0xc);
+  iVar1 = *(int *)(param_1->m_10 + param_1->m_18 * 0x18 + 0xc);
   if (iVar1 != 0) {
     sub_DllSequence_000009E8(iVar1);
     sub_DllSequence_00000968(iVar1);
     sub_DllSequence_00000970(iVar1,0);
-    *(undefined1 *)(param_1 + 0x2b) = 1;
+    param_1->m_2B = 1;
   }
   return;
 }
