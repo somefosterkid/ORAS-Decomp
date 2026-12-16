@@ -6934,6 +6934,7 @@ where,symbol,source,key
 0x004C461C,sub_004C461C,src/main/unsorted/sub_004C461C.cpp,4cea2d310dfa269e
 0x004C4624,sub_004C4624,src/main/generated/tiny_005.cpp,908d44ed51f2c8b0
 0x004C464C,sub_004C464C,src/main/generated/tiny_005.cpp,bfcfbc3215c499dd
+0x004C4824,sub_main_004C4824,src/main/autoport/main_004C4824.cpp,5788fc4feae4b64e
 0x004C49B4,sub_004C49B4,src/main/generated/tiny_005.cpp,ad7716afb9fb22ea
 0x004C49C4,sub_004C49C4,src/main/generated/tiny_005.cpp,06bf08a399f85da8
 0x004C4A44,sub_004C4A44,src/main/generated/tiny_005.cpp,48936ffc868aa228
