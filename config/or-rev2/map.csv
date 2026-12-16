@@ -42809,7 +42809,7 @@ code.bin,0015E454,0015E41C,moved
 code.bin,0015E464,0015E42C,moved
 code.bin,0015E470,0015E438,guess
 code.bin,0015E4A0,0015E468,guess
-code.bin,0015E4AC,0015E494,shifted
+code.bin,0015E4AC,0015E474,guess
 code.bin,0015E4C4,0015E4AC,guess
 code.bin,0015E4DC,0015E4C4,aligned
 code.bin,0015E858,0015E840,aligned
@@ -53103,7 +53103,7 @@ code.bin,0033CB7C,0033C994,moved
 code.bin,0033CC44,0033CA24,guess
 code.bin,0033CC58,0033CA38,moved
 code.bin,0033CC6C,0033CA4C,moved
-code.bin,0033CC94,0033CAAC,shifted
+code.bin,0033CC94,0033CA74,guess
 code.bin,0033CECC,0033CCE4,moved
 code.bin,0033CEE0,0033CCF8,moved
 code.bin,0033CEF8,0033CD10,moved
@@ -58568,7 +58568,7 @@ code.bin,0042CD20,0042CA50,moved
 code.bin,0042CD78,0042CAA8,moved
 code.bin,0042CDD0,0042CB00,moved
 code.bin,0042CDE4,0042CB14,moved
-code.bin,0042CE08,0042CB74,shifted
+code.bin,0042CE08,0042CB38,guess
 code.bin,0042CFC4,0042CD30,guess
 code.bin,0042D2B4,0042D020,moved
 code.bin,0042D2D4,0042D040,moved

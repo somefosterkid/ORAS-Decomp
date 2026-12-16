@@ -2146,8 +2146,8 @@ code.bin,0015E354,0015E41C,200,arm,-,,,,,game?,0015E38C,moved
 code.bin,0015E41C,0015E42C,16,arm,-,,,,,game?,0015E454,moved
 code.bin,0015E42C,0015E438,12,arm,-,,,,,game?,0015E464,moved
 code.bin,0015E438,0015E468,48,arm,-,,,,,game?,0015E470,guess
-code.bin,0015E468,0015E494,12,arm,-,,,,,game?,0015E4A0,guess
-code.bin,0015E494,0015E4AC,24,arm,-,,,,,game?,0015E4AC,shifted
+code.bin,0015E468,0015E474,12,arm,-,,,,,game?,0015E4A0,guess
+code.bin,0015E474,0015E4AC,24,arm,-,,,,,game?,0015E4AC,guess
 code.bin,0015E4AC,0015E4C4,24,arm,-,,,,,game?,0015E4C4,guess
 code.bin,0015E4C4,0015E840,892,arm,-,,,,,game?,0015E4DC,aligned
 code.bin,0015E840,0015E888,72,arm,-,,,,,game?,0015E858,aligned
@@ -12315,8 +12315,8 @@ code.bin,0033C968,0033C994,44,arm,-,,,,,game?,0033CB50,moved
 code.bin,0033C994,0033CA24,200,arm,-,,Unk_main_vtable_005DCC80,12,vf12,game,0033CB7C,moved
 code.bin,0033CA24,0033CA38,20,arm,-,,,,,game?,0033CC44,guess
 code.bin,0033CA38,0033CA4C,20,arm,-,,,,,game?,0033CC58,moved
-code.bin,0033CA4C,0033CAAC,40,arm,-,,,,,game?,0033CC6C,differs
-code.bin,0033CAAC,0033CCE4,568,arm,-,,,,,game?,0033CC94,shifted
+code.bin,0033CA4C,0033CA74,40,arm,-,,,,,game?,0033CC6C,moved
+code.bin,0033CA74,0033CCE4,568,arm,-,,,,,game?,0033CC94,guess
 code.bin,0033CCE4,0033CCF8,20,arm,-,,,,,game?,0033CECC,moved
 code.bin,0033CCF8,0033CD10,24,arm,-,,,,,game?,0033CEE0,moved
 code.bin,0033CD10,0033CD48,56,arm,-,,,,,game?,0033CEF8,moved
@@ -17764,8 +17764,8 @@ code.bin,0042CA30,0042CA50,32,arm,-,,,,,game?,0042CD00,moved
 code.bin,0042CA50,0042CAA8,88,arm,-,,,,,game?,0042CD20,moved
 code.bin,0042CAA8,0042CB00,88,arm,-,,,,,game?,0042CD78,moved
 code.bin,0042CB00,0042CB14,20,arm,-,,,,,game?,0042CDD0,moved
-code.bin,0042CB14,0042CB74,36,arm,-,,,,,game?,0042CDE4,differs
-code.bin,0042CB74,0042CD30,444,arm,-,,,,,game?,0042CE08,shifted
+code.bin,0042CB14,0042CB38,36,arm,-,,,,,game?,0042CDE4,moved
+code.bin,0042CB38,0042CD30,444,arm,-,,,,,game?,0042CE08,guess
 code.bin,0042CD30,0042D020,752,arm,-,,,,,game?,0042CFC4,guess
 code.bin,0042D020,0042D040,32,arm,-,,,,,game?,0042D2B4,moved
 code.bin,0042D040,0042D0A4,100,arm,-,,,,,game?,0042D2D4,moved
