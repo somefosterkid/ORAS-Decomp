@@ -17934,6 +17934,7 @@ DllPokeList:0x0000EAE8,sub_DllPokeList_0000EAE8,src/DllPokeList/m2c/DllPokeList_
 DllPokeList:0x0000EBB8,f_DllPokeList_0000EBB8,src/DllPokeList/generated/tiny_000.cpp,e52e17e67ec789d3
 DllPokeList:0x0000EBBC,f_DllPokeList_0000EBBC,src/DllPokeList/generated/tiny_000.cpp,6deadfc9f5e7f228
 DllPokeList:0x0000F1E4,f_DllPokeList_0000F1E4,src/DllPokeList/generated/family_000.cpp,d403aa1e6deed6bb
+DllPokeList:0x0000F1F4,f_DllPokeList_0000F1F4,src/DllPokeList/PokeListStep.cpp,55baee807b0a9fd6
 DllPokeList:0x0000F9EC,f_DllPokeList_0000F9EC,src/DllPokeList/generated/tiny_000.cpp,c83ae4eaff2467f5
 DllPokeList:0x0000FA28,f_DllPokeList_0000FA28,src/DllPokeList/generated/family_000.cpp,855768b7665cbd7c
 DllPokeList:0x0000FA38,f_DllPokeList_0000FA38,src/DllPokeList/generated/tiny_000.cpp,f58b00c0cb9a392a
