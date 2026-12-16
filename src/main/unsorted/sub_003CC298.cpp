@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_00153344.h"
 #include "proto/sub_004D3094.h"
 
 // Names and fields are guesses; offsets and bit widths are from the binary.
@@ -17,7 +18,6 @@ extern bool sub_004D1AC0(const void*);
 extern u8 sub_0012FD84(const void*);
 extern u8 sub_001532D8(const void*);
 extern u8 sub_004D2A2C(const void*, u32);
-extern u16 sub_00153344(const void*, u32);
 extern u8 sub_0015314C(const void*, u32);
 extern u8 sub_004D2AB4(const void*, u32);
 extern u32 sub_00168F1C(const void*);

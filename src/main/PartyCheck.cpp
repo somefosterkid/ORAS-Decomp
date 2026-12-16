@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "Unk_ActorState.h"
+#include "proto/sub_00153344.h"
 #include "proto/sub_004D3094.h"
 
-extern u16 sub_00153344(const void*, u32);
 
 // unmatched (47w; game does mov r0,r1 before each count load): 0x001E9F00 sub_001E9F00
 bool sub_001E9F00(void* unused, Unk_ActorHandle* list)

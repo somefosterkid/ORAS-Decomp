@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_DllField_0008212C.h"
 #include "proto/sub_DllField_00002138.h"
 #include "proto/sub_DllField_00001D68.h"
 #include "proto/sub_DllField_00001D30.h"
@@ -7,7 +8,6 @@
 extern "C" void sub_DllField_00001D50(void *obj, u32 v);
 extern "C" void sub_DllField_00001F00(void *obj, u32 v);
 extern "C" u32 sub_DllField_00000CD0(u32 id);
-extern "C" void sub_DllField_0008212C(FieldEventState *s, u32 id, u32 a, u32 b, u32 c, u32 d);
 extern "C" void sub_DllField_00081BE4(FieldEventState *s, u32 id, u32 a, u32 b, u32 c);
 
 //! DllField:0x00048204 sub_DllField_00048204

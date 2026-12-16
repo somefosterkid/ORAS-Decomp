@@ -1,4 +1,5 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_003FE528.h"
 #include "proto/sub_00482998.h"
 #include "proto/sub_00139DA4.h"
 #include "proto/sub_004028D0.h"
@@ -143,7 +144,6 @@ bool f_DllField_00087EA8(FieldStep1C* o, u32 a, u32 b)
 
 FieldSys0C* sub_003FE92C();
 FieldObj90* sub_004E4600(FieldSys0C* s);
-void sub_003FE528(void* p, u32 a, u32 b);
 
 //! DllField:0x00096148 f_DllField_00096148
 void f_DllField_00096148(FieldFlagCmd* o)

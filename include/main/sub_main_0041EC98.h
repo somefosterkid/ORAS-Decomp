@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0041EC98(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+#include "proto/sub_main_0041EC98.h"
 
 #endif

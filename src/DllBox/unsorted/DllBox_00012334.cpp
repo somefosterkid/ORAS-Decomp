@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_0014EA9C.h"
 #include "DllBox/Unk_DllBoxIdTable.h"
 
-extern "C" void sub_0014EA9C(int a, int b, int c);
 
 //! DllBox:0x00012334 f_DllBox_00012334
 u32 f_DllBox_00012334(Unk_DllBoxIdHolder* self, u32 id)

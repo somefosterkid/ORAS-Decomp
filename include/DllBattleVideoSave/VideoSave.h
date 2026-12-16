@@ -4,7 +4,7 @@
 #include "types.h"
 
 // Unknown allocator free, identified through the import veneer.
-void f_DllBattleVideoSave_000003E8(void* allocation);
+#include "proto/f_DllBattleVideoSave_000003E8.h"
 
 // Base shared with the other battle modules: the destructor frees the allocation at +0x14.
 struct Unk_DllBattleVideoSave_vtable_0000334C {

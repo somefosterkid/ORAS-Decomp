@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "DllField/Unk_DllField_Zone7.h"
+#include "proto/sub_001760D4.h"
 #include "proto/sub_00361A10.h"
 
-bool sub_001760D4(const void* a, const void* b);
 
 // not matched (35w: game keeps list base in r5 and recomputes head, we hoist head; arg regs swapped; permute 36w): DllField:0x0000E0D4 Unk_DllField_Fld7::f_DllField_0000E0D4
 bool Unk_DllField_Fld7::f_DllField_0000E0D4(const void* key, u8* out)

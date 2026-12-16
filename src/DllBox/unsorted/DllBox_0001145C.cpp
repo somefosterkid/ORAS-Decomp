@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "types.h"
+#include "proto/sub_0014EA9C.h"
 #include "DllBox/Unk_DllBoxPane.h"
 
-extern "C" void sub_0014EA9C(int a, int b, int c);
 extern "C" void sub_0033D590(void* obj, int idx, int on);
 
 

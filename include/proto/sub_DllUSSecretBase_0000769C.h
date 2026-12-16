@@ -1,4 +1,4 @@
-// the one declaration of sub_DllUSSecretBase_0000769C (g6t233 varext: 1 call sites agree on 3 arguments)
+// the one declaration of sub_DllUSSecretBase_0000769C (g6t257 protofix --address DllUSSecretBase:0000769C)
 #ifndef INCLUDE_PROTO_SUB_DLLUSSECRETBASE_0000769C_H
 #define INCLUDE_PROTO_SUB_DLLUSSECRETBASE_0000769C_H
 

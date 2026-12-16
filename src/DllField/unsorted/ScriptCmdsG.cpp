@@ -1,4 +1,5 @@
 #include "types.h"
+#include "proto/sub_004792D0.h"
 #include "DllField/FieldScriptArgs.h"
 #include "DllField/FieldSysChain.h"
 
@@ -11,7 +12,6 @@ extern void f_DllField_00015F24(u32 r);
 extern void f_DllField_00016120(u32 r);
 extern void sub_003F8454(u32 r, u32 v);
 extern u32 sub_004E41CC(u32 r);
-extern void sub_004792D0(void* p, u32 a, u32 b, u32 c, u32 d);
 
 //! DllField:0x000509D4 f_DllField_000509D4
 u32 f_DllField_000509D4(void* vm, const FieldScriptArgs* a) {

@@ -1,7 +1,7 @@
 #include "gflnet/Wireless.h"
+#include "proto/sub_main_0014E3E4.h"
 
 bool sub_001234FC();
-void sub_0014E3E4(void* obj);
 
 // marks wireless initialized and returns true
 //! 0x00430E20 sub_00430E20
@@ -42,7 +42,7 @@ void gflnet::scan::Wireless::sub_00430FC0() {
     if (sub_001234FC()) {
         u8 st = *(u8*)&m_stateC;
         if (st == 0) {
-            sub_0014E3E4(m_unk8);
+            sub_main_0014E3E4(m_unk8);
         } else if (st == 1 || st == 2) {
             m_listener->OnUpdate();
         }

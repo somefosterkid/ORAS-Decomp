@@ -1,4 +1,5 @@
 #include "netapp/P2PConnectionManager.h"
+#include "proto/sub_0041BBA0.h"
 #include "proto/sub_002FFAAC.h"
 
 extern "C" u32 sub_00421DD8(void* errMgr);
@@ -6,7 +7,6 @@ extern "C" u32 sub_0042C7C0(void* netGame, void* arg);
 extern "C" void sub_0042C810(void* netGame, void* arg);
 extern "C" void sub_00300CDC(void* dst, const void* src, u32 len);
 extern "C" void* sub_00139C3C();
-extern "C" void sub_0041BBA0(void* obj, u32 arg);
 extern "C" void* sub_00439710(void* obj);
 
 namespace netapp {

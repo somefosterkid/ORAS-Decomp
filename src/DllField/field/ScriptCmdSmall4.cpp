@@ -1,4 +1,5 @@
 #include "DllField/Unk_FieldScript.h"
+#include "proto/sub_001E30B8.h"
 #include "proto/sub_001E7680.h"
 #include "proto/sub_DllField_00000330.h"
 #include "DllField/FieldScriptArgs.h"
@@ -8,7 +9,6 @@ bool sub_004E46F0(void* obj, u16 id);
 void sub_00400DA0(void* obj, u16 id);
 void sub_00405D9C(void* obj);
 
-void sub_001E30B8(Unk_F36Sys3* obj, bool a, bool b);
 void sub_003FCAF8(void* obj, u16 a, u16 b, bool c);
 
 //! DllField:0x00097CC8 f_DllField_00097CC8

@@ -32,7 +32,7 @@ int f_DllFieldEventSkatePipe_00000180(SkatePipeCtx *ctx);
 u32 f_DllFieldEventSkatePipe_00000188(SkatePipeCtx *ctx);
 void f_DllFieldEventSkatePipe_000002F8(SkatePipeCtx *ctx, u32 a);
 void f_DllFieldEventSkatePipe_00000300(SkatePipeCtx *ctx, u32 a);
-void f_DllFieldEventSkatePipe_00000308(SkatePipeCtx *ctx, u32 a);
+#include "proto/f_DllFieldEventSkatePipe_00000308.h"
 void f_DllFieldEventSkatePipe_00000310(SkatePipeCtx *ctx, u32 a);
 void f_DllFieldEventSkatePipe_00000318(SkatePipeCtx *ctx, u32 a, u32 b);
 

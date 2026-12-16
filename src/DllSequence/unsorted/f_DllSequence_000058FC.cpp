@@ -1,7 +1,7 @@
 #include "types.h"
+#include "proto/f_DllSequence_00000348.h"
 
 // xy_system::sequence::Command3DMoveRel virtual slot 9
-extern void f_DllSequence_00000348(u32 id, void* dst);
 
 #include "DllSequence/Unk_Cmd3DMove.h"
 

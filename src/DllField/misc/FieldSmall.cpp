@@ -1,4 +1,6 @@
 #include "DllField/FieldSmall.h"
+#include "proto/sub_003D0048.h"
+#include "proto/sub_003D0038.h"
 #include "proto/sub_004EA6EC.h"
 #include "proto/sub_0047CDB8.h"
 #include "proto/sub_00463F28.h"
@@ -503,8 +505,6 @@ u32 f_DllField_0005B52C(FieldScriptCtx* ctx, const u32* args)
 extern void* sub_003B63DC(void* a, u32 b);
 extern void sub_004512CC(FieldWorld* w, u32 a, void* b);
 extern void* f_DllField_0007E840(void* p);
-extern void sub_003D0048(void* a, u32 b, u32 c, u32 d, u32 e);
-extern void sub_003D0038(void* a, u32 b);
 extern void sub_003F6A88(FieldRes* r);
 extern void sub_003FB710(FieldHub* h, u32 v);
 

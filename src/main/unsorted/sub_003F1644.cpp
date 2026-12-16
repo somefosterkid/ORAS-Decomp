@@ -1,7 +1,7 @@
 #include "Unk_RecordCollection.h"
+#include "proto/sub_003EFA7C.h"
 #include "proto/sub_0019C558.h"
 
-extern bool sub_003EFA7C(void* sub);
 
 //! code.bin:0x003F1644 sub_003F1644
 void sub_003F1644(Unk_Record* record, u32 arg) {

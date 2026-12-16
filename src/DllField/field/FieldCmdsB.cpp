@@ -1,4 +1,7 @@
 #include "DllField/Unk_Field36.h"
+#include "proto/sub_00484018.h"
+#include "proto/sub_003D0048.h"
+#include "proto/sub_003D0038.h"
 #include "proto/sub_00483034.h"
 #include "proto/sub_00463F28.h"
 #include "proto/sub_0044E2D0.h"
@@ -8,7 +11,6 @@
 #include "DllField/Unk_Sub14E380.h"
 Unk_Sub14E380* sub_0014E380();
 
-void sub_00484018(void* o, u32 a);
 FieldCmdsBSvc* sub_0012BCA4(u32 a);
 void sub_0039C45C(void* o, u32 a);
 FieldCmdsBRes* f_DllField_0008C078(Unk_F57Mgr48* m);
@@ -214,8 +216,6 @@ u32 f_DllField_0005F0D0(void* self, u32* args)
 }
 
 void* f_DllField_0007E840(void* o);
-void sub_003D0048(void* o, u32 a, u32 b, u32 c, u32 d);
-void sub_003D0038(void* o, u32 a);
 
 // not matched (one instruction short, zero register shape): DllField:0x0005CE00 f_DllField_0005CE00
 u32 f_DllField_0005CE00(void* self, u32* args)

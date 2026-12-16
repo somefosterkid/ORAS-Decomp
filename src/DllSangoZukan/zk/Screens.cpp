@@ -1,9 +1,9 @@
 #include "DllSangoZukan/Unk_StepScreens.h"
+#include "proto/f_DllSangoZukan_000003E8.h"
 #include "proto/sub_DllSangoZukan_000031EC.h"
 #include "proto/sub_DllSangoZukan_00002534.h"
 
 void f_DllSangoZukan_00017B00(void* p);
-void f_DllSangoZukan_000003E8(void* p, int v);
 int f_DllSangoZukan_0001902C(void* p);
 int f_DllSangoZukan_00018E38(void* p);
 void f_DllSangoZukan_000002A8(void* p, u32 v);

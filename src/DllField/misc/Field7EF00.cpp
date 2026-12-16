@@ -1,4 +1,5 @@
 #include "DllField/FieldSmall2.h"
+#include "proto/sub_001E30B8.h"
 #include "proto/sub_00482998.h"
 #include "proto/sub_0034AF0C.h"
 #include "proto/sub_DllField_00000330.h"
@@ -257,7 +258,6 @@ void f_DllField_00088FF4(FieldClamp* o, f32 v)
     o->m_00 = 0;
 }
 
-void sub_001E30B8(void* p, bool a, bool b);
 
 //! DllField:0x0009F720 f_DllField_0009F720
 u32 f_DllField_0009F720(FieldState04* o)

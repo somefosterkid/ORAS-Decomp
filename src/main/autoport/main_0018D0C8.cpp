@@ -80,7 +80,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0018627C(...);
+extern "C" s32 sub_0018627C(...);
 
 //! 0x0018D0C8 sub_main_0018D0C8
 extern "C" void sub_main_0018D0C8(u8 *arg0, u8 *arg1) {
@@ -101,7 +101,7 @@ extern "C" void sub_main_0018D0C8(u8 *arg0, u8 *arg1) {
         u8* a_37 = var_r4;
         var_r4 = M2C_FIELD(a_37, u8 **, 8);
         M2C_FIELD(temp_r5, u8 **, 0xC) = (u8 *) M2C_FIELD(arg0, u8 **, 4);
-        sub_main_0018627C(temp_r0);
+        sub_0018627C(temp_r0);
         M2C_FIELD(arg0, u8 **, 4) = temp_r5;
     } while (var_r4 != 0);
 }
