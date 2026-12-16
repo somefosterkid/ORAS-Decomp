@@ -7072,6 +7072,7 @@ where,symbol,source,key
 0x004AF6B8,sub_main_004AF6B8,src/main/landlint/main_004AF6B8.cpp,71f7a924580a800f
 0x004AF794,sub_004AF794,src/main/unsorted/sub_004AF794.cpp,867ebbb9b371e08b
 0x004AF79C,sub_main_004AF79C,src/main/landlint/main_004AF79C.cpp,df6ae0d4ae70c836
+0x004AFC94,sub_main_004AFC94,src/main/landlint/main_004AFC94.cpp,72940e55eec08873
 0x004AFD00,sub_004AFD00,src/main/unsorted/sub_004AFD00.cpp,05fdfdbbc1ff2c8c
 0x004AFD08,sub_004AFD08,src/main/unsorted/sub_004AFD08.cpp,e54156a3e1400757
 0x004AFD38,sub_004AFD38,src/main/unsorted/sub_004AFD38.cpp,867d86119688ca61
@@ -12395,6 +12396,7 @@ DllContest:0x0000A0F4,f_DllContest_0000A0F4,src/DllContest/unsorted/f_DllContest
 DllContest:0x0000A4D0,sub_DllContest_0000A4D0,src/DllContest/m2c/DllContest_0000A4D0.cpp,824de1bea94c899d
 DllContest:0x0000A594,sub_DllContest_0000A594,src/DllContest/m2c/DllContest_0000A594.cpp,721ff406c58ce18c
 DllContest:0x0000A654,sub_DllContest_0000A654,src/DllContest/m2c/DllContest_0000A654.cpp,0b3cdca890194b86
+DllContest:0x0000B15C,sub_DllContest_0000B15C,src/DllContest/landlint/DllContest_0000B15C.cpp,691b01010127d327
 DllContest:0x0000B7E0,sub_DllContest_0000B7E0,src/DllContest/autoport/DllContest_0000B7E0.cpp,688f44353212f499
 DllContest:0x0000B830,Unk_DllContestUi::f_DllContest_0000B830,src/DllContest/contest/Ui.cpp,a893322e368e108b
 DllContest:0x0000BA58,Unk_DllContestUi::f_DllContest_0000BA58,src/DllContest/contest/Ui.cpp,9b70f3c96ece9c54
@@ -12504,6 +12506,7 @@ DllContestOhirome:0x00000464,f_DllContestOhirome_00000464,src/DllContestOhirome/
 DllContestOhirome:0x00000468,Unk_DllContestOhirome_vtable_000032C4D0Ev,src/DllContestOhirome/unsorted/Unk_DllContestOhirome_vtable_000032C4.cpp,8b101e4422426f2c
 DllContestOhirome:0x000004A0,Unk_DllContestOhirome_vtable_000032C4D2Ev,src/DllContestOhirome/unsorted/Unk_DllContestOhirome_vtable_000032C4.cpp,b2bf435d9036a470
 DllContestOhirome:0x00000558,f_DllContestOhirome_00000558,src/DllContestOhirome/generated/tiny_000.cpp,b3469f134bc04f7e
+DllContestOhirome:0x0000056C,sub_DllContestOhirome_0000056C,src/DllContestOhirome/landlint/DllContestOhirome_0000056C.cpp,ef5ac915e6c5bdac
 DllContestOhirome:0x0000066C,sub_DllContestOhirome_0000066C,src/DllContestOhirome/landlint/DllContestOhirome_0000066C.cpp,66fc28faa0560e4c
 DllContestOhirome:0x00000820,f_DllContestOhirome_00000820,src/DllContestOhirome/generated/tiny_000.cpp,766faeff5dff922c
 DllContestOhirome:0x00000824,f_DllContestOhirome_00000824,src/DllContestOhirome/generated/tiny_000.cpp,9ad01859fe3e0be7
@@ -19616,6 +19619,7 @@ DllTradelist:0x00004F90,f_DllTradelist_00004F90,src/DllTradelist/generated/tiny_
 DllTradelist:0x000056FC,f_DllTradelist_000056FC,src/DllTradelist/generated/tiny_000.cpp,200949276d218d71
 DllTradelist:0x00005710,f_DllTradelist_00005710,src/DllTradelist/generated/tiny_000.cpp,4f4780eed56f4699
 DllTradelist:0x0000601C,sub_DllTradelist_0000601C,src/DllTradelist/landlint/DllTradelist_0000601C.cpp,2c448cfee00d8ba8
+DllTradelist:0x00006500,sub_DllTradelist_00006500,src/DllTradelist/landlint/DllTradelist_00006500.cpp,8627244e30e05410
 DllTradelist:0x000082FC,f_DllTradelist_000082FC,src/DllTradelist/generated/tiny_000.cpp,83b0794044312b86
 DllTradelist:0x000089E4,sub_DllTradelist_000089E4,src/DllTradelist/autoport/DllTradelist_000089E4.cpp,b596a8aaefde00e6
 DllTradelist:0x00009544,f_DllTradelist_00009544,src/DllTradelist/generated/tiny_000.cpp,80bc834d9ab0b008
