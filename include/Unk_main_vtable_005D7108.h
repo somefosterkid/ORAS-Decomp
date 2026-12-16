@@ -11,8 +11,7 @@
 //   base ...::_DDL_AuthenticationInfo at +0x0 (Unk_main_vtable_005D9040)
 class Unk_main_vtable_005D7108 : public Unk_main_vtable_005D9040 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005D7108();  // slots 0,1
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent

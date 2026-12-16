@@ -15,8 +15,7 @@
 // secondary vptr at +0x58 (vtable DllBattleMatch:0001FCCC, 9 slots)
 class Unk_DllBattleMatch_vtable_0001FC70 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllBattleMatch_vtable_0001FC70();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

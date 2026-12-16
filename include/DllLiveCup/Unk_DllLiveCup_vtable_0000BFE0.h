@@ -12,8 +12,7 @@
 //   base ...::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
 class Unk_DllLiveCup_vtable_0000BFE0 : public Unk_DllLiveCup_vtable_0000C13C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllLiveCup_vtable_0000BFE0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

@@ -26,24 +26,37 @@ struct BGHelper {
     virtual f32 GetValE8(s32 i); // +0xE8
 };
 
+// a polymorphic child (names guessed; slots 7 and 18 take the signed flag)
+struct BGUnit : Unk_Deletable {
+    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(s8 a); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(s8 a);
+};
+
 struct BGEntry {
     u8 m_kind;
     u8 m_pad01[3];
-    Unk_Deletable *m_a; // +0x04
+    BGUnit *m_a; // +0x04
     Unk_Deletable *m_b; // +0x08
     u8 m_pad0C[0x4C];
 };
 
 struct BGSub {
-    u8 m_pad00[0x19];
+    u8 m_flag[2]; // +0x00 per-slot state
+    u8 m_pad02[2];
+    f32 m_f[3]; // +0x04
+    f32 m_g[2]; // +0x10
+    u8 m_18; // +0x18
     s8 m_19; // +0x19
     u8 m_pad1A[2];
 };
 
 struct BGVec8 {
     f32 v[6];
+    f32 v6; // +0x18
     u32 m_idx; // +0x1C of the vector, 0x138 in the object
-    f32 v7;
 };
 
 struct BackGround {
@@ -64,10 +77,12 @@ struct BackGround {
     BGHelper *m_6c; // +0x6C
     u8 m_pad70[44];
     void *m_9c[3]; // +0x9C
-    u8 m_padA8[46];
+    u8 m_padA8[20];
+    f32 m_bc[3]; // +0xBC
+    u8 m_padC8[14];
     u8 m_d6; // +0xD6
     s8 m_d7; // +0xD7
-    u8 m_padD8[1];
+    s8 m_d8; // +0xD8
     u8 m_d9; // +0xD9
     u8 m_da; // +0xDA
     u8 m_padDB[1];
@@ -83,15 +98,22 @@ struct BackGround {
     u8 m_11a; // +0x11A
     u8 m_pad11B[1];
     BGVec8 m_11c; // +0x11C
-    u8 m_pad13C[8];
+    s32 m_13c; // +0x13C state
+    u8 m_140; // +0x140
+    u8 m_141; // +0x141
+    u8 m_pad142[2];
     void *m_144[3]; // +0x144
     Unk_Deletable *m_150; // +0x150
     Unk_Deletable *m_154; // +0x154
     BGEntry *m_158; // +0x158
-    u8 m_pad15C[8];
+    s32 m_15c; // +0x15C index
+    u8 m_pad160[4];
     Unk_Deletable *m_164[3]; // +0x164
-    Unk_Deletable *m_170[3]; // +0x170
-    u8 m_pad17C[132];
+    BGUnit *m_170[3]; // +0x170
+    u8 m_pad17C[1];
+    u8 m_17d; // +0x17D
+    u8 m_pad17E[2];
+    s32 m_180[2][16]; // +0x180
     BGSub m_200; // +0x200
     s32 m_21c; // +0x21C
     u32 m_220[12]; // +0x220
@@ -112,6 +134,13 @@ struct BackGround {
     void f_00001630(f32 v);
     void f_0000434C();
     void f_00002370();
+    void f_000016C4();
+    void f_00001BAC(s8 v);
+    void f_0000072C(u32 a);
+    void f_000008F4();
+    void f_00001074(u32 a);
+    void f_000022B8();
+    s32 f_000024A8(u32 a, u32 b);
     void f_00001EAC();
     void f_000004F4(s32 a);
     void f_00000834();
