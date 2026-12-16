@@ -33,6 +33,18 @@ struct Unk_main_vtable_005D4B80_Pool {
 extern Unk_main_vtable_005D4B80_Pool data_0066E3E4;
 
 
+// the per-call context handle that sub_004A7B64 makes from the object
+struct Unk_main_vtable_005D4B80_Ctx {
+    u32 m_handle;
+};
+
+class Unk_main_vtable_005D4B80;
+extern "C" u32 sub_main_004A7B64(Unk_main_vtable_005D4B80* a0);
+extern "C" void sub_main_001F70C0(Unk_main_vtable_005D4B80_Ctx* a0, unsigned long long a1);
+extern "C" void sub_main_001F751C(Unk_main_vtable_005D4B80_Ctx* a0, u32 a1, unsigned long long a2);
+extern "C" void sub_main_001F75A8(Unk_main_vtable_005D4B80_Ctx* a0, unsigned long long a1, u32 a2);
+extern "C" u32 sub_main_001F764C(Unk_main_vtable_005D4B80_Ctx* a0, u32 a1, unsigned long long a2, Unk_main_vtable_005D4B80_Req a3);
+
 // module code.bin; vtable of 15 slots
 class Unk_main_vtable_005D4B80 {
 public:
@@ -41,7 +53,7 @@ public:
     virtual u32 vf2(const Unk_main_vtable_005D4B80_Req* a1);  // slot 2 (parameters: lower bound from code)
     virtual u32 vf3(const Unk_main_vtable_005D4B80_Req* a1, const Unk_main_vtable_005D4B80_Req* a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual u32 vf5(const Unk_main_vtable_005D4B80_Req* a1);  // slot 5: request capped at 0x200
     virtual u32 vf6(const Unk_main_vtable_005D4B80_Req* a1, unsigned long long a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
