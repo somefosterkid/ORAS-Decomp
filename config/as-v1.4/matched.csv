@@ -3729,6 +3729,7 @@ where,symbol,source,key
 0x0036AE94,sub_0036AE94,src/main/unsorted/sub_0036AE94.cpp,ff0c6cb6f9c3e404
 0x0036AF9C,sub_0036AF9C,src/main/unsorted/sub_0036AF9C.cpp,2e73212088f41435
 0x0036B168,sub_0036B168,src/main/unsorted/sub_0036B168.cpp,6cba68bf6254ec27
+0x0036B6BC,sub_0036B6BC,src/main/Unk_main_0036B6BC.cpp,0e7f955cb68c20ab
 0x0036B7BC,sub_0036B7BC,src/main/generated/tiny_002.cpp,88c3441760c77cd9
 0x0036B7D8,sub_0036B7D8,src/main/unsorted/Unk_main_small_00353EDC.cpp,4b079a5d04dc6848
 0x0036B800,_ZN24Unk_main_vtable_005DD4E05CheckEj,src/main/unsorted/Unk_main_vtable_005DD4E0.cpp,fbc848787ab1e652
