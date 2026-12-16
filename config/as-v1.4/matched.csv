@@ -239,7 +239,7 @@ where,symbol,source,key
 0x0012A1D8,sub_0012A1D8,src/main/generated/tiny_000.cpp,1455fd9fd51db26f
 0x0012A5AC,sub_0012A5AC,src/main/generated/tiny_000.cpp,ff468efd952941dd
 0x0012B2A0,sub_0012B2A0,src/main/generated/tiny_000.cpp,a2ad2bb2a71c4833
-0x0012B7B4,Unk_main_vtable_005DE3BC::~Unk_main_vtable_005DE3BC@D1,src/main/unsorted/Unk_main_vtable_005DE3BC.cpp,41dc5f69e8265a39
+0x0012B7B4,Unk_main_vtable_005DE3BC::~Unk_main_vtable_005DE3BC@D1,src/main/unsorted/Unk_main_vtable_005DE3BC.cpp,f408bff5026671cc
 0x0012BA8C,sub_0012BA8C,src/main/unsorted/sub_0012BA8C.cpp,59def2cae75a28bf
 0x0012BA9C,sub_0012BA9C,src/main/unsorted/sub_0012BA9C.cpp,2150d0316d0efce2
 0x0012BAAC,sub_0012BAAC,src/main/unsorted/sub_0012BAAC.cpp,c1250f21390e75f3
@@ -3803,6 +3803,7 @@ where,symbol,source,key
 0x003A5638,_ZN3gfl3snd17DeleteSoundSystemEPv,src/main/gfl/snd/SoundSystem.cpp,23d9c24230f2a319
 0x003A5968,_ZN3gfl3snd17DeleteSoundThreadEPv,src/main/gfl/snd/SoundSystem.cpp,6e25c8524e029432
 0x003A5978,sub_003A5978,src/main/generated/tiny_003.cpp,f70970d662e224ea
+0x003A59B0,Unk_main_vtable_005DE3AC::~Unk_main_vtable_005DE3AC@D1,src/main/unsorted/Unk_main_vtable_005DE3AC.cpp,4042b6d24f8932dc
 0x003A5B50,sub_003A5B50,src/main/unsorted/sub_003A5B50.cpp,8ffbc01334a00f51
 0x003A5C50,sub_003A5C50,src/main/unsorted/sub_003A5C50.cpp,598c35f2bbe861df
 0x003A5C58,sub_003A5C58,src/main/unsorted/sub_003A5C58.cpp,9bdb2b51b951ad73
@@ -3816,6 +3817,7 @@ where,symbol,source,key
 0x003A5DF8,sub_003A5DF8,src/main/unsorted/sub_003A5DF8.cpp,300aa8b090b27fb5
 0x003A5E9C,sub_003A5E9C,src/main/generated/tiny_003.cpp,709001475ae940bf
 0x003A5EF0,sub_003A5EF0,src/main/generated/tiny_003.cpp,6b7218962dc6a437
+0x003A6040,Unk_main_vtable_005DE3BC::~Unk_main_vtable_005DE3BC@D0,src/main/unsorted/Unk_main_vtable_005DE3BC.cpp,50b292986f444a01
 0x003A606C,_ZN3gfl3snd22SoundDataManagerThread8WaitStopEv,src/main/gfl/snd/SoundSystem.cpp,4173dd87e2655a63
 0x003A60A4,sub_003A60A4,src/main/generated/tiny_003.cpp,09affc0a9ac1c849
 0x003A6784,sub_003A6784,src/main/unsorted/sub_003A6784.cpp,7c0d62137e20dfe6
@@ -3827,9 +3829,11 @@ where,symbol,source,key
 0x003A67D0,sub_003A67D0,src/main/generated/tiny_003.cpp,a905118db4d16ce2
 0x003A67E4,sub_003A67E4,src/main/unsorted/sub_003A67E4.cpp,11818d3b3ced3ca7
 0x003A6850,sub_003A6850,src/main/generated/tiny_003.cpp,ff3caed91abe3d3f
+0x003A7654,Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400@D0,src/main/unsorted/Unk_main_vtable_005DE400.cpp,99fce2a51998e117
 0x003A77A0,sub_003A77A0,src/main/generated/tiny_003.cpp,1c78a8da7b694ed7
 0x003A77A4,sub_main_003A77A4,src/main/autoport/main_003A7518.cpp,6b3b664130bef808
 0x003A7AFC,sub_main_003A7AFC,src/main/autoport/main_003A7870.cpp,b8c7118cbf12c75d
+0x003A7B14,Unk_main_vtable_005DE410::~Unk_main_vtable_005DE410@D0,src/main/unsorted/Unk_main_vtable_005DE410.cpp,6272bc87af42e690
 0x003A7EAC,24Unk_main_vtable_005DE430D0Ev,src/main/fpreg/Unk_main_vtable_005DE430.cpp,34e91d8408008989
 0x003A7ED4,24Unk_main_vtable_005DE430D1Ev,src/main/fpreg/Unk_main_vtable_005DE430.cpp,26f249d5c2846cc1
 0x003A7F04,Unk_main_vtable_005DE440::~Unk_main_vtable_005DE440@D0,src/main/fpreg/Unk_main_vtable_005DE440.cpp,90c07b3137735914
