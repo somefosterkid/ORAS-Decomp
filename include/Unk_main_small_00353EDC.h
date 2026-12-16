@@ -154,8 +154,43 @@ struct Unk_main_Entry8 {
     u32 m_00;
     u32 m_04;
 };
+// Two parallel arrays of m_count words; slot 0 is the head.
+class Unk_main_Hook {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+};
+struct Unk_main_Parent {
+    u8 m_unk0[0x1c];
+    Unk_main_Hook *m_1c;
+};
+struct Unk_main_Rect {
+    u16 m_w;
+    u16 m_h;
+    u8 m_mode;
+};
+struct Unk_main_PairQueue {
+    s32 m_count;
+    u32 *m_a;
+    u32 *m_b;
+    Unk_main_Parent *m_0c;
+    u8 m_unk10[0xd40 - 0x10];
+    s16 m_d40;
+    s16 m_d42;
+    s16 m_d44;
+    s16 m_d46;
+    u8 m_d48;
+};
+struct Unk_main_PairQueueHolder {
+    Unk_main_PairQueue *m_queue;
+};
 struct Unk_main_Globals006173F0 {
-    u8 m_unk0[0xc8];
+    u8 m_unk0[0x48];
+    Unk_main_PairQueueHolder *m_48;
+    u8 m_unk4c[0xc8 - 0x4c];
     Unk_main_Entry8 *m_c8;
     s32 m_cc;
     Unk_main_Ctl *m_d0;
