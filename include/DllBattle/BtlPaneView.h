@@ -35,6 +35,8 @@ struct BtlPaneView {
     u8 m_padDB[0xF4 - 0xDB];
     Unk_KgSlotSet* m_f4;
     void setup_row(u32 idx);
+    Unk_DllBattle_EntryTable* entryTable();
+    void show_ratio(u32 idx);
 
 };
 

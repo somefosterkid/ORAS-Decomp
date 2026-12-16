@@ -51,6 +51,7 @@ struct Unk_DllBattle_SlotFxUser {
     void applySlot(s32 slot);
 
     Unk_DllBattle_EntryTable* entryTable();
+    void showRatio(u32 slot);
 };
 
 u32 f_DllBattle_0005ADD4(Unk_DllBattle_EntryTable* t, u32 i);

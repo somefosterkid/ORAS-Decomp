@@ -1,16 +1,36 @@
+//@flags: fpreg
 #include "DllBattle/BtlSlotFx.h"
 #include "Unk_main_small_00353EDC.h"
 #include "Unk_DllKawaigari_Slots.h"
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
 #include "proto/sub_0014EA9C.h"
-#include <stdint.h>
 
 Unk_DllBattle_EntryTable* Unk_DllBattle_SlotFxUser::entryTable() {
     if (m_20 == 0) {
         sub_0014EA9C(0, 0, 0);
     }
-    u32 v = m_20->getSides()->f_DllBattle_00061A04(m_da);
-    return (Unk_DllBattle_EntryTable*)(uintptr_t)v;
+    return m_20->getSides()->f_DllBattle_00061A04(m_da);
+}
+
+// fill gauge of the entry's HP: pane set 0x28 above half, 0x38 above a quarter, 0x48 above 0, else 0x58
+//! DllBattle:0x0009DD44 Unk_DllBattle_SlotFxUser::showRatio
+void Unk_DllBattle_SlotFxUser::showRatio(u32 slot) {
+    Unk_DllBattle_EntryTable* et = entryTable();
+    et->GetM0();
+    u32 id = data_DllBattle_000D9528[slot].m_0;
+    f_DllBattle_0005ADD4(et, id);
+    u8 cur, max;
+    f_DllBattle_00056148(et, id, &cur, &max);
+    f32 ratio = (f32)cur / max;
+    if (ratio > 0.5f) {
+        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, data_DllBattle_000D9528[slot].m_28[i], 1, 1);
+    } else if (ratio > 0.25f) {
+        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, data_DllBattle_000D9528[slot].m_38[i], 1, 1);
+    } else if (ratio > 0.0f) {
+        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, data_DllBattle_000D9528[slot].m_48[i], 1, 1);
+    } else {
+        for (s32 i = 0; i < 4; i++) sub_0036531C(m_4, (Unk_KgSlotSet*)m_f4, data_DllBattle_000D9528[slot].m_58[i], 1, 1);
+    }
 }
 
 //! DllBattle:0x0009D870 Unk_DllBattle_SlotFxUser::applySlot
