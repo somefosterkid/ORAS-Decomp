@@ -1,6 +1,5 @@
 where	symbol	source	status	diffs	opens	size
 0x0011ED58	sub_0011ED58	src/main/generated/tiny_000.cpp	differ	2	0	8
-0x0012BC9C	sub_0012BC9C	src/main/generated/tiny_000.cpp	differ	20	0	8
 0x0015EC20	sub_0015EC20	src/main/generated/tiny_000.cpp	differ	1	0	4
 0x001E70A4	sub_001E70A4	src/main/generated/tiny_000.cpp	differ	1	0	4
 0x001E70D8	sub_001E70D8	src/main/generated/tiny_000.cpp	differ	5	0	20

@@ -319,6 +319,7 @@ where,symbol,source,key
 0x0012BACC,sub_0012BACC,src/main/unsorted/sub_0012BACC.cpp,b5bdd53eacbae38d
 0x0012BADC,sub_0012BADC,src/main/unsorted/sub_0012BADC.cpp,512f95af14ab763a
 0x0012BAEC,sub_0012BAEC,src/main/unsorted/sub_0012BAEC.cpp,3c02744e672e45ff
+0x0012BC9C,sub_0012BC9C,src/main/generated/tiny_000.cpp,088f760e1bb64f01
 0x0012BFB8,sub_main_0012BFB8,src/main/autoport/main_0012BE70.cpp,c0c5fd66c93590cb
 0x0012C218,sub_main_0012C218,src/main/autoport/main_0012C218.cpp,94bea6d9294e383a
 0x0012C2BC,sub_0012C2BC,src/main/generated/tiny_000.cpp,00633d508f61d4b1
