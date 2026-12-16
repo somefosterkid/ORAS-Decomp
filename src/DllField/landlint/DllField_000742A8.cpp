@@ -1,5 +1,6 @@
 //! DllField:0x000742A8 sub_DllField_000742A8
 #include "types.h"
+#include "DllField/sub_DllField_00000330.h"
 #include "DllField/Unk_sub_DllField_000742A8_Arg0_4.h"
 #include "DllField/Unk_sub_DllField_000742A8_Arg0.h"
 #include "DllField/Unk_sub_DllField_000742A8_temp_r4.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllField_00000330(...);
 extern "C" s32 sub_DllField_00003F80(...);
 extern "C" u8 *sub_DllField_00074310(...);
 

@@ -1,6 +1,8 @@
 //@flags: O2
 //! DllBattle:0x000B7208 sub_DllBattle_000B7208
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0006B618.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,10 +86,8 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllBattle_00050884(...);
 extern "C" s32 sub_DllBattle_000511D8(...);
 extern "C" s32 sub_DllBattle_00051210(...);
-extern "C" s32 sub_DllBattle_0006B618(...);
 extern "C" s32 sub_DllBattle_0006D88C(...);
 extern "C" s32 sub_DllBattle_0006FCC0(...);
-extern "C" s32 sub_DllBattle_00071668(...);
 extern "C" s32 sub_DllBattle_0007A770(...);
 extern "C" s32 sub_DllBattle_000D1F84(...);
 

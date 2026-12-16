@@ -1,5 +1,6 @@
 //! 0x0010EC40 sub_main_0010EC40
 #include "types.h"
+#include "main/sub_main_00146078.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_main_001183A0(...);
 extern "C" u32 sub_main_001183E0(...);
-extern "C" u32 sub_main_00146078(...);
 
 
 

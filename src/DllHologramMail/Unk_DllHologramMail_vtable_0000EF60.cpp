@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000EF60.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
-extern "C" void sub_0014EA9C(...);
 extern "C" void sub_00139DA4(void *p);
 extern "C" void sub_002FF2F8(void *p);
 extern "C" void *sub_00453B44(void *p);

@@ -4,7 +4,6 @@
 #include "types.h"
 #include "Unk_main_vtable_005DF63C.h"
 // ctorgen (g6t135): the vptr store is the compiler's, from the class declaration
-extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_main_0012BADC(...);
 extern "C" s32 sub_main_0048AE58(...);
 

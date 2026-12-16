@@ -1,5 +1,7 @@
 //! DllBattle:0x000B7E78 sub_DllBattle_000B7E78
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0006B618.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/Unk_sub_DllBattle_000B7E78_temp_r0.h"
 #include "DllBattle/Unk_sub_DllBattle_000B7E78_temp_r0_2.h"
 #include "DllBattle/Unk_sub_DllBattle_000B7E78_temp_r0_3.h"
@@ -13,10 +15,8 @@ extern "C" s32 sub_DllBattle_000511D8(...);
 extern "C" s32 sub_DllBattle_00051210(...);
 extern "C" s32 sub_DllBattle_00051254(...);
 extern "C" s32 sub_DllBattle_00058C4C(...);
-extern "C" s32 sub_DllBattle_0006B618(...);
 extern "C" s32 sub_DllBattle_0006D88C(...);
 extern "C" u8 *sub_DllBattle_0006FCC0(...);
-extern "C" s32 sub_DllBattle_00071668(...);
 extern "C" s32 sub_DllBattle_0007A934(...);
 
 

@@ -1,5 +1,7 @@
 //! DllBag:0x0000F1F4 sub_DllBag_0000F1F4
 #include "types.h"
+#include "DllBag/sub_DllBag_000001E8.h"
+#include "DllBag/sub_DllBag_0000BF74.h"
 #include "DllBag/Unk_sub_DllBag_0000F1F4_temp_r4_0.h"
 #include "DllBag/Unk_sub_DllBag_0000F1F4_temp_r4.h"
 #include "DllBag/Unk_sub_DllBag_0000F1F4_Arg0.h"
@@ -8,14 +10,12 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBag_000001E8(...);
 extern "C" s32 sub_DllBag_000002A8(...);
 extern "C" s32 sub_DllBag_000002B0(...);
 extern "C" s32 sub_DllBag_000002B8(...);
 extern "C" u32 sub_DllBag_000002C0(...);
 extern "C" s32 sub_DllBag_00002B48(...);
 extern "C" s32 sub_DllBag_0000AC64(...);
-extern "C" s32 sub_DllBag_0000BF74(...);
 
 
 

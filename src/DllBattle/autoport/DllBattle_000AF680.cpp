@@ -1,6 +1,10 @@
 //@flags: fpreg
 //! DllBattle:0x000AF680 sub_DllBattle_000AF680
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00050B20.h"
+#include "DllBattle/sub_DllBattle_00050DC0.h"
+#include "DllBattle/sub_DllBattle_00058C4C.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -10,10 +14,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllBattle_00050754(...);
-extern "C" undefined4 sub_DllBattle_00050B20(...);
-extern "C" void sub_DllBattle_00050DC0(...);
-extern "C" void * sub_DllBattle_00058C4C(...);
-extern "C" int sub_DllBattle_00071668(...);
 //! DllBattle:0x000AF680 sub_DllBattle_000AF680
 extern "C" void sub_DllBattle_000AF680(undefined4 param_1,Unk_DllBattle_ObjOwner *param_2,int param_3)
 {

@@ -1,5 +1,6 @@
 //! DllBattle:0x000814A4 sub_DllBattle_000814A4
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00000E08.h"
 #include "DllBattle/Unk_sub_DllBattle_000814A4_temp_r4.h"
 #include "DllBattle/Unk_sub_DllBattle_000814A4_Arg1_10.h"
 #include "DllBattle/Unk_sub_DllBattle_000814A4_Arg1.h"
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllBattle_000004E0(...);
-extern "C" s32 sub_DllBattle_00000E08(...);
 
 
 extern "C" void sub_DllBattle_000814A4(s32 arg0, Unk_sub_DllBattle_000814A4_Arg1 *arg1) {

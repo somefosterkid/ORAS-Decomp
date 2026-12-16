@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! DllField:0x000602E4 sub_DllField_000602E4
 #include "types.h"
+#include "DllField/sub_DllField_00001048.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -12,7 +13,6 @@ extern "C" int _ZN25Unk_DllField_AA50Member08D1Ev(...);
 extern "C" int sub_DllField_00000808(...);
 extern "C" undefined8 sub_DllField_00000818(...);
 extern "C" int sub_DllField_00000860(...);
-extern "C" int sub_DllField_00001048(...);
 extern "C" undefined4 sub_DllField_000602E4(void)
 {
   int iVar1;

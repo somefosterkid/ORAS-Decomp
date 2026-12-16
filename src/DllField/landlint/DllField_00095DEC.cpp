@@ -1,5 +1,6 @@
 //! DllField:0x00095DEC sub_DllField_00095DEC
 #include "types.h"
+#include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_00095DEC_temp_r4.h"
 #include "DllField/Unk_sub_DllField_00095DEC_Ret1_C.h"
 #include "DllField/Unk_sub_DllField_00095DEC_Ret1.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_DllField_00001048(...);
 extern "C" s32 sub_DllField_00003680(...);
 extern "C" s32 sub_DllField_00003690(...);
 

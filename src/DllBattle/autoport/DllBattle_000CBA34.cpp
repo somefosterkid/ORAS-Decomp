@@ -1,5 +1,7 @@
 //! DllBattle:0x000CBA34 sub_DllBattle_000CBA34
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0004FD94.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 #include "Unk_main_vtable_005DF560.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -9,8 +11,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void sub_DllBattle_0004E91C(...);
-extern "C" undefined4 sub_DllBattle_0004FD94(...);
-extern "C" uint sub_DllBattle_00071668(...);
 //! DllBattle:0x000CBA34 sub_DllBattle_000CBA34
 extern "C" void sub_DllBattle_000CBA34(undefined4 param_1,Unk_main_vtable_005DF560 *param_2,uint param_3, undefined4 *param_4)
 {

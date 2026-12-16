@@ -1,5 +1,6 @@
 //! DllBattle:0x000CBE1C sub_DllBattle_000CBE1C
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/Unk_sub_DllBattle_000CBE1C_Arg3.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -10,7 +11,6 @@ extern "C" s32 sub_DllBattle_000511D8(...);
 extern "C" s32 sub_DllBattle_00051210(...);
 extern "C" s32 sub_DllBattle_0006D88C(...);
 extern "C" s32 *sub_DllBattle_0006FCC0(...);
-extern "C" s32 sub_DllBattle_00071668(...);
 
 
 

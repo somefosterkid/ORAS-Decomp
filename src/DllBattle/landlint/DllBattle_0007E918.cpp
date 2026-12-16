@@ -1,5 +1,6 @@
 //! DllBattle:0x0007E918 sub_DllBattle_0007E918
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00000E08.h"
 #include "DllBattle/Unk_sub_DllBattle_0007E918_temp_r5.h"
 #include "DllBattle/Unk_sub_DllBattle_0007E918_temp_r0_0.h"
 #include "DllBattle/Unk_sub_DllBattle_0007E918_temp_r0.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattle_00000E08(...);
 
 extern "C" void sub_DllBattle_0007E918(s32 arg0, Unk_sub_DllBattle_0007E918_Arg1 *arg1) {
     Unk_sub_DllBattle_0007E918_temp_r0 *temp_r0;

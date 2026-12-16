@@ -1,5 +1,6 @@
 //! DllBattle:0x0002BCA8 sub_DllBattle_0002BCA8
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0007A934.h"
 #include "DllBattle/Unk_f_DllBattle_00063F7C_Arg0.h"
 #include "Unk_main_vtable_005DF560.h"
 
@@ -12,7 +13,6 @@ extern "C" int sub_DllBattle_000001A8(...);
 extern "C" int sub_DllBattle_000009A0(...);
 extern "C" int sub_DllBattle_00000A30(...);
 extern "C" int sub_DllBattle_00063F7C(...);
-extern "C" uint sub_DllBattle_0007A934(...);
 extern "C" void sub_DllBattle_0002BCA8(u8 *param_1,undefined4 param_2)
 {
   uint uVar1;

@@ -1,5 +1,6 @@
 //! DllField:0x00050A7C sub_DllField_00050A7C
 #include "types.h"
+#include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_00050A7C_Arg1.h"
 #include "DllField/Unk_sub_DllField_00050A7C_Ret1_C_1C.h"
 #include "DllField/Unk_sub_DllField_00050A7C_Ret1_C.h"
@@ -15,7 +16,6 @@ extern "C" s32 sub_DllField_000001F8(...);
 extern "C" s32 sub_DllField_00000278(...);
 extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
 extern "C" u32 sub_DllField_00000B28(...);
-extern "C" u8 *sub_DllField_00001048(...);
 extern "C" s32 sub_DllField_000010A8(...);
 extern "C" u8 **sub_DllField_00002818(...);
 extern "C" s32 sub_DllField_00002820(...);

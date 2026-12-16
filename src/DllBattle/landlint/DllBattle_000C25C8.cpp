@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllBattle:0x000C25C8 sub_DllBattle_000C25C8
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0006B618.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -87,7 +88,6 @@ extern "C" s32 sub_DllBattle_000502B0(...);
 extern "C" s32 sub_DllBattle_00058C4C(...);
 extern "C" s32 sub_DllBattle_00058C98(...);
 extern "C" s32 sub_DllBattle_0005BCEC(...);
-extern "C" s32 sub_DllBattle_0006B618(...);
 
 
 

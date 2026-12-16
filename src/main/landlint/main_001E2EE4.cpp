@@ -1,5 +1,6 @@
 //! 0x001E2EE4 sub_main_001E2EE4
 #include "types.h"
+#include "main/sub_main_0011F074.h"
 #include "main/Unk_sub_main_001E2EE4_temp_r0_2_0.h"
 #include "main/Unk_sub_main_001E2EE4_temp_r0_2.h"
 #include "main/Unk_sub_main_001E2EE4_temp_r0_0.h"
@@ -15,7 +16,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_main_0011F074(...);
 extern "C" s32 sub_main_00139DA4(...);
 extern "C" s32 sub_main_0014B8C8(...);
 

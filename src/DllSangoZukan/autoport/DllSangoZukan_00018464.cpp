@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllSangoZukan:0x00018464 sub_DllSangoZukan_00018464
 #include "types.h"
+#include "DllSangoZukan/sub_DllSangoZukan_000002E0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u8 *sub_DllSangoZukan_000002E0(...);
 extern "C" s32 sub_DllSangoZukan_00000400(...);
 extern "C" s32 sub_DllSangoZukan_00000AB8(...);
 extern "C" s32 sub_DllSangoZukan_00000AC0(...);

@@ -1,5 +1,6 @@
 //! DllField:0x000713C0 sub_DllField_000713C0
 #include "types.h"
+#include "DllField/sub_DllField_000004F0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -9,7 +10,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int _ZN15FieldPlainOwnedD1Ev(...);
 extern "C" int _ZdlPv(...);
 extern "C" int sub_DllField_000002D8(...);
-extern "C" undefined4 sub_DllField_000004F0(...);
 extern "C" int sub_DllField_00001990(...);
 extern "C" int sub_DllField_00003B38(...);
 extern "C" bool sub_DllField_000713C0(u8 *param_1)

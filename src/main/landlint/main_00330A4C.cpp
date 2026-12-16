@@ -1,5 +1,8 @@
 //! 0x00330A4C sub_main_00330A4C
 #include "types.h"
+#include "main/sub_main_00146078.h"
+#include "main/sub_main_0032AF70.h"
+#include "main/sub_main_0033147C.h"
 #include "main/Unk_sub_main_00330A4C_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -7,9 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_main_0012403C(...);
-extern "C" s32 sub_main_00146078(...);
-extern "C" s32 sub_main_0032AF70(...);
-extern "C" s32 sub_main_0033147C(...);
 
 
 
