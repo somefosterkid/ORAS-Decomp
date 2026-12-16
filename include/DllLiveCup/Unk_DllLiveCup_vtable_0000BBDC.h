@@ -37,7 +37,10 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2e];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // +0x5c, 1 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -47,7 +50,9 @@ public:
     u8 unk_74[0xc];
     u32 m_80;  // +0x80, 2 fn
     Unk_DllLiveCup_vtable_0000BBDC_Poly *m_84;  // +0x84, 2 fn, slots called 0xc
+    u8 unk_88[0x2d];
+    u8 m_b5;  // +0xb5, 1 fn
 };
 
-// 32-bit layout: at least 0x88 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
 #endif

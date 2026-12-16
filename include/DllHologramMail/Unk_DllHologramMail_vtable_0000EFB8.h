@@ -52,7 +52,9 @@ public:
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x4];
     void * m_4c;  // +0x4c, 1 fn
-    u8 unk_50[0xc];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     Unk_DllHologramMail_vtable_0000EFB8_Poly *m_5c;  // +0x5c, 3 fn, slots called 0x4
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -64,11 +66,16 @@ public:
     u8 m_6b;  // +0x6b, 1 fn
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x14];
+    u8 unk_74[0x8];
+    u32 m_7c;  // +0x7c, 1 fn
+    u32 m_80;  // +0x80, 1 fn
+    u8 unk_84[0x4];
     Unk_DllHologramMail_vtable_0000EFB8_Poly *m_88;  // +0x88, 1 fn, slots called 0x18
     Unk_DllHologramMail_vtable_0000EFB8_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x18
     void * m_90;  // +0x90, 8 fn
+    u8 unk_94[0x21];
+    u8 m_b5;  // +0xb5, 1 fn
 };
 
-// 32-bit layout: at least 0x94 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
 #endif

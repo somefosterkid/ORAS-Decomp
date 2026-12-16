@@ -20,6 +20,7 @@ public:
     }
 
     u32 m_4; void reset();
+    u8 unk_8[0x394];  // typeinfer: highest offset the code touches
 };
 
 #endif

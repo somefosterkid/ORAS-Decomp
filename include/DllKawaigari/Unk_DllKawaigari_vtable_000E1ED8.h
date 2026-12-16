@@ -47,9 +47,17 @@ struct Unk_DllKawaigari_MidBuf {
 
 struct Unk_DllKawaigari_vtable_000E1ED8 : Unk_DllKawaigari_Base {
     virtual ~Unk_DllKawaigari_vtable_000E1ED8();
+    virtual void vf2(u32 a1);  // slot 2 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf3();  // slot 3 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf4(u32 a1);  // slot 4 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf5();  // slot 5 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7(u32 a1);  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     Unk_DllKawaigari_LenBuf m_a;   // 0x54
     Unk_DllKawaigari_MidBuf m_b;   // 0x5c
     Unk_DllKawaigari_FlagBuf m_c;  // 0x78
+    u8 unk_80[0x13c];  // typeinfer: highest offset the code touches
 };
 
 #endif

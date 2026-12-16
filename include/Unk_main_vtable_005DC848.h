@@ -35,7 +35,9 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u8 unk_54[0x4];
     f32 m_58;  // +0x58, 1 fn
-    u8 unk_5C[0x10];
+    f32 m_5c;  // +0x5c, 1 fn
+    f32 m_60;  // +0x60, 1 fn
+    u8 unk_64[0x8];
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
     u8 unk_74[0x18];
@@ -56,7 +58,8 @@ public:
     f32 m_d0;  // +0xd0, 1 fn
     f32 m_d4;  // +0xd4, 1 fn
     f32 m_d8;  // +0xd8, 1 fn
-    u8 unk_DC[0x8];
+    f32 m_dc;  // +0xdc, 1 fn
+    f32 m_e0;  // +0xe0, 1 fn
     f32 m_e4;  // +0xe4, 1 fn
     u8 unk_E8[0x2c];
     u32 m_114;  // +0x114, 2 fn

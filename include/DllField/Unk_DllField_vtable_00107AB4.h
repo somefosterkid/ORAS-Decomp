@@ -10,8 +10,12 @@
 class Unk_DllField_vtable_00107AB4 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllField_vtable_00107AB4();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     u8 m_unk18[4];
     Unk_FSDev* m_dev;
+    u8 unk_20[0x3e];  // typeinfer: highest offset the code touches
 };
 
 Unk_FSPart* f_DllField_0008C078(Unk_FSDev* d);

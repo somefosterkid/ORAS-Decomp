@@ -11,6 +11,11 @@ public:
     // data members, from how the class's functions use this (tools/fields.py)
     u8 unk_4[0x1c];  // +0x4: nothing seen to use it
     u32 field_20;  // +0x20, a guess: from 2 functions
+    u8 unk_24[0x238];
+    u32 m_25c;  // typeinfer: +0x25c, 1 fn
+    u32 m_260;  // typeinfer: +0x260, 1 fn
+    u32 m_264;  // typeinfer: +0x264, 1 fn
+    u32 m_268;  // typeinfer: +0x268, 1 fn
 };
 
 #endif

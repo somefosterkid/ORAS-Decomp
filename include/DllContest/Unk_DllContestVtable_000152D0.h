@@ -32,6 +32,8 @@ public:
     virtual void vf1();
     virtual void vf2();
     virtual void f_DllContest_000119C4();   // slot 3
+    virtual void vf4();  // slot 4 (typeinfer: vtable of 6 slots in the binary)
+    virtual void vf5(u32 a1);  // slot 5 (typeinfer: vtable of 6 slots in the binary)
 
     void* m_owner4;
     u8 unk_8[4];

@@ -16,9 +16,21 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x9c];
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
+    u32 m_18;  // +0x18, 1 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 1 fn
+    u8 unk_34[0x70];
     u32 m_a4;  // +0xa4, 1 fn
-    u8 unk_A8[0x8];
+    u32 m_a8;  // +0xa8, 1 fn
+    u32 m_ac;  // +0xac, 1 fn
     u32 m_b0;  // +0xb0, 1 fn
     u8 m_b4;  // +0xb4, 2 fn
 };

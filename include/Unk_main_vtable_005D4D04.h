@@ -16,6 +16,7 @@ struct Unk_main_vtable_005D4D04 {
     virtual void vf5();
     virtual void vf6();
 
+    u8 unk_4[0x60];  // typeinfer: highest offset the code touches
 };
 
 #endif

@@ -16,7 +16,10 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u8 unk_4[0x14];
+    u8 unk_4[0x8];
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x28];

@@ -25,9 +25,13 @@ public:
     Unk_main_vtable_005DAA00_Poly *m_318;  // +0x318, 1 fn, slots called 0x4
     Unk_main_vtable_005DAA00_Poly *m_31c;  // +0x31c, 1 fn, slots called 0x4
     Unk_main_vtable_005DAA00_Poly *m_320;  // +0x320, 1 fn, slots called 0x4
-    u8 unk_324[0x68];
+    u8 unk_324[0x64];
+    u32 m_388;  // +0x388, 1 fn
     u32 m_38c;  // +0x38c, 1 fn
+    u8 unk_390[0x4];
+    u32 m_394;  // +0x394, 1 fn
+    u32 m_398;  // +0x398, 1 fn
 };
 
-// 32-bit layout: at least 0x390 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x39c bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -48,8 +48,8 @@ public:
     virtual void vf25(u32 a1, u32 a2, u32 a3);  // slot 25 (parameters: lower bound from code)
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    u32 m_8;  // +0x8, 2 fn
+    u32 m_c;  // +0xc, 2 fn
     void * m_10;  // +0x10, 5 fn
     void * m_14;  // +0x14, 5 fn
     u32 m_18;  // +0x18, 3 fn
@@ -74,7 +74,12 @@ public:
     u8 m_389;  // +0x389, 1 fn
     u8 unk_38A[0x1ae];
     u32 m_538;  // +0x538, 1 fn
-    u8 unk_53C[0x24];
+    u8 unk_53C[0x4];
+    u32 m_540;  // +0x540, 2 fn
+    u32 m_544;  // +0x544, 2 fn
+    u32 m_548;  // +0x548, 1 fn
+    u32 m_54c;  // +0x54c, 1 fn
+    u8 unk_550[0x10];
     u32 m_560;  // +0x560, 1 fn
 };
 

@@ -29,6 +29,9 @@ struct Unk_DllCommendation_vtable_000021D4 : Unk_DllCommendation_vtable_00002264
     virtual u32 vf3();
     virtual u32 vf4();
     virtual u32 vf5();
+    virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     Unk_main_vtable_005DD490 m_heap; // +0x20
     Unk_DllSubScreenTutorial_Window* m_window; // +0x38
     u8* m_mode; // +0x3c

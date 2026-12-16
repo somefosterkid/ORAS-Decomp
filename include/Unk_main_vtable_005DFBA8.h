@@ -20,7 +20,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
+    u32 m_4;  // +0x4, 2 fn
+    u8 unk_8[0x10];
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0x4];
     u32 m_20;  // +0x20, 4 fn

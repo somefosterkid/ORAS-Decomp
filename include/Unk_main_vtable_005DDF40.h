@@ -29,6 +29,7 @@ struct Unk_main_vtable_005DDF40 {
     void SetEntryField1C(s32 index, u32 value);
 
     void sub_003922EC();
+    u8 unk_28[0x2c];  // typeinfer: object size from the allocation sites
 };
 
 #endif

@@ -1,5 +1,6 @@
 #ifndef DLLPSSFAVORITE_UNK_DLLPSSFAVORITE_VTABLE_000033A4_H
 #define DLLPSSFAVORITE_UNK_DLLPSSFAVORITE_VTABLE_000033A4_H
+#include "types.h"
 
 #include "DllPssFavorite/Unk_DllPssFavorite_vtable_000033D0.h"
 
@@ -26,6 +27,9 @@ struct Unk_DllPssFavorite_000033A4_State {
 struct Unk_DllPssFavorite_vtable_000033A4 : Unk_DllPssFavorite_vtable_000033D0 {
     virtual ~Unk_DllPssFavorite_vtable_000033A4();
     virtual u32 vf3();
+    virtual void vf6_();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7_();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8_();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     u32 m_value20;
     Unk_DllPssFavorite_000033A4_State* m_state24;
 };

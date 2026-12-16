@@ -21,6 +21,7 @@ struct Unk_DllStrInput_Source {
 class Unk_DllStrInputVtable_00009614 {
 public:
     virtual ~Unk_DllStrInputVtable_00009614();
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 3 slots in the binary)
     void SetMode(s32 mode);
 
     Unk_DllStrInput_Source *m_04;

@@ -32,6 +32,7 @@ public:
     u32 m_38;  // +0x38, 4 fn
     u8 unk_3C[0xc];
     Unk_DllTitle_vtable_0001F258_Poly *m_48;  // +0x48, 4 fn, slots called: 0x4
+    u32 m_4c;  // typeinfer: +0x4c, 1 fn
 };
 
 // 32-bit build: the object is at least 0x4c bytes (highest member seen).

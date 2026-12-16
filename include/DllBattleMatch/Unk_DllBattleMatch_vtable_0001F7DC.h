@@ -31,7 +31,7 @@ public:
     virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)
     void * m_4;  // +0x4, 2 fn
     void * m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    u32 m_c;  // +0xc, 2 fn
     u8 unk_10[0x4];
     void * m_14;  // +0x14, 4 fn
     u32 m_18;  // +0x18, 1 fn
@@ -45,7 +45,9 @@ public:
     u8 m_4a;  // +0x4a, 1 fn
     u8 unk_4B[0x5];
     u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0xb];
+    u8 unk_51[0x3];
+    u32 m_54;  // +0x54, 2 fn
+    u32 m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, 3 fn
     Unk_DllBattleMatch_vtable_0001F7DC_Poly *m_60;  // +0x60, 3 fn, slots called 0x4
     Unk_DllBattleMatch_vtable_0001F7DC_Poly *m_64;  // +0x64, 3 fn, slots called 0x10

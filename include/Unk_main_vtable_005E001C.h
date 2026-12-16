@@ -52,6 +52,7 @@ public:
     u32 m_38;
     u8 m_pad3c[0x20];
     u32 m_5c;
+    u8 unk_60[0xc];  // typeinfer: object size from the allocation sites
 };
 
 #endif

@@ -32,7 +32,9 @@ public:
     u8 m_25;  // +0x25, 1 fn
     u8 unk_26[0x2];
     u32 m_28;  // +0x28, 1 fn
-    u8 unk_2C[0xc];
+    u8 unk_2C[0x4];
+    u32 m_30;  // +0x30, 1 fn
+    u32 m_34;  // +0x34, 1 fn
     u8 m_38;  // +0x38, 1 fn
     u8 unk_39[0x3];
     u32 m_3c;  // +0x3c, 1 fn
@@ -46,7 +48,9 @@ public:
     u8 unk_54[0x4];
     u32 m_58;  // +0x58, 1 fn
     f32 m_5c;  // +0x5c, 1 fn
+    f32 m_60;  // +0x60, 1 fn
+    f32 m_64;  // +0x64, 1 fn
 };
 
-// 32-bit layout: at least 0x60 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x68 bytes (highest member seen); allocation sites disagree or are absent
 #endif

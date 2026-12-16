@@ -12,12 +12,16 @@ public:
     virtual ~Unk_DllWazaOboe_vtable_00007994();  // slots 0,1 (D1,D0), DllWazaOboe:00002554
     virtual void vf2();  // slot 2, DllWazaOboe:000022AC
     virtual void vf3();  // slot 3, DllWazaOboe:00002258
-    u8 unk_4[0x10];
+    u32 m_4;  // typeinfer: +0x4, 1 fn
+    u32 m_8;  // typeinfer: +0x8, 1 fn
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u32 m_10;  // typeinfer: +0x10, 1 fn
     u32 m_14;  // +0x14, 2 fn
     u8 m_18;  // +0x18, 1 fn
     u8 unk_19[0xb];
     u32 m_24;  // +0x24, 4 fn
     u32 m_28;  // +0x28, 2 fn
+    u8 unk_2C[0x324];  // typeinfer: object size from the allocation sites
 };
 
 // 32-bit build: the object is at least 0x2c bytes (highest member seen).

@@ -30,7 +30,7 @@ public:
     virtual void vf11(u32 a1, u32 a2, u32 a3);  // slot 11 (parameters: lower bound from code)
     void * m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    u32 m_c;  // +0xc, 2 fn
     u8 unk_10[0x4];
     void * m_14;  // +0x14, 3 fn
     u8 unk_18[0x20];
@@ -42,7 +42,9 @@ public:
     u8 m_4a;  // +0x4a, 1 fn
     u8 unk_4B[0x5];
     u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0xb];
+    u8 unk_51[0x3];
+    u32 m_54;  // +0x54, 2 fn
+    u32 m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, 2 fn
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 3 fn

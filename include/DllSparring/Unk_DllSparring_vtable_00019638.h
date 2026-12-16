@@ -100,18 +100,20 @@ public:
     virtual void vf47(u32 a1);  // slot 47 (parameters: lower bound from code)
     virtual void vf48(u32 a1);  // slot 48 (parameters: lower bound from code)
     virtual void vf49();  // slot 49
-    u32 m_4;  // +0x4, 4 fn
+    u32 m_4;  // +0x4, 10 fn
     u32 m_8;  // +0x8, 9 fn
     Unk_DllSparring_vtable_00019638_Poly *m_c;  // +0xc, 17 fn, slots called 0x4,0x8,0x10,0x14,0x2c,0x30,0x34,0x38
-    f32 m_10;  // +0x10, 1 fn
-    f32 m_14;  // +0x14, 1 fn
+    u32 m_10;  // +0x10, 3 fn
+    u32 m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 3 fn
-    f32 m_1c;  // +0x1c, 1 fn
-    f32 m_20;  // +0x20, 2 fn
+    u32 m_1c;  // +0x1c, 2 fn
+    u32 m_20;  // +0x20, 3 fn
     u32 m_24;  // +0x24, 3 fn
-    u8 unk_28[0x8];
-    u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x8];
+    u32 m_28;  // +0x28, 2 fn
+    u32 m_2c;  // +0x2c, 2 fn
+    u32 m_30;  // +0x30, 2 fn
+    u32 m_34;  // +0x34, 1 fn
+    u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
     u8 unk_40[0xc];
     u8 m_4c;  // +0x4c, 3 fn
@@ -122,7 +124,18 @@ public:
     s8 m_58;  // +0x58, 4 fn
     u8 unk_59[0x3];
     u32 m_5c;  // +0x5c, 4 fn
-    u8 unk_60[0x30];
+    f32 m_60;  // +0x60, 1 fn
+    f32 m_64;  // +0x64, 1 fn
+    f32 m_68;  // +0x68, 1 fn
+    f32 m_6c;  // +0x6c, 1 fn
+    f32 m_70;  // +0x70, 1 fn
+    f32 m_74;  // +0x74, 1 fn
+    f32 m_78;  // +0x78, 1 fn
+    f32 m_7c;  // +0x7c, 1 fn
+    f32 m_80;  // +0x80, 1 fn
+    f32 m_84;  // +0x84, 1 fn
+    f32 m_88;  // +0x88, 1 fn
+    f32 m_8c;  // +0x8c, 1 fn
     u32 m_90;  // +0x90, 1 fn
     u8 m_94;  // +0x94, 1 fn
     s8 m_95;  // +0x95, 2 fn
@@ -146,11 +159,11 @@ public:
     u8 m_fc;  // +0xfc, 1 fn
     u8 unk_FD[0x3];
     u32 m_100;  // +0x100, 1 fn
-    f32 m_104;  // +0x104, 1 fn
-    f32 m_108;  // +0x108, 1 fn
-    u32 m_10c;  // +0x10c, 1 fn
-    u8 unk_110[0x4];
-    u32 m_114;  // +0x114, 1 fn
+    f32 m_104;  // +0x104, 2 fn
+    f32 m_108;  // +0x108, 2 fn
+    u32 m_10c;  // +0x10c, 2 fn
+    f32 m_110;  // +0x110, 1 fn
+    u32 m_114;  // +0x114, 2 fn
     f32 m_118;  // +0x118, 1 fn
 };
 

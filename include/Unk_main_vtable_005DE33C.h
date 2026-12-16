@@ -24,7 +24,8 @@ public:
     f32 m_2c;  // +0x2c, 2 fn
     f32 m_30;  // +0x30, 2 fn
     f32 m_34;  // +0x34, 2 fn
-    u8 unk_38[0x8];
+    f32 m_38;  // +0x38, 2 fn
+    f32 m_3c;  // +0x3c, 2 fn
 };
 
 // allocated with size 0x40 at 2 constructor call site(s) (32-bit layout)

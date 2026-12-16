@@ -47,7 +47,7 @@ public:
     u32 m_14;  // +0x14, 1 fn
     void *m_18;  // +0x18, 6 fn
     u32 m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x4];
+    u32 m_20;  // typeinfer: +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 4 fn

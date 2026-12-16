@@ -13,7 +13,7 @@ public:
     u8 unk_4[0x2];
     u16 m_6;  // +0x6, 1 fn
     u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x4];
+    u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
 };
 

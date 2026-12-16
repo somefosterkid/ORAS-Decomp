@@ -12,9 +12,12 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x34];
+    u8 unk_C[0x18];
+    u32 m_24;  // +0x24, 1 fn
+    u32 m_28;  // +0x28, 1 fn
+    u8 unk_2C[0x14];
     void * m_40;  // +0x40, 2 fn
     u32 m_44;  // +0x44, 2 fn
     u8 unk_48[0x8];

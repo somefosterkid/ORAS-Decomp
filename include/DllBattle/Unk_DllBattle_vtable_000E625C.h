@@ -1,5 +1,6 @@
 #ifndef DLLBATTLE_UNK_DLLBATTLE_VTABLE_000E625C_H
 #define DLLBATTLE_UNK_DLLBATTLE_VTABLE_000E625C_H
+#include "types.h"
 
 #include "DllBattle/Unk_DllBattle_vtable_000E623C.h"
 
@@ -97,6 +98,12 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
     virtual void vf63();
     virtual void vf64(u32 val, u32 index);
     virtual void vf65();
+    virtual void vf66(u32 a1, u32 a2, u32 a3);  // slot 66 (typeinfer: vtable of 72 slots in the binary)
+    virtual void vf67(u32 a1);  // slot 67 (typeinfer: vtable of 72 slots in the binary)
+    virtual void vf68(u32 a1, u32 a2);  // slot 68 (typeinfer: vtable of 72 slots in the binary)
+    virtual void vf69();  // slot 69 (typeinfer: vtable of 72 slots in the binary)
+    virtual void vf70(u32 a1);  // slot 70 (typeinfer: vtable of 72 slots in the binary)
+    virtual void vf71(u32 a1);  // slot 71 (typeinfer: vtable of 72 slots in the binary)
     u8 unk_20[0x24];
     Unk_DllBattle_000E625C_Rec40* m_recs44;
     u8 unk_48[4];
@@ -115,6 +122,7 @@ struct Unk_DllBattle_vtable_000E625C : Unk_DllBattle_vtable_000E623C {
         if (index < m_170) return m_160[index];
         return 0;
     }
+    u8 unk_174[0x10];  // typeinfer: highest offset the code touches
 };
 
 void sub_0056DA8C(u32 target, const void* owner, void* area, float scale);

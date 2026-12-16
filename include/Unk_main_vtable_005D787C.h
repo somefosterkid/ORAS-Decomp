@@ -21,8 +21,8 @@ public:
     u32 m_c;  // +0xc, 1 fn
     u8 m_10;  // +0x10, 1 fn
     u8 unk_11[0x4f];
-    u32 m_60;  // +0x60, 1 fn
-    u32 m_64;  // +0x64, 1 fn
+    u32 m_60;  // +0x60, 2 fn
+    u32 m_64;  // +0x64, 2 fn
     u8 unk_68[0x4];
     void * m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn

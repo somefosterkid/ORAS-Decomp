@@ -68,9 +68,11 @@ public:
     virtual void vf56();  // slot 56, DllBattle:000CF6A8
     virtual void vf57();  // slot 57, DllBattle:000CF714
     virtual void vf58();  // slot 58, DllBattle:000CF70C
-    u8 unk_4[0x8];
+    u32 m_4;  // typeinfer: +0x4, 3 fn
+    u32 m_8;  // typeinfer: +0x8, 3 fn
     u32 m_c;  // typeinfer: +0xc, 1 fn
-    u8 unk_10[0x8];
+    u32 m_10;  // typeinfer: +0x10, 2 fn
+    u32 m_14;  // typeinfer: +0x14, 2 fn
     u32 m_18;  // typeinfer: +0x18, 1 fn
     f32 m_1c;  // typeinfer: +0x1c, 2 fn
     f32 m_20;  // typeinfer: +0x20, 4 fn
@@ -129,6 +131,10 @@ public:
     f32 m_124;  // typeinfer: +0x124, 1 fn
     u8 unk_128[0x4];
     void *m_12c;  // +0x12c, 1 fn
+    u8 m_130;  // typeinfer: +0x130, 1 fn
+    u8 unk_131[0x14];
+    u8 m_145;  // typeinfer: +0x145, 1 fn
+    u8 m_146;  // typeinfer: +0x146, 1 fn
 };
 
 // 32-bit build: the object is at least 0x130 bytes (highest member seen).

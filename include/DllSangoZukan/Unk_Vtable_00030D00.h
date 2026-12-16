@@ -11,6 +11,7 @@ public:
 
     u32 m_04[0x1e];
     void* m_7c;
+    u8 unk_80[0x1924];  // typeinfer: highest offset the code touches
 };
 
 #endif

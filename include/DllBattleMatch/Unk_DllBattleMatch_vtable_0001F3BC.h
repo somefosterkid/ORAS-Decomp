@@ -30,7 +30,7 @@ public:
     void * m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 2 fn
-    u8 unk_10[0x4];
+    u32 m_10;  // +0x10, 1 fn
     void * m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 3 fn
     void * m_1c;  // +0x1c, 1 fn
@@ -50,7 +50,8 @@ public:
     u8 m_60;  // +0x60, 4 fn
     u8 unk_61[0x3];
     Unk_DllBattleMatch_vtable_0001F3BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x10
-    u8 unk_68[0x8];
+    u32 m_68;  // +0x68, 2 fn
+    u32 m_6c;  // +0x6c, 2 fn
     u32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn

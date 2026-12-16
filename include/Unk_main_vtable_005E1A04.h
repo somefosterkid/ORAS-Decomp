@@ -84,17 +84,27 @@ public:
     u8 unk_6[0x2];
     void * m_8;  // +0x8, 6 fn
     u32 m_c;  // +0xc, 1 fn
-    u8 unk_10[0x4];
-    u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18, 2 fn
-    u32 m_1c;  // +0x1c, 12 fn
-    u32 m_20;  // +0x20, 7 fn
-    u8 unk_24[0x10];
-    u16 m_34;  // +0x34, 2 fn
-    u16 m_36;  // +0x36, 2 fn
-    u16 m_38;  // +0x38, 2 fn
-    u16 m_3a;  // +0x3a, 2 fn
-    u8 unk_3C[0x28];
+    u32 m_10;  // +0x10, 1 fn
+    u32 m_14;  // +0x14, 2 fn
+    u32 m_18;  // +0x18, 3 fn
+    u32 m_1c;  // +0x1c, 13 fn
+    u32 m_20;  // +0x20, 8 fn
+    f32 m_24;  // +0x24, 2 fn
+    f32 m_28;  // +0x28, 2 fn
+    f32 m_2c;  // +0x2c, 2 fn
+    f32 m_30;  // +0x30, 2 fn
+    u32 m_34;  // +0x34, 4 fn
+    u32 m_38;  // +0x38, 4 fn
+    f32 m_3c;  // +0x3c, 2 fn
+    f32 m_40;  // +0x40, 2 fn
+    f32 m_44;  // +0x44, 2 fn
+    f32 m_48;  // +0x48, 2 fn
+    f32 m_4c;  // +0x4c, 2 fn
+    f32 m_50;  // +0x50, 2 fn
+    f32 m_54;  // +0x54, 2 fn
+    f32 m_58;  // +0x58, 2 fn
+    f32 m_5c;  // +0x5c, 2 fn
+    f32 m_60;  // +0x60, 2 fn
     u32 m_64;  // +0x64, 2 fn
     u32 m_68;  // +0x68, 2 fn
     Unk_main_vtable_005E1A04_Poly *m_6c;  // +0x6c, 14 fn, slots called 0x40

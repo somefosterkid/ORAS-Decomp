@@ -109,23 +109,43 @@ public:
     u32 m_78;  // +0x78, 1 fn
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
-    u32 m_84;  // +0x84, 1 fn
-    u8 unk_88[0x8];
-    u32 m_90;  // +0x90, 1 fn
-    u8 unk_94[0x4];
-    u32 m_98;  // +0x98, 1 fn
-    u8 unk_9C[0x4];
-    u32 m_a0;  // +0xa0, 1 fn
-    u8 unk_A4[0x8];
-    void * m_ac;  // +0xac, 2 fn
-    u32 m_b0;  // +0xb0, 1 fn
+    u32 m_84;  // +0x84, 3 fn
+    f32 m_88;  // +0x88, 2 fn
+    f32 m_8c;  // +0x8c, 2 fn
+    u32 m_90;  // +0x90, 2 fn
+    f32 m_94;  // +0x94, 2 fn
+    u32 m_98;  // +0x98, 3 fn
+    f32 m_9c;  // +0x9c, 2 fn
+    u32 m_a0;  // +0xa0, 2 fn
+    f32 m_a4;  // +0xa4, 2 fn
+    f32 m_a8;  // +0xa8, 2 fn
+    void * m_ac;  // +0xac, 4 fn
+    u32 m_b0;  // +0xb0, 2 fn
     u8 unk_B4[0x1c];
     u32 m_d0;  // +0xd0, 1 fn
     u8 unk_D4[0x10];
     u32 m_e4;  // +0xe4, 6 fn
-    u8 unk_E8[0x14];
+    u32 m_e8;  // +0xe8, 1 fn
+    u32 m_ec;  // +0xec, 1 fn
+    u32 m_f0;  // +0xf0, 1 fn
+    f32 m_f4;  // +0xf4, 1 fn
+    f32 m_f8;  // +0xf8, 1 fn
     f32 m_fc;  // +0xfc, 1 fn
-    u8 unk_100[0x3c];
+    f32 m_100;  // +0x100, 1 fn
+    f32 m_104;  // +0x104, 1 fn
+    f32 m_108;  // +0x108, 1 fn
+    u32 m_10c;  // +0x10c, 1 fn
+    f32 m_110;  // +0x110, 1 fn
+    f32 m_114;  // +0x114, 1 fn
+    f32 m_118;  // +0x118, 1 fn
+    u32 m_11c;  // +0x11c, 1 fn
+    f32 m_120;  // +0x120, 1 fn
+    f32 m_124;  // +0x124, 1 fn
+    f32 m_128;  // +0x128, 1 fn
+    u32 m_12c;  // +0x12c, 1 fn
+    u32 m_130;  // +0x130, 2 fn
+    u32 m_134;  // +0x134, 2 fn
+    u32 m_138;  // +0x138, 2 fn
     void * m_13c;  // +0x13c, 9 fn
     u8 unk_140[0x18];
     u32 m_158;  // +0x158, 1 fn

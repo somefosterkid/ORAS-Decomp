@@ -23,6 +23,8 @@ public:
     virtual void vf12(u32 a1);  // slot 12, DllHologramMail:0000A950; parameters: lower bound from its code
     virtual void vf13();  // slot 13, DllHologramMail:0000B870
     virtual void vf14();  // slot 14, DllHologramMail:0000B2EC
+    u32 m_4;  // typeinfer: +0x4, 2 fn
+    u32 m_8;  // typeinfer: +0x8, 2 fn
 };
 
 // 32-bit build: the object is at least 0x4 bytes (highest member seen).

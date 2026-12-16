@@ -25,11 +25,13 @@ public:
     u32 m_10;  // +0x10, 2 fn
     u8 unk_14[0x4];
     u32 m_18;  // +0x18, 2 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x10];
-    f32 m_30;  // +0x30, 1 fn
-    f32 m_34;  // +0x34, 1 fn
-    f32 m_38;  // +0x38, 1 fn
+    u32 m_1c;  // +0x1c, 2 fn
+    u32 m_20;  // +0x20, 1 fn
+    u8 unk_24[0x8];
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 2 fn
+    f32 m_34;  // +0x34, 2 fn
+    f32 m_38;  // +0x38, 2 fn
 };
 
 // 32-bit layout: at least 0x3c bytes (highest member seen); allocation sites disagree or are absent

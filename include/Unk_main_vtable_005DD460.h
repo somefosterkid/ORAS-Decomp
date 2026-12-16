@@ -15,7 +15,8 @@ class Unk_main_vtable_005DD460 {
 public:
     virtual ~Unk_main_vtable_005DD460();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x10];
+    u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0xc];
     Unk_main_vtable_005DD460_Poly *m_18;  // +0x18, 3 fn, slots called 0x4
     Unk_main_vtable_005DD460_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x4
     u32 m_20;  // +0x20, 1 fn

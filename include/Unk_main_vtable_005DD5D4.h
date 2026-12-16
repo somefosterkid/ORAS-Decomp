@@ -32,6 +32,7 @@ public:
     virtual void vf1();
     virtual void vf2(Unk_main_vtable_005DD5D4_Arg* arg);
     virtual void vf3(Unk_main_vtable_005DD5D4_Arg* arg);
+    u8 unk_4[0x30];  // typeinfer: highest offset the code touches
 };
 
 #endif

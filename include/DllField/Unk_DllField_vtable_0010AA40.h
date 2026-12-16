@@ -12,6 +12,7 @@ public:
     void* m_04;
     u8 m_08[0x428];
     FieldSmallDeletable* m_430;
+    u8 unk_434[0x1a9];  // typeinfer: highest offset the code touches
 };
 
 #endif

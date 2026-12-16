@@ -42,7 +42,7 @@ public:
     virtual void vf13();  // slot 13
     void * m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x4];
+    u32 m_c;  // +0xc, 1 fn
     u8 m_10;  // +0x10, 7 fn
     u8 unk_11[0x3];
     void * m_14;  // +0x14, 3 fn
@@ -63,8 +63,15 @@ public:
     u32 m_50;  // +0x50, 2 fn
     u32 m_54;  // +0x54, 2 fn
     u32 m_58;  // +0x58, 1 fn
-    u8 unk_5C[0x160];
-    void * m_1bc;  // +0x1bc, 2 fn
+    u8 unk_5C[0x4];
+    u32 m_60;  // +0x60, 1 fn
+    u32 m_64;  // +0x64, 1 fn
+    u32 m_68;  // +0x68, 1 fn
+    u32 m_6c;  // +0x6c, 1 fn
+    u32 m_70;  // +0x70, 1 fn
+    u32 m_74;  // +0x74, 1 fn
+    u8 unk_78[0x144];
+    u32 m_1bc;  // +0x1bc, 2 fn
     void * m_1c0;  // +0x1c0, 3 fn
     void * m_1c4;  // +0x1c4, 5 fn
 };

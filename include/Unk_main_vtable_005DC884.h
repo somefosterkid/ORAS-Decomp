@@ -11,8 +11,8 @@ public:
     virtual ~Unk_main_vtable_005DC884();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x4];
-    u32 m_c;  // +0xc, 2 fn
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 2 fn
 };
 

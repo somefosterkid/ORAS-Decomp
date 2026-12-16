@@ -19,6 +19,7 @@ public:
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
+    u8 unk_78[0x3e];  // typeinfer: highest offset the code touches
 };
 
 #endif

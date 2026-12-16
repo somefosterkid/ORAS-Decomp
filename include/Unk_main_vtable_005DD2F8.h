@@ -37,7 +37,10 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     s8 m_2d;  // +0x2d, 6 fn
-    u8 unk_2E[0x2e];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // +0x5c, 1 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -62,9 +65,9 @@ public:
     u8 unk_AC[0x8];
     Unk_main_vtable_005DD2F8_Poly *m_b4;  // +0xb4, 2 fn, slots called 0x4,0x8
     u8 unk_B8[0x4];
-    u32 m_bc;  // +0xbc, 1 fn
-    u32 m_c0;  // +0xc0, 1 fn
-    u8 unk_C4[0x4];
+    u32 m_bc;  // +0xbc, 4 fn
+    u32 m_c0;  // +0xc0, 4 fn
+    u32 m_c4;  // +0xc4, 3 fn
     s16 m_c8;  // +0xc8, 1 fn
     u8 unk_CA[0x3e];
     u8 m_108;  // +0x108, 2 fn

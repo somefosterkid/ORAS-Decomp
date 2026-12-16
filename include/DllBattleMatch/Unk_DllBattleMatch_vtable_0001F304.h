@@ -46,7 +46,9 @@ public:
     u32 m_58;  // +0x58, 1 fn
     Unk_DllBattleMatch_vtable_0001F080 *m_5c;  // +0x5c, 2 fn
     u32 m_60;  // +0x60, 3 fn
-    u8 unk_64[0xc];
+    u8 unk_64[0x4];
+    u32 m_68;  // +0x68, 2 fn
+    u32 m_6c;  // +0x6c, 2 fn
     void * m_70;  // +0x70, 3 fn
     Unk_DllBattleMatch_vtable_0001F304_Poly *m_74;  // +0x74, 3 fn, slots called 0x4
 };

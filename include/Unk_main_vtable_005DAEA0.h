@@ -58,8 +58,8 @@ public:
     u32 m_74;  // +0x74, 6 fn
     void * m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, 2 fn
-    u32 m_80;  // +0x80, 2 fn
-    u8 unk_84[0x4];
+    u32 m_80;  // +0x80, 3 fn
+    f32 m_84;  // +0x84, 1 fn
     Unk_main_vtable_005DAEA0_Poly *m_88;  // +0x88, 3 fn, slots called 0x44
 };
 

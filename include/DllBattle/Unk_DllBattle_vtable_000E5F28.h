@@ -44,15 +44,21 @@ public:
     u32 m_30;  // +0x30, 1 fn
     u8 unk_34[0x9c];
     Unk_DllBattle_vtable_000E5F28_Poly *m_d0;  // +0xd0, 1 fn, slots called 0x4
-    u8 m_d4;  // +0xd4, 1 fn
-    u8 m_d5;  // +0xd5, 1 fn
-    u8 m_d6;  // +0xd6, 1 fn
-    u8 m_d7;  // +0xd7, 1 fn
-    u8 unk_D8[0x4];
-    u8 m_dc;  // +0xdc, 1 fn
-    u8 unk_DD[0x17];
+    u32 m_d4;  // +0xd4, 2 fn
+    u32 m_d8;  // +0xd8, 1 fn
+    u32 m_dc;  // +0xdc, 2 fn
+    u32 m_e0;  // +0xe0, 1 fn
+    u32 m_e4;  // +0xe4, 1 fn
+    u32 m_e8;  // +0xe8, 1 fn
+    u32 m_ec;  // +0xec, 1 fn
+    u32 m_f0;  // +0xf0, 1 fn
     u32 m_f4;  // +0xf4, 1 fn
-    u8 unk_F8[0x18];
+    u32 m_f8;  // +0xf8, 1 fn
+    u32 m_fc;  // +0xfc, 1 fn
+    u32 m_100;  // +0x100, 1 fn
+    u32 m_104;  // +0x104, 1 fn
+    u32 m_108;  // +0x108, 1 fn
+    u32 m_10c;  // +0x10c, 1 fn
     u32 m_110;  // +0x110, 1 fn
     u8 m_114;  // +0x114, 3 fn
     u8 unk_115[0x3];

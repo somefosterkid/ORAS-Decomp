@@ -14,6 +14,7 @@ public:
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
     u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x320];  // typeinfer: object size from the allocation sites
 };
 
 // 32-bit build: the object is at least 0xc bytes (highest member seen).

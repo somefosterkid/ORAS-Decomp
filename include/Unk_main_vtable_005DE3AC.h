@@ -12,6 +12,7 @@ struct Unk_main_vtable_005DE3AC {
     virtual ~Unk_main_vtable_005DE3AC();   // slots 0 and 1
 
     void* m_4;   // +0x4 [ldr,str]
+    u8 unk_8[0x24];  // typeinfer: object size from the allocation sites
 };
 
 #endif

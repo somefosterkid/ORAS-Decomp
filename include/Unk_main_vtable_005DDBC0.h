@@ -9,7 +9,9 @@
 class Unk_main_vtable_005DDBC0 {
 public:
     virtual ~Unk_main_vtable_005DDBC0();  // slots 0,1
-    u8 unk_4[0x10];
+    u8 unk_4[0x8];
+    f32 m_c;  // +0xc, 1 fn
+    f32 m_10;  // +0x10, 1 fn
     f32 m_14;  // +0x14, 1 fn
     u8 unk_18[0x20];
     u32 m_38;  // +0x38, 1 fn

@@ -14,7 +14,7 @@ public:
     void * m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 3 fn
     void * m_c;  // +0xc, 3 fn
-    u32 m_10;  // +0x10, 2 fn
+    u32 m_10;  // +0x10, 3 fn
     void * m_14;  // +0x14, 2 fn
     u32 m_18;  // +0x18, 1 fn
 };

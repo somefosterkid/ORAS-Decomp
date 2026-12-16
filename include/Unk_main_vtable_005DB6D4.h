@@ -7,6 +7,9 @@
 class Unk_main_vtable_005DB6D4 {
 public:
     virtual ~Unk_main_vtable_005DB6D4();
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
+    virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
     u32 m_4;
     void* m_8;
     void* m_C;

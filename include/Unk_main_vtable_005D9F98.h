@@ -30,6 +30,7 @@ public:
     u32 field_3C;  // +0x3c, a guess: from 3 functions
     u32 field_40;  // +0x40, a guess: from 1 function
     u8 field_44;  // +0x44, a guess: from 2 functions
+    u8 unk_48[0x4];  // typeinfer: object size from the allocation sites
 };
 
 #endif

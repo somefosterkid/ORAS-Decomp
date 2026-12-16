@@ -1,5 +1,6 @@
 #ifndef DLLBOX_UNK_DLLBOX_VTABLE_0002637C_H
 #define DLLBOX_UNK_DLLBOX_VTABLE_0002637C_H
+#include "types.h"
 
 #include "DllBox/Unk_DllBox_vtable_00026428.h"
 #include "Unk_main_vtable_005DD490.h"
@@ -86,6 +87,9 @@ public:
     virtual u32 vf3(void* arg);
     virtual void vf4();
     virtual u32 vf5();
+    virtual void vf6_();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf7_();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf8_();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
 
     void* m_20;
     Unk_DllBox_Owner* m_owner24;

@@ -9,6 +9,7 @@ struct Unk_main_vtable_005DF8C0 {
 
     u8 unk_4[0x8c];
     void* m_90;
+    u8 unk_94[0x8];  // typeinfer: highest offset the code touches
 };
 
 #endif

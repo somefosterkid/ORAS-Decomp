@@ -24,14 +24,20 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x10];
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
+    u8 unk_C[0x8];
     u32 m_14;  // +0x14, 2 fn
     u8 unk_18[0xc];
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
     u8 unk_2C[0x4];
     u8 m_30;  // +0x30, 1 fn
-    u8 unk_31[0x2f];
+    u8 unk_31[0x7];
+    u32 m_38;  // +0x38, 1 fn
+    u32 m_3c;  // +0x3c, 1 fn
+    u32 m_40;  // +0x40, 1 fn
+    u8 unk_44[0x1c];
     void * m_60;  // +0x60, 1 fn
     Unk_DllField_vtable_00106C0C_Poly *m_64;  // +0x64, 3 fn, slots called 0xc
     u32 m_68;  // +0x68, 2 fn

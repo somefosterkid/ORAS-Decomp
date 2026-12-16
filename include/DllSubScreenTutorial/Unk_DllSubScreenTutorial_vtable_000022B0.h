@@ -38,7 +38,9 @@ public:
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2a];
+    u8 unk_2E[0x22];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 3 fn
     u8 unk_60[0x5];
@@ -48,8 +50,8 @@ public:
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 2 fn
     Unk_DllSubScreenTutorial_vtable_000022B0_Poly *m_78;  // +0x78, 3 fn, slots called 0x4
-    u32 m_7c;  // +0x7c, 1 fn
-    u32 m_80;  // +0x80, 1 fn
+    u32 m_7c;  // +0x7c, 3 fn
+    u32 m_80;  // +0x80, 3 fn
     u8 m_84;  // +0x84, 1 fn
     u8 unk_85[0x3];
     u32 m_88;  // +0x88, 2 fn
@@ -57,11 +59,9 @@ public:
     u8 m_94;  // +0x94, 1 fn
     u8 unk_95[0x7];
     u8 m_9c;  // +0x9c, 1 fn
-    u8 unk_9D[0x3];
+    u8 unk_9D[0x18];
+    u8 m_b5;  // +0xb5, 1 fn
 };
 
-// allocated with size 0xa0 at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_DllSubScreenTutorial_vtable_000022B0_size_check[(sizeof(Unk_DllSubScreenTutorial_vtable_000022B0) == 0xa0) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0xb6 bytes (highest member seen); allocation size 0xa0 is smaller than the members seen
 #endif

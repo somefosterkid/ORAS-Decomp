@@ -41,7 +41,9 @@ public:
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x4];
     void * m_4c;  // +0x4c, 1 fn
-    u8 unk_50[0xc];
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u8 unk_58[0x4];
     u32 m_5c;  // +0x5c, 5 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
@@ -56,7 +58,9 @@ public:
     u32 m_74;  // +0x74, 1 fn
     u8 unk_78[0x8];
     u32 m_80;  // +0x80, 2 fn
-    u8 unk_84[0x315];
+    u8 unk_84[0x31];
+    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_B6[0x2e3];
     u8 m_399;  // +0x399, 1 fn
     u8 unk_39A[0xa];
 };

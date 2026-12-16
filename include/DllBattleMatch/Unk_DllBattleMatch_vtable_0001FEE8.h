@@ -44,7 +44,8 @@ public:
     u8 m_4a;  // +0x4a, 2 fn
     u8 unk_4B[0x9];
     u32 m_54;  // +0x54, 2 fn
-    u8 unk_58[0x8];
+    u32 m_58;  // +0x58, 2 fn
+    u32 m_5c;  // +0x5c, 2 fn
     u32 m_60;  // +0x60, 2 fn
     u32 m_64;  // +0x64, 1 fn
     Unk_main_vtable_005D6430 *m_68;  // +0x68, 3 fn, slots called 0x4

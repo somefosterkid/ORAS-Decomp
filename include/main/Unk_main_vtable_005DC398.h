@@ -19,5 +19,6 @@ struct Unk_main_vtable_005DC4B4 : Unk_main_vtable_005DC398 {
     virtual ~Unk_main_vtable_005DC4B4();
     u8 unk_9C[0x124 - 0x9C];
     Unk_main_vtable_005DC4B4_Member m_member124;
+    u8 unk_128[0x161];  // typeinfer: highest offset the code touches
 };
 #endif

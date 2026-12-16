@@ -34,9 +34,10 @@ public:
     Unk_DllPokeListVtable_00012B08_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
     u8 unk_98[0x80];
     u32 m_118;  // +0x118, 2 fn
-    u32 m_11c;  // +0x11c, 1 fn
-    u32 m_120;  // +0x120, 1 fn
+    u32 m_11c;  // +0x11c, 2 fn
+    u32 m_120;  // +0x120, 2 fn
+    u32 m_124;  // +0x124, 1 fn
 };
 
-// 32-bit layout: at least 0x124 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x128 bytes (highest member seen); allocation sites disagree or are absent
 #endif

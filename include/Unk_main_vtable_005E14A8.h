@@ -9,7 +9,9 @@
 class Unk_main_vtable_005E14A8 {
 public:
     virtual ~Unk_main_vtable_005E14A8();  // slots 0,1
+    f32 m_4;  // +0x4, 1 fn
+    f32 m_8;  // +0x8, 1 fn
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent
 #endif

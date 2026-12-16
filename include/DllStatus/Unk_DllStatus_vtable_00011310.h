@@ -31,8 +31,8 @@ public:
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x40];
     u32 m_54;  // +0x54, 1 fn
-    Unk_DllStatus_vtable_00011310_Poly *m_58;  // +0x58, 2 fn, slots called 0x4
-    Unk_DllStatus_vtable_00011310_Poly *m_5c;  // +0x5c, 1 fn, slots called 0x4,0x10
+    Unk_DllStatus_vtable_00011310_Poly *m_58;  // +0x58, 3 fn, slots called 0x4
+    Unk_DllStatus_vtable_00011310_Poly *m_5c;  // +0x5c, 2 fn, slots called 0x4,0x10
     Unk_DllStatus_vtable_00011310_Poly *m_60;  // +0x60, 1 fn, slots called 0x18
     u8 unk_64[0x4];
     u32 m_68;  // +0x68, 1 fn

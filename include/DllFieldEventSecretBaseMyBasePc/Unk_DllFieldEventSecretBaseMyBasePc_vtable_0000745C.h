@@ -20,7 +20,7 @@ public:
     virtual void vf4();  // slot 4
     void * m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn
-    Unk_DllFieldEventSecretBaseMyBasePc_vtable_0000745C_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
+    Unk_DllFieldEventSecretBaseMyBasePc_vtable_0000745C_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
     u8 m_10;  // +0x10, 2 fn
     u8 unk_11[0x9f];
     u32 m_b0;  // +0xb0, 2 fn

@@ -23,6 +23,29 @@ public:
     u8 unk_1E[0x2];
     u32 m_20;  // typeinfer: +0x20, 1 fn
     void *field_24;  // +0x24, a guess: a pointer, from 4 functions
+    u32 m_28;  // typeinfer: +0x28, 1 fn
+    u8 unk_2C[0x9c];
+    u32 m_c8;  // typeinfer: +0xc8, 1 fn
+    u8 unk_CC[0x4];
+    u32 m_d0;  // typeinfer: +0xd0, 1 fn
+    u8 unk_D4[0x4];
+    f32 m_d8;  // typeinfer: +0xd8, 1 fn
+    u8 unk_DC[0x4];
+    u32 m_e0;  // typeinfer: +0xe0, 1 fn
+    u8 unk_E4[0x80];
+    u32 m_164;  // typeinfer: +0x164, 1 fn
+    u8 unk_168[0x4];
+    u32 m_16c;  // typeinfer: +0x16c, 1 fn
+    u8 unk_170[0x4];
+    f32 m_174;  // typeinfer: +0x174, 1 fn
+    u8 unk_178[0x50c];
+    u32 m_684;  // typeinfer: +0x684, 1 fn
+    u8 unk_688[0x10];
+    u32 m_698;  // typeinfer: +0x698, 1 fn
+    u8 unk_69C[0x84];
+    u32 m_720;  // typeinfer: +0x720, 1 fn
+    u8 unk_724[0x10];
+    u32 m_734;  // typeinfer: +0x734, 1 fn
 };
 
 #endif

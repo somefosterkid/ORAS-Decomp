@@ -39,6 +39,7 @@ struct Unk_main_vtable_005E0FD0 {
     Unk_main_vtable_005E1100_Pair m_pair;
     void *m_allocation;
     u32 m_size;
+    u8 unk_20[0xc];  // typeinfer: highest offset the code touches
 };
 
 struct Unk_main_vtable_005E1100 : Unk_main_vtable_005E0FD0 {

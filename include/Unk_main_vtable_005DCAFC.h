@@ -37,6 +37,7 @@ struct Unk_main_vtable_005DCAFC {
     virtual void vf26();
 
     u32 m_4;   // +0x4 [ldr]
+    u8 unk_8[0x10];  // typeinfer: object size from the allocation sites
 };
 
 #endif

@@ -30,7 +30,9 @@ public:
     u8 unk_24[0x8];
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x78];
+    u8 unk_34[0x70];
+    u32 m_a4;  // +0xa4, 1 fn
+    u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 1 fn
 };
 

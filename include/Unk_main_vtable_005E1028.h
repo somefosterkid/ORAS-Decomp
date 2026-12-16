@@ -20,6 +20,8 @@ public:
     virtual void vf11();
     virtual void vf12();
     virtual u32 vf13();
+    virtual void vf14();  // slot 14 (typeinfer: vtable of 16 slots in the binary)
+    virtual void vf15(u32 a1);  // slot 15 (typeinfer: vtable of 16 slots in the binary)
 
     void* m_04;
     u16 m_08;
@@ -32,6 +34,7 @@ public:
     s32 m_20;
     void* m_24;
     u32 m_28;
+    u8 unk_28[0x4];  // typeinfer: highest offset the code touches
 };
 
 #endif

@@ -17,13 +17,35 @@ public:
     virtual void vf5();  // slot 5
     u8 unk_4[0x14];
     u32 m_18;  // +0x18, 2 fn
-    u8 unk_1C[0x2];
-    u16 m_1e;  // +0x1e, 1 fn
-    u8 unk_20[0x4c];
-    Unk_main_vtable_005DEEC4 *m_6c;  // +0x6c, 1 fn
-    void * m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
-    u8 unk_78[0x18];
+    f32 m_1c;  // +0x1c, 2 fn
+    f32 m_20;  // +0x20, 2 fn
+    f32 m_24;  // +0x24, 2 fn
+    f32 m_28;  // +0x28, 2 fn
+    f32 m_2c;  // +0x2c, 2 fn
+    f32 m_30;  // +0x30, 2 fn
+    f32 m_34;  // +0x34, 2 fn
+    f32 m_38;  // +0x38, 2 fn
+    u32 m_3c;  // +0x3c, 2 fn
+    u32 m_40;  // +0x40, 2 fn
+    u32 m_44;  // +0x44, 2 fn
+    u32 m_48;  // +0x48, 2 fn
+    u32 m_4c;  // +0x4c, 2 fn
+    u32 m_50;  // +0x50, 2 fn
+    u32 m_54;  // +0x54, 1 fn
+    f32 m_58;  // +0x58, 2 fn
+    f32 m_5c;  // +0x5c, 2 fn
+    f32 m_60;  // +0x60, 2 fn
+    f32 m_64;  // +0x64, 2 fn
+    f32 m_68;  // +0x68, 2 fn
+    Unk_main_vtable_005DEEC4 *m_6c;  // +0x6c, 2 fn
+    void * m_70;  // +0x70, 2 fn
+    u32 m_74;  // +0x74, 2 fn
+    u32 m_78;  // +0x78, 2 fn
+    u32 m_7c;  // +0x7c, 2 fn
+    u32 m_80;  // +0x80, 2 fn
+    u32 m_84;  // +0x84, 2 fn
+    u32 m_88;  // +0x88, 2 fn
+    u32 m_8c;  // +0x8c, 2 fn
     u8 m_90;  // +0x90, 1 fn
     u8 unk_91[0x2];
     u8 m_93;  // +0x93, 1 fn

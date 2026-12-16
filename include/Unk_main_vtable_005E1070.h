@@ -29,8 +29,8 @@ public:
     s8 m_a;  // +0xa, 9 fn
     u8 m_b;  // +0xb, 4 fn
     u32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 3 fn
-    u32 m_14;  // +0x14, 3 fn
+    u32 m_10;  // +0x10, 4 fn
+    u32 m_14;  // +0x14, 4 fn
     u32 m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 2 fn
     u32 m_20;  // +0x20, 4 fn

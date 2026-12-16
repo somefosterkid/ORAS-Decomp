@@ -37,19 +37,36 @@ public:
     virtual void vf17(f32 f0);  // slot 17 (parameters: lower bound from code)
     virtual void vf18(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1);  // slot 18 (parameters: lower bound from code)
     virtual void vf19(u32 a1, f32 f0, f32 f1);  // slot 19 (parameters: lower bound from code)
-    Unk_DllField_vtable_00107358_Poly *m_4;  // +0x4, 11 fn, slots called 0x8,0xc,0x10,0x14
+    Unk_DllField_vtable_00107358_Poly *m_4;  // +0x4, 12 fn, slots called 0x8,0xc,0x10,0x14
     u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x8];
-    u32 m_14;  // +0x14, 1 fn
-    f32 m_18;  // +0x18, 2 fn
-    f32 m_1c;  // +0x1c, 2 fn
-    f32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0x4];
-    u32 m_28;  // +0x28, 1 fn
-    f32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x4];
-    u32 m_34;  // +0x34, 4 fn
+    f32 m_c;  // +0xc, 3 fn
+    void * m_10;  // +0x10, 10 fn
+    u32 m_14;  // +0x14, 11 fn
+    u32 m_18;  // +0x18, 12 fn
+    u32 m_1c;  // +0x1c, 12 fn
+    u32 m_20;  // +0x20, 9 fn
+    u32 m_24;  // +0x24, 9 fn
+    u32 m_28;  // +0x28, 9 fn
+    u32 m_2c;  // +0x2c, 9 fn
+    u32 m_30;  // +0x30, 9 fn
+    u32 m_34;  // +0x34, 9 fn
+    u8 unk_38[0x4];
+    u32 m_3c;  // +0x3c, 1 fn
+    u32 m_40;  // +0x40, 1 fn
+    u32 m_44;  // +0x44, 1 fn
+    u32 m_48;  // +0x48, 1 fn
+    u32 m_4c;  // +0x4c, 1 fn
+    u32 m_50;  // +0x50, 1 fn
+    u32 m_54;  // +0x54, 1 fn
+    u32 m_58;  // +0x58, 1 fn
+    u32 m_5c;  // +0x5c, 1 fn
+    u32 m_60;  // +0x60, 1 fn
+    u8 unk_64[0x4];
+    u32 m_68;  // +0x68, 1 fn
+    u32 m_6c;  // +0x6c, 1 fn
+    u32 m_70;  // +0x70, 1 fn
+    u32 m_74;  // +0x74, 1 fn
 };
 
-// 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x78 bytes (highest member seen); allocation sites disagree or are absent
 #endif
