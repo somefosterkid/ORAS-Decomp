@@ -4434,6 +4434,7 @@ where,symbol,source,key
 0x003BD054,sub_003BD054,src/main/generated/tiny_003.cpp,2e1e1f8ae9e24ec7
 0x003BD15C,sub_main_003BD15C,src/main/autoport/TypedMisc2.cpp,6415b9ab32e18c28
 0x003BD178,sub_main_003BD178,src/main/autoport/main_003BCE80.cpp,59faaf6b3037e675
+0x003BD364,sub_main_003BD364,src/main/landlint/main_003BD364.cpp,879177d23ecf041d
 0x003BD3F8,sub_003BD3F8,src/main/unsorted/sub_003BD3F8.cpp,c7ca0a3e6bc4372c
 0x003BD4EC,sub_003BD4EC,src/main/generated/fwd_003BD4EC.cpp,c71035f60426d089
 0x003BD610,sub_main_003BD610,src/main/landlint/main_003BD610.cpp,c3e8488aab1ceb6f
@@ -4848,6 +4849,7 @@ where,symbol,source,key
 0x003EF894,sub_003EF894,src/main/generated/tiny_003.cpp,8430f8e72dd1971d
 0x003EF9B4,sub_003EF9B4,src/main/generated/tiny_003.cpp,4dde89d4274fdde3
 0x003EF9B8,sub_003EF9B8,src/main/generated/tiny_003.cpp,737699c5ad0d2134
+0x003EF9BC,sub_main_003EF9BC,src/main/landlint/main_003EF9BC.cpp,d02f34e5787c35fa
 0x003EFA40,_Z10f_003EFA40PvP14Unk_main_Obj48,src/main/SmallInits_003C.cpp,baf8b56df13788a0
 0x003EFA64,sub_003EFA64,src/main/generated/tiny_003.cpp,48be84db8cf61565
 0x003EFAFC,sub_003EFAFC,src/main/generated/tiny_003.cpp,ba37866f2c121775
@@ -6764,6 +6766,7 @@ where,symbol,source,key
 0x00494C44,sub_00494C44,src/main/unsorted/sub_00494C44.cpp,b77518261cfa042a
 0x00494C4C,sub_00494C4C,src/main/unsorted/sub_00494C4C.cpp,e0d9aada2471f805
 0x00494CA8,sub_00494CA8,src/main/generated/tiny_004.cpp,3c0de8b0a4ee12c9
+0x00494CAC,sub_main_00494CAC,src/main/landlint/main_00494CAC.cpp,dd77a39682eb36b3
 0x00494CE0,sub_main_00494CE0,src/main/autoport/main_00494ADC.cpp,28334b5db54f92f6
 0x00494D68,sub_00494D68,src/main/generated/tiny_004.cpp,5a18d7aa6f8ed622
 0x00494D6C,sub_00494D6C,src/main/generated/tiny_004.cpp,865f0fc0f69c460d
@@ -9181,6 +9184,7 @@ where,symbol,source,key
 0x0056BCC4,sub_0056BCC4,src/main/unsorted/sub_0056BCC4.cpp,797f6517cac4fad8
 0x0056BCE0,sub_0056BCE0,src/main/unsorted/sub_0056BCE0.cpp,b8e62c528f7bacb8
 0x0056BCFC,sub_0056BCFC,src/main/generated/tiny_006.cpp,8c927ef3be24b3a5
+0x0056BD00,sub_main_0056BD00,src/main/landlint/main_0056BD00.cpp,180e4432e5d54b3e
 0x0056BD78,sub_0056BD78,src/main/unsorted/sub_0056BD78.cpp,5116a4a66dc8c7ab
 0x0056BD94,sub_0056BD94,src/main/unsorted/sub_0056BD94.cpp,96306e271c67404c
 0x0056C928,sub_main_0056C928,src/main/m2c/main_0056C720.cpp,b97d406dfcc5ec4a
