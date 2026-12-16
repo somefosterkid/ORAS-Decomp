@@ -22,12 +22,27 @@ struct Unk_DllBattle_EffPair {
     u32 m_val;
 };
 
+struct Unk_DllBattle_EffCfg {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+    u32 m_10;
+};
+
+struct Unk_DllBattle_EffBuf {
+    u32 m_w[5];
+};
+
 struct Unk_DllBattle_EffSetup {
     u8 m_00[0xc];
     Unk_DllBattle_EffPair m_0c;
-    u8 m_14[0xc];
+    u8 m_14[0x8];
+    void *m_1c;
     Unk_DllBattle_EffGate *m_20;
-    u8 m_24[0xd0 - 0x24];
+    u8 m_24[0x30 - 0x24];
+    u32 m_30;
+    u8 m_34[0xd0 - 0x34];
     void *m_d0;
 };
 
