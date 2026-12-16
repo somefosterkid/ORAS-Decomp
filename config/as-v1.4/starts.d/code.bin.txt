@@ -574,12 +574,14 @@ code.bin 00300D90
 code.bin 00300E04
 code.bin 00300E08
 code.bin 003010B8
+code.bin 003018C8 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 0030253C
-code.bin 00303AF4
-code.bin 00303DA4
+code.bin 00302EF4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
+code.bin 00303AF4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
+code.bin 00303DA4 thumb  # g6t228: Thumb code (push/bl Thumb encodings)
 code.bin 00303F6C
-code.bin 00304CA4
-code.bin 003058F4
+code.bin 00304CA4 thumb  # g6t228: Thumb code (push/bl Thumb encodings)
+code.bin 003058F4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 0030C59C
 code.bin 0030D0D8
 code.bin 0030D1F4
