@@ -3,22 +3,46 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005E02D4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D705C.h"
 
 
-// module code.bin; vtable of 3 slots
-// RTTI: (long name, see classgraph.json)
-//   base (long name, see classgraph.json) at +0x0
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001ED88.h"
+#include "main/Unk_NexHeap.h"
+#include "DllField/Unk_DllField_vtable_00106A44.h"
+struct Unk_main_vtable_005E02D4_List;
+void sub_0016FA60(Unk_main_vtable_005E02D4_List* list);
+
+// A pooled, doubly linked list of items (list: chunks, free list, bump range, sentinel, count).
+#include <new>
+
+struct Unk_main_vtable_005E02D4_Node {
+    Unk_main_vtable_005E02D4_Node* m_next;
+    Unk_main_vtable_005E02D4_Node* m_prev;
+    Unk_main_vtable_005D705C m_item;
+};
+
+struct Unk_main_vtable_005E02D4_Chunk {
+    Unk_main_vtable_005E02D4_Chunk* m_next;
+    u32 m_count;
+    Unk_main_vtable_005E02D4_Node* m_nodes;
+};
+
+struct Unk_main_vtable_005E02D4_List {
+    Unk_main_vtable_005E02D4_Chunk* m_chunks;
+    Unk_main_vtable_005E02D4_Node* m_free;     // free nodes
+    Unk_main_vtable_005E02D4_Node* m_cur;      // bump cursor
+    Unk_main_vtable_005E02D4_Node* m_end;      // bump end
+    Unk_main_vtable_005E02D4_Node* m_sentinel;
+    u32 m_count;
+    void destroy();
+};
+
 class Unk_main_vtable_005E02D4 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    void * m_4;  // +0x4, 3 fn
-    u32 m_8;  // +0x8, 3 fn
-    void * m_c;  // +0xc, 3 fn
-    u32 m_10;  // +0x10, 3 fn
-    void * m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 1 fn
+    virtual ~Unk_main_vtable_005E02D4();  // slots 0,1
+    static void operator delete(void* p) { sub_001609E0(p); }
+    virtual void vf2(const Unk_main_vtable_005D705C* a1);  // slot 2: push_back
+    Unk_main_vtable_005E02D4_List m_4;
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

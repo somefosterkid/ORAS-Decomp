@@ -10,7 +10,10 @@ class Unk_main_vtable_005D8BE0 {
 public:
     virtual ~Unk_main_vtable_005D8BE0();
     static void operator delete(void *p) { sub_001609E0(p); }
-    u8 pad_14[0x10];
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
     Unk_main_vtable_005DA894 m_14;
 };
 

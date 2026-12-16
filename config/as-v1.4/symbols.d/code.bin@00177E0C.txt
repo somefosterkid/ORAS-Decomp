@@ -4,3 +4,4 @@ sub_0017A868 = code.bin:0x0017A868
 _Z12sub_00184910j = code.bin:0x00184910
 _ZN31Unk_main_vtable_005D7688_MemberD1Ev = code.bin:0x00185E1C
 _ZN21Unk_main_Member18627CD1Ev = code.bin:0x0018627C
+_ZN24Unk_main_vtable_005DA894C1ERKS_ = code.bin:0x0018BEE4
