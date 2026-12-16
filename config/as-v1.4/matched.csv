@@ -287,6 +287,7 @@ where,symbol,source,key
 0x001368F8,sub_001368F8,src/main/generated/tiny_000.cpp,dbefc1adbb142b43
 0x00136904,sub_00136904,src/main/generated/tiny_000.cpp,f540995ad547b5c9
 0x00136B3C,sub_00136B3C,src/main/generated/tiny_000.cpp,ce1180cb16f53508
+0x00136B40,sub_main_00136B40,src/main/autoport/main_00136B40.cpp,867c283203d96021
 0x00136B80,sub_main_00136B80,src/main/autoport/main_00136594.cpp,7f0dc6423dce92ca
 0x00136CF4,sub_00136CF4,src/main/generated/tiny_000.cpp,5b8e973d11ddd55a
 0x001372F0,sub_001372F0,src/main/unsorted/sub_001372F0.cpp,7e9d7a6f0e688b4d
