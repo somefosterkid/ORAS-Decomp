@@ -6828,6 +6828,7 @@ where,symbol,source,key
 0x0048C3C0,_ZN24Unk_main_vtable_005E1488D0Ev,src/main/landlint/main_0048C3C0.cpp,9ff0f573d37dcfad
 0x0048C3FC,_ZN24Unk_main_vtable_005E1488D1Ev,src/main/ctorgen/main_0048C3FC.cpp,98cf9b54fb6fc2dd
 0x0048C788,sub_main_0048C788,src/main/landlint/main_0048C788.cpp,d19c33a77e09ee7d
+0x0048CB70,Unk_main_vtable_005E1498::Finalize,src/main/fpreg/Unk_main_vtable_005E1498.cpp,bc1940405b77e68f
 0x0048CC8C,_ZN24Unk_main_vtable_005E1498D1Ev,src/main/Unk_main_vtable_005E1498.cpp,56388b73489d2fb2
 0x0048D100,sub_main_0048D100,src/main/autoport/main_0048CEFC.cpp,38f8607e9119b818
 0x0048D848,sub_0048D848,src/main/generated/tiny_004.cpp,09150d395ab97b44
