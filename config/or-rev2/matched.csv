@@ -3855,6 +3855,7 @@ where,symbol,source,key
 0x00375A50,sub_main_00375A50,src/main/autoport/main_00375A50.cpp,ec9915359dafd0eb
 0x00375A8C,_ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv,src/main/gfl/grp/g3d/H3dCommand.cpp,8f7a68a3063e8388
 0x00375B58,sub_00375B58,src/main/generated/tiny_002.cpp,5783669bbbe03149
+0x00376424,sub_00376424,src/main/CmdRun.cpp,700d19694e81e57d
 0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,6962746fe0a10379
 0x00376890,sub_00376890,src/main/generated/tiny_002.cpp,8e60e9760900056e
 0x00376894,sub_00376894,src/main/generated/tiny_002.cpp,3f4420c43ec4b407
@@ -16852,6 +16853,7 @@ DllKawaigari:0x00000E08,f_DllKawaigari_00000E08,src/DllKawaigari/generated/tiny_
 DllKawaigari:0x00000E18,f_DllKawaigari_00000E18,src/DllKawaigari/generated/twins_000.cpp,1e5421c48e9a9fb6
 DllKawaigari:0x00000E28,sub_DllKawaigari_00000E28,src/DllKawaigari/autoport/DllKawaigari_00000E28.cpp,9d5fb2c8dca44339
 DllKawaigari:0x000029F8,f_DllKawaigari_000029F8,src/DllKawaigari/generated/tiny_000.cpp,c193392d988ba2c8
+DllKawaigari:0x0000319C,f_DllKawaigari_0000319C,src/DllKawaigari/KgFwd.cpp,19cabe88450c53ba
 DllKawaigari:0x0000382C,f_DllKawaigari_0000382C,src/DllKawaigari/generated/fwd_0000382C.cpp,646a1985aee2649c
 DllKawaigari:0x00003830,f_DllKawaigari_00003830,src/DllKawaigari/Kg79.cpp,df81fc89c17fdb37
 DllKawaigari:0x00003B6C,f_DllKawaigari_00003B6C,src/DllKawaigari/generated/tiny_000.cpp,3d7ce10f00d0b597
