@@ -326,6 +326,7 @@ where,symbol,source,key
 0x0012C218,sub_main_0012C218,src/main/autoport/main_0012C218.cpp,94bea6d9294e383a
 0x0012C2BC,sub_0012C2BC,src/main/generated/tiny_000.cpp,00633d508f61d4b1
 0x0012C2D8,sub_main_0012C2D8,src/main/landlint/main_0012C2D8.cpp,eefd953a058dd476
+0x0012C4B8,sub_main_0012C4B8,src/main/unsorted/Vec3Frame.cpp,cf4ecb7788942700
 0x0012C89C,sub_0012C89C,src/main/generated/tiny_000.cpp,1746c6af04345d5a
 0x0012C8B8,sub_main_0012C8B8,src/main/landlint/main_0012C8B8.cpp,804276f2215f621a
 0x0012C924,sub_main_0012C924,src/main/landlint/main_0012C924.cpp,a94bf48672828c32
