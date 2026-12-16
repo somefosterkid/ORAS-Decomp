@@ -61,7 +61,7 @@ public:
     void* m_38;  // +0x38, 5 fn
     void* m_3c;  // +0x3c, 5 fn
     void* m_40;  // +0x40, 5 fn
-    u32 m_44;  // +0x44, 4 fn
+    void* m_44;  // +0x44, 4 fn
     void *m_48;  // +0x48, 2 fn
     void *m_4c;  // +0x4c, 2 fn
     void *m_50;  // +0x50, 3 fn

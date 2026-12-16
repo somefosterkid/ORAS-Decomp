@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllSangoZukan_000004D8(...);
 extern "C" void sub_DllSangoZukan_0000D1E8(Unk_DllSangoZukan_vtable_00030EB8 *param_1)
 {
-  uint uVar1;
+  void* uVar1;
   bool bVar2;
   
   if (param_1->m_34 != 0) {
