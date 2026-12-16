@@ -9,7 +9,7 @@
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
-extern "C" void sub_DllBattle_00094250(Unk_sub_DllBattle_00094250_Arg0 *param_1, Unk_main_vtable_005DE89C *param_2) {
+extern "C" void sub_DllBattle_00094250(Unk_sub_DllBattle_00094250_Arg0 *param_1, s32 param_2) {
   if (param_1->m_ec != 0) {
     sub_DllBattle_00000550(param_1->m_ec, param_2);
     sub_DllBattle_0005BB9C(param_2);
