@@ -3581,6 +3581,7 @@ where,symbol,source,key
 0x00378570,_ZN3gfl3grp3g3d12RenderSystem14NotifyCallbackEv,src/main/gfl/grp/RenderSystem.cpp,4147a42bbe800ca3
 0x00378608,_ZN24Unk_main_vtable_005DDA9CD0Ev,src/main/Unk_main_vtable_005DDA9C.cpp,ea55187bf62dc4be
 0x0037865C,_ZN24Unk_main_vtable_005DDA9CD1Ev,src/main/Unk_main_vtable_005DDA9C.cpp,a14ea0267d77080f
+0x00379344,_ZN24Unk_main_vtable_005DDB10C2Ev,src/main/ctorgen/main_00379344.cpp,64ff0e69044a2dfe
 0x0037A2A0,sub_main_0037A2A0,src/main/m2c/main_0037A014.cpp,0c33b6e1adc96f81
 0x0037A318,sub_main_0037A318,src/main/autoport/main_0037A318.cpp,ded9e72418596657
 0x0037A354,_ZN3gfl3grp3g3d10H3dResBase12ResetTextureEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,a6d123b8f25b3c3f
@@ -6138,6 +6139,7 @@ where,symbol,source,key
 0x0048B2BC,sub_0048B2BC,src/main/generated/tiny_004.cpp,747a5932fe975541
 0x0048BAB4,sub_0048BAB4,src/main/unsorted/Twins.cpp,017b10ab4f2d2e0b
 0x0048BAC4,sub_0048BAC4,src/main/unsorted/sub_0048BAC4.cpp,e185d4363970edc0
+0x0048C3FC,_ZN24Unk_main_vtable_005E1488D1Ev,src/main/ctorgen/main_0048C3FC.cpp,98cf9b54fb6fc2dd
 0x0048C788,sub_main_0048C788,src/main/landlint/main_0048C788.cpp,d19c33a77e09ee7d
 0x0048D100,sub_main_0048D100,src/main/autoport/main_0048CEFC.cpp,38f8607e9119b818
 0x0048D848,sub_0048D848,src/main/generated/tiny_004.cpp,09150d395ab97b44
