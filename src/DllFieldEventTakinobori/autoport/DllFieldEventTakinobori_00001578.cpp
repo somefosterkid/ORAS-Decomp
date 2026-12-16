@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllFieldEventTakinobori:0x00001578 sub_DllFieldEventTakinobori_00001578
 #include "types.h"
+#include "proto/sub_DllFieldEventTakinobori_00000220.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" u8 *sub_DllFieldEventTakinobori_000001B8(...);
-extern "C" s32 sub_DllFieldEventTakinobori_00000220(...);
 extern "C" s32 sub_DllFieldEventTakinobori_00000288(...);
 extern "C" s32 sub_DllFieldEventTakinobori_00000298(...);
 extern "C" s32 sub_DllFieldEventTakinobori_000002A0(...);

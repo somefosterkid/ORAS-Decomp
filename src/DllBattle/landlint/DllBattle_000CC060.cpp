@@ -1,6 +1,7 @@
 //@flags: O2
 //! DllBattle:0x000CC060 sub_DllBattle_000CC060
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -12,7 +13,6 @@ extern "C" int sub_DllBattle_000511D8(...);
 extern "C" int sub_DllBattle_00051210(...);
 extern "C" int sub_DllBattle_0006D88C(...);
 extern "C" int sub_DllBattle_0006FCC0(...);
-extern "C" int sub_DllBattle_00071668(...);
 extern "C" void sub_DllBattle_000CC060(undefined4 param_1,undefined4 param_2,int param_3,int *param_4)
 {
   int iVar1;

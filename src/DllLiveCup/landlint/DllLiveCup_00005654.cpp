@@ -1,5 +1,8 @@
 //! DllLiveCup:0x00005654 sub_DllLiveCup_00005654
 #include "types.h"
+#include "proto/sub_DllLiveCup_00000518.h"
+#include "proto/sub_DllLiveCup_00000658.h"
+#include "proto/sub_DllLiveCup_00000660.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -10,10 +13,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined4 sub_DllLiveCup_00000258(...);
 extern "C" int sub_DllLiveCup_00000328(...);
 extern "C" undefined4 sub_DllLiveCup_00000480(...);
-extern "C" int sub_DllLiveCup_00000518(...);
 extern "C" int sub_DllLiveCup_00000650(...);
-extern "C" int sub_DllLiveCup_00000658(...);
-extern "C" int sub_DllLiveCup_00000660(...);
 extern "C" void sub_DllLiveCup_00005654(Unk_DllHologramMail_vtable_0000F0F4 *param_1,undefined4 param_2,undefined4 param_3)
 {
   undefined4 uVar1;

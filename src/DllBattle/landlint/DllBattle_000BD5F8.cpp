@@ -1,5 +1,7 @@
 //! DllBattle:0x000BD5F8 sub_DllBattle_000BD5F8
 #include "types.h"
+#include "DllBattle/sub_DllBattle_0006B618.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
 #include "Unk_main_vtable_005DF560.h"
 
@@ -9,8 +11,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" Unk_main_vtable_005DF560 * sub_DllBattle_00058C4C(...);
-extern "C" undefined4 sub_DllBattle_0006B618(...);
-extern "C" int sub_DllBattle_00071668(...);
 extern "C" uint sub_DllBattle_000777A0(...);
 extern "C" uint sub_DllBattle_000A7388(...);
 extern "C" void sub_DllBattle_000BD5F8(undefined4 param_1,Unk_DllBattle_ObjOwner *param_2,int param_3)

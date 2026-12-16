@@ -1,0 +1,9 @@
+// the one declaration of sub_main_0013E928 (g6t233 varext: 1 call sites agree on 1 arguments)
+#ifndef INCLUDE_PROTO_SUB_MAIN_0013E928_H
+#define INCLUDE_PROTO_SUB_MAIN_0013E928_H
+
+#include "types.h"
+
+extern "C" s8 sub_main_0013E928(s32 a0);
+
+#endif

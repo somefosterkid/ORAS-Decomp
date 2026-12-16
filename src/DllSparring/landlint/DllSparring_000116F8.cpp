@@ -1,5 +1,6 @@
 //! DllSparring:0x000116F8 sub_DllSparring_000116F8
 #include "types.h"
+#include "proto/sub_DllSparring_00000808.h"
 #include "DllSparring/Unk_sub_DllSparring_000116F8_Arg0_0.h"
 #include "DllSparring/Unk_sub_DllSparring_000116F8_temp_r0.h"
 #include "DllSparring/Unk_sub_DllSparring_000116F8_Arg0.h"
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllSparring_00000238(...);
-extern "C" s32 sub_DllSparring_00000808(...);
 extern "C" s32 sub_DllSparring_00000868(...);
 
 

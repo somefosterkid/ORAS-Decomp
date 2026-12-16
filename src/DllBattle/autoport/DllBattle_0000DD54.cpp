@@ -1,5 +1,8 @@
 //! DllBattle:0x0000DD54 sub_DllBattle_0000DD54
 #include "types.h"
+#include "proto/_Z15Btl_FilterEventP17Unk_DllBattle_CtxP23Unk_DllBattle_SlotTableh.h"
+#include "proto/sub_DllBattle_00078580.h"
+#include "proto/sub_DllBattle_0007B274.h"
 #include "Unk_DllBattle_vtable_000E57E0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -7,11 +10,8 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int _Z15Btl_FilterEventP17Unk_DllBattle_CtxP23Unk_DllBattle_SlotTableh(...);
-extern "C" int sub_DllBattle_00078580(...);
 extern "C" void sub_DllBattle_000786B8(...);
 extern "C" void sub_DllBattle_000788E8(...);
-extern "C" int sub_DllBattle_0007B274(...);
 extern "C" undefined4 sub_DllBattle_0000DD54(undefined4 *param_1,int *param_2,uint *param_3)
 {
   int iVar1;

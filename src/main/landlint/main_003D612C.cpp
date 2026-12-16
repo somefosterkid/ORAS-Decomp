@@ -1,5 +1,6 @@
 //! 0x003D612C sub_main_003D612C
 #include "types.h"
+#include "proto/sub_main_00113548.h"
 #include "main/Unk_sub_main_003D612C_Arg0_0.h"
 #include "main/Unk_sub_main_003D612C_Arg0.h"
 #include "main/Unk_sub_main_003D612C_Arg1.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00113548(...);
 
 extern "C" void sub_main_003D612C(Unk_sub_main_003D612C_Arg0 *arg0, Unk_sub_main_003D612C_Arg1 *arg1) {
     u8 temp_r1;

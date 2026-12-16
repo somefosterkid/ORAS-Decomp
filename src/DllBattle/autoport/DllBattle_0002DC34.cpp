@@ -1,5 +1,8 @@
 //! DllBattle:0x0002DC34 sub_DllBattle_0002DC34
 #include "types.h"
+#include "proto/sub_DllBattle_00000A90.h"
+#include "proto/sub_DllBattle_00000B28.h"
+#include "proto/sub_DllBattle_00000B30.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,9 +83,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_00000A90(...);
-extern "C" s32 sub_DllBattle_00000B28(...);
-extern "C" s32 sub_DllBattle_00000B30(...);
 extern "C" s32 sub_DllBattle_00000B38(...);
 
 

@@ -1,9 +1,9 @@
 //! 0x00469720 sub_main_00469720
 #include "types.h"
+#include "proto/sub_main_004D2720.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-extern "C" s32 sub_main_004D2720(...);
 
 extern "C" u32 sub_main_00469720(s32 arg0) {
     u32 var_r0;

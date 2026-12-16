@@ -1,14 +1,14 @@
 //! DllField:0x000D99D4 sub_DllField_000D99D4
 #include "types.h"
+#include "proto/sub_DllField_00000EC0.h"
+#include "DllField/sub_DllField_00000330.h"
+#include "DllField/sub_DllField_00000D88.h"
 #include "DllField/Unk_sub_DllField_000D99D4_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllField_00000330(...);
-extern "C" s32 sub_DllField_00000D88(...);
-extern "C" u32 sub_DllField_00000EC0(...);
 
 
 

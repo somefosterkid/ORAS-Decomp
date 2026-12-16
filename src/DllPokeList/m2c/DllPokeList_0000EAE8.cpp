@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! DllPokeList:0x0000EAE8 sub_DllPokeList_0000EAE8
 #include "types.h"
+#include "proto/sub_DllPokeList_00007DAC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -85,7 +86,6 @@ extern "C" s32 sub_DllPokeList_000001A4(...);
 extern "C" s32 sub_DllPokeList_000001C4(...);
 extern "C" s32 sub_DllPokeList_000002BC(...);
 extern "C" s32 sub_DllPokeList_000067CC(...);
-extern "C" s32 sub_DllPokeList_00007DAC(...);
 
 
 

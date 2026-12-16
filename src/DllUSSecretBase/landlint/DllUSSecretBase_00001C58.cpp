@@ -1,5 +1,6 @@
 //! DllUSSecretBase:0x00001C58 sub_DllUSSecretBase_00001C58
 #include "types.h"
+#include "proto/sub_DllUSSecretBase_0000894C.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00001C58_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -8,7 +9,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_DllUSSecretBase_000001B0(...);
 extern "C" s32 sub_DllUSSecretBase_00008900(...);
-extern "C" s32 sub_DllUSSecretBase_0000894C(...);
 
 
 

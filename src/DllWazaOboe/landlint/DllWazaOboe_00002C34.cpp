@@ -1,5 +1,8 @@
 //! DllWazaOboe:0x00002C34 sub_DllWazaOboe_00002C34
 #include "types.h"
+#include "proto/sub_DllWazaOboe_00000628.h"
+#include "proto/sub_DllWazaOboe_00000638.h"
+#include "proto/sub_DllWazaOboe_00000640.h"
 #include "DllWazaOboe/Unk_sub_DllWazaOboe_00002C34_Arg0_20_0.h"
 #include "DllWazaOboe/Unk_sub_DllWazaOboe_00002C34_Arg0_20.h"
 #include "DllWazaOboe/Unk_sub_DllWazaOboe_00002C34_Arg0.h"
@@ -8,10 +11,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllWazaOboe_00000628(...);
 extern "C" s32 sub_DllWazaOboe_00000630(...);
-extern "C" s32 sub_DllWazaOboe_00000638(...);
-extern "C" s32 sub_DllWazaOboe_00000640(...);
 extern "C" s32 sub_DllWazaOboe_00000648(...);
 extern "C" s32 sub_DllWazaOboe_00000650(...);
 

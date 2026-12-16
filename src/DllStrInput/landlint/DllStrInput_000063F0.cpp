@@ -1,5 +1,7 @@
 //! DllStrInput:0x000063F0 sub_DllStrInput_000063F0
 #include "types.h"
+#include "proto/sub_DllStrInput_000005D8.h"
+#include "proto/sub_DllStrInput_000005E0.h"
 #include "DllStrInput/Unk_sub_DllStrInput_000063F0_temp_r4.h"
 #include "DllStrInput/Unk_sub_DllStrInput_000063F0_temp_r0_2.h"
 #include "DllStrInput/Unk_sub_DllStrInput_000063F0_temp_r0.h"
@@ -9,8 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllStrInput_000005D8(...);
-extern "C" s32 sub_DllStrInput_000005E0(...);
 
 
 extern "C" void sub_DllStrInput_000063F0(Unk_sub_DllStrInput_000063F0_Arg0 *arg0) {

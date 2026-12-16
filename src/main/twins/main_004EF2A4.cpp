@@ -1,6 +1,7 @@
 //! 0x004EF2A4 sub_main_004EF2A4
 // twin of 0x004EF808 sub_main_004EF808 (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
+#include "proto/sub_main_00538044.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 _ZN24Unk_main_vtable_005D6018dlEPv(...);
-extern "C" s32 sub_main_00538044(...);
 
 
 extern "C" void sub_main_004EF2A4(s32 arg0) {

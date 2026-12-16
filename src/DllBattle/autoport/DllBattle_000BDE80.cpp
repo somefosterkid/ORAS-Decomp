@@ -1,5 +1,6 @@
 //! DllBattle:0x000BE520 sub_DllBattle_000BE520
 #include "types.h"
+#include "DllBattle/sub_DllBattle_00071668.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,7 +12,6 @@ extern "C" void sub_DllBattle_000511D8(...);
 extern "C" int sub_DllBattle_00051210(...);
 extern "C" void sub_DllBattle_0006D88C(...);
 extern "C" int sub_DllBattle_0006FCC0(...);
-extern "C" uint sub_DllBattle_00071668(...);
 extern "C" void sub_DllBattle_000BE520(undefined4 param_1,undefined4 param_2,int param_3,u8 *param_4)
 
 {

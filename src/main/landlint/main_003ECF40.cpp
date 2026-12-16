@@ -1,5 +1,6 @@
 //! 0x003ECF40 sub_main_003ECF40
 #include "types.h"
+#include "proto/sub_main_00139DA4.h"
 #include "main/Unk_sub_main_003ECF40_Arg0_23C.h"
 #include "main/Unk_sub_main_003ECF40_temp_r0_0.h"
 #include "main/Unk_sub_main_003ECF40_temp_r0.h"
@@ -12,7 +13,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 _ZdlPv(...);
-extern "C" s32 sub_main_00139DA4(...);
 extern "C" s32 sub_main_001D7C0C(...);
 extern "C" s32 sub_main_001ED894(...);
 extern "C" s32 sub_main_0042D2B4(...);

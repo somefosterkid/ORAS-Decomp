@@ -1,5 +1,7 @@
 //! DllPssIconSelect:0x00001D80 sub_DllPssIconSelect_00001D80
 #include "types.h"
+#include "proto/sub_DllPssIconSelect_000003C0.h"
+#include "proto/sub_DllPssIconSelect_000003C8.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -9,8 +11,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllPssIconSelect_000003A8(...);
 extern "C" int sub_DllPssIconSelect_000003B0(...);
 extern "C" int sub_DllPssIconSelect_000003B8(...);
-extern "C" int sub_DllPssIconSelect_000003C0(...);
-extern "C" int sub_DllPssIconSelect_000003C8(...);
 extern "C" void sub_DllPssIconSelect_00001D80(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 {
   int iVar1;

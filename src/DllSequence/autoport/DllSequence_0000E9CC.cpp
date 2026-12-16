@@ -1,5 +1,6 @@
 //! DllSequence:0x0000E9CC sub_DllSequence_0000E9CC
 #include "types.h"
+#include "proto/sub_DllSequence_00000990.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" f32 sub_DllSequence_00000980(s32, s32, s32);
-extern "C" s32 sub_DllSequence_00000990(...);
 extern "C" s32 sub_DllSequence_00000998(...);
 
 

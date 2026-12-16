@@ -1,14 +1,14 @@
 //! 0x0046E4AC sub_main_0046E4AC
 #include "types.h"
+#include "proto/sub_main_00467B5C.h"
+#include "proto/sub_main_0016A720.h"
+#include "proto/sub_main_003B5588.h"
+#include "proto/sub_main_0046713C.h"
+#include "proto/sub_main_004673C8.h"
+#include "main/sub_main_00153310.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-extern "C" s32 sub_main_00153310(...);
-extern "C" s32 sub_main_0016A720(...);
-extern "C" s32 sub_main_003B5588(...);
-extern "C" s32 sub_main_0046713C(...);
-extern "C" s32 sub_main_004673C8(...);
-extern "C" s32 sub_main_00467B5C(...);
 extern "C" s32 sub_main_004D2C68(...);
 
 

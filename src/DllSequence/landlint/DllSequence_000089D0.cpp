@@ -1,5 +1,6 @@
 //! DllSequence:0x000089D0 sub_DllSequence_000089D0
 #include "types.h"
+#include "proto/sub_DllSequence_00000578.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -9,7 +10,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllSequence_000004C0(...);
 extern "C" int sub_DllSequence_000004C8(...);
 extern "C" int sub_DllSequence_000004D0(...);
-extern "C" int sub_DllSequence_00000578(...);
 extern "C" void sub_DllSequence_000089D0(u8 *param_1)
 {
   undefined4 uVar1;

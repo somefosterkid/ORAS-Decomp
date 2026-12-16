@@ -1,14 +1,14 @@
 //! DllField:0x000B43F8 sub_DllField_000B43F8
 #include "types.h"
+#include "proto/sub_DllField_00003BA8.h"
+#include "proto/sub_DllField_00003BB0.h"
+#include "proto/sub_DllField_00003BB8.h"
 #include "DllField/Unk_sub_DllField_000B43F8_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllField_00003BA8(...);
-extern "C" s32 sub_DllField_00003BB0(...);
-extern "C" s32 sub_DllField_00003BB8(...);
 
 
 

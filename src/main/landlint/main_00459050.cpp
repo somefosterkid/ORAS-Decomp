@@ -1,5 +1,6 @@
 //! 0x00459050 sub_main_00459050
 #include "types.h"
+#include "proto/sub_main_004590CC.h"
 #include "main/Unk_sub_main_00459050_var_r4_0.h"
 #include "main/Unk_sub_main_00459050_var_r4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_main_0013FA78(...);
 extern "C" u8 **sub_main_003B59E4(...);
-extern "C" s32 sub_main_004590CC(...);
 
 
 

@@ -1,5 +1,6 @@
 //! DllSangoZukan:0x0001DCC8 sub_DllSangoZukan_0001DCC8
 #include "types.h"
+#include "DllSangoZukan/sub_DllSangoZukan_000002E0.h"
 #include "DllSangoZukan/Unk_sub_DllSangoZukan_0001DCC8_Arg0.h"
 #include "DllSangoZukan/Unk_sub_DllSangoZukan_0001DCC8_temp_r0.h"
 #include "DllSangoZukan/Unk_sub_DllSangoZukan_0001DCC8_temp_r0_2.h"
@@ -15,7 +16,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_DllSangoZukan_000002E0(...);
 
 extern "C" void sub_DllSangoZukan_0001DCC8(Unk_sub_DllSangoZukan_0001DCC8_Arg0 *arg0) {
     Unk_sub_DllSangoZukan_0001DCC8_temp_r0 *temp_r0;

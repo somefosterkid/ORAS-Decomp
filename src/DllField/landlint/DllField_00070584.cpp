@@ -1,5 +1,11 @@
 //! DllField:0x00070584 sub_DllField_00070584
 #include "types.h"
+#include "proto/sub_DllField_00003A88.h"
+#include "proto/sub_DllField_00003AF0.h"
+#include "proto/sub_DllField_00003DA0.h"
+#include "proto/sub_DllField_00003DA8.h"
+#include "proto/sub_DllField_00003DB0.h"
+#include "proto/sub_DllField_00003DB8.h"
 #include "DllField/Unk_sub_DllField_00070584_Arg0_18.h"
 #include "DllField/Unk_sub_DllField_00070584_temp_r0_0.h"
 #include "DllField/Unk_sub_DllField_00070584_temp_r0.h"
@@ -10,15 +16,9 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllField_000005C8(...);
-extern "C" s32 sub_DllField_00003A88(...);
-extern "C" s32 sub_DllField_00003AF0(...);
 extern "C" s32 sub_DllField_00003D88(...);
 extern "C" s32 sub_DllField_00003D90(...);
 extern "C" s32 sub_DllField_00003D98(...);
-extern "C" s32 sub_DllField_00003DA0(...);
-extern "C" s32 sub_DllField_00003DA8(...);
-extern "C" s32 sub_DllField_00003DB0(...);
-extern "C" s32 sub_DllField_00003DB8(...);
 extern "C" s32 sub_DllField_00070FB4(...);
 extern "C" s32 sub_DllField_00071008(...);
 

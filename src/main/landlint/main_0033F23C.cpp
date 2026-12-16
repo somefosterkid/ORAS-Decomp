@@ -1,5 +1,6 @@
 //! 0x0033F23C sub_main_0033F23C
 #include "types.h"
+#include "proto/sub_main_003562AC.h"
 #include "main/Unk_sub_main_0033F23C_temp_r0_0.h"
 #include "main/Unk_sub_main_0033F23C_temp_r0.h"
 #include "main/Unk_sub_main_0033F23C_temp_r4.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_003562AC(...);
 
 extern "C" void sub_main_0033F23C(Unk_sub_main_0033F23C_Arg0 *arg0) {
     s32 temp_r0_2;

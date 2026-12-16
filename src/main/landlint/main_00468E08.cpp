@@ -1,5 +1,8 @@
 //! 0x00468E08 sub_main_00468E08
 #include "types.h"
+#include "proto/sub_main_0012BAFC.h"
+#include "proto/sub_main_0011C844.h"
+#include "proto/sub_main_0011CA10.h"
 #include "main/Unk_sub_main_00468E08_Arg0.h"
 #include "main/Unk_sub_main_00468E08_var_r4_0.h"
 #include "main/Unk_sub_main_00468E08_var_r4.h"
@@ -8,11 +11,8 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_0011C844(...);
-extern "C" s32 sub_main_0011CA10(...);
 extern "C" u8 **sub_main_0011CA2C(...);
 extern "C" s32 sub_main_00128E4C(...);
-extern "C" s32 sub_main_0012BAFC(...);
 extern "C" s32 sub_main_0013FA78(...);
 
 

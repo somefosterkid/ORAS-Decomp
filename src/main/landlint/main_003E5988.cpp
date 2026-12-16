@@ -1,5 +1,7 @@
 //! 0x003E5988 sub_main_003E5988
 #include "types.h"
+#include "proto/sub_main_003588C4.h"
+#include "proto/sub_main_003E5AC0.h"
 #include "main/Unk_sub_main_003E5988_Arg0.h"
 #include "Unk_main_small_00353EDC.h"
 
@@ -9,9 +11,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void _ZdlPv(...);
-extern "C" int sub_main_003588C4(...);
 extern "C" undefined8 sub_main_00361A10(...);
-extern "C" void sub_main_003E5AC0(...);
 extern "C" void sub_main_003E5988(Unk_sub_main_003E5988_Arg0 *param_1)
 {
   int iVar1;

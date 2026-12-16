@@ -1,5 +1,8 @@
 //! DllShinkaDemo:0x00003654 sub_DllShinkaDemo_00003654
 #include "types.h"
+#include "proto/sub_DllShinkaDemo_00000798.h"
+#include "proto/sub_DllShinkaDemo_000007A0.h"
+#include "proto/sub_DllShinkaDemo_00001FE8.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00003654_Arg0.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00003654_temp_r5.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00003654_Arg1.h"
@@ -9,9 +12,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllShinkaDemo_00000380(...);
-extern "C" s32 sub_DllShinkaDemo_00000798(...);
-extern "C" s32 sub_DllShinkaDemo_000007A0(...);
-extern "C" s32 sub_DllShinkaDemo_00001FE8(...);
 
 
 

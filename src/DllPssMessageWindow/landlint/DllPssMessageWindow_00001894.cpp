@@ -1,5 +1,6 @@
 //! DllPssMessageWindow:0x00001894 sub_DllPssMessageWindow_00001894
 #include "types.h"
+#include "proto/sub_DllPssMessageWindow_00000390.h"
 #include "DllPssMessageWindow/Unk_sub_DllPssMessageWindow_00001894_temp_r0_2_0.h"
 #include "DllPssMessageWindow/Unk_sub_DllPssMessageWindow_00001894_temp_r0_2.h"
 #include "DllPssMessageWindow/Unk_sub_DllPssMessageWindow_00001894_temp_r4.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPssMessageWindow_00000390(...);
 
 extern "C" void sub_DllPssMessageWindow_00001894(Unk_sub_DllPssMessageWindow_00001894_Arg0 *arg0) {
     s32 temp_r0_3;

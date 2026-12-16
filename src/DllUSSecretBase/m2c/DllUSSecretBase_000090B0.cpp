@@ -1,5 +1,9 @@
 //! DllUSSecretBase:0x000090B0 sub_DllUSSecretBase_000090B0
 #include "types.h"
+#include "proto/sub_DllUSSecretBase_000003A8.h"
+#include "proto/sub_DllUSSecretBase_000003B0.h"
+#include "proto/sub_DllUSSecretBase_000003C8.h"
+#include "DllUSSecretBase/sub_DllUSSecretBase_000003A0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,12 +84,8 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllUSSecretBase_000003A0(...);
-extern "C" s32 sub_DllUSSecretBase_000003A8(...);
-extern "C" s32 sub_DllUSSecretBase_000003B0(...);
 extern "C" s32 sub_DllUSSecretBase_000003B8(...);
 extern "C" s32 sub_DllUSSecretBase_000003C0(...);
-extern "C" s32 sub_DllUSSecretBase_000003C8(...);
 
 
 

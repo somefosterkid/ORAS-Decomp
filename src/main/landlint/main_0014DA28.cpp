@@ -1,5 +1,6 @@
 //! 0x0014DA28 sub_main_0014DA28
 #include "types.h"
+#include "proto/sub_main_00168294.h"
 #include "main/Unk_sub_main_0014DA28_temp_r0_2.h"
 #include "main/Unk_sub_main_0014DA28_temp_r0.h"
 #include "main/Unk_sub_main_0014DA28_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00168294(...);
 
 extern "C" void sub_main_0014DA28(Unk_sub_main_0014DA28_Arg0 *arg0, s32 arg1) {
     Unk_sub_main_0014DA28_temp_r0 *temp_r0;

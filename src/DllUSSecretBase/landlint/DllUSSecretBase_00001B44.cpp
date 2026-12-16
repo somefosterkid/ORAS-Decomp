@@ -1,5 +1,6 @@
 //! DllUSSecretBase:0x00001B44 sub_DllUSSecretBase_00001B44
 #include "types.h"
+#include "proto/sub_DllUSSecretBase_00008A48.h"
 #include "DllUSSecretBase/SecretBaseGrid.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -8,7 +9,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllUSSecretBase_000001B0(...);
-extern "C" void sub_DllUSSecretBase_00008A48(...);
 extern "C" void sub_DllUSSecretBase_00001B44(Unk_SBGrid *param_1,uint param_2)
 {
   Unk_SBPiece *self;

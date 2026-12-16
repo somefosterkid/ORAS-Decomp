@@ -1,5 +1,6 @@
 //! 0x00402CA0 sub_main_00402CA0
 #include "types.h"
+#include "proto/sub_main_0019C360.h"
 #include "main/Unk_sub_main_00402CA0_Arg1.h"
 #include "main/Unk_sub_main_00402CA0_Ret1_C.h"
 #include "main/Unk_sub_main_00402CA0_Ret1.h"
@@ -9,7 +10,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_main_0019C360(...);
 
 extern "C" void sub_main_00402CA0(Unk_sub_main_00402CA0_Arg0 *arg0, Unk_sub_main_00402CA0_Arg1 *arg1) {
     s32 temp_r1;

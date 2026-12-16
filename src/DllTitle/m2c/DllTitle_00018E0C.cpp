@@ -1,9 +1,9 @@
 //! DllTitle:0x00018E0C sub_DllTitle_00018E0C
 #include "types.h"
+#include "proto/sub_DllTitle_00010BE4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-extern "C" s32 sub_DllTitle_00010BE4(...);
 
 extern s32 sub_DllTitle_00018BBC;
 extern s32 sub_DllTitle_00018CC8;

@@ -1,5 +1,6 @@
 //! DllStatus:0x00009E10 sub_DllStatus_00009E10
 #include "types.h"
+#include "proto/sub_DllStatus_000001C0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,7 +81,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllStatus_000001C0(...);
 extern "C" s32 sub_DllStatus_00000348(...);
 
 

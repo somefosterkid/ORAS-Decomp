@@ -1,5 +1,6 @@
 //! 0x003B7284 sub_main_003B7284
 #include "types.h"
+#include "proto/sub_main_0012BAFC.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_main_00128E4C(...);
 extern "C" s32 sub_main_00128E98(...);
-extern "C" s32 sub_main_0012BAFC(...);
 extern "C" s32 sub_main_0036F060(...);
 
 

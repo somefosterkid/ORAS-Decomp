@@ -1,5 +1,7 @@
 //! 0x0038D02C sub_main_0038D02C
 #include "types.h"
+#include "proto/_ZN10Unk_KeyMap6InsertEji.h"
+#include "proto/_ZN10Unk_KeyMap8SetValueEji.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -80,8 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 _ZN10Unk_KeyMap6InsertEji(...);
-extern "C" s32 _ZN10Unk_KeyMap8SetValueEji(...);
 
 
 extern "C" void sub_main_0038D02C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {

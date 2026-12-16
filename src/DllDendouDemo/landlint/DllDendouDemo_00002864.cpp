@@ -1,5 +1,14 @@
 //! DllDendouDemo:0x00002864 sub_DllDendouDemo_00002864
 #include "types.h"
+#include "proto/sub_DllDendouDemo_00000288.h"
+#include "proto/sub_DllDendouDemo_00000530.h"
+#include "proto/sub_DllDendouDemo_00000538.h"
+#include "proto/sub_DllDendouDemo_00000548.h"
+#include "proto/sub_DllDendouDemo_00000550.h"
+#include "proto/sub_DllDendouDemo_00000558.h"
+#include "proto/sub_DllDendouDemo_00000568.h"
+#include "proto/sub_DllDendouDemo_00000518.h"
+#include "proto/sub_DllDendouDemo_00000520.h"
 #include "DllDendouDemo/Unk_sub_DllDendouDemo_00002864_Arg1.h"
 #include "DllDendouDemo/Unk_sub_DllDendouDemo_00002864_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -7,18 +16,9 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllDendouDemo_00000288(...);
-extern "C" s32 sub_DllDendouDemo_00000518(...);
-extern "C" s32 sub_DllDendouDemo_00000520(...);
 extern "C" s32 sub_DllDendouDemo_00000528(...);
-extern "C" s32 sub_DllDendouDemo_00000530(...);
-extern "C" s32 sub_DllDendouDemo_00000538(...);
 extern "C" s32 sub_DllDendouDemo_00000540(...);
-extern "C" s32 sub_DllDendouDemo_00000548(...);
-extern "C" s32 sub_DllDendouDemo_00000550(...);
-extern "C" s32 sub_DllDendouDemo_00000558(...);
 extern "C" s32 sub_DllDendouDemo_00000560(...);
-extern "C" s32 sub_DllDendouDemo_00000568(...);
 
 
 

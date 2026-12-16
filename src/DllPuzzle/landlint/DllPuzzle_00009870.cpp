@@ -1,5 +1,6 @@
 //! DllPuzzle:0x00009870 sub_DllPuzzle_00009870
 #include "types.h"
+#include "proto/sub_DllPuzzle_00000998.h"
 #include "DllPuzzle/Unk_sub_DllPuzzle_00009870_temp_r0_4_0.h"
 #include "DllPuzzle/Unk_sub_DllPuzzle_00009870_temp_r0_4.h"
 #include "DllPuzzle/Unk_sub_DllPuzzle_00009870_temp_r0_3_0.h"
@@ -16,7 +17,6 @@ typedef unsigned long long u64;
 
 extern "C" s32 _ZdlPv(...);
 extern "C" s32 sub_DllPuzzle_000002C8(...);
-extern "C" s32 sub_DllPuzzle_00000998(...);
 extern "C" s32 sub_DllPuzzle_000009A0(...);
 extern "C" s32 sub_DllPuzzle_000009A8(...);
 extern "C" s32 sub_DllPuzzle_000009B0(...);

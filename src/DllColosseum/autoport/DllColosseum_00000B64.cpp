@@ -1,5 +1,7 @@
 //! DllColosseum:0x00000B6C sub_DllColosseum_00000B6C
 #include "types.h"
+#include "proto/sub_DllColosseum_000001D0.h"
+#include "DllColosseum/sub_DllColosseum_000001C8.h"
 #include "DllColosseum/Unk_DllColosseum_vtable_00006998.h"
 #include "DllColosseum/Unk_DllColosseum_vtable_000069C4.h"
 
@@ -9,8 +11,6 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_DllColosseum_000001C8(...);
-extern "C" int sub_DllColosseum_000001D0(...);
 extern "C" undefined4 sub_DllColosseum_00000B6C(Unk_DllColosseum_vtable_00006998 *param_1,undefined4 param_2)
 {
   int iVar1;

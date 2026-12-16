@@ -1,14 +1,14 @@
 //! DllSkyTrip:0x00004218 sub_DllSkyTrip_00004218
 #include "types.h"
+#include "DllSkyTrip/sub_DllSkyTrip_00000340.h"
+#include "DllSkyTrip/sub_DllSkyTrip_00000348.h"
+#include "DllSkyTrip/sub_DllSkyTrip_00000350.h"
 #include "DllSkyTrip/Unk_sub_DllSkyTrip_00004218_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllSkyTrip_00000340(...);
-extern "C" s32 sub_DllSkyTrip_00000348(...);
-extern "C" s32 sub_DllSkyTrip_00000350(...);
 
 
 

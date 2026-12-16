@@ -1,5 +1,6 @@
 //! DllTitle:0x00018C7C sub_DllTitle_00018C7C
 #include "types.h"
+#include "proto/sub_DllTitle_00010D40.h"
 #include "DllTitle/Unk_sub_DllTitle_00018C7C_temp_r0_2_0.h"
 #include "DllTitle/Unk_sub_DllTitle_00018C7C_temp_r0_2.h"
 #include "DllTitle/Unk_sub_DllTitle_00018C7C_temp_r0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" u8 *sub_DllTitle_00010D40(...);
 
 extern "C" void sub_DllTitle_00018C7C(void) {
     Unk_sub_DllTitle_00018C7C_temp_r0_2 *temp_r0_2;

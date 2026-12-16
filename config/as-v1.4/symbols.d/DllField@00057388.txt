@@ -1,3 +1,6 @@
 # DllField@00057388: names for match.py (tools/g6/symbols.py add)
-_Z19f_DllField_00071164Pvi = DllField:0x0007120C
+_Z19f_DllField_00066798PvP21Unk_DrawWork_000DF7ECPKvj = DllField:0x00066798
+_Z19f_DllField_00066F80PvP21Unk_DrawWork_000DF7EC = DllField:0x00066F80
+_Z19f_DllField_00067AA4PvjS_jP13Unk_DrawOwnerS_j = DllField:0x00067AA4
 _Z17f_DllField_000708C4PvS_ = DllField:0x000708C4
+_Z19f_DllField_00071164Pvi = DllField:0x0007120C

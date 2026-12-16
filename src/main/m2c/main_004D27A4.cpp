@@ -1,11 +1,11 @@
 //! 0x004D29A8 sub_main_004D29A8
 #include "types.h"
+#include "proto/sub_main_003B3F74.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 #include "LockedBlockReader.h"
 #include "Unk_main_vtable_005DE89C.h"
-extern "C" s32 sub_main_003B3F74(...);
 extern "C" u32 sub_main_004D2AB4(Unk_ReaderHolder *, u32);
 
 extern "C" void sub_main_004D29A8(Unk_main_vtable_005DE89C *self, s32 arg1, s32 arg2, Unk_main_vtable_005DE89C *arg3) {

@@ -1,5 +1,7 @@
 //! DllField:0x00061DF0 sub_DllField_00061DF0
 #include "types.h"
+#include "DllField/sub_DllField_00000330.h"
+#include "DllField/sub_DllField_00001048.h"
 #include "DllField/Unk_sub_DllField_00061DF0_Arg1.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -8,8 +10,6 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_DllField_00000278(...);
-extern "C" int sub_DllField_00000330(...);
-extern "C" int sub_DllField_00001048(...);
 extern "C" int sub_DllField_00003400(...);
 extern "C" int sub_DllField_00003408(...);
 extern "C" int sub_DllField_00003508(...);

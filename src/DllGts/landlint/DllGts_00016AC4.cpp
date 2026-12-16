@@ -1,5 +1,6 @@
 //! DllGts:0x00016AC4 sub_DllGts_00016AC4
 #include "types.h"
+#include "proto/sub_DllGts_000009C4.h"
 #include "DllGts/Unk_sub_DllGts_00016AC4_temp_r4_9C.h"
 #include "DllGts/Unk_sub_DllGts_00016AC4_temp_r4.h"
 #include "DllGts/Unk_sub_DllGts_00016AC4_Arg0.h"
@@ -9,7 +10,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllGts_0000038C(...);
-extern "C" s32 sub_DllGts_000009C4(...);
 
 
 extern "C" s32 sub_DllGts_00016AC4(Unk_sub_DllGts_00016AC4_Arg0 *arg0) {

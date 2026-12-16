@@ -1,5 +1,6 @@
 //! DllPssCharaMenu:0x00001308 sub_DllPssCharaMenu_00001308
 #include "types.h"
+#include "proto/sub_DllPssCharaMenu_000002D0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllPssCharaMenu_000001D0(...);
 extern "C" s32 sub_DllPssCharaMenu_00000248(...);
 extern "C" s32 sub_DllPssCharaMenu_00000250(...);
-extern "C" s32 sub_DllPssCharaMenu_000002D0(...);
 extern "C" s32 sub_DllPssCharaMenu_000002D8(...);
 extern "C" s32 sub_DllPssCharaMenu_000022CC(...);
 extern "C" s32 sub_DllPssCharaMenu_00002350(...);

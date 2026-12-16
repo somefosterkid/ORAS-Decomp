@@ -1,5 +1,6 @@
 //! DllBox:0x0000F0F8 sub_DllBox_0000F0F8
 #include "types.h"
+#include "proto/sub_DllBox_00000328.h"
 #include "DllBox/Unk_sub_DllBox_0000F0F8_temp_r4_0.h"
 #include "DllBox/Unk_sub_DllBox_0000F0F8_temp_r4.h"
 #include "DllBox/Unk_sub_DllBox_0000F0F8_Arg0.h"
@@ -8,7 +9,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBox_00000328(...);
 extern "C" s32 sub_DllBox_00017DF4(...);
 
 

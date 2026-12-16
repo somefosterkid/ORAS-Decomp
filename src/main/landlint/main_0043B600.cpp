@@ -1,5 +1,6 @@
 //! 0x0043B600 sub_main_0043B600
 #include "types.h"
+#include "proto/sub_main_001FD0E4.h"
 #include "main/Unk_sub_main_0043B600_temp_r0_0.h"
 #include "main/Unk_sub_main_0043B600_temp_r0.h"
 #include "main/Unk_sub_main_0043B600_temp_r0_2_0.h"
@@ -10,7 +11,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_001FD0E4(...);
 
 extern "C" void sub_main_0043B600(Unk_sub_main_0043B600_Arg0 *arg0) {
     Unk_sub_main_0043B600_temp_r0 *temp_r0;

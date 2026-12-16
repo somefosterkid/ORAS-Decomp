@@ -1,5 +1,6 @@
 //! DllSangoZukan:0x00011F0C sub_DllSangoZukan_00011F0C
 #include "types.h"
+#include "proto/sub_DllSangoZukan_000009F8.h"
 #include "DllSangoZukan/Unk_sub_DllSangoZukan_00011F0C_Arg0_18.h"
 #include "DllSangoZukan/Unk_sub_DllSangoZukan_00011F0C_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -8,7 +9,6 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllSangoZukan_000009F0(...);
-extern "C" s32 sub_DllSangoZukan_000009F8(...);
 extern "C" s32 sub_DllSangoZukan_00016268(...);
 
 
