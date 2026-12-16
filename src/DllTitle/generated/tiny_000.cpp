@@ -126,7 +126,7 @@ void f_DllTitle_00012484(Unk_f_DllTitle_00012484_Arg0 *a0)
 //! DllTitle:0x000124D8 f_DllTitle_000124D8
 void f_DllTitle_000124D8(Unk_f_DllTitle_000124D8_Arg0 *a0)
 {
-    f_DllTitle_000124E0(a0->m_4);
+    f_DllTitle_000124E0(a0->field_4);
 }
 
 //! DllTitle:0x0001363C f_DllTitle_0001363C
@@ -150,25 +150,25 @@ void f_DllTitle_00015AE8(Unk_f_DllTitle_00015AE8_Arg0 *a0)
 //! DllTitle:0x00015B40 f_DllTitle_00015B40
 void f_DllTitle_00015B40(Unk_f_DllTitle_00015B40_Arg0 *a0)
 {
-    f_DllTitle_00000460(a0->m_4);
+    f_DllTitle_00000460(a0->field_4);
 }
 
 //! DllTitle:0x00015B48 f_DllTitle_00015B48
 void f_DllTitle_00015B48(Unk_f_DllTitle_00015B48_Arg0 *a0)
 {
-    f_DllTitle_00000468(a0->m_4);
+    f_DllTitle_00000468(a0->field_4);
 }
 
 //! DllTitle:0x00015B50 f_DllTitle_00015B50
 void f_DllTitle_00015B50(Unk_f_DllTitle_00015B50_Arg0 *a0)
 {
-    f_DllTitle_00000470(a0->m_4);
+    f_DllTitle_00000470(a0->field_4);
 }
 
 //! DllTitle:0x00015B58 f_DllTitle_00015B58
 void f_DllTitle_00015B58(Unk_f_DllTitle_00015B58_Arg0 *a0)
 {
-    f_DllTitle_00000478(a0->m_4);
+    f_DllTitle_00000478(a0->field_4);
 }
 
 //! DllTitle:0x00015B68 f_DllTitle_00015B68
@@ -180,19 +180,19 @@ void f_DllTitle_00015B68(u8 *a0)
 //! DllTitle:0x00015B70 f_DllTitle_00015B70
 void f_DllTitle_00015B70(Unk_f_DllTitle_00015B70_Arg0 *a0)
 {
-    f_DllTitle_00000488(a0->m_4);
+    f_DllTitle_00000488(a0->field_4);
 }
 
 //! DllTitle:0x00015B78 f_DllTitle_00015B78
 void f_DllTitle_00015B78(Unk_f_DllTitle_00015B78_Arg0 *a0)
 {
-    f_DllTitle_00000490(a0->m_4);
+    f_DllTitle_00000490(a0->field_4);
 }
 
 //! DllTitle:0x00015B80 f_DllTitle_00015B80
 void f_DllTitle_00015B80(Unk_f_DllTitle_00015B80_Arg0 *a0)
 {
-    f_DllTitle_00000498(a0->m_4);
+    f_DllTitle_00000498(a0->field_4);
 }
 
 //! DllTitle:0x00015C20 f_DllTitle_00015C20

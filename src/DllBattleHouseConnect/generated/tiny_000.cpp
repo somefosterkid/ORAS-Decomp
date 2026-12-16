@@ -20,7 +20,7 @@ void f_DllBattleHouseConnect_00000300()
 //! DllBattleHouseConnect:0x00000710 f_DllBattleHouseConnect_00000710
 void f_DllBattleHouseConnect_00000710(Unk_f_DllBattleHouseConnect_00000710_Arg0 *a0)
 {
-    a0->m_55 = (u8)0xF;
+    a0->m_value55 = (u8)0xF;
 }
 
 //! DllBattleHouseConnect:0x00000820 f_DllBattleHouseConnect_00000820
@@ -47,7 +47,7 @@ void f_DllBattleHouseConnect_00000A70()
 //! DllBattleHouseConnect:0x00000AE4 f_DllBattleHouseConnect_00000AE4
 void f_DllBattleHouseConnect_00000AE4(Unk_f_DllBattleHouseConnect_00000AE4_Arg0 *a0)
 {
-    a0->m_b9 = (u8)1;
+    a0->m_valueB9 = (u8)1;
 }
 
 //! DllBattleHouseConnect:0x00000AF0 f_DllBattleHouseConnect_00000AF0
