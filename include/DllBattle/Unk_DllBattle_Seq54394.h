@@ -58,19 +58,23 @@ struct Unk_DllBattle_Seq54394 {
     s8 m_d5;
     u8 m_d6;
     u8 m_d7;
-    u8 pad_d8;
+    u8 m_d8;
     u8 m_d9;
     u8 pad_da[2];
     s8 m_dc;
     u8 pad_dd;
     u8 m_de;
     u8 pad_df[5];
-    s32 m_e4;
+    union {
+        s32 m_e4;
+        u8 m_e4_bytes[4];   // byte 1 (0xe5) is written on its own
+    };
     u8 pad_e8[4];
     s32 m_ec;
     u8 pad_f0[4];
     s32 m_f4;
-    u8 pad_f8[8];
+    u8 pad_f8[4];
+    s32 m_fc;
     s32 m_100;
 };
 
