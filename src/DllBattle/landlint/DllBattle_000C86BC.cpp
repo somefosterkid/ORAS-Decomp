@@ -15,7 +15,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 
 
-extern "C" void sub_DllBattle_000C86BC(u32 param_1, u32 param_2, u32 param_3)
+extern "C" void sub_DllBattle_000C86BC(u32 param_1, void *param_2, u32 param_3)
 {
   bool bVar1;
   u32 uVar2;

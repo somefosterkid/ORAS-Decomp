@@ -6,8 +6,8 @@
 
 struct Unk_sub_main_002FD140_Arg0 {
     u8 pad_0[4];
-    s32 m_4;
-    u32 m_8;
+    u8 *m_4;
+    u8 *m_8;
     u8 m_c;
 };
 

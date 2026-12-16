@@ -20,7 +20,7 @@ extern "C" u8 *sub_DllBattle_0006FCC0(...);
 
 
 
-extern "C" void sub_DllBattle_000C58DC(s32 arg0, s32 arg1) {
+extern "C" void sub_DllBattle_000C58DC(s32 arg0, void *arg1) {
     u8 temp_r0;
     Unk_sub_DllBattle_000C58DC_temp_r0_2 *temp_r0_2;
 
