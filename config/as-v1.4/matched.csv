@@ -16745,6 +16745,7 @@ DllLiveCup:0x00004060,f_DllLiveCup_00004060,src/DllLiveCup/generated/tiny_000.cp
 DllLiveCup:0x00004094,f_DllLiveCup_00004094,src/DllLiveCup/generated/tiny_000.cpp,1665ddc526e7b57a
 DllLiveCup:0x000042E0,f_DllLiveCup_000042E0,src/DllLiveCup/generated/tiny_000.cpp,effc9b65e435deda
 DllLiveCup:0x0000434C,f_DllLiveCup_0000434C,src/DllLiveCup/generated/tiny_000.cpp,a3f2ebfb41b2c5a5
+DllLiveCup:0x00005478,sub_DllLiveCup_00005478,src/DllLiveCup/autoport/DllLiveCup_00005478.cpp,e820beb5eef6bbe4
 DllLiveCup:0x00005548,sub_DllLiveCup_00005548,src/DllLiveCup/landlint/DllLiveCup_00005548.cpp,4115b49bb0e4890b
 DllLiveCup:0x00005654,sub_DllLiveCup_00005654,src/DllLiveCup/landlint/DllLiveCup_00005654.cpp,1094a4d03541f189
 DllLiveCup:0x00005874,sub_DllLiveCup_00005874,src/DllLiveCup/landlint/DllLiveCup_00005874.cpp,e17189c888cfcf59
