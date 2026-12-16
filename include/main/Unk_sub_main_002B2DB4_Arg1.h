@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_002B2DB4_Arg1 {
     u8 pad_0[96];
-    s32 m_60;
+    void *m_60;
     u8 pad_64[1];
     u8 m_65;
 };
