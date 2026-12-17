@@ -629,3 +629,8 @@ code.bin 00505A58  # in 005059C0
 code.bin 00505A58  # in 005059E0
 code.bin 00520000  # in 0051FE08
 code.bin 00520018  # in 0051FE08
+code.bin 00367DA4  # string tail word 'cro\0' of the function before (g6t571)
+code.bin 00368BF4  # string tail word 'cro\0' of the function before (g6t571)
+code.bin 0036A620  # string tail word 'cro\0' of the function before (g6t571)
+code.bin 0036A964  # string tail word 'cro\0' of the function before (g6t571)
+code.bin 0036A64C  # starts one word early: its first word is the pop of the function before (g6t571)
