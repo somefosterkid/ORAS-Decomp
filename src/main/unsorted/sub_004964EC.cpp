@@ -31,13 +31,14 @@ s32 Unk_main_vtable_005E1940::sub_004964EC(s32 id, s32 nth) {
         sub_00126174(0, 0, 0);
         p = 0;
     }
-    p += 4;
+    const s8* q = p + 4;
+    s32 ret = -1;
     s16 count = 0;
     for (s16 i = 0; i < 7; i++) {
-        if (p[i] == id) {
-            if (count == nth) return i;
+        if (q[i] == id) {
+            if (count == nth) { ret = i; break; }
             count++;
         }
     }
-    return -1;
+    return ret;
 }
