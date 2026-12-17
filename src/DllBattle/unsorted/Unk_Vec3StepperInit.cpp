@@ -2,8 +2,8 @@
 #include "Unk_Vec3Stepper.h"
 
 // g6t557: built with fpreg (27 w; only this/from colouring left: r5/r4 in the game, r4/r5 here)
-//! DllBattle:0x000D764C _ZN15Unk_Vec3Stepper4InitEPK9Unk_Vec3iS2_iP19Unk_Vec3StepperHeap
-void Unk_Vec3Stepper::Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_Vec3StepperHeap* heap) {
+//! DllBattle:0x000D764C _ZN15Unk_Vec3Stepper4InitEPK9Unk_Vec3iS2_iP13Unk_main_Heap
+void Unk_Vec3Stepper::Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_main_Heap* heap) {
     if (m_trackX) {
         delete m_trackX;
         m_trackX = 0;

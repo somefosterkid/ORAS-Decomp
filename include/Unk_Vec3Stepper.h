@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include <stddef.h>
+#include "HeapNew.h"
 
 // The classes, virtual slots and field names are guesses; only the offsets and vtable slots are the game's.
 // g6t557: a float in a struct: Init compares the value with vcmp.f32, but every copy is a struct copy through core
@@ -51,8 +52,6 @@ struct Unk_Vec3LinearTrack : Unk_Vec3LinearTrackBase {
     virtual const Unk_StepValue* Step();
 };
 
-struct Unk_Vec3StepperHeap;
-void* operator new(size_t size, Unk_Vec3StepperHeap* heap);
 
 struct Unk_Vec3Stepper {
     virtual ~Unk_Vec3Stepper();
@@ -61,7 +60,7 @@ struct Unk_Vec3Stepper {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_Vec3StepperHeap* heap);
+    virtual void Init(const Unk_Vec3i* from, const Unk_Vec3i* to, s32 duration, Unk_main_Heap* heap);
     Unk_Vec3i m_origin;      // +0x04
     Unk_Vec3i m_target;      // +0x10
     Unk_Vec3i m_current;     // +0x1C
