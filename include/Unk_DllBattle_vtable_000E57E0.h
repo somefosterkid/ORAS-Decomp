@@ -512,6 +512,9 @@ int f_DllBattle_00039F08(Unk_DllBattle_vtable_000E57E0 *self);
 int f_DllBattle_000AC00C(Unk_DllBattle_Sub190 *o, u32 v);
 void f_DllBattle_0004E1BC(u8 *s);
 
+class Unk_DllBattle_this_00037334;
+class Unk_main_vtable_005DD6AC;
+
 class Unk_DllBattle_vtable_000E57E0 {
 public:
     Unk_DllBattle_vtable_000E57E0();  // a constructor, DllBattle:0004BC60: it reads nothing but this (ctors.csv)
@@ -687,7 +690,13 @@ public:
     Unk_DllBattle_Obj *field_AC;  // slots called through it: 0x4 | +0xac, a guess: a pointer, from 2 functions
     u8 unk_B0[0x1c];  // +0xb0: nothing seen to use it
     u32 field_CC;  // +0xcc, a guess: from 1 function
-    u8 unk_D0[0x1c];  // +0xd0: nothing seen to use it
+    Unk_main_vtable_005DD6AC *m_d0;  // fieldinfer: +0xd0, 2 fn (asm)
+    u32 m_d4;  // fieldinfer: +0xd4, 2 fn (asm)
+    u32 m_d8;  // fieldinfer: +0xd8, 1 fn (asm)
+    u32 m_dc;  // fieldinfer: +0xdc, 1 fn (asm)
+    u32 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
+    u32 m_e4;  // fieldinfer: +0xe4, 1 fn (asm)
+    u32 m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
     u8 field_EC;  // +0xec, a guess: from 2 functions
     u8 m_ed;  // +0xed: width from 1 function(s)
     u8 unk_EE[0x2];
@@ -700,24 +709,35 @@ public:
     void* m_108;  // +0x108: width from 1 function(s)
     Unk_DllBattle_Gfx *field_10C;  // slots called through it: 0x8 | +0x10c, a guess: a pointer, from 2 functions
     void* m_110;  // +0x110: width from 1 function(s)
-    u8 unk_114[0x14];
+    void *m_114;  // fieldinfer: +0x114, 1 fn (asm)
+    u32 m_118;  // fieldinfer: +0x118, 1 fn (asm)
+    u32 m_11c;  // fieldinfer: +0x11c, 2 fn (asm)
+    u32 m_120;  // fieldinfer: +0x120, 1 fn (asm)
+    u32 m_124;  // fieldinfer: +0x124, 2 fn (asm)
     Unk_DllBattle_Obj *field_128;  // slots called through it: 0x4 | +0x128, a guess: a pointer, from 3 functions
     u8 m_12c;  // +0x12c: width from 1 function(s)
     u8 unk_12D[0x3];
     u32 field_130;  // +0x130, a guess: from 1 function
-    u8 unk_134[0x20];  // +0x134: nothing seen to use it
+    u8 unk_134[0x4];
+    u32 m_138;  // fieldinfer: +0x138, 1 fn (asm)
+    u32 m_13c;  // fieldinfer: +0x13c, 1 fn (asm)
+    u32 m_140;  // fieldinfer: +0x140, 1 fn (asm)
+    u32 m_144;  // fieldinfer: +0x144, 1 fn (asm)
+    u32 m_148;  // fieldinfer: +0x148, 1 fn (asm)
+    u32 m_14c;  // fieldinfer: +0x14c, 1 fn (asm)
+    u32 m_150;  // fieldinfer: +0x150, 1 fn (asm)
     Unk_DllBattle_Gfx *field_154;  // slots called through it: 0x4,0xc,0x60,0xc4,0xc8; base of a stride-4 array | +0x154, a guess: a pointer, from 2 functions
     Unk_DllBattle_Gfx *field_158;  // slots called through it: 0xc,0x60 | +0x158, a guess: a pointer, from 2 functions
-    u32 m_15c;  // +0x15c: width from 1 function(s)
-    u32 m_160;  // +0x160: width from 1 function(s)
-    u32 m_164;  // +0x164: width from 1 function(s)
-    u32 m_168;  // +0x168: width from 1 function(s)
+    void *m_15c;  // +0x15c: width from 1 function(s)  // fieldinfer: was u32, 5 fn (asm)
+    void *m_160;  // +0x160: width from 1 function(s)  // fieldinfer: was u32, 5 fn (asm)
+    void *m_164;  // +0x164: width from 1 function(s)  // fieldinfer: was u32, 5 fn (asm)
+    void *m_168;  // +0x168: width from 1 function(s)  // fieldinfer: was u32, 5 fn (asm)
     Unk_DllBattle_Obj *field_16C;  // slots called through it: 0x4 | +0x16c, a guess: a pointer, from 2 functions
     Unk_DllBattle_Obj *field_170;  // slots called through it: 0x4 | +0x170, a guess: a pointer, from 2 functions
-    u32 m_174;  // +0x174: width from 1 function(s)
-    u32 m_178;  // +0x178: width from 1 function(s)
-    u32 m_17c;  // +0x17c: width from 1 function(s)
-    u32 m_180;  // +0x180: width from 1 function(s)
+    void *m_174;  // +0x174: width from 1 function(s)  // fieldinfer: was u32, 2 fn (asm)
+    void *m_178;  // +0x178: width from 1 function(s)  // fieldinfer: was u32, 2 fn (asm)
+    void *m_17c;  // +0x17c: width from 1 function(s)  // fieldinfer: was u32, 2 fn (asm)
+    void *m_180;  // +0x180: width from 1 function(s)  // fieldinfer: was u32, 2 fn (asm)
     Unk_DllBattle_Obj *field_184;  // slots called through it: 0x4 | +0x184, a guess: a pointer, from 2 functions
     Unk_DllBattle_Gfx *field_188;  // slots called through it: 0x4,0xc4 | +0x188, a guess: a pointer, from 3 functions
     Unk_DllBattle_Gfx *field_18C;  // slots called through it: 0x4,0xc4 | +0x18c, a guess: a pointer, from 3 functions
@@ -762,15 +782,21 @@ public:
     f32 field_238;  // +0x238, a guess: from 1 function
     f32 field_23C;  // +0x23c, a guess: from 1 function
     f32 field_240;  // +0x240, a guess: from 1 function
-    u8 unk_244[0x10];  // +0x244: nothing seen to use it
+    u8 unk_244[0xc];
+    u8 m_250;  // fieldinfer: +0x250, 1 fn (asm)
+    u8 unk_251[0x3];
     Unk_DllBattle_Obj *field_254;  // slots called through it: 0x4 | +0x254, a guess: a pointer, from 2 functions
-    u8 unk_258[0x9];
+    void *m_258;  // fieldinfer: +0x258, 1 fn (asm)
+    void *m_25c;  // fieldinfer: +0x25c, 1 fn (asm)
+    u8 unk_260[0x1];
     u8 m_261;  // +0x261
     u8 m_262;  // +0x262
     u8 m_263;  // +0x263: width from 1 function(s)
     u8 m_264;  // +0x264: width from 1 function(s)
     u8 m_265;  // +0x265: width from 1 function(s)
-    u8 unk_266[0x52];
+    u8 unk_266[0x4a];
+    Unk_DllBattle_this_00037334 *m_2b0;  // fieldinfer: +0x2b0, 3 fn (asm)
+    u8 unk_2B4[0x4];
     u32 m_2b8;  // +0x2b8: width from 1 function(s)
     u8 unk_2BC[0xc];
     u32 field_2C8;  // +0x2c8, a guess: from 4 functions
@@ -788,7 +814,8 @@ public:
     u32 m_434;  // +0x434: width from 1 function(s)
     u32 m_438;  // +0x438: width from 1 function(s)
     u32 m_43c;  // +0x43c: width from 1 function(s)
-    u8 unk_440[0x4];
+    u8 m_440;  // fieldinfer: +0x440, 1 fn (asm)
+    u8 unk_441[0x3];
     Unk_DllBattle_Obj *field_444;  // slots called through it: 0x4 | +0x444, a guess: a pointer, from 4 functions
     u8 unk_448[0x4];
     u32 m_44c;  // +0x44c: width from 1 function(s)
@@ -829,16 +856,19 @@ public:
     u8 m_6a9;  // +0x6a9
     u8 unk_6AA[0xa];
     u8 m_6b4;  // +0x6b4: width from 1 function(s)
-    u8 unk_6B5[0x3];
-    u32 m_6b8;  // +0x6b8
+    u8 unk_6B5[0x1];
+    u16 m_6b6;  // fieldinfer: +0x6b6, 1 fn (asm)
+    void *m_6b8;  // +0x6b8  // fieldinfer: was u32, 5 fn (asm)
     u32 m_6bc;  // +0x6bc
     u32 m_6c0;  // +0x6c0
     u32 m_6c4;  // +0x6c4
-    u8 unk_6C8[0x4];
+    u32 m_6c8;  // fieldinfer: +0x6c8, 2 fn (asm)
     u8 field_6CC;  // +0x6cc, a guess: from 1 function
     u8 field_6CD;  // +0x6cd, a guess: from 2 functions
     u8 field_6CE[6];  // +0x6ce
-    u8 unk_6D4[0xc];
+    u32 m_6d4;  // fieldinfer: +0x6d4, 2 fn (asm)
+    u32 m_6d8;  // fieldinfer: +0x6d8, 1 fn (asm)
+    u8 unk_6DC[0x4];
     u8 m_6e0;  // +0x6e0: width from 1 function(s)
     u8 unk_6E1[0x3];
     u32 m_6e4;  // +0x6e4
@@ -869,7 +899,9 @@ public:
     void* m_768;  // +0x768
     u8 unk_76C[0x4];
     u32 m_770;  // +0x770
-    u8 unk_774[0xc4];
+    u8 unk_774[0x18];
+    u32 m_78c;  // fieldinfer: +0x78c, 1 fn (asm)
+    u8 unk_790[0xa8];
     u8 m_838;  // +0x838
     u8 m_839;  // +0x839: width from 1 function(s)
     u8 field_83A;  // +0x83a, a guess: from 1 function
@@ -878,7 +910,8 @@ public:
     u8 unk_848[0x4];  // +0x848: nothing seen to use it
     u32 field_84C;  // +0x84c, a guess: from 1 function
     u32 field_850;  // +0x850, a guess: from 1 function
-    u8 unk_854[0x8];
+    u8 unk_854[0x4];
+    u32 m_858;  // fieldinfer: +0x858, 1 fn (asm)
     u8 m_85c;  // +0x85c: width from 1 function(s)
     u8 unk_85D[0x3];
     u32 m_860;  // +0x860: width from 1 function(s)
@@ -898,13 +931,16 @@ public:
     u8 unk_88C[0xbc];
     u8 m_948;  // +0x948: width from 1 function(s)
     u8 field_949;  // +0x949, a guess: from 3 functions
-    u8 unk_94A[0xb2];  // +0x94a: nothing seen to use it
+    u8 unk_94A[0x42];
+    u32 m_98c;  // fieldinfer: +0x98c, 1 fn (asm)
+    u8 unk_990[0x6c];
     Unk_DllBattle_Obj *field_9FC;  // slots called through it: 0x4 | +0x9fc, a guess: a pointer, from 4 functions
     u32 field_A00;  // +0xa00, a guess: from 3 functions
     u32 field_A04;  // +0xa04, a guess: from 3 functions
     u32 field_A08;  // +0xa08, a guess: from 1 function
     u32 field_A0C;  // +0xa0c, a guess: from 1 function
-    u8 unk_A10[0x294];  // +0xa10: nothing seen to use it
+    u32 m_a10;  // fieldinfer: +0xa10, 1 fn (asm)
+    u8 unk_A14[0x290];
     void *field_CA4;  // +0xca4, a guess: a pointer, from 4 functions
 };
 

@@ -56,6 +56,8 @@ struct Unk_DllSparring_vtable_00019188_Target {
     void *m_1d0;
 };
 
+class Unk_DllSparring_this_0000A460;
+
 class Unk_DllSparring_vtable_00019188 {
 public:
     Unk_DllSparring_vtable_00019188();  // constructor, DllSparring:00000EFC
@@ -86,21 +88,35 @@ public:
     u8 m_1c;  // +0x1c, 4 fn
     u8 m_1d;  // +0x1d, 1 fn
     u8 m_1e;  // +0x1e, 1 fn
-    u8 unk_1F[0x19];
+    u8 unk_1F[0x1];
+    u32 m_20;  // fieldinfer: +0x20, 2 fn (asm)
+    u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
+    u32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
+    u32 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
+    u32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    u32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
     f32 m_38;  // +0x38, 1 fn
     u8 unk_3C[0x10];
     f32 m_4c;  // typeinfer: +0x4c, 1 fn
     u32 m_50;  // typeinfer: +0x50, 1 fn
-    u8 unk_54[0x90];
+    u8 unk_54[0x78];
+    f32 m_cc;  // fieldinfer: +0xcc, 1 fn (asm)
+    f32 m_d0;  // fieldinfer: +0xd0, 1 fn (asm)
+    f32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
+    u8 unk_D8[0xc];
     u32 m_e4;  // +0xe4, 2 fn
     f32 m_e8;  // +0xe8, 1 fn
-    u8 unk_EC[0x8];
+    u8 m_ec;  // fieldinfer: +0xec, 2 fn (asm)
+    u8 m_ed;  // fieldinfer: +0xed, 2 fn (asm)
+    u8 unk_EE[0x6];
     f32 m_f4;  // +0xf4, 1 fn
     u8 unk_F8[0x4];
     u32 m_fc;  // +0xfc, 1 fn
     u32 m_100;  // +0x100, 2 fn
     u32 m_104;  // +0x104, 2 fn
-    u8 unk_108[0x18];
+    u8 unk_108[0x4];
+    u32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
+    u8 unk_110[0x10];
     u32 m_120;  // +0x120, 1 fn
     u32 m_124;  // +0x124, 2 fn
     u8 unk_128[0x8];
@@ -109,7 +125,7 @@ public:
     u32 m_138;  // +0x138, 1 fn
     u32 m_13c;  // +0x13c, 2 fn
     void *m_140;  // +0x140, 2 fn
-    u32 m_144;  // +0x144, 1 fn
+    Unk_DllSparring_this_0000A460 *m_144;  // +0x144, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 unk_148[0x4];
     void *m_14c;  // +0x14c, 2 fn
     Unk_DllSparring_vtable_00019188_Poly *m_150;  // +0x150, 1 fn, slots called: 0x14,0x24,0x98
@@ -122,18 +138,52 @@ public:
     u32 m_16c;  // +0x16c, 1 fn
     void *m_170;  // +0x170, 2 fn
     u32 m_174;  // +0x174, 1 fn
-    u8 unk_178[0x4];
+    u32 m_178;  // fieldinfer: +0x178, 2 fn (asm)
     void *m_17c;  // +0x17c, 1 fn
     u32 m_180;  // +0x180, 1 fn
     u32 m_184;  // +0x184, 1 fn
     void *m_188;  // +0x188, 1 fn
-    u8 unk_18C[0x50];
+    u32 m_18c;  // fieldinfer: +0x18c, 1 fn (asm)
+    u8 m_190;  // fieldinfer: +0x190, 1 fn (asm)
+    u8 unk_191[0x3];
+    f32 m_194;  // fieldinfer: +0x194, 1 fn (asm)
+    f32 m_198;  // fieldinfer: +0x198, 1 fn (asm)
+    f32 m_19c;  // fieldinfer: +0x19c, 2 fn (asm)
+    u8 unk_1A0[0x14];
+    f32 m_1b4;  // fieldinfer: +0x1b4, 1 fn (asm)
+    u8 unk_1B8[0xc];
+    f32 m_1c4;  // fieldinfer: +0x1c4, 1 fn (asm)
+    u8 unk_1C8[0x14];
     u32 m_1dc;  // +0x1dc, 1 fn
-    u8 unk_1E0[0x88];
+    u8 unk_1E0[0x4];
+    u32 m_1e4;  // fieldinfer: +0x1e4, 1 fn (asm)
+    f32 m_1e8;  // fieldinfer: +0x1e8, 2 fn (asm)
+    u32 m_1ec;  // fieldinfer: +0x1ec, 2 fn (asm)
+    u8 unk_1F0[0x18];
+    u8 m_208;  // fieldinfer: +0x208, 1 fn (asm)
+    u8 m_209;  // fieldinfer: +0x209, 1 fn (asm)
+    u8 unk_20A[0x2];
+    void *m_20c;  // fieldinfer: +0x20c, 1 fn (asm)
+    f32 m_210;  // fieldinfer: +0x210, 1 fn (asm)
+    u8 unk_214[0x54];
     u32 m_268;  // +0x268, 1 fn
-    u8 unk_26C[0x38];
+    u32 m_26c;  // fieldinfer: +0x26c, 1 fn (asm)
+    u8 m_270;  // fieldinfer: +0x270, 1 fn (asm)
+    u8 unk_271[0xb];
+    u8 m_27c;  // fieldinfer: +0x27c, 2 fn (asm)
+    u8 unk_27D[0x7];
+    u32 m_284;  // fieldinfer: +0x284, 1 fn (asm)
+    s8 m_288;  // fieldinfer: +0x288, 1 fn (asm)
+    u8 unk_289[0x7];
+    u32 m_290;  // fieldinfer: +0x290, 1 fn (asm)
+    u32 m_294;  // fieldinfer: +0x294, 1 fn (asm)
+    u8 unk_298[0xc];
     u8 m_2a4;  // +0x2a4, 1 fn
-    u8 unk_2A5[0x13];
+    u8 unk_2A5[0x3];
+    u32 m_2a8;  // fieldinfer: +0x2a8, 1 fn (asm)
+    u32 m_2ac;  // fieldinfer: +0x2ac, 1 fn (asm)
+    u8 m_2b0;  // fieldinfer: +0x2b0, 1 fn (asm)
+    u8 unk_2B1[0x7];
     u32 m_2b8;  // +0x2b8, 1 fn
     u32 m_2bc;  // +0x2bc, 1 fn
 };

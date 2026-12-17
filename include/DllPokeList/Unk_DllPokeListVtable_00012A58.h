@@ -19,13 +19,19 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 8 (parameters: lower bound from code)
     u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 1 fn
+    void *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_c;  // +0xc, 4 fn
     u8 unk_10[0xc];
     void * m_1c;  // +0x1c, 3 fn
     u8 unk_20[0x4];
     PokeListWork* m_24;  // +0x24, 2 fn
-    u8 unk_28[0xd];
+    u8 m_28;  // fieldinfer: +0x28, 1 fn (asm)
+    u8 m_29;  // fieldinfer: +0x29, 5 fn (draft)
+    u8 unk_2A[0x2];
+    u32 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
+    u8 unk_30[0x3];
+    u8 m_33;  // fieldinfer: +0x33, 1 fn (asm)
+    u8 m_34;  // fieldinfer: +0x34, 1 fn (asm)
     u8 m_35;  // +0x35, 1 fn
     u8 m_36;  // +0x36, 3 fn
     u8 unk_37[0x1];

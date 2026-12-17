@@ -6,6 +6,9 @@
 #include "main/Unk_main_ToggleIface.h"
 
 
+class Unk_main_flow_003979D4_A0;
+class Unk_main_vtable_005DE1FC;
+
 // module code.bin; vtable of 3 slots
 // base object Unk_main_vtable_005DB6D4 at +0x3c (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005E0EF0 {
@@ -14,50 +17,137 @@ public:
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     u8 unk_4[0x40];
     u8 m_44;  // typeinfer: +0x44, 1 fn
-    u8 unk_45[0x7];
-    u32 m_4c;  // typeinfer: +0x4c, 2 fn
-    u8 unk_50[0x4];
-    u32 m_54;  // typeinfer: +0x54, 2 fn
-    u8 unk_58[0x4];
-    u32 m_5c;  // typeinfer: +0x5c, 2 fn
+    u8 unk_45[0x3];
+    void *m_48;  // fieldinfer: +0x48, 2 fn (asm)
+    void *m_4c;  // typeinfer: +0x4c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
+    void *m_50;  // fieldinfer: +0x50, 2 fn (asm)
+    void *m_54;  // typeinfer: +0x54, 2 fn  // fieldinfer: was u32, 4 fn (asm)
+    void *m_58;  // fieldinfer: +0x58, 2 fn (asm)
+    void *m_5c;  // typeinfer: +0x5c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_60;  // typeinfer: +0x60, 1 fn
     u8 unk_64[0x18];
     u32 m_7c;  // typeinfer: +0x7c, 1 fn
-    u32 m_80;  // typeinfer: +0x80, 1 fn
-    u8 unk_84[0xa0];
+    void *m_80;  // typeinfer: +0x80, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_84;  // fieldinfer: +0x84, 1 fn (asm)
+    f32 m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    f32 m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
+    f32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
+    f32 m_94;  // fieldinfer: +0x94, 1 fn (asm)
+    f32 m_98;  // fieldinfer: +0x98, 1 fn (asm)
+    f32 m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
+    f32 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
+    f32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
+    f32 m_a8;  // fieldinfer: +0xa8, 1 fn (asm)
+    f32 m_ac;  // fieldinfer: +0xac, 1 fn (asm)
+    f32 m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
+    u32 m_b4;  // fieldinfer: +0xb4, 1 fn (asm)
+    u32 m_b8;  // fieldinfer: +0xb8, 1 fn (asm)
+    u32 m_bc;  // fieldinfer: +0xbc, 1 fn (asm)
+    u32 m_c0;  // fieldinfer: +0xc0, 1 fn (asm)
+    u32 m_c4;  // fieldinfer: +0xc4, 1 fn (asm)
+    u32 m_c8;  // fieldinfer: +0xc8, 1 fn (asm)
+    u32 m_cc;  // fieldinfer: +0xcc, 1 fn (asm)
+    u32 m_d0;  // fieldinfer: +0xd0, 1 fn (asm)
+    u32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
+    u32 m_d8;  // fieldinfer: +0xd8, 1 fn (asm)
+    u32 m_dc;  // fieldinfer: +0xdc, 1 fn (asm)
+    u32 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
+    u32 m_e4;  // fieldinfer: +0xe4, 1 fn (asm)
+    u32 m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
+    u32 m_ec;  // fieldinfer: +0xec, 1 fn (asm)
+    u32 m_f0;  // fieldinfer: +0xf0, 1 fn (asm)
+    u8 unk_F4[0x10];
+    u32 m_104;  // fieldinfer: +0x104, 1 fn (asm)
+    u32 m_108;  // fieldinfer: +0x108, 1 fn (asm)
+    u32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
+    u32 m_110;  // fieldinfer: +0x110, 1 fn (asm)
+    u32 m_114;  // fieldinfer: +0x114, 1 fn (asm)
+    u32 m_118;  // fieldinfer: +0x118, 1 fn (asm)
+    u32 m_11c;  // fieldinfer: +0x11c, 1 fn (asm)
+    u32 m_120;  // fieldinfer: +0x120, 1 fn (asm)
     u32 m_124;  // typeinfer: +0x124, 1 fn
-    u8 unk_128[0xa8];
+    u8 unk_128[0x80];
+    u32 m_1a8;  // fieldinfer: +0x1a8, 1 fn (asm)
+    u32 m_1ac;  // fieldinfer: +0x1ac, 1 fn (asm)
+    u32 m_1b0;  // fieldinfer: +0x1b0, 1 fn (asm)
+    u32 m_1b4;  // fieldinfer: +0x1b4, 1 fn (asm)
+    void *m_1b8;  // fieldinfer: +0x1b8, 1 fn (asm)
+    void *m_1bc;  // fieldinfer: +0x1bc, 1 fn (asm)
+    u32 m_1c0;  // fieldinfer: +0x1c0, 1 fn (asm)
+    void *m_1c4;  // fieldinfer: +0x1c4, 1 fn (asm)
+    void *m_1c8;  // fieldinfer: +0x1c8, 1 fn (asm)
+    void *m_1cc;  // fieldinfer: +0x1cc, 1 fn (asm)
     Unk_main_ToggleIface *m_1d0;
 
     void * m_1d4;  // typeinfer: +0x1d4, 1 fn
-    u8 unk_1D8[0x4];
+    void *m_1d8;  // fieldinfer: +0x1d8, 1 fn (asm)
     Unk_main_ToggleIface *m_1dc;
-    u8 unk_1E0[0x48];
+    void *m_1e0;  // fieldinfer: +0x1e0, 1 fn (asm)
+    void *m_1e4;  // fieldinfer: +0x1e4, 9 fn (asm)
+    void *m_1e8;  // fieldinfer: +0x1e8, 3 fn (asm)
+    void *m_1ec;  // fieldinfer: +0x1ec, 2 fn (asm)
+    u32 m_1f0;  // fieldinfer: +0x1f0, 1 fn (asm)
+    u8 unk_1F4[0xc];
+    u32 m_200;  // fieldinfer: +0x200, 3 fn (asm)
+    u8 unk_204[0x4];
+    u32 m_208;  // fieldinfer: +0x208, 1 fn (asm)
+    u8 unk_20C[0x10];
+    u32 m_21c;  // fieldinfer: +0x21c, 1 fn (asm)
+    u8 unk_220[0x8];
     f32 m_228;  // typeinfer: +0x228, 1 fn
     f32 m_22c;  // typeinfer: +0x22c, 1 fn
     f32 m_230;  // typeinfer: +0x230, 1 fn
     f32 m_234;  // typeinfer: +0x234, 1 fn
     f32 m_238;  // typeinfer: +0x238, 1 fn
     f32 m_23c;  // typeinfer: +0x23c, 1 fn
-    u32 m_240;  // typeinfer: +0x240, 1 fn
-    u32 m_244;  // typeinfer: +0x244, 1 fn
-    u32 m_248;  // typeinfer: +0x248, 1 fn
+    f32 m_240;  // typeinfer: +0x240, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    Unk_main_flow_003979D4_A0 *m_244;  // typeinfer: +0x244, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_248;  // typeinfer: +0x248, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_24c;  // typeinfer: +0x24c, 1 fn
     f32 m_250;  // typeinfer: +0x250, 1 fn
     f32 m_254;  // typeinfer: +0x254, 1 fn
-    u8 unk_258[0x14];
+    u32 m_258;  // fieldinfer: +0x258, 1 fn (asm)
+    u32 m_25c;  // fieldinfer: +0x25c, 1 fn (asm)
+    u32 m_260;  // fieldinfer: +0x260, 1 fn (asm)
+    u32 m_264;  // fieldinfer: +0x264, 1 fn (asm)
+    u32 m_268;  // fieldinfer: +0x268, 1 fn (asm)
     u8 m_26c;  // typeinfer: +0x26c, 1 fn
-    u8 unk_26D[0x43];
+    u8 unk_26D[0x3];
+    void *m_270;  // fieldinfer: +0x270, 2 fn (asm)
+    f32 m_274;  // fieldinfer: +0x274, 1 fn (asm)
+    f32 m_278;  // fieldinfer: +0x278, 1 fn (asm)
+    u32 m_27c;  // fieldinfer: +0x27c, 1 fn (asm)
+    f32 m_280;  // fieldinfer: +0x280, 1 fn (asm)
+    f32 m_284;  // fieldinfer: +0x284, 1 fn (asm)
+    f32 m_288;  // fieldinfer: +0x288, 1 fn (asm)
+    f32 m_28c;  // fieldinfer: +0x28c, 1 fn (asm)
+    u32 m_290;  // fieldinfer: +0x290, 1 fn (asm)
+    f32 m_294;  // fieldinfer: +0x294, 1 fn (asm)
+    f32 m_298;  // fieldinfer: +0x298, 2 fn (asm)
+    f32 m_29c;  // fieldinfer: +0x29c, 2 fn (asm)
+    f32 m_2a0;  // fieldinfer: +0x2a0, 2 fn (asm)
+    f32 m_2a4;  // fieldinfer: +0x2a4, 1 fn (asm)
+    f32 m_2a8;  // fieldinfer: +0x2a8, 1 fn (asm)
+    u16 m_2ac;  // fieldinfer: +0x2ac, 1 fn (asm)
+    u16 m_2ae;  // fieldinfer: +0x2ae, 1 fn (asm)
     u32 m_2b0;  // typeinfer: +0x2b0, 1 fn
-    u8 unk_2B4[0x8];
+    Unk_main_vtable_005DE1FC *m_2b4;  // fieldinfer: +0x2b4, 2 fn (asm)
+    void *m_2b8;  // fieldinfer: +0x2b8, 1 fn (asm)
     void * m_2bc;  // typeinfer: +0x2bc, 1 fn
     u8 m_2c0;  // typeinfer: +0x2c0, 1 fn
-    u8 unk_2C1[0x6b];
+    u8 unk_2C1[0xf];
+    u32 m_2d0;  // fieldinfer: +0x2d0, 1 fn (asm)
+    f32 m_2d4;  // fieldinfer: +0x2d4, 1 fn (asm)
+    f32 m_2d8;  // fieldinfer: +0x2d8, 1 fn (asm)
+    f32 m_2dc;  // fieldinfer: +0x2dc, 1 fn (asm)
+    u8 unk_2E0[0x44];
+    u32 m_324;  // fieldinfer: +0x324, 1 fn (asm)
+    void *m_328;  // fieldinfer: +0x328, 1 fn (asm)
     s8 m_32c;  // typeinfer: +0x32c, 1 fn
     u8 unk_32D[0x3];
     u32 m_330;  // typeinfer: +0x330, 1 fn
     u8 m_334;  // typeinfer: +0x334, 1 fn
-    u8 unk_335[0x1];
+    u8 m_335;  // fieldinfer: +0x335, 1 fn (asm)
     u8 m_336;  // typeinfer: +0x336, 1 fn
     u8 m_337;  // typeinfer: +0x337, 1 fn
     u8 m_338;  // typeinfer: +0x338, 1 fn
@@ -76,7 +166,7 @@ public:
     u8 unk_345[0x1];
     s8 m_346;  // typeinfer: +0x346, 1 fn
     u8 m_347;  // typeinfer: +0x347, 2 fn
-    u32 m_348;  // typeinfer: +0x348, 4 fn
+    f32 m_348;  // typeinfer: +0x348, 4 fn  // fieldinfer: was u32, 5 fn (asm)
     u32 m_34c;  // typeinfer: +0x34c, 1 fn
     u8 m_350;  // typeinfer: +0x350, 2 fn
     u8 m_351;  // typeinfer: +0x351, 2 fn
@@ -85,12 +175,22 @@ public:
     u8 m_354;  // typeinfer: +0x354, 1 fn
     u8 unk_355[0xf];
     u32 m_364;  // typeinfer: +0x364, 1 fn
-    u8 unk_368[0x70];
+    u8 unk_368[0x4];
+    u8 m_36c;  // fieldinfer: +0x36c, 1 fn (asm)
+    u8 m_36d;  // fieldinfer: +0x36d, 2 fn (asm)
+    u8 unk_36E[0xe];
+    u32 m_37c;  // fieldinfer: +0x37c, 3 fn (asm)
+    u8 unk_380[0x50];
+    f32 m_3d0;  // fieldinfer: +0x3d0, 1 fn (asm)
+    u8 m_3d4;  // fieldinfer: +0x3d4, 1 fn (asm)
+    u8 unk_3D5[0x3];
     u32 m_3d8;  // typeinfer: +0x3d8, 1 fn
     u32 m_3dc;  // typeinfer: +0x3dc, 1 fn
     u8 unk_3E0[0x10];
     f32 m_3f0;  // typeinfer: +0x3f0, 1 fn
-    u8 unk_3F4[0x2c];
+    u8 m_3f4;  // fieldinfer: +0x3f4, 1 fn (asm)
+    u8 m_3f5;  // fieldinfer: +0x3f5, 5 fn (asm)
+    u8 unk_3F6[0x2a];
     u8 m_420;  // typeinfer: +0x420, 2 fn
     u8 unk_421[0x7];
     void * m_428;  // typeinfer: +0x428, 2 fn

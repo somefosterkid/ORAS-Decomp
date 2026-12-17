@@ -31,7 +31,9 @@ public:
     Unk_main_vtable_005DDCC8_Item* m_item20;
 
     void ReleaseItem();
-    u8 unk_24[0x18];  // typeinfer: highest offset the code touches
+    void *m_24;  // fieldinfer: +0x24, 7 fn (asm)
+    u8 unk_28[0x10];
+    void *m_38;  // fieldinfer: +0x38, 1 fn (asm)
 };
 
 #endif
