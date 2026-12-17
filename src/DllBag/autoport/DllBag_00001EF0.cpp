@@ -118,7 +118,7 @@ extern "C" s32 sub_DllBag_00001EF0(u8 *arg0) {
     }
     temp_r5_2 = M2C_FIELD(arg0, u8 **, 0x58);
     if (M2C_FIELD(temp_r5_2, s32 *, 0x30) != 0) {
-        sub_DllBag_00000330();
+        sub_DllBag_00000330(M2C_FIELD(temp_r5_2, void **, 0x30));
         M2C_FIELD(temp_r5_2, s32 *, 0x30) = 0;
     }
     if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x58), s32 *, 0x10) != 0) {
