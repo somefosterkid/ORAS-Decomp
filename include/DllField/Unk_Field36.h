@@ -124,7 +124,9 @@ struct Unk_F36Sys {
 struct Unk_F57Big {
     u8 m_pad0[0xEB0];
     u32 m_eb0;
-    u8 m_padEB4[0x129A0 - 0xEB4];
+    u8 m_padEB4[0x3418 - 0xEB4];
+    u32 m_3418;
+    u8 m_pad341C[0x129A0 - 0x341C];
     u32 m_129a0;
     u8 m_pad129A4[0x19DDC - 0x129A4];
     u32 m_19ddc;
@@ -134,6 +136,13 @@ struct Unk_F57Big {
     u32 m_1fff8;
     u8 m_pad1FFFC[0x20400 - 0x1FFFC];
     u32 m_20400;
+};
+
+// arguments read by the handler: two words at +4 and +8 (id, kind)
+struct Unk_DllField_Args617C4 {
+    u8 pad_0[4];
+    u32 m_4;
+    u32 m_8;
 };
 
 struct Unk_F57Holder1C {
