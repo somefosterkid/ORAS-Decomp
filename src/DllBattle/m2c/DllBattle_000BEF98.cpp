@@ -90,7 +90,7 @@ extern "C" s8 sub_DllBattle_00079690(...);
 
 
 
-extern "C" void sub_DllBattle_000BEF98(s32 arg0, s32 arg1, s8 arg2) {
+extern "C" void sub_DllBattle_000BEF98(s32 arg0, void *arg1, s8 arg2) {
     u8 *temp_r0;
     u8 *temp_r0_2;
 
