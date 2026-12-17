@@ -11,7 +11,6 @@
 //   base ...::BeaconDescriptionReader at +0x0 (Unk_main_vtable_005DADEC)
 class Unk_main_vtable_005DB110 : public Unk_main_vtable_005DADEC {
 public:
-    Unk_main_vtable_005DB110();  // ctor code.bin:002C4488 code.bin:002C44D4 code.bin:004B23E0 code.bin:004B246C
     virtual ~Unk_main_vtable_005DB110();  // slots 0,1
 };
 

@@ -4,7 +4,6 @@
 
 #include "types.h"
 
-class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DCD38_Poly {
     virtual void vf0(u32 a1);
@@ -21,7 +20,6 @@ struct Unk_main_vtable_005DCD38_Poly {
 // secondary vptr at +0x74 (vtable code.bin:005DCB8C, 7 slots)
 class Unk_main_vtable_005DCD38 {
 public:
-    Unk_main_vtable_005DCD38(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor code.bin:0033EA80
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

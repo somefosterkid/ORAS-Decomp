@@ -11,7 +11,6 @@
 //   base nn::nex::Job at +0x0
 class Unk_main_vtable_005D525C : public Unk_main_vtable_005D6B90 {
 public:
-    Unk_main_vtable_005D525C();  // ctor code.bin:0020AB6C code.bin:002676CC
     virtual ~Unk_main_vtable_005D525C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -27,15 +26,7 @@ public:
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0x14];
     u32 m_3c;  // +0x3c, 2 fn
-    u8 unk_40[0x4];
-    u32 m_44;  // +0x44, 1 fn
-    u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
-    void * m_50;  // +0x50, 2 fn
-    u32 m_54;  // +0x54, 2 fn
-    u8 unk_58[0x4];
-    void * m_5c;  // +0x5c, 1 fn
 };
 
-// 32-bit layout: at least 0x60 bytes (highest member seen); allocation size 0x50,48 is smaller than the members seen
+// 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent
 #endif

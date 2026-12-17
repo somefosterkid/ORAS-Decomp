@@ -11,8 +11,6 @@
 //   base ...::ScanResultReaderBase at +0x0 (Unk_main_vtable_005DADCC)
 class Unk_main_vtable_005DB100 : public Unk_main_vtable_005DADCC {
 public:
-    Unk_main_vtable_005DB100();  // ctor code.bin:004B2294
-    Unk_main_vtable_005DB100(u32 a1);  // ctor code.bin:002C41D8
     virtual ~Unk_main_vtable_005DB100();  // slots 0,1
 };
 

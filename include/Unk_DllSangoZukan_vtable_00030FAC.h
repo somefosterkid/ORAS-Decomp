@@ -59,6 +59,7 @@ struct Unk_DllSangoZukan_vtable_00030FAC {
     u32 m_34c;  // fieldinfer: +0x34c, 1 fn (asm)
     void *m_350;  // fieldinfer: +0x350, 3 fn (asm)
     u32 m_354;  // fieldinfer: +0x354, 2 fn (asm)
+    u8 unk_358[0x2ec];  // typeinfer: highest offset the code touches
 };
 
 #endif

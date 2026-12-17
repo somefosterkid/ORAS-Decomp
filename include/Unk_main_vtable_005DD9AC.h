@@ -9,16 +9,8 @@
 // RTTI: ...::H3dCommand
 class Unk_main_vtable_005DD9AC {
 public:
-    Unk_main_vtable_005DD9AC(u32 a1);  // ctor code.bin:00375BB0
     virtual ~Unk_main_vtable_005DD9AC();  // slots 0,1
-    u8 unk_4[0x8];
-    f32 m_c;  // +0xc, 1 fn
-    f32 m_10;  // +0x10, 1 fn
-    f32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x20];
-    u32 m_38;  // +0x38, 1 fn
-    u32 m_3c;  // +0x3c, 1 fn
 };
 
-// 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
 #endif

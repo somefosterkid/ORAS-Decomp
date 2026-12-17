@@ -16,7 +16,6 @@ struct Unk_main_vtable_005DF910_Poly {
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DF910 {
 public:
-    Unk_main_vtable_005DF910();  // ctor code.bin:00367E04
     virtual ~Unk_main_vtable_005DF910();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
@@ -24,11 +23,7 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u32 m_4;  // +0x4, 1 fn
-    u8 m_8;  // +0x8, 1 fn
-    u8 unk_9[0x1];
-    u8 m_a;  // +0xa, 1 fn
-    u8 unk_B[0x1];
+    u8 unk_4[0x8];
     Unk_main_vtable_005DF910_Poly *m_c;  // +0xc, 7 fn, slots called 0x4
     Unk_main_vtable_005DF910_Poly *m_10;  // +0x10, 3 fn, slots called 0x4,0x8
 };

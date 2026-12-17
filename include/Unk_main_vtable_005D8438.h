@@ -73,7 +73,8 @@ public:
     u32 m_18c;  // +0x18c, 1 fn
     u32 m_190;  // +0x190, 1 fn
     u8 m_194;  // +0x194, 1 fn
-    u8 unk_195[0x7];
+    u8 unk_195[0x3];
+    void * m_198;  // +0x198, 1 fn
     u32 m_19c;  // +0x19c, 1 fn
     u8 m_1a0;  // +0x1a0, 1 fn
     u8 m_1a1;  // +0x1a1, 1 fn

@@ -6,12 +6,10 @@
 
 
 // module code.bin; vtable of 6 slots
-// base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::EventContestConnect
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF32C {
 public:
-    Unk_main_vtable_005DF32C();  // ctor code.bin:003EAAFC
     virtual ~Unk_main_vtable_005DF32C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -37,8 +35,5 @@ public:
     u32 m_50;  // +0x50, 1 fn
 };
 
-// allocated with size 0x54 at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_main_vtable_005DF32C_size_check[(sizeof(Unk_main_vtable_005DF32C) == 0x54) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent
 #endif

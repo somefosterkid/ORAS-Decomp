@@ -5,7 +5,7 @@
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
 
-class Unk_main_vtable_005E1930;
+class Unk_main_vtable_005DDC08;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSparring_vtable_000197D8_Poly {
     virtual void vf0();
@@ -58,7 +58,7 @@ struct Unk_DllSparring_vtable_000197D8_Poly {
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_000197D8 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    Unk_DllSparring_vtable_000197D8(Unk_main_vtable_005E1930 *a1);  // ctor DllSparring:00010FCC
+    Unk_DllSparring_vtable_000197D8(Unk_main_vtable_005DDC08 *a1);  // ctor DllSparring:00010FCC
     virtual ~Unk_DllSparring_vtable_000197D8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf37();  // slot 37

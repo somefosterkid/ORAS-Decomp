@@ -25,6 +25,7 @@ struct Unk_main_vtable_005DAEF0 {
     void* m_4;   // +0x4 [ldr,ldrh,str]
     u8 unk_8[0x2];
     u16 m_a;   // +0xa [ldrh]
+    u8 unk_C[0xe];  // typeinfer: highest offset the code touches
 };
 
 #endif

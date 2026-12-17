@@ -4,14 +4,13 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005DD974;
 
 // module code.bin; vtable of 2 slots
 // RTTI: gfl::grp::Viewport
 class Unk_main_vtable_005DE33C {
 public:
     Unk_main_vtable_005DE33C();  // ctor code.bin:00137768
-    Unk_main_vtable_005DE33C(Unk_main_vtable_005DD974 *a1, Unk_main_vtable_005DD974 *a2);  // ctor code.bin:0037102C
+    Unk_main_vtable_005DE33C(u32 a1, u32 a2);  // ctor code.bin:0037102C
     virtual ~Unk_main_vtable_005DE33C();  // slots 0,1
     u8 m_4;  // +0x4, 2 fn
     u8 unk_5[0x3];

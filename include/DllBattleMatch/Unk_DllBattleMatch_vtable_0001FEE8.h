@@ -4,8 +4,12 @@
 
 #include "types.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
-#include "Unk_main_vtable_005D6430.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllBattleMatch_vtable_0001FEE8_Poly {
+    virtual void vf0();
+    virtual void vf1(u32 a1);
+};
 
 // module DllBattleMatch; vtable of 20 slots
 // RTTI: ...::ProcUpdateRatingbattle
@@ -56,7 +60,7 @@ public:
     u32 m_5c;  // +0x5c, 2 fn
     void * m_60;  // +0x60, 2 fn
     u32 m_64;  // +0x64, 1 fn
-    Unk_main_vtable_005D6430 *m_68;  // +0x68, 3 fn, slots called 0x4
+    Unk_DllBattleMatch_vtable_0001FEE8_Poly *m_68;  // +0x68, 3 fn, slots called 0x4
     u32 m_6c;  // +0x6c, 3 fn
     u8 m_70;  // +0x70, 5 fn
     u8 unk_71[0xbf];

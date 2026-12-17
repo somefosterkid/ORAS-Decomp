@@ -28,10 +28,22 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
-    u8 unk_4[0x84];
+    u8 unk_4[0x1c];
+    u32 m_20;  // +0x20, 1 fn
+    u8 unk_24[0x34];
+    u32 m_58;  // +0x58, 1 fn
+    u8 unk_5C[0x2c];
     u32 m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 1 fn
+    u8 unk_90[0x18];
+    u32 m_a8;  // +0xa8, 1 fn
+    u32 m_ac;  // +0xac, 1 fn
+    u32 m_b0;  // +0xb0, 1 fn
+    u8 unk_B4[0x14];
+    u8 m_c8;  // +0xc8, 1 fn
+    u8 unk_C9[0x83];
+    void * m_14c;  // +0x14c, 1 fn
 };
 
-// 32-bit layout: at least 0x90 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x150 bytes (highest member seen); allocation sites disagree or are absent
 #endif

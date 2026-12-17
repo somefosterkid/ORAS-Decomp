@@ -15,7 +15,6 @@ struct Unk_main_vtable_005D787C_Poly {
 //   base nn::nex::CallContext at +0x0
 class Unk_main_vtable_005D787C {
 public:
-    Unk_main_vtable_005D787C();  // ctor code.bin:001625B4 code.bin:00298DC4
     virtual ~Unk_main_vtable_005D787C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
@@ -32,8 +31,5 @@ public:
     Unk_main_vtable_005D787C_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
 };
 
-// allocated with size 0x78 at 28 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_main_vtable_005D787C_size_check[(sizeof(Unk_main_vtable_005D787C) == 0x78) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0x78 bytes (highest member seen); allocation sites disagree or are absent
 #endif

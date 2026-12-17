@@ -14,7 +14,6 @@ struct Unk_main_vtable_005E0F10_Poly {
 // RTTI: xy_system::HomeNixDisp
 class Unk_main_vtable_005E0F10 {
 public:
-    Unk_main_vtable_005E0F10(u32 a1, u32 a2);  // ctor code.bin:0010D5B4
     virtual ~Unk_main_vtable_005E0F10();  // slots 0,1
     u8 unk_4[0x10];
     Unk_main_vtable_005E0F10_Poly *m_14;  // +0x14, 1 fn, slots called 0x4

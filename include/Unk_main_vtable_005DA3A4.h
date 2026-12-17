@@ -14,5 +14,5 @@ public:
     virtual ~Unk_main_vtable_005DA3A4();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x168 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x150 bytes (highest member seen); allocation sites disagree or are absent
 #endif

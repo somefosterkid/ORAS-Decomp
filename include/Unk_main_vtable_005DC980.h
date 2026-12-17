@@ -8,26 +8,24 @@
 struct Unk_main_vtable_005DC980_Poly {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(u32 a1, u32 a2, u32 a3);
-    virtual void vf3(u32 a1, u32 a2);
+    virtual void vf2();
+    virtual void vf3();
 };
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::AnimFrameController
 class Unk_main_vtable_005DC980 {
 public:
-    Unk_main_vtable_005DC980();  // ctor code.bin:002F08DC code.bin:00306608
-    Unk_main_vtable_005DC980(u32 a1);  // ctor code.bin:002F22B4
-    Unk_main_vtable_005DC980(u32 a1, u32 a2);  // ctor code.bin:002FB708
+    Unk_main_vtable_005DC980();  // ctor code.bin:002F08DC
     virtual ~Unk_main_vtable_005DC980();  // slots 0,1
-    Unk_main_vtable_005DC980_Poly *m_4;  // +0x4, 6 fn, slots called 0xc
-    u32 m_8;  // +0x8, 3 fn
-    void * m_c;  // +0xc, 4 fn
-    Unk_main_vtable_005DC980_Poly *m_10;  // +0x10, 6 fn, slots called 0xc
-    Unk_main_vtable_005DC980_Poly *m_14;  // +0x14, 6 fn, slots called 0x8,0xc
-    u32 m_18;  // +0x18, 6 fn
-    void * m_1c;  // +0x1c, 2 fn
-    Unk_main_vtable_005DC980_Poly *m_20;  // +0x20, 6 fn, slots called 0xc
+    Unk_main_vtable_005DC980_Poly *m_4;  // +0x4, 5 fn, slots called 0xc
+    u32 m_8;  // +0x8, 2 fn
+    void * m_c;  // +0xc, 2 fn
+    Unk_main_vtable_005DC980_Poly *m_10;  // +0x10, 5 fn, slots called 0xc
+    u32 m_14;  // +0x14, 5 fn
+    u32 m_18;  // +0x18, 5 fn
+    u32 m_1c;  // +0x1c, 1 fn
+    Unk_main_vtable_005DC980_Poly *m_20;  // +0x20, 5 fn, slots called 0xc
     u32 m_24;  // +0x24, 5 fn
     u32 m_28;  // +0x28, 5 fn
     u32 m_2c;  // +0x2c, 1 fn

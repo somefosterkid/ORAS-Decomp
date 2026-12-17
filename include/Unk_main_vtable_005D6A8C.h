@@ -6,12 +6,10 @@
 
 
 // module code.bin; vtable of 9 slots
-// base object Unk_main_vtable_005DAC48 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::MatchmakeSession
 //   base ...::_DDL_MatchmakeSession at +0x0 (Unk_main_vtable_005D8850)
 class Unk_main_vtable_005D6A8C {
 public:
-    Unk_main_vtable_005D6A8C();  // ctor code.bin:0024CF88 code.bin:0028CCA0
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual ~Unk_main_vtable_005D6A8C();  // slots 2,3
@@ -29,9 +27,7 @@ public:
     u8 unk_4C[0x8];
     void * m_54;  // +0x54, 2 fn
     u32 m_58;  // +0x58, 1 fn
-    u8 unk_5C[0x3c];
-    u8 m_98;  // +0x98, 1 fn
 };
 
-// 32-bit layout: at least 0x99 bytes (highest member seen); allocation size 0x60 is smaller than the members seen
+// 32-bit layout: at least 0x5c bytes (highest member seen); allocation sites disagree or are absent
 #endif

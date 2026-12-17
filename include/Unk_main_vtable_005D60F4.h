@@ -3,8 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D60F4_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DAC58.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005D60F4_Poly {
+    virtual void vf0();
+    virtual void vf1(u32 a1);
+};
 
 // module code.bin; vtable of 13 slots
 // RTTI: nn::nex::JobNameResolve
@@ -33,7 +37,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u8 unk_58[0x20];
-    Unk_main_vtable_005DAC58 *m_78;  // +0x78, 1 fn, slots called 0x4
+    Unk_main_vtable_005D60F4_Poly *m_78;  // +0x78, 1 fn, slots called 0x4
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
 };

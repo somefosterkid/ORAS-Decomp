@@ -10,16 +10,13 @@
 //   base gfl::proc::Manager at +0x0
 class Unk_main_vtable_005DFF3C {
 public:
-    Unk_main_vtable_005DFF3C();  // ctor code.bin:0042FEF4 code.bin:0042FF34
+    Unk_main_vtable_005DFF3C();  // ctor code.bin:0042FF34
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    u32 m_4;  // +0x4, 1 fn
-    u8 m_8;  // +0x8, 1 fn
-    u8 m_9;  // +0x9, 1 fn
+    u8 unk_4[0x6];
     u8 m_a;  // +0xa, 1 fn
-    u8 unk_B[0x1];
-    u32 m_c;  // +0xc, 1 fn
+    u8 unk_B[0x5];
     void * m_10;  // +0x10, 1 fn
 };
 

@@ -9,7 +9,6 @@
 // RTTI: xy_snd::VoicePlayer
 class Unk_main_vtable_005E066C {
 public:
-    Unk_main_vtable_005E066C();  // ctor code.bin:0011577C
     virtual ~Unk_main_vtable_005E066C();  // slots 0,1
     void * m_4;  // +0x4, 1 fn
     u8 m_8;  // +0x8, 1 fn
