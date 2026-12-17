@@ -16,7 +16,6 @@ struct Unk_main_Part3AC {
 
 struct Unk_main_vtable_005DE3AC {
     virtual ~Unk_main_vtable_005DE3AC();   // slots 0 and 1
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     void* m_4;   // +0x4 [ldr,str]
     u8 unk_8[4];

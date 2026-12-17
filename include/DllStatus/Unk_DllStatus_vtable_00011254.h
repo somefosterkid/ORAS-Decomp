@@ -27,7 +27,6 @@ class Unk_DllStatus_vtable_00011254 : public Unk_DllStatus_vtable_00011254_Base,
 public:
     Unk_DllStatus_vtable_00011254();  // constructor, DllStatus:00002AA4
     virtual ~Unk_DllStatus_vtable_00011254();  // slots 0,1 (D1,D0), DllStatus:00002D84
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();  // slot 2, DllStatus:00002A40
     u8 unk_1C[0x8];
     Unk_DllStatus_Member24 m_24;  // +0x24

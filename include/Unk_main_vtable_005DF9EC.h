@@ -8,7 +8,6 @@
 class Unk_main_vtable_005DF9EC {
 public:
     virtual ~Unk_main_vtable_005DF9EC();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     void* m_4;
     u8 m_8;

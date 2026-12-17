@@ -10,7 +10,6 @@ void sub_0014EA9C(u32 a, u32 b, u32 c);  // code.bin:0014EA9C
 class Unk_DllTitle_vtable_0001F310 {
 public:
     virtual ~Unk_DllTitle_vtable_0001F310();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     u32 m_pad4[10];
     Unk_main_vtable_005DD490 m_2c;

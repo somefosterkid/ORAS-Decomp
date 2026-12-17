@@ -13,7 +13,6 @@ class Unk_main_vtable_005DE82C {
 public:
     Unk_main_vtable_005DE82C(Unk_main_vtable_005E1930 *a1);  // ctor code.bin:0011F11C
     virtual ~Unk_main_vtable_005DE82C();  // slots 0,1
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     Unk_main_Owned **m_4;  // +0x4, 3 fn
     u8 m_8;  // +0x8, 3 fn
     u8 m_9;  // +0x9, 1 fn

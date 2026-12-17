@@ -5,7 +5,6 @@
 
 struct Unk_main_vtable_005DD9E4 : Unk_main_vtable_005DD9BC {
     virtual ~Unk_main_vtable_005DD9E4();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 };
 
 // One definition: derived destructors fold it in; the source emitting D0/D1 includes this header too.

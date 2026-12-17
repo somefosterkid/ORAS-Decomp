@@ -17,7 +17,6 @@ public:
 class Unk_DllStatus_vtable_00011384 : public Unk_DllStatus_vtable_00011384_Primary, public Unk_main_vtable_005DD480 {
 public:
     virtual ~Unk_DllStatus_vtable_00011384();  // slots 0,1
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();  // slot 2
     u8 unk_1C[0x8];
     u32 m_24;  // +0x24, 1 fn

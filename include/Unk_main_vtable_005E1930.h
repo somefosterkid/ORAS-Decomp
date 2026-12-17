@@ -36,7 +36,6 @@ public:
     // the constructor is inlined into the factory code.bin:0049E884 (Rev 2 0049E680), a static function taking
     // (heap, heap, heap) and returning bool, not a constructor
     virtual ~Unk_main_vtable_005E1930();  // slots 0,1
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     Unk_main_vtable_005DE60C *m_4;  // +0x4: 0xC000-byte child heap (id 0xE1) of the first set-up heap
     Unk_main_vtable_005DE60C *m_8;  // +0x8: 0x4000-byte child heap (id 0xE2) of the second set-up heap
     u32 m_c[2];  // +0xc: per slot, 0x57 and 0x58 from the factory

@@ -17,7 +17,6 @@ struct Unk_DllField_AA50Member08 {
 class Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010AA50();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)

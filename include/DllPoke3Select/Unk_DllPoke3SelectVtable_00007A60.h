@@ -18,7 +18,6 @@ class Unk_DllPoke3SelectVtable_00007A60 {
 public:
     Unk_DllPoke3SelectVtable_00007A60(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPoke3Select:00002664
     virtual ~Unk_DllPoke3SelectVtable_00007A60();  // slots 0,1
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x18];
     u8 m_20;  // +0x20, 1 fn
