@@ -6,15 +6,18 @@
 // Members with out-of-line destructors (code.bin:003A5E9C and 003A7FF0); layouts unknown.
 // Only the offsets are the game's.
 struct Unk_DllBackGround_OwnedA {
+    Unk_DllBackGround_OwnedA();
     ~Unk_DllBackGround_OwnedA();
 };
 
 struct Unk_DllBackGround_OwnedB {
+    Unk_DllBackGround_OwnedB();
     ~Unk_DllBackGround_OwnedB();
 };
 
 class Unk_DllBackGround_vtable_0000762C {
 public:
+    Unk_DllBackGround_vtable_0000762C();
     virtual ~Unk_DllBackGround_vtable_0000762C();
 
     u8 unk_4[0x24];

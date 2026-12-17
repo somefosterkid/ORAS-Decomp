@@ -1,3 +1,5 @@
 # DllBackGround: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_DllBackGround_OwnedBC1Ev = DllBackGround:0x000004C0
+_ZN24Unk_DllBackGround_OwnedAC1Ev = DllBackGround:0x000004C8
 _ZN24Unk_DllBackGround_OwnedAD1Ev = DllBackGround:0x000004D0
 _ZN24Unk_DllBackGround_OwnedBD1Ev = DllBackGround:0x000004D8

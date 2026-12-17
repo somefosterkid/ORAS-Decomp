@@ -10,20 +10,16 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_DllBattle_vtable_000E5084 {
 public:
-    Unk_DllBattle_vtable_000E5084();  // ctor DllBattle:00003118
+    Unk_DllBattle_vtable_000E5084();  // inlined where it is used (DllBattle:00003188)
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    void * m_4;  // +0x4, 1 fn
+    void *m_4;  // +0x4, 1 fn (the owner)
     u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x4];
-    void * m_10;  // +0x10, 1 fn
-    u8 unk_14[0x8];
-    u32 m_1c;  // +0x1c, 1 fn
 };
 
-// 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0xc bytes (the allocation in DllBattle:00003188; g6t483)
 #endif

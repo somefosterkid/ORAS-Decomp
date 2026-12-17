@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBag_vtable_00015C88_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllBag_vtable_00015C88_Poly();
 };
 
 // module DllBag; vtable of 3 slots
