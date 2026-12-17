@@ -4282,7 +4282,9 @@ where,symbol,source,key
 0x003A4CA0,sub_003A4CA0,src/main/generated/tiny_003.cpp,c928345220cc3376
 0x003A4CA4,sub_003A4CA4,src/main/generated/tiny_003.cpp,18cebcbbf876c499
 0x003A4CA8,_ZN3gfl3grp14DeleteViewportEPv,src/main/gfl/grp/RenderSystem.cpp,e3d4c17ff60ca8dd
+0x003A4E7C,_ZN3gfl3snd11SoundSystem14SetHandleParamEji,src/main/gfl/snd/SoundSystemVoice.cpp,b516f8671705f749
 0x003A4F74,_ZN3gfl3snd11SoundSystem10StartSoundEjjPv,src/main/gfl/snd/SoundSystem.cpp,b10b057e17245e6f
+0x003A4FAC,_ZN3gfl3snd11SoundSystem6SetPanEjii,src/main/gfl/snd/SoundSystemVoice.cpp,174ec463ab131afe
 0x003A5168,sub_main_003A5168,src/main/landlint/main_003A5168.cpp,8423fca4dd6dd4f1
 0x003A55C4,_ZN3gfl3snd11SoundSystem10StopHandleEj,src/main/gfl/snd/SoundSystem.cpp,5d9e5cd7dfc5d07d
 0x003A55E8,_ZN3gfl3snd11SoundSystem11PauseHandleEj,src/main/gfl/snd/SoundSystem.cpp,50396b574c578193
