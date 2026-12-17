@@ -5063,6 +5063,7 @@ where,symbol,source,key
 0x003ED984,sub_003ED984,src/main/generated/tiny_003.cpp,16402b87fe4f8475
 0x003EDA20,sub_003EDA20,src/main/generated/tiny_003.cpp,797d4d2d58a45a97
 0x003EDACC,_ZN24Unk_main_vtable_005DEDE0D0Ev,src/main/Dtors_005DEDE0_copy.cpp,fb9b8bcb2cc1cdd4
+0x003EDF54,sub_main_003EDF54,src/main/unsorted/Unk_main_vtable_0050DFA8.cpp,68d0960ce382a8c5
 0x003EE074,sub_003EE074,src/main/unsorted/sub_003EE074.cpp,aff4c2f79e6e9c2c
 0x003EE084,sub_003EE084,src/main/generated/tiny_003.cpp,52e4391a9f6006bf
 0x003EE088,sub_003EE088,src/main/generated/tiny_003.cpp,3b0bc210f1344ad2
