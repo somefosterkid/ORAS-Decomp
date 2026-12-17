@@ -44,7 +44,7 @@ DllFriendEntry	22	22	1348	0	0	0	0
 DllGameClearSave	10	10	384	0	0	0	0
 DllGameSync	48	48	1300	0	0	0	0
 DllGift	51	51	928	0	0	0	0
-DllGts	294	294	10148	0	0	0	0
+DllGts	295	295	10184	0	0	0	0
 DllHeading	32	32	2160	0	0	0	0
 DllHologramMail	166	166	6236	0	0	0	0
 DllKawaigari	176	176	8796	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	49	49	1900	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9735	9713	318992	0	22	0	0
+code.bin	9736	9714	319052	0	22	0	0

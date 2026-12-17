@@ -1341,6 +1341,7 @@ where,symbol,source,key
 0x001FF628,sub_001FF628,src/main/generated/tiny_000.cpp,5d9a350f27387295
 0x001FF7A0,sub_001FF7A0,src/main/generated/tiny_000.cpp,7aa49caeeaa7ced6
 0x001FFDF0,sub_001FFDF0,src/main/generated/tiny_000.cpp,3c24e8bc11bd9456
+0x001FFE2C,sub_001FFE2C,src/main/twins/main_001FFE2C.cpp,ba3348bfc0e74fbd
 0x00200440,_Z12sub_00200440jjjjj,src/main/ServiceDispatch5.cpp,cf7c379b56f4cf07
 0x002004C8,_Z12sub_002004C8jjjjj,src/main/ServiceDispatch5.cpp,5cda21c8e67f2811
 0x0020096C,sub_0020096C,src/main/generated/tiny_000.cpp,b548871c64a4d218
@@ -17297,6 +17298,7 @@ DllGts:0x00018ED4,sub_DllGts_00018ED4,src/DllGts/landlint/DllGts_00018ED4.cpp,2b
 DllGts:0x000190D0,f_DllGts_000190D0,src/DllGts/unsorted/f_DllGts_000190D0.cpp,b9880ed93364a8a5
 DllGts:0x000190D8,f_DllGts_000190D8,src/DllGts/generated/tiny_000.cpp,274837a9dd552f32
 DllGts:0x00019468,f_DllGts_00019468,src/DllGts/generated/tiny_000.cpp,038eae35354ca16e
+DllGts:0x0001B070,Unk_DllGts_vtable_00020A34::~Unk_DllGts_vtable_00020A34@D0,src/DllGts/twins/DllGts_0001B070.cpp,2964daa3cc18637f
 DllGts:0x0001B094,26Unk_DllGts_vtable_00020A34D1Ev,src/DllGts/generated/dtors_000.cpp,4eaec12777349ff3
 DllGts:0x0001B0B8,f_DllGts_0001B0B8,src/DllGts/generated/tiny_000.cpp,4866a426c57226e8
 DllGts:0x0001B0BC,f_DllGts_0001B0BC,src/DllGts/generated/tiny_000.cpp,352dc01a5fc2ea09
