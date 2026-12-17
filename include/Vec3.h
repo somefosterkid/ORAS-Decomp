@@ -8,6 +8,10 @@ struct Vec3 {
     f32 x;
     f32 y;
     f32 z;
+
+    // g6t412: an OUT-OF-LINE setter (src/<program>/removed/Vec3Set.cpp) armlink inlined at every call and dropped:
+    // "add r0, rX, #K; vstmia r0, {s0-s2}" (floats in s0-s2) in place of "obj->pos.Set(x, y, z)".
+    void Set(f32 x_, f32 y_, f32 z_);
 };
 
 // g6t319: a Vec3 built from three floats by an OUT-OF-LINE constructor (src/<program>/removed/Vec3Init.cpp).
