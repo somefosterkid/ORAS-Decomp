@@ -10,6 +10,7 @@ class Unk_main_vtable_005D5394 {
 public:
     Unk_main_vtable_005D5394();  // a constructor, code.bin:0020B9D8: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005D5394();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     // data members, from how the class's functions use this (tools/fields.py)
     u8 unk_4[0x8];  // +0x4: nothing seen to use it
