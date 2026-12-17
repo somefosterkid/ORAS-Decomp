@@ -4,7 +4,6 @@
 
 #include "types.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
-#include "Unk_main_vtable_005D6430.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattleMatch_vtable_0001F898_Poly {
@@ -65,7 +64,7 @@ public:
     Unk_DllBattleMatch_vtable_0001F898_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x10
     u32 m_70;  // +0x70, 2 fn
     u32 m_74;  // +0x74, 2 fn
-    Unk_main_vtable_005D6430 *m_78;  // +0x78, 2 fn, slots called 0x4
+    Unk_DllBattleMatch_vtable_0001F898_Poly *m_78;  // +0x78, 2 fn, slots called 0x4
     u8 m_7c;  // +0x7c, 2 fn
     u8 unk_7D[0x3];
     u32 m_80;  // +0x80, 2 fn

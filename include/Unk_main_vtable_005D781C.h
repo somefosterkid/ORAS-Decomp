@@ -11,7 +11,7 @@ struct Unk_main_vtable_005D781C_Poly {
     virtual void vf2();
     virtual void vf3(u32 a1, u32 a2);
     virtual void vf4();
-    virtual void vf5();
+    virtual void vf5(u32 a1, u32 a2);
 };
 
 // module code.bin; vtable of 11 slots
@@ -29,7 +29,8 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    u8 unk_4[0x8];
+    u8 unk_4[0x4];
+    void * m_8;  // +0x8, 2 fn
     Unk_main_vtable_005D781C_Poly *m_c;  // +0xc, 2 fn, slots called 0x4,0x14
     Unk_main_vtable_005D781C_Poly *m_10;  // +0x10, 2 fn, slots called 0x4
     Unk_main_vtable_005D781C_Poly *m_14;  // +0x14, 3 fn, slots called 0x4

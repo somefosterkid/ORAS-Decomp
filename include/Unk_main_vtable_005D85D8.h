@@ -8,7 +8,7 @@
 struct Unk_main_vtable_005D85D8_Poly {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(u32 a1, u32 a2);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -20,7 +20,6 @@ struct Unk_main_vtable_005D85D8_Poly {
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005D85D8 {
 public:
-    Unk_main_vtable_005D85D8();  // ctor code.bin:00161C74
     virtual ~Unk_main_vtable_005D85D8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)

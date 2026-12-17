@@ -10,7 +10,6 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DEF4C {
 public:
-    Unk_main_vtable_005DEF4C();  // ctor code.bin:003D5098
     virtual ~Unk_main_vtable_005DEF4C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)

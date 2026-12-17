@@ -9,7 +9,6 @@
 // RTTI: ...::DnsUserClient
 class Unk_main_vtable_005DB3C0 {
 public:
-    Unk_main_vtable_005DB3C0();  // ctor code.bin:0016556C
     virtual ~Unk_main_vtable_005DB3C0();  // slots 0,1
 };
 

@@ -11,13 +11,12 @@ struct Unk_main_vtable_005D9BE8_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// base object Unk_main_vtable_005D66D0 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DA894 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D9BE8 {
 public:
-    Unk_main_vtable_005D9BE8();  // ctor code.bin:0027A6F8 code.bin:005387FC
+    Unk_main_vtable_005D9BE8();  // ctor code.bin:0027A6F8
     virtual ~Unk_main_vtable_005D9BE8();  // slots 0,1
     u8 unk_4[0x24];
     void * m_28;  // +0x28, 4 fn
@@ -29,8 +28,5 @@ public:
     Unk_main_vtable_005D9BE8_Poly *m_1d4;  // +0x1d4, 2 fn, slots called 0x4
 };
 
-// allocated with size 0x1d8 at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_main_vtable_005D9BE8_size_check[(sizeof(Unk_main_vtable_005D9BE8) == 0x1d8) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0x1d8 bytes (highest member seen); allocation sites disagree or are absent
 #endif

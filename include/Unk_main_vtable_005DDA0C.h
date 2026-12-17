@@ -14,14 +14,11 @@ struct Unk_main_vtable_005DDA0C_Poly {
 // RTTI: ...::BloomFilter
 class Unk_main_vtable_005DDA0C {
 public:
-    Unk_main_vtable_005DDA0C(u32 a1, u32 a2);  // ctor code.bin:00381DA4
     virtual ~Unk_main_vtable_005DDA0C();  // slots 0,1
     virtual void vf2();  // slot 2
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
-    Unk_main_vtable_005DDA0C_Poly *m_10;  // +0x10, 2 fn, slots called 0x4
-    Unk_main_vtable_005DDA0C_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
+    u8 unk_4[0xc];
+    Unk_main_vtable_005DDA0C_Poly *m_10;  // +0x10, 1 fn, slots called 0x4
+    Unk_main_vtable_005DDA0C_Poly *m_14;  // +0x14, 1 fn, slots called 0x4
     u8 unk_18[0x8];
     Unk_main_vtable_005DDA0C_Poly *m_20;  // +0x20, 1 fn, slots called 0x4
     u32 m_24;  // +0x24, 1 fn

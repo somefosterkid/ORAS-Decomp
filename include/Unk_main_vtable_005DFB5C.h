@@ -11,7 +11,6 @@
 //   base gflnet::NetAdapter at +0x0 (Unk_main_vtable_005DFA70)
 class Unk_main_vtable_005DFB5C : public Unk_main_vtable_005DFA70 {
 public:
-    Unk_main_vtable_005DFB5C(u32 a1);  // ctor code.bin:00421010
     virtual ~Unk_main_vtable_005DFB5C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

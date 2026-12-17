@@ -4,7 +4,6 @@
 
 #include "types.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
-#include "Unk_main_vtable_005D6430.h"
 
 
 // module DllBattleMatch; vtable of 10 slots
@@ -44,7 +43,7 @@ public:
     u32 m_60;  // +0x60, 1 fn
     u8 m_64;  // +0x64, 1 fn
     u8 unk_65[0x3];
-    Unk_main_vtable_005D6430 *m_68;  // +0x68, 3 fn
+    void * m_68;  // +0x68, 3 fn
 };
 
 // 32-bit layout: at least 0x6c bytes (highest member seen); allocation sites disagree or are absent

@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLUSGYMWATER_VTABLE_00003310_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DDC80.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymWater_vtable_00003310_Poly {
@@ -53,8 +52,8 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
     virtual void vf43();
     virtual void vf44();
     virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
+    virtual void vf46(u32 a1, u32 a2, u32 a3);
+    virtual void vf47(u32 a1, u32 a2);
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();
@@ -97,7 +96,7 @@ public:
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 4 fn
     u8 unk_C[0x4];
-    Unk_main_vtable_005DDC80 *m_10;  // +0x10, 2 fn, slots called 0x4,0xb8,0xbc
+    Unk_DllUSGymWater_vtable_00003310_Poly *m_10;  // +0x10, 2 fn, slots called 0x4,0xb8,0xbc
     u32 m_14;  // +0x14, 2 fn
     Unk_DllUSGymWater_vtable_00003310_Poly *m_18;  // +0x18, 2 fn, slots called 0x4,0x48,0xcc,0xd4,0x100,0x108
     Unk_DllUSGymWater_vtable_00003310_Poly *m_1c;  // +0x1c, 1 fn, slots called 0xc

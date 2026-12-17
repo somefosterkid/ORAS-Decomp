@@ -11,20 +11,18 @@ struct Unk_main_vtable_005D9410_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// base object Unk_main_vtable_005D66D0 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DA894 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005DA894 at +0x4 (its constructor is called on this before the vptr store)
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D9410 {
 public:
-    Unk_main_vtable_005D9410();  // ctor code.bin:00269338 code.bin:00284080 code.bin:00536DB8 code.bin:00537CF0 code.bin:0053B764
+    Unk_main_vtable_005D9410();  // ctor code.bin:00269338
     Unk_main_vtable_005D9410(u32 a1, u32 a2);  // ctor code.bin:00296168
     virtual ~Unk_main_vtable_005D9410();  // slots 0,1
-    u8 m_4;  // +0x4, 1 fn
-    u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 2 fn
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0xc];
     void * m_1c;  // +0x1c, 3 fn
     u8 unk_20[0x48];
@@ -39,5 +37,5 @@ public:
     u32 m_160;  // +0x160, 1 fn
 };
 
-// 32-bit layout: at least 0x164 bytes (highest member seen); allocation size 0x188,1a8,160 is smaller than the members seen
+// 32-bit layout: at least 0x164 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -10,7 +10,6 @@
 //   base nw::lyt::Pane at +0x0 (Unk_main_vtable_005DBE20)
 class Unk_main_vtable_005DC0DC {
 public:
-    Unk_main_vtable_005DC0DC(u32 a1, u32 a2);  // ctor code.bin:003276EC
     virtual ~Unk_main_vtable_005DC0DC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

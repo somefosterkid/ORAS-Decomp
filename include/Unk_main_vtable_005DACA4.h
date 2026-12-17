@@ -8,13 +8,6 @@
 struct Unk_main_vtable_005DACA4_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1, u32 a2, u32 a3);
-    virtual void vf2(u32 a1, u32 a2, u32 a3);
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8(u32 a1);
 };
 
 // module code.bin; vtable of 2 slots
@@ -22,9 +15,10 @@ struct Unk_main_vtable_005DACA4_Poly {
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DACA4 {
 public:
-    Unk_main_vtable_005DACA4();  // ctor code.bin:00294090 code.bin:002AFBB0 code.bin:002AFC08
+    Unk_main_vtable_005DACA4();  // ctor code.bin:002AFBB0 code.bin:002AFC08
     virtual ~Unk_main_vtable_005DACA4();  // slots 0,1
-    Unk_main_vtable_005DACA4_Poly *m_4;  // +0x4, 3 fn, slots called 0x4,0x8,0x20
+    u8 m_4;  // +0x4, 2 fn
+    u8 unk_5[0x3];
     Unk_main_vtable_005DACA4_Poly *m_8;  // +0x8, 4 fn, slots called 0x4
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn

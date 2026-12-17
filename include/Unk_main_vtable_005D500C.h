@@ -11,7 +11,6 @@
 //   base ...::_DO_DefaultCell at +0x0 (Unk_main_vtable_005D67AC)
 class Unk_main_vtable_005D500C : public Unk_main_vtable_005D67AC {
 public:
-    Unk_main_vtable_005D500C();  // ctor code.bin:00250CF0
     virtual ~Unk_main_vtable_005D500C();  // slots 0,1
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

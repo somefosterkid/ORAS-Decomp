@@ -8,7 +8,9 @@ class Unk_main_vtable_005DD480 {
 public:
     virtual ~Unk_main_vtable_005DD480();
     Unk_main_vtable_005DD480();
-    u8 unk_4[0xC];
+    u32 m_4;  // typeinfer: +0x4, 1 fn
+    u8 unk_8[0x4];
+    void * m_c;  // typeinfer: +0xc, 1 fn
     u32 m_10;
 };
 

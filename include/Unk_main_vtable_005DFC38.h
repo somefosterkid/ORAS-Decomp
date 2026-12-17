@@ -22,7 +22,6 @@ struct Unk_main_vtable_005DFC38_Poly {
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005DFC38 {
 public:
-    Unk_main_vtable_005DFC38();  // ctor code.bin:00421FA8
     virtual ~Unk_main_vtable_005DFC38();  // slots 0,1
     u8 m_4;  // +0x4, 1 fn
     u8 m_5;  // +0x5, 1 fn
@@ -41,11 +40,7 @@ public:
     u8 unk_3C[0x4];
     Unk_main_vtable_005DFC38_Poly *m_40;  // +0x40, 1 fn, slots called 0x4
     void * m_44;  // +0x44, 1 fn
-    u8 unk_48[0xf0];
-    void * m_138;  // +0x138, 1 fn
-    u8 unk_13C[0x64];
-    void * m_1a0;  // +0x1a0, 1 fn
 };
 
-// 32-bit layout: at least 0x1a4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x48 bytes (highest member seen); allocation sites disagree or are absent
 #endif

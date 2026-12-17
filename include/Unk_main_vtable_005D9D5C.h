@@ -7,19 +7,14 @@
 
 
 // module code.bin; vtable of 22 slots
-// base object Unk_main_vtable_005D5F88 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::ClientProtocol at +0x0 (Unk_main_vtable_005D5F88)
 class Unk_main_vtable_005D9D5C : public Unk_main_vtable_005D5F88 {
 public:
-    Unk_main_vtable_005D9D5C();  // ctor code.bin:002960E0
     virtual ~Unk_main_vtable_005D9D5C();  // slots 0,1
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
 };
 
-// allocated with size 0x44 at 2 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_main_vtable_005D9D5C_size_check[(sizeof(Unk_main_vtable_005D9D5C) == 0x44) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0x44 bytes (highest member seen); allocation sites disagree or are absent
 #endif

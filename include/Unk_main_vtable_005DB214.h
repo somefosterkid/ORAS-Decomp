@@ -6,7 +6,6 @@
 
 
 // module code.bin; vtable of 2 slots
-// base object Unk_main_vtable_005DB130 at +0x1c (its constructor is called on this before the vptr store)
 // RTTI: nn::boss::NsaList
 class Unk_main_vtable_005DB214 {
 public:

@@ -17,7 +17,6 @@ struct Unk_main_vtable_005DBA50_Poly {
 //   base ...::CameraViewUpdater at +0x0
 class Unk_main_vtable_005DBA50 {
 public:
-    Unk_main_vtable_005DBA50();  // ctor code.bin:00306DF4 code.bin:00306ECC
     virtual ~Unk_main_vtable_005DBA50();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 3 (parameters: lower bound from code)

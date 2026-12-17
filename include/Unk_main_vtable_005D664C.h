@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D664C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D50E0.h"
 #include "Unk_main_vtable_005D6B90.h"
 
 
@@ -24,7 +23,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     u8 unk_20[0x1c];
-    Unk_main_vtable_005D50E0 *m_3c;  // +0x3c, 1 fn
+    void * m_3c;  // +0x3c, 1 fn
 };
 
 // 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent

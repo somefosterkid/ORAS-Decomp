@@ -6,24 +6,14 @@
 
 
 // module code.bin; vtable of 3 slots
-// base object Unk_main_vtable_005D6470 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: (long name, see classgraph.json)
 //   base ...::DDLDeclarations at +0x0 (Unk_main_vtable_005D6470)
 class Unk_main_vtable_005D9120 {
 public:
-    Unk_main_vtable_005D9120();  // ctor code.bin:0028A1A4 code.bin:00502520 code.bin:005317B4
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    u8 unk_4[0x4];
-    u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x18];
-    u32 m_24;  // +0x24, 1 fn
-    u8 m_28;  // +0x28, 1 fn
-    u8 unk_29[0x3];
-    u32 m_2c;  // +0x2c, 1 fn
-    u8 m_30;  // +0x30, 1 fn
 };
 
-// 32-bit layout: at least 0x31 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
 #endif

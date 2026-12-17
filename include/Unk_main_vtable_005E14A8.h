@@ -24,13 +24,19 @@ public:
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x7];
     u8 m_24;  // +0x24, 2 fn
-    u8 unk_25[0x1b];
-    u32 m_40;  // +0x40, 3 fn
+    u8 unk_25[0x3];
+    u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 1 fn
+    u32 m_34;  // +0x34, 1 fn
+    u32 m_38;  // +0x38, 1 fn
+    u32 m_3c;  // +0x3c, 1 fn
+    u32 m_40;  // +0x40, 4 fn
     u8 m_44;  // +0x44, 3 fn
     u8 unk_45[0x3];
-    Unk_main_vtable_005E14A8_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
-    Unk_main_vtable_005E14A8_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
-    Unk_main_vtable_005E14A8_Poly *m_50;  // +0x50, 1 fn, slots called 0x4
+    Unk_main_vtable_005E14A8_Poly *m_48;  // +0x48, 3 fn, slots called 0x4
+    Unk_main_vtable_005E14A8_Poly *m_4c;  // +0x4c, 3 fn, slots called 0x4
+    Unk_main_vtable_005E14A8_Poly *m_50;  // +0x50, 2 fn, slots called 0x4
     Unk_main_vtable_005E14A8_Poly *m_54;  // +0x54, 2 fn, slots called 0x4
     u32 m_58;  // +0x58, 2 fn
     void * m_5c;  // +0x5c, 3 fn
@@ -38,9 +44,9 @@ public:
     void * m_64;  // +0x64, 3 fn
     u32 m_68;  // +0x68, 2 fn
     u8 unk_6C[0x8];
-    void * m_74;  // +0x74, 1 fn
+    void * m_74;  // +0x74, 2 fn
     u8 unk_78[0x4];
-    void * m_7c;  // +0x7c, 1 fn
+    void * m_7c;  // +0x7c, 2 fn
 };
 
 // 32-bit layout: at least 0x80 bytes (highest member seen); allocation sites disagree or are absent

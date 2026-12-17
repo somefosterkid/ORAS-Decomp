@@ -17,7 +17,6 @@ struct Unk_main_vtable_005DBAA0_Poly {
 //   base ...::CameraProjectionUpdater at +0x0
 class Unk_main_vtable_005DBAA0 {
 public:
-    Unk_main_vtable_005DBAA0();  // ctor code.bin:00309388 code.bin:003094A4
     virtual ~Unk_main_vtable_005DBAA0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)

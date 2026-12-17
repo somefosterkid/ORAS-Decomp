@@ -20,7 +20,6 @@ struct Unk_main_vtable_005D62C0_Poly {
 //   base nn::nex::Protocol at +0x0
 class Unk_main_vtable_005D62C0 {
 public:
-    Unk_main_vtable_005D62C0();  // ctor code.bin:00171964
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -51,5 +50,5 @@ public:
     u32 m_2c;  // +0x2c, 2 fn
 };
 
-// 32-bit layout: at least 0x30 bytes (highest member seen); allocation size 0x44,98 is smaller than the members seen
+// 32-bit layout: at least 0x30 bytes (highest member seen); allocation sites disagree or are absent
 #endif

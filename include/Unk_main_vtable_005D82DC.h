@@ -11,12 +11,11 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D9A3C)
 class Unk_main_vtable_005D82DC : public Unk_main_vtable_005D9A3C {
 public:
-    Unk_main_vtable_005D82DC();  // ctor code.bin:00272194 code.bin:00284B58
-    Unk_main_vtable_005D82DC(u32 a1);  // ctor code.bin:00570250
+    Unk_main_vtable_005D82DC();  // ctor code.bin:00272194
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u32 m_4;  // +0x4, 2 fn
-    u32 m_8;  // +0x8, 2 fn
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
 };
 

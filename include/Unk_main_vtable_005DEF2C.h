@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DEF2C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DEEC4.h"
 
 
 // module code.bin; vtable of 6 slots
@@ -38,7 +37,7 @@ public:
     f32 m_60;  // +0x60, 2 fn
     f32 m_64;  // +0x64, 2 fn
     f32 m_68;  // +0x68, 2 fn
-    Unk_main_vtable_005DEEC4 *m_6c;  // +0x6c, 2 fn
+    void * m_6c;  // +0x6c, 2 fn
     void * m_70;  // +0x70, 2 fn
     u32 m_74;  // +0x74, 2 fn
     u32 m_78;  // +0x78, 2 fn

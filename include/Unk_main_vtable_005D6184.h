@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D6184_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DAC58.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D6184_Poly {
@@ -13,16 +12,15 @@ struct Unk_main_vtable_005D6184_Poly {
 };
 
 // module code.bin; vtable of 2 slots
-// base object Unk_main_vtable_005DAC58 at +0x48 (its constructor is called on this before the vptr store)
 // RTTI: nn::nex::MutexPrimitive
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D6184 {
 public:
-    Unk_main_vtable_005D6184();  // ctor code.bin:0018B220 code.bin:00225598 code.bin:002277CC code.bin:00240614 code.bin:00241610 code.bin:00265204 code.bin:0026D504 code.bin:0026E970 code.bin:0052FB30 code.bin:0052FBC4 code.bin:005300B4 code.bin:005304DC code.bin:005305DC
+    Unk_main_vtable_005D6184();  // ctor code.bin:0018B220 code.bin:00225598 code.bin:002277CC code.bin:00241610 code.bin:00265204 code.bin:0026D504 code.bin:0026E970 code.bin:0052FB30 code.bin:0052FBC4 code.bin:005304DC code.bin:005305DC
     Unk_main_vtable_005D6184(u32 a1, u32 a2);  // ctor code.bin:003B6960
     virtual ~Unk_main_vtable_005D6184();  // slots 0,1
     void * m_4;  // +0x4, 15 fn
-    Unk_main_vtable_005D6184_Poly *m_8;  // +0x8, 17 fn, slots called 0x4,0x8
+    Unk_main_vtable_005D6184_Poly *m_8;  // +0x8, 16 fn, slots called 0x4,0x8
     Unk_main_vtable_005D6184_Poly *m_c;  // +0xc, 6 fn, slots called 0x4
     Unk_main_vtable_005D6184_Poly *m_10;  // +0x10, 9 fn, slots called 0x4
     Unk_main_vtable_005D6184_Poly *m_14;  // +0x14, 6 fn, slots called 0x4
@@ -48,7 +46,7 @@ public:
     void * m_64;  // +0x64, 4 fn
     u32 m_68;  // +0x68, 1 fn
     u8 unk_6C[0xc];
-    Unk_main_vtable_005DAC58 *m_78;  // +0x78, 1 fn, slots called 0x4
+    Unk_main_vtable_005D6184_Poly *m_78;  // +0x78, 1 fn, slots called 0x4
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
     u8 unk_84[0xc];
@@ -62,61 +60,26 @@ public:
     u8 unk_D4[0x10];
     u32 m_e4;  // +0xe4, 2 fn
     u32 m_e8;  // +0xe8, 3 fn
-    u32 m_ec;  // +0xec, 2 fn
-    u8 m_f0;  // +0xf0, 1 fn
-    u8 unk_F1[0x3];
-    u32 m_f4;  // +0xf4, 1 fn
-    u32 m_f8;  // +0xf8, 2 fn
-    u32 m_fc;  // +0xfc, 2 fn
+    u32 m_ec;  // +0xec, 1 fn
+    u8 unk_F0[0x8];
+    u32 m_f8;  // +0xf8, 1 fn
+    u32 m_fc;  // +0xfc, 1 fn
     u32 m_100;  // +0x100, 2 fn
-    u8 m_104;  // +0x104, 1 fn
-    u8 unk_105[0x3];
-    u32 m_108;  // +0x108, 1 fn
-    u8 unk_10C[0x4];
-    u32 m_110;  // +0x110, 1 fn
-    u32 m_114;  // +0x114, 1 fn
-    Unk_main_vtable_005D6184_Poly *m_118;  // +0x118, 2 fn, slots called 0x4
+    u8 unk_104[0x14];
+    Unk_main_vtable_005D6184_Poly *m_118;  // +0x118, 1 fn, slots called 0x4
     u32 m_11c;  // +0x11c, 2 fn
     u32 m_120;  // +0x120, 4 fn
     u8 unk_124[0xc];
     void * m_130;  // +0x130, 1 fn
     u8 unk_134[0x4];
-    u32 m_138;  // +0x138, 2 fn
+    u32 m_138;  // +0x138, 1 fn
     u32 m_13c;  // +0x13c, 2 fn
     u32 m_140;  // +0x140, 1 fn
-    u8 unk_144[0xc];
-    u32 m_150;  // +0x150, 1 fn
-    u32 m_154;  // +0x154, 1 fn
-    u32 m_158;  // +0x158, 2 fn
-    u32 m_15c;  // +0x15c, 1 fn
-    u32 m_160;  // +0x160, 1 fn
-    u32 m_164;  // +0x164, 1 fn
-    u32 m_168;  // +0x168, 1 fn
-    u32 m_16c;  // +0x16c, 2 fn
-    u32 m_170;  // +0x170, 1 fn
-    u32 m_174;  // +0x174, 1 fn
-    u32 m_178;  // +0x178, 1 fn
-    u32 m_17c;  // +0x17c, 1 fn
-    u32 m_180;  // +0x180, 1 fn
-    u8 m_184;  // +0x184, 1 fn
-    u8 m_185;  // +0x185, 1 fn
-    u8 m_186;  // +0x186, 1 fn
-    u8 m_187;  // +0x187, 1 fn
-    u8 m_188;  // +0x188, 1 fn
-    u8 unk_189[0x3];
-    u32 m_18c;  // +0x18c, 1 fn
-    u8 m_190;  // +0x190, 1 fn
-    u8 unk_191[0x7];
-    u32 m_198;  // +0x198, 1 fn
-    f32 m_19c;  // +0x19c, 1 fn
-    f32 m_1a0;  // +0x1a0, 1 fn
-    f32 m_1a4;  // +0x1a4, 1 fn
-    f32 m_1a8;  // +0x1a8, 1 fn
-    f32 m_1ac;  // +0x1ac, 1 fn
-    f32 m_1b0;  // +0x1b0, 1 fn
-    f32 m_1b4;  // +0x1b4, 1 fn
-    f32 m_1b8;  // +0x1b8, 1 fn
-    u8 unk_1BC[0xa4];
+    u8 unk_144[0x14];
+    u32 m_158;  // +0x158, 1 fn
+    u8 unk_15C[0x10];
+    u32 m_16c;  // +0x16c, 1 fn
+    u8 unk_170[0xf0];
     u32 m_260;  // +0x260, 1 fn
     u8 unk_264[0xb4];
     Unk_main_vtable_005D6184_Poly *m_318;  // +0x318, 1 fn, slots called 0x4

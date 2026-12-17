@@ -5,14 +5,14 @@
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
 
-class Unk_main_vtable_005E1930;
+class Unk_main_vtable_005DDC08;
 
 // module DllSparring; vtable of 50 slots
 // RTTI: ...::SparringWaveActor
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_000192A8 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    Unk_DllSparring_vtable_000192A8(Unk_main_vtable_005E1930 *a1);  // ctor DllSparring:00010C48
+    Unk_DllSparring_vtable_000192A8(Unk_main_vtable_005DDC08 *a1);  // ctor DllSparring:00010C48
     virtual ~Unk_DllSparring_vtable_000192A8();  // slots 0,1
     virtual void vf2();  // slot 2
     f32 m_a8;  // +0xa8, 1 fn

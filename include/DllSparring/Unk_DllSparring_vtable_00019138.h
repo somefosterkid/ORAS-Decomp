@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005E1930;
+class Unk_main_vtable_005DDC08;
 
 // module DllSparring; vtable of 18 slots
 // RTTI: actor::ActorH3DModel
@@ -12,7 +12,7 @@ class Unk_main_vtable_005E1930;
 class Unk_DllSparring_vtable_00019138 {
 public:
     Unk_DllSparring_vtable_00019138();  // ctor DllSparring:0000DB50
-    Unk_DllSparring_vtable_00019138(Unk_main_vtable_005E1930 *a1);  // ctor DllSparring:00010E20
+    Unk_DllSparring_vtable_00019138(Unk_main_vtable_005DDC08 *a1);  // ctor DllSparring:00010E20
     virtual ~Unk_DllSparring_vtable_00019138();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)

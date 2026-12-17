@@ -4,31 +4,26 @@
 
 #include "types.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DFBD4_Poly {
-    virtual void vf0(u32 a1, u32 a2, u32 a3);
-};
 
 // module code.bin; vtable of 2 slots
 // RTTI: gflnet::err::ErrTimeout
 class Unk_main_vtable_005DFBD4 {
 public:
-    Unk_main_vtable_005DFBD4();  // ctor code.bin:00421B5C code.bin:0043132C
+    Unk_main_vtable_005DFBD4();  // ctor code.bin:00421B5C
     Unk_main_vtable_005DFBD4(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // ctor code.bin:004303C4
     virtual ~Unk_main_vtable_005DFBD4();  // slots 0,1
-    u8 m_4;  // +0x4, 1 fn
-    u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 3 fn
-    u32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 3 fn
-    u32 m_14;  // +0x14, 3 fn
-    void * m_18;  // +0x18, 2 fn
-    u8 unk_1C[0x4];
-    void * m_20;  // +0x20, 2 fn
-    void * m_24;  // +0x24, 2 fn
-    u32 m_28;  // +0x28, 2 fn
-    u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 2 fn
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, 2 fn
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 2 fn
+    u32 m_14;  // +0x14, 2 fn
+    u8 m_18;  // +0x18, 1 fn
+    u8 unk_19[0x7];
+    u32 m_20;  // +0x20, 1 fn
+    u32 m_24;  // +0x24, 1 fn
+    u32 m_28;  // +0x28, 1 fn
+    u8 unk_2C[0x4];
+    f32 m_30;  // +0x30, 1 fn
     f32 m_34;  // +0x34, 1 fn
     f32 m_38;  // +0x38, 1 fn
     f32 m_3c;  // +0x3c, 1 fn
@@ -40,7 +35,7 @@ public:
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
     u8 unk_5C[0x4];
-    Unk_main_vtable_005DFBD4_Poly *m_60;  // +0x60, 2 fn, slots called 0x0
+    u32 m_60;  // +0x60, 1 fn
     u8 unk_64[0x4];
     u32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 1 fn

@@ -11,13 +11,11 @@ struct Unk_main_vtable_005D8990_Poly {
 };
 
 // module code.bin; vtable of 18 slots
-// base object Unk_main_vtable_005D66D0 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::JobCallContextCallback
 //   base ...::StepSequenceJob at +0x0
 //   base nn::nex::NonCopyable at +0x0
 class Unk_main_vtable_005D8990 {
 public:
-    Unk_main_vtable_005D8990(u32 a1, u32 a2);  // ctor code.bin:0027B7C0
     virtual ~Unk_main_vtable_005D8990();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -45,11 +43,7 @@ public:
     u32 m_54;  // +0x54, 1 fn
     u8 unk_58[0x18];
     Unk_main_vtable_005D8990_Poly *m_70;  // +0x70, 2 fn, slots called 0x4
-    u8 unk_74[0x4];
 };
 
-// allocated with size 0x78 at 1 constructor call site(s) (32-bit layout)
-#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
-typedef char Unk_main_vtable_005D8990_size_check[(sizeof(Unk_main_vtable_005D8990) == 0x78) ? 1 : -1];  /* object size from the allocation sites */
-#endif
+// 32-bit layout: at least 0x74 bytes (highest member seen); allocation sites disagree or are absent
 #endif

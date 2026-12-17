@@ -9,7 +9,7 @@
 // RTTI: gfl::grp::g3d::UserData
 class Unk_main_vtable_005DE168 {
 public:
-    Unk_main_vtable_005DE168();  // ctor code.bin:0039DFAC code.bin:004CAA50
+    Unk_main_vtable_005DE168();  // ctor code.bin:0039DFAC
     virtual ~Unk_main_vtable_005DE168();  // slots 0,1
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
