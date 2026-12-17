@@ -12,8 +12,10 @@ public:
     virtual void vf1();  // slot 1
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x8];
-    u32 m_10;  // +0x10 (g6t204: from the per-function layouts)
-    u8 unk_14[0x5];
+    u16 m_10;  // +0x10 (g6t397: was u32; +0x12 is a u16 in every user)
+    u16 m_12;  // +0x12 (g6t397: 16-bit load, the 0 test of the 0x1f/0xb slot loops)
+    u16 m_14;  // +0x14 (g6t397: 16-bit load in the matched 004DC110, which switches on it)
+    u8 unk_16[0x3];
     u8 m_19;  // typeinfer: +0x19, 1 fn
     u8 unk_1A[0x2];
     u32 m_1c;  // +0x1c, 1 fn
@@ -49,7 +51,7 @@ public:
     u8 m_13e;  // typeinfer: +0x13e, 2 fn
     u8 unk_13F[0x5];
     f32 m_144;  // typeinfer: +0x144, 1 fn
-    u8 unk_148[0x4];
+    u32 m_148;  // +0x148 (g6t397)
     u8 m_14c;  // typeinfer: +0x14c, 2 fn
     u8 unk_14D[0x1];
     u16 m_14e;  // typeinfer: +0x14e, 3 fn
@@ -90,12 +92,16 @@ public:
     u8 unk_870[0x30];
     void * m_8a0;  // typeinfer: +0x8a0, 3 fn
     void * m_8a4;  // typeinfer: +0x8a4, 2 fn
-    u8 unk_8A8[0x150];
+    u32 m_8a8;  // +0x8a8 (g6t397)
+    u8 unk_8AC[0x14c];
     u8 m_9f8;  // typeinfer: +0x9f8, 1 fn
     u8 unk_9F9[0x3];
     u32 m_9fc;  // typeinfer: +0x9fc, 1 fn
-    u8 unk_A00[0x18];
+    u32 m_a00;  // +0xa00 (g6t397)
+    u8 unk_A04[0x14];
     void * m_a18;  // typeinfer: +0xa18, 1 fn
+    u8 unk_A1C[0x3960];
+    u32 m_437c;  // +0x437c (g6t397: Ghidra's param_1[0x3c].m_ec, stride 0x11c; add r7,r6,#0x4000 + #0x37c in 0006AB04; flag word, tested &0x40000000/&0x20000000)
     // g6t377: fields +0xCA4..+0x126B removed: field::mmodel::MoveModel is 0xAB0 bytes (MoveModel.h); they were
     // battle-side objects glued to this class by typelink through mistyped DllBattle sources
 };

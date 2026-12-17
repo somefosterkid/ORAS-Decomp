@@ -6,6 +6,13 @@
 
 class Unk_main_vtable_005D66D0;
 
+// g6t397: 12-byte table entry (stride 0xc; m_4 is the bound the sub-index is checked against)
+struct Unk_main_vtable_005DAE24_Entry {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+};
+
 // module code.bin; vtable of 2 slots
 // RTTI: ...::UdsMessage
 //   base ...::RootObject at +0x0
@@ -15,7 +22,12 @@ public:
     Unk_main_vtable_005DAE24(u32 a1, Unk_main_vtable_005D66D0 *a2);  // ctor code.bin:002BAF30
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u8 unk_4[0x5dc];
+    u8 unk_4[0x9c];
+    u32 m_a0;  // +0xa0 (g6t397) slot word: low 4 bits = entry index, rest >> 4 = sub-index
+    u8 unk_A4[0x24];
+    Unk_main_vtable_005DAE24_Entry *m_c8;  // +0xc8 (g6t397) table of m_cc entries
+    s32 m_cc;  // +0xcc (g6t397) entry count (compared signed with the index)
+    u8 unk_D0[0x510];
     u16 m_5e0;  // +0x5e0, 2 fn
     u8 m_5e2;  // +0x5e2, 2 fn
     u8 m_5e3;  // +0x5e3, 2 fn
