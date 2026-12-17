@@ -1,15 +1,19 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
+// actioncmdgen (g6t521): generated base + inline constructor from the game's constructor stores
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00109320_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00109320_H
 
 #include "types.h"
+#include "DllField/ActionCmdBase.h"
+#include "DllField/ActionCmdFns.h"
 
 
 // module DllField; vtable of 4 slots
 // RTTI: ...::ActionCmdPauseDirON
 //   base ...::ActionCmdBase at +0x0
-class Unk_DllField_vtable_00109320 {
+class Unk_DllField_vtable_00109320 : public ActionCmdBase {
 public:
+    Unk_DllField_vtable_00109320() { m_start = f_DllField_00045494; m_count = 1; }
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
