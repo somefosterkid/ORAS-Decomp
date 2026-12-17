@@ -5,29 +5,50 @@
 #include <stddef.h>
 
 // The classes, virtual slots and field names are guesses; only the offsets and vtable slots are the game's.
+// g6t557: a float in a struct: Init compares the value with vcmp.f32, but every copy is a struct copy through core
+// registers (ldr/str, --no_allow_fpreg_for_nonfpdata), so the components are this wrapper, not bare f32.
+union Unk_StepValue {
+    f32 m_value;
+    s32 m_bits;
+};
+
 struct Unk_Vec3i {
-    s32 x;
-    s32 y;
-    s32 z;
+    Unk_StepValue x;
+    Unk_StepValue y;
+    Unk_StepValue z;
 };
 
 struct Unk_Vec3Track {
     virtual ~Unk_Vec3Track();  // slot 0 (+0x00) D1, slot 1 (+0x04) D0
     virtual void vf2();        // slot 2 (+0x08)
-    virtual const s32* Step(); // slot 3 (+0x0C)
+    virtual const Unk_StepValue* Step(); // slot 3 (+0x0C)
 };
 
-// an X/Y/Z track that moves one component (owned and deleted by the stepper)
-struct Unk_Vec3LinearTrack : Unk_Vec3Track {
-    Unk_Vec3LinearTrack(s32 start, s32 end, s32 duration);
-    virtual ~Unk_Vec3LinearTrack();
-    virtual const s32* Step();
-    s32 m_start;     // +0x04
-    s32 m_end;       // +0x08
-    s32 m_current;   // +0x0C
+// g6t557: the value-holding base whose constructor fills the fields (the game stores the base vptr, the fields, then
+// the derived vptr last); the endpoints come by reference (the game reloads *start for m_current after storing m_start).
+struct Unk_Vec3LinearTrackBase : Unk_Vec3Track {
+    Unk_Vec3LinearTrackBase(const Unk_StepValue& start, const Unk_StepValue& end, s32 duration) {
+        m_start = start;
+        m_current = start;
+        m_end = end;
+        m_duration = duration;
+        m_unk10 = 0;
+        m_done = 0;
+    }
+    Unk_StepValue m_start;     // +0x04
+    Unk_StepValue m_end;       // +0x08
+    Unk_StepValue m_current;   // +0x0C
     s32 m_unk10;     // +0x10
     s32 m_duration;  // +0x14
     u8 m_done;       // +0x18
+};
+
+// an X/Y/Z track that moves one component (owned and deleted by the stepper)
+struct Unk_Vec3LinearTrack : Unk_Vec3LinearTrackBase {
+    Unk_Vec3LinearTrack(const Unk_StepValue& start, const Unk_StepValue& end, s32 duration)
+        : Unk_Vec3LinearTrackBase(start, end, duration) {}
+    virtual ~Unk_Vec3LinearTrack();
+    virtual const Unk_StepValue* Step();
 };
 
 struct Unk_Vec3StepperHeap;

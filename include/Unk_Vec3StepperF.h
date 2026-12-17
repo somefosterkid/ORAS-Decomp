@@ -22,7 +22,7 @@ struct Unk_Vec3FloatTrackBase : Unk_Vec3Track {
 };
 struct Unk_Vec3FloatLinearTrack : Unk_Vec3FloatTrackBase {
     Unk_Vec3FloatLinearTrack(const f32* from, const f32* to, s32 duration) : Unk_Vec3FloatTrackBase(from, to, duration) {}
-    virtual const s32* Step();
+    virtual const Unk_StepValue* Step();
 };
 
 // the class (vtable 0xE61D0); slot 7 is Init
