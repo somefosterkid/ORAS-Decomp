@@ -19,7 +19,6 @@ class Unk_main_vtable_005DE7DC {
 public:
     Unk_main_vtable_005DE7DC(Unk_main_vtable_005E1930 *a1, u32 a2);  // ctor code.bin:003B0208
     virtual ~Unk_main_vtable_005DE7DC();  // slots 0,1
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     void * m_4;  // +0x4, 3 fn
     Unk_main_vtable_005DE7DC_Poly *m_8;  // +0x8, 3 fn, slots called 0xc
     u32 m_c;  // +0xc, 1 fn

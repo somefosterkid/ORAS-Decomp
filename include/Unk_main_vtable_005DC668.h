@@ -14,7 +14,6 @@ struct Unk_main_vtable_005DC668_Node {
 class Unk_main_vtable_005DC668 {
 public:
     virtual ~Unk_main_vtable_005DC668();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2() = 0;
 
     u8 m_unk4;

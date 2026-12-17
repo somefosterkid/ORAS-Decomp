@@ -19,7 +19,6 @@ class Unk_DllBattle_vtable_000E61D0 {
 public:
     Unk_DllBattle_vtable_000E61D0(u32 a1, u32 a2, f32 f0);  // ctor DllBattle:000620D0
     virtual ~Unk_DllBattle_vtable_000E61D0();  // slots 0,1
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

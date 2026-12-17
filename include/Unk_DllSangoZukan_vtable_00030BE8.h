@@ -41,7 +41,6 @@ struct Unk_ZukanLayer {
 // Guessed class: same destructor shape as Unk_DllSangoZukan_vtable_00030A5C.
 struct Unk_DllSangoZukan_vtable_00030BE8 {
     virtual ~Unk_DllSangoZukan_vtable_00030BE8();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();  // slot 2 (typeinfer: vtable of 17 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 17 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 17 slots in the binary)

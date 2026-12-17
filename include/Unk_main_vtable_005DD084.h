@@ -12,7 +12,6 @@ public:
 class Unk_main_vtable_005DD084 {
 public:
     virtual ~Unk_main_vtable_005DD084();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();

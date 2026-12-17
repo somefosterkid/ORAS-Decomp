@@ -9,7 +9,6 @@
 
 struct Unk_main_vtable_005DE84C {
     virtual ~Unk_main_vtable_005DE84C();   // slots 0 and 1
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     void* m_4;   // +0x4 [ldr,str]
     u8 m_8;   // +0x8 [ldrb,strb]

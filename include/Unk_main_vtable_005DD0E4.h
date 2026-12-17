@@ -20,7 +20,6 @@ extern "C" Unk_main_vtable_005DD0E4_Row data_0057B4D8[];
 class Unk_main_vtable_005DD0E4 {
 public:
     virtual ~Unk_main_vtable_005DD0E4();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();

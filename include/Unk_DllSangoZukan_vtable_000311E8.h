@@ -8,7 +8,6 @@ void f_DllSangoZukan_00000228(void* allocation);
 // Guessed class: only the offsets are the game's. Slot 2 is a function of its own.
 struct Unk_DllSangoZukan_vtable_000311E8 {
     virtual ~Unk_DllSangoZukan_vtable_000311E8();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();
     u8 unk_4[0x18];
     void* m_allocation1C;       // +0x1c

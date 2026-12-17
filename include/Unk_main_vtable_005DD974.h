@@ -11,7 +11,6 @@ extern void sub_0037432C(void *obj, u32 arg);
 class Unk_main_vtable_005DD974 {
 public:
     virtual ~Unk_main_vtable_005DD974();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)

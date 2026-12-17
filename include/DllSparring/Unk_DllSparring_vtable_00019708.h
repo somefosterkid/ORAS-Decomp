@@ -20,7 +20,6 @@ struct Unk_DllSparring_vtable_00019708_Owned {
 // Base 0x10 bytes (vptr, m_4, m_8, the owned object at +0xC); members from the slots follow.
 struct Unk_DllSparring_vtable_00019708 : Unk_DllSparring_vtable_000198A8 {
     virtual ~Unk_DllSparring_vtable_00019708();
-    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     void* m_10;
     f32 m_14;
     u32 m_18;
