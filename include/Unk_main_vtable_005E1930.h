@@ -24,11 +24,11 @@ public:
 // g6t485: typed by hand from the asm of the factory (Rev 2 0x0049E680 / v1.4 0x0049E884: new (heap) of 0x48 bytes,
 // every member cleared, m_c = {0x57, 0x58}, then the set-up method Rev 2 0x00495438), Finalize (0x00495788) and the
 // 71 functions that read the singleton data_0062F818. sizeof 0x48 in the 32-bit game; nothing lives past +0x44.
-struct Unk_main_vtable_005DE60C;   // heap holder (+0x4: the child heap it owns); include/Unk_StructorLayouts.h
-class Unk_main_vtable_005DD6F8;    // 0x78-byte object built by sub_0011CA2C (Rev 2 0x0011C94C)
-class Unk_main_vtable_005E19E4;    // RTTI DressUpIHeroCore (base of DressUp{Field,Battle}Hero{,ine}Core)
-struct Unk_main_vtable_005E1BF4;   // registered per slot by sub_0049EC38
-class Unk_main_vtable_005E1C1C;    // RTTI DressUpResourceManager (0x70 bytes, made by the set-up method)
+#include "Unk_StructorLayouts.h"             // Unk_main_vtable_005DE60C: heap holder (+0x4: the child heap it owns)
+#include "Unk_main_vtable_005DD6F8.h"        // 0x78-byte object built by sub_0011CA2C (Rev 2 0x0011C94C)
+#include "Unk_main_vtable_005E19E4.h"        // RTTI DressUpIHeroCore (base of DressUp{Field,Battle}Hero{,ine}Core)
+#include "main/Unk_main_vtable_005E1BF4.h"   // registered per slot by sub_0049EC38
+#include "Unk_main_vtable_005E1C1C.h"        // RTTI DressUpResourceManager (0x70 bytes, made by the set-up method)
 
 class Unk_main_vtable_005E1930 : public Unk_main_Singleton_DressUpManager {
 public:
