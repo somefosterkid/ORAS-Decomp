@@ -11,7 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_DllFieldEventEntranceIn_vtable_00002818)
 class Unk_DllFieldEventEntranceIn_vtable_000028E0 : public Unk_DllFieldEventEntranceIn_vtable_00002818 {
 public:
-    Unk_DllFieldEventEntranceIn_vtable_000028E0();  // ctor DllFieldEventEntranceIn:000005D8
+    explicit Unk_DllFieldEventEntranceIn_vtable_000028E0(void* heap) : Unk_DllFieldEventEntranceIn_vtable_00002818(heap) {}
     virtual ~Unk_DllFieldEventEntranceIn_vtable_000028E0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -24,6 +24,7 @@ public:
     u16 m_58;  // +0x58, 1 fn
     u8 m_5a;  // +0x5a, 1 fn
     u8 m_5b;  // +0x5b, 1 fn
+    u8 unk_tail[0x8];  // up to the 0x64 bytes the factory allocates
 };
 
 // 32-bit layout: at least 0x5c bytes (highest member seen); allocation sites disagree or are absent
