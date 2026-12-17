@@ -1,0 +1,30 @@
+//! DllBattle:0x00054EFC sub_DllBattle_00054EFC
+// twin of DllBattle:0x00054394 sub_DllBattle_00054394 (tools/g6/twinxfer.py, distance 0)
+//@flags: O2
+#include "types.h"
+#include "DllBattle/Unk_DllBattle_Seq54394.h"
+extern "C" s32 sub_DllBattle_00000508(s32 a, s32 b);
+extern "C" s32 sub_DllBattle_00001020(s32 a, s32 b);
+extern "C" s32 sub_DllBattle_00001668(s32 *a, s32 b, s32 c);
+extern "C" s32 sub_DllBattle_000016B0(u8 *a, s32 b, s32 c, s32 d);
+extern "C" s32 sub_DllBattle_000016E8(u8 *a, s32 b, s32 c, s32 d);
+extern "C" void sub_DllBattle_000565E4(Unk_DllBattle_Seq54394 *a, s32 b, s32 c);
+extern "C" void sub_DllBattle_00064AAC(s32 a, s32 b, s32 *c);
+extern s32 data_DllBattle_00104AC8[];
+extern "C" void sub_DllBattle_00054EFC(Unk_DllBattle_Seq54394 *p)
+{
+    s32 buf[5];
+    sub_DllBattle_000016B0(&p->m_04, p->m_f4, 0x53, 1);
+    sub_DllBattle_000016B0(&p->m_04, p->m_f4, 0x5c, 1);
+    sub_DllBattle_000016B0(&p->m_04, p->m_f4, 0x5e, 1);
+    sub_DllBattle_000565E4(p, p->m_f4, 4);
+    s32 h = sub_DllBattle_00001020(p->m_f4, 0x5c);
+    s32 i = data_DllBattle_00104AC8[5];
+    s32 a = p->m_1c;
+    if (i == 0xffff) i = p->m_34;
+    s32 v = sub_DllBattle_00000508(a, i);
+    sub_DllBattle_00001668(buf, v, 6);
+    sub_DllBattle_00064AAC(h, 0, buf);
+    buf[0] = 1;
+    sub_DllBattle_000016E8(&p->m_04, p->m_f4, 0xc, 1);
+}
