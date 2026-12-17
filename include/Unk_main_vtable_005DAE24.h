@@ -24,10 +24,18 @@ public:
     virtual void vf1();  // slot 1
     u8 unk_4[0x9c];
     u32 m_a0;  // +0xa0 (g6t397) slot word: low 4 bits = entry index, rest >> 4 = sub-index
-    u8 unk_A4[0x24];
+    u32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
+    u32 m_a8;  // fieldinfer: +0xa8, 1 fn (asm)
+    u8 unk_AC[0xc];
+    u32 m_b8;  // fieldinfer: +0xb8, 1 fn (asm)
+    u32 m_bc;  // fieldinfer: +0xbc, 2 fn (asm)
+    u8 unk_C0[0x8];
     Unk_main_vtable_005DAE24_Entry *m_c8;  // +0xc8 (g6t397) table of m_cc entries
     s32 m_cc;  // +0xcc (g6t397) entry count (compared signed with the index)
-    u8 unk_D0[0x510];
+    u8 unk_D0[0x28];
+    u32 m_f8;  // fieldinfer: +0xf8, 1 fn (asm)
+    u32 m_fc;  // fieldinfer: +0xfc, 1 fn (asm)
+    u8 unk_100[0x4e0];
     u16 m_5e0;  // +0x5e0, 2 fn
     u8 m_5e2;  // +0x5e2, 2 fn
     u8 m_5e3;  // +0x5e3, 2 fn

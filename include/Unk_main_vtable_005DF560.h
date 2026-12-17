@@ -5,13 +5,18 @@
 #include "types.h"
 
 
+class Unk_DllField_flow_000781B8_A0;
+class Unk_main_flow_0019C348_A2;
+
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DF560 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x8];
+    u8 unk_8[0x4];
+    u16 m_c;  // fieldinfer: +0xc, 5 fn (asm)
+    u16 m_e;  // fieldinfer: +0xe, 2 fn (asm)
     u16 m_10;  // +0x10 (g6t397: was u32; +0x12 is a u16 in every user)
     u16 m_12;  // +0x12 (g6t397: 16-bit load, the 0 test of the 0x1f/0xb slot loops)
     u16 m_14;  // +0x14 (g6t397: 16-bit load in the matched 004DC110, which switches on it)
@@ -26,32 +31,33 @@ public:
     u8 unk_EA[0x2];
     u32 m_ec;  // +0xec, 1 fn
     u32 m_f0;  // +0xf0, 1 fn
-    u32 m_f4;  // +0xf4, 1 fn
+    f32 m_f4;  // +0xf4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_f8;  // +0xf8, 1 fn
     u32 m_fc;  // +0xfc, 1 fn
     u32 m_100;  // +0x100, 1 fn
     u32 m_104;  // +0x104, 1 fn
-    u32 m_108;  // +0x108, 1 fn
-    u32 m_10c;  // +0x10c, 1 fn
-    u32 m_110;  // +0x110, 1 fn
-    u8 unk_114[0x4];
+    f32 m_108;  // +0x108, 1 fn  // fieldinfer: was u32, 11 fn (asm)
+    Unk_DllField_flow_000781B8_A0 *m_10c;  // +0x10c, 1 fn  // fieldinfer: was u32, 4 fn (asm)
+    f32 m_110;  // +0x110, 1 fn  // fieldinfer: was u32, 11 fn (asm)
+    f32 m_114;  // fieldinfer: +0x114, 1 fn (asm)
     f32 m_118;  // +0x118, 1 fn
-    u32 m_11c;  // typeinfer: +0x11c, 4 fn
+    f32 m_11c;  // typeinfer: +0x11c, 4 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_120[0x2];
     u8 m_122;  // typeinfer: +0x122, 2 fn
     u8 unk_123[0x6];
     u8 m_129;  // typeinfer: +0x129, 1 fn
     u16 m_12a;  // typeinfer: +0x12a, 1 fn
-    u8 unk_12C[0x4];
+    f32 m_12c;  // fieldinfer: +0x12c, 1 fn (asm)
     u8 m_130;  // typeinfer: +0x130, 2 fn
     u8 unk_131[0x6];
     u8 m_137;  // typeinfer: +0x137, 1 fn
     u16 m_138;  // typeinfer: +0x138, 1 fn
     u8 unk_13A[0x4];
     u8 m_13e;  // typeinfer: +0x13e, 2 fn
-    u8 unk_13F[0x5];
+    u8 unk_13F[0x1];
+    f32 m_140;  // fieldinfer: +0x140, 1 fn (asm)
     f32 m_144;  // typeinfer: +0x144, 1 fn
-    u32 m_148;  // +0x148 (g6t397)
+    f32 m_148;  // +0x148 (g6t397)  // fieldinfer: was u32, 16 fn (asm)
     u8 m_14c;  // typeinfer: +0x14c, 2 fn
     u8 unk_14D[0x1];
     u16 m_14e;  // typeinfer: +0x14e, 3 fn
@@ -89,18 +95,45 @@ public:
     u32 m_864;  // typeinfer: +0x864, 1 fn
     u32 m_868;  // typeinfer: +0x868, 1 fn
     u32 m_86c;  // typeinfer: +0x86c, 1 fn
-    u8 unk_870[0x30];
+    u8 unk_870[0x17];
+    u8 m_887;  // fieldinfer: +0x887, 2 fn (asm)
+    u8 unk_888[0x2];
+    u8 m_88a;  // fieldinfer: +0x88a, 1 fn (asm)
+    u8 unk_88B[0x3];
+    u8 m_88e;  // fieldinfer: +0x88e, 1 fn (asm)
+    u8 m_88f;  // fieldinfer: +0x88f, 1 fn (asm)
+    s8 m_890;  // fieldinfer: +0x890, 1 fn (asm)
+    s8 m_891;  // fieldinfer: +0x891, 1 fn (asm)
+    s8 m_892;  // fieldinfer: +0x892, 1 fn (asm)
+    u8 unk_893[0x9];
+    void *m_89c;  // fieldinfer: +0x89c, 2 fn (asm)
     void * m_8a0;  // typeinfer: +0x8a0, 3 fn
     void * m_8a4;  // typeinfer: +0x8a4, 2 fn
-    u32 m_8a8;  // +0x8a8 (g6t397)
-    u8 unk_8AC[0x14c];
+    f32 m_8a8;  // +0x8a8 (g6t397)  // fieldinfer: was u32, 1 fn (asm)
+    u8 unk_8AC[0x8];
+    void *m_8b4;  // fieldinfer: +0x8b4, 16 fn (asm)
+    u32 m_8b8;  // fieldinfer: +0x8b8, 2 fn (asm)
+    Unk_main_flow_0019C348_A2 *m_8bc;  // fieldinfer: +0x8bc, 2 fn (asm)
+    u8 unk_8C0[0x12c];
+    void *m_9ec;  // fieldinfer: +0x9ec, 1 fn (asm)
+    u16 m_9f0;  // fieldinfer: +0x9f0, 1 fn (asm)
+    u16 m_9f2;  // fieldinfer: +0x9f2, 1 fn (asm)
+    u16 m_9f4;  // fieldinfer: +0x9f4, 1 fn (asm)
+    u16 m_9f6;  // fieldinfer: +0x9f6, 4 fn (asm)
     u8 m_9f8;  // typeinfer: +0x9f8, 1 fn
     u8 unk_9F9[0x3];
     u32 m_9fc;  // typeinfer: +0x9fc, 1 fn
     u32 m_a00;  // +0xa00 (g6t397)
-    u8 unk_A04[0x14];
+    u8 unk_A04[0xc];
+    void *m_a10;  // fieldinfer: +0xa10, 1 fn (asm)
+    void *m_a14;  // fieldinfer: +0xa14, 1 fn (asm)
     void * m_a18;  // typeinfer: +0xa18, 1 fn
-    u8 unk_A1C[0x3960];
+    u8 m_a1c;  // fieldinfer: +0xa1c, 3 fn (asm)
+    u8 unk_A1D[0x3];
+    u32 m_a20;  // fieldinfer: +0xa20, 1 fn (asm)
+    u8 unk_A24[0x8];
+    u8 m_a2c;  // fieldinfer: +0xa2c, 2 fn (asm)
+    u8 unk_A2D[0x394f];
     u32 m_437c;  // +0x437c (g6t397: Ghidra's param_1[0x3c].m_ec, stride 0x11c; add r7,r6,#0x4000 + #0x37c in 0006AB04; flag word, tested &0x40000000/&0x20000000)
     // g6t377: fields +0xCA4..+0x126B removed: field::mmodel::MoveModel is 0xAB0 bytes (MoveModel.h); they were
     // battle-side objects glued to this class by typelink through mistyped DllBattle sources

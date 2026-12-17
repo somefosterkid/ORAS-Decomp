@@ -17,7 +17,8 @@ public:
 
     u32 m_4;
     u32 m_8;
-    u8 unk_C[0x10];  // typeinfer: highest offset the code touches
+    u32 m_c;  // fieldinfer: +0xc, 4 fn (asm)
+    u8 unk_10[0xc];
 };
 
 // released with sub_0037432C(this, 0)

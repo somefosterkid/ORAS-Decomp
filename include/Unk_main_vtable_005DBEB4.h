@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_DllField_vtable_00107604;
+
 // module code.bin; vtable of 7 slots
 // RTTI: nw::lyt::Drawer
 //   base nw::font::RectDrawer at +0x0
@@ -30,7 +32,7 @@ public:
     u8 m_27;  // +0x27, 2 fn
     u8 unk_28[0x68];
     u32 m_90;  // +0x90, 2 fn
-    u32 m_94;  // +0x94, 2 fn
+    Unk_DllField_vtable_00107604 *m_94;  // +0x94, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_98[0x1a8];
     u32 m_240;  // +0x240, 1 fn
     u32 m_244;  // +0x244, 1 fn
@@ -47,24 +49,25 @@ public:
     u8 unk_458[0x200];
     f32 m_658;  // +0x658, 2 fn
     f32 m_65c;  // +0x65c, 1 fn
-    u8 unk_660[0x4];
+    f32 m_660;  // fieldinfer: +0x660, 2 fn (asm)
     f32 m_664;  // +0x664, 2 fn
     u32 m_668;  // +0x668, 1 fn
-    u32 m_66c;  // +0x66c, 2 fn
+    void *m_66c;  // +0x66c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_670;  // +0x670, 2 fn
     void * m_674;  // +0x674, 2 fn
-    u32 m_678;  // +0x678, 2 fn
+    void *m_678;  // +0x678, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_67c;  // +0x67c, 1 fn
     u32 m_680;  // +0x680, 2 fn
     u32 m_684;  // +0x684, 1 fn
-    u8 unk_688[0x8];
+    u32 m_688;  // fieldinfer: +0x688, 1 fn (asm)
+    void *m_68c;  // fieldinfer: +0x68c, 1 fn (asm)
     u8 m_690;  // +0x690, 2 fn
     u8 unk_691[0x3];
     u32 m_694;  // +0x694, 1 fn
     u32 m_698;  // +0x698, 1 fn
     u32 m_69c;  // +0x69c, 1 fn
     u8 m_6a0;  // +0x6a0, 1 fn
-    u8 unk_6A1[0x1];
+    u8 m_6a1;  // fieldinfer: +0x6a1, 1 fn (asm)
     u8 m_6a2;  // +0x6a2, 1 fn
 };
 

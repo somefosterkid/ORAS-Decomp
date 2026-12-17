@@ -122,24 +122,27 @@ public:
     Unk_main_vtable_005DAC48_Poly *m_a4;  // +0xa4, 2 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_a8;  // +0xa8, 4 fn, slots called 0x4
     u32 m_ac;  // +0xac, 2 fn
-    u32 m_b0;  // +0xb0, 2 fn
+    void *m_b0;  // +0xb0, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_b4;  // +0xb4, 4 fn
     u32 m_b8;  // +0xb8, 5 fn
     Unk_main_vtable_005DAC48_Poly *m_bc;  // +0xbc, 8 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_c0;  // +0xc0, 3 fn, slots called 0x4
     u8 m_c4;  // +0xc4, 2 fn
     u8 unk_C5[0x3];
-    u32 m_c8;  // +0xc8, 5 fn
+    f32 m_c8;  // +0xc8, 5 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_cc;  // +0xcc, 1 fn
     u8 unk_CD[0x3];
     u8 m_d0;  // +0xd0, 5 fn
     u8 unk_D1[0x7];
     void * m_d8;  // +0xd8, 5 fn
-    u8 unk_DC[0x14];
+    u8 unk_DC[0x4];
+    u8 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
+    u8 unk_E1[0xf];
     u8 m_f0;  // +0xf0, 1 fn
     u8 unk_F1[0x7];
     u32 m_f8;  // +0xf8, 2 fn
-    u8 unk_FC[0x8];
+    u8 unk_FC[0x4];
+    u32 m_100;  // fieldinfer: +0x100, 1 fn (asm)
     void * m_104;  // +0x104, 1 fn
     u32 m_108;  // +0x108, 1 fn
     u8 unk_10C[0xc];
@@ -148,7 +151,9 @@ public:
     Unk_main_vtable_005DAC48_Poly *m_120;  // +0x120, 4 fn, slots called 0x28,0x2c
     u32 m_124;  // +0x124, 1 fn
     u32 m_128;  // +0x128, 1 fn
-    u8 unk_12C[0x14];
+    u8 unk_12C[0x4];
+    u8 m_130;  // fieldinfer: +0x130, 1 fn (asm)
+    u8 unk_131[0xf];
     u32 m_140;  // +0x140, 3 fn
     u32 m_144;  // +0x144, 1 fn
     u8 unk_148[0x4];
@@ -177,7 +182,7 @@ public:
     u8 m_bdc;  // +0xbdc, 1 fn
     u8 unk_BDD[0x7];
     u32 m_be4;  // +0xbe4, 1 fn
-    u8 unk_BE8[0x4];
+    u32 m_be8;  // fieldinfer: +0xbe8, 1 fn (asm)
     u32 m_bec;  // +0xbec, 1 fn
     u32 m_bf0;  // +0xbf0, 1 fn
     u32 m_bf4;  // +0xbf4, 1 fn

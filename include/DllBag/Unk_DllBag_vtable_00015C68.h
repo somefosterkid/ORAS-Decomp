@@ -15,15 +15,22 @@ public:
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2, DllBag:0000A0B4; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllBag:000072A8
     virtual ~Unk_DllBag_vtable_00015C68();  // slots 4,5 (D1,D0), DllBag:00011D98
-    u8 unk_4[0x4];
+    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
     Unk_DllBag_MainSystemWork *m_8;  // +0x8, 28 fn (g6t374)
-    u8 unk_C[0x28];
+    void *m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u32 m_10;  // fieldinfer: +0x10, 2 fn (asm)
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u32 m_18;  // fieldinfer: +0x18, 3 fn (asm)
+    u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
+    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
+    u8 unk_28[0xc];
     u8 m_34;
     u8 unk_35[0x3];
     u16 m_38;  // typeinfer: +0x38, 1 fn
     u8 unk_3A[0x2];
     u32 m_3c;  // +0x3c, 2 fn
-    u8 unk_40[0x4];
+    u32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
     u8 m_44;  // set to 0x22 / 0x4d (g6t374: byte stores at +0x44..+0x4f)
     u8 m_45;
     u8 m_46;
