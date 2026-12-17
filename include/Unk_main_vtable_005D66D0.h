@@ -87,7 +87,7 @@ public:
     u8 m_65;  // typeinfer: +0x65, 3 fn
     u8 m_66;  // typeinfer: +0x66, 1 fn
     u8 unk_67[0x1];
-    void * m_68;  // +0x68, 55 fn
+    Unk_main_vtable_005DAC48 *m_68;  // +0x68, 55 fn; handed to 35 callees whose parameter is this class (g6t484)
     Unk_main_vtable_005DAC48 *m_6c;  // +0x6c, 56 fn, slots called 0x10,0x18,0x1c,0x20,0x24,0x28,0x2c,0x30,0x60,0x6c
     Unk_main_vtable_005D66D0_Poly *m_70;  // +0x70, 29 fn, slots called 0x8,0xc,0x10,0x14,0x34,0x4c,0x50,0x54,0x70,0x74
     Unk_main_vtable_005D66D0_Poly *m_74;  // +0x74, 24 fn, slots called 0x4
@@ -95,7 +95,7 @@ public:
     Unk_main_vtable_005DAD0C *m_7c;  // +0x7c, 20 fn
     Unk_main_vtable_005D66D0_Poly *m_80;  // +0x80, 20 fn, slots called 0x2c,0x70
     void * m_84;  // +0x84, 10 fn
-    void * m_88;  // +0x88, 22 fn
+    Unk_main_vtable_005DAC48 *m_88;  // +0x88, 22 fn; handed to 2 callees whose parameter is this class (g6t484)
     u32 m_8c;  // +0x8c, 11 fn
     Unk_main_vtable_005D66D0_Poly *m_90;  // +0x90, 19 fn, slots called 0x54,0x5c,0x6c
     f32 m_94;  // +0x94, 4 fn  // fieldinfer: was u32, 3 fn (asm)
