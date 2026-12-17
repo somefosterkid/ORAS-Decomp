@@ -1,5 +1,7 @@
 //! DllField:0x000408F4 sub_DllField_000408F4
 #include "types.h"
+#include "DllField/FieldEventState.h"
+#include "proto/sub_DllField_00001D68.h"
 #include "DllField/sub_DllField_00001F00.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -81,25 +83,20 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllField_00001D68(...);
 
 
 //! DllField:0x000408F4 sub_DllField_000408F4
-extern "C" s32 sub_DllField_000408F4(u8 *arg0) {
-    s16 temp_r1;
-    s32 temp_r0_2;
-    u8 *temp_r0;
-
-    temp_r0 = arg0 + 0x10;
-    temp_r1 = M2C_FIELD(temp_r0, u16 *, 2) - 1;
-    u8* a_72 = temp_r0;
-    M2C_FIELD(a_72, u16 *, 2) = (u16) temp_r1;
-    if ((s32) temp_r1 <= 0) {
-        sub_DllField_00001D68(M2C_FIELD(arg0, s32 *, 0), 0x40);
-        sub_DllField_00001F00(M2C_FIELD(arg0, s32 *, 0), 0);
-        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0xC);
-        if ((s32) (temp_r0_2 + 1) >= 0) {
-            M2C_FIELD(arg0, s32 *, 0xC) = (s32) (temp_r0_2 + 1);
+extern "C" u32 sub_DllField_000408F4(FieldEventState *s) {
+    FieldEventStep *step = &s->m_step;
+    s16 n = step->m_unk02 - 1;
+    FieldEventStep *alias = step;
+    alias->m_unk02 = n;
+    if (n <= 0) {
+        sub_DllField_00001D68(s->m_unk00, 0x40);
+        sub_DllField_00001F00(s->m_unk00, 0);
+        s32 c = s->m_unk0c;
+        if (c + 1 >= 0) {
+            s->m_unk0c = c + 1;
         }
     }
     return 2;

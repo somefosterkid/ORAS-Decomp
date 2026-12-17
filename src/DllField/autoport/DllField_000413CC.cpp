@@ -1,5 +1,6 @@
 //! DllField:0x000413CC sub_DllField_000413CC
 #include "types.h"
+#include "DllField/FieldEventState.h"
 #include "DllField/sub_DllField_00001F00.h"
 #include "DllField/sub_DllField_000822C8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -87,19 +88,16 @@ extern "C" s32 sub_DllField_00081BE4(...);
 
 
 //! DllField:0x000413CC sub_DllField_000413CC
-extern "C" s32 sub_DllField_000413CC(u8 *arg0) {
-    u8* arg0_c7;
+extern "C" u32 sub_DllField_000413CC(FieldEventState *s) {
     u8 var_r5;
 
-    arg0_c7 = arg0;
-
-    if (sub_DllField_000822C8(M2C_FIELD(arg0_c7, u8 *, 0xA)) != 0) {
+    if (sub_DllField_000822C8(s->m_unk0a) != 0) {
         var_r5 = 0x17;
-        sub_DllField_00001F00(M2C_FIELD(arg0, s32 *, 0), 0x20);
+        sub_DllField_00001F00(s->m_unk00, 0x20);
     } else {
         var_r5 = 0x10;
-        sub_DllField_00001F00(M2C_FIELD(arg0, s32 *, 0), 0x20);
+        sub_DllField_00001F00(s->m_unk00, 0x20);
     }
-    sub_DllField_00081BE4(arg0_c7, M2C_FIELD(arg0_c7, u8 *, 0xA), 3, 4, (s32) (s8)var_r5);
+    sub_DllField_00081BE4(s, s->m_unk0a, 3, 4, (s32) (s8)var_r5);
     return 1;
 }

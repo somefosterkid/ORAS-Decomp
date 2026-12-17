@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllField_00001F00(s32 a0, s32 a1);
+extern "C" void sub_DllField_00001F00(void *obj, u32 v);
 
 #endif

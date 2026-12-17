@@ -2,14 +2,15 @@
 #define INCLUDE_DLLFIELD_ACTIONCMDBASE_H
 
 #include "types.h"
+#include "DllField/FieldEventState.h"
 
 // ActionCmdBase (RTTI ...::ActionCmdBase), 0x48 bytes: the common part of the 260 field action commands
 // (DllField 0x3C1E4 builds one of each). vptr, three callbacks, a count at +0x44. The callbacks take no
-// arguments in the decompiled callees seen so far (f_DllField_0003A120 returns the constant 3).
+// argument besides the event state they run on (callee code: r0 only, u32 answered; f_DllField_0003A120 returns 3).
 // Derived classes (Unk_DllField_vtable_*) set what the game stores in their inline constructors.
 class ActionCmdBase {
 public:
-    typedef u32 (*Fn)();
+    typedef u32 (*Fn)(FieldEventState*);
 
     ActionCmdBase() {}
     explicit ActionCmdBase(u32 count) : m_count(count) {}
