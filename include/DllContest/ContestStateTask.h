@@ -1,0 +1,37 @@
+#pragma once
+#include "types.h"
+
+// The classes and field names are guesses: only the offsets are the game's.
+// A contest step task: Step() runs one state per call and returns 1 when the sequence is done.
+
+struct Unk_ContestStepFlags {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual u32 GetMask();
+};
+
+struct Unk_ContestStepTarget {
+    u8 unk_0[0xC];
+    u32 m_C;
+    u8 unk_10[8];
+    u32 m_18;
+};
+
+struct Unk_ContestStepTask {
+    u8 unk_0[8];
+    s32 m_state;
+    u8 unk_C[8];
+    s32 m_14;
+    s32 m_18;
+    u8 unk_1C[4];
+    u32 m_20;
+    u8 unk_24[0x48];
+    u32 m_6C;
+    const u8* m_70;
+    u8 unk_74[8];
+    void* m_7C;
+    Unk_ContestStepTarget* m_80;
+    Unk_ContestStepFlags* m_84;
+};
