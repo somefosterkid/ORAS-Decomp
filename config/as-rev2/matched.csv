@@ -14771,6 +14771,7 @@ DllField:0x00060B00,f_DllField_00060B00,src/DllField/misc/FieldSmall.cpp,4a704fb
 DllField:0x00060B48,sub_DllField_00060B48,src/DllField/autoport/DllField_00060B48.cpp,ec5edf2b7321dcef
 DllField:0x00060BE4,f_DllField_00060BE4,src/DllField/misc/FieldSmall.cpp,e1bb93cf6950f406
 DllField:0x00060C18,f_DllField_00060C18,src/DllField/unsorted/f_DllField_00060C18.cpp,c1608a88023d5991
+DllField:0x000617C4,f_DllField_000617C4,src/DllField/g6w407/f_DllField_000617C4.cpp,efa6696ab5b5c2a4
 DllField:0x000619E0,f_DllField_000619E0,src/DllField/unsorted/f_DllField_000619E0.cpp,615bca99051e683b
 DllField:0x00061BB0,f_DllField_00061BB0,src/DllField/field/Field57.cpp,4626e2694cf530f5
 DllField:0x00061C20,f_DllField_00061C20,src/DllField/generated/tiny_001.cpp,d5304819699068b8
@@ -20156,6 +20157,8 @@ DllTownmap:0x000051A4,f_DllTownmap_000051A4,src/DllTownmap/generated/tiny_000.cp
 DllTownmap:0x00006F68,f_DllTownmap_00006F68,src/DllTownmap/g6w326/f_DllTownmap_00006F68.cpp,3a36d2dcf6e118c5
 DllTownmap:0x0000705C,f_DllTownmap_0000705C,src/DllTownmap/g6w326/f_DllTownmap_0000705C.cpp,55a55ea60f0d3047
 DllTownmap:0x00007130,f_DllTownmap_00007130,src/DllTownmap/g6w326/f_DllTownmap_00007130.cpp,13948f4ed9da14f4
+DllTownmap:0x000075D4,f_DllTownmap_000075D4,src/DllTownmap/g6w407/f_DllTownmap_000075D4.cpp,2d3250072d409be3
+DllTownmap:0x000076AC,f_DllTownmap_000076AC,src/DllTownmap/g6w407/f_DllTownmap_000076AC.cpp,e40a8c232e1bdda3
 DllTownmap:0x00007A98,f_DllTownmap_00007A98,src/DllTownmap/generated/tiny_000.cpp,e3fc2834c052c3f5
 DllTownmap:0x00007A9C,sub_DllTownmap_00007A9C,src/DllTownmap/landlint/DllTownmap_00007A9C.cpp,c104eee49fe915c3
 DllTownmap:0x00007DFC,f_DllTownmap_00007DFC,src/DllTownmap/unsorted/f_DllTownmap_00007DFC.cpp,9386d59ecd4e1775
