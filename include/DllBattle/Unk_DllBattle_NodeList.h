@@ -10,7 +10,8 @@ struct Unk_DllBattle_Node {
     u8 m_10;
     u8 m_pad11[7];
     u32 m_flags;
-    u8 m_pad1c[0x3a - 0x1c];
+    u8 m_pad1c[0x38 - 0x1c];
+    u16 m_38;
     u8 m_3a;
     u8 m_3b;
 };
