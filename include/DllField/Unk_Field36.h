@@ -34,7 +34,7 @@ struct Unk_F36Holder1C {
 
 struct Unk_F36Pair {
     u32 m_a;
-    u32 m_b;
+    const void* m_b;
 };
 
 struct Unk_F36Pair34 {
