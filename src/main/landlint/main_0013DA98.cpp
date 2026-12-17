@@ -11,16 +11,16 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined2 sub_main_0014E08C(...);
 extern "C" void sub_main_0013DA98(Unk_main_vtable_005DE89C *param_1,uint param_2,undefined4 param_3, undefined4 param_4)
 {
-  if (*(uint *)param_1->unk_4 <= param_2) {
+  if (param_1->m_4 <= param_2) {
     sub_main_0011F074(0,0, 0);
 }
-  if (*(int *)(param_1->unk_4 + 4) == 0) {
+  if (param_1->m_8 == 0) {
     sub_main_0011F074(0,0, 0);
   }
-  if (param_2 < *(uint *)param_1->unk_4) {
-    *(undefined4 *)(*(int *)(param_1->unk_4 + 4) + param_2 * 0xc + 4) = param_4;
-    sub_main_0014E08C(*(undefined4 *)(*(int *)(param_1->unk_4 + 4) + param_2 * 0xc),param_3);
-    *(undefined2 *)(*(int *)(param_1->unk_4 + 4) + param_2 * 0xc + 8) = 0;
+  if (param_2 < param_1->m_4) {
+    param_1->m_8[param_2].m_4 = param_4;
+    sub_main_0014E08C(param_1->m_8[param_2].m_0,param_3);
+    param_1->m_8[param_2].m_8 = 0;
   }
   return;
 }

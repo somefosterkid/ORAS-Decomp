@@ -14,7 +14,7 @@ extern "C" undefined2 sub_main_004DC110(Unk_main_vtable_005DF560 *param_1)
   ushort sVar1;
   undefined2 uVar2;
   
-  sVar1 = *(short *)(param_1->unk_8 + 0xc);
+  sVar1 = param_1->m_14;
   if (sVar1 == 2 || sVar1 == 0x14) {
     uVar2 = 1;
   }
