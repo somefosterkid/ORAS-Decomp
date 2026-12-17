@@ -62,7 +62,7 @@ DllPokeList	87	87	4100	0	0	0	0
 DllPorocCase	95	95	3188	0	0	0	0
 DllPssAssistPower	44	44	2168	0	0	0	0
 DllPssCharaMenu	31	31	1628	0	0	0	0
-DllPssConfig	39	39	1372	0	0	0	0
+DllPssConfig	40	40	1744	0	0	0	0
 DllPssFavorite	24	24	724	0	0	0	0
 DllPssIconSelect	36	36	1552	0	0	0	0
 DllPssMainMenu	24	24	1132	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	35	35	1304	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	48	48	1732	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9656	9633	313196	0	23	0	0
+code.bin	9658	9635	313588	0	23	0	0

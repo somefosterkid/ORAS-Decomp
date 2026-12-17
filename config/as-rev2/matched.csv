@@ -4265,7 +4265,9 @@ where,symbol,source,key
 0x003A4CA0,sub_003A4CA0,src/main/generated/tiny_003.cpp,c928345220cc3376
 0x003A4CA4,sub_003A4CA4,src/main/generated/tiny_003.cpp,18cebcbbf876c499
 0x003A4CA8,_ZN3gfl3grp14DeleteViewportEPv,src/main/gfl/grp/RenderSystem.cpp,e3d4c17ff60ca8dd
+0x003A4E7C,_ZN3gfl3snd11SoundSystem14SetHandleParamEji,src/main/gfl/snd/SoundSystemVoice.cpp,b516f8671705f749
 0x003A4F74,_ZN3gfl3snd11SoundSystem10StartSoundEjjPv,src/main/gfl/snd/SoundSystem.cpp,b10b057e17245e6f
+0x003A4FAC,_ZN3gfl3snd11SoundSystem6SetPanEjii,src/main/gfl/snd/SoundSystemVoice.cpp,174ec463ab131afe
 0x003A5168,sub_main_003A5168,src/main/landlint/main_003A5168.cpp,8423fca4dd6dd4f1
 0x003A55C4,_ZN3gfl3snd11SoundSystem10StopHandleEj,src/main/gfl/snd/SoundSystem.cpp,5d9e5cd7dfc5d07d
 0x003A55E8,_ZN3gfl3snd11SoundSystem11PauseHandleEj,src/main/gfl/snd/SoundSystem.cpp,50396b574c578193
@@ -18183,6 +18185,7 @@ DllPssConfig:0x00000408,f_DllPssConfig_00000408,src/DllPssConfig/generated/tiny_
 DllPssConfig:0x0000040C,f_DllPssConfig_0000040C,src/DllPssConfig/generated/tiny_000.cpp,9726e50e4fc321b4
 DllPssConfig:0x00000620,f_DllPssConfig_00000620,src/DllPssConfig/generated/tiny_000.cpp,df28e67fca90ab06
 DllPssConfig:0x00000654,f_DllPssConfig_00000654,src/DllPssConfig/generated/tiny_000.cpp,6b335c02842b3a11
+DllPssConfig:0x0000066C,_ZN32Unk_DllPssConfig_vtable_0000230C6UpdateEv,src/DllPssConfig/unsorted/Unk_DllPssConfig_vtable_0000230C_Update.cpp,784a9173b32b44b3
 DllPssConfig:0x000007E0,sub_DllPssConfig_000007E0,src/DllPssConfig/autoport/DllPssConfig_000007E0.cpp,a7054b9662eff384
 DllPssConfig:0x00000834,sub_DllPssConfig_00000834,src/DllPssConfig/autoport/DllPssConfig_00000834.cpp,92f364d33eae9d5f
 DllPssConfig:0x00000A04,sub_DllPssConfig_00000A04,src/DllPssConfig/autoport/DllPssConfig_00000A04.cpp,4e6cb4d669f11745
