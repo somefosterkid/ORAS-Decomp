@@ -3,11 +3,26 @@
 
 #include "types.h"
 
+extern "C" void sub_0032F018(void* handle);
+extern "C" void sub_0032F1A0(void* handle);
+
 namespace gfl {
 namespace snd {
-struct SoundHandle {
-    void* m_sound;
+struct SoundInstance {
+    u8 m_pad0[0xAC];
+    u32 m_bankId; // +0xAC
+};
 
+// Temporary copy of a handle (copy-constructed / destructed around per-handle setters).
+struct SoundTemp {
+    void* m_sound;
+    void SetPan(s32 arg, s32 pan);
+};
+
+struct SoundHandle {
+    SoundInstance* m_sound;
+
+    void SetParam(s32 v);
     void Stop() {
         if (m_sound != 0) {
             sub_0032F018(m_sound);

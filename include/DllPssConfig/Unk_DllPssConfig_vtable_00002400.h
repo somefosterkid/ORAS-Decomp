@@ -32,7 +32,8 @@ struct Unk_DllPssConfig_vtable_00002400 {
 };
 
 struct Unk_PssConfig_Source {
-    u8 unk_0[0xD];
+    u8 unk_0[0xC];
+    u8 m_c;
     u8 m_d;
 };
 
@@ -60,6 +61,19 @@ struct Unk_DllPssConfig_Iface0 {
     virtual void v11();
 };
 
+// the stream the config object polls (names guessed; slots 1, 3 and 5 are called)
+struct Unk_PssConfig_Stream {
+    virtual ~Unk_PssConfig_Stream();
+    virtual void vf2();
+    virtual bool vf3(u32 a);
+    virtual void vf4();
+    virtual void vf5(u32 a);
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+};
+
 // the 0x78-byte object the config object builds (vtable 0x230C, second vtable at 4)
 struct Unk_DllPssConfig_vtable_0000230C : Unk_DllPssConfig_Iface0, Unk_DllPssConfig_Iface4 {
     u32 m_8;
@@ -69,12 +83,13 @@ struct Unk_DllPssConfig_vtable_0000230C : Unk_DllPssConfig_Iface0, Unk_DllPssCon
     u8 m_29;
     u8 unk_2A[2];
     u32 m_2c;
-    u32 m_30;
+    Unk_PssConfig_Stream* m_30;
     u8 unk_34[0x3C];
     u32 m_70;
     u8 unk_74[4];
     Unk_DllPssConfig_vtable_0000230C(Unk_PssConfig_Source* src);
     void f_DllPssConfig_00000F40();
+    bool Update();
 };
 
 // the derived class (vtable 0x23D4): its destructor does nothing of its own

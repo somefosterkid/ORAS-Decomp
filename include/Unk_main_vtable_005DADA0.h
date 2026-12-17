@@ -8,7 +8,7 @@
 // module code.bin; vtable of 9 slots
 // RTTI: ...::ProfanityFilter
 //   base ...::ProfanityFilterBase at +0x0
-void sub_002B9578(void* obj);
+s32 sub_002B9578(void* obj);
 void sub_001FBC40(void* obj);
 
 class Unk_main_vtable_005DADA0 {
