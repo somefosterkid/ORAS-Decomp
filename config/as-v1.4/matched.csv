@@ -3894,6 +3894,7 @@ where,symbol,source,key
 0x0036A4F0,sub_main_0036A4F0,src/main/autoport/main_0036A4F0.cpp,4aae7bbc79b627ef
 0x0036A558,sub_main_0036A558,src/main/autoport/main_0036A558.cpp,15f9f3d23518db55
 0x0036A624,sub_0036A620,src/main/unsorted/sub_0036A624.cpp,58701c2900881520
+0x0036A8F8,sub_main_0036A8F8,src/main/autoport/main_0036A8F8.cpp,0dfc44cdcdb2120c
 0x0036AA98,sub_main_0036AA98,src/main/landlint/main_0036AA98.cpp,8c25e5cc3d955763
 0x0036ABEC,sub_0036ABEC,src/main/unsorted/sub_0036ABEC.cpp,9e2bfe0e3053b52f
 0x0036AC18,sub_main_0036AC18,src/main/autoport/main_0036AC18.cpp,215a5e04cdf9ece3
