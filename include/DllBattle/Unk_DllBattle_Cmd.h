@@ -36,6 +36,27 @@ void f_DllBattle_00047DD4(Unk_DllBattle_Target *p, u32 n, u8 b, const u8 *buf, u
 #include "proto/f_DllBattle_00076190.h"
 #include "proto/sub_003B4B88.h"
 
+// +0x40 of Unk_DllBattle_Cmd: a sound-ish slot (0xF2F0 sets id/value and swaps its handle). Names are guesses.
+struct Unk_DllBattle_Snd40 {
+    u8 m_on;
+    u8 m_id;
+    u8 m_unk02[2];
+    u32 m_val;
+    u8 m_unk08[4];
+    void *m_handle;
+};
+// 4-byte rows of data_DllBattle_000DBE28 (0xF2F0 reads the u16 at the front)
+struct Unk_DllBattle_IdRow {
+    u16 m_id;
+    u16 m_unk02;
+};
+extern const Unk_DllBattle_IdRow data_DllBattle_000DBE28[];
+void f_DllBattle_00051104(void *handle);          // forwards to 0x51108
+void *f_DllBattle_00075D34(u32 a, u8 id);
+void f_DllBattle_0003EE2C(Unk_DllBattle_Target *p, u8 id);
+bool f_DllBattle_00045784(Unk_DllBattle_Target *p);
+void f_DllBattle_000788E8(Unk_DllBattle_Target *p, u16 id, u32 o);
+bool f_DllBattle_0007B274(Unk_DllBattle_Target *p);
 struct Unk_DllBattle_Slot {
     void *m_unk00;
     u8 m_unk04[0xA];
@@ -78,7 +99,9 @@ public:
     Unk_DllBattle_SlotTable *m_table;
     u8 m_unk0C[0x24];
     StepFn m_next;
-    u8 m_unk38[0x90];
+    u8 m_unk38[8];
+    Unk_DllBattle_Snd40 *m_snd40;
+    u8 m_unk44[0x84];
     Unk_DllBattle_Target *m_target;
     u8 m_unkCC[0xb4];
     u32 m_list180[16];
@@ -98,6 +121,7 @@ public:
     bool Step10344(int *seq, const u32 *args);
     bool CmdSlotClearFlags(u32 unused, const u32 *args);
     bool StepF8C8(int *seq, const u32 *args);
+    bool StepF2F0(int *seq, const u32 *args);
 };
 
 #endif
