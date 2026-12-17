@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllBag/Unk_DllBag_MainSystemWork.h"
+#include "Unk_main_vtable_005DD490.h"
 
 // Unk_DllBag_vtable_00015C68 (module DllBag, as-rev2 vtable): generated from the code of its 6 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -45,6 +46,7 @@ public:
     u8 m_4f;
     u8 unk_50[0x8];
     void *m_58;  // +0x58, 26 fn (a polymorphic object, class not known yet)
+    Unk_main_vtable_005DD490 m_5c;  // +0x5c, destroyed by the destructor (code.bin:003612E8)
 };
 
 // 32-bit build: the object is at least 0x5c bytes (highest member seen).
