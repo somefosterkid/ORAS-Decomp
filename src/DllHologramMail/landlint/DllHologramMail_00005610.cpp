@@ -12,7 +12,7 @@ typedef unsigned long long u64;
 
 
 extern "C" void sub_DllHologramMail_00005610(Unk_sub_DllHologramMail_00005610_Arg0 *arg0, Unk_sub_DllHologramMail_00005610_Arg1 *arg1, s32 arg2) {
-    s32 var_r0;
+    void *var_r0;
 
     var_r0 = sub_DllHologramMail_000001A8(0x54, arg1->m_4);
     if (var_r0 != 0) {
