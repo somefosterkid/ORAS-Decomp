@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DAC48.h"
 #include "Unk_main_vtable_005DAD0C.h"
+#include "main/IntrusiveList.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D66D0_Poly {
@@ -317,9 +318,7 @@ public:
     u32 m_3920;  // typeinfer: +0x3920, 2 fn
     void * m_3924;  // typeinfer: +0x3924, 12 fn
     void * m_3928;  // typeinfer: +0x3928, 1 fn
-    u32 m_392c;  // typeinfer: +0x392c, 2 fn
-    void * m_3930;  // typeinfer: +0x3930, 2 fn
-    u8 unk_3934[0x4];
+    nn::nex::IntrusiveList m_392c;  // +0x392c: the keyed entries (size, then the sentinel node)
     u32 m_3938;  // typeinfer: +0x3938, 1 fn
     void * m_393c;  // typeinfer: +0x393c, 1 fn
 };
