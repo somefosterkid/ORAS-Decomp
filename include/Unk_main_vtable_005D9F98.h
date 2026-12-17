@@ -7,6 +7,7 @@
 class Unk_main_vtable_005D9F98 {
 public:
     virtual ~Unk_main_vtable_005D9F98();
+    static void operator delete(void *p);  // code.bin:001609E0
     virtual void vf2(u32 a1);  // slot 2, code.bin:0029827C; the parameters are a guess from its code (types too)
     virtual void vf3(u32 a1, u32 a2);  // slot 3, code.bin:00298674; the parameters are a guess from its code (types too)
     virtual void vf4();  // slot 4, code.bin:002546F0

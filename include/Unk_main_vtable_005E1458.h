@@ -11,6 +11,7 @@
 class Unk_main_vtable_005E1458 {
 public:
     virtual ~Unk_main_vtable_005E1458();  // slots 0,1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     u8 unk_4[0x8c];
     u32 m_90;  // +0x90, 2 fn
 };

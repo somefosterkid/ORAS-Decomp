@@ -7,6 +7,7 @@
 class Unk_DllField_vtable_0010A9EC {
 public:
     virtual ~Unk_DllField_vtable_0010A9EC();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     // data members, from how the class's functions use this (tools/fields.py)
     u8 unk_4[0x8];

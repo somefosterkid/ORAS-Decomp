@@ -23,6 +23,7 @@ struct Unk_main_vtable_005DFC38_Poly {
 class Unk_main_vtable_005DFC38 {
 public:
     virtual ~Unk_main_vtable_005DFC38();  // slots 0,1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     u8 m_4;  // +0x4, 1 fn
     u8 m_5;  // +0x5, 1 fn
     u8 unk_6[0x6];

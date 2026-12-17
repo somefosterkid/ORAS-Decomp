@@ -12,6 +12,7 @@
 
 struct Unk_main_vtable_005DD21C {
     virtual ~Unk_main_vtable_005DD21C();   // slots 0 and 1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     u8 unk_4[0x4];
     Unk_main_Owned* m_8;   // +0x8 [ldr,str]

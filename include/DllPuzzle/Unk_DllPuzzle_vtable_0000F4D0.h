@@ -14,6 +14,7 @@ struct Unk_DllPuzzle_vtable_0000F4D0_Poly {
 class Unk_DllPuzzle_vtable_0000F4D0 {
 public:
     virtual ~Unk_DllPuzzle_vtable_0000F4D0();  // slots 0,1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     void * m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
     Unk_DllPuzzle_vtable_0000F4D0_Poly *m_c;  // +0xc, 3 fn, slots called 0x4

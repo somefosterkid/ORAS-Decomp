@@ -10,6 +10,7 @@ class Unk_main_vtable_005D7688 {
 public:
     Unk_main_vtable_005D7688();  // a constructor, code.bin:00224A1C: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005D7688();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2();  // slot 2, code.bin:001048D6
     virtual void vf3(u32 a1);  // slot 3, code.bin:00269694; the parameters are a guess from its code (types too)
     virtual void vf4();  // slot 4, code.bin:001048D6

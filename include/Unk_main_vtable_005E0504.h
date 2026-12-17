@@ -9,6 +9,7 @@ class Unk_main_vtable_005E0504 {
 public:
     Unk_main_vtable_005E0504();  // a constructor, code.bin:00442A4C: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005E0504();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     void Reset();
 

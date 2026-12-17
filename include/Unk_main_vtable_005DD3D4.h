@@ -8,6 +8,7 @@
 class Unk_main_vtable_005DD3D4 {
 public:
     virtual ~Unk_main_vtable_005DD3D4();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     Unk_main_Owned **m_4;
     u32 m_8;

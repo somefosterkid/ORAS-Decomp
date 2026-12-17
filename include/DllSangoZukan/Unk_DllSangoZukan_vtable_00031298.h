@@ -11,6 +11,7 @@ class Unk_DllSangoZukan_vtable_00031298 {
 public:
     Unk_DllSangoZukan_vtable_00031298();  // ctor DllSangoZukan:00029E30
     virtual ~Unk_DllSangoZukan_vtable_00031298();  // slots 0,1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn

@@ -51,6 +51,7 @@ class Unk_DllUSContestVenue_vtable_00001078 {
 public:
     Unk_DllUSContestVenue_vtable_00001078(Unk_VenueCtx* ctx);
     virtual ~Unk_DllUSContestVenue_vtable_00001078();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2(u32 a1);  // slot 2 (typeinfer: vtable of 14 slots in the binary)
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (typeinfer: vtable of 14 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 14 slots in the binary)

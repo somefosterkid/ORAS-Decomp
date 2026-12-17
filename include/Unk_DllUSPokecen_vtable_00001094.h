@@ -104,6 +104,7 @@ struct Unk_Pokecen_Manager {
 class Unk_DllUSPokecen_vtable_00001094 {
 public:
     virtual ~Unk_DllUSPokecen_vtable_00001094();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual bool vf2();
     virtual void vf3();
     virtual void vf4();

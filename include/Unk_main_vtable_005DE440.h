@@ -41,6 +41,7 @@ extern "C" void sub_main_001FBFD8(Unk_main_vtable_005DE440* a0);
 class Unk_main_vtable_005DE440 : public Unk_main_vtable_005D4C24 {
 public:
     virtual ~Unk_main_vtable_005DE440();  // slots 0,1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2(u32 a1);  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3
     virtual void vf4(const Unk_main_vtable_005DE440_Arg* a1);  // slot 4

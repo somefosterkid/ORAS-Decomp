@@ -10,6 +10,7 @@ class Unk_DllSangoZukan_vtable_00030BD8 {
 public:
     Unk_DllSangoZukan_vtable_00030BD8();  // constructor, DllSangoZukan:000234FC
     virtual ~Unk_DllSangoZukan_vtable_00030BD8();  // slots 0,1 (D1,D0), DllSangoZukan:0000A48C
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     u32 m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 2 fn

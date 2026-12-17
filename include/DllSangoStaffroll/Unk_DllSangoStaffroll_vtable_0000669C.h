@@ -9,6 +9,7 @@ void sub_0014EA9C(u32 a, u32 b, u32 c);
 class Unk_DllSangoStaffroll_vtable_0000669C {
 public:
     virtual ~Unk_DllSangoStaffroll_vtable_0000669C();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     u8 m_04[0x34];
     u32 m_38;

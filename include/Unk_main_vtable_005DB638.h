@@ -21,6 +21,7 @@ struct Unk_CloseHook {
 class Unk_main_vtable_005DB638 {
 public:
     virtual ~Unk_main_vtable_005DB638();
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf2_();  // slot 2 (typeinfer: vtable of 3 slots in the binary)
     u32 m_4;
     u32 m_8;

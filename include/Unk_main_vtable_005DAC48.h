@@ -79,6 +79,7 @@ public:
     Unk_main_vtable_005DAC48(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // ctor code.bin:00161A30
     Unk_main_vtable_005DAC48(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // ctor code.bin:00210B00
     virtual ~Unk_main_vtable_005DAC48();  // slots 0,1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     void * m_4;  // +0x4, 28 fn
     Unk_main_vtable_005DAC48_Poly *m_8;  // +0x8, 29 fn, slots called 0x4
     u32 m_c;  // +0xc, 7 fn

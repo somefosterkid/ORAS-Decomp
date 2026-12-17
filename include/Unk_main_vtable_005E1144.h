@@ -13,6 +13,7 @@ u32 sub_00133218(u32 a, u32 b);
 class Unk_main_vtable_005E1144 : public Unk_main_vtable_005E0FD0 {
 public:
     virtual ~Unk_main_vtable_005E1144();  // slots 0,1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     virtual void vf9();
     virtual void vf11();  // slot 11
     s8 m_18;  // +0x18, 4 fn

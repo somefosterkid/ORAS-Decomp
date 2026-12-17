@@ -28,6 +28,7 @@ class Unk_main_vtable_005E1498 {
 public:
     Unk_main_vtable_005E1498();  // ctor code.bin:0048CCC4
     virtual ~Unk_main_vtable_005E1498();  // slots 0,1
+    static void operator delete(void *p);  // the global deallocator (the D0's tail call)
     void Finalize();  // code.bin:0048CB70
     Unk_main_Sky_Elem m_elems[2];  // +0x4
     u8 unk_14[0x8];
