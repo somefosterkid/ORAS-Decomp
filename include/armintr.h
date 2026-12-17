@@ -2,8 +2,14 @@
 #define ARMINTR_H
 // armcc 4.1's ARMv6 intrinsics (builtins under armcc: this header is empty there); plain C++ on the host so a draft
 // or source that uses them stays port-ready (g6t415). GE bits of the byte-lane add/sub are kept for __sel.
-#if !defined(__ARMCC_VERSION)
+#if defined(__ARMCC_VERSION)
+// the thread pointer (CP15 c13 c0 3, mrc p15,0,Rx,c13,c0,3): armcc names a coprocessor register as a register
+// variable, a declaration and not inline assembly (g6t417; tools/honest.py allows exactly this form)
+static inline void *armintr_tls() { register unsigned int tls __asm("cp15:0:c13:c0:3"); return (void *)tls; }
+#else
 #include "types.h"
+// host: one zeroed thread-local block stands for the thread's TLS area (the game's offsets 0x80.. are inside it)
+static inline void *armintr_tls() { static thread_local unsigned char block[0x200]; return block; }
 static inline int __usat(int x, unsigned n) { int hi = (int)((1u << n) - 1); return x < 0 ? 0 : x > hi ? hi : x; }
 static inline int __ssat(int x, unsigned n) { int hi = (int)((1u << (n - 1)) - 1); return x > hi ? hi : x < -hi - 1 ? -hi - 1 : x; }
 static inline void __pld(...) {}
