@@ -307,6 +307,7 @@ where,symbol,source,key
 0x0012858C,sub_0012858C,src/main/generated/tiny_000.cpp,bb2936d411d89c9b
 0x00128768,sub_00128768,src/main/generated/tiny_000.cpp,f3849cac83883edd
 0x0012877C,sub_0012877C,src/main/unsorted/Twins.cpp,a14774cd87233b8e
+0x00128B34,sub_main_00128B34,src/main/main_00128B34.cpp,68a1c14c05f4ef64
 0x001290F0,sub_main_001290F0,src/main/landlint/main_001290F0.cpp,df26fd6916f4c494
 0x0012A1D8,sub_0012A1D8,src/main/generated/tiny_000.cpp,1455fd9fd51db26f
 0x0012A1FC,sub_main_0012A1FC,src/main/autoport/main_0012A1FC.cpp,dafd120cbd8054cd
