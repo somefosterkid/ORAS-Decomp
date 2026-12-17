@@ -4301,6 +4301,7 @@ where,symbol,source,key
 0x003A5978,sub_003A5978,src/main/generated/tiny_003.cpp,f70970d662e224ea
 0x003A597C,24Unk_main_vtable_005DE3ACD0Ev,src/main/fpreg/Unk_main_vtable_005DE3AC.cpp,fd11bc987d0619cd
 0x003A59B0,Unk_main_vtable_005DE3AC::~Unk_main_vtable_005DE3AC@D1,src/main/fpreg/Unk_main_vtable_005DE3AC.cpp,f765cdc680b7dc8a
+0x003A5A90,sub_main_003A5A90,src/main/unsorted/Unk_main_3A5A90.cpp,c3f4bbac21247ee7
 0x003A5B50,sub_003A5B50,src/main/unsorted/sub_003A5B50.cpp,8ffbc01334a00f51
 0x003A5C50,sub_003A5C50,src/main/unsorted/sub_003A5C50.cpp,598c35f2bbe861df
 0x003A5C58,sub_003A5C58,src/main/unsorted/sub_003A5C58.cpp,9bdb2b51b951ad73
