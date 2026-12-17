@@ -50,6 +50,22 @@ struct Unk_DllTownmap_TableB {
     u32 m_32b0;
 };
 
+struct Unk_DllTownmap_ListEntry75D4 {
+    u8 pad_0[8];
+    u16 m_8;
+};
+
+struct Unk_DllTownmap_Holder75D4 {
+    u8 pad_0[0xc];
+    void* m_c;
+};
+
+struct Unk_DllTownmap_ListEntry76AC {
+    u8 pad_0[0x20];
+    u32 m_20;
+    u32 m_24[6];
+};
+
 // a text/number window that shows values; guessed from the call shapes
 struct Unk_DllTownmap_Window;
 void sub_00362580(Unk_DllTownmap_Window* w, u32 field, u32 value, u32 digits, u32 a, u32 b);
@@ -60,7 +76,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 {
     Unk_DllTownmap_Window* m_window5c;
     u8 unk_60[0x34];
     void* m_list94;          // +0x94 lookup table (queried with an id)
-    u8 unk_98[4];
+    u32 m_98;
     Unk_DllTownmap_Sink* m_sink9c;
     void* m_a0;              // +0xA0 flag/effect holder (called with ids 0x24, 0xE, 0xF)
     void* m_resa4;
