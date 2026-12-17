@@ -1,6 +1,7 @@
 #include "types.h"
 #include "proto/sub_0014EA9C.h"
 #include "DllField/FieldScriptArgs.h"
+#include "DllField/FieldEventState.h"
 #include "DllField/Unk_Sub14E380.h"
 
 // Names of the callees and the exact signatures are guesses; the call shapes are the game's.
@@ -26,19 +27,19 @@ u32 f_DllField_0004D5E0(void* vm, const FieldScriptArgs* a) {
 }
 
 //! DllField:0x0003B1E0 f_DllField_0003B1E0
-u32 f_DllField_0003B1E0(void* vm, const FieldScriptArgs* a) { f_DllField_00082510(vm, 1); return 1; }
+u32 f_DllField_0003B1E0(FieldEventState* s) { f_DllField_00082510(s, 1); return 1; }
 //! DllField:0x0003B1FC f_DllField_0003B1FC
-u32 f_DllField_0003B1FC(void* vm, const FieldScriptArgs* a) { f_DllField_00082510(vm, 2); return 1; }
+u32 f_DllField_0003B1FC(FieldEventState* s) { f_DllField_00082510(s, 2); return 1; }
 //! DllField:0x0003B218 f_DllField_0003B218
-u32 f_DllField_0003B218(void* vm, const FieldScriptArgs* a) { f_DllField_00082510(vm, 4); return 1; }
+u32 f_DllField_0003B218(FieldEventState* s) { f_DllField_00082510(s, 4); return 1; }
 //! DllField:0x0003B234 f_DllField_0003B234
-u32 f_DllField_0003B234(void* vm, const FieldScriptArgs* a) { f_DllField_00082510(vm, 8); return 1; }
+u32 f_DllField_0003B234(FieldEventState* s) { f_DllField_00082510(s, 8); return 1; }
 //! DllField:0x000403E8 f_DllField_000403E8
-u32 f_DllField_000403E8(void* vm, const FieldScriptArgs* a) { f_DllField_00082510(vm, 0xF); return 1; }
+u32 f_DllField_000403E8(FieldEventState* s) { f_DllField_00082510(s, 0xF); return 1; }
 //! DllField:0x00040404 f_DllField_00040404
-u32 f_DllField_00040404(void* vm, const FieldScriptArgs* a) { f_DllField_00082510(vm, 0x10); return 1; }
+u32 f_DllField_00040404(FieldEventState* s) { f_DllField_00082510(s, 0x10); return 1; }
 //! DllField:0x00040420 f_DllField_00040420
-u32 f_DllField_00040420(void* vm, const FieldScriptArgs* a) { f_DllField_00082510(vm, 0x20); return 1; }
+u32 f_DllField_00040420(FieldEventState* s) { f_DllField_00082510(s, 0x20); return 1; }
 
 //! DllField:0x0002ECA4 f_DllField_0002ECA4
 u32 f_DllField_0002ECA4(void* vm, const FieldScriptArgs* a) { return sub_003F63EC(f_DllField_0008C078(a->m_ctx)); }
