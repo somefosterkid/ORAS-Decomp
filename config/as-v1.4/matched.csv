@@ -3725,6 +3725,7 @@ where,symbol,source,key
 0x0035F2C8,sub_0035F2C8,src/main/generated/tiny_002.cpp,02f33ffc55022ba7
 0x0035F2D8,sub_0035F2D8,src/main/generated/tiny_002.cpp,5eb61e09ebd2fe37
 0x0035F938,sub_0035F938,src/main/unsorted/Unk_main_small_00353EDC.cpp,bc902f936a1c7261
+0x0035FA34,sub_main_0035FA34,src/main/g6w402/f_0035FA34.cpp,80d8b57b3d6e7ff7
 0x0035FDAC,sub_main_0035FDAC,src/main/landlint/main_0035FDAC.cpp,11b3f258efe18463
 0x0035FE0C,sub_0035FE0C,src/main/unsorted/sub_0035FE0C.cpp,4fbe694ee2aab7d3
 0x0035FE14,sub_0035FE14,src/main/unsorted/sub_0035FE14.cpp,23f2331890f19eb1
