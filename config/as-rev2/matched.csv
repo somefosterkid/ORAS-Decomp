@@ -1309,7 +1309,11 @@ where,symbol,source,key
 0x001FBDAC,sub_001FBDAC,src/main/generated/tiny_000.cpp,3afa6b77807bb1ab
 0x001FC140,Unk_main_vtable_005DE440::vf4,src/main/unsorted/Unk_main_005DE440.cpp,2243447bd0bc6438
 0x001FC394,sub_001FC394,src/main/unsorted/sub_001FC394.cpp,9e198d716d88637d
+0x001FC3A0,sub_main_001FC3A0,src/main/autoport/main_001FC1B4.cpp,5c0d747b43794a09
 0x001FC3C8,sub_001FC3C8,src/main/unsorted/sub_001FC3C8.cpp,35541158b23bfcbc
+0x001FC3D4,sub_main_001FC3D4,src/main/autoport/main_001FC1E8.cpp,28c38463b8b870b8
+0x001FC3FC,sub_main_001FC3FC,src/main/autoport/main_001FC210.cpp,f8fe002b75c2c053
+0x001FC424,sub_main_001FC424,src/main/autoport/main_001FC238.cpp,f367bc6e9df71fa5
 0x001FC450,sub_main_001FC450,src/main/landlint/main_001FC450.cpp,765516563f2f0845
 0x001FC470,sub_001FC470,src/main/generated/tiny_000.cpp,15683abbef304734
 0x001FC4B8,sub_001FC4B8,src/main/generated/fwd_001FC4B8.cpp,5393c4ac96d32804
@@ -2715,6 +2719,7 @@ where,symbol,source,key
 0x002C4AF4,sub_002C4AF4,src/main/generated/family_000.cpp,7167aa68df97f921
 0x002C4B04,sub_002C4B04,src/main/generated/family_008.cpp,1c7959519d0509bb
 0x002C5E04,sub_002C5E04,src/main/unsorted/sub_002C5E04.cpp,59da6bab17be1a3e
+0x002C5E10,sub_main_002C5E10,src/main/autoport/main_002C5C24.cpp,87a05b9dfe2b9aff
 0x002C5E60,sub_002C5E60,src/main/unsorted/sub_002C5E60.cpp,0ca62a3ceecf58a9
 0x002C5FA8,sub_002C5FA8,src/main/unsorted/sub_002C5FA8.cpp,7e3365135347fb6f
 0x002C60A8,sub_002C60A8,src/main/unsorted/sub_002C60A8.cpp,cf3e6143aa01120c
