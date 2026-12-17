@@ -4,7 +4,8 @@
 
 struct Unk_MainScene;
 struct Unk_MainObj28;
-struct Unk_MainStateSub { u8 m_00[4]; void *m_04; u8 m_08[0x10]; Unk_MainScene *m_18; };
+struct Unk_MainSlotMgr;
+struct Unk_MainStateSub { u8 m_00[4]; void *m_04; u8 m_08[0xc]; Unk_MainSlotMgr *m_14; Unk_MainScene *m_18; };
 
 // the main-program state record at data_005F4F88 (shared by the slot helpers)
 struct Unk_MainState

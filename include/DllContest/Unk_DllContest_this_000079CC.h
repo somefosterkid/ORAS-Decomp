@@ -6,6 +6,11 @@
 
 // module DllContest; 14 functions pass this pointer to each other unchanged (14 unmatched), no vtable/ctor seed:
 //   000079CC 00007C14 00007D58 00007E9C 00007FE0 00008124 00008268 00008DB0 000092BC 00009E94 00009F38 0000C2B8 ...
+// the entry whose +0xc and +0x18 words the state machine hands on
+struct Unk_DllContest_Entry { u8 unk_0[0xc]; u32 m_c; u8 unk_10[0x8]; u32 m_18; };
+// the poller at +0x84: slot 4 reports the ready bits
+class Unk_DllContest_Poller { public: virtual ~Unk_DllContest_Poller(); virtual void vf2(); virtual void vf3(); virtual u32 vf4(); };
+
 class Unk_DllContest_this_000079CC {
 public:
     u8 unk_0[0x8];
@@ -36,12 +41,12 @@ public:
     u8 unk_67[0x1];
     void *m_68;  // 1 fn
     u32 m_6C;  // 12 fn
-    void *m_70;  // 13 fn
+    u8 *m_70;  // 13 fn
     u32 m_74;  // 1 fn
     u8 unk_78[0x4];
     u32 m_7C;  // 12 fn
-    void *m_80;  // 12 fn
-    void *m_84;  // 12 fn
+    Unk_DllContest_Entry *m_80;  // 12 fn
+    Unk_DllContest_Poller *m_84;  // 12 fn
 };
 
 // 32-bit layout: at least 0x88 bytes (highest member seen); allocation size unknown
