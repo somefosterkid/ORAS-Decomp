@@ -19,7 +19,6 @@ where	symbol	source	status	diffs	opens	size
 0x0030245C	sub_0030245C	src/main/unsorted/sub_0030245C.cpp	differ	2	0	8
 0x003024A8	sub_003024A8	src/main/unsorted/sub_003024A8.cpp	differ	2	0	8
 0x0033A2A0	sub_0033A2A0	src/main/unsorted/sub_0033A2A0.cpp	differ	1	0	8
-0x0036A620	sub_0036A620	src/main/unsorted/sub_0036A620.cpp	differ	11	0	44
 0x003E98D4	sub_003E98D4	src/main/unsorted/sub_003E98D4.cpp	differ	4	0	16
 0x003E98E8	sub_003E98E8	src/main/unsorted/sub_003E98E8.cpp	differ	2	0	8
 DllBattle:0x0001E644	f_DllBattle_0001E644	src/DllBattle/generated/tiny_000.cpp	differ	1	0	12
