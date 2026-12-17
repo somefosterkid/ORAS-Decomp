@@ -44,7 +44,7 @@ DllFriendEntry	22	22	1348	0	0	0	0
 DllGameClearSave	10	10	384	0	0	0	0
 DllGameSync	48	48	1300	0	0	0	0
 DllGift	52	52	1236	0	0	0	0
-DllGts	299	299	10480	0	0	0	0
+DllGts	300	300	10516	0	0	0	0
 DllHeading	33	33	2332	0	0	0	0
 DllHologramMail	168	168	6476	0	0	0	0
 DllKawaigari	203	203	66144	0	0	0	0
@@ -63,7 +63,7 @@ DllPorocCase	97	97	3460	0	0	0	0
 DllPssAssistPower	44	44	2168	0	0	0	0
 DllPssCharaMenu	31	31	1628	0	0	0	0
 DllPssConfig	40	40	1744	0	0	0	0
-DllPssFavorite	24	24	724	0	0	0	0
+DllPssFavorite	25	25	764	0	0	0	0
 DllPssIconSelect	36	36	1552	0	0	0	0
 DllPssMainMenu	24	24	1132	0	0	0	0
 DllPssMessageWindow	24	24	1604	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	37	37	1548	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	49	49	1900	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9828	9806	321938	0	22	0	0
+code.bin	9835	9813	322206	0	22	0	0
