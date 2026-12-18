@@ -3,7 +3,7 @@
 #include "types.h"
 #include "DllBag/sub_DllBag_000001E8.h"
 #include "DllBag/sub_DllBag_00000548.h"
-#include "DllBag/Unk_sub_DllBag_000087AC_Arg0.h"
+#include "DllBag/Unk_DllBag_struct_000087AC.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -12,9 +12,9 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 
-extern "C" void sub_DllBag_000087AC(Unk_sub_DllBag_000087AC_Arg0 *param_1, undefined4 param_2, uint param_3, int param_4) {
+extern "C" void sub_DllBag_000087AC(Unk_DllBag_struct_000087AC *param_1, undefined4 param_2, uint param_3, int param_4) {
   undefined4 param_2_c = param_2;
-  Unk_sub_DllBag_000087AC_Arg0 *param_1_c = param_1;
+  Unk_DllBag_struct_000087AC *param_1_c = param_1;
   if (param_4 != 0) {
     sub_DllBag_000001E8(param_1_c->m_8,2,0xd,1);
     sub_DllBag_000001E8(param_1_c->m_8,2,0xf,1);
