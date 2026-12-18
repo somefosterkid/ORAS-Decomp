@@ -50,7 +50,11 @@ public:
     u8 m_2c;  // +0x2c, 2 fn
     u8 unk_2D[0x1];
     u8 m_2e;  // +0x2e, 1 fn
-    u8 unk_2F[0x61];
+    u8 unk_2F[0x2d];
+    s32 m_5c;  // +0x5c, landlint_m2c owner fold
+    u8 unk_60[0x1c];
+    s32 m_7c;  // +0x7c, landlint_m2c owner fold
+    u8 unk_80[0x10];
     u64 m_90;  // +0x90, 2 fn
     u8 m_98;  // +0x98, 1 fn
     u8 m_99;  // +0x99, 2 fn

@@ -1,15 +1,14 @@
 //! 0x003CA4B8 sub_main_003CA4B8
 #include "types.h"
-#include "main/Unk_sub_main_003CA4B8_Arg0.h"
+#include "main/Unk_main_struct_003CA4B8.h"
 #include "main/Unk_sub_main_003CA4B8_Arg2.h"
-#include "main/Unk_sub_main_003CA4B8_Arg1.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
 
-extern "C" void sub_main_003CA4B8(Unk_sub_main_003CA4B8_Arg0 *arg0, Unk_sub_main_003CA4B8_Arg1 *arg1, Unk_sub_main_003CA4B8_Arg2 *arg2, f32 arg_s0) {
+extern "C" void sub_main_003CA4B8(Unk_main_struct_003CA4B8 *arg0, Unk_main_struct_003CA4B8 *arg1, Unk_sub_main_003CA4B8_Arg2 *arg2, f32 arg_s0) {
     f32 temp_s1;
     f32 temp_s1_2;
     f32 temp_s1_3;
