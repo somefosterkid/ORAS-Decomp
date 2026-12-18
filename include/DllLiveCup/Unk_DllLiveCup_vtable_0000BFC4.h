@@ -3,32 +3,18 @@
 #define INCLUDE_UNK_DLLLIVECUP_VTABLE_0000BFC4_H
 
 #include "types.h"
-#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
+#include "DllLiveCup/Unk_DllLiveCup_vtable_0000C13C.h"
 
 
 // module DllLiveCup; vtable of 5 slots
 // RTTI: ...::ProcMatchingCheck
 //   base ...::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
-class Unk_DllLiveCup_vtable_0000BFC4 {
+class Unk_DllLiveCup_vtable_0000BFC4 : public Unk_DllLiveCup_vtable_0000C13C {
 public:
     virtual ~Unk_DllLiveCup_vtable_0000BFC4();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    u8 unk_4[0x4];
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0x4];
-    Unk_DllHologramMail_vtable_0000F0F4 *m_10;  // +0x10, 3 fn
-    void * m_14;  // +0x14, 1 fn
-    u8 unk_18[0x4];
-    u32 m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x4];
-    void * m_24;  // +0x24, 1 fn
-    u8 unk_28[0xc];
-    u32 m_34;  // +0x34, 1 fn
-    u8 m_38;  // +0x38, 1 fn
-    u8 m_39;  // +0x39, 1 fn
-    u8 unk_3A[0x12];
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
     u32 m_4c;  // +0x4c, 1 fn
     void * m_50;  // +0x50, 3 fn
     u32 m_54;  // +0x54, 1 fn

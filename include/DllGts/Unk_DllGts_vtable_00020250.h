@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020250_H
 
 #include "types.h"
-#include "DllGts/Unk_DllGts_vtable_000202C0.h"
+#include "Unk_DllGts_vtable_000202C0.h"
 
 
 // module DllGts; vtable of 2 slots

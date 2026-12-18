@@ -3,19 +3,19 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D4704_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 
 // module code.bin; vtable of 6 slots
 // RTTI: (long name, see classgraph.json)
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_main_vtable_005D4704 {
+class Unk_main_vtable_005D4704 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_main_vtable_005D4704();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
     void * m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn

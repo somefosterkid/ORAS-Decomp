@@ -12,7 +12,7 @@
 class Unk_main_vtable_005DF3B4 : public Unk_main_vtable_005DEF8C {
 public:
     virtual ~Unk_main_vtable_005DF3B4();  // slots 0,1
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual void vf4();  // slot 4 (overrides the base)
 };
 
 // 32-bit layout: at least 0x290 bytes (highest member seen); allocation sites disagree or are absent

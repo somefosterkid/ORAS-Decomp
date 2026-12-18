@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTrialDownload_vtable_00008670_Poly {
@@ -19,23 +20,20 @@ struct Unk_DllTrialDownload_vtable_00008670_Poly {
 //   base ...::UITouchBarListener at +0x24
 // secondary vptr at +0x20 (vtable DllTrialDownload:000086B0, 7 slots)
 // secondary vptr at +0x24 (vtable DllTrialDownload:000086D4, 3 slots)
-class Unk_DllTrialDownload_vtable_00008670 {
+class Unk_DllTrialDownload_vtable_00008670 : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllTrialDownload_vtable_00008670();  // ctor DllTrialDownload:00002E08
     virtual ~Unk_DllTrialDownload_vtable_00008670();  // slots 0,1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
+    virtual void vf6();  // slot 6 (overrides the base)
     virtual void vf9();  // slot 9
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
-    u8 unk_4[0x1c];
     u32 m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 2 fn
     u8 unk_28[0x4];

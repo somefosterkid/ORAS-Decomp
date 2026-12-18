@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF24C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DF24C_Poly {
@@ -17,14 +18,14 @@ struct Unk_main_vtable_005DF24C_Poly {
 // module code.bin; vtable of 6 slots
 // RTTI: field::EventShopBuyCall
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_main_vtable_005DF24C {
+class Unk_main_vtable_005DF24C : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_main_vtable_005DF24C();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x22c];
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
+    u8 unk_18[0x218];
     void * m_230;  // +0x230, 2 fn
     u8 m_234;  // +0x234, 1 fn
     u8 unk_235[0x3];

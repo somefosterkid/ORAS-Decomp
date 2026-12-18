@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLGIFTVTABLE_0000AA00_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllGiftVtable_0000AA00_Poly {
@@ -25,17 +26,15 @@ struct Unk_DllGiftVtable_0000AA00_Poly {
 // secondary vptr at +0x20 (vtable DllGift:0000AA5C, 7 slots)
 // secondary vptr at +0x24 (vtable DllGift:0000AA80, 3 slots)
 // secondary vptr at +0x28 (vtable DllGift:0000AA94, 15 slots)
-class Unk_DllGiftVtable_0000AA00 {
+class Unk_DllGiftVtable_0000AA00 : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllGiftVtable_0000AA00();  // ctor DllGift:00004280
     virtual ~Unk_DllGiftVtable_0000AA00();  // slots 0,1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
+    virtual void vf6();  // slot 6 (overrides the base)
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
@@ -48,7 +47,6 @@ public:
     virtual void vf18(u32 a1, u32 a2);  // slot 18 (parameters: lower bound from code)
     virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
     virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
-    u8 unk_4[0x1c];
     u32 m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 2 fn
