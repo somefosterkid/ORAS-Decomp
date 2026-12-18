@@ -1,7 +1,7 @@
 //! DllUSSecretBase:0x00010428 sub_DllUSSecretBase_00010428
 #include "types.h"
 #include "proto/sub_DllUSSecretBase_000008D0.h"
-#include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00010428_Arg0.h"
+#include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_00012CA4.h"
 #include "DllUSSecretBase/Unk_sub_DllUSSecretBase_00010428_Arg4.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -13,7 +13,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllUSSecretBase_000008C8(...);
 extern "C" uint sub_DllUSSecretBase_000008D8(...);
 extern "C" uint sub_DllUSSecretBase_000008E0(...);
-extern "C" undefined4 sub_DllUSSecretBase_00010428(Unk_sub_DllUSSecretBase_00010428_Arg0 *param_1, undefined4 param_2, uint param_3, uint param_4, Unk_sub_DllUSSecretBase_00010428_Arg4 *param_5)
+extern "C" undefined4 sub_DllUSSecretBase_00010428(Unk_DllUSSecretBase_vtable_00012CA4 *param_1, undefined4 param_2, uint param_3, uint param_4, Unk_sub_DllUSSecretBase_00010428_Arg4 *param_5)
 {
   uint uVar1;
   uint uVar2;

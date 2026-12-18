@@ -1,7 +1,7 @@
 //@flags: fpreg
 //! DllUSPassage:0x000026F4 sub_DllUSPassage_000026F4
 #include "types.h"
-#include "DllUSPassage/Unk_sub_DllUSPassage_000026F4_Arg0.h"
+#include "DllUSPassage/Unk_DllUSPassage_vtable_00003488.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -10,7 +10,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_DllUSPassage_000026F4(Unk_sub_DllUSPassage_000026F4_Arg0 *param_1, undefined4 *param_2)
+extern "C" void sub_DllUSPassage_000026F4(Unk_DllUSPassage_vtable_00003488 *param_1, undefined4 *param_2)
 {
   undefined4 uVar1;
   undefined4 uVar2;

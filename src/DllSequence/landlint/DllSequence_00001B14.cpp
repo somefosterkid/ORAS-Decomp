@@ -2,13 +2,13 @@
 #include "types.h"
 #include "DllSequence/sub_DllSequence_000002D8.h"
 #include "DllSequence/sub_DllSequence_000002E0.h"
-#include "DllSequence/Unk_sub_DllSequence_00001B14_Arg0.h"
+#include "DllSequence/Unk_DllSequence_vtable_00017970.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
-extern "C" void sub_DllSequence_00001B14(Unk_sub_DllSequence_00001B14_Arg0 *param_1) {
+extern "C" void sub_DllSequence_00001B14(Unk_DllSequence_vtable_00017970 *param_1) {
   u32 auStack_20[3];
   u32 auStack_14[3];
   
