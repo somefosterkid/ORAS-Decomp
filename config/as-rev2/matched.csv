@@ -10596,6 +10596,7 @@ DllBattle:0x000518DC,sub_DllBattle_000518DC,src/DllBattle/landlint/DllBattle_000
 DllBattle:0x000519EC,sub_DllBattle_000519EC,src/DllBattle/autoport/DllBattle_000519EC.cpp,c9948c4fc23f4194
 DllBattle:0x00053114,sub_DllBattle_00053114,src/DllBattle/landlint/DllBattle_00053114.cpp,14b5f3bb68b73085
 DllBattle:0x00053140,sub_DllBattle_00053140,src/DllBattle/landlint/DllBattle_00053140.cpp,7f719b43a8200b6f
+DllBattle:0x00053594,sub_DllBattle_00053594,src/DllBattle/landlint/DllBattle_00053594.cpp,77f8e3177ec19749
 DllBattle:0x00053C60,sub_DllBattle_00053C60,src/DllBattle/landlint/DllBattle_00053C60.cpp,52529b1166d52ff6
 DllBattle:0x00053D30,f_DllBattle_00053D30,src/DllBattle/generated/tiny_000.cpp,76fc756f4981b32f
 DllBattle:0x0005426C,sub_DllBattle_0005426C,src/DllBattle/share/DllBattle_0005426C.cpp,034bfade41104367
@@ -11550,6 +11551,7 @@ DllBattle:0x000B7898,f_DllBattle_000B7898,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x000B78AC,f_DllBattle_000B78AC,src/DllBattle/unsorted/f_DllBattle_000B78AC.cpp,a5e2e6c00f6c5ede
 DllBattle:0x000B78C0,f_DllBattle_000B78C0,src/DllBattle/unsorted/f_DllBattle_000B78C0.cpp,9b4d419385793ae1
 DllBattle:0x000B78D4,f_DllBattle_000B78D4,src/DllBattle/unsorted/f_DllBattle_000B78D4.cpp,779c7e9552eceb53
+DllBattle:0x000B7920,sub_DllBattle_000B7920,src/DllBattle/landlint/DllBattle_000B7920.cpp,5c97be30020d7a37
 DllBattle:0x000B7A1C,f_DllBattle_000B7A1C,src/DllBattle/Btl_A0648g.cpp,d3774d56b070efed
 DllBattle:0x000B7B08,f_DllBattle_000B7B08,src/DllBattle/Btl_A0648p.cpp,362fd293d0077caa
 DllBattle:0x000B7B5C,sub_DllBattle_000B7B5C,src/DllBattle/m2c/DllBattle_000B7B5C.cpp,a81850c51a6763b9
