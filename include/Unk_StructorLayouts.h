@@ -297,7 +297,11 @@ struct Unk_main_vtable_005DE59C {
     virtual void vf23();
     virtual void vf24();
     virtual void vf25();
-    u8 unk_4[0x14];
+    u8 unk_4[0x4];
+    s32 m_8;  // +0x8, landlint_m2c owner fold
+    u8 unk_C[0x4];
+    u8 m_10;  // +0x10, landlint_m2c owner fold
+    u8 unk_11[0x7];
     s32 m_18;
 };
 

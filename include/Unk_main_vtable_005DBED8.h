@@ -28,7 +28,9 @@ struct Unk_main_vtable_005DBED8 {
     virtual void vf15(u32 a1);  // slot 15 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf16(u32 a1);  // slot 16 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf17(u32 a1, u32 a2);  // slot 17 (typeinfer: vtable of 18 slots in the binary)
-    u8 unk_4[0x1c];  // typeinfer: highest offset the code touches
+    u8 unk_4[0xc];
+    s32 m_10;  // +0x10, landlint_m2c owner fold
+    u8 unk_14[0xc];
 };
 
 void sub_00166440(Unk_Buf16* out);
