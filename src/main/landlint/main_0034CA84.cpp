@@ -5,6 +5,7 @@
 #include "main/sub_main_0011DA9C.h"
 #include "main/sub_main_0014D580.h"
 #include "main/sub_main_0016B670.h"
+#include "main/sub_main_00111AF4.h"
 #include "main/Unk_sub_main_0034CA84_temp_r0_0.h"
 #include "main/Unk_sub_main_0034CA84_temp_r0.h"
 #include "main/Unk_sub_main_0034CA84_Arg0.h"
@@ -13,7 +14,6 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_main_00111AF4(s32, s32, f32);
 
 
 

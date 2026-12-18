@@ -54,6 +54,9 @@ public:
     void sub_0034ACC4(int row);
     void sub_0034AD0C(int row);
     void sub_0034AD54(int row);
+    s32 sub_main_004C50E8(int row);   // row id 6 checked against the view (three callees)
+    s32 sub_main_004C516C(int row);   // row id 7 checked against the view (three callees)
+    s32 sub_main_004C51D4(int row);   // row id 8 checked against the view (three callees)
 };
 
 #endif

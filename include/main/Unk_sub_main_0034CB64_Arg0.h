@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_0034CB64_Arg0 {
     u8 pad_0[8];
-    s32 m_8;
+    void *m_8;     // g6t816: the view object (passed to sub_main_0016B670 / sub_main_0014D580 as the pointer)
     u8 pad_C[8];
     s32 m_14;
     s32 m_18;
