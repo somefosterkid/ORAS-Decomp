@@ -21,14 +21,9 @@ struct Unk_main_DressUpPartTable {
     s16 *m_28;                           // +0x28: s16 offsets table read by 0x00499080
 };
 
-// twin table used by the Unk_main_vtable_005E1BAC methods (lookup code.bin 0x00498128)
-struct Unk_main_DressUpPartTableB {
-    u8 unk_0[0x10];
-    void *m_10;
-    Unk_main_DressUpPartEntry *m_14;
-    u8 unk_18[0x10];
-    s16 *m_28;
-};
+// the twin class Unk_main_vtable_005E1BAC reads the same table type (lookup code.bin 0x00498128; the one code.bin 0x00494F8C hands
+// out both): same layout, so one type serves both
+typedef Unk_main_DressUpPartTable Unk_main_DressUpPartTableB;
 
 extern "C" s32 sub_main_00499080(Unk_main_DressUpPartTable *table, s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern "C" s32 sub_main_00498128(Unk_main_DressUpPartTableB *table, s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
