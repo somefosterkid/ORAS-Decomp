@@ -85,6 +85,27 @@ struct AMX_HEADER {
 
 #define AMX_MAGIC 0xf1e0
 
+// cell <-> float without pointer punning (Pawn's amx_ctof / amx_ftoc)
+inline float amx_ctof(cell c)
+{
+    union {
+        cell c;
+        float f;
+    } u;
+    u.c = c;
+    return u.f;
+}
+
+inline cell amx_ftoc(float f)
+{
+    union {
+        cell c;
+        float f;
+    } u;
+    u.f = f;
+    return u.c;
+}
+
 enum {
     AMX_ERR_NONE,
     AMX_ERR_EXIT,
@@ -125,5 +146,12 @@ enum {
 #define AMX_FLAG_BROWSE 0x4000
 #define AMX_FLAG_RELOC 0x8000
 #define AMX_FLAG_SYSREQN 0x0800
+
+// a native raises an error and returns 0 to the machine
+inline cell amx_RaiseError(AMX* amx, int error)
+{
+    amx->error = error;
+    return 0;
+}
 
 #endif
