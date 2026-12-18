@@ -28,7 +28,8 @@ public:
     u8 m_4;  // +0x4, 6 fn
     u8 unk_5[0x3];
     u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x8];
+    u32 m_c;  // typeinfer: +0xc, 1 fn
+    u32 m_10;  // typeinfer: +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 2 fn
     void *m_1c;  // +0x1c, 1 fn

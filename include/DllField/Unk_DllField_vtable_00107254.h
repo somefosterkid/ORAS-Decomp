@@ -32,9 +32,22 @@ public:
     u8 m_24;  // +0x24, 1 fn
     u8 unk_25[0x673];
     u32 m_698;  // +0x698, 1 fn
-    u8 unk_69C[0x23];
+    void * m_69c;  // +0x69c, 2 fn
+    void * m_6a0;  // +0x6a0, 2 fn
+    void * m_6a4;  // +0x6a4, 3 fn
+    u8 unk_6A8[0x4];
+    u32 m_6ac;  // +0x6ac, 1 fn
+    f32 m_6b0;  // +0x6b0, 1 fn
+    f32 m_6b4;  // +0x6b4, 1 fn
+    u32 m_6b8;  // +0x6b8, 2 fn
+    u8 m_6bc;  // +0x6bc, 2 fn
+    u8 m_6bd;  // +0x6bd, 2 fn
+    u8 m_6be;  // +0x6be, 1 fn
     u8 m_6bf;  // +0x6bf, 2 fn
-    u8 unk_6C0[0x78];
+    u8 unk_6C0[0x70];
+    u32 m_730;  // +0x730, 1 fn
+    u8 m_734;  // +0x734, 1 fn
+    u8 unk_735[0x3];
     u32 m_738;  // +0x738, 1 fn
     u32 m_73c;  // +0x73c, 1 fn
     u8 m_740;  // +0x740, 1 fn
@@ -67,16 +80,29 @@ public:
     f32 m_7ac;  // +0x7ac, 1 fn
     u32 m_7b0;  // +0x7b0, 1 fn
     u32 m_7b4;  // +0x7b4, 1 fn
-    u8 unk_7B8[0x9];
+    u32 m_7b8;  // +0x7b8, 1 fn
+    u8 unk_7BC[0x5];
     s8 m_7c1;  // +0x7c1, 3 fn
     u8 m_7c2;  // +0x7c2, 2 fn
     u8 m_7c3;  // +0x7c3, 2 fn
     u32 m_7c4;  // +0x7c4, 2 fn
     u32 m_7c8;  // +0x7c8, 2 fn
     u32 m_7cc;  // +0x7cc, 2 fn
-    u8 unk_7D0[0x14];
+    u8 m_7d0;  // +0x7d0, 2 fn
+    u8 m_7d1;  // +0x7d1, 2 fn
+    u8 unk_7D2[0x2];
+    u32 m_7d4;  // +0x7d4, 1 fn
+    u8 m_7d8;  // +0x7d8, 1 fn
+    u8 m_7d9;  // +0x7d9, 1 fn
+    u8 unk_7DA[0x2];
+    u32 m_7dc;  // +0x7dc, 1 fn
+    u8 m_7e0;  // +0x7e0, 1 fn
+    u8 unk_7E1[0x3];
     u32 m_7e4;  // +0x7e4, 1 fn
+    u8 unk_7E8[0x1];
+    u8 m_7e9;  // +0x7e9, 1 fn
+    u8 m_7ea;  // +0x7ea, 2 fn
 };
 
-// 32-bit layout: at least 0x7e8 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x7eb bytes (highest member seen); allocation sites disagree or are absent
 #endif

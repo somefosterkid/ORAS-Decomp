@@ -4,13 +4,12 @@
 
 #include "types.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
-#include "DllLiveCup/Unk_DllLiveCup_vtable_0000C13C.h"
 
 
 // module DllLiveCup; vtable of 5 slots
 // RTTI: ...::ProcRecvCardCheck
 //   base ...::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
-class Unk_DllLiveCup_vtable_0000BFE0 : public Unk_DllLiveCup_vtable_0000C13C {
+class Unk_DllLiveCup_vtable_0000BFE0 {
 public:
     virtual ~Unk_DllLiveCup_vtable_0000BFE0();  // slots 0,1
     virtual void vf2();  // slot 2

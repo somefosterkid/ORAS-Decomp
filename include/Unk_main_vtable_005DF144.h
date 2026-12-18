@@ -40,12 +40,14 @@ public:
     u32 m_2c;  // +0x2c, 4 fn
     u8 m_30;  // +0x30, 2 fn
     u8 m_31;  // +0x31, 1 fn
-    u8 unk_32[0x26];
+    u8 m_32;  // +0x32, 1 fn
+    u8 unk_33[0x25];
     void * m_58;  // +0x58, 1 fn
     u8 m_5c;  // +0x5c, 1 fn
     u8 m_5d;  // +0x5d, 1 fn
     u8 m_5e;  // +0x5e, 4 fn
-    u8 unk_5F[0x2];
+    u8 unk_5F[0x1];
+    u8 m_60;  // +0x60, 1 fn
     u8 m_61;  // +0x61, 1 fn
     u8 m_62;  // +0x62, 1 fn
     u8 unk_63[0xbd];

@@ -4,6 +4,10 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005E015C_Poly {
+    virtual void vf0();
+};
 
 // module code.bin; vtable of 5 slots
 // RTTI: ...::PokemonValidation
@@ -33,7 +37,9 @@ public:
     u8 unk_15A8[0x40];
     u32 m_15e8;  // +0x15e8, 1 fn
     u32 m_15ec;  // +0x15ec, 1 fn
-    u8 unk_15F0[0x14bc];
+    u8 unk_15F0[0xd90];
+    Unk_main_vtable_005E015C_Poly *m_2380;  // +0x2380, 1 fn, slots called 0x0
+    u8 unk_2384[0x728];
     u8 m_2aac;  // +0x2aac, 1 fn
     u8 unk_2AAD[0x3];
     u32 m_2ab0;  // +0x2ab0, 1 fn

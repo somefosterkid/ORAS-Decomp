@@ -87,15 +87,15 @@ public:
     u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn
     u32 m_e0;  // +0xe0, 2 fn
-    f32 m_e4;  // +0xe4, 1 fn
-    f32 m_e8;  // +0xe8, 1 fn
-    u32 m_ec;  // +0xec, 1 fn
-    u32 m_f0;  // +0xf0, 1 fn
-    u32 m_f4;  // +0xf4, 1 fn
+    f32 m_e4;  // +0xe4, 3 fn
+    f32 m_e8;  // +0xe8, 3 fn
+    u32 m_ec;  // +0xec, 2 fn
+    u32 m_f0;  // +0xf0, 2 fn
+    u32 m_f4;  // +0xf4, 2 fn
     u16 m_f8;  // +0xf8, 4 fn
     u16 m_fa;  // +0xfa, 5 fn
-    u8 m_fc;  // +0xfc, 2 fn
-    u8 m_fd;  // +0xfd, 1 fn
+    u8 m_fc;  // +0xfc, 3 fn
+    u8 m_fd;  // +0xfd, 2 fn
     u8 m_fe;  // +0xfe, 1 fn
     u8 unk_FF[0x1];
     Unk_main_vtable_005DC048_Poly *m_100;  // +0x100, 6 fn, slots called 0x0

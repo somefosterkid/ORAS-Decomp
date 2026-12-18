@@ -29,7 +29,9 @@ public:
     virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 1 fn
     u8 m_8;  // +0x8, 1 fn
-    u8 unk_9[0xb];
+    u8 unk_9[0x3];
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
     Unk_main_vtable_005E0620_Poly *m_14;  // +0x14, 3 fn, slots called 0x4,0x8
     u32 m_18;  // +0x18, 1 fn
     u8 m_1c;  // +0x1c, 2 fn
@@ -37,7 +39,8 @@ public:
     u8 m_1e;  // +0x1e, 1 fn
     u8 m_1f;  // +0x1f, 2 fn
     u8 m_20;  // +0x20, 2 fn
-    u8 unk_21[0x79f];
+    u8 unk_21[0x79b];
+    u32 m_7bc;  // +0x7bc, 1 fn
     Unk_main_vtable_005E0620_Poly *m_7c0;  // +0x7c0, 1 fn, slots called 0x4
     u32 m_7c4;  // +0x7c4, 1 fn
     u32 m_7c8;  // +0x7c8, 1 fn

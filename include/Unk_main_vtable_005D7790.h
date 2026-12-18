@@ -40,18 +40,34 @@ public:
     virtual void vf17(u32 a1, u32 a2);  // slot 17 (parameters: lower bound from code)
     u8 unk_20[0x2];
     u8 m_22;  // +0x22, 1 fn
-    u8 unk_23[0x25];
+    u8 unk_23[0x1d];
+    u32 m_40;  // +0x40, 1 fn
+    u32 m_44;  // +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
     u8 unk_4C[0x4];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x14];
+    u32 m_58;  // +0x58, 1 fn
+    u8 unk_5C[0x10];
     u32 m_6c;  // +0x6c, 4 fn
-    u8 unk_70[0xc];
+    u8 unk_70[0x8];
+    u8 m_78;  // +0x78, 1 fn
+    u8 unk_79[0x3];
     Unk_main_vtable_005D7790_Poly *m_7c;  // +0x7c, 4 fn, slots called 0xc
-    u8 unk_80[0x68];
+    u8 unk_80[0x10];
+    u8 m_90;  // +0x90, 1 fn
+    u8 unk_91[0x27];
+    u32 m_b8;  // +0xb8, 1 fn
+    u32 m_bc;  // +0xbc, 1 fn
+    u32 m_c0;  // +0xc0, 1 fn
+    f32 m_c4;  // +0xc4, 1 fn
+    u8 unk_C8[0x1c];
+    u32 m_e4;  // +0xe4, 2 fn
     u32 m_e8;  // +0xe8, 2 fn
+    u8 unk_EC[0x4];
+    u32 m_f0;  // +0xf0, 1 fn
+    u32 m_f4;  // +0xf4, 1 fn
 };
 
-// 32-bit layout: at least 0xec bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xf8 bytes (highest member seen); allocation sites disagree or are absent
 #endif

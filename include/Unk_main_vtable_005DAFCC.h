@@ -33,9 +33,13 @@ public:
     u8 unk_2C[0x84];
     u32 m_b0;  // +0xb0, 1 fn
     u32 m_b4;  // +0xb4, 1 fn
-    u8 unk_B8[0x1098];
+    u8 unk_B8[0xf4c];
+    u16 m_1004;  // +0x1004, 1 fn
+    u8 unk_1006[0x14a];
     u16 m_1150;  // +0x1150, 5 fn
-    u8 unk_1152[0xa];
+    u8 unk_1152[0x2];
+    u32 m_1154;  // +0x1154, 2 fn
+    u32 m_1158;  // +0x1158, 2 fn
     u16 m_115c;  // +0x115c, 1 fn
     u8 m_115e;  // +0x115e, 1 fn
     u8 m_115f;  // +0x115f, 1 fn
@@ -57,11 +61,11 @@ public:
     u8 unk_293B[0x1];
     u8 m_293c;  // +0x293c, 1 fn
     u8 m_293d;  // +0x293d, 1 fn
-    u8 unk_293E[0x2];
+    u16 m_293e;  // +0x293e, 2 fn
     void * m_2940;  // +0x2940, 2 fn
     Unk_main_vtable_005DAE24 *m_2944;  // +0x2944, 4 fn
     Unk_main_vtable_005DAE24 *m_2948;  // +0x2948, 2 fn
-    u8 unk_294C[0x1];
+    u8 m_294c;  // +0x294c, 2 fn
     u8 m_294d;  // +0x294d, 2 fn
     u8 unk_294E[0x102];
     u32 m_2a50;  // +0x2a50, 1 fn
@@ -71,7 +75,8 @@ public:
     u32 m_2a60;  // +0x2a60, 1 fn
     u32 m_2a64;  // +0x2a64, 1 fn
     u32 m_2a68;  // +0x2a68, 1 fn
-    u8 unk_2A6C[0x3];
+    u8 m_2a6c;  // +0x2a6c, 2 fn
+    u8 unk_2A6D[0x2];
     u8 m_2a6f;  // +0x2a6f, 2 fn
     u32 m_2a70;  // +0x2a70, 1 fn
     u32 m_2a74;  // +0x2a74, 1 fn
@@ -80,7 +85,9 @@ public:
     u32 m_2a80;  // +0x2a80, 1 fn
     u32 m_2a84;  // +0x2a84, 1 fn
     u32 m_2a88;  // +0x2a88, 1 fn
-    u8 unk_2A8C[0xc];
+    u8 m_2a8c;  // +0x2a8c, 2 fn
+    u8 m_2a8d;  // +0x2a8d, 2 fn
+    u8 unk_2A8E[0xa];
     u32 m_2a98;  // +0x2a98, 1 fn
     u32 m_2a9c;  // +0x2a9c, 1 fn
 };

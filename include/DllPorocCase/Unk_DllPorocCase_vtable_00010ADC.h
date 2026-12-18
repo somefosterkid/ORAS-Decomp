@@ -110,6 +110,7 @@ public:
     void * m_234;  // +0x234, 1 fn
     u8 unk_238[0x28];
     Unk_DllPorocCase_vtable_00010ADC_Poly *m_260;  // +0x260, 1 fn, slots called 0x4
+    u8 unk_264[0x504];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x264 bytes (highest member seen); allocation sites disagree or are absent

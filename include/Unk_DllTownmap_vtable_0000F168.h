@@ -25,7 +25,10 @@ public:
 
     // data members, from how the class's functions use this (tools/fields.py)
     void *field_4;  // +0x4, a guess: a pointer, from 10 functions
-    u8 unk_8[0x10];  // +0x8: nothing seen to use it
+    u8 unk_8[0x4];
+    u32 m_c;  // typeinfer: +0xc, 2 fn
+    u32 m_10;  // typeinfer: +0x10, 2 fn
+    u32 m_14;  // typeinfer: +0x14, 2 fn
     void *field_18;  // +0x18, a guess: a pointer, from 8 functions
     void *field_1C;  // +0x1c, a guess: a pointer, from 6 functions
     u32 m_20;  // typeinfer: +0x20, 1 fn
@@ -33,7 +36,10 @@ public:
     f32 m_28;  // typeinfer: +0x28, 1 fn
     u8 unk_2C[0xc];
     u8 field_38;  // +0x38, a guess: from 3 functions
-    u8 unk_39[0xf];  // +0x39: nothing seen to use it
+    u8 unk_39[0x3];
+    u32 m_3c;  // typeinfer: +0x3c, 1 fn
+    void * m_40;  // typeinfer: +0x40, 2 fn
+    u32 m_44;  // typeinfer: +0x44, 2 fn
     u8 field_48;  // +0x48, a guess: from 1 function
     u8 unk_49[0x3];
     f32 m_4c;  // typeinfer: +0x4c, 1 fn

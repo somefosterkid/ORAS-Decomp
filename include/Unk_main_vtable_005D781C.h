@@ -29,8 +29,8 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    u8 unk_4[0x4];
-    void * m_8;  // +0x8, 2 fn
+    u32 m_4;  // +0x4, 1 fn
+    void * m_8;  // +0x8, 3 fn
     Unk_main_vtable_005D781C_Poly *m_c;  // +0xc, 2 fn, slots called 0x4,0x14
     Unk_main_vtable_005D781C_Poly *m_10;  // +0x10, 2 fn, slots called 0x4
     Unk_main_vtable_005D781C_Poly *m_14;  // +0x14, 3 fn, slots called 0x4

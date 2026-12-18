@@ -26,9 +26,11 @@ public:
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
     u32 m_8;  // +0x8, 4 fn
-    u8 unk_C[0x4];
+    u8 m_c;  // +0xc, 1 fn
+    u8 unk_D[0x3];
     Unk_main_vtable_005DB560_Poly *m_10;  // +0x10, 2 fn, slots called 0x0
-    u8 unk_14[0x4];
+    u8 m_14;  // +0x14, 1 fn
+    u8 unk_15[0x3];
     Unk_main_vtable_005DB560_Poly *m_18;  // +0x18, 4 fn, slots called 0x0
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];

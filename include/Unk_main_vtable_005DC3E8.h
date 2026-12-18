@@ -27,7 +27,9 @@ public:
     u8 unk_54[0x44];
     u8 m_98;  // +0x98, 1 fn
     u8 m_99;  // +0x99, 1 fn
-    u8 unk_9A[0x2946];
+    u8 unk_9A[0x1d26];
+    u32 m_1dc0;  // +0x1dc0, 1 fn
+    u8 unk_1DC4[0xc1c];
     u32 m_29e0;  // +0x29e0, 2 fn
     u8 unk_29E4[0xc];
     u32 m_29f0;  // +0x29f0, 1 fn

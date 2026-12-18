@@ -68,14 +68,15 @@ public:
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0xfde];
     Unk_main_vtable_005DCDF8_Poly *m_1094;  // +0x1094, 3 fn, slots called 0x18
-    u8 unk_1098[0x4];
+    void * m_1098;  // +0x1098, 2 fn
     Unk_main_vtable_005DCDF8_Poly *m_109c;  // +0x109c, 4 fn, slots called 0x0
     u8 m_10a0;  // +0x10a0, 1 fn
-    u8 unk_10A1[0x1];
+    s8 m_10a1;  // +0x10a1, 1 fn
     u8 m_10a2;  // +0x10a2, 1 fn
     u8 unk_10A3[0x1];
     u32 m_10a4;  // +0x10a4, 1 fn
+    u32 m_10a8;  // +0x10a8, 1 fn
 };
 
-// 32-bit layout: at least 0x10a8 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x10ac bytes (highest member seen); allocation sites disagree or are absent
 #endif

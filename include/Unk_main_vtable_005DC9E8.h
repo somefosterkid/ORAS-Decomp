@@ -40,7 +40,9 @@ public:
     void * m_8;  // +0x8, 19 fn
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 4 fn
+    u16 m_14;  // +0x14, 1 fn
+    u16 m_16;  // +0x16, 1 fn
 };
 
-// 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
 #endif

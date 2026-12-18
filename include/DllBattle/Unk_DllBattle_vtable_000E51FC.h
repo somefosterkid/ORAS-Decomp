@@ -167,7 +167,7 @@ public:
     u8 m_ac;  // +0xac, 3 fn
     u8 unk_AD[0xb];
     void * m_b8;  // +0xb8, 2 fn
-    u8 unk_BC[0x4];
+    u32 m_bc;  // +0xbc, 1 fn
     u8 m_c0;  // +0xc0, 2 fn
     u8 unk_C1[0x93];
     Unk_DllBattle_vtable_000E51FC_Poly *m_154;  // +0x154, 2 fn, slots called 0x4

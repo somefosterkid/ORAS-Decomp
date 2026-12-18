@@ -12,11 +12,16 @@ class Unk_DllPorocCase_vtable_00010C64 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
-    u8 unk_4[0x4];
+    void * m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 2 fn
-    u8 unk_C[0x302];
+    s8 m_c;  // +0xc, 1 fn
+    u8 m_d;  // +0xd, 1 fn
+    u8 unk_E[0x300];
     u8 m_30e;  // +0x30e, 2 fn
+    u8 unk_30F[0x1];
+    u32 m_310;  // +0x310, 1 fn
+    u8 m_314;  // +0x314, 1 fn
 };
 
-// 32-bit layout: at least 0x30f bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x315 bytes (highest member seen); allocation sites disagree or are absent
 #endif

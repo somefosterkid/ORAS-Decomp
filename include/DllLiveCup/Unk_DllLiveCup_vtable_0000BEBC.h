@@ -37,6 +37,7 @@ public:
     u32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 2 fn
     Unk_DllLiveCup_vtable_0000BEBC_Poly *m_70;  // +0x70, 2 fn, slots called 0x4
+    u8 unk_74[0x766];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x74 bytes (highest member seen); allocation sites disagree or are absent

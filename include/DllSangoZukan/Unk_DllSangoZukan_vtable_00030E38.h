@@ -18,7 +18,8 @@ public:
     virtual void vf4();  // slot 4
     u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x8];
+    u32 m_c;  // +0xc, 1 fn
+    u32 m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 2 fn
 };
 

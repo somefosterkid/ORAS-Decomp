@@ -65,7 +65,9 @@ public:
     void * m_a0;  // +0xa0, 4 fn
     u8 unk_A4[0x11];
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x8e];
+    u8 unk_B6[0x26];
+    u8 m_dc;  // +0xdc, 1 fn
+    u8 unk_DD[0x67];
     u32 m_144;  // +0x144, 2 fn
     u8 unk_148[0x4];
     Unk_DllGts_vtable_00020934_Poly *m_14c;  // +0x14c, 6 fn, slots called 0x4

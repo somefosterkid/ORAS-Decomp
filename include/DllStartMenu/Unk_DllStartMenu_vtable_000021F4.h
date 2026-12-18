@@ -28,7 +28,8 @@ public:
     virtual void vf4();  // slot 4
     virtual ~Unk_DllStartMenu_vtable_000021F4();  // slots 5,6
     void * m_4;  // +0x4, 1 fn
-    u8 unk_8[0x10];
+    u8 unk_8[0xc];
+    u32 m_14;  // +0x14, 1 fn
     Unk_DllStartMenu_vtable_000021F4_Poly *m_18;  // +0x18, 5 fn, slots called 0x18
     u8 unk_1C[0x4];
     u32 m_20;  // +0x20, 1 fn
@@ -38,9 +39,16 @@ public:
     u8 m_34;  // +0x34, 1 fn
     u8 unk_35[0x3];
     u32 m_38;  // +0x38, 1 fn
-    u8 unk_3C[0x19];
+    void * m_3c;  // +0x3c, 1 fn
+    u8 unk_40[0xc];
+    u32 m_4c;  // +0x4c, 1 fn
+    u8 unk_50[0x5];
     s8 m_55;  // +0x55, 1 fn
+    u8 unk_56[0x2];
+    u32 m_58;  // +0x58, 1 fn
+    u8 unk_5C[0x4];
+    void * m_60;  // +0x60, 1 fn
 };
 
-// 32-bit layout: at least 0x56 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x64 bytes (highest member seen); allocation sites disagree or are absent
 #endif

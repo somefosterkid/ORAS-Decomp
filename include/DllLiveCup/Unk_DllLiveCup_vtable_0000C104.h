@@ -3,13 +3,12 @@
 #define INCLUDE_UNK_DLLLIVECUP_VTABLE_0000C104_H
 
 #include "types.h"
-#include "DllLiveCup/Unk_DllLiveCup_vtable_0000C13C.h"
 
 
 // module DllLiveCup; vtable of 5 slots
 // RTTI: ...::ProcError
 //   base ...::ProcBase at +0x0 (Unk_DllLiveCup_vtable_0000C13C)
-class Unk_DllLiveCup_vtable_0000C104 : public Unk_DllLiveCup_vtable_0000C13C {
+class Unk_DllLiveCup_vtable_0000C104 {
 public:
     virtual ~Unk_DllLiveCup_vtable_0000C104();  // slots 0,1
     virtual void vf2();  // slot 2

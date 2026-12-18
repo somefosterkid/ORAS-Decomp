@@ -19,7 +19,9 @@ public:
     void *field_4;  // +0x4, a guess: a pointer, from 2 functions
     u32 field_8;  // +0x8, a guess: from 1 function
     u32 field_C;  // +0xc, a guess: from 1 function
-    u8 unk_10[0x10];
+    u32 m_10;  // typeinfer: +0x10, 2 fn
+    u32 m_14;  // typeinfer: +0x14, 1 fn
+    u8 unk_18[0x8];
     u32 m_20;  // typeinfer: +0x20, 1 fn
     u32 m_24;  // typeinfer: +0x24, 1 fn
     f32 m_28;  // typeinfer: +0x28, 1 fn
@@ -27,8 +29,10 @@ public:
     void *field_2730;  // +0x2730, a guess: a pointer, from 2 functions
     u32 field_2734;  // +0x2734, a guess: from 1 function
     void * m_2738;  // typeinfer: +0x2738, 1 fn
-    u8 unk_273C[0x18];
+    u32 m_273c;  // typeinfer: +0x273c, 4 fn
+    u8 unk_2740[0x14];
     u8 field_2754;  // +0x2754, a guess: from 1 function
+    u8 unk_2758[0x51c];  // typeinfer: highest offset the code touches
 };
 
 #endif

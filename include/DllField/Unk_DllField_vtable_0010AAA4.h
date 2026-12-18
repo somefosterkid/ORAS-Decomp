@@ -18,7 +18,10 @@ public:
     Unk_DllField_vtable_0010AAA4();  // ctor DllField:000B6590
     virtual void vf0();  // slot 0
     virtual ~Unk_DllField_vtable_0010AAA4();  // slots 1,2
-    u8 unk_4[0xc];
+    u8 m_4;  // +0x4, 1 fn
+    u8 unk_5[0x3];
+    u32 m_8;  // +0x8, 1 fn
+    u32 m_c;  // +0xc, 1 fn
     Unk_DllField_vtable_0010AAA4_Poly *m_10;  // +0x10, 3 fn, slots called 0x4
     u8 unk_14[0x8];
     u32 m_1c;  // +0x1c, 1 fn

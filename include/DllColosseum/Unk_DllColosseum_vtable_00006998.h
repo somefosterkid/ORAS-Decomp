@@ -55,6 +55,7 @@ public:
     u8 m_98;  // +0x98, 1 fn
     u8 m_99;  // +0x99, 2 fn
     u8 m_9a;  // +0x9a, 2 fn
+    u8 unk_A0[0x42];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x9b bytes (highest member seen); allocation sites disagree or are absent

@@ -56,18 +56,18 @@ public:
     u8 m_52;  // +0x52, 2 fn
     u8 unk_53[0x1];
     u32 m_54;  // +0x54, 2 fn
-    Unk_DllPssCharaMenu_vtable_000042BC_Poly *m_58;  // +0x58, 2 fn, slots called 0x4,0x14
+    Unk_DllPssCharaMenu_vtable_000042BC_Poly *m_58;  // +0x58, 3 fn, slots called 0x4,0x14
     u8 unk_5C[0x4];
-    u32 m_60;  // +0x60, 1 fn
-    u32 m_64;  // +0x64, 1 fn
-    u32 m_68;  // +0x68, 1 fn
-    u32 m_6c;  // +0x6c, 1 fn
-    u8 m_70;  // +0x70, 1 fn
+    u32 m_60;  // +0x60, 2 fn
+    u32 m_64;  // +0x64, 2 fn
+    u32 m_68;  // +0x68, 2 fn
+    u32 m_6c;  // +0x6c, 2 fn
+    u8 m_70;  // +0x70, 2 fn
     u8 unk_71[0x17];
-    u32 m_88;  // +0x88, 1 fn
-    u8 m_8c;  // +0x8c, 1 fn
-    u8 m_8d;  // +0x8d, 1 fn
-    u8 m_8e;  // +0x8e, 1 fn
+    u32 m_88;  // +0x88, 2 fn
+    u8 m_8c;  // +0x8c, 2 fn
+    u8 m_8d;  // +0x8d, 2 fn
+    u8 m_8e;  // +0x8e, 2 fn
     u8 unk_8F[0x9];
     u8 m_98;  // +0x98, 1 fn
 };

@@ -17,9 +17,17 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     SaveBlock *m_block;  // +0x4
-    u8 unk_8[0xe2];
+    u8 unk_8[0xde];
+    u8 m_e6;  // typeinfer: +0xe6, 2 fn
+    u8 unk_E7[0x3];
     u16 m_ea;  // +0xea, 1 fn
-    u8 unk_EC[0xe04];
+    u8 unk_EC[0x62];
+    u16 m_14e;  // typeinfer: +0x14e, 1 fn
+    u8 m_150;  // typeinfer: +0x150, 2 fn
+    u8 m_151;  // typeinfer: +0x151, 1 fn
+    u8 unk_152[0x1];
+    u8 m_153;  // typeinfer: +0x153, 1 fn
+    u8 unk_154[0xd9c];
     u32 m_ef0;  // +0xef0, 1 fn
 };
 

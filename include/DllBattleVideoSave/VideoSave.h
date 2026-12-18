@@ -97,6 +97,7 @@ struct Unk_DllBattleVideoSave_vtable_00003320 : Unk_DllBattleVideoSave_vtable_00
     u32 f_DllBattleVideoSave_00001640();
     u32 f_DllBattleVideoSave_000016BC();
     u32 f_DllBattleVideoSave_0000198C();
+    u8 unk_6C[0x39];  // typeinfer: highest offset the code touches
 };
 
 #endif

@@ -70,7 +70,9 @@ public:
     Unk_DllGts_vtable_000205B4_Poly *m_a8;  // +0xa8, 2 fn, slots called 0x18
     u8 unk_AC[0x9];
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x8a];
+    u8 unk_B6[0x26];
+    u8 m_dc;  // +0xdc, 1 fn
+    u8 unk_DD[0x63];
     u8 m_140;  // +0x140, 1 fn
     u8 m_141;  // +0x141, 1 fn
     u8 unk_142[0x1a];

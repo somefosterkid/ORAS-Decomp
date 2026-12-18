@@ -32,7 +32,11 @@ public:
     u16 m_14;  // +0x14, 3 fn
     u8 unk_16[0x2];
     u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x30];
+    u8 unk_1C[0x14];
+    void * m_30;  // +0x30, 1 fn
+    u8 unk_34[0x4];
+    u8 m_38;  // +0x38, 1 fn
+    u8 unk_39[0x13];
     void * m_4c;  // +0x4c, 1 fn
 };
 

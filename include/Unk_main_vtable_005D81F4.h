@@ -29,7 +29,11 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
+    u8 unk_4[0x90];
+    u32 m_94;  // +0x94, 1 fn
+    u8 unk_98[0x14];
+    void * m_ac;  // +0xac, 1 fn
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xb0 bytes (highest member seen); allocation sites disagree or are absent
 #endif

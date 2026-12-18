@@ -28,18 +28,64 @@ public:
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0x10];
     u8 m_38;  // +0x38, 1 fn
-    u8 unk_39[0x27];
+    u8 unk_39[0x3];
+    u32 m_3c;  // +0x3c, 3 fn
+    u8 unk_40[0x20];
     u16 m_60;  // +0x60, 1 fn
-    u8 unk_62[0x2a];
+    u8 unk_62[0x26];
+    u32 m_88;  // +0x88, 2 fn
     void * m_8c;  // +0x8c, 1 fn
     Unk_DllPokeListVtable_00012B08_Poly *m_90;  // +0x90, 2 fn, slots called 0x4
     Unk_DllPokeListVtable_00012B08_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
-    u8 unk_98[0x80];
+    u8 m_98;  // +0x98, 2 fn
+    u8 m_99;  // +0x99, 2 fn
+    u16 m_9a;  // +0x9a, 2 fn
+    u8 unk_9C[0x20];
+    u32 m_bc;  // +0xbc, 2 fn
+    u32 m_c0;  // +0xc0, 2 fn
+    u32 m_c4;  // +0xc4, 2 fn
+    u32 m_c8;  // +0xc8, 2 fn
+    u32 m_cc;  // +0xcc, 2 fn
+    u32 m_d0;  // +0xd0, 2 fn
+    u32 m_d4;  // +0xd4, 2 fn
+    u8 unk_D8[0x4];
+    u32 m_dc;  // +0xdc, 1 fn
+    u8 m_e0;  // +0xe0, 1 fn
+    u8 unk_E1[0x7];
+    u8 m_e8;  // +0xe8, 1 fn
+    u8 unk_E9[0x1f];
+    u8 m_108;  // +0x108, 1 fn
+    u8 unk_109[0x7];
+    u32 m_110;  // +0x110, 1 fn
+    u8 m_114;  // +0x114, 2 fn
+    u8 m_115;  // +0x115, 1 fn
+    u8 unk_116[0x2];
     void * m_118;  // +0x118, 2 fn
     u32 m_11c;  // +0x11c, 2 fn
     u32 m_120;  // +0x120, 2 fn
     u32 m_124;  // +0x124, 1 fn
+    u8 unk_128[0x80];
+    void * m_1a8;  // +0x1a8, 1 fn
+    u8 unk_1AC[0x80];
+    u32 m_22c;  // +0x22c, 1 fn
+    u8 m_230;  // +0x230, 1 fn
+    u8 unk_231[0x7];
+    u32 m_238;  // +0x238, 3 fn
+    u32 m_23c;  // +0x23c, 3 fn
+    u32 m_240;  // +0x240, 3 fn
+    u8 unk_244[0x110];
+    u32 m_354;  // +0x354, 1 fn
+    u32 m_358;  // +0x358, 1 fn
+    u32 m_35c;  // +0x35c, 1 fn
+    u8 unk_360[0x110];
+    u32 m_470;  // +0x470, 1 fn
+    u32 m_474;  // +0x474, 1 fn
+    u32 m_478;  // +0x478, 1 fn
+    u8 unk_47C[0x110];
+    u32 m_58c;  // +0x58c, 1 fn
+    u32 m_590;  // +0x590, 1 fn
+    u32 m_594;  // +0x594, 1 fn
 };
 
-// 32-bit layout: at least 0x128 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x598 bytes (highest member seen); allocation sites disagree or are absent
 #endif

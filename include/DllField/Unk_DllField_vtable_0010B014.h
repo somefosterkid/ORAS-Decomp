@@ -4,18 +4,18 @@
 
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
-#include "DllField/Unk_DllField_vtable_0010ABCC.h"
 
 
 // module DllField; vtable of 5 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
 //   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
-class Unk_DllField_vtable_0010B014 : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
+// secondary vptr at +0x38 (vtable DllField:0010B018, 2 slots)
+class Unk_DllField_vtable_0010B014 : public Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010B014();  // slots 0,1
     virtual void vf3();  // slot 3
-    u8 unk_3C[0x8];
+    u8 unk_38[0xc];
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x8];
     u8 m_50;  // +0x50, 1 fn

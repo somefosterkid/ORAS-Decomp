@@ -944,6 +944,7 @@ public:
     u32 m_a10;  // fieldinfer: +0xa10, 1 fn (asm)
     u8 unk_A14[0x290];
     void *field_CA4;  // +0xca4, a guess: a pointer, from 4 functions
+    u8 unk_CA8[0x4];  // typeinfer: highest offset the code touches
 };
 
 #endif

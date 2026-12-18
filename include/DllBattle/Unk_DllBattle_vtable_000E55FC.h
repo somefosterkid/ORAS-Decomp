@@ -165,7 +165,71 @@ public:
     Unk_DllBattle_vtable_000E55FC_Poly *m_a4;  // +0xa4, 2 fn, slots called 0xf4
     u32 m_a8;  // +0xa8, 2 fn
     u8 m_ac;  // +0xac, 3 fn
+    u8 unk_AD[0x3];
+    void * m_b0;  // +0xb0, 2 fn
+    u32 m_b4;  // +0xb4, 1 fn
+    u32 m_b8;  // +0xb8, 1 fn
+    s8 m_bc;  // +0xbc, 1 fn
+    u8 unk_BD[0x3];
+    u32 m_c0;  // +0xc0, 1 fn
+    s8 m_c4;  // +0xc4, 1 fn
+    u8 unk_C5[0x3];
+    u32 m_c8;  // +0xc8, 1 fn
+    u8 unk_CC[0x8];
+    u32 m_d4;  // +0xd4, 1 fn
+    u32 m_d8;  // +0xd8, 1 fn
+    u8 unk_DC[0x10];
+    u32 m_ec;  // +0xec, 2 fn
+    u32 m_f0;  // +0xf0, 1 fn
+    u32 m_f4;  // +0xf4, 1 fn
+    f32 m_f8;  // +0xf8, 1 fn
+    f32 m_fc;  // +0xfc, 1 fn
+    f32 m_100;  // +0x100, 1 fn
+    u16 m_104;  // +0x104, 1 fn
+    u16 m_106;  // +0x106, 1 fn
+    u16 m_108;  // +0x108, 1 fn
+    u8 unk_10A[0x2];
+    u32 m_10c;  // +0x10c, 1 fn
+    u32 m_110;  // +0x110, 1 fn
+    f32 m_114;  // +0x114, 1 fn
+    f32 m_118;  // +0x118, 1 fn
+    f32 m_11c;  // +0x11c, 1 fn
+    u32 m_120;  // +0x120, 1 fn
+    u32 m_124;  // +0x124, 1 fn
+    u32 m_128;  // +0x128, 1 fn
+    u32 m_12c;  // +0x12c, 1 fn
+    u32 m_130;  // +0x130, 1 fn
+    f32 m_134;  // +0x134, 1 fn
+    f32 m_138;  // +0x138, 1 fn
+    f32 m_13c;  // +0x13c, 1 fn
+    u8 unk_140[0xc];
+    u8 m_14c;  // +0x14c, 1 fn
+    u8 unk_14D[0x3];
+    f32 m_150;  // +0x150, 1 fn
+    f32 m_154;  // +0x154, 1 fn
+    f32 m_158;  // +0x158, 1 fn
+    f32 m_15c;  // +0x15c, 1 fn
+    f32 m_160;  // +0x160, 1 fn
+    f32 m_164;  // +0x164, 1 fn
+    f32 m_168;  // +0x168, 1 fn
+    f32 m_16c;  // +0x16c, 1 fn
+    f32 m_170;  // +0x170, 1 fn
+    f32 m_174;  // +0x174, 1 fn
+    f32 m_178;  // +0x178, 1 fn
+    f32 m_17c;  // +0x17c, 1 fn
+    f32 m_180;  // +0x180, 1 fn
+    u8 unk_184[0xa0];
+    u8 m_224;  // +0x224, 1 fn
+    u8 m_225;  // +0x225, 1 fn
+    u8 m_226;  // +0x226, 1 fn
+    u8 unk_227[0x1];
+    f32 m_228;  // +0x228, 1 fn
+    u8 m_22c;  // +0x22c, 1 fn
+    u8 unk_22D[0x3];
+    u32 m_230;  // +0x230, 1 fn
+    u32 m_234;  // +0x234, 1 fn
+    f32 m_238;  // +0x238, 1 fn
 };
 
-// 32-bit layout: at least 0xad bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x23c bytes (highest member seen); allocation sites disagree or are absent
 #endif

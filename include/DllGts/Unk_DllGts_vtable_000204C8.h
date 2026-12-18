@@ -38,15 +38,16 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     u8 m_4;  // +0x4, 2 fn
-    u8 unk_5[0x7];
+    u8 unk_5[0x3];
+    void * m_8;  // +0x8, 1 fn
     void * m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 2 fn
-    u8 unk_1C[0x4];
+    u32 m_1c;  // +0x1c, 1 fn
     Unk_DllGts_vtable_000204C8_Poly *m_20;  // +0x20, 6 fn, slots called 0x18,0x20
     u8 unk_24[0x4];
-    u32 m_28;  // +0x28, 1 fn
+    u32 m_28;  // +0x28, 2 fn
     u8 unk_2C[0x10];
     u8 m_3c;  // +0x3c, 3 fn
     u8 m_3d;  // +0x3d, 1 fn

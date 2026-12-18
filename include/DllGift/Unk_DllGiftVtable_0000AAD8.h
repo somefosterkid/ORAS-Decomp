@@ -40,24 +40,74 @@ public:
     u8 unk_3C[0x8];
     void * m_44;  // +0x44, 1 fn
     void * m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x7c];
+    u8 unk_4C[0x10];
+    void * m_5c;  // +0x5c, 4 fn
+    u8 unk_60[0x14];
+    void * m_74;  // +0x74, 3 fn
+    u8 unk_78[0x8];
+    void * m_80;  // +0x80, 2 fn
+    void * m_84;  // +0x84, 2 fn
+    u8 unk_88[0x8];
+    u8 m_90;  // +0x90, 1 fn
+    u8 unk_91[0x3];
+    void * m_94;  // +0x94, 1 fn
+    void * m_98;  // +0x98, 1 fn
+    void * m_9c;  // +0x9c, 1 fn
+    u32 m_a0;  // +0xa0, 1 fn
+    void * m_a4;  // +0xa4, 1 fn
+    u8 m_a8;  // +0xa8, 1 fn
+    u8 m_a9;  // +0xa9, 1 fn
+    u8 unk_AA[0xa];
+    u32 m_b4;  // +0xb4, 2 fn
+    u32 m_b8;  // +0xb8, 1 fn
+    u32 m_bc;  // +0xbc, 3 fn
+    u32 m_c0;  // +0xc0, 1 fn
+    u32 m_c4;  // +0xc4, 1 fn
     u8 m_c8;  // +0xc8, 1 fn
     u8 unk_C9[0x3];
     u8 m_cc;  // +0xcc, 1 fn
-    u8 unk_CD[0x7];
+    u8 unk_CD[0x1];
+    u16 m_ce;  // +0xce, 1 fn
+    u8 unk_D0[0x4];
     u32 m_d4;  // +0xd4, 1 fn
     u8 m_d8;  // +0xd8, 1 fn
-    u8 unk_D9[0xf];
+    u8 m_d9;  // +0xd9, 1 fn
+    u8 unk_DA[0x2];
+    u32 m_dc;  // +0xdc, 1 fn
+    u8 unk_E0[0x8];
     u8 m_e8;  // +0xe8, 1 fn
-    u8 unk_E9[0x63];
+    u8 unk_E9[0x7];
+    void * m_f0;  // +0xf0, 1 fn
+    u8 unk_F4[0x58];
     u32 m_14c;  // +0x14c, 1 fn
     u8 unk_150[0x4a];
     u8 m_19a;  // +0x19a, 1 fn
-    u8 unk_19B[0x29d];
+    u8 unk_19B[0x41];
+    u8 m_1dc;  // +0x1dc, 1 fn
+    u8 unk_1DD[0x1c4];
+    u8 m_3a1;  // +0x3a1, 1 fn
+    u8 unk_3A2[0x2];
+    u8 m_3a4;  // +0x3a4, 1 fn
+    u8 unk_3A5[0x3];
+    u16 m_3a8;  // +0x3a8, 1 fn
+    u8 unk_3AA[0x4a];
+    u32 m_3f4;  // +0x3f4, 1 fn
+    u8 unk_3F8[0x1];
+    u8 m_3f9;  // +0x3f9, 1 fn
+    u8 m_3fa;  // +0x3fa, 1 fn
+    u8 unk_3FB[0x15];
+    u32 m_410;  // +0x410, 1 fn
+    u8 unk_414[0x16];
+    u16 m_42a;  // +0x42a, 1 fn
+    u8 unk_42C[0xc];
     void * m_438;  // +0x438, 1 fn
     u32 m_43c;  // +0x43c, 4 fn
     u8 m_440;  // +0x440, 1 fn
-    u8 unk_441[0x15e];
+    u8 unk_441[0x83];
+    u32 m_4c4;  // +0x4c4, 2 fn
+    u32 m_4c8;  // +0x4c8, 2 fn
+    u32 m_4cc;  // +0x4cc, 2 fn
+    u8 unk_4D0[0xcf];
     u8 m_59f;  // +0x59f, 1 fn
 };
 

@@ -30,7 +30,8 @@ public:
     virtual void vf17();  // slot 17
     u32 m_4;  // +0x4, 5 fn
     void * m_8;  // +0x8, 3 fn
-    u8 unk_C[0xa4];
+    u32 m_c;  // +0xc, 1 fn
+    u8 unk_10[0xa0];
     u32 m_b0;  // +0xb0, 1 fn
     u8 unk_B4[0x40];
     u32 m_f4;  // +0xf4, 2 fn

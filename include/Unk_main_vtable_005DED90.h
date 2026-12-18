@@ -48,20 +48,57 @@ public:
     u8 unk_75[0x3];
     u32 m_78;  // +0x78, 2 fn
     u8 m_7c;  // +0x7c, 2 fn
-    u8 unk_7D[0x63];
+    u8 unk_7D[0x7];
+    u32 m_84;  // +0x84, 1 fn
+    u8 unk_88[0x4];
+    u32 m_8c;  // +0x8c, 1 fn
+    u32 m_90;  // +0x90, 1 fn
+    u32 m_94;  // +0x94, 1 fn
+    u32 m_98;  // +0x98, 1 fn
+    u32 m_9c;  // +0x9c, 1 fn
+    u32 m_a0;  // +0xa0, 1 fn
+    u32 m_a4;  // +0xa4, 1 fn
+    u32 m_a8;  // +0xa8, 1 fn
+    u32 m_ac;  // +0xac, 1 fn
+    u32 m_b0;  // +0xb0, 1 fn
+    u32 m_b4;  // +0xb4, 1 fn
+    u32 m_b8;  // +0xb8, 1 fn
+    u32 m_bc;  // +0xbc, 1 fn
+    u32 m_c0;  // +0xc0, 1 fn
+    u32 m_c4;  // +0xc4, 1 fn
+    u32 m_c8;  // +0xc8, 3 fn
+    u32 m_cc;  // +0xcc, 2 fn
+    u32 m_d0;  // +0xd0, 3 fn
+    u32 m_d4;  // +0xd4, 1 fn
+    void * m_d8;  // +0xd8, 11 fn
+    u32 m_dc;  // +0xdc, 2 fn
     Unk_main_vtable_005DED90_Poly *m_e0;  // +0xe0, 1 fn, slots called 0x18
     u8 unk_E4[0x20];
     u32 m_104;  // +0x104, 1 fn
     u32 m_108;  // +0x108, 1 fn
     u8 unk_10C[0x4];
     u32 m_110;  // +0x110, 1 fn
-    u8 unk_114[0x14];
+    u8 unk_114[0x4];
+    u32 m_118;  // +0x118, 1 fn
+    f32 m_11c;  // +0x11c, 1 fn
+    f32 m_120;  // +0x120, 2 fn
+    f32 m_124;  // +0x124, 3 fn
     f32 m_128;  // +0x128, 1 fn
-    u8 unk_12C[0x14];
+    f32 m_12c;  // +0x12c, 2 fn
+    f32 m_130;  // +0x130, 2 fn
+    f32 m_134;  // +0x134, 1 fn
+    f32 m_138;  // +0x138, 1 fn
+    u32 m_13c;  // +0x13c, 1 fn
     u32 m_140;  // +0x140, 1 fn
-    u8 unk_144[0x5];
+    u16 m_144;  // +0x144, 1 fn
+    u8 unk_146[0x2];
+    u8 m_148;  // +0x148, 2 fn
     u8 m_149;  // +0x149, 1 fn
+    u8 m_14a;  // +0x14a, 1 fn
+    u8 m_14b;  // +0x14b, 7 fn
+    u8 m_14c;  // +0x14c, 3 fn
+    u8 m_14d;  // +0x14d, 3 fn
 };
 
-// 32-bit layout: at least 0x14a bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x14e bytes (highest member seen); allocation sites disagree or are absent
 #endif

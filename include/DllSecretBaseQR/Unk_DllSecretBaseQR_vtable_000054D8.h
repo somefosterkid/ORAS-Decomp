@@ -44,9 +44,10 @@ public:
     u32 m_24;  // +0x24, 2 fn
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x10];
+    u32 m_30;  // typeinfer: +0x30, 2 fn
+    u8 unk_34[0xc];
     Unk_DllSecretBaseQR_vtable_000054D8_Poly *m_40;  // +0x40, 6 fn, slots called 0x18
-    u8 unk_44[0x4];
+    void * m_44;  // typeinfer: +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
     u8 m_4c;  // +0x4c, 1 fn
     u8 m_4d;  // +0x4d, 1 fn
@@ -58,22 +59,46 @@ public:
     u8 m_59;  // +0x59, 5 fn
     u8 unk_5A[0x2];
     s32 m_5c[4];  // +0x5c, indexed by m_59
-    u8 unk_6C[0x4c];
+    u8 unk_6C[0x10];
+    void * m_7c;  // typeinfer: +0x7c, 2 fn
+    u8 unk_80[0x8];
+    void * m_88;  // typeinfer: +0x88, 2 fn
+    void * m_8c;  // typeinfer: +0x8c, 1 fn
+    u8 m_90;  // typeinfer: +0x90, 2 fn
+    u8 m_91;  // typeinfer: +0x91, 1 fn
+    u8 unk_92[0x26];
     u8 m_b8;  // +0xb8, 2 fn
-    u8 unk_B9[0x2];
+    u8 m_b9;  // typeinfer: +0xb9, 1 fn
+    u8 unk_BA[0x1];
     u8 m_bb;  // +0xbb, 1 fn
     u8 unk_BC[0x4];
     u32 m_c0;  // +0xc0, 2 fn
     u32 m_c4;  // +0xc4, 1 fn
-    u8 unk_C8[0x1c];
+    u8 m_c8;  // typeinfer: +0xc8, 5 fn
+    u8 unk_C9[0x7];
+    u32 m_d0;  // typeinfer: +0xd0, 1 fn
+    u32 m_d4;  // typeinfer: +0xd4, 1 fn
+    u8 unk_D8[0xc];
     u8 m_e4;  // +0xe4, 1 fn
     u8 m_e5;  // +0xe5, 3 fn
-    u8 unk_E6[0xc6];
+    u8 unk_E6[0xc2];
+    u32 m_1a8;  // typeinfer: +0x1a8, 1 fn
     u32 m_1ac;  // +0x1ac, 1 fn
-    u8 unk_1B0[0x20];
+    u32 m_1b0;  // typeinfer: +0x1b0, 1 fn
+    u32 m_1b4;  // typeinfer: +0x1b4, 1 fn
+    u32 m_1b8;  // typeinfer: +0x1b8, 1 fn
+    u32 m_1bc;  // typeinfer: +0x1bc, 1 fn
+    u8 m_1c0;  // typeinfer: +0x1c0, 1 fn
+    u8 unk_1C1[0x3];
+    u32 m_1c4;  // typeinfer: +0x1c4, 1 fn
+    u32 m_1c8;  // typeinfer: +0x1c8, 1 fn
+    u8 unk_1CC[0x2];
+    u8 m_1ce;  // typeinfer: +0x1ce, 1 fn
+    u8 unk_1CF[0x1];
     void * m_1d0;  // +0x1d0, 3 fn
-    u8 unk_1D4[0x1];
+    u8 m_1d4;  // typeinfer: +0x1d4, 2 fn
     u8 m_1d5;  // +0x1d5, 1 fn
+    u8 unk_1D8[0x40];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x1d6 bytes (highest member seen); allocation sites disagree or are absent

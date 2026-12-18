@@ -271,7 +271,8 @@ public:
     u32 m_a0c;  // +0xa0c, 1 fn
     u8 unk_A10[0x294];
     void * m_ca4;  // +0xca4, 1 fn
-    u8 unk_CA8[0x8];
+    u8 unk_CA8[0x4];
+    void * m_cac;  // +0xcac, 1 fn
     u32 m_cb0;  // +0xcb0, 3 fn
     u32 m_cb4;  // +0xcb4, 3 fn
     u32 m_cb8;  // +0xcb8, 1 fn

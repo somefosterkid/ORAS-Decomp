@@ -62,7 +62,8 @@ public:
     Unk_DllStartMenu_vtable_00002218_Poly *m_a4;  // +0xa4, 1 fn, slots called 0xc,0x10
     u8 unk_A8[0xd];
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x6];
+    u8 unk_B6[0x2];
+    void * m_b8;  // +0xb8, 1 fn
 };
 
 // allocated with size 0xbc at 1 constructor call site(s) (32-bit layout)

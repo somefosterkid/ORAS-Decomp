@@ -4,6 +4,37 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005D6F84_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+};
 
 // module code.bin; vtable of 16 slots
 // RTTI: ...::JobConnectStation
@@ -38,9 +69,19 @@ public:
     void * m_70;  // +0x70, 1 fn
     u8 unk_74[0x18];
     u8 m_8c;  // +0x8c, 1 fn
-    u8 unk_8D[0x2b];
+    u8 unk_8D[0x3];
+    Unk_main_vtable_005D6F84_Poly *m_90;  // +0x90, 4 fn, slots called 0x54,0x5c,0x6c
+    u8 unk_94[0xc];
+    void * m_a0;  // +0xa0, 1 fn
+    void * m_a4;  // +0xa4, 3 fn
+    u32 m_a8;  // +0xa8, 1 fn
+    u32 m_ac;  // +0xac, 1 fn
+    void * m_b0;  // +0xb0, 3 fn
+    u32 m_b4;  // +0xb4, 3 fn
     u8 m_b8;  // +0xb8, 1 fn
-    u8 unk_B9[0x11f];
+    u8 unk_B9[0x53];
+    u32 m_10c;  // +0x10c, 1 fn
+    u8 unk_110[0xc8];
     u32 m_1d8;  // +0x1d8, 1 fn
     u32 m_1dc;  // +0x1dc, 1 fn
     u8 unk_1E0[0x10];
@@ -49,7 +90,8 @@ public:
     u8 m_240;  // +0x240, 1 fn
     u8 unk_241[0x3];
     void * m_244;  // +0x244, 1 fn
+    u8 m_248;  // +0x248, 1 fn
 };
 
-// 32-bit layout: at least 0x248 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x249 bytes (highest member seen); allocation sites disagree or are absent
 #endif

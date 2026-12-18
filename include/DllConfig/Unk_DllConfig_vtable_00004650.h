@@ -29,10 +29,17 @@ public:
     virtual void vf8();  // slot 8
     u8 unk_18[0xc];
     u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x1c];
+    u8 unk_28[0x18];
+    void * m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
     void * m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x7];
+    u8 unk_4C[0x1];
+    u8 m_4d;  // +0x4d, 1 fn
+    u8 m_4e;  // +0x4e, 1 fn
+    u8 m_4f;  // +0x4f, 1 fn
+    u8 m_50;  // +0x50, 1 fn
+    u8 m_51;  // +0x51, 1 fn
+    s8 m_52;  // +0x52, 1 fn
     u8 m_53;  // +0x53, 1 fn
     u8 m_54;  // +0x54, 1 fn
     u8 m_55;  // +0x55, 1 fn
@@ -43,7 +50,8 @@ public:
     void * m_5c;  // +0x5c, 2 fn
     Unk_DllConfig_vtable_00004650_Poly *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
     Unk_DllConfig_vtable_00004650_Poly *m_64;  // +0x64, 3 fn, slots called 0x4
-    u8 unk_68[0x4];
+    u8 m_68;  // +0x68, 2 fn
+    u8 unk_69[0x3];
     u32 m_6c;  // +0x6c, 2 fn
     u32 m_70;  // +0x70, 2 fn
     u32 m_74;  // +0x74, 1 fn
