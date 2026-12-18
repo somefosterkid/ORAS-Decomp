@@ -11,6 +11,7 @@ public:
     virtual void vf3();  // slot 3, code.bin:00170484 (rev2)
     virtual void vf4();  // slot 4, the pure stub code.bin:001048D6 in the game
     virtual void vf5();  // slot 5, the pure stub (slot 6 too: its derived classes disagree on vf6's parameters)
+    virtual void vf6(bool state) = 0;  // slot 6, code.bin:001048D6 (typeinfer: g6t788)
 
     Unk_DestructibleMember m_4;  // a member with a destructor: the D2 stores the vtable (the game's 003347A4 does)
     u8 m_unk5[7];
