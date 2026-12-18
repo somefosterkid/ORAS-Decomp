@@ -4,6 +4,13 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DBD7C_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
 
 // module code.bin; vtable of 10 slots
 // RTTI: nw::gfx::SceneNode
@@ -24,15 +31,22 @@ public:
     void * m_8;  // +0x8, 2 fn
     void * m_c;  // +0xc, 5 fn
     void * m_10;  // +0x10, 2 fn
-    u8 unk_14[0x4];
+    Unk_main_vtable_005DBD7C_Poly *m_14;  // +0x14, 3 fn, slots called 0x8,0xc
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x10];
+    u32 m_20;  // +0x20, 3 fn
+    u8 unk_24[0x4];
+    void * m_28;  // +0x28, 1 fn
+    u8 unk_2C[0x4];
     s8 m_30;  // +0x30, 1 fn
     u8 unk_31[0x3];
     void * m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
+    u8 m_3c;  // +0x3c, 2 fn
+    u8 unk_3D[0x3];
+    u32 m_40;  // +0x40, 1 fn
+    u32 m_44;  // +0x44, 1 fn
 };
 
-// 32-bit layout: at least 0x3c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x48 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -83,7 +83,7 @@ public:
     u8 unk_AF[0x6];
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x31fa];
-    u32 m_32b0;  // +0x32b0, 1 fn
+    u32 m_32b0;  // +0x32b0, 2 fn
     u8 unk_32B4[0x16];
     u16 m_32ca;  // +0x32ca, 2 fn
     u16 m_32cc;  // +0x32cc, 1 fn

@@ -36,10 +36,20 @@ public:
     u8 unk_4[0x1c];
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x17c];
-    u32 m_1a0;  // +0x1a0, 1 fn
+    u32 m_1a0;  // +0x1a0, 2 fn
     u8 unk_1A4[0xa0c];
     u32 m_bb0;  // +0xbb0, 1 fn
-    u8 unk_BB4[0x2c];
+    u8 unk_BB4[0x8];
+    void * m_bbc;  // +0xbbc, 1 fn
+    void * m_bc0;  // +0xbc0, 1 fn
+    u32 m_bc4;  // +0xbc4, 1 fn
+    u32 m_bc8;  // +0xbc8, 1 fn
+    void * m_bcc;  // +0xbcc, 1 fn
+    u32 m_bd0;  // +0xbd0, 1 fn
+    u32 m_bd4;  // +0xbd4, 1 fn
+    u32 m_bd8;  // +0xbd8, 1 fn
+    u8 m_bdc;  // +0xbdc, 2 fn
+    u8 unk_BDD[0x3];
     Unk_main_vtable_005DAA10_Poly *m_be0;  // +0xbe0, 2 fn, slots called 0x4
     u32 m_be4;  // +0xbe4, 1 fn
     u32 m_be8;  // +0xbe8, 1 fn

@@ -23,7 +23,7 @@ public:
     u32 m_30;  // +0x30, 1 fn
     u8 unk_34[0x14];
     u32 m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x4];
+    u32 m_4c;  // +0x4c, 1 fn
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x3];
     u32 m_54;  // +0x54, 1 fn

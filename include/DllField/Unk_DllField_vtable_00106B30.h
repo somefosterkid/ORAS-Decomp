@@ -4,6 +4,11 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllField_vtable_00106B30_Poly {
+    virtual void vf0();
+    virtual void vf1();
+};
 
 // module DllField; vtable of 5 slots
 // RTTI: ...::SelectMain
@@ -15,14 +20,18 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    u8 unk_4[0x14];
+    u8 unk_4[0x10];
+    Unk_DllField_vtable_00106B30_Poly *m_14;  // +0x14, 1 fn, slots called 0x4
     u32 m_18;  // +0x18, 2 fn
     u8 m_1c;  // +0x1c, 2 fn
     u8 m_1d;  // +0x1d, 1 fn
     u8 unk_1E[0x2];
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
+    u8 unk_28[0x20];
+    Unk_DllField_vtable_00106B30_Poly *m_48;  // +0x48, 1 fn, slots called 0x4
+    Unk_DllField_vtable_00106B30_Poly *m_4c;  // +0x4c, 1 fn, slots called 0x4
 };
 
-// 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x50 bytes (highest member seen); allocation sites disagree or are absent
 #endif

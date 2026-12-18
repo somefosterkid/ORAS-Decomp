@@ -75,7 +75,12 @@ public:
     u32 m_88;  // +0x88, 3 fn
     u32 m_8c;  // +0x8c, 2 fn
     u32 m_90;  // +0x90, 4 fn
+    u32 m_94;  // +0x94, 2 fn
+    u32 m_98;  // +0x98, 2 fn
+    u8 unk_9C[0x64];
+    u32 m_100;  // +0x100, 2 fn
+    u32 m_104;  // +0x104, 2 fn
 };
 
-// 32-bit layout: at least 0x94 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x108 bytes (highest member seen); allocation sites disagree or are absent
 #endif

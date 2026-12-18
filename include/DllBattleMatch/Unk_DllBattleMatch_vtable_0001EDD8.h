@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001EDD8_H
 
 #include "types.h"
-#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001EDE8.h"
+#include "Unk_DllBattleMatch_vtable_0001EDE8.h"
 
 
 // module DllBattleMatch; vtable of 2 slots

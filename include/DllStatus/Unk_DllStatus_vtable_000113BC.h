@@ -47,7 +47,10 @@ public:
     u32 m_24;  // +0x24, 1 fn
     s8 m_28;  // +0x28, 1 fn
     s8 m_29;  // +0x29, 1 fn
-    u8 unk_2A[0x1e];
+    u8 unk_2A[0x2];
+    void * m_2c;  // typeinfer: +0x2c, 1 fn
+    u8 unk_30[0x14];
+    void * m_44;  // typeinfer: +0x44, 3 fn
     Unk_DllStatus_vtable_000113BC_Poly *m_48;  // +0x48, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_4c;  // +0x4c, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_50;  // +0x50, 3 fn, slots called 0x4,0x8
@@ -58,14 +61,21 @@ public:
     Unk_DllStatus_vtable_000113BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Child68 *m_68;  // +0x68, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x18
-    u8 unk_70[0x4];
+    s8 m_70;  // typeinfer: +0x70, 3 fn
+    u8 unk_71[0x3];
     Unk_DllStatus_vtable_000113BC_Poly *m_74;  // +0x74, 2 fn, slots called 0x4
     Unk_DllStatus_vtable_000113BC_Poly *m_78;  // +0x78, 2 fn, slots called 0x8
-    u8 unk_7C[0x4];
+    u8 m_7c;  // typeinfer: +0x7c, 4 fn
+    u8 unk_7D[0x3];
     u32 m_80;  // +0x80, 2 fn
     u32 m_84;  // +0x84, 2 fn
-    u8 unk_88[0x8];
+    u32 m_88;  // typeinfer: +0x88, 3 fn
+    u32 m_8c;  // typeinfer: +0x8c, 3 fn
     u32 m_90;  // +0x90, 1 fn
+    u8 unk_94[0x38];
+    void * m_cc;  // typeinfer: +0xcc, 1 fn
+    u8 unk_D0[0x28];
+    u32 m_f8;  // typeinfer: +0xf8, 1 fn
 };
 
 // 32-bit layout: at least 0x94 bytes (highest member seen); allocation sites disagree or are absent

@@ -61,13 +61,18 @@ public:
     u32 m_58;  // +0x58, 1 fn
     u8 unk_5C[0x1c];
     Unk_main_vtable_005D7140_Poly *m_78;  // +0x78, 1 fn, slots called 0x20,0x58
-    u8 unk_7C[0xfc];
+    u8 unk_7C[0x1c];
+    u32 m_98;  // +0x98, 1 fn
+    u8 unk_9C[0x14];
+    u32 m_b0;  // +0xb0, 1 fn
+    u8 unk_B4[0xc4];
     u32 m_178;  // +0x178, 2 fn
     Unk_main_vtable_005D7140_Poly *m_17c;  // +0x17c, 1 fn, slots called 0x4
     Unk_main_vtable_005D7140_Poly *m_180;  // +0x180, 1 fn, slots called 0x4
     u8 unk_184[0x1c];
     void * m_1a0;  // +0x1a0, 1 fn
-    u8 unk_1A4[0xd];
+    u32 m_1a4;  // +0x1a4, 1 fn
+    u8 unk_1A8[0x9];
     u8 m_1b1;  // +0x1b1, 2 fn
     u8 unk_1B2[0x2];
     void * m_1b4;  // +0x1b4, 1 fn

@@ -59,15 +59,20 @@ public:
     void * m_10;  // +0x10, 5 fn
     void * m_14;  // +0x14, 5 fn
     u32 m_18;  // +0x18, 3 fn
-    u8 unk_1C[0xc];
+    u32 m_1c;  // +0x1c, 23 fn
+    u32 m_20;  // +0x20, 10 fn
+    u32 m_24;  // +0x24, 19 fn
     Unk_DllGts_vtable_000203E8_Poly *m_28;  // +0x28, 2 fn, slots called 0x20
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, 1 fn
     u8 unk_34[0x10];
     u8 m_44;  // +0x44, 3 fn
-    u8 unk_45[0xb];
+    u8 unk_45[0x3];
+    u32 m_48;  // +0x48, 7 fn
+    u8 unk_4C[0x4];
     u32 m_50;  // +0x50, 1 fn
-    u8 unk_54[0x8];
+    u32 m_54;  // +0x54, 1 fn
+    u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn
     void * m_60;  // +0x60, 1 fn
     u8 unk_64[0x7c];
@@ -75,22 +80,38 @@ public:
     u8 unk_E1[0x3];
     void * m_e4;  // +0xe4, 1 fn
     void * m_e8;  // +0xe8, 1 fn
-    void * m_ec;  // +0xec, 1 fn
-    u8 unk_F0[0x298];
+    void * m_ec;  // +0xec, 3 fn
+    Unk_DllGts_vtable_000203E8_Poly *m_f0;  // +0xf0, 4 fn, slots called 0x14
+    Unk_DllGts_vtable_000203E8_Poly *m_f4;  // +0xf4, 2 fn, slots called 0x8
+    u8 unk_F8[0x100];
+    u32 m_1f8;  // +0x1f8, 2 fn
+    u8 unk_1FC[0xd];
+    u8 m_209;  // +0x209, 2 fn
+    u8 unk_20A[0x17e];
     u8 m_388;  // +0x388, 2 fn
     u8 m_389;  // +0x389, 1 fn
-    u8 unk_38A[0x1ae];
+    u8 unk_38A[0x2];
+    Unk_DllGts_vtable_000203E8_Poly *m_38c;  // +0x38c, 1 fn, slots called 0x8
+    u8 unk_390[0x19c];
+    u32 m_52c;  // +0x52c, 1 fn
+    u32 m_530;  // +0x530, 1 fn
+    u32 m_534;  // +0x534, 1 fn
     u32 m_538;  // +0x538, 1 fn
     u8 unk_53C[0x4];
     u32 m_540;  // +0x540, 2 fn
     u32 m_544;  // +0x544, 2 fn
     u32 m_548;  // +0x548, 1 fn
     u32 m_54c;  // +0x54c, 1 fn
-    u8 unk_550[0x4];
-    Unk_DllGts_vtable_000203E8_Poly *m_554;  // +0x554, 1 fn, slots called 0x8
-    u8 unk_558[0x8];
+    u32 m_550;  // +0x550, 3 fn
+    Unk_DllGts_vtable_000203E8_Poly *m_554;  // +0x554, 5 fn, slots called 0x8
+    u32 m_558;  // +0x558, 5 fn
+    u32 m_55c;  // +0x55c, 5 fn
     u32 m_560;  // +0x560, 1 fn
+    u8 unk_564[0x350];
+    u8 m_8b4;  // +0x8b4, 1 fn
+    u8 unk_8B5[0x1ab];
+    u32 m_a60;  // +0xa60, 1 fn
 };
 
-// 32-bit layout: at least 0x564 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xa64 bytes (highest member seen); allocation sites disagree or are absent
 #endif

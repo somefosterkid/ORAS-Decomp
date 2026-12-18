@@ -107,12 +107,16 @@ public:
     u32 m_a8;  // +0xa8, 1 fn
     void * m_ac;  // +0xac, 2 fn
     Unk_DllField_vtable_0010A7E0_Sys *m_b0;  // +0xb0, 2 fn
-    u8 unk_B4[0x112];
+    u8 unk_B4[0x110];
+    u16 m_1c4;  // typeinfer: +0x1c4, 1 fn
     u16 m_1c6;  // +0x1c6, 1 fn
-    u8 unk_1C8[0x2a0];
+    u8 unk_1C8[0x44];
+    u32 m_20c;  // typeinfer: +0x20c, 1 fn
+    u8 unk_210[0x258];
     void * m_468;  // +0x468, 2 fn
     u32 m_46c;  // +0x46c, 2 fn
-    u8 unk_470[0x8];
+    u8 unk_470[0x4];
+    u32 m_474;  // typeinfer: +0x474, 2 fn
     u32 m_478;  // +0x478, 1 fn
     u32 m_47c;  // +0x47c, 1 fn
 };

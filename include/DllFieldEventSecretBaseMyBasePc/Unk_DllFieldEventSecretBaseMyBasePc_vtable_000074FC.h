@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELDEVENTSECRETBASEMYBASEPC_VTABLE_000074FC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly {
@@ -16,14 +17,13 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly {
 // module DllFieldEventSecretBaseMyBasePc; vtable of 6 slots
 // RTTI: (long name, see classgraph.json)
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC {
+class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_18;  // +0x18, 3 fn, slots called 0x4,0xc,0x10
     u32 m_1c;  // +0x1c, 1 fn
     u8 unk_20[0xc];

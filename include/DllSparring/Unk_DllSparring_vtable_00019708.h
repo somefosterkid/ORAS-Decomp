@@ -46,4 +46,5 @@ struct Unk_DllSparring_vtable_00019708 : Unk_DllSparring_vtable_000198A8 {
     u8 unk_96[0xe];
     Unk_DllSparring_vtable_00019708_Owned* m_a4;
     u32 m_a8;
+    u8 unk_AC[0x8c];  // typeinfer: highest offset the code touches
 };

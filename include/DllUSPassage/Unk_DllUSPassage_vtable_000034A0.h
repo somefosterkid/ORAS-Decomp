@@ -93,9 +93,9 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, 1 fn
     Unk_DllSparring_vtable_00019638 *m_8;  // +0x8, 5 fn
-    u8 unk_C[0x4];
+    u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
     s8 m_14;  // +0x14, 1 fn
     u8 unk_15[0x3];
@@ -111,7 +111,7 @@ public:
     u8 unk_34[0x3c];
     f32 m_70;  // +0x70, 1 fn
     f32 m_74;  // +0x74, 1 fn
-    u8 unk_78[0x4];
+    u32 m_78;  // +0x78, 1 fn
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
     u32 m_84;  // +0x84, 1 fn

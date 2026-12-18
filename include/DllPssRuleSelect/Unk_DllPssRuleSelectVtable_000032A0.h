@@ -42,7 +42,7 @@ public:
     u8 unk_10[0xc];
     void * m_1c;  // typeinfer: +0x1c, 1 fn
     void *m_20;  // +0x20, 3 fn
-    u8 unk_24[0x1];
+    u8 m_24;  // typeinfer: +0x24, 1 fn
     u8 m_25;  // +0x25, 3 fn
     u8 unk_26[0x2];
     void *m_28;  // +0x28, 11 fn

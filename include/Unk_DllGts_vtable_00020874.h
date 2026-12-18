@@ -25,6 +25,7 @@ public:
     u8 unk_5[0x7];  // +0x5: nothing seen to use it
     void *field_C;  // +0xc, a guess: a pointer, from 2 functions
     u32 field_10;  // +0x10, a guess: from 1 function
+    u32 m_14;  // typeinfer: +0x14, 1 fn
 };
 
 #endif

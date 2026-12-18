@@ -69,7 +69,18 @@ public:
     u32 m_9c;  // +0x9c, 1 fn
     u8 unk_A0[0x15];
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0xca];
+    u8 unk_B6[0x2];
+    u32 m_b8;  // +0xb8, 1 fn
+    u8 unk_BC[0x4];
+    u8 m_c0;  // +0xc0, 1 fn
+    u8 m_c1;  // +0xc1, 1 fn
+    u8 unk_C2[0x6];
+    u32 m_c8;  // +0xc8, 1 fn
+    u32 m_cc;  // +0xcc, 1 fn
+    u32 m_d0;  // +0xd0, 1 fn
+    u8 unk_D4[0x48];
+    u8 m_11c;  // +0x11c, 1 fn
+    u8 unk_11D[0x63];
     Unk_DllGts_vtable_00020780_Poly *m_180;  // +0x180, 3 fn, slots called 0x4
     Unk_DllGts_vtable_00020780_Poly *m_184;  // +0x184, 4 fn, slots called 0x4
     Unk_DllGts_vtable_00020780_Poly *m_188;  // +0x188, 2 fn, slots called 0x4

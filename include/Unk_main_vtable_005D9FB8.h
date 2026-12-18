@@ -45,6 +45,7 @@ public:
     virtual void vf22(u32 a1, u32 a2, u32 a3);  // slot 22 (parameters: lower bound from code)
     u8 unk_68[0x10];
     void * m_78;  // +0x78, 1 fn
+    u8 unk_7C[0x5];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x7c bytes (highest member seen); allocation sites disagree or are absent

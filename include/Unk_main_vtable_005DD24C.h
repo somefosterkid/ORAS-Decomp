@@ -4,6 +4,15 @@
 
 #include "types.h"
 
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DD24C_Poly {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+};
 
 // module code.bin; vtable of 26 slots
 // RTTI: ...::MenuWindowDrawer
@@ -36,9 +45,16 @@ public:
     virtual void vf25();  // slot 25
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 1 fn
-    u8 unk_10[0x180];
-    void * m_190;  // +0x190, 1 fn
+    u8 unk_10[0x8];
+    Unk_main_vtable_005DD24C_Poly *m_18;  // +0x18, 1 fn, slots called 0x14
+    u8 unk_1C[0x174];
+    void * m_190;  // +0x190, 2 fn
+    u8 unk_194[0x4];
+    u32 m_198;  // +0x198, 1 fn
+    u8 m_19c;  // +0x19c, 1 fn
+    u8 unk_19D[0x3];
+    void * m_1a0;  // +0x1a0, 1 fn
 };
 
-// 32-bit layout: at least 0x194 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x1a4 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -45,7 +45,7 @@ public:
     Unk_DllWazaOboe_vtable_00007A08_Poly *m_60;  // +0x60, 2 fn, slots called 0x18,0x1c,0x20
     u8 unk_64[0x18];
     Unk_DllWazaOboe_vtable_00007A08_Poly *m_7c;  // +0x7c, 3 fn, slots called 0x4
-    u8 unk_80[0x4];
+    u32 m_80;  // +0x80, 1 fn
     u32 m_84;  // +0x84, 1 fn
     u32 m_88;  // +0x88, 1 fn
     u8 unk_8C[0x4];

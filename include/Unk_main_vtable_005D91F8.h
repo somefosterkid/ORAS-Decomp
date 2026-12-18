@@ -34,7 +34,16 @@ public:
     Unk_main_vtable_005D91F8_Poly *m_c0;  // +0xc0, 1 fn, slots called 0x4
     u8 unk_C4[0xdc];
     void * m_1a0;  // +0x1a0, 1 fn
-    u8 unk_1A4[0x114];
+    u8 unk_1A4[0x4];
+    void * m_1a8;  // +0x1a8, 1 fn
+    void * m_1ac;  // +0x1ac, 1 fn
+    u32 m_1b0;  // +0x1b0, 1 fn
+    u32 m_1b4;  // +0x1b4, 1 fn
+    void * m_1b8;  // +0x1b8, 1 fn
+    u32 m_1bc;  // +0x1bc, 1 fn
+    u8 unk_1C0[0xf0];
+    u32 m_2b0;  // +0x2b0, 1 fn
+    u32 m_2b4;  // +0x2b4, 1 fn
     Unk_main_vtable_005D91F8_Poly *m_2b8;  // +0x2b8, 2 fn, slots called 0x4
 };
 

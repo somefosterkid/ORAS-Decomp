@@ -22,7 +22,8 @@ public:
     u32 m_b9c;  // +0xb9c, 1 fn
     u32 m_ba0;  // +0xba0, 1 fn
     u32 m_ba4;  // +0xba4, 1 fn
+    u32 m_ba8;  // +0xba8, 2 fn
 };
 
-// 32-bit layout: at least 0xba8 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xbac bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -12,17 +12,10 @@
 class Unk_DllLiveCup_vtable_0000C120 : public Unk_DllLiveCup_vtable_0000C13C {
 public:
     virtual ~Unk_DllLiveCup_vtable_0000C120();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    u8 unk_4[0x4];
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0xc];
-    void * m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x1c];
-    u8 m_38;  // +0x38, 1 fn
-    u8 m_39;  // +0x39, 1 fn
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
 };
 
-// 32-bit layout: at least 0x3a bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x4c bytes (highest member seen); allocation sites disagree or are absent
 #endif

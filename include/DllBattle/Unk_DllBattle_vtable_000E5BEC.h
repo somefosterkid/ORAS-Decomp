@@ -33,7 +33,10 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u8 unk_4[0x18];
+    u8 unk_4[0x8];
+    u32 m_c;  // +0xc, 2 fn
+    u8 unk_10[0x8];
+    u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 2 fn
     Unk_DllBattle_vtable_000E5BEC_Poly *m_20;  // +0x20, 1 fn, slots called 0x34
     u8 m_24;  // +0x24, 2 fn

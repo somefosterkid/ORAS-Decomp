@@ -121,17 +121,19 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x8];
+    u32 m_4;  // +0x4, 1 fn
+    u32 m_8;  // +0x8, 1 fn
     Unk_DllContestOhirome_vtable_000032E4_Poly *m_c;  // +0xc, 2 fn, slots called 0x4,0xc,0x10
     Unk_DllContestOhirome_vtable_000032E4_Poly *m_10;  // +0x10, 2 fn, slots called 0x8
     u32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x4];
+    u32 m_18;  // +0x18, 1 fn
     Unk_DllContestOhirome_vtable_000032E4_Poly *m_1c;  // +0x1c, 2 fn, slots called 0x34,0x194
     u8 m_20;  // +0x20, 1 fn
     u8 m_21;  // +0x21, 1 fn
     u8 unk_22[0x2];
     void * m_24;  // +0x24, 2 fn
-    u8 unk_28[0x8];
+    u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
     Unk_DllContestOhirome_vtable_000032E4_Poly *m_30;  // +0x30, 1 fn, slots called 0x10
 };
 

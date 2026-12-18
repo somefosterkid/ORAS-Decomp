@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEVIDEOPLAYER_VTABLE_0000FE58_H
 
 #include "types.h"
-#include "DllBattleVideoPlayer/Unk_DllBattleVideoPlayer_vtable_0000FE68.h"
+#include "Unk_DllBattleVideoPlayer_vtable_0000FE68.h"
 
 
 // module DllBattleVideoPlayer; vtable of 2 slots

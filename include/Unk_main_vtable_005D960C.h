@@ -3,16 +3,17 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D960C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D6524.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::IteratorOverDOs at +0x0 (Unk_main_vtable_005D6524)
-class Unk_main_vtable_005D960C {
+class Unk_main_vtable_005D960C : public Unk_main_vtable_005D6524 {
 public:
     Unk_main_vtable_005D960C();  // ctor code.bin:00237CF4
     virtual ~Unk_main_vtable_005D960C();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x78 bytes (highest member seen); allocation sites disagree or are absent
 #endif

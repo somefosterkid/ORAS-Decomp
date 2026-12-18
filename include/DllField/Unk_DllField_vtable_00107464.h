@@ -4,19 +4,19 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DF560.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 
 // module DllField; vtable of 6 slots
 // RTTI: field::EventDebonScope
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllField_vtable_00107464 {
+class Unk_DllField_vtable_00107464 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllField_vtable_00107464();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
     void * m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 1 fn
     Unk_main_vtable_005DF560 *m_20;  // +0x20, 2 fn

@@ -49,9 +49,11 @@ public:
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
-    u8 unk_3C[0xc];
+    u8 unk_3C[0x9];
+    u8 m_45;  // +0x45, 1 fn
+    u8 unk_46[0x2];
     u32 m_48;  // +0x48, 1 fn
-    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4,0x14
+    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_4c;  // +0x4c, 3 fn, slots called 0x4,0xc,0x14
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
@@ -67,11 +69,19 @@ public:
     u32 m_80;  // +0x80, 1 fn
     u32 m_84;  // +0x84, 1 fn
     void * m_88;  // +0x88, 2 fn
-    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x4,0x14
-    u8 unk_90[0x20];
-    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_b0;  // +0xb0, 1 fn, slots called 0x4
+    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_8c;  // +0x8c, 3 fn, slots called 0x4,0xc,0x14
+    u32 m_90;  // +0x90, 1 fn
+    u32 m_94;  // +0x94, 1 fn
+    u32 m_98;  // +0x98, 1 fn
+    u32 m_9c;  // +0x9c, 1 fn
+    u32 m_a0;  // +0xa0, 1 fn
+    u32 m_a4;  // +0xa4, 1 fn
+    u32 m_a8;  // +0xa8, 1 fn
+    u32 m_ac;  // +0xac, 1 fn
+    Unk_DllPssMainMenu_vtable_000033D0_Poly *m_b0;  // +0xb0, 4 fn, slots called 0x4
     u32 m_b4;  // +0xb4, 10 fn
+    u32 m_b8;  // +0xb8, 1 fn
 };
 
-// 32-bit layout: at least 0xb8 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0xbc bytes (highest member seen); allocation sites disagree or are absent
 #endif

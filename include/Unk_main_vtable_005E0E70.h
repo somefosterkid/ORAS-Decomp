@@ -47,14 +47,14 @@ public:
     u32 m_1018;  // +0x1018, 3 fn
     u8 unk_101C[0xac];
     u32 m_10c8;  // +0x10c8, 2 fn
-    u8 unk_10CC[0x4];
+    void * m_10cc;  // +0x10cc, 6 fn
     u32 m_10d0;  // +0x10d0, 1 fn
     u8 unk_10D4[0x8];
     void * m_10dc;  // +0x10dc, 2 fn
     u32 m_10e0;  // +0x10e0, 2 fn
     void * m_10e4;  // +0x10e4, 4 fn
     u32 m_10e8;  // +0x10e8, 4 fn
-    u8 unk_10EC[0x1];
+    u8 m_10ec;  // +0x10ec, 3 fn
     u8 m_10ed;  // +0x10ed, 1 fn
 };
 
