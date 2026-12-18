@@ -9,7 +9,7 @@
 #include "proto/sub_main_0012FE04.h"
 
 //! 0x00407DB8 sub_main_00407DB8
-extern "C" void sub_main_00407DB8(u32 a, Unk_main_CueHeader *hdr, Unk_main_CueHeader *out, u32 d, u64 w01, u32 w2, u32 owner) {
+extern "C" void sub_main_00407DB8(u32 a, Unk_main_CueHeader *hdr, Unk_main_CueHeader *out, u32 d, u64 w01, u32 w2, void *owner) {
     u64 w01_c = w01;
     
     void *mem = sub_main_0013FA78(0x10, owner, 1);

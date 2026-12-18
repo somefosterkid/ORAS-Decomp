@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllTitle_0001204C(s32 a0, s32 a1);
+extern "C" s32 sub_DllTitle_0001204C(void *a0, s32 a1);
 
 #endif

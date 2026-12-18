@@ -6,6 +6,6 @@
 
 
 
-extern "C" void *sub_main_0013FA78(u32 size, u32 owner, u32 flag);
+extern "C" void *sub_main_0013FA78(u32 size, void *owner, u32 flag);
 
 #endif

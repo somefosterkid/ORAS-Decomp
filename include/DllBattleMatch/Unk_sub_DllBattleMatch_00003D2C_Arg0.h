@@ -8,7 +8,7 @@ struct Unk_sub_DllBattleMatch_00003D2C_Arg0 {
     u8 pad_0[120];
     u32 m_78;
     u8 pad_7C[8];
-    s32 m_84;
+    void *m_84;
 };
 
 #endif
