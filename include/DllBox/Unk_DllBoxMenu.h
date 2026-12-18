@@ -24,7 +24,8 @@ struct Unk_DllBoxMenuView {
 // sub-object at Unk_DllBoxMenu+4
 struct Unk_DllBoxMenuCursor {
     Unk_DllBoxMenuOwner *m_00;
-    u8 pad_04[0x1A];
+    u8 pad_04[0x19];
+    u8 m_1d;
     u8 m_1e;
     u8 pad_1f;
     s16 m_20;
