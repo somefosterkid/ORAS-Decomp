@@ -18,6 +18,11 @@ struct Vec4 {
     f32 y;
     f32 z;
     f32 w;
+
+    // g6t808: an OUT-OF-LINE setter (src/<program>/removed/Vec4Set.cpp) armlink inlined at every call and dropped:
+    // "add r0, rX, #K; vstmia r0, {s0-s3}" with the four values moved into s0-s3 as call arguments (Vec3::Set's twin;
+    // 241 game sites, tools/g6/scout_g6t808_vecset.py).
+    void Set(f32 x_, f32 y_, f32 z_, f32 w_);
 };
 
 // A 3x4 float matrix (rows of four: a 3x3 rotation and a translation column).
