@@ -5,7 +5,7 @@ DllBattle	2400	2398	132664	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	506	506	17664	0	0	0	0
 DllBattlePartySelect	25	25	1104	0	0	0	0
-DllBattleVideoPlayer	70	70	2692	0	0	0	0
+DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	33	33	1332	0	0	0	0
 DllBox	52	52	3784	0	0	0	0
 DllBoxSearch	25	25	1056	0	0	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	22	22	552	0	0	0	0
 DllEggDemo	18	18	1656	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3258	3257	116748	0	1	0	0
+DllField	3260	3259	116900	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	25	25	1120	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -50,7 +50,7 @@ DllHologramMail	170	170	6684	0	0	0	0
 DllKawaigari	226	226	125232	0	0	0	0
 DllKawaigariArrange	20	20	1984	0	0	0	0
 DllLangSelect	13	13	744	0	0	0	0
-DllLiveCup	121	121	3800	0	0	0	0
+DllLiveCup	129	129	4040	0	0	0	0
 DllNumberInput	15	15	1184	0	0	0	0
 DllNuts	29	29	2224	0	0	0	0
 DllPCMenu	20	20	1448	0	0	0	0
@@ -65,16 +65,16 @@ DllPssCharaMenu	31	31	1628	0	0	0	0
 DllPssConfig	41	41	2016	0	0	0	0
 DllPssFavorite	26	26	904	0	0	0	0
 DllPssIconSelect	37	37	1668	0	0	0	0
-DllPssMainMenu	25	25	1188	0	0	0	0
+DllPssMainMenu	26	26	1292	0	0	0	0
 DllPssMessageWindow	26	26	1732	0	0	0	0
 DllPssPlaySelect	28	28	1204	0	0	0	0
 DllPssRuleSelect	32	31	664	0	1	0	0
-DllPuzzle	46	46	3000	0	0	0	0
+DllPuzzle	48	48	3056	0	0	0	0
 DllRandomTrade	37	37	1120	0	0	0	0
 DllReport	29	29	1292	0	0	0	0
 DllSangoIntro	46	46	2124	0	0	0	0
-DllSangoStaffroll	38	38	1876	0	0	0	0
-DllSangoZukan	256	256	16384	0	0	0	0
+DllSangoStaffroll	39	39	1904	0	0	0	0
+DllSangoZukan	257	257	16416	0	0	0	0
 DllSecretBaseQR	55	55	1480	0	0	0	0
 DllSequence	693	693	18460	0	0	0	0
 DllShinkaDemo	18	18	1228	0	0	0	0
@@ -82,7 +82,7 @@ DllSkyTrip	57	57	2452	0	0	0	0
 DllSparring	162	162	6324	0	0	0	0
 DllSparringMenu	31	30	1104	0	1	0	0
 DllStartMenu	32	31	784	0	1	0	0
-DllStatus	70	70	2844	0	0	0	0
+DllStatus	71	71	2908	0	0	0	0
 DllStrInput	16	16	2212	0	0	0	0
 DllSubScreenTutorial	16	16	408	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -90,7 +90,7 @@ DllTestKawada	1	1	44	0	0	0	0
 DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
-DllTitle	159	159	5484	0	0	0	0
+DllTitle	160	160	5604	0	0	0	0
 DllTownmap	104	104	4744	0	0	0	0
 DllTradeDemo	13	13	584	0	0	0	0
 DllTradelist	47	47	1732	0	0	0	0
@@ -118,7 +118,7 @@ DllUSR113	8	8	48	0	0	0	0
 DllUSSecretBase	300	300	13204	0	0	0	0
 DllUSShrine	14	14	416	0	0	0	0
 DllVSDemo	39	39	1672	0	0	0	0
-DllWazaOboe	46	46	2208	0	0	0	0
+DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	52	52	2420	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9980	9958	343222	0	22	0	0
+code.bin	10018	9996	344280	0	22	0	0
