@@ -48,25 +48,40 @@ struct Unk_main_DressUpColor {
     u8 a;
 };
 
-// layout as filled by the type-4 push (code.bin 0x004A2018 / 0x0049B284)
+// payload of command type 1 (queued by code.bin 0x004A0A34)
+struct Unk_main_005E1C5C_CmdLoad {
+    s32 m_0;  // +0xc of the command
+    s32 m_4;  // +0x10
+    u8 unk_8[0x44];
+};
+
+// payload of command type 4 (stores of code.bin 0x004A2018 / 0x0049B284)
+struct Unk_main_005E1C5C_CmdPart {
+    s32 m_0;      // +0xc of the command
+    s16 m_4;      // +0x10 of the command
+    Vec3 m_8;     // +0x14
+    s16 m_14;     // +0x20
+    Vec3 m_18;    // +0x24
+    s16 m_24;     // +0x30
+    Vec3 m_28;    // +0x34
+    Unk_main_DressUpColor m_34;  // +0x40
+    f32 m_38;     // +0x44
+    Unk_main_DressUpColor m_3c;  // +0x48
+    s16 m_40;     // +0x4c
+    s16 m_42;     // +0x4e
+    u32 m_44;     // +0x50
+    u32 m_48;     // +0x54
+};
+
+// one 0x58-byte entry of the 32-entry command ring; m_0 selects the handler (1..7) and the payload
 struct Unk_main_005E1C5C_Command {
-    s32 m_0;    // handler type
+    s32 m_0;
     Unk_main_vtable_005DE60C *m_4;  // the request heaps (see Unk_main_vtable_005E1C5C::m_c)
     Unk_main_vtable_005DE60C *m_8;
-    s32 m_c;
-    s16 m_10;
-    Vec3 m_14;
-    s16 m_20;
-    Vec3 m_24;
-    s16 m_30;
-    Vec3 m_34;
-    Unk_main_DressUpColor m_40;
-    f32 m_44;
-    Unk_main_DressUpColor m_48;
-    s16 m_4c;
-    s16 m_4e;
-    u32 m_50;
-    u32 m_54;
+    union {
+        Unk_main_005E1C5C_CmdLoad load;
+        Unk_main_005E1C5C_CmdPart part;
+    } m_c;
 };
 
 #endif
