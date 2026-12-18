@@ -718,3 +718,11 @@ code.bin 004E006A  # in 004DFD7C
 code.bin 004E0078  # in 004DFD7C
 code.bin 00510070  # in 00510058
 code.bin 00510090  # in 00510058
+# g6t653: handasm_scan fragments: no prologue, no bl/pointer reference, previous row ends mid-body without a return
+code.bin 00113970  # fragment of the row before
+code.bin 001D0104  # fragment of the row before
+code.bin 0025024C  # fragment of the row before
+code.bin 00290064  # fragment of the row before
+code.bin 00431338  # fragment of the row before
+code.bin 0054594C  # fragment of the row before
+DllSparringMenu 000048E4  # fragment of the row before
