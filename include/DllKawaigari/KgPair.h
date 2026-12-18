@@ -10,5 +10,6 @@ struct KgPair {
 };
 
 void f_DllKawaigari_00005EB4(s32 a, s32 b, s32 c, s32 d, KgPair p);
+void f_main_0036EE2C(s32 a, s32 b, s32 c, s32 d, KgPair p);  // code.bin:0036EE2C, the same forwarder family
 
 #endif
