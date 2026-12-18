@@ -42,6 +42,11 @@ O1 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O1 -Otime --split_sect
                                  # thumb / thumbOs: Thumb code (functions.csv mode thumb, g6t124): 1191 code.bin functions
 thumb = "--cpu=MPCore --thumb --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
 thumbOs = "--cpu=MPCore --thumb --fpmode=fast --apcs=/interwork -O3 -Ospace --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
+                                 # thumb5 / thumb5Os (g6t791): the Thumb runtime objects were built for ARMv5TE:
+                                 # low-register copies are 'movs r0, r1' (adds #0), not v6's flag-free mov
+                                 # (0x001003E8 matches under thumb5Os, 1 word off under thumbOs)
+thumb5 = "--cpu=5TE --thumb --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
+thumb5Os = "--cpu=5TE --thumb --fpmode=fast --apcs=/interwork -O3 -Ospace --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
 
 [libraries]                      # the first namespace of a name -> the library it is from
 nn = "sdk"
