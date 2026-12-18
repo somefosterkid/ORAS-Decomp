@@ -6,8 +6,15 @@
 
 #include "types.h"
 
+struct Unk_DllBattle_PokeCore;   // g6w427: the pokemon data object; passed to the 0x9E0/0x9E8/0x828/0x1680/0x1688 imports
 struct Unk_DllBattle_PokeParam {
-    u8 unk_0[0x19];
+    Unk_DllBattle_PokeCore *m_0;   // +0x0 (g6w427, cluster 20 status-panel setup)
+    u8 unk_4[0xE];
+    u16 m_12;       // +0x12 (g6w427): != 0 selects the 0x10 pane state
+    u8 unk_14[0x5];
+    // g6w427: one-instruction getter; armlink inlined every bl to it (the game's 'mov r0, rX; ldr r0, [r0]')
+    Unk_DllBattle_PokeCore *GetCore() const;
+    u16 GetM12() const;
     u8 m_19;        // +0x19: passed to sub_DllBattle_0008226C (0x000C56CC), read in 0x0006257C
     u8 unk_1A[0x2]; // +0x1A: base of a u32 table at +0x1C read by 0x0006257C
 };
