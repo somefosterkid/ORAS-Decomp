@@ -47,6 +47,13 @@ public:
 class Unk_main_vtable_005D8824 : public Unk_main_vtable_005D63E8 {
 public:
     virtual ~Unk_main_vtable_005D8824() {}
+    virtual void vf2();  // slot 2, code.bin:004AF61C (typeinfer: g6t788)
+    virtual void vf3();  // slot 3, code.bin:004AF5BC (typeinfer: g6t788)
+    virtual void vf4();  // slot 4, code.bin:004AF5E8 (typeinfer: g6t788)
+    virtual void vf5();  // slot 5, code.bin:004AF6C8 (typeinfer: g6t788)
+    virtual void vf6(Unk_Stream *s);  // slot 6, code.bin:00251318 (typeinfer: g6t788)
+    virtual void vf7(Unk_Stream *s);  // slot 7, code.bin:00251378 (typeinfer: g6t788)
+    virtual void vf8();  // slot 8, code.bin:004B19A0 (typeinfer: g6t788)
     Unk_main_Member17328C m_2c;
 };
 

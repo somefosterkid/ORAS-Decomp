@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELDEVENTPOKERIDEACTION_VTABLE_0000104C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllFieldEventPokeRideAction_vtable_0000104C_Poly {
@@ -13,17 +14,13 @@ struct Unk_DllFieldEventPokeRideAction_vtable_0000104C_Poly {
 // module DllFieldEventPokeRideAction; vtable of 6 slots
 // RTTI: ...::EventPokeRideAction
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllFieldEventPokeRideAction_vtable_0000104C {
+class Unk_DllFieldEventPokeRideAction_vtable_0000104C : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllFieldEventPokeRideAction_vtable_0000104C();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x8];
-    void * m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 1 fn
-    u8 unk_14[0x4];
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 2 fn
     void * m_20;  // +0x20, 3 fn

@@ -22,7 +22,7 @@ struct Unk_DllField_vtable_0010AB3C_Poly {
 class Unk_DllField_vtable_0010AB3C : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
 public:
     virtual ~Unk_DllField_vtable_0010AB3C();  // slots 0,1
-    virtual void vf3();  // slot 3
+    virtual void vf3();  // slot 3 (overrides the base)
     u8 unk_3C[0x4];
     Unk_DllField_vtable_0010AB3C_Poly *m_40;  // +0x40, 1 fn, slots called 0x0,0x10
     u8 unk_44[0xc];

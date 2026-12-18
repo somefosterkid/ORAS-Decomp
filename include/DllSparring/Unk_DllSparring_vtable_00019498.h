@@ -14,7 +14,7 @@ class Unk_DllSparring_vtable_00019498 : public Unk_DllSparring_vtable_000198A8 {
 public:
     Unk_DllSparring_vtable_00019498(Unk_main_vtable_005DDC08 *a1);  // ctor DllSparring:00010D08
     virtual ~Unk_DllSparring_vtable_00019498();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual void vf2();  // slot 2 (overrides the base)
 };
 
 // 32-bit layout: at least 0xa8 bytes (highest member seen); allocation sites disagree or are absent

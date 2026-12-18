@@ -3,21 +3,19 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001077B4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 
 // module DllField; vtable of 6 slots
 // RTTI: ...::EventFieldSkillKairiki
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-class Unk_DllField_vtable_001077B4 {
+class Unk_DllField_vtable_001077B4 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllField_vtable_001077B4();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5();  // slot 5
-    u8 unk_4[0x4];
-    void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0xc];
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x7];

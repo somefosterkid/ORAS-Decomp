@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F978_H
 
 #include "types.h"
-#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
 
 
 // module DllBattleMatch; vtable of 10 slots
@@ -13,30 +13,17 @@
 //   base ...::NexCommunityListener at +0x58
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001F9A8, 4 slots)
 // secondary vptr at +0x58 (vtable DllBattleMatch:0001F9C0, 6 slots)
-class Unk_DllBattleMatch_vtable_0001F978 {
+class Unk_DllBattleMatch_vtable_0001F978 : public Unk_DllBattleMatch_vtable_00020068 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F978();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
-    u8 unk_4[0x10];
-    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 3 fn
-    u32 m_18;  // +0x18, 2 fn
-    u8 unk_1C[0x8];
-    u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x10];
-    u32 m_38;  // +0x38, 4 fn
-    u8 m_3c;  // +0x3c, 2 fn
-    u8 unk_3D[0xb];
-    u8 m_48;  // +0x48, 2 fn
-    u8 unk_49[0x1];
-    u8 m_4a;  // +0x4a, 1 fn
-    u8 unk_4B[0x9];
     u32 m_54;  // +0x54, 2 fn
     u32 m_58;  // +0x58, 2 fn
     void * m_5c;  // +0x5c, 3 fn
