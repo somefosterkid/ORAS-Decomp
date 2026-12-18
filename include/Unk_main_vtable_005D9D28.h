@@ -2,7 +2,9 @@
 #ifndef UNK_MAIN_VTABLE_005D9D28_H
 #define UNK_MAIN_VTABLE_005D9D28_H
 
-class Unk_main_vtable_005D9D28 {
+#include "Unk_main_RootObject.h"
+
+class Unk_main_vtable_005D9D28 : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D9D28();  // a constructor, code.bin:00163AEC: it reads nothing but this (ctors.csv)
     virtual void vf0();  // slot 0, code.bin:00294B7C

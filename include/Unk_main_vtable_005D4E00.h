@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D4E00_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: nn::nex::LocalClock
 //   base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005D4E00 {
+class Unk_main_vtable_005D4E00 : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D4E00();  // ctor code.bin:00203910 code.bin:00250620 code.bin:002A23F0
     virtual ~Unk_main_vtable_005D4E00();  // slots 0,1

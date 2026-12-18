@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D551C_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: nn::nex::DOSelections
 //   base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005D551C {
+class Unk_main_vtable_005D551C : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005D551C();  // slots 0,1
 };

@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D5150_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: nn::nex::LockChecker
 //   base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005D5150 {
+class Unk_main_vtable_005D5150 : public Unk_main_RootObject {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

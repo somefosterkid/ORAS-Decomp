@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020220_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 
 // module DllGts; vtable of 2 slots
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::RootObject at +0x0
-class Unk_DllGts_vtable_00020220 {
+class Unk_DllGts_vtable_00020220 : public Unk_main_RootObject {
 public:
     Unk_DllGts_vtable_00020220();  // ctor DllGts:0000B384 DllGts:0000D6B8 DllGts:00011E9C
     virtual ~Unk_DllGts_vtable_00020220();  // slots 0,1

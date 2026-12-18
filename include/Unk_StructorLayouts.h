@@ -3,6 +3,7 @@
 
 #include "Unk_main_vtable_005DD470.h"
 #include "types.h"
+#include "Unk_main_RootObject.h"
 #include "Unk_main_vtable_005D47C0.h"
 #include "Unk_DestructibleMember.h"
 #include "Unk_main_vtable_005E0D68.h"
@@ -241,7 +242,7 @@ struct Unk_DllSequence_vtable_00019398 {
 };
 
 // 13 slots
-struct Unk_main_vtable_005D6C50 {
+struct Unk_main_vtable_005D6C50 : public Unk_main_RootObject {
     virtual ~Unk_main_vtable_005D6C50();
     virtual void vf2();
     virtual void vf3();

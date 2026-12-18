@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D6CAC_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::UtilitySubsystem
 //   base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005D6CAC {
+class Unk_main_vtable_005D6CAC : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D6CAC();  // ctor code.bin:00250620
     virtual ~Unk_main_vtable_005D6CAC();  // slots 0,1

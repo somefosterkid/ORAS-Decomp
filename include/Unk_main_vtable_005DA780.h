@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DA780_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 
 // module code.bin; vtable of 2 slots
 // RTTI: nn::nex::DORef
 //   base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005DA780 {
+class Unk_main_vtable_005DA780 : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005DA780();  // ctor code.bin:002A115C code.bin:002A119C code.bin:002A1214
     Unk_main_vtable_005DA780(u32 a1);  // ctor code.bin:00239270

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D50E0_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 
 // module code.bin; vtable of 2 slots
@@ -11,7 +12,7 @@
 // base object Unk_main_vtable_005D50E0 at +0x30 (its constructor is called on this before the vptr store)
 // RTTI: nn::nex::InetAddress
 //   base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005D50E0 {
+class Unk_main_vtable_005D50E0 : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D50E0();  // ctor code.bin:002067AC code.bin:002503EC code.bin:002617E8 code.bin:00268BD0 code.bin:00294D2C code.bin:002A2EE8 code.bin:0052B860 code.bin:0052BB30
     Unk_main_vtable_005D50E0(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // ctor code.bin:0020675C

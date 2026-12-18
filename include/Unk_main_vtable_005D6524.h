@@ -4,6 +4,7 @@
 #include "proto/sub_001609E0.h"
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 // Guessed: a container member at +8 that is cleared and then destroyed.
 // Names are placeholders, only the offsets are the game's.
@@ -13,7 +14,7 @@ struct Unk_main_vtable_005D6524_Cont {
     u8 m_data[0x10];
 };
 
-class Unk_main_vtable_005D6524 {
+class Unk_main_vtable_005D6524 : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005D6524();
     static void operator delete(void *p) { sub_001609E0(p); }
