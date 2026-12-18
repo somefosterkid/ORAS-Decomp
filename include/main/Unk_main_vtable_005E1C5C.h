@@ -27,6 +27,7 @@ struct Unk_main_vtable_005E1C5C : Unk_main_vtable_005E1BF4 {
 class Unk_main_vtable_005E1930;
 extern "C" void sub_main_004A178C(Unk_main_vtable_005E1C5C *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 part, s32 kind);
 extern "C" void sub_main_004A210C(Unk_main_vtable_005E1C5C *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
+extern "C" Unk_main_005E1C5C_Command *sub_main_004A0EE0(Unk_main_vtable_005E1C5C *self);
 extern "C" s32 sub_main_004A3F14(Unk_main_vtable_005E1C5C *self);
 extern "C" s32 sub_main_004A4560(Unk_main_vtable_005E1C5C *self);
 extern "C" s32 sub_main_004A4AE0(Unk_main_vtable_005E1C5C *self);

@@ -57,3 +57,4 @@ extern "C" Unk_main_005E1C5C_Command *sub_main_004A0EE0(Unk_main_vtable_005E1C5C
     sub_0014EA9C(0, 0, 0);  // return-only in the release build (the linker leaves mov r0, r0)
     return 0;
 }
+

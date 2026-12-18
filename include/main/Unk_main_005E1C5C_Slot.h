@@ -1,6 +1,7 @@
 #ifndef UNK_MAIN_005E1C5C_SLOT_H
 #define UNK_MAIN_005E1C5C_SLOT_H
 #include "types.h"
+#include "Vec3.h"
 
 // Shared by the twin classes Unk_main_vtable_005E1C5C (14 slots at +0x2c) and Unk_main_vtable_005E1BAC (13 slots at +0x2c):
 // their teardowns (code.bin 0x004A0BD8 / 0x0049A010) walk the same 0x16c-byte slot layout.
@@ -32,9 +33,33 @@ struct Unk_main_005E1C5C_Slot {
 };
 
 // one 0x58-byte entry of the 32-entry command ring (1C5C +0x145c, 1BAC +0x12f0); m_0 selects the handler (1..7)
+// 4-byte colour copied byte by byte into a command
+struct Unk_main_DressUpColor {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+};
+
+// layout as filled by the type-4 push (code.bin 0x004A2018 / 0x0049B284)
 struct Unk_main_005E1C5C_Command {
-    s32 m_0;
-    u8 unk_4[0x54];
+    s32 m_0;    // handler type
+    s32 m_4;
+    s32 m_8;
+    s32 m_c;
+    s16 m_10;
+    Vec3 m_14;
+    s16 m_20;
+    Vec3 m_24;
+    s16 m_30;
+    Vec3 m_34;
+    Unk_main_DressUpColor m_40;
+    f32 m_44;
+    Unk_main_DressUpColor m_48;
+    s16 m_4c;
+    s16 m_4e;
+    u32 m_50;
+    u32 m_54;
 };
 
 #endif
