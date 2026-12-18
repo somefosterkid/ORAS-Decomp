@@ -1,8 +1,12 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (g6t774: RTTI bases, CallBack/NaviUtil/UIInputListener overrides)
 #ifndef INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F340_H
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F340_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCC40.h"
+#include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
+#include "DllTownmap/Unk_DllTownmap_vtable_0000F150.h"
+#include "DllTownmap/Unk_DllTownmap_vtable_0000F518.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F340_Poly {
@@ -25,44 +29,36 @@ struct Unk_DllTownmap_vtable_0000F340_Poly {
 // secondary vptr at +0x74 (vtable DllTownmap:0000F390, 7 slots)
 // secondary vptr at +0x78 (vtable DllTownmap:0000F3B4, 4 slots)
 // secondary vptr at +0x7c (vtable DllTownmap:0000F3CC, 3 slots)
-class Unk_DllTownmap_vtable_0000F340 {
+// one marker spot of the secret-base map: 31 of them at +0xB8 (CallBack::Draw, DllTownmap:0x00004CB8)
+struct Unk_DllTownmap_Spot {
+    u8 unk_00[4];
+    s32 m_04;  // texture id
+    u8 unk_08[2];
+    u8 m_0a;  // shown: 1 = the first layout
+    u8 m_0b;
+    u8 m_0c;
+    u8 unk_0d;
+    u8 m_0e[0x1a];  // the text passed to sub_DllTownmap_00000688
+};
+
+// g6t774: on its RTTI bases; the fields below +0x74 are UIView's (Unk_main_vtable_005DCC40), the vptrs at
+// +0x74/+0x78/+0x7C the interfaces'. The primary vtable's slots 12..17 are the overrides (game order).
+class Unk_DllTownmap_vtable_0000F340 : public Unk_main_vtable_005DCC40, public Unk_DllTownmap_vtable_0000F12C,
+                                       public Unk_DllTownmap_vtable_0000F150, public Unk_DllTownmap_vtable_0000F518 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual ~Unk_DllTownmap_vtable_0000F340();  // slots 5,6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12();  // slot 12
-    virtual void vf13();  // slot 13
-    virtual void vf14(u32 a1, u32 a2, u32 a3);  // slot 14 (parameters: lower bound from code)
-    virtual void vf15();  // slot 15
-    virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
-    virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
-    u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
-    Unk_DllTownmap_vtable_0000F340_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x22];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 6 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
-    u32 m_78;  // +0x78, 1 fn
-    u32 m_7c;  // +0x7c, 1 fn
+    virtual ~Unk_DllTownmap_vtable_0000F340();
+    virtual void view6();  // slot 6
+    virtual void view7();  // slot 7
+    virtual void view8();  // slot 8
+    virtual void view9();  // slot 9
+    virtual void view10();  // slot 10
+    virtual void view11();  // slot 11
+    virtual void cb0();  // slot 12 (DllTownmap:0x000079A8)
+    virtual void cb1();  // slot 13
+    virtual void Draw(s32 a1, Unk_DllTownmap_DrawParam* params, s32 idx, s32 a4);  // slot 14 (DllTownmap:0x00004CB8)
+    virtual void cb3();  // slot 15
+    virtual void navi2();  // slot 16
+    virtual void input6();  // slot 17
     void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F340_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
     u8 unk_88[0x4];
@@ -77,7 +73,8 @@ public:
     u8 unk_A8[0xc];
     u8 m_b4;  // +0xb4, 2 fn
     u8 m_b5;  // +0xb5, 2 fn
-    u8 unk_B6[0x4da];
+    u8 unk_B6[0x2];
+    Unk_DllTownmap_Spot m_spots[31];  // +0xB8
     u32 m_590;  // +0x590, 2 fn
     u8 m_594;  // +0x594, 1 fn
     u8 unk_595[0x1];
