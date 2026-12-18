@@ -5,11 +5,18 @@
 #include "Unk_main_vtable_005DCC40.h"
 #include "DllField/Unk_DllField_vtable_00106DFC.h"
 
-// Second polymorphic base at +0x74. Names guessed; only the offsets are the game's.
+// Second polymorphic base at +0x74 (RTTI: app::ui::UIInputListener; 7 slots in the derived classes' secondary
+// vtables). Names guessed; only the offsets are the game's. Slot 6 is Poll: the derived overrides get
+// _ZThn116_ thunks (DllField:0x000E90A4 for 106E1C).
 class Unk_DllField_Interface74 {
 public:
     virtual void if0();
     virtual void if1();
+    virtual void if2();
+    virtual void if3();
+    virtual void if4();
+    virtual void if5();
+    virtual bool Poll(void* src);  // slot 6
 };
 
 class Unk_DllField_vtable_00106E1C : public Unk_main_vtable_005DCC40, public Unk_DllField_Interface74 {
@@ -22,9 +29,8 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual bool Poll(void* src);  // slot 13: the override of Unk_DllField_Interface74::Poll (its slot 6)
     virtual void vf14();
-    bool Poll(void* src);
     bool Command(s32 id);
     u8 m_unk78[8];
     Unk_DllField_Releasable* m_80;

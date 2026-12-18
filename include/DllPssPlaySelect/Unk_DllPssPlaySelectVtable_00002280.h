@@ -16,11 +16,13 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual bool Poll(void* src);  // slot 13: the override of Unk_DllField_Interface74::Poll (its slot 6)
     virtual void vf14();
-    bool Poll(void* src);
     bool Command(s32 id);
-    u8 m_unk78[8];
+    Unk_DllField_Releasable* m_78;  // +0x78, slot 0 called by Poll (DllPssPlaySelect:0x00000444)
+    u8 m_unk7c[2];
+    u8 m_7e;  // +0x7E, Poll's busy flag
+    u8 m_unk7f;
     Unk_DllField_Releasable* m_80;
     u8 m_unk84[5];
     u8 m_89;
