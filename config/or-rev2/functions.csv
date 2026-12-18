@@ -29746,7 +29746,8 @@ DllBattle,00091D68,00091FF8,656,arm,-,,,,,game?,00091FE0,moved
 DllBattle,00091FF8,000921E4,492,arm,-,,,,,game?,00092270,moved
 DllBattle,000921E4,000923D8,500,arm,-,,,,,game?,0009245C,moved
 DllBattle,000923D8,00092660,648,arm,-,,,,,game?,00092650,moved
-DllBattle,00092660,00092928,712,arm,-,,,,,game?,000928D8,moved
+DllBattle,00092660,0009267C,28,arm,-,,,,,game?,000928D8,moved
+DllBattle,0009267C,00092928,684,arm,-,,,,,game?,000928F4,moved
 DllBattle,00092928,0009293C,20,arm,-,,,,,game?,00092BA0,moved
 DllBattle,0009293C,00092A6C,304,arm,-,,,,,game?,00092BB4,moved
 DllBattle,00092A6C,00092DC0,852,arm,-,,,,,game?,00092CE4,moved
@@ -29800,12 +29801,14 @@ DllBattle,0009702C,000970DC,176,arm,-,,,,,game?,000972A4,moved
 DllBattle,000970DC,000970EC,16,arm,-,,,,,game?,00097354,moved
 DllBattle,000970EC,000971E0,244,arm,-,,,,,game?,00097364,moved
 DllBattle,000971E0,0009723C,92,arm,-,,,,,game?,00097458,moved
-DllBattle,0009723C,00097514,728,arm,-,,,,,game?,000974B4,moved
+DllBattle,0009723C,00097258,28,arm,-,,,,,game?,000974B4,moved
+DllBattle,00097258,00097514,700,arm,-,,,,,game?,000974D0,moved
 DllBattle,00097514,00097764,592,arm,-,,,,,game?,0009778C,moved
 DllBattle,00097764,000977F0,140,arm,-,,,,,game?,000979DC,moved
 DllBattle,000977F0,000978C8,216,arm,-,,,,,game?,00097A68,moved
 DllBattle,000978C8,00097994,204,arm,-,,,,,game?,00097B40,moved
-DllBattle,00097994,00097D48,948,arm,-,,,,,game?,00097C0C,moved
+DllBattle,00097994,000979B0,28,arm,-,,,,,game?,00097C0C,moved
+DllBattle,000979B0,00097D48,920,arm,-,,,,,game?,00097C28,moved
 DllBattle,00097D48,00097D70,40,arm,-,,,,,game?,00097FC0,moved
 DllBattle,00097D70,00097F08,408,arm,-,,,,,game?,00097FE8,moved
 DllBattle,00097F08,00097FD8,208,arm,-,,,,,game?,00098180,moved
@@ -29896,7 +29899,8 @@ DllBattle,0009F00C,0009F0D8,204,arm,-,,,,,game?,0009F284,moved
 DllBattle,0009F0D8,0009F228,336,arm,-,,,,,game?,0009F350,moved
 DllBattle,0009F228,0009F3C8,416,arm,-,,,,,game?,0009F4A0,moved
 DllBattle,0009F3C8,0009F3D8,16,arm,-,,,,,game?,0009F640,moved
-DllBattle,0009F3D8,0009F78C,948,arm,-,,,,,game?,0009F650,moved
+DllBattle,0009F3D8,0009F3F4,28,arm,-,,,,,game?,0009F650,moved
+DllBattle,0009F3F4,0009F78C,920,arm,-,,,,,game?,0009F66C,moved
 DllBattle,0009F78C,0009F7B4,40,arm,-,,,,,game?,0009FA04,moved
 DllBattle,0009F7B4,0009F8F0,316,arm,-,,,,,game?,0009FA2C,moved
 DllBattle,0009F8F0,0009F9A4,180,arm,-,,,,,game?,0009FB68,moved
@@ -29963,7 +29967,8 @@ DllBattle,000A37BC,000A3808,76,arm,-,,,,,game?,000A3A34,moved
 DllBattle,000A3808,000A3818,16,arm,-,,,,,game?,000A3A80,moved
 DllBattle,000A3818,000A3908,240,arm,-,,,,,game?,000A3A90,moved
 DllBattle,000A3908,000A39CC,196,arm,-,,,,,game?,000A3B80,aligned
-DllBattle,000A39CC,000A3C60,660,arm,-,,,,,game?,000A3C44,aligned
+DllBattle,000A39CC,000A39E8,28,arm,-,,,,,game?,000A3C44,aligned
+DllBattle,000A39E8,000A3C60,632,arm,-,,,,,game?,000A3C60,aligned
 DllBattle,000A3C60,000A3C84,36,arm,-,,,,,game?,000A3ED8,aligned
 DllBattle,000A3C84,000A4040,956,arm,-,,,,,game?,000A3EFC,aligned
 DllBattle,000A4040,000A424C,524,arm,-,,,,,game?,000A42B8,aligned
@@ -29971,7 +29976,8 @@ DllBattle,000A424C,000A42B4,104,arm,-,,,,,game?,000A44C4,aligned
 DllBattle,000A42B4,000A43A0,236,arm,-,,,,,game?,000A452C,aligned
 DllBattle,000A43A0,000A4480,224,arm,-,,,,,game?,000A4618,aligned
 DllBattle,000A4480,000A46D8,600,arm,-,,,,,game?,000A46F8,aligned
-DllBattle,000A46D8,000A49C0,744,arm,-,,,,,game?,000A4950,aligned
+DllBattle,000A46D8,000A46F4,28,arm,-,,,,,game?,000A4950,aligned
+DllBattle,000A46F4,000A49C0,716,arm,-,,,,,game?,000A496C,aligned
 DllBattle,000A49C0,000A49E8,40,arm,-,,,,,game?,000A4C38,aligned
 DllBattle,000A49E8,000A4A9C,180,arm,-,,,,,game?,000A4C60,aligned
 DllBattle,000A4A9C,000A4CA8,524,arm,-,,,,,game?,000A4D14,aligned
