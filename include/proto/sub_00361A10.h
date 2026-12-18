@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-void sub_00361A10(void* a, void* b, u32 c, u32 d);
+void sub_00361A10(void* a, u32 b, u32 c, u32 d);
 
 #endif
