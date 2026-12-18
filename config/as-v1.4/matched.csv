@@ -17806,6 +17806,8 @@ DllKawaigari:0x00021FE8,f_DllKawaigari_00021FE8,src/DllKawaigari/Approx.cpp,0953
 DllKawaigari:0x00022048,f_DllKawaigari_00022048,src/DllKawaigari/Lut.cpp,472644d3d10d19da
 DllKawaigari:0x000234DC,f_DllKawaigari_000234DC,src/DllKawaigari/misc.cpp,33bda7dc9a673b6f
 DllKawaigari:0x000234EC,f_DllKawaigari_000234EC,src/DllKawaigari/generated/tiny_000.cpp,97f03e15f9fe37ef
+DllKawaigari:0x000267AC,sub_DllKawaigari_000267AC,src/DllKawaigari/KgPatchScore.cpp,8523c9e475f3b927
+DllKawaigari:0x000292A0,sub_DllKawaigari_000292A0,src/DllKawaigari/KgPatchScore.cpp,b0a898445e747cac
 DllKawaigari:0x00029C58,sub_DllKawaigari_00029C58,src/DllKawaigari/landlint/DllKawaigari_00029C58.cpp,1a6ffb62e7a79915
 DllKawaigari:0x0002ABA4,sub_DllKawaigari_0002ABA4,src/DllKawaigari/landlint/DllKawaigari_0002ABA4.cpp,8d797d44e51bbde6
 DllKawaigari:0x0002B34C,sub_DllKawaigari_0002B34C,src/DllKawaigari/landlint/DllKawaigari_0002B34C.cpp,b67b44fd0e7cd111
