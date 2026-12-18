@@ -451,8 +451,7 @@ code.bin,0010C280,0010C2B0,48,arm,-,,,,,,0010C32C,aligned
 code.bin,0010C2B0,0010C2DC,44,arm,-,,,,,,0010C35C,aligned
 code.bin,0010C2DC,0010C41C,320,arm,-,,,,,,0010C388,aligned
 code.bin,0010C41C,0010C640,368,arm,-,,,,,,0010C4C8,differs
-code.bin,0010C640,0010C710,208,arm,-,,,,,,0010C638,guess
-code.bin,0010C710,0010C7BC,172,arm,-,,,,,,0010C708,guess
+code.bin,0010C640,0010C7BC,380,arm,-,,,,,,0010C638,guess
 code.bin,0010C7BC,0010C818,92,arm,-,,,,,,0010C7B4,guess
 code.bin,0010C818,0010CA48,560,arm,-,,,,,,0010C810,guess
 code.bin,0010CA48,0010CA9C,84,arm,-,,,,,,0010CA40,guess
@@ -1377,8 +1376,7 @@ code.bin,001320D0,0013222C,348,arm,-,,,,,game?,00132218,guess
 code.bin,0013222C,00132230,4,arm,-,,,,,game?,00132374,guess
 code.bin,00132230,00132260,48,arm,-,,,,,game?,00132378,guess
 code.bin,00132260,00132280,32,arm,-,,,,,game?,001323A8,guess
-code.bin,00132280,001322C8,992,arm,-,,,,,game?,001323C8,guess
-code.bin,001322C8,00132444,488,arm,-,,,,,game?,001327A8,guess
+code.bin,00132280,00132444,560,arm,-,,,,,game?,001323C8,guess
 code.bin,00132444,00132644,512,arm,-,,,,,game?,00132990,guess
 code.bin,00132644,0013264C,8,arm,-,,,,,game?,00132B90,guess
 code.bin,0013264C,001326EC,160,arm,-,,,,,game?,00132B98,moved
@@ -28687,8 +28685,7 @@ DllBattle,0004ECF4,0004EDC8,212,arm,-,,,,,game?,0004E1BC,moved
 DllBattle,0004EDC8,0004EDCC,4,arm,-,,,,,game?,0004E290,moved
 DllBattle,0004EDCC,0004EDD0,4,arm,-,,,,,game?,0004E294,moved
 DllBattle,0004EDD0,0004EDD8,8,arm,-,,,,,game?,0004E298,moved
-DllBattle,0004EDD8,0004EE18,292,arm,-,,,,,game?,0004E2A0,guess
-DllBattle,0004EE18,0004EEFC,228,arm,-,,,,,game?,0004E3C4,guess
+DllBattle,0004EDD8,0004EEFC,292,arm,-,,,,,game?,0004E2A0,guess
 DllBattle,0004EEFC,0004EF04,8,arm,-,,Unk_DllBattle_vtable_000E57E0,83,vf83,game,0004E4F0,moved
 DllBattle,0004EF04,0004EF78,116,arm,-,,,,,game?,0004E4F8,moved
 DllBattle,0004EF78,0004EFDC,100,arm,-,,,,,game?,0004E56C,moved
