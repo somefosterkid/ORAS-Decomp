@@ -2,6 +2,8 @@
 _Z18BtlFxTarget_FinishP11BtlFxTarget = code.bin:0x004765AC
 _Z18BtlFxTarget_SetPosP11BtlFxTargetPK7BtlVec3f = code.bin:0x00476AF0
 _ZN24Unk_main_vtable_005E11443vf9Ev = code.bin:0x0047F0BC
+_ZN27Unk_sub_main_00488108_EntryD1Ev = code.bin:0x00482E08
+_ZN17Unk_main_00486560C1Ev = code.bin:0x00486560
 _ZN24Unk_main_vtable_005E14988FinalizeEv = code.bin:0x0048CB70
 _ZN21Unk_main_Sky_Member1C8FinalizeEv = code.bin:0x0048DF30
 _ZN17Unk_main_Sky_ElemD1Ev = code.bin:0x0048E0C8
