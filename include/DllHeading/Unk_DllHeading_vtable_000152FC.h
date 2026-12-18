@@ -1,22 +1,23 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLHEADING_VTABLE_000152FC_H
 #define INCLUDE_UNK_DLLHEADING_VTABLE_000152FC_H
 
 #include "types.h"
+#include "Unk_main_LytUtil.h"
+#include "Unk_main_Pair371E20.h"
 
 
 // module DllHeading; vtable of 2 slots
 // RTTI: app::heading::BgUpFront
 //   base app::util::LytUtil at +0x4
-class Unk_DllHeading_vtable_000152FC {
+class Unk_DllHeading_vtable_000152FC : public Unk_main_LytUtil {
 public:
     Unk_DllHeading_vtable_000152FC();  // ctor DllHeading:0000843C
     virtual ~Unk_DllHeading_vtable_000152FC();  // slots 0,1
-    u8 unk_4[0x8];
-    void * m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 2 fn
-    u32 m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 2 fn
+    Unk_main_LytUtil_Res* m_c;  // +0xc
+    u32 m_10;  // +0x10, a handle released with sub_00139404
+    s32 m_14;  // +0x14, released with sub_00372174
+    s32 m_18;  // +0x18, released with sub_00372174
     u8 unk_1C[0x4];
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
