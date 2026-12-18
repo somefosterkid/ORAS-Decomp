@@ -2,12 +2,13 @@
 #define UNK_MAIN_VTABLE_005D6B90_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 #include "Unk_HookedBlock.h"
 
 #include "proto/sub_0030182C.h"
 
 // Object freed through the hook in front of it (see Unk_HookedBlock); only m_4 is known.
-class Unk_main_vtable_005D6B90 {
+class Unk_main_vtable_005D6B90 : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005D6B90();
 

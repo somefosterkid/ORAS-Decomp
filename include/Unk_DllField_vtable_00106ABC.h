@@ -2,12 +2,13 @@
 #ifndef UNK_DLLFIELD_VTABLE_00106ABC_H
 #define UNK_DLLFIELD_VTABLE_00106ABC_H
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 #include "Unk_DestructibleMember.h"
 
 #include "proto/sub_001609E0.h"
 
-class Unk_DllField_vtable_00106ABC {
+class Unk_DllField_vtable_00106ABC : public Unk_main_RootObject {
 public:
     Unk_DllField_vtable_00106ABC();  // a constructor, DllField:00005D88: it reads nothing but this (ctors.csv)
     virtual ~Unk_DllField_vtable_00106ABC();

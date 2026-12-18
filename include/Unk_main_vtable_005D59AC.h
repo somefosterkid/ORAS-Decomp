@@ -2,10 +2,11 @@
 #define UNK_MAIN_VTABLE_005D59AC_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 // Guessed: a 0x100-byte inline buffer with a begin/end style pair of pointers.
 // Names are guesses; only the offsets are the game's.
-class Unk_main_vtable_005D59AC {
+class Unk_main_vtable_005D59AC : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D59AC();
     virtual ~Unk_main_vtable_005D59AC();

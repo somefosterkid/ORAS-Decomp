@@ -2,7 +2,9 @@
 #ifndef UNK_DLLBATTLEMATCH_VTABLE_0001EDE8_H
 #define UNK_DLLBATTLEMATCH_VTABLE_0001EDE8_H
 
-class Unk_DllBattleMatch_vtable_0001EDE8 {
+#include "Unk_main_RootObject.h"
+
+class Unk_DllBattleMatch_vtable_0001EDE8 : public Unk_main_RootObject {
 public:
     Unk_DllBattleMatch_vtable_0001EDE8();  // a constructor, DllBattleMatch:00000E8C: it reads nothing but this (ctors.csv)
     virtual ~Unk_DllBattleMatch_vtable_0001EDE8();

@@ -2,7 +2,9 @@
 #ifndef UNK_DLLGTS_VTABLE_00020210_H
 #define UNK_DLLGTS_VTABLE_00020210_H
 
-class Unk_DllGts_vtable_00020210 {
+#include "Unk_main_RootObject.h"
+
+class Unk_DllGts_vtable_00020210 : public Unk_main_RootObject {
 public:
     Unk_DllGts_vtable_00020210();  // a constructor, DllGts:00001884: it reads nothing but this (ctors.csv)
     virtual ~Unk_DllGts_vtable_00020210();

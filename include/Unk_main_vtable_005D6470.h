@@ -2,9 +2,10 @@
 #define UNK_MAIN_VTABLE_005D6470_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 // Guessed: names are placeholders, only the offsets are the game's.
-class Unk_main_vtable_005D6470 {
+class Unk_main_vtable_005D6470 : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D6470(u8 flag);
     virtual ~Unk_main_vtable_005D6470();

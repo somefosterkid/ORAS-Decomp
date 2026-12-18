@@ -5,8 +5,9 @@
 #include "Unk_main_vtable_005DA924.h"
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
-class Unk_main_vtable_005D5238 {
+class Unk_main_vtable_005D5238 : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D5238();  // a constructor, code.bin:00184EA0: it reads nothing but this (ctors.csv)
     virtual ~Unk_main_vtable_005D5238();
