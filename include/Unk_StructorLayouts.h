@@ -103,7 +103,14 @@ UNK_LAYOUT_DTOR4_MEMBER(Unk_main_vtable_005DF96C);
     }
 
 UNK_LAYOUT_DTOR5_MEMBER(Unk_main_vtable_005DA6C8);
+// Unk_DllRandomTrade_vtable_000054CC has its own header (real fields); only Structors.cpp of DllRandomTrade
+// (UNK_STRUCTORS_LAYOUT_054CC) needs the member-bearing layout, every other includer gets the real class (#256).
+#ifdef UNK_STRUCTORS_LAYOUT_054CC
+#define INCLUDE_UNK_DLLRANDOMTRADE_VTABLE_000054CC_H
 UNK_LAYOUT_DTOR5_MEMBER(Unk_DllRandomTrade_vtable_000054CC);
+#else
+#include "DllRandomTrade/Unk_DllRandomTrade_vtable_000054CC.h"
+#endif
 UNK_LAYOUT_DTOR5_MEMBER(Unk_main_vtable_005DA6E4);
 
 // 6 slots; the derived form overrides the same six slots of a 6-slot base
