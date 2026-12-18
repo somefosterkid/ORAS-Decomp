@@ -9,7 +9,7 @@ DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	33	33	1332	0	0	0	0
 DllBox	52	52	3784	0	0	0	0
 DllBoxSearch	25	25	1056	0	0	0	0
-DllColosseum	23	22	2212	0	1	0	0
+DllColosseum	23	23	2216	0	0	0	0
 DllCommWait	12	12	376	0	0	0	0
 DllCommendation	18	18	536	0	0	0	0
 DllConfig	14	14	788	0	0	0	0
@@ -81,7 +81,7 @@ DllShinkaDemo	18	18	1228	0	0	0	0
 DllSkyTrip	58	58	2484	0	0	0	0
 DllSparring	162	162	6324	0	0	0	0
 DllSparringMenu	31	31	1108	0	0	0	0
-DllStartMenu	32	31	784	0	1	0	0
+DllStartMenu	32	32	788	0	0	0	0
 DllStatus	71	71	2908	0	0	0	0
 DllStrInput	16	16	2212	0	0	0	0
 DllSubScreenTutorial	16	16	408	0	0	0	0
