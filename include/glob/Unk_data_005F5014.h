@@ -9,6 +9,10 @@ struct Unk_data_005F5014 {
     u8 unk_0[0x1];
     s8 m_1;
     u8 m_2;
+    u8 unk_3[0x5];
+    s32 m_8;
+    u8 unk_C[0xC];
+    s32 m_18;
 };
 
 #endif
