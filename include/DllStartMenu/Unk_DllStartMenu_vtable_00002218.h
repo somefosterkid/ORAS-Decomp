@@ -1,8 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSTARTMENU_VTABLE_00002218_H
 #define INCLUDE_UNK_DLLSTARTMENU_VTABLE_00002218_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "DllStartMenu/Unk_DllStartMenu_UIInputListener.h"
 
 class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -21,7 +23,7 @@ struct Unk_DllStartMenu_vtable_00002218_Poly {
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 //   base ...::UIInputListener at +0x74
 // secondary vptr at +0x74 (vtable DllStartMenu:00002260, 7 slots)
-class Unk_DllStartMenu_vtable_00002218 {
+class Unk_DllStartMenu_vtable_00002218 : public Unk_main_vtable_005DCCE8, public Unk_DllStartMenu_UIInputListener {
 public:
     Unk_DllStartMenu_vtable_00002218(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllStartMenu:00001654
     virtual void vf0();  // slot 0
@@ -39,24 +41,6 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    void * m_4;  // +0x4, 1 fn
-    u8 unk_8[0x8];
-    u32 m_10;  // +0x10, 1 fn
-    Unk_DllStartMenu_vtable_00002218_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x22];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 2 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 2 fn
     u8 m_78;  // +0x78, 1 fn
     u8 unk_79[0x2b];
     Unk_DllStartMenu_vtable_00002218_Poly *m_a4;  // +0xa4, 1 fn, slots called 0xc,0x10
