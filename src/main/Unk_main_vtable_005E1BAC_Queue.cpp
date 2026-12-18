@@ -1,6 +1,8 @@
 //! 0x0049A1DC sub_main_0049A1DC
+//! 0x0049A2FC sub_main_0049A2FC
 #include "types.h"
 #include "Unk_main_vtable_005E1BAC.h"
+#include "proto/sub_0014EA9C.h"
 
 // runs queued commands until one reports it is still busy (returns 0); twin of sub_main_004A0DA8
 extern "C" void sub_main_0049A1DC(Unk_main_vtable_005E1BAC *self) {
@@ -40,4 +42,15 @@ extern "C" void sub_main_0049A1DC(Unk_main_vtable_005E1BAC *self) {
             self->m_1DF1 = 0;
         }
     } while (done != 0);
+}
+
+// reserves the next free command entry of the ring (0 when all 32 are queued)
+extern "C" Unk_main_005E1C5C_Command *sub_main_0049A2FC(Unk_main_vtable_005E1BAC *self) {
+    if (self->m_1DF1 < 32) {
+        Unk_main_005E1C5C_Command *cmd = &self->m_12F0[(self->m_1DF0 + self->m_1DF1) % 32];
+        self->m_1DF1++;
+        return cmd;
+    }
+    sub_0014EA9C(0, 0, 0);  // return-only in the release build (the linker leaves mov r0, r0)
+    return 0;
 }
