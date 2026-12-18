@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DC728_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DC728_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DC668.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DC728_Poly {
@@ -15,25 +16,11 @@ struct Unk_main_vtable_005DC728_Poly {
 // module code.bin; vtable of 3 slots
 // RTTI: ...::MmlSequenceTrack
 //   base ...::SequenceTrack at +0x0 (Unk_main_vtable_005DC668)
-class Unk_main_vtable_005DC728 {
+class Unk_main_vtable_005DC728 : public Unk_main_vtable_005DC668 {
 public:
+    Unk_main_vtable_005DC728();
     virtual ~Unk_main_vtable_005DC728();  // slots 0,1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    u8 unk_4[0x1c];
-    void * m_20;  // +0x20, 1 fn
-    u8 m_24;  // +0x24, 1 fn
-    u8 m_25;  // +0x25, 1 fn
-    s8 m_26;  // +0x26, 1 fn
-    u8 unk_27[0x53];
-    u8 m_7a;  // +0x7a, 1 fn
-    u8 unk_7B[0x1];
-    u32 m_7c;  // +0x7c, 1 fn
-    u8 m_80;  // +0x80, 1 fn
-    u8 unk_81[0x73];
-    s8 m_f4;  // +0xf4, 1 fn
-    u8 unk_F5[0x37];
-    u32 m_12c;  // +0x12c, 1 fn
-    u8 unk_130[0x4];
+    // (+0x4..+0x134 are the SequenceTrack base's)
     Unk_main_vtable_005DC728_Poly *m_134;  // +0x134, 1 fn, slots called 0x8,0xc
 };
 
