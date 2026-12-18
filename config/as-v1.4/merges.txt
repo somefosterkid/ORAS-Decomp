@@ -726,3 +726,16 @@ code.bin 00290064  # fragment of the row before
 code.bin 00431338  # fragment of the row before
 code.bin 0054594C  # fragment of the row before
 DllSparringMenu 000048E4  # fragment of the row before
+# g6t712: 0x0019F7CC (1603 words) and 0x001A10D8 (1227 words) run past the first return
+code.bin 001A0000
+code.bin 001A000C
+code.bin 001A0010
+code.bin 001A0014
+code.bin 001A0018
+code.bin 001A001C
+code.bin 001A0096
+code.bin 001A00FE
+code.bin 001A0202
+code.bin 001A052A
+code.bin 001A1C20
+code.bin 001A1CE4
