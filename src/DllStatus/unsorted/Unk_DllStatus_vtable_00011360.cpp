@@ -11,6 +11,8 @@ extern "C" void* data_DllStatus_00015530;
 
 //! DllStatus:0x0000A148 Unk_DllStatus_vtable_00011360::~Unk_DllStatus_vtable_00011360@D1
 //! DllStatus:0x0000A114 Unk_DllStatus_vtable_00011360::~Unk_DllStatus_vtable_00011360@D0
+//! DllStatus:0x0000EB78 _ZThn8_N29Unk_DllStatus_vtable_00011360D1Ev
+//! DllStatus:0x0000EB44 _ZThn8_N29Unk_DllStatus_vtable_00011360D0Ev
 Unk_DllStatus_vtable_00011360::~Unk_DllStatus_vtable_00011360()
 {
     sub_00360E7C(static_cast<Unk_main_vtable_005DD480*>(this));

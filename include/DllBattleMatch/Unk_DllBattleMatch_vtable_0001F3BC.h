@@ -1,8 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F3BC_H
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F3BC_H
 
 #include "types.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_PGLConnectorListener.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -19,7 +21,7 @@ struct Unk_DllBattleMatch_vtable_0001F3BC_Poly {
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base ...::PGLConnectorListener at +0x54
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001F3F0, 15 slots)
-class Unk_DllBattleMatch_vtable_0001F3BC {
+class Unk_DllBattleMatch_vtable_0001F3BC : public Unk_DllBattleMatch_vtable_00020068, public Unk_DllBattleMatch_PGLConnectorListener {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F3BC();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -31,24 +33,6 @@ public:
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1, u32 a2, u32 a3);  // slot 10 (parameters: lower bound from code)
-    void * m_4;  // +0x4, 3 fn
-    void * m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 1 fn
-    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 3 fn
-    u32 m_18;  // +0x18, 3 fn
-    void * m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x18];
-    u32 m_38;  // +0x38, 4 fn
-    u8 m_3c;  // +0x3c, 1 fn
-    u8 unk_3D[0xb];
-    u8 m_48;  // +0x48, 1 fn
-    u8 unk_49[0x1];
-    u8 m_4a;  // +0x4a, 1 fn
-    u8 unk_4B[0x5];
-    u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0x3];
-    u32 m_54;  // +0x54, 2 fn
     void * m_58;  // +0x58, 2 fn
     u8 unk_5C[0x4];
     u8 m_60;  // +0x60, 4 fn

@@ -14,7 +14,8 @@ struct Unk_MainState
     s8 m_01;
     u8 m_02[0x2];
     union { s32 m_04; Unk_MainObj28 *m_04p; };
-    u8 m_08[0x8];
+    u8 m_08[0x4];
+    u32 m_0C;
     Unk_MainStateSub *m_10;
 };
 
