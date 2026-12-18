@@ -1,0 +1,2 @@
+# DllDialogCommon: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_main_vtable_005DCCE8D2Ev = DllDialogCommon:0x000002D0
