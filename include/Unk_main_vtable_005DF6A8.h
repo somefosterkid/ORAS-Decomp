@@ -25,6 +25,8 @@ public:
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DF6A8 : public Unk_main_vtable_005DF6A8_Base {
 public:
+    Unk_main_vtable_005DF6A8(u32 a, u32 b);                    // code.bin:0040A64C
+    Unk_main_vtable_005DF6A8(u32 a, u32 b, void* c, u32 d);    // code.bin:0040A720
     virtual ~Unk_main_vtable_005DF6A8();  // slots 0,1
     void* m_18;  // +0x18, 4 fn
     u32 m_1c;  // +0x1c, 2 fn
