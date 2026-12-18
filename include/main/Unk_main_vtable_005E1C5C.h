@@ -4,20 +4,30 @@
 #include "main/Unk_main_vtable_005E1BF4.h"
 #include "main/Unk_main_005E1C5C_Slot.h"
 #include "main/Unk_main_DressUpPartTable.h"
+#include "Unk_StructorLayouts.h"
 
 void sub_004A55D4(void *obj);
 
 // Names are guesses: only the offsets are the game's.
 struct Unk_main_vtable_005E1C5C : Unk_main_vtable_005E1BF4 {
     virtual ~Unk_main_vtable_005E1C5C();
-    u8 unk_4[0x4];
-    Unk_main_DressUpPartTable *m_8;  // +0x8
-    u8 unk_C[0x20];
+    s8 m_4;  // +0x4: 1 selects the alternate part lookups (ldrsb in 0x004A210C)
+    s8 m_5;
+    u8 unk_6[0x2];
+    Unk_main_DressUpPartTable *m_8;  // +0x8: from sub_main_00494F8C(manager, m_4, m_5)
+    Unk_main_vtable_005DE60C *m_c;   // +0xc: the two heaps of the last request (guess: the DressUpManager heap holders)
+    Unk_main_vtable_005DE60C *m_10;
+    s32 m_14;
+    s32 m_18;
+    s32 m_1c;
+    u8 m_20;  // set once the part table is fetched
+    u8 unk_21[0xb];
     Unk_main_005E1C5C_Slot m_2C[14];   // torn down by code.bin 0x004A0BD8
     s32 m_1414;
-    u8 unk_1418[0x4];
-    s16 m_141C[16];  // +0x141c: part id per kind slot (-1 none; kinds 6 and 9 read by 0x004A3090 / 0x004A109C)
-    u8 unk_143C[0x20];
+    Unk_main_DressUpParam m_1418;  // +0x1418
+    u8 m_1458;  // param copied
+    u8 m_1459;  // load state 0 queue, 1 run, 2 done
+    u8 unk_145A[0x2];
     Unk_main_005E1C5C_Command m_145C[32];  // +0x145c: command ring
     s8 m_1F5C;  // ring head
     s8 m_1F5D;  // ring count
@@ -25,8 +35,8 @@ struct Unk_main_vtable_005E1C5C : Unk_main_vtable_005E1BF4 {
 };
 
 class Unk_main_vtable_005E1930;
-extern "C" void sub_main_004A178C(Unk_main_vtable_005E1C5C *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 part, s32 kind);
-extern "C" void sub_main_004A210C(Unk_main_vtable_005E1C5C *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
+extern "C" void sub_main_004A178C(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 part, s32 kind);
+extern "C" void sub_main_004A210C(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
 extern "C" Unk_main_005E1C5C_Command *sub_main_004A0EE0(Unk_main_vtable_005E1C5C *self);
 extern "C" s32 sub_main_004A3F14(Unk_main_vtable_005E1C5C *self);
 extern "C" s32 sub_main_004A4560(Unk_main_vtable_005E1C5C *self);

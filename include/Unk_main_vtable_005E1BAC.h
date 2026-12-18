@@ -6,6 +6,7 @@
 #include "main/Unk_main_vtable_005E1BF4.h"
 #include "main/Unk_main_005E1C5C_Slot.h"
 #include "main/Unk_main_DressUpPartTable.h"
+#include "Unk_StructorLayouts.h"
 
 void sub_0049E510(void *obj);
 
@@ -26,30 +27,24 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u32 m_4;  // +0x4, 3 fn
+    s8 m_4;
+    s8 m_5;
+    u8 unk_6[0x2];
     Unk_main_DressUpPartTableB *m_8;  // +0x8
-    u32 m_c;  // +0xc, 3 fn
-    u32 m_10;  // +0x10, 3 fn
-    u32 m_14;  // +0x14, 4 fn
-    u32 m_18;  // +0x18, 2 fn
-    u32 m_1c;  // +0x1c, 2 fn
-    u8 m_20;  // +0x20, 2 fn
+    Unk_main_vtable_005DE60C *m_c;    // +0xc: twin of Unk_main_vtable_005E1C5C::m_c
+    Unk_main_vtable_005DE60C *m_10;
+    s32 m_14;
+    s32 m_18;
+    s32 m_1c;
+    u8 m_20;
     u8 unk_21[0x3];
     void * m_24;  // +0x24, 3 fn
     Unk_main_vtable_005E1BAC_Poly *m_28;  // +0x28, 3 fn, slots called 0x4
     Unk_main_005E1C5C_Slot m_2C[13];  // torn down by code.bin 0x0049A010 (twin of 0x004A0BD8)
     u32 m_12a8;  // +0x12a8, 3 fn
-    u32 m_12ac;  // +0x12ac, 3 fn
-    s16 m_12B0[16];  // +0x12b0: part id per kind slot (twin of Unk_main_vtable_005E1C5C::m_141C)
-    u32 m_12d0;  // +0x12d0, 3 fn
-    u32 m_12d4;  // +0x12d4, 3 fn
-    u32 m_12d8;  // +0x12d8, 3 fn
-    u32 m_12dc;  // +0x12dc, 3 fn
-    u32 m_12e0;  // +0x12e0, 3 fn
-    u32 m_12e4;  // +0x12e4, 3 fn
-    u32 m_12e8;  // +0x12e8, 3 fn
-    u8 m_12ec;  // +0x12ec, 4 fn
-    u8 m_12ed;  // +0x12ed, 3 fn
+    Unk_main_DressUpParam m_12AC;  // +0x12ac (twin of Unk_main_vtable_005E1C5C::m_1418)
+    u8 m_12ec;  // param copied
+    u8 m_12ed;  // load state
     u8 unk_12EE[0x2];
     Unk_main_005E1C5C_Command m_12F0[32];  // +0x12f0: command ring (twin of Unk_main_vtable_005E1C5C::m_145C)
     s8 m_1DF0;  // ring head
@@ -70,8 +65,8 @@ public:
 typedef char Unk_main_vtable_005E1BAC_size_check[(sizeof(Unk_main_vtable_005E1BAC) == 0x2054) ? 1 : -1];  /* object size from the allocation sites */
 #endif
 class Unk_main_vtable_005E1930;
-extern "C" void sub_main_0049ABA8(Unk_main_vtable_005E1BAC *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 part, s32 kind);
-extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
+extern "C" void sub_main_0049ABA8(Unk_main_vtable_005E1BAC *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 part, s32 kind);
+extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
 extern "C" s32 sub_main_0049D034(Unk_main_vtable_005E1BAC *self);
 extern "C" s32 sub_main_0049D4AC(Unk_main_vtable_005E1BAC *self);
 extern "C" s32 sub_main_0049DA2C(Unk_main_vtable_005E1BAC *self);
