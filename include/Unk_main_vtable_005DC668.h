@@ -13,6 +13,7 @@ struct Unk_main_vtable_005DC668_Node {
 
 class Unk_main_vtable_005DC668 {
 public:
+    Unk_main_vtable_005DC668();  // code.bin:003338D4
     virtual ~Unk_main_vtable_005DC668();
     virtual void vf2() = 0;
 
