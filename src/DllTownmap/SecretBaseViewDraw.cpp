@@ -1,12 +1,6 @@
 //@flags: fpreg
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F340.h"
 
-// the three layout ids of a spot kind (DllTownmap:0x0000E6E0, indexed by CallBack::Draw's idx)
-struct Unk_DllTownmap_SpotLayout {
-    s32 m_00;
-    s32 m_04;
-    s32 m_08;
-};
 extern Unk_DllTownmap_SpotLayout data_0000E6E0[];
 extern "C" s32 sub_DllTownmap_00000278(Unk_main_vtable_005DCC80_Target* w, s32 a, s32 b, s32 c);
 extern "C" s32 sub_DllTownmap_00000358(Unk_main_vtable_005DCC80_Target* w, s32 a, s32 b, s32 c, s32 d);
