@@ -41,7 +41,7 @@ struct Unk_DllBattle_StiRow360 {
     s32 unk_164;
 };
 
-// one memcpy per row copy, the source not shared through a temporary (as the game)
+// one memcpy per row copy without a shared temporary (stigen.ROW_ASSIGN; plain '=' judged closer)
 inline void Assign(Unk_DllBattle_StiRow360& dst, const Unk_DllBattle_StiRow360& src) { dst = src; }
 
 #endif
