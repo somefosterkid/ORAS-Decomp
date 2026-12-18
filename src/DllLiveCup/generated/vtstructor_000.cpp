@@ -4,7 +4,6 @@
 #include "DllLiveCup/Unk_DllLiveCup_vtable_0000BDFC.h"
 #include "DllLiveCup/Unk_DllLiveCup_vtable_0000BE3C.h"
 #include "DllLiveCup/Unk_DllLiveCup_vtable_0000BE7C.h"
-#include "DllLiveCup/Unk_DllLiveCup_vtable_0000BEBC.h"
 #include "DllLiveCup/Unk_DllLiveCup_vtable_0000BF00.h"
 #include "DllLiveCup/Unk_DllLiveCup_vtable_0000BF40.h"
 #include "DllLiveCup/Unk_DllLiveCup_vtable_0000BF84.h"
@@ -24,10 +23,6 @@ Unk_DllLiveCup_vtable_0000BE3C::~Unk_DllLiveCup_vtable_0000BE3C() { DEBUG_OUT();
 //! DllLiveCup:0x00004628 _ZN30Unk_DllLiveCup_vtable_0000BE7CD1Ev
 //! DllLiveCup:0x000045FC _ZN30Unk_DllLiveCup_vtable_0000BE7CD0Ev
 Unk_DllLiveCup_vtable_0000BE7C::~Unk_DllLiveCup_vtable_0000BE7C() { DEBUG_OUT(); }
-
-//! DllLiveCup:0x00006200 _ZN30Unk_DllLiveCup_vtable_0000BEBCD1Ev
-//! DllLiveCup:0x000061C4 _ZN30Unk_DllLiveCup_vtable_0000BEBCD0Ev
-Unk_DllLiveCup_vtable_0000BEBC::~Unk_DllLiveCup_vtable_0000BEBC() { DEBUG_OUT(); }
 
 //! DllLiveCup:0x000067BC _ZN30Unk_DllLiveCup_vtable_0000BF00D1Ev
 //! DllLiveCup:0x00006790 _ZN30Unk_DllLiveCup_vtable_0000BF00D0Ev
@@ -56,6 +51,3 @@ Unk_DllLiveCup_vtable_0000C084::~Unk_DllLiveCup_vtable_0000C084() { DEBUG_OUT();
 //! DllLiveCup:0x000098A4 _ZN30Unk_DllLiveCup_vtable_0000C0C4D1Ev
 //! DllLiveCup:0x00009878 _ZN30Unk_DllLiveCup_vtable_0000C0C4D0Ev
 Unk_DllLiveCup_vtable_0000C0C4::~Unk_DllLiveCup_vtable_0000C0C4() { DEBUG_OUT(); }
-// the copies of the base's inline destructor this file emits
-//! DllLiveCup:0x00009AC8 _ZN30Unk_DllLiveCup_vtable_0000C13CD1Ev
-//! DllLiveCup:0x00009AA8 _ZN30Unk_DllLiveCup_vtable_0000C13CD0Ev
