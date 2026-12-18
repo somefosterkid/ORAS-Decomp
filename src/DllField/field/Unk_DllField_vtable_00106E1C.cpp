@@ -11,6 +11,7 @@ Unk_DllField_vtable_00106E1C::~Unk_DllField_vtable_00106E1C()
 }
 
 //! DllField:0x000112C8 _ZN28Unk_DllField_vtable_00106E1C4PollEPv
+//! DllField:0x000E90A4 _ZThn116_N28Unk_DllField_vtable_00106E1C4PollEPv
 bool Unk_DllField_vtable_00106E1C::Poll(void* src)
 {
     if (!sub_004C86EC(src, 0x60, 0)) {
