@@ -21,7 +21,9 @@ class Unk_main_vtable_005E02A4 : public Unk_main_vtable_005E02A4_Pri, public Unk
 public:
     virtual ~Unk_main_vtable_005E02A4();
     virtual void vf6();
-    u8 unk_8[0x384];  // typeinfer: highest offset the code touches
+    u8 unk_8[0xc];
+    u32 m_14;  // +0x14, landlint_m2c owner fold
+    u8 unk_18[0x374];
 };
 
 #endif

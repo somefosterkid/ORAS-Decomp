@@ -13,7 +13,8 @@ struct Unk_DllField_vtable_00109150 {
     virtual void vf3();
     virtual void vf4();
 
-    u8 unk_4[0x21];  // typeinfer: highest offset the code touches
+    u8 unk_4[0x20];
+    char m_24;  // +0x24, landlint_m2c owner fold
 };
 
 #endif

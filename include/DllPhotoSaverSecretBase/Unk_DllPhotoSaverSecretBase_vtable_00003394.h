@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPHOTOSAVERSECRETBASE_VTABLE_00003394_H
 #define INCLUDE_UNK_DLLPHOTOSAVERSECRETBASE_VTABLE_00003394_H
 
@@ -59,7 +59,9 @@ public:
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
     void * m_74;  // +0x74, 1 fn
-    u8 unk_78[0x3d];
+    u8 unk_78[0xc];
+    s32 m_84;  // +0x84, landlint_m2c owner fold
+    u8 unk_88[0x2d];
     u8 m_b5;  // +0xb5, 1 fn
 };
 

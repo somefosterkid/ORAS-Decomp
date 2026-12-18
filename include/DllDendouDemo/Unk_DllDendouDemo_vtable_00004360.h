@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLDENDOUDEMO_VTABLE_00004360_H
 #define INCLUDE_UNK_DLLDENDOUDEMO_VTABLE_00004360_H
 
@@ -34,7 +34,7 @@ class Unk_DllDendouDemo_vtable_00004360 {
 public:
     Unk_DllDendouDemo_vtable_00004360(Unk_DllField_vtable_00107604 *a1);  // ctor DllDendouDemo:00002974
     virtual ~Unk_DllDendouDemo_vtable_00004360();  // slots 0,1
-    u8 unk_4[0x4];
+    s32 m_4;  // +0x4, landlint_m2c owner fold
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn

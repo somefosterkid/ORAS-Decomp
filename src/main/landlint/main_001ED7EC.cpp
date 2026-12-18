@@ -3,7 +3,7 @@
 #include "proto/sub_main_0010E090.h"
 #include "proto/sub_main_0010EADC.h"
 #include "proto/sub_main_001EC9A0.h"
-#include "main/Unk_sub_main_001ED7EC_Arg0.h"
+#include "main/Unk_main_struct_001EC7D4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -12,7 +12,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_main_001ED7EC(Unk_sub_main_001ED7EC_Arg0 *arg0) {
+extern "C" s32 sub_main_001ED7EC(Unk_main_struct_001EC7D4 *arg0) {
     u8 sp0;
 
     if (arg0->m_18 == 0) {

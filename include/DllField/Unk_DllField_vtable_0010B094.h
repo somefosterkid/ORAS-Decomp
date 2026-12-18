@@ -21,7 +21,17 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     virtual void vf13();  // slot 13 (typeinfer: vtable of 16 slots in the binary)
     virtual void vf14();  // slot 14 (typeinfer: vtable of 16 slots in the binary)
     virtual void vf15();  // slot 15 (typeinfer: vtable of 16 slots in the binary)
-    u8 unk_20[0xfe];  // typeinfer: highest offset the code touches
+    u8 unk_20[0x28];
+    u32 m_48;  // +0x48, landlint_m2c owner fold
+    u8 unk_4C[0x8];
+    s32 m_54;  // +0x54, landlint_m2c owner fold
+    u8 unk_58[0x45];
+    char m_9d;  // +0x9d, landlint_m2c owner fold
+    u8 unk_9E[0x2];
+    u32 m_a0;  // +0xa0, landlint_m2c owner fold
+    u8 unk_A4[0x10];
+    u32 m_b4;  // +0xb4, landlint_m2c owner fold
+    u8 unk_B8[0x66];
 };
 
 #endif
