@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9410_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D9410_Poly {
@@ -15,7 +16,7 @@ struct Unk_main_vtable_005D9410_Poly {
 // base object Unk_main_vtable_005DA894 at +0x4 (its constructor is called on this before the vptr store)
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005D9410 {
+class Unk_main_vtable_005D9410 : public Unk_main_RootObject {
 public:
     Unk_main_vtable_005D9410();  // ctor code.bin:00269338
     Unk_main_vtable_005D9410(u32 a1, u32 a2);  // ctor code.bin:00296168

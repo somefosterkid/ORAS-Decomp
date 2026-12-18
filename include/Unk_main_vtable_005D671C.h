@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D671C_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D671C_Poly {
@@ -24,7 +25,7 @@ struct Unk_main_vtable_005D671C_Poly {
 // module code.bin; vtable of 2 slots
 // RTTI: ...::Use
 //   base nn::nex::RootObject at +0x0
-class Unk_main_vtable_005D671C {
+class Unk_main_vtable_005D671C : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005D671C();  // slots 0,1
     Unk_main_vtable_005D671C_Poly *m_4;  // +0x4, 1 fn, slots called 0x14,0x30

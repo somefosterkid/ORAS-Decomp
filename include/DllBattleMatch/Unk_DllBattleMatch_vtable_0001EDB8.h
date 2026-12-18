@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001EDB8_H
 
 #include "types.h"
+#include "Unk_main_RootObject.h"
 
 
 // module DllBattleMatch; vtable of 2 slots
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::RootObject at +0x0
-class Unk_DllBattleMatch_vtable_0001EDB8 {
+class Unk_DllBattleMatch_vtable_0001EDB8 : public Unk_main_RootObject {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
