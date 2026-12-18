@@ -547,6 +547,7 @@ where,symbol,source,key
 0x0014AF30,sub_main_0014AF30,src/main/m2c/main_0014AEF8.cpp,956c04795463f316
 0x0014AF4C,sub_0014AF4C,src/main/generated/tiny_000.cpp,d321f07c580613e5
 0x0014B844,sub_0014B844,src/main/unsorted/sub_0014B844.cpp,5d57cb53a2fa46c6
+0x0014B8A4,sub_0014B8A4,src/main/twins/main_0014B8A4.cpp,dd50198a9fea835a
 0x0014B8C8,sub_main_0014B8C8,src/main/landlint/main_0014B8C8.cpp,51c682add7aa1aa9
 0x0014C7A4,sub_main_0014C7A4,src/main/landlint/main_0014C7A4.cpp,2d089bba36212595
 0x0014CDB4,sub_main_0014CDB4,src/main/landlint/main_0014CDB4.cpp,d8fd259083056d7e
@@ -748,6 +749,7 @@ where,symbol,source,key
 0x00173514,sub_main_00173514,src/main/autoport/main_0017358C.cpp,3e783496d15515c0
 0x00173A54,sub_00173A54,src/main/generated/tiny_000.cpp,aabff75f4fa319aa
 0x00173A64,sub_00173A64,src/main/generated/tiny_000.cpp,06cf8003d624ce74
+0x00173BB4,sub_main_00173BB4,src/main/twins/main_00173BB4.cpp,89c9de4f37422e6a
 0x00173BC0,sub_main_00173BC0,src/main/landlint/main_00173BC0.cpp,2c5b6c8388b98036
 0x00173DD4,sub_main_00173DD4,src/main/landlint/main_00173DD4.cpp,3b6f2a17d701a19b
 0x00174428,sub_00174428,src/main/generated/tiny_000.cpp,0914b74f46fe653d
@@ -1311,6 +1313,7 @@ where,symbol,source,key
 0x001F4658,sub_001F4658,src/main/generated/tiny_000.cpp,e745c10eb0de4080
 0x001F4660,sub_001F4660,src/main/SubObjForwarders.cpp,a40d5cc728250e3d
 0x001F4678,sub_main_001F4678,src/main/m2c/main_001F448C.cpp,fcefa7b75e9a51c8
+0x001F469C,sub_main_001F469C,src/main/twins/main_001F469C.cpp,6abb94efa6fb1830
 0x001F48C8,sub_main_001F48C8,src/main/autoport/main_001F46DC.cpp,697c5e81b04e7f20
 0x001F4B34,sub_main_001F4B34,src/main/landlint/main_001F4B34.cpp,8461d5e19241adbd
 0x001F4C04,sub_001F4C04,src/main/generated/tiny_000.cpp,b3327d920adb9995
@@ -3263,6 +3266,7 @@ where,symbol,source,key
 0x0032ED4C,sub_0032ED4C,src/main/generated/tiny_002.cpp,40002677286efe19
 0x0032ED8C,_ZN2nw3snd12SoundChannel12ClearField14Ev,src/main/nw/snd/Sound3D.cpp,eb45ccfae0b0c804
 0x0032ED98,_ZN2nw3snd12SoundChannel16SetVolumeClampedEf,src/main/nw/snd/Sound3D.cpp,1a82ed534f3cd90f
+0x0032EDE8,sub_0032EDE8,src/main/twins/main_0032EDE8.cpp,8004bfdcc5eaa72f
 0x0032EDF4,sub_0032EDF4,src/main/unsorted/UnkSmallHelpers3.cpp,87b3a9e0a52b36fe
 0x0032EE24,sub_0032EE24,src/main/generated/tiny_002.cpp,b21d891e2dc9869f
 0x0032EE4C,sub_0032EE4C,src/main/generated/tiny_002.cpp,6a3ef2722be62a15
@@ -17806,6 +17810,7 @@ DllKawaigari:0x00003B6C,f_DllKawaigari_00003B6C,src/DllKawaigari/generated/tiny_
 DllKawaigari:0x00003B7C,f_DllKawaigari_00003B7C,src/DllKawaigari/Pet.cpp,15ddabc6c5a28b3e
 DllKawaigari:0x0000423C,f_DllKawaigari_0000423C,src/DllKawaigari/generated/fwd_0000423C.cpp,d70379cd4b788ac7
 DllKawaigari:0x00005E68,f_DllKawaigari_00005E68,src/DllKawaigari/Kg79.cpp,42dc7cf043a7c8aa
+DllKawaigari:0x00005E94,f_DllKawaigari_00005E94,src/DllKawaigari/twins/DllKawaigari_00005E94.cpp,1a77f655c958635b
 DllKawaigari:0x00006D20,f_DllKawaigari_00006D20,src/DllKawaigari/KgState.cpp,ceb5e222e279b930
 DllKawaigari:0x00007BA4,f_DllKawaigari_00007BA4,src/DllKawaigari/unsorted/f_DllKawaigari_00007BA4.cpp,0e44732b24430d42
 DllKawaigari:0x00008C00,f_DllKawaigari_00008C00,src/DllKawaigari/Lut.cpp,cfb595862bbf1d2b
