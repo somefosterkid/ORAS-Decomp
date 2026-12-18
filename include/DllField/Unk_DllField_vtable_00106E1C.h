@@ -29,9 +29,8 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual bool Poll(void* src);  // slot 13: the override of Unk_DllField_Interface74::Poll (its slot 6)
     virtual void vf14();
-    bool Poll(void* src);
     bool Command(s32 id);
     u8 m_unk78[8];
     Unk_DllField_Releasable* m_80;
