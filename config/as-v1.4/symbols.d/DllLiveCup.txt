@@ -1,0 +1,2 @@
+# DllLiveCup: names for match.py (tools/g6/symbols.py add)
+_ZN26Unk_DllBattleMatch_Owned40D1Ev = DllLiveCup:0x00000578
