@@ -88,7 +88,7 @@ typedef s64 M2C_UNK64;
 
 // the function after this one (a tail call the linker made a NOP)
 
-extern "C" s32 sub_DllTitle_00011F6C(s32 arg0, s32 af_p1) {
+extern "C" s32 sub_DllTitle_00011F6C(void *arg0, s32 af_p1) {
     sub_DllTitle_0001204C(arg0, af_p1);
     return sub_DllTitle_00011F84(arg0);
 }
