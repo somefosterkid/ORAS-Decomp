@@ -3320,6 +3320,7 @@ where,symbol,source,key
 0x0032EE4C,sub_0032EE4C,src/main/generated/tiny_002.cpp,6a3ef2722be62a15
 0x0032EE50,sub_0032EE50,src/main/generated/tiny_002.cpp,95aa1691c0913191
 0x0032EE58,sub_0032EE58,src/main/generated/tiny_002.cpp,075facfd19f773cd
+0x0032EE68,sub_main_0032EE68,src/main/landlint/main_0032EE68.cpp,0529fa5bc1323d2f
 0x0032EE8C,sub_0032EE8C,src/main/generated/tiny_002.cpp,368e261ef06bf333
 0x0032F1F4,_ZN24Unk_main_vtable_005DC398D0Ev,src/main/unsorted/Unk_main_vtable_005DC398.cpp,3d7704f245f4179d
 0x0032F20C,_ZN24Unk_main_vtable_005DC398D1Ev,src/main/unsorted/Unk_main_vtable_005DC398.cpp,1b00ababafef9e3a
