@@ -1,6 +1,7 @@
 #ifndef UNK_DLLSANGOZUKAN_VTABLE_00030FF8_H
 #define UNK_DLLSANGOZUKAN_VTABLE_00030FF8_H
 #include "types.h"
+#include "MemberRecords.h"
 
 #include "Unk_ZukanLink.h"
 
@@ -25,7 +26,11 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     u8 m_index;  // +4: steps through twelve values
     u8 unk_5[0x13];
     Unk_ZukanLink* m_link18;  // +0x18
-    u8 unk_1C[0x640];
+    u8 unk_1C[0x30];
+    Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_4c;  // fieldinfer: +0x4c, 2 fn (membertypes: game copies 3 words as one object)
+    u8 unk_58[0x5bc];
+    Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_614;  // fieldinfer: +0x614, 2 fn (membertypes: game copies 3 words as one object)
+    u8 unk_620[0x3c];
     u32 m_clear65C;  // +0x65C
     u8 unk_660[0x50];  // typeinfer: highest offset the code touches
 };

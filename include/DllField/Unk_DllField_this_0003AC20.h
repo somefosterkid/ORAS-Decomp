@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_THIS_0003AC20_H
 
 #include "types.h"
+#include "MemberRecords.h"
 
 // module DllField; 6 functions pass this pointer to each other unchanged (5 unmatched), no vtable/ctor seed:
 //   0003AC20 0003ADB4 00082628 00082CE8 000DD0A0 000DD328
@@ -17,7 +18,8 @@ public:
     u8 m_5B;  // 1 fn
     f32 m_5C;  // 1 fn
     f32 m_60;  // 2 fn
-    u8 unk_64[0x10];
+    u8 unk_64[0x4];
+    Vec3 m_68;  // fieldinfer: +0x68, 2 fn (membertypes: game copies 3 words as one object)
     u32 m_74;  // 1 fn
 };
 

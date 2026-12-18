@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9E10_H
 
 #include "types.h"
+#include "MemberRecords.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D9E10_Poly {
@@ -53,7 +54,9 @@ public:
     void * m_78;  // +0x78, 1 fn
     u8 unk_7C[0x8];
     u32 m_84;  // +0x84, 1 fn
-    u8 unk_88[0x80];
+    u8 unk_88[0x40];
+    Unk_Rec_main_vtable_005D9E10_C8 m_c8;  // fieldinfer: +0xc8, 2 fn (membertypes: game copies 3 words as one object)
+    u8 unk_D4[0x34];
     u32 m_108;  // +0x108, 1 fn
     u8 unk_10C[0x4];
     u32 m_110;  // +0x110, 1 fn
