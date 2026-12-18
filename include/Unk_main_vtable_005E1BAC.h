@@ -5,6 +5,7 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005E1BF4.h"
 #include "main/Unk_main_005E1C5C_Slot.h"
+#include "main/Unk_main_DressUpPartTable.h"
 
 void sub_0049E510(void *obj);
 
@@ -26,7 +27,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     u32 m_4;  // +0x4, 3 fn
-    u32 m_8;  // +0x8, 4 fn
+    Unk_main_DressUpPartTableB *m_8;  // +0x8
     u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 3 fn
     u32 m_14;  // +0x14, 4 fn
@@ -39,14 +40,7 @@ public:
     Unk_main_005E1C5C_Slot m_2C[13];  // torn down by code.bin 0x0049A010 (twin of 0x004A0BD8)
     u32 m_12a8;  // +0x12a8, 3 fn
     u32 m_12ac;  // +0x12ac, 3 fn
-    u32 m_12b0;  // +0x12b0, 3 fn
-    u32 m_12b4;  // +0x12b4, 3 fn
-    u32 m_12b8;  // +0x12b8, 3 fn
-    u32 m_12bc;  // +0x12bc, 3 fn
-    u32 m_12c0;  // +0x12c0, 3 fn
-    u32 m_12c4;  // +0x12c4, 3 fn
-    u32 m_12c8;  // +0x12c8, 3 fn
-    u32 m_12cc;  // +0x12cc, 3 fn
+    s16 m_12B0[16];  // +0x12b0: part id per kind slot (twin of Unk_main_vtable_005E1C5C::m_141C)
     u32 m_12d0;  // +0x12d0, 3 fn
     u32 m_12d4;  // +0x12d4, 3 fn
     u32 m_12d8;  // +0x12d8, 3 fn
@@ -73,4 +67,7 @@ public:
 #if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
 typedef char Unk_main_vtable_005E1BAC_size_check[(sizeof(Unk_main_vtable_005E1BAC) == 0x2054) ? 1 : -1];  /* object size from the allocation sites */
 #endif
+class Unk_main_vtable_005E1930;
+extern "C" void sub_main_0049ABA8(Unk_main_vtable_005E1BAC *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 part, s32 kind);
+extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
 #endif
