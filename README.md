@@ -1,0 +1,62 @@
+# ORAS-Decomp
+
+A work-in-progress decompilation of the code of PokÃ©mon Omega Ruby and Alpha Sapphire
+(Nintendo 3DS, USA "Rev 2"): code.bin and the 145 CRO modules, written as C++ that the
+ARM C/C++ compiler (armcc 4.1 build 1049) turns back into the game's instructions.
+
+**This repository contains code only.** It ships no ROM, no game bytes, no extracted
+binaries, no graphics, audio, text archives or other assets, and no compiler. To build or
+check anything you need your own legally dumped copy of the game and your own toolchain.
+
+**Not affiliated** with or endorsed by Nintendo, Game Freak, Creatures Inc. or The PokÃ©mon
+Company. PokÃ©mon and all related names are trademarks of their owners. Names in this code
+come from the game's own RTTI, exported symbols and strings, or from our own reasoning;
+no leaked source, symbols or SDK headers were used.
+
+## State
+
+Everything is in whatever state it is in: some functions match the game exactly, many are
+partial drafts (they compile but differ), and the rest is not yet written (the matching
+tools disassemble those from your own dump; no assembly is committed here).
+
+## Layout
+
+- src/MODULE/ - C++ sources, one directory per CRO (main is code.bin). Each function
+  carries a "//! MODULE:ADDRESS" line naming the game function it targets.
+- include/ - shared headers: one header per class, plus include/proto/ prototypes.
+  include/Pawn/ is the Pawn abstract machine runtime (see NOTICE).
+- config/VERSION/ - function tables (addresses, sizes, modes, names, vtables, ctors,
+  imports and the matched list) for as-v1.4, or-v1.4, as-rev2, or-rev2.
+  These are address/name metadata, not game bytes.
+- config/flagregions.tsv - objects built with non-default compiler flags.
+- project.toml - the compiler build and flags (--cpu=MPCore --arm --fpmode=fast
+  --apcs=/interwork -O3 -Otime ... --no_rtti) and per-source flag sets.
+
+## Building
+
+The build and match checks use matching-decomp-tools (MIT, a separate project, not
+included here) with project.toml and config/. Put your own dump under orig/VERSION/
+and your own armcc 4.1 b1049 under toolchain/; neither is ever committed.
+
+## History
+
+The commit history is the real development history (December 2026), filtered down to the
+code paths above. It starts from the public CC0 project lovinitvernon/oras-decomp, on which
+this work was built.
+
+## License
+
+GPL-3.0 (see LICENSE), the same license as ntrnative. The Pawn runtime in include/Pawn/
+and the code that implements it are Apache-2.0 (see NOTICE). The early commits from
+lovinitvernon/oras-decomp were dedicated to the public domain under CC0 1.0.
+
+## Credits
+
+The starting point of this work (the first ~295 commits of the history, 2026-12-07 to
+2026-12-14) is the CC0 project lovinitvernon/oras-decomp on GitHub. Everything after that
+was written on top of it. The Pawn runtime in include/Pawn/ is CompuPhase's (see NOTICE
+and LICENSE.Pawn). The build tooling is matching-decomp-tools (MIT), not included.
+
+## License
+
+GPL-3.0 (see LICENSE); the CC0 upstream portion stays public domain.

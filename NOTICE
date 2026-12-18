@@ -1,0 +1,20 @@
+oras-public
+Copyright (C) 2026 the oras-public contributors. Licensed under the GNU General Public
+License, version 3 (see LICENSE).
+
+Third-party code
+================
+
+Pawn abstract machine (include/Pawn/ and the sources in src/ that implement amx_* and the
+Pawn core/float natives)
+  Copyright (c) CompuPhase, 1997-2023
+  Licensed under the Apache License, Version 2.0, with the Pawn static-linking exception.
+  Upstream: https://github.com/compuphase/pawn
+  The game links a modified Pawn 4.x runtime; this code reproduces that runtime's
+  behaviour and layout and keeps the upstream names. You may obtain a copy of the
+  Apache License at http://www.apache.org/licenses/LICENSE-2.0 . The Apache-2.0 terms
+  apply to that code; GPL-3.0 applies to the work as a whole.
+
+lovinitvernon/oras-decomp
+  The first commits of this history come from lovinitvernon/oras-decomp, dedicated to
+  the public domain under CC0 1.0 Universal.
