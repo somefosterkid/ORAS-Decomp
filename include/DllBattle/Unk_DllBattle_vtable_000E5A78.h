@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E5A78_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5A78_H
 
@@ -55,7 +55,7 @@ public:
     u32 m_e4;  // +0xe4, 2 fn
     Unk_DllBattle_vtable_000E5A78_Poly *m_e8;  // +0xe8, 5 fn, slots called 0x4
     void * m_ec;  // +0xec, 4 fn
-    u8 unk_F0[0x4];
+    u32 m_f0;  // +0xf0, landlint_m2c owner fold
     u8 m_f4;  // +0xf4, 2 fn
     u8 m_f5;  // +0xf5, 2 fn
     u8 m_f6;  // +0xf6, 2 fn

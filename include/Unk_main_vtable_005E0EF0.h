@@ -135,12 +135,18 @@ public:
     void *m_2b8;  // fieldinfer: +0x2b8, 1 fn (asm)
     void * m_2bc;  // typeinfer: +0x2bc, 1 fn
     u8 m_2c0;  // typeinfer: +0x2c0, 1 fn
-    u8 unk_2C1[0xf];
+    u8 unk_2C1[0x3];
+    u32 m_2c4;  // +0x2c4, landlint_m2c owner fold
+    u32 m_2c8;  // +0x2c8, landlint_m2c owner fold
+    u32 m_2cc;  // +0x2cc, landlint_m2c owner fold
     u32 m_2d0;  // fieldinfer: +0x2d0, 1 fn (asm)
     f32 m_2d4;  // fieldinfer: +0x2d4, 1 fn (asm)
     f32 m_2d8;  // fieldinfer: +0x2d8, 1 fn (asm)
     f32 m_2dc;  // fieldinfer: +0x2dc, 1 fn (asm)
-    u8 unk_2E0[0x44];
+    s8 m_2e0;  // +0x2e0, landlint_m2c owner fold
+    u8 unk_2E1[0xf];
+    f32 m_2f0;  // +0x2f0, landlint_m2c owner fold
+    u8 unk_2F4[0x30];
     u32 m_324;  // fieldinfer: +0x324, 1 fn (asm)
     void *m_328;  // fieldinfer: +0x328, 1 fn (asm)
     s8 m_32c;  // typeinfer: +0x32c, 1 fn
@@ -161,7 +167,7 @@ public:
     u8 m_340;  // typeinfer: +0x340, 2 fn
     u8 m_341;  // typeinfer: +0x341, 1 fn
     u8 m_342;  // typeinfer: +0x342, 1 fn
-    u8 unk_343[0x1];
+    u8 m_343;  // +0x343, landlint_m2c owner fold
     s8 m_344;  // typeinfer: +0x344, 1 fn
     u8 unk_345[0x1];
     s8 m_346;  // typeinfer: +0x346, 1 fn
