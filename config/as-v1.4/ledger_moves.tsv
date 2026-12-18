@@ -1,2 +1,4 @@
 # g6t571: matched rows whose function start moved by a boundary fix: old_where new_where symbol
 0x0036A620 0x0036A624 sub_0036A620
+# g6t794: 4 fields = old_where new_where old_symbol new_symbol (a signature fix renamed a matched function)
+0x0036DC0C 0x0036DC0C _ZN24Unk_main_vtable_005DD5B43vf3Ev _ZN24Unk_main_vtable_005DD5B43vf3Ejj

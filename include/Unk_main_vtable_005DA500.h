@@ -10,7 +10,6 @@
 class Unk_main_vtable_005DA500 : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005DA500();
-    static void operator delete(void *p) { sub_001609E0(p); }
     Unk_main_vtable_005DA894 m_4;
 };
 

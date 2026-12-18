@@ -17,7 +17,7 @@ class Unk_main_vtable_005DFF80 : public Unk_main_vtable_005DE48C {
 public:
     virtual ~Unk_main_vtable_005DFF80();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: the widest lower bound of the family, g6t794)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x24];
