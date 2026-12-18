@@ -23,4 +23,13 @@ struct Vec3Init : public Vec3 {
     Vec3Init(f32 x_, f32 y_, f32 z_);
 };
 
+// g6t750: a Vec3 that a callee returns THROUGH A HIDDEN POINTER ("add r0, sp, #k; bl f; ldm; stm" into a member). A
+// plain all-float struct comes back in s0-s2 under armcc (a homogeneous float aggregate), so Vec3 cannot show that
+// shape; a user-declared copy constructor makes the class non-POD (ARM EABI: returned in memory). Measured with armcc
+// 4.1: DllPorocCase:0xBF9C 16 words / 8 aligned, same as the former u32-word record. A user destructor instead gave 95.
+// Write "m_rec = f(args);" with "extern ... Vec3Ret f(...)".
+struct Vec3Ret : public Vec3 {
+    Vec3Ret(const Vec3Ret &o) : Vec3(o) {}
+};
+
 #endif
