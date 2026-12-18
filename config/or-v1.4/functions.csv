@@ -451,8 +451,7 @@ code.bin,0010C32C,0010C35C,48,arm,-,,,,,,0010C32C,same
 code.bin,0010C35C,0010C388,44,arm,-,,,,,,0010C35C,same
 code.bin,0010C388,0010C4C8,320,arm,-,,,,,,0010C388,same
 code.bin,0010C4C8,0010C638,368,arm,-,,,,,,0010C4C8,same
-code.bin,0010C638,0010C708,208,arm,-,,,,,,0010C638,same
-code.bin,0010C708,0010C7B4,172,arm,-,,,,,,0010C708,same
+code.bin,0010C638,0010C7B4,380,arm,-,,,,,,0010C638,same
 code.bin,0010C7B4,0010C810,92,arm,-,,,,,,0010C7B4,same
 code.bin,0010C810,0010CA40,560,arm,-,,,,,,0010C810,same
 code.bin,0010CA40,0010CA94,84,arm,-,,,,,,0010CA40,same
@@ -1377,8 +1376,7 @@ code.bin,00132218,00132374,348,arm,-,,,,,game?,00132218,same
 code.bin,00132374,00132378,4,arm,-,,,,,game?,00132374,same
 code.bin,00132378,001323A8,48,arm,-,,,,,game?,00132378,same
 code.bin,001323A8,001323C8,32,arm,-,,,,,game?,001323A8,same
-code.bin,001323C8,001327A8,992,arm,-,,,,,game?,001323C8,same
-code.bin,001327A8,00132990,488,arm,-,,,,,game?,001327A8,same
+code.bin,001323C8,00132990,1480,arm,-,,,,,game?,001323C8,same
 code.bin,00132990,00132B90,512,arm,-,,,,,game?,00132990,same
 code.bin,00132B90,00132B98,8,arm,-,,,,,game?,00132B90,same
 code.bin,00132B98,00132C38,160,arm,-,,,,,game?,00132B98,same
@@ -27259,8 +27257,7 @@ DllBattle,0004E1BC,0004E290,212,arm,-,,,,,game?,0004E1BC,same
 DllBattle,0004E290,0004E294,4,arm,-,,,,,game?,0004E290,same
 DllBattle,0004E294,0004E298,4,arm,-,,,,,game?,0004E294,same
 DllBattle,0004E298,0004E2A0,8,arm,-,,,,,game?,0004E298,same
-DllBattle,0004E2A0,0004E3C4,292,arm,-,,,,,game?,0004E2A0,same
-DllBattle,0004E3C4,0004E4F0,300,arm,-,,,,,game?,0004E3C4,same
+DllBattle,0004E2A0,0004E4F0,592,arm,-,,,,,game?,0004E2A0,same
 DllBattle,0004E4F0,0004E4F8,8,arm,-,,Unk_DllBattle_vtable_000E57E0,83,vf83,game,0004E4F0,same
 DllBattle,0004E4F8,0004E56C,116,arm,-,,,,,game?,0004E4F8,same
 DllBattle,0004E56C,0004E5D0,100,arm,-,,,,,game?,0004E56C,same
