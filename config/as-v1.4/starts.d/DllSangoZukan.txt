@@ -1,3 +1,4 @@
+DllSangoZukan 00001088
 DllSangoZukan 0000490C
 DllSangoZukan 00009D74
 DllSangoZukan 0000F654
@@ -9,6 +10,7 @@ DllSangoZukan 0001F238
 DllSangoZukan 0001FAE8
 DllSangoZukan 00020288
 DllSangoZukan 00020B20
+DllSangoZukan 00020C80
 DllSangoZukan 00020E90
 DllSangoZukan 000214E4
 DllSangoZukan 00022004
@@ -20,3 +22,4 @@ DllSangoZukan 00028DC0
 DllSangoZukan 00028EEC
 DllSangoZukan 00029020
 DllSangoZukan 00029BC4
+DllSangoZukan 0002A27C
