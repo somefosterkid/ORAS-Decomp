@@ -4,6 +4,9 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "DllGift/Unk_DllGift_UIInputListener.h"
+#include "DllGift/Unk_DllGift_UITouchBarListener.h"
+#include "DllGift/Unk_DllGift_PGLConnectorListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllGiftVtable_0000AA00_Poly {
@@ -23,10 +26,7 @@ struct Unk_DllGiftVtable_0000AA00_Poly {
 //   base ...::UIInputListener at +0x20
 //   base ...::UITouchBarListener at +0x24
 //   base ...::PGLConnectorListener at +0x28
-// secondary vptr at +0x20 (vtable DllGift:0000AA5C, 7 slots)
-// secondary vptr at +0x24 (vtable DllGift:0000AA80, 3 slots)
-// secondary vptr at +0x28 (vtable DllGift:0000AA94, 15 slots)
-class Unk_DllGiftVtable_0000AA00 : public Unk_main_vtable_005D4794 {
+class Unk_DllGiftVtable_0000AA00 : public Unk_main_vtable_005D4794, public Unk_DllGift_UIInputListener, public Unk_DllGift_UITouchBarListener, public Unk_DllGift_PGLConnectorListener {
 public:
     Unk_DllGiftVtable_0000AA00();  // ctor DllGift:00004280
     virtual ~Unk_DllGiftVtable_0000AA00();  // slots 0,1
@@ -47,9 +47,6 @@ public:
     virtual void vf18(u32 a1, u32 a2);  // slot 18 (parameters: lower bound from code)
     virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
     virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 2 fn
-    u32 m_28;  // +0x28, 2 fn
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, 2 fn
     u32 m_34;  // +0x34, 1 fn

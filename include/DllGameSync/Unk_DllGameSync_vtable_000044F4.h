@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "DllGameSync/Unk_DllGameSync_UIInputListener.h"
+#include "DllGameSync/Unk_DllGameSync_PGLConnectorListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllGameSync_vtable_000044F4_Poly {
@@ -22,9 +24,7 @@ struct Unk_DllGameSync_vtable_000044F4_Poly {
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 //   base ...::UIInputListener at +0x20
 //   base ...::PGLConnectorListener at +0x24
-// secondary vptr at +0x20 (vtable DllGameSync:00004550, 7 slots)
-// secondary vptr at +0x24 (vtable DllGameSync:00004574, 15 slots)
-class Unk_DllGameSync_vtable_000044F4 : public Unk_main_vtable_005D4794 {
+class Unk_DllGameSync_vtable_000044F4 : public Unk_main_vtable_005D4794, public Unk_DllGameSync_UIInputListener, public Unk_DllGameSync_PGLConnectorListener {
 public:
     Unk_DllGameSync_vtable_000044F4();  // ctor DllGameSync:00002FD4
     virtual ~Unk_DllGameSync_vtable_000044F4();  // slots 0,1
@@ -45,8 +45,6 @@ public:
     virtual void vf18(u32 a1, u32 a2);  // slot 18 (parameters: lower bound from code)
     virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
     virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 2 fn
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 2 fn
     u32 m_30;  // +0x30, 1 fn

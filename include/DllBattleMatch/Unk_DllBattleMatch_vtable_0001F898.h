@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_PGLConnectorListener.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_NexCommunityListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattleMatch_vtable_0001F898_Poly {
@@ -19,9 +21,7 @@ struct Unk_DllBattleMatch_vtable_0001F898_Poly {
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base ...::PGLConnectorListener at +0x54
 //   base ...::NexCommunityListener at +0x58
-// secondary vptr at +0x54 (vtable DllBattleMatch:0001F8D4, 15 slots)
-// secondary vptr at +0x58 (vtable DllBattleMatch:0001F918, 6 slots)
-class Unk_DllBattleMatch_vtable_0001F898 : public Unk_DllBattleMatch_vtable_00020068 {
+class Unk_DllBattleMatch_vtable_0001F898 : public Unk_DllBattleMatch_vtable_00020068, public Unk_DllBattleMatch_PGLConnectorListener, public Unk_DllBattleMatch_NexCommunityListener {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F898();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
@@ -35,8 +35,6 @@ public:
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
-    u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
     void * m_5c;  // +0x5c, 2 fn
     void * m_60;  // +0x60, 2 fn
     u32 m_64;  // +0x64, 1 fn

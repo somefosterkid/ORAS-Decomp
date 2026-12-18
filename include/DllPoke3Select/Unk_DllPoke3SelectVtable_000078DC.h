@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "DllPoke3Select/Unk_DllPoke3Select_ViewListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_000078DC_Poly {
@@ -21,8 +22,7 @@ struct Unk_DllPoke3SelectVtable_000078DC_Poly {
 // RTTI: app::poke3select::Proc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 //   base ...::ViewListener at +0x20
-// secondary vptr at +0x20 (vtable DllPoke3Select:0000790C, 1 slots)
-class Unk_DllPoke3SelectVtable_000078DC : public Unk_main_vtable_005D4794 {
+class Unk_DllPoke3SelectVtable_000078DC : public Unk_main_vtable_005D4794, public Unk_DllPoke3Select_ViewListener {
 public:
     Unk_DllPoke3SelectVtable_000078DC();  // ctor DllPoke3Select:00000B90
     virtual ~Unk_DllPoke3SelectVtable_000078DC();  // slots 0,1
@@ -32,7 +32,6 @@ public:
     virtual void vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x4];
     u32 m_28;  // +0x28, 1 fn
     u8 unk_2C[0x10];
