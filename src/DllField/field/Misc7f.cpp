@@ -66,8 +66,8 @@ void Unk_DllField_Host7::f_DllField_0000D704()
             s->m_38 &= ~0x30000000;
         }
         for (u32 k = 0; k < 3; k++) {
-            void** p_2862 = &z->m_28;
-            void * * tmp = p_2862;
+            u32* p_2862 = &z->m_28;
+            u32* tmp = p_2862;
             sub_00361A10(z->m_08, (*tmp), data_DllField_000FD738[k], 0);
         }
         data_DllField_0014244C.m_00 = 0;
