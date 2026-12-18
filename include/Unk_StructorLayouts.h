@@ -181,12 +181,22 @@ UNK_LAYOUT_DTOR17_MEMBER(Unk_main_vtable_005DFA70);
 // local-destructor Unk_main_vtable_005DC1FC code.bin:0x0032AF98
 UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005DC1FC);
 UNK_LAYOUT_DTOR6_MEMBER(Unk_DllContestVtable_000150B0);
-UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005DAD0C);
 UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005E0DE8);
 
 // local-destructor Unk_main_vtable_005D47C0 code.bin:0x001E838C
 // local-destructor Unk_DllSkyTrip_vtable_0000DF10 DllSkyTrip:0x00008458
 UNK_LAYOUT_DTOR6(Unk_DllSkyTrip_vtable_0000DF10);
+
+// Unk_main_vtable_005DAD0C has its own header (real fields, no destructible member). Only the
+// constructor/destructor pass (Structors.cpp, which defines UNK_STRUCTORS_LAYOUT_DAD0C) needs the
+// member-bearing layout; every other includer gets the real class, and the layout class is not
+// declared a second time (#256).
+#ifdef UNK_STRUCTORS_LAYOUT_DAD0C
+#define UNK_MAIN_VTABLE_005DAD0C_H
+UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005DAD0C);
+#else
+#include "Unk_main_vtable_005DAD0C.h"
+#endif
 
 UNK_LAYOUT_DTOR6_MEMBER_DERIVED(Unk_main_vtable_005DC32C, Unk_main_vtable_005DC1FC);
 UNK_LAYOUT_DTOR6_MEMBER_DERIVED(Unk_main_vtable_005DEE24, Unk_main_vtable_005D47C0);

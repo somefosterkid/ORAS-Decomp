@@ -1,3 +1,4 @@
+#define UNK_STRUCTORS_LAYOUT_DAD0C
 #include "Unk_StructorLayouts.h"
 
 //! code.bin:0x0010AE4C Unk_main_vtable_005DE8B0C2Ev
