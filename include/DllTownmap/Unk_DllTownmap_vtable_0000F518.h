@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (g6t774: slot names unique per interface)
 #ifndef INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F518_H
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F518_H
 
@@ -9,9 +9,9 @@
 // RTTI: app::townmap::NaviUtil
 class Unk_DllTownmap_vtable_0000F518 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
+    virtual void navi0();  // slot 0
+    virtual void navi1();  // slot 1
+    virtual void navi2();  // slot 2
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
