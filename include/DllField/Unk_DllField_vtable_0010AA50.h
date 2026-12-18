@@ -33,6 +33,13 @@ public:
     void *m_20;
     u8 unk_24[0x14];  // RTTI: the second base of the derived classes (PssSubProcMatchingLib) starts at +0x38; their own fields follow it
 };
+// Inline for the derived destructors and their _ZThn56_ thunks (the game's copies fold it in); the source that
+// emits the out-of-line D0/D1 defines UNK_DLLFIELD_AA50_DTOR_OUT_OF_LINE and writes it itself.
+#ifndef UNK_DLLFIELD_AA50_DTOR_OUT_OF_LINE
+inline Unk_DllField_vtable_0010AA50::~Unk_DllField_vtable_0010AA50() {
+    ReleaseSlot20();
+}
+#endif
 #if !defined(__LP64__) && !defined(_WIN64)
 typedef char Unk_DllField_vtable_0010AA50_size_check[(sizeof(Unk_DllField_vtable_0010AA50) == 0x38) ? 1 : -1];
 #endif
