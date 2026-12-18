@@ -1,8 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001FBC0_H
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001FBC0_H
 
 #include "types.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_PGLConnectorListener.h"
 #include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -19,7 +21,7 @@ struct Unk_DllBattleMatch_vtable_0001FBC0_Poly {
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base ...::PGLConnectorListener at +0x54
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001FBEC, 15 slots)
-class Unk_DllBattleMatch_vtable_0001FBC0 {
+class Unk_DllBattleMatch_vtable_0001FBC0 : public Unk_DllBattleMatch_vtable_00020068, public Unk_DllBattleMatch_PGLConnectorListener {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001FBC0();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -29,22 +31,6 @@ public:
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
-    void * m_4;  // +0x4, 1 fn
-    u8 unk_8[0x4];
-    u32 m_c;  // +0xc, 3 fn
-    u8 unk_10[0x4];
-    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 2 fn
-    void * m_18;  // +0x18, 5 fn
-    u8 unk_1C[0x4];
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x10];
-    u32 m_38;  // +0x38, 5 fn
-    u8 m_3c;  // +0x3c, 5 fn
-    u8 unk_3D[0xb];
-    u8 m_48;  // +0x48, 5 fn
-    u8 unk_49[0xb];
-    u32 m_54;  // +0x54, 2 fn
     u32 m_58;  // +0x58, 1 fn
     u8 unk_5C[0x8];
     Unk_DllBattleMatch_vtable_0001FBC0_Poly *m_64;  // +0x64, 3 fn, slots called 0x10
