@@ -65,9 +65,9 @@ DllPssCharaMenu	31	31	1628	0	0	0	0
 DllPssConfig	41	41	2016	0	0	0	0
 DllPssFavorite	25	25	764	0	0	0	0
 DllPssIconSelect	36	36	1552	0	0	0	0
-DllPssMainMenu	24	24	1132	0	0	0	0
-DllPssMessageWindow	25	25	1676	0	0	0	0
-DllPssPlaySelect	27	27	1148	0	0	0	0
+DllPssMainMenu	25	25	1188	0	0	0	0
+DllPssMessageWindow	26	26	1732	0	0	0	0
+DllPssPlaySelect	28	28	1204	0	0	0	0
 DllPssRuleSelect	32	31	664	0	1	0	0
 DllPuzzle	46	46	3000	0	0	0	0
 DllRandomTrade	37	37	1120	0	0	0	0
