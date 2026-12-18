@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_000078DC_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_000078DC_Poly {
@@ -21,20 +22,16 @@ struct Unk_DllPoke3SelectVtable_000078DC_Poly {
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 //   base ...::ViewListener at +0x20
 // secondary vptr at +0x20 (vtable DllPoke3Select:0000790C, 1 slots)
-class Unk_DllPoke3SelectVtable_000078DC {
+class Unk_DllPoke3SelectVtable_000078DC : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllPoke3SelectVtable_000078DC();  // ctor DllPoke3Select:00000B90
     virtual ~Unk_DllPoke3SelectVtable_000078DC();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf5();  // slot 5 (overrides the base)
+    virtual void vf6();  // slot 6 (overrides the base)
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 3 fn
-    u8 unk_8[0x18];
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x4];
     u32 m_28;  // +0x28, 1 fn

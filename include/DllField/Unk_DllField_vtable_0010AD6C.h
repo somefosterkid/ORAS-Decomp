@@ -12,7 +12,7 @@
 class Unk_DllField_vtable_0010AD6C : public Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010AD6C();  // slots 0,1
-    virtual void vf3();  // slot 3
+    virtual void vf3();  // slot 3 (overrides the base)
 };
 
 // 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent

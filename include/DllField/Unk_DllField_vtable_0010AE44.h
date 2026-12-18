@@ -3,7 +3,8 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010AE44_H
 
 #include "types.h"
-#include "Unk_main_vtable_005E0374.h"
+#include "DllField/Unk_DllField_vtable_0010AA50.h"
+#include "DllField/Unk_DllField_vtable_0010ABCC.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010AE44_Poly {
@@ -19,21 +20,10 @@ struct Unk_DllField_vtable_0010AE44_Poly {
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
 //   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
-// secondary vptr at +0x38 (vtable DllField:0010AE48, 2 slots)
-class Unk_DllField_vtable_0010AE44 {
+class Unk_DllField_vtable_0010AE44 : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC {
 public:
     virtual ~Unk_DllField_vtable_0010AE44();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    u8 unk_4[0x18];
-    u32 m_1c;  // +0x1c, 2 fn
-    void * m_20;  // +0x20, 3 fn
-    Unk_main_vtable_005E0374 *m_24;  // +0x24, 1 fn
-    void * m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x8];
-    u32 m_38;  // +0x38, 1 fn
+    virtual void vf3();  // slot 3 (overrides the base)
     u8 unk_3C[0x8];
     Unk_DllField_vtable_0010AE44_Poly *m_44;  // +0x44, 1 fn, slots called 0x14
     u8 unk_48[0x8];

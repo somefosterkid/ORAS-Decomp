@@ -3,27 +3,19 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_00020030_H
 
 #include "types.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
 
 
 // module DllBattleMatch; vtable of 5 slots
 // RTTI: ...::ProcError
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
-class Unk_DllBattleMatch_vtable_00020030 {
+class Unk_DllBattleMatch_vtable_00020030 : public Unk_DllBattleMatch_vtable_00020068 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_00020030();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    u8 unk_4[0x10];
-    void * m_14;  // +0x14, 2 fn
-    void * m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x1c];
-    u32 m_38;  // +0x38, 1 fn
-    u8 m_3c;  // +0x3c, 1 fn
-    u8 unk_3D[0xb];
-    u8 m_48;  // +0x48, 1 fn
-    u8 m_49;  // +0x49, 1 fn
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
 };
 
-// 32-bit layout: at least 0x4a bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent
 #endif

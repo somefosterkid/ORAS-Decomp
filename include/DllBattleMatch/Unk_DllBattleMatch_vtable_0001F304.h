@@ -4,7 +4,7 @@
 
 #include "types.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h"
-#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattleMatch_vtable_0001F304_Poly {
@@ -17,12 +17,12 @@ struct Unk_DllBattleMatch_vtable_0001F304_Poly {
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base (long name, see classgraph.json) at +0x54
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001F348, 11 slots)
-class Unk_DllBattleMatch_vtable_0001F304 {
+class Unk_DllBattleMatch_vtable_0001F304 : public Unk_DllBattleMatch_vtable_00020068 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F304();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
@@ -33,20 +33,7 @@ public:
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
-    void * m_4;  // +0x4, 1 fn
-    u8 unk_8[0x4];
-    u32 m_c;  // +0xc, 1 fn
-    u8 unk_10[0x4];
-    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 4 fn
-    void * m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x18];
-    u32 m_38;  // +0x38, 8 fn
-    u8 m_3c;  // +0x3c, 1 fn
-    u8 unk_3D[0xb];
-    u8 m_48;  // +0x48, 1 fn
-    u8 m_49;  // +0x49, 1 fn
-    u8 unk_4A[0xe];
+    u8 unk_54[0x4];
     u32 m_58;  // +0x58, 1 fn
     Unk_DllBattleMatch_vtable_0001F080 *m_5c;  // +0x5c, 2 fn
     u32 m_60;  // +0x60, 3 fn

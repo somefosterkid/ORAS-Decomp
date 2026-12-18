@@ -12,7 +12,7 @@
 class Unk_DllField_vtable_0010AD24 : public Unk_DllField_vtable_0010AA50 {
 public:
     virtual ~Unk_DllField_vtable_0010AD24();  // slots 0,1
-    virtual void vf3();  // slot 3
+    virtual void vf3();  // slot 3 (overrides the base)
     u8 unk_38[0x18];
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x7];

@@ -60,8 +60,8 @@ class Unk_DllSparring_vtable_000197D8 : public Unk_DllSparring_vtable_000198A8 {
 public:
     Unk_DllSparring_vtable_000197D8(Unk_main_vtable_005DDC08 *a1);  // ctor DllSparring:00010FCC
     virtual ~Unk_DllSparring_vtable_000197D8();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf37();  // slot 37
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf37();  // slot 37 (overrides the base)
     Unk_DllSparring_vtable_000197D8_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x34,0x48,0x58,0x60,0xa8
     u32 m_ac;  // +0xac, 1 fn
     u8 unk_B0[0x4];

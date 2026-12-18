@@ -3,26 +3,18 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F7A4_H
 
 #include "types.h"
-#include "DllHologramMail/Unk_DllHologramMail_vtable_0000F0F4.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
 
 
 // module DllBattleMatch; vtable of 5 slots
 // RTTI: ...::ProcSessionLeft
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
-class Unk_DllBattleMatch_vtable_0001F7A4 {
+class Unk_DllBattleMatch_vtable_0001F7A4 : public Unk_DllBattleMatch_vtable_00020068 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F7A4();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    u8 unk_4[0x10];
-    Unk_DllHologramMail_vtable_0000F0F4 *m_14;  // +0x14, 2 fn
-    u8 unk_18[0x24];
-    u8 m_3c;  // +0x3c, 1 fn
-    u8 unk_3D[0xb];
-    u8 m_48;  // +0x48, 1 fn
-    u8 m_49;  // +0x49, 1 fn
-    u8 unk_4A[0xa];
+    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4();  // slot 4 (overrides the base)
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
 };

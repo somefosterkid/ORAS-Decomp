@@ -15,16 +15,19 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    u8 unk_4[0x4];
+    void * m_4;  // typeinfer: +0x4, 1 fn
     void * m_8;  // typeinfer: +0x8, 11 fn
     u32 m_c;  // typeinfer: +0xc, 7 fn
     Unk_DllHologramMail_vtable_0000F0F4 *m_10;  // typeinfer: +0x10, 32 fn
     void * m_14;  // typeinfer: +0x14, 5 fn
     void * m_18;  // typeinfer: +0x18, 5 fn
     u32 m_1c;  // typeinfer: +0x1c, 2 fn
-    u8 unk_20[0x4];
+    u32 m_20;  // typeinfer: +0x20, 1 fn
     void * m_24;  // typeinfer: +0x24, 6 fn
-    u8 unk_28[0x8];
+    u8 m_28;  // typeinfer: +0x28, 1 fn
+    u8 m_29;  // typeinfer: +0x29, 1 fn
+    u8 unk_2A[0x2];
+    u32 m_2c;  // typeinfer: +0x2c, 1 fn
     void * m_30;  // typeinfer: +0x30, 1 fn
     u32 m_34;  // typeinfer: +0x34, 24 fn
     u8 m_38;  // typeinfer: +0x38, 22 fn
