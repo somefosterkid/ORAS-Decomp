@@ -1,10 +1,9 @@
 #include "types.h"
-#include "main/Unk_main_vtable_005DE1FC.h"
+#include "Unk_main_vtable_005DE1FC.h"
 
 // The class, its functions and their names are guesses.
 
-// gives back what the object holds (sub_003A00AC)
+// gives back what the object holds (sub_003A00AC). The destructor is inline in the header (the derived destructors
+// inline it); an object here makes the compiler emit its vtable and the out-of-line destructor copies.
 //! 0x003A0330 Unk_main_vtable_005DE1FCD1Ev
-Unk_main_vtable_005DE1FC::~Unk_main_vtable_005DE1FC() {
-    sub_003A00AC();
-}
+void f_main_Unk_main_vtable_005DE1FC_Emit() { Unk_main_vtable_005DE1FC obj; }

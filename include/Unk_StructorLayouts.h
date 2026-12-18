@@ -148,7 +148,7 @@ UNK_LAYOUT_DTOR5_MEMBER(Unk_main_vtable_005DA6E4);
     }
 
 UNK_LAYOUT_DTOR7_MEMBER(Unk_main_vtable_005DB9B4);
-UNK_LAYOUT_DTOR7_MEMBER(Unk_main_vtable_005DC704);
+#include "Unk_main_vtable_005DC704.h"  // its own header now (one class, one header: g6t794)
 
 // 17 slots
 #define UNK_LAYOUT_DTOR17_MEMBER(Name) \
