@@ -13343,7 +13343,8 @@ code.bin,003673BC,003675CC,528,arm,-,,,,,game?,003675F4,aligned
 code.bin,003675CC,003676B4,232,arm,-,,,,,game?,00367804,aligned
 code.bin,003676B4,00367878,452,arm,-,,,,,game?,003678EC,aligned
 code.bin,00367878,00367AAC,564,arm,-,,,,,game?,00367AB0,aligned
-code.bin,00367AAC,00367B60,180,arm,-,,,,,game?,00367CE4,differs
+code.bin,00367AAC,00367B08,92,arm,-,,,,,game?,00367CE4,differs
+code.bin,00367B08,00367B60,88,arm,-,,,,,game?,00367D40,differs
 code.bin,00367B60,00367BC4,100,arm,-,,,,,game?,00367DA4,guess
 code.bin,00367BC4,00367C54,144,arm,-,,,,,game?,00367E08,guess
 code.bin,00367C54,00367D0C,184,arm,-,,,,,game?,00367E98,guess
@@ -13370,7 +13371,8 @@ code.bin,00368A88,00368AEC,100,arm,-,,,,,game?,00368CE8,aligned
 code.bin,00368AEC,00368B50,100,arm,-,,,,,game?,00368D4C,aligned
 code.bin,00368B50,00368BB4,100,arm,-,,,,,game?,00368DB0,aligned
 code.bin,00368BB4,00368C18,100,arm,-,,,,,game?,00368E14,aligned
-code.bin,00368C18,00368CE0,200,arm,-,,,,,game?,00368E78,aligned
+code.bin,00368C18,00368C7C,100,arm,-,,,,,game?,00368E78,aligned
+code.bin,00368C7C,00368CE0,100,arm,-,,,,,game?,00368EDC,aligned
 code.bin,00368CE0,00368E38,344,arm,-,,,,,game?,00368F40,aligned
 code.bin,00368E38,00368E9C,100,arm,-,,,,,game?,00369098,aligned
 code.bin,00368E9C,00368F94,248,arm,-,,,,,game?,003690FC,aligned
