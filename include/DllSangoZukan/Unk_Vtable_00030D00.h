@@ -8,6 +8,10 @@
 class Unk_DllSangoZukan_vtable_00030D00 : public Unk_main_vtable_005DE48C {
 public:
     virtual ~Unk_DllSangoZukan_vtable_00030D00();
+    virtual void vf2();  // slot 2, DllSangoZukan:00027868 (g6t794: the 005DE48C family's slots)
+    virtual void vf3(u32 a1, u32 a2);  // slot 3, DllSangoZukan:0000B40C
+    virtual void vf4();  // slot 4, DllSangoZukan:0002786C
+    virtual void vf5();  // slot 5, DllSangoZukan:0000B4D0
 
     u32 m_04[0x1e];
     void* m_7c;

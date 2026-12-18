@@ -17,7 +17,6 @@ struct Unk_main_vtable_005D6524_Cont {
 class Unk_main_vtable_005D6524 : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005D6524();
-    static void operator delete(void *p) { sub_001609E0(p); }
     void sub_002392E0(u32 a); // code.bin:002392E0
 
     u8 m_unk_4[4];
