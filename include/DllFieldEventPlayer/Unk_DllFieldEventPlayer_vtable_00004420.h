@@ -19,14 +19,15 @@ struct Unk_DllFieldEventPlayer_vtable_00004420_Poly {
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventPlayer_vtable_00004420 : public Unk_main_vtable_005D47C0 {
 public:
-    Unk_DllFieldEventPlayer_vtable_00004420();  // ctor DllFieldEventPlayer:000036C0
+    Unk_DllFieldEventPlayer_vtable_00004420(void* heap);  // ctor DllFieldEventPlayer:000036C0
     virtual ~Unk_DllFieldEventPlayer_vtable_00004420();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x4];
+    u8 m_1c;  // +0x1c, 1 fn (the constructor sets 9)
+    u8 unk_1D[0x3];
     Unk_DllFieldEventPlayer_vtable_00004420_Poly *m_20;  // +0x20, 1 fn, slots called 0xc
 };
 

@@ -12,7 +12,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC : public Unk_main_vtable_005D47C0 {
 public:
-    Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC();  // ctor DllFieldEventSecretBaseMyBasePc:0000627C
+    Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC(void* heap);  // ctor DllFieldEventSecretBaseMyBasePc:0000627C
     virtual ~Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
