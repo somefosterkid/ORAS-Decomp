@@ -55,6 +55,7 @@ DllBattle 0007B940
 DllBattle 0007CD58
 DllBattle 0007D3E4
 DllBattle 0008020C
+DllBattle 000928F4
 DllBattle 000931B0
 DllBattle 000938A8
 DllBattle 00094278
@@ -64,9 +65,12 @@ DllBattle 000956C4
 DllBattle 00096080
 DllBattle 000960E0
 DllBattle 00096DFC
+DllBattle 000974D0
 DllBattle 000977B4
+DllBattle 00097C28
 DllBattle 00099244
 DllBattle 000995C0
+DllBattle 0009F66C
 DllBattle 000A02D4
 DllBattle 000A0C9C
 DllBattle 000A0DC0
@@ -75,7 +79,9 @@ DllBattle 000A16AC
 DllBattle 000A1BA4
 DllBattle 000A34B8
 DllBattle 000A36DC
+DllBattle 000A3C60
 DllBattle 000A4164
+DllBattle 000A496C
 DllBattle 000A6168
 DllBattle 000A6514
 DllBattle 000A8514
