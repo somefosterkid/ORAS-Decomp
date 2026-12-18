@@ -650,8 +650,10 @@ code.bin 00362B00
 code.bin 003642A4
 code.bin 00365688
 code.bin 00365F00
+code.bin 00367D40
 code.bin 00367DA8
 code.bin 00368BF8
+code.bin 00368EDC
 code.bin 0036A03C
 code.bin 0036A624
 code.bin 0036A650

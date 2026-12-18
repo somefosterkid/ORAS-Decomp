@@ -54140,6 +54140,7 @@ code.bin,00367804,003675CC,aligned
 code.bin,003678EC,003676B4,aligned
 code.bin,00367AB0,00367878,aligned
 code.bin,00367CE4,00367AAC,differs
+code.bin,00367D40,00367B08,differs
 code.bin,00367D44,00367B00,guess
 code.bin,00367DA4,00367B60,guess
 code.bin,00367E08,00367BC4,guess
@@ -54171,6 +54172,7 @@ code.bin,00368D4C,00368AEC,aligned
 code.bin,00368DB0,00368B50,aligned
 code.bin,00368E14,00368BB4,aligned
 code.bin,00368E78,00368C18,aligned
+code.bin,00368EDC,00368C7C,aligned
 code.bin,00368F40,00368CE0,aligned
 code.bin,00369098,00368E38,aligned
 code.bin,003690FC,00368E9C,aligned
