@@ -20,9 +20,9 @@ public:
     explicit MoveArray(os::IAllocator *allocator, ArrayKind kind = ARRAY_VARIABILITY)
         : m_Elements(0), m_End(0), m_Capacity(0), m_Kind(kind), m_Allocator(allocator) { }
 
-    // construct in place over raw storage (a draft that still addresses the object by offset uses this)
-    static void *operator new(size_t, void *mem) { return mem; }
-    static void operator delete(void *, void *) { }
+    // the default constructor's writes for a draft that still addresses the object by offset (a placement-new there
+    // makes armcc test the storage pointer for null, which the game does not)
+    void InitEmpty() { m_Elements = 0; m_End = 0; m_Capacity = 0; m_Allocator = 0; m_Kind = ARRAY_WRAPPER; }
 
     T *m_Elements;
     T *m_End;
