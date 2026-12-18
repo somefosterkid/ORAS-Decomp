@@ -17423,8 +17423,7 @@ code.bin,0041E73C,0041E774,56,arm,-,,,,,game?,0041EAA4,moved
 code.bin,0041E774,0041E820,172,arm,-,,,,,game?,0041EADC,moved
 code.bin,0041E820,0041E8E0,192,arm,-,,,,,game?,0041EB88,moved
 code.bin,0041E8E0,0041E8FC,28,arm,-,,,,,game?,0041EC48,moved
-code.bin,0041E8FC,0041E928,44,arm,-,,,,,game?,0041EC64,moved
-code.bin,0041E928,0041E930,8,arm,-,,,,,game?,0041EC90,moved
+code.bin,0041E8FC,0041E930,52,arm,-,,,,,game?,0041EC64,moved
 code.bin,0041E930,0041EA24,244,arm,-,,,,,game?,0041EC98,moved
 code.bin,0041EA24,0041EA9C,120,arm,-,,,,,game?,0041ED8C,moved
 code.bin,0041EA9C,0041EAC4,40,arm,-,,,,,game?,0041EE04,moved
