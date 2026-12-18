@@ -10,7 +10,7 @@ DllBattleVideoSave	33	33	1332	0	0	0	0
 DllBox	51	51	3696	0	0	0	0
 DllBoxSearch	24	24	924	0	0	0	0
 DllColosseum	23	22	2212	0	1	0	0
-DllCommWait	11	11	320	0	0	0	0
+DllCommWait	12	12	376	0	0	0	0
 DllCommendation	18	18	536	0	0	0	0
 DllConfig	14	14	788	0	0	0	0
 DllContest	172	172	8464	0	0	0	0
@@ -40,7 +40,7 @@ DllFieldEventSecretBaseOthersBasePc	13	13	636	0	0	0	0
 DllFieldEventSkatePipe	34	34	1428	0	0	0	0
 DllFieldEventSlopeSlip	19	19	844	0	0	0	0
 DllFieldEventTakinobori	6	6	408	0	0	0	0
-DllFriendEntry	22	22	1348	0	0	0	0
+DllFriendEntry	23	23	1404	0	0	0	0
 DllGameClearSave	10	10	384	0	0	0	0
 DllGameSync	49	49	1440	0	0	0	0
 DllGift	52	52	1236	0	0	0	0
@@ -50,7 +50,7 @@ DllHologramMail	168	168	6476	0	0	0	0
 DllKawaigari	213	213	89816	0	0	0	0
 DllKawaigariArrange	20	20	1984	0	0	0	0
 DllLangSelect	13	13	744	0	0	0	0
-DllLiveCup	100	100	2904	0	0	0	0
+DllLiveCup	101	101	2960	0	0	0	0
 DllNumberInput	15	15	1184	0	0	0	0
 DllNuts	29	29	2224	0	0	0	0
 DllPCMenu	20	20	1448	0	0	0	0
@@ -95,7 +95,7 @@ DllTownmap	104	104	4744	0	0	0	0
 DllTradeDemo	13	13	584	0	0	0	0
 DllTradelist	47	47	1732	0	0	0	0
 DllTrainerCase	52	52	2092	0	0	0	0
-DllTrainingAppManager	10	10	172	0	0	0	0
+DllTrainingAppManager	11	11	228	0	0	0	0
 DllTrialDownload	33	33	1272	0	0	0	0
 DllTrialHouseResult	12	12	628	0	0	0	0
 DllUSAreaBridge	26	26	600	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	37	37	1548	0	0	0	0
 DllWazaOboe	46	46	2208	0	0	0	0
 DllWazaOmoidashi	49	49	1900	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	9858	9836	323650	0	22	0	0
+code.bin	9861	9839	323814	0	22	0	0
