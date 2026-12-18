@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_0034D964_Arg0 {
     u8 pad_0[8];
-    s32 m_8;
+    void *m_8;
 };
 
 #endif
