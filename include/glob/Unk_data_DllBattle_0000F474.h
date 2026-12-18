@@ -11,7 +11,10 @@ struct Unk_data_DllBattle_0000F474 {
     s32 m_c;
     u8 unk_10[0x18];
     s32 m_28;
-    u8 unk_2C[0x52];
+    s32 m_2c;
+    u8 unk_30[0x44];
+    s32 m_74;
+    u8 unk_78[0x6];
     s16 m_7e;
 };
 
