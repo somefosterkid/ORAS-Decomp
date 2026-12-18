@@ -3,6 +3,7 @@
 #define UNK_DLLBATTLE_VTABLE_000E57E0_H
 
 #include "types.h"
+#include "MemberRecords.h"
 
 struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_Ctx2 {
@@ -872,7 +873,8 @@ public:
     u8 m_6e0;  // +0x6e0: width from 1 function(s)
     u8 unk_6E1[0x3];
     u32 m_6e4;  // +0x6e4
-    u8 unk_6E8[0x18];
+    u8 unk_6E8[0xc];
+    Vec3 m_6f4;  // fieldinfer: +0x6f4, 1 fn (membertypes: game copies 3 words as one object)
     u32 m_700;  // +0x700
     u8 unk_704[0x28];
     u8 m_72c;  // +0x72c: width from 1 function(s)

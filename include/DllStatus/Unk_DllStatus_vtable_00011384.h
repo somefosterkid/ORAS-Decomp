@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSTATUS_VTABLE_00011384_H
 
 #include "types.h"
+#include "MemberRecords.h"
 #include "Unk_main_vtable_005DD480.h"
 
 
@@ -36,7 +37,8 @@ public:
     u8 unk_70[0x4];
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
-    u8 unk_7C[0x14];
+    u8 unk_7C[0x4];
+    Unk_Rec_DllStatus_vtable_00011384_80 m_80;  // fieldinfer: +0x80, 1 fn (membertypes: game copies 4 words as one object)
     u32 m_90;  // +0x90, 1 fn
 };
 
