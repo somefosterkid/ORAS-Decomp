@@ -8,9 +8,9 @@
 class Unk_DllBattleMatch_vtable_00020068 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_00020068() {}
-    virtual void vf2();  // slot 2, code.bin:001048D6 (typeinfer: g6t788)
-    virtual void vf3();  // slot 3, code.bin:001048D6 (typeinfer: g6t788)
-    virtual void vf4();  // slot 4, code.bin:001048D6 (typeinfer: g6t788)
+    virtual void vf2() = 0;  // slot 2, code.bin:001048D6 (typeinfer: g6t788)
+    virtual void vf3() = 0;  // slot 3, code.bin:001048D6 (typeinfer: g6t788)
+    virtual void vf4() = 0;  // slot 4, code.bin:001048D6 (typeinfer: g6t788)
 
     u8 m_unk_04[0x3C];
     Unk_DllBattleMatch_Owned40 m_40;
