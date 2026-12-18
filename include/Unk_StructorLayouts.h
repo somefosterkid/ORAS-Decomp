@@ -3,6 +3,7 @@
 
 #include "Unk_main_vtable_005DD470.h"
 #include "types.h"
+#include "Unk_main_vtable_005DAD0C.h"
 #include "Unk_main_vtable_005D47C0.h"
 #include "Unk_DestructibleMember.h"
 #include "Unk_main_vtable_005E0D68.h"
@@ -181,7 +182,6 @@ UNK_LAYOUT_DTOR17_MEMBER(Unk_main_vtable_005DFA70);
 // local-destructor Unk_main_vtable_005DC1FC code.bin:0x0032AF98
 UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005DC1FC);
 UNK_LAYOUT_DTOR6_MEMBER(Unk_DllContestVtable_000150B0);
-UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005DAD0C);
 UNK_LAYOUT_DTOR6_MEMBER(Unk_main_vtable_005E0DE8);
 
 // local-destructor Unk_main_vtable_005D47C0 code.bin:0x001E838C
