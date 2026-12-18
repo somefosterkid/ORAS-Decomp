@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005E1BF4.h"
+#include "main/Unk_main_005E1C5C_Slot.h"
 
 void sub_0049E510(void *obj);
 
@@ -35,7 +36,7 @@ public:
     u8 unk_21[0x3];
     void * m_24;  // +0x24, 3 fn
     Unk_main_vtable_005E1BAC_Poly *m_28;  // +0x28, 3 fn, slots called 0x4
-    u8 unk_2C[0x127c];
+    Unk_main_005E1C5C_Slot m_2C[13];  // torn down by code.bin 0x0049A010 (twin of 0x004A0BD8)
     u32 m_12a8;  // +0x12a8, 3 fn
     u32 m_12ac;  // +0x12ac, 3 fn
     u32 m_12b0;  // +0x12b0, 3 fn
