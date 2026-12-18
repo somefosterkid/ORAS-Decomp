@@ -31,4 +31,10 @@ struct Unk_main_005E1C5C_Slot {
     u8 pad_16A[2];
 };
 
+// one 0x58-byte entry of the 32-entry command ring (1C5C +0x145c, 1BAC +0x12f0); m_0 selects the handler (1..7)
+struct Unk_main_005E1C5C_Command {
+    s32 m_0;
+    u8 unk_4[0x54];
+};
+
 #endif

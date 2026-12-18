@@ -50,8 +50,10 @@ public:
     u32 m_12e8;  // +0x12e8, 3 fn
     u8 m_12ec;  // +0x12ec, 4 fn
     u8 m_12ed;  // +0x12ed, 3 fn
-    u8 unk_12EE[0xb03];
-    u8 m_1df1;  // +0x1df1, 2 fn
+    u8 unk_12EE[0x2];
+    Unk_main_005E1C5C_Command m_12F0[32];  // +0x12f0: command ring (twin of Unk_main_vtable_005E1C5C::m_145C)
+    s8 m_1DF0;  // ring head
+    s8 m_1DF1;  // ring count
     u8 unk_1DF2[0x242];
     u32 m_2034;  // +0x2034, 1 fn
     u32 m_2038;  // +0x2038, 1 fn
@@ -70,4 +72,9 @@ typedef char Unk_main_vtable_005E1BAC_size_check[(sizeof(Unk_main_vtable_005E1BA
 class Unk_main_vtable_005E1930;
 extern "C" void sub_main_0049ABA8(Unk_main_vtable_005E1BAC *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 part, s32 kind);
 extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, s32 a1, Unk_main_vtable_005E1930 *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
+extern "C" s32 sub_main_0049D034(Unk_main_vtable_005E1BAC *self);
+extern "C" s32 sub_main_0049D4AC(Unk_main_vtable_005E1BAC *self);
+extern "C" s32 sub_main_0049DA2C(Unk_main_vtable_005E1BAC *self);
+extern "C" s32 sub_main_0049A658(Unk_main_vtable_005E1BAC *self);
+extern "C" s32 sub_main_0049ADEC(Unk_main_vtable_005E1BAC *self);
 #endif
