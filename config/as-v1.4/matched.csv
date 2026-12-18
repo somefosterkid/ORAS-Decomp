@@ -980,6 +980,7 @@ where,symbol,source,key
 0x001C4934,sub_001C4934,src/main/generated/tiny_000.cpp,da444e70114484db
 0x001C4954,sub_001C4954,src/main/CtrStream.cpp,81149ab3474948a4
 0x001C49B4,sub_main_001C49B4,src/main/landlint/main_001C49B4.cpp,16d090576fe836f4
+0x001C49DC,sub_main_001C49DC,src/main/twins/main_001C49DC.cpp,6e0d7573ace5c90a
 0x001C4C88,sub_001C4C88,src/main/generated/tiny_000.cpp,b5966f76aaa3e671
 0x001C4D94,sub_001C4D94,src/main/unsorted/sub_001C4D94.cpp,68c47bed40148eca
 0x001C4DA0,sub_001C4DA0,src/main/unsorted/sub_001C4DA0.cpp,b009734906132fa2
