@@ -1,1 +1,2 @@
+DllPssAssistPower 00000F14
 DllPssAssistPower 000016AC

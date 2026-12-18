@@ -1,3 +1,4 @@
+DllPssIconSelect 00000598
 DllPssIconSelect 000009B8
 DllPssIconSelect 00000C00
 DllPssIconSelect 000018B8
