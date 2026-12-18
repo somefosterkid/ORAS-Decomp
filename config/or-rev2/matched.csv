@@ -9327,6 +9327,8 @@ where,symbol,source,key
 0x0050630C,sub_0050630C,src/main/generated/tiny_006.cpp,83f0965e773c2309
 0x00507DB0,sub_00507DB0,src/main/unsorted/sub_00507DB0.cpp,6aa7b6c970fe89e2
 0x00507DB8,sub_00507DB8,src/main/unsorted/sub_00507DB8.cpp,7bbdee47e088e010
+0x00507DC0,n_clamp,src/main/landlint/main_00507DC0.cpp,80a7518348adedc8
+0x00507DF8,n_max,src/main/landlint/main_00507DF8.cpp,3930a7be1083ccbc
 0x00507E08,sub_main_00507E08,src/main/m2c/main_00507E08.cpp,a9dd2a19b8b3e16b
 0x00507E9C,sub_00507E9C,src/main/generated/tiny_006.cpp,b3801a6495cb23c3
 0x00507EB0,sub_00507EB0,src/main/generated/tiny_006.cpp,be3c55c660ccb8c1
@@ -9342,6 +9344,19 @@ where,symbol,source,key
 0x0050C9D8,sub_0050C9D8,src/main/generated/tiny_006.cpp,da8aa31345ddeba9
 0x0050CA10,sub_0050CA10,src/main/generated/tiny_006.cpp,266cb1e999bfcbf3
 0x0050CAC8,sub_0050CAC8,src/main/generated/tiny_006.cpp,0eca4398036770da
+0x0050CC04,n_floatadd,src/main/landlint/fpreg/main_0050CC04.cpp,53dee8b07ec68e4e
+0x0050CC18,n_floatcmp,src/main/landlint/fpregO2/main_0050CC18.cpp,199cd1684df96d88
+0x0050CC44,n_floatcos,src/main/landlint/fpreg/main_0050CC44.cpp,8250d52374f375c4
+0x0050CCA0,n_floatdiv,src/main/landlint/fpreg/main_0050CCA0.cpp,4f7b22005c5f7395
+0x0050CCB4,n_floatfract,src/main/landlint/fpreg/main_0050CCB4.cpp,4b3f879a6290d3f8
+0x0050CCD8,n_floatlog,src/main/landlint/fpreg/main_0050CCD8.cpp,331043f55f165285
+0x0050CD64,n_floatmul,src/main/landlint/fpreg/main_0050CD64.cpp,fd2ef76b249f289f
+0x0050CD78,n_floatpower,src/main/landlint/fpreg/main_0050CD78.cpp,335629e5d717013c
+0x0050CD90,n_floatround,src/main/landlint/fpreg/main_0050CD90.cpp,aec7ded11a4af3b3
+0x0050CE1C,n_floatsin,src/main/landlint/fpreg/main_0050CE1C.cpp,b001218c1005a7ea
+0x0050CE78,n_floatsqroot,src/main/landlint/fpreg/main_0050CE78.cpp,e02636245ecd2765
+0x0050CEAC,n_floatsub,src/main/landlint/fpreg/main_0050CEAC.cpp,e150b969fb8d2915
+0x0050CEC0,n_floattan,src/main/landlint/fpreg/main_0050CEC0.cpp,0b4ff7c4e2c51d63
 0x0050D2CC,sub_main_0050D2CC,src/main/landlint/main_0050D2CC.cpp,a9626e28fc03999b
 0x0050D754,sub_0050D754,src/main/generated/tiny_006.cpp,243bebd07fa79e92
 0x0050DE40,sub_0050DE40,src/main/generated/tiny_006.cpp,a6dc44dc3851e9d7
@@ -18822,6 +18837,7 @@ DllPssFavorite:0x0000200C,Unk_DllPssFavorite_vtable_000033D0D0Ev,src/DllPssFavor
 DllPssFavorite:0x00002044,Unk_DllPssFavorite_vtable_000033D0D2Ev,src/DllPssFavorite/unsorted/Unk_DllPssFavorite_vtable_000033A4.cpp,98ec3e1a7cac24af
 DllPssFavorite:0x00002078,f_DllPssFavorite_00002078,src/DllPssFavorite/unsorted/f_DllPssFavorite_00002078.cpp,cda23ff09710e67f
 DllPssFavorite:0x00002080,f_DllPssFavorite_00002080,src/DllPssFavorite/unsorted/f_DllPssFavorite_00002080.cpp,c0bd1382e6b12996
+DllPssFavorite:0x0000211C,_ZThn116_N34Unk_DllPssFavorite_vtable_0000331C7CommandEi,src/DllPssFavorite/landlint/DllPssFavorite_0000211C.cpp,94f8013ed559305e
 DllPssIconSelect:0x00000540,f_DllPssIconSelect_00000540,src/DllPssIconSelect/unsorted/f_DllPssIconSelect_00000540.cpp,040548efc4b3fb82
 DllPssIconSelect:0x00000548,f_DllPssIconSelect_00000548,src/DllPssIconSelect/unsorted/f_DllPssIconSelect_00000548.cpp,fcd8ca8c57b16bb0
 DllPssIconSelect:0x00000550,f_DllPssIconSelect_00000550,src/DllPssIconSelect/generated/tiny_000.cpp,1f77938831cdfa69
@@ -19435,6 +19451,7 @@ DllSecretBaseQR:0x0000203C,sub_DllSecretBaseQR_0000203C,src/DllSecretBaseQR/auto
 DllSecretBaseQR:0x00002064,f_DllSecretBaseQR_00002064,src/DllSecretBaseQR/unsorted/f_DllSecretBaseQR_00002064.cpp,6a5346145168128a
 DllSecretBaseQR:0x000022DC,sub_DllSecretBaseQR_000022DC,src/DllSecretBaseQR/landlint/DllSecretBaseQR_000022DC.cpp,dc5ddf9b6c977582
 DllSecretBaseQR:0x00002C70,f_DllSecretBaseQR_00002C70,src/DllSecretBaseQR/generated/tiny_000.cpp,1cd32a99d76027af
+DllSecretBaseQR:0x00002C90,sub_DllSecretBaseQR_00002C90,src/DllSecretBaseQR/landlint/DllSecretBaseQR_00002C90.cpp,60e5bd17e17e75ad
 DllSecretBaseQR:0x00002CE8,f_DllSecretBaseQR_00002CE8,src/DllSecretBaseQR/generated/tiny_000.cpp,09455a6aece15b60
 DllSecretBaseQR:0x00002DE8,f_DllSecretBaseQR_00002DE8,src/DllSecretBaseQR/unsorted/f_DllSecretBaseQR_00002DE8.cpp,4a37fbbf75699606
 DllSecretBaseQR:0x00002DF0,f_DllSecretBaseQR_00002DF0,src/DllSecretBaseQR/unsorted/f_DllSecretBaseQR_00002DF0.cpp,40e4bd95fb16859c
