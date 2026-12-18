@@ -2,7 +2,7 @@
 #include "types.h"
 #include "proto/sub_DllField_000005F8.h"
 #include "proto/sub_DllField_0006A8D8.h"
-#include "DllField/Unk_sub_DllField_000CE74C_Arg0.h"
+#include "DllField/Unk_DllField_vtable_0010B094.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -12,7 +12,7 @@ extern "C" s32 sub_DllField_00000600(...);
 
 
 
-extern "C" void sub_DllField_000CE74C(Unk_sub_DllField_000CE74C_Arg0 *arg0) {
+extern "C" void sub_DllField_000CE74C(Unk_DllField_vtable_0010B094 *arg0) {
     sub_DllField_000005F8();
     if ((sub_DllField_00000600() == 0) && (arg0->m_48 != 0)) {
         sub_DllField_0006A8D8();
