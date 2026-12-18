@@ -47,7 +47,10 @@ struct AMX {
     cell stp;
     int flags;     // 0x30
     s32 usertags[AMX_USERNUM];
-    void* userdata[AMX_USERNUM];
+    void* userdata;        // 0x44 (the game keeps one user pointer; amx_Push/amx_Allot track the peaks below)
+    ucell maxStackUsed;    // 0x48 peak of stp - stk
+    ucell maxHeapUsed;     // 0x4c peak of hea - hlw
+    int unk_50;
     int error;     // 0x54
     int paramcount;
     cell pri;
