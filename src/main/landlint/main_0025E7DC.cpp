@@ -18,7 +18,7 @@ extern "C" s32 sub_main_00241230(...);
 
 extern s32 data_0066AB78;
 
-extern "C" void sub_main_0025E7DC(s32 arg0) {
+extern "C" void sub_main_0025E7DC(void *arg0) {
     sub_main_00241230(((Unk_sub_main_0025E7DC_Ret1 *)sub_main_001712AC(&data_0066AB78, 4, sub_main_00171F48(arg0)))->m_40, 0x80, 0);
     sub_main_002AF96C(4);
     sub_main_0029F5F8(arg0);

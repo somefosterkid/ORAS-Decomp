@@ -13,7 +13,7 @@ extern "C" s32 sub_main_00204FA4(void *a0);
 
 
 //! 0x002B2DB4 sub_main_002B2DB4
-extern "C" void sub_main_002B2DB4(s32 arg0, Unk_sub_main_002B2DB4_Arg1 *arg1) {
+extern "C" void sub_main_002B2DB4(void *arg0, Unk_sub_main_002B2DB4_Arg1 *arg1) {
     Unk_sub_main_002B2DB4_Arg1 *arg1_t74 ;
     arg1_t74 = arg1;
     if (arg1->m_65 == 0) {

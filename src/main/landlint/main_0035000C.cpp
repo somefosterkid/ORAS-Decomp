@@ -5,7 +5,7 @@
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 #include "proto/sub_main_004C9138.h"
-extern "C" void sub_main_0035000C(u32 param_1, u32 param_2, u32 param_3, u32 param_4) {
+extern "C" void sub_main_0035000C(u32 param_1, u32 param_2, void *param_3, u32 param_4) {
   u32 param_2_c = param_2;
   Unk_sub_main_0035000C_iVar1 *iVar1;
   u8 uVar2;

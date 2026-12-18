@@ -23,7 +23,7 @@ extern u8 data_0066AB78[];
 
 
 
-extern "C" void sub_main_0026F6E0(s32 arg0) {
+extern "C" void sub_main_0026F6E0(void *arg0) {
     s32 temp_r4;
 
     if (((Unk_sub_main_0026F6E0_Ret1 *)sub_main_001712AC(&data_0066AB78, 4, sub_main_00171F48()))->m_40->m_14 == 0x40) {

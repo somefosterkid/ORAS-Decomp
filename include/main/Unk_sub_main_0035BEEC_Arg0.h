@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_0035BEEC_Arg0 {
     u8 pad_0[4];
-    s32 m_4;
+    void *m_4;
     s32 m_8;
     u8 pad_C[180];
     s32 m_C0;
