@@ -1,5 +1,8 @@
 #define UNK_STRUCTORS_LAYOUT_DAD0C
 #include "Unk_StructorLayouts.h"
+#include "Unk_main_vtable_005DE4AC.h"
+#include "Unk_main_vtable_005DE524.h"
+#include "Unk_main_vtable_005DE63C.h"
 
 //! code.bin:0x0010AE4C Unk_main_vtable_005DE8B0C2Ev
 Unk_main_vtable_005DE8B0::Unk_main_vtable_005DE8B0() {}
@@ -144,6 +147,20 @@ Unk_main_vtable_005DE33C::~Unk_main_vtable_005DE33C() {}
 //! code.bin:0x003AA044 Unk_main_vtable_005DE59CD2Ev
 //! code.bin:0x003AA02C Unk_main_vtable_005DE59CD0Ev
 Unk_main_vtable_005DE59C::~Unk_main_vtable_005DE59C() { m_18 = -1; }
+
+// the heaps on CtrHeapBase: defined next to it, so the compiler inlines its destructor
+// into theirs (their own vptr stores are dead; the base's and its m_18 = -1 stay)
+//! 0x003A9D00 _ZN24Unk_main_vtable_005DE4ACD1Ev
+//! 0x003A9CE8 _ZN24Unk_main_vtable_005DE4ACD0Ev
+Unk_main_vtable_005DE4AC::~Unk_main_vtable_005DE4AC() {}
+
+//! 0x003A9F4C _ZN24Unk_main_vtable_005DE524D1Ev
+//! 0x003A9F34 _ZN24Unk_main_vtable_005DE524D0Ev
+Unk_main_vtable_005DE524::~Unk_main_vtable_005DE524() {}
+
+//! 0x003AA1E8 _ZN24Unk_main_vtable_005DE63CD1Ev
+//! 0x003AA1D0 _ZN24Unk_main_vtable_005DE63CD0Ev
+Unk_main_vtable_005DE63C::~Unk_main_vtable_005DE63C() {}
 
 //! code.bin:0x003B07AC Unk_main_vtable_005DE7ECC2Ev
 Unk_main_vtable_005DE7EC::Unk_main_vtable_005DE7EC() : m_4(0) {}
