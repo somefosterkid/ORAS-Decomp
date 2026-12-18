@@ -44,7 +44,7 @@ struct Unk_DllStatus_Page {
     u8 m_20;                          // result code
     u8 m_21;
     u16 m_22;
-    u8 m_24;
+    s8 m_24;
     s8 m_25;
     u8 m_26[2];
     Unk_DllStatus_PageMenu* m_28;
@@ -59,6 +59,7 @@ struct Unk_DllStatus_Page {
     }
     s32 Update3BE4();
     s32 UpdateCC2C();
+    s32 UpdateD8BC();
 };
 
 #endif
