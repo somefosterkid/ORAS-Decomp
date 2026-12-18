@@ -34,7 +34,9 @@ struct Unk_main_vtable_005E0554 {
     u32 m_1c;   // +0x1c [str]
     u8 unk_20[0x8];
     u8 m_28;   // +0x28 [ldrb]
-    u8 unk_29[0xb];
+    u8 unk_29[0x3];
+    u8 m_2c;  // +0x2c, landlint_m2c owner fold
+    u8 unk_2D[0x7];
     u32 m_34;   // +0x34 [str]
     void* m_38;   // +0x38 [ldr]
     void* m_3c;   // +0x3c [ldr]

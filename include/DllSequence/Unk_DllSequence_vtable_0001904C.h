@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSEQUENCE_VTABLE_0001904C_H
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_0001904C_H
 
@@ -27,9 +27,11 @@ public:
     u8 unk_10[0xc];
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0x10];
+    u8 unk_24[0x8];
+    s32 m_2c;  // +0x2c, landlint_m2c owner fold
+    u8 unk_30[0x4];
     u32 m_34;  // +0x34, 1 fn
-    u8 unk_38[0x4];
+    s32 m_38;  // +0x38, landlint_m2c owner fold
     u32 m_3c;  // +0x3c, 2 fn
     u32 m_40;  // +0x40, 2 fn
     u32 m_44;  // +0x44, 2 fn

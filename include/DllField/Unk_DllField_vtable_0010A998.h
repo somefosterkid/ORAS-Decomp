@@ -74,7 +74,8 @@ public:
     u32 m_120;  // fieldinfer: +0x120, 6 fn (asm)
     u8 unk_124[0x6];
     u16 m_12a;  // fieldinfer: +0x12a, 2 fn (asm)
-    u8 unk_12C[0x8];
+    s8 m_12c;  // +0x12c, landlint_m2c owner fold
+    u8 unk_12D[0x7];
     Unk_DllField_flow_00072EE4_A0 *m_134;  // +0x134, 1 fn  // fieldinfer: was u32, 8 fn (asm)
     Unk_DllField_vtable_0010A8CC *m_138;  // +0x138, 1 fn  // fieldinfer: was u32, 6 fn (asm)
     void * m_13c;  // +0x13c, 1 fn
