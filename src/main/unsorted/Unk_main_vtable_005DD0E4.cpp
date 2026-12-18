@@ -1,5 +1,8 @@
 #include "Unk_main_vtable_005DD0E4.h"
 #include "proto/sub_00372174.h"
+#include "main/sub_main_004C8FC4.h"
+#include "main/sub_main_0016B670.h"
+#include "proto/sub_main_0012FAD8.h"
 
 // each: ask the view for its handle, set it to a row's id
 //! 0x0034AB24 sub_0034AB24
@@ -30,4 +33,37 @@ void sub_00139404(void *, u32);
 Unk_main_vtable_005DD0E4::~Unk_main_vtable_005DD0E4() {
     sub_00139404(m_1a8, m_1ac);
     sub_00372174(m_1a8, m_1b0);
+}
+
+//! 0x004C50E8 sub_main_004C50E8
+s32 Unk_main_vtable_005DD0E4::sub_main_004C50E8(int row) {
+    s32 id = data_0057B4D8[row].m_id[6];
+    Unk_0014D580 *view = GetView();
+    s32 r;
+    if (sub_main_004C8FC4(view, id) == 0 || sub_main_0016B670(view, id) == 0 || (r = sub_main_0012FAD8(view, id)) != 0) {
+        r = 1;
+    }
+    return r;
+}
+
+//! 0x004C516C sub_main_004C516C
+s32 Unk_main_vtable_005DD0E4::sub_main_004C516C(int row) {
+    s32 id = data_0057B4D8[row].m_id[7];
+    Unk_0014D580 *view = GetView();
+    s32 r;
+    if (sub_main_004C8FC4(view, id) == 0 || sub_main_0016B670(view, id) == 0 || (r = sub_main_0012FAD8(view, id)) != 0) {
+        r = 1;
+    }
+    return r;
+}
+
+//! 0x004C51D4 sub_main_004C51D4
+s32 Unk_main_vtable_005DD0E4::sub_main_004C51D4(int row) {
+    s32 id = data_0057B4D8[row].m_id[8];
+    Unk_0014D580 *view = GetView();
+    s32 r;
+    if (sub_main_004C8FC4(view, id) == 0 || sub_main_0016B670(view, id) == 0 || (r = sub_main_0012FAD8(view, id)) != 0) {
+        r = 1;
+    }
+    return r;
 }

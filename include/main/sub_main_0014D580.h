@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0014D580(s32 a0, s32 a1);
+// g6t816: a0 is the view object pointer (this of Unk_0014D580::sub_0014D580, same address)
+extern "C" s32 sub_main_0014D580(void *a0, s32 a1);
 
 #endif
