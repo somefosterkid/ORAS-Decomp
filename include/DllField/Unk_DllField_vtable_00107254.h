@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010A848.h"
+#include "DllField/Unk_DllField_CCameraGameTargetInterface.h"
 
 
 // module DllField; vtable of 11 slots
@@ -11,8 +12,7 @@
 //   base field::FieldUnit at +0x0 (Unk_DllField_vtable_0010A848)
 //   base (long name, see classgraph.json) at +0x698
 // secondary vptr at +0x4 (vtable DllField:00107270, 1 slots)
-// secondary vptr at +0x698 (vtable DllField:0010727C, 4 slots)
-class Unk_DllField_vtable_00107254 : public Unk_DllField_vtable_0010A848 {
+class Unk_DllField_vtable_00107254 : public Unk_DllField_vtable_0010A848, public Unk_DllField_CCameraGameTargetInterface {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
@@ -24,7 +24,6 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    u32 m_698;  // +0x698, 1 fn
     void * m_69c;  // +0x69c, 2 fn
     void * m_6a0;  // +0x6a0, 2 fn
     void * m_6a4;  // +0x6a4, 3 fn

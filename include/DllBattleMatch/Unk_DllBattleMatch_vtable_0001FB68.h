@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_NexRankingClientListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattleMatch_vtable_0001FB68_Poly {
@@ -15,8 +16,7 @@ struct Unk_DllBattleMatch_vtable_0001FB68_Poly {
 // RTTI: ...::ProcRankingOpponent
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base (long name, see classgraph.json) at +0x54
-// secondary vptr at +0x54 (vtable DllBattleMatch:0001FB8C, 11 slots)
-class Unk_DllBattleMatch_vtable_0001FB68 : public Unk_DllBattleMatch_vtable_00020068 {
+class Unk_DllBattleMatch_vtable_0001FB68 : public Unk_DllBattleMatch_vtable_00020068, public Unk_DllBattleMatch_NexRankingClientListener {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001FB68();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
@@ -24,7 +24,6 @@ public:
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
-    u8 unk_54[0x4];
     u32 m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, 2 fn
     Unk_DllBattleMatch_vtable_0001FB68_Poly *m_60;  // +0x60, 3 fn, slots called 0x4

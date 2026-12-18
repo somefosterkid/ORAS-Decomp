@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_BattleMatchUIListener.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_BossEventListener.h"
 
 
 // module DllBattleMatch; vtable of 15 slots
@@ -11,9 +13,7 @@
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base ...::BattleMatchUIListener at +0x54
 //   base ...::BossEventListener at +0x58
-// secondary vptr at +0x54 (vtable DllBattleMatch:0001FCB4, 4 slots)
-// secondary vptr at +0x58 (vtable DllBattleMatch:0001FCCC, 9 slots)
-class Unk_DllBattleMatch_vtable_0001FC70 : public Unk_DllBattleMatch_vtable_00020068 {
+class Unk_DllBattleMatch_vtable_0001FC70 : public Unk_DllBattleMatch_vtable_00020068, public Unk_DllBattleMatch_BattleMatchUIListener, public Unk_DllBattleMatch_BossEventListener {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001FC70();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
@@ -29,8 +29,6 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
-    u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
     void * m_5c;  // +0x5c, 2 fn
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 3 fn

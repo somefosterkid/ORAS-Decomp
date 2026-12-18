@@ -4,14 +4,14 @@
 
 #include "types.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_00020068.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_NexRatingClientListener.h"
 
 
 // module DllBattleMatch; vtable of 7 slots
 // RTTI: ...::ProcRating
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base ...::NexRatingClientListener at +0x54
-// secondary vptr at +0x54 (vtable DllBattleMatch:0001F1F0, 5 slots)
-class Unk_DllBattleMatch_vtable_0001F1CC : public Unk_DllBattleMatch_vtable_00020068 {
+class Unk_DllBattleMatch_vtable_0001F1CC : public Unk_DllBattleMatch_vtable_00020068, public Unk_DllBattleMatch_NexRatingClientListener {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F1CC();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
@@ -19,7 +19,6 @@ public:
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
-    u8 unk_54[0x4];
     void * m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 3 fn

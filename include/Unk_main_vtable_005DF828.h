@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DF900.h"
+#include "Unk_main_ArchiveMounter.h"
 
 
 // module code.bin; vtable of 6 slots
@@ -11,15 +12,13 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DF900)
 //   base imgdb::ArchiveMounter at +0x4
 //   base (long name, see classgraph.json) at +0x0
-// secondary vptr at +0x4 (vtable code.bin:005DF658, 6 slots)
-class Unk_main_vtable_005DF828 : public Unk_main_vtable_005DF900 {
+class Unk_main_vtable_005DF828 : public Unk_main_vtable_005DF900, public Unk_main_ArchiveMounter {
 public:
     virtual ~Unk_main_vtable_005DF828();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u32 m_4;  // +0x4, 1 fn
     s8 m_8;  // +0x8, 3 fn
 };
 
