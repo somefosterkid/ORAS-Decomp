@@ -5,6 +5,7 @@
 #include "types.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DF24C_Poly;  // classgrow: pointee of a member
 struct Unk_DllHologramMail_vtable_0000EEDC_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -46,7 +47,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 2 fn
+    Unk_main_vtable_005DF24C_Poly *m_5c;  // classgrow: game access sites: was void *
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn

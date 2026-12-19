@@ -6,6 +6,7 @@
 // Unk_DllField_vtable_00107804 (module DllField, as-rev2 vtable): generated from the code of its 3 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
+class Unk_main_vtable_005DF560;  // classgrow: pointee of a member
 class Unk_DllField_vtable_00107804 {
 public:
     Unk_DllField_vtable_00107804();  // constructor, DllField:0002F4B0
@@ -37,6 +38,24 @@ public:
     u8 m_50;  // +0x50, classgrow: game access sites
     u8 unk_51[0x3];
     u32 m_54;  // +0x54, 1 fn
+    u32 m_58;  // +0x58, classgrow: game access sites
+    void *m_5c;  // +0x5c, classgrow: game access sites
+    u32 m_60;  // +0x60, classgrow: game access sites
+    u32 m_64;  // +0x64, classgrow: game access sites
+    u32 m_68;  // +0x68, classgrow: game access sites
+    u32 m_6c;  // +0x6c, classgrow: game access sites
+    f32 m_70;  // +0x70, classgrow: game access sites
+    u32 m_74;  // +0x74, classgrow: game access sites
+    u32 m_78;  // +0x78, classgrow: game access sites
+    void *m_7c;  // +0x7c, classgrow: game access sites
+    u8 unk_80[0x34];
+    u32 m_b4;  // +0xb4, classgrow: game access sites
+    u32 m_b8;  // +0xb8, classgrow: game access sites
+    u32 m_bc;  // +0xbc, classgrow: game access sites
+    void *m_c0;  // +0xc0, classgrow: game access sites
+    u8 unk_C4[0x8];
+    u8 m_cc;  // +0xcc, classgrow: game access sites
+    u8 unk_CD[0x3];
 };
 
 // 32-bit build: the object is at least 0x58 bytes (highest member seen).

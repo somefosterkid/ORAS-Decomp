@@ -119,6 +119,14 @@ public:
     u32 m_474;  // typeinfer: +0x474, 2 fn
     u32 m_478;  // +0x478, 1 fn
     u32 m_47c;  // +0x47c, 1 fn
+    u8 unk_480[0x1d8];
+    u32 m_658;  // +0x658, classgrow: game access sites
+    u8 m_65c;  // +0x65c, classgrow: game access sites
+    u8 unk_65D[0xab];
+    u32 m_708;  // +0x708, classgrow: game access sites
+    u8 unk_70C[0x4];
+    u8 m_710;  // +0x710, classgrow: game access sites
+    u8 unk_711[0x3];
 };
 
 // 32-bit layout: at least 0x480 bytes (highest member seen); allocation sites disagree or are absent

@@ -32,7 +32,9 @@ public:
     void *m_10;  // +0x10, classgrow: game access sites
     u8 unk_14[0x8];
     void *m_1c;  // +0x1c, classgrow: game access sites
-    u8 unk_20[0x18];
+    u8 unk_20[0x8];
+    s32 m_28;  // +0x28, classgrow: game access sites
+    u8 unk_2C[0xc];
     u32 m_38;  // +0x38, classgrow: game access sites
     u8 unk_3C[0x10];
 };

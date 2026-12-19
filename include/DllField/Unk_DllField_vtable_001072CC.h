@@ -7,6 +7,7 @@
 
 // module DllField; vtable of 2 slots
 // RTTI: field::FieldAreaEnv
+class Unk_DllField_vtable_0010769C;  // classgrow: pointee of a member
 class Unk_DllField_vtable_001072CC {
 public:
     Unk_DllField_vtable_001072CC(u32 a1);  // ctor DllField:0009F0B8
@@ -67,12 +68,52 @@ public:
     u32 m_ae8;  // +0xae8, classgrow: game access sites
     void *m_aec;  // +0xaec, classgrow: game access sites
     u32 m_af0;  // +0xaf0, classgrow: game access sites
-    void * m_af4;  // +0xaf4, 1 fn
+    Unk_DllField_vtable_0010769C *m_af4;  // classgrow: game access sites: was void *
     void *m_af8;  // +0xaf8, classgrow: game access sites
     void * m_afc;  // +0xafc, 1 fn
     u8 unk_B00[0x68];
     u32 m_b68;  // +0xb68, classgrow: game access sites
     void * m_b6c;  // +0xb6c, 1 fn
+    u32 m_b70;  // +0xb70, classgrow: game access sites
+    u32 m_b74;  // +0xb74, classgrow: game access sites
+    u16 m_b78;  // +0xb78, classgrow: game access sites
+    u16 m_b7a;  // +0xb7a, classgrow: game access sites
+    void *m_b7c;  // +0xb7c, classgrow: game access sites
+    u8 unk_B80[0x40];
+    u32 m_bc0;  // +0xbc0, classgrow: game access sites
+    u8 m_bc4;  // +0xbc4, classgrow: game access sites
+    u8 unk_BC5[0x3];
+    u16 m_bc8;  // +0xbc8, classgrow: game access sites
+    u8 unk_BCA[0x13c];
+    u8 m_d06;  // +0xd06, classgrow: game access sites
+    u8 unk_D07[0x45];
+    u32 m_d4c;  // +0xd4c, classgrow: game access sites
+    u32 m_d50;  // +0xd50, classgrow: game access sites
+    u8 unk_D54[0x100];
+    s8 m_e54;  // +0xe54, classgrow: game access sites
+    u8 m_e55;  // +0xe55, classgrow: game access sites
+    u8 unk_E56[0x172];
+    u8 m_fc8;  // +0xfc8, classgrow: game access sites
+    u8 unk_FC9[0x287];
+    s8 m_1250;  // +0x1250, classgrow: game access sites
+    u8 unk_1251[0x16f];
+    f32 m_13c0;  // +0x13c0, classgrow: game access sites
+    u32 m_13c4;  // +0x13c4, classgrow: game access sites
+    u8 unk_13C8[0x24];
+    u8 m_13ec;  // +0x13ec, classgrow: game access sites
+    u8 unk_13ED[0x7];
+    f32 m_13f4;  // +0x13f4, classgrow: game access sites
+    u32 m_13f8;  // +0x13f8, classgrow: game access sites
+    u32 m_13fc;  // +0x13fc, classgrow: game access sites
+    u32 m_1400;  // +0x1400, classgrow: game access sites
+    f32 m_1404;  // +0x1404, classgrow: game access sites
+    u32 m_1408;  // +0x1408, classgrow: game access sites
+    u32 m_140c;  // +0x140c, classgrow: game access sites
+    u32 m_1410;  // +0x1410, classgrow: game access sites
+    u32 m_1414;  // +0x1414, classgrow: game access sites
+    u8 unk_1418[0x1c];
+    u8 m_1434;  // +0x1434, classgrow: game access sites
+    u8 unk_1435[0x3];
 };
 
 // 32-bit layout: at least 0xb70 bytes (highest member seen); allocation sites disagree or are absent

@@ -11,6 +11,8 @@ struct FsFileHandle {
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, classgrow: game access sites
     void * m_18;
+    u8 m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_1D[0x3];
 };
 
 #endif

@@ -21,7 +21,14 @@ struct Unk_DllKawaigariArrange_Entry {
 
 // the object the arranger owns
 struct Unk_DllKawaigariArrange_Holder {
-    u8 unk_0[0x34];
+    u8 unk_0[0x4];
+    s32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    s32 m_10;  // +0x10, classgrow: game access sites
+    s32 m_14;  // +0x14, classgrow: game access sites
+    s32 m_18;  // +0x18, classgrow: game access sites
+    u8 unk_1C[0x18];
     Unk_DllKawaigariArrange_Entry* m_34;
     Unk_main_vtable_005DD490 m_38;
 };

@@ -67,6 +67,8 @@ public:
     f32 m_110;  // +0x110, 1 fn
     u32 m_114;  // +0x114, 2 fn
     f32 m_118;  // +0x118, 1 fn
+    u8 unk_11C[0x4];
+    f32 m_120;  // +0x120, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0x11c bytes (highest member seen); allocation sites disagree or are absent

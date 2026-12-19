@@ -48,6 +48,9 @@ public:
     void *m_a4;  // +0xa4, classgrow: game access sites
     u8 unk_A8[0x534];
     Unk_DllTrainingAppManager_vtable_000010EC_Poly *m_5dc;  // +0x5dc, 2 fn, slots called 0x4
+    u8 unk_5E0[0x4];
+    u8 m_5e4;  // +0x5e4, classgrow: game access sites
+    u8 unk_5E5[0x3];
 };
 
 // 32-bit layout: at least 0x5e0 bytes (highest member seen); allocation sites disagree or are absent

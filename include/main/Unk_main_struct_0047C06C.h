@@ -7,7 +7,8 @@
 struct Unk_main_struct_0047C06C {
     u8 unk_0[0xA];
     s8 m_a;
-    u8 unk_B[0x21];
+    u8 m_b;  // +0xb, classgrow: game access sites
+    u8 unk_C[0x20];
 };
 
 #endif

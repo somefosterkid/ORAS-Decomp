@@ -26,6 +26,29 @@ struct Unk_main_vtable_005DFE5C {
     u8 unk_3C[0x4];
     u32 m_40;  // +0x40, classgrow: game access sites
     u32 m_44;  // +0x44, classgrow: game access sites
+    u8 unk_48[0x40c];
+    u8 m_454;  // +0x454, classgrow: game access sites
+    u8 m_455;  // +0x455, classgrow: game access sites
+    u8 unk_456[0x2];
+    u32 m_458;  // +0x458, classgrow: game access sites
+    u32 m_45c;  // +0x45c, classgrow: game access sites
+    u8 unk_460[0x40];
+    u32 m_4a0;  // +0x4a0, classgrow: game access sites
+    u32 m_4a4;  // +0x4a4, classgrow: game access sites
+    u32 m_4a8;  // +0x4a8, classgrow: game access sites
+    u32 m_4ac;  // +0x4ac, classgrow: game access sites
+    u32 m_4b0;  // +0x4b0, classgrow: game access sites
+    u32 m_4b4;  // +0x4b4, classgrow: game access sites
+    u32 m_4b8;  // +0x4b8, classgrow: game access sites
+    u32 m_4bc;  // +0x4bc, classgrow: game access sites
+    u32 m_4c0;  // +0x4c0, classgrow: game access sites
+    u32 m_4c4;  // +0x4c4, classgrow: game access sites
+    u32 m_4c8;  // +0x4c8, classgrow: game access sites
+    u32 m_4cc;  // +0x4cc, classgrow: game access sites
+    u32 m_4d0;  // +0x4d0, classgrow: game access sites
+    u32 m_4d4;  // +0x4d4, classgrow: game access sites
+    u32 m_4d8;  // +0x4d8, classgrow: game access sites
+    u32 m_4dc;  // +0x4dc, classgrow: game access sites
 };
 
 #endif

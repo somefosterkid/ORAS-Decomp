@@ -19,7 +19,10 @@ struct Unk_DllLangSelect_Item {
 
 // the object the language select owns
 struct Unk_DllLangSelect_Holder {
-    u8 unk_0[0x18];
+    u8 unk_0[0x4];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u8 unk_C[0xc];
     Unk_DllLangSelect_Item** m_18;
     Unk_main_vtable_005DD490 m_1c;
 };

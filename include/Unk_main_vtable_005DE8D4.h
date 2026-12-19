@@ -17,6 +17,11 @@ struct Unk_main_vtable_005DE8D4_Table {
 // The object held at +0xC: destroyed through its virtual destructor (vtable slot 1 is the deleting one).
 struct Unk_main_vtable_005DE8D4_Child {
     virtual ~Unk_main_vtable_005DE8D4_Child();
+    u32 m_4;  // +0x4, classgrow: game access sites
+    void *m_8;  // +0x8, classgrow: game access sites
+    u8 m_c;  // +0xc, classgrow: game access sites
+    s8 m_d;  // +0xd, classgrow: game access sites
+    u8 unk_E[0x2];
 };
 
 // The class, its fields and names are guesses; only the offsets and slots are the game's (size 0x10).

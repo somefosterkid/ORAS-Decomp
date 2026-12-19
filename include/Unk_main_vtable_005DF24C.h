@@ -6,6 +6,7 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DE89C;  // classgrow: pointee of a member
 struct Unk_main_vtable_005DF24C_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
@@ -67,7 +68,7 @@ public:
     u8 unk_2A6[0x6];
     u32 m_2ac;  // +0x2ac, classgrow: game access sites
     Unk_main_vtable_005DF24C_Poly *m_2b0;  // +0x2b0, 2 fn, slots called 0x4
-    void * m_2b4;  // +0x2b4, 2 fn
+    Unk_main_vtable_005DE89C *m_2b4;  // classgrow: game access sites: was void *
     u32 m_2b8;  // +0x2b8, 1 fn
 };
 

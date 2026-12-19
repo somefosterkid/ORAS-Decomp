@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPSSASSISTPOWER_VTABLE_000046E8_H
 #define INCLUDE_UNK_DLLPSSASSISTPOWER_VTABLE_000046E8_H
 
@@ -17,6 +17,11 @@ public:
     virtual void vf5();  // slot 5
     u8 unk_4[0x10];
     void * m_14;  // +0x14, 4 fn
+    u8 unk_18[0x4];
+    void *m_1c;  // +0x1c, classgrow: game access sites
+    u32 m_20;  // +0x20, classgrow: game access sites
+    void *m_24;  // +0x24, classgrow: game access sites
+    f32 m_28;  // +0x28, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent

@@ -13,7 +13,7 @@ extern "C" void sub_main_002C4524(Unk_main_vtable_005DAE24 *param_1,undefined4 p
   sub_main_00183FA0(param_1->unk_4 + 8,param_2,0xfc);
   sub_main_00183FA0(param_1,param_4,6);
   *(undefined2 *)(param_1->unk_4 + 2) = param_3;
-  param_1->unk_4[4] = 1;
+  param_1->m_8 = 1;
   return;
 }
 

@@ -6,6 +6,7 @@
 // Unk_DllSangoZukan_vtable_00030BD8 (module DllSangoZukan, as-rev2 vtable): generated from the code of its 2 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
+struct Unk_DllSangoZukan_vtable_000310E0_Poly;  // classgrow: pointee of a member
 class Unk_DllSangoZukan_vtable_00030BD8 {
 public:
     Unk_DllSangoZukan_vtable_00030BD8();  // constructor, DllSangoZukan:000234FC
@@ -41,7 +42,7 @@ public:
     u32 m_b4;  // +0xb4, 1 fn
     u32 m_b8;  // +0xb8, 1 fn
     u32 m_bc;  // +0xbc, 1 fn
-    void *m_c0;  // +0xc0, 1 fn
+    Unk_DllSangoZukan_vtable_000310E0_Poly *m_c0;  // classgrow: game access sites: was void *
     u32 m_c4;  // +0xc4, 1 fn
     u8 unk_C8[0x4];
     void *m_cc;  // +0xcc, 1 fn
