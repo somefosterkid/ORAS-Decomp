@@ -16,7 +16,7 @@ struct Unk_DllTownmap_vtable_0000F2E0_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual s32 vf7();
 };
 
 class Unk_DllTownmap_vtable_0000F2E0 {

@@ -203,7 +203,7 @@ struct Unk_DllBattle_Gfx {
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void vf59(u8 a1);
     virtual void vf60();
     virtual void vf61();
     virtual void vf62();

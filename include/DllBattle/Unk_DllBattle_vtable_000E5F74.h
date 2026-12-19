@@ -41,7 +41,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
+    virtual void vf5(u32 a1, u32 a2, u32 a3, s32 a4, s32 a5, s32 a6);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     u8 unk_4[0x18];
     u32 m_1c;  // +0x1c, 2 fn
