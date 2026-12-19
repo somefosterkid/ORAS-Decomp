@@ -35,4 +35,9 @@ struct Mtx44 {
     f32 m[4][4];
 };
 
+// g6t900: a 3x3 float matrix (rows of three; a rotation). Mtx33 (include/Mtx33.h) is the fixed-point one.
+struct Mtx33f {
+    f32 m[3][3];
+};
+
 #endif
