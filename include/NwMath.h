@@ -205,15 +205,18 @@ inline f32 VEC2SquareLen(const nw::lyt::Vec2 *p) { return p->x * p->x + p->y * p
 inline f32 VEC2Len(const nw::lyt::Vec2 *p) { return FSqrt(VEC2SquareLen(p)); }
 inline nw::lyt::Vec2 *VEC2Normalize(nw::lyt::Vec2 *pOut, const nw::lyt::Vec2 *p)
 {
-    f32 inv = 1.0f / VEC2Len(p);
-    pOut->x = p->x * inv;
-    pOut->y = p->y * inv;
+    f32 x = p->x;
+    f32 y = p->y;
+    f32 inv = 1.0f / FSqrt(x * x + y * y);
+    pOut->x = x * inv;
+    pOut->y = y * inv;
     return pOut;
 }
 
 inline f32 VEC3SquareLen(const Vec3 *p) { return p->x * p->x + p->y * p->y + p->z * p->z; }
 inline f32 VEC3Len(const Vec3 *p) { return FSqrt(VEC3SquareLen(p)); }
-// the three components are read once before any store (in place through a pointer the game does not reload them:
+// the components are read once before any store (the matched out-of-line bool normalize sub_main_0031F22C has
+// the same shape) (in place through a pointer the game does not reload them:
 // 0x004B5324 vldr x; vldmia {y, z}; ...; vstmia r0!, {x}; vstmia r0, {y, z})
 inline Vec3 *VEC3Normalize(Vec3 *pOut, const Vec3 *p)
 {
@@ -229,15 +232,18 @@ inline Vec3 *VEC3Normalize(Vec3 *pOut, const Vec3 *p)
 // squared length 0 -> pOut = alt (no root, no divide)
 inline Vec3 *VEC3SafeNormalize(Vec3 *pOut, const Vec3 *p, const Vec3 &alt)
 {
-    f32 mag = VEC3SquareLen(p);
+    f32 x = p->x;
+    f32 y = p->y;
+    f32 z = p->z;
+    f32 mag = x * x + y * y + z * z;
     if (mag == 0.0f) {
         *pOut = alt;
         return pOut;
     }
     f32 inv = 1.0f / FSqrt(mag);
-    pOut->x = p->x * inv;
-    pOut->y = p->y * inv;
-    pOut->z = p->z * inv;
+    pOut->x = x * inv;
+    pOut->y = y * inv;
+    pOut->z = z * inv;
     return pOut;
 }
 inline f32 VEC3SquareDist(const Vec3 *a, const Vec3 *b)
@@ -249,7 +255,7 @@ inline f32 VEC3SquareDist(const Vec3 *a, const Vec3 *b)
 }
 inline f32 VEC3Dist(const Vec3 *a, const Vec3 *b) { return FSqrt(VEC3SquareDist(a, b)); }
 
-// four-term normalize (quaternion / plane)
+// four-term normalize (quaternion / plane); field reads, not locals: 0x003AAA3C 72 aligned vs 75 locals-first
 inline f32 VEC4SquareLen(const Vec4 *p) { return p->x * p->x + p->y * p->y + p->z * p->z + p->w * p->w; }
 inline Vec4 *VEC4Normalize(Vec4 *pOut, const Vec4 *p)
 {
