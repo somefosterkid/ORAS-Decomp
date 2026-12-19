@@ -2,6 +2,7 @@
 #define DLLSEQUENCE_UNK_DLLSEQUENCE_VTABLE_00018CCC_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 // The class and its names are guesses: only the offsets are the game's.
 struct Unk_DllSequence_Entry {
@@ -19,9 +20,9 @@ struct Unk_DllSequence_Pair {
     u32 m_4;
 };
 
-struct Unk_DllSequence_vtable_00018CCC {
+struct Unk_DllSequence_vtable_00018CCC : public Unk_iface_xy_system_sequence_ICommand {
     void f_DllSequence_0000EBFC();   // slot 8
-    u8 unk_0[0x10];
+    u8 unk_4[0xc];
     Unk_DllSequence_Table* m_table10;
     u8 unk_14[4];
     u32 m_index18;

@@ -15,8 +15,8 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound of the slot family)
+    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound of the slot family)
     u8 unk_4[0x5];
     u8 m_9;  // +0x9, 2 fn
 };

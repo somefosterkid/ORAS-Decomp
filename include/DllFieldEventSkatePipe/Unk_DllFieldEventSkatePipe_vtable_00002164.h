@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELDEVENTSKATEPIPE_VTABLE_00002164_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_EventForceMovingFloor.h"
 
 
 // module DllFieldEventSkatePipe; vtable of 9 slots
 // RTTI: field::EventWaterFlow
 //   base ...::EventForceMovingFloor at +0x0
-class Unk_DllFieldEventSkatePipe_vtable_00002164 {
+class Unk_DllFieldEventSkatePipe_vtable_00002164 : public Unk_iface_field_EventForceMovingFloor {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

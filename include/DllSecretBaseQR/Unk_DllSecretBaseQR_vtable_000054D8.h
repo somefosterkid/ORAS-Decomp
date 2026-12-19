@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "iface/Unk_iface_app_ui_UIInputListener.h"
+#include "iface/Unk_iface_app_ui_UITouchBarListener.h"
 
 class Unk_0033CA44;
 
@@ -22,7 +24,7 @@ struct Unk_DllSecretBaseQR_vtable_000054D8_Poly {
 
 // module DllSecretBaseQR; vtable of 16 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_DllSecretBaseQR_vtable_000054D8 : public Unk_main_vtable_005D4794 {
+class Unk_DllSecretBaseQR_vtable_000054D8 : public Unk_main_vtable_005D4794, public Unk_iface_app_ui_UIInputListener, public Unk_iface_app_ui_UITouchBarListener {
 public:
     Unk_DllSecretBaseQR_vtable_000054D8();  // ctor DllSecretBaseQR:000032B4
     virtual ~Unk_DllSecretBaseQR_vtable_000054D8();  // slots 0,1
@@ -40,8 +42,6 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 2 fn
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // typeinfer: +0x30, 2 fn

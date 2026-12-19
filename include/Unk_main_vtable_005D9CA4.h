@@ -15,8 +15,8 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound of the slot family)
+    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound of the slot family)
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC518_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_io_FileStream.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DC518_Poly {
@@ -28,7 +29,7 @@ struct Unk_main_vtable_005DC518_Poly {
 // module code.bin; vtable of 22 slots
 // RTTI: ...::CachedFileStream
 //   base nw::io::FileStream at +0x0
-class Unk_main_vtable_005DC518 {
+class Unk_main_vtable_005DC518 : public Unk_iface_nw_io_FileStream {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -46,7 +47,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
+    virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound of the slot family)
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
