@@ -1,2 +1,2 @@
-DllRandomTrade 00001E54
-DllRandomTrade 00004194
+DllRandomTrade 00001E54  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllRandomTrade 00004194  # scope g6t893 as:prev,push or:prev,push

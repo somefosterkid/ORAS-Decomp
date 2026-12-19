@@ -1,2 +1,2 @@
-DllDendouDemo 000025E4
-DllDendouDemo 00002F88
+DllDendouDemo 000025E4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllDendouDemo 00002F88  # scope g6t893 as:btail,prev,push or:btail,prev,push

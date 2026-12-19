@@ -1,1 +1,1 @@
-DllFieldEventEntranceIn 00000EDC
+DllFieldEventEntranceIn 00000EDC  # scope g6t893 as:btail,prev or:btail,prev

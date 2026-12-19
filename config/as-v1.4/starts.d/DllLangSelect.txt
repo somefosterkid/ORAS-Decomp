@@ -1,1 +1,1 @@
-DllLangSelect 00000E68
+DllLangSelect 00000E68  # scope g6t893 as:btail,prev,push or:btail,prev,push

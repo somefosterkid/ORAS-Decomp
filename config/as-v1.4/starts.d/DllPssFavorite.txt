@@ -1,2 +1,2 @@
-DllPssFavorite 00001820
-DllPssFavorite 00001A3C
+DllPssFavorite 00001820  # scope g6t893 as:prev,push or:prev,push
+DllPssFavorite 00001A3C  # scope g6t893 as:btail,prev,push or:btail,prev,push

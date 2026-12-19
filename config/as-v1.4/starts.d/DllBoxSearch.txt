@@ -1,6 +1,6 @@
-DllBoxSearch 0000073C
-DllBoxSearch 000010EC
-DllBoxSearch 000012A4
-DllBoxSearch 00002594
-DllBoxSearch 00004700
-DllBoxSearch 00004790
+DllBoxSearch 0000073C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBoxSearch 000010EC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBoxSearch 000012A4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBoxSearch 00002594  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBoxSearch 00004700  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBoxSearch 00004790  # scope g6t893 as:btail,call,prev or:btail,call,prev

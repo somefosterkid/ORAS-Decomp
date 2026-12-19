@@ -1,2 +1,2 @@
-DllGameSync 000031D0
+DllGameSync 000031D0  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 DllGameSync 000034E8
