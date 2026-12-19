@@ -20,8 +20,3 @@ u32 Unk_DllCommendation_vtable_000021D4::vf5()
     return 0;
 }
 
-//! DllCommendation:0x000008A0 _ZN35Unk_DllCommendation_vtable_000021D4D2Ev
-Unk_DllCommendation_vtable_000021D4::~Unk_DllCommendation_vtable_000021D4()
-{
-    m_heap.sub_00361208();
-}

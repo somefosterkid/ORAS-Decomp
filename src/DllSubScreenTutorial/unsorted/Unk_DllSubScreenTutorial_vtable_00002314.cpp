@@ -1,3 +1,4 @@
+//@flags: fpreg
 #include "types.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
@@ -22,6 +23,7 @@ struct Unk_DllSubScreenTutorial_vtable_00002314 {
 };
 
 //! DllSubScreenTutorial:0x0000131C Unk_DllSubScreenTutorial_vtable_00002314D2Ev
+//! DllSubScreenTutorial:0x000012E4 _ZN40Unk_DllSubScreenTutorial_vtable_00002314D0Ev
 Unk_DllSubScreenTutorial_vtable_00002314::~Unk_DllSubScreenTutorial_vtable_00002314() {
     if (m_allocation) {
         f_DllSubScreenTutorial_00000200(m_allocation);

@@ -1,4 +1,6 @@
+//@flags: fpreg
 //! DllDendouPC:0x000031F4 _ZN31Unk_DllDendouPC_vtable_0000433CD1Ev
+//! DllDendouPC:0x000031B8 _ZN31Unk_DllDendouPC_vtable_0000433CD0Ev
 #include "types.h"
 #include "DllDendouPC/Unk_DllDendouPC_vtable_0000433C.h"
 // ctorgen (g6t135): the vptr store is the compiler's, from the class declaration
