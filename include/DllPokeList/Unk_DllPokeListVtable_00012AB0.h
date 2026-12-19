@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "DllPokeList/PokeListWork.h"
+
+struct PokeListPageState;
 #include "DllPokeList/Unk_DllPokeListVtable_00012A00.h"
 
 
@@ -21,7 +23,7 @@ public:
     virtual void vf7();  // slot 7 (overrides the base)
     virtual void vf8();  // slot 8 (overrides the base)
     u8 unk_10[0xc];
-    void * m_1c;  // +0x1c, 3 fn
+    PokeListPageState* m_1c;  // +0x1c: the page list state (DllPokeList/PokeListCursor.h)
     u8 unk_20[0x4];
     PokeListWork* m_24;  // +0x24
     u8 m_28;  // +0x28, 1 fn

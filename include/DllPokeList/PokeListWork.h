@@ -12,7 +12,9 @@ struct PokeListFlags {
 struct PokeListWork {
     u8 unk_0[0x3c];
     PokeListFlags* m_3c;
-    u8 unk_40[0x18];
+    u8 unk_40[0x14];
+    u8 m_54;  // set to 1 by the OperatorBase::vf8 of the 12A84/12AB0/12ADC operators
+    u8 unk_55[0x3];
     void* m_58;
 };
 
