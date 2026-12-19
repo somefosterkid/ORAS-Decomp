@@ -726,15 +726,6 @@ void f_DllField_00021060()
     f_DllField_00000588();
 }
 
-//! DllField:0x00021AE4 f_DllField_00021AE4
-u32 f_DllField_00021AE4(Unk_f_DllField_00021AE4_Arg0 *a0)
-{
-    if (a0->m_34 == 0) {
-        return a0->m_34;
-    }
-    return f_DllField_00001428(a0->m_34);
-}
-
 //! DllField:0x00026914 f_DllField_00026914
 void f_DllField_00026914()
 {
