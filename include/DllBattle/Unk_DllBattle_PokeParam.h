@@ -7,9 +7,16 @@
 #include "types.h"
 
 struct Unk_DllBattle_PokeCore;   // g6w427: the pokemon data object; passed to the 0x9E0/0x9E8/0x828/0x1680/0x1688 imports
+// g6t1002: the substitute record at PokeParam +0x200.
+struct Unk_DllBattle_PokeSubst {
+    u8 unk_0[8];
+    u16 m_8;            // +0x8: remaining hp; 0 = no substitute
+};
+
 struct Unk_DllBattle_PokeParam {
     Unk_DllBattle_PokeCore *m_0;   // +0x0 (g6w427, cluster 20 status-panel setup)
-    u8 unk_4[0xE];
+    u8 unk_4[0xC];
+    u16 m_10;       // +0x10 (g6t1002): cleared when a hit faints it (0x0001F384)
     u16 m_12;       // +0x12 (g6w427): != 0 selects the 0x10 pane state
     u8 unk_14[0x5];
     // g6w427: one-instruction getter; armlink inlined every bl to it (the game's 'mov r0, rX; ldr r0, [r0]')
@@ -22,6 +29,8 @@ struct Unk_DllBattle_PokeParam {
     u8 m_155;           // +0x155 (g6t963)
     u8 unk_156[0x14];
     u8 m_16a;           // +0x16a (g6t963): bit 1 tested by 0x00006F18
+    u8 unk_16b[0x200 - 0x16b];
+    Unk_DllBattle_PokeSubst m_200;   // +0x200 (g6t1002): substitute state, m_8 its hp (0x0001F384)
 };
 
 #endif

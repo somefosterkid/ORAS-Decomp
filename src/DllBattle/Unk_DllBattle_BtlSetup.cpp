@@ -1,7 +1,7 @@
 #include "DllBattle/Unk_DllBattle_BtlSetup.h"
 #include "proto/sub_0014EA9C.h"
 
-u32 f_DllBattle_0006FCCC(u8 *p);
+u32 f_DllBattle_0006FCCC(u32 *p);
 void f_DllBattle_0006D88C(Unk_DllBattle_BtlSetup *s, u32 v);
 
 //! DllBattle:0x0004F4C0 f_DllBattle_0004F4C0
@@ -55,7 +55,7 @@ bool Unk_DllBattle_BtlSetup::f_DllBattle_00050988(u32 i) const {
 
 //! DllBattle:0x00050884 f_DllBattle_00050884
 void Unk_DllBattle_BtlSetup::f_DllBattle_00050884() {
-    f_DllBattle_0006D88C(this, f_DllBattle_0006FCCC(m_437c));
+    f_DllBattle_0006D88C(this, f_DllBattle_0006FCCC(&m_437c));
 }
 
 //! DllBattle:0x0004EF10 f_DllBattle_0004EF10
