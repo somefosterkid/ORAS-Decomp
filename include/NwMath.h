@@ -213,12 +213,17 @@ inline nw::lyt::Vec2 *VEC2Normalize(nw::lyt::Vec2 *pOut, const nw::lyt::Vec2 *p)
 
 inline f32 VEC3SquareLen(const Vec3 *p) { return p->x * p->x + p->y * p->y + p->z * p->z; }
 inline f32 VEC3Len(const Vec3 *p) { return FSqrt(VEC3SquareLen(p)); }
+// the three components are read once before any store (in place through a pointer the game does not reload them:
+// 0x004B5324 vldr x; vldmia {y, z}; ...; vstmia r0!, {x}; vstmia r0, {y, z})
 inline Vec3 *VEC3Normalize(Vec3 *pOut, const Vec3 *p)
 {
-    f32 inv = 1.0f / VEC3Len(p);
-    pOut->x = p->x * inv;
-    pOut->y = p->y * inv;
-    pOut->z = p->z * inv;
+    f32 x = p->x;
+    f32 y = p->y;
+    f32 z = p->z;
+    f32 inv = 1.0f / FSqrt(x * x + y * y + z * z);
+    pOut->x = x * inv;
+    pOut->y = y * inv;
+    pOut->z = z * inv;
     return pOut;
 }
 // squared length 0 -> pOut = alt (no root, no divide)
