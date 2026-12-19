@@ -1,6 +1,8 @@
 #include "Unk_NodeRing.h"
 
-inline void* operator new(unsigned int, void* p) { return p; }
+#include <stddef.h>
+
+inline void* operator new(size_t, void* p) { return p; }
 
 // Allocate a node and link it in before the owner; *out receives it (0 when out of memory).
 //! 0x0053FF40 f_NodeRing_Insert_0053FF40
