@@ -16,7 +16,7 @@ extern "C" void sub_main_001D7A4C(uint *param_1)
   sub_main_001E2C0C(*param_1);
   if (param_1[1] != 0) {
     for (uVar1 = 0; uVar1 < param_1[2]; uVar1 = uVar1 + 1) {
-        sub_main_001E2C0C(*(uint *)(param_1[1] + uVar1 * 4));
+        sub_main_001E2C0C(*(uint *)(((u8 **)param_1)[1] + uVar1 * 4));
     }
     sub_main_001E2C0C(param_1[1]);
     return;
