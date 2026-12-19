@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_THIS_00033430_H
 
 #include "types.h"
+#include "Vec3.h"
 
 // g6t1010: one 4-byte cell of the 41-cell route the 0x31758/0x32334/0x33494 builders fill (m_2: the direction code
 // derived from the previous cell's code)
@@ -14,14 +15,15 @@ struct Unk_DllField_Cell_00033430 {
 
 // g6t1010: the 0x28-byte camera record the route steps (0x31958/0x32534/0x33694) fill (sub_DllField_00001C18 /
 // sub_DllField_00001858) and hand on by a 0x26-byte copy (sub_DllField_00000E68)
+// g6t1013: 0x32824 copies it member by member (byte, two 3-word blocks, two words, two bytes): two Vec3s
 struct Unk_DllField_CamRec_00033430 {
-    u8 m_0;
-    u8 pad_1[0x1b];
+    u8 m_0;     // (+0x1-0x3 alignment padding, not members: the game's copy skips them)
+    Vec3Copy m_4;
+    Vec3Copy m_10;
     f32 m_1c;
-    u8 pad_20[0x4];
+    f32 m_20;
     u8 m_24;
     u8 m_25;
-    u8 pad_26[0x2];
 };
 
 // the move request the route step hands to sub_DllField_00001C20
@@ -50,9 +52,20 @@ struct Unk_DllField_RouteSrc_00033430 {
     u8 unk_0[0x28];
     u32 m_28;
 };
+// g6t1013: +0x48 -> +0x100 -> s8 at +0xe54 (0x32824: -1 = none, else sub_DllField_0008747C decides)
+struct Unk_DllField_RouteGame_00033430 {
+    u8 unk_0[0xe54];
+    s8 m_e54;
+};
+struct Unk_DllField_RouteSys_00033430 {
+    u8 unk_0[0x100];
+    Unk_DllField_RouteGame_00033430 *m_100;
+};
 struct Unk_DllField_RouteArg_00033430 {
     u8 unk_0[0x1c];
     Unk_DllField_RouteSrc_00033430 *m_1c;
+    u8 unk_20[0x28];
+    Unk_DllField_RouteSys_00033430 *m_48;
 };
 
 // the object at +0x1c: +0xc is the handle the filled route is handed to (sub_DllField_000019E0)
