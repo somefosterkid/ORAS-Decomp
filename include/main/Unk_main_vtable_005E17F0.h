@@ -82,7 +82,7 @@ public:
     Unk_main_005E17F0_Info* GetInfo();
     void sub_0049411C(u32 arg);   // slot 21
     void sub_00493B74();
-    void sub_00493F1C(u32 a, u32 b, s32 value, s32 id);
+    void sub_00493F1C(s16 record, s16 slot, s32 value, s32 id);
     s16 sub_00492F14(s32 id);   // slot 34
     void sub_0049356C();   // slot 9
     void sub_004934F4();

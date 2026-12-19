@@ -38,6 +38,13 @@ struct Unk_main_005E17F0_Buffer {
     };
 };
 
+// g6t978: one 0x16C-byte record of the device; 0x00493F1C / 0x004979B8 read its id list
+struct Unk_main_005E1940_DeviceRecord {
+    u8 unk_0[0x80];
+    u32 m_ids80[8];
+    u8 unk_A0[0xCC];
+};
+
 // the device a screen object talks through (virtual calls only)
 class Unk_main_005E1940_Device {
 public:
@@ -52,6 +59,7 @@ public:
     u8 unk_4[8];
     u32 m_valueC;
     u32 m_value10;
+    Unk_main_005E1940_DeviceRecord m_records14[1];  // g6t978: indexed by a record number (count unknown)
 };
 
 struct Unk_main_005E1940_Entry {
@@ -99,7 +107,7 @@ public:
     s32 sub_004964EC(s32 id, s32 nth);   // slot 35
     Unk_main_005E1940_Device* GetDevice();
     void sub_00497610();
-    void sub_004979B8(u32 a, u32 b, s32 value, s32 id);
+    void sub_004979B8(s16 record, s16 slot, s32 value, s32 id);
 
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
@@ -152,6 +160,15 @@ void sub_00499328(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** 
 #include "proto/sub_0038B600.h"
 #include "proto/sub_0038B928.h"
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
+// g6t978: called per point by 0x00493F1C / 0x004979B8 with a slot's object, the point and its id
+void sub_0039924C(void* object, s32 x, s32 y, u32 id);
+// g6t978: point queries (8 points at most: count, then x/y pairs)
+void sub_004997D0(Unk_main_005E17F0_Info* info, s32 value, s32 id, s16* count,
+                  s16* x0, s16* y0, s16* x1, s16* y1, s16* x2, s16* y2, s16* x3, s16* y3,
+                  s16* x4, s16* y4, s16* x5, s16* y5, s16* x6, s16* y6, s16* x7, s16* y7);
+void sub_00498870(Unk_main_005E17F0_Info* info, s32 value, s32 id, s16* count,
+                  s16* x0, s16* y0, s16* x1, s16* y1, s16* x2, s16* y2, s16* x3, s16* y3,
+                  s16* x4, s16* y4, s16* x5, s16* y5, s16* x6, s16* y6, s16* x7, s16* y7);
 void sub_00300CDC(void* dst, const void* src, u32 n);   // memcpy
 extern "C" Unk_main_005E1940_Manager* data_0062F818;
 
