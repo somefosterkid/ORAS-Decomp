@@ -18,6 +18,12 @@ struct Unk_DllPokeList_Pair {
     f32 m_0;
     f32 m_4;
 };
+// g6t1004: a two-word entry of the const table at 0x00011000 (0xD7C0 copies entry 46 or 53 into its +0x11c pair)
+struct Unk_DllPokeList_WordPair {
+    u32 m_0;
+    u32 m_4;
+};
+extern const Unk_DllPokeList_WordPair data_DllPokeList_00011000[];
 // the menu object the state steps run on: +0x38 the pair, +0x40 the step counter
 struct Unk_DllPokeList_StepMenu {
     u8 pad_00[0x38];
