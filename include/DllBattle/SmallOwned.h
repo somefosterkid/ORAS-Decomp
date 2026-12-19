@@ -132,7 +132,10 @@ struct Unk_DllBattle_vtable_000E5474 {
     u8 unk_170[8];
     f32 m_178;
     u8 m_17c;
-    u8 unk_17d[0x15];
+    u8 unk_17d[0xb];
+    f32 m_188;  // +0x188 (sub_DllBattle_0002D8CC)
+    f32 m_18c;  // +0x18c
+    u8 unk_190[2];
     u8 m_192;
     u8 unk_193;
     u8 m_194;
