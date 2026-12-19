@@ -1,4 +1,4 @@
-DllTrialDownload 00004780
-DllTrialDownload 00005744
-DllTrialDownload 00005F34
-DllTrialDownload 00006264
+DllTrialDownload 00004780  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllTrialDownload 00005744  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllTrialDownload 00005F34  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllTrialDownload 00006264  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push

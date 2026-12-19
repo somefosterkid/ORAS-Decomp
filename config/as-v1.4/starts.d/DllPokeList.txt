@@ -1,4 +1,4 @@
 DllPokeList 000035F4
-DllPokeList 000061DC
-DllPokeList 0000EC90
-DllPokeList 00010124
+DllPokeList 000061DC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllPokeList 0000EC90  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllPokeList 00010124  # scope g6t893 as:btail,prev,push or:btail,prev,push

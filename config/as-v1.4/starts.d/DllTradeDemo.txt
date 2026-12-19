@@ -1,1 +1,1 @@
-DllTradeDemo 0000119C
+DllTradeDemo 0000119C  # scope g6t893 as:btail,prev,push or:btail,prev,push

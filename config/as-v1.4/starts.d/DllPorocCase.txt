@@ -1,13 +1,13 @@
-DllPorocCase 00002AE8
+DllPorocCase 00002AE8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPorocCase 000035B0
-DllPorocCase 000037B0
-DllPorocCase 00003BD8
-DllPorocCase 00003E80
+DllPorocCase 000037B0  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllPorocCase 00003BD8  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllPorocCase 00003E80  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPorocCase 00004940
-DllPorocCase 00007AEC
-DllPorocCase 0000A704
-DllPorocCase 0000B9AC
-DllPorocCase 0000BAB8
-DllPorocCase 0000BB14
+DllPorocCase 00007AEC  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllPorocCase 0000A704  # scope g6t893 as:prev,push or:prev,push
+DllPorocCase 0000B9AC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllPorocCase 0000BAB8  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllPorocCase 0000BB14  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPorocCase 0000CB04
-DllPorocCase 0000D134
+DllPorocCase 0000D134  # scope g6t893 as:btail,prev,push or:btail,prev,push

@@ -1,3 +1,3 @@
-DllLiveCup 000031A0
-DllLiveCup 00005918
-DllLiveCup 000094E0
+DllLiveCup 000031A0  # scope g6t893 as:prev,push or:prev,push
+DllLiveCup 00005918  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllLiveCup 000094E0  # scope g6t893 as:btail,prev,push or:btail,prev,push

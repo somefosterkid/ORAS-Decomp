@@ -1,2 +1,2 @@
-DllUSPassage 000002EC
+DllUSPassage 000002EC  # scope g6t893 as:btail,prev or:btail,prev
 DllUSPassage 0000153C
