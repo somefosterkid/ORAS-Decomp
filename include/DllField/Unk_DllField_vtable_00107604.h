@@ -33,7 +33,11 @@ struct Unk_DllField_Base {
     virtual Unk_DllField_Base* vf21() = 0;
     u8 m_unk04[0x90];
     Unk_DllField_Base* m_94;
-    u8 m_unk98[0x18];   // the rest of the base: gfl::grp::g3d::StereoCamera ends at +0xb0 (Unk_main_vtable_005DDA9C.h: m_98..m_ac)
+    u8 m_unk98[0xc];
+    u32 m_a4;
+    u32 m_a8;
+    u8 m_unkac[0x4];
+    //    // the rest of the base: gfl::grp::g3d::StereoCamera ends at +0xb0 (Unk_main_vtable_005DDA9C.h: m_98..m_ac)
 };
 
 // g6t878: the game's RTTI names this class field::FieldStereoCamera : gfl::grp::g3d::StereoCamera (Unk_main_vtable_005DDA9C,
@@ -62,7 +66,7 @@ struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     f32 m_d0;    // 2
     f32 m_d4;    // 2
     f32 m_d8;    // 2
-    u8 m_unkdc[0x4];
+    f32 m_dc;
     f32 m_e0;    // 9
     u32 m_e4;    // 2
     u8 m_e8;     // 2
@@ -70,15 +74,23 @@ struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     void* m_f0;  // 5: dereferenced by the game
     u32 m_f4;    // 2
     f32 m_f8;    // 2
-    u8 m_unkfc[0x8];
+    f32 m_fc;
+    f32 m_100;
     f32 m_104;   // 2
-    u8 m_unk108[0x14];
+    f32 m_108;
+    f32 m_10c;
+    f32 m_110;
+    f32 m_114;
+    f32 m_118;
     f32 m_11c;   // 2
     f32 m_120;   // 2
     f32 m_124;   // 2
     f32 m_128;   // 2
     f32 m_12c;   // 2
-    u8 m_unk130[0x10];
+    u32 m_130;
+    u32 m_134;
+    u32 m_138;
+    f32 m_13c;
     u8 m_140;    // 3
 };
 
