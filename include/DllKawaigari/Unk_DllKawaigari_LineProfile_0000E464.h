@@ -27,7 +27,8 @@ struct Unk_DllKawaigari_SumProfile {
     s32 m_start;
     s32 m_9C4C;
 };
-extern "C" void sub_DllKawaigari_000001C8(void);
+// 0x000001C8 never returns (an assert stop: 0x0000D860 calls it without saving lr)
+extern "C" __declspec(noreturn) void sub_DllKawaigari_000001C8(void);
 extern "C" s32 sub_DllKawaigari_0000E464(const Unk_DllKawaigari_GreyImage *img, s32 x0, s32 y0, s16 dx, s16 dy, s16 before,
                                          s32 after, Unk_DllKawaigari_DiffProfile *diff, Unk_DllKawaigari_SumProfile *sum);
 #endif
