@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLUSPASSAGE_VTABLE_000034A0_H
 
 #include "types.h"
-#include "DllUSPassage/Unk_DllUSPassage_vtable_00003488.h"
 #include "DllSparring/Unk_DllSparring_vtable_00019638.h"
 #include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
@@ -113,7 +112,13 @@ public:
     u8 unk_34[0x3c];
     f32 m_70;  // +0x70, 1 fn
     f32 m_74;  // +0x74, 1 fn
-    Unk_DllUSPassage_vtable_00003488 m_78;  // +0x78, member object (membobj g6t1015)
+    u32 m_78;  // +0x78, 1 fn
+    u32 m_7c;  // +0x7c, 1 fn
+    u32 m_80;  // +0x80, 1 fn
+    u32 m_84;  // +0x84, 1 fn
+    u32 m_88;  // +0x88, 1 fn
+    u32 m_8c;  // +0x8c, 1 fn
+    u32 m_90;  // +0x90, 1 fn
     u32 m_94;  // +0x94, 1 fn
     u32 m_98;  // +0x98, 1 fn
     u32 m_9c;  // +0x9c, 1 fn
