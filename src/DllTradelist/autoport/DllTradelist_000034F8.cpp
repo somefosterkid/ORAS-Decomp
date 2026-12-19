@@ -15,7 +15,7 @@ extern "C" undefined4 sub_DllTradelist_000034F8(u8 *param_1)
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = sub_DllTradelist_00000478(*(undefined4 *)(*(int *)(param_1 + 0x2730) + 0xb60));
+  iVar1 = sub_DllTradelist_00000478(*(undefined4 *)(*(u8 **)(param_1 + 0x2730) + 0xb60));
   if (iVar1 == 0) {
     sub_DllTradelist_0000605C(*(int *)(param_1 + 0x2730),1);
     uVar2 = 4;

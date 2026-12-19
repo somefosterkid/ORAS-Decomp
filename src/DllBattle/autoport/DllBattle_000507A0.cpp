@@ -26,6 +26,6 @@ extern "C" undefined1 sub_DllBattle_0004FD94(int param_1)
     return 0;
   }
   sub_DllBattle_000715CC();
-  return *(undefined1 *)(*(int *)(param_1 + 0x1c) + 1);
+  return *(undefined1 *)(*(u8 **)(param_1 + 0x1c) + 1);
 }
 

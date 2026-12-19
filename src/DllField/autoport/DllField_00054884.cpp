@@ -23,7 +23,7 @@ extern "C" undefined4 sub_DllField_0005492C(void)
   f_DllField_00000860(auStack_10);
   sub_DllField_00000808(auStack_10);
   uVar2 = sub_DllField_00000818(auStack_10);
-  *(undefined8 *)(*(int *)(iVar1 + 0x1c) + 0x20) = uVar2;
+  *(undefined8 *)(*(u8 **)(iVar1 + 0x1c) + 0x20) = uVar2;
   _ZN25Unk_DllField_AA50Member08D1Ev(auStack_10);
   return 0;
 }

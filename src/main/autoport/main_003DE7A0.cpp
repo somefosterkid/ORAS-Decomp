@@ -23,16 +23,16 @@ extern "C" void sub_main_003DEAA4(u8 *param_1,undefined1 *param_2)
     }
     *(undefined4 **)(param_1 + 0x2c) = puVar1;
     *(undefined1 *)puVar1 = *param_2;
-    *(undefined1 *)(*(int *)(param_1 + 0x2c) + 1) = param_2[1];
-    *(undefined1 *)(*(int *)(param_1 + 0x2c) + 2) = param_2[2];
-    *(undefined1 *)(*(int *)(param_1 + 0x2c) + 3) = param_2[3];
-    *(undefined1 *)(*(int *)(param_1 + 0x2c) + 4) = param_2[4];
-    *(undefined1 *)(*(int *)(param_1 + 0x2c) + 5) = param_2[5];
-    *(undefined1 *)(*(int *)(param_1 + 0x2c) + 0xc) = param_2[0xc];
-    *(undefined1 *)(*(int *)(param_1 + 0x2c) + 6) = param_2[6];
-    *(undefined1 *)(*(int *)(param_1 + 0x2c) + 7) = param_2[7];
-    *(undefined2 *)(*(int *)(param_1 + 0x2c) + 8) = *(undefined2 *)(param_2 + 8);
-    *(undefined2 *)(*(int *)(param_1 + 0x2c) + 10) = *(undefined2 *)(param_2 + 10);
+    *(undefined1 *)(*(u8 **)(param_1 + 0x2c) + 1) = param_2[1];
+    *(undefined1 *)(*(u8 **)(param_1 + 0x2c) + 2) = param_2[2];
+    *(undefined1 *)(*(u8 **)(param_1 + 0x2c) + 3) = param_2[3];
+    *(undefined1 *)(*(u8 **)(param_1 + 0x2c) + 4) = param_2[4];
+    *(undefined1 *)(*(u8 **)(param_1 + 0x2c) + 5) = param_2[5];
+    *(undefined1 *)(*(u8 **)(param_1 + 0x2c) + 0xc) = param_2[0xc];
+    *(undefined1 *)(*(u8 **)(param_1 + 0x2c) + 6) = param_2[6];
+    *(undefined1 *)(*(u8 **)(param_1 + 0x2c) + 7) = param_2[7];
+    *(undefined2 *)(*(u8 **)(param_1 + 0x2c) + 8) = *(undefined2 *)(param_2 + 8);
+    *(undefined2 *)(*(u8 **)(param_1 + 0x2c) + 10) = *(undefined2 *)(param_2 + 10);
   }
   return;
 }

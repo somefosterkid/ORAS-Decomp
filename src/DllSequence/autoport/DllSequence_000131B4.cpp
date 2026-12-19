@@ -12,11 +12,11 @@ extern "C" void sub_DllSequence_000131B4(u8 *param_1)
 
 {
   if (*(int *)(param_1 + 0x1c) != *(int *)(param_1 + 0x20)) {
-    if (*(int *)(*(int *)(param_1 + 0xc) + 0x170) != 0) {
+    if (*(int *)(*(u8 **)(param_1 + 0xc) + 0x170) != 0) {
       sub_DllSequence_00000A48();
     }
-    *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x170) = 0;
-    *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x174) = 0;
+    *(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x170) = 0;
+    *(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x174) = 0;
   }
   return;
 }

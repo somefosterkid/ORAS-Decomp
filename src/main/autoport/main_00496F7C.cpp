@@ -15,7 +15,7 @@ extern "C" void sub_main_00496F7C(int *param_1)
   short sVar1;
   
   if ((int *)param_1[0x1b] != (int *)0x0) {
-    (**(code **)(*(int *)param_1[0x1b] + 4))((int *)param_1[0x1b]);
+    (**(code **)(*(u8 **)param_1[0x1b] + 4))((int *)param_1[0x1b]);
     param_1[0x1b] = 0;
   }
   int * param_1_t13 = param_1;
@@ -23,7 +23,7 @@ extern "C" void sub_main_00496F7C(int *param_1)
   sVar1 = 0;
   do {
     if ((int *)param_1[sVar1 * 0x2b + 0x1e] != (int *)0x0) {
-      (**(code **)(*(int *)param_1[sVar1 * 0x2b + 0x1e] + 4))((int *)param_1[sVar1 * 0x2b + 0x1e]);
+      (**(code **)(*(u8 **)param_1[sVar1 * 0x2b + 0x1e] + 4))((int *)param_1[sVar1 * 0x2b + 0x1e]);
       param_1[sVar1 * 0x2b + 0x1e] = 0;
     }
     sVar1 = sVar1 + 1;

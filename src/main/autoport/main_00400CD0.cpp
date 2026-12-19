@@ -19,7 +19,7 @@ extern "C" undefined4 sub_main_0040103C(int param_1,int param_2)
   do {
     if (*(int *)(param_1 + uVar1 * 4 + 0x40) != 0) {
       if (iVar2 == param_2) {
-        return *(undefined4 *)(*(int *)(param_1 + uVar1 * 4 + 0x40) + 0x9c);
+        return *(undefined4 *)(*(u8 **)(param_1 + uVar1 * 4 + 0x40) + 0x9c);
       }
       iVar2 = iVar2 + 1;
     }

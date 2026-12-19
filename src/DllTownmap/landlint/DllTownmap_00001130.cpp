@@ -38,16 +38,16 @@ extern "C" undefined4 sub_DllTownmap_00001130(int param_1)
       return 2;
     }
     if (*(int **)(iVar2 + 0xa4) != (int *)0x0) {
-      (**(code **)(**(int **)(iVar2 + 0xa4) + 4))(*(int **)(iVar2 + 0xa4));
+      (**(code **)(*(u8 **)*(int **)(iVar2 + 0xa4) + 4))(*(int **)(iVar2 + 0xa4));
       *(undefined4 *)(iVar2 + 0xa4) = 0;
     }
   }
   if (*(int **)(param_1 + 0x18) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x18) + 0x18))(*(int **)(param_1 + 0x18));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x18) + 0x18))(*(int **)(param_1 + 0x18));
     *(undefined4 *)(param_1 + 0x18) = 0;
   }
   if (*(int **)(param_1 + 0x1c) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x1c) + 4))(*(int **)(param_1 + 0x1c));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x1c) + 4))(*(int **)(param_1 + 0x1c));
     *(undefined4 *)(param_1 + 0x1c) = 0;
   }
   sub_DllTownmap_000002B0(param_1 + 0x20);

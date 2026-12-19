@@ -17,7 +17,7 @@ extern "C" bool sub_DllPssIconSelect_00002B84(Unk_sub_DllPssIconSelect_00002B84_
   iVar2 = param_1->m_24;
   iVar1 = sub_DllPssIconSelect_000007F8(iVar2);
   if (*(int **)(iVar2 + 0x460) != (int *)0x0) {
-    (**(code **)(**(int **)(iVar2 + 0x460) + 0x20))(*(int **)(iVar2 + 0x460));
+    (**(code **)(*(u8 **)*(int **)(iVar2 + 0x460) + 0x20))(*(int **)(iVar2 + 0x460));
   }
   if (*(int *)(iVar2 + 8) != 0) {
     sub_DllPssIconSelect_00000508();

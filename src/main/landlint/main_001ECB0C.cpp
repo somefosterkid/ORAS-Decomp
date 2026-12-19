@@ -16,7 +16,7 @@ extern "C" void sub_main_001ECB0C(undefined4 param_1,int param_2)
   
   sub_main_001D7C0C(param_2);
   if (*(int **)(param_2 + 0x88) != (int *)0x0) {
-    (**(code **)(**(int **)(param_2 + 0x88) + 4))(*(int **)(param_2 + 0x88));
+    (**(code **)(*(u8 **)*(int **)(param_2 + 0x88) + 4))(*(int **)(param_2 + 0x88));
     *(undefined4 *)(param_2 + 0x88) = 0;
   }
   iVar2 = 0;

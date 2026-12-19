@@ -10,10 +10,10 @@ extern "C" void _ZdlPv(...);
 extern "C" int sub_main_001F0608(int param_1)
 {
   if (*(int **)(param_1 + 0x28) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x28) + 4))(*(int **)(param_1 + 0x28));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x28) + 4))(*(int **)(param_1 + 0x28));
   }
   if (*(int **)(param_1 + 0x2c) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x2c) + 4))(*(int **)(param_1 + 0x2c));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x2c) + 4))(*(int **)(param_1 + 0x2c));
   }
   if (*(int *)(param_1 + 0x30) != 0) {
     _ZdlPv();

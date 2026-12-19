@@ -12,7 +12,7 @@ extern "C" undefined4 sub_DllGts_000084A4(u8 *param_1)
 {
   sub_DllGts_0000ED84(*(Unk_DllGts_vtable_00020328 **)(param_1 + 0x20),param_1 + 0x24,1,
                       *(int *)(param_1 + 0xc) + 0x250,
-                      *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x21c),0);
+                      *(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x21c),0);
   return 0xd;
 }
 

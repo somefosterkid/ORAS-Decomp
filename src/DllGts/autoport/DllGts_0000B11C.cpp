@@ -15,7 +15,7 @@ extern "C" void sub_DllGts_0000B11C(u8 *param_1)
   u8 k53 = 5;
   *(undefined1 *)(param_1 + 0x40) = 1;
   **(undefined1 **)(param_1 + 0x10) = k53;
-  *(undefined1 *)(*(int *)(param_1 + 0x24) + 0x654) = 0;
+  *(undefined1 *)(*(u8 **)(param_1 + 0x24) + 0x654) = 0;
   return;
 }
 

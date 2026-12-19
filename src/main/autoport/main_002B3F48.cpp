@@ -13,7 +13,7 @@ extern "C" undefined4 sub_main_002B4134(u8 *param_1,int *param_2)
 {
   *(undefined1 *)(*param_2 + 8) = 0;
   *(undefined2 *)(*param_2 + 10) =
-       *(undefined2 *)(*(int *)(param_1 + 0xc) + *(int *)(param_1 + 0x10) * 2);
+       *(undefined2 *)(*(u8 **)(param_1 + 0xc) + *(int *)(param_1 + 0x10) * 2);
   *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + 1;
   return 0;
 }

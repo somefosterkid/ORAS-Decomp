@@ -19,7 +19,7 @@ extern "C" bool sub_main_0033EF50(Unk_sub_main_0033EF50_Arg0 *param_1)
   iVar3 = param_1->m_24;
   iVar1 = sub_main_0033E640(iVar3);
   if (*(int **)(iVar3 + 4) != (int *)0x0) {
-    (**(code **)(**(int **)(iVar3 + 4) + 0x20))(*(int **)(iVar3 + 4));
+    (**(code **)(*(u8 **)*(int **)(iVar3 + 4) + 0x20))(*(int **)(iVar3 + 4));
   }
   if ((*(int *)(iVar3 + 8) != 0) && (iVar2 = sub_00356324(), iVar2 == 0)) {
     sub_main_003564D4(*(byte **)(iVar3 + 8));

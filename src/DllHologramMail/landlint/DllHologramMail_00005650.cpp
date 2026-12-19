@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllHologramMail_00005650(Unk_DllHologramMail_vtable_0000F04C *param_1)
 {
   if (param_1->m_c8 != (int *)0x0) {
-    (**(code **)(*(int *)param_1->m_c8 + 4))((int *)param_1->m_c8);
+    (**(code **)(*(u8 **)param_1->m_c8 + 4))((int *)param_1->m_c8);
     param_1->m_c8 = (void *)0x0;
   }
   param_1->m_88 = (void *)0x0;

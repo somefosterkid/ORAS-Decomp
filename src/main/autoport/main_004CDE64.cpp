@@ -11,6 +11,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_main_004CE068(u8 *param_1)
 
 {
-  return *(int *)(*(int *)(param_1 + 0x88) + 8) - *(int *)(*(int *)(param_1 + 0x88) + 4) >> 2;
+  return *(int *)(*(u8 **)(param_1 + 0x88) + 8) - *(int *)(*(u8 **)(param_1 + 0x88) + 4) >> 2;
 }
 

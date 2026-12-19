@@ -20,8 +20,8 @@ extern "C" void sub_DllField_00073D84(u8 *param_1,int param_2,undefined4 param_3
   undefined1 auStack_38 [16];
   undefined1 auStack_28 [16];
   
-  sub_DllField_00000290(auStack_38,param_5,*(undefined4 *)(*(int *)(param_1 + 4) + 4));
-  sub_DllField_00000290(auStack_28,param_5,*(undefined4 *)(*(int *)(param_1 + 4) + 4));
+  sub_DllField_00000290(auStack_38,param_5,*(undefined4 *)(*(u8 **)(param_1 + 4) + 4));
+  sub_DllField_00000290(auStack_28,param_5,*(undefined4 *)(*(u8 **)(param_1 + 4) + 4));
   sub_DllField_000002B8(*(undefined4 *)(param_1 + 0xc4),param_4,auStack_28);
   sub_DllField_00001238(*(undefined4 *)(param_1 + 0xd0),auStack_38,auStack_28);
   uVar1 = sub_DllField_000012A8(*(undefined4 *)(param_1 + param_2 * 8 + 0x98),param_3);

@@ -12,7 +12,7 @@ extern "C" void sub_DllSkyTrip_0000365C(u8 *param_1)
 {
   byte cVar1;
   
-  cVar1 = *(char *)(*(int *)(param_1 + 0x2c) + 0x84);
+  cVar1 = *(char *)(*(u8 **)(param_1 + 0x2c) + 0x84);
   if (cVar1 != '\b' && cVar1 != '\t') {
     *(undefined1 *)(param_1 + 5) = 0;
     *(undefined1 *)(param_1 + 6) = 0;

@@ -12,9 +12,9 @@ extern "C" void sub_DllGts_0000B350(u8 *param_1)
 
 {
   **(undefined1 **)(param_1 + 0x10) = 2;
-  *(undefined1 *)(*(int *)(param_1 + 0x10) + 0x4454) = 0;
+  *(undefined1 *)(*(u8 **)(param_1 + 0x10) + 0x4454) = 0;
   *(undefined1 *)(param_1 + 0x40) = 1;
-  *(undefined1 *)(*(int *)(param_1 + 0x24) + 0x654) = 0;
+  *(undefined1 *)(*(u8 **)(param_1 + 0x24) + 0x654) = 0;
   return;
 }
 

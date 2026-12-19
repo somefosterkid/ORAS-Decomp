@@ -26,7 +26,7 @@ extern "C" void sub_DllPorocCase_00002E78(u8 *param_1)
     *(undefined4 *)(param_1 + 0xc4) = 0;
   }
   if (*(int **)(param_1 + 0x94) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x94) + 0x18))(*(int **)(param_1 + 0x94));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x94) + 0x18))(*(int **)(param_1 + 0x94));
     *(undefined4 *)(param_1 + 0x94) = 0;
   }
   if (*(int *)(param_1 + 0x98) != 0) {

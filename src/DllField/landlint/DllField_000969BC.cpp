@@ -18,15 +18,15 @@ extern "C" void sub_DllField_000969BC(Unk_sub_DllField_000969BC_Arg0 *param_1)
   sub_DllField_000013E0(afret0);
   iVar1 = param_1->m_4;
   if (*(int **)(iVar1 + 4) != (int *)0x0) {
-    (**(code **)(**(int **)(iVar1 + 4) + 8))(*(int **)(iVar1 + 4));
+    (**(code **)(*(u8 **)*(int **)(iVar1 + 4) + 8))(*(int **)(iVar1 + 4));
     *(undefined4 *)(iVar1 + 4) = 0;
   }
   if (*(int **)(iVar1 + 8) != (int *)0x0) {
-    (**(code **)(**(int **)(iVar1 + 8) + 8))(*(int **)(iVar1 + 8));
+    (**(code **)(*(u8 **)*(int **)(iVar1 + 8) + 8))(*(int **)(iVar1 + 8));
     *(undefined4 *)(iVar1 + 8) = 0;
   }
   if (*(int **)(iVar1 + 0x10) != (int *)0x0) {
-    (**(code **)(**(int **)(iVar1 + 0x10) + 4))(*(int **)(iVar1 + 0x10));
+    (**(code **)(*(u8 **)*(int **)(iVar1 + 0x10) + 4))(*(int **)(iVar1 + 0x10));
     *(undefined4 *)(iVar1 + 0x10) = 0;
   }
   sub_DllField_00003860();

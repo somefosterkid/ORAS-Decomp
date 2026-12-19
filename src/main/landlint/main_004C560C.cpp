@@ -14,7 +14,7 @@ extern "C" undefined4 sub_main_004C560C(Unk_sub_main_004C560C_Arg0 *param_1) {
   
   uVar1 = 0;
   while (uVar1 < param_1->m_8->m_0) {
-      if (*(char *)(*(int *)(param_1->m_4 + uVar1 * 4) + 0x4a) != '\0') {
+      if (*(char *)(*(u8 **)(param_1->m_4 + uVar1 * 4) + 0x4a) != '\0') {
         return 1;
       }
       uVar1 = uVar1 + 1;

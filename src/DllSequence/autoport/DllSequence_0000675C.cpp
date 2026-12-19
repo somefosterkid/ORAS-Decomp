@@ -12,10 +12,10 @@ extern "C" void sub_DllSequence_0000675C(u8 *param_1)
 
 {
   sub_DllSequence_00000438
-            (*(undefined4 *)(param_1 + 0x3c),*(undefined4 *)(*(int *)(param_1 + 0xc) + 8),
+            (*(undefined4 *)(param_1 + 0x3c),*(undefined4 *)(*(u8 **)(param_1 + 0xc) + 8),
              *(undefined4 *)(param_1 + 0x34),0,0,0);
   sub_DllSequence_00000438
-            (*(undefined4 *)(param_1 + 0x40),*(undefined4 *)(*(int *)(param_1 + 0xc) + 8),
+            (*(undefined4 *)(param_1 + 0x40),*(undefined4 *)(*(u8 **)(param_1 + 0xc) + 8),
              *(undefined4 *)(param_1 + 0x38),0,0,0);
   return;
 }

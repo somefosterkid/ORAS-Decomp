@@ -15,7 +15,7 @@ extern "C" undefined2 sub_main_004CD168(u8 *param_1)
   
   uVar1 = 0;
   if (*(int *)(param_1 + 0x28) != 0) {
-    uVar1 = *(undefined2 *)(*(int *)(param_1 + 0x28) + 0x38);
+    uVar1 = *(undefined2 *)(*(u8 **)(param_1 + 0x28) + 0x38);
   }
   return uVar1;
 }

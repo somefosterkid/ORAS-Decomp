@@ -11,7 +11,7 @@ extern "C" u32 sub_DllBoxSearch_00001674(int param_1)
   switch ((*(int *)(param_1 + 0x24))) {
   case 0:
       {
-    *(u8 *)(*(int *)(param_1 + 0x28) + 0x1c) = 0;
+    *(u8 *)(*(u8 **)(param_1 + 0x28) + 0x1c) = 0;
     (*(int *)(param_1 + 0x24)) = (*(int *)(param_1 + 0x24)) + 1;
       }
       break;

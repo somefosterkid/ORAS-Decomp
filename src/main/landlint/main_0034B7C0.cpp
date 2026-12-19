@@ -13,7 +13,7 @@ extern "C" void sub_main_0034B7C0(u8 *param_1)
   int iVar2;
   
   for (uVar1 = 0; uVar1 < **(uint **)(param_1 + 8); uVar1 = uVar1 + 1) {
-      iVar2 = *(int *)(*(int *)(param_1 + 4) + uVar1 * 4);
+      iVar2 = *(int *)(*(u8 **)(param_1 + 4) + uVar1 * 4);
       sub_main_0034CB64(iVar2);
       *(undefined1 *)(iVar2 + 0x47) = 0;
   }

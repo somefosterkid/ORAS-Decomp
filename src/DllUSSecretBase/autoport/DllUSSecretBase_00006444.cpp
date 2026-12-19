@@ -12,8 +12,8 @@ extern "C" void sub_DllUSSecretBase_00006444(u8 *param_1,u8 *param_2)
 
 {
   *(undefined1 *)(param_1 + 0x54) = 0;
-  *(undefined2 *)(*(int *)(param_2 + 4) + 8) = 0;
-  *(undefined2 *)(*(int *)(param_2 + 4) + 10) = 0;
+  *(undefined2 *)(*(u8 **)(param_2 + 4) + 8) = 0;
+  *(undefined2 *)(*(u8 **)(param_2 + 4) + 10) = 0;
   return;
 }
 

@@ -17,7 +17,7 @@ extern "C" void sub_DllPuzzle_00000AF4(u8 *param_1)
   undefined1 uVar1;
   int iVar2;
   
-  if (*(char *)(*(int *)(*(int *)(param_1 + 4) + 0x2c) + 99) == '\x01') {
+  if (*(char *)(*(u8 **)(*(u8 **)(param_1 + 4) + 0x2c) + 99) == '\x01') {
     uVar1 = 4;
   }
   else {
@@ -30,7 +30,7 @@ extern "C" void sub_DllPuzzle_00000AF4(u8 *param_1)
       return;
     }
     if (*(int *)(param_1 + 0x24) != 0) {
-      iVar2 = *(int *)(*(int *)(param_1 + 0x24) + 0x1d0);
+      iVar2 = *(int *)(*(u8 **)(param_1 + 0x24) + 0x1d0);
       if (iVar2 != 0) {
         sub_DllPuzzle_00000190(*(undefined4 *)(param_1 + 0xc),iVar2,0,0xffffffff);
       }

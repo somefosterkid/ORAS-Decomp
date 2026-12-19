@@ -12,7 +12,7 @@ extern "C" u32 sub_DllDendouPC_0000116C(int param_1)
   u32 uVar2;
   
   iVar1 = sub_DllDendouPC_000002D0
-                    (*(u32 *)(**(int **)(param_1 + 0x28) + 4),1,
+                    (*(u32 *)(*(u8 **)*(int **)(param_1 + 0x28) + 4),1,
                      *(u16 *)(param_1 + 0x18));
   if (iVar1 == 0) {
     uVar2 = 4;

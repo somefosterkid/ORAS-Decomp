@@ -17,7 +17,7 @@ extern "C" undefined4 sub_DllBattleMatch_0000F068(u8 *param_1)
       return 0;
     }
     if (*(int **)(param_1 + 0x84) != (int *)0x0) {
-      (**(code **)(**(int **)(param_1 + 0x84) + 4))(*(int **)(param_1 + 0x84));
+      (**(code **)(*(u8 **)*(int **)(param_1 + 0x84) + 4))(*(int **)(param_1 + 0x84));
       *(undefined4 *)(param_1 + 0x84) = 0;
     }
   }

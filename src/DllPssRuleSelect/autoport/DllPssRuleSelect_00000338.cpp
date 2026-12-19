@@ -13,7 +13,7 @@ extern "C" void sub_DllPssRuleSelect_00000340(u8 *param_1)
 {
   if (**(char **)(param_1 + 0x28) == '\x04') {
     **(char **)(param_1 + 0x28) = '\0';
-    *(undefined1 *)(*(int *)(param_1 + 0x28) + 2) = 0;
+    *(undefined1 *)(*(u8 **)(param_1 + 0x28) + 2) = 0;
   }
   return;
 }

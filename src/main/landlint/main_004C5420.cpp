@@ -13,8 +13,8 @@ extern "C" int sub_main_004C5420(Unk_main_struct_0034B0D0 *param_1, int param_2)
   
   uVar1 = 0;
   while (uVar1 < param_1->m_18) {
-      if (*(int *)(*(int *)(param_1->m_10 + uVar1 * 4) + 4) == param_2) {
-        return (int)*(char *)(*(int *)(param_1->m_10 + uVar1 * 4) + 0x5d);
+      if (*(int *)(*(u8 **)(param_1->m_10 + uVar1 * 4) + 4) == param_2) {
+        return (int)*(char *)(*(u8 **)(param_1->m_10 + uVar1 * 4) + 0x5d);
       }
       uVar1 = uVar1 + 1;
     }

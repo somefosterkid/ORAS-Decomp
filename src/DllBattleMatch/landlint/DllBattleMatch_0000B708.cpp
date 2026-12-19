@@ -11,7 +11,7 @@ extern "C" void sub_DllBattleMatch_0000B708(u8 *param_1,undefined4 param_2,undef
 {
   int iVar1;
   
-  *(undefined1 *)(*(int *)(param_1 + 0x1c) + 0x29) = 1;
+  *(undefined1 *)(*(u8 **)(param_1 + 0x1c) + 0x29) = 1;
   iVar1 = *(int *)(param_1 + 0x1c);
   *(undefined4 *)(iVar1 + 0x30) = param_3;
   *(undefined4 *)(iVar1 + 0x34) = param_4;

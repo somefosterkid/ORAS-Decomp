@@ -11,6 +11,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" bool sub_main_004CD8A8(u8 *param_1,int param_2)
 
 {
-  return *(char *)(*(int *)(param_1 + 0x6c) + param_2 * 0x174 + 0xdc) != '\0';
+  return *(char *)(*(u8 **)(param_1 + 0x6c) + param_2 * 0x174 + 0xdc) != '\0';
 }
 
