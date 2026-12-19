@@ -5,6 +5,8 @@
 #include "types.h"
 #include "DllPokeList/PokeListWork.h"
 
+struct PokeListPageState;
+
 
 // module DllPokeList; vtable of 9 slots
 class Unk_DllPokeListVtable_00012A2C {
@@ -22,7 +24,7 @@ public:
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 4 fn
     u8 unk_10[0xc];
-    void * m_1c;  // +0x1c, 3 fn
+    PokeListPageState* m_1c;  // +0x1c: the page list state (DllPokeList/PokeListCursor.h)
     u8 unk_20[0x4];
     PokeListWork* m_24;  // +0x24, 2 fn
     u8 unk_28[0xd];

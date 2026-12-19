@@ -4,6 +4,8 @@
 #include "types.h"
 #include "DllPokeList/PokeListWork.h"
 
+struct PokeListPageState;
+
 // Names are guesses; only the offsets and slots are the game's.
 struct Unk_DllPokeListVtable_00012A84 {
     virtual ~Unk_DllPokeListVtable_00012A84();
@@ -18,7 +20,7 @@ struct Unk_DllPokeListVtable_00012A84 {
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u8 unk_10[0xc];
-    u32 m_1c;  // +0x1c, classgrow: game access sites
+    PokeListPageState* m_1c;  // +0x1c: the page list state (DllPokeList/PokeListCursor.h)
     u8 unk_20[0x4];
     PokeListWork* m_24;
     u8 unk_28[0xd];
