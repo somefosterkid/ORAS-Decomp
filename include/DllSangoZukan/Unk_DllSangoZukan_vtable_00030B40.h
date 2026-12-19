@@ -11,6 +11,7 @@
 struct Unk_ZukanCtx1C {  // ctx +0x1C: only a word at +0x50 is read
     u8 unk_00[0x50];
     u32 m_50;
+    void* m_54;
 };
 struct Unk_ZukanCtx30 {  // ctx +0x30: only a word at +0x20 is read
     u8 unk_00[0x20];
@@ -48,6 +49,11 @@ struct Unk_ZukanPlayer {  // +0x1990: only slots 4 and 5 are called here
     virtual void vf3();
     virtual void vf4(u32 a);
     virtual void vf5(void* host, u32 a);
+};
+struct Unk_ZukanRow1C {  // 0x1C-byte rows of the table at data_DllSangoZukan_0002CB08: only the word at +0x14 is read
+    u8 unk_00[0x14];
+    u32 m_14;
+    u8 unk_18[4];
 };
 struct Unk_DllSangoZukan_Cursor {   // +0x21C: 0x14 bytes
     void* m_vptr;
