@@ -101,7 +101,7 @@ DllTrialHouseResult	12	12	628	0	0	0	0
 DllUSAreaBridge	26	26	600	0	0	0	0
 DllUSAreaFriendShip	21	21	384	0	0	0	0
 DllUSAreaTenji	16	16	168	0	0	0	0
-DllUSAreaWaterSurface	12	12	616	0	0	0	0
+DllUSAreaWaterSurface	14	14	676	0	0	0	0
 DllUSBigFourDragon	16	16	144	0	0	0	0
 DllUSContestMuseum	11	11	280	0	0	0	0
 DllUSContestVenue	13	13	484	0	0	0	0
@@ -109,7 +109,7 @@ DllUSGymElec	27	27	600	0	0	0	0
 DllUSGymEsper	16	16	252	0	0	0	0
 DllUSGymFighting	15	15	196	0	0	0	0
 DllUSGymFire	20	20	228	0	0	0	0
-DllUSGymFlight	9	9	120	0	0	0	0
+DllUSGymFlight	11	11	180	0	0	0	0
 DllUSGymWater	17	17	112	0	0	0	0
 DllUSMirror	14	14	120	0	0	0	0
 DllUSPassage	37	37	836	0	0	0	0
