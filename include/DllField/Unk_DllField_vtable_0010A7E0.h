@@ -100,7 +100,9 @@ public:
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 1 fn
-    u8 unk_68[0xc];
+    u32 m_68;  // typeinfer: +0x68, 1 fn
+    u32 m_6c;  // typeinfer: +0x6c, 1 fn
+    u32 m_70;  // typeinfer: +0x70, 1 fn
     u8 m_74;  // +0x74, 1 fn
     u8 unk_75[0x2f];
     u32 m_a4;  // +0xa4, 1 fn

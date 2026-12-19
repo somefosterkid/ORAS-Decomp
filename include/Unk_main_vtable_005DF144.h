@@ -71,6 +71,7 @@ public:
     u8 unk_ABF[0x5];
     void * m_ac4;  // +0xac4, 1 fn
     Unk_main_vtable_005DF144_Poly *m_ac8;  // +0xac8, 1 fn, slots called 0x10
+    u8 unk_ACC[0x4];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0xacc bytes (highest member seen); allocation sites disagree or are absent

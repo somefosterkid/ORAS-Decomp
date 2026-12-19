@@ -24,7 +24,11 @@ public:
     virtual void vf12();  // slot 12
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x14];
+    u32 m_c;  // typeinfer: +0xc, 7 fn
+    u32 m_10;  // typeinfer: +0x10, 13 fn
+    u32 m_14;  // typeinfer: +0x14, 11 fn
+    u32 m_18;  // typeinfer: +0x18, 13 fn
+    u32 m_1c;  // typeinfer: +0x1c, 9 fn
     u32 m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 2 fn

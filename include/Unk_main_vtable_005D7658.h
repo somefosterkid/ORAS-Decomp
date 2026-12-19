@@ -11,7 +11,6 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005D93F0)
 class Unk_main_vtable_005D7658 : public Unk_main_vtable_005D93F0 {
 public:
-    Unk_main_vtable_005D7658();  // ctor code.bin:00269218
     Unk_main_vtable_005D7658(u32 a1);  // ctor code.bin:002691DC
     virtual ~Unk_main_vtable_005D7658();  // slots 0,1
 };

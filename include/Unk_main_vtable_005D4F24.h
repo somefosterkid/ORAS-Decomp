@@ -31,5 +31,5 @@ public:
     virtual void vf18();  // slot 18
 };
 
-// 32-bit layout: at least 0x34 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
 #endif
