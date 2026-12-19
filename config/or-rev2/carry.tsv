@@ -7,13 +7,13 @@ DllBattleMatch	506	506	17664	0	0	0	0
 DllBattlePartySelect	26	26	1284	0	0	0	0
 DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	33	33	1332	0	0	0	0
-DllBox	55	55	4088	0	0	0	0
+DllBox	54	54	4076	0	0	0	0
 DllBoxSearch	31	31	1500	0	0	0	0
 DllColosseum	23	23	2216	0	0	0	0
 DllCommWait	13	13	528	0	0	0	0
 DllCommendation	19	19	620	0	0	0	0
 DllConfig	16	16	912	0	0	0	0
-DllContest	174	174	8616	0	0	0	0
+DllContest	173	173	8608	0	0	0	0
 DllContestCommon	1	1	76	0	0	0	0
 DllContestOhirome	83	83	1632	0	0	0	0
 DllContestPhoto	28	28	956	0	0	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	24	24	752	0	0	0	0
 DllEggDemo	20	20	1908	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3295	3294	120428	0	1	0	0
+DllField	3293	3292	120400	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	27	27	1380	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	43	43	1880	0	0	0	0
 DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	54	54	2556	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10272	10250	360224	0	22	0	0
+code.bin	10270	10248	360180	0	22	0	0

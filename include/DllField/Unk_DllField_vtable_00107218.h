@@ -30,7 +30,7 @@ public:
     u8 m_18;  // +0x18, 2 fn
     u8 unk_19[0x3];
     void *m_1c;  // +0x1c, classgrow: game access sites
-    u8 unk_20[0x8];
+    u32 m_20[2];  // +0x20: the object DllField 0x0007FC1C passes by address to 0x00000AE8 / 0x00001E20 (g6t991)
     void * m_28;  // +0x28, 3 fn
     u8 unk_2C[0x14];
     u16 m_40;  // +0x40, 1 fn
@@ -68,7 +68,8 @@ public:
     Vec3 m_d8;  // fieldinfer: +0xd8, 2 fn (membertypes: game copies 3 words as one object)
     u8 unk_E4[0x8];
     u32 m_ec;  // +0xec, 1 fn
+    u8 unk_F0[0x4];  // g6t991: DllField 0x0007FC1C indexes an array of these with stride 0xF4
 };
 
-// 32-bit layout: at least 0xf0 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0xf4 bytes (array stride in DllField 0x0007FC1C)
 #endif

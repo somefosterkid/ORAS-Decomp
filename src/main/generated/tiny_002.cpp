@@ -1432,13 +1432,6 @@ void sub_0031CD38()
 {
 }
 
-//! 0x0031E0D0 sub_0031E0D0
-void sub_0031E0D0(Unk_sub_0031E0D0_Arg0 *a0)
-{
-    a0->m_1c = (u8)0;
-    a0->m_1d = (u8)0;
-}
-
 //! 0x0031E0E0 sub_0031E0E0
 void sub_0031E0E0(Unk_sub_0031E0E0_Arg0 *a0)
 {

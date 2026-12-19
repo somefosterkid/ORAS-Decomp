@@ -350,15 +350,6 @@ u32 sub_003C1CC4(u8 *a0)
     return sub_002FF2F8((*(u8 **)(a0 + 68) - 8));
 }
 
-//! 0x003FBB70 sub_003FBB70
-u32 sub_003FBB70(u32 a0, Unk_sub_003FBB70_Arg1 *a1)
-{
-    if (a1->m_4c->m_74 != 0) {
-        return a1->m_4c->m_74;
-    }
-    return sub_00367F58(a1->m_14);
-}
-
 //! 0x0042DE0C sub_0042DE0C
 void sub_0042DE0C()
 {

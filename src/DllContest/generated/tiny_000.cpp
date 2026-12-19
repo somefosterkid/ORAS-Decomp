@@ -111,12 +111,6 @@ void f_DllContest_00000D28()
 {
 }
 
-//! DllContest:0x00002F68 f_DllContest_00002F68
-void f_DllContest_00002F68()
-{
-    f_DllContest_0000375C((u32)6);
-}
-
 //! DllContest:0x00005504 f_DllContest_00005504
 void f_DllContest_00005504()
 {
