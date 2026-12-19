@@ -20,7 +20,6 @@ struct Unk_DllField_CamRequest {
     {
         m_24 = false;
         m_25 = false;
-        sub_DllField_00001858(this);
     }
 };
 struct Unk_DllField_CamFocus {
