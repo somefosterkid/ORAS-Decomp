@@ -10771,7 +10771,7 @@ DllBattle:0x0004F4C0,f_DllBattle_0004F4C0,src/DllBattle/Unk_DllBattle_BtlSetup.c
 DllBattle:0x0004F578,f_DllBattle_0004F578,src/DllBattle/unsorted/f_DllBattle_0004F578.cpp,5f553302335be631
 DllBattle:0x0004F594,sub_DllBattle_0004F594,src/DllBattle/landlint/DllBattle_0004F594.cpp,e67f79df0c716272
 DllBattle:0x0004F734,f_DllBattle_0004F734,src/DllBattle/generated/tiny_000.cpp,6e98860a2d5d8e17
-DllBattle:0x0004F7EC,f_DllBattle_0004F7EC,src/DllBattle/generated/tiny_000.cpp,a811d41a3c87e21d
+DllBattle:0x0004F7EC,sub_DllBattle_0004F7EC,src/DllBattle/generated/tiny_000.cpp,752f99a7e79140df
 DllBattle:0x0004F7F8,f_DllBattle_0004F7F8,src/DllBattle/unsorted/f_DllBattle_0004F7F8.cpp,bfbac80fe411821e
 DllBattle:0x0004F878,f_DllBattle_0004F878,src/DllBattle/Unk_DllBattle_Holders2.cpp,22496b0e5fed676d
 DllBattle:0x0004F8B8,f_DllBattle_0004F8B8,src/DllBattle/Unk_DllBattle_BitField.cpp,9c9db8960969dd54
