@@ -6,7 +6,7 @@
 // A counted array of signed 16 bit samples.
 struct KgVec {
     u16 m_count;
-    u16 m_unk2;
+    u16 m_2;
     s16 *m_data;
 };
 

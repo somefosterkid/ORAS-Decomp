@@ -14,7 +14,7 @@ public:
     virtual void vf4();
     virtual void vf5();
     u8 m_18;
-    u8 m_unk19;
+    u8 m_19;
     u16 m_1a;
     s32 m_1c;
     u16 m_20;

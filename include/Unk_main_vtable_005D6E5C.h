@@ -32,13 +32,13 @@ public:
     virtual void vf21() = 0;  // code.bin:00252D4C
     virtual void vf22() = 0;  // code.bin:0025261C
 
-    u32 m_unk4;  // +0x4
-    u32 m_unk8;  // +0x8
-    u16 m_unkC;  // +0xC
+    u32 m_4;  // +0x4
+    u32 m_8;  // +0x8
+    u16 m_c;  // +0xC
     u8 m_e;  // +0xe, classgrow: game access sites
     u8 m_padF[0x39];
-    u32 m_unk48;  // +0x48
-    u8 m_unk4C;  // +0x4C
+    u32 m_48;  // +0x48
+    u8 m_4c;  // +0x4C
     u8 unk_50[0x103c];
     u8 m_108c;  // +0x108c, classgrow: game access sites
     u8 m_108d;  // +0x108d, classgrow: game access sites

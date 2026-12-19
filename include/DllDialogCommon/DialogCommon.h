@@ -49,7 +49,7 @@ struct Unk_DllDialogCommon_vtable_00001208 : DialogHead, DialogMember {
     DialogShared* m_shared;
     u8 m_state;
     u8 m_flag25;
-    u16 m_unk26;
+    u16 m_26;
     s32 m_counter;
     void SetFlag(int kind);
     int Step();

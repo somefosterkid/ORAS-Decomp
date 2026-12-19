@@ -10,7 +10,7 @@
 class Unk_DllBattleMatch_vtable_0001ED88 : public Unk_main_RootObject {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001ED88();
-    void* m_unk_04;
+    void* m_4;
     void* m_08;
 };
 

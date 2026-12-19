@@ -28,9 +28,9 @@ public:
     float m_24;
     float m_28;
     u8 m_2c;
-    u8 m_unk2d;
+    u8 m_2d;
     u8 m_2e;
-    u8 m_unk2f;
+    u8 m_2f;
     float m_30;
     u8 m_34;
     u8 m_35;

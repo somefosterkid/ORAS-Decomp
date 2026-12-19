@@ -12,7 +12,7 @@ struct KgWork {
 };
 
 struct KgState {
-    u16 m_unk00;
+    u16 m_0;
     u16 m_flags;          // 0x2
     u8 m_unk04[8];
     KgWork *m_work;       // 0xc

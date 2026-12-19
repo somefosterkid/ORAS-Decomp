@@ -5,8 +5,8 @@
 
 struct DownloadState {
     u8 m_pad00[0xc];
-    u8 m_unk0c;
-    bool m_unk0d;
+    u8 m_c;
+    bool m_d;
 };
 
 #endif

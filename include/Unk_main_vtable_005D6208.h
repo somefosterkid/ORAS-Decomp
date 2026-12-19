@@ -54,7 +54,7 @@ public:
     u32 m_88;  // +0x88, classgrow: game access sites
     u8 m_unk_8C[0x4];
     Unk_main_vtable_005D6208* m_90;
-    Unk_DestructibleMember m_unk_94; // stands in for a member with a destructor (see that header)
+    Unk_DestructibleMember m_94; // stands in for a member with a destructor (see that header)
 };
 
 #endif

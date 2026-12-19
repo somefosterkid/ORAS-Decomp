@@ -46,12 +46,12 @@ public:
     u8 unk_08[0x20 - 0x08];
     u32 m_heapA;                          // +0x20 heap handles
     u32 m_heapB;                          // +0x24
-    u32 m_unk28;                          // +0x28
+    u32 m_28;                          // +0x28
     Unk_DllNuts_Owner** m_owner;          // +0x2C
-    u8 m_unk30;                           // +0x30
+    u8 m_30;                           // +0x30
     u8 unk_31[3];
     Unk_DllNuts_Params m_params;          // +0x34..+0x53
-    void* m_unk54;                        // +0x54
+    void* m_54;                        // +0x54
     u32 m_id58;                           // +0x58 id looked up through the host
     Unk_DllNuts_Part* m_part5c;           // +0x5C (0x2C bytes)
     u8 unk_60[4];

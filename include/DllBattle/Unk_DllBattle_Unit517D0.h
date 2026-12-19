@@ -106,7 +106,7 @@ struct Unk_DllBattle_ByteReader {
 
 struct Unk_DllBattle_ByteWriter {
     u32 m_pos;
-    u32 m_unk04;
+    u32 m_4;
     u8 m_data[1];
 };
 
