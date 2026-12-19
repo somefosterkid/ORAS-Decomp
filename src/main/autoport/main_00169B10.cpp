@@ -15,9 +15,9 @@ extern "C" undefined4 * sub_main_003016E0(...);
 extern "C" void sub_main_00169B10(int *param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4,int param_5, int param_6,undefined1 param_7)
 {
   undefined2 uVar1;
-  u8 *iVar2;
+  int iVar2;
   
-  iVar2 = *(u8 **)param_1;
+  iVar2 = *param_1;
   sub_main_003016E0(iVar2,0xb8);
   *(undefined1 *)(iVar2 + 2) = param_2;
   *(undefined1 *)(iVar2 + 4) = param_3;

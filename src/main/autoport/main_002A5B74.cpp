@@ -14,11 +14,11 @@ extern "C" int sub_main_002A5B74(int param_1,int param_2)
   int param_2_c85 = param_2;
   int param_1_c97 = param_1;
   int iVar1;
-  u8 *iVar2;
+  int iVar2;
   
   sub_main_0017330C();
   int param_1_c97_t44 = param_1_c97;
-  iVar2 = *(u8 **)(param_1_c97_t44 + 8);
+  iVar2 = *(int *)(param_1_c97_t44 + 8);
   sub_main_0017330C(param_1_c97);
   iVar1 = *(int *)(param_1_c97 + 8);
   sub_main_0017330C(param_2_c85);
