@@ -42,6 +42,12 @@ struct ResMeshData {
     s32 m_70Offset;              // +0x70
     u8 m_Pad74[0x84 - 0x74];
 };
+// a mesh node's initial visibility (8 bytes: self-relative name offset, flag)
+struct ResMeshNodeVisibilityData {
+    s32 m_NameOffset;            // +0x00
+    bool m_IsVisible;            // +0x04
+    u8 m_Pad05[3];
+};
 struct MeshBuffer {
     ResMeshData m_Data;
     u32 m_84;
@@ -70,9 +76,12 @@ struct ResModelData {
     s32 m_MeshesOffset;          // +0xb8: table of self-relative mesh pointers
     s32 m_MaterialsCount;        // +0xbc
     s32 m_MaterialsDicOffset;    // +0xc0
+    u8 m_PadC4[0xcc - 0xc4];
+    s32 m_MeshNodeVisibilitiesCount;      // +0xcc
+    s32 m_MeshNodeVisibilitiesDicOffset;  // +0xd0
     ResDicData *Materials() { return ResOffset<ResDicData>(&m_MaterialsDicOffset); }
     ResMeshData *Mesh(s32 i) { return ResOffset<ResPtr<ResMeshData> >(&m_MeshesOffset)[i].Get(); }
-    u8 m_PadC4[0xd4 - 0xc4];
+    ResDicData *MeshNodeVisibilities() { return ResOffset<ResDicData>(&m_MeshNodeVisibilitiesDicOffset); }
     u8 m_D4;                     // +0xd4
 };
 
@@ -132,10 +141,14 @@ struct ArrayBufferPair {
 class Material;
 class Model;
 
-// what a shared model points at: +0x14 is the model whose materials it reuses
+// the model's creation description: buffer sizing, and +0x14 the model whose materials a shared model reuses
 struct ModelShareInfo {
-    u8 m_Pad00[0x14];
-    Model *m_Original;           // +0x14
+    bool m_IsFixedSize;          // +0x00
+    u8 m_Pad01[3];
+    s32 m_MaxCount;              // +0x04
+    u8 m_Pad08[0x14 - 0x08];
+    Model *m_Original;           // +0x14: materials source of a shared model
+    Model *m_VisibilityOriginal; // +0x18: mesh node visibility source
 };
 
 class Model {
@@ -143,18 +156,20 @@ public:
     virtual ~Model();
     u8 m_Pad04[4];
     ResModelData *m_Res;                          // +0x08
-    u8 m_Pad0C[0x160 - 0x0C];
+    u8 m_Pad0C[0x158 - 0x0C];
+    ArrayBuffer<u32> *m_Buffer158;                // +0x158
+    ArrayBuffer<u32> *m_Buffer15C;                // +0x15c
     nw::ut::AllocMoveArray<Material *> m_Materials;   // +0x160
     ResPtr<ResMeshData> *m_MeshesBegin;           // +0x170: the model's own copies of its meshes
     ResPtr<ResMeshData> *m_MeshesEnd;             // +0x174
-    u8 m_Pad178[0x188 - 0x178];
+    nw::ut::AllocMoveArray<ResMeshNodeVisibilityData> m_MeshNodeVisibilities;   // +0x178
     s32 m_BufferOption;                           // +0x188
     u8 m_Pad18C[0x1f5 - 0x18C];
     bool m_1F5;                                   // +0x1f5
     u8 m_Pad1F6;
-    u8 m_ShareFlags;                              // +0x1f7, bit 0: materials come from the original model
+    u8 m_ShareFlags;                              // +0x1f7, bit 0: materials shared, bit 1: mesh node visibilities shared
     nw::ut::AllocMoveArray<bool> m_MeshVisibility;    // +0x1f8
-    u8 m_Pad208[0x218 - 0x208];
+    nw::ut::AllocMoveArray<bool> m_MeshNodeVisibilityFlags;   // +0x208
     ModelShareInfo *m_Share;                      // +0x218
     bool IsShared() const { return (m_ShareFlags & 1) != 0; }
 };

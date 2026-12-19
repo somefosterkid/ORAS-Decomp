@@ -81,6 +81,22 @@ public:
         m_Size.m_Kind = ARRAY_WRAPPER;
         m_End = elements;
     }
+    // g6t888: re-seat for an element type the game destroys one by one (code.bin 0x003144CC): destroy, clear, free,
+    // then take elements with end and capacity given, kind set last
+    void Assign(T *elements, T *end, s32 capacity, os::IAllocator *allocator, ArrayKind kind) {
+        for (T *it = m_Elements; it < m_End; ++it) {
+            it->~T();
+        }
+        m_End = m_Elements;
+        if (m_Allocator != 0 && m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+        m_Allocator = allocator;
+        m_Elements = elements;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | capacity;
+        m_End = end;
+        m_Size.m_Kind = kind;
+    }
     // append without a capacity check (the callers reserved count first); the null test is placement new's
     void PushBackFast(T value) {
         T *slot = m_End;
