@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF560_H
 
 #include "types.h"
+#include "DllBattle/BtlPackedWords.h"
 
 
 class Unk_DllField_flow_000781B8_A0;
@@ -135,7 +136,10 @@ public:
     u8 unk_A24[0x8];
     u8 m_a2c;  // fieldinfer: +0xa2c, 2 fn (asm)
     u8 unk_A2D[0x394f];
-    u32 m_437c;  // +0x437c (g6t397: Ghidra's param_1[0x3c].m_ec, stride 0x11c; add r7,r6,#0x4000 + #0x37c in 0006AB04; flag word, tested &0x40000000/&0x20000000)
+    union {
+        u32 m_437c;  // +0x437c (g6t397: Ghidra's param_1[0x3c].m_ec, stride 0x11c; add r7,r6,#0x4000 + #0x37c in 0006AB04; flag word, tested &0x40000000/&0x20000000)
+        BtlUsedBits m_437c_bits;  // g6t1073: packed fields
+    };
     // g6t377: fields +0xCA4..+0x126B removed: field::mmodel::MoveModel is 0xAB0 bytes (MoveModel.h); they were
     // battle-side objects glued to this class by typelink through mistyped DllBattle sources
 };

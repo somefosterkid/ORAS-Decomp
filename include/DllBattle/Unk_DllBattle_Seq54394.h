@@ -45,6 +45,14 @@ struct Unk_DllBattle_Team55F54 {
     u8 pad_f8[0x30];
 };
 
+// g6t1073: 360-byte team record of the [d6][15] table at 0x2320 (12 entries, slot 12 = none)
+struct Unk_DllBattle_Team55618 {
+    u8 m_00;
+    u8 m_01[7];
+    Unk_DllBattle_Ent55F54 m_08[12];
+    u8 pad_128[0x40];
+};
+
 struct Unk_DllBattle_Seq54394 {
     u8 pad_0[4];
     u8 m_04;            // start of the embedded sub-object, passed by address
