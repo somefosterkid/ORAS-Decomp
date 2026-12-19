@@ -754,3 +754,20 @@ code.bin 003C1112  # in 003C10F4
 code.bin 004C4F42  # in 004C4F18
 code.bin 003B0712  # in 003B06B0
 code.bin 004E1112  # in 004E1090 (g6t982: the thumb row is the bytes after the ARM body; game body ends at 004E12DC)
+# g6t982: halfword thumb rows inside ARM rows whose body stopped mid-function (no return before the thumb start;
+# the chain ends at the next ARM row after a return or pool word; no return+push inside); both games agree
+code.bin 00240006  # in 00240000
+code.bin 0024001E  # in 00240000
+code.bin 00240022  # in 00240000
+code.bin 002F1112  # in 002F10F4
+code.bin 002F7472  # in 002F7444
+code.bin 00353466  # in 0035345C
+code.bin 00361112  # in 003610B0
+code.bin 00370016  # in 0036FFDC
+code.bin 0037736E  # in 00376BB4
+code.bin 003A1112  # in 003A1080
+code.bin 003E6E6E  # in 003E6E60
+code.bin 003E746E  # in 003E7178
+code.bin 003F1112  # in 003F10EC
+code.bin 00480066  # in 00480054
+code.bin 004C7FFE  # in 004C7FDC
