@@ -20,3 +20,7 @@ _ZN22Unk_main_Base003BD3B0D2Ev = code.bin:0x003BD3B0
 _ZN22Unk_main_Base_003BD3B0D1Ev = code.bin:0x003BD3B0
 _ZN22Unk_main_vtable_005DECBCD1Ev = code.bin:0x003BD5C0
 _Z12sub_003C9D40jff = code.bin:0x003C9D40
+_ZN25Unk_main_Disposer005DE9BCD1Ev = code.bin:0x003B8330
+_ZN25Unk_main_Disposer005DE9BCD2Ev = code.bin:0x003B8330
+_ZN21Unk_main_Base003BD3B0D1Ev = code.bin:0x003BD3B0
+_ZN21Unk_main_Base003BD3B0D2Ev = code.bin:0x003BD3B0

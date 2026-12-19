@@ -2,6 +2,7 @@
 #define MAIN_UNK_MAIN_VTABLE_005DEB68_H
 
 #include "types.h"
+#include "main/Unk_main_Base003BD3B0.h"
 
 // The names are guesses; the vtable at +0 and the layout are the game's.
 class Unk_main_Tag005DE818 {
@@ -9,10 +10,11 @@ public:
     virtual void vf0();
 };
 
-class Unk_main_vtable_005DEB68 {
+// pead::Heap: base pead::IDisposer at +0 (g6t958: its D1/D0 0x003BB1D4/0x003BB1B0 destroy the disposer member at +0x50
+// and run the IDisposer destructor)
+class Unk_main_vtable_005DEB68 : public Unk_main_Base003BD3B0 {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005DEB68();  // slots 0,1
     virtual bool IsTag(const Unk_main_Tag005DE818* tag);
     virtual const Unk_main_Tag005DE818* GetTag();
     virtual void vf4();  // slot 4 (typeinfer: vtable of 22 slots in the binary)
@@ -33,6 +35,9 @@ public:
     virtual void vf19();  // slot 19 (typeinfer: vtable of 22 slots in the binary)
     virtual void vf20();  // slot 20 (typeinfer: vtable of 22 slots in the binary)
     virtual void vf21();  // slot 21 (typeinfer: vtable of 22 slots in the binary)
+    u8 unk_8[0x48];
+    Unk_main_Disposer005DE9BC m_50;  // +0x50
+
     static inline Unk_main_Tag005DE818* Tag() {
         static Unk_main_Tag005DE818 s_tag;
         return &s_tag;
