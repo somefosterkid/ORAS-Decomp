@@ -6,7 +6,7 @@
 // 0x1c-byte request record passed by address to sub_main_0044B6E4 (built on the
 // caller's stack by the sub_main_0044BCE0..0044C4D8 family).
 struct Unk_main_0044B6E4_Arg {
-    Unk_main_0044B6E4_Arg() : m04(0), m08(0), m0C(0), m10(0), m14(0), m18(1), m19(0) {}
+    Unk_main_0044B6E4_Arg() : m00(0x10), m04(0), m08(0), m0C(0), m10(0), m14(0), m18(1), m19(0) {}
 
     u8 m00;  // +0x00 request kind
     u32 m04; // +0x04
