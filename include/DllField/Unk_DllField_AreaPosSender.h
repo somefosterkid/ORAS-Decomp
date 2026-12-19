@@ -20,6 +20,20 @@ public:
     virtual void vf3();
     virtual void Receive(Unk_DllField_AreaPosRecord *rec);   // slot 4
 };
+// g6t1004: DllField 0x000E5F04 (the twin of 0x000D9CF8 that scales by 18 and subtracts the offsets) hands the record
+// to slot 8 of its receiver
+class Unk_DllField_AreaPosSink_000E5F04 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void Receive(Unk_DllField_AreaPosRecord *rec);   // slot 8
+};
 struct Unk_DllField_AreaPosSender {
     u32 m_00;
     u32 m_04;       // the handle the query runs on
