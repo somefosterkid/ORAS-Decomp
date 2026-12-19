@@ -15,10 +15,10 @@ extern "C" undefined4 sub_DllNuts_00007110(Unk_DllNuts_vtable_0000E704 *param_1)
 {
   Unk_DllNuts_Part *pUVar1;
   
-  if (param_1->m_phase == 0) {
-    param_1->m_phase = 1;
+  if (param_1->m_value4 == 0) {
+    param_1->m_value4 = 1;
   }
-  else if (param_1->m_phase == 1) {
+  else if (param_1->m_value4 == 1) {
     pUVar1 = param_1->m_part68;
     if (pUVar1 != (Unk_DllNuts_Part *)0x0) {
       delete pUVar1;
