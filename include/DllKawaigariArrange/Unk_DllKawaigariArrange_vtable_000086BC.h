@@ -1,8 +1,8 @@
 #ifndef DLLKAWAIGARIARRANGE_UNK_DLLKAWAIGARIARRANGE_VTABLE_000086BC_H
 #define DLLKAWAIGARIARRANGE_UNK_DLLKAWAIGARIARRANGE_VTABLE_000086BC_H
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
-#include "DllKawaigariArrange/Unk_DllKawaigariArrange_vtable_000086E8.h"
 #include "Unk_main_vtable_005DD490.h"
 
 // The classes, their fields and names are guesses: only the offsets are the game's.
@@ -33,9 +33,9 @@ struct Unk_DllKawaigariArrange_Holder {
     Unk_main_vtable_005DD490 m_38;
 };
 
-struct Unk_DllKawaigariArrange_vtable_000086BC : Unk_DllKawaigariArrange_vtable_000086E8 {
+struct Unk_DllKawaigariArrange_vtable_000086BC : public Unk_main_vtable_005D4794 {
     virtual ~Unk_DllKawaigariArrange_vtable_000086BC();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

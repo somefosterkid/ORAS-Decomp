@@ -2,9 +2,9 @@
 #define DLLSPARRINGMENU_UNK_DLLSPARRINGMENU_VTABLE_00006AF0_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "main/Unk_main_vtable_005DCC80.h"
-#include "DllSparringMenu/Unk_DllSparringMenu_vtable_00006BA0.h"
 
 void sub_003AA244(void* p);   // code.bin:003AA244
 void sub_003630E8(Unk_main_vtable_005DCC80_Target* target, u32 param, u32 flags);
@@ -44,9 +44,9 @@ struct Unk_DllSparringMenu_Work {
     Unk_main_vtable_005DD490 m_heap2C;
 };
 
-struct Unk_DllSparringMenu_vtable_00006AF0 : Unk_DllSparringMenu_vtable_00006BA0 {
+struct Unk_DllSparringMenu_vtable_00006AF0 : public Unk_main_vtable_005D4794 {
     virtual ~Unk_DllSparringMenu_vtable_00006AF0();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
