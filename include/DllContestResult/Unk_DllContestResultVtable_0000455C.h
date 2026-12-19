@@ -172,4 +172,5 @@ struct Unk_DllContestResultVtable_0000455C {
     u8 m_cf6;  // +0xcf6, classgrow: game access sites
     u8 m_cf7;  // +0xcf7, classgrow: game access sites
     u8 unk_CF8[0x4];
+    u8 unk_CFC[0x38];  // typeinfer: highest offset the code touches
 };

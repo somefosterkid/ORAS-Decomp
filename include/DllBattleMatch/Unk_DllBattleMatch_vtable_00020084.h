@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_00020084_H
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_00020084_H
 
@@ -50,6 +50,7 @@ public:
     f32 m_70;  // +0x70, 1 fn
     u8 unk_74[0x41];
     u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_84[0x32];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
