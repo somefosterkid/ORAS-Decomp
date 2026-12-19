@@ -9,6 +9,8 @@ struct DllBagListHost {
     s32 m_8;
     u8 pad2[0x4c];
     void *m_58;
+    u8 pad3[0xd];
+    u8 m_69;
 };
 
 struct DllBagSelectCtx {
@@ -42,6 +44,7 @@ struct DllBagSelectSelf {
     u8 pad1[0x18];
     DllBagSelectCtx *m_58;
     s32 m_5c;
+    s32 m_60;
 };
 
 struct DllBagSlotInfo {
