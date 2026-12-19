@@ -16,7 +16,7 @@ struct PorocScroll {
     void scroll_to(s32 delta, s32 sound);
 };
 
-s32 sub_00300A78(s32 a, s32 b);
+s32 sub_0030093C(s32 a, s32 b);
 void sub_0044FC88(u32 a, u32 b, s32 c, u32 d);
 
 #endif

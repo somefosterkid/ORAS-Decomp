@@ -29,7 +29,7 @@ void f_DllField_0006F3E4(FieldNetOwnerB* o, s32 arg)
         u8* d = &req->m_1c_b[2];
         f_DllField_0007AFC4(d, arg);
     }
-    Unk_DllField_00070654* obj = sub_0036AB7C(o->m_1c, req);
+    Unk_DllField_00070654* obj = sub_0036AB8C(o->m_1c, req);
     o->m_20 = obj;
     obj->vf2(o->m_1c);
 }

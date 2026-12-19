@@ -78,7 +78,7 @@ struct FieldNetOwnerB {
 };
 
 extern "C" Unk_DllField_00070654* sub_0036AE94(void* handle, FieldNetReqA* req);
-extern "C" Unk_DllField_00070654* sub_0036AB7C(void* handle, FieldNetReqB* req);
+extern "C" Unk_DllField_00070654* sub_0036AB8C(void* handle, FieldNetReqB* req);
 extern "C" s8 sub_003E1CC0();
 void f_DllField_0007AFC4(u8* dst, s32 v);
 bool f_DllField_0006F11C(FieldNetOwnerA* o);

@@ -2,7 +2,7 @@
 #include "DllPorocCase/PorocScroll.h"
 
 static void G6H_81FC_29(PorocScroll* self_, s16 np);
-static void G6H_81FC_965(PorocScroll* self_, s16 np, s16 sz, s32 delta) { if (sub_00300A78(np, sz) != sub_00300A78(self_->m_dc, sz)) {
+static void G6H_81FC_965(PorocScroll* self_, s16 np, s16 sz, s32 delta) { if (sub_0030093C(np, sz) != sub_0030093C(self_->m_dc, sz)) {
         self_->m_13c= delta;
     } }
 //! DllPorocCase:0x000081FC PorocScroll::scroll_to
@@ -12,9 +12,9 @@ void PorocScroll::scroll_to(s32 delta, s32 sound)
     s16 np = pos + delta;
     s16 size = m_aa;
     s16 a_54 = size;
-    s32 oldPage = sub_00300A78(np + size / 2, a_54);
+    s32 oldPage = sub_0030093C(np + size / 2, a_54);
     s16 a_97 = size;
-    s32 newPage = sub_00300A78(pos + size / 2, a_97);
+    s32 newPage = sub_0030093C(pos + size / 2, a_97);
     if (oldPage != newPage && sound != 0 && delta != 0) {
         s32 max = f_DllPorocCase_00009184();
         if (!(m_dc >= max && delta > 0) && !(m_dc <= 0 && delta < 0)) {
