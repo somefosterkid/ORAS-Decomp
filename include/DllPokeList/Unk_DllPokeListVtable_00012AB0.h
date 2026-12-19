@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPOKELISTVTABLE_00012AB0_H
 
 #include "types.h"
+#include "DllPokeList/PokeListWork.h"
 #include "DllPokeList/Unk_DllPokeListVtable_00012A00.h"
 
 
@@ -22,15 +23,14 @@ public:
     u8 unk_10[0xc];
     void * m_1c;  // +0x1c, 3 fn
     u8 unk_20[0x4];
-    void * m_24;  // +0x24, 3 fn
+    PokeListWork* m_24;  // +0x24
     u8 m_28;  // +0x28, 1 fn
     u8 m_29;  // +0x29, 1 fn
     u8 unk_2A[0xb];
     u8 m_35;  // +0x35, 1 fn
     u8 m_36;  // +0x36, 3 fn
     u8 unk_37[0x1];
-    u32 m_38;  // +0x38, 3 fn
-    u32 m_3c;  // +0x3c, 2 fn
+    bool (Unk_DllPokeListVtable_00012AB0::*m_38)();  // +0x38: the pending step, null when idle (vf5)
     u32 m_40;  // +0x40, 1 fn
 };
 
