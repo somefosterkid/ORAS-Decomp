@@ -15,7 +15,8 @@ struct DllBagSelectCtx {
     DllBagListHost *m_0;
     u8 pad[0xc];
     s32 m_10;
-    u8 pad2[0x38];
+    s32 m_14;
+    u8 pad2[0x34];
     u16 m_4c;
     u16 m_4e;
 };
