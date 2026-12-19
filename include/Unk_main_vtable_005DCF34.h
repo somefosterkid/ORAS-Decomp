@@ -8,7 +8,13 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 class Unk_main_vtable_005E1930;
-
+// the two objects the destructor deletes through their vtable (class unknown; only the virtual destructor is seen)
+class Unk_main_005DCF34_Owned {
+public:
+    virtual ~Unk_main_005DCF34_Owned();
+};
+// RTTI: app::pss::pss_profile::PssProfileMessageCategory (D1 0x00343544, upstream oras-decomp); the base
+// PssProfileCategory (Unk_main_vtable_005DCE84) has an inline empty destructor: the D1 calls no base destructor
 struct Unk_main_vtable_005DCF34 {
     virtual ~Unk_main_vtable_005DCF34();   // slots 0 and 1
     virtual void vf2();
@@ -25,8 +31,8 @@ struct Unk_main_vtable_005DCF34 {
     u8 m_14;   // +0x14 [ldrb,ldrsb]
     u8 m_15;   // +0x15 [ldrb]
     u8 unk_16[0xa];
-    void* m_20;   // +0x20 [ldr,str]
-    void* m_24;   // +0x24 [ldr,str]
+    Unk_main_005DCF34_Owned* m_20;   // +0x20 [ldr,str] deleted by the destructor
+    Unk_main_005DCF34_Owned* m_24;   // +0x24 [ldr,str] deleted by the destructor
     Unk_main_vtable_005E1930 *m_28;   // +0x28 [ldr]  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2c;   // +0x2c [ldr]
     u16 m_30;   // +0x30 [ldr,ldrsh,strh,strhlt]

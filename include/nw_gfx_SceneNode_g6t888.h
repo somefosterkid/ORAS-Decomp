@@ -16,7 +16,7 @@ class GfxObject {
 public:
     static void *operator new(size_t, void *memory) throw() { return memory; }
     explicit GfxObject(os::IAllocator *allocator) : m_Allocator(allocator) {}
-    virtual ~GfxObject();
+    virtual ~GfxObject() {}   // inline: SortingMaterialIdGenerator D1 (0x00384C9C) calls no base destructor
     os::IAllocator *m_Allocator;   // +0x04
 };
 // destroy a gfx object and give its storage back (the allocator is read after the destructor ran)
