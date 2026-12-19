@@ -11,6 +11,7 @@
 //   base ...::SecretBaseGoodsModel at +0x0 (Unk_DllUSSecretBase_vtable_00012344)
 class Unk_DllUSSecretBase_vtable_00013244 : public Unk_DllUSSecretBase_vtable_00012344 {
 public:
+    Unk_DllUSSecretBase_vtable_00013244() : Unk_DllUSSecretBase_vtable_00012344() {}  // vtctor g6t1008: inline ctor of the game's new sites
     virtual ~Unk_DllUSSecretBase_vtable_00013244();  // slots 0,1
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf21(u32 a1, u32 a2);  // slot 21
