@@ -4865,6 +4865,7 @@ where,symbol,source,key
 0x003B5B38,Unk_main_vtable_005DE8D4::~Unk_main_vtable_005DE8D4@D1,src/main/Unk_main_vtable_005DE8D4.cpp,cba8cadf6884bfae
 0x003B5B9C,sub_main_003B5B9C,src/main/landlint/main_003B5B9C.cpp,671e26d9fed4aee4
 0x003B5BD4,sub_003B5BD4,src/main/generated/tiny_003.cpp,74b0242c2e3683bb
+0x003B5BE8,sub_main_003B5BE8,src/main/landlint/main_003B5BE8.cpp,a6b1642752fcab4f
 0x003B5C54,sub_main_003B5C54,src/main/landlint/main_003B5C54.cpp,ab13edb731d5ca28
 0x003B5C8C,sub_003B5C8C,src/main/generated/tiny_003.cpp,a507a0229ad5da70
 0x003B5CA4,sub_003B5CA4,src/main/generated/tiny_003.cpp,81ff396713322fcf
