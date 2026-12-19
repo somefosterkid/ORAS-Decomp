@@ -10,7 +10,7 @@ struct Unk_DllKawaigari_Point16 {
 };
 struct Unk_DllKawaigari_PointSet {
     s32 m_count;
-    const Unk_DllKawaigari_Point16 *m_pts;
+    Unk_DllKawaigari_Point16 *m_pts;
 };
 struct Unk_DllKawaigari_Similarity {
     double m_tx;
@@ -18,8 +18,11 @@ struct Unk_DllKawaigari_Similarity {
     double m_c;
     double m_s;
 };
-extern "C" void sub_DllKawaigari_000001C8(void);
+// 0x000001C8 never returns (an assert stop: 0x0000D860 calls it without saving lr)
+extern "C" __declspec(noreturn) void sub_DllKawaigari_000001C8(void);
 extern "C" s32 sub_DllKawaigari_000001B0(s32 num, s32 den);
 extern "C" s32 sub_DllKawaigari_00009290(const Unk_DllKawaigari_PointSet *to, const Unk_DllKawaigari_PointSet *from,
                                          Unk_DllKawaigari_Similarity *out);
+extern "C" s32 sub_DllKawaigari_0000D860(const Unk_DllKawaigari_Similarity *sim, const Unk_DllKawaigari_PointSet *src,
+                                         Unk_DllKawaigari_PointSet *dst);
 #endif
