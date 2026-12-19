@@ -48,9 +48,12 @@ public:
     void Prepare_EC38(u32 a);
     void Prepare_ED14(u32 a);
 
-    u8 m_unk_04[0x58];
+    u8 m_unk_4[0xc];
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u8 m_unk_14[0x48];
     void* m_checker; // +0x5C
-    u8 m_unk_60[0x18];
+    u8 m_unk_60[0x14];
+    void *m_74;  // +0x74, classgrow: game access sites
     void* m_78;      // +0x78
     u32 m_param0;    // +0x7C
     u32 m_param1;    // +0x80
@@ -97,7 +100,8 @@ public:
 
     Unk_DllBattleMatch_Target* m_88;
     void* m_8c;
-    u8 m_unk_90[4];
+    u8 m_90;  // +0x90, classgrow: game access sites
+    u8 m_unk_91[0x3];
     Unk_Deletable* m_owned94;
 };
 

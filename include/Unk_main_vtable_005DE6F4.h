@@ -15,9 +15,15 @@ public:
 
     // data members, from how the class's functions use this (tools/fields.py)
     u32 m_4;  // +0x4, classgrow: game access sites
-    u8 unk_8[0xc];
+    u8 unk_8[0x4];
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u8 unk_10[0x4];
     u32 field_14;  // +0x14, a guess: from 14 functions
-    u8 unk_18[0x10];  // +0x18: nothing seen to use it
+    u8 unk_18[0x4];
+    u32 m_1c;  // +0x1c, classgrow: game access sites
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u16 m_24;  // +0x24, classgrow: game access sites
+    u16 m_26;  // +0x26, classgrow: game access sites
     u32 field_28;  // +0x28, a guess: from 2 functions
 };
 

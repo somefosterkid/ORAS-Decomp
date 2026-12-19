@@ -25,7 +25,8 @@ public:
     virtual void vf8();  // slot 8 (typeinfer: vtable of 10 slots in the binary)
     virtual void vf9();  // slot 9 (typeinfer: vtable of 10 slots in the binary)
 
-    u8 m_unk44[0xc];
+    u32 m_44;  // +0x44, classgrow: game access sites
+    u8 m_unk48[0x8];
     u8 m_50[0xc];  // +0x50
     u8 m_5c;
     u8 m_5d;

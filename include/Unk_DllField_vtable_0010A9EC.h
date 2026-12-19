@@ -9,13 +9,23 @@ public:
     virtual ~Unk_DllField_vtable_0010A9EC();
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u8 unk_4[0x8];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u8 unk_8[0x4];
     u32 m_c;  // typeinfer: +0xc, 1 fn
-    u8 unk_10[0x4];
+    u32 m_10;  // +0x10, classgrow: game access sites
     u32 field_14;  // +0x14, a guess: from 2 functions
-    u8 unk_18[0x4];
+    void *m_18;  // +0x18, classgrow: game access sites
     u32 m_1c;  // typeinfer: +0x1c, 1 fn
-    u8 unk_20[0x5c0];
+    void *m_20;  // +0x20, classgrow: game access sites
+    u32 m_24;  // +0x24, classgrow: game access sites
+    u32 m_28;  // +0x28, classgrow: game access sites
+    u32 m_2c;  // +0x2c, classgrow: game access sites
+    u8 unk_30[0x14];
+    u32 m_44;  // +0x44, classgrow: game access sites
+    u8 unk_48[0x4];
+    u8 m_4c;  // +0x4c, classgrow: game access sites
+    u8 m_4d;  // +0x4d, classgrow: game access sites
+    u8 unk_4E[0x592];
 };
 
 #endif

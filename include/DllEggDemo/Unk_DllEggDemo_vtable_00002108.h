@@ -18,7 +18,7 @@ struct Unk_DllEggDemo_Work {
 };
 
 struct Unk_DllEggDemo_vtable_00002108 : public Unk_main_vtable_005D4794 {
-    u8 unk_20[0x4];
+    u32 m_20;  // +0x20, classgrow: game access sites
     Unk_DllEggDemo_Work* m_work;
     void vf4();
 };

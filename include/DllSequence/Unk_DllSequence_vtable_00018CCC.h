@@ -25,7 +25,9 @@ struct Unk_DllSequence_vtable_00018CCC {
     Unk_DllSequence_Table* m_table10;
     u8 unk_14[4];
     u32 m_index18;
-    u8 unk_1C[0x18];
+    u8 unk_1C[0x10];
+    f32 m_2c;  // +0x2c, classgrow: game access sites
+    u8 unk_30[0x4];
     Unk_DllSequence_Pair m_34;
     u8 unk_3C[4];
     u8 m_40[4];
