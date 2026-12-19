@@ -49,6 +49,9 @@ struct Unk_main_vtable_005DC4B4_Member {
 
 struct Unk_main_vtable_005DC4B4 : Unk_main_vtable_005DC398 {
     virtual ~Unk_main_vtable_005DC4B4();
+    virtual void vf2();  // slot 2 (slotsig g6t956: game call sites)
+    virtual void vf3();  // slot 3 (slotsig g6t956: game call sites)
+    virtual void vf4();  // slot 4 (slotsig g6t956: game call sites)
     u8 unk_9C[0x124 - 0x9C];
     Unk_main_vtable_005DC4B4_Member m_member124;
     u8 unk_128[0x161];  // typeinfer: highest offset the code touches

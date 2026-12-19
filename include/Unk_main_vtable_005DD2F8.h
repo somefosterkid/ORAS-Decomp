@@ -10,6 +10,11 @@ struct Unk_main_vtable_005DD2F8_Poly {
     virtual void vf1(u32 a1, u32 a2, u32 a3);
     virtual void vf2(u32 a1, u32 a2, u32 a3);
     virtual void vf3(u32 a1);
+    virtual void vf4();  // slot 4 (slotsig g6t956: game call sites)
+    virtual void vf5();  // slot 5 (slotsig g6t956: game call sites)
+    virtual void vf6(u16 a1, s32 a2, s32 a3);  // slot 6 (slotsig g6t956: game call sites)
+    virtual s32 vf7(u16 a1, s32 a2);  // slot 7 (slotsig g6t956: game call sites)
+    virtual s32 vf8(u16 a1, s32 a2);  // slot 8 (slotsig g6t956: game call sites)
 };
 
 // module code.bin; vtable of 16 slots
