@@ -1,3 +1,4 @@
+DllField 000093B0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 00009BF4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 00009D40  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 DllField 0000D9FC
@@ -16,6 +17,7 @@ DllField 00031D80  # g6t889 scope: function after the 0x31B90 one (strings betwe
 DllField 0003B74C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 00041BF4
 DllField 00042514
+DllField 0004B72C  # scope g6t893 as:prev,push or:prev,push
 DllField 000657F4
 DllField 00065D44  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000662F4
@@ -54,6 +56,7 @@ DllField 000B3FAC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000B40D4
 DllField 000B8328
 DllField 000C1D84  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllField 000CB21C  # scope g6t893 as:prev,push or:prev,push
 DllField 000CCE78
 DllField 000CD4E4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000CF2B4  # scope g6t893 as:btail,prev,push or:btail,prev,push
