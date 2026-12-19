@@ -26,7 +26,7 @@ struct Unk_SparringClear {
 };
 
 // 0x24-byte record (sub_DllSparring_0000CFD8)
-struct Unk_SparringEntry {
+struct Unk_SparringRec24 {      // g6t1094: was a second Unk_SparringEntry (Roster.h owns that name)
     u8 m_00;
     u8 m_pad01[3];
     s32 m_04;
@@ -38,7 +38,7 @@ struct Unk_SparringEntry {
 };
 
 struct Unk_SparringEntries {
-    Unk_SparringEntry* m_00;
+    Unk_SparringRec24* m_00;
 };
 
 // sub_DllSparring_00016FE0: placed object with an effect-sink pointer
