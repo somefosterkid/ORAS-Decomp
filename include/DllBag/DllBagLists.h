@@ -20,9 +20,18 @@ struct DllBagSelectCtx {
     u16 m_4e;
 };
 
-struct DllBagFlagBlock {
+struct DllBagFlagObj {
     u8 pad[0x30];
+    s32 m_30;
+    s32 m_34;
+};
+
+struct DllBagFlagBlock {
+    DllBagFlagObj *m_0;
+    u8 pad[0x2c];
     u16 m_30;
+    u16 pad32;
+    s32 m_34;
 };
 
 struct DllBagSelectSelf {
