@@ -27,6 +27,8 @@ Unk_main_Heap* sub_0012BCA4(u32 id);
 Unk_main_Heap* sub_001120AC(Unk_main_Heap* parent, u32 id, u32 size, u32 kind, int fromBack);
 // the heap constructor that 0x001120AC tail-calls (v1.4 0x00112118) on the allocated block
 Unk_main_Heap* sub_00112118(void* block, u32 id, u32 size, u32 kind, int a4, int a5);
+// deletes a child heap made by 0x001120AC (v1.4 0x003AA244): the Proc destructors pass theirs
+void sub_003AA244(Unk_main_Heap* heap);
 // allocation at the heap's default alignment, flag 1 (v1.4 0x00123574)
 void* sub_00123574(u32 size, Unk_main_Heap* heap);
 
