@@ -41,12 +41,12 @@ DllFieldEventSkatePipe	34	34	1428	0	0	0	0
 DllFieldEventSlopeSlip	19	19	844	0	0	0	0
 DllFieldEventTakinobori	6	6	408	0	0	0	0
 DllFriendEntry	23	23	1404	0	0	0	0
-DllGameClearSave	10	10	384	0	0	0	0
+DllGameClearSave	11	11	468	0	0	0	0
 DllGameSync	49	49	1440	0	0	0	0
 DllGift	52	52	1236	0	0	0	0
 DllGts	303	303	10784	0	0	0	0
 DllHeading	33	33	2332	0	0	0	0
-DllHologramMail	172	172	6864	0	0	0	0
+DllHologramMail	173	173	6948	0	0	0	0
 DllKawaigari	226	226	125232	0	0	0	0
 DllKawaigariArrange	20	20	1984	0	0	0	0
 DllLangSelect	14	14	932	0	0	0	0
@@ -82,7 +82,7 @@ DllSkyTrip	59	59	2628	0	0	0	0
 DllSparring	162	162	6324	0	0	0	0
 DllSparringMenu	31	30	1104	0	1	0	0
 DllStartMenu	32	32	788	0	0	0	0
-DllStatus	73	73	3104	0	0	0	0
+DllStatus	75	75	3260	0	0	0	0
 DllStrInput	16	16	2212	0	0	0	0
 DllSubScreenTutorial	16	16	408	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	42	42	1836	0	0	0	0
 DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	53	53	2464	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10146	10124	352388	0	22	0	0
+code.bin	10147	10125	352452	0	22	0	0
