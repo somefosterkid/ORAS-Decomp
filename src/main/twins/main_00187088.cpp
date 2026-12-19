@@ -255,7 +255,7 @@ u32 sub_00336B88(u8 *);
 u32 sub_00136EEC(u8 *);
 u32 sub_001498F4(u32, u32);
 u32 sub_00149BCC(u32);
-extern "C" u8 data_0061E0BC[];
+#include "main/gfx_CommandCursor.h"
 u32 sub_00338154(u32, u32, u32);
 u32 sub_00339D30();
 u32 sub_0017100C(u8 *);

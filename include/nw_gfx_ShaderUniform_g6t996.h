@@ -8,8 +8,7 @@
 #include "types.h"
 #include "nw_gfx_Model_g6t888.h"
 
-// the command buffer write cursor
-extern u32 *data_0061E0BC;
+#include "main/gfx_CommandCursor.h"
 
 // write 1, 2, 3 or 4 value words (and the data command header) after a uniform index command
 extern "C" void sub_main_0019BA98(u32 *cmd, const u32 *value);
