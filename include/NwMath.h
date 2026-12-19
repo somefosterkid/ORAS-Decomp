@@ -31,7 +31,10 @@ namespace nw {
 namespace math {
 
 // angle units: 256 FIdx per full turn
+#define NW_MATH_PI 3.1415927f
 #define NW_MATH_DEG_TO_FIDX(deg) ((deg) * (256.0f / 360.0f))
+#define NW_MATH_DEG_TO_RAD(deg) ((deg) * NW_MATH_PI * (1.0f / 180.0f))
+#define NW_MATH_RAD_TO_FIDX(rad) ((rad) * (128.0f / NW_MATH_PI))
 
 inline f32 FAbs(f32 x) { return fabsf(x); }
 inline u16 F32ToU16(f32 x) { return static_cast<u16>(static_cast<u32>(x)); }
@@ -86,6 +89,12 @@ inline Mtx44 *MTX44RotXYZFIdx(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
     pOut->m[3][2] = 0.0f;
     pOut->m[3][3] = 1.0f;
     return pOut;
+}
+
+// the same with radian angles
+inline Mtx44 *MTX44RotXYZRad(Mtx44 *pOut, f32 x, f32 y, f32 z)
+{
+    return MTX44RotXYZFIdx(pOut, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
 }
 
 // pOut = rotation by fx about X, then fy about Y, then fz about Z (FIdx angles), no translation
