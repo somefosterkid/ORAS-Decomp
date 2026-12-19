@@ -10,12 +10,12 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_main_004CBA54(Unk_main_vtable_005DDA9C *param_1,undefined4 *param_2)
 {
-  u8 *pUVar1;
+  u32 *pUVar1;
   
-  pUVar1 = param_1->vf21();
-  *param_2 = *(undefined4 *)(pUVar1 + 0x04 + 0x54);
-  param_2[1] = *(undefined4 *)(pUVar1 + 0x04 + 100);
-  param_2[2] = *(undefined4 *)(pUVar1 + 0x04 + 0x74);
+  pUVar1 = (u32 *)param_1->vf21();
+  *param_2 = pUVar1[0x16];
+  param_2[1] = pUVar1[0x1a];
+  param_2[2] = pUVar1[0x1e];
   return;
 }
 
