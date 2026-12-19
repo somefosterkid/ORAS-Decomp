@@ -23,10 +23,10 @@ public:
     explicit AllocMoveArray(os::IAllocator *allocator)
         : m_Allocator(allocator), m_Elements(0), m_End(0) { m_Size.m_Capacity = 0; m_Size.m_Kind = ARRAY_VARIABILITY; }
     AllocMoveArray(s32 count, os::IAllocator *allocator) : m_Allocator(allocator) {
-        if (count == 0) {
-            m_Elements = 0;
-        } else {
+        if (count != 0) {
             m_Elements = static_cast<T *>(allocator->Alloc(sizeof(T) * count, 0x20));
+        } else {
+            m_Elements = 0;
         }
         m_End = m_Elements;
         m_SizeWord = (m_SizeWord & 0xC0000000) | count;
