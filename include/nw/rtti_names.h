@@ -34,6 +34,7 @@
 #include "Unk_main_vtable_005DB83C.h"
 #include "Unk_main_vtable_005DB88C.h"
 #include "Unk_main_vtable_005DB8C8.h"
+#include "Unk_main_vtable_005DB904.h"
 #include "Unk_main_vtable_005DB91C.h"
 #include "Unk_main_vtable_005DB940.h"
 #include "Unk_main_vtable_005DB990.h"
@@ -78,6 +79,7 @@
 #include "Unk_main_vtable_005DC21C.h"
 #include "Unk_main_vtable_005DC238.h"
 #include "Unk_main_vtable_005DC270.h"
+#include "Unk_main_vtable_005DC290.h"
 #include "Unk_main_vtable_005DC32C.h"
 #include "Unk_main_vtable_005DC360.h"
 #include "Unk_main_vtable_005DC378.h"
@@ -95,6 +97,7 @@
 #include "Unk_main_vtable_005DC640.h"
 #include "Unk_main_vtable_005DC654.h"
 #include "Unk_main_vtable_005DC668.h"
+#include "Unk_main_vtable_005DC67C.h"
 #include "Unk_main_vtable_005DC690.h"
 #include "Unk_main_vtable_005DC6A4.h"
 #include "Unk_main_vtable_005DC704.h"
@@ -160,6 +163,7 @@ typedef ::Unk_main_vtable_005DBC38 Light;
 typedef ::Unk_main_vtable_005DBCDC LightSet;
 typedef ::Unk_main_vtable_005DBA50 LookAtTargetViewUpdater;
 typedef ::Unk_main_vtable_005DBCF0 Material;
+typedef ::Unk_main_vtable_005DB904 MaterialActivator;
 typedef ::Unk_main_vtable_005DB540 MeshRenderer;
 typedef ::Unk_main_vtable_005DBC74 Model;
 typedef ::Unk_main_vtable_005DB77C OffScreenBuffer;
@@ -222,6 +226,7 @@ typedef ::Unk_main_vtable_005DC238 Sound3DManager;
 typedef ::Unk_main_vtable_005DC1A4 SoundActor;
 typedef ::Unk_main_vtable_005DC1FC SoundArchive;
 typedef ::Unk_main_vtable_005DC360 SoundArchivePlayer;
+typedef ::Unk_main_vtable_005DC290 SoundDataManager;
 typedef ::Unk_main_vtable_005DC884 SoundHeap;
 namespace internal {
 typedef ::Unk_main_vtable_005DC5C8 BiquadFilterBpf1024;
@@ -241,6 +246,7 @@ typedef ::Unk_main_vtable_005DC704 BasicSoundPlayer;
 namespace Channel {
 typedef ::Unk_main_vtable_005DC81C Disposer;
 }  // namespace Channel
+typedef ::Unk_main_vtable_005DC67C DisposeCallback;
 typedef ::Unk_main_vtable_005DC830 MmlParser;
 typedef ::Unk_main_vtable_005DC728 MmlSequenceTrack;
 typedef ::Unk_main_vtable_005DC800 MmlSequenceTrackAllocator;
