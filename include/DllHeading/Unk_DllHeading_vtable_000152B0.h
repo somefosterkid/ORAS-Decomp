@@ -17,6 +17,7 @@ struct Unk_DllHeading_Owner;   // +0x2C: the host (+0x14 a handle)
 
 class Unk_DllHeading_vtable_000152B0 : public Unk_main_vtable_005D4794 {
 public:
+    Unk_DllHeading_vtable_000152B0();  // ctor DllHeading:000087B8
     virtual ~Unk_DllHeading_vtable_000152B0();
     virtual void vf1();
     virtual u32 vf2();
@@ -37,9 +38,10 @@ public:
     u8 m_8b;                        // +0x8B
     u8 unk_8C[4];
     void* m_90;
-    u8 unk_94[4];
+    u32 m_94;                       // +0x94, the constructor clears it
     Unk_DllHeading_Part* m_part98;     // +0x98 (0x2C bytes)
-    u8 unk_9C[4];
+    u8 m_9c;                        // +0x9C, the constructor clears it
+    u8 unk_9D[3];
     Unk_DllHeading_Part* m_core;       // +0xA0 (0x54 bytes), the parts below take it
     Unk_DllHeading_Part* m_partA4;
     Unk_DllHeading_Part* m_partA8;     // 0x118 bytes
