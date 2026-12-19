@@ -22,6 +22,7 @@ public:
     virtual void vf15();
     virtual void vf16(s32 a);
     virtual void vf17();
+    virtual void vf18(s32 a);
     virtual void vf19();  // slot 19 (slotsig g6t956: game call sites)
     virtual void vf20();  // slot 20 (slotsig g6t956: game call sites)
     virtual void vf21();  // slot 21 (slotsig g6t956: game call sites)
@@ -63,6 +64,5 @@ public:
     virtual void vf57();  // slot 57 (slotsig g6t956: game call sites)
     virtual void vf58();  // slot 58 (slotsig g6t956: game call sites)
     virtual void vf59(s32 a1, f32 a2, f32 a3);  // slot 59 (slotsig g6t956: game call sites)
-    virtual void vf18(s32 a);
 };
 #endif

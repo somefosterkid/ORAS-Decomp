@@ -13,6 +13,7 @@ struct Unk_DllField_vtable_001078F8_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+    virtual void vf7();
     virtual void vf8();  // slot 8 (slotsig g6t956: game call sites)
     virtual void vf9();  // slot 9 (slotsig g6t956: game call sites)
     virtual void vf10();  // slot 10 (slotsig g6t956: game call sites)
@@ -22,7 +23,6 @@ struct Unk_DllField_vtable_001078F8_Poly {
     virtual void vf14();  // slot 14 (slotsig g6t956: game call sites)
     virtual void vf15();  // slot 15 (slotsig g6t956: game call sites)
     virtual void vf16(s32 a1, f32 a2);  // slot 16 (slotsig g6t956: game call sites)
-    virtual void vf7();
 };
 
 // module DllField; vtable of 6 slots

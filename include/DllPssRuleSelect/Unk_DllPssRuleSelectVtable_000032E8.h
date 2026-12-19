@@ -13,8 +13,8 @@ struct Unk_DllPssRuleSelectVtable_000032E8_Poly {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf5();  // slot 5 (slotsig g6t956: game call sites)
     virtual void vf4();
+    virtual void vf5();  // slot 5 (slotsig g6t956: game call sites)
 };
 
 class Unk_DllPssRuleSelectVtable_000032E8 {
