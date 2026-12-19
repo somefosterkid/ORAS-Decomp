@@ -96,6 +96,7 @@ struct Result {
         } m_Bits;
     };
     bool IsFailure() const { return m_Bits.m_IsFailure; }
+    Result &operator|=(Result other) { m_Code |= other.m_Code; return *this; }
     void SetFailure() { m_Bits.m_IsFailure = 1; }
 };
 
@@ -172,6 +173,20 @@ public:
     nw::ut::AllocMoveArray<bool> m_MeshNodeVisibilityFlags;   // +0x208
     ModelShareInfo *m_Share;                      // +0x218
     bool IsShared() const { return (m_ShareFlags & 1) != 0; }
+};
+
+class ParticleSet;
+
+// nw::gfx::ParticleModel (RTTI; vtable 0x005DB604): a model with two particle-set arrays sized by m_ParticleSetsCount
+class ParticleModel : public Model {
+public:
+    virtual ~ParticleModel();
+    u8 m_Pad21C[0x220 - 0x21C];
+    s32 m_ParticleSetsCount;                              // +0x220
+    u8 m_Pad224[0x228 - 0x224];
+    nw::ut::AllocMoveArray<ParticleSet *> m_ParticleSets;     // +0x228
+    u8 m_Pad238[0x23c - 0x238];
+    nw::ut::AllocMoveArray<ParticleSet *> m_ParticleSets23C;  // +0x23c
 };
 
 } }

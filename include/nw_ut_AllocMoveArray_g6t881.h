@@ -127,6 +127,21 @@ public:
         m_SizeWord = (m_SizeWord & 0xC0000000) | capacity;
         return true;
     }
+    // g6t888: set the size (code.bin 0x002F197C): shrink (never below 0), or grow within a reserve; when the reserve
+    // fails the array takes its whole capacity
+    void Resize(s32 count) {
+        if (count < Size()) {
+            if (count < 0) {
+                count = 0;
+            }
+            m_End = m_Elements + count;
+        } else {
+            if (!Reserve(count)) {
+                count = Capacity();
+            }
+            m_End = m_Elements + count;
+        }
+    }
     // append, doubling the capacity when full; false when the array cannot grow
     bool PushBack(T value) {
         bool ok = true;
