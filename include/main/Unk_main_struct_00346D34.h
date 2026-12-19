@@ -6,7 +6,7 @@
 
 struct Unk_main_struct_00346D34 {
     void *m_0;  // +0x0, classgrow: game access sites
-    s32 m_4;
+    u8 *m_4;
     u32 m_8;  // +0x8, classgrow: game access sites
 };
 

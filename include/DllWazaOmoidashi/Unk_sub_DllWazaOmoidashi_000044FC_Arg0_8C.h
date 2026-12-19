@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllWazaOmoidashi_000044FC_Arg0_8C {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

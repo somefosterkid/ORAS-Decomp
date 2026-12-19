@@ -29,7 +29,7 @@ public:
     u8 unk_93[0x1];
     void * m_94;  // +0x94, 2 fn
     u32 m_98;  // +0x98, 2 fn
-    u32 m_9c;  // +0x9c, 2 fn
+    u8 *m_9c;  // +0x9c, 2 fn
 };
 
 // 32-bit layout: at least 0xa0 bytes (highest member seen); allocation sites disagree or are absent

@@ -8,7 +8,7 @@ struct Unk_main_struct_001805D8 {
     u32 m_0;
     u8 unk_4[0x4];
     u32 m_8;
-    u32 m_c;
+    void *m_c;
     u32 m_10;
     u8 m_14;
     u8 m_15;

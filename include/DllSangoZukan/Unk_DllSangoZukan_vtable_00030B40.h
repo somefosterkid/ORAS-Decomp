@@ -14,7 +14,7 @@ struct Unk_ZukanCtx1C {  // ctx +0x1C: only a word at +0x50 is read
 };
 struct Unk_ZukanCtx30 {  // ctx +0x30: only a word at +0x20 is read
     u8 unk_00[0x20];
-    u32 m_20;
+    void *m_20;
 };
 struct Unk_ZukanCtx34 {  // ctx +0x34: a table of words at +0xC indexed by the byte at +0xE0
     u8 unk_00[0xC];
