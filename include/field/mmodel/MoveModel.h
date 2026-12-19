@@ -6,12 +6,11 @@
 #include "proj/motion/TerrainInterface.h"
 #include "field/mmodel/DrawCodeBase.h"
 
-// lane A's names, moved here unchanged from Unk_RecordCollection.h
-struct Unk_Vec3f {
-    f32 x;
-    f32 y;
-    f32 z;
-};
+#include "Vec3.h"
+
+// lane A's name for the model's 3-float vectors; g6t978: the same type as Vec3, so the vectors copy into the
+// Vec3 locals the math helpers take (0x004E13D8 copies vec_1c / vec_864 with ldm/stm)
+typedef Vec3 Unk_Vec3f;
 
 // Compatibility typedef: Unk_RecordInterface is field::mmodel::DrawCodeBase (RTTI, lane R).
 typedef field::mmodel::DrawCodeBase Unk_RecordInterface;

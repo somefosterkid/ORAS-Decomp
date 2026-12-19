@@ -60,7 +60,8 @@ u32 f_DllField_00081394(FieldCmdCtx* c, u32 a, u32 b, u32 d);
 
 u8 sub_004DC00C(FieldGameSys* g);
 
-struct Unk_Vec3f;
+struct Vec3;
+typedef Vec3 Unk_Vec3f;   // g6t978: see field/mmodel/MoveModel.h
 void sub_003F1840(u32 a, Unk_Vec3f *b);
 #include "proto/f_DllField_0006F9F8.h"
 
