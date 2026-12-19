@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLKAWAIGARI_VTABLE_000E20EC_H
 
 #include "types.h"
-#include "main/Unk_main_vtable_005D4794.h"
+#include "DllKawaigari/Unk_DllKawaigari_vtable_000E1EB8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllKawaigari_vtable_000E20EC_Poly {
@@ -20,17 +20,18 @@ struct Unk_DllKawaigari_vtable_000E20EC_Poly {
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: kawaigari::MainProc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllKawaigari_vtable_000E20EC : public Unk_main_vtable_005D4794 {
+class Unk_DllKawaigari_vtable_000E20EC : public Unk_DllKawaigari_vtable_000E1EB8 {
 public:
     Unk_DllKawaigari_vtable_000E20EC();  // ctor DllKawaigari:0003FBF4
     virtual ~Unk_DllKawaigari_vtable_000E20EC();  // slots 0,1
-    virtual u32 vf2();  // slot 2
+    virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
+    u8 unk_18[0x8];
     Unk_DllKawaigari_vtable_000E20EC_Poly *m_20;  // +0x20, 3 fn, slots called 0x4
     u32 m_24;  // +0x24, 1 fn
     void * m_28;  // +0x28, 2 fn

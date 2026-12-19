@@ -2,7 +2,6 @@
 #define INCLUDE_UNK_DLLBOXSEARCH_VTABLE_000068DC_H
 
 #include "types.h"
-#include "main/Unk_main_vtable_005D4794.h"
 
 // Unk_DllBoxSearch_vtable_000068DC (module DllBoxSearch, as-rev2 vtable): generated from the code of its 9 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -18,7 +17,7 @@ struct Unk_DllBoxSearch_vtable_000068DC_Poly {
     virtual void vf5();
 };
 
-class Unk_DllBoxSearch_vtable_000068DC : public Unk_main_vtable_005D4794 {
+class Unk_DllBoxSearch_vtable_000068DC {
 public:
     Unk_DllBoxSearch_vtable_000068DC();  // constructor, DllBoxSearch:0000509C
     virtual ~Unk_DllBoxSearch_vtable_000068DC();  // slots 0,1 (D1,D0), DllBoxSearch:00005184
@@ -29,6 +28,9 @@ public:
     virtual void vf6();  // slot 6, DllBoxSearch:000052E8
     virtual void vf7();  // slot 7, DllBoxSearch:001E7BF0
     virtual void vf8();  // slot 8, DllBoxSearch:001E7BE0
+    u8 unk_4[0x10];
+    u32 m_14;  // +0x14, 2 fn
+    u8 unk_18[0x8];
     u32 m_20;  // +0x20, 2 fn
     Unk_DllBoxSearch_vtable_000068DC_Poly *m_24;  // +0x24, 5 fn, slots called: 0x14
 };

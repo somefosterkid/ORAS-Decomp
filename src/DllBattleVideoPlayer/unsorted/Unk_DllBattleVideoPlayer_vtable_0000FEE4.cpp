@@ -46,7 +46,7 @@ Unk_DllBattleVideoPlayer_vtable_0000FEE4::~Unk_DllBattleVideoPlayer_vtable_0000F
 
 //! DllBattleVideoPlayer:0x0000D75C Unk_DllBattleVideoPlayer_vtable_0000FEE43vf7
 u32 Unk_DllBattleVideoPlayer_vtable_0000FEE4::vf7(Unk_DllBattleVideoPlayer_Arg* a) {
-    u32 r = f_DllBattleVideoPlayer_00000208(a->m_allocation->m_24);
+    u32 r = f_DllBattleVideoPlayer_00000208(a->m_14->m_24);
     if (r) {
         f_DllBattleVideoPlayer_00000A40(1);
     }
