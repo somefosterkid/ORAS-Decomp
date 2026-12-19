@@ -12,7 +12,7 @@ DllBoxSearch	30	30	1372	0	0	0	0
 DllColosseum	23	23	2216	0	0	0	0
 DllCommWait	12	12	376	0	0	0	0
 DllCommendation	19	19	620	0	0	0	0
-DllConfig	14	14	788	0	0	0	0
+DllConfig	16	16	912	0	0	0	0
 DllContest	174	174	8616	0	0	0	0
 DllContestCommon	1	1	76	0	0	0	0
 DllContestOhirome	83	83	1632	0	0	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	23	23	608	0	0	0	0
 DllEggDemo	19	19	1784	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3280	3280	118868	0	0	0	0
+DllField	3281	3281	118924	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	26	26	1264	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -36,7 +36,7 @@ DllFieldEventPlayer	86	86	1068	0	0	0	0
 DllFieldEventPokeRideAction	4	4	204	0	0	0	0
 DllFieldEventScreenEffect	7	7	224	0	0	0	0
 DllFieldEventSecretBaseMyBasePc	46	46	2124	0	0	0	0
-DllFieldEventSecretBaseOthersBasePc	14	14	672	0	0	0	0
+DllFieldEventSecretBaseOthersBasePc	16	16	812	0	0	0	0
 DllFieldEventSkatePipe	34	34	1428	0	0	0	0
 DllFieldEventSlopeSlip	19	19	844	0	0	0	0
 DllFieldEventTakinobori	6	6	408	0	0	0	0
@@ -58,7 +58,7 @@ DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	41	41	1868	0	0	0	0
 DllPhotoViewer	50	50	2060	0	0	0	0
 DllPoke3Select	44	44	1804	0	0	0	0
-DllPokeList	92	92	4960	0	0	0	0
+DllPokeList	94	94	5100	0	0	0	0
 DllPorocCase	101	101	4020	0	0	0	0
 DllPssAssistPower	44	44	2168	0	0	0	0
 DllPssCharaMenu	31	31	1628	0	0	0	0
@@ -74,7 +74,7 @@ DllRandomTrade	37	37	1120	0	0	0	0
 DllReport	32	32	1440	0	0	0	0
 DllSangoIntro	47	47	2268	0	0	0	0
 DllSangoStaffroll	40	40	2048	0	0	0	0
-DllSangoZukan	270	270	17472	0	0	0	0
+DllSangoZukan	272	272	17628	0	0	0	0
 DllSecretBaseQR	56	56	1644	0	0	0	0
 DllSequence	695	695	18520	0	0	0	0
 DllShinkaDemo	19	19	1328	0	0	0	0
