@@ -638,6 +638,7 @@ where,symbol,source,key
 0x001520F4,sub_main_001520F4,src/main/landlint/main_001520F4.cpp,e832de07ca6c8ca2
 0x00152178,_ZN2nn3nex13GetTableEntryEj,src/main/nn/nex/NexCore.cpp,00839e8b574cf546
 0x00152500,_ZNK2nn3nex7qResult9IsSuccessEv,src/main/nn/nex/NexCore.cpp,4953cfd3c910bd12
+0x00152510,sub_main_00152510,src/main/twins/main_00152510.cpp,d37d43de5ae8043c
 0x001528A0,_ZNK2nn3nex8Holder0C9GetFlag0AEv,src/main/nn/nex/NexCore.cpp,6a7c056632b6519e
 0x001528B4,_ZNK2nn3nex8Holder0C10GetField08Ev,src/main/nn/nex/NexCore.cpp,a73aae082e2ea71f
 0x001529D8,sub_001529D8,src/main/generated/tiny_000.cpp,ab41174e9b484c6c
