@@ -62,6 +62,29 @@ public:
         return *this;
     }
     void Release() { m_Elements = 0; m_End = 0; m_Size.m_Capacity = 0; }
+    // g6t888: the game's inline re-seat after a successful Alloc (code.bin 0x00313468): clear, free the old storage
+    // through the old allocator, then take the new buffer as an empty array of capacity count, kind cleared
+    void Reset(T *elements, s32 count, os::IAllocator *allocator) {
+        m_End = m_Elements;
+        if (m_Allocator != 0 && m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+        m_Elements = elements;
+        m_Allocator = allocator;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | count;
+        m_Size.m_Kind = ARRAY_WRAPPER;
+        m_End = elements;
+    }
+    // append without a capacity check (the callers reserved count first); the null test is placement new's
+    void PushBackFast(T value) {
+        T *slot = m_End;
+        m_End = slot + 1;
+        if (slot != 0) {
+            *slot = value;
+        }
+    }
+    s32 Size() const { return static_cast<s32>(m_End - m_Elements); }
+    T &operator[](s32 i) { return m_Elements[i]; }
 
     os::IAllocator *m_Allocator;
     T *m_Elements;
