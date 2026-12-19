@@ -1,6 +1,6 @@
 #include "types.h"
+#include "gdata/main.h"
 
-extern u32 data_0062F7D8;
 
 // returns the global word data_0062F7D8
 //! 0x0012BA8C sub_0012BA8C

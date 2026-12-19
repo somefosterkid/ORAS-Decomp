@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllSangoZukan/DllSangoZukan_DllQuery_0002B1B4.h"
+#include "gdata/DllSangoZukan.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllSangoZukan_0002B904;
 extern s32 data_DllSangoZukan_0002B90C;
 extern s32 data_DllSangoZukan_000312F4;
 extern s32 sub_DllSangoZukan_000312F4;
-extern void *data_DllSangoZukan_000383D4;
 extern "C" s32 sub_DllSangoZukan_0002B1B4(void **out, u32 sel)
 {
     switch (sel) {

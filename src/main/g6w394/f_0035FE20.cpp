@@ -3,10 +3,10 @@
 #include "main/Unk_sub_main_0035FE20_Arg0.h"
 #include "main/Unk_main_004A6F7C.h"
 #include "proto/sub_004EA060.h"
+#include "gdata/main.h"
 
 extern "C" s32 sub_main_00360660(Unk_sub_main_0035FE20_Arg0 *self, u32 kind, u32 arg);
 extern "C" s32 sub_main_004EA4FC(void *a, u32 b, u32 c, u32 d);
-extern u16 data_0057B468[3];
 
 //! 0x0035FE20 sub_main_0035FE20
 extern "C" s32 sub_main_0035FE20(Unk_sub_main_0035FE20_Arg0 *self)

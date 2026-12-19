@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllUSSecretBase/DllUSSecretBase_DllQuery_00010E70.h"
+#include "gdata/DllUSSecretBase.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllUSSecretBase_00010F20;
 extern s32 data_DllUSSecretBase_00010F24;
 extern s32 data_DllUSSecretBase_000133D4;
 extern s32 sub_DllUSSecretBase_000133D4;
-extern void *data_DllUSSecretBase_00019CD0;
 extern "C" s32 sub_DllUSSecretBase_00010E70(void **out, u32 sel)
 {
     switch (sel) {

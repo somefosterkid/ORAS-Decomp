@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllTitle/DllTitle_DllQuery_0001CFE4.h"
+#include "gdata/DllTitle.h"
 extern char abs_30000085[];
 extern char abs_300000AB[];
 extern char abs_00000000[];
-extern s32 data_DllTitle_0001D66C;
 extern s32 data_DllTitle_0001D680;
 extern s32 data_DllTitle_0001F3F8;
 extern s32 sub_DllTitle_0001F3F8;
-extern void *data_DllTitle_00022E28;
 extern "C" s32 sub_DllTitle_0001CFE4(void **out, u32 sel)
 {
     switch (sel) {

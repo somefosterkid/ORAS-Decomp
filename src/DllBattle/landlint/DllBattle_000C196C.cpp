@@ -95,7 +95,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_DllBattle_000DEC98;
 
 typedef u8 u8;
 typedef u8 u8;
@@ -112,6 +111,7 @@ typedef unsigned long long u64;
 typedef long long s64;
 typedef unsigned long long u64;
 #include "BattleTeamLink.h"
+#include "gdata/DllBattle.h"
 extern "C" void sub_DllBattle_0001A5C0(void);
 extern "C" void sub_DllBattle_000C196C(s32 arg0, void * arg1, s32 arg2, s32 *arg3) {
     u8 *temp_r0;

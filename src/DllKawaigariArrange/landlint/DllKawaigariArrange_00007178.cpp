@@ -18,6 +18,7 @@
 #include "DllKawaigariArrange/sub_DllKawaigariArrange_000005F0.h"
 #include "DllKawaigariArrange/Unk_sub_DllKawaigariArrange_00007178_Arg1.h"
 #include "DllKawaigariArrange/Unk_sub_DllKawaigariArrange_00007178_Arg0.h"
+#include "gdata/DllKawaigariArrange.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -55,9 +56,6 @@ typedef unsigned long long u64;
 
 
 
-extern s32 data_DllKawaigariArrange_0000850C;
-extern s32 data_DllKawaigariArrange_00008534;
-extern s32 data_DllKawaigariArrange_00008564;
 
 extern "C" void sub_DllKawaigariArrange_00007178(Unk_sub_DllKawaigariArrange_00007178_Arg0 *arg0, Unk_sub_DllKawaigariArrange_00007178_Arg1 *arg1, s32 arg2) {
     Unk_sub_DllKawaigariArrange_00007178_Arg1 *arg1_c = arg1;

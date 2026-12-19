@@ -4,6 +4,7 @@
 #include "proto/sub_main_00128768.h"
 #include "main/sub_main_003A67D0.h"
 #include "Unk_main_vtable_005DF938.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -13,10 +14,6 @@ typedef unsigned long long u64;
 
 
 
-extern s32 data_0058B904;
-extern s32 data_0058B914;
-extern s32 data_0058B924;
-extern s32 data_0058B934;
 
 //! 0x00419A28 sub_main_00419A28
 extern "C" void sub_main_00419A28(Unk_main_vtable_005DF938 *arg0, s32 arg1, s16 arg2) {

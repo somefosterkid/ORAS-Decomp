@@ -11,6 +11,7 @@
 #include "proto/sub_DllDendouDemo_00000520.h"
 #include "DllDendouDemo/Unk_sub_DllDendouDemo_00002864_Arg1.h"
 #include "DllDendouDemo/Unk_DllDendouDemo_vtable_00004360.h"
+#include "gdata/DllDendouDemo.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -31,9 +32,6 @@ extern "C" s32 sub_DllDendouDemo_00000560(...);
 
 
 
-extern s32 data_DllDendouDemo_00004144;
-extern s32 data_DllDendouDemo_0000416C;
-extern s32 data_DllDendouDemo_0000419C;
 
 extern "C" void sub_DllDendouDemo_00002864(Unk_DllDendouDemo_vtable_00004360 *arg0, Unk_sub_DllDendouDemo_00002864_Arg1 *arg1) {
     s32 var_r0;

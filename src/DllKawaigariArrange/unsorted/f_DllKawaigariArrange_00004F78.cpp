@@ -2,9 +2,9 @@
 #include "types.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h"
 #include "DllKawaigariArrange/Unk_f_DllKawaigariArrange_00004F78_Arg0.h"
+#include "gdata/DllKawaigariArrange.h"
 
 s32 sub_00367404(void *a, u32 b, u32 c, u32 d);
-extern u32 data_DllKawaigariArrange_000084E4[];
 
 //! DllKawaigariArrange:0x00004F78 f_DllKawaigariArrange_00004F78
 void f_DllKawaigariArrange_00004F78(Unk_f_DllKawaigariArrange_00004F78_Arg0 *a0, s32 a, s32 b, u32 c)

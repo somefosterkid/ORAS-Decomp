@@ -1,4 +1,5 @@
 #include "DllBattle/BtlScriptCmd.h"
+#include "gdata/DllBattle.h"
 
 extern void f_DllBattle_00076B00(BtlScriptSlot* s, u32 a, u32 b);
 extern void f_DllBattle_00075FD0(BtlScriptSlot* s, const BtlScriptParams7* p);
@@ -8,7 +9,6 @@ extern void f_DllBattle_0007AFE8(void* p, u32 h, u32 x, u32 b);
 extern void f_DllBattle_0002ADF0(BtlScriptSlot* a, BtlScriptSlot* b);
 extern u32 sub_004D2D0C(void* p);
 extern bool f_DllBattle_0007AFCC(void* p);
-extern u8 data_DllBattle_000DB274[6];
 
 //! DllBattle:0x0000B5D4 f_DllBattle_0000B5D4
 bool BtlScriptCmd::f_DllBattle_0000B5D4(u32 a, const u32* args) {

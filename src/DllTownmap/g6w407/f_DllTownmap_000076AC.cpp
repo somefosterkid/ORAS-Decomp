@@ -3,6 +3,7 @@
 #include "proto/sub_DllTownmap_00000278.h"
 #include "DllTownmap/sub_DllTownmap_000007F0.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F1A4.h"
+#include "gdata/DllTownmap.h"
 
 extern Unk_DllTownmap_ListEntry76AC* sub_004C6D04(void* list, void* key, u32 a);
 extern u32* sub_00366900(void* list, void* key, u32 a);
@@ -10,7 +11,6 @@ extern int sub_00366E94(void* list, void* key);
 extern void* sub_004C4DE0(void* self, u32 a);
 extern "C" void sub_DllTownmap_000007F8(u32 a, void* b, u32 c, u32 d, u32 e);
 extern "C" void sub_DllTownmap_00000800(void* self, u32 a, u32 b, u32 c);
-extern const u32 data_DllTownmap_0000E760[6];
 
 //! DllTownmap:0x000076AC f_DllTownmap_000076AC
 void f_DllTownmap_000076AC(Unk_DllTownmap_vtable_0000F1A4* self, void* key)

@@ -2,6 +2,7 @@
 #include "types.h"
 #include "proto/sub_DllKawaigari_00000458.h"
 #include "proto/sub_DllKawaigari_00000460.h"
+#include "gdata/DllKawaigari.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -86,9 +87,7 @@ extern "C" s32 sub_DllKawaigari_00000C30(s32, s32 *, f32);
 
 
 
-extern s32 data_DllKawaigari_00062CCC;
 extern s32 data_DllKawaigari_0010CD64;
-extern s32 data_DllKawaigari_0010CE00;
 
 extern "C" s32 sub_DllKawaigari_00040D8C(s32 arg0, u8 *arg1) {
     if (!(data_DllKawaigari_0010CE00 & 1) && (sub_DllKawaigari_00000458(&data_DllKawaigari_0010CE00) != 0)) {

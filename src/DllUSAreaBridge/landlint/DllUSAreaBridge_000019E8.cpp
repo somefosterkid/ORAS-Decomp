@@ -4,6 +4,7 @@
 #include "DllUSAreaBridge/sub_DllUSAreaBridge_00000200.h"
 #include "DllUSAreaBridge/Unk_sub_DllUSAreaBridge_000019E8_temp_r0.h"
 #include "DllUSAreaBridge/Unk_sub_DllUSAreaBridge_000019E8_Arg0.h"
+#include "gdata/DllUSAreaBridge.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -13,7 +14,6 @@ typedef unsigned long long u64;
 
 
 
-extern s32 data_DllUSAreaBridge_00003008;
 
 extern "C" void sub_DllUSAreaBridge_000019E8(Unk_sub_DllUSAreaBridge_000019E8_Arg0 *arg0) {
     Unk_sub_DllUSAreaBridge_000019E8_Arg0 *arg0_c = arg0;

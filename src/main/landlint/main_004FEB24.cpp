@@ -82,7 +82,7 @@ typedef s64 M2C_UNK64;
 
 
 #include "glob/Unk_data_00695F20.h"
-extern Unk_data_00695F20 data_00695F20;
+#include "gdata/main.h"
 
 extern "C" void sub_main_004FEB24(void) {
     u8 *temp_r1;

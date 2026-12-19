@@ -9,6 +9,7 @@
 #include "proto/sub_DllTitle_000005B8.h"
 #include "DllTitle/Unk_sub_DllTitle_00017078_Arg0_0.h"
 #include "DllTitle/Unk_sub_DllTitle_00017078_Arg0.h"
+#include "gdata/DllTitle.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -25,7 +26,6 @@ extern "C" s32 sub_DllTitle_000005C0(...);
 
 
 
-extern s32 data_DllTitle_0001E42C;
 
 extern "C" s32 sub_DllTitle_00017078(Unk_sub_DllTitle_00017078_Arg0 *arg0) {
     s32 temp_r0;

@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllHeading/DllHeading_DllQuery_0000A4A4.h"
+#include "gdata/DllHeading.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllHeading_0000A554;
 extern s32 data_DllHeading_0000A558;
 extern s32 data_DllHeading_00015324;
 extern s32 sub_DllHeading_00015324;
-extern void *data_DllHeading_00018074;
 extern "C" s32 sub_DllHeading_0000A4A4(void **out, u32 sel)
 {
     switch (sel) {

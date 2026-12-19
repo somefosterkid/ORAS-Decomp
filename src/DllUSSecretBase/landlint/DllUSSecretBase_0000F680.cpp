@@ -1,5 +1,6 @@
 //! DllUSSecretBase:0x0000F680 sub_DllUSSecretBase_0000F680
 #include "types.h"
+#include "gdata/DllUSSecretBase.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -86,7 +87,6 @@ extern "C" u8 sub_DllUSSecretBase_00006FE4(...);
 
 
 
-extern u8 data_DllUSSecretBase_00011000;
 
 extern "C" u8 sub_DllUSSecretBase_0000F680(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp4;

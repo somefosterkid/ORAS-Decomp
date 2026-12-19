@@ -1,8 +1,8 @@
 #include "Unk_DllSangoZukan_vtable_00030BE8.h"
 #include "proto/sub_001235A8.h"
+#include "gdata/DllSangoZukan.h"
 
 
-extern u32 data_0002C018;
 void* sub_00132374(void* dev);
 void* sub_0012BCDC(void* heap, void* a, u32 size);
 void sub_0014B918(void* dev, u32 a, void* b, u32 c);

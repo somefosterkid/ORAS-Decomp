@@ -81,8 +81,8 @@ typedef s64 M2C_UNK64;
 
 
 #include "Unk_MainState.h"
+#include "gdata/main.h"
 
-extern s32 data_00582008;
 
 extern "C" s32 sub_main_003CBA14(u32 arg0) {
     if (!(arg0 < 5U)) {

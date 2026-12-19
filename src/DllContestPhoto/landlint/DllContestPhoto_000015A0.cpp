@@ -86,10 +86,10 @@ extern "C" s32 sub_DllContestPhoto_00000588(s32 **);
 
 
 
-extern s32 data_DllContestPhoto_00003328;
 
 
 #include "DllContestPhoto/Unk_DllContestPhoto_vtable_00003328.h"
+#include "gdata/DllContestPhoto.h"
 //! DllContestPhoto:0x000015A0 _ZN35Unk_DllContestPhoto_vtable_00003328D1Ev
 Unk_DllContestPhoto_vtable_00003328::~Unk_DllContestPhoto_vtable_00003328() {
     s32 ** arg0 = (s32 **)this;

@@ -7,6 +7,7 @@
 #include "DllBox/Unk_sub_DllBox_00014610_temp_r5.h"
 #include "DllBox/Unk_sub_DllBox_00014610_temp_r6.h"
 #include "DllBox/Unk_sub_DllBox_00014610_Arg0.h"
+#include "gdata/DllBox.h"
 extern "C" s32 sub_DllBox_000001B8(void *a0, s32 a1, s32 a2, s32 a3);
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -15,8 +16,6 @@ typedef unsigned long long u64;
 
 
 
-extern s32 data_DllBox_000204F8;
-extern s32 data_DllBox_000208D0;
 
 extern "C" s32 sub_DllBox_00009F38(Unk_sub_DllBox_00014610_Arg0 *arg0) {
     s32 var_r4;
