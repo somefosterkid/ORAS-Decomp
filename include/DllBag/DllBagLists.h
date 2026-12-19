@@ -37,7 +37,7 @@ struct DllBagFlagBlock {
 struct DllBagSelectSelf {
     u8 pad0[8];
     DllBagFlagBlock m_8;
-    u8 pad1[0x1c];
+    u8 pad1[0x18];
     DllBagSelectCtx *m_58;
     s32 m_5c;
 };
