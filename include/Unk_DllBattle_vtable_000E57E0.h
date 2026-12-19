@@ -494,6 +494,7 @@ extern const Unk_DllBattle_Tbl_E0BA4 data_DllBattle_000E0BA4;
 extern const Unk_DllBattle_Pair data_DllBattle_000E0C80;
 
 class Unk_DllBattle_vtable_000E57E0;
+class Unk_DllBattle_Actor;  // DllBattle/Unk_DllBattle_Actor.h
 int f_DllBattle_0005D954(Unk_DllBattle_vtable_000E57E0 *self, int a);
 void f_DllBattle_0005E740(void *p);
 void f_DllBattle_0005E0A8(Unk_DllBattle_vtable_000E57E0 *self, u32 a);
@@ -804,7 +805,10 @@ public:
     u32 m_2cc;  // +0x2cc: width from 1 function(s)
     u32 m_2d0;  // +0x2d0: width from 1 function(s)
     u32 field_2D4;  // +0x2d4, a guess: from 2 functions
-    u8 unk_2D8[0x140];
+    u8 unk_2D8[0x328 - 0x2D8];
+    s32 m_328[10];  // +0x328: per group, the number of actors in m_350 (g6t999, sub_DllBattle_0008E0D8)
+    Unk_DllBattle_Actor **m_350[10];  // +0x350: per group, its actors
+    u8 unk_378[0x418 - 0x378];
     u32 m_418;  // +0x418: width from 1 function(s)
     u32 m_41c;  // +0x41c: width from 1 function(s)
     u32 m_420;  // +0x420: width from 1 function(s)
