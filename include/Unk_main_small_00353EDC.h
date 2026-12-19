@@ -2,6 +2,7 @@
 #define UNK_MAIN_SMALL_00353EDC_H
 
 #include "types.h"
+#include "HeapNew.h"
 
 // small accessor-like functions of code.bin 0x00353EDC..0x0037B9E4 and the
 // minimal views of the objects they touch (offsets only where used)
@@ -214,9 +215,10 @@ struct Unk_main_Elem24 {
 struct Unk_main_Elem28 {
     u8 m_b[28];
 };
-struct Unk_main_Heap {
+// g6t958: an object that holds a heap at +4 (was named Unk_main_Heap, a blob; the heap itself is in HeapNew.h)
+struct Unk_main_HeapHolder {
     u8 m_unk0[4];
-    void *m_4;
+    Unk_main_Heap *m_4;
 };
 struct Unk_main_ArrHolder {
     u8 m_unk0[0x40];
@@ -224,8 +226,8 @@ struct Unk_main_ArrHolder {
     u32 m_44;
     Unk_main_Elem28 *m_48;
 };
-void sub_00364E2C(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n);
-void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n);
+void sub_00364E2C(Unk_main_ArrHolder *o, Unk_main_HeapHolder *h, u32 n);
+void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_HeapHolder *h, u32 n);
 
 class Unk_main_Deletable {
 public:
