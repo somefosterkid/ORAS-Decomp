@@ -4,7 +4,6 @@
 
 #include "types.h"
 
-class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllLiveCup_vtable_0000BC48_Poly {
     virtual void vf0();
@@ -19,7 +18,7 @@ struct Unk_DllLiveCup_vtable_0000BC48_Poly {
 //   base ...::ViewBase at +0x0
 class Unk_DllLiveCup_vtable_0000BC48 {
 public:
-    Unk_DllLiveCup_vtable_0000BC48(Unk_DllField_vtable_00107604 *a1);  // ctor DllLiveCup:000010CC
+    Unk_DllLiveCup_vtable_0000BC48(u32 a1);  // ctor DllLiveCup:000010CC
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

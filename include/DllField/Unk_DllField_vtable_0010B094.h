@@ -34,6 +34,7 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     u8 unk_A4[0x10];
     u32 m_b4;  // +0xb4, landlint_m2c owner fold
     u8 unk_B8[0x66];
+    u8 unk_120[0x20];  // typeinfer: highest offset the code touches
 };
 
 #endif

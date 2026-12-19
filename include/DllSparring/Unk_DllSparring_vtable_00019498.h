@@ -5,14 +5,13 @@
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
 
-class Unk_main_vtable_005DDC08;
 
 // module DllSparring; vtable of 50 slots
 // RTTI: ...::SparringJiraiActor
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_00019498 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    Unk_DllSparring_vtable_00019498(Unk_main_vtable_005DDC08 *a1);  // ctor DllSparring:00010D08
+    Unk_DllSparring_vtable_00019498(u32 a1);  // ctor DllSparring:00010D08
     virtual ~Unk_DllSparring_vtable_00019498();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     f32 m_10;  // +0x10, classgrow: game access sites

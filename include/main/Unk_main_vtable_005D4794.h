@@ -57,6 +57,7 @@ struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
     u32 m_40;  // +0x40, classgrow: game access sites
     u8 unk_44[0x8];
     void *m_4c;  // +0x4c, classgrow: game access sites
+    u8 unk_44_t[0xc];  // typeinfer: object size from the allocation sites
 };
 
 #endif
