@@ -4,8 +4,8 @@
 
 #include "types.h"
 
-struct Unk_32A2C_Cell;
+struct Unk_DllField_Cell_00033430;
 
-extern "C" void sub_DllField_000019E0(u32 a0, Unk_32A2C_Cell* a1, u32 a2);
+extern "C" void sub_DllField_000019E0(u32 a0, Unk_DllField_Cell_00033430* a1, u32 a2);
 
 #endif

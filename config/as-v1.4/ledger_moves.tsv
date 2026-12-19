@@ -17,3 +17,6 @@ DllTrialHouseResult:0x00002648 DllTrialHouseResult:0x00002648 Unk_DllTrialHouseR
 DllTrialHouseResult:0x00002680 DllTrialHouseResult:0x00002680 Unk_DllTrialHouseResultVtable_000033CCD2Ev _ZN24Unk_main_vtable_005DE6F4D2Ev
 0x001120AC 0x001120AC _Z12sub_001120ACP10Unk_VfObj7PvS1_S1_i _Z12sub_001120ACP13Unk_main_Heapjjji  # g6t958 heap API typed
 0x00123574 0x00123574 _Z12sub_00123574PvP10Unk_VfObj7 _Z12sub_00123574jP13Unk_main_Heap  # g6t958 heap API typed
+DllField:0x00030AA4 DllField:0x00030AA4 Unk_32A2C_Arg0::f_DllField_00030AA4 Unk_DllField_this_00033430::f_DllField_00030AA4  # g6t1013 duplicate class header merged
+DllField:0x00032708 DllField:0x00032708 Unk_32A2C_Arg0::f_DllField_00032708 Unk_DllField_this_00033430::f_DllField_00032708  # g6t1013 duplicate class header merged
+DllField:0x00032A2C DllField:0x00032A2C Unk_32A2C_Arg0::f_DllField_00032A2C Unk_DllField_this_00033430::f_DllField_00032A2C  # g6t1013 duplicate class header merged

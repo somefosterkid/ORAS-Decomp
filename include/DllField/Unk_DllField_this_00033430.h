@@ -59,6 +59,8 @@ struct Unk_DllField_RouteArg_00033430 {
 struct Unk_DllField_CellOwner_00033430 {
     u8 unk_0[0xc];
     u32 m_c;
+    u8 unk_10[0x14];
+    u8 m_24;    // +0x24: busy while the owner is still moving (0x32A2C waits for 0)
 };
 
 // module DllField; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
@@ -71,6 +73,11 @@ public:
     Unk_DllField_CamOwner_00033430 *m_20;  // 1 fn
     u8 unk_24[0x10];
     Unk_DllField_Cell_00033430 *m_34;  // 1 fn: the 41-cell route
+    // g6t1013: merged in from the duplicate Unk_32A2C_Arg0 (Unk_f_DllField_00032A2C.h)
+    bool f_DllField_00032A2C(u32 a1);
+    void f_DllField_00032708();
+    void f_DllField_00032824(u32 a1);
+    void f_DllField_00030AA4();
 };
 
 // 32-bit layout: at least 0x38 bytes (highest member seen); allocation size unknown
