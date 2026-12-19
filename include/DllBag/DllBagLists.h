@@ -13,6 +13,11 @@ struct DllBagListHost {
     u8 m_69;
 };
 
+struct DllBagSortEntry {
+    u16 m_0;
+    u16 m_2;
+};
+
 struct DllBagSelectCtx {
     DllBagListHost *m_0;
     u8 pad[0xc];
@@ -21,6 +26,8 @@ struct DllBagSelectCtx {
     u8 pad2[0x34];
     u16 m_4c;
     u16 m_4e;
+    u8 pad4[0xec];
+    u32 m_13c[400];
 };
 
 struct DllBagFlagObj {
