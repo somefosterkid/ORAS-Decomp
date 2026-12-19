@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gdata/main.h"
+extern const u8 data_0062B11C[];
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
