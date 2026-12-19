@@ -1,9 +1,13 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DED60_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DED60_H
 
 #include "types.h"
 #include "Unk_main_vtable_005DED90.h"
+#include "Vec3.h"
+#include "main/Vec3Zero.h"
+#include "proto/sub_001235A8.h"
+#include <stddef.h>
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DED60_Poly {
@@ -21,6 +25,20 @@ struct Unk_main_vtable_005DED60_Poly {
 //   base proj::motion::Motion at +0x0 (Unk_main_vtable_005DED90)
 class Unk_main_vtable_005DED60 : public Unk_main_vtable_005DED90 {
 public:
+    // g6t1001: the heap operator new (null-checked: throw()) and the constructor inlined at code.bin 0x0047302C
+    static void *operator new(size_t size, void *heap) throw() { return sub_001235A8(size, heap); }
+    Unk_main_vtable_005DED60()
+    {
+        m_174 = 0;
+        m_178 = 0.0f;
+        m_150 = Vec3Zero();
+        m_15c = Vec3Zero();
+        m_168.x = 1.0f; m_168.y = 1.0f; m_168.z = 1.0f;
+        m_180 = 0;
+        m_184 = Vec3Zero();
+        m_190 = Vec3Zero();
+        m_19c.x = 1.0f; m_19c.y = 1.0f; m_19c.z = 1.0f;
+    }
     virtual ~Unk_main_vtable_005DED60();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
@@ -30,9 +48,19 @@ public:
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
-    u8 unk_14e[0x26];
+    u8 unk_14e[0x2];
+    Vec3 m_150;  // +0x150 g6t1001: two zero, zero, one vector sets (a transform: translate, rotate, scale?)
+    Vec3 m_15c;
+    Vec3 m_168;
     u32 m_174;  // +0x174, 2 fn
+    f32 m_178;
+    u8 unk_17C[0x4];
+    u8 m_180;
+    u8 unk_181[0x3];
+    Vec3 m_184;
+    Vec3 m_190;
+    Vec3 m_19c;
 };
 
-// 32-bit layout: at least 0x178 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x1A8 bytes (g6t1001: code.bin 0x0047302C allocates 0x1A8); was: at least 0x178 bytes (highest member seen); allocation sites disagree or are absent
 #endif
