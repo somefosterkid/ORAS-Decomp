@@ -9,7 +9,7 @@
 class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStartMenu_vtable_00002218_Poly {
-    virtual void vf0();
+    virtual void vf0(u32 a1);  // g6t967: called with m_a8 (DllStartMenu:00000FC4)
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();  // g6t967: called with this only (DllStartMenu:00000F70)
