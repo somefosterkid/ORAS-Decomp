@@ -38,7 +38,9 @@ struct ResMeshData {
     u8 m_Pad18[0x20 - 0x18];
     s32 m_OwnerModelOffset;      // +0x20
     u8 m_IsVisible;              // +0x24
-    u8 m_Pad25[0x70 - 0x25];
+    u8 m_Pad25[0x2c - 0x25];
+    u32 m_Flags;                 // +0x2c: bit 3 = set up (skipped by ResModel setup)
+    u8 m_Pad30[0x70 - 0x30];
     s32 m_70Offset;              // +0x70
     u8 m_Pad74[0x84 - 0x74];
 };
@@ -76,14 +78,34 @@ struct ResModelData {
     s32 m_MeshesOffset;          // +0xb8: table of self-relative mesh pointers
     s32 m_MaterialsCount;        // +0xbc
     s32 m_MaterialsDicOffset;    // +0xc0
-    u8 m_PadC4[0xcc - 0xc4];
+    s32 m_ShapesCount;           // +0xc4
+    s32 m_ShapesOffset;          // +0xc8: table of self-relative shape pointers
     s32 m_MeshNodeVisibilitiesCount;      // +0xcc
     s32 m_MeshNodeVisibilitiesDicOffset;  // +0xd0
     ResDicData *Materials() { return ResOffset<ResDicData>(&m_MaterialsDicOffset); }
     ResMeshData *Mesh(s32 i) { return ResOffset<ResPtr<ResMeshData> >(&m_MeshesOffset)[i].Get(); }
+    ResShapeData *Shape(s32 i) { return ResOffset<ResPtr<ResShapeData> >(&m_ShapesOffset)[i].Get(); }
     ResDicData *MeshNodeVisibilities() { return ResOffset<ResDicData>(&m_MeshNodeVisibilitiesDicOffset); }
     u8 m_D4;                     // +0xd4
 };
+
+// a shape / material of the model resource: +0x18 holds its flags (shape bit 0, material bit 6: already set up)
+struct ResShapeData {
+    u8 m_Pad00[0x18];
+    u32 m_Flags;                 // +0x18
+};
+struct ResMaterialData {
+    u8 m_Pad00[0x18];
+    u32 m_Flags;                 // +0x18
+};
+
+// resource handles: one data pointer each, passed by address as the member functions' this (names guessed)
+struct ResModel { ResModelData *m_Data; };
+struct ResShape { ResShapeData *m_Data; };
+struct ResMaterial { ResMaterialData *m_Data; };
+struct ResMesh { ResMeshData *m_Data; };
+struct ResGraphicsFileData;
+struct ResGraphicsFile { ResGraphicsFileData *m_Data; };
 
 // the builders' result word: bit 31 set = failure (the game ORs it in and tests it as a bit)
 struct Result {
