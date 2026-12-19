@@ -9,7 +9,7 @@
 
 struct Unk_DllField_vtable_00109150 {
     virtual ~Unk_DllField_vtable_00109150();   // slots 0 and 1
-    virtual void vf2();
+    virtual void vf2(u32 a1);
     virtual void vf3();
     virtual void vf4();
 

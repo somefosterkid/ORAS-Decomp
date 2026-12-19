@@ -34,8 +34,8 @@ class Unk_DllField_vtable_001078F8 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllField_vtable_001078F8();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4, overrides the base's (typeinfer saw r1 read: a1 lower bound)
+    virtual void vf3(u32 a1);  // slot 3
+    virtual void vf4(u32 a1);  // slot 4, overrides the base's (typeinfer saw r1 read: a1 lower bound)
     virtual void vf5();  // slot 5
     u32 m_18;  // +0x18, 2 fn
     u32 m_1c;  // typeinfer: +0x1c, 1 fn

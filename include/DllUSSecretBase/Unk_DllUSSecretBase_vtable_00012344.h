@@ -22,15 +22,15 @@ public:
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13();  // slot 13
+    virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13
     virtual void vf14();  // slot 14
-    virtual void vf15();  // slot 15
-    virtual void vf16();  // slot 16
-    virtual void vf17();  // slot 17
-    virtual void vf18();  // slot 18
-    virtual void vf19();  // slot 19
-    virtual void vf20();  // slot 20
-    virtual void vf21();  // slot 21
+    virtual void vf15(u32 a1, u32 a2);  // slot 15
+    virtual void vf16(u32 a1);  // slot 16
+    virtual void vf17(u32 a1);  // slot 17
+    virtual void vf18(u32 a1);  // slot 18
+    virtual void vf19(u32 a1);  // slot 19
+    virtual void vf20(u32 a1);  // slot 20
+    virtual void vf21(u32 a1, u32 a2);  // slot 21
     u16 m_4;  // +0x4, 6 fn
     u8 unk_6[0x2];
     u32 m_8;  // +0x8, 81 fn

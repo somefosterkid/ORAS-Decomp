@@ -33,7 +33,7 @@ class Unk_DllSangoZukan_vtable_000310E0 : public Unk_iface_N3gfl4math9TransBaseI
 public:
     Unk_DllSangoZukan_vtable_000310E0();  // ctor DllSangoZukan:0000B93C DllSangoZukan:0000B9CC DllSangoZukan:00024928
     virtual ~Unk_DllSangoZukan_vtable_000310E0();  // slots 0,1
-    virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

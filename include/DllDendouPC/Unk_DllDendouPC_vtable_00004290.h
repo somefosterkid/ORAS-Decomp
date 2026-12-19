@@ -18,7 +18,7 @@ struct Unk_DllDendouPC_vtable_0000434C {
             m_allocation = 0;
         }
     }
-    virtual void vf2() = 0;
+    virtual void vf2(u32 a1) = 0;
     virtual void vf3() = 0;
     virtual void vf4() {}
     virtual void vf5() = 0;

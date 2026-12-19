@@ -42,9 +42,9 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void vf11(u32 a1, u32 a2);
+    virtual void vf12(u32 a1);
+    virtual void vf13(u32 a1);
     virtual void vf14();
     u8 m_unk7C[0x88 - 0x7c];
     Unk_DllPoke3SelectVtable_00007988_Poly *m_88;

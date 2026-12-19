@@ -13,9 +13,9 @@ class Unk_DllField_vtable_0010A720 : public Unk_iface_field_script_PostmanAction
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound of the slot family)
+    virtual void vf2();  // slot 2 (parameters: lower bound of the slot family)
     virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual void vf4();  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound of the slot family)
     u32 m_4;  // +0x4, 1 fn

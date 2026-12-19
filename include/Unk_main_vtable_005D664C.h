@@ -13,7 +13,7 @@ class Unk_main_vtable_005D664C : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005D664C();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6

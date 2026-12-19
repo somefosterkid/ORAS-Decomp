@@ -14,8 +14,8 @@ public:
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 6 (parameters: lower bound from code)
+    virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
+    virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     void *m_4;  // +0x4, classgrow: game access sites
     void *m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites

@@ -14,8 +14,8 @@ class Unk_DllUSGymWater_vtable_000032F0 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllUSGymWater_vtable_000032F0();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual void vf3(u32 a1);  // slot 3
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
     virtual void vf5();  // slot 5
     void * m_18;  // +0x18, 1 fn
     Unk_DllUSGymWater_vtable_00003310 *m_1c;  // classgrow: game access sites: was void *

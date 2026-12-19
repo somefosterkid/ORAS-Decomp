@@ -11,8 +11,8 @@
 struct Unk_main_vtable_005DF4E8 : public Unk_main_vtable_005D47C0 {
     Unk_main_vtable_005DF4E8(void* p0);   // inlined into its 'new' sites (g6t207)
     virtual ~Unk_main_vtable_005DF4E8();   // slots 0 and 1
-    virtual void vf6();
-    virtual void vf7();
+    virtual void vf6(u32 a1);
+    virtual void vf7(u32 a1);
 
     void* m_18;   // +0x18 [ldr]
     s8 m_1C;   // +0x1C [ctor]

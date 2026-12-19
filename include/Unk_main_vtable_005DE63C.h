@@ -25,10 +25,10 @@ public:
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
-    virtual void vf20();  // slot 20
+    virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20
     virtual void vf21();  // slot 21
-    virtual void vf22();  // slot 22
-    virtual void vf23();  // slot 23
+    virtual void vf22(u32 a1, u32 a2);  // slot 22
+    virtual void vf23(u32 a1);  // slot 23
     virtual void vf25();  // slot 25
     virtual void vf26();  // slot 26
     virtual void vf27();  // slot 27

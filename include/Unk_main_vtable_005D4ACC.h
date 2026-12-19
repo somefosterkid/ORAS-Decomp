@@ -25,7 +25,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
-    virtual void vf15();  // slot 15
+    virtual void vf15(u32 a1, u32 a2);  // slot 15
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     u32 m_4;  // +0x4, 5 fn

@@ -17,10 +17,10 @@ struct Unk_main_vtable_005D7ACC_Poly {
 class Unk_main_vtable_005D7ACC {
 public:
     virtual ~Unk_main_vtable_005D7ACC();  // slots 0,1
-    virtual void vf2(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 3 (parameters: lower bound from code)
+    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1, f32 f0, f32 f1, f32 f2);  // slot 5 (parameters: lower bound from code)
+    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)

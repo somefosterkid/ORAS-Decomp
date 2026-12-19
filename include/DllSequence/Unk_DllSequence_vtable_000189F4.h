@@ -18,10 +18,10 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
+    virtual void vf8();  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(f32 f0, f32 f1, f32 f2, f32 f3);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11();  // slot 11 (parameters: lower bound from code)
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 3 fn

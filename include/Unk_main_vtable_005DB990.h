@@ -10,7 +10,7 @@
 struct Unk_main_vtable_005DB990 {
     virtual ~Unk_main_vtable_005DB990();   // slots 0 and 1
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
     virtual void vf4();
     virtual void vf5();
     virtual bool vf6();

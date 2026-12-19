@@ -14,8 +14,8 @@
 struct Unk_DllField_vtable_001078B8 : public Unk_main_vtable_005D47C0 {
     virtual ~Unk_DllField_vtable_001078B8();   // slots 0 and 1
     virtual void vf2();  // overrides the base's (an earlier guess said bool)
-    virtual void vf3();
-    virtual void vf4();
+    virtual void vf3(u32 a1);
+    virtual void vf4(u32 a1);
     virtual void vf5();
 
     void* m_18;   // +0x18 [ldr,str]

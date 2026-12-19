@@ -11,7 +11,7 @@
 struct Unk_main_vtable_005D953C {
     virtual ~Unk_main_vtable_005D953C();   // slots 0 and 1
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1);
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
@@ -20,7 +20,7 @@ struct Unk_main_vtable_005D953C {
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual void vf12(u32 a1);
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -28,7 +28,7 @@ struct Unk_main_vtable_005D953C {
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
-    virtual void vf20();
+    virtual void vf20(u32 a1, u32 a2, u32 a3);
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();

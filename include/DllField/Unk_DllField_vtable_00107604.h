@@ -14,7 +14,7 @@ struct Unk_DllField_Base {
     virtual const Unk_DllField_TypeInfo* GetTypeInfo() = 0;  // slot 2
     virtual void vf3() = 0;
     virtual void vf4() = 0;
-    virtual void vf5() = 0;
+    virtual void vf5(u32 a1) = 0;
     virtual void vf6() = 0;
     virtual void vf7() = 0;
     virtual void vf8() = 0;
@@ -50,7 +50,7 @@ struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     virtual void vf23(u32 a1, u32 a2, u32 a3);  // slot 23 (typeinfer: vtable of 28 slots in the binary)
     virtual void vf24(u32 a1, u32 a2, u32 a3);  // slot 24 (typeinfer: vtable of 28 slots in the binary)
     virtual void vf25(u32 a1, u32 a2, u32 a3);  // slot 25 (typeinfer: vtable of 28 slots in the binary)
-    virtual void vf26(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 26 (typeinfer: vtable of 28 slots in the binary)
+    virtual void vf26(u32 a1, u32 a2, u32 a3);  // slot 26 (typeinfer: vtable of 28 slots in the binary)
     virtual void vf27();  // slot 27 (typeinfer: vtable of 28 slots in the binary)
 
     u8 m_unkb0[0xc];

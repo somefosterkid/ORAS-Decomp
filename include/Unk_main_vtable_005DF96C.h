@@ -10,8 +10,8 @@
 
 struct Unk_main_vtable_005DF96C {
     virtual ~Unk_main_vtable_005DF96C();   // slots 0 and 1
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(u32 a1, u32 a2);
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
 
     u8 unk_4[0x1];
     u8 m_5;  // +0x5, classgrow: game access sites

@@ -14,8 +14,8 @@ class Unk_DllField_vtable_00107774 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllField_vtable_00107774();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     Unk_DllField_vtable_001077D4_Poly *m_1c;  // classgrow: game access sites: was void *

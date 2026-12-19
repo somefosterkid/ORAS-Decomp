@@ -14,10 +14,10 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(u32 a1, u32 a2);
     virtual bool Command(s32 id);  // slot 12: the override of Unk_DllField_Interface74::Command (DllPssMessageWindow:0x00000AEC)
     virtual bool Poll(void* src);  // slot 13: the override of Unk_DllField_Interface74::Poll (DllPssMessageWindow:0x000008B4)
-    virtual void vf14();
+    virtual void vf14(u32 a1, u32 a2);
     u8 m_unk78[4];
     Unk_DllField_Releasable* m_7c;  // +0x7C, the listener Poll/Command call
     u8 m_80;  // +0x80, the window mode Poll/Command switch on

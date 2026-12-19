@@ -39,7 +39,7 @@ struct Unk_DllSparring_vtable_00019638_Poly {
 class Unk_DllSparring_vtable_00019638 : public Unk_DllSparring_vtable_000198A8 {
 public:
     virtual ~Unk_DllSparring_vtable_00019638();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     virtual void vf8();  // slot 8 (overrides the base)
     Unk_DllSparring_vtable_00019638_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x30,0x44,0x54,0x5c
     Unk_DllSparring_vtable_00019638_Poly *m_ac;  // +0xac, 1 fn, slots called 0x30,0x44,0x54

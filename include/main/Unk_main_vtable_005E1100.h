@@ -13,8 +13,8 @@ struct Unk_main_vtable_005E1100 : Unk_main_vtable_005E0FD0 {
     virtual ~Unk_main_vtable_005E1100();
     virtual void vf7();
     virtual void vf9();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void vf11(u32 a1);
+    virtual void vf12(u32 a1);
     virtual void vf13();
     virtual bool vf14(Unk_main_vtable_005E0FD0_Source *a, u16 b, u32 c, Unk_main_vtable_005E1100_Pair d);
     void *m_allocation;

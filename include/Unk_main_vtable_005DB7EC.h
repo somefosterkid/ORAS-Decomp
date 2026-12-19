@@ -13,7 +13,7 @@ class Unk_main_vtable_005DB7EC : public Unk_main_vtable_005DB46C {
 public:
     virtual ~Unk_main_vtable_005DB7EC();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf6();  // slot 6
+    virtual void vf6(u32 a1, u32 a2);  // slot 6
     u8 unk_3C[0x4];
     u8 m_40;  // +0x40, 1 fn
     u8 m_41;  // +0x41, 1 fn

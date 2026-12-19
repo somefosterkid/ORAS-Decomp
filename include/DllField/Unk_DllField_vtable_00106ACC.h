@@ -22,7 +22,7 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(u32 a1, u32 a2);
     Unk_DllField_vtable_00106ACC_Poly *m_74;
     Unk_DllField_vtable_00106ACC_Poly *m_78;
     Unk_DllField_vtable_00106ACC_Poly *m_7c;

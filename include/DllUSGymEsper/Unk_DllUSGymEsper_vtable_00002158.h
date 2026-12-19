@@ -13,8 +13,8 @@ class Unk_DllUSGymEsper_vtable_00002158 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllUSGymEsper_vtable_00002158();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u8 unk_18[0xc];
     u8 m_24;  // +0x24, 1 fn

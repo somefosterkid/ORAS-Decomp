@@ -17,7 +17,7 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 8 (parameters: lower bound from code)
+    virtual void vf8();  // slot 8 (parameters: lower bound from code)
     u8 unk_4[0x4];
     void *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_c;  // +0xc, 4 fn

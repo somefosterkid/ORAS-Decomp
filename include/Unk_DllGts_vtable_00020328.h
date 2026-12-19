@@ -8,7 +8,7 @@ class Unk_DllGts_vtable_00020328 {
 public:
     virtual void vf0();  // slot 0, DllGts:000026BC
     virtual void vf1();  // slot 1, DllGts:00002404
-    virtual void vf2();  // slot 2, DllGts:00002408
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2, DllGts:00002408
     virtual void vf3();  // slot 3, DllGts:000026C0
     virtual ~Unk_DllGts_vtable_00020328();
 

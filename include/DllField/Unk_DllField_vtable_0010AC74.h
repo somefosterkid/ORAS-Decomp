@@ -12,7 +12,7 @@ struct Unk_DllField_vtable_0010AC74 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void vf5(u32 a1);
 
     u32 m_4;   // +0x4 [ldr]
     u32 m_8;   // +0x8 [ldr]

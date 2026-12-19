@@ -14,7 +14,7 @@ public:
     virtual ~Unk_main_vtable_005D6384();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual void vf4(u32 a1);  // slot 4
 };
 
 // 32-bit layout: at least 0x6c bytes (highest member seen); allocation sites disagree or are absent

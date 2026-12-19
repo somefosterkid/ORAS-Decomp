@@ -26,7 +26,7 @@ public:
     virtual void vf8();  // slot 8, DllGameClearSave:00000BDC
     virtual void vf9();  // slot 9, DllGameClearSave:00000BB4
     virtual void vf10();  // slot 10, DllGameClearSave:00000D44
-    virtual void vf11();  // slot 11, DllGameClearSave:0033D5F0
+    virtual void vf11(u32 a1, u32 a2);  // slot 11, DllGameClearSave:0033D5F0
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x8];
     u32 m_10;  // typeinfer: +0x10, 1 fn

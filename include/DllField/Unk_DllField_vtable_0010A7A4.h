@@ -21,16 +21,16 @@ class Unk_DllField_vtable_0010A7A4 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 3 (parameters: lower bound from code)
+    virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
+    virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7 (parameters: lower bound from code)
-    virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
-    virtual void vf9(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // slot 9 (parameters: lower bound from code)
+    virtual void vf5();  // slot 5 (parameters: lower bound from code)
+    virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
+    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
+    virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
+    virtual void vf9();  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     Unk_DllField_vtable_0010A7A4_Poly *m_4;  // +0x4, 5 fn, slots called 0x8,0x10,0x14
     u32 m_8;  // +0x8, 2 fn

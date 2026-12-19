@@ -31,7 +31,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     Unk_DllPorocCase_vtable_0001091C_Poly *m_74;  // +0x74, 2 fn, slots called 0x18
     Unk_DllPorocCase_vtable_0001091C_Poly *m_78;  // +0x78, 2 fn, slots called 0x18
     u8 unk_7C[0x39];

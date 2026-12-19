@@ -18,9 +18,9 @@ public:
     Unk_main_vtable_005DD82C();  // ctor code.bin:0010A6EC
     virtual ~Unk_main_vtable_005DD82C();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf3(u32 a1, u32 a2);  // slot 3
+    virtual void vf4(u32 a1);  // slot 4
+    virtual void vf5(u32 a1);  // slot 5
     u8 m_4;  // +0x4, 2 fn
     u8 m_5;  // +0x5, 2 fn
     u8 m_6;  // +0x6, 2 fn

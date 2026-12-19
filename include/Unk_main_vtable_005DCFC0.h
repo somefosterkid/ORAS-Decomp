@@ -19,9 +19,9 @@ struct Unk_main_vtable_005DCFC0 {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void vf11(u32 a1, u32 a2);
+    virtual void vf12(u32 a1);
+    virtual void vf13(u32 a1);
 
     u8 unk_4[0x8];
     void* m_c;   // +0xc [ldr]

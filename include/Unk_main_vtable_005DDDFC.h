@@ -54,8 +54,8 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void vf12(u32 a1, u32 a2);
+    virtual void vf13(u32 a1, u32 a2, u32 a3);
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -66,7 +66,7 @@ public:
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24(u32 a1);
+    virtual void vf24(u32 a1, u32 a2);
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();

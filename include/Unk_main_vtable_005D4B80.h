@@ -65,7 +65,7 @@ public:
     virtual u32 vf3(const Unk_main_vtable_005D4B80_Req* a1, const Unk_main_vtable_005D4B80_Req* a2);  // slot 3 (parameters: lower bound from code)
     virtual u32 vf4(const Unk_main_vtable_005D4B80_Req* a1);  // slot 4 (parameters: lower bound from code)
     virtual u32 vf5(const Unk_main_vtable_005D4B80_Req* a1);  // slot 5: request capped at 0x200
-    virtual u32 vf6(const Unk_main_vtable_005D4B80_Req* a1, unsigned long long a2);  // slot 6 (parameters: lower bound from code)
+    virtual u32 vf6(const Unk_main_vtable_005D4B80_Req* a1, unsigned long long a2, u32 a3);  // slot 6 (parameters: lower bound from code)
     virtual u32 vf7(const Unk_main_vtable_005D4B80_Req* a1);  // slot 7 (parameters: lower bound from code)
     virtual u32 vf8(const Unk_main_vtable_005D4B80_Req* a1, const Unk_main_vtable_005D4B80_Req* a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9 (parameters: lower bound from code)

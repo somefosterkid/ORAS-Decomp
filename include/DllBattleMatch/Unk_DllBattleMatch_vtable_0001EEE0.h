@@ -39,7 +39,7 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(u32 a1, u32 a2);
     virtual bool vf12();
     virtual bool vf13(u32 a);
     virtual bool vf14(u32 a);
@@ -96,7 +96,7 @@ public:
     virtual ~Unk_DllBattleMatch_vtable_0001EE64();
     virtual bool vf12();
     virtual bool vf14(u32 a);
-    virtual void vf15();
+    virtual void vf15(u32 a1);
 
     Unk_DllBattleMatch_Target* m_88;
     void* m_8c;

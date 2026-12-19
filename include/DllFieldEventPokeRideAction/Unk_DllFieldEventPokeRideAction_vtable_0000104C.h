@@ -18,8 +18,8 @@ class Unk_DllFieldEventPokeRideAction_vtable_0000104C : public Unk_main_vtable_0
 public:
     virtual ~Unk_DllFieldEventPokeRideAction_vtable_0000104C();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 2 fn

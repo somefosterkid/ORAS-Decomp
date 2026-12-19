@@ -12,7 +12,7 @@ class Unk_main_vtable_005E1070 {
 public:
     virtual ~Unk_main_vtable_005E1070();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3(f32 f0, f32 f1);  // slot 3 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6

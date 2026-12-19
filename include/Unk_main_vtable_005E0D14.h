@@ -14,9 +14,9 @@ class Unk_main_vtable_005E0D14 : public Unk_main_vtable_005E0DE8 {
 public:
     virtual ~Unk_main_vtable_005E0D14();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    virtual void vf3(u32 a1);  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf5(u32 a1);  // slot 5
     virtual u32 vf6(u32 *outIndex);  // slot 6: checks the saved entries against the source objects
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8

@@ -19,7 +19,7 @@ class Unk_DllTrainerCase_vtable_0000477C : public Unk_iface_N3gfl4math9TransBase
 public:
     Unk_DllTrainerCase_vtable_0000477C();  // constructor, DllTrainerCase:000035A0
     virtual ~Unk_DllTrainerCase_vtable_0000477C();  // slots 0,1 (D1,D0), DllTrainerCase:00003EB4
-    virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2, DllTrainerCase:00003F18; parameters: lower bound from its code
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2, DllTrainerCase:00003F18; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllTrainerCase:00001B80
     virtual void vf4();  // slot 4, DllTrainerCase:00003FA0
     virtual void vf5();  // slot 5, DllTrainerCase:00003F98

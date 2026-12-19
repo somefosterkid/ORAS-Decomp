@@ -11,7 +11,7 @@ class Unk_main_vtable_005DC1FC {
 public:
     Unk_main_vtable_005DC1FC();  // ctor code.bin:0014A214
     virtual ~Unk_main_vtable_005DC1FC();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual void vf2(u32 a1);  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

@@ -17,8 +17,8 @@ struct Unk_DllBattle_vtable_000E623C {
             m_allocation = 0;
         }
     }
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
+    virtual void vf2(u32 a1) = 0;
+    virtual void vf3(u32 a1, u32 a2, u32 a3) = 0;
     virtual void vf4() {}
     virtual void vf5() = 0;
     u32 m_value4;

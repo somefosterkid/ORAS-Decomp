@@ -112,8 +112,8 @@ public:
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
-    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
-    virtual void vf16(); virtual void vf17(u32 a, u32 b); virtual void vf18();
+    virtual void vf12(u32 a1); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual void vf16(u32 a1); virtual void vf17(u32 a, u32 b); virtual void vf18();
     virtual void vf19_(u32 a1, u32 a2);  // slot 19 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf20_(u32 a1);  // slot 20 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf21_(u32 a1);  // slot 21 (typeinfer: vtable of 39 slots in the binary)

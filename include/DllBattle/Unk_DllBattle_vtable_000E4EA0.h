@@ -30,7 +30,7 @@ public:
     Unk_DllBattle_vtable_000E4EA0();  // constructor, DllBattle:00002EF4
     virtual ~Unk_DllBattle_vtable_000E4EA0();  // slots 0,1 (D1,D0), DllBattle:000032F8
     virtual void vf2();  // slot 2, DllBattle:00003188
-    virtual void vf3(u32 a1);  // slot 3, DllBattle:000031C8; parameters: lower bound from its code
+    virtual void vf3();  // slot 3, DllBattle:000031C8; parameters: lower bound from its code
     virtual void vf4();  // slot 4, DllBattle:00003144
     virtual void vf5();  // slot 5, DllBattle:00003060
     u8 unk_4[0x4];

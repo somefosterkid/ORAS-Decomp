@@ -10,8 +10,8 @@
 struct Unk_main_vtable_005DEEEC {
     virtual ~Unk_main_vtable_005DEEEC();   // slots 0 and 1
     virtual bool vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void vf3(u32 a1);
+    virtual void vf4(u32 a1);
     virtual void vf5();
 
     u8 unk_4[0x14];

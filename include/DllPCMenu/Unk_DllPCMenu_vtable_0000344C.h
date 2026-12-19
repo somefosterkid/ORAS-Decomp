@@ -19,7 +19,7 @@ struct Unk_DllPCMenu_vtable_00003478 {
         }
     }
     virtual void vf2() = 0;
-    virtual void vf3() = 0;
+    virtual void vf3(u32 a1) = 0;
     virtual void vf4() {}
     virtual void vf5() = 0;
     u32 m_value4;

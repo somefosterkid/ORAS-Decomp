@@ -6,7 +6,7 @@
 class Unk_main_vtable_005DE8B0 {
 public:
     virtual ~Unk_main_vtable_005DE8B0();
-    virtual void vf2();
+    virtual void vf2(u32 a1);
     Unk_main_vtable_005DE8B0();
 };
 

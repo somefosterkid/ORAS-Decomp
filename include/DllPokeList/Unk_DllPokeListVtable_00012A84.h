@@ -7,7 +7,7 @@
 // Names are guesses; only the offsets and slots are the game's.
 struct Unk_DllPokeListVtable_00012A84 {
     virtual ~Unk_DllPokeListVtable_00012A84();
-    virtual void vf2();
+    virtual void vf2(u32 a1);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

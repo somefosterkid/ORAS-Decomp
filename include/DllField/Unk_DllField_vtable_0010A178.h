@@ -15,8 +15,8 @@ public:
     virtual void vf1();  // slot 1
     virtual u32 vf10();  // slot 10 (overrides the base)
     virtual void vf11();  // slot 11 (overrides the base)
-    virtual void vf12();  // slot 12 (overrides the base)
-    virtual void vf13();  // slot 13 (overrides the base)
+    virtual void vf12(u32 a1);  // slot 12 (overrides the base)
+    virtual void vf13(u32 a1);  // slot 13 (overrides the base)
 };
 
 // 32-bit layout: at least 0x8 bytes (highest member seen); allocation sites disagree or are absent
