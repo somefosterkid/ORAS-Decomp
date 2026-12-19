@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPOKELISTVTABLE_00012B08_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD490.h"
 #include "main/Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -24,11 +25,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_20[0x4];
-    u32 m_24;  // +0x24, 1 fn
-    void *m_28;  // +0x28, classgrow: game access sites
-    u8 unk_2C[0x8];
-    u32 m_34;  // +0x34, classgrow: game access sites
+    Unk_main_vtable_005DD490 m_20;  // +0x20..0x38: member object, the destructor destroys it (code.bin:003610B0)
     u8 m_38;  // +0x38, 1 fn
     u8 unk_39[0x3];
     u32 m_3c;  // +0x3c, 3 fn
