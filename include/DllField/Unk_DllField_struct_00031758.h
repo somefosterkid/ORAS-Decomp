@@ -5,7 +5,10 @@
 #include "types.h"
 
 struct Unk_DllField_struct_00031758 {
-    u8 unk_0[0x24];
+    u8 unk_0[0x18];
+    u32 m_18;  // +0x18, classgrow: game access sites
+    void *m_1c;  // +0x1c, classgrow: game access sites
+    u32 m_20;  // +0x20, classgrow: game access sites
     s32 m_24;
     s32 m_28;
     s32 m_2c;

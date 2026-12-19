@@ -32,9 +32,18 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    u8 unk_134[0x28];
+    u8 unk_134[0x14];
+    u8 m_148;  // +0x148, classgrow: game access sites
+    u8 unk_149[0x3];
+    f32 m_14c;  // +0x14c, classgrow: game access sites
+    u32 m_150;  // +0x150, classgrow: game access sites
+    u32 m_154;  // +0x154, classgrow: game access sites
+    u8 unk_158[0x4];
     u32 m_15c;  // +0x15c, 1 fn
-    u8 unk_160[0x20];
+    u8 unk_160[0x4];
+    f32 m_164;  // +0x164, classgrow: game access sites
+    f32 m_168;  // +0x168, classgrow: game access sites
+    u8 unk_16C[0x14];
     u32 m_180;  // +0x180, 1 fn
     u32 m_184;  // +0x184, 1 fn
 };

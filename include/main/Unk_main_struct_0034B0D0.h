@@ -9,7 +9,8 @@ struct Unk_main_struct_0034B0D0 {
     s32 m_10;
     u8 unk_14[0x4];
     u32 m_18;
-    u8 unk_1C[0x10];
+    u8 unk_1C[0xc];
+    void *m_28;  // +0x28, classgrow: game access sites
 };
 
 #endif

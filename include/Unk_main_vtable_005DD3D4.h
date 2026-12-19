@@ -21,7 +21,17 @@ public:
     virtual ~Unk_main_vtable_005DD4A0();
 
     Unk_main_Owned **m_4;
-    u8 unk_8[0x38];  // typeinfer: object size from the allocation sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u8 unk_C[0x8];
+    u32 m_14;  // +0x14, classgrow: game access sites
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u8 unk_1C[0x4];
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u32 m_24;  // +0x24, classgrow: game access sites
+    u8 unk_28[0xc];
+    u32 m_34;  // +0x34, classgrow: game access sites
+    u32 m_38;  // +0x38, classgrow: game access sites
+    u8 unk_3C[0x4];
 };
 
 #endif

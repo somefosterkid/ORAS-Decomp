@@ -11,9 +11,13 @@ struct Unk_DllBackGround_struct_00000660 {
     s32 m_18;
     u8 unk_1C[0xBE];
     u8 m_da;
-    u8 unk_DB[0x11];
+    u8 unk_DB[0x1];
+    u32 m_dc;  // +0xdc, classgrow: game access sites
+    u8 unk_E0[0xc];
     s32 m_ec;
-    u8 unk_F0[0x161];
+    u8 unk_F0[0x4];
+    u32 m_f4;  // +0xf4, classgrow: game access sites
+    u8 unk_F8[0x159];
     u8 m_251;
     u8 unk_252[0x2];
 };

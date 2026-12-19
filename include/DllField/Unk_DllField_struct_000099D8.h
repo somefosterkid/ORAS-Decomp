@@ -14,7 +14,9 @@ struct Unk_DllField_struct_000099D8 {
     s8 m_1c;
     s8 m_1d;
     s8 m_1e;
-    u8 unk_1F[0x100D];
+    u8 m_1f;  // +0x1f, classgrow: game access sites
+    u8 m_20;  // +0x20, classgrow: game access sites
+    u8 unk_21[0x100b];
     u8 m_102c;
     u8 unk_102D[0x3];
 };

@@ -18,9 +18,12 @@ public:
     virtual void vf6();  // slot 6, DllField:00028A40
     virtual void vf7();  // slot 7, DllField:00028660
     virtual void vf8();  // slot 8, DllField:00028930
-    u8 unk_4[0x14];
+    u8 unk_4[0x4];
+    u16 m_8;  // +0x8, classgrow: game access sites
+    u16 m_a;  // +0xa, classgrow: game access sites
+    u8 unk_C[0xc];
     void *m_18;  // +0x18, 3 fn
-    u8 unk_1C[0x4];
+    void *m_1c;  // +0x1c, classgrow: game access sites
     u32 m_20;  // +0x20, 3 fn
     u8 unk_24[0x4];
     u8 m_28;  // typeinfer: +0x28, 1 fn
@@ -44,7 +47,8 @@ public:
     f32 m_5c;  // +0x5c, 1 fn
     f32 m_60;  // +0x60, 1 fn
     f32 m_64;  // +0x64, 1 fn
-    u8 unk_68[0x8];
+    u32 m_68;  // +0x68, classgrow: game access sites
+    u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
     f32 m_74;  // +0x74, 1 fn
     f32 m_78;  // +0x78, 1 fn

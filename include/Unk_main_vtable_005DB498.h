@@ -46,7 +46,8 @@ public:
     virtual void vf8();
     virtual void vf9();
 
-    u8 unk_4[8];
+    void *m_4;  // +0x4, classgrow: game access sites
+    u8 unk_8[0x4];
     Unk_main_vtable_005DB498 *m_c;
     Unk_main_PtrVec005DB498 m_10;
     u8 unk_20[0x10];

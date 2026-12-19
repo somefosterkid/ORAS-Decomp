@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_main_struct_0040EA3C_A2 {
-    u8 unk_0[0x2];
+    u16 m_0;  // +0x0, classgrow: game access sites
     s16 m_2;
 };
 

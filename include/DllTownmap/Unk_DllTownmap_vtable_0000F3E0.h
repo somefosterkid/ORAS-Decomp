@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F3E0_H
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F3E0_H
 
@@ -69,7 +69,7 @@ public:
     Unk_DllTownmap_vtable_0000F3E0_Poly *m_84;  // +0x84, 4 fn, slots called 0x1c
     u8 unk_88[0x4];
     u32 m_8c;  // +0x8c, 1 fn
-    u8 unk_90[0x4];
+    u32 m_90;  // +0x90, classgrow: game access sites
     Unk_DllTownmap_vtable_0000F3E0_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
     void * m_98;  // +0x98, 4 fn
     void * m_9c;  // +0x9c, 2 fn
@@ -80,9 +80,29 @@ public:
     u8 m_ac;  // +0xac, 2 fn
     u8 m_ad;  // +0xad, 2 fn
     u8 m_ae;  // +0xae, 1 fn
-    u8 unk_AF[0x6];
+    u8 unk_AF[0x1];
+    u32 m_b0;  // +0xb0, classgrow: game access sites
+    u8 m_b4;  // +0xb4, classgrow: game access sites
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x31fa];
+    s8 m_b6;  // +0xb6, classgrow: game access sites
+    u8 m_b7;  // +0xb7, classgrow: game access sites
+    s8 m_b8;  // +0xb8, classgrow: game access sites
+    s8 m_b9;  // +0xb9, classgrow: game access sites
+    u8 m_ba;  // +0xba, classgrow: game access sites
+    s8 m_bb;  // +0xbb, classgrow: game access sites
+    u8 m_bc;  // +0xbc, classgrow: game access sites
+    u8 m_bd;  // +0xbd, classgrow: game access sites
+    u8 m_be;  // +0xbe, classgrow: game access sites
+    u8 m_bf;  // +0xbf, classgrow: game access sites
+    s8 m_c0;  // +0xc0, classgrow: game access sites
+    u8 unk_C1[0x1b];
+    f32 m_dc;  // +0xdc, classgrow: game access sites
+    f32 m_e0;  // +0xe0, classgrow: game access sites
+    f32 m_e4;  // +0xe4, classgrow: game access sites
+    f32 m_e8;  // +0xe8, classgrow: game access sites
+    u32 m_ec;  // +0xec, classgrow: game access sites
+    void *m_f0;  // +0xf0, classgrow: game access sites
+    u8 unk_F4[0x31bc];
     u32 m_32b0;  // +0x32b0, 2 fn
     u8 unk_32B4[0x16];
     u16 m_32ca;  // +0x32ca, 2 fn

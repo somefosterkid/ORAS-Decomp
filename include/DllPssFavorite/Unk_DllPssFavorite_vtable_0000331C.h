@@ -49,7 +49,7 @@ public:
     u8 m_7d;  // +0x7d, 2 fn
     u8 unk_7E[0x2];
     Unk_DllPssFavorite_Listener80 *m_80;  // +0x80, slots called 0x0,0x4,0x8
-    u8 unk_84[0x4];
+    u32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 1 fn
     u8 unk_8C[0x29];
     u8 m_b5;  // +0xb5, 1 fn

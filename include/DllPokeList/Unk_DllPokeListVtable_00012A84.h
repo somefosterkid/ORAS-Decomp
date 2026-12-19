@@ -14,7 +14,12 @@ struct Unk_DllPokeListVtable_00012A84 {
     virtual u32 vf6();
     virtual u8 vf7();
     virtual void vf8();
-    u8 unk_4[0x20];
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u8 unk_10[0xc];
+    u32 m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_20[0x4];
     PokeListWork* m_24;
     u8 unk_28[0xd];
     u8 m_35;

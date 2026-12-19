@@ -5,7 +5,23 @@
 #include "types.h"
 
 struct Unk_DllBattle_struct_0001E45C_A1 {
-    u8 unk_0[0x116];
+    u8 unk_0[0xc];
+    u16 m_c;  // +0xc, classgrow: game access sites
+    u8 unk_E[0x8];
+    u16 m_16;  // +0x16, classgrow: game access sites
+    u8 unk_18[0x1];
+    u8 m_19;  // +0x19, classgrow: game access sites
+    u8 unk_1A[0x1];
+    u8 m_1b;  // +0x1b, classgrow: game access sites
+    u8 unk_1C[0xe8];
+    u8 m_104;  // +0x104, classgrow: game access sites
+    u8 m_105;  // +0x105, classgrow: game access sites
+    u8 m_106;  // +0x106, classgrow: game access sites
+    u8 m_107;  // +0x107, classgrow: game access sites
+    u8 m_108;  // +0x108, classgrow: game access sites
+    u8 m_109;  // +0x109, classgrow: game access sites
+    u8 m_10a;  // +0x10a, classgrow: game access sites
+    u8 unk_10B[0xb];
     u8 m_116;
     u8 unk_117[0x5];
     u16 m_11c;
@@ -29,9 +45,31 @@ struct Unk_DllBattle_struct_0001E45C_A1 {
     u16 m_146;
     u8 unk_148[0x4];
     s8 m_14c;
-    u8 unk_14D[0x5];
+    u8 unk_14D[0x1];
+    u16 m_14e;  // +0x14e, classgrow: game access sites
+    u8 unk_150[0x2];
     u8 m_152;
-    u8 unk_153[0xBD];
+    u8 m_153;  // +0x153, classgrow: game access sites
+    u8 unk_154[0x3];
+    u8 m_157;  // +0x157, classgrow: game access sites
+    u8 unk_158[0x4];
+    u16 m_15c;  // +0x15c, classgrow: game access sites
+    u8 unk_15E[0x2];
+    u16 m_160;  // +0x160, classgrow: game access sites
+    u16 m_162;  // +0x162, classgrow: game access sites
+    u8 unk_164[0x2];
+    u16 m_166;  // +0x166, classgrow: game access sites
+    u8 m_168;  // +0x168, classgrow: game access sites
+    u8 unk_169[0x1];
+    u8 m_16a;  // +0x16a, classgrow: game access sites
+    u8 m_16b;  // +0x16b, classgrow: game access sites
+    u8 unk_16C[0x5];
+    u8 m_171;  // +0x171, classgrow: game access sites
+    u8 unk_172[0x96];
+    u16 m_208;  // +0x208, classgrow: game access sites
+    u16 m_20a;  // +0x20a, classgrow: game access sites
+    u8 m_20c;  // +0x20c, classgrow: game access sites
+    u8 unk_20D[0x3];
 };
 
 #endif

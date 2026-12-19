@@ -21,7 +21,12 @@ public:
     }
 
     u32 m_4; void reset();
-    u8 unk_8[0x18];  // RTTI: the next base of the derived classes starts at +0x20
+    u8 unk_8[0x4];
+    void *m_c;  // +0xc, classgrow: game access sites
+    void *m_10;  // +0x10, classgrow: game access sites
+    void *m_14;  // +0x14, classgrow: game access sites
+    void *m_18;  // +0x18, classgrow: game access sites
+    u32 m_1c;  // +0x1c, classgrow: game access sites
     u8 unk_20[0x37c];  // typeinfer: highest offset the code touches
 };
 

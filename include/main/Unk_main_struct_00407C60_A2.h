@@ -12,7 +12,15 @@ struct Unk_main_struct_00407C60_A2 {
     s8 m_5;
     u8 unk_6[0x2];
     s32 m_8;
-    u8 unk_C[0xC];
+    u8 m_c;  // +0xc, classgrow: game access sites
+    u8 m_d;  // +0xd, classgrow: game access sites
+    u8 m_e;  // +0xe, classgrow: game access sites
+    u8 m_f;  // +0xf, classgrow: game access sites
+    u8 m_10;  // +0x10, classgrow: game access sites
+    u8 m_11;  // +0x11, classgrow: game access sites
+    u16 m_12;  // +0x12, classgrow: game access sites
+    u16 m_14;  // +0x14, classgrow: game access sites
+    u16 m_16;  // +0x16, classgrow: game access sites
 };
 
 #endif

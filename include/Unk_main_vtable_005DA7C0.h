@@ -11,7 +11,9 @@ struct Unk_main_vtable_005DA7C0 {
     virtual ~Unk_main_vtable_005DA7C0();   // slots 0 and 1
 
     u32 m_4;   // +0x4 [str]
-    u8 unk_8[0x4];
+    u8 unk_8[0x1];
+    u8 m_9;  // +0x9, classgrow: game access sites
+    u8 unk_A[0x2];
     void* m_c;   // +0xc [ldr]
     u8 unk_10[0x10];  // typeinfer: object size from the allocation sites
 };

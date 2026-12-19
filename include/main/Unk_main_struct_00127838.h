@@ -5,7 +5,9 @@
 #include "types.h"
 
 struct Unk_main_struct_00127838 {
-    u8 unk_0[0x218];
+    u8 unk_0[0x10];
+    void *m_10;  // +0x10, classgrow: game access sites
+    u8 unk_14[0x204];
     s32 m_218;
     s32 m_21c;
 };

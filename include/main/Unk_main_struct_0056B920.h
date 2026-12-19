@@ -8,7 +8,9 @@ struct Unk_main_struct_0056B920 {
     s32 m_0;
     u8 m_4;
     u8 m_5;
-    u8 unk_6[0x12];
+    u8 unk_6[0xa];
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u32 m_14;  // +0x14, classgrow: game access sites
     s32 m_18;
     s32 m_1c;
 };

@@ -267,7 +267,8 @@ struct Unk_main_vtable_005DC5AC {
     virtual void vf3();
     virtual void vf4();
     u32 m_4;
-    u8 unk_8[0x203];  // typeinfer: highest offset the code touches
+    u8 unk_8[0x202];
+    u8 m_20a;  // +0x20a, classgrow: game access sites
 };
 
 // 26 slots; m_18 = -1
@@ -297,9 +298,9 @@ struct Unk_main_vtable_005DE59C {
     virtual void vf23();
     virtual void vf24();
     virtual void vf25();
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, classgrow: game access sites
     s32 m_8;  // +0x8, landlint_m2c owner fold
-    u8 unk_C[0x4];
+    u32 m_c;  // +0xc, classgrow: game access sites
     u8 m_10;  // +0x10, landlint_m2c owner fold
     u8 unk_11[0x7];
     s32 m_18;

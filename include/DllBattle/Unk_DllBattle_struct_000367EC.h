@@ -5,13 +5,26 @@
 #include "types.h"
 
 struct Unk_DllBattle_struct_000367EC {
-    u8 unk_0[0x4];
+    Unk_main_vtable_005DE60C *m_0;  // +0x0, classgrow: game access sites
     s32 m_4;
     s32 m_8;
-    u8 unk_C[0x10];
+    u8 unk_C[0xc];
+    u8 m_18;  // +0x18, classgrow: game access sites
+    u8 m_19;  // +0x19, classgrow: game access sites
+    u8 unk_1A[0x2];
     s32 m_1c;
     s32 m_20;
-    u8 unk_24[0x25C];
+    u8 unk_24[0x9e];
+    u8 m_c2;  // +0xc2, classgrow: game access sites
+    u8 m_c3;  // +0xc3, classgrow: game access sites
+    u8 m_c4;  // +0xc4, classgrow: game access sites
+    u8 unk_C5[0x1];
+    u16 m_c6;  // +0xc6, classgrow: game access sites
+    u8 unk_C8[0x1ac];
+    u32 m_274;  // +0x274, classgrow: game access sites
+    u8 unk_278[0x4];
+    u8 m_27c;  // +0x27c, classgrow: game access sites
+    u8 unk_27D[0x3];
 };
 
 #endif

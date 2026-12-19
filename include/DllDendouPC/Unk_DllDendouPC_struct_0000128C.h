@@ -5,9 +5,30 @@
 #include "types.h"
 
 struct Unk_DllDendouPC_struct_0000128C {
-    u8 unk_0[0x4];
+    u32 m_0;  // +0x0, classgrow: game access sites
     s32 m_4;
-    u8 unk_8[0xBC];
+    void *m_8;  // +0x8, classgrow: game access sites
+    u8 m_c;  // +0xc, classgrow: game access sites
+    u8 unk_D[0x3];
+    void *m_10;  // +0x10, classgrow: game access sites
+    u8 unk_14[0x78];
+    void *m_8c;  // +0x8c, classgrow: game access sites
+    void *m_90;  // +0x90, classgrow: game access sites
+    f32 m_94;  // +0x94, classgrow: game access sites
+    f32 m_98;  // +0x98, classgrow: game access sites
+    f32 m_9c;  // +0x9c, classgrow: game access sites
+    u8 unk_A0[0xc];
+    u32 m_ac;  // +0xac, classgrow: game access sites
+    u8 m_b0;  // +0xb0, classgrow: game access sites
+    u8 m_b1;  // +0xb1, classgrow: game access sites
+    u8 m_b2;  // +0xb2, classgrow: game access sites
+    u8 m_b3;  // +0xb3, classgrow: game access sites
+    u32 m_b4;  // +0xb4, classgrow: game access sites
+    void *m_b8;  // +0xb8, classgrow: game access sites
+    u8 m_bc;  // +0xbc, classgrow: game access sites
+    u8 m_bd;  // +0xbd, classgrow: game access sites
+    u8 unk_BE[0x2];
+    u32 m_c0;  // +0xc0, classgrow: game access sites
 };
 
 #endif

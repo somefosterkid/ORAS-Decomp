@@ -9,7 +9,9 @@ public:
     virtual ~Unk_main_vtable_005DD440();
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u8 unk_4[0x1c];  // +0x4: nothing seen to use it
+    u8 unk_4[0x4];
+    void *m_8;  // +0x8, classgrow: game access sites
+    u8 unk_C[0x14];
     u32 field_20;  // +0x20, a guess: from 2 functions
     u8 unk_24[0x238];
     u32 m_25c;  // typeinfer: +0x25c, 1 fn

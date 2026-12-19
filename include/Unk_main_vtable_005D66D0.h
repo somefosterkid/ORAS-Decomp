@@ -74,7 +74,8 @@ public:
     void * m_30;  // typeinfer: +0x30, 1 fn
     void * m_34;  // typeinfer: +0x34, 1 fn
     void * m_38;  // typeinfer: +0x38, 1 fn
-    u8 unk_3C[0x4];
+    u8 m_3c;  // +0x3c, classgrow: game access sites
+    u8 unk_3D[0x3];
     u32 m_40;  // +0x40, 6 fn
     u32 m_44;  // +0x44, 5 fn
     u32 m_48;  // typeinfer: +0x48, 1 fn
@@ -312,7 +313,10 @@ public:
     u8 unk_10A0[0x284a];
     u8 m_38ea;  // fieldinfer: +0x38ea, 2 fn (asm)
     u8 m_38eb;  // typeinfer: +0x38eb, 1 fn
-    u8 unk_38EC[0x30];
+    u8 m_38ec;  // +0x38ec, classgrow: game access sites
+    u8 unk_38ED[0x2b];
+    u16 m_3918;  // +0x3918, classgrow: game access sites
+    u16 m_391a;  // +0x391a, classgrow: game access sites
     u8 m_391c;  // typeinfer: +0x391c, 1 fn
     u8 unk_391D[0x3];
     u32 m_3920;  // typeinfer: +0x3920, 2 fn

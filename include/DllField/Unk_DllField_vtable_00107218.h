@@ -28,7 +28,9 @@ public:
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x4];
     u8 m_18;  // +0x18, 2 fn
-    u8 unk_19[0xf];
+    u8 unk_19[0x3];
+    void *m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_20[0x8];
     void * m_28;  // +0x28, 3 fn
     u8 unk_2C[0x14];
     u16 m_40;  // +0x40, 1 fn
@@ -38,7 +40,10 @@ public:
     u8 unk_55[0x3];
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn
-    u8 unk_60[0x18];
+    u8 unk_60[0x9];
+    u8 m_69;  // +0x69, classgrow: game access sites
+    u8 unk_6A[0xa];
+    u32 m_74;  // +0x74, classgrow: game access sites
     u32 m_78;  // +0x78, 2 fn
     void * m_7c;  // +0x7c, 1 fn
     void * m_80;  // +0x80, 1 fn
@@ -49,7 +54,7 @@ public:
     f32 m_94;  // +0x94, 3 fn
     f32 m_98;  // +0x98, 2 fn
     f32 m_9c;  // +0x9c, 1 fn
-    u8 unk_A0[0x4];
+    u32 m_a0;  // +0xa0, classgrow: game access sites
     Vec3 m_a4;  // fieldinfer: +0xa4, 1 fn (membertypes: game copies 3 words as one object)
     u8 m_b0;  // +0xb0, 1 fn
     u8 unk_B1[0x3];

@@ -87,7 +87,8 @@ struct Unk_main_vtable_005DCDCC {
         m_13c->m_1094->Set2D(0);
     }
 
-    u8 unk_4[0x10];
+    void *m_4;  // +0x4, classgrow: game access sites
+    u8 unk_8[0xc];
     u32 m_14;   // +0x14 [ldr]
     u8 unk_18[0x4];
     void* m_1c;   // +0x1c [ldr]

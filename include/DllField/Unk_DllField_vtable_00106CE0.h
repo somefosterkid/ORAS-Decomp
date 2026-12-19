@@ -41,13 +41,18 @@ struct Unk_DllField_vtable_00106CE0 {
     u8 m_78;   // +0x78 [ldrb,strb]
     u8 m_79;   // +0x79 [ldrb,strb]
     u8 m_7a;   // +0x7a [ldrb,strb]
-    u8 unk_7b[0x5];
+    u8 unk_7B[0x1];
+    f32 m_7c;  // +0x7c, classgrow: game access sites
     void* m_80;   // +0x80 [ldr]
     void* m_84;   // +0x84 [ldr]
-    u8 unk_88[0x8];
+    void *m_88;  // +0x88, classgrow: game access sites
+    u8 unk_8C[0x4];
     void* m_90;   // +0x90 [ldr,str]
     void* m_94;   // +0x94 [ldr]
-    u8 unk_98[0x1e];  // typeinfer: highest offset the code touches
+    f32 m_98;  // +0x98, classgrow: game access sites
+    u32 m_9c;  // +0x9c, classgrow: game access sites
+    void *m_a0;  // +0xa0, classgrow: game access sites
+    u8 unk_A4[0x12];
 };
 
 #endif

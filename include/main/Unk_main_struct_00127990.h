@@ -10,7 +10,16 @@ struct Unk_main_struct_00127990 {
     u8 unk_8[0x104];
     u32 m_10c;
     u8 m_110;
-    u8 unk_111[0x83];
+    u8 unk_111[0xb];
+    void *m_11c;  // +0x11c, classgrow: game access sites
+    u8 unk_120[0x14];
+    u32 m_134;  // +0x134, classgrow: game access sites
+    u8 unk_138[0x48];
+    u32 m_180;  // +0x180, classgrow: game access sites
+    u8 unk_184[0xc];
+    u8 m_190;  // +0x190, classgrow: game access sites
+    s8 m_191;  // +0x191, classgrow: game access sites
+    u8 unk_192[0x2];
 };
 
 #endif

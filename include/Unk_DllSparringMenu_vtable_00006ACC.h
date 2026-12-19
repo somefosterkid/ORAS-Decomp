@@ -15,7 +15,7 @@ public:
     virtual ~Unk_DllSparringMenu_vtable_00006ACC();
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u8 unk_4[0x4];
+    void *m_4;  // +0x4, classgrow: game access sites
     u32 m_8;  // typeinfer: +0x8, 1 fn
     u32 m_c;  // typeinfer: +0xc, 1 fn
     u32 m_10;  // typeinfer: +0x10, 1 fn

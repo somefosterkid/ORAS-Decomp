@@ -22,17 +22,21 @@ struct Unk_main_vtable_005E0554 {
     virtual void vf12();
     virtual void vf13();
 
-    u8 unk_4[0x9];
+    u8 unk_4[0x8];
+    u8 m_c;  // +0xc, classgrow: game access sites
     u8 m_d;   // +0xd [strb]
-    u8 unk_e[0x2];
+    u8 m_e;  // +0xe, classgrow: game access sites
+    u8 m_f;  // +0xf, classgrow: game access sites
     u8 m_10;   // +0x10 [strb]
     u8 m_11;   // +0x11 [strb]
     u8 m_12;   // +0x12 [strb]
     u8 m_13;   // +0x13 [strb]
     u8 m_14;   // +0x14 [strb]
-    u8 unk_15[0x7];
+    u8 unk_15[0x3];
+    u32 m_18;  // +0x18, classgrow: game access sites
     u32 m_1c;   // +0x1c [str]
-    u8 unk_20[0x8];
+    u8 unk_20[0x4];
+    u32 m_24;  // +0x24, classgrow: game access sites
     u8 m_28;   // +0x28 [ldrb]
     u8 unk_29[0x3];
     u8 m_2c;  // +0x2c, landlint_m2c owner fold

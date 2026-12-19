@@ -19,7 +19,8 @@ class Unk_DllStatus_vtable_00011384 : public Unk_DllStatus_vtable_00011384_Prima
 public:
     virtual ~Unk_DllStatus_vtable_00011384();  // slots 0,1
     virtual void vf2();  // slot 2
-    u8 unk_1C[0x8];
+    u32 m_1c;  // +0x1c, classgrow: game access sites
+    u32 m_20;  // +0x20, classgrow: game access sites
     u32 m_24;  // +0x24, 1 fn
     s8 m_28;  // +0x28, 1 fn
     s8 m_29;  // +0x29, 1 fn

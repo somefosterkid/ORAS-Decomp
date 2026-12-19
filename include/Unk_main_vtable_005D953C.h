@@ -41,7 +41,9 @@ struct Unk_main_vtable_005D953C {
     void* m_4;   // +0x4 [ldr]
     u8 unk_8[0x38];
     void* m_40;   // +0x40 [ldr,str]
-    u8 unk_44[0x68];  // typeinfer: highest offset the code touches
+    u8 unk_44[0x4c];
+    u32 m_90;  // +0x90, classgrow: game access sites
+    u8 unk_94[0x18];
 };
 
 #endif

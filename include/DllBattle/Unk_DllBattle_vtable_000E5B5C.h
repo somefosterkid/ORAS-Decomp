@@ -57,7 +57,7 @@ public:
     Unk_DllBattle_vtable_000E5B5C_Poly *m_cc;  // +0xcc, 3 fn, slots called 0x4
     Unk_DllBattle_vtable_000E5B5C_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
     u8 m_d4;  // +0xd4, 2 fn
-    u8 unk_D5[0x1];
+    s8 m_d5;  // +0xd5, classgrow: game access sites
     u8 m_d6;  // +0xd6, 2 fn
     u8 unk_D7[0x1];
     gfl::grp::RenderTargetController *m_d8;  // +0xd8, 6 fn

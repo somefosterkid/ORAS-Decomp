@@ -155,7 +155,15 @@ public:
     u32 m_unk1D8;  // +0x1D8
     u8 m_pad1DC[0x18];  // +0x1DC
     u32 m_unk1F4;  // +0x1F4
-    u8 unk_1F8[0x38ec];  // typeinfer: highest offset the code touches
+    u8 unk_1F8[0x3730];
+    u32 m_3928;  // +0x3928, classgrow: game access sites
+    u32 m_392c;  // +0x392c, classgrow: game access sites
+    u8 unk_3930[0x1a0];
+    u32 m_3ad0;  // +0x3ad0, classgrow: game access sites
+    u32 m_3ad4;  // +0x3ad4, classgrow: game access sites
+    u32 m_3ad8;  // +0x3ad8, classgrow: game access sites
+    u32 m_3adc;  // +0x3adc, classgrow: game access sites
+    u32 m_3ae0;  // +0x3ae0, classgrow: game access sites
 };
 
 #endif

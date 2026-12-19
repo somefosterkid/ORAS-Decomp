@@ -51,7 +51,23 @@ public:
     u32 m_28;  // +0x28, 2 fn
     u8 unk_2C[0xc];
     void * m_38;  // +0x38, 1 fn
-    u8 unk_3C[0x44];
+    u8 m_3c;  // +0x3c, classgrow: game access sites
+    u8 unk_3D[0x3];
+    f32 m_40;  // +0x40, classgrow: game access sites
+    u8 unk_44[0x4];
+    f32 m_48;  // +0x48, classgrow: game access sites
+    f32 m_4c;  // +0x4c, classgrow: game access sites
+    f32 m_50;  // +0x50, classgrow: game access sites
+    u8 unk_54[0x8];
+    u8 m_5c;  // +0x5c, classgrow: game access sites
+    u8 unk_5D[0x3];
+    u32 m_60;  // +0x60, classgrow: game access sites
+    u32 m_64;  // +0x64, classgrow: game access sites
+    u32 m_68;  // +0x68, classgrow: game access sites
+    u32 m_6c;  // +0x6c, classgrow: game access sites
+    u32 m_70;  // +0x70, classgrow: game access sites
+    u32 m_74;  // +0x74, classgrow: game access sites
+    u8 unk_78[0x8];
     u32 m_80;  // +0x80, 3 fn
     u32 m_84;  // +0x84, 3 fn
     u32 m_88;  // +0x88, 3 fn

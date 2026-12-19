@@ -28,9 +28,13 @@ struct Unk_main_vtable_005DBED8 {
     virtual void vf15(u32 a1);  // slot 15 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf16(u32 a1);  // slot 16 (typeinfer: vtable of 18 slots in the binary)
     virtual void vf17(u32 a1, u32 a2);  // slot 17 (typeinfer: vtable of 18 slots in the binary)
-    u8 unk_4[0xc];
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
     s32 m_10;  // +0x10, landlint_m2c owner fold
-    u8 unk_14[0xc];
+    u8 unk_14[0x4];
+    f32 m_18;  // +0x18, classgrow: game access sites
+    f32 m_1c;  // +0x1c, classgrow: game access sites
 };
 
 void sub_00166440(Unk_Buf16* out);

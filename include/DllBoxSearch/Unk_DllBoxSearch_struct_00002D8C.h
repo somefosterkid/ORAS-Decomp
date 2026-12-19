@@ -5,9 +5,14 @@
 #include "types.h"
 
 struct Unk_DllBoxSearch_struct_00002D8C {
-    u8 unk_0[0x4];
+    u32 m_0;  // +0x0, classgrow: game access sites
     s32 m_4;
-    u8 unk_8[0x14];
+    u8 m_8;  // +0x8, classgrow: game access sites
+    u8 unk_9[0x3];
+    void *m_c;  // +0xc, classgrow: game access sites
+    void *m_10;  // +0x10, classgrow: game access sites
+    void *m_14;  // +0x14, classgrow: game access sites
+    void *m_18;  // +0x18, classgrow: game access sites
 };
 
 #endif

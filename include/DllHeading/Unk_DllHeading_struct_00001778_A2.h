@@ -7,7 +7,8 @@
 struct Unk_DllHeading_struct_00001778_A2 {
     u8 unk_0[0x4];
     u8 m_4;
-    u8 unk_5[0xB];
+    u8 unk_5[0x7];
+    void *m_c;  // +0xc, classgrow: game access sites
     s32 m_10;
 };
 

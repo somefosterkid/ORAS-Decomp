@@ -43,11 +43,15 @@ public:
     u8 m_84;  // +0x84, 1 fn
     u8 unk_85[0x3];
     u32 m_88;  // +0x88, 2 fn
-    u8 unk_8C[0x8];
+    u32 m_8c;  // +0x8c, classgrow: game access sites
+    u32 m_90;  // +0x90, classgrow: game access sites
     u8 m_94;  // +0x94, 1 fn
-    u8 unk_95[0x7];
+    u8 m_95;  // +0x95, classgrow: game access sites
+    u8 unk_96[0x2];
+    u32 m_98;  // +0x98, classgrow: game access sites
     u8 m_9c;  // +0x9c, 1 fn
-    u8 unk_9D[0x18];
+    s8 m_9d;  // +0x9d, classgrow: game access sites
+    u8 unk_9E[0x17];
     u8 m_b5;  // +0xb5, 1 fn
 };
 

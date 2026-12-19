@@ -18,7 +18,9 @@ struct Unk_DllField_vtable_001078B8 {
 
     u8 unk_4[0x14];
     void* m_18;   // +0x18 [ldr,str]
-    u8 unk_1c[0xc];
+    u32 m_1c;  // +0x1c, classgrow: game access sites
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u32 m_24;  // +0x24, classgrow: game access sites
     u32 m_28;   // +0x28 [ldr,str]
     u8 unk_2c[0x4];
     u32 m_30;   // +0x30 [ldr,str]
@@ -26,7 +28,8 @@ struct Unk_DllField_vtable_001078B8 {
     void* m_38;   // +0x38 [ldr,str]
     void* m_3c;   // +0x3c [ldr,str]
     Unk_main_vtable_005DDFBC* m_40;   // +0x40 [ldr,str]
-    u8 unk_44[0x70];  // typeinfer: object size from the allocation sites
+    u8 unk_44[0x6c];
+    u32 m_b0;  // +0xb0, classgrow: game access sites
 };
 
 #endif

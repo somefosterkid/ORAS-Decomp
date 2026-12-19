@@ -5,7 +5,10 @@
 #include "types.h"
 
 struct Unk_DllSangoZukan_struct_00028C4C {
-    u8 unk_0[0x70];
+    void *m_0;  // +0x0, classgrow: game access sites
+    u8 unk_4[0x4c];
+    u32 m_50;  // +0x50, classgrow: game access sites
+    u8 unk_54[0x1c];
     u32 m_70;
     u32 m_74;
 };
