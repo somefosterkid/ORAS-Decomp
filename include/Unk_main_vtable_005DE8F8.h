@@ -12,7 +12,7 @@ public:
     // data members, from how the class's functions use this (tools/fields.py)
     u16 field_4;  // +0x4, a guess: from 1 function
     u8 unk_6[0x2];  // +0x6: nothing seen to use it
-    u32 field_8;  // +0x8, a guess: from 3 functions
+    void *field_8;  // +0x8, a guess: from 3 functions
 };
 
 #endif
