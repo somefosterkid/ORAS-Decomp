@@ -3,12 +3,14 @@
 
 #include "types.h"
 
-// g6t916 (tools/g6/stackagg.py): the 8-byte stack record a caller builds and hands to sub_DllBattle_00000B10 by address.
-// Fields are the caller's stack words behind the pointer that it initialises for the callee or reads after
-// the call, typed as that draft's locals; the name and the field meanings are unknown: named by the callee.
+// Legacy draft name retained for existing callers. This output is three floats.
+// DllBattle B10 translates to AF0 in both rev2 images. Its target (00475680
+// in main coordinates) writes a triple through r2 on both return paths.
+// DllBattle 2D15C averages the components of two adjacent outputs.
 struct Unk_Rec8_DllBattle_00000B10 {
     f32 m_0;
-    s32 m_4;
+    f32 m_4;
+    f32 m_8;
 };
 
 #endif
