@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLREPORTVTABLE_000041EC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD490.h"
 
 
 // module DllReport; vtable of 17 slots
@@ -25,8 +26,7 @@ public:
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)
     virtual void vf14();  // slot 14
-    virtual void vf15();  // slot 15
-    virtual void vf16();  // slot 16
+    virtual ~Unk_DllReportVtable_000041EC();  // slots 15,16 (vtables.csv: D1 0x253C, D0 0x251C)
     void * m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, classgrow: game access sites
@@ -50,12 +50,7 @@ public:
     u32 m_4c;  // +0x4c, 3 fn
     u32 m_50;  // +0x50, 2 fn
     u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x4];
-    u32 m_5c;  // +0x5c, classgrow: game access sites
-    u32 m_60;  // +0x60, classgrow: game access sites
-    u8 unk_64[0x4];
-    u32 m_68;  // +0x68, classgrow: game access sites
-    u8 unk_6C[0x4];
+    Unk_main_vtable_005DD490 m_58;  // +0x58..0x70: member object, the destructor destroys it (code.bin:003610B0)
     u8 m_70;  // +0x70, classgrow: game access sites
     u8 m_71;  // +0x71, classgrow: game access sites
     u8 m_72;  // +0x72, classgrow: game access sites

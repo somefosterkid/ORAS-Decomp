@@ -9,8 +9,9 @@
 
 class Unk_iface_xy_system_sequence_ICommand {
 public:
-    virtual void vf0() = 0;  // slot 0
-    virtual void vf1() = 0;  // slot 1
+    // slots 0,1: the destructor (fhier: xy_system::sequence::ICommand::~ICommand; g6t944); inline and empty, so a
+    // derived destructor stores no base vptr (DllSequence:0x0000ED5C)
+    virtual ~Unk_iface_xy_system_sequence_ICommand() {}
     virtual void vf2(u32 a1) = 0;  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

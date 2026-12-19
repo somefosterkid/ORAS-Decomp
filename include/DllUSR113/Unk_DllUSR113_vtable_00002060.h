@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSR113_VTABLE_00002060_H
 
 #include "types.h"
+#include "Unk_main_Member3AA8B8.h"
 
 
 // module DllUSR113; vtable of 14 slots
@@ -30,7 +31,8 @@ public:
     u8 m_11;  // +0x11, 3 fn
     u8 unk_12[0x2];
     u32 m_14;  // +0x14, 3 fn
-    u8 unk_18[0x10];
+    Unk_main_Member3AA8B8 m_18;  // +0x18: member object, the destructor destroys it
+    u8 unk_19[0xF];
     void * m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 3 fn
     u32 m_30;  // +0x30, 2 fn

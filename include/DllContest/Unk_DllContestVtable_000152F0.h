@@ -29,11 +29,12 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_20[0x8];
+    u32 m_20;  // +0x20, the constructor clears it
+    u32 m_24;  // +0x24, the constructor clears it
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn
     Unk_DllContestVtable_000152F0_Poly *m_30;  // +0x30, 4 fn, slots called 0x4,0xc,0x10
-    u8 unk_34[0x4];
+    u32 m_34;  // +0x34, the constructor clears it
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
 };

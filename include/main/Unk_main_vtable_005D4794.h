@@ -29,6 +29,7 @@ struct Unk_main_vtable_005DE6F4 {
 };
 
 struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
+    Unk_main_vtable_005D4794();  // gamesystem::GameProc: code.bin v1.4 0x001E7D04 (the Proc constructors call it)
     virtual ~Unk_main_vtable_005D4794() {}
     virtual u32 vf2();
     virtual void vf3();
