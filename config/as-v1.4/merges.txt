@@ -753,3 +753,4 @@ code.bin 00360034  # in 0035FFE0
 code.bin 003C1112  # in 003C10F4
 code.bin 004C4F42  # in 004C4F18
 code.bin 003B0712  # in 003B06B0
+code.bin 004E1112  # in 004E1090 (g6t982: the thumb row is the bytes after the ARM body; game body ends at 004E12DC)
