@@ -5443,6 +5443,7 @@ where,symbol,source,key
 0x003EFD18,sub_003EFD18,src/main/EventLaunch_003EFD18.cpp,dbd886470883a9c1
 0x003EFE28,sub_main_003EFE28,src/main/landlint/main_003EFE28.cpp,3592919586b76592
 0x003F0160,_Z10f_003F0160Pvj,src/main/SmallCalc_003C.cpp,d80731f3931c5525
+0x003F02AC,sub_main_003F02AC,src/main/landlint/main_003F02AC.cpp,36a8bd435422ddd3
 0x003F05B0,sub_003F05B0,src/main/unsorted/Chunk3CC7F4e.cpp,b42b149592248763
 0x003F05D8,sub_003F05D8,src/main/generated/tiny_003.cpp,2d599e1aa608fba3
 0x003F0674,sub_003F0674,src/main/generated/tiny_003.cpp,5c33c1e83767081f
@@ -13522,6 +13523,7 @@ DllBox:0x0001647C,sub_DllBox_0001647C,src/DllBox/landlint/DllBox_0001647C.cpp,30
 DllBox:0x00017614,sub_DllBox_00017614,src/DllBox/autoport/DllBox_00017614.cpp,a3004ef20b0e3e97
 DllBox:0x00018290,f_DllBox_00018290,src/DllBox/generated/tiny_000.cpp,ff733c076bb3134a
 DllBox:0x000194F8,f_DllBox_000194F8,src/DllBox/generated/tiny_000.cpp,857d59f853f3d1b3
+DllBox:0x0001A014,sub_DllBox_0001A014,src/DllBox/landlint/fpreg/DllBox_0001A014.cpp,f1625d1202091e5a
 DllBox:0x0001C390,sub_DllBox_0001C390,src/DllBox/autoport/DllBox_0001C390.cpp,58477d35ed43f742
 DllBox:0x0001DE58,f_DllBox_0001DE58,src/DllBox/unsorted/f_DllBox_0001DE58.cpp,b4f8aaf1b50b596e
 DllBox:0x0001DE60,Unk_DllBox_vtable_0002637C::vf4,src/DllBox/unsorted/Unk_DllBox_vtable_0002637C.cpp,6287d3e7f2fd3e0b
