@@ -39,6 +39,7 @@ struct Unk_DllField_AreaPosRequest {
 // the 0x10-byte job object of the zero-key path (built by 0x86A0C, run through slot 6)
 class Unk_DllField_AreaPosJob {
 public:
+    Unk_DllField_AreaPosJob(u32 a, u32 b, Unk_DllField_AreaPosKey *key);     // DllField 0x00086A0C (g6t1000)
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
