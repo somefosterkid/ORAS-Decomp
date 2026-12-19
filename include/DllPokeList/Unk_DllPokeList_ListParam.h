@@ -26,6 +26,13 @@ struct Unk_DllPokeList_WordPair {
     u32 m_4;
 };
 extern const Unk_DllPokeList_WordPair data_DllPokeList_00011000[];
+// g6t1040: the 12-byte member at +0x11c of the DllPokeList step objects (f_DllPokeList_0000DA70, 0xE1C8, 0xDC38): a table pair copied in,
+// the third word (the step counter, +0x124 of the object) cleared by the same store (ldm r0,r1 / stm r0,r1,rZero).
+struct Unk_DllPokeList_PairStep {
+    Unk_DllPokeList_WordPair m_pair;
+    u32 m_8;
+    Unk_DllPokeList_PairStep(const Unk_DllPokeList_WordPair &p) : m_pair(p), m_8(0) {}
+};
 // the menu object the state steps run on: +0x38 the pair, +0x40 the step counter
 struct Unk_DllPokeList_StepMenu {
     u8 pad_00[0xc];
