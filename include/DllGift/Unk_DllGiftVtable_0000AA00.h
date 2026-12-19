@@ -30,7 +30,7 @@ class Unk_DllGiftVtable_0000AA00 : public Unk_main_vtable_005D4794, public Unk_D
 public:
     Unk_DllGiftVtable_0000AA00();  // ctor DllGift:00004280
     virtual ~Unk_DllGiftVtable_0000AA00();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)

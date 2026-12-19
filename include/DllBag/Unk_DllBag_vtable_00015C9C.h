@@ -23,7 +23,7 @@ class Unk_DllBag_vtable_00015C9C : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllBag_vtable_00015C9C();  // ctor DllBag:000141A0
     virtual ~Unk_DllBag_vtable_00015C9C();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)

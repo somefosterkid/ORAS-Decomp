@@ -27,7 +27,7 @@ class Unk_DllHologramMail_vtable_0000ED78 : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllHologramMail_vtable_0000ED78();  // ctor DllHologramMail:00001CFC
     virtual ~Unk_DllHologramMail_vtable_0000ED78();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)

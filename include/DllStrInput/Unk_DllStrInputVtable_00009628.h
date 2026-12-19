@@ -20,7 +20,7 @@ class Unk_DllStrInputVtable_00009628 : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllStrInputVtable_00009628();  // ctor DllStrInput:000064E4
     virtual ~Unk_DllStrInputVtable_00009628();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
