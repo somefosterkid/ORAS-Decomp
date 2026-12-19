@@ -2,7 +2,7 @@
 #define DLLFIELDEVENTSECRETBASEOTHERSBASEPC_UNK_DLLFIELDEVENTSECRETBASEOTHERSBASEPC_VTABLE_00002110_H
 
 #include "types.h"
-#include "Unk_Obj361208.h"
+#include "Unk_main_vtable_005DD490.h"
 #include "DllFieldEventSecretBaseOthersBasePc/Unk_DllFieldEventSecretBaseOthersBasePc_vtable_000020F0.h"
 
 // An object the class owns and deletes through its virtual destructor.
@@ -37,7 +37,7 @@ public:
 
     u8 m_flag20;   // +0x20: nonzero = already finished (read first in the update slot)
     u8 unk_21[3];
-    Unk_Obj361208 m_obj;
+    Unk_main_vtable_005DD490 m_obj;  // +0x24..0x3c: app::util::Heap member, the destructor destroys it (g6t944)
     void* m_heap3C;   // +0x3C: heap handle every member below is allocated from (set up in the init slot)
     void* m_heap40;   // +0x40: second heap handle (the m_48 object's)
     Unk_DllFieldEventSecretBaseOthersBasePc_Owned* m_44;

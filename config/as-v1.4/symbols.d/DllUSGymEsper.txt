@@ -1,0 +1,2 @@
+# DllUSGymEsper: names for match.py (tools/g6/symbols.py add)
+__aeabi_vec_dtor = DllUSGymEsper:0x000002F8

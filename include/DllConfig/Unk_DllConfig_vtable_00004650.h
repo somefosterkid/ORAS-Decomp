@@ -3,7 +3,8 @@
 #define INCLUDE_UNK_DLLCONFIG_VTABLE_00004650_H
 
 #include "types.h"
-#include "DllConfig/Unk_DllConfig_vtable_0000468C.h"
+#include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_vtable_005DD490.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllConfig_vtable_00004650_Poly {
@@ -17,26 +18,19 @@ struct Unk_DllConfig_vtable_00004650_Poly {
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 //   base app::util::Heap at +0x20 (Unk_main_vtable_005DD490)
 // secondary vptr at +0x20 (vtable DllConfig:0000467C, 2 slots)
-class Unk_DllConfig_vtable_00004650 : public Unk_DllConfig_vtable_0000468C {
+class Unk_DllConfig_vtable_00004650 : public Unk_main_vtable_005D4794, public Unk_main_vtable_005DD490 {
 public:
     virtual ~Unk_DllConfig_vtable_00004650();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2 (GameProc returns u32)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    void *m_18;  // +0x18, classgrow: game access sites
-    Unk_main_vtable_005DD480 *m_1c;  // +0x1c, classgrow: game access sites
-    u8 m_20;  // +0x20, classgrow: game access sites
-    u8 m_21;  // +0x21, classgrow: game access sites
-    u8 unk_22[0x2];
-    u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x4];
-    u8 m_2c;  // +0x2c, classgrow: game access sites
-    u8 m_2d;  // +0x2d, classgrow: game access sites
-    u8 unk_2E[0x12];
+    // g6t944: bases from RTTI (classes.csv), not Unk_DllConfig_vtable_0000468C; the old +0x18..+0x2d fields had no
+    // users and sit inside GameProc (+0x18, +0x1c) and the Heap base (+0x20..+0x38)
+    u8 unk_38[0x8];
     void * m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
     void * m_48;  // +0x48, 1 fn

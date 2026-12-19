@@ -12,7 +12,7 @@ extern u32 sub_003D4254(u32 id);
 extern void sub_00467104(FieldSysSub1C* p, u32 id);
 extern void sub_00436510(void* p, u32 a, u32 b, u32 c, u32 d);
 extern void sub_00437DB8(void* p, u32 a);
-extern u32 sub_004373EC(void* p);
+extern u32 sub_004373F0(void* p);
 extern void f_DllField_0008A0C4(FieldSysMgr* p, u32 id, u32 b, u32 c);
 extern void sub_00400294(FieldSysGlobal* g);
 extern void sub_0046210C(u32* p, u32 a, u32 b);
@@ -58,7 +58,7 @@ u32 f_DllField_00054D44(void* vm, const FieldScriptArgs* a) {
     u32 id = a->m_word[1] & 0xFF;
     void* p = m->m_40;
     sub_00437DB8(p, id);
-    return sub_004373EC(p) != 0;
+    return sub_004373F0(p) != 0;
 }
 
 //! DllField:0x00053DE0 f_DllField_00053DE0
