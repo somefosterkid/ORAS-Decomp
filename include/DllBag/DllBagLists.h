@@ -18,12 +18,23 @@ struct DllBagSortEntry {
     u16 m_2;
 };
 
+struct DllBagCtxSub {
+    u8 pad[0x10];
+    s32 m_10;
+};
+
 struct DllBagSelectCtx {
     DllBagListHost *m_0;
-    u8 pad[0xc];
+    DllBagCtxSub *m_4;
+    u8 pad[8];
     s32 m_10;
     s32 m_14;
-    u8 pad2[0x34];
+    u8 pad2a[0x1e];
+    u16 m_36;
+    u16 m_38;
+    u8 pad2b[0xa];
+    u8 m_44;
+    u8 pad2c[7];
     u16 m_4c;
     u16 m_4e;
     u8 pad4[0xec];
@@ -43,12 +54,14 @@ struct DllBagFlagBlock {
     u16 m_30;
     u16 pad32;
     s32 m_34;
+    s32 m_38;
+    s32 m_3c;
 };
 
 struct DllBagSelectSelf {
     u8 pad0[8];
     DllBagFlagBlock m_8;
-    u8 pad1[0x18];
+    u8 pad1[0x10];
     DllBagSelectCtx *m_58;
     s32 m_5c;
     s32 m_60;
