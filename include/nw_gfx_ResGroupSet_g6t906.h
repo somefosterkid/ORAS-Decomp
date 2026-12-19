@@ -58,10 +58,12 @@ struct ResHashed { ResHashedData *m_Data; };
 // a copy of a group / group set made through an allocator, and the result of making it (code.bin 0x003188A0)
 struct CopyContext;
 struct ResGroupCopy {
+    ResGroupCopy(ResGroupData *data, Result result) : m_Data(data), m_Result(result) {}
     ResGroupData *m_Data;
     Result m_Result;
 };
 struct ResGroupSetCopy {
+    ResGroupSetCopy(ResGroupSetData *data, Result result) : m_Data(data), m_Result(result) {}
     ResGroupSetData *m_Data;
     Result m_Result;
 };
