@@ -773,17 +773,13 @@ public:
     Unk_DllBattle_Obj *field_1FC;  // slots called through it: 0x4 | +0x1fc, a guess: a pointer, from 4 functions
     u8 unk_200[0x4];  // +0x200: nothing seen to use it
     u32 field_204;  // +0x204, a guess: from 1 function
-    f32 field_208;  // +0x208, a guess: from 1 function
-    f32 field_20C;  // +0x20c, a guess: from 1 function
-    f32 field_210;  // +0x210, a guess: from 1 function
+    Vec3 m_208;  // +0x208: a position (copied whole by sub_DllBattle_0009245C; the actors face it, sub_DllBattle_0008E0D8)
     u8 unk_214[0xc];  // +0x214: nothing seen to use it
     f32 field_220;  // +0x220, a guess: from 1 function
     f32 field_224;  // +0x224, a guess: from 1 function
     f32 field_228;  // +0x228, a guess: from 1 function
     u8 unk_22C[0xc];  // +0x22c: nothing seen to use it
-    f32 field_238;  // +0x238, a guess: from 1 function
-    f32 field_23C;  // +0x23c, a guess: from 1 function
-    f32 field_240;  // +0x240, a guess: from 1 function
+    Vec3 m_238;  // +0x238: a rotation copied whole by sub_DllBattle_0009245C
     u8 unk_244[0xc];
     u8 m_250;  // fieldinfer: +0x250, 1 fn (asm)
     u8 unk_251[0x3];
