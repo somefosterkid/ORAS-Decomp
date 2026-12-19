@@ -34,6 +34,7 @@ u32 Unk_main_vtable_005DFA2C::vf3(u32 index) {
 #include "proto/sub_0010A350.h"
 
 //! 0x0041F4CC Unk_main_vtable_005DFA2C::~Unk_main_vtable_005DFA2C@D0
+//! 0x0041F568 Unk_main_vtable_005DFA2C::~Unk_main_vtable_005DFA2C@D1
 Unk_main_vtable_005DFA2C::~Unk_main_vtable_005DFA2C() {
     if (m_heap != 0) {
         delete[] m_mask;

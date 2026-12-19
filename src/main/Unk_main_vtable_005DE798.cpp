@@ -4,6 +4,7 @@
 static const u32 kBlockHeaderSize = 8;
 
 //! 0x003AF930 Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798@D0
+//! 0x003AF998 Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798@D1
 Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798()
 {
     void* v_4069 = m_40;

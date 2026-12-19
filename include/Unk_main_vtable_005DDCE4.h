@@ -16,9 +16,9 @@ struct SortingMaterialKey {
 };
 typedef nw::ut::AllocMoveArray<SortingMaterialKey> SortingMaterialKeyArray;
 
-extern "C" SortingMaterialKeyArray *sub_main_00540CB8(SortingMaterialKeyArray *array);
-// the game destroys these arrays out of line (code.bin 0x00540AB0, ours sub_main_00540CB8)
-template <> inline nw::ut::AllocMoveArray<SortingMaterialKey>::~AllocMoveArray() { sub_main_00540CB8(this); }
+// the game destroys these arrays out of line (code.bin 0x00540CB8, Rev2 0x00540AB0): a real destructor, so its caller
+// reuses the returned this (ARM EABI) - the SortingMaterialIdGenerator D1 chains r0 through both calls
+template <> nw::ut::AllocMoveArray<SortingMaterialKey>::~AllocMoveArray();
 
 class Unk_main_vtable_005DDCE4 : public nw::gfx::GfxObject {
 public:

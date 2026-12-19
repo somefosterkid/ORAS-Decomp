@@ -16,6 +16,7 @@ void sub_0033231C(void *o) {
 }
 
 //! 0x003DCEEC _ZN24Unk_main_vtable_005DF058D2Ev
+//! 0x003DCEB4 _ZN24Unk_main_vtable_005DF058D0Ev
 Unk_main_vtable_005DF058::~Unk_main_vtable_005DF058() {}
 
 //! 0x0042B838 _ZN24Unk_main_vtable_005DFD94D2Ev

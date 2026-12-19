@@ -2,6 +2,7 @@
 #include "Unk_main_vtable_005DBDFC.h"
 
 //! 0x00321CDC Unk_main_vtable_005DBDFC::~Unk_main_vtable_005DBDFC@D0
+//! 0x00321D08 Unk_main_vtable_005DBDFC::~Unk_main_vtable_005DBDFC@D1
 Unk_main_vtable_005DBDFC::~Unk_main_vtable_005DBDFC()
 {
 }
