@@ -1,0 +1,29 @@
+#ifndef UNK_REC68_DLLFIELD_00088874_H
+#define UNK_REC68_DLLFIELD_00088874_H
+
+#include "types.h"
+
+// g6t916 (tools/g6/stackagg.py): the 68-byte stack record a caller builds and hands to sub_DllField_00088874 by address.
+// Fields are the caller's stack words behind the pointer that it initialises for the callee or reads after
+// the call, typed as that draft's locals; the name and the field meanings are unknown: named by the callee.
+struct Unk_Rec68_DllField_00088874 {
+    s32 m_0;
+    s32 m_4;
+    f32 m_8;
+    f32 m_C;
+    f32 m_10;
+    s32 m_14;
+    f32 m_18;
+    f32 m_1C;
+    f32 m_20;
+    f32 m_24;
+    f32 m_28;
+    f32 m_2C;
+    s32 m_30;
+    f32 m_34;
+    u32 m_38;
+    u32 m_3C;
+    u32 m_40;
+};
+
+#endif
