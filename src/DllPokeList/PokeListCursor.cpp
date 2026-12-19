@@ -7,7 +7,7 @@ extern PokeListPaneRow data_DllPokeList_000116E8[];
 //! DllPokeList:0x00007E9C f_DllPokeList_00007E9C
 void f_DllPokeList_00007E9C(PokeListCursor *self)
 {
-    PokeListPageHolder *holder = self->m_24;
+    PokeListWork *holder = self->m_24;
     u32 idx = self->m_29;
     PokeListLayoutView *view = holder->m_3c;
     Unk_KgSlotSet *a = static_cast<Unk_KgSlotSet *>(sub_004C6594((u8 *)&view->m_c, 0));
@@ -39,7 +39,7 @@ bool f_DllPokeList_00007FEC(PokeListCursor *self, s32 idx, s32 force)
     if (sub_004C86EC(h, 0x10, 0)) {
         PokeListPageState *state = self->m_1c;
         s32 slot = idx_c + 0x40;
-        PokeListPageHolder *holder = self->m_24;
+        PokeListWork *holder = self->m_24;
         u32 page = state->m_bytes[slot];
         if (page <= 5) {
             Unk_main_vtable_005DE8D4 *r = sub_DllPokeList_00007D08(state, 0, f_DllPokeList_00007D48(state, idx));

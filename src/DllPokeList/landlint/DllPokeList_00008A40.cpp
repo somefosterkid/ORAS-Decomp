@@ -1,7 +1,7 @@
 //! DllPokeList:0x00008A40 sub_DllPokeList_00008A40
 #include "types.h"
 #include "proto/sub_DllPokeList_00000264.h"
-#include "DllPokeList/Unk_sub_DllPokeList_00008A40_Arg0.h"
+#include "DllPokeList/PokeListCursor.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -10,11 +10,11 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllPokeList_00000484(...);
 extern "C" int sub_DllPokeList_000004BC(...);
-extern "C" void sub_DllPokeList_00008A40(Unk_sub_DllPokeList_00008A40_Arg0 *param_1)
+extern "C" void sub_DllPokeList_00008A40(PokeListCursor *param_1)
 {
   uint uVar1;
   uint uVar2;
-  int iVar3;
+  PokeListWork *w;
   
   uVar1 = 0;
   do {
@@ -23,11 +23,11 @@ extern "C" void sub_DllPokeList_00008A40(Unk_sub_DllPokeList_00008A40_Arg0 *para
       sub_DllPokeList_00000264(0, 0, 0);
     }
     else {
-      iVar3 = param_1->m_24;
+      w = param_1->m_24;
       if (uVar2 == 0) {
-        sub_DllPokeList_00000484(*(undefined4 *)(iVar3 + 0x58),0);
+        sub_DllPokeList_00000484(w->m_58,0);
       }
-      if (*(int *)(*(u8 **)(iVar3 + 0x3c) + uVar2 * 4 + 0x2c) != 0) {
+      if (w->m_3c->m_c.m_20[uVar2] != 0) {
         sub_DllPokeList_000004BC();
       }
     }
@@ -35,4 +35,3 @@ extern "C" void sub_DllPokeList_00008A40(Unk_sub_DllPokeList_00008A40_Arg0 *para
   } while ((int)uVar1 < 4);
   return;
 }
-
