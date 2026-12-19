@@ -28,7 +28,7 @@ template <typename T> inline void DestroyGfxObject(T *object) {
 // owning-or-borrowing pointer: copying moves it, destroying an owning one destroys the object
 template <typename T> class MovePtr {
 public:
-    MovePtr() : m_Ptr(0), m_IsOwner(false) {}
+    MovePtr() : m_Ptr(0), m_IsOwner(true) {}
     explicit MovePtr(T *ptr) : m_Ptr(ptr), m_IsOwner(true) {}
     MovePtr(const MovePtr &other) : m_Ptr(other.m_Ptr), m_IsOwner(other.m_IsOwner) {
         const_cast<MovePtr &>(other).m_Ptr = 0;
