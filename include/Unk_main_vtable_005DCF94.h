@@ -17,7 +17,7 @@ struct Unk_main_vtable_005DCF94_Poly {
 class Unk_main_vtable_005DCF94 : public Unk_main_vtable_005DE6F4 {
 public:
     virtual ~Unk_main_vtable_005DCF94();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

@@ -14,7 +14,7 @@ struct Unk_main_vtable_005DE6F4 {
             m_allocation = 0;
         }
     }
-    virtual void vf2() = 0;
+    virtual u32 vf2() = 0;
     virtual void vf3() = 0;
     virtual void vf4() {}
     virtual void vf5() = 0;
@@ -29,8 +29,8 @@ struct Unk_main_vtable_005DE6F4 {
 };
 
 struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
-    virtual ~Unk_main_vtable_005D4794();
-    virtual void vf2();
+    virtual ~Unk_main_vtable_005D4794() {}
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf5();
     virtual void vf6();
@@ -41,7 +41,7 @@ struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
 // a second class on the same base, its destructor does nothing of its own
 struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
     virtual ~Unk_main_vtable_005DCF84();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf5();
     u16 m_2c;  // +0x2c, classgrow: game access sites

@@ -5,24 +5,25 @@
 #include "types.h"
 
 // RTTI: PGLConnectorListener; no destructor of its own (the derived classes' destructors store only their
-// own secondary vtable at its offset). Slot signatures unknown.
+// own secondary vtable at its offset). Slot signatures unknown; slot names carry the
+// interface name so the derived class's primary-slot names (vfN) do not override them by accident (g6t873).
 class Unk_DllGameSync_PGLConnectorListener {
 public:
-    virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
-    virtual void vf7() = 0;
-    virtual void vf8() = 0;
-    virtual void vf9() = 0;
-    virtual void vf10() = 0;
-    virtual void vf11() = 0;
-    virtual void vf12() = 0;
-    virtual void vf13() = 0;
-    virtual void vf14() = 0;
+    virtual void PGLConnectorListener_vf0() = 0;
+    virtual void PGLConnectorListener_vf1() = 0;
+    virtual void PGLConnectorListener_vf2() = 0;
+    virtual void PGLConnectorListener_vf3() = 0;
+    virtual void PGLConnectorListener_vf4() = 0;
+    virtual void PGLConnectorListener_vf5() = 0;
+    virtual void PGLConnectorListener_vf6() = 0;
+    virtual void PGLConnectorListener_vf7() = 0;
+    virtual void PGLConnectorListener_vf8() = 0;
+    virtual void PGLConnectorListener_vf9() = 0;
+    virtual void PGLConnectorListener_vf10() = 0;
+    virtual void PGLConnectorListener_vf11() = 0;
+    virtual void PGLConnectorListener_vf12() = 0;
+    virtual void PGLConnectorListener_vf13() = 0;
+    virtual void PGLConnectorListener_vf14() = 0;
 };
 
 #endif
