@@ -12,7 +12,40 @@ template <typename T> inline T *ResOffset(const s32 *field) {
     return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : 0;
 }
 
+// set a self-relative offset field to point at target (0 for none)
+template <typename T> inline void SetResOffset(s32 *field, const T *target) {
+    *field = target != 0 ? static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(field)) : 0;
+}
+
+// a self-relative pointer word, as resource tables hold them
+template <typename T> struct ResPtr {
+    s32 m_Offset;
+    T *Get() { return ResOffset<T>(&m_Offset); }
+    void Set(const T *target) { SetResOffset(&m_Offset, target); }
+};
+
 struct ResMaterialData;
+struct ResModelData;
+struct ResShapeData;
+struct ResMesh70Data;
+
+// a mesh of the model resource (0x84 bytes; the model copies it into a 0x88-byte MeshBuffer)
+struct ResMeshData {
+    u8 m_Pad00[0x0c];
+    s32 m_ShapeOffset;           // +0x0c
+    u32 m_10;
+    u32 m_14;
+    u8 m_Pad18[0x20 - 0x18];
+    s32 m_OwnerModelOffset;      // +0x20
+    u8 m_IsVisible;              // +0x24
+    u8 m_Pad25[0x70 - 0x25];
+    s32 m_70Offset;              // +0x70
+    u8 m_Pad74[0x84 - 0x74];
+};
+struct MeshBuffer {
+    ResMeshData m_Data;
+    u32 m_84;
+};
 
 // a resource dictionary: 0x1c-byte header (with the root entry), then 16-byte entries whose last word is the value
 struct ResDicEntry {
@@ -32,10 +65,15 @@ struct ResDicData {
 };
 
 struct ResModelData {
-    u8 m_Pad00[0xbc];
+    u8 m_Pad00[0xb4];
+    s32 m_MeshesCount;           // +0xb4
+    s32 m_MeshesOffset;          // +0xb8: table of self-relative mesh pointers
     s32 m_MaterialsCount;        // +0xbc
     s32 m_MaterialsDicOffset;    // +0xc0
     ResDicData *Materials() { return ResOffset<ResDicData>(&m_MaterialsDicOffset); }
+    ResMeshData *Mesh(s32 i) { return ResOffset<ResPtr<ResMeshData> >(&m_MeshesOffset)[i].Get(); }
+    u8 m_PadC4[0xd4 - 0xc4];
+    u8 m_D4;                     // +0xd4
 };
 
 // the builders' result word: bit 31 set = failure (the game ORs it in and tests it as a bit)
@@ -68,11 +106,16 @@ public:
     ResModelData *m_Res;                          // +0x08
     u8 m_Pad0C[0x160 - 0x0C];
     nw::ut::AllocMoveArray<Material *> m_Materials;   // +0x160
-    u8 m_Pad170[0x188 - 0x170];
+    ResPtr<ResMeshData> *m_MeshesBegin;           // +0x170: the model's own copies of its meshes
+    ResPtr<ResMeshData> *m_MeshesEnd;             // +0x174
+    u8 m_Pad178[0x188 - 0x178];
     s32 m_BufferOption;                           // +0x188
-    u8 m_Pad18C[0x1f7 - 0x18C];
+    u8 m_Pad18C[0x1f5 - 0x18C];
+    bool m_1F5;                                   // +0x1f5
+    u8 m_Pad1F6;
     u8 m_ShareFlags;                              // +0x1f7, bit 0: materials come from the original model
-    u8 m_Pad1F8[0x218 - 0x1F8];
+    nw::ut::AllocMoveArray<bool> m_MeshVisibility;    // +0x1f8
+    u8 m_Pad208[0x218 - 0x208];
     ModelShareInfo *m_Share;                      // +0x218
     bool IsShared() const { return (m_ShareFlags & 1) != 0; }
 };
