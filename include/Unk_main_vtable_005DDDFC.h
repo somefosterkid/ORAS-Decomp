@@ -80,7 +80,16 @@ public:
     virtual void vf35();
     virtual void vf36();
 
-    u8 m_unk4[0x8C];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u8 m_unk10[0x10];
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u8 m_unk24[0x5c];
+    u8 m_80;  // +0x80, classgrow: game access sites
+    u8 m_81;  // +0x81, classgrow: game access sites
+    u8 m_unk82[0xa];
+    u32 m_8c;  // +0x8c, classgrow: game access sites
     Unk_main_vtable_005DDDFC_List* m_list90;
 
     Unk_main_vtable_005DDDFC_Item* FirstItemOfType1() const;

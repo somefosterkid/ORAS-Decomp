@@ -27,7 +27,9 @@ struct Unk_main_vtable_005DCC80 {
     virtual void vf12();  // slot 12 (typeinfer: vtable of 15 slots in the binary)
     virtual void vf13();  // slot 13 (typeinfer: vtable of 15 slots in the binary)
     virtual void vf14();  // slot 14 (typeinfer: vtable of 15 slots in the binary)
-    u8 unk_4[0x54];
+    u8 unk_4[0x29];
+    u8 m_2d;  // +0x2d, classgrow: game access sites
+    u8 unk_2E[0x2a];
     u32 m_param58;
     Unk_main_vtable_005DCC80_Target* m_target5C;
     u8 unk_60[0x18];

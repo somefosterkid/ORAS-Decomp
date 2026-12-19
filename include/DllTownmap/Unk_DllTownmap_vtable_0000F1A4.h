@@ -72,9 +72,22 @@ void sub_00362580(Unk_DllTownmap_Window* w, u32 field, u32 value, u32 digits, u3
 void sub_00362DE4(Unk_DllTownmap_Window* w, u32 a, u32 b, u32 c);
 
 struct Unk_DllTownmap_vtable_0000F1A4 {
-    u8 unk_0[0x5c];
+    u8 unk_0[0x2d];
+    u8 m_2d;  // +0x2d, classgrow: game access sites
+    u8 unk_2E[0x16];
+    u32 m_44;  // +0x44, classgrow: game access sites
+    u32 m_48;  // +0x48, classgrow: game access sites
+    u8 unk_4C[0xc];
+    u32 m_58;  // +0x58, classgrow: game access sites
     Unk_DllTownmap_Window* m_window5c;
-    u8 unk_60[0x34];
+    u8 unk_60[0x14];
+    u32 m_74;  // +0x74, classgrow: game access sites
+    u32 m_78;  // +0x78, classgrow: game access sites
+    u32 m_7c;  // +0x7c, classgrow: game access sites
+    u8 unk_80[0x8];
+    u32 m_88;  // +0x88, classgrow: game access sites
+    u32 m_8c;  // +0x8c, classgrow: game access sites
+    u32 m_90;  // +0x90, classgrow: game access sites
     void* m_list94;          // +0x94 lookup table (queried with an id)
     u32 m_98;
     Unk_DllTownmap_Sink* m_sink9c;
@@ -82,19 +95,22 @@ struct Unk_DllTownmap_vtable_0000F1A4 {
     void* m_resa4;
     bool m_a8;
     u8 unk_a9[3];
-    u8 unk_ac[8];
+    u8 unk_AC[0x4];
+    u8 m_b0;  // +0xb0, classgrow: game access sites
+    u8 unk_B1[0x3];
     Unk_DllTownmap_TableB* m_b4;   // +0xB4..+0xC4: part objects, each has a byte flag set when selected (+0xAC/+0xB4/+0x7C)
     void* m_b8;
     Unk_DllTownmap_Table* m_bc;
     void* m_c0;
     void* m_c4;
-    u8 unk_c8[4];
+    void *m_c8;  // +0xc8, classgrow: game access sites
     s8 m_cc;
     u8 unk_cd[7];
     s32 m_d4;                // +0xD4 mode (3 = special)
-    u8 unk_d8[4];
+    u32 m_d8;  // +0xd8, classgrow: game access sites
     s32 m_dc;                // +0xDC state (0 / 1)
-    u8 unk_e0[9];
+    u8 unk_E0[0x8];
+    u8 m_e8;  // +0xe8, classgrow: game access sites
     bool m_e9;               // +0xE9
     void f_00002E70(u32 n);
     void f_000033C4(u32 a, u32 b);

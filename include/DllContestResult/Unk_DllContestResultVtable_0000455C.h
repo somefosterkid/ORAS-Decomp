@@ -135,10 +135,41 @@ struct Unk_DllContestResultVtable_0000455C {
     virtual void vf99();  // slot 99 (typeinfer: vtable of 102 slots in the binary)
     virtual void vf100();  // slot 100 (typeinfer: vtable of 102 slots in the binary)
     virtual void vf101();  // slot 101 (typeinfer: vtable of 102 slots in the binary)
-    u8 unk_4[0xfc];
+    u8 unk_4[0x14];
+    u8 m_18;  // +0x18, classgrow: game access sites
+    u8 unk_19[0x7];
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u8 unk_24[0xdc];
     Unk_DllContestResultActor* m_actors[21];
     Unk_DllContestResultActor* m_actors2[21];
     u8 unk_1a8[0x120];
     int m_count;
-    u8 unk_2CC[0xa30];  // typeinfer: highest offset the code touches
+    u8 unk_2CC[0x5b4];
+    s8 m_880;  // +0x880, classgrow: game access sites
+    s8 m_881;  // +0x881, classgrow: game access sites
+    u8 unk_882[0x6];
+    u32 m_888;  // +0x888, classgrow: game access sites
+    u8 unk_88C[0x420];
+    void *m_cac;  // +0xcac, classgrow: game access sites
+    u8 unk_CB0[0x10];
+    u32 m_cc0;  // +0xcc0, classgrow: game access sites
+    u32 m_cc4;  // +0xcc4, classgrow: game access sites
+    u32 m_cc8;  // +0xcc8, classgrow: game access sites
+    u32 m_ccc;  // +0xccc, classgrow: game access sites
+    u32 m_cd0;  // +0xcd0, classgrow: game access sites
+    u32 m_cd4;  // +0xcd4, classgrow: game access sites
+    u8 m_cd8;  // +0xcd8, classgrow: game access sites
+    u8 unk_CD9[0x3];
+    u32 m_cdc;  // +0xcdc, classgrow: game access sites
+    u8 unk_CE0[0xc];
+    u32 m_cec;  // +0xcec, classgrow: game access sites
+    u8 m_cf0;  // +0xcf0, classgrow: game access sites
+    u8 m_cf1;  // +0xcf1, classgrow: game access sites
+    u8 m_cf2;  // +0xcf2, classgrow: game access sites
+    u8 m_cf3;  // +0xcf3, classgrow: game access sites
+    u8 m_cf4;  // +0xcf4, classgrow: game access sites
+    u8 m_cf5;  // +0xcf5, classgrow: game access sites
+    u8 m_cf6;  // +0xcf6, classgrow: game access sites
+    u8 m_cf7;  // +0xcf7, classgrow: game access sites
+    u8 unk_CF8[0x4];
 };
