@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F258_H
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F258_H
 
@@ -48,7 +48,8 @@ public:
     u8 unk_2D[0x3];
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
-    u8 unk_38[0x100];
+    u8 m_38;  // +0x38, landlint_m2c owner fold
+    u8 unk_39[0xff];
     u8 m_138;  // +0x138, 2 fn
     u8 m_139;  // +0x139, 1 fn
     u8 unk_13A[0x2];
