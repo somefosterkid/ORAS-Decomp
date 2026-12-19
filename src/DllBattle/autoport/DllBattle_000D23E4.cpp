@@ -14,8 +14,8 @@ extern "C" undefined4 sub_DllBattle_000D2AF8(int *param_1)
   int iVar1;
   
   if ((param_1[3] != 0) &&
-     ((iVar1 = (**(code **)(*param_1 + 0x7c))(param_1), iVar1 == 1 ||
-      (iVar1 = (**(code **)(*param_1 + 0x7c))(param_1), iVar1 == 3)))) {
+     ((iVar1 = (**(code **)(*(u8 **)param_1 + 0x7c))(param_1), iVar1 == 1 ||
+      (iVar1 = (**(code **)(*(u8 **)param_1 + 0x7c))(param_1), iVar1 == 3)))) {
     return 1;
   }
   return 0;

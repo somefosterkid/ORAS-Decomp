@@ -25,7 +25,7 @@ extern "C" void sub_DllUSSecretBase_000065F0(int param_1,int param_2)
         piVar2 = *(int **)(param_1 + 0x44);
         int * piVar2_t59 = piVar2;
         (**(code **)(*piVar2_t59 + 0xe8))(piVar2_t59,uVar3);
-        (**(code **)(*piVar2 + 0xcc))(piVar2,uVar3);
+        (**(code **)(*(u8 **)piVar2 + 0xcc))(piVar2,uVar3);
         uVar3 = uVar3 + 1;
       } while (uVar3 < 3);
       *(undefined1 *)(param_1 + 0x54) = 0;

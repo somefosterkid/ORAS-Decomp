@@ -21,7 +21,7 @@ extern "C" undefined4 sub_main_001E84B8(u8 *param_1,int *param_2)
     uVar2 = 0;
   }
   else {
-    uVar2 = (**(code **)(*param_2 + 0x34))(param_2);
+    uVar2 = (**(code **)(*(u8 **)param_2 + 0x34))(param_2);
     uVar2 = sub_main_0012B740(iVar1,0x25,uVar2);
   }
   sub_main_003A5F00(uVar2,param_1 + 0x1ae);

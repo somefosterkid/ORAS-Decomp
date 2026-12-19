@@ -20,7 +20,7 @@ extern "C" undefined4 sub_DllField_0009CFC0(int param_1)
   do {
     piVar1 = *(int **)(param_1 + iVar3 * 4 + 0x1a8);
     if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 0x10))(piVar1);
+      (**(code **)(*(u8 **)piVar1 + 0x10))(piVar1);
     }
     iVar3 = iVar3 + 1;
   } while (iVar3 < 4);
@@ -33,7 +33,7 @@ extern "C" undefined4 sub_DllField_0009CFC0(int param_1)
   do {
     piVar1 = *(int **)(param_1 + iVar3 * 4 + 0x1a8);
     if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 0x14))(piVar1);
+      (**(code **)(*(u8 **)piVar1 + 0x14))(piVar1);
     }
     iVar3 = iVar3 + 1;
   } while (iVar3 < 4);

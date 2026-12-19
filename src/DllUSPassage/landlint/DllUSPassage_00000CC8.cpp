@@ -24,7 +24,7 @@ extern "C" void sub_DllUSPassage_00000CC8(int param_1)
     do {
       iVar3 = param_1 + iVar4 * 0xc + iVar2 * 4;
       if ((piVar1 = *(int **)(iVar3 + 0x34)) != (int *)0x0) {
-        (**(code **)(*piVar1 + 4))(piVar1);
+        (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
         *(undefined4 *)(iVar3 + 0x34) = 0;
       }
       iVar2 = iVar2 + 1;
@@ -36,7 +36,7 @@ extern "C" void sub_DllUSPassage_00000CC8(int param_1)
     iVar2 = param_1 + iVar4 * 4;
     piVar1 = *(int **)(iVar2 + 0x20);
     if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 4))(piVar1);
+      (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
       *(undefined4 *)(iVar2 + 0x20) = 0;
     }
     iVar4 = iVar4 + 1;

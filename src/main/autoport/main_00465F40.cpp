@@ -35,7 +35,7 @@ extern "C" void sub_main_00466144(int param_1,uint param_2,undefined4 param_3)
   }
                     /* WARNING: Could not recover jumptable at 0x00465fdc. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar2 + 8))(piVar2);
+  (**(code **)(*(u8 **)piVar2 + 8))(piVar2);
   return;
 }
 

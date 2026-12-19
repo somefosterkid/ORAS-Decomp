@@ -15,7 +15,7 @@ extern "C" undefined1 sub_DllContestPhoto_00001904(int *param_1)
     return 1;
   }
   if ((*(char *)&param_1[0x19]) != '\0') {
-    (**(code **)(*param_1 + 0x14))(param_1,0);
+    (**(code **)(*(u8 **)param_1 + 0x14))(param_1,0);
     sub_DllContestPhoto_00000608(param_1[7],0);
   }
   return 0;

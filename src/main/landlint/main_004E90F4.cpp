@@ -12,7 +12,7 @@ extern "C" u32 sub_main_004E90F4(int *param_1)
   if (*param_1 == 0) {
     sub_main_0011F074(0, 0, 0);
   }
-  uVar1 = *(int *)(*param_1 + 0x308) + *(int *)(*param_1 + 0x304);
+  uVar1 = *(int *)(*(u8 **)param_1 + 0x308) + *(int *)(*(u8 **)param_1 + 0x304);
   if (999999 < uVar1) {
     uVar1 = 999999;
   }

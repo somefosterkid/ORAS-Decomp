@@ -14,7 +14,7 @@ extern "C" undefined4 sub_main_004AE1C4(undefined4 param_1)
   undefined4 uVar3;
   
   piVar1 = (int *)sub_main_004AC050(param_1,3);
-  if ((piVar1 == (int *)0x0) || (iVar2 = (**(code **)(*piVar1 + 0x2c))(piVar1), iVar2 == 0)) {
+  if ((piVar1 == (int *)0x0) || (iVar2 = (**(code **)(*(u8 **)piVar1 + 0x2c))(piVar1), iVar2 == 0)) {
     uVar3 = 0;
   }
   else {

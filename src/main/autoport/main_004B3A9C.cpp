@@ -16,7 +16,7 @@ extern "C" void sub_main_004B3CA0(undefined4 param_1,u8 *param_2,undefined4 para
   
   piVar2 = *(int **)(param_2 + 0xf0);
   for (piVar1 = *(int **)(param_2 + 0xec); piVar1 != piVar2; piVar1 = piVar1 + 1) {
-    sub_main_002E70A4(*(undefined4 *)(*piVar1 + 0x28),param_3);
+    sub_main_002E70A4(*(undefined4 *)(*(u8 **)piVar1 + 0x28),param_3);
   }
   return;
 }

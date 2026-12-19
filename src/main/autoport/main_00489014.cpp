@@ -16,7 +16,7 @@ extern "C" void sub_main_00489218(int *param_1,undefined4 param_2)
   iVar1 = 0;
   if (0 < param_1[0x59]) {
     do {
-      (**(code **)(*param_1 + 0x50))(param_1,iVar1,5,param_2);
+      (**(code **)(*(u8 **)param_1 + 0x50))(param_1,iVar1,5,param_2);
       iVar1 = iVar1 + 1;
     } while (iVar1 < param_1[0x59]);
   }
