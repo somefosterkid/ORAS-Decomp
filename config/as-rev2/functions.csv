@@ -13370,7 +13370,7 @@ code.bin,00369550,00369704,436,arm,-,,,,,game?,003697B0,aligned
 code.bin,00369704,00369764,96,arm,-,,,,,game?,00369964,aligned
 code.bin,00369764,003697C0,92,arm,-,,,,,game?,003699C4,aligned
 code.bin,003697C0,003697D8,24,arm,-,,,,,game?,00369A20,aligned
-code.bin,003697D8,00369824,104,arm,-,,,,,game?,00369A38,differs
+code.bin,003697D8,00369824,76,arm,-,,,,,game?,00369A38,differs
 code.bin,00369824,00369BCC,936,arm,-,,,,,game?,00369AA0,guess
 code.bin,00369BCC,00369C1C,80,arm,-,,,,,game?,00369E48,aligned
 code.bin,00369C1C,00369C84,104,arm,-,,,,,game?,00369E98,aligned
@@ -15067,7 +15067,7 @@ code.bin,003B61F8,003B62E4,236,arm,-,,,,,game?,003B6484,moved
 code.bin,003B62E4,003B633C,88,arm,-,,,,,game?,003B6570,moved
 code.bin,003B633C,003B6394,88,arm,-,,,,,game?,003B65C8,moved
 code.bin,003B6394,003B63A0,12,arm,-,,,,,game?,003B6620,moved
-code.bin,003B63A0,003B63D0,56,arm,-,,,,,game?,003B662C,guess
+code.bin,003B63A0,003B63D0,48,arm,-,,,,,game?,003B662C,guess
 code.bin,003B63D0,003B6428,88,arm,-,,,,,game?,003B66C8,guess
 code.bin,003B6428,003B645C,52,arm,-,,,,,game?,003B6720,moved
 code.bin,003B645C,003B6514,184,arm,-,,,,,game?,003B6754,moved
@@ -28340,7 +28340,7 @@ DllBattle,0002FF2C,0002FF4C,32,arm,-,,,,,game?,0002F3F0,aligned
 DllBattle,0002FF4C,0002FF6C,32,arm,-,,,,,game?,0002F410,aligned
 DllBattle,0002FF6C,00030194,552,arm,-,,,,,game?,0002F430,aligned
 DllBattle,00030194,000301B4,32,arm,-,,,,,game?,0002F658,aligned
-DllBattle,000301B4,000302B0,256,arm,-,,,,,game?,0002F678,differs
+DllBattle,000301B4,000302B0,252,arm,-,,,,,game?,0002F678,differs
 DllBattle,000302B0,000307A8,1272,arm,-,,,,,game?,0002F778,guess
 DllBattle,000307A8,000307C8,32,arm,-,,,,,game?,0002FC70,aligned
 DllBattle,000307C8,000307E8,32,arm,-,,,,,game?,0002FC90,aligned
@@ -29044,7 +29044,7 @@ DllBattle,00066068,00066148,224,arm,-,,,,,game?,0006565C,aligned
 DllBattle,00066148,000661C8,128,arm,-,,,,,game?,0006573C,aligned
 DllBattle,000661C8,0006623C,116,arm,-,,,,,game?,000657BC,aligned
 DllBattle,0006623C,00066540,772,arm,-,,,,,game?,00065830,aligned
-DllBattle,00066540,000667D4,3540,arm,-,,,,,game?,00065B34,differs
+DllBattle,00066540,000667D4,660,arm,-,,,,,game?,00065B34,differs
 DllBattle,000667D4,00066CF0,1308,arm,-,,,,,game?,00066B74,guess
 DllBattle,00066CF0,00067440,1872,arm,-,,,,,game?,00067090,aligned
 DllBattle,00067440,0006749C,92,arm,-,,,,,game?,000677E0,aligned
@@ -31818,7 +31818,7 @@ DllBattle,000D09E0,000D0A24,68,arm,-,,Unk_DllBattle_vtable_000E57E0,71,vf71,game
 DllBattle,000D0A24,000D0A38,20,arm,-,,Unk_DllBattle_vtable_000E57E0,24,vf24,game,000D10C4,moved
 DllBattle,000D0A38,000D0A9C,100,arm,-,,Unk_DllBattle_vtable_000E57E0,74,vf74,game,000D10D8,moved
 DllBattle,000D0A9C,000D0AB0,20,arm,-,,Unk_DllBattle_vtable_000E57E0,22,vf22,game,000D113C,moved
-DllBattle,000D0AB0,000D0CBC,640,arm,-,,,,,game?,000D1150,guess
+DllBattle,000D0AB0,000D0CBC,524,arm,-,,,,,game?,000D1150,guess
 DllBattle,000D0CBC,000D0D2C,112,arm,-,,Unk_DllBattle_vtable_000E57E0,84,vf84,game,000D13D0,moved
 DllBattle,000D0D2C,000D0D34,8,arm,-,,Unk_DllBattle_vtable_000E57E0,33,vf33,game,000D1440,moved
 DllBattle,000D0D34,000D0D84,80,arm,-,,,,,game?,000D1448,moved
@@ -34914,7 +34914,7 @@ DllColosseum,00000A98,00000AE0,72,arm,-,,Unk_DllColosseum_vtable_00006988,1,~Unk
 DllColosseum,00000AE0,00000B24,68,arm,-,,Unk_DllColosseum_vtable_00006988,0,~Unk_DllColosseum_vtable_00006988,game,00000AE8,moved
 DllColosseum,00000B24,00000B64,64,arm,-,,Unk_DllColosseum_vtable_00006998,6,vf6,game,00000B2C,moved
 DllColosseum,00000B64,00000BDC,120,arm,-,,Unk_DllColosseum_vtable_00006998,0,vf0,game,00000B6C,moved
-DllColosseum,00000BDC,00000D90,472,arm,-,,,,,game?,00000BE4,guess
+DllColosseum,00000BDC,00000D90,436,arm,-,,,,,game?,00000BE4,guess
 DllColosseum,00000D90,0000101C,652,arm,-,,,,,game?,00000DBC,guess
 DllColosseum,0000101C,00001108,236,arm,-,,,,,game?,00001048,aligned
 DllColosseum,00001108,00001C00,2808,arm,-,,,,,game?,00001134,aligned
@@ -40506,7 +40506,7 @@ DllField,00013990,000139C4,52,arm,-,,,,,game?,00013998,moved
 DllField,000139C4,000139E0,28,arm,-,,Unk_DllField_vtable_0010702C,1,vf1,game,000139CC,moved
 DllField,000139E0,00013A00,32,arm,-,,Unk_DllField_vtable_0010702C,3,vf3,game,000139E8,moved
 DllField,00013A00,00013A44,68,arm,-,,Unk_DllField_vtable_0010702C,0,vf0,game,00013A08,moved
-DllField,00013A44,00013CE8,748,arm,-,,,,,game?,00013A4C,guess
+DllField,00013A44,00013CE8,676,arm,-,,,,,game?,00013A4C,guess
 DllField,00013CE8,00013D2C,68,arm,-,,Unk_DllField_vtable_0010702C,2,vf2,game,00013D38,moved
 DllField,00013D2C,00013E28,252,arm,-,,,,,game?,00013D7C,moved
 DllField,00013E28,00013E7C,84,arm,-,,Unk_DllField_vtable_0010702C,5,~Unk_DllField_vtable_0010702C,game,00013E78,moved
@@ -42177,7 +42177,7 @@ DllField,0004FFB8,00050208,592,arm,-,,,,,game?,0005001C,aligned
 DllField,00050208,00050554,844,arm,-,,,,,game?,0005026C,aligned
 DllField,00050554,00050580,44,arm,-,,,,,game?,000505B8,aligned
 DllField,00050580,000505B4,52,arm,-,,,,,game?,000505E4,aligned
-DllField,000505B4,00050630,192,arm,-,,,,,game?,00050618,differs
+DllField,000505B4,00050630,124,arm,-,,,,,game?,00050618,differs
 DllField,00050630,0005067C,76,arm,-,,,,,game?,000506D8,guess
 DllField,0005067C,000506C0,68,arm,-,,,,,game?,00050724,aligned
 DllField,000506C0,00050718,88,arm,-,,,,,game?,00050768,aligned
@@ -51280,7 +51280,7 @@ DllLangSelect,00001198,00001310,376,arm,-,,,,,game?,00001198,aligned
 DllLangSelect,00001310,000013C4,180,arm,-,,,,,game?,00001310,aligned
 DllLangSelect,000013C4,00001418,84,arm,-,,,,,game?,000013C4,aligned
 DllLangSelect,00001418,00001568,336,arm,-,,,,,game?,00001418,aligned
-DllLangSelect,00001568,00001818,712,arm,-,,,,,game?,00001568,differs
+DllLangSelect,00001568,00001818,688,arm,-,,,,,game?,00001568,differs
 DllLangSelect,00001818,00001900,232,arm,-,,,,,game?,00001830,guess
 DllLangSelect,00001900,0000199C,156,arm,-,,Unk_DllLangSelectVtable_00002284,3,vf3,game,00001918,moved
 DllLangSelect,0000199C,000019A4,8,arm,-,,Unk_DllLangSelectVtable_00002284,5,vf5,game,000019B4,moved
@@ -60949,7 +60949,7 @@ DllStartMenu,00000ECC,00000F1C,80,arm,-,,Unk_DllStartMenu_vtable_000021F4,5,~Unk
 DllStartMenu,00000F1C,0000117C,608,arm,-,,Unk_DllStartMenu_vtable_00002218,13,vf13,game,00000F1C,same
 DllStartMenu,0000117C,0000120C,144,arm,-,,,,,game?,0000117C,same
 DllStartMenu,0000120C,00001214,8,arm,-,,Unk_DllStartMenu_vtable_00002218,14,vf14,game,0000120C,same
-DllStartMenu,00001214,00001614,1044,arm,-,,,,,game?,00001214,guess
+DllStartMenu,00001214,00001614,1024,arm,-,,,,,game?,00001214,guess
 DllStartMenu,00001614,0000161C,8,arm,-,,Unk_DllStartMenu_vtable_00002218,12,vf12,game,00001628,moved
 DllStartMenu,0000161C,00001624,8,arm,-,,Unk_DllStartMenu_vtable_00002218,15,vf15,game,00001630,moved
 DllStartMenu,00001624,00001650,44,arm,-,,Unk_DllStartMenu_vtable_00002218,9,vf9,game,00001638,moved
