@@ -5,6 +5,7 @@
 #include "types.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+class Unk_main_vtable_005DD154;  // classgrow: pointee of a member
 struct Unk_DllBattle_vtable_000E5A78_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
@@ -60,6 +61,27 @@ public:
     u8 m_f4;  // +0xf4, 2 fn
     u8 m_f5;  // +0xf5, 2 fn
     u8 m_f6;  // +0xf6, 2 fn
+    u8 unk_F7[0x1];
+    u8 m_f8;  // +0xf8, classgrow: game access sites
+    u8 m_f9;  // +0xf9, classgrow: game access sites
+    u8 unk_FA[0x2];
+    u8 m_fc;  // +0xfc, classgrow: game access sites
+    u8 unk_FD[0x3];
+    u32 m_100;  // +0x100, classgrow: game access sites
+    u8 unk_104[0x4];
+    u32 m_108;  // +0x108, classgrow: game access sites
+    u8 unk_10C[0x4];
+    u32 m_110;  // +0x110, classgrow: game access sites
+    u32 m_114;  // +0x114, classgrow: game access sites
+    Unk_main_vtable_005DD154 *m_118;  // +0x118, classgrow: game access sites
+    u32 m_11c;  // +0x11c, classgrow: game access sites
+    u8 m_120;  // +0x120, classgrow: game access sites
+    u8 m_121;  // +0x121, classgrow: game access sites
+    u8 m_122;  // +0x122, classgrow: game access sites
+    u8 m_123;  // +0x123, classgrow: game access sites
+    u8 m_124;  // +0x124, classgrow: game access sites
+    u8 unk_125[0x3];
+    u32 m_128;  // +0x128, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0xf7 bytes (highest member seen); allocation sites disagree or are absent

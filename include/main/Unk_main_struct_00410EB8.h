@@ -7,6 +7,7 @@
 struct Unk_main_struct_00410EB8 {
     u16 m_0;
     u16 m_2;
+    u8 unk_4[0xc];  // classgrow: game accesses reach +0x10
 };
 
 #endif

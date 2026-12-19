@@ -17,9 +17,9 @@ extern "C" undefined4 sub_DllLangSelect_00001A34(Unk_DllLangSelectVtable_0000228
   Unk_DllLangSelect_Holder *pUVar2;
   
   pUVar2 = param_1->m_24;
-  *(undefined4 *)(pUVar2->unk_0 + 4) = param_2->m_14;
+  pUVar2->m_4 = param_2->m_14;
   uVar1 = sub_DllLangSelect_000003F8();
-  *(undefined4 *)(pUVar2->unk_0 + 8) = uVar1;
+  pUVar2->m_8 = uVar1;
   return 1;
 }
 

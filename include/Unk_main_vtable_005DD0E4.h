@@ -4,6 +4,7 @@
 #include "types.h"
 
 // the object a view hands out; its +4 is the handle sub_0014D580 works on (guess)
+struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
 class Unk_0014D580 {
 public:
     u8 m_unk0[4];
@@ -46,7 +47,7 @@ public:
     virtual void vf25(u32 a1);  // slot 25 (typeinfer: vtable of 26 slots in the binary)
 
     u8 m_unk4[0x1a8 - 4];
-    void *m_1a8;
+    Unk_DllField_vtable_00107604 *m_1a8;  // classgrow: game access sites: was void *
     u32 m_1ac;
     u32 m_1b0;
 

@@ -19,6 +19,7 @@ public:
     u8 m_24;  // +0x24, classgrow: game access sites
     u8 unk_25[0x3];
     u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent

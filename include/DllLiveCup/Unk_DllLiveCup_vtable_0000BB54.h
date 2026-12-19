@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLLIVECUP_VTABLE_0000BB54_H
 #define INCLUDE_UNK_DLLLIVECUP_VTABLE_0000BB54_H
 
@@ -24,6 +24,10 @@ public:
     Unk_DllLiveCup_vtable_0000BB54_Poly *m_18;  // +0x18, 2 fn, slots called 0x4
     u8 unk_1C[0xc];
     void * m_28;  // +0x28, 1 fn
+    u8 m_2c;  // +0x2c, classgrow: game access sites
+    u8 m_2d;  // +0x2d, classgrow: game access sites
+    u8 unk_2E[0x3e];
+    u32 m_6c;  // +0x6c, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent

@@ -9,7 +9,9 @@ void sub_0035E380(void* p);  // code.bin:0035E380
 
 // The demo's work area (the object at +0x24). Names are guesses: only the offsets are the game's.
 struct Unk_DllEggDemo_Work {
-    u8 unk_0[0xC];
+    u8 unk_0[0x4];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
     void* m_c;
     u8 unk_10[0xC];
     void** m_1c;

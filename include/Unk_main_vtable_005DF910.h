@@ -30,6 +30,36 @@ public:
     u8 unk_B[0x1];
     Unk_main_vtable_005DF910_Poly *m_c;  // +0xc, 7 fn, slots called 0x4
     Unk_main_vtable_005DF910_Poly *m_10;  // +0x10, 3 fn, slots called 0x4,0x8
+    void *m_14;  // +0x14, classgrow: game access sites
+    void *m_18;  // +0x18, classgrow: game access sites
+    void *m_1c;  // +0x1c, classgrow: game access sites
+    u32 m_20;  // +0x20, classgrow: game access sites
+    void *m_24;  // +0x24, classgrow: game access sites
+    u32 m_28;  // +0x28, classgrow: game access sites
+    u8 unk_2C[0x8];
+    u32 m_34;  // +0x34, classgrow: game access sites
+    u32 m_38;  // +0x38, classgrow: game access sites
+    u32 m_3c;  // +0x3c, classgrow: game access sites
+    u8 m_40;  // +0x40, classgrow: game access sites
+    u8 unk_41[0x2b];
+    void *m_6c;  // +0x6c, classgrow: game access sites
+    void *m_70;  // +0x70, classgrow: game access sites
+    u8 unk_74[0x8c];
+    u32 m_100;  // +0x100, classgrow: game access sites
+    u8 m_104;  // +0x104, classgrow: game access sites
+    u8 m_105;  // +0x105, classgrow: game access sites
+    u8 unk_106[0x1];
+    u8 m_107;  // +0x107, classgrow: game access sites
+    u8 unk_108[0x1];
+    u8 m_109;  // +0x109, classgrow: game access sites
+    u8 unk_10A[0x1];
+    u8 m_10b;  // +0x10b, classgrow: game access sites
+    u8 unk_10C[0x14];
+    u32 m_120;  // +0x120, classgrow: game access sites
+    u8 unk_124[0xc];
+    u8 m_130;  // +0x130, classgrow: game access sites
+    u8 unk_131[0x13];
+    u32 m_144;  // +0x144, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent

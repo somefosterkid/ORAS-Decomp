@@ -15,7 +15,7 @@ extern "C" bool sub_main_0041995C(Unk_main_vtable_005DF938 *param_1,undefined4 *
   
   bVar1 = param_1->m_b8 != 0;
   if (bVar1) {
-    *param_2 = *(undefined4 *)(param_1->unk_a0 + 8);
+    *param_2 = param_1->m_a8;
     *param_3 = param_1->m_ac;
   }
   return bVar1;

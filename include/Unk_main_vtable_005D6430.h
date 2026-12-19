@@ -32,6 +32,16 @@ public:
     void *m_2c;  // +0x2c, classgrow: game access sites
     u8 unk_30[0x10];
     Unk_main_vtable_005D6430_Poly *m_40;  // +0x40, 1 fn, slots called 0x4
+    u8 unk_44[0x4];
+    u32 m_48;  // +0x48, classgrow: game access sites
+    u8 unk_4C[0xdc];
+    u32 m_128;  // +0x128, classgrow: game access sites
+    u8 unk_12C[0xc];
+    void *m_138;  // +0x138, classgrow: game access sites
+    u8 unk_13C[0x7c];
+    void *m_1b8;  // +0x1b8, classgrow: game access sites
+    u8 unk_1BC[0x4];
+    void *m_1c0;  // +0x1c0, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0x44 bytes (highest member seen); allocation sites disagree or are absent

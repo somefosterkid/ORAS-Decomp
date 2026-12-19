@@ -78,6 +78,12 @@ public:
     u8 unk_2E0[0x8f2];
     u8 m_bd2;  // +0xbd2, 1 fn
     u8 m_bd3;  // +0xbd3, 1 fn
+    u8 unk_BD4[0xdc8];
+    u32 m_199c;  // +0x199c, classgrow: game access sites
+    s16 m_19a0;  // +0x19a0, classgrow: game access sites
+    u16 m_19a2;  // +0x19a2, classgrow: game access sites
+    u32 m_19a4;  // +0x19a4, classgrow: game access sites
+    u32 m_19a8;  // +0x19a8, classgrow: game access sites
 };
 
 // 32-bit build: the object is at least 0xbd4 bytes (highest member seen).
