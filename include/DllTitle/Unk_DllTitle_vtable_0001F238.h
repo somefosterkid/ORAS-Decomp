@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLTITLE_VTABLE_0001F238_H
 
 #include "types.h"
+#include "DllTitle/Unk_DllTitle_vtable_0001F0C8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTitle_vtable_0001F238_Poly {
@@ -25,13 +26,9 @@ public:
     virtual void vf5();  // slot 5
     u8 unk_4[0x28];
     void * m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x14];
-    Unk_DllTitle_vtable_0001F238_Poly *m_44;  // +0x44, 1 fn, slots called 0xc
-    u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x334];
+    u8 unk_30[16];
+    Unk_DllTitle_vtable_0001F0C8 m_40;  // +0x40, member object (membobj g6t1015)
+    u8 unk_74[792];
     u32 m_38c;  // +0x38c, 1 fn
     u8 unk_390[0x8];
     u32 m_398;  // +0x398, 1 fn
