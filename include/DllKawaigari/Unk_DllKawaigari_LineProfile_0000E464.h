@@ -28,7 +28,7 @@ struct Unk_DllKawaigari_SumProfile {
     s32 m_9C4C;
 };
 // g6t997: a point list (x, y pairs) and the owner of 0x0000EA18 (only +0xE4 known: the crop size)
-struct Unk_DllKawaigari_PointList {
+struct Unk_DllKawaigari_PointListD {
     s32 m_count;
     double *m_xy;
 };
