@@ -35,4 +35,11 @@ struct BtlPlaceResult {
     u32 mC;
 };
 
+// the 8-byte record 0x00029E74 / 0x0003E5C4 copy from a default (data_DllBattle_000E0BA4 +0x13C / +0x144,
+// data_DllBattle_000E0CD8) and pass as BtlPlaceArg::result
+struct BtlPlaceResult8 {
+    u32 m0;
+    u32 m4;
+};
+
 #endif
