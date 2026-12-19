@@ -1,5 +1,6 @@
 //! 0x0041DC50 sub_main_0041DC50
 #include "types.h"
+#include "Unk_main_vtable_005DAE24.h"
 #include "proto/sub_main_0041D79C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -97,7 +98,7 @@ extern "C" s32 sub_main_0041DC50(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
             sub_main_0041D79C(arg1);
         }
         if (arg1 != 0) {
-            M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 (**)(u8 *), 4)(arg1);
+            reinterpret_cast<Unk_main_vtable_005DAE24 *>(arg1)->vf1();
         }
         var_r5 = 1;
     } else {
