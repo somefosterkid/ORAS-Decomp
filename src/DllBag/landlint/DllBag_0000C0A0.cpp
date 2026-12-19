@@ -1,0 +1,27 @@
+//! DllBag:0x0000C0A0 sub_DllBag_0000C0A0
+#include "types.h"
+#include "DllBag/Unk_DllBag_this_0000C0A0.h"
+
+extern "C" u32 sub_DllBag_00000278(s32, s32);
+extern "C" u32 sub_DllBag_000002A0(s32);
+extern "C" s32 sub_DllBag_00000828(s32, s32);
+
+extern "C" void sub_DllBag_0000C0A0(Unk_DllBag_this_0000C0A0 *arg0) {
+    s32 kind = arg0->m_3C;
+    Unk_DllBag_C0A0_Dst *dst = arg0->m_58;
+    Unk_DllBag_C0A0_Src *src = arg0->m_8;
+    u32 v;
+    if (kind == 5) {
+        v = sub_DllBag_000002A0(src->m_34);
+    } else {
+        v = sub_DllBag_00000278(src->m_30, kind);
+    }
+    s32 d;
+    if (v >= 6) {
+        d = v - 6;
+    } else {
+        d = 0;
+    }
+    dst->m_1C = d != 0;
+    sub_DllBag_00000828(dst->m_18, d);
+}
