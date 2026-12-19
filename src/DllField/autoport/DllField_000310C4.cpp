@@ -29,7 +29,7 @@ extern "C" void sub_DllField_00031114(Unk_DllField_vtable_001078F8 *param_1)
   }
   iVar2 = 0;
   do {
-    sub_DllField_00001BE0(param_1->unk_48 + iVar2 * 0x24);
+    sub_DllField_00001BE0(&param_1->m_48[iVar2]);
     iVar2 = iVar2 + 1;
   } while (iVar2 < 2);
   if (param_1->m_18 != 0) {

@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLUSGYMELEC_VTABLE_00005198_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DDC24.h"
 
 // Unk_DllUSGymElec_vtable_00005198 (module DllUSGymElec, as-rev2 vtable): generated from the code of its 14 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -74,7 +75,11 @@ public:
     u32 m_ac;  // +0xac, classgrow: game access sites
     u32 m_b0;  // +0xb0, classgrow: game access sites
     u32 m_b4;  // +0xb4, classgrow: game access sites
-    u8 unk_B8[0x150];
+    // +0xb8..0x208: four H3dContent arrays, the destructor destroys them last-first (g6t958)
+    Unk_main_vtable_005DDC24 m_b8[3];
+    Unk_main_vtable_005DDC24 m_10c[3];
+    Unk_main_vtable_005DDC24 m_160[3];
+    Unk_main_vtable_005DDC24 m_1b4[3];
 };
 
 // 32-bit build: the object is at least 0x18 bytes (highest member seen).
