@@ -9,6 +9,12 @@ namespace nw { namespace ut {
 // true when every bit of flag is set in value
 template <typename T> inline bool CheckFlag(const T &value, const T &flag) { return (value & flag) == flag; }
 
+// bit mask of value shifted down to bit 0 (name guessed); the game's and rX,#mask; lsrs rX,rX,#shift tests: plain
+// ((value & mask) >> shift) tests fold to tst, the const-reference form keeps the and/lsrs pair
+template <typename T> inline bool IsFlagBitOn(const T &value, const T &mask, const T &shift) {
+    return (value & mask) >> shift;
+}
+
 }}
 
 #endif
