@@ -75,7 +75,7 @@ public:
     void * m_9c;  // +0x9c, 2 fn
     u8 m_a0;  // +0xa0, 2 fn
     u8 unk_A1[0x3];
-    f32 m_a4;  // +0xa4, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    u32 m_a4;  // +0xa4, 1 fn
     void * m_a8;  // +0xa8, 1 fn
     u8 m_ac;  // +0xac, 2 fn
     u8 m_ad;  // +0xad, 2 fn

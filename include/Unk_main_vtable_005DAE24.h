@@ -33,8 +33,8 @@ public:
     f32 m_10;  // +0x10, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_14[0x2];
     u16 m_16;  // +0x16, classgrow: game access sites
-    f32 m_18;  // +0x18, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
-    f32 m_1c;  // +0x1c, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u32 m_1c;  // +0x1c, classgrow: game access sites
     u8 unk_20[0x4];
     f32 m_24;  // fieldinfer: +0x24, 2 fn (asm)
     f32 m_28;  // fieldinfer: +0x28, 3 fn (asm)

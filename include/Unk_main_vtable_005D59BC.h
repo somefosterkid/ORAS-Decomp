@@ -40,7 +40,7 @@ public:
     u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 2 fn
     u8 unk_C[0x58];
-    f32 m_64;  // +0x64, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    u32 m_64;  // +0x64, 1 fn
     u8 unk_68[0x54];
     Unk_main_vtable_005D59BC_Poly *m_bc;  // +0xbc, 2 fn, slots called 0x8
     u16 m_c0;  // +0xc0, 1 fn

@@ -22,7 +22,7 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    f32 m_4;  // fieldinfer: +0x4, 3 fn (asm)
+    u8 unk_4[0x4];
     u32 m_8;  // +0x8, 1 fn
     u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn
@@ -67,7 +67,7 @@ public:
     u8 unk_CC[0xc];
     Vec3 m_d8;  // fieldinfer: +0xd8, 2 fn (membertypes: game copies 3 words as one object)
     u8 unk_E4[0x8];
-    f32 m_ec;  // +0xec, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_ec;  // +0xec, 1 fn
 };
 
 // 32-bit layout: at least 0xf0 bytes (highest member seen); allocation sites disagree or are absent

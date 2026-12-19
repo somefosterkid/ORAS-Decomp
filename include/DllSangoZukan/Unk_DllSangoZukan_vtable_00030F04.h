@@ -44,7 +44,7 @@ public:
     u32 m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
-    f32 m_14;  // +0x14, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    u32 m_14;  // +0x14, 1 fn
     void *m_18;  // +0x18, 6 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // typeinfer: +0x20, 1 fn

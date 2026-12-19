@@ -32,7 +32,7 @@ public:
     u32 m_24;  // +0x24, 2 fn
     void * m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn
-    f32 m_30;  // +0x30, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    u32 m_30;  // +0x30, 2 fn
     Unk_DllSangoStaffroll_vtable_00006660_Poly *m_34;  // +0x34, 4 fn, slots called 0x4
 };
 

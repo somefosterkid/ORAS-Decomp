@@ -15,11 +15,11 @@ public:
     u32 m_24;  // 4 fn
     u32 m_28;  // 1 fn
     u32 m_2C;  // 1 fn
-    f32 m_30;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    u32 m_30;  // 2 fn
     f32 m_34;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_38[0xc];
     f32 m_44;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
-    f32 m_48;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    u32 m_48;  // 2 fn
     u32 m_4C;  // 2 fn
     u32 m_50;  // 3 fn
     u32 m_54;  // 2 fn

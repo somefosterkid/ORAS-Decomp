@@ -42,7 +42,7 @@ public:
     f32 m_7C;  // 1 fn
     f32 m_80;  // 1 fn
     f32 m_84;  // 1 fn
-    f32 m_88;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_88;  // 1 fn
     u8 unk_8C[0x4];
     u8 m_90;  // 1 fn
     u8 m_91;  // 1 fn

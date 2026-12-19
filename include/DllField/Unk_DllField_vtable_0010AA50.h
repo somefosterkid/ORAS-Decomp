@@ -31,8 +31,7 @@ public:
     Unk_DllField_AA50Member08 m_08;
     u32 m_10[4];
     void *m_20;
-    f32 m_24;  // fieldinfer: +0x24, 7 fn (asm)
-    u8 unk_28[0x10];
+    u8 unk_24[0x14];  // RTTI: the second base of the derived classes (PssSubProcMatchingLib) starts at +0x38; their own fields follow it
 };
 // Inline for the derived destructors and their _ZThn56_ thunks (the game's copies fold it in); the source that
 // emits the out-of-line D0/D1 defines UNK_DLLFIELD_AA50_DTOR_OUT_OF_LINE and writes it itself.

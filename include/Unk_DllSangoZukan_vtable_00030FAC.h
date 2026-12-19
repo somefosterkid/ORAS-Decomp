@@ -35,8 +35,7 @@ struct Unk_DllSangoZukan_vtable_00030FAC {
     Unk_ZukanLink* m_link284;  // +0x284
     u32 m_288;  // +0x288, classgrow: game access sites
     u32 m_28c;  // +0x28c, classgrow: game access sites
-    f32 m_290;  // fieldinfer: +0x290, 2 fn (asm)
-    f32 m_294;  // fieldinfer: +0x294, 2 fn (asm)
+    u8 unk_290[0x8];
     u8 m_298;  // +0x298, classgrow: game access sites
     u8 unk_299[0x3];
     u32 m_29c;  // +0x29c, classgrow: game access sites

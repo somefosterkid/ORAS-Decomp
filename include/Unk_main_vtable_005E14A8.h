@@ -30,7 +30,7 @@ public:
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
-    f32 m_3c;  // +0x3c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 4 fn
     u8 m_44;  // +0x44, 3 fn
     u8 unk_45[0x3];

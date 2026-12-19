@@ -32,9 +32,9 @@ public:
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
     Unk_DllSangoZukan_vtable_00030C80_Poly *m_8;  // +0x8, 2 fn, slots called 0x34
-    f32 m_c;  // +0xc, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    u32 m_c;  // +0xc, 2 fn
     f32 m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_14;  // +0x14, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    u32 m_14;  // +0x14, 2 fn
     void * m_18;  // +0x18, 4 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn

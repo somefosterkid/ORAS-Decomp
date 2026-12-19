@@ -67,7 +67,7 @@ public:
     f32 m_274;  // +0x274, 1 fn
     f32 m_278;  // +0x278, 1 fn
     u8 unk_27C[0x8];
-    f32 m_284;  // +0x284, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_284;  // +0x284, 1 fn
     u8 unk_288[0x28];
     f32 m_2b0;  // +0x2b0, 1 fn
     u8 unk_2B4[0x14];

@@ -15,7 +15,7 @@ public:
     u8 m_7C;  // 1 fn
     u8 unk_7D[0x7];
     u32 m_84;  // 1 fn
-    f32 m_88;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_88;  // 1 fn
 };
 
 // 32-bit layout: at least 0x8c bytes (highest member seen); allocation size unknown
