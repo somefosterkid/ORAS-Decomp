@@ -18135,6 +18135,7 @@ DllGts:0x0001B0D0,f_DllGts_0001B0D0,src/DllGts/generated/tiny_000.cpp,f2da7d97e1
 DllGts:0x0001B0D4,f_DllGts_0001B0D4,src/DllGts/generated/tiny_000.cpp,b63b0e1279683f96
 DllGts:0x0001B0D8,f_DllGts_0001B0D8,src/DllGts/generated/tiny_000.cpp,0964b0585fba81d3
 DllGts:0x0001B81C,f_DllGts_0001B81C,src/DllGts/unsorted/f_DllGts_0001B81C.cpp,a516ca6fcab95091
+DllGts:0x0001BA64,_ZN26Unk_DllGts_vtable_00020A44C1EPv,src/DllGts/unsorted/Unk_DllGts_vtable_00020A44_ctor.cpp,a2f00208481e170b
 DllGts:0x0001BB68,f_DllGts_0001BB68,src/DllGts/unsorted/f_DllGts_0001BB68.cpp,42f0ad513bcfaa91
 DllGts:0x0001BB70,f_DllGts_0001BB70,src/DllGts/unsorted/f_DllGts_0001BB70.cpp,5b5e52fafd5e4b34
 DllGts:0x0001BB78,f_DllGts_0001BB78,src/DllGts/unsorted/f_DllGts_0001BB78.cpp,a4bb807498dfbbfc
