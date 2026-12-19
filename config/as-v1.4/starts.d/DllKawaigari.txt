@@ -1,6 +1,7 @@
 DllKawaigari 00002140  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllKawaigari 00003830
 DllKawaigari 00004240
+DllKawaigari 00005C44  # scope g6t893 as:prev,push or:prev,push
 DllKawaigari 00010B54
 DllKawaigari 00011464
 DllKawaigari 00011760
