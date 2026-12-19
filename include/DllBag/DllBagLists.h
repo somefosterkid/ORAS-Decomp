@@ -50,7 +50,9 @@ struct DllBagFlagObj {
 
 struct DllBagFlagBlock {
     DllBagFlagObj *m_0;
-    u8 pad[0x2c];
+    u8 pad[0x28];
+    u8 m_2c;
+    u8 pad2c[3];
     u16 m_30;
     u16 pad32;
     s32 m_34;
