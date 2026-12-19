@@ -41,7 +41,7 @@ public:
     virtual void vf31();
     virtual void vf32();
     virtual void vf33();
-    virtual void vf34();
+    virtual void vf34(s32 on);  // 0x88: called with 1 when the field is mirrored (self m_261) (g6t1005, sub_DllBattle_000588F0)
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
