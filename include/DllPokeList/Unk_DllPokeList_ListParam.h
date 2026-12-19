@@ -48,10 +48,14 @@ struct Unk_DllPokeList_StepMenu {
     PokeListPageState *m_1c;    // +0x1c: the page list state
     u8 pad_20[0x4];
     PokeListWork *m_24;         // +0x24
-    u8 pad_28[0x8];
+    u8 m_28;                    // +0x28: a slot was chosen (0xC0C4 state 3)
+    u8 m_29;                    // +0x29: the chosen page
+    u8 pad_2a[0x6];
     u8 m_30;                    // +0x30: a swap is in progress
     u8 m_31;                    // +0x31: the page being moved (7 = cancelled)
-    u8 pad_32[0x6];
+    u8 pad_32[0x4];
+    u8 m_36;                    // +0x36: the step result code the state steps leave (2, 0xa)
+    u8 pad_37;
     Unk_DllPokeList_Pair m_38;
     s32 m_40;
 };
@@ -61,4 +65,17 @@ extern const Unk_DllPokeList_ListParam data_DllPokeList_00012170;     // 0x5014
 extern const Unk_DllPokeList_ListParam data_DllPokeList_00012190;     // 0x5194
 extern const Unk_DllPokeList_ListParam data_DllPokeList_00012250;     // 0x47BC
 extern const Unk_DllPokeList_Pair data_DllPokeList_00011238;
+// g6t1099: the page -> slot byte pairs 0xC0C4 indexes by the chosen page (m_1 = the slot, < 6)
+struct Unk_DllPokeList_BytePair {
+    u8 m_0;
+    u8 m_1;
+};
+extern const Unk_DllPokeList_BytePair data_DllPokeList_00011348[];
+// the 4-entry row flag sets the steps hand to sub_DllPokeList_000081E8 (ldrsb per row, like ListParam::m_11)
+extern const s8 data_DllPokeList_00011034[4];
+extern const s8 data_DllPokeList_00011038[4];
+extern const s8 data_DllPokeList_0001103C[4];
+extern const s8 data_DllPokeList_00011040[4];
+extern const s8 data_DllPokeList_00011044[4];
+extern const s8 data_DllPokeList_00011048[4];
 #endif
