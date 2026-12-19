@@ -2,7 +2,10 @@
 #define NWMATH_H
 // g6t971: NintendoWare (nw::math) header inlines that the game's modules carry inlined (the code.bin copies are
 // not called): SinCosFIdx (the 256-row sample table with linear interpolation), the FIdx/degree angle units and the
-// Mtx44 rotation/transform helpers built on it. Shapes are taken from the game's code (DllField 0x00090E80:
+// Mtx44 rotation/transform helpers built on it. Census of game rows by shape: tools/g6/nwmathcensus.py.
+// Caveat (g6t971): with literal-constant angles the game keeps vcvt.u32 of the constant and the table loads (only
+// abs/loop/sign folded); through these inlines armcc folds the whole lookup, so constant-angle rows (DllTitle
+// 0x0001317C, 0x0035CDD4) stay closer as m2c's spelled-out form. Shapes are taken from the game's code (DllField 0x00090E80:
 // vabs; while >= 65536 subtract; vcvt.u32 + uxth; and #0xff; add tbl, idx, lsl #4; two vmla; vneg by fidx < 0).
 // The table is the executable's data, declared here and never copied (its bytes come from the user's dump).
 #include "types.h"
@@ -23,14 +26,18 @@ struct SinCosSample {
 }  // namespace math
 }  // namespace nw
 
-// code.bin's 256-row sample table (main address 0x005A2A60; no exported name, so the data_ placeholder)
-extern const nw::math::SinCosSample data_005A2A60[256];
+// code.bin's 256-row sample table (main v1.4 address 0x005A2B48 = Rev 2 0x005A2A60, the
+// address config/g6/sdk_names.tsv quotes; no exported name, so the data_<main> placeholder)
+extern const nw::math::SinCosSample data_005A2B48[256];
 
 namespace nw {
 namespace math {
 
 // angle units: 256 FIdx per full turn
+#define NW_MATH_PI 3.1415927f
 #define NW_MATH_DEG_TO_FIDX(deg) ((deg) * (256.0f / 360.0f))
+#define NW_MATH_DEG_TO_RAD(deg) ((deg) * NW_MATH_PI * (1.0f / 180.0f))
+#define NW_MATH_RAD_TO_FIDX(rad) ((rad) * (128.0f / NW_MATH_PI))
 
 inline f32 FAbs(f32 x) { return fabsf(x); }
 inline u16 F32ToU16(f32 x) { return static_cast<u16>(static_cast<u32>(x)); }
@@ -45,7 +52,7 @@ inline void SinCosFIdx(f32 *pSin, f32 *pCos, f32 fidx)
     }
     u16 idx = F32ToU16(abs_fidx);
     f32 r = abs_fidx - U16ToF32(idx);
-    const SinCosSample &s = data_005A2A60[idx & 0xff];
+    const SinCosSample &s = data_005A2B48[idx & 0xff];
     *pSin = s.sin_val + r * s.sin_delta;
     *pCos = s.cos_val + r * s.cos_delta;
     if (fidx < 0.0f) {
@@ -53,13 +60,57 @@ inline void SinCosFIdx(f32 *pSin, f32 *pCos, f32 fidx)
     }
 }
 
+// sine and cosine of three FIdx angles at once, stage by stage (signs and abs, wrap, index, lerp, sign): the game's
+// RotXYZ code runs the three lookups interleaved this way (0x00482594: three vcmpe/vabs, then three wrap loops,
+// then three vcvt.u32), not as three SinCosFIdx in a row
+inline void SinCos3FIdx(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, f32 *pSinZ, f32 *pCosZ, f32 fx, f32 fy, f32 fz)
+{
+    bool negx = fx < 0.0f;
+    f32 ax = FAbs(fx);
+    bool negy = fy < 0.0f;
+    f32 ay = FAbs(fy);
+    bool negz = fz < 0.0f;
+    f32 az = FAbs(fz);
+    while (ax >= 65536.0f) {
+        ax -= 65536.0f;
+    }
+    while (ay >= 65536.0f) {
+        ay -= 65536.0f;
+    }
+    while (az >= 65536.0f) {
+        az -= 65536.0f;
+    }
+    u16 ix = F32ToU16(ax);
+    u16 iy = F32ToU16(ay);
+    u16 iz = F32ToU16(az);
+    f32 rx = ax - U16ToF32(ix);
+    f32 ry = ay - U16ToF32(iy);
+    f32 rz = az - U16ToF32(iz);
+    const SinCosSample &sx = data_005A2B48[ix & 0xff];
+    const SinCosSample &sy = data_005A2B48[iy & 0xff];
+    const SinCosSample &sz = data_005A2B48[iz & 0xff];
+    *pSinX = sx.sin_val + rx * sx.sin_delta;
+    *pCosX = sx.cos_val + rx * sx.cos_delta;
+    *pSinY = sy.sin_val + ry * sy.sin_delta;
+    *pCosY = sy.cos_val + ry * sy.cos_delta;
+    *pSinZ = sz.sin_val + rz * sz.sin_delta;
+    *pCosZ = sz.cos_val + rz * sz.cos_delta;
+    if (negx) {
+        *pSinX = -*pSinX;
+    }
+    if (negy) {
+        *pSinY = -*pSinY;
+    }
+    if (negz) {
+        *pSinZ = -*pSinZ;
+    }
+}
+
 // pOut = rotation by fx about X, then fy about Y, then fz about Z (FIdx angles); the 4th row is 0 0 0 1
 inline Mtx44 *MTX44RotXYZFIdx(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
 {
     f32 sinx, cosx, siny, cosy, sinz, cosz;
-    SinCosFIdx(&sinx, &cosx, fx);
-    SinCosFIdx(&siny, &cosy, fy);
-    SinCosFIdx(&sinz, &cosz, fz);
+    SinCos3FIdx(&sinx, &cosx, &siny, &cosy, &sinz, &cosz, fx, fy, fz);
     pOut->m[2][0] = -siny;
     pOut->m[0][0] = cosz * cosy;
     pOut->m[1][0] = sinz * cosy;
@@ -85,6 +136,46 @@ inline Mtx44 *MTX44RotXYZFIdx(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
     pOut->m[3][2] = 0.0f;
     pOut->m[3][3] = 1.0f;
     return pOut;
+}
+
+// the same with radian angles
+inline Mtx44 *MTX44RotXYZRad(Mtx44 *pOut, f32 x, f32 y, f32 z)
+{
+    return MTX44RotXYZFIdx(pOut, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
+}
+
+// pOut = rotation by fx about X, then fy about Y, then fz about Z (FIdx angles), no translation
+inline Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, f32 fx, f32 fy, f32 fz)
+{
+    f32 sinx, cosx, siny, cosy, sinz, cosz;
+    SinCos3FIdx(&sinx, &cosx, &siny, &cosy, &sinz, &cosz, fx, fy, fz);
+    pOut->m[2][0] = -siny;
+    pOut->m[0][0] = cosz * cosy;
+    pOut->m[1][0] = sinz * cosy;
+    pOut->m[2][1] = cosy * sinx;
+    pOut->m[2][2] = cosy * cosx;
+    {
+        f32 f1 = cosx * sinz;
+        f32 f2 = sinx * cosz;
+        pOut->m[0][1] = f2 * siny - f1;
+        pOut->m[1][2] = f1 * siny - f2;
+    }
+    {
+        f32 f1 = sinx * sinz;
+        f32 f2 = cosx * cosz;
+        pOut->m[0][2] = f2 * siny + f1;
+        pOut->m[1][1] = f1 * siny + f2;
+    }
+    pOut->m[0][3] = 0.0f;
+    pOut->m[1][3] = 0.0f;
+    pOut->m[2][3] = 0.0f;
+    return pOut;
+}
+
+// the same with radian angles
+inline Mtx34 *MTX34RotXYZRad(Mtx34 *pOut, f32 x, f32 y, f32 z)
+{
+    return MTX34RotXYZFIdx(pOut, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
 }
 
 // pOut = pM * (pV, 1), divided by the resulting w
