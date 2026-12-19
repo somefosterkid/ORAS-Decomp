@@ -86,7 +86,8 @@
 #include "DllBattle/Unk_f_DllBattle_0004FE50_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_00050028_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_0005063C_Arg0.h"
-#include "DllBattle/Unk_f_DllBattle_00063F7C_Arg0.h"
+#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "Unk_main_vtable_005DE89C.h"
 #include "DllBattle/Unk_f_DllBattle_0007C68C_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_0007C6F8_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_0007CA28_Arg0.h"
@@ -1055,7 +1056,7 @@ void f_DllBattle_00061B9C()
 }
 
 //! DllBattle:0x00063F7C f_DllBattle_00063F7C
-u32 f_DllBattle_00063F7C(Unk_f_DllBattle_00063F7C_Arg0 *a0)
+Unk_main_vtable_005DE89C *f_DllBattle_00063F7C(Unk_DllBattle_struct_00005E64_A1 *a0)
 {
     if (a0->m_4 == 0) {
         return a0->m_0;
