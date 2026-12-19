@@ -30,11 +30,11 @@ public:
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
+    virtual void vf5();  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
+    virtual void vf9();  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     u8 unk_4[0x8];

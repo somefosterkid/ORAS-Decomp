@@ -73,7 +73,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual ~Unk_DllBattle_vtable_000E4EC0();  // slots 8,9
-    virtual void vf10(u32 a1, u32 a2);  // slot 10 (parameters: lower bound from code)
+    virtual void vf10();  // slot 10 (parameters: lower bound from code)
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13

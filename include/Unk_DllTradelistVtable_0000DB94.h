@@ -10,7 +10,7 @@ public:
     virtual void vf0();  // slot 0, DllTradelist:00001CB4
     virtual bool vf1();  // slot 1, DllTradelist:00002EB0; the return type is a guess from its code
     virtual void vf2();  // slot 2, DllTradelist:000036FC
-    virtual void vf3();  // slot 3, DllTradelist:0000147C
+    virtual void vf3(u32 a1);  // slot 3, DllTradelist:0000147C
     virtual void vf4();  // slot 4, DllTradelist:00001E04
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5, DllTradelist:00001C74; the parameters are a guess from its code (types too)
     virtual ~Unk_DllTradelistVtable_0000DB94();

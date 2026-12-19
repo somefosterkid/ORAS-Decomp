@@ -21,20 +21,20 @@ public:
     virtual void vf8() = 0;  // DllHologramMail:000059F0
     virtual void vf9() = 0;  // DllHologramMail:00002D24
     virtual void vf10() = 0;  // DllHologramMail:0000C27C
-    virtual void vf11() = 0;  // DllHologramMail:0033D7D8
-    virtual void vf12() = 0;  // DllHologramMail:000024FC
+    virtual void vf11(u32 a1, u32 a2) = 0;  // DllHologramMail:0033D7D8
+    virtual void vf12(u32 a1) = 0;  // DllHologramMail:000024FC
     virtual s32 vf13(s32 a1, s32 a2, s32 a3) = 0;  // DllHologramMail:00002520
     virtual s32 vf14(s32 a1, s32 a2, s32 a3) = 0;  // DllHologramMail:0000202C
-    virtual void vf15() = 0;  // DllHologramMail:0000273C
+    virtual void vf15(u32 a1, u32 a2) = 0;  // DllHologramMail:0000273C
     virtual s32 vf16() = 0;  // DllHologramMail:00007458
     virtual void vf17() = 0;  // DllHologramMail:00002BD8
     virtual void vf18() = 0;  // DllHologramMail:0000298C
     virtual s32 vf19(s32 a1, u8 a2, u8 a3, s32 a4, s32 a5) = 0;  // DllHologramMail:00002210
-    virtual void vf20() = 0;  // DllHologramMail:00002CF8
+    virtual void vf20(u32 a1) = 0;  // DllHologramMail:00002CF8
     virtual void vf21() = 0;  // DllHologramMail:00002CD4
     virtual void vf22() = 0;  // DllHologramMail:00002BB4
-    virtual void vf23() = 0;  // DllHologramMail:00002A70
-    virtual void vf24() = 0;  // DllHologramMail:00005610
+    virtual void vf23(u32 a1) = 0;  // DllHologramMail:00002A70
+    virtual void vf24(u32 a1, u32 a2) = 0;  // DllHologramMail:00005610
     virtual void vf25() = 0;  // DllHologramMail:00005650
 
     u32 m_4;  // +0x4

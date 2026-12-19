@@ -44,7 +44,7 @@ public:
     virtual u32 vf6();
     virtual u32 vf7();
     virtual void vf8();
-    virtual void vf9();
+    virtual void vf9(u32 a1);
 
     void *m_4;  // +0x4, classgrow: game access sites
     u8 unk_8[0x4];

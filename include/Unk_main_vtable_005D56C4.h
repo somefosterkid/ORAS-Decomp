@@ -15,7 +15,7 @@ class Unk_main_vtable_005D56C4 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
+    virtual void vf2();  // slot 2 (parameters: lower bound from code)
     u8 unk_4[0x8];
     Unk_main_vtable_005D56C4_Poly *m_c;  // +0xc, 1 fn, slots called 0x-8
     u32 m_10;  // +0x10, 1 fn

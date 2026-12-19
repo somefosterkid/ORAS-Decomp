@@ -10,12 +10,12 @@
 
 struct Unk_main_vtable_005D93C8 {
     virtual ~Unk_main_vtable_005D93C8();   // slots 0 and 1
-    virtual void vf2();
+    virtual void vf2(u32 a1, u32 a2, u32 a3);
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1);
     virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void vf6(u32 a1, u32 a2, u32 a3);
+    virtual void vf7(u32 a1, u32 a2, u32 a3);
 
     void* m_4;   // +0x4 [ldr]
     u8 unk_8[0x2];

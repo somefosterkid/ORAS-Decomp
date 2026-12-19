@@ -70,7 +70,7 @@ public:
     virtual ~Unk_DllUSGymFighting_vtable_00001174();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // slot 4 (parameters: lower bound from code)
+    virtual void vf4();  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7

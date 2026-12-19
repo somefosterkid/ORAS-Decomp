@@ -45,8 +45,8 @@ public:
     virtual void vf9();  // slot 9
     virtual u32 vf10();  // slot 10: number of entries
     virtual void vf11();  // slot 11
-    virtual void vf12();  // slot 12
-    virtual void vf13();  // slot 13
+    virtual void vf12(u32 a1);  // slot 12
+    virtual void vf13(u32 a1);  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
     u8 m_4;  // +0x4, 1 fn

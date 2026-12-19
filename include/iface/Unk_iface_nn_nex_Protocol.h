@@ -28,7 +28,7 @@ public:
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
-    virtual void vf20() = 0;  // slot 20
+    virtual void vf20(u32 a1, u32 a2) = 0;  // slot 20
 };
 
 #endif

@@ -13,7 +13,7 @@ class Unk_main_vtable_005D72D0 : public Unk_main_vtable_005D64F0 {
 public:
     virtual ~Unk_main_vtable_005D72D0();  // slots 0,1
     virtual void vf3();  // slot 3
-    virtual void vf5();  // slot 5
+    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5
 };
 
 // 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent

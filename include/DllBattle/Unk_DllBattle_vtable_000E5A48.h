@@ -12,7 +12,7 @@ class Unk_DllBattle_vtable_000E5A48 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1, u32 a2);  // slot 2 (parameters: lower bound from code)
+    virtual void vf2();  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

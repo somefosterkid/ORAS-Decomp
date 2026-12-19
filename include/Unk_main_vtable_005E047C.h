@@ -10,8 +10,8 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005E047C {
 public:
-    virtual void vf0(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3);  // slot 1 (parameters: lower bound from code)
+    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
+    virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4

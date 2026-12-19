@@ -46,7 +46,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
-    virtual void vf16(u32 a1, u32 a2, u32 a3);  // slot 16 (parameters: lower bound from code)
+    virtual void vf16();  // slot 16 (parameters: lower bound from code)
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19

@@ -16,7 +16,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf5(u32 a1);  // slot 5
     virtual void vf6();  // slot 6
     // g6t944: the fields both derived classes (vtables 00004C74, 00004CFC) declared at the same offsets live here;
     // the destructor of every one of the three destroys m_30 (types from 00004C74, the one with users)

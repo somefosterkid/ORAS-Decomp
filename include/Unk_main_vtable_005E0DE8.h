@@ -13,9 +13,9 @@ class Unk_main_vtable_005E0DE8 {
 public:
     virtual ~Unk_main_vtable_005E0DE8();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    virtual void vf3(u32 a1);  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf5(u32 a1);  // slot 5
     SaveBlock *m_block;  // +0x4
     u8 unk_8[0xde];
     u8 m_e6;  // typeinfer: +0xe6, 2 fn

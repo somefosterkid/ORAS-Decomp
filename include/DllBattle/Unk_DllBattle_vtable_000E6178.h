@@ -12,7 +12,7 @@ struct Unk_DllBattle_Owned6178 {
 class Unk_DllBattle_vtable_000E6178 {
 public:
     virtual ~Unk_DllBattle_vtable_000E6178();
-    virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (typeinfer: vtable of 9 slots in the binary)
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf5();  // slot 5 (typeinfer: vtable of 9 slots in the binary)

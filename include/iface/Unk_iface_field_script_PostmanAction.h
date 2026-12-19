@@ -11,9 +11,9 @@ class Unk_iface_field_script_PostmanAction {
 public:
     virtual void vf0() = 0;  // slot 0
     virtual void vf1() = 0;  // slot 1
-    virtual void vf2(u32 a1) = 0;  // slot 2
+    virtual void vf2() = 0;  // slot 2
     virtual void vf3() = 0;  // slot 3
-    virtual void vf4(u32 a1) = 0;  // slot 4
+    virtual void vf4() = 0;  // slot 4
     virtual void vf5(u32 a1) = 0;  // slot 5
     virtual void vf6(u32 a1) = 0;  // slot 6
 };

@@ -11,7 +11,7 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void vf5(u32 a1);
     virtual void vf2_();  // slot 2 (typeinfer: vtable of 6 slots in the binary)
     virtual void vf3_();  // slot 3 (typeinfer: vtable of 6 slots in the binary)
     virtual void vf4_();  // slot 4 (typeinfer: vtable of 6 slots in the binary)

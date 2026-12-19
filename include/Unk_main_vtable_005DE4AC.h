@@ -12,9 +12,9 @@
 class Unk_main_vtable_005DE4AC : public Unk_main_vtable_005DE59C {
 public:
     virtual ~Unk_main_vtable_005DE4AC();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual void vf2(u32 a1, u32 a2);  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual void vf4(u32 a1);  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
@@ -22,13 +22,13 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    virtual void vf14();  // slot 14
-    virtual void vf15();  // slot 15
+    virtual void vf14(u32 a1);  // slot 14
+    virtual void vf15(u32 a1);  // slot 15
     virtual void vf16();  // slot 16
-    virtual void vf20();  // slot 20
+    virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20
     virtual void vf21();  // slot 21
-    virtual void vf22();  // slot 22
-    virtual void vf23();  // slot 23
+    virtual void vf22(u32 a1, u32 a2);  // slot 22
+    virtual void vf23(u32 a1);  // slot 23
     virtual void vf26();  // slot 26
     virtual void vf27();  // slot 27
     void * m_1c;  // +0x1c, 16 fn

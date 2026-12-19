@@ -12,7 +12,7 @@
 class Unk_main_vtable_005DCF5C : public Unk_main_vtable_005DCE84 {
 public:
     virtual ~Unk_main_vtable_005DCF5C();  // slots 0,1
-    virtual void vf4();  // slot 4
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
     virtual void vf7();  // slot 7
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, 1 fn

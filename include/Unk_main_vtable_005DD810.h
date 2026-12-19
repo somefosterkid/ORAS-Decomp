@@ -23,7 +23,7 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // slot 4 (parameters: lower bound from code)
+    virtual void vf4(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // slot 4 (parameters: lower bound from code)
     Unk_main_vtable_005DD810_Poly *m_4;  // +0x4, 2 fn, slots called 0x8,0xc,0x10,0x14
     void * m_8;  // +0x8, 1 fn
     void * m_c;  // +0xc, 1 fn

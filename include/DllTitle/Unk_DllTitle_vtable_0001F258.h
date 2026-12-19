@@ -19,7 +19,7 @@ public:
     Unk_DllTitle_vtable_0001F258();  // constructor, DllTitle:0001714C
     virtual ~Unk_DllTitle_vtable_0001F258();  // slots 0,1 (D1,D0), DllTitle:0001D580
     virtual void vf2();  // slot 2, DllTitle:0001D46C
-    virtual void vf3(u32 a1);  // slot 3, DllTitle:0001D470; parameters: lower bound from its code
+    virtual void vf3();  // slot 3, DllTitle:0001D470; parameters: lower bound from its code
     virtual void vf4();  // slot 4, DllTitle:0001D450
     virtual void vf5();  // slot 5, DllTitle:0001D4E8
     virtual void vf6();  // slot 6, DllTitle:0001D434

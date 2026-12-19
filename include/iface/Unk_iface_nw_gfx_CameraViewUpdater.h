@@ -11,7 +11,7 @@ class Unk_iface_nw_gfx_CameraViewUpdater {
 public:
     virtual ~Unk_iface_nw_gfx_CameraViewUpdater() {}  // slots 0,1
     virtual void vf2() = 0;  // slot 2
-    virtual void vf3(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2) = 0;  // slot 3
+    virtual void vf3(u32 a1, u32 a2, u32 a3) = 0;  // slot 3
     virtual void vf4() = 0;  // slot 4
     virtual void vf5() = 0;  // slot 5
     virtual void vf6() = 0;  // slot 6

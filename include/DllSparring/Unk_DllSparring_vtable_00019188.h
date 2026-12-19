@@ -75,7 +75,7 @@ public:
     virtual void vf12(u32 a1);  // slot 12, DllSparring:0001178C; parameters: lower bound from its code
     virtual void vf13(u32 a1, f32 f0);  // slot 13, DllSparring:00011608; parameters: lower bound from its code
     virtual void vf14(u32 a1, u32 a2);  // slot 14, DllSparring:00011664; parameters: lower bound from its code
-    virtual void vf15();  // slot 15, DllSparring:00011430
+    virtual void vf15(u32 a1);  // slot 15, DllSparring:00011430
     virtual void vf16();  // slot 16, DllSparring:000114C0
     virtual void vf17();  // slot 17, DllSparring:00011438
     s8 m_4;  // +0x4, 1 fn

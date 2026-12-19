@@ -18,10 +18,10 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    virtual void vf20();  // slot 20
+    virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20
     virtual void vf21();  // slot 21
-    virtual void vf22();  // slot 22
-    virtual void vf23();  // slot 23
+    virtual void vf22(u32 a1);  // slot 22
+    virtual void vf23(u32 a1);  // slot 23
     virtual void vf26();  // slot 26
     virtual void vf27();  // slot 27
     void * m_1c;  // +0x1c, 6 fn

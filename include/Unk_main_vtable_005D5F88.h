@@ -40,7 +40,7 @@ public:
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
-    virtual void vf20();  // slot 20
+    virtual void vf20(u32 a1, u32 a2);  // slot 20
     virtual void vf21();  // slot 21
     u8 m_4;  // +0x4, classgrow: game access sites
     u8 unk_5[0x3];

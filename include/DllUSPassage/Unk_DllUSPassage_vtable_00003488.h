@@ -10,9 +10,9 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_DllUSPassage_vtable_00003488 {
 public:
-    virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1(u32 a1, u32 a2, u32 a3);  // slot 1 (parameters: lower bound from code)
-    virtual void vf2(u32 a1, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)
+    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
+    virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound from code)
+    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     u32 m_4;  // +0x4, 2 fn
     u32 m_8;  // +0x8, 2 fn

@@ -20,10 +20,10 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(u32 a1, u32 a2);
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual void vf14(u32 a1, u32 a2);
     u8 m_unk78[0x10];
     Unk_DllField_Releasable* m_owned;
     u8 unk_8C[0x2a];  // typeinfer: highest offset the code touches

@@ -40,7 +40,7 @@ struct Unk_DllFieldEventFishing_vtable_00002198 : Unk_main_vtable_005D47C0 {
     virtual ~Unk_DllFieldEventFishing_vtable_00002198();
     virtual void vf2();
     virtual void vf3(Unk_Fishing_Event* ev);
-    virtual void vf4();
+    virtual void vf4(u32 a1, u32 a2, u32 a3);
     virtual void vf5();
 
     void Finalize();  // DllFieldEventFishing:000012D8

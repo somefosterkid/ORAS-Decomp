@@ -14,7 +14,7 @@ struct Unk_main_vtable_005D5784 {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void vf6(u32 a1);
 
     u8 unk_4[0x4];
     u8 m_8;   // +0x8 [ldrb,strb]

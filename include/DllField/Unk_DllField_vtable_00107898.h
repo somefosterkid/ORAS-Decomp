@@ -44,8 +44,8 @@ public:
     Unk_DllField_vtable_00107898();  // constructor, DllField:00030378
     virtual ~Unk_DllField_vtable_00107898();  // slots 0,1 (D1,D0), DllField:00030408
     virtual void vf2();  // slot 2, DllField:0002FEB4
-    virtual void vf3();  // slot 3, DllField:0002FF60
-    virtual void vf4();  // slot 4, DllField:0002FFF8 (overrides the base's; typeinfer saw r1 read: a1 lower bound)
+    virtual void vf3(u32 a1);  // slot 3, DllField:0002FF60
+    virtual void vf4(u32 a1);  // slot 4, DllField:0002FFF8 (overrides the base's; typeinfer saw r1 read: a1 lower bound)
     virtual void vf5();  // slot 5, DllField:0002FEBC
     u32 m_18;  // +0x18, 2 fn
     u32 m_1c;  // typeinfer: +0x1c, 1 fn

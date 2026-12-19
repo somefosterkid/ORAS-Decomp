@@ -12,7 +12,7 @@
 class Unk_DllPokeListVtable_00012AB0 : public Unk_DllPokeListVtable_00012A00 {
 public:
     virtual ~Unk_DllPokeListVtable_00012AB0();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)

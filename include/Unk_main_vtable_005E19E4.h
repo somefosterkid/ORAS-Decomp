@@ -12,8 +12,8 @@
 class Unk_main_vtable_005E19E4 : public Unk_main_vtable_005E1AA8 {
 public:
     virtual ~Unk_main_vtable_005E19E4();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    virtual void vf2(u32 a1);  // slot 2
+    virtual void vf3(u32 a1);  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
 };

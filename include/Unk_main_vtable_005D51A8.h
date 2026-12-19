@@ -22,7 +22,7 @@ class Unk_main_vtable_005D51A8 {
 public:
     virtual ~Unk_main_vtable_005D51A8();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
+    virtual void vf3();  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
@@ -34,7 +34,7 @@ public:
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1, u32 a2);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
-    virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
+    virtual void vf15();  // slot 15 (parameters: lower bound from code)
     virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
     virtual void vf17(u32 a1, u32 a2);  // slot 17 (parameters: lower bound from code)
     virtual void vf18(u32 a1);  // slot 18 (parameters: lower bound from code)

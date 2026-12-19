@@ -10,8 +10,8 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void vf5(u32 a1);
+    virtual void vf6(u32 a1);
     Unk_main_vtable_005DBDAC();
     u32 m_4;  // typeinfer: +0x4, 1 fn
     u32 m_8;  // typeinfer: +0x8, 1 fn

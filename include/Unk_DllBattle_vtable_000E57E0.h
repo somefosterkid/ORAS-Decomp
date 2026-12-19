@@ -604,7 +604,7 @@ public:
     virtual u8 vf82(u32 a1);  // slot 82, DllBattle:00078E80; the parameters are a guess (the caller passes one value)
     virtual u32 vf83(u32 who);  // slot 83, DllBattle:0004E4F0; vf71 passes its actor id straight on (g6t1005)
     virtual void vf84(u32 a1);  // slot 84, DllBattle:000D13D0; the parameters are a guess from its code (types too)
-    virtual void vf85();  // slot 85, DllBattle:0003F93C
+    virtual void vf85(u32 a1);  // slot 85, DllBattle:0003F93C
     u32 f_0007466C(u32 mode, s32 n, u32 kind);  // DllBattle:0007466C
     virtual u8 vf86();  // slot 86, DllBattle:0003C1BC; the return type is a guess from its code
     virtual u8 vf87();  // slot 87, DllBattle:0003E5BC; the return type is a guess from its code

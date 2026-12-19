@@ -12,7 +12,7 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     virtual void vf3(s32 a1);
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void vf7(u32 a1);
     virtual void vf8();
     virtual void vf9(u32 a1);  // slot 9 (typeinfer: vtable of 16 slots in the binary)
     virtual void vf10();  // slot 10 (typeinfer: vtable of 16 slots in the binary)

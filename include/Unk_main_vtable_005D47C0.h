@@ -9,8 +9,8 @@ struct Unk_main_vtable_005D47C0 {
     Unk_main_vtable_005D47C0(void* heap);
     virtual ~Unk_main_vtable_005D47C0();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void vf3(u32 a1);
+    virtual void vf4(u32 a1, u32 a2, u32 a3);
     virtual void vf5();
     void* m_04;
     void* m_08;

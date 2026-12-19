@@ -19,10 +19,10 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound of the slot family)
-    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound of the slot family)
+    virtual void vf8();  // slot 8 (parameters: lower bound of the slot family)
+    virtual void vf9();  // slot 9 (parameters: lower bound of the slot family)
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound of the slot family)
+    virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 1 fn
     void * m_c;  // +0xc, 2 fn

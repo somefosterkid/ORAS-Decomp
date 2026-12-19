@@ -18,10 +18,10 @@ public:
     virtual void vf5() = 0;  // code.bin:002AB320
     virtual void vf6() = 0;  // code.bin:00246FA8
     virtual void vf7() = 0;  // code.bin:0024371C
-    virtual void vf8() = 0;  // code.bin:0020D6BC
-    virtual void vf9() = 0;  // code.bin:002AAE0C
-    virtual void vf10() = 0;  // code.bin:002AACE8
-    virtual void vf11() = 0;  // code.bin:002AA73C
+    virtual void vf8(u32 a1, u32 a2) = 0;  // code.bin:0020D6BC
+    virtual void vf9(u32 a1) = 0;  // code.bin:002AAE0C
+    virtual void vf10(u32 a1) = 0;  // code.bin:002AACE8
+    virtual void vf11(u32 a1) = 0;  // code.bin:002AA73C
     virtual void vf12() = 0;  // code.bin:0024751C
     virtual void vf13() = 0;  // code.bin:004ACD60
     virtual void vf14() = 0;  // code.bin:00246C14

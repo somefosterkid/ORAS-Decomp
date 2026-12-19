@@ -13,8 +13,8 @@ class Unk_DllFieldEventContactEncountVtable_00001034 : public Unk_main_vtable_00
 public:
     virtual ~Unk_DllFieldEventContactEncountVtable_00001034();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u16 m_18;  // +0x18, 1 fn
     u8 unk_1A[0x2];

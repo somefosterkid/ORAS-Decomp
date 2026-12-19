@@ -12,7 +12,7 @@ struct Unk_DllField_vtable_001072AC {
     virtual ~Unk_DllField_vtable_001072AC();   // slots 0 and 1
     virtual bool vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1);
     virtual void vf5();
 
     u8 unk_4[0x14];

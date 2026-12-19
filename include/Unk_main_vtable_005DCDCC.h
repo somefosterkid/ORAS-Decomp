@@ -75,7 +75,7 @@ struct Unk_main_vtable_005DCDCC {
     virtual void vf2();
     virtual void vf3(u32 a);
     virtual void vf4(u32 a, u8 v);
-    virtual void vf5();
+    virtual void vf5(u32 a1);
     virtual void vf6(u32 a, u32 b, u32 c);
     virtual ~Unk_main_vtable_005DCDCC();
 

@@ -32,22 +32,22 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void vf5(u32 a1);
+    virtual void vf6(u32 a1, u32 a2);
     virtual void vf7();
     virtual void vf8();
     virtual u32 GetChildCount();
     virtual Unk_main_005DBE20_Child* GetChild(u32 i);
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
+    virtual void vf11(u32 a1, u32 a2);
+    virtual void vf12(u32 a1, u32 a2);
+    virtual void vf13(u32 a1, u32 a2);
+    virtual void vf14(u32 a1, u32 a2);
+    virtual void vf15(u32 a1);
+    virtual void vf16(u32 a1);
+    virtual void vf17(u32 a1);
+    virtual void vf18(u32 a1);
+    virtual void vf19(u32 a1, u32 a2);
+    virtual void vf20(u32 a1);
     virtual void ForEachChild(void* arg);        // slot 21
     virtual Unk_main_005DBE20_Node* FindNode(void* item);   // slot 22
     virtual Unk_main_005DBE20_Node* FindNodeByKey(const u32* key);   // slot 23

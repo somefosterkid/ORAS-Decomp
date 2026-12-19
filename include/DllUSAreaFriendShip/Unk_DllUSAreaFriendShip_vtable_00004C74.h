@@ -16,7 +16,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf5(u32 a1);  // slot 5
     virtual void vf6();  // slot 6
     // fields m_4..m_42: the base (00004C98)
 };

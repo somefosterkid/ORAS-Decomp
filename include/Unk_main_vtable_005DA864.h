@@ -10,7 +10,7 @@
 
 struct Unk_main_vtable_005DA864 : public Unk_main_RootObject {
     virtual ~Unk_main_vtable_005DA864();   // slots 0 and 1
-    virtual void vf2();
+    virtual void vf2(u32 a1);
 
     u8 m_4;   // +0x4 [ldrb,strb]
     u8 unk_5[0x9];

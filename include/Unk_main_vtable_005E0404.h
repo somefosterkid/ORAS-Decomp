@@ -15,7 +15,7 @@ struct Unk_main_vtable_005E0404 {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void vf8(u32 a1, u32 a2);
     virtual void vf9();
     virtual void vf10();
 

@@ -20,7 +20,7 @@ class Unk_DllBattle_vtable_000E61D0 : public Unk_iface_N3gfl4math9TransBaseINS0_
 public:
     Unk_DllBattle_vtable_000E61D0(u32 a1, u32 a2, f32 f0);  // ctor DllBattle:000620D0
     virtual ~Unk_DllBattle_vtable_000E61D0();  // slots 0,1
-    virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
