@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" undefined4 sub_DllEggDemo_000008A8(u8 *param_1)
 {
-  *(undefined1 *)(**(int **)(param_1 + 0x1c) + 0x2d) = 1;
+  *(undefined1 *)(*(u8 **)*(int **)(param_1 + 0x1c) + 0x2d) = 1;
   return 8;
 }
 

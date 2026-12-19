@@ -16,7 +16,7 @@ extern "C" void sub_DllUSSecretBase_000065F0(int param_1,int param_2)
   int *piVar2;
   uint uVar3;
   
-  sVar1 = *(short *)(*(int *)(param_2 + 4) + 8);
+  sVar1 = *(short *)(*(u8 **)(param_2 + 4) + 8);
   if (sVar1 != 0) {
     if (sVar1 == 1) {
       sub_DllUSSecretBase_00008290(param_1,1,0,0,1);

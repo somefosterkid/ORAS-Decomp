@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined4 sub_DllSangoZukan_0000C448(u8 *param_1,int param_2)
 
 {
-  *(undefined4 *)(*(int *)(param_1 + 4) + 0xbfc) = 0;
+  *(undefined4 *)(*(u8 **)(param_1 + 4) + 0xbfc) = 0;
   if (param_2 == 2) {
     **(undefined4 **)(param_1 + 8) = 4;
     **(undefined4 **)(param_1 + 0xc) = 0;
@@ -28,7 +28,7 @@ extern "C" undefined4 sub_DllSangoZukan_0000C448(u8 *param_1,int param_2)
     **(undefined4 **)(param_1 + 0xc) = 0;
   }
   else {
-    *(undefined4 *)(*(int *)(param_1 + 4) + 0xbfc) = 1;
+    *(undefined4 *)(*(u8 **)(param_1 + 4) + 0xbfc) = 1;
   }
   return 0;
 }

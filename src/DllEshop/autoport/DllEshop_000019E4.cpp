@@ -17,7 +17,7 @@ extern "C" undefined4 sub_DllEshop_000019E4(u8 *param_1)
   
   iVar1 = sub_DllEshop_00001FD4(*(undefined4 *)(param_1 + 0x40));
   if (iVar1 == 0) {
-    iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x84);
+    iVar1 = *(int *)(*(u8 **)(param_1 + 0x40) + 0x84);
     if (iVar1 != 0) {
       sub_DllEshop_000001A8(iVar1,0);
     }

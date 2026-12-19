@@ -16,7 +16,7 @@ extern "C" undefined4 sub_DllSparring_00017220(u8 *param_1)
   }
   uVar1 = 0;
   if (*(int **)(param_1 + 0xc) != (int *)0x0) {
-    uVar1 = (**(code **)(**(int **)(param_1 + 0xc) + 0x2c))(*(int **)(param_1 + 0xc));
+    uVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0xc) + 0x2c))(*(int **)(param_1 + 0xc));
   }
   return uVar1;
 }

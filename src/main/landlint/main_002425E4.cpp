@@ -10,7 +10,7 @@ extern "C" void _ZN24Unk_main_vtable_005D6018dlEPv(int param_1);
 extern "C" void sub_main_002425E4(int param_1)
 {
   if (*(int **)(param_1 + 4) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 4) + 4))(*(int **)(param_1 + 4));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 4) + 4))(*(int **)(param_1 + 4));
   }
   _ZN24Unk_main_vtable_005D6018dlEPv(param_1);
   return;

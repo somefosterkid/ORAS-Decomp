@@ -46,7 +46,7 @@ u32 f_DllPssMessageWindow_0000185C(u8 *a0)
         f_DllPssMessageWindow_00000388(*(u32 *)(a0 + 32));
         return 1;
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36)) + 12)))(*(u32 *)(a0 + 36));
+    ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(a0 + 36)) + 12)))(*(u32 *)(a0 + 36));
     *(u32 *)(a0 + 36) = 0;
     f_DllPssMessageWindow_00000388(*(u32 *)(a0 + 32));
     return 1;

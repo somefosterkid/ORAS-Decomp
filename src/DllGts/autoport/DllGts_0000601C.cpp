@@ -22,7 +22,7 @@ extern "C" undefined4 sub_DllGts_0000601C(u8 *param_1)
     uVar2 = 0x3a;
   }
   else {
-    uVar2 = *(undefined4 *)(**(int **)(param_1 + 0x10) + 0x18);
+    uVar2 = *(undefined4 *)(*(u8 **)*(int **)(param_1 + 0x10) + 0x18);
     sub_DllGts_00000464(uVar2);
     sub_DllGts_0000046C(uVar2,*(int *)**(undefined4 **)(param_1 + 0x10) + 0xeb0);
     sub_DllGts_00000504(**(undefined4 **)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x30));

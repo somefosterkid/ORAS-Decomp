@@ -103,14 +103,14 @@ void f_DllSangoZukan_0000C410()
 //! DllSangoZukan:0x0000C414 f_DllSangoZukan_0000C414
 u32 f_DllSangoZukan_0000C414(u8 *a0)
 {
-    *(u8 *)((u8 *)*(u32 *)(a0 + 4)) = (u8)0;
+    *(u8 *)(*(u8 **)(a0 + 4)) = (u8)0;
     return 0;
 }
 
 //! DllSangoZukan:0x0000C424 f_DllSangoZukan_0000C424
 u32 f_DllSangoZukan_0000C424(u8 *a0)
 {
-    *(u8 *)((u8 *)*(u32 *)(a0 + 4)) = (u8)1;
+    *(u8 *)(*(u8 **)(a0 + 4)) = (u8)1;
     return 1;
 }
 

@@ -14,11 +14,11 @@ extern "C" void sub_main_0034A99C(u8 *param_1,undefined4 param_2,undefined4 para
   sub_main_00477D24(*(undefined4 *)(param_1 + 0x14),*(undefined4 *)(param_1 + 0x28),param_2,param_3,
                     param_4,0);
   sub_main_0038C980(*(undefined4 *)(param_1 + 0x28),
-                    *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x1d0),1,0xffffffff);
+                    *(undefined4 *)(*(u8 **)(param_1 + 0x14) + 0x1d0),1,0xffffffff);
   *(undefined1 *)(param_1 + 0x30) = 1;
                     /* WARNING: Could not recover jumptable at 0x0034a7d0. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(param_1 + 0x38) + 8))
+  (**(code **)(*(u8 **)*(int **)(param_1 + 0x38) + 8))
             (*(int **)(param_1 + 0x38),param_1,*(undefined4 *)(param_1 + 0x14));
   return;
 }

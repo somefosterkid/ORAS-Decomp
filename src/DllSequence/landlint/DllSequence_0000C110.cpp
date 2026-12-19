@@ -11,7 +11,7 @@ extern "C" void sub_DllSequence_0000C110(u8 *param_1)
 {
   int iVar1;
   
-  iVar1 = *(int *)(*(int *)(param_1 + 0x10) + *(int *)(param_1 + 0x18) * 0x18 + 0x10);
+  iVar1 = *(int *)(*(u8 **)(param_1 + 0x10) + *(int *)(param_1 + 0x18) * 0x18 + 0x10);
   if (iVar1 != 0) {
     sub_DllSequence_00000830(iVar1,param_1 + 0x2c);
     return;

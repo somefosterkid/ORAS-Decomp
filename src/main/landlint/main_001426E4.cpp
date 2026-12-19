@@ -17,7 +17,7 @@ extern "C" void sub_main_001426E4(int param_1)
       *(undefined1 *)(iVar1 + 0x3c) = 0;
     }
     else {
-      *(undefined1 *)(*(int *)(iVar1 + 0x18) + param_1 * 0x1c + -0x1b) = 0;
+      *(undefined1 *)(*(u8 **)(iVar1 + 0x18) + param_1 * 0x1c + -0x1b) = 0;
     }
   }
   return;

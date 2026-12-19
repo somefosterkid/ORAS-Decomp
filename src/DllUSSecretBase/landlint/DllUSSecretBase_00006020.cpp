@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllUSSecretBase_00007420(int param_1,int param_2,int param_3,int param_4);
 extern "C" void sub_DllUSSecretBase_00006020(undefined4 param_1,undefined4 param_2,int param_3)
 {
-  if (*(short *)(*(int *)(param_3 + 4) + 8) != 0) {
+  if (*(short *)(*(u8 **)(param_3 + 4) + 8) != 0) {
     sub_DllUSSecretBase_00007420(param_1,0,1,param_3);
     sub_DllUSSecretBase_00000290(0xa0008,0,0xffffffff, 0);
     return;

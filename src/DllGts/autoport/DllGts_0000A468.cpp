@@ -14,7 +14,7 @@ extern "C" bool sub_DllGts_0000A468(u8 *param_1,undefined4 param_2,int param_3)
   
   if (((*(int *)(param_1 + 0x90) != 0) && (iVar1 = sub_DllGts_000007BC(param_2), iVar1 != 0)) &&
      (*(int *)(param_1 + 0x98) == 6)) {
-    (**(code **)(**(int **)(param_1 + 0x90) + 8))(*(int **)(param_1 + 0x90),6);
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x90) + 8))(*(int **)(param_1 + 0x90),6);
     return false;
   }
   if (param_3 != 0) return 0; return 1;

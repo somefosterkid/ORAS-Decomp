@@ -14,9 +14,9 @@ extern "C" undefined4 sub_main_00205B70(u8 *param_1,undefined4 param_2)
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = (**(code **)(**(int **)(param_1 + 0xc) + 8))(*(int **)(param_1 + 0xc),param_2);
+  iVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0xc) + 8))(*(int **)(param_1 + 0xc),param_2);
   if ((iVar1 == 0) ||
-     (iVar1 = (**(code **)(**(int **)(param_1 + 0x10) + 8))(*(int **)(param_1 + 0x10),param_2),
+     (iVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0x10) + 8))(*(int **)(param_1 + 0x10),param_2),
      iVar1 == 0)) {
     uVar2 = 0;
   }

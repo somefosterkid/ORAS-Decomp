@@ -20,7 +20,7 @@ extern "C" undefined4 sub_DllPCMenu_00001DCC(u8 *param_1)
   iVar3 = (*(int **)(param_1 + 0x28))[10];
   uVar1 = sub_DllPCMenu_00000180(*(undefined4 *)(iVar2 + 8),1);
   sub_DllPCMenu_000001E8
-            (*(undefined4 *)(iVar2 + 0xc),uVar1,*(undefined4 *)(*(int *)(iVar2 + 0x10) + iVar3 * 4))
+            (*(undefined4 *)(iVar2 + 0xc),uVar1,*(undefined4 *)(*(u8 **)(iVar2 + 0x10) + iVar3 * 4))
   ;
   return 5;
 }

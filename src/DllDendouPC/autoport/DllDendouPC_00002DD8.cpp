@@ -23,7 +23,7 @@ extern "C" undefined4 sub_DllDendouPC_00002DD8(Unk_DllDendouPC_vtable_00004290 *
   pUVar2->m_8 = uVar1;
   uVar1 = sub_DllDendouPC_00000590((undefined4)pUVar2->m_4);
   pUVar2->m_c = uVar1;
-  pUVar2->m_10 = **(int **)(*(int *)(pUVar2->unk_0 + 4) + 0x1c) + 0x17a9c;
+  pUVar2->m_10 = **(int **)(*(u8 **)(pUVar2->unk_0 + 4) + 0x1c) + 0x17a9c;
   return 1;
 }
 

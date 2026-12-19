@@ -13,7 +13,7 @@ extern "C" int sub_DllField_000552CC(void)
   int iVar1;
   
   iVar1 = sub_DllField_00001048();
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x1c) + 0xa0);
+  iVar1 = *(int *)(*(u8 **)(iVar1 + 0x1c) + 0xa0);
   if (iVar1 != 0) {
     return (int)*(float *)(iVar1 + 4);
   }

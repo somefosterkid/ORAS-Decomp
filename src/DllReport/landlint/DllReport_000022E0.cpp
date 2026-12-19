@@ -25,7 +25,7 @@ extern "C" void sub_DllReport_000022E0(Unk_sub_DllReport_000022E0_Arg0 *param_1,
   
   param_1->m_74 = 1;
   iVar1 = (Unk_sub_DllReport_000022E0_iVar1 *)sub_DllReport_000002F0();
-  puVar2 = (undefined1 *)(**(code **)(*(int *)((iVar1->m_1C->m_0 + 130528)) + 0xc))((int *)((iVar1->m_1C->m_0 + 130528)));
+  puVar2 = (undefined1 *)(**(code **)(*(u8 **)((iVar1->m_1C->m_0 + 130528)) + 0xc))((int *)((iVar1->m_1C->m_0 + 130528)));
   *puVar2 = (char)param_2;
   sub_DllReport_00000590(param_1->m_A8,param_2);
   if (param_2 != 0) {

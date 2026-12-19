@@ -27,7 +27,7 @@ extern "C" void sub_DllPokeList_00008A40(Unk_sub_DllPokeList_00008A40_Arg0 *para
       if (uVar2 == 0) {
         sub_DllPokeList_00000484(*(undefined4 *)(iVar3 + 0x58),0);
       }
-      if (*(int *)(*(int *)(iVar3 + 0x3c) + uVar2 * 4 + 0x2c) != 0) {
+      if (*(int *)(*(u8 **)(iVar3 + 0x3c) + uVar2 * 4 + 0x2c) != 0) {
         sub_DllPokeList_000004BC();
       }
     }

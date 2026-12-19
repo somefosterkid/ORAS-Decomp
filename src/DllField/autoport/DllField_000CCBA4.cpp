@@ -40,7 +40,7 @@ extern "C" undefined4 sub_DllField_000CCC4C(u8 *param_1)
       f_DllField_0006C3EC(*(int *)(param_1 + 0x48) + 0xe0);
       return 0x10;
     }
-    iVar1 = sub_DllField_00000600(*(undefined4 *)(*(int *)(*(int *)(param_1 + 0x1c) + 0x60) + 0x24))
+    iVar1 = sub_DllField_00000600(*(undefined4 *)(*(u8 **)(*(u8 **)(param_1 + 0x1c) + 0x60) + 0x24))
     ;
     if (iVar1 == 0) {
       f_DllField_0006A908(*(int *)(param_1 + 0x48) + 0xe0);

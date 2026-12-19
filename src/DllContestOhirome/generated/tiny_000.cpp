@@ -47,7 +47,7 @@ void f_DllContestOhirome_00000824()
 //! DllContestOhirome:0x0000084C f_DllContestOhirome_0000084C
 u32 f_DllContestOhirome_0000084C(u8 *a0)
 {
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 48)) + 12)))(*(u32 *)(a0 + 48));
+    ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(a0 + 48)) + 12)))(*(u32 *)(a0 + 48));
     if (*(u32 *)(a0 + 48) == 0) {
         f_DllContestOhirome_000001B8(*(u32 *)(a0 + 40));
         *(u32 *)(a0 + 40) = 0;
@@ -55,7 +55,7 @@ u32 f_DllContestOhirome_0000084C(u8 *a0)
         *(u32 *)(a0 + 44) = 0;
         return 1;
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 48)) + 4)))(*(u32 *)(a0 + 48));
+    ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(a0 + 48)) + 4)))(*(u32 *)(a0 + 48));
     *(u32 *)(a0 + 48) = 0;
     f_DllContestOhirome_000001B8(*(u32 *)(a0 + 40));
     *(u32 *)(a0 + 40) = 0;
@@ -74,7 +74,7 @@ u32 f_DllContestOhirome_000008A4(Unk_f_DllContestOhirome_000008A4_Arg0 *a0)
 //! DllContestOhirome:0x00000CBC f_DllContestOhirome_00000CBC
 u8 f_DllContestOhirome_00000CBC(u8 *a0)
 {
-    return *(u8 *)((u8 *)*(u32 *)(a0 + 3316));
+    return *(u8 *)(*(u8 **)(a0 + 3316));
 }
 
 //! DllContestOhirome:0x00000CC8 f_DllContestOhirome_00000CC8
@@ -86,7 +86,7 @@ void f_DllContestOhirome_00000CC8()
 //! DllContestOhirome:0x0000143C f_DllContestOhirome_0000143C
 u32 f_DllContestOhirome_0000143C(u8 *a0)
 {
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 3244) + 48)) + 24)))(*(u32 *)((u8 *)*(u32 *)(a0 + 3244) + 48));
+    u32 v0 = ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(*(u8 **)(a0 + 3244) + 48)) + 24)))(*(u32 *)(*(u8 **)(a0 + 3244) + 48));
     return v0;
 }
 
@@ -239,7 +239,7 @@ u32 f_DllContestOhirome_00002AD8(u32 a0, u32 a1)
 u8 *f_DllContestOhirome_00002B04()
 {
     Unk_f_DllContestOhirome_00002B04_Var0 *v0 = (Unk_f_DllContestOhirome_00002B04_Var0 *)f_DllContestOhirome_00000248();
-    return (((u8 *)*(u32 *)(v0->m_1c) + 73728) + 2464);
+    return ((*(u8 **)(v0->m_1c) + 73728) + 2464);
 }
 
 //! DllContestOhirome:0x00002C10 f_DllContestOhirome_00002C10

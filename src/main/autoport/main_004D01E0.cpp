@@ -13,7 +13,7 @@ extern "C" undefined4 sub_main_004D03E4(u8 *param_1)
 {
   int iVar1;
   
-  iVar1 = *(int *)(*(int *)(param_1 + 8) + (uint)*(byte *)(param_1 + 4) * 4 + 0xc);
-  return *(undefined4 *)(*(int *)(iVar1 + 8) + (uint)*(byte *)(iVar1 + 0x11) * 4);
+  iVar1 = *(int *)(*(u8 **)(param_1 + 8) + (uint)*(byte *)(param_1 + 4) * 4 + 0xc);
+  return *(undefined4 *)(*(u8 **)(iVar1 + 8) + (uint)*(byte *)(iVar1 + 0x11) * 4);
 }
 

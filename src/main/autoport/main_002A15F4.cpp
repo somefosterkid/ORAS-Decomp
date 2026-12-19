@@ -16,7 +16,7 @@ extern "C" void sub_main_002A17E0(int param_1)
   
   iVar2 = *(int *)(param_1 + 4);
   iVar1 = sub_main_00182210(iVar2,param_1);
-  *(undefined1 *)(**(int **)(iVar2 + 0x34) + iVar1) = 0;
+  *(undefined1 *)(*(u8 **)*(int **)(iVar2 + 0x34) + iVar1) = 0;
   return;
 }
 

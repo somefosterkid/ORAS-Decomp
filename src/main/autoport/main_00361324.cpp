@@ -21,7 +21,7 @@ extern "C" bool sub_main_00361324(u8 *param_1,int param_2,uint param_3)
   
   param_1_c5 = param_1;
   
-  a0 = *(byte **)(*(int *)(param_1_c5 + 0x1c) + param_2 * 8);
+  a0 = *(byte **)(*(u8 **)(param_1_c5 + 0x1c) + param_2 * 8);
   uVar1 = sub_main_004C8FC4(a0,param_3);
   if (((uVar1 == 0) || (iVar2 = sub_main_0016B670(a0,param_3), iVar2 == 0)) ||
      (iVar2 = sub_main_0012FAD8(a0,param_3), uVar3 = 0, iVar2 != 0)) {

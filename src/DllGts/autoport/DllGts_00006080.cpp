@@ -10,7 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined4 sub_DllGts_00019BD8(...);
 extern "C" undefined4 sub_DllGts_00006080(u8 *param_1)
 {
-  sub_DllGts_00019BD8(*(undefined4 *)(*(int *)(param_1 + 0x14) + 8),*(undefined4 *)(param_1 + 0xec),
+  sub_DllGts_00019BD8(*(undefined4 *)(*(u8 **)(param_1 + 0x14) + 8),*(undefined4 *)(param_1 + 0xec),
                       *(undefined4 *)(param_1 + 0xe8),*(undefined4 *)(param_1 + 0xe4),
                       param_1 + 0x200,*(int *)(param_1 + 0x14) + 0x108,param_1 + 0xf8,
                       *(undefined4 *)(param_1 + 0x1f8),0x5a,0);

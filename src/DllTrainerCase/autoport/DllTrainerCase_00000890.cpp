@@ -14,8 +14,8 @@ extern "C" undefined4 sub_DllTrainerCase_00000890(u8 *param_1,undefined4 param_2
   
   iVar1 = sub_DllTrainerCase_00000198(param_2,0x10,0);
   if (iVar1 != 0) {
-    (**(code **)(**(int **)(param_1 + 0xc) + 0xc))
-              (*(int **)(param_1 + 0xc),*(undefined4 *)(*(int *)(param_1 + 8) + 0xa4));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0xc) + 0xc))
+              (*(int **)(param_1 + 0xc),*(undefined4 *)(*(u8 **)(param_1 + 8) + 0xa4));
   }
   return 1;
 }

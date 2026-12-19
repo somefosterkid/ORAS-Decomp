@@ -15,7 +15,7 @@ extern "C" bool sub_main_004C7928(u8 *param_1)
   bool bVar2;
   
   uVar1 = *(uint *)(param_1 + 0x28);
-  bVar2 = *(char *)(*(int *)(param_1 + 0x24) + 4) != '\0';
+  bVar2 = *(char *)(*(u8 **)(param_1 + 0x24) + 4) != '\0';
   if (bVar2) {
     uVar1 = (uint)*(byte *)(uVar1 + 4);
   }

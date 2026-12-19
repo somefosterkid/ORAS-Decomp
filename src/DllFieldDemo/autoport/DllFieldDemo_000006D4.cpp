@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined4 sub_DllFieldDemo_000006D4(u8 *param_1)
 
 {
-  sub_DllFieldDemo_000001B0(*(undefined4 *)(**(int **)(param_1 + 0x14) + 0x14));
+  sub_DllFieldDemo_000001B0(*(undefined4 *)(*(u8 **)*(int **)(param_1 + 0x14) + 0x14));
   return 3;
 }
 

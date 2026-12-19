@@ -28,7 +28,7 @@ extern "C" void sub_DllPuzzle_00006F80(u8 *param_1)
   do {
     iVar2 = *(int *)(param_1 + uVar3 * 4 + 0x10);
     if (*(int *)(iVar2 + 0x24) != 0) {
-      iVar1 = *(int *)(*(int *)(iVar2 + 0x24) + 0x1d0);
+      iVar1 = *(int *)(*(u8 **)(iVar2 + 0x24) + 0x1d0);
       if (iVar1 != 0) {
         sub_DllPuzzle_00000190(*(undefined4 *)(iVar2 + 0xc),iVar1,0,0xffffffff);
       }

@@ -17,7 +17,7 @@ extern "C" bool sub_DllField_000713C0(u8 *param_1)
   undefined4 uVar1;
   int iVar2;
   
-  uVar1 = sub_DllField_000004F0(*(undefined4 *)(*(int *)(param_1 + 8) + 0x14));
+  uVar1 = sub_DllField_000004F0(*(undefined4 *)(*(u8 **)(param_1 + 8) + 0x14));
   iVar2 = f_DllField_00001990(uVar1,param_1 + 200);
   if ((iVar2 != 0) || (iVar2 = sub_DllField_00003B38(uVar1,param_1 + 200), uVar1 = 0, iVar2 != 0)) {
     if (*(int *)(param_1 + 200) != 0) {
@@ -29,7 +29,7 @@ extern "C" bool sub_DllField_000713C0(u8 *param_1)
       *(undefined4 *)(param_1 + 0xd0) = 0;
     }
     if (*(int **)(param_1 + 0xc4) != (int *)0x0) {
-      (**(code **)(**(int **)(param_1 + 0xc4) + 4))(*(int **)(param_1 + 0xc4));
+      (**(code **)(*(u8 **)*(int **)(param_1 + 0xc4) + 4))(*(int **)(param_1 + 0xc4));
       *(undefined4 *)(param_1 + 0xc4) = 0;
     }
     uVar1 = 1;
