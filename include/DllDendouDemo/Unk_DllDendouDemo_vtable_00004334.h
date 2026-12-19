@@ -8,6 +8,7 @@
 void sub_003AA244(void* p);  // code.bin:003AA244
 #include "proto/sub_0010E080.h"
 #include "proto/sub_0010E060.h"
+#include "HeapNew.h"
 
 struct Unk_DllDendouDemo_Block {
     u8* m_base;
@@ -29,19 +30,27 @@ struct Unk_DllDendouDemo_Args {
 
 // The demo's work area (the object at +0x24); its sub-object at +0x2c is destroyed with it.
 struct Unk_DllDendouDemo_Work {
-    u8 unk_0[4];
+    // g6t964: built inline by the Proc ctor (DllDendouDemo:0000365C) on the Proc's heap
+    Unk_DllDendouDemo_Work(void *param) : m_28(0) {
+        m_0 = param;
+        m_18 = 0;
+    }
+    void* m_0;  // the Proc's param
     Unk_DllDendouDemo_Source* m_source;
     void* m_8;  // what sub_0010E080 returns
     void* m_c;  // what sub_0010E060 returns
     u8* m_10;
     u32 m_14;
-    u8 unk_18[0x14];
+    u32 m_18;
+    u8 unk_1c[0xc];
+    u32 m_28;
     Unk_main_vtable_005DD490 m_2c;
 };
 
 // Names are guesses: only the offsets are the game's.
 struct Unk_DllDendouDemo_vtable_00004334 : Unk_DllDendouDemo_vtable_00004370 {
-    void* m_heap20;
+    Unk_DllDendouDemo_vtable_00004334(void *param);  // DllDendouDemo:0000365C
+    void* m_heap20;  // the Proc's own heap (0x001120AC)
     Unk_DllDendouDemo_Work* m_work;
     virtual ~Unk_DllDendouDemo_vtable_00004334();
     virtual bool vf2(Unk_DllDendouDemo_Args* args);

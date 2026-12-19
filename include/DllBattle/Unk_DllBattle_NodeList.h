@@ -17,10 +17,12 @@ struct Unk_DllBattle_Node {
 };
 
 // A global holding the head of a node list at +0x60 (names guessed).
+struct Unk_DllBattle_ItemTable;
 struct Unk_DllBattle_NodeMgr {
     u8 m_pad00[0x54];
     u32 m_54;
-    u8 m_pad58[0x60 - 0x58];
+    u8 m_pad58[0x5c - 0x58];
+    Unk_DllBattle_ItemTable *m_items;   // +0x5c (g6t963): first argument of the 0x3C0 item-attribute import
     Unk_DllBattle_Node *m_head;
     s32 m_freeCount;
 };

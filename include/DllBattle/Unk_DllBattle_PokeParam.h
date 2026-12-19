@@ -17,6 +17,11 @@ struct Unk_DllBattle_PokeParam {
     u16 GetM12() const;
     u8 m_19;        // +0x19: passed to sub_DllBattle_0008226C (0x000C56CC), read in 0x0006257C
     u8 unk_1A[0x2]; // +0x1A: base of a u32 table at +0x1C read by 0x0006257C
+    u32 m_sick[0x26];   // +0x1c (g6t963): per-condition words, low 3 bits = active (0x00006F18 reads [0x13] and [k])
+    u8 unk_B4[0xa1];
+    u8 m_155;           // +0x155 (g6t963)
+    u8 unk_156[0x14];
+    u8 m_16a;           // +0x16a (g6t963): bit 1 tested by 0x00006F18
 };
 
 #endif

@@ -14,12 +14,11 @@ void sub_0035E380(void* p);  // code.bin:0035E380
 struct Unk_DllEggDemo_ProcParam;
 
 struct Unk_DllEggDemo_Work {
-    // g6t958: the Proc ctor (DllEggDemo:00001598) builds it so: m_1c before the heap member, then m_c/m_10/m_0;
-    // with this form the ctor is 7 words off (register order r5/r6 swapped), not landed
+    // g6t964: the Proc ctor (DllEggDemo:00001598, -O3 fpreg build) builds it so: m_1c before the heap member, then m_0/m_10/m_c
     Unk_DllEggDemo_Work(Unk_DllEggDemo_ProcParam *param) : m_1c(0) {
-        m_c = 0;
-        m_10 = 0;
         m_0 = param;
+        m_10 = 0;
+        m_c = 0;
     }
     Unk_DllEggDemo_ProcParam *m_0;
     u32 m_4;  // +0x4, classgrow: game access sites

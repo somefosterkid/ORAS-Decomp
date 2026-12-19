@@ -1,13 +1,12 @@
 #include "DllBattlePartySelect/Unk_DllBattlePartySelectVtable_00002394.h"
 #include "proto/f_DllBattlePartySelect_00000260.h"
 
-void f_DllBattlePartySelect_00000258(PartySelectHeapObject* heap);
 
 // 0xA40 and 0xA8C: the deleting and the complete destructor
 //! DllBattlePartySelect:0x00000A40 _ZN39Unk_DllBattlePartySelectVtable_00002394D0Ev
 //! DllBattlePartySelect:0x00000A8C _ZN39Unk_DllBattlePartySelectVtable_00002394D2Ev
 Unk_DllBattlePartySelectVtable_00002394::~Unk_DllBattlePartySelectVtable_00002394() {
-    f_DllBattlePartySelect_00000258(m_heap);
+    sub_003AA244(m_heap);
 }
 
 //! DllBattlePartySelect:0x00000940 _ZN39Unk_DllBattlePartySelectVtable_000023943vf5Ev
