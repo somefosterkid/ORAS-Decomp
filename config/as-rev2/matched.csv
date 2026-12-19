@@ -1251,6 +1251,7 @@ where,symbol,source,key
 0x001E7CF0,sub_001E7CF0,src/main/unsorted/sub_001E7CF0.cpp,b053a7dc6e948952
 0x001E7CF8,sub_001E7CF8,src/main/generated/tiny_000.cpp,e0ebed055ca0717b
 0x001E7CFC,_ZN24Unk_main_vtable_005D47943vf2Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,4f739d43f4f8893e
+0x001E7D34,_ZN24Unk_main_vtable_005D4794D0Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,fb4429a779292145
 0x001E7D6C,_ZN24Unk_main_vtable_005D4794D1Ev,src/main/unsorted/Unk_main_vtable_005D4794.cpp,a497c7cb1335c42a
 0x001E7E10,sub_main_001E7E10,src/main/autoport/main_001E7E10.cpp,e42d511a9272dfe8
 0x001E8060,sub_main_001E8060,src/main/landlint/main_001E8060.cpp,1e7df1adb0978c62
@@ -3233,6 +3234,7 @@ where,symbol,source,key
 0x00321C34,Unk_main_vtable_005DBDFC::SetName,src/main/Unk_main_vtable_005DBDFC.cpp,d22528bbdfb15399
 0x00321C88,sub_main_00321C88,src/main/landlint/main_00321C88.cpp,73f077aa3adca0dc
 0x00321CDC,Unk_main_vtable_005DBDFC::~Unk_main_vtable_005DBDFC@D0,src/main/Unk_main_vtable_005DBDFC.cpp,962c2af871b1c451
+0x00321D08,Unk_main_vtable_005DBDFC::~Unk_main_vtable_005DBDFC@D1,src/main/Unk_main_vtable_005DBDFC.cpp,45a03ae36d129d5f
 0x00321F0C,sub_main_00321F0C,src/main/landlint/main_00321F0C.cpp,93bad268714be1ea
 0x00322228,_ZN14Unk_DListOwner6RemoveEP13Unk_DListItem,src/main/DListOwner.cpp,cafba22417c28561
 0x00322248,sub_00322248,src/main/generated/tiny_002.cpp,8b1afecf82fcddb0
@@ -3559,6 +3561,7 @@ where,symbol,source,key
 0x00339D30,sub_00339D30,src/main/FwdCallees.cpp,c1f8f9a5174529f0
 0x00339D34,sub_00339D34,src/main/generated/tiny_002.cpp,f2bd1ef40dfb768f
 0x00339D40,Unk_main_vtable_005DCAFC::~Unk_main_vtable_005DCAFC@D0,src/main/unsorted/Unk_main_vtable_005DCAFC_D0.cpp,69112b51faa08ca2
+0x00339D70,Unk_main_vtable_005DCAFC::~Unk_main_vtable_005DCAFC@D1,src/main/unsorted/Unk_main_vtable_005DCAFC_D0.cpp,c1e366b7b4f813f5
 0x00339E08,sub_main_00339E08,src/main/autoport/main_00339C20.cpp,a4edab4b7af7e432
 0x00339E6C,sub_main_00339E6C,src/main/autoport/main_00339C84.cpp,a9a45fdf3cb43f1a
 0x00339EAC,sub_00339EAC,src/main/unsorted/Unk_Tiny65.cpp,f08d21a6d2b2c45d
@@ -3687,6 +3690,7 @@ where,symbol,source,key
 0x003430F4,sub_003430F4,src/main/generated/tiny_002.cpp,ada79a6dcb6a65d3
 0x003430F8,sub_003430F8,src/main/generated/tiny_002.cpp,5caeed2e93169232
 0x003432A8,sub_003432A8,src/main/unsorted/sub_003432A8.cpp,0d89a6979719860c
+0x00343544,_ZN24Unk_main_vtable_005DCF34D1Ev,src/main/upstream/main_00343544.cpp,98683fbd63652cbd
 0x003436B8,sub_003436B8,src/main/generated/tiny_002.cpp,27f612190651489a
 0x003436C8,sub_003436C8,src/main/generated/tiny_002.cpp,9bbc4df01aeb78ac
 0x003436CC,sub_003436CC,src/main/generated/tiny_002.cpp,3019fcc15c6951ad
@@ -4349,6 +4353,7 @@ where,symbol,source,key
 0x00382C10,Unk_main_vtable_005DDCA0D0Ev,src/main/unsorted/Unk_main_vtable_005DDCA0.cpp,fa0326dcb0bba74a
 0x00382C5C,Unk_main_vtable_005DDCA0D1Ev,src/main/unsorted/Unk_main_vtable_005DDCA0.cpp,cc6c545ad8b722fc
 0x00383F0C,_ZN24Unk_main_vtable_005DDCC83vf4Ev,src/main/Unk_main_vtable_005DDCC8.cpp,5cc94da0b9efd75b
+0x00384C9C,_ZN24Unk_main_vtable_005DDCE4D1Ev,src/main/upstream/main_00384C9C.cpp,aeb412d48d302424
 0x003856A0,sub_003856A0,src/main/generated/tiny_002.cpp,b5f2f8bdc9026ab0
 0x003856A4,sub_003856A4,src/main/generated/tiny_002.cpp,901f2343c9fb22a0
 0x003856A8,sub_main_003856A8,src/main/landlint/main_003856A8.cpp,ebb59beaebfda47f
@@ -4606,6 +4611,7 @@ where,symbol,source,key
 0x003A6C0C,sub_main_003A6C0C,src/main/landlint/main_003A6C0C.cpp,b8b8d1ff873231f8
 0x003A750C,_ZN24Unk_main_vtable_005DE3CCD1Ev,src/main/StrWinDtor.cpp,e15c78c77944bce4
 0x003A7654,Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400@D0,src/main/unsorted/Unk_main_vtable_005DE400.cpp,99fce2a51998e117
+0x003A76B0,Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400@D1,src/main/unsorted/Unk_main_vtable_005DE400.cpp,355e19b06059f458
 0x003A77A0,sub_003A77A0,src/main/generated/tiny_003.cpp,1c78a8da7b694ed7
 0x003A77A4,sub_main_003A77A4,src/main/autoport/main_003A7518.cpp,6b3b664130bef808
 0x003A7AFC,sub_main_003A7AFC,src/main/autoport/main_003A7870.cpp,b8c7118cbf12c75d
@@ -4748,6 +4754,7 @@ where,symbol,source,key
 0x003AED80,sub_003AED80,src/main/generated/tiny_004.cpp,402d0820afea92dc
 0x003AF930,Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798@D0,src/main/Unk_main_vtable_005DE798.cpp,df4f37d35584c0b8
 0x003AF994,sub_003AF994,src/main/generated/tiny_003.cpp,8e14a2bfdd53adf3
+0x003AF998,Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798@D1,src/main/Unk_main_vtable_005DE798.cpp,9592d07fcb4596d4
 0x003AF9F8,sub_003AF9F8,src/main/generated/tiny_003.cpp,ff32ce31e0275e38
 0x003AFC64,sub_main_003AFC64,src/main/landlint/main_003AFC64.cpp,6520b17c93ac5620
 0x003B03FC,sub_003B03FC,src/main/unsorted/sub_003B03FC.cpp,eae7bd21de6ba475
@@ -5251,6 +5258,7 @@ where,symbol,source,key
 0x003DC7F0,sub_003DC7F0,src/main/generated/tiny_003.cpp,1696492b78f9d4a8
 0x003DCADC,sub_main_003DCADC,src/main/landlint/main_003DCADC.cpp,f572a67f30bdcf82
 0x003DCBDC,_ZN24Unk_main_vtable_005DF0583vf4Ev,src/main/Unk_main_vtable_005DF058.cpp,368b9f8388ebd4e0
+0x003DCEB4,_ZN24Unk_main_vtable_005DF058D0Ev,src/main/generated/family_015.cpp,b6a6ddbcac205439
 0x003DCEEC,_ZN24Unk_main_vtable_005DF058D2Ev,src/main/generated/family_015.cpp,4c99b9afbf84a21b
 0x003DCF20,sub_003DCF20,src/main/generated/tiny_003.cpp,1f3c7ebc232f905f
 0x003DCF98,sub_003DCF98,src/main/unsorted/Chunk3CC7F4h.cpp,aaf64199a72b1978
@@ -6005,6 +6013,7 @@ where,symbol,source,key
 0x0041E834,sub_main_0041E834,src/main/landlint/main_0041E834.cpp,aab1a427a4003331
 0x0041E870,sub_main_0041E870,src/main/landlint/main_0041E870.cpp,e1687d2785e90529
 0x0041E988,Unk_main_vtable_005DFA1C::~Unk_main_vtable_005DFA1C@D0,src/main/unsorted/Unk_main_vtable_005DFA1C.cpp,7fcc48a6c01afbf4
+0x0041EA18,Unk_main_vtable_005DFA1C::~Unk_main_vtable_005DFA1C@D1,src/main/unsorted/Unk_main_vtable_005DFA1C.cpp,588756477e27ab65
 0x0041EAA4,sub_main_0041EAA4,src/main/autoport/main_0041EAA4.cpp,b4c7bbd417b6d541
 0x0041EADC,Unk_main_vtable_005DFA2C::vf2,src/main/unsorted/Unk_main_vtable_005DFA2C.cpp,f1db533427e13f4d
 0x0041EC48,sub_0041EC48,src/main/generated/tiny_003.cpp,bf7690ef4552405b
@@ -6020,6 +6029,7 @@ where,symbol,source,key
 0x0041F250,sub_main_0041F250,src/main/landlint/main_0041F250.cpp,7c29a879ce2243f4
 0x0041F34C,sub_main_0041F34C,src/main/landlint/main_0041F34C.cpp,1e41d0c554329bfd
 0x0041F4CC,Unk_main_vtable_005DFA2C::~Unk_main_vtable_005DFA2C@D0,src/main/unsorted/Unk_main_vtable_005DFA2C.cpp,de41d885fe3783b1
+0x0041F568,Unk_main_vtable_005DFA2C::~Unk_main_vtable_005DFA2C@D1,src/main/unsorted/Unk_main_vtable_005DFA2C.cpp,84a7cf2aa1efb006
 0x0041F6F8,sub_0041F6F8,src/main/generated/tiny_003.cpp,94897af876c7e71c
 0x0041FA24,Unk_ShortPairArray::Unk_ShortPairArray,src/main/unsorted/Unk_ShortPairArray.cpp,a3b269d633875044
 0x0041FAF4,sub_main_0041FAF4,src/main/landlint/main_0041FAF4.cpp,232dc26e2ebe1b51
@@ -7209,6 +7219,7 @@ where,symbol,source,key
 0x004690A4,sub_004690A4,src/main/generated/tiny_004.cpp,df5574de28d2e5ca
 0x004690A8,sub_main_004690A8,src/main/landlint/main_004690A8.cpp,3736a0f6f4b5a925
 0x004691E4,Unk_main_vtable_005E0E28::~Unk_main_vtable_005E0E28@D0,src/main/Unk_main_vtable_005E0E28.cpp,61c3bc343cc49868
+0x00469238,Unk_main_vtable_005E0E28::~Unk_main_vtable_005E0E28@D1,src/main/Unk_main_vtable_005E0E28.cpp,62a4488f71e03337
 0x00469288,sub_00469288,src/main/generated/tiny_004.cpp,ffdaf3be10a111a6
 0x00469688,sub_00469688,src/main/generated/twins_000.cpp,1c71f8bd31095a8c
 0x004696CC,sub_main_004696CC,src/main/autoport/main_004694C8.cpp,5d23f80aabb02dd5
@@ -7635,6 +7646,7 @@ where,symbol,source,key
 0x0049A4B8,sub_main_0049A4B8,src/main/landlint/fpregO2/main_0049A4B8.cpp,f0bb3c97d86ac906
 0x0049D2BC,sub_main_0049D2BC,src/main/twins/main_0049D2BC.cpp,8b531baea57a31dd
 0x0049E810,_ZN24Unk_main_vtable_005E1BACD0Ev,src/main/landlint/main_0049E810.cpp,5a3241004127cc27
+0x0049E84C,_ZN24Unk_main_vtable_005E1BACD1Ev,src/main/landlint/main_0049E810.cpp,9febac5207d57fda
 0x0049E95C,sub_main_0049E95C,src/main/m2c/main_0049E95C.cpp,9ea27a5578c7f38a
 0x0049EB18,sub_0049EB18,src/main/generated/family_007.cpp,04a06118de9aba6c
 0x0049EB28,sub_0049EB28,src/main/generated/tiny_004.cpp,1088c201f67dbb13
@@ -7659,6 +7671,7 @@ where,symbol,source,key
 0x004A5A08,sub_main_004A5A08,src/main/landlint/main_004A5A08.cpp,9fc4a54f24a879b9
 0x004A5ACC,sub_004A5ACC,src/main/generated/family_007.cpp,1226868f90e17390
 0x004A5ADC,sub_004A5ADC,src/main/generated/tiny_004.cpp,81756a3b5f3c3c2b
+0x004A5AE0,Unk_main_vtable_005E1BAC::~Unk_main_vtable_005E1BAC@D0,src/main/Unk_main_vtable_005E1BAC.cpp,9c07cf2920c3124e
 0x004A5B1C,Unk_main_vtable_005E1BAC::~Unk_main_vtable_005E1BAC@D1,src/main/Unk_main_vtable_005E1BAC.cpp,7d308005b302355e
 0x004A5B54,sub_main_004A5B54,src/main/landlint/main_004A5B54.cpp,c34e59b4b60ecc37
 0x004A5B74,Unk_main_vtable_005E1BAC::~Unk_main_vtable_005E1BAC@D0,src/main/Unk_main_vtable_005E1BAC.cpp,69f5bef46f91f49f
@@ -12811,6 +12824,7 @@ DllBattle:0x000D7544,f_DllBattle_000D7544,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x000D759C,f_DllBattle_000D759C,src/DllBattle/unsorted/f_DllBattle_000D759C.cpp,a7a044d9c553415f
 DllBattle:0x000D78E0,f_DllBattle_000D78E0,src/DllBattle/unsorted/f_DllBattle_000D78E0.cpp,3b47b5c84bc71405
 DllBattle:0x000D7938,f_DllBattle_000D7938,src/DllBattle/unsorted/f_DllBattle_000D7938.cpp,1655fcb0bb25f124
+DllBattle:0x000D7BB0,_ZN16Unk_Vec3StepperFD0Ev,src/DllBattle/unsorted/Unk_Vec3StepperF.cpp,881425041b7fae4b
 DllBattle:0x000D7C18,_ZN16Unk_Vec3StepperFD1Ev,src/DllBattle/unsorted/Unk_Vec3StepperF.cpp,7959de3b85aa900d
 DllBattle:0x000D7C7C,sub_DllBattle_000D7C7C,src/DllBattle/autoport/DllBattle_000D7568.cpp,1c052c13602729dd
 DllBattle:0x000D7CC0,sub_DllBattle_000D7CC0,src/DllBattle/landlint/O2/DllBattle_000D7CC0.cpp,b0a6a7381b24b7aa
@@ -19213,6 +19227,7 @@ DllPorocCase:0x0000DF70,f_DllPorocCase_0000DF70,src/DllPorocCase/generated/tiny_
 DllPorocCase:0x0000DF74,_ZN32Unk_DllPorocCase_vtable_00010C98D0Ev,src/DllPorocCase/landlint/DllPorocCase_0000DF74.cpp,f829963be7bdeead
 DllPorocCase:0x0000DFAC,Unk_DllPorocCase_vtable_00010C98D2Ev,src/DllPorocCase/unsorted/Unk_DllPorocCase_vtable_00010C98.cpp,784fa437f1dbec5b
 DllPorocCase:0x0000DFE0,Unk_DllPorocCase_vtable_00010CB8::~Unk_DllPorocCase_vtable_00010CB8@D0,src/DllPorocCase/unsorted/PorocCase_DFE0.cpp,48026f3c923cd37f
+DllPorocCase:0x0000E070,Unk_DllPorocCase_vtable_00010CB8::~Unk_DllPorocCase_vtable_00010CB8@D1,src/DllPorocCase/unsorted/PorocCase_DFE0.cpp,0f82f799e06a7698
 DllPorocCase:0x0000E0FC,f_DllPorocCase_0000E0FC,src/DllPorocCase/unsorted/f_DllPorocCase_0000E0FC.cpp,255b9cb34eddbda5
 DllPorocCase:0x0000E104,f_DllPorocCase_0000E104,src/DllPorocCase/unsorted/f_DllPorocCase_0000E104.cpp,07fa2d4b6f63cbad
 DllPorocCase:0x0000E1E4,sub_DllPorocCase_0000E1E4,src/DllPorocCase/autoport/DllPorocCase_0000E1E4.cpp,6e9dc4e92f5b2b6d
@@ -20997,6 +21012,7 @@ DllSparring:0x000170FC,f_DllSparring_000170FC,src/DllSparring/unsorted/f_DllSpar
 DllSparring:0x00017104,f_DllSparring_00017104,src/DllSparring/unsorted/f_DllSparring_00017104.cpp,dba82d7a82ceeadb
 DllSparring:0x0001710C,f_DllSparring_0001710C,src/DllSparring/unsorted/f_DllSparring_0001710C.cpp,d5a10020c47919a7
 DllSparring:0x00017124,Unk_DllSparring_vtable_000198A8::~Unk_DllSparring_vtable_000198A8@D0,src/DllSparring/twins/DllSparring_00017124.cpp,213c8fb88d7251d3
+DllSparring:0x00017160,Unk_DllSparring_vtable_000198A8::~Unk_DllSparring_vtable_000198A8@D1,src/DllSparring/upstream/DllSparring_00017160.cpp,d692c217ce80bdad
 DllSparring:0x00017194,f_DllSparring_00017194,src/DllSparring/unsorted/f_DllSparring_00017194.cpp,cb05d6740d8f18d9
 DllSparring:0x000171D8,f_DllSparring_000171D8,src/DllSparring/unsorted/f_DllSparring_000171D8.cpp,fd97258086d70707
 DllSparring:0x000171E0,sub_DllSparring_000171E0,src/DllSparring/landlint/DllSparring_000171E0.cpp,29eb6a7537a13bea
@@ -21985,6 +22001,7 @@ DllUSSecretBase:0x00001F0C,Unk_DllUSSecretBase_vtable_000123A4::~Unk_DllUSSecret
 DllUSSecretBase:0x00001F30,_ZN35Unk_DllUSSecretBase_vtable_000123A4D1Ev,src/DllUSSecretBase/generated/family_000.cpp,5364d300168ec597
 DllUSSecretBase:0x00002E40,f_DllUSSecretBase_00002E40,src/DllUSSecretBase/generated/tiny_000.cpp,4c63ed2d49174b12
 DllUSSecretBase:0x00002E54,f_DllUSSecretBase_00002E54,src/DllUSSecretBase/generated/twins_002.cpp,2a888b845197aad2
+DllUSSecretBase:0x00002E68,_ZN35Unk_DllUSSecretBase_vtable_000123C4D0Ev,src/DllUSSecretBase/landlint/fpreg/DllUSSecretBase_00002EE0.cpp,8eab1e28da09c33b
 DllUSSecretBase:0x00002EE0,_ZN35Unk_DllUSSecretBase_vtable_000123C4D1Ev,src/DllUSSecretBase/landlint/fpreg/DllUSSecretBase_00002EE0.cpp,6b7b46dfb54e1172
 DllUSSecretBase:0x00002F54,Unk_DllUSSecretBase_vtable_00012344D0Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,bc7b7d83af79e96b
 DllUSSecretBase:0x00002F7C,Unk_DllUSSecretBase_vtable_00012344D1Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,3d7749aed116a108
