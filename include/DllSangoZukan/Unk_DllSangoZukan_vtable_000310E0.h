@@ -7,8 +7,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoZukan_vtable_000310E0_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllSangoZukan_vtable_000310E0_Poly();  // slots 0,1: the owner's destructor deletes it (slot 1 called with the object only)
     virtual void vf2();
     virtual void vf3(u32 a1);
     virtual void vf4();

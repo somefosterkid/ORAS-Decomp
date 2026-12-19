@@ -10,8 +10,7 @@
 // Polymorphic helper object reached through members of Unk_DllTrainerCase_vtable_0000477C: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
 struct Unk_DllTrainerCase_vtable_0000477C_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllTrainerCase_vtable_0000477C_Poly();  // slots 0,1: the owner's destructor deletes it (slot 1 called with the object only)
     virtual void vf2();
     virtual void vf3();
 };
