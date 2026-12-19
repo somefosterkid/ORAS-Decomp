@@ -1,6 +1,6 @@
 //! DllBattle:0x00057478 sub_DllBattle_00057478
 #include "types.h"
-#include "DllBattle/Unk_sub_DllBattle_00057478_Arg0.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5BC8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -11,7 +11,7 @@ extern "C" s32 sub_DllBattle_000016B8(...);
 #include "glob/Unk_data_DllBattle_00104AC8.h"
 extern Unk_data_DllBattle_00104AC8 data_DllBattle_00104AC8;
 
-extern "C" void sub_DllBattle_00057478(Unk_sub_DllBattle_00057478_Arg0 *arg0, s32 arg1) {
+extern "C" void sub_DllBattle_00057478(Unk_DllBattle_vtable_000E5BC8 *arg0, s32 arg1) {
     s32 temp_r6;
 
     temp_r6 = data_DllBattle_00104AC8.m_4;

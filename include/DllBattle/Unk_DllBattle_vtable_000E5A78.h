@@ -33,7 +33,8 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u8 unk_4[0x8];
+    u8 m_4;  // +0x4, landlint_m2c owner fold
+    u8 unk_5[0x7];
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0xc];
     u32 m_1c;  // +0x1c, 3 fn
