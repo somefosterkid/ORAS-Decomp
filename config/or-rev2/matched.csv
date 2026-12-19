@@ -4943,6 +4943,8 @@ where,symbol,source,key
 0x003BACB8,sub_main_003BACB8,src/main/landlint/main_003BACB8.cpp,1c5e7077db975e1d
 0x003BADB0,sub_003BADB0,src/main/generated/tiny_003.cpp,0faa5be2f0cb35f1
 0x003BADB4,sub_003BADB4,src/main/generated/tiny_004.cpp,694051b78ae8c836
+0x003BB1B0,_ZN24Unk_main_vtable_005DEB68D0Ev,src/main/unsorted/Unk_main_vtable_005DEB68.cpp,f31bda26f776fd9f
+0x003BB1D4,_ZN24Unk_main_vtable_005DEB68D1Ev,src/main/unsorted/Unk_main_vtable_005DEB68.cpp,6506a9b8c57bd3f1
 0x003BB1F4,sub_003BB1F4,src/main/generated/tiny_003.cpp,e37f2c01ccc73c16
 0x003BB214,sub_003BB214,src/main/generated/tiny_003.cpp,173deb3cfa4050c5
 0x003BB228,sub_003BB228,src/main/generated/tiny_003.cpp,1cc8f96486974408
@@ -8701,7 +8703,7 @@ where,symbol,source,key
 0x004D3954,sub_004D3954,src/main/generated/tiny_005.cpp,b5a8934b67d29db5
 0x004D401C,sub_004D401C,src/main/generated/tiny_005.cpp,ffd84b00462670d5
 0x004D402C,_ZN24Unk_main_vtable_005DEB686GetTagEv,src/main/unsorted/Unk_main_vtable_005DEB68.cpp,1962f3ef138890cc
-0x004D4078,_ZN24Unk_main_vtable_005DEB685IsTagEPK20Unk_main_Tag005DE818,src/main/unsorted/Unk_main_vtable_005DEB68.cpp,38f03ebcc578cff0
+0x004D4078,_ZN24Unk_main_vtable_005DEB685IsTagEPK20Unk_main_Tag005DE818,src/main/unsorted/Unk_main_vtable_005DEB68.cpp,a0ca4d3075d86754
 0x004D40D4,sub_004D40D4,src/main/generated/tiny_005.cpp,8c87cf6cf1e5ce43
 0x004D40D8,sub_004D40D8,src/main/unsorted/sub_004D40D8.cpp,e68c3e73bacbe7d2
 0x004D40E0,sub_004D40E0,src/main/unsorted/sub_004D40E0.cpp,ea5b9b3b2af55d4a
@@ -14339,8 +14341,9 @@ DllField:0x0001C544,f_DllField_0001C544,src/DllField/field/Misc7d.cpp,c5fd0af948
 DllField:0x0001C80C,f_DllField_0001C80C,src/DllField/generated/tiny_000.cpp,b05039ff03021abf
 DllField:0x0001C914,f_DllField_0001C914,src/DllField/unsorted/f_DllField_0001C914.cpp,aa648cf687871cb2
 DllField:0x0001C9F0,f_DllField_0001C9F0,src/DllField/unsorted/f_DllField_0001C9F0.cpp,2e088a20dcc69fd8
+DllField:0x0001C9F8,_ZN28Unk_DllField_vtable_001072DCC1Ev,src/DllField/unsorted/Unk_DllField_vtable_001072DC.cpp,0d2abeb2320479f0
 DllField:0x0001CA24,Unk_DllField_vtable_001072DCD0Ev,src/DllField/unsorted/Unk_DllField_vtable_001072DC.cpp,923068bf5e966663
-DllField:0x0001CA5C,Unk_DllField_vtable_001072DCD2Ev,src/DllField/unsorted/Unk_DllField_vtable_001072DC.cpp,f4c299e1d5657d48
+DllField:0x0001CA5C,Unk_DllField_vtable_001072DCD2Ev,src/DllField/unsorted/Unk_DllField_vtable_001072DC.cpp,8948c40f102d6899
 DllField:0x0001CA90,f_DllField_0001CA90,src/DllField/generated/tiny_000.cpp,6a3b030b3bf80647
 DllField:0x0001CA94,f_DllField_0001CA94,src/DllField/generated/tiny_000.cpp,d6dae9cb85ee63ea
 DllField:0x0001CA98,f_DllField_0001CA98,src/DllField/generated/tiny_000.cpp,ce7ad0cbad41a173
@@ -18765,9 +18768,10 @@ DllNuts:0x00004F8C,f_DllNuts_00004F8C,src/DllNuts/unsorted/f_DllNuts_00004F8C.cp
 DllNuts:0x000053B4,f_DllNuts_000053B4,src/DllNuts/unsorted/f_DllNuts_000053B4.cpp,e76aa4f4da9265d9
 DllNuts:0x00005E74,f_DllNuts_00005E74,src/DllNuts/generated/tiny_000.cpp,83af7b13800c45b5
 DllNuts:0x00006830,f_DllNuts_00006830,src/DllNuts/unsorted/f_DllNuts_00006830.cpp,4af33a750f597001
-DllNuts:0x00007110,sub_DllNuts_00007110,src/DllNuts/autoport/DllNuts_00007110.cpp,fb125a4b16fb9564
+DllNuts:0x00007110,sub_DllNuts_00007110,src/DllNuts/autoport/DllNuts_00007110.cpp,bb15bd6d557565c4
+DllNuts:0x00007BEC,_ZN27Unk_DllNuts_vtable_0000E704C1Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E704.cpp,389aee374874a952
 DllNuts:0x00007C58,Unk_DllNuts_vtable_0000E704D0Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E704.cpp,aaa1aaa438819845
-DllNuts:0x00007C90,Unk_DllNuts_vtable_0000E704D2Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E704.cpp,537cb81f4a69ecfa
+DllNuts:0x00007C90,Unk_DllNuts_vtable_0000E704D2Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E704.cpp,76734cf1124ad3ce
 DllNuts:0x00008074,f_DllNuts_00008074,src/DllNuts/generated/tiny_000.cpp,f1bd7de2bb7267ba
 DllNuts:0x00008078,Unk_DllNuts_vtable_0000E740D0Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E740.cpp,1540314bbbcd8c54
 DllNuts:0x000080B0,Unk_DllNuts_vtable_0000E740D2Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E740.cpp,79b6b91083017065

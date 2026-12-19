@@ -25,7 +25,7 @@ DllDialogCommon	23	23	608	0	0	0	0
 DllEggDemo	19	19	1784	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3285	3284	119224	0	1	0	0
+DllField	3286	3285	119268	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	26	26	1264	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -52,7 +52,7 @@ DllKawaigariArrange	20	20	1984	0	0	0	0
 DllLangSelect	14	14	932	0	0	0	0
 DllLiveCup	129	129	4040	0	0	0	0
 DllNumberInput	15	15	1184	0	0	0	0
-DllNuts	29	29	2224	0	0	0	0
+DllNuts	30	30	2332	0	0	0	0
 DllPCMenu	22	22	1572	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	41	41	1868	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	43	43	1880	0	0	0	0
 DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	53	53	2464	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10248	10226	359288	0	22	0	0
+code.bin	10250	10228	359356	0	22	0	0
