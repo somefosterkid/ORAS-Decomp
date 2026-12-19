@@ -1444,6 +1444,7 @@ where,symbol,source,key
 0x001FBD1C,sub_001FBD1C,src/main/generated/tiny_000.cpp,5122158272eabbd7
 0x001FBD54,sub_main_001FBD54,src/main/landlint/main_001FBD54.cpp,806fe5eb24863d21
 0x001FBDAC,sub_001FBDAC,src/main/generated/tiny_000.cpp,3afa6b77807bb1ab
+0x001FC094,sub_main_001FC094,src/main/landlint/main_001FC094.cpp,137f21585593dfc1
 0x001FC140,Unk_main_vtable_005DE440::vf4,src/main/unsorted/Unk_main_005DE440.cpp,2243447bd0bc6438
 0x001FC394,sub_001FC394,src/main/unsorted/sub_001FC394.cpp,9e198d716d88637d
 0x001FC3A0,sub_main_001FC3A0,src/main/autoport/main_001FC1B4.cpp,5c0d747b43794a09
