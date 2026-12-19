@@ -20647,6 +20647,8 @@ DllStatus:0x000052C4,sub_DllStatus_000052C4,src/DllStatus/landlint/DllStatus_000
 DllStatus:0x00005344,sub_DllStatus_00005344,src/DllStatus/landlint/DllStatus_00005344.cpp,12a7fd1e2bf32be3
 DllStatus:0x00005358,f_DllStatus_00005358,src/DllStatus/generated/tiny_000.cpp,4cc9edd77806d59a
 DllStatus:0x0000537C,f_DllStatus_0000537C,src/DllStatus/generated/tiny_000.cpp,f5daab4685653c72
+DllStatus:0x0000539C,sub_DllStatus_0000539C,src/DllStatus/landlint/DllStatus_0000539C.cpp,7df7ceddeb4b4d78
+DllStatus:0x00005400,sub_DllStatus_00005400,src/DllStatus/landlint/DllStatus_00005400.cpp,9d11676b3375de64
 DllStatus:0x00005460,f_DllStatus_00005460,src/DllStatus/generated/tiny_000.cpp,4c9fc64d5fe0bc8d
 DllStatus:0x00005464,f_DllStatus_00005464,src/DllStatus/generated/tiny_000.cpp,4ef3942326356063
 DllStatus:0x00005D6C,sub_DllStatus_00005D6C,src/DllStatus/landlint/DllStatus_00005D6C.cpp,9ddcf7cb176c2d14
