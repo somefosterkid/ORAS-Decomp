@@ -587,6 +587,7 @@ where,symbol,source,key
 0x0014E004,sub_0014E004,src/main/generated/tiny_001.cpp,8b493e8517b4aec1
 0x0014E05C,sub_0014E05C,src/main/generated/tiny_000.cpp,92f170c44637a54a
 0x0014E084,sub_0014E084,src/main/generated/tiny_000.cpp,0d0568dae402b7e3
+0x0014E13C,sub_main_0014E13C,src/main/landlint/main_0014E13C.cpp,1ae2b1a7bf7834d5
 0x0014E198,sub_0014E198,src/main/generated/tiny_000.cpp,0e96ca7ce0f9ee13
 0x0014E25C,sub_0014E25C,src/main/generated/tiny_000.cpp,8cd9ef2e1b13322b
 0x0014E380,sub_0014E380,src/main/unsorted/sub_0014E380.cpp,c837c0b88aaf5b6d
@@ -10731,6 +10732,7 @@ DllBattle:0x000789E8,f_DllBattle_000789E8,src/DllBattle/unit_517D0.cpp,6a644c783
 DllBattle:0x00078E80,f_DllBattle_00078E80,src/DllBattle/generated/tiny_000.cpp,0051180d488a3973
 DllBattle:0x00079A5C,sub_DllBattle_00079A5C,src/DllBattle/autoport/DllBattle_000796BC.cpp,d4ba549366adfacd
 DllBattle:0x00079B48,PackWord4pack,src/DllBattle/unsorted/Battle78FBC.cpp,20c618733725008d
+DllBattle:0x0007A200,sub_DllBattle_0007A200,src/DllBattle/landlint/DllBattle_0007A200.cpp,f61bd83e949543b6
 DllBattle:0x0007A4E8,SmallList4push,src/DllBattle/unsorted/Battle78FBC.cpp,0fe69a67ee389c06
 DllBattle:0x0007A770,sub_DllBattle_0007A770,src/DllBattle/landlint/DllBattle_0007A770.cpp,ff07141b389b1847
 DllBattle:0x0007AB48,f_DllBattle_0007AB48,src/DllBattle/generated/tiny_000.cpp,db5b40be7f22c329
@@ -18694,6 +18696,7 @@ DllPokeList:0x0000CD20,f_DllPokeList_0000CD20,src/DllPokeList/generated/tiny_000
 DllPokeList:0x0000D468,f_DllPokeList_0000D468,src/DllPokeList/generated/family_000.cpp,616d9c92f126b7a4
 DllPokeList:0x0000D478,f_DllPokeList_0000D478,src/DllPokeList/generated/tiny_000.cpp,e1650ab5bc90466e
 DllPokeList:0x0000D47C,f_DllPokeList_0000D47C,src/DllPokeList/generated/tiny_000.cpp,88a8dd80c6edb918
+DllPokeList:0x0000D650,sub_DllPokeList_0000D650,src/DllPokeList/landlint/DllPokeList_0000D650.cpp,95ee3632f9bcd18b
 DllPokeList:0x0000E13C,sub_DllPokeList_0000E13C,src/DllPokeList/landlint/DllPokeList_0000E13C.cpp,0fc926179340ddd3
 DllPokeList:0x0000E1AC,sub_DllPokeList_0000E1AC,src/DllPokeList/landlint/DllPokeList_0000E1AC.cpp,a953d98184a18263
 DllPokeList:0x0000E9A4,f_DllPokeList_0000E9A4,src/DllPokeList/generated/tiny_000.cpp,5a3efe0b1992970e
