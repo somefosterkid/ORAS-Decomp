@@ -95,7 +95,7 @@ public:
     Unk_MoveModel_Link89C* ptr_89c;   // +0x89C: object pointer, its +0x08 passed to 0x004E436C / 0x004E43CC
     void* ptr_8a0;               // +0x8A0: used in 0x003EF460 (+0x7C)
     u8* ptr_8a4;                 // +0x8A4: cleared in 0x0012C578 / 0x004E3BBC
-    u8 pad_8a8[0x0C];            // +0x8A8..+0x8B3
+    Unk_Vec3f vec_8a8;           // +0x8A8: override position (x == the 0x005A573C sentinel: unset), 0x003F40AC
 };
 
 // type_info 0x005C4448, vtable 0x005DF560. size 0xAB0: fields from +0x8B4 are written by
