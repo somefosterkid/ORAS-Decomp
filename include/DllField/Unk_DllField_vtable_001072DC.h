@@ -21,8 +21,8 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_18[0x4];
-    void * m_1c;  // +0x1c, 3 fn
+    // g6t958: the GameProc base ends at +0x20 (its m_value18/m_value1C are +0x18/+0x1c); the members were declared
+    // 8 bytes too early (unk_18/m_1c sat on the base's fields): no source read them
     void * m_20;  // +0x20, 1 fn
     void * m_24;  // +0x24, 4 fn
     void *m_28;  // +0x28, classgrow: game access sites
