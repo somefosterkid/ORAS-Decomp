@@ -16,7 +16,7 @@ extern "C" void sub_DllHologramMail_0000DF30(Unk_DllHologramMail_vtable_0000F3D4
   
   uVar1 = param_2[1];
   uVar2 = param_2[2];
-  param_1->m_4 = (void *)*param_2;
+  param_1->m_4 = *(void **)param_2;
   param_1->m_8 = uVar1;
   param_1->m_c = uVar2;
   uVar1 = param_2[1];

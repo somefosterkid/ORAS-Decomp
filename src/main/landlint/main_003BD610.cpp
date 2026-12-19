@@ -15,7 +15,7 @@ extern "C" void sub_main_003BD610(Unk_main_struct_003BD4EC *param_1) {
   
   puVar1 = param_1_c->m_20;
   if (puVar1 != (undefined4 *)0x0) {
-    (**(code **)*puVar1)(puVar1);
+    (***(code ***)puVar1)(puVar1);
     sub_main_003B81B8(puVar1);
     param_1_c->m_20 = 0;
   }
