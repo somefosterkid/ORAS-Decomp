@@ -14,6 +14,7 @@ struct Unk_DllField_vtable_00107B48_Poly {
 // RTTI: ...::FieldNutsEffectModel
 class Unk_DllField_vtable_00107B48 {
 public:
+    Unk_DllField_vtable_00107B48();  // ctorgen g6t1011: DllField:000356C8 (stores the vptr, in no vtable slot)
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x4];

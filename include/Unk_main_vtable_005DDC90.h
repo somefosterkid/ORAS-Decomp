@@ -13,6 +13,7 @@ struct Unk_main_vtable_005DDC90_Poly {
 // RTTI: ...::SceneCalculateGroup
 class Unk_main_vtable_005DDC90 {
 public:
+    Unk_main_vtable_005DDC90();  // ctorgen g6t1011: code.bin:00382A4C (stores the vptr, in no vtable slot)
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x8];

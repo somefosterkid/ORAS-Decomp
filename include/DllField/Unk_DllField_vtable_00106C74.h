@@ -8,6 +8,7 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_DllField_vtable_00106C74 {
+    Unk_DllField_vtable_00106C74();  // ctorgen g6t1011: DllField:000099A0 (stores the vptr, in no vtable slot)
     virtual ~Unk_DllField_vtable_00106C74();   // slots 0 and 1
 
     u8 unk_4[0x4];

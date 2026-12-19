@@ -16,6 +16,7 @@ public:
 
 class Unk_main_vtable_005DCC40 {
 public:
+    Unk_main_vtable_005DCC40();  // ctorgen g6t1011: code.bin:0033E290 (stores the vptr, in no vtable slot)
     virtual ~Unk_main_vtable_005DCC40();
     virtual void vf2();
     virtual void vf3();
