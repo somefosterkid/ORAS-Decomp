@@ -5,7 +5,7 @@
 // the step-to-step differences and their running absolute sum (the input of the peak/valley search, see
 // Unk_DllKawaigari_Extrema_0002273C.h). Offsets are the game's; names are guesses.
 struct Unk_DllKawaigari_GreyImage {
-    const u8 *m_data;
+    u8 *m_data;             // (g6t997: written by the resampler 0x00021790)
     u8 unk_4[0x14 - 0x4];
     s32 m_width14;
     s32 m_height18;
