@@ -1,7 +1,8 @@
-// A 0x100-byte resource node the game builds in place of a missing one (g6t1014, from code.bin 0x002EB24C and its
-// two identical twins 0x002EBCD8 / 0x002F9940): zero-filled, then type word 0x40000222, signature 'CTFN' (as bytes),
-// revision 0x07010000, an optional name copied into its own allocation (self-relative offset), unit scale, zero
-// rotate/translate, an identity world matrix and flag bit 0. Field names are ours (no symbols).
+// Resource nodes the game builds in place of missing ones (g6t1014, from code.bin 0x002EB24C and its twins 0x002EBCD8 /
+// 0x002F9940): a zero-filled block (0x100, 0xd0 or 0xe8 bytes by type), then a type word (0x40000222 / 0x40000422 /
+// 0x40000122), signature 'CTFN' (as bytes), revision 0x07010000, an optional name copied into its own allocation
+// (self-relative offset), unit scale, zero rotate/translate, an identity world matrix and flag bit 0.
+// Field names are ours (no symbols).
 #ifndef NW_GFX_RESDUMMYNODE_G6T1014_H
 #define NW_GFX_RESDUMMYNODE_G6T1014_H
 #include "types.h"
@@ -9,8 +10,9 @@
 #include "nw_ut_MoveArray_g6t697.h"
 #include "nw_gfx_Model_g6t888.h"
 namespace nw { namespace gfx {
-struct ResDummyNodeData {
-    u32 m_TypeInfo;              // +0x00 0x40000222
+// the part every such node shares
+struct ResDummyNodeHead {
+    u32 m_TypeInfo;              // +0x00
     u32 m_Signature;             // +0x04
     u32 m_Revision;              // +0x08
     s32 m_Name;                  // +0x0c self-relative offset of the name
@@ -24,8 +26,14 @@ struct ResDummyNodeData {
     Vec3 m_Translate;            // +0x48
     u8 m_Pad54[0x84 - 0x54];
     Mtx34 m_WorldMatrix;         // +0x84
-    u8 m_PadB4[0x100 - 0xB4];
 };
+// the whole block of one node type (SIZE bytes, allocated with sizeof)
+template <u32 SIZE> struct ResDummyNodeData : public ResDummyNodeHead {
+    u8 m_Rest[SIZE - sizeof(ResDummyNodeHead)];
+};
+typedef ResDummyNodeData<0x100> ResDummyNode222Data;     // type 0x40000222 (code.bin 0x002EB24C)
+typedef ResDummyNodeData<0xd0> ResDummyNode422Data;      // type 0x40000422 (code.bin 0x002EBCD8)
+typedef ResDummyNodeData<0xe8> ResDummyNode122Data;      // type 0x40000122 (code.bin 0x002F9940)
 // a matrix built from its twelve elements (the game's function-local identity is one: guarded, stored as floats);
 // the object is copied out as a plain Mtx34 (ldm/stm)
 struct Mtx34Init : public Mtx34 {
