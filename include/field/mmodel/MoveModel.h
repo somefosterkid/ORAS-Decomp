@@ -16,6 +16,16 @@ typedef Vec3 Unk_Vec3f;
 typedef field::mmodel::DrawCodeBase Unk_RecordInterface;
 
 
+// the object behind MoveModelBase::ptr_89c (g6t978, from code.bin 0x004DDDF4 / 0x004E324C)
+struct Unk_MoveModel_Target89C {
+    u8 unk_0[0xE54];
+    s8 m_state_e54;              // +0xE54: -1 = idle (0x004DDDF4 picks the 0.8 step then)
+};
+struct Unk_MoveModel_Link89C {
+    u8 unk_0[0x14];
+    Unk_MoveModel_Target89C* m_target14;   // +0x14
+};
+
 namespace field { namespace mmodel {
 
 // the game's classes (type_info 0x005C443C, vtable 0x005DF550). fields +0x04..+0x8B3 are
@@ -84,7 +94,7 @@ public:
     u8 unk_893;                  // +0x893
     s32 unk_894;                 // +0x894
     s32 unk_898;                 // +0x898
-    void* ptr_89c;               // +0x89C: object pointer, its +0x08 passed to 0x004E436C / 0x004E43CC
+    Unk_MoveModel_Link89C* ptr_89c;   // +0x89C: object pointer, its +0x08 passed to 0x004E436C / 0x004E43CC
     void* ptr_8a0;               // +0x8A0: used in 0x003EF460 (+0x7C)
     u8* ptr_8a4;                 // +0x8A4: cleared in 0x0012C578 / 0x004E3BBC
     u8 pad_8a8[0x0C];            // +0x8A8..+0x8B3
