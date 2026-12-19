@@ -390,7 +390,7 @@ struct Unk_main_vtable_005DE60C {
 struct Unk_main_vtable_005DE108 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(s32 a1, s32 a2);
     virtual void vf3();
     Unk_main_vtable_005DE108();
     u32 m_4;

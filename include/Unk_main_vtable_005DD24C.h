@@ -40,9 +40,9 @@ public:
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
     virtual void vf22();  // slot 22
-    virtual void vf23();  // slot 23
-    virtual void vf24();  // slot 24
-    virtual void vf25();  // slot 25
+    virtual s32 vf23(s32 a1);  // slot 23
+    virtual s32 vf24(s32 a1);  // slot 24
+    virtual s32 vf25(s32 a1);  // slot 25
     u8 unk_4[0x4];
     void *m_8;  // +0x8, classgrow: game access sites
     void * m_c;  // +0xc, 1 fn

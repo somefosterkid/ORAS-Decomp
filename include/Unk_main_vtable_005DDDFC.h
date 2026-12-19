@@ -70,10 +70,10 @@ public:
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
+    virtual s32 vf28();
+    virtual s32 vf29();
+    virtual s32 vf30();
+    virtual s32 vf31();
     virtual void vf32();
     virtual void vf33();
     virtual void vf34();

@@ -16,7 +16,7 @@ struct Unk_DllField_vtable_00107898_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void vf7(s32 a1);
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -33,7 +33,7 @@ struct Unk_DllField_vtable_00107898_Poly {
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual s32 vf24(u32 a1);
 };
 
 class Unk_DllField_vtable_00107898 {
