@@ -192,6 +192,12 @@ struct ArrayBufferPair {
 class Material;
 class Model;
 
+// what the material resource copier (code.bin 0x00317850) hands back: the copy and the result (name guessed)
+struct ResMaterialCopy {
+    ResMaterial m_Material;
+    Result m_Result;
+};
+
 // the model's creation description: buffer sizing, and +0x14 the model whose materials a shared model reuses
 struct ModelShareInfo {
     bool m_IsFixedSize;          // +0x00
@@ -223,6 +229,17 @@ public:
     nw::ut::AllocMoveArray<bool> m_MeshNodeVisibilityFlags;   // +0x208
     ModelShareInfo *m_Share;                      // +0x218
     bool IsShared() const { return (m_ShareFlags & 1) != 0; }
+};
+
+// nw::gfx::Material, the members its resource buffering uses (g6t897, from code.bin 0x003176A4; names guessed)
+class Material {
+public:
+    u8 m_Pad00[8];
+    ResMaterialData *m_Res;                                       // +0x08
+    nw::ut::AllocMoveArray<ResMaterialData *> m_BufferedResources;    // +0x0c: per-buffer copies of m_Res
+    Model *m_Owner;                                               // +0x1c
+    u8 m_Pad20[4];
+    s32 m_BufferCount;                                            // +0x24
 };
 
 class ParticleSet;
