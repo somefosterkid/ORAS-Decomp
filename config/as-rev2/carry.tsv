@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	29	29	3168	0	0	0	0
 DllBag	65	65	5456	0	0	0	0
-DllBattle	2418	2416	134152	0	2	0	0
+DllBattle	2419	2417	134168	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	506	506	17664	0	0	0	0
 DllBattlePartySelect	25	25	1104	0	0	0	0
@@ -13,7 +13,7 @@ DllColosseum	23	23	2216	0	0	0	0
 DllCommWait	12	12	376	0	0	0	0
 DllCommendation	18	18	536	0	0	0	0
 DllConfig	14	14	788	0	0	0	0
-DllContest	172	172	8464	0	0	0	0
+DllContest	173	173	8556	0	0	0	0
 DllContestCommon	1	1	76	0	0	0	0
 DllContestOhirome	82	82	1572	0	0	0	0
 DllContestPhoto	28	28	956	0	0	0	0
@@ -47,7 +47,7 @@ DllGift	52	52	1236	0	0	0	0
 DllGts	303	303	10784	0	0	0	0
 DllHeading	33	33	2332	0	0	0	0
 DllHologramMail	173	173	6948	0	0	0	0
-DllKawaigari	226	226	125232	0	0	0	0
+DllKawaigari	227	227	125244	0	0	0	0
 DllKawaigariArrange	20	20	1984	0	0	0	0
 DllLangSelect	14	14	932	0	0	0	0
 DllLiveCup	129	129	4040	0	0	0	0
@@ -74,7 +74,7 @@ DllRandomTrade	37	37	1120	0	0	0	0
 DllReport	30	30	1380	0	0	0	0
 DllSangoIntro	47	47	2268	0	0	0	0
 DllSangoStaffroll	40	40	2048	0	0	0	0
-DllSangoZukan	261	261	16792	0	0	0	0
+DllSangoZukan	262	262	16884	0	0	0	0
 DllSecretBaseQR	56	56	1644	0	0	0	0
 DllSequence	693	693	18460	0	0	0	0
 DllShinkaDemo	19	19	1328	0	0	0	0
@@ -93,7 +93,7 @@ DllTestSuzuki	1	1	44	0	0	0	0
 DllTitle	163	163	5720	0	0	0	0
 DllTownmap	104	104	4744	0	0	0	0
 DllTradeDemo	14	14	712	0	0	0	0
-DllTradelist	47	47	1732	0	0	0	0
+DllTradelist	48	48	1876	0	0	0	0
 DllTrainerCase	53	53	2136	0	0	0	0
 DllTrainingAppManager	11	11	228	0	0	0	0
 DllTrialDownload	33	33	1272	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	42	42	1836	0	0	0	0
 DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	53	53	2464	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10154	10136	352996	0	18	0	0
+code.bin	10168	10150	353824	0	18	0	0
