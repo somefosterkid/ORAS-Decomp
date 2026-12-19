@@ -1,0 +1,30 @@
+#ifndef INCLUDE_DLLPOKELIST_UNK_DLLPOKELIST_LISTPARAM_H
+#define INCLUDE_DLLPOKELIST_UNK_DLLPOKELIST_LISTPARAM_H
+#include "types.h"
+// g6t1004: the 8-float parameter block the DllPokeList state steps (0x5724, 0x5CD0, 0xD7C0, ...) copy from a const
+// table (vldmia/vstmia of s0-s7) and hand to sub_DllPokeList_00008C88 by address. Field meanings unknown.
+struct Unk_DllPokeList_ListParam {
+    f32 m_00;
+    f32 m_04;
+    f32 m_08;
+    f32 m_0c;
+    f32 m_10;
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;
+};
+// the two-float pair the steps copy from a const table into the menu at +0x38
+struct Unk_DllPokeList_Pair {
+    f32 m_0;
+    f32 m_4;
+};
+// the menu object the state steps run on: +0x38 the pair, +0x40 the step counter
+struct Unk_DllPokeList_StepMenu {
+    u8 pad_00[0x38];
+    Unk_DllPokeList_Pair m_38;
+    s32 m_40;
+};
+extern const Unk_DllPokeList_ListParam data_DllPokeList_00012370;     // 0x5724
+extern const Unk_DllPokeList_ListParam data_DllPokeList_00012390;     // 0x5CD0
+extern const Unk_DllPokeList_Pair data_DllPokeList_00011238;
+#endif
