@@ -31,12 +31,12 @@ public:
     {
         m_174 = 0;
         m_178 = 0.0f;
-        m_150 = Vec3Zero();
-        m_15c = Vec3Zero();
+        { const Vec3 &z = Vec3Zero(); m_150.x = z.x; m_150.y = z.y; m_150.z = z.z; }
+        { const Vec3 &z = Vec3Zero(); m_15c.x = z.x; m_15c.y = z.y; m_15c.z = z.z; }
         m_168.x = 1.0f; m_168.y = 1.0f; m_168.z = 1.0f;
         m_180 = 0;
-        m_184 = Vec3Zero();
-        m_190 = Vec3Zero();
+        { const Vec3 &z = Vec3Zero(); m_184.x = z.x; m_184.y = z.y; m_184.z = z.z; }
+        { const Vec3 &z = Vec3Zero(); m_190.x = z.x; m_190.y = z.y; m_190.z = z.z; }
         m_19c.x = 1.0f; m_19c.y = 1.0f; m_19c.z = 1.0f;
     }
     virtual ~Unk_main_vtable_005DED60();  // slots 0,1
