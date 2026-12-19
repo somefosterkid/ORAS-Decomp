@@ -805,7 +805,8 @@ public:
     u32 m_2cc;  // +0x2cc: width from 1 function(s)
     u32 m_2d0;  // +0x2d0: width from 1 function(s)
     u32 field_2D4;  // +0x2d4, a guess: from 2 functions
-    u8 unk_2D8[0x328 - 0x2D8];
+    s32 m_2d8[10];  // +0x2d8: per group, the number of actors in m_300 (g6t999, sub_DllBattle_00091FE0)
+    Unk_DllBattle_Actor **m_300[10];  // +0x300: per group, its actors
     s32 m_328[10];  // +0x328: per group, the number of actors in m_350 (g6t999, sub_DllBattle_0008E0D8)
     Unk_DllBattle_Actor **m_350[10];  // +0x350: per group, its actors
     u8 unk_378[0x418 - 0x378];
