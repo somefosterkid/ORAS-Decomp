@@ -10,23 +10,31 @@
 namespace nw { namespace gfx {
 
 struct ResSizedPartData;
+// an optional block: its kind (one bit) picks the size of its runtime object
+struct ResSizedOptionData {
+    s32 m_Kind;
+    u8 m_Enabled;           // +0x04
+};
 struct ResSizedObjectData {
     u8 m_Pad00[0x28];
     ResDicRef m_Parts;      // +0x28: count, dictionary
     u8 m_Pad30[0xb4 - 0x30];
     u32 m_KindB4;           // +0xb4: 0..2 add a block of their own
     u32 m_KindB8;           // +0xb8
+    ResPtr<ResSizedOptionData> m_Option;    // +0xbc
+    u8 m_FlagC0;            // +0xc0
 };
 struct SizeDescription {
     u8 m_00;
     s8 m_WithParts;         // +0x01
-    u8 m_02;
-    u8 m_03;
 };
-// two words passed by value on the stack after the description (the game copies them with vldmia/vstmia {s0, s1})
-struct SizeWordCounts {
-    s32 m_HeaderWords;
-    s32 m_PartWords;        // +0x04
+// the arguments of the size functions: the description, a count and two word counts, 16 bytes passed by value
+// (r2, r3 and two stack words: the game copies the stack half with vldmia/vstmia {s0, s1})
+struct SizeArgs {
+    SizeDescription m_Desc;
+    s32 m_Count;            // +0x04
+    s32 m_HeaderWords;      // +0x08
+    s32 m_PartWords;        // +0x0c
 };
 
 } }
