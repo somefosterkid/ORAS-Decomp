@@ -48,6 +48,7 @@ public:
     u8 m_12ed;  // +0x12ed, 2 fn
     u8 unk_12EE[0xb03];
     u8 m_1df1;  // +0x1df1, 2 fn
+    u8 unk_1DD8[0x1a];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x1df2 bytes (highest member seen); allocation sites disagree or are absent

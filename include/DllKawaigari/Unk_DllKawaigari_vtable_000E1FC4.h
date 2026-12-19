@@ -13,8 +13,7 @@ class Unk_DllKawaigari_vtable_000E1FC4 : public Unk_DllKawaigari_vtable_000E1F94
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    u8 unk_F[0x1];
+    virtual void vf2();  // slot 2 (overrides the base)
     void * m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
 };

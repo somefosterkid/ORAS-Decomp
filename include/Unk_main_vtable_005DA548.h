@@ -10,7 +10,6 @@
 //   base ...::DDLDeclarations at +0x0 (Unk_main_vtable_005D6470)
 class Unk_main_vtable_005DA548 {
 public:
-    Unk_main_vtable_005DA548();  // ctor code.bin:00501540
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

@@ -28,7 +28,8 @@ public:
     u8 m_8;  // +0x8, 2 fn
     u8 unk_9[0x3];
     Unk_main_vtable_005DD82C_Poly *m_c;  // +0xc, 1 fn, slots called 0x8
-    u8 unk_10[0x8];
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u8 unk_14[0x4];
     Unk_main_vtable_005DD82C_Poly *m_18;  // +0x18, 1 fn, slots called 0x8
     u8 unk_1C[0x8];
     Unk_main_vtable_005DD82C_Poly *m_24;  // +0x24, 1 fn, slots called 0x8

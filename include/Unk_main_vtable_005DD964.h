@@ -31,5 +31,8 @@ public:
     f32 m_3c;  // +0x3c, 2 fn
 };
 
-// 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent
+// allocated with size 0x40 at 2 constructor call site(s) (32-bit layout)
+#if !defined(__LP64__) && !defined(_WIN64)  /* 32-bit layouts only; armcc 4.1 has no static_assert */
+typedef char Unk_main_vtable_005DD964_size_check[(sizeof(Unk_main_vtable_005DD964) == 0x40) ? 1 : -1];  /* object size from the allocation sites */
+#endif
 #endif

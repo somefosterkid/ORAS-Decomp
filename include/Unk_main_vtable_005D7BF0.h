@@ -19,5 +19,5 @@ public:
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
 };
 
-// 32-bit layout: at least 0x68 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -9,7 +9,7 @@
 // RTTI: (long name, see classgraph.json)
 class Unk_DllSangoZukan_vtable_000312C8 {
 public:
-    Unk_DllSangoZukan_vtable_000312C8(u32 a1, u32 a2);  // ctor DllSangoZukan:00028414
+    Unk_DllSangoZukan_vtable_000312C8();  // ctor DllSangoZukan:00028414
     virtual ~Unk_DllSangoZukan_vtable_000312C8();  // slots 0,1
     void * m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 3 fn
