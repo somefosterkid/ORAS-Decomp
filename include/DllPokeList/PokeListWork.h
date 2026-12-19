@@ -23,7 +23,8 @@ struct PokeListWorkMode {
 
 // the work area the PokeList cursor keeps at +0x24 (only the used offsets are known)
 struct PokeListWork {
-    u8 unk_0[0x8];
+    u8 unk_0[0x4];
+    u32 m_4;  // +0x4: handed to sub_DllPokeList_00009A10 with a page (0x54D0)
     PokeListWorkOwner *m_8;
     u8 unk_c[0x8];
     PokeListPaneSet m_14;
