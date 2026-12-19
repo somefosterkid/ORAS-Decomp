@@ -11,7 +11,7 @@ extern "C" u32 * sub_main_004ACB34(Unk_main_vtable_005DA894 *param_1)
 {
   u32 *puVar1;
   
-  puVar1 = sub_main_0018E458(param_1,(Unk_main_vtable_005D66D0 *)((int *)""));
+  puVar1 = sub_main_0018E458(param_1,(char *)"");
   return puVar1;
 }
 
