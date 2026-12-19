@@ -29,7 +29,9 @@ struct DllBagSelectCtx {
     u8 pad[8];
     s32 m_10;
     s32 m_14;
-    u8 pad2a[0x1e];
+    u8 pad2a[0x14];
+    u8 m_2c;
+    u8 pad2a2[9];
     u16 m_36;
     u16 m_38;
     u8 pad2b[0xa];
@@ -43,10 +45,12 @@ struct DllBagSelectCtx {
 
 struct DllBagFlagObj {
     u8 m_0;
-    u8 pad[0x2f];
+    u8 pad[0x2b];
+    s32 m_2c;
     s32 m_30;
     s32 m_34;
     s32 m_38;
+    s32 m_3c;
 };
 
 struct DllBagFlagBlock {
