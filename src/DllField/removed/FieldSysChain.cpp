@@ -1,0 +1,15 @@
+// functions armlink inlined at every call and then removed (no address in the game): match.py removed_inline()
+// checks each inlined call site against the body compiled here
+#include "DllField/FieldSysChain.h"
+
+//!removed _ZNK10FieldMgr486Get100Ev
+FieldMgr100* FieldMgr48::Get100() const
+{
+    return m_100;
+}
+
+//!removed _ZNK11FieldMgr1006GetAA0Ev
+FieldMgrAA0* FieldMgr100::GetAA0() const
+{
+    return m_aa0;
+}
