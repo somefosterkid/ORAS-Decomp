@@ -90,6 +90,45 @@ struct Result {
     void SetFailure() { m_Bits.m_IsFailure = 1; }
 };
 
+// a heap object owning one allocator-first array (0x14 bytes: the allocator, then the array)
+template <typename T> class ArrayBuffer {
+public:
+    static void *operator new(size_t, void *memory) throw() { return memory; }
+    explicit ArrayBuffer(os::IAllocator *allocator) : m_Allocator(allocator), m_Array(allocator) {}
+    ArrayBuffer(os::IAllocator *allocator, T *elements, s32 count)
+        : m_Allocator(allocator), m_Array(elements, count, allocator) {}
+    // fixed: capacity count, allocated now; otherwise an empty growable array
+    static ArrayBuffer *Create(s32 count, bool fixed, os::IAllocator *allocator) {
+        if (!fixed) {
+            void *memory = allocator->Alloc(sizeof(ArrayBuffer), 4);
+            return memory != 0 ? new (memory) ArrayBuffer(allocator) : 0;
+        }
+        if (count == 0) {
+            void *memory = allocator->Alloc(sizeof(ArrayBuffer), 4);
+            return memory != 0 ? new (memory) ArrayBuffer(allocator, 0, 0) : 0;
+        }
+        void *memory = allocator->Alloc(sizeof(ArrayBuffer), 4);
+        if (memory == 0) {
+            return 0;
+        }
+        T *elements = static_cast<T *>(allocator->Alloc(sizeof(T) * count, 4));
+        if (elements == 0) {
+            allocator->Free(memory);
+            return 0;
+        }
+        return new (memory) ArrayBuffer(allocator, elements, count);
+    }
+    os::IAllocator *m_Allocator;
+    nw::ut::AllocMoveArray<T> m_Array;
+};
+
+// the two word-array buffers built by code.bin 0x00318F00 (at +0x10 and +0x14 of their owner)
+struct ArrayBufferPair {
+    u8 m_Pad00[0x10];
+    ArrayBuffer<u32> *m_First;     // +0x10
+    ArrayBuffer<u32> *m_Second;    // +0x14
+};
+
 class Material;
 class Model;
 

@@ -32,6 +32,12 @@ public:
         m_SizeWord = (m_SizeWord & 0xC0000000) | count;
         m_Size.m_Kind = ARRAY_WRAPPER;
     }
+    // g6t888: wrap a buffer the caller allocated (code.bin 0x00318F00): allocator, elements, end, capacity, kind cleared
+    AllocMoveArray(T *elements, s32 count, os::IAllocator *allocator)
+        : m_Allocator(allocator), m_Elements(elements), m_End(elements) {
+        m_SizeWord = (m_SizeWord & 0xC0000000) | count;
+        m_Size.m_Kind = ARRAY_WRAPPER;
+    }
     // copying moves the storage out of the source
     AllocMoveArray(const AllocMoveArray &other)
         : m_Allocator(other.m_Allocator), m_Elements(other.m_Elements), m_End(other.m_End),
