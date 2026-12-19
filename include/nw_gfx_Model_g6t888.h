@@ -12,6 +12,12 @@ template <typename T> inline T *ResOffset(const s32 *field) {
     return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : 0;
 }
 
+// the same value with the null taken by const reference (g6t921): armcc then keeps the null in a register of its own,
+// which gives the game's moveq rX, rZero selects and its ldr rN, [rM, #K]! field loads (code.bin 0x0030F290)
+template <typename T> inline T *ResOffsetOr(const s32 *field, T *const &none) {
+    return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : none;
+}
+
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
     if (target != 0) {
@@ -25,6 +31,7 @@ template <typename T> inline void SetResOffset(s32 *field, const T *target) {
 template <typename T> struct ResPtr {
     s32 m_Offset;
     T *Get() { return ResOffset<T>(&m_Offset); }
+    T *Ptr() { return ResOffsetOr<T>(&m_Offset, 0); }
     void Set(const T *target) { SetResOffset(&m_Offset, target); }
 };
 
@@ -66,6 +73,7 @@ struct ResDicEntry {
     u16 m_Right;
     s32 m_NameOffset;
     s32 m_ValueOffset;
+    template <typename T> T *ValuePtr() { return ResOffsetOr<T>(&m_ValueOffset, 0); }
 };
 struct ResDicData {
     u32 m_Signature;
@@ -74,6 +82,7 @@ struct ResDicData {
     ResDicEntry m_Root;
     ResDicEntry m_Entries[1];
     template <typename T> T *Value(s32 i) { return ResOffset<T>(&m_Entries[i].m_ValueOffset); }
+    template <typename T> T *ValuePtr(s32 i) { return m_Entries[i].ValuePtr<T>(); }
 };
 
 struct ResModelData {
