@@ -3,15 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DE7C4_H
 
 #include "types.h"
+#include "iface/Unk_iface_nn_fnd_IAllocator.h"
 
 
 // module code.bin; vtable of 4 slots
 // RTTI: ...::MyAllocator
 //   base nn::fnd::IAllocator at +0x0
-class Unk_main_vtable_005DE7C4 {
+class Unk_main_vtable_005DE7C4 : public Unk_iface_nn_fnd_IAllocator {
 public:
     virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual void vf1(u32 a1);  // slot 1 (parameters: lower bound of the slot family)
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
 };

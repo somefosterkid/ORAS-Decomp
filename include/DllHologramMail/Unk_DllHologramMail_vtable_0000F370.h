@@ -2,11 +2,12 @@
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F370_H
 
 #include "types.h"
+#include "iface/Unk_iface_app_hologrammail_NetworkParentViewListener.h"
 
 // Unk_DllHologramMail_vtable_0000F370 (module DllHologramMail, as-rev2 vtable): generated from the code of its 10 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
-class Unk_DllHologramMail_vtable_0000F370 {
+class Unk_DllHologramMail_vtable_0000F370 : public Unk_iface_app_hologrammail_NetworkParentViewListener {
 public:
     Unk_DllHologramMail_vtable_0000F370();  // constructor, DllHologramMail:000089EC
     virtual void vf0(u32 a1);  // slot 0, DllHologramMail:0000BB38; parameters: lower bound from its code

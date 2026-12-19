@@ -4,12 +4,13 @@
 
 #include "types.h"
 #include "DllRandomTrade/Unk_DllRandomTrade_vtable_000055F0.h"
+#include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 
 // module DllSequence; vtable of 12 slots
 // RTTI: ...::CommandPlayBGM
 //   base ...::ICommand at +0x0
-class Unk_DllSequence_vtable_00017A68 {
+class Unk_DllSequence_vtable_00017A68 : public Unk_iface_xy_system_sequence_ICommand {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -19,10 +20,10 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
+    virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound of the slot family)
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
+    virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x18];
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn

@@ -13,8 +13,8 @@ public:
     virtual void vf1() = 0;  // slot 1
     virtual void vf2(u32 a1) = 0;  // slot 2
     virtual void vf3(u32 a1) = 0;  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf4(u32 a1);  // slot 4
+    virtual void vf5(u32 a1);  // slot 5
 };
 
 #endif

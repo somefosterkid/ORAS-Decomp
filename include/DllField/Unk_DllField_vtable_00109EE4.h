@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00109EE4_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_mmodel_FieldMoveModelEffectUnderFootBase.h"
 
 
 // module DllField; vtable of 17 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllField_vtable_00109EE4 {
+class Unk_DllField_vtable_00109EE4 : public Unk_iface_field_mmodel_FieldMoveModelEffectUnderFootBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -24,7 +25,7 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
-    virtual void vf14();  // slot 14
+    virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound of the slot family)
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
 };

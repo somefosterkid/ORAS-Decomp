@@ -14,7 +14,7 @@
 // secondary vptr at +0x4 (vtable DllHologramMail:0000F1B8, 8 slots)
 class Unk_DllHologramMail_vtable_0000F184 : public Unk_iface_app_hologrammail_NetworkParentViewListener, public Unk_iface_xy_system_event_SystemEventListener {
 public:
-    virtual void vf0();  // slot 0
+    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound of the slot family)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

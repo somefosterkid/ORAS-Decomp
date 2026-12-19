@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D4E10_H
 
 #include "types.h"
+#include "iface/Unk_iface_nn_nex_DOFilter.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D4E10_Poly {
@@ -15,7 +16,7 @@ struct Unk_main_vtable_005D4E10_Poly {
 // module code.bin; vtable of 6 slots
 // RTTI: nn::nex::OrDOFilter
 //   base nn::nex::DOFilter at +0x0
-class Unk_main_vtable_005D4E10 {
+class Unk_main_vtable_005D4E10 : public Unk_iface_nn_nex_DOFilter {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
