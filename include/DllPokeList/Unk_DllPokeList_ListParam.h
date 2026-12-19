@@ -43,5 +43,8 @@ struct Unk_DllPokeList_StepMenu {
 };
 extern const Unk_DllPokeList_ListParam data_DllPokeList_00012370;     // 0x5724
 extern const Unk_DllPokeList_ListParam data_DllPokeList_00012390;     // 0x5CD0
+extern const Unk_DllPokeList_ListParam data_DllPokeList_00012170;     // 0x5014
+extern const Unk_DllPokeList_ListParam data_DllPokeList_00012190;     // 0x5194
+extern const Unk_DllPokeList_ListParam data_DllPokeList_00012250;     // 0x47BC
 extern const Unk_DllPokeList_Pair data_DllPokeList_00011238;
 #endif
