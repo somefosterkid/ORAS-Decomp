@@ -49,7 +49,8 @@ struct Unk_DllField_EffectSys48Holder {
     void *m_sys48;
 };
 struct Unk_DllField_EffectPark {
-    u8 unk_0[0x88];
+    void *m_00;         // g6t1004: the handle DllField 0x00052798 / 0x000536EC pass to import 0x1030
+    u8 unk_4[0x84];
     Unk_DllField_EffectSlot *m_slot88;
 };
 struct Unk_DllField_EffectWork {
@@ -57,6 +58,13 @@ struct Unk_DllField_EffectWork {
     Unk_DllField_EffectSys48Holder *m_cC;
     u8 unk_10[0x1c - 0x10];
     Unk_DllField_EffectPark *m_park1C;
+};
+// g6t1004: the record DllField 0x00052798 shows as a number (value, digit count or 0, attribute byte)
+struct Unk_DllField_NumArg_00052798 {
+    u32 m_00;
+    s32 m_value;
+    s32 m_digits;
+    u32 m_attr;
 };
 extern "C" void *sub_DllField_00000200(s32 kind);
 extern "C" void *sub_DllField_000029D8(s32 kind);
