@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_vtable_005DF910.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPokeListVtable_00012B08_Poly {
@@ -62,9 +63,8 @@ public:
     u8 m_115;  // +0x115, 1 fn
     u8 unk_116[0x2];
     void * m_118;  // +0x118, 2 fn
-    u32 m_11c;  // +0x11c, 2 fn
-    u32 m_120;  // +0x120, 2 fn
-    u32 m_124;  // +0x124, 1 fn
+    bool (Unk_DllPokeListVtable_00012B08::*m_11c)(Unk_main_vtable_005DF910 *);  // +0x11c: the running step (vf3 0xD49C calls it until it returns true)
+    u32 m_124;  // +0x124: the step counter of the running step
     u8 unk_128[0x80];
     void * m_1a8;  // +0x1a8, 1 fn
     u8 unk_1AC[0x80];
@@ -88,5 +88,16 @@ public:
     u32 m_594;  // +0x594, 1 fn
 };
 
+// the step type of m_11c: a member function returning true when the step is done
+typedef bool (Unk_DllPokeListVtable_00012B08::*Unk_DllPokeListVtable_00012B08_Step)(Unk_main_vtable_005DF910 *);
+// the null step vf3 stores when a step finishes
+extern const Unk_DllPokeListVtable_00012B08_Step data_DllPokeList_00011178;
+// the step constants the steps chain to (0xD7C0, 0xD8D0, 0xDA70, 0xDFE4)
+extern const Unk_DllPokeListVtable_00012B08_Step data_DllPokeList_00011170;
+extern const Unk_DllPokeListVtable_00012B08_Step data_DllPokeList_00011180;
+extern const Unk_DllPokeListVtable_00012B08_Step data_DllPokeList_00011190;
+extern const Unk_DllPokeListVtable_00012B08_Step data_DllPokeList_00011198;
+extern const Unk_DllPokeListVtable_00012B08_Step data_DllPokeList_000111A0;
+extern const Unk_DllPokeListVtable_00012B08_Step data_DllPokeList_000111A8;
 // 32-bit layout: at least 0x598 bytes (highest member seen); allocation sites disagree or are absent
 #endif
