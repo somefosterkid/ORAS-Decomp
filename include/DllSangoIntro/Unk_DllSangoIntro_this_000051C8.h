@@ -13,7 +13,7 @@ public:
     u8 unk_8[0x14];
     void *m_1C;  // 2 fn
     void *m_20;  // 8 fn
-    u32 m_24;  // 4 fn
+    f32 m_24;  // 4 fn  // fieldinfer: was u32, 4 fn (asm)
     void *m_28;  // 3 fn
     void *m_2C;  // 4 fn
     u8 unk_30[0x18];
@@ -24,7 +24,7 @@ public:
     void *m_58;  // 3 fn
     u8 unk_5C[0x4];
     u32 m_60;  // 2 fn
-    u32 m_64;  // 4 fn
+    f32 m_64;  // 4 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_68;  // 4 fn
     u32 m_6C;  // 9 fn
     u32 m_70;  // 2 fn

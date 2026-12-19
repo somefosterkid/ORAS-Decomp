@@ -13,9 +13,9 @@ public:
     Unk_DllField_vtable_001072CC(u32 a1);  // ctor DllField:0009F0B8
     virtual ~Unk_DllField_vtable_001072CC();  // slots 0,1
     u32 m_4;  // +0x4, 3 fn
-    u32 m_8;  // +0x8, 3 fn
-    u32 m_c;  // +0xc, 3 fn
-    u32 m_10;  // +0x10, 3 fn
+    f32 m_8;  // +0x8, 3 fn  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_c;  // +0xc, 3 fn  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_10;  // +0x10, 3 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_14;  // +0x14, 1 fn
     f32 m_18;  // +0x18, 1 fn
     void *m_1c;  // +0x1c, classgrow: game access sites

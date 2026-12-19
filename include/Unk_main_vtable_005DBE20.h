@@ -61,7 +61,15 @@ public:
 
     u8 unk_04[0x18];
     Unk_main_005DBE20_List m_list;
-    u8 unk_30[0x9d];  // typeinfer: highest offset the code touches
+    f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    f32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    f32 m_38;  // fieldinfer: +0x38, 1 fn (asm)
+    f32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
+    f32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
+    f32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    f32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
+    f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
+    u8 unk_50[0x7d];
 };
 
 void sub_00126174(Unk_main_005DBE20_List* list);   // code.bin:00126174, bx lr

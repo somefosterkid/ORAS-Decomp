@@ -8,7 +8,7 @@
 //   00037AD8 00037F40 00038068
 class Unk_DllField_this_00037AD8 {
 public:
-    u32 m_0;  // 3 fn
+    f32 m_0;  // 3 fn  // fieldinfer: was u32, 2 fn (asm)
     f32 m_4;  // 1 fn
     f32 m_8;  // 1 fn
     u32 m_C;  // 3 fn

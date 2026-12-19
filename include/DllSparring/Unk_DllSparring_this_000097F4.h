@@ -86,10 +86,10 @@ public:
     u8 unk_260[0x1c];
     f32 m_27C;  // 1 fn
     f32 m_280;  // 1 fn
-    u32 m_284;  // 1 fn
+    f32 m_284;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_288;  // 1 fn
     f32 m_28C;  // 1 fn
-    u32 m_290;  // 1 fn
+    f32 m_290;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x294 bytes (highest member seen); allocation size unknown

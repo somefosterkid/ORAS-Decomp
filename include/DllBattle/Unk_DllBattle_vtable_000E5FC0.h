@@ -125,7 +125,7 @@ public:
     u32 m_100;  // +0x100, 1 fn
     u8 m_104;  // typeinfer: +0x104, 1 fn
     u8 unk_105[0x3];
-    u32 m_108;  // typeinfer: +0x108, 1 fn
+    f32 m_108;  // typeinfer: +0x108, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_10C[0xc];
     f32 m_118;  // typeinfer: +0x118, 1 fn
     f32 m_11c;  // typeinfer: +0x11c, 1 fn

@@ -15,7 +15,9 @@ public:
     u32 m_4;  // +0x4, 3 fn
     Unk_main_vtable_005DDA20 *m_8;  // +0x8, 3 fn, slots called 0x4
     u32 m_c;  // +0xc, 1 fn
-    u8 unk_10[0x2e90];
+    u8 unk_10[0x2c];
+    f32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
+    u8 unk_40[0x2e60];
     void * m_2ea0;  // +0x2ea0, 1 fn
 };
 

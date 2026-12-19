@@ -18,7 +18,10 @@ public:
     u8 unk_5[0x3];
     u32 m_8;
     Vec3 m_c;
-    u8 unk_18[0x18];
+    f32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    f32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
+    f32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u8 unk_24[0xc];
     u16 m_30;
     u16 m_32;
     Unk_SBPart *m_34;

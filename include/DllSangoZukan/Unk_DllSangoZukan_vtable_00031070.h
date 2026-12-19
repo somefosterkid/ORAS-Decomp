@@ -93,7 +93,7 @@ public:
     u32 m_194;  // +0x194, 1 fn
     u32 m_198;  // +0x198, 1 fn
     f32 m_19c;  // +0x19c, 1 fn
-    u32 m_1a0;  // +0x1a0, 1 fn
+    f32 m_1a0;  // +0x1a0, 1 fn  // fieldinfer: was u32, 6 fn (asm)
     u8 m_1a4;  // +0x1a4, 1 fn
 };
 

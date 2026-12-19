@@ -9,7 +9,7 @@
 class Unk_DllBattle_this_00037E20 {
 public:
     u8 unk_0[0x4];
-    u32 m_4;  // 1 fn
+    f32 m_4;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8;  // 1 fn
     u32 m_C;  // 1 fn
     u8 unk_10[0x4];

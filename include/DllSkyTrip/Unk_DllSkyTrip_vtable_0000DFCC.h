@@ -27,11 +27,11 @@ public:
     u8 unk_44[0xc];
     u8 m_50;  // +0x50, 2 fn
     u8 unk_51[0x1b];
-    u32 m_6c;  // +0x6c, 1 fn
+    f32 m_6c;  // +0x6c, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void *m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
-    u32 m_78;  // +0x78, 1 fn
-    u32 m_7c;  // +0x7c, 1 fn
+    f32 m_78;  // +0x78, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_7c;  // +0x7c, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     f32 m_80;  // +0x80, 1 fn
     f32 m_84;  // +0x84, 1 fn
     u32 m_88;  // +0x88, 1 fn

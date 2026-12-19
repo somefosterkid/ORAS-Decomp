@@ -63,7 +63,8 @@ public:
     f32 m_3c;  // +0x3c, 1 fn
     f32 m_40;  // +0x40, 1 fn
     f32 m_44;  // +0x44, 1 fn
-    u8 unk_48[0x8];
+    f32 m_48;  // fieldinfer: +0x48, 2 fn (asm)
+    f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
     f32 m_50;  // +0x50, 1 fn
     f32 m_54;  // +0x54, 1 fn
     f32 m_58;  // +0x58, 1 fn

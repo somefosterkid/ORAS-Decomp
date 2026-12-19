@@ -24,7 +24,9 @@ public:
     Unk_DllField_vtable_0010AFE8_Poly *m_3c;  // +0x3c, 1 fn, slots called 0x8
     u8 unk_40[0x10];
     u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0xb];
+    u8 unk_51[0x3];
+    f32 m_54;  // fieldinfer: +0x54, 4 fn (asm)
+    f32 m_58;  // fieldinfer: +0x58, 2 fn (asm)
     u8 m_5c;  // +0x5c, 1 fn
     u8 unk_5D[0x3];
     u16 m_60;  // +0x60, classgrow: game access sites

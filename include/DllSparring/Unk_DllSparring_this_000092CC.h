@@ -11,9 +11,9 @@ public:
     void *m_0;  // 2 fn
     u32 m_4;  // 2 fn
     u8 unk_8[0x8];
-    u32 m_10;  // 4 fn
-    u32 m_14;  // 4 fn
-    u32 m_18;  // 4 fn
+    f32 m_10;  // 4 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_14;  // 4 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_18;  // 4 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_1C[0x18];
     u32 m_34;  // 3 fn
     u32 m_38;  // 3 fn

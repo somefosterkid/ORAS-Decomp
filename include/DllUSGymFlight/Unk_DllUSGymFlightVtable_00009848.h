@@ -38,7 +38,7 @@ public:
     u16 m_c6;  // +0xc6, 1 fn
     u32 m_c8;  // +0xc8, 2 fn
     u32 m_cc;  // +0xcc, 2 fn
-    u32 m_d0;  // +0xd0, 1 fn
+    f32 m_d0;  // +0xd0, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_d4;  // +0xd4, 1 fn
     u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn

@@ -81,12 +81,12 @@ public:
     u8 m_37;  // +0x37, 3 fn
     void * m_38;  // +0x38, 5 fn
     Unk_DllSangoZukan_vtable_00030DAC_Poly *m_3c;  // +0x3c, 4 fn, slots called 0x4
-    u32 m_40;  // +0x40, 2 fn
+    f32 m_40;  // +0x40, 2 fn  // fieldinfer: was u32, 5 fn (asm)
     u8 m_44;  // +0x44, 2 fn
     u8 m_45;  // +0x45, 2 fn
     u8 unk_46[0x2];
     u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 3 fn
+    f32 m_4c;  // +0x4c, 3 fn  // fieldinfer: was u32, 4 fn (asm)
     f32 m_50;  // +0x50, 2 fn
     f32 m_54;  // +0x54, 2 fn
     u8 unk_58[0x5d4];

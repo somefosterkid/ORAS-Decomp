@@ -21,7 +21,8 @@ public:
     virtual void vf3();  // slot 3 (overrides the base)
     u8 m_38;  // +0x38, 1 fn
     u8 m_39;  // +0x39, 1 fn
-    u8 unk_3A[0x6];
+    u8 unk_3A[0x2];
+    f32 m_3c;  // fieldinfer: +0x3c, 4 fn (asm)
     Unk_DllField_vtable_0010ABB0_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
     void * m_44;  // +0x44, 2 fn
     Unk_DllField_vtable_0010ABB0_Poly *m_48;  // +0x48, 3 fn, slots called 0x8

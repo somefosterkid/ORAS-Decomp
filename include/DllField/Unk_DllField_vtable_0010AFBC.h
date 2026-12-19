@@ -25,11 +25,12 @@ public:
     Unk_DllField_vtable_0010AFBC_Poly *m_40;  // +0x40, 1 fn, slots called 0x8
     u8 unk_44[0xc];
     u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0x7];
+    u8 unk_51[0x3];
+    f32 m_54;  // fieldinfer: +0x54, 3 fn (asm)
     void * m_58;  // +0x58, 1 fn
     f32 m_5c;  // +0x5c, classgrow: game access sites
-    u32 m_60;  // +0x60, 1 fn
-    u32 m_64;  // +0x64, 1 fn
+    f32 m_60;  // +0x60, 1 fn  // fieldinfer: was u32, 6 fn (asm)
+    f32 m_64;  // +0x64, 1 fn  // fieldinfer: was u32, 6 fn (asm)
     f32 m_68;  // +0x68, classgrow: game access sites
     u8 unk_6C[0x14];
     u32 m_80;  // +0x80, classgrow: game access sites

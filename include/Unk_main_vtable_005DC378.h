@@ -46,10 +46,10 @@ public:
     u32 m_c8;  // +0xc8, 1 fn
     u32 m_cc;  // +0xcc, 1 fn
     u32 m_d0;  // +0xd0, 1 fn
-    u32 m_d4;  // +0xd4, 1 fn
+    f32 m_d4;  // +0xd4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_D8[0x10];
-    u32 m_e8;  // +0xe8, 1 fn
-    u32 m_ec;  // +0xec, 1 fn
+    f32 m_e8;  // +0xe8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_ec;  // +0xec, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_f0;  // +0xf0, 1 fn
     u32 m_f4;  // +0xf4, 1 fn
     f32 m_f8;  // +0xf8, 1 fn

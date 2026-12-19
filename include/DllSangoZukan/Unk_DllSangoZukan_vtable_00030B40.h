@@ -100,7 +100,7 @@ public:
     u8 unk_05[3];
     Unk_DllSangoZukan_Heap* m_heap;            // +0x08 (virtual slot 13 called by init)
     void* m_c;
-    u32 m_10;
+    f32 m_10;  // fieldinfer: was u32, 2 fn (asm)
     void* m_14;
     Unk_DllSangoZukan_Context* m_ctx;          // +0x18
     void* m_1c;
@@ -140,13 +140,14 @@ public:
     u32 m_244;  // +0x244: width from 1 function(s)
     u32 m_248;  // +0x248: width from 1 function(s)
     u32 m_24c;  // +0x24c: width from 1 function(s)
-    u32 m_250;  // +0x250: width from 1 function(s)
+    f32 m_250;  // +0x250: width from 1 function(s)  // fieldinfer: was u32, 4 fn (asm)
     f32 m_254;  // +0x254: width from 1 function(s)
     f32 m_258;  // +0x258: width from 1 function(s)
     u32 m_25c;  // +0x25c: width from 1 function(s)
     u32 m_260;  // +0x260: width from 1 function(s)
     f32 m_264;  // +0x264: width from 1 function(s)
-    u8 unk_268[0x1c];
+    u8 unk_268[0x18];
+    f32 m_280;  // fieldinfer: +0x280, 2 fn (asm)
     Unk_ZukanObj284* m_284;
     s16 m_entries288[1];                       // +0x288: s16 table
     u8 unk_28A[0xDF4 - 0x28A];
