@@ -36,7 +36,8 @@ struct DllBagSelectCtx {
     u16 m_38;
     u8 pad2b[0xa];
     u8 m_44;
-    u8 pad2c[7];
+    u8 pad2c[3];
+    u32 m_48;
     u16 m_4c;
     u16 m_4e;
     u8 pad4[0xec];
