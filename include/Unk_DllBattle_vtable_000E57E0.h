@@ -660,7 +660,7 @@ public:
     u8 field_4;  // +0x4, a guess: from 1 function
     u8 field_5;  // +0x5, a guess: from 2 functions
     u8 m_6;  // +0x6: width from 1 function(s)
-    u8 m_7;  // fieldinfer: +0x7, 3 fn (asm)
+    u8 unk_7[0x1];
     u32 field_8;  // +0x8, a guess: from 2 functions
     Unk_DllBattle_Ctx *field_C;  // +0xc, a guess: a pointer, from 58 functions
     void *field_10;  // +0x10, a guess: a pointer, from 6 functions
@@ -951,8 +951,7 @@ public:
     u32 m_87c;  // +0x87c: width from 1 function(s)
     s8 field_880;  // +0x880, a guess: from 1 function
     s8 field_881;  // +0x881, a guess: from 1 function
-    u8 m_882;  // fieldinfer: +0x882, 2 fn (asm)
-    u8 unk_883[0x1];
+    u8 unk_882[0x2];
     u8 m_884;  // +0x884: width from 1 function(s)
     u8 unk_885[0x3];
     u32 field_888;  // +0x888, a guess: from 1 function
@@ -978,7 +977,7 @@ public:
     u32 m_a10;  // fieldinfer: +0xa10, 1 fn (asm)
     u8 unk_A14[0x290];
     void *field_CA4;  // +0xca4, a guess: a pointer, from 4 functions
-    u32 m_ca8;  // fieldinfer: +0xca8, 2 fn (asm)
+    u8 unk_CA8[0x4];  // typeinfer: highest offset the code touches
 };
 
 #endif

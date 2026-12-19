@@ -23,7 +23,7 @@ public:
     u16 m_16;  // fieldinfer: +0x16, 1 fn (asm)
     u8 unk_18[0x1];
     u8 m_19;  // typeinfer: +0x19, 1 fn
-    u16 m_1a;  // fieldinfer: +0x1a, 1 fn (asm)
+    u8 unk_1A[0x2];
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
@@ -77,9 +77,7 @@ public:
     u8 m_169;  // typeinfer: +0x169, 2 fn
     u8 m_16a;  // typeinfer: +0x16a, 1 fn
     u8 m_16b;  // typeinfer: +0x16b, 2 fn
-    u8 unk_16C[0x24];
-    u32 m_190;  // fieldinfer: +0x190, 1 fn (asm)
-    u8 unk_194[0x74];
+    u8 unk_16C[0x9c];
     u16 m_208;  // typeinfer: +0x208, 2 fn
     u16 m_20a;  // typeinfer: +0x20a, 2 fn
     u8 m_20c;  // typeinfer: +0x20c, 2 fn

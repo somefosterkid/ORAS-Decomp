@@ -19,8 +19,6 @@ struct Unk_DllField_0010ACCC_Link {
     Unk_DllField_0010ACCC_Sub* m_14;   // +0x14
 };
 
-class Unk_DllField_flow_0006ECF8_A0;
-
 struct Unk_DllField_vtable_0010ACCC {
     virtual ~Unk_DllField_vtable_0010ACCC();   // slots 0 and 1
     virtual void vf2();
@@ -37,20 +35,18 @@ struct Unk_DllField_vtable_0010ACCC {
     void* m_20;   // +0x20 [ldr]
     u32 m_24;   // +0x24 [ldr]
     void* m_28;   // +0x28 [ldr]
-    u32 m_2c;  // fieldinfer: +0x2c, 5 fn (asm)
-    u8 unk_30[0x8];
+    u8 unk_2c[0xc];
     u32 m_38;   // +0x38 [str]
     void *m_3c;  // fieldinfer: +0x3c, 5 fn (asm)
     u8 unk_40[0x10];
     u32 m_50;   // +0x50 [str]
-    u8 m_54;  // fieldinfer: +0x54, 3 fn (asm)
+    u8 unk_54[0x1];
     u8 m_55;   // +0x55 [ldrb,strb]
     u8 m_56;   // +0x56 [ldrb,strb]
     u8 m_57;   // +0x57 [ldrb,strb]
     u8 unk_58[0x4];
     void* m_5c;   // +0x5c [ldr]
-    u8 unk_60[0x8];
-    Unk_DllField_flow_0006ECF8_A0 *m_68;  // fieldinfer: +0x68, 5 fn (asm)
+    u8 unk_60[0xc];
     void* m_6c;   // +0x6c [ldr]
     f32 m_70;  // fieldinfer: +0x70, 1 fn (asm)
     u8 unk_74[0x3bc];

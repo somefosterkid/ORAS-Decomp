@@ -44,8 +44,7 @@ public:
     virtual void vf20(u32 a1);  // slot 20 (parameters: lower bound from code)
     virtual s32 vf21();  // slot 21
     Vec3 m_4;  // fieldinfer: +0x4, 3 fn (asm, moved as one)
-    u32 m_10;  // fieldinfer: +0x10, 3 fn (asm)
-    u8 unk_14[0xc];
+    u8 unk_10[0x10];
     Unk_main_vtable_005DDF5C_Poly *m_20;  // +0x20, 4 fn, slots called 0x8
     void * m_24;  // +0x24, 1 fn
     f32 m_28;  // +0x28, 2 fn  // fieldinfer: was u32, 2 fn (asm)

@@ -51,11 +51,7 @@ public:
     u8 unk_8[0x4];
     Unk_main_vtable_005DB498 *m_c;
     Unk_main_PtrVec005DB498 m_10;
-    u32 m_20;  // fieldinfer: +0x20, 2 fn (asm)
-    u8 unk_24[0x4];
-    u32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
-    u8 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
-    u8 unk_2D[0x3];
+    u8 unk_20[0x10];
     s8 m_30;
     u8 unk_31[0x3];
     void *m_34;  // fieldinfer: +0x34, 2 fn (asm)

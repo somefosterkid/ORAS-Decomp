@@ -134,7 +134,7 @@ public:
     u32 m_20c;
     u32 m_210;
     u32 m_214;
-    void *m_218;  // fieldinfer: was u32, 5 fn (asm)
+    u32 m_218;
     Unk_DllSangoZukan_Cursor* m_cursor;        // +0x21C
     u32 m_220;
     u32 m_224;  // +0x224: width from 1 function(s)
@@ -157,13 +157,7 @@ public:
     u32 m_25c;  // +0x25c: width from 1 function(s)
     u32 m_260;  // +0x260: width from 1 function(s)
     f32 m_264;  // +0x264: width from 1 function(s)
-    u16 m_268;  // fieldinfer: +0x268, 2 fn (asm)
-    u16 m_26a;  // fieldinfer: +0x26a, 2 fn (asm)
-    u16 m_26c;  // fieldinfer: +0x26c, 1 fn (asm)
-    u16 m_26e;  // fieldinfer: +0x26e, 1 fn (asm)
-    u16 m_270;  // fieldinfer: +0x270, 1 fn (asm)
-    u16 m_272;  // fieldinfer: +0x272, 1 fn (asm)
-    u16 m_274;  // fieldinfer: +0x274, 1 fn (asm)
+    u8 unk_268[0xe];
     u16 m_ring276[5];                          // +0x276: five-sample ring, newest index in m_260
     u8 unk_280[4];
     Unk_ZukanObj284* m_284;

@@ -23,8 +23,7 @@ struct Unk_DllField_vtable_0010AC74 {
     void* m_20;   // +0x20 [ldr]
     void* m_24;   // +0x24 [ldr]
     void* m_28;   // +0x28 [ldr]
-    u32 m_2c;  // fieldinfer: +0x2c, 3 fn (asm)
-    u8 unk_30[0x8];
+    u8 unk_2c[0xc];
     u32 m_38;   // +0x38 [str]
     u8 unk_3c[0x4];
     void* m_40;   // +0x40 [ldr]

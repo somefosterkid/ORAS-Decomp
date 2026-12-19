@@ -72,12 +72,10 @@ public:
     void * m_74;  // +0x74, 1 fn
     Unk_DllTrainerCase_Rec78 *m_78;  // +0x78, 2 fn
     Unk_DllTrainerCase_Rec7C *m_7c;  // +0x7c, 2 fn
-    u8 unk_80[0x4];
-    u32 m_84;  // fieldinfer: +0x84, 1 fn (asm)
+    u8 unk_80[0x8];
     Unk_DllTrainerCase_vtable_00004698_Poly *m_88;  // +0x88, 2 fn, slots called 0x2c,0x30
     u32 m_8c;  // +0x8c, 1 fn
-    u32 m_90;  // fieldinfer: +0x90, 2 fn (asm)
-    u8 unk_94[0x4];
+    u8 unk_90[0x8];
     u32 m_98;  // +0x98, 1 fn
     u8 m_9c;  // +0x9c, 1 fn
     u8 m_9d;  // +0x9d, 1 fn

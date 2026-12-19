@@ -10,7 +10,7 @@ struct Unk_main_vtable_005DC398 {
     int m_c;  // +0xc, landlint_m2c owner fold
     Unk_main_vtable_005DC398 *m_10;  // fieldinfer: +0x10, 4 fn (asm)
     u32 m_14;  // +0x14, classgrow: game access sites
-    Unk_main_vtable_005DC398 *m_18;  // +0x18, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
+    u32 m_18;  // +0x18, classgrow: game access sites
     u32 m_1c;  // +0x1c, landlint_m2c owner fold
     u32 m_20;  // +0x20, landlint_m2c owner fold
     void *m_24;  // +0x24, landlint_m2c owner fold  // fieldinfer: was u32, 2 fn (asm)
@@ -41,12 +41,11 @@ struct Unk_main_vtable_005DC398 {
     u32 m_8c;  // fieldinfer: +0x8c, 2 fn (asm)
     u32 m_90;  // fieldinfer: +0x90, 2 fn (asm)
     u8 m_94;  // +0x94, classgrow: game access sites
-    u8 m_95;  // fieldinfer: +0x95, 2 fn (asm)
-    u8 m_96;  // fieldinfer: +0x96, 1 fn (asm)
+    u8 unk_95[0x2];
     u8 m_97;  // +0x97, classgrow: game access sites
     u8 m_98;  // +0x98, classgrow: game access sites
     u8 m_99;  // +0x99, classgrow: game access sites
-    u8 m_9a;  // fieldinfer: +0x9a, 1 fn (asm)
+    u8 unk_9A[0x1];
     u8 m_state9B;
 };
 
