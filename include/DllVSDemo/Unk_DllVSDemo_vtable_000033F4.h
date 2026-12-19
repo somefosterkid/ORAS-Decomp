@@ -29,7 +29,7 @@ public:
     // names are guesses. vtable 0x33F4 has 16 slots, slots 0-6 are empty stubs.
     struct Data;           // +0x28: table: +1 byte mode, +4 count, +8 u32 ids[count], +0x18/+0x2D per-entry data
     struct Host;           // +0x14: owner (+8 heap handle, +0x10 a handle)
-    s32 m_unk04;           // +4: handle (looked up through 0x230 helper)
+    void *m_unk04;           // +4: handle (looked up through 0x230 helper)
     u8 m_pad08[0x10 - 0x08];
     u32 m_unk10;
     Host* m_host;          // +0x14
