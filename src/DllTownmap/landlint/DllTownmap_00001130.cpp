@@ -17,18 +17,18 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined4 sub_DllTownmap_00001130(int param_1)
 {
   int iVar1;
-  int iVar2;
-  int iVar3;
+  u8 *iVar2;
+  u8 *iVar3;
   
-  iVar3 = *(int *)(param_1 + 0x18);
-  iVar2 = *(int *)(iVar3 + 0xb4);
+  iVar3 = *(u8 **)(param_1 + 0x18);
+  iVar2 = *(u8 **)(iVar3 + 0xb4);
   iVar1 = param_1;
   if ((iVar2 != 0) &&
      ((iVar1 = sub_DllTownmap_00000298(*(undefined4 *)(iVar2 + 0x4b38)), iVar1 == 0 ||
       (iVar1 = sub_DllTownmap_000002A0(*(undefined4 *)(iVar2 + 0x4d1c)), iVar1 == 0)))) {
     return 2;
   }
-  iVar2 = *(int *)(iVar3 + 0xc0);
+  iVar2 = *(u8 **)(iVar3 + 0xc0);
   if (iVar2 != 0) {
     iVar1 = *(int *)(iVar2 + 0xa4);
   }
