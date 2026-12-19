@@ -35,7 +35,7 @@ public:
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
-    u8 unk_178[0x34];
+    u8 unk_1A8[0x4];  // g6t1001: the base is 0x1A8 bytes
     Unk_DllField_vtable_00107C30_Poly *m_1ac;  // +0x1ac, 1 fn, slots called 0x4
     u8 m_1b0;  // +0x1b0, 1 fn
     u8 unk_1B1[0x7];
