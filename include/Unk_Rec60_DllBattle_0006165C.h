@@ -11,7 +11,7 @@ struct Unk_Rec60_DllBattle_0006165C {
     f32 m_4;
     f32 m_8;
     f32 m_C;
-    f32 m_10;
+    s32 m_10;
     f32 m_14;
     f32 m_18;
     f32 m_1C;
