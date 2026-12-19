@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllPokeList/Unk_DllPokeListVtable_00012A00.h"
+#include "DllPokeList/PokeListWork.h"
 
 
 // module DllPokeList; vtable of 9 slots
@@ -22,7 +23,7 @@ public:
     u8 unk_10[0xc];
     void * m_1c;  // +0x1c, 5 fn
     u8 unk_20[0x4];
-    void * m_24;  // +0x24, 3 fn
+    PokeListWork * m_24;  // +0x24, 3 fn
     u8 m_28;  // +0x28, 1 fn
     u8 m_29;  // +0x29, 1 fn
     u8 unk_2A[0x9];
@@ -32,7 +33,7 @@ public:
     u8 m_36;  // +0x36, 3 fn
     u8 unk_37[0x1];
     u32 m_38;  // +0x38, 2 fn
-    u32 m_3c;  // +0x3c, 3 fn
+    f32 m_3c;  // +0x3c, 3 fn
     f32 m_40;  // +0x40, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_44;  // +0x44, 2 fn
 };
