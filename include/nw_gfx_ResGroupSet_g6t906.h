@@ -1,0 +1,57 @@
+// nw::gfx resource groups of a graphics file (g6t906 typed rebuild of code.bin 0x00310338: aligned 126 -> 35).
+// A file's data holds six self-relative pointers to groups; a group holds a self-relative pointer (+8) to an object whose
+// first word carries a type bit (0x40000000) the setup checks. The game re-reads each accessor (no CSE across the
+// handle temporaries), which the ResGroup handle reproduces. Names are ours.
+#ifndef NW_GFX_RESGROUPSET_G6T906_H
+#define NW_GFX_RESGROUPSET_G6T906_H
+#include "types.h"
+#include "nw_gfx_Model_g6t888.h"
+
+namespace nw { namespace gfx {
+
+struct ResTypedData { u32 m_TypeInfo; };
+struct ResTypedHandle { ResTypedData *m_Data; };
+struct ResGroupData {
+    u32 m_Signature;
+    u32 m_Size;
+    ResPtr<ResTypedData> m_Object;    // +0x08
+};
+struct ResGroupSetData {
+    ResPtr<ResGroupData> m_Group00;
+    ResPtr<ResGroupData> m_Group04;
+    ResPtr<ResGroupData> m_Group08;
+    ResPtr<ResGroupData> m_Group0C;
+    ResPtr<ResGroupData> m_Group10;
+    ResPtr<ResGroupData> m_Group14;
+};
+
+struct ResGroup {
+    explicit ResGroup(ResGroupData *data) : m_Data(data) {}
+    bool IsValid() const { return m_Data != 0; }
+    ResTypedHandle Object() const { ResTypedHandle h; h.m_Data = m_Data->m_Object.Get(); return h; }
+    ResGroupData *m_Data;
+};
+struct SetupContext;
+struct ResGroupSet { ResGroupSetData *m_Data; };
+
+// an object resource set up from its type bits (code.bin 0x003120D8): a typed object at +0x118 and a group at +0x11c
+struct ResSetupObjectData {
+    u32 m_TypeInfo;
+    u8 m_Pad004[0x114];
+    ResPtr<ResTypedData> m_Object;      // +0x118
+    ResPtr<ResGroupData> m_Group;       // +0x11c
+};
+struct ResSetupObject { ResSetupObjectData *m_Data; };
+
+// the object when it carries the type bit, else null
+inline ResTypedData *TypedOrNull(ResTypedData *data) {
+    if (data != 0 && (data->m_TypeInfo & 0x40000000) == 0) {
+        data = 0;
+    }
+    return data;
+}
+
+
+} }
+
+#endif
