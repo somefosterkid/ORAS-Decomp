@@ -48,7 +48,7 @@ public:
     u8 unk_101C[0xac];
     u32 m_10c8;  // +0x10c8, 2 fn
     void * m_10cc;  // +0x10cc, 6 fn
-    u32 m_10d0;  // +0x10d0, 1 fn
+    u8 *m_10d0;  // +0x10d0, 2 fn: byte table indexed by the caller (0x0046B5F4, 0x004F0EB4)
     u8 unk_10D4[0x8];
     void * m_10dc;  // +0x10dc, 2 fn
     u32 m_10e0;  // +0x10e0, 2 fn
