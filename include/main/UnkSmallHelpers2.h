@@ -74,12 +74,12 @@ struct Unk_Ptr14 {
     u8 m_18;
 };
 
-struct Unk_Entry8 {
+struct Unk_Entry8_UnkSmallHelpers2 {
     u16 m_0;
     u8 unk_2[2];
     f32 m_4;
 };
-struct Unk_EntryTable {
-    Unk_Entry8 m_e[6];
+struct Unk_EntryTable_UnkSmallHelpers2 {
+    Unk_Entry8_UnkSmallHelpers2 m_e[6];
 };
 #endif
