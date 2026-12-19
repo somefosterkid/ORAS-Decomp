@@ -1,9 +1,8 @@
 //@flags: fpreg
 #include "DllBackGround/BackGround.h"
+#include "gdata/DllBackGround.h"
 
 u32 f_DllBackGround_000001F0(void *a, void **b);
-extern const s32 data_DllBackGround_000075EC[];
-extern const s32 data_DllBackGround_000075F8[];
 
 //! DllBackGround:0x000024A8 _ZN10BackGround10f_000024A8Ejj
 s32 BackGround::f_000024A8(u32 a, u32 b) {

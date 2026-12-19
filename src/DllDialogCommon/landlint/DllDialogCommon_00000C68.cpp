@@ -89,7 +89,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_DllDialogCommon_00001248;
 
 
 #include "DllDialogCommon/Unk_DllDialogCommon_vtable_00001248.h"

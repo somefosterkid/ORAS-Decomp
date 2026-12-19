@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllContestOhirome/DllContestOhirome_DllQuery_00002B64.h"
+#include "gdata/DllContestOhirome.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllContestOhirome_00002C14;
 extern s32 data_DllContestOhirome_00002C18;
 extern s32 data_DllContestOhirome_0000354C;
 extern s32 sub_DllContestOhirome_0000354C;
-extern void *data_DllContestOhirome_00005680;
 extern "C" s32 sub_DllContestOhirome_00002B64(void **out, u32 sel)
 {
     switch (sel) {

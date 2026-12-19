@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllBattle_000643A4_Arg0_4 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

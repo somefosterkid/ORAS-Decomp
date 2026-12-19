@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllTrainerCase/DllTrainerCase_DllQuery_00003CD4.h"
+#include "gdata/DllTrainerCase.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllTrainerCase_00003FC0;
 extern s32 data_DllTrainerCase_00003FC4;
 extern s32 data_DllTrainerCase_000047E4;
 extern s32 sub_DllTrainerCase_000047E4;
-extern void *data_DllTrainerCase_000069AC;
 extern "C" s32 sub_DllTrainerCase_00003CD4(void **out, u32 sel)
 {
     switch (sel) {

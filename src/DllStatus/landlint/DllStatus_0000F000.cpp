@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllStatus/DllStatus_DllQuery_0000F000.h"
+#include "gdata/DllStatus.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllStatus_0000F0B0;
 extern s32 data_DllStatus_0000F0B4;
 extern s32 data_DllStatus_000114B4;
 extern s32 sub_DllStatus_000114B4;
-extern void *data_DllStatus_00015690;
 extern "C" s32 sub_DllStatus_0000F000(void **out, u32 sel)
 {
     switch (sel) {

@@ -16,7 +16,7 @@ typedef unsigned long long u64;
 
 
 #include "glob/Unk_data_0057BA44.h"
-extern Unk_data_0057BA44 data_0057BA44[];
+#include "gdata/main/glob_Unk_data_0057BA44.h"
 
 extern "C" s32 sub_main_0035FDAC(Unk_sub_main_0035FDAC_Arg0 *arg0) {
     s32 temp_r0;

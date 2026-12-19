@@ -3,8 +3,8 @@
 #include "main/Unk_sub_main_004D24E0_Arg0.h"
 #include "main/sub_main_00168E3C.h"
 #include "proto/sub_main_00168DCC.h"
+#include "gdata/main.h"
 
-extern u32 data_00694418;
 
 //! 0x004D24E0 sub_main_004D24E0
 extern "C" u32 sub_main_004D24E0(Unk_sub_main_004D24E0_Arg0 *arg0) {

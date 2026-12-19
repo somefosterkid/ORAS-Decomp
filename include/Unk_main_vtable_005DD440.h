@@ -12,7 +12,7 @@ public:
     u8 unk_4[0x4];
     void *m_8;  // +0x8, classgrow: game access sites
     u8 unk_C[0x14];
-    u32 field_20;  // +0x20, a guess: from 2 functions
+    void *field_20;  // +0x20, a guess: from 2 functions
     u8 unk_24[0x238];
     u32 m_25c;  // typeinfer: +0x25c, 1 fn
     u32 m_260;  // typeinfer: +0x260, 1 fn

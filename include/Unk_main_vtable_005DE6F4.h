@@ -18,7 +18,7 @@ public:
     u8 unk_8[0x4];
     u32 m_c;  // +0xc, classgrow: game access sites
     u8 unk_10[0x4];
-    u32 field_14;  // +0x14, a guess: from 14 functions
+    void *field_14;  // +0x14, a guess: from 14 functions
     u8 unk_18[0x4];
     u32 m_1c;  // +0x1c, classgrow: game access sites
     u32 m_20;  // +0x20, classgrow: game access sites

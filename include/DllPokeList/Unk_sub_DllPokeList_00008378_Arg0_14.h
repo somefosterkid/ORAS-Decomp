@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllPokeList_00008378_Arg0_14 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

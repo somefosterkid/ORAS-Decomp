@@ -2,6 +2,7 @@
 #define DLLUSCONTESTMUSEUM_CONTESTMUSEUM_H
 
 #include "types.h"
+#include <stddef.h>
 
 // Guessed layout: only the offsets are the game's.
 class Unk_DllUSContestMuseum_Owned {
@@ -43,7 +44,7 @@ public:
     u8 m_pad[0x30];
 };
 
-void* operator new(unsigned size, Unk_DllUSContestMuseum_Heap* heap);
+void* operator new(size_t size, Unk_DllUSContestMuseum_Heap* heap);
 
 // One of the 15 per-slot records (0x1C bytes, plain data).
 struct Unk_DllUSContestMuseum_Slot {

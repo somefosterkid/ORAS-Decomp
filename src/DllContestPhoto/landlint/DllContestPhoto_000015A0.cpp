@@ -86,7 +86,6 @@ extern "C" s32 sub_DllContestPhoto_00000588(s32 **);
 
 
 
-extern s32 data_DllContestPhoto_00003328;
 
 
 #include "DllContestPhoto/Unk_DllContestPhoto_vtable_00003328.h"

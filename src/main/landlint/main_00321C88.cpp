@@ -14,7 +14,7 @@ extern "C" int sub_main_00321C88(int *param_1,undefined4 param_2)
   int iVar1;
   
   iVar1 = sub_main_00320848(param_1 + 9);
-  if ((iVar1 == 0) && (iVar1 = (**(code **)(*param_1 + 0x18))(param_1,param_2), iVar1 != 0)) {
+  if ((iVar1 == 0) && (iVar1 = (**(code **)(*(u8 **)param_1 + 0x18))(param_1,param_2), iVar1 != 0)) {
     sub_main_00149E64(param_1 + 9,param_2,iVar1,1);
   }
   return iVar1;

@@ -19,7 +19,7 @@ typedef unsigned long long u64;
 
 
 #include "glob/Unk_data_DllBattle_000D8FC0.h"
-extern Unk_data_DllBattle_000D8FC0 data_DllBattle_000D8FC0[];
+#include "gdata/DllBattle/glob_Unk_data_DllBattle_000D8FC0.h"
 
 extern "C" void sub_DllBattle_0005686C(Unk_sub_DllBattle_0005686C_Arg0 *arg0) {
     s32 var_r4;

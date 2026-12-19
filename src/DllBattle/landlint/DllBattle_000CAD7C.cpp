@@ -7,7 +7,6 @@
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
-extern int data_000014ED;
 typedef long long s64;
 typedef unsigned long long u64;
 typedef s32 M2C_UNK;

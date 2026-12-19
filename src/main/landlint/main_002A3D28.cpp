@@ -16,7 +16,7 @@ extern "C" undefined4 sub_main_002A3D28(Unk_sub_main_002A3D28_Arg0 *param_1, int
   param_1->m_2C = (char)param_2;
   puVar1 = param_1->m_3C;
   if ((puVar1 != (undefined4 *)0x0) &&
-     (iVar2 = (**(code **)*puVar1)(puVar1,param_2 == 0), iVar2 != 0)) {
+     (iVar2 = (***(code ***)puVar1)(puVar1,param_2 == 0), iVar2 != 0)) {
     param_1->m_4 = 0;
     return 1;
   }

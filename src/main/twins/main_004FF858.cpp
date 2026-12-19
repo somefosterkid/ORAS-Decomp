@@ -1,6 +1,7 @@
 //! 0x004FF858 sub_main_004FF858
 // twin of 0x004FA3DC sub_main_004FA3DC (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_0062FBC8;
 
 extern "C" void sub_main_004FF858(void) {
     float k7 = 0.7f;

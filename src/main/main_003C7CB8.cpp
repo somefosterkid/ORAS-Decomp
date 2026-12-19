@@ -2,9 +2,9 @@
 //! 0x003C7CB8 sub_003C7CB8
 #include "main/Unk_sub_003C7CB8_Arg0.h"
 #include "proto/sub_0012FE90.h"
+#include "gdata/main/main_Unk_sub_003C7CB8_Arg0.h"
 
 u16* sub_0012FF20(void*, u32);
-extern Unk_sub_003C7CB8_Entry data_00586830[0x54];
 
 s32 sub_003C7CB8(Unk_sub_003C7CB8_Arg0* arg0, u32 arg1, s32 arg2, s32 arg3) {
     void* flags = arg0->m_00->m_00 + 0x13140;

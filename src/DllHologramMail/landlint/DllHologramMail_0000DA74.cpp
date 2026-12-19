@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllHologramMail/DllHologramMail_DllQuery_0000DA74.h"
+#include "gdata/DllHologramMail.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllHologramMail_0000DFD8;
 extern s32 data_DllHologramMail_0000DFDC;
 extern s32 data_DllHologramMail_0000F43C;
 extern s32 sub_DllHologramMail_0000F43C;
-extern void *data_DllHologramMail_000147E0;
 extern "C" s32 sub_DllHologramMail_0000DA74(void **out, u32 sel)
 {
     switch (sel) {

@@ -1,8 +1,8 @@
 #include "types.h"
+extern const u8 data_0062C264[];
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-extern const u8 data_0062C264[];
 
 // the address of a constant table
 //! code.bin:0x004B6450 sub_004B6450

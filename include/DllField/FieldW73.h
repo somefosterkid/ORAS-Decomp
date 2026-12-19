@@ -2,6 +2,7 @@
 #define DLLFIELD_FIELDW73_H
 
 #include "types.h"
+#include "DllField/FieldFlag31.h"
 
 // small DllField helpers (layouts known from their accessors only)
 struct FieldPairEnt
@@ -90,15 +91,6 @@ struct FieldPtrChain10
 {
     u8 m_00[0x10];
     u32 m_10;
-};
-
-struct FieldFlag31
-{
-    void* m_00;
-    u8 m_04[0x2d];
-    u8 m_31;
-    u8 m_32[0x2e];
-    u32 m_60;
 };
 
 struct FieldVf1Obj

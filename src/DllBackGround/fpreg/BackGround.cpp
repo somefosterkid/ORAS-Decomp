@@ -16,8 +16,6 @@
 #include "proto/f_DllBackGround_00000190.h"
 #include "proto/f_DllBackGround_00000188.h"
 #include "proto/f_DllBackGround_00000180.h"
-extern const s32 data_DllBackGround_000075EC[];
-extern const s32 data_DllBackGround_000075F8[];
 void f_DllBackGround_000001F8(void *a, BGHelper *b, u32 c);
 void f_DllBackGround_000001B8(void *a, void *b, u32 c);
 u32 f_DllBackGround_000001F0(void *a, u32 b);

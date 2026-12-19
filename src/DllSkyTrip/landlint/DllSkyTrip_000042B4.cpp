@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 
 #include "m2c_pmf.h"
-extern s32 data_DllSkyTrip_000115E8;
+#include "gdata/DllSkyTrip.h"
 
 extern "C" void sub_DllSkyTrip_000042B4(Unk_DllSkyTrip_struct_00002BEC *arg0) {
 

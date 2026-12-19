@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllGts_00015C80_Arg0_90 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

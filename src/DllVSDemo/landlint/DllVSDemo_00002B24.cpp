@@ -91,7 +91,6 @@ extern "C" s32 sub_DllVSDemo_000003E0(void);
 
 
 
-extern s32 data_DllVSDemo_000034F8;
 
 
 #include "DllVSDemo/Unk_DllVSDemo_vtable_000034F8.h"

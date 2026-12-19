@@ -16,7 +16,7 @@ extern "C" undefined4 sub_main_0028F408(int *param_1)
   int *piVar3;
   
   piVar3 = (int *)0x0;
-  uVar1 = (**(code **)(*param_1 + 0xc))(param_1);
+  uVar1 = (**(code **)(*(u8 **)param_1 + 0xc))(param_1);
   switch(uVar1) {
   case 5:
   case 6:
@@ -27,7 +27,7 @@ extern "C" undefined4 sub_main_0028F408(int *param_1)
   case 0xe:
     piVar3 = (int *)param_1[5];
   }
-  if ((piVar3 == (int *)0x0) || (iVar2 = (**(code **)(*piVar3 + 0x40))(piVar3), iVar2 == 0)) {
+  if ((piVar3 == (int *)0x0) || (iVar2 = (**(code **)(*(u8 **)piVar3 + 0x40))(piVar3), iVar2 == 0)) {
     uVar1 = 1;
   }
   else {

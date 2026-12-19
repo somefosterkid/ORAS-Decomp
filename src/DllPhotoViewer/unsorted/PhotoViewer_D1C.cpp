@@ -1,6 +1,7 @@
 //@flags: fpreg
 #include "types.h"
 #include "DllPhotoViewer/Unk_DllPhotoViewer_this_00000C48.h"
+#include "gdata/DllPhotoViewer.h"
 
 extern "C" void sub_DllPhotoViewer_00000280(u32 obj, u32 a, u32 b, u32 c);
 extern "C" void sub_DllPhotoViewer_00000288(PhotoViewerTmp *tmp, u32 size, u32 src);
@@ -8,8 +9,6 @@ extern "C" void sub_DllPhotoViewer_00000290(u32 obj, PhotoViewerTmp *tmp, u32 a)
 extern "C" void sub_DllPhotoViewer_00000298(u32 obj, PhotoViewerTmp *tmp);
 extern "C" void sub_DllPhotoViewer_000002A0(PhotoViewerTmp *tmp);
 extern "C" void sub_DllPhotoViewer_000002A8(Unk_DllPhotoViewer_this_00000C48 *self, u32 a, u32 b, u32 c);
-extern u32 data_DllPhotoViewer_00002008[];
-extern u32 data_DllPhotoViewer_00002004;
 
 //! DllPhotoViewer:0x00000D1C f_DllPhotoViewer_00000D1C
 void f_DllPhotoViewer_00000D1C(Unk_DllPhotoViewer_this_00000C48 *self, u32 a, u32 b, u32 flag, u32 c) {

@@ -1,13 +1,13 @@
 #include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030B40.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E4E54.h"
 #include "Unk_DllSangoZukan_vtable_00030CB4.h"
+#include "gdata/DllSangoZukan.h"
 
 void* Zukan_BufferInit(void* mem, u32 a, void* heap);
 void Zukan_BufferBind(u32 a, u32 b, void* c);
 void* sub_00352478(void* mem);
 void sub_00347E48(void* obj, void* heap, void* a, void* host, u32 b, u32 c);
 void sub_00352194(void* obj, void* a, u32 b, void* data);
-extern u8 data_DllSangoZukan_00037EC0;
 
 // step function of the Zukan list screen: starts the player and advances the step at +0x4C
 // step function of the Zukan list screen: starts the player and advances the step at +0x4C

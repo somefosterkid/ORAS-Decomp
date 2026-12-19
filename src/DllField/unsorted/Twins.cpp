@@ -1,29 +1,10 @@
 #include "types.h"
 #include "Vec3.h"
+#include "gdata/DllField.h"
 
 // Byte-identical and relocation-identical twins of matched functions.
 // Class, field and function names are guesses.
 
-extern const u32 data_DllField_000F6D78[];
-extern const u32 data_DllField_000F6CEC[];
-extern const u32 data_DllField_000F49B0[];
-extern const u32 data_DllField_000F7068[];
-extern const u32 data_DllField_000F708C[];
-extern const u32 data_DllField_000F49A4[];
-extern const u32 data_DllField_000F4A18[];
-extern const u32 data_DllField_000F704C[];
-extern const u32 data_DllField_000F499C[];
-extern const u32 data_DllField_000F7058[];
-extern const u32 data_DllField_000F7074[];
-extern const u32 data_DllField_000F49A8[];
-extern const u32 data_DllField_000F4984[];
-extern const u32 data_DllField_000F7080[];
-extern const u32 data_DllField_000F498C[];
-extern const u32 data_DllField_000F4988[];
-extern const u32 data_DllField_000F4994[];
-extern const u32 data_DllField_000F4990[];
-extern const u32 data_DllField_000F4998[];
-extern const u32 data_DllField_000F49A0[];
 
 #include "DllField/Unk_DllField_0000D6E8_B_0000D7DC.h"
 

@@ -26,7 +26,7 @@ extern "C" undefined4 sub_DllGts_00006C5C(u8 *param_1)
   sub_DllGts_00010F94(piVar3,param_1 + 0x2c,*(undefined4 *)(*(u8 **)(param_1 + 0x10) + 8),
                       *(undefined4 *)(*(u8 **)(param_1 + 0x10) + 0x1c),uVar2,uVar1);
   if (piVar3 != (int *)0x0) {
-    (**(code **)(*piVar3 + 8))(piVar3);
+    (**(code **)(*(u8 **)piVar3 + 8))(piVar3);
   }
   sub_DllGts_0000F6B0(param_1,*(undefined4 *)(param_1 + 0x10),*(int *)(param_1 + 0x14) + 0x218,
                       param_1 + 0x200,0);

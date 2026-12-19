@@ -6,10 +6,10 @@
 
 #include "DllBattle/Unk_DllBattle_0000C088_Entry.h"
 
-extern const Unk_DllBattle_0000C088_Entry data_DllBattle_000DB74C[0x6D];
-extern const Unk_DllBattle_0000C088_Pair data_DllBattle_000DB400;
 
 #include "DllBattle/Unk_DllBattle_0000C088.h"
+#include "gdata/DllBattle/DllBattle_Unk_DllBattle_0000C088_Entry.h"
+#include "gdata/DllBattle/DllBattle_Unk_DllBattle_0000C088_Pair.h"
 
 // searches a 109-entry table for key, returning its pair or a default pair
 //! DllBattle:0x0000C088 f_DllBattle_0000C088

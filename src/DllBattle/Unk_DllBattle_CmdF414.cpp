@@ -1,10 +1,10 @@
 #include "Unk_DllBattle_vtable_000E57E0.h"
 #include "DllBattle/Unk_DllBattle_Cmd.h"
 #include "proto/f_DllBattle_00078E88.h"
+#include "gdata/DllBattle.h"
 
 bool f_DllBattle_0003F748(Unk_DllBattle_Target *p);
 void f_DllBattle_0003ED30(Unk_DllBattle_Target *p, Unk_DllBattle_Obj2 *a, Unk_DllBattle_Obj2 *b, u16 v);
-extern const u8 data_DllBattle_000DC636[];
 
 //! DllBattle:0x0000F414 _ZN17Unk_DllBattle_Cmd8StepF414EPiPKj
 bool Unk_DllBattle_Cmd::StepF414(int *seq, const u32 *args) {

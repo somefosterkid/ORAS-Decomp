@@ -15,7 +15,7 @@ extern "C" int * sub_main_002AD3B0(int *param_1)
   undefined4 *puVar2;
   
   puVar2 = (undefined4 *)param_1[1];
-  for (puVar1 = (undefined4 *)*param_1; puVar1 != puVar2; puVar1 = puVar1 + 5) {
+  for (puVar1 = *(undefined4 **)param_1; puVar1 != puVar2; puVar1 = puVar1 + 5) {
     undefined4 * puVar1_t33 = puVar1;
     (**(code **)*puVar1_t33)(puVar1_t33);
   }

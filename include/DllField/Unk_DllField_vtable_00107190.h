@@ -27,7 +27,7 @@ struct Unk_DllField_vtable_00107190 {
     u32 m_value10;
     void* m_allocation;
     u32 m_value18;
-    u32 m_value1C;
+    u8 *m_value1C;
 };
 
 #endif

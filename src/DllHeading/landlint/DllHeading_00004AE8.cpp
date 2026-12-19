@@ -5,6 +5,7 @@
 #include "DllHeading/sub_DllHeading_000005C0.h"
 #include "DllHeading/Unk_DllHeading_struct_00001778_A2.h"
 #include "DllHeading/Unk_sub_DllHeading_00004AE8_temp_r6.h"
+#include "gdata/DllHeading.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -16,7 +17,6 @@ typedef unsigned long long u64;
 
 
 
-extern s32 data_DllHeading_00014F88;
 
 extern "C" void sub_DllHeading_00004AE8(Unk_DllHeading_struct_00001778_A2 *arg0) {
     u8 var_r5;

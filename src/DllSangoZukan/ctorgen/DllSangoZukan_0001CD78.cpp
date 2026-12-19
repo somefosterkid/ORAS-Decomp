@@ -1,4 +1,6 @@
+//@flags: fpreg
 //! DllSangoZukan:0x0001CD78 _ZN33Unk_DllSangoZukan_vtable_00030FACD1Ev
+//! DllSangoZukan:0x0001CD3C _ZN33Unk_DllSangoZukan_vtable_00030FACD0Ev
 #include "types.h"
 #include "Unk_DllSangoZukan_vtable_00030FAC.h"
 // ctorgen (g6t135): the vptr store is the compiler's, from the class declaration

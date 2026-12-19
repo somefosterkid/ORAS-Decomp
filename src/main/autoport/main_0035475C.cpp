@@ -7,13 +7,12 @@
 #include "proto/sub_main_001390E4.h"
 #include "proto/sub_main_00371E90.h"
 #include "main/sub_main_0011DB6C.h"
+#include "gdata/main.h"
 
 extern "C" int _ZN24Unk_main_vtable_005DE60CC1Ej(void *self, u32 a);
 extern "C" int sub_main_0011CA2C(void *buf, Unk_main_vtable_005E1930 *p, s32 a, s32 b);
 extern "C" void sub_main_00371EB4(void *h, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern "C" void *sub_main_003720D0(s32 h, s32 p, s32 q, s32 k, s32 a, const void *tbl, s32 b, s32 c, u32 d, s32 e, s32 f, s32 g);
-extern int data_0057BF04;
-extern int data_0057BF14;
 
 //! 0x0035475C sub_main_0035475C
 extern "C" void sub_main_0035475C(Unk_main_0035475CObj *param_1, Unk_main_vtable_005E1930 *param_2, u32 param_3, int param_4, int param_5, u32 param_6)

@@ -29,8 +29,8 @@ extern "C" void sub_main_00169B10(int *param_1,undefined1 param_2,undefined1 par
     *(int *)(iVar2 + 0xc) = param_6;
   }
   *(undefined1 *)(iVar2 + 3) = 0;
-  uVar1 = sub_main_00173F0C((Unk_main_vtable_005E1930 *)(*param_1 + 2),0xb6,0xffff);
-  *(undefined2 *)*param_1 = uVar1;
+  uVar1 = sub_main_00173F0C((Unk_main_vtable_005E1930 *)(*(u8 **)param_1 + 2),0xb6,0xffff);
+  **(undefined2 **)param_1 = uVar1;
   return;
 }
 

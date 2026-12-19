@@ -11,10 +11,10 @@ extern "C" int sub_DllUSSecretBase_00008290(...);
 extern "C" void sub_DllUSSecretBase_00003CA8(undefined4 param_1,int param_2,u8 *param_3)
 
 {
-  int iVar1;
+  u8 *iVar1;
   ushort uVar2;
   
-  iVar1 = *(int *)(param_3 + 4);
+  iVar1 = *(u8 **)(param_3 + 4);
   if (param_2 == 0) {
     uVar2 = *(ushort *)(iVar1 + 8) ^ 1;
     *(ushort *)(iVar1 + 8) = uVar2;

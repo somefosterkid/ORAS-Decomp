@@ -26,9 +26,9 @@ extern "C" undefined4 sub_DllGts_00005DD0(u8 *param_1)
   else {
     piVar2 = (int *)sub_DllGts_0000039C(iVar1,*(undefined4 *)(param_1 + 0x30));
   }
-  (**(code **)*piVar2)(piVar2,param_1 + 0x2a0);
+  (***(code ***)piVar2)(piVar2,param_1 + 0x2a0);
   if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 8))(piVar2);
+    (**(code **)(*(u8 **)piVar2 + 8))(piVar2);
   }
   *(undefined1 *)(param_1 + 0xe0) = 0;
   return 0x11;

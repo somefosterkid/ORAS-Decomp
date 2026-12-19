@@ -43,7 +43,7 @@ extern "C" void sub_DllField_0007914C(int *param_1)
     }
     param_1[0x30] = 0;
     do {
-      iVar1 = *(int *)(*param_1 + 0x100);
+      iVar1 = *(int *)(*(u8 **)param_1 + 0x100);
       sub_DllField_000040E0(*(undefined4 *)(iVar1 + 0x30));
       iVar1 = sub_DllField_000040E8(*(undefined4 *)(*(u8 **)(iVar1 + 0x30) + 100));
     } while (iVar1 != 0);

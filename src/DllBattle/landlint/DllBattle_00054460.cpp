@@ -19,7 +19,7 @@ typedef unsigned long long u64;
 
 
 #include "glob/Unk_data_DllBattle_000D9924.h"
-extern Unk_data_DllBattle_000D9924 data_DllBattle_000D9924[];
+#include "gdata/DllBattle/glob_Unk_data_DllBattle_000D9924.h"
 
 //! DllBattle:0x00054460 sub_DllBattle_00054460
 extern "C" void sub_DllBattle_00054460(Unk_sub_DllBattle_00054460_Arg0 *arg0) {

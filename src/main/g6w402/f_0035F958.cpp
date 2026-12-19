@@ -1,9 +1,9 @@
 //@flags: fpreg
 #include "types.h"
 #include "main/sub_main_004EB7C8.h"
+#include "gdata/main.h"
 
 extern "C" u32 sub_main_004EB030(u32 a0, u32 a1);
-extern u8 data_0057B454[];
 
 //! 0x0035F958 sub_main_0035F958
 extern "C" void sub_main_0035F958(u32 p1, u32 p2, u8 *outA, u8 *outB, u8 *outC)

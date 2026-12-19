@@ -6,7 +6,6 @@ void sub_00361410(void*, u32, u32, u32, u32);
 u32 sub_004C4344();
 void sub_0046FD04(void*, u32, u32);
 void sub_0014EA9C(u32, u32, u32);
-extern f32 data_005BC1F4;
 
 //! code.bin:0x0032F300 sub_0032F300
 void sub_0032F300(Unk_Sq14* p, s32 a) {

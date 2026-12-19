@@ -13,7 +13,7 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    u32 m_4;  // +0x4, 1 fn
+    u8 *m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0x2];
     u8 m_e;  // +0xe, 1 fn

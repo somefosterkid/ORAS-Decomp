@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 
 #include "m2c_pmf.h"
-extern s32 data_DllContest_00019F24;
+#include "gdata/DllContest.h"
 
 extern "C" s32 sub_DllContest_000054C8(Unk_DllContestVtable_00015090 *arg0) {
 

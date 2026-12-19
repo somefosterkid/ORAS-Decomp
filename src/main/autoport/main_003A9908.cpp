@@ -11,10 +11,10 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_main_003A9B94(undefined4 param_1,undefined4 param_2,int *param_3)
 {
-  (**(code **)(*param_3 + 0x4c))(param_3);
+  (**(code **)(*(u8 **)param_3 + 0x4c))(param_3);
                     /* WARNING: Could not recover jumptable at 0x003a9938. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*param_3 + 0x5c))(param_3,param_1);
+  (**(code **)(*(u8 **)param_3 + 0x5c))(param_3,param_1);
   return;
 }
 

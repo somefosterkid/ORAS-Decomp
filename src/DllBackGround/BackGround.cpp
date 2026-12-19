@@ -14,8 +14,6 @@
 #include "proto/f_DllBackGround_00000188.h"
 #include "proto/f_DllBackGround_00000180.h"
 
-extern const s32 data_DllBackGround_000075EC[];
-extern const s32 data_DllBackGround_000075F8[];
 
 // import stubs of the module (names are placeholders)
 void f_DllBackGround_000001F8(void *a, BGHelper *b, u32 c);

@@ -27,7 +27,7 @@ extern "C" void sub_DllBattle_0002BCA8(u8 *param_1,undefined4 param_2)
   iVar3 = piVar2[0x78];
   iVar4 = piVar2[0x79];
   iVar5 = piVar2[0x7a];
-  (**(code **)(*piVar2 + 0x130))(piVar2,iVar3,0x13);
+  (**(code **)(*(u8 **)piVar2 + 0x130))(piVar2,iVar3,0x13);
   sub_DllBattle_00000A30(iVar5,0,param_2,3,1,1);
   sub_DllBattle_00000A30(iVar5,1,uVar1,3,1,1);
   sub_DllBattle_000001A8(iVar5,iVar4,iVar3);

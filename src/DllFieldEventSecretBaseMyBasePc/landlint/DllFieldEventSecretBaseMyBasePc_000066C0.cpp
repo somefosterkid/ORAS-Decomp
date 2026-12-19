@@ -20,7 +20,7 @@ extern "C" u32 sub_DllFieldEventSecretBaseMyBasePc_000066C0(Unk_sub_DllFieldEven
       }
       piVar2 = (int *)(*pcVar1)(param_1);
       param_1->m_18 = (Unk_sub_DllFieldEventSecretBaseMyBasePc_000066C0_Arg0_18 *)(piVar2);
-      (**(code **)(*piVar2 + 8))(piVar2);
+      (**(code **)(*(u8 **)piVar2 + 8))(piVar2);
     }
     if (param_1->m_1c == 0) {
       return 0;

@@ -6,7 +6,7 @@
 
 struct Unk_main_struct_0051707C {
     u8 unk_0[0x4];
-    s32 m_4;
+    u8 *m_4;
     s32 m_8;
     u32 m_c;
 };

@@ -9,9 +9,9 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern u8 data_0066E008[];
 extern "C" void sub_main_001302C4(int param_1)
 {
-  int iVar1;
+  u8 *iVar1;
   
-  iVar1 = *(int *)(data_0066E008 + 0x9c);
+  iVar1 = *(u8 **)(data_0066E008 + 0x9c);
   if (iVar1 != 0) {
     if (param_1 == -1) {
       *(undefined1 *)(iVar1 + 0x3c) = 1;

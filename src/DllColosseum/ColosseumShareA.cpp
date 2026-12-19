@@ -3,11 +3,11 @@
 #include "DllColosseum/ColosseumRows.h"
 #include "DllColosseum/sub_DllColosseum_00000268.h"
 #include "proto/sub_DllColosseum_00000270.h"
+#include "gdata/DllColosseum/DllColosseum_ColosseumRows.h"
 
 extern "C" u32 sub_DllColosseum_000004C8(void *a0);
 extern "C" void *sub_DllColosseum_000004D0(void *a0, u32 a1);
 extern "C" void sub_DllColosseum_000039CC(void *self, u32 a, u32 b, void *c);
-extern ColosseumRows data_DllColosseum_000064B4;
 
 //! DllColosseum:0x000041B8 f_DllColosseum_000041B8
 extern "C" void f_DllColosseum_000041B8(void *self, void *list)

@@ -2,12 +2,12 @@
 #include "types.h"
 #include "main/sub_main_0041753C.h"
 #include "main/Unk_main_struct_00410EB8.h"
+#include "gdata/main.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 extern "C" void sub_main_001027F0(void *a0, void *a1, s32 a2, s32 a3);
 
-extern u32 data_0062C204;
 extern "C" void sub_main_004174E0(u8 *param_1, Unk_main_struct_00410EB8 *param_2) {
   u8 auStack_18 [16];
   

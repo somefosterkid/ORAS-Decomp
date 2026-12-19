@@ -1,6 +1,7 @@
 #include "types.h"
 #include "DllField/Unk_Field36.h"
 #include "DllField/Unk_DllField_0008ADEC.h"
+#include "gdata/DllField.h"
 
 extern "C" s32 sub_DllField_0008B6DC(Unk_F36Pair34 *a0);
 extern "C" void sub_DllField_0008ADEC(Unk_F36Pair34 *a0, Unk_DllField_0008ADEC *out);
@@ -11,7 +12,6 @@ extern "C" void sub_DllField_0008F630(Unk_F36Pair34 *a, Unk_F36Pair34 *b);
 extern "C" u32 sub_DllField_00021580(u32, Unk_DllField_0008ACC0_Obj *, Unk_F36Pair34 *, u32, u32, s32);
 extern "C" u32 sub_DllField_000217D8(u32, Unk_DllField_0008ACC0_Obj *, Unk_F36Pair34 *, u32, u32, s32);
 extern "C" void sub_DllField_00000330(u32, u32, u32);
-extern u32 data_000F409C[];
 
 //! DllField:0x0008ACC0 sub_DllField_0008ACC0
 extern "C" u32 sub_DllField_0008ACC0(u32 p1, Unk_DllField_0008ACC0_Obj *p2, Unk_F36Pair34 *p3, s32 p4)

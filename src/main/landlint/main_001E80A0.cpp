@@ -1,6 +1,7 @@
 //! 0x001E80A0 sub_main_001E80A0
 #include "types.h"
 #include "Unk_ActorState.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -83,7 +84,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_0058870C;
 
 extern "C" u8 sub_main_001E80A0(s32 arg0) {
     s32 var_r0;

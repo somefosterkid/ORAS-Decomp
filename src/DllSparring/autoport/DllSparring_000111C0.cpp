@@ -22,7 +22,7 @@ extern "C" void sub_DllSparring_000111C0(u8 *param_1,undefined4 param_2,undefine
     iVar2 = sub_DllSparring_000006D0(piVar1);
     if (0 < iVar2) {
       do {
-        (**(code **)(*piVar1 + 0x50))(piVar1,iVar3,param_3,param_2);
+        (**(code **)(*(u8 **)piVar1 + 0x50))(piVar1,iVar3,param_3,param_2);
         iVar3 = iVar3 + 1;
         iVar2 = sub_DllSparring_000006D0(piVar1);
       } while (iVar3 < iVar2);

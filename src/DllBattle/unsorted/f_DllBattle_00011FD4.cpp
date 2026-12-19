@@ -3,9 +3,9 @@
 // Names guessed: a constant pair copied into an object with a cleared third word.
 #include "DllBattle/Unk_00011FD4_Pair.h"
 
-extern const Unk_00011FD4_Pair data_DllBattle_000DB360;
 
 #include "DllBattle/Unk_00011FD4.h"
+#include "gdata/DllBattle/DllBattle_Unk_00011FD4_Pair.h"
 
 //! DllBattle:0x00011FD4 f_DllBattle_00011FD4
 u32 Unk_00011FD4::f_DllBattle_00011FD4() {

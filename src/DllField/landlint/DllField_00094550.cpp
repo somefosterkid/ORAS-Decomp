@@ -31,13 +31,13 @@ extern "C" undefined4 sub_DllField_00094550(void)
   int iVar3;
   undefined4 uVar4;
   undefined1 *puVar5;
-  int iVar6;
+  u8 *iVar6;
   undefined1 auStack_38 [8];
   undefined1 auStack_30 [16];
   undefined1 auStack_20 [20];
   
   iVar3 = sub_DllField_00001048();
-  iVar6 = *(int *)(iVar3 + 0xc);
+  iVar6 = *(u8 **)(iVar3 + 0xc);
   iVar3 = **(int **)(iVar6 + 0x1c) + 0x20400;
   uVar4 = sub_DllField_00001208(iVar3);
   sub_DllField_00003508(auStack_38,iVar3,uVar4);

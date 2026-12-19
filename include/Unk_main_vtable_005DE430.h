@@ -9,7 +9,7 @@ public:
     virtual ~Unk_main_vtable_005DE430();
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u32 field_4;  // +0x4, a guess: from 2 functions
+    void *field_4;  // +0x4, a guess: from 2 functions
     u8 m_8;  // typeinfer: +0x8, 1 fn
     u8 unk_9[0x3];
     u32 m_c;  // typeinfer: +0xc, 1 fn

@@ -13,10 +13,10 @@ extern "C" void sub_DllTitle_00014008(undefined4 param_1,int *param_2,undefined4
   if (param_3 == (undefined4 *)0x0) {
     return;
   }
-  (**(code **)*param_3)(param_3);
+  (***(code ***)param_3)(param_3);
                     /* WARNING: Could not recover jumptable at 0x00014040. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*param_2 + 0xc))(param_2,param_3);
+  (**(code **)(*(u8 **)param_2 + 0xc))(param_2,param_3);
   return;
 }
 
