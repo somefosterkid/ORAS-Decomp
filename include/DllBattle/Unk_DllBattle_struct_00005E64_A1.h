@@ -20,9 +20,13 @@ struct Unk_DllBattle_struct_00005E64_A1 {
     u8 m_19;
     u8 unk_1A[0x1];
     u8 m_1b;
-    u8 unk_1C[0x8];
+    u8 unk_1C[0x4];
+    s32 m_20;  // +0x20, landlint_m2c owner fold
     u32 m_24;
-    u8 unk_28[0x18];
+    s32 m_28;  // +0x28, landlint_m2c owner fold
+    s32 m_2c;  // +0x2c, landlint_m2c owner fold
+    s32 m_30;  // +0x30, landlint_m2c owner fold
+    u8 unk_34[0xc];
     u32 m_40;
     u8 unk_44[0x4];
     u32 m_48;

@@ -10,8 +10,8 @@ struct Unk_Rec44_DllField_000049F8 {
     s32 m_0;
     s32 m_4;
     s32 m_8;
-    s32 m_C;
-    s32 m_10;
+    f32 m_C;
+    f32 m_10;
     s32 m_14;
     s32 m_18;
     s32 m_1C;
