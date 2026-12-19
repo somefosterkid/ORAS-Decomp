@@ -8,6 +8,10 @@
 // a camera key (0x28 bytes, 0x26 copied): the constructor clears the two flags at +0x24/+0x25
 struct Unk_CamKey {
     Unk_CamKey() { m_flag24 = 0; m_flag25 = 0; }
+    // memberwise (DllFieldEventEntranceIn:0x00000AA4 copies field by field, the padding is not copied)
+    Unk_CamKey(const Unk_CamKey& o)
+        : m_kind0(o.m_kind0), m_pos4(o.m_pos4), m_target10(o.m_target10), m_fov1C(o.m_fov1C), m_unk20(o.m_unk20),
+          m_flag24(o.m_flag24), m_flag25(o.m_flag25) {}
     u8 m_kind0;
     Vec3 m_pos4;
     Vec3 m_target10;
