@@ -5,10 +5,7 @@
 #include "Unk_PaneBounds.h"
 #include "main/UnkSmallHelpers2.h"
 
-struct Vec2f {
-    f32 x;
-    f32 y;
-};
+#include "Vec2f.h"
 Unk_PaneSize* sub_004C8C30(void* set, u32 id);
 void sub_0014EA9C(u32 a, u32 b, u32 c);
 
