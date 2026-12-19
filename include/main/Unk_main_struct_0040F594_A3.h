@@ -8,7 +8,8 @@
 struct Unk_main_struct_0040F594_A3 {
     u32 m_0;
     void *m_4;
-    u8 unk_8[0x4];
+    u8 m_8;  // +0x8, landlint_m2c owner fold
+    u8 unk_9[0x3];
     s8 m_c;
     u8 unk_D[0x7];
     u32 m_14;
