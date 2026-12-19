@@ -66,7 +66,8 @@ public:
     u32 m_54;  // +0x54, classgrow: game access sites
     u32 m_58;  // +0x58, classgrow: game access sites
     u32 m_5c;
-    u8 unk_60[0x8];
+    f32 m_60;  // fieldinfer: +0x60, 1 fn (asm)
+    u8 unk_64[0x4];
     u8 m_68;  // +0x68, classgrow: game access sites
     u8 unk_69[0x3];
 };

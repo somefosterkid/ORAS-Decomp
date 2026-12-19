@@ -23,12 +23,12 @@ public:
     f32 m_4;  // +0x4, 2 fn
     f32 m_8;  // +0x8, 2 fn
     f32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 2 fn
-    u32 m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 2 fn
+    f32 m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_14;  // +0x14, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_18;  // +0x18, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_1c;  // +0x1c, 2 fn
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 2 fn
+    f32 m_20;  // +0x20, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_24;  // +0x24, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_28;  // +0x28, 3 fn
     u32 m_2c;  // +0x2c, 2 fn
     u8 m_30;  // +0x30, 3 fn

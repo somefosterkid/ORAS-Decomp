@@ -58,8 +58,8 @@ public:
     u32 m_a0;  // typeinfer: +0xa0, 2 fn
     u32 m_a4;  // typeinfer: +0xa4, 2 fn
     u32 m_a8;  // typeinfer: +0xa8, 1 fn
-    u32 m_ac;  // typeinfer: +0xac, 1 fn
-    u32 m_b0;  // +0xb0, 1 fn
+    f32 m_ac;  // typeinfer: +0xac, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_b0;  // +0xb0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_b4;  // +0xb4, 2 fn
     f32 m_b8;  // +0xb8, 1 fn
     u8 m_bc;  // +0xbc, 1 fn

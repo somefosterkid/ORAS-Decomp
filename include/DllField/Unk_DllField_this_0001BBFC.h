@@ -22,19 +22,28 @@ public:
     u32 m_2C;  // 1 fn
     u8 unk_30[0x4];
     void *m_34;  // 3 fn
-    u8 unk_38[0x18];
-    u32 m_50;  // 1 fn
+    f32 m_38;  // fieldinfer: +0x38, 1 fn (asm)
+    u8 unk_3C[0x8];
+    f32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    u8 unk_48[0x8];
+    f32 m_50;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_54[0x4];
     u32 m_58;  // 1 fn
     u32 m_5C;  // 1 fn
-    u8 unk_60[0x20];
+    f32 m_60;  // fieldinfer: +0x60, 1 fn (asm)
+    u8 unk_64[0x1c];
     u32 m_80;  // 1 fn
     u32 m_84;  // 1 fn
     u32 m_88;  // 1 fn
     u32 m_8C;  // 2 fn
     u8 unk_90[0x34];
     u32 m_C4;  // 1 fn
-    u8 unk_C8[0x938];
+    u8 unk_C8[0x50];
+    f32 m_118;  // fieldinfer: +0x118, 1 fn (asm)
+    u8 unk_11C[0x4];
+    f32 m_120;  // fieldinfer: +0x120, 1 fn (asm)
+    f32 m_124;  // fieldinfer: +0x124, 1 fn (asm)
+    u8 unk_128[0x8d8];
     u32 m_A00;  // 1 fn
     u8 unk_A04[0x8d];
     u8 m_A91;  // 1 fn

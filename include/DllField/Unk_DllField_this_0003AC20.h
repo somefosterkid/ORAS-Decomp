@@ -18,7 +18,7 @@ public:
     u8 m_5B;  // 1 fn
     f32 m_5C;  // 1 fn
     f32 m_60;  // 2 fn
-    u8 unk_64[0x4];
+    f32 m_64;  // fieldinfer: +0x64, 2 fn (asm)
     Vec3 m_68;  // fieldinfer: +0x68, 2 fn (membertypes: game copies 3 words as one object)
     u32 m_74;  // 1 fn
 };

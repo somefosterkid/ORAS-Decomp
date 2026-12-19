@@ -10,7 +10,10 @@
 class Unk_main_vtable_005DD450 {
 public:
     virtual ~Unk_main_vtable_005DD450();  // slots 0,1
-    u8 unk_4[0x258];
+    u8 unk_4[0x18];
+    f32 m_1c;  // fieldinfer: +0x1c, 2 fn (asm)
+    f32 m_20;  // fieldinfer: +0x20, 2 fn (asm)
+    u8 unk_24[0x238];
     void * m_25c;  // +0x25c, 1 fn
     u32 m_260;  // +0x260, 1 fn
     void * m_264;  // +0x264, 1 fn

@@ -33,9 +33,9 @@ public:
     f32 m_DC;  // 1 fn
     f32 m_E0;  // 1 fn
     f32 m_E4;  // 1 fn
-    u32 m_E8;  // 1 fn
-    u32 m_EC;  // 1 fn
-    u32 m_F0;  // 1 fn
+    f32 m_E8;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_EC;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_F0;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0xf4 bytes (highest member seen); allocation size unknown

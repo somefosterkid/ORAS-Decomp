@@ -22,7 +22,9 @@ public:
 
     u8 m_unk4[0x1c - 4];
     Unk_main_vtable_005DD084_Owned *m_owned;  // +0x1c
-    u8 unk_20[0x40];  // typeinfer: highest offset the code touches
+    f32 m_20;  // fieldinfer: +0x20, 2 fn (asm)
+    f32 m_24;  // fieldinfer: +0x24, 2 fn (asm)
+    u8 unk_28[0x38];
     u8 unk_60[0xc];  // RTTI: the next base of the derived classes starts at +0x6c
 };
 

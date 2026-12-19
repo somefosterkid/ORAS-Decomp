@@ -75,7 +75,9 @@ public:
     State m_state;  // +0xbc/+0xc0, pointer to member (ptr, adj)
     u32 m_c4;  // +0xc4, 3 fn
     s16 m_c8;  // +0xc8, 1 fn
-    u8 unk_CA[0x3e];
+    u8 unk_CA[0xa];
+    f32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
+    u8 unk_D8[0x30];
     u8 m_108;  // +0x108, 2 fn
     u8 unk_109[0x2];
     u8 m_10b;  // +0x10b, 1 fn

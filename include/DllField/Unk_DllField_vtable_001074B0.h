@@ -39,7 +39,7 @@ public:
     void *m_3c;  // +0x3c, 3 fn
     void *m_40;  // +0x40, 2 fn
     f32 m_44;  // +0x44, 1 fn
-    u32 m_48;  // typeinfer: +0x48, 1 fn
+    f32 m_48;  // typeinfer: +0x48, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_4c;  // typeinfer: +0x4c, 1 fn
     f32 m_50;  // +0x50, 1 fn
     f32 m_54;  // typeinfer: +0x54, 1 fn

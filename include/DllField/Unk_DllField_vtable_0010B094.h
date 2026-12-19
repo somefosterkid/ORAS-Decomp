@@ -27,7 +27,12 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     s32 m_54;  // +0x54, landlint_m2c owner fold
     u8 unk_58[0x18];
     s32 m_70;  // +0x70, landlint_m2c owner fold
-    u8 unk_74[0x29];
+    u8 unk_74[0x14];
+    f32 m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    f32 m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
+    f32 m_90;  // fieldinfer: +0x90, 2 fn (asm)
+    f32 m_94;  // fieldinfer: +0x94, 2 fn (asm)
+    u8 unk_98[0x5];
     char m_9d;  // +0x9d, landlint_m2c owner fold
     u8 unk_9E[0x2];
     u32 m_a0;  // +0xa0, landlint_m2c owner fold

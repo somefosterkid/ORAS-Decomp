@@ -10,14 +10,28 @@ struct Unk_main_vtable_005DC398 {
     u32 m_18;  // +0x18, classgrow: game access sites
     u8 unk_1C[0x10];
     u32 m_2c;  // +0x2c, classgrow: game access sites
-    u8 unk_30[0x20];
+    f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    u8 unk_34[0x8];
+    f32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
+    f32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
+    f32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    f32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
+    u8 unk_4C[0x4];
     u32 m_50;  // +0x50, classgrow: game access sites
-    u8 unk_54[0x10];
+    u8 unk_54[0x4];
+    f32 m_58;  // fieldinfer: +0x58, 1 fn (asm)
+    f32 m_5c;  // fieldinfer: +0x5c, 1 fn (asm)
+    f32 m_60;  // fieldinfer: +0x60, 1 fn (asm)
     f32 m_64;  // +0x64, classgrow: game access sites
     f32 m_68;  // +0x68, classgrow: game access sites
     u32 m_6c;  // +0x6c, classgrow: game access sites
     u32 m_70;  // +0x70, classgrow: game access sites
-    u8 unk_74[0x20];
+    f32 m_74;  // fieldinfer: +0x74, 1 fn (asm)
+    f32 m_78;  // fieldinfer: +0x78, 1 fn (asm)
+    u8 unk_7C[0x8];
+    f32 m_84;  // fieldinfer: +0x84, 1 fn (asm)
+    f32 m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    u8 unk_8C[0x8];
     u8 m_94;  // +0x94, classgrow: game access sites
     u8 unk_95[0x2];
     u8 m_97;  // +0x97, classgrow: game access sites

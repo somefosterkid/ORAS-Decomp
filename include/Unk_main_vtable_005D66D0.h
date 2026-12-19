@@ -98,7 +98,7 @@ public:
     Unk_main_vtable_005D66D0_Poly *m_80;  // +0x80, 20 fn, slots called 0x2c,0x70
     void * m_84;  // +0x84, 10 fn
     Unk_main_vtable_005DAC48 *m_88;  // +0x88, 22 fn; handed to 2 callees whose parameter is this class (g6t484)
-    u32 m_8c;  // +0x8c, 11 fn
+    f32 m_8c;  // +0x8c, 11 fn  // fieldinfer: was u32, 4 fn (asm)
     Unk_main_vtable_005D66D0_Poly *m_90;  // +0x90, 19 fn, slots called 0x54,0x5c,0x6c
     f32 m_94;  // +0x94, 4 fn  // fieldinfer: was u32, 3 fn (asm)
     void * m_98;  // +0x98, 6 fn

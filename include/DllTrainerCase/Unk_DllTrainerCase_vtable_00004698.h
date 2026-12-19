@@ -102,9 +102,9 @@ public:
     void * m_174;  // typeinfer: +0x174, 1 fn
     void * m_178;  // typeinfer: +0x178, 1 fn
     void * m_17c;  // typeinfer: +0x17c, 1 fn
-    u8 unk_180[0x4];
+    f32 m_180;  // fieldinfer: +0x180, 1 fn (asm)
     f32 m_184;  // +0x184, 1 fn
-    u8 unk_188[0x4];
+    f32 m_188;  // fieldinfer: +0x188, 1 fn (asm)
     Unk_DllTrainerCase_vtable_00004698_Poly *m_18c;  // +0x18c, 1 fn, slots called 0x4
     u8 unk_190[0x4];
     u8 m_194;  // typeinfer: +0x194, 1 fn
