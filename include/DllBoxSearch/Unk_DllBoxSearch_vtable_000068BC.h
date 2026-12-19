@@ -16,10 +16,18 @@ public:
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual ~Unk_DllBoxSearch_vtable_000068BC();  // slots 4,5 (vtables.csv: D1 0x46E4, D0 0x46C4)
-    void * m_4;  // +0x4, 1 fn
-    u8 unk_8[0x20];
+    // g6t964: built inline by the Proc ctor (DllBoxSearch:0000509C) on the Proc's heap
+    Unk_DllBoxSearch_vtable_000068BC(void *param) : m_28(0) {
+        m_4 = param;
+        m_18 = 0;
+    }
+    void * m_4;  // +0x4, 1 fn: the Proc's param
+    u8 unk_8[0x10];
+    u32 m_18;  // +0x18
+    u8 unk_1c[0xc];
     void * m_28;  // +0x28, 2 fn
     Unk_main_vtable_005DD490 m_2c;  // +0x2c: member object, the destructor destroys it (code.bin:003610B0)
+    u8 unk_44[0x8];  // the Proc allocates 0x4c bytes
 };
 
 // 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
