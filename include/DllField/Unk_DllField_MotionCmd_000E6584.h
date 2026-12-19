@@ -36,4 +36,17 @@ extern "C" __softfp void sub_DllField_00002160(void *model, u8 *key, s32 a, s32 
 extern "C" __softfp void sub_DllField_00002110(void *model, u8 *key, s32 a, s32 b, f32 t);
 //softfp-evidence: 0x000E64DC stores the float at [sp] before bl 0x2160
 extern "C" __softfp void sub_DllField_00002168(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c);
+// g6t1019: 0x000E6A6C (the second motion dispatcher) also takes its float on the stack and passes it with vstr s0, [sp]
+// to these setters; the trailing ints are what the game moves into the stack slots after the float.
+extern "C" __softfp void sub_DllField_00005BD8(void *model, u8 *key, s32 a, s32 b, f32 t);
+extern "C" __softfp void sub_DllField_00005BE0(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c, s32 d);
+extern "C" __softfp void sub_DllField_000020E0(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c, s32 d);
+extern "C" __softfp void sub_DllField_00005BE8(void *model, u8 *key, s32 a, s32 b, f32 t);
+extern "C" __softfp void sub_DllField_00002248(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c, s32 d);
+extern "C" __softfp void sub_DllField_00002108(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c);
+extern "C" __softfp void sub_DllField_000021A8(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c);
+extern "C" __softfp void sub_DllField_00002130(void *model, u8 *key, s32 a, s32 b, f32 t);
+extern "C" __softfp void sub_DllField_000021B0(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c);
+extern "C" __softfp void sub_DllField_000021C0(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c);
+extern "C" __softfp void sub_DllField_00002230(void *model, u8 *key, s32 a, s32 b, f32 t, s32 c, s32 d);
 #endif
