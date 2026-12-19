@@ -1,9 +1,9 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005E02A4.h"
 #include "proto/sub_0011F074.h"
+#include "gdata/main.h"
 
 u32 sub_00150AAC(Unk_main_vtable_005E02A4 *self);
-extern "C" u32 data_0062F804;
 
 //! 0x0043A10C Unk_main_vtable_005E02A4::~Unk_main_vtable_005E02A4@D1
 // D0 (0x0043A0B8) differs by 3 words (r0/r1 zero-store schedule); not a marker.
