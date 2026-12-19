@@ -102,16 +102,17 @@ struct ResSceneNodeData {
     ResDicData *AnimGroups() { return ResOffset<ResDicData>(&m_AnimGroupsDicOffset); }
 };
 
-// a node's children: one word, then the allocator-first array of child pointers. Destroying it detaches every
+// a node's children: the node they belong to (their parent once attached), then the allocator-first array of child
+// pointers. Destroying it detaches every
 // child (parent cleared) before the array frees its storage.
 class SceneNodeChildren {
 public:
-    SceneNodeChildren() : m_00(0) {}
-    explicit SceneNodeChildren(os::IAllocator *allocator) : m_00(0), m_Array(allocator) {}
+    SceneNodeChildren() : m_Owner(0) {}
+    explicit SceneNodeChildren(os::IAllocator *allocator) : m_Owner(0), m_Array(allocator) {}
     SceneNodeChildren(SceneNode **elements, s32 count, os::IAllocator *allocator)
-        : m_00(0), m_Array(elements, count, allocator) {}
+        : m_Owner(0), m_Array(elements, count, allocator) {}
     inline ~SceneNodeChildren();
-    u32 m_00;
+    SceneNode *m_Owner;
     nw::ut::AllocMoveArray<SceneNode *> m_Array;
 };
 
@@ -124,10 +125,13 @@ public:
     SceneNodeChildren m_Children;        // +0x10
     u8 m_Pad24[0x28 - 0x24];
     MovePtr<AnimBinding> m_AnimBinding;  // +0x28
-    u8 m_Pad30[0x3c - 0x30];
+    u8 m_Pad30[0x34 - 0x30];
+    ArrayBuffer<u32> *m_Buffer34;        // +0x34: sized like the children (fixed: m_MaxBuffer34 slots)
+    u8 m_Pad38[0x3c - 0x38];
     bool m_IsFixedSizeChildren;          // +0x3c
     bool m_IsAnimationEnabled;           // +0x3d
-    u8 m_Pad3E[0x44 - 0x3E];
+    u8 m_Pad3E[0x40 - 0x3E];
+    s32 m_MaxBuffer34;                   // +0x40
     s32 m_MaxChildren;                   // +0x44
     s32 m_MaxAnimObjectsPerGroup;        // +0x48
 };
