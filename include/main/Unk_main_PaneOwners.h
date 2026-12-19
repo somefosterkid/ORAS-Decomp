@@ -4,22 +4,12 @@
 #include "Vec3.h"
 #include "Unk_PaneBounds.h"
 #include "main/UnkSmallHelpers2.h"
+#include "../Vec2f.h"
+#include "nw/lyt/Pane.h"
 
-struct Vec2f {
-    f32 x;
-    f32 y;
-};
 Unk_PaneSize* sub_004C8C30(void* set, u32 id);
 void sub_0014EA9C(u32 a, u32 b, u32 c);
 
-namespace nw {
-namespace lyt {
-// only the call used here; the full class is reversed in nw/lyt/Layout.cpp
-struct Pane {
-    void SetTranslate(const Vec3* v);
-};
-}  // namespace lyt
-}  // namespace nw
 
 // Guessed classes: only the offsets are the game's.
 struct Unk_main_PaneOwner003485B4 {
