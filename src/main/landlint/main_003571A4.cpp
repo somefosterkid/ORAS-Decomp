@@ -5,6 +5,7 @@
 #include "main/sub_main_004C8CE0.h"
 #include "main/Unk_sub_main_003571A4_temp_r0.h"
 #include "main/Unk_sub_main_003571A4_Arg0.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -16,7 +17,6 @@ typedef unsigned long long u64;
 
 
 
-extern s32 data_0057BF9C;
 
 extern "C" void sub_main_003571A4(Unk_sub_main_003571A4_Arg0 *arg0) {
     s32 temp_r0_2;

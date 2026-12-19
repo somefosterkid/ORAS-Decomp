@@ -1,9 +1,9 @@
 //@flags: fpreg
 #include "types.h"
 #include "main/Unk_sub_003363BC_Arg0.h"
+#include "gdata/main.h"
 
 void sub_0032F224(void*, f32);
-extern f32 data_005BC1F4;
 extern u8 data_0068F8F8[];
 
 //! 0x00336904 sub_00336904

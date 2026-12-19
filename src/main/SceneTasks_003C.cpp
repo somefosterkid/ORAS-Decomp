@@ -1,11 +1,11 @@
 #include "types.h"
 #include "proto/sub_main_0044FC88.h"
 #include "Unk_main_SceneTask.h"
+#include "gdata/main.h"
 
 void sub_00361A10(Unk_SceneGfx* gfx, int a, int b, int c);
 void sub_00362AA4(Unk_SceneGfx* gfx, int a, int b, const void* c);
 void sub_0056B1D0(Unk_SceneState* scene);
-extern u8 data_00587658[];
 
 //! 0x003E5DD8 _Z10f_003E5DD8P18Unk_main_SceneTask
 void f_003E5DD8(Unk_main_SceneTask* task)

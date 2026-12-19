@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllVSDemo/DllVSDemo_DllQuery_00002C64.h"
+#include "gdata/DllVSDemo.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllVSDemo_00002D1C;
 extern s32 data_DllVSDemo_00002D20;
 extern s32 data_DllVSDemo_00003578;
 extern s32 sub_DllVSDemo_00003578;
-extern void *data_DllVSDemo_00005044;
 extern "C" s32 sub_DllVSDemo_00002C64(void **out, u32 sel)
 {
     switch (sel) {

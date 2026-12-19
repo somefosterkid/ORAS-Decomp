@@ -5,6 +5,7 @@
 #include "proto/sub_main_0040E050.h"
 #include "proto/sub_main_0040E334.h"
 #include "proto/sub_main_0040E550.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -89,7 +90,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern u8 data_0062F264;
 
 extern "C" u8 sub_main_0040DFCC(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     u8 var_r0;

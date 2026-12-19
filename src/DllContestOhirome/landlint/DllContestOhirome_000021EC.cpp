@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 
 #include "m2c_pmf.h"
-extern s32 data_DllContestOhirome_00005658;
+#include "gdata/DllContestOhirome.h"
 
 extern "C" s32 sub_DllContestOhirome_000021EC(Unk_DllContestOhirome_vtable_000034F0 *arg0) {
 

@@ -1,13 +1,13 @@
 //! 0x004EA0D0 sub_main_004EA0D0
 #include "types.h"
 #include "main/Unk_sub_main_004EA0D0_Arg0.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
 
-extern u8 data_0058DD08;
 
 //! 0x004EA0D0 sub_main_004EA0D0
 extern "C" u32 sub_main_004EA0D0(Unk_sub_main_004EA0D0_Arg0 *arg0, s32 arg1) {

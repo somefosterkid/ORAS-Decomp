@@ -1,14 +1,13 @@
 //! 0x004A6544 sub_main_004A6544
 #include "types.h"
 #include "main/Unk_sub_main_004A6544_Arg0.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
 
-extern s32 data_00580F98;
-extern s32 data_00581150;
 
 extern "C" s16 sub_main_004A6544(Unk_sub_main_004A6544_Arg0 *arg0) {
     s16 temp_r2;

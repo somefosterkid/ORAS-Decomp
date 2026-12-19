@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllContest/DllContest_DllQuery_00013334.h"
+#include "gdata/DllContest.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllContest_000133E4;
 extern s32 data_DllContest_000133E8;
 extern s32 data_DllContest_00015324;
 extern s32 sub_DllContest_00015324;
-extern void *data_DllContest_00019F84;
 extern "C" s32 sub_DllContest_00013334(void **out, u32 sel)
 {
     switch (sel) {

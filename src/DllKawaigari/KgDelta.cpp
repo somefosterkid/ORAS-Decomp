@@ -1,8 +1,6 @@
 #include "DllKawaigari/KgDelta.h"
+#include "gdata/DllKawaigari.h"
 
-extern "C" const u16 data_DllKawaigari_000DE224[];
-extern "C" const s16 data_DllKawaigari_000DE254[];
-extern "C" const s16 data_DllKawaigari_000DE23C[];
 extern "C" const u16 *const data_DllKawaigari_0010062C[];
 extern "C" const u16 *const data_DllKawaigari_001005FC[];
 

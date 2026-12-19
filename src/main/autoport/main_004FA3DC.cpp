@@ -1,5 +1,6 @@
 //! 0x004FA3DC sub_main_004FA3DC
 #include "types.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_0062FBD8;
 
 //! 0x004FA3DC sub_main_004FA3DC
 extern "C" void sub_main_004FA3DC(void) {
