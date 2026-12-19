@@ -3,7 +3,9 @@
 #define INCLUDE_PROTO_SUB_DLLPOKELIST_00007DAC_H
 
 #include "types.h"
+#include "DllPokeList/PokeListWork.h"
 
-extern "C" s32 sub_DllPokeList_00007DAC(s32 a0, s32 a1);
+// g6t1099: r0 is the list view (PokeListWork::m_3c: 8C88 and EAE8 load +0x3c of the work), r1 the setup mode byte
+extern "C" s32 sub_DllPokeList_00007DAC(PokeListFlags *view, s32 a1);
 
 #endif

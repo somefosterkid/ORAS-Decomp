@@ -95,7 +95,7 @@ extern "C" void sub_DllPokeList_0000EAE8(u8 *arg0) {
     s32 temp_r4;
     s32 temp_r5;
 
-    sub_DllPokeList_00007DAC(M2C_FIELD(arg0, s32 *, 0x3C), 0);
+    sub_DllPokeList_00007DAC(M2C_FIELD(arg0, PokeListFlags **, 0x3C), 0);
     sub_DllPokeList_000067CC(M2C_FIELD(arg0, s32 *, 0x3C), 1, 1, 0, 0);
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x44);
     temp_r5 = sub_DllPokeList_000001A4(temp_r4 + 0xC, 0);
