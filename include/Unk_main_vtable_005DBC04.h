@@ -33,7 +33,7 @@ public:
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
     u8 unk_134[0x1c];
-    u32 m_150;  // +0x150, 1 fn
+    void *m_150;  // +0x150, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_154;  // +0x154, 1 fn
     f32 m_158;  // +0x158, classgrow: game access sites
     f32 m_15c;  // +0x15c, classgrow: game access sites

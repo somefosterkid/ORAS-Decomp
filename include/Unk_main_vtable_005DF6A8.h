@@ -47,7 +47,7 @@ public:
     u8 m_52;  // +0x52, 4 fn
     u8 unk_53[0x1];
     void* m_54;  // +0x54, 4 fn
-    u32 m_58;  // +0x58, 2 fn
+    Unk_main_vtable_005DF6A8 *m_58;  // +0x58, 2 fn  // fieldinfer: was u32, 6 fn (asm)
     u32 m_5c;  // +0x5c, 2 fn
     u8 m_60;  // +0x60, 2 fn
     u8 unk_61[0x3];

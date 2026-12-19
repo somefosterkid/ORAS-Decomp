@@ -15,6 +15,9 @@ struct Unk_main_vtable_005DED90_Poly {
     virtual void vf6();
 };
 
+class Unk_main_flow_003AD7E4_A1;
+class Unk_main_vtable_005E1930;
+
 // module code.bin; vtable of 10 slots
 // RTTI: proj::motion::Motion
 //   base ...::MotionModel at +0x0 (Unk_main_vtable_005DED08)
@@ -51,10 +54,10 @@ public:
     u8 unk_27[0x1];
     u32 m_28;
     u32 m_2c;
-    u32 m_30;
+    Unk_main_flow_003AD7E4_A1 *m_30;  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_34[0x8];
-    u32 m_3c;  // +0x3c, 2 fn
-    u32 m_40;  // +0x40, 1 fn
+    Unk_main_vtable_005E1930 *m_3c;  // +0x3c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    void *m_40;  // +0x40, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_44;  // +0x44, 1 fn
     u8 m_48;  // +0x48, classgrow: game access sites
     u8 unk_49[0x1];
@@ -103,7 +106,7 @@ public:
     u32 m_104;  // +0x104, 1 fn
     u32 m_108;  // +0x108, 1 fn
     u32 m_10c;
-    u32 m_110;  // +0x110, 1 fn
+    void *m_110;  // +0x110, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_114[0x4];
     u32 m_118;  // +0x118, 1 fn
     f32 m_11c;  // +0x11c, 1 fn

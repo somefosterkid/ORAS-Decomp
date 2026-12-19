@@ -14,6 +14,8 @@ struct Unk_DllSkyTrip_vtable_0000DFA0_Poly {
     virtual void vf4(u32 a1, u32 a2);
 };
 
+class Unk_main_vtable_005E1930;
+
 // module DllSkyTrip; vtable of 9 slots
 // RTTI: app::skyTrip::MainProc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
@@ -42,18 +44,33 @@ public:
     void * m_b0;  // +0xb0, 1 fn
     void * m_b4;  // +0xb4, 2 fn
     void * m_b8;  // +0xb8, 2 fn
-    u32 m_bc;  // +0xbc, 2 fn
+    Unk_main_vtable_005E1930 *m_bc;  // +0xbc, 2 fn  // fieldinfer: was u32, 8 fn (asm)
     u32 m_c0;  // +0xc0, 1 fn
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_c4;  // +0xc4, 1 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_c8;  // +0xc8, 1 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_cc;  // +0xcc, 1 fn, slots called 0x4
     void * m_d0;  // +0xd0, 3 fn
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_d4;  // +0xd4, 2 fn, slots called 0x10
-    u8 unk_D8[0x40];
+    u32 m_d8;  // fieldinfer: +0xd8, 1 fn (asm)
+    u32 m_dc;  // fieldinfer: +0xdc, 1 fn (asm)
+    u32 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
+    u32 m_e4;  // fieldinfer: +0xe4, 1 fn (asm)
+    u32 m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
+    u32 m_ec;  // fieldinfer: +0xec, 1 fn (asm)
+    u32 m_f0;  // fieldinfer: +0xf0, 1 fn (asm)
+    u32 m_f4;  // fieldinfer: +0xf4, 1 fn (asm)
+    u32 m_f8;  // fieldinfer: +0xf8, 1 fn (asm)
+    u32 m_fc;  // fieldinfer: +0xfc, 1 fn (asm)
+    u32 m_100;  // fieldinfer: +0x100, 1 fn (asm)
+    u32 m_104;  // fieldinfer: +0x104, 1 fn (asm)
+    u32 m_108;  // fieldinfer: +0x108, 1 fn (asm)
+    u32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
+    u32 m_110;  // fieldinfer: +0x110, 1 fn (asm)
+    u32 m_114;  // fieldinfer: +0x114, 1 fn (asm)
     void *m_118;  // +0x118, classgrow: game access sites
     u8 unk_11C[0x20];
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_13c;  // +0x13c, 2 fn, slots called 0x4
-    u32 m_140;  // +0x140, 2 fn
+    void *m_140;  // +0x140, 2 fn  // fieldinfer: was u32, 6 fn (asm)
     u32 m_144;  // +0x144, 2 fn
     u32 m_148;  // +0x148, 1 fn
     u32 m_14c;  // +0x14c, 1 fn

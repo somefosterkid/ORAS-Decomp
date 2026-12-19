@@ -39,9 +39,10 @@ public:
     u8 unk_23[0x25];
     u32 m_48;  // +0x48, 1 fn
     u8 unk_4C[0x4];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x10];
+    f32 m_50;  // +0x50, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_54;  // +0x54, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_58;  // fieldinfer: +0x58, 1 fn (asm)
+    u8 unk_5C[0xc];
     u32 m_68;  // +0x68, 1 fn
     u8 unk_6C[0x4];
     Unk_main_vtable_005D8990_Poly *m_70;  // +0x70, 2 fn, slots called 0x4

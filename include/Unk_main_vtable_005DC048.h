@@ -87,7 +87,7 @@ public:
     u32 m_d4;  // +0xd4, 5 fn
     u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn
-    u32 m_e0;  // +0xe0, 2 fn
+    void *m_e0;  // +0xe0, 2 fn  // fieldinfer: was u32, 6 fn (asm)
     f32 m_e4;  // +0xe4, 3 fn
     f32 m_e8;  // +0xe8, 3 fn
     u32 m_ec;  // +0xec, 2 fn

@@ -7,16 +7,16 @@
 // offsets and widths their drafts read: 1E52C/4 10E0/0 E5F20/0 1E7A4/1 1108/0 1E8CC/1 1110/0 1118/0 ...
 struct Unk_DllField_flow_0001E52C_A2 {
     u32 m_0;
-    u32 m_4;
+    f32 m_4;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8;
     u32 m_c;
-    u32 m_10;
+    f32 m_10;  // fieldinfer: was u32, 3 fn (asm)
     u32 m_14;
     u8 m_pad0[0x30];
-    u32 m_48;
+    void *m_48;  // fieldinfer: was u32, 1 fn (asm)
     u8 m_pad1[0x60];
-    s32 m_ac;
-    s32 m_b0;
+    void *m_ac;  // fieldinfer: was s32, 1 fn (asm)
+    void *m_b0;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad2[0x2C];
     u32 m_e0;
     f32 m_e4;

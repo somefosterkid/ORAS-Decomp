@@ -6,15 +6,15 @@
 // g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: A87A0/0 A8F10/0 A8D90/0 A8E50/0 A911C/0
 struct Unk_DllBattle_flow_000A87A0_A0 {
-    s32 m_0;
+    void *m_0;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad0[0x4];
     s32 m_8;
     s32 m_c;
     s32 m_10;
     s32 m_14;
     s32 m_18;
-    u32 m_1c;
-    s32 m_20;
+    void *m_1c;  // fieldinfer: was u32, 1 fn (asm)
+    void *m_20;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad1[0xD];
     u8 m_31;
     u8 m_pad2[0x3A];

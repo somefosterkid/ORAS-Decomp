@@ -18,9 +18,10 @@ class Unk_main_vtable_005DA904 : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005DA904();  // slots 0,1
     u32 m_4;  // +0x4, 2 fn
-    u8 unk_8[0x4];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
     Unk_main_vtable_005DA904_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
-    u8 unk_10[0x34];
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u8 unk_14[0x30];
     void * m_44;  // +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
     u8 unk_4C[0x8];

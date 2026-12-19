@@ -22,7 +22,8 @@ public:
     ::Unk_main_vtable_005DA924 field_4;  // +0x4, a guess: an object, from 2 functions
     u32 field_18;  // +0x18, a guess: from 1 function
     u32 field_1C;  // +0x1c, a guess: from 1 function
-    u8 unk_20[0x1c];  // +0x20: nothing seen to use it
+    u32 m_20;  // fieldinfer: +0x20, 2 fn (asm)
+    u8 unk_24[0x18];
     u32 field_3C;  // +0x3c, a guess: from 1 function
     u8 unk_40[0x4];  // +0x40: nothing seen to use it
     void *field_44;  // +0x44, a guess: a pointer, from 2 functions

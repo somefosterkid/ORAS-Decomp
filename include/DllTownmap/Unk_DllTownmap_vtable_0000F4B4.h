@@ -52,12 +52,12 @@ public:
     Unk_DllField_vtable_00107604 *m_80;  // +0x80, classgrow: game access sites
     u32 m_84;  // typeinfer: +0x84, 1 fn
     u32 m_88;  // typeinfer: +0x88, 1 fn
-    u32 m_8c;  // typeinfer: +0x8c, 1 fn
+    f32 m_8c;  // typeinfer: +0x8c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_90[0xc];
-    u32 m_9c;  // typeinfer: +0x9c, 2 fn
+    f32 m_9c;  // typeinfer: +0x9c, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_a0;  // typeinfer: +0xa0, 2 fn
-    u32 m_a4;  // typeinfer: +0xa4, 2 fn
-    u32 m_a8;  // typeinfer: +0xa8, 1 fn
+    f32 m_a4;  // typeinfer: +0xa4, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_a8;  // typeinfer: +0xa8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     f32 m_ac;  // typeinfer: +0xac, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_b0;  // +0xb0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_b4;  // +0xb4, 2 fn

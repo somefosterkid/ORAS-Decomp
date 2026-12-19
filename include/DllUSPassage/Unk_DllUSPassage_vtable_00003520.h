@@ -102,7 +102,7 @@ public:
     void * m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
+    f32 m_2c;  // +0x2c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_30;  // +0x30, 3 fn
     u32 m_34;  // +0x34, 4 fn
     f32 m_38;  // +0x38, 1 fn

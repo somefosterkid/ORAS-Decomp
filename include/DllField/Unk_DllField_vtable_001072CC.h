@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005E1930;
+
 // module DllField; vtable of 2 slots
 // RTTI: field::FieldAreaEnv
 class Unk_DllField_vtable_0010769C;  // classgrow: pointee of a member
@@ -25,7 +27,7 @@ public:
     void *m_28;  // +0x28, classgrow: game access sites
     void *m_2c;  // +0x2c, classgrow: game access sites
     u32 m_30;  // +0x30, classgrow: game access sites
-    u32 m_34;  // +0x34, 1 fn
+    Unk_main_vtable_005E1930 *m_34;  // +0x34, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_38;  // +0x38, classgrow: game access sites
     u32 m_3c;  // +0x3c, classgrow: game access sites
     u32 m_40;  // +0x40, classgrow: game access sites

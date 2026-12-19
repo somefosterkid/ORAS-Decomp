@@ -1,6 +1,7 @@
 // typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_00012334_H
 #define INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_00012334_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -17,9 +18,7 @@ public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u32 m_4;  // +0x4, 2 fn
-    u32 m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 2 fn
+    Vec3 m_8;  // fieldinfer: +0x8, 2 fn (asm, moved as one)
     u8 unk_14[0x18];
     u16 m_2c;  // +0x2c, 2 fn
     u16 m_2e;  // +0x2e, 2 fn

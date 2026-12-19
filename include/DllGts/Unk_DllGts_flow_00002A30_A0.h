@@ -3,13 +3,15 @@
 
 #include "types.h"
 
+class Unk_DllGts_vtable_00020548;
+
 // g6t272 typeclus.py: the argument class of 6 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 2E30/0 2A30/0 11240/0 3170/0 11080/0 30F0/0
 struct Unk_DllGts_flow_00002A30_A0 {
     u8 m_pad0[0x8];
     u32 m_8;
     u8 m_pad1[0x58];
-    u32 m_64;
+    Unk_DllGts_vtable_00020548 *m_64;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_68;
     s16 m_6c;
     s16 m_6e;

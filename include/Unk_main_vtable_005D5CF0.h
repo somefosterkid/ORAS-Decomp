@@ -10,6 +10,8 @@ struct Unk_main_vtable_005D5CF0_Poly {
     virtual void vf1(u32 a1, u32 a2, u32 a3);
 };
 
+class Unk_main_vtable_005D51A8;
+
 // module code.bin; vtable of 35 slots
 // RTTI: nn::nex::PRUDPEndPoint
 //   base nn::nex::EndPoint at +0x0
@@ -49,7 +51,7 @@ public:
     virtual void vf32(u32 a1);  // slot 32 (parameters: lower bound from code)
     virtual void vf33(u32 a1);  // slot 33 (parameters: lower bound from code)
     virtual void vf34();  // slot 34
-    u32 m_4;  // +0x4, 5 fn
+    Unk_main_vtable_005D51A8 *m_4;  // +0x4, 5 fn  // fieldinfer: was u32, 7 fn (asm)
     u32 m_8;  // +0x8, 4 fn
     void *m_c;  // +0xc, classgrow: game access sites
     u8 unk_10[0x5c];
@@ -69,7 +71,7 @@ public:
     void * m_9c;  // +0x9c, 3 fn
     u32 m_a0;  // +0xa0, 1 fn
     u32 m_a4;  // +0xa4, 1 fn
-    u32 m_a8;  // +0xa8, 1 fn
+    void *m_a8;  // +0xa8, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     Unk_main_vtable_005D5CF0_Poly *m_ac;  // +0xac, 1 fn, slots called 0x4
     u8 m_b0;  // +0xb0, classgrow: game access sites
     u8 unk_B1[0x3];
@@ -100,7 +102,8 @@ public:
     void * m_130;  // +0x130, 1 fn
     u32 m_134;  // +0x134, 1 fn
     u32 m_138;  // +0x138, classgrow: game access sites
-    u8 unk_13C[0xc];
+    void *m_13c;  // fieldinfer: +0x13c, 2 fn (asm)
+    u8 unk_140[0x8];
     u8 m_148;  // +0x148, classgrow: game access sites
     u8 m_149;  // +0x149, classgrow: game access sites
     u8 m_14a;  // +0x14a, 1 fn

@@ -15,7 +15,13 @@ struct Unk_main_vtable_005DA7C0 {
     u8 m_9;  // +0x9, classgrow: game access sites
     u8 unk_A[0x2];
     void* m_c;   // +0xc [ldr]
-    u8 unk_10[0x10];  // typeinfer: object size from the allocation sites
+    u8 unk_10[0x4];
+    u32 m_14;  // fieldinfer: +0x14, 10 fn (asm)
+    void *m_18;  // fieldinfer: +0x18, 6 fn (asm)
+    u8 m_1c;  // fieldinfer: +0x1c, 7 fn (asm)
+    u8 m_1d;  // fieldinfer: +0x1d, 4 fn (asm)
+    u8 m_1e;  // fieldinfer: +0x1e, 3 fn (asm)
+    u8 unk_1F[0x1];
 };
 
 #endif

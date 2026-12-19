@@ -43,7 +43,7 @@ public:
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
-    u8 unk_7C[0x4];
+    void *m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
     Unk_DllPorocCase_vtable_00010ADC *m_80;  // classgrow: game access sites: was void *
     u32 m_84;  // +0x84, classgrow: game access sites
     void * m_88;  // +0x88, 1 fn

@@ -43,7 +43,7 @@ public:
     s8 m_18;  // +0x18, 2 fn
     u8 unk_19[0x3];
     u32 m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x4];
+    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0x4];
     void * m_2c;  // +0x2c, 1 fn
@@ -64,7 +64,10 @@ public:
     u8 unk_61[0x3];
     void * m_64;  // +0x64, 2 fn
     void * m_68;  // +0x68, 2 fn
-    u8 unk_6C[0x80];
+    u32 m_6c;  // fieldinfer: +0x6c, 16 fn (asm)
+    u32 m_70;  // fieldinfer: +0x70, 6 fn (asm)
+    u32 m_74;  // fieldinfer: +0x74, 3 fn (asm)
+    u8 unk_78[0x74];
     u16 m_ec;  // +0xec, 3 fn
     u16 m_ee;  // +0xee, 1 fn
     u8 unk_F0[0x8];
@@ -73,7 +76,7 @@ public:
     u8 m_fd;  // +0xfd, 2 fn
     u8 m_fe;  // +0xfe, 1 fn
     u8 m_ff;  // +0xff, 2 fn
-    u8 unk_100[0x4];
+    u32 m_100;  // fieldinfer: +0x100, 2 fn (asm)
     void * m_104;  // +0x104, 3 fn
     Unk_DllField_vtable_0010A878_Poly *m_108;  // +0x108, 1 fn, slots called 0x0
     void * m_10c;  // +0x10c, 3 fn

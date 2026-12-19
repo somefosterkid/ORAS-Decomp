@@ -14,7 +14,18 @@ public:
     u8 m_4;  // +0x4, 2 fn
     u8 unk_5[0x3];
     void * m_8;  // +0x8, 2 fn
-    u8 unk_C[0x20];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u8 m_11;  // fieldinfer: +0x11, 1 fn (asm)
+    u8 m_12;  // fieldinfer: +0x12, 1 fn (asm)
+    u8 unk_13[0x1];
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
+    u8 m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u8 unk_21[0x3];
+    u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
+    u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 2 fn
 };
 

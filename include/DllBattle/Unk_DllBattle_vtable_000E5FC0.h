@@ -1,10 +1,15 @@
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E5FC0_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5FC0_H
+#include "Vec3.h"
 
 #include "types.h"
 
 // Unk_DllBattle_vtable_000E5FC0 (module DllBattle, as-rev2 vtable): generated from the code of its 59 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
+
+class Unk_DllBattle_vtable_000E625C;
+class Unk_main_vtable_005DD6AC;
+class Unk_main_vtable_005E1930;
 
 class Unk_DllBattle_vtable_000E5FC0 {
 public:
@@ -68,23 +73,17 @@ public:
     virtual void vf56();  // slot 56, DllBattle:000CF6A8
     virtual void vf57();  // slot 57, DllBattle:000CF714
     virtual void vf58();  // slot 58, DllBattle:000CF70C
-    u32 m_4;  // typeinfer: +0x4, 3 fn
-    u32 m_8;  // typeinfer: +0x8, 3 fn
-    u32 m_c;  // typeinfer: +0xc, 1 fn
-    u32 m_10;  // typeinfer: +0x10, 2 fn
-    u32 m_14;  // typeinfer: +0x14, 2 fn
-    u32 m_18;  // typeinfer: +0x18, 1 fn
+    f32 m_4;  // typeinfer: +0x4, 3 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_8;  // typeinfer: +0x8, 3 fn  // fieldinfer: was u32, 1 fn (asm)
+    Vec3 m_c;  // fieldinfer: +0xc, 1 fn (asm, moved as one)
+    f32 m_18;  // typeinfer: +0x18, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_1c;  // typeinfer: +0x1c, 2 fn
     f32 m_20;  // typeinfer: +0x20, 4 fn
-    u32 m_24;  // typeinfer: +0x24, 3 fn
+    f32 m_24;  // typeinfer: +0x24, 3 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_28;  // typeinfer: +0x28, 1 fn
     f32 m_2c;  // typeinfer: +0x2c, 3 fn
-    u32 m_30;  // typeinfer: +0x30, 2 fn
-    f32 m_34;  // typeinfer: +0x34, 4 fn
-    f32 m_38;  // typeinfer: +0x38, 4 fn
-    u32 m_3c;  // typeinfer: +0x3c, 5 fn
-    f32 m_40;  // typeinfer: +0x40, 2 fn
-    f32 m_44;  // typeinfer: +0x44, 2 fn
+    Vec3 m_30;  // fieldinfer: +0x30, 1 fn (asm, moved as one)
+    Vec3 m_3c;  // fieldinfer: +0x3c, 1 fn (asm, moved as one)
     u32 m_48;  // typeinfer: +0x48, 3 fn
     s8 m_4c;  // typeinfer: +0x4c, 22 fn
     s8 m_4d;  // typeinfer: +0x4d, 2 fn
@@ -97,7 +96,9 @@ public:
     f32 m_5c;  // typeinfer: +0x5c, 2 fn
     u8 unk_60[0x4];
     u8 m_64;  // typeinfer: +0x64, 1 fn
-    u8 unk_65[0x1f];
+    u8 unk_65[0x3];
+    u32 m_68;  // fieldinfer: +0x68, 1 fn (asm)
+    u8 unk_6C[0x18];
     u8 m_84;  // typeinfer: +0x84, 3 fn
     u8 unk_85[0x3];
     u32 m_88;  // typeinfer: +0x88, 4 fn
@@ -118,11 +119,19 @@ public:
     u8 unk_C0[0x4];
     u32 m_c4;  // typeinfer: +0xc4, 1 fn
     void * m_c8;  // typeinfer: +0xc8, 1 fn
-    u8 unk_CC[0x28];
-    u32 m_f4;  // +0xf4, 3 fn
+    Unk_main_vtable_005E1930 *m_cc;  // fieldinfer: +0xcc, 2 fn (asm)
+    u32 m_d0;  // fieldinfer: +0xd0, 1 fn (asm)
+    u32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
+    Unk_main_vtable_005DD6AC *m_d8;  // fieldinfer: +0xd8, 3 fn (asm)
+    u32 m_dc;  // fieldinfer: +0xdc, 1 fn (asm)
+    u32 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
+    u8 unk_E4[0x4];
+    u32 m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
+    u8 unk_EC[0x8];
+    Unk_DllBattle_vtable_000E625C *m_f4;  // +0xf4, 3 fn  // fieldinfer: was u32, 6 fn (asm)
     u32 m_f8;  // typeinfer: +0xf8, 1 fn
-    u8 unk_FC[0x4];
-    u32 m_100;  // +0x100, 1 fn
+    void *m_fc;  // fieldinfer: +0xfc, 1 fn (asm)
+    void *m_100;  // +0x100, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u8 m_104;  // typeinfer: +0x104, 1 fn
     u8 unk_105[0x3];
     u32 m_108;  // typeinfer: +0x108, 1 fn
@@ -131,7 +140,7 @@ public:
     f32 m_11c;  // typeinfer: +0x11c, 1 fn
     f32 m_120;  // typeinfer: +0x120, 1 fn
     f32 m_124;  // typeinfer: +0x124, 1 fn
-    u8 unk_128[0x4];
+    void *m_128;  // fieldinfer: +0x128, 3 fn (asm)
     void *m_12c;  // +0x12c, 1 fn
     u8 m_130;  // typeinfer: +0x130, 1 fn
     u8 unk_131[0x3];

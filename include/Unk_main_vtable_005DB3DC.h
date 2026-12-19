@@ -21,6 +21,8 @@ struct Unk_main_vtable_005DB3DC_Poly {
     virtual void vf11(u32 a1, u32 a2, u32 a3);
 };
 
+class Unk_main_vtable_005DADA0;
+
 // module code.bin; vtable of 22 slots
 // RTTI: nw::io::RomFileStream
 //   base nw::io::FileStream at +0x0
@@ -56,7 +58,7 @@ public:
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 2 fn
     void *m_1c;  // +0x1c, classgrow: game access sites
-    u32 m_20;  // +0x20, 1 fn
+    Unk_main_vtable_005DADA0 *m_20;  // +0x20, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_24;  // +0x24, classgrow: game access sites
     u32 m_28;  // +0x28, classgrow: game access sites
     u32 m_2c;  // +0x2c, classgrow: game access sites

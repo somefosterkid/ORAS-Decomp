@@ -37,9 +37,9 @@ public:
     f32 m_40;  // +0x40, 2 fn
     f32 m_44;  // +0x44, 2 fn
     f32 m_48;  // +0x48, 2 fn
-    u32 m_4c;  // +0x4c, 2 fn
-    u32 m_50;  // +0x50, 2 fn
-    u32 m_54;  // +0x54, 2 fn
+    f32 m_4c;  // +0x4c, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_50;  // +0x50, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_54;  // +0x54, 2 fn  // fieldinfer: was u32, 2 fn (asm)
 };
 
 // 32-bit layout: at least 0x58 bytes (highest member seen); allocation sites disagree or are absent

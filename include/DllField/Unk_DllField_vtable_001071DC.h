@@ -30,9 +30,9 @@ public:
     f32 m_14;  // +0x14, 4 fn
     f32 m_18;  // +0x18, 6 fn
     f32 m_1c;  // +0x1c, 3 fn
-    u32 m_20;  // +0x20, 5 fn
-    u32 m_24;  // +0x24, 5 fn
-    u32 m_28;  // +0x28, 5 fn
+    f32 m_20;  // +0x20, 5 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_24;  // +0x24, 5 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_28;  // +0x28, 5 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_2c;  // +0x2c, 5 fn
     u32 m_30;  // +0x30, 5 fn
     u32 m_34;  // +0x34, 5 fn

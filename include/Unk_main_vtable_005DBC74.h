@@ -32,7 +32,9 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    u8 unk_134[0x14];
+    u8 unk_134[0x8];
+    void *m_13c;  // fieldinfer: +0x13c, 1 fn (asm)
+    u8 unk_140[0x8];
     Unk_main_vtable_005DBC74_Poly *m_148;  // +0x148, 1 fn, slots called 0x0
     u8 unk_14C[0x4];
     Unk_main_vtable_005DBC74_Poly *m_150;  // +0x150, 1 fn, slots called 0x0
@@ -40,17 +42,18 @@ public:
     void * m_158;  // +0x158, 1 fn
     void * m_15c;  // +0x15c, 1 fn
     Unk_main_vtable_005DBC74_Poly *m_160;  // +0x160, 1 fn, slots called 0xc
-    u32 m_164;  // +0x164, 1 fn
-    u32 m_168;  // +0x168, 1 fn
+    void *m_164;  // +0x164, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    void *m_168;  // +0x168, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_16c;  // +0x16c, 1 fn
     void * m_170;  // +0x170, 1 fn
     u32 m_174;  // +0x174, 1 fn
     Unk_main_vtable_005DBC74_Poly *m_178;  // +0x178, 1 fn, slots called 0xc
     u32 m_17c;  // +0x17c, 1 fn
     u32 m_180;  // +0x180, 1 fn
-    u32 m_184;  // +0x184, 1 fn
+    void *m_184;  // +0x184, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_188;  // +0x188, 1 fn
-    u8 unk_18C[0x69];
+    u32 m_18c;  // fieldinfer: +0x18c, 1 fn (asm)
+    u8 unk_190[0x65];
     u8 m_1f5;  // +0x1f5, 1 fn
     u8 unk_1F6[0x1];
     u8 m_1f7;  // +0x1f7, 2 fn
@@ -60,7 +63,7 @@ public:
     u32 m_204;  // +0x204, 1 fn
     u32 m_208;  // +0x208, 1 fn
     u32 m_20c;  // +0x20c, 1 fn
-    u32 m_210;  // +0x210, 1 fn
+    void *m_210;  // +0x210, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_214;  // +0x214, 1 fn
     void * m_218;  // +0x218, 3 fn
 };

@@ -8,7 +8,8 @@
 //   0001D0B4 0001D924 000D92AC 000E64B4
 class Unk_DllField_this_0001D0B4 {
 public:
-    u8 unk_0[0xc];
+    void *m_0;  // fieldinfer: +0x0, 1 fn (asm)
+    u8 unk_4[0x8];
     u32 m_C;  // 2 fn
     u8 unk_10[0x24];
     void *m_34;  // 1 fn

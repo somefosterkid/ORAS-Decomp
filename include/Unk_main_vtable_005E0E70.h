@@ -14,6 +14,8 @@ struct Unk_main_vtable_005E0E70_Poly {
     virtual void vf5();
 };
 
+class Unk_main_vtable_005E0348;
+
 // module code.bin; vtable of 18 slots
 // RTTI: poke_tool::PersonalSort
 //   base poke_tool::PokemonSort at +0x0 (Unk_main_vtable_005E0E38)
@@ -41,11 +43,23 @@ public:
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 2 fn
     void * m_c;  // +0xc, 2 fn
-    u8 unk_10[0x4];
+    void *m_10;  // fieldinfer: +0x10, 1 fn (asm)
     Unk_main_vtable_005E0E70_Poly *m_14;  // +0x14, 3 fn, slots called 0x0,0xc,0x14
-    u8 unk_18[0x1000];
+    u8 unk_18[0x4];
+    u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
+    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u8 unk_24[0x1];
+    u8 m_25;  // fieldinfer: +0x25, 1 fn (asm)
+    u8 unk_26[0xff2];
     u32 m_1018;  // +0x1018, 3 fn
-    u8 unk_101C[0xac];
+    u8 unk_101C[0x80];
+    void *m_109c;  // fieldinfer: +0x109c, 1 fn (asm)
+    u8 unk_10A0[0x4];
+    Unk_main_vtable_005E0348 *m_10a4;  // fieldinfer: +0x10a4, 1 fn (asm)
+    u8 unk_10A8[0x8];
+    u8 m_10b0;  // fieldinfer: +0x10b0, 1 fn (asm)
+    u8 m_10b1;  // fieldinfer: +0x10b1, 1 fn (asm)
+    u8 unk_10B2[0x16];
     u32 m_10c8;  // +0x10c8, 2 fn
     void * m_10cc;  // +0x10cc, 6 fn
     u8 *m_10d0;  // +0x10d0, 2 fn: byte table indexed by the caller (0x0046B5F4, 0x004F0EB4)

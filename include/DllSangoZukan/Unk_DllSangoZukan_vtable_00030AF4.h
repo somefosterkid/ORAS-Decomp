@@ -68,7 +68,9 @@ public:
     u32 m_2e0;  // +0x2e0, 1 fn
     u8 unk_2E4[0x4];
     void * m_2e8;  // +0x2e8, 1 fn
-    u8 unk_2EC[0x8c8];
+    u8 unk_2EC[0x9];
+    s8 m_2f5;  // fieldinfer: +0x2f5, 1 fn (asm)
+    u8 unk_2F6[0x8be];
     f32 m_bb4;  // +0xbb4, 1 fn
     u8 unk_BB8[0x16cc];
     f32 m_2284;  // +0x2284, 1 fn

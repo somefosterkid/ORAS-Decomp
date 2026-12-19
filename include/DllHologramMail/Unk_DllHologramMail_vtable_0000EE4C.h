@@ -78,7 +78,7 @@ public:
     u8 unk_84[0x4];
     void * m_88;  // +0x88, 4 fn
     Unk_DllHologramMail_vtable_0000EE4C_Poly *m_8c;  // +0x8c, 3 fn, slots called 0x18,0x1c,0x24
-    u8 unk_90[0x4];
+    void *m_90;  // fieldinfer: +0x90, 1 fn (asm)
     u32 m_94;  // +0x94, 1 fn
     void * m_98;  // +0x98, 4 fn
     u32 m_9c;  // +0x9c, 1 fn
@@ -94,7 +94,7 @@ public:
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x2];
     Unk_DllHologramMail_vtable_0000EE4C_Poly *m_b8;  // +0xb8, 1 fn, slots called 0x4
-    u32 m_bc;  // +0xbc, 1 fn
+    Unk_DllHologramMail_vtable_0000EE4C *m_bc;  // +0xbc, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void * m_c0;  // +0xc0, 1 fn
 };
 

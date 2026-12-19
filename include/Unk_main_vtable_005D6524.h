@@ -21,7 +21,13 @@ public:
 
     u32 m_4;  // +0x4, classgrow: game access sites
     Unk_main_vtable_005D6524_Cont m_8;
-    u8 unk_18[0x60];  // typeinfer: highest offset the code touches
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
+    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u8 m_24;  // fieldinfer: +0x24, 1 fn (asm)
+    u8 unk_25[0x3];
+    u32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
+    u8 unk_2C[0x4c];
 };
 
 #endif

@@ -9,7 +9,9 @@
 class Unk_DllField_this_0001BBFC {
 public:
     u8 m_0;  // 1 fn
-    u8 unk_1[0x3];
+    u8 unk_1[0x1];
+    u8 m_2;  // fieldinfer: +0x2, 1 fn (asm)
+    u8 unk_3[0x1];
     u32 m_4;  // 1 fn
     u8 unk_8[0x8];
     u8 m_10;  // 1 fn
@@ -31,19 +33,32 @@ public:
     u32 m_58;  // 1 fn
     u32 m_5C;  // 1 fn
     f32 m_60;  // fieldinfer: +0x60, 1 fn (asm)
-    u8 unk_64[0x1c];
+    u8 unk_64[0x4];
+    u8 m_68;  // fieldinfer: +0x68, 1 fn (asm)
+    u8 unk_69[0x17];
     u32 m_80;  // 1 fn
     u32 m_84;  // 1 fn
     u32 m_88;  // 1 fn
     u32 m_8C;  // 2 fn
-    u8 unk_90[0x34];
+    u8 unk_90[0xc];
+    u32 m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
+    u32 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
+    u8 unk_A4[0x20];
     u32 m_C4;  // 1 fn
-    u8 unk_C8[0x50];
+    u8 unk_C8[0x10];
+    u32 m_d8;  // fieldinfer: +0xd8, 1 fn (asm)
+    u8 unk_DC[0x2c];
+    u32 m_108;  // fieldinfer: +0x108, 1 fn (asm)
+    f32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
+    f32 m_110;  // fieldinfer: +0x110, 1 fn (asm)
+    f32 m_114;  // fieldinfer: +0x114, 1 fn (asm)
     f32 m_118;  // fieldinfer: +0x118, 1 fn (asm)
     u8 unk_11C[0x4];
     f32 m_120;  // fieldinfer: +0x120, 1 fn (asm)
     f32 m_124;  // fieldinfer: +0x124, 1 fn (asm)
-    u8 unk_128[0x8d8];
+    u8 unk_128[0x14];
+    u8 m_13c;  // fieldinfer: +0x13c, 1 fn (asm)
+    u8 unk_13D[0x8c3];
     u32 m_A00;  // 1 fn
     u8 unk_A04[0x8d];
     u8 m_A91;  // 1 fn

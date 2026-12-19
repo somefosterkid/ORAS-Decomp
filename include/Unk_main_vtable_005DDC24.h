@@ -4,6 +4,8 @@
 #include "types.h"
 #include "Unk_main_vtable_005DD9E4.h"
 
+class Unk_main_vtable_005E0348;
+
 struct Unk_main_vtable_005DDC24 : Unk_main_vtable_005DD9E4 {
     virtual ~Unk_main_vtable_005DDC24();
     virtual void vf2();
@@ -17,7 +19,9 @@ struct Unk_main_vtable_005DDC24 : Unk_main_vtable_005DD9E4 {
     virtual void v7();
     int m_8;
     void *m_c;
-    u8 unk_10[0xc];  // size 0x1c: the array stride in DllUSGymEsper (__aeabi_vec_dtor 0x1c) and the owners' layouts (g6t944)
+    Unk_main_vtable_005E0348 *m_10;  // fieldinfer: +0x10, 4 fn (asm)
+    u32 m_14;  // fieldinfer: +0x14, 2 fn (asm)
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
 };
 
 #endif

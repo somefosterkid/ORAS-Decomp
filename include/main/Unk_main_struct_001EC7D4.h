@@ -11,7 +11,7 @@ struct Unk_main_struct_001EC7D4 {
     s8 m_c;
     u8 unk_D[0x3];
     s32 m_10;
-    u8 unk_14[0x4];
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
     u8 m_18;
     u8 unk_19[0xB];
 };

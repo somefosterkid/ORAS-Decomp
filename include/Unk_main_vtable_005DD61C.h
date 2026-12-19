@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005DE48C.h"
 
 
+class Unk_main_vtable_005E1930;
+
 // module code.bin; vtable of 6 slots
 // RTTI: ...::ArcFileReadThread
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
@@ -24,11 +26,11 @@ public:
     void * m_28;  // +0x28, 1 fn
     void * m_2c;  // +0x2c, 1 fn
     void * m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
+    Unk_main_vtable_005E1930 *m_34;  // +0x34, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_38;  // +0x38, 1 fn
     u8 unk_39[0x3];
     u32 m_3c;  // +0x3c, 1 fn
-    u32 m_40;  // +0x40, 1 fn
+    Unk_main_vtable_005E1930 *m_40;  // +0x40, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_44;  // +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
 };

@@ -50,16 +50,19 @@ public:
     u8 unk_58[0x10];
     u32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 3 fn
-    u8 unk_70[0x4];
+    void *m_70;  // fieldinfer: +0x70, 1 fn (asm)
     Unk_main_vtable_005D83CC_Poly *m_74;  // +0x74, 1 fn, slots called 0x4
     u8 unk_78[0x4];
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
     u8 unk_84[0x8];
     Unk_main_vtable_005D83CC_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x8,0xc,0x10
-    u8 unk_90[0x40];
+    u8 unk_90[0x18];
+    u8 m_a8;  // fieldinfer: +0xa8, 2 fn (asm)
+    u8 unk_A9[0x27];
     Unk_Rec_main_vtable_005D83CC_D0 m_d0;  // fieldinfer: +0xd0, 1 fn (membertypes: game copies 3 words as one object)
-    u8 unk_DC[0x38];
+    u32 m_dc;  // fieldinfer: +0xdc, 2 fn (draft)
+    u8 unk_E0[0x34];
     u32 m_114;  // +0x114, 1 fn
     u8 unk_118[0x10];
     u32 m_128;  // +0x128, 1 fn

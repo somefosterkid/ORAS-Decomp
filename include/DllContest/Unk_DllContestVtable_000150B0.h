@@ -1,6 +1,7 @@
 // typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLCONTESTVTABLE_000150B0_H
 #define INCLUDE_UNK_DLLCONTESTVTABLE_000150B0_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -16,12 +17,12 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u32 m_4;  // +0x4, 1 fn
+    void *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    void *m_c;  // +0xc, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18, 1 fn
+    void *m_14;  // +0x14, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    void *m_18;  // +0x18, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
@@ -36,7 +37,7 @@ public:
     u32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn
     u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
+    void *m_54;  // +0x54, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
@@ -53,7 +54,7 @@ public:
     u32 m_8c;  // +0x8c, 1 fn
     u32 m_90;  // +0x90, 1 fn
     u32 m_94;  // +0x94, 1 fn
-    u32 m_98;  // +0x98, 1 fn
+    void *m_98;  // +0x98, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_9c;  // +0x9c, 1 fn
     u32 m_a0;  // +0xa0, 1 fn
     u32 m_a4;  // +0xa4, 1 fn
@@ -71,9 +72,7 @@ public:
     u8 unk_D1[0x3];
     u32 m_d4;  // +0xd4, 1 fn
     f32 m_d8;  // +0xd8, 1 fn
-    f32 m_dc;  // +0xdc, 1 fn
-    f32 m_e0;  // +0xe0, 1 fn
-    f32 m_e4;  // +0xe4, 1 fn
+    Vec3 m_dc;  // fieldinfer: +0xdc, 2 fn (asm, moved as one)
     u32 m_e8;  // +0xe8, 2 fn
 };
 

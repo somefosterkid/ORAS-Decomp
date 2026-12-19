@@ -1,6 +1,7 @@
 // thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLSKYTRIP_THIS_00002C14_H
 #define INCLUDE_UNK_DLLSKYTRIP_THIS_00002C14_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -24,9 +25,7 @@ public:
     void *m_2C;  // 3 fn
     u32 m_30;  // 2 fn
     u8 unk_34[0x3c];
-    f32 m_70;  // 4 fn
-    f32 m_74;  // 4 fn
-    f32 m_78;  // 4 fn
+    Vec3 m_70;  // fieldinfer: +0x70, 4 fn (asm, moved as one)
     f32 m_7C;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 

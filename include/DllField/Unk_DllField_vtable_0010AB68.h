@@ -21,7 +21,7 @@ public:
     void * m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn
     u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
+    void *m_54;  // +0x54, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_58;  // +0x58, classgrow: game access sites
     u8 m_5c;  // +0x5c, 1 fn
 };

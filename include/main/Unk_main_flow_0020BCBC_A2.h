@@ -3,11 +3,13 @@
 
 #include "types.h"
 
+class Unk_TaskSlot;
+
 // g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 20BCBC/2 217DB4/2 20D038/2 241CCC/2 241E8C/2
 struct Unk_main_flow_0020BCBC_A2 {
     u8 m_pad0[0x58];
-    u32 m_58;
+    Unk_TaskSlot *m_58;  // fieldinfer: was u32, 4 fn (asm)
     u8 m_pad1[0x28];
     u8 m_84;
     u8 m_pad2[0x7];

@@ -10,19 +10,23 @@ struct Unk_main_vtable_005DD460_Poly {
     virtual void vf1(u32 a1);
 };
 
+class Unk_main_vtable_005DCC20;
+class Unk_main_vtable_005E1930;
+
 // module code.bin; vtable of 2 slots
 // RTTI: app::tool::ZukanNavi
 class Unk_main_vtable_005DD460 {
 public:
     Unk_main_vtable_005DD460(u32 a1);  // ctor code.bin:003607AC
     virtual ~Unk_main_vtable_005DD460();  // slots 0,1
-    u32 m_4;  // +0x4, 1 fn
+    Unk_main_vtable_005E1930 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0xc];
+    u8 unk_C[0x8];
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
     Unk_main_vtable_005DD460_Poly *m_18;  // +0x18, 3 fn, slots called 0x4
     Unk_main_vtable_005DD460_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x4
     u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
+    Unk_main_vtable_005DCC20 *m_24;  // +0x24, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void * m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn

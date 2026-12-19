@@ -7,10 +7,10 @@
 // offsets and widths their drafts read: 3310/0 6B90/0 6884/0 3718/0 67F0/0 778/0
 struct Unk_DllPuzzle_flow_00003310_A0 {
     u8 m_pad0[0x34];
-    s32 m_34;
+    void *m_34;  // fieldinfer: was s32, 1 fn (asm)
     s8 m_38;
     u8 m_pad1[0xB];
-    u32 m_44;
+    void *m_44;  // fieldinfer: was u32, 3 fn (asm)
     u8 m_pad2[0x48];
     u32 m_90;
     u8 m_pad3[0x30];

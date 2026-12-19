@@ -46,7 +46,8 @@ public:
     u8 unk_168[0x440];
     u32 m_5a8;  // +0x5a8, 1 fn
     u32 m_5ac;  // +0x5ac, 1 fn
-    u8 unk_5B0[0x10];
+    u8 m_5b0;  // fieldinfer: +0x5b0, 2 fn (draft)
+    u8 unk_5B1[0xf];
     u8 m_5c0;  // +0x5c0, 1 fn
     u8 unk_5C1[0x3];
     u32 m_5c4;  // +0x5c4, 1 fn

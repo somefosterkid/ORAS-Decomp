@@ -16,6 +16,8 @@ struct Unk_main_vtable_005DECDC_Poly {
     virtual void vf7();
 };
 
+class Unk_main_flow_0011CE58_A0;
+
 // module code.bin; vtable of 9 slots
 class Unk_main_vtable_005DECDC {
 public:
@@ -39,7 +41,7 @@ public:
     void * m_30;  // +0x30, 1 fn
     u8 unk_34[0x8];
     Unk_main_vtable_005DECDC_Poly *m_3c;  // +0x3c, 2 fn, slots called 0x1c
-    u32 m_40;  // +0x40, 1 fn
+    void *m_40;  // +0x40, 1 fn  // fieldinfer: was u32, 7 fn (asm)
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x2];
     u16 m_4a;  // +0x4a, 1 fn
@@ -58,7 +60,13 @@ public:
     u8 m_7c;  // +0x7c, 2 fn
     u8 unk_7D[0x47];
     u8 m_c4;  // +0xc4, 1 fn
-    u8 unk_C8[0xb4];  // typeinfer: highest offset the code touches
+    u8 unk_C8[0x3c];
+    u32 m_104;  // fieldinfer: +0x104, 1 fn (asm)
+    u32 m_108;  // fieldinfer: +0x108, 1 fn (asm)
+    u8 unk_10C[0x4];
+    u32 m_110;  // fieldinfer: +0x110, 1 fn (asm)
+    u8 unk_114[0x64];
+    Unk_main_flow_0011CE58_A0 *m_178;  // fieldinfer: +0x178, 11 fn (asm)
 };
 
 // 32-bit layout: at least 0xc5 bytes (highest member seen); allocation sites disagree or are absent

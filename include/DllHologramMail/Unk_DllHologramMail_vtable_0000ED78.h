@@ -35,7 +35,8 @@ public:
     virtual void vf6();  // slot 6 (overrides the base)
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_20;  // +0x20, 4 fn, slots called 0x18
     void * m_24;  // +0x24, 2 fn
-    u8 unk_28[0x2];
+    u8 m_28;  // fieldinfer: +0x28, 2 fn (asm)
+    u8 m_29;  // fieldinfer: +0x29, 1 fn (asm)
     u8 m_2a;  // +0x2a, 2 fn
     u8 unk_2B[0x5];
     Unk_main_vtable_005DD490 m_30;  // +0x30, its destructor is called by ours (vtproc)

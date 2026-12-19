@@ -6,6 +6,8 @@
 #include "Unk_main_RootObject.h"
 
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 2 slots
 // RTTI: ...::UpdateContextMap
 //   base nn::nex::RootObject at +0x0
@@ -13,7 +15,7 @@ class Unk_main_vtable_005D6C8C : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005D6C8C();  // slots 0,1
     void * m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
+    Unk_main_vtable_005DDC08 *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_C[0x8];
     void * m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn

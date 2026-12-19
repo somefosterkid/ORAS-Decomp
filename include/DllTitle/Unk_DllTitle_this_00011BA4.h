@@ -23,10 +23,12 @@ public:
     u8 unk_2D[0x10b];
     u32 m_138;  // 1 fn
     u32 m_13C;  // 1 fn
-    u8 unk_140[0x8];
+    u32 m_140;  // fieldinfer: +0x140, 1 fn (asm)
+    u32 m_144;  // fieldinfer: +0x144, 1 fn (asm)
     u32 m_148;  // 1 fn
     u32 m_14C;  // 1 fn
-    u8 unk_150[0x8];
+    u32 m_150;  // fieldinfer: +0x150, 2 fn (asm)
+    u32 m_154;  // fieldinfer: +0x154, 1 fn (asm)
     u32 m_158;  // 1 fn
     u8 unk_15C[0x54];
     u32 m_1B0;  // 4 fn

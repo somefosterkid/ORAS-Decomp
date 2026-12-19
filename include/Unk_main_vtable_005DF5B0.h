@@ -15,6 +15,8 @@ struct Unk_main_vtable_005DF5B0_Poly {
     virtual void vf6(u32 a1, u32 a2);
 };
 
+class Unk_main_vtable_005DF560;
+
 // module code.bin; vtable of 5 slots
 // RTTI: ...::InteractiveObject
 //   base ...::ScriptObject at +0x0
@@ -32,7 +34,7 @@ public:
     u16 m_8c;  // +0x8c, 1 fn
     u16 m_8e;  // +0x8e, 1 fn
     void * m_90;  // +0x90, 2 fn
-    u32 m_94;  // +0x94, 1 fn
+    Unk_main_vtable_005DF560 *m_94;  // +0x94, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_98;  // +0x98, 2 fn
 };
 

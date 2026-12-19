@@ -109,7 +109,7 @@ public:
     u32 m_10;  // +0x10
     void* m_14;  // +0x14
     u8 m_pad18[0x4];  // +0x18
-    u32 m_1c;  // +0x1C
+    void *m_1c;  // +0x1C  // fieldinfer: was u32, 2 fn (asm)
     u32 m_20;  // +0x20
     u32 m_24;  // +0x24
     void* m_28;  // +0x28
@@ -127,7 +127,7 @@ public:
     void* m_6c;  // +0x6C
     void* m_70;  // +0x70
     u32 m_74;  // +0x74
-    u32 m_78;  // +0x78
+    void *m_78;  // +0x78  // fieldinfer: was u32, 2 fn (asm)
     u32 m_7c;  // +0x7C
     void* m_80;  // +0x80
     F32x8 m_block84;  // +0x84

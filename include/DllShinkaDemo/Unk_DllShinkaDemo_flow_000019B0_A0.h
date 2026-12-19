@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: 2C94/0 19B0/0 2FA4/1
 struct Unk_DllShinkaDemo_flow_000019B0_A0 {
     u8 m_pad0[0x8];
-    u32 m_8;
+    void *m_8;  // fieldinfer: was u32, 2 fn (asm)
     u8 m_pad1[0x4];
     u32 m_10;
     u32 m_14;

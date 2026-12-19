@@ -45,7 +45,9 @@ public:
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // typeinfer: +0x30, 2 fn
-    u8 unk_34[0xc];
+    u8 unk_34[0x5];
+    u8 m_39;  // fieldinfer: +0x39, 2 fn (asm)
+    u8 unk_3A[0x6];
     Unk_DllSecretBaseQR_vtable_000054D8_Poly *m_40;  // +0x40, 6 fn, slots called 0x18
     void * m_44;  // typeinfer: +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
@@ -66,7 +68,9 @@ public:
     void * m_8c;  // typeinfer: +0x8c, 1 fn
     u8 m_90;  // typeinfer: +0x90, 2 fn
     u8 m_91;  // typeinfer: +0x91, 1 fn
-    u8 unk_92[0x26];
+    u8 unk_92[0xe];
+    u32 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
+    u8 unk_A4[0x14];
     u8 m_b8;  // +0xb8, 2 fn
     u8 m_b9;  // typeinfer: +0xb9, 1 fn
     u8 unk_BA[0x1];
@@ -98,7 +102,14 @@ public:
     void * m_1d0;  // +0x1d0, 3 fn
     u8 m_1d4;  // typeinfer: +0x1d4, 2 fn
     u8 m_1d5;  // +0x1d5, 1 fn
-    u8 unk_1D8[0x40];  // typeinfer: highest offset the code touches
+    u8 unk_1D8[0x1c];
+    u32 m_1f4;  // fieldinfer: +0x1f4, 1 fn (asm)
+    u8 unk_1F8[0xc];
+    void *m_204;  // fieldinfer: +0x204, 1 fn (asm)
+    u32 m_208;  // fieldinfer: +0x208, 1 fn (asm)
+    u32 m_20c;  // fieldinfer: +0x20c, 1 fn (asm)
+    u8 unk_210[0x4];
+    u32 m_214;  // fieldinfer: +0x214, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x1d6 bytes (highest member seen); allocation sites disagree or are absent

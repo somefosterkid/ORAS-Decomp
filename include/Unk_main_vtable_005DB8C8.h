@@ -21,7 +21,7 @@ struct Unk_main_vtable_005DB8C8 {
     virtual bool vf11();
     virtual void vf12();
 
-    u32 m_4;   // +0x4 [ldr,str]
+    void *m_4;   // +0x4 [ldr,str]  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8;   // +0x8 [ldr,str]
     void* m_c;   // +0xc [ldr,str]
     void* m_10;   // +0x10 [ldr,str]

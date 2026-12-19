@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: 2B758C/0 2B57FC/1 2B4BF8/1 2B7730/0 2B7AE4/0 2B7FA4/0
 struct Unk_main_flow_002B4BF8_A1 {
     s32 m_0;
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 2 fn (asm)
     s32 m_8;
 };
 

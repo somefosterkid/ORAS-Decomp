@@ -33,13 +33,17 @@ struct Unk_main_vtable_005DA7E0_Poly {
     virtual void vf24(u32 a1, u32 a2);
 };
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 2 slots
 // RTTI: nn::nex::DOCore
 //   base ...::PseudoSingleton at +0x0 (Unk_main_vtable_005D65D8)
 class Unk_main_vtable_005DA7E0 {
 public:
     virtual ~Unk_main_vtable_005DA7E0();  // slots 0,1
-    u8 unk_4[0x10];
+    Unk_main_vtable_005DDC08 *m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u8 unk_8[0x8];
+    void *m_10;  // fieldinfer: +0x10, 1 fn (asm)
     Unk_main_vtable_005DA7E0_Poly *m_14;  // +0x14, 1 fn, slots called 0x4
     Unk_main_vtable_005DA7E0_Poly *m_18;  // +0x18, 1 fn, slots called 0x4
     Unk_main_vtable_005DA7E0_Poly *m_1c;  // +0x1c, 1 fn, slots called 0x4

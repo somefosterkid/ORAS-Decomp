@@ -14,6 +14,8 @@ class Unk_DllField_flow_00072EE4_A0;
 class Unk_DllField_this_000D634C;
 class Unk_DllField_vtable_0010A8CC;
 
+class Unk_main_vtable_005DE89C;
+
 // module DllField; vtable of 6 slots
 // RTTI: ...::FM_Pmn
 //   base ...::FM_Base at +0x0 (Unk_DllField_vtable_0010B06C)
@@ -90,7 +92,7 @@ public:
     u16 m_146;  // fieldinfer: +0x146, 1 fn (asm)
     u8 m_148;  // fieldinfer: +0x148, 3 fn (asm)
     u8 unk_149[0x3];
-    u32 m_14c;  // fieldinfer: +0x14c, 8 fn (asm)
+    Unk_main_vtable_005DE89C *m_14c;  // fieldinfer: +0x14c, 8 fn (asm)  // fieldinfer: was u32, 8 fn (asm)
     u32 m_150;  // fieldinfer: +0x150, 2 fn (asm)
     u8 m_154;  // fieldinfer: +0x154, 2 fn (asm)
     u8 unk_155[0x3];

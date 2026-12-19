@@ -39,7 +39,7 @@ public:
     void * m_38;  // +0x38, 1 fn
     void * m_3c;  // +0x3c, 3 fn
     Unk_DllSequence_vtable_00017D78_Poly *m_40;  // +0x40, 3 fn, slots called 0x4
-    u32 m_44;  // +0x44, 1 fn
+    void *m_44;  // +0x44, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     Unk_DllSequence_vtable_00017D78_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
     u32 m_4c;  // +0x4c, 1 fn
 };

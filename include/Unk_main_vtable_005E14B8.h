@@ -72,6 +72,9 @@ struct Unk_main_vtable_005E14B8_Poly {
     virtual void vf63();
 };
 
+class Unk_main_vtable_005DDCC8;
+class Unk_main_vtable_005E0348;
+
 // module code.bin; vtable of 18 slots
 // RTTI: ...::EffectMist
 //   base ...::EffectFallBase at +0x0
@@ -127,8 +130,8 @@ public:
     u32 m_84;  // +0x84, 1 fn
     u32 m_88;  // +0x88, 3 fn
     u32 m_8c;  // +0x8c, 1 fn
-    u32 m_90;  // +0x90, 1 fn
-    u32 m_94;  // +0x94, 2 fn
+    Unk_main_vtable_005E0348 *m_90;  // +0x90, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    void *m_94;  // +0x94, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 m_98;  // +0x98, 2 fn
     u8 m_99;  // +0x99, 4 fn
     u8 m_9a;  // +0x9a, 1 fn
@@ -140,7 +143,7 @@ public:
     Unk_main_vtable_005E14B8_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x4
     u8 unk_AC[0x20];
     f32 m_cc;  // +0xcc, 1 fn
-    u32 m_d0;  // +0xd0, 4 fn
+    f32 m_d0;  // +0xd0, 4 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_d4;  // +0xd4, 4 fn
     Unk_main_vtable_005E14B8_Poly *m_d8;  // +0xd8, 1 fn, slots called 0x4
     Unk_main_vtable_005E14B8_Poly *m_dc;  // +0xdc, 1 fn, slots called 0x4
@@ -155,7 +158,7 @@ public:
     u8 m_f9;  // +0xf9, 7 fn
     u8 m_fa;  // +0xfa, 3 fn
     u8 unk_FB[0x1];
-    u32 m_fc;  // +0xfc, 2 fn
+    Unk_main_vtable_005DDCC8 *m_fc;  // +0xfc, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_100;  // +0x100, 1 fn
     u32 m_104;  // +0x104, 1 fn
     u32 m_108;  // +0x108, 1 fn

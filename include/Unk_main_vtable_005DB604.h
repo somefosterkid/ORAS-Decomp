@@ -41,7 +41,7 @@ public:
     u32 m_234;  // +0x234, 1 fn
     u8 unk_238[0x4];
     Unk_main_vtable_005DB604_Poly *m_23c;  // +0x23c, 2 fn, slots called 0x8,0xc
-    u32 m_240;  // +0x240, 2 fn
+    void *m_240;  // +0x240, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_244;  // +0x244, 2 fn
     u32 m_248;  // +0x248, 1 fn
     u32 m_24c;  // +0x24c, 1 fn

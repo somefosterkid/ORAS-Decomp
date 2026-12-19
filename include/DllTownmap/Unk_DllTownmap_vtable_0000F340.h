@@ -68,16 +68,17 @@ public:
     virtual void input6();  // slot 17
     void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F340_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
-    u8 unk_88[0x4];
+    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
     u32 m_8c;  // +0x8c, 1 fn
-    u8 unk_90[0x4];
+    u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
     Unk_DllTownmap_vtable_0000F340_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
     void * m_98;  // +0x98, 4 fn
     void * m_9c;  // +0x9c, 2 fn
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn
-    u8 unk_A8[0xc];
+    u8 unk_A8[0x8];
+    void *m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
     u8 m_b4;  // +0xb4, 2 fn
     u8 m_b5;  // +0xb5, 2 fn
     u8 unk_B6[0x2];

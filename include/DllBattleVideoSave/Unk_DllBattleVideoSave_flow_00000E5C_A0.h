@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: 1404/0 1640/0 E5C/0 173C/1 1880/0 173C/0
 struct Unk_DllBattleVideoSave_flow_00000E5C_A0 {
     u8 m_pad0[0x38];
-    s32 m_38;
+    void *m_38;  // fieldinfer: was s32, 4 fn (asm)
     u8 m_pad1[0x14];
     s32 m_50;
     u32 m_54;

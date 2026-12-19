@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_DllTradelistVtable_0000DC68;
+
 class Unk_DllTradelistVtable_0000DB94 {
 public:
     Unk_DllTradelistVtable_0000DB94();  // a constructor, DllTradelist:0000B6F8: it reads nothing but this (ctors.csv)
@@ -32,7 +34,14 @@ public:
     u32 m_273c;  // typeinfer: +0x273c, 4 fn
     u8 unk_2740[0x14];
     u8 field_2754;  // +0x2754, a guess: from 1 function
-    u8 unk_2758[0x51c];  // typeinfer: highest offset the code touches
+    u32 m_2758;  // fieldinfer: +0x2758, 5 fn (asm)
+    u8 unk_275C[0x140];
+    u16 m_289c;  // fieldinfer: +0x289c, 2 fn (asm)
+    u8 unk_289E[0x3c6];
+    Unk_DllTradelistVtable_0000DC68 *m_2c64;  // fieldinfer: +0x2c64, 5 fn (asm)
+    u32 m_2c68;  // fieldinfer: +0x2c68, 1 fn (asm)
+    void *m_2c6c;  // fieldinfer: +0x2c6c, 2 fn (asm)
+    u32 m_2c70;  // fieldinfer: +0x2c70, 1 fn (asm)
 };
 
 #endif

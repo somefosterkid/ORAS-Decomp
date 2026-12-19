@@ -14,7 +14,7 @@ struct Unk_DllDendouDemo_flow_000007CC_A0 {
     u8 m_pad1[0x8];
     u32 m_20;
     s32 m_24;
-    s32 m_28;
+    void *m_28;  // fieldinfer: was s32, 4 fn (asm)
     u8 m_pad2[0x4];
     s32 m_30;
 };

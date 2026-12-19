@@ -23,15 +23,15 @@ struct Unk_DllTitle_flow_00011778_A0 {
     u8 m_pad2[0x4];
     s32 m_3c;
     u8 m_pad3[0x4];
-    u32 m_44;
-    u32 m_48;
+    void *m_44;  // fieldinfer: was u32, 2 fn (asm)
+    void *m_48;  // fieldinfer: was u32, 5 fn (asm)
     s32 m_4c;
     s32 m_50;
-    s32 m_54;
-    s32 m_58;
+    void *m_54;  // fieldinfer: was s32, 3 fn (asm)
+    void *m_58;  // fieldinfer: was s32, 3 fn (asm)
     s32 m_5c;
-    u32 m_60;
-    u32 m_64;
+    void *m_60;  // fieldinfer: was u32, 4 fn (asm)
+    void *m_64;  // fieldinfer: was u32, 4 fn (asm)
     u8 m_pad4[0x8];
     s32 m_70;
     u32 m_74;

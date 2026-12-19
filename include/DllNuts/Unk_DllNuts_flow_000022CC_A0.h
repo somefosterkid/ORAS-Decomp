@@ -1,5 +1,6 @@
 #ifndef G6_UNK_DLLNUTS_FLOW_000022CC_A0_H
 #define G6_UNK_DLLNUTS_FLOW_000022CC_A0_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -9,13 +10,11 @@ struct Unk_DllNuts_flow_000022CC_A0 {
     u8 m_pad0[0xC];
     u32 m_c;
     u8 m_pad1[0x4];
-    s32 m_14;
+    void *m_14;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_18;
     u8 m_pad2[0x16B];
     s32 m_184;
-    f32 m_188;
-    f32 m_18c;
-    f32 m_190;
+    Vec3 m_188;  // fieldinfer: +0x188, 2 fn (asm, moved as one)
 };
 
 #endif

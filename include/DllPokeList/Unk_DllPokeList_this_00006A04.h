@@ -19,7 +19,7 @@ public:
     u8 m_48;  // 1 fn
     u8 unk_49[0xf];
     void *m_58;  // 1 fn
-    u32 m_5C;  // 1 fn
+    Unk_DllPokeList_this_00006A04 *m_5C;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x60 bytes (highest member seen); allocation size unknown

@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 
+class Unk_main_vtable_005DEF8C;
+
 // module code.bin; vtable of 6 slots
 // RTTI: (long name, see classgraph.json)
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
@@ -21,7 +23,7 @@ public:
     u16 m_20;  // +0x20, 1 fn
     u16 m_22;  // +0x22, 1 fn
     u8 unk_24[0x54];
-    u32 m_78;  // +0x78, 1 fn
+    Unk_main_vtable_005DEF8C *m_78;  // +0x78, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void * m_7c;  // +0x7c, 1 fn
 };
 

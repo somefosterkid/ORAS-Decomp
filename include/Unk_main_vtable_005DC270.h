@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DADA0;
+
 // module code.bin; vtable of 6 slots
 // RTTI: ...::RomSoundArchive
 //   base ...::FsSoundArchiveBase at +0x0
@@ -21,7 +23,7 @@ public:
     u8 m_c;  // +0xc, 1 fn
     u8 m_d;  // +0xd, 1 fn
     u8 unk_E[0x112];
-    u32 m_120;  // +0x120, 1 fn
+    Unk_main_vtable_005DADA0 *m_120;  // +0x120, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_124[0x68];
     u32 m_18c;  // +0x18c, 1 fn
     u8 m_190;  // +0x190, 3 fn

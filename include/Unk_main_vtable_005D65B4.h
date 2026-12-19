@@ -19,9 +19,14 @@ public:
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 3 fn
     u8 m_c;  // +0xc, 2 fn
-    u8 unk_D[0x87];
+    u8 m_d;  // fieldinfer: +0xd, 6 fn (asm)
+    u8 unk_E[0x2];
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u8 m_14;  // fieldinfer: +0x14, 3 fn (asm)
+    u8 unk_15[0x7f];
     u32 m_94;  // +0x94, 1 fn
-    u8 unk_98[0x44];
+    u8 m_98;  // fieldinfer: +0x98, 2 fn (asm)
+    u8 unk_99[0x43];
     u8 m_dc;  // +0xdc, 1 fn
 };
 

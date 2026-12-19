@@ -35,7 +35,7 @@ public:
     u8 m_69;  // 1 fn
     u8 m_6A;  // 1 fn
     u8 m_6B;  // 1 fn
-    u32 m_6C;  // 2 fn
+    void *m_6C;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_70;  // 2 fn
 };
 

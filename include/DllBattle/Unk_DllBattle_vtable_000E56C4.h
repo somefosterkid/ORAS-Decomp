@@ -171,9 +171,9 @@ public:
     u32 m_b4;  // +0xb4, 1 fn
     u8 m_b8;  // +0xb8, 1 fn
     u8 unk_B9[0x3];
-    u32 m_bc;  // +0xbc, 1 fn
-    u32 m_c0;  // +0xc0, 1 fn
-    u32 m_c4;  // +0xc4, 1 fn
+    f32 m_bc;  // +0xbc, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_c0;  // +0xc0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_c4;  // +0xc4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_c8;  // +0xc8, 1 fn
     u8 unk_C9[0x3];
     Unk_DllBattle_vtable_000E56C4_Poly *m_cc;  // +0xcc, 1 fn, slots called 0x8

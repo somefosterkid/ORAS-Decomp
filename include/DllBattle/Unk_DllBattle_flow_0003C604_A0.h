@@ -3,18 +3,20 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005E1930;
+
 // g6t272 typeclus.py: the argument class of 7 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 3E114/0 40C48/0 CEC28/0 5C314/0 48A1C/1 7AD1C/0 3C604/0
 struct Unk_DllBattle_flow_0003C604_A0 {
-    s32 m_0;
+    void *m_0;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_pad0[0x8];
     f32 m_c;
     u8 m_pad1[0xBC];
-    s32 m_cc;
+    Unk_main_vtable_005E1930 *m_cc;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad2[0x58];
     s32 m_128;
     u8 m_pad3[0x64];
-    s32 m_190;
+    void *m_190;  // fieldinfer: was s32, 3 fn (asm)
     u8 m_pad4[0x1C];
     s32 m_1b0;
     u8 m_pad5[0x21];
@@ -26,7 +28,7 @@ struct Unk_DllBattle_flow_0003C604_A0 {
     u8 m_pad8[0x174];
     s8 m_440;
     u8 m_pad9[0x3];
-    s32 m_444;
+    void *m_444;  // fieldinfer: was s32, 4 fn (asm)
     u8 m_pad10[0x4];
     s32 m_44c;
     s32 m_450;

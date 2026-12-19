@@ -10,6 +10,8 @@ struct Unk_main_vtable_005DAA10_Poly {
     virtual void vf1(u32 a1, u32 a2, u32 a3);
 };
 
+class Unk_main_vtable_005DA780;
+
 // module code.bin; vtable of 19 slots
 // RTTI: nn::nex::Session
 //   base nn::nex::_DO_Session at +0x0 (Unk_main_vtable_005D543C)
@@ -34,8 +36,10 @@ public:
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     u8 unk_4[0x1c];
-    u32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0x17c];
+    Unk_main_vtable_005DA780 *m_20;  // +0x20, 1 fn  // fieldinfer: was u32, 4 fn (asm)
+    u8 unk_24[0x34];
+    u32 m_58;  // fieldinfer: +0x58, 1 fn (asm)
+    u8 unk_5C[0x144];
     u32 m_1a0;  // +0x1a0, 2 fn
     u8 unk_1A4[0xa0c];
     u32 m_bb0;  // +0xbb0, 1 fn

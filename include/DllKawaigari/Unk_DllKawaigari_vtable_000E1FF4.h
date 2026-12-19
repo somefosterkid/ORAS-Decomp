@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005DE48C.h"
 
 
+class Unk_main_vtable_005E1930;
+
 // module DllKawaigari; vtable of 6 slots
 // RTTI: ...::FacialRecognition
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
@@ -27,7 +29,7 @@ public:
     u32 m_364;  // +0x364, 2 fn
     u32 m_368;  // +0x368, 2 fn
     u8 unk_36C[0x150];
-    u32 m_4bc;  // +0x4bc, 1 fn
+    Unk_main_vtable_005E1930 *m_4bc;  // +0x4bc, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_4C0[0x1];
     u8 m_4c1;  // +0x4c1, 1 fn
     u8 unk_4C2[0x2];

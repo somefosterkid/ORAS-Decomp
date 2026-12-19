@@ -9,19 +9,19 @@ struct Unk_main_flow_004B3C44_A1 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_c;
-    u32 m_10;
-    u32 m_14;
-    u32 m_18;
-    u32 m_1c;
+    f32 m_c;  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_10;  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_14;  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_18;  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_1c;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_20;
     u32 m_24;
     u32 m_28;
     u32 m_2c;
-    u32 m_30;
-    u32 m_34;
-    u32 m_38;
-    u32 m_3c;
+    f32 m_30;  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_34;  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_38;  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_3c;  // fieldinfer: was u32, 1 fn (asm)
 };
 
 #endif

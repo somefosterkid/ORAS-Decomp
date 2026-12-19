@@ -38,7 +38,7 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0 : Unk_DllFieldEventSe
     u32 m_value20;
     Unk_main_vtable_005DD490 m_heap;
     void* m_ptr3C;                  // +0x3C read 16 times in vf3
-    u8 unk_40[4];
+    u32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
     Unk_DllFieldEventSecretBaseMyBasePc_Owned* m_owned44;
     Unk_DllFieldEventSecretBaseMyBasePc_Owned* m_owned48;
     u32 m_value4C;

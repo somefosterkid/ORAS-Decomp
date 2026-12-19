@@ -21,12 +21,14 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    u8 unk_4[0x8];
+    u8 unk_4[0x4];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
     u8 m_c;  // +0xc, 2 fn
     u8 m_d;  // +0xd, 4 fn
     u8 m_e;  // +0xe, 3 fn
     u8 m_f;  // +0xf, 1 fn
-    u8 unk_10[0xc];
+    u8 unk_10[0x8];
+    f32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
     f32 m_1c;  // +0x1c, classgrow: game access sites
     f32 m_20;  // +0x20, classgrow: game access sites
     f32 m_24;  // +0x24, classgrow: game access sites

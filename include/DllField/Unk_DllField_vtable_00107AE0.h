@@ -17,7 +17,9 @@ public:
     Unk_FSDev* m_dev;
     u8 unk_20[0x30];
     u32 m_50;  // +0x50, classgrow: game access sites
-    u8 unk_54[0x4];
+    u16 m_54;  // fieldinfer: +0x54, 1 fn (asm)
+    u8 m_56;  // fieldinfer: +0x56, 1 fn (asm)
+    u8 m_57;  // fieldinfer: +0x57, 1 fn (asm)
 };
 
 Unk_FSPart* f_DllField_0008C078(Unk_FSDev* d);

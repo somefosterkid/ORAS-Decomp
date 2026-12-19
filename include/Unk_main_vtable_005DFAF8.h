@@ -18,7 +18,7 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     u8 unk_4[0x28];
-    u32 m_2c;  // +0x2c, 1 fn
+    void *m_2c;  // +0x2c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x30 bytes (highest member seen); allocation sites disagree or are absent

@@ -16,6 +16,8 @@ struct Unk_main_vtable_005DF24C_Poly {
     virtual void vf5(u32 a1);
 };
 
+class Unk_main_vtable_005E1930;
+
 // module code.bin; vtable of 6 slots
 // RTTI: field::EventShopBuyCall
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
@@ -51,7 +53,7 @@ public:
     void * m_254;  // +0x254, 1 fn
     void * m_258;  // +0x258, 1 fn
     u8 unk_25C[0x4];
-    u32 m_260;  // +0x260, 1 fn
+    Unk_main_vtable_005E1930 *m_260;  // +0x260, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_264;  // +0x264, 1 fn
     u8 unk_268[0x4];
     u32 m_26c;  // +0x26c, classgrow: game access sites
@@ -69,7 +71,7 @@ public:
     u32 m_2ac;  // +0x2ac, classgrow: game access sites
     Unk_main_vtable_005DF24C_Poly *m_2b0;  // +0x2b0, 2 fn, slots called 0x4
     Unk_main_vtable_005DE89C *m_2b4;  // classgrow: game access sites: was void *
-    u32 m_2b8;  // +0x2b8, 1 fn
+    void *m_2b8;  // +0x2b8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
 };
 
 // 32-bit layout: at least 0x2bc bytes (highest member seen); allocation sites disagree or are absent

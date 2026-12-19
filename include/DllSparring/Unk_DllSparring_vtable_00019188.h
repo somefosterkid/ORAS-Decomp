@@ -58,6 +58,8 @@ struct Unk_DllSparring_vtable_00019188_Target {
 
 class Unk_DllSparring_this_0000A460;
 
+class Unk_DllSparring_vtable_00019378;
+
 class Unk_DllSparring_vtable_00019188 {
 public:
     Unk_DllSparring_vtable_00019188();  // constructor, DllSparring:00000EFC
@@ -158,7 +160,7 @@ public:
     u32 m_178;  // fieldinfer: +0x178, 2 fn (asm)
     void *m_17c;  // +0x17c, 1 fn
     u32 m_180;  // +0x180, 1 fn
-    u32 m_184;  // +0x184, 1 fn
+    Unk_DllSparring_vtable_00019378 *m_184;  // +0x184, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void *m_188;  // +0x188, 1 fn
     u32 m_18c;  // fieldinfer: +0x18c, 1 fn (asm)
     u8 m_190;  // fieldinfer: +0x190, 1 fn (asm)
@@ -173,8 +175,8 @@ public:
     f32 m_1b0;  // +0x1b0, classgrow: game access sites
     f32 m_1b4;  // fieldinfer: +0x1b4, 1 fn (asm)
     f32 m_1b8;  // +0x1b8, classgrow: game access sites
-    u32 m_1bc;  // +0x1bc, classgrow: game access sites
-    u32 m_1c0;  // +0x1c0, classgrow: game access sites
+    f32 m_1bc;  // +0x1bc, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_1c0;  // +0x1c0, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     f32 m_1c4;  // fieldinfer: +0x1c4, 1 fn (asm)
     f32 m_1c8;  // +0x1c8, classgrow: game access sites
     f32 m_1cc;  // +0x1cc, classgrow: game access sites

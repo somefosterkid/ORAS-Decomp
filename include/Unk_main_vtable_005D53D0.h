@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 25 slots
 // RTTI: nn::nex::_DOC_RootDO
 //   base (long name, see classgraph.json) at +0x0
@@ -39,7 +41,7 @@ public:
     u32 m_8;  // +0x8, 1 fn
     u8 unk_C[0x4];
     void * m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
+    Unk_main_vtable_005DDC08 *m_14;  // +0x14, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_18[0x8];
     void * m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn

@@ -60,10 +60,22 @@ public:
     u16 m_8c;  // +0x8c, 1 fn
     u16 m_8e;  // +0x8e, classgrow: game access sites
     u32 m_90;  // +0x90, classgrow: game access sites
-    u32 m_94;  // +0x94, classgrow: game access sites
-    u8 unk_98[0x1d];
+    void *m_94;  // +0x94, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
+    void *m_98;  // fieldinfer: +0x98, 4 fn (asm)
+    u32 m_9c;  // fieldinfer: +0x9c, 3 fn (asm)
+    void *m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
+    void *m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
+    u8 unk_A8[0x8];
+    void *m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
+    u8 unk_B4[0x1];
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x36];
+    u8 unk_B6[0x2];
+    void *m_b8;  // fieldinfer: +0xb8, 1 fn (asm)
+    void *m_bc;  // fieldinfer: +0xbc, 1 fn (asm)
+    void *m_c0;  // fieldinfer: +0xc0, 1 fn (asm)
+    void *m_c4;  // fieldinfer: +0xc4, 1 fn (asm)
+    void *m_c8;  // fieldinfer: +0xc8, 1 fn (asm)
+    u8 unk_CC[0x20];
 };
 
 // allocated with size 0xec at 1 constructor call site(s) (32-bit layout)

@@ -1,6 +1,7 @@
 // typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPUZZLE_VTABLE_0000F530_H
 #define INCLUDE_UNK_DLLPUZZLE_VTABLE_0000F530_H
+#include "Vec3.h"
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
@@ -30,7 +31,7 @@ public:
     u8 m_21;  // +0x21, 1 fn
     u8 unk_22[0x2];
     u32 m_24;  // +0x24, 2 fn
-    u32 m_28;  // +0x28, 2 fn
+    void *m_28;  // +0x28, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     Unk_DllPuzzle_vtable_0000F530_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x4
     Unk_DllPuzzle_vtable_0000F530_Poly *m_30;  // +0x30, 2 fn, slots called 0x4
     Unk_DllPuzzle_vtable_0000F530_Poly *m_34;  // +0x34, 2 fn, slots called 0x4
@@ -47,13 +48,11 @@ public:
     u8 m_58;  // +0x58, 2 fn
     u8 unk_59[0x3];
     u32 m_5c;  // +0x5c, 1 fn
-    u32 m_60;  // +0x60, 3 fn
-    u32 m_64;  // +0x64, 3 fn
-    u32 m_68;  // +0x68, 3 fn
+    f32 m_60;  // +0x60, 3 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_64;  // +0x64, 3 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_68;  // +0x68, 3 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_6c;  // +0x6c, 3 fn
-    f32 m_70;  // +0x70, 3 fn
-    f32 m_74;  // +0x74, 3 fn
-    f32 m_78;  // +0x78, 3 fn
+    Vec3 m_70;  // fieldinfer: +0x70, 2 fn (asm, moved as one)
     f32 m_7c;  // +0x7c, 3 fn
     u32 m_80;  // +0x80, 3 fn
     u32 m_84;  // +0x84, 3 fn

@@ -12,6 +12,8 @@ struct Unk_main_vtable_005DCD38_Poly {
     virtual void vf3();
 };
 
+class Unk_main_vtable_005DECDC;
+
 // module code.bin; vtable of 15 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::GraphicWork
@@ -44,12 +46,14 @@ public:
     u8 unk_2E[0x22];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
+    Unk_main_vtable_005DECDC *m_58;  // +0x58, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void * m_5c;  // +0x5c, 3 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
+    u8 unk_67[0x5];
+    u8 m_6c;  // fieldinfer: +0x6c, 1 fn (asm)
+    u8 unk_6D[0x3];
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 2 fn
     u8 unk_78[0x4];

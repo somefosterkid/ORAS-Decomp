@@ -35,7 +35,14 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
-    u8 unk_74[0x42];  // typeinfer: highest offset the code touches
+    void *m_74;  // fieldinfer: +0x74, 4 fn (asm)
+    Unk_DllRandomTrade_vtable_00005500 *m_78;  // fieldinfer: +0x78, 2 fn (asm)
+    u8 unk_7C[0x18];
+    u32 m_94;  // fieldinfer: +0x94, 1 fn (asm)
+    u8 unk_98[0x4];
+    u32 m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
+    u8 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
+    u8 unk_A1[0x15];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

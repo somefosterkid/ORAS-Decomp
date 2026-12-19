@@ -59,7 +59,9 @@ public:
     u8 m_10;  // +0x10, 3 fn
     u8 unk_11[0x53];
     void * m_64;  // +0x64, 5 fn
-    u8 unk_68[0xc];
+    u8 unk_68[0x4];
+    u8 m_6c;  // fieldinfer: +0x6c, 1 fn (asm)
+    u8 unk_6D[0x7];
     u32 m_74;  // +0x74, 1 fn
     u8 unk_78[0x8];
     void * m_80;  // +0x80, 1 fn
