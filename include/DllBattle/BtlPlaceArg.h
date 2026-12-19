@@ -11,7 +11,8 @@ struct PlaceParam {
     f32 scaleX;
     f32 scaleY;
     Vec3 rot;
-    u32 flags;
+    s16 m28;        // two halfwords (0x000817CC stores them separately)
+    s16 m2a;
 };
 
 struct BtlPlaceArg {
