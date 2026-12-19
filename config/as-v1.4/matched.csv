@@ -8743,6 +8743,9 @@ where,symbol,source,key
 0x004D8B68,sub_004D8B68,src/main/generated/tiny_005.cpp,bf79280d092eacad
 0x004D8B7C,sub_004D8B7C,src/main/unsorted/sub_004D8B7C.cpp,d3957dfafa0d39a5
 0x004D8E48,sub_main_004D8E48,src/main/landlint/fpreg/main_004D8E48.cpp,edfd16c8ba467e70
+0x004D8E90,sub_main_004D8E90,src/main/landlint/main_004D8E90.cpp,cd569fddb24baad7
+0x004D8F1C,sub_main_004D8F1C,src/main/landlint/main_004D8F1C.cpp,9db514eeb50dedc2
+0x004D8F5C,sub_main_004D8F5C,src/main/landlint/fpreg/main_004D8F5C.cpp,3928c3af9ae8c0ee
 0x004D9564,sub_main_004D9564,src/main/landlint/main_004D9564.cpp,cdbb8bbb5c376ec9
 0x004D9640,sub_main_004D9640,src/main/landlint/main_004D9640.cpp,db0650c7bc0c95c0
 0x004DB954,sub_main_004DB954,src/main/autoport/main_004DB750.cpp,f3de887d6ed9d5b1
@@ -12088,6 +12091,7 @@ DllBattle:0x000C7B30,sub_DllBattle_000C7B30,src/DllBattle/landlint/O2/DllBattle_
 DllBattle:0x000C7BDC,f_DllBattle_000C7BDC,src/DllBattle/generated/twins_024.cpp,38a399e84172dbf4
 DllBattle:0x000C7CA8,f_DllBattle_000C7CA8,src/DllBattle/Btl_A0648h.cpp,b3377c66fd0b4a5b
 DllBattle:0x000C80C0,f_DllBattle_000C80C0,src/DllBattle/Btl_A0648d.cpp,7f9fc688187e42e4
+DllBattle:0x000C80F4,sub_DllBattle_000C80F4,src/DllBattle/landlint/O2/DllBattle_000C80F4.cpp,2a02d5abc7b7b603
 DllBattle:0x000C8140,sub_DllBattle_000C8140,src/DllBattle/m2c/DllBattle_000C8140.cpp,2db17844d8cbf074
 DllBattle:0x000C81B0,f_DllBattle_000C81B0,src/DllBattle/unsorted/BattleKeyHooks2.cpp,838bd4a8ea91bcbc
 DllBattle:0x000C82EC,sub_DllBattle_000C82EC,src/DllBattle/landlint/O2/DllBattle_000C82EC.cpp,81e025650a47d706
@@ -15512,6 +15516,7 @@ DllField:0x00068484,f_DllField_00068484,src/DllField/misc/FieldSmall.cpp,2e700f3
 DllField:0x00068E78,f_DllField_00068E78,src/DllField/field/FieldCmdsB.cpp,ebe56c3ac8a044de
 DllField:0x00068FC0,sub_DllField_00068FC0,src/DllField/landlint/DllField_00068FC0.cpp,018ed0e563e954af
 DllField:0x00069088,sub_DllField_00069088,src/DllField/landlint/DllField_00069088.cpp,2c6c3118eb33d892
+DllField:0x000693CC,sub_DllField_000693CC,src/DllField/landlint/DllField_000693CC.cpp,cf72ba3b0b0a2600
 DllField:0x00069524,f_DllField_00069524,src/DllField/field/Field57.cpp,eb9598248a975b41
 DllField:0x00069570,f_DllField_00069570,src/DllField/field/Field57.cpp,f9f80c7e5428d5c1
 DllField:0x0006A080,_ZN26Unk_DllField_StateObj6A08011SwitchStateEj,src/DllField/landlint/DllField_0006A080.cpp,b84f847b696e540b
