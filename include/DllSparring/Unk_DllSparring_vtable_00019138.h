@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_00019138_H
 
 #include "types.h"
+#include "iface/Unk_iface_actor_ActorModelBase.h"
 
 
 // module DllSparring; vtable of 18 slots
 // RTTI: actor::ActorH3DModel
 //   base actor::ActorModelBase at +0x0
-class Unk_DllSparring_vtable_00019138 {
+class Unk_DllSparring_vtable_00019138 : public Unk_iface_actor_ActorModelBase {
 public:
     Unk_DllSparring_vtable_00019138();  // ctor DllSparring:0000DB50
     Unk_DllSparring_vtable_00019138(u32 a1);  // ctor DllSparring:00010E20

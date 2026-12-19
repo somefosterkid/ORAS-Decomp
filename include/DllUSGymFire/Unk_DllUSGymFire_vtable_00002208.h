@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSGYMFIRE_VTABLE_00002208_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymFire_vtable_00002208_Poly {
@@ -16,7 +17,7 @@ struct Unk_DllUSGymFire_vtable_00002208_Poly {
 // module DllUSGymFire; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
-class Unk_DllUSGymFire_vtable_00002208 {
+class Unk_DllUSGymFire_vtable_00002208 : public Unk_iface_field_FieldUniqueSequence {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

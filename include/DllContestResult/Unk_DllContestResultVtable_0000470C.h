@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLCONTESTRESULTVTABLE_0000470C_H
 
 #include "types.h"
+#include "iface/Unk_iface_N7contest6ISceneINS_10ResultMainEEE.h"
 
 
 class Unk_DllContestResultVtable_00004510;
 
 // module DllContestResult; vtable of 6 slots; a 0x10-byte step task owned by a 4510 object
-class Unk_DllContestResultVtable_0000470C {
+class Unk_DllContestResultVtable_0000470C : public Unk_iface_N7contest6ISceneINS_10ResultMainEEE {
 public:
     inline Unk_DllContestResultVtable_0000470C();
     virtual void vf0();  // slot 0

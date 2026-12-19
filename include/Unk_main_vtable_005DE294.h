@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DE294_H
 
 #include "types.h"
+#include "iface/Unk_iface_gfl_grp_util_IShader.h"
 
 
 // module code.bin; vtable of 5 slots
 // RTTI: ...::DebugPixelShader
 //   base gfl::grp::util::IShader at +0x0
-class Unk_main_vtable_005DE294 {
+class Unk_main_vtable_005DE294 : public Unk_iface_gfl_grp_util_IShader {
 public:
     virtual ~Unk_main_vtable_005DE294();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

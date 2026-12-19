@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00019360_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_00019360_Poly {
@@ -13,7 +14,7 @@ struct Unk_DllSequence_vtable_00019360_Poly {
 // module DllSequence; vtable of 12 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::ICommand at +0x0
-class Unk_DllSequence_vtable_00019360 {
+class Unk_DllSequence_vtable_00019360 : public Unk_iface_xy_system_sequence_ICommand {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

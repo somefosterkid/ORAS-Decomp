@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DE320_H
 
 #include "types.h"
+#include "iface/Unk_iface_gfl_grp_util_IShader.h"
 
 
 // module code.bin; vtable of 5 slots
 // RTTI: (long name, see classgraph.json)
 //   base gfl::grp::util::IShader at +0x0
-class Unk_main_vtable_005DE320 {
+class Unk_main_vtable_005DE320 : public Unk_iface_gfl_grp_util_IShader {
 public:
     virtual ~Unk_main_vtable_005DE320();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

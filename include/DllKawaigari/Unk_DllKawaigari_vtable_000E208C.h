@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLKAWAIGARI_VTABLE_000E208C_H
 
 #include "types.h"
+#include "iface/Unk_iface_kawaigari_LoveFoodBase.h"
 
 
 // module DllKawaigari; vtable of 4 slots
 // RTTI: kawaigari::LoveHate
 //   base kawaigari::LoveFoodBase at +0x0
-class Unk_DllKawaigari_vtable_000E208C {
+class Unk_DllKawaigari_vtable_000E208C : public Unk_iface_kawaigari_LoveFoodBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

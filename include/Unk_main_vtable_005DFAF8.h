@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DFAF8_H
 
 #include "types.h"
+#include "iface/Unk_iface_gflnet_base_NetThread.h"
 
 
 // module code.bin; vtable of 7 slots
 // RTTI: ...::NetWirlessInitThread
 //   base gflnet::base::NetThread at +0x0
-class Unk_main_vtable_005DFAF8 {
+class Unk_main_vtable_005DFAF8 : public Unk_iface_gflnet_base_NetThread {
 public:
     virtual ~Unk_main_vtable_005DFAF8();  // slots 0,1
     virtual void vf2();  // slot 2

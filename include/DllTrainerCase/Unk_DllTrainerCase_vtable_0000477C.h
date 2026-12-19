@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLTRAINERCASE_VTABLE_0000477C_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE.h"
 
 // Unk_DllTrainerCase_vtable_0000477C (module DllTrainerCase, as-rev2 vtable): generated from the code of its 9 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -15,7 +16,7 @@ struct Unk_DllTrainerCase_vtable_0000477C_Poly {
     virtual void vf3();
 };
 
-class Unk_DllTrainerCase_vtable_0000477C {
+class Unk_DllTrainerCase_vtable_0000477C : public Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE {
 public:
     Unk_DllTrainerCase_vtable_0000477C();  // constructor, DllTrainerCase:000035A0
     virtual ~Unk_DllTrainerCase_vtable_0000477C();  // slots 0,1 (D1,D0), DllTrainerCase:00003EB4

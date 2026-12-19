@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010909C_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_mmodel_DrawCodeBase.h"
 
 
 // module DllField; vtable of 9 slots
 // RTTI: ...::DrawCodePokeRide00
 //   base ...::DrawCodeBase at +0x0
-class Unk_DllField_vtable_0010909C {
+class Unk_DllField_vtable_0010909C : public Unk_iface_field_mmodel_DrawCodeBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB77C_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_gfx_IRenderTarget.h"
 
 
 // module code.bin; vtable of 5 slots
 // RTTI: ...::OffScreenBuffer
 //   base nw::gfx::IRenderTarget at +0x0
-class Unk_main_vtable_005DB77C {
+class Unk_main_vtable_005DB77C : public Unk_iface_nw_gfx_IRenderTarget {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

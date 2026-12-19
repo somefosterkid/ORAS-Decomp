@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBB2C_H
 
 #include "types.h"
+#include "iface/Unk_iface_N2nw3gfx21BasicRenderKeyFactoryIyEE.h"
 
 
 // module code.bin; vtable of 4 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
-class Unk_main_vtable_005DBB2C {
+class Unk_main_vtable_005DBB2C : public Unk_iface_N2nw3gfx21BasicRenderKeyFactoryIyEE {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

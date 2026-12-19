@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC2CC_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_io_FileStream.h"
 
 
 // module code.bin; vtable of 22 slots
 // RTTI: ...::MemoryFileStream
 //   base nw::io::FileStream at +0x0
-class Unk_main_vtable_005DC2CC {
+class Unk_main_vtable_005DC2CC : public Unk_iface_nw_io_FileStream {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

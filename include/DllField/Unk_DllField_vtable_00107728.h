@@ -3,13 +3,14 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107728_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_EventForceMovingFloor.h"
 
 
 // module DllField; vtable of 9 slots
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::EventGymFlightNoPush
 //   base ...::EventForceMovingFloor at +0x0
-class Unk_DllField_vtable_00107728 {
+class Unk_DllField_vtable_00107728 : public Unk_iface_field_EventForceMovingFloor {
 public:
     Unk_DllField_vtable_00107728();  // ctor DllField:0002B130
     virtual void vf0();  // slot 0

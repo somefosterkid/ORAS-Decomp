@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D9CA4_H
 
 #include "types.h"
+#include "iface/Unk_iface_nn_nex_DOFilter.h"
 
 
 // module code.bin; vtable of 6 slots
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::DOFilter at +0x0
-class Unk_main_vtable_005D9CA4 {
+class Unk_main_vtable_005D9CA4 : public Unk_iface_nn_nex_DOFilter {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

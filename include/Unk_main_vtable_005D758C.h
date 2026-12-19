@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D758C_H
 
 #include "types.h"
+#include "iface/Unk_iface_nn_nex_UpdateProtocol.h"
 
 
 // module code.bin; vtable of 7 slots
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::UpdateProtocol at +0x0
-class Unk_main_vtable_005D758C {
+class Unk_main_vtable_005D758C : public Unk_iface_nn_nex_UpdateProtocol {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

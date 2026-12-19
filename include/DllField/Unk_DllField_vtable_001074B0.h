@@ -2,11 +2,12 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001074B0_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_EventForceMovingFloor.h"
 
 // Unk_DllField_vtable_001074B0 (module DllField, as-rev2 vtable): generated from the code of its 9 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
-class Unk_DllField_vtable_001074B0 {
+class Unk_DllField_vtable_001074B0 : public Unk_iface_field_EventForceMovingFloor {
 public:
     Unk_DllField_vtable_001074B0();  // constructor, DllField:00028D5C
     virtual void vf0();  // slot 0, DllField:00028DA8

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_000310E0_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoZukan_vtable_000310E0_Poly {
@@ -29,7 +30,7 @@ struct Unk_DllSangoZukan_vtable_000310E0_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllSangoZukan_vtable_000310E0 {
+class Unk_DllSangoZukan_vtable_000310E0 : public Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE {
 public:
     Unk_DllSangoZukan_vtable_000310E0();  // ctor DllSangoZukan:0000B93C DllSangoZukan:0000B9CC DllSangoZukan:00024928
     virtual ~Unk_DllSangoZukan_vtable_000310E0();  // slots 0,1

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00019558_H
 
 #include "types.h"
+#include "iface/Unk_iface_tool_seqeditor_SeqFileCallback.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_00019558_Poly {
@@ -14,7 +15,7 @@ struct Unk_DllSequence_vtable_00019558_Poly {
 // module DllSequence; vtable of 3 slots
 // RTTI: ...::Player
 //   base ...::SeqFileCallback at +0x0
-class Unk_DllSequence_vtable_00019558 {
+class Unk_DllSequence_vtable_00019558 : public Unk_iface_tool_seqeditor_SeqFileCallback {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

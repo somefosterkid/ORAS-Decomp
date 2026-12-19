@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E61D0_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E61D0_Poly {
@@ -15,7 +16,7 @@ struct Unk_DllBattle_vtable_000E61D0_Poly {
 // module DllBattle; vtable of 9 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllBattle_vtable_000E61D0 {
+class Unk_DllBattle_vtable_000E61D0 : public Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE {
 public:
     Unk_DllBattle_vtable_000E61D0(u32 a1, u32 a2, f32 f0);  // ctor DllBattle:000620D0
     virtual ~Unk_DllBattle_vtable_000E61D0();  // slots 0,1

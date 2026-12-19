@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00108278_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_mmodel_MoveModelEffectBase.h"
 
 
 // module DllField; vtable of 10 slots
 // RTTI: ...::EffectPushBefore
 //   base ...::MoveModelEffectBase at +0x0
-class Unk_DllField_vtable_00108278 {
+class Unk_DllField_vtable_00108278 : public Unk_iface_field_mmodel_MoveModelEffectBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

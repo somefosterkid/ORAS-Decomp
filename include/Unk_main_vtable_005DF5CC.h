@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF5CC_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_script_ScriptObject.h"
 
 
 // module code.bin; vtable of 6 slots
 // RTTI: field::script::AIObject
 //   base ...::ScriptObject at +0x0
-class Unk_main_vtable_005DF5CC {
+class Unk_main_vtable_005DF5CC : public Unk_iface_field_script_ScriptObject {
 public:
     virtual ~Unk_main_vtable_005DF5CC();  // slots 0,1
     virtual void vf2();  // slot 2

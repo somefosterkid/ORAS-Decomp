@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLLIVECUP_VTABLE_0000BC48_H
 
 #include "types.h"
+#include "iface/Unk_iface_netapp_live_cup_ViewBase.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllLiveCup_vtable_0000BC48_Poly {
@@ -16,7 +17,7 @@ struct Unk_DllLiveCup_vtable_0000BC48_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 // RTTI: ...::ResultViewUpper
 //   base ...::ViewBase at +0x0
-class Unk_DllLiveCup_vtable_0000BC48 {
+class Unk_DllLiveCup_vtable_0000BC48 : public Unk_iface_netapp_live_cup_ViewBase {
 public:
     Unk_DllLiveCup_vtable_0000BC48(u32 a1);  // ctor DllLiveCup:000010CC
     virtual void vf0();  // slot 0

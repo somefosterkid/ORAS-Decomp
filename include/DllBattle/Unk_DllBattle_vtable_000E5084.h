@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5084_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3app7capture6ISceneINS0_4MainEEE.h"
 
 
 // module DllBattle; vtable of 6 slots
 // RTTI: app::capture::InitScene
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllBattle_vtable_000E5084 {
+class Unk_DllBattle_vtable_000E5084 : public Unk_iface_N3app7capture6ISceneINS0_4MainEEE {
 public:
     Unk_DllBattle_vtable_000E5084();  // inlined where it is used (DllBattle:00003188)
     virtual void vf0();  // slot 0

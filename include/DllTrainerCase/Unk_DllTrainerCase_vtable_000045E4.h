@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLTRAINERCASE_VTABLE_000045E4_H
 
 #include "types.h"
+#include "iface/Unk_iface_app_trainercase_ViewController.h"
 
 
 // module DllTrainerCase; vtable of 13 slots
 // RTTI: ...::BadgeViewController
 //   base ...::ViewController at +0x0
-class Unk_DllTrainerCase_vtable_000045E4 {
+class Unk_DllTrainerCase_vtable_000045E4 : public Unk_iface_app_trainercase_ViewController {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
