@@ -6,6 +6,16 @@
 #include "iface/Unk_iface_N7contest6ISceneINS_4MainEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_ContestWordPair {
+    u32 a;
+    u32 b;
+};
+
+struct Unk_ContestWordPairTable {
+    u32 head;
+    Unk_ContestWordPair pairs[2];
+};
+
 struct Unk_DllContestVtable_000150D0_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -171,12 +181,21 @@ public:
     u32 m_260;  // +0x260, 3 fn
     u8 m_264;  // +0x264, 2 fn
     u8 unk_265[0x3];
-    u32 m_268;  // +0x268, 1 fn
-    u8 unk_26C[0xc];
-    u32 m_278;  // +0x278, 1 fn
-    u8 unk_27C[0xc];
-    u32 m_288;  // +0x288, 4 fn
-    u32 m_28c;  // +0x28c, 5 fn
+    union {
+        u32 m_268;  // +0x268, 1 fn
+        u32 m_268s[4];
+    };
+    union {
+        u32 m_278;  // +0x278, 1 fn
+        u32 m_278s[4];
+    };
+    union {
+        struct {
+            u32 m_288;  // +0x288, 4 fn
+            u32 m_28c;  // +0x28c, 5 fn
+        };
+        Unk_ContestWordPair m_288p;
+    };
     u8 unk_290[0x20];
     u32 m_2b0;  // +0x2b0, 3 fn
     void * m_2b4;  // +0x2b4, 1 fn
@@ -184,8 +203,13 @@ public:
     u32 m_2d4;  // +0x2d4, classgrow: game access sites
     u32 m_2d8;  // +0x2d8, classgrow: game access sites
     u8 unk_2DC[0x4];
-    u32 m_2e0;  // +0x2e0, 3 fn
-    u32 m_2e4;  // +0x2e4, 3 fn
+    union {
+        struct {
+            u32 m_2e0;  // +0x2e0, 3 fn
+            u32 m_2e4;  // +0x2e4, 3 fn
+        };
+        Unk_ContestWordPair m_2e0p;
+    };
     u8 unk_2E8[0x3e4];
     u8 m_6cc;  // +0x6cc, 1 fn
     u8 m_6cd;  // +0x6cd, 1 fn
