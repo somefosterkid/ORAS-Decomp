@@ -6,7 +6,8 @@
 // Unk_DllKawaigari_Extrema_0002273C.h). Offsets are the game's; names are guesses.
 struct Unk_DllKawaigari_GreyImage {
     u8 *m_data;             // (g6t997: written by the resampler 0x00021790)
-    u8 unk_4[0x14 - 0x4];
+    s16 *m_plane4;          // g6t997: a signed 16-bit plane of the same size (read by 0x0000E66C)
+    u8 unk_8[0x14 - 0x8];
     s32 m_width14;
     s32 m_height18;
     s32 m_stride1C;
