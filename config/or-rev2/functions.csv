@@ -22980,8 +22980,7 @@ code.bin,004E0C30,004E0C74,68,arm,-,,,,,game?,004E0E2C,moved
 code.bin,004E0C74,004E0CDC,104,arm,-,,,,,game?,004E0E70,moved
 code.bin,004E0CDC,004E0D44,104,arm,-,,,,,game?,004E0ED8,moved
 code.bin,004E0D44,004E0E94,336,arm,-,,,,,game?,004E0F40,moved
-code.bin,004E0E94,004E0F16,130,arm,-,,,,,game?,004E1090,moved
-code.bin,004E0F16,004E10E0,458,thumb,-,,,,,game?,004E1112,moved
+code.bin,004E0E94,004E10E0,588,arm,-,,,,,game?,004E1090,moved
 code.bin,004E10E0,004E11DC,252,arm,-,,,,,game?,004E12DC,moved
 code.bin,004E11DC,004E1544,872,arm,-,,,,,game?,004E13D8,moved
 code.bin,004E1544,004E1588,68,arm,-,,,,,game?,004E1740,moved
