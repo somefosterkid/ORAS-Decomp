@@ -25,7 +25,7 @@ DllDialogCommon	24	24	752	0	0	0	0
 DllEggDemo	20	20	1908	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3293	3293	120408	0	0	0	0
+DllField	3295	3295	120808	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	27	27	1380	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	43	43	1880	0	0	0	0
 DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	54	54	2556	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10277	10259	361396	0	18	0	0
+code.bin	10282	10264	361676	0	18	0	0
