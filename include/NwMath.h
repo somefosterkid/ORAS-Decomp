@@ -60,13 +60,57 @@ inline void SinCosFIdx(f32 *pSin, f32 *pCos, f32 fidx)
     }
 }
 
+// sine and cosine of three FIdx angles at once, stage by stage (signs and abs, wrap, index, lerp, sign): the game's
+// RotXYZ code runs the three lookups interleaved this way (0x00482594: three vcmpe/vabs, then three wrap loops,
+// then three vcvt.u32), not as three SinCosFIdx in a row
+inline void SinCos3FIdx(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, f32 *pSinZ, f32 *pCosZ, f32 fx, f32 fy, f32 fz)
+{
+    bool negx = fx < 0.0f;
+    f32 ax = FAbs(fx);
+    bool negy = fy < 0.0f;
+    f32 ay = FAbs(fy);
+    bool negz = fz < 0.0f;
+    f32 az = FAbs(fz);
+    while (ax >= 65536.0f) {
+        ax -= 65536.0f;
+    }
+    while (ay >= 65536.0f) {
+        ay -= 65536.0f;
+    }
+    while (az >= 65536.0f) {
+        az -= 65536.0f;
+    }
+    u16 ix = F32ToU16(ax);
+    u16 iy = F32ToU16(ay);
+    u16 iz = F32ToU16(az);
+    f32 rx = ax - U16ToF32(ix);
+    f32 ry = ay - U16ToF32(iy);
+    f32 rz = az - U16ToF32(iz);
+    const SinCosSample &sx = data_005A2B48[ix & 0xff];
+    const SinCosSample &sy = data_005A2B48[iy & 0xff];
+    const SinCosSample &sz = data_005A2B48[iz & 0xff];
+    *pSinX = sx.sin_val + rx * sx.sin_delta;
+    *pCosX = sx.cos_val + rx * sx.cos_delta;
+    *pSinY = sy.sin_val + ry * sy.sin_delta;
+    *pCosY = sy.cos_val + ry * sy.cos_delta;
+    *pSinZ = sz.sin_val + rz * sz.sin_delta;
+    *pCosZ = sz.cos_val + rz * sz.cos_delta;
+    if (negx) {
+        *pSinX = -*pSinX;
+    }
+    if (negy) {
+        *pSinY = -*pSinY;
+    }
+    if (negz) {
+        *pSinZ = -*pSinZ;
+    }
+}
+
 // pOut = rotation by fx about X, then fy about Y, then fz about Z (FIdx angles); the 4th row is 0 0 0 1
 inline Mtx44 *MTX44RotXYZFIdx(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
 {
     f32 sinx, cosx, siny, cosy, sinz, cosz;
-    SinCosFIdx(&sinx, &cosx, fx);
-    SinCosFIdx(&siny, &cosy, fy);
-    SinCosFIdx(&sinz, &cosz, fz);
+    SinCos3FIdx(&sinx, &cosx, &siny, &cosy, &sinz, &cosz, fx, fy, fz);
     pOut->m[2][0] = -siny;
     pOut->m[0][0] = cosz * cosy;
     pOut->m[1][0] = sinz * cosy;
@@ -104,9 +148,7 @@ inline Mtx44 *MTX44RotXYZRad(Mtx44 *pOut, f32 x, f32 y, f32 z)
 inline Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, f32 fx, f32 fy, f32 fz)
 {
     f32 sinx, cosx, siny, cosy, sinz, cosz;
-    SinCosFIdx(&sinx, &cosx, fx);
-    SinCosFIdx(&siny, &cosy, fy);
-    SinCosFIdx(&sinz, &cosz, fz);
+    SinCos3FIdx(&sinx, &cosx, &siny, &cosy, &sinz, &cosz, fx, fy, fz);
     pOut->m[2][0] = -siny;
     pOut->m[0][0] = cosz * cosy;
     pOut->m[1][0] = sinz * cosy;
@@ -128,6 +170,12 @@ inline Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, f32 fx, f32 fy, f32 fz)
     pOut->m[1][3] = 0.0f;
     pOut->m[2][3] = 0.0f;
     return pOut;
+}
+
+// the same with radian angles
+inline Mtx34 *MTX34RotXYZRad(Mtx34 *pOut, f32 x, f32 y, f32 z)
+{
+    return MTX34RotXYZFIdx(pOut, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
 }
 
 // pOut = pM * (pV, 1), divided by the resulting w
