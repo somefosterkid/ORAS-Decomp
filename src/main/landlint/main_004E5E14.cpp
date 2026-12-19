@@ -19,7 +19,7 @@ extern "C" void sub_main_004E5E14(u32 param_1, u32 param_2)
     u32 uStack_10;
     u32 uStack_c;
     sub_main_004E5C74(param_1,&uStack_20,&uStack_1c,&uStack_18,&uStack_14,&uStack_10,&uStack_c);
-    sub_main_001027F0(param_2_c,((int *)"%04d:%02d:%02d %02d:%02d:%02d"),uStack_20,uStack_1c,uStack_18,uStack_14,uStack_10,uStack_c
+    sub_main_001027F0(param_2_c,(char *)"%04d:%02d:%02d %02d:%02d:%02d",uStack_20,uStack_1c,uStack_18,uStack_14,uStack_10,uStack_c
                      );
   }
   return;

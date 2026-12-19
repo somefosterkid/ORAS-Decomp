@@ -11,7 +11,7 @@ extern "C" void sub_main_001027F0(void *a0, void *a1, s32 a2, s32 a3);
 extern "C" void sub_main_004174E0(u8 *param_1, Unk_main_struct_00410EB8 *param_2) {
   u8 auStack_18 [16];
   
-  sub_main_001027F0(auStack_18,((int *)"%s%04d"),data_0062C204,(param_2->m_2 + 1));
+  sub_main_001027F0(auStack_18,(char *)"%s%04d",data_0062C204,(param_2->m_2 + 1));
   sub_main_0041753C(param_1 + 4,8,auStack_18);
   return;
 }
