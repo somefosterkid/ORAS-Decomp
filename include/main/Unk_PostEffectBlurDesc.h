@@ -59,11 +59,14 @@ struct Unk_PostEffectRenderer {
 };
 
 // The demo scene's post-effect owner (the this of the four setups).
+class Unk_main_0037858C;
 struct Unk_PostEffectOwner {
     u32 m_00;
     u32 m_04;
     u32 m_08;
     Unk_PostEffectRenderer* m_0c;
+    u8 m_pad10[0x30 - 0x10];
+    Unk_main_0037858C* m_30;    // g6t943: the camera the camera setup (DllFieldDemo 0x1134) news
 };
 
 #endif
