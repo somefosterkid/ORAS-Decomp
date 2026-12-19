@@ -7,7 +7,7 @@
 
 // module code.bin; vtable of 3 slots
 // RTTI: ...::Disposer
-//   base ...::DisposeCallback at +0x0
+//   base ...::DisposeCallback at +0x0 (Unk_main_vtable_005DC67C)
 class Unk_main_vtable_005DC81C {
 public:
     virtual ~Unk_main_vtable_005DC81C();  // slots 0,1

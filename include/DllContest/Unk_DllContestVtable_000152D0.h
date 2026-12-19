@@ -98,6 +98,7 @@ public:
     u8 unk_2D0[0x8];
     u32 m_2d8;  // +0x2d8, classgrow: game access sites
     u8 m_2dc;  // +0x2dc, classgrow: game access sites
+    u8 unk_2E0[0x8];  // typeinfer: highest offset the code touches
 };
 
 #include "proto/sub_00372174.h"

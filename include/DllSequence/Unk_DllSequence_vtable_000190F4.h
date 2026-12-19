@@ -13,8 +13,8 @@ class Unk_DllSequence_vtable_000190F4 : public Unk_DllSequence_vtable_00018638 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    virtual void vf12();  // slot 12
+    virtual void vf2(u32 a1);  // slot 2 (overrides the base)
+    virtual void vf12();  // slot 12 (overrides the base)
     u8 unk_7C[0x8];
     u16 m_84;  // +0x84, 1 fn
     u8 m_86;  // +0x86, 1 fn
