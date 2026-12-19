@@ -46,6 +46,7 @@ struct DllBagFlagObj {
     u8 pad[0x2f];
     s32 m_30;
     s32 m_34;
+    s32 m_38;
 };
 
 struct DllBagFlagBlock {
