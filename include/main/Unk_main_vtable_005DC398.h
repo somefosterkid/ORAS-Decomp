@@ -5,10 +5,15 @@
 // Guessed layout: only the offsets are the game's.
 struct Unk_main_vtable_005DC398 {
     virtual ~Unk_main_vtable_005DC398();
-    u8 unk_4[0x10];
+    u8 unk_4[0x8];
+    int m_c;  // +0xc, landlint_m2c owner fold
+    u8 unk_10[0x4];
     u32 m_14;  // +0x14, classgrow: game access sites
     u32 m_18;  // +0x18, classgrow: game access sites
-    u8 unk_1C[0x10];
+    u32 m_1c;  // +0x1c, landlint_m2c owner fold
+    u32 m_20;  // +0x20, landlint_m2c owner fold
+    u32 m_24;  // +0x24, landlint_m2c owner fold
+    int m_28;  // +0x28, landlint_m2c owner fold
     u32 m_2c;  // +0x2c, classgrow: game access sites
     f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
     u8 unk_34[0x8];
