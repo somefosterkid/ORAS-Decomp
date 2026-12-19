@@ -13,8 +13,8 @@ void Unk_DllNumberInputVtable_00002570::vf4() {
 }
 
 // The base destructor (header, inline) is emitted here because the derived one uses it.
-//! DllNumberInput:0x00001A74 Unk_DllNumberInputVtable_0000259CD0Ev
-//! DllNumberInput:0x00001AAC Unk_DllNumberInputVtable_0000259CD2Ev
+//! DllNumberInput:0x00001A74 _ZN24Unk_main_vtable_005DE6F4D0Ev
+//! DllNumberInput:0x00001AAC _ZN24Unk_main_vtable_005DE6F4D2Ev
 //! DllNumberInput:0x000019A4 _ZN33Unk_DllNumberInputVtable_00002570D0Ev
 //! DllNumberInput:0x00001A0C _ZN33Unk_DllNumberInputVtable_00002570D2Ev
 Unk_DllNumberInputVtable_00002570::~Unk_DllNumberInputVtable_00002570() {

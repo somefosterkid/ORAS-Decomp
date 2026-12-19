@@ -2,7 +2,7 @@
 #define DLLWAZAOBOE_UNK_DLLWAZAOBOE_VTABLE_00007A38_H
 
 #include "types.h"
-#include "main/Unk_main_vtable_005D4794.h"
+#include "DllWazaOboe/Unk_DllWazaOboe_vtable_00007AE0.h"
 
 struct Unk_main_vtable_005DE60C;
 
@@ -13,10 +13,10 @@ struct Unk_DllWazaOboe_Owned {
 
 // Move-relearn (waza oboe) task. Names are guesses; the offsets are the game's.
 // ctor 0x6724 zeroes +0x20..+0x6D; vf3 (0x608C) is the 5-state setup, vf5 (0x5BD4) the teardown/step.
-struct Unk_DllWazaOboe_vtable_00007A38 : public Unk_main_vtable_005D4794 {
+struct Unk_DllWazaOboe_vtable_00007A38 : Unk_DllWazaOboe_vtable_00007AE0 {
     Unk_DllWazaOboe_vtable_00007A38();
     virtual ~Unk_DllWazaOboe_vtable_00007A38();
-    virtual u32 vf2();
+    virtual void vf2();
     virtual void vf3();
     virtual void vf5();
     virtual void vf6();
