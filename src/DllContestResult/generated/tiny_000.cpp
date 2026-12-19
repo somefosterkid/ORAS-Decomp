@@ -34,11 +34,11 @@ u32 f_DllContestResult_00000788(u8 *a0)
     if (*(u32 *)(a0 + 12) == 0) {
         return *(u32 *)(a0 + 12);
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 12)) + 12)))(*(u32 *)(a0 + 12));
+    ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(a0 + 12)) + 12)))(*(u32 *)(a0 + 12));
     if (*(u32 *)(a0 + 12) == 0) {
         return *(u32 *)(a0 + 12);
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 12)) + 4)))(*(u32 *)(a0 + 12));
+    ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(a0 + 12)) + 4)))(*(u32 *)(a0 + 12));
     *(u32 *)(a0 + 12) = 0;
     return 0;
 }
@@ -57,7 +57,7 @@ void f_DllContestResult_000007D0()
 //! DllContestResult:0x000007F8 f_DllContestResult_000007F8
 u32 f_DllContestResult_000007F8(u8 *a0)
 {
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 48)) + 12)))(*(u32 *)(a0 + 48));
+    ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(a0 + 48)) + 12)))(*(u32 *)(a0 + 48));
     if (*(u32 *)(a0 + 48) == 0) {
         f_DllContestResult_000001B8(*(u32 *)(a0 + 40));
         *(u32 *)(a0 + 40) = 0;
@@ -65,7 +65,7 @@ u32 f_DllContestResult_000007F8(u8 *a0)
         *(u32 *)(a0 + 44) = 0;
         return 1;
     }
-    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 48)) + 4)))(*(u32 *)(a0 + 48));
+    ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(a0 + 48)) + 4)))(*(u32 *)(a0 + 48));
     *(u32 *)(a0 + 48) = 0;
     f_DllContestResult_000001B8(*(u32 *)(a0 + 40));
     *(u32 *)(a0 + 40) = 0;
@@ -84,7 +84,7 @@ u32 f_DllContestResult_00000850(Unk_f_DllContestResult_00000850_Arg0 *a0)
 //! DllContestResult:0x00000CF0 f_DllContestResult_00000CF0
 u8 f_DllContestResult_00000CF0(u8 *a0)
 {
-    return *(u8 *)((u8 *)*(u32 *)(a0 + 3320));
+    return *(u8 *)(*(u8 **)(a0 + 3320));
 }
 
 //! DllContestResult:0x00000CFC f_DllContestResult_00000CFC
@@ -248,7 +248,7 @@ u32 f_DllContestResult_00003298(u32 a0, u32 a1)
 u8 *f_DllContestResult_000032C4()
 {
     Unk_f_DllContestResult_000032C4_Var0 *v0 = (Unk_f_DllContestResult_000032C4_Var0 *)f_DllContestResult_00000250();
-    return (((u8 *)*(u32 *)(v0->m_1c) + 73728) + 2464);
+    return ((*(u8 **)(v0->m_1c) + 73728) + 2464);
 }
 
 //! DllContestResult:0x000033C8 f_DllContestResult_000033C8

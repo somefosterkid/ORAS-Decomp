@@ -565,7 +565,7 @@ u32 f_DllBattle_0002C9EC(u8 *a0)
         return v0;
     }
     ((u32 (*)(u8 *))(*(void ***)a0)[53])((u8 *)a0);
-    f_DllBattle_00000AB0(*(u32 *)((u8 *)*(u32 *)(a0 + 184) + 140), *(u32 *)(a0 + 356));
+    f_DllBattle_00000AB0(*(u32 *)(*(u8 **)(a0 + 184) + 140), *(u32 *)(a0 + 356));
     *(u32 *)(a0 + 356) = 0;
     *(u32 *)(a0 + 244) = 0;
     *(u32 *)(a0 + 256) = 0;
@@ -574,7 +574,7 @@ u32 f_DllBattle_0002C9EC(u8 *a0)
     if (*(u32 *)(a0 + 428) == 0) {
         return *(u32 *)(a0 + 428);
     }
-    u32 v8 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 428)) + 4)))(*(u32 *)(a0 + 428));
+    u32 v8 = ((*(u32 (**)(u32))(*(u8 **)(*(u8 **)(a0 + 428)) + 4)))(*(u32 *)(a0 + 428));
     *(u32 *)(a0 + 428) = 0;
     return v8;
 }
@@ -1993,14 +1993,14 @@ u8 *f_DllBattle_000D0DD4(u32 a0, u32 a1)
         return 0;
     }
     Unk_f_DllBattle_000D0DD4_Var0 *v0 = (Unk_f_DllBattle_000D0DD4_Var0 *)f_DllBattle_00000190();
-    return (((u8 *)*(u32 *)(v0->m_1c) + 73728) + 2464);
+    return ((*(u8 **)(v0->m_1c) + 73728) + 2464);
 }
 
 //! DllBattle:0x000D0EC4 f_DllBattle_000D0EC4
 u8 *f_DllBattle_000D0EC4()
 {
     Unk_f_DllBattle_000D0EC4_Var0 *v0 = (Unk_f_DllBattle_000D0EC4_Var0 *)f_DllBattle_00000190();
-    return (((u8 *)*(u32 *)(v0->m_1c) + 73728) + 2464);
+    return ((*(u8 **)(v0->m_1c) + 73728) + 2464);
 }
 
 //! DllBattle:0x000D1440 f_DllBattle_000D1440
@@ -2099,7 +2099,7 @@ s8 f_DllBattle_000D2C2C(Unk_f_DllBattle_000D2C2C_Arg0 *a0)
 //! DllBattle:0x000D2CA8 f_DllBattle_000D2CA8
 u32 f_DllBattle_000D2CA8(u8 *a0)
 {
-    return (*(u32 *)(a0 + 12) != 0 ? *(s8 *)((u8 *)(*(u32 *)(a0 + 12) != 0 ? *(u32 *)((u8 *)*(u32 *)(a0 + 12) + 16) : *(u32 *)(a0 + 12)) + 180) : (*(u32 *)(a0 + 12) != 0 ? *(u32 *)((u8 *)*(u32 *)(a0 + 12) + 16) : *(u32 *)(a0 + 12)));
+    return (*(u32 *)(a0 + 12) != 0 ? *(s8 *)((u8 *)(*(u32 *)(a0 + 12) != 0 ? *(u32 *)(*(u8 **)(a0 + 12) + 16) : *(u32 *)(a0 + 12)) + 180) : (*(u32 *)(a0 + 12) != 0 ? *(u32 *)(*(u8 **)(a0 + 12) + 16) : *(u32 *)(a0 + 12)));
 }
 
 //! DllBattle:0x000D2CD0 f_DllBattle_000D2CD0

@@ -91,7 +91,7 @@ u32 f_DllKawaigari_000234EC(u32 a0)
         return 0xFFFFFFFF;
     }
     if (a0 <= 0x140) {
-        *(u16 *)((u8 *)*(u32 *)data_DllKawaigari_000F1BE8) = (u16)a0;
+        *(u16 *)(*(u8 **)data_DllKawaigari_000F1BE8) = (u16)a0;
     }
     if (a0 <= 0x140) {
         return 0;
@@ -133,7 +133,7 @@ u32 f_DllKawaigari_00037C58(u8 *a0)
     if (*(u32 *)(a0 + 68) == 0) {
         return *(u32 *)(a0 + 68);
     }
-    return f_DllKawaigari_00000310(((u8 *)*(u32 *)(a0 + 68) - 8));
+    return f_DllKawaigari_00000310((*(u8 **)(a0 + 68) - 8));
 }
 
 //! DllKawaigari:0x00037C70 f_DllKawaigari_00037C70
@@ -147,7 +147,7 @@ u32 f_DllKawaigari_00037CC8(u8 *a0)
     if (*(u32 *)(a0 + 64) == 0) {
         return *(u32 *)(a0 + 64);
     }
-    return f_DllKawaigari_00000310(((u8 *)*(u32 *)(a0 + 64) - 8));
+    return f_DllKawaigari_00000310((*(u8 **)(a0 + 64) - 8));
 }
 
 //! DllKawaigari:0x00037EAC f_DllKawaigari_00037EAC
@@ -156,7 +156,7 @@ u32 f_DllKawaigari_00037EAC(u8 *a0)
     if (*(u32 *)(a0 + 68) == 0) {
         return *(u32 *)(a0 + 68);
     }
-    return f_DllKawaigari_00000310(((u8 *)*(u32 *)(a0 + 68) - 8));
+    return f_DllKawaigari_00000310((*(u8 **)(a0 + 68) - 8));
 }
 
 //! DllKawaigari:0x000385D0 f_DllKawaigari_000385D0
@@ -323,7 +323,7 @@ u32 f_DllKawaigari_0003EC3C()
 //! DllKawaigari:0x0003FC90 f_DllKawaigari_0003FC90
 u8 f_DllKawaigari_0003FC90()
 {
-    return *(u8 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 488);
+    return *(u8 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 488);
 }
 
 //! DllKawaigari:0x0003FD28 f_DllKawaigari_0003FD28
@@ -336,19 +336,19 @@ u32 f_DllKawaigari_0003FD28(u32 a0, Unk_f_DllKawaigari_0003FD28_Arg1 *a1)
 //! DllKawaigari:0x0003FF4C f_DllKawaigari_0003FF4C
 u8 f_DllKawaigari_0003FF4C()
 {
-    return *(u8 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 490);
+    return *(u8 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 490);
 }
 
 //! DllKawaigari:0x0003FF60 f_DllKawaigari_0003FF60
 s8 f_DllKawaigari_0003FF60()
 {
-    return *(s8 *)((u8 *)*(u32 *)data_DllKawaigari_0010CD64 + 18);
+    return *(s8 *)(*(u8 **)data_DllKawaigari_0010CD64 + 18);
 }
 
 //! DllKawaigari:0x0003FFC0 f_DllKawaigari_0003FFC0
 void f_DllKawaigari_0003FFC0(u32 a0, Unk_f_DllKawaigari_0003FFC0_Arg1 *a1)
 {
-    f_DllKawaigari_00000B98(*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 4) + 40), ((u8 *)*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 4) + 284) + 1), a1->m_4);
+    f_DllKawaigari_00000B98(*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 4) + 40), (*(u8 **)(*(u8 **)(data_DllKawaigari_0010CD64 + 4) + 284) + 1), a1->m_4);
 }
 
 //! DllKawaigari:0x0003FFE0 f_DllKawaigari_0003FFE0
@@ -360,20 +360,20 @@ void f_DllKawaigari_0003FFE0(u32 a0, Unk_f_DllKawaigari_0003FFE0_Arg1 *a1)
 //! DllKawaigari:0x00040318 f_DllKawaigari_00040318
 u32 f_DllKawaigari_00040318(u32 a0, Unk_f_DllKawaigari_00040318_Arg1 *a1)
 {
-    ((u32 (*)(u32, u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 132)) + 72)))(*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 132), a1->m_4);
+    ((*(u32 (**)(u32, u32))(*(u8 **)(*(u8 **)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 132)) + 72)))(*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 132), a1->m_4);
     return 0;
 }
 
 //! DllKawaigari:0x00040344 f_DllKawaigari_00040344
 u8 f_DllKawaigari_00040344()
 {
-    return *(u8 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 489);
+    return *(u8 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 489);
 }
 
 //! DllKawaigari:0x00040358 f_DllKawaigari_00040358
 u32 f_DllKawaigari_00040358()
 {
-    f_DllKawaigari_00041598(*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 44));
+    f_DllKawaigari_00041598(*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 72) + 44));
     return 1;
 }
 
@@ -387,14 +387,14 @@ u32 f_DllKawaigari_00040378()
 //! DllKawaigari:0x000406E4 f_DllKawaigari_000406E4
 void f_DllKawaigari_000406E4()
 {
-    f_DllKawaigari_00042C4C(*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 44));
+    f_DllKawaigari_00042C4C(*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 72) + 44));
 }
 
 //! DllKawaigari:0x00040D00 f_DllKawaigari_00040D00
 u32 f_DllKawaigari_00040D00(u32 a0, Unk_f_DllKawaigari_00040D00_Arg1 *a1)
 {
-    if (*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 440) != 0) {
-        *(u8 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 440) + 14) = (u8)a1->m_4;
+    if (*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 440) != 0) {
+        *(u8 *)(*(u8 **)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 440) + 14) = (u8)a1->m_4;
     }
     return 0;
 }
@@ -402,53 +402,53 @@ u32 f_DllKawaigari_00040D00(u32 a0, Unk_f_DllKawaigari_00040D00_Arg1 *a1)
 //! DllKawaigari:0x00040E80 f_DllKawaigari_00040E80
 u32 f_DllKawaigari_00040E80()
 {
-    return (*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 40) != 0 ? *(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 40) + 28) : *(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 40));
+    return (*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 72) + 40) != 0 ? *(u32 *)(*(u8 **)(*(u8 **)(data_DllKawaigari_0010CD64 + 72) + 40) + 28) : *(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 72) + 40));
 }
 
 //! DllKawaigari:0x00040FE0 f_DllKawaigari_00040FE0
 u32 f_DllKawaigari_00040FE0()
 {
-    f_DllKawaigari_00000238(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 44) + 72), (u32)0, (u32)0);
+    f_DllKawaigari_00000238(*(u32 *)(*(u8 **)(*(u8 **)(data_DllKawaigari_0010CD64 + 72) + 44) + 72), (u32)0, (u32)0);
     return 1;
 }
 
 //! DllKawaigari:0x000412E8 f_DllKawaigari_000412E8
 u32 f_DllKawaigari_000412E8()
 {
-    if (*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424) == 0) {
-        return *(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424);
+    if (*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424) == 0) {
+        return *(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424);
     }
-    return f_DllKawaigari_00000C60(*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424), (u32)0);
+    return f_DllKawaigari_00000C60(*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424), (u32)0);
 }
 
 //! DllKawaigari:0x00041428 f_DllKawaigari_00041428
 u32 f_DllKawaigari_00041428()
 {
-    if (*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424) == 0) {
-        return *(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424);
+    if (*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424) == 0) {
+        return *(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424);
     }
-    return f_DllKawaigari_000006A8(*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424), (u32)0);
+    return f_DllKawaigari_000006A8(*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424), (u32)0);
 }
 
 //! DllKawaigari:0x0004144C f_DllKawaigari_0004144C
 u32 f_DllKawaigari_0004144C()
 {
-    if (*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424) == 0) {
-        return *(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424);
+    if (*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424) == 0) {
+        return *(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424);
     }
-    return f_DllKawaigari_00000C68(*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 424), (u32)0);
+    return f_DllKawaigari_00000C68(*(u32 *)(*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 424), (u32)0);
 }
 
 //! DllKawaigari:0x00041470 f_DllKawaigari_00041470
 u16 f_DllKawaigari_00041470()
 {
-    return *(u16 *)(((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 256) + 228);
+    return *(u16 *)((*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 256) + 228);
 }
 
 //! DllKawaigari:0x00041488 f_DllKawaigari_00041488
 u16 f_DllKawaigari_00041488()
 {
-    return *(u16 *)(((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 16) + 256) + 230);
+    return *(u16 *)((*(u8 **)(data_DllKawaigari_0010CD64 + 16) + 256) + 230);
 }
 
 //! DllKawaigari:0x00041594 f_DllKawaigari_00041594

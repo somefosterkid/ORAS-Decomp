@@ -19,10 +19,10 @@ void f_DllDendouDemo_0000355C()
 //! DllDendouDemo:0x000035EC f_DllDendouDemo_000035EC
 u32 f_DllDendouDemo_000035EC(u8 *a0)
 {
-    if (*(u32 *)((u8 *)*(u32 *)(a0 + 36) + 40) == 0) {
-        return *(u32 *)((u8 *)*(u32 *)(a0 + 36) + 40);
+    if (*(u32 *)(*(u8 **)(a0 + 36) + 40) == 0) {
+        return *(u32 *)(*(u8 **)(a0 + 36) + 40);
     }
-    return f_DllDendouDemo_000025E4(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36) + 40)));
+    return f_DllDendouDemo_000025E4(*(u32 *)(*(u8 **)(*(u8 **)(a0 + 36) + 40)));
 }
 
 //! DllDendouDemo:0x0000379C f_DllDendouDemo_0000379C

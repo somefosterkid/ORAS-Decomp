@@ -92,7 +92,7 @@ u32 f_DllTitle_0000DC18(u32 a0, u32 a1)
     if (a1 == 0) {
         return a1;
     }
-    u32 v0 = ((u32 (*)(u32))(*(u32 *)(data_DllTitle_00022D94 + 8)))(a1);
+    u32 v0 = ((*(u32 (**)(u32))(data_DllTitle_00022D94 + 8)))(a1);
     return v0;
 }
 

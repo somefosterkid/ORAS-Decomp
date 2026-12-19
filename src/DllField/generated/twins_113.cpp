@@ -21,7 +21,7 @@ void f_DllField_0002AF94(Unk_f_DllField_0002AF94_Arg0 *a0)
 u32 f_DllField_00052068()
 {
     u32 v0 = f_DllField_00001048();
-    f_DllField_00002978(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)v0 + 12) + 0x1C) + 0x24));
+    f_DllField_00002978(*(u32 *)(*(u8 **)(*(u8 **)((u8 *)v0 + 12) + 0x1C) + 0x24));
     return 0;
 }
 
