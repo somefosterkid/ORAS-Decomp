@@ -23,7 +23,8 @@ struct Unk_DllBag_Flow {
     void* m_4;
     u8 unk_8[4];
     u32 m_c;   // a handle, passed as u32 to sub_004C86EC
-    u8 unk_10[8];
+    u8 unk_10[4];
+    void* m_14;
     void* m_18;
     u8 unk_1c[4];
     u8 m_20;
