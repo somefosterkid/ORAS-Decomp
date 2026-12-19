@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 
+class Unk_main_vtable_005DEF4C;
+
 // module code.bin; vtable of 6 slots
 // RTTI: field::EventLoveCall
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
@@ -22,7 +24,7 @@ public:
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0x8];
-    u32 m_30;  // +0x30, 1 fn
+    Unk_main_vtable_005DEF4C *m_30;  // +0x30, 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x34 bytes (highest member seen); allocation sites disagree or are absent

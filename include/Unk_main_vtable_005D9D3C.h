@@ -20,7 +20,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
-    u8 unk_4[0x3c];
+    u8 unk_4[0x38];
+    void *m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
     u8 m_40;  // +0x40, 1 fn
     u8 unk_41[0x3];
     void * m_44;  // +0x44, 2 fn
@@ -45,7 +46,7 @@ public:
     u8 m_1d8;  // +0x1d8, 1 fn
     u8 m_1d9;  // +0x1d9, 1 fn
     u8 unk_1DA[0x6];
-    u32 m_1e0;  // +0x1e0, 1 fn
+    void *m_1e0;  // +0x1e0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_1E4[0xc];
     u32 m_1f0;  // +0x1f0, 1 fn
     u32 m_1f4;  // +0x1f4, 1 fn

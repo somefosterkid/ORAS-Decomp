@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 16 slots
 // RTTI: nn::nex::StationManager
 //   base ...::SystemComponent at +0x0
@@ -25,7 +27,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    u32 m_4;  // +0x4, 1 fn
+    Unk_main_vtable_005DDC08 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
     void * m_10;  // +0x10, 1 fn

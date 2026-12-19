@@ -1,6 +1,7 @@
 // thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLFIELD_THIS_00041B90_H
 #define INCLUDE_UNK_DLLFIELD_THIS_00041B90_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -32,9 +33,7 @@ public:
     void *m_2EA0;  // 1 fn
     u8 unk_2EA4[0x4];
     void *m_2EA8;  // 1 fn
-    u32 m_2EAC;  // 2 fn
-    u32 m_2EB0;  // 2 fn
-    u32 m_2EB4;  // 2 fn
+    Vec3 m_2EAC;  // fieldinfer: +0x2eac, 1 fn (asm, moved as one)
     f32 m_2EB8;  // 2 fn
     u8 unk_2EBC[0x4];
     u32 m_2EC0;  // 1 fn

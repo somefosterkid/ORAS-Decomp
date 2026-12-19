@@ -55,15 +55,20 @@ public:
     u8 m_78;  // +0x78, 1 fn
     u8 unk_79[0x3];
     Unk_main_vtable_005D89E0_Poly *m_7c;  // +0x7c, 4 fn, slots called 0xc
-    u8 unk_80[0x38];
+    u8 unk_80[0x10];
+    u8 m_90;  // fieldinfer: +0x90, 1 fn (asm)
+    u8 unk_91[0x27];
     Unk_Rec_main_vtable_005D89E0_B8 m_b8;  // fieldinfer: +0xb8, 1 fn (membertypes: game copies 3 words as one object)
-    u8 unk_C4[0x24];
+    u32 m_c4;  // fieldinfer: +0xc4, 1 fn (asm)
+    u8 unk_C8[0x1c];
+    u32 m_e4;  // fieldinfer: +0xe4, 1 fn (asm)
     u32 m_e8;  // +0xe8, 2 fn
     u32 m_ec;  // +0xec, 1 fn
     u32 m_f0;  // +0xf0, 1 fn
     u8 unk_F4[0x4];
     u8 m_f8;  // +0xf8, 1 fn
-    u8 unk_FC[0xc];  // typeinfer: highest offset the code touches
+    u8 unk_FC[0x8];
+    u32 m_104;  // fieldinfer: +0x104, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0xf9 bytes (highest member seen); allocation sites disagree or are absent

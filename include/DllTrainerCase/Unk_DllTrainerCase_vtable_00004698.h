@@ -72,10 +72,12 @@ public:
     void * m_74;  // +0x74, 1 fn
     Unk_DllTrainerCase_Rec78 *m_78;  // +0x78, 2 fn
     Unk_DllTrainerCase_Rec7C *m_7c;  // +0x7c, 2 fn
-    u8 unk_80[0x8];
+    u8 unk_80[0x4];
+    u32 m_84;  // fieldinfer: +0x84, 1 fn (asm)
     Unk_DllTrainerCase_vtable_00004698_Poly *m_88;  // +0x88, 2 fn, slots called 0x2c,0x30
     u32 m_8c;  // +0x8c, 1 fn
-    u8 unk_90[0x8];
+    u32 m_90;  // fieldinfer: +0x90, 2 fn (asm)
+    u8 unk_94[0x4];
     u32 m_98;  // +0x98, 1 fn
     u8 m_9c;  // +0x9c, 1 fn
     u8 m_9d;  // +0x9d, 1 fn
@@ -83,7 +85,8 @@ public:
     u8 unk_9F[0x1];
     u32 m_a0;  // +0xa0, 2 fn
     s32 m_a4;  // +0xa4, 1 fn
-    u8 unk_A8[0x5];
+    u8 unk_A8[0x4];
+    u8 m_ac;  // fieldinfer: +0xac, 1 fn (asm)
     u8 m_ad;  // +0xad, 1 fn
     u8 unk_AE[0x7];
     u8 m_b5;  // +0xb5, 1 fn
@@ -91,7 +94,8 @@ public:
     u8 m_e0;  // +0xe0, 1 fn
     u8 unk_E1[0x23];
     u32 m_104;  // typeinfer: +0x104, 1 fn
-    u8 unk_108[0x58];
+    u8 unk_108[0x54];
+    u32 m_15c;  // fieldinfer: +0x15c, 1 fn (asm)
     Unk_DllTrainerCase_vtable_00004698_Poly *m_160;  // +0x160, 1 fn, slots called 0x4
     u32 m_164;  // typeinfer: +0x164, 1 fn
     u16 m_168;  // typeinfer: +0x168, 1 fn
@@ -106,7 +110,7 @@ public:
     f32 m_184;  // +0x184, 1 fn
     f32 m_188;  // fieldinfer: +0x188, 1 fn (asm)
     Unk_DllTrainerCase_vtable_00004698_Poly *m_18c;  // +0x18c, 1 fn, slots called 0x4
-    u8 unk_190[0x4];
+    u32 m_190;  // fieldinfer: +0x190, 1 fn (asm)
     u8 m_194;  // typeinfer: +0x194, 1 fn
     u8 m_195;  // typeinfer: +0x195, 1 fn
     s8 m_196;  // +0x196, 1 fn

@@ -7,7 +7,9 @@
 struct Unk_main_struct_00127990 {
     u8 unk_0[0x4];
     u32 m_4;
-    u8 unk_8[0x104];
+    u8 unk_8[0x4];
+    u8 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 unk_D[0xff];
     u32 m_10c;
     u8 m_110;
     u8 unk_111[0xb];

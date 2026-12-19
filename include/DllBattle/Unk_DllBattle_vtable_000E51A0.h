@@ -80,13 +80,13 @@ public:
     u8 unk_118[0x4];
     f32 m_11c;  // +0x11c, 1 fn
     u32 m_120;  // +0x120, 2 fn
-    u32 m_124;  // +0x124, 2 fn
-    u32 m_128;  // +0x128, 2 fn
-    u32 m_12c;  // +0x12c, 2 fn
+    f32 m_124;  // +0x124, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_128;  // +0x128, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_12c;  // +0x12c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_130;  // +0x130, 2 fn
-    u32 m_134;  // +0x134, 2 fn
-    u32 m_138;  // +0x138, 2 fn
-    u32 m_13c;  // +0x13c, 2 fn
+    f32 m_134;  // +0x134, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_138;  // +0x138, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_13c;  // +0x13c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_140;  // +0x140, 1 fn
     f32 m_144;  // +0x144, 1 fn
     f32 m_148;  // +0x148, 1 fn

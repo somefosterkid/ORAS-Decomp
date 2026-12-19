@@ -20,7 +20,20 @@ struct Unk_main_vtable_005DF460 : public Unk_main_vtable_005D47C0 {
     u8 unk_1E[0x2];
     void *m_20;  // +0x20, classgrow: game access sites
     u8 m_24;  // +0x24, classgrow: game access sites
-    u8 unk_25[0x37];
+    u8 unk_25[0x3];
+    f32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
+    f32 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
+    f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    f32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    f32 m_38;  // fieldinfer: +0x38, 1 fn (asm)
+    f32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
+    f32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
+    f32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    f32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
+    f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
+    f32 m_50;  // fieldinfer: +0x50, 1 fn (asm)
+    f32 m_54;  // fieldinfer: +0x54, 1 fn (asm)
+    f32 m_58;  // fieldinfer: +0x58, 1 fn (asm)
     u8 m_5c;  // +0x5c, classgrow: game access sites
     u8 unk_5D[0x2];
     u8 m_5f;  // +0x5f, classgrow: game access sites

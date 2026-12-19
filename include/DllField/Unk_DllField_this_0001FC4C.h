@@ -8,7 +8,11 @@
 //   0001FC4C 0008B26C
 class Unk_DllField_this_0001FC4C {
 public:
-    u8 unk_0[0x18];
+    u32 m_0;  // fieldinfer: +0x0, 1 fn (asm)
+    u8 unk_4[0x4];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_C[0x8];
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
     u32 m_18;  // 2 fn
     u32 m_1C;  // 1 fn
     u8 m_20;  // 1 fn

@@ -12,7 +12,7 @@ struct Unk_DllHologramMail_flow_00001E2C_A0 {
     u8 m_pad1[0x1C];
     s32 m_7c;
     u8 m_pad2[0x4];
-    s32 m_84;
+    void *m_84;  // fieldinfer: was s32, 3 fn (asm)
     u8 m_pad3[0x4];
     s32 m_8c;
 };

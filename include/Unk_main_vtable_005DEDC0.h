@@ -39,7 +39,8 @@ public:
     u32 m_44;  // +0x44, 2 fn
     u32 m_48;  // +0x48, 2 fn
     u32 m_4c;  // +0x4c, 2 fn
-    u8 unk_50[0x53];
+    u8 m_50;  // fieldinfer: +0x50, 1 fn (asm)
+    u8 unk_51[0x52];
     u8 m_a3;  // +0xa3, classgrow: game access sites
 };
 

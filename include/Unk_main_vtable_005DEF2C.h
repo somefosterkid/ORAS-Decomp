@@ -39,7 +39,7 @@ public:
     f32 m_68;  // +0x68, 2 fn
     void * m_6c;  // +0x6c, 2 fn
     void * m_70;  // +0x70, 2 fn
-    u32 m_74;  // +0x74, 2 fn
+    f32 m_74;  // +0x74, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, 2 fn
     u32 m_80;  // +0x80, 2 fn

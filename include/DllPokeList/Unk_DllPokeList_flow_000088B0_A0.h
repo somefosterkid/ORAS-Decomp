@@ -7,9 +7,9 @@
 // offsets and widths their drafts read: E47C/0 88B0/0 E4FC/0
 struct Unk_DllPokeList_flow_000088B0_A0 {
     u8 m_pad0[0x4];
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 3 fn (asm)
     u8 m_pad1[0x34];
-    s32 m_3c;
+    void *m_3c;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_pad2[0x4];
     s32 m_44;
 };

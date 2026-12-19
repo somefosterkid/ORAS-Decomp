@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class FieldShareVObj;
+
 // module DllField; 3 functions pass this pointer to each other unchanged (3 unmatched), no vtable/ctor seed:
 //   00073D74 000AF594 000AFBD4
 class Unk_DllField_this_00073D74 {
@@ -13,7 +15,7 @@ public:
     u8 unk_8[0x90];
     u32 m_98;  // 2 fn
     u8 unk_9C[0x28];
-    u32 m_C4;  // 1 fn
+    FieldShareVObj *m_C4;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_C8[0x8];
     u32 m_D0;  // 1 fn
     u8 unk_D4[0x30];

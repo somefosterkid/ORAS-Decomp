@@ -11,6 +11,8 @@ struct Unk_main_vtable_005E0620_Poly {
     virtual void vf2(u32 a1);
 };
 
+class Unk_main_vtable_005DEF8C;
+
 // module code.bin; vtable of 10 slots
 // RTTI: ...::NetSystem
 //   base xynet::XyNetInterface at +0x0
@@ -42,8 +44,8 @@ public:
     u8 unk_21[0x79b];
     u32 m_7bc;  // +0x7bc, 1 fn
     Unk_main_vtable_005E0620_Poly *m_7c0;  // +0x7c0, 1 fn, slots called 0x4
-    u32 m_7c4;  // +0x7c4, 1 fn
-    u32 m_7c8;  // +0x7c8, 1 fn
+    Unk_main_vtable_005DEF8C *m_7c4;  // +0x7c4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    Unk_main_vtable_005DEF8C *m_7c8;  // +0x7c8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     void * m_7cc;  // +0x7cc, 1 fn
     u8 unk_7D0[0x6];
     u8 m_7d6;  // +0x7d6, 1 fn

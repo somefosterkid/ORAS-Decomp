@@ -12,9 +12,9 @@ struct Unk_DllShinkaDemo_flow_00000CB0_A0 {
     u8 m_pad1[0x8];
     u32 m_14;
     u32 m_18;
-    u32 m_1c;
+    void *m_1c;  // fieldinfer: was u32, 3 fn (asm)
     u32 m_20;
-    u32 m_24;
+    void *m_24;  // fieldinfer: was u32, 3 fn (asm)
     u8 m_pad2[0x4];
     u32 m_2c;
     u8 m_30;

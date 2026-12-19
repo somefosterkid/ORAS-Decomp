@@ -14,6 +14,8 @@ struct Unk_DllField_vtable_0010A9FC_Poly {
     virtual void vf5(u32 a1, u32 a2);
 };
 
+class Unk_DllField_vtable_0010A998;
+
 // module DllField; vtable of 5 slots
 // RTTI: ...::FM_Pss
 //   base ...::FM_Base at +0x0 (Unk_DllField_vtable_0010B06C)
@@ -29,8 +31,11 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0xb8];
-    u32 m_c0;  // +0xc0, classgrow: game access sites
-    u8 unk_C4[0x1c];
+    Unk_DllField_vtable_0010A998 *m_c0;  // +0xc0, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
+    void *m_c4;  // fieldinfer: +0xc4, 1 fn (asm)
+    u8 unk_C8[0x8];
+    u32 m_d0;  // fieldinfer: +0xd0, 1 fn (asm)
+    u8 unk_D4[0xc];
     u32 m_e0;  // +0xe0, 1 fn
     u8 unk_E4[0xc];
     u32 m_f0;  // +0xf0, 1 fn

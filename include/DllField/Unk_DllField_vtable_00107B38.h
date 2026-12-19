@@ -16,8 +16,8 @@ class Unk_DllField_vtable_00107B38 {
 public:
     virtual ~Unk_DllField_vtable_00107B38();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    f32 m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_c;  // +0xc, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_10[0x20];
     Unk_DllField_vtable_00107B38_Poly *m_30;  // +0x30, 1 fn, slots called 0x4
     Unk_DllField_vtable_00107B38_Poly *m_34;  // +0x34, 1 fn, slots called 0x4

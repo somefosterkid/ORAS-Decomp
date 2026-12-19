@@ -23,7 +23,7 @@ public:
     u32 m_1c;  // +0x1c, classgrow: game access sites
     u8 m_pad20[0x4];
     Unk_Deletable* m_24;
-    u8 unk_28[0x4];  // typeinfer: object size from the allocation sites
+    void *m_28;  // fieldinfer: +0x28, 3 fn (asm)
 };
 
 #endif

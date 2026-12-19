@@ -6,7 +6,9 @@
 // A table of blobs: m_data starts with a u16 offset table (entry i = start of blob i),
 // each blob begins with three byte fields and then two payload runs.
 struct Unk_main_BlobTable {
-    u8 unk_0[0x18];
+    u8 unk_0[0x4];
+    u8 m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u8 unk_5[0x13];
     u8 *m_data;
 };
 

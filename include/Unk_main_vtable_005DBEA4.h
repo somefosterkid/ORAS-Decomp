@@ -23,7 +23,9 @@ struct Unk_main_vtable_005DBEA4 {
     u8 unk_d[3];
     Unk_main_005DBEA4_Node m_10;   // +0x10, list sentinel
     u32 m_14;   // +0x14 [str]
-    u8 unk_18[0x12];  // typeinfer: highest offset the code touches
+    u8 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u8 unk_19[0x10];
+    u8 m_29;  // fieldinfer: +0x29, 1 fn (asm)
 };
 
 #endif

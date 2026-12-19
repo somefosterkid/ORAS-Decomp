@@ -36,7 +36,10 @@ public:
     u8 unk_31[3];
     u8 m_block34[0x8B - 0x34];         // +0x34: block handed to the +0xA0 object's constructor
     u8 m_8b;                        // +0x8B
-    u8 unk_8C[4];
+    u8 m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
+    u8 m_8d;  // fieldinfer: +0x8d, 1 fn (asm)
+    u8 m_8e;  // fieldinfer: +0x8e, 1 fn (asm)
+    u8 unk_8F[0x1];
     void* m_90;
     u32 m_94;                       // +0x94, the constructor clears it
     Unk_DllHeading_Part* m_part98;     // +0x98 (0x2C bytes)

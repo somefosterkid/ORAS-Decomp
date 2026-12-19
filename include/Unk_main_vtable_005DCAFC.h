@@ -43,7 +43,8 @@ struct Unk_main_vtable_005DCAFC : Unk_main_005DCAFC_BaseClass {
 
     u32 m_4;   // +0x4 [ldr]
     u32 m_8;  // +0x8 (g6t204: from the per-function layouts)
-    u8 unk_C[0xc];
+    void *m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 unk_10[0x8];
 };
 
 #endif

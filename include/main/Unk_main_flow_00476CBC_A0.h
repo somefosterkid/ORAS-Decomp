@@ -7,14 +7,14 @@
 // offsets and widths their drafts read: 476CBC/0 476CB4/0 47FE70/1 480108/0 480238/0
 struct Unk_main_flow_00476CBC_A0 {
     u8 m_pad0[0x228];
-    u32 m_228;
-    u32 m_22c;
-    u32 m_230;
+    f32 m_228;  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_22c;  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_230;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_234;
     u32 m_238;
     u32 m_23c;
     f32 m_240;
-    u32 m_244;
+    f32 m_244;  // fieldinfer: was u32, 1 fn (asm)
     f32 m_248;
     f32 m_24c;
     f32 m_250;

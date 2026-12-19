@@ -10,11 +10,11 @@ struct Unk_DllTownmap_flow_000044F8_A0 {
     s32 m_5c;
     u8 m_pad1[0x20];
     u32 m_80;
-    s32 m_84;
+    void *m_84;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_pad2[0x8];
     s32 m_90;
     s32 m_94;
-    s32 m_98;
+    Unk_DllTownmap_flow_000044F8_A0 *m_98;  // fieldinfer: was s32, 2 fn (asm)
     s32 m_9c;
     s8 m_a0;
     u8 m_pad3[0x4EF];

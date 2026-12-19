@@ -52,10 +52,21 @@ public:
     u8 m_66;  // +0x66, 1 fn
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0xc];
+    u8 unk_74[0x4];
+    void *m_78;  // fieldinfer: +0x78, 1 fn (asm)
+    u8 unk_7C[0x4];
     u32 m_80;  // +0x80, 2 fn
     Unk_DllLiveCup_vtable_0000BBDC_Poly *m_84;  // +0x84, 2 fn, slots called 0xc
-    u8 unk_88[0x2d];
+    u8 unk_88[0x8];
+    void *m_90;  // fieldinfer: +0x90, 1 fn (asm)
+    void *m_94;  // fieldinfer: +0x94, 1 fn (asm)
+    void *m_98;  // fieldinfer: +0x98, 1 fn (asm)
+    void *m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
+    void *m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
+    void *m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
+    void *m_a8;  // fieldinfer: +0xa8, 1 fn (asm)
+    void *m_ac;  // fieldinfer: +0xac, 1 fn (asm)
+    u8 unk_B0[0x5];
     u8 m_b5;  // +0xb5, 1 fn
 };
 

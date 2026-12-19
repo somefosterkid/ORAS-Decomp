@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DF63C;
+
 // module code.bin; vtable of 2 slots
 // RTTI: xy_snd::VoicePlayer
 class Unk_main_vtable_005DD5D4;  // classgrow: pointee of a member
@@ -15,7 +17,7 @@ public:
     u8 m_8;  // +0x8, 1 fn
     u8 unk_9[0x3];
     Unk_main_vtable_005DD5D4 *m_c;  // +0xc, classgrow: game access sites
-    u32 m_10;  // +0x10, 1 fn
+    Unk_main_vtable_005DF63C *m_10;  // +0x10, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_14[0x4];
     u8 m_18;  // +0x18, 1 fn
     u8 m_19;  // +0x19, 1 fn

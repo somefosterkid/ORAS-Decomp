@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DDC08;
+
 class Unk_main_vtable_005DD440 {
 public:
     virtual ~Unk_main_vtable_005DD440();
@@ -15,8 +17,8 @@ public:
     void *field_20;  // +0x20, a guess: from 2 functions
     u8 unk_24[0x238];
     u32 m_25c;  // typeinfer: +0x25c, 1 fn
-    u32 m_260;  // typeinfer: +0x260, 1 fn
-    u32 m_264;  // typeinfer: +0x264, 1 fn
+    Unk_main_vtable_005DDC08 *m_260;  // typeinfer: +0x260, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    void *m_264;  // typeinfer: +0x264, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_268;  // typeinfer: +0x268, 1 fn
 };
 

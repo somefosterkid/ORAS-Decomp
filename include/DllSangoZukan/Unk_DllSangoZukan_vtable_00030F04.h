@@ -41,7 +41,7 @@ public:
     virtual void vf16();  // slot 16, DllSangoZukan:000289A0
     u8 m_4;  // +0x4, 9 fn
     u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 2 fn
+    void *m_8;  // +0x8, 2 fn  // fieldinfer: was u32, 7 fn (asm)
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
@@ -63,7 +63,7 @@ public:
     u32 m_124;  // +0x124, 2 fn
     u32 m_128;  // +0x128, 2 fn
     Unk_DllSangoZukan_vtable_00030F04_Poly *m_12c;  // +0x12c, 5 fn, slots called: 0x20
-    u32 m_130;  // +0x130, 1 fn
+    void *m_130;  // +0x130, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_134;  // +0x134, 1 fn
     u8 m_138;  // +0x138, 2 fn
     u8 m_139;  // +0x139, 2 fn

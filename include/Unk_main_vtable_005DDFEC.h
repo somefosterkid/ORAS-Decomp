@@ -30,15 +30,34 @@ struct Unk_main_vtable_005DDFEC {
     u32 m_78;   // +0x78 [ldr,str]
     u32 m_7c;   // +0x7c [ldr,str]
     void* m_80;   // +0x80 [ldr,str]
-    u8 unk_84[0xc];
+    f32 m_84;  // fieldinfer: +0x84, 1 fn (asm)
+    f32 m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    f32 m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
     u32 m_90;   // +0x90 [ldr]
-    u8 unk_94[0xc];
+    f32 m_94;  // fieldinfer: +0x94, 1 fn (asm)
+    f32 m_98;  // fieldinfer: +0x98, 1 fn (asm)
+    f32 m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
     u32 m_a0;   // +0xa0 [ldr]
-    u8 unk_a4[0xc];
+    f32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
+    f32 m_a8;  // fieldinfer: +0xa8, 1 fn (asm)
+    f32 m_ac;  // fieldinfer: +0xac, 1 fn (asm)
     u32 m_b0;   // +0xb0 [ldr]
     u8 unk_b4[0x30];
     u32 m_e4;   // +0xe4 [ldr,str]
-    u8 unk_e8[0x70];
+    u8 unk_E8[0x18];
+    f32 m_100;  // fieldinfer: +0x100, 1 fn (asm)
+    f32 m_104;  // fieldinfer: +0x104, 1 fn (asm)
+    f32 m_108;  // fieldinfer: +0x108, 1 fn (asm)
+    f32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
+    f32 m_110;  // fieldinfer: +0x110, 1 fn (asm)
+    f32 m_114;  // fieldinfer: +0x114, 1 fn (asm)
+    f32 m_118;  // fieldinfer: +0x118, 1 fn (asm)
+    f32 m_11c;  // fieldinfer: +0x11c, 1 fn (asm)
+    f32 m_120;  // fieldinfer: +0x120, 1 fn (asm)
+    f32 m_124;  // fieldinfer: +0x124, 1 fn (asm)
+    f32 m_128;  // fieldinfer: +0x128, 1 fn (asm)
+    f32 m_12c;  // fieldinfer: +0x12c, 1 fn (asm)
+    u8 unk_130[0x28];
     u32 m_158;   // +0x158 [ldr,str]
 };
 

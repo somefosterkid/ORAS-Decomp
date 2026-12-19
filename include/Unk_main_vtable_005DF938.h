@@ -22,13 +22,19 @@ struct Unk_main_vtable_005DF938 {
 
     void* m_4;   // +0x4 [ldr]
     void* m_8;   // +0x8 [ldr]
-    u8 unk_c[0x8c];
+    u8 unk_C[0x17];
+    u8 m_23;  // fieldinfer: +0x23, 2 fn (asm)
+    u8 unk_24[0x6];
+    u8 m_2a;  // fieldinfer: +0x2a, 2 fn (asm)
+    u8 unk_2B[0x6d];
     void* m_98;   // +0x98 [ldr]
     u32 m_9c;   // +0x9c [str]
-    u8 unk_A0[0x8];
+    u32 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
+    u32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
     u32 m_a8;  // +0xa8, classgrow: game access sites
     u32 m_ac;   // +0xac [ldr]
-    u8 unk_b0[0x8];
+    f32 m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
+    u8 unk_B4[0x4];
     u8 m_b8;   // +0xb8 [ldrb,strb]
     u8 unk_b9[0x7];
     u32 m_c0;   // +0xc0 [str]
@@ -46,7 +52,7 @@ struct Unk_main_vtable_005DF938 {
     u8 m_dd;   // +0xdd [ldrb]
     u8 unk_de[0x2];
     u32 m_e0;   // +0xe0 [ldr,str,strgt]
-    u32 m_e4;   // +0xe4 [ldr]
+    void *m_e4;   // +0xe4 [ldr]  // fieldinfer: was u32, 1 fn (asm)
     u8 m_e8;   // +0xe8 [ldrb,strb]
     u8 unk_e9[0x1];
     u16 m_ea;   // +0xea [ldrh,strh]

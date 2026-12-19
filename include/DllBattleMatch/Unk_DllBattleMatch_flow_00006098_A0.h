@@ -31,7 +31,7 @@ struct Unk_DllBattleMatch_flow_00006098_A0 {
     u8 m_pad9[0x4];
     u32 m_68;
     u32 m_6c;
-    s32 m_70;
+    void *m_70;  // fieldinfer: was s32, 1 fn (asm)
     u32 m_74;
 };
 

@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_struct_00187D20;
+
 // module code.bin; vtable of 11 slots
 // RTTI: ...::SequenceSoundPlayer
 //   base ...::BasicSoundPlayer at +0x0 (Unk_main_vtable_005DC704)
@@ -50,11 +52,11 @@ public:
     u16 m_7a;  // +0x7a, 1 fn
     u16 m_7c;  // +0x7c, 1 fn
     u8 unk_7E[0x2];
-    u32 m_80;  // +0x80, 1 fn
+    void *m_80;  // +0x80, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void *m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 2 fn
     u32 m_8c;  // +0x8c, 1 fn
-    u32 m_90;  // +0x90, 1 fn
+    Unk_main_struct_00187D20 *m_90;  // +0x90, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_94[0x5c];
     u32 m_f0;  // +0xf0, 1 fn
     u8 unk_F4[0x70];

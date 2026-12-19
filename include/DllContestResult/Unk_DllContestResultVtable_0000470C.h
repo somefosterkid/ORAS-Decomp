@@ -21,7 +21,11 @@ public:
     Unk_DllContestResultVtable_00004510 * m_4;  // +0x4
     u32 m_8;  // +0x8, step
     u8 m_c;  // +0xc, done flag
-    u8 unk_10[0x30];  // typeinfer: highest offset the code touches
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u8 unk_18[0x18];
+    u32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    u8 unk_34[0xc];
 };
 
 inline Unk_DllContestResultVtable_0000470C::Unk_DllContestResultVtable_0000470C()

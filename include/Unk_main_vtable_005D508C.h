@@ -28,7 +28,9 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
-    u8 unk_4[0x1c];
+    u8 unk_4[0x8];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 unk_10[0x10];
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, classgrow: game access sites
     u32 m_28;  // +0x28, classgrow: game access sites
@@ -45,7 +47,11 @@ public:
     u8 unk_5C[0x2c];
     u32 m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 1 fn
-    u8 unk_90[0x18];
+    u8 unk_90[0x6];
+    u8 m_96;  // fieldinfer: +0x96, 1 fn (asm)
+    u8 unk_97[0xf];
+    u8 m_a6;  // fieldinfer: +0xa6, 1 fn (asm)
+    u8 unk_A7[0x1];
     u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 1 fn
     u32 m_b0;  // +0xb0, 1 fn

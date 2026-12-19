@@ -32,7 +32,7 @@ struct Unk_main_vtable_005DBED8 {
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     s32 m_10;  // +0x10, landlint_m2c owner fold
-    u8 unk_14[0x4];
+    u32 m_14;  // fieldinfer: +0x14, 3 fn (asm)
     f32 m_18;  // +0x18, classgrow: game access sites
     f32 m_1c;  // +0x1c, classgrow: game access sites
 };

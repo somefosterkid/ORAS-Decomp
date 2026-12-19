@@ -331,10 +331,11 @@ public:
     u8 unk_CE1[0x7];
     u32 m_ce8;  // typeinfer: +0xce8, 1 fn
     void *m_cec;
-    u8 unk_CF0[0x8];
+    void *m_cf0;  // fieldinfer: +0xcf0, 2 fn (asm)
+    void *m_cf4;  // fieldinfer: +0xcf4, 2 fn (asm)
     s32 m_cf8;  // +0xcf8, landlint_m2c owner fold
     u32 m_cfc;
-    u8 unk_d00[0x4];
+    void *m_d00;  // fieldinfer: +0xd00, 2 fn (asm)
     void *m_d04;
     u8 unk_D08[0x30];
     void * m_d38;  // typeinfer: +0xd38, 3 fn

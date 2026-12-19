@@ -12,7 +12,7 @@ public:
     void *m_4;  // 2 fn
     void *m_8;  // 1 fn
     u8 unk_C[0x8];
-    u32 m_14;  // 1 fn
+    void *m_14;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_18[0xa4];
     u32 m_BC;  // 1 fn
     u32 m_C0;  // 1 fn

@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DF6A8;
+
 // module code.bin; vtable of 2 slots
 // RTTI: imgdb::MpDecoder
 //   base ...::JpegMpBaseDecoder at +0x0
@@ -28,8 +30,8 @@ public:
     s8 m_51;  // +0x51, classgrow: game access sites
     u8 m_52;  // +0x52, 2 fn
     u8 unk_53[0x1];
-    u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
+    Unk_main_vtable_005DF6A8 *m_54;  // +0x54, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    Unk_main_vtable_005DF6A8 *m_58;  // +0x58, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_5c;  // +0x5c, classgrow: game access sites
     u32 m_60;  // +0x60, classgrow: game access sites
     u32 m_64;  // +0x64, classgrow: game access sites

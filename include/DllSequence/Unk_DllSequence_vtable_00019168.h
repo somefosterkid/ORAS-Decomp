@@ -25,7 +25,7 @@ public:
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 2 fn
+    void *m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_14[0x4];
     u32 m_18;  // +0x18, 2 fn
     u32 m_1c;  // +0x1c, 2 fn

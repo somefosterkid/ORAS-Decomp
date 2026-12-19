@@ -22,7 +22,7 @@ public:
     u32 m_8;  // +0x8, 2 fn
     void * m_c;  // +0xc, 2 fn
     Unk_main_vtable_005DC980_Poly *m_10;  // +0x10, 5 fn, slots called 0xc
-    u32 m_14;  // +0x14, 5 fn
+    void *m_14;  // +0x14, 5 fn  // fieldinfer: was u32, 8 fn (asm)
     u32 m_18;  // +0x18, 5 fn
     u32 m_1c;  // +0x1c, 1 fn
     Unk_main_vtable_005DC980_Poly *m_20;  // +0x20, 5 fn, slots called 0xc

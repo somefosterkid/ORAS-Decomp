@@ -20,7 +20,9 @@ public:
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: the widest lower bound of the family, g6t794)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x20];
+    u8 unk_4[0x8];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 unk_10[0x14];
     u8 m_24;  // +0x24, 1 fn
     u8 unk_25[0x1];
     u8 m_26;  // +0x26, 1 fn

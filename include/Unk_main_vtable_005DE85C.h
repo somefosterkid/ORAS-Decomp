@@ -11,7 +11,7 @@ class Unk_main_vtable_005DE85C {
 public:
     Unk_main_vtable_005DE85C(u32 a1);  // ctor code.bin:0011F26C
     virtual ~Unk_main_vtable_005DE85C();  // slots 0,1
-    u32 m_4;  // +0x4, 3 fn
+    void *m_4;  // +0x4, 3 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 1 fn
 };

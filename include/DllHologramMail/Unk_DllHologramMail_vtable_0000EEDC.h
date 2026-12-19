@@ -13,6 +13,8 @@ struct Unk_DllHologramMail_vtable_0000EEDC_Poly {
     virtual void vf3();
 };
 
+class Unk_main_struct_0034B0D0;
+
 // module DllHologramMail; vtable of 17 slots
 // RTTI: ...::TouchbarView
 //   base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80)
@@ -38,7 +40,7 @@ public:
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
     virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
     u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
+    Unk_main_struct_0034B0D0 *m_10;  // +0x10, 1 fn  // fieldinfer: was u32, 5 fn (asm)
     Unk_DllHologramMail_vtable_0000EEDC_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
@@ -58,7 +60,7 @@ public:
     u8 unk_7C[0xc];
     void * m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 2 fn
-    u32 m_90;  // +0x90, classgrow: game access sites
+    void *m_90;  // +0x90, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     u32 m_94;  // +0x94, classgrow: game access sites
     u8 m_98;  // +0x98, 2 fn
     u8 unk_99[0x1c];

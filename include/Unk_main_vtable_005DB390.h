@@ -28,7 +28,13 @@ public:
     u32 m_28;  // +0x28, 1 fn
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x70];
+    u8 unk_34[0x50];
+    u32 m_84;  // fieldinfer: +0x84, 1 fn (asm)
+    u32 m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    u32 m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
+    u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
+    u32 m_94;  // fieldinfer: +0x94, 1 fn (asm)
+    u8 unk_98[0xc];
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 1 fn

@@ -8,7 +8,8 @@ struct Unk_DllBattle_struct_00056068 {
     u32 m_0;  // +0x0, classgrow: game access sites
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, classgrow: game access sites
-    u8 unk_10[0xc];
+    u8 unk_10[0xb];
+    u8 m_1b;  // fieldinfer: +0x1b, 1 fn (asm)
     u32 m_1c;  // +0x1c, classgrow: game access sites
     void *m_20;  // +0x20, classgrow: game access sites
     s8 m_24;
@@ -16,7 +17,9 @@ struct Unk_DllBattle_struct_00056068 {
     u32 m_28;  // +0x28, classgrow: game access sites
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, classgrow: game access sites
-    u8 unk_34[0x9c];
+    u8 unk_34[0x4];
+    u16 m_38;  // fieldinfer: +0x38, 1 fn (asm)
+    u8 unk_3A[0x96];
     void *m_d0;  // +0xd0, classgrow: game access sites
     u32 m_d4;  // +0xd4, classgrow: game access sites
     u32 m_d8;  // +0xd8, classgrow: game access sites

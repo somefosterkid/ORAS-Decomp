@@ -33,7 +33,8 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    u8 unk_74[0x8];  // typeinfer: object size from the allocation sites
+    u8 unk_74[0x4];
+    void *m_78;  // fieldinfer: +0x78, 2 fn (asm)
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation size 0x7c is smaller than the members seen

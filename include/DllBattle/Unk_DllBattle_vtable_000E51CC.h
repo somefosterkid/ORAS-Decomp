@@ -75,7 +75,7 @@ public:
     Unk_DllBattle_vtable_000E51CC_Poly *m_4;  // +0x4, 2 fn, slots called 0x3c,0xd0
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0x8];
-    u32 m_14;  // +0x14, 1 fn
+    void *m_14;  // +0x14, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_18[0xb0];
     u32 m_c8;  // +0xc8, 1 fn
     u8 unk_CC[0xc];

@@ -16,12 +16,12 @@ struct Unk_DllField_flow_0004B3A0_A0 {
     s32 m_1c;
     s32 m_20;
     s32 m_24;
-    s32 m_28;
-    s32 m_2c;
-    s32 m_30;
-    s32 m_34;
-    s32 m_38;
-    s32 m_3c;
+    f32 m_28;  // fieldinfer: was s32, 1 fn (asm)
+    f32 m_2c;  // fieldinfer: was s32, 1 fn (asm)
+    f32 m_30;  // fieldinfer: was s32, 1 fn (asm)
+    f32 m_34;  // fieldinfer: was s32, 1 fn (asm)
+    f32 m_38;  // fieldinfer: was s32, 1 fn (asm)
+    f32 m_3c;  // fieldinfer: was s32, 1 fn (asm)
 };
 
 #endif

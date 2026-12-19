@@ -9,12 +9,12 @@ struct Unk_DllGts_flow_00004840_A0 {
     u8 m_pad0[0x4];
     u8 m_4;
     u8 m_pad1[0xF];
-    s32 m_14;
+    void *m_14;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_pad2[0x4];
     s32 m_1c;
     u8 m_pad3[0x4];
     s32 m_24;
-    s32 m_28;
+    void *m_28;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad4[0xB4];
     s8 m_e0;
     u8 m_pad5[0x2A7];

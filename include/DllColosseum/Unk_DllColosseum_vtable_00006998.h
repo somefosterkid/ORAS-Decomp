@@ -46,7 +46,7 @@ public:
     void f_DllColosseum_00001048();
     bool f_DllColosseum_00002744();
     bool f_DllColosseum_00002938(int limit);
-    u8 unk_4[0x4];
+    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
     Unk_DllColosseum_vtable_000069C4 *m_8;  // +0x8, 3 fn
     Unk_DllColosseum_vtable_00006998_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
     u8 unk_10[0x4];
@@ -62,22 +62,29 @@ public:
     u32 m_30;  // +0x30, classgrow: game access sites
     u8 m_34;  // +0x34, classgrow: game access sites
     u8 m_35;  // +0x35, classgrow: game access sites
-    u8 unk_36[0x8];
+    u8 m_36;  // fieldinfer: +0x36, 1 fn (asm)
+    u8 unk_37[0x7];
     u16 m_3e;  // +0x3e, classgrow: game access sites
     u8 unk_40[0x4];
     u8 m_44;  // +0x44, classgrow: game access sites
     u8 m_45;  // +0x45, classgrow: game access sites
-    u8 unk_46[0x8];
+    u16 m_46;  // fieldinfer: +0x46, 1 fn (asm)
+    u8 unk_48[0x6];
     u16 m_4e;  // +0x4e, classgrow: game access sites
     u8 unk_50[0x4];
     u8 m_54;  // +0x54, classgrow: game access sites
     u8 unk_55[0x7];
     s32 m_5c;  // +0x5c, landlint_m2c owner fold
-    u8 unk_60[0x18];
+    u8 unk_60[0x8];
+    u32 m_68;  // fieldinfer: +0x68, 1 fn (asm)
+    u32 m_6c;  // fieldinfer: +0x6c, 1 fn (asm)
+    u32 m_70;  // fieldinfer: +0x70, 1 fn (asm)
+    u32 m_74;  // fieldinfer: +0x74, 1 fn (asm)
     void *m_78;  // +0x78, classgrow: game access sites
     s32 m_7c;  // +0x7c, landlint_m2c owner fold
     u32 m_80;  // +0x80, classgrow: game access sites
-    u8 unk_84[0x4];
+    u8 unk_84[0x2];
+    u16 m_86;  // fieldinfer: +0x86, 1 fn (asm)
     void *m_88;  // +0x88, classgrow: game access sites
     u32 m_8c;  // +0x8c, classgrow: game access sites
     u64 m_90;  // +0x90, 2 fn

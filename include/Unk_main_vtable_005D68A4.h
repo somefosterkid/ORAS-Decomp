@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005D6A7C.h"
 
 
+class Unk_TaskSlot;
+
 // module code.bin; vtable of 19 slots
 // RTTI: ...::DuplicatedObject
 //   base nn::nex::StateMachine at +0x0
@@ -36,7 +38,7 @@ public:
     void * m_48;  // +0x48, 3 fn
     u32 m_4c;  // +0x4c, 2 fn
     u8 unk_50[0x8];
-    u32 m_58;  // +0x58, 11 fn
+    Unk_TaskSlot *m_58;  // +0x58, 11 fn  // fieldinfer: was u32, 10 fn (asm)
     u8 unk_5C[0x14];
     void * m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn

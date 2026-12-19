@@ -10,7 +10,7 @@ struct Unk_DllTradeDemo_flow_00000820_A0 {
     u32 m_4;
     s32 m_8;
     s32 m_c;
-    u32 m_10;
+    void *m_10;  // fieldinfer: was u32, 2 fn (asm)
     u32 m_14;
     u32 m_18;
     s16 m_1c;

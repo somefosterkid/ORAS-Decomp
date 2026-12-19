@@ -18,7 +18,9 @@ public:
     s16 m_20;  // 1 fn
     s16 m_22;  // 1 fn
     u8 m_24;  // 1 fn
-    u8 unk_25[0xcb3];
+    u8 unk_25[0xcaf];
+    u16 m_cd4;  // fieldinfer: +0xcd4, 2 fn (draft)
+    u8 unk_CD6[0x2];
     u32 m_CD8;  // 2 fn
     void *m_CDC;  // 3 fn
 };

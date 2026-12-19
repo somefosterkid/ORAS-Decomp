@@ -1,6 +1,7 @@
 // thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLSPARRING_THIS_00009FCC_H
 #define INCLUDE_UNK_DLLSPARRING_THIS_00009FCC_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -21,9 +22,7 @@ public:
     f32 m_34;  // 2 fn
     f32 m_38;  // 2 fn
     f32 m_3C;  // 2 fn
-    f32 m_40;  // 1 fn
-    f32 m_44;  // 1 fn
-    f32 m_48;  // 1 fn
+    Vec3 m_40;  // fieldinfer: +0x40, 1 fn (asm, moved as one)
     u8 unk_4C[0x5c];
     u32 m_A8;  // 2 fn
     u8 unk_AC[0x4];

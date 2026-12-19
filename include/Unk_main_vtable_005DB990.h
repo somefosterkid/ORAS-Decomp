@@ -15,7 +15,7 @@ struct Unk_main_vtable_005DB990 {
     virtual void vf5();
     virtual bool vf6();
 
-    u32 m_4;   // +0x4 [ldr,str]
+    void *m_4;   // +0x4 [ldr,str]  // fieldinfer: was u32, 1 fn (asm)
     void* m_8;   // +0x8 [ldr,ldrb,strb,vf]
     void* m_c;   // +0xc [ldr,str,vf]
     f32 m_10;   // +0x10 [vf]

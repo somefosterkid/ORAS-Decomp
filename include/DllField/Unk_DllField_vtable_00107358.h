@@ -44,11 +44,11 @@ public:
     f32 m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 10 fn
     u32 m_14;  // +0x14, 11 fn
-    u32 m_18;  // +0x18, 12 fn
-    u32 m_1c;  // +0x1c, 12 fn
-    u32 m_20;  // +0x20, 9 fn
-    u32 m_24;  // +0x24, 9 fn
-    u32 m_28;  // +0x28, 9 fn
+    f32 m_18;  // +0x18, 12 fn  // fieldinfer: was u32, 5 fn (asm)
+    f32 m_1c;  // +0x1c, 12 fn  // fieldinfer: was u32, 5 fn (asm)
+    f32 m_20;  // +0x20, 9 fn  // fieldinfer: was u32, 7 fn (asm)
+    f32 m_24;  // +0x24, 9 fn  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_28;  // +0x28, 9 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_2c;  // +0x2c, 9 fn
     u32 m_30;  // +0x30, 9 fn
     u32 m_34;  // +0x34, 9 fn

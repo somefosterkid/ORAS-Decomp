@@ -53,7 +53,10 @@ public:
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
-    u8 unk_4[0x10];
+    u8 m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u8 unk_5[0x7];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
     Unk_main_vtable_005DC518_Poly *m_14;  // +0x14, 11 fn, slots called 0x24,0x40
     u32 m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 3 fn

@@ -19,12 +19,18 @@ public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual ~Unk_DllBag_vtable_00015C88();  // slots 1,2
     u32 m_4;  // +0x4, 2 fn
-    u8 unk_8[0x4];
+    void *m_8;  // fieldinfer: +0x8, 3 fn (asm)
     Unk_DllBag_vtable_00015C88_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
     u8 unk_10[0x1c];
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x24];
+    u8 unk_34[0x8];
+    u32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
+    u8 unk_40[0x4];
+    u32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    u8 unk_48[0x8];
+    void *m_50;  // fieldinfer: +0x50, 2 fn (asm)
+    u8 unk_54[0x4];
     void * m_58;  // +0x58, 1 fn
     u8 unk_5C[0x4];
     Unk_DllBag_vtable_00015C88_Poly *m_60;  // +0x60, 3 fn, slots called 0x4

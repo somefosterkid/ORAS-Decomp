@@ -27,13 +27,13 @@ public:
     u32 m_28;  // +0x28, 1 fn
     u8 m_2c;  // +0x2c, 1 fn
     u8 unk_2D[0x3];
-    u32 m_30;  // +0x30, 1 fn
+    void *m_30;  // +0x30, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_34;  // +0x34, 1 fn
     Unk_DllSangoZukan_vtable_00030A34_Poly *m_38;  // +0x38, 1 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_00030A34_Poly *m_3c;  // +0x3c, 1 fn, slots called 0x4
     u32 m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
-    u32 m_48;  // +0x48, 2 fn
+    void *m_48;  // +0x48, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_4c;  // +0x4c, 2 fn
     Unk_DllSangoZukan_vtable_00030A34_Poly *m_50;  // +0x50, 1 fn, slots called 0x4
     u8 m_54;  // +0x54, 1 fn

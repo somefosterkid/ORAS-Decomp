@@ -6,13 +6,15 @@
 #include "Unk_main_RootObject.h"
 
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 2 slots
 // RTTI: ...::SessionDescription
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D7304 : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005D7304();  // slots 0,1
-    u32 m_4;  // +0x4, 1 fn
+    Unk_main_vtable_005DDC08 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     void * m_10;  // +0x10, 1 fn

@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: 1CAA98/0 1CDCC8/0 1CDA18/0
 struct Unk_main_flow_001CAA98_A0 {
     u8 m_pad0[0x4];
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 1 fn (asm)
     u32 m_8;
     u32 m_c;
     s32 m_10;

@@ -4,13 +4,15 @@
 
 #include "types.h"
 
+class Unk_DllBattle_flow_0005F5DC_A0;
+
 // module DllBattle; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   00037F6C 000D1FD4
 class Unk_DllBattle_this_00037F6C {
 public:
     u8 unk_0[0x14];
     void *m_14;  // 1 fn
-    u32 m_18;  // 1 fn
+    Unk_DllBattle_flow_0005F5DC_A0 *m_18;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_1C;  // 1 fn
     u8 m_1D;  // 1 fn
     u8 m_1E;  // 1 fn

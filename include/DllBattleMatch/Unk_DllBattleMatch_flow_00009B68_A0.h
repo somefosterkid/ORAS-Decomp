@@ -7,12 +7,12 @@
 // offsets and widths their drafts read: 9B68/0 EA60/0 101A8/0 1053C/0
 struct Unk_DllBattleMatch_flow_00009B68_A0 {
     u8 m_pad0[0x4];
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad1[0x4];
     u32 m_c;
     u8 m_pad2[0xC];
-    s32 m_1c;
-    u32 m_20;
+    void *m_1c;  // fieldinfer: was s32, 3 fn (asm)
+    void *m_20;  // fieldinfer: was u32, 1 fn (asm)
     u8 m_pad3[0x14];
     s32 m_38;
     u8 m_3c;

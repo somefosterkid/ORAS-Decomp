@@ -11,7 +11,19 @@ class Unk_main_vtable_005DDBC0 {
 public:
     virtual ~Unk_main_vtable_005DDBC0();  // slots 0,1
     void * m_4;  // +0x4, 1 fn
-    u8 unk_8[0x6c];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_C[0xc];
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
+    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
+    u32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
+    u8 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
+    u8 m_2d;  // fieldinfer: +0x2d, 1 fn (asm)
+    u8 unk_2E[0xa];
+    u32 m_38;  // fieldinfer: +0x38, 2 fn (asm)
+    u32 m_3c;  // fieldinfer: +0x3c, 2 fn (asm)
+    u8 unk_40[0x34];
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
     u32 m_7c;  // +0x7c, 1 fn

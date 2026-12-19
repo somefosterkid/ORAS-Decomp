@@ -8,10 +8,10 @@
 //   0000AA5C 0000AB4C 0000AE54
 class Unk_DllSparring_this_0000AA5C {
 public:
-    u32 m_0;  // 3 fn
+    void *m_0;  // 3 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_4;  // 2 fn
     u8 unk_8[0x8];
-    u32 m_10;  // 1 fn
+    void *m_10;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x14 bytes (highest member seen); allocation size unknown

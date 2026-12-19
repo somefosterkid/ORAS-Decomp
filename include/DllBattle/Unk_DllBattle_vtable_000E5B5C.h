@@ -67,7 +67,8 @@ public:
     u8 m_e8;  // +0xe8, 2 fn
     u8 m_e9;  // +0xe9, 2 fn
     u8 m_ea;  // +0xea, 2 fn
-    u8 unk_EC[0x10c];  // typeinfer: highest offset the code touches
+    u8 unk_EC[0x108];
+    void *m_1f4;  // fieldinfer: +0x1f4, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0xeb bytes (highest member seen); allocation sites disagree or are absent

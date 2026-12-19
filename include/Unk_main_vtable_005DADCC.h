@@ -11,7 +11,7 @@ class Unk_main_vtable_005DADCC {
 public:
     Unk_main_vtable_005DADCC(u32 a1);  // ctor code.bin:002BA4D4
     virtual ~Unk_main_vtable_005DADCC();  // slots 0,1
-    u32 m_4;  // +0x4, 1 fn
+    void *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_8;  // +0x8, 1 fn
 };
 

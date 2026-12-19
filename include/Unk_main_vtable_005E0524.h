@@ -22,7 +22,7 @@ public:
     void * m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0x8];
-    u32 m_18;  // +0x18, 1 fn
+    void *m_18;  // +0x18, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_1C[0x1300];
     u32 m_131c;  // +0x131c, 1 fn
     u8 unk_1320[0x204];

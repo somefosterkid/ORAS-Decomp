@@ -43,11 +43,31 @@ public:
     u8 m_flag[4];  // +0x1dc
     u8 unk_1E0[0x1c];
     u16 m_h1fc;  // +0x1fc
-    u8 unk_1FE[0x1ae];
+    u8 unk_1FE[0x2];
+    u32 m_200;  // fieldinfer: +0x200, 1 fn (asm)
+    u32 m_204;  // fieldinfer: +0x204, 1 fn (asm)
+    u32 m_208;  // fieldinfer: +0x208, 1 fn (asm)
+    u32 m_20c;  // fieldinfer: +0x20c, 1 fn (asm)
+    u32 m_210;  // fieldinfer: +0x210, 3 fn (asm)
+    u32 m_214;  // fieldinfer: +0x214, 1 fn (asm)
+    u32 m_218;  // fieldinfer: +0x218, 1 fn (asm)
+    u8 unk_21C[0x18c];
+    u32 m_3a8;  // fieldinfer: +0x3a8, 2 fn (asm)
     u16 m_h3ac;  // +0x3ac
-    u8 unk_3AE[0x1ae];
+    u8 unk_3AE[0x2];
+    u32 m_3b0;  // fieldinfer: +0x3b0, 1 fn (asm)
+    u32 m_3b4;  // fieldinfer: +0x3b4, 1 fn (asm)
+    u32 m_3b8;  // fieldinfer: +0x3b8, 1 fn (asm)
+    u32 m_3bc;  // fieldinfer: +0x3bc, 1 fn (asm)
+    u32 m_3c0;  // fieldinfer: +0x3c0, 3 fn (asm)
+    u32 m_3c4;  // fieldinfer: +0x3c4, 1 fn (asm)
+    u32 m_3c8;  // fieldinfer: +0x3c8, 1 fn (asm)
+    u8 unk_3CC[0x18c];
+    u32 m_558;  // fieldinfer: +0x558, 3 fn (asm)
     u16 m_h55c;  // +0x55c
-    u8 unk_55E[0x31e];
+    u8 unk_55E[0x2];
+    u32 m_560;  // fieldinfer: +0x560, 3 fn (asm)
+    u8 unk_564[0x318];
     u32 field_87C;  // +0x87c, a guess: from 1 function
     u32 field_880;  // +0x880, a guess: from 1 function
     u32 field_884;  // +0x884, a guess: from 1 function

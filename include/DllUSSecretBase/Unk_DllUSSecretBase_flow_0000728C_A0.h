@@ -10,7 +10,7 @@ struct Unk_DllUSSecretBase_flow_0000728C_A0 {
     u32 m_5c;
     u8 m_pad1[0x1C];
     s32 m_7c;
-    s32 m_80;
+    void *m_80;  // fieldinfer: was s32, 4 fn (asm)
     u32 m_84;
     u8 m_pad2[0x4];
     u32 m_8c;
@@ -19,14 +19,14 @@ struct Unk_DllUSSecretBase_flow_0000728C_A0 {
     u32 m_98;
     u32 m_9c;
     u32 m_a0;
-    u32 m_a4;
+    f32 m_a4;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_a8;
     u32 m_ac;
-    u32 m_b0;
+    f32 m_b0;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_b4;
     f32 m_b8;
     u32 m_bc;
-    u32 m_c0;
+    f32 m_c0;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_c4;
     s8 m_c8;
     u8 m_c9;
@@ -36,7 +36,7 @@ struct Unk_DllUSSecretBase_flow_0000728C_A0 {
     u32 m_d0;
     u32 m_d4;
     s32 m_d8;
-    s32 m_dc;
+    void *m_dc;  // fieldinfer: was s32, 2 fn (asm)
     s32 m_e0;
     u32 m_e4;
     f32 m_e8;

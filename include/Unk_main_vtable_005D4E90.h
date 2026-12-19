@@ -61,7 +61,13 @@ public:
     u8 m_unk_7c[8];
     Unk_main_vtable_005D4E90_Dest* m_84;
     s32 m_88;
-    u8 unk_8C[0x20];  // typeinfer: highest offset the code touches
+    u8 unk_8C[0x8];
+    void *m_94;  // fieldinfer: +0x94, 1 fn (asm)
+    void *m_98;  // fieldinfer: +0x98, 1 fn (asm)
+    void *m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
+    u8 unk_A0[0x4];
+    void *m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
+    void *m_a8;  // fieldinfer: +0xa8, 1 fn (asm)
 };
 
 #endif

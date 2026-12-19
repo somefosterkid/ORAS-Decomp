@@ -15,7 +15,10 @@ struct Unk_main_vtable_005E0348 {
 
     void* m_4;   // +0x4 [ldr]
     u32 m_8;   // +0x8 [ldr]
-    u8 unk_c[0x6c];
+    u8 unk_C[0x34];
+    void *m_40;  // fieldinfer: +0x40, 1 fn (asm)
+    Unk_main_vtable_005E0348 *m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    u8 unk_48[0x30];
     u8 m_78;   // +0x78 [ldrb]
     u8 unk_79[0x1cb];
     u32 m_244;  // +0x244, classgrow: game access sites

@@ -62,7 +62,7 @@ public:
     void *m_24;  // +0x24, 1 fn
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_28;  // +0x28, 2 fn, slots called: 0x4
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_2c;  // +0x2c, 2 fn, slots called: 0x4
-    u32 m_30;  // +0x30, 1 fn
+    Unk_DllSangoZukan_vtable_00030B8C *m_30;  // +0x30, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 unk_34[0x240];
     f32 m_274;  // +0x274, 1 fn
     f32 m_278;  // +0x278, 1 fn

@@ -10,7 +10,7 @@ class Unk_DllPCMenu_this_00000530 {
 public:
     u8 unk_0[0x4];
     void *m_4;  // 1 fn
-    u8 unk_8[0x4];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
     u32 m_C;  // 1 fn
     u8 unk_10[0x3];
     u8 m_13;  // 1 fn

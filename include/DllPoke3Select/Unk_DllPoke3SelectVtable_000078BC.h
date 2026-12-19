@@ -12,7 +12,7 @@ public:
     virtual ~Unk_DllPoke3SelectVtable_000078BC();  // slots 0,1
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    void *m_c;  // +0xc, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x24];
     u32 m_38;  // +0x38, 1 fn

@@ -6,7 +6,7 @@
 
 // The object 0x003A5A90 sets up: two bytes copied from its source, a Unk_Pair08 at +0xD0. Names are guesses.
 struct Unk_main_3A5A90 {
-    u8 unk_0[4];
+    u32 m_0;  // fieldinfer: +0x0, 1 fn (asm)
     u8 m_4;
     u8 m_5;
     u8 unk_6[0xca];

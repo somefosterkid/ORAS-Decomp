@@ -13,6 +13,8 @@ struct Unk_main_vtable_005D64F0_Poly {
     virtual void vf4();
 };
 
+class Unk_main_vtable_005DAC48;
+
 // module code.bin; vtable of 7 slots
 // RTTI: ...::HighLevelStream
 //   base nn::nex::Stream at +0x0
@@ -26,7 +28,7 @@ public:
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 7 fn
-    u32 m_8;  // +0x8, 6 fn
+    Unk_main_vtable_005DAC48 *m_8;  // +0x8, 6 fn  // fieldinfer: was u32, 5 fn (asm)
     u8 m_c;  // +0xc, 5 fn
     u8 unk_D[0x3];
     Unk_main_vtable_005D64F0_Poly *m_10;  // +0x10, 2 fn, slots called 0xc,0x10

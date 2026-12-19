@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: 3290/0 6204/0 3D78/0
 struct Unk_DllTradelist_flow_00003290_A0 {
     s32 m_0;
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 1 fn (asm)
 };
 
 #endif

@@ -52,7 +52,7 @@ public:
     u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn
     Unk_DllPorocCase_vtable_00010ADC_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u32 m_18;  // +0x18, classgrow: game access sites
+    void *m_18;  // +0x18, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_1C[0x4];
     u8 m_20;  // +0x20, classgrow: game access sites
     u8 m_21;  // +0x21, classgrow: game access sites
@@ -75,15 +75,15 @@ public:
     u8 unk_78[0x4];
     u32 m_7c;  // +0x7c, 1 fn
     u8 unk_80[0x4];
-    u32 m_84;  // +0x84, 1 fn
+    void *m_84;  // +0x84, 1 fn  // fieldinfer: was u32, 5 fn (asm)
     u32 m_88;  // +0x88, 2 fn
     u32 *m_8c;  // +0x8c, 1 fn
     void * m_90;  // +0x90, 1 fn
     void * m_94;  // +0x94, 1 fn
-    u32 m_98;  // +0x98, classgrow: game access sites
-    u32 m_9c;  // +0x9c, classgrow: game access sites
+    void *m_98;  // +0x98, classgrow: game access sites  // fieldinfer: was u32, 5 fn (asm)
+    void *m_9c;  // +0x9c, classgrow: game access sites  // fieldinfer: was u32, 6 fn (asm)
     u32 m_a0;  // +0xa0, 1 fn
-    u32 m_a4;  // +0xa4, 1 fn
+    void *m_a4;  // +0xa4, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     s16 m_a8;  // +0xa8, 1 fn
     s16 m_aa;  // +0xaa, 1 fn
     u16 m_ac;  // +0xac, classgrow: game access sites
@@ -125,7 +125,7 @@ public:
     u16 m_110;  // +0x110, classgrow: game access sites
     u16 m_112;  // +0x112, classgrow: game access sites
     u32 m_114;  // +0x114, classgrow: game access sites
-    u32 m_118;  // +0x118, classgrow: game access sites
+    void *m_118;  // +0x118, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
     u8 m_11c;  // +0x11c, 2 fn
     u8 m_11d;  // +0x11d, classgrow: game access sites
     u8 m_11e;  // +0x11e, classgrow: game access sites
@@ -136,10 +136,11 @@ public:
     u8 unk_123[0x1];
     u32 m_124;  // +0x124, classgrow: game access sites
     Unk_PorocLink m_128;  // +0x128, 3 fn (list sentinel)
-    u32 m_130;  // +0x130, 2 fn
+    void *m_130;  // +0x130, 2 fn  // fieldinfer: was u32, 5 fn (asm)
     u32 m_134;  // +0x134, 2 fn
     u32 m_138;  // +0x138, 2 fn
-    u8 unk_13C[0x1c];
+    s16 m_13c;  // fieldinfer: +0x13c, 2 fn (asm)
+    u8 unk_13E[0x1a];
     u32 m_158;  // +0x158, 1 fn
     void * m_15c;  // +0x15c, 1 fn
     u8 unk_160[0x8];
@@ -160,7 +161,15 @@ public:
     void * m_234;  // +0x234, 1 fn
     u8 unk_238[0x28];
     Unk_DllPorocCase_vtable_00010ADC_Poly *m_260;  // +0x260, 1 fn, slots called 0x4
-    u8 unk_264[0x504];  // typeinfer: highest offset the code touches
+    u8 unk_264[0x128];
+    s8 m_38c;  // fieldinfer: +0x38c, 1 fn (asm)
+    u8 unk_38D[0x39d];
+    u8 m_72a;  // fieldinfer: +0x72a, 1 fn (asm)
+    u8 unk_72B[0x1];
+    u16 m_72c;  // fieldinfer: +0x72c, 1 fn (asm)
+    u16 m_72e;  // fieldinfer: +0x72e, 1 fn (asm)
+    u8 m_730;  // fieldinfer: +0x730, 1 fn (asm)
+    u8 unk_731[0x37];
 };
 
 // 32-bit layout: at least 0x264 bytes (highest member seen); allocation sites disagree or are absent

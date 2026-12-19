@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005D68A4;
+
 // module code.bin; vtable of 10 slots
 // RTTI: ...::MigrationContext
 //   base ...::ActiveDOCallContext at +0x0
@@ -27,7 +29,7 @@ public:
     u8 unk_62[0x2];
     u32 m_64;  // +0x64, 1 fn
     u8 unk_68[0x4];
-    u32 m_6c;  // +0x6c, 1 fn
+    Unk_main_vtable_005D68A4 *m_6c;  // +0x6c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_70;  // +0x70, 1 fn
     u8 m_74;  // +0x74, 1 fn
     u8 unk_75[0x7];

@@ -115,9 +115,12 @@ public:
     virtual void vf37(u32 a1);  // slot 37 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf38();  // slot 38 (typeinfer: vtable of 39 slots in the binary)
 
-    u8 unk_4[4];
+    u8 m_4;  // fieldinfer: +0x4, 2 fn (asm)
+    u8 m_5;  // fieldinfer: +0x5, 1 fn (asm)
+    u8 unk_6[0x2];
     Unk_main_005E17F0_Info* m_info8;
-    u8 unk_C[8];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 unk_10[0x4];
     s32 m_value14;
     u32 m_flags18;
     u32 m_valid1C;
@@ -128,7 +131,10 @@ public:
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E17F0_Slot m_slots78[13];
-    u8 unk_934[8];
+    u16 m_934;  // fieldinfer: +0x934, 1 fn (asm)
+    u16 m_936;  // fieldinfer: +0x936, 1 fn (asm)
+    s16 m_938;  // fieldinfer: +0x938, 2 fn (asm)
+    s16 m_93a;  // fieldinfer: +0x93a, 2 fn (asm)
     Unk_main_005E17F0_Handle* m_handle93C;
     s32 m_value940;
     Unk_main_005E17F0_Handle* m_handle944;

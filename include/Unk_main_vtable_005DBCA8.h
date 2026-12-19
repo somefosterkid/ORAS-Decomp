@@ -31,7 +31,7 @@ public:
     Unk_main_vtable_005DBCA8_Poly *m_260;  // +0x260, 1 fn, slots called 0x10
     u8 unk_264[0x4];
     Unk_main_vtable_005DBCA8_Poly *m_268;  // +0x268, 1 fn, slots called 0x0
-    u32 m_26c;  // +0x26c, 1 fn
+    void *m_26c;  // +0x26c, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_270[0x28];
     u8 m_298;  // +0x298, 1 fn
 };

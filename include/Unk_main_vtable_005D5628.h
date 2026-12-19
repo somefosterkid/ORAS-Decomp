@@ -6,6 +6,8 @@
 #include "Unk_main_RootObject.h"
 
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 4 slots
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::RootObject at +0x0
@@ -14,11 +16,11 @@ public:
     virtual ~Unk_main_vtable_005D5628();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 1 fn
+    Unk_main_vtable_005DDC08 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 unk_8[0x8];
     void * m_10;  // +0x10, 1 fn
     void * m_14;  // +0x14, 3 fn
-    u8 unk_18[0x4];
+    u32 m_18;  // fieldinfer: +0x18, 2 fn (asm)
     u8 m_1c;  // +0x1c, 1 fn
 };
 

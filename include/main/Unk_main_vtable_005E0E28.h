@@ -21,7 +21,9 @@ struct Unk_main_vtable_005E0E28 {
     Unk_main_vtable_005E0E28_Owned *m_owned;
     Unk_main_vtable_005E0E28_Part m_part;
     void *m_allocation;
-    u8 unk_10[0x18];  // typeinfer: object size from the allocation sites
+    u8 unk_10[0x4];
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u8 unk_18[0x10];
 };
 
 #endif

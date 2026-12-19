@@ -13,7 +13,7 @@ struct Unk_main_flow_0043B7E0_A0 {
     u8 m_pad2[0x7];
     u8 m_b54;
     u8 m_pad3[0x3];
-    s32 m_b58;
+    void *m_b58;  // fieldinfer: was s32, 8 fn (asm)
     s32 m_b5c;
     u32 m_b60;
     u32 m_b64;

@@ -13,10 +13,14 @@ struct Unk_main_vtable_005DA864 : public Unk_main_RootObject {
     virtual void vf2(u32 a1);
 
     u8 m_4;   // +0x4 [ldrb,strb]
-    u8 unk_5[0x9];
+    u8 unk_5[0x3];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_C[0x2];
     u16 m_e;  // +0xe, classgrow: game access sites
     u32 m_10;   // +0x10 [str]
-    u8 unk_14[0x1c];
+    u8 unk_14[0x18];
+    u8 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
+    u8 unk_2D[0x3];
     u32 m_30;   // +0x30 [str]
     f32 m_34;   // +0x34 [vf]
     u8 m_38;   // +0x38 [strb]

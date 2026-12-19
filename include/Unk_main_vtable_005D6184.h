@@ -76,7 +76,7 @@ public:
     u8 unk_10C[0xc];
     Unk_main_vtable_005D6184_Poly *m_118;  // +0x118, 1 fn, slots called 0x4
     u32 m_11c;  // +0x11c, 2 fn
-    u32 m_120;  // +0x120, 4 fn
+    void *m_120;  // +0x120, 4 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_124[0xc];
     void * m_130;  // +0x130, 1 fn
     u8 unk_134[0x4];

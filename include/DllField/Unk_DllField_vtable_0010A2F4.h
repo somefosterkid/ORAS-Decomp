@@ -52,7 +52,9 @@ public:
     void *m_100;  // +0x100, classgrow: game access sites
     u8 unk_104[0x5c];
     void *m_160;  // +0x160, classgrow: game access sites
-    u8 unk_164[0x78];
+    u8 unk_164[0x2c];
+    void *m_190;  // fieldinfer: +0x190, 1 fn (asm)
+    u8 unk_194[0x48];
     u8 m_1dc;  // +0x1dc, classgrow: game access sites
     u8 unk_1DD[0x3];
 };

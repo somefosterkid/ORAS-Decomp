@@ -13,9 +13,9 @@ public:
     u8 unk_32[0x6];
     u32 m_38;  // 1 fn
     u8 unk_3C[0x3c];
-    u32 m_78;  // 1 fn
+    void *m_78;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_7C[0x38];
-    u32 m_B4;  // 1 fn
+    void *m_B4;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_B8;  // 1 fn
 };
 

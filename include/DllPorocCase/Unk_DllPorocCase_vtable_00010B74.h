@@ -48,7 +48,10 @@ public:
     virtual void vf19(u32 a1, u32 a2, u32 a3);  // slot 19 (parameters: lower bound from code)
     virtual void vf20();  // slot 20
     void *m_7c;  // +0x7c, classgrow: game access sites
-    u8 unk_80[0x18];
+    void *m_80;  // fieldinfer: +0x80, 1 fn (asm)
+    u8 unk_84[0xc];
+    u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
+    u8 unk_94[0x4];
     Unk_DllPorocCase_vtable_00010B74_Poly *m_98;  // +0x98, 1 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B74_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x4
     void * m_a0;  // +0xa0, 1 fn
@@ -57,7 +60,9 @@ public:
     Unk_DllPorocCase_vtable_00010B74_Poly *m_ac;  // +0xac, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B74_Poly *m_b0;  // +0xb0, 4 fn, slots called 0x18
     void * m_b4;  // +0xb4, 2 fn
-    u8 unk_B8[0x24];
+    u8 unk_B8[0x8];
+    u32 m_c0;  // fieldinfer: +0xc0, 1 fn (asm)
+    u8 unk_C4[0x18];
     u32 m_dc;  // +0xdc, 1 fn
     u32 m_e0;  // +0xe0, 1 fn
     u8 unk_E4[0x4];
@@ -65,7 +70,7 @@ public:
     u32 m_ec;  // +0xec, 2 fn
     u8 unk_F0[0x28];
     Unk_DllPorocCase_vtable_00010B74_Poly *m_118;  // +0x118, 2 fn, slots called 0x4
-    u8 unk_11C[0x1];
+    s8 m_11c;  // fieldinfer: +0x11c, 1 fn (asm)
     u8 m_11d;  // +0x11d, 3 fn
     u8 unk_11E[0x30a];
     u8 m_428;  // +0x428, 1 fn
@@ -78,7 +83,8 @@ public:
     u8 m_72a;  // +0x72a, 1 fn
     u8 unk_72B[0x5];
     u8 m_730;  // +0x730, 1 fn
-    u8 unk_731[0x7];
+    u8 unk_731[0x3];
+    u32 m_734;  // fieldinfer: +0x734, 1 fn (asm)
     u32 m_738;  // +0x738, 2 fn
     u32 m_73c;  // +0x73c, 1 fn
     u8 unk_740[0x1];

@@ -39,7 +39,7 @@ struct Unk_DllBoxMenu {
     u8 pad_00[4];
     Unk_DllBoxMenuCursor m_04;
     u32 m_44;
-    u32 m_48;
+    void *m_48;  // fieldinfer: was u32, 1 fn (asm)
     u8 pad_4c[4];
     Unk_DllBoxMenuView *m_50;
     u32 m_54;

@@ -72,12 +72,23 @@ void sub_00362580(Unk_DllTownmap_Window* w, u32 field, u32 value, u32 digits, u3
 void sub_00362DE4(Unk_DllTownmap_Window* w, u32 a, u32 b, u32 c);
 
 struct Unk_DllTownmap_vtable_0000F1A4 {
-    u8 unk_0[0x2d];
+    u8 unk_0[0x18];
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u8 unk_1C[0x4];
+    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    void *m_24;  // fieldinfer: +0x24, 2 fn (asm)
+    u8 unk_28[0x5];
     u8 m_2d;  // +0x2d, classgrow: game access sites
-    u8 unk_2E[0x16];
-    u32 m_44;  // +0x44, classgrow: game access sites
-    u32 m_48;  // +0x48, classgrow: game access sites
-    u8 unk_4C[0xc];
+    u8 unk_2E[0x2];
+    u8 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    u8 unk_31[0x7];
+    void *m_38;  // fieldinfer: +0x38, 1 fn (asm)
+    u32 m_3c;  // fieldinfer: +0x3c, 2 fn (draft)
+    u8 unk_40[0x4];
+    void *m_44;  // +0x44, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
+    void *m_48;  // +0x48, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
+    u8 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
+    u8 unk_4D[0xb];
     u32 m_58;  // +0x58, classgrow: game access sites
     Unk_DllTownmap_Window* m_window5c;
     u8 unk_60[0x14];

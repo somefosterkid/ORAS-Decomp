@@ -19,7 +19,9 @@ struct Unk_main_vtable_005DE768_Poly {
 class Unk_main_vtable_005DE768 {
 public:
     virtual ~Unk_main_vtable_005DE768();  // slots 0,1
-    u8 unk_4[0x18];
+    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_C[0x10];
     Unk_main_vtable_005DE768_Poly *m_1c;  // +0x1c, 1 fn, slots called 0x4,0x14
 };
 

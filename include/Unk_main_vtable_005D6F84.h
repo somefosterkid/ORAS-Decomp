@@ -36,6 +36,8 @@ struct Unk_main_vtable_005D6F84_Poly {
     virtual void vf27();
 };
 
+class Unk_TaskSlot;
+
 // module code.bin; vtable of 16 slots
 // RTTI: ...::JobConnectStation
 //   base ...::JobChangeConnection at +0x0 (Unk_main_vtable_005D76B0)
@@ -67,7 +69,8 @@ public:
     u8 m_68;  // +0x68, 3 fn
     u8 unk_69[0x7];
     void * m_70;  // +0x70, 1 fn
-    u8 unk_74[0x18];
+    Unk_TaskSlot *m_74;  // fieldinfer: +0x74, 3 fn (asm)
+    u8 unk_78[0x14];
     u8 m_8c;  // +0x8c, 1 fn
     u8 unk_8D[0x3];
     Unk_main_vtable_005D6F84_Poly *m_90;  // +0x90, 4 fn, slots called 0x54,0x5c,0x6c

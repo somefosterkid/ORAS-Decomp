@@ -1,6 +1,7 @@
 // thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLFIELD_THIS_00038CF8_H
 #define INCLUDE_UNK_DLLFIELD_THIS_00038CF8_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -18,7 +19,10 @@ public:
     u8 unk_4C[0xd8];
     f32 m_124;  // fieldinfer: +0x124, 2 fn (asm)
     f32 m_128;  // 1 fn
-    u8 unk_12C[0x1c];
+    u8 unk_12C[0x14];
+    u32 m_140;  // fieldinfer: +0x140, 1 fn (asm)
+    u16 m_144;  // fieldinfer: +0x144, 1 fn (asm)
+    u8 unk_146[0x2];
     u8 m_148;  // 1 fn
     u8 unk_149[0x7];
     u32 m_150;  // 3 fn
@@ -52,9 +56,7 @@ public:
     u8 m_1E0;  // 2 fn
     u8 unk_1E1[0x3];
     u32 m_1E4;  // 2 fn
-    f32 m_1E8;  // 2 fn
-    f32 m_1EC;  // 2 fn
-    f32 m_1F0;  // 2 fn
+    Vec3 m_1E8;  // fieldinfer: +0x1e8, 2 fn (asm, moved as one)
     u8 unk_1F4[0x4];
     u8 m_1F8;  // 5 fn
     u8 unk_1F9[0x3];
@@ -106,9 +108,9 @@ public:
     f32 m_2AC;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
     f32 m_2B0;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2B4;  // 2 fn
-    u32 m_2B8;  // 1 fn
-    u32 m_2BC;  // 1 fn
-    u32 m_2C0;  // 1 fn
+    f32 m_2B8;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_2BC;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_2C0;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_2C4;  // 2 fn
     u8 unk_2C5[0x3];
     f32 m_2C8;  // 2 fn

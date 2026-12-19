@@ -23,7 +23,9 @@ public:
     s8 m_10;  // +0x10, 2 fn
     u8 unk_11[0x3];
     u32 m_14;  // +0x14, 2 fn
-    u8 unk_18[0x28];
+    u8 unk_18[0xa];
+    u8 m_22;  // fieldinfer: +0x22, 1 fn (asm)
+    u8 unk_23[0x1d];
     u32 m_40;  // +0x40, classgrow: game access sites
     u8 unk_44[0x28];
     u32 m_6c;  // +0x6c, classgrow: game access sites

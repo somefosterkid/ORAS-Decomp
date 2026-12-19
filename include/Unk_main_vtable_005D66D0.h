@@ -79,7 +79,7 @@ public:
     u32 m_40;  // +0x40, 6 fn
     u32 m_44;  // +0x44, 5 fn
     u32 m_48;  // typeinfer: +0x48, 1 fn
-    u32 m_4c;  // typeinfer: +0x4c, 1 fn
+    void *m_4c;  // typeinfer: +0x4c, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     f32 m_50;  // +0x50, 3 fn
     f32 m_54;  // +0x54, 3 fn
     u32 m_58;  // +0x58, 3 fn
@@ -112,7 +112,7 @@ public:
     f32 m_b4;  // +0xb4, 2 fn
     u32 m_b8;  // +0xb8, 15 fn
     u32 m_bc;  // +0xbc, 11 fn
-    u32 m_c0;  // +0xc0, 13 fn
+    void *m_c0;  // +0xc0, 13 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_c4;  // +0xc4, 13 fn
     u32 m_c8;  // +0xc8, 10 fn
     u32 m_cc;  // +0xcc, 7 fn
@@ -150,11 +150,11 @@ public:
     u32 m_14c;  // +0x14c, 2 fn
     u32 m_150;  // +0x150, 3 fn
     Unk_main_vtable_005D66D0_Poly *m_154;  // +0x154, 2 fn, slots called 0x4
-    u32 m_158;  // +0x158, 6 fn
+    f32 m_158;  // +0x158, 6 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_15c;  // +0x15c, 9 fn  // fieldinfer: was u32, 2 fn (asm)
     void * m_160;  // +0x160, 6 fn
-    u32 m_164;  // +0x164, 6 fn
-    u32 m_168;  // +0x168, 5 fn
+    f32 m_164;  // +0x164, 6 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_168;  // +0x168, 5 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_16c;  // +0x16c, 3 fn  // fieldinfer: was u32, 3 fn (asm)
     Unk_main_vtable_005D66D0_Poly *m_170;  // +0x170, 3 fn, slots called 0x8
     f32 m_174;  // +0x174, 2 fn  // fieldinfer: was u32, 1 fn (asm)

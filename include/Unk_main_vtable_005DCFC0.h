@@ -8,6 +8,8 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 // Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005DE3BC
 
+class Unk_DllField_vtable_00107604;
+
 struct Unk_main_vtable_005DCFC0 {
     virtual ~Unk_main_vtable_005DCFC0();   // slots 0 and 1
     virtual void vf2();
@@ -37,9 +39,9 @@ struct Unk_main_vtable_005DCFC0 {
     u32 m_74;   // +0x74 [str]
     u8 unk_78[0x4];
     void* m_7c;   // +0x7c [ldr,str]
-    u32 m_80;   // +0x80 [ldr,str]
+    void *m_80;   // +0x80 [ldr,str]  // fieldinfer: was u32, 2 fn (asm)
     void* m_84;   // +0x84 [ldr]
-    u32 m_88;   // +0x88 [ldr]
+    Unk_DllField_vtable_00107604 *m_88;   // +0x88 [ldr]  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8c;   // +0x8c [ldr,str]
     u8 m_90;  // +0x90, classgrow: game access sites
     u8 m_91;   // +0x91 [ldrb,strb]

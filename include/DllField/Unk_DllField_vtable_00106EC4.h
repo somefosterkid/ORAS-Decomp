@@ -20,7 +20,7 @@ public:
     virtual void vf13(u32 a1);
     virtual void vf14(u32 a1, u32 a2);
     u8 unk_78[0x4];
-    s32 m_7c;  // +0x7c, classgrow: game access sites
+    void *m_7c;  // +0x7c, classgrow: game access sites  // fieldinfer: was s32, 2 fn (asm)
     u8 m_80;  // +0x80, classgrow: game access sites
     u8 unk_81[0x35];
 };
