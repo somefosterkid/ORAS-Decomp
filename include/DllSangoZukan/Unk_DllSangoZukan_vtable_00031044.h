@@ -1,9 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00031044_H
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00031044_H
 
 #include "types.h"
-#include "DllSangoZukan/Unk_DllSangoZukan_vtable_00031130.h"
+#include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_vtable_005DD490.h"
+#include "Unk_main_Member3A7FF0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoZukan_vtable_00031044_Poly {
@@ -22,23 +24,22 @@ struct Unk_DllSangoZukan_vtable_00031044_Poly {
 // module DllSangoZukan; vtable of 9 slots
 // RTTI: ...::ZukanProc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllSangoZukan_vtable_00031044 : public Unk_DllSangoZukan_vtable_00031130 {
+class Unk_DllSangoZukan_vtable_00031044 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllSangoZukan_vtable_00031044();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2 (GameProc returns u32)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_18[0x4];
-    void * m_1c;  // +0x1c, 1 fn
+    // g6t944: base GameProc (RTTI), not Unk_DllSangoZukan_vtable_00031130 (its +0x18/+0x1c are the base's)
     void * m_20;  // +0x20, 2 fn
     void * m_24;  // +0x24, 2 fn
     Unk_DllSangoZukan_vtable_00031044_Poly *m_28;  // +0x28, 2 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_00031044_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x4
-    u8 unk_30[0x18];
+    Unk_main_vtable_005DD490 m_30;  // +0x30..0x48: member object, the destructor destroys it
     u32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn
     u32 m_50;  // +0x50, 1 fn
@@ -52,7 +53,9 @@ public:
     u32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
-    u8 unk_7C[0x20];
+    u8 unk_7C[0x1c];
+    Unk_main_Member3A7FF0 m_98;  // +0x98: member object, the destructor destroys it
+    u8 unk_99[0x3];
     void * m_9c;  // +0x9c, 1 fn
     void * m_a0;  // +0xa0, 1 fn
     Unk_DllSangoZukan_vtable_00031044_Poly *m_a4;  // +0xa4, 1 fn, slots called 0xc
