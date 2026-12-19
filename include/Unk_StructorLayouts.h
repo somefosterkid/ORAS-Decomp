@@ -219,7 +219,7 @@ struct Unk_main_vtable_005D57A8 {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual void vf6(u32 a1, u32 a2);
     virtual void vf7();
     virtual void vf8(u32 a1, u32 a2);
     Unk_DestructibleMember m_member;

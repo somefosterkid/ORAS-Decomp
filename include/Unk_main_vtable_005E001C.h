@@ -22,7 +22,7 @@ class Unk_main_vtable_005E001C {
 public:
     virtual ~Unk_main_vtable_005E001C();
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1);
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
