@@ -20,7 +20,7 @@ extern "C" int * sub_main_00453470(int *param_1)
   }
   sub_main_00300BDC(param_1[1],sub_main_003B7C1C);
   if (*(int **)param_1 != (int *)0x0) {
-    (**(code **)(**(int **)param_1 + 4))(*(int **)param_1);
+    (**(code **)(*(u8 **)*(int **)param_1 + 4))(*(int **)param_1);
   }
   return param_1;
 }
