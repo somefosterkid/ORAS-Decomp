@@ -146,7 +146,9 @@ public:
     u32 m_25c;  // +0x25c: width from 1 function(s)
     u32 m_260;  // +0x260: width from 1 function(s)
     f32 m_264;  // +0x264: width from 1 function(s)
-    u8 unk_268[0x1c];
+    u8 unk_268[0xe];
+    u16 m_ring276[5];                          // +0x276: five-sample ring, newest index in m_260
+    u8 unk_280[4];
     Unk_ZukanObj284* m_284;
     s16 m_entries288[1];                       // +0x288: s16 table
     u8 unk_28A[0xDF4 - 0x28A];
