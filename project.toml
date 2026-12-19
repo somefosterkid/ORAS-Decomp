@@ -34,6 +34,16 @@ fpreg = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_s
 O2 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O2 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
 fpregO2 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O2 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_rtti"
 
+                                 # fpic / fpicO2 (g6t1024): --apcs=/fpic, position-independent code: globals by
+                                 # pc-relative offset, no tail calls. The game has only 27 add rd,pc,rm words (12 fns,
+                                 # 3 game-class: 0x004F35DC 0x004F4A20 0x004F4D90); not the build's flag elsewhere
+fpic = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork/fpic -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
+fpicO2 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork/fpic -O2 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
+
+                                 # Os (g6t1024 probe of g6t1022): -O3 -Ospace (loops not rotated into if + do-while);
+                                 # 300-row sample: 3/146 closer on both, 14 aligned; --fpmode=std 1/146 (not kept)
+Os = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Ospace --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
+
                                  # O0: -O0 objects (g6t117): no tail calls (bl + pop {pc} where -O3 ends in
                                  # pop {lr}; b), no first-iteration loop peeling, no shared call tails
 O0 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O0 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
