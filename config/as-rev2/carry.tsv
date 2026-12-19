@@ -1,6 +1,6 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	29	29	3168	0	0	0	0
-DllBag	66	66	5560	0	0	0	0
+DllBag	67	67	5668	0	0	0	0
 DllBattle	2446	2444	137320	0	2	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	506	506	17664	0	0	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	23	23	608	0	0	0	0
 DllEggDemo	19	19	1784	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3282	3282	119064	0	0	0	0
+DllField	3285	3285	119232	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	26	26	1264	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -79,7 +79,7 @@ DllSecretBaseQR	56	56	1644	0	0	0	0
 DllSequence	695	695	18520	0	0	0	0
 DllShinkaDemo	19	19	1328	0	0	0	0
 DllSkyTrip	59	59	2628	0	0	0	0
-DllSparring	165	165	6572	0	0	0	0
+DllSparring	166	166	6676	0	0	0	0
 DllSparringMenu	31	31	1108	0	0	0	0
 DllStartMenu	33	33	824	0	0	0	0
 DllStatus	75	75	3260	0	0	0	0
@@ -105,9 +105,9 @@ DllUSAreaWaterSurface	14	14	676	0	0	0	0
 DllUSBigFourDragon	16	16	144	0	0	0	0
 DllUSContestMuseum	11	11	280	0	0	0	0
 DllUSContestVenue	13	13	484	0	0	0	0
-DllUSGymElec	27	27	600	0	0	0	0
-DllUSGymEsper	17	17	300	0	0	0	0
-DllUSGymFighting	15	15	196	0	0	0	0
+DllUSGymElec	28	28	712	0	0	0	0
+DllUSGymEsper	18	18	352	0	0	0	0
+DllUSGymFighting	16	16	248	0	0	0	0
 DllUSGymFire	20	20	228	0	0	0	0
 DllUSGymFlight	11	11	180	0	0	0	0
 DllUSGymWater	19	19	172	0	0	0	0
