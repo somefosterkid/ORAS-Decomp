@@ -4,6 +4,7 @@
 void sub_00139DA4(void* allocation);
 
 //! 0x003A7654 Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400@D0
+//! 0x003A76B0 Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400@D1
 Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400()
 {
     if (m_8) {

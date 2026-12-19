@@ -5,6 +5,7 @@
 static void ReleaseTrackX(Unk_Vec3StepperF* self);
 
 //! DllBattle:0x000D7C18 _ZN16Unk_Vec3StepperFD1Ev
+//! DllBattle:0x000D7BB0 _ZN16Unk_Vec3StepperFD0Ev
 Unk_Vec3StepperF::~Unk_Vec3StepperF()
 {
     ReleaseTrackX(this);

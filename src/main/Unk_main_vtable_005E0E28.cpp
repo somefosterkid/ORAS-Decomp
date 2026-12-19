@@ -1,6 +1,7 @@
 #include "main/Unk_main_vtable_005E0E28.h"
 
 //! 0x004691E4 Unk_main_vtable_005E0E28::~Unk_main_vtable_005E0E28@D0
+//! 0x00469238 Unk_main_vtable_005E0E28::~Unk_main_vtable_005E0E28@D1
 Unk_main_vtable_005E0E28::~Unk_main_vtable_005E0E28()
 {
     if (m_allocation)

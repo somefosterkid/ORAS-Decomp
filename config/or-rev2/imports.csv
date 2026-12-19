@@ -1250,7 +1250,7 @@ DllBattle,000019C8,code.bin,003B595C,003B5BE8,sub_main_003B5BE8,anon,moved
 DllBattle,000019D0,code.bin,0042C43C,0042C7C0,sub_0042C7C0,anon,moved
 DllBattle,000019D8,code.bin,004A769C,004A7898,sub_004A7898,anon,moved
 DllBattle,000019E0,code.bin,003A5D30,003A5FBC,sub_003A5FBC,anon,moved
-DllBattle,000019E8,code.bin,003A7424,003A76B0,sub_003A76B0,anon,moved
+DllBattle,000019E8,code.bin,003A7424,003A76B0,Unk_main_vtable_005DE400::~Unk_main_vtable_005DE400@D1,anon,moved
 DllBattle,000019F0,code.bin,004EA7A8,004EA9A4,sub_004EA9A4,anon,moved
 DllBattle,000019F8,code.bin,004D2B88,004D2D84,sub_main_004D2D84,anon,moved
 DllBattle,00001A00,DllBackGround,00001834,00001834,f_DllBackGround_00001834,anon,same
@@ -4491,7 +4491,7 @@ DllField,000008F8,code.bin,003454A8,00345690,sub_00345690,anon,aligned
 DllField,00000900,code.bin,004C7750,004C794C,sub_main_004C794C,anon,moved
 DllField,00000908,code.bin,004C63A8,004C65A4,sub_004C65A4,anon,moved
 DllField,00000910,code.bin,0033D91C,0033DB04,sub_0033DB04,anon,moved
-DllField,00000918,code.bin,003AF70C,003AF998,sub_003AF998,anon,moved
+DllField,00000918,code.bin,003AF70C,003AF998,Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798@D1,anon,moved
 DllField,00000920,code.bin,00144CA8,001452B4,sub_001452B4,anon,aligned
 DllField,00000928,code.bin,003A818C,003A8418,sub_main_003A8418,anon,moved
 DllField,00000930,code.bin,0048225C,00482458,sub_00482458,anon,moved
@@ -9684,7 +9684,7 @@ DllKawaigari,00000300,code.bin,003891DC,00389468,sub_00389468,anon,moved
 DllKawaigari,00000308,code.bin,00391CE8,00391F74,sub_00391F74,anon,moved
 DllKawaigari,00000310,code.bin,002FF10C,002FF2F8,sub_002FF2F8,anon,moved
 DllKawaigari,00000318,code.bin,003C42A8,003C45A0,sub_003C45A0,anon,aligned
-DllKawaigari,00000320,code.bin,003AF70C,003AF998,sub_003AF998,anon,moved
+DllKawaigari,00000320,code.bin,003AF70C,003AF998,Unk_main_vtable_005DE798::~Unk_main_vtable_005DE798@D1,anon,moved
 DllKawaigari,00000328,code.bin,003AADFC,003AB088,sub_main_003AB088,anon,moved
 DllKawaigari,00000330,code.bin,003C0DFC,003C10F4,sub_003C10F4,anon,moved
 DllKawaigari,00000338,code.bin,003C0F28,003C1220,sub_003C1220,anon,moved

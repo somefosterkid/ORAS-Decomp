@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllUSSecretBase:0x00002EE0 _ZN35Unk_DllUSSecretBase_vtable_000123C4D1Ev
+//! DllUSSecretBase:0x00002E68 _ZN35Unk_DllUSSecretBase_vtable_000123C4D0Ev
 #include "types.h"
 #include "DllUSSecretBase/sub_DllUSSecretBase_00000280.h"
 #include "DllUSSecretBase/sub_DllUSSecretBase_0000849C.h"
