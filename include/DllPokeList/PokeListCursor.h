@@ -2,6 +2,7 @@
 #define INCLUDE_DLLPOKELIST_POKELISTCURSOR_H
 
 #include "types.h"
+#include "proto/sub_DllPokeList_00000264.h"
 #include "DllPokeList/PokeListLayoutView.h"
 #include "Unk_DllKawaigari_Slots.h"
 #include "DllContest/Unk_DllContestUi.h"
@@ -17,7 +18,16 @@ struct PokeListPageHolder {
 
 // the page list state (+0x1c of the cursor)
 struct PokeListPageState {
-    u8 m_bytes[0x49];  // +0x40: page of each slot, +0x43: selection of each page
+    u8 m_bytes[0x4b];  // +0x40: page of each slot, +0x43: selection of each page (8 slots)
+    // the page of party slot i (+0x43); an out-of-range slot asserts and reads slot 0
+    u8 &Page(u32 i)
+    {
+        if (i >= 8) {
+            sub_DllPokeList_00000264(0, 0, 0);
+            i = 0;
+        }
+        return m_bytes[0x43 + i];
+    }
 };
 
 struct PokeListCursor {
