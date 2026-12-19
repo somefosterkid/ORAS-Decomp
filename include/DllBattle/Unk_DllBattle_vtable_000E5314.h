@@ -55,7 +55,7 @@ struct Unk_DllBattle_vtable_000E5314_Poly {
     virtual void vf45();
     virtual void vf46();
     virtual void vf47();
-    virtual void vf48();
+    virtual s32 vf48(s32 a1);
     virtual void vf49();
     virtual void vf50();
     virtual void vf51();
@@ -98,9 +98,9 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
+    virtual void vf8(u32 a1);  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    virtual void vf10();  // slot 10
+    virtual s32 vf10();  // slot 10
     Unk_DllBattle_vtable_000E5314_Poly *m_4;  // +0x4, 2 fn, slots called 0x60,0x64,0x130
     void * m_8;  // +0x8, 1 fn
     Unk_main_vtable_005DE89C *m_c;  // classgrow: game access sites: was void *

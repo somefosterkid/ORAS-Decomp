@@ -10,7 +10,7 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
     virtual void vf2();
-    virtual void vf3(u32 a1, u32 a2, u32 a3);
+    virtual void vf3(u32 a1, u32 a2, u32 a3, s32 a4);
     virtual void vf4(u32 a1);
     virtual void vf5();
     virtual void vf6();
@@ -41,11 +41,11 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
     virtual void vf31();
     virtual void vf32();
     virtual void vf33();
-    virtual void vf34();
+    virtual s32 vf34();
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void vf38();
+    virtual void vf38(s32 a1, s32 a2);
     virtual void vf39();
     virtual void vf40();
     virtual void vf41();
@@ -73,7 +73,7 @@ struct Unk_DllUSGymWater_vtable_00003310_Poly {
     virtual void vf63();
     virtual void vf64(u32 a1, u32 a2, u32 a3);
     virtual void vf65();
-    virtual void vf66(u32 a1, u32 a2, u32 a3);
+    virtual void vf66(u32 a1, u32 a2, u32 a3, s32 a4);
 };
 
 // module DllUSGymWater; vtable of 14 slots

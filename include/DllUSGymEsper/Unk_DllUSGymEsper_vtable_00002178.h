@@ -72,7 +72,7 @@ struct Unk_DllUSGymEsper_vtable_00002178_Poly {
     virtual void vf63();
     virtual void vf64(u32 a1, u32 a2, u32 a3);
     virtual void vf65();
-    virtual void vf66(u32 a1, u32 a2, u32 a3);
+    virtual void vf66(u32 a1, u32 a2, u32 a3, u32 a4, s32 a5, s32 a6);
 };
 
 // module DllUSGymEsper; vtable of 14 slots

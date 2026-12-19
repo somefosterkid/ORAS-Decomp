@@ -27,7 +27,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllHologramMail_vtable_0000EEDC();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual s32 vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10

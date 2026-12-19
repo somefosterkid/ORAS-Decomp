@@ -32,9 +32,9 @@ public:
     virtual void vf20(u32 a1);  // slot 20 (typeinfer: vtable of 27 slots in the binary)
     virtual u8* vf21();  // returns the camera node's state block (raw bytes; no class known yet)  // slot 21 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf22(u32 a1, u32 a2, u32 a3);  // slot 22 (typeinfer: vtable of 27 slots in the binary)
-    virtual void vf23(u32 a1, u32 a2, u32 a3);  // slot 23 (typeinfer: vtable of 27 slots in the binary)
+    virtual void vf23(u32 a1, u32 a2, u32 a3, f32 a4, f32 a5);  // slot 23 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf24(u32 a1, u32 a2, u32 a3);  // slot 24 (typeinfer: vtable of 27 slots in the binary)
-    virtual void vf25(u32 a1, u32 a2, u32 a3);  // slot 25 (typeinfer: vtable of 27 slots in the binary)
+    virtual void vf25(u32 a1, u32 a2, u32 a3, f32 a4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, s32 a10);  // slot 25 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf26(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 26 (typeinfer: vtable of 27 slots in the binary)
 
     u32 m_90;

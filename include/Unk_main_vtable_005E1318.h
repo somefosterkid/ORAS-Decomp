@@ -36,9 +36,9 @@ public:
     virtual void vf23() = 0;  // code.bin:004CCFFC
     virtual void vf24() = 0;  // code.bin:004CCD64
     virtual void vf25() = 0;  // code.bin:004CD978
-    virtual void vf26() = 0;  // code.bin:00399A38
+    virtual s32 vf26(u8 a1) = 0;  // code.bin:00399A38
     virtual void vf27() = 0;  // code.bin:004CDC4C
-    virtual void vf28() = 0;  // code.bin:00398F40
+    virtual void vf28(u8 a1, s32 a2) = 0;  // code.bin:00398F40
     virtual void vf29() = 0;  // code.bin:004CD914
     virtual void vf30() = 0;  // code.bin:00399A00
     virtual void vf31() = 0;  // code.bin:003995D4

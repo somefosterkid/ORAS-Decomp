@@ -11,7 +11,7 @@ struct Unk_main_vtable_005DE230_Poly {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(u32 a1);
+    virtual void vf4(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     virtual void vf5(u32 a1);
     virtual void vf6();
     virtual void vf7();

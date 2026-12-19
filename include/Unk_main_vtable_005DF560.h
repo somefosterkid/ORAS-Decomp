@@ -12,7 +12,7 @@ class Unk_main_flow_0019C348_A2;
 class Unk_main_vtable_005DF560 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1();  // slot 1
+    virtual u32 vf1();  // slot 1
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x4];
     u16 m_c;  // fieldinfer: +0xc, 5 fn (asm)

@@ -91,7 +91,7 @@ struct Unk_DllBattle_vtable_000E5474 {
     virtual void vf53();
     virtual void vf54();
     virtual void vf55();
-    virtual void vf56();
+    virtual void vf56(s32 a1);
     virtual void vf57();
     virtual void vf58();
     virtual void vf59();

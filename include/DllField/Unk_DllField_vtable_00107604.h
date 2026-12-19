@@ -28,7 +28,7 @@ struct Unk_DllField_Base {
     virtual void vf16() = 0;
     virtual void vf17() = 0;
     virtual void vf18() = 0;
-    virtual void vf19() = 0;
+    virtual s32 vf19() = 0;
     virtual void vf20() = 0;
     virtual Unk_DllField_Base* vf21() = 0;
     u8 m_unk04[0x90];

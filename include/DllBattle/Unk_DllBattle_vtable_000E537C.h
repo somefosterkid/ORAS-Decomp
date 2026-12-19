@@ -108,12 +108,12 @@ struct Unk_DllBattle_vtable_000E537C {
     virtual void vf1();
     virtual u32 vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(f32 a1, f32 a2, f32 a3);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual u32 vf8();
-    virtual void vf9();
+    virtual void vf9(f32 a1);
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
@@ -151,7 +151,7 @@ struct Unk_DllBattle_vtable_000E537C {
     virtual void vf44();
     virtual void vf45();
     virtual void vf46();
-    virtual void vf47();
+    virtual void vf47(s32 a1);
     virtual void vf48();
     virtual void vf49();
     virtual void vf50();

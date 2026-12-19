@@ -53,7 +53,7 @@ public:
     virtual void vf20() = 0;
     virtual void vf21() = 0;
     virtual int GetCount() = 0;  // slot 22
-    virtual void vf23() = 0;
+    virtual s32 vf23() = 0;
     virtual void vf24() = 0;
     virtual void vf25() = 0;
     virtual void* GetEntryB(int index);  // slot 26, code.bin:00399A38
@@ -77,7 +77,7 @@ public:
     virtual void vf44() = 0;
     virtual void vf45() = 0;
     virtual void vf46() = 0;
-    virtual void vf47() = 0;
+    virtual s32 vf47(s32 a1) = 0;
     virtual void vf48() = 0;
     virtual void vf49() = 0;
     virtual void vf50() = 0;
@@ -89,7 +89,7 @@ public:
     virtual void vf56() = 0;
     virtual void vf57() = 0;
     virtual void vf58() = 0;
-    virtual void vf59() = 0;
+    virtual void vf59(s32 a1, f32 a2, f32 a3) = 0;
     virtual void vf60() = 0;
     virtual void vf61() = 0;
     virtual void vf62() = 0;

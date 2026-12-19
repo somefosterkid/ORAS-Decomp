@@ -553,7 +553,7 @@ public:
     virtual void vf32();  // slot 32, DllBattle:000D1E6C
     virtual u32 vf33(u32 a1);  // slot 33, DllBattle:000D1440
     virtual bool vf34(u32 a1);  // slot 34, DllBattle:000D2AD8; the parameters are a guess from its code (types too); the return type is a guess from its code
-    virtual void vf35(u32 a1);  // slot 35, DllBattle:000D2DE8; the parameters are a guess from its code (types too)
+    virtual s32 vf35(u32 a1, s32 a2);  // slot 35, DllBattle:000D2DE8; the parameters are a guess from its code (types too)
     virtual void vf36(u32 a1);  // slot 36, DllBattle:000D2DB4; the parameters are a guess from its code (types too)
     virtual u8 vf37(u32 a1);  // slot 37, DllBattle:000D2C64; the parameters are a guess from its code (types too); the return type is a guess from its code
     virtual void vf38(u32 a1);  // slot 38, DllBattle:000D2E6C; the parameters are a guess from its code (types too)
@@ -572,17 +572,17 @@ public:
     virtual void vf51();  // slot 51, DllBattle:000D2CBC
     virtual void vf52();  // slot 52, DllBattle:000D2BE8
     virtual void vf53();  // slot 53, DllBattle:000D2CA8
-    virtual void vf54();  // slot 54, DllBattle:000D2BC8
+    virtual s32 vf54();  // slot 54, DllBattle:000D2BC8
     virtual s8 vf55();  // slot 55, DllBattle:000D2BDC; the return type is a guess from its code
     virtual s8 vf56();  // slot 56, DllBattle:000D2C2C; the return type is a guess from its code
     virtual void vf57();  // slot 57, DllBattle:000D2D50
     virtual void vf58();  // slot 58, DllBattle:0003CF30
     virtual void vf59();  // slot 59, DllBattle:0003A254
     virtual void vf60();  // slot 60, DllBattle:0003BAB4
-    virtual void vf61();  // slot 61, DllBattle:0003A26C
+    virtual s32 vf61();  // slot 61, DllBattle:0003A26C
     virtual void vf62();  // slot 62, DllBattle:000D2EA4
     virtual void vf63();  // slot 63, DllBattle:0003E6F0
-    virtual void vf64(u32 a1);  // slot 64, DllBattle:0003F084; the parameters are a guess from its code (types too)
+    virtual s32 vf64(u32 a1);  // slot 64, DllBattle:0003F084; the parameters are a guess from its code (types too)
     virtual u8 vf65();  // slot 65, DllBattle:00046478; the return type is a guess from its code
     virtual u32 vf66();  // slot 66, DllBattle:00047A50
     virtual void vf67();  // slot 67, DllBattle:00047AF4
@@ -614,7 +614,7 @@ public:
     virtual bool vf92();  // slot 92, DllBattle:000D2F10; the return type is a guess from its code
     virtual void vf93();  // slot 93, DllBattle:000464D8
     virtual void vf94(u32 a1);  // slot 94, DllBattle:00064100; the parameters are a guess from its code (types too)
-    virtual void vf95(u32 a1);  // slot 95, DllBattle:0005C368; the parameters are a guess from its code (types too)
+    virtual s32 vf95(u32 a1);  // slot 95, DllBattle:0005C368; the parameters are a guess from its code (types too)
     virtual s32 vf96();  // slot 96, DllBattle:0003A2F0; the return type is a guess from its code
     virtual void vf97();  // slot 97, DllBattle:00046CFC
     virtual bool vf98();  // slot 98, DllBattle:0004502C; the return type is a guess from its code

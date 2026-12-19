@@ -13,7 +13,7 @@ class Unk_main_vtable_005DB58C : public Unk_main_vtable_005DC980 {
 public:
     virtual ~Unk_main_vtable_005DB58C();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
+    virtual s32 vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
@@ -21,7 +21,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
+    virtual s32 vf11();  // slot 11
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
 };
 

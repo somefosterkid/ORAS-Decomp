@@ -30,7 +30,7 @@ public:
     virtual void vf19() = 0;  // code.bin:004CB2E8
     virtual void vf20() = 0;  // code.bin:003880B8
     virtual void vf21() = 0;  // code.bin:004EC7D0
-    virtual void vf22() = 0;  // code.bin:0047BED0
+    virtual void vf22(s32 a1, f32 a2, f32 a3) = 0;  // code.bin:0047BED0
     virtual void vf23() = 0;  // code.bin:004CB4BC
     virtual void vf24() = 0;  // code.bin:004EC828
     virtual void vf25() = 0;  // code.bin:004CB5EC
