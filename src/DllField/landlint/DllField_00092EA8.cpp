@@ -3,7 +3,7 @@
 #include "DllField/sub_DllField_00000718.h"
 #include "DllField/Unk_sub_DllField_00092EA8_Ret1_1C.h"
 #include "DllField/Unk_sub_DllField_00092EA8_Ret1.h"
-#include "DllField/Unk_sub_DllField_00092EA8_Arg0.h"
+#include "DllField/Unk_DllField_struct_000099D8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -15,7 +15,7 @@ extern "C" s32 sub_DllField_00000520(void *a0, s32 a1);
 
 
 
-extern "C" void sub_DllField_00092EA8(Unk_sub_DllField_00092EA8_Arg0 *arg0) {
+extern "C" void sub_DllField_00092EA8(Unk_DllField_struct_000099D8 *arg0) {
     s32 temp_r0;
     s32 var_r0;
 

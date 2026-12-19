@@ -1,6 +1,6 @@
 //! DllWazaOboe:0x000020EC sub_DllWazaOboe_000020EC
 #include "types.h"
-#include "DllWazaOboe/Unk_sub_DllWazaOboe_000020EC_Arg0.h"
+#include "DllWazaOboe/Unk_DllWazaOboe_struct_00001DC8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -18,7 +18,7 @@ extern "C" s32 sub_DllWazaOboe_000004D8(void);
 
 
 
-extern "C" void sub_DllWazaOboe_000020EC(Unk_sub_DllWazaOboe_000020EC_Arg0 *arg0, s32 arg1) {
+extern "C" void sub_DllWazaOboe_000020EC(Unk_DllWazaOboe_struct_00001DC8 *arg0, s32 arg1) {
     s32 arg1_c = arg1;
     
     

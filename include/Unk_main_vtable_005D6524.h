@@ -19,7 +19,7 @@ public:
     virtual ~Unk_main_vtable_005D6524();
     void sub_002392E0(u32 a); // code.bin:002392E0
 
-    u8 m_unk_4[4];
+    u32 m_4;  // +0x4, classgrow: game access sites
     Unk_main_vtable_005D6524_Cont m_8;
     u8 unk_18[0x60];  // typeinfer: highest offset the code touches
 };

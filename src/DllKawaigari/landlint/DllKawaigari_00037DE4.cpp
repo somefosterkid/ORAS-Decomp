@@ -3,7 +3,7 @@
 #include "proto/sub_DllKawaigari_0001FA9C.h"
 #include "proto/sub_DllKawaigari_00000498.h"
 #include "proto/sub_DllKawaigari_0001FAF0.h"
-#include "DllKawaigari/Unk_sub_DllKawaigari_00037DE4_Arg0.h"
+#include "DllKawaigari/Unk_DllKawaigari_struct_00037C74_A1.h"
 #include "DllKawaigari/Unk_sub_DllKawaigari_00037DE4_temp_r0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -13,7 +13,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" Unk_sub_DllKawaigari_00037DE4_Arg0 *sub_DllKawaigari_00037DE4(Unk_sub_DllKawaigari_00037DE4_Arg0 *arg0) {
+extern "C" Unk_DllKawaigari_struct_00037C74_A1 *sub_DllKawaigari_00037DE4(Unk_DllKawaigari_struct_00037C74_A1 *arg0) {
     Unk_sub_DllKawaigari_00037DE4_temp_r0 *temp_r0;
 
     arg0->m_c0 = 0;

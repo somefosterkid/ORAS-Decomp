@@ -1,6 +1,6 @@
 //! 0x00354EEC sub_main_00354EEC
 #include "types.h"
-#include "main/Unk_sub_main_00354EEC_Arg0.h"
+#include "main/Unk_main_struct_00346D34.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,7 +9,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 sub_main_00346E28(...);
-extern "C" void sub_main_00354EEC(Unk_sub_main_00354EEC_Arg0 *param_1, undefined4 param_2, int param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6)
+extern "C" void sub_main_00354EEC(Unk_main_struct_00346D34 *param_1, undefined4 param_2, int param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6)
 {
   sub_main_00346E28(*(undefined4 *)(param_1->m_4 + param_3 * 4),param_2,param_4,param_5,
                     param_6);

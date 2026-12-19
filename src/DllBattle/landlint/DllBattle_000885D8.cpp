@@ -1,7 +1,7 @@
 //! DllBattle:0x000885D8 sub_DllBattle_000885D8
 #include "types.h"
 #include "DllBattle/Unk_sub_DllBattle_000885D8_Arg2.h"
-#include "DllBattle/Unk_sub_DllBattle_000885D8_Arg1.h"
+#include "DllBattle/Unk_DllBattle_struct_000592F4.h"
 #include "MathTypes.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -16,8 +16,8 @@ extern "C" s32 sub_DllBattle_000592F4(u8 *, float, float, float, float);
 
 
 
-extern "C" void sub_DllBattle_000885D8(s32 arg0, Unk_sub_DllBattle_000885D8_Arg1 *arg1, Unk_sub_DllBattle_000885D8_Arg2 *arg2) {
-    Unk_sub_DllBattle_000885D8_Arg1 *arg1_c = arg1;
+extern "C" void sub_DllBattle_000885D8(s32 arg0, Unk_DllBattle_struct_000592F4 *arg1, Unk_sub_DllBattle_000885D8_Arg2 *arg2) {
+    Unk_DllBattle_struct_000592F4 *arg1_c = arg1;
     f32 sp0;
     Vec3 sp4;
     u32 temp_r4;

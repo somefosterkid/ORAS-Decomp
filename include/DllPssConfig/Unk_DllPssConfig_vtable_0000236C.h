@@ -24,7 +24,8 @@ public:
     u8 m_unk7b;
     Unk_DllField_Releasable* m_7c;  // +0x7C, slot 0 called by Poll
     Unk_DllField_Releasable* m_80;
-    u8 m_unk84[5];
+    u32 m_84;  // +0x84, classgrow: game access sites
+    u8 m_unk88[0x1];
     u8 m_89;
     u8 unk_8C[0x2a];  // typeinfer: highest offset the code touches
 };

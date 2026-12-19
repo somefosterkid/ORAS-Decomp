@@ -35,7 +35,8 @@ public:
     u32 m_unk4;  // +0x4
     u32 m_unk8;  // +0x8
     u16 m_unkC;  // +0xC
-    u8 m_padE[0x3A];  // +0xE
+    u8 m_e;  // +0xe, classgrow: game access sites
+    u8 m_padF[0x39];
     u32 m_unk48;  // +0x48
     u8 m_unk4C;  // +0x4C
     u8 unk_50[0x103c];

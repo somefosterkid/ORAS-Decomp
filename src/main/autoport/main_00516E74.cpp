@@ -1,6 +1,6 @@
 //! 0x0051707C sub_main_0051707C
 #include "types.h"
-#include "main/Unk_sub_main_0051707C_Arg0.h"
+#include "main/Unk_main_struct_0051707C.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -9,7 +9,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_main_0051707C(Unk_sub_main_0051707C_Arg0 *param_1)
+extern "C" void sub_main_0051707C(Unk_main_struct_0051707C *param_1)
 {
   int iVar1;
   

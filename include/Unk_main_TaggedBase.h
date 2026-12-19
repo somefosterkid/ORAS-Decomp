@@ -21,7 +21,9 @@ public:
     virtual void vf9();
     virtual int vf10();  // +0x28
 
-    u8 m_unk4[0xc];
+    void *m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // tagged handle (bit 0 = flag)
     u8 m_unk14[0x24 - 0x14];
     u32 m_24;
