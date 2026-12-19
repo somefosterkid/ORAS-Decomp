@@ -14,8 +14,8 @@ void Unk_DllTrialHouseResultVtable_000033A0::vf4() {
 }
 
 // The base destructor (header, inline) is emitted here because the derived one uses it.
-//! DllTrialHouseResult:0x00002648 Unk_DllTrialHouseResultVtable_000033CCD0Ev
-//! DllTrialHouseResult:0x00002680 Unk_DllTrialHouseResultVtable_000033CCD2Ev
+//! DllTrialHouseResult:0x00002648 _ZN24Unk_main_vtable_005DE6F4D0Ev
+//! DllTrialHouseResult:0x00002680 _ZN24Unk_main_vtable_005DE6F4D2Ev
 //! DllTrialHouseResult:0x00002578 _ZN38Unk_DllTrialHouseResultVtable_000033A0D0Ev
 //! DllTrialHouseResult:0x000025E0 _ZN38Unk_DllTrialHouseResultVtable_000033A0D2Ev
 Unk_DllTrialHouseResultVtable_000033A0::~Unk_DllTrialHouseResultVtable_000033A0() {

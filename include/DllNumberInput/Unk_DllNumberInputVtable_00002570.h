@@ -2,9 +2,9 @@
 #define DLLNUMBERINPUT_UNK_DLLNUMBERINPUTVTABLE_00002570_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "main/Unk_main_vtable_005DCC80.h"
-#include "DllNumberInput/Unk_DllNumberInputVtable_0000259C.h"
 
 void sub_003AA244(void* p);   // code.bin:003AA244
 void sub_003630E8(Unk_main_vtable_005DCC80_Target* target, u32 param, u32 flags);
@@ -27,9 +27,9 @@ struct Unk_DllNumberInput_Window {
     Unk_main_vtable_005DD490 m_heap60;
 };
 
-struct Unk_DllNumberInputVtable_00002570 : Unk_DllNumberInputVtable_0000259C {
+struct Unk_DllNumberInputVtable_00002570 : public Unk_main_vtable_005D4794 {
     virtual ~Unk_DllNumberInputVtable_00002570();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

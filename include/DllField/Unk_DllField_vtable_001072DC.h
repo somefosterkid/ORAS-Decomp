@@ -3,18 +3,18 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001072DC_H
 
 #include "types.h"
-#include "DllField/Unk_DllField_vtable_00107190.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 
 // module DllField; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: field::FieldmapProc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllField_vtable_001072DC : public Unk_DllField_vtable_00107190 {
+class Unk_DllField_vtable_001072DC : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllField_vtable_001072DC();  // ctor DllField:0001C9A8
     virtual ~Unk_DllField_vtable_001072DC();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

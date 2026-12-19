@@ -2,9 +2,9 @@
 #define DLLTRIALHOUSERESULT_UNK_DLLTRIALHOUSERESULTVTABLE_000033A0_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "main/Unk_main_vtable_005DCC80.h"
-#include "DllTrialHouseResult/Unk_DllTrialHouseResultVtable_000033CC.h"
 
 void sub_003AA244(void* p);   // code.bin:003AA244
 void sub_003630E8(Unk_main_vtable_005DCC80_Target* target, u32 param, u32 flags);
@@ -30,9 +30,9 @@ struct Unk_DllTrialHouseResult_Window {
     Unk_main_vtable_005DD490 m_heap30;
 };
 
-struct Unk_DllTrialHouseResultVtable_000033A0 : Unk_DllTrialHouseResultVtable_000033CC {
+struct Unk_DllTrialHouseResultVtable_000033A0 : public Unk_main_vtable_005D4794 {
     virtual ~Unk_DllTrialHouseResultVtable_000033A0();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

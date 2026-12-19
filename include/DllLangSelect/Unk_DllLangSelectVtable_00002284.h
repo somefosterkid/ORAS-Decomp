@@ -1,8 +1,8 @@
 #ifndef DLLLANGSELECT_UNK_DLLLANGSELECTVTABLE_00002284_H
 #define DLLLANGSELECT_UNK_DLLLANGSELECTVTABLE_00002284_H
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
-#include "DllLangSelect/Unk_DllLangSelectVtable_000022B0.h"
 #include "Unk_main_vtable_005DD490.h"
 
 // The classes, their fields and names are guesses: only the offsets are the game's.
@@ -27,9 +27,9 @@ struct Unk_DllLangSelect_Holder {
     Unk_main_vtable_005DD490 m_1c;
 };
 
-struct Unk_DllLangSelectVtable_00002284 : Unk_DllLangSelectVtable_000022B0 {
+struct Unk_DllLangSelectVtable_00002284 : public Unk_main_vtable_005D4794 {
     virtual ~Unk_DllLangSelectVtable_00002284();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
