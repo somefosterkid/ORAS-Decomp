@@ -4,7 +4,7 @@
 #include "proto/sub_DllPssAssistPower_000003A0.h"
 #include "proto/sub_DllPssAssistPower_000002E0.h"
 #include "DllPssAssistPower/AssistPowerMenu.h"
-#include "gdata/DllPssAssistPower.h"
+#include "gdata/DllPssAssistPower/DllPssAssistPower_AssistPowerMenu.h"
 
 extern "C" void sub_DllPssAssistPower_00000450(void *obj, int a);
 extern "C" int sub_DllPssAssistPower_00000528(void *obj, int a, int b);

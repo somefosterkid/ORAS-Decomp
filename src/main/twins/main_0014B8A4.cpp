@@ -402,7 +402,6 @@ u32 sub_001CA790();
 u32 sub_001D0130();
 u32 sub_00133218(u32, u32);
 #include "glob/Unk_data_005F66C0.h"
-#include "gdata/main.h"
 u32 sub_001D28BC();
 u32 sub_001D314C(u32, u32, u32);
 extern "C" u8 data_005F6754[];

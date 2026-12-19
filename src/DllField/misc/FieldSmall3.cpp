@@ -1,6 +1,7 @@
 #include "DllField/FieldSmall3.h"
 #include "proto/sub_004028D0.h"
 #include "proto/sub_DllField_00000330.h"
+#include "gdata/DllField/DllField_FieldSmall3.h"
 
 void sub_003BF748(void* p, s32 a, s32 b);
 
@@ -89,7 +90,6 @@ u32 f_DllField_0008BBE4(const FieldGrid* g, const FieldVec3I* v)
     return a | (b << 8);
 }
 
-extern "C" FieldEntry12 data_DllField_000F17DC[0x43];
 
 //! DllField:0x00088E74 f_DllField_00088E74
 FieldEntry12* f_DllField_00088E74(u32 key)

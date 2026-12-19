@@ -94,7 +94,6 @@ extern "C" s32 sub_DllVSDemo_000003E0(void);
 
 
 #include "DllVSDemo/Unk_DllVSDemo_vtable_000034F8.h"
-#include "gdata/DllVSDemo.h"
 //! DllVSDemo:0x00002B24 _ZN29Unk_DllVSDemo_vtable_000034F8D1Ev
 Unk_DllVSDemo_vtable_000034F8::~Unk_DllVSDemo_vtable_000034F8() {
     u8 *arg0 = (u8 *)this;

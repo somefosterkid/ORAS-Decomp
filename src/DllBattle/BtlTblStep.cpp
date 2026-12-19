@@ -2,7 +2,7 @@
 #include "proto/sub_DllBattle_00000828.h"
 #include "DllBattle/sub_DllBattle_000003A8.h"
 #include "proto/sub_DllBattle_00063DCC.h"
-#include "gdata/DllBattle.h"
+#include "gdata/DllBattle/DllBattle_BtlTblStep.h"
 
 extern "C" void sub_DllBattle_00000A00(s32, s32);
 extern "C" s32 sub_DllBattle_00000A08(s32);

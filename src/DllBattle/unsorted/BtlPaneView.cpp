@@ -13,7 +13,7 @@
 #include "proto/sub_0034AF28.h"
 #include "proto/sub_0034B07C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
-#include "gdata/DllBattle.h"
+#include "gdata/DllBattle/DllBattle_BtlPaneView.h"
 
 
 //! DllBattle:0x0009EB14 BtlPaneView::setup_row

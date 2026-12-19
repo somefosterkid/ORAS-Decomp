@@ -2,6 +2,7 @@
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_Seq54394.h"
 #include "gdata/DllBattle.h"
+#include "gdata/DllBattle/DllBattle_Unk_DllBattle_Seq54394.h"
 extern "C" s32 sub_DllBattle_00001600(s32 a, s32 b, s32 c);
 extern "C" s32 sub_DllBattle_000016D8(s32 a, s32 b, s32 c);
 extern "C" s32 sub_DllBattle_00001720(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);

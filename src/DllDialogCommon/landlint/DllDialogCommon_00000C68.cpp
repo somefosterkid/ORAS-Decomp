@@ -92,7 +92,6 @@ typedef s64 M2C_UNK64;
 
 
 #include "DllDialogCommon/Unk_DllDialogCommon_vtable_00001248.h"
-#include "gdata/DllDialogCommon.h"
 //! DllDialogCommon:0x00000C68 _ZN35Unk_DllDialogCommon_vtable_00001248D1Ev
 Unk_DllDialogCommon_vtable_00001248::~Unk_DllDialogCommon_vtable_00001248() {
     u8 *arg0 = (u8 *)this;

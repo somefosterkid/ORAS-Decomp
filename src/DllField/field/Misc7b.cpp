@@ -3,8 +3,8 @@
 #include "proto/sub_0014EA9C.h"
 #include "proto/sub_001235A8.h"
 #include "DllField/Unk_DllField_ArrayNew.h"
+#include "gdata/DllField.h"
 
-extern "C" u32 data_DllField_000F1B00[8];
 void* f_DllField_0008D960(void* obj, u32 id);
 void sub_003917D0(void* a, void* b);
 

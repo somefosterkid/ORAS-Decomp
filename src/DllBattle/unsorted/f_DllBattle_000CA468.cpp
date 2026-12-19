@@ -3,7 +3,7 @@
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
 #include "DllBattle/Unk_000CA468.h"
-#include "gdata/DllBattle.h"
+#include "gdata/DllBattle/DllBattle_Unk_000CA468.h"
 
 
 // stores 0x40001 in the first word and answers the global

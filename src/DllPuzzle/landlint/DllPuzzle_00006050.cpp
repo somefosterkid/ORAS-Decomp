@@ -3,7 +3,7 @@
 #include "DllPuzzle/PuzzleBoard.h"
 #include "DllPuzzle/sub_DllPuzzle_00000380.h"
 #include "DllPuzzle/sub_DllPuzzle_000003B8.h"
-#include "gdata/DllPuzzle.h"
+#include "gdata/DllPuzzle/DllPuzzle_PuzzleBoard.h"
 
 extern "C" int sub_DllPuzzle_000003E8(void *a0, u32 a1, s32 a2, void *a3);
 extern "C" int sub_DllPuzzle_000003F0(void *a0, u32 a1, u32 a2, void *a3);

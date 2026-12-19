@@ -1,5 +1,6 @@
 #include "Unk_RecordCollection.h"
 #include "gdata/main.h"
+#include "gdata/main/field_mmodel_MoveModel.h"
 
 extern void sub_0014EA9C(u32, u32, u32);
 

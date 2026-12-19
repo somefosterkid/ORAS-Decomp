@@ -2,7 +2,7 @@
 #include "types.h"
 #include "proto/sub_DllBox_000001F8.h"
 #include "DllBox/Unk_DllBoxTriple.h"
-#include "gdata/DllBox.h"
+#include "gdata/DllBox/DllBox_Unk_DllBoxTriple.h"
 
 extern "C" Unk_DllBoxTriple sub_DllBox_00000390(u32, u32, u32);
 

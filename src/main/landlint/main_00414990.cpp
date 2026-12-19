@@ -88,6 +88,7 @@ extern "C" s32 sub_001003E8(...);
 
 #include "glob/Unk_data_0062AC90.h"
 #include "gdata/main.h"
+#include "gdata/main/glob_Unk_data_0062AC90.h"
 
 extern "C" s32 sub_main_00414990(void) {
     if (data_0062AC90.m_3 == 0) {
