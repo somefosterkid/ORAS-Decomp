@@ -1,5 +1,6 @@
 //! 0x0046ACAC sub_main_0046ACAC
 #include "types.h"
+#include "Unk_main_vtable_005E0E70.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -19,12 +20,12 @@ extern "C" void sub_main_0046ACAC(int *param_1)
     uVar2 = sub_main_004EBAAC(param_1[2]);
                     /* WARNING: Could not recover jumptable at 0x0046aadc. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*param_1 + 0xc))(param_1,uVar2);
+    reinterpret_cast<Unk_main_vtable_005E0E70 *>(param_1)->vf3(uVar2);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x0046aaf0. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*param_1 + 8))(param_1);
+  reinterpret_cast<Unk_main_vtable_005E0E70 *>(param_1)->vf2();
   return;
 }
 
