@@ -67,10 +67,8 @@ public:
     f32 f_110;                   // +0x110: float read by the move updates (0x004E13D8 / 0x004DDDF4)
     Unk_Vec3f vec_114;           // +0x114: 3-float vector (0x004DCF08 / 0x004DFBBC)
     Unk_Vec3f vec_120;           // +0x120: 3-float vector (0x003F1C08)
-    f32 f_12c;                   // +0x12C
-    Unk_Vec3f vec_130;           // +0x130: 3-float vector (0x004DE818)
-    s32 unk_13c;                 // +0x13C
-    s32 unk_140;                 // +0x140
+    Unk_Vec3f vec_12c;           // +0x12C: 3-float offset (0x004DE818 adds vec_138 + vec_12c + vec_120)
+    Unk_Vec3f vec_138;           // +0x138: 3-float offset (0x004DE818)
     s32 unk_144;                 // +0x144
     u32 unk_148;                 // +0x148
     u32 unk_14c;                 // +0x14C
