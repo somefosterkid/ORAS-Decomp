@@ -12,6 +12,49 @@ struct Unk_DllField_Cell_00033430 {
     u8 m_3;
 };
 
+// g6t1010: the 0x28-byte camera record the route steps (0x31958/0x32534/0x33694) fill (sub_DllField_00001C18 /
+// sub_DllField_00001858) and hand on by a 0x26-byte copy (sub_DllField_00000E68)
+struct Unk_DllField_CamRec_00033430 {
+    u8 m_0;
+    u8 pad_1[0x1b];
+    f32 m_1c;
+    u8 pad_20[0x4];
+    u8 m_24;
+    u8 m_25;
+    u8 pad_26[0x2];
+};
+
+// the move request the route step hands to sub_DllField_00001C20
+struct Unk_DllField_CamStep_00033430 {
+    s16 m_0;
+    s16 m_2;
+    u8 m_4;
+    u8 pad_5[0x3];
+    f32 m_8;
+    u8 m_c;
+};
+
+// the two record slots at +0x1a4 of the object at +0x20
+struct Unk_DllField_CamCtl_00033430 {
+    Unk_DllField_CamRec_00033430 m_0;
+    Unk_DllField_CamRec_00033430 m_28;
+};
+
+struct Unk_DllField_CamOwner_00033430 {
+    u8 unk_0[0x1a4];
+    Unk_DllField_CamCtl_00033430 m_1a4;
+};
+
+// the event argument of the route steps: +0x1c -> +0x28 is the start code of the route
+struct Unk_DllField_RouteSrc_00033430 {
+    u8 unk_0[0x28];
+    u32 m_28;
+};
+struct Unk_DllField_RouteArg_00033430 {
+    u8 unk_0[0x1c];
+    Unk_DllField_RouteSrc_00033430 *m_1c;
+};
+
 // the object at +0x1c: +0xc is the handle the filled route is handed to (sub_DllField_000019E0)
 struct Unk_DllField_CellOwner_00033430 {
     u8 unk_0[0xc];
@@ -25,7 +68,7 @@ public:
     u8 unk_0[0x18];
     u32 m_18;  // 1 fn
     Unk_DllField_CellOwner_00033430 *m_1C;  // 2 fn
-    u32 m_20;  // 1 fn
+    Unk_DllField_CamOwner_00033430 *m_20;  // 1 fn
     u8 unk_24[0x10];
     Unk_DllField_Cell_00033430 *m_34;  // 1 fn: the 41-cell route
 };
