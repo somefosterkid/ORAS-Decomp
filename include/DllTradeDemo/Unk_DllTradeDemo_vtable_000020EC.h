@@ -2,11 +2,12 @@
 #define INCLUDE_UNK_DLLTRADEDEMO_VTABLE_000020EC_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 // Unk_DllTradeDemo_vtable_000020EC (module DllTradeDemo, as-rev2 vtable): generated from the code of its 9 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
-class Unk_DllTradeDemo_vtable_000020EC {
+class Unk_DllTradeDemo_vtable_000020EC : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllTradeDemo_vtable_000020EC();  // constructor, DllTradeDemo:000018F8
     virtual ~Unk_DllTradeDemo_vtable_000020EC();  // slots 0,1 (D1,D0), DllTradeDemo:000019F0
@@ -17,9 +18,6 @@ public:
     virtual void vf6();  // slot 6, DllTradeDemo:00001AE4
     virtual void vf7();  // slot 7, DllTradeDemo:001E7BF0
     virtual void vf8();  // slot 8, DllTradeDemo:001E7BE0
-    u8 unk_4[0x10];
-    u32 m_14;  // +0x14, 2 fn
-    u8 unk_18[0x8];
     u32 m_20;  // +0x20, 2 fn
     void *m_24;  // +0x24, 5 fn
 };

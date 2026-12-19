@@ -18,7 +18,7 @@ extern "C" undefined4 sub_DllTradeDemo_000018C8(Unk_DllTradeDemo_vtable_000020EC
   Unk_sub_DllTradeDemo_000018C8_temp_r4 *pvVar2;
   
   pvVar2 = static_cast<Unk_sub_DllTradeDemo_000018C8_temp_r4 *>(param_1->m_24);
-  pvVar2->m_4 = param_2->m_14;
+  pvVar2->m_4 = param_2->m_allocation;
   uVar1 = sub_DllTradeDemo_00000508();
   pvVar2->m_8 = uVar1;
   sub_DllTradeDemo_00000510(pvVar2->m_4, 0.0f);

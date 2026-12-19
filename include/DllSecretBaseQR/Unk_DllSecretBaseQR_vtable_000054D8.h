@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSECRETBASEQR_VTABLE_000054D8_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 class Unk_0033CA44;
 
@@ -21,7 +22,7 @@ struct Unk_DllSecretBaseQR_vtable_000054D8_Poly {
 
 // module DllSecretBaseQR; vtable of 16 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_DllSecretBaseQR_vtable_000054D8 {
+class Unk_DllSecretBaseQR_vtable_000054D8 : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllSecretBaseQR_vtable_000054D8();  // ctor DllSecretBaseQR:000032B4
     virtual ~Unk_DllSecretBaseQR_vtable_000054D8();  // slots 0,1
@@ -39,7 +40,6 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    u8 unk_4[0x1c];
     u32 m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 2 fn
     u8 unk_28[0x4];

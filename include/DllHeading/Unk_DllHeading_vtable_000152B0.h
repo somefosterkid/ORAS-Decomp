@@ -2,6 +2,7 @@
 #define DLLHEADING_UNK_DLLHEADING_VTABLE_000152B0_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 // The class and its names are guesses: only the offsets are the game's.
 // A screen (9 slots, the last from code.bin). The init slot (0x843C) builds the parts below in
@@ -14,11 +15,11 @@ struct Unk_DllHeading_Part {   // common shape of the parts: owned, virtually de
 
 struct Unk_DllHeading_Owner;   // +0x2C: the host (+0x14 a handle)
 
-class Unk_DllHeading_vtable_000152B0 {
+class Unk_DllHeading_vtable_000152B0 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllHeading_vtable_000152B0();
     virtual void vf1();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -26,8 +27,6 @@ public:
     virtual void vf7();
     virtual void vf8();
 
-    s32 m_phase;                       // +0x04: 0 -> 1 -> ... in the exit slot
-    u8 unk_08[0x20 - 0x08];
     u32 m_heapA;                       // +0x20 heap handles, freed last by the exit slot
     u32 m_heapB;                       // +0x24
     u32 m_unk28;                       // +0x28
