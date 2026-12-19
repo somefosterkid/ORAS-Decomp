@@ -157,7 +157,7 @@ struct Unk_DllBattle_Gfx {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void* vf13();  // g6t999: returns the heap the caller allocates from (0x000817CC)
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
