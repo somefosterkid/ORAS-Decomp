@@ -19,12 +19,12 @@ extern "C" undefined4 sub_DllKawaigariArrange_000077AC(Unk_DllKawaigariArrange_v
   Unk_DllKawaigariArrange_Holder *pUVar3;
   
   pUVar3 = param_1->m_24;
-  *(undefined4 *)(pUVar3->unk_0 + 4) = param_2->m_14;
+  *(undefined4 *)&pUVar3->m_4 = param_2->m_14;
   uVar1 = sub_DllKawaigariArrange_00000618();
   pUVar3->m_8 = uVar1;
   uVar1 = sub_DllKawaigariArrange_00000620((undefined4)pUVar3->m_4);
   pUVar3->m_c = uVar1;
-  piVar2 = *(int **)(*(u8 **)(pUVar3->unk_0 + 4) + 0x1c);
+  piVar2 = *(int **)(*(u8 **)&pUVar3->m_4 + 0x1c);
   pUVar3->m_10 = *piVar2 + 0x14f70;
   pUVar3->m_14 = *piVar2 + 8;
   pUVar3->m_18 = piVar2[0x7a];
