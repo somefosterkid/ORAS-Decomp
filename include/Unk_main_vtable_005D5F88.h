@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D5F88_H
 
 #include "types.h"
+#include "iface/Unk_iface_nn_nex_Protocol.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D5F88_Poly {
@@ -18,7 +19,7 @@ struct Unk_main_vtable_005D5F88_Poly {
 // module code.bin; vtable of 22 slots
 // RTTI: nn::nex::ClientProtocol
 //   base nn::nex::Protocol at +0x0
-class Unk_main_vtable_005D5F88 {
+class Unk_main_vtable_005D5F88 : public Unk_iface_nn_nex_Protocol {
 public:
     virtual ~Unk_main_vtable_005D5F88();  // slots 0,1
     virtual void vf2();  // slot 2

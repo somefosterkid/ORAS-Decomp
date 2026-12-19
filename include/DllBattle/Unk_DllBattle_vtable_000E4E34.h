@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E4E34_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3app14travelPokeDemo11trpk_ISceneINS0_9trpk_MainEEE.h"
 
 
 // module DllBattle; vtable of 6 slots
 // RTTI: ...::trpk_MainScene
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllBattle_vtable_000E4E34 {
+class Unk_DllBattle_vtable_000E4E34 : public Unk_iface_N3app14travelPokeDemo11trpk_ISceneINS0_9trpk_MainEEE {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

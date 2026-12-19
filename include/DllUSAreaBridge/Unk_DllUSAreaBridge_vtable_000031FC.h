@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSAREABRIDGE_VTABLE_000031FC_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSAreaBridge_vtable_000031FC_Poly {
@@ -20,7 +21,7 @@ struct Unk_DllUSAreaBridge_vtable_000031FC_Poly {
 // module DllUSAreaBridge; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
-class Unk_DllUSAreaBridge_vtable_000031FC {
+class Unk_DllUSAreaBridge_vtable_000031FC : public Unk_iface_field_FieldUniqueSequence {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

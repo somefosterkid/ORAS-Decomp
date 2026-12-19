@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001F0BC_H
 
 #include "types.h"
+#include "iface/Unk_iface_netapp_battle_match_ViewBase.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattleMatch_vtable_0001F0BC_Poly {
@@ -17,7 +18,7 @@ struct Unk_DllBattleMatch_vtable_0001F0BC_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 // RTTI: ...::OpponentView
 //   base ...::ViewBase at +0x0
-class Unk_DllBattleMatch_vtable_0001F0BC {
+class Unk_DllBattleMatch_vtable_0001F0BC : public Unk_iface_netapp_battle_match_ViewBase {
 public:
     Unk_DllBattleMatch_vtable_0001F0BC(u32 a1);  // ctor DllBattleMatch:00001868
     virtual void vf0();  // slot 0

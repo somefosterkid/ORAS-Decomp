@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBA50_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_gfx_CameraViewUpdater.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DBA50_Poly {
@@ -15,7 +16,7 @@ struct Unk_main_vtable_005DBA50_Poly {
 // module code.bin; vtable of 7 slots
 // RTTI: ...::LookAtTargetViewUpdater
 //   base ...::CameraViewUpdater at +0x0
-class Unk_main_vtable_005DBA50 {
+class Unk_main_vtable_005DBA50 : public Unk_iface_nw_gfx_CameraViewUpdater {
 public:
     virtual ~Unk_main_vtable_005DBA50();  // slots 0,1
     virtual void vf2();  // slot 2

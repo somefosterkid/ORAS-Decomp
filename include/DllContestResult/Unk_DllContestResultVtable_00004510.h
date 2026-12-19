@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLCONTESTRESULTVTABLE_00004510_H
 
 #include "types.h"
+#include "iface/Unk_iface_N7contest6ISceneINS_10ResultMainEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 class Unk_DllContestResultVtable_00004530;
@@ -113,7 +114,7 @@ struct Unk_DllContestResultVtable_00004510_Poly {
 };
 
 // module DllContestResult; vtable of 6 slots
-class Unk_DllContestResultVtable_00004510 {
+class Unk_DllContestResultVtable_00004510 : public Unk_iface_N7contest6ISceneINS_10ResultMainEEE {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

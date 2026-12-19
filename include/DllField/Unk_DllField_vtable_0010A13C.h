@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A13C_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_mmodel_FieldMoveModelEffectBallPower.h"
 
 
 // module DllField; vtable of 13 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllField_vtable_0010A13C {
+class Unk_DllField_vtable_0010A13C : public Unk_iface_field_mmodel_FieldMoveModelEffectBallPower {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

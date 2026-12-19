@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F3D4_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllHologramMail_vtable_0000F3D4_Poly {
@@ -15,7 +16,7 @@ struct Unk_DllHologramMail_vtable_0000F3D4_Poly {
 // module DllHologramMail; vtable of 9 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllHologramMail_vtable_0000F3D4 {
+class Unk_DllHologramMail_vtable_0000F3D4 : public Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE {
 public:
     Unk_DllHologramMail_vtable_0000F3D4(u32 a1);  // ctor DllHologramMail:0000433C
     virtual ~Unk_DllHologramMail_vtable_0000F3D4();  // slots 0,1

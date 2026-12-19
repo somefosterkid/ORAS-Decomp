@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_vtable_00019638.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSPassage_vtable_000034A0_Poly {
@@ -77,7 +78,7 @@ struct Unk_DllUSPassage_vtable_000034A0_Poly {
 // module DllUSPassage; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
-class Unk_DllUSPassage_vtable_000034A0 {
+class Unk_DllUSPassage_vtable_000034A0 : public Unk_iface_field_FieldUniqueSequence {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

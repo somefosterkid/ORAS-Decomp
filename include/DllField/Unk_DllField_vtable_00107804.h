@@ -2,12 +2,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107804_H
 
 #include "types.h"
+#include "iface/Unk_iface_gfl_grp_g3d_H3dMeshListener.h"
 
 // Unk_DllField_vtable_00107804 (module DllField, as-rev2 vtable): generated from the code of its 3 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
 class Unk_main_vtable_005DF560;  // classgrow: pointee of a member
-class Unk_DllField_vtable_00107804 {
+class Unk_DllField_vtable_00107804 : public Unk_iface_gfl_grp_g3d_H3dMeshListener {
 public:
     Unk_DllField_vtable_00107804();  // constructor, DllField:0002F4B0
     virtual void vf0();  // slot 0, DllField:0002F4D4

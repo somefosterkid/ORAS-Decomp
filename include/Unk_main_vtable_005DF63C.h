@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF63C_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
 
 
 // module code.bin; vtable of 10 slots
 // RTTI: ...::PlayData
 //   base ...::SystemEventListener at +0x0
-class Unk_main_vtable_005DF63C {
+class Unk_main_vtable_005DF63C : public Unk_iface_xy_system_event_SystemEventListener {
 public:
     Unk_main_vtable_005DF63C(u32 a1);  // ctor code.bin:001136C8
     virtual void vf0();  // slot 0

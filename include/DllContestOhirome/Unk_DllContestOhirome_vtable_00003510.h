@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLCONTESTOHIROME_VTABLE_00003510_H
 
 #include "types.h"
+#include "iface/Unk_iface_N7contest6ISceneINS_11OhiromeMainEEE.h"
 
 
 // module DllContestOhirome; vtable of 6 slots
 // RTTI: ...::Ohirome_FinalizeScene
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllContestOhirome_vtable_00003510 {
+class Unk_DllContestOhirome_vtable_00003510 : public Unk_iface_N7contest6ISceneINS_11OhiromeMainEEE {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

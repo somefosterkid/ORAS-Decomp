@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D8638_H
 
 #include "types.h"
+#include "iface/Unk_iface_nn_nex_EmulationDevice.h"
 
 
 // module code.bin; vtable of 3 slots
 // RTTI: ...::OutputEmulationDevice
 //   base ...::EmulationDevice at +0x0
-class Unk_main_vtable_005D8638 {
+class Unk_main_vtable_005D8638 : public Unk_iface_nn_nex_EmulationDevice {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

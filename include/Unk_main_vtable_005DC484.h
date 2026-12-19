@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC484_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_snd_internal_driver_SoundThread_SoundFrameCallback.h"
 
 
 // module code.bin; vtable of 4 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::SoundFrameCallback at +0x0
-class Unk_main_vtable_005DC484 {
+class Unk_main_vtable_005DC484 : public Unk_iface_nw_snd_internal_driver_SoundThread_SoundFrameCallback {
 public:
     Unk_main_vtable_005DC484();  // ctor code.bin:001278A0
     virtual ~Unk_main_vtable_005DC484();  // slots 0,1

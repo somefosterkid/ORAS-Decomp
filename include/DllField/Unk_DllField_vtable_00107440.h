@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107440_H
 
 #include "types.h"
+#include "iface/Unk_iface_app_tool_ButtonManager_IButtonCallback.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107440_Poly {
@@ -25,7 +26,7 @@ struct Unk_DllField_vtable_00107440_Poly {
 // module DllField; vtable of 7 slots
 // RTTI: ...::System
 //   base ...::IButtonCallback at +0x0
-class Unk_DllField_vtable_00107440 {
+class Unk_DllField_vtable_00107440 : public Unk_iface_app_tool_ButtonManager_IButtonCallback {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1

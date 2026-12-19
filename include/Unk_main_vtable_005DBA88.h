@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBA88_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_gfx_IMaterialActivator.h"
 
 
 // module code.bin; vtable of 4 slots
 // RTTI: ...::SimpleMaterialActivator
 //   base ...::IMaterialActivator at +0x0
-class Unk_main_vtable_005DBA88 {
+class Unk_main_vtable_005DBA88 : public Unk_iface_nw_gfx_IMaterialActivator {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

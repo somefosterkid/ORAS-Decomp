@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017E58_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 
 // module DllSequence; vtable of 12 slots
 // RTTI: ...::CommandPlayVoice3D
 //   base ...::ICommand at +0x0
-class Unk_DllSequence_vtable_00017E58 {
+class Unk_DllSequence_vtable_00017E58 : public Unk_iface_xy_system_sequence_ICommand {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

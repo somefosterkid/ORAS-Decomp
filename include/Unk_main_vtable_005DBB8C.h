@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBB8C_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_gfx_TransformAnimBlendOp.h"
 
 
 // module code.bin; vtable of 7 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::TransformAnimBlendOp at +0x0
-class Unk_main_vtable_005DBB8C {
+class Unk_main_vtable_005DBB8C : public Unk_iface_nw_gfx_TransformAnimBlendOp {
 public:
     virtual ~Unk_main_vtable_005DBB8C();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)

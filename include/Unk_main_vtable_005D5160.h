@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D5160_H
 
 #include "types.h"
+#include "iface/Unk_iface_nn_nex_ChecksumAlgorithm.h"
 
 
 // module code.bin; vtable of 8 slots
 // RTTI: nn::nex::MD5Checksum
 //   base ...::ChecksumAlgorithm at +0x0
-class Unk_main_vtable_005D5160 {
+class Unk_main_vtable_005D5160 : public Unk_iface_nn_nex_ChecksumAlgorithm {
 public:
     Unk_main_vtable_005D5160();  // ctor code.bin:00171214
     virtual void vf0();  // slot 0

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLGTS_VTABLE_000204C8_H
 
 #include "types.h"
+#include "iface/Unk_iface_netapp_gts_GtsSubSystem.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllGts_vtable_000204C8_Poly {
@@ -21,7 +22,7 @@ struct Unk_DllGts_vtable_000204C8_Poly {
 // base object Unk_main_vtable_005DD490 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::InputMainSystem
 //   base ...::GtsSubSystem at +0x0
-class Unk_DllGts_vtable_000204C8 {
+class Unk_DllGts_vtable_000204C8 : public Unk_iface_netapp_gts_GtsSubSystem {
 public:
     Unk_DllGts_vtable_000204C8(u32 a1);  // ctor DllGts:00008BB4
     virtual void vf0();  // slot 0

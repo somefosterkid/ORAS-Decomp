@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107C04_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_mmodel_EvTypeBase.h"
 
 
 // module DllField; vtable of 9 slots
 // RTTI: ...::EvTypeClash
 //   base ...::EvTypeBase at +0x0
-class Unk_DllField_vtable_00107C04 {
+class Unk_DllField_vtable_00107C04 : public Unk_iface_field_mmodel_EvTypeBase {
 public:
     Unk_DllField_vtable_00107C04() {}
     explicit Unk_DllField_vtable_00107C04(u32 a4) : m_4(a4) {}

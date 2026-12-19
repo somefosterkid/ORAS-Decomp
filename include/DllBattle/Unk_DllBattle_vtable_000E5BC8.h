@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5BC8_H
 
 #include "types.h"
+#include "iface/Unk_iface_btl_app_IWazaInfo.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5BC8_Poly {
@@ -25,7 +26,7 @@ struct Unk_DllBattle_vtable_000E5BC8_Poly {
 // module DllBattle; vtable of 7 slots
 // RTTI: ...::WazaWasureInfo
 //   base btl::app::IWazaInfo at +0x0
-class Unk_DllBattle_vtable_000E5BC8 {
+class Unk_DllBattle_vtable_000E5BC8 : public Unk_iface_btl_app_IWazaInfo {
 public:
     virtual ~Unk_DllBattle_vtable_000E5BC8();  // slots 0,1
     virtual void vf2();  // slot 2
