@@ -11,6 +11,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DEE64 : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DEE64(void* heap) : Unk_main_vtable_005D47C0(heap), m_20(0) {}  // vtctor g6t1008: inline ctor of the game's new sites
     virtual ~Unk_main_vtable_005DEE64();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
