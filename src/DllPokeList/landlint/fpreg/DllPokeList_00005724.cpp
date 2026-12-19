@@ -1,14 +1,14 @@
 //@flags: fpreg
 //! DllPokeList:0x00005724 sub_DllPokeList_00005724
 #include "types.h"
-#include "DllPokeList/Unk_DllPokeList_ListParam.h"
+#include "DllPokeList/PokeListCursor.h"
 #include "proto/sub_DllPokeList_00000264.h"
-extern "C" s32 sub_DllPokeList_00008378(Unk_DllPokeList_StepMenu *m);
-extern "C" void sub_DllPokeList_000083DC(Unk_DllPokeList_StepMenu *m, int a, int b, int c);
-extern "C" void sub_DllPokeList_00008A40(Unk_DllPokeList_StepMenu *m);
-extern "C" void sub_DllPokeList_00008C88(Unk_DllPokeList_StepMenu *m, Unk_DllPokeList_ListParam *p);
+extern "C" s32 sub_DllPokeList_00008378(PokeListCursor *m);
+extern "C" void sub_DllPokeList_000083DC(PokeListCursor *m, int a, int b, int c);
+extern "C" void sub_DllPokeList_00008A40(PokeListCursor *m);
+extern "C" void sub_DllPokeList_00008C88(PokeListCursor *m, Unk_DllPokeList_ListParam *p);
 // g6t1004: the open step: set the list up from the const parameter block, then wait and reset the pair
-extern "C" s32 sub_DllPokeList_00005724(Unk_DllPokeList_StepMenu *m)
+extern "C" s32 sub_DllPokeList_00005724(PokeListCursor *m)
 {
     switch (m->m_40) {
     case 0: {

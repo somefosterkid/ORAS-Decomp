@@ -40,25 +40,7 @@ struct Unk_DllPokeList_PairStep {
     u32 m_8;
     Unk_DllPokeList_PairStep(const Unk_DllPokeList_WordPair &p) : m_pair(p), m_8(0) {}
 };
-// the menu object the state steps run on: +0x38 the pair, +0x40 the step counter
-struct Unk_DllPokeList_StepMenu {
-    u8 pad_00[0xc];
-    u32 m_c;                    // +0xc: the list view handle
-    u8 pad_10[0xc];
-    PokeListPageState *m_1c;    // +0x1c: the page list state
-    u8 pad_20[0x4];
-    PokeListWork *m_24;         // +0x24
-    u8 m_28;                    // +0x28: a slot was chosen (0xC0C4 state 3)
-    u8 m_29;                    // +0x29: the chosen page
-    u8 pad_2a[0x6];
-    u8 m_30;                    // +0x30: a swap is in progress
-    u8 m_31;                    // +0x31: the page being moved (7 = cancelled)
-    u8 pad_32[0x4];
-    u8 m_36;                    // +0x36: the step result code the state steps leave (2, 0xa)
-    u8 pad_37;
-    Unk_DllPokeList_Pair m_38;
-    s32 m_40;
-};
+// the menu object the state steps run on is PokeListCursor (DllPokeList/PokeListCursor.h)
 extern const Unk_DllPokeList_ListParam data_DllPokeList_00012370;     // 0x5724
 extern const Unk_DllPokeList_ListParam data_DllPokeList_00012390;     // 0x5CD0
 extern const Unk_DllPokeList_ListParam data_DllPokeList_00012170;     // 0x5014
