@@ -195,6 +195,67 @@ inline Vec3 *VEC3Transform(Vec3 *pOut, const Mtx44 *pM, const Vec3 *pV)
     return pOut;
 }
 
+// g6t975: length / normalize inlines (tools/g6/nwmathcensus.py vdiv1 rows). Game shape: squares summed x*x first
+// (vmul then vmla y, vmla z), a bare vsqrt (sqrtf is the VFP instruction under our flags), ONE vdiv 1.0f / len, then
+// one vmul per component; no epsilon test. The safe form tests the squared length == 0.0f before the root and
+// stores the fallback vector instead.
+inline f32 FSqrt(f32 x) { return sqrtf(x); }
+
+inline f32 VEC2SquareLen(const nw::lyt::Vec2 *p) { return p->x * p->x + p->y * p->y; }
+inline f32 VEC2Len(const nw::lyt::Vec2 *p) { return FSqrt(VEC2SquareLen(p)); }
+inline nw::lyt::Vec2 *VEC2Normalize(nw::lyt::Vec2 *pOut, const nw::lyt::Vec2 *p)
+{
+    f32 inv = 1.0f / VEC2Len(p);
+    pOut->x = p->x * inv;
+    pOut->y = p->y * inv;
+    return pOut;
+}
+
+inline f32 VEC3SquareLen(const Vec3 *p) { return p->x * p->x + p->y * p->y + p->z * p->z; }
+inline f32 VEC3Len(const Vec3 *p) { return FSqrt(VEC3SquareLen(p)); }
+inline Vec3 *VEC3Normalize(Vec3 *pOut, const Vec3 *p)
+{
+    f32 inv = 1.0f / VEC3Len(p);
+    pOut->x = p->x * inv;
+    pOut->y = p->y * inv;
+    pOut->z = p->z * inv;
+    return pOut;
+}
+// squared length 0 -> pOut = alt (no root, no divide)
+inline Vec3 *VEC3SafeNormalize(Vec3 *pOut, const Vec3 *p, const Vec3 &alt)
+{
+    f32 mag = VEC3SquareLen(p);
+    if (mag == 0.0f) {
+        *pOut = alt;
+        return pOut;
+    }
+    f32 inv = 1.0f / FSqrt(mag);
+    pOut->x = p->x * inv;
+    pOut->y = p->y * inv;
+    pOut->z = p->z * inv;
+    return pOut;
+}
+inline f32 VEC3SquareDist(const Vec3 *a, const Vec3 *b)
+{
+    f32 dx = a->x - b->x;
+    f32 dy = a->y - b->y;
+    f32 dz = a->z - b->z;
+    return dx * dx + dy * dy + dz * dz;
+}
+inline f32 VEC3Dist(const Vec3 *a, const Vec3 *b) { return FSqrt(VEC3SquareDist(a, b)); }
+
+// four-term normalize (quaternion / plane)
+inline f32 VEC4SquareLen(const Vec4 *p) { return p->x * p->x + p->y * p->y + p->z * p->z + p->w * p->w; }
+inline Vec4 *VEC4Normalize(Vec4 *pOut, const Vec4 *p)
+{
+    f32 inv = 1.0f / FSqrt(VEC4SquareLen(p));
+    pOut->x = p->x * inv;
+    pOut->y = p->y * inv;
+    pOut->z = p->z * inv;
+    pOut->w = p->w * inv;
+    return pOut;
+}
+
 }  // namespace math
 }  // namespace nw
 
