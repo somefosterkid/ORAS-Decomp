@@ -94,7 +94,7 @@ struct ResShapeData {
     u8 m_Pad00[0x18];
     u32 m_Flags;                 // +0x18
 };
-struct ResSceneObjectData;      // any resource object a ResVisitor is shown (name guessed)
+struct ResSceneObjectData;      // any separately allocated resource object (freed one by one, code.bin 0x00317DB0; name guessed)
 struct ResMaterialData {
     u8 m_Pad00[0x18];
     u32 m_Flags;                 // +0x18
@@ -131,13 +131,6 @@ struct ResFragmentLightingTableData {
 struct ResFragmentShaderData {
     u8 m_Pad00[0x28];
     ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
-};
-// walks a resource tree; slot +0xc is shown each object (names guessed)
-class ResVisitor {
-public:
-    virtual ~ResVisitor();
-    virtual void Visit08();
-    virtual void Visit(void *object);
 };
 struct ResGraphicsFileData;
 struct ResGraphicsFile { ResGraphicsFileData *m_Data; };
