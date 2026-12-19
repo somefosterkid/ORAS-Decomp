@@ -32,6 +32,7 @@ struct Unk_main_vtable_005DDDFC_Entry {
     s16 m_type;
     u8 m_unk8[8];
     Unk_main_vtable_005DDDFC_Item* m_item;
+    u8 m_unk14[0x10]; // g6t883: entries are 0x24 bytes (sub_main_00387E34 indexes m_first[i])
 };
 
 struct Unk_main_vtable_005DDDFC_List {
