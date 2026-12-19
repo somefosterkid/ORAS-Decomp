@@ -11,9 +11,9 @@ struct Unk_DllBattleMatch_flow_00009F94_A0 {
     u32 m_8;
     u32 m_c;
     u8 m_pad1[0x4];
-    s32 m_14;
+    void *m_14;  // fieldinfer: was s32, 2 fn (asm)
     s32 m_18;
-    s32 m_1c;
+    void *m_1c;  // fieldinfer: was s32, 6 fn (asm)
     u8 m_pad2[0x4];
     u32 m_24;
     u8 m_pad3[0x10];
@@ -27,7 +27,7 @@ struct Unk_DllBattleMatch_flow_00009F94_A0 {
     u8 m_50;
     u8 m_pad7[0xB];
     u32 m_5c;
-    s32 m_60;
+    void *m_60;  // fieldinfer: was s32, 1 fn (asm)
     u32 m_64;
     s8 m_68;
     u8 m_pad8[0x3];

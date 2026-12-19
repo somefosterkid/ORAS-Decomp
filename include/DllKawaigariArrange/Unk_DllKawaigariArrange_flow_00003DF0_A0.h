@@ -7,12 +7,12 @@
 // offsets and widths their drafts read: 3DF0/0 471C/0 659C/0 72C0/0 5060/0
 struct Unk_DllKawaigariArrange_flow_00003DF0_A0 {
     u8 m_pad0[0x4];
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 5 fn (asm)
     u8 m_pad1[0x4];
     s32 m_c;
     s32 m_10;
     u8 m_pad2[0x18];
-    s32 m_2c;
+    void *m_2c;  // fieldinfer: was s32, 3 fn (asm)
     s32 m_30;
 };
 

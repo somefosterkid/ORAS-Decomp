@@ -28,7 +28,8 @@ public:
     Unk_SBPart *m_38;
     Unk_SBPart *m_3c[3];
     u32 m_48;
-    u8 unk_4C[0x54];
+    u8 unk_4C[0x50];
+    void *m_9c;  // fieldinfer: +0x9c, 5 fn (asm)
     u32 m_a0;  // typeinfer: +0xa0, 1 fn
     u32 m_a4;  // typeinfer: +0xa4, 1 fn
     u32 m_a8;  // typeinfer: +0xa8, 1 fn

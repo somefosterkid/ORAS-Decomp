@@ -34,7 +34,10 @@ public:
     u16 m_14;  // +0x14, 3 fn
     u8 unk_16[0x2];
     u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x14];
+    u8 unk_1C[0x4];
+    void *m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
+    u8 unk_28[0x8];
     void * m_30;  // +0x30, 1 fn
     u8 unk_34[0x8];
     void * m_3c;  // +0x3c, 1 fn

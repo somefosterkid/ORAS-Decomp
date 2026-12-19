@@ -8,7 +8,7 @@
 struct Unk_DllPoke3Select_flow_00000CA8_A1 {
     u8 m_pad0[0x4];
     u32 m_4;
-    u32 m_8;
+    void *m_8;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_c;
     u32 m_10;
 };

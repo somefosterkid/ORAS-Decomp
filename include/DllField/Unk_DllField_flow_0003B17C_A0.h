@@ -11,7 +11,7 @@ struct Unk_DllField_flow_0003B17C_A0 {
     s8 m_10;
     s8 m_11;
     u8 m_pad1[0x32];
-    s32 m_44;
+    void *m_44;  // fieldinfer: was s32, 1 fn (asm)
 };
 
 #endif

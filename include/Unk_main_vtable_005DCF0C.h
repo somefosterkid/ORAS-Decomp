@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005DCE84.h"
 
 
+class Unk_DllField_vtable_00107604;
+
 // module code.bin; vtable of 8 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssProfileCategory at +0x0 (Unk_main_vtable_005DCE84)
@@ -23,7 +25,7 @@ public:
     u8 unk_15[0xb];
     u32 m_20;  // +0x20, 3 fn
     u8 unk_24[0x18];
-    u32 m_3c;  // +0x3c, 1 fn
+    Unk_DllField_vtable_00107604 *m_3c;  // +0x3c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x40 bytes (highest member seen); allocation sites disagree or are absent

@@ -9,7 +9,7 @@ struct Unk_DllFriendEntry_flow_00001758_A0 {
     u8 m_pad0[0x5C];
     u32 m_5c;
     u8 m_pad1[0x14];
-    s32 m_74;
+    void *m_74;  // fieldinfer: was s32, 3 fn (asm)
     u8 m_78;
     u8 m_pad2[0xF];
     s8 m_88;

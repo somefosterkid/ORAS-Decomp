@@ -68,7 +68,7 @@ public:
     u8 unk_8C[0x18];
     void * m_a4;  // +0xa4, 2 fn
     void * m_a8;  // +0xa8, 1 fn
-    u32 m_ac;  // +0xac, 2 fn
+    void *m_ac;  // +0xac, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     u8 unk_B0[0x2];
     u16 m_b2;  // +0xb2, classgrow: game access sites
     u8 unk_B4[0x1];

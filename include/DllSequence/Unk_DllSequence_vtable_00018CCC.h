@@ -24,7 +24,8 @@ struct Unk_DllSequence_Pair {
 struct Unk_DllSequence_vtable_00018CCC : public Unk_iface_xy_system_sequence_ICommand {
     ~Unk_DllSequence_vtable_00018CCC();  // slots 0,1 (vtables.csv: D1 0xED5C, D0 0xED3C)
     void f_DllSequence_0000EBFC();   // slot 8
-    u8 unk_4[0xc];
+    u8 unk_4[0x8];
+    void *m_c;  // fieldinfer: +0xc, 2 fn (asm)
     Unk_DllSequence_Table* m_table10;
     u8 unk_14[4];
     u32 m_index18;
@@ -32,9 +33,13 @@ struct Unk_DllSequence_vtable_00018CCC : public Unk_iface_xy_system_sequence_ICo
     f32 m_2c;  // +0x2c, classgrow: game access sites
     u8 unk_30[0x4];
     Unk_DllSequence_Pair m_34;
-    u8 unk_3C[4];
+    void *m_3c;  // fieldinfer: +0x3c, 3 fn (asm)
     Unk_main_vtable_005DDB28 m_40;  // +0x40..0x50: member object (H3dResTexture), the destructor destroys it
-    u8 unk_50[0x1c];  // typeinfer: highest offset the code touches
+    u32 m_50;  // fieldinfer: +0x50, 1 fn (asm)
+    u8 unk_54[0xc];
+    u32 m_60;  // fieldinfer: +0x60, 1 fn (asm)
+    u8 unk_64[0x4];
+    u32 m_68;  // fieldinfer: +0x68, 2 fn (asm)
 };
 
 void sub_0039924C(u32 a, Unk_DllSequence_Pair b, void* d);

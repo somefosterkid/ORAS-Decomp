@@ -11,6 +11,8 @@ struct Unk_main_vtable_005D9BE8_Poly {
     virtual void vf1();
 };
 
+class Unk_main_vtable_005DAC48;
+
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005DA894 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: (long name, see classgraph.json)
@@ -24,7 +26,7 @@ public:
     u8 unk_2C[0x44];
     Unk_main_vtable_005D9BE8_Poly *m_70;  // +0x70, 2 fn, slots called 0x4
     u8 unk_74[0x14c];
-    u32 m_1c0;  // +0x1c0, 2 fn
+    Unk_main_vtable_005DAC48 *m_1c0;  // +0x1c0, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_1C4[0x10];
     Unk_main_vtable_005D9BE8_Poly *m_1d4;  // +0x1d4, 2 fn, slots called 0x4
 };

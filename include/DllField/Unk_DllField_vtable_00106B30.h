@@ -22,7 +22,7 @@ public:
     virtual void vf4();  // slot 4
     u8 unk_4[0x10];
     Unk_DllField_vtable_00106B30_Poly *m_14;  // +0x14, 1 fn, slots called 0x4
-    u32 m_18;  // +0x18, 2 fn
+    void *m_18;  // +0x18, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 m_1c;  // +0x1c, 2 fn
     u8 m_1d;  // +0x1d, 1 fn
     u8 unk_1E[0x2];

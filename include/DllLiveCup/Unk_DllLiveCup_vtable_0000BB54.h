@@ -17,7 +17,7 @@ public:
     Unk_DllLiveCup_vtable_0000BB54();  // ctor DllLiveCup:00000B2C
     virtual ~Unk_DllLiveCup_vtable_0000BB54();  // slots 0,1
     void * m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
+    void *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void * m_c;  // +0xc, 1 fn
     u8 unk_10[0x4];
     u32 m_14;  // +0x14, 1 fn

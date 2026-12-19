@@ -66,10 +66,13 @@ public:
     Unk_DllGts_vtable_00020780_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x4
     Unk_DllGts_vtable_00020780_Poly *m_90;  // +0x90, 3 fn, slots called 0x4
     void * m_94;  // +0x94, 3 fn
-    u32 m_98;  // +0x98, classgrow: game access sites
+    void *m_98;  // +0x98, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     u32 m_9c;  // +0x9c, 1 fn
     u32 m_a0;  // +0xa0, classgrow: game access sites
-    u8 unk_A4[0x10];
+    u8 unk_A4[0x9];
+    u8 m_ad;  // fieldinfer: +0xad, 1 fn (asm)
+    u8 m_ae;  // fieldinfer: +0xae, 1 fn (asm)
+    u8 unk_AF[0x5];
     u8 m_b4;  // +0xb4, classgrow: game access sites
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x2];

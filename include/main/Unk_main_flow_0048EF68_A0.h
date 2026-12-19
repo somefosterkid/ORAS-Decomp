@@ -3,14 +3,18 @@
 
 #include "types.h"
 
+class Unk_DllField_vtable_00107604;
+class Unk_main_vtable_005DDCC8;
+class Unk_main_vtable_005E1930;
+
 // g6t272 typeclus.py: the argument class of 6 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 48F088/0 48FA74/0 490A14/0 48EF68/0 48FB18/0 48FDF0/0
 struct Unk_main_flow_0048EF68_A0 {
     u8 m_pad0[0x4];
     u32 m_4;
-    u32 m_8;
+    Unk_main_vtable_005E1930 *m_8;  // fieldinfer: was u32, 1 fn (asm)
     u8 m_pad1[0x1C];
-    u32 m_28;
+    Unk_DllField_vtable_00107604 *m_28;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2c;
     u8 m_pad2[0x4];
     u32 m_34;
@@ -30,13 +34,13 @@ struct Unk_main_flow_0048EF68_A0 {
     s32 m_68;
     u8 m_pad5[0xC];
     u32 m_78;
-    u32 m_7c;
+    void *m_7c;  // fieldinfer: was u32, 2 fn (asm)
     s32 m_80;
     s32 m_84;
     s32 m_88;
     u32 m_8c;
     u32 m_90;
-    s32 m_94;
+    void *m_94;  // fieldinfer: was s32, 1 fn (asm)
     s8 m_98;
     u8 m_99;
     u8 m_9a;
@@ -46,11 +50,11 @@ struct Unk_main_flow_0048EF68_A0 {
     s32 m_a4;
     s32 m_a8;
     u8 m_pad8[0x50];
-    u32 m_fc;
+    Unk_main_vtable_005DDCC8 *m_fc;  // fieldinfer: was u32, 2 fn (asm)
     u8 m_pad9[0xC];
     s32 m_10c;
     s32 m_110;
-    u32 m_114;
+    Unk_main_vtable_005E1930 *m_114;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_118;
     u32 m_11c;
 };

@@ -10,7 +10,7 @@ public:
     void Reset();
 
     void* m_resource;  // +0x4, released with sub_00139DA4
-    u32 m_8;
+    void *m_8;  // fieldinfer: was u32, 2 fn (asm)
     u32 m_c;
     u32 m_10;
     u8 m_14;

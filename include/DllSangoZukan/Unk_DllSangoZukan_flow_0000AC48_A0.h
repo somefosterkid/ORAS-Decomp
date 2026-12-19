@@ -10,7 +10,7 @@ struct Unk_DllSangoZukan_flow_0000AC48_A0 {
     u32 m_4;
     u32 m_8;
     u8 m_pad1[0x8];
-    s32 m_14;
+    void *m_14;  // fieldinfer: was s32, 2 fn (asm)
     u32 m_18;
     s8 m_1c;
     u8 m_pad2[0x3];

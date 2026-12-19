@@ -16,7 +16,9 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, classgrow: game access sites
-    u8 unk_10[0x30];
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u8 unk_18[0x28];
     void * m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x8];

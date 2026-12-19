@@ -34,14 +34,14 @@ public:
     virtual void vf12();  // slot 12
     Unk_DllField_vtable_0010A7A4_Poly *m_4;  // +0x4, 5 fn, slots called 0x8,0x10,0x14
     u32 m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 4 fn
-    u32 m_10;  // +0x10, 7 fn
-    u32 m_14;  // +0x14, 7 fn
-    u32 m_18;  // +0x18, 7 fn
-    u32 m_1c;  // +0x1c, 6 fn
-    u32 m_20;  // +0x20, 7 fn
-    u32 m_24;  // +0x24, 7 fn
-    u32 m_28;  // +0x28, 7 fn
+    f32 m_c;  // +0xc, 4 fn  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_10;  // +0x10, 7 fn  // fieldinfer: was u32, 5 fn (asm)
+    f32 m_14;  // +0x14, 7 fn  // fieldinfer: was u32, 4 fn (asm)
+    f32 m_18;  // +0x18, 7 fn  // fieldinfer: was u32, 4 fn (asm)
+    f32 m_1c;  // +0x1c, 6 fn  // fieldinfer: was u32, 4 fn (asm)
+    f32 m_20;  // +0x20, 7 fn  // fieldinfer: was u32, 4 fn (asm)
+    f32 m_24;  // +0x24, 7 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_28;  // +0x28, 7 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_2c;  // +0x2c, 7 fn
     u32 m_30;  // +0x30, 7 fn
     u32 m_34;  // +0x34, 7 fn

@@ -30,7 +30,7 @@ public:
     u8 m_21;  // +0x21, 1 fn
     u8 unk_22[0x2];
     u32 m_24;  // +0x24, 2 fn
-    u32 m_28;  // +0x28, 2 fn
+    void *m_28;  // +0x28, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     Unk_DllPuzzle_vtable_0000F530_Poly *m_2c;  // +0x2c, 2 fn, slots called 0x4
     Unk_DllPuzzle_vtable_0000F530_Poly *m_30;  // +0x30, 2 fn, slots called 0x4
     Unk_DllPuzzle_vtable_0000F530_Poly *m_34;  // +0x34, 2 fn, slots called 0x4

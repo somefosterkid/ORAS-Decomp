@@ -43,8 +43,8 @@ public:
     u8 m_29;  // +0x29, 1 fn
     u8 unk_2A[0x2];
     void * m_2c;  // +0x2c, 5 fn
-    u32 m_30;  // +0x30, 2 fn
-    u8 unk_34[0x4];
+    void *m_30;  // +0x30, 2 fn  // fieldinfer: was u32, 8 fn (asm)
+    u32 m_34;  // fieldinfer: +0x34, 2 fn (asm)
     u32 m_38;  // +0x38, 2 fn
     u32 m_3c;  // +0x3c, 2 fn
     u32 m_40;  // +0x40, 2 fn
@@ -55,7 +55,7 @@ public:
     u8 m_51;  // +0x51, 2 fn
     u8 m_52;  // +0x52, 2 fn
     u8 unk_53[0x1];
-    u32 m_54;  // +0x54, 2 fn
+    void *m_54;  // +0x54, 2 fn  // fieldinfer: was u32, 5 fn (asm)
     Unk_DllPssCharaMenu_vtable_000042BC_Poly *m_58;  // +0x58, 3 fn, slots called 0x4,0x14
     u8 unk_5C[0x4];
     u32 m_60;  // +0x60, 2 fn

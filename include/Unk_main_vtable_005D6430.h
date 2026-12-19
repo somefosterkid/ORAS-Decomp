@@ -22,7 +22,7 @@ public:
     Unk_main_vtable_005D6430_Poly *m_4;  // +0x4, 3 fn, slots called 0x4
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
-    u8 unk_10[0x4];
+    u32 m_10;  // fieldinfer: +0x10, 3 fn (asm)
     void *m_14;  // +0x14, classgrow: game access sites
     void *m_18;  // +0x18, classgrow: game access sites
     void *m_1c;  // +0x1c, classgrow: game access sites
@@ -32,7 +32,7 @@ public:
     void *m_2c;  // +0x2c, classgrow: game access sites
     u8 unk_30[0x10];
     Unk_main_vtable_005D6430_Poly *m_40;  // +0x40, 1 fn, slots called 0x4
-    u8 unk_44[0x4];
+    u32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
     u32 m_48;  // +0x48, classgrow: game access sites
     u8 unk_4C[0xdc];
     u32 m_128;  // +0x128, classgrow: game access sites

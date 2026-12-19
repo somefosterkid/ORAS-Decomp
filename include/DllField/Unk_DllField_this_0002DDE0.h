@@ -27,9 +27,9 @@ public:
     f32 m_40;  // 1 fn
     f32 m_44;  // 1 fn
     f32 m_48;  // 1 fn
-    u32 m_4C;  // 1 fn
-    u32 m_50;  // 1 fn
-    u32 m_54;  // 1 fn
+    f32 m_4C;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_50;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_54;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_58;  // 1 fn
     f32 m_5C;  // 1 fn
     f32 m_60;  // 1 fn

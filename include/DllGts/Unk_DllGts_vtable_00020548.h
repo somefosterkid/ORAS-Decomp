@@ -39,14 +39,20 @@ public:
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    u8 unk_78[0x14];
+    u8 unk_78[0x8];
+    u32 m_80;  // fieldinfer: +0x80, 3 fn (draft)
+    u32 m_84;  // fieldinfer: +0x84, 3 fn (draft)
+    u32 m_88;  // fieldinfer: +0x88, 3 fn (draft)
     u8 m_8c;  // +0x8c, 1 fn
     u8 unk_8D[0x3];
     Unk_DllGts_vtable_00020548_Poly *m_90;  // +0x90, 2 fn, slots called 0x8
-    u8 unk_94[0x4];
+    u32 m_94;  // fieldinfer: +0x94, 1 fn (asm)
     void * m_98;  // +0x98, 2 fn
     Unk_DllGts_vtable_00020548_Poly *m_9c;  // +0x9c, 4 fn, slots called 0x4
-    u8 unk_A0[0x15];
+    void *m_a0;  // fieldinfer: +0xa0, 5 fn (asm)
+    u32 m_a4;  // fieldinfer: +0xa4, 2 fn (asm)
+    u32 m_a8;  // fieldinfer: +0xa8, 1 fn (asm)
+    u8 unk_AC[0x9];
     u8 m_b5;  // +0xb5, 1 fn
 };
 

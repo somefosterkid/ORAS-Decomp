@@ -25,11 +25,14 @@ public:
     Unk_DllField_vtable_0010ABB0_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
     void * m_44;  // +0x44, 2 fn
     Unk_DllField_vtable_0010ABB0_Poly *m_48;  // +0x48, 3 fn, slots called 0x8
-    u8 unk_4C[0x8];
+    u32 m_4c;  // fieldinfer: +0x4c, 2 fn (asm)
+    u32 m_50;  // fieldinfer: +0x50, 1 fn (asm)
     u8 m_54;  // +0x54, 1 fn
     u8 m_55;  // +0x55, 1 fn
     u8 m_56;  // +0x56, 1 fn
-    u8 unk_57[0x9];
+    u8 unk_57[0x1];
+    u32 m_58;  // fieldinfer: +0x58, 2 fn (asm)
+    u32 m_5c;  // fieldinfer: +0x5c, 2 fn (asm)
     u8 m_60;  // +0x60, 1 fn
 };
 

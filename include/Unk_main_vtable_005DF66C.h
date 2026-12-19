@@ -10,7 +10,9 @@ struct Unk_main_vtable_005DF66C {
 
     Unk_Releasable** m_04;
     void* m_08;
-    u8 unk_0c[8];
+    u32 m_c;  // fieldinfer: +0xc, 2 fn (asm)
+    u8 m_10;  // fieldinfer: +0x10, 2 fn (asm)
+    u8 unk_11[0x3];
     void* m_14;
     u32 m_18;
 
@@ -21,7 +23,10 @@ struct Unk_main_vtable_005DF66C {
         m_14 = 0;
         m_18 = 0;
     }
-    u8 unk_1C[0x14];  // typeinfer: highest offset the code touches
+    u8 unk_1C[0xc];
+    u8 m_28;  // fieldinfer: +0x28, 2 fn (asm)
+    u8 unk_29[0x3];
+    u32 m_2c;  // fieldinfer: +0x2c, 2 fn (asm)
 };
 
 #endif

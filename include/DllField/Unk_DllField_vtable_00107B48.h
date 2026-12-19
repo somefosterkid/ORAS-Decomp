@@ -20,8 +20,8 @@ public:
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, 2 fn
     u8 unk_C[0x4];
-    u32 m_10;  // +0x10, 2 fn
-    u32 m_14;  // +0x14, 2 fn
+    f32 m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_14;  // +0x14, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_18[0x10];
     u32 m_28;  // +0x28, 2 fn
     u8 unk_2C[0x8];

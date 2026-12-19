@@ -1,5 +1,6 @@
 #ifndef UNK_MAIN_VTABLE_005E1318_H
 #define UNK_MAIN_VTABLE_005E1318_H
+#include "MathTypes.h"
 
 #include "types.h"
 
@@ -109,7 +110,7 @@ public:
     void* m_70;  // +0x70
     u32 m_74;  // +0x74
     u32 m_78;  // +0x78
-    u32 m_7c;  // +0x7C
+    void *m_7c;  // +0x7C  // fieldinfer: was u32, 2 fn (asm)
     void* m_80;  // +0x80
     u32 m_84;  // +0x84
     u8 m_pad88[0x8];  // +0x88
@@ -145,8 +146,8 @@ public:
     u32 m_17c;  // +0x17C
     u8 m_pad180[0x8];
     u32 m_188;  // +0x188, classgrow: game access sites
-    u32 m_18c;  // +0x18C
-    u32 m_190;  // +0x190
+    void *m_18c;  // +0x18C  // fieldinfer: was u32, 2 fn (asm)
+    void *m_190;  // +0x190  // fieldinfer: was u32, 3 fn (asm)
     u8 m_pad194[0x4];  // +0x194
     u32 m_198;  // +0x198
     u8 m_pad19C[0xC];  // +0x19C
@@ -155,11 +156,14 @@ public:
     u32 m_1d4;  // +0x1D4
     u32 m_1d8;  // +0x1D8
     u8 m_pad1DC[0x18];  // +0x1DC
-    u32 m_1f4;  // +0x1F4
+    void *m_1f4;  // +0x1F4  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_1F8[0x3730];
     u32 m_3928;  // +0x3928, classgrow: game access sites
     u32 m_392c;  // +0x392c, classgrow: game access sites
-    u8 unk_3930[0x1a0];
+    Vec4 m_3930;  // fieldinfer: +0x3930, 1 fn (asm, moved as one)
+    u8 unk_3940[0x170];
+    void *m_3ab0;  // fieldinfer: +0x3ab0, 1 fn (asm)
+    u8 unk_3AB4[0x1c];
     u32 m_3ad0;  // +0x3ad0, classgrow: game access sites
     u32 m_3ad4;  // +0x3ad4, classgrow: game access sites
     u32 m_3ad8;  // +0x3ad8, classgrow: game access sites

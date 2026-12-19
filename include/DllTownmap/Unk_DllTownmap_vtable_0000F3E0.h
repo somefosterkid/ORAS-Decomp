@@ -16,6 +16,8 @@ struct Unk_DllTownmap_vtable_0000F3E0_Poly {
     virtual void vf7(u32 a1);
 };
 
+class Unk_DllField_vtable_00107604;
+
 // module DllTownmap; vtable of 20 slots
 // RTTI: ...::TrainerEyeView
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
@@ -46,7 +48,8 @@ public:
     virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
     virtual void vf18(u32 a1);  // slot 18 (parameters: lower bound from code)
     virtual void vf19();  // slot 19
-    u8 unk_4[0xc];
+    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u8 unk_8[0x8];
     u32 m_10;  // +0x10, 1 fn
     Unk_DllTownmap_vtable_0000F3E0_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
     u8 unk_18[0x14];
@@ -63,12 +66,12 @@ public:
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
-    u32 m_78;  // +0x78, 1 fn
+    Unk_DllTownmap_vtable_0000F3E0 *m_78;  // +0x78, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_7c;  // +0x7c, 1 fn
     void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F3E0_Poly *m_84;  // +0x84, 4 fn, slots called 0x1c
-    u8 unk_88[0x4];
-    u32 m_8c;  // +0x8c, 1 fn
+    void *m_88;  // fieldinfer: +0x88, 3 fn (asm)
+    Unk_DllField_vtable_00107604 *m_8c;  // +0x8c, 1 fn  // fieldinfer: was u32, 7 fn (asm)
     u32 m_90;  // +0x90, classgrow: game access sites
     Unk_DllTownmap_vtable_0000F3E0_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
     void * m_98;  // +0x98, 4 fn

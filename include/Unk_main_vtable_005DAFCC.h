@@ -24,7 +24,9 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
     u16 m_4;  // +0x4, 1 fn
-    u8 unk_6[0x12];
+    u8 unk_6[0x2];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_C[0xc];
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0x2];
     u8 m_1e;  // +0x1e, classgrow: game access sites
@@ -84,7 +86,7 @@ public:
     u8 m_2a6c;  // +0x2a6c, 2 fn
     u8 unk_2A6D[0x2];
     u8 m_2a6f;  // +0x2a6f, 2 fn
-    u32 m_2a70;  // +0x2a70, 1 fn
+    Unk_main_vtable_005DAFCC *m_2a70;  // +0x2a70, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_2a74;  // +0x2a74, 1 fn
     u32 m_2a78;  // +0x2a78, 1 fn
     u32 m_2a7c;  // +0x2a7c, 1 fn

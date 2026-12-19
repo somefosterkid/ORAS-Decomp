@@ -8,7 +8,7 @@
 struct Unk_DllField_flow_000688D4_A0 {
     u32 m_0;
     s32 m_4;
-    u32 m_8;
+    void *m_8;  // fieldinfer: was u32, 2 fn (asm)
     u8 m_pad0[0x4];
     u8 m_10;
     u8 m_11;
@@ -21,7 +21,7 @@ struct Unk_DllField_flow_000688D4_A0 {
     u8 m_pad2[0x6];
     u32 m_24;
     u32 m_28;
-    u32 m_2c;
+    void *m_2c;  // fieldinfer: was u32, 2 fn (asm)
     s32 m_30;
 };
 

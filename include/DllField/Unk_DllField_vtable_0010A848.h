@@ -84,15 +84,19 @@ public:
     u8 m_f4;  // fieldinfer: +0xf4, 1 fn (asm)
     u8 m_f5;  // fieldinfer: +0xf5, 1 fn (asm)
     u8 m_f6;  // fieldinfer: +0xf6, 1 fn (asm)
-    u8 unk_F7[0x38d];
+    u8 unk_F7[0x147];
+    u16 m_23e;  // fieldinfer: +0x23e, 1 fn (asm)
+    u8 unk_240[0x244];
     u16 m_484;  // fieldinfer: +0x484, 2 fn (asm)
     u16 m_486;  // fieldinfer: +0x486, 2 fn (asm)
     u32 m_488;  // fieldinfer: +0x488, 3 fn (asm)
     u16 m_48c;  // fieldinfer: +0x48c, 3 fn (asm)
     u8 unk_48E[0x2];
     u8 m_490;  // fieldinfer: +0x490, 2 fn (asm)
-    u8 unk_491[0xb];
-    u32 m_49c;  // fieldinfer: +0x49c, 1 fn (asm)
+    u8 unk_491[0x3];
+    f32 m_494;  // fieldinfer: +0x494, 1 fn (asm)
+    f32 m_498;  // fieldinfer: +0x498, 1 fn (asm)
+    f32 m_49c;  // fieldinfer: +0x49c, 1 fn (asm)  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_4A0[0x1c0];
     u32 m_660;  // fieldinfer: +0x660, 1 fn (asm)
     u8 unk_664[0x28];

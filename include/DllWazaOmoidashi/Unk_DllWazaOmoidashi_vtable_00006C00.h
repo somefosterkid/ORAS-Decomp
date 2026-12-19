@@ -56,7 +56,14 @@ public:
     u8 m_6b;  // +0x6b, 1 fn
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x20];
+    u8 unk_74[0x4];
+    void *m_78;  // fieldinfer: +0x78, 1 fn (asm)
+    void *m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
+    void *m_80;  // fieldinfer: +0x80, 1 fn (asm)
+    void *m_84;  // fieldinfer: +0x84, 1 fn (asm)
+    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    void *m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
+    u8 unk_90[0x4];
 };
 
 // allocated with size 0x94 at 1 constructor call site(s) (32-bit layout)

@@ -66,16 +66,16 @@ public:
     u32 m_7c;  // +0x7c, 1 fn
     void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F52C_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
-    u8 unk_88[0x4];
+    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
     u32 m_8c;  // +0x8c, 1 fn
-    u8 unk_90[0x4];
+    u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
     Unk_DllTownmap_vtable_0000F52C_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
     void * m_98;  // +0x98, 4 fn
     void * m_9c;  // +0x9c, 2 fn
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn
-    u8 unk_A8[0x4];
+    void *m_a8;  // fieldinfer: +0xa8, 2 fn (asm)
     u8 m_ac;
     u8 m_ad;
     u8 unk_AE[0x2];

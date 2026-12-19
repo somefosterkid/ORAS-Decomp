@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_DllBattleMatch_this_000024A4;
+
 // module DllBattleMatch; 23 functions pass this pointer to each other unchanged (22 unmatched), no vtable/ctor seed:
 //   00007130 00007750 000084BC 00009B68 00009F94 0000A660 0000C608 0000E738 0000EA60 0000EAF0 000101A8 0001053C ...
 class Unk_DllBattleMatch_this_00007130 {
@@ -30,7 +32,7 @@ public:
     u8 m_50;  // 4 fn
     u8 unk_51[0x3];
     u32 m_54;  // 2 fn
-    u32 m_58;  // 7 fn
+    Unk_DllBattleMatch_this_000024A4 *m_58;  // 7 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_5C;  // 8 fn
     void *m_60;  // 4 fn
     u32 m_64;  // 3 fn

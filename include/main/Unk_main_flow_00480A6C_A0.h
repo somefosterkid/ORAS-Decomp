@@ -7,9 +7,9 @@
 // offsets and widths their drafts read: 480A6C/0 481000/0 397C80/0 480BC4/0 481AF8/0 4812B0/0
 struct Unk_main_flow_00480A6C_A0 {
     u8 m_pad0[0x13C];
-    s32 m_13c;
+    void *m_13c;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad1[0x20];
-    s32 m_160;
+    void *m_160;  // fieldinfer: was s32, 3 fn (asm)
     u8 m_pad2[0x10];
     s32 m_174;
     u32 m_178;

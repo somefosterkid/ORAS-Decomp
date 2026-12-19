@@ -11,7 +11,7 @@ struct Unk_main_flow_003979D4_A0 {
     u8 m_pad1[0x28];
     s32 m_190;
     u8 m_pad2[0x40];
-    u32 m_1d4;
+    f32 m_1d4;  // fieldinfer: was u32, 1 fn (asm)
 };
 
 #endif

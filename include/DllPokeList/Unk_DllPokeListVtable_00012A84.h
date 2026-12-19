@@ -29,7 +29,7 @@ struct Unk_DllPokeListVtable_00012A84 {
     u8 unk_37[1];
     // a pointer to a member function of this class: the pending callback, null when idle
     bool (Unk_DllPokeListVtable_00012A84::*m_pending)();
-    u8 unk_40[0x4];  // typeinfer: highest offset the code touches
+    u32 m_40;  // fieldinfer: +0x40, 2 fn (asm)
 };
 
 #endif

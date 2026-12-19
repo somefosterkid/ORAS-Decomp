@@ -25,7 +25,7 @@ public:
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     void ReadColor(Unk_DllBattle_ArgReader* r);  // DllSequence:00011B18
     u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 3 fn
+    void *m_10;  // +0x10, 3 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_14[0x4];
     u32 m_18;  // +0x18, 3 fn
     u8 unk_1C[0x14];

@@ -57,7 +57,7 @@ public:
     u8 unk_88[0x40];
     Unk_Rec_main_vtable_005D9E10_C8 m_c8;  // fieldinfer: +0xc8, 2 fn (membertypes: game copies 3 words as one object)
     u8 unk_D4[0x34];
-    u32 m_108;  // +0x108, 1 fn
+    void *m_108;  // +0x108, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_10C[0x4];
     u32 m_110;  // +0x110, 1 fn
     u32 m_114;  // +0x114, 1 fn
@@ -72,7 +72,8 @@ public:
     u8 unk_154[0x4];
     u32 m_158;  // +0x158, 1 fn
     u8 m_15c;  // +0x15c, 1 fn
-    u8 unk_15D[0x7];
+    u8 unk_15D[0x3];
+    void *m_160;  // fieldinfer: +0x160, 1 fn (asm)
     u8 m_164;  // +0x164, 1 fn
 };
 

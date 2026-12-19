@@ -8,6 +8,8 @@
 
 void sub_004A55D4(void *obj);
 
+class Unk_main_vtable_005E0348;
+
 // Names are guesses: only the offsets are the game's.
 struct Unk_main_vtable_005E1C5C : Unk_main_vtable_005E1BF4 {
     virtual ~Unk_main_vtable_005E1C5C();
@@ -21,7 +23,9 @@ struct Unk_main_vtable_005E1C5C : Unk_main_vtable_005E1BF4 {
     s32 m_18;
     s32 m_1c;
     u8 m_20;  // set once the part table is fetched
-    u8 unk_21[0xb];
+    u8 unk_21[0x3];
+    Unk_main_vtable_005E0348 *m_24;  // fieldinfer: +0x24, 4 fn (asm)
+    void *m_28;  // fieldinfer: +0x28, 4 fn (asm)
     Unk_main_005E1C5C_Slot m_2C[14];   // torn down by code.bin 0x004A0BD8
     s32 m_1414;
     Unk_main_DressUpParam m_1418;  // +0x1418

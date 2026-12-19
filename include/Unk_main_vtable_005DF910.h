@@ -54,11 +54,17 @@ public:
     u8 m_109;  // +0x109, classgrow: game access sites
     u8 unk_10A[0x1];
     u8 m_10b;  // +0x10b, classgrow: game access sites
-    u8 unk_10C[0x14];
-    u32 m_120;  // +0x120, classgrow: game access sites
-    u8 unk_124[0xc];
+    u8 unk_10C[0xc];
+    f32 m_118;  // fieldinfer: +0x118, 1 fn (asm)
+    f32 m_11c;  // fieldinfer: +0x11c, 1 fn (asm)
+    f32 m_120;  // +0x120, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_124;  // fieldinfer: +0x124, 1 fn (asm)
+    f32 m_128;  // fieldinfer: +0x128, 1 fn (asm)
+    f32 m_12c;  // fieldinfer: +0x12c, 1 fn (asm)
     u8 m_130;  // +0x130, classgrow: game access sites
-    u8 unk_131[0x13];
+    u8 unk_131[0x3];
+    f32 m_134;  // fieldinfer: +0x134, 1 fn (asm)
+    u8 unk_138[0xc];
     u32 m_144;  // +0x144, classgrow: game access sites
 };
 

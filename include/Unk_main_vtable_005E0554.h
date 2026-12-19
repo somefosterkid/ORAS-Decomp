@@ -7,6 +7,8 @@
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
+class Unk_main_vtable_005D961C;
+
 struct Unk_main_vtable_005E0554 {
     virtual ~Unk_main_vtable_005E0554();   // slots 0 and 1
     virtual void vf2();
@@ -44,9 +46,9 @@ struct Unk_main_vtable_005E0554 {
     u32 m_34;   // +0x34 [str]
     void* m_38;   // +0x38 [ldr]
     void* m_3c;   // +0x3c [ldr]
-    u8 unk_40[0x4];
+    u32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
     void* m_44;   // +0x44 [ldr]
-    u8 unk_48[0x4];
+    Unk_main_vtable_005D961C *m_48;  // fieldinfer: +0x48, 2 fn (asm)
     u8 m_4c;   // +0x4c [strb]
     u8 unk_4d[0x16b];
     u32 m_1b8;   // +0x1b8 [str]

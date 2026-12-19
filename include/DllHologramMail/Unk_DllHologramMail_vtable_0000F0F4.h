@@ -18,6 +18,8 @@ struct Unk_DllHologramMail_vtable_0000F0F4_Poly {
     virtual void vf9(u32 a1);
 };
 
+class Unk_DllTownmap_flow_000044F8_A0;
+
 // module DllHologramMail; vtable of 25 slots
 // RTTI: ...::NetworkMailListView
 //   base ...::MailListView at +0x0 (Unk_DllHologramMail_vtable_0000EE4C)
@@ -55,7 +57,11 @@ public:
     u8 unk_1C[0x10];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x22];
+    u8 unk_2E[0x12];
+    u32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
+    u32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    void *m_48;  // fieldinfer: +0x48, 1 fn (asm)
+    u8 unk_4C[0x4];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 2 fn
@@ -65,11 +71,11 @@ public:
     u8 m_66;  // +0x66, 1 fn
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
+    void *m_74;  // +0x74, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_78;  // +0x78, 1 fn
     void * m_7c;  // +0x7c, 1 fn
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_80;  // +0x80, 4 fn, slots called 0x8,0x10,0x14,0x18
-    u8 unk_84[0x4];
+    u32 m_84;  // fieldinfer: +0x84, 2 fn (asm)
     void * m_88;  // +0x88, 5 fn
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_8c;  // +0x8c, 4 fn, slots called 0x18,0x1c,0x24
     u32 m_90;  // +0x90, 1 fn
@@ -78,13 +84,13 @@ public:
     u32 m_9c;  // +0x9c, 1 fn
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
-    u32 m_a4;  // +0xa4, 2 fn
+    Unk_DllTownmap_flow_000044F8_A0 *m_a4;  // +0xa4, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 m_a8;  // +0xa8, 2 fn
     u8 m_a9;  // +0xa9, 4 fn
     u8 unk_AA[0x2];
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_ac;  // +0xac, 5 fn, slots called 0x4
     u32 m_b0;  // +0xb0, 1 fn
-    u32 m_b4;  // +0xb4, 1 fn
+    void *m_b4;  // +0xb4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_b8;  // +0xb8, 3 fn, slots called 0x4
     void * m_bc;  // +0xbc, 4 fn
     void * m_c0;  // +0xc0, 4 fn

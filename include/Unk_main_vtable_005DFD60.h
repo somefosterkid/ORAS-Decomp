@@ -17,7 +17,8 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    u8 unk_4[0x24];
+    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u8 unk_8[0x20];
     u8 m_28;  // +0x28, 2 fn
     u8 unk_29[0x3];
     void * m_2c;  // +0x2c, 2 fn

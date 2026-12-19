@@ -59,7 +59,12 @@ public:
     virtual void vf29(u32 a1);  // slot 29 (typeinfer: vtable of 31 slots in the binary)
     virtual void vf30(u32 a1);  // slot 30 (typeinfer: vtable of 31 slots in the binary)
 
-    u8 unk_04[0x18];
+    u8 unk_4[0x4];
+    f32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_C[0x4];
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    void *m_14;  // fieldinfer: +0x14, 2 fn (asm)
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
     Unk_main_005DBE20_List m_list;
     f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
     f32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
@@ -69,7 +74,13 @@ public:
     f32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
     f32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
     f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
-    u8 unk_50[0x7d];
+    u8 unk_50[0x60];
+    void *m_b0;  // fieldinfer: +0xb0, 2 fn (asm)
+    u8 m_b4;  // fieldinfer: +0xb4, 1 fn (asm)
+    u8 m_b5;  // fieldinfer: +0xb5, 1 fn (asm)
+    u8 m_b6;  // fieldinfer: +0xb6, 1 fn (asm)
+    u8 m_b7;  // fieldinfer: +0xb7, 2 fn (asm)
+    u8 unk_B8[0x15];
 };
 
 void sub_00126174(Unk_main_005DBE20_List* list);   // code.bin:00126174, bx lr

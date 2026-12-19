@@ -24,7 +24,8 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     virtual int vf15();
     virtual int vf16();
     u8 m_index;  // +4: steps through twelve values
-    u8 unk_5[0x7];
+    u8 unk_5[0x3];
+    u32 m_8;  // fieldinfer: +0x8, 2 fn (asm)
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, classgrow: game access sites
@@ -33,12 +34,14 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     u32 m_20;  // +0x20, classgrow: game access sites
     u32 m_24;  // +0x24, classgrow: game access sites
     u8 unk_28[0x4];
-    u32 m_2c;  // +0x2c, classgrow: game access sites
+    void *m_2c;  // +0x2c, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     u32 m_30;  // +0x30, classgrow: game access sites
     u32 m_34;  // +0x34, classgrow: game access sites
     u32 m_38;  // +0x38, classgrow: game access sites
     u32 m_3c;  // +0x3c, classgrow: game access sites
-    u8 unk_40[0xc];
+    void *m_40;  // fieldinfer: +0x40, 3 fn (asm)
+    void *m_44;  // fieldinfer: +0x44, 2 fn (asm)
+    void *m_48;  // fieldinfer: +0x48, 7 fn (asm)
     Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_4c;  // fieldinfer: +0x4c, 2 fn (membertypes: game copies 3 words as one object)
     u8 unk_58[0x5bc];
     Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_614;  // fieldinfer: +0x614, 2 fn (membertypes: game copies 3 words as one object)

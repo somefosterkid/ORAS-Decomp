@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005DE48C.h"
 
 
+class Unk_main_vtable_005DEBD8;
+
 // module code.bin; vtable of 6 slots
 // RTTI: ...::Y2rThread
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
@@ -17,7 +19,7 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x24];
-    u32 m_28;  // +0x28, 2 fn
+    Unk_main_vtable_005DEBD8 *m_28;  // +0x28, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     void * m_2c;  // +0x2c, 3 fn
     void * m_30;  // +0x30, 2 fn
     u8 m_34;  // +0x34, 1 fn

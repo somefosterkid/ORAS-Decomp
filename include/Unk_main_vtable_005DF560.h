@@ -20,7 +20,8 @@ public:
     u16 m_10;  // +0x10 (g6t397: was u32; +0x12 is a u16 in every user)
     u16 m_12;  // +0x12 (g6t397: 16-bit load, the 0 test of the 0x1f/0xb slot loops)
     u16 m_14;  // +0x14 (g6t397: 16-bit load in the matched 004DC110, which switches on it)
-    u8 unk_16[0x3];
+    u16 m_16;  // fieldinfer: +0x16, 1 fn (asm)
+    u8 unk_18[0x1];
     u8 m_19;  // typeinfer: +0x19, 1 fn
     u8 unk_1A[0x2];
     u32 m_1c;  // +0x1c, 1 fn

@@ -12,7 +12,12 @@
 class Unk_main_vtable_005D6B0C : public Unk_main_RootObject {
 public:
     virtual ~Unk_main_vtable_005D6B0C();  // slots 0,1
-    u8 unk_4[0x18];
+    void *m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    void *m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
     void * m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn

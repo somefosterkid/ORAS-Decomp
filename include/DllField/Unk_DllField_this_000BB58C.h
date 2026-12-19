@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_DllField_flow_0006ECF8_A0;
+
 // module DllField; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   000BB58C 000BB86C
 class Unk_DllField_this_000BB58C {
@@ -22,7 +24,7 @@ public:
     u32 m_58;  // 2 fn
     u32 m_5C;  // 2 fn
     u32 m_60;  // 2 fn
-    u32 m_64;  // 2 fn
+    Unk_DllField_flow_0006ECF8_A0 *m_64;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x68 bytes (highest member seen); allocation size unknown

@@ -19,7 +19,7 @@ public:
     void *m_4;  // +0x4, 7 fn
     u32 m_8;  // +0x8, 5 fn
     u32 m_c;  // +0xc, 3 fn
-    u8 unk_10[0x4];
+    void *m_10;  // fieldinfer: +0x10, 1 fn (asm)
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // typeinfer: +0x18, 1 fn
     u32 m_1c;  // +0x1c, 2 fn

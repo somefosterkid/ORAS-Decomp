@@ -7,9 +7,9 @@
 // offsets and widths their drafts read: 240F0/0 247C8/0 24A58/0
 struct Unk_DllField_flow_000240F0_A0 {
     u8 m_pad0[0x4];
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 3 fn (asm)
     u8 m_pad1[0x8];
-    s32 m_10;
+    void *m_10;  // fieldinfer: was s32, 1 fn (asm)
     s32 m_14;
     u16 m_18;
     u8 m_pad2[0x2];

@@ -69,7 +69,7 @@ public:
     u8 unk_69[0x3];
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 3 fn
+    void *m_74;  // +0x74, 3 fn  // fieldinfer: was u32, 6 fn (asm)
     u32 m_78;  // +0x78, 1 fn
     u8 m_7c;  // +0x7c, 1 fn
     u8 m_7d;  // +0x7d, 1 fn
@@ -83,7 +83,7 @@ public:
     s16 m_88;  // +0x88, 1 fn
     s16 m_8a;  // +0x8a, 2 fn
     void * m_8c;  // +0x8c, 1 fn
-    u32 m_90;  // +0x90, classgrow: game access sites
+    void *m_90;  // +0x90, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
     u32 m_94;  // +0x94, 1 fn
     u8 unk_98[0x4];
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x4

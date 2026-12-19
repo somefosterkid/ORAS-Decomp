@@ -6,6 +6,8 @@
 #include "FsFileHandle.h"
 
 
+class Unk_main_vtable_005DADA0;
+
 // module code.bin; vtable of 22 slots
 // RTTI: ...::FsFileStream
 //   base nw::io::FileStream at +0x0
@@ -38,7 +40,7 @@ public:
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites
     void *m_14;  // +0x14, classgrow: game access sites
-    u32 m_18;  // +0x18, classgrow: game access sites
+    Unk_main_vtable_005DADA0 *m_18;  // +0x18, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
     u32 m_1c;  // +0x1c, classgrow: game access sites
     u32 m_20;  // +0x20, classgrow: game access sites
     u32 m_24;  // +0x24, classgrow: game access sites

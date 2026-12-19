@@ -16,7 +16,7 @@ struct Unk_DllPuzzle_flow_00003890_A0 {
     f32 m_20;
     f32 m_24;
     u8 m_pad2[0xC];
-    s32 m_34;
+    void *m_34;  // fieldinfer: was s32, 4 fn (asm)
     u8 m_pad3[0x1];
     s8 m_39;
     u8 m_pad4[0x2];

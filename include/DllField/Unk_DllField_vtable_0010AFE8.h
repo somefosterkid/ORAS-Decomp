@@ -26,14 +26,25 @@ public:
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0xb];
     u8 m_5c;  // +0x5c, 1 fn
-    u8 unk_5D[0x3];
+    u8 m_5d;  // fieldinfer: +0x5d, 1 fn (asm)
+    s8 m_5e;  // fieldinfer: +0x5e, 1 fn (asm)
+    u8 unk_5F[0x1];
     u16 m_60;  // +0x60, classgrow: game access sites
     u8 unk_62[0x2];
     void * m_64;  // +0x64, 1 fn
     u32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 1 fn
     void *m_70;  // +0x70, classgrow: game access sites
-    u8 unk_74[0x48];
+    u8 unk_74[0x14];
+    f32 m_88;  // fieldinfer: +0x88, 2 fn (asm)
+    f32 m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
+    f32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
+    f32 m_94;  // fieldinfer: +0x94, 1 fn (asm)
+    f32 m_98;  // fieldinfer: +0x98, 1 fn (asm)
+    f32 m_9c;  // fieldinfer: +0x9c, 1 fn (asm)
+    f32 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
+    f32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
+    u8 unk_A8[0x14];
     u32 m_bc;  // +0xbc, 1 fn
     u8 m_c0;  // +0xc0, 1 fn
     u8 unk_C1[0x7];
@@ -41,7 +52,7 @@ public:
     u32 m_cc;  // +0xcc, classgrow: game access sites
     u32 m_d0;  // +0xd0, classgrow: game access sites
     u32 m_d4;  // +0xd4, classgrow: game access sites
-    u8 unk_D8[0x4];
+    u32 m_d8;  // fieldinfer: +0xd8, 1 fn (asm)
     u32 m_dc;  // +0xdc, classgrow: game access sites
     u32 m_e0;  // +0xe0, classgrow: game access sites
     u32 m_e4;  // +0xe4, classgrow: game access sites

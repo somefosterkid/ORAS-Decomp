@@ -63,7 +63,8 @@ public:
     void *m_1c;  // +0x1c, classgrow: game access sites
     Unk_main_005E0374_Target *m_target;  // +0x20
     void *m_24;  // +0x24, classgrow: game access sites
-    u8 unk_28[0x8];
+    void *m_28;  // fieldinfer: +0x28, 6 fn (asm)
+    u8 unk_2C[0x4];
     u32 m_30;  // +0x30, classgrow: game access sites
     void *m_34;  // +0x34, classgrow: game access sites
     u32 m_38;  // +0x38, classgrow: game access sites

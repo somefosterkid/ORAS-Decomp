@@ -40,9 +40,16 @@ public:
     f32 m_28;  // fieldinfer: +0x28, 3 fn (asm)
     f32 m_2c;  // fieldinfer: +0x2c, 2 fn (asm)
     f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
-    u8 unk_34[0xb];
+    f32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    f32 m_38;  // fieldinfer: +0x38, 2 fn (asm)
+    u8 unk_3C[0x3];
     u8 m_3f;  // +0x3f, classgrow: game access sites
-    u8 unk_40[0x40];
+    u8 unk_40[0x8];
+    f32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
+    f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
+    f32 m_50;  // fieldinfer: +0x50, 1 fn (asm)
+    u32 m_54;  // fieldinfer: +0x54, 2 fn (draft)
+    u8 unk_58[0x28];
     u32 m_80;  // +0x80, classgrow: game access sites
     u8 unk_84[0x1c];
     u32 m_a0;  // +0xa0 (g6t397) slot word: low 4 bits = entry index, rest >> 4 = sub-index

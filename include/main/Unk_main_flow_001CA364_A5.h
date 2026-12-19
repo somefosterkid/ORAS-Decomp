@@ -13,7 +13,7 @@ struct Unk_main_flow_001CA364_A5 {
     u32 m_10;
     u8 m_pad1[0x130];
     u32 m_144;
-    s32 m_148;
+    void *m_148;  // fieldinfer: was s32, 14 fn (asm)
 };
 
 #endif

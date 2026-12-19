@@ -9,7 +9,7 @@ struct Unk_DllTitle_flow_0000E338_A0 {
     u8 m_pad0[0x8];
     u32 m_8;
     u8 m_pad1[0x8];
-    s32 m_14;
+    void *m_14;  // fieldinfer: was s32, 2 fn (asm)
     s32 m_18;
 };
 

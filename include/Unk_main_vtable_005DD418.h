@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005DD3F4.h"
 
 
+class Unk_main_flow_00111AFC_A0;
+
 // module code.bin; vtable of 3 slots
 // RTTI: app::tool::TimeIcon
 //   base app::tool::Cursor at +0x0 (Unk_main_vtable_005DD3F4)
@@ -13,7 +15,7 @@ class Unk_main_vtable_005DD418 : public Unk_main_vtable_005DD3F4 {
 public:
     virtual ~Unk_main_vtable_005DD418();  // slots 0,1
     virtual void vf2();  // slot 2
-    u32 m_4;  // +0x4, 1 fn
+    Unk_main_flow_00111AFC_A0 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_8[0x50];
     u8 m_58;  // +0x58, 1 fn
 };

@@ -18,11 +18,15 @@ public:
     virtual ~Unk_main_vtable_005E14A8();  // slots 0,1
     f32 m_4;  // +0x4, 1 fn
     f32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x4];
+    f32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
     u8 m_10;  // +0x10, 1 fn
-    u8 unk_11[0xb];
+    u8 unk_11[0x3];
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u8 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u8 unk_19[0x3];
     u8 m_1c;  // +0x1c, 1 fn
-    u8 unk_1D[0x7];
+    u8 unk_1D[0x3];
+    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
     u8 m_24;  // +0x24, 2 fn
     u8 unk_25[0x3];
     u32 m_28;  // +0x28, 1 fn

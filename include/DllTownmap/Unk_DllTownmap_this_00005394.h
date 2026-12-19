@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_DllTownmap_flow_000044F8_A0;
+
 // module DllTownmap; 3 functions pass this pointer to each other unchanged (3 unmatched), no vtable/ctor seed:
 //   00005394 00007E0C 00008044
 class Unk_DllTownmap_this_00005394 {
@@ -17,7 +19,7 @@ public:
     u8 unk_8C[0x4];
     u32 m_90;  // 1 fn
     u32 m_94;  // 1 fn
-    u32 m_98;  // 2 fn
+    Unk_DllTownmap_flow_000044F8_A0 *m_98;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_9C;  // 1 fn
     u8 m_A0;  // 1 fn
     u8 unk_A1[0x7];

@@ -26,7 +26,10 @@ public:
     u8 m_unk2c[4];
     Unk_DllField_Owned8 m_30;
     Unk_DllField_Owned8 m_38;
-    u8 unk_40[0xa];  // typeinfer: highest offset the code touches
+    u8 unk_40[0x4];
+    void *m_44;  // fieldinfer: +0x44, 3 fn (asm)
+    u8 unk_48[0x1];
+    u8 m_49;  // fieldinfer: +0x49, 3 fn (asm)
 };
 
 #endif

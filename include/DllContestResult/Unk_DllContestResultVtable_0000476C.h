@@ -50,7 +50,7 @@ public:
     u8 m_2d;  // +0x2d, 1 fn
     u8 unk_2E[0x6];
     u32 m_34;  // +0x34, classgrow: game access sites
-    u32 m_38;  // +0x38, classgrow: game access sites
+    void *m_38;  // +0x38, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_3C[0x90];
     Unk_DllContestResultVtable_0000476C_Holder *m_cc;  // +0xcc, 2 fn, slots called 0x4
     Unk_DllContestResultVtable_0000476C_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4

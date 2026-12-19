@@ -4,8 +4,12 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DE89C;
+
 struct Unk_DllBattle_struct_0001E45C_A1 {
-    u8 unk_0[0xc];
+    Unk_main_vtable_005DE89C *m_0;  // fieldinfer: +0x0, 1 fn (asm)
+    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u8 unk_8[0x4];
     u16 m_c;  // +0xc, classgrow: game access sites
     u8 unk_E[0x8];
     u16 m_16;  // +0x16, classgrow: game access sites
@@ -13,7 +17,11 @@ struct Unk_DllBattle_struct_0001E45C_A1 {
     u8 m_19;  // +0x19, classgrow: game access sites
     u8 unk_1A[0x1];
     u8 m_1b;  // +0x1b, classgrow: game access sites
-    u8 unk_1C[0xe8];
+    u8 unk_1C[0x8];
+    f32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
+    u8 unk_28[0x8e];
+    u8 m_b6;  // fieldinfer: +0xb6, 1 fn (asm)
+    u8 unk_B7[0x4d];
     u8 m_104;  // +0x104, classgrow: game access sites
     u8 m_105;  // +0x105, classgrow: game access sites
     u8 m_106;  // +0x106, classgrow: game access sites

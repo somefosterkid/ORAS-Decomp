@@ -28,7 +28,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     void * m_58;  // +0x58, 4 fn
-    u32 m_5c;  // +0x5c, 1 fn
+    void *m_5c;  // +0x5c, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_60;  // +0x60, 1 fn
     Unk_DllBattleMatch_vtable_0001F6E4_Poly *m_64;  // +0x64, 1 fn, slots called 0x4
     Unk_DllBattleMatch_vtable_0001F6E4_Poly *m_68;  // +0x68, 1 fn, slots called 0x4

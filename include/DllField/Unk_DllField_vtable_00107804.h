@@ -33,7 +33,7 @@ public:
     u32 m_38;  // +0x38, classgrow: game access sites
     u32 m_3c;  // +0x3c, classgrow: game access sites
     u32 m_40;  // +0x40, classgrow: game access sites
-    u32 m_44;  // +0x44, 1 fn
+    void *m_44;  // +0x44, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_48;  // +0x48, 1 fn
     u8 unk_4C[0x4];
     u8 m_50;  // +0x50, classgrow: game access sites
@@ -42,7 +42,7 @@ public:
     u32 m_58;  // +0x58, classgrow: game access sites
     void *m_5c;  // +0x5c, classgrow: game access sites
     u32 m_60;  // +0x60, classgrow: game access sites
-    u32 m_64;  // +0x64, classgrow: game access sites
+    void *m_64;  // +0x64, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
     u32 m_68;  // +0x68, classgrow: game access sites
     u32 m_6c;  // +0x6c, classgrow: game access sites
     f32 m_70;  // +0x70, classgrow: game access sites

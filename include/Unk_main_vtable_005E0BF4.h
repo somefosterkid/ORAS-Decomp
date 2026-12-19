@@ -30,7 +30,8 @@ public:
     u32 m_30;  // +0x30, 1 fn
     u8 unk_34[0x37e];
     u8 m_3b2;  // +0x3b2, 1 fn
-    u8 unk_3B3[0x6];
+    u8 unk_3B3[0x5];
+    u8 m_3b8;  // fieldinfer: +0x3b8, 1 fn (asm)
     u8 m_3b9;  // +0x3b9, 1 fn
 };
 

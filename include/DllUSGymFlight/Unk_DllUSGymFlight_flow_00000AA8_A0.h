@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: C5C/0 11E0/0 AA8/0
 struct Unk_DllUSGymFlight_flow_00000AA8_A0 {
     u8 m_pad0[0x8];
-    s32 m_8;
+    void *m_8;  // fieldinfer: was s32, 1 fn (asm)
     u32 m_c;
 };
 

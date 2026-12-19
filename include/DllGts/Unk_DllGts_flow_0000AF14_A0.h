@@ -7,11 +7,11 @@
 // offsets and widths their drafts read: AF14/0 E01C/0 DE84/0 B444/0 B6C8/0
 struct Unk_DllGts_flow_0000AF14_A0 {
     u8 m_pad0[0xC];
-    s32 m_c;
-    s32 m_10;
+    void *m_c;  // fieldinfer: was s32, 2 fn (asm)
+    void *m_10;  // fieldinfer: was s32, 5 fn (asm)
     u8 m_pad1[0xC];
     u32 m_20;
-    s32 m_24;
+    void *m_24;  // fieldinfer: was s32, 4 fn (asm)
     u8 m_pad2[0x4];
     u32 m_2c;
     u8 m_pad3[0x4];

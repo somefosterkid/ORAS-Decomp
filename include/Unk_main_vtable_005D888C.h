@@ -46,7 +46,10 @@ public:
     s8 m_58;  // typeinfer: +0x58, 1 fn
     s8 m_59;  // typeinfer: +0x59, 1 fn
     s8 m_5a;  // typeinfer: +0x5a, 1 fn
-    u8 unk_5B[0x1d];
+    u8 unk_5B[0xd];
+    u8 m_68;  // fieldinfer: +0x68, 1 fn (asm)
+    u8 m_69;  // fieldinfer: +0x69, 1 fn (asm)
+    u8 unk_6A[0xe];
     u16 m_78;  // fieldinfer: +0x78, 1 fn (asm)
     u8 unk_7A[0x17];
     u8 m_91;  // fieldinfer: +0x91, 1 fn (asm)

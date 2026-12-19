@@ -25,7 +25,7 @@ struct Unk_DllSparring_vtable_00019708 : Unk_DllSparring_vtable_000198A8 {
     u32 m_18;
     f32 m_1c;
     f32 m_20;
-    u32 m_24;
+    f32 m_24;  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_28[0x8];
     u32 m_30;
     f32 m_34;  // +0x34, classgrow: game access sites
@@ -51,7 +51,7 @@ struct Unk_DllSparring_vtable_00019708 : Unk_DllSparring_vtable_000198A8 {
     u32 m_a8;
     u8 unk_AC[0x4];
     f32 m_b0;  // +0xb0, classgrow: game access sites
-    u8 unk_B4[0x4];
+    u32 m_b4;  // fieldinfer: +0xb4, 1 fn (asm)
     f32 m_b8;  // +0xb8, classgrow: game access sites
     f32 m_bc;  // +0xbc, classgrow: game access sites
     u8 unk_C0[0x4];

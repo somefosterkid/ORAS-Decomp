@@ -49,7 +49,8 @@ public:
     Unk_main_vtable_005DCDF8_Poly *m_7c;  // +0x7c, 5 fn, slots called 0x4
     Unk_main_vtable_005DCF84 *m_80;  // +0x80, 6 fn, slots called 0x4
     Unk_main_vtable_005DCDF8_Poly *m_84;  // +0x84, 2 fn, slots called 0x4
-    u8 unk_88[0x2d];
+    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    u8 unk_8C[0x29];
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0xfde];
     Unk_main_vtable_005DCDF8_Poly *m_1094;  // +0x1094, 3 fn, slots called 0x18

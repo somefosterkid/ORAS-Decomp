@@ -6,6 +6,8 @@
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
 
 
+class Unk_DllField_flow_0006ECF8_A0;
+
 // module DllField; vtable of 5 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
@@ -15,7 +17,7 @@ public:
     virtual void vf3();  // slot 3 (overrides the base)
     u8 m_38;  // +0x38, 1 fn
     u8 unk_39[0x17];
-    u32 m_50;  // +0x50, 1 fn
+    Unk_DllField_flow_0006ECF8_A0 *m_50;  // +0x50, 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent

@@ -59,9 +59,13 @@ public:
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
     void * m_74;  // +0x74, 1 fn
-    u8 unk_78[0xc];
+    u8 unk_78[0x4];
+    s8 m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
+    u8 unk_7D[0x3];
+    u32 m_80;  // fieldinfer: +0x80, 6 fn (asm)
     s32 m_84;  // +0x84, landlint_m2c owner fold
-    u8 unk_88[0x2d];
+    u8 m_88;  // fieldinfer: +0x88, 2 fn (asm)
+    u8 unk_89[0x2c];
     u8 m_b5;  // +0xb5, 1 fn
 };
 

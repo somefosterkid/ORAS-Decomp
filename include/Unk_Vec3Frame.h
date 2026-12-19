@@ -1,5 +1,6 @@
 #ifndef UNK_VEC3FRAME_H
 #define UNK_VEC3FRAME_H
+#include "types.h"
 
 #include "Vec3.h"
 
@@ -15,7 +16,7 @@ struct Unk_Vec3Frame {
     u16 m_0;
     u16 m_2;
     Unk_Vec3FrameKey m_key;  // 0x04
-    u32 m_10;
+    f32 m_10;  // fieldinfer: was u32, 1 fn (asm)
     Vec3 m_front;           // 0x14
     Vec3 m_up;              // 0x20
 };

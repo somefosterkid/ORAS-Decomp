@@ -11,7 +11,7 @@ struct Unk_main_vtable_005DFBE4 {
     virtual ~Unk_main_vtable_005DFBE4();   // slots 0 and 1
 
     u8 unk_4[0x4];
-    u32 m_8;   // +0x8 [str]
+    void *m_8;   // +0x8 [str]  // fieldinfer: was u32, 2 fn (asm)
     u8 m_c;   // +0xc [ldrb,strb,strbge]
 };
 

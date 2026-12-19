@@ -6,6 +6,8 @@
 #include "iface/Unk_iface_actor_ActorModelBase.h"
 
 
+class Unk_DllSparring_this_0000A460;
+
 // module DllSparring; vtable of 18 slots
 // RTTI: ...::ActorParticleModel
 //   base actor::ActorModelBase at +0x0
@@ -33,7 +35,7 @@ public:
     void * m_8;  // +0x8, 2 fn
     void * m_c;  // +0xc, 1 fn
     void * m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
+    Unk_DllSparring_this_0000A460 *m_14;  // +0x14, 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent

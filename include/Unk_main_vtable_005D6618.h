@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 7 slots
 // RTTI: ...::SelectionMaster
 //   base nn::nex::SelectionCache at +0x0 (Unk_main_vtable_005D629C)
@@ -16,7 +18,7 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    u32 m_4;  // +0x4, 1 fn
+    Unk_main_vtable_005DDC08 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 unk_8[0x8];
     void * m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, classgrow: game access sites

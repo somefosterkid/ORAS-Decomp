@@ -205,7 +205,9 @@ struct Unk_DllContestResultVtable_0000455C {
     u8 m_cd8;  // +0xcd8, classgrow: game access sites
     u8 unk_CD9[0x3];
     u32 m_cdc;  // +0xcdc, classgrow: game access sites
-    u8 unk_CE0[0xc];
+    u32 m_ce0;  // fieldinfer: +0xce0, 2 fn (asm)
+    void *m_ce4;  // fieldinfer: +0xce4, 3 fn (asm)
+    void *m_ce8;  // fieldinfer: +0xce8, 3 fn (asm)
     u32 m_cec;  // +0xcec, classgrow: game access sites
     u8 m_cf0;  // +0xcf0, classgrow: game access sites
     u8 m_cf1;  // +0xcf1, classgrow: game access sites
@@ -215,6 +217,9 @@ struct Unk_DllContestResultVtable_0000455C {
     u8 m_cf5;  // +0xcf5, classgrow: game access sites
     u8 m_cf6;  // +0xcf6, classgrow: game access sites
     u8 m_cf7;  // +0xcf7, classgrow: game access sites
-    u8 unk_CF8[0x4];
-    u8 unk_CFC[0x38];  // typeinfer: highest offset the code touches
+    void *m_cf8;  // fieldinfer: +0xcf8, 4 fn (asm)
+    u8 unk_CFC[0x30];
+    u8 m_d2c;  // fieldinfer: +0xd2c, 1 fn (asm)
+    u8 unk_D2D[0x3];
+    f32 m_d30;  // fieldinfer: +0xd30, 1 fn (asm)
 };

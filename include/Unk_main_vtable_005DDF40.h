@@ -39,12 +39,12 @@ struct Unk_main_vtable_005DDF40 {
 
     void sub_003922EC();
     u8 unk_28[0x8];
-    u32 m_30;  // +0x30, classgrow: game access sites
+    void *m_30;  // +0x30, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
     u32 m_34;  // +0x34, classgrow: game access sites
-    u8 unk_38[0x4];
+    void *m_38;  // fieldinfer: +0x38, 5 fn (asm)
     u32 m_3c;  // +0x3c, classgrow: game access sites
-    u8 unk_40[0x4];
-    u32 m_44;  // +0x44, classgrow: game access sites
+    void *m_40;  // fieldinfer: +0x40, 5 fn (asm)
+    void *m_44;  // +0x44, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
     u32 m_48;  // +0x48, classgrow: game access sites
     u32 m_4c;  // +0x4c, classgrow: game access sites
     u32 m_50;  // +0x50, classgrow: game access sites

@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: 2C18/0 27E0/0 1924/0 2E34/0
 struct Unk_DllSangoIntro_flow_00001924_A0 {
     u8 m_pad0[0x18];
-    s32 m_18;
+    void *m_18;  // fieldinfer: was s32, 3 fn (asm)
     s32 m_1c;
     s32 m_20;
     u8 m_24;

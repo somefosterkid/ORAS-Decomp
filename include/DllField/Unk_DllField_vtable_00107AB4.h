@@ -20,7 +20,8 @@ public:
     u16 m_54;  // +0x54, classgrow: game access sites
     u8 m_56;  // +0x56, classgrow: game access sites
     u8 m_57;  // +0x57, classgrow: game access sites
-    u8 unk_58[0x6];
+    u8 unk_58[0x5];
+    u8 m_5d;  // fieldinfer: +0x5d, 1 fn (asm)
 };
 
 Unk_FSPart* f_DllField_0008C078(Unk_FSDev* d);

@@ -23,7 +23,9 @@ public:
     u8 m_80;  // +0x80, the window mode Poll/Command switch on
     u8 unk_81[7];
     Unk_DllField_Releasable* m_owned;
-    u8 unk_8C[0x7];
+    u8 unk_8C[0x4];
+    u8 m_90;  // fieldinfer: +0x90, 1 fn (asm)
+    u8 unk_91[0x2];
     u8 m_93;  // +0x93 (g6t204: from the per-function layouts)
     u8 unk_94[0x22];
 };

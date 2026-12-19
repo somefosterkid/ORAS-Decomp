@@ -62,7 +62,9 @@ public:
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_80;  // +0x80, 4 fn, slots called: 0x4
     u8 unk_84[0x31];
     u8 m_b5;  // typeinfer: +0xb5, 1 fn
-    u8 unk_B6[0x1c6];
+    u8 unk_B6[0x32];
+    void *m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
+    u8 unk_EC[0x190];
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_27c;  // +0x27c, 3 fn, slots called: 0x4,0x10
     u8 m_280;  // +0x280, 2 fn
     u8 unk_281[0x3];

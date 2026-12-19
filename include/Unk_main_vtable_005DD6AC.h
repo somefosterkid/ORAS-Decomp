@@ -33,7 +33,10 @@ public:
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x8];
     void *m_1c;  // +0x1c, classgrow: game access sites
-    u8 unk_20[0x18];
+    u8 unk_20[0x10];
+    u32 m_30;  // fieldinfer: +0x30, 2 fn (asm)
+    u16 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    u8 unk_36[0x2];
     u16 m_38;  // +0x38, classgrow: game access sites
     u8 unk_3A[0x2];
 };

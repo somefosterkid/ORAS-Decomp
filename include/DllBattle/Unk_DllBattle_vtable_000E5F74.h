@@ -43,7 +43,9 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1, u32 a2, u32 a3, s32 a4, s32 a5, s32 a6);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u8 unk_4[0x18];
+    u8 unk_4[0x8];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 unk_10[0xc];
     u32 m_1c;  // +0x1c, 2 fn
     Unk_DllBattle_vtable_000E5F74_Poly *m_20;  // +0x20, 1 fn, slots called 0x34
     u8 m_24;  // +0x24, 2 fn
@@ -51,7 +53,9 @@ public:
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn
     u32 m_30;  // +0x30, 2 fn
-    u8 unk_34[0x9c];
+    u8 unk_34[0x4];
+    void *m_38;  // fieldinfer: +0x38, 1 fn (asm)
+    u8 unk_3C[0x94];
     Unk_DllBattle_vtable_000E5F74_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
     void * m_d4;  // +0xd4, 1 fn
     u32 m_d8;  // +0xd8, 1 fn

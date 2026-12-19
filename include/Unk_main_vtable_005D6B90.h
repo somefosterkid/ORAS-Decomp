@@ -27,7 +27,23 @@ public:
     void *m_14;  // +0x14, classgrow: game access sites
     void *m_18;  // +0x18, classgrow: game access sites
     u32 m_1c;  // +0x1c, classgrow: game access sites
-    u8 unk_20[0x37c];  // typeinfer: highest offset the code touches
+    void *m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
+    u32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
+    u32 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
+    void *m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    u32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    u8 unk_38[0x4];
+    u32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
+    u8 unk_40[0x50];
+    u32 m_90;  // fieldinfer: +0x90, 7 fn (asm)
+    u8 unk_94[0x44];
+    void *m_d8;  // fieldinfer: +0xd8, 7 fn (asm)
+    u8 unk_DC[0x40];
+    void *m_11c;  // fieldinfer: +0x11c, 1 fn (asm)
+    u8 unk_120[0x18];
+    void *m_138;  // fieldinfer: +0x138, 2 fn (asm)
+    u8 unk_13C[0x260];
 };
 
 #endif

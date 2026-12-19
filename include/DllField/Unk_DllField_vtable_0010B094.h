@@ -4,6 +4,8 @@
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_00107190.h"
 
+class Unk_DllField_vtable_0010A998;
+
 // The same layout as Unk_DllField_vtable_0010B040 (written by tools/g6/genfamily.py --classes:
 // a family sibling's class, its functions matched with this class's values).
 struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
@@ -23,7 +25,8 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     virtual void vf15();  // slot 15 (typeinfer: vtable of 16 slots in the binary)
     u8 unk_20[0x28];
     u32 m_48;  // +0x48, landlint_m2c owner fold
-    u8 unk_4C[0x8];
+    Unk_DllField_vtable_0010A998 *m_4c;  // fieldinfer: +0x4c, 10 fn (asm)
+    Unk_DllField_vtable_0010A998 *m_50;  // fieldinfer: +0x50, 9 fn (asm)
     s32 m_54;  // +0x54, landlint_m2c owner fold
     u8 unk_58[0x18];
     s32 m_70;  // +0x70, landlint_m2c owner fold
@@ -36,11 +39,16 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     char m_9d;  // +0x9d, landlint_m2c owner fold
     u8 unk_9E[0x2];
     u32 m_a0;  // +0xa0, landlint_m2c owner fold
-    u8 unk_A4[0xc];
+    u8 unk_A4[0x1];
+    u8 m_a5;  // fieldinfer: +0xa5, 3 fn (asm)
+    u8 m_a6;  // fieldinfer: +0xa6, 2 fn (asm)
+    u8 unk_A7[0x9];
     u32 m_b0;  // +0xb0, landlint_m2c owner fold
     u32 m_b4;  // +0xb4, landlint_m2c owner fold
     u8 unk_B8[0x66];
-    u8 unk_120[0x20];  // typeinfer: highest offset the code touches
+    u8 unk_120[0x4];
+    u32 m_124;  // fieldinfer: +0x124, 2 fn (asm)
+    u8 unk_128[0x18];
 };
 
 #endif

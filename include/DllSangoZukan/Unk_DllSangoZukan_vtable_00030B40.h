@@ -142,7 +142,12 @@ public:
     f32 m_22c;  // +0x22c: width from 1 function(s)
     u32 m_230;  // +0x230: width from 1 function(s)
     f32 m_234;  // +0x234: width from 1 function(s)
-    u8 unk_238[0xc];
+    u16 m_238;  // fieldinfer: +0x238, 1 fn (asm)
+    u16 m_23a;  // fieldinfer: +0x23a, 1 fn (asm)
+    u16 m_23c;  // fieldinfer: +0x23c, 1 fn (asm)
+    u16 m_23e;  // fieldinfer: +0x23e, 1 fn (asm)
+    u16 m_240;  // fieldinfer: +0x240, 1 fn (asm)
+    u16 m_242;  // fieldinfer: +0x242, 1 fn (asm)
     u32 m_244;  // +0x244: width from 1 function(s)
     u32 m_248;  // +0x248: width from 1 function(s)
     u32 m_24c;  // +0x24c: width from 1 function(s)

@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005DF910;
+
 // g6t272 typeclus.py: the argument class of 3 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 43936C/0 438EB4/0 439020/0
 struct Unk_main_flow_00438EB4_A0 {
@@ -10,7 +12,7 @@ struct Unk_main_flow_00438EB4_A0 {
     u32 m_4;
     u32 m_8;
     u32 m_c;
-    s32 m_10;
+    Unk_main_vtable_005DF910 *m_10;  // fieldinfer: was s32, 1 fn (asm)
     u32 m_14;
     u8 m_pad1[0xC];
     s32 m_24;

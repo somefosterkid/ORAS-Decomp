@@ -9,9 +9,9 @@ struct Unk_DllSangoIntro_flow_00000B24_A0 {
     u8 m_pad0[0x4];
     s32 m_4;
     s32 m_8;
-    s32 m_c;
+    void *m_c;  // fieldinfer: was s32, 1 fn (asm)
     s32 m_10;
-    s32 m_14;
+    void *m_14;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad1[0x10];
     s8 m_28;
     u8 m_pad2[0x7];

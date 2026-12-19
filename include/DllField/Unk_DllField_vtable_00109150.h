@@ -20,7 +20,7 @@ struct Unk_DllField_vtable_00109150 {
     u8 unk_8[0x1];
     u8 m_9;  // +0x9, classgrow: game access sites
     u16 m_a;  // +0xa, classgrow: game access sites
-    u8 unk_C[0x4];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, classgrow: game access sites
     u32 m_18;  // +0x18, classgrow: game access sites

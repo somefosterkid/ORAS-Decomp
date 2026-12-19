@@ -50,11 +50,11 @@ struct Unk_DllFieldEventFishing_vtable_00002198 : Unk_main_vtable_005D47C0 {
     Unk_Fishing_Event* m_20;
     Unk_Fishing_Owner* m_24;
     u32 m_28;
-    u32 m_2c;
+    void *m_2c;  // fieldinfer: was u32, 4 fn (asm)
     u32 m_30;
     u32 m_34;
     Unk_Fishing_Cursor* m_38;
-    u32 m_3c;
+    void *m_3c;  // fieldinfer: was u32, 5 fn (asm)
     u8 m_40;
     u32 m_44;
     u8 m_48[0x50 - 0x48];

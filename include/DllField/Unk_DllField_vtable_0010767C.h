@@ -20,7 +20,7 @@ public:
     u8 m_38;
     u8 m_unk39[7];
     s32 m_40;
-    u8 unk_44[0x4];  // typeinfer: highest offset the code touches
+    u32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
 };
 
 #endif

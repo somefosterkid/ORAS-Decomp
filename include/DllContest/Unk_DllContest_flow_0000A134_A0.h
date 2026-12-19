@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: C3FC/0 A244/0 A134/0 C8C0/0 CFD8/0
 struct Unk_DllContest_flow_0000A134_A0 {
     u8 m_pad0[0x4];
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad1[0x14];
     s32 m_1c;
     s32 m_20;
@@ -24,13 +24,13 @@ struct Unk_DllContest_flow_0000A134_A0 {
     s32 m_60;
     u8 m_pad5[0x4];
     s32 m_68;
-    s32 m_6c;
+    void *m_6c;  // fieldinfer: was s32, 5 fn (asm)
     u8 m_pad6[0x4];
-    s32 m_74;
+    void *m_74;  // fieldinfer: was s32, 5 fn (asm)
     s32 m_78;
     u32 m_7c;
-    s32 m_80;
-    s32 m_84;
+    void *m_80;  // fieldinfer: was s32, 3 fn (asm)
+    void *m_84;  // fieldinfer: was s32, 4 fn (asm)
 };
 
 #endif

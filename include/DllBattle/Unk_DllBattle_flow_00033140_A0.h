@@ -3,10 +3,12 @@
 
 #include "types.h"
 
+class Unk_DllBattle_vtable_000E57E0;
+
 // g6t272 typeclus.py: the argument class of 4 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 33140/0 3366C/0 625AC/0 333F8/0
 struct Unk_DllBattle_flow_00033140_A0 {
-    s32 m_0;
+    Unk_DllBattle_vtable_000E57E0 *m_0;  // fieldinfer: was s32, 4 fn (asm)
     s32 m_4;
     s32 m_8;
     u8 m_pad0[0x4];
@@ -15,19 +17,19 @@ struct Unk_DllBattle_flow_00033140_A0 {
     s32 m_14;
     u8 m_pad2[0x4];
     s32 m_1c;
-    s32 m_20;
+    f32 m_20;  // fieldinfer: was s32, 2 fn (asm)
     s32 m_24;
     s32 m_28;
     s32 m_2c;
-    s32 m_30;
-    s32 m_34;
+    f32 m_30;  // fieldinfer: was s32, 2 fn (asm)
+    f32 m_34;  // fieldinfer: was s32, 2 fn (asm)
     s32 m_38;
     s32 m_3c;
     s32 m_40;
-    s32 m_44;
-    s32 m_48;
-    s32 m_4c;
-    s32 m_50;
+    void *m_44;  // fieldinfer: was s32, 3 fn (asm)
+    void *m_48;  // fieldinfer: was s32, 2 fn (asm)
+    void *m_4c;  // fieldinfer: was s32, 1 fn (asm)
+    f32 m_50;  // fieldinfer: was s32, 2 fn (asm)
     s32 m_54;
     u8 m_pad3[0xA];
     u8 m_62;

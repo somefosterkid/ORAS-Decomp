@@ -24,7 +24,7 @@ public:
     virtual void vf6(u32 a1, u32 a2, u32 a3);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2, u32 a3);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, 5 fn
+    void *m_4;  // +0x4, 5 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_8;  // +0x8, 1 fn
     u8 unk_C[0x4];
     Unk_main_vtable_005D7ACC_Poly *m_10;  // +0x10, 4 fn, slots called 0x4

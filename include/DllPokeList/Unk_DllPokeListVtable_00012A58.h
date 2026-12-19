@@ -24,7 +24,9 @@ public:
     void *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_c;  // +0xc, 4 fn
     u32 m_10;  // +0x10: the key/input handle the steps poll (0x47BC, 0x5014, 0x5194)
-    u8 unk_14[0x8];
+    void *m_14;  // fieldinfer: +0x14, 2 fn (asm)
+    u8 m_18;  // fieldinfer: +0x18, 2 fn (asm)
+    u8 unk_19[0x3];
     PokeListPageState* m_1c;  // +0x1c: the page list state (DllPokeList/PokeListCursor.h)
     u8 unk_20[0x4];
     PokeListWork* m_24;  // +0x24, 2 fn

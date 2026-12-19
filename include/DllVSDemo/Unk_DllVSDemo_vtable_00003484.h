@@ -29,7 +29,10 @@ public:
     };
 
     struct Source {
-        u8 unk_00[0x10];
+        u32 m_0;  // fieldinfer: +0x0, 2 fn (asm)
+        u8 unk_4[0x8];
+        u8 m_c;  // fieldinfer: +0xc, 2 fn (asm)
+        u8 unk_D[0x3];
         u32 m_10;
     };
     struct Config {
@@ -37,7 +40,9 @@ public:
         u8 m_01;
         u8 unk_02[2];
         u32 m_04;
-        u8 unk_08[0x10];
+        u8 unk_8[0x4];
+        u8 m_c;  // fieldinfer: +0xc, 2 fn (asm)
+        u8 unk_D[0xb];
         u32 m_18[4];
     };
     struct Row {

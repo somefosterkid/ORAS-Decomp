@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005DFA70.h"
 
 
+class Unk_main_vtable_005DEBD8;
+
 // module code.bin; vtable of 17 slots
 // RTTI: gflnet::dev::IrAdapter
 //   base gflnet::NetAdapter at +0x0 (Unk_main_vtable_005DFA70)
@@ -27,14 +29,16 @@ public:
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
-    u8 unk_4[0x44];
+    u8 unk_4[0x3c];
+    Unk_main_vtable_005DEBD8 *m_40;  // fieldinfer: +0x40, 1 fn (asm)
+    u8 unk_44[0x4];
     u32 m_48;  // +0x48, 2 fn
     u32 m_4c;  // +0x4c, 1 fn
     u8 unk_50[0x4];
     void * m_54;  // +0x54, 4 fn
     void * m_58;  // +0x58, 2 fn
     void * m_5c;  // +0x5c, 2 fn
-    u8 unk_60[0x4];
+    void *m_60;  // fieldinfer: +0x60, 1 fn (asm)
     u32 m_64;  // +0x64, 1 fn
     u32 m_68;  // +0x68, classgrow: game access sites
     s8 m_6c;  // +0x6c, 4 fn

@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 
+class Unk_main_vtable_005DE89C;
+
 // module code.bin; vtable of 6 slots
 // RTTI: field::EventSorawotobu
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
@@ -20,7 +22,7 @@ public:
     u8 unk_1C[0x24];
     u16 m_40;  // +0x40, 1 fn
     u8 unk_42[0x6e];
-    u32 m_b0;  // +0xb0, 1 fn
+    Unk_main_vtable_005DE89C *m_b0;  // +0xb0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0xb4 bytes (highest member seen); allocation sites disagree or are absent

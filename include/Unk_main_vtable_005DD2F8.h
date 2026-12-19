@@ -17,6 +17,9 @@ struct Unk_main_vtable_005DD2F8_Poly {
     virtual s32 vf8(u16 a1, s32 a2);  // slot 8 (slotsig g6t956: game call sites)
 };
 
+class Unk_main_vtable_005D66D0;
+class Unk_main_vtable_005E0348;
+
 // module code.bin; vtable of 16 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 class Unk_main_vtable_005DD2F8 {
@@ -44,7 +47,7 @@ public:
     void sub_003535D8();
     s32 sub_004C5F58();
     u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
+    void *m_10;  // +0x10, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     Unk_main_vtable_005DD2F8_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
@@ -57,42 +60,65 @@ public:
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
+    u8 unk_67[0x3];
+    u8 m_6a;  // fieldinfer: +0x6a, 1 fn (asm)
+    u8 unk_6B[0x5];
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 2 fn
-    u8 unk_78[0x4];
-    u32 m_7c;  // +0x7c, 1 fn
+    void *m_78;  // fieldinfer: +0x78, 2 fn (asm)
+    void *m_7c;  // +0x7c, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u8 unk_80[0x4];
-    u32 m_84;  // +0x84, 1 fn
-    u32 m_88;  // +0x88, 1 fn
-    u32 m_8c;  // +0x8c, 1 fn
-    u8 unk_90[0x4];
+    void *m_84;  // +0x84, 1 fn  // fieldinfer: was u32, 4 fn (asm)
+    Unk_main_vtable_005D66D0 *m_88;  // +0x88, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    void *m_8c;  // +0x8c, 1 fn  // fieldinfer: was u32, 5 fn (asm)
+    u32 m_90;  // fieldinfer: +0x90, 7 fn (asm)
     u32 m_94;  // +0x94, 1 fn
     u32 m_98;  // +0x98, 1 fn
     s16 m_9c;  // +0x9c, 1 fn
     s16 m_9e;  // +0x9e, 1 fn
-    u8 unk_A0[0x8];
+    u8 unk_A0[0x2];
+    s16 m_a2;  // fieldinfer: +0xa2, 1 fn (asm)
+    s16 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
+    u8 unk_A6[0x2];
     s16 m_a8;  // +0xa8, 1 fn
     s16 m_aa;  // +0xaa, 1 fn
     u8 unk_AC[0x8];
     Unk_main_vtable_005DD2F8_Poly *m_b4;  // +0xb4, 2 fn, slots called 0x4,0x8
-    u8 unk_B8[0x4];
+    u8 unk_B8[0x2];
+    u8 m_ba;  // fieldinfer: +0xba, 1 fn (asm)
+    u8 unk_BB[0x1];
     State m_state;  // +0xbc/+0xc0, pointer to member (ptr, adj)
     u32 m_c4;  // +0xc4, 3 fn
     s16 m_c8;  // +0xc8, 1 fn
     u8 unk_CA[0xa];
     f32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
-    u8 unk_D8[0x30];
+    u8 unk_D8[0x8];
+    u32 m_e0;  // fieldinfer: +0xe0, 2 fn (asm)
+    u32 m_e4;  // fieldinfer: +0xe4, 1 fn (asm)
+    u8 m_e8;  // fieldinfer: +0xe8, 2 fn (asm)
+    u8 unk_E9[0x3];
+    s16 m_ec;  // fieldinfer: +0xec, 2 fn (asm)
+    u16 m_ee;  // fieldinfer: +0xee, 6 fn (asm)
+    s16 m_f0;  // fieldinfer: +0xf0, 1 fn (asm)
+    s16 m_f2;  // fieldinfer: +0xf2, 1 fn (asm)
+    u16 m_f4;  // fieldinfer: +0xf4, 1 fn (asm)
+    u16 m_f6;  // fieldinfer: +0xf6, 1 fn (asm)
+    s16 m_f8;  // fieldinfer: +0xf8, 1 fn (asm)
+    s16 m_fa;  // fieldinfer: +0xfa, 1 fn (asm)
+    u16 m_fc;  // fieldinfer: +0xfc, 1 fn (asm)
+    u16 m_fe;  // fieldinfer: +0xfe, 1 fn (asm)
+    u32 m_100;  // fieldinfer: +0x100, 1 fn (asm)
+    u32 m_104;  // fieldinfer: +0x104, 2 fn (asm)
     u8 m_108;  // +0x108, 2 fn
     u8 unk_109[0x2];
     u8 m_10b;  // +0x10b, 1 fn
-    u8 unk_10C[0x4];
-    u32 m_110;  // +0x110, 2 fn
+    u32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
+    void *m_110;  // +0x110, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     u8 unk_114[0x4];
-    u32 m_118;  // +0x118, 2 fn
+    Unk_main_vtable_005E0348 *m_118;  // +0x118, 2 fn  // fieldinfer: was u32, 5 fn (asm)
     u32 m_11c;  // +0x11c, 2 fn
     u32 m_120;  // +0x120, 2 fn
-    u8 unk_124[0x2];  // typeinfer: highest offset the code touches
+    s16 m_124;  // fieldinfer: +0x124, 2 fn (asm)
 };
 
 // 32-bit layout: at least 0x124 bytes (highest member seen); allocation sites disagree or are absent
