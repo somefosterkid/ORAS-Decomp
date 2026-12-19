@@ -8,7 +8,8 @@
 
 
 #include "DllBattle/Unk_DllBattle_0000C088.h"
-#include "gdata/DllBattle.h"
+#include "gdata/DllBattle/DllBattle_Unk_DllBattle_0000C088_Entry.h"
+#include "gdata/DllBattle/DllBattle_Unk_DllBattle_0000C088_Pair.h"
 
 // searches a 109-entry table for key, returning its pair or a default pair
 //! DllBattle:0x0000C088 f_DllBattle_0000C088

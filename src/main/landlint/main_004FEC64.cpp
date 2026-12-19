@@ -85,6 +85,7 @@ typedef s64 M2C_UNK64;
 
 #include "glob/Unk_data_0068A4DC.h"
 #include "gdata/main.h"
+#include "gdata/main/glob_Unk_data_0068A4DC.h"
 extern s32 sub_main_00100000;
 extern s32 sub_main_003B6938;
 

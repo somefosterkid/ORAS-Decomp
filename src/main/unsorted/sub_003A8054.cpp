@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gdata/main.h"
+extern u32 data_0062F834;
 
 
 // returns the global word data_0062F834

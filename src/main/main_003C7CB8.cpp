@@ -2,7 +2,7 @@
 //! 0x003C7CB8 sub_003C7CB8
 #include "main/Unk_sub_003C7CB8_Arg0.h"
 #include "proto/sub_0012FE90.h"
-#include "gdata/main.h"
+#include "gdata/main/main_Unk_sub_003C7CB8_Arg0.h"
 
 u16* sub_0012FF20(void*, u32);
 

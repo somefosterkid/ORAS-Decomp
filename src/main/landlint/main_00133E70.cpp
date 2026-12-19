@@ -9,7 +9,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_main_00119FA4(s32, s32, s32, s32);
 
 #include "glob/Unk_data_0062AC48.h"
-#include "gdata/main.h"
+#include "gdata/main/glob_Unk_data_0062AC48.h"
 
 extern "C" s32 sub_main_00133E70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((s32) data_0062AC48.m_4 <= 0) {

@@ -2,10 +2,10 @@
 #include "types.h"
 #include "DllField/Unk_DrawWork_000DF7EC.h"
 #include "DllField/Unk_DrawOwner.h"
+#include "gdata/DllField.h"
 
 void *DrawCodeGetHandle(void *a, u32 b);
 void *f_DllField_00067AA4(void *mgr, u32 a, void *b, u32 c, Unk_DrawOwner *o, void *d, u32 e);
-extern u8 data_DllField_000F57F0[];
 int f_DllField_00066798(void *obj, Unk_DrawWork_000DF7EC *w, const void *lit, u32 n);
 void f_DllField_00066F80(void *obj, Unk_DrawWork_000DF7EC *w);
 

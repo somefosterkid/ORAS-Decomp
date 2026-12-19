@@ -1,7 +1,6 @@
 // written by tools/g6/genfamily.py: a matched sibling's source with this function's values; each matches
 
 #include "types.h"
-#include "gdata/DllBattle.h"
 u32 f_DllBattle_00071668(u8 key);
 void f_DllBattle_00050DC0(u32 a, u32 b);
 void f_DllBattle_00051108(u32 a);

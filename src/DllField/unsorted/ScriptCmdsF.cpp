@@ -3,6 +3,7 @@
 #include "DllField/FieldScriptArgs.h"
 #include "DllField/FieldSysChain.h"
 #include "DllField/Unk_FieldTblEntry36.h"
+#include "gdata/DllField/DllField_Unk_FieldTblEntry36.h"
 
 // Names of the callees and the exact signatures are guesses; the call shapes are the game's.
 extern FieldSysGlobal* sub_003FE92C();
@@ -17,7 +18,6 @@ extern u32 sub_004EAB38(u32* p);
 extern u32 sub_004EAB18(u32* p);
 extern void sub_00464B34(u32* p, u32 v);
 extern void sub_00464D8C(u32* p, u32 v);
-extern Unk_FieldTblEntry36 data_DllField_000F906C[];
 
 // 4C34C..4C3C4, 4C8F8: r4/r5 swapped for the two operands (variants.py: 6 forms tried).
 //! DllField:0x0004C34C f_DllField_0004C34C

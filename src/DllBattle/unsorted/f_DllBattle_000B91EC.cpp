@@ -1,5 +1,5 @@
 #include "DllBattle/Unk_HandlerTable.h"
-#include "gdata/DllBattle.h"
+#include "gdata/DllBattle/DllBattle_Unk_HandlerTable.h"
 
 
 // gives its table of handlers and, through count, the number of entries (6)

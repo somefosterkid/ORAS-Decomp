@@ -4,7 +4,7 @@
 #include "BattleTeamLink.h"
 #include "proto/sub_DllBattle_00000828.h"
 #include "proto/sub_DllBattle_00063DCC.h"
-#include "gdata/DllBattle.h"
+#include "gdata/DllBattle/DllBattle_Unk_DllBattle_Seq54394.h"
 extern "C" s32 sub_DllBattle_00000A00(s32 a, s32 b);
 extern "C" s32 sub_DllBattle_00000A08(s32 a);
 extern "C" s32 sub_DllBattle_000015E8(u8 *a, s32 b, s32 c);

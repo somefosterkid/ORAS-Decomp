@@ -3,7 +3,7 @@
 #include "DllColosseum/ColosseumRows.h"
 #include "DllColosseum/sub_DllColosseum_00000268.h"
 #include "proto/sub_DllColosseum_00000270.h"
-#include "gdata/DllColosseum.h"
+#include "gdata/DllColosseum/DllColosseum_ColosseumRows.h"
 
 extern "C" u32 sub_DllColosseum_000004C8(void *a0);
 extern "C" void *sub_DllColosseum_000004D0(void *a0, u32 a1);

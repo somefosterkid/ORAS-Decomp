@@ -8,7 +8,7 @@ typedef unsigned long long u64;
 
 
 #include "glob/Unk_data_005A4750.h"
-#include "gdata/main.h"
+#include "gdata/main/glob_Unk_data_005A4750.h"
 
 extern "C" void sub_main_003A843C(Unk_sub_main_003A843C_Arg0 *arg0, f32 arg_s0, f32 arg_s1) {
     arg0->m_8 = arg_s0;

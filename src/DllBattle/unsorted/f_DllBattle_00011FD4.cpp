@@ -5,7 +5,7 @@
 
 
 #include "DllBattle/Unk_00011FD4.h"
-#include "gdata/DllBattle.h"
+#include "gdata/DllBattle/DllBattle_Unk_00011FD4_Pair.h"
 
 //! DllBattle:0x00011FD4 f_DllBattle_00011FD4
 u32 Unk_00011FD4::f_DllBattle_00011FD4() {

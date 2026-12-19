@@ -27,6 +27,7 @@ void f_DllPssPlaySelect_0000091C(Unk_PssPlaySelectScreen* s) {
 
 #include "DllPssPlaySelect/Unk_PssPlaySelectEntry.h"
 #include "gdata/DllPssPlaySelect.h"
+#include "gdata/DllPssPlaySelect/DllPssPlaySelect_Unk_PssPlaySelectEntry.h"
 
 
 extern "C" void* sub_DllPssPlaySelect_000001D8(void* a, u32 b);

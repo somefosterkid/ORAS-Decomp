@@ -273,7 +273,6 @@ extern "C" u8 data_0062AC5C[];
 extern "C" u8 data_0062AC64[];
 u32 sub_0010EC9C(u32);
 #include "glob/Unk_data_0062C230.h"
-#include "gdata/main.h"
 u32 sub_00415F34(u32, u32, u32, u32);
 u32 sub_004157B8(u8 *, u32);
 u32 sub_00415B44(u8 *);
