@@ -15,7 +15,7 @@ struct Unk_000E537C_Vec3 {
 
 struct Unk_000E537C_Xform {
     float m[3][4];
-    u32 m_unk30;
+    u32 m_30;
 };
 
 struct Unk_000E537C_Part {

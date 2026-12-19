@@ -13,14 +13,14 @@ void Unk_main_vtable_005DDBE8::Reset() {
         sub_00139DA4(m_resource);
     }
     m_resource = 0;
-    m_unk10 = 0;
-    m_unk14 = 0;
-    m_unk18 = 0;
-    m_unk28 = 0.0f;
-    m_unk30 = 1.0f;
-    m_unk34 = 0.0f;
-    m_unk38 = 0.0f;
-    m_unk1C = 0;
-    m_unk20 = 0;
-    m_unk24 = 0;
+    m_10 = 0;
+    m_14 = 0;
+    m_18 = 0;
+    m_28 = 0.0f;
+    m_30 = 1.0f;
+    m_34 = 0.0f;
+    m_38 = 0.0f;
+    m_1c = 0;
+    m_20 = 0;
+    m_24 = 0;
 }

@@ -25,8 +25,8 @@ struct Unk_FieldTarget61 {
 };
 
 struct Unk_FieldHolder61 {
-    u32 m_unk0;
-    u32 m_unk4;
+    u32 m_0;
+    u32 m_4;
     Unk_FieldTarget61* m_target; // +0x08
 };
 

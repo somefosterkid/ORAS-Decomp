@@ -5,7 +5,7 @@
 
 struct Unk_ObjWord04 {
     u8 m_pad00[4];
-    u32 m_unk04;
+    u32 m_4;
 };
 
 #endif

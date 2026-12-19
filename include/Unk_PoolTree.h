@@ -7,8 +7,8 @@
 // (threaded through m_right).
 template <class T>
 struct Unk_PoolNode {
-    u32 m_unk0;
-    u32 m_unk4;
+    u32 m_0;
+    u32 m_4;
     Unk_PoolNode* m_left;
     Unk_PoolNode* m_right;
     T m_value;
@@ -16,7 +16,7 @@ struct Unk_PoolNode {
 
 template <class T>
 struct Unk_Pool {
-    u32 m_unk0;
+    u32 m_0;
     Unk_PoolNode<T>* m_free;
 };
 
@@ -26,13 +26,13 @@ struct Unk_PolyValue {
 };
 
 struct Unk_TailValue {
-    u32 m_unk0;
+    u32 m_0;
     u32 m_tail;
 };
 
 struct Unk_ResValue {
-    u32 m_unk0;
-    u32 m_unk4;
+    u32 m_0;
+    u32 m_4;
     u32 m_res;
 };
 

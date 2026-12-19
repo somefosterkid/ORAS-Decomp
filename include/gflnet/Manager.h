@@ -34,7 +34,7 @@ struct Manager {
     u8 m_pad2C[0x14];
     bool m_flag40;         // +0x40
     u8 m_pad41[0x17];
-    u32 m_unk58;           // +0x58
+    u32 m_58;           // +0x58
     u8 m_pad5C[0x1C];
     u32 m_state78;         // +0x78
     u8 m_pad7C[7];

@@ -4,7 +4,7 @@
 #include "types.h"
 
 struct Unk_GflnetArg4 {
-    u32 m_unk0;
+    u32 m_0;
     u32 m_val4;
 };
 

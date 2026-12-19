@@ -44,7 +44,7 @@ struct Unk_DllField_Ctx7 {
 
 struct Unk_DllField_Table7 {
     u16 m_00;
-    u16 m_unk02;
+    u16 m_2;
     Unk_DllField_Pair7* m_04;
     Unk_DllField_Entry7 m_entries[6];
     s32 m_50;

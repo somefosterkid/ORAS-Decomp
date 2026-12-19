@@ -14,8 +14,8 @@ extern "C" void sub_DllVSDemo_00000DD4(Unk_DllVSDemo_vtable_000033F4 *arg0) {
     s32 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = sub_DllVSDemo_00000230(arg0->m_unk04);
-    temp_r0 = sub_DllVSDemo_00000268(arg0->m_unk04);
+    temp_r5 = sub_DllVSDemo_00000230(arg0->m_4);
+    temp_r0 = sub_DllVSDemo_00000268(arg0->m_4);
     sub_DllVSDemo_00000280(temp_r5, temp_r0, 2);
     sub_DllVSDemo_00000280(temp_r5, temp_r0, 3);
     sub_DllVSDemo_00000280(temp_r5, temp_r0, 4);

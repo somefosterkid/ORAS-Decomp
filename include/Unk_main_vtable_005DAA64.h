@@ -34,13 +34,13 @@ public:
     u8 m_pad5[0x8];
     u8 m_d;  // +0xd, classgrow: game access sites
     u8 m_padE[0x4a];
-    u32 m_unk58;  // +0x58
+    u32 m_58;  // +0x58
     u8 m_pad5C[0x3C];  // +0x5C
-    u16 m_unk98;  // +0x98
+    u16 m_98;  // +0x98
     u8 m_pad9A[0x126];  // +0x9A
-    u32 m_unk1C0;  // +0x1C0
+    u32 m_1c0;  // +0x1C0
     u8 m_pad1C4[0x60];  // +0x1C4
-    void* m_unk224;  // +0x224
+    void* m_224;  // +0x224
 };
 
 #endif

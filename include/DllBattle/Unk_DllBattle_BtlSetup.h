@@ -21,7 +21,7 @@ struct Unk_DllBattle_BitSet3 {
 
 struct Unk_DllBattle_Entry3 {
     u8 m_active;
-    u8 m_unk1;
+    u8 m_1;
     u8 m_id;
 };
 

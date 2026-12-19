@@ -8,9 +8,9 @@ extern "C" s16 sub_DllTownmap_00003E78(TownmapState *s);
 //! DllTownmap:0x00004090 sub_DllTownmap_00004090
 extern "C" void sub_DllTownmap_00004090(TownmapState *s)
 {
-    if (s->m_unk7c) {
+    if (s->m_7c) {
         sub_DllTownmap_000004C0(s);
-        u16 m = s->m_unk8c;
+        u16 m = s->m_8c;
         if (m != 0) {
             s16 v;
             if (m == 1) {
@@ -21,7 +21,7 @@ extern "C" void sub_DllTownmap_00004090(TownmapState *s)
                 }
                 v = sub_DllTownmap_00003D34(s);
             }
-            s->m_unk8c = v;
+            s->m_8c = v;
         }
     }
 }

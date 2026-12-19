@@ -42,7 +42,7 @@ void Unk_DllHologramMail_vtable_0000EE4C::vf17(int unused, const HmEntry *table,
     int b = sub_DllHologramMail_000004D8(m_5c, 1);
     vf23(arg, a);
     sub_DllHologramMail_000004E8(sub_DllHologramMail_000004E0(m_5c), b, a);
-    sub_DllHologramMail_000004F0(this, 0, table[index].m_unk04, b);
+    sub_DllHologramMail_000004F0(this, 0, table[index].m_4, b);
     if (index >= 7) sub_DllHologramMail_000001F0(0, 0, 0);
     u32 tmp = index;
     sub_DllHologramMail_00000210(m_5c, 0, data_DllHologramMail_0000E0F0[tmp], v);

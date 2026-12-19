@@ -30,14 +30,14 @@ public:
     u8 unk_08[0x20 - 0x08];
     u32 m_heapA;                       // +0x20 heap handles, freed last by the exit slot
     u32 m_heapB;                       // +0x24
-    u32 m_unk28;                       // +0x28
+    u32 m_28;                       // +0x28
     Unk_DllHeading_Owner* m_owner;     // +0x2C
-    u8 m_unk30;                        // +0x30
+    u8 m_30;                        // +0x30
     u8 unk_31[3];
     u8 m_block34[0x8B - 0x34];         // +0x34: block handed to the +0xA0 object's constructor
-    u8 m_unk8b;                        // +0x8B
+    u8 m_8b;                        // +0x8B
     u8 unk_8C[4];
-    void* m_unk90;
+    void* m_90;
     u8 unk_94[4];
     Unk_DllHeading_Part* m_part98;     // +0x98 (0x2C bytes)
     u8 unk_9C[4];

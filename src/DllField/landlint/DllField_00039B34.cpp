@@ -17,14 +17,14 @@ extern "C" u32 sub_DllField_00039B34(FieldEventState *arg0) {
     s32 temp_r0;
     u16 temp_r1;
 
-    temp_r1 = arg0_c->m_step.m_unk02;
+    temp_r1 = arg0_c->m_step.m_2;
     if (temp_r1 != 9) {
-        sub_DllField_00001D50(arg0_c->m_unk00, (u8) temp_r1);
+        sub_DllField_00001D50(arg0_c->m_0, (u8) temp_r1);
     }
-    sub_DllField_00001F00(arg0_c->m_unk00, 0);
-    temp_r0 = arg0_c->m_unk0c;
+    sub_DllField_00001F00(arg0_c->m_0, 0);
+    temp_r0 = arg0_c->m_c;
     if ((s32) (temp_r0 + 1) >= 0) {
-        arg0_c->m_unk0c = (s32) (temp_r0 + 1);
+        arg0_c->m_c = (s32) (temp_r0 + 1);
     }
     return 1;
 }

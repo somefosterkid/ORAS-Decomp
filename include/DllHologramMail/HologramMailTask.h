@@ -63,7 +63,7 @@ public:
 
 struct HmEntry {
     u8 m_pad00[4];
-    int m_unk04;
+    int m_4;
     u8 m_pad08[0x14];
 };
 

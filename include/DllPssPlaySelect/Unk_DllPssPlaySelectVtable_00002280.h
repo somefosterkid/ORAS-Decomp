@@ -22,7 +22,7 @@ public:
     u8 m_7c;  // +0x7c, classgrow: game access sites
     u8 m_7d;  // +0x7d, classgrow: game access sites
     u8 m_7e;  // +0x7E, Poll's busy flag
-    u8 m_unk7f;
+    u8 m_7f;
     Unk_DllField_Releasable* m_80;
     u8 m_unk84[5];
     u8 m_89;

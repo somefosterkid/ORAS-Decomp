@@ -3,7 +3,7 @@
 //! DllField:0x00082FE4 f_DllField_00082FE4
 void f_DllField_00082FE4(Unk_F36Src20* a, Unk_F36Out4* out)
 {
-    out->m_val = a->m_unk20;
+    out->m_val = a->m_20;
     out->m_flag = 1;
 }
 

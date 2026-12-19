@@ -17,7 +17,7 @@ public:
     virtual ~Unk_main_vtable_005DC668();
     virtual void vf2() = 0;
 
-    u8 m_unk4;
+    u8 m_4;
     u8 m_flag;  // +0x5
     u8 m_unk6[0x12a];
     Unk_main_vtable_005DC668_Node *m_head;  // +0x130
