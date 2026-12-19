@@ -41,6 +41,20 @@ struct ResGroup {
 struct SetupContext;
 struct ResGroupSet { ResGroupSetData *m_Data; };
 
+// a resource whose group set (+0x288 -> +0x28) is hashed into +0x2c0 from the seed at +0x2c4 (code.bin 0x0030D90C)
+struct ResGroupSetHolderData {
+    u8 m_Pad00[0x28];
+    ResPtr<ResGroupSetData> m_GroupSet;     // +0x28
+};
+struct ResHashedData {
+    u8 m_Pad000[0x288];
+    ResPtr<ResGroupSetHolderData> m_Holder;     // +0x288
+    u8 m_Pad28C[0x2c0 - 0x28c];
+    u32 m_Hash;                                 // +0x2c0
+    u32 m_HashSeed;                             // +0x2c4
+};
+struct ResHashed { ResHashedData *m_Data; };
+
 // a copy of a group / group set made through an allocator, and the result of making it (code.bin 0x003188A0)
 struct CopyContext;
 struct ResGroupCopy {
