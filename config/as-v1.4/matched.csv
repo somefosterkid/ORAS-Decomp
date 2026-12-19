@@ -4780,6 +4780,7 @@ where,symbol,source,key
 0x003B138C,sub_main_003B138C,src/main/landlint/main_003B138C.cpp,9cb464950914c016
 0x003B13C4,sub_003B13C4,src/main/generated/tiny_003.cpp,99cc08f8022b6df0
 0x003B13D8,sub_003B13D8,src/main/generated/tiny_003.cpp,f176c3306736f413
+0x003B13EC,sub_main_003B13EC,src/main/landlint/main_003B13EC.cpp,21a627166d3b6f00
 0x003B1458,sub_main_003B1458,src/main/landlint/main_003B1458.cpp,83df50daa2bdc8a4
 0x003B1490,sub_003B1490,src/main/generated/tiny_003.cpp,90bf22d52a9617ac
 0x003B174C,sub_003B174C,src/main/generated/tiny_003.cpp,0ff22bd6bc56a36b
@@ -7389,6 +7390,8 @@ where,symbol,source,key
 0x0048B124,sub_0048B124,src/main/unsorted/sub_0048B124.cpp,e8c647c8ef7fd8ea
 0x0048B18C,sub_0048B18C,src/main/unsorted/sub_0048B18C.cpp,b5ea76dc5907a462
 0x0048B1C0,sub_0048B1C0,src/main/generated/tiny_004.cpp,ee460e55022c9dc3
+0x0048B1D0,sub_main_0048B1D0,src/main/landlint/main_0048B1D0.cpp,7a151d70cf9ce95b
+0x0048B22C,sub_main_0048B22C,src/main/landlint/main_0048B22C.cpp,1a4926b064666a32
 0x0048B290,sub_0048B290,src/main/generated/tiny_004.cpp,ce5abda74aea250d
 0x0048B2AC,sub_0048B2AC,src/main/generated/tiny_004.cpp,1a62f5cbe266a777
 0x0048B2B0,sub_0048B2B0,src/main/generated/tiny_004.cpp,8b296d7626180873
@@ -21149,6 +21152,7 @@ DllTitle:0x0001C560,sub_DllTitle_0001C560,src/DllTitle/landlint/DllTitle_0001C56
 DllTitle:0x0001C5B4,sub_DllTitle_0001C5B4,src/DllTitle/landlint/DllTitle_0001C5B4.cpp,85271674b92abc7d
 DllTitle:0x0001C5C0,Unk_DllTitle_vtable_0001F184::vf4,src/DllTitle/Title_Pool.cpp,1d8af805000647fc
 DllTitle:0x0001C90C,f_DllTitle_0001C90C,src/DllTitle/generated/tiny_000.cpp,6a6e87851e805f30
+DllTitle:0x0001C924,sub_DllTitle_0001C924,src/DllTitle/landlint/DllTitle_0001C924.cpp,e360f96b35060d9a
 DllTitle:0x0001C950,sub_DllTitle_0001C950,src/DllTitle/landlint/DllTitle_0001C950.cpp,91db423412b6ceeb
 DllTitle:0x0001C9D8,sub_DllTitle_0001C9D8,src/DllTitle/landlint/DllTitle_0001C9D8.cpp,81e810bbaaa59aa8
 DllTitle:0x0001CA00,sub_DllTitle_0001CA00,src/DllTitle/landlint/DllTitle_0001CA00.cpp,bc14d5342b734b89
