@@ -27,6 +27,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
+    u8 unk_18[0x8];
     u32 m_20;  // +0x20, 2 fn
     Unk_DllVSDemo_vtable_000034CC_Poly *m_24;  // +0x24, 4 fn, slots called 0x8
     f32 m_28;  // +0x28, 1 fn

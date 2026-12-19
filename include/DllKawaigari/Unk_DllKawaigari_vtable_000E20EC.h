@@ -31,6 +31,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
+    u8 unk_18[0x8];
     Unk_DllKawaigari_vtable_000E20EC_Poly *m_20;  // +0x20, 3 fn, slots called 0x4
     u32 m_24;  // +0x24, 1 fn
     void * m_28;  // +0x28, 2 fn

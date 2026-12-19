@@ -24,7 +24,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_20[0x4];
+    u8 unk_18[0xc];
     u32 m_24;  // +0x24, 1 fn
     void *m_28;  // +0x28, classgrow: game access sites
     u8 unk_2C[0x8];
