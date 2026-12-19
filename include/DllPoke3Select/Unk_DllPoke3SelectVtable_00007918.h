@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_00007918_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "iface/Unk_iface_app_poke3select_lower_ViewListener.h"
+#include "iface/Unk_iface_app_poke3select_upper_ViewListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_00007918_Poly {
@@ -22,7 +25,7 @@ struct Unk_DllPoke3SelectVtable_00007918_Poly {
 //   base ...::ViewListener at +0x78
 // secondary vptr at +0x74 (vtable DllPoke3Select:0000795C, 2 slots)
 // secondary vptr at +0x78 (vtable DllPoke3Select:0000796C, 1 slots)
-class Unk_DllPoke3SelectVtable_00007918 {
+class Unk_DllPoke3SelectVtable_00007918 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_poke3select_lower_ViewListener, public Unk_iface_app_poke3select_upper_ViewListener {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -38,24 +41,6 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
-    u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
-    Unk_DllPoke3SelectVtable_00007918_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x22];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x4];
-    void * m_5c;  // +0x5c, 1 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 2 fn
-    u32 m_78;  // +0x78, 2 fn
     Unk_DllPoke3SelectVtable_00007918_Poly *m_7c;  // +0x7c, 4 fn, slots called 0x18
     Unk_DllPoke3SelectVtable_00007918_Poly *m_80;  // +0x80, 2 fn, slots called 0x18
     Unk_DllPoke3SelectVtable_00007918_Poly *m_84;  // +0x84, 4 fn, slots called 0x4
