@@ -10,6 +10,7 @@
 //   base nw::snd::SoundStartable at +0x0
 class Unk_main_vtable_005DC1A4 {
 public:
+    Unk_main_vtable_005DC1A4();  // ctorgen g6t1011: code.bin:0032A86C (stores the vptr, in no vtable slot)
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
