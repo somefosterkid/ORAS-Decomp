@@ -1,3 +1,1 @@
-DllSparringMenu 00004854  # scope g6t893 as:btail,prev or:btail,prev
-DllSparringMenu 00004E10  # scope g6t893 as:btail,prev or:btail,prev
 DllSparringMenu 00004FB0  # scope g6t893 as:btail,prev,push or:btail,prev,push
