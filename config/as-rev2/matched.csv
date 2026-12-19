@@ -20844,6 +20844,8 @@ DllSkyTrip:0x0000C908,f_DllSkyTrip_0000C908,src/DllSkyTrip/unsorted/f_DllSkyTrip
 DllSparring:0x00001A68,f_DllSparring_00001A68,src/DllSparring/generated/twins_000.cpp,f234443be381db7c
 DllSparring:0x00001A84,f_DllSparring_00001A84,src/DllSparring/generated/tiny_000.cpp,4517bf281e480bbe
 DllSparring:0x00006618,f_DllSparring_00006618,src/DllSparring/generated/tiny_000.cpp,57b6d467ca7303bc
+DllSparring:0x000074CC,sub_DllSparring_000074CC,src/DllSparring/landlint/DllSparring_000074CC.cpp,2489c1c37e2000c6
+DllSparring:0x000075EC,sub_DllSparring_000075EC,src/DllSparring/landlint/fpreg/DllSparring_000075EC.cpp,dfec071a8b9f21d3
 DllSparring:0x00008E30,f_DllSparring_00008E30,src/DllSparring/unsorted/Twins.cpp,bcdc7f3e39967f51
 DllSparring:0x00008E44,sub_DllSparring_00008E44,src/DllSparring/landlint/DllSparring_00008E44.cpp,3822d8aed7fac030
 DllSparring:0x00009120,sub_DllSparring_00009120,src/DllSparring/landlint/DllSparring_00009120.cpp,7a56a9c9dbfe4289
