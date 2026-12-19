@@ -32,4 +32,12 @@ struct Vec3Ret : public Vec3 {
     Vec3Ret(const Vec3Ret &o) : Vec3(o) {}
 };
 
+// g6t1013: a Vec3 member with a user-declared copy constructor (nw::math::VEC3 declares one): a struct holding it
+// loses its trivial copy, so armcc copies it member by member (byte, ldm/stm per vector, floats as words, bytes,
+// padding skipped) instead of one block copy. DllField:0x32824 (Unk_DllField_CamRec_00033430) shows that shape.
+struct Vec3Copy : public Vec3 {
+    Vec3Copy() {}
+    Vec3Copy(const Vec3Copy &o) : Vec3(o) {}
+};
+
 #endif
