@@ -20,7 +20,7 @@ struct Unk_DllField_vtable_00107440_Poly {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual s32 vf13();
 };
 
 // module DllField; vtable of 7 slots

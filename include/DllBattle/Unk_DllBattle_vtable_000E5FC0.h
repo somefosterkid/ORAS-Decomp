@@ -34,7 +34,7 @@ public:
     virtual void vf22(u32 a1);  // slot 22, DllBattle:000135DC
     virtual void vf23(f32 f0);  // slot 23, DllBattle:00012EAC
     virtual void vf24(f32 f0);  // slot 24, DllBattle:000132E4
-    virtual void vf25();  // slot 25, DllBattle:00013300
+    virtual s32 vf25();  // slot 25, DllBattle:00013300
     virtual void vf26(u32 a1);  // slot 26, DllBattle:00013324
     virtual void vf27(f32 f0);  // slot 27, DllBattle:000133BC
     virtual void vf28(f32 f0);  // slot 28, DllBattle:000134A4

@@ -22,7 +22,7 @@ struct Unk_DllSangoZukan_vtable_00030EB8_Poly {
     virtual int vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual s32 vf13();
 };
 
 class Unk_DllSangoZukan_vtable_00030EB8 {

@@ -13,11 +13,11 @@ public:
     Unk_main_vtable_005DD6AC();  // ctor code.bin:00128C24
     virtual ~Unk_main_vtable_005DD6AC();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
+    virtual u32 vf3();  // slot 3
+    virtual s32 vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual s32 vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
-    virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
+    virtual s32 vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual s32 vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10

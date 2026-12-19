@@ -11,7 +11,7 @@ struct Unk_DllContestVtable_000150D0_Poly {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual s32 vf4();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -103,7 +103,7 @@ struct Unk_DllContestVtable_000150D0_Poly {
     virtual void vf93();
     virtual void vf94();
     virtual void vf95();
-    virtual void vf96();
+    virtual s32 vf96();
 };
 
 // module DllContest; vtable of 6 slots
