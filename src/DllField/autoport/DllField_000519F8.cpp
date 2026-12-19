@@ -15,12 +15,12 @@ extern "C" void sub_DllField_00051AA0(u8 *param_1)
 
 {
   int iVar1;
-  int iVar2;
+  u8 *iVar2;
   undefined4 uVar3;
   
   s32 afret0 = sub_DllField_00001048();
   iVar1 = sub_DllField_000013E0(afret0);
-  iVar2 = *(int *)(param_1 + 4);
+  iVar2 = *(u8 **)(param_1 + 4);
   uVar3 = *(undefined4 *)(iVar1 + 0x90);
   sub_DllField_000028A0(uVar3,*(undefined2 *)(param_1 + 0xc),*(undefined2 *)(iVar2 + 0x40));
   sub_DllField_000028A0(uVar3,*(undefined2 *)(param_1 + 0xe),*(undefined2 *)(iVar2 + 0x42));
