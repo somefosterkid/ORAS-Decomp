@@ -14,6 +14,9 @@ struct Unk_DllBattle_Node {
     u16 m_38;
     u8 m_3a;
     u8 m_3b;
+    // g6t1092: out of line in src/DllBattle/removed/Unk_DllBattle_Node.cpp: armlink inlined each call
+    // ("mov r0, rX; ldrh r0, [r0, #0x38]") and dropped the body
+    u16 GetM38() const;
 };
 
 // A global holding the head of a node list at +0x60 (names guessed).
