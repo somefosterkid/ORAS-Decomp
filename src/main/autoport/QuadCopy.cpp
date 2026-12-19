@@ -68,7 +68,7 @@ extern "C" void sub_main_00440B18(Unk_QuadStack3 *p, Unk_Quad32 *q)
 //! 0x00253994 sub_main_00253994
 extern "C" void sub_main_00253994(Unk_Words7Dst *dst, Unk_Words7Src *src)
 {
-    if (dst->m_unk75) {
+    if (dst->m_75) {
         dst->m_words = src->m_words;
     }
 }

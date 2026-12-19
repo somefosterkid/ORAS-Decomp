@@ -16,7 +16,7 @@ public:
     virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
-    u32 m_unk20;
+    u32 m_20;
     Unk_main_vtable_005DD490 m_heap;
     u8 unk_3C[0x3a];  // typeinfer: highest offset the code touches
 };

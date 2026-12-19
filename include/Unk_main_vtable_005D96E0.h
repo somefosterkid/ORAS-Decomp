@@ -77,14 +77,14 @@ public:
     virtual void vf64() = 0;  // code.bin:004B0774
 
     u8 m_pad4[0x4];  // +0x4
-    void* m_unk8;  // +0x8
-    u32 m_unkC;  // +0xC
-    u32 m_unk10;  // +0x10
-    u8 m_unk14;  // +0x14
+    void* m_8;  // +0x8
+    u32 m_c;  // +0xC
+    u32 m_10;  // +0x10
+    u8 m_14;  // +0x14
     u8 m_pad15[0xB];  // +0x15
-    u16 m_unk20;  // +0x20
+    u16 m_20;  // +0x20
     u8 m_pad22[0x12];  // +0x22
-    u8 m_unk34;  // +0x34
+    u8 m_34;  // +0x34
     u8 unk_38[0x15];  // typeinfer: highest offset the code touches
     u8 unk_4C[0x10];  // RTTI: the next base of the derived classes starts at +0x5c
 };

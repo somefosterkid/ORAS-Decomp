@@ -52,25 +52,25 @@ public:
     virtual void vf41() = 0;  // code.bin:0047AAD4
 
     u8 m_pad4[0x14];  // +0x4
-    u32 m_unk18;  // +0x18
+    u32 m_18;  // +0x18
     u8 m_pad1C[0x4];  // +0x1C
-    void* m_unk20;  // +0x20
-    void* m_unk24;  // +0x24
-    u32 m_unk28;  // +0x28
+    void* m_20;  // +0x20
+    void* m_24;  // +0x24
+    u32 m_28;  // +0x28
     u8 m_pad2C[0x50];  // +0x2C
-    u32 m_unk7C;  // +0x7C
+    u32 m_7c;  // +0x7C
     u8 m_pad80[0x10];  // +0x80
-    void* m_unk90;  // +0x90
-    u8 m_unk94;  // +0x94
-    u8 m_unk95;  // +0x95
-    u8 m_unk96;  // +0x96
+    void* m_90;  // +0x90
+    u8 m_94;  // +0x94
+    u8 m_95;  // +0x95
+    u8 m_96;  // +0x96
     u8 m_pad97[0x19];  // +0x97
-    void* m_unkB0;  // +0xB0
-    void* m_unkB4;  // +0xB4
-    u32 m_unkB8;  // +0xB8
-    u32 m_unkBC;  // +0xBC
-    void* m_unkC0;  // +0xC0
-    u32 m_unkC4;  // +0xC4
+    void* m_b0;  // +0xB0
+    void* m_b4;  // +0xB4
+    u32 m_b8;  // +0xB8
+    u32 m_bc;  // +0xBC
+    void* m_c0;  // +0xC0
+    u32 m_c4;  // +0xC4
 };
 
 #endif

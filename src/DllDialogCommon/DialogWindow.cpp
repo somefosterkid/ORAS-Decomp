@@ -55,10 +55,10 @@ void Unk_DllDialogCommon_vtable_00001208::Update() {
     }
     if (m_shared->m_mode == 0) {
     } else if (m_shared->m_mode == 1) {
-        if (m_unk26 == 0) {
+        if (m_26 == 0) {
             m_counter = 0xB4;
-            m_unk26 = 1;
-        } else if (m_unk26 == 1 && m_counter == 0) {
+            m_26 = 1;
+        } else if (m_26 == 1 && m_counter == 0) {
             Latch(0);
             f_DllDialogCommon_000001C8(m_child, 0);
         }
@@ -117,7 +117,7 @@ Unk_DllDialogCommon_vtable_0000121C::Unk_DllDialogCommon_vtable_0000121C(DialogS
 Unk_DllDialogCommon_vtable_00001208::Unk_DllDialogCommon_vtable_00001208(DialogShared* shared) {
     m_child = 0;
     m_flag25 = 0;
-    m_unk26 = 0;
+    m_26 = 0;
     m_shared = shared;
     shared->m_flag8 = 0;
     m_state = 0;

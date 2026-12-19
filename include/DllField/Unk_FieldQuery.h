@@ -17,7 +17,7 @@ struct Unk_FieldRoot {
 struct Unk_FieldSub20 {
     void* m_mgr0;  // +0x00
     u8 m_pad4[0x18];
-    u32 m_unk1C;   // +0x1C
+    u32 m_1c;   // +0x1C
     void* m_obj20; // +0x20
 };
 

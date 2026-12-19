@@ -33,7 +33,12 @@ struct Unk_DllDendouPC_vtable_0000434C {
 
 // The work area (the object at +0x24); its sub-object at +0x2c is destroyed with it.
 struct Unk_DllDendouPC_Work {
-    u8 unk_0[0x2C];
+    u8 unk_0[0x4];
+    s32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    s32 m_10;  // +0x10, classgrow: game access sites
+    u8 unk_14[0x18];
     Unk_main_vtable_005DD490 m_2c;
 };
 

@@ -91,13 +91,13 @@ extern "C" s32 sub_DllField_00081BE4(...);
 extern "C" u32 sub_DllField_000413CC(FieldEventState *s) {
     u8 var_r5;
 
-    if (sub_DllField_000822C8(s->m_unk0a) != 0) {
+    if (sub_DllField_000822C8(s->m_a) != 0) {
         var_r5 = 0x17;
-        sub_DllField_00001F00(s->m_unk00, 0x20);
+        sub_DllField_00001F00(s->m_0, 0x20);
     } else {
         var_r5 = 0x10;
-        sub_DllField_00001F00(s->m_unk00, 0x20);
+        sub_DllField_00001F00(s->m_0, 0x20);
     }
-    sub_DllField_00081BE4(s, s->m_unk0a, 3, 4, (s32) (s8)var_r5);
+    sub_DllField_00081BE4(s, s->m_a, 3, 4, (s32) (s8)var_r5);
     return 1;
 }

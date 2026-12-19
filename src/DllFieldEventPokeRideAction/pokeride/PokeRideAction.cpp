@@ -88,7 +88,7 @@ void PokeRideAction::ReleaseBuilt()
         for (u32 i = 0; i < 6; i++) {
             ReleaseModel(i);
         }
-        f_DllFieldEventPokeRideAction_00000218(m_unk40);
+        f_DllFieldEventPokeRideAction_00000218(m_40);
     }
 }
 

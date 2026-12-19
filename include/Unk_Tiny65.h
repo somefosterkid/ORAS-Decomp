@@ -80,7 +80,7 @@ class Unk_Tiny65_F {
 public:
     u8 m_unk0[0x15];
     u8 m_15;
-    u8 m_unk16;
+    u8 m_16;
     u8 m_17;
     u8 m_unk18[0x20 - 0x18];
     u16 m_flags;  // +0x20

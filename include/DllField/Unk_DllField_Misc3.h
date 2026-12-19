@@ -184,7 +184,7 @@ struct Unk_DllField_Target {
 struct Unk_DllField_Retarget {
     u8 m_unk00[0x24];
     Unk_DllField_Target* m_target;
-    u8 m_unk28;
+    u8 m_28;
     u8 m_29;
 };
 

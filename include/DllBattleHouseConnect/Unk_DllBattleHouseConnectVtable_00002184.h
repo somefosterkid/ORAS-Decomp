@@ -72,7 +72,7 @@ struct Unk_HcDest {
 
 // the owner at +0x40
 struct Unk_HcOwner {
-    void* m_unk0;
+    void* m_0;
     Unk_HcDest* m_dest;  // +0x04
     u32 unk_8[2];
     u32* m_result;    // +0x10

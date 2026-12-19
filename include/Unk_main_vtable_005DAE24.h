@@ -26,7 +26,8 @@ public:
     u8 m_5;  // +0x5, classgrow: game access sites
     u8 unk_6[0x1];
     u8 m_7;  // +0x7, classgrow: game access sites
-    u8 unk_8[0x2];
+    u8 m_8;  // +0x8, classgrow: game access sites
+    u8 unk_9[0x1];
     u16 m_a;  // +0xa, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites

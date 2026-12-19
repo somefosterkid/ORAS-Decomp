@@ -18,6 +18,17 @@ class Unk_main_vtable_005DD758 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u32 m_14;  // +0x14, classgrow: game access sites
+    u32 m_18;  // +0x18, classgrow: game access sites
+    void *m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_20[0x4];
+    u32 m_24;  // +0x24, classgrow: game access sites
+    u8 m_28;  // +0x28, classgrow: game access sites
+    u8 unk_29[0x3];
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

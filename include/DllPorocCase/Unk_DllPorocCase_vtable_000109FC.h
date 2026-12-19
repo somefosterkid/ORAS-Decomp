@@ -5,6 +5,7 @@
 #include "types.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+class Unk_DllPorocCase_vtable_00010ADC;  // classgrow: pointee of a member
 struct Unk_DllPorocCase_vtable_000109FC_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1, u32 a2, u32 a3);
@@ -68,7 +69,7 @@ public:
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
     u8 unk_7C[0x4];
-    void * m_80;  // +0x80, 2 fn
+    Unk_DllPorocCase_vtable_00010ADC *m_80;  // classgrow: game access sites: was void *
     u32 m_84;  // +0x84, classgrow: game access sites
     void * m_88;  // +0x88, 1 fn
     Unk_DllPorocCase_vtable_000109FC_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x4

@@ -5,7 +5,7 @@
 
 // A packed-field reader whose result is offset + raw * scale (two layouts, two field sources).
 struct Unk_RawWords {
-    u16 m_unk0;
+    u16 m_0;
     u16 m_value;
 };
 

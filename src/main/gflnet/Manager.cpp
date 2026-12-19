@@ -24,7 +24,7 @@ u32 gflnet::scan::Manager::sub_0043047C(u32 a1, u32 a2, u32 a3, u32 a4) {
     return sub_0042D3FC(m_sub24, a1, a2, a3, a4);
 }
 
-// releases m_sub28, deletes m_sub24, releases m_sub20 and m_sub0, clears m_unk58, returns this
+// releases m_sub28, deletes m_sub24, releases m_sub20 and m_sub0, clears m_58, returns this
 //! 0x00430678 sub_00430678
 gflnet::scan::Manager* gflnet::scan::Manager::sub_00430678() {
     if (m_sub28) {
@@ -43,6 +43,6 @@ gflnet::scan::Manager* gflnet::scan::Manager::sub_00430678() {
         m_sub0->Release();
         m_sub0 = 0;
     }
-    m_unk58 = 0;
+    m_58 = 0;
     return this;
 }

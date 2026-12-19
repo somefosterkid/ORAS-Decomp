@@ -5,7 +5,7 @@
 
 struct Unk_ByteBox {
     u8 m_pad00[0x10];
-    u32 m_unk10;
+    u32 m_10;
 };
 
 #endif

@@ -8,7 +8,7 @@
 // a family sibling's class, its functions matched with this class's values).
 struct Unk_main_vtable_005DFD94 : Unk_main_vtable_005DE6F4 {
     virtual ~Unk_main_vtable_005DFD94();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf5();
     virtual void vf6();  // slot 6 (typeinfer: vtable of 8 slots in the binary)

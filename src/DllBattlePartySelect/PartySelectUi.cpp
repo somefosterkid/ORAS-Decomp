@@ -40,7 +40,7 @@ void PartySelectUi::MoveCursor(int delta) {
 void PartySelectUi::Refresh(int c) {
     if (c < 3) {
         void* v = f_DllBattlePartySelect_000001E8(this, 1);
-        f_DllBattlePartySelect_000001F0(m_view, v, data_DllBattlePartySelect_00002064[c].m_unk4);
+        f_DllBattlePartySelect_000001F0(m_view, v, data_DllBattlePartySelect_00002064[c].m_4);
     }
     f_DllBattlePartySelect_000002B8(0x60004, 0, -1, 0);
 }
@@ -50,7 +50,7 @@ bool PartySelectUi::Input(void* input) {
     if (!m_busy) {
         if (f_DllBattlePartySelect_00000268(input, 0x10, 0)) {
             void* v = f_DllBattlePartySelect_00000270(this);
-            f_DllBattlePartySelect_00000278(v, data_DllBattlePartySelect_00002064[m_cursor].m_unk0);
+            f_DllBattlePartySelect_00000278(v, data_DllBattlePartySelect_00002064[m_cursor].m_0);
             m_busy = 1;
             return false;
         }
@@ -98,6 +98,6 @@ void PartySelectUi::SelectButton(int id) {
 
 void PartySelectUi::Select(int index) {
     void* v = f_DllBattlePartySelect_000001E8(this, 1);
-    f_DllBattlePartySelect_000001F0(m_view, v, data_DllBattlePartySelect_00002064[index].m_unk4);
+    f_DllBattlePartySelect_000001F0(m_view, v, data_DllBattlePartySelect_00002064[index].m_4);
     m_cursor = index;
 }

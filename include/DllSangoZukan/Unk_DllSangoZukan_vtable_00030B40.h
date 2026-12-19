@@ -99,21 +99,21 @@ public:
     u8 m_started;                              // +0x04: the destructor ends the step when set
     u8 unk_05[3];
     Unk_DllSangoZukan_Heap* m_heap;            // +0x08 (virtual slot 13 called by init)
-    void* m_unk0c;
-    u32 m_unk10;
-    void* m_unk14;
+    void* m_c;
+    u32 m_10;
+    void* m_14;
     Unk_DllSangoZukan_Context* m_ctx;          // +0x18
-    void* m_unk1c;
-    void* m_unk20;
-    void* m_unk24;
-    void* m_unk28;
-    void* m_unk2c;
-    void* m_unk30;
-    void* m_unk34;
-    void* m_unk38;
-    void* m_unk3c;
-    void* m_unk40;
-    Unk_ZukanObj44* m_unk44;
+    void* m_1c;
+    void* m_20;
+    void* m_24;
+    void* m_28;
+    void* m_2c;
+    void* m_30;
+    void* m_34;
+    void* m_38;
+    void* m_3c;
+    void* m_40;
+    Unk_ZukanObj44* m_44;
     u32 m_48;  // +0x48: width from 2 function(s)
     u32 m_4c;  // +0x4C: step state
     u32 m_50;  // +0x50: width from 3 function(s)
@@ -121,16 +121,16 @@ public:
     u32 m_58;  // +0x58: width from 1 function(s)
     u32 m_copy5c[8];                           // +0x5C..+0x78: eight words copied from ctx +0xBD4..+0xBF0
     u8 unk_7C[0x200 - 0x7C - 4];
-    u32 m_unk1fc;
-    u32 m_unk200;
-    u32 m_unk204;
-    u32 m_unk208;
-    u32 m_unk20c;
-    u32 m_unk210;
-    u32 m_unk214;
-    u32 m_unk218;
+    u32 m_1fc;
+    u32 m_200;
+    u32 m_204;
+    u32 m_208;
+    u32 m_20c;
+    u32 m_210;
+    u32 m_214;
+    u32 m_218;
     Unk_DllSangoZukan_Cursor* m_cursor;        // +0x21C
-    u32 m_unk220;
+    u32 m_220;
     u32 m_224;  // +0x224: width from 1 function(s)
     f32 m_228;  // +0x228: width from 1 function(s)
     f32 m_22c;  // +0x22c: width from 1 function(s)
@@ -147,10 +147,10 @@ public:
     u32 m_260;  // +0x260: width from 1 function(s)
     f32 m_264;  // +0x264: width from 1 function(s)
     u8 unk_268[0x1c];
-    Unk_ZukanObj284* m_unk284;
+    Unk_ZukanObj284* m_284;
     s16 m_entries288[1];                       // +0x288: s16 table
     u8 unk_28A[0xDF4 - 0x28A];
-    Unk_DllSangoZukan_Heap* m_unkdf4;          // +0xDF4 polymorphic object (slot 2 updates it)
+    Unk_DllSangoZukan_Heap* m_df4;          // +0xDF4 polymorphic object (slot 2 updates it)
     u8 unk_DF8[0x1960 - 0xDF8];
     s32 m_1960;
     s32 m_1964;

@@ -221,6 +221,7 @@ public:
     u32 m_2b4;  // +0x2b4, classgrow: game access sites
     u32 m_2b8;  // +0x2b8, 1 fn
     u32 m_2bc;  // +0x2bc, 1 fn
+    u32 m_2c0;  // +0x2c0, classgrow: game access sites
 };
 
 // 32-bit build: the object is at least 0x2c0 bytes (highest member seen).

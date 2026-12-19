@@ -19,7 +19,7 @@ class Unk_DllLiveCup_vtable_0000BDD0 : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllLiveCup_vtable_0000BDD0();  // ctor DllLiveCup:0000351C
     virtual ~Unk_DllLiveCup_vtable_0000BDD0();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)

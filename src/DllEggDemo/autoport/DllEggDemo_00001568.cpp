@@ -17,10 +17,10 @@ extern "C" undefined4 sub_DllEggDemo_00001568(Unk_DllEggDemo_vtable_00002108 *pa
   Unk_DllEggDemo_Work *pUVar2;
   
   pUVar2 = param_1->m_work;
-  *(undefined4 *)(pUVar2->unk_0 + 4) = param_2->m_14;
+  pUVar2->m_4 = param_2->m_14;
   uVar1 = sub_DllEggDemo_00000520();
-  *(undefined4 *)(pUVar2->unk_0 + 8) = uVar1;
-  sub_DllEggDemo_00000338(*(undefined4 *)(pUVar2->unk_0 + 4), 0.0f);
+  pUVar2->m_8 = uVar1;
+  sub_DllEggDemo_00000338(pUVar2->m_4, 0.0f);
   return 1;
 }
 

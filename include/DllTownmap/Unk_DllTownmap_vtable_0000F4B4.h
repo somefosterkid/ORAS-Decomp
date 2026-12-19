@@ -8,6 +8,7 @@
 
 // Polymorphic helper object reached through members of Unk_DllTownmap_vtable_0000F4B4: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
+struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
 struct Unk_DllTownmap_vtable_0000F4B4_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -48,7 +49,7 @@ public:
     u32 m_74;  // +0x74, 2 fn
     u8 unk_78[0x4];
     u32 m_7c;  // +0x7c, 1 fn
-    u8 unk_80[0x4];
+    Unk_DllField_vtable_00107604 *m_80;  // +0x80, classgrow: game access sites
     u32 m_84;  // typeinfer: +0x84, 1 fn
     u32 m_88;  // typeinfer: +0x88, 1 fn
     u32 m_8c;  // typeinfer: +0x8c, 1 fn
@@ -80,7 +81,11 @@ public:
     u8 unk_F0[0x1];
     u8 m_f1;  // typeinfer: +0xf1, 1 fn
     u8 m_f2;  // +0xf2, 2 fn
-    u8 unk_F3[0x9];
+    u8 unk_F3[0x1];
+    u8 m_f4;  // +0xf4, classgrow: game access sites
+    u8 unk_F5[0x3];
+    u16 m_f8;  // +0xf8, classgrow: game access sites
+    s16 m_fa;  // +0xfa, classgrow: game access sites
     u8 m_fc;  // +0xfc, 3 fn
 };
 

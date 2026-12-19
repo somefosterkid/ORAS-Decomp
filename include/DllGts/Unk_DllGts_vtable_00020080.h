@@ -12,9 +12,11 @@ public:
     virtual ~Unk_DllGts_vtable_00020080();
     static void operator delete(void* p);
 
-    void* m_unk_04;
+    void* m_4;
     void* m_08;
-    u8 unk_C[0xd5];  // typeinfer: highest offset the code touches
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u8 unk_14[0xcd];
 };
 
 #endif

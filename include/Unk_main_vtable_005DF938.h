@@ -25,7 +25,8 @@ struct Unk_main_vtable_005DF938 {
     u8 unk_c[0x8c];
     void* m_98;   // +0x98 [ldr]
     u32 m_9c;   // +0x9c [str]
-    u8 unk_a0[0xc];
+    u8 unk_A0[0x8];
+    u32 m_a8;  // +0xa8, classgrow: game access sites
     u32 m_ac;   // +0xac [ldr]
     u8 unk_b0[0x8];
     u8 m_b8;   // +0xb8 [ldrb,strb]

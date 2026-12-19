@@ -12,12 +12,12 @@ bool gflnet::scan::Wireless::sub_00430E20() {
     return true;
 }
 
-// clears m_initialized, m_unk8, and m_stateC when initialized
+// clears m_initialized, m_8, and m_stateC when initialized
 //! 0x00430E48 sub_00430E48
 void gflnet::scan::Wireless::sub_00430E48() {
     if (m_initialized) {
         m_initialized = false;
-        m_unk8 = 0;
+        m_8 = 0;
         m_stateC = 0;
     }
 }
@@ -36,13 +36,13 @@ void gflnet::scan::Wireless::sub_00430F78(u32 idx) {
     }
 }
 
-// when sub_001234FC() is true, updates m_unk8 (state 0) or calls m_listener->OnUpdate() (state 1 or 2)
+// when sub_001234FC() is true, updates m_8 (state 0) or calls m_listener->OnUpdate() (state 1 or 2)
 //! 0x00430FC0 sub_00430FC0
 void gflnet::scan::Wireless::sub_00430FC0() {
     if (sub_001234FC()) {
         u8 st = *(u8*)&m_stateC;
         if (st == 0) {
-            sub_main_0014E3E4(m_unk8);
+            sub_main_0014E3E4(m_8);
         } else if (st == 1 || st == 2) {
             m_listener->OnUpdate();
         }

@@ -9,7 +9,9 @@
 
 // the object the demo owns
 struct Unk_DllFieldDemo_Holder {
-    u8 unk_0[0xc];
+    u8 unk_0[0x4];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u8 unk_10[0x4];
     void *m_14;  // +0x14, classgrow: game access sites

@@ -17,18 +17,18 @@ struct KgObj {
 
 struct KgSlot {
     void *m_handle;
-    u32 m_unk4;
-    u32 m_unk8;
+    u32 m_4;
+    u32 m_8;
 };
 
 struct KgHost {
     u8 m_unk00[0x10];
-    void *m_unk10;   // 0x10
+    void *m_10;   // 0x10
     u8 m_unk14[0xc];
     void *m_obj20;   // 0x20
     u8 m_unk24[0x14];
     KgSlot *m_slots; // 0x38
-    void *m_unk3c;   // 0x3c
+    void *m_3c;   // 0x3c
     u8 m_unk40[0x40];
     s32 m_id;        // 0x80
 

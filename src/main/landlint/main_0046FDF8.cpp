@@ -12,13 +12,13 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_main_0046FDF8(Unk_main_vtable_005E0EF0 *param_1,int param_2,int param_3)
 {
   Unk_main_vtable_005E0EF0 *param_1_c = param_1;
-  if (*(int *)(param_1_c->unk_4 + 0x1c) == 0) {
+  if (param_1_c->m_20 == 0) {
     return;
   }
-  sub_main_00472A18(param_1_c,param_2,*(int *)(*(int *)(param_1_c->unk_4 + 0x24) + param_2 * 4),
-                    *(int *)(*(int *)(param_1_c->unk_4 + 0x2c) + param_2 * 4),
-                    *(int *)(*(int *)(param_1_c->unk_4 + 0x34) + param_2 * 4),
-                    *(int *)(*(int *)(param_1_c->unk_421 + 3) + param_2 * 4),param_3);
+  sub_main_00472A18(param_1_c,param_2,*(int *)(param_1_c->m_28 + param_2 * 4),
+                    *(int *)(param_1_c->m_30 + param_2 * 4),
+                    *(int *)(param_1_c->m_38 + param_2 * 4),
+                    *(int *)(param_1_c->m_424 + param_2 * 4),param_3);
   return;
 }
 

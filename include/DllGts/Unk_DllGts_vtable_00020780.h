@@ -98,6 +98,8 @@ public:
     u8 m_64c;  // +0x64c, 3 fn
     u8 unk_64D[0x3];
     Unk_DllHologramMail_vtable_0000EEDC *m_650;  // +0x650, 8 fn, slots called 0x18,0x1c,0x20,0x24
+    u8 m_654;  // +0x654, classgrow: game access sites
+    u8 unk_655[0x3];
 };
 
 // 32-bit layout: at least 0x654 bytes (highest member seen); allocation sites disagree or are absent
