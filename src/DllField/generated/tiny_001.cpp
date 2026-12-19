@@ -982,12 +982,6 @@ u8 f_DllField_000534DC()
     return *(u8 *)(*(u8 **)(*(u8 **)(*(u8 **)((u8 *)v0 + 12) + 72) + 356) + 36);
 }
 
-//! DllField:0x00053C5C f_DllField_00053C5C
-void f_DllField_00053C5C()
-{
-    f_DllField_00053D14((u32)2);
-}
-
 //! DllField:0x000542B8 f_DllField_000542B8
 u32 f_DllField_000542B8()
 {
