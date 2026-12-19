@@ -26,4 +26,26 @@ struct Unk_DllField_AreaPosSender {
     u32 m_08;
     Unk_DllField_AreaPosRecord m_rec;   // +0xc
 };
+// g6t900: DllField 0x0007F348: the request it serves (+0x8 the key both paths pass on; a non-zero first halfword
+// means the position path through an Unk_DllField_AreaPosSender, zero the job path).
+struct Unk_DllField_AreaPosKey {
+    u16 m_00;
+};
+struct Unk_DllField_AreaPosRequest {
+    u32 m_00;
+    u32 m_04;
+    Unk_DllField_AreaPosKey m_key;     // +0x8
+};
+// the 0x10-byte job object of the zero-key path (built by 0x86A0C, run through slot 6)
+class Unk_DllField_AreaPosJob {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void Run();     // slot 6
+    u8 m_04[0xc];
+};
 #endif
