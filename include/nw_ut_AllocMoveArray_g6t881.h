@@ -1,0 +1,80 @@
+// nw::ut allocator-first move array (g6t881 hand rebuild of code.bin 0x002FA0B8: words 365 -> 257, aligned 279 -> 186,
+// size 1472 vs the game's 1468). Layout from the game's code: allocator, elements, end, then a 30-bit capacity sharing
+// a word with a 2-bit kind (nw_ut_MoveArray_g6t697.h is the same container with the allocator last). Names are ours.
+// What the game's code shows, and what each member below reproduces:
+//   count constructor   old word & 0xC0000000 | count, then the kind cleared (and, orr, bic: no mask on count)
+//   operator=           the argument's four words are read first, this is copied into it (elements, end, size,
+//                       allocator), then the saved words are stored: a swap, the argument's destructor frees the old
+//   copy constructor    moves: the source keeps its allocator and kind, loses elements, end and capacity
+//   destructor          end = elements, then Free through the allocator when both are set. An element type with a
+//                       destructor uses the out-of-line one (specialise ~AllocMoveArray to call it)
+#ifndef NW_UT_ALLOCMOVEARRAY_G6T881_H
+#define NW_UT_ALLOCMOVEARRAY_G6T881_H
+#include "types.h"
+#include "nw_ut_MoveArray_g6t697.h"
+
+namespace nw { namespace ut {
+
+// the allocator-first array of this family: allocator, elements, end, 30-bit capacity + 2-bit kind
+template <typename T>
+class AllocMoveArray {
+public:
+    AllocMoveArray() : m_Allocator(0), m_Elements(0), m_End(0) { m_Size.m_Capacity = 0; m_Size.m_Kind = ARRAY_WRAPPER; }
+    explicit AllocMoveArray(os::IAllocator *allocator)
+        : m_Allocator(allocator), m_Elements(0), m_End(0) { m_Size.m_Capacity = 0; m_Size.m_Kind = ARRAY_VARIABILITY; }
+    AllocMoveArray(s32 count, os::IAllocator *allocator) : m_Allocator(allocator) {
+        if (count == 0) {
+            m_Elements = 0;
+        } else {
+            m_Elements = static_cast<T *>(allocator->Alloc(sizeof(T) * count, 0x20));
+        }
+        m_End = m_Elements;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | count;
+        m_Size.m_Kind = ARRAY_WRAPPER;
+    }
+    // copying moves the storage out of the source
+    AllocMoveArray(const AllocMoveArray &other)
+        : m_Allocator(other.m_Allocator), m_Elements(other.m_Elements), m_End(other.m_End),
+          m_Size(other.m_Size) {
+        const_cast<AllocMoveArray &>(other).Release();
+    }
+    ~AllocMoveArray() {
+        m_End = m_Elements;
+        if (m_Allocator != 0 && m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+    }
+    AllocMoveArray &operator=(AllocMoveArray other) {
+        if (this != &other) {
+            os::IAllocator *allocator = other.m_Allocator;
+            T *elements = other.m_Elements;
+            T *end = other.m_End;
+            SizeBits size = other.m_Size;
+            other.m_Elements = m_Elements;
+            other.m_End = m_End;
+            other.m_Size = m_Size;
+            other.m_Allocator = m_Allocator;
+            m_Allocator = allocator;
+            m_Elements = elements;
+            m_End = end;
+            m_Size = size;
+        }
+        return *this;
+    }
+    void Release() { m_Elements = 0; m_End = 0; m_Size.m_Capacity = 0; }
+
+    os::IAllocator *m_Allocator;
+    T *m_Elements;
+    T *m_End;
+    struct SizeBits {
+        u32 m_Capacity : 30;
+        u32 m_Kind : 2;
+    };
+    union {
+        SizeBits m_Size;
+        u32 m_SizeWord;
+    };
+};
+
+} }
+#endif
