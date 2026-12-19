@@ -1,5 +1,6 @@
 #pragma once
 #include "types.h"
+#include "Vec3.h"
 // objects owned by the string-input screen; deleted through slot 1 of their vtable (D0)
 class StrInputOwned {
 public:
@@ -21,24 +22,53 @@ struct StrInputBufB {
     u8 m_220[4];
     void *m_224;             // +0x224
 };
+// g6t997 (0x00002F90): one key page of the keyboard: the character of each key
+struct StrInputPage {
+    u8 m_00[4];
+    u16 m_chars[1];          // +0x04, indexed by the key
+};
+// g6t997: dakuten / handakuten table: m_count entries; an entry turns the three characters m_from into m_to
+// (0x3000 = the empty slot)
+struct StrInputComboEntry {
+    u16 m_from[3];
+    u16 m_to[3];
+    u8 m_0c[0x18 - 0x0C];
+};
+struct StrInputCombo {
+    u16 m_count;
+    StrInputComboEntry m_e[1];   // +0x02
+};
+struct StrInputTables {
+    StrInputPage *m_pages[8];    // indexed by the page number (see 0x00002F90)
+    StrInputCombo *m_combo[2];   // +0x20: [0] dakuten (U+309B), [1] handakuten (U+309C)
+};
 struct StrInputHolder {
     StrInputBufA *m_a;       // +0x00
     StrInputBufB *m_b;       // +0x04
+    StrInputTables *m_tables;    // +0x08
+    u16 m_c;                 // +0x0C: the three characters a combination works on
+    u16 m_e;                 // +0x0E
+    u16 m_10;                // +0x10
 };
 struct StrInputInner {
     void **m_0;              // +0x00 (+0x04 in the screen)
     u8 m_04[0x18 - 0x04];
     u32 m_18;                // +0x18
-    u8 m_1c[0x48 - 0x1C];
-    u32 m_48;                // +0x48
-    u8 m_4c[4];
+    u8 m_1c[0x24 - 0x1C];
+    u16 m_chars[(0x48 - 0x24) / 2];  // +0x24: the typed text
+    u32 m_48;                // +0x48: nonzero = the kana pages (page from m_5c + m_50)
+    u32 m_4c;                // +0x4C: the page when m_48 == 0
     u32 m_50;                // +0x50
+    u16 m_count;             // +0x54: characters typed
+    u16 m_pending;           // +0x56
+    u32 m_max;               // +0x58
+    u32 m_5c;                // +0x5C
 };
 struct StrInputScreen {
     u8 m_00[4];
     StrInputInner m_in;      // +0x04
-    u8 m_50[0x64 - 0x04 - sizeof(StrInputInner)];
     StrInputHolder *m_64;    // +0x64
+    u8 m_68[4];              // +0x68: passed by address to 0x00003E18
 };
 // the key-entry screen of sub_DllStrInput_00003F78 (used members only)
 struct StrInputKeys {
@@ -52,3 +82,14 @@ struct StrInputKeys {
 extern u8 data_DllStrInput_00007010[];
 extern u8 data_DllStrInput_00007734[];
 extern u8 data_DllStrInput_00007744[];
+extern const u32 data_DllStrInput_00007154[];    // g6t997: pane id of the cursor after N characters
+// g6t997: helpers of 0x00002F90 (types from the call sites)
+extern "C" void sub_DllStrInput_000001B0(void *lyt, s32 group, s32 anim, s32 frame);
+extern "C" void sub_DllStrInput_000001B8(Vec3 *out, void *lyt, s32 group, u32 pane);
+extern "C" void sub_DllStrInput_000001C0(void *lyt, s32 group, s32 pane, const Vec3 *pos);
+extern "C" void sub_DllStrInput_00003338(StrInputScreen *self, u16 ch);
+extern "C" void sub_DllStrInput_000033E0(StrInputScreen *self, u16 ch);
+extern "C" void sub_DllStrInput_000034EC(StrInputScreen *self);
+extern "C" void sub_DllStrInput_00003574(StrInputScreen *self);
+extern "C" void sub_DllStrInput_0000371C(StrInputBufA *a, u32 count, s32 c);
+extern "C" void sub_DllStrInput_00003E18(StrInputBufA *a, s32 group, u16 *chars, s32 at, u8 *ctx);
