@@ -29,7 +29,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_18[0x10];
+    u8 unk_20[0x8];
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 2 fn
     Unk_DllContestVtable_000152F0_Poly *m_30;  // +0x30, 4 fn, slots called 0x4,0xc,0x10

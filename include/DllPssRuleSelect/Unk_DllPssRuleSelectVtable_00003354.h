@@ -38,7 +38,6 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_18[0x8];
     u32 m_20;  // +0x20, 1 fn
     Unk_DllPssRuleSelectVtable_00003354_Poly *m_24;  // +0x24, 3 fn, slots called 0x3c
 };
