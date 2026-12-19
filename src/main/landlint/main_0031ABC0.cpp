@@ -83,9 +83,9 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_main_00183FA0(...);
 
-extern s32 data_0061E0BC;
+#include "main/gfx_CommandCursor.h"
 
 extern "C" void sub_main_0031ABC0(void) {
     sub_main_00183FA0(data_0061E0BC, &data_0062AD1C, 0x170);
-    data_0061E0BC += 0x170;
+    data_0061E0BC += 0x170 / sizeof(u32);
 }

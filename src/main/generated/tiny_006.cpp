@@ -75,7 +75,7 @@ extern "C" u8 data_005F63F4[];
 extern "C" u8 data_00631208[];
 u32 sub_00160294(u8 *);
 u32 sub_0016035C(u8 *);
-extern "C" u8 data_0061E0BC[];
+#include "main/gfx_CommandCursor.h"
 u8 *sub_00124330(u8 *);
 u32 sub_00146078();
 u32 sub_001CF3AC(u32, u32, u32);
@@ -415,7 +415,8 @@ void sub_0050CAC8()
 //! 0x0050D754 sub_0050D754
 void sub_0050D754(u32 a0)
 {
-    *(u32 *)data_0061E0BC = (a0 + *(u32 *)data_0061E0BC);
+    // advance the cursor by a0 bytes
+    data_0061E0BC = reinterpret_cast<u32 *>(reinterpret_cast<u8 *>(data_0061E0BC) + a0);
 }
 
 //! 0x0050DE40 sub_0050DE40

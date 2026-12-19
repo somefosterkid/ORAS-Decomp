@@ -253,8 +253,8 @@ u32 sub_00336B88(u8 *);
 u32 sub_00136EEC(u8 *);
 u32 sub_001498F4(u32, u32);
 u32 sub_00149BCC(u32);
-extern "C" u8 data_0061E0BC[];
-u32 sub_00338154(u32, u32, u32);
+#include "main/gfx_CommandCursor.h"
+u32 *sub_00338154(u32, u32 *, u32);
 u32 sub_00339D30();
 u32 sub_0017100C(u8 *);
 u32 sub_002A7F00(u8 *, u32);
@@ -2319,10 +2319,10 @@ void sub_00337D60()
 }
 
 //! 0x00338134 sub_00338134
-u32 sub_00338134(u32 a0, u32 a1)
+u32 *sub_00338134(u32 a0, u32 a1)
 {
-    u32 v0 = sub_00338154(a0, *(u32 *)data_0061E0BC, a1);
-    *(u32 *)data_0061E0BC = v0;
+    u32 *v0 = sub_00338154(a0, data_0061E0BC, a1);
+    data_0061E0BC = v0;
     return v0;
 }
 

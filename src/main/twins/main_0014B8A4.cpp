@@ -181,7 +181,7 @@ extern "C" u8 data_006173F0[];
 extern "C" u8 data_00617268[];
 extern "C" u8 data_00617274[];
 u32 sub_001176FC(u8 *, u32, u32, u32);
-extern "C" u8 data_0061E0BC[];
+#include "main/gfx_CommandCursor.h"
 extern "C" u8 data_0068A878[];
 u32 sub_001176FC(u8 *, u32, u32);
 extern "C" u8 data_00695D60[];
@@ -458,7 +458,7 @@ u32 sub_001609E0();
 u32 sub_001788F4(u8 *, u32, u32, u32);
 u32 sub_0020BB34();
 
-void sub_0014B8A4(u32 a0)
+void sub_0014B8A4(u32 *a0)
 {
-    *(u32 *)data_0061E0BC = a0;
+    data_0061E0BC = a0;
 }
