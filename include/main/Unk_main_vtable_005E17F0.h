@@ -81,6 +81,8 @@ public:
     s32 sub_004925E0(s32 id, s32 nth);   // slot 33
     Unk_main_005E17F0_Info* GetInfo();
     void sub_0049411C(u32 arg);   // slot 21
+    void sub_00493B74();
+    void sub_00493F1C(u32 a, u32 b, s32 value, s32 id);
     s16 sub_00492F14(s32 id);   // slot 34
     void sub_0049356C();   // slot 9
     void sub_004934F4();
@@ -133,6 +135,9 @@ public:
 };
 
 Unk_main_005E17F0_Buffer sub_00498E08();
+// g6t912: the record queries of sub_00493B74 (twins of sub_0049958C / sub_00499328 of Unk_main_vtable_005E1940)
+void sub_00498610(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, u32 zero2);
+void sub_00498388(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** list, s32* a, s32* b);
 void sub_003BED24(Unk_main_005E17F0_Handle* handle, u32 flag);
 void sub_0039752C(void* object, void* other);
 

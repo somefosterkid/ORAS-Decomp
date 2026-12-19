@@ -32,7 +32,10 @@ struct Unk_main_005E17F0_Handle;
 
 // 64-byte block copied as plain words
 struct Unk_main_005E17F0_Buffer {
-    u32 m_words[16];
+    union {
+        u32 m_words[16];
+        s16 m_halves[32];   // g6t912: s16 record indices read at +0x0A/+0x12/+0x14 (sub_00497610, sub_00493B74)
+    };
 };
 
 // the device a screen object talks through (virtual calls only)
@@ -95,6 +98,8 @@ public:
     s32 sub_00495C58(s32 id, s32 nth);   // slot 33
     s32 sub_004964EC(s32 id, s32 nth);   // slot 35
     Unk_main_005E1940_Device* GetDevice();
+    void sub_00497610();
+    void sub_004979B8(u32 a, u32 b, s32 value, s32 id);
 
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
@@ -141,6 +146,9 @@ public:
 };
 
 Unk_main_005E17F0_Buffer sub_0049EF14();
+// g6t912: the record queries of sub_00497610 (outputs through pointers; names are guesses)
+void sub_0049958C(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, u32 zero2);
+void sub_00499328(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** list, s32* a, s32* b);
 #include "proto/sub_0038B600.h"
 #include "proto/sub_0038B928.h"
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
