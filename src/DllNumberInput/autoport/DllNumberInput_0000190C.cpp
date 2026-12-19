@@ -17,9 +17,9 @@ extern "C" undefined4 sub_DllNumberInput_0000190C(Unk_DllNumberInputVtable_00002
   Unk_DllNumberInput_Window *pUVar2;
   
   pUVar2 = param_1->m_window24;
-  *(undefined4 *)(pUVar2->unk_0 + 4) = param_2->m_14;
+  *(undefined4 *)&pUVar2->m_4 = param_2->m_14;
   uVar1 = sub_DllNumberInput_00000398();
-  *(undefined4 *)(pUVar2->unk_0 + 8) = uVar1;
+  *(undefined4 *)&pUVar2->m_8 = uVar1;
   return 1;
 }
 
