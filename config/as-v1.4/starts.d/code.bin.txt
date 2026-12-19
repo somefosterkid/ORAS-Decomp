@@ -629,13 +629,16 @@ code.bin 002EC7D8
 code.bin 002F0A40
 code.bin 002F3F24
 code.bin 002F83DC
+code.bin 002FE1A4 thumb  # g6t889 scope: Thumb code (rev2 002FED70: push/pop, bl pairs; ARM decoding is garbage)
 code.bin 0030093C
 code.bin 00300D90
 code.bin 00300E04
 code.bin 00300E08
 code.bin 003010B8
-code.bin 003018C8 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
+code.bin 003018C8 thumb  # g6t228 scope: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 0030253C
+code.bin 00302BC8 thumb  # g6t889 scope: Thumb function after the 8-byte ARM stub 00302BC0
+code.bin 00302C64 thumb  # g6t889 scope: Thumb code (rev2 003029B8, continues the Thumb function above)
 code.bin 00302EF4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 00303AF4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 00303DA4 thumb  # g6t228: Thumb code (push/bl Thumb encodings)

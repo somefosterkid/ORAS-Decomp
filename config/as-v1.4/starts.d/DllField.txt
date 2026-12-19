@@ -12,6 +12,7 @@ DllField 0002050C
 DllField 00021B20
 DllField 00025350
 DllField 0002C1B8
+DllField 00031D80  # g6t889 scope: function after the 0x31B90 one (strings between); scope body was 1936
 DllField 0003B74C
 DllField 00041BF4
 DllField 00042514
