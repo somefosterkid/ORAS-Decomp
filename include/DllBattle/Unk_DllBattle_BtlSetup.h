@@ -29,9 +29,33 @@ struct Unk_DllBattle_EntryList10 {
     Unk_DllBattle_Entry3 m_entries[10];
 };
 
+struct CmdPacketBuf;
+
+// g6t1002: the rule record whose byte +1 is 2 in the bonds check of DllBattle 0x0001F384.
+struct Unk_DllBattle_BtlRule {
+    u8 m_0;
+    u8 m_1;
+};
+
+// g6t1002: the object at BtlSetup +0x4 (passed with +0x8 to sub_DllBattle_0007969C).
+struct Unk_DllBattle_BtlMainRef {
+    u8 unk_0[0x10];
+    Unk_DllBattle_BtlRule *m_10;
+};
+
+// g6t1002: the object at BtlSetup +0xDB4; bit 0 of byte +5 is set when a move hits (0x0001F384).
+struct Unk_DllBattle_BtlHitFlags {
+    u8 unk_0[5];
+    u8 m_5;
+};
+
 // Battle setup/parameter block (names guessed; only the fields seen so far).
 struct Unk_DllBattle_BtlSetup {
-    u8 m_pad00[0x1c];
+    u8 m_pad00[0x4];
+    Unk_DllBattle_BtlMainRef *m_4;   // +0x4 (g6t1002)
+    void *m_8;                       // +0x8 (g6t1002): second argument of sub_DllBattle_0007969C
+    CmdPacketBuf *m_c;               // +0xc (g6t1002): the command buffer sub_DllBattle_0007132C/00071F78 write
+    u8 m_pad10[0x1c - 0x10];
     u32 m_1c[7];
     u8 m_pad38[0x104 - 0x38];
     s8 m_104[7];
@@ -40,12 +64,17 @@ struct Unk_DllBattle_BtlSetup {
     Unk_DllBattle_BitSet3 m_169;
     u8 m_pad16c[1];
     u8 m_16d[5];
-    u8 m_pad172[0x120c - 0x172];
+    u8 m_pad172[0xdb4 - 0x172];
+    Unk_DllBattle_BtlHitFlags *m_db4;   // +0xdb4 (g6t1002)
+    u8 m_paddb8[0x120c - 0xdb8];
     Unk_DllBattle_EntryList10 m_120c;
     u8 m_pad122a[0x1244 - 0x122a];
     Unk_DllBattle_ByteView m_1244;
-    u8 m_pad1250[0x437c - 0x1250];
-    u8 m_437c[0x467a - 0x437c];
+    u8 m_pad1250[0x4360 - 0x1250];
+    u8 m_4360[0x18];                 // +0x4360 (g6t1002): a kind byte per battle slot id (0x0001F384: 0xe asserts, 0 fails)
+    u8 m_pad4378[0x437c - 0x4378];
+    u32 m_437c;                      // +0x437c: flag word (0x40000000 tested in 0x0001F384), saved/restored via sub_DllBattle_00070FD0
+    u8 m_4380[0x467a - 0x4380];
     u8 m_467a[1];
 
     u8 f_DllBattle_0004FA68(u32 i) const;
