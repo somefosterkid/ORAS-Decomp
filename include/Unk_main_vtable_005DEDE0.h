@@ -16,7 +16,7 @@ public:
 
     // data members, from how the class's functions use this (tools/fields.py)
     u32 field_4;  // +0x4, a guess: from 4 functions
-    u32 field_8;  // +0x8, a guess: from 4 functions
+    void *field_8;  // +0x8, a guess: from 4 functions
     u8 unk_C[0x800];
     u32 m_80c;  // typeinfer: +0x80c, 2 fn
     u8 unk_810[0x200];

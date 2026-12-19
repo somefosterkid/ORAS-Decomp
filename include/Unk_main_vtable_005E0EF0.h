@@ -25,11 +25,11 @@ public:
     void *m_1c;  // +0x1c, classgrow: game access sites
     s32 m_20;  // +0x20, classgrow: game access sites
     u32 m_24;  // +0x24, classgrow: game access sites
-    s32 m_28;  // +0x28, classgrow: game access sites
+    u8 *m_28;  // +0x28, classgrow: game access sites
     u32 m_2c;  // +0x2c, classgrow: game access sites
-    s32 m_30;  // +0x30, classgrow: game access sites
+    u8 *m_30;  // +0x30, classgrow: game access sites
     u32 m_34;  // +0x34, classgrow: game access sites
-    s32 m_38;  // +0x38, classgrow: game access sites
+    u8 *m_38;  // +0x38, classgrow: game access sites
     void *m_3c;  // +0x3c, classgrow: game access sites
     u32 m_40;  // +0x40, classgrow: game access sites
     u8 m_44;  // typeinfer: +0x44, 1 fn
@@ -239,7 +239,7 @@ public:
     u8 unk_41C[0x4];
     u8 m_420;  // typeinfer: +0x420, 2 fn
     u8 unk_421[0x3];
-    s32 m_424;  // +0x424, classgrow: game access sites
+    u8 *m_424;  // +0x424, classgrow: game access sites
     void * m_428;  // typeinfer: +0x428, 2 fn
     u32 m_42c;  // +0x42c, 1 fn
     u32 m_430;  // +0x430, 1 fn

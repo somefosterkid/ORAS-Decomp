@@ -24,10 +24,10 @@ public:
     u32 field_20;  // +0x20, a guess: from 2 functions
     void *field_24;  // +0x24, a guess: a pointer, from 2 functions
     u32 field_28;  // +0x28, a guess: from 2 functions
-    u32 field_2C;  // +0x2c, a guess: from 5 functions
+    void *field_2C;  // +0x2c, a guess: from 5 functions
     u32 field_30;  // +0x30, a guess: from 3 functions
     u32 field_34;  // +0x34, a guess: from 1 function
-    u32 field_38;  // +0x38, a guess: from 5 functions
+    void *field_38;  // +0x38, a guess: from 5 functions
     u32 field_3C;  // +0x3c, a guess: from 3 functions
     u32 field_40;  // +0x40, a guess: from 1 function
     u8 field_44;  // +0x44, a guess: from 2 functions

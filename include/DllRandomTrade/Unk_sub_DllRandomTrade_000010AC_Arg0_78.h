@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllRandomTrade_000010AC_Arg0_78 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

@@ -14,7 +14,7 @@ extern "C" undefined1 sub_DllPhotoSaverSecretBase_00000594(int *param_1)
     sub_DllPhotoSaverSecretBase_00000198();
   }
   if ((param_1[0x17] != 0) &&
-     (sub_DllPhotoSaverSecretBase_00000198(), *(char *)(param_1[0x17] + 0x89) == '\x01')) {
+     (sub_DllPhotoSaverSecretBase_00000198(), *(char *)(((u8 **)param_1)[0x17] + 0x89) == '\x01')) {
     return 1;
   }
   if ((*(char *)&param_1[0x15]) != '\0') {

@@ -23,11 +23,11 @@ extern "C" undefined1 sub_main_004CDD5C(int param_1,int param_2,uint param_3)
   else {
     if (uVar3 != 2) {
       if (uVar3 == 3) {
-        uVar1 = *(undefined1 *)(puVar2[param_3 + 1] + 0xd);
+        uVar1 = *(undefined1 *)(((u8 **)puVar2)[param_3 + 1] + 0xd);
       }
       return uVar1;
     }
-    uVar3 = *(uint *)(puVar2[param_3 + 1] + 0xc);
+    uVar3 = *(uint *)(((u8 **)puVar2)[param_3 + 1] + 0xc);
   }
   return *(undefined1 *)(uVar3 + 0x19);
 }
