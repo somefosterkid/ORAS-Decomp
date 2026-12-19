@@ -9,7 +9,14 @@
 
 namespace nw { namespace gfx {
 
-struct ResTypedData { u32 m_TypeInfo; };
+// a typed object: type bits, then three self-relative pointers to its parts (copied and re-based by 0x0031875C)
+struct ResTypedPart;
+struct ResTypedData {
+    u32 m_TypeInfo;
+    ResPtr<ResTypedPart> m_Part04;
+    ResPtr<ResTypedPart> m_Part08;
+    ResPtr<ResTypedPart> m_Part0C;
+};
 struct ResTypedHandle { ResTypedData *m_Data; };
 struct ResGroupData {
     u32 m_Signature;
