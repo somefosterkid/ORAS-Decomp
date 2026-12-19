@@ -598,11 +598,11 @@ public:
     virtual void vf76(u32 a1, u32 a2);  // slot 76, DllBattle:0005E9E4; the parameters are a guess from its code (types too)
     virtual void vf77();  // slot 77, DllBattle:0003E9B0
     virtual void vf78(u32 who, Vec3 *pos, s32 *rot);  // slot 78, DllBattle:0003DD40; the fallback place of actor who: position and s32 degrees (g6t1005, sub_DllBattle_0005AA20)
-    virtual void vf79(u32 a1, u32 a2);  // slot 79, DllBattle:0003B9B0; the parameters are a guess from its code (types too)
+    virtual void vf79(Vec3 *pos, u32 side);  // slot 79, DllBattle:0003B9B0; the place of a side (g6t1005, sub_DllBattle_000588F0)
     virtual void vf80(u32 a1, u32 a2, u32 a3);  // slot 80, DllBattle:0003C1F8; the parameters are a guess from its code (types too)
     virtual bool vf81();  // slot 81, DllBattle:000D2BC0; the return type is a guess from its code
     virtual u8 vf82(u32 a1);  // slot 82, DllBattle:00078E80; the parameters are a guess (the caller passes one value)
-    virtual u32 vf83();  // slot 83, DllBattle:0004E4F0
+    virtual u32 vf83(u32 who);  // slot 83, DllBattle:0004E4F0; vf71 passes its actor id straight on (g6t1005)
     virtual void vf84(u32 a1);  // slot 84, DllBattle:000D13D0; the parameters are a guess from its code (types too)
     virtual void vf85();  // slot 85, DllBattle:0003F93C
     u32 f_0007466C(u32 mode, s32 n, u32 kind);  // DllBattle:0007466C
@@ -870,7 +870,7 @@ public:
     u8 field_6CE[6];  // +0x6ce
     u32 m_6d4;  // fieldinfer: +0x6d4, 2 fn (asm)
     u32 m_6d8;  // fieldinfer: +0x6d8, 1 fn (asm)
-    u8 unk_6DC[0x4];
+    s32 m_6dc;  // +0x6dc: the cursor over field_6CE (the side's member ids, 0xff = empty) (g6t1005, sub_DllBattle_000588F0)
     u8 m_6e0;  // +0x6e0: width from 1 function(s)
     u8 unk_6E1[0x3];
     u32 m_6e4;  // +0x6e4

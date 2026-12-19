@@ -26,7 +26,7 @@ public:
     virtual void vf16();
     virtual void vf17(Vec3 *v, s32 n);  // 0x44
     virtual void vf18();
-    virtual void *vf19();  // 0x4C: passed on to sub_DllBattle_0005907C with the turn (g6t1005, sub_DllBattle_00092650)
+    virtual Vec3 *vf19();  // 0x4C: the turn (copied whole by sub_DllBattle_0005855C; passed on to sub_DllBattle_0005907C)
     virtual void vf20();
     virtual void vf21();
     virtual void vf22(Vec3 *rot);  // 0x58: set the turn vector at once (g6t1005, sub_DllBattle_00092650)
@@ -41,7 +41,7 @@ public:
     virtual void vf31();
     virtual void vf32();
     virtual void vf33();
-    virtual void vf34();
+    virtual void vf34(s32 on);  // 0x88: called with 1 when the field is mirrored (self m_261) (g6t1005, sub_DllBattle_000588F0)
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
@@ -75,6 +75,20 @@ public:
     u8 m_17c;   // +0x17c: a size class: 0 small (0.65), 2 large (1.2), else 1.05
     u8 unk_17d[0x17];
     s8 m_194;   // +0x194: nonzero: the size comes from m_17c
+
+    // g6t1005: the size scale sub_DllBattle_0005855C / 0005AA20 use when asked to size by class (inlined 3x there)
+    f32 SizeScale() {
+        if (m_194 == 0) {
+            return m_178;
+        }
+        if (m_17c == 0) {
+            return 0.65f;
+        }
+        if (m_17c != 2) {
+            return 1.05f;
+        }
+        return 1.2f;
+    }
 };
 
 #endif
