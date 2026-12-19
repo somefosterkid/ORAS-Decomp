@@ -14,7 +14,11 @@ template <typename T> inline T *ResOffset(const s32 *field) {
 
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
-    *field = target != 0 ? static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(field)) : 0;
+    if (target != 0) {
+        *field = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(field));
+    } else {
+        *field = 0;
+    }
 }
 
 // a self-relative pointer word, as resource tables hold them
