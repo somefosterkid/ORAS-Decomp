@@ -13,6 +13,7 @@ struct Unk_DllField_vtable_00106F58_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
+    virtual s32 vf7();  // slot 7 (slotsig g6t956: game call sites)
 };
 
 // one 0x10-byte entry of the table at +0x28 of the list
