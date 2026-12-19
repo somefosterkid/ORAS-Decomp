@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_0010AFBC_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010AFBC_H
 
@@ -27,10 +27,15 @@ public:
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x7];
     void * m_58;  // +0x58, 1 fn
-    u8 unk_5C[0x4];
+    f32 m_5c;  // +0x5c, classgrow: game access sites
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 1 fn
-    u8 unk_68[0x28];
+    f32 m_68;  // +0x68, classgrow: game access sites
+    u8 unk_6C[0x14];
+    u32 m_80;  // +0x80, classgrow: game access sites
+    u8 unk_84[0x4];
+    u32 m_88;  // +0x88, classgrow: game access sites
+    u8 unk_8C[0x4];
     u32 m_90;  // +0x90, 1 fn
     u8 unk_94[0x4];
     u8 m_98;  // +0x98, 1 fn

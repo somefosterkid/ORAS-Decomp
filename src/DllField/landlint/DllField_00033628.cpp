@@ -1,7 +1,7 @@
 //! DllField:0x00033628 sub_DllField_00033628
 #include "types.h"
 #include "proto/_ZnajP17Unk_DllField_Heap.h"
-#include "DllField/Unk_sub_DllField_00033628_Arg0.h"
+#include "DllField/Unk_DllField_struct_00033494.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -14,7 +14,7 @@ extern "C" s32 sub_DllField_00000280(...);
 
 
 
-extern "C" void sub_DllField_00033628(Unk_sub_DllField_00033628_Arg0 *arg0) {
+extern "C" void sub_DllField_00033628(Unk_DllField_struct_00033494 *arg0) {
     s32 var_r0;
     s32 var_r0_2;
 

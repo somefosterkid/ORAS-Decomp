@@ -1,6 +1,6 @@
 //! 0x004B24D0 sub_main_004B24D0
 #include "types.h"
-#include "main/Unk_sub_main_004B24D0_Arg0.h"
+#include "main/Unk_main_struct_004B24D0.h"
 #include "main/Unk_sub_main_004B24D0_Arg2.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 
 extern "C" s32 sub_main_00100218(...);
 
-extern "C" s32 sub_main_004B24D0(Unk_sub_main_004B24D0_Arg0 *arg0, u8 *arg1, Unk_sub_main_004B24D0_Arg2 *arg2) {
+extern "C" s32 sub_main_004B24D0(Unk_main_struct_004B24D0 *arg0, u8 *arg1, Unk_sub_main_004B24D0_Arg2 *arg2) {
     s32 var_r0;
 
     if ((sub_main_00100218(arg0, arg1, 6) == 0) && (arg0->m_18 == arg2->m_c) && (arg0->m_10 == arg2->m_4) && (arg0->m_14 == arg2->m_8)) {

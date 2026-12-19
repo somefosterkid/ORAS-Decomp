@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F284_H
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F284_H
 
@@ -51,12 +51,17 @@ public:
     u8 unk_67[0x9];
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 2 fn
-    u8 unk_78[0x4];
+    void *m_78;  // +0x78, classgrow: game access sites
     u8 m_7c;  // +0x7c, 2 fn
-    u8 unk_7D[0xb];
+    u8 unk_7D[0x3];
+    void *m_80;  // +0x80, classgrow: game access sites
+    u32 m_84;  // +0x84, classgrow: game access sites
     void * m_88;  // +0x88, 1 fn
     u16 m_8c;  // +0x8c, 1 fn
-    u8 unk_8E[0x27];
+    u16 m_8e;  // +0x8e, classgrow: game access sites
+    u32 m_90;  // +0x90, classgrow: game access sites
+    u32 m_94;  // +0x94, classgrow: game access sites
+    u8 unk_98[0x1d];
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x36];
 };

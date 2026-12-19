@@ -2,7 +2,7 @@
 #include "types.h"
 #include "proto/sub_main_002BD6FC.h"
 #include "proto/sub_main_002BBD74.h"
-#include "main/Unk_sub_main_002C0124_Arg1.h"
+#include "main/Unk_main_struct_002BBD74_A1.h"
 #include "main/Unk_sub_main_002C0124_Arg0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_main_002C0124(Unk_sub_main_002C0124_Arg0 *arg0, Unk_sub_main_002C0124_Arg1 *arg1) {
+extern "C" void sub_main_002C0124(Unk_sub_main_002C0124_Arg0 *arg0, Unk_main_struct_002BBD74_A1 *arg1) {
     if (!((arg1->m_0 != 9) || (arg0->m_294d != 1))) {
         sub_main_002BD6FC(arg0->m_1184, &arg1->m_c, arg1->m_a);
     } else {

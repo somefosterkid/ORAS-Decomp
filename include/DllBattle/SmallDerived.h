@@ -28,7 +28,8 @@ struct Unk_DllBattle_vtable_000E4E74 : Unk_DllBattle_vtable_000E623C {
     virtual void vf7();
     virtual void vf8();
     Unk_DllBattle_vtable_000E4E74();
-    u8 unk_20[0x8];  // typeinfer: highest offset the code touches
+    u32 m_20;  // +0x20, classgrow: game access sites
+    void *m_24;  // +0x24, classgrow: game access sites
 };
 
 struct Unk_DllBattle_vtable_000E55D0 : Unk_DllBattle_vtable_000E623C {

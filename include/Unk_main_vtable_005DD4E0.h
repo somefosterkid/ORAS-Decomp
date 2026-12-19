@@ -8,7 +8,9 @@ class Unk_main_vtable_005DD4E0 : public Unk_main_TaggedBase {
 public:
     int Check(u32 arg);
     void Release();
-    u8 unk_28[0x4];  // typeinfer: object size from the allocation sites
+    u8 m_28;  // +0x28, classgrow: game access sites
+    u8 m_29;  // +0x29, classgrow: game access sites
+    u8 unk_2A[0x2];
 };
 
 class Unk_main_vtable_005DD534 : public Unk_main_TaggedBase {

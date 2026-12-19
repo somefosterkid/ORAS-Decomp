@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPOROCCASE_VTABLE_000109FC_H
 #define INCLUDE_UNK_DLLPOROCCASE_VTABLE_000109FC_H
 
@@ -69,7 +69,7 @@ public:
     u32 m_78;  // +0x78, 1 fn
     u8 unk_7C[0x4];
     void * m_80;  // +0x80, 2 fn
-    u8 unk_84[0x4];
+    u32 m_84;  // +0x84, classgrow: game access sites
     void * m_88;  // +0x88, 1 fn
     Unk_DllPorocCase_vtable_000109FC_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_000109FC_Poly *m_90;  // +0x90, 2 fn, slots called 0x4

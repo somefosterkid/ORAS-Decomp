@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_DllBattle_struct_000648E8 {
-    u8 unk_0[0x4];
+    void *m_0;  // +0x0, classgrow: game access sites
     s32 m_4;
     s32 m_8;
     s32 m_c;
@@ -16,7 +16,10 @@ struct Unk_DllBattle_struct_000648E8 {
     u32 m_20;
     u32 m_24;
     u32 m_28;
-    u8 unk_2C[0x84];
+    u8 unk_2C[0x78];
+    f32 m_a4;  // +0xa4, classgrow: game access sites
+    f32 m_a8;  // +0xa8, classgrow: game access sites
+    u32 m_ac;  // +0xac, classgrow: game access sites
 };
 
 #endif

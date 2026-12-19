@@ -23,7 +23,9 @@ struct Unk_main_vtable_005DE400 {
     u32 m_14;   // +0x14 [str]
     void* m_18;   // +0x18 [ldr,str]
     void* m_1c;   // +0x1c [ldr,str]
-    u8 unk_20[0x8];  // typeinfer: object size from the allocation sites
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u16 m_24;  // +0x24, classgrow: game access sites
+    u16 m_26;  // +0x26, classgrow: game access sites
 };
 
 #endif

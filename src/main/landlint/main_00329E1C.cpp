@@ -2,7 +2,7 @@
 #include "types.h"
 #include "proto/sub_main_00329C5C.h"
 #include "main/sub_main_003016E0.h"
-#include "main/Unk_sub_main_00329E1C_Arg0.h"
+#include "main/Unk_main_struct_00329C5C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" Unk_sub_main_00329E1C_Arg0 *sub_main_00329E1C(Unk_sub_main_00329E1C_Arg0 *arg0, s32 arg1, s32 arg2) {
+extern "C" Unk_main_struct_00329C5C *sub_main_00329E1C(Unk_main_struct_00329C5C *arg0, s32 arg1, s32 arg2) {
     arg0->m_0 = 0;
     arg0->m_4 = 0;
     arg0->m_8 = 0;

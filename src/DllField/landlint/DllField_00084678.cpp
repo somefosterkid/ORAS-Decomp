@@ -3,14 +3,14 @@
 #include "proto/sub_DllField_000009B8.h"
 #include "DllField/Unk_sub_DllField_00084678_temp_r0.h"
 #include "DllField/Unk_sub_DllField_00084678_Arg0.h"
-#include "DllField/Unk_sub_DllField_00084678_Arg1.h"
+#include "DllField/Unk_DllField_struct_00083FE8_A1.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
 
-extern "C" void sub_DllField_00084678(Unk_sub_DllField_00084678_Arg0 *arg0, Unk_sub_DllField_00084678_Arg1 *arg1) {
+extern "C" void sub_DllField_00084678(Unk_sub_DllField_00084678_Arg0 *arg0, Unk_DllField_struct_00083FE8_A1 *arg1) {
     Unk_sub_DllField_00084678_temp_r0 *temp_r0;
 
     if (arg0->m_1d8 != 0) {

@@ -5,13 +5,28 @@
 #include "types.h"
 
 struct Unk_DllField_struct_00068A04 {
-    u8 unk_0[0x28];
+    u8 unk_0[0x4];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u8 unk_8[0xc];
+    u32 m_14;  // +0x14, classgrow: game access sites
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u32 m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_20[0x8];
     u32 m_28;
-    u8 unk_2C[0x24];
+    u8 unk_2C[0x4];
+    void *m_30;  // +0x30, classgrow: game access sites
+    u32 m_34;  // +0x34, classgrow: game access sites
+    u32 m_38;  // +0x38, classgrow: game access sites
+    void *m_3c;  // +0x3c, classgrow: game access sites
+    u8 unk_40[0x4];
+    u32 m_44;  // +0x44, classgrow: game access sites
+    u8 m_48;  // +0x48, classgrow: game access sites
+    u8 unk_49[0x7];
     u32 m_50;
-    u8 unk_54[0x4];
+    u32 m_54;  // +0x54, classgrow: game access sites
     u16 m_58;
-    u8 unk_5A[0x2];
+    u8 m_5a;  // +0x5a, classgrow: game access sites
+    u8 m_5b;  // +0x5b, classgrow: game access sites
 };
 
 #endif

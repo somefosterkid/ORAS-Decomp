@@ -13,7 +13,8 @@ struct Unk_main_vtable_005DA864 : public Unk_main_RootObject {
     virtual void vf2();
 
     u8 m_4;   // +0x4 [ldrb,strb]
-    u8 unk_5[0xb];
+    u8 unk_5[0x9];
+    u16 m_e;  // +0xe, classgrow: game access sites
     u32 m_10;   // +0x10 [str]
     u8 unk_14[0x1c];
     u32 m_30;   // +0x30 [str]

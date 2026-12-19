@@ -4,14 +4,14 @@
 #include "main/sub_main_0013015C.h"
 #include "main/sub_main_0014298C.h"
 #include "main/sub_main_0050D870.h"
-#include "main/Unk_sub_main_00371A18_Arg0.h"
+#include "main/Unk_main_struct_0011D71C.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
 
-extern "C" void sub_main_00371A18(Unk_sub_main_00371A18_Arg0 *param_1) {
+extern "C" void sub_main_00371A18(Unk_main_struct_0011D71C *param_1) {
   int iVar1;
   
   if (param_1->m_15 != '\0') {

@@ -40,13 +40,21 @@ public:
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
-    u8 unk_4[0xc];
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn
     Unk_DllPorocCase_vtable_00010ADC_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u8 unk_1C[0x4];
+    u8 m_20;  // +0x20, classgrow: game access sites
+    u8 m_21;  // +0x21, classgrow: game access sites
+    u8 unk_22[0xa];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x22];
+    u8 unk_2E[0x2];
+    u32 m_30;  // +0x30, classgrow: game access sites
+    u8 unk_34[0x1c];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u8 unk_58[0x4];
@@ -65,17 +73,27 @@ public:
     u32 *m_8c;  // +0x8c, 1 fn
     void * m_90;  // +0x90, 1 fn
     void * m_94;  // +0x94, 1 fn
-    u8 unk_98[0x8];
+    u32 m_98;  // +0x98, classgrow: game access sites
+    u32 m_9c;  // +0x9c, classgrow: game access sites
     u32 m_a0;  // +0xa0, 1 fn
     u32 m_a4;  // +0xa4, 1 fn
     s16 m_a8;  // +0xa8, 1 fn
     s16 m_aa;  // +0xaa, 1 fn
-    u8 unk_AC[0x8];
+    u16 m_ac;  // +0xac, classgrow: game access sites
+    u16 m_ae;  // +0xae, classgrow: game access sites
+    u16 m_b0;  // +0xb0, classgrow: game access sites
+    u16 m_b2;  // +0xb2, classgrow: game access sites
     s16 m_b4;  // +0xb4, 1 fn
     s16 m_b6;  // +0xb6, 1 fn
-    u8 unk_B8[0x8];
+    u8 m_b8;  // +0xb8, classgrow: game access sites
+    u8 unk_B9[0x3];
+    Unk_DllPorocCase_vtable_00010ADC *m_bc;  // +0xbc, classgrow: game access sites
     Unk_DllPorocCase_vtable_00010ADC_Poly *m_c0;  // +0xc0, 2 fn, slots called 0x4,0x8
-    u8 unk_C4[0xc];
+    u32 m_c4;  // +0xc4, classgrow: game access sites
+    u32 m_c8;  // +0xc8, classgrow: game access sites
+    s16 m_cc;  // +0xcc, classgrow: game access sites
+    u8 m_ce;  // +0xce, classgrow: game access sites
+    u8 unk_CF[0x1];
     void (Unk_DllPorocCase_vtable_00010ADC::*m_d0)();  // +0xd0 (pointer to member function, 8 bytes on 32-bit)
     u32 m_d8;  // +0xd8, 3 fn
     s16 m_dc;  // +0xdc, 1 fn

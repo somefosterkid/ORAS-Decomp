@@ -45,7 +45,7 @@ public:
     void* m_30;  // +0x30, 1 fn
     Unk_DllHologramMail_vtable_0000EF70_Poly *m_34;  // +0x34, 2 fn, slots called 0x4
     u8 m_38;  // +0x38, 3 fn
-    u8 unk_39[0x1];
+    u8 m_39;  // +0x39, classgrow: game access sites
     u8 m_3a;  // +0x3a, 1 fn
     u8 unk_3B[0x1];
     Unk_DllHologramMail_vtable_0000EF70_Item* m_3c;  // +0x3c, 1 fn

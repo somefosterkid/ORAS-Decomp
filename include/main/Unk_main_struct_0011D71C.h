@@ -6,11 +6,11 @@
 
 struct Unk_main_struct_0011D71C {
     s32 m_0;
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, classgrow: game access sites
     s32 m_8;
-    u8 unk_C[0x4];
+    u32 m_c;  // +0xc, classgrow: game access sites
     s32 m_10;
-    u8 unk_14[0x1];
+    u8 m_14;  // +0x14, classgrow: game access sites
     char m_15;
     u8 unk_16[0x2];
 };

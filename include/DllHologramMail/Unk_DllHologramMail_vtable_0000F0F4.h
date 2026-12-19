@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F0F4_H
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F0F4_H
 
@@ -51,7 +51,8 @@ public:
     virtual void vf24();  // slot 24
     u8 unk_4[0x10];
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u8 unk_1C[0x10];
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, 4 fn
     u8 unk_2E[0x22];
@@ -72,7 +73,7 @@ public:
     void * m_88;  // +0x88, 5 fn
     Unk_DllHologramMail_vtable_0000F0F4_Poly *m_8c;  // +0x8c, 4 fn, slots called 0x18,0x1c,0x24
     u32 m_90;  // +0x90, 1 fn
-    u8 unk_94[0x4];
+    void *m_94;  // +0x94, classgrow: game access sites
     void * m_98;  // +0x98, 3 fn
     u32 m_9c;  // +0x9c, 1 fn
     u8 m_a0;  // +0xa0, 1 fn

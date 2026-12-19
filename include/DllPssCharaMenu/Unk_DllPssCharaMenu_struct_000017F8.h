@@ -5,13 +5,22 @@
 #include "types.h"
 
 struct Unk_DllPssCharaMenu_struct_000017F8 {
-    u8 unk_0[0xB5];
+    u8 unk_0[0x10];
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u8 unk_14[0x70];
+    void *m_84;  // +0x84, classgrow: game access sites
+    u8 unk_88[0x4];
+    u32 m_8c;  // +0x8c, classgrow: game access sites
+    u8 unk_90[0x1c];
+    u32 m_ac;  // +0xac, classgrow: game access sites
+    u8 unk_B0[0x5];
     s8 m_b5;
     u8 unk_B6[0x8];
     u8 m_be;
-    u8 unk_BF[0x2D];
+    u8 m_bf;  // +0xbf, classgrow: game access sites
+    u8 unk_C0[0x2c];
     s32 m_ec;
-    u8 unk_F0[0x4];
+    void *m_f0;  // +0xf0, classgrow: game access sites
 };
 
 #endif

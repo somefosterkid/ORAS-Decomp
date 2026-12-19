@@ -5,9 +5,11 @@
 #include "types.h"
 
 struct Unk_main_struct_0018EBA4 {
-    u8 unk_0[0x4];
+    u32 m_0;  // +0x0, classgrow: game access sites
     s8 m_4;
-    u8 unk_5[0x63];
+    u8 unk_5[0x23];
+    u32 m_28;  // +0x28, classgrow: game access sites
+    u8 unk_2C[0x3c];
     s32 m_68;
 };
 

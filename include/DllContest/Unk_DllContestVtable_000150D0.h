@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLCONTESTVTABLE_000150D0_H
 #define INCLUDE_UNK_DLLCONTESTVTABLE_000150D0_H
 
@@ -154,7 +154,10 @@ public:
     Unk_DllContestVtable_000150D0_Poly *m_84;  // +0x84, 41 fn, slots called 0x10
     u8 unk_88[0x7c];
     Unk_DllContestVtable_000150D0_Poly *m_104;  // +0x104, 1 fn, slots called 0x110
-    u8 unk_108[0x144];
+    u8 unk_108[0x128];
+    u32 m_230;  // +0x230, classgrow: game access sites
+    u8 unk_234[0x14];
+    u32 m_248;  // +0x248, classgrow: game access sites
     u32 m_24c;  // +0x24c, 1 fn
     u32 m_250;  // +0x250, 1 fn
     u8 unk_254[0x1];
@@ -176,7 +179,10 @@ public:
     u8 unk_290[0x20];
     u32 m_2b0;  // +0x2b0, 3 fn
     void * m_2b4;  // +0x2b4, 1 fn
-    u8 unk_2B8[0x28];
+    u8 unk_2B8[0x1c];
+    u32 m_2d4;  // +0x2d4, classgrow: game access sites
+    u32 m_2d8;  // +0x2d8, classgrow: game access sites
+    u8 unk_2DC[0x4];
     u32 m_2e0;  // +0x2e0, 3 fn
     u32 m_2e4;  // +0x2e4, 3 fn
     u8 unk_2E8[0x3e4];

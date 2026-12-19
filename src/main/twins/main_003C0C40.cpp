@@ -1,7 +1,7 @@
 //! 0x003C0C40 sub_main_003C0C40
 // fuzzy twin of DllKawaigari:0x00037DE4 sub_DllKawaigari_00037DE4 (tools/g6/fuzzytwin.py, similarity 1.000)
 #include "types.h"
-#include "DllKawaigari/Unk_sub_DllKawaigari_00037DE4_Arg0.h"
+#include "DllKawaigari/Unk_DllKawaigari_struct_00037C74_A1.h"
 #include "DllKawaigari/Unk_sub_DllKawaigari_00037DE4_temp_r0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -14,7 +14,7 @@ extern "C" s32 sub_main_0010FBC4(...);
 
 
 
-extern "C" Unk_sub_DllKawaigari_00037DE4_Arg0 *sub_main_003C0C40(Unk_sub_DllKawaigari_00037DE4_Arg0 *arg0) {
+extern "C" Unk_DllKawaigari_struct_00037C74_A1 *sub_main_003C0C40(Unk_DllKawaigari_struct_00037C74_A1 *arg0) {
     Unk_sub_DllKawaigari_00037DE4_temp_r0 *temp_r0;
 
     arg0->m_c0 = 0;

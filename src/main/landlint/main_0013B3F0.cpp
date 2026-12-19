@@ -1,7 +1,7 @@
 //! 0x0013B3F0 sub_main_0013B3F0
 #include "types.h"
 #include "proto/sub_main_00145C20.h"
-#include "main/Unk_sub_main_0013B3F0_Arg0.h"
+#include "main/Unk_main_struct_0013B394.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -12,7 +12,7 @@ extern "C" s32 sub_0016035C(...);
 
 
 
-extern "C" s32 sub_main_0013B3F0(Unk_sub_main_0013B3F0_Arg0 *arg0) {
+extern "C" s32 sub_main_0013B3F0(Unk_main_struct_0013B394 *arg0) {
     u8 *temp_r5;
     s32 var_r0;
 

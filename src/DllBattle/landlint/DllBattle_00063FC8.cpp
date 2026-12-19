@@ -1,14 +1,14 @@
 //! DllBattle:0x00063FC8 sub_DllBattle_00063FC8
 #include "types.h"
 #include "proto/sub_DllBattle_00063FA0.h"
-#include "DllBattle/Unk_sub_DllBattle_00063FC8_Arg0.h"
+#include "DllBattle/Unk_DllBattle_struct_0001E45C_A1.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
 
-extern "C" void sub_DllBattle_00063FC8(Unk_sub_DllBattle_00063FC8_Arg0 *arg0) {
+extern "C" void sub_DllBattle_00063FC8(Unk_DllBattle_struct_0001E45C_A1 *arg0) {
     arg0->m_152 = 0U;
     sub_DllBattle_00063FA0(&arg0->m_11c, &arg0->m_116);
     if (arg0->m_11c != 0) {

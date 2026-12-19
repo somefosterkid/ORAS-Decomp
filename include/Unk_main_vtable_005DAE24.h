@@ -22,7 +22,23 @@ public:
     Unk_main_vtable_005DAE24(u32 a1, Unk_main_vtable_005D66D0 *a2);  // ctor code.bin:002BAF30
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u8 unk_4[0x9c];
+    u8 unk_4[0x1];
+    u8 m_5;  // +0x5, classgrow: game access sites
+    u8 unk_6[0x1];
+    u8 m_7;  // +0x7, classgrow: game access sites
+    u8 unk_8[0x2];
+    u16 m_a;  // +0xa, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u8 unk_14[0x2];
+    u16 m_16;  // +0x16, classgrow: game access sites
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u32 m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_20[0x1f];
+    u8 m_3f;  // +0x3f, classgrow: game access sites
+    u8 unk_40[0x40];
+    u32 m_80;  // +0x80, classgrow: game access sites
+    u8 unk_84[0x1c];
     u32 m_a0;  // +0xa0 (g6t397) slot word: low 4 bits = entry index, rest >> 4 = sub-index
     u32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
     u32 m_a8;  // fieldinfer: +0xa8, 1 fn (asm)

@@ -9,7 +9,8 @@ struct Unk_DllBattle_struct_00034F4C {
     u8 m_4;
     u8 unk_5[0x37];
     s32 m_3c;
-    u8 unk_40[0x4];
+    u8 m_40;  // +0x40, classgrow: game access sites
+    u8 unk_41[0x3];
 };
 
 #endif

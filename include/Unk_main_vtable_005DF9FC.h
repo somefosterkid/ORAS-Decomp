@@ -13,7 +13,12 @@ public:
     void* m_c;
     u32 m_10;
     u32 m_14;
-    u8 unk_18[0x10];  // typeinfer: object size from the allocation sites
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u16 m_1c;  // +0x1c, classgrow: game access sites
+    u16 m_1e;  // +0x1e, classgrow: game access sites
+    u16 m_20;  // +0x20, classgrow: game access sites
+    u16 m_22;  // +0x22, classgrow: game access sites
+    u8 unk_24[0x4];
 };
 
 #endif

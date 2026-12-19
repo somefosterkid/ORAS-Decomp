@@ -12,7 +12,7 @@ struct Unk_main_struct_00164D14 {
     s32 m_10;
     s32 m_14;
     s32 m_18;
-    u8 unk_1C[0x4];
+    u32 m_1c;  // +0x1c, classgrow: game access sites
 };
 
 #endif

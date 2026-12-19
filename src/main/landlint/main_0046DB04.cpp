@@ -5,7 +5,7 @@
 #include "main/Unk_sub_main_0046DB04_temp_r5.h"
 #include "main/Unk_sub_main_0046DB04_Arg1_2C.h"
 #include "main/Unk_sub_main_0046DB04_Arg1.h"
-#include "main/Unk_sub_main_0046DB04_Arg0.h"
+#include "main/Unk_main_struct_0046DB04.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_main_0046DB04(Unk_sub_main_0046DB04_Arg0 *arg0, Unk_sub_main_0046DB04_Arg1 *arg1, s8 arg2) {
+extern "C" void sub_main_0046DB04(Unk_main_struct_0046DB04 *arg0, Unk_sub_main_0046DB04_Arg1 *arg1, s8 arg2) {
     u16 temp_r1;
     u32 temp_r0;
     u8 temp_r1_2;

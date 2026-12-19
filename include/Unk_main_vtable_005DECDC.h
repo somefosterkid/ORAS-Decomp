@@ -31,7 +31,11 @@ public:
     u8 unk_4[0x8];
     u32 m_c;  // typeinfer: +0xc, 1 fn
     u32 m_10;  // typeinfer: +0x10, 1 fn
-    u8 unk_14[0x1c];
+    u8 unk_14[0xa];
+    s16 m_1e;  // +0x1e, classgrow: game access sites
+    u8 unk_20[0x4];
+    u32 m_24;  // +0x24, classgrow: game access sites
+    u8 unk_28[0x8];
     void * m_30;  // +0x30, 1 fn
     u8 unk_34[0x8];
     Unk_main_vtable_005DECDC_Poly *m_3c;  // +0x3c, 2 fn, slots called 0x1c

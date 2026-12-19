@@ -20,7 +20,7 @@ public:
     virtual void vf5();  // slot 5
     u32 m_18;  // +0x18, set by the constructor
     u32 m_1c;  // +0x1c, set by the constructor
-    u8 unk_20[0x4];
+    u32 m_20;  // +0x20, classgrow: game access sites
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, set by the constructor

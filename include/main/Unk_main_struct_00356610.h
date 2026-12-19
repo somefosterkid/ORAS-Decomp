@@ -5,9 +5,17 @@
 #include "types.h"
 
 struct Unk_main_struct_00356610 {
-    u8 unk_0[0x30];
+    u8 unk_0[0x1c];
+    void *m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_20[0xc];
+    void *m_2c;  // +0x2c, classgrow: game access sites
     s32 m_30;
-    u8 unk_34[0x10];
+    void *m_34;  // +0x34, classgrow: game access sites
+    void *m_38;  // +0x38, classgrow: game access sites
+    u8 unk_3C[0x4];
+    u8 m_40;  // +0x40, classgrow: game access sites
+    u8 m_41;  // +0x41, classgrow: game access sites
+    u8 unk_42[0x2];
 };
 
 #endif

@@ -44,7 +44,19 @@ struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf5();
-    u8 unk_2C[0x24];  // typeinfer: object size from the allocation sites
+    u16 m_2c;  // +0x2c, classgrow: game access sites
+    u8 m_2e;  // +0x2e, classgrow: game access sites
+    u8 unk_2F[0x1];
+    u8 m_30;  // +0x30, classgrow: game access sites
+    u8 m_31;  // +0x31, classgrow: game access sites
+    u8 unk_32[0x7];
+    u8 m_39;  // +0x39, classgrow: game access sites
+    u8 m_3a;  // +0x3a, classgrow: game access sites
+    u8 unk_3B[0x1];
+    u32 m_3c;  // +0x3c, classgrow: game access sites
+    u32 m_40;  // +0x40, classgrow: game access sites
+    u8 unk_44[0x8];
+    void *m_4c;  // +0x4c, classgrow: game access sites
 };
 
 #endif

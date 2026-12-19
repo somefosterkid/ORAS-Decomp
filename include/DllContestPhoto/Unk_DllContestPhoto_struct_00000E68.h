@@ -5,9 +5,11 @@
 #include "types.h"
 
 struct Unk_DllContestPhoto_struct_00000E68 {
-    u8 unk_0[0x80];
+    u8 unk_0[0x7c];
+    u8 m_7c;  // +0x7c, classgrow: game access sites
+    u8 unk_7D[0x3];
     s32 m_80;
-    u8 unk_84[0x4];
+    u32 m_84;  // +0x84, classgrow: game access sites
     s32 m_88;
 };
 

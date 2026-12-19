@@ -53,7 +53,9 @@ public:
     u8 unk_5A[0x2];
     s32 m_5c[0x17];  // +0x5c, per-page cursor
     u8 m_b8;  // +0xb8, 2 fn
-    u8 unk_B9[0x7];
+    u8 m_b9;  // +0xb9, classgrow: game access sites
+    u8 m_ba;  // +0xba, classgrow: game access sites
+    u8 unk_BB[0x5];
     u32 m_c0;  // +0xc0, 1 fn
     u32 m_c4;  // +0xc4, 1 fn
     u8 m_c8;  // +0xc8, 1 fn
@@ -62,7 +64,10 @@ public:
     u8 unk_D9[0xb];
     u8 m_e4;  // +0xe4, 1 fn
     u8 m_e5;  // +0xe5, 2 fn
-    u8 unk_E6[0x8e];
+    u8 unk_E6[0x89];
+    u8 m_16f;  // +0x16f, classgrow: game access sites
+    u8 m_170;  // +0x170, classgrow: game access sites
+    u8 unk_171[0x3];
     Unk_DllPhotoViewer_vtable_000022D8_Poly *m_174;  // +0x174, 2 fn, slots called 0x4
     void *m_178;  // +0x178, 2 fn
 };

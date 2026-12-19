@@ -21,9 +21,11 @@ public:
     void sub_00003B5C();
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0x14];
+    u8 unk_C[0x10];
+    u32 m_1c;  // +0x1c, classgrow: game access sites
     u8 m_20;  // +0x20, 1 fn
-    u8 unk_21[0x7];
+    u8 unk_21[0x3];
+    void *m_24;  // +0x24, classgrow: game access sites
     Unk_DllHologramMail_vtable_0000EF60_Poly *m_28;  // +0x28, 1 fn, slots called 0x4
     Unk_DllHologramMail_vtable_0000EF60_Poly *m_2c;  // +0x2c, 1 fn, slots called 0x4
     Unk_DllHologramMail_vtable_0000EF60_Poly **m_30;  // pairs (object, data)  // +0x30, 1 fn

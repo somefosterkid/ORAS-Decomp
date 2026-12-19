@@ -16,7 +16,8 @@ public:
 
     u32 m_4;
     void *m_8;
-    u8 unk_C[0x8];  // typeinfer: highest offset the code touches
+    u8 unk_C[0x4];
+    u32 m_10;  // +0x10, classgrow: game access sites
 };
 
 #endif

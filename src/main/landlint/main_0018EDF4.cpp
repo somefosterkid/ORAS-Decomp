@@ -2,13 +2,13 @@
 #include "types.h"
 #include "main/sub_main_00188104.h"
 #include "main/sub_main_0018F334.h"
-#include "main/Unk_sub_main_0018EDF4_Arg1.h"
+#include "main/Unk_main_struct_001805D8.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
-extern "C" void sub_main_0018EDF4(u32 param_1, Unk_sub_main_0018EDF4_Arg1 *param_2) {
+extern "C" void sub_main_0018EDF4(u32 param_1, Unk_main_struct_001805D8 *param_2) {
   u32 uVar1;
   
   param_2->m_0 = 0;

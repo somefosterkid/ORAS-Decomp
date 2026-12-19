@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSKYTRIP_VTABLE_0000DFA0_H
 #define INCLUDE_UNK_DLLSKYTRIP_VTABLE_0000DFA0_H
 
@@ -25,17 +25,20 @@ public:
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
-    u8 unk_20[0x70];
+    void *m_20;  // +0x20, classgrow: game access sites
+    u8 unk_24[0x6c];
     u32 m_90;  // +0x90, 1 fn
     u32 m_94;  // +0x94, 1 fn
     u32 m_98;  // +0x98, 1 fn
     u32 m_9c;  // +0x9c, 1 fn
     void * m_a0;  // +0xa0, 1 fn
     u8 m_a4;  // +0xa4, 1 fn
-    u8 unk_A5[0x2];
+    u8 m_a5;  // +0xa5, classgrow: game access sites
+    u8 m_a6;  // +0xa6, classgrow: game access sites
     u8 m_a7;  // +0xa7, 1 fn
     u8 m_a8;  // +0xa8, 2 fn
-    u8 unk_A9[0x7];
+    u8 unk_A9[0x3];
+    void *m_ac;  // +0xac, classgrow: game access sites
     void * m_b0;  // +0xb0, 1 fn
     void * m_b4;  // +0xb4, 2 fn
     void * m_b8;  // +0xb8, 2 fn
@@ -46,7 +49,9 @@ public:
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_cc;  // +0xcc, 1 fn, slots called 0x4
     void * m_d0;  // +0xd0, 3 fn
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_d4;  // +0xd4, 2 fn, slots called 0x10
-    u8 unk_D8[0x64];
+    u8 unk_D8[0x40];
+    void *m_118;  // +0x118, classgrow: game access sites
+    u8 unk_11C[0x20];
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_13c;  // +0x13c, 2 fn, slots called 0x4
     u32 m_140;  // +0x140, 2 fn
     u32 m_144;  // +0x144, 2 fn
@@ -54,7 +59,7 @@ public:
     u32 m_14c;  // +0x14c, 1 fn
     void * m_150;  // +0x150, 2 fn
     void * m_154;  // +0x154, 2 fn
-    u8 unk_158[0x4];
+    void *m_158;  // +0x158, classgrow: game access sites
     void * m_15c;  // +0x15c, 1 fn
     void * m_160;  // +0x160, 1 fn
     u32 m_164;  // +0x164, 1 fn
@@ -64,9 +69,12 @@ public:
     u8 m_170;  // +0x170, 1 fn
     u8 unk_171[0x3];
     u32 m_174;  // +0x174, 1 fn
-    u8 unk_178[0x8];
+    u32 m_178;  // +0x178, classgrow: game access sites
+    u8 m_17c;  // +0x17c, classgrow: game access sites
+    u8 unk_17D[0x3];
     u32 m_180;  // +0x180, 1 fn
-    u8 unk_184[0x8];
+    u8 unk_184[0x4];
+    u32 m_188;  // +0x188, classgrow: game access sites
     u32 m_18c;  // +0x18c, 1 fn
     u32 m_190;  // +0x190, 1 fn
     void * m_194;  // +0x194, 1 fn

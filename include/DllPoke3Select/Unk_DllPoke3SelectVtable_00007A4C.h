@@ -30,7 +30,10 @@ public:
     f32 m_18;  // +0x18, 1 fn
     f32 m_1c;  // +0x1c, 1 fn
     f32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0x48];
+    u8 unk_24[0x34];
+    u32 m_58;  // +0x58, classgrow: game access sites
+    u32 m_5c;  // +0x5c, classgrow: game access sites
+    u8 unk_60[0xc];
     void *m_6c;  // +0x6c, 1 fn
     u8 unk_70[0x8];
     Unk_DllPoke3SelectVtable_00007A4C_Poly *m_78;  // +0x78, 2 fn, slots called: 0x0,0x4

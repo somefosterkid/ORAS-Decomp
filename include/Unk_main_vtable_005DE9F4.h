@@ -15,7 +15,8 @@ public:
     virtual ~Unk_main_vtable_005DE9F4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf2_();  // slot 2 (typeinfer: vtable of 3 slots in the binary)
-    u8 unk_4[0x8];  // typeinfer: highest offset the code touches
+    void *m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

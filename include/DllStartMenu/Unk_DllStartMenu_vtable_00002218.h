@@ -42,9 +42,15 @@ public:
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
     u8 m_78;  // +0x78, 1 fn
-    u8 unk_79[0x2b];
+    u8 unk_79[0x3];
+    u32 m_7c;  // +0x7c, classgrow: game access sites
+    u8 unk_80[0x24];
     Unk_DllStartMenu_vtable_00002218_Poly *m_a4;  // +0xa4, 1 fn, slots called 0xc,0x10
-    u8 unk_A8[0xd];
+    u32 m_a8;  // +0xa8, classgrow: game access sites
+    u8 m_ac;  // +0xac, classgrow: game access sites
+    u8 unk_AD[0x3];
+    void *m_b0;  // +0xb0, classgrow: game access sites
+    u8 unk_B4[0x1];
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x2];
     void * m_b8;  // +0xb8, 1 fn

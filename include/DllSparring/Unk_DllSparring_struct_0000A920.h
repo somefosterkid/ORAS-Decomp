@@ -5,12 +5,14 @@
 #include "types.h"
 
 struct Unk_DllSparring_struct_0000A920 {
-    u8 unk_0[0xC];
+    void *m_0;  // +0x0, classgrow: game access sites
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, classgrow: game access sites
     s32 m_c;
     s32 m_10;
-    u8 unk_14[0x4];
+    u32 m_14;  // +0x14, classgrow: game access sites
     f32 m_18;
-    u8 unk_1C[0x4];
+    u32 m_1c;  // +0x1c, classgrow: game access sites
     s32 m_20;
     s32 m_24;
     s32 m_28;
@@ -30,7 +32,11 @@ struct Unk_DllSparring_struct_0000A920 {
     s32 m_50;
     s32 m_54;
     s32 m_58;
-    u8 unk_5C[0x1C];
+    u32 m_5c;  // +0x5c, classgrow: game access sites
+    u32 m_60;  // +0x60, classgrow: game access sites
+    u32 m_64;  // +0x64, classgrow: game access sites
+    u32 m_68;  // +0x68, classgrow: game access sites
+    u8 unk_6C[0xc];
     s32 m_78;
     s32 m_7c;
     s32 m_80;

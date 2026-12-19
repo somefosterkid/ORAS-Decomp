@@ -5,9 +5,11 @@
 #include "types.h"
 
 struct Unk_DllKawaigariArrange_struct_00005C10 {
-    u8 unk_0[0x4];
+    u32 m_0;  // +0x0, classgrow: game access sites
     s32 m_4;
-    u8 unk_8[0x28];
+    void *m_8;  // +0x8, classgrow: game access sites
+    u8 unk_C[0x20];
+    u32 m_2c;  // +0x2c, classgrow: game access sites
 };
 
 #endif

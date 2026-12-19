@@ -26,7 +26,11 @@ struct Unk_main_vtable_005DCFC0 {
     u8 unk_4[0x8];
     void* m_c;   // +0xc [ldr]
     void* m_10;   // +0x10 [ldr]
-    u8 unk_14[0x44];
+    u8 unk_14[0x19];
+    u8 m_2d;  // +0x2d, classgrow: game access sites
+    u8 unk_2E[0x12];
+    void *m_40;  // +0x40, classgrow: game access sites
+    u8 unk_44[0x14];
     u32 m_58;   // +0x58 [ldr]
     void* m_5c;   // +0x5c [ldr]
     u8 unk_60[0x14];
@@ -37,7 +41,7 @@ struct Unk_main_vtable_005DCFC0 {
     void* m_84;   // +0x84 [ldr]
     u32 m_88;   // +0x88 [ldr]
     u32 m_8c;   // +0x8c [ldr,str]
-    u8 unk_90[0x1];
+    u8 m_90;  // +0x90, classgrow: game access sites
     u8 m_91;   // +0x91 [ldrb,strb]
     u8 m_92;   // +0x92 [ldrb,strb]
     u8 m_93;   // +0x93 [ldrb,strb]

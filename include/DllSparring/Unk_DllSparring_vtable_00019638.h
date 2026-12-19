@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSPARRING_VTABLE_00019638_H
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_00019638_H
 
@@ -43,7 +43,7 @@ public:
     virtual void vf8();  // slot 8 (overrides the base)
     Unk_DllSparring_vtable_00019638_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x30,0x44,0x54,0x5c
     Unk_DllSparring_vtable_00019638_Poly *m_ac;  // +0xac, 1 fn, slots called 0x30,0x44,0x54
-    u8 unk_B0[0x4];
+    f32 m_b0;  // +0xb0, classgrow: game access sites
     f32 m_b4;  // +0xb4, 1 fn
     f32 m_b8;  // +0xb8, 1 fn
     f32 m_bc;  // +0xbc, 1 fn

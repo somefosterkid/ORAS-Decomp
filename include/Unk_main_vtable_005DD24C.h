@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD24C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD24C_H
 
@@ -43,7 +43,8 @@ public:
     virtual void vf23();  // slot 23
     virtual void vf24();  // slot 24
     virtual void vf25();  // slot 25
-    u8 unk_4[0x8];
+    u8 unk_4[0x4];
+    void *m_8;  // +0x8, classgrow: game access sites
     void * m_c;  // +0xc, 1 fn
     u8 unk_10[0x8];
     Unk_main_vtable_005DD24C_Poly *m_18;  // +0x18, 1 fn, slots called 0x14

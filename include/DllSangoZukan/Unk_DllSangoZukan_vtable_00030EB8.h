@@ -71,7 +71,9 @@ public:
     u8 unk_5D[0x3];
     u32 m_60;  // +0x60, 2 fn
     u8 m_64;  // +0x64, 2 fn
-    u8 unk_65[0x3];
+    u8 m_65;  // +0x65, classgrow: game access sites
+    u8 m_66;  // +0x66, classgrow: game access sites
+    u8 m_67;  // +0x67, classgrow: game access sites
     u8 m_68;  // +0x68, 1 fn
     u8 unk_69[0x33];
     f32 m_9c;  // +0x9c, 1 fn

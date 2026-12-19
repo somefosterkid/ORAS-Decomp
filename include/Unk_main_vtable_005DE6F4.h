@@ -14,7 +14,8 @@ public:
     virtual void vf5();  // slot 5, code.bin:001048D6
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u8 unk_4[0x10];  // +0x4: nothing seen to use it
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u8 unk_8[0xc];
     u32 field_14;  // +0x14, a guess: from 14 functions
     u8 unk_18[0x10];  // +0x18: nothing seen to use it
     u32 field_28;  // +0x28, a guess: from 2 functions

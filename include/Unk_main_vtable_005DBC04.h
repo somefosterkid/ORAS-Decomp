@@ -35,7 +35,9 @@ public:
     u8 unk_134[0x1c];
     u32 m_150;  // +0x150, 1 fn
     u32 m_154;  // +0x154, 1 fn
-    u8 unk_158[0xc];
+    f32 m_158;  // +0x158, classgrow: game access sites
+    f32 m_15c;  // +0x15c, classgrow: game access sites
+    f32 m_160;  // +0x160, classgrow: game access sites
     Unk_main_vtable_005DBC04_Poly *m_164;  // +0x164, 1 fn, slots called 0x0
     u32 m_168;  // +0x168, 1 fn
 };

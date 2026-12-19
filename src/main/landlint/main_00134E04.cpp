@@ -3,7 +3,7 @@
 #include "proto/sub_main_00154270.h"
 #include "main/sub_main_001546B4.h"
 #include "main/sub_main_00154CFC.h"
-#include "main/Unk_sub_main_00134E04_Arg0.h"
+#include "main/Unk_main_struct_00126CC8.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
@@ -12,7 +12,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 extern int data_005B0FE8;
 extern int data_005B0FF4;
-extern "C" void sub_main_00134E04(Unk_sub_main_00134E04_Arg0 *param_1) {
+extern "C" void sub_main_00134E04(Unk_main_struct_00126CC8 *param_1) {
   sub_main_00154CFC(2,&param_1->m_194);
   sub_main_00154270(0x8893,param_1->m_194);
   sub_main_001546B4(0x8893,0xc,&data_005B0FE8,0x88e4);

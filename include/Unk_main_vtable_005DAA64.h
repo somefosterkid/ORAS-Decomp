@@ -30,7 +30,8 @@ public:
     virtual void vf17() = 0;  // code.bin:004AB1A0
     virtual void vf18() = 0;  // code.bin:00243C5C
 
-    u8 m_pad4[0x54];  // +0x4
+    u8 m_4;  // +0x4, classgrow: game access sites
+    u8 m_pad5[0x53];
     u32 m_unk58;  // +0x58
     u8 m_pad5C[0x3C];  // +0x5C
     u16 m_unk98;  // +0x98

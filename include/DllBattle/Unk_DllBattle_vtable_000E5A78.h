@@ -44,7 +44,7 @@ public:
     u32 m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 3 fn
     u32 m_30;  // +0x30, 2 fn
-    u8 unk_34[0x4];
+    u32 m_34;  // +0x34, classgrow: game access sites
     void * m_38;  // +0x38, 1 fn
     u8 unk_3C[0x94];
     Unk_DllBattle_vtable_000E5A78_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4

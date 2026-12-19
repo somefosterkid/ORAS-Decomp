@@ -14,7 +14,10 @@ public:
     f32 m_18;  // typeinfer: +0x18, 1 fn
     u8 unk_1C[0x18];
     u32 m_34;  // typeinfer: +0x34, 1 fn
-    u8 unk_38[0xa68];
+    u8 unk_38[0xc];
+    f32 m_44;  // +0x44, classgrow: game access sites
+    u32 m_48;  // +0x48, classgrow: game access sites
+    u8 unk_4C[0xa54];
     void * m_aa0;  // typeinfer: +0xaa0, 1 fn
     u32 m_aa4;  // typeinfer: +0xaa4, 1 fn
     u8 unk_AA8[0x4];

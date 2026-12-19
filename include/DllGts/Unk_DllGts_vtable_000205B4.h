@@ -40,7 +40,8 @@ public:
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
     virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
-    u8 unk_78[0x8];
+    u8 unk_78[0x4];
+    void *m_7c;  // +0x7c, classgrow: game access sites
     u32 m_80;  // +0x80, 1 fn
     u32 m_84;  // +0x84, 1 fn
     u32 m_88;  // +0x88, 1 fn

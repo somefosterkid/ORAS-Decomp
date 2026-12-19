@@ -17,7 +17,15 @@ struct Unk_main_vtable_005DF460 : public Unk_main_vtable_005D47C0 {
     void* m_18;   // +0x18 [ldr]
     s8 m_1C;   // +0x1C [ctor]
     s8 m_1D;   // +0x1D [ctor]
-    u8 unk_1E[0x5d];  // typeinfer: highest offset the code touches
+    u8 unk_1E[0x2];
+    void *m_20;  // +0x20, classgrow: game access sites
+    u8 m_24;  // +0x24, classgrow: game access sites
+    u8 unk_25[0x37];
+    u8 m_5c;  // +0x5c, classgrow: game access sites
+    u8 unk_5D[0x2];
+    u8 m_5f;  // +0x5f, classgrow: game access sites
+    u8 m_60;  // +0x60, classgrow: game access sites
+    u8 unk_61[0x1a];
 
 };
 
