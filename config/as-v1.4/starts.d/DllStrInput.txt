@@ -1,8 +1,3 @@
-DllStrInput 0000197C  # scope g6t893 as:prev,ptr or:prev,ptr
-DllStrInput 00001BB0  # scope g6t893 as:prev,ptr or:prev,ptr
-DllStrInput 00001C88  # scope g6t893 as:btail,prev or:btail,prev
-DllStrInput 00001CAC  # scope g6t893 as:btail,prev or:btail,prev
-DllStrInput 00001CC8  # scope g6t893 as:btail,prev or:btail,prev
 DllStrInput 00004900  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllStrInput 00005590  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllStrInput 00005D74  # scope g6t893 as:btail,prev,push or:btail,prev,push
