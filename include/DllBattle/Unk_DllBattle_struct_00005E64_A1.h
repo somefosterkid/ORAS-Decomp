@@ -1,5 +1,7 @@
 // classfuse (g6t879): one object, 193 parameters of 174 game functions (cluster of sub_DllBattle_00005E64#1); fields = the game's own accesses, each by 2+ functions; 32-bit layout: at least 0x214 bytes (highest access)
 // not members yet (inside the pads): +0x8 u32, 1 user, +0x20 u32, 1 user, +0x28 u32, 1 user, +0x30 u32, 1 user, +0x34 u32, 1 user, +0x38 u32, 1 user, +0x3c u32, 1 user, +0x4c u32, 1 user, +0x68 u32, 1 user, +0x74 u32, 1 user, +0x8c u32, 1 user, +0x90 u32, 1 user, +0xa0 u32, 1 user, +0xa4 u32, 1 user, +0xac u32, 1 user, +0xb0 u32, 1 user, +0xb6 u8, 1 user, +0xb9 u8, 1 user, +0xba u8, 1 user, +0xf4 u16, 1 user, +0xf6 u16, 1 user, +0xf8 u16, 1 user, +0xfa u16, 1 user, +0xfc u16, 1 user, +0xfe u16, 1 user, +0x103 u8, 1 user, +0x104 s8, 1 user, +0x105 s8, 1 user, +0x106 s8, 1 user, +0x107 s8, 1 user, +0x14e u16, 1 user, +0x154 u8, 1 user, +0x157 u8, 1 user, +0x15c u16, 1 user, +0x16c u8, 1 user, +0x171 u8, 1 user, +0x208 u16, 1 user, +0x20c u8, 1 user, +0x210 ptr, 1 user
+// Seen but not encoded yet: +0x11c/+0x12a/+0x138/+0x146 are also read as [obj + i*0xe + 0x11c] with i < m_152 (2
+// functions; one more reads +0x11e the same way): four 14-byte slots from +0x11a and their count at +0x152.
 #ifndef INCLUDE_UNK_DLLBATTLE_STRUCT_00005E64_A1_H
 #define INCLUDE_UNK_DLLBATTLE_STRUCT_00005E64_A1_H
 
