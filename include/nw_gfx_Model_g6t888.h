@@ -94,9 +94,19 @@ struct ResShapeData {
     u8 m_Pad00[0x18];
     u32 m_Flags;                 // +0x18
 };
+struct ResSceneObjectData;      // any resource object a ResVisitor is shown (name guessed)
 struct ResMaterialData {
     u8 m_Pad00[0x18];
     u32 m_Flags;                 // +0x18
+    u8 m_Pad1C[0x274 - 0x1C];
+    ResPtr<ResSceneObjectData> m_TextureMappers[3];  // +0x274 (names guessed)
+    ResPtr<ResSceneObjectData> m_Shader;             // +0x280
+    u8 m_Pad284[4];
+    ResPtr<ResSceneObjectData> m_FragmentShader;     // +0x288
+    u8 m_Pad28C[4];
+    s32 m_ShaderParametersCount;                     // +0x290
+    s32 m_ShaderParametersOffset;                    // +0x294: table of self-relative pointers
+    ResPtr<ResSceneObjectData> *ShaderParameters() { return ResOffset<ResPtr<ResSceneObjectData> >(&m_ShaderParametersOffset); }
 };
 
 // resource handles: one data pointer each, passed by address as the member functions' this (names guessed)
@@ -104,6 +114,31 @@ struct ResModel { ResModelData *m_Data; };
 struct ResShape { ResShapeData *m_Data; };
 struct ResMaterial { ResMaterialData *m_Data; };
 struct ResMesh { ResMeshData *m_Data; };
+struct ResSceneObject { ResSceneObjectData *m_Data; };
+// fragment lighting lookup tables (names guessed from their use in code.bin 0x00318464)
+struct ResReferenceLookupTableData {
+    u8 m_Pad00[8];
+    ResPtr<ResSceneObjectData> m_TargetLookupTable;   // +0x08
+};
+struct ResFragmentLightingTableData {
+    ResPtr<ResReferenceLookupTableData> m_ReflectanceRSampler;   // +0x00
+    ResPtr<ResReferenceLookupTableData> m_ReflectanceGSampler;   // +0x04
+    ResPtr<ResReferenceLookupTableData> m_ReflectanceBSampler;   // +0x08
+    ResPtr<ResReferenceLookupTableData> m_Distribution0Sampler;  // +0x0c
+    ResPtr<ResReferenceLookupTableData> m_Distribution1Sampler;  // +0x10
+    ResPtr<ResReferenceLookupTableData> m_FresnelSampler;        // +0x14
+};
+struct ResFragmentShaderData {
+    u8 m_Pad00[0x28];
+    ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
+};
+// walks a resource tree; slot +0xc is shown each object (names guessed)
+class ResVisitor {
+public:
+    virtual ~ResVisitor();
+    virtual void Visit08();
+    virtual void Visit(void *object);
+};
 struct ResGraphicsFileData;
 struct ResGraphicsFile { ResGraphicsFileData *m_Data; };
 
