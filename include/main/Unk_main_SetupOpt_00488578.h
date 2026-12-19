@@ -14,6 +14,7 @@ struct Unk_main_SetupOpt_00488578 {
 };
 // the float argument travels on the stack (soft-float linkage), as the game passes it
 extern "C" void sub_main_00396570(Unk_Rec8_00396570 *rec);
+//softfp-evidence: 0x00488374 (rev2) stores the float at [sp] (vstr s16, [sp]) before bl 0x39a084
 extern "C" __softfp void sub_main_0039A310(Unk_main_vtable_005E1318 *self, u8 *heap, u32 a, u32 b, f32 scale,
                                            Unk_Rec8_00396570 *rec);
 extern "C" void sub_main_00480A7C(Unk_main_vtable_005E1318 *self, u8 *heap, u32 a, Unk_main_SetupOpt_00488578 *opt);
