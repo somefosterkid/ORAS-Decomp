@@ -1,0 +1,2 @@
+# DllSangoStaffroll: names for match.py (tools/g6/symbols.py add)
+_ZN18Unk_DemoSceneLayerC1Ev = DllSangoStaffroll:0x00005804

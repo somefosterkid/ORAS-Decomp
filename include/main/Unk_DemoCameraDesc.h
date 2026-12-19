@@ -61,7 +61,7 @@ struct Unk_DemoCameraDesc {
 struct Unk_main_Heap;
 struct Unk_DemoSetupArgs {
     u32 m_00;
-    u32 m_04;
+    Unk_main_Heap* m_04;       // the heap of the scene setup (DllFieldDemo 0x84C)
     Unk_main_Heap* m_08;
     u32 m_0c;
     u32 m_10;
