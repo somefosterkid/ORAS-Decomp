@@ -34,6 +34,17 @@ struct ResGroup {
 struct SetupContext;
 struct ResGroupSet { ResGroupSetData *m_Data; };
 
+// a copy of a group / group set made through an allocator, and the result of making it (code.bin 0x003188A0)
+struct CopyContext;
+struct ResGroupCopy {
+    ResGroupData *m_Data;
+    Result m_Result;
+};
+struct ResGroupSetCopy {
+    ResGroupSetData *m_Data;
+    Result m_Result;
+};
+
 // an object resource set up from its type bits (code.bin 0x003120D8): a typed object at +0x118 and a group at +0x11c
 struct ResSetupObjectData {
     u32 m_TypeInfo;
