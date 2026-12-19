@@ -33,9 +33,17 @@ struct Unk_DllField_Base {
     virtual Unk_DllField_Base* vf21() = 0;
     u8 m_unk04[0x90];
     Unk_DllField_Base* m_94;
-    u8 m_unk98[0x168];
+    u8 m_unk98[0x18];   // the rest of the base: gfl::grp::g3d::StereoCamera ends at +0xb0 (Unk_main_vtable_005DDA9C.h: m_98..m_ac)
 };
 
+// g6t878: the game's RTTI names this class field::FieldStereoCamera : gfl::grp::g3d::StereoCamera (Unk_main_vtable_005DDA9C,
+// 27 slots) : Camera (Unk_main_vtable_005DDF5C, 22) : SceneNode (Unk_main_vtable_005DE1FC, 11) : Object; config/g6/classgraph.json.
+// Unk_DllField_Base above is a stand-in for that chain (to do: derive from Unk_main_vtable_005DDA9C once its base is the
+// RTTI one; today that header derives from the hand-made Unk_main_vtable_00394884).
+// Own members: the game's accesses to the one object of sub_DllField_000263D8 #1 (20 DllField functions, layoutunify
+// cluster), a member only where 2+ functions agree on width and int/float; single-user offsets stay in the pads
+// (+0xb0 u32, +0xb8 u32, +0xdc f32, +0xfc f32, +0x100 f32, +0x108 f32, +0x10c u32, +0x110 f32, +0x130..+0x13c u32).
+// Highest access +0x140; no allocation site names the size.
 struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     virtual ~Unk_DllField_vtable_00107604();
     virtual void vf22(u32 a1, u32 a2, u32 a3);  // slot 22 (typeinfer: vtable of 28 slots in the binary)
@@ -44,6 +52,34 @@ struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     virtual void vf25(u32 a1, u32 a2, u32 a3);  // slot 25 (typeinfer: vtable of 28 slots in the binary)
     virtual void vf26(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 26 (typeinfer: vtable of 28 slots in the binary)
     virtual void vf27();  // slot 27 (typeinfer: vtable of 28 slots in the binary)
+
+    u8 m_unkb0[0xc];
+    f32 m_bc;    // 3 functions
+    f32 m_c0;    // 2
+    f32 m_c4;    // 3
+    f32 m_c8;    // 2
+    f32 m_cc;    // 4
+    f32 m_d0;    // 2
+    f32 m_d4;    // 2
+    f32 m_d8;    // 2
+    u8 m_unkdc[0x4];
+    f32 m_e0;    // 9
+    u32 m_e4;    // 2
+    u8 m_e8;     // 2
+    u8 m_unke9[0x7];
+    void* m_f0;  // 5: dereferenced by the game
+    u32 m_f4;    // 2
+    f32 m_f8;    // 2
+    u8 m_unkfc[0x8];
+    f32 m_104;   // 2
+    u8 m_unk108[0x14];
+    f32 m_11c;   // 2
+    f32 m_120;   // 2
+    f32 m_124;   // 2
+    f32 m_128;   // 2
+    f32 m_12c;   // 2
+    u8 m_unk130[0x10];
+    u8 m_140;    // 3
 };
 
 void f_DllField_00089030(Unk_DllField_vtable_00107604* self);
