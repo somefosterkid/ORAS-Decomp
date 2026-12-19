@@ -11,9 +11,22 @@ struct Unk_DllBoxSlotTable {
     Unk_DllBoxIdPair *m_08;
     u32 m_0c;
 };
+// object released through its vtable slot 2 (+8)
+class Unk_DllBoxMenuObj {
+public:
+    virtual void Slot00();
+    virtual void Slot04();
+    virtual void Release();
+};
+struct Unk_DllBoxMenuHolder {
+    u8 pad_00[0x2C];
+    Unk_DllBoxMenuObj *m_2c;
+};
 struct Unk_DllBoxMenuOwner {
     u32 m_00;
-    u8 pad_04[0x20];
+    u32 m_04;
+    u32 m_08;
+    u8 pad_0c[0x18];
     u32 m_24;
     u8 pad_28[8];
     u16 m_30;
@@ -36,7 +49,9 @@ struct Unk_DllBoxMenuView {
     u8 pad_539[3];
     u32 m_53c;
     u8 pad_540[0x18];
-    u32 m_558;      // g6t900: cleared as one word by AD50
+    u32 m_558;
+    u8 pad_55c[8];
+    s32 m_564;      // g6t900: cleared as one word by AD50
 };
 // sub-object at Unk_DllBoxMenu+4
 struct Unk_DllBoxMenuCursor {
@@ -56,7 +71,7 @@ struct Unk_DllBoxMenu {
     Unk_DllBoxMenuCursor m_04;
     u32 m_44;
     void *m_48;  // fieldinfer: was u32, 1 fn (asm)
-    u8 pad_4c[4];
+    Unk_DllBoxMenuHolder *m_4c;
     Unk_DllBoxMenuView *m_50;
     u32 m_54;
 };
