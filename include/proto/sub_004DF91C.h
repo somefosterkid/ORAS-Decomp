@@ -5,7 +5,9 @@
 #include "Vec3.h"
 #include "field/mmodel/MoveModel.h"
 
-// the move model's direction for a move kind (0x004E13D8)
-void sub_004DF91C(field::mmodel::MoveModelBase *model, s32 kind, Vec3 *out);
+// the move model's unit direction: dirIn normalized when its squared length is > 0, else the model's
+// fallback direction (0x004DEBA4 when flags_04 bit 26 is set, vec_28 otherwise). g6t982: the 2nd
+// argument is a Vec3 pointer (0x004DF91C reads [r1], [r1+4], [r1+8]; 0x004E23EC passes a stack Vec3), not a kind
+void sub_004DF91C(field::mmodel::MoveModelBase *model, const Vec3 *dirIn, Vec3 *out);
 
 #endif
