@@ -11,6 +11,18 @@ struct Rect {
     f32 top;
     f32 right;
     f32 bottom;
+
+    // g6t978: left <= right and top <= bottom (0x0054D024 / 0x0054D2D4 inline it)
+    void Normalize() {
+        const f32 l = left;
+        const f32 t = top;
+        const f32 r = right;
+        const f32 b = bottom;
+        left = (r - l >= 0.0f) ? l : r;
+        right = (r - l >= 0.0f) ? r : l;
+        top = (b - t >= 0.0f) ? t : b;
+        bottom = (b - t >= 0.0f) ? b : t;
+    }
 };
 
 }  // namespace ut
