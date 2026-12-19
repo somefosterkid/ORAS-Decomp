@@ -27,6 +27,15 @@ struct Unk_DllKawaigari_SumProfile {
     s32 m_start;
     s32 m_9C4C;
 };
+// g6t997: a point list (x, y pairs) and the owner of 0x0000EA18 (only +0xE4 known: the crop size)
+struct Unk_DllKawaigari_PointListD {
+    s32 m_count;
+    double *m_xy;
+};
+struct Unk_DllKawaigari_CropOwner {
+    u8 unk_0[0xE4];
+    s32 m_cropSizeE4;
+};
 // 0x000001C8 never returns (an assert stop: 0x0000D860 calls it without saving lr)
 extern "C" __declspec(noreturn) void sub_DllKawaigari_000001C8(void);
 extern "C" s32 sub_DllKawaigari_0000E464(const Unk_DllKawaigari_GreyImage *img, s32 x0, s32 y0, s16 dx, s16 dy, s16 before,
