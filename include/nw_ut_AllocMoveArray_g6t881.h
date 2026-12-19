@@ -97,6 +97,51 @@ public:
         m_End = end;
         m_Size.m_Kind = kind;
     }
+    s32 Capacity() const { return m_Size.m_Capacity; }
+    // g6t888: grow to capacity (code.bin 0x0031C5B4): only a growable array with an allocator can; the elements are
+    // copied into the new storage and the old storage freed
+    bool Reserve(s32 capacity) {
+        if (Capacity() >= capacity) {
+            return true;
+        }
+        if (m_Allocator == 0 || (m_SizeWord & 0xC0000000) != (static_cast<u32>(ARRAY_VARIABILITY) << 30)) {
+            return false;
+        }
+        T *elements = static_cast<T *>(m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
+        if (elements == 0) {
+            return false;
+        }
+        T *to = elements;
+        T *end = m_End;
+        for (T *from = m_Elements; from != end; ++from, ++to) {
+            if (to != 0) {
+                *to = *from;
+            }
+        }
+        s32 size = Size();
+        if (m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+        m_End = elements + size;
+        m_Elements = elements;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | capacity;
+        return true;
+    }
+    // append, doubling the capacity when full; false when the array cannot grow
+    bool PushBack(T value) {
+        bool ok = true;
+        if (!(Capacity() > Size())) {
+            ok = Reserve(Capacity() == 0 ? 1 : Capacity() * 2);
+        }
+        if (ok) {
+            T *slot = m_End;
+            if (slot != 0) {
+                *slot = value;
+            }
+            m_End = m_End + 1;
+        }
+        return ok;
+    }
     // append without a capacity check (the callers reserved count first); the null test is placement new's
     void PushBackFast(T value) {
         T *slot = m_End;
