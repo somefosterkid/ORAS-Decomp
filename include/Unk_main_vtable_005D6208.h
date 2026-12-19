@@ -50,7 +50,9 @@ public:
     virtual void vf34();
 
     // fields are not known yet: the layout below only places the +0x90 member
-    u8 m_unk_04[0x8C];
+    u8 m_unk_4[0x84];
+    u32 m_88;  // +0x88, classgrow: game access sites
+    u8 m_unk_8C[0x4];
     Unk_main_vtable_005D6208* m_90;
     Unk_DestructibleMember m_unk_94; // stands in for a member with a destructor (see that header)
 };

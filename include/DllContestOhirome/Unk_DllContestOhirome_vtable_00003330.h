@@ -210,7 +210,10 @@ public:
     u32 m_unk844;  // +0x844
     u8 m_pad848[0x8];  // +0x848
     u32 m_unk850;  // +0x850
-    u8 m_pad854[0x34];  // +0x854
+    u8 m_pad854[0x2c];
+    s8 m_880;  // +0x880, classgrow: game access sites
+    s8 m_881;  // +0x881, classgrow: game access sites
+    u8 m_pad882[0x6];
     u32 m_unk888;  // +0x888
     u8 m_pad88C[0xBD];  // +0x88C
     u8 m_unk949;  // +0x949

@@ -143,7 +143,8 @@ public:
     u32 m_unk174;  // +0x174
     void* m_unk178;  // +0x178
     u32 m_unk17C;  // +0x17C
-    u8 m_pad180[0xC];  // +0x180
+    u8 m_pad180[0x8];
+    u32 m_188;  // +0x188, classgrow: game access sites
     u32 m_unk18C;  // +0x18C
     u32 m_unk190;  // +0x190
     u8 m_pad194[0x4];  // +0x194

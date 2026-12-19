@@ -90,7 +90,7 @@ public:
     u8 m_padE9[0x3];  // +0xE9
     void* m_unkEC;  // +0xEC
     u32 m_unkF0;  // +0xF0
-    u8 m_padF4[0x4];  // +0xF4
+    u32 m_f4;  // +0xf4, classgrow: game access sites
     u32 m_unkF8;  // +0xF8
 };
 
