@@ -27,7 +27,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_18[0x8];
+    // g6t958: the GameProc base ends at +0x20; a pad unk_18[0x8] here put every member 8 bytes late
     u32 m_20;  // +0x20, 1 fn
     Unk_DllField_vtable_00106DD0_Poly *m_24;  // +0x24, 3 fn, slots called 0x10
 };
