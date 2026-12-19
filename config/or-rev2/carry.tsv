@@ -25,7 +25,7 @@ DllDialogCommon	23	23	608	0	0	0	0
 DllEggDemo	19	19	1784	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3281	3280	118916	0	1	0	0
+DllField	3282	3281	119056	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	26	26	1264	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -106,7 +106,7 @@ DllUSBigFourDragon	16	16	144	0	0	0	0
 DllUSContestMuseum	11	11	280	0	0	0	0
 DllUSContestVenue	13	13	484	0	0	0	0
 DllUSGymElec	27	27	600	0	0	0	0
-DllUSGymEsper	16	16	252	0	0	0	0
+DllUSGymEsper	17	17	300	0	0	0	0
 DllUSGymFighting	15	15	196	0	0	0	0
 DllUSGymFire	20	20	228	0	0	0	0
 DllUSGymFlight	11	11	180	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	43	43	1880	0	0	0	0
 DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	53	53	2464	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10247	10225	359280	0	22	0	0
+code.bin	10248	10226	359288	0	22	0	0
