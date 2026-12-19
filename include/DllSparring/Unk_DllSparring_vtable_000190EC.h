@@ -3,6 +3,13 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_vtable_005DD490.h"
+
+// the work object at +0x24 (deleted with the proc): an app::util::Heap at +0x108 (its destructor runs on delete)
+struct Unk_DllSparring_Work {
+    u8 unk_0[0x108];
+    Unk_main_vtable_005DD490 m_heap108;
+};
 
 // Unk_DllSparring_vtable_000190EC (module DllSparring, as-rev2 vtable): generated from the code of its 9 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -19,7 +26,7 @@ public:
     virtual void vf7();  // slot 7, DllSparring:001E7BF0
     virtual void vf8();  // slot 8, DllSparring:001E7BE0
     u32 m_20;  // +0x20, 2 fn
-    void *m_24;  // +0x24, 4 fn
+    Unk_DllSparring_Work *m_24;  // +0x24, 4 fn
 };
 
 // 32-bit build: the object is at least 0x28 bytes (highest member seen).
