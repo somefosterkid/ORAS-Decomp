@@ -1407,7 +1407,7 @@ code.bin,00132F88,00132FE0,88,arm,-,,,,,game?,001334D4,aligned
 code.bin,00132FE0,00133078,152,arm,-,,,,,game?,0013352C,aligned
 code.bin,00133078,00133118,160,arm,-,,,,,game?,001335C4,aligned
 code.bin,00133118,001331B8,160,arm,-,,,,,game?,00133664,aligned
-code.bin,001331B8,0013328C,372,arm,-,,,,,game?,00133704,aligned
+code.bin,001331B8,0013328C,212,arm,-,,,,,game?,00133704,aligned
 code.bin,0013328C,0013332C,160,arm,-,,,,,game?,00133878,guess
 code.bin,0013332C,0013335C,48,arm,-,,Unk_main_vtable_005D525C,7,vf7,game,00133918,moved
 code.bin,0013335C,00133380,36,arm,-,,,,,game?,00133948,moved
@@ -13336,7 +13336,7 @@ code.bin,00367D14,00367D44,48,arm,-,,,,,game?,00367F58,moved
 code.bin,00367D44,00367DA4,96,arm,-,,,,,game?,00367F88,aligned
 code.bin,00367DA4,00367E04,96,arm,-,,,,,game?,00367FE8,aligned
 code.bin,00367E04,00367E7C,120,arm,-,,,,,game?,00368048,aligned
-code.bin,00367E7C,00367FAC,308,arm,-,,,,,game?,003680C0,differs
+code.bin,00367E7C,00367FAC,304,arm,-,,,,,game?,003680C0,differs
 code.bin,00367FAC,003680D0,292,arm,-,,,,,game?,003681F4,guess
 code.bin,003680D0,00368160,144,arm,-,,,,,game?,00368318,aligned
 code.bin,00368160,003681C0,96,arm,-,,,,,game?,003683A8,aligned
@@ -23866,7 +23866,7 @@ code.bin,004F2CE8,004F2DCC,228,arm,-,,,,,game?,004F2EEC,moved
 code.bin,004F2DCC,004F2DE4,24,arm,-,,,,,game?,004F2FD0,moved
 code.bin,004F2DE4,004F32AC,1224,arm,-,,,,,game?,004F2FE8,aligned
 code.bin,004F32AC,004F33D8,300,arm,-,,,,,game?,004F34B0,aligned
-code.bin,004F33D8,004F3510,316,arm,-,,,,,game?,004F35DC,differs
+code.bin,004F33D8,004F3510,312,arm,-,,,,,game?,004F35DC,differs
 code.bin,004F3510,004F3770,608,arm,-,,,,,game?,004F3718,guess
 code.bin,004F3770,004F39A8,568,arm,-,,,,,game?,004F3978,guess
 code.bin,004F39A8,004F3C18,624,arm,-,,,,,game?,004F3BB0,guess
@@ -58003,7 +58003,7 @@ DllSecretBaseQR,0000165C,00001664,8,arm,-,,,,,game?,0000165C,same
 DllSecretBaseQR,00001664,0000166C,8,arm,-,,,,,game?,00001664,same
 DllSecretBaseQR,0000166C,00001694,40,arm,-,,Unk_DllSecretBaseQR_vtable_000054D8,12,vf12,game,0000166C,same
 DllSecretBaseQR,00001694,00001788,244,arm,-,,,,,game?,00001694,guess
-DllSecretBaseQR,00001788,0000200C,2228,arm,-,,,,,game?,00001788,guess
+DllSecretBaseQR,00001788,0000200C,2180,arm,-,,,,,game?,00001788,guess
 DllSecretBaseQR,0000200C,00002034,40,arm,-,,,,,game?,0000203C,guess
 DllSecretBaseQR,00002034,0000203C,8,arm,-,,,,,game?,00002064,moved
 DllSecretBaseQR,0000203C,000022AC,624,arm,-,,,,,game?,0000206C,moved

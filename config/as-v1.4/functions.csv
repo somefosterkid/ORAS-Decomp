@@ -1406,7 +1406,7 @@ code.bin,001334D4,0013352C,88,arm,-,,,,,game?
 code.bin,0013352C,001335C4,152,arm,-,,,,,game?
 code.bin,001335C4,00133664,160,arm,-,,,,,game?
 code.bin,00133664,00133704,160,arm,-,,,,,game?
-code.bin,00133704,00133878,372,arm,-,,,,,game?
+code.bin,00133704,00133878,212,arm,-,,,,,game?
 code.bin,00133878,00133918,160,arm,-,,,,,game?
 code.bin,00133918,00133948,48,arm,-,,Unk_main_vtable_005D525C,7,vf7,game
 code.bin,00133948,0013396C,36,arm,-,,,,,game?
@@ -13343,7 +13343,7 @@ code.bin,00367F58,00367F88,48,arm,-,,,,,game?
 code.bin,00367F88,00367FE8,96,arm,-,,,,,game?
 code.bin,00367FE8,00368048,96,arm,-,,,,,game?
 code.bin,00368048,003680C0,120,arm,-,,,,,game?
-code.bin,003680C0,003681F4,308,arm,-,,,,,game?
+code.bin,003680C0,003681F4,304,arm,-,,,,,game?
 code.bin,003681F4,00368318,292,arm,-,,,,,game?
 code.bin,00368318,003683A8,144,arm,-,,,,,game?
 code.bin,003683A8,00368408,96,arm,-,,,,,game?
@@ -23891,7 +23891,7 @@ code.bin,004F2EEC,004F2FD0,228,arm,-,,,,,game?
 code.bin,004F2FD0,004F2FE8,24,arm,-,,,,,game?
 code.bin,004F2FE8,004F34B0,1224,arm,-,,,,,game?
 code.bin,004F34B0,004F35DC,300,arm,-,,,,,game?
-code.bin,004F35DC,004F3718,316,arm,-,,,,,game?
+code.bin,004F35DC,004F3718,312,arm,-,,,,,game?
 code.bin,004F3718,004F3978,608,arm,-,,,,,game?
 code.bin,004F3978,004F3BB0,568,arm,-,,,,,game?
 code.bin,004F3BB0,004F3E20,624,arm,-,,,,,game?
@@ -57997,7 +57997,7 @@ DllSecretBaseQR,0000165C,00001664,8,arm,-,,,,,game?
 DllSecretBaseQR,00001664,0000166C,8,arm,-,,,,,game?
 DllSecretBaseQR,0000166C,00001694,40,arm,-,,Unk_DllSecretBaseQR_vtable_000054D8,12,vf12,game
 DllSecretBaseQR,00001694,00001788,244,arm,-,,,,,game?
-DllSecretBaseQR,00001788,0000203C,2228,arm,-,,,,,game?
+DllSecretBaseQR,00001788,0000203C,2180,arm,-,,,,,game?
 DllSecretBaseQR,0000203C,00002064,40,arm,-,,,,,game?
 DllSecretBaseQR,00002064,0000206C,8,arm,-,,,,,game?
 DllSecretBaseQR,0000206C,000022DC,624,arm,-,,,,,game?
