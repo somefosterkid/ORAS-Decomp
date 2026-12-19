@@ -30,7 +30,9 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     s32 m_54;  // +0x54, landlint_m2c owner fold
     u8 unk_58[0x18];
     s32 m_70;  // +0x70, landlint_m2c owner fold
-    u8 unk_74[0x14];
+    u8 unk_74[0xc];
+    u8 m_80;  // +0x80, landlint_m2c owner fold
+    u8 unk_81[0x7];
     f32 m_88;  // fieldinfer: +0x88, 1 fn (asm)
     f32 m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
     f32 m_90;  // fieldinfer: +0x90, 2 fn (asm)
@@ -45,7 +47,13 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     u8 unk_A7[0x9];
     u32 m_b0;  // +0xb0, landlint_m2c owner fold
     u32 m_b4;  // +0xb4, landlint_m2c owner fold
-    u8 unk_B8[0x66];
+    s32 m_b8;  // +0xb8, landlint_m2c owner fold
+    u8 unk_BC[0x5];
+    s8 m_c1;  // +0xc1, landlint_m2c owner fold
+    s8 m_c2;  // +0xc2, landlint_m2c owner fold
+    u8 unk_C3[0xd];
+    s32 m_d0;  // +0xd0, landlint_m2c owner fold
+    u8 unk_D4[0x4a];
     u8 unk_120[0x4];
     u32 m_124;  // fieldinfer: +0x124, 2 fn (asm)
     u8 unk_128[0x18];
