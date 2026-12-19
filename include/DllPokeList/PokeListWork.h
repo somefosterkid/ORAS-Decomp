@@ -4,9 +4,17 @@
 #include "types.h"
 
 // the work area the PokeList step classes keep at +0x24 (only the used offsets are known)
+// the pane-animation part at +0xc of the list view (DllPokeList 0x590C stops it: 0x1A4(part, 0), 0x1C4(part))
+struct PokeListFlagsAnim {
+    u8 m_bytes[0x30];
+};
+
 struct PokeListFlags {
-    u8 unk_0[0x3c];
+    u8 unk_0[0xc];
+    PokeListFlagsAnim m_c;  // +0xc
     u8 m_3c;
+    u8 unk_3d[0x87];
+    u8 m_c4;  // +0xc4: cleared when the swap is cancelled (0x590C)
 };
 
 struct PokeListWork {

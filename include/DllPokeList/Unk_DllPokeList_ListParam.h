@@ -1,6 +1,8 @@
 #ifndef INCLUDE_DLLPOKELIST_UNK_DLLPOKELIST_LISTPARAM_H
 #define INCLUDE_DLLPOKELIST_UNK_DLLPOKELIST_LISTPARAM_H
 #include "types.h"
+#include "DllPokeList/PokeListWork.h"
+struct PokeListPageState;
 // g6t1004: the 8-float parameter block the DllPokeList state steps (0x5724, 0x5CD0, 0xD7C0, ...) copy from a const
 // table (vldmia/vstmia of s0-s7) and hand to sub_DllPokeList_00008C88 by address. Field meanings unknown.
 struct Unk_DllPokeList_ListParam {
@@ -26,7 +28,16 @@ struct Unk_DllPokeList_WordPair {
 extern const Unk_DllPokeList_WordPair data_DllPokeList_00011000[];
 // the menu object the state steps run on: +0x38 the pair, +0x40 the step counter
 struct Unk_DllPokeList_StepMenu {
-    u8 pad_00[0x38];
+    u8 pad_00[0xc];
+    u32 m_c;                    // +0xc: the list view handle
+    u8 pad_10[0xc];
+    PokeListPageState *m_1c;    // +0x1c: the page list state
+    u8 pad_20[0x4];
+    PokeListWork *m_24;         // +0x24
+    u8 pad_28[0x8];
+    u8 m_30;                    // +0x30: a swap is in progress
+    u8 m_31;                    // +0x31: the page being moved (7 = cancelled)
+    u8 pad_32[0x6];
     Unk_DllPokeList_Pair m_38;
     s32 m_40;
 };
