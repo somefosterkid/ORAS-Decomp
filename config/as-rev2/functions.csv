@@ -11566,11 +11566,7 @@ code.bin,0031F38C,0031F6B0,804,arm,-,,,,,game?,0031F574,moved
 code.bin,0031F6B0,0031F808,344,arm,-,,,,,game?,0031F898,moved
 code.bin,0031F808,0031FC24,1052,arm,-,,,,,game?,0031F9F0,moved
 code.bin,0031FC24,0031FDDC,440,arm,-,,,,,game?,0031FE0C,moved
-code.bin,0031FDDC,0031FE2A,78,arm,-,,,,,game?,0031FFC4,moved
-code.bin,0031FE2A,0031FE32,8,thumb,-,,,,,game?,00320012,moved
-code.bin,0031FE32,0031FE44,18,thumb,-,,,,,game?,0032001A,moved
-code.bin,0031FE44,0031FE48,4,thumb,-,,,,,game?,0032002C,moved
-code.bin,0031FE48,00320040,504,thumb,-,,,,,game?,00320030,moved
+code.bin,0031FDDC,00320040,612,arm,-,,,,,game?,0031FFC4,moved
 code.bin,00320040,00320168,296,arm,-,,,,,game?,00320228,moved
 code.bin,00320168,0032019C,52,arm,-,,,,,game?,00320350,moved
 code.bin,0032019C,003204D4,824,arm,-,,,,,game?,00320384,moved
@@ -11908,7 +11904,8 @@ code.bin,0032EC68,0032EC70,8,arm,-,,,,,game?,0032EE50,moved
 code.bin,0032EC70,0032EC80,16,arm,-,,,,,game?,0032EE58,moved
 code.bin,0032EC80,0032ECA4,36,arm,-,,,,,game?,0032EE68,moved
 code.bin,0032ECA4,0032ECB0,12,arm,-,,,,,game?,0032EE8C,moved
-code.bin,0032ECB0,0032EDC8,280,arm,-,,,,,game?,0032EE98,moved
+code.bin,0032ECB0,0032ECC0,16,arm,-,,,,,game?,0032EE98,moved
+code.bin,0032ECC0,0032EDC8,264,arm,-,,,,,game?,0032EEA8,moved
 code.bin,0032EDC8,0032EE38,112,arm,-,,,,,game?,0032EFB0,moved
 code.bin,0032EE38,0032F00C,468,arm,-,,Unk_main_vtable_005DC398,4,vf4,game,0032F020,moved
 code.bin,0032F00C,0032F024,24,arm,-,,Unk_main_vtable_005DC398,2,~Unk_main_vtable_005DC398,game,0032F1F4,moved
@@ -13123,7 +13120,8 @@ code.bin,0035D830,0035D86C,60,arm,-,,,,,game?,0035DA68,moved
 code.bin,0035D86C,0035DB9C,816,arm,-,,,,,game?,0035DAA4,moved
 code.bin,0035DB9C,0035DBD0,52,arm,-,,,,,game?,0035DDD4,moved
 code.bin,0035DBD0,0035DC0C,60,arm,-,,,,,game?,0035DE08,moved
-code.bin,0035DC0C,0035DE4C,576,arm,-,,,,,game?,0035DE44,moved
+code.bin,0035DC0C,0035DC3C,48,arm,-,,,,,game?,0035DE44,moved
+code.bin,0035DC3C,0035DE4C,528,arm,-,,,,,game?,0035DE74,moved
 code.bin,0035DE4C,0035DF2C,224,arm,-,,,,,game?,0035E084,moved
 code.bin,0035DF2C,0035E010,228,arm,-,,,,,game?,0035E164,moved
 code.bin,0035E010,0035E020,16,arm,-,,,,,game?,0035E248,moved
@@ -13158,12 +13156,7 @@ code.bin,0035FBDC,0035FBE8,12,arm,-,,,,,game?,0035FE14,moved
 code.bin,0035FBE8,0035FD28,320,arm,-,,,,,game?,0035FE20,moved
 code.bin,0035FD28,0035FD34,12,arm,-,,,,,game?,0035FF60,moved
 code.bin,0035FD34,0035FDA8,116,arm,-,,,,,game?,0035FF6C,moved
-code.bin,0035FDA8,0035FDCE,38,arm,-,,,,,game?,0035FFE0,moved
-code.bin,0035FDCE,0035FDE4,22,thumb,-,,,,,game?,00360006,moved
-code.bin,0035FDE4,0035FDF6,18,thumb,-,,,,,game?,0036001C,moved
-code.bin,0035FDF6,0035FDF8,2,thumb,-,,,,,game?,0036002E,moved
-code.bin,0035FDF8,0035FDFC,4,thumb,-,,,,,game?,00360030,moved
-code.bin,0035FDFC,0035FED4,216,thumb,-,,,,,game?,00360034,moved
+code.bin,0035FDA8,0035FED4,300,arm,-,,,,,game?,0035FFE0,moved
 code.bin,0035FED4,0035FF08,52,arm,-,,,,,game?,0036010C,moved
 code.bin,0035FF08,0035FFF8,240,arm,-,,,,,game?,00360140,moved
 code.bin,0035FFF8,00360060,104,arm,-,,,,,game?,00360230,moved
@@ -14952,8 +14945,7 @@ code.bin,003B025C,003B0300,164,arm,-,,Unk_main_vtable_005DE7DC,1,~Unk_main_vtabl
 code.bin,003B0300,003B03A0,160,arm,-,,Unk_main_vtable_005DE7DC,0,~Unk_main_vtable_005DE7DC,game,003B058C,moved
 code.bin,003B03A0,003B03D8,56,arm,-,,,,,game?,003B062C,moved
 code.bin,003B03D8,003B0424,76,arm,-,,,,,game?,003B0664,moved
-code.bin,003B0424,003B0486,98,arm,-,,,,,game?,003B06B0,moved
-code.bin,003B0486,003B04FC,118,thumb,-,,,,,game?,003B0712,moved
+code.bin,003B0424,003B04FC,216,arm,-,,,,,game?,003B06B0,moved
 code.bin,003B04FC,003B0520,36,arm,-,,,,,game?,003B0788,moved
 code.bin,003B0520,003B0538,24,arm,-,,,,,game?,003B07AC,moved
 code.bin,003B0538,003B0570,56,arm,-,,Unk_main_vtable_005DE7EC,1,~Unk_main_vtable_005DE7EC,game,003B07C4,moved
@@ -15468,8 +15460,7 @@ code.bin,003C0948,003C09BC,116,arm,-,,,,,game?,003C0C40,moved
 code.bin,003C09BC,003C0CE4,808,arm,-,,,,,game?,003C0CB4,moved
 code.bin,003C0CE4,003C0DB0,204,arm,-,,,,,game?,003C0FDC,moved
 code.bin,003C0DB0,003C0DFC,76,arm,-,,,,,game?,003C10A8,moved
-code.bin,003C0DFC,003C0E1A,30,arm,-,,,,,game?,003C10F4,moved
-code.bin,003C0E1A,003C0F28,270,thumb,-,,,,,game?,003C1112,moved
+code.bin,003C0DFC,003C0F28,300,arm,-,,,,,game?,003C10F4,moved
 code.bin,003C0F28,003C0FA4,124,arm,-,,,,,game?,003C1220,moved
 code.bin,003C0FA4,003C12A8,772,arm,-,,,,,game?,003C129C,moved
 code.bin,003C12A8,003C15C4,796,arm,-,,,,,game?,003C15A0,moved
@@ -21959,8 +21950,7 @@ code.bin,004C4CB0,004C4CFC,76,arm,-,,,,,game?,004C4EB4,moved
 code.bin,004C4CFC,004C4D04,8,arm,-,,,,,game?,004C4F00,moved
 code.bin,004C4D04,004C4D0C,8,arm,-,,,,,game?,004C4F08,moved
 code.bin,004C4D0C,004C4D14,8,arm,-,,,,,game?,004C4F10,moved
-code.bin,004C4D14,004C4D3E,42,arm,-,,,,,game?,004C4F18,moved
-code.bin,004C4D3E,004C4DAC,110,thumb,-,,,,,game?,004C4F42,moved
+code.bin,004C4D14,004C4DAC,152,arm,-,,,,,game?,004C4F18,moved
 code.bin,004C4DAC,004C4DD8,44,arm,-,,,,,game?,004C4FB0,moved
 code.bin,004C4DD8,004C4DE0,8,arm,-,,,,,game?,004C4FDC,moved
 code.bin,004C4DE0,004C4DE8,8,arm,-,,,,,game?,004C4FE4,moved
@@ -26182,7 +26172,8 @@ code.bin,00578228,005785D8,944,arm,-,,,,,,00578430,edge
 code.bin,005785D8,005787C0,488,thumb,-,,,,,,005787E0,edge
 code.bin,005787C0,00578CD4,1300,arm,-,,,,,,005789C8,edge
 code.bin,00578CD4,005792E0,1548,arm,-,,,,,,00578EDC,edge
-code.bin,005792E0,00579394,180,arm,-,,,,,,005794E8,edge
+code.bin,005792E0,0057934C,108,arm,-,,,,,,005794E8,edge
+code.bin,0057934C,00579394,72,arm,-,,,,,,00579554,edge
 code.bin,00579394,0057940C,120,arm,-,,,,,,0057959C,edge
 code.bin,0057940C,00579414,8,arm,-,,,,,,00579614,edge
 code.bin,00579414,00579418,4,arm,-,,,,,,0057961C,edge
@@ -26191,7 +26182,8 @@ code.bin,0057944C,005794FC,176,arm,-,,,,,,00579654,edge
 code.bin,005794FC,00579508,12,arm,-,,,,,,00579704,edge
 code.bin,00579508,00579584,124,arm,-,,,,,,00579710,edge
 code.bin,00579584,00579590,12,arm,-,,,,,,0057978C,edge
-code.bin,00579590,005795F0,96,arm,-,,,,,,00579798,edge
+code.bin,00579590,005795D8,72,arm,-,,,,,,00579798,edge
+code.bin,005795D8,005795F0,24,arm,-,,,,,,005797E0,edge
 code.bin,005795F0,005795F4,4,arm,-,,,,,,005797F8,edge
 DllBackGround,00000180,00000188,8,arm,stub,,,,,import,00000180,same
 DllBackGround,00000188,00000190,8,arm,stub,,,,,import,00000188,same

@@ -739,3 +739,17 @@ code.bin 001A0202
 code.bin 001A052A
 code.bin 001A1C20
 code.bin 001A1CE4
+# g6t969: halfword 'thumb' starts Ghidra put inside ARM functions after a bl __ARM_common_switch8 (the byte table and the
+# code after it): the ARM row's scope body stopped mid-function (g6t961 lesson); both games' bytes agree (or map same/differs)
+code.bin 00320012  # in 0031FFC4
+code.bin 0032001A  # in 0031FFC4
+code.bin 0032002C  # in 0031FFC4
+code.bin 00320030  # in 0031FFC4
+code.bin 00360006  # in 0035FFE0
+code.bin 0036001C  # in 0035FFE0
+code.bin 0036002E  # in 0035FFE0
+code.bin 00360030  # in 0035FFE0
+code.bin 00360034  # in 0035FFE0
+code.bin 003C1112  # in 003C10F4
+code.bin 004C4F42  # in 004C4F18
+code.bin 003B0712  # in 003B06B0
