@@ -14,6 +14,7 @@ struct Unk_main_vtable_005DB560_Poly {
 //   base nw::gfx::ISceneUpdater at +0x0
 class Unk_main_vtable_005DB560 {
 public:
+    Unk_main_vtable_005DB560(s32 a1, s32 a2);  // ctorgen g6t1011: code.bin:002F0038 (stores the vptr, in no vtable slot)
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

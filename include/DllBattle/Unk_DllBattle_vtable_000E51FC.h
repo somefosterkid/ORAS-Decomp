@@ -75,6 +75,7 @@ struct Unk_DllBattle_vtable_000E51FC_Poly {
 //   base btl::BtlvObject at +0x0 (Unk_DllBattle_vtable_000E50C4)
 class Unk_DllBattle_vtable_000E51FC {
 public:
+    Unk_DllBattle_vtable_000E51FC();  // ctorgen g6t1011: DllBattle:00029B3C (stores the vptr, in no vtable slot)
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

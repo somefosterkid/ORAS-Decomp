@@ -18,6 +18,7 @@ struct Unk_main_vtable_005DDC08_Buffer {
 
 class Unk_main_vtable_005DDC08 {
 public:
+    Unk_main_vtable_005DDC08();  // ctorgen g6t1011: code.bin:00380C6C (stores the vptr, in no vtable slot)
     virtual ~Unk_main_vtable_005DDC08();
     virtual void vf2(u32 a1, u32 a2);
     virtual void vf3();

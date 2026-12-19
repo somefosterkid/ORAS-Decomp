@@ -17,6 +17,7 @@ struct Unk_main_vtable_005DBD6C_Poly {
 //   base nw::gfx::GfxObject at +0x0
 class Unk_main_vtable_005DBD6C {
 public:
+    Unk_main_vtable_005DBD6C();  // ctorgen g6t1011: code.bin:0031C394 (stores the vptr, in no vtable slot)
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     u8 unk_4[0x4c];

@@ -16,6 +16,7 @@ struct Unk_DllField_AA50Member08 {
 // Unknown class: a virtual destructor that releases m_20 through f_DllField_000708C4.
 class Unk_DllField_vtable_0010AA50 {
 public:
+    Unk_DllField_vtable_0010AA50();  // ctorgen g6t1011: DllField:00070CF8 (stores the vptr, in no vtable slot)
     virtual ~Unk_DllField_vtable_0010AA50();
     virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
