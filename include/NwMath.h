@@ -2,7 +2,10 @@
 #define NWMATH_H
 // g6t971: NintendoWare (nw::math) header inlines that the game's modules carry inlined (the code.bin copies are
 // not called): SinCosFIdx (the 256-row sample table with linear interpolation), the FIdx/degree angle units and the
-// Mtx44 rotation/transform helpers built on it. Shapes are taken from the game's code (DllField 0x00090E80:
+// Mtx44 rotation/transform helpers built on it. Census of game rows by shape: tools/g6/nwmathcensus.py.
+// Caveat (g6t971): with literal-constant angles the game keeps vcvt.u32 of the constant and the table loads (only
+// abs/loop/sign folded); through these inlines armcc folds the whole lookup, so constant-angle rows (DllTitle
+// 0x0001317C, 0x0035CDD4) stay closer as m2c's spelled-out form. Shapes are taken from the game's code (DllField 0x00090E80:
 // vabs; while >= 65536 subtract; vcvt.u32 + uxth; and #0xff; add tbl, idx, lsl #4; two vmla; vneg by fidx < 0).
 // The table is the executable's data, declared here and never copied (its bytes come from the user's dump).
 #include "types.h"
