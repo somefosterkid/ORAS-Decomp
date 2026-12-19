@@ -1,6 +1,16 @@
 #pragma once
 #include "types.h"
-struct Unk_DllBoxUiCtx;
+#include "DllBox/Unk_DllBoxDispatch.h"
+#include "DllBox/Unk_DllBoxTriple.h"
+struct Unk_DllBoxUiCtx {
+    u8 pad_00[4];
+    void *m_04;
+};
+struct Unk_DllBoxSlotTable {
+    u8 pad_00[8];
+    Unk_DllBoxIdPair *m_08;
+    u32 m_0c;
+};
 struct Unk_DllBoxMenuOwner {
     u32 m_00;
     u8 pad_04[0x20];
@@ -12,14 +22,18 @@ struct Unk_DllBoxSlot {
     u8 pad_00[0x18];
     void *m_18;     // g6t900: the state object 0x2A0 reads (AD50)
     u32 m_1c;
+    u8 pad_20[4];
+    Unk_DllBoxSlotTable *m_24;
 };
 struct Unk_DllBoxMenuView {
     Unk_DllBoxUiCtx *m_00;
     Unk_DllBoxSlot *m_04;
     u8 m_08[0x4FC];
-    u8 m_504[0x1C];
-    u32 m_520;
-    u8 pad_524[0x18];
+    Unk_DllBoxDispatch m_504;
+    Unk_DllBoxSink *m_520;
+    u8 pad_524[0x14];
+    u8 m_538;
+    u8 pad_539[3];
     u32 m_53c;
     u8 pad_540[0x18];
     u32 m_558;      // g6t900: cleared as one word by AD50
@@ -32,7 +46,9 @@ struct Unk_DllBoxMenuCursor {
     u8 m_1e;
     u8 pad_1f;
     s16 m_20;
-    u8 pad_22[0x1A];
+    u8 pad_22[2];
+    u32 m_24;
+    u8 pad_28[0x14];
     u32 m_3c;
 };
 struct Unk_DllBoxMenu {
