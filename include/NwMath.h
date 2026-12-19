@@ -23,8 +23,9 @@ struct SinCosSample {
 }  // namespace math
 }  // namespace nw
 
-// code.bin's 256-row sample table (main address 0x005A2A60; no exported name, so the data_ placeholder)
-extern const nw::math::SinCosSample data_005A2A60[256];
+// code.bin's 256-row sample table (main v1.4 address 0x005A2B48 = Rev 2 0x005A2A60, the
+// address config/g6/sdk_names.tsv quotes; no exported name, so the data_<main> placeholder)
+extern const nw::math::SinCosSample data_005A2B48[256];
 
 namespace nw {
 namespace math {
@@ -45,7 +46,7 @@ inline void SinCosFIdx(f32 *pSin, f32 *pCos, f32 fidx)
     }
     u16 idx = F32ToU16(abs_fidx);
     f32 r = abs_fidx - U16ToF32(idx);
-    const SinCosSample &s = data_005A2A60[idx & 0xff];
+    const SinCosSample &s = data_005A2B48[idx & 0xff];
     *pSin = s.sin_val + r * s.sin_delta;
     *pCos = s.cos_val + r * s.cos_delta;
     if (fidx < 0.0f) {
@@ -84,6 +85,36 @@ inline Mtx44 *MTX44RotXYZFIdx(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
     pOut->m[3][1] = 0.0f;
     pOut->m[3][2] = 0.0f;
     pOut->m[3][3] = 1.0f;
+    return pOut;
+}
+
+// pOut = rotation by fx about X, then fy about Y, then fz about Z (FIdx angles), no translation
+inline Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, f32 fx, f32 fy, f32 fz)
+{
+    f32 sinx, cosx, siny, cosy, sinz, cosz;
+    SinCosFIdx(&sinx, &cosx, fx);
+    SinCosFIdx(&siny, &cosy, fy);
+    SinCosFIdx(&sinz, &cosz, fz);
+    pOut->m[2][0] = -siny;
+    pOut->m[0][0] = cosz * cosy;
+    pOut->m[1][0] = sinz * cosy;
+    pOut->m[2][1] = cosy * sinx;
+    pOut->m[2][2] = cosy * cosx;
+    {
+        f32 f1 = cosx * sinz;
+        f32 f2 = sinx * cosz;
+        pOut->m[0][1] = f2 * siny - f1;
+        pOut->m[1][2] = f1 * siny - f2;
+    }
+    {
+        f32 f1 = sinx * sinz;
+        f32 f2 = cosx * cosz;
+        pOut->m[0][2] = f2 * siny + f1;
+        pOut->m[1][1] = f1 * siny + f2;
+    }
+    pOut->m[0][3] = 0.0f;
+    pOut->m[1][3] = 0.0f;
+    pOut->m[2][3] = 0.0f;
     return pOut;
 }
 
