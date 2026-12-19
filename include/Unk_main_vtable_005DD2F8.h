@@ -18,7 +18,6 @@ struct Unk_main_vtable_005DD2F8_Poly {
 };
 
 class Unk_main_vtable_005D66D0;
-class Unk_main_vtable_005DE89C;
 class Unk_main_vtable_005E0348;
 
 // module code.bin; vtable of 16 slots
@@ -83,9 +82,7 @@ public:
     u8 unk_A6[0x2];
     s16 m_a8;  // +0xa8, 1 fn
     s16 m_aa;  // +0xaa, 1 fn
-    u8 m_ac;  // fieldinfer: +0xac, 2 fn (asm)
-    u8 unk_AD[0x3];
-    u32 m_b0;  // fieldinfer: +0xb0, 5 fn (asm)
+    u8 unk_AC[0x8];
     Unk_main_vtable_005DD2F8_Poly *m_b4;  // +0xb4, 2 fn, slots called 0x4,0x8
     u8 unk_B8[0x2];
     u8 m_ba;  // fieldinfer: +0xba, 1 fn (asm)
@@ -93,10 +90,7 @@ public:
     State m_state;  // +0xbc/+0xc0, pointer to member (ptr, adj)
     u32 m_c4;  // +0xc4, 3 fn
     s16 m_c8;  // +0xc8, 1 fn
-    s16 m_ca;  // fieldinfer: +0xca, 1 fn (asm)
-    u16 m_cc;  // fieldinfer: +0xcc, 1 fn (asm)
-    u16 m_ce;  // fieldinfer: +0xce, 9 fn (asm)
-    u8 unk_D0[0x4];
+    u8 unk_CA[0xa];
     f32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
     u8 unk_D8[0x8];
     u32 m_e0;  // fieldinfer: +0xe0, 2 fn (asm)
@@ -116,15 +110,14 @@ public:
     u32 m_100;  // fieldinfer: +0x100, 1 fn (asm)
     u32 m_104;  // fieldinfer: +0x104, 2 fn (asm)
     u8 m_108;  // +0x108, 2 fn
-    u8 m_109;  // fieldinfer: +0x109, 6 fn (asm)
-    u8 m_10a;  // fieldinfer: +0x10a, 1 fn (asm)
+    u8 unk_109[0x2];
     u8 m_10b;  // +0x10b, 1 fn
     u32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
     void *m_110;  // +0x110, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     u8 unk_114[0x4];
     Unk_main_vtable_005E0348 *m_118;  // +0x118, 2 fn  // fieldinfer: was u32, 5 fn (asm)
     u32 m_11c;  // +0x11c, 2 fn
-    Unk_main_vtable_005DE89C *m_120;  // +0x120, 2 fn  // fieldinfer: was u32, 6 fn (asm)
+    u32 m_120;  // +0x120, 2 fn
     s16 m_124;  // fieldinfer: +0x124, 2 fn (asm)
 };
 

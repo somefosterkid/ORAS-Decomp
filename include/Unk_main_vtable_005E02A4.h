@@ -32,17 +32,12 @@ public:
     u8 unk_F[0x1];
     void *m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, landlint_m2c owner fold
-    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u8 unk_18[0x4];
     void *m_1c;  // +0x1c, classgrow: game access sites
     void *m_20;  // fieldinfer: +0x20, 3 fn (asm)
     Unk_main_vtable_005DAC48 *m_24;  // +0x24, classgrow: game access sites
     void *m_28;  // +0x28, classgrow: game access sites
-    void *m_2c;  // fieldinfer: +0x2c, 3 fn (asm)
-    u32 m_30;  // fieldinfer: +0x30, 2 fn (asm)
-    void *m_34;  // fieldinfer: +0x34, 3 fn (asm)
-    u8 unk_38[0x4];
-    u32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
-    u8 unk_40[0x2f8];
+    u8 unk_2C[0x30c];
     void *m_338;  // +0x338, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
     void *m_33c;  // +0x33c, classgrow: game access sites
     u32 m_340;  // fieldinfer: +0x340, 1 fn (asm)

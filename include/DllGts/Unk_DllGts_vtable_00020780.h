@@ -59,7 +59,7 @@ public:
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
-    void *m_7c;  // fieldinfer: +0x7c, 2 fn (asm)
+    u8 unk_7C[0x4];
     void *m_80;  // +0x80, classgrow: game access sites
     u32 m_84;  // +0x84, 3 fn
     Unk_DllGts_vtable_00020780_Poly *m_88;  // +0x88, 4 fn, slots called 0x4,0x8,0xc,0x10,0x14,0x18

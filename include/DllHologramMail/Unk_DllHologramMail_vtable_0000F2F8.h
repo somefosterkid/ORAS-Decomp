@@ -31,7 +31,7 @@ public:
     void *m_8300;  // +0x8300, classgrow: game access sites
     u32 m_8304;  // +0x8304, classgrow: game access sites
     u32 m_8308;  // +0x8308, classgrow: game access sites
-    u32 m_830c;  // fieldinfer: +0x830c, 2 fn (draft)
+    u8 unk_830C[0x4];
     void *m_8310;  // +0x8310, classgrow: game access sites
     u8 m_8314;  // +0x8314, classgrow: game access sites
     u8 unk_8315[0xb];

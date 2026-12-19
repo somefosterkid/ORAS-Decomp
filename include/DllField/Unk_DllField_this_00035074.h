@@ -1,7 +1,6 @@
 // thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLFIELD_THIS_00035074_H
 #define INCLUDE_UNK_DLLFIELD_THIS_00035074_H
-#include "MathTypes.h"
 
 #include "types.h"
 
@@ -13,10 +12,13 @@ public:
     u32 m_4;  // 4 fn
     u32 m_8;  // 5 fn
     u32 m_C;  // 2 fn
-    Vec4 m_10;  // fieldinfer: +0x10, 5 fn (asm, moved as one)
-    f32 m_20;  // 1 fn  // fieldinfer: was u32, 4 fn (asm)
-    f32 m_24;  // 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    f32 m_28;  // 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    u32 m_10;  // 2 fn
+    u32 m_14;  // 2 fn
+    u32 m_18;  // 2 fn
+    u32 m_1C;  // 1 fn
+    u32 m_20;  // 1 fn
+    u32 m_24;  // 1 fn
+    u32 m_28;  // 1 fn
     f32 m_2C;  // 1 fn
     f32 m_30;  // 1 fn
     u8 m_34;  // 4 fn

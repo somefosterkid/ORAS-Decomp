@@ -42,7 +42,7 @@ public:
     void * m_158;  // +0x158, 1 fn
     void * m_15c;  // +0x15c, 1 fn
     Unk_main_vtable_005DBC74_Poly *m_160;  // +0x160, 1 fn, slots called 0xc
-    void *m_164;  // +0x164, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    u32 m_164;  // +0x164, 1 fn
     void *m_168;  // +0x168, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_16c;  // +0x16c, 1 fn
     void * m_170;  // +0x170, 1 fn
@@ -52,8 +52,7 @@ public:
     u32 m_180;  // +0x180, 1 fn
     void *m_184;  // +0x184, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_188;  // +0x188, 1 fn
-    u32 m_18c;  // fieldinfer: +0x18c, 1 fn (asm)
-    u8 unk_190[0x65];
+    u8 unk_18C[0x69];
     u8 m_1f5;  // +0x1f5, 1 fn
     u8 unk_1F6[0x1];
     u8 m_1f7;  // +0x1f7, 2 fn

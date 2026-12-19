@@ -69,13 +69,7 @@ public:
     u8 unk_B3[0x1];
     u16 m_b4;  // +0xb4, 1 fn
     u16 m_b6;  // +0xb6, 1 fn
-    u8 m_b8;  // fieldinfer: +0xb8, 3 fn (asm)
-    u8 m_b9;  // fieldinfer: +0xb9, 3 fn (asm)
-    u8 m_ba;  // fieldinfer: +0xba, 3 fn (asm)
-    u8 m_bb;  // fieldinfer: +0xbb, 3 fn (asm)
-    u8 m_bc;  // fieldinfer: +0xbc, 3 fn (asm)
-    u8 m_bd;  // fieldinfer: +0xbd, 3 fn (asm)
-    u8 m_be;  // fieldinfer: +0xbe, 2 fn (asm)
+    u8 unk_B8[0x7];
     u8 m_bf;  // +0xbf, 1 fn
     u32 m_c0;  // fieldinfer: +0xc0, 2 fn (asm)
     u32 m_c4;  // fieldinfer: +0xc4, 1 fn (asm)
@@ -85,8 +79,7 @@ public:
     u32 m_e4;  // fieldinfer: +0xe4, 1 fn (asm)
     u8 unk_E8[0x4];
     u32 m_ec;  // +0xec, 1 fn
-    u8 m_f0;  // fieldinfer: +0xf0, 1 fn (asm)
-    u8 unk_F1[0x3];
+    u8 unk_F0[0x4];  // g6t991: DllField 0x0007FC1C indexes an array of these with stride 0xF4
 };
 
 // 32-bit layout: 0xf4 bytes (array stride in DllField 0x0007FC1C)

@@ -70,7 +70,7 @@ public:
     u32 m_ec;  // +0xec, 2 fn
     u8 unk_F0[0x28];
     Unk_DllPorocCase_vtable_00010B74_Poly *m_118;  // +0x118, 2 fn, slots called 0x4
-    s8 m_11c;  // fieldinfer: +0x11c, 1 fn (asm)
+    u8 unk_11C[0x1];
     u8 m_11d;  // +0x11d, 3 fn
     u8 unk_11E[0x30a];
     u8 m_428;  // +0x428, 1 fn

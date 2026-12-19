@@ -9,8 +9,7 @@
 class Unk_DllTitle_this_0000E7D8 {
 public:
     void *m_0;  // 4 fn
-    u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
-    void *m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_4[0x8];
     u32 m_C;  // 1 fn
     u8 unk_10[0x4];
     void *m_14;  // 1 fn
