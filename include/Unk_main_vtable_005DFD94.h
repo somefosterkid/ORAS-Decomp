@@ -17,6 +17,7 @@ struct Unk_main_vtable_005DFD94 : Unk_main_vtable_005DE6F4 {
     void *m_30;  // +0x30, classgrow: game access sites
     u8 m_34;  // +0x34, classgrow: game access sites
     u8 m_35;  // +0x35, classgrow: game access sites
+    u8 unk_2C[0xa];  // typeinfer: highest offset the code touches
 };
 
 #endif

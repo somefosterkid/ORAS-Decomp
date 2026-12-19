@@ -48,7 +48,10 @@ public:
     u8 unk_31[0x3];
     void * m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 2 fn
-    u8 unk_3C[0x10];
+    u32 m_3c;  // typeinfer: +0x3c, 1 fn
+    u32 m_40;  // typeinfer: +0x40, 1 fn
+    u32 m_44;  // typeinfer: +0x44, 1 fn
+    u32 m_48;  // typeinfer: +0x48, 1 fn
     f32 m_4c;  // +0x4c, classgrow: game access sites
     f32 m_50;  // +0x50, classgrow: game access sites
     f32 m_54;  // +0x54, classgrow: game access sites
@@ -65,12 +68,34 @@ public:
     f32 m_80;  // +0x80, classgrow: game access sites
     f32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 2 fn
-    u8 unk_8C[0x60];
+    u32 m_8c;  // typeinfer: +0x8c, 1 fn
+    u32 m_90;  // typeinfer: +0x90, 1 fn
+    u32 m_94;  // typeinfer: +0x94, 1 fn
+    u32 m_98;  // typeinfer: +0x98, 1 fn
+    u32 m_9c;  // typeinfer: +0x9c, 1 fn
+    u32 m_a0;  // typeinfer: +0xa0, 1 fn
+    u32 m_a4;  // typeinfer: +0xa4, 1 fn
+    u32 m_a8;  // typeinfer: +0xa8, 1 fn
+    u32 m_ac;  // typeinfer: +0xac, 1 fn
+    u32 m_b0;  // typeinfer: +0xb0, 1 fn
+    u32 m_b4;  // typeinfer: +0xb4, 1 fn
+    u32 m_b8;  // typeinfer: +0xb8, 1 fn
+    u8 unk_BC[0x30];
     u32 m_ec;  // +0xec, 1 fn
     u32 m_f0;  // +0xf0, 1 fn
     u32 m_f4;  // +0xf4, 1 fn
     u32 m_f8;  // +0xf8, 1 fn
-    u8 unk_FC[0x2c];
+    f32 m_fc;  // typeinfer: +0xfc, 1 fn
+    f32 m_100;  // typeinfer: +0x100, 1 fn
+    f32 m_104;  // typeinfer: +0x104, 1 fn
+    f32 m_108;  // typeinfer: +0x108, 1 fn
+    f32 m_10c;  // typeinfer: +0x10c, 1 fn
+    f32 m_110;  // typeinfer: +0x110, 1 fn
+    f32 m_114;  // typeinfer: +0x114, 1 fn
+    f32 m_118;  // typeinfer: +0x118, 1 fn
+    u32 m_11c;  // typeinfer: +0x11c, 1 fn
+    u32 m_120;  // typeinfer: +0x120, 1 fn
+    u32 m_124;  // typeinfer: +0x124, 1 fn
     u32 m_128;  // +0x128, classgrow: game access sites
     u8 m_12c;  // +0x12c, 1 fn
     u8 unk_12D[0x3];

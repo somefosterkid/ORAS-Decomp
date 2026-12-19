@@ -69,6 +69,7 @@ public:
     f32 m_118;  // +0x118, 1 fn
     u8 unk_11C[0x4];
     f32 m_120;  // +0x120, classgrow: game access sites
+    u8 unk_8C[0x90];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x11c bytes (highest member seen); allocation sites disagree or are absent

@@ -4,13 +4,12 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005DDC08;
 
 // module code.bin; vtable of 2 slots
 // RTTI: ...::MegaEvolveTableCache
 class Unk_main_vtable_005DE87C {
 public:
-    Unk_main_vtable_005DE87C(Unk_main_vtable_005DDC08 *a1);  // ctor code.bin:0011F364
+    Unk_main_vtable_005DE87C(u32 a1);  // ctor code.bin:0011F364
     virtual ~Unk_main_vtable_005DE87C();  // slots 0,1
     u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 3 fn
