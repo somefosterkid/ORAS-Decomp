@@ -50,7 +50,7 @@ public:
     u32 m_120;  // 3 fn
     u32 m_124;  // 3 fn
     u32 m_128;  // 3 fn
-    u32 m_12C;  // 3 fn
+    f32 m_12C;  // 3 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_130;  // 3 fn
     void *m_134;  // 3 fn
 };

@@ -92,7 +92,7 @@ public:
     f32 m_280;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_284;  // 1 fn
     f32 m_288;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    u32 m_28C;  // 1 fn
+    f32 m_28C;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_290;  // 1 fn
     f32 m_294;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_298;  // 1 fn
@@ -100,11 +100,11 @@ public:
     u8 m_29D;  // 2 fn
     u8 m_29E;  // 1 fn
     u8 unk_29F[0x1];
-    u32 m_2A0;  // 2 fn
-    u32 m_2A4;  // 2 fn
+    f32 m_2A0;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_2A4;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2A8;  // 2 fn
-    u32 m_2AC;  // 2 fn
-    u32 m_2B0;  // 2 fn
+    f32 m_2AC;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_2B0;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2B4;  // 2 fn
     u32 m_2B8;  // 1 fn
     u32 m_2BC;  // 1 fn

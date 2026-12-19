@@ -51,9 +51,9 @@ public:
     f32 m_180;  // 1 fn
     u8 unk_184[0x30];
     f32 m_1B4;  // 1 fn
-    u32 m_1B8;  // 2 fn
-    u32 m_1BC;  // 2 fn
-    u32 m_1C0;  // 2 fn
+    f32 m_1B8;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_1BC;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_1C0;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_1C4[0x224];
     u8 m_3E8;  // 1 fn
     u8 unk_3E9[0x3];
