@@ -1246,7 +1246,7 @@ DllBattle,000019A8,code.bin,00381B00,00381D8C,sub_00381D8C,anon,moved
 DllBattle,000019B0,code.bin,00382944,00382BD0,sub_00382BD0,anon,moved
 DllBattle,000019B8,code.bin,00419974,00419CD8,sub_00419CD8,anon,moved
 DllBattle,000019C0,code.bin,00371D94,00372020,sub_00372020,anon,moved
-DllBattle,000019C8,code.bin,003B595C,003B5BE8,sub_003B5BE8,anon,moved
+DllBattle,000019C8,code.bin,003B595C,003B5BE8,sub_main_003B5BE8,anon,moved
 DllBattle,000019D0,code.bin,0042C43C,0042C7C0,sub_0042C7C0,anon,moved
 DllBattle,000019D8,code.bin,004A769C,004A7898,sub_004A7898,anon,moved
 DllBattle,000019E0,code.bin,003A5D30,003A5FBC,sub_003A5FBC,anon,moved
