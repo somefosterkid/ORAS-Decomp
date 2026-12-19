@@ -190,11 +190,7 @@ struct FieldHost4
     FieldVSlots* m_04;
 };
 
-struct FieldGrid
-{
-    u8 m_00[0xc];
-    f32 m_0c;
-};
+#include "DllField/FieldGrid.h"
 
 struct FieldNode0
 {
