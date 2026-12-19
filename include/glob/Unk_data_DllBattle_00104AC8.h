@@ -9,6 +9,7 @@ struct Unk_data_DllBattle_00104AC8 {
     s32 m_4;
     u8 unk_8[0x8];
     s32 m_10;
+    s32 m_14;
 };
 
 #endif
