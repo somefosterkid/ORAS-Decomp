@@ -194,7 +194,6 @@ void sub_0037189C(void *unused, u32 v) {
 
 extern void sub_0038E7C8(void *);
 extern void sub_0038D060(void *);
-extern void *sub_00123574(u32 size, void *heap);
 
 //! 0x00364DE8 sub_00364DE8
 void sub_00364DE8(Unk_main_00364DE8Obj *o) {
@@ -207,14 +206,14 @@ void sub_00364DE8(Unk_main_00364DE8Obj *o) {
 }
 
 //! 0x00364E2C sub_00364E2C
-void sub_00364E2C(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n) {
+void sub_00364E2C(Unk_main_ArrHolder *o, Unk_main_HeapHolder *h, u32 n) {
     o->m_44 = n;
     o->m_40 = (Unk_main_Elem24 *)sub_00123574(n * sizeof(Unk_main_Elem24), h->m_4);
     sub_main_0015EBE0(o->m_40, o->m_44 * sizeof(Unk_main_Elem24));
 }
 
 //! 0x00364E60 sub_00364E60
-void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n) {
+void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_HeapHolder *h, u32 n) {
     o->m_44 = n;
     o->m_48 = (Unk_main_Elem28 *)sub_00123574(n * sizeof(Unk_main_Elem28), h->m_4);
     sub_main_0015EBE0(o->m_48, o->m_44 * sizeof(Unk_main_Elem28));

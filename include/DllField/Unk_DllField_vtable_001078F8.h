@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_001078F8_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
+#include "Unk_main_vtable_005DDFBC.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_001078F8_Poly {
@@ -27,14 +29,14 @@ struct Unk_DllField_vtable_001078F8_Poly {
 
 // module DllField; vtable of 6 slots
 // base object Unk_main_vtable_005D47C0 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_DllField_vtable_001078F8 {
+// RTTI: base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0, g6t958: the D1 tail-calls its destructor)
+class Unk_DllField_vtable_001078F8 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllField_vtable_001078F8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
+    virtual void vf4();  // slot 4, overrides the base's (typeinfer saw r1 read: a1 lower bound)
     virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
     u32 m_18;  // +0x18, 2 fn
     u32 m_1c;  // typeinfer: +0x1c, 1 fn
     u32 m_20;  // typeinfer: +0x20, 1 fn
@@ -47,7 +49,7 @@ public:
     Unk_DllField_vtable_001078F8_Poly *m_3c;  // +0x3c, 2 fn, slots called 0x4
     Unk_DllField_vtable_001078F8_Poly *m_40;  // +0x40, 2 fn, slots called 0x4
     Unk_DllField_vtable_001078F8_Poly *m_44;  // +0x44, 2 fn, slots called 0x4,0x1c
-    u8 unk_48[0x48];
+    Unk_main_vtable_005DDFBC m_48[2];  // +0x48..0x90: g3d::Object array, the destructor destroys it (g6t958)
     u32 m_90;  // +0x90, 2 fn
 };
 

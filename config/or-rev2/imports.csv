@@ -18367,7 +18367,7 @@ DllUSSecretBase,00000770,code.bin,004E86CC,004E88C8,sub_004E88C8,anon,moved
 DllUSSecretBase,00000778,code.bin,004E821C,004E8418,sub_004E8418,anon,moved
 DllUSSecretBase,00000780,code.bin,003F5F70,003F62D4,sub_003F62D4,anon,moved
 DllUSSecretBase,00000788,code.bin,004E810C,004E8308,sub_004E8308,anon,moved
-DllUSSecretBase,00000790,code.bin,003CC2E0,003CC5A0,sub_003CC5A0,anon,moved
+DllUSSecretBase,00000790,code.bin,003CC2E0,003CC5A0,sub_main_003CC5A0,anon,moved
 DllUSSecretBase,00000798,code.bin,003CBAD0,003CBD90,sub_003CBD90,anon,moved
 DllUSSecretBase,000007A0,code.bin,003CC4F8,003CC7B8,sub_003CC7B8,anon,moved
 DllUSSecretBase,000007A8,code.bin,004A70C0,004A72BC,sub_004A72BC,anon,moved

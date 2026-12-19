@@ -1,0 +1,2 @@
+# DllUSGymFighting: names for match.py (tools/g6/symbols.py add)
+__aeabi_vec_dtor = DllUSGymFighting:0x00000248
