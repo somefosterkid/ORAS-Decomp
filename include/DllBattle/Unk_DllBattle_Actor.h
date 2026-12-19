@@ -9,7 +9,7 @@ class Unk_DllBattle_Actor {
 public:
     virtual void vf0();
     virtual void vf1();
-    virtual void *vf2();  // 0x8: passed on to sub_DllBattle_0005D04C
+    virtual Vec3 *vf2();  // 0x8: the position (copied whole by sub_DllBattle_0005AA20; passed on to sub_DllBattle_0005D04C)
     virtual void vf3(Vec3 *pos);  // 0xC: set the position
     virtual void vf4();
     virtual void vf5();
@@ -22,14 +22,14 @@ public:
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15();
+    virtual Vec3 *vf15();  // 0x3C: the size scale (g6t1005, sub_DllBattle_0005AA20)
     virtual void vf16();
     virtual void vf17(Vec3 *v, s32 n);  // 0x44
     virtual void vf18();
-    virtual void vf19();
+    virtual void *vf19();  // 0x4C: passed on to sub_DllBattle_0005907C with the turn (g6t1005, sub_DllBattle_00092650)
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
+    virtual void vf22(Vec3 *rot);  // 0x58: set the turn vector at once (g6t1005, sub_DllBattle_00092650)
     virtual void vf23(f32 rot);  // 0x5C: set the turn
     virtual void vf24();
     virtual void vf25();
@@ -46,6 +46,35 @@ public:
     virtual void vf36();
     virtual void vf37();
     virtual s32 vf38();  // 0x98
+    virtual void vf39(const char *joint, Vec3 *pos, s32 n);  // 0x9C: a named joint's position ("Jaw") (g6t1005, sub_DllBattle_0005AA20)
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61(s32 kind, Vec3 *pos);  // 0xF4: the position of attach point kind (g6t1005, sub_DllBattle_0005AA20)
+
+    u8 unk_4[0x174];
+    f32 m_178;  // +0x178: the size scale when m_194 is 0 (g6t1005, sub_DllBattle_0005AA20)
+    u8 m_17c;   // +0x17c: a size class: 0 small (0.65), 2 large (1.2), else 1.05
+    u8 unk_17d[0x17];
+    s8 m_194;   // +0x194: nonzero: the size comes from m_17c
 };
 
 #endif

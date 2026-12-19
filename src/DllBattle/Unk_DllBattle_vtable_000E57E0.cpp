@@ -62,8 +62,8 @@ u32 f_DllBattle_000D1840(Unk_DllBattle_Ctx *c, u32 i);
 u8 f_DllBattle_000D1448(Unk_DllBattle_Ctx *c, u32 i);
 u32 f_DllBattle_00076BEC(Unk_DllBattle_SlotTable *t, u32 i);
 
-// unmatched (regs-only: game calls vf83 through r2, we use r1): DllBattle:0x000D1080 _ZN29Unk_DllBattle_vtable_000E57E04vf71Ev
-bool Unk_DllBattle_vtable_000E57E0::vf71() {
+// unmatched (regs-only: game calls vf83 through r2, we use r1): DllBattle:0x000D1080 _ZN29Unk_DllBattle_vtable_000E57E04vf71Ej
+bool Unk_DllBattle_vtable_000E57E0::vf71(u32 who) {
     u32 v = vf83() & 1;
     return field_C->FlagMatches(v);
 }
