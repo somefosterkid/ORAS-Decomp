@@ -19,8 +19,8 @@ struct Unk_Rec84_DllLangSelect_000002E0 {
     s32 m_24;
     s32 m_28;
     s32 m_2C;
-    s32 m_30;
-    s32 m_34;
+    f32 m_30;
+    f32 m_34;
     s32 m_38;
     s32 m_3C;
     s32 m_40;

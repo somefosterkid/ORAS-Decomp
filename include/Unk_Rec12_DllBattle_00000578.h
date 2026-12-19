@@ -8,8 +8,8 @@
 // the call, typed as that draft's locals; the name and the field meanings are unknown: named by the callee.
 struct Unk_Rec12_DllBattle_00000578 {
     s32 m_0;
-    s32 m_4;
-    s32 m_8;
+    f32 m_4;
+    f32 m_8;
 };
 
 #endif

@@ -8,12 +8,12 @@
 // the call, typed as that draft's locals; the name and the field meanings are unknown: named by the callee.
 struct Unk_Rec28_DllSangoZukan_00000420 {
     s32 m_0;
-    s32 m_4;
-    s32 m_8;
+    f32 m_4;
+    f32 m_8;
     s32 m_C;
-    s32 m_10;
+    f32 m_10;
     s32 m_14;
-    s32 m_18;
+    f32 m_18;
 };
 
 #endif
