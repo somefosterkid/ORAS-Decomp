@@ -26,6 +26,16 @@ struct MemorySizeCalculator {
     }
 };
 
+// g6t931: a block asked for by size and alignment (passed by value in two registers) and the block it got (offset, size)
+struct MemoryRequest {
+    u32 m_Size;
+    u32 m_Alignment;        // +0x04
+};
+struct MemoryBlock {
+    u32 m_Offset;
+    u32 m_Size;             // +0x04
+};
+
 } }
 
 #endif
