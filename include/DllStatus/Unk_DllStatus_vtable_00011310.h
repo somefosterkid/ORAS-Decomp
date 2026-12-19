@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSTATUS_VTABLE_00011310_H
 #define INCLUDE_UNK_DLLSTATUS_VTABLE_00011310_H
 
@@ -30,7 +30,7 @@ public:
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u8 unk_4[0x4];
+    s32 m_4;  // +0x4, landlint_m2c owner fold
     u32 m_8;  // +0x8, 1 fn
     u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn
