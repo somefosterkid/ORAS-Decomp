@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Unk_MainState.h"
 #include "glob/Unk_data_005F5014.h"
-extern Unk_data_005F5014 data_005F5014;
+#include "gdata/main/glob_Unk_data_005F5014.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;

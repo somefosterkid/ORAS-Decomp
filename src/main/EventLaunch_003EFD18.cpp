@@ -6,8 +6,8 @@
 #include "proto/sub_0036F518.h"
 #include "proto/sub_0019C4E0.h"
 #include "proto/sub_00108D40.h"
+#include "gdata/main.h"
 
-extern u8 data_005F46C4[];
 
 //! 0x003EFD18 sub_003EFD18
 bool sub_003EFD18(EventLaunchOwner* self, EventLaunchCtx* ctx)

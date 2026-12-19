@@ -8,6 +8,7 @@
 extern int data_000014ED;
 extern u8 data_00011C34[];
 extern "C" u8 data_DllBattle_0000F404[];
+extern "C" u8 data_DllBattle_00011C34[];
 extern s32 data_DllBattle_000D7610;
 extern s32 data_DllBattle_000D8020;
 extern s32 data_DllBattle_000D8028;

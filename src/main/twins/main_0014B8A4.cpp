@@ -188,7 +188,6 @@ extern "C" u8 data_00695D60[];
 #include "glob/Unk_data_0061E444.h"
 u32 sub_0010EC20(u32);
 u32 sub_00123624(u32, u8 *);
-extern "C" u8 data_005F4F00[];
 u32 sub_00110A54();
 extern "C" u8 data_0063106C[];
 extern "C" u8 data_0062F7C0[];
@@ -199,7 +198,6 @@ u32 sub_0010FC58();
 extern "C" u8 data_00616DF8[];
 #include "glob/Unk_data_00616DD8.h"
 #include "glob/Unk_data_005F5014.h"
-extern "C" Unk_data_005F5014 data_005F5014;
 u32 sub_0011AC6C();
 u8 *sub_0011BF14(u32, u32, u32, u8);
 extern "C" u8 data_0068F8F8[];
@@ -266,7 +264,6 @@ u32 sub_0015379C(u8 *);
 u32 sub_0016CE38(u8 *);
 u32 sub_00153AB0(u8 *);
 u32 sub_00141FAC(u32);
-extern "C" u8 data_0066E008[];
 u32 sub_001487F0();
 u32 sub_0015D864();
 u32 sub_00160294(u8 *);
@@ -356,7 +353,6 @@ u32 sub_001704D0();
 u32 sub_00170DE0();
 u32 sub_001799A8(u8 *, u32);
 u32 sub_0017328C();
-extern "C" u8 data_00695E14[];
 u32 sub_00147E2C(u8 *);
 u32 sub_001744D4();
 u32 sub_00177E80(u32, u32, u32);
@@ -404,7 +400,6 @@ u32 sub_00133218(u32, u32);
 #include "glob/Unk_data_005F66C0.h"
 u32 sub_001D28BC();
 u32 sub_001D314C(u32, u32, u32);
-extern "C" u8 data_005F6754[];
 u32 sub_001D2C6C();
 u32 sub_002C3894(u32, u32);
 u32 sub_00123574(u32, u32);
