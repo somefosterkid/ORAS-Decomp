@@ -40,7 +40,7 @@ extern "C" void sub_DllField_0001DB90(u8 *param_1,undefined4 param_2,undefined4 
   sub_DllField_00001010(*(undefined4 *)(param_1 + 0xc));
   sub_DllField_00001018(**(int **)(param_1 + 0xc) + 0x13648,piVar2);
   if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 8))(piVar2);
+    (**(code **)(*(u8 **)piVar2 + 8))(piVar2);
   }
   return;
 }

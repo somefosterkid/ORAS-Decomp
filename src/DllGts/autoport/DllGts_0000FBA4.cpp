@@ -24,7 +24,7 @@ extern "C" void sub_DllGts_0000FBA4(int param_1)
   do {
     piVar2 = *(int **)(param_1 + uVar3 * 4 + 4);
     if (piVar2 != (int *)0x0) {
-      (**(code **)(*piVar2 + 0x20))(piVar2,auStack_20,uVar1);
+      (**(code **)(*(u8 **)piVar2 + 0x20))(piVar2,auStack_20,uVar1);
     }
     uVar3 = uVar3 + 1;
   } while (uVar3 < 4);

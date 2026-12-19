@@ -16,7 +16,7 @@ extern "C" undefined4 sub_DllBag_00010CB4(u8 *param_1)
   
   piVar1 = *(int **)(param_1 + 0x58);
   sub_DllBag_0000A55C(param_1);
-  sub_DllBag_000001E8(*(undefined4 *)(*piVar1 + 8),2,3,1);
+  sub_DllBag_000001E8(*(undefined4 *)(*(u8 **)piVar1 + 8),2,3,1);
   return 0x45;
 }
 

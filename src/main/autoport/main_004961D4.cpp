@@ -15,7 +15,7 @@ extern "C" void sub_main_004963D8(int *param_1)
   int iVar1;
   
   if (param_1[0x27a] != 0) {
-    iVar1 = (**(code **)(*param_1 + 0x98))(param_1);
+    iVar1 = (**(code **)(*(u8 **)param_1 + 0x98))(param_1);
     if (iVar1 != 0) {
       sub_main_003C301C(param_1[0x27a]);
     }

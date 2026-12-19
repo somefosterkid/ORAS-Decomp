@@ -9,7 +9,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" undefined4 sub_main_004C2C10(int *param_1)
 {
-  switch(*(undefined4 *)(*param_1 + 8)) {
+  switch(*(undefined4 *)(*(u8 **)param_1 + 8)) {
   case 2:
     return 1;
   case 3:

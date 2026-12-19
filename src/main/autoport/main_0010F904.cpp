@@ -12,9 +12,9 @@ extern "C" undefined4 sub_main_0010F8FC(u8 *param_1,uint param_2,undefined4 para
 
 {
   undefined4 uVar1;
-  int iVar2;
+  u8 *iVar2;
   
-  iVar2 = *(int *)(param_1 + 0xc);
+  iVar2 = *(u8 **)(param_1 + 0xc);
   if (iVar2 != 0) {
     param_4 = *(int *)(param_1 + 0x10);
   }

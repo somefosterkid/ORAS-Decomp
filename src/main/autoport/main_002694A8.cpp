@@ -17,7 +17,7 @@ extern "C" int sub_main_00269694(int *param_1,undefined4 param_2)
   undefined1 auStack_30 [36];
   
   sub_main_00173254(auStack_30);
-  iVar1 = (**(code **)(*param_1 + 8))(param_1,param_2,auStack_30);
+  iVar1 = (**(code **)(*(u8 **)param_1 + 8))(param_1,param_2,auStack_30);
   if (iVar1 == 0) {
     sub_002A239C(param_2,auStack_30);
   }

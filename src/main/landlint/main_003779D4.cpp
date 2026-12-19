@@ -16,7 +16,7 @@ extern "C" void sub_main_003779D4(u8 *param_1)
     for (uVar2 = 0; uVar2 < *(uint *)(param_1 + 0xc); uVar2 = uVar2 + 1) {
         piVar1 = *(int **)(*(u8 **)(param_1 + 0x10) + uVar2 * 4);
         if (piVar1 != (int *)0x0) {
-          (**(code **)(*piVar1 + 4))(piVar1);
+          (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
           *(undefined4 *)(*(u8 **)(param_1 + 0x10) + uVar2 * 4) = 0;
         }
     }
@@ -29,7 +29,7 @@ extern "C" void sub_main_003779D4(u8 *param_1)
     do {
       piVar1 = *(int **)(*(u8 **)(param_1 + 8) + uVar2 * 4);
       if (piVar1 != (int *)0x0) {
-        (**(code **)(*piVar1 + 4))(piVar1);
+        (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
         *(undefined4 *)(*(u8 **)(param_1 + 8) + uVar2 * 4) = 0;
       }
       uVar2 = uVar2 + 1;
@@ -42,7 +42,7 @@ extern "C" void sub_main_003779D4(u8 *param_1)
     do {
       piVar1 = *(int **)(*(u8 **)(param_1 + 4) + uVar2 * 4);
       if (piVar1 != (int *)0x0) {
-        (**(code **)(*piVar1 + 4))(piVar1);
+        (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
         *(undefined4 *)(*(u8 **)(param_1 + 4) + uVar2 * 4) = 0;
       }
       uVar2 = uVar2 + 1;

@@ -16,7 +16,7 @@ extern "C" undefined4 sub_main_0032B318(Unk_sub_main_0032B318_Arg0 *param_1, und
   piVar1 = param_1->m_18;
   uVar2 = 0;
   if (piVar1 != (int *)0x0) {
-    uVar2 = (**(code **)(*piVar1 + 0xc))(piVar1,param_1,param_2_c,param_3);
+    uVar2 = (**(code **)(*(u8 **)piVar1 + 0xc))(piVar1,param_1,param_2_c,param_3);
   }
   return uVar2;
 }

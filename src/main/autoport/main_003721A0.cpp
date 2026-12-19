@@ -15,7 +15,7 @@ extern "C" void sub_main_003721A0(int *param_1,undefined4 param_2,undefined4 par
   undefined4 param_3_c = param_3;
   sub_main_0013927C(param_1,param_2,param_3_c,param_4,0,param_5,param_6,param_7);
   undefined4 a_78 = param_2;
-  sub_main_00138A18(*(undefined4 *)(*param_1 + 0x14),a_78);
+  sub_main_00138A18(*(undefined4 *)(*(u8 **)param_1 + 0x14),a_78);
   return;
 }
 

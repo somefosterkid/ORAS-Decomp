@@ -27,7 +27,7 @@ extern "C" void sub_main_00120608(u8 *param_1,undefined4 param_2)
   do {
     piVar2 = *(int **)(param_1 + uVar3 * 4 + 0x4a0);
     if (piVar2 != (int *)0x0) {
-      (**(code **)(*piVar2 + 0x1c))(piVar2,param_2);
+      (**(code **)(*(u8 **)piVar2 + 0x1c))(piVar2,param_2);
     }
     uVar3 = uVar3 + 1;
   } while (uVar3 < 0x10);

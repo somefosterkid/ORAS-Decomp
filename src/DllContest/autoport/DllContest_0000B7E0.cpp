@@ -18,7 +18,7 @@ extern "C" void sub_DllContest_0000B7E0(u8 *param_1)
   uVar2 = 2;
   do {
     piVar1 = *(int **)(param_1 + uVar2 * 4 + 0x100);
-    (**(code **)(*piVar1 + 0x110))(piVar1,0,1);
+    (**(code **)(*(u8 **)piVar1 + 0x110))(piVar1,0,1);
     uVar2 = uVar2 + 1;
   } while (uVar2 < 5);
   return;

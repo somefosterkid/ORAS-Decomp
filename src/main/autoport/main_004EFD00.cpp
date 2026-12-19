@@ -13,9 +13,9 @@ extern "C" undefined4 sub_main_004EFF04(u8 *param_1,int param_2,undefined4 param
 {
   undefined4 uVar1;
   int iVar2;
-  int iVar3;
+  u8 *iVar3;
   
-  iVar3 = *(int *)(param_1 + 0x20c);
+  iVar3 = *(u8 **)(param_1 + 0x20c);
   if (iVar3 == 0) {
     uVar1 = 0;
   }

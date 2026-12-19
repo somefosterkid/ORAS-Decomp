@@ -11,13 +11,13 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllPssMessageWindow_0000167C(u8 *param_1)
 
 {
-  int iVar1;
-  int iVar2;
+  u8 *iVar1;
+  u8 *iVar2;
   
-  iVar1 = *(int *)(param_1 + 0x24);
+  iVar1 = *(u8 **)(param_1 + 0x24);
   iVar2 = 0;
   if (iVar1 != 0) {
-    iVar2 = *(int *)(iVar1 + 4);
+    iVar2 = *(u8 **)(iVar1 + 4);
   }
   if (iVar1 != 0 && iVar2 != 0) {
     *(undefined1 *)(iVar2 + 0x90) = 1;

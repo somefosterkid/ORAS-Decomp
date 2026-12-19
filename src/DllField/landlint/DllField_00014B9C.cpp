@@ -19,7 +19,7 @@ extern "C" undefined4 sub_DllField_00014B9C(Unk_DllField_vtable_001070FC *param_
       return 0;
     }
     if (param_2 == 0x22 || param_2 == 0x3c) {
-      (**(code **)(*piVar1 + 4))(piVar1);
+      (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
       return 0;
     }
   }

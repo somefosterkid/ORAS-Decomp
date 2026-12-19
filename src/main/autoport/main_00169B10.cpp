@@ -15,9 +15,9 @@ extern "C" undefined4 * sub_main_003016E0(...);
 extern "C" void sub_main_00169B10(int *param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4,int param_5, int param_6,undefined1 param_7)
 {
   undefined2 uVar1;
-  int iVar2;
+  u8 *iVar2;
   
-  iVar2 = *param_1;
+  iVar2 = *(u8 **)param_1;
   sub_main_003016E0(iVar2,0xb8);
   *(undefined1 *)(iVar2 + 2) = param_2;
   *(undefined1 *)(iVar2 + 4) = param_3;
@@ -29,7 +29,7 @@ extern "C" void sub_main_00169B10(int *param_1,undefined1 param_2,undefined1 par
     *(int *)(iVar2 + 0xc) = param_6;
   }
   *(undefined1 *)(iVar2 + 3) = 0;
-  uVar1 = sub_main_00173F0C((Unk_main_vtable_005E1930 *)(*param_1 + 2),0xb6,0xffff);
+  uVar1 = sub_main_00173F0C((Unk_main_vtable_005E1930 *)(*(u8 **)param_1 + 2),0xb6,0xffff);
   *(undefined2 *)*param_1 = uVar1;
   return;
 }

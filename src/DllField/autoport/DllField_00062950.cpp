@@ -49,10 +49,10 @@ extern "C" undefined4 sub_DllField_00062950(void)
   sub_DllField_000002B8(piVar5,0x37,piVar4);
   sub_DllField_00002CD8(auStack_18,piVar4);
   if (piVar5 != (int *)0x0) {
-    (**(code **)(*piVar5 + 4))(piVar5);
+    (**(code **)(*(u8 **)piVar5 + 4))(piVar5);
   }
   if (piVar4 != (int *)0x0) {
-    (**(code **)(*piVar4 + 4))(piVar4);
+    (**(code **)(*(u8 **)piVar4 + 4))(piVar4);
   }
   sub_DllField_00002D10(auStack_18);
   return 0;

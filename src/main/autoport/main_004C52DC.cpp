@@ -14,7 +14,7 @@ extern "C" undefined4 sub_main_004C54E0(int *param_1)
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = (**(code **)(*param_1 + 0x28))(param_1);
+  iVar1 = (**(code **)(*(u8 **)param_1 + 0x28))(param_1);
   if (iVar1 == 0) {
     uVar2 = 0xffffffff;
   }
