@@ -1,14 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DC2CC_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DC2CC_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_io_FileStream.h"
 
 
 // module code.bin; vtable of 22 slots
 // RTTI: ...::MemoryFileStream
 //   base nw::io::FileStream at +0x0
-class Unk_main_vtable_005DC2CC {
+class Unk_main_vtable_005DC2CC : public Unk_iface_nw_io_FileStream {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -19,7 +20,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9 (parameters: lower bound from code)
+    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12

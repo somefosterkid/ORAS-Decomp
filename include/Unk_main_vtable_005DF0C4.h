@@ -13,8 +13,8 @@ class Unk_main_vtable_005DF0C4 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_main_vtable_005DF0C4();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     u8 unk_1C[0x4];
@@ -46,7 +46,8 @@ public:
     u8 unk_168[0x440];
     u32 m_5a8;  // +0x5a8, 1 fn
     u32 m_5ac;  // +0x5ac, 1 fn
-    u8 unk_5B0[0x10];
+    u8 m_5b0;  // fieldinfer: +0x5b0, 2 fn (draft)
+    u8 unk_5B1[0xf];
     u8 m_5c0;  // +0x5c0, 1 fn
     u8 unk_5C1[0x3];
     u32 m_5c4;  // +0x5c4, 1 fn

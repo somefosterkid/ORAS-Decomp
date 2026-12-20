@@ -1,2 +1,2 @@
-DllStatus 000032D4
-DllStatus 00005F70
+DllStatus 000032D4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllStatus 00005F70  # scope g6t893 as:btail,prev,push or:btail,prev,push

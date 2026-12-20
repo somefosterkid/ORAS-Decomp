@@ -7,14 +7,14 @@ void Unk_main_vtable_005DDC08::vf3() {
     for (s32 i = 0; i < 3; i++) {
         if (m_slot[i].m_handle) sub_00139DA4(m_slot[i].m_handle);
     }
-    m_unk4 = 0;
+    m_4 = 0;
     for (s32 i = 0; i < 3; i++) ClearSlot(i);
     m_buffer40 = 0;
 }
 
 void Unk_main_vtable_005DDC08::ClearSlot(s32 i) {
     m_slot[i].m_handle = 0;
-    m_slot[i].m_unk4 = 0;
-    m_slot[i].m_unk8 = 0;
-    m_slot[i].m_unkC = 0;
+    m_slot[i].m_4 = 0;
+    m_slot[i].m_8 = 0;
+    m_slot[i].m_c = 0;
 }

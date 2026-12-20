@@ -1,6 +1,6 @@
 #include "DllBattle/Unk_HandlerTable.h"
+#include "gdata/DllBattle/DllBattle_Unk_HandlerTable.h"
 
-extern const Unk_HandlerEntry data_DllBattle_000DFAAC[];
 
 // gives its table of handlers and, through count, the number of entries (5)
 //! DllBattle:0x000CBD2C f_DllBattle_000CBD2C

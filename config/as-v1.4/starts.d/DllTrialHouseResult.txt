@@ -1,2 +1,2 @@
-DllTrialHouseResult 00001480
-DllTrialHouseResult 00001848
+DllTrialHouseResult 00001480  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllTrialHouseResult 00001848  # scope g6t893 as:btail,prev,push or:btail,prev,push

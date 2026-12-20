@@ -4,8 +4,10 @@
 
 #include "types.h"
 
-struct Unk_f_DllBattle_00063F7C_Arg0;
+struct Unk_DllBattle_struct_00005E64_A1;
+struct Unk_main_vtable_005DE89C;
 
-u32 f_DllBattle_00063F7C(Unk_f_DllBattle_00063F7C_Arg0 *a0);
+// returns the object's PokemonParam: m_4 while m_1b & 0x40 and m_4 is set, else m_0
+Unk_main_vtable_005DE89C *f_DllBattle_00063F7C(Unk_DllBattle_struct_00005E64_A1 *a0);
 
 #endif

@@ -1,2 +1,2 @@
-DllConfig 00001620
-DllConfig 000019EC
+DllConfig 00001620  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllConfig 000019EC  # scope g6t893 as:prev,push or:prev,push

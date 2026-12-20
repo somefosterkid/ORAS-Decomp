@@ -5,7 +5,7 @@
 
 // A doubly linked list node: payload word, next, previous.
 struct Unk_NodeLink {
-    u32 m_unk0;
+    u32 m_0;
     Unk_NodeLink* m_next;
     Unk_NodeLink* m_prev;
 };

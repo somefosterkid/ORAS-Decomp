@@ -14,7 +14,7 @@ extern "C" void sub_main_004C6830(u8 *param_1,int param_2,undefined4 param_3,und
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = sub_main_004C9138(*(undefined4 *)(*(int *)(param_1 + 0x1c) + param_2 * 8),param_3);
+  iVar1 = sub_main_004C9138(*(undefined4 *)(*(u8 **)(param_1 + 0x1c) + param_2 * 8),param_3);
   uVar2 = *(undefined4 *)(iVar1 + 0x44);
   *param_4 = *(undefined4 *)(iVar1 + 0x40);
   param_4[1] = uVar2;

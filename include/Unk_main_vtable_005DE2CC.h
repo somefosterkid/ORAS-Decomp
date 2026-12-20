@@ -1,14 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DE2CC_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DE2CC_H
 
 #include "types.h"
+#include "iface/Unk_iface_gfl_grp_util_IShader.h"
 
 
 // module code.bin; vtable of 5 slots
 // RTTI: ...::VertexColorPixelShader
 //   base gfl::grp::util::IShader at +0x0
-class Unk_main_vtable_005DE2CC {
+class Unk_main_vtable_005DE2CC : public Unk_iface_gfl_grp_util_IShader {
 public:
     virtual ~Unk_main_vtable_005DE2CC();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)

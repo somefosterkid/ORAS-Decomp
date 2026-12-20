@@ -58,6 +58,8 @@ struct Unk_DllSparring_vtable_00019188_Target {
 
 class Unk_DllSparring_this_0000A460;
 
+class Unk_DllSparring_vtable_00019378;
+
 class Unk_DllSparring_vtable_00019188 {
 public:
     Unk_DllSparring_vtable_00019188();  // constructor, DllSparring:00000EFC
@@ -75,7 +77,7 @@ public:
     virtual void vf12(u32 a1);  // slot 12, DllSparring:0001178C; parameters: lower bound from its code
     virtual void vf13(u32 a1, f32 f0);  // slot 13, DllSparring:00011608; parameters: lower bound from its code
     virtual void vf14(u32 a1, u32 a2);  // slot 14, DllSparring:00011664; parameters: lower bound from its code
-    virtual void vf15();  // slot 15, DllSparring:00011430
+    virtual void vf15(u32 a1);  // slot 15, DllSparring:00011430
     virtual void vf16();  // slot 16, DllSparring:000114C0
     virtual void vf17();  // slot 17, DllSparring:00011438
     s8 m_4;  // +0x4, 1 fn
@@ -96,10 +98,26 @@ public:
     u32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
     u32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
     f32 m_38;  // +0x38, 1 fn
-    u8 unk_3C[0x10];
+    u32 m_3c;  // +0x3c, classgrow: game access sites
+    f32 m_40;  // +0x40, classgrow: game access sites
+    f32 m_44;  // +0x44, classgrow: game access sites
+    u32 m_48;  // +0x48, classgrow: game access sites
     f32 m_4c;  // typeinfer: +0x4c, 1 fn
     u32 m_50;  // typeinfer: +0x50, 1 fn
-    u8 unk_54[0x78];
+    u32 m_54;  // +0x54, classgrow: game access sites
+    u8 unk_58[0x10];
+    u32 m_68;  // +0x68, classgrow: game access sites
+    u8 unk_6C[0x10];
+    f32 m_7c;  // +0x7c, classgrow: game access sites
+    f32 m_80;  // +0x80, classgrow: game access sites
+    f32 m_84;  // +0x84, classgrow: game access sites
+    u8 unk_88[0x4];
+    f32 m_8c;  // +0x8c, classgrow: game access sites
+    f32 m_90;  // +0x90, classgrow: game access sites
+    f32 m_94;  // +0x94, classgrow: game access sites
+    u32 m_98;  // +0x98, classgrow: game access sites
+    f32 m_9c;  // +0x9c, classgrow: game access sites
+    u8 unk_A0[0x2c];
     f32 m_cc;  // fieldinfer: +0xcc, 1 fn (asm)
     f32 m_d0;  // fieldinfer: +0xd0, 1 fn (asm)
     f32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
@@ -116,7 +134,8 @@ public:
     u32 m_104;  // +0x104, 2 fn
     u8 unk_108[0x4];
     u32 m_10c;  // fieldinfer: +0x10c, 1 fn (asm)
-    u8 unk_110[0x10];
+    u32 m_110;  // +0x110, classgrow: game access sites
+    u8 unk_114[0xc];
     u32 m_120;  // +0x120, 1 fn
     u32 m_124;  // +0x124, 2 fn
     u8 unk_128[0x8];
@@ -141,7 +160,7 @@ public:
     u32 m_178;  // fieldinfer: +0x178, 2 fn (asm)
     void *m_17c;  // +0x17c, 1 fn
     u32 m_180;  // +0x180, 1 fn
-    u32 m_184;  // +0x184, 1 fn
+    Unk_DllSparring_vtable_00019378 *m_184;  // +0x184, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void *m_188;  // +0x188, 1 fn
     u32 m_18c;  // fieldinfer: +0x18c, 1 fn (asm)
     u8 m_190;  // fieldinfer: +0x190, 1 fn (asm)
@@ -149,17 +168,31 @@ public:
     f32 m_194;  // fieldinfer: +0x194, 1 fn (asm)
     f32 m_198;  // fieldinfer: +0x198, 1 fn (asm)
     f32 m_19c;  // fieldinfer: +0x19c, 2 fn (asm)
-    u8 unk_1A0[0x14];
+    u8 unk_1A0[0x4];
+    f32 m_1a4;  // +0x1a4, classgrow: game access sites
+    f32 m_1a8;  // +0x1a8, classgrow: game access sites
+    f32 m_1ac;  // +0x1ac, classgrow: game access sites
+    f32 m_1b0;  // +0x1b0, classgrow: game access sites
     f32 m_1b4;  // fieldinfer: +0x1b4, 1 fn (asm)
-    u8 unk_1B8[0xc];
+    f32 m_1b8;  // +0x1b8, classgrow: game access sites
+    f32 m_1bc;  // +0x1bc, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_1c0;  // +0x1c0, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     f32 m_1c4;  // fieldinfer: +0x1c4, 1 fn (asm)
-    u8 unk_1C8[0x14];
+    f32 m_1c8;  // +0x1c8, classgrow: game access sites
+    f32 m_1cc;  // +0x1cc, classgrow: game access sites
+    f32 m_1d0;  // +0x1d0, classgrow: game access sites
+    u32 m_1d4;  // +0x1d4, classgrow: game access sites
+    u8 m_1d8;  // +0x1d8, classgrow: game access sites
+    u8 unk_1D9[0x3];
     u32 m_1dc;  // +0x1dc, 1 fn
     u8 unk_1E0[0x4];
     u32 m_1e4;  // fieldinfer: +0x1e4, 1 fn (asm)
     f32 m_1e8;  // fieldinfer: +0x1e8, 2 fn (asm)
     u32 m_1ec;  // fieldinfer: +0x1ec, 2 fn (asm)
-    u8 unk_1F0[0x18];
+    f32 m_1f0;  // +0x1f0, classgrow: game access sites
+    f32 m_1f4;  // +0x1f4, classgrow: game access sites
+    u32 m_1f8;  // +0x1f8, classgrow: game access sites
+    u8 unk_1FC[0xc];
     u8 m_208;  // fieldinfer: +0x208, 1 fn (asm)
     u8 m_209;  // fieldinfer: +0x209, 1 fn (asm)
     u8 unk_20A[0x2];
@@ -171,10 +204,12 @@ public:
     u8 m_270;  // fieldinfer: +0x270, 1 fn (asm)
     u8 unk_271[0xb];
     u8 m_27c;  // fieldinfer: +0x27c, 2 fn (asm)
-    u8 unk_27D[0x7];
+    u8 m_27d;  // +0x27d, classgrow: game access sites
+    u8 unk_27E[0x6];
     u32 m_284;  // fieldinfer: +0x284, 1 fn (asm)
     s8 m_288;  // fieldinfer: +0x288, 1 fn (asm)
-    u8 unk_289[0x7];
+    u8 unk_289[0x3];
+    u32 m_28c;  // +0x28c, classgrow: game access sites
     u32 m_290;  // fieldinfer: +0x290, 1 fn (asm)
     u32 m_294;  // fieldinfer: +0x294, 1 fn (asm)
     u8 unk_298[0xc];
@@ -183,9 +218,12 @@ public:
     u32 m_2a8;  // fieldinfer: +0x2a8, 1 fn (asm)
     u32 m_2ac;  // fieldinfer: +0x2ac, 1 fn (asm)
     u8 m_2b0;  // fieldinfer: +0x2b0, 1 fn (asm)
-    u8 unk_2B1[0x7];
+    u8 m_2b1;  // +0x2b1, classgrow: game access sites
+    u8 unk_2B2[0x2];
+    u32 m_2b4;  // +0x2b4, classgrow: game access sites
     u32 m_2b8;  // +0x2b8, 1 fn
     u32 m_2bc;  // +0x2bc, 1 fn
+    u32 m_2c0;  // +0x2c0, classgrow: game access sites
 };
 
 // 32-bit build: the object is at least 0x2c0 bytes (highest member seen).

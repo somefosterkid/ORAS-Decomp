@@ -1,2 +1,2 @@
-DllPssAssistPower 00000F14
-DllPssAssistPower 000016AC
+DllPssAssistPower 00000F14  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllPssAssistPower 000016AC  # scope g6t893 as:btail,prev,push or:btail,prev,push

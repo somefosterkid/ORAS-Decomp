@@ -4,7 +4,7 @@
 #include "proto/sub_DllPhotoSaverSecretBase_00000258.h"
 #include "proto/sub_DllPhotoSaverSecretBase_00000260.h"
 #include "proto/sub_DllPhotoSaverSecretBase_00000238.h"
-#include "DllPhotoSaverSecretBase/Unk_sub_DllPhotoSaverSecretBase_00000A04_Arg0.h"
+#include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_00003394.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -20,7 +20,7 @@ extern "C" s32 sub_DllPhotoSaverSecretBase_00000250(...);
 
 
 
-extern "C" void sub_DllPhotoSaverSecretBase_00000A04(Unk_sub_DllPhotoSaverSecretBase_00000A04_Arg0 *arg0) {
+extern "C" void sub_DllPhotoSaverSecretBase_00000A04(Unk_DllPhotoSaverSecretBase_vtable_00003394 *arg0) {
     s32 temp_r5;
 
     if (sub_DllPhotoSaverSecretBase_00000238() != 0) {

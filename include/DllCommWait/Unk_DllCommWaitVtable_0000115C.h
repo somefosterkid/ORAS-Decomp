@@ -4,7 +4,6 @@
 
 #include "types.h"
 
-class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllCommWaitVtable_0000115C_Poly {
     virtual void vf0();
@@ -20,7 +19,7 @@ struct Unk_DllCommWaitVtable_0000115C_Poly {
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 class Unk_DllCommWaitVtable_0000115C {
 public:
-    Unk_DllCommWaitVtable_0000115C(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllCommWait:00000BAC
+    Unk_DllCommWaitVtable_0000115C(u32 a1, u32 a2);  // ctor DllCommWait:00000BAC
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -31,7 +30,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     u8 unk_4[0xc];
     u32 m_10;  // +0x10, 1 fn
     Unk_DllCommWaitVtable_0000115C_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc

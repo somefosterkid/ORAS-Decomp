@@ -18,12 +18,12 @@ extern "C" undefined4 sub_DllTrialHouseResult_000024B4(Unk_DllTrialHouseResultVt
   Unk_DllTrialHouseResult_Window *pUVar2;
   
   pUVar2 = param_1->m_window24;
-  *(undefined4 *)(pUVar2->unk_0 + 4) = param_2->m_14;
+  *(undefined4 *)&pUVar2->m_4 = param_2->m_14;
   uVar1 = sub_DllTrialHouseResult_00000480();
-  *(undefined4 *)(pUVar2->unk_0 + 8) = uVar1;
-  uVar1 = sub_DllTrialHouseResult_00000488(*(undefined4 *)(pUVar2->unk_0 + 4));
-  *(undefined4 *)(pUVar2->unk_0 + 0xc) = uVar1;
-  *(int *)(pUVar2->unk_0 + 0x10) = **(int **)(*(int *)(pUVar2->unk_0 + 4) + 0x1c) + 0x19bc0;
+  *(undefined4 *)&pUVar2->m_8 = uVar1;
+  uVar1 = sub_DllTrialHouseResult_00000488(*(undefined4 *)&pUVar2->m_4);
+  *(undefined4 *)&pUVar2->m_c = uVar1;
+  *(int *)&pUVar2->m_10 = **(int **)(*(u8 **)&pUVar2->m_4 + 0x1c) + 0x19bc0;
   return 1;
 }
 

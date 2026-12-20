@@ -17,7 +17,7 @@ void f_DllTownmap_000075D4(Unk_DllTownmap_vtable_0000F1A4* self, void* key)
     if (e != 0) v = e->m_8;
     if (e != 0 && v != 0 && sub_00366E94(self->m_list94, key) != 0) {
         if (!self->m_a8) {
-            u32 t = sub_00362808((*(Unk_DllTownmap_Holder75D4**)&self->unk_ac[4])->m_c, 1);
+            u32 t = sub_00362808((*(Unk_DllTownmap_Holder75D4**)&self->m_b0)->m_c, 1);
             sub_0036154C(self->m_window5c, 0, 0x93, t, e->m_8);
         } else {
             sub_00363280(self->m_window5c, 0, 0x93, 0, e->m_8);

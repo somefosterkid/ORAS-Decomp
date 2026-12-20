@@ -10,7 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" uint sub_main_001487EC(undefined4 param_1,undefined4 param_2);
 extern "C" void sub_main_00142DA4(u8 *param_1,u8 *param_2)
 {
-  *(uint *)(*(int *)(param_1 + 0x34) + 8) =
+  *(uint *)(*(u8 **)(param_1 + 0x34) + 8) =
        ((*(int *)(param_2 + 4) + *(int *)(param_2 + 8)) - *(int *)(param_1 + 0x34)) - 0x18U >> 3;
   sub_main_001487EC(*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 8));
   *(uint *)(param_2 + 0xc) = *(uint *)(param_2 + 0xc) | 4;

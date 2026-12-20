@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00107440_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107440_H
 
 #include "types.h"
+#include "iface/Unk_iface_app_tool_ButtonManager_IButtonCallback.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107440_Poly {
@@ -19,13 +20,13 @@ struct Unk_DllField_vtable_00107440_Poly {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual s32 vf13();
 };
 
 // module DllField; vtable of 7 slots
 // RTTI: ...::System
 //   base ...::IButtonCallback at +0x0
-class Unk_DllField_vtable_00107440 {
+class Unk_DllField_vtable_00107440 : public Unk_iface_app_tool_ButtonManager_IButtonCallback {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1

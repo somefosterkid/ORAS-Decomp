@@ -32,7 +32,19 @@ public:
     virtual void vf1();
     virtual void vf2(Unk_main_vtable_005DD5D4_Arg* arg);
     virtual void vf3(Unk_main_vtable_005DD5D4_Arg* arg);
-    u8 unk_4[0x30];  // typeinfer: highest offset the code touches
+    u8 unk_4[0x4];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u32 m_10;  // +0x10, classgrow: game access sites
+    void *m_14;  // +0x14, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u8 unk_1C[0x4];
+    u32 m_20;  // +0x20, classgrow: game access sites
+    void *m_24;  // +0x24, classgrow: game access sites
+    u8 m_28;  // +0x28, classgrow: game access sites
+    u8 unk_29[0x3];
+    u32 m_2c;  // +0x2c, classgrow: game access sites
+    u32 m_30;  // +0x30, classgrow: game access sites
 };
 
 #endif

@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E5BC8_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5BC8_H
 
 #include "types.h"
+#include "iface/Unk_iface_btl_app_IWazaInfo.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5BC8_Poly {
@@ -25,15 +26,16 @@ struct Unk_DllBattle_vtable_000E5BC8_Poly {
 // module DllBattle; vtable of 7 slots
 // RTTI: ...::WazaWasureInfo
 //   base btl::app::IWazaInfo at +0x0
-class Unk_DllBattle_vtable_000E5BC8 {
+class Unk_DllBattle_vtable_000E5BC8 : public Unk_iface_btl_app_IWazaInfo {
 public:
     virtual ~Unk_DllBattle_vtable_000E5BC8();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 5 (parameters: lower bound from code)
+    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u8 unk_4[0x8];
+    u8 m_4;  // +0x4, landlint_m2c owner fold
+    u8 unk_5[0x7];
     u32 m_c;  // +0xc, 2 fn
     u8 unk_10[0x8];
     u32 m_18;  // +0x18, 1 fn

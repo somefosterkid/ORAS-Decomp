@@ -1,14 +1,14 @@
 //! DllPCMenu:0x00001410 sub_DllPCMenu_00001410
 #include "types.h"
 #include "proto/sub_DllPCMenu_00000260.h"
-#include "DllPCMenu/Unk_sub_DllPCMenu_00001410_Arg0.h"
+#include "DllPCMenu/Unk_DllPCMenu_struct_00001410.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
 
-extern "C" void sub_DllPCMenu_00001410(Unk_sub_DllPCMenu_00001410_Arg0 *arg0, s32 arg1) {
+extern "C" void sub_DllPCMenu_00001410(Unk_DllPCMenu_struct_00001410 *arg0, s32 arg1) {
     s32 temp_r0;
 
     temp_r0 = arg0->m_8;

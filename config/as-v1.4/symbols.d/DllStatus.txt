@@ -1,0 +1,2 @@
+# DllStatus: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_main_vtable_005DD480D2Ev = DllStatus:0x00000420

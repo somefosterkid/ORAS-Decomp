@@ -14,10 +14,10 @@ extern "C" u32 sub_DllFieldDemo_00001F5C(Unk_DllFieldDemo_vtable_0000318C *param
   Unk_DllFieldDemo_Holder *pUVar2;
   
   pUVar2 = param_1->m_24;
-  *(u32 *)(pUVar2->unk_0 + 4) = param_2->m_14;
+  pUVar2->m_4 = param_2->m_14;
   uVar1 = sub_DllFieldDemo_000003F0();
-  *(u32 *)(pUVar2->unk_0 + 8) = uVar1;
-  sub_DllFieldDemo_00000598(*(u32 *)(pUVar2->unk_0 + 4), 0.0f);
+  pUVar2->m_8 = uVar1;
+  sub_DllFieldDemo_00000598(pUVar2->m_4, 0.0f);
   return 1;
 }
 

@@ -13,8 +13,8 @@ extern "C" int sub_main_004C497C(u8 *param_1)
   int iVar1;
   int iVar2;
   
-  iVar1 = (**(code **)(**(int **)(param_1 + 8) + 0x18))(*(int **)(param_1 + 8));
-  iVar2 = (**(code **)(**(int **)(param_1 + 4) + 0x18))(*(int **)(param_1 + 4));
+  iVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 8) + 0x18))(*(int **)(param_1 + 8));
+  iVar2 = (**(code **)(*(u8 **)*(int **)(param_1 + 4) + 0x18))(*(int **)(param_1 + 4));
   if (iVar2 < iVar1) {
     iVar2 = iVar1;
   }

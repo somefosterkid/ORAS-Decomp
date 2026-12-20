@@ -12,7 +12,7 @@
 class Unk_DllSparring_vtable_000191D8 : public Unk_DllSparring_vtable_000198A8 {
 public:
     virtual ~Unk_DllSparring_vtable_000191D8();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     u8 unk_A8[0x20];
     f32 m_c8;  // +0xc8, 2 fn
     f32 m_cc;  // +0xcc, 2 fn
@@ -68,6 +68,7 @@ public:
     f32 m_288;  // +0x288, 1 fn
     f32 m_28c;  // +0x28c, 1 fn
     u32 m_290;  // +0x290, 1 fn
+    u8 unk_1FC[0x98];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x294 bytes (highest member seen); allocation sites disagree or are absent

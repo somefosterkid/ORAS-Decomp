@@ -154,7 +154,7 @@ bool Unk_DllBattle_Cmd::CmdSlotClearFlags(u32 unused, const u32 *args) {
                     s->m_flag[n] = 0;
                     if ((u16)n == 2) {
                         s->m_flag[9] = 0;
-                        s->m_unkBD = 0;
+                        s->m_bd = 0;
                     }
                 }
             }

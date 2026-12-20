@@ -12,3 +12,8 @@
 //! DllField:0x0001CA24 Unk_DllField_vtable_001072DCD0Ev
 //! DllField:0x0001CA5C Unk_DllField_vtable_001072DCD2Ev
 Unk_DllField_vtable_001072DC::~Unk_DllField_vtable_001072DC() {}
+
+// g6t958: the Proc's members cleared after the GameProc base
+//! DllField:0x0001C9F8 _ZN28Unk_DllField_vtable_001072DCC1Ev
+Unk_DllField_vtable_001072DC::Unk_DllField_vtable_001072DC() : m_24(0), m_28(0), m_2c(0), m_30(0) {
+}

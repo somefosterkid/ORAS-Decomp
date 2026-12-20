@@ -16,8 +16,8 @@ extern "C" undefined4 sub_DllGts_00004568(u8 *param_1)
 {
   undefined4 uVar1;
   
-  sub_DllGts_0000045C(*(undefined4 *)(*(int *)(param_1 + 0x10) + 0x24),0x1f);
-  uVar1 = *(undefined4 *)(**(int **)(param_1 + 0x10) + 0x18);
+  sub_DllGts_0000045C(*(undefined4 *)(*(u8 **)(param_1 + 0x10) + 0x24),0x1f);
+  uVar1 = *(undefined4 *)(*(u8 **)*(int **)(param_1 + 0x10) + 0x18);
   sub_DllGts_00000464(uVar1);
   sub_DllGts_0000046C(uVar1,*(int *)**(undefined4 **)(param_1 + 0x10) + 0xeb0);
   sub_DllGts_00000474(**(undefined4 **)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x30));

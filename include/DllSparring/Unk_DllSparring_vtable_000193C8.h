@@ -5,16 +5,15 @@
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
 
-class Unk_main_vtable_005DDC08;
 
 // module DllSparring; vtable of 50 slots
 // RTTI: ...::SparringEnemyActor
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_000193C8 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    Unk_DllSparring_vtable_000193C8(Unk_main_vtable_005DDC08 *a1);  // ctor DllSparring:00010C94
+    Unk_DllSparring_vtable_000193C8(u32 a1);  // ctor DllSparring:00010C94
     virtual ~Unk_DllSparring_vtable_000193C8();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 1 fn
     u32 m_b0;  // +0xb0, 1 fn
@@ -30,6 +29,7 @@ public:
     u32 m_d4;  // +0xd4, 1 fn
     u8 unk_D8[0x50];
     u32 m_128;  // +0x128, 1 fn
+    u8 unk_94[0x98];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x12c bytes (highest member seen); allocation sites disagree or are absent

@@ -15,10 +15,10 @@ extern "C" undefined4 sub_DllHeading_00007C18(Unk_DllHeading_vtable_000152B0 *pa
 {
   Unk_DllHeading_Part *pUVar1;
   
-  if (param_1->m_phase == 0) {
-    param_1->m_phase = 1;
+  if (param_1->m_value4 == 0) {
+    param_1->m_value4 = 1;
   }
-  else if (param_1->m_phase == 1) {
+  else if (param_1->m_value4 == 1) {
     pUVar1 = param_1->m_partA4;
     if (pUVar1 != (Unk_DllHeading_Part *)0x0) {
       delete pUVar1;

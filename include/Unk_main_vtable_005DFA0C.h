@@ -4,7 +4,6 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005DDC08;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DFA0C_Poly {
     virtual void vf0();
@@ -15,7 +14,7 @@ struct Unk_main_vtable_005DFA0C_Poly {
 // RTTI: ...::PlayerIconTexManager
 class Unk_main_vtable_005DFA0C {
 public:
-    Unk_main_vtable_005DFA0C(u32 a1, Unk_main_vtable_005DDC08 *a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // ctor code.bin:0041DEBC
+    Unk_main_vtable_005DFA0C(u32 a1, u32 a2);  // ctor code.bin:0041DEBC
     virtual ~Unk_main_vtable_005DFA0C();  // slots 0,1
     Unk_main_vtable_005DFA0C_Poly *m_4;  // +0x4, 3 fn, slots called 0x4
     void * m_8;  // +0x8, 3 fn

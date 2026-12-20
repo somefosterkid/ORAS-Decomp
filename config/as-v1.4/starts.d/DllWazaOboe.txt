@@ -1,4 +1,5 @@
-DllWazaOboe 00000C7C
-DllWazaOboe 000037F4
-DllWazaOboe 00003BA0
-DllWazaOboe 00003E70
+DllWazaOboe 00000C7C  # scope g6t893 as:prev,push or:prev,push
+DllWazaOboe 000037F4  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllWazaOboe 00003BA0  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllWazaOboe 00003E70  # scope g6t893 as:prev,push or:prev,push
+DllWazaOboe 00005124  # scope g6t893 as:prev,push or:prev,push

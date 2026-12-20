@@ -13,7 +13,7 @@ struct Unk_main_flow_004227E4_A0 {
     u32 m_c;
     u32 m_10;
     u32 m_14;
-    u32 m_18;
+    void *m_18;  // fieldinfer: was u32, 1 fn (asm)
     u32 m_1c;
 };
 

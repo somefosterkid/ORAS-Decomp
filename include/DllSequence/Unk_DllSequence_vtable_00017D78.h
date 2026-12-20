@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017D78_H
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017D78_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_00017D78_Poly {
@@ -13,7 +14,7 @@ struct Unk_DllSequence_vtable_00017D78_Poly {
 // module DllSequence; vtable of 12 slots
 // RTTI: ...::CommandCreateLight
 //   base ...::ICommand at +0x0
-class Unk_DllSequence_vtable_00017D78 {
+class Unk_DllSequence_vtable_00017D78 : public Unk_iface_xy_system_sequence_ICommand {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -23,10 +24,10 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
+    virtual void vf8();  // slot 8 (parameters: lower bound of the slot family)
+    virtual void vf9();  // slot 9 (parameters: lower bound of the slot family)
     virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
+    virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn
     void * m_c;  // +0xc, 4 fn
@@ -38,7 +39,7 @@ public:
     void * m_38;  // +0x38, 1 fn
     void * m_3c;  // +0x3c, 3 fn
     Unk_DllSequence_vtable_00017D78_Poly *m_40;  // +0x40, 3 fn, slots called 0x4
-    u32 m_44;  // +0x44, 1 fn
+    void *m_44;  // +0x44, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     Unk_DllSequence_vtable_00017D78_Poly *m_48;  // +0x48, 2 fn, slots called 0x4
     u32 m_4c;  // +0x4c, 1 fn
 };

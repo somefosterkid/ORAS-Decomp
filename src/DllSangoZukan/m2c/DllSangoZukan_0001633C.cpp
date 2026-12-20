@@ -1,5 +1,6 @@
 //! DllSangoZukan:0x0001633C sub_DllSangoZukan_0001633C
 #include "types.h"
+#include "gdata/DllSangoZukan.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,14 +83,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllSangoZukan_000002B0(...);
 
-extern s32 data_DllSangoZukan_0002C01C;
-extern s32 data_DllSangoZukan_0002C024;
-extern s32 data_DllSangoZukan_0002F318;
-extern s32 data_DllSangoZukan_0002F328;
-extern s32 data_DllSangoZukan_0002F348;
-extern s32 data_DllSangoZukan_0002F378;
-extern s32 data_DllSangoZukan_0002F3A8;
-extern s32 data_DllSangoZukan_0002F3C0;
 
 extern "C" s32 *sub_DllSangoZukan_0001633C(u8 *arg0, s32 *arg1) {
 

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllBag/Unk_DllBag_MainSystemWork.h"
+#include "HeapNew.h"
 #include "Unk_main_vtable_005DD490.h"
 
 // Unk_DllBag_vtable_00015C68 (module DllBag, as-rev2 vtable): generated from the code of its 6 vtable slots and its constructor/destructor.
@@ -11,6 +12,7 @@
 class Unk_DllBag_vtable_00015C68 {
 public:
     Unk_DllBag_vtable_00015C68();  // constructor, DllBag:00011D34
+    Unk_DllBag_vtable_00015C68(Unk_DllBag_MainSystemWork *work, Unk_main_Heap *heap);  // constructor, DllBag:00011B94 (g6t958)
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0, DllBag:00007098; parameters: lower bound from its code
     virtual void vf1();  // slot 1, DllBag:0000638C
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2, DllBag:0000A0B4; parameters: lower bound from its code
@@ -27,7 +29,9 @@ public:
     u32 m_24;  // fieldinfer: +0x24, 1 fn (asm)
     u8 unk_28[0xc];
     u8 m_34;
-    u8 unk_35[0x3];
+    u8 m_35;  // fieldinfer: +0x35, 1 fn (asm)
+    u8 m_36;  // fieldinfer: +0x36, 1 fn (asm)
+    u8 unk_37[0x1];
     u16 m_38;  // typeinfer: +0x38, 1 fn
     u8 unk_3A[0x2];
     u32 m_3c;  // +0x3c, 2 fn

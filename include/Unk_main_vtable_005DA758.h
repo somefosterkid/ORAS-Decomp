@@ -10,13 +10,13 @@
 struct Unk_main_vtable_005DA758 {
     virtual ~Unk_main_vtable_005DA758();   // slots 0 and 1
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1);
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void vf5(u32 a1);
+    virtual void vf6(u32 a1);
     virtual void vf7();
 
-    u8 unk_4[0x4];
+    f32 m_4;  // fieldinfer: +0x4, 2 fn (asm)
     f32 m_8;   // +0x8 [vf]
     u8 unk_c[0x5];
     u8 m_11;   // +0x11 [ldrb,ldrsb]

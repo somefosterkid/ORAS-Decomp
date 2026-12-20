@@ -27,7 +27,7 @@ struct Unk_DllBattle_flow_000A9700_A0 {
     s32 m_9b8;
     s32 m_9bc;
     s32 m_9c0;
-    s32 m_9c4;
+    void *m_9c4;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_pad5[0x4];
     s8 m_9cc;
     u8 m_pad6[0x37];

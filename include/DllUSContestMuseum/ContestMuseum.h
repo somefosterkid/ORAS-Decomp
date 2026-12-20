@@ -2,6 +2,7 @@
 #define DLLUSCONTESTMUSEUM_CONTESTMUSEUM_H
 
 #include "types.h"
+#include <stddef.h>
 
 // Guessed layout: only the offsets are the game's.
 class Unk_DllUSContestMuseum_Owned {
@@ -43,7 +44,7 @@ public:
     u8 m_pad[0x30];
 };
 
-void* operator new(unsigned size, Unk_DllUSContestMuseum_Heap* heap);
+void* operator new(size_t size, Unk_DllUSContestMuseum_Heap* heap);
 
 // One of the 15 per-slot records (0x1C bytes, plain data).
 struct Unk_DllUSContestMuseum_Slot {
@@ -60,8 +61,8 @@ struct Unk_DllUSContestMuseum_Slot {
 class Unk_DllUSContestMuseum_vtable_000010A4 {
 public:
     virtual ~Unk_DllUSContestMuseum_vtable_000010A4();
-    virtual void vf2(u32 a1);  // slot 2 (typeinfer: vtable of 14 slots in the binary)
-    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf3();  // slot 3 (typeinfer: vtable of 14 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 14 slots in the binary)
     virtual void vf5();  // slot 5 (typeinfer: vtable of 14 slots in the binary)
     virtual void vf6();  // slot 6 (typeinfer: vtable of 14 slots in the binary)

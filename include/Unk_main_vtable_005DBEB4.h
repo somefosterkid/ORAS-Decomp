@@ -30,13 +30,19 @@ public:
     u8 m_25;  // +0x25, 4 fn
     u8 m_26;  // +0x26, 4 fn
     u8 m_27;  // +0x27, 2 fn
-    u8 unk_28[0x68];
+    u8 unk_28[0x8];
+    u32 m_30;  // +0x30, classgrow: game access sites
+    u32 m_34;  // +0x34, classgrow: game access sites
+    u8 unk_38[0x4c];
+    u32 m_84;  // +0x84, classgrow: game access sites
+    u8 unk_88[0x8];
     u32 m_90;  // +0x90, 2 fn
     Unk_DllField_vtable_00107604 *m_94;  // +0x94, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_98[0x1a8];
     u32 m_240;  // +0x240, 1 fn
     u32 m_244;  // +0x244, 1 fn
-    u8 unk_248[0x30];
+    u8 unk_248[0x2c];
+    u32 m_274;  // +0x274, classgrow: game access sites
     u32 m_278;  // +0x278, 1 fn
     u32 m_27c;  // +0x27c, 1 fn
     u32 m_280;  // +0x280, 1 fn

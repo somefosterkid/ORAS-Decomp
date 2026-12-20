@@ -31,7 +31,7 @@ struct Unk_main_flow_Node {
     Unk_main_flow_Item *m_20;
 };
 struct Unk_main_flow_00350278_A0 {
-    s32 m_0;
+    void *m_0;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_pad0[0x10 - 4];
     Unk_main_flow_Rec m_rec[0x10];
     s32 m_190;

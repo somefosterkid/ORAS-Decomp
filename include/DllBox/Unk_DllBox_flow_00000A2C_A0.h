@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: A2C/1 13160/0 4C74/0 F5E0/0 F574/0 8378/0 A2C/0 F0F8/0 ...
 struct Unk_DllBox_flow_00000A2C_A0 {
     u8 m_pad0[0x4];
-    s32 m_4;
+    void *m_4;  // fieldinfer: was s32, 3 fn (asm)
     u8 m_pad1[0x14];
     u32 m_1c;
     u8 m_pad2[0x1];
@@ -18,7 +18,7 @@ struct Unk_DllBox_flow_00000A2C_A0 {
     u8 m_pad4[0x12];
     u32 m_38;
     u8 m_pad5[0x14];
-    s32 m_50;
+    void *m_50;  // fieldinfer: was s32, 9 fn (asm)
 };
 
 #endif

@@ -22,6 +22,8 @@ struct Unk_DllBattle_vtable_000E5F28_Poly {
     virtual void vf13(u32 a1);
 };
 
+class Unk_main_vtable_005DE89C;
+
 // module DllBattle; vtable of 8 slots
 // RTTI: btl::app::PokeList
 //   base btl::app::IPokeList at +0x0 (Unk_DllBattle_vtable_000E5F98)
@@ -31,23 +33,25 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 5 (parameters: lower bound from code)
+    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     virtual void vf7();  // slot 7
     u8 unk_4[0x8];
     u32 m_c;  // +0xc, 1 fn
-    u8 unk_10[0xc];
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u8 unk_14[0x8];
     u32 m_1c;  // +0x1c, 1 fn
     Unk_DllBattle_vtable_000E5F28_Poly *m_20;  // +0x20, 1 fn, slots called 0x34
     u8 m_24;  // +0x24, 2 fn
     u8 unk_25[0x7];
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x9c];
+    u32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    u8 unk_38[0x98];
     Unk_DllBattle_vtable_000E5F28_Poly *m_d0;  // +0xd0, 1 fn, slots called 0x4
     u32 m_d4;  // +0xd4, 2 fn
-    u32 m_d8;  // +0xd8, 1 fn
-    u32 m_dc;  // +0xdc, 2 fn
+    Unk_main_vtable_005DE89C *m_d8;  // +0xd8, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    Unk_main_vtable_005DE89C *m_dc;  // +0xdc, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_e0;  // +0xe0, 1 fn
     u32 m_e4;  // +0xe4, 1 fn
     u32 m_e8;  // +0xe8, 1 fn

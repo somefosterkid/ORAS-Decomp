@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D5640_Poly {
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(u32 a1, u32 a2);
     virtual void vf2(u32 a1, u32 a2, u32 a3);
     virtual void vf3();
     virtual void vf4();
@@ -40,7 +40,8 @@ public:
     u8 unk_38[0x4];
     u32 m_3c;  // +0x3c, 1 fn
     Unk_main_vtable_005D5640_Poly *m_40;  // +0x40, 3 fn, slots called 0x4,0x8,0x1c
-    u8 unk_44[0xc];
+    f32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    u8 unk_48[0x8];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u8 unk_58[0x4];

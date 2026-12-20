@@ -1,6 +1,6 @@
 #include "types.h"
+#include "gdata/DllKawaigari.h"
 
-extern "C" const s32 data_DllKawaigari_000E00B8[];
 
 //! DllKawaigari:0x0000CFC8 f_DllKawaigari_0000CFC8
 s32 f_DllKawaigari_0000CFC8(s32 deg, s32 *outA, s32 *outB) {

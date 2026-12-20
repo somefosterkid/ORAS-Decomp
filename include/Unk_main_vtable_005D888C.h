@@ -30,7 +30,7 @@ public:
     void * m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 2 fn
     void *m_2c;  // +0x2c, 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    u32 m_30;  // +0x30, 1 fn
+    f32 m_30;  // +0x30, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_34;  // +0x34, 1 fn
     void * m_38;  // +0x38, 1 fn
     u8 unk_3C[0x4];
@@ -46,7 +46,10 @@ public:
     s8 m_58;  // typeinfer: +0x58, 1 fn
     s8 m_59;  // typeinfer: +0x59, 1 fn
     s8 m_5a;  // typeinfer: +0x5a, 1 fn
-    u8 unk_5B[0x1d];
+    u8 unk_5B[0xd];
+    u8 m_68;  // fieldinfer: +0x68, 1 fn (asm)
+    u8 m_69;  // fieldinfer: +0x69, 1 fn (asm)
+    u8 unk_6A[0xe];
     u16 m_78;  // fieldinfer: +0x78, 1 fn (asm)
     u8 unk_7A[0x17];
     u8 m_91;  // fieldinfer: +0x91, 1 fn (asm)

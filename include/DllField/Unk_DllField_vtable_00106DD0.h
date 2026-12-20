@@ -1,9 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00106DD0_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00106DD0_H
 
 #include "types.h"
-#include "DllField/Unk_DllField_vtable_00107190.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00106DD0_Poly {
@@ -17,17 +17,17 @@ struct Unk_DllField_vtable_00106DD0_Poly {
 // module DllField; vtable of 9 slots
 // RTTI: ...::Proc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
-class Unk_DllField_vtable_00106DD0 : public Unk_DllField_vtable_00107190 {
+class Unk_DllField_vtable_00106DD0 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllField_vtable_00106DD0();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_18[0x8];
+    // g6t958: the GameProc base ends at +0x20; a pad unk_18[0x8] here put every member 8 bytes late
     u32 m_20;  // +0x20, 1 fn
     Unk_DllField_vtable_00106DD0_Poly *m_24;  // +0x24, 3 fn, slots called 0x10
 };

@@ -1,4 +1,4 @@
-DllKawaigariArrange 000018DC
-DllKawaigariArrange 00002C80
-DllKawaigariArrange 00002D94
-DllKawaigariArrange 00003C0C
+DllKawaigariArrange 000018DC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllKawaigariArrange 00002C80  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllKawaigariArrange 00002D94  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllKawaigariArrange 00003C0C  # scope g6t893 as:btail,prev,push or:btail,prev,push

@@ -62,9 +62,9 @@ u32 f_DllBattle_000D1840(Unk_DllBattle_Ctx *c, u32 i);
 u8 f_DllBattle_000D1448(Unk_DllBattle_Ctx *c, u32 i);
 u32 f_DllBattle_00076BEC(Unk_DllBattle_SlotTable *t, u32 i);
 
-// unmatched (regs-only: game calls vf83 through r2, we use r1): DllBattle:0x000D1080 _ZN29Unk_DllBattle_vtable_000E57E04vf71Ev
-bool Unk_DllBattle_vtable_000E57E0::vf71() {
-    u32 v = vf83() & 1;
+// unmatched (game: and r0 + mov r1,r0 and a nop before the tail call): DllBattle:0x000D1080 _ZN29Unk_DllBattle_vtable_000E57E04vf71Ej
+bool Unk_DllBattle_vtable_000E57E0::vf71(u32 who) {
+    u32 v = vf83(who) & 1;
     return field_C->FlagMatches(v);
 }
 
@@ -74,7 +74,7 @@ bool Unk_DllBattle_vtable_000E57E0::vf74() {
 }
 
 // unmatched (same r2/r1 vtable-call register): DllBattle:0x000D2C38 _ZN29Unk_DllBattle_vtable_000E57E04vf16Ev
-Unk_f_DllBattle_00063F7C_Arg0 *Unk_DllBattle_vtable_000E57E0::vf16(u32 a1) {
+Unk_DllBattle_struct_00005E64_A1 *Unk_DllBattle_vtable_000E57E0::vf16(u32 a1) {
     f_DllBattle_00076BEC(field_14, a1);
     return 0;
 }

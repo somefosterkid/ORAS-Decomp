@@ -1,1 +1,1 @@
-DllUSGymFighting 00000918
+DllUSGymFighting 00000918  # scope g6t893 as:btail,prev,push or:btail,prev,push

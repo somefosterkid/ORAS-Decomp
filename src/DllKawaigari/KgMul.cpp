@@ -1,8 +1,6 @@
 #include "DllKawaigari/KgVec.h"
+#include "gdata/DllKawaigari.h"
 
-extern "C" const u16 data_DllKawaigari_000DE224[];
-extern "C" const s16 data_DllKawaigari_000DE23C[];
-extern "C" const s16 data_DllKawaigari_000DE254[];
 extern "C" const s32 *const data_DllKawaigari_0010065C[];
 
 //! DllKawaigari:0x0000E2FC f_DllKawaigari_0000E2FC

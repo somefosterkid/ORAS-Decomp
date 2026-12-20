@@ -8,10 +8,10 @@ u32 sub_002C7150(u32* unk);
 void sub_002C7A78(u32* unk, u32 val);
 void sub_003016E0(void* dst, u32 size);
 
-// stores val into m_unk52B4
+// stores val into m_52b4
 //! 0x0042DB54 sub_0042DB54
 void gflnet::beacon::BeaconManager::sub_0042DB54(u32 val) {
-    m_unk52B4 = val;
+    m_52b4 = val;
 }
 
 // allocates beacon buffers (0x3700 bytes and m_maxCount34 * 4 bytes) from heap if m_heap is null
@@ -42,13 +42,13 @@ bool gflnet::beacon::BeaconManager::sub_0042E304(u32 val) {
     return false;
 }
 
-// calls sub_002C7150(&m_unk48); if it succeeded (top bit 0), tail-calls sub_002C69FC(&m_unk48)
+// calls sub_002C7150(&m_48); if it succeeded (top bit 0), tail-calls sub_002C69FC(&m_48)
 //! 0x0042E3D8 sub_0042E3D8
 u32 gflnet::beacon::BeaconManager::sub_0042E3D8() {
-    if ((s32)(sub_002C7150(&m_unk48) & 0x80000000u) < 0) {
+    if ((s32)(sub_002C7150(&m_48) & 0x80000000u) < 0) {
         return 0;
     }
-    return sub_002C69FC(&m_unk48);
+    return sub_002C69FC(&m_48);
 }
 
 // clears any matching entry in the 16-slot table m_entries
@@ -61,11 +61,11 @@ void gflnet::beacon::BeaconManager::sub_0042E4A8(u32 val) {
     }
 }
 
-// when m_unk84C is 0, calls sub_002C7A78(&m_unk820, 0)
+// when m_84c is 0, calls sub_002C7A78(&m_820, 0)
 //! 0x0042EE50 sub_0042EE50
 void gflnet::beacon::BeaconManager::sub_0042EE50() {
-    if (m_unk84C == 0) {
-        sub_002C7A78(&m_unk820, 0);
+    if (m_84c == 0) {
+        sub_002C7A78(&m_820, 0);
     }
 }
 

@@ -1,7 +1,7 @@
 //! DllColosseum:0x0000319C sub_DllColosseum_0000319C
 #include "types.h"
 #include "DllColosseum/sub_DllColosseum_00000268.h"
-#include "DllColosseum/Unk_sub_DllColosseum_0000319C_Arg0.h"
+#include "DllColosseum/Unk_DllColosseum_vtable_00006998.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -16,7 +16,7 @@ extern "C" s32 sub_DllColosseum_00000400(...);
 
 
 
-extern "C" void sub_DllColosseum_0000319C(Unk_sub_DllColosseum_0000319C_Arg0 *arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllColosseum_0000319C(Unk_DllColosseum_vtable_00006998 *arg0, s32 arg1, s32 arg2) {
     s32 temp_r7;
     s32 temp_r7_2;
 

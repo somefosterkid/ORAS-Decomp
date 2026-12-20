@@ -23,8 +23,9 @@ public:
     u32 m_48;  // +0x48, 1 fn
     u8 unk_4C[0x8];
     void * m_54;  // +0x54, 1 fn
-    u8 unk_58[0x8];
-    u32 m_60;  // +0x60, 1 fn
+    u32 m_58;  // fieldinfer: +0x58, 2 fn (asm)
+    u8 unk_5C[0x4];
+    void *m_60;  // +0x60, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 m_64;  // +0x64, 1 fn
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn

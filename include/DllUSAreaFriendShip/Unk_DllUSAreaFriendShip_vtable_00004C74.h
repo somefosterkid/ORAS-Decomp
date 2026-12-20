@@ -16,19 +16,9 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf5(u32 a1);  // slot 5
     virtual void vf6();  // slot 6
-    Unk_DllUSAreaFriendShip_Entry * m_4;  // +0x4, 4 fn
-    void * m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 2 fn
-    u8 unk_10[0x4];
-    u32 m_14;  // +0x14, 3 fn
-    u32 m_18;  // +0x18, 1 fn
-    Unk_DllUSAreaFriendShip_List * m_1c;  // +0x1c, 4 fn
-    u32 m_20;  // +0x20, 4 fn
-    u8 unk_24[0x1d];
-    u8 m_41;  // +0x41, 1 fn
-    u8 m_42;  // +0x42, 2 fn
+    // fields m_4..m_42: the base (00004C98)
 };
 
 // 32-bit layout: at least 0x43 bytes (highest member seen); allocation sites disagree or are absent

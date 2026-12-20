@@ -18,9 +18,9 @@ public:
     Unk_main_vtable_005DD82C();  // ctor code.bin:0010A6EC
     virtual ~Unk_main_vtable_005DD82C();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual void vf3(u32 a1, u32 a2);  // slot 3
+    virtual void vf4(u32 a1);  // slot 4
+    virtual void vf5(u32 a1);  // slot 5
     u8 m_4;  // +0x4, 2 fn
     u8 m_5;  // +0x5, 2 fn
     u8 m_6;  // +0x6, 2 fn
@@ -28,7 +28,8 @@ public:
     u8 m_8;  // +0x8, 2 fn
     u8 unk_9[0x3];
     Unk_main_vtable_005DD82C_Poly *m_c;  // +0xc, 1 fn, slots called 0x8
-    u8 unk_10[0x8];
+    u32 m_10;  // typeinfer: +0x10, 1 fn
+    u8 unk_14[0x4];
     Unk_main_vtable_005DD82C_Poly *m_18;  // +0x18, 1 fn, slots called 0x8
     u8 unk_1C[0x8];
     Unk_main_vtable_005DD82C_Poly *m_24;  // +0x24, 1 fn, slots called 0x8

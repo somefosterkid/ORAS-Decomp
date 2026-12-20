@@ -28,7 +28,7 @@ extern "C" undefined4 sub_main_0034751C(u8 *param_1,undefined4 param_2,undefined
   uVar2 = sub_main_001390E4(*(undefined4 *)(param_1 + 0xc),param_3,piVar3,0,1,0);
   *(undefined4 *)(param_1 + 0x14) = uVar2;
   if (piVar3 != (int *)0x0) {
-    (**(code **)(*piVar3 + 4))(piVar3);
+    (**(code **)(*(u8 **)piVar3 + 4))(piVar3);
   }
   if (param_4 != 0) {
     sub_main_0012AAA0(*(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 0x14),0x10000);

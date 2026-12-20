@@ -98,7 +98,7 @@ struct Unk_DllBattle_ObjOwner {
     Unk_DllBattle_ObjTable *m_table;
 };
 
-struct Unk_DllBattle_ByteReader {
+struct Unk_DllBattle_ByteReader_DllBattle_Unit517D0 {
     u32 m_size;
     u32 m_pos;
     u16 m_data[1];
@@ -106,7 +106,7 @@ struct Unk_DllBattle_ByteReader {
 
 struct Unk_DllBattle_ByteWriter {
     u32 m_pos;
-    u32 m_unk04;
+    u32 m_4;
     u8 m_data[1];
 };
 

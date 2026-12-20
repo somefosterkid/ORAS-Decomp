@@ -19,13 +19,13 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
-    virtual void vf9(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 9 (parameters: lower bound from code)
+    virtual void vf9();  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, u32 a3);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // slot 13 (parameters: lower bound from code)
+    virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
+    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
+    virtual void vf13();  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
-    virtual void vf15(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // slot 15 (parameters: lower bound from code)
+    virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
     virtual void vf16();  // slot 16
     virtual void vf17(f32 f0);  // slot 17 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 1 fn
@@ -35,9 +35,9 @@ public:
     u32 m_14;  // +0x14, 5 fn
     u32 m_18;  // +0x18, 10 fn
     f32 m_1c;  // +0x1c, 3 fn
-    u32 m_20;  // +0x20, 5 fn
-    u32 m_24;  // +0x24, 5 fn
-    u32 m_28;  // +0x28, 5 fn
+    f32 m_20;  // +0x20, 5 fn  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_24;  // +0x24, 5 fn  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_28;  // +0x28, 5 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_2c;  // +0x2c, 5 fn
     u32 m_30;  // +0x30, 5 fn
     u32 m_34;  // +0x34, 5 fn

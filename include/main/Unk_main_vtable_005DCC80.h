@@ -12,6 +12,8 @@ struct Unk_main_vtable_005DCC80_Listener {
     virtual void vf2(u8 index);
 };
 
+class Unk_main_vtable_005E0348;
+
 struct Unk_main_vtable_005DCC80 {
     virtual ~Unk_main_vtable_005DCC80();
     virtual void vf2();
@@ -23,16 +25,26 @@ struct Unk_main_vtable_005DCC80 {
     virtual void vf8();
     virtual void vf9(u32 id);
     virtual void vf10(u32 id);
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (typeinfer: vtable of 15 slots in the binary)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (typeinfer: vtable of 15 slots in the binary)
     virtual void vf12();  // slot 12 (typeinfer: vtable of 15 slots in the binary)
     virtual void vf13();  // slot 13 (typeinfer: vtable of 15 slots in the binary)
     virtual void vf14();  // slot 14 (typeinfer: vtable of 15 slots in the binary)
-    u8 unk_4[0x54];
+    u8 unk_4[0xc];
+    void *m_10;  // fieldinfer: +0x10, 4 fn (asm)
+    u8 unk_14[0x19];
+    u8 m_2d;  // +0x2d, classgrow: game access sites
+    u8 unk_2E[0x2a];
     u32 m_param58;
     Unk_main_vtable_005DCC80_Target* m_target5C;
-    u8 unk_60[0x18];
+    u8 unk_60[0x5];
+    u8 m_65;  // fieldinfer: +0x65, 1 fn (asm)
+    u8 m_66;  // fieldinfer: +0x66, 1 fn (asm)
+    u8 m_67;  // fieldinfer: +0x67, 1 fn (asm)
+    u8 unk_68[0xc];
+    u32 m_74;  // fieldinfer: +0x74, 2 fn (asm)
     Unk_main_vtable_005DCC80_Listener* m_listener78;
-    u8 unk_7C[0x8];  // RTTI: the next base of the derived classes starts at +0x84
+    Unk_main_vtable_005E0348 *m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
+    u8 unk_80[0x4];
     u8 unk_84[0x32];  // typeinfer: highest offset the code touches
 };
 

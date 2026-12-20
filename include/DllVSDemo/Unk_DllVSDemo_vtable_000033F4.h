@@ -29,19 +29,19 @@ public:
     // names are guesses. vtable 0x33F4 has 16 slots, slots 0-6 are empty stubs.
     struct Data;           // +0x28: table: +1 byte mode, +4 count, +8 u32 ids[count], +0x18/+0x2D per-entry data
     struct Host;           // +0x14: owner (+8 heap handle, +0x10 a handle)
-    s32 m_unk04;           // +4: handle (looked up through 0x230 helper)
+    void *m_4;           // +4: handle (looked up through 0x230 helper)
     u8 m_pad08[0x10 - 0x08];
-    u32 m_unk10;
+    u32 m_10;
     Host* m_host;          // +0x14
     u8 m_pad18[4];
-    u32 m_unk1c;           // 0/1 flag set from the table
-    u32 m_unk20;
-    u32 m_unk24;
+    u32 m_1c;           // 0/1 flag set from the table
+    u32 m_20;
+    u32 m_24;
     Data* m_data;          // +0x28
-    void* m_unk2c;         // +0x2C 0x1D4-byte object (released by slot 10)
-    void* m_unk30;         // +0x30 0x1D4-byte object
-    void* m_unk34;         // +0x34 0x1D4-byte object
-    void* m_unk38;         // +0x38 polymorphic object, slot 1 deletes it
+    void* m_2c;         // +0x2C 0x1D4-byte object (released by slot 10)
+    void* m_30;         // +0x30 0x1D4-byte object
+    void* m_34;         // +0x34 0x1D4-byte object
+    void* m_38;         // +0x38 polymorphic object, slot 1 deletes it
     u8 m_pad3c[0x8C - 0x3C];
     s32 m_count8c;         // +0x8C counters bumped while scanning the table
     s32 m_count90;         // +0x90

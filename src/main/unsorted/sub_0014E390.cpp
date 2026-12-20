@@ -1,6 +1,6 @@
 #include "types.h"
+#include "gdata/main.h"
 
-extern u32 data_0062F808;
 
 // returns the global word data_0062F808
 //! 0x0014E390 sub_0014E390

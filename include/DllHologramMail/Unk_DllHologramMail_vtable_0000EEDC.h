@@ -1,16 +1,19 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000EEDC_H
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000EEDC_H
 
 #include "types.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DF24C_Poly;  // classgrow: pointee of a member
 struct Unk_DllHologramMail_vtable_0000EEDC_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
 };
+
+class Unk_main_struct_0034B0D0;
 
 // module DllHologramMail; vtable of 17 slots
 // RTTI: ...::TouchbarView
@@ -26,18 +29,18 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllHologramMail_vtable_0000EEDC();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual s32 vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
     virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
     u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
+    Unk_main_struct_0034B0D0 *m_10;  // +0x10, 1 fn  // fieldinfer: was u32, 5 fn (asm)
     Unk_DllHologramMail_vtable_0000EEDC_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
     u8 unk_18[0x14];
     u8 m_2c;  // +0x2c, 2 fn
@@ -46,7 +49,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 2 fn
+    Unk_main_vtable_005DF24C_Poly *m_5c;  // classgrow: game access sites: was void *
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
@@ -57,7 +60,8 @@ public:
     u8 unk_7C[0xc];
     void * m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 2 fn
-    u8 unk_90[0x8];
+    void *m_90;  // +0x90, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_94;  // +0x94, classgrow: game access sites
     u8 m_98;  // +0x98, 2 fn
     u8 unk_99[0x1c];
     u8 m_b5;  // +0xb5, 1 fn

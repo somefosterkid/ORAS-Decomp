@@ -13,12 +13,12 @@ extern "C" void sub_main_00495BF8(u8 *param_1,undefined4 param_2)
   int *piVar1;
   short sVar2;
   
-  (**(code **)(**(int **)(param_1 + 0x6c) + 0x40))(*(int **)(param_1 + 0x6c),param_2);
+  (**(code **)(*(u8 **)*(int **)(param_1 + 0x6c) + 0x40))(*(int **)(param_1 + 0x6c),param_2);
   sVar2 = 0;
   do {
     piVar1 = *(int **)(param_1 + sVar2 * 0xac + 0x78);
     if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 0x40))(piVar1,param_2);
+      (**(code **)(*(u8 **)piVar1 + 0x40))(piVar1,param_2);
     }
     sVar2 = sVar2 + 1;
   } while (sVar2 < 0xe);

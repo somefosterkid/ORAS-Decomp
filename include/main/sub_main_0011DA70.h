@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_0011DA70(s32 a0, s32 a1, s32 a2);
+// g6t816: a0 is the view object pointer (callers pass the same value as to sub_main_0016B670)
+extern "C" s32 sub_main_0011DA70(void *a0, s32 a1, s32 a2);
 
 #endif

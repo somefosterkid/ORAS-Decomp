@@ -12,8 +12,8 @@
 class Unk_main_vtable_005DF3F4 : public Unk_main_vtable_005DF38C {
 public:
     virtual ~Unk_main_vtable_005DF3F4();  // slots 0,1
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
+    virtual void vf6(u32 a1);  // slot 6
+    virtual void vf7(u32 a1);  // slot 7
 };
 
 // 32-bit layout: at least 0x7b bytes (highest member seen); allocation sites disagree or are absent

@@ -84,13 +84,13 @@ typedef s64 M2C_UNK64;
 
 
 #include "glob/Unk_data_00677EA0.h"
-extern Unk_data_00677EA0 data_00677EA0;
 #include "glob/Unk_data_0067CEA0.h"
-extern Unk_data_0067CEA0 data_0067CEA0;
 #include "glob/Unk_data_00681EA0.h"
-extern Unk_data_00681EA0 data_00681EA0;
 #include "glob/Unk_data_00686EA0.h"
-extern Unk_data_00686EA0 data_00686EA0;
+#include "gdata/main/glob_Unk_data_00677EA0.h"
+#include "gdata/main/glob_Unk_data_0067CEA0.h"
+#include "gdata/main/glob_Unk_data_00681EA0.h"
+#include "gdata/main/glob_Unk_data_00686EA0.h"
 
 extern "C" s32 sub_main_00428AD0(s32 unused) {
     s32 var_r0;

@@ -1,5 +1,6 @@
 //! DllBattle:0x00046628 sub_DllBattle_00046628
 #include "types.h"
+#include "Unk_DllBattle_vtable_000E57E0.h"
 #include "proto/sub_DllBattle_00000250.h"
 #include "proto/sub_DllBattle_00000248.h"
 
@@ -17,9 +18,9 @@ extern "C" undefined4 sub_DllBattle_00046628(int *param_1)
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = (**(code **)(*param_1 + 0x6c))(param_1);
-  if ((iVar1 == 0) && (iVar1 = (**(code **)(*param_1 + 0xd8))(param_1), iVar1 == 0)) {
-    *(undefined1 *)(param_1[100] + 0x4a7) = 1;
+  iVar1 = reinterpret_cast<Unk_DllBattle_vtable_000E57E0 *>(param_1)->vf27();
+  if ((iVar1 == 0) && (iVar1 = (**(code **)(*(u8 **)param_1 + 0xd8))(param_1), iVar1 == 0)) {
+    *(undefined1 *)(((u8 **)param_1)[100] + 0x4a7) = 1;
     uVar2 = sub_DllBattle_00000208(param_1[0xae],0);
     iVar1 = sub_DllBattle_00000248(uVar2,0x30,0);
     if (iVar1 == 0) {

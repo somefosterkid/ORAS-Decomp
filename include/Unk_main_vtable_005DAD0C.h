@@ -28,9 +28,13 @@ public:
     u32 m_30;  // typeinfer: +0x30, 5 fn
     u8 unk_34[0xc];
     u32 field_40;  // +0x40, a guess: from 2 functions
-    u8 unk_44[0x14];  // +0x44: nothing seen to use it
+    u8 unk_44[0x4];
+    u32 m_48;  // fieldinfer: +0x48, 2 fn (draft)
+    u8 unk_4C[0xc];
     u32 field_58;  // +0x58, a guess: from 2 functions
-    u8 unk_5C[0x28];  // +0x5c: nothing seen to use it
+    u8 unk_5C[0x14];
+    void *m_70;  // fieldinfer: +0x70, 1 fn (asm)
+    u8 unk_74[0x10];
     void *field_84;  // +0x84, a guess: a pointer, from 4 functions
 };
 

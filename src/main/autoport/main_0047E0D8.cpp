@@ -12,11 +12,11 @@ extern "C" void sub_main_0047E2DC(int *param_1,undefined4 param_2,undefined4 par
 {
   int iVar1;
   
-  iVar1 = (**(code **)(*param_1 + 0x38))(param_1,param_2,param_3,param_4,param_5,param_6);
+  iVar1 = (**(code **)(*(u8 **)param_1 + 0x38))(param_1,param_2,param_3,param_4,param_5,param_6);
   if (iVar1 != 0) {
                     /* WARNING: Could not recover jumptable at 0x0047e130. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*param_1 + 0x30))(param_1,param_7);
+    (**(code **)(*(u8 **)param_1 + 0x30))(param_1,param_7);
     return;
   }
   return;

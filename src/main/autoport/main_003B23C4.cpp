@@ -16,7 +16,7 @@ extern "C" undefined4 sub_main_003B2650(int *param_1,undefined4 param_2,undefine
   int *piVar2;
   int iVar3;
   
-  uVar1 = (**(code **)(*param_1 + 0x34))(param_1);
+  uVar1 = (**(code **)(*(u8 **)param_1 + 0x34))(param_1);
   piVar2 = (int *)sub_main_003B2028(uVar1,param_2,param_3,param_4);
   iVar3 = sub_main_001235A8(0x10,param_1);
   if (iVar3 == 0) {
@@ -26,7 +26,7 @@ extern "C" undefined4 sub_main_003B2650(int *param_1,undefined4 param_2,undefine
     uVar1 = sub_main_003B27CC(iVar3,param_1,piVar2);
   }
   if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 8))(piVar2);
+    (**(code **)(*(u8 **)piVar2 + 8))(piVar2);
   }
   return uVar1;
 }

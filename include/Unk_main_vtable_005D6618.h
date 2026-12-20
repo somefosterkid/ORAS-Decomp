@@ -1,9 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D6618_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D6618_H
 
 #include "types.h"
 
+
+class Unk_main_vtable_005DDC08;
 
 // module code.bin; vtable of 7 slots
 // RTTI: ...::SelectionMaster
@@ -16,10 +18,11 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    u32 m_4;  // +0x4, 1 fn
+    Unk_main_vtable_005DDC08 *m_4;  // +0x4, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 unk_8[0x8];
     void * m_10;  // +0x10, 1 fn
-    u8 unk_14[0x24];
+    u32 m_14;  // +0x14, classgrow: game access sites
+    u8 unk_18[0x20];
     void * m_38;  // +0x38, 3 fn
 };
 

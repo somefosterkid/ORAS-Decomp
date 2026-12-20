@@ -1,6 +1,6 @@
 #include "Unk_Misc43.h"
 
-extern Unk_Registry data_00617970;
+extern Unk_Registry_Misc43 data_00617970;
 void sub_00170414(void* p, u32 a, u32 b);
 void sub_00354B68(void* p, u32 a, u32 b, u32 c, u32 d);
 u32 sub_003674F0();

@@ -1,5 +1,6 @@
 #ifndef G6_UNK_DLLKAWAIGARI_FLOW_0001F850_A0_H
 #define G6_UNK_DLLKAWAIGARI_FLOW_0001F850_A0_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -14,9 +15,7 @@ struct Unk_DllKawaigari_flow_0001F850_A0 {
     s8 m_e;
     u8 m_pad2[0x1];
     u32 m_10;
-    u32 m_14;
-    u32 m_18;
-    u32 m_1c;
+    Vec3 m_14;  // fieldinfer: +0x14, 1 fn (asm, moved as one)
     f32 m_20;
     u8 m_pad3[0x1A4];
     f32 m_1c8;

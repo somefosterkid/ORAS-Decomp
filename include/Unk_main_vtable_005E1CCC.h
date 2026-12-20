@@ -17,7 +17,7 @@ struct Unk_main_vtable_005E1CCC_Poly {
 class Unk_main_vtable_005E1CCC : public Unk_main_vtable_005E1BF4 {
 public:
     virtual ~Unk_main_vtable_005E1CCC();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual void vf2(u32 a1, u32 a2);  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
@@ -48,6 +48,7 @@ public:
     u8 m_12ed;  // +0x12ed, 2 fn
     u8 unk_12EE[0xb03];
     u8 m_1df1;  // +0x1df1, 2 fn
+    u8 unk_1DD8[0x1a];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x1df2 bytes (highest member seen); allocation sites disagree or are absent

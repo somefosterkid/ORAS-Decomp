@@ -11,8 +11,8 @@
 #include "proto/sub_DllField_00000330.h"
 #include "proto/sub_0011F074.h"
 #include "DllField/FieldW73.h"
+#include "gdata/DllField/DllField_FieldW73.h"
 
-extern "C" FieldPairEnt data_DllField_000F2A8C[15];
 u32* sub_004E8EFC(u32 a, u32 b);
 u32* sub_004E8EBC(u32 a, u32 b);
 void sub_0045EF24(u32 v);

@@ -17,7 +17,7 @@ struct Unk_DllPorocCase_vtable_00010B48_Poly {
 class Unk_DllPorocCase_vtable_00010B48 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllPorocCase_vtable_00010B48();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

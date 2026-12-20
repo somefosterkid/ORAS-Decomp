@@ -130,7 +130,12 @@ struct Unk_main_vtable_005D8BF0 {
     u32 Send04(Unk_main_Peer *peer, const Unk_main_Req04 *r);
     u32 Send0C(Unk_main_Peer *peer, const void *a, const void *b);
     u32 Send2C(Unk_main_Peer *peer, const Unk_main_Req2C *r, const void *b);
-    u8 unk_4E[0x2a];  // typeinfer: highest offset the code touches
+    u8 unk_4E[0x12];
+    u32 m_60;  // fieldinfer: +0x60, 7 fn (asm)
+    s8 m_64;  // fieldinfer: +0x64, 6 fn (asm)
+    u8 unk_65[0xb];
+    f32 m_70;  // fieldinfer: +0x70, 4 fn (asm)
+    u32 m_74;  // fieldinfer: +0x74, 6 fn (asm)
 };
 
 #include "proto/sub_0017F058.h"

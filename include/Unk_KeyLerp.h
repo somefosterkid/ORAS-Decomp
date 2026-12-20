@@ -27,7 +27,7 @@ struct Unk_KeyF4 {
 struct Unk_KeyRange {
     f32 m_start;       // +0
     f32 m_end;         // +4
-    u32 m_unk_08;      // +8 wrap mode (byte)
+    u32 m_8;      // +8 wrap mode (byte)
 };
 
 // reads the track's start, end and wrap mode and the time in s0: the time wrapped into the track

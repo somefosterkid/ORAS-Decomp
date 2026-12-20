@@ -1,10 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005E0F10_H
 #define INCLUDE_UNK_MAIN_VTABLE_005E0F10_H
 
 #include "types.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
 struct Unk_main_vtable_005E0F10_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
@@ -18,7 +19,7 @@ public:
     u8 unk_4[0x10];
     Unk_main_vtable_005E0F10_Poly *m_14;  // +0x14, 1 fn, slots called 0x4
     Unk_main_vtable_005E0F10_Poly *m_18;  // +0x18, 1 fn, slots called 0x4
-    void * m_1c;  // +0x1c, 1 fn
+    Unk_DllField_vtable_00107604 *m_1c;  // classgrow: game access sites: was void *
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
 };

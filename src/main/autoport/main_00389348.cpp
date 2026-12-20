@@ -12,7 +12,7 @@ extern "C" void sub_main_003895D4(u8 *param_1,undefined1 param_2)
 
 {
   if (*(int *)(param_1 + 0x50) != 0) {
-    *(undefined1 *)(*(int *)(param_1 + 0x50) + 0x24) = param_2;
+    *(undefined1 *)(*(u8 **)(param_1 + 0x50) + 0x24) = param_2;
   }
   return;
 }

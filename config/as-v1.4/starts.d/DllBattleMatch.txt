@@ -1,6 +1,6 @@
 DllBattleMatch 00000184
-DllBattleMatch 0000C36C
-DllBattleMatch 0000C478
-DllBattleMatch 0000C73C
-DllBattleMatch 0000CF7C
-DllBattleMatch 0000F410
+DllBattleMatch 0000C36C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattleMatch 0000C478  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattleMatch 0000C73C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattleMatch 0000CF7C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattleMatch 0000F410  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push

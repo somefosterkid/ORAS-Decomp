@@ -119,16 +119,26 @@ public:
     virtual bool f_DllContest_0000DD3C();   // slot 4
     virtual void vf5_();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
 
-    u8 unk_4[8];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
     Unk_DllContest_15110_Part* m_partC;
     Unk_DllContest_15110_Part* m_next10;
-    u8 unk_14[8];
+    u32 m_14;  // +0x14, classgrow: game access sites
+    u8 unk_18[0x4];
     Unk_DllContest_15110_Part* m_part1C;
     u8 m_flag20;
     u8 m_flag21;
-    u8 unk_22[0xE];
+    u8 unk_22[0x2];
+    u32 m_24;  // fieldinfer: +0x24, 3 fn (asm)
+    u32 m_28;  // +0x28, classgrow: game access sites
+    u32 m_2c;  // +0x2c, classgrow: game access sites
     Unk_DllContest_15110_Part* m_part30;
-    u8 unk_34[0x18];  // typeinfer: highest offset the code touches
+    u32 m_34;  // +0x34, classgrow: game access sites
+    u32 m_38;  // +0x38, classgrow: game access sites
+    u32 m_3c;  // +0x3c, classgrow: game access sites
+    u32 m_40;  // +0x40, classgrow: game access sites
+    void *m_44;  // fieldinfer: +0x44, 2 fn (asm)
+    void *m_48;  // +0x48, classgrow: game access sites
 };
 
 bool f_DllBattle_000D2BFC();

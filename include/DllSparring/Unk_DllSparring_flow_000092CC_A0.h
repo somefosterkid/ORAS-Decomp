@@ -38,7 +38,7 @@ struct Unk_DllSparring_flow_000092CC_A0 {
     f32 m_104;
     f32 m_108;
     u32 m_10c;
-    s32 m_110;
+    void *m_110;  // fieldinfer: was s32, 2 fn (asm)
     f32 m_114;
     f32 m_118;
     f32 m_11c;

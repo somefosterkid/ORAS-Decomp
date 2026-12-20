@@ -1,15 +1,16 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017A68_H
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017A68_H
 
 #include "types.h"
 #include "DllRandomTrade/Unk_DllRandomTrade_vtable_000055F0.h"
+#include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 
 // module DllSequence; vtable of 12 slots
 // RTTI: ...::CommandPlayBGM
 //   base ...::ICommand at +0x0
-class Unk_DllSequence_vtable_00017A68 {
+class Unk_DllSequence_vtable_00017A68 : public Unk_iface_xy_system_sequence_ICommand {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -19,16 +20,17 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
+    virtual void vf8();  // slot 8 (parameters: lower bound of the slot family)
+    virtual void vf9();  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
+    virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x18];
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x8];
     u32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x8];
+    s32 m_30;  // +0x30, landlint_m2c owner fold
+    s32 m_34;  // +0x34, landlint_m2c owner fold
     Unk_DllRandomTrade_vtable_000055F0 *m_38;  // +0x38, 2 fn
 };
 

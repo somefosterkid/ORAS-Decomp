@@ -11,10 +11,10 @@ extern "C" void sub_main_0010A350(...);
 extern "C" void sub_main_003FFDD0(u8 *param_1)
 
 {
-  int iVar1;
+  u8 *iVar1;
   
   *(undefined1 *)(param_1 + 0x30) = 0;
-  iVar1 = *(int *)(param_1 + 0x24);
+  iVar1 = *(u8 **)(param_1 + 0x24);
   sub_main_0010A350(*(undefined4 *)(iVar1 + 8),0x1d);
   *(undefined4 *)(iVar1 + 8) = 0;
   return;

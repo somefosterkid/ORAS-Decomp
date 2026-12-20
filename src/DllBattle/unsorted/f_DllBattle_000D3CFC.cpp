@@ -2,8 +2,8 @@
 
 // Static initializer for .bss 4-float color/vector
 #include "Unk_BssVec4f.h"
+#include "gdata/DllBattle/Unk_BssVec4f.h"
 
-extern Unk_BssVec4f data_DllBattle_00011C24;
 
 //! DllBattle:0x000D3CFC f_DllBattle_000D3CFC
 void f_DllBattle_000D3CFC() {

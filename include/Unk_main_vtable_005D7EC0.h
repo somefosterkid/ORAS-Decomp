@@ -5,6 +5,9 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DAC48;
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 7 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
@@ -18,9 +21,14 @@ public:
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 2 fn
     void * m_8;  // +0x8, 2 fn
-    u8 unk_C[0x18];
+    Unk_main_vtable_005DAC48 *m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    Unk_main_vtable_005DDC08 *m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    void *m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
+    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
     void * m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 1 fn
+    Unk_main_vtable_005DDC08 *m_28;  // +0x28, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
     void * m_34;  // +0x34, 1 fn

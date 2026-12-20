@@ -22,7 +22,36 @@ public:
     Unk_main_vtable_005DAE24(u32 a1, Unk_main_vtable_005D66D0 *a2);  // ctor code.bin:002BAF30
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    u8 unk_4[0x9c];
+    u8 unk_4[0x1];
+    u8 m_5;  // +0x5, classgrow: game access sites
+    u8 unk_6[0x1];
+    u8 m_7;  // +0x7, classgrow: game access sites
+    u8 m_8;  // +0x8, classgrow: game access sites
+    u8 unk_9[0x1];
+    u16 m_a;  // +0xa, classgrow: game access sites
+    f32 m_c;  // +0xc, classgrow: game access sites  // fieldinfer: was u32, 6 fn (asm)
+    f32 m_10;  // +0x10, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
+    u8 unk_14[0x2];
+    u16 m_16;  // +0x16, classgrow: game access sites
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u32 m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_20[0x4];
+    f32 m_24;  // fieldinfer: +0x24, 2 fn (asm)
+    f32 m_28;  // fieldinfer: +0x28, 3 fn (asm)
+    f32 m_2c;  // fieldinfer: +0x2c, 2 fn (asm)
+    f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    f32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    f32 m_38;  // fieldinfer: +0x38, 2 fn (asm)
+    u8 unk_3C[0x3];
+    u8 m_3f;  // +0x3f, classgrow: game access sites
+    u8 unk_40[0x8];
+    f32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
+    f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
+    f32 m_50;  // fieldinfer: +0x50, 1 fn (asm)
+    u32 m_54;  // fieldinfer: +0x54, 2 fn (draft)
+    u8 unk_58[0x28];
+    u32 m_80;  // +0x80, classgrow: game access sites
+    u8 unk_84[0x1c];
     u32 m_a0;  // +0xa0 (g6t397) slot word: low 4 bits = entry index, rest >> 4 = sub-index
     u32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
     u32 m_a8;  // fieldinfer: +0xa8, 1 fn (asm)

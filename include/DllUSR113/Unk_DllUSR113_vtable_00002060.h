@@ -3,6 +3,17 @@
 #define INCLUDE_UNK_DLLUSR113_VTABLE_00002060_H
 
 #include "types.h"
+#include "Unk_main_Member3AA8B8.h"
+#include "Vec3.h"
+
+// g6t997 (0x00000660): one state byte per spot (1 = done, 2 = set), read and written as a whole block
+// (word aligned: the game copies the block with vldm/vstm and ldm/stm)
+struct Unk_DllUSR113_SpotStates {
+    union {
+        u8 m_state[0x20];
+        u32 m_words[8];
+    };
+};
 
 
 // module DllUSR113; vtable of 14 slots
@@ -29,12 +40,13 @@ public:
     u8 m_10;  // +0x10, 1 fn
     u8 m_11;  // +0x11, 3 fn
     u8 unk_12[0x2];
-    u32 m_14;  // +0x14, 3 fn
-    u8 unk_18[0x10];
+    Unk_DllUSR113_SpotStates *m_14;  // +0x14, 3 fn (g6t997: the spot states)
+    Unk_main_Member3AA8B8 m_18;  // +0x18: member object, the destructor destroys it
+    u8 unk_19[0xF];
     void * m_28;  // +0x28, 2 fn
-    u32 m_2c;  // +0x2c, 3 fn
-    u32 m_30;  // +0x30, 2 fn
-    u32 m_34;  // +0x34, 1 fn
+    s32 m_2c;  // +0x2c, 3 fn (g6t997: number of spots in m_30)
+    Vec3 *m_30;  // +0x30, 2 fn (g6t997: spot positions)
+    void *m_34;  // +0x34, 1 fn (g6t997: object list walked by 0x00000180)
     u8 unk_38[0xc];
     f32 m_44;  // +0x44, 1 fn
     u8 unk_48[0x4];

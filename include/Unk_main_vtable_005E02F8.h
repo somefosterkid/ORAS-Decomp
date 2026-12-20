@@ -12,11 +12,18 @@ public:
     virtual void vf3();
     virtual void vf4();
 
-    u8 m_pad4[8];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u8 m_8;  // +0x8, classgrow: game access sites
+    u8 m_9;  // +0x9, classgrow: game access sites
+    u8 m_padA[0x2];
     void* m_c;
-    u8 m_pad10[0x14];
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u32 m_14;  // +0x14, classgrow: game access sites
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u32 m_1c;  // +0x1c, classgrow: game access sites
+    u8 m_pad20[0x4];
     Unk_Deletable* m_24;
-    u8 unk_28[0x4];  // typeinfer: object size from the allocation sites
+    void *m_28;  // fieldinfer: +0x28, 3 fn (asm)
 };
 
 #endif

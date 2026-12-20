@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_0010B014_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010B014_H
 
@@ -16,12 +16,15 @@ public:
     virtual ~Unk_DllField_vtable_0010B014();  // slots 0,1
     virtual void vf3();  // slot 3 (overrides the base)
     u8 unk_3C[0x8];
-    u32 m_44;  // +0x44, 1 fn
+    void *m_44;  // +0x44, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_48[0x8];
     u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0x7];
+    u8 unk_51[0x3];
+    u32 m_54;  // +0x54, classgrow: game access sites
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn
+    u32 m_60;  // +0x60, classgrow: game access sites
+    u32 m_64;  // +0x64, classgrow: game access sites
 };
 
 // 32-bit layout: at least 0x60 bytes (highest member seen); allocation sites disagree or are absent

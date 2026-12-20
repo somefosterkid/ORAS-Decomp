@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! 0x003A0494 sub_main_003A0494
 #include "types.h"
+#include "Unk_main_vtable_005DE230.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,7 +85,7 @@ typedef s64 M2C_UNK64;
 
 extern "C" void sub_main_003A0494(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (M2C_FIELD(arg0, u8 *, 4) != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0xC)(arg0);
+        reinterpret_cast<Unk_main_vtable_005DE230 *>(arg0)->vf3();
     }
     M2C_FIELD(arg0, u8 *, 6) = (u8) M2C_FIELD(arg1, u8 *, 0x16);
     M2C_FIELD(arg0, s32 *, 8) = arg2;

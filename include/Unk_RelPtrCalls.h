@@ -15,6 +15,12 @@ struct Unk_RelPtr {
             return (Unk_RelTarget *)((u8 *)this + m_off);
         return 0;
     }
+    // the same value with the null taken by const reference (g6t921): armcc keeps that null in a register of its
+    // own (the game's moveq rX, rZero selects; see nw::gfx::ResOffsetOr)
+    Unk_RelTarget *GetOr(Unk_RelTarget *const &none) {
+        return m_off != 0 ? (Unk_RelTarget *)((u8 *)this + m_off) : none;
+    }
+    Unk_RelTarget *Ptr() { return GetOr(0); }
 };
 
 struct Unk_RelTargetRef {

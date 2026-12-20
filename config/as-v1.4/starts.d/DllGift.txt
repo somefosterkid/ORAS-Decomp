@@ -1,1 +1,1 @@
-DllGift 00007B28
+DllGift 00007B28  # scope g6t893 as:btail,prev,push or:btail,prev,push

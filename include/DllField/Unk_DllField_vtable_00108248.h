@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00108248_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_mmodel_MoveModelEffectBase.h"
 
 
 // module DllField; vtable of 10 slots
 // RTTI: ...::EffectCycleLight
 //   base ...::MoveModelEffectBase at +0x0
-class Unk_DllField_vtable_00108248 {
+class Unk_DllField_vtable_00108248 : public Unk_iface_field_mmodel_MoveModelEffectBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -18,8 +19,8 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
+    virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound of the slot family)
+    virtual void vf9(u32 a1, u32 a2);  // slot 9
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

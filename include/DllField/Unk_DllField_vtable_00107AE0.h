@@ -15,7 +15,11 @@ public:
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     u8 m_unk18[4];
     Unk_FSDev* m_dev;
-    u8 unk_20[0x38];  // typeinfer: highest offset the code touches
+    u8 unk_20[0x30];
+    u32 m_50;  // +0x50, classgrow: game access sites
+    u16 m_54;  // fieldinfer: +0x54, 1 fn (asm)
+    u8 m_56;  // fieldinfer: +0x56, 1 fn (asm)
+    u8 m_57;  // fieldinfer: +0x57, 1 fn (asm)
 };
 
 Unk_FSPart* f_DllField_0008C078(Unk_FSDev* d);

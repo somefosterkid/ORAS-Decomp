@@ -15,11 +15,11 @@ extern "C" undefined4 sub_DllField_00014B9C(Unk_DllField_vtable_001070FC *param_
   piVar1 = *(int **)(param_1->unk_78 + 0xc);
   if (piVar1 != (int *)0x0) {
     if (param_2 == 0x1c) {
-      (**(code **)*piVar1)(piVar1);
+      (***(code ***)piVar1)(piVar1);
       return 0;
     }
     if (param_2 == 0x22 || param_2 == 0x3c) {
-      (**(code **)(*piVar1 + 4))(piVar1);
+      (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
       return 0;
     }
   }

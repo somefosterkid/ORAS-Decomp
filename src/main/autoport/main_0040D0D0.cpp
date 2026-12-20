@@ -16,10 +16,10 @@ extern "C" void sub_main_0040D43C(undefined4 *param_1)
   
   *(undefined1 *)(param_1 + 8) = 0;
   iVar1 = param_1[7];
-  puVar2 = (undefined4 *)*param_1;
+  puVar2 = *(undefined4 **)param_1;
   if (iVar1 != 0) {
     sub_main_0040CF64(iVar1);
-    (**(code **)(*(int *)*puVar2 + 4))((int *)*puVar2,iVar1);
+    (**(code **)(*(u8 **)*(int **)puVar2 + 4))(*(int **)puVar2,iVar1);
   }
   param_1[7] = 0;
   return;

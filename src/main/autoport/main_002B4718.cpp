@@ -14,11 +14,11 @@ extern "C" undefined4 sub_main_002B4718(u8 *param_1,int *param_2)
   int iVar1;
   
   if (!((*(int *)(param_1 + 0x10) == *(int *)(param_1 + 0x14) + -1) ||
-     (*(short *)(*(int *)(param_1 + 0xc) + *(int *)(param_1 + 0x10) * 2 + 2) != 0x5e))) {
-    *(undefined1 *)(*param_2 + 8) = 3;
+     (*(short *)(*(u8 **)(param_1 + 0xc) + *(int *)(param_1 + 0x10) * 2 + 2) != 0x5e))) {
+    *(undefined1 *)(*(u8 **)param_2 + 8) = 3;
     iVar1 = *(int *)(param_1 + 0x10) + 2;
   } else {
-    *(undefined1 *)(*param_2 + 8) = 2;
+    *(undefined1 *)(*(u8 **)param_2 + 8) = 2;
     iVar1 = *(int *)(param_1 + 0x10) + 1;
   }
   *(int *)(param_1 + 0x10) = iVar1;

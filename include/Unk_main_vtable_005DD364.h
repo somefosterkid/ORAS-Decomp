@@ -7,6 +7,7 @@
 // same row table shape as Unk_main_vtable_005DD0E4, at data_0057B718
 extern "C" Unk_main_vtable_005DD0E4_Row data_0057B718[];
 
+struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
 class Unk_main_vtable_005DD364 {
 public:
     virtual ~Unk_main_vtable_005DD364();
@@ -36,7 +37,7 @@ public:
     virtual void vf25(u32 a1);  // slot 25 (typeinfer: vtable of 26 slots in the binary)
 
     u8 m_unk4[0x1a8 - 4];
-    void *m_1a8;
+    Unk_DllField_vtable_00107604 *m_1a8;  // classgrow: game access sites: was void *
     u32 m_1ac;
     u32 m_1b0;
 
@@ -44,6 +45,9 @@ public:
     void sub_003548B8(int row);
     void sub_00354900(int row);
     void sub_00354948(int row);
+    s32 sub_main_004C631C(int row);   // row id 6 checked against the view (three callees)
+    s32 sub_main_004C63A0(int row);   // row id 7 checked against the view (three callees)
+    s32 sub_main_004C6408(int row);   // row id 8 checked against the view (three callees)
 };
 
 #endif

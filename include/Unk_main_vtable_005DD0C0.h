@@ -10,7 +10,7 @@
 struct Unk_main_vtable_005DD0C0 {
     virtual ~Unk_main_vtable_005DD0C0();   // slots 0 and 1
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1);
     virtual bool vf4();
     virtual void vf5();
     virtual void vf6();
@@ -18,7 +18,13 @@ struct Unk_main_vtable_005DD0C0 {
     u32 m_4;   // +0x4 [str]
     u8 unk_8[0x8];
     void* m_10;   // +0x10 [ldr,str]
-    u8 unk_14[0x24];
+    u8 unk_14[0x4];
+    s8 m_18;  // +0x18, classgrow: game access sites
+    u8 m_19;  // +0x19, classgrow: game access sites
+    u8 unk_1A[0x16];
+    u8 m_30;  // +0x30, classgrow: game access sites
+    u8 unk_31[0x3];
+    u32 m_34;  // +0x34, classgrow: game access sites
     u32 m_38;   // +0x38 [str]
     u8 m_3c;   // +0x3c [ldrb]
     u8 m_3d;   // +0x3d [ldrsb,strb]

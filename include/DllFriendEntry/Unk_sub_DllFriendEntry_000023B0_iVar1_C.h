@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllFriendEntry_000023B0_iVar1_C {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

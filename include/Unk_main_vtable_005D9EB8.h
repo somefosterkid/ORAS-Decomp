@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 13 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::StepSequenceJob at +0x0
@@ -31,7 +33,7 @@ public:
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u8 unk_58[0x98];
-    u32 m_f0;  // +0xf0, 2 fn
+    Unk_main_vtable_005DDC08 *m_f0;  // +0xf0, 2 fn  // fieldinfer: was u32, 2 fn (asm)
 };
 
 // 32-bit layout: at least 0xf4 bytes (highest member seen); allocation sites disagree or are absent

@@ -12,8 +12,8 @@
 class Unk_DllBattle_vtable_000E6220 : public Unk_main_vtable_005DE6D8 {
 public:
     virtual ~Unk_DllBattle_vtable_000E6220();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf2(u32 a1, u32 a2, s32 a3);  // slot 2 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
 };
 
 // 32-bit layout: at least 0x90 bytes (highest member seen); allocation sites disagree or are absent

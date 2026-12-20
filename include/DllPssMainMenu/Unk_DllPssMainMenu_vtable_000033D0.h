@@ -35,7 +35,7 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual ~Unk_DllPssMainMenu_vtable_000033D0();  // slots 13,14
-    u32 m_4;  // +0x4, 13 fn
+    void *m_4;  // +0x4, 13 fn  // fieldinfer: was u32, 15 fn (asm)
     u8 unk_8[0x4];
     u32 m_c;  // +0xc, 4 fn
     u8 unk_10[0x10];
@@ -52,7 +52,7 @@ public:
     u8 unk_3C[0x9];
     u8 m_45;  // +0x45, 1 fn
     u8 unk_46[0x2];
-    u32 m_48;  // +0x48, 1 fn
+    void *m_48;  // +0x48, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     Unk_DllPssMainMenu_vtable_000033D0_Poly *m_4c;  // +0x4c, 3 fn, slots called 0x4,0xc,0x14
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn

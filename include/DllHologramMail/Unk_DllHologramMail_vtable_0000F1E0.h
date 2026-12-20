@@ -1,8 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F1E0_H
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F1E0_H
 
 #include "types.h"
+#include "iface/Unk_iface_app_hologrammail_NetworkParentViewListener.h"
+#include "iface/Unk_iface_gflnet_boss_BossEventListener.h"
 
 
 // module DllHologramMail; vtable of 17 slots
@@ -10,9 +12,9 @@
 //   base (long name, see classgraph.json) at +0x0
 //   base ...::BossEventListener at +0x4
 // secondary vptr at +0x4 (vtable DllHologramMail:0000F22C, 9 slots)
-class Unk_DllHologramMail_vtable_0000F1E0 {
+class Unk_DllHologramMail_vtable_0000F1E0 : public Unk_iface_app_hologrammail_NetworkParentViewListener, public Unk_iface_gflnet_boss_BossEventListener {
 public:
-    virtual void vf0();  // slot 0
+    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound of the slot family)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -29,9 +31,9 @@ public:
     virtual void vf14();  // slot 14
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
     virtual void vf16();  // slot 16
-    u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0x8];
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u32 m_10;  // +0x10, classgrow: game access sites
     void * m_14;  // +0x14, 3 fn
     void * m_18;  // +0x18, 2 fn
     u8 m_1c;  // +0x1c, 4 fn

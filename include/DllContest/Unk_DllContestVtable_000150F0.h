@@ -1,14 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLCONTESTVTABLE_000150F0_H
 #define INCLUDE_UNK_DLLCONTESTVTABLE_000150F0_H
 
 #include "types.h"
+#include "iface/Unk_iface_N7contest6ISceneINS_4MainEEE.h"
 
 
 // module DllContest; vtable of 6 slots
 // RTTI: ...::Appeal_FinalizeScene
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllContestVtable_000150F0 {
+class Unk_DllContestVtable_000150F0 : public Unk_iface_N7contest6ISceneINS_4MainEEE {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

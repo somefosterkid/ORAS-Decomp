@@ -18,8 +18,8 @@ extern "C" void sub_main_0038B520(u8 *param_1,undefined4 param_2,undefined4 para
       }
       sub_main_003897BC(param_1,param_2,0,0,param_4);
     }
-    if (*(int *)(*(int *)(param_1 + 0x4c) + 0xc) != 0) {
-      sub_main_003897BC(param_1,param_2,param_3,0,*(undefined4 *)(*(int *)(param_1 + 0x4c) + 8));
+    if (*(int *)(*(u8 **)(param_1 + 0x4c) + 0xc) != 0) {
+      sub_main_003897BC(param_1,param_2,param_3,0,*(undefined4 *)(*(u8 **)(param_1 + 0x4c) + 8));
     }
   }
   return;

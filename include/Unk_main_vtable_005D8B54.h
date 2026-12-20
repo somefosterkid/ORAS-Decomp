@@ -10,12 +10,13 @@
 struct Unk_main_vtable_005D8B54 {
     virtual ~Unk_main_vtable_005D8B54();   // slots 0 and 1
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(u32 a1, u32 a2);
 
     void* m_4;   // +0x4 [ldr,str]
     u32 m_8;   // +0x8 [str]
     u32 m_c;   // +0xc [ldr]
-    u8 unk_10[0x1d8];  // typeinfer: object size from the allocation sites
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u8 unk_14[0x1d4];
 };
 
 #endif

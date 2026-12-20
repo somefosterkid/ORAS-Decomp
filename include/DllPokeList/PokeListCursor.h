@@ -2,31 +2,49 @@
 #define INCLUDE_DLLPOKELIST_POKELISTCURSOR_H
 
 #include "types.h"
+#include "proto/sub_DllPokeList_00000264.h"
 #include "DllPokeList/PokeListLayoutView.h"
+#include "DllPokeList/PokeListWork.h"
+#include "DllPokeList/Unk_DllPokeList_ListParam.h"
 #include "Unk_DllKawaigari_Slots.h"
 #include "DllContest/Unk_DllContestUi.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5A9C.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h"
 #include "main/Unk_003B62C8.h"
 
-// the object that owns the pane layout (+0x3c of the page holder)
-struct PokeListPageHolder {
-    u8 m_pad0[0x3c];
-    PokeListLayoutView *m_3c;
-};
-
 // the page list state (+0x1c of the cursor)
 struct PokeListPageState {
-    u8 m_bytes[0x49];  // +0x40: page of each slot, +0x43: selection of each page
+    u8 m_bytes[0x4b];  // +0x40: page of each slot, +0x43: selection of each page (8 slots)
+    // the page of party slot i (+0x43); an out-of-range slot asserts and reads slot 0
+    u8 &Page(u32 i)
+    {
+        if (i >= 8) {
+            sub_DllPokeList_00000264(0, 0, 0);
+            i = 0;
+        }
+        return m_bytes[0x43 + i];
+    }
 };
 
+// the list cursor / step menu the DllPokeList state steps run on (g6t1104: one class; was also typed
+// Unk_DllPokeList_StepMenu (5724/8C88) and Unk_sub_DllPokeList_00007BDC_Arg0 / 00008A40_Arg0)
 struct PokeListCursor {
-    u8 m_pad0[0x1c];
-    PokeListPageState *m_1c;
+    u8 m_pad0[0xc];
+    u32 m_c;                    // +0xc: the list view handle
+    u8 m_pad10[0xc];
+    PokeListPageState *m_1c;    // +0x1c: the page list state
     u8 m_pad20[4];
-    PokeListPageHolder *m_24;
-    u8 m_28;
-    u8 m_29;
+    PokeListWork *m_24;         // +0x24: the work (+0x3c / +0x40 list views)
+    u8 m_28;                    // +0x28: a slot was chosen (0xC0C4 state 3)
+    u8 m_29;                    // +0x29: the chosen page
+    u8 m_pad2a[0x6];
+    u8 m_30;                    // +0x30: a swap is in progress
+    u8 m_31;                    // +0x31: the page being moved (7 = cancelled)
+    u8 m_pad32[0x4];
+    u8 m_36;                    // +0x36: the step result code the state steps leave (2, 0xa)
+    u8 m_pad37;
+    Unk_DllPokeList_Pair m_38;  // +0x38
+    s32 m_40;                   // +0x40: the step counter
 };
 
 // code.bin / DllPokeList functions the cursor calls

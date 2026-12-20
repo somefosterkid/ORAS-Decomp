@@ -20,7 +20,7 @@ public:
     virtual ~Unk_main_vtable_005DA5C4();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
     Unk_main_vtable_005DA5C4_Poly *m_4;  // +0x4, 7 fn, slots called 0x4
     Unk_main_vtable_005DA5C4_Poly *m_8;  // +0x8, 7 fn, slots called 0x4
     Unk_main_vtable_005DA5C4_Poly *m_c;  // +0xc, 7 fn, slots called 0x4

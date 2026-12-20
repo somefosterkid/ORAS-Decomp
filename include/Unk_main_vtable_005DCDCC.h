@@ -69,13 +69,15 @@ struct Unk_Node40 {
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 // Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005DD490
 
+class Unk_main_flow_001ED6C0_A0;
+
 struct Unk_main_vtable_005DCDCC {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(u32 a);
     virtual void vf4(u32 a, u8 v);
-    virtual void vf5();
+    virtual void vf5(u32 a1);
     virtual void vf6(u32 a, u32 b, u32 c);
     virtual ~Unk_main_vtable_005DCDCC();
 
@@ -87,32 +89,49 @@ struct Unk_main_vtable_005DCDCC {
         m_13c->m_1094->Set2D(0);
     }
 
-    u8 unk_4[0x10];
+    void *m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
     u32 m_14;   // +0x14 [ldr]
-    u8 unk_18[0x4];
+    u8 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u8 unk_19[0x3];
     void* m_1c;   // +0x1c [ldr]
     u32 m_20;   // +0x20 [str]
     u8 m_24;   // +0x24 [ldrb]
     u8 unk_25[0x8];
     u8 m_2d;   // +0x2d [strb]
-    u8 unk_2e[0xa];
+    u8 unk_2E[0x2];
+    u32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    u8 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    u8 m_35;  // fieldinfer: +0x35, 1 fn (asm)
+    u8 m_36;  // fieldinfer: +0x36, 1 fn (asm)
+    u8 unk_37[0x1];
     u32 m_38;   // +0x38 [ldr]
-    u8 unk_3c[0x4];
+    u32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
     Unk_Node40* m_40;   // +0x40 [ldr]
     u32 m_44;   // +0x44 [ldr]
     u8 m_48;   // +0x48 [strb]
-    u8 unk_49[0x7];
+    u8 unk_49[0x3];
+    void *m_4c;  // fieldinfer: +0x4c, 4 fn (asm)
     Unk_Obj50 m_50;
     u8 unk_54[0x40];
     u32 m_94;   // +0x94 [ldr]
-    u8 unk_98[0xa4];
+    u8 unk_98[0x98];
+    u32 m_130;  // fieldinfer: +0x130, 3 fn (asm)
+    Unk_main_flow_001ED6C0_A0 *m_134;  // fieldinfer: +0x134, 5 fn (asm)
+    u8 m_138;  // fieldinfer: +0x138, 2 fn (asm)
+    u8 unk_139[0x3];
     Unk_Flag13C* m_13c;   // +0x13c [ldr]
     Unk_main_vtable_005DD490 m_140;
     Unk_Ctl158* m_158;   // +0x158 [ldr]
     u8 m_15c;   // +0x15c [strb]
-    u8 unk_15d[0x7];
+    u8 unk_15D[0x3];
+    void *m_160;  // fieldinfer: +0x160, 1 fn (asm)
     u8 m_164;   // +0x164 [strb]
-    u8 unk_165[0xb];
+    u8 unk_165[0x3];
+    u32 m_168;  // fieldinfer: +0x168, 2 fn (asm)
+    u8 unk_16C[0x4];
     Unk_NopDtor8 m_170;
     Unk_NopDtor4 m_178;
 };

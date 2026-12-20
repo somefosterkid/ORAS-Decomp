@@ -13,6 +13,7 @@ struct Unk_DllField_vtable_00106F58_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
+    virtual s32 vf7();  // slot 7 (slotsig g6t956: game call sites)
 };
 
 // one 0x10-byte entry of the table at +0x28 of the list
@@ -46,7 +47,7 @@ public:
     Unk_DllField_vtable_00106F58_Poly *m_8;  // +0x8, 4 fn, slots called 0x18
     u8 unk_C[0x18];
     Unk_DllField_List* m_24;  // +0x24, 8 fn
-    u8 unk_28[0x1];
+    u8 m_28;  // +0x28, classgrow: game access sites
     u8 m_29;  // +0x29, 4 fn
     u8 m_2a;  // +0x2a, 2 fn
 };

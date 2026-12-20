@@ -8,9 +8,11 @@ public:
     Unk_DllField_vtable_0010916C();  // a constructor, DllField:0003986C: it reads nothing but this (ctors.csv)
     virtual ~Unk_DllField_vtable_0010916C();
     u8 m_4;  // typeinfer: +0x4, 1 fn
-    u8 unk_5[0x7];
+    u8 unk_5[0x3];
+    void *m_8;  // +0x8, classgrow: game access sites
     void * m_c;  // typeinfer: +0xc, 2 fn
-    u8 unk_10[0x8];
+    void *m_10;  // +0x10, classgrow: game access sites
+    void *m_14;  // +0x14, classgrow: game access sites
     f32 m_18;  // typeinfer: +0x18, 1 fn
     f32 m_1c;  // typeinfer: +0x1c, 1 fn
     u16 m_20;  // typeinfer: +0x20, 1 fn

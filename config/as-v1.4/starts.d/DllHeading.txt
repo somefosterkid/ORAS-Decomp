@@ -1,3 +1,3 @@
-DllHeading 00003FA8
-DllHeading 00005720
-DllHeading 000059C0
+DllHeading 00003FA8  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllHeading 00005720  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllHeading 000059C0  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push

@@ -40,7 +40,7 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(u32 a1, u32 a2);
     virtual bool Command(s32 id);  // slot 12: the override of Unk_DllField_Interface74::Command (DllPssFavorite:0x00000CC8)
     virtual bool Poll(void* src);  // slot 13: the override of Unk_DllField_Interface74::Poll (DllPssFavorite:0x00000708)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
@@ -49,7 +49,7 @@ public:
     u8 m_7d;  // +0x7d, 2 fn
     u8 unk_7E[0x2];
     Unk_DllPssFavorite_Listener80 *m_80;  // +0x80, slots called 0x0,0x4,0x8
-    u8 unk_84[0x4];
+    u32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 1 fn
     u8 unk_8C[0x29];
     u8 m_b5;  // +0xb5, 1 fn

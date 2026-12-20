@@ -5,7 +5,7 @@
 #include "DllBattle/sub_DllBattle_000016C0.h"
 #include "DllBattle/sub_DllBattle_000016C8.h"
 #include "DllBattle/Unk_sub_DllBattle_000648E8_Arg1.h"
-#include "DllBattle/Unk_sub_DllBattle_000648E8_Arg0.h"
+#include "DllBattle/Unk_DllBattle_struct_000648E8.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
@@ -13,7 +13,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 
 
 //! DllBattle:0x000648E8 sub_DllBattle_000648E8
-extern "C" void sub_DllBattle_000648E8(Unk_sub_DllBattle_000648E8_Arg0 *param_1, Unk_sub_DllBattle_000648E8_Arg1 *param_2) {
+extern "C" void sub_DllBattle_000648E8(Unk_DllBattle_struct_000648E8 *param_1, Unk_sub_DllBattle_000648E8_Arg1 *param_2) {
   u32 uVar1;
   
   uVar1 = param_2->m_80;
@@ -26,7 +26,7 @@ extern "C" void sub_DllBattle_000648E8(Unk_sub_DllBattle_000648E8_Arg0 *param_1,
     param_1->m_4 = 0xffff;
   }
   param_1->m_14 = 0;
-  Unk_sub_DllBattle_000648E8_Arg0 *param_1_t77 = param_1;
+  Unk_DllBattle_struct_000648E8 *param_1_t77 = param_1;
   param_1_t77->m_18 = 0;
   param_1->m_1c = 0;
   param_1->m_20 = 0;

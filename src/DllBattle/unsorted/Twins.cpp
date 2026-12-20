@@ -1,10 +1,10 @@
 #include "types.h"
 #include "Vec3.h"
+#include "gdata/DllBattle.h"
 
 // Byte-identical and relocation-identical twins of matched functions.
 // Class, field and function names are guesses.
 
-extern const u8 data_DllBattle_000DB420[];
 
 #include "DllBattle/Unk_000024C8_A_00002EE4.h"
 #include "DllBattle/Unk_000024C8_00002EE4.h"

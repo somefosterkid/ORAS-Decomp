@@ -8,11 +8,15 @@
 // a family sibling's class, its functions matched with this class's values).
 struct Unk_main_vtable_005DFD94 : Unk_main_vtable_005DE6F4 {
     virtual ~Unk_main_vtable_005DFD94();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf5();
     virtual void vf6();  // slot 6 (typeinfer: vtable of 8 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 8 slots in the binary)
+    u32 m_2c;  // +0x2c, classgrow: game access sites
+    void *m_30;  // +0x30, classgrow: game access sites
+    u8 m_34;  // +0x34, classgrow: game access sites
+    u8 m_35;  // +0x35, classgrow: game access sites
     u8 unk_2C[0xa];  // typeinfer: highest offset the code touches
 };
 

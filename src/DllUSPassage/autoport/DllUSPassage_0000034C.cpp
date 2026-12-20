@@ -11,8 +11,8 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllUSPassage_0000034C(u8 *param_1)
 
 {
-  if (*(char *)(*(int *)(param_1 + 0x18) + 0x1d) == '\0') {
-    *(undefined1 *)(*(int *)(param_1 + 0x18) + 0x1d) = 1;
+  if (*(char *)(*(u8 **)(param_1 + 0x18) + 0x1d) == '\0') {
+    *(undefined1 *)(*(u8 **)(param_1 + 0x18) + 0x1d) = 1;
   }
   return;
 }

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_000183D0_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_000183D0_Poly {
@@ -77,7 +78,7 @@ struct Unk_DllSequence_vtable_000183D0_Poly {
 // module DllSequence; vtable of 12 slots
 // RTTI: ...::CommandCreateMonsBall
 //   base ...::ICommand at +0x0
-class Unk_DllSequence_vtable_000183D0 {
+class Unk_DllSequence_vtable_000183D0 : public Unk_iface_xy_system_sequence_ICommand {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -87,10 +88,10 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
+    virtual void vf8();  // slot 8 (parameters: lower bound of the slot family)
+    virtual void vf9();  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
+    virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 2 fn

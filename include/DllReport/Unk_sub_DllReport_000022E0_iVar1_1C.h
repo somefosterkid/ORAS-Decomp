@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllReport_000022E0_iVar1_1C {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

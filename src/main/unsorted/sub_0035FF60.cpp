@@ -1,8 +1,8 @@
 #include "types.h"
+#include "gdata/main.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-extern const u8 data_0057B9CC[];
 
 // the address of a constant table
 //! code.bin:0x0035FF60 sub_0035FF60

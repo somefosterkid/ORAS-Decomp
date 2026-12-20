@@ -59,37 +59,37 @@ extern "C" u32 sub_DllGts_00018ED4(Unk_sub_DllGts_00018ED4_Arg0 *param_1, u32 pa
   }
   switch(uVar3) {
   case 1:
-    (**(code **)(*piVar1 + 8))(piVar1,0);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,0);
     return 0;
   case 2:
-    (**(code **)(*piVar1 + 8))(piVar1,1);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,1);
     return 0;
   case 3:
-    (**(code **)(*piVar1 + 8))(piVar1,2);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,2);
     return 0;
   case 4:
-    (**(code **)(*piVar1 + 4))(piVar1);
+    (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
     break;
   case 5:
-    (**(code **)(*piVar1 + 8))(piVar1,4);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,4);
     return 0;
   case 6:
-    (**(code **)(*piVar1 + 8))(piVar1,5);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,5);
     return 0;
   case 7:
-    (**(code **)(*piVar1 + 8))(piVar1,6);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,6);
     return 0;
   case 8:
-    (**(code **)(*piVar1 + 8))(piVar1,7);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,7);
     return 0;
   case 9:
-    (**(code **)(*piVar1 + 8))(piVar1,8);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,8);
     return 0;
   case 10:
-    (**(code **)(*piVar1 + 8))(piVar1,9);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,9);
     return 0;
   case 0xb:
-    (**(code **)(*piVar1 + 8))(piVar1,10);
+    (**(code **)(*(u8 **)piVar1 + 8))(piVar1,10);
     break;
   case 0:
   default:

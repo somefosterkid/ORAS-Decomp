@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005D4784.h"
 #include "proto/sub_0011F074.h"
+#include "gdata/main.h"
 
-extern "C" u32 data_0062F7CC;
 
 //! 0x001E72CC Unk_main_vtable_005D4784::vf0
 Unk_main_vtable_005D4784 *Unk_main_vtable_005D4784::vf0() {

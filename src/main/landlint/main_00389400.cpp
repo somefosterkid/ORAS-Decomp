@@ -13,15 +13,15 @@ extern "C" void sub_main_00389400(u8 *param_1)
   uint uVar2;
   
   for (uVar2 = 0; uVar2 < *(uint *)(param_1 + 0x98); uVar2 = uVar2 + 1) {
-      pcVar1 = *(code **)(*(int *)(param_1 + 0x9c) + uVar2 * 4);
+      pcVar1 = *(code **)(*(u8 **)(param_1 + 0x9c) + uVar2 * 4);
       if (pcVar1 != (code *)0x0) {
-        (*pcVar1)(param_1,*(undefined4 *)(*(int *)(param_1 + 0xa0) + uVar2 * 4));
+        (*pcVar1)(param_1,*(undefined4 *)(*(u8 **)(param_1 + 0xa0) + uVar2 * 4));
       }
   }
   if (*(int **)(param_1 + 0x90) != (int *)0x0) {
                     /* WARNING: Could not recover jumptable at 0x003891d4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(int **)(param_1 + 0x90) + 0xc))(*(int **)(param_1 + 0x90));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x90) + 0xc))(*(int **)(param_1 + 0x90));
     return;
   }
   return;

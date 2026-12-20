@@ -5,8 +5,8 @@ extern void f_DllLangSelect_000003E8(void* a, u32 b);
 extern void f_DllLangSelect_000003F0(void* a, void* b, u32 c);
 extern void sub_003AA244(void* p);
 
-//! DllLangSelect:0x00001B9C Unk_DllLangSelectVtable_000022B0D0Ev
-//! DllLangSelect:0x00001BD4 Unk_DllLangSelectVtable_000022B0D2Ev
+//! DllLangSelect:0x00001B9C _ZN24Unk_main_vtable_005DE6F4D0Ev
+//! DllLangSelect:0x00001BD4 _ZN24Unk_main_vtable_005DE6F4D2Ev
 //! DllLangSelect:0x00001ACC _ZN32Unk_DllLangSelectVtable_00002284D0Ev
 //! DllLangSelect:0x00001B34 _ZN32Unk_DllLangSelectVtable_00002284D2Ev
 Unk_DllLangSelectVtable_00002284::~Unk_DllLangSelectVtable_00002284()

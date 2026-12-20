@@ -20,7 +20,7 @@ extern "C" undefined1 sub_main_004E9C10(int param_1,uint param_2)
   if (!(param_2 < 5)) {
     uVar1 = 0x1e;
   } else {
-    uVar1 = *(undefined1 *)(*(int *)(param_1_c97 + 4) + param_2 + 0x329);
+    uVar1 = *(undefined1 *)(*(u8 **)(param_1_c97 + 4) + param_2 + 0x329);
   }
   return uVar1;
 }

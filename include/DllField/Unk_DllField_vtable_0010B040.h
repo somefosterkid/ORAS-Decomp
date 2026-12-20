@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010B040_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_SubWindowProc.h"
 
 // Unk_DllField_vtable_0010B040 (module DllField, as-rev2 vtable): generated from the code of its 9 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -17,7 +18,7 @@ struct Unk_DllField_vtable_0010B040_Poly {
     virtual void vf5();
 };
 
-class Unk_DllField_vtable_0010B040 {
+class Unk_DllField_vtable_0010B040 : public Unk_iface_field_SubWindowProc {
 public:
     Unk_DllField_vtable_0010B040();  // constructor, DllField:000C5EB8
     virtual void vf0();  // slot 0, DllField:000C5F30

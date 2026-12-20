@@ -38,7 +38,7 @@ public:
     u32 m_70;  // 2 fn
     u32 m_74;  // 1 fn
     u32 m_78;  // 2 fn
-    u32 m_7C;  // 2 fn
+    f32 m_7C;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u16 m_80;  // 2 fn
     u8 m_82;  // 1 fn
     u8 m_83;  // 1 fn

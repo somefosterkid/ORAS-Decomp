@@ -1,2 +1,3 @@
 DllPCMenu 000005E4
-DllPCMenu 0000158C
+DllPCMenu 00000BB0  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllPCMenu 0000158C  # scope g6t893 as:btail,prev,push or:btail,prev,push

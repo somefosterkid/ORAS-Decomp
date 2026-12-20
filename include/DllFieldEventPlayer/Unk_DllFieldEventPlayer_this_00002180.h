@@ -29,7 +29,7 @@ public:
     u32 m_E4;  // 1 fn
     u32 m_E8;  // 1 fn
     u32 m_EC;  // 1 fn
-    u32 m_F0;  // 2 fn
+    f32 m_F0;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_F4[0x34];
     u16 m_128;  // 2 fn
     u8 m_12A;  // 2 fn

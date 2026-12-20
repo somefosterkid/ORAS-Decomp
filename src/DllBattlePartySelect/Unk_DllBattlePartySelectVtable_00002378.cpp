@@ -63,7 +63,7 @@ bool Unk_DllBattlePartySelectVtable_00002378::Update() {
             m_ui->Release();
             m_ui = 0;
         }
-        f_DllBattlePartySelect_000001B0(&m_sub);
+        m_sub.sub_00361208();
         m_state = 4;
     }
     // fall through

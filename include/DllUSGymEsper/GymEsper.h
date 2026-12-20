@@ -2,9 +2,7 @@
 #include "types.h"
 
 // Esper gym module. Names and fields are guesses from the code.
-struct Vec3f {
-    f32 x, y, z;
-};
+#include "Vec3f.h"
 
 // static table of the module; only the position at +0x40 is read so far
 struct GymEsperTable {

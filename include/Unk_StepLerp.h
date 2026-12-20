@@ -11,7 +11,7 @@ union Unk_Scalar {
 
 // A value interpolated from m_start to m_end in m_total steps; m_cur is the current value.
 struct Unk_StepLerp {
-    u32 m_unk0;
+    u32 m_0;
     Unk_Scalar m_start;
     Unk_Scalar m_end;
     Unk_Scalar m_cur;

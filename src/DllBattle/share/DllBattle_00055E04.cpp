@@ -4,6 +4,7 @@
 #include "BattleTeamLink.h"
 #include "proto/sub_DllBattle_00000828.h"
 #include "proto/sub_DllBattle_00063DCC.h"
+#include "gdata/DllBattle/DllBattle_Unk_DllBattle_Seq54394.h"
 extern "C" s32 sub_DllBattle_00000A00(s32 a, s32 b);
 extern "C" s32 sub_DllBattle_00000A08(s32 a);
 extern "C" s32 sub_DllBattle_000015E8(u8 *a, s32 b, s32 c);
@@ -14,7 +15,6 @@ extern "C" s32 sub_DllBattle_00058344(Unk_DllBattle_Seq54394 *a, s32 b, s32 c, s
 extern "C" s32 sub_DllBattle_000583B8(Unk_DllBattle_Seq54394 *a, s32 b, s32 c, s32 d, s32 e);
 extern "C" s32 sub_DllBattle_00063F7C(void *a);
 
-extern Unk_DllBattle_Ent55E04 data_DllBattle_000DA3A4[];
 
 static void RequireObj20(Unk_DllBattle_Seq54394 *p);
 

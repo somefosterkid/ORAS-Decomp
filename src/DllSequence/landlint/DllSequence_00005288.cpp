@@ -2,7 +2,7 @@
 #include "types.h"
 #include "proto/sub_DllSequence_00000318.h"
 #include "proto/sub_DllSequence_00000320.h"
-#include "DllSequence/Unk_sub_DllSequence_00005288_Arg0.h"
+#include "DllSequence/Unk_DllSequence_vtable_00017A68.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_DllSequence_00005288(Unk_sub_DllSequence_00005288_Arg0 *arg0) {
+extern "C" void sub_DllSequence_00005288(Unk_DllSequence_vtable_00017A68 *arg0) {
     s32 temp_r3;
 
     temp_r3 = arg0->m_2c;

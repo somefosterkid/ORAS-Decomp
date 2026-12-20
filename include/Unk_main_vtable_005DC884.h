@@ -16,7 +16,7 @@ public:
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 3 fn
-    u32 m_10;  // +0x10, 2 fn
+    void *m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 3 fn (asm)
 };
 
 // 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent

@@ -8,11 +8,12 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 struct Unk_main_vtable_005DDA50 {
+    Unk_main_vtable_005DDA50();  // ctorgen g6t1011: code.bin:00375AA0 (stores the vptr, in no vtable slot)
     virtual ~Unk_main_vtable_005DDA50();   // slots 0 and 1
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(u32 a1, u32 a2, u32 a3);
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
     virtual void vf4();
-    virtual void vf5();
+    virtual void vf5(u32 a1, u32 a2, u32 a3);
     virtual void vf6();
     virtual void vf7();
 

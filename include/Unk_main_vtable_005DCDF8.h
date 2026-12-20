@@ -4,6 +4,9 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "iface/Unk_iface_app_ui_UIInputListener.h"
+#include "iface/Unk_iface_app_pss_pss_profile_PssProfileMenuBarListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DCDF8_Poly {
@@ -23,7 +26,7 @@ struct Unk_main_vtable_005DCDF8_Poly {
 //   base (long name, see classgraph.json) at +0x78
 // secondary vptr at +0x74 (vtable code.bin:005DCC5C, 7 slots)
 // secondary vptr at +0x78 (vtable code.bin:005DCC80, 3 slots)
-class Unk_main_vtable_005DCDF8 {
+class Unk_main_vtable_005DCDF8 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener, public Unk_iface_app_pss_pss_profile_PssProfileMenuBarListener {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -35,7 +38,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
@@ -43,28 +46,11 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
-    u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 1 fn
-    Unk_main_vtable_005DCDF8_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x22];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 2 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
-    u32 m_78;  // +0x78, 1 fn
     Unk_main_vtable_005DCDF8_Poly *m_7c;  // +0x7c, 5 fn, slots called 0x4
     Unk_main_vtable_005DCF84 *m_80;  // +0x80, 6 fn, slots called 0x4
     Unk_main_vtable_005DCDF8_Poly *m_84;  // +0x84, 2 fn, slots called 0x4
-    u8 unk_88[0x2d];
+    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    u8 unk_8C[0x29];
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0xfde];
     Unk_main_vtable_005DCDF8_Poly *m_1094;  // +0x1094, 3 fn, slots called 0x18

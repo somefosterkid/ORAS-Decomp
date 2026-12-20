@@ -29,7 +29,7 @@ extern "C" undefined4 sub_DllField_0004DD28(undefined4 param_1, Unk_sub_DllField
   uVar3 = param_2->m_8;
   uVar4 = param_2->m_c & 0xffff;
   iVar1 = sub_DllField_00001048();
-  uVar6 = *(undefined4 *)(*(int *)(*(int *)(iVar1 + 0xc) + 0x1c) + 0x14);
+  uVar6 = *(undefined4 *)(*(u8 **)(*(u8 **)(iVar1 + 0xc) + 0x1c) + 0x14);
   uVar2 = sub_DllField_00000B28(uVar6);
   if (uVar2 <= uVar5) {
     sub_DllField_00000330(0, 0, 0);

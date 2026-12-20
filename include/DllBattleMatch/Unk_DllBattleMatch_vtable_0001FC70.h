@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001FC70_H
 #define INCLUDE_UNK_DLLBATTLEMATCH_VTABLE_0001FC70_H
 
@@ -13,6 +13,7 @@
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base ...::BattleMatchUIListener at +0x54
 //   base ...::BossEventListener at +0x58
+class Unk_DllBattleMatch_vtable_0001EE64;  // classgrow: pointee of a member
 class Unk_DllBattleMatch_vtable_0001FC70 : public Unk_DllBattleMatch_vtable_00020068, public Unk_DllBattleMatch_BattleMatchUIListener, public Unk_DllBattleMatch_BossEventListener {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001FC70();  // slots 0,1
@@ -29,7 +30,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
-    void * m_5c;  // +0x5c, 2 fn
+    Unk_DllBattleMatch_vtable_0001EE64 *m_5c;  // classgrow: game access sites: was void *
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 3 fn
     u8 m_68;  // +0x68, 2 fn

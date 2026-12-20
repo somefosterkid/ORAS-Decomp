@@ -1,9 +1,9 @@
-DllWazaOmoidashi 000002D0
-DllWazaOmoidashi 000003D8
-DllWazaOmoidashi 00000420
-DllWazaOmoidashi 000005B8
-DllWazaOmoidashi 000005D8
-DllWazaOmoidashi 00000620
-DllWazaOmoidashi 00000628
-DllWazaOmoidashi 00002EE8
-DllWazaOmoidashi 00003254
+DllWazaOmoidashi 000002D0  # scope g6t893 as:btail,prev or:btail,prev
+DllWazaOmoidashi 000003D8  # scope g6t893 as:btail,prev or:btail,prev
+DllWazaOmoidashi 00000420  # scope g6t893 as:btail,prev or:btail,prev
+DllWazaOmoidashi 000005B8  # scope g6t893 as:btail,prev or:btail,prev
+DllWazaOmoidashi 000005D8  # scope g6t893 as:btail,prev or:btail,prev
+DllWazaOmoidashi 00000620  # scope g6t893 as:btail,prev or:btail,prev
+DllWazaOmoidashi 00000628  # scope g6t893 as:btail,prev or:btail,prev
+DllWazaOmoidashi 00002EE8  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllWazaOmoidashi 00003254  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push

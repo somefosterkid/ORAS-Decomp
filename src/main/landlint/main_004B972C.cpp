@@ -11,7 +11,7 @@ extern "C" uint * sub_main_004B972C(u8 *param_1)
 {
   uint *puVar1;
   
-  puVar1 = (uint *)(**(code **)(**(int **)(param_1 + 600) + 0x14))(*(int **)(param_1 + 600));
+  puVar1 = (uint *)(**(code **)(*(u8 **)*(int **)(param_1 + 600) + 0x14))(*(int **)(param_1 + 600));
   if ((puVar1 != (uint *)0x0) && ((*puVar1 & 0x20000000) == 0)) {
     puVar1 = (uint *)0x0;
   }

@@ -20,7 +20,7 @@ extern "C" void sub_main_004216E8(Unk_sub_main_004216E8_Arg0 *param_1, Unk_163EB
     if (piVar1 != 0) {
                     /* WARNING: Could not recover jumptable at 0x004213c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      (**(code **)(*piVar1 + 8))(piVar1,1);
+      (**(code **)(*(u8 **)piVar1 + 8))(piVar1,1);
       return;
     }
   }

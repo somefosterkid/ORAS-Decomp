@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_main_004427F0_Arg0_20 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

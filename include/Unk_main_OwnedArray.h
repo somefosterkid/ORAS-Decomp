@@ -3,9 +3,7 @@
 
 // Two classes whose destructors delete an array of owned polymorphic objects.
 // Only the offsets are the game's; the names are guesses.
-struct Unk_main_Owned {
-    virtual ~Unk_main_Owned();
-};
+#include "Unk_main_Owned.h"
 
 struct Unk_main_OwnedArray {
     Unk_main_Owned** m_items;

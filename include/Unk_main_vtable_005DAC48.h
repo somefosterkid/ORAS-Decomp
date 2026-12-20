@@ -40,6 +40,8 @@ struct Unk_main_vtable_005DAC48_Poly {
     virtual void vf28();
 };
 
+class Unk_TaskSlot;
+
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005D52E4 at +0x0 (its constructor is called on this before the vptr store)
 // base object Unk_main_vtable_005D5F88 at +0x0 (its constructor is called on this before the vptr store)
@@ -99,8 +101,8 @@ public:
     void * m_48;  // +0x48, 3 fn
     Unk_main_vtable_005DAC48_Poly *m_4c;  // +0x4c, 35 fn, slots called 0x14
     void * m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 7 fn
+    void *m_54;  // +0x54, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    Unk_TaskSlot *m_58;  // +0x58, 7 fn  // fieldinfer: was u32, 7 fn (asm)
     void * m_5c;  // +0x5c, 3 fn
     u32 m_60;  // +0x60, 3 fn
     u32 m_64;  // +0x64, 1 fn
@@ -118,13 +120,13 @@ public:
     Unk_main_vtable_005DAC48_Poly *m_94;  // +0x94, 13 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_98;  // +0x98, 7 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_9c;  // +0x9c, 7 fn, slots called 0x4
-    u32 m_a0;  // +0xa0, 5 fn
+    void *m_a0;  // +0xa0, 5 fn  // fieldinfer: was u32, 3 fn (asm)
     Unk_main_vtable_005DAC48_Poly *m_a4;  // +0xa4, 2 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_a8;  // +0xa8, 4 fn, slots called 0x4
     u32 m_ac;  // +0xac, 2 fn
     void *m_b0;  // +0xb0, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_b4;  // +0xb4, 4 fn
-    u32 m_b8;  // +0xb8, 5 fn
+    f32 m_b8;  // +0xb8, 5 fn  // fieldinfer: was u32, 1 fn (asm)
     Unk_main_vtable_005DAC48_Poly *m_bc;  // +0xbc, 8 fn, slots called 0x4
     Unk_main_vtable_005DAC48_Poly *m_c0;  // +0xc0, 3 fn, slots called 0x4
     u8 m_c4;  // +0xc4, 2 fn
@@ -137,15 +139,22 @@ public:
     void * m_d8;  // +0xd8, 5 fn
     u8 unk_DC[0x4];
     u8 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
-    u8 unk_E1[0xf];
+    u8 unk_E1[0x3];
+    u32 m_e4;  // +0xe4, classgrow: game access sites
+    u8 unk_E8[0x1];
+    u8 m_e9;  // +0xe9, classgrow: game access sites
+    u8 unk_EA[0x2];
+    u32 m_ec;  // +0xec, classgrow: game access sites
     u8 m_f0;  // +0xf0, 1 fn
     u8 unk_F1[0x7];
     u32 m_f8;  // +0xf8, 2 fn
     u8 unk_FC[0x4];
     u32 m_100;  // fieldinfer: +0x100, 1 fn (asm)
     void * m_104;  // +0x104, 1 fn
-    u32 m_108;  // +0x108, 1 fn
-    u8 unk_10C[0xc];
+    f32 m_108;  // +0x108, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    u8 unk_10C[0x4];
+    f32 m_110;  // fieldinfer: +0x110, 1 fn (asm)
+    u8 unk_114[0x4];
     u32 m_118;  // +0x118, 1 fn
     u32 m_11c;  // +0x11c, 1 fn
     Unk_main_vtable_005DAC48_Poly *m_120;  // +0x120, 4 fn, slots called 0x28,0x2c
@@ -153,24 +162,53 @@ public:
     u32 m_128;  // +0x128, 1 fn
     u8 unk_12C[0x4];
     u8 m_130;  // fieldinfer: +0x130, 1 fn (asm)
-    u8 unk_131[0xf];
+    u8 unk_131[0x3];
+    u32 m_134;  // +0x134, classgrow: game access sites
+    u32 m_138;  // +0x138, classgrow: game access sites
+    u8 unk_13C[0x4];
     u32 m_140;  // +0x140, 3 fn
     u32 m_144;  // +0x144, 1 fn
-    u8 unk_148[0x4];
+    u32 m_148;  // +0x148, classgrow: game access sites
     u32 m_14c;  // +0x14c, 1 fn
-    u8 unk_150[0x8];
-    u32 m_158;  // +0x158, 1 fn
+    u8 unk_150[0x4];
+    u8 m_154;  // +0x154, classgrow: game access sites
+    u8 unk_155[0x3];
+    f32 m_158;  // +0x158, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_15c;  // +0x15c, 1 fn
     u32 m_160;  // +0x160, 2 fn
     u32 m_164;  // +0x164, 1 fn
     u32 m_168;  // +0x168, 1 fn
-    u8 unk_16C[0x24];
+    u32 m_16c;  // +0x16c, classgrow: game access sites
+    f32 m_170;  // fieldinfer: +0x170, 1 fn (asm)
+    f32 m_174;  // fieldinfer: +0x174, 1 fn (asm)
+    u8 unk_178[0x4];
+    f32 m_17c;  // fieldinfer: +0x17c, 2 fn (asm)
+    f32 m_180;  // fieldinfer: +0x180, 1 fn (asm)
+    u8 unk_184[0x4];
+    f32 m_188;  // +0x188, classgrow: game access sites
+    u16 m_18c;  // +0x18c, classgrow: game access sites
+    u8 m_18e;  // +0x18e, classgrow: game access sites
+    u8 unk_18F[0x1];
     Unk_main_vtable_005DAC48_Poly *m_190;  // +0x190, 4 fn, slots called 0xc
     u32 m_194;  // +0x194, 3 fn
     Unk_main_vtable_005DAC48_Poly *m_198;  // +0x198, 5 fn, slots called 0xc
     u32 m_19c;  // +0x19c, 1 fn
     void * m_1a0;  // +0x1a0, 1 fn
-    u8 unk_1A4[0x114];
+    u8 unk_1A4[0x1c];
+    u32 m_1c0;  // +0x1c0, classgrow: game access sites
+    u32 m_1c4;  // +0x1c4, classgrow: game access sites
+    u8 unk_1C8[0x10];
+    u32 m_1d8;  // +0x1d8, classgrow: game access sites
+    u32 m_1dc;  // +0x1dc, classgrow: game access sites
+    u8 unk_1E0[0x38];
+    u32 m_218;  // +0x218, classgrow: game access sites
+    u8 unk_21C[0x5c];
+    u32 m_278;  // +0x278, classgrow: game access sites
+    u32 m_27c;  // +0x27c, classgrow: game access sites
+    u8 m_280;  // +0x280, classgrow: game access sites
+    u8 unk_281[0x7];
+    u32 m_288;  // +0x288, classgrow: game access sites
+    u8 unk_28C[0x2c];
     Unk_main_vtable_005DAC48_Poly *m_2b8;  // +0x2b8, 1 fn, slots called 0x4
     u8 unk_2BC[0x38];
     f32 m_2f4;  // +0x2f4, 1 fn
@@ -178,7 +216,16 @@ public:
     u8 unk_2FC[0xc];
     u32 m_308;  // +0x308, 1 fn
     u32 m_30c;  // +0x30c, 1 fn
-    u8 unk_310[0x8cc];
+    u8 unk_310[0xd0];
+    void *m_3e0;  // +0x3e0, classgrow: game access sites
+    u32 m_3e4;  // +0x3e4, classgrow: game access sites
+    u32 m_3e8;  // +0x3e8, classgrow: game access sites
+    f32 m_3ec;  // +0x3ec, classgrow: game access sites
+    u8 unk_3F0[0x8];
+    u32 m_3f8;  // +0x3f8, classgrow: game access sites
+    u8 unk_3FC[0x390];
+    u32 m_78c;  // +0x78c, classgrow: game access sites
+    u8 unk_790[0x44c];
     u8 m_bdc;  // +0xbdc, 1 fn
     u8 unk_BDD[0x7];
     u32 m_be4;  // +0xbe4, 1 fn

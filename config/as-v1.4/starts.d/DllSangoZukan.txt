@@ -1,25 +1,25 @@
-DllSangoZukan 00001088
-DllSangoZukan 0000490C
+DllSangoZukan 00001088  # scope g6t893 as:prev,push or:prev,push
+DllSangoZukan 0000490C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllSangoZukan 00009D74
-DllSangoZukan 0000F654
+DllSangoZukan 0000F654  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllSangoZukan 00011C70
-DllSangoZukan 00012F28
-DllSangoZukan 0001EA20
-DllSangoZukan 0001EC20
-DllSangoZukan 0001F238
-DllSangoZukan 0001FAE8
-DllSangoZukan 00020288
-DllSangoZukan 00020B20
-DllSangoZukan 00020C80
-DllSangoZukan 00020E90
-DllSangoZukan 000214E4
-DllSangoZukan 00022004
-DllSangoZukan 00022308
-DllSangoZukan 00022418
+DllSangoZukan 00012F28  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllSangoZukan 0001EA20  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 0001EC20  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 0001F238  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 0001FAE8  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 00020288  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 00020B20  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 00020C80  # scope g6t893 as:prev,push or:prev,push
+DllSangoZukan 00020E90  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 000214E4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 00022004  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 00022308  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 00022418  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllSangoZukan 000247EC
 DllSangoZukan 00028C88
 DllSangoZukan 00028DC0
 DllSangoZukan 00028EEC
 DllSangoZukan 00029020
-DllSangoZukan 00029BC4
-DllSangoZukan 0002A27C
+DllSangoZukan 00029BC4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 0002A27C  # scope g6t893 as:prev,push or:prev,push

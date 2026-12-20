@@ -15,7 +15,7 @@ extern "C" undefined2 sub_main_0012FC3C(int *param_1)
   
   uVar1 = 0;
   if (*param_1 != 0) {
-    uVar1 = *(undefined2 *)(*param_1 + 2);
+    uVar1 = *(undefined2 *)(*(u8 **)param_1 + 2);
   }
   return uVar1;
 }

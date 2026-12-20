@@ -84,7 +84,7 @@ typedef s64 M2C_UNK64;
 
 
 #include "glob/Unk_data_0058201C.h"
-extern Unk_data_0058201C data_0058201C[];
+#include "gdata/main/glob_Unk_data_0058201C.h"
 
 extern "C" u16 sub_main_003CC5D4(u32 arg0) {
     if (arg0 >= 0x55U) {

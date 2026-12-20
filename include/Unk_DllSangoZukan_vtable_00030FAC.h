@@ -6,6 +6,8 @@
 
 class Unk_DllSangoZukan_flow_0000AC48_A0;
 
+class Unk_DllSangoZukan_vtable_00030AF4;
+
 // Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
 struct Unk_DllSangoZukan_vtable_00030FAC {
     virtual ~Unk_DllSangoZukan_vtable_00030FAC();
@@ -33,7 +35,40 @@ struct Unk_DllSangoZukan_vtable_00030FAC {
     f32 m_27c;  // fieldinfer: +0x27c, 2 fn (asm)
     f32 m_280;  // fieldinfer: +0x280, 3 fn (asm)
     Unk_ZukanLink* m_link284;  // +0x284
-    u8 unk_288[0x70];
+    u32 m_288;  // +0x288, classgrow: game access sites
+    u32 m_28c;  // +0x28c, classgrow: game access sites
+    u8 unk_290[0x8];
+    u8 m_298;  // +0x298, classgrow: game access sites
+    u8 unk_299[0x3];
+    void *m_29c;  // +0x29c, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
+    u32 m_2a0;  // +0x2a0, classgrow: game access sites
+    u32 m_2a4;  // +0x2a4, classgrow: game access sites
+    u32 m_2a8;  // fieldinfer: +0x2a8, 13 fn (asm)
+    u32 m_2ac;  // +0x2ac, classgrow: game access sites
+    void *m_2b0;  // fieldinfer: +0x2b0, 3 fn (asm)
+    void *m_2b4;  // fieldinfer: +0x2b4, 3 fn (asm)
+    void *m_2b8;  // fieldinfer: +0x2b8, 3 fn (asm)
+    s32 m_2bc;  // +0x2bc, classgrow: game access sites
+    u32 m_2c0;  // +0x2c0, classgrow: game access sites
+    void *m_2c4;  // fieldinfer: +0x2c4, 3 fn (asm)
+    void *m_2c8;  // fieldinfer: +0x2c8, 4 fn (asm)
+    Unk_DllSangoZukan_vtable_00030AF4 *m_2cc;  // fieldinfer: +0x2cc, 3 fn (asm)
+    u32 m_2d0;  // +0x2d0, classgrow: game access sites
+    u32 m_2d4;  // +0x2d4, classgrow: game access sites
+    u32 m_2d8;  // +0x2d8, classgrow: game access sites
+    u32 m_2dc;  // +0x2dc, classgrow: game access sites
+    u32 m_2e0;  // +0x2e0, classgrow: game access sites
+    void *m_2e4;  // fieldinfer: +0x2e4, 4 fn (asm)
+    void *m_2e8;  // fieldinfer: +0x2e8, 4 fn (asm)
+    s16 m_2ec;  // +0x2ec, classgrow: game access sites
+    s16 m_2ee;  // +0x2ee, classgrow: game access sites
+    s16 m_2f0;  // +0x2f0, classgrow: game access sites
+    u8 m_2f2;  // +0x2f2, classgrow: game access sites
+    s8 m_2f3;  // +0x2f3, classgrow: game access sites
+    u8 m_2f4;  // +0x2f4, classgrow: game access sites
+    u8 m_2f5;  // +0x2f5, classgrow: game access sites
+    u8 m_2f6;  // +0x2f6, classgrow: game access sites
+    u8 unk_2F7[0x1];
     u32 m_clear2F8;  // +0x2F8
     u8 m_2fc;  // fieldinfer: +0x2fc, 2 fn (asm)
     u8 unk_2FD[0x3];
@@ -43,7 +78,7 @@ struct Unk_DllSangoZukan_vtable_00030FAC {
     u32 m_30c;  // fieldinfer: +0x30c, 5 fn (asm)
     u32 m_310;  // fieldinfer: +0x310, 3 fn (asm)
     u32 m_314;  // fieldinfer: +0x314, 3 fn (asm)
-    u8 unk_318[0x4];
+    u32 m_318;  // +0x318, classgrow: game access sites
     u8 m_31c;  // fieldinfer: +0x31c, 1 fn (asm)
     u8 unk_31D[0x3];
     void *m_320;  // fieldinfer: +0x320, 4 fn (asm)

@@ -12,6 +12,7 @@
 #include "DllBattle/BtlLeafMisc.h"
 #include "DllField/Unk_Sub14E380.h"
 #include "proto/sub_0014E380.h"
+#include "gdata/DllField.h"
 
 FieldCmdsBSvc* sub_0012BCA4(u32 a);
 void sub_0039C45C(void* o, u32 a);
@@ -145,7 +146,6 @@ u32 f_DllField_000585A4(void* self, u32* args)
 
 void sub_0041F2B0(void* o, u32 a, u32 b, u32 c);
 void sub_0041F064(void* o, u32 a, u32 b, u32 c, u32 d);
-extern "C" u32 data_DllField_000FAB48[4];
 
 // not matched (scheduling of the prologue (mov ip,r2 first)): DllField:0x00069378 f_DllField_00069378
 u32 f_DllField_00069378(FieldCmdsBRec20* recs, u32 idx, u32 arg, u32 extra)
@@ -171,7 +171,6 @@ void f_DllField_0006A44C(FieldCmdsBLoop* self)
 }
 
 u32 sub_004D857C(void* o);
-extern "C" u16 data_DllField_000F8104[10];
 
 //! DllField:0x0005A520 f_DllField_0005A520
 u32 f_DllField_0005A520(void* self, u32* args)

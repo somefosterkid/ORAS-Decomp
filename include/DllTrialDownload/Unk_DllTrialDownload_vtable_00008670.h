@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLTRIALDOWNLOAD_VTABLE_00008670_H
 #define INCLUDE_UNK_DLLTRIALDOWNLOAD_VTABLE_00008670_H
 
@@ -24,7 +24,7 @@ class Unk_DllTrialDownload_vtable_00008670 : public Unk_main_vtable_005D4794, pu
 public:
     Unk_DllTrialDownload_vtable_00008670();  // ctor DllTrialDownload:00002E08
     virtual ~Unk_DllTrialDownload_vtable_00008670();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)

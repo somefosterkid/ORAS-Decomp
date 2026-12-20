@@ -21,8 +21,8 @@ extern "C" void sub_DllPokeList_0000627C(u8 *param_1,undefined4 param_2,undefine
   
   uVar1 = sub_DllPokeList_000001A4(param_1 + 0xc,0);
   uVar2 = sub_DllPokeList_000001C4(param_1 + 0xc);
-  uVar4 = *(undefined4 *)(*(int *)(param_1 + 8) + 4);
-  uVar3 = *(undefined4 *)(*(int *)(param_1 + 8) + 8);
+  uVar4 = *(undefined4 *)(*(u8 **)(param_1 + 8) + 4);
+  uVar3 = *(undefined4 *)(*(u8 **)(param_1 + 8) + 8);
   sub_DllPokeList_0000057C(uVar3,0,param_2);
   sub_DllPokeList_00000584(uVar2,uVar1,uVar4,uVar3,param_3,0xce);
   return;

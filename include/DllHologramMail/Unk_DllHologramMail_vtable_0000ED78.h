@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000ED78_H
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000ED78_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD490.h"
 #include "main/Unk_main_vtable_005D4794.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -27,18 +28,18 @@ class Unk_DllHologramMail_vtable_0000ED78 : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllHologramMail_vtable_0000ED78();  // ctor DllHologramMail:00001CFC
     virtual ~Unk_DllHologramMail_vtable_0000ED78();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_20;  // +0x20, 4 fn, slots called 0x18
     void * m_24;  // +0x24, 2 fn
-    u8 unk_28[0x2];
+    u8 m_28;  // fieldinfer: +0x28, 2 fn (asm)
+    u8 m_29;  // fieldinfer: +0x29, 1 fn (asm)
     u8 m_2a;  // +0x2a, 2 fn
-    u8 unk_2B[0x9];
-    u32 m_34;  // +0x34, 1 fn
-    u8 unk_38[0x10];
+    u8 unk_2B[0x5];
+    Unk_main_vtable_005DD490 m_30;  // +0x30, its destructor is called by ours (vtproc)
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_48;  // +0x48, 2 fn, slots called 0x24
     void * m_4c;  // +0x4c, 1 fn
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_50;  // +0x50, 1 fn, slots called 0x24

@@ -32,7 +32,17 @@ struct Unk_main_005E17F0_Handle;
 
 // 64-byte block copied as plain words
 struct Unk_main_005E17F0_Buffer {
-    u32 m_words[16];
+    union {
+        u32 m_words[16];
+        s16 m_halves[32];   // g6t912: s16 record indices read at +0x0A/+0x12/+0x14 (sub_00497610, sub_00493B74)
+    };
+};
+
+// g6t978: one 0x16C-byte record of the device; 0x00493F1C / 0x004979B8 read its id list
+struct Unk_main_005E1940_DeviceRecord {
+    u8 unk_0[0x80];
+    u32 m_ids80[8];
+    u8 unk_A0[0xCC];
 };
 
 // the device a screen object talks through (virtual calls only)
@@ -49,6 +59,7 @@ public:
     u8 unk_4[8];
     u32 m_valueC;
     u32 m_value10;
+    Unk_main_005E1940_DeviceRecord m_records14[1];  // g6t978: indexed by a record number (count unknown)
 };
 
 struct Unk_main_005E1940_Entry {
@@ -95,12 +106,14 @@ public:
     s32 sub_00495C58(s32 id, s32 nth);   // slot 33
     s32 sub_004964EC(s32 id, s32 nth);   // slot 35
     Unk_main_005E1940_Device* GetDevice();
+    void sub_00497610();
+    void sub_004979B8(s16 record, s16 slot, s32 value, s32 id);
 
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
-    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
-    virtual void vf16(); virtual void vf17(u32 a, u32 b); virtual void vf18();
+    virtual void vf12(u32 a1); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual void vf16(u32 a1); virtual void vf17(u32 a, u32 b); virtual void vf18();
     virtual void vf19_(u32 a1, u32 a2);  // slot 19 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf20_(u32 a1);  // slot 20 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf21_(u32 a1);  // slot 21 (typeinfer: vtable of 39 slots in the binary)
@@ -121,7 +134,9 @@ public:
     virtual void vf36(u32 a1);  // slot 36 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf37(u32 a1);  // slot 37 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf38();  // slot 38 (typeinfer: vtable of 39 slots in the binary)
-    u8 unk_4[4];
+    u8 m_4;  // fieldinfer: +0x4, 2 fn (asm)
+    u8 m_5;  // fieldinfer: +0x5, 1 fn (asm)
+    u8 unk_6[0x2];
     Unk_main_005E17F0_Info* m_info8;
     u8 unk_C[8];
     s32 m_value14;
@@ -134,16 +149,31 @@ public:
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E1940_Slot m_slots78[14];
-    u8 unk_9E0[8];
+    u16 m_9e0;  // fieldinfer: +0x9e0, 3 fn (asm)
+    u16 m_9e2;  // fieldinfer: +0x9e2, 3 fn (asm)
+    s16 m_9e4;  // fieldinfer: +0x9e4, 3 fn (asm)
+    s16 m_9e6;  // fieldinfer: +0x9e6, 3 fn (asm)
     Unk_main_005E17F0_Handle* m_handle9E8;
     s32 m_value9EC;
     Unk_main_005E17F0_Handle* m_handle9F0;
 };
 
 Unk_main_005E17F0_Buffer sub_0049EF14();
+// g6t912: the record queries of sub_00497610 (outputs through pointers; names are guesses)
+void sub_0049958C(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, u32 zero2);
+void sub_00499328(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** list, s32* a, s32* b);
 #include "proto/sub_0038B600.h"
 #include "proto/sub_0038B928.h"
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
+// g6t978: called per point by 0x00493F1C / 0x004979B8 with a slot's object, the point and its id
+void sub_0039924C(void* object, s32 x, s32 y, u32 id);
+// g6t978: point queries (8 points at most: count, then x/y pairs)
+void sub_004997D0(Unk_main_005E17F0_Info* info, s32 value, s32 id, s16* count,
+                  s16* x0, s16* y0, s16* x1, s16* y1, s16* x2, s16* y2, s16* x3, s16* y3,
+                  s16* x4, s16* y4, s16* x5, s16* y5, s16* x6, s16* y6, s16* x7, s16* y7);
+void sub_00498870(Unk_main_005E17F0_Info* info, s32 value, s32 id, s16* count,
+                  s16* x0, s16* y0, s16* x1, s16* y1, s16* x2, s16* y2, s16* x3, s16* y3,
+                  s16* x4, s16* y4, s16* x5, s16* y5, s16* x6, s16* y6, s16* x7, s16* y7);
 void sub_00300CDC(void* dst, const void* src, u32 n);   // memcpy
 extern "C" Unk_main_005E1940_Manager* data_0062F818;
 

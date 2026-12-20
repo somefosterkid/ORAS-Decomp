@@ -56,11 +56,31 @@ class Unk_main_vtable_005E0374 : public Unk_main_005E0374_P0,
                                  public Unk_main_005E0374_P3 {
 public:
     virtual ~Unk_main_vtable_005E0374();
-    u8 unk_10[4];
+    s8 m_10;  // +0x10, classgrow: game access sites
+    u8 unk_11[0x3];
     Unk_main_005E0374_Owner *m_owner;  // +0x14
-    u8 unk_18[8];
+    u32 m_18;  // +0x18, classgrow: game access sites
+    void *m_1c;  // +0x1c, classgrow: game access sites
     Unk_main_005E0374_Target *m_target;  // +0x20
-    u8 unk_24[0x81D4];
+    void *m_24;  // +0x24, classgrow: game access sites
+    void *m_28;  // fieldinfer: +0x28, 6 fn (asm)
+    u8 unk_2C[0x4];
+    u32 m_30;  // +0x30, classgrow: game access sites
+    void *m_34;  // +0x34, classgrow: game access sites
+    u32 m_38;  // +0x38, classgrow: game access sites
+    u32 m_3c;  // +0x3c, classgrow: game access sites
+    u32 m_40;  // +0x40, classgrow: game access sites
+    u32 m_44;  // +0x44, classgrow: game access sites
+    u32 m_48;  // +0x48, classgrow: game access sites
+    u32 m_4c;  // +0x4c, classgrow: game access sites
+    u32 m_50;  // +0x50, classgrow: game access sites
+    u8 unk_54[0x1];
+    u8 m_55;  // +0x55, classgrow: game access sites
+    s8 m_56;  // +0x56, classgrow: game access sites
+    u8 m_57;  // +0x57, classgrow: game access sites
+    u8 m_58;  // +0x58, classgrow: game access sites
+    u8 m_59;  // +0x59, classgrow: game access sites
+    u8 unk_5A[0x819e];
     u8 *m_buf;  // +0x81F8
 
     virtual int vf4();  // main:0043F5AC

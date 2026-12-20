@@ -15,12 +15,12 @@ extern "C" void sub_DllPssConfig_000007E0(u8 *param_1)
   uint uVar1;
   int iVar2;
   
-  iVar2 = **(int **)(*(int *)(*(int *)(param_1 + 0x70) + 0x14) + 0x1c) + 0x14f68;
+  iVar2 = **(int **)(*(u8 **)(*(u8 **)(param_1 + 0x70) + 0x14) + 0x1c) + 0x14f68;
   uVar1 = sub_DllPssConfig_00000278(iVar2);
   sub_DllPssConfig_00000280(iVar2,uVar1 ^ 1);
   *(undefined1 *)(param_1 + 0x29) = 1;
-  *(undefined1 *)(*(int *)(param_1 + 0x24) + 0xc) = 2;
-  *(undefined1 *)(*(int *)(param_1 + 0x24) + 0xd) = 1;
+  *(undefined1 *)(*(u8 **)(param_1 + 0x24) + 0xc) = 2;
+  *(undefined1 *)(*(u8 **)(param_1 + 0x24) + 0xd) = 1;
   return;
 }
 

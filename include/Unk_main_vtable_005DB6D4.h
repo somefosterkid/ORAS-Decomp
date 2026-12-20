@@ -10,7 +10,7 @@ public:
     virtual void vf2();  // slot 2 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
-    u32 m_4;
+    void *m_4;  // fieldinfer: was u32, 2 fn (asm)
     void* m_8;
     void* m_c;
     void* m_10;

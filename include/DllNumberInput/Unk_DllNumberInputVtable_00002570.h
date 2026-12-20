@@ -2,9 +2,10 @@
 #define DLLNUMBERINPUT_UNK_DLLNUMBERINPUTVTABLE_00002570_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 #include "Unk_main_vtable_005DD490.h"
+#include "HeapNew.h"
 #include "main/Unk_main_vtable_005DCC80.h"
-#include "DllNumberInput/Unk_DllNumberInputVtable_0000259C.h"
 
 void sub_003AA244(void* p);   // code.bin:003AA244
 void sub_003630E8(Unk_main_vtable_005DCC80_Target* target, u32 param, u32 flags);
@@ -22,14 +23,21 @@ struct Unk_DllNumberInput_Holder {
 
 // The object at +0x24 (deleted with the input).
 struct Unk_DllNumberInput_Window {
-    u8 unk_0[0x5C];
+    // g6t964: built inline by the Proc ctor (DllNumberInput:0000192C) on the Proc's heap
+    Unk_DllNumberInput_Window(void *param) : m_holder5C(0) { /*P*/ m_0 = param; m_c = 0; /*E*/ }
+    void* m_0;  // the Proc's param
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u8 unk_10[0x4C];
     Unk_DllNumberInput_Holder* m_holder5C;
     Unk_main_vtable_005DD490 m_heap60;
 };
 
-struct Unk_DllNumberInputVtable_00002570 : Unk_DllNumberInputVtable_0000259C {
+struct Unk_DllNumberInputVtable_00002570 : public Unk_main_vtable_005D4794 {
+    Unk_DllNumberInputVtable_00002570(void *param);  // DllNumberInput:0000192C
     virtual ~Unk_DllNumberInputVtable_00002570();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

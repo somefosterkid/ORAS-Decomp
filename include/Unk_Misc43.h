@@ -85,7 +85,7 @@ public:
     u32 m_1c;
 };
 
-class Unk_Registry {
+class Unk_Registry_Misc43 {
 public:
     u8 unk_0[0x60];
     Unk_Registry60* m_60;

@@ -2,6 +2,7 @@
 #include "DllField/Unk_DllField_Zone7.h"
 #include "proto/sub_001760D4.h"
 #include "proto/sub_00361A10.h"
+#include "gdata/DllField.h"
 
 
 // not matched (35w: game keeps list base in r5 and recomputes head, we hoist head; arg regs swapped; permute 36w): DllField:0x0000E0D4 Unk_DllField_Fld7::f_DllField_0000E0D4
@@ -34,7 +35,6 @@ bool Unk_DllField_Fld7::f_DllField_0000E0D4(const void* key, u8* out)
     return false;
 }
 
-extern "C" u32 data_DllField_000FD738[3];
 extern "C" Unk_DllField_Tail7 data_DllField_0014244C;
 
 static void G6H_D704_346(Unk_DllField_Slot7* s);

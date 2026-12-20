@@ -15,9 +15,13 @@ public:
     f32 m_1C;  // 1 fn
     u8 unk_20[0x2a];
     u16 m_4A;  // 2 fn
-    u8 unk_4C[0xdc];
+    u8 unk_4C[0xd8];
+    f32 m_124;  // fieldinfer: +0x124, 2 fn (asm)
     f32 m_128;  // 1 fn
-    u8 unk_12C[0x1c];
+    u8 unk_12C[0x14];
+    u32 m_140;  // fieldinfer: +0x140, 1 fn (asm)
+    u16 m_144;  // fieldinfer: +0x144, 1 fn (asm)
+    u8 unk_146[0x2];
     u8 m_148;  // 1 fn
     u8 unk_149[0x7];
     u32 m_150;  // 3 fn
@@ -46,7 +50,8 @@ public:
     s8 m_1D8;  // 8 fn
     u8 m_1D9;  // 2 fn
     u8 m_1DA;  // 1 fn
-    u8 unk_1DB[0x5];
+    u8 unk_1DB[0x1];
+    f32 m_1dc;  // fieldinfer: +0x1dc, 2 fn (asm)
     u8 m_1E0;  // 2 fn
     u8 unk_1E1[0x3];
     u32 m_1E4;  // 2 fn
@@ -87,26 +92,26 @@ public:
     u8 m_27C;  // 1 fn
     u8 m_27D;  // 1 fn
     u8 unk_27E[0x2];
-    u32 m_280;  // 1 fn
+    f32 m_280;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_284;  // 1 fn
-    u32 m_288;  // 1 fn
-    u32 m_28C;  // 1 fn
+    f32 m_288;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_28C;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_290;  // 1 fn
-    u32 m_294;  // 1 fn
+    f32 m_294;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_298;  // 1 fn
     u8 m_29C;  // 3 fn
     u8 m_29D;  // 2 fn
     u8 m_29E;  // 1 fn
     u8 unk_29F[0x1];
-    u32 m_2A0;  // 2 fn
-    u32 m_2A4;  // 2 fn
+    f32 m_2A0;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_2A4;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2A8;  // 2 fn
-    u32 m_2AC;  // 2 fn
-    u32 m_2B0;  // 2 fn
+    f32 m_2AC;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_2B0;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2B4;  // 2 fn
-    u32 m_2B8;  // 1 fn
-    u32 m_2BC;  // 1 fn
-    u32 m_2C0;  // 1 fn
+    f32 m_2B8;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_2BC;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_2C0;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_2C4;  // 2 fn
     u8 unk_2C5[0x3];
     f32 m_2C8;  // 2 fn

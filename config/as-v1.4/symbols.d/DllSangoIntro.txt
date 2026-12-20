@@ -1,0 +1,2 @@
+# DllSangoIntro: names for match.py (tools/g6/symbols.py add)
+_ZN18Unk_DemoSceneLayerC1Ev = DllSangoIntro:0x00006B90

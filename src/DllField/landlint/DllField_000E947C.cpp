@@ -14,11 +14,11 @@ extern "C" undefined4 sub_DllField_000E947C(u8 *param_1,int param_2)
   piVar1 = *(int **)(param_1 + 0x10);
   if (piVar1 != (int *)0x0) {
     if (param_2 == 0x1c) {
-      (**(code **)*piVar1)(piVar1);
+      (***(code ***)piVar1)(piVar1);
       return 0;
     }
     if (param_2 == 0x22 || param_2 == 0x3c) {
-      (**(code **)(*piVar1 + 4))(piVar1);
+      (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
       return 0;
     }
   }

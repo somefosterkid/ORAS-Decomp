@@ -4,13 +4,12 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005DDC08;
 
 // module code.bin; vtable of 2 slots
 // RTTI: app::tool::LytTexData
 class Unk_main_vtable_005DD044 {
 public:
-    Unk_main_vtable_005DD044(Unk_main_vtable_005DDC08 *a1, u32 a2);  // ctor code.bin:00354D94
+    Unk_main_vtable_005DD044(u32 a1, u32 a2);  // ctor code.bin:00354D94
     virtual ~Unk_main_vtable_005DD044();  // slots 0,1
     u32 m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 1 fn

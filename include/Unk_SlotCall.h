@@ -275,5 +275,5 @@ struct Unk_SlotCall3 {
     virtual void slot3F(int a, int b, int c);
 };
 // An object holding the interface pointer at byte OFF (the fields before it unknown).
-template <int OFF, class T> struct Unk_SlotHolder { u32 m_00[OFF / 4]; T *m_target; };
-template <class T> struct Unk_SlotHolder<0, T> { T *m_target; };
+template <int OFF, class T> struct Unk_SlotHolder_SlotCall { u32 m_00[OFF / 4]; T *m_target; };
+template <class T> struct Unk_SlotHolder_SlotCall<0, T> { T *m_target; };

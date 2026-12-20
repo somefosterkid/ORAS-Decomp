@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllPhotoViewer:0x00001300 sub_DllPhotoViewer_00001300
 #include "types.h"
+#include "gdata/DllPhotoViewer.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -93,7 +94,6 @@ extern "C" s32 sub_DllPhotoViewer_00000368(...);
 
 
 
-extern s32 data_DllPhotoViewer_00002354;
 
 //! DllPhotoViewer:0x00001300 sub_DllPhotoViewer_00001300
 extern "C" void sub_DllPhotoViewer_00001300(u8 *arg0) {

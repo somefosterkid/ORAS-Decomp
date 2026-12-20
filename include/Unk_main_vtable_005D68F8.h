@@ -25,10 +25,10 @@ public:
     u8 unk_4[0x4];
     f32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 2 fn
-    u32 m_14;  // +0x14, 2 fn
-    u32 m_18;  // +0x18, 2 fn
-    u32 m_1c;  // +0x1c, 1 fn
+    void *m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 4 fn (asm)
+    void *m_14;  // +0x14, 2 fn  // fieldinfer: was u32, 3 fn (asm)
+    void *m_18;  // +0x18, 2 fn  // fieldinfer: was u32, 3 fn (asm)
+    void *m_1c;  // +0x1c, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_20;  // +0x20, 5 fn
     u8 m_24;  // +0x24, 2 fn
     u8 m_25;  // +0x25, 1 fn

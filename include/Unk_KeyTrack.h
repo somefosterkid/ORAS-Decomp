@@ -17,7 +17,7 @@ struct Unk_KeyTrack {
     f32 m_scale;
     f32 m_offset;
     f32 m_frameScale;
-    u32 m_unk1c;
+    u32 m_1c;
     Unk_Key6* m_keys;
 };
 

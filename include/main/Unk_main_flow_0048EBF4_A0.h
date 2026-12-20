@@ -1,20 +1,21 @@
 #ifndef G6_UNK_MAIN_FLOW_0048EBF4_A0_H
 #define G6_UNK_MAIN_FLOW_0048EBF4_A0_H
+#include "Vec3.h"
 
 #include "types.h"
+
+class Unk_main_vtable_005DF63C;
 
 // g6t272 typeclus.py: the argument class of 6 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 48F1EC/0 4900A8/0 4900C0/0 48EBF4/0 490C1C/0 4918DC/0
 struct Unk_main_flow_0048EBF4_A0 {
-    s32 m_0;
+    void *m_0;  // fieldinfer: was s32, 4 fn (asm)
     u8 m_pad0[0xC];
-    f32 m_10;
-    f32 m_14;
-    f32 m_18;
+    Vec3 m_10;  // fieldinfer: +0x10, 1 fn (asm, moved as one)
     u8 m_pad1[0xC];
     u32 m_28;
     u8 m_pad2[0x38];
-    s32 m_64;
+    Unk_main_vtable_005DF63C *m_64;  // fieldinfer: was s32, 3 fn (asm)
     s32 m_68;
     u8 m_pad3[0x1C];
     s32 m_88;
@@ -26,7 +27,7 @@ struct Unk_main_flow_0048EBF4_A0 {
     u8 m_e4;
     u8 m_pad6[0x3];
     f32 m_e8;
-    u32 m_ec;
+    f32 m_ec;  // fieldinfer: was u32, 1 fn (asm)
     f32 m_f0;
     f32 m_f4;
     u8 m_f8;

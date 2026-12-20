@@ -11,9 +11,10 @@
 //   base ...::SecretBaseGoodsModel at +0x0 (Unk_DllUSSecretBase_vtable_00012344)
 class Unk_DllUSSecretBase_vtable_00012874 : public Unk_DllUSSecretBase_vtable_00012344 {
 public:
+    Unk_DllUSSecretBase_vtable_00012874() : Unk_DllUSSecretBase_vtable_00012344() {}  // vtctor g6t1008: inline ctor of the game's new sites
     virtual ~Unk_DllUSSecretBase_vtable_00012874();  // slots 0,1
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
-    virtual void vf20();  // slot 20
+    virtual void vf20(u32 a1);  // slot 20
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent

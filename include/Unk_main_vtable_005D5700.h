@@ -12,7 +12,7 @@ class Unk_main_vtable_005D5700 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
-    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
+    virtual void vf2();  // slot 2 (parameters: lower bound from code)
     u8 unk_4[0x19];
     u8 m_1d;  // +0x1d, 1 fn
     u8 unk_1E[0x6];

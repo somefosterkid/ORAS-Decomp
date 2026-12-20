@@ -12,7 +12,7 @@ struct PostEffectConfig {
     u8 m_08;
     u8 m_pad9[3];
     u32 m_0c;
-    u32 m_10;
+    void* m_10;     // g6t934: the effect's parameter block (e.g. Unk_PostEffectBlurDesc for kind 2)
 
     void Reset();
 };

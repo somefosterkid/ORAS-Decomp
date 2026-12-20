@@ -21,7 +21,9 @@ public:
     u8 unk_19[0xb];
     u32 m_24;  // +0x24, 4 fn
     u32 m_28;  // +0x28, 2 fn
-    u8 unk_2C[0x324];  // typeinfer: object size from the allocation sites
+    u8 unk_2C[0x1c];
+    u8 m_48;  // +0x48, landlint_m2c owner fold
+    u8 unk_49[0x307];
 };
 
 // 32-bit build: the object is at least 0x2c bytes (highest member seen).

@@ -28,9 +28,51 @@ struct Unk_DllBattle_FxTarget {
     u8 m_201;
 };
 
+struct Unk_DllBattle_FxObj;
+struct Unk_DllBattle_Gfx;
+
+// one 0x14-byte part of an FxLink (built by the array constructor sub_DllBattle_00002168, g6t999)
+struct Unk_DllBattle_FxLinkPart {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+};
+
+// the 0xb0-byte link object FxObj::m_418[] points to (built in 0x000817CC; released with sub_DllBattle_000648E8)
 struct Unk_DllBattle_FxLink {
-    u8 m_pad0[8];
+    Unk_DllBattle_FxObj* m_0;
+    u32 m_4;
     void* m_8;
+    void* m_c;
+    void* m_10;
+    u32 m_14;
+    u32 m_18;
+    u32 m_1c;
+    u32 m_20;
+    u32 m_24;
+    u32 m_28;
+    Unk_DllBattle_FxLinkPart m_2c[6];
+    float m_a4;
+    float m_a8;
+    s32 m_ac;
+};
+
+// the task queue FxObj::m_194 points to (same class as 0x0005AD04's arg0): a node pool at +4, a count at +0x3c
+struct Unk_sub_DllBattle_0005AD04_Arg0;
+
+// the payload of a link task (0x000817CC): queue id, queue, span, the FxObj slot to fill
+struct Unk_DllBattle_LinkTask {
+    s32 m_0;
+    Unk_sub_DllBattle_0005AD04_Arg0* m_4;
+    s32 m_8;
+    Unk_DllBattle_FxLink** m_c;
+};
+
+struct Unk_DllBattle_LinkTaskNode {
+    u8 m_pad0[0x10];
+    Unk_DllBattle_LinkTask* m_10;
 };
 
 // A slot object filled by a script command (slot 6 takes the float vector read from the stream).
@@ -55,15 +97,25 @@ struct Unk_DllBattle_FxFlags {
 };
 
 struct Unk_DllBattle_FxObj {
-    u8 m_pad0[0xc8];
+    u8 m_pad0[0x1c];
+    Unk_DllBattle_Gfx* m_1c;
+    u8 m_pad20[0x6c - 0x20];
+    void* m_6c;
+    u8 m_pad70[0x80 - 0x70];
+    u32 m_80;
+    u8 m_pad84[0xc8 - 0x84];
     void* m_c8;
-    u8 m_padcc[0xed - 0xcc];
+    u8 m_padcc[0xdc - 0xcc];
+    u32 m_dc;
+    u8 m_pade0[0xed - 0xe0];
     u8 m_ed;
     u8 m_padee[0xf8 - 0xee];
     float m_f8;
     u8 m_padfc[0x194 - 0xfc];
-    void* m_194;
-    u8 m_pad198[0x1ec - 0x198];
+    Unk_sub_DllBattle_0005AD04_Arg0* m_194;
+    u8 m_pad198[0x1a0 - 0x198];
+    u32 m_1a0;
+    u8 m_pad1a4[0x1ec - 0x1a4];
     void* m_1ec;
     u8 m_pad1f0[0x200 - 0x1f0];
     Unk_DllBattle_FxFlags m_200;

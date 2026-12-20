@@ -10,6 +10,7 @@ _Z14Btl_Call139A34Pvjj = code.bin:0x00139A34
 _Z16Zukan_BufferBindjjPv = code.bin:0x00139A34
 _Z14Btl_Call13D2D8PvS_j = code.bin:0x0013D2D8
 _ZN9Unk_Mtx34aSERKS_ = code.bin:0x001452B4
+__aeabi_memcpy4 = code.bin:0x00145334
 sub_00145334 = code.bin:0x00145334
 _ZN23Unk_main_005DBDFC_Sub3012sub_00149EFCEjP24Unk_main_005DBDFC_Handle = code.bin:0x00149EFC
 _Z12sub_0014E380v = code.bin:0x0014E380

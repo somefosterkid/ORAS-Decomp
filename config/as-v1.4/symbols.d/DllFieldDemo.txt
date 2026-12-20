@@ -1,0 +1,2 @@
+# DllFieldDemo: names for match.py (tools/g6/symbols.py add)
+_ZN18Unk_DemoSceneLayerC1Ev = DllFieldDemo:0x000020CC

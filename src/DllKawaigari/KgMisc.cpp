@@ -1,9 +1,7 @@
 #include "DllKawaigari/KgInfo.h"
 #include "DllKawaigari/KgState.h"
+#include "gdata/DllKawaigari.h"
 
-extern "C" u32 data_DllKawaigari_000A5D84;
-extern "C" u8 data_DllKawaigari_000A5D90[];
-extern "C" u8 data_DllKawaigari_000A5EA0[];
 
 
 //! DllKawaigari:0x0000C5A4 f_DllKawaigari_0000C5A4

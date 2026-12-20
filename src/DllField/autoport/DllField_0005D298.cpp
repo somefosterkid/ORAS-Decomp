@@ -21,7 +21,7 @@ extern "C" undefined4 sub_DllField_0005D340(undefined4 param_1, Unk_sub_DllField
   uVar3 = param_2->m_4 & 0xffff;
   uVar2 = param_2->m_8 & 0xffff;
   iVar1 = sub_DllField_00001048();
-  iVar1 = **(int **)(*(int *)(iVar1 + 0xc) + 0x1c) + 0x1beb4;
+  iVar1 = **(int **)(*(u8 **)(iVar1 + 0xc) + 0x1c) + 0x1beb4;
   sub_DllField_00003138(iVar1,uVar2,uVar3);
   sub_DllField_00003140(iVar1,uVar2,uVar3);
   return 0;

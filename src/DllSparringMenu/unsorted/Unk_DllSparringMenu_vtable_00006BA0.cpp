@@ -1,8 +1,8 @@
 #include "DllSparringMenu/Unk_DllSparringMenu_vtable_00006AF0.h"
 
 // The base destructor (header, inline) is emitted here because the derived one uses it.
-//! DllSparringMenu:0x00005AE0 Unk_DllSparringMenu_vtable_00006BA0D0Ev
-//! DllSparringMenu:0x00005B18 Unk_DllSparringMenu_vtable_00006BA0D2Ev
+//! DllSparringMenu:0x00005AE0 _ZN24Unk_main_vtable_005DE6F4D0Ev
+//! DllSparringMenu:0x00005B18 _ZN24Unk_main_vtable_005DE6F4D2Ev
 //! DllSparringMenu:0x00005984 Unk_DllSparringMenu_vtable_00006AF0D1Ev
 //! DllSparringMenu:0x0000591C Unk_DllSparringMenu_vtable_00006AF0D0Ev
 Unk_DllSparringMenu_vtable_00006AF0::~Unk_DllSparringMenu_vtable_00006AF0() {

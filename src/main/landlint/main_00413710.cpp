@@ -86,11 +86,9 @@ extern "C" s32 sub_001003E8(...);
 
 
 
-extern s32 data_005B0870;
-extern s32 data_0062AC60;
 #include "glob/Unk_data_0062AC90.h"
-extern Unk_data_0062AC90 data_0062AC90;
-extern s32 data_0068DE20;
+#include "gdata/main.h"
+#include "gdata/main/glob_Unk_data_0062AC90.h"
 
 extern "C" s32 sub_main_00413710(void) {
     if (data_0062AC90.m_5 == 0) {

@@ -18,18 +18,18 @@ extern "C" undefined4 sub_main_003FF7B4(u8 *param_1)
   int iVar2;
   undefined4 uVar3;
   
-  if ((*(uint *)(*(int *)(param_1 + 0x1c) + 0x18) & 1) != 0) {
-    uVar3 = *(undefined4 *)(*(int *)(param_1 + 0x1c) + 0xc);
+  if ((*(uint *)(*(u8 **)(param_1 + 0x1c) + 0x18) & 1) != 0) {
+    uVar3 = *(undefined4 *)(*(u8 **)(param_1 + 0x1c) + 0xc);
     uVar1 = sub_main_0010E060(*(undefined4 *)(param_1 + 0xc));
     iVar2 = sub_main_0010E0A0(uVar1,uVar3);
     if (iVar2 == 0) {
       return 0;
     }
-    if ((*(uint *)(*(int *)(param_1 + 0x1c) + 0x18) & 2) != 0) {
+    if ((*(uint *)(*(u8 **)(param_1 + 0x1c) + 0x18) & 2) != 0) {
       uVar3 = sub_main_0041951C(8);
       sub_main_0010A350(uVar1,uVar3);
-      *(uint *)(*(int *)(param_1 + 0x1c) + 0x18) =
-           *(uint *)(*(int *)(param_1 + 0x1c) + 0x18) & 0xfffffffd;
+      *(uint *)(*(u8 **)(param_1 + 0x1c) + 0x18) =
+           *(uint *)(*(u8 **)(param_1 + 0x1c) + 0x18) & 0xfffffffd;
     }
   }
   return 1;

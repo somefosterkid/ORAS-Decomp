@@ -16,7 +16,7 @@ extern "C" undefined4 sub_DllField_00051C88(void)
   int *piVar2;
   
   iVar1 = sub_DllField_00001048();
-  piVar2 = (int *)(*(int *)(iVar1 + 0x1c) + 0x88);
+  piVar2 = (int *)(*(u8 **)(iVar1 + 0x1c) + 0x88);
   if (*piVar2 == 0) {
     sub_DllField_00000330(0, 0, 0);
   }

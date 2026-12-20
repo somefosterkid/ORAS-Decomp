@@ -1,6 +1,6 @@
 //! DllSecretBaseQR:0x00003060 sub_DllSecretBaseQR_00003060
 #include "types.h"
-#include "DllSecretBaseQR/Unk_sub_DllSecretBaseQR_00003060_Arg0.h"
+#include "DllSecretBaseQR/Unk_DllSecretBaseQR_vtable_000054D8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -10,7 +10,7 @@ extern "C" s32 sub_DllSecretBaseQR_000002D8(...);
 extern "C" s32 sub_DllSecretBaseQR_00000520(...);
 
 
-extern "C" void sub_DllSecretBaseQR_00003060(Unk_sub_DllSecretBaseQR_00003060_Arg0 *arg0, s32 arg1) {
+extern "C" void sub_DllSecretBaseQR_00003060(Unk_DllSecretBaseQR_vtable_000054D8 *arg0, s32 arg1) {
     s32 var_r0;
     u32 temp_r0;
 

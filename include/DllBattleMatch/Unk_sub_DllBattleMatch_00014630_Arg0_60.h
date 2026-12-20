@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllBattleMatch_00014630_Arg0_60 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

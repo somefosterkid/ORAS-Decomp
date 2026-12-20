@@ -17,7 +17,7 @@ extern "C" undefined4 sub_main_004AD130(u8 *param_1)
     uVar1 = 0;
   }
   else {
-    uVar1 = *(undefined4 *)(*(int *)(*(int *)(param_1 + 0x2c) + 4) + 8);
+    uVar1 = *(undefined4 *)(*(u8 **)(*(u8 **)(param_1 + 0x2c) + 4) + 8);
   }
   return uVar1;
 }

@@ -75,7 +75,7 @@ extern "C" u8 data_005F63F4[];
 extern "C" u8 data_00631208[];
 u32 sub_00160294(u8 *);
 u32 sub_0016035C(u8 *);
-extern "C" u8 data_0061E0BC[];
+#include "main/gfx_CommandCursor.h"
 u8 *sub_00124330(u8 *);
 u32 sub_00146078();
 u32 sub_001CF3AC(u32, u32, u32);
@@ -172,7 +172,7 @@ u32 sub_004C5278(Unk_sub_004C5278_Arg0 *a0)
 //! 0x004C6704 sub_004C6704
 u32 sub_004C6704(u8 *a0, u32 a1)
 {
-    return *(u32 *)((u8 *)(*(u32 *)(a0 + 28) + (a1 << 3)));
+    return *(u32 *)((u8 *)(*(u8 **)(a0 + 28) + (a1 << 3)));
 }
 
 //! 0x004C810C sub_004C810C
@@ -190,10 +190,10 @@ s8 sub_004C8B14(Unk_sub_004C8B14_Arg0 *a0)
 //! 0x004C8FC4 sub_004C8FC4
 u32 sub_004C8FC4(u8 *a0, u32 a1)
 {
-    if (*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 172) <= a1) {
+    if (*(u32 *)(*(u8 **)(a0 + 4) + 172) <= a1) {
         return 0;
     }
-    return *(s8 *)((u8 *)(*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 168) + (((a1 + (a1 << 1)) + (a1 << 3)) << 2)));
+    return *(s8 *)((u8 *)(*(u8 **)(*(u8 **)(a0 + 4) + 168) + (((a1 + (a1 << 1)) + (a1 << 3)) << 2)));
 }
 
 //! 0x004C9138 sub_004C9138
@@ -205,19 +205,19 @@ void sub_004C9138(Unk_sub_004C9138_Arg0 *a0)
 //! 0x004F2B70 sub_004F2B70
 u8 *sub_004F2B70(u8 *a0)
 {
-    return (a0 + *(u32 *)((u8 *)*(u32 *)a0 - 12));
+    return (a0 + *(u32 *)(*(u8 **)a0 - 12));
 }
 
 //! 0x004F2B80 sub_004F2B80
 void sub_004F2B80(u8 *a0)
 {
-    sub_002FFAAC(((u32)a0 + *(u32 *)((u8 *)*(u32 *)a0 - 12)), *(u32 *)((u8 *)*(u32 *)a0 - 12));
+    sub_002FFAAC(((u32)a0 + *(u32 *)(*(u8 **)a0 - 12)), *(u32 *)(*(u8 **)a0 - 12));
 }
 
 //! 0x004F2B90 sub_004F2B90
 u8 *sub_004F2B90(u8 *a0)
 {
-    return (a0 + *(u32 *)((u8 *)*(u32 *)a0 - 12));
+    return (a0 + *(u32 *)(*(u8 **)a0 - 12));
 }
 
 //! 0x004F2D90 sub_004F2D90
@@ -240,7 +240,7 @@ void sub_004F2DDC()
 //! 0x004F2FD0 sub_004F2FD0
 u32 sub_004F2FD0()
 {
-    return *(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)data_00616D80 + 8) + 12);
+    return *(u32 *)(*(u8 **)(*(u8 **)data_00616D80 + 8) + 12);
 }
 
 //! 0x004FC118 sub_004FC118
@@ -415,7 +415,8 @@ void sub_0050CAC8()
 //! 0x0050D754 sub_0050D754
 void sub_0050D754(u32 a0)
 {
-    *(u32 *)data_0061E0BC = (a0 + *(u32 *)data_0061E0BC);
+    // advance the cursor by a0 bytes
+    data_0061E0BC = reinterpret_cast<u32 *>(reinterpret_cast<u8 *>(data_0061E0BC) + a0);
 }
 
 //! 0x0050DE40 sub_0050DE40

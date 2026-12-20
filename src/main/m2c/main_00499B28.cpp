@@ -1,5 +1,6 @@
 //! 0x00499B28 sub_main_00499B28
 #include "types.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,8 +85,6 @@ extern "C" s32 sub_main_0012EDC8(...);
 extern "C" s32 sub_main_00300CDC(...);
 
 
-extern s32 data_005F4578;
-extern s32 data_005F4598;
 
 extern "C" void sub_main_00499B28(s32 arg0, s32 arg1) {
     s32 sp0[16];

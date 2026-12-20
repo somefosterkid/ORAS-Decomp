@@ -10,13 +10,13 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void sub_main_004762C0(Unk_main_vtable_005E0EF0 *param_1,int param_2,int param_3)
 {
-  if (*(int *)(param_1->unk_4 + 0x1c) == 0) {
+  if (param_1->m_20 == 0) {
     return;
   }
-  sub_main_00472A18(param_1,param_2,*(int *)(*(int *)(param_1->unk_4 + 0x24) + param_2 * 4),
-                    *(int *)(*(int *)(param_1->unk_4 + 0x2c) + param_2 * 4),
-                    *(int *)(*(int *)(param_1->unk_4 + 0x34) + param_2 * 4),
-                    *(int *)(*(int *)(param_1->unk_3E0 + 0x44) + param_2 * 4),param_3);
+  sub_main_00472A18(param_1,param_2,*(int *)(param_1->m_28 + param_2 * 4),
+                    *(int *)(param_1->m_30 + param_2 * 4),
+                    *(int *)(param_1->m_38 + param_2 * 4),
+                    *(int *)(param_1->m_424 + param_2 * 4),param_3);
   return;
 }
 

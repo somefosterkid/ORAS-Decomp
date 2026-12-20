@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_0010AF24_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010AF24_H
 
@@ -41,7 +41,11 @@ public:
     u8 m_58;  // +0x58, 1 fn
     u8 unk_59[0x7];
     u8 m_60;  // +0x60, 1 fn
-    u8 unk_61[0x7];
+    u8 m_61;  // +0x61, classgrow: game access sites
+    s8 m_62;  // +0x62, classgrow: game access sites
+    u8 unk_63[0x1];
+    u16 m_64;  // +0x64, classgrow: game access sites
+    u8 unk_66[0x2];
     void * m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
@@ -49,13 +53,17 @@ public:
     u32 m_c8;  // +0xc8, 1 fn
     Unk_DllField_vtable_0010AF24_Poly *m_cc;  // +0xcc, 2 fn, slots called 0x4
     u32 m_d0;  // +0xd0, 1 fn
-    u8 unk_D4[0x4];
+    f32 m_d4;  // +0xd4, classgrow: game access sites
     Unk_DllField_vtable_0010AF24_Poly *m_d8;  // +0xd8, 3 fn, slots called 0x4,0xc,0x14
-    u8 unk_DC[0x42];
+    u8 unk_DC[0x3c];
+    u32 m_118;  // +0x118, classgrow: game access sites
+    u8 m_11c;  // +0x11c, classgrow: game access sites
+    u8 m_11d;  // +0x11d, classgrow: game access sites
     u8 m_11e;  // +0x11e, 1 fn
     u8 m_11f;  // +0x11f, 2 fn
     u8 m_120;  // +0x120, 2 fn
-    u8 unk_121[0x2];
+    u8 m_121;  // +0x121, classgrow: game access sites
+    u8 m_122;  // +0x122, classgrow: game access sites
     u8 m_123;  // +0x123, 1 fn
 };
 

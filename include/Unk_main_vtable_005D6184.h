@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D6184_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D6184_H
 
@@ -43,10 +43,12 @@ public:
     void * m_50;  // +0x50, 4 fn
     Unk_main_vtable_005D6184_Poly *m_54;  // +0x54, 4 fn, slots called 0x4
     u32 m_58;  // +0x58, 1 fn
-    u8 unk_5C[0x8];
+    u32 m_5c;  // +0x5c, classgrow: game access sites
+    u8 unk_60[0x4];
     void * m_64;  // +0x64, 4 fn
     u32 m_68;  // +0x68, 1 fn
-    u8 unk_6C[0xc];
+    u8 unk_6C[0x8];
+    u32 m_74;  // +0x74, classgrow: game access sites
     Unk_main_vtable_005D6184_Poly *m_78;  // +0x78, 1 fn, slots called 0x4
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
@@ -62,25 +64,51 @@ public:
     u32 m_e4;  // +0xe4, 2 fn
     u32 m_e8;  // +0xe8, 3 fn
     u32 m_ec;  // +0xec, 1 fn
-    u8 unk_F0[0x8];
+    u8 m_f0;  // +0xf0, classgrow: game access sites
+    u8 unk_F1[0x3];
+    u32 m_f4;  // +0xf4, classgrow: game access sites
     u32 m_f8;  // +0xf8, 1 fn
     u32 m_fc;  // +0xfc, 1 fn
     u32 m_100;  // +0x100, 2 fn
-    u8 unk_104[0x14];
+    u8 m_104;  // +0x104, classgrow: game access sites
+    u8 unk_105[0x3];
+    u32 m_108;  // +0x108, classgrow: game access sites
+    u8 unk_10C[0xc];
     Unk_main_vtable_005D6184_Poly *m_118;  // +0x118, 1 fn, slots called 0x4
     u32 m_11c;  // +0x11c, 2 fn
-    u32 m_120;  // +0x120, 4 fn
+    void *m_120;  // +0x120, 4 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_124[0xc];
     void * m_130;  // +0x130, 1 fn
     u8 unk_134[0x4];
     u32 m_138;  // +0x138, 1 fn
     u32 m_13c;  // +0x13c, 2 fn
     u32 m_140;  // +0x140, 1 fn
-    u8 unk_144[0x14];
+    u32 m_144;  // +0x144, classgrow: game access sites
+    u8 unk_148[0x8];
+    u32 m_150;  // +0x150, classgrow: game access sites
+    u32 m_154;  // +0x154, classgrow: game access sites
     u32 m_158;  // +0x158, 1 fn
-    u8 unk_15C[0x10];
+    u32 m_15c;  // +0x15c, classgrow: game access sites
+    u32 m_160;  // +0x160, classgrow: game access sites
+    u32 m_164;  // +0x164, classgrow: game access sites
+    u32 m_168;  // +0x168, classgrow: game access sites
     u32 m_16c;  // +0x16c, 1 fn
-    u8 unk_170[0xf0];
+    u32 m_170;  // +0x170, classgrow: game access sites
+    u32 m_174;  // +0x174, classgrow: game access sites
+    u32 m_178;  // +0x178, classgrow: game access sites
+    u32 m_17c;  // +0x17c, classgrow: game access sites
+    u32 m_180;  // +0x180, classgrow: game access sites
+    u8 m_184;  // +0x184, classgrow: game access sites
+    u8 m_185;  // +0x185, classgrow: game access sites
+    u8 m_186;  // +0x186, classgrow: game access sites
+    u8 m_187;  // +0x187, classgrow: game access sites
+    u8 m_188;  // +0x188, classgrow: game access sites
+    u8 unk_189[0x3];
+    u32 m_18c;  // +0x18c, classgrow: game access sites
+    u8 m_190;  // +0x190, classgrow: game access sites
+    u8 unk_191[0x7];
+    u32 m_198;  // +0x198, classgrow: game access sites
+    u8 unk_19C[0xc4];
     u32 m_260;  // +0x260, 1 fn
     u8 unk_264[0xb4];
     Unk_main_vtable_005D6184_Poly *m_318;  // +0x318, 1 fn, slots called 0x4

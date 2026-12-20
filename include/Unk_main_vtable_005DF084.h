@@ -18,8 +18,8 @@ class Unk_main_vtable_005DF084 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_main_vtable_005DF084();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 2 fn
     void * m_1c;  // +0x1c, 2 fn
@@ -40,7 +40,7 @@ public:
     u8 unk_B8[0x30];
     u8 m_e8;  // +0xe8, 1 fn
     u8 unk_E9[0x7];
-    u32 m_f0;  // +0xf0, 3 fn
+    void *m_f0;  // +0xf0, 3 fn  // fieldinfer: was u32, 3 fn (asm)
     void * m_f4;  // +0xf4, 3 fn
     void * m_f8;  // +0xf8, 4 fn
     Unk_main_vtable_005DF084_Poly *m_fc;  // +0xfc, 3 fn, slots called 0x4

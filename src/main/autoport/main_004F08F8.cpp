@@ -19,7 +19,7 @@ extern "C" void sub_main_004F08F8(u8 *param_1,undefined4 param_2,undefined4 para
   if (piVar1 != (int *)0x0) {
                     /* WARNING: Could not recover jumptable at 0x004f0710. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*piVar1 + 0xc))(piVar1,param_3_c32,0);
+    (**(code **)(*(u8 **)piVar1 + 0xc))(piVar1,param_3_c32,0);
     return;
   }
   return;

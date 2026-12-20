@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSGYMFLIGHTVTABLE_00009848_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DDC4C.h"
 
 
 // module DllUSGymFlight; vtable of 14 slots
@@ -30,7 +31,9 @@ public:
     u32 m_14;  // +0x14, 3 fn
     u8 m_18;  // +0x18, 3 fn
     u8 m_19;  // +0x19, 2 fn
-    u8 unk_1A[0x9e];
+    u8 unk_1A[0x1e];
+    Unk_main_vtable_005DDC4C m_38;  // +0x38: member object (gfl::grp::g3d::H3dResSkeletalAnim); the destructor destroys it
+    u8 unk_48[0x70];
     void * m_b8;  // +0xb8, 3 fn
     u32 m_bc;  // +0xbc, 3 fn
     u32 m_c0;  // +0xc0, 2 fn
@@ -41,7 +44,7 @@ public:
     u32 m_d0;  // +0xd0, 1 fn
     u32 m_d4;  // +0xd4, 1 fn
     u32 m_d8;  // +0xd8, 1 fn
-    u32 m_dc;  // +0xdc, 1 fn
+    void *m_dc;  // +0xdc, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     f32 m_e0;  // +0xe0, 2 fn
     f32 m_e4;  // +0xe4, 2 fn
     f32 m_e8;  // +0xe8, 2 fn

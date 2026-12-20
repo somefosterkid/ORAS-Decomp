@@ -11,6 +11,8 @@ struct Unk_DllContest_Entry { u8 unk_0[0xc]; u32 m_c; u8 unk_10[0x8]; u32 m_18; 
 // the poller at +0x84: slot 4 reports the ready bits
 class Unk_DllContest_Poller { public: virtual ~Unk_DllContest_Poller(); virtual void vf2(); virtual void vf3(); virtual u32 vf4(); };
 
+class Unk_DllContestVtable_000150D0;
+
 class Unk_DllContest_this_000079CC {
 public:
     u8 unk_0[0x8];
@@ -40,7 +42,7 @@ public:
     u8 m_66;  // 1 fn
     u8 unk_67[0x1];
     void *m_68;  // 1 fn
-    u32 m_6C;  // 12 fn
+    Unk_DllContestVtable_000150D0 *m_6C;  // 12 fn  // fieldinfer: was u32, 12 fn (asm)
     u8 *m_70;  // 13 fn
     u32 m_74;  // 1 fn
     u8 unk_78[0x4];

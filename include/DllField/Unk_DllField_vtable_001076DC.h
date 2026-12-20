@@ -10,11 +10,11 @@ public:
     Unk_DllField_vtable_001076DC(void* heap);
     virtual ~Unk_DllField_vtable_001076DC();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void vf3(u32 a1);
+    virtual void vf4(u32 a1);
     virtual void vf5();
     u8 m_18;
-    u8 m_unk19;
+    u8 m_19;
     u16 m_1a;
     s32 m_1c;
     u16 m_20;

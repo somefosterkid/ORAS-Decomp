@@ -128,7 +128,10 @@ public:
     u8 unk_7E0[0x1f8];
     u32 m_9d8;  // +0x9d8, 3 fn
     u32 m_9dc;  // +0x9dc, 3 fn
-    u8 unk_9E0[0x8];
+    s16 m_9e0;  // fieldinfer: +0x9e0, 2 fn (draft)
+    s16 m_9e2;  // fieldinfer: +0x9e2, 2 fn (draft)
+    s16 m_9e4;  // fieldinfer: +0x9e4, 2 fn (draft)
+    s16 m_9e6;  // fieldinfer: +0x9e6, 2 fn (draft)
     void * m_9e8;  // +0x9e8, 10 fn
     u32 m_9ec;  // +0x9ec, 8 fn
     u32 m_9f0;  // +0x9f0, 6 fn

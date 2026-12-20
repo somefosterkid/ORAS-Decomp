@@ -739,3 +739,162 @@ code.bin 001A0202
 code.bin 001A052A
 code.bin 001A1C20
 code.bin 001A1CE4
+# g6t969: halfword 'thumb' starts Ghidra put inside ARM functions after a bl __ARM_common_switch8 (the byte table and the
+# code after it): the ARM row's scope body stopped mid-function (g6t961 lesson); both games' bytes agree (or map same/differs)
+code.bin 00320012  # in 0031FFC4
+code.bin 0032001A  # in 0031FFC4
+code.bin 0032002C  # in 0031FFC4
+code.bin 00320030  # in 0031FFC4
+code.bin 00360006  # in 0035FFE0
+code.bin 0036001C  # in 0035FFE0
+code.bin 0036002E  # in 0035FFE0
+code.bin 00360030  # in 0035FFE0
+code.bin 00360034  # in 0035FFE0
+code.bin 003C1112  # in 003C10F4
+code.bin 004C4F42  # in 004C4F18
+code.bin 003B0712  # in 003B06B0
+code.bin 004E1112  # in 004E1090 (g6t982: the thumb row is the bytes after the ARM body; game body ends at 004E12DC)
+# g6t982: halfword thumb rows inside ARM rows whose body stopped mid-function (no return before the thumb start;
+# the chain ends at the next ARM row after a return or pool word; no return+push inside); both games agree
+code.bin 00240006  # in 00240000
+code.bin 0024001E  # in 00240000
+code.bin 00240022  # in 00240000
+code.bin 002F1112  # in 002F10F4
+code.bin 002F7472  # in 002F7444
+code.bin 00353466  # in 0035345C
+code.bin 00361112  # in 003610B0
+code.bin 00370016  # in 0036FFDC
+code.bin 0037736E  # in 00376BB4
+code.bin 003A1112  # in 003A1080
+code.bin 003E6E6E  # in 003E6E60
+code.bin 003E746E  # in 003E7178
+code.bin 003F1112  # in 003F10EC
+code.bin 00480066  # in 00480054
+code.bin 004C7FFE  # in 004C7FDC
+code.bin 00110512  # in 001103F4 (g6t993 thumbjoin)
+code.bin 00111112  # in 001110F8 (g6t993 thumbjoin)
+code.bin 00117262  # in 0011718C (g6t993 thumbjoin)
+code.bin 00117264  # in 0011718C (g6t993 thumbjoin)
+code.bin 00117364  # in 0011718C (g6t993 thumbjoin)
+code.bin 00117366  # in 0011718C (g6t993 thumbjoin)
+code.bin 00117374  # in 0011718C (g6t993 thumbjoin)
+code.bin 0011C502  # in 0011C4D4 (g6t993 thumbjoin)
+code.bin 00123232  # in 00123074 (g6t993 thumbjoin)
+code.bin 00143232  # in 00142E5C (g6t993 thumbjoin)
+code.bin 00151112  # in 00150E28 (g6t993 thumbjoin)
+code.bin 001580BE  # in 00157FF4 (g6t993 thumbjoin)
+code.bin 00160526  # in 001604B4 (g6t993 thumbjoin)
+code.bin 00170006  # in 0016FF10 (g6t993 thumbjoin)
+code.bin 00170012  # in 0016FF10 (g6t993 thumbjoin)
+code.bin 00170014  # in 0016FF10 (g6t993 thumbjoin)
+code.bin 0017001C  # in 0016FF10 (g6t993 thumbjoin)
+code.bin 001700DC  # in 0016FF10 (g6t993 thumbjoin)
+code.bin 001B1112  # in 001B1010 (g6t993 thumbjoin)
+code.bin 001C1C32  # in 001C1B74 (g6t993 thumbjoin)
+code.bin 001C80C6  # in 001C780C (g6t993 thumbjoin)
+code.bin 001D0002  # in 001CFFF0 (g6t993 thumbjoin)
+code.bin 001D0014  # in 001CFFF0 (g6t993 thumbjoin)
+code.bin 001D0016  # in 001CFFF0 (g6t993 thumbjoin)
+code.bin 001D001C  # in 001CFFF0 (g6t993 thumbjoin)
+code.bin 001D1112  # in 001D10FC (g6t993 thumbjoin)
+code.bin 001FEADA  # in 001FEA0C (g6t993 thumbjoin)
+code.bin 0020C49A  # in 0020C360 (g6t993 thumbjoin)
+code.bin 00245E66  # in 00245C54 (g6t993 thumbjoin)
+code.bin 00250072  # in 00250058 (g6t993 thumbjoin)
+code.bin 002500A6  # in 00250058 (g6t993 thumbjoin)
+code.bin 0026000A  # in 0025FF58 (g6t993 thumbjoin)
+code.bin 00269EC2  # in 00269EA4 (g6t993 thumbjoin)
+code.bin 00270006  # in 0026FE40 (g6t993 thumbjoin)
+code.bin 00270020  # in 0026FE40 (g6t993 thumbjoin)
+code.bin 00270024  # in 0026FE40 (g6t993 thumbjoin)
+code.bin 00270066  # in 0026FE40 (g6t993 thumbjoin)
+code.bin 00270072  # in 0026FE40 (g6t993 thumbjoin)
+code.bin 00270080  # in 0026FE40 (g6t993 thumbjoin)
+code.bin 00281112  # in 002810B8 (g6t993 thumbjoin)
+code.bin 002B000A  # in 002B0000 (g6t993 thumbjoin)
+code.bin 002B0022  # in 002B0000 (g6t993 thumbjoin)
+code.bin 002B002A  # in 002B0000 (g6t993 thumbjoin)
+code.bin 002B0038  # in 002B0000 (g6t993 thumbjoin)
+code.bin 002B005C  # in 002B0000 (g6t993 thumbjoin)
+code.bin 002B006A  # in 002B0000 (g6t993 thumbjoin)
+code.bin 002B0712  # in 002B06AC (g6t993 thumbjoin)
+code.bin 002F55FE  # in 002F5530 (g6t993 thumbjoin)
+code.bin 002FC832  # in 002FC7B0 (g6t993 thumbjoin)
+code.bin 0030FF1E  # in 0030FCC4 (g6t993 thumbjoin)
+code.bin 0031305E  # in 00312F90 (g6t993 thumbjoin)
+code.bin 00321112  # in 003210BC (g6t993 thumbjoin)
+code.bin 00323266  # in 00323128 (g6t993 thumbjoin)
+code.bin 00330012  # in 0033000C (g6t993 thumbjoin)
+code.bin 00330020  # in 0033000C (g6t993 thumbjoin)
+code.bin 0033002E  # in 0033000C (g6t993 thumbjoin)
+code.bin 00330032  # in 0033000C (g6t993 thumbjoin)
+code.bin 00330072  # in 0033000C (g6t993 thumbjoin)
+code.bin 00330080  # in 0033000C (g6t993 thumbjoin)
+code.bin 00330712  # in 003306A4 (g6t993 thumbjoin)
+code.bin 00333466  # in 00333378 (g6t993 thumbjoin)
+code.bin 00343266  # in 003430FC (g6t993 thumbjoin)
+code.bin 00363266  # in 00363238 (g6t993 thumbjoin)
+code.bin 0037002E  # in 00370028 (g6t993 thumbjoin)
+code.bin 00370034  # in 00370028 (g6t993 thumbjoin)
+code.bin 00370036  # in 00370028 (g6t993 thumbjoin)
+code.bin 00370038  # in 00370028 (g6t993 thumbjoin)
+code.bin 00370076  # in 00370028 (g6t993 thumbjoin)
+code.bin 00373566  # in 003730F0 (g6t993 thumbjoin)
+code.bin 00380032  # in 00380024 (g6t993 thumbjoin)
+code.bin 00380036  # in 00380024 (g6t993 thumbjoin)
+code.bin 00380038  # in 00380024 (g6t993 thumbjoin)
+code.bin 00393166  # in 00392F54 (g6t993 thumbjoin)
+code.bin 003C003A  # in 003BFCBC (g6t993 thumbjoin)
+code.bin 003C005C  # in 003BFCBC (g6t993 thumbjoin)
+code.bin 003D1112  # in 003D0C0C (g6t993 thumbjoin)
+code.bin 003E3232  # in 003E2B34 (g6t993 thumbjoin)
+code.bin 003E3630  # in 003E2B34 (g6t993 thumbjoin)
+code.bin 003F001E  # in 003EFFAC (g6t993 thumbjoin)
+code.bin 003F0038  # in 003EFFAC (g6t993 thumbjoin)
+code.bin 003F003E  # in 003EFFAC (g6t993 thumbjoin)
+code.bin 003F00B2  # in 003EFFAC (g6t993 thumbjoin)
+code.bin 00416562  # in 00416524 (g6t993 thumbjoin)
+code.bin 00441112  # in 004410B0 (g6t993 thumbjoin)
+code.bin 0044495E  # in 00444298 (g6t993 thumbjoin)
+code.bin 00444964  # in 00444298 (g6t993 thumbjoin)
+code.bin 004500EA  # in 004500C0 (g6t993 thumbjoin)
+code.bin 00457962  # in 00457930 (g6t993 thumbjoin)
+code.bin 0045FFFA  # in 0045FB7C (g6t993 thumbjoin)
+code.bin 0046002E  # in 0045FB7C (g6t993 thumbjoin)
+code.bin 00460044  # in 0045FB7C (g6t993 thumbjoin)
+code.bin 00460072  # in 0045FB7C (g6t993 thumbjoin)
+code.bin 00460078  # in 0045FB7C (g6t993 thumbjoin)
+code.bin 00461112  # in 0046108C (g6t993 thumbjoin)
+code.bin 0047FFFE  # in 0047FFD0 (g6t993 thumbjoin)
+code.bin 00480008  # in 0047FFD0 (g6t993 thumbjoin)
+code.bin 00480030  # in 0047FFD0 (g6t993 thumbjoin)
+code.bin 00480042  # in 0047FFD0 (g6t993 thumbjoin)
+code.bin 004B1112  # in 004B1110 (g6t993 thumbjoin)
+code.bin 004C004A  # in 004C0014 (g6t993 thumbjoin)
+code.bin 004C004C  # in 004C0014 (g6t993 thumbjoin)
+code.bin 004C004E  # in 004C0014 (g6t993 thumbjoin)
+code.bin 004C005E  # in 004C0014 (g6t993 thumbjoin)
+code.bin 004C0064  # in 004C0014 (g6t993 thumbjoin)
+code.bin 004D0BBE  # in 004D0AC8 (g6t993 thumbjoin)
+code.bin 004F002E  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004F0042  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004F0044  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004F0048  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004F004C  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004F004E  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004F0052  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004F005E  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004F0072  # in 004F0020 (g6t993 thumbjoin)
+code.bin 004FFF06  # in 004FF980 (g6t993 thumbjoin)
+code.bin 004FFFFE  # in 004FF980 (g6t993 thumbjoin)
+code.bin 0050003A  # in 004FF980 (g6t993 thumbjoin)
+code.bin 00521112  # in 00521108 (g6t993 thumbjoin)
+code.bin 00531112  # in 005310EC (g6t993 thumbjoin)
+code.bin 00540132  # in 0054010C (g6t993 thumbjoin)
+code.bin 0054FFE6  # in 0054FF40 (g6t993 thumbjoin)
+code.bin 0055002E  # in 0054FF40 (g6t993 thumbjoin)
+code.bin 0055004A  # in 0054FF40 (g6t993 thumbjoin)
+code.bin 00550064  # in 0054FF40 (g6t993 thumbjoin)
+code.bin 00550070  # in 0054FF40 (g6t993 thumbjoin)
+code.bin 00550074  # in 0054FF40 (g6t993 thumbjoin)
+code.bin 00550094  # in 0054FF40 (g6t993 thumbjoin)

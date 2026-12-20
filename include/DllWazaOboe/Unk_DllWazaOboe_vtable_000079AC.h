@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLWAZAOBOE_VTABLE_000079AC_H
 #define INCLUDE_UNK_DLLWAZAOBOE_VTABLE_000079AC_H
 
@@ -27,9 +27,13 @@ public:
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, classgrow: game access sites
     u32 m_8;  // +0x8, 2 fn
-    u8 unk_C[0x10];
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u32 m_10;  // +0x10, classgrow: game access sites
+    f32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u8 m_18;  // +0x18, classgrow: game access sites
+    u8 unk_19[0x3];
     u32 m_1c;  // +0x1c, 1 fn
     Unk_DllWazaOboe_vtable_000079AC_Poly *m_20;  // +0x20, 3 fn, slots called 0x8
     Unk_DllWazaOboe_vtable_000079AC_Poly *m_24;  // +0x24, 4 fn, slots called 0x4

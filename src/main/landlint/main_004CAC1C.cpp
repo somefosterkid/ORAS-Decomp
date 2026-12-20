@@ -10,7 +10,7 @@ extern "C" u32 sub_main_004CAC1C(int *param_1)
   int iVar2;
   
   if ((*(char *)&param_1[0x20]) == '\x03') {
-    iVar2 = (**(code **)(*param_1 + 0x78))(param_1);
+    iVar2 = (**(code **)(*(u8 **)param_1 + 0x78))(param_1);
     uVar1 = *(u32 *)(iVar2 + 8);
   }
   else {

@@ -11,7 +11,7 @@ struct Unk_DllKawaigariArrange_flow_00000648_A0 {
     u8 m_pad1[0x10];
     s32 m_28;
     u8 m_pad2[0x8];
-    s32 m_34;
+    void *m_34;  // fieldinfer: was s32, 5 fn (asm)
 };
 
 #endif

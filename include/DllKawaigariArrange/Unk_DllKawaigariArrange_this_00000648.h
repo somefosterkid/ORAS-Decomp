@@ -11,7 +11,7 @@ public:
     u32 m_0;  // 1 fn
     u32 m_4;  // 1 fn
     u32 m_8;  // 2 fn
-    u32 m_C;  // 2 fn
+    f32 m_C;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_10;  // 8 fn
     u32 m_14;  // 8 fn
     u32 m_18;  // 4 fn

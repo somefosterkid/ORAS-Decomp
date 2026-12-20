@@ -24,18 +24,18 @@ struct Unk_main_vtable_005DCAFC : Unk_main_005DCAFC_BaseClass {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void vf11(u32 a1);
+    virtual void vf12(u32 a1);
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual void vf16(u32 a1, u32 a2);
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
+    virtual void vf22(u32 a1, u32 a2);
     virtual void vf23();
     virtual void vf24();
     virtual void vf25();
@@ -43,7 +43,8 @@ struct Unk_main_vtable_005DCAFC : Unk_main_005DCAFC_BaseClass {
 
     u32 m_4;   // +0x4 [ldr]
     u32 m_8;  // +0x8 (g6t204: from the per-function layouts)
-    u8 unk_C[0xc];
+    void *m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 unk_10[0x8];
 };
 
 #endif

@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLGTS_VTABLE_00020780_H
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020780_H
 
@@ -35,7 +35,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
@@ -59,15 +59,21 @@ public:
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
-    u8 unk_7C[0x8];
+    u8 unk_7C[0x4];
+    void *m_80;  // +0x80, classgrow: game access sites
     u32 m_84;  // +0x84, 3 fn
     Unk_DllGts_vtable_00020780_Poly *m_88;  // +0x88, 4 fn, slots called 0x4,0x8,0xc,0x10,0x14,0x18
     Unk_DllGts_vtable_00020780_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x4
     Unk_DllGts_vtable_00020780_Poly *m_90;  // +0x90, 3 fn, slots called 0x4
     void * m_94;  // +0x94, 3 fn
-    u8 unk_98[0x4];
+    void *m_98;  // +0x98, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     u32 m_9c;  // +0x9c, 1 fn
-    u8 unk_A0[0x15];
+    u32 m_a0;  // +0xa0, classgrow: game access sites
+    u8 unk_A4[0x9];
+    u8 m_ad;  // fieldinfer: +0xad, 1 fn (asm)
+    u8 m_ae;  // fieldinfer: +0xae, 1 fn (asm)
+    u8 unk_AF[0x5];
+    u8 m_b4;  // +0xb4, classgrow: game access sites
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x2];
     u32 m_b8;  // +0xb8, 1 fn
@@ -95,6 +101,8 @@ public:
     u8 m_64c;  // +0x64c, 3 fn
     u8 unk_64D[0x3];
     Unk_DllHologramMail_vtable_0000EEDC *m_650;  // +0x650, 8 fn, slots called 0x18,0x1c,0x20,0x24
+    u8 m_654;  // +0x654, classgrow: game access sites
+    u8 unk_655[0x3];
 };
 
 // 32-bit layout: at least 0x654 bytes (highest member seen); allocation sites disagree or are absent

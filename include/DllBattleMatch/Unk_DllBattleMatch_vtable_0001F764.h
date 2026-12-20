@@ -13,6 +13,7 @@
 //   base ...::ProcBase at +0x0 (Unk_DllBattleMatch_vtable_00020068)
 //   base ...::BattleMatchUIListener at +0x54
 // secondary vptr at +0x54 (vtable DllBattleMatch:0001F78C, 4 slots)
+class Unk_DllBattleMatch_vtable_0001EE64;  // classgrow: pointee of a member
 class Unk_DllBattleMatch_vtable_0001F764 : public Unk_DllBattleMatch_vtable_00020068, public Unk_DllBattleMatch_BattleMatchUIListener {
 public:
     virtual ~Unk_DllBattleMatch_vtable_0001F764();  // slots 0,1
@@ -22,7 +23,7 @@ public:
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    void * m_58;  // +0x58, 2 fn
+    Unk_DllBattleMatch_vtable_0001EE64 *m_58;  // classgrow: game access sites: was void *
     void * m_5c;  // +0x5c, 1 fn
 };
 

@@ -4,6 +4,7 @@
 #include "main/sub_main_003471BC.h"
 #include "main/sub_main_00371E90.h"
 #include "main/UnkSmallHelpers3.h"
+#include "gdata/main.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -13,7 +14,6 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 
 
-extern int data_0057B464;
 extern "C" void sub_main_003473EC(Unk_Owner10b *param_1,undefined4 param_2,undefined4 param_3,byte param_4)
 {
   void *self;

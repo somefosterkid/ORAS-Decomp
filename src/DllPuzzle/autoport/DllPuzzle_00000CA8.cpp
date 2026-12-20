@@ -12,9 +12,9 @@ extern "C" void sub_DllPuzzle_00007154(int param_1);
 extern "C" void sub_DllPuzzle_00000CA8(int param_1)
 
 {
-  if (*(char *)(*(int *)(*(int *)(param_1 + 4) + 0x2c) + 0x69) != '\0') {
+  if (*(char *)(*(u8 **)(*(u8 **)(param_1 + 4) + 0x2c) + 0x69) != '\0') {
     if (*(int *)(param_1 + 0x24) != 0) {
-      sub_DllPuzzle_000001C0(*(undefined4 *)(*(int *)(param_1 + 4) + 0x28));
+      sub_DllPuzzle_000001C0(*(undefined4 *)(*(u8 **)(param_1 + 4) + 0x28));
       *(undefined4 *)(param_1 + 0x24) = 0;
       sub_DllPuzzle_00007154(param_1);
     }

@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllWazaOboe_000001A8(...);
 
 #include "glob/Unk_data_DllWazaOboe_00009FC4.h"
-extern Unk_data_DllWazaOboe_00009FC4 data_DllWazaOboe_00009FC4;
+#include "gdata/DllWazaOboe/glob_Unk_data_DllWazaOboe_00009FC4.h"
 
 extern "C" void sub_DllWazaOboe_000053E4(Unk_sub_DllWazaOboe_000053E4_Arg0 *arg0) {
     s32 temp_r5;

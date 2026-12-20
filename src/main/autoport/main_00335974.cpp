@@ -12,7 +12,7 @@ extern "C" void sub_main_00335B5C(u8 *param_1,undefined4 param_2,undefined4 para
 {
                     /* WARNING: Could not recover jumptable at 0x003359a0. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(param_1 + 0x80) + 8))(*(int **)(param_1 + 0x80),param_1,param_2,param_3);
+  (**(code **)(*(u8 **)*(int **)(param_1 + 0x80) + 8))(*(int **)(param_1 + 0x80),param_1,param_2,param_3);
   return;
 }
 

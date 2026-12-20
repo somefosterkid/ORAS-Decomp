@@ -27,7 +27,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x8];
     u32 m_10;  // +0x10, 1 fn
@@ -56,7 +56,14 @@ public:
     u8 m_6b;  // +0x6b, 1 fn
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x20];
+    u8 unk_74[0x4];
+    void *m_78;  // fieldinfer: +0x78, 1 fn (asm)
+    void *m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
+    void *m_80;  // fieldinfer: +0x80, 1 fn (asm)
+    void *m_84;  // fieldinfer: +0x84, 1 fn (asm)
+    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    void *m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
+    u8 unk_90[0x4];
 };
 
 // allocated with size 0x94 at 1 constructor call site(s) (32-bit layout)

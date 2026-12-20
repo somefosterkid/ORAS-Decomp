@@ -1,11 +1,6 @@
 //@flags: fpreg
 #include "DllStrInput/Unk_DllStrInputVtable_00009614.h"
 
-//! DllStrInput:0x00005380 Unk_DllStrInputVtable_00009614::~Unk_DllStrInputVtable_00009614@D0
-Unk_DllStrInputVtable_00009614::~Unk_DllStrInputVtable_00009614()
-{
-}
-
 //! DllStrInput:0x00004800 Unk_DllStrInputVtable_00009614::SetMode
 void Unk_DllStrInputVtable_00009614::SetMode(s32 mode)
 {

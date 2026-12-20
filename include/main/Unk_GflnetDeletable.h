@@ -5,8 +5,8 @@
 
 struct Unk_GflnetDeletable {
     virtual ~Unk_GflnetDeletable();
-    u32 m_unk4;
-    u32 m_unk8;
+    u32 m_4;
+    u32 m_8;
 };
 
 #endif

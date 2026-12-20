@@ -42,16 +42,20 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void vf11(u32 a1, u32 a2);
+    virtual void vf12(u32 a1);
+    virtual void vf13(u32 a1);
     virtual void vf14();
     u8 m_unk7C[0x88 - 0x7c];
     Unk_DllPoke3SelectVtable_00007988_Poly *m_88;
-    u8 unk_8C[0x18];
+    u8 unk_8C[0xc];
+    void *m_98;  // +0x98, classgrow: game access sites
+    void *m_9c;  // +0x9c, classgrow: game access sites
+    void *m_a0;  // +0xa0, classgrow: game access sites
     Unk_DllPoke3SelectVtable_00007988_Poly *m_a4;
     Unk_DllPoke3SelectVtable_00007988_Poly *m_a8;
-    u8 unk_AC[0x8];
+    u32 m_ac;  // +0xac, classgrow: game access sites
+    u8 unk_B0[0x4];
     u32 m_b4;
     Unk_main_Twin *m_b8;
     u8 m_bc;

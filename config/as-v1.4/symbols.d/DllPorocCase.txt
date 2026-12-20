@@ -1,5 +1,6 @@
 # DllPorocCase: names for match.py (tools/g6/symbols.py add)
 _Z13PorocStatCopyP9PorocStatPKS_ = DllPorocCase:0x000096B0
+_ZN18Unk_DemoSceneLayerC1Ev = DllPorocCase:0x0000DEE0
 g_PorocClassScore = DllPorocCase:0x0000F004
 g_PorocIdClass = DllPorocCase:0x0000FA24
 g_PorocIdScore = DllPorocCase:0x0000FA67

@@ -35,17 +35,17 @@ extern "C" void sub_DllField_0007914C(int *param_1)
     }
     sub_DllField_00085C50(param_1 + 0x20);
     if ((int *)param_1[0x1f] != (int *)0x0) {
-      (**(code **)(*(int *)param_1[0x1f] + 4))((int *)param_1[0x1f]);
+      (**(code **)(*(u8 **)param_1[0x1f] + 4))((int *)param_1[0x1f]);
       param_1[0x1f] = 0;
     }
     if ((int *)param_1[0x30] != (int *)0x0) {
-      (**(code **)(*(int *)param_1[0x30] + 4))((int *)param_1[0x30]);
+      (**(code **)(*(u8 **)param_1[0x30] + 4))((int *)param_1[0x30]);
     }
     param_1[0x30] = 0;
     do {
-      iVar1 = *(int *)(*param_1 + 0x100);
+      iVar1 = *(int *)(*(u8 **)param_1 + 0x100);
       sub_DllField_000040E0(*(undefined4 *)(iVar1 + 0x30));
-      iVar1 = sub_DllField_000040E8(*(undefined4 *)(*(int *)(iVar1 + 0x30) + 100));
+      iVar1 = sub_DllField_000040E8(*(undefined4 *)(*(u8 **)(iVar1 + 0x30) + 100));
     } while (iVar1 != 0);
     f_DllField_00000558(param_1[0x2f]);
     param_1[0x2f] = 0;

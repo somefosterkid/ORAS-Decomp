@@ -14,11 +14,11 @@ extern "C" void sub_main_004BED50(int *param_1,undefined4 param_2)
   int iVar2;
   
   piVar1 = (int *)param_1[0x87];
-  if (((piVar1 == (int *)0x0) || (iVar2 = (**(code **)(*piVar1 + 8))(piVar1,param_2), iVar2 == 0))
+  if (((piVar1 == (int *)0x0) || (iVar2 = (**(code **)(*(u8 **)piVar1 + 8))(piVar1,param_2), iVar2 == 0))
      && (iVar2 = sub_main_004C0070(param_1 + 3,param_2), iVar2 == 0)) {
                     /* WARNING: Could not recover jumptable at 0x004beba8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*param_1 + 0x10))(param_1,param_2);
+    (**(code **)(*(u8 **)param_1 + 0x10))(param_1,param_2);
     return;
   }
   return;

@@ -31,7 +31,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    virtual void vf13(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19, f32 f20, f32 f21, f32 f22, f32 f23, f32 f24);  // slot 13 (parameters: lower bound from code)
+    virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1, u32 a2);  // slot 15 (parameters: lower bound from code)
     virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
@@ -57,7 +57,7 @@ public:
     u8 unk_88[0x40];
     Unk_Rec_main_vtable_005D9E10_C8 m_c8;  // fieldinfer: +0xc8, 2 fn (membertypes: game copies 3 words as one object)
     u8 unk_D4[0x34];
-    u32 m_108;  // +0x108, 1 fn
+    void *m_108;  // +0x108, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_10C[0x4];
     u32 m_110;  // +0x110, 1 fn
     u32 m_114;  // +0x114, 1 fn
@@ -72,7 +72,8 @@ public:
     u8 unk_154[0x4];
     u32 m_158;  // +0x158, 1 fn
     u8 m_15c;  // +0x15c, 1 fn
-    u8 unk_15D[0x7];
+    u8 unk_15D[0x3];
+    void *m_160;  // fieldinfer: +0x160, 1 fn (asm)
     u8 m_164;  // +0x164, 1 fn
 };
 

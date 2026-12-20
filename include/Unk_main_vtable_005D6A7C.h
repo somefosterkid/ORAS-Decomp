@@ -12,9 +12,7 @@
 class Unk_main_vtable_005D6A7C : public Unk_main_vtable_005DA780 {
 public:
     virtual ~Unk_main_vtable_005D6A7C();  // slots 0,1
-    u8 unk_2C[0x4];
-    u32 m_30;  // +0x30, 1 fn
 };
 
-// 32-bit layout: at least 0x34 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
 #endif

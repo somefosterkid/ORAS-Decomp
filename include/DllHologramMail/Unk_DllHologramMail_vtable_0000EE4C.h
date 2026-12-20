@@ -41,7 +41,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
@@ -78,7 +78,7 @@ public:
     u8 unk_84[0x4];
     void * m_88;  // +0x88, 4 fn
     Unk_DllHologramMail_vtable_0000EE4C_Poly *m_8c;  // +0x8c, 3 fn, slots called 0x18,0x1c,0x24
-    u8 unk_90[0x4];
+    void *m_90;  // fieldinfer: +0x90, 1 fn (asm)
     u32 m_94;  // +0x94, 1 fn
     void * m_98;  // +0x98, 4 fn
     u32 m_9c;  // +0x9c, 1 fn
@@ -94,7 +94,7 @@ public:
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x2];
     Unk_DllHologramMail_vtable_0000EE4C_Poly *m_b8;  // +0xb8, 1 fn, slots called 0x4
-    u32 m_bc;  // +0xbc, 1 fn
+    Unk_DllHologramMail_vtable_0000EE4C *m_bc;  // +0xbc, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void * m_c0;  // +0xc0, 1 fn
 };
 

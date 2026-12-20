@@ -44,10 +44,14 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     Unk_DllContestResultVtable_0000476C_Poly *m_20;  // +0x20, 3 fn, slots called 0x4
-    u8 unk_24[0x8];
+    u8 unk_24[0x4];
+    u32 m_28;  // +0x28, classgrow: game access sites
     u8 m_2c;  // +0x2c, 3 fn
     u8 m_2d;  // +0x2d, 1 fn
-    u8 unk_2E[0x9e];
+    u8 unk_2E[0x6];
+    u32 m_34;  // +0x34, classgrow: game access sites
+    void *m_38;  // +0x38, classgrow: game access sites  // fieldinfer: was u32, 2 fn (asm)
+    u8 unk_3C[0x90];
     Unk_DllContestResultVtable_0000476C_Holder *m_cc;  // +0xcc, 2 fn, slots called 0x4
     Unk_DllContestResultVtable_0000476C_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
     u8 unk_D4[0x10];

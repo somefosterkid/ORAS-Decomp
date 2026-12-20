@@ -1,6 +1,7 @@
 //! 0x0018BFA8 sub_main_0018BFA8
 #include "types.h"
 #include "main/sub_main_0018E880.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern u8 data_00695E14[];
 
 extern "C" void sub_main_0018BFA8(u8 *arg0) {
     if (*arg0 != 0) {

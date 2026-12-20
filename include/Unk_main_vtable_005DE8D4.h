@@ -17,14 +17,19 @@ struct Unk_main_vtable_005DE8D4_Table {
 // The object held at +0xC: destroyed through its virtual destructor (vtable slot 1 is the deleting one).
 struct Unk_main_vtable_005DE8D4_Child {
     virtual ~Unk_main_vtable_005DE8D4_Child();
+    u32 m_4;  // +0x4, classgrow: game access sites
+    void *m_8;  // +0x8, classgrow: game access sites
+    u8 m_c;  // +0xc, classgrow: game access sites
+    s8 m_d;  // +0xd, classgrow: game access sites
+    u8 unk_E[0x2];
 };
 
-// The class, its fields and names are guesses; only the offsets and slots are the game's (size 0x10).
+// pml::pokepara::CoreParam (the game's RTTI name; g6t879).  The member names are guesses; the offsets and slots are
+// the game's (size 0x10: its constructor's callers allocate 0x10 bytes).
 struct Unk_main_vtable_005DE8D4 {
     Unk_main_vtable_005DE8D4(void* heap);   // code.bin:0x003B59E4
     virtual void Load(Unk_main_vtable_005DE8D4_Record* record);   // slot 0
-    virtual void vf1();
-    virtual ~Unk_main_vtable_005DE8D4();     // slot 2 (deleting)
+    virtual ~Unk_main_vtable_005DE8D4();     // slots 1 (0x003B5B38) and 2 (0x003B5ACC, deleting): the game's vtable has 3 slots
     u8* m_4;
     u8* m_8;
     Unk_main_vtable_005DE8D4_Child* m_c;

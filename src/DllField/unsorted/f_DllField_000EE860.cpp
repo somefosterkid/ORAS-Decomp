@@ -6,6 +6,6 @@ void f_DllField_00000BD0(void* owner);
 // calls f_DllField_00000BD0 on the holder's owner and returns 3
 //! DllField:0x000EE860 f_DllField_000EE860
 u32 f_DllField_000EE860(FieldEventState* holder) {
-    f_DllField_00000BD0(holder->m_unk00);
+    f_DllField_00000BD0(holder->m_0);
     return 3;
 }

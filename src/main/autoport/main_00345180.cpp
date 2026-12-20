@@ -1,5 +1,6 @@
 //! 0x00345180 sub_main_00345180
 #include "types.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_00630E48;
 
 //! 0x00345180 sub_main_00345180
 extern "C" void sub_main_00345180(u8 *arg0, s16 arg1, s32 arg2) {

@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllNuts/DllNuts_DllQuery_00008998.h"
+#include "gdata/DllNuts.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllNuts_00008A48;
 extern s32 data_DllNuts_00008A4C;
 extern s32 data_DllNuts_0000E758;
 extern s32 sub_DllNuts_0000E758;
-extern void *data_DllNuts_00010FDC;
 extern "C" s32 sub_DllNuts_00008998(void **out, u32 sel)
 {
     switch (sel) {

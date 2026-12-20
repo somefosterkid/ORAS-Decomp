@@ -43,9 +43,9 @@ public:
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
     virtual void vf16();  // slot 16
-    virtual void vf17(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // slot 17 (parameters: lower bound from code)
+    virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
     virtual void vf18();  // slot 18
-    virtual void vf19(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // slot 19 (parameters: lower bound from code)
+    virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
     virtual void vf20();  // slot 20
     virtual void vf21(u32 a1);  // slot 21 (parameters: lower bound from code)
     virtual void vf22(u32 a1, u32 a2);  // slot 22 (parameters: lower bound from code)

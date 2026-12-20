@@ -13,7 +13,7 @@ extern "C" void sub_main_00421938(Unk_sub_main_00421938_Arg0 *param_1) {
     param_1->m_44 = 1;
     param_1->m_4b = 1;
     if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 8))(piVar1,1);
+      (**(code **)(*(u8 **)piVar1 + 8))(piVar1,1);
     }
     param_1->m_20 = 10;
   }

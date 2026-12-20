@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_DllBattle_flow_00054824_A0;
+
 // module DllBattle; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   0009B3F4 0009B7FC
 class Unk_DllBattle_this_0009B3F4 {
@@ -18,9 +20,9 @@ public:
     u8 m_D9;  // 2 fn
     u8 m_DA;  // 1 fn
     u8 unk_DB[0x9];
-    u32 m_E4;  // 2 fn
+    Unk_DllBattle_flow_00054824_A0 *m_E4;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_E8[0x4];
-    u32 m_EC;  // 2 fn
+    Unk_DllBattle_flow_00054824_A0 *m_EC;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_F0;  // 1 fn
     u8 m_F4;  // 2 fn
     u8 m_F5;  // 2 fn

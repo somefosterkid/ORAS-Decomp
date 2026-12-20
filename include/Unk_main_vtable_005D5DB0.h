@@ -12,7 +12,7 @@
 class Unk_main_vtable_005D5DB0 : public Unk_main_vtable_005DA864 {
 public:
     virtual ~Unk_main_vtable_005D5DB0();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)

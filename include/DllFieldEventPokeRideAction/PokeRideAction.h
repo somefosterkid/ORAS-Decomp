@@ -21,12 +21,12 @@ struct PokeRideAction {
     u8 m_loaded;              // 2c
     u8 m_built;               // 2d
     u8 m_playing;             // 2e
-    u8 m_unk2f;
+    u8 m_2f;
     RideHeap* m_heapA;        // 30
     RideHeap* m_heapB;        // 34
     RideOwned* m_ownedA;      // 38
     RideOwned* m_ownedB;      // 3c
-    u32 m_unk40;
+    u32 m_40;
     u8 m_unk44[4];
     RideModel m_models[6];    // 48
     RideSlot m_slots[5];      // 1c8

@@ -14,17 +14,18 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(u32 a1, u32 a2);
     virtual bool Command(s32 id);  // slot 12: the override of Unk_DllField_Interface74::Command (its slot 2)
     virtual bool Poll(void* src);  // slot 13: the override of Unk_DllField_Interface74::Poll (its slot 6)
-    virtual void vf14();
+    virtual void vf14(u32 a1, u32 a2);
     u8 m_78;  // +0x78, Poll's busy flag (DllPssConfig:0x00000B6C)
     u8 m_79;  // +0x79, Poll: a selection is active
     u8 m_7a;  // +0x7A, Poll: the selected item (0..6)
-    u8 m_unk7b;
+    u8 m_7b;
     Unk_DllField_Releasable* m_7c;  // +0x7C, slot 0 called by Poll
     Unk_DllField_Releasable* m_80;
-    u8 m_unk84[5];
+    u32 m_84;  // +0x84, classgrow: game access sites
+    u8 m_unk88[0x1];
     u8 m_89;
     u8 unk_8C[0x2a];  // typeinfer: highest offset the code touches
 };

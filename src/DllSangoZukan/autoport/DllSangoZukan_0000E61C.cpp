@@ -18,14 +18,14 @@ extern "C" void sub_DllSangoZukan_0000E61C(u8 *param_1)
   undefined4 uVar2;
   undefined4 uVar3;
   
-  uVar1 = sub_DllSangoZukan_000004E0(*(undefined4 *)(*(int *)(param_1 + 0x18) + 8));
-  uVar2 = sub_DllSangoZukan_000004E8(*(undefined4 *)(*(int *)(param_1 + 0x18) + 8),0);
+  uVar1 = sub_DllSangoZukan_000004E0(*(undefined4 *)(*(u8 **)(param_1 + 0x18) + 8));
+  uVar2 = sub_DllSangoZukan_000004E8(*(undefined4 *)(*(u8 **)(param_1 + 0x18) + 8),0);
   uVar2 = sub_DllSangoZukan_000004F0(uVar1,uVar2);
-  uVar3 = sub_DllSangoZukan_000004E8(*(undefined4 *)(*(int *)(param_1 + 0x18) + 8),2);
+  uVar3 = sub_DllSangoZukan_000004E8(*(undefined4 *)(*(u8 **)(param_1 + 0x18) + 8),2);
   uVar1 = sub_DllSangoZukan_000004F0(uVar1,uVar3);
   if (*(int *)(param_1 + 0x2c) != 0) {
     sub_DllSangoZukan_00000500
-              (*(int *)(param_1 + 0x2c),*(undefined4 *)(*(int *)(param_1 + 0x18) + 8),0,uVar2,uVar1)
+              (*(int *)(param_1 + 0x2c),*(undefined4 *)(*(u8 **)(param_1 + 0x18) + 8),0,uVar2,uVar1)
     ;
   }
   return;

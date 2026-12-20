@@ -15,12 +15,12 @@ extern "C" undefined4 sub_DllField_00052088(u8 *param_1,u8 *param_2)
 {
   short sVar1;
   uint uVar2;
-  int iVar3;
+  u8 *iVar3;
   
-  iVar3 = *(int *)(param_1 + 0x44);
+  iVar3 = *(u8 **)(param_1 + 0x44);
   uVar2 = (uint)(short)*(undefined4 *)(param_2 + 4);
   sub_DllField_00001048();
-  iVar3 = *(int *)(iVar3 + 0x90);
+  iVar3 = *(u8 **)(iVar3 + 0x90);
   if (uVar2 == 0xffffffff) {
     if (*(int *)(iVar3 + 0x10) == 0) {
       uVar2 = 0;

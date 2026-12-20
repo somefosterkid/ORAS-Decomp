@@ -12,7 +12,7 @@ struct Unk_F36Out4 {
 
 struct Unk_F36Src20 {
     u8 m_pad0[0x20];
-    u8 m_unk20; // +0x20
+    u8 m_20; // +0x20
 };
 
 struct Unk_F36State23C {
@@ -23,7 +23,7 @@ struct Unk_F36State23C {
 };
 
 struct Unk_F36Sub {
-    u32 m_unk0;
+    u32 m_0;
 };
 
 struct Unk_F36Holder1C {

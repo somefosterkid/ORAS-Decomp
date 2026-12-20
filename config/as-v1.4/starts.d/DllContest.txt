@@ -1,2 +1,2 @@
-DllContest 00003368
-DllContest 00006738
+DllContest 00003368  # g6t992 unscoped: as:frag,prev,ptr or:frag,prev,ptr
+DllContest 00006738  # scope g6t893 as:btail,prev,push or:btail,prev,push

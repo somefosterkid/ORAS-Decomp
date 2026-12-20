@@ -5,9 +5,9 @@
 
 struct TownmapState {
     u8 m_pad00[0x7c];
-    bool m_unk7c;
+    bool m_7c;
     u8 m_pad7d[0xf];
-    u16 m_unk8c;
+    u16 m_8c;
 };
 
 #endif

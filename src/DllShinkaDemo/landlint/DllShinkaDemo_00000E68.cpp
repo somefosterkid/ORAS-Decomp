@@ -9,6 +9,7 @@
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00000E68_Arg2.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00000E68_var_r5_0.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00000E68_var_r5.h"
+#include "gdata/DllShinkaDemo.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -23,7 +24,6 @@ extern "C" s32 sub_DllShinkaDemo_000002B8(...);
 
 
 
-extern s32 data_DllShinkaDemo_000040C0;
 
 extern "C" void sub_DllShinkaDemo_00000E68(Unk_sub_DllShinkaDemo_00000E68_Arg0 *arg0, s32 arg1, Unk_sub_DllShinkaDemo_00000E68_Arg2 *arg2) {
     u8 **temp_r0;

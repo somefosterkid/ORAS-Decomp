@@ -4,7 +4,7 @@
 #include "proto/sub_DllContestPhoto_000004F0.h"
 #include "proto/sub_DllContestPhoto_000004F8.h"
 #include "proto/sub_DllContestPhoto_000004D8.h"
-#include "DllContestPhoto/Unk_sub_DllContestPhoto_00000E68_Arg0.h"
+#include "DllContestPhoto/Unk_DllContestPhoto_struct_00000E68.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -20,7 +20,7 @@ extern "C" s32 sub_DllContestPhoto_000004E8(...);
 
 
 
-extern "C" void sub_DllContestPhoto_00000E68(Unk_sub_DllContestPhoto_00000E68_Arg0 *arg0) {
+extern "C" void sub_DllContestPhoto_00000E68(Unk_DllContestPhoto_struct_00000E68 *arg0) {
     s32 temp_r0;
     s32 temp_r4;
     s32 temp_r4_2;

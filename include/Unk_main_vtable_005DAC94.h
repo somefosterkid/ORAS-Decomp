@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DAC48;
+
 // module code.bin; vtable of 2 slots
 // RTTI: nn::nex::WKHandle
 //   base nn::nex::DOHandle at +0x4
@@ -14,9 +16,13 @@ public:
     virtual void vf1();  // slot 1
     u8 unk_4[0x4];
     void * m_8;  // +0x8, 1 fn
-    u8 unk_C[0xc];
+    u8 unk_C[0x4];
+    Unk_main_vtable_005DAC48 *m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u8 unk_14[0x4];
     u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0xc];
+    u8 unk_1C[0x4];
+    Unk_main_vtable_005DAC48 *m_20;  // fieldinfer: +0x20, 1 fn (asm)
+    u8 unk_24[0x4];
     u32 m_28;  // +0x28, 1 fn
     u8 unk_2C[0x4];
     void * m_30;  // +0x30, 1 fn

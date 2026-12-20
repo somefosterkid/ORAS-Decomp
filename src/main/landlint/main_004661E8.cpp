@@ -86,7 +86,7 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" void sub_main_004661E8(s32 arg0, s32 arg1, u32 arg2) {
+extern "C" void sub_main_004661E8(s32 arg0, void *arg1, u32 arg2) {
     if (arg2 >= 6U) {
         sub_main_0014EA9C(0, 0, 0);
         return;

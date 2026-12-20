@@ -18,7 +18,7 @@ extern "C" bool sub_DllGts_00009B94(Unk_sub_DllGts_00009B94_Arg0 *param_1, u32 p
   }
   bVar1 = iVar2 == 0;
   if (!bVar1 && piVar3 != 0) {
-    (**(code **)(*piVar3 + 8))(piVar3,0);
+    (**(code **)(*(u8 **)piVar3 + 8))(piVar3,0);
   }
   if (!(bVar1 || piVar3 == 0)) return 0; return 1;
 }

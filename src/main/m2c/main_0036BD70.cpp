@@ -1,6 +1,7 @@
 //@flags: fpregO2
 //! 0x0036BFFC sub_main_0036BFFC
 #include "types.h"
+#include "Unk_main_vtable_005DD4E0.h"
 #include "proto/sub_main_00132C40.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -90,7 +91,7 @@ extern "C" s32 sub_main_0036BFFC(u8 *arg0, s32 arg1, s32 arg2) {
     s32 var_r0;
     s8 temp_r0;
 
-    var_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x28)(arg0);
+    var_r0 = reinterpret_cast<Unk_main_vtable_005DD534 *>(arg0)->vf10();
     if (var_r0 != 0) {
         sp0 = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = sub_main_00132C40(arg0 + 0x10, &sp0, arg1, arg2);

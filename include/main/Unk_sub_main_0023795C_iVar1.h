@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_0023795C_iVar1 {
     u8 pad_0[8];
-    s32 m_8;
+    u8 *m_8;
     u32 m_C;
 };
 

@@ -26,9 +26,20 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 2 fn
-    u8 unk_8[0x10];
+    u8 unk_8[0x4];
+    u32 m_c;  // +0xc, 1 fn
+    u8 unk_10[0x4];
+    u32 m_14;  // +0x14, 1 fn
     Unk_main_vtable_005DC238_Poly *m_18;  // +0x18, 2 fn, slots called 0x8,0xc
+    u32 m_1c;  // +0x1c, 1 fn
+    f32 m_20;  // +0x20, 1 fn
+    f32 m_24;  // +0x24, 1 fn
+    u32 m_28;  // +0x28, 1 fn
+    u32 m_2c;  // +0x2c, 1 fn
+    u32 m_30;  // +0x30, 1 fn
+    u32 m_34;  // +0x34, 1 fn
+    u8 m_38;  // +0x38, 1 fn
 };
 
-// 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x39 bytes (highest member seen); allocation sites disagree or are absent
 #endif

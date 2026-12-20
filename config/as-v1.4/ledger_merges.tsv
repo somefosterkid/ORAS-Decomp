@@ -1,0 +1,7 @@
+# g6t992: matched rows removed by fnmerge --unmatch: where symbol head (a case piece / cut head merged into its
+# whole function; gate.py accepts the removal only when the row left the table or its span grew)
+0x0031E0D0 sub_0031E0D0 0x0031DF44
+0x003FBB70 sub_003FBB70 0x003FBA14
+DllContest:0x00002F68 f_DllContest_00002F68 DllContest:0x000028F4
+DllField:0x00021AE4 f_DllField_00021AE4 DllField:0x000219FC
+DllField:0x00053C5C f_DllField_00053C5C DllField:0x00053BDC

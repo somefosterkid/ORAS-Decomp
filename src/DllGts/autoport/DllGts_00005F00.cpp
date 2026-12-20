@@ -18,13 +18,13 @@ extern "C" undefined4 sub_DllGts_00005F00(u8 *param_1)
   int iVar1;
   int iVar2;
   
-  iVar1 = sub_DllGts_00000514(*(undefined4 *)(*(int *)(param_1 + 0x10) + 0x10));
-  iVar2 = sub_DllGts_0000051C(*(undefined4 *)(*(int *)(param_1 + 0x10) + 0x10));
+  iVar1 = sub_DllGts_00000514(*(undefined4 *)(*(u8 **)(param_1 + 0x10) + 0x10));
+  iVar2 = sub_DllGts_0000051C(*(undefined4 *)(*(u8 **)(param_1 + 0x10) + 0x10));
   sub_DllGts_000103C4(*(undefined4 *)(param_1 + 0xe4),iVar1,iVar2 + iVar1);
-  sub_DllGts_00010210(*(undefined4 *)(*(int *)(param_1 + 0x14) + 8),*(undefined4 *)(param_1 + 0xe4))
+  sub_DllGts_00010210(*(undefined4 *)(*(u8 **)(param_1 + 0x14) + 8),*(undefined4 *)(param_1 + 0xe4))
   ;
-  sub_DllGts_00000524(*(undefined4 *)(*(int *)(param_1 + 0x10) + 0x10),
-                      *(undefined4 *)(*(int *)(param_1 + 0x14) + 0x1c));
+  sub_DllGts_00000524(*(undefined4 *)(*(u8 **)(param_1 + 0x10) + 0x10),
+                      *(undefined4 *)(*(u8 **)(param_1 + 0x14) + 0x1c));
   *(undefined1 *)(param_1 + 0xe0) = 0;
   return 0x2a;
 }

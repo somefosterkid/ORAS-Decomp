@@ -2,27 +2,20 @@
 #define UNK_MAIN_VTABLE_005DE89C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE8D4.h"
 
-// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
-// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
-// from what the code does with them (loaded and dereferenced; the class of the function called with it).
-// Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005DE8D4
-
-// g6t397: table entry, 12 bytes (matched 0013DA98 writes m_4 and m_8, passes m_0 to a callee)
-struct Unk_main_vtable_005DE89C_Entry {
-    u32 m_0;
-    u32 m_4;
-    u16 m_8;
-    u16 pad_a;
-};
-
-struct Unk_main_vtable_005DE89C {
-    virtual ~Unk_main_vtable_005DE89C();   // slots 0 and 1
-    virtual void vf2();
-
-    u32 m_4;    // +0x4 (g6t397) entry count (matched 0013DA98: index < m_4)
-    Unk_main_vtable_005DE89C_Entry *m_8;  // +0x8 (g6t397) table of m_4 entries, stride 0xc
-    void* m_c;   // +0xc [ldr]
+// pml::pokepara::PokemonParam (the game's RTTI name), single public base pml::pokepara::CoreParam
+// (Unk_main_vtable_005DE8D4) at +0.  g6t879, fused from the game:
+//   size 0x10 = the base's: the objects its four constructors (as-rev2 003B2470/24C0/2540/25D0) build are allocated
+//   with 0x10 bytes, and no function of the 240-parameter object cluster accesses past +0xc; the class adds no data
+//   member (the base holds +0x4, +0x8 and the +0xc accessor object).
+//   vtable (3 slots, all overridden): 0 = 0012FDC0 (calls the base's slot 0 first), 1 = 003B5B34 and 2 = 003B28CC (the destructor pair).
+// Larger objects that guesses once typed with this class are their own classes now (config/g6/layout_veto.json):
+// the battle object that points to one at +0 is Unk_DllBattle_struct_00005E64_A1, the entry-table object of
+// 0013DA98 is Unk_main_struct_00120D7C.
+struct Unk_main_vtable_005DE89C : public Unk_main_vtable_005DE8D4 {
+    virtual void Load(Unk_main_vtable_005DE8D4_Record* record);   // slot 0
+    virtual ~Unk_main_vtable_005DE89C();                          // slots 1 and 2 (deleting: what owners call at +0x8)
 };
 
 #endif

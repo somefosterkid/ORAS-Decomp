@@ -1,4 +1,4 @@
-DllSkyTrip 00002384
-DllSkyTrip 00005B5C
-DllSkyTrip 000079F8
-DllSkyTrip 0000C0A8
+DllSkyTrip 00002384  # scope g6t893 as:prev,push or:prev,push
+DllSkyTrip 00005B5C  # scope g6t893 as:btail,prev,ptr,push or:btail,prev,ptr,push
+DllSkyTrip 000079F8  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllSkyTrip 0000C0A8  # scope g6t893 as:prev,push or:prev,push

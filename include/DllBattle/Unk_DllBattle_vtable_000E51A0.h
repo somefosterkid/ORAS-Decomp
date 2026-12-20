@@ -1,10 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E51A0_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E51A0_H
 
 #include "types.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
 struct Unk_DllBattle_vtable_000E51A0_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
@@ -48,7 +49,7 @@ public:
     Unk_DllBattle_vtable_000E51A0_Poly *m_4;  // +0x4, 2 fn, slots called 0x64
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0x8];
-    void * m_14;  // +0x14, 1 fn
+    Unk_DllField_vtable_00107604 *m_14;  // classgrow: game access sites: was void *
     u8 unk_18[0xa4];
     void * m_bc;  // +0xbc, 2 fn
     void * m_c0;  // +0xc0, 2 fn
@@ -79,13 +80,13 @@ public:
     u8 unk_118[0x4];
     f32 m_11c;  // +0x11c, 1 fn
     u32 m_120;  // +0x120, 2 fn
-    u32 m_124;  // +0x124, 2 fn
-    u32 m_128;  // +0x128, 2 fn
-    u32 m_12c;  // +0x12c, 2 fn
+    f32 m_124;  // +0x124, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_128;  // +0x128, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_12c;  // +0x12c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_130;  // +0x130, 2 fn
-    u32 m_134;  // +0x134, 2 fn
-    u32 m_138;  // +0x138, 2 fn
-    u32 m_13c;  // +0x13c, 2 fn
+    f32 m_134;  // +0x134, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_138;  // +0x138, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_13c;  // +0x13c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_140;  // +0x140, 1 fn
     f32 m_144;  // +0x144, 1 fn
     f32 m_148;  // +0x148, 1 fn

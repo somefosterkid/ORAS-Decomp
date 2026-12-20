@@ -25,6 +25,23 @@ public:
     virtual void vf14();  // slot 14, DllHologramMail:0000B2EC
     u32 m_4;  // typeinfer: +0x4, 2 fn
     u32 m_8;  // typeinfer: +0x8, 2 fn
+    u8 unk_C[0x81e8];
+    u32 m_81f4;  // +0x81f4, classgrow: game access sites
+    u8 unk_81F8[0x108];
+    void *m_8300;  // +0x8300, classgrow: game access sites
+    u32 m_8304;  // +0x8304, classgrow: game access sites
+    u32 m_8308;  // +0x8308, classgrow: game access sites
+    u8 unk_830C[0x4];
+    void *m_8310;  // +0x8310, classgrow: game access sites
+    u8 m_8314;  // +0x8314, classgrow: game access sites
+    u8 unk_8315[0xb];
+    u8 m_8320;  // +0x8320, classgrow: game access sites
+    u8 unk_8321[0x3];
+    void *m_8324;  // +0x8324, classgrow: game access sites
+    u32 m_8328;  // +0x8328, classgrow: game access sites
+    u8 unk_832C[0x18];
+    u8 m_8344;  // +0x8344, classgrow: game access sites
+    u8 unk_8345[0x3];
 };
 
 // 32-bit build: the object is at least 0x4 bytes (highest member seen).

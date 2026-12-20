@@ -13,8 +13,8 @@ class Unk_main_vtable_005DD2CC : public Unk_main_vtable_005DD084 {
 public:
     virtual ~Unk_main_vtable_005DD2CC();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
+    virtual void vf4(u32 a1);  // slot 4 (overrides the base)
+    virtual void vf5(u32 a1, u32 a2);  // slot 5 (overrides the base)
     void * m_6c;  // +0x6c, 3 fn
     u8 m_70;  // +0x70, 1 fn
     u8 m_71;  // +0x71, 1 fn

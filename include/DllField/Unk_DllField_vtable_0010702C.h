@@ -34,11 +34,13 @@ public:
     virtual void vf3();  // slot 3, DllField:000139E8
     virtual ~Unk_DllField_vtable_0010702C();  // slots 4,5 (D1,D0), DllField:00013ECC
     Unk_DllField_vtable_0010702C_Poly *m_4;  // +0x4, 6 fn, slots called: 0x18
-    u8 unk_8[0x18];
+    u8 unk_8[0x4];
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u8 unk_10[0x10];
     Unk_DllField_Flagged *m_20;  // +0x20, 4 fn
-    u8 unk_24[0x1];
+    u8 m_24;  // +0x24, classgrow: game access sites
     u8 m_25;  // +0x25, 4 fn
-    u8 unk_28[0x4];  // typeinfer: highest offset the code touches
+    u32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
 };
 
 // 32-bit build: the object is at least 0x26 bytes (highest member seen).

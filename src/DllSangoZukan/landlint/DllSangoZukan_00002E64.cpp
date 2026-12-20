@@ -3,7 +3,7 @@
 #include "proto/sub_DllSangoZukan_000027F4.h"
 #include "proto/sub_DllSangoZukan_00002AB8.h"
 #include "proto/sub_DllSangoZukan_00002EB4.h"
-#include "DllSangoZukan/Unk_sub_DllSangoZukan_00002E64_Arg0.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030AA8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -12,7 +12,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_DllSangoZukan_00002E64(Unk_sub_DllSangoZukan_00002E64_Arg0 *arg0) {
+extern "C" s32 sub_DllSangoZukan_00002E64(Unk_DllSangoZukan_vtable_00030AA8 *arg0) {
     s32 temp_r1;
 
     temp_r1 = arg0->m_34;

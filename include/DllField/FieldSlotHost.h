@@ -30,7 +30,13 @@ struct FieldSlotHost {
     u32 m_4;
     u32 m_8;
     void* m_c;
-    u8 unk_10[0x18];
+    u8 unk_10[0xd];
+    u8 m_1d;  // fieldinfer: +0x1d, 3 fn (asm)
+    u8 m_1e;  // fieldinfer: +0x1e, 3 fn (asm)
+    u8 m_1f;  // fieldinfer: +0x1f, 3 fn (asm)
+    u8 unk_20[0x3];
+    u8 m_23;  // fieldinfer: +0x23, 1 fn (asm)
+    u8 unk_24[0x4];
     u32 m_28;
     Unk_DllField_vtable_001074DC* m_2c;
     FieldSlotObj* m_30[16];

@@ -19,15 +19,15 @@ extern "C" undefined4 sub_DllPssAssistPower_000020B0(uint param_1,int param_2)
   }
   if (piVar1 != (int *)0x0 && param_1 != 1) {
     if (param_2 == 0x32) {
-      (**(code **)(*piVar1 + 0xc))(piVar1,0);
+      (**(code **)(*(u8 **)piVar1 + 0xc))(piVar1,0);
       return 0;
     }
     if (param_2 == 0x45) {
-      (**(code **)(*piVar1 + 0xc))(piVar1,1);
+      (**(code **)(*(u8 **)piVar1 + 0xc))(piVar1,1);
       return 0;
     }
     if (param_2 == 0x4f) {
-      (**(code **)(*piVar1 + 0xc))(piVar1,2);
+      (**(code **)(*(u8 **)piVar1 + 0xc))(piVar1,2);
       return 0;
     }
   }

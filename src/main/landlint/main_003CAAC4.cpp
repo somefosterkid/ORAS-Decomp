@@ -10,7 +10,7 @@ typedef unsigned long long u64;
 
 
 #include "glob/Unk_data_005F45BC.h"
-extern Unk_data_005F45BC data_005F45BC;
+#include "gdata/main/glob_Unk_data_005F45BC.h"
 
 extern "C" void sub_main_003CAAC4(Unk_sub_main_003CAAC4_Arg0 *arg0) {
     if (arg0 != 0) {

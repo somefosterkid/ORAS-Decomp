@@ -1,8 +1,13 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DED60_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DED60_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DED90.h"
+#include "Vec3.h"
+#include "main/Vec3Zero.h"
+#include "proto/sub_001235A8.h"
+#include <stddef.h>
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DED60_Poly {
@@ -18,8 +23,22 @@ struct Unk_main_vtable_005DED60_Poly {
 // module code.bin; vtable of 10 slots
 // RTTI: ...::BaseMotionCharacter
 //   base proj::motion::Motion at +0x0 (Unk_main_vtable_005DED90)
-class Unk_main_vtable_005DED60 {
+class Unk_main_vtable_005DED60 : public Unk_main_vtable_005DED90 {
 public:
+    // g6t1001: the heap operator new (null-checked: throw()) and the constructor inlined at code.bin 0x0047302C
+    static void *operator new(size_t size, void *heap) throw() { return sub_001235A8(size, heap); }
+    Unk_main_vtable_005DED60()
+    {
+        m_174 = 0;
+        m_178 = 0.0f;
+        { const Vec3 &z = Vec3Zero(); m_150.x = z.x; m_150.y = z.y; m_150.z = z.z; }
+        { const Vec3 &z = Vec3Zero(); m_15c.x = z.x; m_15c.y = z.y; m_15c.z = z.z; }
+        m_168.x = 1.0f; m_168.y = 1.0f; m_168.z = 1.0f;
+        m_180 = 0;
+        { const Vec3 &z = Vec3Zero(); m_184.x = z.x; m_184.y = z.y; m_184.z = z.z; }
+        { const Vec3 &z = Vec3Zero(); m_190.x = z.x; m_190.y = z.y; m_190.z = z.z; }
+        m_19c.x = 1.0f; m_19c.y = 1.0f; m_19c.z = 1.0f;
+    }
     virtual ~Unk_main_vtable_005DED60();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
@@ -29,43 +48,19 @@ public:
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
-    u8 unk_4[0x22];
-    u8 m_26;  // +0x26, 3 fn
-    u8 unk_27[0x15];
-    u32 m_3c;  // +0x3c, 2 fn
-    u32 m_40;  // +0x40, 1 fn
-    u32 m_44;  // +0x44, 1 fn
-    u8 unk_48[0x2];
-    u16 m_4a;  // +0x4a, 1 fn
-    u16 m_4c;  // +0x4c, 2 fn
-    u16 m_4e;  // +0x4e, 1 fn
-    u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0x3];
-    u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
-    u8 unk_5C[0x4];
-    u32 m_60;  // +0x60, 2 fn
-    u8 unk_64[0x10];
-    u8 m_74;  // +0x74, 2 fn
-    u8 unk_75[0x3];
-    u32 m_78;  // +0x78, 2 fn
-    u8 m_7c;  // +0x7c, 2 fn
-    u8 unk_7D[0x63];
-    Unk_main_vtable_005DED60_Poly *m_e0;  // +0xe0, 1 fn, slots called 0x18
-    u8 unk_E4[0x20];
-    u32 m_104;  // +0x104, 1 fn
-    u32 m_108;  // +0x108, 1 fn
-    u8 unk_10C[0x4];
-    u32 m_110;  // +0x110, 1 fn
-    u8 unk_114[0x14];
-    f32 m_128;  // +0x128, 1 fn
-    u8 unk_12C[0x14];
-    u32 m_140;  // +0x140, 1 fn
-    u8 unk_144[0x5];
-    u8 m_149;  // +0x149, 1 fn
-    u8 unk_14A[0x2a];
+    u8 unk_14e[0x2];
+    Vec3 m_150;  // +0x150 g6t1001: two zero, zero, one vector sets (a transform: translate, rotate, scale?)
+    Vec3 m_15c;
+    Vec3 m_168;
     u32 m_174;  // +0x174, 2 fn
+    f32 m_178;
+    u8 unk_17C[0x4];
+    u8 m_180;
+    u8 unk_181[0x3];
+    Vec3 m_184;
+    Vec3 m_190;
+    Vec3 m_19c;
 };
 
-// 32-bit layout: at least 0x178 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x1A8 bytes (g6t1001: code.bin 0x0047302C allocates 0x1A8); was: at least 0x178 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLUSPASSAGE_VTABLE_000034E0_H
 #define INCLUDE_UNK_DLLUSPASSAGE_VTABLE_000034E0_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSPassage_vtable_000034E0_Poly {
@@ -30,7 +31,7 @@ struct Unk_DllUSPassage_vtable_000034E0_Poly {
 // module DllUSPassage; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
-class Unk_DllUSPassage_vtable_000034E0 {
+class Unk_DllUSPassage_vtable_000034E0 : public Unk_iface_field_FieldUniqueSequence {
 public:
     Unk_DllUSPassage_vtable_000034E0();  // ctor DllUSPassage:00001EF0
     virtual void vf0();  // slot 0

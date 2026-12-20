@@ -1,5 +1,6 @@
 //! DllStatus:0x00000C58 sub_DllStatus_00000C58
 #include "types.h"
+#include "gdata/DllStatus.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,6 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllStatus_00000180(void* dst, const void* src, u32 size);
 extern "C" s32 sub_DllStatus_00000188(void *, u32, u32, u32, u32, u32);
-extern s32 data_DllStatus_000108BC;
 
 extern "C" void sub_DllStatus_00000C58(void *arg0) {
     sub_DllStatus_00000180(arg0, &data_DllStatus_000108BC, 0x44);

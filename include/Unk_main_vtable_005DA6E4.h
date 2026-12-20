@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DA6E4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D787C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DA6E4_Poly {
@@ -24,7 +25,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     Unk_main_vtable_005DA6E4_Poly *m_4;  // +0x4, 2 fn, slots called 0xc
-    void * m_8;  // +0x8, 1 fn
+    Unk_main_vtable_005D787C *m_8;  // +0x8, 1 fn
     u8 unk_C[0x18];
     u32 m_24;  // +0x24, 1 fn
     u16 m_28;  // +0x28, 1 fn

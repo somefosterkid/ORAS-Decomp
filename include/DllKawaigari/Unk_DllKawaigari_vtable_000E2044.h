@@ -14,5 +14,5 @@ public:
     virtual ~Unk_DllKawaigari_vtable_000E2044();  // slots 0,1
 };
 
-// 32-bit layout: at least 0x1ed bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x1f0 bytes (highest member seen); allocation sites disagree or are absent
 #endif

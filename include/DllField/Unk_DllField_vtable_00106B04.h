@@ -5,6 +5,8 @@
 #include "DllField/Unk_DllField_vtable_00107190.h"
 #include "Unk_main_vtable_005DD490.h"
 
+class Unk_DllGts_vtable_00020780;
+
 // A Unk_DllField_vtable_00107190 that also owns a heap object at +0x24. Names guessed; only the
 // offsets are the game's.
 class Unk_DllField_vtable_00106B04 : public Unk_DllField_vtable_00107190 {
@@ -16,9 +18,24 @@ public:
     virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
-    u32 m_unk20;
+    u32 m_20;
     Unk_main_vtable_005DD490 m_heap;
-    u8 unk_3C[0x3a];  // typeinfer: highest offset the code touches
+    u32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
+    u32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
+    void *m_44;  // fieldinfer: +0x44, 2 fn (asm)
+    void *m_48;  // fieldinfer: +0x48, 2 fn (asm)
+    u8 unk_4C[0x10];
+    void *m_5c;  // fieldinfer: +0x5c, 2 fn (asm)
+    Unk_DllGts_vtable_00020780 *m_60;  // fieldinfer: +0x60, 7 fn (asm)
+    void *m_64;  // fieldinfer: +0x64, 4 fn (asm)
+    u32 m_68;  // fieldinfer: +0x68, 2 fn (asm)
+    u8 m_6c;  // fieldinfer: +0x6c, 2 fn (asm)
+    u8 m_6d;  // fieldinfer: +0x6d, 1 fn (asm)
+    u8 m_6e;  // fieldinfer: +0x6e, 2 fn (asm)
+    u8 unk_6F[0x1];
+    u32 m_70;  // fieldinfer: +0x70, 1 fn (asm)
+    u8 m_74;  // fieldinfer: +0x74, 2 fn (asm)
+    u8 m_75;  // fieldinfer: +0x75, 2 fn (asm)
 };
 
 #endif

@@ -25,9 +25,9 @@ extern "C" void sub_DllSangoZukan_0001BAEC(Unk_DllSangoZukan_vtable_00030FAC *pa
   sub_DllSangoZukan_000004F0(uVar1,uVar2);
   uVar2 = sub_DllSangoZukan_000004E8(*(undefined4 *)(param_1->m_link284->unk_0 + 8),1);
   uVar1 = sub_DllSangoZukan_000004F0(uVar1,uVar2);
-  if (*(int *)(param_1->unk_288 + 0x34) != 0) {
+  if (param_1->m_2bc != 0) {
     sub_DllSangoZukan_00000500
-              (*(int *)(param_1->unk_288 + 0x34),*(undefined4 *)(param_1->m_link284->unk_0 + 8),1,
+              (param_1->m_2bc,*(undefined4 *)(param_1->m_link284->unk_0 + 8),1,
                uVar1,0);
   }
   return;

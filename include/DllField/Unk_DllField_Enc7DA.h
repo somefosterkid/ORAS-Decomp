@@ -43,7 +43,7 @@ struct Unk_DllField_Eff7DA {
     u8 m_80;
     u8 m_81;
     s8 m_82;
-    u8 m_unk83;
+    u8 m_83;
     s32 m_84;
     u8 m_88;
     u8 m_89;
@@ -51,7 +51,7 @@ struct Unk_DllField_Eff7DA {
     u8 m_8B;
     u16 m_8C;
     u16 m_8E;
-    u8 m_unk90;
+    u8 m_90;
     u8 m_91;
     u8 m_92;
     u8 m_93;
@@ -59,7 +59,7 @@ struct Unk_DllField_Eff7DA {
     u8 m_unk95[3];
     s32 m_98;
     u8 m_9C;
-    u8 m_unk9D;
+    u8 m_9d;
     s16 m_9E;
     u32 m_A0;
 };

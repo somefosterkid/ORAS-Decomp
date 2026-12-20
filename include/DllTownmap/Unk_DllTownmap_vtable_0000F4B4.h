@@ -8,6 +8,7 @@
 
 // Polymorphic helper object reached through members of Unk_DllTownmap_vtable_0000F4B4: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
+struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
 struct Unk_DllTownmap_vtable_0000F4B4_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -27,7 +28,7 @@ public:
     virtual void vf8();  // slot 8, DllTownmap:0000A594
     virtual void vf9();  // slot 9, DllTownmap:0000A55C
     virtual void vf10();  // slot 10, DllTownmap:00000A64
-    virtual void vf11();  // slot 11, DllTownmap:0033D5F0
+    virtual void vf11(u32 a1, u32 a2);  // slot 11, DllTownmap:0033D5F0
     virtual void vf12(u32 a1);  // slot 12, DllTownmap:00009ACC; parameters: lower bound from its code
     virtual void vf13(u32 a1);  // slot 13, DllTownmap:00009BE4; parameters: lower bound from its code
     u8 unk_4[0xc];
@@ -48,17 +49,17 @@ public:
     u32 m_74;  // +0x74, 2 fn
     u8 unk_78[0x4];
     u32 m_7c;  // +0x7c, 1 fn
-    u8 unk_80[0x4];
+    Unk_DllField_vtable_00107604 *m_80;  // +0x80, classgrow: game access sites
     u32 m_84;  // typeinfer: +0x84, 1 fn
     u32 m_88;  // typeinfer: +0x88, 1 fn
-    u32 m_8c;  // typeinfer: +0x8c, 1 fn
+    f32 m_8c;  // typeinfer: +0x8c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_90[0xc];
-    u32 m_9c;  // typeinfer: +0x9c, 2 fn
+    f32 m_9c;  // typeinfer: +0x9c, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_a0;  // typeinfer: +0xa0, 2 fn
-    u32 m_a4;  // typeinfer: +0xa4, 2 fn
-    u32 m_a8;  // typeinfer: +0xa8, 1 fn
-    u32 m_ac;  // typeinfer: +0xac, 1 fn
-    u32 m_b0;  // +0xb0, 1 fn
+    f32 m_a4;  // typeinfer: +0xa4, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_a8;  // typeinfer: +0xa8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_ac;  // typeinfer: +0xac, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_b0;  // +0xb0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_b4;  // +0xb4, 2 fn
     f32 m_b8;  // +0xb8, 1 fn
     u8 m_bc;  // +0xbc, 1 fn
@@ -80,7 +81,11 @@ public:
     u8 unk_F0[0x1];
     u8 m_f1;  // typeinfer: +0xf1, 1 fn
     u8 m_f2;  // +0xf2, 2 fn
-    u8 unk_F3[0x9];
+    u8 unk_F3[0x1];
+    u8 m_f4;  // +0xf4, classgrow: game access sites
+    u8 unk_F5[0x3];
+    u16 m_f8;  // +0xf8, classgrow: game access sites
+    s16 m_fa;  // +0xfa, classgrow: game access sites
     u8 m_fc;  // +0xfc, 3 fn
 };
 

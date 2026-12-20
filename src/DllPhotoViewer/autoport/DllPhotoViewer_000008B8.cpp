@@ -14,8 +14,8 @@ extern "C" undefined4 sub_DllPhotoViewer_000008B8(u8 *param_1)
   u8* param_1_c49 = param_1;
   int iVar1;
   
-  if (*(char *)(*(int *)(param_1 + 0x174) + 8) == '\0') {
-    iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x80);
+  if (*(char *)(*(u8 **)(param_1 + 0x174) + 8) == '\0') {
+    iVar1 = *(int *)(*(u8 **)(param_1 + 0x40) + 0x80);
     if (iVar1 != 0) {
       sub_DllPhotoViewer_000001A0(iVar1,0);
     }
@@ -23,7 +23,7 @@ extern "C" undefined4 sub_DllPhotoViewer_000008B8(u8 *param_1)
     *(undefined1 *)(param_1_c49 + 200) = 0x16;
     return 0x14;
   }
-  *(undefined4 *)(*(int *)(param_1_c49 + 0x40) + 0x88) = *(undefined4 *)(param_1_c49 + 0x178);
+  *(undefined4 *)(*(u8 **)(param_1_c49 + 0x40) + 0x88) = *(undefined4 *)(param_1_c49 + 0x178);
   return 3;
 }
 

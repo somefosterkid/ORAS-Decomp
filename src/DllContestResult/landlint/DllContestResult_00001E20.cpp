@@ -1,6 +1,6 @@
 //! DllContestResult:0x00001E20 sub_DllContestResult_00001E20
 #include "types.h"
-#include "DllContestResult/Unk_sub_DllContestResult_00001E20_Arg0.h"
+#include "DllContestResult/Unk_DllContestResultVtable_0000472C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -9,9 +9,9 @@ typedef unsigned long long u64;
 
 
 #include "m2c_pmf.h"
-extern s32 data_DllContestResult_000066B4;
+#include "gdata/DllContestResult.h"
 
-extern "C" s32 sub_DllContestResult_00001E20(Unk_sub_DllContestResult_00001E20_Arg0 *arg0) {
+extern "C" s32 sub_DllContestResult_00001E20(Unk_DllContestResultVtable_0000472C *arg0) {
 
     (((M2cPmfHost *)arg0)->*((M2cPmf *)&data_DllContestResult_000066B4)[arg0->m_c])();
     return 1;

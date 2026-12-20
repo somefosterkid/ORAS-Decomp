@@ -12,7 +12,7 @@ public:
     static void operator delete(void *p);  // the global deallocator (the D0's tail call)
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u32 field_4;  // +0x4, a guess: from 2 functions
+    void *field_4;  // +0x4, a guess: from 2 functions
     u8 unk_8[0x60];
     u32 m_68;  // typeinfer: +0x68, 1 fn
     u8 unk_6C[0x58];

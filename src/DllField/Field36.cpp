@@ -1,9 +1,10 @@
 #include "DllField/Unk_Field36.h"
+#include "gdata/DllField.h"
 
 //! DllField:0x00082FE4 f_DllField_00082FE4
 void f_DllField_00082FE4(Unk_F36Src20* a, Unk_F36Out4* out)
 {
-    out->m_val = a->m_unk20;
+    out->m_val = a->m_20;
     out->m_flag = 1;
 }
 
@@ -274,13 +275,6 @@ static u32 f36_pick(s32 n, const u8* tbl)
     sub_0014EA9C(0, 0, 0);
     return 0;
 }
-extern "C" u8 data_DllField_00141690[];
-extern "C" u8 data_DllField_00141F4D[];
-extern "C" u8 data_DllField_00141F59[];
-extern "C" u8 data_DllField_001416B1[];
-extern "C" u8 data_DllField_001416AC[];
-extern "C" u8 data_DllField_00141F41[];
-extern "C" u8 data_DllField_00141693[];
 
 //! DllField:0x0009AA80 f_DllField_0009AA80
 u32 f_DllField_0009AA80()

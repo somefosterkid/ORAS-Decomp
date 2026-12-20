@@ -1,9 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLUSPASSAGE_VTABLE_000034A0_H
 #define INCLUDE_UNK_DLLUSPASSAGE_VTABLE_000034A0_H
 
 #include "types.h"
 #include "DllSparring/Unk_DllSparring_vtable_00019638.h"
+#include "iface/Unk_iface_field_FieldUniqueSequence.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSPassage_vtable_000034A0_Poly {
@@ -77,7 +78,7 @@ struct Unk_DllUSPassage_vtable_000034A0_Poly {
 // module DllUSPassage; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
-class Unk_DllUSPassage_vtable_000034A0 {
+class Unk_DllUSPassage_vtable_000034A0 : public Unk_iface_field_FieldUniqueSequence {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -112,18 +113,18 @@ public:
     f32 m_70;  // +0x70, 1 fn
     f32 m_74;  // +0x74, 1 fn
     u32 m_78;  // +0x78, 1 fn
-    u32 m_7c;  // +0x7c, 1 fn
-    u32 m_80;  // +0x80, 1 fn
-    u32 m_84;  // +0x84, 1 fn
-    u32 m_88;  // +0x88, 1 fn
-    u32 m_8c;  // +0x8c, 1 fn
-    u32 m_90;  // +0x90, 1 fn
-    u32 m_94;  // +0x94, 1 fn
-    u32 m_98;  // +0x98, 1 fn
-    u32 m_9c;  // +0x9c, 1 fn
-    u32 m_a0;  // +0xa0, 1 fn
-    u32 m_a4;  // +0xa4, 1 fn
-    u32 m_a8;  // +0xa8, 1 fn
+    f32 m_7c;  // +0x7c, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_80;  // +0x80, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_84;  // +0x84, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_88;  // +0x88, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_8c;  // +0x8c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_90;  // +0x90, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_94;  // +0x94, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_98;  // +0x98, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_9c;  // +0x9c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_a0;  // +0xa0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_a4;  // +0xa4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_a8;  // +0xa8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_ac;  // +0xac, 2 fn
     void * m_b0;  // +0xb0, 1 fn
     u32 m_b4;  // +0xb4, 1 fn

@@ -15,7 +15,6 @@ public:
     u8 m_unk18[0x28];
     Unk_main_vtable_005DDC4C m_slot40;
     Unk_main_vtable_005DDC24 m_slot50;
-    u8 m_unk60[0xC];
     Unk_main_vtable_005DDCA0 m_slot6C;
     u8 unk_7C[0x4];  // typeinfer: object size from the allocation sites
 };

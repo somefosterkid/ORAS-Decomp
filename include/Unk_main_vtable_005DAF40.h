@@ -17,10 +17,10 @@ struct Unk_main_vtable_005DAF40_Poly {
 class Unk_main_vtable_005DAF40 : public Unk_main_vtable_005D6C50 {
 public:
     virtual ~Unk_main_vtable_005DAF40();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
-    virtual void vf6();  // slot 6 (overrides the base)
+    virtual void vf2(u32 a1);  // slot 2 (overrides the base)
+    virtual void vf3(u32 a1, u32 a2);  // slot 3 (overrides the base)
+    virtual void vf5(u32 a1, u32 a2);  // slot 5 (overrides the base)
+    virtual void vf6(u32 a1);  // slot 6 (overrides the base)
     u8 unk_8[0x8];
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x1a];

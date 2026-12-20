@@ -1,10 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLLIVECUP_VTABLE_0000BB64_H
 #define INCLUDE_UNK_DLLLIVECUP_VTABLE_0000BB64_H
 
 #include "types.h"
+#include "iface/Unk_iface_netapp_live_cup_ViewBase.h"
 
-class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllLiveCup_vtable_0000BB64_Poly {
     virtual void vf0();
@@ -17,9 +17,9 @@ struct Unk_DllLiveCup_vtable_0000BB64_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 // RTTI: ...::CardViewUpper
 //   base ...::ViewBase at +0x0
-class Unk_DllLiveCup_vtable_0000BB64 {
+class Unk_DllLiveCup_vtable_0000BB64 : public Unk_iface_netapp_live_cup_ViewBase {
 public:
-    Unk_DllLiveCup_vtable_0000BB64(Unk_DllField_vtable_00107604 *a1);  // ctor DllLiveCup:000010CC
+    Unk_DllLiveCup_vtable_0000BB64(u32 a1);  // ctor DllLiveCup:000010CC
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -30,7 +30,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     u8 unk_4[0xc];
     u32 m_10;  // +0x10, 1 fn

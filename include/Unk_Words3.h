@@ -13,9 +13,9 @@ struct Unk_Words3 {
 // holder of a word and two three-word vectors set together (Battle and Contest objects share this layout)
 struct Unk_Words3PairHolder {
     u8 m_pad00[0x88];
-    u32 m_unk88;
-    Unk_Words3 m_unk8c;
-    Unk_Words3 m_unk98;
+    u32 m_88;
+    Unk_Words3 m_8c;
+    Unk_Words3 m_98;
 };
 
 #endif

@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E61A4_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE.h"
 
 // Unk_DllBattle_vtable_000E61A4 (module DllBattle, as-rev2 vtable): generated from the code of its 9 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -15,11 +16,11 @@ struct Unk_DllBattle_vtable_000E61A4_Poly {
     virtual void vf3();
 };
 
-class Unk_DllBattle_vtable_000E61A4 {
+class Unk_DllBattle_vtable_000E61A4 : public Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE {
 public:
     Unk_DllBattle_vtable_000E61A4();  // constructor, DllBattle:000616C4
     virtual ~Unk_DllBattle_vtable_000E61A4();  // slots 0,1 (D1,D0), DllBattle:000D787C
-    virtual void vf2();  // slot 2, DllBattle:000D7C7C
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound of the slot family)
     virtual void vf3();  // slot 3, DllBattle:000D759C
     virtual void vf4();  // slot 4, DllBattle:000D7D04
     virtual void vf5();  // slot 5, DllBattle:000D7CFC

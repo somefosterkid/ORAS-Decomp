@@ -4,6 +4,7 @@
 #include "BattleTeamLink.h"
 #include "proto/_ZdlPv.h"
 #include "proto/sub_DllBattle_000001E8.h"
+#include "gdata/DllBattle.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -106,10 +107,6 @@ extern "C" s32 sub_DllBattle_00057EE0(void* a0, s32 a1);
 
 
 
-extern s32 data_DllBattle_000D8020;
-extern s32 data_DllBattle_000DACB4;
-extern s32 data_DllBattle_000DB1E8;
-extern s32 data_DllBattle_001091FC;
 
 extern "C" void sub_DllBattle_00097FE8(u8 *arg0) {
     s32 sp18[29];
@@ -156,10 +153,6 @@ extern "C" void sub_DllBattle_00097FE8(u8 *arg0) {
     sub_DllBattle_00000BA0(&sp18[0]);
 }
 
-extern s32 data_DllBattle_000D8028;
-extern s32 data_DllBattle_000DAE08;
-extern s32 data_DllBattle_000DB204;
-extern s32 data_DllBattle_00109220;
 
 //! DllBattle:0x00098960 sub_DllBattle_00098960
 extern "C" u8 *sub_DllBattle_00000540(s32 a0, s32 a1);
@@ -184,10 +177,6 @@ extern "C" s32 sub_DllBattle_00057EE0(void* a0, s32 a1);
 
 
 
-extern s32 data_DllBattle_000D8028;
-extern s32 data_DllBattle_000DAE08;
-extern s32 data_DllBattle_000DB204;
-extern s32 data_DllBattle_00109220;
 
 extern "C" void sub_DllBattle_00098960(u8 *arg0) {
     s32 sp18[29];
@@ -242,7 +231,6 @@ extern "C" s32 sub_DllBattle_00001718(s32 a0, void* a1, s32 a2, s32 a3, s32 a4, 
 extern "C" s32 sub_DllBattle_00001728(void* a0, s32 a1, s32 a2, s32 a3);
 extern "C" s32 sub_DllBattle_00056268(void* a0);
 extern "C" s32 sub_DllBattle_00056910(void* a0, s32 a1);
-extern s32 data_DllBattle_000D9294;
 
 //! DllBattle:0x00098FA4 sub_DllBattle_00098FA4
 extern "C" void sub_DllBattle_00098FA4(u8 *arg0, u8 *arg1) {

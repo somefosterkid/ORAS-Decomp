@@ -14,7 +14,7 @@ extern "C" void sub_main_003269F8(int *param_1)
   undefined1 auStack_28 [32];
   
   uVar1 = sub_main_00325BF0(auStack_28);
-  (**(code **)(*param_1 + 0x7c))(param_1,uVar1);
+  (**(code **)(*(u8 **)param_1 + 0x7c))(param_1,uVar1);
   return;
 }
 

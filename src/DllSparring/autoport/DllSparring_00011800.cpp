@@ -14,7 +14,7 @@ extern "C" void sub_DllSparring_00011800(int *param_1,undefined4 param_2,undefin
   undefined1 auStack_20 [16];
   
   sub_DllSparring_000098E0(param_3,auStack_20);
-  (**(code **)(*param_1 + 8))(param_1,param_2,auStack_20,param_4);
+  (**(code **)(*(u8 **)param_1 + 8))(param_1,param_2,auStack_20,param_4);
   return;
 }
 

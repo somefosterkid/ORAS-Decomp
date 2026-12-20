@@ -18,10 +18,10 @@ struct Unk_main_vtable_005D9410_Poly {
 //   base nn::nex::RootObject at +0x0
 class Unk_main_vtable_005D9410 : public Unk_main_RootObject {
 public:
-    Unk_main_vtable_005D9410();  // ctor code.bin:00269338
-    Unk_main_vtable_005D9410(u32 a1, u32 a2);  // ctor code.bin:00296168
+    Unk_main_vtable_005D9410();  // ctor code.bin:00269338 code.bin:00296168
     virtual ~Unk_main_vtable_005D9410();  // slots 0,1
-    u8 unk_4[0x4];
+    u8 m_4;  // fieldinfer: +0x4, 2 fn (asm)
+    u8 unk_5[0x3];
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0xc];

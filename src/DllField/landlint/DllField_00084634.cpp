@@ -1,6 +1,7 @@
 //! DllField:0x00084634 sub_DllField_00084634
 #include "types.h"
 #include "DllField/sub_DllField_00000330.h"
+#include "gdata/DllField.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,7 +85,6 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllField_00084848(...);
 
 
-extern s32 data_DllField_00142250;
 
 extern "C" void sub_DllField_00084634(s32 arg0, u32 arg1) {
     s32 arg0_c = arg0;

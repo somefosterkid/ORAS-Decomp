@@ -51,8 +51,8 @@ class Unk_DllUSContestVenue_vtable_00001078 {
 public:
     Unk_DllUSContestVenue_vtable_00001078(Unk_VenueCtx* ctx);
     virtual ~Unk_DllUSContestVenue_vtable_00001078();
-    virtual void vf2(u32 a1);  // slot 2 (typeinfer: vtable of 14 slots in the binary)
-    virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf2();  // slot 2 (typeinfer: vtable of 14 slots in the binary)
+    virtual void vf3();  // slot 3 (typeinfer: vtable of 14 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 14 slots in the binary)
     virtual void vf5();  // slot 5 (typeinfer: vtable of 14 slots in the binary)
     virtual void vf6();  // slot 6 (typeinfer: vtable of 14 slots in the binary)

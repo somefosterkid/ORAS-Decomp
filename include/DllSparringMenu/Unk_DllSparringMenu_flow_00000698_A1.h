@@ -12,11 +12,11 @@ struct Unk_DllSparringMenu_flow_00000698_A1 {
     u32 m_c;
     u32 m_10;
     s32 m_14;
-    s32 m_18;
+    void *m_18;  // fieldinfer: was s32, 6 fn (asm)
     u8 m_pad0[0x4];
     s32 m_20;
     s32 m_24;
-    s32 m_28;
+    void *m_28;  // fieldinfer: was s32, 8 fn (asm)
     u8 m_pad1[0x4];
     s32 m_30;
     u8 m_pad2[0xC];

@@ -15,9 +15,9 @@ extern "C" s32 sub_DllField_00081BE4(...);
 
 
 extern "C" u32 sub_DllField_000466B8(FieldEventState *arg0) {
-    sub_DllField_00081BE4(arg0, arg0->m_unk0a, 2, 1, 0xC);
-    sub_DllField_00001F00(arg0->m_unk00, 0x49);
-    sub_DllField_00001D30(arg0->m_unk00, 0x200000);
-    sub_DllField_00002138(arg0->m_unk00);
+    sub_DllField_00081BE4(arg0, arg0->m_a, 2, 1, 0xC);
+    sub_DllField_00001F00(arg0->m_0, 0x49);
+    sub_DllField_00001D30(arg0->m_0, 0x200000);
+    sub_DllField_00002138(arg0->m_0);
     return 1;
 }

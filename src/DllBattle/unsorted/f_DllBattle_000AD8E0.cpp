@@ -1,8 +1,8 @@
 #include "types.h"
+#include "gdata/DllBattle.h"
 
 // The table's name and meaning are guesses: only its address is the game's.
 
-extern const u16 data_DllBattle_000DB5EA[6]; // six ids (guess)
 
 // whether id is one of the six in the table
 //! DllBattle:0x000AD8E0 f_DllBattle_000AD8E0

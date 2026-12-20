@@ -1,1 +1,1 @@
-DllPssCharaMenu 000026C4
+DllPssCharaMenu 000026C4  # scope g6t893 as:prev,push or:prev,push

@@ -1,6 +1,13 @@
 # code.bin@001C6C6C: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_main_vtable_005D4794C1Ev = code.bin:0x001E7D04
+_ZN24Unk_main_vtable_005D4794C2Ev = code.bin:0x001E7D04
+_ZN29Unk_DllPCMenu_vtable_00003478C2Ev = code.bin:0x001E7D04
+_ZN31Unk_DllDendouPC_vtable_0000434CC2Ev = code.bin:0x001E7D04
 _ZN31Unk_DllWazaOboe_vtable_00007AE0C2Ev = code.bin:0x001E7D04
 _ZN32Unk_DllPssConfig_vtable_00002400C2Ev = code.bin:0x001E7D04
+_ZN33Unk_DllDendouDemo_vtable_00004370C2Ev = code.bin:0x001E7D04
+_ZN35Unk_DllDialogCommon_vtable_000012ACC2Ev = code.bin:0x001E7D04
+_ZN39Unk_DllBattlePartySelectVtable_0000242CC2Ev = code.bin:0x001E7D04
 _ZN39Unk_DllPssMessageWindow_vtable_000022F8C2Ev = code.bin:0x001E7D04
 _ZN16Unk_main_Owned24D1Ev = code.bin:0x001ED894
 _ZN17Unk_main_Owned24D1Ev = code.bin:0x001ED894

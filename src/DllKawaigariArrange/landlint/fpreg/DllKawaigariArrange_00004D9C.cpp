@@ -24,7 +24,7 @@ extern "C" void sub_DllKawaigariArrange_00004D9C(Unk_sub_DllKawaigariArrange_000
   uVar1 = sub_DllKawaigariArrange_00000300(iVar3->m_c->m_4,0);
   iVar4 = iVar3->m_10;
   if ((piVar2 = iVar4->m_18) != 0) {
-    (**(code **)(*piVar2 + 4))(piVar2);
+    (**(code **)(*(u8 **)piVar2 + 4))(piVar2);
     iVar4->m_18 = 0;
   }
   sub_DllKawaigariArrange_000075F0(iVar3->m_10,uVar1,1);

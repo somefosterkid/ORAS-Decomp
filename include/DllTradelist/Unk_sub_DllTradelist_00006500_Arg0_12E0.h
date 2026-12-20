@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllTradelist_00006500_Arg0_12E0 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

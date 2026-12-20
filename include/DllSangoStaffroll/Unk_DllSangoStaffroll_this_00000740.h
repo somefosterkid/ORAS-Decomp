@@ -4,6 +4,8 @@
 
 #include "types.h"
 
+class Unk_DllField_vtable_00107604;
+
 // module DllSangoStaffroll; 9 functions pass this pointer to each other unchanged (6 unmatched), no vtable/ctor seed:
 //   00000740 0000092C 00000D28 00000EE0 00001398 000014FC 0000305C 0000348C 00003678
 class Unk_DllSangoStaffroll_this_00000740 {
@@ -41,7 +43,7 @@ public:
     u32 m_90;  // 1 fn
     u8 unk_94[0x4];
     u32 m_98;  // 2 fn
-    u32 m_9C;  // 2 fn
+    Unk_DllField_vtable_00107604 *m_9C;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 m_A0;  // 2 fn
     u8 unk_A1[0x3];
     f32 m_A4;  // 2 fn

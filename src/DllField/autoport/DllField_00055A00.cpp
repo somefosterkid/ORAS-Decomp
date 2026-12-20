@@ -18,13 +18,13 @@ extern "C" undefined4 sub_DllField_00055AA8(undefined4 param_1,u8 *param_2)
   uint uVar3;
   
   iVar1 = sub_DllField_00001048();
-  iVar2 = *(int *)(*(int *)(*(int *)(iVar1 + 0xc) + 0x48) + 0x174);
+  iVar2 = *(int *)(*(u8 **)(*(u8 **)(iVar1 + 0xc) + 0x48) + 0x174);
   if (iVar2 != 0) {
     sub_DllField_000D0AD4(iVar2,*(undefined4 *)(param_2 + 4));
     return 0;
   }
   uVar3 = *(uint *)(param_2 + 4);
-  iVar1 = **(int **)(*(int *)(iVar1 + 0xc) + 0x1c) + 0x16ab8;
+  iVar1 = **(int **)(*(u8 **)(iVar1 + 0xc) + 0x1c) + 0x16ab8;
   if ((uVar3 & 2) != 0) {
     sub_DllField_00002C18(iVar1,2);
   }

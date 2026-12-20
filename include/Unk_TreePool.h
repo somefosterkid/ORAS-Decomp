@@ -10,15 +10,15 @@ struct Unk_TreePayload {
 
 // Binary tree node: m_left (+0xC) is recursed, m_right (+8) iterated; recycled onto a free list.
 struct Unk_TreeNode {
-    u32 m_unk0;
-    u32 m_unk4;
+    u32 m_0;
+    u32 m_4;
     Unk_TreeNode* m_right;
     Unk_TreeNode* m_left;
     Unk_TreePayload m_payload;
 };
 
 struct Unk_TreePool {
-    u32 m_unk0;
+    u32 m_0;
     Unk_TreeNode* m_free;
 };
 

@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLTRAINERCASE_VTABLE_00004620_H
 #define INCLUDE_UNK_DLLTRAINERCASE_VTABLE_00004620_H
 
 #include "types.h"
+#include "iface/Unk_iface_app_trainercase_ViewController.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTrainerCase_vtable_00004620_Poly {
@@ -15,7 +16,7 @@ struct Unk_DllTrainerCase_vtable_00004620_Poly {
 // module DllTrainerCase; vtable of 13 slots
 // RTTI: ...::TrainerViewController
 //   base ...::ViewController at +0x0
-class Unk_DllTrainerCase_vtable_00004620 {
+class Unk_DllTrainerCase_vtable_00004620 : public Unk_iface_app_trainercase_ViewController {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

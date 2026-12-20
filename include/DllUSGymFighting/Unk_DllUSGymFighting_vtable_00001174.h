@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSGYMFIGHTING_VTABLE_00001174_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DDC24.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymFighting_vtable_00001174_Poly {
@@ -69,7 +70,7 @@ public:
     virtual ~Unk_DllUSGymFighting_vtable_00001174();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // slot 4 (parameters: lower bound from code)
+    virtual void vf4();  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
@@ -83,7 +84,8 @@ public:
     void * m_8;  // +0x8, 5 fn
     void * m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 3 fn
-    u8 unk_14[0x10c];
+    Unk_main_vtable_005DDC24 m_14[9];  // +0x14..0x110: H3dContent array, the destructor destroys it (g6t958)
+    u8 unk_110[0x10];
     Unk_DllUSGymFighting_vtable_00001174_Poly *m_120;  // +0x120, 1 fn, slots called 0xcc
     u8 unk_124[0xc];
     Unk_DllUSGymFighting_vtable_00001174_Poly *m_130;  // +0x130, 1 fn, slots called 0xcc

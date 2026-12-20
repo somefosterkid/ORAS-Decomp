@@ -3,26 +3,20 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D5918_H
 
 #include "types.h"
-#include "Unk_main_vtable_005D8AFC.h"
+#include "Unk_main_vtable_005D68F8.h"
 
 
 // module code.bin; vtable of 14 slots
 // RTTI: nn::nex::SessionSpace
 //   base ...::_DUPSPACE_SessionSpace at +0x0
-class Unk_main_vtable_005D5918 : public Unk_main_vtable_005D8AFC {
+class Unk_main_vtable_005D5918 : public Unk_main_vtable_005D68F8 {
 public:
     virtual ~Unk_main_vtable_005D5918();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
+    virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
 };
 

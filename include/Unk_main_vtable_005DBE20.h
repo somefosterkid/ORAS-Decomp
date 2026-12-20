@@ -32,22 +32,22 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void vf5(u32 a1);
+    virtual void vf6(u32 a1, u32 a2);
     virtual void vf7();
     virtual void vf8();
     virtual u32 GetChildCount();
     virtual Unk_main_005DBE20_Child* GetChild(u32 i);
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
+    virtual void vf11(u32 a1, u32 a2);
+    virtual void vf12(u32 a1, u32 a2);
+    virtual void vf13(u32 a1, u32 a2);
+    virtual void vf14(u32 a1, u32 a2);
+    virtual void vf15(u32 a1);
+    virtual void vf16(u32 a1);
+    virtual void vf17(u32 a1);
+    virtual void vf18(u32 a1);
+    virtual void vf19(u32 a1, u32 a2);
+    virtual void vf20(u32 a1);
     virtual void ForEachChild(void* arg);        // slot 21
     virtual Unk_main_005DBE20_Node* FindNode(void* item);   // slot 22
     virtual Unk_main_005DBE20_Node* FindNodeByKey(const u32* key);   // slot 23
@@ -59,9 +59,28 @@ public:
     virtual void vf29(u32 a1);  // slot 29 (typeinfer: vtable of 31 slots in the binary)
     virtual void vf30(u32 a1);  // slot 30 (typeinfer: vtable of 31 slots in the binary)
 
-    u8 unk_04[0x18];
+    u8 unk_4[0x4];
+    f32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_C[0x4];
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    void *m_14;  // fieldinfer: +0x14, 2 fn (asm)
+    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
     Unk_main_005DBE20_List m_list;
-    u8 unk_30[0x9d];  // typeinfer: highest offset the code touches
+    f32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
+    f32 m_34;  // fieldinfer: +0x34, 1 fn (asm)
+    f32 m_38;  // fieldinfer: +0x38, 1 fn (asm)
+    f32 m_3c;  // fieldinfer: +0x3c, 1 fn (asm)
+    f32 m_40;  // fieldinfer: +0x40, 1 fn (asm)
+    f32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
+    f32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
+    f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
+    u8 unk_50[0x60];
+    void *m_b0;  // fieldinfer: +0xb0, 2 fn (asm)
+    u8 m_b4;  // fieldinfer: +0xb4, 1 fn (asm)
+    u8 m_b5;  // fieldinfer: +0xb5, 1 fn (asm)
+    u8 m_b6;  // fieldinfer: +0xb6, 1 fn (asm)
+    u8 m_b7;  // fieldinfer: +0xb7, 2 fn (asm)
+    u8 unk_B8[0x15];
 };
 
 void sub_00126174(Unk_main_005DBE20_List* list);   // code.bin:00126174, bx lr

@@ -60,10 +60,10 @@ void f_DllHologramMail_00002A68(u8 *a0)
 //! DllHologramMail:0x00002CD4 f_DllHologramMail_00002CD4
 u32 f_DllHologramMail_00002CD4(Unk_f_DllHologramMail_00002CD4_Arg0 *a0)
 {
-    if (a0->m_unkA0 == 0) {
+    if (a0->m_a0 == 0) {
         return 1;
     }
-    u32 v0 = f_DllHologramMail_000003C8(a0->m_unkA0, (u32)0xFFFFFFFF);
+    u32 v0 = f_DllHologramMail_000003C8(a0->m_a0, (u32)0xFFFFFFFF);
     return (v0 ^ 1);
 }
 
@@ -71,7 +71,7 @@ u32 f_DllHologramMail_00002CD4(Unk_f_DllHologramMail_00002CD4_Arg0 *a0)
 u32 f_DllHologramMail_00002CF8(Unk_f_DllHologramMail_00002CF8_Arg0 *a0, u32 a1)
 {
     f_DllHologramMail_00000388(a1, (u32)0, (u32)0xFFFFFFFF, (u32)0);
-    a0->m_unkA0 = a1;
+    a0->m_a0 = a1;
     return 1;
 }
 
@@ -134,7 +134,7 @@ u32 f_DllHologramMail_00005DF4(u8 *a0, u32 a1)
     if (*(u32 *)(a0 + 128) == 0) {
         return *(u32 *)(a0 + 128);
     }
-    u32 v0 = ((u32 (*)(u32, u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 128)))))(*(u32 *)(a0 + 128), (u16)a1);
+    u32 v0 = ((*(u32 (**)(u32, u32))(*(u8 **)(*(u8 **)(a0 + 128)))))(*(u32 *)(a0 + 128), (u16)a1);
     return v0;
 }
 

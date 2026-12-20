@@ -51,9 +51,8 @@
 #include "DllField/Unk_DllField_vtable_00109124.h"
 #include "DllField/Unk_DllField_vtable_001082A8.h"
 #include "DllField/Unk_DllField_vtable_00107EC8.h"
+#include "gdata/DllField.h"
 
-extern void* data_DllField_00000720[63];
-extern void* data_DllField_0000081C[24];
 
 //! DllField:0x0004426C f_DllField_0004426C
 void f_DllField_0004426C(Unk_main_Heap* heap)

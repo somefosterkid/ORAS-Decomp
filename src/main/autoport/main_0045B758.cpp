@@ -14,10 +14,10 @@ extern "C" void sub_main_0045B95C(void)
   int *piVar2;
   
   iVar1 = sub_main_0014E380();
-  piVar2 = (int *)(**(int **)(iVar1 + 0x1c) + 0x8d40);
+  piVar2 = (int *)(*(u8 **)*(int **)(iVar1 + 0x1c) + 0x8d40);
                     /* WARNING: Could not recover jumptable at 0x0045b780. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar2 + 0x14))(piVar2,0);
+  (**(code **)(*(u8 **)piVar2 + 0x14))(piVar2,0);
   return;
 }
 

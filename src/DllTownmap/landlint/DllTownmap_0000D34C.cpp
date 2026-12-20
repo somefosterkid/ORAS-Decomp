@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllTownmap/DllTownmap_DllQuery_0000D34C.h"
+#include "gdata/DllTownmap.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllTownmap_0000D408;
 extern s32 data_DllTownmap_0000D40C;
 extern s32 data_DllTownmap_0000F650;
 extern s32 sub_DllTownmap_0000F650;
-extern void *data_DllTownmap_00013034;
 extern "C" s32 sub_DllTownmap_0000D34C(void **out, u32 sel)
 {
     switch (sel) {

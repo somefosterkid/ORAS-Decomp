@@ -11,7 +11,7 @@ struct Unk_DllUSSecretBase_flow_00004D60_A0 {
     s32 m_c;
     s32 m_10;
     u8 m_pad1[0x8];
-    s32 m_1c;
+    void *m_1c;  // fieldinfer: was s32, 1 fn (asm)
 };
 
 #endif

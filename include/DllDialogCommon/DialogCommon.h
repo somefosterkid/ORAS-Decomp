@@ -2,6 +2,8 @@
 #define DLLDIALOGCOMMON_DIALOGCOMMON_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD490.h"
+#include "HeapNew.h"
 
 // Classes of the DllDialogCommon module. Names and field meanings are guesses:
 // only the offsets and the call shapes are the game's.
@@ -27,14 +29,6 @@ struct DialogChild {
     virtual void vf9();
 };
 
-// the second base of Unk_DllDialogCommon_vtable_00001208, at +8 (an import's class: its destructor is in the loader's image)
-struct DialogMember {
-    DialogMember();
-    ~DialogMember();
-    void Release();
-    u8 unk_0[0x18];
-};
-
 // first base: vtable and the child object
 struct DialogHead {
     virtual ~DialogHead() {}
@@ -43,13 +37,22 @@ struct DialogHead {
     DialogChild* m_child;
 };
 
-struct Unk_DllDialogCommon_vtable_00001208 : DialogHead, DialogMember {
-    Unk_DllDialogCommon_vtable_00001208(DialogShared* shared);
+struct Unk_DllDialogCommon_vtable_00001208 : DialogHead {
+    // g6t964: built inline by the task ctor (DllDialogCommon:00000714) on the task's heap
+    Unk_DllDialogCommon_vtable_00001208(DialogShared* shared) {
+        m_child = 0;
+        m_flag25 = 0;
+        m_26 = 0;
+        m_shared = shared;
+        shared->m_flag8 = 0;
+        m_state = 0;
+    }
     virtual ~Unk_DllDialogCommon_vtable_00001208();
+    Unk_main_vtable_005DD490 m_heap8;  // +0x8: an app::util::Heap member (was a byte-blob 'DialogMember' base)
     DialogShared* m_shared;
     u8 m_state;
     u8 m_flag25;
-    u16 m_unk26;
+    u16 m_26;
     s32 m_counter;
     void SetFlag(int kind);
     int Step();

@@ -4,11 +4,13 @@
 
 #include "types.h"
 
+class Unk_DllGts_flow_0000F178_A0;
+
 class Unk_DllGts_vtable_00020328 {
 public:
     virtual void vf0();  // slot 0, DllGts:000026BC
     virtual void vf1();  // slot 1, DllGts:00002404
-    virtual void vf2();  // slot 2, DllGts:00002408
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2, DllGts:00002408
     virtual void vf3();  // slot 3, DllGts:000026C0
     virtual ~Unk_DllGts_vtable_00020328();
 
@@ -17,7 +19,7 @@ public:
     void * m_8;  // typeinfer: +0x8, 1 fn
     u8 unk_C[0x4];
     u32 m_10;  // typeinfer: +0x10, 1 fn
-    u32 m_14;  // typeinfer: +0x14, 1 fn
+    Unk_DllGts_flow_0000F178_A0 *m_14;  // typeinfer: +0x14, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u32 m_18;  // typeinfer: +0x18, 1 fn
     u16 m_1c;  // typeinfer: +0x1c, 1 fn
     u16 m_1e;  // typeinfer: +0x1e, 1 fn
@@ -26,17 +28,17 @@ public:
     u32 m_28;  // typeinfer: +0x28, 1 fn
     u32 m_2c;  // typeinfer: +0x2c, 1 fn
     u8 unk_30[0x98];
-    u32 m_c8;  // typeinfer: +0xc8, 1 fn
+    f32 m_c8;  // typeinfer: +0xc8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_CC[0x4];
     u32 m_d0;  // typeinfer: +0xd0, 1 fn
     u8 unk_D4[0x4];
     f32 m_d8;  // typeinfer: +0xd8, 1 fn
     u8 unk_DC[0x4];
     u32 m_e0;  // typeinfer: +0xe0, 1 fn
-    u32 m_e4;  // typeinfer: +0xe4, 1 fn
+    void *m_e4;  // typeinfer: +0xe4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_e8;  // typeinfer: +0xe8, 2 fn
     u8 unk_E9[0x7b];
-    u32 m_164;  // typeinfer: +0x164, 1 fn
+    f32 m_164;  // typeinfer: +0x164, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_168[0x4];
     u32 m_16c;  // typeinfer: +0x16c, 1 fn
     u8 unk_170[0x4];

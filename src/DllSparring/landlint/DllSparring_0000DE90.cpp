@@ -1,14 +1,14 @@
 //@flags: O2
 //! DllSparring:0x0000DE90 sub_DllSparring_0000DE90
 #include "types.h"
-#include "DllSparring/Unk_sub_DllSparring_0000DE90_Arg0.h"
+#include "DllSparring/Unk_DllSparring_struct_0000A920.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
 
 
 
-extern "C" void sub_DllSparring_0000DE90(Unk_sub_DllSparring_0000DE90_Arg0 *arg0) {
+extern "C" void sub_DllSparring_0000DE90(Unk_DllSparring_struct_0000A920 *arg0) {
     arg0->m_18 = 0.0f;
     arg0->m_c = 0;
     arg0->m_10 = 0;

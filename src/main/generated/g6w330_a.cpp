@@ -2,8 +2,8 @@
 #include "proto/sub_001235A8.h"
 #include "proto/sub_0036EEFC.h"
 #include "proto/sub_main_0036EF58.h"
+#include "gdata/main.h"
 
-extern u32 data_00580B7C[];
 extern void* sub_0011CA2C(void* p, void* heap, u32 a, u32 b);
 
 //! 0x00495278 Unk_main_0049Mgr::Step

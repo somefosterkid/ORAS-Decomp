@@ -21,8 +21,8 @@ class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC : public Unk_main_vtab
 public:
     virtual ~Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_18;  // +0x18, 3 fn, slots called 0x4,0xc,0x10
     u32 m_1c;  // +0x1c, 1 fn

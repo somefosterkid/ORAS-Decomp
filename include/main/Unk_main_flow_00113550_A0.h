@@ -14,11 +14,11 @@ struct Unk_main_flow_00113550_A0 {
     u16 m_8;
     u8 m_pad1[0x2];
     f32 m_c;
-    u32 m_10;
-    u32 m_14;
-    u32 m_18;
-    u32 m_1c;
-    u32 m_20;
+    f32 m_10;  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_14;  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_18;  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_1c;  // fieldinfer: was u32, 3 fn (asm)
+    f32 m_20;  // fieldinfer: was u32, 2 fn (asm)
     u32 m_24;
     u32 m_28;
     s32 m_2c;

@@ -16,7 +16,7 @@ extern "C" void sub_main_00469EE4(int *param_1,undefined4 param_2)
   uVar1 = sub_main_0012FC50(param_1 + 0x428);
                     /* WARNING: Could not recover jumptable at 0x00469d14. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*param_1 + 0x28))(param_1,param_2,0,uVar1 >> 1);
+  (**(code **)(*(u8 **)param_1 + 0x28))(param_1,param_2,0,uVar1 >> 1);
   return;
 }
 

@@ -10,10 +10,10 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_DllField_000E24AC(int *param_1,undefined4 param_2)
 {
-  (**(code **)(*param_1 + 0x3c))(param_1);
+  (**(code **)(*(u8 **)param_1 + 0x3c))(param_1);
                     /* WARNING: Could not recover jumptable at 0x000e2434. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*param_1 + 0x34))(param_1,param_2);
+  (**(code **)(*(u8 **)param_1 + 0x34))(param_1,param_2);
   return;
 }
 

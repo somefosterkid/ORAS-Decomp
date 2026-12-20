@@ -3,7 +3,7 @@
 #include "proto/sub_main_0014E3E4.h"
 #include "proto/sub_main_0042FA90.h"
 #include "proto/sub_main_0042FC48.h"
-#include "main/Unk_sub_main_0042FD94_Arg0.h"
+#include "Unk_main_vtable_005DFF1C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -12,7 +12,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_main_0042FD94(Unk_sub_main_0042FD94_Arg0 *arg0) {
+extern "C" void sub_main_0042FD94(Unk_main_vtable_005DFF1C *arg0) {
     if (!(arg0->m_28 != 0)) {
         sub_main_0042FA90(arg0);
     } else {

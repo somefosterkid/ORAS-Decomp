@@ -15,10 +15,13 @@ public:
     virtual ~Unk_main_vtable_005D7358();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual void vf4(u32 a1);  // slot 4
     u32 m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x18];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
+    u8 unk_18[0xc];
     u32 m_24;  // +0x24, 1 fn
     u32 m_28;  // +0x28, 1 fn
     u8 unk_2C[0x14];

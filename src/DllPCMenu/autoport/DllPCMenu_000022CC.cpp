@@ -16,7 +16,7 @@ extern "C" undefined4 sub_DllPCMenu_000022CC(u8 *param_1)
   
   piVar1 = *(int **)(param_1 + 0x28);
   sub_DllPCMenu_00001AE0(*piVar1,1);
-  sub_DllPCMenu_00000190(*(undefined4 *)(*piVar1 + 0xc),1);
+  sub_DllPCMenu_00000190(*(undefined4 *)(*(u8 **)piVar1 + 0xc),1);
   return 5;
 }
 

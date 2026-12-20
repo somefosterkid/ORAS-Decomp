@@ -16,7 +16,7 @@ extern "C" undefined4 sub_DllField_000DB29C(undefined4 param_1,undefined4 *param
   uVar2 = *param_2;
   sub_DllField_00000D10(uVar2,param_3);
   iVar1 = sub_DllField_00001F18(uVar2,0x200);
-  if ((iVar1 == 0) || (*(u16 *)(param_2[2] + 8) != 0xf6 && *(u16 *)(param_2[2] + 8) != 0xf4)) {
+  if ((iVar1 == 0) || (*(u16 *)(((u8 **)param_2)[2] + 8) != 0xf6 && *(u16 *)(((u8 **)param_2)[2] + 8) != 0xf4)) {
     uVar2 = 1;
   }
   else {

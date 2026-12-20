@@ -15,11 +15,14 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(u32 a1, u32 a2);
     virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    u8 unk_78[0x3e];  // typeinfer: highest offset the code touches
+    virtual void vf13(u32 a1);
+    virtual void vf14(u32 a1, u32 a2);
+    u8 unk_78[0x4];
+    void *m_7c;  // +0x7c, classgrow: game access sites  // fieldinfer: was s32, 2 fn (asm)
+    u8 m_80;  // +0x80, classgrow: game access sites
+    u8 unk_81[0x35];
 };
 
 #endif

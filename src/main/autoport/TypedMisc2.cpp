@@ -30,7 +30,7 @@ extern "C" void sub_main_003BD15C(Unk_DLink *head, Unk_DLink *node)
 extern "C" Unk_Rec64 *sub_main_004C896C(Unk_Rec64Table *t, u32 idx)
 {
     Unk_Rec64 *r;
-    if (t->m_unk04 <= idx || (r = t->m_unk00 + idx, r->m_unk04 == 0)) {
+    if (t->m_4 <= idx || (r = t->m_0 + idx, r->m_4 == 0)) {
         r = 0;
     }
     return r;
@@ -39,7 +39,7 @@ extern "C" Unk_Rec64 *sub_main_004C896C(Unk_Rec64Table *t, u32 idx)
 //! 0x002CD9CC sub_main_002CD9CC
 extern "C" void sub_main_002CD9CC(Unk_PairSlots *p, s32 a, s32 b, u32 idx)
 {
-    if (p->m_unk04 && idx < 4) {
+    if (p->m_4 && idx < 4) {
         if (a == 0 || b == 0) {
             p->m_unk20[idx * 2] = 0;
             p->m_unk20[idx * 2 + 1] = 0;
@@ -53,7 +53,7 @@ extern "C" void sub_main_002CD9CC(Unk_PairSlots *p, s32 a, s32 b, u32 idx)
 //! 0x002CDAA0 sub_main_002CDAA0
 extern "C" void sub_main_002CDAA0(Unk_PairSlots *p, s32 a, s32 b)
 {
-    if (p->m_unk04) {
+    if (p->m_4) {
         if (a == 0 || b == 0) {
             p->m_unk20[0] = 0;
             p->m_unk20[1] = 0;
@@ -67,7 +67,7 @@ extern "C" void sub_main_002CDAA0(Unk_PairSlots *p, s32 a, s32 b)
 //! 0x004D03AC sub_main_004D03AC
 extern "C" u32 sub_main_004D03AC(Unk_Flags89 *f)
 {
-    if (!f->m_unk09 && !f->m_unk08 && f->m_unk10 != 0 && *f->m_unk10 == 2) {
+    if (!f->m_9 && !f->m_8 && f->m_10 != 0 && *f->m_10 == 2) {
         return 1;
     }
     return 0;
@@ -78,10 +78,10 @@ extern "C" u32 sub_main_00167370(Unk_ArrayHolder *h, u32 idx, u32 v)
 {
     u32 *a = 0;
     u32 r;
-    if (h->m_unk0c) {
-        a = h->m_unk08;
+    if (h->m_c) {
+        a = h->m_8;
     }
-    if (h->m_unk0c && a != 0 && idx < *h->m_unk04) {
+    if (h->m_c && a != 0 && idx < *h->m_4) {
         r = a[idx];
         a[idx] = v;
     } else {
@@ -94,31 +94,31 @@ extern "C" u32 sub_main_00167370(Unk_ArrayHolder *h, u32 idx, u32 v)
 extern "C" void sub_main_00351FC4(Unk_TaskA *t, u32 v)
 {
     Unk_TaskB *b = t->m_unk6c;
-    b->m_unk50 = (u8)v;
-    if (b->m_unk04 != 0) {
+    b->m_50 = (u8)v;
+    if (b->m_4 != 0) {
         sub_main_00371E90();
     }
-    sub_main_00371E90(t->m_unk28, v);
-    t->m_unk54 = false;
+    sub_main_00371E90(t->m_28, v);
+    t->m_54 = false;
 }
 
 //! 0x0032FC98 sub_main_0032FC98
 extern "C" void sub_main_0032FC98(Unk_ReleaseHolder *h)
 {
-    bool ready = h->m_unk51;
+    bool ready = h->m_51;
     u8 c = 0;
     if (ready) {
-        c = h->m_unk50;
+        c = h->m_50;
     }
     if (ready && c != 0) {
-        Unk_ObjWord04 *o = h->m_unk34;
-        if ((o->m_unk04 & 0xfffffffe) != 0) {
-            if ((o->m_unk04 & 1) != 0) {
+        Unk_ObjWord04 *o = h->m_34;
+        if ((o->m_4 & 0xfffffffe) != 0) {
+            if ((o->m_4 & 1) != 0) {
                 sub_main_00146078();
             }
-            sub_main_0012403C(o->m_unk04 & 0xfffffffe);
-            o->m_unk04 = 0;
+            sub_main_0012403C(o->m_4 & 0xfffffffe);
+            o->m_4 = 0;
         }
-        h->m_unk50 = 0;
+        h->m_50 = 0;
     }
 }

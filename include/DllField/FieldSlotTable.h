@@ -11,7 +11,7 @@ public:
     u8 m_pad00[0x10];
     FieldSlot** m_slots;    // 0x10
     u8 m_pad14[4];
-    u32 m_unk18;            // 0x18
+    u32 m_18;            // 0x18
 
     void Forward(s32 index, u32 a, u32 b, u32 c);
 };

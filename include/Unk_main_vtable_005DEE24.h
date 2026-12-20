@@ -11,10 +11,12 @@ struct Unk_main_vtable_005DEE24 {
     virtual ~Unk_main_vtable_005DEE24();   // slots 0 and 1
     virtual bool vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(u32 a1);
     virtual void vf5();
 
-    u8 unk_4[0x18];
+    u8 unk_4[0x4];
+    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
+    u8 unk_C[0x10];
     u8 m_1c;   // +0x1c [ldrb]
     u8 m_1d;   // +0x1d [ldrb]
     u8 unk_1e[0x2];

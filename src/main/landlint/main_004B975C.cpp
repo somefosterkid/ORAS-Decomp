@@ -12,7 +12,7 @@ extern "C" void sub_main_004B975C(u8 *param_1,uint *param_2,uint *param_3,uint *
 {
   uint *puVar1;
   
-  puVar1 = (uint *)(**(code **)(**(int **)(param_1 + 0x260) + 0x14))(*(int **)(param_1 + 0x260));
+  puVar1 = (uint *)(**(code **)(*(u8 **)*(int **)(param_1 + 0x260) + 0x14))(*(int **)(param_1 + 0x260));
   if ((puVar1 != (uint *)0x0) && ((*puVar1 & 0x20000000) == 0)) {
     puVar1 = (uint *)0x0;
   }

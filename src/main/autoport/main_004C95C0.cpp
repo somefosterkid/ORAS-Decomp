@@ -12,11 +12,11 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined4 sub_main_004C97C4(Unk_sub_main_004C97C4_Arg0 *param_1, uint param_2, undefined4 param_3)
 {
   undefined4 uVar1;
-  int iVar2;
+  u8 *iVar2;
   
   uVar1 = 0;
   if (((int)param_2 >= 0) && (param_2 < param_1->m_c->m_10)) {
-    iVar2 = *(int *)(param_1->m_c->m_c + param_2 * 4);
+    iVar2 = *(u8 **)(param_1->m_c->m_c + param_2 * 4);
     if ((*(uint *)(iVar2 + 8) & 8) == 0) {
       sub_main_0056D5E8(*(undefined4 *)(iVar2 + 0x14),param_3);
       uVar1 = 1;

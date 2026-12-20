@@ -1,0 +1,16 @@
+#ifndef MAIN_UNK_MAIN_GLOBAL_00617A04_H
+#define MAIN_UNK_MAIN_GLOBAL_00617A04_H
+
+#include "types.h"
+
+// The game global data_00617A04 (address name: no RTTI), members at the offsets its users touch
+// (g6t903 globmint: 2 functions agree on every width; pads between).
+struct Unk_main_Global_00617A04 {
+    u8 unk_0[0x2C];
+    s32 m_2C;                // +0x2C
+    s32 m_30;                // +0x30
+};
+
+extern "C" Unk_main_Global_00617A04 data_00617A04;
+
+#endif

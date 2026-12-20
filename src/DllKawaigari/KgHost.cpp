@@ -55,8 +55,8 @@ void KgHost::Play(s32 slot, u32 id, s32 v) {
     KgBuf buf;
     slot_c34 = slot;
     v_c62 = v;
-    f_DllKawaigari_000001F0(&buf, 0x400, m_unk10);
-    f_DllKawaigari_000001F8(m_unk3c, v_c62, &buf);
+    f_DllKawaigari_000001F0(&buf, 0x400, m_10);
+    f_DllKawaigari_000001F8(m_3c, v_c62, &buf);
     void *r = f_DllKawaigari_00000200(m_slots[slot_c34].m_handle, id);
     if (r != 0) {
         f_DllKawaigari_00000208(r, &buf, -1);

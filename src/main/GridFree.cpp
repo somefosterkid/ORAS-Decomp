@@ -2,9 +2,9 @@
 #include "GridFree.h"
 
 #include <new>
+#include "gdata/main.h"
 extern "C" int sub_main_00300BDC(void *pool, const void *tag);
 extern "C" int sub_main_0037DD78(GridFree *g, int flag);
-extern int data_0037942C;
 
 //! 0x0037F2A8 sub_main_0037F2A8
 extern "C" void sub_main_0037F2A8(GridFree *g)

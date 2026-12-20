@@ -11,7 +11,7 @@ public:
     void* m_0;
     u8 m_unk04[6];
     u8 m_a;
-    u8 m_unk0B;
+    u8 m_b;
     s32 m_0c;
     FieldFrameCounter m_10;
 

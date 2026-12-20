@@ -37,7 +37,8 @@ struct Unk_DllField_vtable_0010ACCC {
     void* m_28;   // +0x28 [ldr]
     u8 unk_2c[0xc];
     u32 m_38;   // +0x38 [str]
-    u8 unk_3c[0x14];
+    void *m_3c;  // fieldinfer: +0x3c, 5 fn (asm)
+    u8 unk_40[0x10];
     u32 m_50;   // +0x50 [str]
     u8 unk_54[0x1];
     u8 m_55;   // +0x55 [ldrb,strb]
@@ -47,7 +48,8 @@ struct Unk_DllField_vtable_0010ACCC {
     void* m_5c;   // +0x5c [ldr]
     u8 unk_60[0xc];
     void* m_6c;   // +0x6c [ldr]
-    u8 unk_70[0x3c0];
+    f32 m_70;  // fieldinfer: +0x70, 1 fn (asm)
+    u8 unk_74[0x3bc];
     u32 m_430;   // +0x430 [str]
 };
 

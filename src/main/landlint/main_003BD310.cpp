@@ -2,6 +2,7 @@
 #include "types.h"
 #include "main/sub_main_004D488C.h"
 #include "main/Unk_sub_main_003BD310_Arg0.h"
+#include "gdata/main.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -11,8 +12,6 @@ extern "C" s32 sub_main_003BAD48(s32, u8 *);
 
 
 
-extern s32 data_005DECAC;
-extern s32 data_0062B51C;
 
 extern "C" Unk_sub_main_003BD310_Arg0 *sub_main_003BD310(Unk_sub_main_003BD310_Arg0 *arg0) {
     Unk_sub_main_003BD310_Arg0 *arg0_c = arg0;

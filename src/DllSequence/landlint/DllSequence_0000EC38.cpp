@@ -13,7 +13,7 @@ extern "C" void sub_DllSequence_0000EC38(u8 *param_1)
 {
   sub_DllSequence_000009B8(param_1 + 0x40);
   if (*(int **)(param_1 + 0x3c) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x3c) + 4))(*(int **)(param_1 + 0x3c));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x3c) + 4))(*(int **)(param_1 + 0x3c));
   }
   *(undefined4 *)(param_1 + 0x3c) = 0;
   if (*(int *)(param_1 + 0x68) != 0) {

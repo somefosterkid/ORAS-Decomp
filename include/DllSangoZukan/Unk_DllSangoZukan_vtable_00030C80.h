@@ -1,10 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030C80_H
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030C80_H
 
 #include "types.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllSangoZukan_vtable_00030B8C_Poly;  // classgrow: pointee of a member
 struct Unk_DllSangoZukan_vtable_00030C80_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -32,7 +33,7 @@ public:
     u8 unk_5[0x3];
     Unk_DllSangoZukan_vtable_00030C80_Poly *m_8;  // +0x8, 2 fn, slots called 0x34
     u32 m_c;  // +0xc, 2 fn
-    u32 m_10;  // +0x10, 2 fn
+    f32 m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_14;  // +0x14, 2 fn
     void * m_18;  // +0x18, 4 fn
     u32 m_1c;  // +0x1c, 1 fn
@@ -51,7 +52,8 @@ public:
     u8 m_4e;  // +0x4e, 3 fn
     u8 m_4f;  // +0x4f, 2 fn
     s8 m_50;  // +0x50, 2 fn
-    u8 unk_51[0x7];
+    u8 unk_51[0x3];
+    u32 m_54;  // fieldinfer: +0x54, 3 fn (asm)
     u8 m_58;  // +0x58, 1 fn
     u8 unk_59[0x1];
     s16 m_5a;  // +0x5a, 1 fn
@@ -128,12 +130,14 @@ public:
     void * m_624;  // +0x624, 1 fn
     void * m_628;  // +0x628, 1 fn
     u8 unk_62C[0x4];
-    void * m_630;  // +0x630, 1 fn
+    Unk_DllSangoZukan_vtable_00030B8C_Poly *m_630;  // classgrow: game access sites: was void *
     u8 unk_634[0x4];
     u32 m_638;  // +0x638, 1 fn
     void * m_63c;  // +0x63c, 1 fn
     void * m_640;  // +0x640, 1 fn
-    u8 unk_644[0x24];
+    u8 unk_644[0x18];
+    u32 m_65c;  // fieldinfer: +0x65c, 1 fn (asm)
+    u8 unk_660[0x8];
     u32 m_668;  // +0x668, 1 fn
     u8 unk_66C[0x1];
     u8 m_66d;  // +0x66d, 1 fn
@@ -147,7 +151,12 @@ public:
     u8 m_6aa;  // +0x6aa, 1 fn
     u8 unk_6AB[0x1];
     void * m_6ac;  // +0x6ac, 1 fn
-    u8 unk_6B0[0x744];
+    u8 unk_6B0[0x4a8];
+    u32 m_b58;  // fieldinfer: +0xb58, 1 fn (asm)
+    u8 unk_B5C[0x4];
+    u32 m_b60;  // fieldinfer: +0xb60, 1 fn (asm)
+    u32 m_b64;  // fieldinfer: +0xb64, 1 fn (asm)
+    u8 unk_B68[0x28c];
     void * m_df4;  // +0xdf4, 1 fn
     u8 unk_DF8[0xba8];
     void * m_19a0;  // +0x19a0, 1 fn

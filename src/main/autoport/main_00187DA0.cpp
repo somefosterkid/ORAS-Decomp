@@ -1,7 +1,7 @@
 //@flags: O2
 //! 0x00187D20 sub_main_00187D20
 #include "types.h"
-#include "main/Unk_sub_main_00187D20_Arg0.h"
+#include "main/Unk_main_struct_00187D20.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -10,7 +10,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_main_00187D20(Unk_sub_main_00187D20_Arg0 *param_1, int param_2, int param_3)
+extern "C" void sub_main_00187D20(Unk_main_struct_00187D20 *param_1, int param_2, int param_3)
 {
   param_1->m_1c = param_2;
   param_1->m_20 = param_2 + param_3;

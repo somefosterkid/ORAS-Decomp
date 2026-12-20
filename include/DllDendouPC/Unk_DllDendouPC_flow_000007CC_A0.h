@@ -6,7 +6,7 @@
 // g6t272 typeclus.py: the argument class of 6 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 17C0/0 116C/0 7CC/0 19C0/0 E48/0 10A4/0
 struct Unk_DllDendouPC_flow_000007CC_A0 {
-    s32 m_0;
+    void *m_0;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad0[0x2];
     u16 m_6;
     u8 m_pad1[0x8];
@@ -18,7 +18,7 @@ struct Unk_DllDendouPC_flow_000007CC_A0 {
     u8 m_pad2[0x4];
     s32 m_20;
     s32 m_24;
-    s32 m_28;
+    void *m_28;  // fieldinfer: was s32, 6 fn (asm)
 };
 
 #endif

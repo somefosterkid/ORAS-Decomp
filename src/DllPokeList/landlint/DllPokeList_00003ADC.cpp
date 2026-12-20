@@ -23,7 +23,7 @@ extern "C" void sub_DllPokeList_00003ADC(Unk_sub_DllPokeList_00003ADC_Arg0 *para
   if (param_2 == 0) {
     sub_DllPokeList_00000484(*(undefined4 *)(iVar1 + 0x58),param_3 ^ 1);
   }
-  if (*(int *)(*(int *)(iVar1 + 0x3c) + param_2 * 4 + 0x2c) == 0) {
+  if (*(int *)(*(u8 **)(iVar1 + 0x3c) + param_2 * 4 + 0x2c) == 0) {
     return;
   }
   if (param_3 == 0) {

@@ -2,7 +2,7 @@
 #include "types.h"
 #include "proto/sub_DllField_00001260.h"
 #include "DllField/sub_DllField_000016F0.h"
-#include "DllField/Unk_sub_DllField_000D87E4_Arg0.h"
+#include "DllField/Unk_DllField_struct_00068A04.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,7 +11,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllField_00003990(...);
-extern "C" undefined4 sub_DllField_000D87E4(Unk_sub_DllField_000D87E4_Arg0 *param_1)
+extern "C" undefined4 sub_DllField_000D87E4(Unk_DllField_struct_00068A04 *param_1)
 {
   undefined2 uVar1;
   int iVar2;

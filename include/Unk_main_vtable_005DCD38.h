@@ -12,6 +12,8 @@ struct Unk_main_vtable_005DCD38_Poly {
     virtual void vf3();
 };
 
+class Unk_main_vtable_005DECDC;
+
 // module code.bin; vtable of 15 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::GraphicWork
@@ -30,7 +32,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
@@ -44,12 +46,14 @@ public:
     u8 unk_2E[0x22];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
+    Unk_main_vtable_005DECDC *m_58;  // +0x58, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void * m_5c;  // +0x5c, 3 fn
     u8 unk_60[0x5];
     u8 m_65;  // +0x65, 1 fn
     u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
+    u8 unk_67[0x5];
+    u8 m_6c;  // fieldinfer: +0x6c, 1 fn (asm)
+    u8 unk_6D[0x3];
     f32 m_70;  // +0x70, 1 fn
     u32 m_74;  // +0x74, 2 fn
     u8 unk_78[0x4];

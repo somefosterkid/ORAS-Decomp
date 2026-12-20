@@ -4,7 +4,6 @@
 
 #include "types.h"
 
-class Unk_main_vtable_005DDC08;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllColosseum_vtable_00006988_Poly {
     virtual void vf0();
@@ -15,7 +14,7 @@ struct Unk_DllColosseum_vtable_00006988_Poly {
 // RTTI: ...::CommSystem
 class Unk_DllColosseum_vtable_00006988 {
 public:
-    Unk_DllColosseum_vtable_00006988(Unk_main_vtable_005DDC08 *a1, u32 a2);  // ctor DllColosseum:000009BC
+    Unk_DllColosseum_vtable_00006988(u32 a1, u32 a2);  // ctor DllColosseum:000009BC
     virtual ~Unk_DllColosseum_vtable_00006988();  // slots 0,1
     u32 m_4;  // +0x4, 1 fn
     Unk_DllColosseum_vtable_00006988_Poly *m_8;  // +0x8, 3 fn, slots called 0x4

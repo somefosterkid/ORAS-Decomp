@@ -1,112 +1,112 @@
-DllBattle 0000A374
+DllBattle 0000A374  # scope g6t893 as:btail,prev,ptr,push or:btail,prev,ptr,push
 DllBattle 0000B6B0
 DllBattle 0000BA00
-DllBattle 00010C5C
+DllBattle 00010C5C  # scope g6t893 as:btail,prev,ptr,push or:btail,prev,ptr,push
 DllBattle 00013610
-DllBattle 00014F1C
-DllBattle 0002133C
-DllBattle 00027520
+DllBattle 00014F1C  # scope g6t893 as:btail,prev or:btail,prev
+DllBattle 0002133C  # scope g6t893 as:prev,push or:prev,push
+DllBattle 00027520  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 0002A564
-DllBattle 00035338
-DllBattle 000357D0
-DllBattle 000359A4
-DllBattle 00035BFC
-DllBattle 00035D98
-DllBattle 0003619C
-DllBattle 00037594
-DllBattle 00041230
-DllBattle 00041EB4
-DllBattle 00047214
-DllBattle 000483C8
+DllBattle 00035338  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000357D0  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000359A4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00035BFC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00035D98  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 0003619C  # scope g6t893 as:prev,push or:prev,push
+DllBattle 00037594  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00041230  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00041EB4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00047214  # scope g6t893 as:btail,prev or:btail,prev
+DllBattle 000483C8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 0004C044
-DllBattle 0004DE0C
+DllBattle 0004DE0C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 DllBattle 0004EAC4
 DllBattle 0004EF08
 DllBattle 0004F10C
 DllBattle 0004F204
 DllBattle 0004F39C
-DllBattle 000503FC
-DllBattle 00050B84
+DllBattle 000503FC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00050B84  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 000535EC
-DllBattle 00059570
-DllBattle 00059930
-DllBattle 00059E90
-DllBattle 0005A254
-DllBattle 0005A2D8
-DllBattle 0005A934
-DllBattle 0005C8E0
-DllBattle 0005D830
+DllBattle 00059570  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattle 00059930  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattle 00059E90  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 0005A254  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 0005A2D8  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 0005A934  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 0005C8E0  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 0005D830  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 DllBattle 0005DBB8
-DllBattle 0005FA68
-DllBattle 0006073C
-DllBattle 00060BE8
+DllBattle 0005FA68  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 0006073C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00060BE8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 0006302C
-DllBattle 00063610
-DllBattle 00064544
-DllBattle 00069E1C
-DllBattle 0006A73C
-DllBattle 0006C034
+DllBattle 00063610  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattle 00064544  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00069E1C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattle 0006A73C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattle 0006C034  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 DllBattle 0006D7CC
-DllBattle 0006DDDC
-DllBattle 00072D10
-DllBattle 000739EC
-DllBattle 0007559C
-DllBattle 00076BEC
-DllBattle 000775FC
+DllBattle 0006DDDC  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattle 00072D10  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattle 000739EC  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBattle 0007559C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 00076BEC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000775FC  # scope g6t893 as:btail,prev or:btail,prev
 DllBattle 00079B70
-DllBattle 0007B940
+DllBattle 0007B940  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 DllBattle 0007CD58
 DllBattle 0007D3E4
-DllBattle 0008020C
-DllBattle 00086870
-DllBattle 00086D14
-DllBattle 000928F4
-DllBattle 00092D60
-DllBattle 000931B0
+DllBattle 0008020C  # scope g6t893 as:btail,prev or:btail,prev
+DllBattle 00086870  # scope g6t893 as:btail,prev or:btail,prev
+DllBattle 00086D14  # scope g6t893 as:prev,push or:prev,push
+DllBattle 000928F4  # scope g6t893 as:prev,push or:prev,push
+DllBattle 00092D60  # scope g6t893 as:prev,push or:prev,push
+DllBattle 000931B0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 000938A8
 DllBattle 00094278
 DllBattle 00094E30
 DllBattle 000956B8
 DllBattle 000956C4
-DllBattle 00095F30
+DllBattle 00095F30  # scope g6t893 as:prev,push or:prev,push
 DllBattle 00096080
 DllBattle 000960E0
-DllBattle 000969F4
+DllBattle 000969F4  # scope g6t893 as:prev,push or:prev,push
 DllBattle 00096DFC
-DllBattle 000974D0
+DllBattle 000974D0  # scope g6t893 as:prev,push or:prev,push
 DllBattle 000977B4
-DllBattle 00097C28
-DllBattle 0009854C
+DllBattle 00097C28  # scope g6t893 as:prev,push or:prev,push
+DllBattle 0009854C  # scope g6t893 as:prev,push or:prev,push
 DllBattle 00099244
-DllBattle 000995C0
-DllBattle 0009F66C
-DllBattle 0009FEC0
+DllBattle 000995C0  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 0009F66C  # scope g6t893 as:prev,push or:prev,push
+DllBattle 0009FEC0  # scope g6t893 as:prev,push or:prev,push
 DllBattle 000A02D4
-DllBattle 000A0C9C
+DllBattle 000A0C9C  # scope g6t893 as:btail,prev or:btail,prev
 DllBattle 000A0DC0
 DllBattle 000A1070
 DllBattle 000A16AC
-DllBattle 000A1804
-DllBattle 000A1BA4
-DllBattle 000A23A4
-DllBattle 000A34B8
-DllBattle 000A36DC
-DllBattle 000A3C60
-DllBattle 000A4164
-DllBattle 000A496C
-DllBattle 000A6168
+DllBattle 000A1804  # scope g6t893 as:prev,push or:prev,push
+DllBattle 000A1BA4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000A23A4  # scope g6t893 as:prev,push or:prev,push
+DllBattle 000A34B8  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000A36DC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000A3C60  # scope g6t893 as:prev,push or:prev,push
+DllBattle 000A4164  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000A496C  # scope g6t893 as:prev,push or:prev,push
+DllBattle 000A6168  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 000A6514
-DllBattle 000A8514
-DllBattle 000A8C2C
-DllBattle 000AE4F4
+DllBattle 000A8514  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000A8C2C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000AE4F4  # scope g6t893 as:prev,push or:prev,push
 DllBattle 000B61DC
-DllBattle 000C0E28
+DllBattle 000C0E28  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 000C1DFC
-DllBattle 000D0044
-DllBattle 000D0288
-DllBattle 000D0434
+DllBattle 000D0044  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000D0288  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000D0434  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 000D0EF8
-DllBattle 000D1020
+DllBattle 000D1020  # scope g6t893 as:btail,prev or:btail,prev
 DllBattle 000D1048
 DllBattle 000D1064
 DllBattle 000D10AC
@@ -115,14 +115,14 @@ DllBattle 000D1104
 DllBattle 000D1144
 DllBattle 000D13E4
 DllBattle 000D1410
-DllBattle 000D1484
+DllBattle 000D1484  # scope g6t893 as:btail,prev or:btail,prev
 DllBattle 000D14A0
 DllBattle 000D14B4
 DllBattle 000D150C
-DllBattle 000D1840
-DllBattle 000D1870
-DllBattle 000D1888
-DllBattle 000D19E0
+DllBattle 000D1840  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000D1870  # scope g6t893 as:btail,prev or:btail,prev
+DllBattle 000D1888  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBattle 000D19E0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 000D1E08
 DllBattle 000D1E2C
 DllBattle 000D1F58

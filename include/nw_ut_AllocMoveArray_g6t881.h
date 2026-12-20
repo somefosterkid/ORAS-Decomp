@@ -1,0 +1,230 @@
+// nw::ut allocator-first move array (g6t881 hand rebuild of code.bin 0x002FA0B8: words 365 -> 257, aligned 279 -> 186,
+// size 1472 vs the game's 1468). Layout from the game's code: allocator, elements, end, then a 30-bit capacity sharing
+// a word with a 2-bit kind (nw_ut_MoveArray_g6t697.h is the same container with the allocator last). Names are ours.
+// What the game's code shows, and what each member below reproduces:
+//   count constructor   old word & 0xC0000000 | count, then the kind cleared (and, orr, bic: no mask on count)
+//   operator=           the argument's four words are read first, this is copied into it (elements, end, size,
+//                       allocator), then the saved words are stored: a swap, the argument's destructor frees the old
+//   copy constructor    moves: the source keeps its allocator and kind, loses elements, end and capacity
+//   destructor          end = elements, then Free through the allocator when both are set. An element type with a
+//                       destructor uses the out-of-line one (specialise ~AllocMoveArray to call it)
+#ifndef NW_UT_ALLOCMOVEARRAY_G6T881_H
+#define NW_UT_ALLOCMOVEARRAY_G6T881_H
+#include "types.h"
+#include "nw_ut_MoveArray_g6t697.h"
+
+namespace nw { namespace ut {
+
+// the allocator-first array of this family: allocator, elements, end, 30-bit capacity + 2-bit kind
+template <typename T>
+class AllocMoveArray {
+public:
+    AllocMoveArray() : m_Allocator(0), m_Elements(0), m_End(0) { m_Size.m_Capacity = 0; m_Size.m_Kind = ARRAY_WRAPPER; }
+    explicit AllocMoveArray(os::IAllocator *allocator)
+        : m_Allocator(allocator), m_Elements(0), m_End(0) { m_Size.m_Capacity = 0; m_Size.m_Kind = ARRAY_VARIABILITY; }
+    AllocMoveArray(s32 count, os::IAllocator *allocator) : m_Allocator(allocator) {
+        if (count != 0) {
+            m_Elements = static_cast<T *>(allocator->Alloc(sizeof(T) * count, 0x20));
+        } else {
+            m_Elements = 0;
+        }
+        m_End = m_Elements;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | count;
+        m_Size.m_Kind = ARRAY_WRAPPER;
+    }
+    // g6t888: wrap a buffer the caller allocated (code.bin 0x00318F00): allocator, elements, end, capacity, kind cleared
+    AllocMoveArray(T *elements, s32 count, os::IAllocator *allocator)
+        : m_Allocator(allocator), m_Elements(elements), m_End(elements) {
+        m_SizeWord = (m_SizeWord & 0xC0000000) | count;
+        m_Size.m_Kind = ARRAY_WRAPPER;
+    }
+    // copying moves the storage out of the source
+    AllocMoveArray(const AllocMoveArray &other)
+        : m_Allocator(other.m_Allocator), m_Elements(other.m_Elements), m_End(other.m_End),
+          m_Size(other.m_Size) {
+        const_cast<AllocMoveArray &>(other).Release();
+    }
+    ~AllocMoveArray() {
+        m_End = m_Elements;
+        if (m_Allocator != 0 && m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+    }
+    AllocMoveArray &operator=(AllocMoveArray other) {
+        if (this != &other) {
+            os::IAllocator *allocator = other.m_Allocator;
+            T *elements = other.m_Elements;
+            T *end = other.m_End;
+            SizeBits size = other.m_Size;
+            other.m_Elements = m_Elements;
+            other.m_End = m_End;
+            other.m_Size = m_Size;
+            other.m_Allocator = m_Allocator;
+            m_Allocator = allocator;
+            m_Elements = elements;
+            m_End = end;
+            m_Size = size;
+        }
+        return *this;
+    }
+    void Release() { m_Elements = 0; m_End = 0; m_Size.m_Capacity = 0; }
+    // g6t888: the game's inline re-seat after a successful Alloc (code.bin 0x00313468): clear, free the old storage
+    // through the old allocator, then take the new buffer as an empty array of capacity count, kind cleared
+    void Reset(T *elements, s32 count, os::IAllocator *allocator) {
+        m_End = m_Elements;
+        if (m_Allocator != 0 && m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+        m_Elements = elements;
+        m_Allocator = allocator;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | count;
+        m_Size.m_Kind = ARRAY_WRAPPER;
+        m_End = elements;
+    }
+    // g6t888: re-seat for an element type the game destroys one by one (code.bin 0x003144CC): destroy, clear, free,
+    // then take elements with end and capacity given, kind set last
+    void Assign(T *elements, T *end, s32 capacity, os::IAllocator *allocator, ArrayKind kind) {
+        for (T *it = m_Elements; it < m_End; ++it) {
+            it->~T();
+        }
+        m_End = m_Elements;
+        if (m_Allocator != 0 && m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+        m_Allocator = allocator;
+        m_Elements = elements;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | capacity;
+        m_End = end;
+        m_Size.m_Kind = kind;
+    }
+    s32 Capacity() const { return m_Size.m_Capacity; }
+    // g6t888: grow to capacity (code.bin 0x0031C5B4): only a growable array with an allocator can; the elements are
+    // copied into the new storage and the old storage freed
+    bool Reserve(s32 capacity) {
+        if (Capacity() >= capacity) {
+            return true;
+        }
+        if (m_Allocator == 0 || (m_SizeWord & 0xC0000000) != (static_cast<u32>(ARRAY_VARIABILITY) << 30)) {
+            return false;
+        }
+        T *elements = static_cast<T *>(m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
+        if (elements == 0) {
+            return false;
+        }
+        T *to = elements;
+        T *end = m_End;
+        for (T *from = m_Elements; from != end; ++from, ++to) {
+            if (to != 0) {
+                *to = *from;
+            }
+        }
+        s32 size = Size();
+        if (m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+        m_End = elements + size;
+        m_Elements = elements;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | capacity;
+        return true;
+    }
+    // g6t888: set the size (code.bin 0x002F197C): shrink (never below 0), or grow within a reserve; when the reserve
+    // fails the array takes its whole capacity
+    void Resize(s32 count) {
+        if (count < Size()) {
+            if (count < 0) {
+                count = 0;
+            }
+            m_End = m_Elements + count;
+        } else {
+            if (!Reserve(count)) {
+                count = Capacity();
+            }
+            m_End = m_Elements + count;
+        }
+    }
+    // g6t888: Reserve / Resize for an element class with its own placement new (code.bin 0x00307DE0): elements are
+    // copy-constructed (moved) into the new storage; shrinking destroys the cut elements, growing default-constructs
+    bool ReserveObjects(s32 capacity) {
+        if (Capacity() >= capacity) {
+            return true;
+        }
+        if (m_Allocator == 0 || (m_SizeWord & 0xC0000000) != (static_cast<u32>(ARRAY_VARIABILITY) << 30)) {
+            return false;
+        }
+        T *elements = static_cast<T *>(m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
+        if (elements == 0) {
+            return false;
+        }
+        T *to = elements;
+        T *end = m_End;
+        for (T *from = m_Elements; from != end; ++from, ++to) {
+            new (to) T(*from);
+        }
+        s32 size = Size();
+        if (m_Elements != 0) {
+            m_Allocator->Free(m_Elements);
+        }
+        m_Elements = elements;
+        m_End = elements + size;
+        m_SizeWord = (m_SizeWord & 0xC0000000) | capacity;
+        return true;
+    }
+    void ResizeObjects(s32 count) {
+        if (count < Size()) {
+            if (count < 0) {
+                count = 0;
+            }
+            for (s32 i = count; i < Size(); i++) {
+                m_Elements[i].~T();
+            }
+        } else {
+            if (!ReserveObjects(count)) {
+                count = Capacity();
+            }
+            for (s32 i = Size(); i < count; i++) {
+                new (&m_Elements[i]) T();
+            }
+        }
+        m_End = m_Elements + count;
+    }
+    // append, doubling the capacity when full; false when the array cannot grow
+    bool PushBack(T value) {
+        bool ok = true;
+        if (!(Capacity() > Size())) {
+            ok = Reserve(Capacity() == 0 ? 1 : Capacity() * 2);
+        }
+        if (ok) {
+            T *slot = m_End;
+            if (slot != 0) {
+                *slot = value;
+            }
+            m_End = m_End + 1;
+        }
+        return ok;
+    }
+    // append without a capacity check (the callers reserved count first); the null test is placement new's
+    void PushBackFast(T value) {
+        T *slot = m_End;
+        m_End = slot + 1;
+        if (slot != 0) {
+            *slot = value;
+        }
+    }
+    s32 Size() const { return static_cast<s32>(m_End - m_Elements); }
+    T &operator[](s32 i) { return m_Elements[i]; }
+
+    os::IAllocator *m_Allocator;
+    T *m_Elements;
+    T *m_End;
+    struct SizeBits {
+        u32 m_Capacity : 30;
+        u32 m_Kind : 2;
+    };
+    union {
+        SizeBits m_Size;
+        u32 m_SizeWord;
+    };
+};
+
+} }
+#endif

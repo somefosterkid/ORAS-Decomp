@@ -5,10 +5,10 @@
 #include "Unk_ActorState.h"
 #include "main/Unk_003B62C8.h"
 #include "main/Unk_004D3620.h"
+#include "gdata/DllField.h"
 
 void sub_0045E434(u32* base, u32 id, u16* out);
 void sub_00478B60(u16 a, u16 b, u16 c, u16 d);
-extern u16 data_DllField_000F80F4[];
 
 void sub_003719F0(u32 a0, u32 a1, u32 a2);
 

@@ -21,18 +21,18 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11();  // slot 11 (parameters: lower bound from code)
     u8 unk_4[0x8];
     void * m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 3 fn
+    void *m_10;  // +0x10, 3 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 unk_14[0x4];
     u32 m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 2 fn
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x8];
-    u32 m_2c;  // +0x2c, 3 fn
-    u32 m_30;  // +0x30, 3 fn
-    u32 m_34;  // +0x34, 3 fn
+    f32 m_2c;  // +0x2c, 3 fn  // fieldinfer: was u32, 2 fn (asm)
+    f32 m_30;  // +0x30, 3 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_34;  // +0x34, 3 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_38;  // +0x38, 2 fn
     f32 m_3c;  // +0x3c, 2 fn
     f32 m_40;  // +0x40, 2 fn

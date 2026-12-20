@@ -19,7 +19,7 @@ struct Unk_DllRandomTrade_vtable_000055F0_Poly {
 class Unk_DllRandomTrade_vtable_000055F0 : public Unk_main_vtable_005D4794 {
 public:
     virtual ~Unk_DllRandomTrade_vtable_000055F0();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5

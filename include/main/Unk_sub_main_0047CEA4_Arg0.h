@@ -9,7 +9,7 @@ struct Unk_sub_main_0047CEA4_Arg0 {
     char m_A;
     char m_B;
     u8 pad_C[12];
-    s32 m_18;
+    u8 *m_18;
 };
 
 #endif

@@ -16,7 +16,7 @@ extern "C" undefined4 sub_main_004AC088(Unk_sub_main_004AC088_Arg0 *param_1) {
   
   if ((((param_1->m_8 == 0) || (param_1->m_c != '\0')) ||
       (piVar1 = param_1->m_8->m_2c, piVar1 == (int *)0x0)) ||
-     (iVar2 = (**(code **)(*piVar1 + 0x28))(piVar1), iVar2 == 0)) {
+     (iVar2 = (**(code **)(*(u8 **)piVar1 + 0x28))(piVar1), iVar2 == 0)) {
     uVar3 = 0;
   }
   else {

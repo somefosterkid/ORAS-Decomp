@@ -17,12 +17,15 @@ void sub_00166864(void* p);                   // code.bin:00166864, frees a node
 struct Unk_main_vtable_005DBEA4 {
     virtual ~Unk_main_vtable_005DBEA4();   // slots 0 and 1
 
-    u8 unk_4[0x8];
+    u8 unk_4[0x4];
+    u32 m_8;  // +0x8, classgrow: game access sites
     u8 m_c;   // +0xc, empty node allocator (its address is passed on)
     u8 unk_d[3];
     Unk_main_005DBEA4_Node m_10;   // +0x10, list sentinel
     u32 m_14;   // +0x14 [str]
-    u8 unk_18[0x12];  // typeinfer: highest offset the code touches
+    u8 m_18;  // fieldinfer: +0x18, 1 fn (asm)
+    u8 unk_19[0x10];
+    u8 m_29;  // fieldinfer: +0x29, 1 fn (asm)
 };
 
 #endif

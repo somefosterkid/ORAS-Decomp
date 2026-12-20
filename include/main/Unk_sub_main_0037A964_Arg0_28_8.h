@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_main_0037A964_Arg0_28_8 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

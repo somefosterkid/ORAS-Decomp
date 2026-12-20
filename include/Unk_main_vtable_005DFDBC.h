@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DFDBC_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DFDBC_H
 
@@ -17,7 +17,7 @@ struct Unk_main_vtable_005DFDBC_Poly {
 class Unk_main_vtable_005DFDBC : public Unk_main_vtable_005DE6F4 {
 public:
     virtual ~Unk_main_vtable_005DFDBC();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
@@ -33,6 +33,7 @@ public:
     u32 m_f8;  // +0xf8, 1 fn
     u8 m_fc;  // +0xfc, 1 fn
     u8 m_fd;  // +0xfd, 1 fn
+    u8 unk_F4[0xa];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0xfe bytes (highest member seen); allocation sites disagree or are absent

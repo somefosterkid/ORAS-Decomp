@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF510_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 
 // module code.bin; vtable of 6 slots
@@ -15,14 +16,14 @@ struct Unk_main_vtable_005DF510_Ctx {
     void *m_48;
 };
 
-class Unk_main_vtable_005DF510 {
+class Unk_main_vtable_005DF510 : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DF510(void* heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_1c(0) {}  // vtctor g6t1008: inline ctor of the game's new sites
     virtual ~Unk_main_vtable_005DF510();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual u32 vf4(Unk_main_vtable_005DF510_Ctx *ctx);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
-    u8 unk_4[0x14];
     void *m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
 };

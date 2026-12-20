@@ -38,13 +38,28 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     u8 unk_78[0x8];
     Unk_PorocCaseBuf *m_80;  // +0x80, 2 fn
-    u8 unk_84[0x31];
+    u8 unk_84[0x8];
+    void *m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
+    u8 unk_90[0x4];
+    void *m_94;  // fieldinfer: +0x94, 1 fn (asm)
+    u32 m_98;  // fieldinfer: +0x98, 1 fn (asm)
+    u8 unk_9C[0x10];
+    u32 m_ac;  // fieldinfer: +0xac, 1 fn (asm)
+    u8 unk_B0[0x5];
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x2e3];
+    u8 unk_B6[0x1e];
+    u32 m_d4;  // fieldinfer: +0xd4, 1 fn (asm)
+    u8 unk_D8[0x4];
+    s8 m_dc;  // fieldinfer: +0xdc, 1 fn (asm)
+    u8 m_dd;  // fieldinfer: +0xdd, 1 fn (asm)
+    u8 unk_DE[0xa];
+    u32 m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
+    u32 m_ec;  // fieldinfer: +0xec, 1 fn (asm)
+    u8 unk_F0[0x2a9];
     u8 m_399;  // +0x399, 1 fn
     u8 unk_39A[0xa];
 };

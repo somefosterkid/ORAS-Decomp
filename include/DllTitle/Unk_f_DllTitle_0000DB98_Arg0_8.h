@@ -6,7 +6,7 @@
 
 struct Unk_f_DllTitle_0000DB98_Arg0_8 {
     u8 pad_0[24];
-    u32 m_18;
+    void *m_18;
 };
 
 #endif

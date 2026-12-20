@@ -21,7 +21,7 @@ public:
     void *m_68;  // 1 fn
     void *m_6C;  // 2 fn
     void *m_70;  // 1 fn
-    u32 m_74;  // 2 fn
+    void *m_74;  // 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_78[0x4];
     u32 m_7C;  // 1 fn
     void *m_80;  // 1 fn

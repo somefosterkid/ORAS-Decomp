@@ -2,6 +2,7 @@
 #include "proto/sub_DllBattle_00000828.h"
 #include "DllBattle/sub_DllBattle_000003A8.h"
 #include "proto/sub_DllBattle_00063DCC.h"
+#include "gdata/DllBattle/DllBattle_BtlTblStep.h"
 
 extern "C" void sub_DllBattle_00000A00(s32, s32);
 extern "C" s32 sub_DllBattle_00000A08(s32);
@@ -12,8 +13,6 @@ extern "C" void sub_DllBattle_00001658(void *, u32, u32, s32);
 extern "C" void sub_DllBattle_00058344(Unk_DllBattle_TblStep *, u32, u32, s32, s32);
 extern "C" void sub_DllBattle_000583B8(Unk_DllBattle_TblStep *, s32, u32, u32, s32);
 extern "C" s32 sub_DllBattle_00063F7C(void *);
-extern Unk_DllBattle_TblRow data_DllBattle_000DA270[];
-extern Unk_DllBattle_TblRow data_DllBattle_000DA0E4[];
 
 static void RequireCtl(Unk_DllBattle_TblStep* p);
 //! DllBattle:0x000554C8 sub_DllBattle_000554C8

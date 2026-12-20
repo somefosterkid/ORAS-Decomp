@@ -19,7 +19,8 @@ public:
 
     u8 m_unk4[0x214];
     Unk_main_vtable_005DC5F0_Slot m_slots[9];  // +0x218
-    u8 unk_260[0x2];  // typeinfer: highest offset the code touches
+    u8 m_260;  // fieldinfer: +0x260, 2 fn (asm)
+    u8 m_261;  // fieldinfer: +0x261, 2 fn (asm)
 };
 
 #endif

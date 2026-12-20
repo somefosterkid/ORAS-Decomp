@@ -8,6 +8,8 @@
 struct Unk_DllPuzzle_vtable_0000F55C_Owner {
     u8 unk_0[0x28];
     void * m_28;  // +0x28
+    void *m_2c;  // +0x2c, classgrow: game access sites
+    u32 m_30;  // +0x30, classgrow: game access sites
 };
 
 struct Unk_DllPuzzle_vtable_0000F55C_Entry {

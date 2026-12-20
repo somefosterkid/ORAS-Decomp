@@ -20,8 +20,3 @@ u32 Unk_DllSubScreenTutorial_vtable_00002284::vf5()
     return 0;
 }
 
-//! DllSubScreenTutorial:0x0000074C _ZN40Unk_DllSubScreenTutorial_vtable_00002284D2Ev
-Unk_DllSubScreenTutorial_vtable_00002284::~Unk_DllSubScreenTutorial_vtable_00002284()
-{
-    m_heap.sub_00361208();
-}

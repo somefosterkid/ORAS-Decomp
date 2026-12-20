@@ -1,0 +1,2 @@
+# DllUSGymElec: names for match.py (tools/g6/symbols.py add)
+__aeabi_vec_dtor = DllUSGymElec:0x00000284

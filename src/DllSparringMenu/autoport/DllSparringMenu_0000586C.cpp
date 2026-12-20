@@ -17,7 +17,7 @@ extern "C" undefined4 sub_DllSparringMenu_0000586C(u8 *param_1, Unk_sub_DllSparr
   piVar2 = *(int **)(param_1 + 0x24);
   iVar1 = param_2->m_14;
   *piVar2 = iVar1;
-  iVar1 = *(int *)(*(int *)(iVar1 + 0x1c) + 0x1ec);
+  iVar1 = *(int *)(*(u8 **)(iVar1 + 0x1c) + 0x1ec);
   piVar2[1] = iVar1;
   sub_DllSparringMenu_00000300(iVar1,0);
   return 1;

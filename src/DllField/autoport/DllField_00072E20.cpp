@@ -19,7 +19,7 @@ extern "C" undefined4 sub_DllField_00072EC8(int param_1)
   int iVar4;
   undefined4 uVar5;
   
-  uVar1 = sub_DllField_000004F0(*(undefined4 *)(*(int *)(param_1 + 8) + 0x14));
+  uVar1 = sub_DllField_000004F0(*(undefined4 *)(*(u8 **)(param_1 + 8) + 0x14));
   uVar5 = 0;
   uVar3 = 0;
   do {

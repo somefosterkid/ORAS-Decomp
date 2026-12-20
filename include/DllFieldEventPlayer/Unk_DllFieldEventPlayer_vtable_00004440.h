@@ -22,8 +22,8 @@ public:
     Unk_DllFieldEventPlayer_vtable_00004440(void* heap);  // ctor DllFieldEventPlayer:00003814
     virtual ~Unk_DllFieldEventPlayer_vtable_00004440();  // slots 0,1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual void vf3(u32 a1);  // slot 3
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
     virtual void vf5();  // slot 5
     u32 m_18;  // +0x18, 1 fn
     u8 m_1c;  // +0x1c, 1 fn

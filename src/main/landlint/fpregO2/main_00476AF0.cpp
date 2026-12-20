@@ -1,12 +1,12 @@
 //@flags: fpregO2
 //! 0x00476AF0 sub_main_00476AF0
 #include "types.h"
-#include "main/Unk_sub_main_00476AF0_Arg0.h"
+#include "Unk_main_vtable_005E0EF0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
-extern "C" void sub_main_00476AF0(Unk_sub_main_00476AF0_Arg0 *param_1, u32 *param_2, float in_s0) {
+extern "C" void sub_main_00476AF0(Unk_main_vtable_005E0EF0 *param_1, u32 *param_2, float in_s0) {
 
   u32 uVar1;
   u32 uVar2;

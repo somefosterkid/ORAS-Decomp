@@ -1,0 +1,35 @@
+// A projection resource read by code.bin 0x004B9878 / 0x004B992C (g6t1014): a type word whose bit 30 (0x004B9878) or
+// bit 31 (0x004B992C) says which projection kind it is, two words handed out unchanged, then aspect ratio, height and
+// a centre: the getters turn them into the left/right/bottom/top edges (width = height * aspect).
+// The owner keeps the object that hands out the resource at +0x260 (its virtual slot 5). Names are ours.
+#ifndef NW_GFX_RESPROJECTIONRECT_G6T1014_H
+#define NW_GFX_RESPROJECTIONRECT_G6T1014_H
+#include "types.h"
+#include "Vec2f.h"
+namespace nw { namespace gfx {
+// the rectangle part, read through its own address (the game adds 0xc once and loads from there)
+struct ProjectionRect {
+    f32 m_AspectRatio;
+    f32 m_Height;                // +0x04
+    Vec2f m_Center;              // +0x08
+};
+struct ResProjectionRectData {
+    u32 m_TypeInfo;
+    f32 m_Near;                  // +0x04
+    f32 m_Far;                   // +0x08
+    ProjectionRect m_Rect;       // +0x0c
+};
+class ProjectionResSource {
+public:
+    virtual ~ProjectionResSource();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual ResProjectionRectData *GetProjectionRes();      // slot 5 (+0x14)
+};
+struct ProjectionRectOwner {
+    u8 m_Pad000[0x260];
+    ProjectionResSource *m_Source;  // +0x260
+};
+} }
+#endif

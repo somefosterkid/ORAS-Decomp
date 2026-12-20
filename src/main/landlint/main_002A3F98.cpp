@@ -18,7 +18,7 @@ extern "C" void sub_main_002A3F98(u8 *param_1)
     piVar1 = *(int **)(param_1 + 0x3c);
   }
   if (bVar2 && piVar1 != (int *)0x0) {
-    (**(code **)(*piVar1 + 4))(piVar1);
+    (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
     *(undefined1 *)(param_1 + 4) = 3;
   }
   return;

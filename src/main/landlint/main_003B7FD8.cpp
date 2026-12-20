@@ -14,7 +14,7 @@ extern "C" void sub_main_003B7FD8(undefined4 *param_1)
   byte *a0;
   
   sub_main_0015E464(param_1 + 1);
-  a0 = (byte *)*param_1;
+  a0 = *(byte **)param_1;
   if (a0 != (byte *)0x0) {
     sub_main_003B8178(a0);
     sub_main_003B81B8(a0);

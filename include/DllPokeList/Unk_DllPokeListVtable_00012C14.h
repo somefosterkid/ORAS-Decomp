@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPOKELISTVTABLE_00012C14_H
 #define INCLUDE_UNK_DLLPOKELISTVTABLE_00012C14_H
 
@@ -14,7 +14,8 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u8 unk_4[0x10];
+    void *m_4;  // +0x4, classgrow: game access sites
+    u8 unk_8[0xc];
     void * m_14;  // +0x14, 2 fn
 };
 

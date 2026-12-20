@@ -34,14 +34,14 @@ struct Unk_StepChild {
     u8 m_unk4[0x14 - 4];
     u8 m_14[0x10];       // +0x14 sub-object released by sub_00170414
     u8 m_24;
-    u8 m_unk25;
+    u8 m_25;
     u8 m_26;             // started flag
 };
 
 struct Unk_StepOwner {
     virtual void vf0();
     virtual void vf1();  // +0x04
-    u32 m_unk4;
+    u32 m_4;
     Unk_StepSub m_8;
 };
 

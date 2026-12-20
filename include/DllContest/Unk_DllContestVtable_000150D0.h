@@ -1,16 +1,27 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLCONTESTVTABLE_000150D0_H
 #define INCLUDE_UNK_DLLCONTESTVTABLE_000150D0_H
 
 #include "types.h"
+#include "iface/Unk_iface_N7contest6ISceneINS_4MainEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_ContestWordPair {
+    u32 a;
+    u32 b;
+};
+
+struct Unk_ContestWordPairTable {
+    u32 head;
+    Unk_ContestWordPair pairs[2];
+};
+
 struct Unk_DllContestVtable_000150D0_Poly {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual s32 vf4();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -102,13 +113,13 @@ struct Unk_DllContestVtable_000150D0_Poly {
     virtual void vf93();
     virtual void vf94();
     virtual void vf95();
-    virtual void vf96();
+    virtual s32 vf96();
 };
 
 // module DllContest; vtable of 6 slots
 // RTTI: ...::AppealEffectCommand
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllContestVtable_000150D0 {
+class Unk_DllContestVtable_000150D0 : public Unk_iface_N7contest6ISceneINS_4MainEEE {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -154,7 +165,10 @@ public:
     Unk_DllContestVtable_000150D0_Poly *m_84;  // +0x84, 41 fn, slots called 0x10
     u8 unk_88[0x7c];
     Unk_DllContestVtable_000150D0_Poly *m_104;  // +0x104, 1 fn, slots called 0x110
-    u8 unk_108[0x144];
+    u8 unk_108[0x128];
+    u32 m_230;  // +0x230, classgrow: game access sites
+    u8 unk_234[0x14];
+    u32 m_248;  // +0x248, classgrow: game access sites
     u32 m_24c;  // +0x24c, 1 fn
     u32 m_250;  // +0x250, 1 fn
     u8 unk_254[0x1];
@@ -167,18 +181,35 @@ public:
     u32 m_260;  // +0x260, 3 fn
     u8 m_264;  // +0x264, 2 fn
     u8 unk_265[0x3];
-    u32 m_268;  // +0x268, 1 fn
-    u8 unk_26C[0xc];
-    u32 m_278;  // +0x278, 1 fn
-    u8 unk_27C[0xc];
-    u32 m_288;  // +0x288, 4 fn
-    u32 m_28c;  // +0x28c, 5 fn
+    union {
+        u32 m_268;  // +0x268, 1 fn
+        u32 m_268s[4];
+    };
+    union {
+        u32 m_278;  // +0x278, 1 fn
+        u32 m_278s[4];
+    };
+    union {
+        struct {
+            u32 m_288;  // +0x288, 4 fn
+            u32 m_28c;  // +0x28c, 5 fn
+        };
+        Unk_ContestWordPair m_288p;
+    };
     u8 unk_290[0x20];
     u32 m_2b0;  // +0x2b0, 3 fn
     void * m_2b4;  // +0x2b4, 1 fn
-    u8 unk_2B8[0x28];
-    u32 m_2e0;  // +0x2e0, 3 fn
-    u32 m_2e4;  // +0x2e4, 3 fn
+    u8 unk_2B8[0x1c];
+    u32 m_2d4;  // +0x2d4, classgrow: game access sites
+    u32 m_2d8;  // +0x2d8, classgrow: game access sites
+    u8 unk_2DC[0x4];
+    union {
+        struct {
+            u32 m_2e0;  // +0x2e0, 3 fn
+            u32 m_2e4;  // +0x2e4, 3 fn
+        };
+        Unk_ContestWordPair m_2e0p;
+    };
     u8 unk_2E8[0x3e4];
     u8 m_6cc;  // +0x6cc, 1 fn
     u8 m_6cd;  // +0x6cd, 1 fn

@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSPARRING_VTABLE_00019638_H
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_00019638_H
 
@@ -39,11 +39,11 @@ struct Unk_DllSparring_vtable_00019638_Poly {
 class Unk_DllSparring_vtable_00019638 : public Unk_DllSparring_vtable_000198A8 {
 public:
     virtual ~Unk_DllSparring_vtable_00019638();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     virtual void vf8();  // slot 8 (overrides the base)
     Unk_DllSparring_vtable_00019638_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x30,0x44,0x54,0x5c
     Unk_DllSparring_vtable_00019638_Poly *m_ac;  // +0xac, 1 fn, slots called 0x30,0x44,0x54
-    u8 unk_B0[0x4];
+    f32 m_b0;  // +0xb0, classgrow: game access sites
     f32 m_b4;  // +0xb4, 1 fn
     f32 m_b8;  // +0xb8, 1 fn
     f32 m_bc;  // +0xbc, 1 fn
@@ -67,6 +67,9 @@ public:
     f32 m_110;  // +0x110, 1 fn
     u32 m_114;  // +0x114, 2 fn
     f32 m_118;  // +0x118, 1 fn
+    u8 unk_11C[0x4];
+    f32 m_120;  // +0x120, classgrow: game access sites
+    u8 unk_8C[0x90];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0x11c bytes (highest member seen); allocation sites disagree or are absent

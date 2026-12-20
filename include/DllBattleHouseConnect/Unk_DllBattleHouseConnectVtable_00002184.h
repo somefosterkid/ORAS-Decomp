@@ -72,7 +72,7 @@ struct Unk_HcDest {
 
 // the owner at +0x40
 struct Unk_HcOwner {
-    void* m_unk0;
+    void* m_0;
     Unk_HcDest* m_dest;  // +0x04
     u32 unk_8[2];
     u32* m_result;    // +0x10
@@ -192,7 +192,11 @@ struct Unk_DllBattleHouseConnectVtable_00002184 : Unk_DllBattleHouseConnectVtabl
     u8 unk_56[2];
     void* m_value58;
     Unk_HcPeer* m_peer;        // +0x5C
-    u8 unk_60[0x48];
+    u8 unk_60[0xc];
+    u32 m_6c;  // fieldinfer: +0x6c, 1 fn (asm)
+    u8 unk_70[0x28];
+    u32 m_98;  // fieldinfer: +0x98, 1 fn (asm)
+    u8 unk_9C[0xc];
     void* m_valueA8[2];
     u32 m_valueB0;
     u8 m_valueB4;

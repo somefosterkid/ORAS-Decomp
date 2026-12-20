@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
+#include "HeapNew.h"
 
 void sub_003AA244(void* p);  // code.bin:003AA244
 void f_DllPCMenu_00000290(void* allocation);
@@ -18,7 +19,7 @@ struct Unk_DllPCMenu_vtable_00003478 {
         }
     }
     virtual void vf2() = 0;
-    virtual void vf3() = 0;
+    virtual void vf3(u32 a1) = 0;
     virtual void vf4() {}
     virtual void vf5() = 0;
     u32 m_value4;
@@ -59,7 +60,7 @@ struct Unk_DllPCMenu_Args {
 
 // The menu's work area (the object at +0x24); its sub-object at +0x2c is destroyed with it.
 struct Unk_DllPCMenu_WorkData {
-    u32 m_0;
+    void* m_0;  // the Proc's param
     Unk_DllPCMenu_Source* m_source;
     void* m_8;  // what sub_0010E080 returns
     u8 m_c;
@@ -71,9 +72,12 @@ struct Unk_DllPCMenu_WorkData {
 };
 
 struct Unk_DllPCMenu_Work {
-    u32 unk_0;
+    // g6t964: built inline by the Proc ctor (DllPCMenu:00002AA0) on the Proc's heap
+    Unk_DllPCMenu_Work(Unk_main_Heap *heap, void *param) : m_heap0(heap), m_icon28(0) { /*P*/ m_data.m_0 = param; m_18 = 0; /*E*/ }
+    Unk_main_Heap* m_heap0;  // the heap it lives on
     Unk_DllPCMenu_WorkData m_data;
-    u8 unk_18[0x10];
+    u32 m_18;
+    u8 unk_1c[0xc];
     Unk_DllPCMenu_IconHolder* m_icon28;
     Unk_main_vtable_005DD490 m_2c;
 };
@@ -87,7 +91,8 @@ void sub_003616D8(u32 a, u32 b);
 void sub_0034763C(u32 a, u32 b, u32 c);
 
 struct Unk_DllPCMenu_vtable_0000344C : Unk_DllPCMenu_vtable_00003478 {
-    void* m_heap20;
+    Unk_DllPCMenu_vtable_0000344C(void *param);  // DllPCMenu:00002AA0
+    Unk_main_Heap* m_heap20;  // the Proc's own heap (0x001120AC)
     Unk_DllPCMenu_Work* m_work;
     virtual ~Unk_DllPCMenu_vtable_0000344C();
     virtual bool vf2(Unk_DllPCMenu_Args* args);

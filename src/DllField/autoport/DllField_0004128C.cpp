@@ -17,7 +17,7 @@ extern "C" u32 sub_DllField_000412F0(FieldEventState *param_1)
   
   iVar1 = sub_DllField_000812EC(param_1);
   if (iVar1 == 1) {
-    sub_DllField_00001F00(param_1->m_unk00,0);
+    sub_DllField_00001F00(param_1->m_0,0);
   }
   return iVar1;
 }

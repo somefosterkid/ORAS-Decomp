@@ -25,7 +25,7 @@ extern "C" void sub_main_004BEC08(u8 *param_1,undefined4 param_2)
   }
                     /* WARNING: Could not recover jumptable at 0x004bea44. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar2 + 0x50))(piVar2,param_2,(int)uVar3);
+  (**(code **)(*(u8 **)piVar2 + 0x50))(piVar2,param_2,(int)uVar3);
   return;
 }
 

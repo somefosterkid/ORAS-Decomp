@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllPokeList/DllPokeList_DllQuery_00010910.h"
+#include "gdata/DllPokeList.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllPokeList_000109C0;
 extern s32 data_DllPokeList_000109C4;
 extern s32 data_DllPokeList_00012C2C;
 extern s32 sub_DllPokeList_00012C2C;
-extern void *data_DllPokeList_00016BFC;
 extern "C" s32 sub_DllPokeList_00010910(void **out, u32 sel)
 {
     switch (sel) {

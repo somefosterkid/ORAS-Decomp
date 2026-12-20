@@ -11,11 +11,11 @@ extern "C" int sub_DllContestPhoto_00000608(...);
 extern "C" undefined1 sub_DllContestPhoto_00001904(int *param_1)
 {
   if ((param_1[0x1a] != 0) &&
-     (sub_DllContestPhoto_00000600(), *(char *)(*(int *)(param_1[0x1a] + 0x78) + 0x8c) == '\x01')) {
+     (sub_DllContestPhoto_00000600(), *(char *)(*(u8 **)(((u8 **)param_1)[0x1a] + 0x78) + 0x8c) == '\x01')) {
     return 1;
   }
   if ((*(char *)&param_1[0x19]) != '\0') {
-    (**(code **)(*param_1 + 0x14))(param_1,0);
+    (**(code **)(*(u8 **)param_1 + 0x14))(param_1,0);
     sub_DllContestPhoto_00000608(param_1[7],0);
   }
   return 0;

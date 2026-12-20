@@ -3,6 +3,7 @@
 #include "types.h"
 #include "DllSangoZukan/Unk_sub_DllSangoZukan_00001FE8_Arg0.h"
 #include "DllSangoZukan/Unk_sub_DllSangoZukan_00001FE8_Arg1.h"
+#include "gdata/main.h"
 
 extern "C" void sub_DllSangoZukan_000001F0(void *a0, void *a1);
 extern "C" void sub_DllSangoZukan_00000230(void *a0);
@@ -10,7 +11,6 @@ extern "C" void sub_DllSangoZukan_00000238(void *a0);
 extern "C" void sub_DllSangoZukan_0001A140(void *a0, void *a1, s32 a2, Unk_sub_DllSangoZukan_00001FE8_Arg1 *a3,
                                            void **a4, void **a5, u32 a6, u32 a7);
 extern void *data_006173B4;
-extern void *data_006173B8;
 
 static inline void Draw_00001FE8(Unk_sub_DllSangoZukan_00001FE8_Arg0 *self, Unk_sub_DllSangoZukan_00001FE8_Arg1 *item,
                                  u32 a, u32 b)

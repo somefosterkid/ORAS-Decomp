@@ -1,18 +1,18 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSPARRING_VTABLE_00019138_H
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_00019138_H
 
 #include "types.h"
+#include "iface/Unk_iface_actor_ActorModelBase.h"
 
-class Unk_main_vtable_005DDC08;
 
 // module DllSparring; vtable of 18 slots
 // RTTI: actor::ActorH3DModel
 //   base actor::ActorModelBase at +0x0
-class Unk_DllSparring_vtable_00019138 {
+class Unk_DllSparring_vtable_00019138 : public Unk_iface_actor_ActorModelBase {
 public:
     Unk_DllSparring_vtable_00019138();  // ctor DllSparring:0000DB50
-    Unk_DllSparring_vtable_00019138(Unk_main_vtable_005DDC08 *a1);  // ctor DllSparring:00010E20
+    Unk_DllSparring_vtable_00019138(u32 a1);  // ctor DllSparring:00010E20
     virtual ~Unk_DllSparring_vtable_00019138();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)

@@ -20,9 +20,9 @@ extern "C" void sub_DllField_0006C308(Unk_DllField_vtable_0010B094 *param_1)
   u32 uVar3;
   
   uVar3 = 1;
-  uVar1 = sub_DllField_00003AF8(**(int **)(*(int *)(param_1->m_value1C + 0x60) + 0x1c) + 0x14f68);
+  uVar1 = sub_DllField_00003AF8(**(int **)(*(u8 **)(param_1->m_value1C + 0x60) + 0x1c) + 0x14f68);
   iVar2 = sub_DllField_000007E8();
-  if ((iVar2 == 0) || (*(char *)(*(int *)(param_1->unk_20 + 0xe0) + 0x11) != '\0')) {
+  if ((iVar2 == 0) || (*(char *)(*(u8 **)(param_1->unk_20 + 0xe0) + 0x11) != '\0')) {
     uVar1 = 0;
     uVar3 = 0;
   }

@@ -20,7 +20,8 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    // slot 12 (+0x30): set up from a camera description (g6t943: the demo modules' camera setups)
+    virtual void SetupDesc(u32 arg, const struct Unk_DemoCameraDesc *desc);
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();

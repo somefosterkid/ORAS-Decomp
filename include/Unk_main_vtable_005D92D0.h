@@ -15,6 +15,8 @@ struct Unk_main_vtable_005D92D0_Poly {
     virtual void vf6();
 };
 
+class Unk_main_vtable_005DDC08;
+
 // module code.bin; vtable of 23 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
@@ -53,7 +55,7 @@ public:
     u32 m_2c;  // +0x2c, 2 fn
     u8 unk_30[0x10];
     void * m_40;  // +0x40, 1 fn
-    u32 m_44;  // +0x44, 1 fn
+    Unk_main_vtable_005DDC08 *m_44;  // +0x44, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_48[0x8];
     void * m_50;  // +0x50, 2 fn
     u8 unk_54[0xc];

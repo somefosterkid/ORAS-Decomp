@@ -17,20 +17,20 @@ public:
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual void vf10(u32 a1, u32 a2);
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual void vf16(u32 a1);
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void vf23(u32 a1);
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
@@ -42,13 +42,13 @@ public:
     virtual void vf32();
     virtual void vf33();
     virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
+    virtual void vf35(u32 a1);
+    virtual void vf36(u32 a1);
+    virtual void vf37(u32 a1);
+    virtual void vf38(u32 a1);
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41();
+    virtual void vf41(u32 a1);
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -71,31 +71,31 @@ public:
     virtual void vf61();
     virtual void vf62();
     virtual void vf63();
-    virtual void vf64();
+    virtual void vf64(u32 a1);
     virtual void vf65();
     virtual void vf66();
     virtual void vf67();
     virtual void vf68();
     virtual void vf69();
     virtual void vf70();
-    virtual void vf71();
+    virtual void vf71(u32 a1);
     virtual void vf72();
     virtual void vf73();
     virtual void vf74();
     virtual void vf75();
-    virtual void vf76();
+    virtual void vf76(u32 a1, u32 a2);
     virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
-    virtual void vf80();
+    virtual void vf78(u32 a1, u32 a2, u32 a3);
+    virtual void vf79(u32 a1, u32 a2);
+    virtual void vf80(u32 a1, u32 a2, u32 a3);
     virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
+    virtual void vf82(u32 a1);
+    virtual void vf83(u32 a1);
+    virtual void vf84(u32 a1);
+    virtual void vf85(u32 a1);
     virtual void vf86();
     virtual void vf87();
-    virtual void vf88();
+    virtual void vf88(u32 a1);
     virtual void vf89();
     virtual void vf90();
     virtual void vf91();
@@ -331,9 +331,11 @@ public:
     u8 unk_CE1[0x7];
     u32 m_ce8;  // typeinfer: +0xce8, 1 fn
     void *m_cec;
-    u8 unk_cf0[0xc];
+    void *m_cf0;  // fieldinfer: +0xcf0, 2 fn (asm)
+    void *m_cf4;  // fieldinfer: +0xcf4, 2 fn (asm)
+    s32 m_cf8;  // +0xcf8, landlint_m2c owner fold
     u32 m_cfc;
-    u8 unk_d00[0x4];
+    void *m_d00;  // fieldinfer: +0xd00, 2 fn (asm)
     void *m_d04;
     u8 unk_D08[0x30];
     void * m_d38;  // typeinfer: +0xd38, 3 fn

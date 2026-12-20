@@ -1,13 +1,13 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_000310E0_H
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_000310E0_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoZukan_vtable_000310E0_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllSangoZukan_vtable_000310E0_Poly();  // slots 0,1: the owner's destructor deletes it (slot 1 called with the object only)
     virtual void vf2();
     virtual void vf3(u32 a1);
     virtual void vf4();
@@ -29,11 +29,11 @@ struct Unk_DllSangoZukan_vtable_000310E0_Poly {
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllSangoZukan_vtable_000310E0 {
+class Unk_DllSangoZukan_vtable_000310E0 : public Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE {
 public:
     Unk_DllSangoZukan_vtable_000310E0();  // ctor DllSangoZukan:0000B93C DllSangoZukan:0000B9CC DllSangoZukan:00024928
     virtual ~Unk_DllSangoZukan_vtable_000310E0();  // slots 0,1
-    virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2 (parameters: lower bound from code)
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
@@ -69,7 +69,7 @@ public:
     u8 unk_69[0x3];
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 3 fn
+    void *m_74;  // +0x74, 3 fn  // fieldinfer: was u32, 6 fn (asm)
     u32 m_78;  // +0x78, 1 fn
     u8 m_7c;  // +0x7c, 1 fn
     u8 m_7d;  // +0x7d, 1 fn
@@ -83,7 +83,7 @@ public:
     s16 m_88;  // +0x88, 1 fn
     s16 m_8a;  // +0x8a, 2 fn
     void * m_8c;  // +0x8c, 1 fn
-    u8 unk_90[0x4];
+    void *m_90;  // +0x90, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
     u32 m_94;  // +0x94, 1 fn
     u8 unk_98[0x4];
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x4

@@ -4,6 +4,7 @@
 #include "DllBattle/sub_DllBattle_0006B618.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 #include "DllBattle/sub_DllBattle_0007A934.h"
+#include "gdata/DllBattle.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -92,7 +93,6 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_DllBattle_000DCE05;
 
 //! DllBattle:0x000BC710 sub_DllBattle_000BC710
 extern "C" void sub_DllBattle_000BC710(s32 arg0, void * arg1, s32 arg2) {

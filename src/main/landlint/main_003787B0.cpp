@@ -14,7 +14,7 @@ extern "C" undefined4 sub_main_003787B0(u8 *param_1)
   uVar1 = 0;
   switch(*(s16 *)(param_1 + 6)) {
   case 1:
-    uVar1 = (**(code **)(**(int **)(param_1 + 0x10) + 0x4c))(*(int **)(param_1 + 0x10));
+    uVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0x10) + 0x4c))(*(int **)(param_1 + 0x10));
     break;
   case 2:
   case 3:

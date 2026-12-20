@@ -5,16 +5,17 @@
 #include "types.h"
 
 // RTTI: UIInputListener; no destructor of its own (the derived classes' destructors store only their
-// own secondary vtable at its offset). Slot signatures unknown.
+// own secondary vtable at its offset). Slot signatures unknown; slot names carry the
+// interface name so the derived class's primary-slot names (vfN) do not override them by accident (g6t873).
 class Unk_DllGameSync_UIInputListener {
 public:
-    virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
+    virtual void UIInputListener_vf0() = 0;
+    virtual void UIInputListener_vf1() = 0;
+    virtual void UIInputListener_vf2() = 0;
+    virtual void UIInputListener_vf3() = 0;
+    virtual void UIInputListener_vf4() = 0;
+    virtual void UIInputListener_vf5() = 0;
+    virtual void UIInputListener_vf6() = 0;
 };
 
 #endif

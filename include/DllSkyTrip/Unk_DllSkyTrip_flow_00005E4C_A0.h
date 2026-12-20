@@ -13,10 +13,10 @@ struct Unk_DllSkyTrip_flow_00005E4C_A0 {
     s8 m_a7;
     s8 m_a8;
     u8 m_pad1[0x3];
-    s32 m_ac;
-    s32 m_b0;
+    void *m_ac;  // fieldinfer: was s32, 1 fn (asm)
+    void *m_b0;  // fieldinfer: was s32, 1 fn (asm)
     u8 m_pad2[0xAC];
-    s32 m_160;
+    void *m_160;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_pad3[0x8];
     s32 m_16c;
     u8 m_pad4[0x4];

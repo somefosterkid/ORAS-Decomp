@@ -13,7 +13,7 @@ struct Unk_PooledTreeNode {
 };
 
 struct Unk_PooledTree {
-    u8 unk_0[0x4];
+    void *m_0;  // fieldinfer: +0x0, 1 fn (asm)
     Unk_PooledTreeNode* m_free;
 };
 

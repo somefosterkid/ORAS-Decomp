@@ -48,7 +48,7 @@ struct Unk_DllBattle_Snd40 {
 // 4-byte rows of data_DllBattle_000DBE28 (0xF2F0 reads the u16 at the front)
 struct Unk_DllBattle_IdRow {
     u16 m_id;
-    u16 m_unk02;
+    u16 m_2;
 };
 extern const Unk_DllBattle_IdRow data_DllBattle_000DBE28[];
 void f_DllBattle_00051104(void *handle);          // forwards to 0x51108
@@ -58,31 +58,31 @@ bool f_DllBattle_00045784(Unk_DllBattle_Target *p);
 void f_DllBattle_000788E8(Unk_DllBattle_Target *p, u16 id, u32 o);
 bool f_DllBattle_0007B274(Unk_DllBattle_Target *p);
 struct Unk_DllBattle_Slot {
-    void *m_unk00;
+    void *m_0;
     u8 m_unk04[0xA];
-    u16 m_unk0E;
-    u16 m_unk10;
-    u16 m_unk12;
-    u16 m_unk14;
+    u16 m_e;
+    u16 m_10;
+    u16 m_12;
+    u16 m_14;
     u8 m_unk16[6];
     u32 m_flag[0x26];
     u8 m_unkB4[9];
-    u8 m_unkBD;
+    u8 m_bd;
     u8 m_unkBE[0x42];
-    u8 m_unk100;
-    u8 m_unk101;
-    u8 m_unk102;
-    u8 m_unk103;
+    u8 m_100;
+    u8 m_101;
+    u8 m_102;
+    u8 m_103;
     s8 m_unk104[7];
     u8 m_unk10B[0x43];
-    u16 m_unk14E;
-    u16 m_unk150;
+    u16 m_14e;
+    u16 m_150;
     u8 m_unk152[0x14];
     u8 m_bits166[3];
     u8 m_bits169[3];
     u8 m_bits16C[5];
     u8 m_unk171[0x97];
-    u16 m_unk208;
+    u16 m_208;
 };
 
 struct Unk_DllBattle_SlotTable {

@@ -61,7 +61,7 @@ struct Unk_DllField_VObj {
     virtual void vf1(void* a, u32 b);
 };
 
-struct Unk_DllField_Holder24 {
+struct Unk_DllField_Holder24_DllField_Misc3 {
     u8 unk_0[0x24];
     Unk_DllField_VObj* m_24;
 };
@@ -76,7 +76,7 @@ struct Unk_DllField_Sub500 {
     u8 unk_28[0x60];
     void* m_88;
     u8 unk_8c[0x40];
-    Unk_DllField_Holder24* m_cc;
+    Unk_DllField_Holder24_DllField_Misc3* m_cc;
     u8 unk_d0[4];
     u8 m_d4;
     u8 m_d5;
@@ -184,7 +184,7 @@ struct Unk_DllField_Target {
 struct Unk_DllField_Retarget {
     u8 m_unk00[0x24];
     Unk_DllField_Target* m_target;
-    u8 m_unk28;
+    u8 m_28;
     u8 m_29;
 };
 
@@ -243,7 +243,7 @@ struct Unk_DllField_Obj18 {
     u32 m_00;
 };
 
-struct Unk_DllField_Rec1C {
+struct Unk_DllField_Rec1C_DllField_Misc3 {
     u8 m_unk00[0xc];
     void* m_0c;
     u8 m_unk10[0x10];
@@ -262,7 +262,7 @@ struct Unk_DllField_Src48 {
 
 struct Unk_DllField_Src {
     u8 m_unk00[0x1c];
-    Unk_DllField_Rec1C* m_1c;
+    Unk_DllField_Rec1C_DllField_Misc3* m_1c;
     u8 m_unk20[0x28];
     Unk_DllField_Src48* m_48;
 };

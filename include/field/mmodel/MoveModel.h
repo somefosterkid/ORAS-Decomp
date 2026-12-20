@@ -6,16 +6,25 @@
 #include "proj/motion/TerrainInterface.h"
 #include "field/mmodel/DrawCodeBase.h"
 
-// lane A's names, moved here unchanged from Unk_RecordCollection.h
-struct Unk_Vec3f {
-    f32 x;
-    f32 y;
-    f32 z;
-};
+#include "Vec3.h"
+
+// lane A's name for the model's 3-float vectors; g6t978: the same type as Vec3, so the vectors copy into the
+// Vec3 locals the math helpers take (0x004E13D8 copies vec_1c / vec_864 with ldm/stm)
+typedef Vec3 Unk_Vec3f;
 
 // Compatibility typedef: Unk_RecordInterface is field::mmodel::DrawCodeBase (RTTI, lane R).
 typedef field::mmodel::DrawCodeBase Unk_RecordInterface;
 
+
+// the object behind MoveModelBase::ptr_89c (g6t978, from code.bin 0x004DDDF4 / 0x004E324C)
+struct Unk_MoveModel_Target89C {
+    u8 unk_0[0xE54];
+    s8 m_state_e54;              // +0xE54: -1 = idle (0x004DDDF4 picks the 0.8 step then)
+};
+struct Unk_MoveModel_Link89C {
+    u8 unk_0[0x14];
+    Unk_MoveModel_Target89C* m_target14;   // +0x14
+};
 
 namespace field { namespace mmodel {
 
@@ -58,10 +67,8 @@ public:
     f32 f_110;                   // +0x110: float read by the move updates (0x004E13D8 / 0x004DDDF4)
     Unk_Vec3f vec_114;           // +0x114: 3-float vector (0x004DCF08 / 0x004DFBBC)
     Unk_Vec3f vec_120;           // +0x120: 3-float vector (0x003F1C08)
-    f32 f_12c;                   // +0x12C
-    Unk_Vec3f vec_130;           // +0x130: 3-float vector (0x004DE818)
-    s32 unk_13c;                 // +0x13C
-    s32 unk_140;                 // +0x140
+    Unk_Vec3f vec_12c;           // +0x12C: 3-float offset (0x004DE818 adds vec_138 + vec_12c + vec_120)
+    Unk_Vec3f vec_138;           // +0x138: 3-float offset (0x004DE818)
     s32 unk_144;                 // +0x144
     u32 unk_148;                 // +0x148
     u32 unk_14c;                 // +0x14C
@@ -85,10 +92,10 @@ public:
     u8 unk_893;                  // +0x893
     s32 unk_894;                 // +0x894
     s32 unk_898;                 // +0x898
-    void* ptr_89c;               // +0x89C: object pointer, its +0x08 passed to 0x004E436C / 0x004E43CC
+    Unk_MoveModel_Link89C* ptr_89c;   // +0x89C: object pointer, its +0x08 passed to 0x004E436C / 0x004E43CC
     void* ptr_8a0;               // +0x8A0: used in 0x003EF460 (+0x7C)
     u8* ptr_8a4;                 // +0x8A4: cleared in 0x0012C578 / 0x004E3BBC
-    u8 pad_8a8[0x0C];            // +0x8A8..+0x8B3
+    Unk_Vec3f vec_8a8;           // +0x8A8: override position (x == the 0x005A573C sentinel: unset), 0x003F40AC
 };
 
 // type_info 0x005C4448, vtable 0x005DF560. size 0xAB0: fields from +0x8B4 are written by

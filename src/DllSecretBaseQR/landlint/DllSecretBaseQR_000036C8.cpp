@@ -38,7 +38,7 @@ extern "C" void sub_DllSecretBaseQR_000036C8(u8 *param_1)
     sub_DllSecretBaseQR_000005D8();
   }
   if (*(int **)(param_1 + 500) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 500) + 0x24))(*(int **)(param_1 + 500));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 500) + 0x24))(*(int **)(param_1 + 500));
   }
   *(undefined1 *)(param_1 + 0x80) = 1;
   return;

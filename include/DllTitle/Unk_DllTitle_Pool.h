@@ -8,7 +8,7 @@ struct Unk_DllTitle_Slot {
     const u8* m_src;
     u16* m_buf;
     u8 m_pad8[0x1c4];
-    s32 m_unk1cc;
+    s32 m_1cc;
 };
 
 struct Unk_DllTitle_Alloc {

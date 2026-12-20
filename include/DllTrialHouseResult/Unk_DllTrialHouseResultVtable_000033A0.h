@@ -2,9 +2,10 @@
 #define DLLTRIALHOUSERESULT_UNK_DLLTRIALHOUSERESULTVTABLE_000033A0_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 #include "Unk_main_vtable_005DD490.h"
+#include "HeapNew.h"
 #include "main/Unk_main_vtable_005DCC80.h"
-#include "DllTrialHouseResult/Unk_DllTrialHouseResultVtable_000033CC.h"
 
 void sub_003AA244(void* p);   // code.bin:003AA244
 void sub_003630E8(Unk_main_vtable_005DCC80_Target* target, u32 param, u32 flags);
@@ -25,14 +26,26 @@ struct Unk_DllTrialHouseResult_Holder {
 
 // The object at +0x24 (deleted with the result screen).
 struct Unk_DllTrialHouseResult_Window {
-    u8 unk_0[0x2C];
+    // g6t964: built inline by the Proc ctor (DllTrialHouseResult:000024F8) on the Proc's heap
+    Unk_DllTrialHouseResult_Window(void *param) : m_holder2C(0) { /*P*/ m_0 = param; m_14 = 0; m_23 = 0; m_24 = 0; /*E*/ }
+    void* m_0;  // the Proc's param
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+    u32 m_14;
+    u8 unk_18[0xB];
+    u8 m_23;
+    u8 m_24;
+    u8 unk_25[0x7];
     Unk_DllTrialHouseResult_Holder* m_holder2C;
     Unk_main_vtable_005DD490 m_heap30;
 };
 
-struct Unk_DllTrialHouseResultVtable_000033A0 : Unk_DllTrialHouseResultVtable_000033CC {
+struct Unk_DllTrialHouseResultVtable_000033A0 : public Unk_main_vtable_005D4794 {
+    Unk_DllTrialHouseResultVtable_000033A0(void *param);  // DllTrialHouseResult:000024F8
     virtual ~Unk_DllTrialHouseResultVtable_000033A0();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

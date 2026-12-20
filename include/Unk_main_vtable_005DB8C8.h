@@ -10,18 +10,18 @@
 struct Unk_main_vtable_005DB8C8 {
     virtual ~Unk_main_vtable_005DB8C8();   // slots 0 and 1
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(s32 a1);
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
+    virtual void vf9(u32 a1);
     virtual bool vf10();
     virtual bool vf11();
     virtual void vf12();
 
-    u32 m_4;   // +0x4 [ldr,str]
+    void *m_4;   // +0x4 [ldr,str]  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8;   // +0x8 [ldr,str]
     void* m_c;   // +0xc [ldr,str]
     void* m_10;   // +0x10 [ldr,str]

@@ -4,17 +4,19 @@
 
 #include "types.h"
 
+class Unk_main_vtable_005E1930;
+
 // module DllField; 2 functions pass this pointer to each other unchanged (1 unmatched), no vtable/ctor seed:
 //   0002D588 0002D764
 class Unk_DllField_this_0002D588 {
 public:
     u8 m_0;  // 1 fn
     u8 unk_1[0x3];
-    u32 m_4;  // 1 fn
+    void *m_4;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8;  // 1 fn
     u32 m_C;  // 1 fn
     u8 unk_10[0x94];
-    u32 m_A4;  // 1 fn
+    Unk_main_vtable_005E1930 *m_A4;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_A8;  // 1 fn
     u8 unk_AC[0x10];
     u32 m_BC;  // 2 fn

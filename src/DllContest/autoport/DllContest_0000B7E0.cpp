@@ -14,11 +14,11 @@ extern "C" void sub_DllContest_0000B7E0(u8 *param_1)
   int *piVar1;
   uint uVar2;
   
-  (**(code **)(**(int **)(param_1 + 0x104) + 0x110))(*(int **)(param_1 + 0x104),1,0);
+  (**(code **)(*(u8 **)*(int **)(param_1 + 0x104) + 0x110))(*(int **)(param_1 + 0x104),1,0);
   uVar2 = 2;
   do {
     piVar1 = *(int **)(param_1 + uVar2 * 4 + 0x100);
-    (**(code **)(*piVar1 + 0x110))(piVar1,0,1);
+    (**(code **)(*(u8 **)piVar1 + 0x110))(piVar1,0,1);
     uVar2 = uVar2 + 1;
   } while (uVar2 < 5);
   return;

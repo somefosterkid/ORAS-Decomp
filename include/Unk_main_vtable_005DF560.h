@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF560_H
 
 #include "types.h"
+#include "DllBattle/BtlPackedWords.h"
 
 
 class Unk_DllField_flow_000781B8_A0;
@@ -12,7 +13,7 @@ class Unk_main_flow_0019C348_A2;
 class Unk_main_vtable_005DF560 {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1();  // slot 1
+    virtual u32 vf1();  // slot 1
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x4];
     u16 m_c;  // fieldinfer: +0xc, 5 fn (asm)
@@ -20,7 +21,8 @@ public:
     u16 m_10;  // +0x10 (g6t397: was u32; +0x12 is a u16 in every user)
     u16 m_12;  // +0x12 (g6t397: 16-bit load, the 0 test of the 0x1f/0xb slot loops)
     u16 m_14;  // +0x14 (g6t397: 16-bit load in the matched 004DC110, which switches on it)
-    u8 unk_16[0x3];
+    u16 m_16;  // fieldinfer: +0x16, 1 fn (asm)
+    u8 unk_18[0x1];
     u8 m_19;  // typeinfer: +0x19, 1 fn
     u8 unk_1A[0x2];
     u32 m_1c;  // +0x1c, 1 fn
@@ -134,7 +136,10 @@ public:
     u8 unk_A24[0x8];
     u8 m_a2c;  // fieldinfer: +0xa2c, 2 fn (asm)
     u8 unk_A2D[0x394f];
-    u32 m_437c;  // +0x437c (g6t397: Ghidra's param_1[0x3c].m_ec, stride 0x11c; add r7,r6,#0x4000 + #0x37c in 0006AB04; flag word, tested &0x40000000/&0x20000000)
+    union {
+        u32 m_437c;  // +0x437c (g6t397: Ghidra's param_1[0x3c].m_ec, stride 0x11c; add r7,r6,#0x4000 + #0x37c in 0006AB04; flag word, tested &0x40000000/&0x20000000)
+        BtlUsedBits m_437c_bits;  // g6t1073: packed fields
+    };
     // g6t377: fields +0xCA4..+0x126B removed: field::mmodel::MoveModel is 0xAB0 bytes (MoveModel.h); they were
     // battle-side objects glued to this class by typelink through mistyped DllBattle sources
 };

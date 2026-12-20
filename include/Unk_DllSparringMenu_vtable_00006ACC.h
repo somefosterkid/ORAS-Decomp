@@ -15,14 +15,15 @@ public:
     virtual ~Unk_DllSparringMenu_vtable_00006ACC();
 
     // data members, from how the class's functions use this (tools/fields.py)
-    u8 unk_4[0x4];
+    void *m_4;  // +0x4, classgrow: game access sites
     u32 m_8;  // typeinfer: +0x8, 1 fn
     u32 m_c;  // typeinfer: +0xc, 1 fn
     u32 m_10;  // typeinfer: +0x10, 1 fn
     u32 m_14;  // typeinfer: +0x14, 1 fn
     void *field_18;  // +0x18, a guess: a pointer, from 4 functions
     u32 field_1C;  // +0x1c, a guess: from 1 function
-    u8 unk_20[0x8];
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u32 m_24;  // +0x24, classgrow: game access sites
     void * m_28;  // typeinfer: +0x28, 1 fn
     u8 unk_2C[0x4];
     u32 m_30;  // typeinfer: +0x30, 1 fn

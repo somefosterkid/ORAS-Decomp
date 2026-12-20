@@ -12,13 +12,13 @@ extern "C" int sub_DllSequence_00000C38(...);
 extern "C" void sub_DllSequence_00013DF0(u8 *param_1)
 
 {
-  if (*(char *)(*(int *)(param_1 + 0xc) + 0x26c) != '\0') {
-    if (*(int *)(*(int *)(param_1 + 0xc) + 0x268) != 0) {
+  if (*(char *)(*(u8 **)(param_1 + 0xc) + 0x26c) != '\0') {
+    if (*(int *)(*(u8 **)(param_1 + 0xc) + 0x268) != 0) {
       sub_DllSequence_00000C38();
       _ZdlPv();
-      *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x268) = 0;
+      *(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x268) = 0;
     }
-    *(undefined1 *)(*(int *)(param_1 + 0xc) + 0x26c) = 0;
+    *(undefined1 *)(*(u8 **)(param_1 + 0xc) + 0x26c) = 0;
   }
   return;
 }

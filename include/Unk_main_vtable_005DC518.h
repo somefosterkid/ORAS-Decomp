@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC518_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_io_FileStream.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DC518_Poly {
@@ -28,7 +29,7 @@ struct Unk_main_vtable_005DC518_Poly {
 // module code.bin; vtable of 22 slots
 // RTTI: ...::CachedFileStream
 //   base nw::io::FileStream at +0x0
-class Unk_main_vtable_005DC518 {
+class Unk_main_vtable_005DC518 : public Unk_iface_nw_io_FileStream {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -46,13 +47,16 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
+    virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound of the slot family)
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
-    u8 unk_4[0x10];
+    u8 m_4;  // fieldinfer: +0x4, 1 fn (asm)
+    u8 unk_5[0x7];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
     Unk_main_vtable_005DC518_Poly *m_14;  // +0x14, 11 fn, slots called 0x24,0x40
     u32 m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 3 fn

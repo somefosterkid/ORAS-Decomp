@@ -16,7 +16,7 @@ extern "C" void sub_main_0051C564(int *param_1)
   if (param_1 != (int *)0x0) {
     iVar1 = *param_1;
     while (iVar1 != 0) {
-      iVar1 = *(int *)(*param_1 + 4);
+      iVar1 = *(int *)(*(u8 **)param_1 + 4);
       sub_001D1DC8();
       *param_1 = iVar1;
     }

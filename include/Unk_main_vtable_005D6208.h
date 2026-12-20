@@ -36,23 +36,25 @@ public:
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void vf23(u32 a1);
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
+    virtual void vf27(u32 a1, u32 a2, u32 a3);
+    virtual void vf28(u32 a1, u32 a2, u32 a3);
+    virtual void vf29(u32 a1);
+    virtual void vf30(u32 a1);
     virtual void vf31();
     virtual void vf32();
     virtual void vf33();
     virtual void vf34();
 
     // fields are not known yet: the layout below only places the +0x90 member
-    u8 m_unk_04[0x8C];
+    u8 m_unk_4[0x84];
+    u32 m_88;  // +0x88, classgrow: game access sites
+    u8 m_unk_8C[0x4];
     Unk_main_vtable_005D6208* m_90;
-    Unk_DestructibleMember m_unk_94; // stands in for a member with a destructor (see that header)
+    Unk_DestructibleMember m_94; // stands in for a member with a destructor (see that header)
 };
 
 #endif

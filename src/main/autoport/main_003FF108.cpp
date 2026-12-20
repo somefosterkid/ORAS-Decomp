@@ -11,9 +11,9 @@ extern "C" undefined4 * sub_main_0015EBE0(...);
 extern "C" void sub_main_003FF474(u8 *param_1)
 
 {
-  sub_main_0015EBE0(*(undefined4 *)(*(int *)(param_1 + 0x1c) + 0xc),0x9000);
-  *(uint *)(*(int *)(param_1 + 0x1c) + 0x18) =
-       *(uint *)(*(int *)(param_1 + 0x1c) + 0x18) & 0xfffffffe;
+  sub_main_0015EBE0(*(undefined4 *)(*(u8 **)(param_1 + 0x1c) + 0xc),0x9000);
+  *(uint *)(*(u8 **)(param_1 + 0x1c) + 0x18) =
+       *(uint *)(*(u8 **)(param_1 + 0x1c) + 0x18) & 0xfffffffe;
   return;
 }
 

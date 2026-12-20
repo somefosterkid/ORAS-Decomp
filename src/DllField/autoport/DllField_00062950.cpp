@@ -28,7 +28,7 @@ extern "C" undefined4 sub_DllField_00062950(void)
   undefined1 auStack_18 [8];
   
   iVar1 = sub_DllField_00001048();
-  sub_DllField_00002CA8(auStack_18,**(int **)(*(int *)(iVar1 + 0xc) + 0x1c) + 0x20400);
+  sub_DllField_00002CA8(auStack_18,**(int **)(*(u8 **)(iVar1 + 0xc) + 0x1c) + 0x20400);
   uVar2 = sub_DllField_00000278(8);
   iVar1 = sub_DllField_000001F8(0x10,uVar2);
   if (iVar1 == 0) {
@@ -49,10 +49,10 @@ extern "C" undefined4 sub_DllField_00062950(void)
   sub_DllField_000002B8(piVar5,0x37,piVar4);
   sub_DllField_00002CD8(auStack_18,piVar4);
   if (piVar5 != (int *)0x0) {
-    (**(code **)(*piVar5 + 4))(piVar5);
+    (**(code **)(*(u8 **)piVar5 + 4))(piVar5);
   }
   if (piVar4 != (int *)0x0) {
-    (**(code **)(*piVar4 + 4))(piVar4);
+    (**(code **)(*(u8 **)piVar4 + 4))(piVar4);
   }
   sub_DllField_00002D10(auStack_18);
   return 0;

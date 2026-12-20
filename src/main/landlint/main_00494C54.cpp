@@ -1,14 +1,14 @@
 //! 0x00494C54 sub_main_00494C54
 #include "types.h"
 #include "main/sub_main_0049F564.h"
-#include "main/Unk_sub_main_00494C54_Arg0.h"
+#include "main/Unk_main_struct_00494C54.h"
 #include "Unk_main_vtable_005E1930.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 #include "proto/sub_main_0011F074.h"
 
-extern "C" void sub_main_00494C54(Unk_sub_main_00494C54_Arg0 *param_1, u32 param_2, u32 param_3, u32 param_4) {
+extern "C" void sub_main_00494C54(Unk_main_struct_00494C54 *param_1, u32 param_2, u32 param_3, u32 param_4) {
   Unk_main_vtable_005E1930 *pUVar1;
   int iVar2;
   

@@ -20,7 +20,7 @@ extern "C" undefined4 sub_main_005196CC(undefined4 *param_1)
   param_1[2] = 0;
   if (0 < (int)param_1[8]) {
     do {
-      sub_main_001CA31C(*(undefined4 *)(param_1[9] + iVar1 * 4));
+      sub_main_001CA31C(*(undefined4 *)(((u8 **)param_1)[9] + iVar1 * 4));
       iVar1 = iVar1 + 1;
     } while (iVar1 < (int)param_1[8]);
   }

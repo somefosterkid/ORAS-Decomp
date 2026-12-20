@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5F50_H
 
 #include "types.h"
+#include "iface/Unk_iface_btl_app_IWazaInfo.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5F50_Poly {
@@ -22,16 +23,18 @@ struct Unk_DllBattle_vtable_000E5F50_Poly {
     virtual void vf13(u32 a1);
 };
 
+class Unk_main_vtable_005DE89C;
+
 // module DllBattle; vtable of 7 slots
 // RTTI: btl::app::WazaInfo
 //   base btl::app::IWazaInfo at +0x0
-class Unk_DllBattle_vtable_000E5F50 {
+class Unk_DllBattle_vtable_000E5F50 : public Unk_iface_btl_app_IWazaInfo {
 public:
     virtual ~Unk_DllBattle_vtable_000E5F50();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 5 (parameters: lower bound from code)
+    virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound of the slot family)
+    virtual void vf5(u32 a1, u32 a2, u32 a3, s32 a4);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     u8 unk_4[0x18];
     u32 m_1c;  // +0x1c, 2 fn
@@ -43,7 +46,7 @@ public:
     u32 m_30;  // +0x30, 2 fn
     u8 unk_34[0x9c];
     Unk_DllBattle_vtable_000E5F50_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
-    u32 m_d4;  // +0xd4, 1 fn
+    Unk_main_vtable_005DE89C *m_d4;  // +0xd4, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_d8;  // +0xd8, 1 fn
     u8 m_dc;  // +0xdc, 2 fn
     u8 unk_DD[0x3];

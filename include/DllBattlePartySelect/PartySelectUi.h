@@ -5,13 +5,13 @@
 class Unk_DllBattlePartySelectVtable_00002378;
 
 struct PartySelectEntry {
-    u32 m_unk0;
-    u32 m_unk4;
-    u32 m_unk8;
-    u32 m_unkC;
-    u32 m_unk10;
-    u32 m_unk14;
-    u32 m_unk18;
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+    u32 m_14;
+    u32 m_18;
 };
 extern "C" PartySelectEntry data_DllBattlePartySelect_00002064[];
 

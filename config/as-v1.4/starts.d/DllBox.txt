@@ -1,16 +1,16 @@
 DllBox 000015D8
 DllBox 00001818
 DllBox 00001978
-DllBox 00001F8C
-DllBox 00002154
-DllBox 00003EDC
-DllBox 0000ADF4
+DllBox 00001F8C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBox 00002154  # scope g6t992 as:prev,push or:prev,push (head of the switch fnmerge merged; 0x2148 falls through into it)
+DllBox 00003EDC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBox 0000ADF4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBox 0000D168
 DllBox 0000D3CC
-DllBox 0000D78C
-DllBox 0000DA70
+DllBox 0000D78C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBox 0000DA70  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBox 0000E314
-DllBox 000100C4
+DllBox 000100C4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBox 00010748
-DllBox 0001114C
-DllBox 000122D0
+DllBox 0001114C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllBox 000122D0  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push

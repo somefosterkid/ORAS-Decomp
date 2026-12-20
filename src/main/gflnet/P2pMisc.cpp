@@ -101,7 +101,7 @@ u32 sub_004225D8(Unk_GflnetOwner1A0* self) {
     if (!self->m_obj12C) {
         return 0;
     }
-    if (!self->m_obj12C->m_unk8) {
+    if (!self->m_obj12C->m_8) {
         return 0;
     }
     u32 res = sub_001713D0(self->m_obj12C);
@@ -190,11 +190,11 @@ void sub_00425A24(Unk_GflnetQuad24* self) {
     self->m_w3 = 0;
 }
 
-// resets m_unk4 and records two ticks into m_tick8 and m_tick10
+// resets m_4 and records two ticks into m_tick8 and m_tick10
 //! 0x0042810C sub_0042810C
 void sub_0042810C(Unk_GflnetDualTick* self) {
     Unk_GflnetTick tick;
-    self->m_unk4 = 0;
+    self->m_4 = 0;
     sub_00163BAC(&tick);
     self->m_tick8 = tick.m_tick;
     sub_00163BAC(&tick);
@@ -207,14 +207,14 @@ s8 sub_0042890C(const Unk_GflnetState108* self) {
     return self->m_state108;
 }
 
-// returns m_state107 for modes 2/3/4, else whether sub_003AB5A0, sub_003AB5B0 and m_unk10 are all 0
+// returns m_state107 for modes 2/3/4, else whether sub_003AB5A0, sub_003AB5B0 and m_10 are all 0
 //! 0x00428918 sub_00428918
 s8 sub_00428918(Unk_GflnetState108* self) {
     u8 mode = self->m_mode130;
     if (mode == 2 || mode == 4 || mode == 3) {
         return self->m_state107;
     }
-    if (sub_003AB5A0(self) == 0 && sub_003AB5B0(self) == 0 && self->m_unk10 == 0) {
+    if (sub_003AB5A0(self) == 0 && sub_003AB5B0(self) == 0 && self->m_10 == 0) {
         return 1;
     }
     return 0;
@@ -245,12 +245,12 @@ void sub_0042D768(Unk_GflnetU64At8* self, unsigned long long val) {
     self->m_val8 = val;
 }
 
-// initializes a local object from arg->m_vec38, clears m_unk128/m_flag3, and notifies m_cb1c0
+// initializes a local object from arg->m_vec38, clears m_128/m_flag3, and notifies m_cb1c0
 //! 0x004222A8 sub_004222A8
 void sub_004222A8(Unk_GflnetObj22A8* self, const Unk_GflnetArg38* arg) {
     u32 local[3];
     sub_001191FC(local);
-    self->m_unk128 = 0;
+    self->m_128 = 0;
     self->m_flag3 = 0;
     Unk_GflnetVec3u copy = arg->m_vec38;
     sub_00163EB4(local, &copy);

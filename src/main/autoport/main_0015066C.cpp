@@ -17,7 +17,7 @@ extern "C" undefined4 sub_main_001506A4(u8 *param_1)
   piVar1 = *(int **)(param_1 + 0x52b8);
   uVar2 = 1;
   if (piVar1 != (int *)0x0) {
-    uVar2 = (**(code **)(*piVar1 + 8))(piVar1,param_1 + 0x5140,0xb8);
+    uVar2 = (**(code **)(*(u8 **)piVar1 + 8))(piVar1,param_1 + 0x5140,0xb8);
   }
   return uVar2;
 }

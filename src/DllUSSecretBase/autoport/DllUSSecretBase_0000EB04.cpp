@@ -18,11 +18,11 @@ extern "C" undefined4 sub_DllUSSecretBase_0000EB04(u8 *param_1)
   uVar3 = 1;
   uVar2 = 0;
   do {
-    iVar1 = (**(code **)(**(int **)(param_1 + 0x44) + 200))(*(int **)(param_1 + 0x44),uVar2);
+    iVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0x44) + 200))(*(int **)(param_1 + 0x44),uVar2);
     if (((iVar1 != 0) &&
-        (iVar1 = (**(code **)(**(int **)(param_1 + 0x44) + 0xfc))(*(int **)(param_1 + 0x44),uVar2),
+        (iVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0x44) + 0xfc))(*(int **)(param_1 + 0x44),uVar2),
         iVar1 == 0)) &&
-       (iVar1 = (**(code **)(**(int **)(param_1 + 0x44) + 0xf8))(*(int **)(param_1 + 0x44),uVar2),
+       (iVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0x44) + 0xf8))(*(int **)(param_1 + 0x44),uVar2),
        iVar1 == 0)) {
       uVar3 = 0;
     }

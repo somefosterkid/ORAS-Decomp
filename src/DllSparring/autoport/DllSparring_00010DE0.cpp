@@ -23,7 +23,7 @@ extern "C" int * sub_DllSparring_00010DE0(undefined4 param_1,undefined4 param_2,
   else {
     piVar2 = sub_DllSparring_00009E68(pUVar1);
   }
-  (**(code **)(*piVar2 + 0x14))(piVar2,param_3);
+  reinterpret_cast<Unk_DllSparring_vtable_000198A8 *>(piVar2)->vf5(param_3);
   return piVar2;
 }
 

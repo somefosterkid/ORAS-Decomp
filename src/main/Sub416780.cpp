@@ -1,10 +1,10 @@
 //@flags: fpreg
 #include "types.h"
 #include "main/Unk_ListEntry416780.h"
+#include "gdata/main.h"
 
 extern "C" {
 extern u32 data_0062ACA8;
-extern u32 data_0062F84C;
 int sub_004E62DC(u32);
 u32 sub_004E62EC(u32, u32);
 Unk_ListEntry416780 *sub_004E5624(u32, u32);

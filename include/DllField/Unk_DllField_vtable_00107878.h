@@ -13,8 +13,8 @@ class Unk_DllField_vtable_00107878 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllField_vtable_00107878();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 2 fn
@@ -27,7 +27,7 @@ public:
     u8 m_91;  // +0x91, 1 fn
     u8 unk_92[0x2];
     u32 m_94;  // +0x94, 2 fn
-    u32 m_98;  // +0x98, 2 fn
+    u8 *m_98;  // +0x98, 2 fn
 };
 
 // 32-bit layout: at least 0x9c bytes (highest member seen); allocation sites disagree or are absent

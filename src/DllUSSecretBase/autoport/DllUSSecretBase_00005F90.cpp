@@ -12,7 +12,7 @@ extern "C" void sub_DllUSSecretBase_00005F90(u8 *param_1,undefined4 *param_2)
 
 {
   sub_DllUSSecretBase_00008290(param_1,1,0,0,1);
-  *(undefined2 *)(param_2[1] + 8) = 0;
+  *(undefined2 *)(((u8 **)param_2)[1] + 8) = 0;
   *(undefined4 *)(param_1 + 0x54) = *param_2;
   return;
 }

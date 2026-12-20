@@ -8,7 +8,7 @@ u32 f_DllFieldEventFlash_000001D8();
 void f_DllFieldEventFlash_000001E8(u8 *a0, u8 *a1)
 {
     *(u8 **)(a0 + 24) = a1;
-    *(u32 *)(a0 + 32) = *(u32 *)((u8 *)*(u32 *)(a1 + 96) + 48);
+    *(u32 *)(a0 + 32) = *(u32 *)(*(u8 **)(a1 + 96) + 48);
 }
 
 //! DllFieldEventFlash:0x00000204 f_DllFieldEventFlash_00000204

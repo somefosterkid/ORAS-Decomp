@@ -12,12 +12,13 @@ struct Unk_DllField_vtable_0010AC74 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual void vf5(u32 a1);
 
     u32 m_4;   // +0x4 [ldr]
     u32 m_8;   // +0x8 [ldr]
     u32 m_c;   // +0xc [ldr]
-    u8 unk_10[0xc];
+    u8 unk_10[0x8];
+    void *m_18;  // fieldinfer: +0x18, 2 fn (asm)
     void* m_1c;   // +0x1c [ldr]
     void* m_20;   // +0x20 [ldr]
     void* m_24;   // +0x24 [ldr]
@@ -35,7 +36,8 @@ struct Unk_DllField_vtable_0010AC74 {
     u8 unk_60[0x8];
     void* m_68;   // +0x68 [ldr]
     void* m_6c;   // +0x6c [ldr]
-    u8 unk_70[0x5];
+    f32 m_70;  // fieldinfer: +0x70, 1 fn (asm)
+    u8 m_74;  // fieldinfer: +0x74, 2 fn (asm)
     u8 m_75;   // +0x75 [ldrb,strb]
     u8 unk_76[0x3ba];
     u32 m_430;   // +0x430 [str]

@@ -6,6 +6,8 @@
 #include "Unk_main_vtable_005D47C0.h"
 
 
+class Unk_main_vtable_005DEF4C;
+
 // module code.bin; vtable of 6 slots
 // RTTI: ...::EventLangSelect
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
@@ -13,10 +15,10 @@ class Unk_main_vtable_005DCC20 : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_main_vtable_005DCC20();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
-    u32 m_18;  // +0x18, 1 fn
+    Unk_main_vtable_005DEF4C *m_18;  // +0x18, 1 fn  // fieldinfer: was u32, 3 fn (asm)
     u8 m_1c;  // +0x1c, 1 fn
     u8 m_1d;  // +0x1d, 1 fn
     u8 m_1e;  // +0x1e, 1 fn

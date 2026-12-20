@@ -17,11 +17,11 @@ extern "C" void sub_DllSequence_00009EC4(u8 *param_1)
   undefined4 uVar1;
   undefined1 auStack_e00c [57340];
   
-  *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x28c);
-  uVar1 = *(undefined4 *)(*(int *)(*(int *)(param_1 + 0xc) + 8) + 4);
+  *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x28c);
+  uVar1 = *(undefined4 *)(*(u8 **)(*(u8 **)(param_1 + 0xc) + 8) + 4);
   sub_DllSequence_000006A8(auStack_e00c,0,1);
   sub_DllSequence_000006C0
-            (*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x298),0x17,*(uint *)(param_1 + 0x40) & 0xff)
+            (*(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x298),0x17,*(uint *)(param_1 + 0x40) & 0xff)
   ;
   sub_DllSequence_00000700
             (*(undefined4 *)(param_1 + 0x54),**(undefined4 **)(param_1 + 0xc),uVar1,0,0);

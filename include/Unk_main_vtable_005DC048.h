@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DC048_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DC048_H
 
@@ -63,7 +63,8 @@ public:
     f32 m_3c;  // +0x3c, 1 fn
     f32 m_40;  // +0x40, 1 fn
     f32 m_44;  // +0x44, 1 fn
-    u8 unk_48[0x8];
+    u8 unk_48[0x4];
+    f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
     f32 m_50;  // +0x50, 1 fn
     f32 m_54;  // +0x54, 1 fn
     f32 m_58;  // +0x58, 1 fn
@@ -86,7 +87,7 @@ public:
     u32 m_d4;  // +0xd4, 5 fn
     u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn
-    u32 m_e0;  // +0xe0, 2 fn
+    void *m_e0;  // +0xe0, 2 fn  // fieldinfer: was u32, 6 fn (asm)
     f32 m_e4;  // +0xe4, 3 fn
     f32 m_e8;  // +0xe8, 3 fn
     u32 m_ec;  // +0xec, 2 fn

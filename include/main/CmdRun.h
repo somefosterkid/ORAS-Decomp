@@ -2,6 +2,7 @@
 #define MAIN_CMDRUN_H
 
 #include "types.h"
+#include "main/gfx_CommandCursor.h"
 
 struct CmdHost;
 
@@ -25,7 +26,7 @@ struct CmdBlock {
     u32 m_next;
     u8 m_pad2[8];
     CmdHandler *m_handler;
-    u32 *m_result;
+    u32 **m_result;     // receives the command cursor after the run
     u8 m_done;
 };
 
@@ -51,7 +52,6 @@ struct CmdCounters {
 
 extern "C" CmdCounters data_006173F0;
 extern u32 data_0062B0C4;
-extern u32 data_0061E0BC;
 
 void sub_002F3ED0(CmdHost *host);
 void sub_002F442C(CmdHost *host, u32 id, void *data);

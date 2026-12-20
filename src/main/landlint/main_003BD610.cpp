@@ -1,7 +1,7 @@
 //! 0x003BD610 sub_main_003BD610
 #include "types.h"
 #include "main/sub_main_003B81B8.h"
-#include "main/Unk_sub_main_003BD610_Arg0.h"
+#include "main/Unk_main_struct_003BD4EC.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
@@ -9,13 +9,13 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" void sub_main_003BD610(Unk_sub_main_003BD610_Arg0 *param_1) {
-  Unk_sub_main_003BD610_Arg0 *param_1_c = param_1;
+extern "C" void sub_main_003BD610(Unk_main_struct_003BD4EC *param_1) {
+  Unk_main_struct_003BD4EC *param_1_c = param_1;
   undefined4 *puVar1;
   
   puVar1 = param_1_c->m_20;
   if (puVar1 != (undefined4 *)0x0) {
-    (**(code **)*puVar1)(puVar1);
+    (***(code ***)puVar1)(puVar1);
     sub_main_003B81B8(puVar1);
     param_1_c->m_20 = 0;
   }

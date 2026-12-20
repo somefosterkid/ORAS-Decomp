@@ -12,8 +12,8 @@
 class Unk_main_vtable_005D9D5C : public Unk_main_vtable_005D5F88 {
 public:
     virtual ~Unk_main_vtable_005D9D5C();  // slots 0,1
-    virtual void vf20();  // slot 20
-    virtual void vf21();  // slot 21
+    virtual void vf20(u32 a1, u32 a2);  // slot 20 (overrides the base)
+    virtual void vf21();  // slot 21 (overrides the base)
     u32 m_44;  // +0x44, 1 fn
 };
 

@@ -16,7 +16,7 @@ extern "C" void sub_DllSparring_00011108(u8 *param_1,undefined4 param_2,undefine
   
   if (*(int *)(param_1 + 0x10) != -1) {
     piVar1 = (int *)sub_DllSparring_000003C8(*(undefined4 *)(param_1 + 8));
-    iVar2 = (**(code **)(*piVar1 + 0x68))(piVar1,param_2);
+    iVar2 = (**(code **)(*(u8 **)piVar1 + 0x68))(piVar1,param_2);
     *param_3 = *(undefined4 *)(iVar2 + 0xc);
     param_3[1] = *(undefined4 *)(iVar2 + 0x1c);
     param_3[2] = *(undefined4 *)(iVar2 + 0x2c);

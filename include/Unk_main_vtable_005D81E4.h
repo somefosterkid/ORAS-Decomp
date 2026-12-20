@@ -15,11 +15,11 @@ public:
     u32 field_10;  // +0x10, a guess: from 1 function
     u32 field_14;  // +0x14, a guess: from 1 function
     u32 field_18;  // +0x18, a guess: from 1 function
-    u32 field_1C;  // +0x1c, a guess: from 5 functions
+    void *field_1C;  // +0x1c, a guess: from 5 functions
     u32 field_20;  // +0x20, a guess: from 1 function
     u32 field_24;  // +0x24, a guess: from 1 function
     u8 unk_28[0x8];  // +0x28: nothing seen to use it
-    u32 field_30;  // +0x30, a guess: from 4 functions
+    void *field_30;  // +0x30, a guess: from 4 functions
 };
 
 #endif

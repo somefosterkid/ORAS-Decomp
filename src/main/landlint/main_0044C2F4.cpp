@@ -3,7 +3,7 @@
 #include "Unk_ActorState.h"
 #include "main/sub_main_0044D77C.h"
 #include "main/Unk_sub_main_0044C2F4_Arg1.h"
-#include "main/Unk_sub_main_0044C2F4_Arg0.h"
+#include "main/Unk_main_struct_0044C2F4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -13,7 +13,7 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_main_0044C2F4(Unk_sub_main_0044C2F4_Arg0 *arg0, Unk_sub_main_0044C2F4_Arg1 *arg1) {
+extern "C" s32 sub_main_0044C2F4(Unk_main_struct_0044C2F4 *arg0, Unk_sub_main_0044C2F4_Arg1 *arg1) {
     if (arg1->m_0 != 7) {
         sub_00126174(0, 0, 0);
     }

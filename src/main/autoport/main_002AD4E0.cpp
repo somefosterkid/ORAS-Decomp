@@ -18,9 +18,9 @@ extern "C" int * sub_main_002AD4E0(int *param_1)
   int *piVar4;
   
   piVar4 = (int *)param_1[1];
-  for (piVar3 = (int *)*param_1; piVar3 != piVar4; piVar3 = piVar3 + 3) {
+  for (piVar3 = *(int **)param_1; piVar3 != piVar4; piVar3 = piVar3 + 3) {
     puVar2 = (undefined4 *)piVar3[1];
-    for (puVar1 = (undefined4 *)*piVar3; puVar1 != puVar2; puVar1 = puVar1 + 10) {
+    for (puVar1 = *(undefined4 **)piVar3; puVar1 != puVar2; puVar1 = puVar1 + 10) {
       undefined4 * puVar1_t77 = puVar1;
       (**(code **)*puVar1_t77)(puVar1_t77);
     }

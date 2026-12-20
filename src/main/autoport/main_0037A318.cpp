@@ -18,7 +18,7 @@ extern "C" undefined4 sub_main_0037A318(Unk_main_vtable_005DDB28 *param_1,undefi
   param_1->m_8 = param_5;
   param_4_c0 = param_4;
   if (!((param_5 < 0) || (*(int *)(param_4_c0 + 0x40) == 0))) {
-    uVar1 = *(uint *)(*(int *)(*(int *)(*(int *)(param_4_c0 + 0x40) + 0x30) + 0x24) + param_5 * 4);
+    uVar1 = *(uint *)(*(u8 **)(*(u8 **)(*(u8 **)(param_4_c0 + 0x40) + 0x30) + 0x24) + param_5 * 4);
   } else {
     uVar1 = 0;
   }

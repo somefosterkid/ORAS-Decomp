@@ -14,7 +14,7 @@ extern "C" int sub_DllField_0005528C(void)
   float *pfVar2;
   
   iVar1 = sub_DllField_00001048();
-  pfVar2 = *(float **)(*(int *)(iVar1 + 0x1c) + 0xa0);
+  pfVar2 = *(float **)(*(u8 **)(iVar1 + 0x1c) + 0xa0);
   if (pfVar2 != (float *)0x0) {
     return (int)*pfVar2;
   }

@@ -13,10 +13,10 @@ extern "C" void sub_main_003686A0(u8 *param_1)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  u8 *iVar2;
   
   uVar1 = sub_main_0012BAEC();
-  iVar2 = *(int *)(*(int *)(param_1 + 0x14) + 0x4c);
+  iVar2 = *(u8 **)(*(u8 **)(param_1 + 0x14) + 0x4c);
   sub_main_00129108(uVar1,*(undefined4 *)(iVar2 + 0x74));
   *(undefined4 *)(iVar2 + 0x74) = 0;
   return;

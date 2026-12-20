@@ -1,8 +1,8 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005DD5D4.h"
+#include "gdata/main.h"
 
 extern "C" u8 data_006173F0[];
-extern "C" u8 data_005A55FC[];
 
 //! 0x0036DEEC Unk_main_vtable_005DD5D4::vf3
 void Unk_main_vtable_005DD5D4::vf3(Unk_main_vtable_005DD5D4_Arg* arg) {

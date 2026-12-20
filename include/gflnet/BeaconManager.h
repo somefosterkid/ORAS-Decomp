@@ -14,8 +14,8 @@ struct BeaconSlot {
 
 struct BeaconPacket {
     u16 m_crc16;      // +0x00
-    u8 m_unk2;        // +0x02
-    u8 m_unk3;        // +0x03
+    u8 m_2;        // +0x02
+    u8 m_3;        // +0x03
     u8 m_pad4[0xC];
     u8 m_payload[0xA8]; // +0x10
 };
@@ -26,20 +26,20 @@ struct BeaconManager {
     u8 m_pad8[0x2C];
     u16 m_maxCount34; // +0x34
     u8 m_pad36[0x12];
-    u32 m_unk48;      // +0x48
+    u32 m_48;      // +0x48
     u8 m_pad4C[0x40C];
     void* m_buf458;   // +0x458
     void* m_buf45C;   // +0x45C
     u8 m_pad460[0x40];
     u32 m_entries[16];// +0x4A0
     u8 m_pad4E0[0x340];
-    u32 m_unk820;     // +0x820
+    u32 m_820;     // +0x820
     u8 m_pad824[0x28];
-    u32 m_unk84C;     // +0x84C
+    u32 m_84c;     // +0x84C
     u8 m_pad850[0x48F0];
     BeaconPacket m_packet; // +0x5140
     u8 m_pad51F8[0xBC];
-    u32 m_unk52B4;    // +0x52B4
+    u32 m_52b4;    // +0x52B4
 
     void sub_0042DB54(u32 val);
     void sub_0042DE54(void* heap);

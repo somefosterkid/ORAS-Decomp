@@ -1,14 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLKAWAIGARI_VTABLE_000E1F7C_H
 #define INCLUDE_UNK_DLLKAWAIGARI_VTABLE_000E1F7C_H
 
 #include "types.h"
+#include "iface/Unk_iface_kawaigari_LoveFoodBase.h"
 
 
 // module DllKawaigari; vtable of 4 slots
 // RTTI: kawaigari::LoveFoodIdle
 //   base kawaigari::LoveFoodBase at +0x0
-class Unk_DllKawaigari_vtable_000E1F7C {
+class Unk_DllKawaigari_vtable_000E1F7C : public Unk_iface_kawaigari_LoveFoodBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

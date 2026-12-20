@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllBag/DllBag_DllQuery_00014500.h"
+#include "gdata/DllBag.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllBag_000145B0;
 extern s32 data_DllBag_000145B4;
 extern s32 data_DllBag_00015D60;
 extern s32 sub_DllBag_00015D60;
-extern void *data_DllBag_00019EA4;
 extern "C" s32 sub_DllBag_00014500(void **out, u32 sel)
 {
     switch (sel) {

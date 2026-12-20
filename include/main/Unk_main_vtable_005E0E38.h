@@ -20,7 +20,7 @@ struct Unk_main_vtable_005E0E38 {
     virtual void Collect();
     virtual void vf3_(u32 a1);  // slot 3 (typeinfer: vtable of 12 slots in the binary)
     virtual void vf4_();  // slot 4 (typeinfer: vtable of 12 slots in the binary)
-    virtual void vf5(u32 a1);  // slot 5 (typeinfer: vtable of 12 slots in the binary)
+    virtual void vf5();  // slot 5 (typeinfer: vtable of 12 slots in the binary)
     virtual void vf6();  // slot 6 (typeinfer: vtable of 12 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 12 slots in the binary)
     virtual void vf8();  // slot 8 (typeinfer: vtable of 12 slots in the binary)

@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllKawaigari/DllKawaigari_DllQuery_00043F28.h"
+#include "gdata/DllKawaigari.h"
 extern char abs_30000065[];
 extern char abs_3000008B[];
 extern char abs_00000000[];
-extern s32 data_DllKawaigari_00043FDC;
 extern s32 data_DllKawaigari_00043FE0;
 extern s32 data_DllKawaigari_000E25A0;
 extern s32 sub_DllKawaigari_000E25A0;
-extern void *data_DllKawaigari_0010CDF8;
 extern "C" s32 sub_DllKawaigari_00043F28(void **out, u32 sel)
 {
     switch (sel) {

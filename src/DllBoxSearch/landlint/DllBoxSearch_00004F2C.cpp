@@ -14,9 +14,9 @@ typedef unsigned long long u64;
 extern "C" s32 sub_DllBoxSearch_00000558(s32);
 extern "C" s32 sub_DllBoxSearch_00000560(s32);
 #include "m2c_pmf.h"
+#include "gdata/DllBoxSearch.h"
 
 
-extern s32 data_DllBoxSearch_00006008;
 
 extern "C" s32 sub_DllBoxSearch_00004F2C(Unk_sub_DllBoxSearch_00004F2C_Arg0 *arg0) {
     s32 temp_r0_2;

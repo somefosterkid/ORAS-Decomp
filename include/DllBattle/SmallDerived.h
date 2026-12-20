@@ -7,8 +7,8 @@
 // Unknown derived identities; their cleanup shares the base's +0x14 allocation.
 struct Unk_DllBattle_vtable_000E4DE8 : Unk_DllBattle_vtable_000E623C {
     virtual ~Unk_DllBattle_vtable_000E4DE8();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(u32 a1);
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -21,21 +21,22 @@ struct Unk_DllBattle_vtable_000E4DE8 : Unk_DllBattle_vtable_000E623C {
 
 struct Unk_DllBattle_vtable_000E4E74 : Unk_DllBattle_vtable_000E623C {
     virtual ~Unk_DllBattle_vtable_000E4E74();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(u32 a1);
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
     Unk_DllBattle_vtable_000E4E74();
-    u8 unk_20[0x8];  // typeinfer: highest offset the code touches
+    u32 m_20;  // +0x20, classgrow: game access sites
+    void *m_24;  // +0x24, classgrow: game access sites
 };
 
 struct Unk_DllBattle_vtable_000E55D0 : Unk_DllBattle_vtable_000E623C {
     virtual ~Unk_DllBattle_vtable_000E55D0();
     virtual void vf4();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(u32 a1);
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();

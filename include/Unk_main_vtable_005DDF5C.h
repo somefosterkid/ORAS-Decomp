@@ -1,6 +1,7 @@
 // typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DDF5C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DDF5C_H
+#include "Vec3.h"
 
 #include "types.h"
 #include "Unk_main_vtable_005DE1FC.h"
@@ -41,17 +42,32 @@ public:
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
     virtual void vf20(u32 a1);  // slot 20 (parameters: lower bound from code)
-    virtual void vf21();  // slot 21
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    virtual s32 vf21();  // slot 21
+    Vec3 m_4;  // fieldinfer: +0x4, 3 fn (asm, moved as one)
     u8 unk_10[0x10];
     Unk_main_vtable_005DDF5C_Poly *m_20;  // +0x20, 4 fn, slots called 0x8
     void * m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 2 fn
-    u8 unk_2C[0xc];
+    f32 m_28;  // +0x28, 2 fn  // fieldinfer: was u32, 2 fn (asm)
+    Vec3 m_2c;  // fieldinfer: +0x2c, 2 fn (asm, moved as one)
     void * m_38;  // +0x38, 1 fn
-    u8 unk_3C[0x44];
+    u8 m_3c;  // +0x3c, classgrow: game access sites
+    u8 unk_3D[0x3];
+    f32 m_40;  // +0x40, classgrow: game access sites
+    f32 m_44;  // fieldinfer: +0x44, 2 fn (asm)
+    f32 m_48;  // +0x48, classgrow: game access sites
+    f32 m_4c;  // +0x4c, classgrow: game access sites
+    f32 m_50;  // +0x50, classgrow: game access sites
+    f32 m_54;  // fieldinfer: +0x54, 2 fn (asm)
+    f32 m_58;  // fieldinfer: +0x58, 2 fn (asm)
+    u8 m_5c;  // +0x5c, classgrow: game access sites
+    u8 unk_5D[0x3];
+    u32 m_60;  // +0x60, classgrow: game access sites
+    u32 m_64;  // +0x64, classgrow: game access sites
+    u32 m_68;  // +0x68, classgrow: game access sites
+    u32 m_6c;  // +0x6c, classgrow: game access sites
+    u32 m_70;  // +0x70, classgrow: game access sites
+    u32 m_74;  // +0x74, classgrow: game access sites
+    u8 unk_78[0x8];
     u32 m_80;  // +0x80, 3 fn
     u32 m_84;  // +0x84, 3 fn
     u32 m_88;  // +0x88, 3 fn

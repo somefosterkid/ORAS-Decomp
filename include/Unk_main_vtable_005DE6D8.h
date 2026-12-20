@@ -9,15 +9,19 @@
 
 struct Unk_main_vtable_005DE6D8 {
     virtual ~Unk_main_vtable_005DE6D8();   // slots 0 and 1
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(u32 a1, u32 a2, s32 a3);
+    virtual void vf3(u32 a1);
     virtual void vf4();
 
     u32 m_4;   // +0x4 [ldr,str]
-    u8 unk_8[0x74];
+    u8 unk_8[0x4];
+    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+    u8 unk_10[0x38];
+    u32 m_48;  // +0x48, classgrow: game access sites
+    u8 unk_4C[0x30];
     u32 m_7c;   // +0x7c [str]
     u32 m_80;   // +0x80 [str]
-    u32 m_84;   // +0x84 [ldr]
+    void *m_84;   // +0x84 [ldr]  // fieldinfer: was u32, 4 fn (asm)
     u32 m_88;   // +0x88 [ldr,str]
     u16 m_8c;   // +0x8c [ldrh,strh]
     u16 m_8e;   // +0x8e [ldrh,strh]

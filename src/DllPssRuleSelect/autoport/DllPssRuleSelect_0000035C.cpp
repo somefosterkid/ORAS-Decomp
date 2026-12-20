@@ -12,7 +12,7 @@ extern "C" void sub_DllPssRuleSelect_00000364(u8 *param_1)
 
 {
   **(undefined1 **)(param_1 + 0x28) = 4;
-  *(undefined1 *)(*(int *)(param_1 + 0x28) + 2) = 0;
+  *(undefined1 *)(*(u8 **)(param_1 + 0x28) + 2) = 0;
   return;
 }
 

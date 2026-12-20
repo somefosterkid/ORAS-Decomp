@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllFieldEventSecretBaseMyBasePc_000066C0_Arg0_18 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

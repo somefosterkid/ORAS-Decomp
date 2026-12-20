@@ -3,12 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF63C_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
 
+
+class Unk_main_vtable_005D888C;
+class Unk_main_vtable_005E097C;
 
 // module code.bin; vtable of 10 slots
 // RTTI: ...::PlayData
 //   base ...::SystemEventListener at +0x0
-class Unk_main_vtable_005DF63C {
+class Unk_main_vtable_005DF63C : public Unk_iface_xy_system_event_SystemEventListener {
 public:
     Unk_main_vtable_005DF63C(u32 a1);  // ctor code.bin:001136C8
     virtual void vf0();  // slot 0
@@ -21,7 +25,7 @@ public:
     virtual void vf7();  // slot 7
     virtual ~Unk_main_vtable_005DF63C();  // slots 8,9
     u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
+    Unk_main_vtable_005E097C *m_8;  // +0x8, 1 fn  // fieldinfer: was u32, 5 fn (asm)
     u32 m_c;  // +0xc, 1 fn
     u8 m_10;  // +0x10, 1 fn
     u8 m_11;  // +0x11, 1 fn
@@ -40,13 +44,16 @@ public:
     u8 unk_34[0x4];
     u32 m_38;  // +0x38, 2 fn
     u32 m_3c;  // +0x3c, 2 fn
-    u32 m_40;  // +0x40, 1 fn
+    Unk_main_vtable_005D888C *m_40;  // +0x40, 1 fn  // fieldinfer: was u32, 6 fn (asm)
     u32 m_44;  // fieldinfer: +0x44, 1 fn (asm)
     u32 m_48;  // fieldinfer: +0x48, 1 fn (asm)
     u32 m_4c;  // +0x4c, 1 fn
     u8 unk_50[0x58];
     u32 m_a8;  // +0xa8, 1 fn
-    u8 unk_AC[0x1c];
+    u8 unk_AC[0xc];
+    u32 m_b8;  // fieldinfer: +0xb8, 1 fn (asm)
+    u32 m_bc;  // fieldinfer: +0xbc, 1 fn (asm)
+    u8 unk_C0[0x8];
     u32 m_c8;  // +0xc8, 1 fn
     u32 m_cc;  // +0xcc, 1 fn
     u8 unk_D0[0x28];

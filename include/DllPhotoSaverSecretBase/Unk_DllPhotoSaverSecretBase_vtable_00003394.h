@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPHOTOSAVERSECRETBASE_VTABLE_00003394_H
 #define INCLUDE_UNK_DLLPHOTOSAVERSECRETBASE_VTABLE_00003394_H
 
@@ -29,7 +29,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
@@ -59,7 +59,13 @@ public:
     u8 unk_6C[0x4];
     f32 m_70;  // +0x70, 1 fn
     void * m_74;  // +0x74, 1 fn
-    u8 unk_78[0x3d];
+    u8 unk_78[0x4];
+    s8 m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
+    u8 unk_7D[0x3];
+    u32 m_80;  // fieldinfer: +0x80, 6 fn (asm)
+    s32 m_84;  // +0x84, landlint_m2c owner fold
+    u8 m_88;  // fieldinfer: +0x88, 2 fn (asm)
+    u8 unk_89[0x2c];
     u8 m_b5;  // +0xb5, 1 fn
 };
 

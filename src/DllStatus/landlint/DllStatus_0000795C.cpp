@@ -1,0 +1,20 @@
+//! DllStatus:0x0000795C sub_DllStatus_0000795C
+#include "DllStatus/StatusCbHolder.h"
+
+extern "C" void sub_DllStatus_0000795C(StatusCbHolder *self)
+{
+    StatusCbHolder *self_s = self;
+    if (self->m_callback) {
+        if ((self->*(self->m_callback))()) {
+            self->m_callback = data_DllStatus_00010058;
+        }
+    }
+    if (self_s->m_gate == 0 || sub_DllStatus_000007E8()) {
+        StatusCbChild *child = self_s->m_child;
+        sub_DllStatus_000007D8(child->m_res18);
+        sub_DllStatus_000007F0(child->m_res1C);
+        sub_DllStatus_00000200(child, 0);
+        sub_DllStatus_000002B8();
+        sub_DllStatus_000002C0(child->m_res98);
+    }
+}

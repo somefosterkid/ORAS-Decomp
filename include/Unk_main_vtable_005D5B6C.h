@@ -27,7 +27,9 @@ public:
     u32 m_4;  // +0x4, 1 fn
     u8 unk_8[0x8];
     u8 m_10;  // +0x10, 2 fn
-    u8 unk_11[0x4f];
+    u8 unk_11[0x11];
+    u8 m_22;  // fieldinfer: +0x22, 2 fn (asm)
+    u8 unk_23[0x3d];
     u16 m_60;  // +0x60, 1 fn
     u8 unk_62[0xa];
     u32 m_6c;  // +0x6c, 1 fn

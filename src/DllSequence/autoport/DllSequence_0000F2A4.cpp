@@ -12,10 +12,10 @@ extern "C" void sub_DllSequence_0000F2A4(u8 *param_1)
 {
   int *piVar1;
   
-  piVar1 = *(int **)(*(int *)(param_1 + 0x10) + *(int *)(param_1 + 0x18) * 0x18 + 4);
+  piVar1 = *(int **)(*(u8 **)(param_1 + 0x10) + *(int *)(param_1 + 0x18) * 0x18 + 4);
                     /* WARNING: Could not recover jumptable at 0x0000f2cc. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar1 + 0x58))(piVar1,param_1 + 0x2c);
+  (**(code **)(*(u8 **)piVar1 + 0x58))(piVar1,param_1 + 0x2c);
   return;
 }
 

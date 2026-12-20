@@ -1,0 +1,44 @@
+#ifndef DLLKAWAIGARI_UNK_DLLKAWAIGARI_LINEPROFILE_0000E464_H
+#define DLLKAWAIGARI_UNK_DLLKAWAIGARI_LINEPROFILE_0000E464_H
+#include "types.h"
+// g6t991: DllKawaigari 0x0000E464 (where-space) samples an 8-bit grey image along a Q14 fixed-point line and records
+// the step-to-step differences and their running absolute sum (the input of the peak/valley search, see
+// Unk_DllKawaigari_Extrema_0002273C.h). Offsets are the game's; names are guesses.
+struct Unk_DllKawaigari_GreyImage {
+    u8 *m_data;             // (g6t997: written by the resampler 0x00021790)
+    s16 *m_plane4;          // g6t997: a signed 16-bit plane of the same size (read by 0x0000E66C)
+    u8 unk_8[0x14 - 0x8];
+    s32 m_width14;
+    s32 m_height18;
+    s32 m_stride1C;
+    s32 m_originX20;
+    s32 m_originY24;
+};
+struct Unk_DllKawaigari_DiffProfile {
+    s16 m_diff[10000];
+    s32 m_count;
+    s32 m_4E24;
+    s32 m_start;
+    s32 m_4E2C;
+};
+struct Unk_DllKawaigari_SumProfile {
+    s32 m_sum[10000];
+    s32 m_count;
+    s32 m_9C44;
+    s32 m_start;
+    s32 m_9C4C;
+};
+// g6t997: a point list (x, y pairs) and the owner of 0x0000EA18 (only +0xE4 known: the crop size)
+struct Unk_DllKawaigari_PointListD {
+    s32 m_count;
+    double *m_xy;
+};
+struct Unk_DllKawaigari_CropOwner {
+    u8 unk_0[0xE4];
+    s32 m_cropSizeE4;
+};
+// 0x000001C8 never returns (an assert stop: 0x0000D860 calls it without saving lr)
+extern "C" __declspec(noreturn) void sub_DllKawaigari_000001C8(void);
+extern "C" s32 sub_DllKawaigari_0000E464(const Unk_DllKawaigari_GreyImage *img, s32 x0, s32 y0, s16 dx, s16 dy, s16 before,
+                                         s32 after, Unk_DllKawaigari_DiffProfile *diff, Unk_DllKawaigari_SumProfile *sum);
+#endif

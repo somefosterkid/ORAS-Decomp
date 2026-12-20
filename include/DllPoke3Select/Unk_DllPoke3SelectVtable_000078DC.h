@@ -1,9 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPOKE3SELECTVTABLE_000078DC_H
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_000078DC_H
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_vtable_005DD490.h"
 #include "DllPoke3Select/Unk_DllPoke3Select_ViewListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -26,15 +27,13 @@ class Unk_DllPoke3SelectVtable_000078DC : public Unk_main_vtable_005D4794, publi
 public:
     Unk_DllPoke3SelectVtable_000078DC();  // ctor DllPoke3Select:00000B90
     virtual ~Unk_DllPoke3SelectVtable_000078DC();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
-    u8 unk_24[0x4];
-    u32 m_28;  // +0x28, 1 fn
-    u8 unk_2C[0x10];
+    Unk_main_vtable_005DD490 m_24;  // +0x24, an app::util::Heap (was m_28 = its field_4): its destructor is called by ours
     Unk_DllPoke3SelectVtable_000078DC_Poly *m_3c;  // +0x3c, 4 fn, slots called 0x18
     Unk_DllPoke3SelectVtable_000078DC_Poly *m_40;  // +0x40, 3 fn, slots called 0x4
     void * m_44;  // +0x44, 1 fn

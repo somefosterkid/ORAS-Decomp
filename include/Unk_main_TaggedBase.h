@@ -11,17 +11,19 @@ extern int sub_001F60A4(u32 handle, u32 arg);
 class Unk_main_TaggedBase {
 public:
     virtual ~Unk_main_TaggedBase();
-    virtual void vf2();
+    virtual s32 vf2(u32 a1, u32 a2);
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void vf4(u32 a1, u32 a2);
+    virtual void vf5(u32 a1, u32 a2);
+    virtual void vf6(u32 a1);
+    virtual s32 vf7();
     virtual void vf8();
-    virtual void vf9();
+    virtual void vf9(u32 a1);
     virtual int vf10();  // +0x28
 
-    u8 m_unk4[0xc];
+    void *m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // tagged handle (bit 0 = flag)
     u8 m_unk14[0x24 - 0x14];
     u32 m_24;

@@ -10,20 +10,20 @@ public:
     void Reset();
 
     void* m_resource;  // +0x4, released with sub_00139DA4
-    u32 m_unk8;
-    u32 m_unkC;
-    u32 m_unk10;
-    u8 m_unk14;
+    void *m_8;  // fieldinfer: was u32, 2 fn (asm)
+    u32 m_c;
+    u32 m_10;
+    u8 m_14;
     u8 m_pad15[3];
-    u32 m_unk18;
-    u32 m_unk1C;
-    u32 m_unk20;
-    u32 m_unk24;
-    f32 m_unk28;
-    f32 m_unk2C;
-    f32 m_unk30;
-    f32 m_unk34;
-    f32 m_unk38;
+    u32 m_18;
+    u32 m_1c;
+    u32 m_20;
+    u32 m_24;
+    f32 m_28;
+    f32 m_2c;
+    f32 m_30;
+    f32 m_34;
+    f32 m_38;
 };
 
 #endif

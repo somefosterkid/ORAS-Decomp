@@ -17,9 +17,9 @@ extern "C" undefined4 sub_main_0049058C(u8 *param_1)
   if (*(int *)(param_1 + 0x68) != 0) {
     uVar2 = 0;
     do {
-      iVar1 = (**(code **)(**(int **)(param_1 + 0xe0) + 0xfc))(*(int **)(param_1 + 0xe0),uVar2);
+      iVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0xe0) + 0xfc))(*(int **)(param_1 + 0xe0),uVar2);
       if ((iVar1 == 0) &&
-         (iVar1 = (**(code **)(**(int **)(param_1 + 0xe0) + 0xf8))(*(int **)(param_1 + 0xe0),uVar2),
+         (iVar1 = (**(code **)(*(u8 **)*(int **)(param_1 + 0xe0) + 0xf8))(*(int **)(param_1 + 0xe0),uVar2),
          iVar1 == 0)) {
         return 0;
       }

@@ -32,6 +32,7 @@ struct Unk_main_vtable_005DDDFC_Entry {
     s16 m_type;
     u8 m_unk8[8];
     Unk_main_vtable_005DDDFC_Item* m_item;
+    u8 m_unk14[0x10]; // g6t883: entries are 0x24 bytes (sub_main_00387E34 indexes m_first[i])
 };
 
 struct Unk_main_vtable_005DDDFC_List {
@@ -53,8 +54,8 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void vf12(u32 a1, u32 a2);
+    virtual void vf13(u32 a1, u32 a2, u32 a3);
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -65,21 +66,30 @@ public:
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24(u32 a1);
+    virtual void vf24(u32 a1, u32 a2);
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
+    virtual s32 vf28();
+    virtual s32 vf29();
+    virtual s32 vf30();
+    virtual s32 vf31();
     virtual void vf32();
     virtual void vf33();
     virtual void vf34();
     virtual void vf35();
     virtual void vf36();
 
-    u8 m_unk4[0x8C];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u8 m_unk10[0x10];
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u8 m_unk24[0x5c];
+    u8 m_80;  // +0x80, classgrow: game access sites
+    u8 m_81;  // +0x81, classgrow: game access sites
+    u8 m_unk82[0xa];
+    u32 m_8c;  // +0x8c, classgrow: game access sites
     Unk_main_vtable_005DDDFC_List* m_list90;
 
     Unk_main_vtable_005DDDFC_Item* FirstItemOfType1() const;

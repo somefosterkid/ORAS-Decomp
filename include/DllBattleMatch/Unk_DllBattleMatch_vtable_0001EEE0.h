@@ -39,7 +39,7 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(u32 a1, u32 a2);
     virtual bool vf12();
     virtual bool vf13(u32 a);
     virtual bool vf14(u32 a);
@@ -48,9 +48,12 @@ public:
     void Prepare_EC38(u32 a);
     void Prepare_ED14(u32 a);
 
-    u8 m_unk_04[0x58];
+    u8 m_unk_4[0xc];
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u8 m_unk_14[0x48];
     void* m_checker; // +0x5C
-    u8 m_unk_60[0x18];
+    u8 m_unk_60[0x14];
+    void *m_74;  // +0x74, classgrow: game access sites
     void* m_78;      // +0x78
     u32 m_param0;    // +0x7C
     u32 m_param1;    // +0x80
@@ -93,11 +96,12 @@ public:
     virtual ~Unk_DllBattleMatch_vtable_0001EE64();
     virtual bool vf12();
     virtual bool vf14(u32 a);
-    virtual void vf15();
+    virtual void vf15(u32 a1);
 
     Unk_DllBattleMatch_Target* m_88;
     void* m_8c;
-    u8 m_unk_90[4];
+    u8 m_90;  // +0x90, classgrow: game access sites
+    u8 m_unk_91[0x3];
     Unk_Deletable* m_owned94;
 };
 

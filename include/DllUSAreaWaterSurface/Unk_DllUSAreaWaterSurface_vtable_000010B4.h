@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSAREAWATERSURFACE_VTABLE_000010B4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DDC24.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly {
@@ -97,7 +98,8 @@ public:
     void * m_10;  // +0x10, 4 fn
     u8 m_14;  // +0x14, 1 fn
     u8 m_15;  // +0x15, 1 fn
-    u8 unk_16[0x1e];
+    u8 unk_16[0x2];
+    Unk_main_vtable_005DDC24 m_18;  // +0x18: member object (gfl::grp::g3d::H3dResMaterialAnim); the destructor destroys it
     Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly *m_34;  // +0x34, 3 fn, slots called 0x4,0xd4,0x100
     f32 m_38;  // +0x38, 2 fn
     f32 m_3c;  // +0x3c, 2 fn

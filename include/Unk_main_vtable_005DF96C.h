@@ -10,10 +10,26 @@
 
 struct Unk_main_vtable_005DF96C {
     virtual ~Unk_main_vtable_005DF96C();   // slots 0 and 1
-    virtual void vf2();
-    virtual void vf3();
+    virtual void vf2(u32 a1, u32 a2);
+    virtual void vf3(u32 a1, u32 a2, u32 a3);
 
-    u8 unk_4[0x98];
+    u8 unk_4[0x1];
+    u8 m_5;  // +0x5, classgrow: game access sites
+    u8 m_6;  // +0x6, classgrow: game access sites
+    u8 m_7;  // +0x7, classgrow: game access sites
+    u8 unk_8[0x1];
+    u8 m_9;  // +0x9, classgrow: game access sites
+    u8 m_a;  // +0xa, classgrow: game access sites
+    u8 m_b;  // +0xb, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u8 unk_14[0x4];
+    f32 m_18;  // +0x18, classgrow: game access sites
+    u8 m_1c;  // +0x1c, classgrow: game access sites
+    u8 unk_1D[0x3];
+    u32 m_20;  // +0x20, classgrow: game access sites
+    u32 m_24;  // +0x24, classgrow: game access sites
+    u8 unk_28[0x74];
     u32 m_9c;   // +0x9c [str]
 };
 

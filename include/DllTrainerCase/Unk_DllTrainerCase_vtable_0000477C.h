@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLTRAINERCASE_VTABLE_0000477C_H
 
 #include "types.h"
+#include "iface/Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE.h"
 
 // Unk_DllTrainerCase_vtable_0000477C (module DllTrainerCase, as-rev2 vtable): generated from the code of its 9 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -9,17 +10,16 @@
 // Polymorphic helper object reached through members of Unk_DllTrainerCase_vtable_0000477C: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
 struct Unk_DllTrainerCase_vtable_0000477C_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllTrainerCase_vtable_0000477C_Poly();  // slots 0,1: the owner's destructor deletes it (slot 1 called with the object only)
     virtual void vf2();
     virtual void vf3();
 };
 
-class Unk_DllTrainerCase_vtable_0000477C {
+class Unk_DllTrainerCase_vtable_0000477C : public Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE {
 public:
     Unk_DllTrainerCase_vtable_0000477C();  // constructor, DllTrainerCase:000035A0
     virtual ~Unk_DllTrainerCase_vtable_0000477C();  // slots 0,1 (D1,D0), DllTrainerCase:00003EB4
-    virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2);  // slot 2, DllTrainerCase:00003F18; parameters: lower bound from its code
+    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2, DllTrainerCase:00003F18; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllTrainerCase:00001B80
     virtual void vf4();  // slot 4, DllTrainerCase:00003FA0
     virtual void vf5();  // slot 5, DllTrainerCase:00003F98

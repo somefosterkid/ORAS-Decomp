@@ -1,14 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLKAWAIGARI_VTABLE_000E20A4_H
 #define INCLUDE_UNK_DLLKAWAIGARI_VTABLE_000E20A4_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
 
 
 // module DllKawaigari; vtable of 10 slots
 // RTTI: kawaigari::LoveHome
 //   base ...::SystemEventListener at +0x0
-class Unk_DllKawaigari_vtable_000E20A4 {
+class Unk_DllKawaigari_vtable_000E20A4 : public Unk_iface_xy_system_event_SystemEventListener {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

@@ -24,7 +24,7 @@ extern "C" void sub_DllField_0001DB90(u8 *param_1,undefined4 param_2,undefined4 
   undefined4 uStack_1c;
   
   uStack_1c = 0;
-  uVar3 = *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x14);
+  uVar3 = *(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x14);
   iVar1 = sub_DllField_000001F8(0x10,*(undefined4 *)(param_1 + 4));
   if (iVar1 == 0) {
     piVar2 = (int *)0x0;
@@ -40,7 +40,7 @@ extern "C" void sub_DllField_0001DB90(u8 *param_1,undefined4 param_2,undefined4 
   sub_DllField_00001010(*(undefined4 *)(param_1 + 0xc));
   sub_DllField_00001018(**(int **)(param_1 + 0xc) + 0x13648,piVar2);
   if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 8))(piVar2);
+    (**(code **)(*(u8 **)piVar2 + 8))(piVar2);
   }
   return;
 }

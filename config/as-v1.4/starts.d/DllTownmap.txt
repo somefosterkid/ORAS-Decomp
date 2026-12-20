@@ -1,3 +1,3 @@
-DllTownmap 0000622C
-DllTownmap 0000720C
-DllTownmap 00009960
+DllTownmap 0000622C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllTownmap 0000720C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllTownmap 00009960  # scope g6t893 as:btail,prev,push or:btail,prev,push

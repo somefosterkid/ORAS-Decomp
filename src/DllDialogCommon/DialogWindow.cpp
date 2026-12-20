@@ -19,7 +19,6 @@ void f_DllDialogCommon_000001C8(DialogChild* c, int v);
 //! DllDialogCommon:0x0000063C Unk_DllDialogCommon_vtable_00001208D2Ev
 Unk_DllDialogCommon_vtable_00001208::~Unk_DllDialogCommon_vtable_00001208() {
     ReleaseChild();
-    Release();
 }
 
 //! DllDialogCommon:0x0000058C Unk_DllDialogCommon_vtable_000012087SetFlagEi
@@ -55,10 +54,10 @@ void Unk_DllDialogCommon_vtable_00001208::Update() {
     }
     if (m_shared->m_mode == 0) {
     } else if (m_shared->m_mode == 1) {
-        if (m_unk26 == 0) {
+        if (m_26 == 0) {
             m_counter = 0xB4;
-            m_unk26 = 1;
-        } else if (m_unk26 == 1 && m_counter == 0) {
+            m_26 = 1;
+        } else if (m_26 == 1 && m_counter == 0) {
             Latch(0);
             f_DllDialogCommon_000001C8(m_child, 0);
         }
@@ -101,24 +100,3 @@ Unk_DllDialogCommon_vtable_0000121C::~Unk_DllDialogCommon_vtable_0000121C() {
     f_DllDialogCommon_00000210(m_block);
 }
 
-//! DllDialogCommon:0x00000714 Unk_DllDialogCommon_vtable_0000121CC2EP12DialogShared
-Unk_DllDialogCommon_vtable_0000121C::Unk_DllDialogCommon_vtable_0000121C(DialogShared* shared) {
-    m_shared = shared;
-    void* heap = f_DllDialogCommon_00000180(0x16);
-    m_block = f_DllDialogCommon_00000200(heap, 0x178, 0x800, 0, 0);
-    void* mem = f_DllDialogCommon_00000190(sizeof(Unk_DllDialogCommon_vtable_00001208), m_block);
-    Unk_DllDialogCommon_vtable_00001208* w = 0;
-    if (mem) {
-        w = new (mem) Unk_DllDialogCommon_vtable_00001208(shared);
-    }
-    m_window = w;
-}
-
-Unk_DllDialogCommon_vtable_00001208::Unk_DllDialogCommon_vtable_00001208(DialogShared* shared) {
-    m_child = 0;
-    m_flag25 = 0;
-    m_unk26 = 0;
-    m_shared = shared;
-    shared->m_flag8 = 0;
-    m_state = 0;
-}

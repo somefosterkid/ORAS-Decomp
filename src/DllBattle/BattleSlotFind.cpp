@@ -1,8 +1,7 @@
 #include "DllBattle/Unk_BattleSlotArea.h"
 #include "proto/sub_0014EA9C.h"
+#include "gdata/DllBattle/DllBattle_Unk_BattleSlotArea.h"
 
-extern Unk_BattleSlotArea data_DllBattle_00007B6C;
-extern Unk_BattleKeyEntry data_DllBattle_0000F464[4];
 
 //! DllBattle:0x00072B00 f_DllBattle_00072B00
 Unk_BattleSlotEntry* f_DllBattle_00072B00(u32 key) {

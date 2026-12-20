@@ -14,7 +14,8 @@ struct Unk_DllSangoZukan_vtable_00030DAC_Poly {
 struct Unk_DllSangoZukan_Obj1c {
     u8 unk_00[0x38];
     void* m_38;
-    u8 unk_3c[8];
+    u32 m_3c;  // +0x3c, classgrow: game access sites
+    u32 m_40;  // +0x40, classgrow: game access sites
     bool m_44;
 };
 struct Unk_DllSangoZukan_Obj20 {

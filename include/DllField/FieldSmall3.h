@@ -2,6 +2,7 @@
 #define DLLFIELD_FIELDSMALL3_H
 
 #include "types.h"
+#include "DllField/FieldFlag31.h"
 
 // Small field-module records; names unknown, only offsets are the game's.
 struct FieldPair5
@@ -93,26 +94,13 @@ struct FieldVirtHolder2
     FieldVirtTarget* m_200;
 };
 
-struct FieldFlag31
-{
-    void* m_00;
-    u8 m_04[0x2d];
-    u8 m_31;
-    u8 m_32[0x2e];
-    u32 m_60;
-};
-
 struct FieldCall5
 {
     u8 m_00[4];
     FieldVirtTarget* m_04;
 };
 
-struct FieldGrid
-{
-    u8 m_00[0xc];
-    f32 m_0c;
-};
+#include "DllField/FieldGrid.h"
 
 struct FieldVec3I
 {

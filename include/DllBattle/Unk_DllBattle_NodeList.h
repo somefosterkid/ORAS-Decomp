@@ -14,13 +14,18 @@ struct Unk_DllBattle_Node {
     u16 m_38;
     u8 m_3a;
     u8 m_3b;
+    // g6t1092: out of line in src/DllBattle/removed/Unk_DllBattle_Node.cpp: armlink inlined each call
+    // ("mov r0, rX; ldrh r0, [r0, #0x38]") and dropped the body
+    u16 GetM38() const;
 };
 
 // A global holding the head of a node list at +0x60 (names guessed).
+struct Unk_DllBattle_ItemTable;
 struct Unk_DllBattle_NodeMgr {
     u8 m_pad00[0x54];
     u32 m_54;
-    u8 m_pad58[0x60 - 0x58];
+    u8 m_pad58[0x5c - 0x58];
+    Unk_DllBattle_ItemTable *m_items;   // +0x5c (g6t963): first argument of the 0x3C0 item-attribute import
     Unk_DllBattle_Node *m_head;
     s32 m_freeCount;
 };

@@ -14,10 +14,10 @@ extern "C" void sub_main_003779D4(u8 *param_1)
   
   if (*(int *)(param_1 + 0x10) != 0) {
     for (uVar2 = 0; uVar2 < *(uint *)(param_1 + 0xc); uVar2 = uVar2 + 1) {
-        piVar1 = *(int **)(*(int *)(param_1 + 0x10) + uVar2 * 4);
+        piVar1 = *(int **)(*(u8 **)(param_1 + 0x10) + uVar2 * 4);
         if (piVar1 != (int *)0x0) {
-          (**(code **)(*piVar1 + 4))(piVar1);
-          *(undefined4 *)(*(int *)(param_1 + 0x10) + uVar2 * 4) = 0;
+          (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
+          *(undefined4 *)(*(u8 **)(param_1 + 0x10) + uVar2 * 4) = 0;
         }
     }
     _ZdlPv(*(undefined4 *)(param_1 + 0x10));
@@ -27,10 +27,10 @@ extern "C" void sub_main_003779D4(u8 *param_1)
   if (*(int *)(param_1 + 8) != 0) {
     uVar2 = 0;
     do {
-      piVar1 = *(int **)(*(int *)(param_1 + 8) + uVar2 * 4);
+      piVar1 = *(int **)(*(u8 **)(param_1 + 8) + uVar2 * 4);
       if (piVar1 != (int *)0x0) {
-        (**(code **)(*piVar1 + 4))(piVar1);
-        *(undefined4 *)(*(int *)(param_1 + 8) + uVar2 * 4) = 0;
+        (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
+        *(undefined4 *)(*(u8 **)(param_1 + 8) + uVar2 * 4) = 0;
       }
       uVar2 = uVar2 + 1;
     } while (uVar2 < 2);
@@ -40,10 +40,10 @@ extern "C" void sub_main_003779D4(u8 *param_1)
   if (*(int *)(param_1 + 4) != 0) {
     uVar2 = 0;
     do {
-      piVar1 = *(int **)(*(int *)(param_1 + 4) + uVar2 * 4);
+      piVar1 = *(int **)(*(u8 **)(param_1 + 4) + uVar2 * 4);
       if (piVar1 != (int *)0x0) {
-        (**(code **)(*piVar1 + 4))(piVar1);
-        *(undefined4 *)(*(int *)(param_1 + 4) + uVar2 * 4) = 0;
+        (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
+        *(undefined4 *)(*(u8 **)(param_1 + 4) + uVar2 * 4) = 0;
       }
       uVar2 = uVar2 + 1;
     } while (uVar2 < 2);

@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00031070_H
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00031070_H
 
@@ -34,7 +34,7 @@ public:
     virtual void vf16();  // slot 16
     u8 m_4;  // +0x4, 13 fn
     u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 2 fn
+    void *m_8;  // +0x8, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn
     void * m_14;  // +0x14, 3 fn
@@ -69,15 +69,26 @@ public:
     u8 unk_136[0x2];
     u32 m_138;  // +0x138, 1 fn
     f32 m_13c;  // +0x13c, 1 fn
-    u8 unk_140[0xc];
+    u8 m_140;  // +0x140, classgrow: game access sites
+    u8 unk_141[0x3];
+    u32 m_144;  // +0x144, classgrow: game access sites
+    u8 m_148;  // +0x148, classgrow: game access sites
+    u8 unk_149[0x3];
     u32 m_14c;  // +0x14c, 1 fn
-    u8 unk_150[0x4];
+    u32 m_150;  // +0x150, classgrow: game access sites
     u32 m_154;  // +0x154, 2 fn
-    u8 unk_158[0x2];
+    u16 m_158;  // +0x158, classgrow: game access sites
     u16 m_15a;  // +0x15a, 1 fn
     u8 unk_15C[0x2];
     u16 m_15e;  // +0x15e, 1 fn
-    u8 unk_160[0x30];
+    u8 unk_160[0x20];
+    u16 m_180;  // +0x180, classgrow: game access sites
+    u16 m_182;  // +0x182, classgrow: game access sites
+    u8 m_184;  // +0x184, classgrow: game access sites
+    u8 m_185;  // +0x185, classgrow: game access sites
+    u8 unk_186[0x2];
+    u32 m_188;  // +0x188, classgrow: game access sites
+    u32 m_18c;  // +0x18c, classgrow: game access sites
     u32 m_190;  // +0x190, 1 fn
     u32 m_194;  // +0x194, 1 fn
     u32 m_198;  // +0x198, 1 fn

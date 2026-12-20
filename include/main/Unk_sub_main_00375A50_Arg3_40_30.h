@@ -6,7 +6,7 @@
 
 struct Unk_sub_main_00375A50_Arg3_40_30 {
     u8 pad_0[24];
-    s32 m_18;
+    u8 *m_18;
 };
 
 #endif

@@ -12,9 +12,9 @@ extern "C" undefined4 sub_DllColosseum_00000B2C(u8 *param_1)
 
 {
   int iVar1;
-  int iVar2;
+  u8 *iVar2;
   
-  iVar2 = *(int *)(param_1 + 8);
+  iVar2 = *(u8 **)(param_1 + 8);
   if ((iVar2 != 0) &&
      (iVar1 = sub_DllColosseum_000001C8
                         (*(undefined4 *)(iVar2 + 0x5c),3,*(undefined4 *)(iVar2 + 0xa8)), iVar1 != 0)

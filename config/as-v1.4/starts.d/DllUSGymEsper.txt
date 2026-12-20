@@ -1,2 +1,2 @@
-DllUSGymEsper 00000300
-DllUSGymEsper 00000820
+DllUSGymEsper 00000300  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllUSGymEsper 00000820  # scope g6t893 as:btail,prev,push or:btail,prev,push

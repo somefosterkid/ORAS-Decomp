@@ -2,6 +2,7 @@
 #define UNK_MAIN_SMALL_00353EDC_H
 
 #include "types.h"
+#include "HeapNew.h"
 
 // small accessor-like functions of code.bin 0x00353EDC..0x0037B9E4 and the
 // minimal views of the objects they touch (offsets only where used)
@@ -86,7 +87,7 @@ struct Unk_main_LytPane {
 };
 struct Unk_main_LytRow {
     void *m_pane;
-    u32 m_unk4;
+    u32 m_4;
 };
 struct Unk_main_LytHolder {
     u8 m_unk0[4];
@@ -129,7 +130,7 @@ struct Unk_main_Node {
     u8 m_c8;
     u8 m_c9;
     u8 m_ca;
-    u8 m_unkcb;
+    u8 m_cb;
     u32 m_cc;
     u32 m_d0;
     u32 m_d4;
@@ -214,9 +215,10 @@ struct Unk_main_Elem24 {
 struct Unk_main_Elem28 {
     u8 m_b[28];
 };
-struct Unk_main_Heap {
+// g6t958: an object that holds a heap at +4 (was named Unk_main_Heap, a blob; the heap itself is in HeapNew.h)
+struct Unk_main_HeapHolder {
     u8 m_unk0[4];
-    void *m_4;
+    Unk_main_Heap *m_4;
 };
 struct Unk_main_ArrHolder {
     u8 m_unk0[0x40];
@@ -224,8 +226,8 @@ struct Unk_main_ArrHolder {
     u32 m_44;
     Unk_main_Elem28 *m_48;
 };
-void sub_00364E2C(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n);
-void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_Heap *h, u32 n);
+void sub_00364E2C(Unk_main_ArrHolder *o, Unk_main_HeapHolder *h, u32 n);
+void sub_00364E60(Unk_main_ArrHolder *o, Unk_main_HeapHolder *h, u32 n);
 
 class Unk_main_Deletable {
 public:
@@ -291,7 +293,7 @@ void sub_003654DC(void *unused, void *h, u32 id, u32 v);
 struct Unk_main_Slot20 {
     u8 m_unk0[0xc];
     u8 m_c;
-    u8 m_unkd;
+    u8 m_d;
     u8 m_e;
     u8 m_f;
     u8 m_unk10[4];
@@ -314,7 +316,7 @@ void sub_00362C58(Unk_main_0036Arr *o, u32 v);
 struct Unk_main_ElemTab {
     u8 m_unk0[4];
     u8 m_4;
-    u8 m_unk5;
+    u8 m_5;
     u16 m_6;
     u32 *m_8;
 };
@@ -362,7 +364,7 @@ struct Unk_main_SubState {
     u32 m_10;
     u8 m_unk14[0x46 - 0x14];
     u8 m_46;
-    u8 m_unk47;
+    u8 m_47;
     u8 m_48;
 };
 struct Unk_main_Pair38 {

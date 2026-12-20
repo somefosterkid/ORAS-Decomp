@@ -15,7 +15,7 @@ extern "C" undefined4 sub_DllPhotoViewer_000009C8(u8 *param_1)
   
   *(undefined4 *)(param_1 + 0xc4) = 9;
   *(undefined1 *)(param_1 + 200) = 2;
-  iVar1 = *(int *)(*(int *)(param_1 + 0x40) + 0x80);
+  iVar1 = *(int *)(*(u8 **)(param_1 + 0x40) + 0x80);
   if (iVar1 != 0) {
     sub_DllPhotoViewer_000001A0(iVar1,0);
   }

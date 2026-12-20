@@ -17,9 +17,9 @@ extern "C" int sub_main_00521DE0(undefined4 param_1,undefined4 param_2,int *para
   iVar1 = sub_main_001D0F00(param_3);
   if (iVar1 == 0) {
     sub_main_001D06B4(param_1);
-    *(undefined4 *)*param_3 = param_1;
-    *(undefined4 *)(*param_3 + 0xc) = param_2;
-    *(undefined4 *)(*param_3 + 8) = 1;
+    **(undefined4 **)param_3 = param_1;
+    *(undefined4 *)(*(u8 **)param_3 + 0xc) = param_2;
+    *(undefined4 *)(*(u8 **)param_3 + 8) = 1;
   }
   return iVar1;
 }

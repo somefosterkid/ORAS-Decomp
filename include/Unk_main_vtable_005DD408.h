@@ -3,11 +3,7 @@
 
 #include "types.h"
 
-// anything with a virtual destructor in vtable slot 1 (the D0/D1 pair is called through it)
-class Unk_main_Owned {
-public:
-    virtual ~Unk_main_Owned();
-};
+#include "Unk_main_Owned.h"
 
 // owns one object (m_8) and destroys it in its destructor
 class Unk_main_vtable_005DD408 {

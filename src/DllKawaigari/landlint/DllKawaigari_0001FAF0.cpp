@@ -89,9 +89,9 @@ typedef s64 M2C_UNK64;
 
 
 
-extern s32 data_0062F878;
 #include "glob/Unk_data_006AD54C.h"
-extern Unk_data_006AD54C data_006AD54C;
+#include "gdata/main.h"
+#include "gdata/main/glob_Unk_data_006AD54C.h"
 
 extern "C" s32 sub_DllKawaigari_0001FAF0(s32 arg0) {
     if (!(data_0062F878 & 1) && (sub_DllKawaigari_00000458(&data_0062F878) != 0)) {

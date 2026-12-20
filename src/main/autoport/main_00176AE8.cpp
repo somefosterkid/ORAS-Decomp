@@ -1,7 +1,7 @@
 //@flags: O2
 //! 0x00176A70 sub_main_00176A70
 #include "types.h"
-#include "main/Unk_sub_main_00176A70_Arg0.h"
+#include "main/Unk_main_struct_0016B23C.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -11,7 +11,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" undefined4 * sub_main_0017CEF8(...);
 extern "C" undefined4 sub_main_0017CF40(...);
-extern "C" bool sub_main_00176A70(Unk_sub_main_00176A70_Arg0 *param_1, undefined4 param_2, undefined4 *param_3)
+extern "C" bool sub_main_00176A70(Unk_main_struct_0016B23C *param_1, undefined4 param_2, undefined4 *param_3)
 {
   undefined4 *puVar1;
   undefined4 uVar2;

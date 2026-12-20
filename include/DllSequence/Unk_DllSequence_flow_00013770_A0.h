@@ -7,7 +7,7 @@
 // offsets and widths their drafts read: 13EE0/0 13770/0 138E4/0
 struct Unk_DllSequence_flow_00013770_A0 {
     u8 m_pad0[0xC];
-    s32 m_c;
+    void *m_c;  // fieldinfer: was s32, 2 fn (asm)
     u8 m_pad1[0xC];
     s32 m_1c;
     u8 m_pad2[0x8];

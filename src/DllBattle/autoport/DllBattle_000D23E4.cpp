@@ -1,5 +1,6 @@
 //! DllBattle:0x000D2AF8 sub_DllBattle_000D2AF8
 #include "types.h"
+#include "Unk_DllBattle_vtable_000E57E0.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -14,8 +15,8 @@ extern "C" undefined4 sub_DllBattle_000D2AF8(int *param_1)
   int iVar1;
   
   if ((param_1[3] != 0) &&
-     ((iVar1 = (**(code **)(*param_1 + 0x7c))(param_1), iVar1 == 1 ||
-      (iVar1 = (**(code **)(*param_1 + 0x7c))(param_1), iVar1 == 3)))) {
+     ((iVar1 = reinterpret_cast<Unk_DllBattle_vtable_000E57E0 *>(param_1)->vf31(), iVar1 == 1 ||
+      (iVar1 = reinterpret_cast<Unk_DllBattle_vtable_000E57E0 *>(param_1)->vf31(), iVar1 == 3)))) {
     return 1;
   }
   return 0;

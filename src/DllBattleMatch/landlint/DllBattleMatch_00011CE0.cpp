@@ -12,9 +12,9 @@ extern "C" void sub_DllBattleMatch_00011CE0(u8 *param_1,undefined4 param_2,undef
   *(undefined4 *)(param_1 + 0x88) = param_2;
   *(undefined2 *)(param_1 + 0x8c) = param_3;
   *(undefined2 *)(param_1 + 0x8e) = param_4;
-  *(char *)(*(int *)(param_1 + 0x1c) + 0xc) = (char)param_4;
-  *(undefined4 *)(*(int *)(param_1 + 0x1c) + 0x10) = param_2;
-  *(undefined1 *)(*(int *)(param_1 + 0x1c) + 0x14) = param_6;
+  *(char *)(*(u8 **)(param_1 + 0x1c) + 0xc) = (char)param_4;
+  *(undefined4 *)(*(u8 **)(param_1 + 0x1c) + 0x10) = param_2;
+  *(undefined1 *)(*(u8 **)(param_1 + 0x1c) + 0x14) = param_6;
   *(undefined1 *)(param_1 + 0x68) = 1;
   return;
 }

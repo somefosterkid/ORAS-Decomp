@@ -5,11 +5,11 @@
 
 #include "DllField/sub_DllField_0008F6EC.h"
 #include "DllField/sub_DllField_00000CA8.h"
+#include "gdata/DllField.h"
 
 extern "C" s8 sub_DllField_00005BC0(s32 a0);
 extern "C" s32 sub_DllField_00002D90(s32 a0);
 extern "C" s32 sub_DllField_00000CB0(u32 a0, void* a1, s32* a2);
-extern u8 data_DllField_000F346C[];
 
 //! DllField:0x000E62CC f_DllField_000E62CC
 extern "C" s32 f_DllField_000E62CC(Unk_E62CC_Arg0* self, s32 a1, s8 want, s8* out, s32 mode)

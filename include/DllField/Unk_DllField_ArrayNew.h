@@ -57,10 +57,10 @@ struct Unk_DllField_IndexSet {
         m_0e = -1;
     }
     s8 m_idx[11];
-    u8 m_unk0b;
+    u8 m_b;
     s16 m_0c;
     s8 m_0e;
-    u8 m_unk0f;
+    u8 m_f;
 };
 
 // Table of 0xFF-filled indices followed by two records.

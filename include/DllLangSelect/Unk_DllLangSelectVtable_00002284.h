@@ -1,9 +1,10 @@
 #ifndef DLLLANGSELECT_UNK_DLLLANGSELECTVTABLE_00002284_H
 #define DLLLANGSELECT_UNK_DLLLANGSELECTVTABLE_00002284_H
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
-#include "DllLangSelect/Unk_DllLangSelectVtable_000022B0.h"
 #include "Unk_main_vtable_005DD490.h"
+#include "HeapNew.h"
 
 // The classes, their fields and names are guesses: only the offsets are the game's.
 
@@ -19,14 +20,21 @@ struct Unk_DllLangSelect_Item {
 
 // the object the language select owns
 struct Unk_DllLangSelect_Holder {
-    u8 unk_0[0x18];
+    // g6t964: built inline by the Proc ctor (DllLangSelect:00001A54) on the Proc's heap
+    Unk_DllLangSelect_Holder(void *param) : m_18(0) { /*P*/ m_0 = param; m_c = 0; /*E*/ }
+    void *m_0;  // the Proc's param
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;
+    u8 unk_10[0x8];
     Unk_DllLangSelect_Item** m_18;
     Unk_main_vtable_005DD490 m_1c;
 };
 
-struct Unk_DllLangSelectVtable_00002284 : Unk_DllLangSelectVtable_000022B0 {
+struct Unk_DllLangSelectVtable_00002284 : public Unk_main_vtable_005D4794 {
+    Unk_DllLangSelectVtable_00002284(void *param);  // DllLangSelect:00001A54
     virtual ~Unk_DllLangSelectVtable_00002284();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

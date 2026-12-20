@@ -31,10 +31,10 @@ void f_DllDendouPC_0000064C()
 //! DllDendouPC:0x00002DBC f_DllDendouPC_00002DBC
 u32 f_DllDendouPC_00002DBC(u8 *a0)
 {
-    if (*(u32 *)((u8 *)*(u32 *)(a0 + 36) + 40) == 0) {
-        return *(u32 *)((u8 *)*(u32 *)(a0 + 36) + 40);
+    if (*(u32 *)(*(u8 **)(a0 + 36) + 40) == 0) {
+        return *(u32 *)(*(u8 **)(a0 + 36) + 40);
     }
-    return f_DllDendouPC_00002088(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36) + 40)));
+    return f_DllDendouPC_00002088(*(u32 *)(*(u8 **)(*(u8 **)(a0 + 36) + 40)));
 }
 
 //! DllDendouPC:0x00002F84 f_DllDendouPC_00002F84

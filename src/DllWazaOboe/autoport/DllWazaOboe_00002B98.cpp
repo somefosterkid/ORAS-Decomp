@@ -1,7 +1,7 @@
 //@flags: fpreg
 //! DllWazaOboe:0x00002B98 sub_DllWazaOboe_00002B98
 #include "types.h"
-#include "DllWazaOboe/Unk_sub_DllWazaOboe_00002B98_Arg0.h"
+#include "DllWazaOboe/Unk_DllWazaOboe_vtable_000079AC.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -15,7 +15,7 @@ extern "C" undefined4 sub_DllWazaOboe_000003A0(...);
 extern "C" int sub_DllWazaOboe_00000610(...);
 extern "C" int sub_DllWazaOboe_00000618(...);
 extern "C" int sub_DllWazaOboe_00000620(...);
-extern "C" void sub_DllWazaOboe_00002B98(Unk_sub_DllWazaOboe_00002B98_Arg0 *param_1)
+extern "C" void sub_DllWazaOboe_00002B98(Unk_DllWazaOboe_vtable_000079AC *param_1)
 {
   undefined4 uVar1;
   undefined4 uVar2;

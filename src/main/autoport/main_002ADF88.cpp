@@ -16,10 +16,10 @@ extern "C" void sub_main_002AE174(u8 *param_1,int param_2)
   piVar1 = *(int **)(param_1 + 4);
   if (piVar1 != (int *)0x0) {
     if (*(int *)(param_1 + 0x7c) != 0) {
-      (**(code **)(*piVar1 + 0x34))(piVar1,*(int *)(param_1 + 0x7c),param_1);
+      (**(code **)(*(u8 **)piVar1 + 0x34))(piVar1,*(int *)(param_1 + 0x7c),param_1);
     }
     if (param_2 != 0) {
-      (**(code **)(**(int **)(param_1 + 4) + 0x30))(*(int **)(param_1 + 4),param_2,param_1);
+      (**(code **)(*(u8 **)*(int **)(param_1 + 4) + 0x30))(*(int **)(param_1 + 4),param_2,param_1);
     }
   }
   *(int *)(param_1 + 0x7c) = param_2;

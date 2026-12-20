@@ -18,9 +18,18 @@ struct Unk_main_vtable_005DDF40 {
     virtual void vf3();
     virtual void vf4(s32 index);
 
-    u8 m_unk4[0x1A];
+    u32 m_4;  // +0x4, classgrow: game access sites
+    u32 m_8;  // +0x8, classgrow: game access sites
+    u32 m_c;  // +0xc, classgrow: game access sites
+    u32 m_10;  // +0x10, classgrow: game access sites
+    u8 m_14;  // +0x14, classgrow: game access sites
+    u8 m_unk15[0x3];
+    u32 m_18;  // +0x18, classgrow: game access sites
+    u8 m_1c;  // +0x1c, classgrow: game access sites
+    u8 m_unk1D[0x1];
     s16 m_count;
-    u8 m_unk20[4];
+    s16 m_20;  // +0x20, classgrow: game access sites
+    u8 m_unk22[0x2];
     Unk_main_vtable_005DDF40_Entry* m_entries;
 
     void Visit(s32 i, s32 arg);
@@ -29,7 +38,16 @@ struct Unk_main_vtable_005DDF40 {
     void SetEntryField1C(s32 index, u32 value);
 
     void sub_003922EC();
-    u8 unk_28[0x2c];  // typeinfer: object size from the allocation sites
+    u8 unk_28[0x8];
+    void *m_30;  // +0x30, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
+    u32 m_34;  // +0x34, classgrow: game access sites
+    void *m_38;  // fieldinfer: +0x38, 5 fn (asm)
+    u32 m_3c;  // +0x3c, classgrow: game access sites
+    void *m_40;  // fieldinfer: +0x40, 5 fn (asm)
+    void *m_44;  // +0x44, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
+    u32 m_48;  // +0x48, classgrow: game access sites
+    u32 m_4c;  // +0x4c, classgrow: game access sites
+    u32 m_50;  // +0x50, classgrow: game access sites
 };
 
 #endif

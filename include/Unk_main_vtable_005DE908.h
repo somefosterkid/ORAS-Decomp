@@ -10,6 +10,7 @@
 //   base pead::Thread at +0x0
 class Unk_main_vtable_005DE908 {
 public:
+    Unk_main_vtable_005DE908();  // ctorgen g6t1011: code.bin:003B7C60 (stores the vptr, in no vtable slot)
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2

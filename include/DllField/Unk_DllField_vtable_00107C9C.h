@@ -1,14 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00107C9C_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107C9C_H
 
 #include "types.h"
+#include "iface/Unk_iface_field_mmodel_DrawCodeBase.h"
 
 
 // module DllField; vtable of 9 slots
 // RTTI: ...::DrawCodeHero
 //   base ...::DrawCodeBase at +0x0
-class Unk_DllField_vtable_00107C9C {
+class Unk_DllField_vtable_00107C9C : public Unk_iface_field_mmodel_DrawCodeBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

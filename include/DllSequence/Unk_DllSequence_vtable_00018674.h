@@ -18,7 +18,7 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    virtual void vf8(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4);  // slot 8 (parameters: lower bound from code)
+    virtual void vf8();  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
@@ -29,9 +29,9 @@ public:
     u32 m_20;  // +0x20, 1 fn
     u8 unk_24[0x7];
     u8 m_2b;  // +0x2b, 2 fn
-    u32 m_2c;  // +0x2c, 2 fn
-    u32 m_30;  // +0x30, 2 fn
-    u32 m_34;  // +0x34, 2 fn
+    f32 m_2c;  // +0x2c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_30;  // +0x30, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    f32 m_34;  // +0x34, 2 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent

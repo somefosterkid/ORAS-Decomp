@@ -34,7 +34,7 @@ struct Unk_DllKawaigari_FlagBuf {
 
 struct Unk_DllKawaigari_MidBuf {
     ~Unk_DllKawaigari_MidBuf() { Free(); }
-    u32 m_unk00;
+    u32 m_0;
     u8* m_buf;
     u8 m_unk08[0x10];
     u8 m_flag;

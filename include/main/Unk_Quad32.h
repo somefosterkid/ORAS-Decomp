@@ -34,7 +34,7 @@ struct Unk_HasQuadPairAt {
 
 // a table of 100 quads that starts one word into the object
 struct Unk_QuadTable100 {
-    u32 m_unk00;
+    u32 m_0;
     Unk_Quad32 m_quad[100];
 };
 
@@ -50,7 +50,7 @@ struct Unk_Words7Dst {
     u8 m_pad00[0x2c];
     Unk_Words7 m_words;
     u8 m_pad48[0x2d];
-    bool m_unk75;
+    bool m_75;
 };
 
 struct Unk_Words7Src {

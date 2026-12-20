@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllPorocCase/DllPorocCase_DllQuery_0000E76C.h"
+#include "gdata/DllPorocCase.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllPorocCase_0000E8D0;
 extern s32 data_DllPorocCase_0000E8D4;
 extern s32 data_DllPorocCase_00010CC0;
 extern s32 sub_DllPorocCase_00010CC0;
-extern void *data_DllPorocCase_000150D0;
 extern "C" s32 sub_DllPorocCase_0000E76C(void **out, u32 sel)
 {
     switch (sel) {

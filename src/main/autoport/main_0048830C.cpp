@@ -20,7 +20,7 @@ extern "C" void sub_main_0048830C(int *param_1)
     do {
       iVar1 = 0;
       do {
-        (**(code **)(*param_1 + 0x50))
+        (**(code **)(*(u8 **)param_1 + 0x50))
                   (param_1,iVar2,iVar1,param_1 + iVar2 * 0x18 + iVar1 * 4 + 0xb1a);
         iVar1 = iVar1 + 1;
       } while (iVar1 < 6);

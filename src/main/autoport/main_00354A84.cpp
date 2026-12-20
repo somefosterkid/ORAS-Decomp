@@ -11,9 +11,9 @@ extern "C" void sub_main_00139DA4(...);
 extern "C" void sub_main_00354CBC(u8 *param_1,int param_2)
 
 {
-  int iVar1;
+  u8 *iVar1;
   
-  iVar1 = *(int *)(*(int *)(param_1 + 4) + param_2 * 4);
+  iVar1 = *(u8 **)(*(u8 **)(param_1 + 4) + param_2 * 4);
   if (*(int *)(iVar1 + 0x20) != 0) {
     sub_main_00139DA4();
     *(undefined4 *)(iVar1 + 0x20) = 0;

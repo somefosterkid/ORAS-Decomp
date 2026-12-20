@@ -14,7 +14,7 @@ extern "C" void sub_main_0010BEA4(void)
   piVar1 = (int *)sub_main_00139C4C();
                     /* WARNING: Could not recover jumptable at 0x0010bd5c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar1 + 0xc))(piVar1,0x8533);
+  (**(code **)(*(u8 **)piVar1 + 0xc))(piVar1,0x8533);
   return;
 }
 

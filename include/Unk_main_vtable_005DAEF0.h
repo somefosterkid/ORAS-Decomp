@@ -11,8 +11,8 @@ struct Unk_main_vtable_005DAEF0 {
     virtual ~Unk_main_vtable_005DAEF0();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void vf4(u32 a1, u32 a2, u32 a3);
+    virtual void vf5(u32 a1, u32 a2);
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
@@ -25,7 +25,11 @@ struct Unk_main_vtable_005DAEF0 {
     void* m_4;   // +0x4 [ldr,ldrh,str]
     u8 unk_8[0x2];
     u16 m_a;   // +0xa [ldrh]
-    u8 unk_C[0xe];  // typeinfer: highest offset the code touches
+    u32 m_c;  // +0xc, classgrow: game access sites
+    void *m_10;  // +0x10, classgrow: game access sites
+    u32 m_14;  // +0x14, classgrow: game access sites
+    u8 m_18;  // +0x18, classgrow: game access sites
+    u8 m_19;  // +0x19, classgrow: game access sites
 };
 
 #endif

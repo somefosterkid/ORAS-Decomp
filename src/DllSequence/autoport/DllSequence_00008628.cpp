@@ -12,12 +12,12 @@ extern "C" void sub_DllSequence_00008628(u8 *param_1)
 {
   int *piVar1;
   
-  piVar1 = *(int **)(*(int *)(param_1 + 0xc) + 0x10);
-  (**(code **)(*piVar1 + 0x34))(piVar1,param_1 + 0x2c);
-  piVar1 = *(int **)(*(int *)(param_1 + 0xc) + 0x10);
+  piVar1 = *(int **)(*(u8 **)(param_1 + 0xc) + 0x10);
+  (**(code **)(*(u8 **)piVar1 + 0x34))(piVar1,param_1 + 0x2c);
+  piVar1 = *(int **)(*(u8 **)(param_1 + 0xc) + 0x10);
                     /* WARNING: Could not recover jumptable at 0x00008660. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar1 + 0x38))(piVar1,param_1 + 0x50);
+  (**(code **)(*(u8 **)piVar1 + 0x38))(piVar1,param_1 + 0x50);
   return;
 }
 

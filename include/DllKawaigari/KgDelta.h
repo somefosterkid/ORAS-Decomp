@@ -6,7 +6,7 @@
 // A counted array of 16 bit values that a table entry is added to or subtracted from.
 struct KgDelta {
     s16 m_count;
-    s16 m_unk2;
+    s16 m_2;
     u16 *m_data;
 };
 

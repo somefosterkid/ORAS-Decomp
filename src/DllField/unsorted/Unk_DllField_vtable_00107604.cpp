@@ -10,8 +10,8 @@ static Unk_DllField_Base* GetNode(Unk_DllField_Base* self);
 
 //! DllField:0x000D8EB4 f_DllField_000D8EB4
 Unk_DllField_Base* f_DllField_000D8EB4(Unk_DllField_Base* self) {
-    if (self->m_child94) {
-        return self->m_child94->vf21();
+    if (self->m_94) {
+        return self->m_94->vf21();
     }
     const Unk_DllField_TypeInfo* target;
     Unk_DllField_Base* obj = GetNode(self);

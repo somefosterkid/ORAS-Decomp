@@ -19,7 +19,7 @@ extern "C" u32 sub_DllField_00048E98(FieldEventState *arg0) {
     s32 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = sub_DllField_000822C8(arg0->m_unk0a);
+    temp_r5 = sub_DllField_000822C8(arg0->m_a);
     temp_r0 = sub_DllField_000821D8(arg0);
     if (temp_r5 & temp_r0) {
         var_r5 = 7;
@@ -28,7 +28,7 @@ extern "C" u32 sub_DllField_00048E98(FieldEventState *arg0) {
     } else {
         var_r5 = 4;
     }
-    sub_DllField_00001F00(arg0->m_unk00, 0x19);
-    sub_DllField_00049C94(arg0, arg0->m_unk0a, var_r5, 0, 0);
+    sub_DllField_00001F00(arg0->m_0, 0x19);
+    sub_DllField_00049C94(arg0, arg0->m_a, var_r5, 0, 0);
     return 1;
 }

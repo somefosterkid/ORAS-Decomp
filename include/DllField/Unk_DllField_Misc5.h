@@ -18,7 +18,7 @@ public:
     virtual void vf8();
 };
 
-struct Unk_DllField_Owner {
+struct Unk_DllField_Owner_DllField_Misc5 {
     u8 m_unk00[4];
     Unk_DllField_Child* m_04;
     Unk_DllField_Child* m_08;
@@ -26,7 +26,7 @@ struct Unk_DllField_Owner {
 
 struct Unk_DllField_Holder24 {
     u8 m_unk00[0x24];
-    Unk_DllField_Owner* m_24;
+    Unk_DllField_Owner_DllField_Misc5* m_24;
 };
 
 struct Unk_DllField_Counters {

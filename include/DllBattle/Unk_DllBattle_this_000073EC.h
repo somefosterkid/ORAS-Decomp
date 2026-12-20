@@ -1,6 +1,7 @@
 // thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLBATTLE_THIS_000073EC_H
 #define INCLUDE_UNK_DLLBATTLE_THIS_000073EC_H
+#include "Vec3.h"
 
 #include "types.h"
 
@@ -10,7 +11,7 @@ class Unk_DllBattle_this_000073EC {
 public:
     void *m_0;  // 1 fn
     u8 unk_4[0x4];
-    u32 m_8;  // 1 fn
+    f32 m_8;  // 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_C[0x10];
     void *m_1C;  // 1 fn
     u8 unk_20[0x2];
@@ -32,9 +33,7 @@ public:
     u8 unk_BD[0xb];
     u32 m_C8;  // 2 fn
     u8 unk_CC[0xb60];
-    f32 m_C2C;  // 1 fn
-    f32 m_C30;  // 1 fn
-    f32 m_C34;  // 1 fn
+    Vec3 m_C2C;  // fieldinfer: +0xc2c, 1 fn (asm, moved as one)
     u8 m_C38;  // 1 fn
     u8 m_C39;  // 1 fn
     u8 m_C3A;  // 1 fn

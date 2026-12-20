@@ -13,10 +13,10 @@ class Unk_main_vtable_005D4BC4 : public Unk_main_vtable_005D4ACC {
 public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
     virtual void vf1(u32 a1, u32 a2);  // slot 1 (parameters: lower bound from code)
-    virtual void vf12();  // slot 12
-    virtual void vf13();  // slot 13
-    virtual void vf14();  // slot 14
-    virtual void vf15();  // slot 15
+    virtual void vf12();  // slot 12 (overrides the base)
+    virtual void vf13();  // slot 13 (overrides the base)
+    virtual void vf14();  // slot 14 (overrides the base)
+    virtual void vf15(u32 a1, u32 a2);  // slot 15 (overrides the base)
 };
 
 // 32-bit layout: at least 0x11c bytes (highest member seen); allocation sites disagree or are absent

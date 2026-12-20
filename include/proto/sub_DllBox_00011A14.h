@@ -6,6 +6,7 @@
 
 struct Unk_DllBoxUiCtx;
 
-extern "C" void sub_DllBox_00011A14(Unk_DllBoxUiCtx *, u32, u32 *, u32, u32);
+class Unk_DllBoxSink;
+extern "C" void sub_DllBox_00011A14(Unk_DllBoxUiCtx *, u32, u32 *, Unk_DllBoxSink *, u32);
 
 #endif

@@ -15,10 +15,10 @@ extern "C" void sub_DllPuzzle_00006F80(u8 *param_1)
 
 {
   int iVar1;
-  int iVar2;
+  u8 *iVar2;
   uint uVar3;
   
-  iVar2 = *(int *)(param_1 + 0xc);
+  iVar2 = *(u8 **)(param_1 + 0xc);
   if (*(int *)(iVar2 + 0x24) != 0) {
     sub_DllPuzzle_000002A8(*(undefined4 *)(iVar2 + 0xc),*(int *)(iVar2 + 0x24),3);
     sub_DllPuzzle_00000788(*(undefined4 *)(iVar2 + 0xc),*(undefined4 *)(iVar2 + 0x24));
@@ -26,9 +26,9 @@ extern "C" void sub_DllPuzzle_00006F80(u8 *param_1)
   }
   uVar3 = 0;
   do {
-    iVar2 = *(int *)(param_1 + uVar3 * 4 + 0x10);
+    iVar2 = *(u8 **)(param_1 + uVar3 * 4 + 0x10);
     if (*(int *)(iVar2 + 0x24) != 0) {
-      iVar1 = *(int *)(*(int *)(iVar2 + 0x24) + 0x1d0);
+      iVar1 = *(int *)(*(u8 **)(iVar2 + 0x24) + 0x1d0);
       if (iVar1 != 0) {
         sub_DllPuzzle_00000190(*(undefined4 *)(iVar2 + 0xc),iVar1,0,0xffffffff);
       }

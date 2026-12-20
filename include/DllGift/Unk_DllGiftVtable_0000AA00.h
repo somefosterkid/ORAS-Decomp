@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLGIFTVTABLE_0000AA00_H
 #define INCLUDE_UNK_DLLGIFTVTABLE_0000AA00_H
 
@@ -30,7 +30,7 @@ class Unk_DllGiftVtable_0000AA00 : public Unk_main_vtable_005D4794, public Unk_D
 public:
     Unk_DllGiftVtable_0000AA00();  // ctor DllGift:00004280
     virtual ~Unk_DllGiftVtable_0000AA00();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
@@ -127,7 +127,9 @@ public:
     u8 m_39e;  // +0x39e, 1 fn
     u8 unk_39F[0x5a];
     u8 m_3f9;  // +0x3f9, 1 fn
-    u8 unk_3FA[0xb6];
+    u8 unk_3FA[0x96];
+    u8 m_490;  // fieldinfer: +0x490, 1 fn (asm)
+    u8 unk_491[0x1f];
     u8 m_4b0;  // +0x4b0, 2 fn
     u8 m_4b1;  // +0x4b1, 1 fn
     u8 m_4b2;  // +0x4b2, 2 fn

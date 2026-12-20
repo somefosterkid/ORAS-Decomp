@@ -1,6 +1,7 @@
 // typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00107218_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107218_H
+#include "Vec3.h"
 
 #include "types.h"
 #include "MemberRecords.h"
@@ -26,19 +27,30 @@ public:
     u32 m_8;  // +0x8, 1 fn
     u8 unk_C[0x4];
     u32 m_10;  // +0x10, 1 fn
-    u8 unk_14[0x4];
+    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
     u8 m_18;  // +0x18, 2 fn
-    u8 unk_19[0xf];
+    u8 unk_19[0x3];
+    void *m_1c;  // +0x1c, classgrow: game access sites
+    u32 m_20[2];  // +0x20: the object DllField 0x0007FC1C passes by address to 0x00000AE8 / 0x00001E20 (g6t991)
     void * m_28;  // +0x28, 3 fn
-    u8 unk_2C[0x14];
+    u8 unk_2C[0x10];
+    u16 m_3c;  // fieldinfer: +0x3c, 6 fn (asm)
+    u16 m_3e;  // fieldinfer: +0x3e, 2 fn (asm)
     u16 m_40;  // +0x40, 1 fn
     u8 m_42;  // +0x42, 1 fn
-    u8 unk_43[0x11];
+    u8 unk_43[0xd];
+    u32 m_50;  // fieldinfer: +0x50, 1 fn (asm)
     u8 m_54;  // +0x54, 1 fn
     u8 unk_55[0x3];
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn
-    u8 unk_60[0x18];
+    u8 m_60;  // fieldinfer: +0x60, 1 fn (asm)
+    u8 unk_61[0x3];
+    u32 m_64;  // fieldinfer: +0x64, 1 fn (asm)
+    u8 unk_68[0x1];
+    u8 m_69;  // +0x69, classgrow: game access sites
+    u8 unk_6A[0xa];
+    u32 m_74;  // +0x74, classgrow: game access sites
     u32 m_78;  // +0x78, 2 fn
     void * m_7c;  // +0x7c, 1 fn
     void * m_80;  // +0x80, 1 fn
@@ -49,21 +61,26 @@ public:
     f32 m_94;  // +0x94, 3 fn
     f32 m_98;  // +0x98, 2 fn
     f32 m_9c;  // +0x9c, 1 fn
-    u8 unk_A0[0x4];
+    u32 m_a0;  // +0xa0, classgrow: game access sites
     Vec3 m_a4;  // fieldinfer: +0xa4, 1 fn (membertypes: game copies 3 words as one object)
     u8 m_b0;  // +0xb0, 1 fn
-    u8 unk_B1[0x3];
+    u8 unk_B1[0x1];
+    u8 m_b2;  // fieldinfer: +0xb2, 1 fn (asm)
+    u8 unk_B3[0x1];
     u16 m_b4;  // +0xb4, 1 fn
     u16 m_b6;  // +0xb6, 1 fn
     u8 unk_B8[0x7];
     u8 m_bf;  // +0xbf, 1 fn
-    u8 unk_C0[0x8];
+    u32 m_c0;  // fieldinfer: +0xc0, 2 fn (asm)
+    u32 m_c4;  // fieldinfer: +0xc4, 1 fn (asm)
     void * m_c8;  // +0xc8, 1 fn
     u8 unk_CC[0xc];
     Vec3 m_d8;  // fieldinfer: +0xd8, 2 fn (membertypes: game copies 3 words as one object)
-    u8 unk_E4[0x8];
+    u32 m_e4;  // fieldinfer: +0xe4, 1 fn (asm)
+    u8 unk_E8[0x4];
     u32 m_ec;  // +0xec, 1 fn
+    u8 unk_F0[0x4];  // g6t991: DllField 0x0007FC1C indexes an array of these with stride 0xF4
 };
 
-// 32-bit layout: at least 0xf0 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0xf4 bytes (array stride in DllField 0x0007FC1C)
 #endif

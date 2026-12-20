@@ -13,8 +13,8 @@ extern "C" void sub_main_0011DA70(u8 *param_1,uint param_2,char param_3)
 {
   char *pcVar1;
   
-  if ((param_2 < *(uint *)(*(int *)(param_1 + 4) + 0xac)) &&
-     (pcVar1 = (char *)(*(int *)(*(int *)(param_1 + 4) + 0xa8) + param_2 * 0x2c), *pcVar1 != '\0'))
+  if ((param_2 < *(uint *)(*(u8 **)(param_1 + 4) + 0xac)) &&
+     (pcVar1 = (char *)(*(u8 **)(*(u8 **)(param_1 + 4) + 0xa8) + param_2 * 0x2c), *pcVar1 != '\0'))
   {
     pcVar1[1] = param_3;
   }

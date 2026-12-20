@@ -2,11 +2,11 @@
 #include "types.h"
 #include "DllTrainerCase/sub_DllTrainerCase_000022B0.h"
 #include "DllTrainerCase/Unk_sub_DllTrainerCase_0000077C_Arg0.h"
+#include "gdata/DllTrainerCase.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
-extern u8 data_DllTrainerCase_00004028[];
 extern "C" u32 sub_DllTrainerCase_0000077C(Unk_sub_DllTrainerCase_0000077C_Arg0 *param_1, int param_2) {
   int iVar1;
   

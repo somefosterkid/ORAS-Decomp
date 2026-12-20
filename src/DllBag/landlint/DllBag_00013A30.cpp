@@ -44,19 +44,19 @@ extern "C" undefined4 sub_DllBag_00013A30(u8 *param_1)
       return 0;
     }
     if (*(int **)(param_1 + 0x3c) != (int *)0x0) {
-      (**(code **)(**(int **)(param_1 + 0x3c) + 4))(*(int **)(param_1 + 0x3c));
+      (**(code **)(*(u8 **)*(int **)(param_1 + 0x3c) + 4))(*(int **)(param_1 + 0x3c));
       *(undefined4 *)(param_1 + 0x3c) = 0;
     }
   }
   if (*(int **)(param_1 + 0x20) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x20) + 4))(*(int **)(param_1 + 0x20));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x20) + 4))(*(int **)(param_1 + 0x20));
   }
   if (*(int **)(param_1 + 0x5c) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x5c) + 0x18))(*(int **)(param_1 + 0x5c));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x5c) + 0x18))(*(int **)(param_1 + 0x5c));
   }
   sub_DllBag_00000BE8(*(undefined4 *)(param_1 + 0x58));
   if (*(int **)(param_1 + 0x58) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 0x58) + 4))(*(int **)(param_1 + 0x58));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x58) + 4))(*(int **)(param_1 + 0x58));
   }
   sub_DllBag_00000BF0(*(undefined4 *)(param_1 + 8));
   sub_DllBag_00000BF8(*(undefined4 *)(param_1 + 8));
@@ -67,7 +67,7 @@ extern "C" undefined4 sub_DllBag_00013A30(u8 *param_1)
   sub_DllBag_00000C20();
   sub_DllBag_00000C28(*(undefined4 *)(param_1 + 8));
   if (*(int **)(param_1 + 8) != (int *)0x0) {
-    (**(code **)(**(int **)(param_1 + 8) + 4))(*(int **)(param_1 + 8));
+    (**(code **)(*(u8 **)*(int **)(param_1 + 8) + 4))(*(int **)(param_1 + 8));
   }
   return 1;
 }

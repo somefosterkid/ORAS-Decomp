@@ -85,12 +85,12 @@ typedef s64 M2C_UNK64;
 extern "C" u8 sub_DllHologramMail_000024FC(Unk_DllHologramMail_vtable_0000F04C *self, u32 arg1) {
     u32 temp_r2;
 
-    temp_r2 = self->m_unk94;
-    self->m_unk94 = temp_r2 + 1;
+    temp_r2 = self->m_94;
+    self->m_94 = temp_r2 + 1;
     if (temp_r2 < arg1) {
         return 0U;
     }
-        self->m_unk94 = 0;
+        self->m_94 = 0;
         return 1U;
     return 0U;
 }

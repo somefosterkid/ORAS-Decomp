@@ -1,14 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D7490_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D7490_H
 
 #include "types.h"
+#include "iface/Unk_iface_nn_nex_UpdateProtocol.h"
 
 
 // module code.bin; vtable of 7 slots
 // RTTI: (long name, see classgraph.json)
 //   base nn::nex::UpdateProtocol at +0x0
-class Unk_main_vtable_005D7490 {
+class Unk_main_vtable_005D7490 : public Unk_iface_nn_nex_UpdateProtocol {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

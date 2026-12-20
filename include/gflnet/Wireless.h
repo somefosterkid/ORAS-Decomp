@@ -22,7 +22,7 @@ struct Wireless {
     u32 m_vptr;                  // +0x00
     bool m_initialized;          // +0x04
     u8 m_pad5[3];
-    void* m_unk8;                // +0x08
+    void* m_8;                // +0x08
     u32 m_stateC;                // +0x0C (also read as u8)
     u8 m_pad10[8];
     u32 m_param18;               // +0x18

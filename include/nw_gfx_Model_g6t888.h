@@ -1,0 +1,273 @@
+// nw::gfx::Model, the members its material builder uses (g6t888, from code.bin 0x00313468; names are ours).
+// The binary resource keeps self-relative offsets: a field holding K points K bytes past the field (0 = none).
+#ifndef NW_GFX_MODEL_G6T888_H
+#define NW_GFX_MODEL_G6T888_H
+#include "types.h"
+#include "nw_ut_AllocMoveArray_g6t881.h"
+
+namespace nw { namespace gfx {
+
+// value of a self-relative offset field
+template <typename T> inline T *ResOffset(const s32 *field) {
+    return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : 0;
+}
+
+// the same value with the null taken by const reference (g6t921): armcc then keeps the null in a register of its own,
+// which gives the game's moveq rX, rZero selects and its ldr rN, [rM, #K]! field loads (code.bin 0x0030F290)
+template <typename T> inline T *ResOffsetOr(const s32 *field, T *const &none) {
+    return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : none;
+}
+
+// set a self-relative offset field to point at target (0 for none)
+template <typename T> inline void SetResOffset(s32 *field, const T *target) {
+    if (target != 0) {
+        *field = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(field));
+    } else {
+        *field = 0;
+    }
+}
+
+// a self-relative pointer word, as resource tables hold them
+template <typename T> struct ResPtr {
+    s32 m_Offset;
+    T *Get() { return ResOffset<T>(&m_Offset); }
+    T *Ptr() { return ResOffsetOr<T>(&m_Offset, 0); }
+    void Set(const T *target) { SetResOffset(&m_Offset, target); }
+};
+
+struct ResMaterialData;
+struct ResModelData;
+struct ResShapeData;
+struct ResMesh70Data;
+
+// a mesh of the model resource (0x84 bytes; the model copies it into a 0x88-byte MeshBuffer)
+struct ResMeshData {
+    u8 m_Pad00[0x0c];
+    s32 m_ShapeOffset;           // +0x0c
+    u32 m_10;
+    u32 m_14;
+    u8 m_Pad18[0x20 - 0x18];
+    s32 m_OwnerModelOffset;      // +0x20
+    u8 m_IsVisible;              // +0x24
+    u8 m_Pad25[0x2c - 0x25];
+    u32 m_Flags;                 // +0x2c: bit 3 = set up (skipped by ResModel setup)
+    u8 m_Pad30[0x70 - 0x30];
+    s32 m_70Offset;              // +0x70
+    u8 m_Pad74[0x84 - 0x74];
+};
+// a mesh node's initial visibility (8 bytes: self-relative name offset, flag)
+struct ResMeshNodeVisibilityData {
+    s32 m_NameOffset;            // +0x00
+    bool m_IsVisible;            // +0x04
+    u8 m_Pad05[3];
+};
+struct MeshBuffer {
+    ResMeshData m_Data;
+    u32 m_84;
+};
+
+// a resource dictionary: 0x1c-byte header (with the root entry), then 16-byte entries whose last word is the value
+struct ResDicEntry {
+    u32 m_RefBit;
+    u16 m_Left;
+    u16 m_Right;
+    s32 m_NameOffset;
+    s32 m_ValueOffset;
+    template <typename T> T *ValuePtr() { return ResOffsetOr<T>(&m_ValueOffset, 0); }
+};
+struct ResDicData {
+    u32 m_Signature;
+    u32 m_Size;
+    s32 m_Count;
+    ResDicEntry m_Root;
+    ResDicEntry m_Entries[1];
+    template <typename T> T *Value(s32 i) { return ResOffset<T>(&m_Entries[i].m_ValueOffset); }
+    template <typename T> T *ValuePtr(s32 i) { return m_Entries[i].ValuePtr<T>(); }
+};
+
+struct ResModelData {
+    u8 m_Pad00[0xb4];
+    s32 m_MeshesCount;           // +0xb4
+    s32 m_MeshesOffset;          // +0xb8: table of self-relative mesh pointers
+    s32 m_MaterialsCount;        // +0xbc
+    s32 m_MaterialsDicOffset;    // +0xc0
+    s32 m_ShapesCount;           // +0xc4
+    s32 m_ShapesOffset;          // +0xc8: table of self-relative shape pointers
+    s32 m_MeshNodeVisibilitiesCount;      // +0xcc
+    s32 m_MeshNodeVisibilitiesDicOffset;  // +0xd0
+    ResDicData *Materials() { return ResOffset<ResDicData>(&m_MaterialsDicOffset); }
+    ResMeshData *Mesh(s32 i) { return ResOffset<ResPtr<ResMeshData> >(&m_MeshesOffset)[i].Get(); }
+    ResShapeData *Shape(s32 i) { return ResOffset<ResPtr<ResShapeData> >(&m_ShapesOffset)[i].Get(); }
+    ResDicData *MeshNodeVisibilities() { return ResOffset<ResDicData>(&m_MeshNodeVisibilitiesDicOffset); }
+    u8 m_D4;                     // +0xd4
+};
+
+// a shape / material of the model resource: +0x18 holds its flags (shape bit 0, material bit 6: already set up)
+struct ResShapeData {
+    u8 m_Pad00[0x18];
+    u32 m_Flags;                 // +0x18
+};
+struct ResSceneObjectData;      // any separately allocated resource object (freed one by one, code.bin 0x00317DB0; name guessed)
+struct ResMaterialData {
+    u8 m_Pad00[0x18];
+    u32 m_Flags;                 // +0x18
+    u8 m_Pad1C[0x274 - 0x1C];
+    ResPtr<ResSceneObjectData> m_TextureMappers[3];  // +0x274 (names guessed)
+    ResPtr<ResSceneObjectData> m_Shader;             // +0x280
+    u8 m_Pad284[4];
+    ResPtr<ResSceneObjectData> m_FragmentShader;     // +0x288
+    u8 m_Pad28C[4];
+    s32 m_ShaderParametersCount;                     // +0x290
+    s32 m_ShaderParametersOffset;                    // +0x294: table of self-relative pointers
+    ResPtr<ResSceneObjectData> *ShaderParameters() { return ResOffset<ResPtr<ResSceneObjectData> >(&m_ShaderParametersOffset); }
+};
+
+// resource handles: one data pointer each, passed by address as the member functions' this (names guessed)
+struct ResModel { ResModelData *m_Data; };
+struct ResShape { ResShapeData *m_Data; };
+struct ResMaterial { ResMaterialData *m_Data; };
+struct ResMesh { ResMeshData *m_Data; };
+struct ResSceneObject { ResSceneObjectData *m_Data; };
+// fragment lighting lookup tables (names guessed from their use in code.bin 0x00318464)
+struct ResReferenceLookupTableData {
+    u8 m_Pad00[8];
+    ResPtr<ResSceneObjectData> m_TargetLookupTable;   // +0x08
+};
+struct ResFragmentLightingTableData {
+    ResPtr<ResReferenceLookupTableData> m_ReflectanceRSampler;   // +0x00
+    ResPtr<ResReferenceLookupTableData> m_ReflectanceGSampler;   // +0x04
+    ResPtr<ResReferenceLookupTableData> m_ReflectanceBSampler;   // +0x08
+    ResPtr<ResReferenceLookupTableData> m_Distribution0Sampler;  // +0x0c
+    ResPtr<ResReferenceLookupTableData> m_Distribution1Sampler;  // +0x10
+    ResPtr<ResReferenceLookupTableData> m_FresnelSampler;        // +0x14
+};
+struct ResFragmentShaderData {
+    u8 m_Pad00[0x28];
+    ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
+};
+struct ResGraphicsFileData;
+struct ResGraphicsFile { ResGraphicsFileData *m_Data; };
+
+// the builders' result word: bit 31 set = failure (the game ORs it in and tests it as a bit)
+struct Result {
+    Result() : m_Code(0) {}
+    union {
+        u32 m_Code;
+        struct {
+            u32 m_Description : 31;
+            u32 m_IsFailure : 1;
+        } m_Bits;
+    };
+    bool IsFailure() const { return m_Bits.m_IsFailure; }
+    Result &operator|=(Result other) { m_Code |= other.m_Code; return *this; }
+    void SetFailure() { m_Bits.m_IsFailure = 1; }
+};
+
+// a heap object owning one allocator-first array (0x14 bytes: the allocator, then the array)
+template <typename T> class ArrayBuffer {
+public:
+    static void *operator new(size_t, void *memory) throw() { return memory; }
+    explicit ArrayBuffer(os::IAllocator *allocator) : m_Allocator(allocator), m_Array(allocator) {}
+    ArrayBuffer(os::IAllocator *allocator, T *elements, s32 count)
+        : m_Allocator(allocator), m_Array(elements, count, allocator) {}
+    // fixed: capacity count, allocated now; otherwise an empty growable array
+    static ArrayBuffer *Create(s32 count, bool fixed, os::IAllocator *allocator) {
+        if (!fixed) {
+            void *memory = allocator->Alloc(sizeof(ArrayBuffer), 4);
+            return memory != 0 ? new (memory) ArrayBuffer(allocator) : 0;
+        }
+        if (count == 0) {
+            void *memory = allocator->Alloc(sizeof(ArrayBuffer), 4);
+            return memory != 0 ? new (memory) ArrayBuffer(allocator, 0, 0) : 0;
+        }
+        void *memory = allocator->Alloc(sizeof(ArrayBuffer), 4);
+        if (memory == 0) {
+            return 0;
+        }
+        T *elements = static_cast<T *>(allocator->Alloc(sizeof(T) * count, 4));
+        if (elements == 0) {
+            allocator->Free(memory);
+            return 0;
+        }
+        return new (memory) ArrayBuffer(allocator, elements, count);
+    }
+    os::IAllocator *m_Allocator;
+    nw::ut::AllocMoveArray<T> m_Array;
+};
+
+// the two word-array buffers built by code.bin 0x00318F00 (at +0x10 and +0x14 of their owner)
+struct ArrayBufferPair {
+    u8 m_Pad00[0x10];
+    ArrayBuffer<u32> *m_First;     // +0x10
+    ArrayBuffer<u32> *m_Second;    // +0x14
+};
+
+class Material;
+class Model;
+
+// what the material resource copier (code.bin 0x00317850) hands back: the copy and the result (name guessed)
+struct ResMaterialCopy {
+    ResMaterial m_Material;
+    Result m_Result;
+};
+
+// the model's creation description: buffer sizing, and +0x14 the model whose materials a shared model reuses
+struct ModelShareInfo {
+    bool m_IsFixedSize;          // +0x00
+    u8 m_Pad01[3];
+    s32 m_MaxCount;              // +0x04
+    u8 m_Pad08[0x14 - 0x08];
+    Model *m_Original;           // +0x14: materials source of a shared model
+    Model *m_VisibilityOriginal; // +0x18: mesh node visibility source
+};
+
+class Model {
+public:
+    virtual ~Model();
+    u8 m_Pad04[4];
+    ResModelData *m_Res;                          // +0x08
+    u8 m_Pad0C[0x158 - 0x0C];
+    ArrayBuffer<u32> *m_Buffer158;                // +0x158
+    ArrayBuffer<u32> *m_Buffer15C;                // +0x15c
+    nw::ut::AllocMoveArray<Material *> m_Materials;   // +0x160
+    ResPtr<ResMeshData> *m_MeshesBegin;           // +0x170: the model's own copies of its meshes
+    ResPtr<ResMeshData> *m_MeshesEnd;             // +0x174
+    nw::ut::AllocMoveArray<ResMeshNodeVisibilityData> m_MeshNodeVisibilities;   // +0x178
+    s32 m_BufferOption;                           // +0x188
+    u8 m_Pad18C[0x1f5 - 0x18C];
+    bool m_1F5;                                   // +0x1f5
+    u8 m_Pad1F6;
+    u8 m_ShareFlags;                              // +0x1f7, bit 0: materials shared, bit 1: mesh node visibilities shared
+    nw::ut::AllocMoveArray<bool> m_MeshVisibility;    // +0x1f8
+    nw::ut::AllocMoveArray<bool> m_MeshNodeVisibilityFlags;   // +0x208
+    ModelShareInfo *m_Share;                      // +0x218
+    bool IsShared() const { return (m_ShareFlags & 1) != 0; }
+};
+
+// nw::gfx::Material, the members its resource buffering uses (g6t897, from code.bin 0x003176A4; names guessed)
+class Material {
+public:
+    u8 m_Pad00[8];
+    ResMaterialData *m_Res;                                       // +0x08
+    nw::ut::AllocMoveArray<ResMaterialData *> m_BufferedResources;    // +0x0c: per-buffer copies of m_Res
+    Model *m_Owner;                                               // +0x1c
+    u8 m_Pad20[4];
+    s32 m_BufferCount;                                            // +0x24
+};
+
+class ParticleSet;
+
+// nw::gfx::ParticleModel (RTTI; vtable 0x005DB604): a model with two particle-set arrays sized by m_ParticleSetsCount
+class ParticleModel : public Model {
+public:
+    virtual ~ParticleModel();
+    u8 m_Pad21C[0x220 - 0x21C];
+    s32 m_ParticleSetsCount;                              // +0x220
+    u8 m_Pad224[0x228 - 0x224];
+    nw::ut::AllocMoveArray<ParticleSet *> m_ParticleSets;     // +0x228
+    u8 m_Pad238[0x23c - 0x238];
+    nw::ut::AllocMoveArray<ParticleSet *> m_ParticleSets23C;  // +0x23c
+};
+
+} }
+#endif

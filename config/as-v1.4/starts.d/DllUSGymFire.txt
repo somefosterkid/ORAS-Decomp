@@ -1,1 +1,2 @@
 DllUSGymFire 0000034C
+DllUSGymFire 00000848  # scope g6t893 as:prev,push or:prev,push

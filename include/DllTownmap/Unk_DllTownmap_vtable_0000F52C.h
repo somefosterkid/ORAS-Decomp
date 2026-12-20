@@ -38,7 +38,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // slot 11 (parameters: lower bound from code)
+    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14(s32 unused, TownmapEntry *entries, s32 idx, s32 off);  // slot 14 (parameters: lower bound from code)
@@ -66,16 +66,16 @@ public:
     u32 m_7c;  // +0x7c, 1 fn
     void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F52C_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
-    u8 unk_88[0x4];
+    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
     u32 m_8c;  // +0x8c, 1 fn
-    u8 unk_90[0x4];
+    u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
     Unk_DllTownmap_vtable_0000F52C_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
     void * m_98;  // +0x98, 4 fn
     void * m_9c;  // +0x9c, 2 fn
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn
-    u8 unk_A8[0x4];
+    void *m_a8;  // fieldinfer: +0xa8, 2 fn (asm)
     u8 m_ac;
     u8 m_ad;
     u8 unk_AE[0x2];

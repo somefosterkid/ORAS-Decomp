@@ -2,14 +2,13 @@
 #include "types.h"
 
 #include "DllPoke3Select/DllPoke3Select_DllQuery_00006020.h"
+#include "gdata/DllPoke3Select.h"
 extern char abs_30000000[];
 extern char abs_30000026[];
 extern char abs_00000000[];
-extern s32 data_DllPoke3Select_000060E4;
 extern s32 data_DllPoke3Select_000060E8;
 extern s32 data_DllPoke3Select_00007A98;
 extern s32 sub_DllPoke3Select_00007A98;
-extern void *data_DllPoke3Select_0000A62C;
 extern "C" s32 sub_DllPoke3Select_00006020(void **out, u32 sel)
 {
     switch (sel) {

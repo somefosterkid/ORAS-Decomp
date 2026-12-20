@@ -2,6 +2,7 @@
 #include "types.h"
 #include "DllNumberInput/Unk_DllNumberInput_this_00001678.h"
 #include "DllNumberInput/NumberInputSrc.h"
+#include "gdata/DllNumberInput.h"
 
 extern "C" u32 sub_DllNumberInput_000001A0(u32 obj, u32 a, u32 b, u32 c, u32 d);
 extern "C" u32 sub_DllNumberInput_000001B0(u32 obj, u32 a, u32 b, u32 c, u32 d);
@@ -17,11 +18,6 @@ extern "C" u32 sub_DllNumberInput_00000310(u32 obj, s32 *data, u32 a);
 extern "C" u32 sub_DllNumberInput_00000318(u32 obj, s32 *data, u32 a, u32 b, u32 c, u32 d);
 extern "C" u32 sub_DllNumberInput_00000320(u32 obj, u32 a, u32 b, NumberInputSrc *src, u32 c);
 extern "C" u32 sub_DllNumberInput_00000328(u32 obj, u32 a, s32 *data, u32 b);
-extern s32 data_DllNumberInput_00002008[];
-extern s32 data_DllNumberInput_000023A8;
-extern s32 data_DllNumberInput_000023D0;
-extern s32 data_DllNumberInput_00002400;
-extern s32 data_DllNumberInput_00002478[];
 
 //! DllNumberInput:0x000014D8 sub_DllNumberInput_000014D8
 extern "C" void sub_DllNumberInput_000014D8(Unk_DllNumberInput_this_00001678 *self, NumberInputSrc *src) {

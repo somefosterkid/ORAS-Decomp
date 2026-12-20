@@ -15,7 +15,7 @@ extern "C" undefined1 sub_main_004CDD5C(int param_1,int param_2,uint param_3)
   uint uVar3;
   
   uVar1 = 1;
-  puVar2 = (uint *)(*(int *)(param_1 + 0x80) + param_2 * 0x10);
+  puVar2 = (uint *)(*(u8 **)(param_1 + 0x80) + param_2 * 0x10);
   uVar3 = *puVar2 >> ((param_3 & 0x1f) << 3) & 0xff;
   if (uVar3 == 1) {
     uVar3 = puVar2[param_3 + 1];
@@ -23,11 +23,11 @@ extern "C" undefined1 sub_main_004CDD5C(int param_1,int param_2,uint param_3)
   else {
     if (uVar3 != 2) {
       if (uVar3 == 3) {
-        uVar1 = *(undefined1 *)(puVar2[param_3 + 1] + 0xd);
+        uVar1 = *(undefined1 *)(((u8 **)puVar2)[param_3 + 1] + 0xd);
       }
       return uVar1;
     }
-    uVar3 = *(uint *)(puVar2[param_3 + 1] + 0xc);
+    uVar3 = *(uint *)(((u8 **)puVar2)[param_3 + 1] + 0xc);
   }
   return *(undefined1 *)(uVar3 + 0x19);
 }

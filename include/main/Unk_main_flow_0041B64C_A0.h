@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+class Unk_GflnetPeerTable;
+
 // g6t272 typeclus.py: the argument class of 3 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 4391D8/0 438C14/0 41B64C/0
 struct Unk_main_flow_0041B64C_A0 {
@@ -10,7 +12,7 @@ struct Unk_main_flow_0041B64C_A0 {
     u32 m_4;
     u8 m_pad1[0x4];
     s32 m_c;
-    u32 m_10;
+    Unk_GflnetPeerTable *m_10;  // fieldinfer: was u32, 1 fn (asm)
     s32 m_14;
     s32 m_18;
     u8 m_pad2[0x8];

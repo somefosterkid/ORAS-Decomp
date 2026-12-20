@@ -88,15 +88,15 @@ typedef s64 M2C_UNK64;
 //! DllField:0x000408F4 sub_DllField_000408F4
 extern "C" u32 sub_DllField_000408F4(FieldEventState *s) {
     FieldEventStep *step = &s->m_step;
-    s16 n = step->m_unk02 - 1;
+    s16 n = step->m_2 - 1;
     FieldEventStep *alias = step;
-    alias->m_unk02 = n;
+    alias->m_2 = n;
     if (n <= 0) {
-        sub_DllField_00001D68(s->m_unk00, 0x40);
-        sub_DllField_00001F00(s->m_unk00, 0);
-        s32 c = s->m_unk0c;
+        sub_DllField_00001D68(s->m_0, 0x40);
+        sub_DllField_00001F00(s->m_0, 0);
+        s32 c = s->m_c;
         if (c + 1 >= 0) {
-            s->m_unk0c = c + 1;
+            s->m_c = c + 1;
         }
     }
     return 2;

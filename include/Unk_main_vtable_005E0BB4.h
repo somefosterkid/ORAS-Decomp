@@ -5,6 +5,8 @@
 #include "types.h"
 
 
+class Unk_main_vtable_005DAE24;
+
 // module code.bin; vtable of 6 slots
 // RTTI: savedata::MYITEM
 //   base ...::SaveDataInterface at +0x0
@@ -22,7 +24,7 @@ public:
     u32 m_b9c;  // +0xb9c, 1 fn
     u32 m_ba0;  // +0xba0, 1 fn
     u32 m_ba4;  // +0xba4, 1 fn
-    u32 m_ba8;  // +0xba8, 2 fn
+    Unk_main_vtable_005DAE24 *m_ba8;  // +0xba8, 2 fn  // fieldinfer: was u32, 3 fn (asm)
 };
 
 // 32-bit layout: at least 0xbac bytes (highest member seen); allocation sites disagree or are absent

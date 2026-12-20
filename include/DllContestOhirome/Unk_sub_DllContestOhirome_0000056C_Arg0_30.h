@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk_sub_DllContestOhirome_0000056C_Arg0_30 {
-    s32 m_0;
+    u8 *m_0;
 };
 
 #endif

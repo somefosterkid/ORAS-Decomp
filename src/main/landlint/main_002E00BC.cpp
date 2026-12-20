@@ -1,16 +1,16 @@
 //! 0x002E00BC sub_main_002E00BC
 #include "types.h"
 #include "main/sub_main_0017444C.h"
-#include "main/Unk_sub_main_002E00BC_Arg0.h"
+#include "Unk_main_vtable_005DB33C.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 //! 0x002E00BC sub_main_002E00BC
-extern "C" void sub_main_002E00BC(Unk_sub_main_002E00BC_Arg0 *param_1, u32 *param_2) {
+extern "C" void sub_main_002E00BC(Unk_main_vtable_005DB33C *param_1, u32 *param_2) {
   u32 *param_2_c = param_2;
   u32 uVar1;
-  Unk_sub_main_002E00BC_Arg0 *param_1_c63 = param_1;
+  Unk_main_vtable_005DB33C *param_1_c63 = param_1;
   
   sub_main_0017444C(param_1);
   uVar1 = param_1_c63->m_50;

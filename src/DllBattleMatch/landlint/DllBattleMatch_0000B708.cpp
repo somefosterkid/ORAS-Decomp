@@ -9,10 +9,10 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllBattleMatch_00000A4C(...);
 extern "C" void sub_DllBattleMatch_0000B708(u8 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 {
-  int iVar1;
+  u8 *iVar1;
   
-  *(undefined1 *)(*(int *)(param_1 + 0x1c) + 0x29) = 1;
-  iVar1 = *(int *)(param_1 + 0x1c);
+  *(undefined1 *)(*(u8 **)(param_1 + 0x1c) + 0x29) = 1;
+  iVar1 = *(u8 **)(param_1 + 0x1c);
   *(undefined4 *)(iVar1 + 0x30) = param_3;
   *(undefined4 *)(iVar1 + 0x34) = param_4;
   sub_DllBattleMatch_00000A4C(*(undefined4 *)(param_1 + 0x30), param_2, param_3, param_4);

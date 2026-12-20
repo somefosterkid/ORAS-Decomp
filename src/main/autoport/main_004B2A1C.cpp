@@ -15,7 +15,7 @@ extern "C" int sub_main_004B2A1C(int *param_1)
     iVar1 = -1;
   }
   else {
-    iVar1 = (int)*(char *)(*param_1 + 0x324);
+    iVar1 = (int)*(char *)(*(u8 **)param_1 + 0x324);
   }
   return iVar1;
 }

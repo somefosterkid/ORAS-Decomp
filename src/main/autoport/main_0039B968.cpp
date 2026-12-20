@@ -15,8 +15,8 @@ extern "C" void sub_main_0039BBF4(u8 *param_1)
   
   puVar1 = *(undefined4 **)(param_1 + 4);
   if (puVar1 != (undefined4 *)0x0) {
-    (**(code **)*puVar1)(puVar1);
-    (**(code **)(*(int *)puVar1[1] + 0xc))((int *)puVar1[1],puVar1);
+    (***(code ***)puVar1)(puVar1);
+    (**(code **)(*(u8 **)puVar1[1] + 0xc))((int *)puVar1[1],puVar1);
     *(undefined4 *)(param_1 + 4) = 0;
   }
   return;

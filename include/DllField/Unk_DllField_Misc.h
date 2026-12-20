@@ -5,11 +5,11 @@
 
 // Small unnamed helper classes of DllField. Names and fields are guesses: only the offsets
 // are the game's.
-struct Unk_DllField_Target;
-u32 f_DllField_000122B8(Unk_DllField_Target* t);
-u32 f_DllField_00013D7C(Unk_DllField_Target* t);
+struct Unk_DllField_Target_DllField_Misc;
+u32 f_DllField_000122B8(Unk_DllField_Target_DllField_Misc* t);
+u32 f_DllField_00013D7C(Unk_DllField_Target_DllField_Misc* t);
 
-struct Unk_DllField_Target {
+struct Unk_DllField_Target_DllField_Misc {
     u8 unk_0[4];
 };
 
@@ -36,13 +36,13 @@ struct Unk_DllField_Clear14_18b {
 
 struct Unk_DllField_Query122B8 {
     u8 unk_0[0x24];
-    Unk_DllField_Target* m_target;
+    Unk_DllField_Target_DllField_Misc* m_target;
     bool f_DllField_000129B8();
 };
 
 struct Unk_DllField_Query13D7C {
     u8 unk_0[0x24];
-    Unk_DllField_Target* m_target;
+    Unk_DllField_Target_DllField_Misc* m_target;
     bool f_DllField_00014608();
 };
 

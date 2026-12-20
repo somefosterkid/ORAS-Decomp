@@ -25,13 +25,13 @@ extern "C" void sub_main_00139854(int *param_1,undefined4 *param_2)
       {
                     /* WARNING: Could not recover jumptable at 0x001392bc. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*param_1 + 0x80))(param_1);
+    (**(code **)(*(u8 **)param_1 + 0x80))(param_1);
     return;
       }
       break;
   case '\x02':
       {
-  iVar2 = (**(code **)(*param_1 + 0x84))(param_1);
+  iVar2 = (**(code **)(*(u8 **)param_1 + 0x84))(param_1);
   uVar4 = param_2[1];
   uVar5 = param_2[2];
   *(undefined4 *)(iVar2 + 0x10c) = *param_2;
@@ -43,7 +43,7 @@ extern "C" void sub_main_00139854(int *param_1,undefined4 *param_2)
   default:
       {
     if (cVar1 == '\x03') {
-      iVar2 = (**(code **)(*param_1 + 0x88))(param_1);
+      iVar2 = (**(code **)(*(u8 **)param_1 + 0x88))(param_1);
       uVar4 = *param_2;
       uVar5 = param_2[1];
       uVar6 = param_2[2];
@@ -51,7 +51,7 @@ extern "C" void sub_main_00139854(int *param_1,undefined4 *param_2)
     }
     else {
       if (cVar1 == '\x04') {
-      iVar2 = (**(code **)(*param_1 + 0x8c))(param_1);
+      iVar2 = (**(code **)(*(u8 **)param_1 + 0x8c))(param_1);
       uVar4 = *param_2;
       uVar5 = param_2[1];
       uVar6 = param_2[2];

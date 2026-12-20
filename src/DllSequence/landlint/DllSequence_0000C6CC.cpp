@@ -15,14 +15,14 @@ extern "C" void sub_DllSequence_0000C6CC(u8 *param_1)
   undefined4 uVar1;
   
   uVar1 = sub_DllSequence_000004C8
-                    (*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x38),*(undefined4 *)(param_1 + 0x2c)
+                    (*(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x38),*(undefined4 *)(param_1 + 0x2c)
                     );
-  sub_DllSequence_000004D0(uVar1,(int)*(char *)(*(int *)(param_1 + 0xc) + 0x26f));
+  sub_DllSequence_000004D0(uVar1,(int)*(char *)(*(u8 **)(param_1 + 0xc) + 0x26f));
   sub_DllSequence_000004C0
-            (*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x38),*(undefined4 *)(param_1 + 0x2c),1);
+            (*(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x38),*(undefined4 *)(param_1 + 0x2c),1);
   sub_DllSequence_00000578
-            (*(undefined4 *)(*(int *)(param_1 + 0xc) + 0x38),0,*(undefined4 *)(param_1 + 0x30),
-             **(undefined4 **)(*(int *)(param_1 + 0xc) + 0x4c));
+            (*(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x38),0,*(undefined4 *)(param_1 + 0x30),
+             **(undefined4 **)(*(u8 **)(param_1 + 0xc) + 0x4c));
   return;
 }
 

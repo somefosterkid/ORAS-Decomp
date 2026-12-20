@@ -11,7 +11,7 @@
 struct Unk_main_vtable_005D8AFC : public Unk_main_RootObject {
     virtual ~Unk_main_vtable_005D8AFC();   // slots 0 and 1
 
-    u8 unk_4[0x4];
+    u32 m_4;  // +0x4, classgrow: game access sites
     f32 m_8;   // +0x8 [vf]
     u32 m_c;   // +0xc [str]
     u32 m_10;   // +0x10 [str]
@@ -23,7 +23,11 @@ struct Unk_main_vtable_005D8AFC : public Unk_main_RootObject {
     u8 m_25;   // +0x25 [strb]
     u8 unk_26[0x2];
     u32 m_28;   // +0x28 [str]
-    u8 unk_2c[0xc];
+    u8 m_2c;  // +0x2c, classgrow: game access sites
+    u8 m_2d;  // +0x2d, classgrow: game access sites
+    u8 unk_2E[0x2];
+    u32 m_30;  // +0x30, classgrow: game access sites
+    u8 unk_34[0x4];
     u8 m_38;   // +0x38 [strb]
     u8 unk_39[0x3];
     u32 m_3c;   // +0x3c [str]

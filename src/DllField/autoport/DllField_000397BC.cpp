@@ -12,10 +12,10 @@ extern "C" void sub_DllField_00039820(u8 *param_1,int param_2)
 {
   if (*(int *)(param_1 + 0x218) != param_2) {
     *(int *)(param_1 + 0x218) = param_2;
-    (**(code **)(**(int **)(param_1 + 0x204) + 0x48))(*(int **)(param_1 + 0x204),param_2);
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x204) + 0x48))(*(int **)(param_1 + 0x204),param_2);
                     /* WARNING: Could not recover jumptable at 0x00039800. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(int **)(param_1 + 0x208) + 0x48))(*(int **)(param_1 + 0x208),param_2);
+    (**(code **)(*(u8 **)*(int **)(param_1 + 0x208) + 0x48))(*(int **)(param_1 + 0x208),param_2);
     return;
   }
   return;

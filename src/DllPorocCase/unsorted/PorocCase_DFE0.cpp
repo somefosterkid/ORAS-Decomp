@@ -6,6 +6,7 @@ extern "C" void sub_002FF2F8(u32 a);
 #include "proto/sub_0010A350.h"
 
 //! DllPorocCase:0x0000DFE0 Unk_DllPorocCase_vtable_00010CB8::~Unk_DllPorocCase_vtable_00010CB8@D0
+//! DllPorocCase:0x0000E070 Unk_DllPorocCase_vtable_00010CB8::~Unk_DllPorocCase_vtable_00010CB8@D1
 Unk_DllPorocCase_vtable_00010CB8::~Unk_DllPorocCase_vtable_00010CB8()
 {
     if (m_4) {

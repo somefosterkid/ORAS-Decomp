@@ -12,7 +12,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_main_0010AA58(int *param_1,uint param_2)
 {
   if (param_2 < (uint)param_1[1]) {
-    sub_main_0013015C(*(undefined4 *)(*param_1 + param_2 * 0x1c));
+    sub_main_0013015C(*(undefined4 *)(*(u8 **)param_1 + param_2 * 0x1c));
     param_1[4] = param_2;
   }
   return;

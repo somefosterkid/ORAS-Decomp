@@ -4,8 +4,8 @@
 #include "types.h"
 
 struct Unk_GflnetU64At8 {
-    u32 m_unk0;
-    u32 m_unk4;
+    u32 m_0;
+    u32 m_4;
     unsigned long long m_val8;
 };
 

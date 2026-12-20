@@ -14,7 +14,7 @@ struct Unk_main_vtable_005DE6F4 {
             m_allocation = 0;
         }
     }
-    virtual void vf2() = 0;
+    virtual u32 vf2() = 0;
     virtual void vf3() = 0;
     virtual void vf4() {}
     virtual void vf5() = 0;
@@ -29,8 +29,9 @@ struct Unk_main_vtable_005DE6F4 {
 };
 
 struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
-    virtual ~Unk_main_vtable_005D4794();
-    virtual void vf2();
+    Unk_main_vtable_005D4794();  // gamesystem::GameProc: code.bin v1.4 0x001E7D04 (the Proc constructors call it)
+    virtual ~Unk_main_vtable_005D4794() {}
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf5();
     virtual void vf6();
@@ -41,10 +42,23 @@ struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
 // a second class on the same base, its destructor does nothing of its own
 struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
     virtual ~Unk_main_vtable_005DCF84();
-    virtual void vf2();
+    virtual u32 vf2();
     virtual void vf3();
     virtual void vf5();
-    u8 unk_2C[0x24];  // typeinfer: object size from the allocation sites
+    u16 m_2c;  // +0x2c, classgrow: game access sites
+    u8 m_2e;  // +0x2e, classgrow: game access sites
+    u8 unk_2F[0x1];
+    u8 m_30;  // +0x30, classgrow: game access sites
+    u8 m_31;  // +0x31, classgrow: game access sites
+    u8 unk_32[0x7];
+    u8 m_39;  // +0x39, classgrow: game access sites
+    u8 m_3a;  // +0x3a, classgrow: game access sites
+    u8 unk_3B[0x1];
+    u32 m_3c;  // +0x3c, classgrow: game access sites
+    u32 m_40;  // +0x40, classgrow: game access sites
+    u8 unk_44[0x8];
+    void *m_4c;  // +0x4c, classgrow: game access sites
+    u8 unk_44_t[0xc];  // typeinfer: object size from the allocation sites
 };
 
 #endif

@@ -16,7 +16,7 @@ struct Unk_DllTownmap_vtable_0000F2E0_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual s32 vf7();
 };
 
 class Unk_DllTownmap_vtable_0000F2E0 {
@@ -32,7 +32,7 @@ public:
     virtual void vf8();  // slot 8, DllTownmap:00004278
     virtual void vf9();  // slot 9, DllTownmap:00004240
     virtual void vf10();  // slot 10, DllTownmap:00000A64
-    virtual void vf11();  // slot 11, DllTownmap:0033D5F0
+    virtual void vf11(u32 a1, u32 a2);  // slot 11, DllTownmap:0033D5F0
     virtual void vf12(u32 a1);  // slot 12, DllTownmap:0000414C; parameters: lower bound from its code
     u8 unk_4[0x4];
     Unk_DllTownmap_vtable_0000F2E0_Poly *m_8;  // +0x8, 1 fn, slots called: 0x4

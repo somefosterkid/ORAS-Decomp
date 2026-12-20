@@ -1,8 +1,8 @@
 #include "types.h"
+#include "gdata/DllField.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-extern const u32 data_DllField_000F49AC[];
 
 #include "DllField/Unk_000E2374.h"
 

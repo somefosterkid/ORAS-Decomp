@@ -23,7 +23,7 @@ extern "C" undefined4 sub_main_0018EDA0(int param_1,int param_2,int param_3)
     pcVar2 = (char *)sub_main_00190C80(param_2, param_3);
     if ((pcVar2 != (char *)0x0) &&
        (cVar1 = *pcVar2, piVar3 = (int *)sub_main_002FEF64(),
-       (*(byte *)(*piVar3 + (int)cVar1) & 0x38) == 0)) {
+       (*(byte *)(*(u8 **)piVar3 + (int)cVar1) & 0x38) == 0)) {
       return 1;
     }
   }

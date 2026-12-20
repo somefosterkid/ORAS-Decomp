@@ -3,7 +3,7 @@
 #include "proto/sub_DllShinkaDemo_00000798.h"
 #include "proto/sub_DllShinkaDemo_000007A0.h"
 #include "proto/sub_DllShinkaDemo_00001FE8.h"
-#include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00003654_Arg0.h"
+#include "DllShinkaDemo/Unk_DllShinkaDemo_struct_00001BEC.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00003654_temp_r5.h"
 #include "DllShinkaDemo/Unk_sub_DllShinkaDemo_00003654_Arg1.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -16,7 +16,7 @@ extern "C" s32 sub_DllShinkaDemo_00000380(...);
 
 
 
-extern "C" void sub_DllShinkaDemo_00003654(Unk_sub_DllShinkaDemo_00003654_Arg0 *arg0, Unk_sub_DllShinkaDemo_00003654_Arg1 *arg1) {
+extern "C" void sub_DllShinkaDemo_00003654(Unk_DllShinkaDemo_struct_00001BEC *arg0, Unk_sub_DllShinkaDemo_00003654_Arg1 *arg1) {
     s32 temp_r0;
     Unk_sub_DllShinkaDemo_00003654_temp_r5 *temp_r5;
 

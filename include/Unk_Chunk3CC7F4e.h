@@ -6,7 +6,7 @@
 
 // Guessed layouts for small functions around code.bin 0x003CC7F4 (second batch).
 
-struct Unk_Words3 {
+struct Unk_Words3_Chunk3CC7F4e {
     u32 m_00;
     u32 m_04;
     u32 m_08;
@@ -14,9 +14,9 @@ struct Unk_Words3 {
 
 struct Unk_TwoWords3 {
     u8 pad_00[0x10];
-    Unk_Words3 m_10;
+    Unk_Words3_Chunk3CC7F4e m_10;
     u8 pad_1C[0x10];
-    Unk_Words3 m_2c;
+    Unk_Words3_Chunk3CC7F4e m_2c;
 };
 
 struct Unk_Clear20 {

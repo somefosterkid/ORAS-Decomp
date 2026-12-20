@@ -26,7 +26,7 @@ extern "C" bool sub_DllBattleMatch_00017688(u8 *param_1)
       sub_DllBattleMatch_0000069C();
       sub_DllBattleMatch_000006A4(*(undefined4 *)(param_1 + 0x60));
       if (*(int **)(param_1 + 0x60) != (int *)0x0) {
-        (**(code **)(**(int **)(param_1 + 0x60) + 0x10))(*(int **)(param_1 + 0x60));
+        (**(code **)(*(u8 **)*(int **)(param_1 + 0x60) + 0x10))(*(int **)(param_1 + 0x60));
         *(undefined4 *)(param_1 + 0x60) = 0;
       }
     }

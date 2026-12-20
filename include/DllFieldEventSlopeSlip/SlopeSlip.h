@@ -7,10 +7,7 @@
 struct FieldContext;
 struct FieldActorState;
 
-struct Vec3f
-{
-    float x, y, z;
-};
+#include "Vec3f.h"
 
 struct FieldActorMgr
 {

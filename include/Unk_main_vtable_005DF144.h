@@ -15,6 +15,11 @@ struct Unk_main_vtable_005DF144_Poly {
     virtual void vf4(u32 a1);
 };
 
+class Unk_main_vtable_005D508C;
+class Unk_main_vtable_005D66D0;
+class Unk_main_vtable_005E015C;
+class Unk_main_vtable_005E1930;
+
 // module code.bin; vtable of 9 slots
 // RTTI: field::EventPssProclink
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
@@ -23,13 +28,13 @@ class Unk_main_vtable_005DF144 : public Unk_main_vtable_005D47C0, public Unk_mai
 public:
     virtual ~Unk_main_vtable_005DF144();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf3();  // slot 3 (overrides the base)
-    virtual void vf4();  // slot 4 (overrides the base)
+    virtual void vf3(u32 a1);  // slot 3 (overrides the base)
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
-    u32 m_1c;  // +0x1c, 1 fn
+    Unk_main_vtable_005E1930 *m_1c;  // +0x1c, 1 fn  // fieldinfer: was u32, 6 fn (asm)
     u8 m_20;  // +0x20, 2 fn
     u8 m_21;  // +0x21, 1 fn
     u8 unk_22[0x2];
@@ -40,7 +45,8 @@ public:
     u8 m_30;  // +0x30, 2 fn
     u8 m_31;  // +0x31, 1 fn
     u8 m_32;  // +0x32, 1 fn
-    u8 unk_33[0x25];
+    u8 m_33;  // fieldinfer: +0x33, 1 fn (asm)
+    u8 unk_34[0x24];
     void * m_58;  // +0x58, 1 fn
     u8 m_5c;  // +0x5c, 1 fn
     u8 m_5d;  // +0x5d, 1 fn
@@ -49,12 +55,29 @@ public:
     u8 m_60;  // +0x60, 1 fn
     u8 m_61;  // +0x61, 1 fn
     u8 m_62;  // +0x62, 1 fn
-    u8 unk_63[0xbd];
-    u32 m_120;  // +0x120, 1 fn
-    u32 m_124;  // +0x124, 2 fn
+    u8 unk_63[0x5];
+    u8 m_68;  // fieldinfer: +0x68, 4 fn (asm)
+    u8 unk_69[0x1];
+    u8 m_6a;  // fieldinfer: +0x6a, 1 fn (asm)
+    u8 unk_6B[0xb5];
+    Unk_main_vtable_005D66D0 *m_120;  // +0x120, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    void *m_124;  // +0x124, 2 fn  // fieldinfer: was u32, 5 fn (asm)
     u8 unk_128[0xc];
     void * m_134;  // +0x134, 1 fn
-    u8 unk_138[0x8e4];
+    u8 unk_138[0x5c];
+    u32 m_194;  // fieldinfer: +0x194, 1 fn (asm)
+    u32 m_198;  // fieldinfer: +0x198, 1 fn (asm)
+    u8 unk_19C[0x124];
+    u32 m_2c0;  // fieldinfer: +0x2c0, 1 fn (asm)
+    u8 unk_2C4[0x234];
+    u32 m_4f8;  // fieldinfer: +0x4f8, 1 fn (asm)
+    u8 unk_4FC[0x234];
+    u32 m_730;  // fieldinfer: +0x730, 1 fn (asm)
+    u8 unk_734[0x234];
+    Unk_main_vtable_005D508C *m_968;  // fieldinfer: +0x968, 1 fn (asm)
+    u8 unk_96C[0xac];
+    u8 m_a18;  // fieldinfer: +0xa18, 1 fn (asm)
+    u8 unk_A19[0x3];
     void * m_a1c;  // +0xa1c, 1 fn
     u8 m_a20;  // +0xa20, 1 fn
     u8 unk_A21[0x3];
@@ -64,13 +87,20 @@ public:
     u32 m_a30;  // +0xa30, 1 fn
     u32 m_a34;  // +0xa34, 1 fn
     u8 m_a38;  // +0xa38, 1 fn
-    u8 unk_A39[0x83];
+    u8 unk_A39[0x3];
+    void *m_a3c;  // fieldinfer: +0xa3c, 1 fn (asm)
+    u8 unk_A40[0x6c];
+    Unk_main_vtable_005E015C *m_aac;  // fieldinfer: +0xaac, 1 fn (asm)
+    u8 unk_AB0[0xc];
     u8 m_abc;  // +0xabc, 1 fn
     u8 m_abd;  // +0xabd, 1 fn
     u8 m_abe;  // +0xabe, 1 fn
-    u8 unk_ABF[0x5];
+    u8 unk_ABF[0x1];
+    u16 m_ac0;  // fieldinfer: +0xac0, 1 fn (asm)
+    u8 unk_AC2[0x2];
     void * m_ac4;  // +0xac4, 1 fn
     Unk_main_vtable_005DF144_Poly *m_ac8;  // +0xac8, 1 fn, slots called 0x10
+    u32 m_acc;  // fieldinfer: +0xacc, 1 fn (asm)
 };
 
 // 32-bit layout: at least 0xacc bytes (highest member seen); allocation sites disagree or are absent
