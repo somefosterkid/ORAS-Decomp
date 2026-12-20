@@ -1,0 +1,611 @@
+{
+"sub_DllBag_000001E8": [
+0
+],
+"sub_DllBag_0000A608": [
+0
+],
+"sub_DllBattleMatch_0000039C": [
+1
+],
+"sub_DllBattleMatch_000003A4": [
+1
+],
+"sub_DllBattleMatch_000003AC": [
+0
+],
+"sub_DllBattleMatch_000005E4": [
+0
+],
+"sub_DllBattleMatch_00000BA4": [
+0
+],
+"sub_DllBattleMatch_00000BAC": [
+0
+],
+"sub_DllBattleMatch_0000EC90": [
+0
+],
+"sub_DllBattle_00000828": [
+0
+],
+"sub_DllBattle_00001608": [
+0
+],
+"sub_DllBattle_00001610": [
+0
+],
+"sub_DllBattle_00001668": [
+1
+],
+"sub_DllBattle_0004EE28": [
+0
+],
+"sub_DllBattle_0004F744": [
+0
+],
+"sub_DllBattle_0004FA68": [
+0
+],
+"sub_DllBattle_0004FB5C": [
+0
+],
+"sub_DllBattle_0004FE60": [
+0
+],
+"sub_DllBattle_00050028": [
+0
+],
+"sub_DllBattle_000501B4": [
+0
+],
+"sub_DllBattle_00050780": [
+0
+],
+"sub_DllBattle_00050884": [
+0
+],
+"sub_DllBattle_000508A8": [
+0
+],
+"sub_DllBattle_00050AB4": [
+0
+],
+"sub_DllBattle_00063DCC": [
+0
+],
+"sub_DllBattle_0006B98C": [
+0
+],
+"sub_DllBattle_0006D410": [
+0,
+1
+],
+"sub_DllBattle_0006FBFC": [
+0
+],
+"sub_DllBattle_0006FCCC": [
+0
+],
+"sub_DllBattle_00075DB4": [
+0
+],
+"sub_DllBattle_000762EC": [
+2
+],
+"sub_DllBattle_00076E3C": [
+1
+],
+"sub_DllField_000001F8": [
+1
+],
+"sub_DllField_00000808": [
+0
+],
+"sub_DllField_00000B28": [
+0
+],
+"sub_DllField_00000B38": [
+0
+],
+"sub_DllField_00000B40": [
+0
+],
+"sub_DllField_00000C68": [
+0,
+1
+],
+"sub_DllField_00000CA8": [
+0,
+1
+],
+"sub_DllField_000010B0": [
+0
+],
+"sub_DllField_000010B8": [
+0
+],
+"sub_DllField_00001548": [
+0
+],
+"sub_DllField_00001F78": [
+0
+],
+"sub_DllField_00001F80": [
+0,
+3
+],
+"sub_DllField_00001F88": [
+0
+],
+"sub_DllField_00001FA0": [
+0,
+3
+],
+"sub_DllField_00001FF8": [
+0,
+3
+],
+"sub_DllField_000020E8": [
+0
+],
+"sub_DllField_00002108": [
+0,
+3
+],
+"sub_DllField_00002160": [
+0,
+3
+],
+"sub_DllField_00002168": [
+3
+],
+"sub_DllField_00002188": [
+0,
+3
+],
+"sub_DllField_000021A8": [
+0,
+3
+],
+"sub_DllField_000021B0": [
+0,
+3
+],
+"sub_DllField_000021B8": [
+0,
+3
+],
+"sub_DllField_00002308": [
+1
+],
+"sub_DllField_00002350": [
+0
+],
+"sub_DllField_00002358": [
+0
+],
+"sub_DllField_00002360": [
+0
+],
+"sub_DllField_00002438": [
+0
+],
+"sub_DllField_00002480": [
+0
+],
+"sub_DllField_00002500": [
+0
+],
+"sub_DllField_00002588": [
+0
+],
+"sub_DllField_00002590": [
+0
+],
+"sub_DllField_00002598": [
+0
+],
+"sub_DllField_000025A0": [
+0
+],
+"sub_DllField_000025A8": [
+0
+],
+"sub_DllField_000025B0": [
+0
+],
+"sub_DllField_000025B8": [
+0
+],
+"sub_DllField_000025C0": [
+0
+],
+"sub_DllField_000025C8": [
+0
+],
+"sub_DllField_000025D0": [
+0
+],
+"sub_DllField_000025D8": [
+0
+],
+"sub_DllField_00002600": [
+0
+],
+"sub_DllField_00002608": [
+0
+],
+"sub_DllField_00002610": [
+0
+],
+"sub_DllField_00002618": [
+0
+],
+"sub_DllField_00002620": [
+0
+],
+"sub_DllField_00002628": [
+0
+],
+"sub_DllField_00002630": [
+0
+],
+"sub_DllField_00002638": [
+0
+],
+"sub_DllField_000027F0": [
+0
+],
+"sub_DllField_00002948": [
+0
+],
+"sub_DllField_00002A58": [
+0
+],
+"sub_DllField_00002A60": [
+0
+],
+"sub_DllField_00002D10": [
+0
+],
+"sub_DllField_00003400": [
+0
+],
+"sub_DllField_00003408": [
+0
+],
+"sub_DllField_00003418": [
+0
+],
+"sub_DllField_00003430": [
+0
+],
+"sub_DllField_00005AD0": [
+1
+],
+"sub_DllField_00070A74": [
+0
+],
+"sub_DllField_00081718": [
+2
+],
+"sub_DllField_00082328": [
+0
+],
+"sub_DllGts_000003E4": [
+0
+],
+"sub_DllGts_00010A68": [
+0
+],
+"sub_DllGts_00010F94": [
+1
+],
+"sub_DllHologramMail_00000CE0": [
+0
+],
+"sub_DllKawaigari_000002E8": [
+0
+],
+"sub_DllPokeList_000001C4": [
+0
+],
+"sub_DllPssAssistPower_00000370": [
+0
+],
+"sub_DllSecretBaseQR_00000420": [
+1
+],
+"sub_DllSubScreenTutorial_00000220": [
+0
+],
+"sub_DllTitle_00011F84": [
+0
+],
+"sub_DllTitle_0001204C": [
+0
+],
+"sub_DllTradelist_00000248": [
+0
+],
+"sub_DllTradelist_000050DC": [
+0
+],
+"sub_DllTradelist_000070A0": [
+0
+],
+"sub_DllTrainerCase_000020F4": [
+0
+],
+"sub_DllUSGymFighting_000001B8": [
+0
+],
+"sub_DllUSSecretBase_00008290": [
+0
+],
+"sub_DllVSDemo_00000268": [
+0
+],
+"sub_DllVSDemo_00000300": [
+1
+],
+"sub_DllWazaOmoidashi_00000418": [
+0
+],
+"sub_DllWazaOmoidashi_00002D00": [
+0
+],
+"sub_main_001027F0": [
+1
+],
+"sub_main_00108D40": [
+0
+],
+"sub_main_0011DA70": [
+0
+],
+"sub_main_0012403C": [
+0
+],
+"sub_main_00128B7C": [
+0,
+1
+],
+"sub_main_00128E98": [
+0,
+1
+],
+"sub_main_0012B740": [
+0
+],
+"sub_main_0012C3D0": [
+1
+],
+"sub_main_00139A34": [
+0
+],
+"sub_main_00139DA4": [
+0
+],
+"sub_main_0013FA78": [
+1
+],
+"sub_main_00141C6C": [
+1
+],
+"sub_main_00153310": [
+0
+],
+"sub_main_0015EBB0": [
+0
+],
+"sub_main_00160294": [
+0
+],
+"sub_main_0016035C": [
+0
+],
+"sub_main_00166864": [
+0
+],
+"sub_main_0016B670": [
+0
+],
+"sub_main_00173464": [
+0
+],
+"sub_main_00176E84": [
+0
+],
+"sub_main_001788F4": [
+1
+],
+"sub_main_001797F0": [
+0
+],
+"sub_main_0017A828": [
+1
+],
+"sub_main_0017CECC": [
+0
+],
+"sub_main_00183FA0": [
+0,
+1
+],
+"sub_main_0018F378": [
+0
+],
+"sub_main_0019C360": [
+0
+],
+"sub_main_001D1380": [
+2
+],
+"sub_main_001E5910": [
+0
+],
+"sub_main_00217760": [
+0
+],
+"sub_main_00217A20": [
+0,
+1
+],
+"sub_main_00244DEC": [
+0
+],
+"sub_main_00272B88": [
+0
+],
+"sub_main_0029F5F8": [
+0
+],
+"sub_main_002A39B0": [
+1
+],
+"sub_main_002B0F48": [
+3
+],
+"sub_main_002B2ED4": [
+0
+],
+"sub_main_002B2FD8": [
+0,
+1
+],
+"sub_main_002C25B4": [
+0
+],
+"sub_main_002C2640": [
+0
+],
+"sub_main_00300CDC": [
+0,
+1
+],
+"sub_main_003016E0": [
+0
+],
+"sub_main_003221E0": [
+0,
+1
+],
+"sub_main_00322204": [
+0
+],
+"sub_main_00322600": [
+0,
+1
+],
+"sub_main_00326EFC": [
+1
+],
+"sub_main_0032C1A4": [
+0
+],
+"sub_main_0032EE8C": [
+1
+],
+"sub_main_0033662C": [
+0
+],
+"sub_main_0034A7E4": [
+0
+],
+"sub_main_0034FC18": [
+1
+],
+"sub_main_0036BD98": [
+0
+],
+"sub_main_003B2F34": [
+0
+],
+"sub_main_003B30B0": [
+0
+],
+"sub_main_003B3BFC": [
+0
+],
+"sub_main_003FD1A8": [
+0
+],
+"sub_main_00417778": [
+0
+],
+"sub_main_004177F4": [
+0
+],
+"sub_main_004195F4": [
+1
+],
+"sub_main_0041E8A4": [
+0
+],
+"sub_main_0042192C": [
+0
+],
+"sub_main_00421C24": [
+0
+],
+"sub_main_0043964C": [
+0
+],
+"sub_main_004427AC": [
+0
+],
+"sub_main_004427F0": [
+0
+],
+"sub_main_00464B20": [
+1
+],
+"sub_main_0046933C": [
+3
+],
+"sub_main_0046EA30": [
+0
+],
+"sub_main_0049F820": [
+0
+],
+"sub_main_004C04B4": [
+0
+],
+"sub_main_004C0540": [
+0
+],
+"sub_main_004C083C": [
+0
+],
+"sub_main_004C89BC": [
+0
+],
+"sub_main_004C8B14": [
+0
+],
+"sub_main_004C8C24": [
+0
+],
+"sub_main_004C9138": [
+0
+],
+"sub_main_004D14E8": [
+0
+],
+"sub_main_004D22E8": [
+0
+],
+"sub_main_004D2900": [
+0
+],
+"sub_main_004D2B98": [
+0,
+1
+],
+"sub_main_004E6A90": [
+0
+]
+}

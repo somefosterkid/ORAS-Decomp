@@ -1,0 +1,40 @@
+{
+"conflicts": [
+"f_DllBattle_0005BB9C",
+"f_DllBattle_0007A934",
+"f_DllBattle_0007B8AC",
+"f_DllField_00070880",
+"sub_0010E060",
+"sub_0010E080",
+"sub_00111AF4",
+"sub_00126174",
+"sub_0012BB30",
+"sub_00146078",
+"sub_0014D580",
+"sub_0014EA9C",
+"sub_00165F10",
+"sub_0017F058",
+"sub_0018627C",
+"sub_0029F5F8",
+"sub_0034763C",
+"sub_00361A10",
+"sub_003630E8",
+"sub_00393494",
+"sub_0048AF80",
+"sub_004C9138",
+"sub_DllField_003917D0"
+],
+"dups": {
+"src/DllBattle/BtlScriptCmdF.cpp": 1,
+"src/DllBattlePartySelect/Unk_DllBattlePartySelectVtable_00002378.cpp": 1,
+"src/DllBattlePartySelect/Unk_DllBattlePartySelectVtable_00002394.cpp": 1,
+"src/DllBox/unsorted/Unk_DllBox_vtable_00026428.cpp": 1,
+"src/DllField/field/Field57.cpp": 1,
+"src/DllField/field/FieldCmdsB.cpp": 1,
+"src/DllField/field/Misc7c.cpp": 1,
+"src/DllField/unsorted/Unk_DllField_vtable_001072DC.cpp": 1,
+"src/DllField/unsorted/Unk_DllField_vtable_0010B040.cpp": 1,
+"src/main/unsorted/Unk_main_vtable_005DE8D4.cpp": 1,
+"src/main/unsorted/sub_004923D0.cpp": 2
+}
+}

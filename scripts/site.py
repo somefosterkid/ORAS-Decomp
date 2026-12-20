@@ -1,0 +1,243 @@
+"""Build the contributor site from repository metadata only (no game or compiler).
+
+Run from the repository root: python -I scripts/site.py --repository owner/repo
+"""
+import argparse
+from datetime import datetime, timezone
+from html import escape
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import report
+
+ROOT = report.ROOT
+SITE = ROOT / "site"
+
+
+def summarize(data, target):
+    def counts(measures):
+        return {
+            "functions": measures["total_functions"],
+            "matched_functions": measures["matched_functions"],
+            "bytes": int(measures["total_code"]),
+            "matched_bytes": int(measures["matched_code"]),
+        }
+
+    return {
+        "target": target,
+        "totals": counts(data["measures"]),
+        "modules": [
+            {"name": unit["metadata"].get("module_name", "code.bin"),
+             **counts(unit["measures"])}
+            for unit in data["units"]
+        ],
+    }
+
+
+def version_label(version):
+    return {
+        "as-v1.4": "Alpha Sapphire v1.4",
+        "or-v1.4": "Omega Ruby v1.4",
+    }.get(version, version)
+
+
+def history_with(history, progress, revision, timestamp):
+    if history.get("version") != 1 or not isinstance(history.get("samples"), list):
+        raise ValueError("unsupported history format; expected version 1 and samples")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("revision must be a full Git SHA-1")
+
+    def time(value):
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            raise ValueError("history timestamps must include a timezone")
+        return parsed
+
+    time(timestamp)
+    samples = history["samples"]
+    for sample in samples:
+        time(sample["timestamp"])
+        if not re.fullmatch(r"[0-9a-f]{40}", sample["revision"]):
+            raise ValueError("invalid history revision")
+        count_sets = {"legacy": sample}
+        if "versions" in sample:
+            if not isinstance(sample["versions"], dict):
+                raise ValueError("invalid history versions")
+            count_sets.update(sample["versions"])
+        for name, counts in count_sets.items():
+            for key in ("functions", "matched_functions", "bytes", "matched_bytes"):
+                if type(counts.get(key)) is not int or counts[key] < 0:
+                    raise ValueError(f"invalid history count: {name}.{key}")
+            if counts["matched_functions"] > counts["functions"] or counts["matched_bytes"] > counts["bytes"]:
+                raise ValueError("history matches exceed totals")
+    main_totals = progress["versions"][report.VERSION]["totals"]
+    # Reruns replace their own sample; no fabricated pre-launch history.
+    samples = [s for s in samples if s["revision"] != revision]
+    samples.append({
+        "revision": revision,
+        "timestamp": timestamp,
+        **main_totals,
+        "versions": {
+            version: summary["totals"]
+            for version, summary in progress["versions"].items()
+        },
+    })
+    return {"version": 1, "samples": sorted(samples, key=lambda s: (time(s["timestamp"]), s["revision"]))}
+
+
+def percent(part, total):
+    return f"{100 * part / total:.4f}%" if total else "n/a"
+
+
+def module_rows(progress):
+    rows = []
+    for module in progress["modules"]:
+        rows.append(
+            f'<tr><th scope="row">{escape(module["name"])}</th>'
+            f'<td>{module["matched_functions"]:,} / {module["functions"]:,}</td>'
+            f'<td>{percent(module["matched_functions"], module["functions"])}</td>'
+            f'<td>{module["matched_bytes"]:,} / {module["bytes"]:,}</td>'
+            f'<td>{percent(module["matched_bytes"], module["bytes"])}</td></tr>'
+        )
+    return "\n".join(rows)
+
+
+def version_cards(versions):
+    cards = []
+    for version, data in versions.items():
+        totals = data["totals"]
+        label = escape(version_label(version))
+        cards.extend((
+            f'<article><p class="eyebrow">{label}</p><h2>Functions matched</h2>'
+            f'<strong>{totals["matched_functions"]:,} <small>/ {totals["functions"]:,}</small></strong>'
+            f'<p>{percent(totals["matched_functions"], totals["functions"])}</p></article>',
+            f'<article><p class="eyebrow">{label}</p><h2>Code bytes matched</h2>'
+            f'<strong>{totals["matched_bytes"]:,} <small>/ {totals["bytes"]:,}</small></strong>'
+            f'<p>{percent(totals["matched_bytes"], totals["bytes"])}</p></article>',
+        ))
+    return "\n".join(cards)
+
+
+def breakdown(progress):
+    modules = sorted(progress["modules"], key=lambda m: (-m["bytes"], m["name"]))
+    items = [(m["name"], m["bytes"]) for m in modules[:12]]
+    if len(modules) > 12:
+        items.append(("Other modules", sum(m["bytes"] for m in modules[12:])))
+    total = progress["totals"]["bytes"]
+    return "\n".join(
+        f'<li><span>{escape(name)}</span> <strong>{size:,} bytes</strong>'
+        f'<meter min="0" max="{max(total, 1)}" value="{size}">'
+        f'{percent(size, total)}</meter><small>{percent(size, total)} of indexed bytes</small></li>'
+        for name, size in items
+    )
+
+
+def version_details(versions):
+    details = []
+    for version, progress in versions.items():
+        label = escape(version_label(version))
+        details.append(
+            f'<section class="version-detail" aria-labelledby="{escape(version)}-title">'
+            f'<h3 id="{escape(version)}-title">{label}</h3>'
+            '<h4>Indexed size breakdown</h4>'
+            f'<ul class="breakdown">{breakdown(progress)}</ul>'
+            '<div class="table-wrap" tabindex="0" role="region" '
+            f'aria-label="{label} module progress, scroll horizontally">'
+            f'<table class="module-table"><caption>{label}: recorded MATCH functions and bytes per module</caption>'
+            '<thead><tr><th scope="col">Module</th><th scope="col">Functions</th>'
+            '<th scope="col">Function %</th><th scope="col">Bytes</th>'
+            '<th scope="col">Byte %</th></tr></thead>'
+            f'<tbody>{module_rows(progress)}</tbody></table></div></section>'
+        )
+    return "\n".join(details)
+
+
+def render(progress, repository):
+    url = f"https://github.com/{repository}"
+    values = {
+        "REPO": escape(url, quote=True),
+        "REPO_NAME": escape(repository.split("/")[1]),
+        "REVISION": progress["revision"],
+        "SHORT_REVISION": progress["revision"][:12],
+        "TIMESTAMP": escape(progress["timestamp"]),
+        "VERSION_CARDS": version_cards(progress["versions"]),
+        "VERSION_DETAILS": version_details(progress["versions"]),
+    }
+    layout = (SITE / "layout.html").read_text(encoding="utf-8")
+    pages = {}
+    for name, title in (("index", "Progress"), ("join", "Join"), ("standards", "Standards")):
+        text = layout.replace("{{CONTENT}}", (SITE / f"{name}.html").read_text(encoding="utf-8"))
+        text = text.replace("{{TITLE}}", title)
+        nav = " ".join(
+            f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{label}</a>'
+            for file, label in (("index", "Progress"), ("join", "Join"), ("standards", "Standards"))
+        )
+        text = text.replace("{{NAV}}", nav)
+        for key, value in values.items():
+            text = text.replace("{{" + key + "}}", value)
+        if re.search(r"\{\{[A-Z_]+\}\}", text):
+            raise ValueError(f"unresolved template value in {name}")
+        pages[f"{name}.html"] = text
+    return pages
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT / "build" / "site")
+    parser.add_argument("--history", type=Path, help="previous history.json; omitted for first build")
+    parser.add_argument("--repository", required=True, help="GitHub owner/repository")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", args.repository):
+        parser.error("--repository must be owner/repository")
+    out = args.out.resolve()
+    if not out.is_relative_to(ROOT / "build") or out == ROOT / "build":
+        parser.error("--out must be a subdirectory of build/")
+
+    # Never publish a success-shaped report if the current honesty gate fails.
+    subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "honest.py")],
+                   cwd=ROOT, check=True)
+    versions = {}
+    for target in report.PROJECT.get("versions", {report.VERSION: 0}):
+        report_path = ROOT / "build" / f"contributor-report-{target}.json"
+        report.generate(SimpleNamespace(
+            out=report_path, github=True, strict=False, version=target))
+        versions[target] = summarize(
+            json.loads(report_path.read_text(encoding="utf-8")), target)
+    progress = {
+        "version": 2,
+        "target": report.VERSION,
+        "totals": versions[report.VERSION]["totals"],
+        "modules": versions[report.VERSION]["modules"],
+        "versions": versions,
+    }
+    progress["revision"] = git("rev-parse", "HEAD")
+    progress["timestamp"] = git("show", "-s", "--format=%cI", "HEAD")
+    progress["repository"] = args.repository
+    progress["built_at"] = datetime.now(timezone.utc).isoformat()
+    history = (json.loads(args.history.read_text(encoding="utf-8"))
+               if args.history else {"version": 1, "samples": []})
+    history = history_with(history, progress, progress["revision"], progress["timestamp"])
+    pages = render(progress, args.repository)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, text in pages.items():
+        (out / name).write_text(text, encoding="utf-8")
+    for name in ("style.css", "progress.js"):
+        shutil.copyfile(SITE / name, out / name)
+    for name, data in (("progress.json", progress), ("history.json", history)):
+        (out / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    (out / ".nojekyll").touch()
+    print(f"Contributor site: {out}")
+
+
+if __name__ == "__main__":
+    main()

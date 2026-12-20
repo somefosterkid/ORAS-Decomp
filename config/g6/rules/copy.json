@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "doc": "docs/g6/IDIOMS.md g6t83 (copies); probe tools/g6/probe_specs/copy.py",
+ "rules": [
+  {"id": "copy.block_assign",
+   "match": {"asm": "^(ldm|ldrd)\\b", "followed_by": "^(stm|strd)\\b", "same_regs": true},
+   "action": {"kind": "source_template", "template": "{dst} = {src};",
+              "slots": {"dst": "member of N words at the store base+offset, typed as an N-word struct (float members -> a float vector type)",
+                        "src": "member at the load base+offset, same type"}},
+   "why": "armcc copies a 2-6 word struct assignment (or memcpy of sizeof) with ldm/stm or ldrd(+ldr)/strd(+str); member-by-member float copies give vldr/vstr pairs instead (default flags) and int ones ldr/str pairs",
+   "probe": "tools/g6/probe_specs/copy.py", "confidence": "probe"},
+  {"id": "copy.three_word_order",
+   "match": {"asm_seq": ["ldrd rA, rB, [rS, #o]", "ldr rC, [rS, #o+8]", "str rC, [rD, #p+8]", "strd rA, rB, [rD, #p]"]},
+   "action": {"kind": "source_template", "template": "{dst} = {src};"},
+   "why": "a 12-byte struct assignment with r2/r3 free: the third word is stored BEFORE the strd pair (g6w174 order); with fewer free registers the same assignment is add; ldm {3}; stm {3}",
+   "probe": "tools/g6/probe_specs/copy.py", "confidence": "probe"},
+  {"id": "copy.vldm_assign",
+   "match": {"asm": "^vldmia\\b", "followed_by": "^vstmia\\b", "nonfp_data": true},
+   "action": {"kind": "flag", "flags": "fpreg", "then": "copy.block_assign"},
+   "why": "a 4+ word struct assignment is vldmia/vstmia only under the fpreg flag set (default: ldm/ldrd/stm mix); see g6t49/g6t78",
+   "probe": "tools/g6/probe_specs/copy.py", "confidence": "probe"},
+  {"id": "copy.stm_merge",
+   "match": {"asm": "^(stm|ldm)(ia)? r\\d+, \\{", "not_followed_by": "^(stm|ldm)"},
+   "action": {"kind": "hint", "text": "a lone ldm/stm of N registers = N adjacent word members accessed in ascending register order (armcc merges them after an add rX, base, #off): write the plain member accesses, in offset order; it is register allocation, not a source form"},
+   "why": "armcc merges adjacent ldr/str of ascending registers; 3753 stm n2 + 2519 ldm n2 lone sites in untried code",
+   "confidence": "probe"}
+ ]
+}

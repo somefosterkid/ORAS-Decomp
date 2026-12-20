@@ -1,0 +1,37 @@
+<p class="eyebrow">ALPHA SAPPHIRE + OMEGA RUBY / CONTRIBUTOR HUB</p>
+<h1>Small functions.<br>Exact matches.</h1>
+<p class="intro">Rebuild the original code as readable C++. Only recorded, byte-exact
+  <a href="standards.html">honest MATCH</a> results count.</p>
+<section class="cards" aria-label="Progress by game version">
+  {{VERSION_CARDS}}
+</section>
+<p class="note">Snapshot of <a href="{{REPO}}/commit/{{REVISION}}">{{SHORT_REVISION}}</a>
+  (<time>{{TIMESTAMP}}</time>). Each version has its own locally verified match ledger.
+  CI checks source, table and version-map fingerprints and runs <code>honest.py</code>;
+  it does not compile or compare game bytes.</p>
+<p><a class="button" href="join.html">Start contributing</a>
+  <a href="{{REPO}}/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22">Check open claims</a>
+  &middot; <a href="progress.json">Progress JSON</a> &middot; <a href="history.json">History JSON</a></p>
+<section aria-labelledby="trend-title">
+  <h2 id="trend-title">Progress over time</h2>
+  <p>One snapshot per successfully deployed commit. Omega Ruby history starts with the
+    first deployment containing its separate match ledger. Counts may decrease when sources,
+    a version map or the function table changes.</p>
+  <p id="trend-status" role="status">Loading deployment history...</p>
+  <div class="charts">
+    <figure><figcaption>Matched functions</figcaption><div id="function-chart"></div></figure>
+    <figure><figcaption>Matched code bytes</figcaption><div id="byte-chart"></div></figure>
+  </div>
+  <noscript>Enable JavaScript for trend charts, or read the <a href="history.json">history JSON</a>.
+    All current progress and module sizes remain available below.</noscript>
+</section>
+<section aria-labelledby="modules-title">
+  <h2 id="modules-title">Module progress by version</h2>
+  <label for="module-filter">Filter modules</label>
+  <input id="module-filter" type="search" placeholder="code.bin, DllBattle..." autocomplete="off">
+  <p id="filter-status" role="status"></p>
+  <p>Bytes are indexed function spans (<code>end - start</code>), including literal pools,
+    using the AS function table for both versions; they are not ROM or data coverage.
+    Import stubs are excluded. Table boundaries remain provisional.</p>
+  {{VERSION_DETAILS}}
+</section>

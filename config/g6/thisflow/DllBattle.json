@@ -1,0 +1,242 @@
+{
+"DllBattle:100AC": {
+"0": "Unk_DllBattle_this_0000CBE0"
+},
+"DllBattle:13B90": {
+"0": "Unk_DllBattle_this_00013B90"
+},
+"DllBattle:27EA4": {
+"2": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:28E10": {
+"0": "Unk_DllBattle_this_00028E10"
+},
+"DllBattle:28E70": {
+"0": "Unk_DllBattle_this_00028E10"
+},
+"DllBattle:34424": {
+"0": "Unk_DllBattle_this_00034424"
+},
+"DllBattle:34534": {
+"0": "Unk_DllBattle_this_00034424"
+},
+"DllBattle:34880": {
+"0": "Unk_DllBattle_this_00034424"
+},
+"DllBattle:37334": {
+"0": "Unk_DllBattle_this_00037334"
+},
+"DllBattle:37418": {
+"0": "Unk_DllBattle_this_00037334"
+},
+"DllBattle:37E20": {
+"0": "Unk_DllBattle_this_00037E20"
+},
+"DllBattle:37F6C": {
+"0": "Unk_DllBattle_this_00037F6C"
+},
+"DllBattle:3C7C8": {
+"0": "Unk_DllBattle_this_0003C7C8"
+},
+"DllBattle:42020": {
+"0": "Unk_DllBattle_this_0003C7C8"
+},
+"DllBattle:42EC4": {
+"0": "Unk_DllBattle_this_0003C7C8"
+},
+"DllBattle:4EF78": {
+"0": "Unk_DllBattle_this_0004EF78"
+},
+"DllBattle:4F30C": {
+"0": "Unk_DllBattle_this_0004F30C"
+},
+"DllBattle:4F31C": {
+"0": "Unk_DllBattle_this_0004F30C"
+},
+"DllBattle:50BCC": {
+"0": "Unk_DllBattle_this_00050BCC"
+},
+"DllBattle:51048": {
+"0": "Unk_DllBattle_this_00050BCC"
+},
+"DllBattle:54E6C": {
+"0": "Unk_DllBattle_this_00054E6C"
+},
+"DllBattle:57278": {
+"0": "Unk_DllBattle_this_00057278"
+},
+"DllBattle:5C518": {
+"0": "Unk_DllBattle_this_00057278"
+},
+"DllBattle:5CDE8": {
+"0": "Unk_DllBattle_this_00037E20"
+},
+"DllBattle:5D2EC": {
+"0": "Unk_DllBattle_this_0003C7C8"
+},
+"DllBattle:5D63C": {
+"0": "Unk_DllBattle_this_0005D63C"
+},
+"DllBattle:5DF4": {
+"3": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:6411C": {
+"0": "Unk_DllBattle_this_0004EF78"
+},
+"DllBattle:73988": {
+"0": "Unk_DllBattle_this_00073988"
+},
+"DllBattle:73BEC": {
+"0": "Unk_DllBattle_this_00073988"
+},
+"DllBattle:73DFC": {
+"0": "Unk_DllBattle_this_00013B90"
+},
+"DllBattle:73EC": {
+"0": "Unk_DllBattle_this_000073EC"
+},
+"DllBattle:75F4C": {
+"0": "Unk_DllBattle_this_0000CBE0"
+},
+"DllBattle:76424": {
+"0": "Unk_DllBattle_this_0000F984"
+},
+"DllBattle:76A9C": {
+"0": "Unk_DllBattle_this_0000CBE0"
+},
+"DllBattle:76B54": {
+"0": "Unk_DllBattle_this_0000CBE0"
+},
+"DllBattle:7725C": {
+"0": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:77A2C": {
+"2": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:796BC": {
+"3": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:797D8": {
+"3": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:7A148": {
+"0": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:7A180": {
+"0": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:7BCB8": {
+"0": "Unk_DllBattle_this_0007BCB8"
+},
+"DllBattle:812C": {
+"0": "Unk_DllBattle_this_000073EC"
+},
+"DllBattle:87BEC": {
+"0": "Unk_DllBattle_this_00050BCC"
+},
+"DllBattle:93F8": {
+"0": "Unk_DllBattle_this_000093F8"
+},
+"DllBattle:95050": {
+"0": "Unk_DllBattle_this_00095050"
+},
+"DllBattle:9544C": {
+"0": "Unk_DllBattle_this_00095050"
+},
+"DllBattle:958B8": {
+"0": "Unk_DllBattle_this_00095050"
+},
+"DllBattle:98EB4": {
+"0": "Unk_DllBattle_this_00098EB4"
+},
+"DllBattle:99084": {
+"0": "Unk_DllBattle_this_00057278"
+},
+"DllBattle:99114": {
+"0": "Unk_DllBattle_this_00098EB4"
+},
+"DllBattle:99348": {
+"0": "Unk_DllBattle_this_00098EB4"
+},
+"DllBattle:99A64": {
+"0": "Unk_DllBattle_this_00057278"
+},
+"DllBattle:99B38": {
+"0": "Unk_DllBattle_this_00098EB4"
+},
+"DllBattle:9A69C": {
+"0": "Unk_DllBattle_this_0009A69C"
+},
+"DllBattle:9AA40": {
+"0": "Unk_DllBattle_this_0009A69C"
+},
+"DllBattle:9B3F4": {
+"0": "Unk_DllBattle_this_0009B3F4"
+},
+"DllBattle:9B7FC": {
+"0": "Unk_DllBattle_this_0009B3F4"
+},
+"DllBattle:9C818": {
+"0": "Unk_DllBattle_this_0009C818"
+},
+"DllBattle:9CC20": {
+"0": "Unk_DllBattle_this_0009C818"
+},
+"DllBattle:9E450": {
+"0": "Unk_DllBattle_this_00054E6C"
+},
+"DllBattle:9E508": {
+"0": "Unk_DllBattle_this_00054E6C"
+},
+"DllBattle:9E760": {
+"0": "Unk_DllBattle_this_0009E760"
+},
+"DllBattle:9F00C": {
+"0": "Unk_DllBattle_this_00054E6C"
+},
+"DllBattle:9F0D8": {
+"0": "Unk_DllBattle_this_0009E760"
+},
+"DllBattle:9FA4": {
+"2": "Unk_DllBattle_this_00005DF4"
+},
+"DllBattle:A9950": {
+"0": "Unk_DllBattle_this_0007BCB8"
+},
+"DllBattle:AC4DC": {
+"0": "Unk_DllBattle_this_0005D63C"
+},
+"DllBattle:C3A78": {
+"0": "Unk_DllBattle_this_00050BCC"
+},
+"DllBattle:CB040": {
+"0": "Unk_DllBattle_this_00050BCC"
+},
+"DllBattle:CBE0": {
+"0": "Unk_DllBattle_this_0000CBE0"
+},
+"DllBattle:CC00C": {
+"1": "Unk_DllBattle_this_0004F30C"
+},
+"DllBattle:CD340": {
+"1": "Unk_DllBattle_this_0004F30C"
+},
+"DllBattle:CD660": {
+"1": "Unk_DllBattle_this_0004F30C"
+},
+"DllBattle:D1FD4": {
+"0": "Unk_DllBattle_this_00037F6C"
+},
+"DllBattle:DBA4": {
+"0": "Unk_DllBattle_this_000093F8"
+},
+"DllBattle:E130": {
+"0": "Unk_DllBattle_this_0000CBE0"
+},
+"DllBattle:F984": {
+"0": "Unk_DllBattle_this_0000F984"
+},
+"DllBattle:FDD4": {
+"3": "Unk_DllBattle_this_00005DF4"
+}
+}

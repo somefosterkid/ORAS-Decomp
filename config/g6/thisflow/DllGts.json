@@ -1,0 +1,158 @@
+{
+"DllGts:103C4": {
+"0": "Unk_DllGts_this_0000FC08"
+},
+"DllGts:1090C": {
+"0": "Unk_DllGts_this_0000FC08"
+},
+"DllGts:10A68": {
+"0": "Unk_DllGts_this_000047C4"
+},
+"DllGts:10D58": {
+"0": "Unk_DllGts_vtable_000203E8"
+},
+"DllGts:11080": {
+"0": "Unk_DllGts_this_00002E30"
+},
+"DllGts:11240": {
+"0": "Unk_DllGts_this_00002E30"
+},
+"DllGts:1133C": {
+"0": "Unk_DllGts_vtable_00020328"
+},
+"DllGts:11430": {
+"0": "Unk_DllGts_vtable_00020328"
+},
+"DllGts:13C14": {
+"0": "Unk_DllGts_this_0000E898"
+},
+"DllGts:14240": {
+"0": "Unk_DllGts_this_00014240"
+},
+"DllGts:1501C": {
+"0": "Unk_DllGts_this_00014240"
+},
+"DllGts:1596C": {
+"0": "Unk_DllGts_this_0000C960"
+},
+"DllGts:16B20": {
+"0": "Unk_DllGts_this_0000C570"
+},
+"DllGts:176C": {
+"0": "Unk_DllGts_vtable_00020080"
+},
+"DllGts:17B0": {
+"0": "Unk_DllGts_vtable_00020080"
+},
+"DllGts:17BB0": {
+"0": "Unk_DllGts_this_00017BB0"
+},
+"DllGts:17D8": {
+"0": "Unk_DllGts_vtable_00020080"
+},
+"DllGts:1822C": {
+"0": "Unk_DllGts_this_00017BB0"
+},
+"DllGts:215C": {
+"0": "Unk_DllGts_vtable_00020328"
+},
+"DllGts:22A4": {
+"0": "Unk_DllGts_vtable_00020328"
+},
+"DllGts:26C4": {
+"0": "Unk_DllGts_this_000026C4"
+},
+"DllGts:2E30": {
+"0": "Unk_DllGts_this_00002E30"
+},
+"DllGts:3010": {
+"0": "Unk_DllGts_this_00002E30"
+},
+"DllGts:30F0": {
+"0": "Unk_DllGts_this_00002E30"
+},
+"DllGts:3170": {
+"0": "Unk_DllGts_this_00002E30"
+},
+"DllGts:3F68": {
+"0": "Unk_DllGts_this_00003F68"
+},
+"DllGts:47C4": {
+"0": "Unk_DllGts_this_000047C4"
+},
+"DllGts:4BC0": {
+"0": "Unk_DllGts_this_000047C4"
+},
+"DllGts:5048": {
+"0": "Unk_DllGts_this_00003F68"
+},
+"DllGts:76C8": {
+"0": "Unk_DllGts_vtable_000203E8"
+},
+"DllGts:7770": {
+"0": "Unk_DllGts_vtable_000203E8"
+},
+"DllGts:8EF8": {
+"0": "Unk_DllGts_this_00008EF8"
+},
+"DllGts:9918": {
+"0": "Unk_DllGts_this_00008EF8"
+},
+"DllGts:9E94": {
+"1": "Unk_main_vtable_005DECDC"
+},
+"DllGts:AF14": {
+"0": "Unk_DllGts_this_0000AF14"
+},
+"DllGts:B6C8": {
+"0": "Unk_DllGts_this_0000AF14"
+},
+"DllGts:BD54": {
+"0": "Unk_DllGts_this_0000BD54"
+},
+"DllGts:C08C": {
+"0": "Unk_DllGts_vtable_00020A34"
+},
+"DllGts:C1CC": {
+"0": "Unk_DllPssRuleSelectVtable_000032E8"
+},
+"DllGts:C570": {
+"0": "Unk_DllGts_this_0000C570"
+},
+"DllGts:C880": {
+"0": "Unk_DllPssRuleSelectVtable_000032E8"
+},
+"DllGts:C960": {
+"0": "Unk_DllGts_this_0000C960"
+},
+"DllGts:CFF0": {
+"0": "Unk_DllGts_this_0000BD54"
+},
+"DllGts:DE84": {
+"0": "Unk_DllGts_this_0000AF14"
+},
+"DllGts:E01C": {
+"0": "Unk_DllGts_this_0000AF14"
+},
+"DllGts:E510": {
+"0": "Unk_DllGts_this_000026C4"
+},
+"DllGts:E898": {
+"0": "Unk_DllGts_this_0000E898"
+},
+"DllGts:EDC": {
+"0": "Unk_DllGts_vtable_00020080"
+},
+"DllGts:F030": {
+"0": "Unk_DllGts_vtable_000204C8"
+},
+"DllGts:F4C": {
+"0": "Unk_DllGts_vtable_00020080"
+},
+"DllGts:F5C": {
+"0": "Unk_DllGts_vtable_00020080"
+},
+"DllGts:FC08": {
+"0": "Unk_DllGts_this_0000FC08"
+}
+}

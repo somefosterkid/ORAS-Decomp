@@ -1,0 +1,27 @@
+addr	reg	type	evidence
+DllBattle_0005DA58	r3	Vec3	callee copies 3 plain words; 3 caller sites hold every word as f32, 0 as integers
+DllField_00038F48	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+DllField_0008140C	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+DllField_00087DD4	r1	Vec3	callee copies 3 plain words; 2 caller sites hold every word as f32, 0 as integers
+DllField_0008C06C	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+DllField_0009026C	r0	Vec2f	callee copies 2 plain words; 1 caller sites hold every word as f32, 5 as integers
+DllField_00091520	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+0012C370	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+0034D61C	r1	Vec4	callee copies 4 plain words; 1 caller sites hold every word as f32, 0 as integers
+00361190	r3	Vec3	callee copies 3 plain words; 2 caller sites hold every word as f32, 0 as integers
+00361198	r3	Vec3	callee copies 3 plain words; 9 caller sites hold every word as f32, 14 as integers
+003711EC	r1	Vec4	callee copies 4 plain words; 2 caller sites hold every word as f32, 2 as integers
+00393250	r1	Vec3	callee copies 3 plain words; 2 caller sites hold every word as f32, 0 as integers
+0039BF5C	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+0039CF84	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+003EE428	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+004C6430	r0	Vec3	callee copies 3 plain words; 8 caller sites hold every word as f32, 0 as integers
+004C6554	r0	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+004C6650	r3	Vec3	callee copies 3 plain words; 3 caller sites hold every word as f32, 2 as integers
+004C6708	r3	Vec3	callee copies 3 plain words; 5 caller sites hold every word as f32, 1 as integers
+004CB850	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 1 as integers
+004DE954	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+004DE9A0	r1	Vec3	callee copies 3 plain words; 1 caller sites hold every word as f32, 0 as integers
+004DF718	r2	Vec3	callee copies 3 plain words; 2 caller sites hold every word as f32, 0 as integers
+004C62B8	r0	Vec3	g6t818 scout_g6t818_byval.TYPES (three float words of a node, hand-read)
+004C4B48	r0	Vec3	g6t818 scout_g6t818_byval.TYPES (three float words of a node, hand-read)

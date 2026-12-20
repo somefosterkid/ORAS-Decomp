@@ -1,0 +1,999 @@
+# typeinfer destructor slot from the code (tools/g6/ctorgen.py dslots): class slot
+Unk_DllBackGround_vtable_0000762C 0  # D0 tail-calls operator delete
+Unk_DllBag_vtable_00015D48 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E4DE8 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E4E74 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E518C 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E55D0 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5A78 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5A9C 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5AC0 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5B5C 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5B80 0  # D0 calls D1
+Unk_DllBattle_vtable_000E5BA4 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5BC8 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5BEC 0  # D0 calls D1
+Unk_DllBattle_vtable_000E5DF0 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5E68 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5EBC 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5EE0 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5F04 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5F28 0  # D0 calls D1
+Unk_DllBattle_vtable_000E5F50 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E5F74 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E6178 0  # D0 calls D1
+Unk_DllBattle_vtable_000E623C 0  # D0 tail-calls operator delete
+Unk_DllBattle_vtable_000E625C 0  # D0 tail-calls operator delete
+Unk_DllBattleHouseConnectVtable_00002164 0  # D0 tail-calls operator delete
+Unk_DllBattleHouseConnectVtable_00002184 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001ED68 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001ED88 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001ED98 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001EDC8 0  # D0 calls D1
+Unk_DllBattleMatch_vtable_0001EDF8 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001EE18 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F1A0 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F1CC 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F20C 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F2A8 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F2C4 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F304 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F37C 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F3BC 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F434 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F478 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F4B8 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F4D4 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F594 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F5D4 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F614 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F680 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F6E4 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F724 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F764 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F7A4 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F7C0 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F7DC 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F87C 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F898 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F938 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F978 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001F9E0 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FA7C 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FA98 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FAD8 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FB4C 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FB68 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FBC0 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FC30 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FC70 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FCF8 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FD94 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FDB0 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FDF0 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FE30 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FEE8 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FFA4 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0001FFC0 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_00020030 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_0002004C 0  # D0 tail-calls operator delete
+Unk_DllBattleMatch_vtable_00020068 0  # D0 tail-calls operator delete
+Unk_DllBattlePartySelectVtable_00002394 0  # D0 tail-calls operator delete
+Unk_DllBattlePartySelectVtable_0000242C 0  # D0 tail-calls operator delete
+Unk_DllBattleVideoPlayer_vtable_0000FDA8 0  # D0 tail-calls operator delete
+Unk_DllBattleVideoPlayer_vtable_0000FDF8 0  # D0 tail-calls operator delete
+Unk_DllBattleVideoPlayer_vtable_0000FE18 0  # D0 tail-calls operator delete
+Unk_DllBattleVideoPlayer_vtable_0000FE48 0  # D0 calls D1
+Unk_DllBattleVideoPlayer_vtable_0000FEE4 0  # D0 tail-calls operator delete
+Unk_DllBattleVideoPlayer_vtable_0000FF90 0  # D0 tail-calls operator delete
+Unk_DllBattleVideoSave_vtable_00003320 0  # D0 tail-calls operator delete
+Unk_DllBattleVideoSave_vtable_0000334C 0  # D0 tail-calls operator delete
+Unk_DllBox_vtable_00026428 0  # D0 tail-calls operator delete
+Unk_DllBoxSearch_vtable_00006988 0  # D0 tail-calls operator delete
+Unk_DllColosseum_vtable_00006988 0  # D0 tail-calls operator delete
+Unk_DllColosseum_vtable_00006A28 0  # D0 tail-calls operator delete
+Unk_DllCommWaitVtable_00001100 0  # D0 tail-calls operator delete
+Unk_DllCommWaitVtable_00001120 0  # D0 tail-calls operator delete
+Unk_DllCommWaitVtable_00001130 0  # D0 tail-calls operator delete
+Unk_DllCommendation_vtable_000021D4 0  # D0 tail-calls operator delete
+Unk_DllCommendation_vtable_00002264 0  # D0 tail-calls operator delete
+Unk_DllConfig_vtable_00004608 0  # D0 calls D1
+Unk_DllConfig_vtable_00004650 0  # D0 tail-calls operator delete
+Unk_DllConfig_vtable_0000468C 0  # D0 tail-calls operator delete
+Unk_DllContestVtable_00014F04 0  # D0 tail-calls operator delete
+Unk_DllContestVtable_000152F0 0  # D0 tail-calls operator delete
+Unk_DllContestOhirome_vtable_000032C4 0  # D0 tail-calls operator delete
+Unk_DllContestOhirome_vtable_00003304 0  # D0 tail-calls operator delete
+Unk_DllContestPhoto_vtable_000032A8 0  # D0 tail-calls operator delete
+Unk_DllContestResultVtable_000044F0 0  # D0 tail-calls operator delete
+Unk_DllContestResultVtable_00004530 0  # D0 tail-calls operator delete
+Unk_DllDendouDemo_vtable_00004360 0  # D0 tail-calls operator delete
+Unk_DllDendouDemo_vtable_00004370 0  # D0 tail-calls operator delete
+Unk_DllDendouPC_vtable_0000433C 0  # D0 tail-calls operator delete
+Unk_DllDendouPC_vtable_0000434C 0  # D0 tail-calls operator delete
+Unk_DllDialogCommon_vtable_0000121C 0  # D0 tail-calls operator delete
+Unk_DllDialogCommon_vtable_000012AC 0  # D0 tail-calls operator delete
+Unk_DllEggDemo_vtable_00002134 0  # D0 tail-calls operator delete
+Unk_DllFatalErrorProc_vtable_0000105C 0  # D0 tail-calls operator delete
+Unk_DllFatalErrorProc_vtable_0000107C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106A24 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106A54 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106A5C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106A9C 0  # D0 calls D1
+Unk_DllField_vtable_00106B04 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106C0C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106C94 0  # D0 calls D1
+Unk_DllField_vtable_00106CA4 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106CB4 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106DD0 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106E84 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00106F2C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107000 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_001070B4 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107164 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107190 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_001071B0 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_001072DC 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_001074DC 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107604 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010769C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_001076AC 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107754 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107794 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_001077F4 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107878 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107898 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_001078B8 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_001078F8 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107AB4 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107AE0 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_00107B38 0  # D0 calls D1
+Unk_DllField_vtable_00107C30 0  # D0 calls D1
+Unk_DllField_vtable_0010806C 0  # D0 calls D1
+Unk_DllField_vtable_0010916C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010A7E0 0  # D0 calls D1
+Unk_DllField_vtable_0010A998 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010A9EC 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010A9FC 0  # D0 calls D1
+Unk_DllField_vtable_0010AA40 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AA50 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AA6C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AA88 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AAB8 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AAD4 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AAF0 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AB20 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AB3C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AB68 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AB84 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AC3C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AC58 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AD24 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AD40 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AD6C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AD88 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010ADB4 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010ADD0 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AE18 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AE44 0  # D0 calls D1
+Unk_DllField_vtable_0010AE70 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AE9C 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AF24 0  # D0 calls D1
+Unk_DllField_vtable_0010AF90 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AFBC 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010AFE8 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010B014 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010B040 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010B080 0  # D0 calls D1
+Unk_DllField_vtable_0010B094 0  # D0 tail-calls operator delete
+Unk_DllField_vtable_0010B12C 0  # D0 calls D1
+Unk_DllFieldDemo_vtable_000031B8 0  # D0 tail-calls operator delete
+Unk_DllFieldEventEntranceIn_vtable_000028B8 0  # D0 tail-calls operator delete
+Unk_DllFieldEventEntranceIn_vtable_000028E0 0  # D0 tail-calls operator delete
+Unk_DllFieldEventFishing_vtable_00002198 0  # D0 tail-calls operator delete
+Unk_DllFieldEventPokeRideAction_vtable_0000104C 0  # D0 tail-calls operator delete
+Unk_DllFieldEventSecretBaseMyBasePc_vtable_000073B0 0  # D0 tail-calls operator delete
+Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074B0 0  # D0 tail-calls operator delete
+Unk_DllFieldEventSecretBaseOthersBasePc_vtable_000020F0 0  # D0 tail-calls operator delete
+Unk_DllFieldEventSecretBaseOthersBasePc_vtable_00002110 0  # D0 tail-calls operator delete
+Unk_DllFriendEntry_vtable_00003340 0  # D0 tail-calls operator delete
+Unk_DllFriendEntry_vtable_000033D4 0  # D0 tail-calls operator delete
+Unk_DllGameClearSave_vtable_000010C4 0  # D0 tail-calls operator delete
+Unk_DllGameClearSave_vtable_00001128 0  # D0 tail-calls operator delete
+Unk_DllGameSync_vtable_000044D4 0  # D0 tail-calls operator delete
+Unk_DllGiftVtable_0000A9E0 0  # D0 tail-calls operator delete
+Unk_DllGiftVtable_0000AA00 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020020 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020030 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020050 0  # D0 calls D1
+Unk_DllGts_vtable_00020060 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020080 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_000200A0 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_000200F0 0  # D0 calls D1
+Unk_DllGts_vtable_00020110 0  # D0 calls D1
+Unk_DllGts_vtable_00020120 0  # D0 calls D1
+Unk_DllGts_vtable_00020150 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020170 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020180 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020190 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_000201B0 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_000201D0 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_000201F0 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020200 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020220 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020230 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020240 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020260 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020280 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020290 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_000202B0 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_000202E0 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_000202F0 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020358 0  # D0 calls D1
+Unk_DllGts_vtable_00020A34 0  # D0 tail-calls operator delete
+Unk_DllGts_vtable_00020A44 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_00015240 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_00015250 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_00015260 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_00015290 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_000152A0 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_000152B0 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_000152DC 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_000152EC 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_000152FC 0  # D0 tail-calls operator delete
+Unk_DllHeading_vtable_0001530C 0  # D0 tail-calls operator delete
+Unk_DllHologramMail_vtable_0000ED78 0  # D0 tail-calls operator delete
+Unk_DllHologramMail_vtable_0000EF60 0  # D0 calls D1
+Unk_DllHologramMail_vtable_0000EF70 0  # D0 calls D1
+Unk_DllHologramMail_vtable_0000F424 0  # D0 tail-calls operator delete
+Unk_DllKawaigari_vtable_000E1E64 0  # D0 tail-calls operator delete
+Unk_DllKawaigari_vtable_000E1EB8 0  # D0 tail-calls operator delete
+Unk_DllKawaigari_vtable_000E1ED8 0  # D0 tail-calls operator delete
+Unk_DllKawaigari_vtable_000E1FF4 0  # D0 calls D1
+Unk_DllKawaigari_vtable_000E2014 0  # D0 calls D1
+Unk_DllKawaigari_vtable_000E20EC 0  # D0 tail-calls operator delete
+Unk_DllKawaigariArrange_vtable_000086E8 0  # D0 tail-calls operator delete
+Unk_DllLangSelectVtable_000022B0 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BAE8 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BB08 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BDD0 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BDFC 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BE3C 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BE7C 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BEBC 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BF00 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BF40 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BF84 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BFC4 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BFE0 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000BFFC 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000C040 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000C084 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000C0C4 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000C104 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000C120 0  # D0 tail-calls operator delete
+Unk_DllLiveCup_vtable_0000C13C 0  # D0 tail-calls operator delete
+Unk_DllNumberInputVtable_0000259C 0  # D0 tail-calls operator delete
+Unk_DllNuts_vtable_0000E6A4 0  # D0 tail-calls operator delete
+Unk_DllNuts_vtable_0000E6B4 0  # D0 tail-calls operator delete
+Unk_DllNuts_vtable_0000E6D4 0  # D0 tail-calls operator delete
+Unk_DllNuts_vtable_0000E6E4 0  # D0 tail-calls operator delete
+Unk_DllNuts_vtable_0000E6F4 0  # D0 tail-calls operator delete
+Unk_DllNuts_vtable_0000E704 0  # D0 tail-calls operator delete
+Unk_DllNuts_vtable_0000E730 0  # D0 tail-calls operator delete
+Unk_DllNuts_vtable_0000E740 0  # D0 tail-calls operator delete
+Unk_DllPCMenu_vtable_00003478 0  # D0 tail-calls operator delete
+Unk_DllPhotoSaverSecretBase_vtable_000033DC 0  # D0 tail-calls operator delete
+Unk_DllPhotoSaverSecretBase_vtable_000034E8 0  # D0 tail-calls operator delete
+Unk_DllPhotoViewer_vtable_000022D8 0  # D0 tail-calls operator delete
+Unk_DllPhotoViewer_vtable_0000238C 0  # D0 tail-calls operator delete
+Unk_DllPoke3SelectVtable_000078BC 0  # D0 calls D1
+Unk_DllPoke3SelectVtable_000078DC 0  # D0 tail-calls operator delete
+Unk_DllPoke3SelectVtable_00007A4C 0  # D0 tail-calls operator delete
+Unk_DllPoke3SelectVtable_00007A60 0  # D0 tail-calls operator delete
+Unk_DllPoke3SelectVtable_00007A80 0  # D0 tail-calls operator delete
+Unk_DllPokeListVtable_00012964 0  # D0 tail-calls operator delete
+Unk_DllPokeListVtable_00012994 0  # D0 calls D1
+Unk_DllPokeListVtable_00012A00 0  # D0 calls D1
+Unk_DllPokeListVtable_00012B08 0  # D0 tail-calls operator delete
+Unk_DllPokeListVtable_00012B34 0  # D0 calls D1
+Unk_DllPokeListVtable_00012BE4 0  # D0 calls D1
+Unk_DllPokeListVtable_00012BF4 0  # D0 tail-calls operator delete
+Unk_DllPokeListVtable_00012C14 0  # D0 tail-calls operator delete
+Unk_DllPorocCase_vtable_00010B48 0  # D0 calls D1
+Unk_DllPorocCase_vtable_00010C98 0  # D0 tail-calls operator delete
+Unk_DllPssAssistPower_vtable_000046E8 0  # D0 tail-calls operator delete
+Unk_DllPssCharaMenu_vtable_00004360 0  # D0 tail-calls operator delete
+Unk_DllPssCharaMenu_vtable_0000438C 0  # D0 tail-calls operator delete
+Unk_DllPssConfig_vtable_00002400 0  # D0 tail-calls operator delete
+Unk_DllPssFavorite_vtable_00003300 0  # D0 tail-calls operator delete
+Unk_DllPssFavorite_vtable_000033A4 0  # D0 tail-calls operator delete
+Unk_DllPssFavorite_vtable_000033D0 0  # D0 tail-calls operator delete
+Unk_DllPssIconSelectVtable_000045AC 0  # D0 tail-calls operator delete
+Unk_DllPssMainMenu_vtable_00003480 0  # D0 tail-calls operator delete
+Unk_DllPssMainMenu_vtable_000034AC 0  # D0 tail-calls operator delete
+Unk_DllPssMessageWindow_vtable_000022F8 0  # D0 tail-calls operator delete
+Unk_DllPssPlaySelectVtable_000022E8 0  # D0 tail-calls operator delete
+Unk_DllPssPlaySelectVtable_00002314 0  # D0 tail-calls operator delete
+Unk_DllPssRuleSelectVtable_00003354 0  # D0 tail-calls operator delete
+Unk_DllPssRuleSelectVtable_00003380 0  # D0 tail-calls operator delete
+Unk_DllPuzzle_vtable_0000F4E0 0  # D0 tail-calls operator delete
+Unk_DllPuzzle_vtable_0000F4F0 0  # D0 tail-calls operator delete
+Unk_DllPuzzle_vtable_0000F510 0  # D0 calls D1
+Unk_DllPuzzle_vtable_0000F520 0  # D0 tail-calls operator delete
+Unk_DllPuzzle_vtable_0000F530 0  # D0 tail-calls operator delete
+Unk_DllPuzzle_vtable_0000F55C 0  # D0 tail-calls operator delete
+Unk_DllPuzzle_vtable_0000F56C 0  # D0 tail-calls operator delete
+Unk_DllRandomTrade_vtable_0000548C 0  # D0 tail-calls operator delete
+Unk_DllRandomTrade_vtable_000055F0 0  # D0 calls D1
+Unk_DllReportVtable_00004270 0  # D0 tail-calls operator delete
+Unk_DllReportVtable_0000429C 0  # D0 tail-calls operator delete
+Unk_DllSangoIntro_vtable_000083F4 0  # D0 tail-calls operator delete
+Unk_DllSangoStaffroll_vtable_00006630 0  # D0 tail-calls operator delete
+Unk_DllSangoStaffroll_vtable_00006660 0  # D0 tail-calls operator delete
+Unk_DllSangoStaffroll_vtable_0000669C 0  # D0 tail-calls operator delete
+Unk_DllSangoStaffroll_vtable_000066AC 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030A34 0  # D0 calls D1
+Unk_DllSangoZukan_vtable_00030A5C 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030AF4 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030B40 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030B8C 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030BE8 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030C34 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030C80 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030CB4 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030D00 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030DAC 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030EB8 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030F04 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030F50 0  # D0 calls D1
+Unk_DllSangoZukan_vtable_00030F60 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00030FAC 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00031044 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00031070 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00031130 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_000311E8 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_000311FC 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00031288 0  # D0 tail-calls operator delete
+Unk_DllSangoZukan_vtable_00031298 0  # D0 tail-calls operator delete
+Unk_DllSecretBaseQR_vtable_000054B8 0  # D0 tail-calls operator delete
+Unk_DllSequence_vtable_00018CCC 0  # D0 tail-calls operator delete
+Unk_DllShinkaDemo_vtable_000042AC 0  # D0 tail-calls operator delete
+Unk_DllShinkaDemo_vtable_000042EC 0  # D0 tail-calls operator delete
+Unk_DllSkyTrip_vtable_0000DF10 0  # D0 calls D1
+Unk_DllSkyTrip_vtable_0000DFA0 0  # D0 calls D1
+Unk_DllSkyTrip_vtable_0000DFEC 0  # D0 tail-calls operator delete
+Unk_DllSparring_vtable_00019118 0  # D0 tail-calls operator delete
+Unk_DllSparring_vtable_00019138 0  # D0 tail-calls operator delete
+Unk_DllSparring_vtable_00019378 0  # D0 tail-calls operator delete
+Unk_DllSparringMenu_vtable_00006BA0 0  # D0 tail-calls operator delete
+Unk_DllStartMenu_vtable_00002284 0  # D0 tail-calls operator delete
+Unk_DllStartMenu_vtable_000022B0 0  # D0 tail-calls operator delete
+Unk_DllStatus_vtable_00011254 0  # D0 tail-calls operator delete
+Unk_DllStatus_vtable_00011278 0  # D0 tail-calls operator delete
+Unk_DllStatus_vtable_000112BC 0  # D0 tail-calls operator delete
+Unk_DllStatus_vtable_000112CC 0  # D0 tail-calls operator delete
+Unk_DllStatus_vtable_000112DC 0  # D0 calls D1
+Unk_DllStatus_vtable_00011310 0  # D0 calls D1
+Unk_DllStatus_vtable_00011360 0  # D0 tail-calls operator delete
+Unk_DllStatus_vtable_00011384 0  # D0 tail-calls operator delete
+Unk_DllStatus_vtable_000113BC 0  # D0 tail-calls operator delete
+Unk_DllStatus_vtable_0001149C 0  # D0 tail-calls operator delete
+Unk_DllStrInputVtable_00009654 0  # D0 tail-calls operator delete
+Unk_DllSubScreenTutorial_vtable_00002284 0  # D0 tail-calls operator delete
+Unk_DllSubScreenTutorial_vtable_00002314 0  # D0 tail-calls operator delete
+Unk_DllTitle_vtable_0001F12C 0  # D0 tail-calls operator delete
+Unk_DllTitle_vtable_0001F150 0  # D0 tail-calls operator delete
+Unk_DllTitle_vtable_0001F184 0  # D0 tail-calls operator delete
+Unk_DllTitle_vtable_0001F218 0  # D0 tail-calls operator delete
+Unk_DllTitle_vtable_0001F280 0  # D0 tail-calls operator delete
+Unk_DllTitle_vtable_0001F310 0  # D0 tail-calls operator delete
+Unk_DllTownmap_vtable_0000F488 0  # D0 tail-calls operator delete
+Unk_DllTownmap_vtable_0000F638 0  # D0 tail-calls operator delete
+Unk_DllTradeDemo_vtable_00002118 0  # D0 tail-calls operator delete
+Unk_DllTradelistVtable_0000DB64 0  # D0 tail-calls operator delete
+Unk_DllTradelistVtable_0000DC88 0  # D0 tail-calls operator delete
+Unk_DllTrainerCase_vtable_000047CC 0  # D0 tail-calls operator delete
+Unk_DllTrainingAppManager_vtable_000010EC 0  # D0 tail-calls operator delete
+Unk_DllTrialDownload_vtable_00008650 0  # D0 tail-calls operator delete
+Unk_DllTrialDownload_vtable_00008670 0  # D0 tail-calls operator delete
+Unk_DllTrialHouseResultVtable_000033CC 0  # D0 tail-calls operator delete
+Unk_DllUSAreaFriendShip_vtable_00004C74 0  # D0 tail-calls operator delete
+Unk_DllUSAreaFriendShip_vtable_00004C98 0  # D0 tail-calls operator delete
+Unk_DllUSAreaFriendShip_vtable_00004CFC 0  # D0 tail-calls operator delete
+Unk_DllUSAreaWaterSurface_vtable_000010B4 0  # D0 tail-calls operator delete
+Unk_DllUSGymEsper_vtable_00002178 0  # D0 tail-calls operator delete
+Unk_DllUSGymFighting_vtable_00001174 0  # D0 tail-calls operator delete
+Unk_DllUSGymFlightVtable_00009848 0  # D0 tail-calls operator delete
+Unk_DllUSGymWater_vtable_00003310 0  # D0 tail-calls operator delete
+Unk_DllUSPokecen_vtable_00001094 0  # D0 tail-calls operator delete
+Unk_DllUSR113_vtable_00002060 0  # D0 tail-calls operator delete
+Unk_DllUSSecretBase_vtable_00012494 0  # D0 tail-calls operator delete
+Unk_DllUSSecretBase_vtable_00012C34 0  # D0 tail-calls operator delete
+Unk_DllUSSecretBase_vtable_00012C94 0  # D0 tail-calls operator delete
+Unk_DllUSSecretBase_vtable_0001339C 0  # D0 tail-calls operator delete
+Unk_DllVSDemo_vtable_000034CC 0  # D0 tail-calls operator delete
+Unk_DllVSDemo_vtable_00003560 0  # D0 tail-calls operator delete
+Unk_DllWazaOboe_vtable_0000797C 0  # D0 calls D1
+Unk_DllWazaOboe_vtable_00007A08 0  # D0 calls D1
+Unk_DllWazaOboe_vtable_00007A38 0  # D0 tail-calls operator delete
+Unk_DllWazaOboe_vtable_00007AE0 0  # D0 tail-calls operator delete
+Unk_DllWazaOmoidashi_vtable_00006C38 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4704 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4784 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4794 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D47C0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D47E0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D47F0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4800 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4810 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4820 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4840 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4850 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4860 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4C14 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4C40 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4C80 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4CC8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4D04 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4E30 0  # D0 calls D1
+Unk_main_vtable_005D4EAC 0  # D0 calls D1
+Unk_main_vtable_005D4EBC 0  # D0 calls D1
+Unk_main_vtable_005D4F24 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D4FDC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D5060 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D508C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D51A8 0  # D0 calls D1
+Unk_main_vtable_005D5294 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D5358 0  # D0 calls D1
+Unk_main_vtable_005D5368 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D53A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D551C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D55AC 0  # D0 calls D1
+Unk_main_vtable_005D55BC 0  # D0 calls D1
+Unk_main_vtable_005D5618 0  # D0 calls D1
+Unk_main_vtable_005D5628 0  # D0 calls D1
+Unk_main_vtable_005D56B4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D5774 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D5784 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D59AC 0  # D0 calls D1
+Unk_main_vtable_005D5A08 0  # D0 calls D1
+Unk_main_vtable_005D5A18 0  # D0 calls D1
+Unk_main_vtable_005D5B40 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D5B98 0  # D0 calls D1
+Unk_main_vtable_005D5BB8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D5CF0 0  # D0 calls D1
+Unk_main_vtable_005D5D84 0  # D0 calls D1
+Unk_main_vtable_005D5DA0 0  # D0 calls D1
+Unk_main_vtable_005D5DB0 0  # D0 calls D1
+Unk_main_vtable_005D5E1C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D5E78 0  # D0 calls D1
+Unk_main_vtable_005D5EB8 0  # D0 calls D1
+Unk_main_vtable_005D5ED8 0  # D0 calls D1
+Unk_main_vtable_005D5F0C 0  # D0 calls D1
+Unk_main_vtable_005D5F88 0  # D0 calls D1
+Unk_main_vtable_005D6034 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6044 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D60F4 0  # D0 calls D1
+Unk_main_vtable_005D631C 0  # D0 calls D1
+Unk_main_vtable_005D6384 0  # D0 calls D1
+Unk_main_vtable_005D63A0 0  # D0 calls D1
+Unk_main_vtable_005D63BC 0  # D0 calls D1
+Unk_main_vtable_005D63E8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6484 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D64E0 0  # D0 calls D1
+Unk_main_vtable_005D6524 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6534 0  # D0 calls D1
+Unk_main_vtable_005D657C 0  # D0 calls D1
+Unk_main_vtable_005D65B4 0  # D0 calls D1
+Unk_main_vtable_005D65E8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6618 0  # D0 calls D1
+Unk_main_vtable_005D671C 0  # D0 calls D1
+Unk_main_vtable_005D6874 0  # D0 calls D1
+Unk_main_vtable_005D68A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6934 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D69AC 0  # D0 calls D1
+Unk_main_vtable_005D6A7C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6B0C 0  # D0 calls D1
+Unk_main_vtable_005D6B70 0  # D0 calls D1
+Unk_main_vtable_005D6B80 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6BB0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6BD0 0  # D0 calls D1
+Unk_main_vtable_005D6C8C 0  # D0 calls D1
+Unk_main_vtable_005D6CBC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6CCC 0  # D0 calls D1
+Unk_main_vtable_005D6CDC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6D08 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6E5C 0  # D0 calls D1
+Unk_main_vtable_005D6EE8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6EF8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D6F84 0  # D0 calls D1
+Unk_main_vtable_005D705C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D708C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7108 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7140 0  # D0 calls D1
+Unk_main_vtable_005D72C0 0  # D0 calls D1
+Unk_main_vtable_005D72F4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7304 0  # D0 calls D1
+Unk_main_vtable_005D7314 0  # D0 calls D1
+Unk_main_vtable_005D7348 0  # D0 calls D1
+Unk_main_vtable_005D73A0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D73B0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D73F0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7438 0  # D0 calls D1
+Unk_main_vtable_005D75B0 0  # D0 calls D1
+Unk_main_vtable_005D75F8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7658 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7678 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D781C 0  # D0 calls D1
+Unk_main_vtable_005D7850 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D787C 0  # D0 calls D1
+Unk_main_vtable_005D78F0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7900 0  # D0 calls D1
+Unk_main_vtable_005D79A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7A8C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7AAC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7ACC 0  # D0 calls D1
+Unk_main_vtable_005D7B08 0  # D0 calls D1
+Unk_main_vtable_005D7EC0 0  # D0 calls D1
+Unk_main_vtable_005D7F08 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7F2C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7F50 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7F74 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7F98 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7FBC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D7FE0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8004 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8028 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D804C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8094 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D80DC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D81E4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8248 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D82EC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D82FC 0  # D0 calls D1
+Unk_main_vtable_005D83CC 0  # D0 calls D1
+Unk_main_vtable_005D8438 0  # D0 calls D1
+Unk_main_vtable_005D8524 0  # D0 calls D1
+Unk_main_vtable_005D8598 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D85B8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8740 0  # D0 calls D1
+Unk_main_vtable_005D8750 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8824 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D887C 0  # D0 calls D1
+Unk_main_vtable_005D888C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8920 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8930 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8940 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8950 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8B6C 0  # D0 calls D1
+Unk_main_vtable_005D8B7C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8BC0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D8BD0 0  # D0 calls D1
+Unk_main_vtable_005D8BE0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9040 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9078 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9110 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D91F8 0  # D0 calls D1
+Unk_main_vtable_005D92D0 0  # D0 calls D1
+Unk_main_vtable_005D9368 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D93F0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9410 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9420 0  # D0 calls D1
+Unk_main_vtable_005D945C 0  # D0 calls D1
+Unk_main_vtable_005D947C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D960C 0  # D0 calls D1
+Unk_main_vtable_005D961C 0  # D0 calls D1
+Unk_main_vtable_005D96B0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D96C0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D99F4 0  # D0 calls D1
+Unk_main_vtable_005D9A4C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9B34 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9B84 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9BE8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9BF8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9C08 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9C18 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9D3C 0  # D0 calls D1
+Unk_main_vtable_005D9DD0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9DE0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9E00 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9E10 0  # D0 calls D1
+Unk_main_vtable_005D9F58 0  # D0 calls D1
+Unk_main_vtable_005D9F98 0  # D0 tail-calls operator delete
+Unk_main_vtable_005D9FB8 0  # D0 calls D1
+Unk_main_vtable_005DA138 0  # D0 calls D1
+Unk_main_vtable_005DA168 0  # D0 calls D1
+Unk_main_vtable_005DA178 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA19C 0  # D0 calls D1
+Unk_main_vtable_005DA21C 0  # D0 calls D1
+Unk_main_vtable_005DA22C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA2B0 0  # D0 calls D1
+Unk_main_vtable_005DA310 0  # D0 calls D1
+Unk_main_vtable_005DA37C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA3A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA3EC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA3FC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA40C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA42C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA43C 0  # D0 calls D1
+Unk_main_vtable_005DA4CC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA4DC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA500 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA55C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA56C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA5B4 0  # D0 calls D1
+Unk_main_vtable_005DA664 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA688 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA698 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA6A8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA6B8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA700 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DA720 0  # D0 calls D1
+Unk_main_vtable_005DA780 0  # D0 calls D1
+Unk_main_vtable_005DA7C0 0  # D0 calls D1
+Unk_main_vtable_005DA7E0 0  # D0 calls D1
+Unk_main_vtable_005DA854 0  # D0 calls D1
+Unk_main_vtable_005DA894 0  # D0 calls D1
+Unk_main_vtable_005DA8E4 0  # D0 calls D1
+Unk_main_vtable_005DA8F4 0  # D0 calls D1
+Unk_main_vtable_005DA914 0  # D0 calls D1
+Unk_main_vtable_005DA924 0  # D0 calls D1
+Unk_main_vtable_005DA934 0  # D0 calls D1
+Unk_main_vtable_005DA9B0 0  # D0 calls D1
+Unk_main_vtable_005DAA00 0  # D0 calls D1
+Unk_main_vtable_005DAA10 0  # D0 calls D1
+Unk_main_vtable_005DAA64 0  # D0 calls D1
+Unk_main_vtable_005DAC48 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DACB4 0  # D0 calls D1
+Unk_main_vtable_005DACF0 0  # D0 calls D1
+Unk_main_vtable_005DAD3C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DAD6C 0  # D0 calls D1
+Unk_main_vtable_005DAD7C 0  # D0 calls D1
+Unk_main_vtable_005DADCC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DADDC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DAE0C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DAE90 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DAEF0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB0E0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB0F0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB100 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB110 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB130 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB140 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB154 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB164 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB174 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB184 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB194 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB1A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB1BC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB1CC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB1F4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB214 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB224 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB234 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB244 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB254 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB2D4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB308 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB390 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DB4C8 0  # D0 calls D1
+Unk_main_vtable_005DB504 0  # D0 calls D1
+Unk_main_vtable_005DB550 0  # D0 calls D1
+Unk_main_vtable_005DB5C8 0  # D0 calls D1
+Unk_main_vtable_005DB604 0  # D0 calls D1
+Unk_main_vtable_005DB64C 0  # D0 calls D1
+Unk_main_vtable_005DB66C 0  # D0 calls D1
+Unk_main_vtable_005DB6A0 0  # D0 calls D1
+Unk_main_vtable_005DB740 0  # D0 calls D1
+Unk_main_vtable_005DBA74 0  # D0 calls D1
+Unk_main_vtable_005DBAC4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBB68 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBB8C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBBE0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBC04 0  # D0 calls D1
+Unk_main_vtable_005DBC38 0  # D0 calls D1
+Unk_main_vtable_005DBC74 0  # D0 calls D1
+Unk_main_vtable_005DBD04 0  # D0 calls D1
+Unk_main_vtable_005DBD7C 0  # D0 calls D1
+Unk_main_vtable_005DBDAC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBDFC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBE20 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBEA4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBEB4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DBED8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC0DC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC160 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC170 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC21C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC34C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC484 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC4F0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC504 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC578 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC5C8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC5DC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC5F0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC640 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC654 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC690 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC6A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC728 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC73C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC788 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC79C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC800 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC81C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC830 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC898 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC8A8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC8CC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC8F0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC914 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC938 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC95C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC980 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC990 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC9B4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DC9E8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCA5C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCA74 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCB70 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCBE0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCBF0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCC10 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCC20 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCDA0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCE84 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCEAC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCEC4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCED4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCEFC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCF0C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCF5C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCF84 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DCF94 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD024 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD044 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD054 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD074 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD084 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD0B0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD0E4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD154 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD198 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD1DC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD1FC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD20C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD23C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD24C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD2BC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD2CC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD364 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD3E4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD3F4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD418 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD42C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD440 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD450 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD470 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD480 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD490 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD4B0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD4C0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD534 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD584 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD5B4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD5D4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD5FC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD61C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD63C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD65C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD6F8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD7A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD7B4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD82C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD8CC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD954 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DD964 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDA0C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDA20 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDA8C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDBC0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDBD0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDBF8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDC80 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDD2C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDD98 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDF40 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDF5C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDFBC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDFD8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DDFFC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE120 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE168 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE1FC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE230 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE294 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE2B0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE2CC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE2E8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE304 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE320 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE35C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE37C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE38C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE3AC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE410 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE430 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE48C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE60C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE6B4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE6D8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE6F4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE728 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE738 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE768 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE7EC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE81C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE83C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE88C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE8B0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE8C4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE8F8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE984 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE994 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE9A8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE9CC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE9E0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DE9F4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEB18 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEB2C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEB40 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEB54 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DECCC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DED34 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEDC0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEDE0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEE04 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEE64 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEE84 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEEA4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEEC4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEEEC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEF0C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEF2C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEF4C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEF6C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEF8C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEFAC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEFD8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DEFF8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF018 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF038 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF058 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF084 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF104 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF124 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF144 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF188 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF1A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF1C0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF24C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF26C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF28C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF2EC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF32C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF38C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF3B4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF3D4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF3F4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF41C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF43C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF460 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF488 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF4C8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF4E8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF510 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF530 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF570 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF590 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF5B0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF5CC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF5EC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF61C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF62C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF684 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF698 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF6B8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF704 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF718 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF758 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF880 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF890 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF8A0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF8C0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF984 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF9A4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF9DC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DF9EC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFABC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFAF8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFBD4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFBF4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFC08 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFC38 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFD50 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFD94 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFDBC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFDDC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFE10 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFE3C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFE5C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFE8C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFF50 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFF80 0  # D0 tail-calls operator delete
+Unk_main_vtable_005DFFF4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E001C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E00B4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0114 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0124 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0138 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E014C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E024C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0288 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E02E8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E02F8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0364 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E03F4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0514 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0524 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E05F4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0610 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0620 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E066C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E068C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E069C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0A74 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0AD4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0B54 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0BB4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0C94 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0CD4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0CF4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0D68 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0E38 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0EE0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E0F10 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1004 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1028 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1070 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1144 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E117C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E118C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E12B4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E12C4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E12D4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E12F8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1308 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1458 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1488 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1498 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E14A8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E17D0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E17E0 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1930 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E19E4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1AC8 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1B8C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1BAC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1BD4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1BF4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1C3C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1C5C 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1C84 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1CA4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1CCC 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1CF4 0  # D0 tail-calls operator delete
+Unk_main_vtable_005E1D1C 0  # D0 tail-calls operator delete

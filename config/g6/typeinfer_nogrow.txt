@@ -1,0 +1,26 @@
+# classes whose growth shifts a derived class or a by-value member (found by tools/g6/typeinfer.py check, see report g6t87)
+Unk_DllBattleHouseConnectVtable_00002164
+Unk_DllBattleMatch_vtable_0001EDF8
+Unk_DllBattlePartySelectVtable_0000242C
+Unk_DllBox_vtable_00026428
+Unk_DllDendouDemo_vtable_00004370
+Unk_DllDendouPC_vtable_0000434C
+Unk_DllDialogCommon_vtable_000012AC
+Unk_DllFieldDemo_vtable_000031B8
+Unk_DllKawaigariArrange_vtable_000086E8
+Unk_DllLangSelectVtable_000022B0
+Unk_DllNumberInputVtable_0000259C
+Unk_DllPCMenu_vtable_00003478
+Unk_DllSparringMenu_vtable_00006BA0
+Unk_DllSparring_vtable_000198A8
+Unk_DllTownmap_vtable_0000F638
+Unk_DllTrialHouseResultVtable_000033CC
+Unk_main_vtable_005D8824
+Unk_main_vtable_005DA924
+Unk_main_vtable_005DC398
+Unk_main_vtable_005DCC40
+Unk_main_vtable_005DDC24
+Unk_main_vtable_005DE1FC
+Unk_main_vtable_005DE48C
+Unk_main_vtable_005DF718
+Unk_DllField_vtable_00109150 # g6t878: matched src/DllField/landlint/DllField_00042BD4.cpp steps by sizeof of this class (param_1[k]); a +0x2ea0 pad from one newly folded method breaks it

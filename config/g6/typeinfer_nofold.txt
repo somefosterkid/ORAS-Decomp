@@ -1,0 +1,8 @@
+# classes fold_methods() (tools/g6/typeinfer.py) leaves alone: 'Class # why'
+Unk_main_vtable_005DAE24 # matched src/main/landlint/main_002C4524.cpp indexes the pad unk_4 (byte at +8 where a folded method reads a u32)
+# g6t783: kept best drafts address these classes' pads by name (this->unk_X[k], this->unk_X + k); the name-order folds would split the pad
+Unk_main_vtable_005D5CF0 nameorder   # 0x0021BC70 unk_15C
+Unk_main_vtable_005DFB5C nameorder   # 0x004214A0 unk_68[1] (a byte store inside the folded u32)
+Unk_DllField_vtable_0010A878 nameorder   # DllField:0x000AA9E8 unk_20
+Unk_DllGameSync_vtable_000044F4 nameorder   # DllGameSync:0x000011E4 unk_BD
+Unk_DllUSGymElec_vtable_00005198 nameorder   # DllUSGymElec:0x000023EC/0x0000248C unk_18 (records of 0x54 bytes from +0x18)

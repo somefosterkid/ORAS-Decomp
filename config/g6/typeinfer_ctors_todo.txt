@@ -1,0 +1,491 @@
+# g6t102: constructors to declare by hand in human-edited headers (typeinfer does not edit them): header, declaration
+include/DllBag/Unk_DllBag_vtable_00015C88.h	Unk_DllBag_vtable_00015C88();  // ctor DllBag:0000BCB0
+include/DllBag/Unk_DllBag_vtable_00015C9C.h	Unk_DllBag_vtable_00015C9C();  // ctor DllBag:000141A0
+include/DllBattleHouseConnect/Unk_DllBattleHouseConnectVtable_00002184.h	Unk_DllBattleHouseConnectVtable_00002184();  // ctor DllBattleHouseConnect:00000F64
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001ED88.h	Unk_DllBattleMatch_vtable_0001ED88();  // ctor DllBattleMatch:0000ADEC
+include/Unk_DllBattleMatch_vtable_0001EDE8.h	Unk_DllBattleMatch_vtable_0001EDE8();  // ctor DllBattleMatch:0000DBF0
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h	Unk_DllBattleMatch_vtable_0001EE64(u32 a1, u32 a2);  // ctor DllBattleMatch:0000276C
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001EED0.h	Unk_DllBattleMatch_vtable_0001EED0();  // ctor DllBattleMatch:00001244
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h	Unk_DllBattleMatch_vtable_0001EEE0(u32 a1);  // ctor DllBattleMatch:00001868
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h	Unk_DllBattleMatch_vtable_0001F080(u32 a1);  // ctor DllBattleMatch:00001868
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001F0BC.h	Unk_DllBattleMatch_vtable_0001F0BC(u32 a1);  // ctor DllBattleMatch:00001868
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h	Unk_DllBattleMatch_vtable_0001F0F8(u32 a1);  // ctor DllBattleMatch:00001868
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h	Unk_DllBattleMatch_vtable_0001F164(u32 a1);  // ctor DllBattleMatch:00001868
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001EDF8.h	Unk_DllBattleMatch_vtable_0001F1A0();  // ctor DllBattleMatch:00004B50
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_00020084.h	Unk_DllBattleMatch_vtable_00020084(u32 a1);  // ctor DllBattleMatch:00001868
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_000200C0.h	Unk_DllBattleMatch_vtable_000200C0(u32 a1);  // ctor DllBattleMatch:00001868
+include/DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h	Unk_DllBattleMatch_vtable_000200FC(u32 a1);  // ctor DllBattleMatch:00001868
+include/DllBattlePartySelect/Unk_DllBattlePartySelectVtable_00002378.h	Unk_DllBattlePartySelectVtable_00002378();  // ctor DllBattlePartySelect:0000098C
+include/DllBattlePartySelect/Unk_DllBattlePartySelectVtable_00002394.h	Unk_DllBattlePartySelectVtable_00002394();  // ctor DllBattlePartySelect:0000098C
+include/DllBattleVideoPlayer/Buffered.h	Unk_DllBattleVideoPlayer_vtable_0000FDF8();  // ctor DllBattleVideoPlayer:00004C4C
+include/Unk_DllBattleVideoPlayer_vtable_0000FE68.h	Unk_DllBattleVideoPlayer_vtable_0000FE68();  // ctor DllBattleVideoPlayer:00000B88
+include/DllBattleVideoPlayer/Unk_DllBattleVideoPlayer_vtable_0000FEE4.h	Unk_DllBattleVideoPlayer_vtable_0000FEE4();  // ctor DllBattleVideoPlayer:0000D930
+include/DllBattleVideoSave/VideoSave.h	Unk_DllBattleVideoSave_vtable_00003320();  // ctor DllBattleVideoSave:00001D28
+include/DllBattle/SmallDerived.h	Unk_DllBattle_vtable_000E4DE8();  // ctor DllBattle:0000256C
+include/DllBattle/Unk_DllBattle_vtable_000E4E14.h	Unk_DllBattle_vtable_000E4E14();  // ctor DllBattle:00002B68
+include/DllBattle/SmallDerived.h	Unk_DllBattle_vtable_000E4E74();  // ctor DllBattle:00002F6C
+include/DllBattle/Unk_DllBattle_vtable_000E4EA0.h	Unk_DllBattle_vtable_000E4EA0();  // ctor DllBattle:00002E84
+include/DllBattle/Unk_DllBattle_vtable_000E5084.h	Unk_DllBattle_vtable_000E5084();  // ctor DllBattle:00003118
+include/DllBattle/SmallOwned.h	Unk_DllBattle_vtable_000E518C(u32 a1);  // ctor DllBattle:00038820
+include/DllBattle/SmallOwned.h	Unk_DllBattle_vtable_000E5474(u32 a1);  // ctor DllBattle:0002E908 DllBattle:00038820
+include/DllBattle/SmallDerived.h	Unk_DllBattle_vtable_000E55D0();  // ctor DllBattle:000340A8
+include/Unk_DllBattle_vtable_000E57E0.h	Unk_DllBattle_vtable_000E57E0();  // ctor DllBattle:0004C5B0 DllBattle:0004C798
+include/DllBattle/Unk_DllBattle_vtable_000E5E14.h	Unk_DllBattle_vtable_000E5E14();  // ctor DllBattle:0009FC10
+include/DllBattle/Unk_DllBattle_vtable_000E5EAC.h	Unk_DllBattle_vtable_000E5EAC();  // ctor DllBattle:000A0B24
+include/DllBattle/Unk_DllBattle_vtable_000E5FC0.h	Unk_DllBattle_vtable_000E5FC0(u32 a1);  // ctor DllBattle:00064540
+include/DllBattle/Unk_DllBattle_vtable_000E6178.h	Unk_DllBattle_vtable_000E6178();  // ctor DllBattle:00033C78 DllBattle:0004C5B0 DllBattle:0004C798 DllBattle:00061F60
+include/DllBattle/Unk_DllBattle_vtable_000E61A4.h	Unk_DllBattle_vtable_000E61A4(u32 a1, u32 a2, f32 f0);  // ctor DllBattle:000620D0
+include/DllBattle/Unk_DllBattle_vtable_000E61D0.h	Unk_DllBattle_vtable_000E61D0(u32 a1, u32 a2, f32 f0);  // ctor DllBattle:000620D0
+include/DllBattle/Unk_DllBattle_vtable_000E625C.h	Unk_DllBattle_vtable_000E625C();  // ctor DllBattle:000D0588
+include/DllBoxSearch/Unk_DllBoxSearch_vtable_000068DC.h	Unk_DllBoxSearch_vtable_000068DC();  // ctor DllBoxSearch:0000509C
+include/DllBox/Unk_DllBox_vtable_0002637C.h	Unk_DllBox_vtable_0002637C();  // ctor DllBox:0001DF30
+include/DllColosseum/Unk_DllColosseum_vtable_00006998.h	Unk_DllColosseum_vtable_00006998();  // ctor DllColosseum:00005198
+include/DllColosseum/Unk_DllColosseum_vtable_000069FC.h	Unk_DllColosseum_vtable_000069FC();  // ctor DllColosseum:00005264
+include/DllCommWait/Unk_DllCommWaitVtable_00001130.h	Unk_DllCommWaitVtable_00001130();  // ctor DllCommWait:0000085C
+include/DllCommendation/Commendation.h	Unk_DllCommendation_vtable_000021D4();  // ctor DllCommendation:000007F8
+include/DllConfig/Unk_DllConfig_vtable_00004618.h	Unk_DllConfig_vtable_00004618();  // ctor DllConfig:00002DD0 DllConfig:00003A20 DllConfig:00003A94
+include/DllContestOhirome/Unk_DllContestOhirome_vtable_00003304.h	Unk_DllContestOhirome_vtable_00003304();  // ctor DllContestOhirome:00000944
+include/DllContestPhoto/Unk_DllContestPhoto_vtable_00003328.h	Unk_DllContestPhoto_vtable_00003328(u32 a1, u32 a2);  // ctor DllContestPhoto:000015D4
+include/DllContestResult/Unk_DllContestResultVtable_00004530.h	Unk_DllContestResultVtable_00004530();  // ctor DllContestResult:0000095C
+include/DllContestResult/Unk_DllContestResultVtable_0000470C.h	Unk_DllContestResultVtable_0000470C();  // ctor DllContestResult:00000540 DllContestResult:00000860
+include/DllContest/Unk_DllContestVtable_000152F0.h	Unk_DllContestVtable_000152F0();  // ctor DllContest:00011D98
+include/DllDendouDemo/Unk_DllDendouDemo_vtable_00004334.h	Unk_DllDendouDemo_vtable_00004334();  // ctor DllDendouDemo:0000365C
+include/DllDendouDemo/Unk_DllDendouDemo_vtable_00004360.h	Unk_DllDendouDemo_vtable_00004360(u32 a1);  // ctor DllDendouDemo:00002974
+include/DllDendouPC/Unk_DllDendouPC_vtable_00004290.h	Unk_DllDendouPC_vtable_00004290();  // ctor DllDendouPC:00002E1C
+include/DllDendouPC/Unk_DllDendouPC_vtable_0000433C.h	Unk_DllDendouPC_vtable_0000433C(u32 a1);  // ctor DllDendouPC:000027DC
+include/DllDialogCommon/DialogCommon.h	Unk_DllDialogCommon_vtable_00001208();  // ctor DllDialogCommon:00000714
+include/DllDialogCommon/DialogCommon.h	Unk_DllDialogCommon_vtable_0000121C();  // ctor DllDialogCommon:00000714
+include/DllDialogCommon/Unk_DllDialogCommon_vtable_00001248.h	Unk_DllDialogCommon_vtable_00001248(u32 a1, u32 a2);  // ctor DllDialogCommon:00000900
+include/DllEggDemo/Unk_DllEggDemo_vtable_00002108.h	Unk_DllEggDemo_vtable_00002108();  // ctor DllEggDemo:00001598
+include/DllFatalErrorProc/FatalErrorProc.h	Unk_DllFatalErrorProc_vtable_0000107C();  // ctor DllFatalErrorProc:000006F4
+include/DllFieldDemo/Unk_DllFieldDemo_vtable_0000318C.h	Unk_DllFieldDemo_vtable_0000318C();  // ctor DllFieldDemo:00001F8C
+include/DllFieldEventEntranceIn/Unk_DllFieldEventEntranceIn_vtable_000028B8.h	Unk_DllFieldEventEntranceIn_vtable_000028B8();  // ctor DllFieldEventEntranceIn:00000560
+include/DllFieldEventEntranceIn/Unk_DllFieldEventEntranceIn_vtable_000028E0.h	Unk_DllFieldEventEntranceIn_vtable_000028E0();  // ctor DllFieldEventEntranceIn:000005D8
+include/DllFieldEventPlayer/Unk_DllFieldEventPlayer_vtable_00004420.h	Unk_DllFieldEventPlayer_vtable_00004420();  // ctor DllFieldEventPlayer:000036C0
+include/DllFieldEventPlayer/Unk_DllFieldEventPlayer_vtable_00004440.h	Unk_DllFieldEventPlayer_vtable_00004440();  // ctor DllFieldEventPlayer:00003814
+include/DllFieldEventSecretBaseMyBasePc/Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC.h	Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC();  // ctor DllFieldEventSecretBaseMyBasePc:0000627C
+include/DllFieldEventSecretBaseOthersBasePc/Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C.h	Unk_DllFieldEventSecretBaseOthersBasePc_vtable_0000213C();  // ctor DllFieldEventSecretBaseOthersBasePc:00001D9C
+include/DllFieldEventSkatePipe/SkatePipe.h	Unk_DllFieldEventSkatePipe_vtable_000021BC();  // ctor DllFieldEventSkatePipe:000011F8
+include/DllFieldEventSkatePipe/SkatePipe.h	Unk_DllFieldEventSkatePipe_vtable_000021E8();  // ctor DllFieldEventSkatePipe:00001558
+include/DllField/Unk_DllField_vtable_00106A5C.h	Unk_DllField_vtable_00106A5C();  // ctor DllField:00005D80
+include/Unk_DllField_vtable_00106ABC.h	Unk_DllField_vtable_00106ABC();  // ctor DllField:00005D80
+include/DllField/Unk_DllField_vtable_00106C74.h	Unk_DllField_vtable_00106C74();  // ctor DllField:00009998
+include/DllField/Unk_DllField_vtable_00106C84.h	Unk_DllField_vtable_00106C84(u32 a1, u32 a2);  // ctor DllField:0000F95C
+include/DllField/Unk_DllField_vtable_00106CA4.h	Unk_DllField_vtable_00106CA4();  // ctor DllField:00008D4C
+include/DllField/Unk_DllField_vtable_00106CE0.h	Unk_DllField_vtable_00106CE0(u32 a1, u32 a2);  // ctor DllField:0000F95C
+include/DllField/Unk_DllField_vtable_00106D4C.h	Unk_DllField_vtable_00106D4C();  // ctor DllField:00010E60
+include/DllField/Unk_DllField_vtable_00106D68.h	Unk_DllField_vtable_00106D68(u32 a1, u32 a2);  // ctor DllField:000107B0
+include/DllField/Unk_DllField_vtable_00106DFC.h	Unk_DllField_vtable_00106DFC();  // ctor DllField:00012038
+include/DllField/Unk_DllField_vtable_00106E1C.h	Unk_DllField_vtable_00106E1C(u32 a1, u32 a2);  // ctor DllField:000117C8
+include/DllField/Unk_DllField_vtable_00106EC4.h	Unk_DllField_vtable_00106EC4(u32 a1, u32 a2);  // ctor DllField:00012818
+include/DllField/Unk_DllField_vtable_00106F98.h	Unk_DllField_vtable_00106F98(u32 a1, u32 a2);  // ctor DllField:000135BC
+include/DllField/Unk_DllField_vtable_0010702C.h	Unk_DllField_vtable_0010702C();  // ctor DllField:00014634
+include/DllField/Unk_DllField_vtable_0010704C.h	Unk_DllField_vtable_0010704C(u32 a1, u32 a2);  // ctor DllField:00014158
+include/DllField/Unk_DllField_vtable_001070FC.h	Unk_DllField_vtable_001070FC(u32 a1, u32 a2);  // ctor DllField:00014BF4
+include/DllField/Unk_DllField_vtable_001072AC.h	Unk_DllField_vtable_001072AC();  // ctor DllField:0001C480
+include/DllField/Unk_DllField_vtable_001072CC.h	Unk_DllField_vtable_001072CC(u32 a1);  // ctor DllField:0009F0B8
+include/DllField/Unk_DllField_vtable_001072DC.h	Unk_DllField_vtable_001072DC();  // ctor DllField:0001C9A8
+include/DllField/Unk_DllField_vtable_001074B0.h	Unk_DllField_vtable_001074B0();  // ctor DllField:00028D0C
+include/DllField/Unk_DllField_vtable_001074DC.h	Unk_DllField_vtable_001074DC(u32 a1);  // ctor DllField:000858CC
+include/DllField/Unk_DllField_vtable_00107604.h	Unk_DllField_vtable_00107604();  // ctor DllField:000291E0
+include/DllField/Unk_DllField_vtable_0010767C.h	Unk_DllField_vtable_0010767C();  // ctor DllField:00029CD0
+include/Unk_DllField_vtable_0010769C.h	Unk_DllField_vtable_0010769C(u32 a1);  // ctor DllField:0009F0B8
+include/DllField/Unk_DllField_vtable_001076DC.h	Unk_DllField_vtable_001076DC();  // ctor DllField:0002AD00
+include/DllField/Unk_DllField_vtable_00107728.h	Unk_DllField_vtable_00107728();  // ctor DllField:0002B130
+include/DllField/Unk_DllField_vtable_00107794.h	Unk_DllField_vtable_00107794();  // ctor DllField:0002E818
+include/DllField/Unk_DllField_vtable_00107804.h	Unk_DllField_vtable_00107804();  // ctor DllField:0002F460
+include/DllField/Unk_DllField_vtable_00107804.h	Unk_DllField_vtable_00107804(u32 a1);  // ctor DllField:000858CC
+include/DllField/Unk_DllField_vtable_00107818.h	Unk_DllField_vtable_00107818();  // ctor DllField:0002F87C
+include/DllField/Unk_DllField_vtable_00107898.h	Unk_DllField_vtable_00107898();  // ctor DllField:00030328
+include/DllField/Unk_DllField_vtable_001078B8.h	Unk_DllField_vtable_001078B8();  // ctor DllField:0003098C
+include/DllField/Unk_DllField_vtable_001078F8.h	Unk_DllField_vtable_001078F8();  // ctor DllField:0003163C
+include/DllField/Unk_DllField_vtable_00107A68.h	Unk_DllField_vtable_00107A68();  // ctor DllField:00033978
+include/DllField/Unk_DllField_vtable_00107AB4.h	Unk_DllField_vtable_00107AB4();  // ctor DllField:00026750
+include/DllField/Unk_DllField_vtable_00107AE0.h	Unk_DllField_vtable_00107AE0();  // ctor DllField:000267C8
+include/DllField/Unk_DllField_vtable_00109150.h	Unk_DllField_vtable_00109150();  // ctor DllField:00043934
+include/Unk_DllField_vtable_0010916C.h	Unk_DllField_vtable_0010916C();  // ctor DllField:00039808
+include/DllField/Unk_DllField_vtable_0010A998.h	Unk_DllField_vtable_0010A998(u32 a1, u32 a2);  // ctor DllField:000B0B9C
+include/Unk_DllField_vtable_0010A9EC.h	Unk_DllField_vtable_0010A9EC(u32 a1, u32 a2);  // ctor DllField:000B20B8
+include/DllField/Unk_DllField_vtable_0010AA40.h	Unk_DllField_vtable_0010AA40(u32 a1, u32 a2);  // ctor DllField:000B20B8
+include/DllField/Unk_DllField_vtable_0010AA50.h	Unk_DllField_vtable_0010AA50();  // ctor DllField:00070C50 DllField:000E9A20 DllField:000E9A5C DllField:000E9A94 DllField:000E9AD0 DllField:000E9B54 DllField:000E9BBC DllField:000E9C20 DllField:000E9C88 DllField:000E9CEC DllField:000E9D28 DllField:000E9D60 DllField:000E9D9C DllField:000E9DD4 DllField:000E9E60 DllField:000E9EE8 DllField:000E9F24 DllField:000E9F70 DllField:000E9FAC DllField:000E9FE4 DllField:000EA07C DllField:000EA124 DllField:000EA160 DllField:000EA198 DllField:000EA1D4 DllField:000EA20C DllField:000EA248 DllField:000EA280 DllField:000EA2BC
+include/DllField/Unk_DllField_vtable_0010AC74.h	Unk_DllField_vtable_0010AC74();  // ctor DllField:000708C4 DllField:000E9B54 DllField:000E9BBC
+include/DllField/Unk_DllField_vtable_0010ACCC.h	Unk_DllField_vtable_0010ACCC();  // ctor DllField:000B2BFC DllField:000E9C20 DllField:000E9C88
+include/DllField/Unk_DllField_vtable_0010B040.h	Unk_DllField_vtable_0010B040();  // ctor DllField:000C5E10
+include/DllFriendEntry/Unk_DllFriendEntry_vtable_000033D4.h	Unk_DllFriendEntry_vtable_000033D4();  // ctor DllFriendEntry:00002448
+include/DllGameClearSave/Unk_DllGameClearSave_vtable_000010C4.h	Unk_DllGameClearSave_vtable_000010C4();  // ctor DllGameClearSave:00000808
+include/DllGameClearSave/Unk_DllGameClearSave_vtable_000010F0.h	Unk_DllGameClearSave_vtable_000010F0();  // ctor DllGameClearSave:000006B4
+include/DllGameSync/Unk_DllGameSync_vtable_000044F4.h	Unk_DllGameSync_vtable_000044F4();  // ctor DllGameSync:00002FD4
+include/DllGift/Unk_DllGiftVtable_0000AA00.h	Unk_DllGiftVtable_0000AA00();  // ctor DllGift:00004280
+include/DllGift/Unk_DllGiftVtable_0000AAD8.h	Unk_DllGiftVtable_0000AAD8();  // ctor DllGift:00001784
+include/DllGts/Unk_DllGts_vtable_00020080.h	Unk_DllGts_vtable_00020080();  // ctor DllGts:00000FC4 DllGts:00006440 DllGts:0000F4FC DllGts:00011A14
+include/Unk_DllGts_vtable_00020140.h	Unk_DllGts_vtable_00020140(u32 a1);  // ctor DllGts:00006D18
+include/Unk_DllGts_vtable_000201C0.h	Unk_DllGts_vtable_000201C0();  // ctor DllGts:00000FC4
+include/Unk_DllGts_vtable_00020328.h	Unk_DllGts_vtable_00020328(u32 a1, u32 a2);  // ctor DllGts:0000CD4C DllGts:0000ED84
+include/Unk_DllGts_vtable_00020368.h	Unk_DllGts_vtable_00020368(u32 a1);  // ctor DllGts:000035A0
+include/DllGts/Unk_DllGts_vtable_000204C8.h	Unk_DllGts_vtable_000204C8(u32 a1);  // ctor DllGts:00008BB4
+include/DllGts/Unk_DllGts_vtable_00020548.h	Unk_DllGts_vtable_00020548();  // ctor DllGts:00009E94
+include/Unk_DllGts_vtable_00020A34.h	Unk_DllGts_vtable_00020A34();  // ctor DllGts:0001B838
+include/DllGts/Unk_DllGts_vtable_00020A44.h	Unk_DllGts_vtable_00020A44();  // ctor DllGts:0001BA64
+include/DllHeading/Unk_DllHeading_vtable_00015240.h	Unk_DllHeading_vtable_00015240();  // ctor DllHeading:00000728
+include/DllHeading/Unk_DllHeading_vtable_00015250.h	Unk_DllHeading_vtable_00015250();  // ctor DllHeading:000014C4
+include/DllHeading/Unk_DllHeading_vtable_00015260.h	Unk_DllHeading_vtable_00015260();  // ctor DllHeading:00001AF4
+include/DllHeading/Unk_DllHeading_vtable_00015290.h	Unk_DllHeading_vtable_00015290();  // ctor DllHeading:00003BCC
+include/DllHeading/Unk_DllHeading_vtable_000152A0.h	Unk_DllHeading_vtable_000152A0();  // ctor DllHeading:00005F00
+include/DllHeading/Unk_DllHeading_vtable_000152B0.h	Unk_DllHeading_vtable_000152B0();  // ctor DllHeading:000087B8
+include/DllHeading/Unk_DllHeading_vtable_000152DC.h	Unk_DllHeading_vtable_000152DC();  // ctor DllHeading:00008B24
+include/DllHeading/Unk_DllHeading_vtable_000152EC.h	Unk_DllHeading_vtable_000152EC();  // ctor DllHeading:00008D2C
+include/DllHeading/Unk_DllHeading_vtable_000152FC.h	Unk_DllHeading_vtable_000152FC();  // ctor DllHeading:0000843C
+include/DllHologramMail/Unk_DllHologramMail_vtable_0000ED78.h	Unk_DllHologramMail_vtable_0000ED78();  // ctor DllHologramMail:00001CFC
+include/DllHologramMail/Unk_DllHologramMail_vtable_0000EE4C.h	Unk_DllHologramMail_vtable_0000EE4C();  // ctor DllHologramMail:00008E4C
+include/DllHologramMail/Unk_DllHologramMail_vtable_0000F04C.h	Unk_DllHologramMail_vtable_0000F04C(u32 a1, u32 a2);  // ctor DllHologramMail:00005A74
+include/DllHologramMail/Unk_DllHologramMail_vtable_0000F370.h	Unk_DllHologramMail_vtable_0000F370();  // ctor DllHologramMail:000089EC
+include/DllHologramMail/Unk_DllHologramMail_vtable_0000F3D4.h	Unk_DllHologramMail_vtable_0000F3D4(u32 a1);  // ctor DllHologramMail:0000433C
+include/DllKawaigariArrange/Unk_DllKawaigariArrange_vtable_000086BC.h	Unk_DllKawaigariArrange_vtable_000086BC();  // ctor DllKawaigariArrange:00007804
+include/DllKawaigari/Unk_DllKawaigari_vtable_000E20EC.h	Unk_DllKawaigari_vtable_000E20EC();  // ctor DllKawaigari:0003FBF4
+include/DllLangSelect/Unk_DllLangSelectVtable_00002284.h	Unk_DllLangSelectVtable_00002284();  // ctor DllLangSelect:00001A3C
+include/DllLiveCup/Unk_DllLiveCup_vtable_0000BB54.h	Unk_DllLiveCup_vtable_0000BB54();  // ctor DllLiveCup:00000B2C
+include/DllLiveCup/Unk_DllLiveCup_vtable_0000BB64.h	Unk_DllLiveCup_vtable_0000BB64(u32 a1);  // ctor DllLiveCup:000010CC
+include/DllLiveCup/Unk_DllLiveCup_vtable_0000BBA0.h	Unk_DllLiveCup_vtable_0000BBA0(u32 a1);  // ctor DllLiveCup:000010CC
+include/DllLiveCup/Unk_DllLiveCup_vtable_0000BC48.h	Unk_DllLiveCup_vtable_0000BC48(u32 a1);  // ctor DllLiveCup:000010CC
+include/DllLiveCup/Unk_DllLiveCup_vtable_0000BD58.h	Unk_DllLiveCup_vtable_0000BD58(u32 a1);  // ctor DllLiveCup:000010CC
+include/DllLiveCup/Unk_DllLiveCup_vtable_0000BDD0.h	Unk_DllLiveCup_vtable_0000BDD0();  // ctor DllLiveCup:0000351C
+include/DllNumberInput/Unk_DllNumberInputVtable_00002570.h	Unk_DllNumberInputVtable_00002570();  // ctor DllNumberInput:0000192C
+include/DllNuts/Unk_DllNuts_vtable_0000E704.h	Unk_DllNuts_vtable_0000E704();  // ctor DllNuts:00007BEC
+include/DllPCMenu/Unk_DllPCMenu_vtable_0000344C.h	Unk_DllPCMenu_vtable_0000344C();  // ctor DllPCMenu:00002AA0
+include/DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_00003394.h	Unk_DllPhotoSaverSecretBase_vtable_00003394();  // ctor DllPhotoSaverSecretBase:000004B0 DllPhotoSaverSecretBase:00001548 DllPhotoSaverSecretBase:00002108 DllPhotoSaverSecretBase:0000214C
+include/DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_000034E8.h	Unk_DllPhotoSaverSecretBase_vtable_000034E8();  // ctor DllPhotoSaverSecretBase:000008C4 DllPhotoSaverSecretBase:00000914
+include/DllPhotoViewer/Unk_DllPhotoViewer_vtable_000022D8.h	Unk_DllPhotoViewer_vtable_000022D8();  // ctor DllPhotoViewer:00000EAC
+include/DllPoke3Select/Unk_DllPoke3SelectVtable_00007898.h	Unk_DllPoke3SelectVtable_00007898();  // ctor DllPoke3Select:0000063C
+include/DllPoke3Select/Unk_DllPoke3SelectVtable_00007898.h	Unk_DllPoke3SelectVtable_00007898(u32 a1, u32 a2);  // ctor DllPoke3Select:000037B4
+include/DllPoke3Select/Unk_DllPoke3SelectVtable_000078DC.h	Unk_DllPoke3SelectVtable_000078DC();  // ctor DllPoke3Select:00000B90
+include/DllPoke3Select/Unk_DllPoke3SelectVtable_00007A4C.h	Unk_DllPoke3SelectVtable_00007A4C();  // ctor DllPoke3Select:00002130
+include/DllPoke3Select/Unk_DllPoke3SelectVtable_00007A60.h	Unk_DllPoke3SelectVtable_00007A60(u32 a1, u32 a2);  // ctor DllPoke3Select:00002664
+include/DllPokeList/Unk_DllPokeListVtable_00012A00.h	Unk_DllPokeListVtable_00012A00();  // ctor DllPokeList:0000662C
+include/DllPorocCase/Unk_DllPorocCase_vtable_0001098C.h	Unk_DllPorocCase_vtable_0001098C(u32 a1, u32 a2);  // ctor DllPorocCase:00001148
+include/DllPorocCase/Unk_DllPorocCase_vtable_00010AA4.h	Unk_DllPorocCase_vtable_00010AA4(u32 a1, u32 a2);  // ctor DllPorocCase:00004E90
+include/DllPorocCase/Unk_DllPorocCase_vtable_00010ADC.h	Unk_DllPorocCase_vtable_00010ADC();  // ctor DllPorocCase:0000ABB8
+include/DllPorocCase/Unk_DllPorocCase_vtable_00010C1C.h	Unk_DllPorocCase_vtable_00010C1C(u32 a1, u32 a2);  // ctor DllPorocCase:0000D4D4
+include/DllPssAssistPower/Unk_DllPssAssistPower_vtable_000046E8.h	Unk_DllPssAssistPower_vtable_000046E8();  // ctor DllPssAssistPower:00000D64 DllPssAssistPower:00000D9C
+include/DllPssConfig/Unk_DllPssConfig_vtable_0000236C.h	Unk_DllPssConfig_vtable_0000236C(u32 a1, u32 a2);  // ctor DllPssConfig:00001744
+include/DllPssConfig/Unk_DllPssConfig_vtable_00002400.h	Unk_DllPssConfig_vtable_00002400();  // ctor DllPssConfig:00001B48 DllPssConfig:00001B80
+include/DllPssFavorite/Unk_DllPssFavorite_vtable_00003300.h	Unk_DllPssFavorite_vtable_00003300();  // ctor DllPssFavorite:00001F08
+include/DllPssFavorite/Unk_DllPssFavorite_vtable_0000331C.h	Unk_DllPssFavorite_vtable_0000331C(u32 a1, u32 a2);  // ctor DllPssFavorite:00001184
+include/DllPssIconSelect/Unk_DllPssIconSelectVtable_000045AC.h	Unk_DllPssIconSelectVtable_000045AC();  // ctor DllPssIconSelect:00002D14 DllPssIconSelect:00002D4C
+include/DllPssMainMenu/Unk_DllPssMainMenu_vtable_00003414.h	Unk_DllPssMainMenu_vtable_00003414(u32 a1, u32 a2);  // ctor DllPssMainMenu:00001BC4
+include/DllPssMessageWindow/Unk_DllPssMessageWindow_vtable_000022F8.h	Unk_DllPssMessageWindow_vtable_000022F8();  // ctor DllPssMessageWindow:00001A4C DllPssMessageWindow:00001A84
+include/DllPssPlaySelect/Unk_DllPssPlaySelectVtable_00002258.h	Unk_DllPssPlaySelectVtable_00002258();  // ctor DllPssPlaySelect:00000D9C
+include/DllPssPlaySelect/Unk_DllPssPlaySelectVtable_00002280.h	Unk_DllPssPlaySelectVtable_00002280(u32 a1, u32 a2);  // ctor DllPssPlaySelect:00000A20
+include/DllPssRuleSelect/Unk_DllPssRuleSelectVtable_000032A0.h	Unk_DllPssRuleSelectVtable_000032A0();  // ctor DllPssRuleSelect:00002424
+include/DllPssRuleSelect/Unk_DllPssRuleSelectVtable_000032E8.h	Unk_DllPssRuleSelectVtable_000032E8(u32 a1, u32 a2);  // ctor DllPssRuleSelect:00001F9C
+include/DllPuzzle/Unk_DllPuzzle_vtable_0000F458.h	Unk_DllPuzzle_vtable_0000F458();  // ctor DllPuzzle:00001754
+include/DllPuzzle/Unk_DllPuzzle_vtable_0000F4A8.h	Unk_DllPuzzle_vtable_0000F4A8();  // ctor DllPuzzle:00001754
+include/DllPuzzle/Unk_DllPuzzle_vtable_0000F4D0.h	Unk_DllPuzzle_vtable_0000F4D0();  // ctor DllPuzzle:00001754
+include/DllPuzzle/Unk_DllPuzzle_vtable_0000F530.h	Unk_DllPuzzle_vtable_0000F530();  // ctor DllPuzzle:0000B358
+include/DllPuzzle/Unk_DllPuzzle_vtable_0000F55C.h	Unk_DllPuzzle_vtable_0000F55C(u32 a1, u32 a2);  // ctor DllPuzzle:0000BD08
+include/DllRandomTrade/Unk_DllRandomTrade_vtable_00005500.h	Unk_DllRandomTrade_vtable_00005500(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // ctor DllRandomTrade:000013C0
+include/DllReport/Unk_DllReportVtable_00004238.h	Unk_DllReportVtable_00004238(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19);  // ctor DllReport:00002A78
+include/DllReport/Unk_DllReportVtable_00004270.h	Unk_DllReportVtable_00004270();  // ctor DllReport:00002F18
+include/DllSangoStaffroll/Unk_DllSangoStaffroll_vtable_0000669C.h	Unk_DllSangoStaffroll_vtable_0000669C();  // ctor DllSangoStaffroll:00002408
+include/DllSangoZukan/Unk_Vtable_00030A48.h	Unk_DllSangoZukan_vtable_00030A48(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5);  // ctor DllSangoZukan:000179FC
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00030AA8.h	Unk_DllSangoZukan_vtable_00030AA8();  // ctor DllSangoZukan:0000352C
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00030B40.h	Unk_DllSangoZukan_vtable_00030B40();  // ctor DllSangoZukan:000092C4
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00030B8C.h	Unk_DllSangoZukan_vtable_00030B8C();  // ctor DllSangoZukan:0001A3A4
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00030BD8.h	Unk_DllSangoZukan_vtable_00030BD8();  // ctor DllSangoZukan:000234FC
+include/Unk_DllSangoZukan_vtable_00030BE8.h	Unk_DllSangoZukan_vtable_00030BE8();  // ctor DllSangoZukan:000208C4
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00030C80.h	Unk_DllSangoZukan_vtable_00030C80();  // ctor DllSangoZukan:00008520 DllSangoZukan:0001F908
+include/Unk_DllSangoZukan_vtable_00030CB4.h	Unk_DllSangoZukan_vtable_00030CB4();  // ctor DllSangoZukan:00024700
+include/DllSangoZukan/Unk_Vtable_00030D00.h	Unk_DllSangoZukan_vtable_00030D00();  // ctor DllSangoZukan:00008520
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00030DAC.h	Unk_DllSangoZukan_vtable_00030DAC();  // ctor DllSangoZukan:0000C208 DllSangoZukan:000140FC
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00030EB8.h	Unk_DllSangoZukan_vtable_00030EB8();  // ctor DllSangoZukan:000263BC
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00030F04.h	Unk_DllSangoZukan_vtable_00030F04();  // ctor DllSangoZukan:0000F12C
+include/Unk_DllSangoZukan_vtable_00030FAC.h	Unk_DllSangoZukan_vtable_00030FAC();  // ctor DllSangoZukan:0001CBF4
+include/Unk_DllSangoZukan_vtable_00030FF8.h	Unk_DllSangoZukan_vtable_00030FF8();  // ctor DllSangoZukan:00022C08
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00031070.h	Unk_DllSangoZukan_vtable_00031070();  // ctor DllSangoZukan:000275A4
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_000310E0.h	Unk_DllSangoZukan_vtable_000310E0();  // ctor DllSangoZukan:0000B93C DllSangoZukan:0000B9CC DllSangoZukan:00024928
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_00031150.h	Unk_DllSangoZukan_vtable_00031150(u32 a1);  // ctor DllSangoZukan:00027AB8
+include/DllSangoZukan/Unk_DllSangoZukan_vtable_0003119C.h	Unk_DllSangoZukan_vtable_0003119C(u32 a1);  // ctor DllSangoZukan:00027DBC
+include/Unk_DllSangoZukan_vtable_000311E8.h	Unk_DllSangoZukan_vtable_000311E8(u32 a1, u32 a2);  // ctor DllSangoZukan:00028414
+include/Unk_DllSangoZukan_vtable_000311FC.h	Unk_DllSangoZukan_vtable_000311FC(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4);  // ctor DllSangoZukan:00028758
+include/Unk_DllSangoZukan_vtable_00031288.h	Unk_DllSangoZukan_vtable_00031288();  // ctor DllSangoZukan:000278E0 DllSangoZukan:00027B9C
+include/DllSecretBaseQR/Unk_DllSecretBaseQR_vtable_000054D8.h	Unk_DllSecretBaseQR_vtable_000054D8();  // ctor DllSecretBaseQR:000032B4
+include/DllSkyTrip/Unk_DllSkyTrip_vtable_0000DFCC.h	Unk_DllSkyTrip_vtable_0000DFCC(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // ctor DllSkyTrip:000016FC
+include/Unk_DllSparringMenu_vtable_00006ACC.h	Unk_DllSparringMenu_vtable_00006ACC();  // ctor DllSparringMenu:000020D8
+include/DllSparringMenu/Unk_DllSparringMenu_vtable_00006AF0.h	Unk_DllSparringMenu_vtable_00006AF0();  // ctor DllSparringMenu:00005898
+include/DllSparring/Unk_DllSparring_vtable_000190EC.h	Unk_DllSparring_vtable_000190EC();  // ctor DllSparring:000109A0
+include/DllSparring/Unk_DllSparring_vtable_00019138.h	Unk_DllSparring_vtable_00019138();  // ctor DllSparring:0000DB50
+include/DllSparring/Unk_DllSparring_vtable_00019138.h	Unk_DllSparring_vtable_00019138(u32 a1);  // ctor DllSparring:00010E20
+include/DllSparring/Unk_DllSparring_vtable_00019188.h	Unk_DllSparring_vtable_00019188();  // ctor DllSparring:00000EFC DllSparring:00003570
+include/DllSparring/Unk_DllSparring_vtable_00019498.h	Unk_DllSparring_vtable_00019498(u32 a1);  // ctor DllSparring:00010D08
+include/DllSparring/Unk_DllSparring_vtable_00019708.h	Unk_DllSparring_vtable_00019708(u32 a1);  // ctor DllSparring:00010E20
+include/DllSparring/Unk_DllSparring_vtable_000198A8.h	Unk_DllSparring_vtable_000198A8();  // ctor DllSparring:00009E68
+include/DllStartMenu/Unk_DllStartMenu_vtable_000021F4.h	Unk_DllStartMenu_vtable_000021F4();  // ctor DllStartMenu:00001998
+include/DllStartMenu/Unk_DllStartMenu_vtable_00002218.h	Unk_DllStartMenu_vtable_00002218(u32 a1, u32 a2);  // ctor DllStartMenu:00001654
+include/DllStartMenu/Unk_DllStartMenu_vtable_00002284.h	Unk_DllStartMenu_vtable_00002284();  // ctor DllStartMenu:00001AE4
+include/DllStatus/Unk_DllStatus_vtable_00011254.h	Unk_DllStatus_vtable_00011254();  // ctor DllStatus:0000EAA0 DllStatus:0000EADC
+include/DllStatus/Unk_DllStatus_vtable_00011254.h	Unk_DllStatus_vtable_00011254(u32 a1, u32 a2);  // ctor DllStatus:00002AA4
+include/DllStatus/Unk_DllStatus_vtable_00011288.h	Unk_DllStatus_vtable_00011288();  // ctor DllStatus:0000E8A4 DllStatus:0000E90C
+include/DllStatus/Unk_DllStatus_vtable_00011288.h	Unk_DllStatus_vtable_00011288(u32 a1, u32 a2);  // ctor DllStatus:00004FC8
+include/DllStatus/Unk_DllStatus_vtable_00011360.h	Unk_DllStatus_vtable_00011360();  // ctor DllStatus:0000EB44 DllStatus:0000EB78
+include/DllStatus/Unk_DllStatus_vtable_00011360.h	Unk_DllStatus_vtable_00011360(u32 a1);  // ctor DllStatus:0000A00C
+include/DllStatus/Unk_DllStatus_vtable_00011384.h	Unk_DllStatus_vtable_00011384();  // ctor DllStatus:0000C150 DllStatus:0000EBA8 DllStatus:0000EBDC
+include/DllStatus/Unk_DllStatus_vtable_000113BC.h	Unk_DllStatus_vtable_000113BC();  // ctor DllStatus:0000C758
+include/DllStrInput/Unk_DllStrInputVtable_00009628.h	Unk_DllStrInputVtable_00009628();  // ctor DllStrInput:000064E4
+include/DllSubScreenTutorial/SubScreenTutorial.h	Unk_DllSubScreenTutorial_vtable_00002284();  // ctor DllSubScreenTutorial:000006A8
+include/DllSubScreenTutorial/Unk_DllSubScreenTutorial_vtable_000022B0.h	Unk_DllSubScreenTutorial_vtable_000022B0();  // ctor DllSubScreenTutorial:00000FF8
+include/Unk_DllTitle_vtable_0001F12C.h	Unk_DllTitle_vtable_0001F12C(u32 a1, u32 a2);  // ctor DllTitle:00013EAC
+include/Unk_DllTitle_vtable_0001F184.h	Unk_DllTitle_vtable_0001F184(u32 a1, u32 a2);  // ctor DllTitle:00013EAC
+include/DllTitle/Unk_DllTitle_vtable_0001F218.h	Unk_DllTitle_vtable_0001F218();  // ctor DllTitle:000172FC DllTitle:0001738C DllTitle:00018A64 DllTitle:00018A9C
+include/DllTitle/Unk_DllTitle_vtable_0001F258.h	Unk_DllTitle_vtable_0001F258();  // ctor DllTitle:000172FC DllTitle:0001738C
+include/DllTitle/Unk_DllTitle_vtable_0001F310.h	Unk_DllTitle_vtable_0001F310();  // ctor DllTitle:000189D4
+include/DllTitle/Unk_DllTitle_vtable_0001F370.h	Unk_DllTitle_vtable_0001F370();  // ctor DllTitle:00018CC8
+include/Unk_DllTownmap_vtable_0000F168.h	Unk_DllTownmap_vtable_0000F168();  // ctor DllTownmap:00009590
+include/DllTownmap/Unk_DllTownmap_vtable_0000F284.h	Unk_DllTownmap_vtable_0000F284(u32 a1, u32 a2);  // ctor DllTownmap:00003510
+include/DllTownmap/Unk_DllTownmap_vtable_0000F2E0.h	Unk_DllTownmap_vtable_0000F2E0(u32 a1, u32 a2);  // ctor DllTownmap:000042A4
+include/DllTownmap/Unk_DllTownmap_vtable_0000F638.h	Unk_DllTownmap_vtable_0000F488();  // ctor DllTownmap:00009654
+include/DllTownmap/Unk_DllTownmap_vtable_0000F4B4.h	Unk_DllTownmap_vtable_0000F4B4(u32 a1, u32 a2);  // ctor DllTownmap:0000A770 DllTownmap:0000A914
+include/DllTownmap/Unk_DllTownmap_vtable_0000F5CC.h	Unk_DllTownmap_vtable_0000F5CC(u32 a1, u32 a2);  // ctor DllTownmap:0000BFC0
+include/DllTradeDemo/Unk_DllTradeDemo_vtable_000020EC.h	Unk_DllTradeDemo_vtable_000020EC();  // ctor DllTradeDemo:000018F8
+include/Unk_DllTradelistVtable_0000DB94.h	Unk_DllTradelistVtable_0000DB94();  // ctor DllTradelist:0000B6F8
+include/DllTradelist/Unk_DllTradelistVtable_0000DC88.h	Unk_DllTradelistVtable_0000DC88();  // ctor DllTradelist:0000B7CC
+include/DllTrainerCase/Unk_DllTrainerCase_vtable_0000477C.h	Unk_DllTrainerCase_vtable_0000477C();  // ctor DllTrainerCase:00003760
+include/DllTrainerCase/Unk_DllTrainerCase_vtable_0000477C.h	Unk_DllTrainerCase_vtable_0000477C(u32 a1, u32 a2);  // ctor DllTrainerCase:000035A0
+include/DllTrainingAppManager/Unk_DllTrainingAppManager_vtable_000010EC.h	Unk_DllTrainingAppManager_vtable_000010EC();  // ctor DllTrainingAppManager:00000BA8 DllTrainingAppManager:00000C50
+include/DllTrialDownload/Unk_DllTrialDownload_vtable_00008670.h	Unk_DllTrialDownload_vtable_00008670();  // ctor DllTrialDownload:00002E08
+include/DllTrialHouseResult/Unk_DllTrialHouseResultVtable_000033A0.h	Unk_DllTrialHouseResultVtable_000033A0();  // ctor DllTrialHouseResult:000024F8
+include/Unk_StructorLayouts.h	Unk_DllUSAreaTenji_vtable_0000108C();  // ctor DllUSAreaTenji:00000344
+include/DllUSBigFourDragon/Unk_DllUSBigFourDragon_vtable_00001068.h	Unk_DllUSBigFourDragon_vtable_00001068();  // ctor DllUSBigFourDragon:000001D0
+include/DllUSContestMuseum/ContestMuseum.h	Unk_DllUSContestMuseum_vtable_000010A4();  // ctor DllUSContestMuseum:000006F8
+include/Unk_DllUSContestVenue_vtable_00001078.h	Unk_DllUSContestVenue_vtable_00001078();  // ctor DllUSContestVenue:000006E0
+include/DllUSGymElec/Unk_DllUSGymElec_vtable_00005198.h	Unk_DllUSGymElec_vtable_00005198();  // ctor DllUSGymElec:00003EC4
+include/DllUSGymFire/Unk_DllUSGymFire_vtable_000021E8.h	Unk_DllUSGymFire_vtable_000021E8();  // ctor DllUSGymFire:00001040
+include/DllUSMirror/Unk_DllUSMirror_vtable_00001060.h	Unk_DllUSMirror_vtable_00001060();  // ctor DllUSMirror:00000388
+include/DllUSPassage/Unk_DllUSPassage_vtable_000034E0.h	Unk_DllUSPassage_vtable_000034E0();  // ctor DllUSPassage:00001EF0
+include/Unk_DllUSPokecen_vtable_00001094.h	Unk_DllUSPokecen_vtable_00001094();  // ctor DllUSPokecen:0000092C
+include/DllUSSecretBase/Unk_DllUSSecretBase_vtable_00012344.h	Unk_DllUSSecretBase_vtable_00012344();  // ctor DllUSSecretBase:000083EC
+include/DllUSSecretBase/Unk_DllUSSecretBase_vtable_000123A4.h	Unk_DllUSSecretBase_vtable_000123A4();  // ctor DllUSSecretBase:00001E40
+include/Unk_DllUSSecretBase_vtable_00012494.h	Unk_DllUSSecretBase_vtable_00012494();  // ctor DllUSSecretBase:00001694
+include/DllUSShrine/Shrine.h	Unk_DllUSShrine_vtable_00001074();  // ctor DllUSShrine:00000520
+include/DllVSDemo/Unk_DllVSDemo_vtable_00003484.h	Unk_DllVSDemo_vtable_00003484();  // ctor DllVSDemo:00001950
+include/DllVSDemo/Unk_DllVSDemo_vtable_000034CC.h	Unk_DllVSDemo_vtable_000034CC();  // ctor DllVSDemo:00002974
+include/DllWazaOboe/Unk_DllWazaOboe_vtable_00007994.h	Unk_DllWazaOboe_vtable_00007994(u32 a1, u32 a2);  // ctor DllWazaOboe:000022C8
+include/DllWazaOboe/Unk_DllWazaOboe_vtable_00007A38.h	Unk_DllWazaOboe_vtable_00007A38();  // ctor DllWazaOboe:00006724
+include/DllWazaOmoidashi/Unk_DllWazaOmoidashi_vtable_00006B14.h	Unk_DllWazaOmoidashi_vtable_00006B14(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // ctor DllWazaOmoidashi:00003C48
+include/DllWazaOmoidashi/Unk_DllWazaOmoidashi_vtable_00006B4C.h	Unk_DllWazaOmoidashi_vtable_00006B4C();  // ctor DllWazaOmoidashi:00004138
+include/DllWazaOmoidashi/Unk_DllWazaOmoidashi_vtable_00006C00.h	Unk_DllWazaOmoidashi_vtable_00006C00(u32 a1, u32 a2);  // ctor DllWazaOmoidashi:00000810
+include/Unk_main_vtable_005B065C.h	Unk_main_vtable_005B065C();  // ctor code.bin:004FB04C
+include/Unk_main_vtable_005D4784.h	Unk_main_vtable_005D4784();  // ctor code.bin:00106F50
+include/main/Unk_main_vtable_005D4794.h	Unk_main_vtable_005D4794();  // ctor code.bin:001E7C0C
+include/Unk_main_vtable_005D47C0.h	Unk_main_vtable_005D47C0();  // ctor code.bin:00109434
+include/Unk_main_vtable_005D47E0.h	Unk_main_vtable_005D47E0();  // ctor code.bin:001E9ED8
+include/Unk_main_vtable_005D47E0.h	Unk_main_vtable_005D47E0(u32 a1);  // ctor code.bin:001DF258
+include/Unk_StructorLayouts.h	Unk_main_vtable_005D4800();  // ctor code.bin:001EBC4C
+include/Unk_main_vtable_005D4840.h	Unk_main_vtable_005D4840();  // ctor code.bin:001EE748
+include/Unk_main_vtable_005D4850.h	Unk_main_vtable_005D4850();  // ctor code.bin:001F0E98
+include/Unk_main_vtable_005D4860.h	Unk_main_vtable_005D4860();  // ctor code.bin:001F0F68
+include/Unk_main_vtable_005D4B80.h	Unk_main_vtable_005D4B80();  // ctor code.bin:001F6C54
+include/Unk_main_vtable_005D4C40.h	Unk_main_vtable_005D4C40();  // ctor code.bin:001FF05C
+include/main/Unk_main_vtable_005D4C80.h	Unk_main_vtable_005D4C80();  // ctor code.bin:003AFC30 code.bin:003AFC68
+include/Unk_main_vtable_005D4CA4.h	Unk_main_vtable_005D4CA4();  // ctor code.bin:001438A8 code.bin:001F5970
+include/Unk_main_vtable_005D4CC8.h	Unk_main_vtable_005D4CC8();  // ctor code.bin:004FF468
+include/Unk_main_vtable_005D4D04.h	Unk_main_vtable_005D4D04();  // ctor code.bin:0010BEB0 code.bin:004F8B98 code.bin:00500CD0
+include/Unk_main_vtable_005D4D90.h	Unk_main_vtable_005D4D90();  // ctor code.bin:00203888
+include/Unk_main_vtable_005D50E0.h	Unk_main_vtable_005D50E0();  // ctor code.bin:002067AC code.bin:002503EC code.bin:002617E8 code.bin:00268BD0 code.bin:00294D2C code.bin:002A2EE8 code.bin:0052B860 code.bin:0052BB30
+include/Unk_main_vtable_005D50E0.h	Unk_main_vtable_005D50E0(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // ctor code.bin:0020675C
+include/Unk_main_vtable_005D50E0.h	Unk_main_vtable_005D50E0(u32 a1);  // ctor code.bin:00206718 code.bin:0020677C code.bin:0023C744 code.bin:00265008 code.bin:002A3DE0
+include/Unk_main_vtable_005D50E0.h	Unk_main_vtable_005D50E0(u32 a1, u32 a2);  // ctor code.bin:0022429C
+include/Unk_main_vtable_005D5160.h	Unk_main_vtable_005D5160();  // ctor code.bin:00171214
+include/Unk_main_vtable_005D5238.h	Unk_main_vtable_005D5238(u32 a1, u32 a2);  // ctor code.bin:0022429C
+include/Unk_main_vtable_005D52D4.h	Unk_main_vtable_005D52D4();  // ctor code.bin:00247CE0 code.bin:00247FFC
+include/Unk_main_vtable_005D52D4.h	Unk_main_vtable_005D52D4(u32 a1, u32 a2);  // ctor code.bin:00248E80
+include/Unk_main_vtable_005D5394.h	Unk_main_vtable_005D5394();  // ctor code.bin:0020B7EC
+include/Unk_main_vtable_005D59AC.h	Unk_main_vtable_005D59AC();  // ctor code.bin:002176F8 code.bin:0056CE50
+include/Unk_main_vtable_005D5DD0.h	Unk_main_vtable_005D5DD0();  // ctor code.bin:001849DC
+include/Unk_main_vtable_005D5F28.h	Unk_main_vtable_005D5F28();  // ctor code.bin:00501540
+include/Unk_main_vtable_005D6140.h	Unk_main_vtable_005D6140();  // ctor code.bin:002A2EE8
+include/Unk_main_vtable_005D6184.h	Unk_main_vtable_005D6184();  // ctor code.bin:0018B220 code.bin:00225598 code.bin:002277CC code.bin:00241610 code.bin:00265204 code.bin:0026D504 code.bin:0026E970 code.bin:0052FB30 code.bin:0052FBC4 code.bin:005304DC code.bin:005305DC
+include/Unk_main_vtable_005D6184.h	Unk_main_vtable_005D6184(u32 a1, u32 a2);  // ctor code.bin:003B6960
+include/Unk_main_vtable_005D6430.h	Unk_main_vtable_005D6430();  // ctor code.bin:001C16CC
+include/Unk_main_vtable_005D6430.h	Unk_main_vtable_005D6430(u32 a1, u32 a2);  // ctor code.bin:004268C8
+include/Unk_main_vtable_005D6470.h	Unk_main_vtable_005D6470();  // ctor code.bin:0023793C code.bin:00501540
+include/Unk_main_vtable_005D64F0.h	Unk_main_vtable_005D64F0(u32 a1);  // ctor code.bin:00238968
+include/Unk_main_vtable_005D6524.h	Unk_main_vtable_005D6524(u32 a1);  // ctor code.bin:00239270
+include/Unk_main_vtable_005D6524.h	Unk_main_vtable_005D6524(u32 a1, u32 a2);  // ctor code.bin:002392DC
+include/Unk_main_vtable_005D66D0.h	Unk_main_vtable_005D66D0();  // ctor code.bin:0020704C code.bin:0022A210 code.bin:0022A7BC code.bin:0022A8C0 code.bin:0022B220 code.bin:0023A75C code.bin:00240A0C code.bin:0024ACE0 code.bin:00255C34 code.bin:0025A040 code.bin:0025A378 code.bin:0025B17C code.bin:0025C574 code.bin:00275B80 code.bin:0027689C code.bin:00276A54 code.bin:0027B56C
+include/Unk_main_vtable_005D66D0.h	Unk_main_vtable_005D66D0(u32 a1, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18);  // ctor code.bin:0024C4F4
+include/Unk_main_vtable_005D6B90.h	Unk_main_vtable_005D6B90();  // ctor code.bin:00179360 code.bin:00205C0C code.bin:00240AAC code.bin:00241248 code.bin:0029F54C code.bin:004EEBF4 code.bin:004EEC50
+include/Unk_main_vtable_005D6BA0.h	Unk_main_vtable_005D6BA0();  // ctor code.bin:0024FB08
+include/Unk_StructorLayouts.h	Unk_main_vtable_005D6C50();  // ctor code.bin:002503EC
+include/Unk_main_vtable_005D6F64.h	Unk_main_vtable_005D6F64();  // ctor code.bin:00237CF4 code.bin:0025DD48
+include/Unk_main_vtable_005D7668.h	Unk_main_vtable_005D7668();  // ctor code.bin:00269320 code.bin:00423A04
+include/Unk_main_vtable_005D78D4.h	Unk_main_vtable_005D78D4();  // ctor code.bin:0026D5D4
+include/Unk_main_vtable_005D81E4.h	Unk_main_vtable_005D81E4(u32 a1);  // ctor code.bin:0023CE14
+include/Unk_main_vtable_005D888C.h	Unk_main_vtable_005D888C();  // ctor code.bin:00171FEC
+include/Unk_main_vtable_005D8AFC.h	Unk_main_vtable_005D8AFC();  // ctor code.bin:002166F4 code.bin:0027C810 code.bin:00530F80
+include/Unk_main_vtable_005D8B54.h	Unk_main_vtable_005D8B54();  // ctor code.bin:0027CFA8
+include/Unk_main_vtable_005D9134.h	Unk_main_vtable_005D9134();  // ctor code.bin:0028A1D4
+include/Unk_main_vtable_005D93F0.h	Unk_main_vtable_005D93F0();  // ctor code.bin:00269218
+include/Unk_main_vtable_005D9C90.h	Unk_main_vtable_005D9C90();  // ctor code.bin:00501540
+include/Unk_main_vtable_005D9D28.h	Unk_main_vtable_005D9D28();  // ctor code.bin:00163B70
+include/Unk_main_vtable_005D9F98.h	Unk_main_vtable_005D9F98(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5);  // ctor code.bin:0029875C
+include/Unk_main_vtable_005DA4DC.h	Unk_main_vtable_005DA4DC();  // ctor code.bin:0029F04C
+include/Unk_main_vtable_005DA5B4.h	Unk_main_vtable_005DA5B4();  // ctor code.bin:001712C8 code.bin:001849DC code.bin:0029F5B0 code.bin:0029F668 code.bin:0029F738
+include/Unk_main_vtable_005DA5B4.h	Unk_main_vtable_005DA5B4(u32 a1);  // ctor code.bin:00185E38
+include/Unk_main_vtable_005DA7C0.h	Unk_main_vtable_005DA7C0();  // ctor code.bin:00211EE0 code.bin:002A1F28 code.bin:002A20A8 code.bin:002A212C
+include/Unk_main_vtable_005DA864.h	Unk_main_vtable_005DA864(u32 a1);  // ctor code.bin:002A3DE0
+include/Unk_main_vtable_005DA864.h	Unk_main_vtable_005DA864(u32 a1, u32 a2);  // ctor code.bin:0022429C
+include/Unk_main_vtable_005DA894.h	Unk_main_vtable_005DA894();  // ctor code.bin:0017F448 code.bin:001862A0 code.bin:0018BF64 code.bin:0018E4D8
+include/Unk_main_vtable_005DA8C4.h	Unk_main_vtable_005DA8C4();  // ctor code.bin:00227F58
+include/Unk_main_vtable_005DA924.h	Unk_main_vtable_005DA924(u32 a1, u32 a2);  // ctor code.bin:0022429C
+include/Unk_main_vtable_005DAAC8.h	Unk_main_vtable_005DAAC8();  // ctor code.bin:00179BDC
+include/Unk_main_vtable_005DAAC8.h	Unk_main_vtable_005DAAC8(u32 a1);  // ctor code.bin:00163E84
+include/Unk_main_vtable_005DAC48.h	Unk_main_vtable_005DAC48();  // ctor code.bin:00173718 code.bin:00272F0C code.bin:002A7D14
+include/Unk_main_vtable_005DAC58.h	Unk_main_vtable_005DAC58(u32 a1);  // ctor code.bin:002AEEF0
+include/Unk_main_vtable_005DAD0C.h	Unk_main_vtable_005DAD0C();  // ctor code.bin:00179D04 code.bin:00245D38 code.bin:0028FE44 code.bin:0028FE8C
+include/Unk_main_vtable_005DAD0C.h	Unk_main_vtable_005DAD0C(u32 a1);  // ctor code.bin:0020B948 code.bin:00237B84 code.bin:00243218
+include/Unk_main_vtable_005DAD0C.h	Unk_main_vtable_005DAD0C(u32 a1, u32 a2);  // ctor code.bin:002A3124
+include/Unk_main_vtable_005DADA0.h	Unk_main_vtable_005DADA0();  // ctor code.bin:0010F64C
+include/Unk_main_vtable_005DAE24.h	Unk_main_vtable_005DAE24();  // ctor code.bin:002BAF7C
+include/Unk_main_vtable_005DAE24.h	Unk_main_vtable_005DAE24(u32 a1, u32 a2);  // ctor code.bin:002BAF30
+include/Unk_main_vtable_005DAE34.h	Unk_main_vtable_005DAE34();  // ctor code.bin:002BC4F8
+include/Unk_main_vtable_005DAEF0.h	Unk_main_vtable_005DAEF0();  // ctor code.bin:002BCDCC
+include/Unk_main_vtable_005DB034.h	Unk_main_vtable_005DB034();  // ctor code.bin:002C1EB4
+include/Unk_main_vtable_005DB638.h	Unk_main_vtable_005DB638(u32 a1, u32 a2);  // ctor code.bin:002F3A48
+include/Unk_main_vtable_005DB818.h	Unk_main_vtable_005DB818();  // ctor code.bin:005414D4
+include/Unk_main_vtable_005DB83C.h	Unk_main_vtable_005DB83C();  // ctor code.bin:002FCE60
+include/Unk_main_vtable_005DB8C8.h	Unk_main_vtable_005DB8C8();  // ctor code.bin:002F08DC
+include/Unk_main_vtable_005DB91C.h	Unk_main_vtable_005DB91C();  // ctor code.bin:002FFE44
+include/Unk_main_vtable_005DBDAC.h	Unk_main_vtable_005DBDAC();  // ctor code.bin:001666DC
+include/Unk_main_vtable_005DBEA4.h	Unk_main_vtable_005DBEA4(u32 a1, u32 a2);  // ctor code.bin:003231F0
+include/Unk_main_vtable_005DBED8.h	Unk_main_vtable_005DBED8();  // ctor code.bin:00166904
+include/Unk_main_vtable_005DC1FC.h	Unk_main_vtable_005DC1FC();  // ctor code.bin:0014A214
+include/Unk_main_vtable_005DC360.h	Unk_main_vtable_005DC360();  // ctor code.bin:001278A0
+include/main/Unk_main_vtable_005DC398.h	Unk_main_vtable_005DC398();  // ctor code.bin:0017ABB8 code.bin:0032F7C8 code.bin:0033042C code.bin:00336D4C
+include/Unk_main_vtable_005DC3D4.h	Unk_main_vtable_005DC3D4();  // ctor code.bin:00174D9C
+include/Unk_main_vtable_005DC484.h	Unk_main_vtable_005DC484();  // ctor code.bin:001278A0
+include/Unk_main_vtable_005DC49C.h	Unk_main_vtable_005DC49C();  // ctor code.bin:001278A0
+include/Unk_StructorLayouts.h	Unk_main_vtable_005DC5AC();  // ctor code.bin:00135F04
+include/Unk_main_vtable_005DC5F0.h	Unk_main_vtable_005DC5F0();  // ctor code.bin:004EFE08
+include/Unk_main_vtable_005DC668.h	Unk_main_vtable_005DC668();  // ctor code.bin:003336EC
+include/Unk_main_vtable_005DC704.h	Unk_main_vtable_005DC704();  // ctor code.bin:00180E3C
+include/Unk_main_vtable_005DC980.h	Unk_main_vtable_005DC980();  // ctor code.bin:002F08DC
+include/Unk_main_vtable_005DCC40.h	Unk_main_vtable_005DCC40();  // ctor code.bin:0033D494 code.bin:0033D4F8 code.bin:0033E0A8 code.bin:0033E0F0
+include/Unk_main_vtable_005DCC40.h	Unk_main_vtable_005DCC40(u32 a1, u32 a2);  // ctor code.bin:0033DF9C
+include/main/Unk_main_vtable_005D4794.h	Unk_main_vtable_005DCF84(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2);  // ctor code.bin:00343E14
+include/Unk_main_vtable_005DD064.h	Unk_main_vtable_005DD064(u32 a1);  // ctor code.bin:003478B4
+include/Unk_main_vtable_005DD084.h	Unk_main_vtable_005DD084();  // ctor code.bin:00348CE0 code.bin:00352240
+include/Unk_main_vtable_005DD0C0.h	Unk_main_vtable_005DD0C0(u32 a1, u32 a2);  // ctor code.bin:0034A7D4
+include/Unk_main_vtable_005DD22C.h	Unk_main_vtable_005DD22C(u32 a1);  // ctor code.bin:0034FCE8
+include/Unk_main_vtable_005DD23C.h	Unk_main_vtable_005DD23C(u32 a1);  // ctor code.bin:00350148
+include/Unk_main_vtable_005DD3D4.h	Unk_main_vtable_005DD3D4(u32 a1, u32 a2);  // ctor code.bin:00354D94
+include/Unk_main_vtable_005DD408.h	Unk_main_vtable_005DD408(u32 a1, u32 a2);  // ctor code.bin:0035766C
+include/Unk_main_vtable_005DD470.h	Unk_main_vtable_005DD470();  // ctor code.bin:00360914
+include/Unk_main_vtable_005DD480.h	Unk_main_vtable_005DD480();  // ctor code.bin:00360D70
+include/Unk_main_vtable_005DD480.h	Unk_main_vtable_005DD480(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6);  // ctor code.bin:00360D30
+include/Unk_main_vtable_005DD490.h	Unk_main_vtable_005DD490();  // ctor code.bin:00361064
+include/Unk_main_vtable_005DD3D4.h	Unk_main_vtable_005DD4A0();  // ctor code.bin:003631A8
+include/Unk_main_vtable_005DD4B0.h	Unk_main_vtable_005DD4B0();  // ctor code.bin:00364F64
+include/Unk_main_vtable_005DD4D0.h	Unk_main_vtable_005DD4D0(u32 a1);  // ctor code.bin:00366CE4
+include/Unk_main_vtable_005DD4E0.h	Unk_main_vtable_005DD4E0();  // ctor code.bin:0011C57C code.bin:0036B980
+include/Unk_main_vtable_005DD4E0.h	Unk_main_vtable_005DD534();  // ctor code.bin:0036BF04
+include/Unk_main_vtable_005DD6AC.h	Unk_main_vtable_005DD6AC();  // ctor code.bin:00128C24
+include/Unk_main_vtable_005DD4E0.h	Unk_main_vtable_005DD708();  // ctor code.bin:00128F04
+include/Unk_main_vtable_005DD7A4.h	Unk_main_vtable_005DD7A4(u32 a1);  // ctor code.bin:00129138
+include/Unk_main_vtable_005DD974.h	Unk_main_vtable_005DD990(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5);  // ctor code.bin:0017BEAC
+include/Unk_main_vtable_005DD974.h	Unk_main_vtable_005DDA20();  // ctor code.bin:00374BF0
+include/Unk_main_vtable_005DD974.h	Unk_main_vtable_005DDA20(u32 a1);  // ctor code.bin:00394E08 code.bin:003A0BB4
+include/Unk_main_vtable_005DDA50.h	Unk_main_vtable_005DDA50();  // ctor code.bin:00375814
+include/Unk_main_vtable_005DDBD0.h	Unk_main_vtable_005DDBD0();  // ctor code.bin:0037F23C
+include/Unk_main_vtable_005DDC08.h	Unk_main_vtable_005DDC08();  // ctor code.bin:003809E0
+include/Unk_main_vtable_005DDC24.h	Unk_main_vtable_005DDC24();  // ctor code.bin:00381B00
+include/Unk_main_vtable_005DDC4C.h	Unk_main_vtable_005DDC4C();  // ctor code.bin:00381CBC
+include/Unk_main_vtable_005DDCA0.h	Unk_main_vtable_005DDCA0();  // ctor code.bin:00382944
+include/Unk_main_vtable_005DDCC8.h	Unk_main_vtable_005DDCC8();  // ctor code.bin:00383CC4
+include/Unk_main_vtable_005DDF40.h	Unk_main_vtable_005DDF40();  // ctor code.bin:00392B68
+include/Unk_main_vtable_005DDF40.h	Unk_main_vtable_005DDF40(u32 a1, u32 a2);  // ctor code.bin:00392AB4
+include/Unk_main_vtable_005DDFBC.h	Unk_main_vtable_005DDFBC();  // ctor code.bin:00395C80
+include/Unk_main_vtable_005DDFD8.h	Unk_main_vtable_005DDFD8();  // ctor code.bin:003961F0
+include/Unk_main_vtable_005DDFFC.h	Unk_main_vtable_005DDFFC();  // ctor code.bin:0039B818
+include/Unk_StructorLayouts.h	Unk_main_vtable_005DE108();  // ctor code.bin:0039BC80
+include/Unk_main_vtable_005DE154.h	Unk_main_vtable_005DE154(u32 a1, Unk_main_vtable_005DD6AC *a2);  // ctor code.bin:0039DDB4
+include/Unk_main_vtable_005DE154.h	Unk_main_vtable_005DE154(u32 a1, u32 a2);  // ctor code.bin:0039DBEC code.bin:0039DCC4
+include/Unk_main_vtable_005DE1FC.h	Unk_main_vtable_005DE1FC();  // ctor code.bin:00389250 code.bin:0039FF74
+include/Unk_main_vtable_005DE230.h	Unk_main_vtable_005DE230();  // ctor code.bin:003A10E0
+include/Unk_main_vtable_005DE3AC.h	Unk_main_vtable_005DE3AC();  // ctor code.bin:0011E2C4
+include/Unk_main_vtable_005DE3AC.h	Unk_main_vtable_005DE3AC(u32 a1, u32 a2);  // ctor code.bin:0011E8FC
+include/Unk_main_vtable_005DE3BC.h	Unk_main_vtable_005DE3BC(u32 a1);  // ctor code.bin:0012B5B0 code.bin:003A5CA4 code.bin:003A5D30
+include/Unk_main_vtable_005DE3CC.h	Unk_main_vtable_005DE3CC(u32 a1, u32 a2);  // ctor code.bin:003A7070
+include/Unk_main_vtable_005DE400.h	Unk_main_vtable_005DE400(u32 a1);  // ctor code.bin:003A736C
+include/Unk_main_vtable_005DE400.h	Unk_main_vtable_005DE400(u32 a1, u32 a2);  // ctor code.bin:0011E970 code.bin:0011EA14
+include/Unk_main_vtable_005DE440.h	Unk_main_vtable_005DE440();  // ctor code.bin:0010AA50
+include/Unk_StructorLayouts.h	Unk_main_vtable_005DE59C();  // ctor code.bin:00112120
+include/Unk_StructorLayouts.h	Unk_main_vtable_005DE60C();  // ctor code.bin:00112098
+include/Unk_main_vtable_005DE6D8.h	Unk_main_vtable_005DE6D8();  // ctor code.bin:00112354
+include/Unk_main_vtable_005DE6F4.h	Unk_main_vtable_005DE6F4();  // ctor code.bin:0041FA3C code.bin:0041FA74 code.bin:0041FE8C code.bin:0041FEC4
+include/Unk_main_vtable_005DE7DC.h	Unk_main_vtable_005DE7DC(u32 a1, u32 a2);  // ctor code.bin:003B0208
+include/Unk_main_vtable_005DE7EC.h	Unk_main_vtable_005DE7EC();  // ctor code.bin:003B0520 code.bin:003B0570
+include/Unk_main_vtable_005DE80C.h	Unk_main_vtable_005DE80C();  // ctor code.bin:0012BE2C
+include/Unk_main_vtable_005DE81C.h	Unk_main_vtable_005DE81C();  // ctor code.bin:0012BEAC
+include/Unk_main_vtable_005DE82C.h	Unk_main_vtable_005DE82C(u32 a1);  // ctor code.bin:0011F11C
+include/Unk_main_vtable_005DE83C.h	Unk_main_vtable_005DE83C();  // ctor code.bin:0012BEEC
+include/Unk_main_vtable_005DE84C.h	Unk_main_vtable_005DE84C(u32 a1);  // ctor code.bin:0011F1F0
+include/Unk_main_vtable_005DE8B0.h	Unk_main_vtable_005DE8B0();  // ctor code.bin:0010ACEC
+include/Unk_main_vtable_005DE8D4.h	Unk_main_vtable_005DE8D4();  // ctor code.bin:003B5758
+include/Unk_main_vtable_005DE8D4.h	Unk_main_vtable_005DE8D4(u32 a1);  // ctor code.bin:0011F62C code.bin:003B57B8
+include/Unk_main_vtable_005DE8D4.h	Unk_main_vtable_005DE8D4(u32 a1, u32 a2);  // ctor code.bin:0012C288
+include/Unk_main_vtable_005DE8E8.h	Unk_main_vtable_005DE8E8(u32 a1);  // ctor code.bin:0011F698
+include/Unk_main_vtable_005DE8F8.h	Unk_main_vtable_005DE8F8();  // ctor code.bin:0012C310
+include/Unk_main_vtable_005DE9F4.h	Unk_main_vtable_005DE9F4();  // ctor code.bin:0056AF60
+include/Unk_main_vtable_005DEA20.h	Unk_main_vtable_005DEA20();  // ctor code.bin:003B9F78 code.bin:003BA070
+include/Unk_main_vtable_005DEDC0.h	Unk_main_vtable_005DEDC0();  // ctor code.bin:00112AD4
+include/Unk_main_vtable_005DEDE0.h	Unk_main_vtable_005DEDE0(u32 a1);  // ctor code.bin:003CA6B0 code.bin:003ED6B8
+include/Unk_main_vtable_005DF63C.h	Unk_main_vtable_005DF63C(u32 a1);  // ctor code.bin:001136C8
+include/Unk_main_vtable_005DF66C.h	Unk_main_vtable_005DF66C(u32 a1, u32 a2);  // ctor code.bin:00409534 code.bin:00409574
+include/Unk_main_vtable_005DF6A8.h	Unk_main_vtable_005DF6A8(u32 a1);  // ctor code.bin:0040A2E0
+include/Unk_main_vtable_005DF6A8.h	Unk_main_vtable_005DF6A8(u32 a1, u32 a2);  // ctor code.bin:0040A3B4
+include/Unk_main_vtable_005DF6B8.h	Unk_main_vtable_005DF6B8(u32 a1, u32 a2);  // ctor code.bin:0040A930
+include/Unk_main_vtable_005DF704.h	Unk_main_vtable_005DF704(u32 a1, u32 a2, f32 f0, f32 f1);  // ctor code.bin:0040F228
+include/Unk_main_vtable_005DF718.h	Unk_main_vtable_005DF718();  // ctor code.bin:0040F2B8
+include/Unk_main_vtable_005DF758.h	Unk_main_vtable_005DF758();  // ctor code.bin:00409CF8 code.bin:00416DA4
+include/Unk_main_vtable_005DF8C0.h	Unk_main_vtable_005DF8C0(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // ctor code.bin:00418C6C
+include/Unk_main_vtable_005DF8E0.h	Unk_main_vtable_005DF8E0();  // ctor code.bin:004F0EA8 code.bin:004F0EB8
+include/Unk_main_vtable_005DF8F0.h	Unk_main_vtable_005DF8F0();  // ctor code.bin:004F0F5C code.bin:004F0F6C
+include/Unk_main_vtable_005DF900.h	Unk_main_vtable_005DF900();  // ctor code.bin:004F1000 code.bin:004F1010
+include/Unk_main_vtable_005DF96C.h	Unk_main_vtable_005DF96C();  // ctor code.bin:0041A854
+include/Unk_main_vtable_005DF9EC.h	Unk_main_vtable_005DF9EC(u32 a1, u32 a2);  // ctor code.bin:0041CF28
+include/Unk_main_vtable_005DF9FC.h	Unk_main_vtable_005DF9FC(u32 a1, u32 a2);  // ctor code.bin:0041D720
+include/Unk_main_vtable_005DFBD4.h	Unk_main_vtable_005DFBD4();  // ctor code.bin:00421B5C
+include/Unk_main_vtable_005DFBD4.h	Unk_main_vtable_005DFBD4(u32 a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7);  // ctor code.bin:004303C4
+include/Unk_main_vtable_005DFBE4.h	Unk_main_vtable_005DFBE4();  // ctor code.bin:0010BD98
+include/Unk_main_vtable_005DFC08.h	Unk_main_vtable_005DFC08();  // ctor code.bin:00423778
+include/Unk_main_vtable_005DFD18.h	Unk_main_vtable_005DFD18();  // ctor code.bin:00428008
+include/Unk_main_vtable_005DFD50.h	Unk_main_vtable_005DFD50();  // ctor code.bin:00428E90
+include/Unk_main_vtable_005DFE00.h	Unk_main_vtable_005DFE00(u32 a1);  // ctor code.bin:0042D2F0
+include/Unk_main_vtable_005DFE10.h	Unk_main_vtable_005DFE10();  // ctor code.bin:0042D510
+include/Unk_main_vtable_005DFE5C.h	Unk_main_vtable_005DFE5C();  // ctor code.bin:0010C41C
+include/Unk_main_vtable_005DFF50.h	Unk_main_vtable_005DFF50();  // ctor code.bin:0010C640
+include/Unk_main_vtable_005E001C.h	Unk_main_vtable_005E001C(u32 a1, u32 a2);  // ctor code.bin:00432B80
+include/Unk_main_vtable_005E015C.h	Unk_main_vtable_005E015C();  // ctor code.bin:0043440C
+include/Unk_main_vtable_005E0194.h	Unk_main_vtable_005E0194();  // ctor code.bin:0043615C
+include/Unk_main_vtable_005E02A4.h	Unk_main_vtable_005E02A4();  // ctor code.bin:0010CA48
+include/Unk_main_vtable_005E02E8.h	Unk_main_vtable_005E02E8();  // ctor code.bin:0043A1B4
+include/Unk_main_vtable_005E02F8.h	Unk_main_vtable_005E02F8(u32 a1, u32 a2);  // ctor code.bin:0043A614
+include/Unk_main_vtable_005E0348.h	Unk_main_vtable_005E0348();  // ctor code.bin:0043CCC8
+include/Unk_main_vtable_005E03F4.h	Unk_main_vtable_005E03F4();  // ctor code.bin:0010CACC
+include/Unk_main_vtable_005E0404.h	Unk_main_vtable_005E0404();  // ctor code.bin:00114B50
+include/Unk_main_vtable_005E04B0.h	Unk_main_vtable_005E04B0();  // ctor code.bin:00114FD0
+include/Unk_main_vtable_005E0504.h	Unk_main_vtable_005E0504();  // ctor code.bin:00442864
+include/Unk_main_vtable_005E0554.h	Unk_main_vtable_005E0554();  // ctor code.bin:001208A4
+include/Unk_main_vtable_005E0554.h	Unk_main_vtable_005E0554(u32 a1);  // ctor code.bin:00448C04
+include/Unk_main_vtable_005E05DC.h	Unk_main_vtable_005E05DC();  // ctor code.bin:004492F4
+include/Unk_main_vtable_005E0610.h	Unk_main_vtable_005E0610();  // ctor code.bin:0044AA4C
+include/Unk_main_vtable_005E069C.h	Unk_main_vtable_005E069C(u32 a1, u32 a2);  // ctor code.bin:0012D814
+include/Unk_main_vtable_005E0C94.h	Unk_main_vtable_005E0C94();  // ctor code.bin:0046480C
+include/Unk_main_vtable_005E0D68.h	Unk_main_vtable_005E0D68();  // ctor code.bin:00466248
+include/main/Unk_main_vtable_005E0E28.h	Unk_main_vtable_005E0E28();  // ctor code.bin:00468F78
+include/main/Unk_main_vtable_005E0EE0.h	Unk_main_vtable_005E0EE0(u32 a1);  // ctor code.bin:0046B7D8
+include/Unk_main_vtable_005E0EF0.h	Unk_main_vtable_005E0EF0();  // ctor code.bin:0046C134
+include/Unk_main_vtable_005E1014.h	Unk_main_vtable_005E1014();  // ctor code.bin:0047D8F4
+include/Unk_main_vtable_005E1144.h	Unk_main_vtable_005E1144();  // ctor code.bin:0047EFB4
+include/Unk_main_vtable_005E117C.h	Unk_main_vtable_005E117C();  // ctor code.bin:0047F84C
+include/Unk_main_vtable_005E1BAC.h	Unk_main_vtable_005E1BAC();  // ctor code.bin:0049E4E8
+include/main/Unk_main_vtable_005E1C5C.h	Unk_main_vtable_005E1C5C();  // ctor code.bin:004A55F0

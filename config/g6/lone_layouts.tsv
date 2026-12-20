@@ -1,0 +1,214 @@
+header	function	evidence
+include/main/Unk_sub_main_0014FD54_Arg0.h	0x0014FD54	unlinked
+include/main/Unk_sub_main_001E75B0_Arg0.h	0x001E75B0	unlinked
+include/main/Unk_sub_main_001E75B0_Arg0_0.h	0x001E75B0	unlinked
+include/main/Unk_sub_main_001E75B0_Arg0_0_0.h	0x001E75B0	unlinked
+include/main/Unk_sub_main_001F60A4_Arg0.h	0x001F60A4	unlinked
+include/main/Unk_sub_main_001F60A4_Arg0_0.h	0x001F60A4	unlinked
+include/main/Unk_sub_main_0032A0B0_Arg0.h	0x0032A0B0	unlinked
+include/main/Unk_sub_main_0032A0B0_Arg0_Arr.h	0x0032A0B0	unlinked
+include/main/Unk_sub_main_0032A2BC_Arg0.h	0x0032A2BC	unlinked
+include/main/Unk_sub_main_0032A2BC_Arg0_Arr.h	0x0032A2BC	unlinked
+include/main/Unk_sub_main_0032A6F8_Arg0.h	0x0032A6F8	unlinked
+include/main/Unk_sub_main_0032A6F8_Arg0_0.h	0x0032A6F8	unlinked
+include/main/Unk_sub_main_0033C77C_Arg0.h	0x0033C77C	unlinked
+include/main/Unk_sub_main_0034D854_Arg0.h	0x0034D854	unlinked
+include/main/Unk_sub_main_0035E840_Arg0.h	0x0035E840	unlinked
+include/main/Unk_sub_main_0035E840_temp_r0_2.h	0x0035E840	cluster of 1
+include/main/Unk_sub_main_0035E840_temp_r0_2_0.h	0x0035E840	cluster of 1
+include/main/Unk_sub_main_0035E840_temp_r4.h	0x0035E840	cluster of 1
+include/main/Unk_sub_main_00382704_Arg0.h	0x00382704	unlinked
+include/main/Unk_sub_main_0038C348_Arg0.h	0x0038C348	unlinked
+include/main/Unk_sub_main_0038CFB8_Arg0.h	0x0038CFB8	unlinked
+include/main/Unk_sub_main_00393FC8_Arg0.h	0x00393FC8	unlinked
+include/main/Unk_sub_main_00393FC8_Arg0_0.h	0x00393FC8	unlinked
+include/main/Unk_sub_main_00396CE8_Arg0.h	0x00396CE8	unlinked
+include/main/Unk_sub_main_003A0A70_Arg0.h	0x003A0A70	unlinked
+include/main/Unk_sub_main_003A0A70_Arg0_0.h	0x003A0A70	unlinked
+include/main/Unk_sub_main_003B138C_Arg0.h	0x003B138C	unlinked
+include/main/Unk_sub_main_003CCBEC_Arg1.h	0x003CCBEC	unlinked
+include/main/Unk_sub_main_003CCBEC_temp_r0.h	0x003CCBEC	cluster of 1
+include/main/Unk_sub_main_003D40EC_Arg0.h	0x003D40EC	unlinked
+include/main/Unk_sub_main_003D40EC_Arg0_4.h	0x003D40EC	unlinked
+include/main/Unk_sub_main_003D40EC_temp_r4.h	0x003D40EC	cluster of 1
+include/main/Unk_sub_main_003F06F0_Arg0.h	0x003F06F0	unlinked
+include/main/Unk_sub_main_003F0968_Arg0.h	0x003F0968	unlinked
+include/main/Unk_sub_main_003F0968_Arg1.h	0x003F0968	unlinked
+include/main/Unk_sub_main_003F151C_Arg0.h	0x003F151C	unlinked
+include/main/Unk_sub_main_003F4B54_Arg0.h	0x003F4B54	unlinked
+include/main/Unk_sub_main_003FE2FC_Arg0.h	0x003FE2FC	unlinked
+include/main/Unk_sub_main_003FF174_Arg0.h	0x003FF174	unlinked
+include/main/Unk_sub_main_003FF4A0_Arg0.h	0x003FF4A0	unlinked
+include/main/Unk_sub_main_004024C8_Arg0.h	0x004024C8	unlinked
+include/main/Unk_sub_main_00410B04_Arg0.h	0x00410B04	unlinked
+include/main/Unk_sub_main_0041E51C_Arg0.h	0x0041E51C	unlinked
+include/main/Unk_sub_main_0043F5AC_Arg0.h	0x0043F5AC	unlinked
+include/main/Unk_sub_main_0044E42C_temp_r4.h	0x0044E42C	cluster of 1
+include/main/Unk_sub_main_0044E68C_temp_r4.h	0x0044E68C	cluster of 1
+include/main/Unk_sub_main_00462938_Arg0.h	0x00462938	unlinked
+include/main/Unk_sub_main_004658A8_Arg0.h	0x004658A8	unlinked
+include/main/Unk_sub_main_0046A974_Arg0.h	0x0046A974	unlinked
+include/main/Unk_sub_main_0046A974_Arg0_14.h	0x0046A974	unlinked
+include/main/Unk_sub_main_0046A974_Arg0_14_0.h	0x0046A974	unlinked
+include/main/Unk_sub_main_004BCE4C_Arg0.h	0x004BCE4C	unlinked
+include/main/Unk_sub_main_004BCE4C_Arg0_0.h	0x004BCE4C	unlinked
+include/main/Unk_sub_main_004C6060_Arg0.h	0x004C6060	unlinked
+include/main/Unk_sub_main_004C68D0_Arg1.h	0x004C68D0	unlinked
+include/main/Unk_sub_main_004CF3B8_Arg0.h	0x004CF3B8	unlinked
+include/main/Unk_sub_main_004E4FFC_Arg0.h	0x004E4FFC	unlinked
+include/main/Unk_sub_main_004E7328_Arg0.h	0x004E7328	unlinked
+include/DllBag/Unk_sub_DllBag_000142D4_Arg0.h	DllBag:0x000142D4	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_00053760_Arg0.h	DllBattle:0x00053760	unlinked
+include/DllBattle/Unk_sub_DllBattle_00053760_Arg1.h	DllBattle:0x00053760	unlinked
+include/DllBattle/Unk_sub_DllBattle_00056FA0_Arg0.h	DllBattle:0x00056FA0	unlinked
+include/DllBattle/Unk_sub_DllBattle_00056FA0_Arg1.h	DllBattle:0x00056FA0	unlinked
+include/DllBattle/Unk_sub_DllBattle_000D0670_Arg0.h	DllBattle:0x000D0670	unlinked
+include/DllBox/Unk_sub_DllBox_0001F514_Arg0.h	DllBox:0x0001F514	cluster of 1
+include/DllField/Unk_sub_DllField_00020040_Arg0.h	DllField:0x00020040	unlinked
+include/DllField/Unk_sub_DllField_00020040_Arg1.h	DllField:0x00020040	unlinked
+include/DllField/Unk_sub_DllField_00072F3C_Arg0.h	DllField:0x00072F3C	unlinked
+include/DllField/Unk_sub_DllField_0008F9DC_Arg1.h	DllField:0x0008F9DC	unlinked
+include/DllField/Unk_sub_DllField_0008F9DC_Arg2.h	DllField:0x0008F9DC	unlinked
+include/DllField/Unk_sub_DllField_00096B70_Arg0.h	DllField:0x00096B70	unlinked
+include/DllField/Unk_sub_DllField_00096B70_Arg0_8.h	DllField:0x00096B70	unlinked
+include/DllField/Unk_sub_DllField_000B82F8_Arg0.h	DllField:0x000B82F8	unlinked
+include/DllField/Unk_sub_DllField_000C1928_Arg0.h	DllField:0x000C1928	unlinked
+include/DllField/Unk_sub_DllField_000E0AC8_Arg1.h	DllField:0x000E0AC8	unlinked
+include/DllField/Unk_sub_DllField_000E0AC8_Arg1_0.h	DllField:0x000E0AC8	unlinked
+include/DllFieldDemo/Unk_sub_DllFieldDemo_000020CC_Arg0.h	DllFieldDemo:0x000020CC	cluster of 1
+include/DllHologramMail/Unk_sub_DllHologramMail_0000C284_Arg0.h	DllHologramMail:0x0000C284	cluster of 1
+include/DllLangSelect/Unk_sub_DllLangSelect_00001030_Arg0.h	DllLangSelect:0x00001030	cluster of 1
+include/DllPoke3Select/Unk_sub_DllPoke3Select_00004614_Arg0.h	DllPoke3Select:0x00004614	cluster of 1
+include/DllPorocCase/Unk_sub_DllPorocCase_0000DEE0_Arg0.h	DllPorocCase:0x0000DEE0	cluster of 1
+include/DllPssMainMenu/Unk_sub_DllPssMainMenu_0000234C_Arg0.h	DllPssMainMenu:0x0000234C	unlinked
+include/DllPssMainMenu/Unk_sub_DllPssMainMenu_0000234C_temp_r0.h	DllPssMainMenu:0x0000234C	cluster of 1
+include/DllPuzzle/Unk_sub_DllPuzzle_0000BEC8_Arg0.h	DllPuzzle:0x0000BEC8	cluster of 1
+include/DllSangoIntro/Unk_sub_DllSangoIntro_00006B90_Arg0.h	DllSangoIntro:0x00006B90	cluster of 1
+include/DllSangoStaffroll/Unk_sub_DllSangoStaffroll_00005804_Arg0.h	DllSangoStaffroll:0x00005804	cluster of 1
+include/DllSangoZukan/Unk_sub_DllSangoZukan_000277D8_Arg0.h	DllSangoZukan:0x000277D8	cluster of 1
+include/DllSecretBaseQR/Unk_sub_DllSecretBaseQR_0000237C_Arg0.h	DllSecretBaseQR:0x0000237C	unlinked
+include/DllSkyTrip/Unk_sub_DllSkyTrip_0000C6AC_Arg0.h	DllSkyTrip:0x0000C6AC	cluster of 1
+include/DllTitle/Unk_sub_DllTitle_0001B784_temp_r0.h	DllTitle:0x0001B784	cluster of 1
+include/DllTitle/Unk_sub_DllTitle_0001B784_temp_r0_C.h	DllTitle:0x0001B784	cluster of 1
+include/DllTitle/Unk_sub_DllTitle_0001B784_temp_r0_C_0.h	DllTitle:0x0001B784	cluster of 1
+include/DllUSSecretBase/Unk_sub_DllUSSecretBase_00002FA4_Arg1.h	DllUSSecretBase:0x00002FA4	cluster of 1
+include/DllUSSecretBase/Unk_sub_DllUSSecretBase_00002FA4_Arg1_4.h	DllUSSecretBase:0x00002FA4	cluster of 1
+include/DllUSSecretBase/Unk_sub_DllUSSecretBase_00002FF4_Arg1.h	DllUSSecretBase:0x00002FF4	cluster of 1
+include/DllUSSecretBase/Unk_sub_DllUSSecretBase_00002FF4_Arg1_4.h	DllUSSecretBase:0x00002FF4	cluster of 1
+include/DllUSSecretBase/Unk_sub_DllUSSecretBase_00003044_Arg1.h	DllUSSecretBase:0x00003044	cluster of 1
+include/DllUSSecretBase/Unk_sub_DllUSSecretBase_00003044_Arg1_4.h	DllUSSecretBase:0x00003044	cluster of 1
+include/DllUSSecretBase/Unk_sub_DllUSSecretBase_00007EF0_Arg0.h	DllUSSecretBase:0x00007EF0	cluster of 1
+include/DllVSDemo/Unk_sub_DllVSDemo_00002BD8_Arg0.h	DllVSDemo:0x00002BD8	cluster of 1
+include/DllVSDemo/Unk_sub_DllVSDemo_00002BD8_temp_r0.h	DllVSDemo:0x00002BD8	cluster of 1
+include/DllVSDemo/Unk_sub_DllVSDemo_00002BD8_temp_r0_0.h	DllVSDemo:0x00002BD8	cluster of 1
+include/main/Unk_sub_main_00462C20_Arg0.h	0x00462C20	unlinked
+include/main/Unk_sub_main_004854D4_Arg1.h	0x004854D4	unlinked
+include/DllUSGymFlight/Unk_sub_DllUSGymFlight_00000340_Arg0.h	DllUSGymFlight:0x00000340	cluster of 1
+include/DllUSSecretBase/Unk_sub_DllUSSecretBase_0000EA48_Arg1.h	DllUSSecretBase:0x0000EA48	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_000C80F4_Arg3.h	DllBattle:0x000C80F4	unlinked
+include/main/Unk_sub_main_0012BAFC_Arg0.h	0x0012BAFC	unlinked
+include/main/Unk_sub_main_0012BAFC_Arg0_0.h	0x0012BAFC	unlinked
+include/main/Unk_sub_main_0014B904_Arg0.h	0x0014B904	unlinked
+include/main/Unk_sub_main_0014B904_Arg0_0.h	0x0014B904	unlinked
+include/main/Unk_sub_main_0014F45C_Arg0.h	0x0014F45C	unlinked
+include/main/Unk_sub_main_002F40C4_Arg0.h	0x002F40C4	unlinked
+include/main/Unk_sub_main_00316BFC_Arg0.h	0x00316BFC	unlinked
+include/main/Unk_sub_main_00316BFC_Arg0_0.h	0x00316BFC	unlinked
+include/main/Unk_sub_main_00316C4C_Arg0.h	0x00316C4C	unlinked
+include/main/Unk_sub_main_00316C4C_Arg0_0.h	0x00316C4C	unlinked
+include/main/Unk_sub_main_00325054_Arg0.h	0x00325054	unlinked
+include/main/Unk_sub_main_00327BB0_Arg0.h	0x00327BB0	unlinked
+include/main/Unk_sub_main_00354F14_Arg0.h	0x00354F14	unlinked
+include/main/Unk_sub_main_00364270_Arg0.h	0x00364270	unlinked
+include/main/Unk_sub_main_0036512C_Arg0.h	0x0036512C	unlinked
+include/main/Unk_sub_main_003B303C_Arg0.h	0x003B303C	unlinked
+include/main/Unk_sub_main_003F0690_Arg0.h	0x003F0690	unlinked
+include/main/Unk_sub_main_003FE054_Arg0.h	0x003FE054	unlinked
+include/main/Unk_sub_main_003FE054_temp_r3.h	0x003FE054	cluster of 1
+include/main/Unk_sub_main_003FEE80_Arg0.h	0x003FEE80	unlinked
+include/main/Unk_sub_main_003FEE80_Arg0_34.h	0x003FEE80	unlinked
+include/main/Unk_sub_main_003FEE80_temp_r0.h	0x003FEE80	cluster of 1
+include/main/Unk_sub_main_0044F0EC_Arg0.h	0x0044F0EC	unlinked
+include/main/Unk_sub_main_0044F0EC_Arg0_4.h	0x0044F0EC	unlinked
+include/main/Unk_sub_main_0044F0EC_Arg0_8.h	0x0044F0EC	unlinked
+include/main/Unk_sub_main_00464560_Arg0.h	0x00464560	unlinked
+include/main/Unk_sub_main_00472840_Arg0.h	0x00472840	unlinked
+include/main/Unk_sub_main_00472840_temp_r0.h	0x00472840	cluster of 1
+include/main/Unk_sub_main_00472840_temp_r0_0.h	0x00472840	cluster of 1
+include/main/Unk_sub_main_0047A5C8_Arg1.h	0x0047A5C8	unlinked
+include/main/Unk_sub_main_0047F38C_Arg0.h	0x0047F38C	unlinked
+include/main/Unk_sub_main_0047F38C_Arg1.h	0x0047F38C	unlinked
+include/main/Unk_sub_main_0048DC30_Arg0.h	0x0048DC30	unlinked
+include/main/Unk_sub_main_0048DC30_temp_r0.h	0x0048DC30	cluster of 1
+include/main/Unk_sub_main_0048DC30_temp_r0_0.h	0x0048DC30	cluster of 1
+include/main/Unk_sub_main_0048DC30_temp_r0_3.h	0x0048DC30	cluster of 1
+include/main/Unk_sub_main_0048DC30_temp_r0_3_0.h	0x0048DC30	cluster of 1
+include/main/Unk_sub_main_004B2934_Arg0.h	0x004B2934	unlinked
+include/main/Unk_sub_main_004B2934_temp_r1.h	0x004B2934	cluster of 1
+include/main/Unk_sub_main_004B85C8_Arg4.h	0x004B85C8	unlinked
+include/main/Unk_sub_main_004B9300_Arg4.h	0x004B9300	unlinked
+include/main/Unk_sub_main_004B9378_Arg4.h	0x004B9378	unlinked
+include/main/Unk_sub_main_004B93E0_Arg4.h	0x004B93E0	unlinked
+include/main/Unk_sub_main_004BE8A0_Arg0.h	0x004BE8A0	unlinked
+include/main/Unk_sub_main_004C4EB4_Arg0.h	0x004C4EB4	unlinked
+include/main/Unk_sub_main_004C5FDC_Arg0.h	0x004C5FDC	unlinked
+include/main/Unk_sub_main_004C80E0_Arg0.h	0x004C80E0	unlinked
+include/main/Unk_sub_main_004C80E0_Arg0_Arr.h	0x004C80E0	unlinked
+include/main/Unk_sub_main_004C89BC_Arg0.h	0x004C89BC	unlinked
+include/main/Unk_sub_main_004DEBA4_Arg0.h	0x004DEBA4	unlinked
+include/main/Unk_sub_main_004E4730_Arg0.h	0x004E4730	cluster of 1
+include/main/Unk_sub_main_004E5208_Arg0.h	0x004E5208	unlinked
+include/main/Unk_sub_main_004E6288_Arg0.h	0x004E6288	unlinked
+include/main/Unk_sub_main_004E7268_Arg0.h	0x004E7268	unlinked
+include/main/Unk_sub_main_004E755C_Arg0.h	0x004E755C	unlinked
+include/main/Unk_sub_main_004E8F88_Arg0.h	0x004E8F88	unlinked
+include/main/Unk_sub_main_004E8F88_Arg0_Arr.h	0x004E8F88	unlinked
+include/main/Unk_sub_main_004E9E24_Arg0.h	0x004E9E24	unlinked
+include/main/Unk_sub_main_004EAE58_Arg0.h	0x004EAE58	unlinked
+include/main/Unk_sub_main_004EDC68_Arg0.h	0x004EDC68	unlinked
+include/main/Unk_sub_main_004EDCA0_Arg0.h	0x004EDCA0	unlinked
+include/DllBattle/Unk_sub_DllBattle_000BC104_temp_r4.h	DllBattle:0x000BC104	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_000CF7EC_Arg0.h	DllBattle:0x000CF7EC	unlinked
+include/DllBattle/Unk_sub_DllBattle_000CF7EC_Arg0_0.h	DllBattle:0x000CF7EC	unlinked
+include/DllBattle/Unk_sub_DllBattle_000CF7EC_temp_r0.h	DllBattle:0x000CF7EC	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_000CFC58_Arg0.h	DllBattle:0x000CFC58	unlinked
+include/DllField/Unk_sub_DllField_00025350_Arg0.h	DllField:0x00025350	unlinked
+include/DllField/Unk_sub_DllField_0007F14C_Arg0.h	DllField:0x0007F14C	unlinked
+include/DllField/Unk_sub_DllField_0007F14C_Arg2.h	DllField:0x0007F14C	unlinked
+include/DllField/Unk_sub_DllField_0009245C_Arg0.h	DllField:0x0009245C	unlinked
+include/DllField/Unk_sub_DllField_0009245C_Arg0_78.h	DllField:0x0009245C	unlinked
+include/DllSparring/Unk_sub_DllSparring_00016E28_Arg0.h	DllSparring:0x00016E28	cluster of 1
+include/DllSparring/Unk_sub_DllSparring_00016E28_temp_r0.h	DllSparring:0x00016E28	cluster of 1
+include/DllSparring/Unk_sub_DllSparring_00016E28_temp_r0_0.h	DllSparring:0x00016E28	cluster of 1
+include/DllTitle/Unk_sub_DllTitle_0001BEE0_Arg1.h	DllTitle:0x0001BEE0	cluster of 1
+include/DllTitle/Unk_sub_DllTitle_0001BEE0_Arg1_0.h	DllTitle:0x0001BEE0	cluster of 1
+include/DllTitle/Unk_sub_DllTitle_0001BEE0_Arg2.h	DllTitle:0x0001BEE0	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_000582DC_Arg0.h	DllBattle:0x000582DC	unlinked
+include/DllBattle/Unk_sub_DllBattle_00059378_Arg1.h	DllBattle:0x00059378	unlinked
+include/DllBattle/Unk_sub_DllBattle_0006165C_Arg0.h	DllBattle:0x0006165C	unlinked
+include/DllBattle/Unk_sub_DllBattle_0006165C_Arg1.h	DllBattle:0x0006165C	unlinked
+include/DllBattle/Unk_sub_DllBattle_0006165C_Arg2.h	DllBattle:0x0006165C	unlinked
+include/DllBattle/Unk_sub_DllBattle_00062210_Arg0.h	DllBattle:0x00062210	unlinked
+include/DllPssRuleSelect/Unk_sub_DllPssRuleSelect_000008E8_Arg0.h	DllPssRuleSelect:0x000008E8	unlinked
+include/DllPssRuleSelect/Unk_sub_DllPssRuleSelect_000008E8_temp_r0.h	DllPssRuleSelect:0x000008E8	cluster of 1
+include/DllPssRuleSelect/Unk_sub_DllPssRuleSelect_000008E8_temp_r0_0.h	DllPssRuleSelect:0x000008E8	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_0003A284_Arg0.h	DllBattle:0x0003A284	unlinked
+include/DllBattle/Unk_sub_DllBattle_0003F6C4_Arg0.h	DllBattle:0x0003F6C4	unlinked
+include/DllBattle/Unk_sub_DllBattle_00041A34_Arg0.h	DllBattle:0x00041A34	unlinked
+include/DllBattle/Unk_sub_DllBattle_00041A34_Arg0_190.h	DllBattle:0x00041A34	unlinked
+include/DllBattle/Unk_sub_DllBattle_0007A4C4_Arg0.h	DllBattle:0x0007A4C4	unlinked
+include/DllBattle/Unk_sub_DllBattle_0007A56C_Arg0.h	DllBattle:0x0007A56C	unlinked
+include/DllBattle/Unk_sub_DllBattle_0007A56C_Arg0_0.h	DllBattle:0x0007A56C	unlinked
+include/main/Unk_sub_main_001EBE5C_Arg0.h	0x001EBE5C	unlinked
+include/main/Unk_sub_main_004EA90C_Arg0.h	0x004EA90C	unlinked
+include/DllBattle/Unk_sub_DllBattle_000B5BF0_temp_r0_3.h	DllBattle:0x000B5BF0	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_000B93AC_temp_r0_3.h	DllBattle:0x000B93AC	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_000CDBCC_temp_r0_2.h	DllBattle:0x000CDBCC	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_000CDBCC_temp_r0_3.h	DllBattle:0x000CDBCC	cluster of 1
+include/main/Unk_sub_main_003B3D9C_Arg0.h	0x003B3D9C	unlinked
+include/main/Unk_sub_main_004C7214_Arg0.h	0x004C7214	unlinked
+include/main/Unk_sub_main_004D8594_Arg0.h	0x004D8594	unlinked
+include/DllBattle/Unk_sub_DllBattle_0003DA0C_Arg0.h	DllBattle:0x0003DA0C	unlinked
+include/DllBattle/Unk_sub_DllBattle_0003DA0C_temp_r4.h	DllBattle:0x0003DA0C	cluster of 1
+include/DllBattle/Unk_sub_DllBattle_0004263C_Arg0.h	DllBattle:0x0004263C	unlinked
+include/DllBattle/Unk_sub_DllBattle_0004263C_temp_r4.h	DllBattle:0x0004263C	cluster of 1

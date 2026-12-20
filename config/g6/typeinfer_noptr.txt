@@ -1,0 +1,2 @@
+# pointer members the lifted code copies integers into: kept u32 (typeinfer.py)
+Unk_DllSangoZukan_vtable_000310E0 0x1c  # autoport draft copies a 3-word value in

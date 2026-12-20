@@ -1,0 +1,754 @@
+{
+"ambiguous": {
+"code.bin:2FF2F8": "unresolved",
+"code.bin:4C9138": "unresolved"
+},
+"targets": {
+"DllBackGround:1834": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/DllBackGround/unsorted/f_DllBackGround_00001834.cpp",
+"src": "dwarf"
+},
+"DllBattle:29A98": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/unsorted/f_DllBattle_00029A98.cpp",
+"src": "dwarf"
+},
+"DllBattle:42448": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/BattleCtrlTrace.cpp",
+"src": "dwarf"
+},
+"DllBattle:459AC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/BattleCtrlTrace.cpp",
+"src": "dwarf"
+},
+"DllBattle:47314": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/BattleCtrlTrace.cpp",
+"src": "dwarf"
+},
+"DllBattle:478B8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/BattleCtrlTrace.cpp",
+"src": "dwarf"
+},
+"DllBattle:51210": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 3,
+"source": "src/DllBattle/unsorted/f_DllBattle_00051210.cpp",
+"src": "dwarf"
+},
+"DllBattle:5169C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/Unk_DllBattle_ByteReader.cpp",
+"src": "dwarf"
+},
+"DllBattle:56258": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/unsorted/f_DllBattle_00056258.cpp",
+"src": "dwarf"
+},
+"DllBattle:63DCC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/unsorted/f_DllBattle_00063DCC.cpp",
+"src": "dwarf"
+},
+"DllBattle:6F3F4": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/DllBattle/unsorted/f_DllBattle_0006F3F4.cpp",
+"src": "dwarf"
+},
+"DllBattle:72018": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/DllBattle/unsorted/f_DllBattle_00072018.cpp",
+"src": "dwarf"
+},
+"DllBattle:7466C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 4,
+"source": "src/DllBattle/Unk_DllBattle_vtable_000E57E0_C.cpp",
+"src": "dwarf"
+},
+"DllBattle:ADA30": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllBattle/unsorted/Twins.cpp",
+"src": "dwarf"
+},
+"DllBattle:D3B34": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/DllBattle/unsorted/ByteFill.cpp",
+"src": "dwarf"
+},
+"DllField:19E10": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllField/unsorted/f_DllField_00019E10.cpp",
+"src": "dwarf"
+},
+"DllField:1EFBC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllField/unsorted/f_DllField_0001EFBC.cpp",
+"src": "dwarf"
+},
+"DllField:70EEC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/DllField/unsorted/f_DllField_00070EEC.cpp",
+"src": "dwarf"
+},
+"DllField:8C078": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllField/unsorted/f_DllField_0008C078.cpp",
+"src": "dwarf"
+},
+"DllField:8F6EC": {
+"extra": 1,
+"pieces": [
+[
+1,
+2
+]
+],
+"receiver": 0,
+"regs": 3,
+"source": "src/DllField/Field36.cpp",
+"src": "dwarf"
+},
+"DllField:90314": {
+"extra": 1,
+"pieces": [
+[
+1,
+2
+]
+],
+"receiver": 0,
+"regs": 3,
+"source": "src/DllField/Field36.cpp",
+"src": "dwarf"
+},
+"DllField:9224C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/DllField/unsorted/f_DllField_0009224C.cpp",
+"src": "dwarf"
+},
+"DllField:C620C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllField/unsorted/f_DllField_000C620C.cpp",
+"src": "dwarf"
+},
+"DllField:D6E8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllField/unsorted/f_DllField_0000D6E8.cpp",
+"src": "dwarf"
+},
+"DllField:E5DC8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/DllField/unsorted/f_DllField_000E5DC8.cpp",
+"src": "dwarf"
+},
+"code.bin:327BA8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_00327BA8.cpp",
+"src": "dwarf"
+},
+"code.bin:33B918": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_0033B918.cpp",
+"src": "dwarf"
+},
+"code.bin:33B920": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_0033B920.cpp",
+"src": "dwarf"
+},
+"code.bin:33C38C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/Unk_Tiny65.cpp",
+"src": "dwarf"
+},
+"code.bin:33CA44": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_0033CA44.cpp",
+"src": "dwarf"
+},
+"code.bin:33E31C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_0033E31C.cpp",
+"src": "dwarf"
+},
+"code.bin:34AEC4": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 3,
+"source": "src/main/unsorted/Unk_WidgetList.cpp",
+"src": "dwarf"
+},
+"code.bin:34AF28": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 3,
+"source": "src/main/unsorted/Unk_WidgetList.cpp",
+"src": "dwarf"
+},
+"code.bin:34B278": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/Unk_WidgetList.cpp",
+"src": "dwarf"
+},
+"code.bin:34D304": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/Unk_Tiny65.cpp",
+"src": "dwarf"
+},
+"code.bin:35A4E0": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_0035A4E0.cpp",
+"src": "dwarf"
+},
+"code.bin:35E378": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_0035E378.cpp",
+"src": "dwarf"
+},
+"code.bin:361314": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_00361314.cpp",
+"src": "dwarf"
+},
+"code.bin:36131C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_0036131C.cpp",
+"src": "dwarf"
+},
+"code.bin:361EB4": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_00361EB4.cpp",
+"src": "dwarf"
+},
+"code.bin:363278": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_00363278.cpp",
+"src": "dwarf"
+},
+"code.bin:364258": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_00364258.cpp",
+"src": "dwarf"
+},
+"code.bin:3A0458": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/Twins.cpp",
+"src": "dwarf"
+},
+"code.bin:3A7FE0": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_003A7FE0.cpp",
+"src": "dwarf"
+},
+"code.bin:4028D0": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_004028D0.cpp",
+"src": "dwarf"
+},
+"code.bin:407EA8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_00407EA8.cpp",
+"src": "dwarf"
+},
+"code.bin:41B728": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_0041B728.cpp",
+"src": "dwarf"
+},
+"code.bin:41B738": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_0041B738.cpp",
+"src": "dwarf"
+},
+"code.bin:450AE4": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_00450AE4.cpp",
+"src": "dwarf"
+},
+"code.bin:4522B4": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/Twins.cpp",
+"src": "dwarf"
+},
+"code.bin:4670AC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_004670AC.cpp",
+"src": "dwarf"
+},
+"code.bin:4BE898": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004BE898.cpp",
+"src": "dwarf"
+},
+"code.bin:4C4CD8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C4CD8.cpp",
+"src": "dwarf"
+},
+"code.bin:4C4D44": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C4D44.cpp",
+"src": "dwarf"
+},
+"code.bin:4C4E10": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C4E10.cpp",
+"src": "dwarf"
+},
+"code.bin:4C4F08": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C4F08.cpp",
+"src": "dwarf"
+},
+"code.bin:4C5010": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C5010.cpp",
+"src": "dwarf"
+},
+"code.bin:4C5940": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C5940.cpp",
+"src": "dwarf"
+},
+"code.bin:4C6554": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C6554.cpp",
+"src": "dwarf"
+},
+"code.bin:4C655C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C655C.cpp",
+"src": "dwarf"
+},
+"code.bin:4C6580": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C6580.cpp",
+"src": "dwarf"
+},
+"code.bin:4C90BC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004C90BC.cpp",
+"src": "dwarf"
+},
+"code.bin:4CEEEC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004CEEEC.cpp",
+"src": "dwarf"
+},
+"code.bin:4CEF2C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004CEF2C.cpp",
+"src": "dwarf"
+},
+"code.bin:4CEF34": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004CEF34.cpp",
+"src": "dwarf"
+},
+"code.bin:4CF344": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004CF344.cpp",
+"src": "dwarf"
+},
+"code.bin:4D3620": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004D3620.cpp",
+"src": "dwarf"
+},
+"code.bin:4D3628": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004D3628.cpp",
+"src": "dwarf"
+},
+"code.bin:4DBFE8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004DBFE8.cpp",
+"src": "dwarf"
+},
+"code.bin:4DC020": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004DC020.cpp",
+"src": "dwarf"
+},
+"code.bin:4DC6C0": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004DC6C0.cpp",
+"src": "dwarf"
+},
+"code.bin:4DC6D0": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004DC6D0.cpp",
+"src": "dwarf"
+},
+"code.bin:4DC8B8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004DC8B8.cpp",
+"src": "dwarf"
+},
+"code.bin:4E3430": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E3430.cpp",
+"src": "dwarf"
+},
+"code.bin:4E34F0": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E34F0.cpp",
+"src": "dwarf"
+},
+"code.bin:4E496C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E496C.cpp",
+"src": "dwarf"
+},
+"code.bin:4E6F00": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E6F00.cpp",
+"src": "dwarf"
+},
+"code.bin:4E719C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E719C.cpp",
+"src": "dwarf"
+},
+"code.bin:4E7384": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E7384.cpp",
+"src": "dwarf"
+},
+"code.bin:4E738C": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E738C.cpp",
+"src": "dwarf"
+},
+"code.bin:4E7394": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E7394.cpp",
+"src": "dwarf"
+},
+"code.bin:4E73AC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E73AC.cpp",
+"src": "dwarf"
+},
+"code.bin:4E73B4": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E73B4.cpp",
+"src": "dwarf"
+},
+"code.bin:4E7428": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E7428.cpp",
+"src": "dwarf"
+},
+"code.bin:4E7554": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E7554.cpp",
+"src": "dwarf"
+},
+"code.bin:4E7698": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004E7698.cpp",
+"src": "dwarf"
+},
+"code.bin:4E7AF8": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 2,
+"source": "src/main/unsorted/sub_004E7AF8.cpp",
+"src": "dwarf"
+},
+"code.bin:4EA8EC": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004EA8EC.cpp",
+"src": "dwarf"
+},
+"code.bin:4EAB00": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004EAB00.cpp",
+"src": "dwarf"
+},
+"code.bin:4EAB20": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004EAB20.cpp",
+"src": "dwarf"
+},
+"code.bin:4ED984": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004ED984.cpp",
+"src": "dwarf"
+},
+"code.bin:4EE974": {
+"extra": 1,
+"pieces": [],
+"receiver": 1,
+"regs": 1,
+"source": "src/main/unsorted/sub_004EE974.cpp",
+"src": "dwarf"
+}
+}
+}

@@ -1,0 +1,7 @@
+# hierbase.py --drop default: classes whose base rewrite made a best draft worse (draft uses pad names / member types)
+Unk_main_vtable_005DC73C
+Unk_DllUSGymFire_vtable_000021E8
+Unk_DllPuzzle_vtable_0000F458
+# g6t925 12-19: best drafts got worse (D1/D0 drafts call the base dtor by hand; m_74 at the interface offset is used by 2 drafts)
+Unk_DllCommWaitVtable_0000115C
+Unk_DllGts_vtable_00020780

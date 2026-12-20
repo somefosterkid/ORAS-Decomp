@@ -1,0 +1,6 @@
+# g6t1006 ratchet: landed sources that store a vtable by hand through its judged-version (as-rev2) data symbol.
+# honest.py missed them until 12-19 (it read only config.CONFIG's vtable addresses). Both are out of work scope
+# (nn::nex LiteByteStream<20> dtor, nn::boss TaskQuery member dtor). honest.py reports them as 'ratchet' and does
+# not fail on them; any other file with the trick fails. Fix each with the class's own destructor, then delete its line.
+src/main/generated/tiny_001.cpp	0x002294D4 &data_005D5F40 (LiteByteStream<20> vtable)
+src/main/landlint/main_002C278C.cpp	0x002C278C &data_005DB044 (nn::boss::TaskQuery vtable at +4)

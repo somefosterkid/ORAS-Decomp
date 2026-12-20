@@ -1,0 +1,354 @@
+{
+"Unk_DllBattleMatch_vtable_00020068": {
+"bound": 84,
+"human": true,
+"n": 33,
+"sizeof32": 84,
+"status": "agree",
+"via": "Unk_DllBattleMatch_vtable_0001F1CC"
+},
+"Unk_DllConfig_vtable_0000463C": {
+"bound": 8,
+"human": false,
+"n": 2,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllConfig_vtable_000045E4"
+},
+"Unk_DllField_vtable_0010A848": {
+"bound": 1688,
+"human": false,
+"n": 1,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllField_vtable_00107254"
+},
+"Unk_DllField_vtable_0010AA40": {
+"bound": 1180,
+"human": true,
+"n": 1,
+"sizeof32": 1180,
+"status": "agree",
+"via": "Unk_DllField_vtable_0010A9FC"
+},
+"Unk_DllField_vtable_0010AA50": {
+"bound": 56,
+"human": true,
+"n": 17,
+"sizeof32": 56,
+"status": "agree",
+"via": "Unk_DllField_vtable_0010AB3C"
+},
+"Unk_DllField_vtable_0010ABCC": {
+"bound": 24,
+"human": false,
+"n": 4,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllField_vtable_0010AC74"
+},
+"Unk_DllField_vtable_0010B06C": {
+"bound": 220,
+"human": false,
+"n": 2,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllField_vtable_0010A998"
+},
+"Unk_DllHologramMail_vtable_0000EDA4": {
+"bound": 252,
+"human": true,
+"n": 1,
+"sizeof32": 252,
+"status": "agree",
+"via": "Unk_DllHologramMail_vtable_0000F04C"
+},
+"Unk_DllLiveCup_vtable_0000C13C": {
+"bound": 76,
+"human": false,
+"n": 11,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllLiveCup_vtable_0000BDFC"
+},
+"Unk_DllPokeListVtable_00012954": {
+"bound": 12,
+"human": false,
+"n": 4,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllPokeListVtable_00012964"
+},
+"Unk_DllStatus_vtable_000113A8": {
+"bound": 8,
+"human": false,
+"n": 8,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllStatus_vtable_00011230"
+},
+"Unk_DllTownmap_vtable_0000F12C": {
+"bound": 4,
+"human": false,
+"n": 7,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllTownmap_vtable_0000F340"
+},
+"Unk_DllTownmap_vtable_0000F150": {
+"bound": 4,
+"human": false,
+"n": 3,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllTownmap_vtable_0000F340"
+},
+"Unk_DllWazaOboe_vtable_000079F0": {
+"bound": 28,
+"human": false,
+"n": 5,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllWazaOboe_vtable_0000797C"
+},
+"Unk_main_vtable_005D4794": {
+"bound": 32,
+"human": true,
+"n": 8,
+"sizeof32": 32,
+"status": "agree",
+"via": "Unk_DllBattleHouseConnectVtable_00002184"
+},
+"Unk_main_vtable_005D47C0": {
+"bound": 24,
+"human": true,
+"n": 15,
+"sizeof32": 24,
+"status": "agree",
+"via": "Unk_main_vtable_005DF144"
+},
+"Unk_main_vtable_005D4C80": {
+"bound": 88,
+"human": true,
+"n": 1,
+"sizeof32": 4,
+"status": "smaller",
+"via": "Unk_main_vtable_005D4D04"
+},
+"Unk_main_vtable_005D4CA4": {
+"bound": 48,
+"human": false,
+"n": 1,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_main_vtable_005D4D28"
+},
+"Unk_main_vtable_005D5238": {
+"bound": 752,
+"human": true,
+"n": 1,
+"sizeof32": 120,
+"status": "smaller",
+"via": "Unk_main_vtable_005D7B18"
+},
+"Unk_main_vtable_005D5F88": {
+"bound": 68,
+"human": false,
+"n": 2,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_main_vtable_005D9D5C"
+},
+"Unk_main_vtable_005D6B90": {
+"bound": 32,
+"human": true,
+"n": 1,
+"sizeof32": 32,
+"status": "agree",
+"via": "Unk_main_vtable_005DA7C0"
+},
+"Unk_main_vtable_005D7688": {
+"bound": 560,
+"human": true,
+"n": 1,
+"sizeof32": 1112,
+"status": "bigger",
+"via": "Unk_main_vtable_005D5DD0"
+},
+"Unk_main_vtable_005D8850": {
+"bound": 96,
+"human": false,
+"n": 1,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_main_vtable_005D6A8C"
+},
+"Unk_main_vtable_005D96E0": {
+"bound": 92,
+"human": true,
+"n": 1,
+"sizeof32": 92,
+"status": "agree",
+"via": "Unk_main_vtable_005D8BF0"
+},
+"Unk_main_vtable_005DC1A4": {
+"bound": 88,
+"human": false,
+"n": 1,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_main_vtable_005DC1C4"
+},
+"Unk_main_vtable_005DC704": {
+"bound": 68,
+"human": true,
+"n": 3,
+"sizeof32": 68,
+"status": "agree",
+"via": "Unk_main_vtable_005DC6A4"
+},
+"Unk_main_vtable_005DC9E8": {
+"bound": 24,
+"human": false,
+"n": 1,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_main_vtable_005DCAFC"
+},
+"Unk_main_vtable_005DCC80": {
+"bound": 132,
+"human": true,
+"n": 4,
+"sizeof32": 132,
+"status": "agree",
+"via": "Unk_DllHologramMail_vtable_0000EEDC"
+},
+"Unk_main_vtable_005DCCE8": {
+"bound": 116,
+"human": false,
+"n": 55,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_DllDialogCommon_vtable_00001248"
+},
+"Unk_main_vtable_005DD084": {
+"bound": 108,
+"human": true,
+"n": 1,
+"sizeof32": 108,
+"status": "agree",
+"via": "Unk_DllField_vtable_00107218"
+},
+"Unk_main_vtable_005DD470": {
+"bound": 8,
+"human": true,
+"n": 6,
+"sizeof32": 8,
+"status": "agree",
+"via": "Unk_DllPokeListVtable_00012B34"
+},
+"Unk_main_vtable_005DD480": {
+"bound": 20,
+"human": true,
+"n": 9,
+"sizeof32": 20,
+"status": "agree",
+"via": "Unk_DllConfig_vtable_00004608"
+},
+"Unk_main_vtable_005DD65C": {
+"bound": 44,
+"human": false,
+"n": 1,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_main_vtable_005DD4E0"
+},
+"Unk_main_vtable_005DD9E4": {
+"bound": 16,
+"human": true,
+"n": 3,
+"sizeof32": 8,
+"status": "smaller",
+"via": "Unk_main_vtable_005DDC4C"
+},
+"Unk_main_vtable_005DDF5C": {
+"bound": 176,
+"human": false,
+"n": 1,
+"sizeof32": null,
+"status": "generated",
+"via": "Unk_main_vtable_005DDA9C"
+},
+"Unk_main_vtable_005DDFFC": {
+"bound": 380,
+"human": true,
+"n": 1,
+"sizeof32": 120,
+"status": "smaller",
+"via": "Unk_main_vtable_005E118C"
+},
+"Unk_main_vtable_005DE1FC": {
+"bound": 516,
+"human": true,
+"n": 1,
+"sizeof32": 4,
+"status": "smaller",
+"via": "Unk_main_vtable_005DDF5C"
+},
+"Unk_main_vtable_005DE3CC": {
+"bound": 240,
+"human": true,
+"n": 1,
+"sizeof32": 152,
+"status": "smaller",
+"via": "Unk_main_vtable_005DF938"
+},
+"Unk_main_vtable_005DE8D4": {
+"bound": 16,
+"human": true,
+"n": 1,
+"sizeof32": 16,
+"status": "agree",
+"via": "Unk_main_vtable_005DE89C"
+},
+"Unk_main_vtable_005DFFBC": {
+"bound": 16,
+"human": true,
+"n": 2,
+"sizeof32": 16,
+"status": "agree",
+"via": "Unk_main_vtable_005E001C"
+},
+"Unk_main_vtable_005E0E38": {
+"bound": 4296,
+"human": true,
+"n": 1,
+"sizeof32": 4296,
+"status": "agree",
+"via": "Unk_main_vtable_005E0E70"
+},
+"Unk_main_vtable_005E0FD0": {
+"bound": 108,
+"human": true,
+"n": 1,
+"sizeof32": 44,
+"status": "smaller",
+"via": "Unk_main_vtable_005E1144"
+},
+"Unk_main_vtable_005E118C": {
+"bound": 380,
+"human": true,
+"n": 1,
+"sizeof32": 384,
+"status": "bigger",
+"via": "Unk_main_vtable_005E1318"
+},
+"Unk_main_vtable_005E1BF4": {
+"bound": 8276,
+"human": true,
+"n": 2,
+"sizeof32": 4,
+"status": "smaller",
+"via": "Unk_main_vtable_005E1BAC"
+}
+}

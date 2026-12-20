@@ -1,0 +1,160 @@
+{
+ "version": 1,
+ "doc": "docs/g6/IDIOMS.md g6t101 (worker-reported quirks); counts by tools/g6/quirkscan.py",
+ "rules": [
+  {
+   "id": "quirk.condmov_return_order",
+   "match": {
+    "asm_seq": [
+     "cmp rX, ...",
+     "mov<c1> r0, #A",
+     "mov<c2> r0, #B",
+     "bx lr"
+    ]
+   },
+   "action": {
+    "kind": "source_template",
+    "template": "if ({c1_cond}) return {A};\nreturn {B};",
+    "slots": [
+     "c1_cond",
+     "A",
+     "B"
+    ],
+    "tool": "tools/g6/quirkscan.py ret_split (return CMP; -> if (!CMP) return 0; return 1;)"
+   },
+   "why": "the cond-mov pair at a return follows the order of the source's returns: 'if (x != 0) return false; return true;' gives movne #0; moveq #1, 'return x == 0' (and !x, x ? 0 : 1, if (x == 0) return 1) gives moveq #1; movne #0; a store under the condition (strhle) keeps its if. Pool: 40 near-misses show it, 6 MATCH by the template (5 new + 1 listed)",
+   "probe": "tools/g6/probe_specs/condmov.py",
+   "evidence": [
+    "0x004C8848",
+    "DllPssAssistPower:0x00000BB8",
+    "DllPssRuleSelect:0x000023F8",
+    "DllTownmap:0x0000A580",
+    "DllUSGymFlight:0x000011C8",
+    "0x00417988 (probe d=0: if (a > 9998) return 0; t->m_2 = a; return 1;)"
+   ],
+   "confidence": "proved"
+  },
+  {
+   "id": "quirk.m2c_dropped_r0_arg",
+   "match": {
+    "asm_seq": [
+     "mov rS, r0 (callee-saved copy of the incoming r0)",
+     "bl X (r0 not written since entry)"
+    ]
+   },
+   "action": {
+    "kind": "source_template",
+    "template": "{callee}(arg0)",
+    "slots": [
+     "callee"
+    ],
+    "tool": "tools/g6/quirkscan.py arg0_fill: X() -> X(arg0) for callees declared (...)"
+   },
+   "why": "m2c writes a call whose argument is the untouched incoming r0 as X() (callee declared (...)); armcc then frees r0 early and saves the args in another order ('mov r5, r0; mov r4, r1' for the game's 'mov r4, r1; mov r5, r0'), or a D0 loads the vtable into r0 after the push. Passing arg0 gives the game's code: 22 of 1222 drafts with such a call MATCH (10 new), 92 more lose diffs",
+   "probe": "tools/g6/probe_specs/argsave.py",
+   "evidence": [
+    "0x0014F318",
+    "0x0014F350",
+    "0x0014F388",
+    "0x0014F800",
+    "0x0014FAE4",
+    "0x004D1A00",
+    "DllPoke3Select:0x00000928",
+    "DllUSSecretBase:0x000090B0"
+   ],
+   "confidence": "proved"
+  },
+  {
+   "id": "quirk.byte_flag_load",
+   "match": {
+    "asm_seq": [
+     "ldrb rX, [rB, #n]",
+     "cmp rX, #0"
+    ]
+   },
+   "action": {
+    "kind": "source_template",
+    "template": "*(u8 *)&{base}[{n}] (better: a u8 member)",
+    "slots": [
+     "base",
+     "n"
+    ],
+    "tool": "tools/g6/quirkscan.py byte_load: (char)p[1] -> (*(char *)&p[1])"
+   },
+   "why": "a u8 flag the game reads with ldrb + cmp #0; a draft that reads the word and casts ((char)p[1]) gives ldr + tst #0xff. Read the byte (a u8 member in a class). Pool: 40 near-misses, 6 MATCH (3 landed; 3 refused by portlint raw_offset: their drafts address bytes as (int)p + n)",
+   "evidence": [
+    "0x004B2A1C",
+    "DllContestPhoto:0x00001904",
+    "DllPhotoSaverSecretBase:0x00000594"
+   ],
+   "confidence": "proved"
+  },
+  {
+   "id": "quirk.d0_vtable_above_push",
+   "match": {
+    "asm_seq": [
+     "ldr r1, [pc, #vt]",
+     "push {r4, lr}",
+     "mov r4, r0",
+     "str r1, [r0]",
+     "bl X"
+    ]
+   },
+   "action": {
+    "kind": "flag",
+    "flags": "fpreg",
+    "also": "a real class: 'struct D { virtual ~D(); void Fin(); }; D::~D() { Fin(); }' (X takes this in r0)"
+   },
+   "why": "g6t49's d0early: the plain destructor under //@flags: fpreg. New (g6t101): the C-style form '*p = &vt; X(p); operator delete(p)' never hoists the load, under any flag set, and m2c's X() without this costs the r0; 239 near-miss drafts (mostly m2c) show it, 0 match by the flag alone: they need the class form (tools/g6/fpdtors.py once a header exists)",
+   "probe": "tools/g6/probe_specs/d0lit.py",
+   "evidence": [
+    "0x003612C4",
+    "DllWazaOmoidashi:0x000052D4 (probe d=1: struct A { virtual ~A(); }; struct B : A { virtual ~B() { Fin(); } }; struct D : B { ~D(); } under fpreg)"
+   ],
+   "confidence": "probe"
+  },
+  {
+   "id": "quirk.ctor_vtable_last",
+   "match": {
+    "asm_seq": [
+     "mov r1, #0",
+     "str r1, [r0, #4]",
+     "str r1, [r0, #8]",
+     "ldr r1, [pc, #vt]",
+     "str r1, [r0]"
+    ]
+   },
+   "action": {
+    "kind": "hint",
+    "text": "new T where T derives from a polymorphic base whose inline ctor zeroes the fields: struct B { B() : m_4(0), m_8(0) {} virtual void vf0(); }; struct T : B { T() {} }; (the base's vtable store is dead, T's comes last)"
+   },
+   "why": "an inlined ctor that stores its vtable AFTER zeroing the fields is a derived ctor over an inline base ctor; one class (init list or body) or a C-style fill loads the vtable first. 19 near-misses show it",
+   "probe": "tools/g6/probe_specs/ctorsched.py",
+   "evidence": [
+    "DllBattle:0x00002BD8 (probe d=1)",
+    "DllBattle:0x00003188",
+    "0x003070B4"
+   ],
+   "confidence": "probe"
+  },
+  {
+   "id": "quirk.non_tail_bl_pop",
+   "match": {
+    "asm_seq": [
+     "bl X",
+     "pop {..., pc}"
+    ]
+   },
+   "action": {
+    "kind": "give_up",
+    "text": "unsolved: armcc 4.1 tail-calls every form tried (IDIOMS g6t26 + 13 pool functions)"
+   },
+   "why": "the game keeps bl + pop {pc} where ours pops lr and branches; 13 near-misses (8 the other way); not solved",
+   "evidence": [
+    "0x00439BE0",
+    "0x003564A8"
+   ],
+   "confidence": "open"
+  }
+ ]
+}

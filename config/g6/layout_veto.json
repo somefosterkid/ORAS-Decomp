@@ -1,0 +1,133 @@
+{
+"DllBattle:20C2C": {
+"1": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"DllBattle:28414": {
+"1": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"DllBattle:58174": {
+"2": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"DllBattle:58368": {
+"2": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"DllFieldEventSkatePipe:12C0": {
+"0": [
+"Unk_main_vtable_005D47C0"
+]
+},
+"code.bin:12DA28": {
+"0": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"code.bin:12FC3C": {
+"0": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"code.bin:146464": {
+"0": [
+"Unk_main_vtable_005D66D0"
+]
+},
+"code.bin:1816F8": {
+"0": [
+"Unk_main_vtable_005DC704"
+]
+},
+"code.bin:1E6D04": {
+"0": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"code.bin:269674": {
+"0": [
+"Unk_main_vtable_005D50E0"
+]
+},
+"code.bin:3748B0": {
+"1": [
+"Unk_main_vtable_005DDA20"
+]
+},
+"code.bin:3749F4": {
+"1": [
+"Unk_main_vtable_005DDA20"
+]
+},
+"code.bin:3868E4": {
+"0": [
+"Unk_main_vtable_005DE1FC"
+]
+},
+"code.bin:386980": {
+"0": [
+"Unk_main_vtable_005DE1FC"
+]
+},
+"code.bin:394E08": {
+"1": [
+"Unk_main_vtable_005DDA20"
+]
+},
+"code.bin:3EB258": {
+"0": [
+"Unk_main_vtable_005D47C0"
+]
+},
+"code.bin:41EA1C": {
+"0": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"code.bin:41EBC4": {
+"2": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"code.bin:450B20": {
+"0": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"code.bin:451AB0": {
+"0": [
+"Unk_main_vtable_005DE89C"
+]
+},
+"code.bin:46BEC0": {
+"1": [
+"Unk_main_vtable_005DDA20"
+],
+"2": [
+"Unk_main_vtable_005DDA20"
+]
+},
+"code.bin:46C418": {
+"1": [
+"Unk_main_vtable_005DDA20"
+],
+"2": [
+"Unk_main_vtable_005DDA20"
+]
+},
+"code.bin:48B8D4": {
+"1": [
+"Unk_main_vtable_005DDA20"
+]
+},
+"code.bin:4C64B8": {
+"1": [
+"Unk_main_vtable_005D47C0"
+]
+}
+}

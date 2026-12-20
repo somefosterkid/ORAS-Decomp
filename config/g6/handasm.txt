@@ -1,0 +1,346 @@
+# handasm.txt (g6t539): functions genuinely written in assembly, left out of the words-left count (bin/words.py, tools/g6/roadmap.py).
+# columns (tab): where, group, evidence. Add a row ONLY when the game asm has a signature armcc cannot produce from C. Drafts stay untouched.
+# verified by capstone over the dumps (tools/g6/handasm_check.py); both games share these rows (same code in as/or rev2).
+DllTitle:0x00000850	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00000C38	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00001370	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00001F24	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00002DE4	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00003C38	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x000045C8	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x000049B0	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x000050E8	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00005C9C	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00006B5C	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x000079B0	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00008340	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00008728	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00008E60	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x00009A14	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x0000A8D4	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x0000B728	dlltitle_filter	push {r0,lr} only; r4-r11 written, never pushed/popped, exit pop {r0,pc}; caller 0x4560 saves r4-fp (all-caller-saved ABI)
+DllTitle:0x0000C33C	dlltitle_filter	no prologue; writes r4-r8 unsaved, leaf mov pc,lr; pc-relative table via sub ip,pc; called by 0xC8E8 which saves regs
+DllTitle:0x0000C8E8	dlltitle_filter	entry reads r3,r4,r6,r7,r8,sl before any write (args in callee-saved regs, non-AAPCS); inner push at +0x1DC
+0x0019CCB0	bignum_comba	16 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x0019CE7C	bignum_comba	16 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x0019CFF0	bignum_comba	36 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x0019D3BC	bignum_comba	36 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x0019D6BC	bignum_comba	64 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x0019DD48	bignum_comba	64 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x0019E264	bignum_comba	121 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x0019EE78	bignum_comba	121 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x0019F7CC	bignum_comba	82 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+0x001A10D8	bignum_comba	151 x (adds; adcs reg; adcs rZ,rZ,#0) 96-bit accumulator carry chains after umull; armcc never emits adcs-with-carry-in chains from C (g6t479 probed 8 C forms)
+# g6t652 thunks (tools/g6/handasm_scan.py + handasm_thunks.py, whole body checked)
+0x001AE620	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001AE638	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001AE650	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001AE668	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001AE680	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001AE698	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AE6B4	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AE8A4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AE8B8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AE8CC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AE8E0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AE8F4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AE908	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AE920	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AEADC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEAF0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEB04	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEB18	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEB2C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEB40	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AEB58	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AED04	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AED18	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AED2C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AED40	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AED54	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AED68	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AEE20	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEE34	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEE48	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEE5C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEE70	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEE84	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AEE9C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AEF44	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEF58	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEF6C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEF80	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEF94	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AEFA8	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AEFC0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF068	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF07C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF090	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF0A4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF0B8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF0CC	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF174	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF188	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF19C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF1B0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF1C4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF1D8	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF1F0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF2A8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF2BC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF2D0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF2E4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF2F8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF30C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF324	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF3CC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF3E0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF3F4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF408	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF41C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF430	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF4E8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF4FC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF510	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF524	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF538	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF54C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF564	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF60C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF620	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF634	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF648	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF65C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF670	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF688	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF730	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF744	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF758	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF76C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF780	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF794	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF83C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF850	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF864	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF878	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF88C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF8A0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AF948	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF95C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF970	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF984	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF998	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AF9AC	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001AFA4C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AFA60	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AFA74	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AFA88	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001AFA9C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B4C20	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001B4C38	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001B4C50	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001B4C68	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001B4C80	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001B4C98	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B4CB4	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B4EA4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B4EB8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B4ECC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B4EE0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B4EF4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B4F08	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B4F20	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B50DC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B50F0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5104	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5118	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B512C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5140	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5158	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5304	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5318	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B532C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5340	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5354	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5368	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5420	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5434	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5448	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B545C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5470	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5484	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B549C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5544	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5558	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B556C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5580	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5594	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B55A8	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B55C0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5668	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B567C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5690	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B56A4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B56B8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B56CC	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5774	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5788	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B579C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B57B0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B57C4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B57D8	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B57F0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B58A8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B58BC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B58D0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B58E4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B58F8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B590C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5924	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B59CC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B59E0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B59F4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5A08	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5A1C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5A30	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5AE8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5AFC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5B10	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5B24	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5B38	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5B4C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5B64	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5C0C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5C20	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5C34	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5C48	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5C5C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5C70	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5C88	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5D30	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5D44	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5D58	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5D6C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5D80	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5D94	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5E3C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5E50	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5E64	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5E78	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5E8C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5EA0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B5F48	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5F5C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5F70	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5F84	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5F98	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B5FAC	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001B604C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B6060	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B6074	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B6088	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001B609C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB220	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001BB238	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001BB250	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001BB268	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001BB280	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl.bl
+0x001BB298	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BB2B4	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BB4A4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB4B8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB4CC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB4E0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB4F4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB508	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BB520	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BB6DC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB6F0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB704	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB718	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB72C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB740	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BB758	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BB904	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB918	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB92C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB940	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB954	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BB968	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBA20	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBA34	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBA48	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBA5C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBA70	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBA84	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBA9C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBB44	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBB58	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBB6C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBB80	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBB94	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBBA8	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBBC0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBC68	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBC7C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBC90	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBCA4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBCB8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBCCC	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBD74	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBD88	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBD9C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBDB0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBDC4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBDD8	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBDF0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBEA8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBEBC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBED0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBEE4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBEF8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBF0C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBF24	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BBFCC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBFE0	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BBFF4	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC008	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC01C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC030	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BC0E8	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC0FC	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC110	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC124	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC138	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC14C	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BC164	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BC20C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC220	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC234	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC248	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC25C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC270	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BC288	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BC330	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC344	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC358	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC36C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC380	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC394	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BC43C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC450	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC464	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC478	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC48C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC4A0	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BC548	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC55C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC570	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC584	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC598	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC5AC	thunk_calleesaved	str lr,[sp,#-4]! ; bl ; add fp,#0x1000 ; bl ; sub fp,#0x1000 ; pop {pc}: r11 modified across calls, never saved (armcc cannot)
+0x001BC64C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC660	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC674	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC688	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x001BC69C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl

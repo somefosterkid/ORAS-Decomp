@@ -1,0 +1,1733 @@
+# fdata.py (g6t937): data globals the tree names; addresses + sizes only (no game bytes)
+global	module	addr	segment	size_est	ptr_sites	ptr_how	action	files	decls
+data_0000064C	DllGift	0000064C	text	9380	0	-	code-literal	1	code * x1
+data_00000738	DllPorocCase	00000738	text	E198	0	-	code-literal	1	code * x1
+data_000014ED	DllBattle	000014ED	text	4D7B	0	-	code-literal	1	int x1
+data_0000E548	DllHologramMail	0000E548	rodata	EF4	496	reloc	source-define	2	int x2
+data_0001100E	DllUSSecretBase	0001100E	rodata	12E	0	reloc	rom-extract	1	u8[] x1
+data_00011C34	DllBattle	00011C34	text	220	0	-	code-literal	1	u8[] x1
+data_0001DA88	DllGts	0001DA88	rodata	2808	477	reloc	source-define	2	u8[] x2
+data_00020290	DllGts	00020290	rodata	7D8	460	reloc	source-define	2	int x2
+data_0002C018	DllSangoZukan	0002C018	rodata	4	0	reloc	rom-extract	1	u32 x1
+data_000F409C	DllField	000F409C	rodata	8E8	0	reloc	rom-extract	1	u32[] x1
+data_000FC760	DllField	000FC760	rodata	F10	8	reloc	source-define	1	u8[] x1
+data_001092B0	code.bin	001092B0	text	768A0	0	-	code-literal	2	u8[] x2
+data_0017FB50	code.bin	0017FB50	text	17FF09	0	-	code-literal	2	int x2
+data_002FFA59	code.bin	002FFA59	text	799D3	0	-	code-literal	2	int x2
+data_0037942C	code.bin	0037942C	text	2001D0	0	-	code-literal	1	int x1
+data_0057A018	code.bin	0057A018	rodata	8F6	10	heur	source-define	2	s32 x2
+data_0057A90E	code.bin	0057A90E	rodata	B46	87	heur	source-define	1	u8[] x1
+data_0057B454	code.bin	0057B454	rodata	10	0	heur	rom-extract	1	u8[] x1
+data_0057B464	code.bin	0057B464	rodata	4	0	heur	rom-extract	1	int x1
+data_0057B468	code.bin	0057B468	rodata	70	6	heur	source-define	1	u16[] x1
+data_0057B4D8	code.bin	0057B4D8	rodata	240	0	heur	conflict	5	C u8[] x4;C Unk_main_vtable_005DD0E4_Row[] x1
+data_0057B718	code.bin	0057B718	rodata	250	0	heur	conflict	5	C u8[] x4;C Unk_main_vtable_005DD0E4_Row[] x1
+data_0057B968	code.bin	0057B968	rodata	64	0	heur	rom-extract	1	const u8[] x1
+data_0057B9CC	code.bin	0057B9CC	rodata	78	0	heur	rom-extract	1	const u8[] x1
+data_0057BA44	code.bin	0057BA44	rodata	140	0	heur	rom-extract	1	Unk_data_0057BA44[] x1
+data_0057BB84	code.bin	0057BB84	rodata	304	0	heur	rom-extract	4	C u8[] x4
+data_0057BE88	code.bin	0057BE88	rodata	3C	0	heur	rom-extract	2	Unk_data_0057BE88 x2
+data_0057BEC4	code.bin	0057BEC4	rodata	40	0	heur	rom-extract	2	C u8[] x2
+data_0057BF04	code.bin	0057BF04	rodata	10	0	heur	rom-extract	1	int x1
+data_0057BF14	code.bin	0057BF14	rodata	10	0	heur	rom-extract	1	int x1
+data_0057BF24	code.bin	0057BF24	rodata	78	0	heur	rom-extract	2	C u8[] x2
+data_0057BF9C	code.bin	0057BF9C	rodata	280	0	heur	rom-extract	1	s32 x1
+data_0057C21C	code.bin	0057C21C	rodata	42C	23	heur	source-define	2	Unk_Table16[] x2
+data_0057C648	code.bin	0057C648	rodata	3D54	229	heur	source-define	3	s32 x3
+data_0058039C	code.bin	0058039C	rodata	60	0	heur	rom-extract	4	C u8[] x4
+data_005803FC	code.bin	005803FC	rodata	4	0	heur	rom-extract	2	u32 x2
+data_00580400	code.bin	00580400	rodata	758	22	heur	conflict	7	C u8[] x4;s32 x1;Unk_Table20[] x1;C const Unk_main_Entry5[] x1
+data_00580B58	code.bin	00580B58	rodata	24	0	heur	rom-extract	4	C u8[] x4
+data_00580B7C	code.bin	00580B7C	rodata	41C	7	heur	source-define	1	u32[] x1
+data_00580F98	code.bin	00580F98	rodata	1B8	0	heur	rom-extract	1	s32 x1
+data_00581150	code.bin	00581150	rodata	A08	28	heur	source-define	1	s32 x1
+data_00581B58	code.bin	00581B58	rodata	F6	23	heur	source-define	2	Unk_MsgPathEntry[] x2
+data_00581C4E	code.bin	00581C4E	rodata	8	0	heur	rom-extract	2	const u8[] x2
+data_00581C56	code.bin	00581C56	rodata	4A	1	heur	source-define	2	const u8[] x2
+data_00581CA0	code.bin	00581CA0	rodata	8	0	heur	rom-extract	1	const u8[] x1
+data_00581CA8	code.bin	00581CA8	rodata	2AA	68	heur	source-define	4	C u8[] x4
+data_00581F52	code.bin	00581F52	rodata	3C	0	heur	rom-extract	2	const u16[] x2
+data_00581F8E	code.bin	00581F8E	rodata	3C	0	heur	rom-extract	2	const u16[] x2
+data_00581FCA	code.bin	00581FCA	rodata	3E	0	heur	rom-extract	2	const u16[] x2
+data_00582008	code.bin	00582008	rodata	14	0	heur	rom-extract	1	s32 x1
+data_0058201C	code.bin	0058201C	rodata	6A4	3	heur	source-define	1	Unk_data_0058201C[] x1
+data_005826C0	code.bin	005826C0	rodata	E64	160	heur	source-define	1	u8[] x1
+data_00583524	code.bin	00583524	rodata	2B8	0	heur	rom-extract	1	int x1
+data_005837DC	code.bin	005837DC	rodata	1B30	1	heur	conflict	3	u8[] x1;s32 x1;const Unk_Entry40[] x1
+data_0058530C	code.bin	0058530C	rodata	16	5	heur	source-define	2	const u16[] x2
+data_00585322	code.bin	00585322	rodata	5A	19	heur	source-define	2	const Unk_Cols10[] x2
+data_0058537C	code.bin	0058537C	rodata	1A	5	heur	source-define	2	const u16[] x2
+data_00585396	code.bin	00585396	rodata	D4E	370	heur	source-define	2	const u16[] x2
+data_005860E4	code.bin	005860E4	rodata	50C	29	heur	source-define	2	u16[] x2
+data_005865F0	code.bin	005865F0	rodata	240	9	heur	source-define	2	const Unk_Cols10[] x2
+data_00586830	code.bin	00586830	rodata	2B8	2	heur	source-define	1	Unk_sub_003C7CB8_Entry[] x1
+data_00586AE8	code.bin	00586AE8	rodata	6C	6	heur	conflict	17	Unk_data_00586AE8[] x16;const u8[] x1
+data_00586B54	code.bin	00586B54	rodata	CC	35	heur	source-define	5	C u8[] x5
+data_00586C20	code.bin	00586C20	rodata	94	0	heur	rom-extract	2	Unk_data_00586C20 x2
+data_00586CB4	code.bin	00586CB4	rodata	114	1	heur	source-define	2	f32[] x2
+data_00586DC8	code.bin	00586DC8	rodata	60	23	heur	source-define	1	const Unk_Handler[] x1
+data_00586E28	code.bin	00586E28	rodata	80	5	heur	source-define	2	const Unk_IdVal[] x2
+data_00586EA8	code.bin	00586EA8	rodata	10	0	heur	rom-extract	4	C u8[] x4
+data_00586EB8	code.bin	00586EB8	rodata	3A8	3	heur	source-define	4	C u8[] x4
+data_00587260	code.bin	00587260	rodata	F0	16	heur	source-define	1	s32 x1
+data_00587350	code.bin	00587350	rodata	D0	8	heur	source-define	2	const Unk_Pair16[] x2
+data_00587420	code.bin	00587420	rodata	238	28	heur	source-define	1	s32 x1
+data_00587658	code.bin	00587658	rodata	F78	1	heur	source-define	1	u8[] x1
+data_005885D0	code.bin	005885D0	rodata	DC	19	heur	source-define	1	s32 x1
+data_005886AC	code.bin	005886AC	rodata	60	0	heur	rom-extract	2	s32 x2
+data_0058870C	code.bin	0058870C	rodata	3E8	124	heur	source-define	1	s32 x1
+data_00588AF4	code.bin	00588AF4	rodata	60C	99	heur	source-define	7	Unk_data_00588AF4[] x7
+data_00589100	code.bin	00589100	rodata	20	0	heur	rom-extract	2	C u8[] x2
+data_00589120	code.bin	00589120	rodata	B78	77	heur	source-define	2	C u8[] x2
+data_00589C98	code.bin	00589C98	rodata	2C	4	heur	source-define	1	Unk_data_00589C98 x1
+data_00589CC4	code.bin	00589CC4	rodata	8	1	heur	source-define	2	C u8[] x2
+data_00589CCC	code.bin	00589CCC	rodata	20	0	heur	rom-extract	2	C u8[] x2
+data_00589CEC	code.bin	00589CEC	rodata	FA0	27	heur	source-define	2	C u8[] x2
+data_0058AC8C	code.bin	0058AC8C	rodata	9	0	heur	rom-extract	1	int x1
+data_0058AC95	code.bin	0058AC95	rodata	C0F	8	heur	source-define	2	C u8[] x2
+data_0058B8A4	code.bin	0058B8A4	rodata	4	0	heur	rom-extract	5	C u8[] x5
+data_0058B8A8	code.bin	0058B8A8	rodata	5C	0	heur	rom-extract	1	s32 x1
+data_0058B904	code.bin	0058B904	rodata	10	2	heur	source-define	1	s32 x1
+data_0058B914	code.bin	0058B914	rodata	10	0	heur	rom-extract	1	s32 x1
+data_0058B924	code.bin	0058B924	rodata	10	0	heur	rom-extract	1	s32 x1
+data_0058B934	code.bin	0058B934	rodata	90	6	heur	source-define	1	s32 x1
+data_0058B9C4	code.bin	0058B9C4	rodata	20	0	heur	rom-extract	2	u8[] x2
+data_0058B9E4	code.bin	0058B9E4	rodata	128	2	heur	source-define	4	C u8[] x4
+data_0058BB0C	code.bin	0058BB0C	rodata	998	27	heur	source-define	2	Unk_main_Table58BB0C x2
+data_0058C4A4	code.bin	0058C4A4	rodata	1864	3	heur	source-define	2	u8 x2
+data_0058DD08	code.bin	0058DD08	rodata	30C	38	heur	source-define	2	u8 x2
+data_0058E014	code.bin	0058E014	rodata	7CB0	122	heur	source-define	2	C u32[] x2
+data_00595CC4	code.bin	00595CC4	rodata	284C	585	heur	conflict	9	Unk_data_00595CC4 x8;u8[] x1
+data_00598510	code.bin	00598510	rodata	3FC	130	heur	source-define	2	int x2
+data_0059890C	code.bin	0059890C	rodata	78	15	heur	source-define	2	Unk_data_0059890C x2
+data_00598984	code.bin	00598984	rodata	9A0	358	heur	source-define	2	Unk_data_00598984 x2
+data_00599324	code.bin	00599324	rodata	F14	512	heur	conflict	5	s32 x4;C const char[] x1
+data_0059A238	code.bin	0059A238	rodata	10B8	604	heur	source-define	5	const u8[] x5
+data_0059B2F0	code.bin	0059B2F0	rodata	18B0	238	heur	source-define	2	Unk_Pair32 x2
+data_0059CBA0	code.bin	0059CBA0	rodata	418	151	heur	source-define	1	s32 x1
+data_0059CFB8	code.bin	0059CFB8	rodata	304	87	heur	source-define	10	const u8[] x10
+data_0059D2BC	code.bin	0059D2BC	rodata	C18	409	heur	source-define	5	C u8[] x5
+data_0059DED4	code.bin	0059DED4	rodata	643C	823	heur	source-define	2	C u8[] x2
+data_005A4310	code.bin	005A4310	rodata	440	0	heur	rom-extract	1	const float x1
+data_005A4750	code.bin	005A4750	rodata	D0	1	heur	source-define	1	Unk_data_005A4750 x1
+data_005A4820	code.bin	005A4820	rodata	604	15	heur	source-define	5	C u8[] x5
+data_005A4E24	code.bin	005A4E24	rodata	10	0	heur	rom-extract	1	s32 x1
+data_005A4E34	code.bin	005A4E34	rodata	30	0	heur	rom-extract	1	s32 x1
+data_005A4E64	code.bin	005A4E64	rodata	30	0	heur	rom-extract	1	s32 x1
+data_005A4E94	code.bin	005A4E94	rodata	10	0	heur	rom-extract	1	s32 x1
+data_005A4EA4	code.bin	005A4EA4	rodata	30	0	heur	rom-extract	1	s32 x1
+data_005A4ED4	code.bin	005A4ED4	rodata	728	14	heur	source-define	1	s32 x1
+data_005A55FC	code.bin	005A55FC	rodata	A0	7	heur	source-define	1	C u8[] x1
+data_005A569C	code.bin	005A569C	rodata	5C	0	heur	rom-extract	2	s32 x2
+data_005A56F8	code.bin	005A56F8	rodata	4	0	heur	rom-extract	2	f32 x2
+data_005A56FC	code.bin	005A56FC	rodata	4	0	heur	rom-extract	2	f32 x2
+data_005A5700	code.bin	005A5700	rodata	4	0	heur	rom-extract	2	f32 x2
+data_005A5704	code.bin	005A5704	rodata	4	0	heur	rom-extract	2	f32 x2
+data_005A5708	code.bin	005A5708	rodata	4	0	heur	rom-extract	2	f32 x2
+data_005A570C	code.bin	005A570C	rodata	30	0	heur	rom-extract	2	s32 x2
+data_005A573C	code.bin	005A573C	rodata	DC4	242	heur	source-define	2	C u8[] x2
+data_005A6500	code.bin	005A6500	rodata	88	34	heur	source-define	2	C u8[] x2
+data_005A6588	code.bin	005A6588	rodata	3D4	136	heur	source-define	2	C u8[] x2
+data_005A695C	code.bin	005A695C	rodata	1C0	0	heur	conflict	5	C u8[] x4;const u16[] x1
+data_005A6B1C	code.bin	005A6B1C	rodata	8F64	3081	heur	source-define	2	u16[] x2
+data_005AFA80	code.bin	005AFA80	rodata	2C	5	heur	source-define	2	const u8[] x2
+data_005AFAAC	code.bin	005AFAAC	rodata	2C	7	heur	source-define	2	const u8[] x2
+data_005AFAD8	code.bin	005AFAD8	rodata	138	21	heur	source-define	2	const u8[] x2
+data_005AFC10	code.bin	005AFC10	rodata	9C	1	heur	source-define	2	const u8[] x2
+data_005AFCAC	code.bin	005AFCAC	rodata	34	0	heur	rom-extract	2	const u8[] x2
+data_005AFCE0	code.bin	005AFCE0	rodata	8C	0	heur	rom-extract	2	const u8[] x2
+data_005AFD6C	code.bin	005AFD6C	rodata	20	0	heur	rom-extract	2	const u8[] x2
+data_005AFD8C	code.bin	005AFD8C	rodata	118	0	heur	rom-extract	2	s32 x2
+data_005AFEA4	code.bin	005AFEA4	rodata	32C	27	heur	source-define	2	s32 x2
+data_005B01D0	code.bin	005B01D0	rodata	394	59	heur	source-define	1	s32 x1
+data_005B0564	code.bin	005B0564	rodata	30C	11	heur	source-define	2	int x2
+data_005B0870	code.bin	005B0870	rodata	8	0	heur	rom-extract	1	s32 x1
+data_005B0878	code.bin	005B0878	rodata	20	0	heur	rom-extract	1	s32 x1
+data_005B0898	code.bin	005B0898	rodata	1E8	0	heur	rom-extract	1	s32 x1
+data_005B0A80	code.bin	005B0A80	rodata	304	8	heur	source-define	1	const u8[] x1
+data_005B0D84	code.bin	005B0D84	rodata	210	14	heur	source-define	2	C u8[] x2
+data_005B0F94	code.bin	005B0F94	rodata	8	0	heur	rom-extract	4	C u8[] x4
+data_005B0F9C	code.bin	005B0F9C	rodata	40	0	heur	rom-extract	4	C u8[] x4
+data_005B0FDC	code.bin	005B0FDC	rodata	C	0	heur	rom-extract	3	f32[] x3
+data_005B0FE8	code.bin	005B0FE8	rodata	C	0	heur	rom-extract	2	int x2
+data_005B0FF4	code.bin	005B0FF4	rodata	98	0	heur	rom-extract	2	int x2
+data_005B108C	code.bin	005B108C	rodata	2C80	3	heur	source-define	4	C u8[] x4
+data_005B3D0C	code.bin	005B3D0C	rodata	4	1	heur	source-define	5	C u8[] x5
+data_005B3D10	code.bin	005B3D10	rodata	17E	2	heur	source-define	5	C u8[] x5
+data_005B3E8E	code.bin	005B3E8E	rodata	15C6	3	heur	source-define	2	const u16[] x2
+data_005B5454	code.bin	005B5454	rodata	43E0	84	heur	source-define	5	C u8[] x5
+data_005B9834	code.bin	005B9834	rodata	104	5	heur	source-define	2	int x2
+data_005B9938	code.bin	005B9938	rodata	57C	13	heur	source-define	2	const u8[] x2
+data_005B9EB4	code.bin	005B9EB4	rodata	460	34	heur	source-define	1	s32 x1
+data_005BA314	code.bin	005BA314	rodata	88E	0	heur	rom-extract	1	s32 x1
+data_005BABA2	code.bin	005BABA2	rodata	3A2	0	heur	rom-extract	1	s32 x1
+data_005BAF44	code.bin	005BAF44	rodata	EFC	106	heur	source-define	1	s32 x1
+data_005BBE40	code.bin	005BBE40	rodata	34	10	heur	source-define	2	const u8[] x2
+data_005BBE74	code.bin	005BBE74	rodata	34	11	heur	source-define	2	const u8[] x2
+data_005BBEA8	code.bin	005BBEA8	rodata	34	10	heur	source-define	2	const u8[] x2
+data_005BBEDC	code.bin	005BBEDC	rodata	34	10	heur	source-define	2	const u8[] x2
+data_005BBF10	code.bin	005BBF10	rodata	34	7	heur	source-define	2	const u8[] x2
+data_005BBF44	code.bin	005BBF44	rodata	28	5	heur	source-define	2	const u8[] x2
+data_005BBF6C	code.bin	005BBF6C	rodata	28	3	heur	source-define	2	const u8[] x2
+data_005BBF94	code.bin	005BBF94	rodata	28	6	heur	source-define	2	const u8[] x2
+data_005BBFBC	code.bin	005BBFBC	rodata	28	3	heur	source-define	2	const u8[] x2
+data_005BBFE4	code.bin	005BBFE4	rodata	28	3	heur	source-define	2	const u8[] x2
+data_005BC00C	code.bin	005BC00C	rodata	28	0	heur	rom-extract	2	const u8[] x2
+data_005BC034	code.bin	005BC034	rodata	28	0	heur	rom-extract	2	const u8[] x2
+data_005BC05C	code.bin	005BC05C	rodata	28	0	heur	rom-extract	2	const u8[] x2
+data_005BC084	code.bin	005BC084	rodata	28	0	heur	rom-extract	2	const u8[] x2
+data_005BC0AC	code.bin	005BC0AC	rodata	28	0	heur	rom-extract	2	const u8[] x2
+data_005BC0D4	code.bin	005BC0D4	rodata	28	0	heur	rom-extract	2	const u8[] x2
+data_005BC0FC	code.bin	005BC0FC	rodata	F8	0	heur	rom-extract	2	const u8[] x2
+data_005BC1F4	code.bin	005BC1F4	rodata	104	0	heur	rom-extract	1	f32 x1
+data_005BC2F8	code.bin	005BC2F8	rodata	3404	221	heur	conflict	4	C u8[] x3;s32 x1
+data_005BF6FC	code.bin	005BF6FC	rodata	164CC	6849	heur	source-define	1	Unk_ByteCodec[] x1
+data_005D5BC8	code.bin	005D5BC8	rodata	378	201	heur	conflict	2	C u8[] x1;s32 x1
+data_005D5F40	code.bin	005D5F40	rodata	8C0	499	heur	source-define	2	C u8[] x2
+data_005D6800	code.bin	005D6800	rodata	1E8	105	heur	source-define	2	C u8[] x2
+data_005D69E8	code.bin	005D69E8	rodata	644	367	heur	source-define	2	C u8[] x2
+data_005D702C	code.bin	005D702C	rodata	1358	1105	heur	source-define	2	C u8[] x2
+data_005D8384	code.bin	005D8384	rodata	DF0	821	heur	source-define	2	C u8[] x2
+data_005D9174	code.bin	005D9174	rodata	1D0	102	heur	source-define	2	C u8[] x2
+data_005D9344	code.bin	005D9344	rodata	13EC	1121	heur	source-define	2	C u8[] x2
+data_005DA730	code.bin	005DA730	rodata	914	504	heur	source-define	5	C u8[] x5
+data_005DB044	code.bin	005DB044	rodata	24	7	heur	source-define	1	s32 x1
+data_005DB068	code.bin	005DB068	rodata	17C	84	heur	source-define	2	int x2
+data_005DB1E4	code.bin	005DB1E4	rodata	17E0	1378	heur	source-define	2	s32 x2
+data_005DC9C4	code.bin	005DC9C4	rodata	106C	927	heur	source-define	1	s32 x1
+data_005DDA30	code.bin	005DDA30	rodata	468	259	heur	source-define	4	C u8[] x4
+data_005DDE98	code.bin	005DDE98	rodata	ACC	606	heur	source-define	4	C u8[] x4
+data_005DE964	code.bin	005DE964	rodata	58	21	heur	source-define	2	u8[] x2
+data_005DE9BC	code.bin	005DE9BC	rodata	2F0	168	heur	conflict	5	C u8[] x4;s32 x1
+data_005DECAC	code.bin	005DECAC	rodata	6C0	378	heur	source-define	1	s32 x1
+data_005DF36C	code.bin	005DF36C	rodata	9D0	528	heur	conflict	5	C u8[] x4;s32 x1
+data_005DFD3C	code.bin	005DFD3C	rodata	BCD8	4555	heur	conflict	5	C u8[] x4;s32 x1
+data_005F3DC0	code.bin	005F3DC0	data	32C	15	heur	conflict	4	C u8[] x3;Unk_Row34[] x1
+data_005F40EC	code.bin	005F40EC	data	88	0	heur	rom-extract	4	C u8[] x4
+data_005F4174	code.bin	005F4174	data	3C4	14	heur	conflict	2	s32 x1;Unk_data_005F4174 x1
+data_005F4538	code.bin	005F4538	data	20	1	heur	source-define	1	s32 x1
+data_005F4558	code.bin	005F4558	data	20	1	heur	source-define	1	s32 x1
+data_005F4578	code.bin	005F4578	data	10	0	heur	rom-extract	1	s32 x1
+data_005F4588	code.bin	005F4588	data	10	1	heur	source-define	1	s32 x1
+data_005F4598	code.bin	005F4598	data	10	0	heur	rom-extract	1	s32 x1
+data_005F45A8	code.bin	005F45A8	data	10	1	heur	source-define	1	s32 x1
+data_005F45B8	code.bin	005F45B8	data	4	0	heur	rom-extract	5	C u8[] x5
+data_005F45BC	code.bin	005F45BC	data	78	21	heur	source-define	1	Unk_data_005F45BC x1
+data_005F4634	code.bin	005F4634	data	90	36	heur	source-define	1	Unk_TransformFn[] x1
+data_005F46C4	code.bin	005F46C4	data	38	12	heur	source-define	4	C u8[] x4
+data_005F46FC	code.bin	005F46FC	data	198	97	heur	conflict	3	SeqGlobals * x1;u8 * x1;C SeqGlobals * x1
+data_005F4894	code.bin	005F4894	data	66C	86	heur	source-define	1	s32 x1
+data_005F4F00	code.bin	005F4F00	data	14	0	heur	rom-extract	9	C u8[] x8;u8[] x1
+data_005F4F14	code.bin	005F4F14	data	74	22	heur	conflict	4	C u8[] x3;u32 x1
+data_005F4F88	code.bin	005F4F88	data	8C	15	heur	conflict	17	s32 x9;C u8[] x7;C Unk_MainState x1
+data_005F5014	code.bin	005F5014	data	13E0	499	heur	source-define	7	C Unk_data_005F5014 x7
+data_005F63F4	code.bin	005F63F4	data	8	0	heur	rom-extract	6	C u8[] x6
+data_005F63FC	code.bin	005F63FC	data	2	0	heur	rom-extract	5	C u8[] x5
+data_005F63FE	code.bin	005F63FE	data	1	0	heur	rom-extract	5	C u8[] x5
+data_005F63FF	code.bin	005F63FF	data	2A1	0	heur	rom-extract	5	C u8[] x5
+data_005F66A0	code.bin	005F66A0	data	20	0	heur	rom-extract	5	C u8[] x5
+data_005F66C0	code.bin	005F66C0	data	48	1	heur	source-define	7	C Unk_data_005F66C0 x7
+data_005F6708	code.bin	005F6708	data	30	0	heur	rom-extract	5	C u8[] x5
+data_005F6738	code.bin	005F6738	data	1C	0	heur	rom-extract	2	u32[] x2
+data_005F6754	code.bin	005F6754	data	24	0	heur	rom-extract	6	C u8[] x5;u8[] x1
+data_005F6778	code.bin	005F6778	data	B998	350	heur	source-define	5	C u8[] x5
+data_00602110	code.bin	00602110	data	5C24	273	heur	source-define	5	C u8[] x5
+data_00607D34	code.bin	00607D34	data	71F4	386	heur	source-define	2	C u8[] x2
+data_0060EF28	code.bin	0060EF28	data	35B8	165	heur	conflict	3	C u8[] x1;u8[] x1;C Unk_Data0060EF28 x1
+data_006124E0	code.bin	006124E0	data	A4	0	heur	conflict	11	C u8[] x7;u8[] x2;s32 x1;Unk_main_Registry x1
+data_00612584	code.bin	00612584	data	124	10	heur	source-define	24	u32 x24
+data_006126A8	code.bin	006126A8	data	3A8	31	heur	conflict	3	C u8[] x2;C u8 x1
+data_00612A50	code.bin	00612A50	data	4330	220	heur	source-define	2	Unk_Global_00612A50 x2
+data_00616D80	code.bin	00616D80	data	4	0	heur	rom-extract	2	C u8[] x2
+data_00616D84	code.bin	00616D84	data	18	0	heur	conflict	6	C u8[] x5;u32[] x1
+data_00616D9C	code.bin	00616D9C	data	3C	0	heur	rom-extract	2	u32 x2
+data_00616DD8	code.bin	00616DD8	data	20	0	heur	rom-extract	5	C Unk_data_00616DD8 x5
+data_00616DF8	code.bin	00616DF8	data	1C	0	heur	conflict	6	C u8[] x4;s8 x1;u8[] x1
+data_00616E14	code.bin	00616E14	data	90	0	heur	rom-extract	5	C u8[] x5
+data_00616EA4	code.bin	00616EA4	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_00616EA8	code.bin	00616EA8	data	5	0	heur	rom-extract	5	C u8[] x5
+data_00616EAD	code.bin	00616EAD	data	43	7	heur	source-define	2	C s8[] x2
+data_00616EF0	code.bin	00616EF0	data	D8	24	heur	source-define	2	const u8[] x2
+data_00616FC8	code.bin	00616FC8	data	11C	22	heur	source-define	2	const u8[] x2
+data_006170E4	code.bin	006170E4	data	44	0	heur	rom-extract	5	C u8[] x5
+data_00617128	code.bin	00617128	data	8	0	heur	rom-extract	5	C u8[] x5
+data_00617130	code.bin	00617130	data	134	0	heur	rom-extract	6	Unk_data_00617130 x6
+data_00617264	code.bin	00617264	data	4	0	heur	rom-extract	5	C u8[] x5
+data_00617268	code.bin	00617268	data	C	0	heur	conflict	6	C u8[] x5;u32 x1
+data_00617274	code.bin	00617274	data	4	0	heur	conflict	6	C u8[] x5;s8 x1
+data_00617278	code.bin	00617278	data	10	0	heur	rom-extract	5	C u8[] x5
+data_00617288	code.bin	00617288	data	8	0	heur	rom-extract	5	C u8[] x5
+data_00617290	code.bin	00617290	data	8	0	heur	rom-extract	2	u32 x2
+data_00617298	code.bin	00617298	data	10	0	heur	rom-extract	5	C Unk_data_00617298 x5
+data_006172A8	code.bin	006172A8	data	2C	0	heur	rom-extract	2	Unk_main_NetState x2
+data_006172D4	code.bin	006172D4	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_006172D8	code.bin	006172D8	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_006172DC	code.bin	006172DC	data	4	0	heur	conflict	4	u8[] x3;def Unk_PtrInit x1
+data_006172E0	code.bin	006172E0	data	D4	48	heur	conflict	7	u8[] x6;def Unk_PtrInit x1
+data_006173B4	code.bin	006173B4	data	4	0	heur	conflict	7	C u8[] x5;void * x2
+data_006173B8	code.bin	006173B8	data	8	0	heur	rom-extract	2	void * x2
+data_006173C0	code.bin	006173C0	data	4	0	heur	conflict	6	u8[] x4;const u8[] x1;def Unk_ZeroInit x1
+data_006173C4	code.bin	006173C4	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_006173C8	code.bin	006173C8	data	8	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_006173D0	code.bin	006173D0	data	4	0	heur	conflict	4	u8[] x2;s32 x1;def Unk_ZeroInit x1
+data_006173D4	code.bin	006173D4	data	10	0	heur	conflict	6	C Unk_data_006173D4 x5;u8 x1
+data_006173E4	code.bin	006173E4	data	4	0	heur	rom-extract	2	s32 x2
+data_006173E8	code.bin	006173E8	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_006173EC	code.bin	006173EC	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_006173F0	code.bin	006173F0	data	D4	9	heur	conflict	18	C u8[] x13;s32 x3;C Unk_main_Globals006173F0 x1;C CmdCounters x1
+data_006174C4	code.bin	006174C4	data	34	0	heur	rom-extract	1	const u8[] x1
+data_006174F8	code.bin	006174F8	data	388	1	heur	source-define	1	Unk_data_006174F8 x1
+data_00617880	code.bin	00617880	data	20	0	heur	rom-extract	2	C u8[] x2
+data_006178A0	code.bin	006178A0	data	20	0	heur	rom-extract	2	C u8[] x2
+data_006178C0	code.bin	006178C0	data	58	0	heur	rom-extract	2	C u8[] x2
+data_00617918	code.bin	00617918	data	20	0	heur	rom-extract	2	C u8[] x2
+data_00617938	code.bin	00617938	data	34	5	heur	source-define	2	C u8[] x2
+data_0061796C	code.bin	0061796C	data	4	1	heur	source-define	2	u32 x2
+data_00617970	code.bin	00617970	data	74	4	heur	conflict	9	C u8[] x5;s32 x2;Unk_Registry x1;Unk_main_vtable_005DFE00_Global x1
+data_006179E4	code.bin	006179E4	data	10	2	heur	source-define	2	C u8[] x2
+data_006179F4	code.bin	006179F4	data	4	0	heur	conflict	4	C u8[] x2;C u8 * x1;s32 x1
+data_006179F8	code.bin	006179F8	data	C	0	heur	rom-extract	2	u8 * x2
+data_00617A04	code.bin	00617A04	data	5C	0	heur	conflict	11	C u8[] x9;s32 x1;C Unk_main_Global_00617A04 x1
+data_00617A60	code.bin	00617A60	data	4	0	heur	conflict	5	C u8[] x4;s32 x1
+data_00617A64	code.bin	00617A64	data	4	0	heur	conflict	8	C u8[] x6;s32 x2
+data_00617A68	code.bin	00617A68	data	4	0	heur	conflict	4	u8 * x3;u32 * x1
+data_00617A6C	code.bin	00617A6C	data	C	0	heur	rom-extract	2	s32 x2
+data_00617A78	code.bin	00617A78	data	20	0	heur	rom-extract	2	C CtrBufferHolder x2
+data_00617A98	code.bin	00617A98	data	58	0	heur	rom-extract	2	u32 x2
+data_00617AF0	code.bin	00617AF0	data	65B4	350	heur	conflict	3	s32 * x2;C u8[] x1
+data_0061E0A4	code.bin	0061E0A4	data	8	0	heur	rom-extract	4	C Unk_data_0061E0A4 x4
+data_0061E0AC	code.bin	0061E0AC	data	4	0	heur	rom-extract	2	C u8[] x2
+data_0061E0B0	code.bin	0061E0B0	data	8	0	heur	rom-extract	2	C Unk_data_0061E0B0 x2
+data_0061E0B8	code.bin	0061E0B8	data	4	0	heur	conflict	2	C u8[] x1;u32[] x1
+data_0061E0BC	code.bin	0061E0BC	data	8	0	heur	conflict	8	C u8[] x5;u32 x2;s32 x1
+data_0061E0C4	code.bin	0061E0C4	data	318	0	heur	rom-extract	3	s32 x3
+data_0061E3DC	code.bin	0061E3DC	data	28	0	heur	conflict	6	C u8[] x5;u8 * x1
+data_0061E404	code.bin	0061E404	data	4	0	heur	rom-extract	5	C u8[] x5
+data_0061E408	code.bin	0061E408	data	8	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0061E410	code.bin	0061E410	data	1C	2	heur	source-define	5	C u8[] x5
+data_0061E42C	code.bin	0061E42C	data	14	1	heur	source-define	5	C u8[] x5
+data_0061E440	code.bin	0061E440	data	4	0	heur	rom-extract	5	C u8[] x5
+data_0061E444	code.bin	0061E444	data	C	0	heur	rom-extract	5	C Unk_data_0061E444 x5
+data_0061E450	code.bin	0061E450	data	C	1	heur	source-define	1	def Unk_ZeroInit x1
+data_0061E45C	code.bin	0061E45C	data	8	0	heur	rom-extract	5	C u8[] x5
+data_0061E464	code.bin	0061E464	data	C	0	heur	rom-extract	2	C u8[] x2
+data_0061E470	code.bin	0061E470	data	3C	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0061E4AC	code.bin	0061E4AC	data	30	2	heur	source-define	2	s32 x2
+data_0061E4DC	code.bin	0061E4DC	data	134	17	heur	source-define	2	s32 x2
+data_0061E610	code.bin	0061E610	data	10	1	heur	source-define	2	s32 x2
+data_0061E620	code.bin	0061E620	data	64	19	heur	source-define	2	const u8[] x2
+data_0061E684	code.bin	0061E684	data	220	90	heur	source-define	2	const u8[] x2
+data_0061E8A4	code.bin	0061E8A4	data	C2B0	258	heur	source-define	2	const u8[] x2
+data_0062AB54	code.bin	0062AB54	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0062AB58	code.bin	0062AB58	data	18	0	heur	conflict	5	C u8[] x4;C void * x1
+data_0062AB70	code.bin	0062AB70	data	14	2	heur	source-define	5	C u8[] x5
+data_0062AB84	code.bin	0062AB84	data	14	0	heur	rom-extract	2	const u8[] x2
+data_0062AB98	code.bin	0062AB98	data	50	0	heur	rom-extract	5	C u8[] x5
+data_0062ABE8	code.bin	0062ABE8	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0062ABEC	code.bin	0062ABEC	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0062ABF0	code.bin	0062ABF0	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0062ABF4	code.bin	0062ABF4	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0062ABF8	code.bin	0062ABF8	data	24	4	heur	source-define	1	def Unk_ZeroInit x1
+data_0062AC1C	code.bin	0062AC1C	data	4	0	heur	rom-extract	5	C u8[] x5
+data_0062AC20	code.bin	0062AC20	data	8	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0062AC28	code.bin	0062AC28	data	4	0	heur	rom-extract	5	C u8[] x5
+data_0062AC2C	code.bin	0062AC2C	data	4	0	heur	rom-extract	2	Unk_data_0062AC2C x2
+data_0062AC30	code.bin	0062AC30	data	4	0	heur	rom-extract	2	s32 x2
+data_0062AC34	code.bin	0062AC34	data	14	0	heur	rom-extract	2	s32 x2
+data_0062AC48	code.bin	0062AC48	data	10	0	heur	rom-extract	1	Unk_data_0062AC48 x1
+data_0062AC58	code.bin	0062AC58	data	4	0	heur	rom-extract	4	C u8[] x4
+data_0062AC5C	code.bin	0062AC5C	data	4	0	heur	rom-extract	4	C u8[] x4
+data_0062AC60	code.bin	0062AC60	data	4	1	heur	source-define	1	s32 x1
+data_0062AC64	code.bin	0062AC64	data	C	3	heur	conflict	5	C u8[] x4;u32[] x1
+data_0062AC70	code.bin	0062AC70	data	4	1	heur	source-define	2	const u16 * x2
+data_0062AC74	code.bin	0062AC74	data	8	2	heur	source-define	2	const u16 * x2
+data_0062AC7C	code.bin	0062AC7C	data	4	1	heur	source-define	1	s32 x1
+data_0062AC80	code.bin	0062AC80	data	10	0	heur	rom-extract	4	C Unk_data_0062AC80 x4
+data_0062AC90	code.bin	0062AC90	data	18	0	heur	rom-extract	1	Unk_data_0062AC90 x1
+data_0062ACA8	code.bin	0062ACA8	data	74	25	heur	conflict	6	C u8[] x4;u32 x1;s32 x1
+data_0062AD1C	code.bin	0062AD1C	data	2A8	0	heur	rom-extract	1	s32 x1
+data_0062AFC4	code.bin	0062AFC4	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062AFC8	code.bin	0062AFC8	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062AFCC	code.bin	0062AFCC	data	4	0	heur	conflict	3	u8[] x2;def Unk_PtrInit x1
+data_0062AFD0	code.bin	0062AFD0	data	4	0	heur	conflict	4	u8[] x3;def Unk_PtrInit x1
+data_0062AFD4	code.bin	0062AFD4	data	8C	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B060	code.bin	0062B060	data	4	0	heur	conflict	3	u8[] x2;def Unk_PtrInit x1
+data_0062B064	code.bin	0062B064	data	4	0	heur	conflict	4	u8[] x3;def Unk_PtrInit x1
+data_0062B068	code.bin	0062B068	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B06C	code.bin	0062B06C	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B070	code.bin	0062B070	data	54	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B0C4	code.bin	0062B0C4	data	20	0	heur	rom-extract	2	u32 x2
+data_0062B0E4	code.bin	0062B0E4	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B0E8	code.bin	0062B0E8	data	4	0	heur	conflict	4	u8[] x2;const u8[] x1;def Unk_ZeroInit x1
+data_0062B0EC	code.bin	0062B0EC	data	4	0	heur	conflict	6	u8[] x5;def Unk_PtrInit x1
+data_0062B0F0	code.bin	0062B0F0	data	4	0	heur	conflict	2	const u8[] x1;def Unk_ZeroInit x1
+data_0062B0F4	code.bin	0062B0F4	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B0F8	code.bin	0062B0F8	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B0FC	code.bin	0062B0FC	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B100	code.bin	0062B100	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B104	code.bin	0062B104	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B108	code.bin	0062B108	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B10C	code.bin	0062B10C	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B110	code.bin	0062B110	data	4	0	heur	conflict	2	const u8[] x1;def Unk_ZeroInit x1
+data_0062B114	code.bin	0062B114	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B118	code.bin	0062B118	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B11C	code.bin	0062B11C	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B120	code.bin	0062B120	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B124	code.bin	0062B124	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B128	code.bin	0062B128	data	4	0	heur	rom-extract	3	u8[] x3
+data_0062B12C	code.bin	0062B12C	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B130	code.bin	0062B130	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B134	code.bin	0062B134	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B138	code.bin	0062B138	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B13C	code.bin	0062B13C	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B140	code.bin	0062B140	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B144	code.bin	0062B144	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B148	code.bin	0062B148	data	3C	14	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B184	code.bin	0062B184	data	168	84	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B2EC	code.bin	0062B2EC	data	44	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B330	code.bin	0062B330	data	20	0	heur	rom-extract	3	s32 x3
+data_0062B350	code.bin	0062B350	data	38	6	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062B388	code.bin	0062B388	data	4	0	heur	rom-extract	1	const u8[] x1
+data_0062B38C	code.bin	0062B38C	data	4	0	heur	conflict	2	u8[] x1;def Unk_ZeroInit x1
+data_0062B390	code.bin	0062B390	data	4	0	heur	rom-extract	1	s32 x1
+data_0062B394	code.bin	0062B394	data	4	0	heur	conflict	6	C u8[] x4;s32 x1;C Unk_Singleton78 * x1
+data_0062B398	code.bin	0062B398	data	4	0	heur	conflict	8	C u8[] x7;C Unk_Singleton78 * x1
+data_0062B39C	code.bin	0062B39C	data	E8	0	heur	conflict	7	C u8[] x4;s32 x1;u32[] x1;C Unk_Singleton78 * x1
+data_0062B484	code.bin	0062B484	data	44	5	heur	source-define	5	C u8[] x5
+data_0062B4C8	code.bin	0062B4C8	data	8	0	heur	conflict	4	C Unk_data_0062B4C8 x3;u8 x1
+data_0062B4D0	code.bin	0062B4D0	data	4C	0	heur	rom-extract	2	C u8[] x2
+data_0062B51C	code.bin	0062B51C	data	10	0	heur	rom-extract	1	s32 x1
+data_0062B52C	code.bin	0062B52C	data	1C	0	heur	conflict	2	C u8[] x1;s32 x1
+data_0062B548	code.bin	0062B548	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0062B54C	code.bin	0062B54C	data	4	0	heur	conflict	5	C u8[] x3;u32 x1;def Unk_PtrInit x1
+data_0062B550	code.bin	0062B550	data	4	0	heur	conflict	8	C u8[] x5;void * x1;s32 x1;def Unk_ZeroInit x1
+data_0062B554	code.bin	0062B554	data	10	0	heur	conflict	7	C u8[] x5;void * x1;def Unk_ZeroInit x1
+data_0062B564	code.bin	0062B564	data	29C	33	heur	source-define	4	C u8[] x4
+data_0062B800	code.bin	0062B800	data	20	6	heur	source-define	2	const u8[] x2
+data_0062B820	code.bin	0062B820	data	134	62	heur	source-define	2	const u8[] x2
+data_0062B954	code.bin	0062B954	data	10	3	heur	source-define	5	C u8[] x5
+data_0062B964	code.bin	0062B964	data	14	3	heur	source-define	5	C u8[] x5
+data_0062B978	code.bin	0062B978	data	30	9	heur	source-define	2	const u8[] x2
+data_0062B9A8	code.bin	0062B9A8	data	20	6	heur	source-define	2	const u8[] x2
+data_0062B9C8	code.bin	0062B9C8	data	18	4	heur	source-define	2	const u8[] x2
+data_0062B9E0	code.bin	0062B9E0	data	1C	5	heur	source-define	2	const u8[] x2
+data_0062B9FC	code.bin	0062B9FC	data	10	3	heur	source-define	2	const u8[] x2
+data_0062BA0C	code.bin	0062BA0C	data	20	5	heur	source-define	2	const u8[] x2
+data_0062BA2C	code.bin	0062BA2C	data	7D4	245	heur	source-define	1	def Unk_ZeroInit x1
+data_0062C200	code.bin	0062C200	data	4	1	heur	source-define	1	s32 x1
+data_0062C204	code.bin	0062C204	data	4	1	heur	source-define	1	u32 x1
+data_0062C208	code.bin	0062C208	data	28	4	heur	source-define	4	C u8[] x4
+data_0062C230	code.bin	0062C230	data	4	0	heur	rom-extract	4	C Unk_data_0062C230 x4
+data_0062C234	code.bin	0062C234	data	8	0	heur	rom-extract	2	C Unk_LazyBlock x2
+data_0062C23C	code.bin	0062C23C	data	4	0	heur	conflict	3	u8[] x2;def Unk_ZeroInit x1
+data_0062C240	code.bin	0062C240	data	C	0	heur	rom-extract	4	u8[] x4
+data_0062C24C	code.bin	0062C24C	data	4	0	heur	rom-extract	4	u8[] x4
+data_0062C250	code.bin	0062C250	data	4	0	heur	conflict	4	u8[] x3;def Unk_ZeroInit x1
+data_0062C254	code.bin	0062C254	data	4	0	heur	conflict	2	u8[] x1;def Unk_ZeroInit x1
+data_0062C258	code.bin	0062C258	data	4	0	heur	conflict	3	u8[] x2;def Unk_ZeroInit x1
+data_0062C25C	code.bin	0062C25C	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062C260	code.bin	0062C260	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062C264	code.bin	0062C264	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062C268	code.bin	0062C268	data	4	0	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062C26C	code.bin	0062C26C	data	4	0	heur	conflict	6	u8[] x5;def Unk_ZeroInit x1
+data_0062C270	code.bin	0062C270	data	1BC	4	heur	conflict	2	const u8[] x1;def Unk_PtrInit x1
+data_0062C42C	code.bin	0062C42C	data	4	0	heur	rom-extract	1	const u8[] x1
+data_0062C430	code.bin	0062C430	data	30	0	heur	rom-extract	5	C u8[] x5
+data_0062C460	code.bin	0062C460	data	8	0	heur	rom-extract	2	C u8[] x2
+data_0062C468	code.bin	0062C468	data	4	0	heur	rom-extract	4	C u8[] x4
+data_0062C46C	code.bin	0062C46C	data	18	0	heur	rom-extract	4	C u8[] x4
+data_0062C484	code.bin	0062C484	data	4	0	heur	rom-extract	4	C u8[] x4
+data_0062C488	code.bin	0062C488	data	4	0	heur	rom-extract	1	s32 x1
+data_0062C48C	code.bin	0062C48C	data	4	0	heur	rom-extract	1	def Unk_ZeroInit x1
+data_0062C490	code.bin	0062C490	data	4C	10	heur	source-define	1	def Unk_ZeroInit x1
+data_0062C4DC	code.bin	0062C4DC	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C4F0	code.bin	0062C4F0	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C504	code.bin	0062C504	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C518	code.bin	0062C518	data	14	5	heur	source-define	2	const u8[] x2
+data_0062C52C	code.bin	0062C52C	data	14	5	heur	source-define	2	const u8[] x2
+data_0062C540	code.bin	0062C540	data	14	5	heur	source-define	2	const u8[] x2
+data_0062C554	code.bin	0062C554	data	14	5	heur	source-define	2	const u8[] x2
+data_0062C568	code.bin	0062C568	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C57C	code.bin	0062C57C	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C590	code.bin	0062C590	data	14	5	heur	source-define	2	const u8[] x2
+data_0062C5A4	code.bin	0062C5A4	data	14	5	heur	source-define	2	const u8[] x2
+data_0062C5B8	code.bin	0062C5B8	data	14	5	heur	source-define	2	const u8[] x2
+data_0062C5CC	code.bin	0062C5CC	data	14	5	heur	source-define	2	const u8[] x2
+data_0062C5E0	code.bin	0062C5E0	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C5F4	code.bin	0062C5F4	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C608	code.bin	0062C608	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C61C	code.bin	0062C61C	data	14	4	heur	source-define	2	const u8[] x2
+data_0062C630	code.bin	0062C630	data	20	5	heur	source-define	2	const u8[] x2
+data_0062C650	code.bin	0062C650	data	60	0	heur	rom-extract	2	Unk_data_0062C650 x2
+data_0062C6B0	code.bin	0062C6B0	data	2BB4	40	heur	source-define	1	def Unk_ZeroInit x1
+data_0062F264	code.bin	0062F264	data	4	0	heur	rom-extract	1	u8 x1
+data_0062F268	code.bin	0062F268	data	10	0	heur	conflict	3	u8[] x2;def Unk_PtrInit x1
+data_0062F278	code.bin	0062F278	data	40	0	heur	rom-extract	2	const u8[] x2
+data_0062F2B8	code.bin	0062F2B8	data	3C	0	heur	rom-extract	2	const u8[] x2
+data_0062F2F4	code.bin	0062F2F4	data	FC	1	heur	source-define	2	const u8[] x2
+data_0062F3F0	code.bin	0062F3F0	data	9C	12	heur	source-define	2	const u8[] x2
+data_0062F48C	code.bin	0062F48C	data	2C	1	heur	source-define	2	const u8[] x2
+data_0062F4B8	code.bin	0062F4B8	data	24	0	heur	rom-extract	2	const u8[] x2
+data_0062F4DC	code.bin	0062F4DC	data	18	3	heur	source-define	2	const u8[] x2
+data_0062F4F4	code.bin	0062F4F4	data	60	0	heur	rom-extract	2	const u8[] x2
+data_0062F554	code.bin	0062F554	data	40	1	heur	source-define	2	const u8[] x2
+data_0062F594	code.bin	0062F594	data	58	0	heur	rom-extract	2	const u8[] x2
+data_0062F5EC	code.bin	0062F5EC	data	58	1	heur	source-define	2	const u8[] x2
+data_0062F644	code.bin	0062F644	data	C	0	heur	rom-extract	1	def Unk_PtrInit x1
+data_0062F650	code.bin	0062F650	data	40	16	heur	source-define	2	const u8[] x2
+data_0062F690	code.bin	0062F690	data	2C	11	heur	source-define	2	const u8[] x2
+data_0062F6BC	code.bin	0062F6BC	data	40	16	heur	source-define	2	const u8[] x2
+data_0062F6FC	code.bin	0062F6FC	data	2C	10	heur	source-define	2	const u8[] x2
+data_0062F728	code.bin	0062F728	data	84	7	heur	source-define	2	u8 x2
+data_0062F7AC	code.bin	0062F7AC	data	10	0	heur	conflict	2	const u8[] x1;def Unk_ZeroInit x1
+data_0062F7BC	code.bin	0062F7BC	data	4	0	heur	rom-extract	1	s32 x1
+data_0062F7C0	code.bin	0062F7C0	data	4	0	heur	conflict	7	C u8[] x5;s32 x1;u32 x1
+data_0062F7C4	code.bin	0062F7C4	data	4	0	heur	rom-extract	1	void * x1
+data_0062F7C8	code.bin	0062F7C8	data	4	0	heur	rom-extract	2	u32 x2
+data_0062F7CC	code.bin	0062F7CC	data	4	0	heur	rom-extract	2	u32 x1;C u32 x1
+data_0062F7D0	code.bin	0062F7D0	data	4	0	heur	conflict	7	C u8[] x5;u8 * x1;u32 x1
+data_0062F7D4	code.bin	0062F7D4	data	4	0	heur	rom-extract	2	u32 x2
+data_0062F7D8	code.bin	0062F7D8	data	4	0	heur	rom-extract	1	u32 x1
+data_0062F7DC	code.bin	0062F7DC	data	8	0	heur	conflict	5	C u8[] x4;u32 x1
+data_0062F7E4	code.bin	0062F7E4	data	4	0	heur	conflict	2	s32 x1;u32 x1
+data_0062F7E8	code.bin	0062F7E8	data	4	0	heur	rom-extract	1	u32 x1
+data_0062F7EC	code.bin	0062F7EC	data	4	0	heur	conflict	6	C u8[] x5;u32 x1
+data_0062F7F0	code.bin	0062F7F0	data	4	0	heur	rom-extract	1	u32 x1
+data_0062F7F4	code.bin	0062F7F4	data	4	0	heur	rom-extract	2	u32 x2
+data_0062F7F8	code.bin	0062F7F8	data	4	0	heur	rom-extract	1	u32 x1
+data_0062F7FC	code.bin	0062F7FC	data	4	0	heur	rom-extract	1	u32 x1
+data_0062F800	code.bin	0062F800	data	4	0	heur	rom-extract	2	u32 x2
+data_0062F804	code.bin	0062F804	data	4	0	heur	rom-extract	1	C u32 x1
+data_0062F808	code.bin	0062F808	data	C	0	heur	rom-extract	1	u32 x1
+data_0062F814	code.bin	0062F814	data	4	0	heur	conflict	2	void * x1;u32 x1
+data_0062F818	code.bin	0062F818	data	C	0	heur	conflict	4	s32 x1;C u8[] x1;C Unk_main_vtable_005E1930 * x1;C Unk_main_005E1940_Manager * x1
+data_0062F824	code.bin	0062F824	data	4	0	heur	rom-extract	1	u32 x1
+data_0062F828	code.bin	0062F828	data	4	0	heur	rom-extract	1	u32 x1
+data_0062F82C	code.bin	0062F82C	data	4	0	heur	conflict	4	C u8[] x3;Unk_Registry * x1
+data_0062F830	code.bin	0062F830	data	4	0	heur	conflict	11	C u8[] x8;u32 * x1;u32 x1;C Unk_main_Pair38 * x1
+data_0062F834	code.bin	0062F834	data	18	0	heur	conflict	2	u32 x1;Unk_main_vtable_005DE34C * x1
+data_0062F84C	code.bin	0062F84C	data	2C	0	heur	rom-extract	1	u32 x1
+data_0062F878	code.bin	0062F878	data	17C	0	heur	rom-extract	1	s32 x1
+data_0062FA40	code.bin	0062FA40	bss	80	0	-	zero-define	2	s32 x2
+data_0062FAC0	code.bin	0062FAC0	bss	F8	0	-	zero-define	1	s32 x1
+data_0062FBB8	code.bin	0062FBB8	bss	10	0	-	zero-define	1	s32 x1
+data_0062FBC8	code.bin	0062FBC8	bss	10	0	-	zero-define	1	s32 x1
+data_0062FBD8	code.bin	0062FBD8	bss	5C	0	-	zero-define	1	s32 x1
+data_0062FC34	code.bin	0062FC34	bss	6E0	0	-	zero-define	1	C Unk_main_005E1940_Matrix[] x1
+data_00630314	code.bin	00630314	bss	3B8	0	-	zero-define	2	s32 x2
+data_006306CC	code.bin	006306CC	bss	58	0	-	conflict	6	C u8[] x4;s32 x1;Unk_Slots x1
+data_00630724	code.bin	00630724	bss	B8	0	-	zero-define	1	const u8[] x1
+data_006307DC	code.bin	006307DC	bss	80	0	-	zero-define	1	const Unk_Vec3f[] x1
+data_0063085C	code.bin	0063085C	bss	234	0	-	zero-define	2	Unk_Rec12[] x2
+data_00630A90	code.bin	00630A90	bss	10	0	-	zero-define	1	s32 x1
+data_00630AA0	code.bin	00630AA0	bss	10	0	-	zero-define	1	s32 x1
+data_00630AB0	code.bin	00630AB0	bss	20	0	-	zero-define	2	s32 x2
+data_00630AD0	code.bin	00630AD0	bss	10	0	-	zero-define	1	s32 x1
+data_00630AE0	code.bin	00630AE0	bss	10	0	-	zero-define	1	s32 x1
+data_00630AF0	code.bin	00630AF0	bss	190	0	-	zero-define	2	s32 x2
+data_00630C80	code.bin	00630C80	bss	10	0	-	zero-define	1	s32 x1
+data_00630C90	code.bin	00630C90	bss	14C	0	-	zero-define	2	s32 x2
+data_00630DDC	code.bin	00630DDC	bss	6C	0	-	zero-define	2	s32 x2
+data_00630E48	code.bin	00630E48	bss	10	0	-	zero-define	1	s32 x1
+data_00630E58	code.bin	00630E58	bss	D4	0	-	zero-define	2	s32 x2
+data_00630F2C	code.bin	00630F2C	bss	120	0	-	zero-define	2	u8 *[] x2
+data_0063104C	code.bin	0063104C	bss	10	0	-	zero-define	1	s32 x1
+data_0063105C	code.bin	0063105C	bss	10	0	-	zero-define	2	s32 x2
+data_0063106C	code.bin	0063106C	bss	C4	0	-	conflict	11	C u8[] x8;s32 x1;void * x1;C Unk_main_Global_0063106C x1
+data_00631130	code.bin	00631130	bss	10	0	-	zero-define	2	s32 x2
+data_00631140	code.bin	00631140	bss	C8	0	-	zero-define	2	C u8[] x2
+data_00631208	code.bin	00631208	bss	1C	0	-	zero-define	2	C u8[] x2
+data_00631224	code.bin	00631224	bss	3000	0	-	zero-define	5	C u8[] x5
+data_00634224	code.bin	00634224	bss	290	0	-	conflict	7	C u8[] x5;C u8 x2
+data_006344B4	code.bin	006344B4	bss	55D4	0	-	zero-define	5	C u8[] x5
+data_00639A88	code.bin	00639A88	bss	184C	0	-	zero-define	5	C u8[] x5
+data_0063B2D4	code.bin	0063B2D4	bss	D010	0	-	zero-define	5	C u8[] x5
+data_006482E4	code.bin	006482E4	bss	20DAC	0	-	zero-define	2	C u8[] x2
+data_00669090	code.bin	00669090	bss	D4	0	-	zero-define	2	C u8[] x2
+data_00669164	code.bin	00669164	bss	C04	0	-	zero-define	2	Unk_main_Hooks x2
+data_00669D68	code.bin	00669D68	bss	E10	0	-	zero-define	2	Unk_data_00669D68 x2
+data_0066AB78	code.bin	0066AB78	bss	60	0	-	conflict	7	s32 x4;C u8[] x1;u8[] x1;C Unk_TaskPool x1
+data_0066ABD8	code.bin	0066ABD8	bss	30	0	-	zero-define	2	const u8[] x2
+data_0066AC08	code.bin	0066AC08	bss	1CA8	0	-	zero-define	2	s32 x2
+data_0066C8B0	code.bin	0066C8B0	bss	1758	0	-	zero-define	2	s32 x2
+data_0066E008	code.bin	0066E008	bss	3DC	0	-	zero-define	11	u8[] x7;C u8[] x4
+data_0066E3E4	code.bin	0066E3E4	bss	350	0	-	zero-define	2	Unk_main_vtable_005D4B80_Pool x2
+data_0066E734	code.bin	0066E734	bss	2C	0	-	zero-define	1	Unk_data_0066E734 x1
+data_0066E760	code.bin	0066E760	bss	120	0	-	zero-define	5	C u8[] x5
+data_0066E880	code.bin	0066E880	bss	C	0	-	zero-define	1	nn::nex::RecursiveMutex x1
+data_0066E88C	code.bin	0066E88C	bss	100	0	-	zero-define	2	s32 x2
+data_0066E98C	code.bin	0066E98C	bss	14	0	-	zero-define	2	f32[] x2
+data_0066E9A0	code.bin	0066E9A0	bss	2B8	0	-	zero-define	2	s32 x2
+data_0066EC58	code.bin	0066EC58	bss	128	0	-	zero-define	4	C u8[] x4
+data_0066ED80	code.bin	0066ED80	bss	C	0	-	zero-define	2	f32[] x2
+data_0066ED8C	code.bin	0066ED8C	bss	4014	0	-	zero-define	2	f32[] x2
+data_00672DA0	code.bin	00672DA0	bss	18	0	-	zero-define	1	undefined4[] x1
+data_00672DB8	code.bin	00672DB8	bss	E8	0	-	zero-define	2	C Vec3 x2
+data_00672EA0	code.bin	00672EA0	bss	5000	0	-	zero-define	2	s32 x2
+data_00677EA0	code.bin	00677EA0	bss	5000	0	-	zero-define	2	Unk_data_00677EA0 x2
+data_0067CEA0	code.bin	0067CEA0	bss	5000	0	-	zero-define	2	Unk_data_0067CEA0 x2
+data_00681EA0	code.bin	00681EA0	bss	5000	0	-	zero-define	2	Unk_data_00681EA0 x2
+data_00686EA0	code.bin	00686EA0	bss	70	0	-	zero-define	2	Unk_data_00686EA0 x2
+data_00686F10	code.bin	00686F10	bss	44	0	-	zero-define	4	C u8[] x4
+data_00686F54	code.bin	00686F54	bss	BCC	0	-	zero-define	2	s32 x2
+data_00687B20	code.bin	00687B20	bss	90	0	-	conflict	2	C CtrConnState x1;C u8[] x1
+data_00687BB0	code.bin	00687BB0	bss	3C	0	-	zero-define	5	C u8[] x5
+data_00687BEC	code.bin	00687BEC	bss	C	0	-	zero-define	5	C u8[] x5
+data_00687BF8	code.bin	00687BF8	bss	3C	0	-	zero-define	2	C u8[] x2
+data_00687C34	code.bin	00687C34	bss	78	0	-	zero-define	2	C u8[] x2
+data_00687CAC	code.bin	00687CAC	bss	C	0	-	zero-define	2	C u8[] x2
+data_00687CB8	code.bin	00687CB8	bss	C	0	-	zero-define	3	s32 x3
+data_00687CC4	code.bin	00687CC4	bss	1484	0	-	zero-define	2	u8[] x2
+data_00689148	code.bin	00689148	bss	C	0	-	zero-define	2	s32 x2
+data_00689154	code.bin	00689154	bss	10F4	0	-	zero-define	2	const u8[] x2
+data_0068A248	code.bin	0068A248	bss	CC	0	-	zero-define	5	C u8[] x5
+data_0068A314	code.bin	0068A314	bss	80	0	-	zero-define	1	s32 x1
+data_0068A394	code.bin	0068A394	bss	3C	0	-	zero-define	5	C u8[] x5
+data_0068A3D0	code.bin	0068A3D0	bss	90	0	-	zero-define	2	Unk_data_0068A3D0 x2
+data_0068A460	code.bin	0068A460	bss	8	0	-	zero-define	2	const u8[] x2
+data_0068A468	code.bin	0068A468	bss	8	0	-	zero-define	2	const u8[] x2
+data_0068A470	code.bin	0068A470	bss	14	0	-	zero-define	2	const u8[] x2
+data_0068A484	code.bin	0068A484	bss	28	0	-	zero-define	2	const u8[] x2
+data_0068A4AC	code.bin	0068A4AC	bss	30	0	-	zero-define	8	C u8[] x8
+data_0068A4DC	code.bin	0068A4DC	bss	39C	0	-	zero-define	1	Unk_data_0068A4DC x1
+data_0068A878	code.bin	0068A878	bss	18	0	-	conflict	6	C u8[] x5;int x1
+data_0068A890	code.bin	0068A890	bss	C	0	-	zero-define	2	const u8[] x2
+data_0068A89C	code.bin	0068A89C	bss	50	0	-	conflict	9	C u8[] x8;int x1
+data_0068A8EC	code.bin	0068A8EC	bss	1000	0	-	zero-define	5	C u8[] x5
+data_0068B8EC	code.bin	0068B8EC	bss	300	0	-	zero-define	5	C u8[] x5
+data_0068BBEC	code.bin	0068BBEC	bss	304	0	-	zero-define	3	Unk_data_0068BBEC x3
+data_0068BEF0	code.bin	0068BEF0	bss	163C	0	-	conflict	6	C u8[] x5;s32 x1
+data_0068D52C	code.bin	0068D52C	bss	304	0	-	zero-define	2	s32 x2
+data_0068D830	code.bin	0068D830	bss	1C	0	-	zero-define	4	C u8[] x4
+data_0068D84C	code.bin	0068D84C	bss	5A8	0	-	zero-define	1	Unk_data_0068D84C x1
+data_0068DDF4	code.bin	0068DDF4	bss	2C	0	-	zero-define	1	s32 x1
+data_0068DE20	code.bin	0068DE20	bss	15AC	0	-	zero-define	1	s32 x1
+data_0068F3CC	code.bin	0068F3CC	bss	200	0	-	zero-define	2	Unk_data_0068F3CC x2
+data_0068F5CC	code.bin	0068F5CC	bss	320	0	-	zero-define	3	s32 x3
+data_0068F8EC	code.bin	0068F8EC	bss	C	0	-	zero-define	2	C u8[] x2
+data_0068F8F8	code.bin	0068F8F8	bss	31C	0	-	conflict	7	C u8[] x5;s32 x1;u8[] x1
+data_0068FC14	code.bin	0068FC14	bss	4804	0	-	zero-define	8	C u8[] x8
+data_00694418	code.bin	00694418	bss	169C	0	-	zero-define	1	u32 x1
+data_00695AB4	code.bin	00695AB4	bss	28	0	-	zero-define	5	C u8[] x5
+data_00695ADC	code.bin	00695ADC	bss	284	0	-	zero-define	5	C u8[] x5
+data_00695D60	code.bin	00695D60	bss	18	0	-	conflict	6	C u8[] x5;s32 x1
+data_00695D78	code.bin	00695D78	bss	90	0	-	zero-define	2	const u8[] x2
+data_00695E08	code.bin	00695E08	bss	C	0	-	zero-define	2	C u8[] x2
+data_00695E14	code.bin	00695E14	bss	10C	0	-	zero-define	8	C u8[] x8
+data_00695F20	code.bin	00695F20	bss	14E60	0	-	zero-define	1	Unk_data_00695F20 x1
+data_006AAD80	code.bin	006AAD80	bss	814	0	-	zero-define	2	C u8[] x2
+data_006AB594	code.bin	006AB594	bss	1F34	0	-	zero-define	1	const u8[] x1
+data_006AD4C8	code.bin	006AD4C8	bss	4	0	-	zero-define	2	const u8[] x2
+data_006AD4CC	code.bin	006AD4CC	bss	80	0	-	zero-define	2	const u8[] x2
+data_006AD54C	code.bin	006AD54C	bss	10D4	0	-	zero-define	1	Unk_data_006AD54C x1
+data_006AF000	code.bin	006AF000	unknown	2DA680	0	-	unknown	5	C u8[] x5
+data_00989680	code.bin	00989680	unknown	E74B697F	0	-	unknown	1	s32 x1
+data_DllBackGround_00000000	DllBackGround	00000000	unknown	75EC	0	-	unknown	1	Unk_BssVec4f x1
+data_DllBackGround_000075EC	DllBackGround	000075EC	rodata	C	0	reloc	rom-extract	1	const s32[] x1
+data_DllBackGround_000075F8	DllBackGround	000075F8	rodata	3C	5	reloc	source-define	1	const s32[] x1
+data_DllBag_000145B0	DllBag	000145B0	text	4	0	-	code-literal	2	s32 x2
+data_DllBag_000145B4	DllBag	000145B4	unknown	DF0	0	-	unknown	2	s32 x2
+data_DllBag_000153A4	DllBag	000153A4	rodata	9BC	82	reloc	source-define	2	Unk_DllBag_Entry153A4[] x2
+data_DllBag_00015D60	DllBag	00015D60	unknown	4144	0	-	unknown	2	s32 x2
+data_DllBag_00019EA4	DllBag	00019EA4	data	4	0	reloc	rom-extract	2	void * x2
+data_DllBattleMatch_00000024	DllBattleMatch	00000024	unknown	1C32C	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllBattleMatch_0001C350	DllBattleMatch	0001C350	text	4	0	-	code-literal	2	s32 x2
+data_DllBattleMatch_0001C354	DllBattleMatch	0001C354	unknown	3EA0	0	-	unknown	2	s32 x2
+data_DllBattleMatch_000201F4	DllBattleMatch	000201F4	unknown	95C8	0	-	unknown	2	s32 x2
+data_DllBattleMatch_000297BC	DllBattleMatch	000297BC	data	4	0	reloc	rom-extract	2	void * x2
+data_DllBattlePartySelect_00000000	DllBattlePartySelect	00000000	unknown	2064	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllBattlePartySelect_00002064	DllBattlePartySelect	00002064	rodata	3E0	64	reloc	source-define	3	C PartySelectEntry[] x3
+data_DllBattleVideoPlayer_0000EB54	DllBattleVideoPlayer	0000EB54	text	4	0	-	code-literal	2	s32 x2
+data_DllBattleVideoPlayer_0000EB58	DllBattleVideoPlayer	0000EB58	unknown	6A4	0	-	unknown	2	s32 x2
+data_DllBattleVideoPlayer_0000F1FC	DllBattleVideoPlayer	0000F1FC	rodata	60	0	reloc	conflict	2	s32 x1;const u8[] x1
+data_DllBattleVideoPlayer_0000F25C	DllBattleVideoPlayer	0000F25C	rodata	13C	0	reloc	conflict	2	s32 x1;const u8[] x1
+data_DllBattleVideoPlayer_0000F398	DllBattleVideoPlayer	0000F398	rodata	18	0	reloc	rom-extract	1	const u8[] x1
+data_DllBattleVideoPlayer_0000F3B0	DllBattleVideoPlayer	0000F3B0	rodata	BF8	206	reloc	source-define	1	const u8[] x1
+data_DllBattleVideoPlayer_0000FFA8	DllBattleVideoPlayer	0000FFA8	unknown	2D6C	0	-	unknown	2	s32 x2
+data_DllBattleVideoPlayer_00012D14	DllBattleVideoPlayer	00012D14	data	4	0	reloc	rom-extract	2	void * x2
+data_DllBattle_00006268	DllBattle	00006268	text	116C	0	-	code-literal	1	Unk_DllBattle_Team55F54[] x1
+data_DllBattle_000073D4	DllBattle	000073D4	text	798	0	-	code-literal	2	C Unk_DllBattle_KeyTable x2
+data_DllBattle_00007B6C	DllBattle	00007B6C	text	7898	0	-	code-literal	1	Unk_BattleSlotArea x1
+data_DllBattle_0000F404	DllBattle	0000F404	text	60	0	-	code-literal	1	C u8[] x1
+data_DllBattle_0000F464	DllBattle	0000F464	text	10	0	-	code-literal	1	Unk_BattleKeyEntry[] x1
+data_DllBattle_0000F474	DllBattle	0000F474	text	258C	0	-	conflict	4	Unk_data_DllBattle_0000F474 x3;s32 x1
+data_DllBattle_00011A00	DllBattle	00011A00	text	224	0	-	code-literal	2	Unk_DllBattle_Node *[] x2
+data_DllBattle_00011C24	DllBattle	00011C24	text	10	0	-	code-literal	1	Unk_BssVec4f x1
+data_DllBattle_00011C34	DllBattle	00011C34	text	220	0	-	code-literal	2	C u8[] x2
+data_DllBattle_00011E54	DllBattle	00011E54	text	C14	0	-	code-literal	1	Unk_BssVec4f x1
+data_DllBattle_00012A68	DllBattle	00012A68	text	C4BA8	0	-	code-literal	1	Unk_BssVec4f x1
+data_DllBattle_000D7610	DllBattle	000D7610	text	18	0	-	code-literal	2	s32 x2
+data_DllBattle_000D7628	DllBattle	000D7628	unknown	9F8	0	-	unknown	1	s32 x1
+data_DllBattle_000D8020	DllBattle	000D8020	rodata	8	0	reloc	rom-extract	1	s32 x1
+data_DllBattle_000D8028	DllBattle	000D8028	rodata	74	0	reloc	rom-extract	1	s32 x1
+data_DllBattle_000D809C	DllBattle	000D809C	rodata	124	0	reloc	rom-extract	2	const Unk_DllBattle_CategoryRow[] x2
+data_DllBattle_000D81C0	DllBattle	000D81C0	rodata	E00	0	reloc	rom-extract	2	const Unk_DllBattle_CategoryRow28[] x2
+data_DllBattle_000D8FC0	DllBattle	000D8FC0	rodata	E0	0	reloc	rom-extract	1	Unk_data_DllBattle_000D8FC0[] x1
+data_DllBattle_000D90A0	DllBattle	000D90A0	rodata	1F4	0	reloc	rom-extract	2	BtlPaneRow99[] x2
+data_DllBattle_000D9294	DllBattle	000D9294	rodata	294	0	reloc	rom-extract	1	s32 x1
+data_DllBattle_000D9528	DllBattle	000D9528	rodata	3FC	0	reloc	rom-extract	2	Unk_DllBattle_SlotFx[] x2
+data_DllBattle_000D9924	DllBattle	000D9924	rodata	D8	0	reloc	rom-extract	1	Unk_data_DllBattle_000D9924[] x1
+data_DllBattle_000D99FC	DllBattle	000D99FC	rodata	6E8	0	reloc	rom-extract	1	BtlPaneRow[] x1
+data_DllBattle_000DA0E4	DllBattle	000DA0E4	rodata	18C	0	reloc	rom-extract	1	Unk_DllBattle_TblRow[] x1
+data_DllBattle_000DA270	DllBattle	000DA270	rodata	B8	0	reloc	rom-extract	1	Unk_DllBattle_TblRow[] x1
+data_DllBattle_000DA328	DllBattle	000DA328	rodata	7C	0	reloc	rom-extract	1	s32[] x1
+data_DllBattle_000DA3A4	DllBattle	000DA3A4	rodata	60	0	reloc	rom-extract	1	Unk_DllBattle_Ent55E04[] x1
+data_DllBattle_000DA404	DllBattle	000DA404	rodata	190	0	reloc	rom-extract	1	Unk_DllBattle_Ent55F54 x1
+data_DllBattle_000DA594	DllBattle	000DA594	rodata	720	0	reloc	rom-extract	2	const Unk_DllBattle_CategoryRow[] x2
+data_DllBattle_000DACB4	DllBattle	000DACB4	rodata	154	0	reloc	rom-extract	1	s32 x1
+data_DllBattle_000DAE08	DllBattle	000DAE08	rodata	3E0	0	reloc	rom-extract	1	s32 x1
+data_DllBattle_000DB1E8	DllBattle	000DB1E8	rodata	1C	0	reloc	rom-extract	1	s32 x1
+data_DllBattle_000DB204	DllBattle	000DB204	rodata	6C	0	reloc	rom-extract	1	s32 x1
+data_DllBattle_000DB270	DllBattle	000DB270	rodata	4	0	reloc	conflict	7	s32 x4;C u8[] x3
+data_DllBattle_000DB274	DllBattle	000DB274	rodata	22	0	reloc	rom-extract	1	u8[] x1
+data_DllBattle_000DB296	DllBattle	000DB296	rodata	6	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DB29C	DllBattle	000DB29C	rodata	6	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DB2A2	DllBattle	000DB2A2	rodata	BE	21	reloc	source-define	2	C u8[] x2
+data_DllBattle_000DB360	DllBattle	000DB360	rodata	A0	19	reloc	source-define	1	const Unk_00011FD4_Pair x1
+data_DllBattle_000DB400	DllBattle	000DB400	rodata	10	0	reloc	rom-extract	1	const Unk_DllBattle_0000C088_Pair x1
+data_DllBattle_000DB410	DllBattle	000DB410	rodata	10	0	reloc	rom-extract	1	const u8[] x1
+data_DllBattle_000DB420	DllBattle	000DB420	rodata	1CA	0	reloc	rom-extract	1	const u8[] x1
+data_DllBattle_000DB5EA	DllBattle	000DB5EA	rodata	C	0	reloc	rom-extract	1	const u16[] x1
+data_DllBattle_000DB5F6	DllBattle	000DB5F6	rodata	156	45	reloc	source-define	1	const char[] x1
+data_DllBattle_000DB74C	DllBattle	000DB74C	rodata	6DC	140	reloc	source-define	1	const Unk_DllBattle_0000C088_Entry[] x1
+data_DllBattle_000DBE28	DllBattle	000DBE28	rodata	80	0	reloc	rom-extract	2	const Unk_DllBattle_IdRow[] x2
+data_DllBattle_000DBEA8	DllBattle	000DBEA8	rodata	C8	10	reloc	source-define	2	const BtlPairEntry[] x2
+data_DllBattle_000DBF70	DllBattle	000DBF70	rodata	60	10	reloc	source-define	1	const Unk_DllBattle_00015EA4::StateFunc[] x1
+data_DllBattle_000DBFD0	DllBattle	000DBFD0	rodata	30	5	reloc	source-define	1	const Unk_DllBattle_00015EA4::StateFunc[] x1
+data_DllBattle_000DC000	DllBattle	000DC000	rodata	52C	42	reloc	source-define	1	const Unk_DllBattle_00015EA4::StateFunc[] x1
+data_DllBattle_000DC52C	DllBattle	000DC52C	rodata	C	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC538	DllBattle	000DC538	rodata	16	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC54E	DllBattle	000DC54E	rodata	1C	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC56A	DllBattle	000DC56A	rodata	14	0	reloc	conflict	7	s32 x4;C u8[] x3
+data_DllBattle_000DC57E	DllBattle	000DC57E	rodata	36	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC5B4	DllBattle	000DC5B4	rodata	82	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC636	DllBattle	000DC636	rodata	7A	0	reloc	rom-extract	2	const u8[] x2
+data_DllBattle_000DC6B0	DllBattle	000DC6B0	rodata	1C	0	reloc	rom-extract	1	C u8[] x1
+data_DllBattle_000DC6CC	DllBattle	000DC6CC	rodata	18	0	reloc	rom-extract	1	C u8[] x1
+data_DllBattle_000DC6E4	DllBattle	000DC6E4	rodata	40	0	reloc	rom-extract	1	C u8[] x1
+data_DllBattle_000DC724	DllBattle	000DC724	rodata	32	0	reloc	rom-extract	1	C u8[] x1
+data_DllBattle_000DC756	DllBattle	000DC756	rodata	C	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC762	DllBattle	000DC762	rodata	C	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC76E	DllBattle	000DC76E	rodata	E	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC77C	DllBattle	000DC77C	rodata	2A	0	reloc	rom-extract	2	C u8[] x2
+data_DllBattle_000DC7A6	DllBattle	000DC7A6	rodata	646	104	reloc	source-define	2	C u8[] x2
+data_DllBattle_000DCDEC	DllBattle	000DCDEC	rodata	6	0	reloc	rom-extract	2	u8[] x2
+data_DllBattle_000DCDF2	DllBattle	000DCDF2	rodata	13	3	reloc	source-define	2	u8[] x2
+data_DllBattle_000DCE05	DllBattle	000DCE05	rodata	7	0	reloc	rom-extract	1	s32 x1
+data_DllBattle_000DCE0C	DllBattle	000DCE0C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE14	DllBattle	000DCE14	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE1C	DllBattle	000DCE1C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE24	DllBattle	000DCE24	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE2C	DllBattle	000DCE2C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE34	DllBattle	000DCE34	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE3C	DllBattle	000DCE3C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE44	DllBattle	000DCE44	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE4C	DllBattle	000DCE4C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE54	DllBattle	000DCE54	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE5C	DllBattle	000DCE5C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE64	DllBattle	000DCE64	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE6C	DllBattle	000DCE6C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE74	DllBattle	000DCE74	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE7C	DllBattle	000DCE7C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE84	DllBattle	000DCE84	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE8C	DllBattle	000DCE8C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE94	DllBattle	000DCE94	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCE9C	DllBattle	000DCE9C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEA4	DllBattle	000DCEA4	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEB4	DllBattle	000DCEB4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEBC	DllBattle	000DCEBC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEC4	DllBattle	000DCEC4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCECC	DllBattle	000DCECC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCED4	DllBattle	000DCED4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEDC	DllBattle	000DCEDC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEE4	DllBattle	000DCEE4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEEC	DllBattle	000DCEEC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEF4	DllBattle	000DCEF4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCEFC	DllBattle	000DCEFC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF04	DllBattle	000DCF04	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF0C	DllBattle	000DCF0C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF14	DllBattle	000DCF14	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF1C	DllBattle	000DCF1C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF24	DllBattle	000DCF24	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF2C	DllBattle	000DCF2C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF34	DllBattle	000DCF34	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF3C	DllBattle	000DCF3C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF44	DllBattle	000DCF44	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF4C	DllBattle	000DCF4C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF54	DllBattle	000DCF54	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF5C	DllBattle	000DCF5C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF64	DllBattle	000DCF64	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF6C	DllBattle	000DCF6C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF74	DllBattle	000DCF74	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF7C	DllBattle	000DCF7C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF84	DllBattle	000DCF84	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF8C	DllBattle	000DCF8C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF94	DllBattle	000DCF94	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCF9C	DllBattle	000DCF9C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFA4	DllBattle	000DCFA4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFAC	DllBattle	000DCFAC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFB4	DllBattle	000DCFB4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFBC	DllBattle	000DCFBC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFC4	DllBattle	000DCFC4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFCC	DllBattle	000DCFCC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFD4	DllBattle	000DCFD4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFDC	DllBattle	000DCFDC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFE4	DllBattle	000DCFE4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFEC	DllBattle	000DCFEC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFF4	DllBattle	000DCFF4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DCFFC	DllBattle	000DCFFC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD004	DllBattle	000DD004	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD00C	DllBattle	000DD00C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD014	DllBattle	000DD014	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD01C	DllBattle	000DD01C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD024	DllBattle	000DD024	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD02C	DllBattle	000DD02C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD034	DllBattle	000DD034	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD03C	DllBattle	000DD03C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD044	DllBattle	000DD044	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD04C	DllBattle	000DD04C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD054	DllBattle	000DD054	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD05C	DllBattle	000DD05C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD064	DllBattle	000DD064	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD06C	DllBattle	000DD06C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD074	DllBattle	000DD074	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD07C	DllBattle	000DD07C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD084	DllBattle	000DD084	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD08C	DllBattle	000DD08C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD094	DllBattle	000DD094	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD09C	DllBattle	000DD09C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0A4	DllBattle	000DD0A4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0AC	DllBattle	000DD0AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0B4	DllBattle	000DD0B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0BC	DllBattle	000DD0BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0C4	DllBattle	000DD0C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0CC	DllBattle	000DD0CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0D4	DllBattle	000DD0D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0DC	DllBattle	000DD0DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0E4	DllBattle	000DD0E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0EC	DllBattle	000DD0EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0F4	DllBattle	000DD0F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD0FC	DllBattle	000DD0FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD104	DllBattle	000DD104	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD10C	DllBattle	000DD10C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD114	DllBattle	000DD114	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD11C	DllBattle	000DD11C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD124	DllBattle	000DD124	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD12C	DllBattle	000DD12C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD134	DllBattle	000DD134	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD13C	DllBattle	000DD13C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD144	DllBattle	000DD144	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD14C	DllBattle	000DD14C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD154	DllBattle	000DD154	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD15C	DllBattle	000DD15C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD164	DllBattle	000DD164	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD16C	DllBattle	000DD16C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD174	DllBattle	000DD174	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD17C	DllBattle	000DD17C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD184	DllBattle	000DD184	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD18C	DllBattle	000DD18C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD194	DllBattle	000DD194	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD19C	DllBattle	000DD19C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1A4	DllBattle	000DD1A4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1AC	DllBattle	000DD1AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1B4	DllBattle	000DD1B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1BC	DllBattle	000DD1BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1C4	DllBattle	000DD1C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1CC	DllBattle	000DD1CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1D4	DllBattle	000DD1D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1DC	DllBattle	000DD1DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1E4	DllBattle	000DD1E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1EC	DllBattle	000DD1EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1F4	DllBattle	000DD1F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD1FC	DllBattle	000DD1FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD204	DllBattle	000DD204	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD20C	DllBattle	000DD20C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD214	DllBattle	000DD214	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD21C	DllBattle	000DD21C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD224	DllBattle	000DD224	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD22C	DllBattle	000DD22C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD234	DllBattle	000DD234	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD23C	DllBattle	000DD23C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD244	DllBattle	000DD244	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD24C	DllBattle	000DD24C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD254	DllBattle	000DD254	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD25C	DllBattle	000DD25C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD264	DllBattle	000DD264	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD26C	DllBattle	000DD26C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD274	DllBattle	000DD274	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD27C	DllBattle	000DD27C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD284	DllBattle	000DD284	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD28C	DllBattle	000DD28C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD294	DllBattle	000DD294	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD29C	DllBattle	000DD29C	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD2C4	DllBattle	000DD2C4	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD2D4	DllBattle	000DD2D4	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD2E4	DllBattle	000DD2E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD2EC	DllBattle	000DD2EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD2F4	DllBattle	000DD2F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD2FC	DllBattle	000DD2FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD304	DllBattle	000DD304	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD30C	DllBattle	000DD30C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD314	DllBattle	000DD314	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD31C	DllBattle	000DD31C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD324	DllBattle	000DD324	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD32C	DllBattle	000DD32C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD334	DllBattle	000DD334	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD33C	DllBattle	000DD33C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD344	DllBattle	000DD344	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD34C	DllBattle	000DD34C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD354	DllBattle	000DD354	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD35C	DllBattle	000DD35C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD364	DllBattle	000DD364	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD36C	DllBattle	000DD36C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD374	DllBattle	000DD374	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD37C	DllBattle	000DD37C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD384	DllBattle	000DD384	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD38C	DllBattle	000DD38C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD394	DllBattle	000DD394	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD39C	DllBattle	000DD39C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3A4	DllBattle	000DD3A4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3AC	DllBattle	000DD3AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3B4	DllBattle	000DD3B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3BC	DllBattle	000DD3BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3C4	DllBattle	000DD3C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3CC	DllBattle	000DD3CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3D4	DllBattle	000DD3D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3DC	DllBattle	000DD3DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3E4	DllBattle	000DD3E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3EC	DllBattle	000DD3EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD3F4	DllBattle	000DD3F4	rodata	8	1	reloc	source-define	1	const u8[] x1
+data_DllBattle_000DD3FC	DllBattle	000DD3FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD404	DllBattle	000DD404	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD40C	DllBattle	000DD40C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD414	DllBattle	000DD414	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD41C	DllBattle	000DD41C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD424	DllBattle	000DD424	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD42C	DllBattle	000DD42C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD434	DllBattle	000DD434	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD43C	DllBattle	000DD43C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD444	DllBattle	000DD444	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD44C	DllBattle	000DD44C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD454	DllBattle	000DD454	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD45C	DllBattle	000DD45C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD464	DllBattle	000DD464	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD46C	DllBattle	000DD46C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD474	DllBattle	000DD474	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD47C	DllBattle	000DD47C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD484	DllBattle	000DD484	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD48C	DllBattle	000DD48C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD494	DllBattle	000DD494	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD49C	DllBattle	000DD49C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4A4	DllBattle	000DD4A4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4AC	DllBattle	000DD4AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4B4	DllBattle	000DD4B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4BC	DllBattle	000DD4BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4C4	DllBattle	000DD4C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4CC	DllBattle	000DD4CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4D4	DllBattle	000DD4D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4DC	DllBattle	000DD4DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4E4	DllBattle	000DD4E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4EC	DllBattle	000DD4EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4F4	DllBattle	000DD4F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD4FC	DllBattle	000DD4FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD504	DllBattle	000DD504	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD50C	DllBattle	000DD50C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD514	DllBattle	000DD514	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD51C	DllBattle	000DD51C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD524	DllBattle	000DD524	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD52C	DllBattle	000DD52C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD534	DllBattle	000DD534	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD53C	DllBattle	000DD53C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD544	DllBattle	000DD544	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD54C	DllBattle	000DD54C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD554	DllBattle	000DD554	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD55C	DllBattle	000DD55C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD564	DllBattle	000DD564	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD56C	DllBattle	000DD56C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD574	DllBattle	000DD574	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD57C	DllBattle	000DD57C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD584	DllBattle	000DD584	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD58C	DllBattle	000DD58C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD594	DllBattle	000DD594	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD59C	DllBattle	000DD59C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5A4	DllBattle	000DD5A4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5AC	DllBattle	000DD5AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5B4	DllBattle	000DD5B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5BC	DllBattle	000DD5BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5C4	DllBattle	000DD5C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5CC	DllBattle	000DD5CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5D4	DllBattle	000DD5D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5DC	DllBattle	000DD5DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5E4	DllBattle	000DD5E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5EC	DllBattle	000DD5EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5F4	DllBattle	000DD5F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD5FC	DllBattle	000DD5FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD604	DllBattle	000DD604	rodata	8	1	reloc	source-define	1	Unk_000CA468 x1
+data_DllBattle_000DD60C	DllBattle	000DD60C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD614	DllBattle	000DD614	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD61C	DllBattle	000DD61C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD624	DllBattle	000DD624	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD62C	DllBattle	000DD62C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD634	DllBattle	000DD634	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD63C	DllBattle	000DD63C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD644	DllBattle	000DD644	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD64C	DllBattle	000DD64C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD654	DllBattle	000DD654	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD65C	DllBattle	000DD65C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD664	DllBattle	000DD664	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD66C	DllBattle	000DD66C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD674	DllBattle	000DD674	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD67C	DllBattle	000DD67C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD684	DllBattle	000DD684	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD68C	DllBattle	000DD68C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD694	DllBattle	000DD694	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD69C	DllBattle	000DD69C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6A4	DllBattle	000DD6A4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6AC	DllBattle	000DD6AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6B4	DllBattle	000DD6B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6BC	DllBattle	000DD6BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6C4	DllBattle	000DD6C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6CC	DllBattle	000DD6CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6D4	DllBattle	000DD6D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6DC	DllBattle	000DD6DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6E4	DllBattle	000DD6E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6EC	DllBattle	000DD6EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6F4	DllBattle	000DD6F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD6FC	DllBattle	000DD6FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD704	DllBattle	000DD704	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD70C	DllBattle	000DD70C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD714	DllBattle	000DD714	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD71C	DllBattle	000DD71C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD724	DllBattle	000DD724	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD72C	DllBattle	000DD72C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD734	DllBattle	000DD734	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD73C	DllBattle	000DD73C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD744	DllBattle	000DD744	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD74C	DllBattle	000DD74C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD754	DllBattle	000DD754	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD75C	DllBattle	000DD75C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD764	DllBattle	000DD764	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD76C	DllBattle	000DD76C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD774	DllBattle	000DD774	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD77C	DllBattle	000DD77C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD784	DllBattle	000DD784	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD78C	DllBattle	000DD78C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD794	DllBattle	000DD794	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD79C	DllBattle	000DD79C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7A4	DllBattle	000DD7A4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7AC	DllBattle	000DD7AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7B4	DllBattle	000DD7B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7BC	DllBattle	000DD7BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7C4	DllBattle	000DD7C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7CC	DllBattle	000DD7CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7D4	DllBattle	000DD7D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7DC	DllBattle	000DD7DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7E4	DllBattle	000DD7E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7EC	DllBattle	000DD7EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7F4	DllBattle	000DD7F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD7FC	DllBattle	000DD7FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD804	DllBattle	000DD804	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD80C	DllBattle	000DD80C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD814	DllBattle	000DD814	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD81C	DllBattle	000DD81C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD824	DllBattle	000DD824	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD82C	DllBattle	000DD82C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD834	DllBattle	000DD834	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD83C	DllBattle	000DD83C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD844	DllBattle	000DD844	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD84C	DllBattle	000DD84C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD854	DllBattle	000DD854	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD85C	DllBattle	000DD85C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD864	DllBattle	000DD864	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD86C	DllBattle	000DD86C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD874	DllBattle	000DD874	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD87C	DllBattle	000DD87C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD884	DllBattle	000DD884	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD88C	DllBattle	000DD88C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD894	DllBattle	000DD894	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD89C	DllBattle	000DD89C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8A4	DllBattle	000DD8A4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8AC	DllBattle	000DD8AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8B4	DllBattle	000DD8B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8BC	DllBattle	000DD8BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8C4	DllBattle	000DD8C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8CC	DllBattle	000DD8CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8D4	DllBattle	000DD8D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8DC	DllBattle	000DD8DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8E4	DllBattle	000DD8E4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8EC	DllBattle	000DD8EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8F4	DllBattle	000DD8F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD8FC	DllBattle	000DD8FC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD904	DllBattle	000DD904	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD90C	DllBattle	000DD90C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD914	DllBattle	000DD914	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD91C	DllBattle	000DD91C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD924	DllBattle	000DD924	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD92C	DllBattle	000DD92C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD934	DllBattle	000DD934	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD93C	DllBattle	000DD93C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD944	DllBattle	000DD944	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD94C	DllBattle	000DD94C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD954	DllBattle	000DD954	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD95C	DllBattle	000DD95C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD964	DllBattle	000DD964	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD96C	DllBattle	000DD96C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD974	DllBattle	000DD974	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD97C	DllBattle	000DD97C	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD984	DllBattle	000DD984	rodata	8	1	reloc	source-define	2	C u8[] x2
+data_DllBattle_000DD98C	DllBattle	000DD98C	rodata	8	1	reloc	source-define	2	C u8[] x2
+data_DllBattle_000DD994	DllBattle	000DD994	rodata	8	1	reloc	source-define	2	C u8[] x2
+data_DllBattle_000DD99C	DllBattle	000DD99C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9AC	DllBattle	000DD9AC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9B4	DllBattle	000DD9B4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9BC	DllBattle	000DD9BC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9C4	DllBattle	000DD9C4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9CC	DllBattle	000DD9CC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9D4	DllBattle	000DD9D4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9DC	DllBattle	000DD9DC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9E4	DllBattle	000DD9E4	rodata	8	1	reloc	source-define	2	C u8[] x2
+data_DllBattle_000DD9EC	DllBattle	000DD9EC	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9F4	DllBattle	000DD9F4	rodata	8	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DD9FC	DllBattle	000DD9FC	rodata	F10	481	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE90C	DllBattle	000DE90C	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE924	DllBattle	000DE924	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE944	DllBattle	000DE944	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE954	DllBattle	000DE954	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE964	DllBattle	000DE964	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE974	DllBattle	000DE974	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE984	DllBattle	000DE984	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE994	DllBattle	000DE994	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE9B4	DllBattle	000DE9B4	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE9C4	DllBattle	000DE9C4	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE9D4	DllBattle	000DE9D4	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DE9EC	DllBattle	000DE9EC	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEA04	DllBattle	000DEA04	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEA1C	DllBattle	000DEA1C	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEA34	DllBattle	000DEA34	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEA4C	DllBattle	000DEA4C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEA5C	DllBattle	000DEA5C	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEA74	DllBattle	000DEA74	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEA8C	DllBattle	000DEA8C	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEAAC	DllBattle	000DEAAC	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEAC4	DllBattle	000DEAC4	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEADC	DllBattle	000DEADC	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEB04	DllBattle	000DEB04	rodata	28	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEB2C	DllBattle	000DEB2C	rodata	10	0	reloc	rom-extract	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEB3C	DllBattle	000DEB3C	rodata	18	3	reloc	source-define	2	u16[] x2
+data_DllBattle_000DEB54	DllBattle	000DEB54	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEB64	DllBattle	000DEB64	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEB74	DllBattle	000DEB74	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEB84	DllBattle	000DEB84	rodata	24	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEBA8	DllBattle	000DEBA8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEBB8	DllBattle	000DEBB8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEBC8	DllBattle	000DEBC8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEBE0	DllBattle	000DEBE0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEBF0	DllBattle	000DEBF0	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEC10	DllBattle	000DEC10	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEC20	DllBattle	000DEC20	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEC48	DllBattle	000DEC48	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEC68	DllBattle	000DEC68	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEC78	DllBattle	000DEC78	rodata	20	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEC98	DllBattle	000DEC98	rodata	10	2	reloc	source-define	1	s32 x1
+data_DllBattle_000DECA8	DllBattle	000DECA8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DECB8	DllBattle	000DECB8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DECC8	DllBattle	000DECC8	rodata	30	6	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DECF8	DllBattle	000DECF8	rodata	40	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DED38	DllBattle	000DED38	rodata	38	7	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DED70	DllBattle	000DED70	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DED90	DllBattle	000DED90	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEDB0	DllBattle	000DEDB0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEDC0	DllBattle	000DEDC0	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEDE8	DllBattle	000DEDE8	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEE10	DllBattle	000DEE10	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEE20	DllBattle	000DEE20	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEE40	DllBattle	000DEE40	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEE50	DllBattle	000DEE50	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEE60	DllBattle	000DEE60	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEE78	DllBattle	000DEE78	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEEA0	DllBattle	000DEEA0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEEB0	DllBattle	000DEEB0	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEED8	DllBattle	000DEED8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEEE8	DllBattle	000DEEE8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEEF8	DllBattle	000DEEF8	rodata	40	8	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEF38	DllBattle	000DEF38	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEF48	DllBattle	000DEF48	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEF58	DllBattle	000DEF58	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEF68	DllBattle	000DEF68	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEF80	DllBattle	000DEF80	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEF98	DllBattle	000DEF98	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEFB0	DllBattle	000DEFB0	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEFC8	DllBattle	000DEFC8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEFD8	DllBattle	000DEFD8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DEFE8	DllBattle	000DEFE8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF000	DllBattle	000DF000	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF010	DllBattle	000DF010	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF028	DllBattle	000DF028	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF038	DllBattle	000DF038	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF048	DllBattle	000DF048	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF058	DllBattle	000DF058	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF068	DllBattle	000DF068	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF078	DllBattle	000DF078	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF088	DllBattle	000DF088	rodata	48	9	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF0D0	DllBattle	000DF0D0	rodata	30	6	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF100	DllBattle	000DF100	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF118	DllBattle	000DF118	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF128	DllBattle	000DF128	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF140	DllBattle	000DF140	rodata	30	6	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF170	DllBattle	000DF170	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF198	DllBattle	000DF198	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF1A8	DllBattle	000DF1A8	rodata	30	6	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF1D8	DllBattle	000DF1D8	rodata	F4	22	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF2CC	DllBattle	000DF2CC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF2DC	DllBattle	000DF2DC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF2EC	DllBattle	000DF2EC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF2FC	DllBattle	000DF2FC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF30C	DllBattle	000DF30C	rodata	5E0	188	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF8EC	DllBattle	000DF8EC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF8FC	DllBattle	000DF8FC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF90C	DllBattle	000DF90C	rodata	30	6	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF93C	DllBattle	000DF93C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF94C	DllBattle	000DF94C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF95C	DllBattle	000DF95C	rodata	58	11	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF9B4	DllBattle	000DF9B4	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF9C4	DllBattle	000DF9C4	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF9DC	DllBattle	000DF9DC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DF9EC	DllBattle	000DF9EC	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFA04	DllBattle	000DFA04	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFA2C	DllBattle	000DFA2C	rodata	30	6	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFA5C	DllBattle	000DFA5C	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFA84	DllBattle	000DFA84	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFAAC	DllBattle	000DFAAC	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFAD4	DllBattle	000DFAD4	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFAF4	DllBattle	000DFAF4	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFB1C	DllBattle	000DFB1C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFB2C	DllBattle	000DFB2C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFB3C	DllBattle	000DFB3C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFB4C	DllBattle	000DFB4C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFB5C	DllBattle	000DFB5C	rodata	38	7	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFB94	DllBattle	000DFB94	rodata	38	7	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFBCC	DllBattle	000DFBCC	rodata	38	7	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFC04	DllBattle	000DFC04	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFC14	DllBattle	000DFC14	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFC24	DllBattle	000DFC24	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFC4C	DllBattle	000DFC4C	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFC6C	DllBattle	000DFC6C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFC7C	DllBattle	000DFC7C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFC8C	DllBattle	000DFC8C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFC9C	DllBattle	000DFC9C	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFCAC	DllBattle	000DFCAC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFCBC	DllBattle	000DFCBC	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFCD4	DllBattle	000DFCD4	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFCEC	DllBattle	000DFCEC	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFCFC	DllBattle	000DFCFC	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFD14	DllBattle	000DFD14	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFD2C	DllBattle	000DFD2C	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFD44	DllBattle	000DFD44	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFD64	DllBattle	000DFD64	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFD8C	DllBattle	000DFD8C	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFDA4	DllBattle	000DFDA4	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFDB4	DllBattle	000DFDB4	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFDDC	DllBattle	000DFDDC	rodata	48	9	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFE24	DllBattle	000DFE24	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFE3C	DllBattle	000DFE3C	rodata	18	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFE54	DllBattle	000DFE54	rodata	2C	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFE80	DllBattle	000DFE80	rodata	38	7	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFEB8	DllBattle	000DFEB8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFED0	DllBattle	000DFED0	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFEE8	DllBattle	000DFEE8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFEF8	DllBattle	000DFEF8	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFF20	DllBattle	000DFF20	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFF30	DllBattle	000DFF30	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFF40	DllBattle	000DFF40	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFF50	DllBattle	000DFF50	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFF60	DllBattle	000DFF60	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFF78	DllBattle	000DFF78	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFF90	DllBattle	000DFF90	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFFA8	DllBattle	000DFFA8	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFFC8	DllBattle	000DFFC8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFFE0	DllBattle	000DFFE0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000DFFF0	DllBattle	000DFFF0	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0018	DllBattle	000E0018	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0030	DllBattle	000E0030	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0048	DllBattle	000E0048	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0060	DllBattle	000E0060	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0078	DllBattle	000E0078	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0090	DllBattle	000E0090	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E00A8	DllBattle	000E00A8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E00C0	DllBattle	000E00C0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E00D0	DllBattle	000E00D0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E00E0	DllBattle	000E00E0	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0108	DllBattle	000E0108	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0130	DllBattle	000E0130	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0158	DllBattle	000E0158	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0180	DllBattle	000E0180	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E01A8	DllBattle	000E01A8	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E01D0	DllBattle	000E01D0	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E01F8	DllBattle	000E01F8	rodata	40	8	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0238	DllBattle	000E0238	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0260	DllBattle	000E0260	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0280	DllBattle	000E0280	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E02A8	DllBattle	000E02A8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E02C0	DllBattle	000E02C0	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E02E8	DllBattle	000E02E8	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0310	DllBattle	000E0310	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0338	DllBattle	000E0338	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0360	DllBattle	000E0360	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0388	DllBattle	000E0388	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E03B0	DllBattle	000E03B0	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E03D8	DllBattle	000E03D8	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0400	DllBattle	000E0400	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0428	DllBattle	000E0428	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0450	DllBattle	000E0450	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0478	DllBattle	000E0478	rodata	28	5	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E04A0	DllBattle	000E04A0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E04B0	DllBattle	000E04B0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E04C0	DllBattle	000E04C0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E04D0	DllBattle	000E04D0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E04E0	DllBattle	000E04E0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E04F0	DllBattle	000E04F0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0500	DllBattle	000E0500	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0510	DllBattle	000E0510	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0520	DllBattle	000E0520	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0530	DllBattle	000E0530	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0540	DllBattle	000E0540	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0550	DllBattle	000E0550	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0560	DllBattle	000E0560	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0570	DllBattle	000E0570	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0580	DllBattle	000E0580	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0590	DllBattle	000E0590	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E05A0	DllBattle	000E05A0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E05B0	DllBattle	000E05B0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E05C0	DllBattle	000E05C0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E05D0	DllBattle	000E05D0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E05E0	DllBattle	000E05E0	rodata	30	6	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0610	DllBattle	000E0610	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0620	DllBattle	000E0620	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0630	DllBattle	000E0630	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0640	DllBattle	000E0640	rodata	38	7	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0678	DllBattle	000E0678	rodata	20	4	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0698	DllBattle	000E0698	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E06A8	DllBattle	000E06A8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E06B8	DllBattle	000E06B8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E06C8	DllBattle	000E06C8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E06D8	DllBattle	000E06D8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E06F0	DllBattle	000E06F0	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0708	DllBattle	000E0708	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0720	DllBattle	000E0720	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0730	DllBattle	000E0730	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0748	DllBattle	000E0748	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0758	DllBattle	000E0758	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0770	DllBattle	000E0770	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0780	DllBattle	000E0780	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0790	DllBattle	000E0790	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E07A0	DllBattle	000E07A0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E07B0	DllBattle	000E07B0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E07C0	DllBattle	000E07C0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E07D0	DllBattle	000E07D0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E07E0	DllBattle	000E07E0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E07F0	DllBattle	000E07F0	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0800	DllBattle	000E0800	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0818	DllBattle	000E0818	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0828	DllBattle	000E0828	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0840	DllBattle	000E0840	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0850	DllBattle	000E0850	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0860	DllBattle	000E0860	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0870	DllBattle	000E0870	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0880	DllBattle	000E0880	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0890	DllBattle	000E0890	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E08A8	DllBattle	000E08A8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E08C0	DllBattle	000E08C0	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E08D8	DllBattle	000E08D8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E08F0	DllBattle	000E08F0	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0908	DllBattle	000E0908	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0920	DllBattle	000E0920	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0938	DllBattle	000E0938	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0950	DllBattle	000E0950	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0968	DllBattle	000E0968	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0980	DllBattle	000E0980	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0998	DllBattle	000E0998	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E09B0	DllBattle	000E09B0	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E09C8	DllBattle	000E09C8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E09E0	DllBattle	000E09E0	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E09F8	DllBattle	000E09F8	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0A10	DllBattle	000E0A10	rodata	18	3	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0A28	DllBattle	000E0A28	rodata	70	14	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0A98	DllBattle	000E0A98	rodata	10	2	reloc	source-define	2	C u8[] x2
+data_DllBattle_000E0AA8	DllBattle	000E0AA8	rodata	10	2	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0AB8	DllBattle	000E0AB8	rodata	10	2	reloc	source-define	2	C u8[] x2
+data_DllBattle_000E0AC8	DllBattle	000E0AC8	rodata	18	3	reloc	source-define	2	C u8[] x2
+data_DllBattle_000E0AE0	DllBattle	000E0AE0	rodata	40	8	reloc	source-define	2	C u8[] x2
+data_DllBattle_000E0B20	DllBattle	000E0B20	rodata	10	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0B30	DllBattle	000E0B30	rodata	74	1	reloc	source-define	1	const Unk_HandlerEntry[] x1
+data_DllBattle_000E0BA4	DllBattle	000E0BA4	rodata	DC	11	reloc	source-define	2	const Unk_DllBattle_Tbl_E0BA4 x2
+data_DllBattle_000E0C80	DllBattle	000E0C80	rodata	520C	1457	reloc	source-define	2	const Unk_DllBattle_Pair x2
+data_DllBattle_000E5E8C	DllBattle	000E5E8C	rodata	804	289	reloc	source-define	1	s32 x1
+data_DllBattle_000E66B4	DllBattle	000E66B4	unknown	1E414	0	-	unknown	1	s32 x1
+data_DllBattle_00104AC8	DllBattle	00104AC8	data	100	0	reloc	conflict	13	Unk_data_DllBattle_00104AC8 x6;s32[] x6;C u8[] x1
+data_DllBattle_00104BC8	DllBattle	00104BC8	data	4634	1	reloc	conflict	2	Unk_000A0CD4 x1;Unk_DllBattle_000A0CAC x1
+data_DllBattle_001091FC	DllBattle	001091FC	data	24	5	reloc	source-define	1	s32 x1
+data_DllBattle_00109220	DllBattle	00109220	data	90	8	reloc	source-define	1	s32 x1
+data_DllBattle_001092B0	DllBattle	001092B0	data	B4	0	reloc	conflict	2	C u8[] x1;Unk_DllBattle_NodeMgr x1
+data_DllBattle_00109364	DllBattle	00109364	data	E0	0	reloc	conflict	11	Unk_BattleSingle x7;C u8[] x1;Unk_DllBattle_0003C144_Single x1;Unk_DllBattle_StateTrace x1;C Unk_DllBattle_Global64 x1
+data_DllBattle_00109444	DllBattle	00109444	data	534	213	reloc	source-define	1	s32 x1
+data_DllBattle_00109A94	DllBattle	00109A94	unknown	0	0	-	unknown	1	void * x1
+data_DllBoxSearch_00000000	DllBoxSearch	00000000	unknown	6008	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllBoxSearch_00006008	DllBoxSearch	00006008	rodata	998	92	reloc	source-define	1	s32 x1
+data_DllBox_000203A8	DllBox	000203A8	rodata	F0	0	reloc	rom-extract	1	Unk_DllBoxIdPair[] x1
+data_DllBox_00020498	DllBox	00020498	rodata	30	0	reloc	rom-extract	1	Unk_DllBoxIdPair[] x1
+data_DllBox_000204C8	DllBox	000204C8	rodata	30	0	reloc	rom-extract	1	Unk_DllBoxIdPair[] x1
+data_DllBox_000204F8	DllBox	000204F8	rodata	3D8	0	reloc	rom-extract	1	s32 x1
+data_DllBox_000208D0	DllBox	000208D0	rodata	72C	98	reloc	source-define	1	s32 x1
+data_DllBox_00020FFC	DllBox	00020FFC	rodata	18C	3	reloc	source-define	2	s32 x2
+data_DllBox_00021188	DllBox	00021188	rodata	18	0	reloc	rom-extract	1	u8[] x1
+data_DllBox_000211A0	DllBox	000211A0	rodata	4C	0	reloc	rom-extract	1	u8[] x1
+data_DllBox_000211EC	DllBox	000211EC	rodata	5254	57	reloc	source-define	1	s32 x1
+data_DllColosseum_0000556C	DllColosseum	0000556C	text	4	0	-	code-literal	1	s32 x1
+data_DllColosseum_00005570	DllColosseum	00005570	unknown	F44	0	-	unknown	1	s32 x1
+data_DllColosseum_000064B4	DllColosseum	000064B4	rodata	58C	62	reloc	source-define	1	ColosseumRows x1
+data_DllColosseum_00006A40	DllColosseum	00006A40	unknown	1BE0	0	-	unknown	1	s32 x1
+data_DllColosseum_00008620	DllColosseum	00008620	data	4	0	reloc	rom-extract	1	void * x1
+data_DllCommWait_00000024	DllCommWait	00000024	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllCommendation_00000000	DllCommendation	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllConfig_00003D70	DllConfig	00003D70	text	4	0	-	code-literal	2	s32 x2
+data_DllConfig_00003D74	DllConfig	00003D74	unknown	930	0	-	unknown	2	s32 x2
+data_DllConfig_000046A4	DllConfig	000046A4	unknown	1B88	0	-	unknown	2	s32 x2
+data_DllConfig_0000622C	DllConfig	0000622C	data	4	0	reloc	rom-extract	2	void * x2
+data_DllContestOhirome_000000FC	DllContestOhirome	000000FC	unknown	2B18	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllContestOhirome_00002C14	DllContestOhirome	00002C14	text	4	0	-	code-literal	2	s32 x2
+data_DllContestOhirome_00002C18	DllContestOhirome	00002C18	unknown	934	0	-	unknown	2	s32 x2
+data_DllContestOhirome_0000354C	DllContestOhirome	0000354C	unknown	210C	0	-	unknown	2	s32 x2
+data_DllContestOhirome_00005658	DllContestOhirome	00005658	data	28	5	reloc	source-define	1	s32 x1
+data_DllContestOhirome_00005680	DllContestOhirome	00005680	data	4	0	reloc	rom-extract	2	void * x2
+data_DllContestPortrait_00001000	DllContestPortrait	00001000	rodata	E60	0	reloc	rom-extract	1	const ContestPortraitEntry[] x1
+data_DllContestResult_000000FC	DllContestResult	000000FC	unknown	32D0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllContestResult_000033CC	DllContestResult	000033CC	text	4	0	-	code-literal	2	s32 x2
+data_DllContestResult_000033D0	DllContestResult	000033D0	unknown	13B4	0	-	unknown	2	s32 x2
+data_DllContestResult_00004784	DllContestResult	00004784	unknown	1F30	0	-	unknown	2	s32 x2
+data_DllContestResult_000066B4	DllContestResult	000066B4	data	20	4	reloc	source-define	1	s32 x1
+data_DllContestResult_000066D4	DllContestResult	000066D4	data	4	0	reloc	rom-extract	2	void * x2
+data_DllContest_000133E4	DllContest	000133E4	text	4	0	-	code-literal	2	s32 x2
+data_DllContest_000133E8	DllContest	000133E8	unknown	1F3C	0	-	unknown	2	s32 x2
+data_DllContest_00015324	DllContest	00015324	unknown	4C00	0	-	unknown	2	s32 x2
+data_DllContest_00019F24	DllContest	00019F24	data	60	10	reloc	source-define	1	s32 x1
+data_DllContest_00019F84	DllContest	00019F84	data	4	0	reloc	rom-extract	2	void * x2
+data_DllDendouDemo_00004144	DllDendouDemo	00004144	rodata	28	0	reloc	rom-extract	1	s32 x1
+data_DllDendouDemo_0000416C	DllDendouDemo	0000416C	rodata	30	1	reloc	source-define	1	s32 x1
+data_DllDendouDemo_0000419C	DllDendouDemo	0000419C	rodata	1EC	32	reloc	source-define	1	s32 x1
+data_DllDendouPC_00000000	DllDendouPC	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllDialogCommon_00000000	DllDialogCommon	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllEggDemo_00000000	DllEggDemo	00000000	unknown	2000	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllEggDemo_00002000	DllEggDemo	00002000	rodata	14C	31	reloc	source-define	1	const Unk_DllEggDemoCtx::State[] x1
+data_DllFatalErrorProc_00000000	DllFatalErrorProc	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldDebug_00000000	DllFieldDebug	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldDemo_00000000	DllFieldDemo	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldEventContactEncount_00000000	DllFieldEventContactEncount	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldEventEntranceIn_00000000	DllFieldEventEntranceIn	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldEventFishing_00000000	DllFieldEventFishing	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldEventFlash_00000000	DllFieldEventFlash	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldEventPokeRideAction_00000028	DllFieldEventPokeRideAction	00000028	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldEventScreenEffect_00000000	DllFieldEventScreenEffect	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldEventSkatePipe_00000000	DllFieldEventSkatePipe	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllFieldEventSlopeSlip_00000000	DllFieldEventSlopeSlip	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllField_00000198	DllField	00000198	text	78	0	-	code-literal	4	C u8[] x4
+data_DllField_00000210	DllField	00000210	text	100	0	-	code-literal	1	Unk_BssVec4f x1
+data_DllField_00000310	DllField	00000310	text	410	0	-	conflict	2	C u8[] x1;Unk_DllField_00040214_Obj *[] x1
+data_DllField_00000720	DllField	00000720	text	FC	0	-	code-literal	1	void *[] x1
+data_DllField_0000081C	DllField	0000081C	text	A4	0	-	code-literal	1	void *[] x1
+data_DllField_000008C0	DllField	000008C0	text	168	0	-	code-literal	1	Unk_BssVec4f x1
+data_DllField_00000A28	DllField	00000A28	text	EF988	0	-	code-literal	1	Unk_BssVec4f x1
+data_DllField_000F03B0	DllField	000F03B0	text	40	0	-	code-literal	2	s32 x2
+data_DllField_000F03F0	DllField	000F03F0	unknown	1068	0	-	unknown	1	s32 x1
+data_DllField_000F1458	DllField	000F1458	rodata	384	0	reloc	rom-extract	4	C u8[] x4
+data_DllField_000F17DC	DllField	000F17DC	rodata	324	0	reloc	rom-extract	1	C FieldEntry12[] x1
+data_DllField_000F1B00	DllField	000F1B00	rodata	324	0	reloc	rom-extract	1	C u32[] x1
+data_DllField_000F1E24	DllField	000F1E24	rodata	C68	0	reloc	conflict	3	C Unk_DllField_Rec22[] x1;C FieldRow17[] x1;FieldTblEnt[] x1
+data_DllField_000F2A8C	DllField	000F2A8C	rodata	600	0	reloc	rom-extract	1	C FieldPairEnt[] x1
+data_DllField_000F308C	DllField	000F308C	rodata	3E0	3	reloc	source-define	2	C FieldIconEntry[] x2
+data_DllField_000F346C	DllField	000F346C	rodata	C30	28	reloc	source-define	1	u8[] x1
+data_DllField_000F4984	DllField	000F4984	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F4988	DllField	000F4988	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F498C	DllField	000F498C	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F4990	DllField	000F4990	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F4994	DllField	000F4994	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F4998	DllField	000F4998	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F499C	DllField	000F499C	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F49A0	DllField	000F49A0	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F49A4	DllField	000F49A4	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F49A8	DllField	000F49A8	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F49AC	DllField	000F49AC	rodata	4	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F49B0	DllField	000F49B0	rodata	68	2	reloc	source-define	1	const u32[] x1
+data_DllField_000F4A18	DllField	000F4A18	rodata	DD8	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F57F0	DllField	000F57F0	rodata	14FC	0	reloc	rom-extract	1	u8[] x1
+data_DllField_000F6CEC	DllField	000F6CEC	rodata	8C	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F6D78	DllField	000F6D78	rodata	2D4	10	reloc	source-define	1	const u32[] x1
+data_DllField_000F704C	DllField	000F704C	rodata	C	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F7058	DllField	000F7058	rodata	10	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F7068	DllField	000F7068	rodata	C	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F7074	DllField	000F7074	rodata	C	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F7080	DllField	000F7080	rodata	C	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F708C	DllField	000F708C	rodata	500	0	reloc	rom-extract	1	const u32[] x1
+data_DllField_000F758C	DllField	000F758C	rodata	8	2	reloc	source-define	1	const u8[] x1
+data_DllField_000F7594	DllField	000F7594	rodata	B60	673	reloc	source-define	1	const u8[] x1
+data_DllField_000F80F4	DllField	000F80F4	rodata	10	0	reloc	rom-extract	1	u16[] x1
+data_DllField_000F8104	DllField	000F8104	rodata	130	0	reloc	rom-extract	1	C u16[] x1
+data_DllField_000F8234	DllField	000F8234	rodata	768	450	reloc	source-define	1	const u8[] x1
+data_DllField_000F899C	DllField	000F899C	rodata	60	22	reloc	source-define	1	const u8[] x1
+data_DllField_000F89FC	DllField	000F89FC	rodata	A0	40	reloc	source-define	1	const u8[] x1
+data_DllField_000F8A9C	DllField	000F8A9C	rodata	10	2	reloc	source-define	1	const u8[] x1
+data_DllField_000F8AAC	DllField	000F8AAC	rodata	98	36	reloc	source-define	1	const u8[] x1
+data_DllField_000F8B44	DllField	000F8B44	rodata	198	100	reloc	source-define	1	const u8[] x1
+data_DllField_000F8CDC	DllField	000F8CDC	rodata	2E0	182	reloc	source-define	1	const u8[] x1
+data_DllField_000F8FBC	DllField	000F8FBC	rodata	B0	42	reloc	source-define	1	const u8[] x1
+data_DllField_000F906C	DllField	000F906C	rodata	91C	0	reloc	rom-extract	1	Unk_FieldTblEntry36[] x1
+data_DllField_000F9988	DllField	000F9988	rodata	4E8	20	reloc	source-define	2	s32 x2
+data_DllField_000F9E70	DllField	000F9E70	rodata	CD8	128	reloc	source-define	1	C const Unk_DllField_StateObj6A080::Entry[] x1
+data_DllField_000FAB48	DllField	000FAB48	rodata	10	0	reloc	rom-extract	1	C u32[] x1
+data_DllField_000FAB58	DllField	000FAB58	rodata	1C08	19	reloc	source-define	2	s32 x2
+data_DllField_000FD670	DllField	000FD670	rodata	C8	0	reloc	conflict	2	C Unk_DllField_Rec20_7[] x1;Unk_DllFieldSlotRow5[] x1
+data_DllField_000FD738	DllField	000FD738	rodata	9D6C	2289	reloc	source-define	1	C u32[] x1
+data_DllField_001074A4	DllField	001074A4	rodata	74FC	3379	reloc	source-define	2	C u8[] x2
+data_DllField_0010E9B8	DllField	0010E9B8	unknown	32CD8	0	-	unknown	1	s32 x1
+data_DllField_00141690	DllField	00141690	data	3	0	reloc	rom-extract	5	C u8[] x5
+data_DllField_00141693	DllField	00141693	data	19	0	reloc	rom-extract	2	C u8[] x2
+data_DllField_001416AC	DllField	001416AC	data	5	0	reloc	rom-extract	2	C u8[] x2
+data_DllField_001416B1	DllField	001416B1	data	890	0	reloc	rom-extract	2	C u8[] x2
+data_DllField_00141F41	DllField	00141F41	data	C	0	reloc	rom-extract	2	C u8[] x2
+data_DllField_00141F4D	DllField	00141F4D	data	C	0	reloc	rom-extract	2	C u8[] x2
+data_DllField_00141F59	DllField	00141F59	data	257	57	reloc	source-define	2	C u8[] x2
+data_DllField_001421B0	DllField	001421B0	data	A0	40	reloc	source-define	1	const u32[] x1
+data_DllField_00142250	DllField	00142250	data	38	8	reloc	source-define	1	s32 x1
+data_DllField_00142288	DllField	00142288	data	1C0	25	reloc	conflict	2	FieldShareGlob x1;Unk_data_DllField_00142288 x1
+data_DllField_0014244C	DllField	0014244C	unknown	4	0	-	unknown	1	C Unk_DllField_Tail7 x1
+data_DllField_00142450	DllField	00142450	unknown	0	0	-	unknown	1	void * x1
+data_DllFriendEntry_00000000	DllFriendEntry	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllGameClearSave_00000000	DllGameClearSave	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllGift_0000A264	DllGift	0000A264	rodata	10	0	reloc	rom-extract	1	u8[] x1
+data_DllGift_0000A274	DllGift	0000A274	rodata	14	0	reloc	rom-extract	1	u8[] x1
+data_DllGift_0000A288	DllGift	0000A288	rodata	70	0	reloc	rom-extract	1	u8[] x1
+data_DllGift_0000A2F8	DllGift	0000A2F8	rodata	868	117	reloc	source-define	1	u8[] x1
+data_DllGts_0001CCCC	DllGts	0001CCCC	text	4	0	-	code-literal	2	s32 x2
+data_DllGts_0001CCD0	DllGts	0001CCD0	unknown	37C	0	-	unknown	2	s32 x2
+data_DllGts_0001D04C	DllGts	0001D04C	rodata	528	0	reloc	rom-extract	2	Unk_data_DllGts_0001D04C x2
+data_DllGts_0001D574	DllGts	0001D574	rodata	514	83	reloc	source-define	3	Unk_data_DllGts_0001D574 x3
+data_DllGts_00020A68	DllGts	00020A68	unknown	7574	0	-	unknown	2	s32 x2
+data_DllGts_00027FDC	DllGts	00027FDC	data	4	0	reloc	rom-extract	2	void * x2
+data_DllHeading_0000A554	DllHeading	0000A554	text	4	0	-	code-literal	2	s32 x2
+data_DllHeading_0000A558	DllHeading	0000A558	unknown	AA30	0	-	unknown	2	s32 x2
+data_DllHeading_00014F88	DllHeading	00014F88	rodata	44	0	reloc	rom-extract	1	s32 x1
+data_DllHeading_00014FCC	DllHeading	00014FCC	rodata	10	0	reloc	rom-extract	1	u32[] x1
+data_DllHeading_00014FDC	DllHeading	00014FDC	rodata	348	83	reloc	source-define	1	u32[] x1
+data_DllHeading_00015324	DllHeading	00015324	unknown	2D50	0	-	unknown	2	s32 x2
+data_DllHeading_00018074	DllHeading	00018074	data	4	0	reloc	rom-extract	2	void * x2
+data_DllHologramMail_0000DFD8	DllHologramMail	0000DFD8	text	4	0	-	code-literal	2	s32 x2
+data_DllHologramMail_0000DFDC	DllHologramMail	0000DFDC	unknown	114	0	-	unknown	2	s32 x2
+data_DllHologramMail_0000E0F0	DllHologramMail	0000E0F0	rodata	458	2	reloc	source-define	2	u32[] x2
+data_DllHologramMail_0000F43C	DllHologramMail	0000F43C	unknown	53A4	0	-	unknown	2	s32 x2
+data_DllHologramMail_000147E0	DllHologramMail	000147E0	data	4	0	reloc	rom-extract	2	void * x2
+data_DllKawaigariArrange_00000000	DllKawaigariArrange	00000000	unknown	7AA0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllKawaigariArrange_00007AA0	DllKawaigariArrange	00007AA0	text	4	0	-	code-literal	2	s32 x2
+data_DllKawaigariArrange_00007AA4	DllKawaigariArrange	00007AA4	unknown	A40	0	-	unknown	2	s32 x2
+data_DllKawaigariArrange_000084E4	DllKawaigariArrange	000084E4	rodata	28	0	reloc	rom-extract	1	u32[] x1
+data_DllKawaigariArrange_0000850C	DllKawaigariArrange	0000850C	rodata	28	0	reloc	rom-extract	1	s32 x1
+data_DllKawaigariArrange_00008534	DllKawaigariArrange	00008534	rodata	30	1	reloc	source-define	1	s32 x1
+data_DllKawaigariArrange_00008564	DllKawaigariArrange	00008564	rodata	19C	22	reloc	source-define	1	s32 x1
+data_DllKawaigariArrange_00008700	DllKawaigariArrange	00008700	unknown	1C08	0	-	unknown	2	s32 x2
+data_DllKawaigariArrange_0000A308	DllKawaigariArrange	0000A308	data	4	0	reloc	rom-extract	2	void * x2
+data_DllKawaigari_00043FDC	DllKawaigari	00043FDC	text	4	0	-	code-literal	2	s32 x2
+data_DllKawaigari_00043FE0	DllKawaigari	00043FE0	unknown	40	0	-	unknown	2	s32 x2
+data_DllKawaigari_00044020	DllKawaigari	00044020	rodata	1E0	0	reloc	rom-extract	2	C const ApproxEntry[] x2
+data_DllKawaigari_00044200	DllKawaigari	00044200	rodata	1EACC	0	reloc	rom-extract	2	C const ApproxEntry[] x2
+data_DllKawaigari_00062CCC	DllKawaigari	00062CCC	rodata	430B8	0	reloc	rom-extract	1	s32 x1
+data_DllKawaigari_000A5D84	DllKawaigari	000A5D84	rodata	C	0	reloc	rom-extract	1	C u32 x1
+data_DllKawaigari_000A5D90	DllKawaigari	000A5D90	rodata	110	0	reloc	rom-extract	1	C u8[] x1
+data_DllKawaigari_000A5EA0	DllKawaigari	000A5EA0	rodata	34160	0	reloc	rom-extract	1	C u8[] x1
+data_DllKawaigari_000DA000	DllKawaigari	000DA000	rodata	4224	0	reloc	rom-extract	2	C const ApproxEntry[] x2
+data_DllKawaigari_000DE224	DllKawaigari	000DE224	rodata	18	0	reloc	rom-extract	1	C const u16[] x1
+data_DllKawaigari_000DE23C	DllKawaigari	000DE23C	rodata	18	0	reloc	rom-extract	1	C const s16[] x1
+data_DllKawaigari_000DE254	DllKawaigari	000DE254	rodata	1E64	0	reloc	rom-extract	1	C const s16[] x1
+data_DllKawaigari_000E00B8	DllKawaigari	000E00B8	rodata	5A0	48	reloc	source-define	1	C const s32[] x1
+data_DllKawaigari_000E0658	DllKawaigari	000E0658	rodata	1E0	0	reloc	rom-extract	2	C const ApproxEntry[] x2
+data_DllKawaigari_000E0838	DllKawaigari	000E0838	rodata	708	40	reloc	source-define	2	C const ApproxEntry[] x2
+data_DllKawaigari_000E0F40	DllKawaigari	000E0F40	rodata	370	0	reloc	conflict	2	C const KgEntry[] x1;const Unk_KgFlagEntry[] x1
+data_DllKawaigari_000E12B0	DllKawaigari	000E12B0	rodata	12F0	395	reloc	source-define	2	s32 x2
+data_DllKawaigari_000E25A0	DllKawaigari	000E25A0	unknown	F648	0	-	unknown	2	s32 x2
+data_DllKawaigari_000F1BE8	DllKawaigari	000F1BE8	data	8	0	reloc	conflict	2	C u8[] x1;C KgState * x1
+data_DllKawaigari_000F1BF0	DllKawaigari	000F1BF0	data	10	2	reloc	source-define	2	const Unk_KgDims x2
+data_DllKawaigari_000F1C00	DllKawaigari	000F1C00	data	1B150	27	reloc	source-define	2	const u8[] x2
+data_DllKawaigari_0010CD50	DllKawaigari	0010CD50	data	14	5	reloc	source-define	2	Unk_KgPool *[] x2
+data_DllKawaigari_0010CD64	DllKawaigari	0010CD64	data	94	0	reloc	conflict	5	s32 x3;C u8[] x1;C Unk_KawaigariRoot x1
+data_DllKawaigari_0010CDF8	DllKawaigari	0010CDF8	data	8	0	reloc	rom-extract	2	void * x2
+data_DllKawaigari_0010CE00	DllKawaigari	0010CE00	data	8	0	reloc	rom-extract	1	s32 x1
+data_DllLangSelect_00000024	DllLangSelect	00000024	unknown	2098	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllLangSelect_000020BC	DllLangSelect	000020BC	rodata	20C	24	reloc	source-define	1	s32 x1
+data_DllNumberInput_00000000	DllNumberInput	00000000	unknown	2008	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllNumberInput_00002008	DllNumberInput	00002008	rodata	40	0	reloc	rom-extract	1	s32[] x1
+data_DllNumberInput_00002048	DllNumberInput	00002048	rodata	360	5	reloc	source-define	1	s32 x1
+data_DllNumberInput_000023A8	DllNumberInput	000023A8	rodata	28	0	reloc	rom-extract	1	s32 x1
+data_DllNumberInput_000023D0	DllNumberInput	000023D0	rodata	30	1	reloc	source-define	1	s32 x1
+data_DllNumberInput_00002400	DllNumberInput	00002400	rodata	78	0	reloc	rom-extract	1	s32 x1
+data_DllNumberInput_00002478	DllNumberInput	00002478	rodata	13C	22	reloc	source-define	1	s32[] x1
+data_DllNuts_00008A48	DllNuts	00008A48	text	4	0	-	code-literal	2	s32 x2
+data_DllNuts_00008A4C	DllNuts	00008A4C	unknown	5D0C	0	-	unknown	2	s32 x2
+data_DllNuts_0000E758	DllNuts	0000E758	unknown	2514	0	-	unknown	2	s32 x2
+data_DllNuts_00010C6C	DllNuts	00010C6C	data	20	4	reloc	source-define	1	const Unk_f_DllNuts_00004CCC_Arg0::Enter[] x1
+data_DllNuts_00010C8C	DllNuts	00010C8C	data	20	4	reloc	source-define	1	const Unk_f_DllNuts_00004CCC_Arg0::Update[] x1
+data_DllNuts_00010CAC	DllNuts	00010CAC	data	330	4	reloc	source-define	1	const Unk_f_DllNuts_00004CCC_Arg0::Leave[] x1
+data_DllNuts_00010FDC	DllNuts	00010FDC	data	4	0	reloc	rom-extract	2	void * x2
+data_DllPCMenu_00003190	DllPCMenu	00003190	rodata	300	33	reloc	source-define	1	s32 x1
+data_DllPhotoSaverSecretBase_00003010	DllPhotoSaverSecretBase	00003010	rodata	BC	1	reloc	source-define	1	s32 x1
+data_DllPhotoSaverSecretBase_000030CC	DllPhotoSaverSecretBase	000030CC	rodata	434	157	reloc	source-define	1	C u8[] x1
+data_DllPhotoViewer_00002004	DllPhotoViewer	00002004	rodata	4	0	reloc	rom-extract	1	u32 x1
+data_DllPhotoViewer_00002008	DllPhotoViewer	00002008	rodata	18	0	reloc	rom-extract	1	u32[] x1
+data_DllPhotoViewer_00002020	DllPhotoViewer	00002020	rodata	5C	0	reloc	rom-extract	2	s32[] x2
+data_DllPhotoViewer_0000207C	DllPhotoViewer	0000207C	rodata	2D8	67	reloc	source-define	2	s8[] x2
+data_DllPhotoViewer_00002354	DllPhotoViewer	00002354	rodata	50	19	reloc	source-define	2	s32 x2
+data_DllPoke3Select_000060E4	DllPoke3Select	000060E4	text	4	0	-	code-literal	2	s32 x2
+data_DllPoke3Select_000060E8	DllPoke3Select	000060E8	unknown	19B0	0	-	unknown	2	s32 x2
+data_DllPoke3Select_00007A98	DllPoke3Select	00007A98	unknown	2B94	0	-	unknown	2	s32 x2
+data_DllPoke3Select_0000A62C	DllPoke3Select	0000A62C	data	4	0	reloc	rom-extract	2	void * x2
+data_DllPokeList_000109C0	DllPokeList	000109C0	text	4	0	-	code-literal	2	s32 x2
+data_DllPokeList_000109C4	DllPokeList	000109C4	unknown	D24	0	-	unknown	2	s32 x2
+data_DllPokeList_000116E8	DllPokeList	000116E8	rodata	1544	246	reloc	conflict	4	PokeListPaneRow[] x2;Unk_PokeListRec[] x2
+data_DllPokeList_00012C2C	DllPokeList	00012C2C	unknown	3FD0	0	-	unknown	2	s32 x2
+data_DllPokeList_00016BFC	DllPokeList	00016BFC	data	4	0	reloc	rom-extract	2	void * x2
+data_DllPorocCase_0000E8D0	DllPorocCase	0000E8D0	text	4	0	-	code-literal	2	s32 x2
+data_DllPorocCase_0000E8D4	DllPorocCase	0000E8D4	unknown	9C4	0	-	unknown	2	s32 x2
+data_DllPorocCase_0000F298	DllPorocCase	0000F298	rodata	4C4	0	reloc	rom-extract	2	s32 x2
+data_DllPorocCase_0000F75C	DllPorocCase	0000F75C	rodata	1564	284	reloc	source-define	2	Unk_data_DllPorocCase_0000F75C[] x2
+data_DllPorocCase_00010CC0	DllPorocCase	00010CC0	unknown	4410	0	-	unknown	2	s32 x2
+data_DllPorocCase_000150D0	DllPorocCase	000150D0	data	8	0	reloc	rom-extract	2	void * x2
+data_DllPssAssistPower_00000000	DllPssAssistPower	00000000	unknown	4008	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllPssAssistPower_00004008	DllPssAssistPower	00004008	rodata	5A4	49	reloc	source-define	1	AssistPowerRow[] x1
+data_DllPssAssistPower_000045AC	DllPssAssistPower	000045AC	rodata	154	78	reloc	source-define	1	s32 x1
+data_DllPssMessageWindow_00002020	DllPssMessageWindow	00002020	rodata	38	0	reloc	rom-extract	3	Unk_PssMsgEntry[] x3
+data_DllPssMessageWindow_00002058	DllPssMessageWindow	00002058	rodata	2B8	64	reloc	source-define	3	Unk_PssMsgEntry[] x3
+data_DllPssPlaySelect_00002000	DllPssPlaySelect	00002000	rodata	C0	0	reloc	rom-extract	1	Unk_PssPlaySelectEntry[] x1
+data_DllPssPlaySelect_000020C0	DllPssPlaySelect	000020C0	rodata	26C	67	reloc	source-define	1	u32[] x1
+data_DllPssRuleSelect_00000000	DllPssRuleSelect	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllPuzzle_0000C7E4	DllPuzzle	0000C7E4	text	4	0	-	code-literal	2	s32 x2
+data_DllPuzzle_0000C7E8	DllPuzzle	0000C7E8	unknown	254C	0	-	unknown	2	s32 x2
+data_DllPuzzle_0000ED34	DllPuzzle	0000ED34	rodata	1088	98	reloc	source-define	1	PuzzleBoardEntry[] x1
+data_DllPuzzle_0000FDBC	DllPuzzle	0000FDBC	unknown	3294	0	-	unknown	2	s32 x2
+data_DllPuzzle_00013050	DllPuzzle	00013050	data	18	3	reloc	source-define	1	PuzzleStateMachine::Handler[] x1
+data_DllPuzzle_00013068	DllPuzzle	00013068	data	18	3	reloc	source-define	1	PuzzleStateMachine::Selector[] x1
+data_DllPuzzle_00013080	DllPuzzle	00013080	data	84	3	reloc	source-define	1	PuzzleStateMachine::Handler[] x1
+data_DllPuzzle_00013104	DllPuzzle	00013104	data	4	0	reloc	rom-extract	2	void * x2
+data_DllSangoIntro_00000058	DllSangoIntro	00000058	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllSangoStaffroll_00000000	DllSangoStaffroll	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllSangoZukan_000000C8	DllSangoZukan	000000C8	unknown	2B83C	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllSangoZukan_0002B904	DllSangoZukan	0002B904	text	8	0	-	code-literal	2	s32 x2
+data_DllSangoZukan_0002B90C	DllSangoZukan	0002B90C	unknown	6F4	0	-	unknown	2	s32 x2
+data_DllSangoZukan_0002C000	DllSangoZukan	0002C000	rodata	18	0	reloc	rom-extract	1	u8 x1
+data_DllSangoZukan_0002C01C	DllSangoZukan	0002C01C	rodata	8	0	reloc	rom-extract	1	s32 x1
+data_DllSangoZukan_0002C024	DllSangoZukan	0002C024	rodata	32F4	0	reloc	rom-extract	1	s32 x1
+data_DllSangoZukan_0002F318	DllSangoZukan	0002F318	rodata	10	0	reloc	rom-extract	1	s32 x1
+data_DllSangoZukan_0002F328	DllSangoZukan	0002F328	rodata	20	0	reloc	rom-extract	1	s32 x1
+data_DllSangoZukan_0002F348	DllSangoZukan	0002F348	rodata	30	0	reloc	rom-extract	1	s32 x1
+data_DllSangoZukan_0002F378	DllSangoZukan	0002F378	rodata	30	0	reloc	rom-extract	1	s32 x1
+data_DllSangoZukan_0002F3A8	DllSangoZukan	0002F3A8	rodata	18	0	reloc	rom-extract	1	s32 x1
+data_DllSangoZukan_0002F3C0	DllSangoZukan	0002F3C0	rodata	18	0	reloc	rom-extract	1	s32 x1
+data_DllSangoZukan_0002F3D8	DllSangoZukan	0002F3D8	rodata	1F1C	641	reloc	source-define	2	ZukanFlagRow[] x2
+data_DllSangoZukan_000312F4	DllSangoZukan	000312F4	unknown	6BCC	0	-	unknown	2	s32 x2
+data_DllSangoZukan_00037EC0	DllSangoZukan	00037EC0	data	514	0	reloc	rom-extract	1	u8 x1
+data_DllSangoZukan_000383D4	DllSangoZukan	000383D4	data	4	0	reloc	rom-extract	2	void * x2
+data_DllSecretBaseQR_0000501C	DllSecretBaseQR	0000501C	rodata	8	0	reloc	rom-extract	1	s32 x1
+data_DllSecretBaseQR_00005024	DllSecretBaseQR	00005024	rodata	20	0	reloc	rom-extract	1	s32 x1
+data_DllSecretBaseQR_00005044	DllSecretBaseQR	00005044	rodata	5C	0	reloc	rom-extract	1	const s32[] x1
+data_DllSecretBaseQR_000050A0	DllSecretBaseQR	000050A0	rodata	524	115	reloc	source-define	1	const s8[] x1
+data_DllSequence_00000000	DllSequence	00000000	unknown	15000	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllSequence_00015000	DllSequence	00015000	rodata	268	0	reloc	rom-extract	1	const u8[] x1
+data_DllSequence_00015268	DllSequence	00015268	rodata	4334	2193	reloc	source-define	2	C u8[] x2
+data_DllShinkaDemo_000040C0	DllShinkaDemo	000040C0	rodata	244	31	reloc	source-define	1	s32 x1
+data_DllSkyTrip_00000150	DllSkyTrip	00000150	unknown	11470	0	-	unknown	1	u32[] x1
+data_DllSkyTrip_000115C0	DllSkyTrip	000115C0	data	28	5	reloc	source-define	1	s32 x1
+data_DllSkyTrip_000115E8	DllSkyTrip	000115E8	data	A0	20	reloc	source-define	1	s32 x1
+data_DllSkyTrip_00011688	DllSkyTrip	00011688	data	1C	3	reloc	source-define	1	s32 x1
+data_DllSparringMenu_00005D8C	DllSparringMenu	00005D8C	text	4	0	-	code-literal	2	s32 x2
+data_DllSparringMenu_00005D90	DllSparringMenu	00005D90	unknown	E28	0	-	unknown	1	s32 x1
+data_DllSparringMenu_00006BB8	DllSparringMenu	00006BB8	unknown	1B74	0	-	unknown	1	s32 x1
+data_DllSparringMenu_0000872C	DllSparringMenu	0000872C	data	4	0	reloc	rom-extract	2	void * x2
+data_DllStartMenu_00000000	DllStartMenu	00000000	unknown	1DA8	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllStartMenu_00001DA8	DllStartMenu	00001DA8	text	4	0	-	code-literal	2	s32 x2
+data_DllStartMenu_00001DAC	DllStartMenu	00001DAC	unknown	51C	0	-	unknown	1	s32 x1
+data_DllStartMenu_000022C8	DllStartMenu	000022C8	unknown	1B2C	0	-	unknown	1	s32 x1
+data_DllStartMenu_00003DF4	DllStartMenu	00003DF4	data	4	0	reloc	rom-extract	2	void * x2
+data_DllStatus_0000F0B0	DllStatus	0000F0B0	text	4	0	-	code-literal	2	s32 x2
+data_DllStatus_0000F0B4	DllStatus	0000F0B4	unknown	FA4	0	-	unknown	2	s32 x2
+data_DllStatus_00010058	DllStatus	00010058	rodata	50	8	reloc	source-define	1	const StatusCbHolder::Callback x1
+data_DllStatus_000100A8	DllStatus	000100A8	rodata	814	16	reloc	source-define	1	const StatusCbHolder::Callback x1
+data_DllStatus_000108BC	DllStatus	000108BC	rodata	BF8	208	reloc	source-define	1	s32 x1
+data_DllStatus_000114B4	DllStatus	000114B4	unknown	407C	0	-	unknown	2	s32 x2
+data_DllStatus_00015530	DllStatus	00015530	data	160	0	reloc	conflict	7	C void * x4;s32 x1;C u8[] x1;u8[] x1
+data_DllStatus_00015690	DllStatus	00015690	data	4	0	reloc	rom-extract	2	void * x2
+data_DllStrInput_00007010	DllStrInput	00007010	rodata	724	23	reloc	source-define	2	u8[] x2
+data_DllStrInput_00007734	DllStrInput	00007734	rodata	10	0	reloc	rom-extract	2	u8[] x2
+data_DllStrInput_00007744	DllStrInput	00007744	rodata	1F28	31	reloc	source-define	2	u8[] x2
+data_DllSubScreenTutorial_00000000	DllSubScreenTutorial	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllTestIchiraku_00000000	DllTestIchiraku	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllTestKawada_00000000	DllTestKawada	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllTestNagihashi_00000000	DllTestNagihashi	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllTestSuzuki_00000000	DllTestSuzuki	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllTitle_000000EC	DllTitle	000000EC	unknown	1D580	0	-	unknown	1	nn::nex::RecursiveMutex x1
+data_DllTitle_0001D66C	DllTitle	0001D66C	text	14	0	-	code-literal	2	s32 x2
+data_DllTitle_0001D680	DllTitle	0001D680	unknown	DAC	0	-	unknown	2	s32 x2
+data_DllTitle_0001E42C	DllTitle	0001E42C	rodata	FCC	342	reloc	source-define	1	s32 x1
+data_DllTitle_0001F3F8	DllTitle	0001F3F8	unknown	3980	0	-	unknown	2	s32 x2
+data_DllTitle_00022D78	DllTitle	00022D78	data	8	0	reloc	conflict	2	C u8[] x1;C Unk_DllTitle_Alloc x1
+data_DllTitle_00022D80	DllTitle	00022D80	data	8	0	reloc	conflict	2	C u8[] x1;C Unk_DllTitle_Global_00022D80 x1
+data_DllTitle_00022D88	DllTitle	00022D88	data	8	0	reloc	rom-extract	1	Unk_data_DllTitle_00022D88 x1
+data_DllTitle_00022D90	DllTitle	00022D90	data	1	0	reloc	rom-extract	2	s32 x2
+data_DllTitle_00022D91	DllTitle	00022D91	data	1	0	reloc	rom-extract	2	s32 x2
+data_DllTitle_00022D92	DllTitle	00022D92	data	2	0	reloc	rom-extract	2	s32 x2
+data_DllTitle_00022D94	DllTitle	00022D94	data	C	0	reloc	conflict	3	s32 x2;C u8[] x1
+data_DllTitle_00022DA0	DllTitle	00022DA0	data	88	0	reloc	conflict	2	C u8[] x1;Unk_DllTitle_FileTable x1
+data_DllTitle_00022E28	DllTitle	00022E28	data	4	0	reloc	rom-extract	2	void * x2
+data_DllTownmap_0000D408	DllTownmap	0000D408	text	4	0	-	code-literal	2	s32 x2
+data_DllTownmap_0000D40C	DllTownmap	0000D40C	unknown	1354	0	-	unknown	2	s32 x2
+data_DllTownmap_0000E760	DllTownmap	0000E760	rodata	EF0	384	reloc	source-define	1	const u32[] x1
+data_DllTownmap_0000F650	DllTownmap	0000F650	unknown	39E4	0	-	unknown	2	s32 x2
+data_DllTownmap_00013034	DllTownmap	00013034	data	4	0	reloc	rom-extract	2	void * x2
+data_DllTradeDemo_00000000	DllTradeDemo	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllTradelist_0000BB98	DllTradelist	0000BB98	text	4	0	-	code-literal	2	s32 x2
+data_DllTradelist_0000BB9C	DllTradelist	0000BB9C	unknown	2110	0	-	unknown	2	s32 x2
+data_DllTradelist_0000DCAC	DllTradelist	0000DCAC	unknown	2DC4	0	-	unknown	2	s32 x2
+data_DllTradelist_00010A70	DllTradelist	00010A70	data	4	0	reloc	rom-extract	2	void * x2
+data_DllTrainerCase_00003FC0	DllTrainerCase	00003FC0	text	4	0	-	code-literal	2	s32 x2
+data_DllTrainerCase_00003FC4	DllTrainerCase	00003FC4	unknown	64	0	-	unknown	2	s32 x2
+data_DllTrainerCase_00004028	DllTrainerCase	00004028	rodata	7BC	161	reloc	source-define	1	u8[] x1
+data_DllTrainerCase_000047E4	DllTrainerCase	000047E4	unknown	21C8	0	-	unknown	2	s32 x2
+data_DllTrainerCase_000069AC	DllTrainerCase	000069AC	data	4	0	reloc	rom-extract	2	void * x2
+data_DllTrialDownload_00000000	DllTrialDownload	00000000	unknown	8730	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllTrialDownload_00008730	DllTrialDownload	00008730	rodata	30	12	reloc	source-define	1	s32 x1
+data_DllTrialHouseResult_00000000	DllTrialHouseResult	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSAreaBridge_00003008	DllUSAreaBridge	00003008	rodata	15	0	reloc	rom-extract	1	s32 x1
+data_DllUSAreaBridge_0000301D	DllUSAreaBridge	0000301D	rodata	217	53	reloc	source-define	1	s32 x1
+data_DllUSAreaTenji_00000000	DllUSAreaTenji	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSAreaWaterSurface_00000000	DllUSAreaWaterSurface	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSBigFourDragon_00000000	DllUSBigFourDragon	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSContestMuseum_00000000	DllUSContestMuseum	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSContestVenue_00000000	DllUSContestVenue	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSGymElec_00000000	DllUSGymElec	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSGymFighting_00000000	DllUSGymFighting	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSGymFire_00000000	DllUSGymFire	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSMirror_00000000	DllUSMirror	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSPokecen_00000000	DllUSPokecen	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSSecretBase_00010F20	DllUSSecretBase	00010F20	text	4	0	-	code-literal	2	s32 x2
+data_DllUSSecretBase_00010F24	DllUSSecretBase	00010F24	unknown	DC	0	-	unknown	2	s32 x2
+data_DllUSSecretBase_00011000	DllUSSecretBase	00011000	rodata	E	0	reloc	rom-extract	2	u8 x2
+data_DllUSSecretBase_0001113C	DllUSSecretBase	0001113C	rodata	2298	1186	reloc	source-define	4	u16[] x4
+data_DllUSSecretBase_000133D4	DllUSSecretBase	000133D4	unknown	68FC	0	-	unknown	2	s32 x2
+data_DllUSSecretBase_00019CD0	DllUSSecretBase	00019CD0	data	4	0	reloc	rom-extract	2	void * x2
+data_DllUSShrine_00000000	DllUSShrine	00000000	unknown	1000	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllUSShrine_00001000	DllUSShrine	00001000	rodata	AC	20	reloc	source-define	2	u32 x2
+data_DllVSDemo_00000090	DllVSDemo	00000090	unknown	2C8C	0	-	unknown	1	def Unk_FloatQuad x1
+data_DllVSDemo_00002D1C	DllVSDemo	00002D1C	text	4	0	-	code-literal	2	s32 x2
+data_DllVSDemo_00002D20	DllVSDemo	00002D20	unknown	2E0	0	-	unknown	2	s32 x2
+data_DllVSDemo_00003000	DllVSDemo	00003000	rodata	20	0	reloc	rom-extract	1	C VSDemoRow[] x1
+data_DllVSDemo_00003020	DllVSDemo	00003020	rodata	4D8	99	reloc	source-define	1	C VSDemoRow[] x1
+data_DllVSDemo_000034F8	DllVSDemo	000034F8	rodata	80	30	reloc	source-define	1	s32 x1
+data_DllVSDemo_00003578	DllVSDemo	00003578	unknown	1ACC	0	-	unknown	2	s32 x2
+data_DllVSDemo_00005044	DllVSDemo	00005044	data	4	0	reloc	rom-extract	2	void * x2
+data_DllWazaOboe_00009FC4	DllWazaOboe	00009FC4	data	148	0	reloc	rom-extract	1	Unk_data_DllWazaOboe_00009FC4 x1
+data_DllZkUtil_00000000	DllZkUtil	00000000	unknown	0	0	-	unknown	1	def Unk_FloatQuad x1
+data_E7E3FFFF	code.bin	E7E3FFFF	unknown	0	0	-	unknown	1	u8[] x1

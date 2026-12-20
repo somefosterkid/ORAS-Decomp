@@ -1,0 +1,20 @@
+# typeinfer slot parameter overrides: class slot u32_params [f32_params]  (the code's register reads are only a lower bound)
+# g6t117: the 0x3B98B4 strlen family calls vf2 with no arguments (docs/g6/IDIOMS.md, section g6t117)
+Unk_main_vtable_005DE9F4 2 0
+Unk_DllBattleHouseConnectVtable_00002184 4 1  # g6t134 paramcount
+Unk_DllBattleMatch_vtable_0001EEE0 14 1  # g6t134 paramcount
+Unk_DllBattleMatch_vtable_0001EF48 14 1  # g6t134 paramcount
+Unk_DllBattleMatch_vtable_0001EFB0 14 1  # g6t134 paramcount
+Unk_DllBattleMatch_vtable_0001F018 14 1  # g6t134 paramcount
+Unk_DllBattle_vtable_000E5FC0 0 1  # g6t134 paramcount
+Unk_DllBattle_vtable_000E5FC0 49 2  # g6t134 paramcount
+Unk_DllBattle_vtable_000E5FC0 57 2  # g6t134 paramcount
+Unk_DllGts_vtable_000208B4 2 1  # g6t134 paramcount
+Unk_DllPhotoViewer_vtable_000022D8 13 1  # g6t134 paramcount
+Unk_DllPssMainMenu_vtable_00003414 14 2  # g6t134 paramcount
+Unk_DllTitle_vtable_0001F34C 0 3  # g6t134 paramcount
+Unk_DllUSSecretBase_vtable_00012344 5 2  # g6t134 paramcount
+Unk_DllUSSecretBase_vtable_00012344 8 2  # g6t134 paramcount
+Unk_DllUSSecretBase_vtable_00012344 9 2  # g6t134 paramcount
+Unk_main_vtable_005DD990 1 1  # g6t134 paramcount
+Unk_main_vtable_005DE8B0 1 3  # g6t134 paramcount

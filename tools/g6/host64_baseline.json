@@ -1,0 +1,1178 @@
+{
+"include/DllBattle/Unk_DllBattle_Misc78.h": {
+"error": 1
+},
+"include/field/mmodel/MoveModel.h": {
+"error": 1
+},
+"src/DllBag/autoport/DllBag_00010864.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/autoport/DllBattle_0000C4BC.cpp": {
+"int_to_ptr": 4
+},
+"src/DllBattle/autoport/DllBattle_0000DA60.cpp": {
+"int_to_ptr": 4
+},
+"src/DllBattle/autoport/DllBattle_0000DD54.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/autoport/DllBattle_0003F4CC.cpp": {
+"int_to_ptr": 3
+},
+"src/DllBattle/autoport/DllBattle_000507A0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/autoport/DllBattle_00056F24.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/autoport/DllBattle_0007F2B8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/autoport/DllBattle_000A6C9C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/autoport/DllBattle_000C8E58.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/autoport/DllBattle_000D098C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/autoport/DllBattle_000D19B8.cpp": {
+"int_to_ptr": 4
+},
+"src/DllBattle/autoport/DllBattle_000D2FB0.cpp": {
+"int_to_ptr": 2
+},
+"src/DllBattle/generated/tiny_000.cpp": {
+"int_to_ptr": 7,
+"ptr_to_int": 2
+},
+"src/DllBattle/landlint/DllBattle_000470C0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattle/landlint/DllBattle_000D3690.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattleMatch/landlint/DllBattleMatch_000126C8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattleMatch/landlint/DllBattleMatch_00013D5C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattleMatch/landlint/DllBattleMatch_00014A20.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBattleMatch/landlint/DllBattleMatch_00017688.cpp": {
+"int_to_ptr": 2
+},
+"src/DllBox/autoport/DllBox_00011928.cpp": {
+"int_to_ptr": 1
+},
+"src/DllBoxSearch/landlint/DllBoxSearch_00001674.cpp": {
+"int_to_ptr": 5
+},
+"src/DllContest/generated/tiny_000.cpp": {
+"int_to_ptr": 2
+},
+"src/DllContestOhirome/autoport/DllContestOhirome_00001400.cpp": {
+"int_to_ptr": 1
+},
+"src/DllContestOhirome/generated/tiny_000.cpp": {
+"int_to_ptr": 2
+},
+"src/DllContestResult/generated/tiny_000.cpp": {
+"int_to_ptr": 4
+},
+"src/DllDendouPC/landlint/DllDendouPC_0000116C.cpp": {
+"int_to_ptr": 3
+},
+"src/DllField/autoport/DllField_000077DC.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0001DB40.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0002B0FC.cpp": {
+"int_to_ptr": 5
+},
+"src/DllField/autoport/DllField_00041848.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/autoport/DllField_0004CEC0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0004F76C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0004FE9C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00050724.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00050A10.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_000519F8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_000521D8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00052F64.cpp": {
+"int_to_ptr": 3
+},
+"src/DllField/autoport/DllField_0005321C.cpp": {
+"int_to_ptr": 5
+},
+"src/DllField/autoport/DllField_000536A8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00053A7C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00053ADC.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/autoport/DllField_00053AE4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00054884.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0005554C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_000556F4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00055A00.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/autoport/DllField_000594D8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00059AA4.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/autoport/DllField_00059CE4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0005D298.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0005F778.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0005FAB0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_0006023C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00060B48.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00062950.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00070C00.cpp": {
+"int_to_ptr": 12
+},
+"src/DllField/autoport/DllField_00072E20.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/autoport/DllField_0007E0C0.cpp": {
+"int_to_ptr": 20
+},
+"src/DllField/autoport/DllField_00090638.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_00095074.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_000E4DE0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_000E4E0C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_000E5178.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/autoport/DllField_000E5338.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/autoport/DllField_000E64B4.cpp": {
+"int_to_ptr": 3
+},
+"src/DllField/field/FieldCmdsB.cpp": {
+"ptr_to_int": 1
+},
+"src/DllField/generated/tiny_000.cpp": {
+"ptr_to_int": 2
+},
+"src/DllField/generated/tiny_001.cpp": {
+"int_to_ptr": 55,
+"ptr_to_int": 1
+},
+"src/DllField/generated/twins_113.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_000129D4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0001BB78.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0002E23C.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/landlint/DllField_0004D5FC.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0004DBC0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0004DCB4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0004DD28.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0004FE04.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0004FF74.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_000506D8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00050768.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00050908.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00050A7C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00050B34.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00050D34.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_000516A8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00051AF4.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/landlint/DllField_00051C88.cpp": {
+"int_to_ptr": 3
+},
+"src/DllField/landlint/DllField_000522CC.cpp": {
+"int_to_ptr": 3
+},
+"src/DllField/landlint/DllField_0005528C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_000552CC.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/landlint/DllField_000562CC.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_000576E4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0005A4E8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0005A588.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0005B750.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0005F148.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0005F5C8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0005F8F4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0005FA28.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_0005FD44.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00060288.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00061DF0.cpp": {
+"int_to_ptr": 2
+},
+"src/DllField/landlint/DllField_000736CC.cpp": {
+"int_to_ptr": 6
+},
+"src/DllField/landlint/DllField_0007914C.cpp": {
+"int_to_ptr": 8
+},
+"src/DllField/landlint/DllField_0007E228.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00094550.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00094F84.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00095590.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00095BF0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_00095DEC.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/landlint/DllField_000969BC.cpp": {
+"int_to_ptr": 12
+},
+"src/DllField/landlint/DllField_0009CFC0.cpp": {
+"int_to_ptr": 9
+},
+"src/DllField/landlint/DllField_000D09F4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/m2c/DllField_0004EFD8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllField/misc/FieldEvActor.cpp": {
+"int_to_ptr": 2
+},
+"src/DllFieldEventSecretBaseMyBasePc/landlint/DllFieldEventSecretBaseMyBasePc_000066C0.cpp": {
+"int_to_ptr": 2
+},
+"src/DllGameSync/autoport/DllGameSync_00001D3C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllGameSync/landlint/DllGameSync_00002C8C.cpp": {
+"int_to_ptr": 2
+},
+"src/DllGameSync/landlint/DllGameSync_00003E10.cpp": {
+"int_to_ptr": 2
+},
+"src/DllGts/autoport/DllGts_00004568.cpp": {
+"int_to_ptr": 1
+},
+"src/DllGts/autoport/DllGts_00004A0C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllGts/autoport/DllGts_00005DD0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllGts/autoport/DllGts_0000601C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllGts/autoport/DllGts_0000FBA4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllGts/generated/tiny_000.cpp": {
+"int_to_ptr": 7,
+"ptr_to_int": 1
+},
+"src/DllGts/landlint/DllGts_000038E0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllHeading/m2c/DllHeading_0000484C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllHologramMail/generated/tiny_000.cpp": {
+"ptr_to_int": 1
+},
+"src/DllHologramMail/landlint/DllHologramMail_00006070.cpp": {
+"int_to_ptr": 1
+},
+"src/DllKawaigari/KgSmallMath.cpp": {
+"error": 1
+},
+"src/DllKawaigari/autoport/DllKawaigari_00000E28.cpp": {
+"int_to_ptr": 2
+},
+"src/DllKawaigariArrange/landlint/fpreg/DllKawaigariArrange_00004D9C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllPCMenu/autoport/DllPCMenu_00001DCC.cpp": {
+"int_to_ptr": 3
+},
+"src/DllPhotoSaverSecretBase/unsorted/PhotoStateSteps.cpp": {
+"int_to_ptr": 2
+},
+"src/DllPokeList/PokeListPanes.cpp": {
+"int_to_ptr": 2
+},
+"src/DllPokeList/landlint/DllPokeList_00003ADC.cpp": {
+"int_to_ptr": 2
+},
+"src/DllPokeList/landlint/DllPokeList_00008A40.cpp": {
+"int_to_ptr": 2
+},
+"src/DllPssAssistPower/autoport/DllPssAssistPower_00000BB8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllPssAssistPower/autoport/DllPssAssistPower_000020B0.cpp": {
+"int_to_ptr": 2
+},
+"src/DllPssIconSelect/landlint/DllPssIconSelect_00001D80.cpp": {
+"int_to_ptr": 8
+},
+"src/DllPssIconSelect/landlint/DllPssIconSelect_00002B84.cpp": {
+"int_to_ptr": 4
+},
+"src/DllPuzzle/autoport/DllPuzzle_00000CA8.cpp": {
+"int_to_ptr": 5
+},
+"src/DllReport/landlint/DllReport_000022E0.cpp": {
+"int_to_ptr": 3
+},
+"src/DllSangoIntro/autoport/DllSangoIntro_000046BC.cpp": {
+"int_to_ptr": 12
+},
+"src/DllSangoZukan/autoport/DllSangoZukan_00006A24.cpp": {
+"int_to_ptr": 8
+},
+"src/DllSangoZukan/autoport/DllSangoZukan_0001A040.cpp": {
+"int_to_ptr": 6
+},
+"src/DllSangoZukan/autoport/DllSangoZukan_0002B670.cpp": {
+"int_to_ptr": 1
+},
+"src/DllSangoZukan/generated/tiny_000.cpp": {
+"int_to_ptr": 1
+},
+"src/DllSangoZukan/landlint/DllSangoZukan_0001A040.cpp": {
+"int_to_ptr": 6
+},
+"src/DllSequence/autoport/DllSequence_0000FDD0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllSequence/generated/tiny_000.cpp": {
+"int_to_ptr": 2
+},
+"src/DllSequence/landlint/DllSequence_000089D0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllSequence/landlint/DllSequence_0000F3A4.cpp": {
+"int_to_ptr": 1
+},
+"src/DllSequence/landlint/DllSequence_0000F3E0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllSequence/landlint/DllSequence_00011548.cpp": {
+"int_to_ptr": 2
+},
+"src/DllSparring/autoport/DllSparring_0000A3F8.cpp": {
+"int_to_ptr": 1
+},
+"src/DllSparring/autoport/DllSparring_00010718.cpp": {
+"int_to_ptr": 2
+},
+"src/DllSparring/autoport/DllSparring_00011108.cpp": {
+"int_to_ptr": 4
+},
+"src/DllSparring/autoport/DllSparring_000111C0.cpp": {
+"int_to_ptr": 1
+},
+"src/DllSparring/generated/tiny_000.cpp": {
+"ptr_to_int": 1
+},
+"src/DllSparringMenu/autoport/DllSparringMenu_0000586C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllStatus/generated/tiny_000.cpp": {
+"ptr_to_int": 3
+},
+"src/DllTitle/fpreg/Unk_DllTitle_vtable_0001F12C.cpp": {
+"int_to_ptr": 1
+},
+"src/DllTitle/fpreg/Unk_DllTitle_vtable_0001F150.cpp": {
+"int_to_ptr": 1
+},
+"src/DllTitle/generated/tiny_000.cpp": {
+"int_to_ptr": 3,
+"ptr_to_int": 1
+},
+"src/DllTownmap/landlint/DllTownmap_00001130.cpp": {
+"int_to_ptr": 10
+},
+"src/DllTownmap/landlint/DllTownmap_000020EC.cpp": {
+"int_to_ptr": 1
+},
+"src/DllTradelist/generated/tiny_000.cpp": {
+"int_to_ptr": 1,
+"ptr_to_int": 2
+},
+"src/DllUSGymElec/autoport/DllUSGymElec_00002374.cpp": {
+"int_to_ptr": 3
+},
+"src/DllUSGymFire/landlint/DllUSGymFire_00000334.cpp": {
+"int_to_ptr": 6
+},
+"src/DllUSPassage/landlint/DllUSPassage_00000CC8.cpp": {
+"int_to_ptr": 7
+},
+"src/DllUSSecretBase/autoport/DllUSSecretBase_00003BF0.cpp": {
+"int_to_ptr": 2
+},
+"src/DllUSSecretBase/autoport/DllUSSecretBase_000065F0.cpp": {
+"int_to_ptr": 5
+},
+"src/DllUSSecretBase/landlint/DllUSSecretBase_00004F10.cpp": {
+"int_to_ptr": 1
+},
+"src/DllUSSecretBase/landlint/DllUSSecretBase_00006020.cpp": {
+"int_to_ptr": 1
+},
+"src/DllUSShrine/landlint/DllUSShrine_0000023C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0010F904.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00117550.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_001210F8.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00139854.cpp": {
+"int_to_ptr": 5
+},
+"src/main/autoport/main_001398E0.cpp": {
+"int_to_ptr": 6
+},
+"src/main/autoport/main_00139968.cpp": {
+"int_to_ptr": 6
+},
+"src/main/autoport/main_001460B0.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_0016296C.cpp": {
+"int_to_ptr": 8
+},
+"src/main/autoport/main_00168084.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00169B10.cpp": {
+"int_to_ptr": 8
+},
+"src/main/autoport/main_0016A3E8.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0016BC18.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_001734C4.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_00177208.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_001823EC.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_00188308.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0018B314.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_001C1D5C.cpp": {
+"int_to_ptr": 7
+},
+"src/main/autoport/main_001CBAAC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_001CD0DC.cpp": {
+"int_to_ptr": 7
+},
+"src/main/autoport/main_001D1274.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_001ED6A8.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_001F968C.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_00200854.cpp": {
+"int_to_ptr": 12
+},
+"src/main/autoport/main_00232E5C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00250B80.cpp": {
+"int_to_ptr": 14
+},
+"src/main/autoport/main_0028D8F0.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_0028F21C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_002A15F4.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_002A5B74.cpp": {
+"int_to_ptr": 4
+},
+"src/main/autoport/main_002AD0D4.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_002AD154.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_002AD194.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_002AD214.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_002AD254.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_002AD4E0.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_002B57FC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_002B8268.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_002F9230.cpp": {
+"int_to_ptr": 31
+},
+"src/main/autoport/main_003204E4.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_00339B74.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00344140.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_003472E4.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0034CEB8.cpp": {
+"int_to_ptr": 4
+},
+"src/main/autoport/main_0034CF90.cpp": {
+"int_to_ptr": 4
+},
+"src/main/autoport/main_00356FD0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00357054.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003570EC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003621CC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003653C4.cpp": {
+"int_to_ptr": 5
+},
+"src/main/autoport/main_0036BE2C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0038BD80.cpp": {
+"int_to_ptr": 6
+},
+"src/main/autoport/main_00398BB4.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00398C08.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00398DB8.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00398E20.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00399610.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003997D8.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00399BD0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00399CD0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0039B968.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_0039BF5C.cpp": {
+"int_to_ptr": 5
+},
+"src/main/autoport/main_0039CF84.cpp": {
+"int_to_ptr": 5
+},
+"src/main/autoport/main_003A5A40.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_003A7870.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003B0918.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_003B352C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003B36BC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003B37F0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003B381C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003B3848.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003B3874.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003B3910.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003BCE80.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_003CF8B0.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_003DE7A0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_003F6080.cpp": {
+"int_to_ptr": 6
+},
+"src/main/autoport/main_003F7190.cpp": {
+"int_to_ptr": 5
+},
+"src/main/autoport/main_00400CD0.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_0043BCD4.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0043F634.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0045369C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00457810.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_0045B758.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0045CF84.cpp": {
+"int_to_ptr": 5
+},
+"src/main/autoport/main_0045D630.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0045DED4.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00461E68.cpp": {
+"int_to_ptr": 6
+},
+"src/main/autoport/main_00461F54.cpp": {
+"int_to_ptr": 4
+},
+"src/main/autoport/main_00463098.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_00464004.cpp": {
+"int_to_ptr": 4
+},
+"src/main/autoport/main_00469EFC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_0046A594.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_0046AC00.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_0046CB28.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_0048D658.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_004934F4.cpp": {
+"int_to_ptr": 7
+},
+"src/main/autoport/main_00496F7C.cpp": {
+"int_to_ptr": 7
+},
+"src/main/autoport/main_004A70A0.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_004BEB4C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004BFB14.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_004C662C.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_004C6650.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_004C6708.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_004C6A40.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_004C7724.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004C91BC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004CC648.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004CDB58.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_004CDBB8.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_004D0220.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_004D1248.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004D1330.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004D1F64.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004D244C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004E05A4.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_004E6D98.cpp": {
+"int_to_ptr": 6
+},
+"src/main/autoport/main_004E9C10.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_004EE5D0.cpp": {
+"int_to_ptr": 3
+},
+"src/main/autoport/main_004EE828.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004EE93C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/autoport/main_004EFD00.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_005160F8.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_00516E74.cpp": {
+"int_to_ptr": 4
+},
+"src/main/autoport/main_0051CD30.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_0051CD84.cpp": {
+"int_to_ptr": 2
+},
+"src/main/autoport/main_0051DB28.cpp": {
+"int_to_ptr": 2
+},
+"src/main/generated/tiny_000.cpp": {
+"int_to_ptr": 28,
+"ptr_to_int": 24
+},
+"src/main/generated/tiny_001.cpp": {
+"int_to_ptr": 8,
+"ptr_to_int": 6
+},
+"src/main/generated/tiny_002.cpp": {
+"int_to_ptr": 26,
+"ptr_to_int": 16
+},
+"src/main/generated/tiny_003.cpp": {
+"int_to_ptr": 4,
+"ptr_to_int": 29
+},
+"src/main/generated/tiny_004.cpp": {
+"int_to_ptr": 39,
+"ptr_to_int": 13
+},
+"src/main/generated/tiny_005.cpp": {
+"int_to_ptr": 61,
+"ptr_to_int": 24
+},
+"src/main/generated/tiny_006.cpp": {
+"int_to_ptr": 2,
+"ptr_to_int": 4
+},
+"src/main/landlint/main_0010BEA4.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_0013A1B4.cpp": {
+"int_to_ptr": 2
+},
+"src/main/landlint/main_0014F430.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_0014FB5C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00168AB8.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00168EF0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00169700.cpp": {
+"int_to_ptr": 2
+},
+"src/main/landlint/main_00175DAC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00186E44.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00190F4C.cpp": {
+"int_to_ptr": 5
+},
+"src/main/landlint/main_001ECB0C.cpp": {
+"int_to_ptr": 6
+},
+"src/main/landlint/main_001F0608.cpp": {
+"int_to_ptr": 7
+},
+"src/main/landlint/main_0020482C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00231B18.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00233D50.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00242590.cpp": {
+"int_to_ptr": 3
+},
+"src/main/landlint/main_002425BC.cpp": {
+"int_to_ptr": 3
+},
+"src/main/landlint/main_002425E4.cpp": {
+"int_to_ptr": 3
+},
+"src/main/landlint/main_00242610.cpp": {
+"int_to_ptr": 3
+},
+"src/main/landlint/main_002A3F98.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_002BB438.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_003153BC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00315E2C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_0033EF50.cpp": {
+"int_to_ptr": 5
+},
+"src/main/landlint/main_0034B07C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_0034B7C0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00371A18.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00389398.cpp": {
+"int_to_ptr": 5
+},
+"src/main/landlint/main_0038F740.cpp": {
+"int_to_ptr": 5
+},
+"src/main/landlint/main_003AA200.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_003B2BBC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_003B2D28.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_003B2E78.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_003E5988.cpp": {
+"int_to_ptr": 4
+},
+"src/main/landlint/main_003FDD14.cpp": {
+"int_to_ptr": 4
+},
+"src/main/landlint/main_00406FC0.cpp": {
+"int_to_ptr": 17
+},
+"src/main/landlint/main_00410760.cpp": {
+"int_to_ptr": 2
+},
+"src/main/landlint/main_0041BBB4.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_0041CFEC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_0041D04C.cpp": {
+"int_to_ptr": 2
+},
+"src/main/landlint/main_0041FAF4.cpp": {
+"int_to_ptr": 8
+},
+"src/main/landlint/main_004373F0.cpp": {
+"int_to_ptr": 4
+},
+"src/main/landlint/main_00448218.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00448348.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00453470.cpp": {
+"int_to_ptr": 4
+},
+"src/main/landlint/main_00461A20.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004B972C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004B975C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004B97C8.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004CAC1C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D1700.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D1934.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D1FDC.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D20D4.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D2254.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D22F0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D25F0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D26B0.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004D3908.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004E8BB0.cpp": {
+"int_to_ptr": 2
+},
+"src/main/landlint/main_004E8E1C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_004F1A90.cpp": {
+"int_to_ptr": 2
+},
+"src/main/landlint/main_004F1BE4.cpp": {
+"int_to_ptr": 2
+},
+"src/main/landlint/main_004F1C7C.cpp": {
+"int_to_ptr": 2
+},
+"src/main/landlint/main_00503028.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_00519FC0.cpp": {
+"int_to_ptr": 3
+},
+"src/main/landlint/main_00529250.cpp": {
+"int_to_ptr": 1
+},
+"src/main/landlint/main_0052EA8C.cpp": {
+"int_to_ptr": 3
+},
+"src/main/m2c/main_0035861C.cpp": {
+"int_to_ptr": 1
+},
+"src/main/m2c/main_0038F394.cpp": {
+"int_to_ptr": 1
+},
+"src/main/m2c/main_00529048.cpp": {
+"int_to_ptr": 1
+},
+"src/main/twins/main_002AD1D4.cpp": {
+"int_to_ptr": 2
+},
+"src/main/twins/main_002AD3B0.cpp": {
+"int_to_ptr": 2
+},
+"src/main/unsorted/Swap32_23C6A8.cpp": {
+"error": 1
+}
+}

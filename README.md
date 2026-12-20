@@ -1,8 +1,12 @@
 # ORAS-Decomp
 
+[![bytematch](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsomefosterkid%2FORAS-Decomp%2Fmain%2Fprogress%2Fbytematch.json)](progress/bytematch.json)
+
 A work-in-progress decompilation of the code of PokÃ©mon Omega Ruby and Alpha Sapphire
 (Nintendo 3DS, USA "Rev 2"): code.bin and the 145 CRO modules, written as C++ that the
 ARM C/C++ compiler (armcc 4.1 build 1049) turns back into the game's instructions.
+
+Once ORAS is decompiled, the plan is to add it to ntrnative (and other 3DS games down the line).
 
 **This repository contains code only.** It ships no ROM, no game bytes, no extracted
 binaries, no graphics, audio, text archives or other assets, and no compiler. To build or
@@ -29,14 +33,19 @@ tools disassemble those from your own dump; no assembly is committed here).
   imports and the matched list) for as-v1.4, or-v1.4, as-rev2, or-rev2.
   These are address/name metadata, not game bytes.
 - config/flagregions.tsv - objects built with non-default compiler flags.
+- config/g6, config/scope*.tsv - game-derived address/name metadata the tools read (no game bytes).
+- tools/ - matching-decomp-tools (MIT) and tools/g6/, the decomp pipeline (drafters, judge,
+  meaning guard, gate, merge); docs/ - the agent quickstart and the failure playbook.
+- .claude/agents/ - agent types for Claude Code (see CONTRIBUTING.md).
 - project.toml - the compiler build and flags (--cpu=MPCore --arm --fpmode=fast
   --apcs=/interwork -O3 -Otime ... --no_rtti) and per-source flag sets.
 
 ## Building
 
-The build and match checks use matching-decomp-tools (MIT, a separate project, not
-included here) with project.toml and config/. Put your own dump under orig/VERSION/
-and your own armcc 4.1 b1049 under toolchain/; neither is ever committed.
+The build and match checks use the tools in tools/ (matching-decomp-tools, MIT, plus
+our decomp pipeline in tools/g6/) with project.toml and config/. Put your own dump under
+orig/VERSION/ and your own armcc 4.1 b1049 under toolchain/; neither is ever committed.
+See CONTRIBUTING.md for the setup, the gate and the Claude Code agent types in .claude/agents/.
 
 ## History
 
@@ -55,8 +64,4 @@ lovinitvernon/oras-decomp were dedicated to the public domain under CC0 1.0.
 The starting point of this work (the first ~295 commits of the history, 2026-12-07 to
 2026-12-14) is the CC0 project lovinitvernon/oras-decomp on GitHub. Everything after that
 was written on top of it. The Pawn runtime in include/Pawn/ is CompuPhase's (see NOTICE
-and LICENSE.Pawn). The build tooling is matching-decomp-tools (MIT), not included.
-
-## License
-
-GPL-3.0 (see LICENSE); the CC0 upstream portion stays public domain.
+and LICENSE.Pawn). The build tooling is matching-decomp-tools (MIT, tools/LICENSE).

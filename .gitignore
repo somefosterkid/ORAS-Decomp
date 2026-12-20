@@ -1,0 +1,28 @@
+# your own game dump, compiler and build output never go in git
+orig/
+toolchain/
+build/
+dump/
+*.cro
+*.crs
+code.bin
+*.bin
+*.o
+# caches, logs and scratch the tools write
+cache/
+objcache/
+logs/
+tmp/
+*.log
+*.pkl
+*.pickle
+*.sqlite
+.cache/
+__pycache__/
+probes/
+objdiff.json
+NEXT.txt
+# local settings
+project.local.toml
+CLAUDE.local.md
+.claude/settings.local.json

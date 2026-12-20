@@ -1,0 +1,24 @@
+key	sites	ret2	via
+DllBattle:63FA0	10	3	own body
+DllField:22E0	2	2	stub of DllUSMirror:1F8
+DllField:5AD0	2	2	stub of code.bin:4E3B48
+DllField:78024	10	8	own body
+DllField:7E790	6	2	own body
+DllField:86AD4	5	4	own body
+DllFieldEventTakinobori:260	6	2	stub of DllField:7E790
+DllGts:113C0	5	2	own body
+DllKawaigari:4A8	17	5	stub of code.bin:3C18BC
+DllUSMirror:1F8	2	2	own body
+DllUSSecretBase:7B34	10	3	own body
+code.bin:13679C	18	5	own body
+code.bin:1452D4	64	18	own body
+code.bin:1899A4	7	3	own body
+code.bin:192404	2	2	own body
+code.bin:22D568	2	2	own body
+code.bin:31E8A0	7	5	own body
+code.bin:3C18BC	17	7	own body
+code.bin:4B73D4	5	5	own body
+code.bin:4E3B48	2	2	own body
+code.bin:4E7328	6	2	own body
+code.bin:558230	2	2	own body
+code.bin:55CF58	5	2	own body

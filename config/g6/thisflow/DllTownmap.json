@@ -1,0 +1,159 @@
+{
+"DllTownmap:1CE4": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:1E6C": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:1F7C": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:27D4": {
+"0": "Unk_DllTownmap_this_000027D4"
+},
+"DllTownmap:2BFC": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:3208": {
+"0": "Unk_DllTownmap_this_000027D4"
+},
+"DllTownmap:3434": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:3458": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:3D34": {
+"0": "Unk_DllTownmap_vtable_0000F284"
+},
+"DllTownmap:3E78": {
+"0": "Unk_DllTownmap_vtable_0000F284"
+},
+"DllTownmap:44F8": {
+"0": "Unk_DllTownmap_this_000044F8"
+},
+"DllTownmap:4724": {
+"0": "Unk_DllTownmap_this_000044F8"
+},
+"DllTownmap:5078": {
+"0": "Unk_DllTownmap_this_00005078"
+},
+"DllTownmap:5394": {
+"0": "Unk_DllTownmap_this_00005394"
+},
+"DllTownmap:56C4": {
+"0": "Unk_DllTownmap_this_000044F8"
+},
+"DllTownmap:597C": {
+"0": "Unk_DllTownmap_this_000027D4"
+},
+"DllTownmap:5AE8": {
+"0": "Unk_DllTownmap_this_00005AE8"
+},
+"DllTownmap:5D98": {
+"0": "Unk_DllTownmap_vtable_0000F5CC"
+},
+"DllTownmap:5EE4": {
+"0": "Unk_DllTownmap_vtable_0000F5CC"
+},
+"DllTownmap:5FC4": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:60E4": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:622C": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:64CC": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:661C": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:6A9C": {
+"0": "Unk_DllTownmap_this_00006A9C"
+},
+"DllTownmap:6B20": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:6DC4": {
+"0": "Unk_DllTownmap_vtable_0000F2E0"
+},
+"DllTownmap:6EA0": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:6F68": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:705C": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:7130": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:7204": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:75D4": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:76AC": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:78E0": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTownmap:7E0C": {
+"0": "Unk_DllTownmap_this_00005394"
+},
+"DllTownmap:8044": {
+"0": "Unk_DllTownmap_this_00005394"
+},
+"DllTownmap:88DC": {
+"0": "Unk_DllTownmap_this_000088DC"
+},
+"DllTownmap:8D90": {
+"0": "Unk_DllTownmap_this_00005078"
+},
+"DllTownmap:8ED8": {
+"0": "Unk_DllTownmap_this_000088DC"
+},
+"DllTownmap:98D8": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:9960": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:9DA0": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:9F54": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:A1D4": {
+"0": "Unk_DllTownmap_this_00006A9C",
+"2": "Unk_DllTownmap_this_00006A9C"
+},
+"DllTownmap:A260": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:A3A8": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:A88": {
+"0": "Unk_DllTownmap_this_00000A88"
+},
+"DllTownmap:AB10": {
+"0": "Unk_DllTownmap_this_00005AE8"
+},
+"DllTownmap:AD38": {
+"0": "Unk_DllTownmap_this_00005AE8"
+},
+"DllTownmap:B620": {
+"0": "Unk_DllTownmap_vtable_0000F5CC"
+},
+"DllTownmap:C3C": {
+"0": "Unk_DllTownmap_this_00000A88"
+}
+}

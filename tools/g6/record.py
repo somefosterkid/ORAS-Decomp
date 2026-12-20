@@ -1,0 +1,147 @@
+"""record the matches of some sources in the ledger (config/<main>/matched.csv), Gen 6 style.
+
+  python -I tools/g6/record.py [SOURCE...]     # default: the sources changed since merge-base oras
+
+every //! marker of the sources is judged on as-rev2 and or-rev2 (tools/g6/gate.py's judge:
+shared object cache, batched armcc). a marker that MATCHes on as-rev2 gets its ledger row
+(where, symbol, source, key as scripts/report.py computes it), put in its sorted place, so
+workers on different modules never touch the same lines. rows of other sources are kept as
+they are; a listed row that no longer matches is reported (the gate fails it), never dropped.
+or-rev2 is reported only (the games may differ: see CONTRIBUTING.md on GAME_VERSION).
+exit 0 when every marker matches on as-rev2, 1 otherwise.
+
+only the rows of the markers the branch touched are written (g6w250): a new or moved marker, or a marker whose
+lines (its //! line up to the next marker) a hunk of the diff against the merge-base changed. A row of an untouched
+marker keeps its key even when its source file or a header it includes changed: a header edit (types.h u64/s64, ...)
+makes the key of every row below it stale, and a file such as src/main/generated/tiny_000.cpp holds 600 rows, so
+re-keying every row of a source rewrote 1,200 rows for one marker. Those stale keys are the repository's
+doing, not this worker's: refresh them on purpose with --all-rows. The keys of ~18,000 rows are stale after the
+types.h change of 2026-12-15 (u64/s64): report.py shows them as not matched until they are recorded again.
+"""
+import csv
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "scripts"))
+import gate
+import ledger as ledgers
+import report
+import timing
+
+
+def touched_lines(src, base):
+    """the line numbers of src (as it is now) that differ from base; None = the whole file (new or not in base)."""
+    if not gate.git("ls-tree", base, "--", src).strip():
+        return None                       # not in the base: a new file
+    out = gate.git("diff", "-U0", base, "--", src)
+    if not out.strip():
+        return set()
+    lines = set()
+    for m in re.finditer(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@", out, re.M):
+        a, n = int(m.group(1)), int(m.group(2) or 1)
+        lines.update(range(a, a + max(n, 1)))
+    return lines
+
+
+def main():
+    t0, c0 = time.time(), time.process_time()
+    all_rows = "--all-rows" in sys.argv
+    srcs = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if not srcs:
+        base = os.environ.get("G6_BASE") or gate.git("merge-base", "HEAD", "oras").strip() or "HEAD"
+        changed = set(gate.git("diff", "--name-only", base).split()) | set(gate.git("ls-files", "--others", "--exclude-standard").split())
+        srcs = sorted(f for f in changed if f.startswith("src/") and f.endswith((".cpp", ".c")) and (ROOT / f).exists())
+    srcs = [Path(os.path.relpath(Path(s).resolve(), ROOT)).as_posix() for s in srcs]
+    # a marker moved from one file to another (a base dtor into the derived file, ...): the ledger row still
+    # names the old file, which is gone or no longer has the marker; judge the file that has it now, too
+    try:
+        rows0 = {report.parse_where(r["where"]): r for r in ledgers.read(report.LEDGER)}
+        stale = []
+        for pl, r in rows0.items():
+            f = ROOT / r["source"]
+            if r["source"] in srcs or not f.exists():
+                text = f.read_text(encoding="utf-8", errors="replace") if f.exists() else ""
+                if not any(report.parse_where(w) == pl for w, _, _ in report.LINE.findall(text)):
+                    stale.append(pl)
+        if stale:
+            allm = report.markers()
+            for pl in stale:
+                new = allm.get(pl)
+                if new and new[2] not in srcs:
+                    print(f"  {new[0]}: marker moved from {rows0[pl]['source']} to {new[2]}: judging it too")
+                    srcs.append(new[2])
+    except (OSError, ValueError, KeyError):
+        pass
+    marks = []
+    base = os.environ.get("G6_BASE") or gate.git("merge-base", "HEAD", "oras").strip() or "HEAD"
+    for s in srcs:
+        text = (ROOT / s).read_text(encoding="utf-8", errors="replace")
+        hits = list(report.LINE.finditer(text))
+        tl = None if all_rows else touched_lines(s, base)
+        for i, m in enumerate(hits):
+            if m.group(2):
+                a = text.count("\n", 0, m.start()) + 1
+                b = text.count("\n", 0, hits[i + 1].start()) if i + 1 < len(hits) else text.count("\n") + 1
+                marks.append({"where": m.group(1), "symbol": m.group(2), "source": s,
+                              "touched": tl is None or any(x in tl for x in range(a, b + 1))})
+    if not marks:
+        print("record: no //! markers in", " ".join(srcs) or "(no changed sources)")
+        return 0
+    got = gate.judge_all(marks)
+    ledger = report.LEDGER
+    rows = {report.parse_where(r["where"]): r for r in ledgers.read(ledger)}
+    keys = report.Keys(report.read_table())
+    added = kept = bad = stale_left = 0
+    for m in marks:
+        k = (m["where"], m["symbol"])
+        a, o = got["as-rev2"].get(k, "?"), got["or-rev2"].get(k, "?")
+        place = report.parse_where(m["where"])
+        old = rows.get(place)
+        if a == "match" and old and not m["touched"] and old["source"] == m["source"] and old["symbol"] == m["symbol"]:
+            kept += 1                     # the marker's lines are as in the base: the row stays as it is
+            stale_left += old["key"] != keys.of(m["where"], m["source"])
+            continue
+        if a == "match":
+            key = keys.of(m["where"], m["source"])
+            if key is None:
+                print(f"  {m['where']:24} {m['symbol'][:40]:40} match, but not in the table: left out")
+                continue
+            new = {"where": ledgers.canon_where(m["where"]), "symbol": m["symbol"], "source": m["source"], "key": key}
+            if old and old["source"] != m["source"] and (ROOT / old["source"]).exists() and any(
+                    report.parse_where(w) == place for w, _, _ in report.LINE.findall(
+                        (ROOT / old["source"]).read_text(encoding="utf-8", errors="replace"))):
+                print(f"  {m['where']:24} REFUSED: the ledger row is owned by {old['source']}, which still has its marker; "
+                      f"remove the duplicate definition from one of the files (one definition per function)")
+                bad += 1
+                continue
+            if old and old["source"] != m["source"]:
+                print(f"  {m['where']:24} already listed for {old['source']}: moved here")
+            added += old is None
+            kept += old is not None
+            rows[place] = new
+        else:
+            bad += 1
+        print(f"  {m['where']:24} {m['symbol'][:40]:40} as-rev2 {a:7} or-rev2 {o:7}{'  LISTED, now ' + a if old and a != 'match' else ''}")
+    ledgers.write(ledger, rows.values())
+    try:
+        import importmap
+        for v in importmap.refresh():     # g6t977: imports.csv names follow the ledger
+            print(f"  config/{v}/imports.csv regenerated")
+    except Exception as e:
+        print("importmap refresh skipped:", str(e)[:100])
+    wall = time.time() - t0
+    timing.log("record", wall, time.process_time() - c0, len(marks), f"sources={len(srcs)}")
+    print(f"record: {len(srcs)} sources, {len(marks)} markers: {added} new rows, {kept} kept, {bad} not matching; "
+          f"{ledger.relative_to(ROOT).as_posix()} {len(rows)} rows; {wall:.1f} s"
+          + (f"; {stale_left} untouched rows keep a stale key (--all-rows refreshes them)" if stale_left else ""))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,864 @@
+{
+ "Unk_DllBag_vtable_00015C9C": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllBattleMatch_vtable_0001F1A0": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllBattleMatch_vtable_0001F1CC": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F20C": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F2A8": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F2C4": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F304": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x49"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F37C": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x49",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F3BC": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F434": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F478": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F4B8": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F4D4": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x44",
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F594": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F5D4": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F614": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F680": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F6E4": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F724": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F764": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F7A4": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x49"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F7C0": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F7DC": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F87C": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F898": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F938": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F978": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001F9E0": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FA7C": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x49",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FA98": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FAD8": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FB4C": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FB68": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FBC0": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FC30": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FC70": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FCF8": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FD94": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FDB0": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FDF0": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FE30": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FEE8": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FFA4": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0001FFC0": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_00020030": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48",
+   "0x49"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattleMatch_vtable_0002004C": {
+  "base": "Unk_DllBattleMatch_vtable_00020068",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllBattlePartySelectVtable_00002394": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllBattleVideoSave_vtable_00003320": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_4": "m_value4"
+  }
+ },
+ "Unk_DllBoxSearch_vtable_000068DC": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllBox_vtable_0002637C": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllColosseum_vtable_000069FC": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllCommWaitVtable_00001130": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllCommendation_vtable_000021D4": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_4": "m_value4"
+  }
+ },
+ "Unk_DllContestVtable_00014F34": {
+  "base": "Unk_DllBattle_vtable_000E5474",
+  "inmember": [],
+  "rename": {
+   "m_164": "m_child164",
+   "m_168": "m_a",
+   "m_16c": "m_b",
+   "m_193": "unk_193",
+   "m_1a0": "m_heap"
+  }
+ },
+ "Unk_DllDendouDemo_vtable_00004334": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllDendouPC_vtable_00004290": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllDialogCommon_vtable_0000121C": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllEggDemo_vtable_00002108": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllFieldDemo_vtable_0000318C": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllFieldEventPokeRideAction_vtable_0000104C": {
+  "base": "Unk_main_vtable_005D47C0",
+  "inmember": [],
+  "rename": {
+   "m_c": "m_heap"
+  }
+ },
+ "Unk_DllField_vtable_001071B0": {
+  "base": "Unk_main_vtable_005DE798",
+  "inmember": [
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllField_vtable_00107604": {
+  "base": "Unk_main_vtable_005DDA9C",
+  "inmember": [
+   "0x4",
+   "0x8",
+   "0xc",
+   "0x20",
+   "0x24",
+   "0x28"
+  ],
+  "rename": {
+   "m_80": "m_80",
+   "m_84": "m_84",
+   "m_88": "m_88"
+  }
+ },
+ "Unk_DllField_vtable_001077B4": {
+  "base": "Unk_main_vtable_005D47C0",
+  "inmember": [],
+  "rename": {
+   "m_8": "m_08"
+  }
+ },
+ "Unk_DllField_vtable_0010A7E0": {
+  "base": "Unk_main_vtable_005DE230",
+  "inmember": [
+   "0x10",
+   "0x14"
+  ],
+  "rename": {}
+ },
+ "Unk_DllField_vtable_0010AC74": {
+  "base": "Unk_DllField_vtable_0010AA50",
+  "inmember": [
+   "0x8",
+   "0xc",
+   "0x14",
+   "0x1c"
+  ],
+  "rename": {
+   "m_4": "m_04"
+  }
+ },
+ "Unk_DllField_vtable_0010ACCC": {
+  "base": "Unk_DllField_vtable_0010AA50",
+  "inmember": [
+   "0x8",
+   "0xc",
+   "0x14",
+   "0x18",
+   "0x1c"
+  ],
+  "rename": {
+   "m_4": "m_04"
+  }
+ },
+ "Unk_DllField_vtable_0010AE44": {
+  "base": "Unk_DllField_vtable_0010AA50",
+  "inmember": [
+   "0x1c"
+  ],
+  "rename": {}
+ },
+ "Unk_DllField_vtable_0010AF24": {
+  "base": "Unk_DllField_vtable_0010AA50",
+  "inmember": [
+   "0x1c"
+  ],
+  "rename": {}
+ },
+ "Unk_DllFriendEntry_vtable_000033D4": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllGameClearSave_vtable_000010C4": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_4": "m_value4"
+  }
+ },
+ "Unk_DllGts_vtable_00020A44": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllHologramMail_vtable_0000ED78": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_1c": "m_value1C",
+   "m_4": "m_value4"
+  }
+ },
+ "Unk_DllKawaigariArrange_vtable_000086BC": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllKawaigari_vtable_000E1ED8": {
+  "base": "Unk_main_vtable_005DE798",
+  "inmember": [
+   "0x26",
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_DllLangSelectVtable_00002284": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllLiveCup_vtable_0000BDD0": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllLiveCup_vtable_0000BE3C": {
+  "base": "Unk_DllLiveCup_vtable_0000C13C",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllLiveCup_vtable_0000BF40": {
+  "base": "Unk_DllLiveCup_vtable_0000C13C",
+  "inmember": [
+   "0x48"
+  ],
+  "rename": {}
+ },
+ "Unk_DllNumberInputVtable_00002570": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllPCMenu_vtable_0000344C": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllPoke3SelectVtable_000078DC": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_4": "m_value4"
+  }
+ },
+ "Unk_DllReportVtable_00004270": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllSkyTrip_vtable_0000DFA0": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation",
+   "m_4": "m_value4"
+  }
+ },
+ "Unk_DllSparringMenu_vtable_00006AF0": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllSparring_vtable_000190EC": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllSparring_vtable_00019708": {
+  "base": "Unk_DllSparring_vtable_000198A8",
+  "inmember": [],
+  "rename": {
+   "m_c": "m_owned0C"
+  }
+ },
+ "Unk_DllStatus_vtable_000113BC": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation",
+   "m_4": "m_value4"
+  }
+ },
+ "Unk_DllStrInputVtable_00009628": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllSubScreenTutorial_vtable_00002284": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_4": "m_value4"
+  }
+ },
+ "Unk_DllTownmap_vtable_0000F488": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllTradeDemo_vtable_000020EC": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllTradelistVtable_0000DC88": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllTrialHouseResultVtable_000033A0": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation"
+  }
+ },
+ "Unk_DllWazaOmoidashi_vtable_00006B4C": {
+  "base": "Unk_main_vtable_005D4794",
+  "inmember": [],
+  "rename": {
+   "m_14": "m_allocation",
+   "m_1c": "m_value1C"
+  }
+ },
+ "Unk_main_vtable_005D5DD0": {
+  "base": "Unk_main_vtable_005D7688",
+  "inmember": [
+   "0x8",
+   "0xc",
+   "0x10",
+   "0x14",
+   "0x18",
+   "0x20",
+   "0x24",
+   "0xa0",
+   "0xd0",
+   "0x228",
+   "0x229",
+   "0x22a",
+   "0x22c"
+  ],
+  "rename": {}
+ },
+ "Unk_main_vtable_005D8BF0": {
+  "base": "Unk_main_vtable_005D96E0",
+  "inmember": [
+   "0x4"
+  ],
+  "rename": {}
+ },
+ "Unk_main_vtable_005DB604": {
+  "base": "Unk_main_vtable_005DBC74",
+  "inmember": [],
+  "rename": {
+   "m_10": "m_10",
+   "m_12c": "m_12c",
+   "m_130": "m_130",
+   "m_18": "m_18",
+   "m_1c": "m_1c",
+   "m_30": "m_30",
+   "m_38": "m_38",
+   "m_88": "m_88",
+   "m_c": "m_c",
+   "m_ec": "m_ec",
+   "m_f0": "m_f0",
+   "m_f4": "m_f4",
+   "m_f8": "m_f8"
+  }
+ },
+ "Unk_main_vtable_005DC79C": {
+  "base": "Unk_main_vtable_005DC704",
+  "inmember": [
+   "0x4"
+  ],
+  "rename": {}
+ },
+ "Unk_main_vtable_005DED08": {
+  "base": "Unk_main_vtable_005DE798",
+  "inmember": [
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_main_vtable_005DED34": {
+  "base": "Unk_main_vtable_005DE798",
+  "inmember": [
+   "0x4a"
+  ],
+  "rename": {}
+ },
+ "Unk_main_vtable_005DEEC4": {
+  "base": "Unk_main_vtable_005D47C0",
+  "inmember": [],
+  "rename": {
+   "m_4": "m_04"
+  }
+ },
+ "Unk_main_vtable_005DF0C4": {
+  "base": "Unk_main_vtable_005D47C0",
+  "inmember": [],
+  "rename": {
+   "m_c": "m_heap"
+  }
+ },
+ "Unk_main_vtable_005DF28C": {
+  "base": "Unk_main_vtable_005D47C0",
+  "inmember": [],
+  "rename": {
+   "m_4": "m_04"
+  }
+ },
+ "Unk_main_vtable_005DF4E8": {
+  "base": "Unk_main_vtable_005DF460",
+  "inmember": [],
+  "rename": {
+   "m_1c": "m_1C",
+   "m_1d": "m_1D"
+  }
+ },
+ "Unk_main_vtable_005DF880": {
+  "base": "Unk_main_vtable_005DF718",
+  "inmember": [],
+  "rename": {
+   "m_c": "m_0c"
+  }
+ },
+ "Unk_main_vtable_005DF8A0": {
+  "base": "Unk_main_vtable_005DF718",
+  "inmember": [],
+  "rename": {
+   "m_c": "m_0c"
+  }
+ },
+ "Unk_main_vtable_005E118C": {
+  "base": "Unk_main_vtable_005DDFFC",
+  "inmember": [
+   "0x88",
+   "0x8c",
+   "0x90",
+   "0x94",
+   "0x98",
+   "0x9c",
+   "0xa0",
+   "0xa4",
+   "0xa8",
+   "0xac",
+   "0xb0",
+   "0xd0",
+   "0x104",
+   "0x108",
+   "0x10c",
+   "0x110",
+   "0x114",
+   "0x118",
+   "0x11c",
+   "0x120",
+   "0x124",
+   "0x128",
+   "0x12c"
+  ],
+  "rename": {}
+ }
+}

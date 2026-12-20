@@ -1,0 +1,161 @@
+{
+"DllBattleVideoPlayer:12EC": {
+"0": "Unk_DllBattleVideoPlayer_vtable_0000FDF8"
+},
+"DllBattleVideoPlayer:13F4": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:1570": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:19F4": {
+"0": "Unk_DllBattleVideoPlayer_this_000019F4"
+},
+"DllBattleVideoPlayer:1CAC": {
+"0": "Unk_DllBattleVideoPlayer_this_00001CAC"
+},
+"DllBattleVideoPlayer:1E68": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:1EEC": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:2134": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:22B4": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:24C4": {
+"0": "Unk_DllBattleVideoPlayer_this_00001CAC"
+},
+"DllBattleVideoPlayer:2548": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:2678": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:2768": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:3090": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:3618": {
+"0": "Player"
+},
+"DllBattleVideoPlayer:3658": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:3A20": {
+"0": "Unk_DllBattleVideoPlayer_this_000019F4"
+},
+"DllBattleVideoPlayer:417C": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:5408": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:5600": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:5788": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:5A80": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:6708": {
+"0": "Unk_DllBattleVideoPlayer_this_000019F4"
+},
+"DllBattleVideoPlayer:685C": {
+"0": "Player"
+},
+"DllBattleVideoPlayer:689C": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:6A48": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:6C58": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:6FF8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"DllBattleVideoPlayer:75EC": {
+"1": "Unk_PooledTree"
+},
+"DllBattleVideoPlayer:7D58": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:8230": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:8454": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:85D0": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:8A20": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:8C04": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:8C80": {
+"0": "Unk_DllBattleVideoPlayer_this_00008C80"
+},
+"DllBattleVideoPlayer:9804": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:9874": {
+"0": "Unk_main_vtable_005DF560"
+},
+"DllBattleVideoPlayer:99B8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"DllBattleVideoPlayer:9EC0": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:A390": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:A5A0": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:B120": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:B1DC": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:C110": {
+"0": "Unk_DllBattleVideoPlayer_this_00001CAC"
+},
+"DllBattleVideoPlayer:C338": {
+"0": "Unk_DllBattleVideoPlayer_this_000013F4"
+},
+"DllBattleVideoPlayer:C5F0": {
+"0": "Unk_DllBattleVideoPlayer_this_0000C5F0"
+},
+"DllBattleVideoPlayer:C754": {
+"0": "Unk_DllBattleVideoPlayer_this_00008C80"
+},
+"DllBattleVideoPlayer:C934": {
+"0": "Unk_DllBattleVideoPlayer_this_0000C934"
+},
+"DllBattleVideoPlayer:CD28": {
+"0": "Unk_DllBattleVideoPlayer_this_0000C934"
+},
+"DllBattleVideoPlayer:CE7C": {
+"0": "Unk_DllBattleVideoPlayer_this_0000C5F0"
+},
+"DllBattleVideoPlayer:D4C0": {
+"0": "Unk_main_vtable_005DF560"
+},
+"DllBattleVideoPlayer:DEA8": {
+"1": "Unk_PooledTree"
+}
+}

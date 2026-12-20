@@ -1,0 +1,1603 @@
+{
+"DllBag:335C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:51F0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6E44": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:8284": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:C824": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D9E8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:E420": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBattle:1498": {
+"1": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:20C2C": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"DllBattle:28414": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"DllBattle:38820": {
+"0": "Unk_DllBattle_vtable_000E5FC0"
+},
+"DllBattle:3ADBC": {
+"0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:3AFB8": {
+"0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:3BF90": {
+"0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:3E688": {
+"0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:40280": {
+"0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:447B4": {
+"0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:462BC": {
+"0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:58174": {
+"2": "Unk_main_vtable_005DE89C"
+},
+"DllBattle:58368": {
+"2": "Unk_main_vtable_005DE89C"
+},
+"DllBattle:589B4": {
+"0": "Unk_DllBattle_vtable_000E4DE8"
+},
+"DllBattle:619FC": {
+"0": "Unk_DllBattle_vtable_000E4DE8"
+},
+"DllBattle:63E18": {
+"0": "Unk_DllBattle_vtable_000E5FC0"
+},
+"DllBattle:761C8": {
+"0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:81554": {
+"1": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:C90": {
+"4": "Unk_DllBattle_vtable_000E61D0"
+},
+"DllColosseum:23F4": {
+"0": "Unk_DllColosseum_vtable_000069C4"
+},
+"DllColosseum:24AC": {
+"0": "Unk_DllColosseum_vtable_000069C4"
+},
+"DllColosseum:260": {
+"0": "Unk_DllColosseum_vtable_000069C4"
+},
+"DllColosseum:268": {
+"0": "Unk_DllColosseum_vtable_000069C4"
+},
+"DllColosseum:3170": {
+"0": "Unk_DllColosseum_vtable_000069C4"
+},
+"DllColosseum:3D8": {
+"0": "Unk_DllColosseum_vtable_000069C4"
+},
+"DllContestPhoto:3F8": {
+"0": "Unk_DllContestPhoto_vtable_00003328"
+},
+"DllField:240": {
+"0": "Unk_DllField_vtable_0010A9EC"
+},
+"DllField:298": {
+"0": "Unk_DllField_vtable_00106E1C"
+},
+"DllField:4DB0": {
+"0": "Unk_DllField_vtable_0010A7E0"
+},
+"DllField:6C17C": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:6C904": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:71318": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:726A4": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:72CF0": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:72E94": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:7764C": {
+"0": "Unk_DllField_vtable_0010A848"
+},
+"DllField:840": {
+"0": "Unk_DllGts_vtable_00020780"
+},
+"DllField:895A8": {
+"0": "Unk_DllField_vtable_001074DC"
+},
+"DllField:924D0": {
+"1": "Unk_DllField_vtable_00107604"
+},
+"DllField:AECA0": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:AFB70": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:AFCBC": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:B08AC": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:CA118": {
+"0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:CAB5C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CC884": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CEC94": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CFA38": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D049C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:E9578": {
+"0": "Unk_DllField_vtable_0010A878"
+},
+"DllGift:52B0": {
+"0": "Unk_DllGts_vtable_00020780"
+},
+"DllGift:620": {
+"0": "Unk_DllGts_vtable_00020780"
+},
+"DllGift:748": {
+"0": "Unk_DllGts_vtable_00020780"
+},
+"DllGts:10E2C": {
+"1": "Unk_DllGts_vtable_00020548"
+},
+"DllGts:18C": {
+"0": "Unk_DllGts_vtable_00020220"
+},
+"DllGts:704": {
+"0": "Unk_DllPssRuleSelectVtable_000032E8"
+},
+"DllGts:894": {
+"0": "Unk_DllGts_vtable_00020548"
+},
+"DllGts:89C": {
+"0": "Unk_DllGts_vtable_00020548"
+},
+"DllGts:8A4": {
+"0": "Unk_DllGts_vtable_00020548"
+},
+"DllHeading:6F9C": {
+"0": "Unk_DllHeading_vtable_000152B0"
+},
+"DllHeading:7344": {
+"0": "Unk_DllHeading_vtable_000152B0"
+},
+"DllHologramMail:478": {
+"0": "Unk_DllHologramMail_vtable_0000F0F4"
+},
+"DllLiveCup:180C": {
+"0": "Unk_DllLiveCup_vtable_0000BBDC"
+},
+"DllPhotoSaverSecretBase:A7C": {
+"0": "Unk_DllPhotoSaverSecretBase_vtable_00003394"
+},
+"DllPoke3Select:2A4": {
+"1": "Unk_DllPoke3SelectVtable_00007898"
+},
+"DllPoke3Select:3AC": {
+"1": "Unk_DllPoke3SelectVtable_00007898"
+},
+"DllPssAssistPower:2524": {
+"0": "Unk_main_vtable_005DCC40"
+},
+"DllPssCharaMenu:2D90": {
+"0": "Unk_DllTownmap_vtable_0000F3E0"
+},
+"DllPssIconSelect:1CF4": {
+"0": "Unk_main_vtable_005DCC40"
+},
+"DllPuzzle:B018": {
+"0": "Unk_DllPuzzle_vtable_0000F530"
+},
+"DllPuzzle:F28": {
+"0": "Unk_DllPuzzle_vtable_0000F458"
+},
+"DllPuzzle:F9C": {
+"0": "Unk_DllPuzzle_vtable_0000F458"
+},
+"DllRandomTrade:1A14": {
+"0": "Unk_DllRandomTrade_vtable_00005500"
+},
+"DllRandomTrade:298": {
+"0": "Unk_DllRandomTrade_vtable_00005500"
+},
+"DllRandomTrade:2A0": {
+"0": "Unk_DllRandomTrade_vtable_00005500"
+},
+"DllRandomTrade:3354": {
+"0": "Unk_DllRandomTrade_vtable_00005500"
+},
+"DllSangoZukan:8520": {
+"0": "Unk_DllSangoZukan_vtable_00030B40"
+},
+"DllSkyTrip:9FD8": {
+"0": "Unk_DllSkyTrip_vtable_0000DFA0"
+},
+"DllStatus:C150": {
+"0": "Unk_DllStatus_vtable_00011384"
+},
+"DllTownmap:4E2C": {
+"0": "Unk_DllTownmap_vtable_0000F284"
+},
+"DllTownmap:4F70": {
+"0": "Unk_DllTownmap_vtable_0000F284"
+},
+"DllTownmap:51AC": {
+"0": "Unk_DllTownmap_vtable_0000F284"
+},
+"DllTownmap:C664": {
+"0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTradelist:5BE0": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllUSGymElec:2294": {
+"0": "Unk_DllUSGymElec_vtable_00005198"
+},
+"DllUSGymWater:19F8": {
+"0": "Unk_DllUSGymWater_vtable_00003310"
+},
+"DllUSSecretBase:8B88": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:F680": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllWazaOmoidashi:228": {
+"0": "Unk_DllWazaOmoidashi_vtable_00006C00"
+},
+"DllWazaOmoidashi:3944": {
+"0": "Unk_DllWazaOmoidashi_vtable_00006C00"
+},
+"DllWazaOmoidashi:4C40": {
+"0": "Unk_DllWazaOmoidashi_vtable_00006C00"
+},
+"DllWazaOmoidashi:B50": {
+"0": "Unk_DllWazaOmoidashi_vtable_00006C00"
+},
+"code.bin:108CB0": {
+"0": "Unk_main_vtable_005DEF4C"
+},
+"code.bin:10F08C": {
+"0": "Unk_main_vtable_005DAE24"
+},
+"code.bin:1286C8": {
+"0": "Unk_main_vtable_005DD6AC"
+},
+"code.bin:12BB54": {
+"0": "Unk_main_vtable_005DEF4C"
+},
+"code.bin:12C190": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:12C1B0": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:12DA28": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:1354A0": {
+"1": "Unk_main_vtable_005D79E8"
+},
+"code.bin:146464": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:146974": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:146AB4": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:146BD0": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:146CD8": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:146DE0": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:14A5F8": {
+"5": "Unk_main_vtable_005DF63C"
+},
+"code.bin:15EBAC": {
+"1": "Unk_main_vtable_005DAE24"
+},
+"code.bin:15EBCC": {
+"1": "Unk_main_vtable_005D66D0"
+},
+"code.bin:1612C8": {
+"1": "Unk_main_vtable_005DAC48",
+"2": "Unk_main_vtable_005DAA64"
+},
+"code.bin:161A30": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:163F38": {
+"4": "Unk_main_vtable_005D66D0"
+},
+"code.bin:163F6C": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:170DA4": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:170F08": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:171188": {
+"2": "Unk_main_vtable_005DA7C0"
+},
+"code.bin:171C88": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:171FEC": {
+"4": "Unk_main_vtable_005D888C"
+},
+"code.bin:17602C": {
+"1": "Unk_main_vtable_005DF560"
+},
+"code.bin:176418": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:176FC8": {
+"1": "Unk_main_vtable_005DF560"
+},
+"code.bin:1882F8": {
+"0": "Unk_main_vtable_005DB6D4"
+},
+"code.bin:18BF64": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:18CA98": {
+"0": "Unk_main_vtable_005DC73C"
+},
+"code.bin:18F8E8": {
+"4": "Unk_main_vtable_005DAC48"
+},
+"code.bin:1911B4": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:19C370": {
+"0": "Unk_DllSparring_vtable_00019638"
+},
+"code.bin:19C688": {
+"1": "Unk_main_vtable_005DF560"
+},
+"code.bin:19C858": {
+"2": "Unk_main_vtable_005DF560"
+},
+"code.bin:1CF57C": {
+"3": "Unk_main_vtable_005D66D0"
+},
+"code.bin:1D5414": {
+"0": "Unk_main_vtable_005DAE24"
+},
+"code.bin:1D6AF4": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1D6C74": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1D6CD8": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1D6E0C": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1D8B94": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1DB568": {
+"1": "Unk_main_vtable_005DAE24"
+},
+"code.bin:1DBD18": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1DBE74": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1DF870": {
+"1": "Unk_main_vtable_005D66D0"
+},
+"code.bin:1E0524": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1E0634": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1E07BC": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1E1308": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:1E6D04": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:1E8C4C": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:1E95A0": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:1EC984": {
+"1": "Unk_main_vtable_005E1930"
+},
+"code.bin:1F113C": {
+"0": "Unk_main_vtable_005DF63C"
+},
+"code.bin:203B40": {
+"0": "Unk_main_vtable_005D6B90"
+},
+"code.bin:205AD4": {
+"1": "Unk_main_vtable_005D66D0"
+},
+"code.bin:207508": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:2078E8": {
+"0": "Unk_main_vtable_005D6B90"
+},
+"code.bin:209C14": {
+"2": "Unk_main_vtable_005DAC48"
+},
+"code.bin:20B948": {
+"3": "Unk_main_vtable_005DA320"
+},
+"code.bin:211814": {
+"2": "Unk_main_vtable_005DA7C0"
+},
+"code.bin:222C38": {
+"3": "Unk_main_vtable_005DA7C0"
+},
+"code.bin:224918": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:224E6C": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:228248": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:2283C8": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:228830": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:228F40": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:22C23C": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:22D140": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:230A1C": {
+"3": "Unk_main_vtable_005DAA64"
+},
+"code.bin:231370": {
+"1": "Unk_main_vtable_005DA320"
+},
+"code.bin:231588": {
+"4": "Unk_main_vtable_005D66D0"
+},
+"code.bin:2329FC": {
+"0": "Unk_main_vtable_005D61DC"
+},
+"code.bin:2348B0": {
+"1": "Unk_main_vtable_005D76B0"
+},
+"code.bin:234BD0": {
+"1": "Unk_main_vtable_005DA320"
+},
+"code.bin:23718C": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:23ABB0": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:23C040": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:23F94C": {
+"2": "Unk_main_vtable_005DA7C0"
+},
+"code.bin:23FF68": {
+"2": "Unk_main_vtable_005DAC48"
+},
+"code.bin:240324": {
+"0": "Unk_main_vtable_005D50E0"
+},
+"code.bin:2418C8": {
+"2": "Unk_main_vtable_005DA7C0"
+},
+"code.bin:244078": {
+"0": "Unk_main_vtable_005DAD0C",
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:24A440": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:24B0F8": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:24F96C": {
+"2": "Unk_main_vtable_005DAC48"
+},
+"code.bin:25022C": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:251454": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:253BF4": {
+"0": "Unk_main_vtable_005D93C8"
+},
+"code.bin:254BB4": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:254FFC": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:255E40": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:255EC4": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:255F3C": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:2560F8": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:25F8E0": {
+"2": "Unk_main_vtable_005DA7C0"
+},
+"code.bin:261BE8": {
+"0": "Unk_main_vtable_005DA7C0"
+},
+"code.bin:269674": {
+"0": "Unk_main_vtable_005D50E0"
+},
+"code.bin:2698FC": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:26AEB4": {
+"3": "Unk_main_vtable_005D6430"
+},
+"code.bin:26F278": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:26FC54": {
+"2": "Unk_main_vtable_005DA320"
+},
+"code.bin:273044": {
+"0": "Unk_main_vtable_005D65D8"
+},
+"code.bin:275EA4": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:276700": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:276DC4": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:277414": {
+"0": "Unk_main_vtable_005D525C"
+},
+"code.bin:278120": {
+"0": "Unk_main_vtable_005D62C0"
+},
+"code.bin:2782B8": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:278418": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:27B42C": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:27E17C": {
+"4": "Unk_main_vtable_005D66D0"
+},
+"code.bin:27E890": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:27EA54": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:27ECEC": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:27EE14": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:27FF80": {
+"4": "Unk_main_vtable_005D66D0"
+},
+"code.bin:2800D8": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:282270": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:284778": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:28564C": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:285C90": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:286A48": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:289870": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:28B48C": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:28C69C": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:28C7C4": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:28C8C8": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:28CA04": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:28CB70": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:28EAE8": {
+"2": "Unk_main_vtable_005DAC48"
+},
+"code.bin:28F6A0": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:28F9A4": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:2906CC": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:290C2C": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:290D74": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:290F30": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:291078": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:2933CC": {
+"2": "Unk_main_vtable_005DAC48"
+},
+"code.bin:293EE8": {
+"2": "Unk_main_vtable_005DAC48"
+},
+"code.bin:294870": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:2957B8": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:29592C": {
+"0": "Unk_main_vtable_005DAA64"
+},
+"code.bin:295E74": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:295F78": {
+"0": "Unk_main_vtable_005DAC48",
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:2963E0": {
+"1": "Unk_main_vtable_005D66D0"
+},
+"code.bin:296AA0": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:296C40": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:296E5C": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:299434": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:2995BC": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:29987C": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:299CF0": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:29A684": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:29A7D0": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:29A928": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:29AC78": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:29AEC8": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:29C298": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:29C464": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:29E198": {
+"1": "Unk_main_vtable_005DA320"
+},
+"code.bin:2A04C4": {
+"1": "Unk_main_vtable_005DA320"
+},
+"code.bin:2AE640": {
+"0": "Unk_main_vtable_005DA5B4"
+},
+"code.bin:2AEEF0": {
+"2": "Unk_main_vtable_005D66D0"
+},
+"code.bin:2AF7B0": {
+"0": "Unk_main_vtable_005DA7C0"
+},
+"code.bin:2BE2A8": {
+"4": "Unk_main_vtable_005DB100"
+},
+"code.bin:2C8068": {
+"2": "Unk_main_vtable_005D66D0"
+},
+"code.bin:2C88A0": {
+"1": "Unk_main_vtable_005D66D0"
+},
+"code.bin:2CB3F8": {
+"4": "Unk_main_vtable_005DAE24"
+},
+"code.bin:30D294": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:3206B0": {
+"0": "Unk_main_vtable_005DBDFC"
+},
+"code.bin:32EC80": {
+"0": "Unk_main_vtable_005DBDFC"
+},
+"code.bin:33B4B0": {
+"0": "Unk_main_vtable_005DCC40"
+},
+"code.bin:33B990": {
+"0": "Unk_main_vtable_005DCC40"
+},
+"code.bin:33BAAC": {
+"0": "Unk_main_vtable_005DCC40"
+},
+"code.bin:33CA74": {
+"2": "Unk_main_vtable_005DE89C"
+},
+"code.bin:33CD48": {
+"2": "Unk_main_vtable_005DE89C"
+},
+"code.bin:33CFDC": {
+"5": "Unk_main_vtable_005E1930"
+},
+"code.bin:33D278": {
+"0": "Unk_main_vtable_005DCC40"
+},
+"code.bin:33D494": {
+"0": "Unk_main_vtable_005DCC40"
+},
+"code.bin:33D4F8": {
+"0": "Unk_main_vtable_005DCC40"
+},
+"code.bin:33DA5C": {
+"1": "Unk_DllField_vtable_00107604"
+},
+"code.bin:33DF9C": {
+"1": "Unk_DllField_vtable_00107604"
+},
+"code.bin:341C90": {
+"1": "Unk_DllField_vtable_00107604"
+},
+"code.bin:344994": {
+"1": "Unk_DllField_vtable_00107604"
+},
+"code.bin:347C28": {
+"0": "Unk_DllField_vtable_00107218"
+},
+"code.bin:350928": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:351A1C": {
+"0": "Unk_DllField_vtable_00107218"
+},
+"code.bin:351B30": {
+"0": "Unk_DllField_vtable_00107218"
+},
+"code.bin:356884": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:356998": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:356D88": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:357184": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3574BC": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3588B8": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:3673BC": {
+"0": "Unk_main_vtable_005E1930"
+},
+"code.bin:37660C": {
+"0": "Unk_main_vtable_005DDBC0"
+},
+"code.bin:37AF1C": {
+"1": "Unk_DllField_vtable_00107604"
+},
+"code.bin:37E314": {
+"0": "Unk_main_vtable_005DDBD0"
+},
+"code.bin:389358": {
+"1": "Unk_main_vtable_005DECDC",
+"2": "Unk_DllField_vtable_00107604"
+},
+"code.bin:389448": {
+"2": "Unk_DllField_vtable_00107604"
+},
+"code.bin:3899AC": {
+"3": "Unk_DllField_vtable_00107604"
+},
+"code.bin:389D8C": {
+"0": "Unk_main_vtable_005DECDC",
+"3": "Unk_DllField_vtable_00107604"
+},
+"code.bin:38A75C": {
+"3": "Unk_DllField_vtable_00107604"
+},
+"code.bin:38BDE4": {
+"0": "Unk_main_vtable_005DECDC",
+"1": "Unk_DllField_vtable_00107604"
+},
+"code.bin:38C0D4": {
+"2": "Unk_DllField_vtable_00107604"
+},
+"code.bin:38D080": {
+"2": "Unk_DllField_vtable_00107604"
+},
+"code.bin:38D174": {
+"2": "Unk_DllField_vtable_00107604"
+},
+"code.bin:390DF4": {
+"0": "Unk_main_vtable_005DECDC"
+},
+"code.bin:391D50": {
+"0": "Unk_main_vtable_005DECDC",
+"3": "Unk_DllField_vtable_00107604"
+},
+"code.bin:391E0C": {
+"1": "Unk_main_vtable_005DECDC",
+"2": "Unk_DllField_vtable_00107604"
+},
+"code.bin:392C74": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:392F90": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:393740": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:394814": {
+"0": "Unk_main_vtable_005DE1FC"
+},
+"code.bin:394E08": {
+"1": "Unk_main_vtable_005DDA20"
+},
+"code.bin:397C80": {
+"2": "Unk_main_vtable_005D66D0"
+},
+"code.bin:39D078": {
+"0": "Unk_main_vtable_005DE120"
+},
+"code.bin:3A9DD8": {
+"1": "Unk_main_vtable_005DDC08"
+},
+"code.bin:3AC16C": {
+"0": "Unk_main_vtable_005DE410"
+},
+"code.bin:3AD538": {
+"0": "Unk_main_vtable_005DE410"
+},
+"code.bin:3AFC9C": {
+"1": "Unk_main_vtable_005DDC08"
+},
+"code.bin:3B265C": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B2CA8": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B2E24": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B3380": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B41CC": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B4B34": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B4B64": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B50EC": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B53AC": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B5408": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3B595C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3B5A2C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3B835C": {
+"0": "Unk_main_vtable_005DEA20"
+},
+"code.bin:3BAD6C": {
+"1": "Unk_main_vtable_005DEC34"
+},
+"code.bin:3BC950": {
+"0": "Unk_main_vtable_005DEC34"
+},
+"code.bin:3BE928": {
+"0": "Unk_main_vtable_005DE798"
+},
+"code.bin:3C0628": {
+"0": "Unk_main_vtable_005DE798"
+},
+"code.bin:3C0734": {
+"0": "Unk_main_vtable_005DE798"
+},
+"code.bin:3C42A8": {
+"0": "Unk_main_vtable_005DE798"
+},
+"code.bin:3C4828": {
+"0": "Unk_main_vtable_005DE798"
+},
+"code.bin:3C48C4": {
+"0": "Unk_main_vtable_005DE798"
+},
+"code.bin:3C73DC": {
+"2": "Unk_DllSparring_vtable_00019638"
+},
+"code.bin:3C7EAC": {
+"1": "Unk_main_vtable_005DF63C"
+},
+"code.bin:3D1E80": {
+"1": "Unk_DllSparring_vtable_00019638"
+},
+"code.bin:3D69A4": {
+"1": "Unk_main_vtable_005D888C"
+},
+"code.bin:3D7C68": {
+"1": "Unk_main_vtable_005DEF6C"
+},
+"code.bin:3D7DCC": {
+"1": "Unk_main_vtable_005D888C"
+},
+"code.bin:3E82A0": {
+"1": "Unk_main_vtable_005D888C"
+},
+"code.bin:3E870C": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:3EA7F4": {
+"1": "Unk_main_vtable_005D888C"
+},
+"code.bin:3EB268": {
+"1": "Unk_main_vtable_005D888C"
+},
+"code.bin:3EBE74": {
+"0": "Unk_main_vtable_005D47C0"
+},
+"code.bin:3EEE50": {
+"1": "Unk_main_vtable_005D888C"
+},
+"code.bin:3F179C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F191C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F2068": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F2AFC": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F2CA8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F37F8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F39A0": {
+"2": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F3D40": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F3F48": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F4550": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F843C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F856C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F88EC": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F945C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F95A8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F98A4": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F9A08": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F9C24": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3FA4A4": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3FA524": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3FA814": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3FA984": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3FAED8": {
+"1": "Unk_DllField_vtable_00107604"
+},
+"code.bin:3FEEE8": {
+"0": "Unk_main_vtable_005DD6AC"
+},
+"code.bin:4078F4": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:408500": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:409060": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:40B1EC": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:40B5C4": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:40DFC8": {
+"1": "Unk_main_vtable_005DD974"
+},
+"code.bin:40E6D0": {
+"0": "Unk_main_vtable_005DD974"
+},
+"code.bin:410024": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:412CD8": {
+"1": "Unk_main_vtable_005DD974"
+},
+"code.bin:417DFC": {
+"3": "Unk_main_vtable_005E1930"
+},
+"code.bin:41EA1C": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:41EBC4": {
+"2": "Unk_main_vtable_005DE89C"
+},
+"code.bin:41F508": {
+"5": "Unk_main_vtable_005DF560"
+},
+"code.bin:423A04": {
+"0": "Unk_main_vtable_005D7668"
+},
+"code.bin:424350": {
+"0": "Unk_main_vtable_005D787C"
+},
+"code.bin:4248A0": {
+"0": "Unk_main_vtable_005D7668"
+},
+"code.bin:4269E8": {
+"0": "Unk_main_vtable_005D6430"
+},
+"code.bin:42945C": {
+"0": "Unk_main_vtable_005DE410"
+},
+"code.bin:42EC0C": {
+"0": "Unk_main_vtable_005DE410"
+},
+"code.bin:42EFE0": {
+"0": "Unk_main_vtable_005DE410"
+},
+"code.bin:435DEC": {
+"3": "Unk_main_vtable_005E1930"
+},
+"code.bin:43632C": {
+"1": "Unk_main_vtable_005D66D0"
+},
+"code.bin:43C214": {
+"2": "Unk_main_vtable_005DF560"
+},
+"code.bin:4464A4": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:44E250": {
+"1": "Unk_main_vtable_005DF63C"
+},
+"code.bin:45026C": {
+"0": "Unk_main_vtable_005DF63C"
+},
+"code.bin:450B20": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:451064": {
+"2": "Unk_main_vtable_005DE89C"
+},
+"code.bin:451AB0": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4529F8": {
+"4": "Unk_main_vtable_005DDA20"
+},
+"code.bin:4533A8": {
+"0": "Unk_main_vtable_005DD6AC"
+},
+"code.bin:4540C4": {
+"0": "Unk_main_vtable_005DD6AC"
+},
+"code.bin:459974": {
+"2": "Unk_main_vtable_005DE89C"
+},
+"code.bin:459B50": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:45D130": {
+"2": "Unk_main_vtable_005E1930"
+},
+"code.bin:45D548": {
+"1": "Unk_main_vtable_005DAE24"
+},
+"code.bin:4633A4": {
+"2": "Unk_main_vtable_005DAE24"
+},
+"code.bin:466F38": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4690B4": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46BB7C": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46BEC0": {
+"1": "Unk_main_vtable_005DDA20",
+"2": "Unk_main_vtable_005DDA20"
+},
+"code.bin:46C418": {
+"1": "Unk_main_vtable_005DDA20",
+"2": "Unk_main_vtable_005DDA20"
+},
+"code.bin:46CC68": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46D620": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46D7B4": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46D858": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46E2A8": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46E36C": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46E4D8": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46E71C": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46E7A4": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46E82C": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:46F3C0": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4717A0": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:47A1C0": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:47B250": {
+"0": "Unk_main_vtable_005E0F20"
+},
+"code.bin:4812B0": {
+"2": "Unk_main_vtable_005D66D0"
+},
+"code.bin:48B8D4": {
+"1": "Unk_main_vtable_005DDA20"
+},
+"code.bin:48F45C": {
+"1": "Unk_DllField_vtable_00107604"
+},
+"code.bin:49E60C": {
+"0": "Unk_main_vtable_005E1BAC"
+},
+"code.bin:49E648": {
+"0": "Unk_main_vtable_005E1BAC"
+},
+"code.bin:4A5780": {
+"0": "Unk_main_vtable_005E1C5C"
+},
+"code.bin:4A58DC": {
+"0": "Unk_main_vtable_005E1BAC"
+},
+"code.bin:4A5918": {
+"0": "Unk_main_vtable_005E1BAC"
+},
+"code.bin:4A5970": {
+"0": "Unk_main_vtable_005E1BAC"
+},
+"code.bin:4A59AC": {
+"0": "Unk_main_vtable_005E1BAC"
+},
+"code.bin:4A5A2C": {
+"0": "Unk_main_vtable_005E1C5C"
+},
+"code.bin:4A5A68": {
+"0": "Unk_main_vtable_005E1C5C"
+},
+"code.bin:4A5AA0": {
+"0": "Unk_main_vtable_005E1C5C"
+},
+"code.bin:4A5ADC": {
+"0": "Unk_main_vtable_005E1C5C"
+},
+"code.bin:4AC64C": {
+"0": "Unk_main_vtable_005DA894"
+},
+"code.bin:4ACB5C": {
+"0": "Unk_main_vtable_005DAA64"
+},
+"code.bin:4AD320": {
+"0": "Unk_main_vtable_005DA894"
+},
+"code.bin:4ADBE0": {
+"1": "Unk_main_vtable_005D66D0"
+},
+"code.bin:4CB634": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:4CB850": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:4CB970": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:4CC1AC": {
+"0": "Unk_DllField_vtable_00107604"
+},
+"code.bin:4D08C4": {
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4D0A3C": {
+"1": "Unk_main_vtable_005DE89C",
+"2": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4D1DA4": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4D2710": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4D299C": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4D2A64": {
+"0": "Unk_main_vtable_005DE89C",
+"1": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4D2C30": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4D3260": {
+"0": "Unk_main_vtable_005DE89C"
+},
+"code.bin:4D4688": {
+"1": "Unk_main_vtable_005DAE24"
+},
+"code.bin:4D5F10": {
+"0": "Unk_main_vtable_005DF43C"
+},
+"code.bin:4D8980": {
+"2": "Unk_DllSparring_vtable_00019638"
+},
+"code.bin:4DBEC0": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DC8D0": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DC940": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DCF20": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DDBF0": {
+"2": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DF2A4": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DFB78": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E02AC": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E0458": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E0D3C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E0E8C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E1724": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E1A60": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E1CE4": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E22F8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E2724": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E2C74": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E3048": {
+"0": "Unk_main_vtable_005DF560",
+"3": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E5DA8": {
+"0": "Unk_main_vtable_005DD974"
+},
+"code.bin:4EC844": {
+"3": "Unk_main_vtable_005DF560"
+},
+"code.bin:4EFE1C": {
+"0": "Unk_main_vtable_005DC5AC"
+},
+"code.bin:4F0304": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:4F05A0": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:509C08": {
+"1": "Unk_main_vtable_005DAE24"
+},
+"code.bin:522358": {
+"2": "Unk_main_vtable_005DAE24"
+},
+"code.bin:52BE30": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:52C008": {
+"0": "Unk_main_vtable_005DA320"
+},
+"code.bin:52C6D4": {
+"0": "Unk_main_vtable_005D5628"
+},
+"code.bin:52F508": {
+"4": "Unk_main_vtable_005DA320"
+},
+"code.bin:52F58C": {
+"4": "Unk_main_vtable_005DA320"
+},
+"code.bin:52F7C0": {
+"4": "Unk_main_vtable_005DA320"
+},
+"code.bin:52F830": {
+"4": "Unk_main_vtable_005DA320"
+},
+"code.bin:52FA78": {
+"4": "Unk_main_vtable_005DA320"
+},
+"code.bin:536DB8": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:537CF0": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:5387FC": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:539380": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:5396B0": {
+"0": "Unk_main_vtable_005D8BF0",
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:539830": {
+"0": "Unk_main_vtable_005D8BF0",
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:539B0C": {
+"0": "Unk_main_vtable_005D8BF0"
+},
+"code.bin:539C6C": {
+"0": "Unk_main_vtable_005D8BF0",
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:539DF8": {
+"0": "Unk_main_vtable_005D8BF0",
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:539F84": {
+"0": "Unk_main_vtable_005D8BF0",
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:53A170": {
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:53A314": {
+"0": "Unk_main_vtable_005D8BF0",
+"1": "Unk_main_vtable_005DAC48"
+},
+"code.bin:53A57C": {
+"1": "Unk_main_vtable_005D8BF0",
+"2": "Unk_main_vtable_005DAC48"
+},
+"code.bin:53ABB8": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:53AC24": {
+"0": "Unk_main_vtable_005DAC48"
+},
+"code.bin:53B764": {
+"0": "Unk_main_vtable_005D66D0"
+},
+"code.bin:5550D8": {
+"4": "Unk_main_vtable_005DAC48"
+},
+"code.bin:555C28": {
+"4": "Unk_main_vtable_005DAC48"
+},
+"code.bin:55E5CC": {
+"0": "Unk_main_vtable_005D7668"
+},
+"code.bin:56CD50": {
+"0": "Unk_main_vtable_005DA894"
+},
+"code.bin:56CDD0": {
+"0": "Unk_main_vtable_005DA894"
+},
+"code.bin:56CF04": {
+"0": "Unk_main_vtable_005DA894"
+},
+"code.bin:572EB0": {
+"1": "Unk_main_vtable_005D7668"
+}
+}

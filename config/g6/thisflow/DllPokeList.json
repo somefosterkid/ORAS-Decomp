@@ -1,0 +1,266 @@
+{
+"DllPokeList:10F0": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:1210": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:1348": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:14A0": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:15E8": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:1DE0": {
+"0": "Unk_DllPokeListVtable_00012994"
+},
+"DllPokeList:2B80": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:2E68": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:2FB8": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:3424": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:35F0": {
+"0": "Unk_DllPokeList_this_000035F0"
+},
+"DllPokeList:37F8": {
+"0": "Unk_DllPokeList_this_000037F8"
+},
+"DllPokeList:3980": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:3ADC": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:3C6C": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:4098": {
+"0": "Unk_DllPokeListVtable_00012A00"
+},
+"DllPokeList:47BC": {
+"0": "Unk_DllPokeList_this_000047BC"
+},
+"DllPokeList:493C": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:4D84": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:5014": {
+"0": "Unk_DllPokeList_this_000047BC"
+},
+"DllPokeList:5194": {
+"0": "Unk_DllPokeList_this_000047BC"
+},
+"DllPokeList:5314": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:54D0": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:5724": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:57FC": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:590C": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:5B5C": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:5CD0": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:5DA8": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:6A04": {
+"0": "Unk_DllPokeList_this_00006A04"
+},
+"DllPokeList:6AF0": {
+"0": "Unk_DllPokeList_this_00006AF0"
+},
+"DllPokeList:6EB4": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:6F90": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:709C": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:7250": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:7364": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:74FC": {
+"0": "Unk_DllPokeList_this_000047BC"
+},
+"DllPokeList:7944": {
+"0": "Unk_DllPokeList_this_000047BC"
+},
+"DllPokeList:7A34": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:7A90": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:7B30": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:7BDC": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:7E9C": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:7F78": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:7FEC": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:81E8": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:8288": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:8378": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:83DC": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:8450": {
+"0": "Unk_DllPokeList_this_000035F0"
+},
+"DllPokeList:88B0": {
+"0": "Unk_DllPokeList_this_000088B0"
+},
+"DllPokeList:8C88": {
+"0": "Unk_DllPokeList_this_000037F8"
+},
+"DllPokeList:8FA0": {
+"0": "Unk_DllPokeListVtable_00012994"
+},
+"DllPokeList:9070": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:9164": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:96D0": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:9850": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:998C": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:9AC8": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:9D18": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:9E24": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:A574": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:AA28": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:AE98": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:B0C": {
+"0": "Unk_DllPokeList_this_00000B0C"
+},
+"DllPokeList:B174": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:B61C": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:B980": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:BF74": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:C004": {
+"0": "Unk_DllPokeListVtable_00012A00"
+},
+"DllPokeList:C0C4": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:C5C8": {
+"0": "Unk_DllPokeListVtable_00012A00"
+},
+"DllPokeList:C804": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:CD20": {
+"0": "Unk_DllPokeListVtable_00012A00"
+},
+"DllPokeList:CF5C": {
+"0": "Unk_DllPokeListVtable_00012A58"
+},
+"DllPokeList:D478": {
+"0": "Unk_DllPokeListVtable_00012A00"
+},
+"DllPokeList:D528": {
+"0": "Unk_DllPokeList_this_0000D528"
+},
+"DllPokeList:D650": {
+"0": "Unk_DllPokeList_this_0000D528"
+},
+"DllPokeList:D6CC": {
+"0": "Unk_DllPokeList_this_00006AF0"
+},
+"DllPokeList:D7C0": {
+"0": "Unk_DllPokeList_this_00006AF0"
+},
+"DllPokeList:DA70": {
+"0": "Unk_DllPokeList_this_00006AF0"
+},
+"DllPokeList:DC38": {
+"0": "Unk_DllPokeList_this_00006AF0"
+},
+"DllPokeList:DE18": {
+"0": "Unk_DllPokeList_this_00006AF0"
+},
+"DllPokeList:E47C": {
+"0": "Unk_DllPokeList_this_000088B0"
+},
+"DllPokeList:E5DC": {
+"0": "Unk_DllPokeList_this_00006A04"
+},
+"DllPokeList:F1F4": {
+"0": "Unk_DllPokeList_this_0000F1F4"
+},
+"DllPokeList:F2D8": {
+"0": "Unk_DllPokeList_this_0000F1F4"
+},
+"DllPokeList:FD0": {
+"0": "Unk_DllPokeList_this_00000B0C"
+}
+}

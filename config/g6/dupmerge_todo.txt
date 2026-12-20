@@ -1,0 +1,26 @@
+# g6t106: *_vtable_* sources still defining their class (tools/g6/dupmerge.py replaces the rest): source, reason
+src/DllBattleVideoPlayer/unsorted/Unk_DllBattleVideoPlayer_vtable_0000FEE4.cpp	member m_20 at 0x4 not in header Unk_DllBattleVideoPlayer_vtable_0000FEE4
+src/DllBattleVideoSave/unsorted/Unk_DllBattleVideoSave_vtable_0000334C.cpp	no header for Unk_DllBattleVideoSave_vtable_0000334C
+src/DllCommendation/unsorted/Unk_DllCommendation_vtable_00002264.cpp	no header for Unk_DllCommendation_vtable_00002264
+src/DllField/unsorted/Unk_DllField_vtable_00107190.cpp	hand header defines the destructor inline (D0/D2 rows lost) or armcc rejects the merge
+src/DllField/unsorted/Unk_DllField_vtable_0010B040.cpp	hand header defines the destructor inline (D0/D2 rows lost) or armcc rejects the merge
+src/DllHeading/unsorted/Unk_DllHeading_vtable_000152B0.cpp	hand header defines the destructor inline (D0/D2 rows lost) or armcc rejects the merge
+src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E704.cpp	hand header defines the destructor inline (D0/D2 rows lost) or armcc rejects the merge
+src/DllSubScreenTutorial/unsorted/Unk_DllSubScreenTutorial_vtable_00002314.cpp	no header for Unk_DllSubScreenTutorial_vtable_00002314
+src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp	hand header defines the destructor inline (D0/D2 rows lost) or armcc rejects the merge
+src/DllWazaOboe/unsorted/Unk_DllWazaOboe_vtable_00007AE0.cpp	hand header defines the destructor inline (D0/D2 rows lost) or armcc rejects the merge
+src/main/unsorted/Unk_main_vtable_005D4C40.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005DAC48.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005DD82C.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005DDA0C.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005DDBC0.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005DDBD0.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005DE230.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005DFC08.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005DFC38.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005E0610.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005E066C.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005E0F10.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005E1004.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005E14A8.cpp	the header lacks a non-virtual member function the class body declares
+src/main/unsorted/Unk_main_vtable_005E1BF4.cpp	the header lacks a non-virtual member function the class body declares

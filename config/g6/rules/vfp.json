@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "doc": "docs/g6/IDIOMS.md g6t94 (VFP scheduling); probes tools/g6/probe_specs/vfpscale.py vfpkey.py vfpkey2.py vfpcopy3.py vfpcontest.py",
+ "rules": [
+  {"id": "vfp.late_accumulator_O2",
+   "match": {"asm_seq": ["vcvt.f32.* sY, sX", "vldr sA, [rB, #off]", "vmla.f32 sA, sY, sS"]},
+   "action": {"kind": "flag", "flags": "O2"},
+   "why": "offset + (f32)raw * scale with the accumulator (offset) loaded AFTER the int->float convert (scale loaded before it) is -O2 scheduling: 0 of 174 probe builds at -O3/fpreg, 134 of 174 at O2/fpregO2; -O3 loads offset and scale first and converts in place (vcvt sX, sX). Game: 13 functions (3 matched = Dequant 0x0054B304/3DC/40C at //@flags: O2), the open 10 are listed in the IDIOMS section",
+   "probe": "tools/g6/probe_specs/vfpscale.py", "confidence": "proved"},
+  {"id": "vfp.copy3_locals",
+   "match": {"asm": "^vldmia r\\d+, \\{s0, s1, s2\\}", "followed_by": "^vstmia r\\d+, \\{s0, s1, s2\\}"},
+   "action": {"kind": "source_template",
+              "template": "f32 x = {src}.x, y = {src}.y, z = {src}.z;\n{dst}.x = x;\n{dst}.y = y;\n{dst}.z = z;"},
+   "why": "a 3-float vldmia/vstmia pair under DEFAULT flags = the three members read into locals first, then stored (also V3(a.x,a.y,a.z) temp or a copy-ctor temp); a plain struct assign gives int ldm/stm, a memberwise copy vldr/vstr pairs, and an operator= that calls Set(z,y,x) a split vstmia {s0,s1} + vstr (g6w193). Matched DllContest 0xB830",
+   "probe": "tools/g6/probe_specs/vfpcopy3.py", "confidence": "proved"},
+  {"id": "vfp.const_in_callee_saved",
+   "match": {"asm": "^vldr s1[6-9], \\[pc", "context": "vpush {d8}; the s16 copy moved to s0 before calls/tail calls in several branches"},
+   "action": {"kind": "hint", "text": "the same float literal passed in several branches (f(.., 0.0f)) is hoisted by armcc into s16/s17 (vpush {d8}); write the literal at each call, no local"},
+   "why": "DllContest 0xB830: three if-arms each tail-call Set(id, 0.0f); armcc loads 0.0f once into s16 before the arms",
+   "probe": "tools/g6/probe_specs/vfpcontest.py", "confidence": "proved"},
+  {"id": "vfp.if_chain_not_switch",
+   "match": {"asm_seq": ["cmp rM, #0", "beq", "cmp rM, #1", "vldr s16, [pc, #P]", "beq", "cmp rM, #2", "beq", "cmp rM, #3", "bne"]},
+   "action": {"kind": "hint", "text": "a compare chain with a hoisted literal between the compares is if (m == 0) return; if (m == 1) .. else if (m == 2) .. else if (m == 3) ..; a switch gives d=1-2"},
+   "why": "probe vfpcontest.py: ifs d=0, switch with case 0 d=1, switch d>=2",
+   "probe": "tools/g6/probe_specs/vfpcontest.py", "confidence": "proved"},
+  {"id": "vfp.keyinterp_frame_local",
+   "match": {"asm_seq": ["vmul.f32 sF, s0, sK", "vcmp.f32 sF, s16", "vmrs APSR_nzcv, fpscr", "cmpne rK, rL", "bne"]},
+   "action": {"kind": "source_template",
+              "template": "const K* last = &m_keys[m_count - 1];\nf32 f0 = k->frame * m_frameScale;\nif (f0 == t || k == last) return Value(k);\n... r = (t - f0) / (Frame(n) - f0); return Value(k) * (1.0f - r) + Value(n) * r;"},
+   "why": "key interpolation: the key time computed once before the test and reused in the lerp (else the else-path recomputes it); 'f0 == t || k == last' gives vcmp first then cmpne; the lerp is a*(1-r)+b*r; the raw value is a u32 sum (a u16 adds uxth). Under //@flags: O2 the structure is exact (0x005466E4 28 words of register numbering left, permute 6 min did not close it)",
+   "probe": "tools/g6/probe_specs/vfpkey2.py", "confidence": "probe"}
+ ]
+}
