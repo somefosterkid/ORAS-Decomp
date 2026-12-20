@@ -1,7 +1,5 @@
 # ORAS-Decomp
 
-[![bytematch](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsomefosterkid%2FORAS-Decomp%2Fmain%2Fprogress%2Fbytematch.json)](progress/bytematch.json)
-
 A work-in-progress decompilation of the code of PokÃ©mon Omega Ruby and Alpha Sapphire
 (Nintendo 3DS, USA "Rev 2"): code.bin and the 145 CRO modules, written as C++ that the
 ARM C/C++ compiler (armcc 4.1 build 1049) turns back into the game's instructions.
