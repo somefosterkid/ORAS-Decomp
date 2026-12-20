@@ -9,11 +9,11 @@ DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	33	33	1332	0	0	0	0
 DllBox	56	56	4300	0	0	0	0
 DllBoxSearch	31	31	1500	0	0	0	0
-DllColosseum	23	23	2216	0	0	0	0
+DllColosseum	24	24	2660	0	0	0	0
 DllCommWait	13	13	528	0	0	0	0
 DllCommendation	19	19	620	0	0	0	0
 DllConfig	16	16	912	0	0	0	0
-DllContest	173	173	8608	0	0	0	0
+DllContest	174	174	8984	0	0	0	0
 DllContestCommon	1	1	76	0	0	0	0
 DllContestOhirome	83	83	1632	0	0	0	0
 DllContestPhoto	28	28	956	0	0	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	24	24	752	0	0	0	0
 DllEggDemo	20	20	1908	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3301	3301	122424	0	0	0	0
+DllField	3302	3302	122736	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	27	27	1380	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -59,7 +59,7 @@ DllPhotoSaverSecretBase	41	41	1868	0	0	0	0
 DllPhotoViewer	50	50	2060	0	0	0	0
 DllPoke3Select	44	44	1804	0	0	0	0
 DllPokeList	101	101	6012	0	0	0	0
-DllPorocCase	102	102	4160	0	0	0	0
+DllPorocCase	103	103	4624	0	0	0	0
 DllPssAssistPower	44	44	2168	0	0	0	0
 DllPssCharaMenu	31	31	1628	0	0	0	0
 DllPssConfig	41	41	2016	0	0	0	0
@@ -81,7 +81,7 @@ DllShinkaDemo	19	19	1328	0	0	0	0
 DllSkyTrip	60	60	2668	0	0	0	0
 DllSparring	171	171	7688	0	0	0	0
 DllSparringMenu	32	32	1240	0	0	0	0
-DllStartMenu	33	33	824	0	0	0	0
+DllStartMenu	34	34	968	0	0	0	0
 DllStatus	77	77	3636	0	0	0	0
 DllStrInput	19	19	2440	0	0	0	0
 DllSubScreenTutorial	18	18	548	0	0	0	0
@@ -105,7 +105,7 @@ DllUSAreaWaterSurface	14	14	676	0	0	0	0
 DllUSBigFourDragon	16	16	144	0	0	0	0
 DllUSContestMuseum	11	11	280	0	0	0	0
 DllUSContestVenue	13	13	484	0	0	0	0
-DllUSGymElec	29	29	824	0	0	0	0
+DllUSGymElec	31	31	1612	0	0	0	0
 DllUSGymEsper	19	19	404	0	0	0	0
 DllUSGymFighting	17	17	300	0	0	0	0
 DllUSGymFire	21	21	268	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	43	43	1880	0	0	0	0
 DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	54	54	2556	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10286	10286	363348	0	0	0	0
+code.bin	10287	10287	363460	0	0	0	0

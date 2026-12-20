@@ -3423,6 +3423,7 @@ where,symbol,source,key
 0x00331490,Unk_main_vtable_005DC62CD0Ev,src/main/unsorted/Structors.cpp,510e2a8b64214a4a
 0x003314A0,sub_003314A0,src/main/generated/tiny_002.cpp,ce09eadfc70e6232
 0x003314A4,Unk_main_vtable_005DC62CD2Ev,src/main/unsorted/Structors.cpp,d35cf98249ad7849
+0x003314B4,sub_main_003314B4,src/main/landlint/main_003314B4.cpp,2a233e5a7399c16e
 0x003317C4,sub_003317C4,src/main/unsorted/Unk_Tiny65.cpp,9e7d8d7b53702325
 0x003317E4,sub_003317E4,src/main/unsorted/Unk_Tiny65.cpp,0bc792559581a168
 0x003318DC,sub_003318DC,src/main/unsorted/Unk_Tiny65.cpp,52ca44efa1e242e7
@@ -13605,6 +13606,7 @@ DllColosseum:0x00003038,sub_DllColosseum_00003038,src/DllColosseum/landlint/DllC
 DllColosseum:0x0000319C,sub_DllColosseum_0000319C,src/DllColosseum/landlint/DllColosseum_0000319C.cpp,ff542bb6722b7aa5
 DllColosseum:0x00003668,f_DllColosseum_00003668,src/DllColosseum/unsorted/f_DllColosseum_00003668.cpp,e1c9f12f9b01e4c4
 DllColosseum:0x000041B8,f_DllColosseum_000041B8,src/DllColosseum/ColosseumShareA.cpp,f668d0b7f82e6d6e
+DllColosseum:0x00004430,sub_DllColosseum_00004430,src/DllColosseum/landlint/DllColosseum_00004430.cpp,e85593cd6e220e8e
 DllColosseum:0x00004938,sub_DllColosseum_00004938,src/DllColosseum/landlint/DllColosseum_00004938.cpp,af0b7cfb25b18742
 DllColosseum:0x00005170,f_DllColosseum_00005170,src/DllColosseum/generated/tiny_000.cpp,d90a60e729fbf7c7
 DllColosseum:0x00005198,f_DllColosseum_00005198,src/DllColosseum/unsorted/f_DllColosseum_00005198.cpp,06a992c42e55ea87
@@ -13729,6 +13731,7 @@ DllContest:0x0000A0F4,f_DllContest_0000A0F4,src/DllContest/unsorted/f_DllContest
 DllContest:0x0000A4D0,sub_DllContest_0000A4D0,src/DllContest/m2c/DllContest_0000A4D0.cpp,05654a20586d9f27
 DllContest:0x0000A594,sub_DllContest_0000A594,src/DllContest/landlint/DllContest_0000A594.cpp,c7f5736948f3533e
 DllContest:0x0000A654,sub_DllContest_0000A654,src/DllContest/m2c/DllContest_0000A654.cpp,502a914c19b2c81d
+DllContest:0x0000AD0C,sub_DllContest_0000AD0C,src/DllContest/landlint/fpreg/DllContest_0000AD0C.cpp,34c5ae5e5e0ac83c
 DllContest:0x0000B15C,sub_DllContest_0000B15C,src/DllContest/landlint/DllContest_0000B15C.cpp,8f9afeede09bb6c4
 DllContest:0x0000B7E0,sub_DllContest_0000B7E0,src/DllContest/autoport/DllContest_0000B7E0.cpp,3d16615a9235661f
 DllContest:0x0000B830,Unk_DllContestUi::f_DllContest_0000B830,src/DllContest/contest/Ui.cpp,be47d174fcbf99bb
@@ -15852,6 +15855,7 @@ DllField:0x00090548,f_DllField_00090548,src/DllField/Field36.cpp,5fa3af497fda161
 DllField:0x00090560,f_DllField_00090560,src/DllField/misc/Field7EF00.cpp,2fda146126c07d1e
 DllField:0x00090578,f_DllField_00090578,src/DllField/misc/Field7EF00.cpp,3c7d79a261aa07ed
 DllField:0x000906E0,sub_DllField_000906E0,src/DllField/autoport/DllField_00090638.cpp,dfc81d2c5d0c27a4
+DllField:0x00090A70,sub_DllField_00090A70,src/DllField/landlint/fpreg/DllField_00090A70.cpp,80e35bb2abd593ef
 DllField:0x000915C8,f_DllField_000915C8,src/DllField/misc/Field7EF00.cpp,5fb433546ffe6158
 DllField:0x00091B1C,f_DllField_00091B1C,src/DllField/FieldSlotHostFree.cpp,25c06cc6dfb33990
 DllField:0x00091C08,f_DllField_00091C08,src/DllField/FieldSlotHost.cpp,e9e814cc269d265d
@@ -19190,6 +19194,7 @@ DllPorocCase:0x000040E8,f_DllPorocCase_000040E8,src/DllPorocCase/generated/tiny_
 DllPorocCase:0x000042A4,f_DllPorocCase_000042A4,src/DllPorocCase/generated/tiny_000.cpp,89aab669cb7e1a32
 DllPorocCase:0x000043E8,f_DllPorocCase_000043E8,src/DllPorocCase/generated/tiny_000.cpp,b11e62fb86c7964d
 DllPorocCase:0x000045E8,f_DllPorocCase_000045E8,src/DllPorocCase/generated/family_000.cpp,3bfad97b35091d68
+DllPorocCase:0x0000470C,sub_DllPorocCase_0000470C,src/DllPorocCase/landlint/fpreg/DllPorocCase_0000470C.cpp,d39a18a42df43eee
 DllPorocCase:0x000048DC,sub_DllPorocCase_000048DC,src/DllPorocCase/landlint/DllPorocCase_000048DC.cpp,5fbf57a1b2839408
 DllPorocCase:0x000059D8,f_DllPorocCase_000059D8,src/DllPorocCase/generated/tiny_000.cpp,95355431dff832ae
 DllPorocCase:0x00005BC0,f_DllPorocCase_00005BC0,src/DllPorocCase/generated/tiny_000.cpp,6dd08086f116ba2a
@@ -21083,6 +21088,7 @@ DllStartMenu:0x00000838,f_DllStartMenu_00000838,src/DllStartMenu/generated/tiny_
 DllStartMenu:0x00000850,f_DllStartMenu_00000850,src/DllStartMenu/unsorted/f_DllStartMenu_00000850.cpp,2323f17d8e573e25
 DllStartMenu:0x00000954,f_DllStartMenu_00000954,src/DllStartMenu/generated/tiny_000.cpp,51fe774c80b6719d
 DllStartMenu:0x00000A20,sub_DllStartMenu_00000A20,src/DllStartMenu/landlint/DllStartMenu_00000A20.cpp,543b95bc96332380
+DllStartMenu:0x0000117C,sub_DllStartMenu_0000117C,src/DllStartMenu/landlint/fpregO2/DllStartMenu_0000117C.cpp,1a3b0e4b98e67bbb
 DllStartMenu:0x0000120C,f_DllStartMenu_0000120C,src/DllStartMenu/unsorted/f_DllStartMenu_0000120C.cpp,c488a09c57a52104
 DllStartMenu:0x00001628,f_DllStartMenu_00001628,src/DllStartMenu/unsorted/f_DllStartMenu_00001628.cpp,d2bfa0cb12adf3ff
 DllStartMenu:0x00001630,f_DllStartMenu_00001630,src/DllStartMenu/unsorted/f_DllStartMenu_00001630.cpp,8a8e1f8a61b60457
@@ -21822,8 +21828,10 @@ DllUSGymElec:0x00000648,f_DllUSGymElec_00000648,src/DllUSGymElec/unsorted/f_DllU
 DllUSGymElec:0x00000658,f_DllUSGymElec_00000658,src/DllUSGymElec/generated/tiny_000.cpp,77083c20278f7f8a
 DllUSGymElec:0x0000065C,f_DllUSGymElec_0000065C,src/DllUSGymElec/generated/tiny_000.cpp,4e229d2689af8b27
 DllUSGymElec:0x00000660,f_DllUSGymElec_00000660,src/DllUSGymElec/generated/tiny_000.cpp,626617215e7e16c6
+DllUSGymElec:0x00001894,sub_DllUSGymElec_00001894,src/DllUSGymElec/landlint/DllUSGymElec_00001894.cpp,df9f6f7a58efcec4
 DllUSGymElec:0x00002194,sub_DllUSGymElec_00002194,src/DllUSGymElec/landlint/fpreg/DllUSGymElec_00002194.cpp,18e780b7c3831742
 DllUSGymElec:0x00002374,sub_DllUSGymElec_00002374,src/DllUSGymElec/autoport/DllUSGymElec_00002374.cpp,071aaf45dab255ce
+DllUSGymElec:0x000028C4,sub_DllUSGymElec_000028C4,src/DllUSGymElec/landlint/fpreg/DllUSGymElec_000028C4.cpp,e0de8d58e458332d
 DllUSGymElec:0x00003FBC,_ZN32Unk_DllUSGymElec_vtable_00005198D0Ev,src/DllUSGymElec/unsorted/Unk_DllUSGymElec_vtable_00005198.cpp,69d0a91efccfd3b5
 DllUSGymElec:0x0000402C,_ZN32Unk_DllUSGymElec_vtable_00005198D1Ev,src/DllUSGymElec/unsorted/Unk_DllUSGymElec_vtable_00005198.cpp,afefcc008f5eda32
 DllUSGymElec:0x0000409C,f_DllUSGymElec_0000409C,src/DllUSGymElec/unsorted/f_DllUSGymElec_0000409C.cpp,dd044d7d4a02c2a2
