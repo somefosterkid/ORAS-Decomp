@@ -1,7 +1,9 @@
 #include "types.h"
 
-// returns constant 0x00520D30
+void sub_00520D30();
+
+// returns the address of sub_00520D30
 //! 0x001D0288 sub_001D0288
-u32 sub_001D0288() {
-    return 0x00520D30u;
+void (*sub_001D0288())() {
+    return sub_00520D30;
 }
