@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllSequence:0x0000A904 sub_DllSequence_0000A904
 //! DllSequence:0x0000B914 sub_DllSequence_0000B914
 //! DllSequence:0x00011C38 sub_DllSequence_00011C38
