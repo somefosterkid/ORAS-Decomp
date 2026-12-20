@@ -38,7 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPORT_VERSION = 2
 # as tools/progress.py: //! <where> <symbol or part of it> [cc=...] [flags=...]
-LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(\S+)(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
+LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(?!removed\b)(\S+)(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
 LEDGER_FIELDS = ("where", "symbol", "source", "key")
 
@@ -159,12 +159,21 @@ def record(args):
     """run tools/progress.py and write the ledger from what it says MATCH."""
     version = getattr(args, "version", VERSION)
     env = dict(os.environ)
-    env["MATCH_VERSION"] = version
+    # the bytes the judge compares with: the version's own, else (no v1.4 dump here) the same
+    # game's rev2 dump named by [project] judge (main) or <game>-rev2 (other versions)
+    judged = version
+    if not (ROOT / "orig" / version).is_dir():
+        judged = PROJECT["project"].get("judge", VERSION) if version == VERSION \
+            else version.split("-")[0] + "-rev2"
+        if not (ROOT / "orig" / judged).is_dir():
+            raise SystemExit(f"no orig/{version} and no orig/{judged} to judge with")
+        print(f"note: judging {version} with the {judged} dump (same functions, rev2 bytes)")
+    env["MATCH_VERSION"] = judged
     done = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "progress.py")],
                           cwd=ROOT, env=env)
     if done.returncode:
         raise SystemExit(f"tools/progress.py failed ({done.returncode}); the ledger is unchanged")
-    checked = json.loads((ROOT / "build" / version / "report.json").read_text(encoding="utf-8"))
+    checked = json.loads((ROOT / "build" / judged / "report.json").read_text(encoding="utf-8"))
     table = read_table()
     keys = Keys(table, version)
     rows = {}
@@ -172,10 +181,46 @@ def record(args):
         if r["status"] != "match":
             continue
         place = parse_where(r["where"])
-        if place not in table:
-            print(f"warning: {r['where']} ({r['source']}) matches but is not in {TABLE.name}; left out")
+        key = keys.of(r["where"], r["source"])
+        if key is None:
+            # no version map entry (a function this version lacks): keep the key of the main version
+            key = Keys(table).of(r["where"], r["source"])
+        if key is None:
             continue
-        rows.setdefault(place, (r["where"], r["symbol"], r["source"], keys.of(r["where"], r["source"])))
+        # a match outside the table stays in the ledger (the gate keeps every recorded match);
+        # the report does not count it and says so
+        rows.setdefault(place, (r["where"], r["symbol"], r["source"], key))
+    # the gate's own ledger of the judged dump (config/<judged>/matched.csv: verified by the sweep
+    # and the gate with the judges that tools/progress.py lacks, e.g. vtable thunks) adds what
+    # progress.py calls only "match?"; its rows are re-keyed here
+    extra = ROOT / "config" / judged / "matched.csv"
+    added = 0
+    old = LEDGER if version == VERSION else ROOT / "config" / version / "matched.csv"
+    before = set()
+    if old.exists():
+        with open(old, encoding="utf-8", newline="") as f:
+            before = {parse_where(r["where"]) for r in csv.DictReader(f)}
+    # the ledgers are the gate's: a row is in it only when it matches on both games, so record
+    # refreshes keys and never admits a new row (main: the rows it had; other versions: the main ledger's)
+    allowed = before
+    if version != VERSION and LEDGER.exists():
+        with open(LEDGER, encoding="utf-8", newline="") as f:
+            allowed = {parse_where(r["where"]) for r in csv.DictReader(f)}
+    dropped = [p for p in rows if p not in allowed]
+    for p in dropped:
+        del rows[p]
+    print(f"{len(dropped)} matches left out: not in the ledger the gate keeps")
+    if judged != version and extra.exists():
+        with open(extra, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                place = parse_where(r["where"])
+                if place in rows or place not in before:    # only what the ledger already had
+                    continue
+                key = keys.of(r["where"], r["source"]) or Keys(table).of(r["where"], r["source"])
+                if key is not None:
+                    rows[place] = (r["where"], r["symbol"], r["source"], key)
+                    added += 1
+    print(f"{added} rows added from config/{judged}/matched.csv")
     ledger = LEDGER if version == VERSION else ROOT / "config" / version / "matched.csv"
     ledger.parent.mkdir(parents=True, exist_ok=True)
     with open(ledger, "w", encoding="utf-8", newline="") as f:
@@ -207,6 +252,28 @@ def measures(total_code, matched_code, total_functions, matched_functions, total
         "total_units": total_units,
         "complete_units": 0,
     }
+
+
+CATEGORIES = (("game", "Game code"), ("nw", "NintendoWare"), ("sdk", "Nintendo SDK / libraries"))
+
+
+def read_scope():
+    """{(module, main start): "game" | "nw" | "sdk"} from config/scope.tsv and scope_matched.tsv
+    (the committed scope of tools/g6/scope.py: class game, lib-nw, and every other class, the
+    SDK, online and runtime code, counted as sdk). Empty without them: everything is then game."""
+    found = {}
+    for name in ("scope.tsv", "scope_matched.tsv"):
+        path = ROOT / "config" / name
+        if not path.exists():
+            continue
+        with open(path, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                try:
+                    place = parse_where(r["where"])
+                except ValueError:
+                    continue
+                found[place] = {"game": "game", "lib-nw": "nw"}.get(r["class"], "sdk")
+    return found
 
 
 def symbol(module, start, row):
@@ -244,51 +311,57 @@ def generate(args):
     for (module, start), row in own.items():
         modules.setdefault(module, []).append((start, row))
     order = ["code.bin"] + sorted(m for m in modules if m != "code.bin")
-    units, cats = [], {"main": [0, 0, 0, 0, 0], "modules": [0, 0, 0, 0, 0]}
+    scope = read_scope()
+    units, cats = [], {k: [0, 0, 0, 0, 0] for k, _ in CATEGORIES}
     for module_id, module in enumerate(order):
         if module not in modules:
             continue
-        funcs, total = [], [0, 0, 0, 0]
+        main = module == "code.bin"
+        name, folder = ("main", "src/main") if main else (module, f"src/{module}")
+        has_source = any(p.suffix in (".c", ".cpp") for p in (ROOT / folder).rglob("*"))
+        parts = {k: ([], [0, 0, 0, 0]) for k, _ in CATEGORIES}
         for start, row in sorted(modules[module]):
             size = int(row["end"], 16) - start
             main_start = int(row["main"], 16)
             done = (module, main_start) in matched
             item = {"name": symbol(module, main_start, row), "size": str(size), "fuzzy_match_percent": 100.0 if done else 0.0,
                     "address": str(start)}
-            if module == "code.bin":
+            if main:
                 item["metadata"] = {"virtual_address": str(start)}
+            funcs, total = parts[scope.get((module, main_start), "game" if not scope else "sdk")]
             funcs.append(item)
             total[0] += size
             total[1] += size if done else 0
             total[2] += 1
             total[3] += 1 if done else 0
-        main = module == "code.bin"
-        name, category, folder = ("main", "main", "src/main") if main else (f"cro/{module}", "modules", f"src/{module}")
-        meta = {"complete": False, "progress_categories": [category]}
-        if not main:
-            meta["module_name"] = module
-            meta["module_id"] = module_id
-        if any(p.suffix in (".c", ".cpp") for p in (ROOT / folder).rglob("*")):
-            meta["source_path"] = folder
-        units.append({
-            "name": name,
-            "measures": measures(*total),
-            "sections": [{"name": ".text", "size": str(total[0]),
-                          "fuzzy_match_percent": 100.0 if total[0] == 0 else round(100.0 * total[1] / total[0], 6)}],
-            "functions": funcs,
-            "metadata": meta,
-        })
-        c = cats[category]
-        for i in range(4):
-            c[i] += total[i]
-        c[4] += 1
+        for category, _ in CATEGORIES:
+            funcs, total = parts[category]
+            if not funcs:
+                continue
+            meta = {"complete": False, "progress_categories": [category]}
+            if not main:
+                meta["module_name"] = module
+                meta["module_id"] = module_id
+            if has_source:
+                meta["source_path"] = folder
+            units.append({
+                "name": f"{name}/{category}",
+                "measures": measures(*total),
+                "sections": [{"name": ".text", "size": str(total[0]),
+                              "fuzzy_match_percent": 100.0 if total[0] == 0 else round(100.0 * total[1] / total[0], 6)}],
+                "functions": funcs,
+                "metadata": meta,
+            })
+            c = cats[category]
+            for i in range(4):
+                c[i] += total[i]
+            c[4] += 1
     all_ = [sum(c[i] for c in cats.values()) for i in range(5)]
     report = {
         "measures": measures(*all_),
         "units": units,
         "version": REPORT_VERSION,
-        "categories": [{"id": "main", "name": "code.bin", "measures": measures(*cats["main"])},
-                       {"id": "modules", "name": "CRO modules", "measures": measures(*cats["modules"])}],
+        "categories": [{"id": k, "name": n, "measures": measures(*cats[k])} for k, n in CATEGORIES],
     }
     out = Path(args.out) if args.out else ROOT / "build" / version / "objdiff" / "report.json"
     out.parent.mkdir(parents=True, exist_ok=True)

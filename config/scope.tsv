@@ -2816,7 +2816,6 @@ DllColosseum:0x00003C08	00003BDC	644	arm	moved	game	no library evidence
 DllColosseum:0x00003E8C	00003E60	424	arm	moved	game	no library evidence
 DllColosseum:0x00004034	00004008	388	arm	moved	game	no library evidence
 DllColosseum:0x000042B8	0000428C	376	arm	moved	game	no library evidence
-DllColosseum:0x00004430	00004404	444	arm	moved	game	no library evidence
 DllColosseum:0x000045EC	000045C0	240	arm	moved	game	no library evidence
 DllColosseum:0x000046DC	000046B0	604	arm	moved	game	no library evidence
 DllColosseum:0x0000499C	00004970	504	arm	moved	game	no library evidence
@@ -2958,7 +2957,6 @@ DllContest:0x0000A308	0000A308	256	arm	same	game	no library evidence
 DllContest:0x0000A408	0000A408	200	arm	same	game	no library evidence
 DllContest:0x0000A744	0000A744	1224	arm	same	game	no library evidence
 DllContest:0x0000AC0C	0000AC0C	256	arm	same	game	no library evidence
-DllContest:0x0000AD0C	0000AD0C	376	arm	same	game	no library evidence
 DllContest:0x0000AE84	0000AE84	348	arm	same	game	no library evidence
 DllContest:0x0000AFE0	0000AFE0	264	arm	same	game	no library evidence
 DllContest:0x0000B0E8	0000B0E8	116	arm	same	game	no library evidence
@@ -4647,7 +4645,6 @@ DllField:0x00090648	000905A0	152	arm	moved	game	no library evidence
 DllField:0x00090728	00090680	300	arm	moved	game	no library evidence
 DllField:0x00090854	000907AC	340	arm	moved	game	no library evidence
 DllField:0x000909A8	00090900	200	arm	moved	game	no library evidence
-DllField:0x00090A70	000909C8	312	arm	moved	game	no library evidence
 DllField:0x00090BA8	00090B00	728	arm	moved	game	no library evidence
 DllField:0x00090E80	00090DD8	820	arm	moved	game	no library evidence
 DllField:0x000911B4	0009110C	552	arm	moved	game	no library evidence
@@ -7257,7 +7254,6 @@ DllPorocCase:0x00004220	00004220	132	arm	same	game	no library evidence
 DllPorocCase:0x000042AC	000042AC	316	arm	same	game	no library evidence
 DllPorocCase:0x0000441C	0000441C	460	arm	same	game	no library evidence
 DllPorocCase:0x000045F8	000045F8	276	arm	same	game	no library evidence
-DllPorocCase:0x0000470C	0000470C	464	arm	same	game	no library evidence
 DllPorocCase:0x00004E90	00004E90	788	arm	same	game	no library evidence
 DllPorocCase:0x000051A4	000051A4	56	arm	same	game	no library evidence
 DllPorocCase:0x000051DC	000051DC	56	arm	same	game	no library evidence
@@ -8350,7 +8346,6 @@ DllSequence:0x00011634	00011634	36	arm	same	game	no library evidence
 DllSequence:0x000116FC	000116FC	612	arm	same	game	no library evidence
 DllSequence:0x000119D4	000119D4	204	arm	same	game	no library evidence
 DllSequence:0x00011AA0	00011AA0	112	arm	same	game	no library evidence
-DllSequence:0x00011C38	00011C38	188	arm	same	game	no library evidence
 DllSequence:0x00011CF4	00011CF4	72	arm	same	game	no library evidence
 DllSequence:0x00011D3C	00011D3C	72	arm	same	game	no library evidence
 DllSequence:0x00011DC0	00011DC0	316	arm	same	game	no library evidence
@@ -8710,7 +8705,6 @@ DllStartMenu:0x00000E78	00000E78	84	arm	same	game	no library evidence
 DllStartMenu:0x00000ECC	00000ECC	80	arm	same	game	no library evidence
 DllStartMenu:0x00000F1C	00000F1C	168	arm	same	game	no library evidence
 DllStartMenu:0x00000FC4	00000FC4	440	arm	same	game	no library evidence
-DllStartMenu:0x0000117C	0000117C	144	arm	same	game	no library evidence
 DllStartMenu:0x00001214	00001214	1024	arm	guess	game	no library evidence
 DllStartMenu:0x00001668	00001654	436	arm	moved	game	no library evidence
 DllStartMenu:0x0000181C	00001808	72	arm	moved	game	no library evidence
@@ -9592,7 +9586,6 @@ DllUSGymElec:0x00000C18	00000C18	180	arm	same	game	no library evidence
 DllUSGymElec:0x00000CCC	00000CCC	2152	arm	same	game	no library evidence
 DllUSGymElec:0x00001534	00001534	368	arm	same	game	no library evidence
 DllUSGymElec:0x000016A4	000016A4	496	arm	same	game	no library evidence
-DllUSGymElec:0x00001894	00001894	436	arm	same	game	no library evidence
 DllUSGymElec:0x00001A48	00001A48	1768	arm	same	game	no library evidence
 DllUSGymElec:0x00002130	00002130	100	arm	same	game	no library evidence
 DllUSGymElec:0x00002294	00002294	120	arm	same	game	no library evidence
@@ -9600,7 +9593,6 @@ DllUSGymElec:0x0000230C	0000230C	104	arm	same	game	no library evidence
 DllUSGymElec:0x000023EC	000023EC	160	arm	same	game	no library evidence
 DllUSGymElec:0x0000248C	0000248C	416	arm	same	game	no library evidence
 DllUSGymElec:0x0000262C	0000262C	664	arm	same	game	no library evidence
-DllUSGymElec:0x000028C4	000028C4	352	arm	same	game	no library evidence
 DllUSGymElec:0x00002A24	00002A24	352	arm	same	game	no library evidence
 DllUSGymElec:0x00002B84	00002B84	256	arm	same	game	no library evidence
 DllUSGymElec:0x00002C84	00002C84	256	arm	same	game	no library evidence
@@ -10346,7 +10338,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x0010EC74	0010EC7C	40	arm	moved	sdk	between two sdk functions
 0x0010EC9C	0010ECA4	352	arm	moved	sdk	between two sdk functions
 0x0010EE38	0010EE40	48	arm	moved	sdk-svc	svc
-0x0010EE68	0010EE70	12	arm	moved	sdk	between two sdk functions
 0x0010EE74	0010EE7C	84	arm	moved	sdk	between two sdk functions
 0x0010EEE4	0010EEEC	80	arm	moved	sdk-svc	svc
 0x0010EF7C	0010EF84	84	arm	moved	sdk	only sdk code calls it
@@ -13969,7 +13960,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x001D00F0	001D00F0	20	arm	same	sdk	between two sdk functions
 0x001D0104	001D0104	28	arm	same	sdk	between two sdk functions
 0x001D0130	001D0130	344	arm	same	sdk	string CTR_SDK
-0x001D0288	001D0288	12	arm	same	sdk	between two sdk functions
 0x001D0294	001D0294	100	arm	same	sdk	between two sdk functions
 0x001D02F8	001D02F8	176	arm	same	sdk	between two sdk functions
 0x001D03A8	001D03A8	456	arm	same	sdk	between two sdk functions
@@ -14207,7 +14197,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x001E8F4C	001E8E54	920	arm	aligned	game	no library evidence
 0x001E92E4	001E91EC	140	arm	aligned	game	no library evidence
 0x001E939C	001E92A4	764	arm	aligned	game	no library evidence
-0x001E9698	001E95A0	412	arm	aligned	game	no library evidence
 0x001E9914	001E981C	300	arm	aligned	game	no library evidence
 0x001E9A40	001E9948	192	arm	aligned	game	no library evidence
 0x001E9B00	001E9A08	196	arm	aligned	game	no library evidence
@@ -16308,7 +16297,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x0027D5C4	0027D3D8	184	arm	moved	online	class N2nn3nex22TransportStreamManagerE
 0x0027D6AC	0027D4C0	40	arm	moved	online	class N2nn3nex22UpdateDataSetOperationE
 0x0027D6D4	0027D4E8	36	arm	moved	online	class N2nn3nex22UpdateDataSetOperationE
-0x0027D6FC	0027D510	28	arm	moved	online	between two online functions
 0x0027D72C	0027D540	40	arm	moved	online	class N2nn3nex22_DDL_DataStoreKeyValueE
 0x0027D754	0027D568	36	arm	moved	online	class N2nn3nex22_DDL_DataStoreKeyValueE
 0x0027D778	0027D58C	880	arm	moved	online	between two online functions
@@ -16614,7 +16602,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x00293F78	00293D8C	228	arm	moved	online	between two online functions
 0x0029405C	00293E70	36	arm	moved	online	class N2nn3nex27JobBackEndServicesTerminateE
 0x00294080	00293E94	32	arm	moved	online	class N2nn3nex27JobBackEndServicesTerminateE
-0x002940A4	00293EB8	28	arm	moved	online	between two online functions
 0x002940D4	00293EE8	372	arm	moved	online	between two online functions
 0x0029424C	00294060	28	arm	moved	online	between two online functions
 0x0029427C	00294090	520	arm	moved	online	between two online functions
@@ -16627,7 +16614,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x00294610	00294424	232	arm	moved	online	between two online functions
 0x002946F8	0029450C	108	arm	moved	online	class N2nn3nex28ChangeMasterStationOperationE
 0x00294764	00294578	104	arm	moved	online	class N2nn3nex28ChangeMasterStationOperationE
-0x002947E0	002945F4	28	arm	moved	online	between two online functions
 0x00294810	00294624	120	arm	moved	online	class N2nn3nex28IsADuplicationMasterDOFilterE
 0x002948AC	002946C0	300	arm	moved	online	between two online functions
 0x002949D8	002947EC	132	arm	moved	online	class N2nn3nex28MatchMakingProtocolExtClientE
@@ -16768,7 +16754,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x0029DF84	0029DD98	448	arm	moved	online	between two online functions
 0x0029E154	0029DF68	188	arm	moved	online	class N2nn3nex32_DDL_DataStorePreparePostParam
 0x0029E264	0029E078	36	arm	moved	online	between two online functions
-0x0029E2A8	0029E0BC	28	arm	moved	online	between two online functions
 0x0029E2DC	0029E0F0	28	arm	moved	online	between two online functions
 0x0029E310	0029E124	28	arm	moved	online	between two online functions
 0x0029E340	0029E154	36	arm	moved	online	class N2nn3nex33_DDL_ActivePlayerSubscriptionD
@@ -18917,7 +18902,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x003311F8	00331010	300	arm	moved	lib-nw	between two nw:: functions
 0x00331324	0033113C	208	arm	moved	lib-nw	between two nw:: functions
 0x003313F4	0033120C	76	arm	moved	lib-nw	between two nw:: functions
-0x003314B4	003312CC	112	arm	moved	lib-nw	between two nw:: functions
 0x00331524	0033133C	296	arm	moved	lib-nw	between two nw:: functions
 0x0033164C	00331464	164	arm	moved	lib-nw	between two nw:: functions
 0x003316F0	00331508	212	arm	moved	lib-nw	between two nw:: functions
@@ -18955,7 +18939,6 @@ DllZkUtil:0x000001AC	000001AC	88	arm	edge	fragment	fragment (branches to 0000021
 0x00334588	003343A0	288	arm	moved	lib-nw	nw:: nw::snd::internal::drive
 0x003346A8	003344C0	68	arm	moved	lib-nw	nw:: nw::snd::internal::drive
 0x003346EC	00334504	64	arm	moved	lib-nw	nw:: nw::snd::internal::drive
-0x003347B4	003345CC	24	arm	moved	lib-nw	nw:: nw::snd::internal::drive
 0x003347F4	0033460C	160	arm	moved	lib-nw	nw:: nw::snd::internal::drive
 0x00334894	003346AC	184	arm	moved	lib-nw	nw:: nw::snd::internal::drive
 0x00334BF0	00334A08	688	arm	moved	lib-nw	nw:: nw::snd::internal::drive

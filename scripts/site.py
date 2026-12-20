@@ -32,12 +32,20 @@ def summarize(data, target):
     return {
         "target": target,
         "totals": counts(data["measures"]),
-        "modules": [
-            {"name": unit["metadata"].get("module_name", "code.bin"),
-             **counts(unit["measures"])}
-            for unit in data["units"]
-        ],
+        "modules": modules(data["units"], counts),
     }
+
+
+def modules(units, counts):
+    """one row per module: the units of a module (its game, NintendoWare and SDK parts) summed."""
+    rows = {}
+    for unit in units:
+        name = unit["metadata"].get("module_name", "code.bin")
+        c = counts(unit["measures"])
+        row = rows.setdefault(name, {"name": name, **{k: 0 for k in c}})
+        for k, v in c.items():
+            row[k] += v
+    return list(rows.values())
 
 
 def version_label(version):

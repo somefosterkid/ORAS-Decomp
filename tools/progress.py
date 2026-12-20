@@ -28,7 +28,7 @@ import match
 
 # one line: a //! without a symbol is an error of its function (the symbol must not be read
 # from the next line)
-LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(\S+)(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
+LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(?!removed\b)(\S+)(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
 CACHE = config.BUILD / "progress_cache.json"
 
