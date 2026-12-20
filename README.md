@@ -1,6 +1,6 @@
 # ORAS-Decomp
 
-A work-in-progress decompilation of the code of PokÃ©mon Omega Ruby and Alpha Sapphire
+A work-in-progress decompilation of the code of Pokemon Omega Ruby and Alpha Sapphire
 (Nintendo 3DS, USA "Rev 2"): code.bin and the 145 CRO modules, written as C++ that the
 ARM C/C++ compiler (armcc 4.1 build 1049) turns back into the game's instructions.
 
@@ -10,7 +10,7 @@ Once ORAS is decompiled, the plan is to add it to Nitro-Native (and other 3DS ga
 binaries, no graphics, audio, text archives or other assets, and no compiler. To build or
 check anything you need your own legally dumped copy of the game and your own toolchain.
 
-**Not affiliated** with or endorsed by Nintendo, Game Freak, Creatures Inc. or The PokÃ©mon
+**Not affiliated** with or endorsed by Nintendo, Game Freak, Creatures Inc. or The Pokemon
 Company. Pokemon and all related names are trademarks of their owners. Names in this code
 come from the game's own RTTI, exported symbols and strings, or from our own reasoning;
 no leaked source, symbols or SDK headers were used.
