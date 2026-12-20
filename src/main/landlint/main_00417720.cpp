@@ -1,5 +1,5 @@
 //! 0x00417720 sub_main_00417720
-#include "/root/gen6/tmp/g6t861/d/H.h"
+#include "types.h"
 #include "DllBattleVideoPlayer/Sheet.h"
 extern "C" s32 sub_main_004177F4(void *, s32 *, s32);
 extern "C" s32 sub_main_004E6A90(void *);
