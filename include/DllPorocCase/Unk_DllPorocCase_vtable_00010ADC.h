@@ -80,8 +80,8 @@ public:
     u32 *m_8c;  // +0x8c, 1 fn
     void * m_90;  // +0x90, 1 fn
     void * m_94;  // +0x94, 1 fn
-    void *m_98;  // +0x98, classgrow: game access sites  // fieldinfer: was u32, 5 fn (asm)
-    void *m_9c;  // +0x9c, classgrow: game access sites  // fieldinfer: was u32, 6 fn (asm)
+    s32 m_98;  // +0x98, used as int by mla/cmp in 8430, 84AC, 9724, 9F30
+    s32 m_9c;  // +0x9c, used as int (mla)
     u32 m_a0;  // +0xa0, 1 fn
     void *m_a4;  // +0xa4, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     s16 m_a8;  // +0xa8, 1 fn
