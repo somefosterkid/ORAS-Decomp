@@ -1,5 +1,5 @@
 //! DllBattle:0x0007A200 sub_DllBattle_0007A200
-#include "/root/gen6/tmp/g6t861/d/H.h"
+#include "types.h"
 extern "C" s32 sub_DllBattle_00000450(s32);
 extern "C" s32 sub_DllBattle_00076C38(s32 *, int);
 extern "C" s32 *sub_DllBattle_0007A234(s32 *, s32, int, int);
