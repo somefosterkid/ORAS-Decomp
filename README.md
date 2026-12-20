@@ -11,7 +11,7 @@ binaries, no graphics, audio, text archives or other assets, and no compiler. To
 check anything you need your own legally dumped copy of the game and your own toolchain.
 
 **Not affiliated** with or endorsed by Nintendo, Game Freak, Creatures Inc. or The PokÃ©mon
-Company. PokÃ©mon and all related names are trademarks of their owners. Names in this code
+Company. Pokemon and all related names are trademarks of their owners. Names in this code
 come from the game's own RTTI, exported symbols and strings, or from our own reasoning;
 no leaked source, symbols or SDK headers were used.
 
