@@ -7490,7 +7490,6 @@ DllFieldEventSlopeSlip:0x00000320,f_DllFieldEventSlopeSlip_00000320,src/DllField
 DllFieldEventSlopeSlip:0x00000448,_ZN15SlopeSlipEventBD0Ev,src/DllFieldEventSlopeSlip/SlopeSlip.cpp,3835e362d0d1d9bc
 DllFieldEventSlopeSlip:0x00000458,f_DllFieldEventSlopeSlip_00000458,src/DllFieldEventSlopeSlip/generated/tiny_000.cpp,216a4beb4605889c
 DllFieldEventSlopeSlip:0x0000045C,sub_DllFieldEventSlopeSlip_0000045C,src/DllFieldEventSlopeSlip/autoport/DllFieldEventSlopeSlip_0000045C.cpp,eef94167a662ebc0
-DllFieldEventSlopeSlip:0x00000488,_ZN15SlopeSlipEventB7Update1Ev,src/DllFieldEventSlopeSlip/SlopeSlip.cpp,2f98970b6cb6fc86
 DllFieldEventSlopeSlip:0x000005E4,f_DllFieldEventSlopeSlip_000005E4,src/DllFieldEventSlopeSlip/unsorted/f_DllFieldEventSlopeSlip_000005E4.cpp,a198dde85450a951
 DllFieldEventSlopeSlip:0x000005EC,_ZN15SlopeSlipEventB9ResetPoseEv,src/DllFieldEventSlopeSlip/SlopeSlip.cpp,9a1aa0b04f799624
 DllFieldEventSlopeSlip:0x00000674,_ZN15SlopeSlipEventB11UpdateSlopeEv,src/DllFieldEventSlopeSlip/SlopeSlip.cpp,d8f16083f56f8c2d
@@ -10797,7 +10796,6 @@ DllSparringMenu:0x00005AE0,_ZN24Unk_main_vtable_005DE6F4D0Ev,src/DllSparringMenu
 DllSparringMenu:0x00005B18,_ZN24Unk_main_vtable_005DE6F4D2Ev,src/DllSparringMenu/unsorted/Unk_DllSparringMenu_vtable_00006BA0.cpp,afe5b1079877beb6
 DllSparringMenu:0x00005B4C,f_DllSparringMenu_00005B4C,src/DllSparringMenu/unsorted/f_DllSparringMenu_00005B4C.cpp,5c8ea49bb5e40800
 DllSparringMenu:0x00005B54,f_DllSparringMenu_00005B54,src/DllSparringMenu/unsorted/f_DllSparringMenu_00005B54.cpp,0510176fefc21505
-DllSparringMenu:0x00005CDC,sub_DllSparringMenu_00005CDC,src/DllSparringMenu/DllSparringMenu_00005CDC.cpp,e3a288d0db4531f2
 DllSparringMenu:0x00005D88,f_DllSparringMenu_00005D88,src/DllSparringMenu/generated/tiny_000.cpp,f603798df2055c67
 DllStartMenu:0x00000480,sub_DllStartMenu_00000480,src/DllStartMenu/landlint/DllStartMenu_00000480.cpp,9f347a1b4134e55c
 DllStartMenu:0x000004C0,sub_DllStartMenu_000004C0,src/DllStartMenu/autoport/DllStartMenu_000004C0.cpp,69f068e48bea88a5
@@ -14444,7 +14442,6 @@ code.bin:0x0027CA40,Unk_main_vtable_005D8AFCD2Ev,src/main/unsorted/Structors.cpp
 code.bin:0x0027D6A0,sub_0027D6A0,src/main/unsorted/sub_0027D6A0.cpp,53ba7cb28987c693
 0x0027D6A8,sub_0027D6A8,src/main/generated/tiny_001.cpp,4cb45d4f9b9f10a2
 0x0027D6F8,sub_0027D6F8,src/main/generated/tiny_001.cpp,26e6d371b02a8ba6
-0x0027D6FC,_ZN24Unk_main_vtable_005D8BACC1Ev,src/main/generated/vtstructor_000.cpp,cfd607dc4d958135
 0x0027D718,sub_0027D718,src/main/unsorted/sub_0027D718.cpp,5e310d7766057723
 0x0027D728,sub_0027D728,src/main/generated/tiny_001.cpp,2f028f15eab6efd6
 0x0027DBA8,sub_0027DBA8,src/main/generated/family_000.cpp,deac946387c47d1b
@@ -14656,7 +14653,6 @@ code.bin:0x002932F8,sub_002932F8,src/main/unsorted/sub_002932F8.cpp,e4470305177a
 0x00293DC8,sub_00293DC8,src/main/generated/tiny_001.cpp,a20105c3409edb47
 0x00293DCC,sub_00293DCC,src/main/generated/tiny_001.cpp,f31a6280864d95e0
 0x002940A0,sub_002940A0,src/main/generated/tiny_001.cpp,3356e68a863d0514
-0x002940A4,_ZN24Unk_main_vtable_005D9BC0C1Ev,src/main/generated/vtstructor_000.cpp,fde74b061b0cff3b
 0x002940C0,sub_002940C0,src/main/unsorted/sub_002940C0.cpp,99adb1e072d8e447
 0x002940D0,sub_002940D0,src/main/generated/tiny_001.cpp,944ea03d08bb654b
 0x00294248,sub_00294248,src/main/generated/tiny_001.cpp,6fe1eebeaa57951c
@@ -14672,7 +14668,6 @@ code.bin:0x00294604,sub_00294604,src/main/unsorted/sub_00294604.cpp,94171edd154c
 0x002947D4,sub_002947D4,src/main/generated/tiny_001.cpp,353fe0ff86fa33bd
 0x002947D8,sub_002947D8,src/main/generated/tiny_001.cpp,7509540b13d67ed3
 0x002947DC,sub_002947DC,src/main/generated/tiny_001.cpp,cd3ed14bb48504c3
-0x002947E0,_ZN24Unk_main_vtable_005D9C90C1Ev,src/main/generated/vtstructor_000.cpp,97ca0c7f64a279a7
 0x002947FC,sub_002947FC,src/main/unsorted/sub_002947FC.cpp,13b20cf57d60a487
 0x0029480C,sub_0029480C,src/main/generated/tiny_001.cpp,85e8d3ec9e7bdb2a
 0x00294888,sub_00294888,src/main/generated/tiny_001.cpp,4affce1a045c7c2b
@@ -14742,7 +14737,6 @@ code.bin:0x0029E220,Unk_main_vtable_005DA320D2Ev,src/main/unsorted/Structors.cpp
 0x0029E238,sub_main_0029E238,src/main/landlint/main_0029E238.cpp,7870c918593b62e2
 0x0029E288,sub_main_0029E288,src/main/autoport/main_0029E09C.cpp,53395b023f686e68
 0x0029E2A4,sub_0029E2A4,src/main/generated/tiny_001.cpp,42b52948aefe22ec
-0x0029E2A8,_ZN24Unk_main_vtable_005DA340C1Ev,src/main/generated/vtstructor_000.cpp,94d463db3a256e71
 0x0029E2C4,sub_0029E2C4,src/main/unsorted/sub_0029E2C4.cpp,f4ee7a3673d1f439
 0x0029E2D4,sub_0029E2D4,src/main/generated/tiny_001.cpp,7c172abef2095fb9
 0x0029E2D8,sub_0029E2D8,src/main/generated/tiny_001.cpp,34ecad501bef7ea5
@@ -15653,7 +15647,6 @@ code.bin:0x00334308,sub_00334308,src/main/generated/fwd_00334308.cpp,dd59c166d7e
 0x0033472C,24Unk_main_vtable_005DC7043vf2Ev,src/main/vtable/Unk_main_vtable_005DC704.cpp,2b9683bd38185e0b
 code.bin:0x00334794,Unk_main_vtable_005DC704D0Ev,src/main/unsorted/Structors.cpp,5978acb2674654ad
 code.bin:0x003347A4,Unk_main_vtable_005DC704D2Ev,src/main/unsorted/Structors.cpp,8fe217344325a6e6
-0x003347B4,_ZN24Unk_main_vtable_005DC728C2Ev,src/main/generated/vtstructor_000.cpp,9d8167083b7cd7e4
 0x003347CC,sub_003347CC,src/main/unsorted/DeletingDtorsPlain.cpp,df8cf0e9fd150e5c
 0x003347DC,sub_003347DC,src/main/generated/tiny_002.cpp,20e7f65b4a563ec9
 code.bin:0x0033494C,sub_0033494C,src/main/generated/fwd_0033494C.cpp,2ae031c89a6ff20b
