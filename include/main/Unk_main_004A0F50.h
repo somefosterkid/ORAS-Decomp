@@ -26,10 +26,13 @@ struct Unk_004A0F50 {
 };
 
 struct Unk_004A0F50_Rec {
-    s32 m_v[12];
+    s32 m_0;
+    const u8* m_4;
+    const u8* m_8;
+    s32 m_C[9];
 };
 
-void sub_00498DA0(Unk_004A0F50_Info* info, s32 idx, s16* a, s16* b, s16* c, const u8** p1, const u8** p2);
+void sub_00498DA0(Unk_004A0F50_Info* info, s32 idx, s32* a, s32* b, s32* c, const u8** p1, const u8** p2);
 void sub_0049958C(Unk_004A0F50_Info* info, s32 value, u32 zero, s16* id, s16* sub, u32 zero2);
 void sub_00499328(Unk_004A0F50_Info* info, s32 id, s32* count, s32* list, s32* a, Unk_004A0F50_Rec* b);
 
