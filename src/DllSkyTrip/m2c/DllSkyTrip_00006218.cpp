@@ -94,9 +94,9 @@ extern "C" void sub_DllSkyTrip_00006218(u8 *arg0, s32 arg1) {
     s32 temp_r5;
 
     temp_r5 = (arg1 >> 0x1F) + 1;
-    sub_DllSkyTrip_00000438(M2C_FIELD(arg0, s32 *, 0x13C), 0, 6, temp_r5);
-    sub_DllSkyTrip_00000438(M2C_FIELD(arg0, s32 *, 0x13C), 0, 0x11, temp_r5);
-    sub_DllSkyTrip_00000438(M2C_FIELD(arg0, s32 *, 0x13C), 0, 0xF, temp_r5);
+    sub_DllSkyTrip_00000438(M2C_FIELD(arg0, void **, 0x13C), 0, 6, temp_r5);
+    sub_DllSkyTrip_00000438(M2C_FIELD(arg0, void **, 0x13C), 0, 0x11, temp_r5);
+    sub_DllSkyTrip_00000438(M2C_FIELD(arg0, void **, 0x13C), 0, 0xF, temp_r5);
     if (temp_r5 != 0) {
         temp_r0 = sub_DllSkyTrip_00000440(M2C_FIELD(arg0, s32 *, 0x13C), 1);
         sub_DllSkyTrip_00000448(M2C_FIELD(arg0, s32 *, 0x13C), temp_r0, arg1);

@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPOKE3SELECTVTABLE_00007918_H
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_00007918_H
 
@@ -16,6 +16,9 @@ struct Unk_DllPoke3SelectVtable_00007918_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
+    u8 pad_4[0xc];
+    u32 m_10;  // +0x10, landlint_m2c owner fold
+    u32 m_14;  // +0x14, landlint_m2c owner fold
 };
 
 // module DllPoke3Select; vtable of 15 slots

@@ -93,7 +93,7 @@ extern "C" s32 sub_main_004D2BA0(u8 *arg0, s32 arg1, s16 *arg2, s32 arg3) {
     s16 temp_r0;
     s32 temp_r4;
 
-    temp_r4 = sub_main_00153318(M2C_FIELD(arg0, s32 *, 0xC));
+    temp_r4 = sub_main_00153318(M2C_FIELD(arg0, void **, 0xC));
     arg3_c22 = arg3;
     arg1_c65 = arg1;
     temp_r0 = sub_main_004D0AC8(data_00617A64, arg0, arg1_c65, arg3_c22);

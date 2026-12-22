@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_00012344_H
 
 #include "types.h"
+struct Unk_DllUSSecretBase_vtable_00012FA4_44;
 
 
 // module DllUSSecretBase; vtable of 22 slots
@@ -54,7 +55,7 @@ public:
     u16 m_3e;  // +0x3e, 3 fn
     u16 m_40;  // +0x40, 3 fn
     u8 unk_42[0x2];
-    u32 m_44;  // +0x44, 81 fn
+    Unk_DllUSSecretBase_vtable_00012FA4_44 *m_44;  // +0x44, 81 fn
     u32 m_48;  // +0x48, 80 fn
     u32 m_4c;  // +0x4c, 80 fn
     u32 m_50;  // +0x50, 80 fn
