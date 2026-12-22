@@ -10,7 +10,7 @@ static inline void Terminate(Unk_DllSangoZukan_vtable_000312C8 *self)
     Unk_DllSangoZukan_vtable_000312C8_Node *node = self->m_4;
     if (node != 0) {
         do {
-            next = node->m_next;
+            next = node->m_14;
             if (node != 0) {
                 operator delete(node);
             }

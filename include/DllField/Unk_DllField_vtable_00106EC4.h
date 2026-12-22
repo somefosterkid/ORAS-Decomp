@@ -17,7 +17,7 @@ public:
     virtual void vf10();
     virtual void vf11(u32 a1, u32 a2);
     virtual void vf12();
-    virtual void vf13(u32 a1);
+    virtual bool Poll(void *src);  // slot 13: the override of Unk_DllField_Interface74::Poll (its slot 6)
     virtual void vf14(u32 a1, u32 a2);
     u8 unk_78[0x4];
     void *m_7c;  // +0x7c, classgrow: game access sites  // fieldinfer: was s32, 2 fn (asm)

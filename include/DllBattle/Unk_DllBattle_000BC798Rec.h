@@ -10,7 +10,9 @@ struct Unk_DllBattle_Rec1F {
     s8 m_5;
     u8 pad_6[2];
     s32 m_8;
-    u8 pad_c[0xC];
+    u32 m_c;  // +0xc, 6 call sites
+    u32 m_10;  // +0x10, 6 call sites
+    u8 pad_14[0x4];
     s8 m_18;
 };
 

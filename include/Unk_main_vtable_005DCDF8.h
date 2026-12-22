@@ -19,6 +19,20 @@ struct Unk_main_vtable_005DCDF8_Poly {
     virtual void vf6(u32 a1, u32 a2, u32 a3);
 };
 
+// one button of the profile menu bar: 0x18 bytes, 7 per page at code.bin 0058BD50
+struct Unk_main_ProfileButton {
+    s32 m_id;
+    s32 m_4[4];
+    u32 m_14;  // the pane
+};
+extern "C" Unk_main_ProfileButton data_0058BD50[][7];
+
+// told when the B button closes the view
+class Unk_main_vtable_005DCDF8_Closer {
+public:
+    virtual void vf0() = 0;
+};
+
 // module code.bin; vtable of 19 slots
 // RTTI: ...::GraphicWork
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
@@ -39,9 +53,9 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
-    virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
+    virtual bool Command(s32 id);  // slot 12: the override of UIInputListener::Command
+    virtual void Select(s32 id);  // slot 13: the override of UIInputListener::Select
+    virtual bool Poll(void *src);  // slot 14: the override of UIInputListener::Poll
     virtual void vf15(u32 a1, u32 a2);  // slot 15 (parameters: lower bound from code)
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
@@ -55,7 +69,7 @@ public:
     u8 unk_B6[0xfde];
     Unk_main_vtable_005DCDF8_Poly *m_1094;  // +0x1094, 3 fn, slots called 0x18
     void * m_1098;  // +0x1098, 2 fn
-    Unk_main_vtable_005DCDF8_Poly *m_109c;  // +0x109c, 4 fn, slots called 0x0
+    Unk_main_vtable_005DCDF8_Closer *m_109c;  // +0x109c, 4 fn, slots called 0x0
     u8 m_10a0;  // +0x10a0, 1 fn
     s8 m_10a1;  // +0x10a1, 1 fn
     u8 m_10a2;  // +0x10a2, 1 fn

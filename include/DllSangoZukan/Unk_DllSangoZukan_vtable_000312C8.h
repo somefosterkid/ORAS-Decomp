@@ -5,19 +5,19 @@
 #include "types.h"
 
 
-// an entry of the list at +0x4 (heap allocated, freed by the destructor)
-struct Unk_DllSangoZukan_vtable_000312C8_Node {
-    u8 unk_0[0x14];
-    Unk_DllSangoZukan_vtable_000312C8_Node *m_next;  // +0x14
-};
-
 // module DllSangoZukan; vtable of 2 slots
 // RTTI: (long name, see classgraph.json)
+// entry of the list at m_4 (only the link is known)
+struct Unk_DllSangoZukan_vtable_000312C8_Node {
+    u8 unk_0[0x14];
+    Unk_DllSangoZukan_vtable_000312C8_Node* m_14;  // next
+};
+
 class Unk_DllSangoZukan_vtable_000312C8 {
 public:
     Unk_DllSangoZukan_vtable_000312C8();  // ctor DllSangoZukan:00028414
     virtual ~Unk_DllSangoZukan_vtable_000312C8();  // slots 0,1
-    Unk_DllSangoZukan_vtable_000312C8_Node *m_4;  // +0x4, 3 fn
+    Unk_DllSangoZukan_vtable_000312C8_Node* m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 1 fn

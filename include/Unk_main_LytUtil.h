@@ -8,6 +8,7 @@
 struct Unk_main_LytUtil_Res {
     u8 unk_0[0x18];
     void* m_18;
+    void* m_1c;
 };
 
 // RTTI: app::util::LytUtil, a non-polymorphic base (at +0x4 of DllHeading's parts, after

@@ -9,11 +9,11 @@ class Unk_iface_app_ui_UIInputListener {
 public:
     virtual void vf0(); // slot 0
     virtual void vf1(); // slot 1
-    virtual void vf2(); // slot 2
+    virtual bool Command(s32 id); // slot 2: a button command; false when it was handled
     virtual void vf3(); // slot 3
-    virtual void vf4(); // slot 4
+    virtual void Select(s32 id); // slot 4: the pressed button changed
     virtual void vf5(); // slot 5
-    virtual void vf6(); // slot 6
+    virtual bool Poll(void *src); // slot 6: the key state; false when it was handled
 };
 
 #endif
