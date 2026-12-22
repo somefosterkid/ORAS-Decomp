@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_0005066C(s32 arg0, s32 arg1, u32 arg2);
+extern "C" s32 sub_DllBattle_0005066C(void *arg0, s32 arg1, u32 arg2);
 
 #endif
