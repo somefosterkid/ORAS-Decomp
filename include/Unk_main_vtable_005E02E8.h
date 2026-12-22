@@ -4,9 +4,30 @@
 #include "types.h"
 #include "gflnet/Manager.h"
 
+// The singleton returned by sub_0012BA8C (fields used here only).
 struct NetGlobal28 {
-    u8 m_pad0[0x28];
-    u32 m_28;
+    u8 m_pad0[0xc];
+    void* m_c;                      // +0x0C
+    u8 m_pad10[0x18];
+    gflnet::scan::Manager* m_28;    // +0x28
+};
+
+// The 0x20-byte argument block of the gflnet::scan::Manager constructor (sub_004305E4).
+// Built from the constant at data_00588914 +0x58; names are guesses.
+struct NetScanDesc {
+    u64 m_0;        // +0x00, replaced by sub_0010CA94()
+    void* m_8;      // +0x08
+    void* m_c;      // +0x0C
+    f32 m_10[2];    // +0x10
+    u8 m_18[2];     // +0x18
+    u8 m_1a;        // +0x1A
+    u8 m_1b;        // +0x1B
+    f32 m_1c;       // +0x1C
+};
+
+struct NetScanDefaults {
+    u8 m_0[0x58];
+    NetScanDesc m_58;   // +0x58
 };
 
 // Names are guesses; offsets are the game's.
