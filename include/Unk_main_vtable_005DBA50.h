@@ -5,29 +5,21 @@
 #include "types.h"
 #include "iface/Unk_iface_nw_gfx_CameraViewUpdater.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_main_vtable_005DBA50_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(u32 a1, u32 a2);
-};
-
 // module code.bin; vtable of 7 slots
 // RTTI: ...::LookAtTargetViewUpdater
 //   base ...::CameraViewUpdater at +0x0
 class Unk_main_vtable_005DBA50 : public Unk_iface_nw_gfx_CameraViewUpdater {
 public:
+    Unk_main_vtable_005DBA50(nw::os::IAllocator *allocator, void *resource)
+        : Unk_iface_nw_gfx_CameraViewUpdater(allocator), m_c(resource) {}
     virtual ~Unk_main_vtable_005DBA50();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    Unk_main_vtable_005DBA50_Poly *m_4;  // +0x4, 2 fn, slots called 0xc
-    u8 m_8;  // +0x8, 2 fn
-    u8 unk_9[0x3];
-    void * m_c;  // +0xc, 5 fn
+    virtual bool vf6();  // slot 6
+
+    void *m_c;  // +0xc: the resource it reads, freed with the object when m_8 is set
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent
