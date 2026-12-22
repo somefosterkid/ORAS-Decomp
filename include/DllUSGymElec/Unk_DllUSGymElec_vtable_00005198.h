@@ -3,6 +3,50 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DDC24.h"
+#include "game/Unk_GameData3F0E34.h"
+
+// a part of the gym that can be shown or hidden (only vtable slot 18 is seen)
+struct Unk_DllUSGymElec_Part {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void SetVisible(bool visible);  // slot 18
+};
+
+struct Unk_DllUSGymElec_Parts {
+    Unk_DllUSGymElec_Part *m_part[40];
+};
+
+struct Unk_DllUSGymElec_CtxData {
+    u8 m_0[0x1c];
+    Unk_GameDataRef3F0E34 *m_1c;
+};
+
+struct Unk_DllUSGymElec_Ctx {
+    u8 m_0[0x24];
+    void *m_24;  // +0x24, passed to the content loader
+    u8 m_28[4];
+    void *m_2c;  // +0x2c, passed to the content loader
+    u8 m_30[0x30];
+    Unk_DllUSGymElec_CtxData *m_60;
+};
+
+class Unk_DllUSGymElec_vtable_00005198;
 
 // Unk_DllUSGymElec_vtable_00005198 (module DllUSGymElec, as-rev2 vtable): generated from the code of its 14 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -31,56 +75,25 @@ public:
     virtual void vf12();  // slot 12, DllUSGymElec:000002D8
     virtual void vf13();  // slot 13, DllUSGymElec:000002CC
     void *m_4;  // +0x4, 2 fn
-    void *m_8;  // +0x8, 1 fn
+    Unk_DllUSGymElec_Ctx *m_8;  // +0x8, the field context the module was started with
     u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18, classgrow: game access sites
-    void *m_1c;  // +0x1c, classgrow: game access sites
-    u32 m_20;  // +0x20, classgrow: game access sites
-    u32 m_24;  // +0x24, classgrow: game access sites
-    u32 m_28;  // +0x28, classgrow: game access sites
-    u32 m_2c;  // +0x2c, classgrow: game access sites
-    u32 m_30;  // +0x30, classgrow: game access sites
-    void *m_34;  // +0x34, classgrow: game access sites
-    u32 m_38;  // +0x38, classgrow: game access sites
-    u32 m_3c;  // +0x3c, classgrow: game access sites
-    void *m_40;  // +0x40, classgrow: game access sites
-    u32 m_44;  // +0x44, classgrow: game access sites
-    u32 m_48;  // +0x48, classgrow: game access sites
-    u32 m_4c;  // +0x4c, classgrow: game access sites
-    u32 m_50;  // +0x50, classgrow: game access sites
-    u32 m_54;  // +0x54, classgrow: game access sites
-    u32 m_58;  // +0x58, classgrow: game access sites
-    u32 m_5c;  // +0x5c, classgrow: game access sites
-    u32 m_60;  // +0x60, classgrow: game access sites
-    u32 m_64;  // +0x64, classgrow: game access sites
-    u32 m_68;  // +0x68, classgrow: game access sites
-    u32 m_6c;  // +0x6c, classgrow: game access sites
-    void *m_70;  // +0x70, classgrow: game access sites
-    u32 m_74;  // +0x74, classgrow: game access sites
-    u32 m_78;  // +0x78, classgrow: game access sites
-    u32 m_7c;  // +0x7c, classgrow: game access sites
-    u32 m_80;  // +0x80, classgrow: game access sites
-    u32 m_84;  // +0x84, classgrow: game access sites
-    u32 m_88;  // +0x88, classgrow: game access sites
-    u32 m_8c;  // +0x8c, classgrow: game access sites
-    u32 m_90;  // +0x90, classgrow: game access sites
-    u32 m_94;  // +0x94, classgrow: game access sites
-    u32 m_98;  // +0x98, classgrow: game access sites
-    u32 m_9c;  // +0x9c, classgrow: game access sites
-    u32 m_a0;  // +0xa0, classgrow: game access sites
-    u32 m_a4;  // +0xa4, classgrow: game access sites
-    u32 m_a8;  // +0xa8, classgrow: game access sites
-    u32 m_ac;  // +0xac, classgrow: game access sites
-    u32 m_b0;  // +0xb0, classgrow: game access sites
-    u32 m_b4;  // +0xb4, classgrow: game access sites
+    Unk_DllUSGymElec_Parts m_18;  // +0x18..0xb8: the 40 switchable parts of the gym (indexed by the game in a loop)
     // +0xb8..0x208: four H3dContent arrays, the destructor destroys them last-first (g6t958)
     Unk_main_vtable_005DDC24 m_b8[3];
     Unk_main_vtable_005DDC24 m_10c[3];
     Unk_main_vtable_005DDC24 m_160[3];
     Unk_main_vtable_005DDC24 m_1b4[3];
 };
+
+// shows or hides one part; the game tests the address of the parts block before it reads the pointer
+static inline void Unk_DllUSGymElec_SetVisible(Unk_DllUSGymElec_vtable_00005198 *gym, s32 index, bool visible) {
+    if (&gym->m_18 != 0 && gym->m_18.m_part[index] != 0) {
+        bool on = visible;  // the copy makes the game load the argument before it tests the pointer
+        gym->m_18.m_part[index]->SetVisible(on);
+    }
+}
 
 // 32-bit build: the object is at least 0x18 bytes (highest member seen).
 #endif
