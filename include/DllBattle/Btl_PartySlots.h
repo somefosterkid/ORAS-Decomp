@@ -1,0 +1,65 @@
+#ifndef DLLBATTLE_BTL_PARTYSLOTS_H
+#define DLLBATTLE_BTL_PARTYSLOTS_H
+
+#include "types.h"
+
+// g6t1142: the battle-side structures sub_DllBattle_000774A4 walks (from its own accesses; names are guesses).
+struct Btl_PokeParty {
+    void *m_mon[6];  // +0x0
+    u8 m_count;      // +0x18
+
+    void *get(u8 i) {
+        if (i < m_count) {
+            return m_mon[i];
+        }
+        return 0;
+    }
+};
+
+struct Btl_PartySlot {
+    u32 m_0;
+    Btl_PokeParty *m_party;  // +0x4
+    u8 m_8;
+    u8 m_num;  // +0x9
+    u8 m_a;
+    u8 m_id;  // +0xb: 0xff = unused
+};
+
+struct Btl_PartySlotTable {
+    u8 unk_0[0x1C];
+    Btl_PartySlot m_slot[4];  // +0x1c
+
+    Btl_PartySlot *get(u8 i) {
+        if (m_slot[i].m_id != 0xFF) {
+            return &m_slot[i];
+        }
+        return 0;
+    }
+};
+
+struct Btl_RuleInfo {
+    u8 m_0;
+    u8 m_rule;  // +0x1
+    u8 unk_2[4];
+    u8 m_6;  // +0x6
+};
+
+struct Btl_MainEnv {
+    u8 unk_0[0x10];
+    Btl_RuleInfo *m_info;  // +0x10
+};
+
+struct Btl_PartyOwner {
+    Btl_PartySlotTable *m_table;  // +0x0
+    Btl_MainEnv *m_env;           // +0x4
+    u32 unk_8;
+    u32 *m_c;  // +0xc: two words cleared on entry
+
+    void clear() {
+        u32 *out = m_c;
+        out[0] = 0;
+        out[1] = 0;
+    }
+};
+
+#endif
