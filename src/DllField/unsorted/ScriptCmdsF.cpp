@@ -19,56 +19,6 @@ extern u32 sub_004EAB18(u32* p);
 extern void sub_00464B34(u32* p, u32 v);
 extern void sub_00464D8C(u32* p, u32 v);
 
-// 4C34C..4C3C4, 4C8F8: r4/r5 swapped for the two operands (variants.py: 6 forms tried).
-//! DllField:0x0004C34C f_DllField_0004C34C
-u32 f_DllField_0004C34C(void* vm, const FieldScriptArgs* a) {
-    u32 p = a->m_word[1];
-    u32 q = a->m_word[2];
-    u32 y = (u16)q;
-    u32 x = (u16)p;
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), x);
-    if (r) {
-        sub_003F4C54(r, y);
-    }
-    return 0;
-}
-//! DllField:0x0004C388 f_DllField_0004C388
-u32 f_DllField_0004C388(void* vm, const FieldScriptArgs* a) {
-    u32 p = a->m_word[1];
-    u32 q = a->m_word[2];
-    u32 y = (u16)q;
-    u32 x = (u16)p;
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), x);
-    if (r) {
-        sub_003F4C5C(r, y);
-    }
-    return 0;
-}
-//! DllField:0x0004C3C4 f_DllField_0004C3C4
-u32 f_DllField_0004C3C4(void* vm, const FieldScriptArgs* a) {
-    u32 p = a->m_word[1];
-    u32 q = a->m_word[2];
-    u32 y = (u16)q;
-    u32 x = (u16)p;
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), x);
-    if (r) {
-        sub_003F4C64(r, y);
-    }
-    return 0;
-}
-//! DllField:0x0004C8F8 f_DllField_0004C8F8
-u32 f_DllField_0004C8F8(void* vm, const FieldScriptArgs* a) {
-    u32 p = a->m_word[1];
-    u32 q = a->m_word[2];
-    u32 y = q & 0xFF;
-    u32 x = (u16)p;
-    u32 r = sub_004E3870(f_DllField_0008C078(sub_003FE92C()->m_0c->m_48), x);
-    if (r) {
-        sub_003F1560(r, y);
-    }
-    return 0;
-}
-
 //! DllField:0x0004CDD0 f_DllField_0004CDD0
 u32 f_DllField_0004CDD0(void* vm, const FieldScriptArgs* a) {
     u32 id = (u16)a->m_word[1];

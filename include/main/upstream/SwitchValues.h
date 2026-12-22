@@ -3,6 +3,7 @@
 
 // from lovinitvernon/oras-decomp (CC0), src/main/unsorted/SwitchValues.cpp: the classes of that file; names are guesses
 #include "types.h"
+#include "game/Unk_GameData3F0E34.h"
 
 struct Unk_main_Sized {
     u8 unk_0[8];
@@ -45,7 +46,7 @@ struct Unk_main_Info {
 
 struct Unk_main_Game {
     u8 unk_0[0x1C];
-    u8** unk_1C;
+    Unk_GameDataRef3F0E34* unk_1C;
 };
 
 struct Unk_main_Kinded2A4 {

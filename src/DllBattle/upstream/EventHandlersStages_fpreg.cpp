@@ -51,7 +51,7 @@ extern "C" void f_DllBattle_000BAF88(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pok
     u8 target = f_DllBattle_00071668(6);
     Unk_DllBattle_PokeParam* other = f_DllBattle_00058C4C(flow, target);
     Unk_DllBattle_PokeParam* user = f_DllBattle_00058C4C(flow, pokemon);
-    u32* list = reinterpret_cast<u32*>(f_DllBattle_0005070C(flow, 0x1C));
+    u32* list = reinterpret_cast<u32*>(f_DllBattle_0005070C(flow, 7 * sizeof(u32)));
     u8 crit = user->GetM155();
     for (s32 i = 1; i <= 7; ++i) {
         list[i - 1] = f_DllBattle_0007A934(user, static_cast<u8>(i));
@@ -130,7 +130,7 @@ extern "C" void f_DllBattle_000BEE00(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pok
     u8 target = f_DllBattle_00071668(6);
     Unk_DllBattle_PokeParam* other = f_DllBattle_00058C4C(flow, target);
     bool changed = false;
-    u32* list = reinterpret_cast<u32*>(f_DllBattle_0005070C(flow, 0x1C));
+    u32* list = reinterpret_cast<u32*>(f_DllBattle_0005070C(flow, 7 * sizeof(u32)));
     for (u32 i = 0; i < 7; ++i) {
         list[i] = f_DllBattle_0007A934(other, static_cast<u8>(i + 1));
         if (list[i] != 6) {
