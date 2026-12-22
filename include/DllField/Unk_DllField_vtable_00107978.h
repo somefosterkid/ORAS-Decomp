@@ -11,6 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_001079C4)
 class Unk_DllField_vtable_00107978 : public Unk_DllField_vtable_001079C4 {
 public:
+    __forceinline Unk_DllField_vtable_00107978(void* heap) : Unk_DllField_vtable_001079C4(heap) {}
     virtual ~Unk_DllField_vtable_00107978();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3
