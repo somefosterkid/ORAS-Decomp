@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DF28C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DF28C_H
 
@@ -11,6 +11,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF28C : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_main_vtable_005DF28C(void* heap) : Unk_main_vtable_005D47C0(heap) { m_20 = 0; m_30 = 0; m_34 = 1; m_24 = 0; m_26 = 0; m_27 = 0; m_28 = 0; m_29 = 0; m_2C = 0; m_48 = 0; m_78 = 0; }
     virtual ~Unk_main_vtable_005DF28C();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
@@ -19,9 +20,17 @@ public:
     void * m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 1 fn
     u8 m_20;  // +0x20, 1 fn
-    u8 unk_21[0xf];
+    u8 unk_21[0x3];
+    s16 m_24;
+    s8 m_26;
+    s8 m_27;
+    s8 m_28;
+    s8 m_29;
+    u8 unk_2a[0x2];
+    s32 m_2C;
     u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x4];
+    s8 m_34;
+    u8 unk_35[0x3];
     void * m_38;  // +0x38, 1 fn
     u8 unk_3C[0xc];
     u32 m_48;  // +0x48, 2 fn
@@ -40,6 +49,7 @@ public:
     u8 m_6c;  // +0x6c, 1 fn
     u8 unk_6D[0xb];
     u8 m_78;  // +0x78, 1 fn
+    u8 unk_79[0x7];
 };
 
 // 32-bit layout: at least 0x79 bytes (highest member seen); allocation sites disagree or are absent
