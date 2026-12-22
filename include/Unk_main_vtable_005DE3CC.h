@@ -15,6 +15,9 @@ struct Unk_main_vtable_005DE3CC_Poly {
     virtual int vf7();
 };
 
+struct Unk_main_vtable_005DE3CC_Vec3 {
+    f32 x, y, z;
+};
 // the text pane a slot draws into (only slots 33 and 34 are called here)
 struct Unk_main_vtable_005DE3CC_Text {
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4(); virtual void vf5();
@@ -23,12 +26,75 @@ struct Unk_main_vtable_005DE3CC_Text {
     virtual void vf18(); virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
     virtual void vf24(); virtual void vf25(); virtual void vf26(); virtual void vf27(); virtual void vf28(); virtual void vf29();
     virtual void vf30(); virtual void vf31(); virtual void vf32();
-    virtual void vf33(const u16 *str, int a);
+    virtual void vf33(const wchar_t *str, int a);
     virtual void vf34(const u16 *str, u32 pos, u16 len);
+    u8 pad_4[0x24];
+    Unk_main_vtable_005DE3CC_Vec3 m_pos;  // +0x28
+    u8 pad_34[0x80];
+    u8 m_alpha;  // +0xb4
+    u8 pad_b5[2];
+    u8 m_flags;  // +0xb7
+};
+// linear change of a value over m_total frames
+struct Unk_main_vtable_005DE3CC_Fade {
+    f32 m_cur, m_to;
+    u32 m_total, m_count;
+    bool m_done;
+    f32 m_step;
+    void Start(f32 from, f32 to, u32 frames) {
+        m_total = frames;
+        m_cur = from;
+        m_to = to;
+        m_step = (to - from) / (f32)frames;
+        m_count = 0;
+        m_done = false;
+    }
+    f32 Update() {
+        if (m_count < m_total && ++m_count < m_total) {
+            m_cur += m_step;
+            return m_cur;
+        }
+        m_done = true;
+        return m_to;
+    }
+};
+struct Unk_main_vtable_005DE3CC_Move {
+    Unk_main_vtable_005DE3CC_Vec3 m_cur, m_to;
+    u32 m_total, m_count;
+    bool m_done;
+    Unk_main_vtable_005DE3CC_Vec3 m_step;
+    void Start(const Unk_main_vtable_005DE3CC_Vec3 &from, const Unk_main_vtable_005DE3CC_Vec3 &to, u32 frames) {
+        m_cur.x = from.x;
+        m_cur.y = from.y;
+        m_cur.z = from.z;
+        m_to = to;
+        m_total = frames;
+        m_step.x = (to.x - from.x) / (f32)frames;
+        m_step.y = (to.y - from.y) / (f32)frames;
+        m_step.z = (to.z - from.z) / (f32)frames;
+        m_count = 0;
+        m_done = false;
+    }
+    const Unk_main_vtable_005DE3CC_Vec3 &Update() {
+        if (m_count < m_total && ++m_count < m_total) {
+            m_cur.x += m_step.x;
+            m_cur.y += m_step.y;
+            m_cur.z += m_step.z;
+            return m_cur;
+        }
+        m_done = true;
+        return m_to;
+    }
 };
 struct Unk_main_vtable_005DE3CC_Slot {
     Unk_main_vtable_005DE3CC_Text *m_0;
-    u8 pad_4[100];
+    Unk_main_vtable_005DE3CC_Vec3 m_4;
+    Unk_main_vtable_005DE3CC_Vec3 m_10;
+    Unk_main_vtable_005DE3CC_Fade m_fade;  // +0x1c
+    Unk_main_vtable_005DE3CC_Move m_move;  // +0x34
+    u8 pad_64[2];
+    u8 m_delay;  // +0x66
+    u8 pad_67;
 };
 // a 40-byte cursor state, copied as a block (+0x40 saved, +0x68 current)
 struct Unk_main_vtable_005DE3CC_Cursor {
