@@ -1,9 +1,12 @@
-#include <math.h>
-//! 0x003EE1BC sub_main_003EE1BC
+//! 0x0041789C sub_main_0041789C
 #include "types.h"
+#include "main/sub_main_00417778.h"
+#include "main/sub_main_004177F4.h"
+#include "main/sub_main_004E6A90.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
+typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -84,34 +87,30 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
+#include "DllBattleVideoPlayer/Sheet.h"
 
-//! 0x003EE1BC sub_main_003EE1BC
-extern "C" f32 sub_main_003EE1BC(f32 arg_s0, f32 arg_s1, f32 arg_s2, f32 arg_s3) {
-    f32 arg_s1_c = arg_s1;
-    f32 temp_s1;
-    f32 temp_s4;
-    f32 var_s0;
-    f32 var_s2;
 
-    temp_s4 = fabsf(arg_s2);
-    var_s0 = arg_s0 * arg_s2 * arg_s3;
-    var_s2 = fabsf(var_s0);
-    if (var_s2 > temp_s4) {
-        if (var_s0 >= 0.0f) {
-            var_s0 = temp_s4;
-        } else {
-            var_s0 = -temp_s4;
+extern "C" s32 sub_main_00417904(void *, s32);
+
+
+
+
+
+
+//! 0x0041789C sub_main_0041789C
+extern "C" void sub_main_0041789C(void *arg0, const void *arg1, s32 arg2, s32 arg3) {
+    void *arg0_c = arg0;
+    s32 arg3_c = arg3;
+
+    sub_00145334(arg0_c, arg1, 0x50);
+    if (arg3_c != 0) {
+        {
+            s32 sp0;
+            sp0 = sub_main_004E6A90(arg0_c);
+            sub_main_004177F4(arg0_c, &sp0, arg3_c);
         }
-        var_s2 = temp_s4;
+    } else {
+        sub_main_00417778(arg0_c, (u16) sub_main_004E6A90(arg0_c) + 0x64);
     }
-    if (arg_s1_c > 0.0f) {
-        temp_s1 = arg_s1_c * arg_s3;
-        if (var_s2 > temp_s1) {
-            if (!(var_s0 < 0.0f)) {
-                return temp_s1;
-            }
-            return -temp_s1;
-        }
-    }
-    return var_s0;
+    sub_main_00417904(arg0_c, arg2);
 }
