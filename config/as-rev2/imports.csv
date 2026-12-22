@@ -8877,7 +8877,7 @@ DllGts,000008B4,code.bin,0034B0B0,0034B2E8,_ZN22Unk_main_Owner0034B2E810CallTarg
 DllGts,000008BC,code.bin,004C8438,004C863C,sub_004C863C,anon,moved
 DllGts,000008C4,code.bin,004C4BF0,004C4DF4,sub_004C4DF4,anon,moved
 DllGts,000008CC,code.bin,0035766C,003578A4,sub_003578A4,anon,moved
-DllGts,000008D4,code.bin,0041E284,0041E5F4,sub_0041E5F4,anon,moved
+DllGts,000008D4,code.bin,0041E284,0041E5F4,sub_main_0041E5F4,anon,moved
 DllGts,000008DC,code.bin,00356FD0,00357208,sub_main_00357208,anon,moved
 DllGts,000008E4,code.bin,003570EC,00357324,sub_main_00357324,anon,moved
 DllGts,000008EC,code.bin,00357054,0035728C,sub_main_0035728C,anon,moved
@@ -15390,7 +15390,7 @@ DllSparringMenu,00000228,code.bin,0016A7A4,0016A720,sub_0016A720,anon,moved
 DllSparringMenu,00000230,code.bin,001532D8,00153310,sub_00153310,anon,moved
 DllSparringMenu,00000238,code.bin,0047895C,00478B60,sub_00478B60,anon,moved
 DllSparringMenu,00000240,code.bin,003B2ED4,003B3160,sub_main_003B3160,anon,moved
-DllSparringMenu,00000248,code.bin,0045EC8C,0045EE90,sub_0045EE90,anon,moved
+DllSparringMenu,00000248,code.bin,0045EC8C,0045EE90,sub_main_0045EE90,anon,moved
 DllSparringMenu,00000250,code.bin,0012FC3C,0012FD84,sub_0012FD84,anon,moved
 DllSparringMenu,00000258,code.bin,001532A0,001532D8,sub_001532D8,anon,moved
 DllSparringMenu,00000260,code.bin,00408B28,00408E94,sub_00408E94,anon,moved
