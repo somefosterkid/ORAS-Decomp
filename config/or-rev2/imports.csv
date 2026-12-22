@@ -6467,8 +6467,8 @@ DllField,000046B8,code.bin,003C4AB0,003C4D70,sub_003C4D70,anon,moved
 DllField,000046C0,code.bin,004E3D00,004E3EFC,sub_004E3EFC,anon,moved
 DllField,000046C8,code.bin,004045D8,0040493C,sub_main_0040493C,anon,moved
 DllField,000046D0,code.bin,0040476C,00404AD0,sub_main_00404AD0,anon,moved
-DllField,000046D8,code.bin,004C7A10,004C7C0C,sub_004C7C0C,anon,moved
-DllField,000046E0,code.bin,004C79F0,004C7BEC,sub_004C7BEC,anon,moved
+DllField,000046D8,code.bin,004C7A10,004C7C0C,sub_main_004C7C0C,anon,moved
+DllField,000046E0,code.bin,004C79F0,004C7BEC,sub_main_004C7BEC,anon,moved
 DllField,000046E8,code.bin,00402F28,0040328C,sub_0040328C,anon,moved
 DllField,000046F0,code.bin,00403B84,00403EE8,sub_00403EE8,anon,moved
 DllField,000046F8,code.bin,003F575C,003F5AC0,sub_003F5AC0,anon,moved
