@@ -1,12 +1,8 @@
-#ifndef UNK_PAIR32_H
-#define UNK_PAIR32_H
-
+#pragma once
 #include "types.h"
 
-// two words copied from a constant table
+// Two words copied as one object (ldm/stm), e.g. by sub_main_004F2BFC.
 struct Unk_Pair32 {
-    u32 m_a;
-    u32 m_b;
+    u32 m_0;
+    u32 m_4;
 };
-
-#endif
