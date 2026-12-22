@@ -14575,7 +14575,7 @@ DllSequence,000009A8,code.bin,003617D8,00361A10,sub_00361A10,anon,moved
 DllSequence,000009B0,code.bin,00398FC0,0039924C,sub_0039924C,anon,moved
 DllSequence,000009B8,code.bin,00372748,003729D4,_ZN3gfl3grp3g3d10H3dCommand10EndCommandEv,anon,moved
 DllSequence,000009C0,code.bin,00372728,003729B4,_ZN3gfl3grp3g3d10H3dCommand13WriteCommand1Ejjjj,anon,moved
-DllSequence,000009C8,code.bin,0037A14C,0037A3D8,sub_0037A3D8,anon,moved
+DllSequence,000009C8,code.bin,0037A14C,0037A3D8,_ZN24Unk_main_vtable_005DDB28D1Ev,anon,moved
 DllSequence,000009D0,code.bin,00370778,00370A04,sub_00370A04,anon,moved
 DllSequence,000009D8,code.bin,004720AC,004722A8,sub_004722A8,anon,moved
 DllSequence,000009E0,code.bin,0046FA5C,0046FC58,sub_main_0046FC58,anon,moved

@@ -13,7 +13,7 @@ public:
     Unk_main_vtable_005DC170(u32 a1, u32 a2);  // ctor code.bin:00328FB8
     virtual ~Unk_main_vtable_005DC170();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3();  // slot 3
+    virtual void vf3(u32 a1);  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
@@ -28,7 +28,7 @@ public:
     u8 unk_14[0x18];
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 3 fn
+    void *m_34;  // +0x34, 3 fn
     u8 unk_38[0x15];
     u8 m_4d;  // +0x4d, 1 fn
     u8 unk_4E[0x2];
