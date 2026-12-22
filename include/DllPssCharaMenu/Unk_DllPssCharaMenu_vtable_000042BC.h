@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPSSCHARAMENU_VTABLE_000042BC_H
 
 #include "types.h"
+struct Unk_DllPssCharaMenu_vtable_000042BC_4;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPssCharaMenu_vtable_000042BC_Poly {
@@ -32,7 +33,7 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual ~Unk_DllPssCharaMenu_vtable_000042BC();  // slots 10,11
-    void * m_4;  // +0x4, 9 fn
+    Unk_DllPssCharaMenu_vtable_000042BC_4 *m_4;  // +0x4, 9 fn
     u8 m_8;  // +0x8, 7 fn
     u8 unk_9[0x3];
     u32 m_c;  // +0xc, 7 fn

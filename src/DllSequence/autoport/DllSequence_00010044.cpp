@@ -12,7 +12,7 @@ extern "C" int sub_DllSequence_000005E0(...);
 extern "C" void sub_DllSequence_00010044(u8 *param_1)
 
 {
-  sub_DllSequence_000005C8(*(undefined4 *)(param_1 + 0x34),0);
+  sub_DllSequence_000005C8(*(void **)(param_1 + 0x34),0);
   if (*(int *)(param_1 + 0x30) == -1) {
     *(undefined4 *)(param_1 + 0x30) = *(undefined4 *)(*(u8 **)(param_1 + 0xc) + 0x18);
   }

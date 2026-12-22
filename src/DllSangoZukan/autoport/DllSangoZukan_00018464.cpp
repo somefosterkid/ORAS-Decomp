@@ -96,7 +96,7 @@ extern "C" void sub_DllSangoZukan_00018464(u8 *arg0, s32 arg1, s32 arg2, s32 arg
     if (arg3 != 0) {
         sub_DllSangoZukan_00000AB8(M2C_FIELD(arg0, s32 *, 0x218), arg2, 1);
     } else {
-        sub_DllSangoZukan_00000AC0(M2C_FIELD(arg0, s32 *, 0x218), arg2, 1);
+        sub_DllSangoZukan_00000AC0(M2C_FIELD(arg0, void **, 0x218), arg2, 1);
     }
     sub_DllSangoZukan_00000400(M2C_FIELD(arg0, s32 *, 0x218), arg2, arg3);
     temp_r0 = sub_DllSangoZukan_000002E0(M2C_FIELD(arg0, s32 *, 0x30), arg1);

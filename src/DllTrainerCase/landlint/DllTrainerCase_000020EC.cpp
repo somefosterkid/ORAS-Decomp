@@ -86,6 +86,6 @@ typedef s64 M2C_UNK64;
 
 // the function after this one (a tail call the linker made a NOP)
 
-extern "C" s32 sub_DllTrainerCase_000020EC(s32 arg0) {
+extern "C" s32 sub_DllTrainerCase_000020EC(u8 *arg0) {
     return sub_DllTrainerCase_000020F4(arg0, 5);
 }
