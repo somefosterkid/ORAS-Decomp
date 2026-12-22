@@ -364,7 +364,6 @@ void f_DllBattle_000500D4(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, u32 v
 void f_DllBattle_0007CBA0(u32* value, u8 by);
 u32 f_DllBattle_0001E624(Btl_MonCtx* flow);
 u32 f_DllBattle_00001ED8(u32 item);
-void f_DllBattle_000CCF84();
 extern u8 data_DllBattle_000DCDE2[];
 extern u16 data_DllBattle_000DEB9C[];
 extern u8 data_DllBattle_000DCDF2[];
