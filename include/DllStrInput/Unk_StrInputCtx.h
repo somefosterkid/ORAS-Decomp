@@ -14,13 +14,30 @@ struct StrInputBufA {
     StrInputOwned *m_obj10;  // +0x10
     s32 m_14;                // +0x14
 };
+// the software keyboard's caret (positions in characters)
+struct StrInputCaret {
+    u8 m_00[0x12];
+    u16 m_12;                // +0x12: the two ends of the selection
+    u16 m_14;
+    u16 m_16;                // +0x16
+    u8 m_18[2];
+    u16 m_1a;                // +0x1A
+};
+struct StrInputLangEntry {
+    u32 m_0;
+    u32 m_4;
+    s32 m_8;                 // +0x08: key row of the language
+};
+struct StrInputLangTable {
+    StrInputLangEntry *m_0;
+};
 struct StrInputBufB {
     u8 m_00[0x18];
     void *m_18;              // +0x18
     u8 m_1c[0x21C - 0x1C];
     StrInputOwned *m_21c;    // +0x21C
-    u8 m_220[4];
-    void *m_224;             // +0x224
+    StrInputLangTable *m_220;   // +0x220
+    StrInputCaret *m_224;    // +0x224
 };
 // g6t997 (0x00002F90): one key page of the keyboard: the character of each key
 struct StrInputPage {
@@ -50,11 +67,21 @@ struct StrInputHolder {
     u16 m_e;                 // +0x0E
     u16 m_10;                // +0x10
     u16 m_12[3];             // +0x12: characters to insert at once (see 0x000037C0)
-    u8 m_18[0x28 - 0x18];
+    u8 m_18[0x24 - 0x18];
+    u8 m_24;                 // +0x24: set while a redraw is due
+    u8 m_25[0x28 - 0x25];
     void *m_28;              // +0x28: the software keyboard (0x00000248 / 0x000003C0)
 };
+struct StrInputPoint {
+    s32 x;
+    s32 y;
+};
+struct StrInputWork {
+    void *m_0;
+    StrInputPoint m_4;       // +0x04
+};
 struct StrInputInner {
-    void **m_0;              // +0x00 (+0x04 in the screen)
+    StrInputWork *m_0;                    // +0x00 (+0x04 in the screen)
     u8 m_04[0x18 - 0x04];
     u32 m_18;                // +0x18
     u8 m_1c[0x24 - 0x1C];

@@ -68,3 +68,55 @@ static inline void ClearMarks(StrInputHolder *h)
         sub_DllStrInput_00002E9C(h->m_a, 3, i, 0);
     }
 }
+extern "C" s32 sub_DllStrInput_00000180(void);
+extern "C" void sub_DllStrInput_00000220(void *lyt, s32 group, s32 pane, s32 on, s32 reset);
+extern "C" void sub_DllStrInput_00000228(u32 sound, u32 a1, s32 a2, u32 a3);
+extern "C" u32 sub_DllStrInput_00000230(void *input);
+extern "C" u32 sub_DllStrInput_00000238(StrInputOwned *obj);
+extern "C" s32 sub_DllStrInput_00000240(void *input, u8 key);
+extern "C" void sub_DllStrInput_00000250(void *lyt, s32 group, s32 pane, s32 frame);
+extern "C" s32 sub_DllStrInput_00000258(void *input);
+extern "C" void sub_DllStrInput_00000260(void);
+extern "C" s32 sub_DllStrInput_00000650(StrInputScreen *self);
+extern "C" s32 sub_DllStrInput_00000734(StrInputScreen *self);
+extern "C" u32 sub_DllStrInput_00001600(StrInputScreen *self, u32 code);
+extern "C" void sub_DllStrInput_000023EC(StrInputScreen *self, s32 mode);
+extern "C" u32 sub_DllStrInput_000035D0(StrInputBufB *b, u32 key);
+extern "C" void sub_DllStrInput_00003684(StrInputScreen *self, u32 kana, u32 key);
+extern "C" void sub_DllStrInput_0000424C(StrInputScreen *self);
+extern "C" void sub_DllStrInput_000054B0(StrInputBufA *a, s32 group, s32 anim, u16 count, s32 pending);
+extern "C" void sub_DllStrInput_00005690(StrInputBufA *a, StrInputPoint at, u8 *ctx);
+extern "C" u32 sub_DllStrInput_00006038(StrInputBufB *b);
+extern "C" u32 sub_DllStrInput_000037C0(StrInputScreen *self);
+extern "C" u32 sub_DllStrInput_000039D4(StrInputScreen *self);
+
+// characters typed before the first empty one
+static inline u32 TextLength(StrInputScreen *self)
+{
+    u32 n;
+    u32 max = self->m_in.m_max;
+    for (n = 0; n < max; n++) {
+        if (self->m_in.m_chars[n] == 0) {
+            break;
+        }
+    }
+    return n;
+}
+// play the press animation of a key pane
+static inline void PressPane(StrInputBufA *a, s32 group, s32 pane)
+{
+    sub_DllStrInput_00000250(a->m_4, group, pane, 0);
+    sub_DllStrInput_00000220(a->m_4, group, pane, 1, 1);
+}
+// pass the software keyboard's own input on
+static inline void TakeKeyboardText(StrInputScreen *self)
+{
+    switch (sub_DllStrInput_00000180()) {
+    case 8:
+        sub_DllStrInput_000039D4(self);
+        break;
+    case 1:
+        sub_DllStrInput_000037C0(self);
+        break;
+    }
+}
