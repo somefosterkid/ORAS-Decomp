@@ -56,9 +56,10 @@ public:
     u32 m_180;  // +0x180, 1 fn
     void *m_184;  // +0x184, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_188;  // +0x188, 1 fn
-    u8 unk_18C[0x69];
+    u8 unk_18C[0x68];
+    s8 m_1f4;  // +0x1f4, set by 0x00387DD0
     u8 m_1f5;  // +0x1f5, 1 fn
-    u8 unk_1F6[0x1];
+    s8 m_1f6;  // +0x1f6, a flag set by 0x00387AC4, read signed by 0x004CB6F0
     u8 m_1f7;  // +0x1f7, 2 fn
     Unk_main_vtable_005DBC74_Poly *m_1f8;  // +0x1f8, 1 fn, slots called 0xc
     u32 m_1fc;  // +0x1fc, 1 fn
