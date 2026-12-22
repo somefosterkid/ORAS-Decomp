@@ -352,6 +352,9 @@ void f_DllBattle_00050374(u8 condition, Unk_DllBattle_PokeParam* pokemon, Btl_Co
 u32 f_DllBattle_00050780(Unk_DllBattle_PokeParam* pokemon);
 u32 f_DllBattle_000655BC(u32 type, u32 value);
 void f_DllBattle_000C4D28(Btl_MonCtx* flow, u8* kind, u8* value);
+void f_DllBattle_000500D4(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, u32 value, u32 flag);
+void f_DllBattle_0007CBA0(u32* value, u8 by);
+u32 f_DllBattle_0001E624(Btl_MonCtx* flow);
 extern u8 data_DllBattle_000DCDF2[];
 extern u16 data_DllBattle_000DED18[];
 extern u16 data_DllBattle_000DED28[];
