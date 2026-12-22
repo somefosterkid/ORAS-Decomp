@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_Tiny65.h"
+#include "gfl/grp/RenderTargetController.h"
 #include "main/Unk_0014D580.h"
 #include "iface/Unk_iface_btl_app_IWazaInfo.h"
 
@@ -41,7 +42,7 @@ public:
     u32 m_d8;  // +0xd8, 1 fn
     u8 m_dc;  // +0xdc, 1 fn
     u8 unk_DD[0x3];
-    Unk_0014D580 *m_e0;  // +0xe0, 5 fn
+    gfl::grp::RenderTargetController *m_e0;  // +0xe0, 5 fn
     u32 m_e4;  // +0xe4, 2 fn
     Unk_DllBattle_vtable_000E5BC8_Poly *m_e8;  // +0xe8, 4 fn, slots called 0x4
     Unk_Tiny65_E *m_ec;  // +0xec, 4 fn
@@ -54,7 +55,7 @@ public:
     u8 unk_FA[0x2];
     u32 m_fc;  // +0xfc, 1 fn
     u8 unk_100[0x4];
-    u8 m_104;  // +0x104, 1 fn
+    s8 m_104;  // +0x104, 1 fn
     u8 m_105;  // +0x105, 1 fn
 };
 

@@ -29,7 +29,7 @@ struct Unk_DllBattle_vtable_000E5E8C_Poly {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12(u32 a1);
-    virtual void vf13(u32 a1);
+    virtual s32 vf13();
 };
 
 struct Unk_DllBattle_vtable_000E5E8C_Slot {
