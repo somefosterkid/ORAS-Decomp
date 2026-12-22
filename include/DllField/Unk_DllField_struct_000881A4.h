@@ -4,7 +4,10 @@
 
 #include "types.h"
 
+class Unk_DllSequence_vtable_00019558;
+
 struct Unk_DllField_struct_000881A4 {
+    ~Unk_DllField_struct_000881A4();  // DllField:0x000881A4; +0x20 of the events 00107754 and 00107878 (g6t1364)
     u32 m_0;  // +0x0, classgrow: game access sites
     u32 m_4;  // +0x4, classgrow: game access sites
     void *m_8;  // +0x8, classgrow: game access sites

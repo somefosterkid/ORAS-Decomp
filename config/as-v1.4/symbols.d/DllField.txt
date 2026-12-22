@@ -38,3 +38,4 @@ _ZTV15Unk_FieldHold20ILi9EE = DllField:0x0010AA48
 _ZTV17Unk_FieldDerivedA = DllField:0x0010AC6C
 _ZN24Unk_main_vtable_005DCCE8D2Ev = DllField:0x00000258
 __aeabi_vec_dtor = DllField:0x00000720
+_ZN28Unk_DllField_struct_000881A4D1Ev = DllField:0x000881A4
