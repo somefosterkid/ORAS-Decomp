@@ -6,7 +6,7 @@
 
 // An orbiting view point built from a matrix, two angles and a distance (names are guesses).
 
-struct Unk_SinCosPair {
+struct Unk_AngleSinCos {
     f32 sin;
     f32 cos;
 };
@@ -29,7 +29,7 @@ struct Unk_OrbitView {
 
 const Unk_Mtx34* sub_0017A428();
 extern "C" void sub_main_00164584(f32 angle, f32* sinOut, f32* cosOut);
-extern "C" void sub_main_003A8C24(Unk_SinCosPair rot, Unk_Mtx34* m);
-extern "C" void sub_main_003A8BC0(Unk_SinCosPair rot, Unk_Mtx34* m);
+extern "C" void sub_main_003A8C24(Unk_AngleSinCos rot, Unk_Mtx34* m);
+extern "C" void sub_main_003A8BC0(Unk_AngleSinCos rot, Unk_Mtx34* m);
 
 #endif
