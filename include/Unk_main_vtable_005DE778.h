@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DE48C.h"
+struct Unk_main_vtable_005DE778_30;
 
 
 class Unk_main_vtable_005DEBD8;
@@ -21,7 +22,7 @@ public:
     u8 unk_4[0x24];
     Unk_main_vtable_005DEBD8 *m_28;  // +0x28, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     void * m_2c;  // +0x2c, 3 fn
-    void * m_30;  // +0x30, 2 fn
+    Unk_main_vtable_005DE778_30 *m_30;  // +0x30, 2 fn
     u8 m_34;  // +0x34, 1 fn
     u8 unk_35[0x3];
     u32 m_38;  // +0x38, 1 fn

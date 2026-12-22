@@ -1,8 +1,11 @@
-//! 0x00302BC0 sub_main_00302BC0
+//@flags: fpreg
+//! 0x003C8878 sub_main_003C8878
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
+typedef double f64;
+#include "glob/Unk_data_00586AE8.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -47,8 +50,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -83,7 +84,33 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
+#include "Unk_KeyForward_00580400.h"
+extern "C" Unk_data_00586AE8 data_00586AE8[];
 
-extern "C" s32 sub_main_00302BC0(void) {
+extern "C" s32 sub_main_003C8878(u32 arg0, u32 arg1) {
+    u32 var_r0;
+
+    var_r0 = arg0;
+    if (var_r0 >= 3U) {
+        sub_00126174(0, 0, 0);
+        var_r0 = 0;
+    }
+    switch (arg1) {
+    case 0:
+        return data_00586AE8[var_r0].unk_5[0] == 0x20;
+    case 1:
+        return data_00586AE8[var_r0].unk_5[1] == 0x20;
+    case 2:
+        return data_00586AE8[var_r0].unk_5[2] == 0x20;
+    case 3:
+        return data_00586AE8[var_r0].unk_5[4] == 0x20;
+    case 4:
+        return data_00586AE8[var_r0].unk_5[5] == 0x20;
+    case 5:
+        return data_00586AE8[var_r0].unk_5[3] == 0x20;
+    default:
+        sub_00126174(0, 0, 0);
+        break;
+    }
     return 0;
 }

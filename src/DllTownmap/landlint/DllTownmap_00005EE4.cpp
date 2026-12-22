@@ -1,6 +1,7 @@
-//! 0x00300D8C sub_main_00300D8C
+//! DllTownmap:0x00005EE4 sub_DllTownmap_00005EE4
 #include "types.h"
-#include "main/sub_main_00300D78.h"
+#include "DllTownmap/Unk_DllTownmap_vtable_0000F5CC.h"
+#include "DllTownmap/Unk_Spot5EE4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -82,7 +83,11 @@ typedef s64 M2C_UNK64;
 
 
 
-
-extern "C" void sub_main_00300D8C(void) {
-    sub_main_00300D78();
+extern "C" Unk_Spot5EE4 *sub_DllTownmap_00005EE4(Unk_DllTownmap_vtable_0000F5CC *self, s32 id) {
+    for (u32 i = 0; i < self->m_b2; i++) {
+        if (((Unk_Spot5EE4 *)self->m_ac)[i].m_id == id) {
+            return &((Unk_Spot5EE4 *)self->m_ac)[i];
+        }
+    }
+    return 0;
 }

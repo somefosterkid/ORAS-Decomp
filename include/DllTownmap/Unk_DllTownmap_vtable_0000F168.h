@@ -27,7 +27,7 @@ struct TownmapShared {
 
 // Object of 0x70 bytes made by Unk_DllTownmap_vtable_0000F488::vf2; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F168 {
-    Unk_DllTownmap_vtable_0000F168(float f, const TownmapShared* shared) {
+    Unk_DllTownmap_vtable_0000F168(void* param, const TownmapShared* shared) {
         m_3c = shared->m_base + 0x13140;
         m_40 = shared->m_table;
         m_44 = shared->m_1f0;
@@ -42,7 +42,7 @@ struct Unk_DllTownmap_vtable_0000F168 {
         m_54 = 0;
         m_buf18 = 0;
         m_1c = 0;
-        m_f4 = f;
+        m_param = param;
         m_38 = 0;
         m_6c = 0;
         m_state = 0;
@@ -50,7 +50,7 @@ struct Unk_DllTownmap_vtable_0000F168 {
     }
     virtual ~Unk_DllTownmap_vtable_0000F168();
     typedef int (Unk_DllTownmap_vtable_0000F168::*StepFn)();
-    float m_f4;
+    void* m_param;
     int m_state;
     u32 m_c;
     u32 m_10;

@@ -23,7 +23,8 @@ struct Btl_Request {
     u32 unk_0 : 23;
     u32 unk_0_23 : 1;
     u32 unk_0_24 : 1;
-    u32 unk_0_25 : 7;
+    u32 unk_0_25 : 1;
+    u32 unk_0_26 : 6;
 };
 
 struct Btl_RequestBytes : Btl_Request {
@@ -37,6 +38,10 @@ struct Btl_RequestValue : Btl_Request {
     u16 unk_4;
     u8 unk_6;
     u8 unk_7;
+};
+
+struct Btl_RequestFlags : Btl_Request {
+    u32 unk_4;
 };
 
 struct Btl_RequestText : Btl_Request {
@@ -70,7 +75,10 @@ struct Btl_RequestCondition : Btl_Request {
     u8 unk_D;
     u8 unk_E;
     u8 unk_F;  // the pokemon
-    u32 unk_10;
+    union {
+        u32 unk_10;
+        u8 unk_10_byte;  // some handlers store the low byte only
+    };
     Btl_Text text;
 };
 
@@ -99,12 +107,48 @@ struct Btl_RequestEffect : Btl_RequestValue {
     Btl_Text text;
 };
 
+struct Btl_RequestAmount : Btl_RequestBytes {  // type 7
+    u32 unk_8[3];
+    u32 unk_14;  // how much
+};
+
 struct Btl_RequestDelayed : Btl_RequestBytes {
     u32 unk_8;
     u32 unk_C;
     u32 unk_10;
     u8 unk_14[4];
     u8 unk_18;
+};
+
+struct Btl_RequestSide : Btl_RequestBytes {  // type 0x19
+    Btl_Condition unk_8;
+    u8 unk_C;
+    Btl_Text text;
+};
+
+// a small set of bits: its size in bytes (the count included), then the bits
+struct Btl_BitSet {
+    u8 size;
+    u8 bits[3];
+
+    void Clear() {
+        u8* p = &size;
+        *p = sizeof(Btl_BitSet);
+        u32 n = sizeof(bits);
+        while (n--)
+            *++p = 0;
+    }
+    void Set(u32 bit) {
+        u8 byte = (bit >> 3) + 1;
+        if (byte < size)
+            reinterpret_cast<u8*>(this)[byte] |= 1 << (bit & 7);
+    }
+};
+
+struct Btl_RequestBits : Btl_Request {  // types 0x1a, 0x1b
+    Btl_BitSet set;
+    u8 unk_8;  // the pokemon or side
+    u8 unk_9;
 };
 
 struct Btl_RequestMessage : Btl_Request {
@@ -143,6 +187,53 @@ struct Btl_RequestStages : Btl_Request {
     u8 unk_A;
     u8 unk_B;
     u8 unk_C;
+};
+
+// a change of one of a pokemon's stat stages (guess): the stat, how many pokemon, how far
+struct Btl_RequestRank : Btl_RequestBytes {
+    u32 unk_8;
+    u8 unk_C[10];  // the pokemon
+    u8 unk_16;     // how many of them
+    u8 unk_17;     // how far
+    u8 unk_18;
+    Btl_Text text;
+};
+
+// new values of a pokemon's stats; the low bits of unk_F say which of the four are set (guess)
+struct Btl_RequestStats : Btl_Request {
+    u16 unk_4;
+    u16 unk_6;
+    u16 unk_8;
+    u16 unk_A;
+    u8 unk_C;
+    u8 unk_D;
+    u8 unk_E;  // the pokemon
+    u8 unk_F_0 : 1;
+    u8 unk_F_1 : 1;
+    u8 unk_F_2 : 1;
+    u8 unk_F_3 : 1;
+    u8 unk_F_4 : 4;
+    Btl_Text text;
+};
+
+struct Btl_RequestBytesValueText : Btl_RequestBytes {
+    u32 unk_8;
+    union {
+        Btl_Text text;
+        struct {  // the same words, where a handler fills them itself
+            u16 unk_C;
+            u16 unk_E_0 : 14;
+            u16 unk_E_14 : 2;
+            u32 unk_10;
+        };
+    };
+    u8 unk_1C[0x14];
+    u8 unk_30;
+};
+
+struct Btl_RequestListText : Btl_RequestBytes {
+    u8 unk_8[8];
+    Btl_Text text;
 };
 
 // the pokemon of an area, and those of them that were chosen (guess)
@@ -220,7 +311,7 @@ u32 f_DllBattle_0004FF5C(Btl_MonCtx* flow);
 u32 f_DllBattle_00050648(Btl_MonCtx* flow);
 u8* f_DllBattle_0005070C(Btl_MonCtx* flow, u32 size);
 u32 f_DllBattle_000509B4(Btl_MonCtx* flow, u8 pokemon);
-u32 f_DllBattle_00050AB4(Btl_MonCtx* flow, u8 pokemon);
+u8 f_DllBattle_00050AB4(Btl_MonCtx* flow, u8 pokemon);
 u8 f_DllBattle_00051284(Btl_MonCtx* flow, u8 position);  // the pokemon there
 u32 f_DllBattle_0006B98C(Btl_MonCtx* flow);
 void f_DllBattle_00071F64(Btl_MonCtx* flow, u8 effect, u8 position);
@@ -261,6 +352,54 @@ u32 f_DllBattle_00077FC4(Btl_MonCtx* flow, u8 pokemon, u16 move);
 u32 f_DllBattle_000AD850(u32 move);
 void f_DllBattle_000003A8(u32, u32, u32);
 u32 f_DllBattle_0004FE60(Btl_MonCtx* flow, u8 pokemon);
+void f_DllBattle_000508A8(Btl_Rec38* factor);
+u32 f_DllBattle_0007A8BC(Unk_DllBattle_PokeParam* pokemon, u32 type);  // one of its values
+u32 f_DllBattle_0006D410(Btl_MonCtx* flow, Unk_DllBattle_PokeParam* user, u32 value);
+u32 f_DllBattle_0004FF6C(Btl_MonCtx* flow, u8 pokemon);
+u32 f_DllBattle_0004F808(Btl_MonCtx* flow, u8 pokemon);
+u32 f_DllBattle_0004FEDC(Btl_MonCtx* flow, u8 pokemon);
+u32 f_DllBattle_0005A35C(Unk_DllBattle_PokeParam* pokemon);
+u32 f_DllBattle_000D22AC(Unk_DllBattle_PokeParam* pokemon, u32 value);
+u16 f_DllBattle_000D22EC(Unk_DllBattle_PokeParam* pokemon);
+u32 f_DllBattle_000AD9A0(u32 move);
+s32 f_DllBattle_0004FA68(Unk_DllBattle_PokeParam* pokemon, u32 value);
+Btl_Condition f_DllBattle_0004FD78(u32 turns);
+u32 f_DllBattle_00078818(Unk_DllBattle_PokeParam* pokemon, u32 a, u32 b);
+u32 f_DllBattle_0005CCC4(Unk_DllBattle_PokeParam* pokemon);
+u32 f_DllBattle_0005066C(Btl_MonCtx* flow, u8 pokemon, u32 value);
+u32 f_DllBattle_0004F7EC(Btl_MonCtx* flow);
+void f_DllBattle_0004FBEC(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work, u32, u32, u32, u32);
+u32 f_DllBattle_0004F328(Btl_MonCtx* flow, u8 pokemon, u32 value);
+u32 f_DllBattle_0004F6B4(Btl_MonCtx* flow, u8 pokemon, u32* out);
+u32 f_DllBattle_0001D8D8(Btl_MonCtx* flow, u8 pokemon);
+u32 f_DllBattle_000004A0(u32 move, u32 value);
+u32 f_DllBattle_000D2064(Unk_DllBattle_PokeParam* pokemon, u32 value);
+bool f_DllBattle_0004F734(Btl_MonCtx* flow);
+void f_DllBattle_0006E128(Btl_MonCtx* flow, u8 pokemon, u32, u32);
+u32 f_DllBattle_0004F7F8(u32 value);
+u32 f_DllBattle_000D20C4(Unk_DllBattle_PokeParam* pokemon);
+u32 f_DllBattle_00000838(u32 item);
+u32 f_DllBattle_00000830(u32 item);
+u32 f_DllBattle_00050060(Unk_DllBattle_PokeParam* pokemon, u32 value);
+u32 f_DllBattle_00080230(u32 value);
+
+// Callees of the handlers typed from matched drafts.
+u32 f_DllBattle_00000420(u32 value, u32 by);
+u32 f_DllBattle_00025F9C(Btl_MonCtx* flow, u8 pokemon, u8 slot, u32 value);
+bool f_DllBattle_000502B0(Btl_MonCtx* flow, u32 value);
+void f_DllBattle_00050374(u8 condition, Unk_DllBattle_PokeParam* pokemon, Btl_Condition* out, u8 value);
+u32 f_DllBattle_00050780(Unk_DllBattle_PokeParam* pokemon);
+u32 f_DllBattle_000655BC(u32 type, u32 value);
+void f_DllBattle_000C4D28(Btl_MonCtx* flow, u8* kind, u8* value);
+void f_DllBattle_000500D4(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, u32 value, u32 flag);
+void f_DllBattle_0007CBA0(u32* value, u8 by);
+u32 f_DllBattle_0001E624(Btl_MonCtx* flow);
+u32 f_DllBattle_00001ED8(u32 item);
+extern u8 data_DllBattle_000DCDE2[];
+extern u16 data_DllBattle_000DEB9C[];
+extern u8 data_DllBattle_000DCDF2[];
+extern u16 data_DllBattle_000DED18[];
+extern u16 data_DllBattle_000DED28[];
 }
 
 #endif

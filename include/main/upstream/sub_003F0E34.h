@@ -3,6 +3,7 @@
 
 // from lovinitvernon/oras-decomp (CC0), src/main/unsorted/sub_003F0E34.cpp: the classes of that file; names are guesses
 #include "types.h"
+#include "game/Unk_GameData3F0E34.h"
 
 // Names, types and fields are guesses; offsets are from the binary.
 struct Unk_Local3F0E34 {
@@ -15,7 +16,7 @@ struct Unk_Sub3F0E34 {
 };
 
 struct Unk_GameManager3F0E34 {
-    u8* m_gameData;        // +0x00
+    Unk_GameData3F0E34* m_gameData;   // +0x00
     u8 m_04[0x10];
     void* m_14;            // +0x14
     u8 m_18[0x1C];

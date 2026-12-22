@@ -5,6 +5,8 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
 
+void sub_003016E0(void* dst, u32 size);  // clears size bytes (code.bin:003016E0)
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPuzzle_vtable_0000F530_Poly {
     virtual void vf0();
