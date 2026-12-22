@@ -126,7 +126,7 @@ struct nw_CurveKey32B {
     u8 m_mid;         // low nibble: top of the value, high nibble: bottom of the slope
     s8 m_slopeHi;
 
-    u32 Value() const { return m_valueLo + ((m_mid & 0xF) << 8); }
+    __forceinline u32 Value() const { return m_valueLo + ((m_mid & 0xF) << 8); }
     s32 Slope() const { return (m_slopeHi << 4) + (m_mid >> 4); }
 };
 
