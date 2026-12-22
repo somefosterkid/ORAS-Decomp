@@ -1,1 +1,2 @@
 _ZN24Unk_main_vtable_005DCCE8D2Ev = DllPssMainMenu:0x000003F0
+_ZN26Unk_DllPssMainMenu_Member8D1Ev = DllPssMainMenu:0x000002A0
