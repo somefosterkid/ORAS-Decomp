@@ -8,8 +8,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_000079FC_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2);
+    virtual ~Unk_DllPoke3SelectVtable_000079FC_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
 };
@@ -19,6 +18,7 @@ struct Unk_DllPoke3SelectVtable_000079FC_Poly {
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 //   base ...::Listener at +0x74
 // secondary vptr at +0x74 (vtable DllPoke3Select:00007A3C, 2 slots)
+struct Unk_main_sub_00371E20;
 class Unk_DllPoke3SelectVtable_000079FC : public Unk_main_vtable_005DCCE8, public Unk_iface_app_poke3select_upper_PokeModel_Listener {
 public:
     virtual void vf0();  // slot 0
@@ -47,7 +47,7 @@ public:
     u8 unk_B6[0x32];
     f32 m_e8;  // +0xe8, 1 fn
     u32 m_ec;  // +0xec, 1 fn
-    u32 m_f0;  // +0xf0, 3 fn
+    Unk_main_sub_00371E20 *m_f0;  // +0xf0, 3 fn
 };
 
 // 32-bit layout: at least 0xf4 bytes (highest member seen); allocation sites disagree or are absent
