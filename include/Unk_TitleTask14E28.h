@@ -28,5 +28,5 @@ extern "C" void sub_DllTitle_00000188(Unk_TitleTask14E28 *self);
 extern "C" void sub_DllTitle_000001E0(s64 ns);
 extern "C" void sub_DllTitle_000002D8(Unk_TitleThread14E28 *thread);
 extern "C" void sub_DllTitle_00012560(Unk_TitleTask14E28 *self);
-extern "C" u8 sub_DllTitle_0001CFA0(void *source);
+extern "C" u32 sub_DllTitle_0001CFA0(void *source, s32 a, s32 b);
 #endif
