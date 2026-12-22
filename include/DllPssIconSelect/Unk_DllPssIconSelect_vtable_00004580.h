@@ -30,6 +30,7 @@ struct Unk_DllPssIconSelect_vtable_000044C8 : Unk_DllPssIconSelect_Iface0, Unk_D
     u8 m_486;
     u8 unk_487;
     Unk_DllPssIconSelect_vtable_000044C8(Unk_PssConfig_Source* src);
+    virtual ~Unk_DllPssIconSelect_vtable_000044C8();  // DllPssIconSelect:00000F94 is the deleting one
     void f_DllPssIconSelect_0000064C();
 };
 
