@@ -41,7 +41,7 @@ public:
     Unk_DllContest_152D0_List* m_list10;
     void* m_buffers14[3];
     Unk_DllContest_152D0_Part* m_part20;
-    Unk_DllBattleVideoPlayer_Plain* m_object24;
+    Unk_Tiny65_E* m_object24;
     u8 m_flag28;
     u8 unk_29[0x3];
     u32 m_2c;  // +0x2c, classgrow: game access sites

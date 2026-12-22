@@ -5,7 +5,7 @@
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-extern "C" int sub_DllBox_00000398(int, int, int, float *);
+extern "C" int sub_DllBox_00000398(void *, int, int, float *);
 extern "C" void sub_DllBox_0000E880(Unk_DllBox_struct_0000CE78 *param_1, int param_2, int param_3) {
   Vec3 vStack_18;
   

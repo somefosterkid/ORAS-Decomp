@@ -1,2 +1,1 @@
 # DllBattleVideoPlayer: names for match.py (tools/g6/symbols.py add)
-_ZN30Unk_DllBattleVideoPlayer_PlainD1Ev = DllBattleVideoPlayer:0x00000760

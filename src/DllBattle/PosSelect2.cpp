@@ -8,7 +8,7 @@ void Unk_DllBattle_vtable_000E5A9C::vf3() {
         Begin();
         return;
     case 1:
-        if (m_fa >= 0x1a || sub_004C69D4(&unk_4, m_e8, m_fa)) {
+        if (m_fa >= 0x1a || sub_004C69D4(Lyt(), m_e8, m_fa)) {
             m_f8 = m_f9;
         }
         return;

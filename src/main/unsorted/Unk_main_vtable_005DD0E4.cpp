@@ -1,3 +1,4 @@
+#include "proto/sub_00139404.h"
 #include "Unk_main_vtable_005DD0E4.h"
 #include "proto/sub_00372174.h"
 #include "main/sub_main_004C8FC4.h"
@@ -26,7 +27,6 @@ void Unk_main_vtable_005DD0E4::sub_0034AD54(int row) {
     GetView()->sub_0014D580(id);
 }
 
-void sub_00139404(void *, u32);
 
 //! 0x0034ADD4 Unk_main_vtable_005DD0E4D1Ev
 // D0 (0x0034AD9C): pool-load scheduling differs by 5 words, left unmatched

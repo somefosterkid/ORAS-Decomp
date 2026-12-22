@@ -19,10 +19,11 @@ struct Unk_ContestStepTarget {
     u32 m_18;
 };
 
+// One 16-byte entry of the table at +0x74; +8 is a flag word.
 struct Unk_ContestStepEntry {
-    u32 unk_0[2];
+    u8 unk_0[8];
     u32 m_flags;
-    u32 unk_C;
+    u8 unk_C[4];
 };
 
 struct Unk_ContestStepTask {

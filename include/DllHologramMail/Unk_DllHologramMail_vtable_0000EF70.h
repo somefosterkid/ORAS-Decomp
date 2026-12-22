@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000EF70_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllHologramMail_vtable_0000EF70_Poly {
@@ -50,7 +51,7 @@ public:
     u8 unk_3B[0x1];
     Unk_DllHologramMail_vtable_0000EF70_Item* m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 2 fn
-    u32 m_44[2];  // +0x44
+    Unk_0014D580 *m_44[2];  // +0x44
     Unk_DllHologramMail_vtable_0000EF70_Item* m_4c[2];  // +0x4c
 };
 

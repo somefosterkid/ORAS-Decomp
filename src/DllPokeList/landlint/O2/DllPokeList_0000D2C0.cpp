@@ -7,14 +7,14 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPokeList_000001AC(int);
-extern "C" s32 sub_DllPokeList_0000045C(s32, s32 *, int, s32, int, int);
+extern "C" void *sub_DllPokeList_000001AC(int);
+extern "C" void *sub_DllPokeList_0000045C(void *, s32 *, int, s32, int, int);
 
 
 extern s32 data_DllPokeList_000116A8;
 
 extern "C" void sub_DllPokeList_0000D2C0(Unk_DllPokeListVtable_00012ADC *arg0, s32 arg1) {
-    s32 var_r0;
+    void *var_r0;
     s32 heap = arg1;
     s32 *desc = &data_DllPokeList_000116A8;
 

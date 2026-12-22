@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030AA8_H
 
 #include "types.h"
+#include "proto/sub_00139404.h"
 
 // Unk_DllSangoZukan_vtable_00030AA8 (module DllSangoZukan, as-rev2 vtable): generated from the code of its 17 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -47,7 +48,6 @@ struct Unk_DllSangoZukan_Owner {
 };
 
 void sub_003471BC(void* p, s32 a);
-void sub_00139404(void* mgr, u32 handle);
 #include "proto/sub_00372174.h"
 void sub_00139DA4(void* p);
 

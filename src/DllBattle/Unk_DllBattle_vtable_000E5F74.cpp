@@ -1,6 +1,6 @@
 #include "DllBattle/Unk_DllBattle_vtable_000E5F74.h"
-#include "DllBattle/sub_DllBattle_000016C0.h"
-#include "DllBattle/sub_DllBattle_000016C8.h"
+#include "proto/sub_00139404.h"
+#include "proto/sub_00372174.h"
 #include "proto/sub_DllBattle_00000190.h"
 #include "proto/sub_DllBattle_00000218.h"
 #include "proto/sub_DllBattle_00057BE4.h"
@@ -18,18 +18,18 @@ Unk_DllBattle_vtable_000E5F74::~Unk_DllBattle_vtable_000E5F74() {
     if (m_d0 != 0) {
         m_d0->~Unk_DllBattle_vtable_000E5F74_Poly();
     }
-    u32 h = self->m_1c;
-    sub_DllBattle_000016C0(h, self->m_e0);
-    sub_DllBattle_000016C8(h, self->m_e4);
+    void *h = self->m_1c;
+    sub_00139404(h, self->m_e0);
+    sub_00372174(h, self->m_e4);
     sub_DllBattle_00057BE4(self);
-    sub_DllBattle_000016C8(self->m_1c, self->m_2c);
+    sub_00372174(self->m_1c, self->m_2c);
     ReleaseHandle28(self);
     if (self->m_30 != 0xFFFF) {
-        sub_DllBattle_000016C8(self->m_1c, self->m_30);
+        sub_00372174(self->m_1c, self->m_30);
         self->m_30 = 0xFFFF;
     }
     sub_DllBattle_00000190();
     sub_DllBattle_00000218();
 }
-static inline void ReleaseHandle28(Unk_DllBattle_vtable_000E5F74* self) { sub_DllBattle_000016C8(self->m_1c, self->m_28); }
+static inline void ReleaseHandle28(Unk_DllBattle_vtable_000E5F74* self) { sub_00372174(self->m_1c, self->m_28); }
 
