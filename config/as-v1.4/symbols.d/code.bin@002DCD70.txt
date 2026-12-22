@@ -6,5 +6,6 @@ _ZN14Unk_Obj17CBaseC2EP8Unk_HeapP12Unk_Block0D0j = code.bin:0x002F7D04
 _ZdaPv = code.bin:0x002FF2F8
 __aeabi_idivmod = code.bin:0x0030093C
 __aeabi_vec_delete = code.bin:0x00300BDC
-_ZN22Unk_main_005DBDFC_BaseD1Ev = code.bin:0x00320E58
+__aeabi_memcpy = code.bin:0x00300CDC
 __cxa_guard_acquire = code.bin:0x003031FE
+_ZN22Unk_main_005DBDFC_BaseD1Ev = code.bin:0x00320E58
