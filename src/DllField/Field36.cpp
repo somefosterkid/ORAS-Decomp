@@ -72,13 +72,6 @@ bool f_DllField_000A25C4(int x)
     return x == 4 || x == 0x1C || x == 0x23;
 }
 
-//! DllField:0x0008A7D8 f_DllField_0008A7D8
-void f_DllField_0008A7D8(Unk_F36Scale8* a, s32* x, s32* y)
-{
-    f32 u = a->m_mode == 0 ? a->m_c : a->m_alt;
-    *x = (s32)u;
-    *y = (s32)a->m_scale;
-}
 
 //! DllField:0x0009018C f_DllField_0009018C
 void f_DllField_0009018C(Unk_F36State23C* a, u16 v)
