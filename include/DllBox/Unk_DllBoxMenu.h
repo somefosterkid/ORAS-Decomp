@@ -32,7 +32,8 @@ struct Unk_DllBoxMenuOwner {
     u16 m_30;
 };
 struct Unk_DllBoxSlot {
-    u8 pad_00[0x18];
+    u8 pad_00[0x14];
+    u32 m_14;
     void *m_18;     // g6t900: the state object 0x2A0 reads (AD50)
     u32 m_1c;
     u8 pad_20[4];
@@ -44,9 +45,13 @@ struct Unk_DllBoxMenuView {
     u8 m_08[0x4FC];
     Unk_DllBoxDispatch m_504;
     Unk_DllBoxSink *m_520;
-    u8 pad_524[0x14];
+    u8 pad_524[4];
+    u16 m_528;
+    u16 m_52a;
+    u8 pad_52c[0xC];
     u8 m_538;
-    u8 pad_539[3];
+    u8 m_539;
+    u8 pad_53a[2];
     u32 m_53c;
     u8 pad_540[0x18];
     u32 m_558;
