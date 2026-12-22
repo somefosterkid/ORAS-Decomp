@@ -1,0 +1,2 @@
+_ZN2nn3nex15StepSequenceJob7SetStepERKNS1_4StepE = 0x00178FC0;
+_ZTVN2nn3nex15StepSequenceJob4StepE = 0x005D66C8;
