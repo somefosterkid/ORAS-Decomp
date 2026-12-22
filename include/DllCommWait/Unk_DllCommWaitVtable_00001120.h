@@ -4,17 +4,10 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
+#include "Unk_main_vtable_005DCCE8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllCommWaitVtable_00001120_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6(u32 a1);
-};
+typedef Unk_main_vtable_005DCCE8 Unk_DllCommWaitVtable_00001120_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
 
 // module DllCommWait; vtable of 2 slots
 // RTTI: ...::MainSystem (g6t964: built inline by the Proc ctor DllCommWait:0000085C on the Proc's heap)
@@ -29,6 +22,15 @@ public:
         m_24 = 0;
     }
     virtual ~Unk_DllCommWaitVtable_00001120();  // slots 0,1
+    // Deletes the view and gives back its heap. The destructors (D1, D0) and the update function hold the same code.
+    void ReleaseView()
+    {
+        if (m_4) {
+            delete m_4;
+            m_4 = 0;
+        }
+        m_8.sub_00361208();
+    }
     Unk_DllCommWaitVtable_00001120_Poly *m_4;  // +0x4, 2 fn, slots called 0x18
     Unk_main_vtable_005DD490 m_8;  // +0x8: an app::util::Heap member
     void *m_20;  // +0x20: the Proc's param

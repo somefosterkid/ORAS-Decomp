@@ -3,17 +3,11 @@
 #define INCLUDE_UNK_DLLSTARTMENU_VTABLE_000021F4_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "Unk_main_vtable_005DD490.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllStartMenu_vtable_000021F4_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6(u32 a1);
-};
+typedef Unk_main_vtable_005DCCE8 Unk_DllStartMenu_vtable_000021F4_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
 
 // module DllStartMenu; vtable of 7 slots
 // RTTI: ...::MainSystem
@@ -27,17 +21,22 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllStartMenu_vtable_000021F4();  // slots 5,6
+    // Deletes the view and gives back its heap. The destructors (D1, D0) and the update function hold the same code.
+    void ReleaseView()
+    {
+        if (m_18) {
+            delete m_18;
+            m_18 = 0;
+        }
+        m_heap.sub_00361208();
+    }
     void * m_4;  // +0x4, 1 fn
     u8 unk_8[0x4];
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, 1 fn
     Unk_DllStartMenu_vtable_000021F4_Poly *m_18;  // +0x18, 5 fn, slots called 0x18
-    u8 unk_1C[0x4];
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
-    void * m_28;  // +0x28, 1 fn
-    u8 unk_2C[0x8];
+    Unk_main_vtable_005DD490 m_heap;  // +0x1c: the heap the view is made on (app::util::Heap)
     u8 m_34;  // +0x34, 1 fn
     u8 unk_35[0x3];
     u32 m_38;  // +0x38, 1 fn

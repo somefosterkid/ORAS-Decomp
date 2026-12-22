@@ -34,3 +34,10 @@ void Unk_DllPssFavorite_vtable_00003300::vf2(const Unk_Vec4f* v) {
 void Unk_DllPssFavorite_vtable_00003300::SetMode(u8 mode) {
     m_20->m_28 = mode;
 }
+
+//! DllPssFavorite:0x00000664 _ZN34Unk_DllPssFavorite_vtable_00003300D0Ev
+//! DllPssFavorite:0x000006B8 _ZN34Unk_DllPssFavorite_vtable_00003300D1Ev
+Unk_DllPssFavorite_vtable_00003300::~Unk_DllPssFavorite_vtable_00003300()
+{
+    ReleaseView();
+}

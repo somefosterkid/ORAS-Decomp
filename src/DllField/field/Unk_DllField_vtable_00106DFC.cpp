@@ -59,4 +59,9 @@ void f_DllField_00011094(Unk_DllField_vtable_00106DFC* a)
     }
 }
 
-// 00011278 (D1): 2 words off, the game zeroes m_owned through r1 (ours r0); 8 source forms tried
+//! DllField:0x00011224 _ZN28Unk_DllField_vtable_00106DFCD0Ev
+//! DllField:0x00011278 _ZN28Unk_DllField_vtable_00106DFCD1Ev
+Unk_DllField_vtable_00106DFC::~Unk_DllField_vtable_00106DFC()
+{
+    ReleaseView();
+}

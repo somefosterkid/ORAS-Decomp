@@ -4,19 +4,11 @@
 
 #include "types.h"
 #include "iface/Unk_iface_netapp_gts_GtsSubSystem.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "Unk_main_vtable_005DD490.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllGts_vtable_000208F4_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6(u32 a1);
-    virtual void vf7();
-    virtual void vf8(u32 a1);
-};
+typedef Unk_main_vtable_005DCCE8 Unk_DllGts_vtable_000208F4_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
 
 // module DllGts; vtable of 14 slots
 // RTTI: ...::SelectionMainSystem
@@ -36,6 +28,15 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
+    // Deletes the view and gives back its heap. The destructors (D1, D0) and the update function hold the same code.
+    void ReleaseView()
+    {
+        if (m_20) {
+            delete m_20;
+            m_20 = 0;
+        }
+        m_heap.sub_00361208();
+    }
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
     u32 m_8;  // +0x8, 1 fn
@@ -45,10 +46,7 @@ public:
     u8 unk_18[0x4];
     u32 m_1c;  // +0x1c, classgrow: game access sites
     Unk_DllGts_vtable_000208F4_Poly *m_20;  // +0x20, 4 fn, slots called 0x18,0x20
-    u8 unk_24[0x4];
-    u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0xc];
+    Unk_main_vtable_005DD490 m_heap;  // +0x24: the heap the view is made on (app::util::Heap)
     u8 m_3c;  // +0x3c, 3 fn
     u8 unk_3D[0x3];
     u32 m_40;  // +0x40, classgrow: game access sites

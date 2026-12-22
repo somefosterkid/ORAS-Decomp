@@ -28,8 +28,7 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void Release();  // slot 6
+    virtual ~PartySelectUi();  // slots 5,6 (RTTI app::ui::UIView: the same slots)
     virtual void vf7();
     virtual void vf8();
     u8 m_pad[0x7c - 4];
