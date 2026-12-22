@@ -6,6 +6,14 @@
 
 #include "DllField/Unk_DllField_vtable_00106E1C.h"
 
+// The receiver Poll reports to; only slot 2 is seen.
+class Unk_DllField_CloseSink {
+public:
+    virtual void vf0() = 0;
+    virtual void vf1() = 0;
+    virtual void vf2() = 0;
+};
+
 // Names guessed; only the offsets are the game's.
 class Unk_DllField_vtable_001070FC : public Unk_main_vtable_005DCC40, public Unk_DllField_Interface74 {
 public:
@@ -17,9 +25,13 @@ public:
     virtual void vf10();
     virtual void vf11(u32 a1, u32 a2);
     virtual void vf12();
-    virtual void vf13(u32 a1);
+    virtual bool Poll(void *src);  // slot 13: the override of Unk_DllField_Interface74::Poll (its slot 6)
     virtual void vf14(u32 a1, u32 a2);
-    u8 unk_78[0x3e];  // typeinfer: highest offset the code touches
+    u8 unk_78[0x1];
+    u8 m_79;  // Poll does nothing while it is set
+    u8 unk_7a[0xa];
+    Unk_DllField_CloseSink *m_84;
+    u8 unk_88[0x2e];  // typeinfer: highest offset the code touches
 };
 
 #endif

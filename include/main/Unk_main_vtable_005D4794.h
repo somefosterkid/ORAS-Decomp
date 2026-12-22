@@ -21,7 +21,7 @@ struct Unk_main_vtable_005DE6F4 {
     u32 m_value4;
     u8 m_value8;
     u8 unk_9[3];
-    u32 m_valueC;
+    void *m_valueC;  // the layout (first argument of code.bin 00361A10)
     u32 m_value10;
     void* m_allocation;
     u32 m_value18;
@@ -45,11 +45,12 @@ struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
     virtual u32 vf2();
     virtual void vf3();
     virtual void vf5();
+    u8 unk_20[0xc];
     u16 m_2c;  // +0x2c, classgrow: game access sites
     u8 m_2e;  // +0x2e, classgrow: game access sites
     u8 unk_2F[0x1];
     u8 m_30;  // +0x30, classgrow: game access sites
-    u8 m_31;  // +0x31, classgrow: game access sites
+    s8 m_31;  // +0x31, the page (ldrsb: code.bin 00341AD0)
     u8 unk_32[0x7];
     u8 m_39;  // +0x39, classgrow: game access sites
     u8 m_3a;  // +0x3a, classgrow: game access sites
