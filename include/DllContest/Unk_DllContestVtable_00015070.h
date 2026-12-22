@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLCONTESTVTABLE_00015070_H
 
 #include "types.h"
+#include "iface/Unk_iface_N7contest6ISceneINS_4MainEEE.h"
 
 
 // module DllContest; vtable of 6 slots
 // RTTI: ...::Appeal_InitScene
 //   base (long name, see classgraph.json) at +0x0
-class Unk_DllContestVtable_00015070 {
+class Unk_DllContestVtable_00015070 : public Unk_iface_N7contest6ISceneINS_4MainEEE {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00019328_H
 
 #include "types.h"
+#include "DllSequence/Unk_DllSequence_vtable_00019084.h"
 
 
 // module DllSequence; vtable of 12 slots
 // RTTI: (long name, see classgraph.json)
 //   base (long name, see classgraph.json) at +0x0 (Unk_DllSequence_vtable_00019084)
-class Unk_DllSequence_vtable_00019328 {
+class Unk_DllSequence_vtable_00019328 : public Unk_DllSequence_vtable_00019084 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -22,16 +23,6 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    u8 unk_4[0x18];
-    u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 1 fn
-    u8 unk_24[0x8];
-    u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 2 fn
-    u8 m_38;  // +0x38, 3 fn
-    u8 unk_39[0x3];
-    u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
 };
 
