@@ -102,6 +102,16 @@ static inline void Btl_PlayViewSeMasked(Unk_DllBattle_vtable_000E5E8C *view, u32
     }
 }
 
+static inline u8 *Btl_GetPad() {
+    sub_DllBattle_00000190();
+    return sub_DllBattle_00000208(sub_DllBattle_00000200(), 1);
+}
+
+static inline void *Btl_GetTouch() {
+    sub_DllBattle_00000190();
+    return sub_DllBattle_00000210(sub_DllBattle_00000200(), 0);
+}
+
 static inline void Btl_ChangeState(Unk_DllBattle_vtable_000E5BC8 *view, u8 state, u8 next) {
     switch (state) {
     case 0:
