@@ -5,15 +5,15 @@
 #include "proto/sub_DllBattle_00000828.h"
 #include "proto/sub_DllBattle_00063DCC.h"
 #include "gdata/DllBattle/DllBattle_Unk_DllBattle_Seq54394.h"
-extern "C" s32 sub_DllBattle_00000A00(s32 a, s32 b);
-extern "C" s32 sub_DllBattle_00000A08(s32 a);
+extern "C" s32 sub_DllBattle_00000A00(Unk_main_vtable_005DE89C * a, s32 b);
+extern "C" s32 sub_DllBattle_00000A08(Unk_main_vtable_005DE89C * a);
 extern "C" s32 sub_DllBattle_000015E8(u8 *a, s32 b, s32 c);
 extern "C" s32 sub_DllBattle_000015F8(u8 *a, s32 b, s32 c);
 extern "C" s32 sub_DllBattle_00001618(u8 *a, s32 b);
 extern "C" s32 sub_DllBattle_00001658(u8 *a, s32 b, s32 c, s32 d);
 extern "C" s32 sub_DllBattle_00058344(Unk_DllBattle_Seq54394 *a, s32 b, s32 c, s32 d, s32 e);
-extern "C" s32 sub_DllBattle_000583B8(Unk_DllBattle_Seq54394 *a, s32 b, s32 c, s32 d, s32 e);
-extern "C" s32 sub_DllBattle_00063F7C(void *a);
+extern "C" s32 sub_DllBattle_000583B8(Unk_DllBattle_Seq54394 *a, s32 b, s32 c, s32 d, Unk_main_vtable_005DE89C * e);
+extern "C" Unk_main_vtable_005DE89C *sub_DllBattle_00063F7C(void *a);
 
 
 static void RequireObj20(Unk_DllBattle_Seq54394 *p);
@@ -31,7 +31,7 @@ extern "C" void sub_DllBattle_00055E04(Unk_DllBattle_Seq54394 *p, s32 idx)
         sub_DllBattle_000015E8(&p->m_04, p->m_e4, e->m_c);
         return;
     }
-    s32 h = sub_DllBattle_00063F7C(r);
+    Unk_main_vtable_005DE89C *h = sub_DllBattle_00063F7C(r);
     sub_DllBattle_000015F8(&p->m_04, p->m_e4, e->m_4);
     sub_DllBattle_000015F8(&p->m_04, p->m_e4, e->m_8);
     sub_DllBattle_000015F8(&p->m_04, p->m_e4, e->m_c);
