@@ -50,6 +50,9 @@ public:
 struct Unk_main_0049A658_Slots {
     void *m_0[3];
     void *m_C[4];
+    u32 m_1C[9];
+    Unk_main_0049A658_Model *m_40;
+    Unk_main_0049A658_Model *m_44;
 };
 
 struct Unk_main_0049A658_Player {
@@ -89,6 +92,25 @@ struct Unk_main_0049A658_Work {
     s32 m_34;
 };
 
+// loads a list of items one at a time, then one main model that the others are attached to
+struct Unk_main_0049D4AC_Work {
+    u32 m_0;
+    Unk_main_0049A658_Owner *m_4;
+    Unk_main_0049A658_Sys *m_8;
+    void *m_C;
+    s16 m_10;
+    s16 m_12;
+    void **m_14;
+    Unk_main_0049A658_Model **m_18;
+    s16 m_1C;
+    s16 m_1E[5];
+    void **m_28;
+    Unk_main_0049A658_Model **m_2C;
+    u32 m_30;
+    s32 m_34;
+    s16 m_38;
+};
+
 void *sub_main_001235A8(u32 size, Unk_main_Heap *heap);
 
 extern Unk_main_0049A658_Slots *data_0062F818;
@@ -106,6 +128,12 @@ struct Unk_main_0049A658_File {
     void *m_0;
     void *m_4;
     u32 m_8;
+    u32 m_C;
+    void *m_10;
+    u32 m_14;
+    void *m_18;
+    u32 m_1C;
+    u32 m_20;
 };
 
 extern "C" void sub_main_0036B7BC(Unk_main_0049A658_File *file);
@@ -122,6 +150,8 @@ extern "C" u8 sub_main_004C9C00(const void *p);
 extern "C" s32 sub_main_004C9AA4(const void *p);
 extern "C" s32 sub_main_004C9C18(const void *p);
 extern "C" s32 sub_main_004C9C64(const void *p);
+extern "C" void sub_main_00374C80(Unk_main_0049A658_Model *model, Unk_main_0049A658_Owner *owner, Unk_main_0049A658_Sys *sys, Unk_main_0049A658_Model *child, s32 a4);
+extern "C" void sub_main_003744B4(Unk_main_0049A658_Model *model);
 extern "C" void sub_main_003C57CC(Unk_main_0049A658_Simple *a, Unk_main_0049A658_Simple *b, s32 c, s32 d, s32 e);
 extern "C" void sub_main_003C6C94(Unk_main_0049A658_Simple *a, Unk_main_0049A658_Simple *b, s32 c, s32 d, s32 e);
 extern "C" void sub_main_003C5B10(Unk_main_0049A658_Look *a, Unk_main_0049A658_Look *b, s32 count);
