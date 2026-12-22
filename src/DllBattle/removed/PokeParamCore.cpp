@@ -44,3 +44,9 @@ u8 Unk_DllBattle_PokeParam::GetM19() const
 {
     return m_19;
 }
+
+//!removed _ZNK23Unk_DllBattle_PokeParam7GetM157Ev
+u8 Unk_DllBattle_PokeParam::GetM157() const
+{
+    return m_157;
+}
