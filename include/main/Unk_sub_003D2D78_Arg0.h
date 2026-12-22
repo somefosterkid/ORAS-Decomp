@@ -18,6 +18,12 @@ struct Unk_sub_003D2D78_Owner {
 
 u8 *sub_0019C360(Unk_sub_003D2D78_Owner *a0);
 
+// The record found by sub_0019C3D0 (only +0x18 is read).
+struct Unk_sub_0019C3D0_Entry {
+    u8 pad_0[0x18];
+    u16 m_18;
+};
+
 struct Unk_sub_003D2D78_Arg0 {
     u16 m_0;
     u16 m_2;
@@ -25,8 +31,8 @@ struct Unk_sub_003D2D78_Arg0 {
 };
 
 extern "C" u32 sub_main_0019C368(u8 *a0);
-extern "C" u32 sub_main_0019C3D0(u8 *a0, u32 a1, u32 a2);
-extern "C" void sub_main_003DC114(Unk_sub_003D2D78_Target *a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6);
+extern "C" Unk_sub_0019C3D0_Entry *sub_main_0019C3D0(u8 *a0, u32 a1, u32 a2);
+extern "C" void sub_main_003DC114(Unk_sub_003D2D78_Target *a0, u32 a1, Unk_sub_0019C3D0_Entry *a2, u32 a3, u32 a4, u32 a5, u32 a6);
 extern "C" u8 data_00586B54[];
 
 #endif
