@@ -23,6 +23,7 @@ struct Unk_000193B0 {
 
 extern "C" void sub_DllBox_00000390(nw::lyt::Vec2 *out, s32 layout, s32 kind, u32 pane);
 extern "C" void sub_DllBox_00000398(s32 layout, s32 kind, u32 pane, const void *pos);
+//softfp-evidence: DllBox:0x000193B0 (stores both arguments to [sp])
 extern "C" __softfp void sub_DllBox_00000410(s32 layout, s32 kind, s32 anim, u32 pane, f32 x, f32 y);
 
 #endif

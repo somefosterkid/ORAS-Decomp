@@ -21,6 +21,7 @@ struct Unk_000C3168_Obj {
     virtual void Unk2(void *arg);
 };
 
+//softfp-evidence: DllField:0x000C3168 (vstr s0,[sp] before the call)
 extern "C" __softfp void sub_DllField_00070CA8(Unk_FieldBase_00070CA8 *self, Unk_000C3168_Src *src, s32 a2, s32 a3,
                                                void *mem);
 extern "C" s32 sub_DllField_00003A70(s32 id);
