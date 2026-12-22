@@ -4,7 +4,9 @@
 #include "types.h"
 #include "Vec3.h"
 #include "main/Unk_Obj17C.h"
-#include "Unk_ModelNode3AF.h"
+#include "Unk_SinCosPair.h"
+
+extern "C" void sub_main_00164584(f32 *pSin, f32 *pCos, f32 fidx);
 
 // World-matrix update of a node array (sub_main_003AEB00). The nodes have a runtime stride. Names are guesses.
 struct Unk_WorldNode3AE {
