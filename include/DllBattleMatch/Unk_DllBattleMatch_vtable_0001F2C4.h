@@ -22,7 +22,7 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
+    virtual void UiEvent2();  // slot 7: overrides Unk_DllBattleMatch_BattleMatchUIListener (its slot 2)
     void * m_58;  // +0x58, 3 fn
     Unk_DllBattleMatch_vtable_0001F080 *m_5c;  // +0x5c, 2 fn
 };

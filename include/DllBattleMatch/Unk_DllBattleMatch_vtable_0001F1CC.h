@@ -17,7 +17,7 @@ public:
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5
+    virtual void Rating2();  // slot 5: overrides Unk_DllBattleMatch_NexRatingClientListener (its slot 2)
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     void * m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, 1 fn
