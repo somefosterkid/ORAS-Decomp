@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD2F8_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "iface/Unk_iface_app_ui_UIInputListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DD2F8_Poly {
@@ -22,7 +24,7 @@ class Unk_main_vtable_005E0348;
 
 // module code.bin; vtable of 16 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_main_vtable_005DD2F8 {
+class Unk_main_vtable_005DD2F8 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
 public:
     Unk_main_vtable_005DD2F8();  // ctor code.bin:003541E4
     virtual void vf0();  // slot 0
@@ -46,25 +48,6 @@ public:
     void sub_00353A2C();
     void sub_003535D8();
     s32 sub_004C5F58();
-    u8 unk_4[0xc];
-    void *m_10;  // +0x10, 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    Unk_main_vtable_005DD2F8_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
-    u8 m_2c;  // +0x2c, 2 fn
-    s8 m_2d;  // +0x2d, 6 fn
-    u8 unk_2E[0x22];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x4];
-    u32 m_5c;  // +0x5c, 1 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x3];
-    u8 m_6a;  // fieldinfer: +0x6a, 1 fn (asm)
-    u8 unk_6B[0x5];
-    f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 2 fn
     void *m_78;  // fieldinfer: +0x78, 2 fn (asm)
     void *m_7c;  // +0x7c, 1 fn  // fieldinfer: was u32, 4 fn (asm)
     u8 unk_80[0x4];

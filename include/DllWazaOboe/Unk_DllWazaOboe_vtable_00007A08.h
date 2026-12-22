@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLWAZAOBOE_VTABLE_00007A08_H
 
 #include "types.h"
+#include "DllWazaOboe/Unk_DllWazaOboe_vtable_000079F0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllWazaOboe_vtable_00007A08_Poly {
@@ -21,18 +22,12 @@ struct Unk_DllWazaOboe_vtable_00007A08_Poly {
 // RTTI: app::wazaoboe::Lower
 //   base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0)
 //   base app::util::LytUtil at +0x1c
-class Unk_DllWazaOboe_vtable_00007A08 {
+class Unk_DllWazaOboe_vtable_00007A08 : public Unk_DllWazaOboe_vtable_000079F0 {
 public:
     virtual ~Unk_DllWazaOboe_vtable_00007A08();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    u32 m_4;  // +0x4, classgrow: game access sites
-    f32 m_8;  // +0x8, classgrow: game access sites
-    u32 m_c;  // +0xc, classgrow: game access sites
-    u32 m_10;  // +0x10, classgrow: game access sites
-    u32 m_14;  // +0x14, 1 fn
-    u8 m_18;  // +0x18, 1 fn
-    u8 unk_19[0xb];
+    u8 unk_1c[0x8];
     void * m_24;  // +0x24, 3 fn
     void * m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 1 fn

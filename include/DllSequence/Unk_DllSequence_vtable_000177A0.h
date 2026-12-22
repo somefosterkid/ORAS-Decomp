@@ -1,0 +1,17 @@
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+#ifndef INCLUDE_UNK_DLLSEQUENCE_VTABLE_000177A0_H
+#define INCLUDE_UNK_DLLSEQUENCE_VTABLE_000177A0_H
+
+#include "types.h"
+
+
+// module DllSequence; vtable of 2 slots
+// RTTI: ...::H3dToonShadeChangeFn
+class Unk_DllSequence_vtable_000177A0 {
+public:
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+};
+
+// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+#endif

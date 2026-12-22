@@ -4,12 +4,13 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DAA10.h"
+#include "Unk_main_vtable_005D525C.h"
 
 
 // module code.bin; vtable of 12 slots
 // RTTI: ...::JobSyncStationList
 //   base nn::nex::PeriodicJob at +0x0 (Unk_main_vtable_005D525C)
-class Unk_main_vtable_005D71BC {
+class Unk_main_vtable_005D71BC : public Unk_main_vtable_005D525C {
 public:
     virtual ~Unk_main_vtable_005D71BC();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -22,10 +23,6 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    u8 unk_4[0x20];
-    u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x14];
-    u32 m_3c;  // +0x3c, 2 fn
     Unk_main_vtable_005DAA10 *m_40;  // +0x40, 1 fn
 };
 
