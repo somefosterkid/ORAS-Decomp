@@ -25,6 +25,13 @@ struct Unk_DllPorocCase_vtable_00010B74_Poly {
 //   base ...::CallBack at +0x78
 // secondary vptr at +0x74 (vtable DllPorocCase:00010BD0, 11 slots)
 // secondary vptr at +0x78 (vtable DllPorocCase:00010C04, 4 slots)
+// one entry of the list the view shows (g6t1281: the copy in the ScrollPaneManager callback)
+struct Unk_DllPorocCase_ListItem {
+    u16 m_0;
+    u16 m_2;
+    u8 m_4;
+    u8 unk_5;
+};
 class Unk_DllPorocCase_vtable_00010B74 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_poroc_case_ScrollPaneManager_Listener, public Unk_iface_app_tool_PaneList_CallBack {
 public:
     virtual void vf0();  // slot 0
@@ -38,14 +45,14 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
+    virtual void ScrollPaneSelect(s32 pane, s32 item);  // slot 12: overrides Unk_iface_app_poroc_case_ScrollPaneManager_Listener (its slot 0)
     virtual void vf13(u32 a1, u32 a2);  // slot 13 (parameters: lower bound from code)
     virtual void vf14();  // slot 14
     virtual void vf15(u32 a1, u32 a2);  // slot 15 (parameters: lower bound from code)
-    virtual void vf16();  // slot 16
+    virtual void ScrollPaneDecide();  // slot 16: overrides Unk_iface_app_poroc_case_ScrollPaneManager_Listener (its slot 10)
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
-    virtual void vf19(u32 a1, u32 a2, u32 a3);  // slot 19 (parameters: lower bound from code)
+    virtual void PaneListDraw(u32 a1, u32 a2, s32 item, s32 pane);  // slot 19: overrides Unk_iface_app_tool_PaneList_CallBack (its slot 2)
     virtual void vf20();  // slot 20
     void *m_7c;  // +0x7c, classgrow: game access sites
     void *m_80;  // fieldinfer: +0x80, 1 fn (asm)
@@ -63,8 +70,8 @@ public:
     u8 unk_B8[0x8];
     u32 m_c0;  // fieldinfer: +0xc0, 1 fn (asm)
     u8 unk_C4[0x18];
-    u32 m_dc;  // +0xdc, 1 fn
-    u32 m_e0;  // +0xe0, 1 fn
+    s32 m_dc;  // +0xdc, 1 fn
+    s32 m_e0;  // +0xe0, 1 fn
     u8 unk_E4[0x4];
     void * m_e8;  // +0xe8, 2 fn
     u32 m_ec;  // +0xec, 2 fn
@@ -72,7 +79,8 @@ public:
     Unk_DllPorocCase_vtable_00010B74_Poly *m_118;  // +0x118, 2 fn, slots called 0x4
     u8 unk_11C[0x1];
     u8 m_11d;  // +0x11d, 3 fn
-    u8 unk_11E[0x30a];
+    u8 unk_11E[0xa];
+    Unk_DllPorocCase_ListItem m_items[128];  // +0x128, 6 bytes each (g6t1281)
     u8 m_428;  // +0x428, 1 fn
     u8 unk_429[0x227];
     u16 m_650;  // +0x650, 1 fn
@@ -81,13 +89,15 @@ public:
     u8 m_664;  // +0x664, 1 fn
     u8 unk_665[0xc5];
     u8 m_72a;  // +0x72a, 1 fn
-    u8 unk_72B[0x5];
+    u8 unk_72B;
+    u16 m_72c;  // +0x72c, the selected item's m_0 (g6t1281)
+    u16 m_72e;  // +0x72e, its m_2
     u8 m_730;  // +0x730, 1 fn
     u8 unk_731[0x3];
     u32 m_734;  // fieldinfer: +0x734, 1 fn (asm)
-    u32 m_738;  // +0x738, 2 fn
+    s32 m_738;  // +0x738, 2 fn
     u32 m_73c;  // +0x73c, 1 fn
-    u8 unk_740[0x1];
+    u8 m_740;  // +0x740 (g6t1281)
     u8 m_741;  // +0x741, 1 fn
 };
 

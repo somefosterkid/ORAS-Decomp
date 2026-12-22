@@ -32,13 +32,6 @@ u32 f_DllPssMessageWindow_0000075C(Unk_f_DllPssMessageWindow_0000075C_Arg0 *a0)
     return 1;
 }
 
-//! DllPssMessageWindow:0x0000098C f_DllPssMessageWindow_0000098C
-u32 f_DllPssMessageWindow_0000098C(Unk_f_DllPssMessageWindow_0000098C_Arg0 *a0, u32 a1, u8 a2)
-{
-    a0->m_93 = a2;
-    return 1;
-}
-
 //! DllPssMessageWindow:0x0000185C f_DllPssMessageWindow_0000185C
 u32 f_DllPssMessageWindow_0000185C(u8 *a0)
 {

@@ -2,6 +2,7 @@
 #ifndef INCLUDE_UNK_DLLGTS_VTABLE_000205B4_H
 #define INCLUDE_UNK_DLLGTS_VTABLE_000205B4_H
 
+#include "DllGts/Unk_DllGts_ViewListener.h"
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllGts/Unk_DllGts_UIInputListener.h"
@@ -37,7 +38,7 @@ public:
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
-    virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
+    virtual bool InputState(void *src, bool busy);  // slot 14: overrides Unk_DllGts_UIInputListener (its slot 0)
     virtual void vf15();  // slot 15
     virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
     u8 unk_78[0x4];
@@ -47,7 +48,7 @@ public:
     u32 m_88;  // +0x88, 1 fn
     u8 m_8c;  // +0x8c, 1 fn
     u8 unk_8D[0x3];
-    Unk_DllGts_vtable_000205B4_Poly *m_90;  // +0x90, 3 fn, slots called 0x4,0x8
+    Unk_DllGts_ViewListener *m_90;  // +0x90
     u8 unk_94[0x4];
     u32 m_98;  // +0x98, 2 fn
     void * m_9c;  // +0x9c, 2 fn

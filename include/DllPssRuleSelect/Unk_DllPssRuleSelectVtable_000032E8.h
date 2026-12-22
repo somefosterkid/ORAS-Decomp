@@ -34,9 +34,9 @@ public:
     virtual void vf10();  // slot 10, DllPssRuleSelect:0000033C
     virtual void vf11(u32 a1, u32 a2);  // slot 11, DllPssRuleSelect:0033D5F0
     virtual void vf12(u32 a1);  // slot 12, DllPssRuleSelect:0000123C; parameters: lower bound from its code
-    virtual void vf13(u32 a1);  // slot 13, DllPssRuleSelect:000008E8; parameters: lower bound from its code
+    virtual bool Poll(void *src);  // slot 13: overrides Unk_iface_app_ui_UIInputListener (its slot 6)
     virtual void vf14();  // slot 14, DllPssRuleSelect:00001AEC
-    virtual void vf15(u32 a1, u32 a2);  // slot 15, DllPssRuleSelect:00000B20; parameters: lower bound from its code
+    virtual bool InputState(void *src, bool busy);  // slot 15: overrides Unk_iface_app_ui_UIInputListener (its slot 0)
     void *m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, classgrow: game access sites
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_80;  // +0x80, 4 fn, slots called: 0x4
@@ -51,7 +51,7 @@ public:
     u32 m_284;  // +0x284, 2 fn
     u32 m_288;  // +0x288, 3 fn
     u8 m_28c;  // +0x28c, 2 fn
-    u8 m_28d;  // +0x28d, 1 fn
+    bool m_28d;  // +0x28d, 1 fn
     u8 m_28e;  // +0x28e, classgrow: game access sites
     u8 m_28f;  // +0x28f, 2 fn
     u8 m_290;  // typeinfer: +0x290, 1 fn

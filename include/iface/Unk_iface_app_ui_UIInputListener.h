@@ -7,7 +7,7 @@
 
 class Unk_iface_app_ui_UIInputListener {
 public:
-    virtual void vf0(); // slot 0
+    virtual bool InputState(void *src, bool busy);  // slot 0
     virtual void vf1(); // slot 1
     virtual bool Command(s32 id); // slot 2: a button command; false when it was handled
     virtual void vf3(); // slot 3

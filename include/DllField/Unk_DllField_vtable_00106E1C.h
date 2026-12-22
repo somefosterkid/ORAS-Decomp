@@ -11,7 +11,7 @@
 // _ZThn116_ thunks (DllField:0x000E90A4 for 106E1C).
 class Unk_DllField_Interface74 {
 public:
-    virtual void if0();
+    virtual bool InputState(void *src, bool busy);  // slot 0
     virtual void if1();
     virtual bool Command(s32 id);  // slot 2
     virtual void if3();
