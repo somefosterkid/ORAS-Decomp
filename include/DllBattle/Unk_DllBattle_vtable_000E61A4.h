@@ -10,8 +10,7 @@
 // Polymorphic helper object reached through members of Unk_DllBattle_vtable_000E61A4: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
 struct Unk_DllBattle_vtable_000E61A4_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllBattle_vtable_000E61A4_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
 };

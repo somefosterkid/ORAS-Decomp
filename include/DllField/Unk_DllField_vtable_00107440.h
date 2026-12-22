@@ -7,8 +7,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107440_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllField_vtable_00107440_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -33,11 +32,10 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual ~Unk_DllField_vtable_00107440();  // slots 5,6 (D1,D0)
     Unk_DllField_vtable_00107440_Poly *m_4;  // +0x4, 2 fn, slots called 0x34
     void * m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, 1 fn
+    void *m_c;  // +0xc, 1 fn
     void * m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 1 fn
