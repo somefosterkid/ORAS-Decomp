@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLUSGYMFIGHTING_VTABLE_00001154_H
 #define INCLUDE_UNK_DLLUSGYMFIGHTING_VTABLE_00001154_H
 
@@ -11,6 +11,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllUSGymFighting_vtable_00001154 : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_DllUSGymFighting_vtable_00001154(void* heap) : Unk_main_vtable_005D47C0(heap) { }
     virtual ~Unk_DllUSGymFighting_vtable_00001154();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
