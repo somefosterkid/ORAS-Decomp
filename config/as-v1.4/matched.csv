@@ -12233,6 +12233,7 @@ DllBattle:0x000BD79C,f_DllBattle_000BD79C,src/DllBattle/g6w406/Btl_BD79C.cpp,d3f
 DllBattle:0x000BD870,f_DllBattle_000BD870,src/DllBattle/unsorted/BattleKeyHooks4.cpp,f22337a6073744ca
 DllBattle:0x000BD8CC,sub_DllBattle_000BD8CC,src/DllBattle/m2c/DllBattle_000BD8CC.cpp,ca65956f0accc53f
 DllBattle:0x000BD920,f_DllBattle_000BD920,src/DllBattle/Btl_A0648i.cpp,5b920b7f6f2a54ca
+DllBattle:0x000BD964,sub_DllBattle_000BD964,src/DllBattle/landlint/DllBattle_000BD964.cpp,ef417f71dc847016
 DllBattle:0x000BDB84,f_DllBattle_000BDB84,src/DllBattle/Btl_A0648h.cpp,0d769c5d776fcdc8
 DllBattle:0x000BDCDC,f_DllBattle_000BDCDC,src/DllBattle/unsorted/BattleKeyHooks5.cpp,d54873bad0ec6c8d
 DllBattle:0x000BDE94,sub_DllBattle_000BDE94,src/DllBattle/landlint/DllBattle_000BDE94.cpp,1fd8af6935241902
@@ -12565,6 +12566,7 @@ DllBattle:0x000C9C88,f_DllBattle_000C9C88,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x000C9C9C,f_DllBattle_000C9C9C,src/DllBattle/unsorted/f_DllBattle_000C9C9C.cpp,6a1e24e04e47cb1c
 DllBattle:0x000C9CB0,f_DllBattle_000C9CB0,src/DllBattle/unsorted/f_DllBattle_000C9CB0.cpp,016e6f37afb4262a
 DllBattle:0x000C9CC4,sub_DllBattle_000C9CC4,src/DllBattle/autoport/DllBattle_000C9624.cpp,7a24564b1446a505
+DllBattle:0x000C9CEC,sub_DllBattle_000C9CEC,src/DllBattle/landlint/DllBattle_000C9CEC.cpp,2047c5ff3796d0bc
 DllBattle:0x000C9D4C,sub_DllBattle_000C9D4C,src/DllBattle/landlint/DllBattle_000C9D4C.cpp,8d74a998e2e495bd
 DllBattle:0x000C9DC0,f_DllBattle_000C9DC0,src/DllBattle/Btl_C9DC0.cpp,7be4831eaff81e87
 DllBattle:0x000C9E9C,f_DllBattle_000C9E9C,src/DllBattle/Btl_A0648e.cpp,b2086aeb781aeda3
@@ -13874,6 +13876,7 @@ DllColosseum:0x000024D8,f_DllColosseum_000024D8,src/DllColosseum/unsorted/f_DllC
 DllColosseum:0x00003038,sub_DllColosseum_00003038,src/DllColosseum/landlint/DllColosseum_00003038.cpp,38fa6308333989cc
 DllColosseum:0x0000319C,sub_DllColosseum_0000319C,src/DllColosseum/landlint/DllColosseum_0000319C.cpp,ff542bb6722b7aa5
 DllColosseum:0x00003668,f_DllColosseum_00003668,src/DllColosseum/unsorted/f_DllColosseum_00003668.cpp,e1c9f12f9b01e4c4
+DllColosseum:0x00003C08,sub_DllColosseum_00003C08,src/DllColosseum/landlint/DllColosseum_00003C08.cpp,cbcdc9256e13f8b8
 DllColosseum:0x000041B8,f_DllColosseum_000041B8,src/DllColosseum/ColosseumShareA.cpp,f668d0b7f82e6d6e
 DllColosseum:0x00004430,sub_DllColosseum_00004430,src/DllColosseum/landlint/DllColosseum_00004430.cpp,e85593cd6e220e8e
 DllColosseum:0x00004938,sub_DllColosseum_00004938,src/DllColosseum/landlint/DllColosseum_00004938.cpp,af0b7cfb25b18742
