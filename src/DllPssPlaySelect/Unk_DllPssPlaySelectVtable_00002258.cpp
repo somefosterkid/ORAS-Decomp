@@ -29,3 +29,10 @@ void Unk_DllPssPlaySelectVtable_00002258::vf3() { SetMode(3); }
 
 //! DllPssPlaySelect:0x00000380 Unk_DllPssPlaySelectVtable_00002258::vf4
 void Unk_DllPssPlaySelectVtable_00002258::vf4() { SetMode(4); }
+
+//! DllPssPlaySelect:0x000003A0 _ZN35Unk_DllPssPlaySelectVtable_00002258D0Ev
+//! DllPssPlaySelect:0x000003F4 _ZN35Unk_DllPssPlaySelectVtable_00002258D1Ev
+Unk_DllPssPlaySelectVtable_00002258::~Unk_DllPssPlaySelectVtable_00002258()
+{
+    ReleaseView();
+}

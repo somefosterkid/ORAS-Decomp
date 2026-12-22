@@ -24,6 +24,15 @@ public:
     virtual void vf1();  // 0x7C8
     virtual void vf2();  // 0x7A8
     virtual ~Unk_DllBattlePartySelectVtable_00002378();
+    // Deletes the view and gives back its heap. The destructors (D1, D0) and the update function hold the same code.
+    void ReleaseView()
+    {
+        if (m_ui) {
+            delete m_ui;
+            m_ui = 0;
+        }
+        m_sub.sub_00361208();
+    }
 
     PartySelectUi* m_ui;
     Unk_main_vtable_005DD490 m_sub;  // +0x8: an app::util::Heap member (was a byte blob)
