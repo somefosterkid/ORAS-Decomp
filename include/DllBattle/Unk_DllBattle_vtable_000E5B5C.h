@@ -19,8 +19,7 @@ extern const Unk_DllBattle_CategoryRow data_DllBattle_000D809C[];
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5B5C_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllBattle_vtable_000E5B5C_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -54,7 +53,7 @@ public:
     s8 m_d5;  // +0xd5, classgrow: game access sites
     u8 m_d6;  // +0xd6, 2 fn
     u8 unk_D7[0x1];
-    gfl::grp::RenderTargetController *m_d8;  // +0xd8, 6 fn
+    Unk_0014D580 *m_d8;  // +0xd8, 6 fn
     u32 m_dc;  // +0xdc, 2 fn
     Unk_DllBattle_vtable_000E5B5C_Poly *m_e0;  // +0xe0, 5 fn, slots called 0x4
     Unk_Tiny65_E *m_e4;  // +0xe4, 3 fn

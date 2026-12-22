@@ -8,8 +8,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5BA4_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllBattle_vtable_000E5BA4_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -42,7 +41,7 @@ public:
     u8 unk_D9[0x3];
     u8 m_dc;  // +0xdc, 2 fn
     u8 unk_DD[0x3];
-    gfl::grp::RenderTargetController *m_e0;  // +0xe0, 6 fn
+    Unk_0014D580 *m_e0;  // +0xe0, 6 fn
     u32 m_e4;  // +0xe4, 2 fn
     Unk_DllBattle_vtable_000E5BA4_Poly *m_e8;  // +0xe8, 4 fn, slots called 0x4
     Unk_Tiny65_E *m_ec;  // +0xec, 4 fn
