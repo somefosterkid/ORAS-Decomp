@@ -37,7 +37,6 @@ struct Unk_SI382C_Xform {
         m_10 = 1.0f;
         m_14.Set(0.0f, 0.0f, 0.0f);
     }
-    ~Unk_SI382C_Xform();
 };
 
 struct Unk_DllSangoIntro_this_0000382C {
