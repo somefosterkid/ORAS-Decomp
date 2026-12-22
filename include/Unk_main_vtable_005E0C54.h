@@ -26,6 +26,7 @@ public:
     u16 m_12e;  // +0x12e, 1 fn
     u8 m_130;  // +0x130, 1 fn
     u8 m_131;  // +0x131, 1 fn
+    u8 pad_132[0x3];
 };
 
 // 32-bit layout: at least 0x132 bytes (highest member seen); allocation sites disagree or are absent

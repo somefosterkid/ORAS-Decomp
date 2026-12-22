@@ -6098,7 +6098,7 @@ DllField,00003B30,code.bin,0036DC08,0036DE94,sub_main_0036DE94,anon,moved
 DllField,00003B38,code.bin,003548A0,00354AD8,sub_00354AD8,anon,moved
 DllField,00003B40,code.bin,0041F388,0041F6F8,sub_0041F6F8,anon,moved
 DllField,00003B48,code.bin,0041E8D8,0041EC48,sub_0041EC48,anon,moved
-DllField,00003B50,code.bin,004E7F4C,004E8150,sub_004E8150,anon,moved
+DllField,00003B50,code.bin,004E7F4C,004E8150,sub_main_004E8150,anon,moved
 DllField,00003B58,code.bin,001EEDC8,001EEFB4,sub_001EEFB4,anon,moved
 DllField,00003B60,code.bin,001EECF4,001EEEE0,_ZN21Unk_sub_001EEEE0_Arg07ReleaseEv,anon,moved
 DllField,00003B68,code.bin,001EF080,001EF26C,Unk_sub_001EEEE0_Arg0::~Unk_sub_001EEEE0_Arg0@D1,anon,moved
@@ -7684,7 +7684,7 @@ DllFieldEventSecretBaseMyBasePc,000002E8,code.bin,0012B624,0012B7B4,Unk_main_vta
 DllFieldEventSecretBaseMyBasePc,000002F0,DllUSSecretBase,00009180,00009180,f_DllUSSecretBase_00009180,anon,same
 DllFieldEventSecretBaseMyBasePc,000002F8,DllUSSecretBase,0000B13C,0000B13C,sub_DllUSSecretBase_0000B13C,anon,same
 DllFieldEventSecretBaseMyBasePc,00000300,DllUSSecretBase,0000A1A8,0000A1A8,sub_DllUSSecretBase_0000A1A8,anon,same
-DllFieldEventSecretBaseMyBasePc,00000308,DllField,00093520,000935C8,f_DllField_000935C8,anon,moved
+DllFieldEventSecretBaseMyBasePc,00000308,DllField,00093520,000935C8,sub_DllField_000935C8,anon,moved
 DllFieldEventSecretBaseMyBasePc,00000310,code.bin,00120C54,00120D7C,sub_00120D7C,anon,moved
 DllFieldEventSecretBaseMyBasePc,00000318,DllUSSecretBase,00008B88,00008B88,f_DllUSSecretBase_00008B88,anon,same
 DllFieldEventSecretBaseMyBasePc,00000320,DllUSSecretBase,000013F0,000013F0,sub_DllUSSecretBase_000013F0,anon,same
