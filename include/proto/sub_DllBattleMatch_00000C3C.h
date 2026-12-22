@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattleMatch_00000C3C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern "C" u32 sub_DllBattleMatch_00000C3C(void *obj, u32 id, u32 a2, u32 a3);
 
 #endif
