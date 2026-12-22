@@ -19,21 +19,13 @@ struct Unk_DllWazaOboe_vtable_000079AC_Poly {
 // secondary vptr at +0x1c (vtable DllWazaOboe:000079D4, 5 slots)
 class Unk_DllWazaOboe_vtable_000079AC : public Unk_DllWazaOboe_vtable_000079F0 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllWazaOboe_vtable_000079AC();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1, u32 a2);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
-    u32 m_4;  // +0x4, classgrow: game access sites
-    u32 m_8;  // +0x8, 2 fn
-    u32 m_c;  // +0xc, classgrow: game access sites
-    u32 m_10;  // +0x10, classgrow: game access sites
-    f32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
-    u8 m_18;  // +0x18, classgrow: game access sites
-    u8 unk_19[0x3];
     u32 m_1c;  // +0x1c, 1 fn
     Unk_DllWazaOboe_vtable_000079AC_Poly *m_20;  // +0x20, 3 fn, slots called 0x8
     Unk_DllWazaOboe_vtable_000079AC_Poly *m_24;  // +0x24, 4 fn, slots called 0x4
