@@ -25,15 +25,16 @@ struct Unk_004A0F50 {
     s16 m_142C;
 };
 
-struct Unk_004A0F50_Rec {
-    s32 m_0;
-    const u8* m_4;
-    const u8* m_8;
-    s32 m_C[9];
+// Passed by value to sub_0049958C: all 16 words zero.
+struct Unk_004A0F50_Params {
+    s32 m_0, m_4, m_8, m_C, m_10, m_14, m_18, m_1C, m_20, m_24, m_28, m_2C, m_30, m_34, m_38, m_3C;
+    Unk_004A0F50_Params()
+        : m_0(0), m_4(0), m_8(0), m_C(0), m_10(0), m_14(0), m_18(0), m_1C(0), m_20(0), m_24(0), m_28(0), m_2C(0),
+          m_30(0), m_34(0), m_38(0), m_3C(0) {}
 };
 
-void sub_00498DA0(Unk_004A0F50_Info* info, s32 idx, s32* a, s32* b, s32* c, const u8** p1, const u8** p2);
-void sub_0049958C(Unk_004A0F50_Info* info, s32 value, u32 zero, s16* id, s16* sub, u32 zero2);
-void sub_00499328(Unk_004A0F50_Info* info, s32 id, s32* count, s32* list, s32* a, Unk_004A0F50_Rec* b);
+void sub_00498DA0(Unk_004A0F50_Info* info, s32 idx, s16* a, s16* b, s16* c, const u8** p1, const u8** p2);
+void sub_0049958C(Unk_004A0F50_Info* info, s32 value, u32 zero, s16* id, s16* sub, Unk_004A0F50_Params params);
+void sub_00499328(Unk_004A0F50_Info* info, s32 id, s16* count, const u8** list, s32* a, s32* b);
 
 #endif
