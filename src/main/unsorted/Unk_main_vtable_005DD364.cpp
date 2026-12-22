@@ -1,3 +1,4 @@
+#include "proto/sub_00139404.h"
 #include "Unk_main_vtable_005DD364.h"
 #include "proto/sub_00372174.h"
 #include "main/sub_main_004C8FC4.h"
@@ -26,7 +27,6 @@ void Unk_main_vtable_005DD364::sub_00354948(int row) {
     GetView()->sub_0014D580(id);
 }
 
-void sub_00139404(void *, u32);
 
 //! 0x003549C8 Unk_main_vtable_005DD364D1Ev
 Unk_main_vtable_005DD364::~Unk_main_vtable_005DD364() {

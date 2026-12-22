@@ -66,9 +66,10 @@ public:
 };
 
 
-// a value with a previous value: +0x14 current, +0x15 previous
+// a value with a previous value: +0x14 current, +0x15 previous. Its destructor (0034D5E4) frees an array
 class Unk_Tiny65_E {
 public:
+    ~Unk_Tiny65_E();
     u8 m_unk0[0x14];
     u8 m_cur;   // +0x14
     u8 m_prev;  // +0x15

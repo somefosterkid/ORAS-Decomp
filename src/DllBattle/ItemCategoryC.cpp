@@ -30,20 +30,20 @@ void Unk_DllBattle_vtable_000E5EE0::vf6(const Unk_DllBattle_Params12* p) {
     u32 g = g_DllBattle_104AC8.m_4;
     switch (m_d4.m_kind) {
     case 0:
-        sub_003652DC(m_4, m_e8, 0x38);
-        sub_00365720(m_4, m_e8, 0x38, g, 0x2a);
+        sub_003652DC(Lyt(), m_e8, 0x38);
+        sub_00365720(Lyt(), m_e8, 0x38, g, 0x2a);
         break;
     case 1:
-        sub_003652DC(m_4, m_e8, 0x38);
-        sub_00365720(m_4, m_e8, 0x38, g, 0x2b);
+        sub_003652DC(Lyt(), m_e8, 0x38);
+        sub_00365720(Lyt(), m_e8, 0x38, g, 0x2b);
         break;
     case 2:
-        sub_003652DC(m_4, m_e8, 0x38);
-        sub_00365720(m_4, m_e8, 0x38, g, 0x2d);
+        sub_003652DC(Lyt(), m_e8, 0x38);
+        sub_00365720(Lyt(), m_e8, 0x38, g, 0x2d);
         break;
     case 3:
-        sub_003652DC(m_4, m_e8, 0x38);
-        sub_00365720(m_4, m_e8, 0x38, g, 0x2e);
+        sub_003652DC(Lyt(), m_e8, 0x38);
+        sub_00365720(Lyt(), m_e8, 0x38, g, 0x2e);
         break;
     }
 }

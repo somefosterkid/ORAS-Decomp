@@ -18,6 +18,8 @@ class Unk_main_LytUtil {
 public:
     Unk_main_LytUtil();
     ~Unk_main_LytUtil();
+    void sub_00365388();
+    Unk_main_LytUtil *Lyt() { return this; }  // this part of a derived object
     u8 unk_0[0x8];
 };
 

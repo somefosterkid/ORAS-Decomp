@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLHEADING_VTABLE_00015240_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 #include "Unk_main_LytUtil.h"
 
 
@@ -13,7 +14,7 @@ class Unk_DllHeading_vtable_00015240 : public Unk_main_LytUtil {
 public:
     Unk_DllHeading_vtable_00015240();  // ctor DllHeading:00000728
     virtual ~Unk_DllHeading_vtable_00015240();  // slots 0,1
-    u32 m_c;  // +0xc, a handle released with sub_00139404
+    Unk_0014D580 *m_c;  // +0xc, a handle released with sub_00139404
     s32 m_10;  // +0x10, released with sub_00372174
     Unk_main_LytUtil_Res* m_14;  // +0x14
 };
