@@ -11,7 +11,7 @@ class Unk_DllTownmap_vtable_0000F518 {
 public:
     virtual void navi0();  // slot 0
     virtual void navi1();  // slot 1
-    virtual void navi2();  // slot 2
+    virtual void navi2(s32 step);  // slot 2
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

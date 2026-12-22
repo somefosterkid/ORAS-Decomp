@@ -91,18 +91,6 @@ u32 f_DllGameSync_00000FA8(Unk_f_DllGameSync_00000FA8_Arg0 *a0)
     return (a0->m_bc == 2 ? a0->m_c8 : 8);
 }
 
-//! DllGameSync:0x000011BC f_DllGameSync_000011BC
-u32 f_DllGameSync_000011BC(Unk_f_DllGameSync_000011BC_Arg0 *a0, u32 a1, u32 a2)
-{
-    if (a0->m_59 != 0x15) {
-        return (a2 ^ 1);
-    }
-    if ((a2 | a0->m_bc) == 0) {
-        a0->m_bc = (u8)1;
-    }
-    return (a2 ^ 1);
-}
-
 //! DllGameSync:0x00001534 f_DllGameSync_00001534
 u32 f_DllGameSync_00001534(Unk_f_DllGameSync_00001534_Arg0 *a0)
 {

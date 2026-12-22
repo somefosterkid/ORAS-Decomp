@@ -7,7 +7,7 @@
 
 class Unk_iface_app_poroc_case_ScrollPaneManager_Listener {
 public:
-    virtual void vf0(); // slot 0
+    virtual void ScrollPaneSelect(s32 pane, s32 item);  // slot 0
     virtual void vf1(); // slot 1
     virtual void vf2(); // slot 2
     virtual void vf3(); // slot 3
@@ -17,7 +17,7 @@ public:
     virtual void vf7(); // slot 7
     virtual void vf8(); // slot 8
     virtual void vf9(); // slot 9
-    virtual void vf10(); // slot 10
+    virtual void ScrollPaneDecide();  // slot 10
 };
 
 #endif

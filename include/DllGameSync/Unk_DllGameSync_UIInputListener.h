@@ -9,7 +9,7 @@
 // interface name so the derived class's primary-slot names (vfN) do not override them by accident (g6t873).
 class Unk_DllGameSync_UIInputListener {
 public:
-    virtual void UIInputListener_vf0() = 0;
+    virtual bool InputState(void *src, bool busy) = 0;  // slot 0
     virtual void UIInputListener_vf1() = 0;
     virtual void UIInputListener_vf2() = 0;
     virtual void UIInputListener_vf3() = 0;
