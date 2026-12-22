@@ -9,7 +9,7 @@ bool Unk_DllPssFavorite_vtable_0000331C::Poll(void *src)
     if (m_80) {
         if (sub_DllPssFavorite_000001C0(src, 0x20, 0)) {
             if (!m_7d) {
-                sub_DllPssFavorite_000001C8(m_owned, 4);
+                sub_DllPssFavorite_000001C8(m_10, 4);
             }
             return false;
         }

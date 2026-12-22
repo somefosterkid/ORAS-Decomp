@@ -10,16 +10,16 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" undefined4 sub_DllField_00014B9C(Unk_DllField_vtable_001070FC *param_1,int param_2)
 {
-  int *piVar1;
+  Unk_DllField_CloseSink *piVar1;
   
-  piVar1 = *(int **)(param_1->unk_78 + 0xc);
-  if (piVar1 != (int *)0x0) {
+  piVar1 = param_1->m_84;
+  if (piVar1 != 0) {
     if (param_2 == 0x1c) {
-      (***(code ***)piVar1)(piVar1);
+      piVar1->vf0();
       return 0;
     }
     if (param_2 == 0x22 || param_2 == 0x3c) {
-      (**(code **)(*(u8 **)piVar1 + 4))(piVar1);
+      piVar1->vf1();
       return 0;
     }
   }
