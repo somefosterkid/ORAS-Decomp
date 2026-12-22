@@ -38,7 +38,11 @@ struct Unk_DllUSGymElec_CtxData {
 };
 
 struct Unk_DllUSGymElec_Ctx {
-    u8 m_0[0x60];
+    u8 m_0[0x24];
+    void *m_24;  // +0x24, passed to the content loader
+    u8 m_28[4];
+    void *m_2c;  // +0x2c, passed to the content loader
+    u8 m_30[0x30];
     Unk_DllUSGymElec_CtxData *m_60;
 };
 
