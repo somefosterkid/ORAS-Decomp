@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x004CAA3C sub_main_004CAA3C
 #include "types.h"
 #include "gfl_grp_g3d_SceneNode_g6t1180.h"
