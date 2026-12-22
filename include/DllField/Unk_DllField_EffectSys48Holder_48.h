@@ -21,7 +21,7 @@ struct Unk_DllField_EffectSys48Holder_48 {
     Unk_DllField_EffectSys48Holder_48_164 *m_164;  // +0x164, landlint_m2c owner fold
     u8 pad_168[0x4];
     s32 m_16c;  // +0x16c, landlint_m2c owner fold
-    u8 pad_170[0x4];
+    s32 m_170;  // +0x170, landlint_m2c owner fold
     Unk_DllField_EffectSys48Holder_48_174 *m_174;  // +0x174, landlint_m2c owner fold
     u8 pad_178[0x24];
     FieldCmdsBEntTable *m_19c;  // +0x19c, landlint_m2c owner fold
