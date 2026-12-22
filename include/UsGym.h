@@ -1,0 +1,111 @@
+#ifndef INCLUDE_USGYM_H
+#define INCLUDE_USGYM_H
+
+// Engine objects the unique-sequence gym modules (DllUSGym*) create and drive. Only the virtual slots the
+// modules call are named; class and member names are guesses from how they are used.
+
+#include "types.h"
+#include "Vec3.h"
+#include "game/Unk_GameData3F0E34.h"
+
+struct UsGymHeap;
+struct UsGymAlloc;
+
+// a loaded file
+struct UsGymFile {
+    u8 m_0[0x4c];
+};
+
+// the 8-byte option record passed when an object is set up
+struct UsGymOption {
+    s32 m_0;
+    s32 m_4;
+    UsGymOption() {}
+    UsGymOption(s32 a, s32 b);  // out of line: src/<program>/removed/UsGymOption.cpp
+};
+
+// an animation or effect bound to a model
+struct UsGymAnim {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3);  // slot 3
+};
+
+// the two sizes the modules allocate
+struct UsGymAnim1C : public UsGymAnim {
+    u8 m_4[0x18];
+};
+struct UsGymAnim10 : public UsGymAnim {
+    u8 m_4[0xc];
+};
+
+// a model
+struct UsGymModel {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+    virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
+    virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
+    virtual void vf15(); virtual void vf16(); virtual void vf17();
+    virtual void SetVisible(bool visible);  // slot 18
+    virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
+    virtual void vf24(); virtual void vf25(); virtual void vf26(); virtual void vf27(); virtual void vf28();
+    virtual void vf29(); virtual void vf30(); virtual void vf31(); virtual void vf32(); virtual void vf33();
+    virtual void vf34(); virtual void vf35(); virtual void vf36(); virtual void vf37(); virtual void vf38();
+    virtual void vf39(); virtual void vf40(); virtual void vf41(); virtual void vf42(); virtual void vf43();
+    virtual void vf44(); virtual void vf45(); virtual void vf46(); virtual void vf47(); virtual void vf48();
+    virtual void vf49(); virtual void vf50();
+    virtual void SetFrame(s32 index, f32 frame);  // slot 51
+    virtual void vf52();
+    virtual void SetSpeed(s32 index, f32 speed);  // slot 53
+    virtual void vf54(); virtual void vf55(); virtual void vf56(); virtual void vf57();
+    virtual f32 GetFrameMax(s32 index);  // slot 58
+    virtual void vf59(); virtual void vf60(); virtual void vf61(); virtual void vf62(); virtual void vf63();
+    virtual void SetLoop(bool loop, s32 index);  // slot 64
+    virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymOption &opt);  // slot 65
+    virtual void Bind(UsGymAlloc *alloc, UsGymAnim *anim, s32 a2, s32 index, s32 a4, s32 a5);  // slot 66
+    u8 m_4[0x178];
+};
+
+// a model drawn many times over
+struct UsGymInstances {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymOption &opt);  // slot 4
+    virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
+    virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
+    virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
+    virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23(); virtual void vf24();
+    virtual void vf25(); virtual void vf26(); virtual void vf27(); virtual void vf28(); virtual void vf29();
+    virtual void vf30(); virtual void vf31(); virtual void vf32(); virtual void vf33(); virtual void vf34();
+    virtual void vf35(); virtual void vf36(); virtual void vf37(); virtual void vf38(); virtual void vf39();
+    virtual void vf40(); virtual void vf41(); virtual void vf42(); virtual void vf43(); virtual void vf44();
+    virtual void vf45();
+    virtual void SetInstance(UsGymHeap *heap, u32 index, const void *desc);  // slot 46
+    virtual s32 HasInstance(u32 index);  // slot 47
+    u8 m_4[0x15c];
+};
+
+// what the field passes to the module
+struct UsGymCtxData {
+    u8 m_0[0x1c];
+    Unk_GameDataRef3F0E34 *m_1c;
+};
+
+struct UsGymCamera {
+    u8 m_0[0x7c];
+    void *m_7c;
+};
+
+struct UsGymCtx {
+    u8 m_0[4];
+    void *m_4;  // +0x4, the heap objects are allocated from
+    u8 m_8[0x1c];
+    UsGymHeap *m_24;
+    u8 m_28[4];
+    UsGymAlloc *m_2c;
+    u8 m_30[0x30];
+    UsGymCtxData *m_60;
+    u8 m_64[0xa8];
+    UsGymCamera *m_10c;
+};
+
+#endif
