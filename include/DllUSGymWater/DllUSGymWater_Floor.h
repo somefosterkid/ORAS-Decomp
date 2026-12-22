@@ -11,8 +11,10 @@ struct UsGymWaterCell {
 };
 
 struct UsGymWaterPanel {
-    u32 m_0;
-    u8 m_4[0xc];
+    u32 m_0;  // id of the panel's object
+    s32 x;    // grid position
+    s32 z;
+    s32 y;    // height
 };
 
 // one of the three floors
