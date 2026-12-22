@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllGameClearSave_000002F8(void *a0);
+extern "C" s32 sub_DllGameClearSave_000002F8(s32 a0);
 
 #endif
