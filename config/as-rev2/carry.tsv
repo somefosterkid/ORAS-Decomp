@@ -25,7 +25,7 @@ DllDialogCommon	27	27	972	0	0	0	0
 DllEggDemo	21	21	1992	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3419	3419	139068	0	0	0	0
+DllField	3421	3421	139204	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	29	29	1680	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -73,7 +73,7 @@ DllPuzzle	51	51	3348	0	0	0	0
 DllRandomTrade	37	37	1120	0	0	0	0
 DllReport	34	34	1604	0	0	0	0
 DllSangoIntro	50	50	2860	0	0	0	0
-DllSangoStaffroll	41	41	2056	0	0	0	0
+DllSangoStaffroll	42	42	2132	0	0	0	0
 DllSangoZukan	279	279	18352	0	0	0	0
 DllSecretBaseQR	57	57	1796	0	0	0	0
 DllSequence	717	717	20796	0	0	0	0
@@ -82,7 +82,7 @@ DllSkyTrip	64	64	3344	0	0	0	0
 DllSparring	175	175	8348	0	0	0	0
 DllSparringMenu	36	36	1968	0	0	0	0
 DllStartMenu	36	36	1132	0	0	0	0
-DllStatus	95	95	6004	0	0	0	0
+DllStatus	96	96	6104	0	0	0	0
 DllStrInput	19	19	2440	0	0	0	0
 DllSubScreenTutorial	22	22	1128	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -90,7 +90,7 @@ DllTestKawada	1	1	44	0	0	0	0
 DllTestNagihashi	1	1	44	0	0	0	0
 DllTestPGL	1	1	8	0	0	0	0
 DllTestSuzuki	1	1	44	0	0	0	0
-DllTitle	170	170	6224	0	0	0	0
+DllTitle	171	171	6248	0	0	0	0
 DllTownmap	113	113	6560	0	0	0	0
 DllTradeDemo	17	17	1132	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0

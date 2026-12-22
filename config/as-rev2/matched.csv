@@ -15957,10 +15957,12 @@ DllField:0x00055FCC,f_DllField_00055FCC,src/DllField/unsorted/ScriptCmdsE.cpp,67
 DllField:0x00056004,f_DllField_00056004,src/DllField/unsorted/f_DllField_00056004.cpp,1d70b9052f6e180b
 DllField:0x00056020,f_DllField_00056020,src/DllField/field/ScriptCmdSmall4.cpp,ef7604b78f6a2ac9
 DllField:0x00056104,f_DllField_00056104,src/DllField/unsorted/ScriptCmdsD.cpp,10861e069cd191d0
+DllField:0x00056280,sub_DllField_00056280,src/DllField/landlint/DllField_00056280.cpp,cf50617cde61d045
 DllField:0x000562CC,sub_DllField_000562CC,src/DllField/landlint/DllField_000562CC.cpp,77a78e6e9da4423c
 DllField:0x00056390,sub_DllField_00056390,src/DllField/landlint/DllField_00056390.cpp,0b0b716b3446d18a
 DllField:0x000564DC,f_DllField_000564DC,src/DllField/field/Field_564DC.cpp,012fee2c54573562
 DllField:0x00056C64,f_DllField_00056C64,src/DllField/generated/tiny_001.cpp,ffde3548c657273b
+DllField:0x00056DE8,sub_DllField_00056DE8,src/DllField/landlint/DllField_00056DE8.cpp,b47418faeff1173d
 DllField:0x00056E24,f_DllField_00056E24,src/DllField/field/ScriptCmdSmall4.cpp,ce8f0ae263583f03
 DllField:0x00056EE8,f_DllField_00056EE8,src/DllField/misc/FieldScriptSwitch.cpp,f92fc3e4d91033ed
 DllField:0x000574D0,f_DllField_000574D0,src/DllField/misc/FieldSmall.cpp,faf0d08f681581c8
@@ -20325,6 +20327,7 @@ DllSangoStaffroll:0x00003B5C,f_DllSangoStaffroll_00003B5C,src/DllSangoStaffroll/
 DllSangoStaffroll:0x00003F30,sub_DllSangoStaffroll_00003F30,src/DllSangoStaffroll/landlint/DllSangoStaffroll_00003F30.cpp,7db80a79fac8a7dd
 DllSangoStaffroll:0x00003FD4,sub_DllSangoStaffroll_00003FD4,src/DllSangoStaffroll/m2c/DllSangoStaffroll_00003FD4.cpp,e94ec121810d0e97
 DllSangoStaffroll:0x00004044,sub_DllSangoStaffroll_00004044,src/DllSangoStaffroll/m2c/DllSangoStaffroll_00004044.cpp,6f44fa799be274eb
+DllSangoStaffroll:0x000041CC,sub_DllSangoStaffroll_000041CC,src/DllSangoStaffroll/landlint/O2/DllSangoStaffroll_000041CC.cpp,514c13f839857eb2
 DllSangoStaffroll:0x000051A0,f_DllSangoStaffroll_000051A0,src/DllSangoStaffroll/generated/tiny_000.cpp,91532f950a397f0b
 DllSangoStaffroll:0x000051A4,f_DllSangoStaffroll_000051A4,src/DllSangoStaffroll/generated/tiny_000.cpp,7c85cccafbe73b89
 DllSangoStaffroll:0x00005274,Unk_DllSangoStaffroll_vtable_00006650D0Ev,src/DllSangoStaffroll/unsorted/Structors.cpp,0683ad893072dbf5
@@ -21763,6 +21766,7 @@ DllStatus:0x00005D6C,sub_DllStatus_00005D6C,src/DllStatus/landlint/DllStatus_000
 DllStatus:0x00006D44,sub_DllStatus_00006D44,src/DllStatus/landlint/DllStatus_00006D44.cpp,791b939745b0715a
 DllStatus:0x000078A0,sub_DllStatus_000078A0,src/DllStatus/landlint/DllStatus_000078A0.cpp,2cbea965106a5a07
 DllStatus:0x0000795C,sub_DllStatus_0000795C,src/DllStatus/landlint/DllStatus_0000795C.cpp,05406315c48038ea
+DllStatus:0x00007A18,sub_DllStatus_00007A18,src/DllStatus/landlint/DllStatus_00007A18.cpp,dacdf89e2936fb0a
 DllStatus:0x00008214,sub_DllStatus_00008214,src/DllStatus/landlint/fpreg/DllStatus_00008214.cpp,3917acf036c345b0
 DllStatus:0x000082B4,f_DllStatus_000082B4,src/DllStatus/generated/tiny_000.cpp,0d6792075b52ee90
 DllStatus:0x00008398,f_DllStatus_00008398,src/DllStatus/generated/tiny_000.cpp,4c46ac251b75638c
@@ -21868,6 +21872,7 @@ DllTestNagihashi:0x00000180,f_DllTestNagihashi_00000180,src/DllTestNagihashi/uns
 DllTestPGL:0x00000180,f_DllTestPGL_00000180,src/DllTestPGL/unsorted/f_DllTestPGL_00000180.cpp,1be6c2492120e02b
 DllTestSuzuki:0x00000180,f_DllTestSuzuki_00000180,src/DllTestSuzuki/unsorted/f_DllTestSuzuki_00000180.cpp,42bfc138a3ecc520
 DllTitle:0x0000D5B4,sub_DllTitle_0000D5B4,src/DllTitle/autoport/DllTitle_0000D5B4.cpp,f7a7721979d8f397
+DllTitle:0x0000D5DC,sub_DllTitle_0000D5DC,src/DllTitle/landlint/DllTitle_0000D5DC.cpp,889c372cd7e6a99e
 DllTitle:0x0000D5F4,sub_DllTitle_0000D5F4,src/DllTitle/autoport/DllTitle_0000D5F4.cpp,2016267532f3484b
 DllTitle:0x0000D5FC,sub_DllTitle_0000D5FC,src/DllTitle/landlint/DllTitle_0000D5FC.cpp,8ae682d920fd76f9
 DllTitle:0x0000D608,sub_DllTitle_0000D608,src/DllTitle/autoport/DllTitle_0000D608.cpp,1426e08afa33a173
