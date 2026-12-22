@@ -22,7 +22,7 @@ public:
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
+    virtual void UiEvent2();  // slot 7: overrides Unk_DllBattleMatch_BattleMatchUIListener (its slot 2)
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)

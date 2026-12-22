@@ -21,7 +21,7 @@ public:
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6();  // slot 6
+    virtual void UiEvent1();  // slot 6: overrides Unk_DllBattleMatch_BattleMatchUIListener (its slot 1)
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
     Unk_DllBattleMatch_vtable_0001EE64 *m_5c;  // classgrow: game access sites: was void *

@@ -26,6 +26,12 @@ struct Unk_DllReportVtable_00004270_Poly {
     virtual void vf16();
 };
 
+// state record at +0x48 of the object m_20 points to: an object and the state number that picks the next step
+struct Unk_DllReportVtable_00004270_Rec {
+    u8 *m_0;
+    s32 m_4;
+};
+
 // module DllReport; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: app::report::Proc

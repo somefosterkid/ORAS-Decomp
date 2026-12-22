@@ -8,6 +8,7 @@
 class Unk_DllBattleMatch_vtable_00020068 {
 public:
     virtual ~Unk_DllBattleMatch_vtable_00020068() {}
+    void SetResult(u8 v) { if (m_40.m_8 == 0) m_40.m_8 = v; }  // the first result stays
     virtual void vf2() = 0;  // slot 2, code.bin:001048D6 (typeinfer: g6t788)
     virtual void vf3() = 0;  // slot 3, code.bin:001048D6 (typeinfer: g6t788)
     virtual void vf4() = 0;  // slot 4, code.bin:001048D6 (typeinfer: g6t788)
