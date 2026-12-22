@@ -12,6 +12,7 @@
 struct Unk_DllField_vtable_001077D4_Poly;  // classgrow: pointee of a member
 class Unk_DllField_vtable_00107774 : public Unk_main_vtable_005D47C0 {
 public:
+    inline Unk_DllField_vtable_00107774(void* heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; m_20 = 0; }
     virtual ~Unk_DllField_vtable_00107774();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
