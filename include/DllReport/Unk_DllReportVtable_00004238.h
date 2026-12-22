@@ -23,7 +23,7 @@ public:
     virtual void vf3();  // slot 3, DllReport:0033BC98
     virtual void vf4();  // slot 4, DllReport:0033BC6C
     virtual ~Unk_DllReportVtable_00004238();  // slots 5,6 (D1,D0), DllReport:00002C94
-    virtual void vf7();  // slot 7, DllReport:004C4ADC
+    virtual bool vf7();  // slot 7, DllReport:004C4ADC
     virtual void vf8();  // slot 8, DllReport:00002A3C
     virtual void vf9();  // slot 9, DllReport:000029E0
     virtual void vf10();  // slot 10, DllReport:00000750

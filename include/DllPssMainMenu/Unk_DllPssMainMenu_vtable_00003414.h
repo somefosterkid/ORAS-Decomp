@@ -35,7 +35,7 @@ public:
     virtual void vf3();  // slot 3, DllPssMainMenu:0033BC98
     virtual void vf4();  // slot 4, DllPssMainMenu:0033BC6C
     virtual ~Unk_DllPssMainMenu_vtable_00003414();  // slots 5,6 (D1,D0), DllPssMainMenu:00001F84
-    virtual void vf7();  // slot 7, DllPssMainMenu:004C4ADC
+    virtual bool vf7();  // slot 7, DllPssMainMenu:004C4ADC
     virtual void vf8();  // slot 8, DllPssMainMenu:00001A74
     virtual void vf9();  // slot 9, DllPssMainMenu:00001A64
     virtual void vf10();  // slot 10, DllPssMainMenu:0000043C

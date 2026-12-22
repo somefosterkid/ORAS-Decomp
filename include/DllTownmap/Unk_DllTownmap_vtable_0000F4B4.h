@@ -26,7 +26,7 @@ public:
     virtual void vf3();  // slot 3, DllTownmap:0033BC98
     virtual void vf4();  // slot 4, DllTownmap:0033BC6C
     virtual ~Unk_DllTownmap_vtable_0000F4B4();  // slots 5,6 (D1,D0), DllTownmap:0000AAD8
-    virtual void vf7();  // slot 7, DllTownmap:004C4ADC
+    virtual bool vf7();  // slot 7, DllTownmap:004C4ADC
     virtual void vf8();  // slot 8, DllTownmap:0000A594
     virtual void vf9();  // slot 9, DllTownmap:0000A55C
     virtual void vf10();  // slot 10, DllTownmap:00000A64

@@ -10,7 +10,7 @@ extern "C" s32 sub_main_004C86EC(...);
 
 extern "C" s32 sub_main_0033E8D8(Unk_main_vtable_005DCD38 *arg0, s32 arg1) {
     if ((arg0->m_7c != 0) && (arg0->m_a3 == 0) && (sub_main_004C86EC(arg1, 0x20, 0) != 0)) {
-        sub_main_0034B2E8(((s32)arg0->m_10), 0x23);
+        sub_main_0034B2E8(arg0->m_10, 0x23);
         return 0;
     }
     return 1;
