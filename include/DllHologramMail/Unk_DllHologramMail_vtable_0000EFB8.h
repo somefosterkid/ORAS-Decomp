@@ -79,8 +79,6 @@ public:
     Unk_DllHologramMail_vtable_0000EFB8_Poly *m_88;  // +0x88, 1 fn, slots called 0x18
     Unk_DllHologramMail_vtable_0000EFB8_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x18
     void * m_90;  // +0x90, 8 fn
-    u8 unk_94[0x21];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

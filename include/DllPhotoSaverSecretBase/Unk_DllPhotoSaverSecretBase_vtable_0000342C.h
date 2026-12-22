@@ -65,8 +65,6 @@ public:
     u8 m_89;  // +0x89, 1 fn
     u8 unk_8A[0x2];
     Unk_DllPhotoSaverSecretBase_vtable_0000342C_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x0,0x4,0x8
-    u8 unk_90[0x25];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

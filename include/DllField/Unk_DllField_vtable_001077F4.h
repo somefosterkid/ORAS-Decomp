@@ -15,19 +15,6 @@ public:
     u32 m_4;  // +0x4, 3 fn
     Unk_main_vtable_005DDA20 *m_8;  // +0x8, 3 fn, slots called 0x4
     void *m_c;  // +0xc, 1 fn  // fieldinfer: was u32, 2 fn (asm)
-    u32 m_10;  // fieldinfer: +0x10, 1 fn (asm)
-    u32 m_14;  // fieldinfer: +0x14, 1 fn (asm)
-    u32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
-    u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
-    u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
-    u8 m_24;  // fieldinfer: +0x24, 1 fn (asm)
-    u8 unk_25[0x3];
-    f32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
-    f32 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
-    u8 unk_30[0x8];
-    u32 m_38;  // fieldinfer: +0x38, 1 fn (asm)
-    u8 unk_3C[0x2e64];
-    void * m_2ea0;  // +0x2ea0, 1 fn
 };
 
 // 32-bit layout: at least 0x2ea4 bytes (highest member seen); allocation sites disagree or are absent

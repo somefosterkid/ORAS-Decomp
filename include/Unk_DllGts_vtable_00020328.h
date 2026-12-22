@@ -37,20 +37,7 @@ public:
     u32 m_e0;  // typeinfer: +0xe0, 1 fn
     void *m_e4;  // typeinfer: +0xe4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_e8;  // typeinfer: +0xe8, 2 fn
-    u8 unk_E9[0x7b];
-    f32 m_164;  // typeinfer: +0x164, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_168[0x4];
-    u32 m_16c;  // typeinfer: +0x16c, 1 fn
-    u8 unk_170[0x4];
-    f32 m_174;  // typeinfer: +0x174, 1 fn
-    u8 unk_178[0x50c];
-    u32 m_684;  // typeinfer: +0x684, 1 fn
-    u8 unk_688[0x10];
-    u32 m_698;  // typeinfer: +0x698, 1 fn
-    u8 unk_69C[0x84];
-    u32 m_720;  // typeinfer: +0x720, 1 fn
-    u8 unk_724[0x10];
-    u32 m_734;  // typeinfer: +0x734, 1 fn
+    u8 unk_E9[0x3];
 };
 
 #endif

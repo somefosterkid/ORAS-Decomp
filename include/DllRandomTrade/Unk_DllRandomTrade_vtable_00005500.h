@@ -35,7 +35,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
-    u8 unk_74[0x42];  // typeinfer: highest offset the code touches
+    u8 unk_74[0x14];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

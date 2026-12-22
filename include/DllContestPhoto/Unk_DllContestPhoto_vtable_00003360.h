@@ -36,8 +36,6 @@ public:
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     Unk_DllContestPhoto_vtable_00003360_Poly *m_74;  // +0x74, 2 fn, slots called 0x18
     Unk_DllContestPhoto_vtable_00003360_Poly *m_78;  // +0x78, 2 fn, slots called 0x18
-    u8 unk_7C[0x39];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

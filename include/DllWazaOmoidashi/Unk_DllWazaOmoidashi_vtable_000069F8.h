@@ -40,8 +40,7 @@ public:
     Unk_DllWazaOmoidashi_vtable_000069F8_Poly *m_88;  // +0x88, 1 fn, slots called 0x4
     Unk_DllWazaOmoidashi_vtable_000069F8_Poly *m_8c;  // +0x8c, 1 fn, slots called 0x4
     u8 m_90;  // +0x90, 1 fn
-    u8 unk_91[0x24];
-    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_91[0x3];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

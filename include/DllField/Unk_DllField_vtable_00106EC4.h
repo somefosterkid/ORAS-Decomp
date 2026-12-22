@@ -22,7 +22,7 @@ public:
     u8 unk_78[0x4];
     void *m_7c;  // +0x7c, classgrow: game access sites  // fieldinfer: was s32, 2 fn (asm)
     u8 m_80;  // +0x80, classgrow: game access sites
-    u8 unk_81[0x35];
+    u8 unk_81[0x3];
 };
 
 #endif

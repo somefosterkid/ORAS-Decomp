@@ -53,8 +53,6 @@ public:
     Unk_main_vtable_005DD490 m_74;  // +0x74
     u8 unk_8C[0xc];
     void * m_98;  // +0x98, 1 fn
-    u8 unk_9C[0x19];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation size 0x80 is smaller than the members seen

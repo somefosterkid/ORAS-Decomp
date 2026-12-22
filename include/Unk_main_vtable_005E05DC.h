@@ -16,13 +16,6 @@ struct Unk_main_vtable_005E05DC {
     void* m_4;   // +0x4 [ldr,str]
     u32 m_8;   // +0x8 [str]
     u32 m_c;   // +0xc [str]
-    u8 unk_10[0x14];
-    u8 m_24;   // +0x24 [ldrb]
-    u8 m_25;   // +0x25 [ldrb]
-    u8 m_26;   // +0x26 [ldrb]
-    u8 m_27;   // +0x27 [ldrb]
-    u8 m_28;   // +0x28 [ldrb]
-    u8 m_29;   // +0x29 [ldrb]
 };
 
 #endif

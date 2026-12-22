@@ -63,8 +63,7 @@ public:
     void *m_90;  // +0x90, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     u32 m_94;  // +0x94, classgrow: game access sites
     u8 m_98;  // +0x98, 2 fn
-    u8 unk_99[0x1c];
-    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_99[0x3];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

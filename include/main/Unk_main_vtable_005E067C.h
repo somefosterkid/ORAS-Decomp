@@ -15,7 +15,6 @@ struct Unk_main_vtable_005E067C {
     Unk_main_vtable_005E067C_Entry m_entries[2];
     Unk_main_vtable_005E067C();
     void ResetEntry(u32 i);
-    u8 unk_1C[0xc];  // typeinfer: object size from the allocation sites
 };
 
 #endif

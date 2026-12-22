@@ -35,21 +35,7 @@ public:
     u32 m_28;  // +0x28, 1 fn
     void * m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 2 fn
-    u8 unk_34[0xac];
-    u8 m_e0;  // +0xe0, 2 fn
-    u8 unk_E1[0xf];
-    void * m_f0;  // +0xf0, 2 fn
-    u32 m_f4;  // +0xf4, 2 fn
-    u8 unk_F8[0x198];
-    u32 m_290;  // +0x290, 1 fn
-    u32 m_294;  // +0x294, 1 fn
-    u8 unk_298[0x8];
-    void * m_2a0;  // +0x2a0, 1 fn
-    u8 unk_2A4[0xe8];
-    u32 m_38c;  // +0x38c, 1 fn
-    u8 unk_390[0x1b0];
-    u32 m_540;  // +0x540, 1 fn
-    u32 m_544;  // +0x544, 1 fn
+    u8 unk_34[0xa4];
 };
 
 // 32-bit layout: at least 0x548 bytes (highest member seen); allocation sites disagree or are absent

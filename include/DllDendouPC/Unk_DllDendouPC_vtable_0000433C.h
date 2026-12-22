@@ -18,16 +18,7 @@ public:
     u8 unk_D[0x3];
     u32 m_10;  // +0x10, classgrow: game access sites
     void * m_14;  // +0x14, 2 fn
-    u8 unk_18[0x74];
-    void * m_8c;  // +0x8c, 1 fn
-    u32 m_90;  // +0x90, classgrow: game access sites
-    u8 unk_94[0x1c];
-    u8 m_b0;  // +0xb0, classgrow: game access sites
-    u8 m_b1;  // +0xb1, classgrow: game access sites
-    u8 m_b2;  // +0xb2, classgrow: game access sites
-    u8 m_b3;  // +0xb3, classgrow: game access sites
-    void * m_b4;  // +0xb4, 1 fn
-    void * m_b8;  // +0xb8, 1 fn
+    u8 unk_18[0x18];
 };
 
 // 32-bit layout: at least 0xbc bytes (highest member seen); allocation sites disagree or are absent

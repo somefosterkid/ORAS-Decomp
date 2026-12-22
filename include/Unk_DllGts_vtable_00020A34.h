@@ -20,27 +20,7 @@ public:
     void *m_2c;  // +0x2c, classgrow: game access sites
     u8 m_30;  // typeinfer: +0x30, 1 fn
     u8 m_31;  // typeinfer: +0x31, 1 fn
-    u8 unk_32[0x7];
-    u8 m_39;  // typeinfer: +0x39, 1 fn
-    u8 unk_3A[0x2];
-    u32 m_3c;  // typeinfer: +0x3c, 1 fn
-    u32 m_40;  // typeinfer: +0x40, 1 fn
-    u32 m_44;  // typeinfer: +0x44, 1 fn
-    u8 unk_48[0x8];
-    u32 m_50;  // typeinfer: +0x50, 1 fn
-    u32 m_54;  // typeinfer: +0x54, 1 fn
-    u8 unk_58[0x1d0];
-    u32 m_228;  // typeinfer: +0x228, 1 fn
-    u8 unk_22C[0x14];
-    u32 m_240;  // typeinfer: +0x240, 1 fn
-    u32 m_244;  // typeinfer: +0x244, 1 fn
-    u8 unk_248[0x14];
-    u16 m_25c;  // typeinfer: +0x25c, 1 fn
-    u8 m_25e;  // typeinfer: +0x25e, 1 fn
-    u8 m_25f;  // typeinfer: +0x25f, 1 fn
-    u8 unk_260[0x4];
-    u32 m_264;  // typeinfer: +0x264, 1 fn
-    u32 m_268;  // typeinfer: +0x268, 1 fn
+    u8 unk_32[0x2];
 };
 
 #endif

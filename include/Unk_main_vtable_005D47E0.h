@@ -21,10 +21,7 @@ struct Unk_main_vtable_005D47E0 {
     u16 m_96;   // +0x96 [strh]
     u16 m_98;   // +0x98 [strh]
     u8 m_9a;   // +0x9a [strb]
-    u8 unk_9b[0xd];
-    u32 m_a8;   // +0xa8 [ldr,str]
-    u8 unk_ac[0x5];
-    u8 m_b1;   // +0xb1 [strb]
+    u8 unk_9b[0x5];
 };
 
 #endif

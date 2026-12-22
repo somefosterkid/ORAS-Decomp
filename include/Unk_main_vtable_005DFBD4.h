@@ -18,39 +18,6 @@ public:
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 2 fn
-    u8 m_18;  // +0x18, 1 fn
-    u8 unk_19[0x3];
-    u32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 1 fn
-    u8 unk_2C[0x4];
-    f32 m_30;  // +0x30, 1 fn
-    f32 m_34;  // +0x34, 1 fn
-    f32 m_38;  // +0x38, 1 fn
-    f32 m_3c;  // +0x3c, 1 fn
-    f32 m_40;  // +0x40, 1 fn
-    f32 m_44;  // +0x44, 1 fn
-    f32 m_48;  // +0x48, 1 fn
-    f32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    u8 unk_5C[0x4];
-    u32 m_60;  // +0x60, 1 fn
-    u8 unk_64[0x4];
-    u32 m_68;  // +0x68, 1 fn
-    u32 m_6c;  // +0x6c, 1 fn
-    u32 m_70;  // +0x70, 1 fn
-    u8 m_74;  // +0x74, 1 fn
-    u8 m_75;  // +0x75, 1 fn
-    u8 unk_76[0x2];
-    u32 m_78;  // +0x78, 1 fn
-    u32 m_7c;  // +0x7c, 1 fn
-    u8 m_80;  // +0x80, 1 fn
-    u8 m_81;  // +0x81, 1 fn
-    u8 m_82;  // +0x82, 1 fn
-    u8 m_83;  // +0x83, 1 fn
 };
 
 // 32-bit layout: at least 0x84 bytes (highest member seen); allocation sites disagree or are absent
