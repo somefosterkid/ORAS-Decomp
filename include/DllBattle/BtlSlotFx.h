@@ -21,7 +21,7 @@ struct Unk_DllBattle_SlotFx {
     u32 m_1c;
     u32 m_20;
     u8 m_24;
-    u8 m_pad25;
+    u8 m_25;
     u8 m_26;
     u8 m_pad27;
     u32 m_28[4];

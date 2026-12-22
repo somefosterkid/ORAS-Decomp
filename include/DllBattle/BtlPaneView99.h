@@ -16,7 +16,10 @@ struct BtlPaneRow99 {
     u32 m_10;
     u32 m_14;
     u32 m_18;
-    u8 m_pad1c[0x24 - 0x1C];
+    u32 m_1c;
+    u8 m_pad20;
+    u8 m_21;
+    u8 m_pad22[2];
     u32 m_24[4];
     u32 m_34[4];
     u32 m_44[4];
