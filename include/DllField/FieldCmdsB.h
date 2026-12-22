@@ -59,7 +59,7 @@ struct FieldCmdsBRec20 {
 
 struct FieldCmdsBLoop {
     u8 m_pad0[0x74];
-    u32 m_74;
+    void *m_74;
     u8 m_pad78[0x9C - 0x78];
     u8 m_9c;
     u8 m_pad9D[3];

@@ -20,7 +20,8 @@ public:
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
-    u8 unk_1c[0x14];
+    u8 m_1c;  // +0x1c, landlint_m2c owner fold
+    u8 unk_1D[0x13];
     s8 m_30;
     s8 m_31;
     u8 unk_32[0x1];
@@ -31,7 +32,8 @@ public:
     u16 m_40;  // +0x40, 1 fn
     u8 unk_42[0x2];
     s32 m_44;
-    u8 unk_48[0x68];
+    u8 m_48;  // +0x48, landlint_m2c owner fold
+    u8 unk_49[0x67];
     Unk_main_vtable_005DE89C *m_b0;  // +0xb0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_b4[0xc];
 };
