@@ -7,7 +7,8 @@
 struct Btl_RecEvent0D {
     u32 m_0;
     u8 m_4;
-    u8 unk_5[7];
+    u8 unk_5[0x3];
+    u32 m_8;  // +0x8, 54 call sites
     u8 m_c;
     u8 unk_d[9];
     u8 m_16;

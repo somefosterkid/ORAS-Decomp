@@ -10,6 +10,14 @@ struct FieldAnimStep {
     u8 pad_9C[0x8e];
     u16 m_12A;
     u8 m_12C;
+    u8 pad_12D[0x3];
+    f32 m_130;  // +0x130, landlint_m2c owner fold
+    u8 pad_134[0xa];
+    u8 m_13e;  // +0x13e, landlint_m2c owner fold
+    u8 m_13f;  // +0x13f, landlint_m2c owner fold
+    u8 pad_140[0x1];
+    u8 m_141;  // +0x141, landlint_m2c owner fold
+    u8 pad_142[0x3];
 };
 
 extern "C" int sub_DllField_00001260(FieldAnimTarget *, int);
