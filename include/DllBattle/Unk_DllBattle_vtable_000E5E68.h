@@ -17,7 +17,7 @@ void f_DllBattle_0005BB9C(u8 a);
 void f_DllBattle_000584D4(gfl::grp::RenderTargetController* c, u32 a);
 void f_DllBattle_0007CA64();
 #include "proto/sub_0034B424.h"
-void sub_00365720(u8* self, gfl::grp::RenderTargetController* c, u32 n, u32 g, u32 id);
+void sub_00365720(void* self, gfl::grp::RenderTargetController* c, u32 n, u32 g, u32 id);
 #include "proto/sub_0014EA9C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)

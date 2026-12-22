@@ -25,9 +25,9 @@ void Unk_DllBattle_vtable_000E5EE0::vf2() {
 //! DllBattle:0x000A16B8 Unk_DllBattle_vtable_000E5EE0::vf6
 void Unk_DllBattle_vtable_000E5EE0::vf6(const Unk_DllBattle_Params12* p) {
     m_d4 = *p;
-    sub_003016E0(m_f8, 0x210, m_d4.Lyt(), &m_d4);
+    sub_003016E0(m_f8, 0x210, m_d4.m_4, &m_d4);
     m_308 = f_DllBattle_000A1A24(this);
-    u32 g = g_DllBattle_104AC8.Lyt();
+    u32 g = g_DllBattle_104AC8.m_4;
     switch (m_d4.m_kind) {
     case 0:
         sub_003652DC(Lyt(), m_e8, 0x38);
