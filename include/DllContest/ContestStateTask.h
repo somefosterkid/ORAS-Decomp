@@ -19,6 +19,12 @@ struct Unk_ContestStepTarget {
     u32 m_18;
 };
 
+struct Unk_ContestStepEntry {
+    u32 unk_0[2];
+    u32 m_flags;
+    u32 unk_C;
+};
+
 struct Unk_ContestStepTask {
     u8 unk_0[8];
     s32 m_state;
@@ -30,7 +36,8 @@ struct Unk_ContestStepTask {
     u8 unk_24[0x48];
     u32 m_6C;
     const u8* m_70;
-    u8 unk_74[8];
+    Unk_ContestStepEntry* m_74;
+    u8 unk_78[4];
     void* m_7C;
     Unk_ContestStepTarget* m_80;
     Unk_ContestStepFlags* m_84;
