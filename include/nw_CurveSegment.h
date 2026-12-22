@@ -64,6 +64,12 @@ struct nw_CurveSegment {
     }
 };
 
+// 64-bit float key: frame and value, no slopes (flat tangents).
+struct nw_CurveKeyF {
+    f32 m_frame;
+    f32 m_value;
+};
+
 // 32-bit key: 12-bit frame, 20-bit value.
 struct nw_CurveKey32 {
     u32 m_frame : 12;
