@@ -18,3 +18,4 @@ public:
 
 // 32-bit layout: at least 0x1f bytes (highest member seen); allocation size unknown
 #endif
+// g6t1174 trial: offer waits for this header
