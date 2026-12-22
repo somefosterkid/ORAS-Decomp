@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllTrialHouseResult_00000C94_Arg0_2C_0 {
     u8 pad_0[4];
-    s32 m_4;
+    void *m_4;
 };
 
 #endif

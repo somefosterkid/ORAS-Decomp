@@ -90,13 +90,13 @@ extern "C" void sub_DllWazaOmoidashi_000037F0(u8 *arg0, s32 arg1) {
 
     if (M2C_FIELD(arg0, u8 *, 0x90) != 0) {
         temp_r4 = M2C_FIELD(arg0, u8 **, 0x84);
-        sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4, s32 *, 0x5C), 0, 0x86, arg1_c72);
-        sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4, s32 *, 0x5C), 0, 0x88, arg1_c72);
-        sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4, s32 *, 0x5C), 0, 0x62, arg1_c72);
+        sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4, void **, 0x5C), 0, 0x86, arg1_c72);
+        sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4, void **, 0x5C), 0, 0x88, arg1_c72);
+        sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4, void **, 0x5C), 0, 0x62, arg1_c72);
         return;
     }
     temp_r4_2 = M2C_FIELD(arg0, u8 **, 0x7C);
-    sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4_2, s32 *, 0x5C), 0, 0x228, arg1_c72);
-    sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4_2, s32 *, 0x5C), 0, 0x22A, arg1_c72);
-    sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4_2, s32 *, 0x5C), 0, 0x1FA, arg1_c72);
+    sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4_2, void **, 0x5C), 0, 0x228, arg1_c72);
+    sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4_2, void **, 0x5C), 0, 0x22A, arg1_c72);
+    sub_DllWazaOmoidashi_000003A0(M2C_FIELD(temp_r4_2, void **, 0x5C), 0, 0x1FA, arg1_c72);
 }
