@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLNUTS_VTABLE_0000E684_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 #include "Unk_main_LytUtil.h"
 
 
@@ -13,7 +14,7 @@ class Unk_DllNuts_vtable_0000E684 : public Unk_main_LytUtil {  // g6t1196: hand-
 public:
     Unk_DllNuts_vtable_0000E684();  // ctor DllNuts:00000FD4
     virtual ~Unk_DllNuts_vtable_0000E684();  // slots 0,1
-    u32 m_c;  // +0xc, 2 fn
+    Unk_0014D580 *m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn
     Unk_main_LytUtil_Res* m_14;  // +0x14, 2 fn
 };

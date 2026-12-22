@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_00139404_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 
-void sub_00139404(void* mgr, u32 handle);
+void sub_00139404(void *mgr, Unk_0014D580 *view);
 
 #endif

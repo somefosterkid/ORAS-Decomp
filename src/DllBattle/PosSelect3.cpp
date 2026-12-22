@@ -27,7 +27,7 @@ void Unk_DllBattle_vtable_000E5AC0::vf3() {
         Begin();
         return;
     case 1:
-        if (m_fe >= 0x1e || sub_004C69D4(&unk_4, m_ec, m_fe)) {
+        if (m_fe >= 0x1e || sub_004C69D4(Lyt(), m_ec, m_fe)) {
             m_fc = m_fd;
         }
         return;

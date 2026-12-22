@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5A9C_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 #include "DllField/Unk_DllField_Misc3.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
@@ -17,7 +19,7 @@ struct Unk_DllBattle_vtable_000E5A9C_Poly {
 // module DllBattle; vtable of 7 slots
 // RTTI: btl::app::PosSelect2
 //   base btl::app::IPosSelect2 at +0x0
-class Unk_DllBattle_vtable_000E5A9C {
+class Unk_DllBattle_vtable_000E5A9C : public Unk_DllBattle_vtable_000E5E8C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -27,14 +29,7 @@ public:
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     void Begin();
-    u8 unk_4[0x18];
-    u32 m_1c;  // +0x1c, 2 fn
-    u8 unk_20[0x4];
-    u8 m_24;  // +0x24, 2 fn
-    u8 unk_25[0x7];
-    u32 m_2c;  // +0x2c, 2 fn
-    u32 m_30;  // +0x30, 2 fn
-    u8 unk_34[0x9c];
+    u8 unk_CC[0x4];
     Unk_DllBattle_vtable_000E5A9C_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
     u32 m_d4;  // +0xd4, 1 fn
     void * m_d8;  // +0xd8, 1 fn
@@ -42,7 +37,7 @@ public:
     u32 m_e0;  // +0xe0, 1 fn
     u8 m_e4;  // +0xe4, 2 fn
     u8 unk_E5[0x3];
-    void * m_e8;  // +0xe8, 6 fn
+    Unk_0014D580 *m_e8;  // +0xe8, 6 fn
     u32 m_ec;  // +0xec, 2 fn
     Unk_DllBattle_vtable_000E5A9C_Poly *m_f0;  // +0xf0, 5 fn, slots called 0x4
     u32 m_f4;  // +0xf4, 3 fn

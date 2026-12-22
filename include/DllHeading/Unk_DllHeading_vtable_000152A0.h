@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLHEADING_VTABLE_000152A0_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 #include "Unk_main_LytUtil.h"
 #include "Unk_main_Pair371E20.h"
 
@@ -16,7 +17,7 @@ public:
     virtual ~Unk_DllHeading_vtable_000152A0();  // slots 0,1
     u8 unk_C[0x8];
     Unk_main_LytUtil_Res* m_14;  // +0x14
-    u32 m_18;  // +0x18, a handle released with sub_00139404
+    Unk_0014D580 *m_18;  // +0x18, a handle released with sub_00139404
     s32 m_1c;  // +0x1c, released with sub_00372174
     Unk_main_Pair371E20* m_20;  // +0x20, deleted by the destructor
 };
