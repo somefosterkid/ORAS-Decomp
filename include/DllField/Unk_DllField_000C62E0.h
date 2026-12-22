@@ -59,8 +59,8 @@ struct Unk_DllField_C62E0_Self {
 };
 
 extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
-extern "C" u32 sub_DllField_000004F0(Unk_DllField_C62E0_Res *res);
-extern "C" Unk_DllField_C62E0_Table *sub_DllField_000056B0(void *mem, Unk_DllField_C62E0_Heap *heap, u32 a, s32 n, u32 b, s32 c);
+extern "C" void *sub_DllField_000004F0(Unk_DllField_C62E0_Res *res);
+extern "C" Unk_DllField_C62E0_Table *sub_DllField_000056B0(void *mem, Unk_DllField_C62E0_Heap *heap, u32 a, s32 n, void *b, s32 c);
 extern "C" Unk_DllField_C62E0_Node sub_DllField_00000B30(Unk_DllField_C62E0_Src *src, s32 idx);
 extern "C" u16 sub_DllField_00000B40(Unk_DllField_C62E0_Node node);
 extern "C" u8 sub_DllField_00002480(Unk_DllField_C62E0_Node node);

@@ -6,8 +6,7 @@
 // 2 slots; cleared u8
 class Unk_main_vtable_005DE7EC {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005DE7EC();  // slots 0,1 (D1,D0)
     Unk_main_vtable_005DE7EC();
     u8 m_4;
 };

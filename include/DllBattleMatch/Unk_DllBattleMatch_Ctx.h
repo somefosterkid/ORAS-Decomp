@@ -80,4 +80,45 @@ struct Unk_DllBattleMatch_BossFile {
     u32 m_14;
 };
 
+// The result a NEX call answers with: its code and where it was made (nn::nex::qResult).
+struct Unk_DllBattleMatch_Result {
+    u32 m_code;
+    const char *m_file;
+    u32 m_line;
+};
+// One player's ranking entry and the vector of them.
+struct Unk_DllBattleMatch_RankGroups {
+    s32 Size() const { return m_end - m_begin; }
+    s32 First() const { return Size() != 0 ? m_begin[0] : 0; }
+    s32 Second() const { return (u32)Size() >= 2 ? m_begin[1] : 0; }
+    s32 *m_begin;
+    s32 *m_end;
+    s32 *m_cap;
+};
+struct Unk_DllBattleMatch_RankEntry {
+    u8 m_unk_0[0x18];
+    u32 m_18;
+    Unk_DllBattleMatch_RankGroups m_groups;
+    s32 m_28;
+    u32 m_2c;
+    u8 m_unk_30[0x10];
+};
+struct Unk_DllBattleMatch_RankEntries {
+    Unk_DllBattleMatch_RankEntry *m_begin;
+    Unk_DllBattleMatch_RankEntry *m_end;
+};
+struct Unk_DllBattleMatch_RankEntryList {
+    u32 m_0;
+    Unk_DllBattleMatch_RankEntries m_entries;
+};
+// What the save keeps of one entry.
+struct Unk_DllBattleMatch_RankRecord {
+    Unk_DllBattleMatch_RankRecord() : m_4(0), m_8(0), m_c(0), m_10(0), m_14(0) {}
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+    u32 m_14;
+};
 #endif

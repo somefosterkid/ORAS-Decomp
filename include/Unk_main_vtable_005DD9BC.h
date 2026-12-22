@@ -7,10 +7,7 @@ struct Unk_main_vtable_005DD9BC_Owner;
 // calls the virtual at slot 7 and clears m_4.
 struct Unk_main_vtable_005DD9BC {
     static void Clear(Unk_main_vtable_005DD9BC *p) { p->v7(); }
-    virtual ~Unk_main_vtable_005DD9BC() {
-        Clear(this);
-        m_4 = 0;
-    }
+    virtual ~Unk_main_vtable_005DD9BC();
     virtual int v2(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, int d);
     virtual int v3(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, int d);
     virtual void v4();
