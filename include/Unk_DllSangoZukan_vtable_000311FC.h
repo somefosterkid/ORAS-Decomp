@@ -2,6 +2,7 @@
 #define UNK_DLLSANGOZUKAN_VTABLE_000311FC_H
 
 #include "types.h"
+struct Unk_main_Heap;
 
 // The 0x68-byte helper object this class creates and owns (only its entry points are known).
 struct Unk_ZukanHelper68 {
@@ -37,7 +38,7 @@ struct Unk_DllSangoZukan_vtable_000311FC {
     virtual int vf16();
     u8 m_index;  // +4: steps through twelve values
     u8 unk_5[3];
-    void* m_heap;  // +8
+    Unk_main_Heap *m_heap;  // +8
     u32 m_c;
     u32 m_10;
     u32 m_14;

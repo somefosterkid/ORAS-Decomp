@@ -1,7 +1,7 @@
 #include "Unk_Singleton78.h"
 
 // not matched (r4/r6 swap of arg and global address): 0x0011F1EC
-void sub_0011F1EC(void* heap, u32 arg)
+void sub_0011F1EC(Unk_main_Heap* heap, u32 arg)
 {
     if (data_0062B394 == 0) {
         void* p = sub_001235A8(0x78, heap);
@@ -14,7 +14,7 @@ void sub_0011F1EC(void* heap, u32 arg)
 }
 
 // not matched (r4/r6 swap of arg and global address): 0x0011F2C0
-void sub_0011F2C0(void* heap, u32 arg)
+void sub_0011F2C0(Unk_main_Heap* heap, u32 arg)
 {
     if (data_0062B39C == 0) {
         void* p = sub_001235A8(0x78, heap);
@@ -27,7 +27,7 @@ void sub_0011F2C0(void* heap, u32 arg)
 }
 
 // not matched (r4/r6 swap of arg and global address): 0x0011F508
-void sub_0011F508(void* heap, u32 arg)
+void sub_0011F508(Unk_main_Heap* heap, u32 arg)
 {
     if (data_0062B398 == 0) {
         void* p = sub_001235A8(0x78, heap);

@@ -2,6 +2,7 @@
 #define DLLSANGOZUKAN_UNK_DLLSANGOZUKAN_VTABLE_00030B40_H
 
 #include "types.h"
+#include "HeapNew.h"
 
 // The class and its names are guesses: only the offsets are the game's.
 // A large Zukan (Pokedex-like) list screen: 17 slots, the object is at least 0x2510 bytes (init stores the
@@ -78,9 +79,7 @@ struct Unk_DllSangoZukan_ListObj {  // +0x19A0: 0x80 bytes
     u16* m_2c;  // -> +0x19A4
     u16* m_30;  // -> +0x19A6
 };
-struct Unk_DllSangoZukan_Heap {
-    virtual ~Unk_DllSangoZukan_Heap();
-};
+typedef Unk_main_Heap Unk_DllSangoZukan_Heap;
 
 class Unk_DllSangoZukan_vtable_00030B40 {
 public:

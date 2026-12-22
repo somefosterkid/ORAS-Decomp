@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E4E14.h"
+struct Unk_main_Heap;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E4E54_Poly {
@@ -40,7 +41,7 @@ public:
     u8 m_18;  // +0x18, 1 fn
     u8 m_19;  // +0x19, 3 fn
     u8 unk_1A[0x6];
-    void *m_20;  // +0x20, heap
+    Unk_main_Heap *m_20;  // +0x20, heap
     u8 unk_24[0x1c];
     void *m_40;  // +0x40, 3 fn
 };

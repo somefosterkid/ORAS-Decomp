@@ -5,7 +5,7 @@
 #include <stddef.h>
 
 // Owners of a heap (+0x3c) that allocate arrays of small records. Names guessed.
-struct Unk_DllField_Heap;
+#include "DllField/FieldHeap.h"
 void* operator new[](size_t size, Unk_DllField_Heap* heap);
 
 struct Unk_DllField_Rec1C {

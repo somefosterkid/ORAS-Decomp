@@ -9,7 +9,6 @@
 struct Unk_DllField_0010ACCC_Loader;
 
 s32 sub_0012BA9C();
-void* sub_0012BCA4(u32 id);
 void sub_0012C9D0(s32 token, void* a, u32 b);
 void sub_0012C948(s32 token);
 void sub_0041B5D0(void* p, u32 n);
@@ -28,7 +27,7 @@ void Unk_DllField_vtable_0010ACCC::vf5(s32 phase)
         return;
     }
     void* a = sub_0012BCA4(0xED);
-    void* b = sub_0012BCA4(0xEE);
+    Unk_main_Heap *b = sub_0012BCA4(0xEE);
     Unk_DllField_0010ACCC_Sub* sub = m_1c->m_14;
     int locked = sub_004E6F00(sub->m_24);
     s32 token = sub_0012BA9C();

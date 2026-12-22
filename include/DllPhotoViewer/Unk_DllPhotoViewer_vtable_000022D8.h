@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPHOTOVIEWER_VTABLE_000022D8_H
 
 #include "types.h"
+struct Unk_main_Heap;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPhotoViewer_vtable_000022D8_Poly {
@@ -37,7 +38,7 @@ public:
     u32 m_20;  // +0x20, 2 fn
     u32 m_24;  // +0x24, 2 fn
     u8 unk_28[0x4];
-    void *m_2c;  // +0x2c, 2 fn
+    Unk_main_Heap *m_2c;  // +0x2c, 2 fn
     u8 unk_30[0x10];
     Unk_DllPhotoViewer_vtable_000022D8_Poly *m_40;  // +0x40, 4 fn, slots called 0x18
     u8 unk_44[0x4];

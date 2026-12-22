@@ -5,6 +5,7 @@
 #include "types.h"
 #include "main/Unk_sub_003D2D78_Arg0.h"
 #include "Unk_main_vtable_0050DFA8.h"
+struct Unk_main_Heap;
 
 struct Unk_sub_003EDF54_Arg1 {
     u8 pad_0[0x18];
@@ -19,7 +20,7 @@ struct Unk_sub_003EDF54_Sys {
     u32 m_aa0;
 };
 
-extern "C" void* sub_main_0012BB54(void* mgr);
+extern "C" Unk_main_Heap *sub_main_0012BB54(void* mgr);
 extern "C" Unk_sub_003EDF54_Sys* sub_main_0019BF58(Unk_sub_003D2D78_Owner* o);
 extern "C" void sub_main_0019C528(Unk_main_vtable_0050DFA8* ev, u8* a, u32 b);
 

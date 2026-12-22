@@ -2,7 +2,6 @@
 #include "proto/sub_001235A8.h"
 #include "DllPssIconSelect/Unk_DllPssIconSelect_vtable_00004580.h"
 
-extern u32 sub_0012BCA4(u32 id);
 extern void* sub_001120AC(u32 heap, u32 a, u32 b, u32 c, u32 d);
 #include "proto/sub_0014E380.h"
 extern u32 sub_0012BADC();

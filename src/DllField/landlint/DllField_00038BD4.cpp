@@ -5,7 +5,7 @@
 #include "DllField/Unk_DllField_struct_00038BD4_1AC_0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 struct Unk_DllField_struct_00038BD4_1AC;
-struct Unk_DllField_Heap;
+#include "DllField/FieldHeap.h"
 typedef long long s64;
 typedef unsigned long long u64;
 

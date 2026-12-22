@@ -22,7 +22,7 @@ extern void sub_003B393C(void*, u32);
 extern void sub_003AB72C(u32, u32, u32);
 
 //! 0x003B28E8 sub_003B28E8
-Unk_main_003B3C70_Owner* sub_003B28E8(void* heap, void* a)
+Unk_main_003B3C70_Owner* sub_003B28E8(Unk_main_Heap *heap, void* a)
 {
     if (sub_00153310(a) != 0x122 && sub_00153310(a) != 0x123) {
         sub_003AB72C(0, 0, 0);

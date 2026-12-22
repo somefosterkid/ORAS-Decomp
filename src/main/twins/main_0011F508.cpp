@@ -4,7 +4,7 @@
 #include "types.h"
 #include "main/Singleton78Api.h"
 
-extern "C" void sub_main_0011F508(void* heap, u32 arg) {
+extern "C" void sub_main_0011F508(Unk_main_Heap *heap, u32 arg) {
     if (data_0062B398 == 0) {
         Unk_Singleton78* o = static_cast<Unk_Singleton78*>(sub_main_001235A8(sizeof(Unk_Singleton78), heap));
         if (o != 0) {

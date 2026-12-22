@@ -2,6 +2,7 @@
 #define DLLBATTLE_BTLEFFSETUP_H
 
 #include "types.h"
+struct Unk_main_Heap;
 
 class Unk_DllBattle_EffGate {
 public:
@@ -18,7 +19,7 @@ struct Unk_DllBattle_Env {
 };
 
 struct Unk_DllBattle_EffPair {
-    void *m_heap;
+    Unk_main_Heap *m_heap;
     u32 m_val;
 };
 

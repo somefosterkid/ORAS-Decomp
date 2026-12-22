@@ -8,6 +8,7 @@
 #include "main/Vec3Zero.h"
 #include "proto/sub_001235A8.h"
 #include <stddef.h>
+struct Unk_main_Heap;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DED60_Poly {
@@ -26,7 +27,7 @@ struct Unk_main_vtable_005DED60_Poly {
 class Unk_main_vtable_005DED60 : public Unk_main_vtable_005DED90 {
 public:
     // g6t1001: the heap operator new (null-checked: throw()) and the constructor inlined at code.bin 0x0047302C
-    static void *operator new(size_t size, void *heap) throw() { return sub_001235A8(size, heap); }
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
     Unk_main_vtable_005DED60()
     {
         m_174 = 0;

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
+struct Unk_main_Heap;
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 void f_DllPssMessageWindow_000003B8(void* allocation);
@@ -87,7 +88,7 @@ struct Unk_DllPssMessageWindow_vtable_000022CC : Unk_DllPssMessageWindow_vtable_
     virtual void vf2();
     virtual void vf3();
     virtual void vf5();
-    void* m_20;
+    Unk_main_Heap *m_20;
     Unk_DllPssMessageWindow_vtable_0000224C* m_holder24;
     Unk_DllPssMessageWindow_Source* m_28;
     Unk_DllPssMessageWindow_vtable_000022CC(Unk_DllPssMessageWindow_Source* src);

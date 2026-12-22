@@ -3,10 +3,11 @@
 #define INCLUDE_UNK_MAIN_STRUCT_0041E5F4_H
 
 #include "types.h"
+struct Unk_main_Heap;
 
 struct Unk_main_struct_0041E5F4 {
     u8 pad_0[0xc];
-    void *m_c;
+    Unk_main_Heap *m_c;
     s32 m_10;  // +0x10, landlint_m2c owner fold
     u8 pad_14[0x28];
     void *m_3c;

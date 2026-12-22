@@ -5,7 +5,7 @@
 
 // Small unnamed helper classes of DllField. Names and fields are guesses: only the offsets
 // are the game's.
-struct Unk_DllField_Heap;
+#include "DllField/FieldHeap.h"
 
 class Unk_DllField_Obj7 {
 public:

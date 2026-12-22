@@ -2,6 +2,7 @@
 #define DLLPSSICONSELECT_UNK_DLLPSSICONSELECT_VTABLE_00004580_H
 
 #include "DllPssConfig/Unk_DllPssConfig_vtable_00002400.h"
+struct Unk_main_Heap;
 
 // The classes, their fields and names are guesses: only the offsets are the game's.
 
@@ -38,7 +39,7 @@ struct Unk_DllPssIconSelect_vtable_00004580 : Unk_DllPssConfig_vtable_00002400 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf5();
-    void* m_20;
+    Unk_main_Heap *m_20;
     Unk_DllPssIconSelect_vtable_000044C8* m_24;
     Unk_PssConfig_Source* m_28;
     Unk_DllPssIconSelect_vtable_00004580(Unk_PssConfig_Source* src);

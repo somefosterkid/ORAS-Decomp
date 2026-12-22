@@ -13,11 +13,11 @@ extern "C" Unk_Singleton78* data_0062B39C;
 extern "C" Unk_Singleton78* data_0062B398;
 
 #include "proto/sub_001235A8.h"
-Unk_Singleton78* sub_00128E98(void* mem, void* heap, u32 arg, int flag);
-void sub_00128B7C(Unk_Singleton78* o, void* heap);
+Unk_Singleton78* sub_00128E98(void* mem, Unk_main_Heap* heap, u32 arg, int flag);
+void sub_00128B7C(Unk_Singleton78* o, Unk_main_Heap* heap);
 
-void sub_0011F1EC(void* heap, u32 arg);
-void sub_0011F2C0(void* heap, u32 arg);
-void sub_0011F508(void* heap, u32 arg);
+void sub_0011F1EC(Unk_main_Heap* heap, u32 arg);
+void sub_0011F2C0(Unk_main_Heap* heap, u32 arg);
+void sub_0011F508(Unk_main_Heap* heap, u32 arg);
 
 #endif
