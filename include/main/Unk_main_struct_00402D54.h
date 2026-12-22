@@ -11,6 +11,7 @@ struct Unk_main_struct_00402D54 {
     u8 m_30;
     u8 m_31;
     u8 unk_32[0x2];
+    u8 pad_34[0x1];
 };
 
 #endif

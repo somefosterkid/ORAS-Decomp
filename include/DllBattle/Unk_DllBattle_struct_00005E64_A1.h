@@ -53,11 +53,18 @@ struct Unk_DllBattle_struct_00005E64_A1 {
     u8 m_bd;
     u8 unk_BE[0xA];
     u8 m_c8;
-    u8 unk_C9[0x37];
+    u8 unk_C9[0x2b];
+    s16 m_f4;  // +0xf4, landlint_m2c owner fold
+    s16 m_f6;  // +0xf6, landlint_m2c owner fold
+    s16 m_f8;  // +0xf8, landlint_m2c owner fold
+    s16 m_fa;  // +0xfa, landlint_m2c owner fold
+    s16 m_fc;  // +0xfc, landlint_m2c owner fold
+    s16 m_fe;  // +0xfe, landlint_m2c owner fold
     u8 m_100;
     u8 m_101;
     u8 m_102;
-    u8 unk_103[0x19];
+    s8 m_103;  // +0x103, landlint_m2c owner fold
+    u8 unk_104[0x18];
     u16 m_11c;
     u8 unk_11E[0xC];
     u16 m_12a;
@@ -65,7 +72,9 @@ struct Unk_DllBattle_struct_00005E64_A1 {
     u16 m_138;
     u8 unk_13A[0xC];
     u16 m_146;
-    u8 unk_148[0xA];
+    u8 unk_148[0x6];
+    s16 m_14e;  // +0x14e, landlint_m2c owner fold
+    u8 unk_150[0x2];
     u8 m_152;
     u8 m_153;
     u8 unk_154[0x1];

@@ -42,7 +42,8 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    u8 unk_28[0x4];
+    u8 m_28;  // +0x28, landlint_m2c owner fold
+    u8 unk_29[0x3];
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // typeinfer: +0x30, 2 fn
     u8 unk_34[0x5];

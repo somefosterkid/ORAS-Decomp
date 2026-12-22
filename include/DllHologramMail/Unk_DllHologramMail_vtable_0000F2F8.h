@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLHOLOGRAMMAIL_VTABLE_0000F2F8_H
 
 #include "types.h"
+struct Unk_DllHologramMail_vtable_0000F2F8_830C;
 
 // Unk_DllHologramMail_vtable_0000F2F8 (module DllHologramMail, as-rev2 vtable): generated from the code of its 15 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -31,7 +32,7 @@ public:
     void *m_8300;  // +0x8300, classgrow: game access sites
     u32 m_8304;  // +0x8304, classgrow: game access sites
     u32 m_8308;  // +0x8308, classgrow: game access sites
-    u8 unk_830C[0x4];
+    Unk_DllHologramMail_vtable_0000F2F8_830C *m_830c;  // +0x830c, landlint_m2c owner fold
     void *m_8310;  // +0x8310, classgrow: game access sites
     u8 m_8314;  // +0x8314, classgrow: game access sites
     u8 unk_8315[0xb];
