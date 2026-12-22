@@ -3,6 +3,10 @@
 #define INCLUDE_UNK_DLLWAZAOMOIDASHI_VTABLE_00006A8C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "iface/Unk_iface_app_tool_PaneList_CallBack.h"
+#include "iface/Unk_iface_app_ui_UITouchBarListener.h"
+#include "iface/Unk_iface_print_MsgCallback.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllWazaOmoidashi_vtable_00006A8C_Poly {
@@ -27,7 +31,7 @@ struct Unk_DllWazaOmoidashi_vtable_00006A8C_Poly {
 // secondary vptr at +0x74 (vtable DllWazaOmoidashi:00006ADC, 4 slots)
 // secondary vptr at +0x78 (vtable DllWazaOmoidashi:00006AF4, 3 slots)
 // secondary vptr at +0x7c (vtable DllWazaOmoidashi:00006B08, 1 slots)
-class Unk_DllWazaOmoidashi_vtable_00006A8C {
+class Unk_DllWazaOmoidashi_vtable_00006A8C : public Unk_main_vtable_005DCCE8, public Unk_iface_app_tool_PaneList_CallBack, public Unk_iface_app_ui_UITouchBarListener, public Unk_iface_print_MsgCallback {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -35,7 +39,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllWazaOmoidashi_vtable_00006A8C();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7 (as the base declares it; read from this class's code: void vf7())
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -46,24 +50,6 @@ public:
     virtual void vf15();  // slot 15
     virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
     virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
-    u8 unk_4[0x10];
-    Unk_DllWazaOmoidashi_vtable_00006A8C_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x22];
-    void * m_50;  // +0x50, 2 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 4 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
-    u32 m_78;  // +0x78, 1 fn
-    u32 m_7c;  // +0x7c, 1 fn
     u8 unk_80[0x8];
     u32 m_88;  // +0x88, 2 fn
     Unk_DllWazaOmoidashi_vtable_00006A8C_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x0,0x8
