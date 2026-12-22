@@ -11,6 +11,8 @@ struct Unk_DllField_Rec80Sub {
     u32 m_0;
     u32 m_4;
 };
+struct FieldEvActor;
+
 struct Unk_Rec80_DllField_00016BA0 {
     u8 m_0;
     u8 unk_1[3];
@@ -35,7 +37,7 @@ struct Unk_Rec80_DllField_00016BA0 {
     u32 m_44;
     u16 m_48;
     u16 m_4A;
-    u32 m_4C;
+    FieldEvActor* m_4C;  // the actor of sub_DllField_00000BD0, or 0
 };
 // copies the +0x3C member (DllField 0x000915B4)
 extern "C" void sub_DllField_000915B4(Unk_DllField_Rec80Sub *dst, const Unk_DllField_Rec80Sub *src);
