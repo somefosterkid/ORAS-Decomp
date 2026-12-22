@@ -1,9 +1,13 @@
 #include "debug_out.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F20C.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F4D4.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F614.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F7DC.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F898.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F978.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001F9E0.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001FC70.h"
+#include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001FCF8.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001FE30.h"
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001FEE8.h"
 
@@ -40,3 +44,19 @@ Unk_DllBattleMatch_vtable_0001F7DC::~Unk_DllBattleMatch_vtable_0001F7DC() { DEBU
 //! DllBattleMatch:0x00011FFC _ZN34Unk_DllBattleMatch_vtable_0001F898D1Ev
 //! DllBattleMatch:0x00011FC8 _ZN34Unk_DllBattleMatch_vtable_0001F898D0Ev
 Unk_DllBattleMatch_vtable_0001F898::~Unk_DllBattleMatch_vtable_0001F898() { DEBUG_OUT(); }
+
+//! DllBattleMatch:0x0000ABF8 _ZN34Unk_DllBattleMatch_vtable_0001F614D1Ev
+//! DllBattleMatch:0x0000ABC4 _ZN34Unk_DllBattleMatch_vtable_0001F614D0Ev
+Unk_DllBattleMatch_vtable_0001F614::~Unk_DllBattleMatch_vtable_0001F614() { DEBUG_OUT(); }
+
+//! DllBattleMatch:0x00012C60 _ZN34Unk_DllBattleMatch_vtable_0001F978D1Ev
+//! DllBattleMatch:0x00012C2C _ZN34Unk_DllBattleMatch_vtable_0001F978D0Ev
+Unk_DllBattleMatch_vtable_0001F978::~Unk_DllBattleMatch_vtable_0001F978() { DEBUG_OUT(); }
+
+//! DllBattleMatch:0x000132C0 _ZN34Unk_DllBattleMatch_vtable_0001F9E0D1Ev
+//! DllBattleMatch:0x0001328C _ZN34Unk_DllBattleMatch_vtable_0001F9E0D0Ev
+Unk_DllBattleMatch_vtable_0001F9E0::~Unk_DllBattleMatch_vtable_0001F9E0() { DEBUG_OUT(); }
+
+//! DllBattleMatch:0x00016054 _ZN34Unk_DllBattleMatch_vtable_0001FCF8D1Ev
+//! DllBattleMatch:0x00016020 _ZN34Unk_DllBattleMatch_vtable_0001FCF8D0Ev
+Unk_DllBattleMatch_vtable_0001FCF8::~Unk_DllBattleMatch_vtable_0001FCF8() { DEBUG_OUT(); }
