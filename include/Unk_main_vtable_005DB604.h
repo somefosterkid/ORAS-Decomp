@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB604_H
 
 #include "types.h"
+#include "nw_gfx_SceneObject_g6t1180.h"
 #include "Unk_main_vtable_005DBC74.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -20,10 +21,13 @@ struct Unk_main_vtable_005DB604_Poly {
 // module code.bin; vtable of 11 slots
 // RTTI: nw::gfx::ParticleModel
 //   base nw::gfx::Model at +0x0 (Unk_main_vtable_005DBC74)
+// the type info object slot 2 returns
+extern "C" const nw::ut::RuntimeTypeInfo data_0062B10C;
 class Unk_main_vtable_005DB604 : public Unk_main_vtable_005DBC74 {
 public:
     virtual ~Unk_main_vtable_005DB604();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
+    static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B10C; }
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
@@ -32,7 +36,6 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
-    u8 unk_21c[0x4];
     u32 m_220;  // +0x220, 1 fn
     u8 unk_224[0x4];
     Unk_main_vtable_005DB604_Poly *m_228;  // +0x228, 2 fn, slots called 0x8,0xc
