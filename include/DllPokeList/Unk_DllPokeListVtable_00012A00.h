@@ -23,7 +23,7 @@ public:
     virtual void vf8();  // slot 8
     u8 unk_5[0x3];
     u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    void *m_c;  // +0xc: owned object, D1 = DllPokeList:0000067C, deleted by the destructor
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation size 0x60,48,44,4c is smaller than the members seen
