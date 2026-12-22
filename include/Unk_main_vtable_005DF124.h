@@ -11,7 +11,7 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF124 : public Unk_main_vtable_005D47C0 {
 public:
-    __forceinline Unk_main_vtable_005DF124(void* heap) : Unk_main_vtable_005D47C0(heap) { }
+    inline Unk_main_vtable_005DF124(void* heap) : Unk_main_vtable_005D47C0(heap) { }
     virtual ~Unk_main_vtable_005DF124();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
