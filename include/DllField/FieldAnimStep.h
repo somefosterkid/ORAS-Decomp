@@ -7,7 +7,7 @@ struct FieldAnimTarget;
 struct FieldAnimStep {
     u8 m_0[0x98];
     FieldAnimTarget *m_98;
-    u8 m_9C[0x12A - 0x9C];
+    u8 pad_9C[0x8e];
     u16 m_12A;
     u8 m_12C;
 };
