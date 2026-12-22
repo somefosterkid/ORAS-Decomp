@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_Member3A7FF0.h"
+#include "UsGym.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymWater_vtable_00003310_Poly {
@@ -95,37 +96,25 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     u8 unk_4[0x4];
-    void * m_8;  // +0x8, 4 fn
-    u8 unk_C[0x4];
-    Unk_DllUSGymWater_vtable_00003310_Poly *m_10;  // +0x10, 2 fn, slots called 0x4,0xb8,0xbc
-    u32 m_14;  // +0x14, 2 fn
-    Unk_DllUSGymWater_vtable_00003310_Poly *m_18;  // +0x18, 2 fn, slots called 0x4,0x48,0xcc,0xd4,0x100,0x108
-    Unk_DllUSGymWater_vtable_00003310_Poly *m_1c;  // +0x1c, 1 fn, slots called 0xc
-    Unk_DllUSGymWater_vtable_00003310_Poly *m_20;  // +0x20, 1 fn, slots called 0xc
-    Unk_DllUSGymWater_vtable_00003310_Poly *m_24;  // +0x24, 1 fn, slots called 0xc
-    u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x10];
-    Unk_DllUSGymWater_vtable_00003310_Poly *m_40;  // +0x40, 1 fn, slots called 0x4
-    Unk_DllUSGymWater_vtable_00003310_Poly *m_44;  // +0x44, 1 fn, slots called 0x4,0x10
-    void * m_48;  // +0x48, 2 fn
+    UsGymCtx *m_8;              // +0x8, the field context
+    u32 m_c;
+    UsGymInstances *m_10;       // +0x10, the floor panels
+    UsGymAnim **m_14;           // +0x14, one animation per panel
+    UsGymModel *m_18;
+    UsGymAnim *m_1c[3];         // +0x1c, bound to m_18
+    UsGymModel *m_28[3];        // +0x28
+    UsGymAnim *m_34[3];         // +0x34, bound to m_28
+    UsGymModel *m_40;
+    UsGymAnim *m_44;
+    void * m_48;
     Unk_main_Member3A7FF0 m_4c;  // +0x4c: member object, the destructor destroys it
     u8 unk_4D[0x3];
-    void * m_50;  // +0x50, 2 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 1 fn
-    u32 m_60;  // +0x60, 1 fn
-    u8 unk_64[0x4];
-    u32 m_68;  // +0x68, 1 fn
-    u32 m_6c;  // +0x6c, 1 fn
-    u32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
-    u8 unk_78[0x4];
-    u32 m_7c;  // +0x7c, 1 fn
-    u32 m_80;  // +0x80, 2 fn
-    u32 m_84;  // +0x84, 1 fn
-    u8 m_88;  // +0x88, 2 fn
+    void * m_50;
+    UsGymFile *m_54[10];        // +0x54
+    u8 *m_7c;                   // +0x7c, one bit per floor cell
+    u32 m_80;                   // +0x80, number of panels
+    u32 m_84;
+    u8 m_88;
 };
 
 // 32-bit layout: at least 0x89 bytes (highest member seen); allocation sites disagree or are absent
