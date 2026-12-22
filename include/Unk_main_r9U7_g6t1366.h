@@ -28,4 +28,36 @@ struct Unk_DllSkyTrip_0000371C {
     Unk_DllSkyTrip_0000371C_Src *m_2c;
 };
 
+// 0x0041B630: +0x33 takes the flag, +0x31 only when the first argument is set too
+struct Unk_main_0041B630 { u8 m_0[0x31]; u8 m_31; u8 m_32; u8 m_33; };
+
+// 0x004CE8D0: a block flagged 0x20000000 carries a table of words at +0x10
+struct Unk_main_004CE8D0_Block {
+    u32 m_flags;
+    u32 m_4[3];
+    u32 At(u32 i) const {
+        u32 ofs = sizeof(Unk_main_004CE8D0_Block) + i * sizeof(u32);
+        return *reinterpret_cast<const u32 *>(reinterpret_cast<const u8 *>(this) + ofs);
+    }
+};
+struct Unk_main_004CE8D0 { u8 m_0[4]; u8 m_4; u8 m_5[3]; Unk_main_004CE8D0_Block *m_8; };
+
+// a 44-byte record (eight floats and three words) copied as one assignment in 0x00404254 and DllField 0x0008EEE0
+struct Unk_Record2C {
+    CopyBlock<f32, 8> m_0;
+    CopyBlock<u32, 3> m_20;
+};
+
+// 0x00404254
+struct Unk_main_00404254 {
+    u8 m_0;
+    u8 m_1;
+    u16 m_2;
+    u16 m_4;
+    u8 m_6;
+    u8 m_7;
+    u32 m_8;
+    Unk_Record2C m_c;
+};
+
 #endif
