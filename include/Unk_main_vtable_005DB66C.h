@@ -7,6 +7,17 @@
 #include "Unk_main_vtable_005DBC74.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+// a range of 3x4 matrices, as the object behind m_220 hands it out (0x00388328)
+struct Unk_MatrixRange_g6t1190 {
+    f32 (*m_Begin)[3][4];
+    f32 (*m_End)[3][4];
+    s32 Size() const { return m_End - m_Begin; }
+};
+struct Unk_MatrixOwner_g6t1190 {
+    u32 unk_0;
+    Unk_MatrixRange_g6t1190 m_Matrices;   // +0x4
+};
+
 struct Unk_main_vtable_005DB66C_Poly {
     virtual void vf0(u32 a1);
     virtual void vf1();
@@ -15,7 +26,7 @@ struct Unk_main_vtable_005DB66C_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7(u32 a1);
+    virtual Unk_MatrixOwner_g6t1190 *vf7();   // slot 7, 0x00388328
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
