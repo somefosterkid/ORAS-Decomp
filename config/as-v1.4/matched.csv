@@ -4827,7 +4827,6 @@ where,symbol,source,key
 0x003A843C,sub_main_003A843C,src/main/landlint/main_003A843C.cpp,6d636cbf6a957ba8
 0x003A84C4,sub_main_003A84C4,src/main/landlint/main_003A84C4.cpp,b30fe66908562eec
 0x003A8504,sub_main_003A8504,src/main/landlint/main_003A8504.cpp,c21a94f5463c3f20
-0x003A8B3C,sub_main_003A8B3C,src/main/landlint/noai/main_003A8B3C.cpp,9565714e759813ce
 0x003A8B94,sub_main_003A8B94,src/main/autoport/QuadCopy.cpp,971c478180427ab8
 0x003A8C24,sub_main_003A8C24,src/main/autoport/main_003A8C24.cpp,0df5a5874c103f15
 0x003A9464,sub_main_003A9464,src/main/landlint/fpreg/main_003A9464.cpp,f9f49d2f67602072
