@@ -49,6 +49,9 @@ struct StrInputHolder {
     u16 m_c;                 // +0x0C: the three characters a combination works on
     u16 m_e;                 // +0x0E
     u16 m_10;                // +0x10
+    u16 m_12[3];             // +0x12: characters to insert at once (see 0x000037C0)
+    u8 m_18[0x28 - 0x18];
+    void *m_28;              // +0x28: the software keyboard (0x00000248 / 0x000003C0)
 };
 struct StrInputInner {
     void **m_0;              // +0x00 (+0x04 in the screen)
