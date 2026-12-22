@@ -29,6 +29,19 @@ public:
     void** m_end;
 };
 
+// Guessed: the sink pointer and its ownership flag.
+struct Unk_EntrySinkRef {
+    Unk_EntrySink* m_p;
+    bool m_owns;
+    ~Unk_EntrySinkRef() {
+        Unk_EntrySink* sink = m_p;
+        if (sink != 0 && m_owns) {
+            sink->~Unk_EntrySink();
+            sink->m_4->Free(sink);
+        }
+    }
+};
+
 // Guessed: forwards the entries of a list to its sink, and owns the sink when m_c is set.
 class Unk_main_vtable_005DB83C {
 public:
@@ -53,8 +66,7 @@ public:
     void SendEntriesB(Unk_EntryList* list);
     void SendEntriesC(Unk_EntryList* list);
     u32 m_4;
-    Unk_EntrySink* m_8;
-    bool m_c;
+    Unk_EntrySinkRef m_8;
 };
 
 #endif
