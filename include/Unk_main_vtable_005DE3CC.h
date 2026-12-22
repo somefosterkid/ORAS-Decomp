@@ -99,8 +99,7 @@ struct Unk_main_vtable_005DE3CC_Slot {
 // a 40-byte cursor state, copied as a block (+0x40 saved, +0x68 current)
 struct Unk_main_vtable_005DE3CC_Cursor {
     u16 m_0;
-    f32 m_4[7];
-    u32 m_20[2];
+    u32 m_4[9];
 };
 
 // module code.bin; vtable of 11 slots
