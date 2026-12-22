@@ -88,18 +88,6 @@ u32 f_DllField_00055FCC(void* vm, const FieldScriptArgs* a) {
     return r;
 }
 
-//! DllField:0x0003A23C f_DllField_0003A23C
-u32 Unk_FieldStepper::f_DllField_0003A23C() {
-    s8 n = m_10 + 1;
-    m_10 = n;
-    if (n < m_11) {
-        return 2;
-    }
-    if (m_0c + 1 >= 0) {
-        m_0c++;
-    }
-    return 1;
-}
 
 //! DllField:0x0004670C f_DllField_0004670C
 u32 Unk_FieldStepper::f_DllField_0004670C() {
