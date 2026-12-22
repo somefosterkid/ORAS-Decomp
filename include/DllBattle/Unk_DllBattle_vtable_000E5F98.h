@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5F98_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 
 
 // module DllBattle; vtable of 8 slots
 // RTTI: btl::app::IPokeList
 //   base btl::app::AppBase at +0x0
-class Unk_DllBattle_vtable_000E5F98 {
+class Unk_DllBattle_vtable_000E5F98 : public Unk_DllBattle_vtable_000E5E8C {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1

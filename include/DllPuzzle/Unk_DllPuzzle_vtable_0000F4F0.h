@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLPUZZLE_VTABLE_0000F4F0_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 #include "Unk_main_LytUtil.h"
 
 
@@ -15,7 +16,7 @@ public:
     virtual ~Unk_DllPuzzle_vtable_0000F4F0();  // slots 0,1
     Unk_main_LytUtil_Res* m_c;  // +0xc, the dtor releases into m_c->m_1c
     u8 unk_10[0x2c];
-    u32 m_3c;  // +0x3c, 2 fn
+    Unk_0014D580 *m_3c;  // +0x3c, 2 fn
     u32 m_40;  // +0x40, 2 fn
     u32 m_44;  // +0x44, 2 fn
 };

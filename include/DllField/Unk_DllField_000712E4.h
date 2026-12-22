@@ -2,6 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_000712E4_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 
 struct Unk_DllField_000712E4_Owner {
     void* m_0;  // manager passed to the release calls
@@ -21,7 +22,7 @@ struct Unk_DllField_000712E4_Slot {
 };
 
 struct Unk_DllField_000712E4_Pair {
-    u32 m_0;
+    Unk_0014D580 *m_0;
     u32 m_4;
 };
 

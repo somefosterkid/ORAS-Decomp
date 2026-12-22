@@ -1,4 +1,4 @@
-//! 0x0034D5E4 _ZN30Unk_DllBattleVideoPlayer_PlainD1Ev
+//! 0x0034D5E4 _ZN12Unk_Tiny65_ED1Ev
 #include "types.h"
 
 //autoport-draft: tools/g6/autoport.py, Ghidra's draft as it compiled; tidy later
@@ -8,7 +8,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int _ZdaPv(...);
-extern "C" int * _ZN30Unk_DllBattleVideoPlayer_PlainD1Ev(int *param_1)
+extern "C" int * _ZN12Unk_Tiny65_ED1Ev(int *param_1)
 
 {
   int iVar1;

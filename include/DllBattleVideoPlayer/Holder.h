@@ -2,6 +2,7 @@
 #define DLLBATTLEVIDEOPLAYER_HOLDER_H
 
 #include "types.h"
+#include "Unk_Tiny65.h"
 
 // A resource with a virtual release in slot 1.
 struct Unk_DllBattleVideoPlayer_Resource {
@@ -9,14 +10,10 @@ struct Unk_DllBattleVideoPlayer_Resource {
     virtual void release();
 };
 
-struct Unk_DllBattleVideoPlayer_Plain {
-    ~Unk_DllBattleVideoPlayer_Plain();
-};
-
 struct Unk_DllBattleVideoPlayer_Holder {
     u8 m_pad0[0x1C];
     Unk_DllBattleVideoPlayer_Resource* m_resource;
-    Unk_DllBattleVideoPlayer_Plain* m_plain;
+    Unk_Tiny65_E* m_plain;
     void reset();
 };
 

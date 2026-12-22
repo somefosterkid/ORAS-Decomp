@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-class Unk_DllBattle_vtable_000E5F74;
-extern "C" void sub_DllBattle_00057BE4(Unk_DllBattle_vtable_000E5F74 *a0);
+class Unk_DllBattle_vtable_000E5E8C;
+extern "C" void sub_DllBattle_00057BE4(Unk_DllBattle_vtable_000E5E8C *a0);
 
 #endif
