@@ -13,7 +13,7 @@ struct Unk_main_vtable_005DE6D8 {
     virtual void vf3(u32 a1);
     virtual void vf4();
 
-    u32 m_4;   // +0x4 [ldr,str]
+    u32 *m_4;   // +0x4 [ldr,str]: array, freed with delete[] (D0 at 0x003AB470)
     u8 unk_8[0x4];
     u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
     u8 unk_10[0x38];
