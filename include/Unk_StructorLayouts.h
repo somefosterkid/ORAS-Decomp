@@ -378,7 +378,7 @@ struct Unk_main_vtable_005DE60C {
     virtual void vf2();
     virtual void vf3(u32 a1);
     Unk_main_vtable_005DE60C(u32 a);
-    u32 m_4;
+    class Unk_main_Heap *m_4;  // the child heap it owns
     u8 m_8;
 };
 
