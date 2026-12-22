@@ -3718,6 +3718,8 @@ where,symbol,source,key
 0x0033F23C,sub_main_0033F23C,src/main/landlint/main_0033F23C.cpp,d0f4ca6fdf8ea20a
 0x0033F278,sub_0033F278,src/main/unsorted/sub_0033F278.cpp,b930e03468e67410
 0x0033F280,sub_main_0033F280,src/main/landlint/main_0033F280.cpp,674a8db766c119ee
+0x0033F360,_ZN24Unk_main_vtable_005DCDA0D0Ev,src/main/dtors/Unk_main_vtable_005DCDA0.cpp,94de83ab59ef25aa
+0x0033F39C,_ZN24Unk_main_vtable_005DCDA0D1Ev,src/main/dtors/Unk_main_vtable_005DCDA0.cpp,109295d8b3ccb917
 0x0033F7CC,sub_main_0033F7CC,src/main/autoport/main_0033F7CC.cpp,30ad2d1253fa9a72
 0x0034042C,_ZN24Unk_main_vtable_005DCDCCD0Ev,src/main/Unk_main_vtable_005DCDCC.cpp,11524dba4f7a617f
 0x00340470,_ZN24Unk_main_vtable_005DCDCCD1Ev,src/main/Unk_main_vtable_005DCDCC.cpp,b6622874454bfe11
@@ -4374,6 +4376,8 @@ where,symbol,source,key
 0x003759D8,sub_main_003759D8,src/main/m2c/main_0037574C.cpp,c523e0318b48ec86
 0x00375A50,sub_main_00375A50,src/main/autoport/main_00375A50.cpp,6faf537093371863
 0x00375A8C,_ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv,src/main/gfl/grp/g3d/H3dCommand.cpp,cb6839460a3798d6
+0x00375AC4,_ZN24Unk_main_vtable_005DDA50D0Ev,src/main/dtors/Unk_main_vtable_005DDA50.cpp,1750fbc01d464608
+0x00375B10,_ZN24Unk_main_vtable_005DDA50D1Ev,src/main/dtors/Unk_main_vtable_005DDA50.cpp,9c32423b6d1b9047
 0x00375B58,sub_00375B58,src/main/generated/tiny_002.cpp,c34e57308b548252
 0x00376424,sub_00376424,src/main/CmdRun.cpp,7752380e85ef706d
 0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,517af15c427f561e
@@ -4393,6 +4397,8 @@ where,symbol,source,key
 0x0037A2A0,sub_main_0037A2A0,src/main/m2c/main_0037A014.cpp,f9dcb77036b91fdf
 0x0037A318,sub_main_0037A318,src/main/autoport/main_0037A318.cpp,711abf8aef78989f
 0x0037A354,_ZN3gfl3grp3g3d10H3dResBase12ResetTextureEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,61d513407459ad2d
+0x0037A38C,_ZN24Unk_main_vtable_005DDB28D0Ev,src/main/dtors/Unk_main_vtable_005DDB28.cpp,5f120ae6c88af305
+0x0037A3D8,_ZN24Unk_main_vtable_005DDB28D1Ev,src/main/dtors/Unk_main_vtable_005DDB28.cpp,f27cb693e2692713
 0x0037A908,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward2CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,6838a4019fe05233
 0x0037A92C,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward1CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,7e204f1cf20c9757
 0x0037A950,sub_0037A950,src/main/unsorted/Twins.cpp,9774bfbdf0750229
@@ -4596,6 +4602,7 @@ where,symbol,source,key
 0x0039BF0C,Unk_main_vtable_005DE108C2Ev,src/main/unsorted/Structors.cpp,202018622043f8f3
 0x0039C1E8,sub_main_0039C1E8,src/main/autoport/main_0039BF5C.cpp,094396c28fc2e76d
 0x0039D210,sub_main_0039D210,src/main/autoport/main_0039CF84.cpp,878c0cdfcf655857
+0x0039D304,_ZN24Unk_main_vtable_005DE120D0Ev,src/main/unsorted/Unk_main_vtable_005DE120.cpp,aa2068041f7d7382
 0x0039D358,_ZN24Unk_main_vtable_005DE120D1Ev,src/main/unsorted/Unk_main_vtable_005DE120.cpp,77da3f89a2d19114
 0x0039E134,Unk_main_vtable_005DE154::~Unk_main_vtable_005DE154@D0,src/main/Unk_main_vtable_005DE154_D0.cpp,a4e1755995388c53
 0x0039E1B8,Unk_main_vtable_005DE154::~Unk_main_vtable_005DE154@D1,src/main/Unk_main_vtable_005DE154.cpp,e1dff086247e43f4
@@ -4604,6 +4611,7 @@ where,symbol,source,key
 0x0039EAD4,sub_0039EAD4,src/main/generated/family_004.cpp,ebc7b36aaa34b160
 0x0039FFC8,sub_0039FFC8,src/main/generated/tiny_002.cpp,74bebbdd2d1a42ba
 0x0039FFCC,sub_main_0039FFCC,src/main/landlint/O2/main_0039FFCC.cpp,d22a0d3a038e4f51
+0x003A030C,_ZN24Unk_main_vtable_005DE1FCD0Ev,src/main/unsorted/Unk_main_vtable_005DE1FC.cpp,27d4167fefc3a0f3
 0x003A0330,Unk_main_vtable_005DE1FCD1Ev,src/main/unsorted/Unk_main_vtable_005DE1FC.cpp,8332cf7bb6f6541a
 0x003A0354,sub_003A0354,src/main/generated/tiny_003.cpp,7fc0be5a068062cc
 0x003A0458,sub_003A0458,src/main/unsorted/Twins.cpp,06246080c892a667
@@ -23149,6 +23157,7 @@ DllVSDemo:0x000004C8,f_DllVSDemo_000004C8,src/DllVSDemo/generated/tiny_000.cpp,3
 DllVSDemo:0x00000D8C,sub_DllVSDemo_00000D8C,src/DllVSDemo/landlint/DllVSDemo_00000D8C.cpp,a02c2faae4eee097
 DllVSDemo:0x00000DD4,sub_DllVSDemo_00000DD4,src/DllVSDemo/m2c/DllVSDemo_00000DD4.cpp,f1ba16cd1c3521c2
 DllVSDemo:0x00001A28,sub_DllVSDemo_00001A28,src/DllVSDemo/landlint/DllVSDemo_00001A28.cpp,05bf018ea7989b85
+DllVSDemo:0x00001A70,_ZN29Unk_DllVSDemo_vtable_000033F4D0Ev,src/DllVSDemo/generated/family_000.cpp,78d41585e5fbeaea
 DllVSDemo:0x00001A94,_ZN29Unk_DllVSDemo_vtable_000033F4D1Ev,src/DllVSDemo/generated/family_000.cpp,cb6d29e9523f505a
 DllVSDemo:0x00001AB8,f_DllVSDemo_00001AB8,src/DllVSDemo/generated/tiny_000.cpp,3dd563d095023df1
 DllVSDemo:0x00001ABC,f_DllVSDemo_00001ABC,src/DllVSDemo/unsorted/f_DllVSDemo_00001ABC.cpp,cd8a497d359e2ec0
