@@ -5,9 +5,10 @@
 #define NW_GFX_SCENEBUILDER_H
 #include "types.h"
 #include "nw_gfx_Model_g6t888.h"
+#include "nw_gfx_SceneNode_g6t888.h"
 #include "nw_gfx_ResSizedObject_g6t931.h"
 #include "nw_os_MemorySizeCalculator_g6t921.h"
-#include "Unk_main_vtable_005DBD7C.h"    // nw::gfx::SceneNode
+#include "Unk_main_vtable_005DBD7C.h"    // data_0062B128, the type info object of nw::gfx::SceneNode
 
 namespace nw { namespace gfx {
 
@@ -28,30 +29,9 @@ enum ResNodeType {
     RES_NODE_422 = 0x40000422
 };
 
-// an animation group of a node's dictionary
-struct ResAnimGroupData {
-    u32 m_00;
-    u32 m_Flags;                // +0x04: bit 0
-    u32 m_08;
-    s32 m_TargetType;           // +0x0c: 1 = the skeleton
-};
 struct ResSkeletonData {
     u8 m_Pad00[0x18];
     s32 m_BonesCount;           // +0x18
-};
-struct ResSceneNodeData {
-    u32 m_Type;
-    u8 m_Pad04[0x20 - 0x04];
-    s32 m_ChildrenCount;        // +0x20
-    s32 m_ChildrenOffset;       // +0x24: table of self-relative node pointers
-    s32 m_AnimGroupsCount;      // +0x28
-    s32 m_AnimGroupsDicOffset;  // +0x2c
-    ResPtr<ResSceneNodeData> *Children() { return ResOffset<ResPtr<ResSceneNodeData> >(&m_ChildrenOffset); }
-    ResDicData *AnimGroupsDic() { return ResOffset<ResDicData>(&m_AnimGroupsDicOffset); }
-    ResAnimGroupData *AnimGroup(s32 i) {
-        ResDicData *groups = AnimGroupsDic();
-        return groups != 0 ? groups->Value<ResAnimGroupData>(i) : 0;
-    }
 };
 struct ResSkeletalModelData : ResSceneNodeData {
     u8 m_Pad30[0xe0 - 0x30];
@@ -125,8 +105,6 @@ struct AnimGroupDescription {
     bool m_IsFixedSize;
     AnimGroupDescription() : m_IsFixedSize(true) {}
 };
-
-typedef Unk_main_vtable_005DBD7C SceneNode;     // RTTI: nw::gfx::SceneNode
 
 struct SceneBuilder {
     ResSceneNode m_Resource;
