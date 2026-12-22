@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllField_00000BD0(void*);
+struct FieldEvActor;
+extern "C" FieldEvActor *sub_DllField_00000BD0(void *sys);
 
 #endif

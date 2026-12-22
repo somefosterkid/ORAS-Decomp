@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_EFFECTSYS48HOLDER_48_H
 
 #include "types.h"
+struct FieldCmdsBEntTable;
 struct Unk_DllField_EffectSys48Holder_48_164;
 struct Unk_DllField_EffectSys48Holder_48_1A0;
 struct Unk_DllField_EffectSys48Holder_48_60;
@@ -23,7 +24,7 @@ struct Unk_DllField_EffectSys48Holder_48 {
     u8 pad_170[0x4];
     Unk_DllField_EffectSys48Holder_48_174 *m_174;  // +0x174, landlint_m2c owner fold
     u8 pad_178[0x24];
-    u32 m_19c;  // +0x19c, landlint_m2c owner fold
+    FieldCmdsBEntTable *m_19c;  // +0x19c, landlint_m2c owner fold
     Unk_DllField_EffectSys48Holder_48_1A0 *m_1a0;  // +0x1a0, landlint_m2c owner fold
 };
 

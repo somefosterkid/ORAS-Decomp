@@ -13,7 +13,7 @@ class Unk_DllNuts_vtable_0000E6E4 : public Unk_main_LytUtil {  // g6t1196: hand-
 public:
     Unk_DllNuts_vtable_0000E6E4();  // ctor DllNuts:000055C0
     virtual ~Unk_DllNuts_vtable_0000E6E4();  // slots 0,1
-    void * m_c;  // +0xc, 2 fn
+    Unk_main_LytUtil_Res* m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 2 fn
     u32 m_18;  // +0x18, 2 fn

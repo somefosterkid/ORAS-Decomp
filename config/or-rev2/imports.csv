@@ -4983,7 +4983,7 @@ DllField,00001858,code.bin,00482E38,00483034,sub_00483034,anon,moved
 DllField,00001860,code.bin,003F87C0,003F8B24,sub_003F8B24,anon,moved
 DllField,00001868,code.bin,0044FB44,0044FD40,sub_0044FD40,anon,moved
 DllField,00001870,DllUSGymEsper,00001138,00001138,_ZN12GymEsperMain4HideEv,anon,same
-DllField,00001878,code.bin,003F81C8,003F852C,sub_003F852C,anon,moved
+DllField,00001878,code.bin,003F81C8,003F852C,sub_main_003F852C,anon,moved
 DllField,00001880,code.bin,003F6724,003F6A88,sub_003F6A88,anon,moved
 DllField,00001888,code.bin,003F1894,003F1BF8,sub_003F1BF8,anon,moved
 DllField,00001890,code.bin,003F6BE4,003F6F48,sub_003F6F48,anon,moved
@@ -5035,7 +5035,7 @@ DllField,000019F8,code.bin,003F6268,003F65CC,sub_003F65CC,anon,moved
 DllField,00001A00,code.bin,003F5E30,003F6194,sub_003F6194,anon,moved
 DllField,00001A08,DllUSGymFlight,00001B30,00001B30,f_DllUSGymFlight_00001B30,anon,same
 DllField,00001A10,DllUSGymFlight,00001AB0,00001AB0,f_DllUSGymFlight_00001AB0,anon,same
-DllField,00001A18,DllUSGymFlight,00001FC8,00001FC8,f_DllUSGymFlight_00001FC8,anon,edge
+DllField,00001A18,DllUSGymFlight,00001FC8,00001FC8,sub_DllUSGymFlight_00001FC8,anon,edge
 DllField,00001A20,code.bin,0013F48C,0013FA78,sub_main_0013FA78,anon,moved
 DllField,00001A28,code.bin,0013222C,00132374,sub_00132374,anon,guess
 DllField,00001A30,code.bin,0036AF08,0036B194,sub_0036B194,anon,aligned
@@ -17861,7 +17861,7 @@ DllUSGymFire,00000198,code.bin,003F71F8,003F755C,sub_003F755C,anon,moved
 DllUSGymFire,000001A0,code.bin,0012BB5C,0012BCA4,sub_0012BCA4,anon,moved
 DllUSGymFire,000001A8,code.bin,003F649C,003F6800,sub_003F6800,anon,moved
 DllUSGymFire,000001B0,code.bin,003F87C0,003F8B24,sub_003F8B24,anon,moved
-DllUSGymFire,000001B8,code.bin,003F81C8,003F852C,sub_003F852C,anon,moved
+DllUSGymFire,000001B8,code.bin,003F81C8,003F852C,sub_main_003F852C,anon,moved
 DllUSGymFire,000001C0,code.bin,003F1324,003F1688,sub_003F1688,anon,moved
 DllUSGymFire,000001C8,code.bin,0044FA8C,0044FC88,sub_0044FC88,anon,moved
 DllUSGymFire,000001D0,code.bin,003716C4,00371950,sub_00371950,anon,moved
@@ -17992,7 +17992,7 @@ DllUSGymWater,00000268,code.bin,003F87C0,003F8B24,sub_003F8B24,anon,moved
 DllUSGymWater,00000270,code.bin,003F1364,003F16C8,sub_003F16C8,anon,moved
 DllUSGymWater,00000278,DllField,00088CC4,00088D6C,f_DllField_00088D6C,anon,moved
 DllUSGymWater,00000280,code.bin,00483E1C,00484018,sub_00484018,anon,moved
-DllUSGymWater,00000288,code.bin,003F81C8,003F852C,sub_003F852C,anon,moved
+DllUSGymWater,00000288,code.bin,003F81C8,003F852C,sub_main_003F852C,anon,moved
 DllUSGymWater,00000290,code.bin,003F6724,003F6A88,sub_003F6A88,anon,moved
 DllUSGymWater,00000298,code.bin,003F1894,003F1BF8,sub_003F1BF8,anon,moved
 DllUSGymWater,000002A0,code.bin,003F1620,003F1984,sub_003F1984,anon,moved

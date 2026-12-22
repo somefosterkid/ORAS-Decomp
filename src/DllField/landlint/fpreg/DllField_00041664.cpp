@@ -14,7 +14,7 @@ extern "C" s32 sub_DllField_00000B78(u8);
 extern "C" s32 sub_DllField_00000D10(Unk_DllField_struct_0003B140_0 *, Vec3 *);
 #include "DllField/sub_DllField_00000EB0.h"
 #include "DllField/sub_DllField_00001F00.h"
-extern "C" s32 sub_DllField_00082534(u8 *, u8, int, int);
+#include "DllField/sub_DllField_00082534.h"
 extern "C" s32 sub_DllField_00083DC8(Vec3 *, Vec3 *, s32);
 
 
@@ -29,7 +29,7 @@ extern "C" s32 sub_DllField_00041664(Unk_DllField_struct_0003B140 *arg0) {
     s32 temp_r5;
 
     sub_DllField_00000EB0(arg0->m_0, 1, 0);
-    sub_DllField_00082534((u8 *)arg0, arg0->m_a, 0xE, 9);
+    sub_DllField_00082534(arg0, arg0->m_a, 0xE, 9);
     temp_r5 = sub_DllField_00000B78(arg0->m_a);
     sub_DllField_00000D10(arg0->m_0, &sp10);
     sub_DllField_00083DC8(&sp0, &sp10, temp_r5);

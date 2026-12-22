@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00018408_H
 
 #include "types.h"
+#include "DllSequence/Unk_SeqContext.h"
+#include "DllSequence/Unk_SeqSlot.h"
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -12,7 +14,7 @@ struct Unk_DllSequence_vtable_00018408_Poly {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5(u32 a1, u32 a2);
+    virtual void vf5(s32 a1);
 };
 
 // module DllSequence; vtable of 12 slots
@@ -33,12 +35,12 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x8];
-    void * m_c;  // +0xc, 6 fn
-    u32 m_10;  // +0x10, 2 fn
+    Unk_SeqContext *m_c;  // +0xc, 6 fn
+    Unk_SeqSlot *m_10;  // +0x10, 2 fn
     u8 unk_14[0x4];
-    u32 m_18;  // +0x18, 2 fn
-    u32 m_1c;  // +0x1c, 4 fn
-    u32 m_20;  // +0x20, 3 fn
+    s32 m_18;  // +0x18, 2 fn
+    s32 m_1c;  // +0x1c, 4 fn
+    s32 m_20;  // +0x20, 3 fn
     u8 unk_24[0x6];
     u8 m_2a;  // +0x2a, 1 fn
     u8 unk_2B[0x1];

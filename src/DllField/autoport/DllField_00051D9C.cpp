@@ -105,7 +105,7 @@ extern "C" s32 sub_DllField_00051D9C(s32 arg0, u8 *arg1) {
         u8 temp_r5_t79 = temp_r5;
         u8 temp_r5_t79_t81 = temp_r5_t79;
         sub_DllField_00002950(temp_r6, temp_r7, temp_r5_t79_t81);
-        sub_DllField_00002958(M2C_FIELD(temp_r0, s32 *, 0x1C), 4);
+        sub_DllField_00002958(M2C_FIELD(temp_r0, void **, 0x1C), 4);
     } else {
         sub_DllField_00000330(0, 0, 0);
     }

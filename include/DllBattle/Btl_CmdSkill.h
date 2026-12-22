@@ -9,7 +9,7 @@ struct Btl_CmdKind3 {
 };
 
 struct Btl_CmdKind4 {
-    u8 m_00[4];
+    u32 m_00;
     u16 m_04;
     u8 m_06;
     u8 m_07;
