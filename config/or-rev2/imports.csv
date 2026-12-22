@@ -6138,7 +6138,7 @@ DllField,00003C70,code.bin,0036A610,0036A894,sub_0036A894,anon,aligned
 DllField,00003C78,code.bin,0043E988,0043EB68,sub_0043EB68,anon,moved
 DllField,00003C80,code.bin,0043EB6C,0043ED4C,sub_main_0043ED4C,anon,moved
 DllField,00003C88,code.bin,004E7198,004E7394,sub_004E7394,anon,moved
-DllField,00003C90,code.bin,00441C28,00441E08,sub_00441E08,anon,moved
+DllField,00003C90,code.bin,00441C28,00441E08,sub_main_00441E08,anon,moved
 DllField,00003C98,code.bin,0036A3A0,0036A624,sub_0036A620,anon,guess
 DllField,00003CA0,code.bin,004E71E8,004E73E4,sub_004E73E4,anon,moved
 DllField,00003CA8,code.bin,0036AC08,0036AE94,sub_0036AE94,anon,aligned
@@ -6150,7 +6150,7 @@ DllField,00003CD0,code.bin,0036A900,0036AB8C,sub_0036AB8C,anon,aligned
 DllField,00003CD8,code.bin,0043E910,0043EAF0,sub_0043EAF0,anon,moved
 DllField,00003CE0,code.bin,0043EB3C,0043ED1C,_ZN10QuadHolder4Set2EPK7SrcQuadh,anon,moved
 DllField,00003CE8,code.bin,004E7188,004E7384,sub_004E7384,anon,moved
-DllField,00003CF0,code.bin,00441B8C,00441D6C,sub_00441D6C,anon,moved
+DllField,00003CF0,code.bin,00441B8C,00441D6C,sub_main_00441D6C,anon,moved
 DllField,00003CF8,code.bin,0043D4E8,0043D6C8,_ZNK6netapp3pss9PssPeerId12IsUidAtLeastEPKS1_,anon,moved
 DllField,00003D00,code.bin,004E71B0,004E73AC,sub_004E73AC,anon,moved
 DllField,00003D08,code.bin,004E72B4,004E74B0,sub_004E74B0,anon,moved
@@ -13820,7 +13820,7 @@ DllSangoZukan,00000600,code.bin,0013F2F0,0013F8DC,sub_0013F8DC,anon,moved
 DllSangoZukan,00000608,code.bin,0015EBCC,0015EBE0,sub_0015EBE0,anon,moved
 DllSangoZukan,00000610,DllTownmap,0000A914,0000A914,f_DllTownmap_0000A914,anon,same
 DllSangoZukan,00000618,code.bin,004C4BE4,004C4DE0,sub_004C4DE0,anon,moved
-DllSangoZukan,00000620,DllTownmap,0000781C,0000781C,f_DllTownmap_0000781C,anon,same
+DllSangoZukan,00000620,DllTownmap,0000781C,0000781C,sub_DllTownmap_0000781C,anon,same
 DllSangoZukan,00000628,code.bin,0011C94C,0011CA2C,sub_0011CA2C,anon,moved
 DllSangoZukan,00000630,code.bin,00138AF8,001390E4,sub_001390E4,anon,moved
 DllSangoZukan,00000638,code.bin,0036EDD4,0036F060,sub_0036F060,anon,moved

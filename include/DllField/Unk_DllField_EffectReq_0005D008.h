@@ -50,7 +50,8 @@ struct Unk_DllField_EffectPark {
 struct Unk_DllField_EffectWork {
     u8 unk_0[0xc];
     Unk_DllField_EffectSys48Holder *m_sys0C;
-    u8 unk_10[0x1c - 0x10];
+    s32 m_10;  // +0x10, landlint_m2c owner fold
+    u8 unk_14[0x8];
     Unk_DllField_EffectPark *m_park1C;
 };
 // g6t1004: the record DllField 0x00052798 shows as a number (value, digit count or 0, attribute byte)
