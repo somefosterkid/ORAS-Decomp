@@ -7,6 +7,6 @@ typedef unsigned long long u64;
 #include "DllPssRuleSelect/Unk_DllPssRuleSelectVtable_000032E8.h"
 
 extern "C" void sub_DllPssRuleSelect_00001F4C(Unk_DllPssRuleSelectVtable_000032E8 *arg0) {
-    sub_DllPssRuleSelect_00000290(((s32)arg0->m_5c), ((s32)arg0->m_58), 0);
-    sub_DllPssRuleSelect_00000290(((s32)arg0->m_5c), ((s32)arg0->m_58), 1);
+    sub_DllPssRuleSelect_00000290((arg0->m_5c), ((s32)arg0->m_58), 0);
+    sub_DllPssRuleSelect_00000290((arg0->m_5c), ((s32)arg0->m_58), 1);
 }

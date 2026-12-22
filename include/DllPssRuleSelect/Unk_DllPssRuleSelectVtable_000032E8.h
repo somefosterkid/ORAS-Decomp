@@ -2,6 +2,8 @@
 #define INCLUDE_UNK_DLLPSSRULESELECTVTABLE_000032E8_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "iface/Unk_iface_app_ui_UIInputListener.h"
 
 // Unk_DllPssRuleSelectVtable_000032E8 (module DllPssRuleSelect, as-rev2 vtable): generated from the code of its 16 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -17,7 +19,7 @@ struct Unk_DllPssRuleSelectVtable_000032E8_Poly {
     virtual void vf5();  // slot 5 (slotsig g6t956: game call sites)
 };
 
-class Unk_DllPssRuleSelectVtable_000032E8 {
+class Unk_DllPssRuleSelectVtable_000032E8 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
 public:
     Unk_DllPssRuleSelectVtable_000032E8();  // constructor, DllPssRuleSelect:00001FEC
     virtual void vf0();  // slot 0, DllPssRuleSelect:0033BBFC
@@ -35,28 +37,6 @@ public:
     virtual void vf13(u32 a1);  // slot 13, DllPssRuleSelect:000008E8; parameters: lower bound from its code
     virtual void vf14();  // slot 14, DllPssRuleSelect:00001AEC
     virtual void vf15(u32 a1, u32 a2);  // slot 15, DllPssRuleSelect:00000B20; parameters: lower bound from its code
-    u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x4];
-    u32 m_c;  // +0xc, classgrow: game access sites
-    u32 m_10;  // +0x10, 1 fn
-    u8 unk_14[0xc];
-    void *m_20;  // +0x20, classgrow: game access sites
-    u8 m_24;  // +0x24, classgrow: game access sites
-    u8 unk_25[0x3];
-    u32 m_28;  // +0x28, classgrow: game access sites
-    u8 m_2c;  // typeinfer: +0x2c, 2 fn
-    u8 m_2d;  // typeinfer: +0x2d, 4 fn
-    u8 unk_2E[0x22];
-    u32 m_50;  // typeinfer: +0x50, 1 fn
-    u32 m_54;  // typeinfer: +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 4 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // typeinfer: +0x65, 1 fn
-    u8 m_66;  // typeinfer: +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // typeinfer: +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
     void *m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, classgrow: game access sites
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_80;  // +0x80, 4 fn, slots called: 0x4

@@ -6,9 +6,9 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllPssRuleSelect_000001F0(s32, int, s32);
-extern "C" s32 sub_DllPssRuleSelect_00000248(s32, int, s32, int);
-extern "C" s32 sub_DllPssRuleSelect_00000250(s32, int, s32, int, int);
+extern "C" s32 sub_DllPssRuleSelect_000001F0(void *, int, s32);
+extern "C" s32 sub_DllPssRuleSelect_00000248(void *, int, s32, int);
+extern "C" s32 sub_DllPssRuleSelect_00000250(void *, int, s32, int, int);
 extern "C" s32 sub_DllPssRuleSelect_00000298(void);
 
 
