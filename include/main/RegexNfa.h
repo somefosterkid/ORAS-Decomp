@@ -24,6 +24,20 @@ struct RegexToken {
     u16 m_max;    // the upper bound of a repeat
 };
 
+// Cuts the pattern into tokens. One handler per printable ASCII character, any other character is a literal.
+struct RegexLexer {
+    typedef s32 (RegexLexer::*Handler)(RegexIter<RegexToken>& token);
+
+    // Reads the token at the position, into the node the handler is given.
+    inline s32 ReadToken(RegexIter<RegexToken>& token);
+
+    RegexList<RegexToken> m_tokens;
+    const u16* m_str;
+    u32 m_pos;
+    u32 m_len;
+    u32 m_18;
+};
+
 struct RegexParser {
     RegexIter<RegexToken> m_token;
     RegexList<RegexState> m_states;
@@ -60,6 +74,9 @@ struct RegexCloneMap {
 };
 
 extern "C" {
+extern const RegexLexer::Handler data_0062BB8C[];
+s32 sub_main_002B4134(RegexLexer& lexer, RegexIter<RegexToken>& token);
+s32 sub_main_002B38D4(RegexLexer& lexer, RegexPool* pool, const u16* str, u32 len);
 RegexIter<RegexState> sub_main_002B4D7C(RegexParser& parser);
 s32 sub_main_002B59E8(RegexParser& parser, RegexList<RegexRange>& out, u16 c);
 s32 sub_main_002B4DE4(RegexParser& parser, RegexList<RegexRange>& out);
@@ -76,6 +93,12 @@ bool sub_main_0053FD18(Unk_RingBody& to, const Unk_RingBody& from, RegexIter<Reg
 void sub_main_0053FE64(Unk_RingBody& body, RegexIter<RegexState> target);
 void sub_main_0053FE90(Unk_RingBody& body, RegexIter<RegexState> target, RegexPool* pool);
 void sub_main_0053FEA8(Unk_RingBody& body, RegexIter<RegexState> target, u16 c);
+}
+
+inline s32 RegexLexer::ReadToken(RegexIter<RegexToken>& token) {
+    u32 c = m_str[m_pos];
+    if (c >= 0x20 && c <= 0x7e) return (this->*data_0062BB8C[c - 0x20])(token);
+    return sub_main_002B4134(*this, token);
 }
 
 inline bool RegexState::Join(const RegexIter<RegexState>& target) {
