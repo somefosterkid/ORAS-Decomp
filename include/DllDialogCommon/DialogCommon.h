@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "HeapNew.h"
+#include "Unk_main_vtable_005DCCE8.h"
 
 // Classes of the DllDialogCommon module. Names and field meanings are guesses:
 // only the offsets and the call shapes are the game's.
@@ -15,29 +16,11 @@ struct DialogShared {
     u8 m_flag8;
 };
 
-// the child object owned by a Unk_DllDialogCommon_vtable_00001208
-struct DialogChild {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();   // release
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-};
+// the view owned by a Unk_DllDialogCommon_vtable_00001208 (RTTI app::ui::UIView, slots 5,6 = its destructor)
+typedef Unk_main_vtable_005DCCE8 DialogChild;
 
-// first base: vtable and the child object
-struct DialogHead {
-    virtual ~DialogHead() {}
-    virtual void vf2();
-    void ReleaseChild();
-    DialogChild* m_child;
-};
-
-struct Unk_DllDialogCommon_vtable_00001208 : DialogHead {
+// app::dialog::MainSystem (RTTI): slot 0 SetFlag, slots 1,2 the destructor
+struct Unk_DllDialogCommon_vtable_00001208 {
     // g6t964: built inline by the task ctor (DllDialogCommon:00000714) on the task's heap
     Unk_DllDialogCommon_vtable_00001208(DialogShared* shared) {
         m_child = 0;
@@ -47,14 +30,24 @@ struct Unk_DllDialogCommon_vtable_00001208 : DialogHead {
         shared->m_flag8 = 0;
         m_state = 0;
     }
+    virtual void SetFlag(int kind);
     virtual ~Unk_DllDialogCommon_vtable_00001208();
+    // Deletes the view and gives back its heap. The destructors (D1, D0) and the update function hold the same code.
+    void ReleaseView()
+    {
+        if (m_child) {
+            delete m_child;
+            m_child = 0;
+        }
+        m_heap8.sub_00361208();
+    }
+    DialogChild* m_child;  // +0x4
     Unk_main_vtable_005DD490 m_heap8;  // +0x8: an app::util::Heap member (was a byte-blob 'DialogMember' base)
     DialogShared* m_shared;
     u8 m_state;
     u8 m_flag25;
     u16 m_26;
     s32 m_counter;
-    void SetFlag(int kind);
     int Step();
     void Update();
     void Latch(u8 value);

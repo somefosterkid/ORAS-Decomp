@@ -59,11 +59,7 @@ bool Unk_DllBattlePartySelectVtable_00002378::Update() {
         }
         delete ui->m_object;
         ui->m_object = 0;
-        if (m_ui) {
-            m_ui->Release();
-            m_ui = 0;
-        }
-        m_sub.sub_00361208();
+        ReleaseView();
         m_state = 4;
     }
     // fall through
@@ -79,4 +75,11 @@ void Unk_DllBattlePartySelectVtable_00002378::Finish(int result) {
     m_param->m_result = result;
     m_started = 1;
     f_DllBattlePartySelect_00000190(m_ui, 0);
+}
+
+//! DllBattlePartySelect:0x00000860 _ZN39Unk_DllBattlePartySelectVtable_00002378D0Ev
+//! DllBattlePartySelect:0x000008B4 _ZN39Unk_DllBattlePartySelectVtable_00002378D1Ev
+Unk_DllBattlePartySelectVtable_00002378::~Unk_DllBattlePartySelectVtable_00002378()
+{
+    ReleaseView();
 }
