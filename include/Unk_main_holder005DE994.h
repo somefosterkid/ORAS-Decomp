@@ -20,7 +20,7 @@ struct Unk_main_lock003BB2CC {
 // +0x8 and +0x18 are never touched by these two callers.
 struct Unk_main_holder005DE994 {
     const u32 *vtable;  // +0x0
-    u32 m_4;            // +0x4
+    const char *m_4;    // +0x4
     u32 m_8[2];         // +0x8
     u64 result;         // +0x10
     u64 m_18;           // +0x18
