@@ -1,15 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// g6t1200: hand-edited; typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLCONFIG_VTABLE_000045E4_H
 #define INCLUDE_UNK_DLLCONFIG_VTABLE_000045E4_H
 
 #include "types.h"
+#include "Unk_main_LytUtil.h"
 #include "DllConfig/Unk_DllConfig_vtable_0000463C.h"
 #include "Unk_main_vtable_005DD470.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllConfig_vtable_000045E4_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllConfig_vtable_000045E4_Poly();
 };
 
 // module DllConfig; vtable of 3 slots
@@ -17,10 +17,9 @@ struct Unk_DllConfig_vtable_000045E4_Poly {
 //   base app::config::IDrawer at +0x0 (Unk_DllConfig_vtable_0000463C)
 //   base app::util::LytUtil at +0x8
 //   base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
-class Unk_DllConfig_vtable_000045E4 : public Unk_DllConfig_vtable_0000463C, public Unk_main_vtable_005DD470 {
+class Unk_DllConfig_vtable_000045E4 : public Unk_DllConfig_vtable_0000463C, public Unk_main_LytUtil, public Unk_main_vtable_005DD470 {  // g6t1200: hand-edited bases
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllConfig_vtable_000045E4();  // slots 0,1
     virtual void vf2();  // slot 2
     void * m_18;  // +0x18, 1 fn
     Unk_DllConfig_vtable_000045E4_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x4

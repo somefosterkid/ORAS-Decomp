@@ -15,6 +15,7 @@ struct Unk_main_LytUtil_Res {
 // by its users; the fields after it are the derived classes' own (their order differs).
 class Unk_main_LytUtil {
 public:
+    Unk_main_LytUtil();
     ~Unk_main_LytUtil();
     u8 unk_0[0x8];
 };

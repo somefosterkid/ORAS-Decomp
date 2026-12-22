@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// g6t1200: hand-edited; typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLCONFIG_VTABLE_0000463C_H
 #define INCLUDE_UNK_DLLCONFIG_VTABLE_0000463C_H
 
@@ -7,12 +7,13 @@
 
 // module DllConfig; vtable of 3 slots
 // RTTI: app::config::IDrawer
-class Unk_DllConfig_vtable_0000463C {
+class Unk_DllConfig_vtable_0000463C {  // g6t1200: hand-edited bases
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    Unk_DllConfig_vtable_0000463C() : m_4(0) {}
+    virtual ~Unk_DllConfig_vtable_0000463C() {}  // slots 0,1 (inline)
     virtual void vf2();  // slot 2
-    u8 unk_4[0xc];  // pad: the next base of a derived class starts at +0x10
+    u8 m_4;  // +0x4
+    u8 unk_5[0x3];
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent
