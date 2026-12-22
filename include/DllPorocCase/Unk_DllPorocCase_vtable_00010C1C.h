@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLPOROCCASE_VTABLE_00010C1C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 
 class Unk_DllField_vtable_00107604;
 // second base (print::MsgCallback) whose vptr sits at +0x74
@@ -29,12 +29,11 @@ struct Unk_DllPorocCase_vtable_00010C1C_Poly {
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 //   base print::MsgCallback at +0x74
 // secondary vptr at +0x74 (vtable DllPorocCase:00010C58, 1 slots)
-class Unk_DllPorocCase_vtable_00010C1C : public Unk_main_vtable_005DCC40, public Unk_PorocCaseMsgCallback {
+class Unk_DllPorocCase_vtable_00010C1C : public Unk_main_vtable_005DCCE8, public Unk_PorocCaseMsgCallback {
 public:
     Unk_DllPorocCase_vtable_00010C1C(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPorocCase:0000D4D4
     virtual ~Unk_DllPorocCase_vtable_00010C1C();  // slots 5,6
-    virtual void vf6();  // slot 6 (not overridden by the base table)
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10

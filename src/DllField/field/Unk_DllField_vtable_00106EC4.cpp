@@ -15,7 +15,7 @@ bool Unk_DllField_vtable_00106EC4::Poll(void *src)
 {
     if (m_7c && sub_004C86EC(src, 0x60, 0)) {
         if (!m_80) {
-            sub_0034B2E8(m_owned, 0x14);
+            sub_0034B2E8(m_10, 0x14);
         }
         return false;
     }

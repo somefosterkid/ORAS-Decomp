@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLWAZAOMOIDASHI_VTABLE_00006B14_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 
 class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -24,7 +24,7 @@ public:
 };
 
 // module DllWazaOmoidashi; vtable of 12 slots. Names guessed; only the offsets are the game's.
-class Unk_DllWazaOmoidashi_vtable_00006B14 : public Unk_main_vtable_005DCC40 {
+class Unk_DllWazaOmoidashi_vtable_00006B14 : public Unk_main_vtable_005DCCE8 {
 public:
     Unk_DllWazaOmoidashi_vtable_00006B14(Unk_DllField_vtable_00107604 *a1, u32 a2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17);  // ctor DllWazaOmoidashi:00003C48
     virtual void vf0();  // slot 0
@@ -33,7 +33,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllWazaOmoidashi_vtable_00006B14();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
