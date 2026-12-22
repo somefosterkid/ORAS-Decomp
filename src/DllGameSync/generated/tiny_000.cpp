@@ -118,15 +118,6 @@ void f_DllGameSync_00001A28(u8 *a0)
     f_DllGameSync_00001A30((a0 - 32));
 }
 
-//! DllGameSync:0x00001D10 f_DllGameSync_00001D10
-u32 f_DllGameSync_00001D10(Unk_f_DllGameSync_00001D10_Arg0 *a0, u32 a1, u32 a2, u32 a3)
-{
-    u32 v0 = f_DllGameSync_000001E8();
-    f_DllGameSync_00000338(v0, a3);
-    a0->m_e1 = (u8)4;
-    a0->m_138 = 0xF;
-    return 0xF;
-}
 
 //! DllGameSync:0x00001DA8 f_DllGameSync_00001DA8
 u32 f_DllGameSync_00001DA8(Unk_f_DllGameSync_00001DA8_Arg0 *a0)

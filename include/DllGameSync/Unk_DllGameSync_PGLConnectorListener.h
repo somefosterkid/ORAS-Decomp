@@ -22,7 +22,7 @@ public:
     virtual void PGLConnectorListener_vf10() = 0;
     virtual void PGLConnectorListener_vf11() = 0;
     virtual void PGLConnectorListener_vf12() = 0;
-    virtual void PGLConnectorListener_vf13() = 0;
+    virtual void PGLConnectorListener_vf13(u32 a1, u32 a2, u32 a3) = 0;  // slot 13
     virtual void PGLConnectorListener_vf14() = 0;
 };
 

@@ -115,23 +115,7 @@ void f_DllGift_0000243C(u8 *a0)
     f_DllGift_00002444((a0 - 36));
 }
 
-//! DllGift:0x00002BA8 f_DllGift_00002BA8
-u32 f_DllGift_00002BA8(Unk_f_DllGift_00002BA8_Arg0 *a0, u32 a1, u32 a2)
-{
-    u32 v0 = f_DllGift_000001B0();
-    f_DllGift_00000380(v0, a2);
-    a0->m_198 = (u8)1;
-    return 1;
-}
 
-//! DllGift:0x00002BCC f_DllGift_00002BCC
-u32 f_DllGift_00002BCC(Unk_f_DllGift_00002BCC_Arg0 *a0, u32 a1, u32 a2, u32 a3)
-{
-    u32 v0 = f_DllGift_000001B0();
-    f_DllGift_00000360(v0, a3);
-    a0->m_198 = (u8)1;
-    return 1;
-}
 
 //! DllGift:0x000036FC f_DllGift_000036FC
 void f_DllGift_000036FC(Unk_f_DllGift_000036FC_Arg0 *a0, u8 a1, u32 a2)

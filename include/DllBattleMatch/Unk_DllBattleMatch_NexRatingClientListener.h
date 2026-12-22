@@ -10,7 +10,7 @@ class Unk_DllBattleMatch_NexRatingClientListener {
 public:
     virtual void vf0() = 0;
     virtual void vf1() = 0;
-    virtual void vf2() = 0;
+    virtual void Rating2() = 0;  // slot 2
     virtual void vf3() = 0;
     virtual void vf4() = 0;
 };

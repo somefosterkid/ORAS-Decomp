@@ -44,7 +44,7 @@ public:
     virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
     virtual void vf18(u32 a1, u32 a2);  // slot 18 (parameters: lower bound from code)
     virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
-    virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
+    virtual void PGLConnectorListener_vf13(u32 a1, u32 a2, u32 a3);  // slot 20: overrides Unk_DllGameSync_PGLConnectorListener (its slot 13)
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 2 fn
     u32 m_30;  // +0x30, 1 fn
