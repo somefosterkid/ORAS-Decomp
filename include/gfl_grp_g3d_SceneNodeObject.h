@@ -1,7 +1,7 @@
 // gfl::grp::g3d::SceneNode, the slots its nw users need (g6t1180). The class name is the game's RTTI name; slot names are ours.
-#ifndef GFL_GRP_G3D_SCENENODE_G6T1180_H
-#define GFL_GRP_G3D_SCENENODE_G6T1180_H
-#include "nw_gfx_SceneObject_g6t1180.h"
+#ifndef GFL_GRP_G3D_SCENENODEOBJECT_H
+#define GFL_GRP_G3D_SCENENODEOBJECT_H
+#include "nw_gfx_SceneObject.h"
 namespace gfl { namespace grp { namespace g3d {
 class SceneNode {
 public:
