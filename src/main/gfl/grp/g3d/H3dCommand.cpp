@@ -12,17 +12,7 @@ namespace g3d {
 #include "main/H3dResShaderBase.h"
 namespace gfl {namespace grp {namespace g3d {
 
-//! 0x00372994 _ZN3gfl3grp3g3d10H3dCommand13WriteCommand0Ejjjj
-void H3dCommand::WriteCommand0(u32 a, u32 b, u32 cmd, u32 d) {
-    m_cmd = cmd;
-    OnWriteCommand0(a, b, cmd, d);
-}
-
-//! 0x003729B4 _ZN3gfl3grp3g3d10H3dCommand13WriteCommand1Ejjjj
-void H3dCommand::WriteCommand1(u32 a, u32 b, u32 cmd, u32 d) {
-    m_cmd = cmd;
-    OnWriteCommand1(a, b, cmd, d);
-}
+// 0x00372994 and 0x003729B4 are virtual functions of the base class: src/main/dtors/Unk_main_vtable_005DD9BC.cpp
 
 //! 0x003729D4 _ZN3gfl3grp3g3d10H3dCommand10EndCommandEv
 void H3dCommand::EndCommand() {
