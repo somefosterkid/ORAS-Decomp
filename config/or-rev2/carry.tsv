@@ -19,13 +19,13 @@ DllContestOhirome	85	85	2164	0	0	0	0
 DllContestPhoto	28	28	956	0	0	0	0
 DllContestPortrait	4	4	148	0	0	0	0
 DllContestResult	89	89	2316	0	0	0	0
-DllDendouDemo	19	19	1260	0	0	0	0
+DllDendouDemo	20	20	1524	0	0	0	0
 DllDendouPC	30	30	1660	0	0	0	0
 DllDialogCommon	27	27	972	0	0	0	0
 DllEggDemo	21	21	1992	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3446	3445	142392	0	1	0	0
+DllField	3447	3446	142552	0	1	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	29	29	1680	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	48	48	2072	0	0	0	0
 DllWazaOboe	49	49	2784	0	0	0	0
 DllWazaOmoidashi	58	58	3232	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10587	10583	388824	0	4	0	0
+code.bin	10598	10594	389692	0	4	0	0
