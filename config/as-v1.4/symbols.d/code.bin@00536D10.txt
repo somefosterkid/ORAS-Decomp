@@ -1,3 +1,4 @@
 # code.bin@00536D10: names for match.py (tools/g6/symbols.py add)
 _ZN12Unk_RingBodyC1Ev = code.bin:0x0053FEC0
 _ZN2nw2ut14AllocMoveArrayI18SortingMaterialKeyED1Ev = code.bin:0x00540CB8
+__aeabi_f2ulz = code.bin:0x00579798
