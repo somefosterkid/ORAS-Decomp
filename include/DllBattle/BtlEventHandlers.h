@@ -245,6 +245,8 @@ struct Btl_Found {
 };
 
 extern "C" {
+u32 f_DllBattle_0004E900(Btl_MonCtx* flow);
+u32 f_DllBattle_0004E910(Btl_MonCtx* flow);
 u32 f_DllBattle_00071668(u32 label);             // reads a value of the event
 u32 f_DllBattle_0006B618(u32 label, u32 value);  // rewrites it
 void f_DllBattle_00050DC0(u32 label, u32 value);
