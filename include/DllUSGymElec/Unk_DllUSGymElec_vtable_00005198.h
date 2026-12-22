@@ -86,7 +86,8 @@ public:
 // shows or hides one part; the game tests the address of the parts block before it reads the pointer
 static inline void Unk_DllUSGymElec_SetVisible(Unk_DllUSGymElec_vtable_00005198 *gym, s32 index, bool visible) {
     if (&gym->m_18 != 0 && gym->m_18.m_part[index] != 0) {
-        gym->m_18.m_part[index]->SetVisible(visible);
+        bool on = visible;  // the copy makes the game load the argument before it tests the pointer
+        gym->m_18.m_part[index]->SetVisible(on);
     }
 }
 
