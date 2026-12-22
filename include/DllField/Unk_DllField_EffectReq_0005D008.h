@@ -1,26 +1,10 @@
 #ifndef DLLFIELD_UNK_DLLFIELD_EFFECTREQ_0005D008_H
 #define DLLFIELD_UNK_DLLFIELD_EFFECTREQ_0005D008_H
 #include "types.h"
+#include "DllField/FieldHeap.h"
 // g6t991: types used by DllField 0x0005D008 (where-space): it maps an effect kind to a resource id, allocates an
 // 8-byte slot from heap 9, parks it in the field system and sends a 0x28-byte request. Offsets are the game's;
 // names are guesses.
-class Unk_DllField_Heap {
-public:
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual s32 GetHandle34();      // vtable +0x34: stored into the request
-};
 struct Unk_DllField_EffectSlot {
     u32 m_0;
     u32 m_4;
