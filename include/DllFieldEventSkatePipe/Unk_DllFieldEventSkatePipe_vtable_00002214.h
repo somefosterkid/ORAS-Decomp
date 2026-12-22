@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELDEVENTSKATEPIPE_VTABLE_00002214_H
 #define INCLUDE_UNK_DLLFIELDEVENTSKATEPIPE_VTABLE_00002214_H
 
@@ -11,27 +11,14 @@
 //   base ...::EventForceMovingFloor at +0x0
 class Unk_DllFieldEventSkatePipe_vtable_00002214 : public Unk_iface_field_EventForceMovingFloor {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllFieldEventSkatePipe_vtable_00002214();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4();  // slot 4
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_4[0x14];
-    void * m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x4];
-    void * m_20;  // +0x20, 4 fn
-    u32 m_24;  // +0x24, 1 fn
-    u8 m_28;  // +0x28, 1 fn
-    u8 unk_29[0x1];
-    u16 m_2a;  // +0x2a, 2 fn
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 m_2d;  // +0x2d, 2 fn
-    u8 m_2e;  // +0x2e, 3 fn
-    s8 m_2f;  // +0x2f, 2 fn
     u8 m_30;  // +0x30, 1 fn
     u8 m_31;  // +0x31, 1 fn
     u8 unk_32[0x2];

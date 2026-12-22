@@ -7,7 +7,8 @@ void sub_00139DA4(void* allocation);
 // The class, its fields and their names are guesses: only the offsets are the game's.
 // the base: its destructor frees the allocation at +0x14
 struct Unk_main_vtable_005DE6F4 {
-    Unk_main_vtable_005DE6F4();
+    // inlined where it is used (001E7D04, DllField:000C5EB8): +0x4 up to +0x18 cleared
+    Unk_main_vtable_005DE6F4() : m_value4(0), m_value8(0), m_valueC(0), m_value10(0), m_allocation(0), m_value18(0) {}
     virtual ~Unk_main_vtable_005DE6F4() {
         if (m_allocation) {
             sub_00139DA4(m_allocation);
@@ -25,7 +26,6 @@ struct Unk_main_vtable_005DE6F4 {
     u32 m_value10;
     void* m_allocation;
     u32 m_value18;
-    u32 m_value1C;
 };
 
 struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
@@ -37,6 +37,7 @@ struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
+    u32 m_value1C;
 };
 
 // a second class on the same base, its destructor does nothing of its own
@@ -45,6 +46,7 @@ struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
     virtual u32 vf2();
     virtual void vf3();
     virtual void vf5();
+    u32 m_value1C;
     u8 unk_20[0xc];
     u16 m_2c;  // +0x2c, classgrow: game access sites
     u8 m_2e;  // +0x2e, classgrow: game access sites
