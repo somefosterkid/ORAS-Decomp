@@ -26,6 +26,17 @@ struct Unk_ContestStepEntry {
     u8 unk_C[4];
 };
 
+// The table of values the step task's owner keeps at +0xCF4; one word per entry index from +0x2C.
+struct Unk_ContestStepValues {
+    u8 unk_0[0x2C];
+    s32 m_2C[1];
+};
+
+struct Unk_ContestStepOwner {
+    u8 unk_0[0xCF4];
+    Unk_ContestStepValues* m_CF4;
+};
+
 struct Unk_ContestStepTask {
     u8 unk_0[8];
     s32 m_state;
@@ -34,7 +45,8 @@ struct Unk_ContestStepTask {
     s32 m_18;
     u8 unk_1C[4];
     u32 m_20;
-    u8 unk_24[0x48];
+    u8 unk_24[0x44];
+    Unk_ContestStepOwner* m_68;
     u32 m_6C;
     const u8* m_70;
     Unk_ContestStepEntry* m_74;
