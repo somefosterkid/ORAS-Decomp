@@ -20,27 +20,16 @@ struct Unk_DllField_vtable_0010B040_Poly {
 
 class Unk_DllField_vtable_0010B040 : public Unk_iface_field_SubWindowProc {
 public:
-    Unk_DllField_vtable_0010B040();  // constructor, DllField:000C5EB8
-    virtual void vf0();  // slot 0, DllField:000C5F30
-    virtual void vf1();  // slot 1, DllField:000C5EF8
-    virtual void vf2(u32 a1);  // slot 2, DllField:000C5E3C; parameters: lower bound from its code
+    Unk_DllField_vtable_0010B040(void *param);  // constructor, DllField:000C5EB8
+    virtual ~Unk_DllField_vtable_0010B040();  // slots 0,1, DllField:000C5F30, 000C5EF8
+    virtual u32 vf2();  // slot 2, DllField:000C5E3C (its code also reads r1)
     virtual void vf3();  // slot 3, DllField:000C5D54
     virtual void vf4();  // slot 4, DllField:000C5E20
     virtual void vf5();  // slot 5, DllField:000C5D74
     virtual void vf6();  // slot 6, DllField:000D9E98
     virtual void vf7();  // slot 7, DllField:0001EE28
     virtual void vf8();  // slot 8, DllField:0001EE2C
-    u32 m_4;  // +0x4, 1 fn
-    u8 m_8;  // +0x8, 1 fn
-    u8 unk_9[0x3];
-    u32 m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 3 fn
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u8 m_20;  // +0x20, 1 fn
-    u8 unk_21[0x3];
-    void *m_24;  // +0x24, 2 fn
+    void *m_24;  // +0x24, 2 fn: the constructor's parameter
     void *m_28;  // +0x28, 1 fn
     Unk_DllField_vtable_0010B040_Poly *m_2c;  // +0x2c, 5 fn, slots called: 0x4,0x14
 };

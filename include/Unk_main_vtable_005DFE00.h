@@ -6,7 +6,9 @@
 
 // A reference-counted global holder, released by the destructor.
 struct Unk_main_vtable_005DFE00_Global {
-    u8 m_pad0[8];
+    u8 m_pad0[0x4];
+    s8 m_4;  // +0x4, landlint_m2c owner fold
+    u8 m_pad5[0x3];
     Unk_Deletable* m_8;
     u32 m_c;
 };

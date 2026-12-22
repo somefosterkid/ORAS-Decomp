@@ -10,7 +10,6 @@
 extern "C" {
 extern const u16 data_DllBattle_000DFE64[];
 extern const Unk_DllBattle_ItemEntry data_DllBattle_000DDA04[];
-u32 f_DllBattle_0007A8BC(Unk_DllBattle_PokeParam* pokemon, u32 value);
 u32 f_DllBattle_0008226C(u32 pokemon, u32 type);
 void f_DllBattle_00050EFC(u32 type, u32 subId, u32 value, u32 speed, u32 pokemon, void* handlers, u32 count);
 }

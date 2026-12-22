@@ -23,12 +23,6 @@ bool Unk_DllTownmap_vtable_0000F488::vf3(void* ctx) {
 //! DllTownmap:0x00009590 _ZN30Unk_DllTownmap_vtable_0000F4883vf2Ev
 bool Unk_DllTownmap_vtable_0000F488::vf2() {
     void* p = sub_001235A8(sizeof(Unk_DllTownmap_vtable_0000F168), m_heap);
-    Unk_DllTownmap_vtable_0000F168* obj = 0;
-    if (p) {
-        float f = m_f28;
-        TownmapShared* sh = sub_001E7CDC(this)->m_shared;
-        obj = new (p) Unk_DllTownmap_vtable_0000F168(f, sh);
-    }
-    m_worker24 = obj;
+    m_worker24 = p ? new (p) Unk_DllTownmap_vtable_0000F168(m_param, sub_001E7CDC(this)->m_shared) : 0;
     return true;
 }

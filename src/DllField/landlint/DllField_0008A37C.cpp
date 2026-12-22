@@ -14,7 +14,7 @@ extern "C" void sub_DllField_0008A37C(Unk_DllField_vtable_0010B094 *param_1,unde
   
   param_1->unk_20[0xf9] = (byte)param_2;
   if (param_3 == 0) {
-    sub_DllField_0006D1EC(param_1,*(undefined4 *)(param_1->unk_20 + 0x50),0xa5,param_2);
+    sub_DllField_0006D1EC(param_1,*(void **)(param_1->unk_20 + 0x50),0xa5,param_2);
     uVar1 = 0;
     param_1->unk_20[0xfa] = 0;
   

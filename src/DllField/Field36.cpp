@@ -1,13 +1,6 @@
 #include "DllField/Unk_Field36.h"
 #include "gdata/DllField.h"
 
-//! DllField:0x00082FE4 f_DllField_00082FE4
-void f_DllField_00082FE4(Unk_F36Src20* a, Unk_F36Out4* out)
-{
-    out->m_val = a->m_20;
-    out->m_flag = 1;
-}
-
 // 00090578: no match yet (compare/CSE shape)
 
 //! DllField:0x00088D3C f_DllField_00088D3C
@@ -236,20 +229,6 @@ s32 f_DllField_00097560(void* self, u32* args)
     if (e)
         return e->m_s1E;
     sub_0014EA9C(0, 0, 0);
-    return 0;
-}
-
-//! DllField:0x00097CC8 f_DllField_00097CC8
-u32 f_DllField_00097CC8(void* self, u32* args)
-{
-    u16 id = args[1];
-    void* o = sub_003FE92C()->m_obj18;
-    if (!sub_004E46F0(o, id)) {
-        sub_0014EA9C(0, 0, 0);
-        return 0;
-    }
-    sub_00400DA0(o, id);
-    sub_00405D9C(o);
     return 0;
 }
 

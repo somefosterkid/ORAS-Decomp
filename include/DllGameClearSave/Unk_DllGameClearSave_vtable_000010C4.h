@@ -24,7 +24,7 @@ struct Unk_DllGameClearSave_vtable_000010C4_Poly {
 
 class Unk_DllGameClearSave_vtable_000010C4 : public Unk_main_vtable_005D4794 {
 public:
-    Unk_DllGameClearSave_vtable_000010C4();  // constructor, DllGameClearSave:00000808
+    Unk_DllGameClearSave_vtable_000010C4(void *param);  // constructor, DllGameClearSave:00000808
     virtual ~Unk_DllGameClearSave_vtable_000010C4();  // slots 0,1 (D1,D0), DllGameClearSave:0000096C
     virtual u32 vf2();  // slot 2, DllGameClearSave:000006B4
     virtual void vf3();  // slot 3, DllGameClearSave:00000330
@@ -35,7 +35,7 @@ public:
     virtual void vf8();  // slot 8, DllGameClearSave:001E7BE0
     Unk_main_vtable_005DD490 m_20;  // +0x20, its destructor is called by ours (vtproc)
     Unk_DllGameClearSave_vtable_000010C4_Poly *m_38;  // +0x38, 4 fn, slots called: 0x18,0x20
-    u8 unk_3C[0x4];
+    void *m_3c;  // +0x3c, the constructor's parameter
     u8 m_40;  // typeinfer: +0x40, 1 fn
     u8 m_41;  // typeinfer: +0x41, 1 fn
 };

@@ -6,18 +6,22 @@
 #define INCLUDE_IFACE_UNK_IFACE_FIELD_SUBWINDOWPROC_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005D4794.h"
 
-class Unk_iface_field_SubWindowProc {
+// g6t1373: slots 0 and 1 are the destructor and +0x4..+0x18 the fields of the Proc base 005DE6F4 (DllField:000C5EB8
+// clears them in its order, slots 0/1 free the allocation at +0x14); +0x1c and +0x20 are set before the derived
+// class's vtable, so they are this class's.
+class Unk_iface_field_SubWindowProc : public Unk_main_vtable_005DE6F4 {
 public:
-    virtual void vf0() = 0;  // slot 0
-    virtual void vf1() = 0;  // slot 1
-    virtual void vf2(u32 a1) = 0;  // slot 2
+    Unk_iface_field_SubWindowProc(void *param) : m_1c(param), m_20(0) {}
+    virtual u32 vf2() = 0;  // slot 2
     virtual void vf3() = 0;  // slot 3
-    virtual void vf4() = 0;  // slot 4
     virtual void vf5() = 0;  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
+    void *m_1c;  // +0x1c
+    u8 m_20;  // +0x20
 };
 
 #endif

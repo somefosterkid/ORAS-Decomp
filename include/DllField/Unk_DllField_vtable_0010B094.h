@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_00107190.h"
+struct Unk_DllBattle_Obj8;
 
 class Unk_DllField_vtable_0010A998;
 
@@ -29,7 +30,7 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     Unk_DllField_vtable_0010A998 *m_50;  // fieldinfer: +0x50, 9 fn (asm)
     s32 m_54;  // +0x54, landlint_m2c owner fold
     u8 unk_58[0x18];
-    s32 m_70;  // +0x70, landlint_m2c owner fold
+    Unk_DllBattle_Obj8 *m_70;  // +0x70, landlint_m2c owner fold
     u8 unk_74[0xc];
     u8 m_80;  // +0x80, landlint_m2c owner fold
     u8 unk_81[0x7];
@@ -44,16 +45,23 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_vtable_00107190 {
     u8 unk_A4[0x1];
     u8 m_a5;  // fieldinfer: +0xa5, 3 fn (asm)
     u8 m_a6;  // fieldinfer: +0xa6, 2 fn (asm)
-    u8 unk_A7[0x9];
+    u8 unk_A7[0x1];
+    s32 m_a8;  // +0xa8, landlint_m2c owner fold
+    s32 m_ac;  // +0xac, landlint_m2c owner fold
     u32 m_b0;  // +0xb0, landlint_m2c owner fold
     u32 m_b4;  // +0xb4, landlint_m2c owner fold
     s32 m_b8;  // +0xb8, landlint_m2c owner fold
     u8 unk_BC[0x5];
     s8 m_c1;  // +0xc1, landlint_m2c owner fold
     s8 m_c2;  // +0xc2, landlint_m2c owner fold
-    u8 unk_C3[0xd];
+    u8 unk_C3[0x1];
+    s32 m_c4;  // +0xc4, landlint_m2c owner fold
+    u8 unk_C8[0x8];
     s32 m_d0;  // +0xd0, landlint_m2c owner fold
-    u8 unk_D4[0x4a];
+    s32 m_d4;  // +0xd4, landlint_m2c owner fold
+    u8 unk_D8[0x24];
+    s8 m_fc;  // +0xfc, landlint_m2c owner fold
+    u8 unk_FD[0x21];
     u8 unk_120[0x4];
     u32 m_124;  // fieldinfer: +0x124, 2 fn (asm)
     u8 unk_128[0x18];

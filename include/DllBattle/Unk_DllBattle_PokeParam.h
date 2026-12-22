@@ -104,6 +104,8 @@ struct Unk_DllBattle_PokeParam {
     u16 GetM12() const;
     u16 GetM14() const;
     u8 GetM155() const;
+    u8 GetM157() const;
+    u8 GetM19() const;
     u8 GetMoveCount() const;
 
     void f_DllBattle_0002AAA0(void *dst, void *pp);
