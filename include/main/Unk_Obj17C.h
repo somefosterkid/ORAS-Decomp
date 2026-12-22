@@ -8,7 +8,7 @@
 
 // 3x4 float matrix (12 words); the game assigns it through an out-of-line operator= (0x001452B4).
 struct Unk_Mtx34 {
-    u32 w[12];
+    f32 w[3][4];
     Unk_Mtx34& operator=(const Unk_Mtx34& o);
 };
 
