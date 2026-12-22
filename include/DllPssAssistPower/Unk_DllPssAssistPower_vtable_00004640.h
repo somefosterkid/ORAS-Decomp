@@ -31,6 +31,8 @@ struct Unk_DllPssAssistPower_vtable_00004640_Poly {
 // secondary vptr at +0x74 (vtable DllPssAssistPower:00004698, 7 slots)
 // secondary vptr at +0x78 (vtable DllPssAssistPower:000046BC, 3 slots)
 // secondary vptr at +0x7c (vtable DllPssAssistPower:000046D0, 4 slots)
+class Unk_main_vtable_005DCCE8;
+struct Unk_main_sub_00120D7C;
 class Unk_DllPssAssistPower_vtable_00004640 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener, public Unk_iface_app_ui_UITouchBarListener, public Unk_iface_app_tool_PaneList_CallBack {
 public:
     virtual void vf0();  // slot 0
@@ -54,9 +56,9 @@ public:
     virtual void vf19();  // slot 19
     u32 m_80;  // +0x80, 1 fn
     u8 unk_84[0x4];
-    void * m_88;  // +0x88, 2 fn
+    Unk_main_sub_00120D7C *m_88;  // +0x88, 2 fn
     void * m_8c;  // +0x8c, 2 fn
-    Unk_DllPssAssistPower_vtable_00004640_Poly *m_90;  // +0x90, 3 fn, slots called 0x18,0x24
+    Unk_main_vtable_005DCCE8 *m_90;  // +0x90, 3 fn, slots called 0x18,0x24
     Unk_DllPssAssistPower_vtable_00004640_Poly *m_94;  // +0x94, 4 fn, slots called 0x4
     void * m_98;  // +0x98, 2 fn
     void * m_9c;  // +0x9c, 3 fn

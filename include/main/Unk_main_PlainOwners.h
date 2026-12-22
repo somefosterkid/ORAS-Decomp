@@ -62,10 +62,12 @@ struct Unk_main_sub_001ED894 {
     ~Unk_main_sub_001ED894();
 };
 
+// Its destructor destroys an array of two 0xb8-byte objects at +0x0 (destructor 0x003A4738), whose class is not known yet.
 struct Unk_main_sub_00371E20 {
     ~Unk_main_sub_00371E20();
 };
 
+// The fields are not worked out yet: 0x00395B48 has no match.
 struct Unk_main_sub_00395B48 {
     ~Unk_main_sub_00395B48();
 };

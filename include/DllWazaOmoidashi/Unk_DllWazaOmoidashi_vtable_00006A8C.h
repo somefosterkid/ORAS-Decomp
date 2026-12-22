@@ -10,8 +10,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllWazaOmoidashi_vtable_00006A8C_Poly {
-    virtual void vf0(u32 a1);
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllWazaOmoidashi_vtable_00006A8C_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2(u32 a1);
     virtual void vf3();
     virtual void vf4();
@@ -31,6 +30,10 @@ struct Unk_DllWazaOmoidashi_vtable_00006A8C_Poly {
 // secondary vptr at +0x74 (vtable DllWazaOmoidashi:00006ADC, 4 slots)
 // secondary vptr at +0x78 (vtable DllWazaOmoidashi:00006AF4, 3 slots)
 // secondary vptr at +0x7c (vtable DllWazaOmoidashi:00006B08, 1 slots)
+struct Unk_main_sub_0035E5D8;
+struct Unk_main_sub_00366324;
+struct Unk_main_sub_0035C558;
+class Unk_main_vtable_005DCCE8;
 class Unk_DllWazaOmoidashi_vtable_00006A8C : public Unk_main_vtable_005DCCE8, public Unk_iface_app_tool_PaneList_CallBack, public Unk_iface_app_ui_UITouchBarListener, public Unk_iface_print_MsgCallback {
 public:
     virtual void vf0();  // slot 0
@@ -54,10 +57,10 @@ public:
     u32 m_88;  // +0x88, 2 fn
     Unk_DllWazaOmoidashi_vtable_00006A8C_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x0,0x8
     u32 m_90;  // +0x90, 1 fn
-    Unk_DllWazaOmoidashi_vtable_00006A8C_Poly *m_94;  // +0x94, 2 fn, slots called 0x18,0x24
-    void * m_98;  // +0x98, 4 fn
-    void * m_9c;  // +0x9c, 2 fn
-    void * m_a0;  // +0xa0, 2 fn
+    Unk_main_vtable_005DCCE8 *m_94;  // +0x94, 2 fn, slots called 0x18,0x24
+    Unk_main_sub_0035C558 *m_98;  // +0x98, 4 fn
+    Unk_main_sub_00366324 *m_9c;  // +0x9c, 2 fn
+    Unk_main_sub_0035E5D8 *m_a0;  // +0xa0, 2 fn
     u8 unk_A4[0x1];
     u8 m_a5;  // +0xa5, 1 fn
     u8 unk_A6[0x2];
