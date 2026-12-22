@@ -3,11 +3,12 @@
 #define UNK_MAIN_VTABLE_005DAAC8_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D6B90.h"
 
-class Unk_main_vtable_005DAAC8 {
+// nn::nex::qBuffer (RTTI): a reference counted byte buffer; the data block is freed through its hook
+class Unk_main_vtable_005DAAC8 : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005DAAC8();
-    u32 m_4;  // typeinfer: +0x4, 4 fn
     u8 m_8;  // typeinfer: +0x8, 2 fn
     u8 unk_9[0x3];
     void *m_c;  // typeinfer: +0xc, 4 fn  // fieldinfer: was u32, 9 fn (asm)

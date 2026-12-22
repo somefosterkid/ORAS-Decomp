@@ -13,6 +13,8 @@ class Unk_main_vtable_005D60B8 : public nn::nex::StepSequenceJob {  // nn::nex::
 public:
     u8 unk_5C[0xc0];
     void * m_11c;  // +0x11c, 2 fn
+    void sub_0022A7BC();  // steps
+    void sub_0022B498();
 };
 
 // 32-bit layout: at least 0x120 bytes (highest member seen); allocation sites disagree or are absent
