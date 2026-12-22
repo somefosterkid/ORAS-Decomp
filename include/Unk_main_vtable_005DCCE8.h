@@ -31,7 +31,9 @@ public:
     u8 unk_4[0xc];
     Unk_main_vtable_005DCCE8_Poly *m_10;  // +0x10, 3 fn, slots called 0x4
     Unk_main_vtable_005DCCE8_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
+    u8 unk_18[0xc];
+    s32 m_24;  // +0x24, a handle (DllGameClearSave 00000BDC)
+    s32 m_28;  // +0x28, a handle (same)
     u8 m_2c;  // +0x2c, 3 fn
     u8 m_2d;  // +0x2d, 4 fn
     u8 m_2e;  // +0x2e, 1 fn
