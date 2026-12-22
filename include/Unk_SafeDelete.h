@@ -1,0 +1,15 @@
+#ifndef INCLUDE_UNK_SAFEDELETE_H
+#define INCLUDE_UNK_SAFEDELETE_H
+
+// delete a member object and clear the pointer. The destructors of the game inline this: the code gets it right only as a
+// function taking the pointer by reference (g6t1204: DllConfig 2FBC/2F48/3A20/3A94).
+template <class T>
+inline void SafeDelete(T *&p)
+{
+    if (p != 0) {
+        delete p;
+        p = 0;
+    }
+}
+
+#endif
