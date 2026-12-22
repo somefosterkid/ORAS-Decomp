@@ -7,7 +7,7 @@
 #include "Unk_main_LytUtil.h"
 #include "proto/sub_00372174.h"
 
-class Unk_0014D580;
+#include "main/Unk_0014D580.h"
 
 // Object deleted through its vtable by ~AppBase and sub_DllBattle_00057BE4.
 struct Unk_DllBattle_vtable_000E5E8C_Part {

@@ -22,4 +22,14 @@ inline void SafeRelease(T *&p)
     }
 }
 
+// delete a member object, the pointer stays as it is (g6t1346: btl::app destructors 97364, 98EA8, A3A90). With the reference the
+// vptr store stays before the first load, and the deleting destructor calls the complete one instead of inlining it.
+template <class T>
+inline void DeleteMember(T *&p)
+{
+    if (p != 0) {
+        delete p;
+    }
+}
+
 #endif

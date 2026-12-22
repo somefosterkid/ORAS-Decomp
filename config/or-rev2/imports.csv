@@ -438,7 +438,7 @@ DllBag,00000BB8,code.bin,003892F4,00389580,sub_00389580,anon,moved
 DllBag,00000BC0,code.bin,00391750,003919DC,sub_main_003919DC,anon,moved
 DllBag,00000BC8,code.bin,00451FCC,004521C8,sub_004521C8,anon,moved
 DllBag,00000BD0,code.bin,00451F84,00452180,sub_main_00452180,anon,moved
-DllBag,00000BD8,code.bin,004520CC,004522C8,sub_004522C8,anon,moved
+DllBag,00000BD8,code.bin,004520CC,004522C8,_ZN21Unk_sub_004521C8_Arg0D1Ev,anon,moved
 DllBag,00000BE0,code.bin,0041E23C,0041E5A4,sub_0041E5A4,anon,moved
 DllBag,00000BE8,code.bin,003473D0,00347608,sub_main_00347608,anon,moved
 DllBag,00000BF0,code.bin,003622E4,0036251C,sub_main_0036251C,anon,moved
@@ -1140,7 +1140,7 @@ DllBattle,00001658,code.bin,004E796C,004E7B68,sub_004E7B68,anon,moved
 DllBattle,00001660,code.bin,00451E18,00452014,sub_00452014,anon,moved
 DllBattle,00001668,code.bin,00451FCC,004521C8,sub_004521C8,anon,moved
 DllBattle,00001670,code.bin,00451F84,00452180,sub_main_00452180,anon,moved
-DllBattle,00001678,code.bin,004520CC,004522C8,sub_004522C8,anon,moved
+DllBattle,00001678,code.bin,004520CC,004522C8,_ZN21Unk_sub_004521C8_Arg0D1Ev,anon,moved
 DllBattle,00001680,code.bin,003B3B48,003B3DD4,sub_003B3DD4,anon,moved
 DllBattle,00001688,code.bin,004D3204,004D3400,sub_004D3400,anon,moved
 DllBattle,00001690,code.bin,003652A4,003654DC,sub_003654DC,anon,moved
@@ -11702,7 +11702,7 @@ DllPorocCase,00000BC4,code.bin,001DDDD8,001DDDD8,sub_001DDDD8,anon,same
 DllPorocCase,00000BCC,code.bin,003548A0,00354AD8,sub_00354AD8,anon,moved
 DllPorocCase,00000BD4,code.bin,0041E23C,0041E5A4,sub_0041E5A4,anon,moved
 DllPorocCase,00000BDC,code.bin,00451FCC,004521C8,sub_004521C8,anon,moved
-DllPorocCase,00000BE4,code.bin,004520CC,004522C8,sub_004522C8,anon,moved
+DllPorocCase,00000BE4,code.bin,004520CC,004522C8,_ZN21Unk_sub_004521C8_Arg0D1Ev,anon,moved
 DllPorocCase,00000BEC,code.bin,00365BA0,00365DD8,sub_00365DD8,anon,moved
 DllPorocCase,00000BF4,code.bin,0034CADC,0034CD14,sub_0034CD14,anon,moved
 DllPorocCase,00000BFC,code.bin,004C633C,004C6538,sub_004C6538,anon,moved
@@ -15928,7 +15928,7 @@ DllStatus,00000AE0,code.bin,0034A378,0034A5B0,sub_0034A5B0,anon,moved
 DllStatus,00000AE8,code.bin,00123388,001234B0,sub_001234B0,anon,moved
 DllStatus,00000AF0,code.bin,00451FCC,004521C8,sub_004521C8,anon,moved
 DllStatus,00000AF8,code.bin,00451F84,00452180,sub_main_00452180,anon,moved
-DllStatus,00000B00,code.bin,004520CC,004522C8,sub_004522C8,anon,moved
+DllStatus,00000B00,code.bin,004520CC,004522C8,_ZN21Unk_sub_004521C8_Arg0D1Ev,anon,moved
 DllStatus,00000B08,code.bin,001EEE8C,001EF078,sub_001EF078,anon,moved
 DllStatus,00000B10,code.bin,001EEDC8,001EEFB4,sub_001EEFB4,anon,moved
 DllStatus,00000B18,code.bin,004520B8,004522B4,sub_004522B4,anon,moved
@@ -18719,7 +18719,7 @@ DllWazaOboe,000007B0,code.bin,00372214,003724A0,sub_main_003724A0,anon,moved
 DllWazaOboe,000007B8,code.bin,003958BC,00395B48,sub_00395B48,anon,moved
 DllWazaOboe,000007C0,code.bin,00451FCC,004521C8,sub_004521C8,anon,moved
 DllWazaOboe,000007C8,code.bin,00451F84,00452180,sub_main_00452180,anon,moved
-DllWazaOboe,000007D0,code.bin,004520CC,004522C8,sub_004522C8,anon,moved
+DllWazaOboe,000007D0,code.bin,004520CC,004522C8,_ZN21Unk_sub_004521C8_Arg0D1Ev,anon,moved
 DllWazaOboe,000007D8,code.bin,001EF080,001EF26C,Unk_sub_001EEEE0_Arg0::~Unk_sub_001EEEE0_Arg0@D1,anon,moved
 DllWazaOboe,000007E0,code.bin,003A9FB8,003AA244,sub_003AA244,anon,moved
 DllWazaOboe,000007E8,code.bin,003A30A8,003A3334,sub_003A3334,anon,moved
@@ -18914,7 +18914,7 @@ DllWazaOmoidashi,00000688,code.bin,0012BB5C,0012BCA4,sub_0012BCA4,anon,moved
 DllWazaOmoidashi,00000690,code.bin,001120B4,001120AC,_Z12sub_001120ACP13Unk_main_Heapjjji,anon,moved
 DllWazaOmoidashi,00000698,code.bin,00451FCC,004521C8,sub_004521C8,anon,moved
 DllWazaOmoidashi,000006A0,code.bin,00451F84,00452180,sub_main_00452180,anon,moved
-DllWazaOmoidashi,000006A8,code.bin,004520CC,004522C8,sub_004522C8,anon,moved
+DllWazaOmoidashi,000006A8,code.bin,004520CC,004522C8,_ZN21Unk_sub_004521C8_Arg0D1Ev,anon,moved
 DllWazaOmoidashi,000006B0,code.bin,003A9FB8,003AA244,sub_003AA244,anon,moved
 DllWazaOmoidashi,000006B8,code.bin,0014FFD8,00150010,sub_00150010,anon,moved
 DllWazaOmoidashi,000006C0,code.bin,004D1730,004D192C,sub_004D192C,anon,moved

@@ -4,7 +4,7 @@
 
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
-#include "gfl/grp/RenderTargetController.h"
+#include "main/Unk_0014D580.h"
 #include "Unk_Tiny65.h"
 
 struct Unk_DllBattle_Global_104AC8 {
@@ -22,8 +22,7 @@ void sub_00365720(void* self, gfl::grp::RenderTargetController* c, u32 n, u32 g,
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5E68_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllBattle_vtable_000E5E68_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -41,6 +40,7 @@ struct Unk_DllBattle_vtable_000E5E68_Poly {
 // module DllBattle; vtable of 7 slots
 class Unk_DllBattle_vtable_000E5E68 : public Unk_DllBattle_vtable_000E5E8C {
 public:
+    virtual ~Unk_DllBattle_vtable_000E5E68();
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -53,9 +53,9 @@ public:
     u8 m_d4;  // +0xd4, 2 fn
     u8 m_d5;  // +0xd5, 2 fn
     u8 unk_D6[0x2];
-    gfl::grp::RenderTargetController *m_d8;  // +0xd8, 6 fn
+    Unk_0014D580 *m_d8;  // +0xd8, 6 fn
     u32 m_dc;  // +0xdc, 2 fn
-    u8 *m_e0;  // +0xe0, 4 fn, slots called 0x4
+    Unk_DllBattle_vtable_000E5E68_Poly *m_e0;  // +0xe0, 4 fn, slots called 0x4
     Unk_Tiny65_E *m_e4;  // +0xe4, 4 fn
     u8 m_e8;  // +0xe8, 2 fn
     u8 m_e9;  // +0xe9, 2 fn
