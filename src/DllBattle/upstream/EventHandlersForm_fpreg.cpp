@@ -56,7 +56,7 @@ extern "C" void f_DllBattle_000CECFC(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pok
         f_DllBattle_000511D8(&request->text, name);
         f_DllBattle_0006D88C(flow, request);
         f_DllBattle_00050884(flow, 2, pokemon);
-        factor->SetM0c(reinterpret_cast<u32>(f_DllBattle_000CE8D8));
+        factor->SetM0c(f_DllBattle_000CE8D8);
         *work = 1;
     }
 }

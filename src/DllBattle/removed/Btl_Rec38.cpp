@@ -15,8 +15,8 @@ u8 Btl_Rec38::GetM3b() const
     return m_3b;
 }
 
-//!removed _ZN9Btl_Rec386SetM0cEj
-void Btl_Rec38::SetM0c(u32 value)
+//!removed _ZN9Btl_Rec386SetM0cEPFvvE
+void Btl_Rec38::SetM0c(void (*callback)())
 {
-    m_0c = value;
+    m_0c = callback;
 }

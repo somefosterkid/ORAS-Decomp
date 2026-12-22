@@ -82,7 +82,7 @@ extern "C" void f_DllBattle_000C8650(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pok
 //! DllBattle:0x000CCA10 f_DllBattle_000CCA10
 extern "C" void f_DllBattle_000CCA10(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon && *work == 0) {
-        factor->SetM0c(reinterpret_cast<u32>(f_DllBattle_000CE8B0));
+        factor->SetM0c(f_DllBattle_000CE8B0);
         *work = 1;
     }
 }

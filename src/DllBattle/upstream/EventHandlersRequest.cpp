@@ -134,18 +134,6 @@ extern "C" void f_DllBattle_000B2368(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pok
     f_DllBattle_0006D88C(flow, request);
 }
 
-//! DllBattle:0x000B298C f_DllBattle_000B298C
-extern "C" void f_DllBattle_000B298C(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work) {
-    if (f_DllBattle_00071668(2) == pokemon && *work != 0) {
-        Btl_RequestBytesText* request = static_cast<Btl_RequestBytesText*>(f_DllBattle_0006FCC0(flow, 0x24, pokemon));
-        f_DllBattle_00051210(&request->text, 2, 0x3F5);
-        f_DllBattle_000511D8(&request->text, pokemon);
-        f_DllBattle_000511D8(&request->text, factor->GetM38());
-        f_DllBattle_0006D88C(flow, request);
-        *work = 0;
-    }
-}
-
 //! DllBattle:0x000B2BC8 f_DllBattle_000B2BC8
 extern "C" void f_DllBattle_000B2BC8(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) != pokemon) {

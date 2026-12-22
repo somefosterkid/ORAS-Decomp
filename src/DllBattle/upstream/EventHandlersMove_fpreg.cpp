@@ -138,46 +138,6 @@ extern "C" void f_DllBattle_000BBB14(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pok
     Delay(flow, pokemon, place, factor);
 }
 
-//! DllBattle:0x000BF364 f_DllBattle_000BF364
-extern "C" void f_DllBattle_000BF364(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work) {
-    if (f_DllBattle_00071668(3) == pokemon && f_DllBattle_00071668(0x1E) == 8) {
-        Btl_Text* text = reinterpret_cast<Btl_Text*>(f_DllBattle_00071668(0x40));
-        u8 target = f_DllBattle_00071668(4);
-        u32 message;
-        switch (factor->GetM38()) {
-            case 0x14:
-                message = 0x326;
-                break;
-            case 0x23:
-                message = 0x32D;
-                break;
-            case 0x53:
-                message = 0x33E;
-                break;
-            case 0x80:
-                message = 0x334;
-                break;
-            case 0xFA:
-                message = 0x33B;
-                break;
-            case 0x148:
-                message = 0x344;
-                break;
-            case 0x1CF:
-                message = 0x341;
-                break;
-            case 0x263:
-                message = 0x4D2;
-                break;
-            default:
-                return;
-        }
-        f_DllBattle_00051210(text, 2, message);
-        f_DllBattle_000511D8(text, target);
-        f_DllBattle_000511D8(text, pokemon);
-    }
-}
-
 //! DllBattle:0x000C0068 f_DllBattle_000C0068
 extern "C" void f_DllBattle_000C0068(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) != pokemon) {

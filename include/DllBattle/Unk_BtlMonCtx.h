@@ -16,7 +16,7 @@ struct Btl_MonCtx {
 // The source of an event: an ability, item, move or field effect; m_38 is its number (guessed).
 struct Btl_Rec38 {
     u8 m_unk00[0xc];
-    u32 m_0c;
+    void (*m_0c)();    // a callback, set with SetM0c
     u8 m_unk10[0x28];
     u16 m_38;
     u8 m_3a;
@@ -25,7 +25,7 @@ struct Btl_Rec38 {
     // ldrh r0, [r0, #0x38]' sites) and dropped the body, so callers must call it, not read m_38
     u16 GetM38() const;
     u8 GetM3b() const;
-    void SetM0c(u32 value);
+    void SetM0c(void (*callback)());
 };
 
 // Command record built by f_DllBattle_0006FCC0 (guessed).
