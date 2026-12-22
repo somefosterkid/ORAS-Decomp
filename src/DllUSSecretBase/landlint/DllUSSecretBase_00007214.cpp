@@ -7,10 +7,10 @@
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
-extern "C" void sub_DllUSSecretBase_00007214(u32 param_1,u32 param_2,u32 param_3)
+extern "C" void sub_DllUSSecretBase_00007214(const Unk_DllUSSecretBase_LayoutOwner *param_1,u32 param_2,u32 param_3)
 {
-  u32 param_1_c = param_1;
-  u32 uVar1;
+  const Unk_DllUSSecretBase_LayoutOwner *param_1_c = param_1;
+  Unk_DllUSSecretBase_Layout *uVar1;
   
   uVar1 = sub_DllUSSecretBase_000003A0(param_1);
   sub_DllUSSecretBase_000003D0(uVar1,0,0x59,param_2);
