@@ -3,16 +3,16 @@
 #define INCLUDE_UNK_DLLPUZZLE_VTABLE_0000F4F0_H
 
 #include "types.h"
+#include "Unk_main_LytUtil.h"
 
 
 // module DllPuzzle; vtable of 2 slots
 // RTTI: app::puzzle::BgUp
 //   base app::util::LytUtil at +0x4
-class Unk_DllPuzzle_vtable_0000F4F0 {
+class Unk_DllPuzzle_vtable_0000F4F0 : public Unk_main_LytUtil {  // g6t1196: hand-edited, the dtor runs the base dtor on this+4
 public:
     Unk_DllPuzzle_vtable_0000F4F0();  // ctor DllPuzzle:0000304C
     virtual ~Unk_DllPuzzle_vtable_0000F4F0();  // slots 0,1
-    u8 unk_4[0x8];
     void * m_c;  // +0xc, 2 fn
     u8 unk_10[0x2c];
     u32 m_3c;  // +0x3c, 2 fn
