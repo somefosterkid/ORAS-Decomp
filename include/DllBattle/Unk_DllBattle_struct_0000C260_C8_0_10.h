@@ -1,0 +1,89 @@
+// shared layout: one object of 3 game functions, fields = the union of their accesses, size = a lower bound (g6t1154 sharedmint)
+#ifndef INCLUDE_UNK_DLLBATTLE_STRUCT_0000C260_C8_0_10_H
+#define INCLUDE_UNK_DLLBATTLE_STRUCT_0000C260_C8_0_10_H
+
+#include "types.h"
+
+struct Unk_DllBattle_struct_0000C260_C8_0_10 {
+    u8 m_0;
+    u8 m_1;
+    u8 pad_2[0x4];
+    u8 m_6;
+    u8 pad_7[0x9];
+    u8 m_10;
+    u8 pad_11[0x9];
+    u16 m_1a;
+    u8 pad_1C[0xc];
+    void *m_28;
+    u8 pad_2C[0x14];
+    u32 m_40;
+    u32 m_44;
+    u8 m_48;
+    u8 m_49;
+    u8 m_4a;
+    u8 m_4b;
+    u32 m_4c;
+    u32 m_50;
+    u8 pad_54[0x4];
+    u32 m_58;
+    u32 m_5c;
+    u8 pad_60[0x10];
+    void *m_70;
+    void *m_74;
+    void *m_78;
+    void *m_7c;
+    u32 m_80;
+    u32 m_84;
+    u32 m_88;
+    u8 pad_8C[0x1];
+    u8 m_8d;
+    u8 m_8e;  // +0x8e, landlint_m2c owner fold
+    u8 pad_8F[0x7];
+    u16 m_96;
+    u16 m_98;
+    u8 pad_9A[0x9];
+    u8 m_a3;
+    u16 m_a4;
+    u8 pad_A6[0x2];
+    u32 m_a8;
+    u8 pad_AC[0x4];
+    u8 m_b0;
+    s8 m_b1;
+    u8 m_b2;
+    u8 m_b3;
+    u8 pad_B4[0x4];
+    u32 m_b8;
+    u8 pad_BC[0x58];
+    u16 m_114;
+    u8 pad_116[0x6];
+    u8 m_11c;
+    u8 m_11d;
+    u8 m_11e;
+    u8 pad_11F[0x1];
+    u32 m_120;
+    u32 m_124;
+    u8 pad_128[0xc];
+    u32 m_134;
+    u32 m_138;
+    u16 m_13c;
+    u16 m_13e;
+    u16 m_140;
+    u16 m_142;
+    u16 m_144;
+    u16 m_146;
+    u16 m_148;
+    u16 m_14a;
+    u16 m_14c;
+    u16 m_14e;
+    u16 m_150;
+    u8 pad_152[0x2];
+    u8 m_154;
+    u8 pad_155[0xb5];
+    u16 m_20a;
+    u8 pad_20C[0x5e4];
+    u32 m_7f0;
+    u8 pad_7F4[0x4];
+    u32 m_7f8;
+};
+
+#endif

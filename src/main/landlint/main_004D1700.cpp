@@ -1,23 +1,14 @@
-//! 0x004D1700 sub_main_004D1700
 #include "types.h"
-#include "main/sub_main_00168DCC.h"
+#include "main/PokeParaCoreData.h"
 #include "main/sub_main_00168E3C.h"
 #include "main/sub_main_0016BC00.h"
+#include "main/sub_main_00168DCC.h"
 
-// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-
-
-
-extern "C" u32 sub_main_004D1700(void * param_1)
+//! 0x004D1700 sub_main_004D1700
+extern "C" u32 sub_main_004D1700(Unk_main_vtable_005DE8C4 *accessor)
 {
-  int iVar1;
-  u32 uVar2;
-  
-  sub_main_00168E3C(param_1);
-  iVar1 = sub_main_0016BC00(param_1,0);
-  uVar2 = *(u32 *)(iVar1 + 0x10);
-  sub_main_00168DCC(param_1);
-  return uVar2;
+    sub_main_00168E3C(accessor);
+    u32 value = sub_main_0016BC00(accessor, 0)->personalValue;
+    sub_main_00168DCC(accessor);
+    return value;
 }
-

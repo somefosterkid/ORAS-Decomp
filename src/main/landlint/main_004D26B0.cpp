@@ -1,25 +1,14 @@
-//! 0x004D26B0 sub_main_004D26B0
 #include "types.h"
-#include "proto/sub_main_00168DCC.h"
+#include "main/PokeParaCoreData.h"
 #include "main/sub_main_00168E3C.h"
 #include "main/sub_main_0016BCFC.h"
-#include "main/Unk_sub_main_004D26B0_Ret1.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "main/sub_main_00168DCC.h"
 
-
-
-
-
-
-
-
-extern "C" u32 sub_main_004D26B0(void * arg0) {
-    u32 temp_r4;
-
-    sub_main_00168E3C(arg0);
-    temp_r4 = (u8) ((Unk_sub_main_004D26B0_Ret1 *)sub_main_0016BCFC(arg0, 0))->m_2d >> 7;
-    sub_main_00168DCC(arg0);
-    return temp_r4;
+//! 0x004D26B0 sub_main_004D26B0
+extern "C" u32 sub_main_004D26B0(Unk_main_vtable_005DE8C4 *accessor)
+{
+    sub_main_00168E3C(accessor);
+    u32 value = sub_main_0016BCFC(accessor, 0)->trainerGender;
+    sub_main_00168DCC(accessor);
+    return value;
 }
