@@ -21,7 +21,8 @@ struct Unk_ContestStepTarget {
 
 // One 16-byte entry of the table at +0x74; +8 is a flag word.
 struct Unk_ContestStepEntry {
-    u8 unk_0[8];
+    s32 m_0;
+    u8 unk_4[4];
     u32 m_flags;
     u8 m_C;
     u8 unk_D[3];
@@ -34,7 +35,9 @@ struct Unk_ContestStepValues {
 };
 
 struct Unk_ContestStepOwner {
-    u8 unk_0[0xCF4];
+    u8 unk_0[0xCE9];
+    u8 m_CE9[5];    // entry indices in play order
+    u8 unk_CEE[6];
     Unk_ContestStepValues* m_CF4;
 };
 
