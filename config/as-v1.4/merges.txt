@@ -898,3 +898,27 @@ code.bin 00550064  # in 0054FF40 (g6t993 thumbjoin)
 code.bin 00550070  # in 0054FF40 (g6t993 thumbjoin)
 code.bin 00550074  # in 0054FF40 (g6t993 thumbjoin)
 code.bin 00550094  # in 0054FF40 (g6t993 thumbjoin)
+# g6t1345: upstream CC0 excluded_starts.txt, checked on the Rev 2 bytes (no call, branch or pointer reaches them): fragments, pool words, strings
+code.bin 00240800
+code.bin 00290078
+code.bin 002C0018
+code.bin 002C0026
+code.bin 002C0028
+code.bin 002C002A
+code.bin 002C002C
+code.bin 002C0078
+code.bin 002E004C
+code.bin 002E0050
+code.bin 002E0064
+code.bin 002E0068
+code.bin 002E006A
+code.bin 002E0074
+code.bin 002E007C
+code.bin 002E0080
+code.bin 00310034
+code.bin 004B0800
+code.bin 004FF534
+code.bin 004FF5C4
+code.bin 004FF610
+code.bin 005005EC
+code.bin 00500640

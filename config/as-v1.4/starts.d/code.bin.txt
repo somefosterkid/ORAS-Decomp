@@ -1,5 +1,9 @@
 code.bin 001001D8  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 0010238C
+code.bin 001048E0 thumb  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 001048F0 thumb  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 0010492C thumb  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 0010493C thumb  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
 code.bin 0010613C
 code.bin 00106EE0  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 00107220  # scope g6t893 as:btail,prev,push or:btail,prev,push
@@ -329,6 +333,8 @@ code.bin 001B6928  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 001B88C0  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 001B8A10  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 001B8F90  # scope g6t893 as:btail,prev,push or:btail,prev,push
+code.bin 001BB000  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 001BC6E4  # scope g6t893 as:btail,push or:btail,push
 code.bin 001BCB20  # g6t992 unscoped: as:btail,frag,prev or:btail,frag,prev
 code.bin 001BCD34  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 001BCF28  # scope g6t893 as:btail,prev,push or:btail,prev,push
@@ -495,6 +501,7 @@ code.bin 002496F8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0024A62C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0024DD10
 code.bin 002503A0  # g6t992 unscoped: as:btail,frag,prev or:btail,frag,prev
+code.bin 00250804  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
 code.bin 0025152C
 code.bin 0025158C
 code.bin 0025262C
@@ -553,6 +560,7 @@ code.bin 0028A1D4  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,pus
 code.bin 0028D3A0  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 0028DD18  # scope g6t893 as:prev,push or:prev,push
 code.bin 0028DE60  # scope g6t893 as:call,prev,push or:call,prev,push
+code.bin 00290084  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
 code.bin 0029033C  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 00292D70
 code.bin 002995FC  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
@@ -563,6 +571,7 @@ code.bin 0029F5F8  # scope g6t893 as:btail,call,prev or:btail,call,prev
 code.bin 0029F768
 code.bin 0029FEE0  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 code.bin 0029FF88  # g6t992 unscoped: as:btail,frag,prev or:btail,frag,prev
+code.bin 002A0818  # scope g6t893 as:prev,push or:prev,push
 code.bin 002A0B0C
 code.bin 002A17B8  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 code.bin 002A3580  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
@@ -714,7 +723,6 @@ code.bin 0032B4F4
 code.bin 0032ED44  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 0032EDE8
 code.bin 0032EEA8  # scope g6t893 as:btail,prev,push or:btail,prev,push
-code.bin 0032EEA8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0032F018  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 0032F1A0  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 0032F1A8  # scope g6t893 as:btail,prev,push or:btail,prev,push
@@ -759,7 +767,6 @@ code.bin 0035BC44  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0035BFEC
 code.bin 0035C2BC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0035DAD8  # scope g6t893 as:btail,prev or:btail,prev
-code.bin 0035DE74  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0035DE74  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 00362AA4
 code.bin 00362B00  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
@@ -808,6 +815,7 @@ code.bin 0039679C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,pus
 code.bin 003969E8  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 00396A28  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 00396D18
+code.bin 0039781C  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 00397980  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 00398A90  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 code.bin 00399484  # scope g6t893 as:prev,push or:prev,push
@@ -879,6 +887,7 @@ code.bin 003B3638  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 003B3688  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 003B36B4  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 003B36F0
+code.bin 003B38E4  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 003B3944
 code.bin 003B398C
 code.bin 003B3AD0  # scope g6t893 as:prev,push or:prev,push
@@ -901,6 +910,7 @@ code.bin 003B7FB0  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 003B81B8
 code.bin 003BACB8  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 003BBDD8
+code.bin 003BBDDC  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
 code.bin 003BC5EC  # scope g6t893 as:prev,push or:prev,push
 code.bin 003BCF58  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 003BD3B0
@@ -1050,6 +1060,7 @@ code.bin 00490984
 code.bin 00490F74
 code.bin 004910F8
 code.bin 004912EC
+code.bin 004932B8  # scope g6t893 as:btail,call,push or:btail,call,push
 code.bin 00494D90  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 code.bin 00496D40
 code.bin 0049A588
@@ -1077,6 +1088,7 @@ code.bin 004AA988
 code.bin 004AA998
 code.bin 004AAAA8
 code.bin 004B03A4
+code.bin 004B0804  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
 code.bin 004B0C18  # scope g6t893 as:prev,push or:prev,push
 code.bin 004B214C  # scope g6t893 as:prev,push or:prev,push
 code.bin 004B21AC  # scope g6t893 as:prev,push or:prev,push
@@ -1205,6 +1217,16 @@ code.bin 004E7AD8
 code.bin 004E8B78
 code.bin 004EB028
 code.bin 004F2E10  # scope g6t893 as:call,prev or:call,prev
+code.bin 004FF530  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 004FF544  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 004FF55C  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 004FF570  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 004FF584  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 004FF598  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 004FF5B0  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 004FF5DC  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 004FF600  # scope g6t1345 upstream CC0 start, Rev 2 ref: init_array, vtable word or bl/b
+code.bin 0050063C  # scope g6t893 as:prev,push or:prev,push
 code.bin 005032F0  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 005096E4
 code.bin 005097C0  # scope g6t893 as:btail,prev,push or:btail,prev,push
@@ -1270,5 +1292,5 @@ code.bin 00579554  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 00579618
 code.bin 00579634  # g6t992 unscoped: as:btail,frag,prev or:btail,frag,prev
 code.bin 00579774  # scope g6t893 as:prev,push or:prev,push
-code.bin 005797E0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 005797E0  # scope g6t893 as:prev,push or:prev,push
+code.bin 005797E0  # scope g6t893 as:btail,prev,push or:btail,prev,push
