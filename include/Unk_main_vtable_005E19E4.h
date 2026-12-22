@@ -29,6 +29,7 @@ public:
     virtual ~Unk_main_vtable_005E19E4();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2
     virtual bool vf3(Unk_main_vtable_005DE60C *heap0, Unk_main_vtable_005DE60C *heap1);  // slot 3
+    //softfp-evidence: caller code.bin 0x00495344 puts all eleven float words on the stack (vstr/vstmia sp) before blx [vtbl+0x10], none in s0..
     virtual __softfp void vf4(Unk_main_vtable_005DE60C *heap0, Unk_main_vtable_005DE60C *heap1, u32 a3, Unk_Vec2f v0, f32 f0, f32 f1,
                               f32 f2, f32 f3, Unk_Vec2f v1, f32 f4, Unk_Vec2f v2);  // slot 4
     virtual void vf5();  // slot 5
