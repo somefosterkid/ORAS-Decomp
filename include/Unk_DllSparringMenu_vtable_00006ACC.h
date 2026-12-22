@@ -4,7 +4,7 @@
 
 #include "types.h"
 struct Unk_DllSparringMenu_vtable_00006ACC_28;
-struct Unk_DllSparringMenu_vtable_00006ACC_18;
+#include "Unk_DllSparringMenu_vtable_00006ACC_18.h"
 
 class Unk_DllSparringMenu_vtable_00006ACC {
 public:

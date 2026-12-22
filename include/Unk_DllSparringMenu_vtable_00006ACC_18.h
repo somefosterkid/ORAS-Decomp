@@ -5,10 +5,7 @@
 #include "types.h"
 
 struct Unk_DllSparringMenu_vtable_00006ACC_18 {
-    u8 m_0;  // +0x0, sharedmint: other game functions
-    u8 m_1;  // +0x1, sharedmint: other game functions
-    u8 m_2;  // +0x2, sharedmint: other game functions
-    u8 pad_3[0x1];
+    virtual ~Unk_DllSparringMenu_vtable_00006ACC_18();  // vptr at +0: deleted through slot 1 (DllSparringMenu:00005788)
     f32 m_4;  // +0x4, sharedmint: other game functions
     u32 m_8;  // +0x8, sharedmint: other game functions
     s32 m_c;
