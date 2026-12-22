@@ -2,6 +2,7 @@
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00107754_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107754_H
 
+#include "DllField/Unk_DllField_struct_000881A4.h"
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 
@@ -18,7 +19,7 @@ public:
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
     void * m_1c;  // +0x1c, 3 fn
-    u8 unk_20[0x58];
+    Unk_DllField_struct_000881A4 m_20;  // +0x20, destroyed by the destructor
     u32 m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
