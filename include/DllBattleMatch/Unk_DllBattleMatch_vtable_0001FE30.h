@@ -28,9 +28,9 @@ public:
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
+    virtual void BossEvent2(u32 id, u32 last);  // slot 5: overrides Unk_DllBattleMatch_BossEventListener (its slot 2)
     virtual void vf6();  // slot 6
-    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
+    virtual bool BossEvent4(const Unk_DllBattleMatch_BossFile *file, u32 size, const void *data);  // slot 7: overrides Unk_DllBattleMatch_BossEventListener (its slot 4)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)

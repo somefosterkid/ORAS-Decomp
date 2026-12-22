@@ -33,7 +33,7 @@ public:
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
     virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9 (parameters: lower bound from code)
-    virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
+    virtual void Community1(const Unk_DllBattleMatch_CommunityList *list);  // slot 10: overrides Unk_DllBattleMatch_NexCommunityListener (its slot 1)
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     Unk_DllBattleMatch_vtable_0001EE64 *m_5c;  // classgrow: game access sites: was void *

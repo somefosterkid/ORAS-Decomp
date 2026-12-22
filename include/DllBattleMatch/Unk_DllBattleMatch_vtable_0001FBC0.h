@@ -28,9 +28,9 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
-    virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
-    virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
+    virtual void PglEvent11(u32 a1, u32 a2);  // slot 6: overrides Unk_DllBattleMatch_PGLConnectorListener (its slot 11)
+    virtual void PglEvent12(u32 a1, u32 a2);  // slot 7: overrides Unk_DllBattleMatch_PGLConnectorListener (its slot 12)
+    virtual void PglEvent13(u32 a1, u32 a2, u32 a3);  // slot 8: overrides Unk_DllBattleMatch_PGLConnectorListener (its slot 13)
     u32 m_58;  // +0x58, 1 fn
     u8 unk_5C[0x8];
     Unk_DllBattleMatch_vtable_0001FBC0_Poly *m_64;  // +0x64, 3 fn, slots called 0x10
