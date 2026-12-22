@@ -36,7 +36,7 @@ extern "C" s32 sub_004C5410(void* p);
 extern "C" bool sub_004C5464(void* p);
 extern "C" bool sub_004C5BAC(void* list);
 extern "C" void sub_0034B2E8(void* p, s32 item);
-extern "C" s32 sub_004C80F4(void* input);
+extern "C" s32 sub_DllStatus_00000210(void* input);
 extern "C" s32 sub_DllStatus_00000220();
 extern "C" s32 sub_DllStatus_00000228(s32 a);
 extern "C" void sub_DllStatus_00008588(Unk_DllStatus_PageWork* w, s32 a, s32 b, s32 item);
