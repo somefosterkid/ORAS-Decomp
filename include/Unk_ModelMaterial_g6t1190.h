@@ -1,0 +1,27 @@
+// An element of nw::gfx::Model's +0x164 array and the data it points to (g6t1190; offsets only).
+#ifndef UNK_MODELMATERIAL_G6T1190_H
+#define UNK_MODELMATERIAL_G6T1190_H
+#include "types.h"
+struct Unk_ModelMaterialRes_g6t1190 {
+    u8 unk_00[0x10];
+    u32 m_10;        // +0x10, returned by 0x004CB304
+    u32 m_14;
+    u32 m_18;        // +0x18, returned by 0x004CAF10 (through the skeleton's +8)
+};
+struct Unk_ModelMaterialColor_g6t1190 {
+    u8 unk_000[0x158];
+    u32 m_158;       // +0x158, 0x0047A81C replaces bits 16..23
+};
+struct Unk_ModelMaterialState_g6t1190 {
+    u8 unk_000[0x298];
+    u32 m_298;       // +0x298, set by 0x003881EC
+};
+struct Unk_ModelMaterial_g6t1190 {
+    u8 unk_00[0x8];
+    Unk_ModelMaterialRes_g6t1190 *m_8;       // +0x8
+    u8 unk_0C[0x30];
+    Unk_ModelMaterialColor_g6t1190 *m_3c;    // +0x3c
+    u8 unk_40[0x14];
+    Unk_ModelMaterialState_g6t1190 *m_54;    // +0x54
+};
+#endif

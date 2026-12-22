@@ -5,6 +5,7 @@
 #include "types.h"
 #include "nw_gfx_SceneObject.h"
 #include "Unk_main_vtable_005DB6A0.h"
+#include "Unk_ModelMaterial_g6t1190.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DBC74_Poly {
@@ -46,7 +47,7 @@ public:
     void * m_158;  // +0x158, 1 fn
     void * m_15c;  // +0x15c, 1 fn
     Unk_main_vtable_005DBC74_Poly *m_160;  // +0x160, 1 fn, slots called 0xc
-    u32 m_164;  // +0x164, 1 fn
+    Unk_ModelMaterial_g6t1190 **m_164;  // +0x164, indexed by 0x004CB304 and 0x003881EC
     void *m_168;  // +0x168, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_16c;  // +0x16c, 1 fn
     void * m_170;  // +0x170, 1 fn

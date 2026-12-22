@@ -20,6 +20,9 @@ struct Unk_main_vtable_005DB66C_Poly {
     virtual void vf9();
     virtual void vf10();
     virtual void vf11(u32 a1);
+
+    u32 unk_4;
+    Unk_ModelMaterialRes_g6t1190 *m_8;   // +0x8, read by 0x004CAF10
 };
 
 // module code.bin; vtable of 11 slots
