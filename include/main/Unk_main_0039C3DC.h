@@ -9,10 +9,20 @@ struct Unk_0039C3DC_Params {
     f32 m_04;
 };
 
+// Self-relative name string, 0 = none.
+struct Unk_0039C3DC_Name {
+    s32 m_offset;
+    const char* Get() const {
+        return m_offset ? reinterpret_cast<const char*>(this) + m_offset : 0;
+    }
+};
+
 // Resource block: word 0 is the type-info bit set, the parameters sit at +0xC0.
 struct Unk_0039C3DC_Res {
     u32 m_typeInfo;
-    u8 m_pad4[0xBC];
+    u8 m_pad4[8];
+    Unk_0039C3DC_Name m_name;           // +0xC
+    u8 m_pad10[0xB0];
     Unk_0039C3DC_Params m_C0;
 };
 
