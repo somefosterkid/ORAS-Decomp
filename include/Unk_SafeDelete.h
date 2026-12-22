@@ -12,4 +12,14 @@ inline void SafeDelete(T *&p)
     }
 }
 
+// the same for a member whose release is its virtual slot 1 (g6t1214: DllGameClearSave CE4, a type with no destructor)
+template <class T>
+inline void SafeRelease(T *&p)
+{
+    if (p != 0) {
+        p->vf1();
+        p = 0;
+    }
+}
+
 #endif

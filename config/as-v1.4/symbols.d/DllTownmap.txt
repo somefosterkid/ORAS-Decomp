@@ -1,3 +1,4 @@
 # DllTownmap: names for match.py (tools/g6/symbols.py add)
 g_TownmapPageTexts = DllTownmap:0x0000E090
 g_TownmapTextPairs = DllTownmap:0x0000E5F8
+_ZN24Unk_main_vtable_005DCCE8D2Ev = DllTownmap:0x00000550

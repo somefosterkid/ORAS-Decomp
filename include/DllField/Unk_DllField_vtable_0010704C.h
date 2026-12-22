@@ -14,6 +14,11 @@ struct Unk_DllField_vtable_0010704C_Poly {
     virtual void vf3(u32 a1);
 };
 
+// the object at +0x7c, only seen being deleted (g6t1214)
+struct Unk_DllField_vtable_0010704C_Owned {
+    virtual ~Unk_DllField_vtable_0010704C_Owned();  // slots 0,1
+};
+
 // module DllField; vtable of 15 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
@@ -39,7 +44,7 @@ public:
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     u8 unk_78[0x4];
-    Unk_DllField_vtable_0010704C_Poly *m_7c;  // +0x7c, 2 fn, slots called 0x4
+    Unk_DllField_vtable_0010704C_Owned *m_7c;  // +0x7c, 2 fn, slots called 0x4
     u8 unk_80[0x4];
     Unk_DllField_vtable_0010704C_Poly *m_84;  // +0x84, 2 fn, slots called 0xc
     u8 unk_88[0x4];

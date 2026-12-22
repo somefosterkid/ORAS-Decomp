@@ -2,6 +2,8 @@
 #define INCLUDE_UNK_DLLPSSMAINMENU_VTABLE_00003414_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "iface/Unk_iface_app_ui_UIInputListener.h"
 
 // Unk_DllPssMainMenu_vtable_00003414 (module DllPssMainMenu, as-rev2 vtable): generated from the code of its 16 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -24,7 +26,7 @@ struct Unk_DllPssMainMenu_vtable_00003414_Poly {
     virtual void vf12();
 };
 
-class Unk_DllPssMainMenu_vtable_00003414 {
+class Unk_DllPssMainMenu_vtable_00003414 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
 public:
     Unk_DllPssMainMenu_vtable_00003414();  // constructor, DllPssMainMenu:00001BC4
     virtual void vf0();  // slot 0, DllPssMainMenu:0033BBFC
@@ -42,22 +44,6 @@ public:
     virtual void vf13(u32 a1);  // slot 13, DllPssMainMenu:000014C4; parameters: lower bound from its code
     virtual void vf14();  // slot 14, DllPssMainMenu:00001574
     virtual void vf15();  // slot 15, DllPssMainMenu:00001A58
-    u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 2 fn
-    u8 unk_14[0x18];
-    u8 m_2c;  // typeinfer: +0x2c, 2 fn
-    u8 m_2d;  // typeinfer: +0x2d, 4 fn
-    u8 unk_2E[0x22];
-    u32 m_50;  // typeinfer: +0x50, 1 fn
-    u32 m_54;  // typeinfer: +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 3 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // typeinfer: +0x65, 1 fn
-    u8 m_66;  // typeinfer: +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // typeinfer: +0x70, 1 fn
-    u32 m_74;  // +0x74, 2 fn
     Unk_DllPssMainMenu_vtable_00003414_Poly *m_78;  // +0x78, 4 fn, slots called: 0x4
     u8 m_7c;  // +0x7c, 3 fn
     u8 unk_7D[0x3];
