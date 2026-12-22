@@ -70,6 +70,21 @@ struct nw_CurveKeyF {
     f32 m_value;
 };
 
+// 96-bit float key: one slope.
+struct nw_CurveKeyFS {
+    f32 m_frame;
+    f32 m_value;
+    f32 m_slope;
+};
+
+// 128-bit float key: the slopes on both sides of the key.
+struct nw_CurveKeyFSS {
+    f32 m_frame;
+    f32 m_value;
+    f32 m_inSlope;
+    f32 m_outSlope;
+};
+
 // 32-bit key: 12-bit frame, 20-bit value.
 struct nw_CurveKey32 {
     u32 m_frame : 12;
