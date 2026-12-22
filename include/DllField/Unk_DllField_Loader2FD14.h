@@ -2,8 +2,8 @@
 #include "types.h"
 
 // DllField 0x0002FD14: a small load / run / release state machine. Names are guesses.
-struct Unk_DllField_Child {
-    virtual ~Unk_DllField_Child();
+struct Unk_DllField_Item2FD14 {
+    virtual ~Unk_DllField_Item2FD14();
 };
 
 struct Unk_DllField_Request {
@@ -19,5 +19,5 @@ struct Unk_DllField_Loader2FD14 {
     u8 m_91;
     u8 pad_92[2];
     u32 m_count;                    // 0x94
-    Unk_DllField_Child **m_items;   // 0x98
+    Unk_DllField_Item2FD14 **m_items;   // 0x98
 };
