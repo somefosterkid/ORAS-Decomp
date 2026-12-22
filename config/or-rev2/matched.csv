@@ -4426,6 +4426,8 @@ where,symbol,source,key
 0x00387BB8,sub_main_00387BB8,src/main/landlint/fpreg/main_00387BB8.cpp,00b6becaffafbc10
 0x00387CE0,sub_main_00387CE0,src/main/autoport/Forward7.cpp,b02bd437bc9592b3
 0x00387E34,sub_main_00387E34,src/main/landlint/main_00387E34.cpp,592ba82915f56e03
+0x00387E88,sub_main_00387E88,src/main/SceneNodeCast_00387E88.cpp,b2865cb1fdf5305c
+0x0038805C,sub_main_0038805C,src/main/SceneNodeCast_0038805C.cpp,881630e1aaed1e51
 0x00388268,_ZN3gfl3grp3g3d5Light9UpdateEnvEv,src/main/gfl/grp/g3d/Light.cpp,982016ee4768f0a5
 0x003892B8,sub_main_003892B8,src/main/landlint/main_003892B8.cpp,c78e95cc02f5c125
 0x003892D0,sub_main_003892D0,src/main/landlint/main_003892D0.cpp,33cd3bb6369e97b7
@@ -8649,8 +8651,13 @@ where,symbol,source,key
 0x004C9E20,sub_004C9E20,src/main/unsorted/sub_004C9E20.cpp,07d49dacbaed2fa0
 0x004C9E28,sub_main_004C9E28,src/main/landlint/main_004C9E28.cpp,c8ee1c3d4d14d5e7
 0x004CA904,sub_004CA904,src/main/unsorted/sub_004CA904.cpp,4297f089c9a23a84
+0x004CA910,sub_main_004CA910,src/main/SceneNodeCast_004CA910.cpp,5b8507a7a2e4eaa5
+0x004CA9C4,sub_main_004CA9C4,src/main/SceneNodeCast_004CA9C4.cpp,eaba93a878760b69
 0x004CAA1C,sub_main_004CAA1C,src/main/landlint/main_004CAA1C.cpp,a2f5bcd4bfa3fe41
+0x004CAA3C,sub_main_004CAA3C,src/main/SceneNodeCast_004CAA3C.cpp,cdaf04b4846f3845
+0x004CAA94,sub_main_004CAA94,src/main/SceneNodeCast_004CAA94.cpp,8e6db86096ba1564
 0x004CAB14,sub_main_004CAB14,src/main/landlint/main_004CAB14.cpp,180b1182343d929d
+0x004CAB34,sub_main_004CAB34,src/main/SceneNodeCast_004CAB34.cpp,bfb07ef741192245
 0x004CABB4,sub_main_004CABB4,src/main/landlint/main_004CABB4.cpp,e0b6e83b0e85bd65
 0x004CABFC,sub_main_004CABFC,src/main/landlint/main_004CABFC.cpp,6f3851a97e004b23
 0x004CAC1C,sub_main_004CAC1C,src/main/landlint/main_004CAC1C.cpp,c6c4cbc9b76e5781
@@ -8662,7 +8669,9 @@ where,symbol,source,key
 0x004CB2B0,sub_main_004CB2B0,src/main/landlint/main_004CB2B0.cpp,8dc7783aa78944a5
 0x004CB2CC,sub_main_004CB2CC,src/main/landlint/main_004CB2CC.cpp,40529d880c8173d5
 0x004CB2E8,sub_main_004CB2E8,src/main/landlint/main_004CB2E8.cpp,16f642e7cab1e30c
+0x004CB6F0,sub_main_004CB6F0,src/main/SceneNodeCast_004CB6F0.cpp,12a1803da319c38d
 0x004CB74C,sub_004CB74C,src/main/generated/tiny_005.cpp,fea01d7f8b7122b5
+0x004CB7E0,sub_main_004CB7E0,src/main/SceneNodeCast_004CB7E0.cpp,370202779ac4711a
 0x004CB898,sub_004CB898,src/main/unsorted/sub_004CB898.cpp,c69f0b08cd2ba256
 0x004CB9DC,sub_004CB9DC,src/main/unsorted/sub_004CB9DC.cpp,ad339e2a681559ac
 0x004CBA2C,sub_004CBA2C,src/main/generated/tiny_005.cpp,edbfc49ecc39516f
