@@ -5,6 +5,7 @@
 
 #include "Unk_main_vtable_005DD490.h"
 #include "HeapNew.h"
+struct Unk_DllFieldDemo_Holder_14;
 
 // The classes, their fields and names are guesses: only the offsets are the game's.
 
@@ -17,7 +18,7 @@ struct Unk_DllFieldDemo_Holder {
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u8 unk_10[0x4];
-    void *m_14;  // +0x14, classgrow: game access sites
+    Unk_DllFieldDemo_Holder_14 *m_14;  // +0x14, classgrow: game access sites
     Unk_main_vtable_005DD490 m_18;
 };
 

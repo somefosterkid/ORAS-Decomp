@@ -4,6 +4,10 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+struct Unk_DllSkyTrip_vtable_0000DFA0_20;
+struct Unk_DllSkyTrip_vtable_0000DFA0_160;
+struct Unk_DllSkyTrip_vtable_0000DFA0_B0;
+struct Unk_DllSkyTrip_vtable_0000DFA0_AC;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSkyTrip_vtable_0000DFA0_Poly {
@@ -27,7 +31,7 @@ public:
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
-    void *m_20;  // +0x20, classgrow: game access sites
+    Unk_DllSkyTrip_vtable_0000DFA0_20 *m_20;  // +0x20, classgrow: game access sites
     u8 unk_24[0x6c];
     u32 m_90;  // +0x90, 1 fn
     u32 m_94;  // +0x94, 1 fn
@@ -40,8 +44,8 @@ public:
     u8 m_a7;  // +0xa7, 1 fn
     u8 m_a8;  // +0xa8, 2 fn
     u8 unk_A9[0x3];
-    void *m_ac;  // +0xac, classgrow: game access sites
-    void * m_b0;  // +0xb0, 1 fn
+    Unk_DllSkyTrip_vtable_0000DFA0_AC *m_ac;  // +0xac, classgrow: game access sites
+    Unk_DllSkyTrip_vtable_0000DFA0_B0 *m_b0;  // +0xb0, 1 fn
     void * m_b4;  // +0xb4, 2 fn
     void * m_b8;  // +0xb8, 2 fn
     Unk_main_vtable_005E1930 *m_bc;  // +0xbc, 2 fn  // fieldinfer: was u32, 8 fn (asm)
@@ -78,7 +82,7 @@ public:
     void * m_154;  // +0x154, 2 fn
     void *m_158;  // +0x158, classgrow: game access sites
     void * m_15c;  // +0x15c, 1 fn
-    void * m_160;  // +0x160, 1 fn
+    Unk_DllSkyTrip_vtable_0000DFA0_160 *m_160;  // +0x160, 1 fn
     u32 m_164;  // +0x164, 1 fn
     u8 m_168;  // +0x168, 1 fn
     u8 unk_169[0x3];

@@ -2,6 +2,7 @@
 #define UNK_DLLKAWAIGARI_ROOT_H
 
 #include "types.h"
+struct Unk_KawaigariEnv_28;
 
 // The classes, their fields and their names are guesses: only the offsets are the game's.
 
@@ -78,7 +79,8 @@ public:
 
 class Unk_KawaigariEnv {
 public:
-    u8 unk_0[0x2C];
+    u8 unk_0[0x28];
+    Unk_KawaigariEnv_28 *m_28;  // +0x28, landlint_m2c owner fold
     Unk_KawaigariBuf* m_2c;
 };
 

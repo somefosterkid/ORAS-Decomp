@@ -2,6 +2,7 @@
 #define UNK_FIELDCAMPARAMS_H
 
 #include "types.h"
+struct Unk_FieldCamParams_E0;
 
 // An object with two parameter blocks at 0x1D8 and 0x2D0 (name and fields are guesses).
 struct FieldVec4 {
@@ -13,7 +14,11 @@ struct FieldVec4 {
 
 class Unk_FieldCamParams {
 public:
-    u8 m_unk000[0x1D8];
+    u8 m_unk0[0x20];
+    f32 m_20;  // +0x20, landlint_m2c owner fold
+    u8 m_unk24[0xbc];
+    Unk_FieldCamParams_E0 *m_e0;  // +0xe0, landlint_m2c owner fold
+    u8 m_unkE4[0xf4];
     u8 m_1d8;
     u8 m_unk1D9[3];
     f32 m_1dc;

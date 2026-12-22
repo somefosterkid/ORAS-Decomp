@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "iface/Unk_iface_field_EventForceMovingFloor.h"
+struct Unk_DllField_vtable_00107728_30;
+struct Unk_DllField_vtable_00107728_18;
 
 
 // module DllField; vtable of 9 slots
@@ -23,7 +25,7 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     u8 unk_4[0x14];
-    void * m_18;  // +0x18, 3 fn
+    Unk_DllField_vtable_00107728_18 *m_18;  // +0x18, 3 fn
     u8 unk_1C[0x4];
     void * m_20;  // +0x20, 1 fn
     u8 unk_24[0x4];
@@ -31,7 +33,7 @@ public:
     u8 unk_29[0x5];
     u8 m_2e;  // +0x2e, 1 fn
     s8 m_2f;  // +0x2f, 2 fn
-    void * m_30;  // +0x30, 3 fn
+    Unk_DllField_vtable_00107728_30 *m_30;  // +0x30, 3 fn
     void * m_34;  // +0x34, 4 fn
     void * m_38;  // +0x38, 2 fn
     u8 m_3c;  // +0x3c, 1 fn
