@@ -37,9 +37,28 @@ struct Unk_DllKawaigari_PatchModel {
     Unk_DllKawaigari_ShapeTemplate *m_tmpl;        // +0x24
     Unk_DllKawaigari_SparseForm **m_form;          // +0x28
 };
+// 0x0000EC28 (eye corners and lids): a landmark in crop pixels, and the strongest responses of the corner filter
+struct Unk_DllKawaigari_EyePoint {
+    s32 m_x;
+    s32 m_y;
+    s32 m_found;            // +0x8: 1 when a filter peak was taken
+};
+struct Unk_DllKawaigari_PeakList {
+    s32 m_count;
+    s32 m_x[10];
+    s32 m_y[10];
+    f32 m_value[10];
+};
 struct Unk_DllKawaigari_ShapeWork {
-    s32 unk_0[0x368A8 / 4];  // (words: the game clears m_centered with word stores, so it is 4-aligned)
+    Unk_DllKawaigari_GreyImage m_image;              // the crop buffer (0x0000EC28 takes its data pointer and stride)
+    s32 unk_28[(0x368A8 - 0x28) / 4];  // (words: the game clears m_centered with word stores, so it is 4-aligned)
     s16 m_centered[400];    // +0x368A8: the window minus the template mean (a profile uses 20, a 20x20 patch 400)
+    s32 unk_36BC8[(0x36DA8 - 0x36BC8) / 4];
+    Unk_DllKawaigari_EyePoint m_eye[5];              // +0x36DA8
+    Unk_DllKawaigari_EyePoint m_lid[4];              // +0x36DE4: between two eye points
+    Unk_DllKawaigari_PeakList m_maxima;              // +0x36E14
+    Unk_DllKawaigari_PeakList m_minima;              // +0x36E90
+    f32 m_response[10000];                           // +0x36F0C
 };
 extern "C" s32 sub_DllKawaigari_000001B0(s32 num, s32 den);
 extern "C" s32 sub_DllKawaigari_0000C5CC(const Unk_DllKawaigari_ShapeModel *m, s32 idx, s32 pos,
