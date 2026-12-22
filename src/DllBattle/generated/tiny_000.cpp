@@ -430,11 +430,6 @@ void f_DllBattle_0001DD38()
 {
 }
 
-//! DllBattle:0x0001E644 f_DllBattle_0001E644
-void f_DllBattle_0001E644(u8 *a0)
-{
-    f_DllBattle_00000848(((a0 + 16384) + 824));
-}
 
 //! DllBattle:0x00028B8C f_DllBattle_00028B8C
 void f_DllBattle_00028B8C()
