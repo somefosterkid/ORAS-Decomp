@@ -1,1 +1,2 @@
 DllPssConfig 00001110  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllPssConfig 000012C8  # scope g6t893 as:prev,push or:prev,push

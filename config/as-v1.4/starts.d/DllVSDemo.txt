@@ -1,0 +1,2 @@
+DllVSDemo 00000628  # scope g6t893 as:prev,push or:prev,push
+DllVSDemo 0000070C  # scope g6t893 as:prev,push or:prev,push

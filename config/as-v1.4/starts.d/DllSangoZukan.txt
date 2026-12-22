@@ -21,5 +21,7 @@ DllSangoZukan 00028C88
 DllSangoZukan 00028DC0
 DllSangoZukan 00028EEC
 DllSangoZukan 00029020
+DllSangoZukan 000297DC  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllSangoZukan 0002993C  # scope g6t893 as:prev,push or:prev,push
 DllSangoZukan 00029BC4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllSangoZukan 0002A27C  # scope g6t893 as:prev,push or:prev,push
