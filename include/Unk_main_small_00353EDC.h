@@ -198,7 +198,11 @@ struct Unk_main_Globals006173F0 {
     s32 m_60;  // +0x60, landlint_m2c owner fold
     u8 m_unk64[0x8];
     s32 (*m_6c)(s32 *);  // +0x6c, landlint_m2c owner fold
-    u8 m_unk70[0x58];
+    struct Unk_main_0039D3A8Src *m_70;  // +0x70
+    u8 m_unk74[0x4];
+    struct Unk_main_0039D3A8Src *m_78;  // +0x78
+    struct Unk_main_0039D3A8Src *m_7c;  // +0x7c
+    u8 m_unk80[0x48];
     Unk_main_Entry8 *m_c8;
     s32 m_cc;
     Unk_main_Ctl *m_d0;
