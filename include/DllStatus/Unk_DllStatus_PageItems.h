@@ -28,7 +28,7 @@ extern "C" void* sub_004C6580(void* p);
 extern "C" void sub_00361A10(void* p, s32 a, s32 b, s32 c);
 extern "C" s32 sub_004C6BA0(void* a, void* b, s32 c, s32 d);
 extern "C" s32 sub_004C6AFC(void* a, void* b, s32 c, s32 d);
-extern "C" s32 sub_004C5B94(void* list, s32 item);
+extern "C" s32 sub_DllStatus_00000458(void* list, s32 item);
 extern "C" s32 sub_004C5AE0(void* list, s32 pos);
 extern "C" bool sub_004C5334(void* p);
 extern "C" bool sub_004C53D0(void* p);
@@ -37,8 +37,8 @@ extern "C" bool sub_004C5464(void* p);
 extern "C" bool sub_004C5BAC(void* list);
 extern "C" void sub_0034B2E8(void* p, s32 item);
 extern "C" s32 sub_004C80F4(void* input);
-extern "C" s32 sub_004C794C();
-extern "C" s32 sub_004C7974(s32 a);
+extern "C" s32 sub_DllStatus_00000220();
+extern "C" s32 sub_DllStatus_00000228(s32 a);
 extern "C" void sub_DllStatus_00008588(Unk_DllStatus_PageWork* w, s32 a, s32 b, s32 item);
 extern "C" void sub_DllStatus_0000865C(Unk_DllStatus_PageWork* w, s32 from, s32 to);
 extern Unk_DllStatus_PageNext data_DllStatus_00010000[];
@@ -91,8 +91,8 @@ static inline s32 ReleasedItem(Unk_DllStatus_PageWork* w)
 // Exchanges two items of the list and shows the result (0x4070: by touch and by button).
 static inline void MoveItem(Unk_DllStatus_Page* p, s32 from, s32 to)
 {
-    s32 a = sub_004C5B94(p->m_1C->m_1C, from);
-    sub_DllStatus_0000865C(p->m_1C, a, sub_004C5B94(p->m_1C->m_1C, to));
+    s32 a = sub_DllStatus_00000458(p->m_1C->m_1C, from);
+    sub_DllStatus_0000865C(p->m_1C, a, sub_DllStatus_00000458(p->m_1C->m_1C, to));
     ShowItems(p->m_1C, 0);
     p->m_1C->m_9C = 0;
     p->m_22 = p->m_1C->m_80[to];
