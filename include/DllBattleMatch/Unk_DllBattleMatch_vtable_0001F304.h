@@ -30,9 +30,9 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void Ranking6(const Unk_DllBattleMatch_RankStatsList *list);  // slot 11: overrides Unk_DllBattleMatch_NexRankingClientListener (its slot 6)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
+    virtual void Ranking7(const Unk_DllBattleMatch_RankEntryList *list);  // slot 12: overrides Unk_DllBattleMatch_NexRankingClientListener (its slot 7)
     virtual void vf13();  // slot 13
-    virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
+    virtual void Ranking10(const Unk_DllBattleMatch_Result *result, u32 a2);  // slot 14: overrides Unk_DllBattleMatch_NexRankingClientListener (its slot 10)
     u32 m_58;  // +0x58, 1 fn
     Unk_DllBattleMatch_vtable_0001F080 *m_5c;  // +0x5c, 2 fn
     u32 m_60;  // +0x60, 3 fn

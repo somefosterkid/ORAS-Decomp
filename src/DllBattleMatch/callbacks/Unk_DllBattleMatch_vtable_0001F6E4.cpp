@@ -10,3 +10,11 @@ void Unk_DllBattleMatch_vtable_0001F6E4::UiEvent1()
     SetResult(3);
     m_3c = 1;
 }
+
+//! DllBattleMatch:0x0000B89C _ZN34Unk_DllBattleMatch_vtable_0001F6E48UiEvent0Ei
+//! DllBattleMatch:0x0001A5F4 _ZThn84_N34Unk_DllBattleMatch_vtable_0001F6E48UiEvent0Ei
+void Unk_DllBattleMatch_vtable_0001F6E4::UiEvent0(s32 choice)
+{
+    f_DllBattleMatch_0000F3B0(m_58, 17);
+    Finish(20);
+}

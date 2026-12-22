@@ -10,17 +10,6 @@ void Unk_DllBattleMatch_Seq::SetMode7() {
 
 
 
-//! DllBattleMatch:0x0000B89C _ZN22Unk_DllBattleMatch_Seq9Step_B89CEv
-void Unk_DllBattleMatch_Seq::Step_B89C() {
-    f_DllBattleMatch_0000F3B0(m_target58, 0x11);
-    SetIfZero(0x14);
-    m_flag3C = 1;
-}
-
-
-
-
-
 //! DllBattleMatch:0x0001141C _ZN22Unk_DllBattleMatch_Seq10Step_1141CEv
 bool Unk_DllBattleMatch_Seq::Step_1141C() {
     Unk_DllBattleMatch_SeqProc* p = m_proc14;
