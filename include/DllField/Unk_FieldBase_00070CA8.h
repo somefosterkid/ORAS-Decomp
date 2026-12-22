@@ -8,7 +8,9 @@
 // g6t1181: the base of the objects built through DllField:0x00070CA8 (names unknown). Each subclass declares its
 // own view of the fields from m_18 on; the base call keeps the last argument (the block at m_28) untyped.
 struct Unk_FieldBase_00070CA8 {
-    u32 m_0[6];
+    u32 m_0[2];
+    u32 m_8;
+    u32 m_c[3];
 };
 
 struct Unk_000C3168_Src;
