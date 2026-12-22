@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB4C8_H
 
 #include "types.h"
-#include "nw_gfx_SceneObject_g6t1180.h"
+#include "nw_gfx_SceneObject.h"
 #include "Unk_main_vtable_005DBC38.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)

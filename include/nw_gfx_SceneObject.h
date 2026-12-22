@@ -1,9 +1,9 @@
-// nw runtime type info and the checked downcast built on it (g6t1180, from the game's code).
+// nw runtime type info and the checked downcast built on it (from the game's code).
 // Class names are the game's RTTI names (config/g6/classgraph.json); member and function names are ours.
 // Evidence: vtable slot 2 of the nw::gfx and nw::lyt classes returns the address of a per-class object whose first
 // word is the parent class's object. 83 functions walk that chain from an object's slot 2 result to one class's object.
-#ifndef NW_GFX_SCENEOBJECT_G6T1180_H
-#define NW_GFX_SCENEOBJECT_G6T1180_H
+#ifndef NW_GFX_SCENEOBJECT_H
+#define NW_GFX_SCENEOBJECT_H
 #include "types.h"
 namespace nw {
 namespace ut {
@@ -40,5 +40,17 @@ public:
     virtual const ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;       // slot 2
 };
 }  // namespace gfx
+namespace ut {
+// DynamicCast where the caller holds the object under a type that has no accessor of its own and names the type
+// info object directly: the object's slot 2 is read through nw::gfx::SceneObject's layout.
+template <typename P> inline P *CheckedCast(P *object, const void *type) {
+    const RuntimeTypeInfo *wanted = static_cast<const RuntimeTypeInfo *>(type);
+    P *none = 0;
+    if (object && reinterpret_cast<const nw::gfx::SceneObject *>(object)->GetRuntimeTypeInfo()->IsDerivedFrom(wanted)) {
+        return object;
+    }
+    return none;
+}
+}  // namespace ut
 }  // namespace nw
 #endif
