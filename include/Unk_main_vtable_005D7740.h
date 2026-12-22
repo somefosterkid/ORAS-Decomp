@@ -28,6 +28,12 @@ public:
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
+    u8 unk_8[0x4];
+    void *m_c;
+    void *m_10;
+    void *m_14;
+    void *m_18;
+    u32 m_1c;
     u8 unk_20[0x2];
     u8 m_22;  // +0x22, 1 fn
     u8 unk_23[0x25];

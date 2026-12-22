@@ -2,39 +2,20 @@
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D6534_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D6534_H
 
+#include "nn/nex/StepSequenceJob.h"
 #include "types.h"
 
 
 // module code.bin; vtable of 16 slots
 // RTTI: ...::JobNATCheckBase
 //   base ...::StepSequenceJob at +0x0
-class Unk_main_vtable_005D6534 {
+class Unk_main_vtable_005D6534 : public nn::nex::StepSequenceJob {  // nn::nex::JobNATCheckBase
 public:
     virtual ~Unk_main_vtable_005D6534();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
-    virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15(u32 a1);  // slot 15
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x16];
-    u8 m_22;  // +0x22, 1 fn
-    u8 unk_23[0x25];
-    u32 m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x4];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0xc4];
+    u8 unk_5C[0xc0];
     u32 m_11c;  // +0x11c, 1 fn
     u8 unk_120[0xf0];
     u32 m_210;  // +0x210, 1 fn
