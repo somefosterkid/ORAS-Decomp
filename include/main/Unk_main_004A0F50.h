@@ -33,7 +33,7 @@ struct Unk_004A0F50_Params {
           m_30(0), m_34(0), m_38(0), m_3C(0) {}
 };
 
-void sub_00498DA0(Unk_004A0F50_Info* info, s32 idx, s16* a, s16* b, s16* c, const u8** p1, const u8** p2);
+void sub_00498FA4(Unk_004A0F50_Info* info, s32 idx, s16* a, s16* b, s16* c, const u8** p1, const u8** p2);
 void sub_0049958C(Unk_004A0F50_Info* info, s32 value, u32 zero, s16* id, s16* sub, Unk_004A0F50_Params params);
 void sub_00499328(Unk_004A0F50_Info* info, s32 id, s16* count, const u8** list, s32* a, s32* b);
 
