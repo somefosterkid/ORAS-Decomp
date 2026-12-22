@@ -13,7 +13,7 @@
 // RTTI: (long name, see classgraph.json)
 //   base ...::StepSequenceJob at +0x0
 //   base nn::nex::NonCopyable at +0x0
-class Unk_main_vtable_005D8A50 : public nn::nex::StepSequenceJob {  // N2nn3nex22JobDataStorePostObjectINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEEE
+class Unk_main_vtable_005D8A50 : public nn::nex::StepSequenceJob {
 public:
     virtual ~Unk_main_vtable_005D8A50();  // slots 0,1
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)

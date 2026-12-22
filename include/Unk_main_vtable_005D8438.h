@@ -21,7 +21,7 @@ struct Unk_main_vtable_005D8438_Poly {
 //   base nn::nex::NonCopyable at +0x0
 //   base ...::HttpEventListener at +0x68
 // secondary vptr at +0x68 (vtable code.bin:005D8294, 6 slots)
-class Unk_main_vtable_005D8438 : public nn::nex::StepSequenceJob {  // N2nn3nex21JobDataStoreGetObjectINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEEE
+class Unk_main_vtable_005D8438 : public nn::nex::StepSequenceJob {
 public:
     virtual ~Unk_main_vtable_005D8438();  // slots 0,1
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)

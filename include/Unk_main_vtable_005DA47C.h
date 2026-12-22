@@ -42,7 +42,7 @@ struct Unk_main_vtable_005DA47C_Poly {
 // RTTI: (long name, see classgraph.json)
 //   base ...::StepSequenceJob at +0x0
 //   base nn::nex::NonCopyable at +0x0
-class Unk_main_vtable_005DA47C : public nn::nex::StepSequenceJob {  // N2nn3nex36JobDataStoreReceiveNewArrivedObjectsINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEEE
+class Unk_main_vtable_005DA47C : public nn::nex::StepSequenceJob {
 public:
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)
     u8 unk_5C[0xc];
