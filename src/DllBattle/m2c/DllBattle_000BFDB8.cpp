@@ -5,7 +5,7 @@
 #include "DllBattle/sub_DllBattle_00058C4C.h"
 #include "DllBattle/sub_DllBattle_0006FCC0.h"
 #include "DllBattle/sub_DllBattle_0006D88C.h"
-#include "DllBattle/Unk_DllBattle_Ret00058C4C.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Btl_CmdKind6.h"
 #include "proto/sub_DllBattle_0004F4C0.h"
 #include "proto/sub_DllBattle_0004FB5C.h"
@@ -22,7 +22,7 @@ extern "C" void sub_DllBattle_000BFDB8(s32 arg0, void *arg1, u32 arg2) {
         count = sub_DllBattle_0004FB5C(arg1, grp | 0x900, list);
         for (i = 0; i < count; i = i + 1) {
             if (list[i] != slot) {
-                Unk_DllBattle_Ret00058C4C *mon = sub_DllBattle_00058C4C(arg1, list[i]);
+                Unk_DllBattle_PokeParam *mon = sub_DllBattle_00058C4C(arg1, list[i]);
                 cmd = (Btl_CmdKind6 *)sub_DllBattle_0006FCC0(arg1, 6, arg2);
                 cmd->m_06 = list[i];
                 s16 v = mon->f_DllBattle_00051230(0x10);

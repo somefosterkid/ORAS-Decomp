@@ -14,7 +14,7 @@ void f_DllBattle_000BD79C(u32 a, Btl_MonCtx *b, u8 c) {
         u32 n = f_DllBattle_00071668(5);
         for (u32 i = 0; i < n; i++) {
             u32 k = i + 6;
-            if (f_DllBattle_0007A934((Unk_DllBattle_Record *)b->f_DllBattle_00058C4C((u8)f_DllBattle_00071668(k)), 0x10) != 0x36) {
+            if (f_DllBattle_0007A934((Unk_DllBattle_PokeParam *)b->f_DllBattle_00058C4C((u8)f_DllBattle_00071668(k)), 0x10) != 0x36) {
                 Btl_Cmd20 *e = (Btl_Cmd20 *)f_DllBattle_0006FCC0(b, 0x20, c);
                 e->m_06 = f_DllBattle_00071668(k);
                 e->m_04 = 0x56;

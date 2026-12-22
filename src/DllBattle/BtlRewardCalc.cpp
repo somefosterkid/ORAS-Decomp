@@ -4,11 +4,11 @@
 #include "DllBattle/BtlRewardCalc.h"
 
 //! DllBattle:0x0006D414 f_DllBattle_0006D414
-u16 f_DllBattle_0006D414(void *ctx, BtlRewardMon *mon, int invert)
+u16 f_DllBattle_0006D414(void *ctx, Unk_DllBattle_PokeParam *mon, int invert)
 {
     u32 t = sub_DllBattle_0007A934(mon, 12);
     sub_DllBattle_000718D0();
-    sub_DllBattle_0007180C(2, mon->m_slot);
+    sub_DllBattle_0007180C(2, mon->m_19);
     sub_DllBattle_0007180C(0x30, t);
     sub_DllBattle_0007126C(0x53, 1);
     sub_DllBattle_0007126C(0x4B, 0);

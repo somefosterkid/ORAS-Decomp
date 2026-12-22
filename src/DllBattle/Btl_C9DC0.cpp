@@ -8,7 +8,7 @@
 #include "DllBattle/sub_DllBattle_0006D88C.h"
 
 u32 f_DllBattle_00071668(u8 key);
-s32 f_DllBattle_0004F744(Btl_Mon* m, u32 k);
+s32 f_DllBattle_0004F744(Unk_DllBattle_PokeParam* m, u32 k);
 
 //! DllBattle:0x000C9DC0 f_DllBattle_000C9DC0
 void f_DllBattle_000C9DC0(u32 a, Btl_MonCtx* ctx0, u8 id) {
@@ -16,7 +16,7 @@ void f_DllBattle_000C9DC0(u32 a, Btl_MonCtx* ctx0, u8 id) {
     Btl_MonCtx* ctx = ctx0;
     tmp = id;
     if (f_DllBattle_00071668(4) == tmp && f_DllBattle_00071668(0x47) == 0 && f_DllBattle_00071668(0x46) != 0) {
-        Btl_Mon* m = ctx->f_DllBattle_00058C4C(tmp);
+        Unk_DllBattle_PokeParam* m = ctx->f_DllBattle_00058C4C(tmp);
         if (f_DllBattle_0004F744(m, 1) > 0) {
             Btl_RecEvent0D* r = (Btl_RecEvent0D*)sub_DllBattle_0006FCC0(ctx, 0xd, tmp);
             r->m_4 = 1;

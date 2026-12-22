@@ -21,17 +21,17 @@ Unk_DllBattle_Slot28 *f_DllBattle_0005B8D4(Unk_DllBattle_SlotTable *t, u32 i) {
 }
 
 //! DllBattle:0x0005BCEC f_DllBattle_0005BCEC
-bool f_DllBattle_0005BCEC(Unk_DllBattle_FlagTable *t, u32 i) {
+bool f_DllBattle_0005BCEC(Unk_DllBattle_PokeParam *t, u32 i) {
     if (i >= 0x26) {
         sub_0014EA9C(0, 0, 0);
     }
-    return (t->m_flags[i] & 7) != 0;
+    return (t->m_1c[i] & 7) != 0;
 }
 
 //! DllBattle:0x00056714 f_DllBattle_00056714
-u32 f_DllBattle_00056714(Unk_DllBattle_EntryTable *t, u32 i) {
-    if (t->m_count > i) {
-        return t->m_entries[i].m_08;
+u32 f_DllBattle_00056714(Unk_DllBattle_PokeParam *t, u32 i) {
+    if (t->m_152 > i) {
+        return t->m_116[i].m_8;
     }
     sub_0014EA9C(0, 0, 0);
     return 0;
@@ -52,21 +52,21 @@ void f_DllBattle_0005D600(Unk_DllBattle_MonSet *s) {
 }
 
 //! DllBattle:0x00056F68 f_DllBattle_00056F68
-u32 f_DllBattle_00056F68(Unk_DllBattle_EntryTable *t, u32 i) {
-    if (t->m_entries[i].m_00 == 0) {
+u32 f_DllBattle_00056F68(Unk_DllBattle_PokeParam *t, u32 i) {
+    if (t->m_116[i].m_0 == 0) {
         sub_0014EA9C(0, 0, 0);
     }
-    return t->m_entries[i].m_02;
+    return t->m_116[i].m_2;
 }
 
 //! DllBattle:0x0005ADD4 f_DllBattle_0005ADD4
-u32 f_DllBattle_0005ADD4(Unk_DllBattle_EntryTable *t, u32 i) {
-    u8 n = t->m_count;
+u32 f_DllBattle_0005ADD4(Unk_DllBattle_PokeParam *t, u32 i) {
+    u8 n = t->m_152;
     u32 k = i;
     if (n <= k) {
         sub_0014EA9C(0, 0, 0);
     }
-    return t->m_entries[k].m_06;
+    return t->m_116[k].m_6;
 }
 
 //! DllBattle:0x00058C4C f_DllBattle_00058C4C

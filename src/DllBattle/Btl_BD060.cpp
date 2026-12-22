@@ -3,7 +3,7 @@
 #include "DllBattle/Unk_BtlMonCtx.h"
 
 u32 f_DllBattle_00071668(u8 key);
-s32 f_DllBattle_00050754(Btl_Mon *mon, u32 b);
+s32 f_DllBattle_00050754(Unk_DllBattle_PokeParam *mon, u32 b);
 u32 f_DllBattle_00079690(Btl_MonCtx *b, u32 c);
 u32 f_DllBattle_0004FB5C(Btl_MonCtx *b, u32 c, u8 *out);
 u32 f_DllBattle_000506F8(u32 n);

@@ -4,6 +4,7 @@
 #include "Vec3.h"
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "MemberRecords.h"
 
 struct Unk_DllBattle_SlotTable;
@@ -536,7 +537,7 @@ public:
     virtual void vf13();  // slot 13, DllBattle:0004860C
     virtual void vf14();  // slot 14, DllBattle:0003A448
     virtual void* vf15();  // slot 15, DllBattle:00038DFC
-    virtual struct Unk_DllBattle_struct_00005E64_A1 *vf16(u32 a1);  // slot 16, DllBattle:000D2C38
+    virtual struct Unk_DllBattle_PokeParam *vf16(u32 a1);  // slot 16, DllBattle:000D2C38
     virtual void vf17();  // slot 17, DllBattle:0005B8B0
     virtual void vf18();  // slot 18, DllBattle:000D2E1C
     virtual void vf19(u32 a1);  // slot 19, DllBattle:000D2D8C; the parameters are a guess from its code (types too)

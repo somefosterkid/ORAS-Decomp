@@ -97,7 +97,7 @@ extern "C" void sub_DllBattle_000CD248(s32 arg0, void * arg1, s32 arg2, s32 *arg
     s32 var_r0;
 
     if (sub_DllBattle_00071668(4) == arg2) {
-        Unk_DllBattle_Ret00058C4C *afret0 = sub_DllBattle_00058C4C(arg1, arg2);
+        Unk_DllBattle_PokeParam *afret0 = sub_DllBattle_00058C4C(arg1, arg2);
         if ((var_r0 = sub_DllBattle_00051254(afret0)) != 0) {
             var_r0 = sub_DllBattle_0006B618(0x3B, 4);
         }

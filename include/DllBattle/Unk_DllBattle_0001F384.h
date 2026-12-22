@@ -2,6 +2,7 @@
 #ifndef DLLBATTLE_UNK_DLLBATTLE_0001F384_H
 #define DLLBATTLE_UNK_DLLBATTLE_0001F384_H
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 struct Unk_DllBattle_PokeParam;
 

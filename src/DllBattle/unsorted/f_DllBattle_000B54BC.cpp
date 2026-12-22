@@ -20,7 +20,7 @@ extern "C" void f_DllBattle_000B54BC(s32 arg0, void* arg1, s32 arg2) {
     u8 mon = sub_DllBattle_00071668(2);
     if (mon != 0x1F && sub_DllBattle_0004FEDC(arg1, mon) != 0 && sub_DllBattle_0006B98C(arg1) == 0
         && sub_DllBattle_0004FEFC(mon) == arg2) {
-        Unk_DllBattle_Ret00058C4C* p = sub_DllBattle_00058C4C(arg1, mon);
+        Unk_DllBattle_PokeParam* p = sub_DllBattle_00058C4C(arg1, mon);
         if (sub_DllBattle_00075DB4(p, 9) == 0) {
             Btl_CmdKind38* a = (Btl_CmdKind38*)sub_DllBattle_0006FCC0(arg1, 0x38, mon);
             a->m_06 = sub_DllBattle_00079690(arg1, mon);

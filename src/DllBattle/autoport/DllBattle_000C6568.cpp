@@ -17,7 +17,7 @@ extern "C" u32 sub_DllBattle_00079690(void *a0, u32 a1);
 //! DllBattle:0x000C6568 sub_DllBattle_000C6568
 extern "C" void sub_DllBattle_000C6568(s32 unused, void *arg1, u8 arg2) {
     u32 temp_r4;
-    Unk_DllBattle_Ret00058C4C *temp_r4_2;
+    Unk_DllBattle_PokeParam *temp_r4_2;
     BtlSlotEntry *temp_r0_2;
 
     if (sub_DllBattle_00071668(2) == arg2) {

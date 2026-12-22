@@ -2,38 +2,38 @@
 #include "proto/f_DllBattle_00076190.h"
 #include "proto/f_DllBattle_00000400.h"
 
-extern void f_DllBattle_0002A904(BtlScriptSlot* s);
+extern void f_DllBattle_0002A904(Unk_DllBattle_PokeParam* s);
 
 //! DllBattle:0x0001045C f_DllBattle_0001045C
 bool BtlScriptCmd::f_DllBattle_0001045C(u32 a, const u32* args) {
-    m_ctx->slot(args[0] & 0xff)->m_h14 = 0;
+    m_ctx->slot(args[0] & 0xff)->m_14 = 0;
     return true;
 }
 
 //! DllBattle:0x00008848 f_DllBattle_00008848
 bool BtlScriptCmd::f_DllBattle_00008848(u32 a, const u32* args) {
-    m_ctx->slot(args[0] & 0xff)->m_h12 = args[1];
+    m_ctx->slot(args[0] & 0xff)->m_12 = args[1];
     return true;
 }
 
 //! DllBattle:0x0000EE54 f_DllBattle_0000EE54
 bool BtlScriptCmd::f_DllBattle_0000EE54(u32 a, const u32* args) {
-    m_ctx->slot(args[0] & 0xff)->m_h208 = 0;
+    m_ctx->slot(args[0] & 0xff)->m_200.m_8 = 0;
     return true;
 }
 
 //! DllBattle:0x00007B38 f_DllBattle_00007B38
 bool BtlScriptCmd::f_DllBattle_00007B38(u32 a, const u32* args) {
-    BtlScriptSlot* s = m_ctx->slot(args[0] & 0xff);
-    s->m_h10 = 0;
-    f_DllBattle_00000400(s->m_obj0);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(args[0] & 0xff);
+    s->m_10 = 0;
+    f_DllBattle_00000400(s->m_0);
     return true;
 }
 
 //! DllBattle:0x0000CFFC f_DllBattle_0000CFFC
 bool BtlScriptCmd::f_DllBattle_0000CFFC(u32 a, const u32* args) {
     u8 idx = args[0];
-    BtlScriptSlot* s = m_ctx->slot(idx);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
     f_DllBattle_00076190(s, (u16)args[1]);
     return true;
 }
@@ -47,53 +47,53 @@ bool BtlScriptCmd::f_DllBattle_00008DD8(u32 a, const u32* args) {
 //! DllBattle:0x0000C7A4 f_DllBattle_0000C7A4
 bool BtlScriptCmd::f_DllBattle_0000C7A4(u32 a, const u32* args) {
     u8 idx = args[0];
-    BtlScriptSlot* s = m_ctx->slot(idx);
-    s->m_h14 = args[1];
-    s->m_h12 = 0;
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
+    s->m_14 = args[1];
+    s->m_12 = 0;
     return true;
 }
 
 //! DllBattle:0x0000DE98 f_DllBattle_0000DE98
 bool BtlScriptCmd::f_DllBattle_0000DE98(u32 a, const u32* args) {
     u8 idx = args[0];
-    BtlScriptSlot* s = m_ctx->slot(idx);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
     u8 v = args[1];
-    s->m_h14e = v;
+    s->m_14e = v;
     return true;
 }
 
 //! DllBattle:0x00009D18 f_DllBattle_00009D18
 bool BtlScriptCmd::f_DllBattle_00009D18(u32 a, const u32* args) {
-    BtlScriptSlot* s = m_ctx->slot(args[0] & 0xff);
-    s->m_b100[4] = 6;
-    s->m_b100[5] = 6;
-    s->m_b100[6] = 6;
-    s->m_b100[7] = 6;
-    s->m_b100[8] = 6;
-    s->m_b100[9] = 6;
-    s->m_b100[10] = 6;
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(args[0] & 0xff);
+    s->m_100[4] = 6;
+    s->m_100[5] = 6;
+    s->m_100[6] = 6;
+    s->m_100[7] = 6;
+    s->m_100[8] = 6;
+    s->m_100[9] = 6;
+    s->m_100[10] = 6;
     return true;
 }
 
 //! DllBattle:0x00009DFC f_DllBattle_00009DFC
 bool BtlScriptCmd::f_DllBattle_00009DFC(u32 a, const u32* args) {
     u8 idx = args[0];
-    BtlScriptSlot* s = m_ctx->slot(idx);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
     u16 v = args[1];
     if (v == 0) {
         v = 1;
     }
-    s->m_h150 = v;
+    s->m_150 = v;
     return true;
 }
 
 //! DllBattle:0x0000B4A8 f_DllBattle_0000B4A8
 bool BtlScriptCmd::f_DllBattle_0000B4A8(u32 a, const u32* args) {
     u8 idx = args[0];
-    BtlScriptSlot* s = m_ctx->slot(idx);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
     u8 v = args[1];
-    if (s->m_b100[0] != v && s->m_b100[1] != v) {
-        s->m_b100[2] = v;
+    if (s->m_100[0] != v && s->m_100[1] != v) {
+        s->m_100[2] = v;
     }
     return true;
 }
@@ -101,11 +101,11 @@ bool BtlScriptCmd::f_DllBattle_0000B4A8(u32 a, const u32* args) {
 //! DllBattle:0x00007AC0 f_DllBattle_00007AC0
 bool BtlScriptCmd::f_DllBattle_00007AC0(u32 a, const u32* args) {
     u8 idx = args[0];
-    BtlScriptSlot* s = m_ctx->slot(idx);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
     u16 d = args[1];
-    s->m_h10 = s->m_h10 + d;
-    if (s->m_h10 > s->m_h0e) {
-        s->m_h10 = s->m_h0e;
+    s->m_10 = s->m_10 + d;
+    if (s->m_10 > s->m_e) {
+        s->m_10 = s->m_e;
     }
     return true;
 }
@@ -113,11 +113,11 @@ bool BtlScriptCmd::f_DllBattle_00007AC0(u32 a, const u32* args) {
 //! DllBattle:0x0000C9D4 f_DllBattle_0000C9D4
 bool BtlScriptCmd::f_DllBattle_0000C9D4(u32 a, const u32* args) {
     u8 idx = args[0];
-    BtlScriptSlot* s = m_ctx->slot(idx);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
     u8 bit = args[1];
     u32 one = 1;
     u32 i = bit >> 3;
-    u8* p = s->m_bits16c;
+    u8* p = s->m_16c;
     p[i] = p[i] | (one << (bit & 7));
     return one;
 }
@@ -125,24 +125,24 @@ bool BtlScriptCmd::f_DllBattle_0000C9D4(u32 a, const u32* args) {
 //! DllBattle:0x0000C954 f_DllBattle_0000C954
 bool BtlScriptCmd::f_DllBattle_0000C954(u32 a, const u32* args) {
     u8 idx = args[0];
-    BtlScriptSlot* s = m_ctx->slot(idx);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
     u8 bit = args[1];
     u32 one = 1;
     u32 i = bit >> 3;
-    u8* p = s->m_bits169;
+    u8* p = s->m_169;
     p[i] = p[i] | (one << (bit & 7));
     return one;
 }
 
 //! DllBattle:0x0000EEB4 f_DllBattle_0000EEB4
 bool BtlScriptCmd::f_DllBattle_0000EEB4(u32 a, const u32* args) {
-    BtlScriptSlot* s = m_ctx->slot(args[0] & 0xff);
+    Unk_DllBattle_PokeParam* s = m_ctx->slot(args[0] & 0xff);
     u8 i = args[1];
     u8 v = args[2];
     if (i >= 5) {
         f_DllBattle_000003A8(0, 0, 0);
     }
-    s->m_b16d[i] = v;
+    s->m_16d[i] = v;
     return true;
 }
 

@@ -2,46 +2,18 @@
 #define DLLBATTLE_UNK_00078FBC_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
-// Record returned by the table lookup f_DllBattle_00076BF0; only the read fields are named.
-struct Unk_DllBattle_Record {
-    u32 m_0;
-    u8 m_pad4[0xC - 4];
-    u16 m_c;
-    u16 m_e_pad;
-    u16 m_10_pad;
-    u16 m_12;
-    u16 m_14;
-    u8 m_pad16[0x1c - 0x16];
-    u32 m_1c[38];
-    u8 m_padb4[0x102 - 0xb4];
-    u8 m_102;
-    u8 m_pad103[0x150 - 0x103];
-    u16 m_150;
-    u8 m_pad152[0x158 - 0x152];
-    u16 m_158;
-    u8 m_pad15a[0x160 - 0x15A];
-    u16 m_160;
-    u8 m_pad162[0x166 - 0x162];
-    u8 m_flags166[3];
-    u8 m_flagsB[3];
-    u8 m_16c;
-    u8 m_16d;
-    u8 m_pad16e[2];
-    u8 m_170;
-    u8 m_pad171[0x208 - 0x171];
-    u16 m_208;
-};
 
 struct Unk_DllBattle_Table;
-struct Unk_DllBattle_Record;
-s32 f_DllBattle_0007A934(Unk_DllBattle_Record* r, u32 which);
+struct Unk_DllBattle_PokeParam;
+s32 f_DllBattle_0007A934(Unk_DllBattle_PokeParam* r, u32 which);
 u32 f_DllBattle_000593A0(u32 flag, u32 value);
-u32 sub_004D15FC(u32 v);
-u32 sub_004D29A8(u32 v);
-s32 f_DllBattle_000777A0(Unk_DllBattle_Record* r);
-u32 f_DllBattle_0007399C(Unk_DllBattle_Record* r);
-u32 f_DllBattle_0007A85C(Unk_DllBattle_Record* r);
+u32 sub_004D15FC(Unk_main_vtable_005DE89C *v);
+u32 sub_004D29A8(Unk_main_vtable_005DE89C *v);
+s32 f_DllBattle_000777A0(Unk_DllBattle_PokeParam* r);
+u32 f_DllBattle_0007399C(Unk_DllBattle_PokeParam* r);
+u32 f_DllBattle_0007A85C(Unk_DllBattle_PokeParam* r);
 
 // Key plus operand pair read by the two-argument lookups.
 struct Unk_DllBattle_KeyVal {
@@ -53,7 +25,7 @@ struct Unk_DllBattle_KeyArgVal {
     u32 m_arg;
     s32 m_val;
 };
-Unk_DllBattle_Record* f_DllBattle_00076BF0(Unk_DllBattle_Table* t, u32 key);
+Unk_DllBattle_PokeParam* f_DllBattle_00076BF0(Unk_DllBattle_Table* t, u32 key);
 
 // Object with a flag word at 0x18; bit 25 is a one-shot request flag.
 struct Unk_DllBattle_Flags18 {
@@ -95,12 +67,12 @@ struct Unk_DllBattle_Lookup {
     u8 m_pad0[8];
     Unk_DllBattle_Table* m_8;
     u8 m_pad_c[0x1C - 0xC];
-    Unk_DllBattle_Record* m_1c;
-    Unk_DllBattle_Record* m_20;
+    Unk_DllBattle_PokeParam* m_1c;
+    Unk_DllBattle_PokeParam* m_20;
     u8 m_pad_1c2[0xC2 - 0x24];
     u8 m_c2;
     u8 m_c3;
-    Unk_DllBattle_Record* find(u32 key) const;
+    Unk_DllBattle_PokeParam* find(u32 key) const;
     bool sameSideDiff() const;
     bool noBitB(const u32* q) const;
     bool hasKind(const u32* q) const;

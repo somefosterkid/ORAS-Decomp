@@ -3,7 +3,7 @@
 #include "DllBattle/sub_DllBattle_0004ED60.h"
 #include "DllBattle/sub_DllBattle_00075DB4.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-struct Unk_DllBattle_Ret00058C4C;
+struct Unk_DllBattle_PokeParam;
 typedef long long s64;
 typedef unsigned long long u64;
 /*
@@ -101,7 +101,7 @@ extern "C" s32 sub_DllBattle_000657BC(u8);
 
 //! DllBattle:0x000C5F38 sub_DllBattle_000C5F38
 extern "C" void sub_DllBattle_000C5F38(s32 arg0, void * arg1, s32 arg2) {
-    Unk_DllBattle_Ret00058C4C *temp_r0_2;
+    Unk_DllBattle_PokeParam *temp_r0_2;
     u32 temp_r0_3;
     u8 temp_r0;
     s8 var_r4;

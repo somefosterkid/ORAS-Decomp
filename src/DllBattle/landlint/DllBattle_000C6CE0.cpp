@@ -24,7 +24,7 @@ extern "C" void sub_DllBattle_000C6CE0(undefined4 param_1,Unk_DllBattle_ObjOwner
   if (uVar1 == param_3) {
     m = sub_DllBattle_00058C4C(param_2,param_3);
     uVar1 = sub_DllBattle_0007A934(m,0xd);
-    uVar2 = sub_DllBattle_00050060((Btl_Mon *)m,2);
+    uVar2 = sub_DllBattle_00050060((Unk_DllBattle_PokeParam *)m,2);
     if (uVar1 <= uVar2) {
       sub_DllBattle_00050DC0(0x36,0x800);
       return;

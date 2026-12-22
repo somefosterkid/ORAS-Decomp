@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5348_H
 
 #include "types.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 // two-float record at +0x48 of the gauge object (x = fill value, y = untouched)
 struct Unk_DllBattle_GaugeRec {
@@ -111,7 +111,7 @@ public:
     virtual void vf10();  // slot 10
     Unk_DllBattle_vtable_000E5348_Poly *m_4;  // +0x4, 4 fn, slots called 0xe0,0x130
     u8 unk_8[0x4];
-    Unk_DllBattle_struct_00005E64_A1 * m_c;  // +0xc, 5 fn
+    Unk_DllBattle_PokeParam * m_c;  // +0xc, 5 fn
     u8 m_10;  // +0x10, 2 fn
     u8 unk_11[0x24];
     u8 m_35;  // +0x35, 1 fn

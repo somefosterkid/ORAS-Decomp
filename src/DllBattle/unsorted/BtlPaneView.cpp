@@ -31,7 +31,7 @@ void BtlPaneView::setup_row(u32 idx) {
     sub_0036549C(&m_4, m_f4, r->m_24, 0);
 }
 
-Unk_DllBattle_EntryTable* BtlPaneView::entryTable() {
+Unk_DllBattle_PokeParam* BtlPaneView::entryTable() {
     if (m_20 == 0) {
         sub_0014EA9C(0, 0, 0);
     }
@@ -41,8 +41,8 @@ Unk_DllBattle_EntryTable* BtlPaneView::entryTable() {
 // fill gauge of the entry's HP: pane set 0x28 above half, 0x38 above a quarter, 0x48 above 0, else 0x58
 //! DllBattle:0x0009EF2C BtlPaneView::show_ratio
 void BtlPaneView::show_ratio(u32 idx) {
-    Unk_DllBattle_EntryTable* et = entryTable();
-    et->GetM0();
+    Unk_DllBattle_PokeParam* et = entryTable();
+    et->GetCore();
     u32 id = data_DllBattle_000D99FC[idx].m_0;
     f_DllBattle_0005ADD4(et, id);
     u8 cur, max;
@@ -63,8 +63,8 @@ void BtlPaneView::show_ratio(u32 idx) {
 //! DllBattle:0x0009F0CC BtlPaneView::show_hp
 void BtlPaneView::show_hp(u32 idx) {
     u32 g = g_DllBattle_104AC8.m_4;
-    Unk_DllBattle_EntryTable* et = entryTable();
-    et->GetM0();
+    Unk_DllBattle_PokeParam* et = entryTable();
+    et->GetCore();
     BtlPaneRow* tbl = data_DllBattle_000D99FC;
     BtlPaneRow* r = &tbl[idx];
     u32 id = r->m_0;
@@ -89,7 +89,7 @@ void BtlPaneView::setSlotPanes(u32 n, bool off) {
 // the twin of Unk_DllBattle_SlotFxUser::syncSlots (DllBattle 0x9D734) on this view's row table
 //! DllBattle:0x0009E9D8 BtlPaneView::syncSlots
 void BtlPaneView::syncSlots() {
-    u32 n = entryTable()->GetCount();
+    u32 n = entryTable()->GetMoveCount();
     u8 d9 = m_d9;
     bool off = false;
     if (d9 == 0) {

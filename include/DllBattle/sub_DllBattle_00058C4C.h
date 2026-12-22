@@ -3,8 +3,8 @@
 #define INCLUDE_SUB_DLLBATTLE_00058C4C_H
 
 #include "types.h"
-#include "DllBattle/Unk_DllBattle_Ret00058C4C.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
-extern "C" Unk_DllBattle_Ret00058C4C * sub_DllBattle_00058C4C(void *a0, u32 a1);
+extern "C" Unk_DllBattle_PokeParam * sub_DllBattle_00058C4C(void *a0, u32 a1);
 
 #endif

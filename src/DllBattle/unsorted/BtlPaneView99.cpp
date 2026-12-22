@@ -7,7 +7,7 @@
 #include "proto/sub_0014EA9C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
-Unk_DllBattle_EntryTable* BtlPaneView99::entryTable() {
+Unk_DllBattle_PokeParam* BtlPaneView99::entryTable() {
     if (m_20 == 0) {
         sub_0014EA9C(0, 0, 0);
     }
@@ -17,8 +17,8 @@ Unk_DllBattle_EntryTable* BtlPaneView99::entryTable() {
 // fill gauge of the entry's HP: pane set 0x24 above half, 0x34 above a quarter, 0x44 above 0, else 0x54
 //! DllBattle:0x00099980 BtlPaneView99::show_ratio
 void BtlPaneView99::show_ratio(u32 idx) {
-    Unk_DllBattle_EntryTable* et = entryTable();
-    et->GetM0();
+    Unk_DllBattle_PokeParam* et = entryTable();
+    et->GetCore();
     u32 id = data_DllBattle_000D90A0[idx].m_0;
     f_DllBattle_0005ADD4(et, id);
     u8 cur, max;
@@ -39,8 +39,8 @@ void BtlPaneView99::show_ratio(u32 idx) {
 //! DllBattle:0x00099B24 BtlPaneView99::show_hp
 void BtlPaneView99::show_hp(u32 idx) {
     u32 g = g_DllBattle_104AC8.m_4;
-    Unk_DllBattle_EntryTable* et = entryTable();
-    et->GetM0();
+    Unk_DllBattle_PokeParam* et = entryTable();
+    et->GetCore();
     u32 id = data_DllBattle_000D90A0[idx].m_0;
     u32 name = f_DllBattle_0005ADD4(et, id);
     u8 cur, max;

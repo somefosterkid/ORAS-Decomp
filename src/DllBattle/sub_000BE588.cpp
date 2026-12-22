@@ -4,8 +4,8 @@
 #include "DllBattle/Btl_CmdSkill.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
 
-u32 f_DllBattle_00051230(Btl_Mon *m, u32 k);
-bool f_DllBattle_00051254(Btl_Mon *m);
+u32 f_DllBattle_00051230(Unk_DllBattle_PokeParam *m, u32 k);
+bool f_DllBattle_00051254(Unk_DllBattle_PokeParam *m);
 void *f_DllBattle_0006FCC0(Btl_MonCtx *ctx, u32 kind, u32 c);
 void f_DllBattle_0006D88C(Btl_MonCtx *ctx, void *cmd);
 
@@ -14,7 +14,7 @@ void f_DllBattle_000BE588(u32 a, Btl_MonCtx *ctx, u32 c, u32 *d)
 {
     if (sub_DllBattle_00071668(3) == c && *d != 0) {
         u8 id = sub_DllBattle_00071668(4);
-        Btl_Mon *mon = ctx->f_DllBattle_00058C4C(id);
+        Unk_DllBattle_PokeParam *mon = ctx->f_DllBattle_00058C4C(id);
         if (f_DllBattle_00051254(mon)) {
             Btl_CmdKind3 *cmd = (Btl_CmdKind3 *)f_DllBattle_0006FCC0(ctx, 3, c);
             cmd->m_04.f_DllBattle_00051210(2, 0xd2);

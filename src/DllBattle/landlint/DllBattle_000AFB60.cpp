@@ -3,7 +3,7 @@
 #include "DllBattle/sub_DllBattle_00050DC0.h"
 #include "DllBattle/sub_DllBattle_00058C4C.h"
 #include "DllBattle/sub_DllBattle_00071668.h"
-#include "DllBattle/Unk_DllBattle_Ret00058C4C.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -18,7 +18,7 @@ extern "C" void sub_DllBattle_000AFB60(undefined4 param_1,Unk_DllBattle_ObjOwner
 {
   byte cVar1;
   uint uVar2;
-  Unk_DllBattle_Ret00058C4C *pvVar3;
+  Unk_DllBattle_PokeParam *pvVar3;
   
   uVar2 = sub_DllBattle_00071668(3);
   if (uVar2 == param_3) {

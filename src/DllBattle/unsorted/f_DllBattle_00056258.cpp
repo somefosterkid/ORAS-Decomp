@@ -6,4 +6,4 @@
 
 // bit 5 of the byte at +0x1B
 //! DllBattle:0x00056258 f_DllBattle_00056258
-bool Unk_DllBattle_EntryTable::f_DllBattle_00056258() { return m_flag; }
+bool Unk_DllBattle_PokeParam::f_DllBattle_00056258() { return m_1b_bits.m_5; }
