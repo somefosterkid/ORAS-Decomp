@@ -4,6 +4,7 @@
 #include "types.h"
 #include "MathTypes.h"
 #include "main/Vec2.h"
+#include "DllField/Unk_FieldBase_00070CA8.h"
 
 // g6t1181: an object built by DllField:0x000C3168 from the arguments of DllField:0x000B35EC (names unknown).
 // A Vec4 whose own assignment loads all four floats before storing (vldmia); copied as its Vec4 base it is ldm/stm.
@@ -43,14 +44,7 @@ struct Unk_000C3168_Mem {
     u32 m_54;
 };
 
-struct Unk_000C3168_Obj {
-    virtual void Unk0();
-    virtual void Unk1();
-    virtual void Unk2(void *arg);
-};
-
-struct Unk_000C3168 {
-    u32 m_0[6];
+struct Unk_000C3168 : Unk_FieldBase_00070CA8 {
     Unk_000C3168_Ctx *m_18;
     Unk_000C3168_Src *m_1c;
     Unk_000C3168_Obj *m_20;
@@ -72,12 +66,8 @@ struct Unk_000C3168 {
     s32 m_90;
 };
 
-extern "C" __softfp void sub_DllField_00070CA8(Unk_000C3168 *self, Unk_000C3168_Src *src, s32 a2, s32 a3,
-                                               Unk_000C3168_Mem *mem);
 extern "C" void sub_DllField_00000520(Unk_000C3168_Mem *mem, u32 size);
 extern "C" s32 sub_DllField_000005E8(s32 handle, Unk_000C3168_Vec4 *v);
-extern "C" s32 sub_DllField_00003A70(s32 id);
-extern "C" void sub_DllField_00003A78(s32 id);
 extern "C" Unk_000C3168_Obj *sub_DllField_00003CC8(Unk_000C3168_Src *src, Unk_000C3168_Mem *mem);
 
 #endif
