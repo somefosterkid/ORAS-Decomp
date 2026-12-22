@@ -7,6 +7,9 @@
 // Fields are the caller's stack words behind the pointer that it initialises for the callee or reads after
 // the call, typed as that draft's locals; the name and the field meanings are unknown: named by the callee.
 struct Unk_Rec60_0019C2C8 {
+    // g6t1340: not a POD: 0x004DCCF0 builds it in place when a callee returns it (no temporary, no copy)
+    Unk_Rec60_0019C2C8(const Unk_Rec60_0019C2C8 &);
+
     s32 m_0;
     s32 m_4;
     s32 m_8;
