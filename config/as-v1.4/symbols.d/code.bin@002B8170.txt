@@ -1,0 +1,3 @@
+# regular expression compiler: class members read from the code (include/main/RegexNfa.h, Unk_NodeRing.h)
+_ZN13RegexCloneMapC1ER9RegexListI10RegexStateEP9RegexPool = code.bin:0x002B8170
+_ZN12Unk_RingBodyD1Ev = code.bin:0x0053FEE4
