@@ -3,6 +3,7 @@
 
 struct Unk_main_Heap;
 #include "types.h"
+#include "HeapNew.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F168.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
@@ -34,6 +35,7 @@ struct Unk_DllTownmap_vtable_0000F638 {
 
 // Task whose vtable is at 0xF488: a heap at +0x20 and a worker at +0x24.
 struct Unk_DllTownmap_vtable_0000F488 : Unk_DllTownmap_vtable_0000F638 {
+    Unk_DllTownmap_vtable_0000F488(void* param);
     virtual ~Unk_DllTownmap_vtable_0000F488();
     virtual bool vf2();  // makes the worker
     virtual bool vf3(void* ctx);
@@ -43,7 +45,7 @@ struct Unk_DllTownmap_vtable_0000F488 : Unk_DllTownmap_vtable_0000F638 {
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     Unk_main_Heap* m_heap;
     Unk_DllTownmap_vtable_0000F168* m_worker24;
-    float m_f28;
+    void* m_param;  // +0x28, the constructor's parameter
 };
 
 #endif

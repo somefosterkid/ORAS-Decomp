@@ -17941,7 +17941,7 @@ DllUSGymFlight,00000278,DllField,00090290,00090338,f_DllField_00090338,anon,move
 DllUSGymFlight,00000280,code.bin,0036F28C,0036F518,sub_0036F518,anon,moved
 DllUSGymFlight,00000288,code.bin,0012BB54,0012BC9C,sub_0012BC9C,anon,shifted
 DllUSGymFlight,00000290,code.bin,00123480,001235A8,sub_001235A8,anon,moved
-DllUSGymFlight,00000298,DllField,0002B130,0002B180,f_DllField_0002B180,anon,moved
+DllUSGymFlight,00000298,DllField,0002B130,0002B180,_ZN28Unk_DllField_vtable_00107728C1EPv,anon,moved
 DllUSGymFlight,000002A0,code.bin,00108CB0,00108D40,sub_00108D40,anon,moved
 DllUSGymFlight,000002A8,DllField,0002AF40,0002AF90,f_DllField_0002AF90,anon,moved
 DllUSGymFlight,000002B0,DllField,000E5D6C,000E5E14,f_DllField_000E5E14,anon,moved
