@@ -5270,6 +5270,7 @@ where,symbol,source,key
 0x003C8BA0,sub_003C8BA0,src/main/unsorted/sub_003C8BA0.cpp,3bbcd89bf130d7cd
 0x003C8BA8,Unk_main_vtable_005DEDC0D0Ev,src/main/unsorted/DeletingDtors.cpp,d903fa2798d4ff43
 0x003C8BAC,sub_003C8BAC,src/main/generated/tiny_003.cpp,47cb787b3beac7d2
+0x003C8E84,sub_main_003C8E84,src/main/fpreg/main_003C8E84.cpp,44be0b2a224f167a
 0x003C9CF0,sub_main_003C9CF0,src/main/autoport/main_003C9A30.cpp,f79c0367aef3ba71
 0x003C9D40,sub_003C9D40,src/main/Unk_CurveDiv.cpp,6cfaa56a250fa529
 0x003CA4B8,sub_main_003CA4B8,src/main/landlint/main_003CA4B8.cpp,417d346ccd6d0037
