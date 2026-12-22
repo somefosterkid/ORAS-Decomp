@@ -86,7 +86,7 @@ struct Unk_47CF00_Set {
     Unk_47CF00_Item **m_10;
 };
 
-extern "C" void *sub_main_001235A8(u32 size, Unk_47CF00_Heap *heap);
+extern "C" void *sub_main_001235A8(u32 size, void *heap);
 //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
 extern "C" __softfp s32 sub_main_0047D044(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, f32 f);
 //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
