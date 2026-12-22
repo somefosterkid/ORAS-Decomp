@@ -9,7 +9,7 @@
 // Names guessed; only the offsets are the game's.
 class Unk_DllField_vtable_00107AB4 : public Unk_main_vtable_005D47C0 {
 public:
-    inline Unk_DllField_vtable_00107AB4(void* heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; }
+    __forceinline Unk_DllField_vtable_00107AB4(void* heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; }
     virtual ~Unk_DllField_vtable_00107AB4();
     virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
