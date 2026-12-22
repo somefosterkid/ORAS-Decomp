@@ -2,7 +2,7 @@
 #include "types.h"
 #include "DllField/FieldEvActor.h"
 
-extern "C" FieldEvActor *sub_DllField_00000BD0(FieldGameSys *sys);
+#include "proto/sub_DllField_00000BD0.h"
 
 extern "C" void sub_DllField_000E13B8(void *self, FieldCmdCtx *ctx)
 {

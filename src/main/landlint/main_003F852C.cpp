@@ -4,7 +4,7 @@
 
 extern "C" f32 sub_main_0019C730(FieldEvActor *actor);
 extern "C" f32 sub_main_0019C738(FieldEvActor *actor);
-extern "C" FieldEvActor *sub_main_004E3F90(FieldGameSys *sys);
+#include "main/sub_main_004E3F90.h"
 
 extern "C" u32 sub_main_003F852C(FieldGameSys *sys)
 {

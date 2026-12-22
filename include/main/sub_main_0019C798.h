@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" int sub_main_0019C798(s32 a0, s32 a1);
+struct FieldEvActor;
+extern "C" int sub_main_0019C798(FieldEvActor *actor, s32 a1);
 
 #endif

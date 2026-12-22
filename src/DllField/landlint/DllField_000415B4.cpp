@@ -5,7 +5,7 @@
 #include "DllField/sub_DllField_00001F00.h"
 #include "DllField/sub_DllField_00082534.h"
 
-extern "C" FieldEvActor *sub_DllField_00000BD0(FieldGameSys *sys);
+#include "proto/sub_DllField_00000BD0.h"
 
 extern "C" u32 sub_DllField_000415B4(Unk_FieldEffectCmd *cmd)
 {

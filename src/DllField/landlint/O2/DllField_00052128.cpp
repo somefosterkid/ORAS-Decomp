@@ -5,7 +5,7 @@
 #include "DllField/Unk_DllField_EffectReq_0005D008.h"
 #include "DllField/Unk_DllField_EffectSys48Holder_48.h"
 
-extern "C" int sub_DllField_00002958(Unk_DllField_EffectPark *park, int a1);
+#include "proto/sub_DllField_00002958.h"
 extern "C" int sub_DllField_0007E924(FieldCmdsBEntTable *table, int idx);
 extern "C" void sub_DllField_0007E99C(FieldCmdsBEntTable *table, u32 idx);
 

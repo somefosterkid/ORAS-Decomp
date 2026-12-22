@@ -1,3 +1,4 @@
+//@flags: O2
 //! DllField:0x0004B3A4 sub_DllField_0004B3A4
 #include "types.h"
 #include "DllField/Unk_FieldEffectCmd.h"
