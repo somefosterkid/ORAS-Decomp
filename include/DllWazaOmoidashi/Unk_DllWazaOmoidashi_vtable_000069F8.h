@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLWAZAOMOIDASHI_VTABLE_000069F8_H
 #define INCLUDE_UNK_DLLWAZAOMOIDASHI_VTABLE_000069F8_H
 
@@ -14,6 +14,14 @@ struct Unk_DllWazaOmoidashi_vtable_000069F8_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
+    u8 pad_4[0x90];
+    s32 m_94;  // +0x94, landlint_m2c owner fold
+    s32 m_98;  // +0x98, landlint_m2c owner fold
+    u8 pad_9C[0x18];
+    u8 m_b4;  // +0xb4, landlint_m2c owner fold
+    u8 pad_B5[0x3];
+    u8 m_b8;  // +0xb8, landlint_m2c owner fold
+    u8 pad_B9[0x3];
 };
 
 // module DllWazaOmoidashi; vtable of 12 slots
