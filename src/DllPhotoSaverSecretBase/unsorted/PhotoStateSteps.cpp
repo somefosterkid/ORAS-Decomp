@@ -55,8 +55,8 @@ bool PhotoSteps::vf5() {
 bool PhotoSteps::vf2() {
     switch (m_4) {
     case 0:
-        m_48 = (Poly*)new (sub_001235A8(0xc, (void*)m_40)) Unk_main_vtable_005DE60C(m_40);
-        m_4c = (Poly*)new (sub_001235A8(0xc, (void*)m_44)) Unk_main_vtable_005DE60C(m_44);
+        m_48 = (Poly*)new (sub_001235A8(0xc, (Unk_main_Heap*)m_40)) Unk_main_vtable_005DE60C(m_40);
+        m_4c = (Poly*)new (sub_001235A8(0xc, (Unk_main_Heap*)m_44)) Unk_main_vtable_005DE60C(m_44);
         sub_DllPhotoSaverSecretBase_000001E0(&m_28, m_40, m_44, m_48, m_4c);
         m_50 = 0xFFFFFFFF;
         m_54 = 0;

@@ -1,25 +1,13 @@
 #ifndef UNK_DLLSANGOZUKAN_VTABLE_00030BE8_H
 #define UNK_DLLSANGOZUKAN_VTABLE_00030BE8_H
 #include "types.h"
+#include "HeapNew.h"
 
 #include "Unk_DllSangoZukan_vtable_00030A5C.h"
 #include "main/BloomFilter.h"
 
 // Host object at +8: only its vtable slot 13 (+0x34) is used here.
-struct Unk_ZukanScreenHost {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual int vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+struct Unk_ZukanScreenHost : public Unk_main_Heap {
     virtual u32 vf13();
 };
 
@@ -58,7 +46,7 @@ struct Unk_DllSangoZukan_vtable_00030BE8 {
     virtual void vf16();  // slot 16 (typeinfer: vtable of 17 slots in the binary)
     u8 m_flag4;
     u8 unk_5[3];
-    Unk_ZukanScreenHost* m_host;  // +0x8
+    Unk_ZukanScreenHost *m_host;  // +0x8
     void* m_heap;  // +0xc
     u32 m_10;
     u32 m_14;

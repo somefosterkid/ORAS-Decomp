@@ -90,7 +90,7 @@ extern "C" void *sub_main_001129FC(void *, void *);
 extern "C" s32 sub_main_003B662C(void *);
 extern "C" s32 sub_main_004D3964(void *, s32);
 //! 0x0045C934 sub_main_0045C934
-extern "C" void sub_main_0045C934(s32 arg0, void *arg1) {
+extern "C" void sub_main_0045C934(s32 arg0, Unk_main_Heap *arg1) {
     u8 *temp_r0;
     void *var_r4;
 

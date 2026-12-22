@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
+struct Unk_main_Heap;
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 void f_DllPssConfig_000003E8(void* allocation);
@@ -98,7 +99,7 @@ struct Unk_DllPssConfig_vtable_000023D4 : Unk_DllPssConfig_vtable_00002400 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf5();
-    void* m_20;
+    Unk_main_Heap *m_20;
     Unk_DllPssConfig_vtable_0000230C* m_24;
     Unk_PssConfig_Source* m_28;
     Unk_DllPssConfig_vtable_000023D4(Unk_PssConfig_Source* src);

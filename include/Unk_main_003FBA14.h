@@ -2,10 +2,10 @@
 #define UNK_MAIN_003FBA14_H
 
 #include "types.h"
+#include "HeapNew.h"
 
 // g6t1186: event setup seen from 0x003FBA14. Names unknown.
-class Unk_47CF00_Heap;
-typedef Unk_47CF00_Heap Unk_3FBA_Heap;   // g6t1191: the heap of 001235A8
+typedef Unk_main_Heap Unk_3FBA_Heap;   // g6t1191: the heap of 001235A8
 
 struct Unk_3FBA_Mgr;
 
@@ -39,7 +39,7 @@ struct Unk_3FBA_Event {
 };
 
 extern "C" Unk_3FBA_Heap *sub_main_0012BC9C(Unk_3FBA_Mgr *mgr);
-extern "C" void *sub_main_001235A8(u32 size, void *heap);
+extern "C" void *sub_main_001235A8(u32 size, Unk_main_Heap *heap);
 extern "C" Unk_3FBA_Event *sub_main_003D098C(void *mem, Unk_3FBA_Heap *heap);
 extern "C" void sub_main_00108D40(Unk_3FBA_Mgr *mgr, Unk_3FBA_Event *event);
 extern "C" void sub_main_0050630C(u32 *p, s32 n);
