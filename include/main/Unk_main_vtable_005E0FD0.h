@@ -21,16 +21,7 @@ struct Unk_main_vtable_005E0FD0_Source {
 
 // the base (vtable 005E0FD0)
 struct Unk_main_vtable_005E0FD0 {
-    virtual ~Unk_main_vtable_005E0FD0()
-    {
-        m_source = 0;
-        m_value8 = -1;
-        m_state = 0;
-        m_flag = 0;
-        m_valueC = 0;
-        m_pair.m_first = 0;
-        m_pair.m_second = 0;
-    }
+    virtual ~Unk_main_vtable_005E0FD0();
     virtual bool vf2();
     virtual void vf3();
     virtual void vf4();

@@ -3094,7 +3094,7 @@ DllContest,000001B0,DllBattle,0002E1C8,0002D68C,f_DllBattle_0002D68C,anon,moved
 DllContest,000001B8,DllBattle,0002E908,0002DDCC,f_DllBattle_0002DDCC,anon,moved
 DllContest,000001C0,code.bin,00123480,001235A8,sub_001235A8,anon,moved
 DllContest,000001C8,code.bin,00112098,00112090,Unk_main_vtable_005DE60CC2Ej,anon,moved
-DllContest,000001D0,DllBattle,0002E9F4,0002DEB8,Unk_DllBattle_vtable_000E5474D2Ev,anon,moved
+DllContest,000001D0,DllBattle,0002E9F4,0002DEB8,_ZN29Unk_DllBattle_vtable_000E5474D1Ev,anon,moved
 DllContest,000001D8,DllBattle,0007C300,0007C6A0,f_DllBattle_0007C6A0,anon,moved
 DllContest,000001E0,DllBattle,0007C2EC,0007C68C,f_DllBattle_0007C68C,anon,moved
 DllContest,000001E8,code.bin,00301FBC,003016E0,sub_003016E0,anon,moved
