@@ -92,7 +92,7 @@ extern "C" s32 sub_DllUSSecretBase_000003C0(...);
 
 
 
-extern "C" void sub_DllUSSecretBase_000090B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void sub_DllUSSecretBase_000090B0(const Unk_DllUSSecretBase_LayoutOwner *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r0;
     s32 temp_r4;
     s32 temp_r5;

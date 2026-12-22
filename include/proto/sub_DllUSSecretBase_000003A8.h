@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_DLLUSSECRETBASE_000003A8_H
 
 #include "types.h"
+#include "DllUSSecretBase/Unk_DllUSSecretBase_LayoutOwner.h"
 
-extern "C" s32 sub_DllUSSecretBase_000003A8(s32 a0, s32 a1);
+extern "C" s32 sub_DllUSSecretBase_000003A8(Unk_DllUSSecretBase_Layout *a0, s32 a1);
 
 #endif
