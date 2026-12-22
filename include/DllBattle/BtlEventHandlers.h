@@ -151,14 +151,6 @@ struct Btl_RequestBits : Btl_Request {  // types 0x1a, 0x1b
     u8 unk_9;
 };
 
-// what a side has in effect (guess)
-struct Btl_SideState {
-    u32 unk_0;
-    u8 unk_4[0xc];
-    u32 unk_10;
-    u8 unk_14[0xfc];
-};
-
 struct Btl_RequestMessage : Btl_Request {
     Btl_Text text;
     u8 unk_14[0x38];
@@ -404,7 +396,6 @@ void f_DllBattle_0007CBA0(u32* value, u8 by);
 u32 f_DllBattle_0001E624(Btl_MonCtx* flow);
 u32 f_DllBattle_00001ED8(u32 item);
 extern u8 data_DllBattle_000DCDE2[];
-extern Btl_SideState data_DllBattle_00011C34[];
 extern u16 data_DllBattle_000DEB9C[];
 extern u8 data_DllBattle_000DCDF2[];
 extern u16 data_DllBattle_000DED18[];
