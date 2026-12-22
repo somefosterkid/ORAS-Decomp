@@ -10,6 +10,7 @@ struct Unk_Rec6_DllUSAreaFriendShip_00000278 {
     u16 m_0[2];
     u8 m_4;
     u8 m_5;
+    u32 m_8;
 };
 
 #endif
