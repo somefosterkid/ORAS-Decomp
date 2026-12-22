@@ -1,10 +1,8 @@
-// g6t1200: hand-edited; typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLWAZAOBOE_VTABLE_0000797C_H
 #define INCLUDE_UNK_DLLWAZAOBOE_VTABLE_0000797C_H
 
 #include "types.h"
-#include "DllWazaOboe/Unk_DllWazaOboe_vtable_000079F0.h"
-#include "Unk_main_LytUtil.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllWazaOboe_vtable_0000797C_Poly {
@@ -21,11 +19,14 @@ struct Unk_DllWazaOboe_vtable_0000797C_Poly {
 // RTTI: ...::LowerContest
 //   base app::wazaoboe::Base at +0x0 (Unk_DllWazaOboe_vtable_000079F0)
 //   base app::util::LytUtil at +0x1c
-class Unk_DllWazaOboe_vtable_0000797C : public Unk_DllWazaOboe_vtable_000079F0, public Unk_main_LytUtil {  // g6t1200: hand-edited, LytUtil at +0x1c
+class Unk_DllWazaOboe_vtable_0000797C {
 public:
     virtual ~Unk_DllWazaOboe_vtable_0000797C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
+    u8 unk_4[0x10];
+    u32 m_14;  // +0x14, 1 fn
+    u8 unk_18[0xc];
     void * m_24;  // +0x24, 3 fn
     void * m_28;  // +0x28, 2 fn
     u32 m_2c;  // +0x2c, 1 fn
