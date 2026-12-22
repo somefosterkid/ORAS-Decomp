@@ -97,8 +97,8 @@ extern "C" void sub_main_004D2E34(u8 *arg0) {
     s32 temp_r6;
     s8 temp_r4;
 
-    temp_r6 = sub_main_00153318(M2C_FIELD(arg0, s32 *, 0xC));
-    temp_r5 = sub_main_001532E0(M2C_FIELD(arg0, s32 *, 0xC));
+    temp_r6 = sub_main_00153318(M2C_FIELD(arg0, void **, 0xC));
+    temp_r5 = sub_main_001532E0(M2C_FIELD(arg0, void **, 0xC));
     temp_r4 = sub_main_0014FD54(arg0);
     sub_main_0016886C(temp_r6, temp_r5);
     sub_main_00168A28((temp_r4 & 0xff));

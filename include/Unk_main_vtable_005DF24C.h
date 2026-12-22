@@ -14,6 +14,8 @@ struct Unk_main_vtable_005DF24C_Poly {
     virtual void vf3();
     virtual void vf4(u32 a1);
     virtual void vf5(u32 a1);
+    u8 pad_4[0x4];
+    s32 m_8;  // +0x8, landlint_m2c owner fold
 };
 
 class Unk_main_vtable_005E1930;

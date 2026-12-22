@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030E7C_H
 
 #include "types.h"
+struct Unk_DllSangoZukan_vtable_00030E7C_10;
+struct Unk_DllSangoZukan_vtable_00030E7C_4;
 
 
 // module DllSangoZukan; vtable of 3 slots
@@ -13,9 +15,9 @@ public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    void * m_4;  // +0x4, 2 fn
+    Unk_DllSangoZukan_vtable_00030E7C_4 *m_4;  // +0x4, 2 fn
     u8 unk_8[0x8];
-    void * m_10;  // +0x10, 1 fn
+    Unk_DllSangoZukan_vtable_00030E7C_10 *m_10;  // +0x10, 1 fn
 };
 
 // 32-bit layout: at least 0x14 bytes (highest member seen); allocation sites disagree or are absent

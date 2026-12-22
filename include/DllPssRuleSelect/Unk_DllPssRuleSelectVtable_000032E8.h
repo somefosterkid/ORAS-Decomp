@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
+struct Unk_DllPssRuleSelectVtable_000032E8_78;
 
 // Unk_DllPssRuleSelectVtable_000032E8 (module DllPssRuleSelect, as-rev2 vtable): generated from the code of its 16 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -37,7 +38,7 @@ public:
     virtual bool Poll(void *src);  // slot 13: overrides Unk_iface_app_ui_UIInputListener (its slot 6)
     virtual void vf14();  // slot 14, DllPssRuleSelect:00001AEC
     virtual bool InputState(void *src, bool busy);  // slot 15: overrides Unk_iface_app_ui_UIInputListener (its slot 0)
-    void *m_78;  // +0x78, 2 fn
+    Unk_DllPssRuleSelectVtable_000032E8_78 *m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, classgrow: game access sites
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_80;  // +0x80, 4 fn, slots called: 0x4
     u8 unk_84[0x31];

@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+struct Unk_DllFieldEventPlayer_vtable_000043C0_20;
 
 
 // module DllFieldEventPlayer; vtable of 6 slots
@@ -19,7 +20,7 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
-    void * m_20;  // +0x20, 1 fn
+    Unk_DllFieldEventPlayer_vtable_000043C0_20 *m_20;  // +0x20, 1 fn
     void * m_24;  // +0x24, 1 fn
 };
 

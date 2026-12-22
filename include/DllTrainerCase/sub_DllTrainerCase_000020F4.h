@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllTrainerCase_000020F4(s32 a0, s32 a1);
+extern "C" s32 sub_DllTrainerCase_000020F4(void *a0, s32 a1);
 
 #endif

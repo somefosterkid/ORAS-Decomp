@@ -9,11 +9,11 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_main_00153260(s32);
+extern "C" s32 sub_main_00153260(void *);
 #include "proto/sub_main_001532E0.h"
 #include "main/sub_main_00153318.h"
-extern "C" s32 sub_main_0016BBF0(s32);
-extern "C" s32 sub_main_00176F04(s32);
+extern "C" s32 sub_main_0016BBF0(void *);
+extern "C" s32 sub_main_00176F04(void *);
 
 
 

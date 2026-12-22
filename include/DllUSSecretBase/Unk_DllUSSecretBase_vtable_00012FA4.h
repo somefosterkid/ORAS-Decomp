@@ -26,6 +26,7 @@ public:
     u8 m_5b;  // +0x5b, 1 fn
     u8 unk_5C[0x80];
     u8 m_dc;  // +0xdc, 3 fn
+    u8 pad_DD[0x3];
 };
 
 // 32-bit layout: at least 0xdd bytes (highest member seen); allocation sites disagree or are absent

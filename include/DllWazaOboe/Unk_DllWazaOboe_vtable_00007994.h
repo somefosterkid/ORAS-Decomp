@@ -15,7 +15,7 @@ public:
     virtual ~Unk_DllWazaOboe_vtable_00007994();  // slots 0,1 (D1,D0), DllWazaOboe:00002554
     virtual void vf2();  // slot 2, DllWazaOboe:000022AC
     virtual void vf3();  // slot 3, DllWazaOboe:00002258
-    u32 m_24;  // +0x24, handle
+    void *m_24;  // +0x24, handle
     u32 m_28;  // +0x28, handle
     u32 m_2c[6];  // +0x2c, handles released by the destructor
     u8 unk_44[0x4];

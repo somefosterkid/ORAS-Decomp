@@ -27,19 +27,19 @@ extern "C" void sub_DllField_0006C308(Unk_DllField_vtable_0010B094 *param_1)
     uVar3 = 0;
   }
   if ((uVar1 & uVar3) == 0) {
-    sub_DllField_000008A0(*(u32 *)(param_1->unk_20 + 0x5c),3,1);
+    sub_DllField_000008A0(*(void **)(param_1->unk_20 + 0x5c),3,1);
     sub_DllField_00000710(*(u32 *)(param_1->unk_20 + 0x5c),3,0);
   }
   else {
-    sub_DllField_00003A00(*(u32 *)(param_1->unk_20 + 0x5c), 3, 1);
+    sub_DllField_00003A00(*(void **)(param_1->unk_20 + 0x5c), 3, 1);
     sub_DllField_00000710(*(u32 *)(param_1->unk_20 + 0x5c),3,1);
   }
   if (uVar1 != 0) {
-    sub_DllField_00003A00(*(u32 *)(param_1->unk_20 + 0x5c), 2, 1);
+    sub_DllField_00003A00(*(void **)(param_1->unk_20 + 0x5c), 2, 1);
     sub_DllField_00000710(*(u32 *)(param_1->unk_20 + 0x5c),2,1);
     return;
   }
-  sub_DllField_000008A0(*(u32 *)(param_1->unk_20 + 0x5c),2,1);
+  sub_DllField_000008A0(*(void **)(param_1->unk_20 + 0x5c),2,1);
   sub_DllField_00000710(*(u32 *)(param_1->unk_20 + 0x5c),2,0);
   return;
 }
