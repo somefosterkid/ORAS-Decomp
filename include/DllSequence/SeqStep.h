@@ -69,4 +69,9 @@ struct SeqStepMode {
     s8 m_28;
 };
 
+// 16-byte block passed by value (r0-r3) to sub_DllSequence_00000468
+struct SeqWords4 {
+    u32 w[4];
+};
+
 #endif
