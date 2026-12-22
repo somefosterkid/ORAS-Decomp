@@ -26,8 +26,27 @@ struct Unk_DllBoxBrowseParent {
     Unk_DllBoxBrowseTask *m_28;
 };
 
+struct Unk_DllBoxBrowseUi : Unk_DllBoxUiCtx {
+    u8 pad_08[0xC];
+    void *m_14;     // layout the panes are set on
+};
+
+// loader of the tray icons (the dispatcher of DllBox/Unk_DllBoxDispatch.h with
+// the two words at +0xC named; fold the two together)
+struct Unk_DllBoxBrowseIcons {
+    u8 pad_00[0xC];
+    s32 m_0c;       // tray being loaded
+    u32 m_10;       // slots still to load, 5 bits each (slot + 1)
+    u8 pad_14[8];
+};
+
+struct Unk_DllBoxBrowseRec {
+    u32 m_00;       // image id
+    u32 m_04;       // pane
+};
+
 struct Unk_DllBoxBrowseWork {
-    Unk_DllBoxUiCtx *m_00;
+    Unk_DllBoxBrowseUi *m_00;
     Unk_DllBoxBrowseParent *m_04;
     u8 m_08[0x4F4];
     u8 m_4fc;       // picked slot
@@ -35,7 +54,7 @@ struct Unk_DllBoxBrowseWork {
     u8 pad_4fe[3];
     u8 m_501;
     u8 pad_502[2];
-    Unk_DllBoxDispatch m_504;
+    Unk_DllBoxBrowseIcons m_504;
     Unk_DllBoxSink *m_520;
     u8 pad_524[4];
     u16 m_528;      // cursor tray
