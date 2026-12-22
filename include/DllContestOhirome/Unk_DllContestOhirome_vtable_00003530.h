@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLCONTESTOHIROME_VTABLE_00003530_H
 
 #include "types.h"
+struct Unk_DllContestOhirome_vtable_00003530_C;
+struct Unk_DllContestOhirome_vtable_00003530_4;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestOhirome_vtable_00003530_Poly {
@@ -22,9 +24,9 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
-    void * m_4;  // +0x4, 3 fn
+    Unk_DllContestOhirome_vtable_00003530_4 *m_4;  // +0x4, 3 fn
     u8 unk_8[0x4];
-    void * m_c;  // +0xc, 3 fn
+    Unk_DllContestOhirome_vtable_00003530_C *m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 1 fn
     void * m_14;  // +0x14, 2 fn
     void * m_18;  // +0x18, 1 fn

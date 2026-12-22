@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllKawaigariArrange_00001708_temp_r4_C {
     u8 pad_0[4];
-    s32 m_4;
+    void *m_4;
 };
 
 #endif

@@ -3,15 +3,16 @@
 #define INCLUDE_UNK_DLLBOX_STRUCT_0000CE78_H
 
 #include "types.h"
+struct Unk_DllBox_struct_0000CE78_14;
 
 struct Unk_DllBox_struct_0000CE78 {
     u32 m_0;  // +0x0, classgrow: game access sites
-    s32 m_4;
+    void *m_4;
     void *m_8;  // +0x8, classgrow: game access sites
     u8 m_c;  // +0xc, classgrow: game access sites
     u8 unk_D[0x3];
     u32 m_10;  // +0x10, classgrow: game access sites
-    u32 m_14;  // +0x14, landlint_m2c owner fold
+    Unk_DllBox_struct_0000CE78_14 *m_14;  // +0x14, landlint_m2c owner fold
     void *m_18;  // +0x18, classgrow: game access sites
     void *m_1c;  // +0x1c, classgrow: game access sites
     u16 m_20;  // +0x20, classgrow: game access sites
