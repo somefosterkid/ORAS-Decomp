@@ -31,7 +31,7 @@ public:
     virtual void vf4();  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
-    u32 m_20;  // +0x20, 3 fn
+    void *m_20;  // +0x20, 3 fn
     Unk_DllColosseum_vtable_000069FC_Poly *m_24;  // +0x24, 5 fn, slots called 0x20
     f32 m_28;  // +0x28, 1 fn
 };
