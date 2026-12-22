@@ -9,6 +9,7 @@
 struct Unk_Rec60_0019C2C8 {
     // g6t1340: not a POD: 0x004DCCF0 builds it in place when a callee returns it (no temporary, no copy)
     Unk_Rec60_0019C2C8(const Unk_Rec60_0019C2C8 &);
+    Unk_Rec60_0019C2C8() {}  // locals of 0x004DC028 and 0x004DCAD4 are declared without a value
 
     s32 m_0;
     s32 m_4;
