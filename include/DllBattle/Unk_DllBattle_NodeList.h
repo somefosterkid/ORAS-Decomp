@@ -22,7 +22,9 @@ struct Unk_DllBattle_Node {
 // A global holding the head of a node list at +0x60 (names guessed).
 struct Unk_DllBattle_ItemTable;
 struct Unk_DllBattle_NodeMgr {
-    u8 m_pad00[0x54];
+    u8 m_pad0[0x1];
+    s8 m_1;  // +0x1, landlint_m2c owner fold
+    u8 m_pad2[0x52];
     u32 m_54;
     void *m_58;  // +0x58, landlint_m2c owner fold
     Unk_DllBattle_ItemTable *m_items;   // +0x5c (g6t963): first argument of the 0x3C0 item-attribute import
