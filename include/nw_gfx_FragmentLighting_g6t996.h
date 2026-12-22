@@ -47,12 +47,14 @@ struct MaterialColorData {
     u8 m_Pad00[0x10];
     FloatColor4 m_Constant1;   // +0x10
     FloatColor4 m_Constant0;   // +0x20
-    u8 m_Pad30[0x80];
+    u8 m_Pad30[0x20];
+    FloatColor4 m_Constants[6];   // +0x50: the constant colours of the combiner stages
     u32 m_Emission;            // +0xb0
     u32 m_Ambient;             // +0xb4
     u32 m_Diffuse;             // +0xb8
     u32 m_Specular0;           // +0xbc
     u32 m_Specular1;           // +0xc0
+    u32 m_ConstantWords[6];    // +0xc4: m_Constants packed to 8-bit RGBA
 };
 
 // one 8-bit channel times another, as the hardware's 10-bit fraction: (2a + 1)(2b + 1) / 1024
