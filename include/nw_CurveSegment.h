@@ -109,4 +109,15 @@ struct nw_CurveKey32B {
     s32 Slope() const { return (m_slopeHi << 4) + (m_mid >> 4); }
 };
 
+// Curve with its keys inline (code.bin 0x0054B75C..0x0054BDF4: value at a frame, one function per key format).
+template <class K>
+struct nw_KeyTrack {
+    u16 m_count;
+    u8 m_unk2[6];
+    f32 m_scale;
+    f32 m_offset;
+    f32 m_frameScale;
+    K m_keys[1];
+};
+
 #endif
