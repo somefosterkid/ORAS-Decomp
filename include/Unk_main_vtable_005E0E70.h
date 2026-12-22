@@ -66,7 +66,7 @@ public:
     u8 unk_10D4[0x8];
     void * m_10dc;  // +0x10dc, 2 fn
     u32 m_10e0;  // +0x10e0, 2 fn
-    u32 (Unk_main_vtable_005E0E70::*m_10e4)();  // +0x10e4, 4 fn: pointer to member function {ptr, adj} (g6t861: 0x0046B180/0x0046B5BC/0x0046B5F4/0x004F0EB4 call it; 8 bytes here, 16 on a 64-bit host)
+    u32 (Unk_main_vtable_005E0E70::*m_10e4)(int);  // +0x10e4, 4 fn: pointer to member function {ptr, adj} (g6t861: 0x0046B180/0x0046B5BC/0x0046B5F4/0x004F0EB4 call it; 8 bytes here, 16 on a 64-bit host)
     u8 m_10ec;  // +0x10ec, 3 fn
     u8 m_10ed;  // +0x10ed, 1 fn
 };
