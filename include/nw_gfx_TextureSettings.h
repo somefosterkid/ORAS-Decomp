@@ -1,0 +1,94 @@
+// The texture settings of an nw::gfx material resource: texture coordinators, texture mappers and the combiner stages
+// of the fragment shader (from code.bin 0x00376BB4; names are ours, bit meanings from the PICA200 registers).
+#ifndef NW_GFX_TEXTURESETTINGS_H
+#define NW_GFX_TEXTURESETTINGS_H
+#include "types.h"
+#include "MathTypes.h"
+#include "nw_gfx_ResPtr.h"
+#include "nw_gfx_ResModeTarget_g6t921.h"
+
+namespace nw { namespace gfx {
+
+// how one texture unit gets its coordinates (0x58 bytes)
+struct ResTextureCoordinatorData {
+    s32 m_Source;                   // +0x00
+    s32 m_MappingMethod;            // +0x04
+    s32 m_ReferenceCamera;          // +0x08
+    s32 m_MatrixMode;               // +0x0c
+    nw::lyt::Vec2 m_Scale;          // +0x10
+    f32 m_Rotate;                   // +0x18
+    nw::lyt::Vec2 m_Translate;      // +0x1c
+    u8 m_IsDirty;                   // +0x24: m_Matrix has to be made again
+    u8 m_IsEnabled;                 // +0x25
+    u8 m_Pad26[2];
+    Mtx34 m_Matrix;                 // +0x28
+};
+struct ResTextureCoordinator { ResTextureCoordinatorData *m_Data; };
+
+// a texture; the reference kind points at the texture to use
+struct ResTextureData {
+    enum { TYPE_REFERENCE = 0x20000004 };
+    s32 m_TypeInfo;
+    u8 m_Pad04[0x1c - 0x04];
+    ResPtr<ResTextureData> m_Target;    // +0x1c: reference kind only
+    ResTextureData *Dereference() { return m_TypeInfo == TYPE_REFERENCE ? m_Target.Ptr() : this; }
+};
+struct ResTexture { ResTextureData *m_Data; };
+
+struct ResTextureMapperData : public ResSceneObjectData {
+    u8 m_Pad04[4];
+    ResPtr<ResTextureData> m_Texture;   // +0x08: always the reference kind
+    ResPtr<ResModeData> m_Sampler;      // +0x0c
+};
+struct ResTextureMapper { ResTextureMapperData *m_Data; };
+
+// one combiner stage (0x1c bytes); the words are the PICA200 TEXENV registers
+struct ResTextureCombinerData {
+    enum { SOURCE_TEXTURE0 = 3, SOURCE_TEXTURE1 = 4, SOURCE_TEXTURE2 = 5, SOURCE_CONSTANT = 14, SOURCE_PREVIOUS = 15 };
+    s32 m_Constant;                 // +0x00: which constant colour
+    u32 m_Sources;                  // +0x04: rgb 4 bits each from bit 0, alpha from bit 16
+    u8 m_Pad08[4];
+    u32 m_Operands;                 // +0x0c: rgb 4 bits each from bit 0, alpha from bit 12
+    u32 m_Combine;                  // +0x10: rgb bits 0..3, alpha bits 16..19
+    u8 m_Pad14[4];
+    u32 m_Scale;                    // +0x18: rgb bits 0..1, alpha bits 16..17
+
+    static u32 GetNibble(u32 word, s32 shift) { return (word >> shift) & 0xf; }
+    static u32 SetNibble(u32 word, s32 shift, u32 value) { return (word & ~(0xf << shift)) | ((value & 0xf) << shift); }
+
+    u32 SourceRgb(s32 i) const { return GetNibble(m_Sources, i * 4); }
+    u32 SourceAlpha(s32 i) const { return GetNibble(m_Sources, i * 4 + 16); }
+    u32 OperandRgb(s32 i) const { return GetNibble(m_Operands, i * 4); }
+    u32 OperandAlpha(s32 i) const { return GetNibble(m_Operands, i * 4 + 12); }
+    void SetSourceRgb(s32 i, u32 v) { m_Sources = SetNibble(m_Sources, i * 4, v); }
+    void SetSourceAlpha(s32 i, u32 v) { m_Sources = SetNibble(m_Sources, i * 4 + 16, v); }
+    void SetOperandRgb(s32 i, u32 v) { m_Operands = SetNibble(m_Operands, i * 4, v); }
+    void SetOperandAlpha(s32 i, u32 v) { m_Operands = SetNibble(m_Operands, i * 4 + 12, v); }
+
+    u32 CombineRgb() const { return m_Combine & 0xf; }
+    u32 CombineAlpha() const { return (m_Combine >> 16) & 0xf; }
+    void SetCombineRgb(u32 v) { m_Combine = (m_Combine & ~0xf) | (v & 0xf); }
+    void SetCombineAlpha(u32 v) { m_Combine = (m_Combine & ~0xf0000) | ((v & 0xf) << 16); }
+    u32 ScaleRgb() const { return m_Scale & 3; }
+    u32 ScaleAlpha() const { return (m_Scale >> 16) & 3; }
+    void SetScaleRgb(u32 v) { m_Scale = (m_Scale & ~3) | (v & 3); }
+    void SetScaleAlpha(u32 v) { m_Scale = (m_Scale & ~0x30000) | ((v & 3) << 16); }
+};
+
+struct ResFragmentLightingTableData;    // nw_gfx_Model_g6t888.h
+struct ResFragmentShaderData : public ResSceneObjectData {
+    u8 m_Pad04[0x28 - 0x04];
+    ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
+    ResTextureCombinerData m_Combiners[6];  // +0x2c
+    u8 m_PadD4[0xe4 - 0xd4];
+    u32 m_BufferInputs;                     // +0xe4: stages 1..4 write the combiner buffer: rgb bits 8..11, alpha 12..15
+
+    u32 BufferInputRgb(s32 stage) const { return (m_BufferInputs >> (stage + 7)) & 1; }
+    u32 BufferInputAlpha(s32 stage) const { return (m_BufferInputs >> (stage + 11)) & 1; }
+    void SetBufferInputRgb(s32 stage, u32 on) { m_BufferInputs = (m_BufferInputs & ~(1 << (stage + 7))) | ((on & 1) << (stage + 7)); }
+    void SetBufferInputAlpha(s32 stage, u32 on) { m_BufferInputs = (m_BufferInputs & ~(1 << (stage + 11))) | ((on & 1) << (stage + 11)); }
+};
+struct ResFragmentShader { ResFragmentShaderData *m_Data; };
+
+} }
+#endif
