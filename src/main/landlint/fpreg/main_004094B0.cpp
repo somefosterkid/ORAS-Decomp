@@ -3,7 +3,7 @@
 #include "types.h"
 #include "InlineCopy.h"
 #include "main/Unk_EntryTable_004094B0.h"
-extern "C" void sub_0014EA9C(u32 a, u32 b, u32 c);
+#include "proto/sub_0014EA9C.h"
 
 extern "C" void sub_main_004094B0(Unk_Entry_004094B0 *entries, u32 index, const f32 *src)
 {
