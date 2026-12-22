@@ -74,7 +74,10 @@ struct Btl_RequestCondition : Btl_Request {
     u8 unk_D;
     u8 unk_E;
     u8 unk_F;  // the pokemon
-    u32 unk_10;
+    union {
+        u32 unk_10;
+        u8 unk_10_byte;  // some handlers store the low byte only
+    };
     Btl_Text text;
 };
 
@@ -349,6 +352,7 @@ u32 f_DllBattle_00050780(Unk_DllBattle_PokeParam* pokemon);
 u32 f_DllBattle_000655BC(u32 type, u32 value);
 void f_DllBattle_000C4D28(Btl_MonCtx* flow, u8* kind, u8* value);
 extern u16 data_DllBattle_000DED18[];
+extern u16 data_DllBattle_000DED28[];
 }
 
 #endif
