@@ -65,7 +65,6 @@ public:
     void* m_4;
     u32 m_8;
     Unk_DllSparring_Owned* m_owned0C;
-    u8 unk_10[0x98];    // g6t1167: derived sizes (operator new 0xB0/0xB8/0x12C) and their members start at 0xA8
 };
 
 // Inline for the derived destructors (the game's copy folds it in); the sources that
