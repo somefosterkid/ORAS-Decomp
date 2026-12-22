@@ -3,10 +3,11 @@
 
 #include "types.h"
 #include "nw_ut_MoveArray_g6t697.h"
+#include "iface/Unk_iface_nw_gfx_GfxObject.h"
 
 // nw::gfx::ParticleCollection (RTTI; base nw::gfx::GfxObject at +0x0). Layout from the destructors and from the factory
 // that ends at 0x00301D14 (Rev 2), names are ours. unk_ pads are bytes neither of them touches.
-class Unk_main_vtable_005DB940 {
+class Unk_main_vtable_005DB940 : public Unk_iface_nw_gfx_GfxObject {
 public:
     enum { STREAM_COUNT = 16 };
 
@@ -21,8 +22,6 @@ public:
         void *m_back;   // +0x4
     };
 
-    // The object lies in memory of its allocator and is given back there, so the class's own delete does nothing.
-    static void operator delete(void *) {}
     virtual ~Unk_main_vtable_005DB940();  // slots 0,1
     virtual void vf2();  // slot 2
 
