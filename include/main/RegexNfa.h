@@ -74,6 +74,7 @@ bool sub_main_002B7F00(RegexCloneMap& map, RegexIter<RegexState>& out, RegexIter
 RegexIter<RegexClonePair> sub_main_002B8128(RegexCloneMap& map, RegexIter<RegexState> from);
 bool sub_main_0053FD18(Unk_RingBody& to, const Unk_RingBody& from, RegexIter<RegexState> target, RegexPool* pool);
 void sub_main_0053FE64(Unk_RingBody& body, RegexIter<RegexState> target);
+void sub_main_0053FE90(Unk_RingBody& body, RegexIter<RegexState> target, RegexPool* pool);
 void sub_main_0053FEA8(Unk_RingBody& body, RegexIter<RegexState> target, u16 c);
 }
 

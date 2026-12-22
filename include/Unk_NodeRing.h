@@ -195,6 +195,9 @@ struct Unk_RingBody {
     RegexList<RegexRange> m_ranges;
 };
 
+// The name older drafts use for a state's list of transitions.
+typedef RegexList<Unk_RingBody> Unk_RingOwner;
+
 RegexIter<Unk_RingBody> f_NodeRing_Insert_0053FF40(RegexList<Unk_RingBody>& list);
 
 #endif
