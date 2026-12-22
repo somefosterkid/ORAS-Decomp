@@ -12,13 +12,19 @@ struct GymFlightBlock {
     void *m_8;
     void *m_c;
 };
+struct GymFlightCellPair {
+    GymFlightCell a, b;
+};
+inline bool PairHas(GymFlightCellPair p, s32 x, s32 z) {
+    return (p.a.x == x && p.a.z == z) || (p.b.x == x && p.b.z == z);
+}
 struct GymFlightActor {
     u8 unk_0[0xc];
     void *m_c;
 };
 struct GymFlightRoute {
-    s8 m_next[16];
-    u8 unk_10[0xa4];
-    GymFlightCell m_entry[2];  // +0xb4
+    u8 unk_0[0xa4];
+    GymFlightCellPair m_entry;  // +0xa4: the two cells that lead onto a resting type-3 block
+    GymFlightCellPair m_exit;   // +0xb4
 };
 #endif
