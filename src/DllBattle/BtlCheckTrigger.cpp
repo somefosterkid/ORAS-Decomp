@@ -20,7 +20,7 @@ void f_DllBattle_00050B84(Unk_000508A8 *self, Unk_DllBattle_AbilityCtx *ctx, u32
         return;
     bool hit;
     Unk_DllBattle_AbilityCtx* a_27 = ctx;
-    BtlRewardMon *mon = (BtlRewardMon *)sub_DllBattle_00058C4C(a_27, side);
+    Unk_DllBattle_PokeParam *mon = (Unk_DllBattle_PokeParam *)sub_DllBattle_00058C4C(a_27, side);
     switch (kind) {
     case 0x27:
         hit = sub_DllBattle_0007399C(mon) != 0 || f_DllBattle_0005BCEC(mon, 6) != 0;

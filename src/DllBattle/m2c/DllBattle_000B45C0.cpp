@@ -95,7 +95,7 @@ extern "C" u8 *sub_DllBattle_0006FCC0(...);
 
 
 extern "C" void sub_DllBattle_000B45C0(s32 arg0, void *arg1, s8 arg2) {
-    Unk_DllBattle_Ret00058C4C *temp_r7;
+    Unk_DllBattle_PokeParam *temp_r7;
     u8 *temp_r0;
 
     if (sub_DllBattle_00071668(3) == arg2) {

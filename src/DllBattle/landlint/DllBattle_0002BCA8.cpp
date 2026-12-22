@@ -2,7 +2,7 @@
 #include "types.h"
 #include "proto/sub_DllBattle_000009A0.h"
 #include "DllBattle/sub_DllBattle_0007A934.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -21,7 +21,7 @@ extern "C" void sub_DllBattle_0002BCA8(u8 *param_1,undefined4 param_2)
   int iVar4;
   int iVar5;
   
-  f_DllBattle_00063F7C(*(Unk_DllBattle_struct_00005E64_A1 **)(param_1 + 0xc));
+  f_DllBattle_00063F7C(*(Unk_DllBattle_PokeParam **)(param_1 + 0xc));
   uVar1 = sub_DllBattle_0007A934(*(Unk_DllBattle_PokeParam **)(param_1 + 0xc),0xe);
   piVar2 = *(int **)(param_1 + 4);
   iVar3 = piVar2[0x78];

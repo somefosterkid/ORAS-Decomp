@@ -2,8 +2,9 @@
 #define G6_UNK_DLLBATTLE_FLOW_0002BCB0_A0_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
-class Unk_DllBattle_struct_00005E64_A1;
+class Unk_DllBattle_PokeParam;
 
 // g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 2BE20/0 2BCB0/0 647F4/0 2C4A4/0 64950/0
@@ -11,7 +12,7 @@ struct Unk_DllBattle_flow_0002BCB0_A0 {
     void *m_0;  // fieldinfer: was s32, 1 fn (asm)
     void *m_4;  // fieldinfer: was s32, 2 fn (asm)
     void *m_8;  // fieldinfer: was s32, 1 fn (asm)
-    Unk_DllBattle_struct_00005E64_A1 *m_c;  // fieldinfer: was s32, 3 fn (asm)
+    Unk_DllBattle_PokeParam *m_c;  // fieldinfer: was s32, 3 fn (asm)
     u8 m_pad0[0xC];
     s32 m_1c;
     u8 m_pad1[0x4];

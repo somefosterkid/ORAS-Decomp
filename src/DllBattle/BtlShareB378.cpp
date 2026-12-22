@@ -9,8 +9,8 @@ u32 f_DllBattle_00071668(u8 key);
 void f_DllBattle_000BB378(u32 unused, Btl_MonCtx* ctx, u8 c) {
     if (f_DllBattle_00071668(3) == c) {
         u8 b = f_DllBattle_00071668(6);
-        Btl_Mon* ma = ctx->f_DllBattle_00058C4C(c);
-        Btl_Mon* mb = ctx->f_DllBattle_00058C4C(b);
+        Unk_DllBattle_PokeParam* ma = ctx->f_DllBattle_00058C4C(c);
+        Unk_DllBattle_PokeParam* mb = ctx->f_DllBattle_00058C4C(b);
         u32 va = f_DllBattle_0007A934(ma, 0xd);
         u32 vb = f_DllBattle_0007A934(mb, 0xd);
         u32 avg = (va + vb) >> 1;

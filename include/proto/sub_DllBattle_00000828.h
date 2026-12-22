@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBattle_00000828(s32 a0, s32 a1);
+struct Unk_main_vtable_005DE89C;    // pml::pokepara::PokemonParam
+extern "C" s32 sub_DllBattle_00000828(Unk_main_vtable_005DE89C *a0, s32 a1);
 
 #endif

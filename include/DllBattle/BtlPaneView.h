@@ -2,6 +2,7 @@
 #define INCLUDE_DLLBATTLE_BTLPANEVIEW_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/BtlSlotFx.h"
 
 class Unk_KgSlotSet;
@@ -46,7 +47,7 @@ struct BtlPaneView {
     u8 m_padF8[4];
     void* m_fc;
     void setup_row(u32 idx);
-    Unk_DllBattle_EntryTable* entryTable();
+    Unk_DllBattle_PokeParam* entryTable();
     void show_ratio(u32 idx);
     void show_hp(u32 idx);
     void syncSlots();

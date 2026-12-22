@@ -20,8 +20,8 @@ void f_DllBattle_000C96C4(u32 a, Btl_MonCtx* ctx, u32 id) {
         u32 n = sub_DllBattle_0004FB5C(ctx, flags | 0x400, ids);
         for (u32 i = 0; i < n; i = (i + 1) & 0xff) {
             if (ids[i] != id) {
-                Btl_Mon* m = ctx->f_DllBattle_00058C4C(ids[i]);
-                if (f_DllBattle_0007399C((Unk_DllBattle_Record*)m) && (sub_DllBattle_00050034(0x1e) || f_DllBattle_00050028(ctx, 1))) {
+                Unk_DllBattle_PokeParam* m = ctx->f_DllBattle_00058C4C(ids[i]);
+                if (f_DllBattle_0007399C((Unk_DllBattle_PokeParam*)m) && (sub_DllBattle_00050034(0x1e) || f_DllBattle_00050028(ctx, 1))) {
                     Btl_RecEvent0A* r = (Btl_RecEvent0A*)sub_DllBattle_0006FCC0(ctx, 0xa, id);
                     r->m_11 = 1;
                     r->m_0 |= 0x2800000;

@@ -19,7 +19,7 @@ void sub_DllBattle_000C0C84(void* arg0, void* arg1, u32 arg2, u32* arg3) {
     if (sub_DllBattle_0007AB48(arg1, sub_DllBattle_0007A770(arg2)) > 1) {
         if (sub_DllBattle_00071668(3) == arg2) {
             u32 v = sub_DllBattle_00071668(6) & 0xff;
-            Unk_DllBattle_Ret00058C4C* r = sub_DllBattle_00058C4C(arg1, v);
+            Unk_DllBattle_PokeParam* r = sub_DllBattle_00058C4C(arg1, v);
             if (sub_DllBattle_00063DCC(r) == 0 && sub_DllBattle_00050754(r, 1) == 0) {
                 u8* p = sub_DllBattle_0006FCC0(arg1, 3, arg2);
                 sub_DllBattle_00051210(p + 4, 2, 0x41A);

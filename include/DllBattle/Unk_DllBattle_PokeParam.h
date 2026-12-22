@@ -1,36 +1,114 @@
-// g6t377: the battle-side object DllBattle code passes to sub_DllBattle_0007A934 (a value getter taking an id,
-// e.g. 0xd / 0xe) and sub_DllBattle_00071668, returned by sub_DllBattle_00058C4C. Only the offsets the landed
-// sources read are known; the size is not (no vtable, no allocation site found). Name is a guess.
+// The battle-side state of one pokemon (Name is a guess): sub_DllBattle_00058C4C returns it (24 slots at +0x84 of the owner),
+// sub_DllBattle_0007A934 reads its values by id. g6t1185: one object in the game code (layoutunify: 193 parameters of 227
+// functions, no width conflict, highest access +0x210); it was declared under 16 names before (Btl_Mon, BtlRewardMon,
+// BtlMonSync, BtlDamageMon, BtlScriptSlot, Unk_DllBattle_{Ret00058C4C, struct_00005E64_A1, Record, ActSlot, FlagTable,
+// EntryTable}, four per-function layouts). The size is not known (at least 0x214).
 #ifndef INCLUDE_DLLBATTLE_UNK_DLLBATTLE_POKEPARAM_H
 #define INCLUDE_DLLBATTLE_UNK_DLLBATTLE_POKEPARAM_H
 
 #include "types.h"
 
-struct Unk_DllBattle_PokeCore;   // g6w427: the pokemon data object; passed to the 0x9E0/0x9E8/0x828/0x1680/0x1688 imports
+struct Unk_main_vtable_005DE89C;    // pml::pokepara::PokemonParam
+typedef Unk_main_vtable_005DE89C Unk_DllBattle_PokeCore;
+
+// one move slot (4 at +0x116)
+struct Unk_DllBattle_PokeMove {
+    u16 m_0;        // move id
+    u8 m_2;
+    u8 m_3;
+    u8 m_4;
+    u8 m_5;
+    u16 m_6;
+    u8 m_8;
+    u8 m_9;
+    u8 unk_a[2];
+    u8 m_c;
+    u8 unk_d;
+};
+
 // g6t1002: the substitute record at PokeParam +0x200.
 struct Unk_DllBattle_PokeSubst {
-    u8 unk_0[8];
-    u16 m_8;            // +0x8: remaining hp; 0 = no substitute
+    u8 unk_0[5];
+    u8 m_5;
+    u8 unk_6[2];
+    u16 m_8;        // +0x8: remaining hp; 0 = no substitute
 };
 
 struct Unk_DllBattle_PokeParam {
-    Unk_DllBattle_PokeCore *m_0;   // +0x0 (g6w427, cluster 20 status-panel setup)
-    u8 unk_4[0xC];
-    u16 m_10;       // +0x10 (g6t1002): cleared when a hit faints it (0x0001F384)
-    u16 m_12;       // +0x12 (g6w427): != 0 selects the 0x10 pane state
-    u8 unk_14[0x5];
-    // g6w427: one-instruction getter; armlink inlined every bl to it (the game's 'mov r0, rX; ldr r0, [r0]')
-    Unk_DllBattle_PokeCore *GetCore() const;
+    Unk_main_vtable_005DE89C *m_0;
+    Unk_main_vtable_005DE89C *m_4;  // f_DllBattle_00063F7C returns it in place of m_0 while m_1b & 0x40
+    u32 m_8;
+    u16 m_c;
+    u16 m_e;
+    u16 m_10;       // hp: cleared when a hit faints it (0x0001F384)
+    u16 m_12;
+    u16 m_14;
+    u8 unk_16[3];
+    u8 m_19;
+    u8 unk_1A;
+    union {
+        u8 m_1b;
+        struct { u8 m_0 : 5; u8 m_5 : 1; } m_1b_bits;
+    };
+    u32 m_1c[0x26]; // per-condition words, low 3 bits = active (0x00006F18)
+    u8 unk_B4[2];
+    u8 m_b6;
+    u8 unk_B7[2];
+    u8 m_b9;
+    u8 m_ba;
+    u8 unk_BB[2];
+    u8 m_bd;
+    u8 unk_BE[0xa];
+    u8 m_c8;
+    u8 unk_C9[0x2b];
+    s16 m_f4;
+    s16 m_f6;
+    s16 m_f8;
+    s16 m_fa;
+    s16 m_fc;
+    s16 m_fe;
+    u8 m_100[11];
+    u8 unk_10b;
+    u8 m_10c[10];
+    Unk_DllBattle_PokeMove m_116[4];
+    u16 m_14e;
+    u16 m_150;
+    u8 m_152;       // number of moves
+    u8 m_153;
+    u8 m_154;
+    u8 m_155;
+    u8 unk_156;
+    u8 m_157;
+    u16 m_158;
+    u8 unk_15a[2];
+    u16 m_15c;
+    u8 m_15e;
+    u8 unk_15f;
+    u16 m_160;
+    u16 m_162;
+    u8 unk_164[2];
+    u8 m_166[3];    // bit sets
+    u8 m_169[3];
+    u8 m_16c[1];
+    u8 m_16d[5];
+    u8 unk_172[0x200 - 0x172];
+    Unk_DllBattle_PokeSubst m_200;
+    u8 unk_20a[2];
+    u8 m_20c;
+    u8 unk_20d[3];
+    u32 m_210;
+
+    // getters armlink inlined at every call and then dropped (src/DllBattle/removed/PokeParamCore.cpp)
+    Unk_main_vtable_005DE89C *GetCore() const;
+    u16 GetM0c() const;
     u16 GetM12() const;
-    u8 m_19;        // +0x19: passed to sub_DllBattle_0008226C (0x000C56CC), read in 0x0006257C
-    u8 unk_1A[0x2]; // +0x1A: base of a u32 table at +0x1C read by 0x0006257C
-    u32 m_sick[0x26];   // +0x1c (g6t963): per-condition words, low 3 bits = active (0x00006F18 reads [0x13] and [k])
-    u8 unk_B4[0xa1];
-    u8 m_155;           // +0x155 (g6t963)
-    u8 unk_156[0x14];
-    u8 m_16a;           // +0x16a (g6t963): bit 1 tested by 0x00006F18
-    u8 unk_16b[0x200 - 0x16b];
-    Unk_DllBattle_PokeSubst m_200;   // +0x200 (g6t1002): substitute state, m_8 its hp (0x0001F384)
+    u8 GetMoveCount() const;
+
+    void f_DllBattle_0002AAA0(void *dst, void *pp);
+    s16 f_DllBattle_00051230(u32 k);
+    bool f_DllBattle_00056258();    // bit 5 of the byte at +0x1B
+    void f_DllBattle_00076C38(u32 force);
+    u32 f_DllBattle_00078818(u32 a1, u32 a2);
 };
 
 #endif

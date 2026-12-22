@@ -27,7 +27,7 @@ extern "C" u32 sub_DllBattle_0006257C(u32 param_1, Unk_sub_DllBattle_0006257C_Ar
     if (0x26 <= param_6) {
       sub_DllBattle_000003A8(0, 0, 0);
     }
-    if ((*(u32 *)(param_3_c->unk_1A + param_6 * 4 + 2) & 7) != 0) {
+    if ((param_3_c->m_1c[param_6] & 7) != 0) {
       bVar1 = param_3_c->m_19;
       puVar3 = (Unk_sub_DllBattle_0006257C_puVar3 *)((u32 *)sub_DllBattle_0006FCCC(param_2->m_437c,10,bVar1));
       puVar3->m_11 = 1;

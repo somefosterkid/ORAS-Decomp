@@ -98,8 +98,8 @@ typedef s64 M2C_UNK64;
 extern "C" void sub_DllBattle_000BC710(s32 arg0, void * arg1, s32 arg2) {
     s32 temp_r0;
     s32 temp_r0_c;
-    Unk_DllBattle_Ret00058C4C *temp_r6;
-    Unk_DllBattle_Ret00058C4C *temp_r6_c;
+    Unk_DllBattle_PokeParam *temp_r6;
+    Unk_DllBattle_PokeParam *temp_r6_c;
     s32 var_r5;
     u32 var_r4;
 

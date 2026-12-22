@@ -22,7 +22,7 @@ void f_DllBattle_000C8E98(u32 a, Btl_MonCtx* ctx, u32 id) {
         u32 flags = sub_DllBattle_00050AB4(ctx, id);
         u32 n = sub_DllBattle_0004FB5C(ctx, flags | 0x100, ids);
         for (u32 i = 0; i < n; i = (i + 1) & 0xff) {
-            Btl_Mon* m = ctx->f_DllBattle_00058C4C(ids[i]);
+            Unk_DllBattle_PokeParam* m = ctx->f_DllBattle_00058C4C(ids[i]);
             if (sub_DllBattle_0005BCEC(m, 2)) {
                 if (!opened) {
                     opened = true;

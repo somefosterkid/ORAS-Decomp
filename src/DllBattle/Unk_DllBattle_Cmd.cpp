@@ -175,7 +175,7 @@ bool Unk_DllBattle_Cmd::Step10344(int *seq, const u32 *args) {
     switch (*seq) {
     case 0: {
         if (key == 10) return true;
-        Unk_DllBattle_Record *rec = f_DllBattle_00076BF0((Unk_DllBattle_Table *)m_table, key);
+        Unk_DllBattle_PokeParam *rec = f_DllBattle_00076BF0((Unk_DllBattle_Table *)m_table, key);
         if (!f_DllBattle_00077D8C((Unk_DllBattle_Param *)rec)) return true;
         Unk_DllBattle_Obj2 *o = f_DllBattle_00078E88(m_ctx, key);
         if (args[1] == 1 || args[1] == 2) f_DllBattle_00078A54(m_target, o, 0x278);

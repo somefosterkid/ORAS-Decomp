@@ -2,13 +2,14 @@
 #define INCLUDE_DLLBATTLE_UNK_BATTLEACTCTX_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Unk_BtlMonCtx.h"
 #include "DllBattle/Unk_DllBattle_00072018.h"
 
 // Table of 24 battle member records at +0x84 (names guessed).
 struct Unk_BattleActMonTable {
     u8 m_00[0x84];
-    Btl_Mon* m_84[24];
+    Unk_DllBattle_PokeParam* m_84[24];
 };
 
 // Battle context for action checks: member table at +8, id table at +0x120C (guessed).
@@ -46,7 +47,7 @@ struct Unk_BattleActCmdB {
 };
 
 struct Unk_BattleActTarget {
-    Btl_Mon* m_00;
+    Unk_DllBattle_PokeParam* m_00;
     u16 m_04;
 };
 

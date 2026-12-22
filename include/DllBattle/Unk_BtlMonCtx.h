@@ -1,24 +1,12 @@
 #pragma once
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
+typedef Unk_DllBattle_PokeParam Btl_Mon;   // old name, kept for drafts in progress
 
-// Battle party member record (guessed layout).
-struct Btl_Mon {
-    u32 m_00;
-    u8 m_unk04[8];
-    u16 m_0c;
-    u8 m_unk0E[2];
-    u16 m_10;
-    u16 m_12;
-    u8 m_unk14[5];
-    u8 m_19;
-    // g6t1092: out of line in src/DllBattle/removed/Btl_Mon.cpp: armlink inlined each call ("mov r0, rX; ldrh r0, [r0, #0xc]") and dropped the body
-    u16 GetM0c() const;
-    u16 GetM12() const;
-};
 
 // Battle context that hands out member records by id (guessed).
 struct Btl_MonCtx {
-    Btl_Mon* f_DllBattle_00058C4C(u32 monId);
+    Unk_DllBattle_PokeParam* f_DllBattle_00058C4C(u32 monId);
 };
 
 // Record holding a u16 at 0x38 (guessed).

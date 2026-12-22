@@ -5,7 +5,7 @@
 u32 f_DllBattle_00071668(u8 key);
 u32 f_DllBattle_0006B618(u32 a, u32 b);
 void f_DllBattle_00050DC0(u32 a, u32 b);
-u32 f_DllBattle_0005BCEC(Btl_Mon* m, u32 k);
+u32 f_DllBattle_0005BCEC(Unk_DllBattle_PokeParam* m, u32 k);
 u32 f_DllBattle_00050B20(u32 a);
 void f_DllBattle_0007CC48(u32* v, u32 k);
 u32 sub_003B5E28(u16 v, u32 k);
