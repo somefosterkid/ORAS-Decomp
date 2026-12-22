@@ -2,8 +2,11 @@
 #ifndef UNK_MODELMATERIAL_G6T1190_H
 #define UNK_MODELMATERIAL_G6T1190_H
 #include "types.h"
+#include "nw_gfx_Model_g6t888.h"   // nw::gfx::ResOffsetOr
 struct Unk_ModelMaterialRes_g6t1190 {
-    u8 unk_00[0x10];
+    u8 unk_00[0xc];
+    s32 m_NameOffset;   // +0x0c, self-relative
+    const char *GetName() const { return nw::gfx::ResOffsetOr<const char>(&m_NameOffset, 0); }
     u32 m_10;        // +0x10, returned by 0x004CB304
     u32 m_14;
     u32 m_18;        // +0x18, returned by 0x004CAF10 (through the skeleton's +8)
