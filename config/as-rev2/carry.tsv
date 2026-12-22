@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	30	30	3636	0	0	0	0
 DllBag	74	74	6476	0	0	0	0
-DllBattle	2512	2512	147948	0	0	0	0
+DllBattle	2513	2513	148044	0	0	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
 DllBattleMatch	545	545	20548	0	0	0	0
 DllBattlePartySelect	28	28	1448	0	0	0	0
@@ -9,7 +9,7 @@ DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	33	33	1332	0	0	0	0
 DllBox	61	61	5468	0	0	0	0
 DllBoxSearch	33	33	2048	0	0	0	0
-DllColosseum	25	25	3304	0	0	0	0
+DllColosseum	27	27	3612	0	0	0	0
 DllCommWait	15	15	692	0	0	0	0
 DllCommendation	20	20	784	0	0	0	0
 DllConfig	24	24	1780	0	0	0	0
@@ -25,7 +25,7 @@ DllDialogCommon	27	27	972	0	0	0	0
 DllEggDemo	21	21	1992	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	10	10	712	0	0	0	0
-DllField	3417	3417	138848	0	0	0	0
+DllField	3418	3418	138896	0	0	0	0
 DllFieldDebug	1	1	44	0	0	0	0
 DllFieldDemo	29	29	1680	0	0	0	0
 DllFieldEventContactEncount	7	7	304	0	0	0	0
@@ -71,7 +71,7 @@ DllPssPlaySelect	34	34	1848	0	0	0	0
 DllPssRuleSelect	40	40	1648	0	0	0	0
 DllPuzzle	51	51	3348	0	0	0	0
 DllRandomTrade	37	37	1120	0	0	0	0
-DllReport	32	32	1440	0	0	0	0
+DllReport	34	34	1604	0	0	0	0
 DllSangoIntro	50	50	2860	0	0	0	0
 DllSangoStaffroll	41	41	2056	0	0	0	0
 DllSangoZukan	279	279	18352	0	0	0	0
@@ -117,7 +117,7 @@ DllUSPokecen	14	14	564	0	0	0	0
 DllUSR113	10	10	108	0	0	0	0
 DllUSSecretBase	313	313	14292	0	0	0	0
 DllUSShrine	14	14	416	0	0	0	0
-DllVSDemo	44	44	1912	0	0	0	0
+DllVSDemo	45	45	1972	0	0	0	0
 DllWazaOboe	49	49	2784	0	0	0	0
 DllWazaOmoidashi	57	57	3112	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
