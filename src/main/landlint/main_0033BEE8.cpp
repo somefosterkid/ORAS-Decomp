@@ -8,9 +8,9 @@ Unk_main_vtable_005DCC40::~Unk_main_vtable_005DCC40()
 {
     Unk_main_vtable_005DCC40* t_ = this;
     sub_0033BD88(t_);
-    Unk_main_vtable_005DCC40_Owned *o = t_->m_owned;
+    Unk_main_vtable_005DCC40_Owned *o = t_->m_10;
     if (o) {
         o->Release();
-        t_->m_owned = 0;
+        t_->m_10 = 0;
     }
 }

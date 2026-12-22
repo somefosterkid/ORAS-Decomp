@@ -1,6 +1,8 @@
 # DllField@00005C98: names for match.py (tools/g6/symbols.py add)
 _ZN24Unk_main_vtable_005DCC408ReleaseBEv = 0x0033DC80
+_ZN24Unk_main_vtable_005DCCE88ReleaseBEv = 0x0033DC80
 _ZN24Unk_main_vtable_005DCC408ReleaseAEv = 0x0033E088
+_ZN24Unk_main_vtable_005DCCE88ReleaseAEv = 0x0033E088
 _ZN24Unk_main_vtable_005DCC40D1Ev = 0x0033E2D8
 _ZN24Unk_main_vtable_005DCC40D2Ev = 0x0033E2D8
 _ZN24Unk_main_vtable_005DD490D1Ev = 0x003612E8

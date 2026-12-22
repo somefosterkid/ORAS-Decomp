@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLPSSFAVORITE_VTABLE_0000331C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 #include "DllField/Unk_DllField_vtable_00106E1C.h"
 
 class Unk_DllField_vtable_00107604;
@@ -30,12 +30,11 @@ struct Unk_DllPssFavorite_Listener80 {
 // secondary vptr at +0x74 (vtable DllPssFavorite:00003360, 7 slots)
 // g6t774: rebased on the RTTI bases like the sibling GraphicWork classes (Unk_DllPssConfig_vtable_0000236C):
 // the fields below +0x74 are UIView's (m_10 = m_owned), the vptr at +0x74 is UIInputListener's.
-class Unk_DllPssFavorite_vtable_0000331C : public Unk_main_vtable_005DCC40, public Unk_DllField_Interface74 {
+class Unk_DllPssFavorite_vtable_0000331C : public Unk_main_vtable_005DCCE8, public Unk_DllField_Interface74 {
 public:
     Unk_DllPssFavorite_vtable_0000331C(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPssFavorite:00001184
     virtual ~Unk_DllPssFavorite_vtable_0000331C();
-    virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();

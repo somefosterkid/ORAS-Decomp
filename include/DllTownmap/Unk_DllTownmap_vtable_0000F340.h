@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F340_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F150.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F518.h"
@@ -50,11 +50,10 @@ struct Unk_DllTownmap_SpotLayout {
 
 // g6t774: on its RTTI bases; the fields below +0x74 are UIView's (Unk_main_vtable_005DCC40), the vptrs at
 // +0x74/+0x78/+0x7C the interfaces'. The primary vtable's slots 12..17 are the overrides (game order).
-class Unk_DllTownmap_vtable_0000F340 : public Unk_main_vtable_005DCC40, public Unk_DllTownmap_vtable_0000F12C,
+class Unk_DllTownmap_vtable_0000F340 : public Unk_main_vtable_005DCCE8, public Unk_DllTownmap_vtable_0000F12C,
                                        public Unk_DllTownmap_vtable_0000F150, public Unk_DllTownmap_vtable_0000F518 {
 public:
     virtual ~Unk_DllTownmap_vtable_0000F340();
-    virtual void view6();  // slot 6
     virtual void view7();  // slot 7
     virtual void view8();  // slot 8
     virtual void view9();  // slot 9

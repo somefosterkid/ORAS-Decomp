@@ -36,7 +36,7 @@ extern "C" void sub_DllPssConfig_00000FF0(Unk_DllPssConfig_vtable_0000236C *arg0
     sub_DllPssConfig_00000320(arg0->m_5c, 0, 0x33, 1);
     sub_DllPssConfig_00000320(arg0->m_5c, 0, 0x83, 1);
     sub_DllPssConfig_00000320(arg0->m_5c, 0, 0x7B, 1);
-    sub_DllPssConfig_00000328(arg0->m_owned, 0xE, 1);
+    sub_DllPssConfig_00000328(arg0->m_10, 0xE, 1);
     if (sub_DllPssConfig_00000278(arg0->m_84) != 0) {
         var_r3 = 0x135;
     } else {
