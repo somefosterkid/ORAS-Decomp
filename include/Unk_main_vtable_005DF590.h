@@ -27,7 +27,7 @@ public:
     u8 unk_95[0x3];
     u32 m_98;  // +0x98, 2 fn
     u32 m_9c;  // +0x9c, 1 fn
-    u32 m_a0;  // +0xa0, 1 fn
+    s32 (*m_a0)(s32, s32, s32);  // +0xa0, 1 fn
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn
 };

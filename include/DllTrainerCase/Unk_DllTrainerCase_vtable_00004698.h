@@ -83,7 +83,7 @@ public:
     u8 unk_9F[0x1];
     u32 m_a0;  // +0xa0, 2 fn
     s32 m_a4;  // +0xa4, 1 fn
-    u8 unk_A8[0x4];
+    u32 m_a8;  // +0xa8, landlint_m2c owner fold
     u8 m_ac;  // fieldinfer: +0xac, 1 fn (asm)
     u8 m_ad;  // +0xad, 1 fn
     u8 unk_AE[0x7];
@@ -112,6 +112,7 @@ public:
     u8 m_194;  // typeinfer: +0x194, 1 fn
     u8 m_195;  // typeinfer: +0x195, 1 fn
     s8 m_196;  // +0x196, 1 fn
+    u8 pad_197[0x2];
 };
 
 // 32-bit layout: at least 0x197 bytes (highest member seen); allocation sites disagree or are absent
