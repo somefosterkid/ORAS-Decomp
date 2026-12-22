@@ -3,16 +3,16 @@
 #define INCLUDE_UNK_DLLNUTS_VTABLE_0000E730_H
 
 #include "types.h"
+#include "Unk_main_LytUtil.h"
 
 
 // module DllNuts; vtable of 2 slots
 // RTTI: app::nuts2::FallNuts
 //   base app::util::LytUtil at +0x4
-class Unk_DllNuts_vtable_0000E730 {
+class Unk_DllNuts_vtable_0000E730 : public Unk_main_LytUtil {  // g6t1196: hand-edited, the dtor runs the base dtor on this+4
 public:
     Unk_DllNuts_vtable_0000E730();  // ctor DllNuts:00007E14
     virtual ~Unk_DllNuts_vtable_0000E730();  // slots 0,1
-    u8 unk_4[0x8];
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 2 fn
