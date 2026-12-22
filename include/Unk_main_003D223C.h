@@ -18,6 +18,13 @@ struct Unk_main_003D223C_Src {
     Unk_main_003D223C_Entry m_0C;
 };
 
+// The source of sub_main_003CDCE8 (same entry, kind at +6).
+struct Unk_main_003CDCE8_Src {
+    u8 _00[6];
+    u16 m_06;
+    Unk_main_003D223C_Entry m_08;
+};
+
 struct Unk_main_003D223C_Out {
     s32 m_00;
     s32 m_04;
