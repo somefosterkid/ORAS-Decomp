@@ -6,10 +6,34 @@
 // actor looked up by sub_004E3F90 from an event context's game system
 struct FieldEvActor
 {
-    u8 m_00[0x23c];
-    u8 m_23c;
-    u8 m_23d;
-    u16 m_23e;
+    u8 m_00[0x1b0];
+    bool m_1b0;         // set while the actor's two progress values (sub_0019C730 / sub_0019C738) are compared
+    u8 m_1b1[0x1e0 - 0x1b1];
+    u8 m_1e0;           // a state request is pending
+    u8 m_1e1[3];
+    s32 m_1e4;          // the requested state
+    u8 m_1e8[0x23c - 0x1e8];
+    union {
+        u8 m_23c;       // motion kind; 7 takes no frame
+        u16 m_23cw;     // the kind with the byte above it: 1 = the frame below was set
+    };
+    u16 m_23e;          // motion frame
+
+    void RequestState(s32 state)
+    {
+        m_1e0 = 1;
+        m_1e4 = state;
+    }
+
+    // the out-of-line copy is DllField 0x0009018C
+    void SetMotionFrame(u16 frame)
+    {
+        u16 f = frame;
+        if (m_23c != 7) {
+            m_23e = f;
+            m_23cw = m_23cw & ~0xFF00 | 0x100;
+        }
+    }
 };
 
 // context of a field script command (game system, then per-command bytes)
