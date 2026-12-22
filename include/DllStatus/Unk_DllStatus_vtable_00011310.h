@@ -53,7 +53,8 @@ public:
     u32 m_64;  // +0x64, 1 fn
     void * m_68;  // +0x68, 1 fn
     u8 m_6c;  // +0x6c, 1 fn
-    u8 unk_6D[0x9f];
+    u8 unk_6D[0x97];
+    u8 m_104[8];  // +0x104, landlint_m2c owner fold, count: room up to the next known field
     void *m_10c;  // +0x10c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_110;  // +0x110, 1 fn
     u32 m_114;  // +0x114, 1 fn

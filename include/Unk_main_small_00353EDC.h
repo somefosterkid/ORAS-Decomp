@@ -189,9 +189,16 @@ struct Unk_main_PairQueueHolder {
     Unk_main_PairQueue *m_queue;
 };
 struct Unk_main_Globals006173F0 {
-    u8 m_unk0[0x48];
+    u8 m_unk0[0x3];
+    u8 m_3;  // +0x3, landlint_m2c owner fold
+    u8 m_unk4[0x44];
     Unk_main_PairQueueHolder *m_48;
-    u8 m_unk4c[0xc8 - 0x4c];
+    u8 m_unk4C[0x10];
+    s32 m_5c;  // +0x5c, landlint_m2c owner fold
+    s32 m_60;  // +0x60, landlint_m2c owner fold
+    u8 m_unk64[0x8];
+    s32 (*m_6c)(s32 *);  // +0x6c, landlint_m2c owner fold
+    u8 m_unk70[0x58];
     Unk_main_Entry8 *m_c8;
     s32 m_cc;
     Unk_main_Ctl *m_d0;
