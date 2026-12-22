@@ -3878,7 +3878,7 @@ where,symbol,source,key
 0x0034D2E0,sub_0034D2E0,src/main/unsorted/UnkSmallHelpers2.cpp,1e57865d4eb0ba83
 0x0034D304,sub_0034D304,src/main/unsorted/Unk_Tiny65.cpp,ea7170b7dd0a0110
 0x0034D56C,sub_main_0034D56C,src/main/landlint/main_0034D56C.cpp,f9746d9b0aacf51e
-0x0034D5E4,_ZN30Unk_DllBattleVideoPlayer_PlainD1Ev,src/main/autoport/main_0034D3AC.cpp,eba7542b2f401605
+0x0034D5E4,_ZN12Unk_Tiny65_ED1Ev,src/main/autoport/main_0034D3AC.cpp,873235a7b06690c0
 0x0034D744,sub_0034D744,src/main/generated/tiny_002.cpp,81398358c7492d8b
 0x0034D748,sub_0034D748,src/main/generated/tiny_002.cpp,c344b9c7a731bd92
 0x0034D74C,sub_0034D74C,src/main/generated/tiny_002.cpp,0601238f3a35dd7b

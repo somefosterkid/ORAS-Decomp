@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5F74_H
 
 #include "types.h"
+#include "Unk_Tiny65.h"
 #include "main/Unk_0014D580.h"
 #include "iface/Unk_iface_btl_app_IWazaList.h"
 
@@ -26,11 +27,6 @@ struct Unk_DllBattle_vtable_000E5F74_Poly {
 // module DllBattle; vtable of 7 slots
 // RTTI: btl::app::WazaList
 //   base btl::app::IWazaList at +0x0
-// out-of-line destructor only (DllBattle:000013C0); layout unknown
-struct Unk_DllBattle_WazaBuf {
-    ~Unk_DllBattle_WazaBuf();
-};
-
 class Unk_DllBattle_vtable_000E5F74 : public Unk_DllBattle_vtable_000E5E8C {
 public:
     virtual ~Unk_DllBattle_vtable_000E5F74();  // slots 0,1
@@ -49,7 +45,7 @@ public:
     Unk_0014D580 *m_e0;  // +0xe0, 6 fn
     u32 m_e4;  // +0xe4, 2 fn
     Unk_DllBattle_vtable_000E5F74_Poly *m_e8;  // +0xe8, 5 fn, slots called 0x4
-    Unk_DllBattle_WazaBuf *m_ec;  // +0xec, 4 fn
+    Unk_Tiny65_E *m_ec;  // +0xec, 4 fn
     u8 m_f0;  // +0xf0, 2 fn
     u8 m_f1;  // +0xf1, 2 fn
     u8 m_f2;  // +0xf2, 2 fn

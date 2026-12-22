@@ -5,6 +5,7 @@
 
 #include "types.h"
 #include "Unk_main_LytUtil.h"
+#include "proto/sub_00372174.h"
 
 class Unk_0014D580;
 
@@ -39,6 +40,13 @@ struct Unk_DllBattle_vtable_000E5E8C_Slot {
 class Unk_DllBattle_vtable_000E5E8C : public Unk_main_LytUtil {
 public:
     virtual ~Unk_DllBattle_vtable_000E5E8C();  // slots 0,1
+    // releases the handle at +0x30; inlined in the destructors of the derived classes
+    void ReleaseHandle30() {
+        if (m_30 != 0xFFFF) {
+            sub_00372174(m_1c, m_30);
+            m_30 = 0xFFFF;
+        }
+    }
     void *m_c;   // +0xc, released with sub_003AA244
     void *m_10;  // +0x10, released with sub_003AA244
     Unk_DllBattle_vtable_000E5E8C_Part *m_14;  // +0x14

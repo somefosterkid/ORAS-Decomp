@@ -3,13 +3,13 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5F50_H
 
 #include "types.h"
+#include "Unk_Tiny65.h"
 #include "main/Unk_0014D580.h"
 #include "iface/Unk_iface_btl_app_IWazaInfo.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5F50_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllBattle_vtable_000E5F50_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -46,7 +46,7 @@ public:
     Unk_0014D580 *m_e0;  // +0xe0, 6 fn
     u32 m_e4;  // +0xe4, 2 fn
     Unk_DllBattle_vtable_000E5F50_Poly *m_e8;  // +0xe8, 4 fn, slots called 0x4
-    void * m_ec;  // +0xec, 4 fn
+    Unk_Tiny65_E *m_ec;  // +0xec, 4 fn
     u8 m_f0;  // +0xf0, 2 fn
     u8 m_f1;  // +0xf1, 2 fn
     u8 m_f2;  // +0xf2, 2 fn
