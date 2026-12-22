@@ -10,6 +10,12 @@ public:
     void (Unk_Handler70C4::*m_30)(u8 index, u32 value);
 };
 
+struct Unk_Bound70C4
+{
+    Unk_Handler70C4 *m_00;
+    u32 m_04;
+};
+
 struct Unk_Info70C4
 {
     u8 m_00[0x44];
@@ -26,8 +32,7 @@ struct Unk_StatusPage70C4
     u8 m_60[0x4];
     void *m_64;
     u8 m_68[0xC];
-    Unk_Handler70C4 *m_74;
-    u32 m_78;
+    Unk_Bound70C4 m_74;
     u8 m_7C;
 };
 
