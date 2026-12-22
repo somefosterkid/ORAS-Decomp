@@ -23,7 +23,8 @@ struct Btl_Request {
     u32 unk_0 : 23;
     u32 unk_0_23 : 1;
     u32 unk_0_24 : 1;
-    u32 unk_0_25 : 7;
+    u32 unk_0_25 : 1;
+    u32 unk_0_26 : 6;
 };
 
 struct Btl_RequestBytes : Btl_Request {
@@ -351,6 +352,7 @@ void f_DllBattle_00050374(u8 condition, Unk_DllBattle_PokeParam* pokemon, Btl_Co
 u32 f_DllBattle_00050780(Unk_DllBattle_PokeParam* pokemon);
 u32 f_DllBattle_000655BC(u32 type, u32 value);
 void f_DllBattle_000C4D28(Btl_MonCtx* flow, u8* kind, u8* value);
+extern u8 data_DllBattle_000DCDF2[];
 extern u16 data_DllBattle_000DED18[];
 extern u16 data_DllBattle_000DED28[];
 }
