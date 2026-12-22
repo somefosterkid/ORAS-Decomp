@@ -45,6 +45,28 @@ struct CurveAnimF32 {
     f32 m_10;
 };
 
+struct CurveVec2 {
+    f32 x, y;
+};
+
+// Cell index of a sprite sheet with m_10 columns and m_14 rows.
+struct CurveAnimPattern {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    s32 m_0C;
+    u32 m_10;
+    u32 m_14;
+    s32 m_18;
+};
+
+struct CurveKeys {
+    s32 frames;
+    s32 stride;
+    const s8* flags;
+    const f32* keys;
+};
+
 struct CurveTarget {
     u8 m_00[0xD0];
     u8 m_D0;              // current buffer bank
