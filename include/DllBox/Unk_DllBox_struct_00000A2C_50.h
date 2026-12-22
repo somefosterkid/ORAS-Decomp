@@ -4,10 +4,11 @@
 
 #include "types.h"
 #include "DllBox/Unk_DllBox_struct_00000A2C_50_0.h"
+struct Unk_DllBox_struct_00000A2C_50_4;
 
 struct Unk_DllBox_struct_00000A2C_50 {
     Unk_DllBox_struct_00000A2C_50_0 *m_0;
-    void *m_4;  // +0x4, sharedmint: other game functions
+    Unk_DllBox_struct_00000A2C_50_4 *m_4;  // +0x4, sharedmint: other game functions
     u8 m_8;
     u8 pad_9[0x4f3];
     u8 m_4fc;  // +0x4fc, sharedmint: other game functions
@@ -20,7 +21,9 @@ struct Unk_DllBox_struct_00000A2C_50 {
     u8 m_504;
     u8 pad_505[27];
     s32 m_520;
-    u8 pad_524[16];
+    u8 pad_524[0x2];
+    u16 m_526;  // +0x526, landlint_m2c owner fold
+    u8 pad_528[0xc];
     u8 m_534;
     u8 pad_535[35];
     s32 m_558;
