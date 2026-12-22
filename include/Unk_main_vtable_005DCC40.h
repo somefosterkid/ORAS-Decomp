@@ -3,33 +3,56 @@
 
 #include "types.h"
 
-struct Unk_main_vtable_005DCC80_Target;
+// RTTI: app::ui::UIResponder (base app::tool::ButtonManager::IButtonCallback at +0x0, never constructed on its own).
+// 0x34 bytes: the constructor inlined in UIView's (code.bin:0x0033E184) writes +0x4..+0x31 before UIView's vptr store.
+// Names guessed; only the offsets are the game's.
 
-// A polymorphic base that owns an object at +0x10 (released through its virtual slot 1). Names
-// guessed; only the offsets are the game's.
-// What the base owns: only the slot called on release is known.
+// What the responder owns: only the slot called on release is known.
 class Unk_main_vtable_005DCC40_Owned {
 public:
     virtual void vf0();
     virtual void Release();
 };
 
-class Unk_main_vtable_005DCC40 {
-public:
-    Unk_main_vtable_005DCC40();  // ctorgen g6t1011: code.bin:0033E290 (stores the vptr, in no vtable slot)
-    virtual ~Unk_main_vtable_005DCC40();
+// helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_main_vtable_005DCC40_Poly {
+    virtual void vf0();
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    void ReleaseA();
-    void ReleaseB();
-    u8 m_unk04[0xc];
-    Unk_main_vtable_005DCC40_Owned* m_owned;
-    u8 m_unk14[0x58 - 0x14];
-    u32 m_58;
-    Unk_main_vtable_005DCC80_Target* m_5c;
-    u8 m_unk60[0x14];
+};
+
+// list head of the responders and of the views: empty = both links at itself
+struct Unk_main_vtable_005DCC40_List {
+    void* m_next;
+    void* m_prev;
+};
+
+class Unk_main_vtable_005DCC40 {
+public:
+    Unk_main_vtable_005DCC40();
+    virtual void vf0();  // slot 0
+    virtual void vf1();  // slot 1
+    virtual void vf2();  // slot 2
+    virtual void vf3();  // slot 3
+    virtual void vf4();  // slot 4
+    virtual ~Unk_main_vtable_005DCC40();  // slots 5,6
+    virtual bool vf7();  // slot 7
+    void* m_4;
+    Unk_main_vtable_005DCC40_List m_8;
+    Unk_main_vtable_005DCC40_Owned* m_10;
+    Unk_main_vtable_005DCC40_Poly* m_14;
+    s32 m_18;  // the device handle the four below come from
+    s32 m_1c;
+    s32 m_20;
+    s32 m_24;
+    s32 m_28;
+    u8 m_2c;
+    u8 m_2d;
+    u8 m_2e;
+    u8 m_2f;
+    u8 m_30;
+    u8 m_31;
 };
 
 #endif

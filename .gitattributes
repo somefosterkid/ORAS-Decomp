@@ -6,3 +6,6 @@ config/*/symbols.d/*.txt merge=union
 config/*/carry*.tsv merge=ours
 # 12-18 g6t907: append-only lone-object layout list; concurrent landers append different rows (g6t904 lost 2 merges)
 config/g6/lone_layouts.tsv merge=union
+# g6t1285: append-only rename/merge ledgers (a contradiction fails the gate: tools/g6/ledgermoves.py)
+config/*/ledger_moves.tsv merge=union
+config/*/ledger_merges.tsv merge=union

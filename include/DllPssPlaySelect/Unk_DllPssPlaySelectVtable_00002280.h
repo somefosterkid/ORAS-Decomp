@@ -6,11 +6,10 @@
 
 // The same layout as Unk_DllField_vtable_00106E1C (written by tools/g6/genfamily.py --classes:
 // a family sibling's class, its functions matched with this class's values).
-class Unk_DllPssPlaySelectVtable_00002280 : public Unk_main_vtable_005DCC40, public Unk_DllField_Interface74 {
+class Unk_DllPssPlaySelectVtable_00002280 : public Unk_main_vtable_005DCCE8, public Unk_DllField_Interface74 {
 public:
     virtual ~Unk_DllPssPlaySelectVtable_00002280();
-    virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();

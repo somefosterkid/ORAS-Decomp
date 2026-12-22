@@ -100,16 +100,16 @@ extern "C" s32 sub_DllPssPlaySelect_00000884(Unk_DllPssPlaySelectVtable_00002280
     do {
         temp_r1 = (&data_DllPssPlaySelect_00002000)[var_r4].m_0;
         if (temp_r1 != 0x10) {
-            sub_DllPssPlaySelect_00000230(self->m_owned, temp_r1, 0);
+            sub_DllPssPlaySelect_00000230(self->m_10, temp_r1, 0);
         }
         var_r4 += 1;
     } while (var_r4 < 6U);
-    temp_r0 = self->m_owned;
+    temp_r0 = self->m_10;
     if (arg1 != 1) {
         sub_DllPssPlaySelect_00000230(temp_r0, 0x25U, 1);
-        sub_DllPssPlaySelect_00000230(self->m_owned, 0x30U, 1);
-        return sub_DllPssPlaySelect_00000230(self->m_owned, 0x55U, 1);
+        sub_DllPssPlaySelect_00000230(self->m_10, 0x30U, 1);
+        return sub_DllPssPlaySelect_00000230(self->m_10, 0x55U, 1);
     }
     sub_DllPssPlaySelect_00000230(temp_r0, 0x3BU, 1);
-    return sub_DllPssPlaySelect_00000230(self->m_owned, 0x44U, 1);
+    return sub_DllPssPlaySelect_00000230(self->m_10, 0x44U, 1);
 }

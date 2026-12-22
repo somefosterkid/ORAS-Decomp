@@ -3,7 +3,7 @@
 #include "types.h"
 #include "DllPssMainMenu/Unk_DllPssMainMenu_vtable_00003414.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-struct Unk_main_vtable_005DCCE8_Poly;
+class Unk_main_vtable_005DCC40_Owned;
 struct Unk_DllPssMainMenu_vtable_00003414_Poly;
 typedef long long s64;
 typedef unsigned long long u64;
@@ -17,7 +17,7 @@ extern "C" s32 sub_DllPssMainMenu_00000368(Unk_DllPssMainMenu_vtable_00003414_Po
 extern "C" s32 sub_DllPssMainMenu_00000370(void *, s32, s32, Vec3 *);
 extern "C" s32 sub_DllPssMainMenu_00000378(Unk_DllPssMainMenu_vtable_00003414_Poly *);
 extern "C" s32 sub_DllPssMainMenu_00000380(Unk_DllPssMainMenu_vtable_00003414_Poly *);
-extern "C" s32 sub_DllPssMainMenu_00000388(Unk_main_vtable_005DCCE8_Poly *, s32, s32);
+extern "C" s32 sub_DllPssMainMenu_00000388(Unk_main_vtable_005DCC40_Owned *, s32, s32);
 
 
 

@@ -19,7 +19,7 @@ bool Unk_DllPssMessageWindow_vtable_00002264::Poll(void* src)
         case 9:
             if (sub_DllPssMessageWindow_00000220(src, 0x60, 0)) {
                 if (!m_93) {
-                    sub_DllPssMessageWindow_00000228(Unk_main_vtable_005DCC40::m_owned, 0);
+                    sub_DllPssMessageWindow_00000228(m_10, 0);
                 }
                 return false;
             }

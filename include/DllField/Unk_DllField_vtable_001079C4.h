@@ -12,7 +12,7 @@
 class Unk_DllField_vtable_001079C4 : public Unk_main_vtable_005D47C0 {
 public:
     __forceinline Unk_DllField_vtable_001079C4(void* heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; }
-    virtual ~Unk_DllField_vtable_001079C4();  // slots 0,1
+    virtual ~Unk_DllField_vtable_001079C4() {}  // slots 0,1; empty: 00107AB4's destructor (DllField:0x000345B8) calls GameEvent's directly
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4

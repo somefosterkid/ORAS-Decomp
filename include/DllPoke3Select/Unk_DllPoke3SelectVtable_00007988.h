@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_00007988_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 #include "Unk_main_small_00353EDC.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -34,11 +34,10 @@ public:
 
 // module DllPoke3Select; vtable of 15 slots
 // RTTI: ...::View
-class Unk_DllPoke3SelectVtable_00007988 : public Unk_main_vtable_005DCC40, public Unk_DllPoke3Select_Base74, public Unk_DllPoke3Select_Base78 {
+class Unk_DllPoke3SelectVtable_00007988 : public Unk_main_vtable_005DCCE8, public Unk_DllPoke3Select_Base74, public Unk_DllPoke3Select_Base78 {
 public:
     virtual ~Unk_DllPoke3SelectVtable_00007988();  // slots 5,6
-    virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
