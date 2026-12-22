@@ -7,8 +7,8 @@ typedef Unk_ContestStepTask Task;
 extern "C" void sub_DllContest_00000190(u32 a, u32 b, u32 c);
 extern "C" int sub_DllContest_000001F0(void*);
 extern "C" void sub_DllContest_000001F8(void*);
-#include "proto/sub_DllContest_00000238.h"
-extern "C" void sub_DllContest_00000248(void*, u32, u32);
+extern "C" s32 sub_DllContest_00000238(void*, u32, void*);
+extern "C" void sub_DllContest_00000248(void*, void*, u32);
 extern "C" int sub_DllContest_00009E94(Task*);
 extern "C" void sub_DllContest_00009F38(Task*, u32, u32);
 extern "C" void sub_DllContest_0000A244(Task*, int, u32, u32);
