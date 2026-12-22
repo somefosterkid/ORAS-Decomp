@@ -13,23 +13,23 @@ typedef unsigned long long u64;
 typedef double f64;
 
 
-extern "C" s32 sub_DllSkyTrip_00000320(s32, s32);
-extern "C" s32 sub_DllSkyTrip_00000328(s32, s32);
-extern "C" s32 sub_DllSkyTrip_00000330(s32, s32);
+extern "C" s32 sub_DllSkyTrip_00000320(void *, void *);
+extern "C" s32 sub_DllSkyTrip_00000328(void *, void *);
+extern "C" s32 sub_DllSkyTrip_00000330(void *, void *);
 
 
 
 extern "C" void sub_DllSkyTrip_00005E4C(Unk_DllSkyTrip_vtable_0000DFA0 *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r0_4;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r1_3;
-    s32 temp_r1_4;
-    s32 temp_r1_5;
-    s32 temp_r4;
+    void *temp_r0;
+    void *temp_r0_2;
+    void *temp_r0_3;
+    void *temp_r0_4;
+    void *temp_r1;
+    void *temp_r1_2;
+    Unk_DllSkyTrip_Model *temp_r1_3;
+    void *temp_r1_4;
+    Unk_DllSkyTrip_Model *temp_r1_5;
+    void *temp_r4;
     u32 var_r4_2;
     u32 var_r4_3;
     Unk_DllSkyTrip_vtable_0000DFA0_AC *temp_r4_2;
@@ -78,7 +78,7 @@ extern "C" void sub_DllSkyTrip_00005E4C(Unk_DllSkyTrip_vtable_0000DFA0 *arg0) {
     temp_r4_2 = arg0->m_ac;
     temp_r0_4 = temp_r4_2->m_4;
     if (temp_r0_4 != 0) {
-        temp_r1_5 = temp_r4_2->m_8;
+        temp_r1_5 = temp_r4_2->m_8.m_0;
         if (temp_r1_5 != 0) {
             sub_DllSkyTrip_00000320(temp_r0_4, temp_r1_5);
         }

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSKYTRIP_VTABLE_0000DFA0_B0_H
 
 #include "types.h"
+#include "DllSkyTrip/Unk_DllSkyTrip_Model.h"
 
 struct Unk_DllSkyTrip_vtable_0000DFA0_B0 {
     u8 m_0;  // +0x0, sharedmint: other game functions
@@ -52,14 +53,14 @@ struct Unk_DllSkyTrip_vtable_0000DFA0_B0 {
     f32 m_a4;  // +0xa4, sharedmint: other game functions
     u8 pad_A8[0x8];
     u32 m_b0;  // +0xb0, sharedmint: other game functions
-    s32 m_b4[2];
+    Unk_DllSkyTrip_Model *m_b4[2];
     u8 pad_BC[0x74];
     u32 m_130;  // +0x130, sharedmint: other game functions
     u8 pad_134[0x8];
-    s32 m_13c[2];
+    void *m_13c[2];
     u8 pad_144[16];
-    s32 m_154;
-    s32 m_158;
+    void *m_154;
+    void *m_158;  // the scene the models are attached to
     u8 pad_15C[0x4];
     u32 m_160;  // +0x160, sharedmint: other game functions
     void *m_164;  // +0x164, sharedmint: other game functions

@@ -12,10 +12,10 @@ struct Unk_DllSkyTrip_vtable_0000DFA0_160_A0 {
     Unk_DllSkyTrip_vtable_0000DFA0_160_A0_0 *m_0;
     Unk_DllSkyTrip_vtable_0000DFA0_160_A0_4 *m_4;  // +0x4, landlint_m2c owner fold
     Unk_DllSkyTrip_vtable_0000DFA0_160_A0 *m_8;
-    s32 m_c;
-    s32 m_10;
+    void *m_c;
+    void *m_10;
     u8 pad_14[4];
-    s32 m_18;
+    void *m_18;
 };
 
 #endif
