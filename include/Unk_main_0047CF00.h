@@ -22,6 +22,7 @@ public:
     virtual void v28();
     virtual void v2C();
     virtual void v30();
+    //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
     virtual __softfp f32 v34();
 };
 
@@ -69,6 +70,7 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
+    //softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
     virtual __softfp void v2C(Unk_47CF00_Set *set, s32 idx, Unk_47CF00_Heap *heap, void *a, f32 f, void *b, u32 id);
 };
 
@@ -85,8 +87,11 @@ struct Unk_47CF00_Set {
 };
 
 extern "C" void *sub_main_001235A8(u32 size, Unk_47CF00_Heap *heap);
+//softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
 extern "C" __softfp s32 sub_main_0047D044(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, f32 f);
+//softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
 extern "C" __softfp s32 sub_main_0047D36C(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, const void *data, f32 f);
+//softfp-evidence: 0x0047D1BC (vldr s16 from [sp] and vstr to [sp,#4] before the calls)
 extern "C" __softfp s32 sub_main_0047CF00(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, f32 f);
 
 inline void *operator new(u32, void *p) throw() { return p; }
