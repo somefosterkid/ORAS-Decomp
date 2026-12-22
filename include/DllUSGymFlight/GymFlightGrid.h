@@ -21,6 +21,4 @@ struct GymFlightRoute {
     u8 unk_10[0xa4];
     GymFlightCell m_entry[2];  // +0xb4
 };
-extern const GymFlightCell *const *data_DllUSGymFlight_0000BC5C[];
-extern const GymFlightRoute data_DllUSGymFlight_00003000;
 #endif
