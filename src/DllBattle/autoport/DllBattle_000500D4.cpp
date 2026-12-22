@@ -89,11 +89,11 @@ extern "C" s32 sub_DllBattle_000508A8(...);
 
 
 //! DllBattle:0x000500D4 sub_DllBattle_000500D4
-extern "C" void sub_DllBattle_000500D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void sub_DllBattle_000500D4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((sub_DllBattle_00071668(2) == arg2) && ((arg4 == 0) || ((sub_DllBattle_00071668(2) == arg2) && (sub_DllBattle_00071668(0x2F) & 1))) && (sub_DllBattle_0005066C(arg1, arg2, arg3) != 0)) {
         sub_DllBattle_000508A8(arg0);
         s32 arg2_t89 = arg2;
-        s32 a_72 = arg1;
+        u8 *a_72 = arg1;
         sub_DllBattle_00050884(a_72, 0, arg2_t89);
     }
 }

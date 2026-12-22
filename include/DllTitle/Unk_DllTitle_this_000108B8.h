@@ -8,10 +8,20 @@
 //   000108B8 00010964 000109FC 00019170 000197EC 000198B0 00019A7C 0001ADE8
 class Unk_DllTitle_this_000108B8 {
 public:
-    u32 m_0;  // 3 fn
-    u32 m_4;  // 3 fn
-    u32 m_8;  // 3 fn
-    u32 m_C;  // 3 fn
+    union {
+        struct {
+            u32 m_0;  // 3 fn
+            u32 m_4;  // 3 fn
+        };
+        u64 m_total;  // +0x0 running position
+    };
+    union {
+        struct {
+            u32 m_8;  // 3 fn
+            u32 m_C;  // 3 fn
+        };
+        u64 m_perStep;  // +0x8 added per step of m_1480
+    };
     u32 m_10;  // 1 fn
     u32 m_14;  // 1 fn
     u8 unk_18[0x1418];

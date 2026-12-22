@@ -1,0 +1,43 @@
+// Self-relative pointers of the nw::gfx binary resources: a field holding K points K bytes past the field (0 = none).
+// Moved out of nw_gfx_Model_g6t888.h so that the resource headers it includes can use them.
+#ifndef NW_GFX_RESPTR_H
+#define NW_GFX_RESPTR_H
+#include "types.h"
+
+namespace nw { namespace gfx {
+
+// value of a self-relative offset field
+template <typename T> inline T *ResOffset(const s32 *field) {
+    return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : 0;
+}
+
+// the same value with the null taken by const reference (g6t921): armcc then keeps the null in a register of its own,
+// which gives the game's moveq rX, rZero selects and its ldr rN, [rM, #K]! field loads (code.bin 0x0030F290)
+template <typename T> inline T *ResOffsetOr(const s32 *field, T *const &none) {
+    return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : none;
+}
+
+// set a self-relative offset field to point at target (0 for none)
+template <typename T> inline void SetResOffset(s32 *field, const T *target) {
+    if (target != 0) {
+        *field = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(field));
+    } else {
+        *field = 0;
+    }
+}
+
+// a self-relative pointer word, as resource tables hold them
+template <typename T> struct ResPtr {
+    s32 m_Offset;
+    T *Get() { return ResOffset<T>(&m_Offset); }
+    T *Ptr() { return ResOffsetOr<T>(&m_Offset, 0); }
+    void Set(const T *target) { SetResOffset(&m_Offset, target); }
+};
+
+// every separately allocated resource object starts with its type bits
+struct ResSceneObjectData {
+    u32 m_TypeInfo;
+};
+
+} }
+#endif

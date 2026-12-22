@@ -1,0 +1,100 @@
+#pragma once
+// the box browse screen of DllBox (the object whose work area hangs at +0x50).
+// Same object as Unk_DllBoxMenu (DllBox/Unk_DllBoxMenu.h): fold the two together.
+#include "types.h"
+#include "DllBox/Unk_DllBoxMenu.h"
+#include "DllBox/Unk_DllBoxMenuRename.h"
+
+// object at work->m_04->m_28; its slot 8 (+0x20) is run once a frame
+class Unk_DllBoxBrowseTask {
+public:
+    virtual void Slot00();
+    virtual void Slot04();
+    virtual void Slot08();
+    virtual void Slot0C();
+    virtual void Slot10();
+    virtual void Slot14();
+    virtual void Slot18();
+    virtual void Slot1C();
+    virtual void Update();
+};
+
+struct Unk_DllBoxBrowseParent : Unk_DllBoxSlot {
+    Unk_DllBoxBrowseTask *m_28;
+};
+
+struct Unk_DllBoxBrowseUi : Unk_DllBoxUiCtx {
+    u8 pad_08[0xC];
+    void *m_14;     // layout the panes are set on
+};
+
+// loader of the tray icons (the dispatcher of DllBox/Unk_DllBoxDispatch.h with
+// the two words at +0xC named; fold the two together)
+struct Unk_DllBoxBrowseIcons {
+    u8 pad_00[0xC];
+    s32 m_0c;       // tray being loaded
+    u32 m_10;       // slots still to load, 5 bits each (slot + 1)
+    u8 pad_14[8];
+};
+
+struct Unk_DllBoxBrowseRec {
+    u32 m_00;       // image id
+    u32 m_04;       // pane
+};
+
+struct Unk_DllBoxBrowseWork {
+    Unk_DllBoxBrowseUi *m_00;
+    Unk_DllBoxBrowseParent *m_04;
+    u8 m_08[0x4F4];
+    u8 m_4fc;       // picked slot
+    u8 m_4fd;       // picked tray
+    u8 pad_4fe[3];
+    u8 m_501;
+    u8 pad_502[2];
+    Unk_DllBoxBrowseIcons m_504;
+    Unk_DllBoxSink *m_520;
+    u8 pad_524[4];
+    u16 m_528;      // cursor tray
+    u16 m_52a;      // cursor slot
+    u8 pad_52c[8];
+    u8 m_534;       // holding
+    u8 pad_535[5];
+    u8 m_53a;       // wait counter
+    u8 pad_53b[9];
+    s32 m_544;
+    u32 m_548;
+    u8 pad_54c[0xC];
+    u32 m_558;      // state
+    u8 pad_55c[4];
+    s32 m_560;      // kind of the chosen command
+};
+
+struct Unk_DllBoxBrowseParam {
+    u32 m_00;       // owner handle
+    u8 pad_04[8];
+    u32 m_0c;
+    u8 pad_10[0x14];
+    s32 m_24;       // mode
+};
+
+// sub-object at +4 of the screen
+struct Unk_DllBoxBrowseCursor {
+    Unk_DllBoxBrowseParam *m_00;
+    u8 m_04[0x19];
+    u8 m_1d;
+    u8 m_1e;        // current slot
+    u8 pad_1f;
+    s16 m_20;       // current tray
+    u8 pad_22[6];
+    u8 m_28[0xC];
+    u32 m_34;
+};
+
+struct Unk_DllBoxBrowse {
+    u8 pad_00[4];
+    Unk_DllBoxBrowseCursor m_04;
+    u8 pad_3c[4];
+    s32 m_40;       // message of the menu to open
+    u8 pad_44[0xC];
+    Unk_DllBoxBrowseWork *m_50;
+};

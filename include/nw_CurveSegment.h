@@ -64,6 +64,27 @@ struct nw_CurveSegment {
     }
 };
 
+// 64-bit float key: frame and value, no slopes (flat tangents).
+struct nw_CurveKeyF {
+    f32 m_frame;
+    f32 m_value;
+};
+
+// 96-bit float key: one slope.
+struct nw_CurveKeyFS {
+    f32 m_frame;
+    f32 m_value;
+    f32 m_slope;
+};
+
+// 128-bit float key: the slopes on both sides of the key.
+struct nw_CurveKeyFSS {
+    f32 m_frame;
+    f32 m_value;
+    f32 m_inSlope;
+    f32 m_outSlope;
+};
+
 // 32-bit key: 12-bit frame, 20-bit value.
 struct nw_CurveKey32 {
     u32 m_frame : 12;
@@ -105,7 +126,7 @@ struct nw_CurveKey32B {
     u8 m_mid;         // low nibble: top of the value, high nibble: bottom of the slope
     s8 m_slopeHi;
 
-    u32 Value() const { return m_valueLo + ((m_mid & 0xF) << 8); }
+    __forceinline u32 Value() const { return m_valueLo + ((m_mid & 0xF) << 8); }
     s32 Slope() const { return (m_slopeHi << 4) + (m_mid >> 4); }
 };
 
@@ -113,10 +134,20 @@ struct nw_CurveKey32B {
 template <class K>
 struct nw_KeyTrack {
     u16 m_count;
-    u8 m_unk2[6];
+    u8 m_unk2[2];
+    f32 m_invDuration;
     f32 m_scale;
     f32 m_offset;
     f32 m_frameScale;
+    K m_keys[1];
+};
+
+// Float-key track with its keys inline at +8 (code.bin 0x0054B668, 0x0054B924, 0x0054BBE4).
+template <class K>
+struct nw_FloatKeyTrack {
+    u16 m_count;
+    u8 m_unk2[2];
+    f32 m_invDuration;
     K m_keys[1];
 };
 

@@ -9,8 +9,23 @@
 // RTTI: (long name, see classgraph.json)
 class Unk_main_vtable_005DE994 {
 public:
-    virtual ~Unk_main_vtable_005DE994();  // slots 0,1
-    virtual void vf2();  // slot 2
+    Unk_main_vtable_005DE994() {}
+    explicit Unk_main_vtable_005DE994(const char *text) : m_4(const_cast<char *>(text)) {}
+    virtual ~Unk_main_vtable_005DE994() {}  // slots 0,1
+    virtual void vf2();  // slot 2: terminates the buffer (nothing to do for a plain string)
+    // the text, terminated first
+    const char *Text() const { const_cast<Unk_main_vtable_005DE994 *>(this)->vf2(); return m_4; }
+    // length, 0 when no terminator is found within 0x40000 characters
+    s32 Length() const {
+        const char *text = Text();
+        s32 n = 0;
+        while (n <= 0x40000 && text[n] != 0)
+            ++n;
+        if (n > 0x40000)
+            n = 0;
+        return n;
+    }
+    char *m_4;  // +0x4 the characters
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

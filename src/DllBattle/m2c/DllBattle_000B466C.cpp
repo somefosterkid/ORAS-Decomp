@@ -13,7 +13,7 @@ extern "C" s32 sub_DllBattle_000508A8(...);
 
 
 
-extern "C" void sub_DllBattle_000B4D0C(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllBattle_000B4D0C(s32 arg0, u8 *arg1, s32 arg2) {
     if ((sub_DllBattle_00071668(2) == arg2) && (sub_DllBattle_0005066C(arg1, arg2, 4) != 0) && (sub_DllBattle_0006B618(0x11, 2) != 0)) {
         sub_DllBattle_000508A8(arg0);
         sub_DllBattle_00050884(arg1, 0, arg2);
