@@ -33,6 +33,8 @@ struct NetScanDefaults {
 // Names are guesses; offsets are the game's.
 class Unk_main_vtable_005E02E8 {
 public:
+    // sub_0043A39C; the last argument is taken from the stack, the first three are unused.
+    Unk_main_vtable_005E02E8(u32 a1, u32 a2, u32 a3, u8 a4);
     virtual ~Unk_main_vtable_005E02E8();
 
     gflnet::scan::Manager* m_4;
