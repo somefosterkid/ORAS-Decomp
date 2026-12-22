@@ -13,6 +13,7 @@ struct Unk_DllWazaOmoidashi_ProcParam;
 
 // RTTI: base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794; g6t958: the ctor calls its ctor stub, slots 7/8
 // are the base's code.bin functions 0x1E7BF0/0x1E7BE0)
+struct Unk_sub_004521C8_Arg0;
 class Unk_DllWazaOmoidashi_vtable_00006B4C : public Unk_main_vtable_005D4794 {
 public:
     Unk_DllWazaOmoidashi_vtable_00006B4C(Unk_DllWazaOmoidashi_ProcParam *param);  // constructor, DllWazaOmoidashi:00004138
@@ -27,7 +28,7 @@ public:
     Unk_DllWazaOmoidashi_ProcParam *m_24;  // +0x24: the ctor's param
     void *m_28;  // +0x28, 1 fn
     Unk_main_Heap *m_2c;  // +0x2c: the Proc's own heap (0x001120AC)
-    u32 m_30;  // +0x30, 3 fn
+    Unk_sub_004521C8_Arg0 *m_30;  // +0x30, 3 fn
     u16 m_34;  // +0x34, 1 fn
 };
 

@@ -7,8 +7,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_00011278_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllStatus_vtable_00011278_Poly();  // slots 0,1 (D1,D0)
 };
 
 // module DllStatus; vtable of 2 slots

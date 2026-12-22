@@ -10,7 +10,7 @@
 #include "main/sub_main_001532E0.h"
 #include "main/sub_main_00153318.h"
 
-extern "C" s32 sub_main_004D1934(s32 a0);
+extern "C" s32 sub_main_004D1934(void *a0);
 
 extern "C" u8 sub_main_004D2E78(Unk_sub_main_004D2E78_Arg0 *arg0) {
     s32 n = sub_main_0012FCB4(arg0->m_c);

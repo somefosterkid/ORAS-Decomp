@@ -26,3 +26,15 @@ u8 Unk_DllBattle_PokeParam::GetMoveCount() const
 {
     return m_152;
 }
+
+//!removed _ZNK23Unk_DllBattle_PokeParam6GetM14Ev
+u16 Unk_DllBattle_PokeParam::GetM14() const
+{
+    return m_14;
+}
+
+//!removed _ZNK23Unk_DllBattle_PokeParam7GetM155Ev
+u8 Unk_DllBattle_PokeParam::GetM155() const
+{
+    return m_155;
+}
