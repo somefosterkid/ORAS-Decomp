@@ -23,7 +23,7 @@ struct Unk_Target327
     Unk_Node327 *m_80;
 };
 
-Vec2 sub_004BCE84(Unk_Source327 *src);
-Vec2 sub_004BE618(Unk_Source327 *src, u8 *part, s32 flag);
+nw::lyt::Vec2 sub_004BCE84(Unk_Source327 *src);
+nw::lyt::Vec2 sub_004BE618(Unk_Source327 *src, u8 *part, s32 flag);
 void sub_0050C130(Mtx34 *dst, const Mtx34 *src);
 #endif
