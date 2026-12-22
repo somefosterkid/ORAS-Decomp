@@ -15,9 +15,26 @@ struct Unk_main_vtable_005DE3CC_Poly {
     virtual int vf7();
 };
 
+// the text pane a slot draws into (only slots 33 and 34 are called here)
+struct Unk_main_vtable_005DE3CC_Text {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4(); virtual void vf5();
+    virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15(); virtual void vf16(); virtual void vf17();
+    virtual void vf18(); virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
+    virtual void vf24(); virtual void vf25(); virtual void vf26(); virtual void vf27(); virtual void vf28(); virtual void vf29();
+    virtual void vf30(); virtual void vf31(); virtual void vf32();
+    virtual void vf33(const u16 *str, int a);
+    virtual void vf34(const u16 *str, u32 pos, u16 len);
+};
 struct Unk_main_vtable_005DE3CC_Slot {
-    u32 m_0;
+    Unk_main_vtable_005DE3CC_Text *m_0;
     u8 pad_4[100];
+};
+// a 40-byte cursor state, copied as a block (+0x40 saved, +0x68 current)
+struct Unk_main_vtable_005DE3CC_Cursor {
+    u16 m_0;
+    f32 m_4[7];
+    u32 m_20[2];
 };
 
 // module code.bin; vtable of 11 slots
@@ -30,11 +47,11 @@ public:
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual int vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
+    virtual u8 vf10(Unk_main_vtable_005DE3CC_Cursor *cursor);  // slot 10
     Unk_main_vtable_005DE3CC_Slot* m_4;  // +0x4, 4 fn
     Unk_main_vtable_005DE3CC_Poly *m_8;  // +0x8, 4 fn, slots called 0x4
     u32 m_c;  // +0xc, 2 fn
@@ -68,31 +85,12 @@ public:
     u8 m_3d;  // +0x3d, 1 fn
     u8 m_3e;  // +0x3e, 1 fn
     u8 m_3f;  // +0x3f, 1 fn
-    u16 m_40;  // +0x40, 1 fn
-    u8 unk_42[0x2];
-    u32 m_44;  // +0x44, 1 fn
-    u32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 1 fn
-    u32 m_60;  // +0x60, 1 fn
-    u32 m_64;  // +0x64, 1 fn
-    u16 m_68;  // +0x68, 1 fn
-    u8 unk_6A[0x2];
-    u32 m_6c;  // +0x6c, 1 fn
-    u32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 1 fn
-    u32 m_78;  // +0x78, 1 fn
-    u32 m_7c;  // +0x7c, 1 fn
-    u32 m_80;  // +0x80, 1 fn
-    u32 m_84;  // +0x84, 1 fn
-    u32 m_88;  // +0x88, 1 fn
-    u32 m_8c;  // +0x8c, 1 fn
+    Unk_main_vtable_005DE3CC_Cursor m_40;  // +0x40
+    Unk_main_vtable_005DE3CC_Cursor m_68;  // +0x68
     s8 m_90;  // +0x90, 2 fn
     s8 m_91;  // +0x91, 3 fn
-    u8 unk_92[0x2];
+    u8 unk_92[0x1];
+    u8 m_93;  // +0x93
     u8 m_94;  // +0x94, 2 fn
 };
 
