@@ -14,16 +14,17 @@ struct Unk_ContestStepFlags {
 
 struct Unk_ContestStepTarget {
     u8 unk_0[0xC];
-    u32 m_C;
+    void* m_C;      // message data
     u8 unk_10[8];
-    u32 m_18;
+    void* m_18;     // string buffer
 };
 
 // One 16-byte entry of the table at +0x74; +8 is a flag word.
 struct Unk_ContestStepEntry {
     u8 unk_0[8];
     u32 m_flags;
-    u8 unk_C[4];
+    u8 m_C;
+    u8 unk_D[3];
 };
 
 // The table of values the step task's owner keeps at +0xCF4; one word per entry index from +0x2C.
@@ -45,7 +46,9 @@ struct Unk_ContestStepTask {
     s32 m_18;
     u8 unk_1C[4];
     u32 m_20;
-    u8 unk_24[0x44];
+    u8 unk_24[0x28];
+    s32 m_4C;
+    u8 unk_50[0x18];
     Unk_ContestStepOwner* m_68;
     u32 m_6C;
     const u8* m_70;
