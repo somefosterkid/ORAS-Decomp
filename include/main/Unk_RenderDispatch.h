@@ -165,7 +165,7 @@ struct Unk_RenderFunctor {
 extern "C" {
 extern Unk_RenderGlobals data_006173F0;
 extern Unk_RenderStateCache data_0066ED98;
-extern const u8 data_005A551C[];
+extern const u8 data_005A55FC[];
 void sub_main_00375FDC(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
 void sub_main_003760A8(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
 void sub_main_00376424(CmdHost* host, Unk_MeshRenderer* renderer, Unk_RenderPass* pass);
@@ -186,7 +186,7 @@ void sub_main_0050D7E4();
 static inline void Unk_RenderHalt() {
     for (;;) {
         if (data_006173F0.m_halt) {
-            data_006173F0.m_halt(data_005A551C);
+            data_006173F0.m_halt(data_005A55FC);
         }
     }
 }
