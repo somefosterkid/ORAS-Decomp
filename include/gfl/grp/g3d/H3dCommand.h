@@ -27,8 +27,6 @@ struct H3dCommand {
     virtual void OnWriteCommand1(u32 a, u32 b, u32 cmd, u32 d); // +0x18
     virtual void OnEndCommand();                                // +0x1C
 
-    void WriteCommand0(u32 a, u32 b, u32 cmd, u32 d);
-    void WriteCommand1(u32 a, u32 b, u32 cmd, u32 d);
     void EndCommand();
     void SetEnabled(bool enable);
 };

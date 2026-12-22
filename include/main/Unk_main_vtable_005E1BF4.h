@@ -6,7 +6,7 @@
 void sub_0049ED80(void *obj);
 
 struct Unk_main_vtable_005E1BF4 {
-    virtual ~Unk_main_vtable_005E1BF4();
+    virtual ~Unk_main_vtable_005E1BF4() { sub_0049ED80(this); }
 };
 
 #endif
