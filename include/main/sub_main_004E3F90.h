@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" int sub_main_004E3F90(s32 a0);
+struct FieldEvActor;
+struct FieldGameSys;
+extern "C" FieldEvActor *sub_main_004E3F90(FieldGameSys *sys);
 
 #endif

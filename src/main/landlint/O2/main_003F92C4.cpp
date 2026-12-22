@@ -8,9 +8,9 @@
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
-extern "C" bool sub_main_003F92C4(s32 af_p0)
+extern "C" bool sub_main_003F92C4(FieldGameSys *af_p0)
 {
-  int iVar1;
+  FieldEvActor *iVar1;
   int iVar2;
   u32 uVar3;
   
@@ -22,7 +22,7 @@ extern "C" bool sub_main_003F92C4(s32 af_p0)
     sub_main_0019C798(iVar1,0x9f);
     sub_main_0019C798(iVar1,0x9e);
     iVar2 = sub_main_0019C798(iVar1,0x9f);
-    if ((iVar2 == 0) || (iVar1 = sub_main_0019C798(iVar1,0x9e), iVar1 == 0)) {
+    if ((iVar2 == 0) || (sub_main_0019C798(iVar1,0x9e) == 0)) {
       uVar3 = 0;
     }
     else {

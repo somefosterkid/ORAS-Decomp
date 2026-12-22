@@ -8,7 +8,8 @@
 struct Unk_SeqSlot {
     u8 m_pad0[0x0C];
     void* m_owner;
-    u8 m_pad10[0x18 - 0x10];
+    void* m_particle;  // +0x10, set by the particle command
+    u8 m_pad14[0x18 - 0x14];
 };
 
 #endif
