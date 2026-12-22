@@ -7,7 +7,7 @@ DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	29	29	1616	0	0	0	0
 DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	34	34	1512	0	0	0	0
-DllBox	64	64	5708	0	0	0	0
+DllBox	66	66	5928	0	0	0	0
 DllBoxSearch	33	33	2048	0	0	0	0
 DllColosseum	31	31	4172	0	0	0	0
 DllCommWait	15	15	692	0	0	0	0
@@ -57,10 +57,10 @@ DllPCMenu	26	26	2260	0	0	0	0
 DllPhotoSaver	2	2	188	0	0	0	0
 DllPhotoSaverSecretBase	43	43	2096	0	0	0	0
 DllPhotoViewer	52	52	2388	0	0	0	0
-DllPoke3Select	46	46	2112	0	0	0	0
+DllPoke3Select	48	48	2460	0	0	0	0
 DllPokeList	121	121	8104	0	0	0	0
 DllPorocCase	107	107	5132	0	0	0	0
-DllPssAssistPower	46	46	2276	0	0	0	0
+DllPssAssistPower	48	48	2580	0	0	0	0
 DllPssCharaMenu	32	32	1808	0	0	0	0
 DllPssConfig	45	45	2556	0	0	0	0
 DllPssFavorite	34	34	1896	0	0	0	0
@@ -74,7 +74,7 @@ DllRandomTrade	37	37	1120	0	0	0	0
 DllReport	35	35	1784	0	0	0	0
 DllSangoIntro	50	50	2860	0	0	0	0
 DllSangoStaffroll	42	42	2132	0	0	0	0
-DllSangoZukan	283	283	18792	0	0	0	0
+DllSangoZukan	284	284	18852	0	0	0	0
 DllSecretBaseQR	58	58	1976	0	0	0	0
 DllSequence	720	720	21280	0	0	0	0
 DllShinkaDemo	23	23	2088	0	0	0	0
@@ -82,7 +82,7 @@ DllSkyTrip	64	64	3344	0	0	0	0
 DllSparring	178	178	8800	0	0	0	0
 DllSparringMenu	38	38	2204	0	0	0	0
 DllStartMenu	37	37	1304	0	0	0	0
-DllStatus	96	96	6104	0	0	0	0
+DllStatus	100	100	6816	0	0	0	0
 DllStrInput	20	20	2620	0	0	0	0
 DllSubScreenTutorial	22	22	1128	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -119,6 +119,6 @@ DllUSSecretBase	315	315	14404	0	0	0	0
 DllUSShrine	14	14	416	0	0	0	0
 DllVSDemo	48	48	2072	0	0	0	0
 DllWazaOboe	49	49	2784	0	0	0	0
-DllWazaOmoidashi	58	58	3232	0	0	0	0
+DllWazaOmoidashi	61	61	3728	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
 code.bin	10675	10675	397728	0	0	0	0
