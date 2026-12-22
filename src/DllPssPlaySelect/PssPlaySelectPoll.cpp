@@ -10,7 +10,7 @@ bool Unk_DllPssPlaySelectVtable_00002280::Poll(void* src)
 {
     if (sub_DllPssPlaySelect_000001C8(src, 0x20, 0)) {
         if (!m_7e) {
-            sub_DllPssPlaySelect_000001D0(m_owned, 0x10);
+            sub_DllPssPlaySelect_000001D0(m_10, 0x10);
         }
         return false;
     }

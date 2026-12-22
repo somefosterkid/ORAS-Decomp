@@ -2,7 +2,7 @@
 #define INCLUDE_DLLWAZAOMOIDASHI_WAZALISTVIEW_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 
 struct Unk_WazaListSource;
 struct Unk_WazaListLoader;
@@ -21,7 +21,7 @@ struct Unk_WazaListRow {
 extern const Unk_WazaListRow data_DllWazaOmoidashi_00006148[];
 
 // the screen object: the common base, then its two helpers (+0x88, +0x90)
-class Unk_WazaListView : public Unk_main_vtable_005DCC40 {
+class Unk_WazaListView : public Unk_main_vtable_005DCCE8 {
 public:
     u8 m_74[0x88 - 0x74];
     Unk_WazaListSource *m_88;
@@ -34,7 +34,7 @@ struct Unk_WazaListListener {
     u32 m_0;
 };
 
-class Unk_WazaListViewListening : public Unk_main_vtable_005DCC40, public Unk_WazaListListener {
+class Unk_WazaListViewListening : public Unk_main_vtable_005DCCE8, public Unk_WazaListListener {
 public:
     u8 m_78[0x88 - 0x78];
     Unk_WazaListSource *m_88;

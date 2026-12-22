@@ -30,7 +30,7 @@ extern "C" void sub_main_0033D460(Unk_sub_main_0033D460_Arg0 *arg0) {
         arg0->m_7c = 0;
     }
     if (arg0->m_5c != 0) {
-        sub_main_00361E68();
+        sub_main_00361E68(arg0->m_5c);
         sub_main_003627CC(arg0->m_5c);
         if (arg0->m_67 != 0) {
             sub_main_0036251C(arg0->m_5c);
