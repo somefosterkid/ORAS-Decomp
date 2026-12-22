@@ -4,6 +4,9 @@
 
 #include "types.h"
 
+struct PokeParaCoreData;
+struct PokeParaCalcData;    // the 0x1C bytes of a party member; no fields known yet
+
 
 // module code.bin; vtable of 2 slots
 // RTTI: pml::pokepara::Accessor
@@ -11,9 +14,10 @@ class Unk_main_vtable_005DE8C4 {
 public:
     Unk_main_vtable_005DE8C4();  // ctor code.bin:0014FBA4
     virtual ~Unk_main_vtable_005DE8C4();  // slots 0,1
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
+    PokeParaCalcData *m_4;  // +0x4, null for a boxed one
+    PokeParaCoreData *m_8;  // +0x8
+    u8 m_c;  // +0xc, the record is encrypted
+    u8 m_d;  // +0xd, stay decrypted (0x00168DCC does nothing)
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent
