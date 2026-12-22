@@ -19279,14 +19279,14 @@ code.bin,005DB714,0,Unk_main_vtable_005DB904,0,code.bin:002FFC5C,nw::gfx::IMater
 code.bin,005DB714,0,Unk_main_vtable_005DB904,1,code.bin:00300BF0,nw::gfx::IMaterialActivator::vf1,005DB904
 code.bin,005DB714,0,Unk_main_vtable_005DB904,2,code.bin:004B6224,nw::gfx::IMaterialActivator::vf2,005DB904
 code.bin,005DB72C,0,Unk_main_vtable_005DB91C,0,code.bin:00300BB0,nw::gfx::CameraViewUpdater::~CameraViewUpdater,005DB91C
-code.bin,005DB72C,0,Unk_main_vtable_005DB91C,1,code.bin:00300B7C,nw::gfx::CameraViewUpdater::~CameraViewUpdater,005DB91C
+code.bin,005DB72C,0,Unk_main_vtable_005DB91C,1,code.bin:00300A60,nw::gfx::CameraViewUpdater::~CameraViewUpdater,005DB91C
 code.bin,005DB72C,0,Unk_main_vtable_005DB91C,2,code.bin:004B6238,nw::gfx::CameraViewUpdater::vf2,005DB91C
 code.bin,005DB72C,0,Unk_main_vtable_005DB91C,3,code.bin:002FFEA4,nw::gfx::CameraViewUpdater::vf3,005DB91C
 code.bin,005DB72C,0,Unk_main_vtable_005DB91C,4,code.bin:002FFC60,nw::gfx::CameraViewUpdater::vf4,005DB91C
 code.bin,005DB72C,0,Unk_main_vtable_005DB91C,5,code.bin:004B6230,nw::gfx::CameraViewUpdater::vf5,005DB91C
 code.bin,005DB72C,0,Unk_main_vtable_005DB91C,6,code.bin:004B6244,nw::gfx::CameraViewUpdater::vf6,005DB91C
-code.bin,005DB750,0,Unk_main_vtable_005DB940,0,code.bin:003029B8,nw::gfx::ParticleCollection::~ParticleCollection,005DB940
-code.bin,005DB750,0,Unk_main_vtable_005DB940,1,code.bin:00302914,nw::gfx::ParticleCollection::~ParticleCollection,005DB940
+code.bin,005DB750,0,Unk_main_vtable_005DB940,0,code.bin:0030284C,nw::gfx::ParticleCollection::~ParticleCollection,005DB940
+code.bin,005DB750,0,Unk_main_vtable_005DB940,1,code.bin:00302644,nw::gfx::ParticleCollection::~ParticleCollection,005DB940
 code.bin,005DB750,0,Unk_main_vtable_005DB940,2,code.bin:004B624C,nw::gfx::ParticleCollection::vf2,005DB940
 code.bin,005DB7A0,0,Unk_main_vtable_005DB990,0,code.bin:00304E5C,nw::gfx::CameraViewUpdater::~CameraViewUpdater,005DB990
 code.bin,005DB7A0,0,Unk_main_vtable_005DB990,1,code.bin:00304E08,nw::gfx::CameraViewUpdater::~CameraViewUpdater,005DB990
