@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLUSGYMESPER_VTABLE_00002158_H
 #define INCLUDE_UNK_DLLUSGYMESPER_VTABLE_00002158_H
 
@@ -11,13 +11,22 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllUSGymEsper_vtable_00002158 : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_DllUSGymEsper_vtable_00002158(void* heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; m_1C = 0; m_20 = 0; m_28 = 0; m_80 = 0; m_81 = 0; }
     virtual ~Unk_DllUSGymEsper_vtable_00002158();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
-    u8 unk_18[0xc];
+    s32 m_18;
+    s32 m_1C;
+    s32 m_20;
     u8 m_24;  // +0x24, 1 fn
+    u8 unk_25[0x3];
+    s32 m_28;
+    u8 unk_2c[0x54];
+    s8 m_80;
+    s8 m_81;
+    u8 unk_82[0x6];
 };
 
 // 32-bit layout: at least 0x25 bytes (highest member seen); allocation sites disagree or are absent

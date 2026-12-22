@@ -2,13 +2,7 @@
 #define UNK_MODELNODE3AF_H
 #include "MathTypes.h"
 #include "Vec3.h"
-
-// sine and cosine of one angle, passed to the axis rotations in s0 / s1
-struct Unk_SinCosPair
-{
-    f32 s;
-    f32 c;
-};
+#include "Unk_SinCosPair.h"
 
 // a node whose 3x4 matrix sub_003AF00C rebuilds from rotation, scale and position
 struct Unk_NodeMtx3AF

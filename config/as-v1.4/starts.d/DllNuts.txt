@@ -1,4 +1,5 @@
 DllNuts 000011C0  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllNuts 000012D0  # scope g6t893 as:prev,push or:prev,push
 DllNuts 000013F8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllNuts 00002348  # scope g6t893 as:btail,prev or:btail,prev
 DllNuts 00003A68  # scope g6t893 as:btail,prev,push or:btail,prev,push

@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELDEVENTTAKINOBORI_VTABLE_000030D4_H
 #define INCLUDE_UNK_DLLFIELDEVENTTAKINOBORI_VTABLE_000030D4_H
 
@@ -11,16 +11,17 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllFieldEventTakinobori_vtable_000030D4 : public Unk_main_vtable_005D47C0 {
 public:
+    __forceinline Unk_DllFieldEventTakinobori_vtable_000030D4(void* heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; m_1C = 0; m_28 = 0; }
     virtual ~Unk_DllFieldEventTakinobori_vtable_000030D4();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     void * m_18;  // +0x18, 2 fn
-    u8 unk_1C[0x4];
+    s32 m_1C;
     void * m_20;  // +0x20, 1 fn
     void * m_24;  // +0x24, 1 fn
-    u8 unk_28[0x4];
+    s32 m_28;
     f32 m_2c;  // +0x2c, 1 fn
     f32 m_30;  // +0x30, 1 fn
     f32 m_34;  // +0x34, 1 fn
