@@ -134,10 +134,20 @@ struct nw_CurveKey32B {
 template <class K>
 struct nw_KeyTrack {
     u16 m_count;
-    u8 m_unk2[6];
+    u8 m_unk2[2];
+    f32 m_invDuration;
     f32 m_scale;
     f32 m_offset;
     f32 m_frameScale;
+    K m_keys[1];
+};
+
+// Float-key track with its keys inline at +8 (code.bin 0x0054B668, 0x0054B924, 0x0054BBE4).
+template <class K>
+struct nw_FloatKeyTrack {
+    u16 m_count;
+    u8 m_unk2[2];
+    f32 m_invDuration;
     K m_keys[1];
 };
 
