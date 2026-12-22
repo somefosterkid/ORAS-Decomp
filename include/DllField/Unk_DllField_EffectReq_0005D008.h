@@ -39,7 +39,7 @@ struct Unk_DllField_EffectPark {
 };
 struct Unk_DllField_EffectWork {
     u8 unk_0[0xc];
-    Unk_DllField_EffectSys48Holder *m_cC;
+    Unk_DllField_EffectSys48Holder *m_sys0C;
     u8 unk_10[0x1c - 0x10];
     Unk_DllField_EffectPark *m_park1C;
 };
