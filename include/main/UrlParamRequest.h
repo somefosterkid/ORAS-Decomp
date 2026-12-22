@@ -32,6 +32,5 @@ extern "C" void sub_0043C3FC(UrlParamRequest *self, const char *name, u32 value)
 extern "C" void sub_0043B9C8(UrlParamRequest *self, const char *name, const char *value);
 extern "C" void sub_001A386C(char *dst, const char *src, u32 size);
 extern "C" u32 sub_0044284C(UrlParamRequestConfig *cfg, u8 **buf, u32 size);
-extern "C" __weak void weakAssertNop(u32 a, u32 b, u32 c);
 
 #endif
