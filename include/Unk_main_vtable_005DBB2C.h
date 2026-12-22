@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBB2C_H
 
 #include "types.h"
+#include "nw_ut_MoveArray_g6t697.h"
 #include "iface/Unk_iface_N2nw3gfx21BasicRenderKeyFactoryIyEE.h"
 
 
@@ -11,10 +12,13 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DBB2C : public Unk_iface_N2nw3gfx21BasicRenderKeyFactoryIyEE {
 public:
+    static void *operator new(size_t, void *mem) throw() { return mem; }
+    explicit Unk_main_vtable_005DBB2C(nw::os::IAllocator *allocator) : m_4(allocator) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2(u32 a1, u32 a2, f32 f0);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
+    nw::os::IAllocator *m_4;  // +0x4
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

@@ -1,6 +1,7 @@
 #ifndef UNK_DLLSANGOZUKAN_VTABLE_00030FF8_H
 #define UNK_DLLSANGOZUKAN_VTABLE_00030FF8_H
 #include "types.h"
+#include "nw/lyt/Material.h"
 #include "MemberRecords.h"
 
 #include "Unk_ZukanLink.h"
@@ -16,7 +17,7 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     virtual int vf7();
     virtual int vf8();
     virtual int vf9();
-    virtual int vf10();
+    virtual nw::lyt::Material *vf10(u32 index);  // slot 10 (+0x28)
     virtual int vf11();
     virtual int vf12();
     virtual int vf13();
