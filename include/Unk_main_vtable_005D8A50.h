@@ -2,6 +2,7 @@
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D8A50_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D8A50_H
 
+#include "nn/nex/StepSequenceJob.h"
 #include "types.h"
 #include "Unk_main_vtable_005D9BE8.h"
 
@@ -10,20 +11,9 @@
 // RTTI: (long name, see classgraph.json)
 //   base ...::StepSequenceJob at +0x0
 //   base nn::nex::NonCopyable at +0x0
-class Unk_main_vtable_005D8A50 : public Unk_main_vtable_005D9BE8 {
+class Unk_main_vtable_005D8A50 : public nn::nex::StepSequenceJob {  // N2nn3nex22JobDataStorePostObjectINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEEE
 public:
     virtual ~Unk_main_vtable_005D8A50();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
-    virtual void vf12();  // slot 12
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)
 };
 

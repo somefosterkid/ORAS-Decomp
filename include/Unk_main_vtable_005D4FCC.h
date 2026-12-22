@@ -12,6 +12,12 @@
 class Unk_main_vtable_005D4FCC : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005D4FCC();  // slots 0,1
+    u8 unk_8[0x4];
+    void *m_c;
+    void *m_10;
+    void *m_14;
+    void *m_18;
+    u32 m_1c;
     u8 unk_20[0x4];
     u32 m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 2 fn

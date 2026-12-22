@@ -13,7 +13,30 @@ namespace nex {
 class Job : public Unk_main_vtable_005D6B90 {  // RefCountedObject
 public:
     virtual ~Job();
-    u8 unk_8[0x38];
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    u32 m_8;
+    void *m_c;
+    void *m_10;
+    void *m_14;
+    void *m_18;
+    void *m_1c;
+    u8 unk_20[0x2];
+    u8 m_22;
+    u8 unk_23[0x1];
+    u32 m_24;
+    void *m_28;
+    u8 unk_2C[0x4];
+    void *m_30;
+    u8 unk_34[0xc];
 };
 
 class StepSequenceJob : public Job {
@@ -36,6 +59,7 @@ public:
     };
 
     virtual ~StepSequenceJob();
+    virtual void vf12();
 
     void SetStep(const Step &step);
 
