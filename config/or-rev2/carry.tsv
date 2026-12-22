@@ -9,7 +9,7 @@ DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	35	35	1684	0	0	0	0
 DllBox	67	67	6100	0	0	0	0
 DllBoxSearch	34	34	2220	0	0	0	0
-DllColosseum	31	31	4172	0	0	0	0
+DllColosseum	32	32	4256	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
 DllCommendation	22	22	1060	0	0	0	0
 DllConfig	24	24	1780	0	0	0	0
@@ -27,7 +27,7 @@ DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	22	22	2164	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	11	11	884	0	0	0	0
-DllField	3469	3468	146092	0	1	0	0
+DllField	3472	3471	146316	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	30	30	1852	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -43,7 +43,7 @@ DllFieldEventSkatePipe	36	36	1820	0	0	0	0
 DllFieldEventSlopeSlip	20	20	1016	0	0	0	0
 DllFieldEventTakinobori	8	8	760	0	0	0	0
 DllFriendEntry	24	24	1576	0	0	0	0
-DllGameClearSave	15	15	928	0	0	0	0
+DllGameClearSave	16	16	1012	0	0	0	0
 DllGameSync	52	52	1696	0	0	0	0
 DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
@@ -72,7 +72,7 @@ DllPssMainMenu	34	34	2280	0	0	0	0
 DllPssMessageWindow	35	35	2916	0	0	0	0
 DllPssPlaySelect	37	37	2216	0	0	0	0
 DllPssRuleSelect	43	43	2052	0	0	0	0
-DllPuzzle	52	52	3432	0	0	0	0
+DllPuzzle	53	53	3556	0	0	0	0
 DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	36	36	1956	0	0	0	0
 DllSangoIntro	51	51	3032	0	0	0	0
@@ -114,7 +114,7 @@ DllTestTamada	1	1	172	0	0	0	0
 DllTestTaya	1	1	172	0	0	0	0
 DllTestTomoya	1	1	172	0	0	0	0
 DllTitle	172	172	6288	0	0	0	0
-DllTownmap	116	116	6884	0	0	0	0
+DllTownmap	117	117	6968	0	0	0	0
 DllTradeDemo	19	19	1436	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0
 DllTrainerCase	57	57	2608	0	0	0	0
