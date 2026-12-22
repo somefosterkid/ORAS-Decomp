@@ -3,7 +3,7 @@ DllBackGround	30	30	3636	0	0	0	0
 DllBag	74	74	6476	0	0	0	0
 DllBattle	2515	2515	148248	0	0	0	0
 DllBattleHouseConnect	30	30	884	0	0	0	0
-DllBattleMatch	545	545	20548	0	0	0	0
+DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	28	28	1448	0	0	0	0
 DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	33	33	1332	0	0	0	0
@@ -50,7 +50,7 @@ DllHologramMail	180	180	7676	0	0	0	0
 DllKawaigari	232	232	125784	0	0	0	0
 DllKawaigariArrange	23	23	2640	0	0	0	0
 DllLangSelect	15	15	1052	0	0	0	0
-DllLiveCup	136	136	4508	0	0	0	0
+DllLiveCup	138	138	4568	0	0	0	0
 DllNumberInput	19	19	1780	0	0	0	0
 DllNuts	33	33	2900	0	0	0	0
 DllPCMenu	25	25	2080	0	0	0	0
