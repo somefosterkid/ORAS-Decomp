@@ -1,13 +1,15 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// g6t1200: hand-edited; typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLSTATUS_VTABLE_00011478_H
 #define INCLUDE_UNK_DLLSTATUS_VTABLE_00011478_H
 
 #include "types.h"
+#include "DllStatus/Unk_DllStatus_vtable_000113A8.h"
+#include "Unk_main_LytUtil.h"
+#include "Unk_main_vtable_005DD470.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_00011478_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllStatus_vtable_00011478_Poly();
 };
 
 // module DllStatus; vtable of 3 slots
@@ -16,17 +18,13 @@ struct Unk_DllStatus_vtable_00011478_Poly {
 //   base app::util::LytUtil at +0x8
 //   base app::util::Controller at +0x10 (Unk_main_vtable_005DD470)
 // secondary vptr at +0x10 (vtable DllStatus:0001148C, 2 slots)
-class Unk_DllStatus_vtable_00011478 {
+class Unk_DllStatus_vtable_00011478 : public Unk_DllStatus_vtable_000113A8, public Unk_main_LytUtil, public Unk_main_vtable_005DD470 {  // g6t1200: hand-edited, the dtor runs ~Controller(+0x10), ~LytUtil(+8)
 public:
     Unk_DllStatus_vtable_00011478();  // ctor DllStatus:0000E9C0 DllStatus:0000EA28
     Unk_DllStatus_vtable_00011478(u32 a1);  // ctor DllStatus:0000E010
     virtual ~Unk_DllStatus_vtable_00011478();  // slots 0,1
     virtual void vf2();  // slot 2
-    u8 m_4;  // +0x4, 1 fn
-    u8 unk_5[0x7];
-    Unk_DllStatus_vtable_00011478_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
-    u32 m_10;  // +0x10, 1 fn
-    u8 unk_14[0x8];
+    u8 unk_18[0x4];
     Unk_DllStatus_vtable_00011478_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x4
     u8 unk_20[0x18];
 };
