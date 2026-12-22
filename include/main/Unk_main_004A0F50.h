@@ -2,6 +2,7 @@
 #define INCLUDE_MAIN_UNK_MAIN_004A0F50_H
 
 #include "types.h"
+#include "main/Unk_main_DressUpPartTable.h"
 
 // Types of sub_main_004A0F50 and its record queries; names are guesses.
 struct Unk_004A0F50_Entry {
@@ -31,6 +32,15 @@ struct Unk_004A0F50_Params {
     Unk_004A0F50_Params()
         : m_0(0), m_4(0), m_8(0), m_C(0), m_10(0), m_14(0), m_18(0), m_1C(0), m_20(0), m_24(0), m_28(0), m_2C(0),
           m_30(0), m_34(0), m_38(0), m_3C(0) {}
+};
+
+// The longer view of the part table that sub_main_004A3160 reads (0x30 and 0x44 lie past Unk_main_DressUpPartTable's
+// last known member).
+struct Unk_004A3160_PartTable : Unk_main_DressUpPartTable {
+    u8 unk_2C[0x4];
+    s32 m_30;
+    u8 unk_34[0x10];
+    s32 m_44;
 };
 
 void sub_00498FA4(Unk_004A0F50_Info* info, s32 idx, s16* a, s16* b, s16* c, const u8** p1, const u8** p2);

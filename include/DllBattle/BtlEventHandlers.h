@@ -23,7 +23,8 @@ struct Btl_Request {
     u32 unk_0 : 23;
     u32 unk_0_23 : 1;
     u32 unk_0_24 : 1;
-    u32 unk_0_25 : 7;
+    u32 unk_0_25 : 1;
+    u32 unk_0_26 : 6;
 };
 
 struct Btl_RequestBytes : Btl_Request {
@@ -119,6 +120,37 @@ struct Btl_RequestDelayed : Btl_RequestBytes {
     u8 unk_18;
 };
 
+struct Btl_RequestSide : Btl_RequestBytes {  // type 0x19
+    Btl_Condition unk_8;
+    u8 unk_C;
+    Btl_Text text;
+};
+
+// a small set of bits: its size in bytes (the count included), then the bits
+struct Btl_BitSet {
+    u8 size;
+    u8 bits[3];
+
+    void Clear() {
+        u8* p = &size;
+        *p = sizeof(Btl_BitSet);
+        u32 n = sizeof(bits);
+        while (n--)
+            *++p = 0;
+    }
+    void Set(u32 bit) {
+        u8 byte = (bit >> 3) + 1;
+        if (byte < size)
+            reinterpret_cast<u8*>(this)[byte] |= 1 << (bit & 7);
+    }
+};
+
+struct Btl_RequestBits : Btl_Request {  // types 0x1a, 0x1b
+    Btl_BitSet set;
+    u8 unk_8;  // the pokemon or side
+    u8 unk_9;
+};
+
 struct Btl_RequestMessage : Btl_Request {
     Btl_Text text;
     u8 unk_14[0x38];
@@ -186,7 +218,15 @@ struct Btl_RequestStats : Btl_Request {
 
 struct Btl_RequestBytesValueText : Btl_RequestBytes {
     u32 unk_8;
-    Btl_Text text;
+    union {
+        Btl_Text text;
+        struct {  // the same words, where a handler fills them itself
+            u16 unk_C;
+            u16 unk_E_0 : 14;
+            u16 unk_E_14 : 2;
+            u32 unk_10;
+        };
+    };
     u8 unk_1C[0x14];
     u8 unk_30;
 };
@@ -351,6 +391,13 @@ void f_DllBattle_00050374(u8 condition, Unk_DllBattle_PokeParam* pokemon, Btl_Co
 u32 f_DllBattle_00050780(Unk_DllBattle_PokeParam* pokemon);
 u32 f_DllBattle_000655BC(u32 type, u32 value);
 void f_DllBattle_000C4D28(Btl_MonCtx* flow, u8* kind, u8* value);
+void f_DllBattle_000500D4(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, u32 value, u32 flag);
+void f_DllBattle_0007CBA0(u32* value, u8 by);
+u32 f_DllBattle_0001E624(Btl_MonCtx* flow);
+u32 f_DllBattle_00001ED8(u32 item);
+extern u8 data_DllBattle_000DCDE2[];
+extern u16 data_DllBattle_000DEB9C[];
+extern u8 data_DllBattle_000DCDF2[];
 extern u16 data_DllBattle_000DED18[];
 extern u16 data_DllBattle_000DED28[];
 }
