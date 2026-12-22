@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads) the tool
 #ifndef INCLUDE_UNK_DLLPSSMAINMENU_VTABLE_000033D0_H
 #define INCLUDE_UNK_DLLPSSMAINMENU_VTABLE_000033D0_H
 
@@ -12,6 +12,14 @@ struct Unk_DllPssMainMenu_vtable_000033D0_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5(u32 a1, u32 a2);
+};
+
+// The member at +0x8 of MainSystem; only its destructor and one word are seen.
+struct Unk_DllPssMainMenu_Member8 {
+    ~Unk_DllPssMainMenu_Member8();
+    u8 unk_0[0x4];
+    u32 m_4;
+    u8 unk_8[0x10];
 };
 
 // module DllPssMainMenu; vtable of 15 slots
@@ -36,9 +44,7 @@ public:
     virtual void vf12();  // slot 12
     virtual ~Unk_DllPssMainMenu_vtable_000033D0();  // slots 13,14
     void *m_4;  // +0x4, 13 fn  // fieldinfer: was u32, 15 fn (asm)
-    u8 unk_8[0x4];
-    u32 m_c;  // +0xc, 4 fn
-    u8 unk_10[0x10];
+    Unk_DllPssMainMenu_Member8 m_8;  // +0x8..+0x1f; its destructor is imported from code.bin (stub 0x2A0)
     void * m_20;  // +0x20, 13 fn
     u8 m_24;  // +0x24, 9 fn
     u8 m_25;  // +0x25, 12 fn
