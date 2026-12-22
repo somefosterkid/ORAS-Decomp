@@ -1,3 +1,4 @@
+DllStrInput 00001600  # scope g6t893 as:prev,push or:prev,push
 DllStrInput 00004900  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllStrInput 00005590  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllStrInput 00005D74  # scope g6t893 as:btail,prev,push or:btail,prev,push

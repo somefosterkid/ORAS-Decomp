@@ -1,3 +1,7 @@
 DllHeading 00003FA8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllHeading 00005720  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllHeading 000059C0  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllHeading 00009248  # scope g6t893 as:prev,push or:prev,push
+DllHeading 000093AC  # scope g6t893 as:prev,push or:prev,push
+DllHeading 00009560  # scope g6t893 as:prev,push or:prev,push
+DllHeading 000096AC  # scope g6t893 as:prev,push or:prev,push
