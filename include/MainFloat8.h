@@ -21,4 +21,9 @@ struct MainFloat8Dst
     MainFloat8 m_28;
 };
 
+struct MainFloat6
+{
+    f32 m_00[6];
+};
+
 #endif
