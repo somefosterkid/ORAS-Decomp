@@ -46,10 +46,6 @@ bool sub_00403F58(u32 v) {
     if (!((PackedFlags(v) & 0x4) != 0)) return 0; return 1;
 }
 
-//! 0x00403E40 sub_00403E40
-u32 sub_00403E40(u32 v) {
-    return PackedFlags(v);
-}
 
 //! 0x00403C4C sub_00403C4C
 bool sub_00403C4C(u32 v) {

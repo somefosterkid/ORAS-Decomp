@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllVSDemo/Unk_DllVSDemo_UIInputListener.h"
+struct Unk_DllVSDemo_vtable_000034F8_7C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllVSDemo_vtable_000034F8_Poly {
@@ -37,7 +38,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     u8 unk_78[0x4];
-    void * m_7c;  // +0x7c, 5 fn
+    Unk_DllVSDemo_vtable_000034F8_7C *m_7c;  // +0x7c, 5 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

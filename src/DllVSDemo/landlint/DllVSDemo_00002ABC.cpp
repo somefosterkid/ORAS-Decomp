@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllVSDemo_00002ABC(Unk_DllVSDemo_vtable_000034F8 *param_1)
 {
   sub_DllVSDemo_000003C8(param_1);
-  if (param_1->m_7c != (int *)0x0) {
+  if (param_1->m_7c != 0) {
                     /* WARNING: Could not recover jumptable at 0x00002ae0. Too many branches */
                     /* WARNING: Treating indirect jump as call */
     (**(code **)(*(u8 **)param_1->m_7c + 0x38))((int *)param_1->m_7c);
