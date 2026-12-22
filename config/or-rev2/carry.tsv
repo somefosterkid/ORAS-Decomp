@@ -12,7 +12,7 @@ DllBoxSearch	32	32	1772	0	0	0	0
 DllColosseum	24	24	2660	0	0	0	0
 DllCommWait	15	15	692	0	0	0	0
 DllCommendation	20	20	784	0	0	0	0
-DllConfig	16	16	912	0	0	0	0
+DllConfig	18	18	1120	0	0	0	0
 DllContest	175	175	9128	0	0	0	0
 DllContestCommon	1	1	76	0	0	0	0
 DllContestOhirome	84	84	1776	0	0	0	0
@@ -52,7 +52,7 @@ DllKawaigariArrange	23	23	2640	0	0	0	0
 DllLangSelect	15	15	1052	0	0	0	0
 DllLiveCup	130	130	4192	0	0	0	0
 DllNumberInput	19	19	1780	0	0	0	0
-DllNuts	30	30	2332	0	0	0	0
+DllNuts	32	32	2600	0	0	0	0
 DllPCMenu	25	25	2080	0	0	0	0
 DllPhotoSaver	1	1	8	0	0	0	0
 DllPhotoSaverSecretBase	41	41	1868	0	0	0	0
@@ -82,7 +82,7 @@ DllSkyTrip	62	62	3092	0	0	0	0
 DllSparring	174	174	8280	0	0	0	0
 DllSparringMenu	35	34	1904	0	1	0	0
 DllStartMenu	36	36	1132	0	0	0	0
-DllStatus	81	81	4452	0	0	0	0
+DllStatus	95	95	6004	0	0	0	0
 DllStrInput	19	19	2440	0	0	0	0
 DllSubScreenTutorial	20	20	944	0	0	0	0
 DllTestIchiraku	1	1	44	0	0	0	0
@@ -121,4 +121,4 @@ DllVSDemo	44	44	1912	0	0	0	0
 DllWazaOboe	47	47	2572	0	0	0	0
 DllWazaOmoidashi	57	57	3112	0	0	0	0
 DllZkUtil	1	1	44	0	0	0	0
-code.bin	10453	10449	377168	0	4	0	0
+code.bin	10456	10452	377256	0	4	0	0
