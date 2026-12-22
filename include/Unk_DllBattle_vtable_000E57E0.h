@@ -235,6 +235,11 @@ struct Unk_DllBattle_Rec234 {
     u8 m_14;
 };
 
+struct BtlPair {
+    s32 m_0;
+    s32 m_4;
+};
+
 struct Unk_DllBattle_Sub190 {
     Unk_DllBattle_Obj* m_0;
     u8 m_4;  // +0x4: width from 2 function(s)
@@ -376,7 +381,11 @@ struct Unk_DllBattle_Sub190 {
     u32 m_2cc;  // +0x2cc: width from 1 function(s)
     u32 m_2d0;  // +0x2d0: width from 1 function(s)
     u32 m_2d4;  // +0x2d4: width from 3 function(s)
-    u8 unk_2D8[0x104];
+    u8 unk_2D8[0xae];
+    u8 m_386;  // sub_DllBattle_00082354
+    u8 unk_387[0x11];
+    BtlPair m_398;  // set together with m_386
+    u8 unk_3A0[0x3c];
     u8 m_3dc;
     u8 unk_3DD[0x3b];
     u32 m_418;  // +0x418: width from 1 function(s)
@@ -517,6 +526,14 @@ int f_DllBattle_000AC00C(Unk_DllBattle_Sub190 *o, u32 v);
 void f_DllBattle_0004E1BC(u8 *s);
 
 class Unk_DllBattle_this_00037334;
+// The view's effect resources (+0x1a0); only the loader's queue is known.
+struct BtlResLoader {
+    u8 unk_0[0xcc];
+    void *m_cc;
+};
+struct BtlEffectRes {
+    BtlResLoader *m_0;
+};
 class Unk_main_vtable_005DD6AC;
 
 class Unk_DllBattle_vtable_000E57E0 {
@@ -553,7 +570,7 @@ public:
     virtual bool vf29();  // slot 29, DllBattle:000D2B4C
     virtual bool vf30();  // slot 30, DllBattle:000D2B84; the return type is a guess from its code
     virtual u8 vf31();  // slot 31, DllBattle:000D0EF0; the return type is a guess from its code
-    virtual void vf32();  // slot 32, DllBattle:000D1E6C
+    virtual u8 vf32();  // slot 32, DllBattle:000D1E6C
     virtual u32 vf33(u32 a1);  // slot 33, DllBattle:000D1440
     virtual bool vf34(u32 a1);  // slot 34, DllBattle:000D2AD8; the parameters are a guess from its code (types too); the return type is a guess from its code
     virtual s32 vf35(u32 a1, s32 a2);  // slot 35, DllBattle:000D2DE8; the parameters are a guess from its code (types too)
@@ -572,7 +589,7 @@ public:
     virtual void vf48(u32 a1);  // slot 48, DllBattle:000D14AC; the parameters are a guess from its code (types too)
     virtual void vf49();  // slot 49, DllBattle:000D14F4
     virtual bool vf50();  // slot 50, DllBattle:000D105C; the return type is a guess from its code
-    virtual void vf51();  // slot 51, DllBattle:000D2CBC
+    virtual bool vf51(u32 flag);  // slot 51, DllBattle:000D2CBC
     virtual void vf52();  // slot 52, DllBattle:000D2BE8
     virtual void vf53();  // slot 53, DllBattle:000D2CA8
     virtual s32 vf54();  // slot 54, DllBattle:000D2BC8
@@ -616,7 +633,7 @@ public:
     virtual bool vf91();  // slot 91, DllBattle:000D2BB8; the return type is a guess from its code
     virtual bool vf92();  // slot 92, DllBattle:000D2F10; the return type is a guess from its code
     virtual void vf93();  // slot 93, DllBattle:000464D8
-    virtual void vf94(u32 a1);  // slot 94, DllBattle:00064100; the parameters are a guess from its code (types too)
+    virtual void vf94(s8 a1);  // slot 94, DllBattle:00064100; the parameters are a guess from its code (types too)
     virtual s32 vf95(u32 a1);  // slot 95, DllBattle:0005C368; the parameters are a guess from its code (types too)
     virtual s32 vf96();  // slot 96, DllBattle:0003A2F0; the return type is a guess from its code
     virtual void vf97();  // slot 97, DllBattle:00046CFC
@@ -751,7 +768,7 @@ public:
     void *field_194;  // +0x194, a guess: a pointer, from 3 functions
     void *field_198;  // +0x198, a guess: a pointer, from 4 functions
     void *field_19C;  // +0x19c, a guess: a pointer, from 4 functions
-    u32 field_1A0;  // +0x1a0, a guess: from 1 function
+    BtlEffectRes *field_1A0;  // +0x1a0, a guess: from 1 function
     Unk_DllBattle_Obj *field_1A4;  // slots called through it: 0x4 | +0x1a4, a guess: a pointer, from 2 functions
     u32 field_1A8;  // +0x1a8, a guess: from 1 function
     u8 m_1ac;  // +0x1ac: width from 1 function(s)
@@ -881,7 +898,8 @@ public:
     u8 m_6e0;  // +0x6e0: width from 1 function(s)
     u8 unk_6E1[0x3];
     u32 m_6e4;  // +0x6e4
-    u8 unk_6E8[0xc];
+    u16 m_6e8[5];  // +0x6e8: the ball of each place (sub_DllBattle_00082354)
+    u8 unk_6F2[0x2];
     Vec3 m_6f4;  // fieldinfer: +0x6f4, 1 fn (membertypes: game copies 3 words as one object)
     u32 m_700;  // +0x700
     u32 m_704;  // fieldinfer: +0x704, 1 fn (asm)

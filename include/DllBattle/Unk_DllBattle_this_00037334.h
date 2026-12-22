@@ -16,7 +16,8 @@ public:
     f32 m_1B0;  // 1 fn
     f32 m_1B4;  // 1 fn
     f32 m_1B8;  // 1 fn
-    u8 unk_1BC[0x4];
+    u8 m_1BC;  // moving, no end test (sub_DllBattle_00082354)
+    u8 unk_1BD[0x3];
     u32 m_1C0;  // 1 fn
     u8 unk_1C4[0x20];
     f32 m_1E4;  // 1 fn

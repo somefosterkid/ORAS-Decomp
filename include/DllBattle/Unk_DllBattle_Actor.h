@@ -7,14 +7,15 @@ struct BtlFxTarget;
 
 // g6t999: an object sub_DllBattle_0008E0D8 places (Unk_DllBattle_vtable_000E57E0::m_350), from its virtual calls.
 // Slot meanings are guesses from the arguments.
-class Unk_DllBattle_Actor {
+// The part every battle model has (0x160 bytes: the allocation in sub_DllBattle_00082354).
+class Unk_DllBattle_ActorBase {
 public:
     virtual void vf0();
     virtual void vf1();
     virtual Vec3 *vf2();  // 0x8: the position (copied whole by sub_DllBattle_0005AA20; passed on to sub_DllBattle_0005D04C)
     virtual void vf3(Vec3 *pos);  // 0xC: set the position
     virtual void vf4();
-    virtual void vf5();
+    virtual Vec3 *vf5();  // 0x14: an offset added to the position (sub_DllBattle_00082354)
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
@@ -40,8 +41,8 @@ public:
     virtual void vf28();
     virtual void vf29();
     virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
+    virtual bool vf31();  // 0x7C
+    virtual void vf32(s32 on);  // 0x80: shown or not (sub_DllBattle_00082354)
     virtual void vf33();
     virtual void vf34(s32 on);  // 0x88: called with 1 when the field is mirrored (self m_261) (g6t1005, sub_DllBattle_000588F0)
     virtual void vf35();
@@ -52,7 +53,7 @@ public:
     virtual void vf40();
     virtual void vf41();
     virtual void vf42();
-    virtual void vf43();
+    virtual void vf43(Unk_DllBattle_ActorBase *parent, const char *joint);  // 0xAC: hang on a joint of another model
     virtual void vf44();
     virtual void vf45();
     virtual void vf46();
@@ -72,12 +73,29 @@ public:
     virtual void vf60();
     virtual void vf61(s32 kind, Vec3 *pos);  // 0xF4: the position of attach point kind (g6t1005, sub_DllBattle_0005AA20)
 
-    u8 unk_4[0x160];
+    u8 unk_4[0xbc];
+    u32 m_c0;    // +0xc0: a state in the low byte
+    u8 unk_C4[0x30];
+    void *m_f4;  // +0xf4: the model resource (sub_DllBattle_00082354)
+    u8 unk_F8[0x10];
+    void *m_108;  // +0x108: the motion player
+    u8 unk_10C[0x31];
+    u8 m_13d;    // +0x13d: nonzero: motion 5, else 6 at the start of the throw
+    u8 unk_13E[0x22];
+
+    u8 GetState() const { return m_c0; }
+};
+
+class Unk_DllBattle_Actor : public Unk_DllBattle_ActorBase {
+public:
+    u8 unk_160[4];
     BtlFxTarget *m_164;  // +0x164: the effect object moved by the command handlers (sub_DllBattle_00085EF4)
     u8 unk_168[0x10];
     f32 m_178;  // +0x178: the size scale when m_194 is 0 (g6t1005, sub_DllBattle_0005AA20)
     u8 m_17c;   // +0x17c: a size class: 0 small (0.65), 2 large (1.2), else 1.05
-    u8 unk_17d[0x17];
+    u8 unk_17d;
+    u8 m_17e;   // +0x17e: the value of sub_DllBattle_0007399C (sub_DllBattle_00082354)
+    u8 unk_17f[0x15];
     s8 m_194;   // +0x194: nonzero: the size comes from m_17c
     u8 unk_195[3];
     s32 m_198;  // +0x198: the length of the command's byte range (sub_DllBattle_00085EF4)
