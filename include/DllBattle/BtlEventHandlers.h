@@ -103,6 +103,11 @@ struct Btl_RequestEffect : Btl_RequestValue {
     Btl_Text text;
 };
 
+struct Btl_RequestAmount : Btl_RequestBytes {  // type 7
+    u32 unk_8[3];
+    u32 unk_14;  // how much
+};
+
 struct Btl_RequestDelayed : Btl_RequestBytes {
     u32 unk_8;
     u32 unk_C;
@@ -306,7 +311,7 @@ void f_DllBattle_000003A8(u32, u32, u32);
 u32 f_DllBattle_0004FE60(Btl_MonCtx* flow, u8 pokemon);
 void f_DllBattle_000508A8(Btl_Rec38* factor);
 u32 f_DllBattle_0007A8BC(Unk_DllBattle_PokeParam* pokemon, u32 type);  // one of its values
-u32 f_DllBattle_0006D410(Btl_MonCtx* flow, u32 value, u32 pokemon);
+u32 f_DllBattle_0006D410(Btl_MonCtx* flow, Unk_DllBattle_PokeParam* user, u32 value);
 u32 f_DllBattle_0004FF6C(Btl_MonCtx* flow, u8 pokemon);
 u32 f_DllBattle_0004F808(Btl_MonCtx* flow, u8 pokemon);
 u32 f_DllBattle_0004FEDC(Btl_MonCtx* flow, u8 pokemon);
@@ -334,6 +339,16 @@ u32 f_DllBattle_00000838(u32 item);
 u32 f_DllBattle_00000830(u32 item);
 u32 f_DllBattle_00050060(Unk_DllBattle_PokeParam* pokemon, u32 value);
 u32 f_DllBattle_00080230(u32 value);
+
+// Callees of the handlers typed from matched drafts.
+u32 f_DllBattle_00000420(u32 value, u32 by);
+u32 f_DllBattle_00025F9C(Btl_MonCtx* flow, u8 pokemon, u8 slot, u32 value);
+bool f_DllBattle_000502B0(Btl_MonCtx* flow, u32 value);
+void f_DllBattle_00050374(u8 condition, Unk_DllBattle_PokeParam* pokemon, Btl_Condition* out, u8 value);
+u32 f_DllBattle_00050780(Unk_DllBattle_PokeParam* pokemon);
+u32 f_DllBattle_000655BC(u32 type, u32 value);
+void f_DllBattle_000C4D28(Btl_MonCtx* flow, u8* kind, u8* value);
+extern u16 data_DllBattle_000DED18[];
 }
 
 #endif
