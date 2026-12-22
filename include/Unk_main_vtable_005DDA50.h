@@ -20,8 +20,6 @@ struct Unk_main_vtable_005DDA50 {
     u32 m_4;   // +0x4 [str]
     u32 m_8;   // +0x8 [str]
     u32 m_c;   // +0xc [str]
-    u8 unk_10[0xc];
-    void* m_1c;   // +0x1c [ldr]
 };
 
 #endif

@@ -56,8 +56,7 @@ public:
     u32 m_80;  // +0x80, 2 fn
     Unk_DllLiveCup_vtable_0000BCF0_Poly *m_84;  // +0x84, 2 fn, slots called 0x0,0x4,0x8
     u8 m_88;  // +0x88, 2 fn
-    u8 unk_89[0x2c];
-    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_89[0x3];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation size 0x8c is smaller than the members seen

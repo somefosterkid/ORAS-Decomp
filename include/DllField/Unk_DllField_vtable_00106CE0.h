@@ -52,7 +52,6 @@ struct Unk_DllField_vtable_00106CE0 {
     f32 m_98;  // +0x98, classgrow: game access sites
     u32 m_9c;  // +0x9c, classgrow: game access sites
     void *m_a0;  // +0xa0, classgrow: game access sites
-    u8 unk_A4[0x12];
 };
 
 #endif

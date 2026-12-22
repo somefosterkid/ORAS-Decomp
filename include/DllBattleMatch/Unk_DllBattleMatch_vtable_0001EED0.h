@@ -15,8 +15,7 @@ public:
     u32 m_14;  // +0x14, classgrow: game access sites
     u8 m_unk_18[0x4];
     Unk_Deletable* m_owned1C;
-    u8 unk_20[0x8];
-    void *m_28;  // +0x28, classgrow: game access sites
+    u8 unk_20[0x4];
 };
 
 #endif

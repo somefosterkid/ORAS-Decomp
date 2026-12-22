@@ -29,8 +29,6 @@ struct Unk_main_vtable_005DF96C {
     u8 unk_1D[0x3];
     u32 m_20;  // +0x20, classgrow: game access sites
     u32 m_24;  // +0x24, classgrow: game access sites
-    u8 unk_28[0x74];
-    u32 m_9c;   // +0x9c [str]
 };
 
 #endif

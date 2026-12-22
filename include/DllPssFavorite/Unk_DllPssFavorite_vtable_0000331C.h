@@ -51,8 +51,6 @@ public:
     Unk_DllPssFavorite_Listener80 *m_80;  // +0x80, slots called 0x0,0x4,0x8
     u32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 1 fn
-    u8 unk_8C[0x29];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

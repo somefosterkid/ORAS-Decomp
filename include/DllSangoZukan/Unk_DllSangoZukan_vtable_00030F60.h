@@ -52,17 +52,7 @@ public:
     u8 m_48;  // +0x48, 1 fn
     u8 unk_49[0x3];
     Unk_DllSangoZukan_vtable_00030F60_Poly *m_4c;  // +0x4c, 2 fn, slots called 0x4
-    u8 unk_50[0x8];
-    void * m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 1 fn
-    u32 m_60;  // +0x60, 1 fn
-    u32 m_64;  // +0x64, 1 fn
-    u8 m_68;  // +0x68, 1 fn
-    u8 unk_69[0x27];
-    f32 m_90;  // +0x90, 1 fn
-    f32 m_94;  // +0x94, 1 fn
-    u8 unk_98[0x28];
-    void * m_c0;  // +0xc0, 1 fn
+    u8 unk_50[0x4];
 };
 
 // 32-bit layout: at least 0xc4 bytes (highest member seen); allocation sites disagree or are absent

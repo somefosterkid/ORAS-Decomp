@@ -62,8 +62,6 @@ public:
     u8 m_7c;  // +0x7c, 3 fn
     u8 unk_7D[0x3];
     Unk_DllPssMainMenu_vtable_00003414_Poly *m_80;  // +0x80, 1 fn, slots called: 0x0,0x4,0x8,0xc,0x10,0x14,0x18,0x1c,0x20,0x28,0x2c,0x30
-    u8 unk_84[0x31];
-    u8 m_b5;  // typeinfer: +0xb5, 1 fn
 };
 
 // 32-bit build: the object is at least 0x84 bytes (highest member seen).

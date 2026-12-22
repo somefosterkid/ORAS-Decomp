@@ -39,7 +39,6 @@ struct Unk_main_vtable_005DCF34 {
     u16 m_32;   // +0x32 [strh,strhgt]
     u8 m_34;   // +0x34 [ldrb,strb]
     u8 unk_35[0x3];
-    void* m_38;   // +0x38 [ldr]
 };
 
 #endif

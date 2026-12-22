@@ -27,7 +27,6 @@ public:
     Unk_DllPokeListVtable_00012BF4_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
     u8 unk_18[0x8];
     Unk_DllPokeListVtable_00012BF4_Poly *m_20;  // +0x20, 2 fn, slots called 0x4
-    u8 unk_24[0x40];
 };
 
 // allocated with size 0x64 at 1 constructor call site(s) (32-bit layout)

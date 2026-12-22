@@ -20,7 +20,6 @@ public:
     virtual void vf13(u32 a1);
     virtual void vf14();
     void *m_78;  // +0x78, classgrow: game access sites
-    u8 unk_7C[0x3a];
 };
 
 #endif

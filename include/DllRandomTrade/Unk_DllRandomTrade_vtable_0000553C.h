@@ -37,8 +37,7 @@ public:
     Unk_DllRandomTrade_vtable_0000553C_Poly *m_78;  // +0x78, 3 fn, slots called 0x18
     u8 unk_7C[0x25];
     u8 m_a1;  // +0xa1, 1 fn
-    u8 unk_A2[0x13];
-    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_A2[0x6];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

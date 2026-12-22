@@ -34,7 +34,6 @@ public:
     void * m_8;  // +0x8, 14 fn
     void * m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 15 fn
-    u32 m_14;  // +0x14, 1 fn
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent

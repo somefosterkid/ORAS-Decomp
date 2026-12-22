@@ -39,8 +39,7 @@ struct Unk_DllField_vtable_0010AC74 {
     f32 m_70;  // fieldinfer: +0x70, 1 fn (asm)
     u8 m_74;  // fieldinfer: +0x74, 2 fn (asm)
     u8 m_75;   // +0x75 [ldrb,strb]
-    u8 unk_76[0x3ba];
-    u32 m_430;   // +0x430 [str]
+    u8 unk_76[0x2];
 };
 
 #endif

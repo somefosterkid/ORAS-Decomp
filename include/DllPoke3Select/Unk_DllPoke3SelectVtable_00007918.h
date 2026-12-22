@@ -46,8 +46,6 @@ public:
     Unk_DllPoke3SelectVtable_00007918_Poly *m_84;  // +0x84, 4 fn, slots called 0x4
     void * m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 2 fn
-    u8 unk_90[0x25];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

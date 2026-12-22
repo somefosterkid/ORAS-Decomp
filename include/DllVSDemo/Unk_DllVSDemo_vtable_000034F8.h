@@ -38,8 +38,6 @@ public:
     virtual void vf14();  // slot 14
     u8 unk_78[0x4];
     void * m_7c;  // +0x7c, 5 fn
-    u8 unk_80[0x35];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

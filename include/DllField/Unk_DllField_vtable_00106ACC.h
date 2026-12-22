@@ -30,7 +30,7 @@ public:
     u8 m_84;
     u8 m_85;
     u8 m_86;
-    u8 unk_87[0x2e];
+    u8 unk_87[0x11];
 };
 
 #endif

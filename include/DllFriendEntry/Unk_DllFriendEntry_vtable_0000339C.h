@@ -36,8 +36,6 @@ public:
     u8 m_78;  // +0x78, 1 fn
     u8 unk_79[0x3];
     Unk_DllFriendEntry_vtable_0000339C_Poly *m_7c;  // +0x7c, 4 fn, slots called 0x4
-    u8 unk_80[0x35];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

@@ -88,7 +88,6 @@ public:
     virtual bool vf14(u32 a);
     virtual bool vf15(u32 a);
     Unk_DllBattleMatch_Target* m_88;
-    u8 unk_8C[0x2a];  // typeinfer: highest offset the code touches
 };
 
 class Unk_DllBattleMatch_vtable_0001EE64 : public Unk_DllBattleMatch_Base, public Unk_DllBattleMatch_Iface {
@@ -121,7 +120,6 @@ public:
     virtual ~Unk_DllBattleMatch_vtable_0001F080();
 
     Unk_Deletable* m_owned84;
-    u8 unk_88[0x2e];  // typeinfer: highest offset the code touches
 };
 
 class Unk_DllBattleMatch_vtable_0001F164 : public Unk_DllBattleMatch_Base {
@@ -130,7 +128,6 @@ public:
     virtual bool vf12();
 
     Unk_Deletable* m_owned84;
-    u8 unk_88_t[0x2e];  // typeinfer: highest offset the code touches
 };
 
 class Unk_DllBattleMatch_vtable_0001F0F8 : public Unk_DllBattleMatch_Base, public Unk_DllBattleMatch_Iface {
@@ -143,7 +140,6 @@ public:
 
     Unk_DllBattleMatch_Target* m_88;
     Unk_Deletable* m_owned8C;
-    u8 unk_90[0x26];  // typeinfer: highest offset the code touches
 };
 
 #endif

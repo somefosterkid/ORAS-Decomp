@@ -32,14 +32,6 @@ struct Unk_DllSangoZukan_vtable_00030CB4 {
     u32 m_1c;  // +0x1c, classgrow: game access sites
     void* m_object20;
     u8 unk_24[0x4];
-    f32 m_28;  // +0x28, classgrow: game access sites
-    f32 m_2c;  // +0x2c, classgrow: game access sites
-    u8 unk_30[0x20];
-    f32 m_50;  // +0x50, classgrow: game access sites
-    u8 unk_54[0x48];
-    void *m_9c;  // +0x9c, classgrow: game access sites
-    u8 unk_A0[0x14];
-    void *m_b4;  // +0xb4, classgrow: game access sites
 };
 
 #endif
