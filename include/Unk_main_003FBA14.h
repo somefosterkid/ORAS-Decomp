@@ -4,7 +4,8 @@
 #include "types.h"
 
 // g6t1186: event setup seen from 0x003FBA14. Names unknown.
-struct Unk_3FBA_Heap;
+class Unk_47CF00_Heap;
+typedef Unk_47CF00_Heap Unk_3FBA_Heap;   // g6t1191: the heap of 001235A8
 
 struct Unk_3FBA_Mgr;
 

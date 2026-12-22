@@ -4,7 +4,8 @@
 #include "types.h"
 
 // g6t1186: types seen from DllField:0x000C62E0. Names unknown.
-struct Unk_DllField_C62E0_Heap;
+class Unk_DllField_Heap;
+typedef Unk_DllField_Heap Unk_DllField_C62E0_Heap;   // g6t1191: the heap of 000001F8
 struct Unk_DllField_C62E0_Res;
 // handle returned and passed by value (one pointer)
 struct Unk_DllField_C62E0_Node {
