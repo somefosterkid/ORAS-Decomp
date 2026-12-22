@@ -1,0 +1,124 @@
+// shared layout: one object of 42 game functions, fields = the union of their accesses, size = a lower bound (g6t1154 sharedmint)
+#ifndef INCLUDE_UNK_DLLBATTLE_STRUCT_00008624_0_H
+#define INCLUDE_UNK_DLLBATTLE_STRUCT_00008624_0_H
+
+#include "types.h"
+
+struct Unk_DllBattle_struct_00008624_0_0;
+struct Unk_DllBattle_struct_00008624_0_10;
+struct Unk_DllBattle_struct_00008624_0_14;
+struct Unk_DllBattle_struct_00008624_0_38;
+struct Unk_DllBattle_struct_00008624_0_820;
+struct Unk_DllBattle_struct_00008624_0_824;
+
+struct Unk_DllBattle_struct_00008624_0 {
+    Unk_DllBattle_struct_00008624_0_0 *m_0;
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    Unk_DllBattle_struct_00008624_0_10 *m_10;
+    Unk_DllBattle_struct_00008624_0_14 *m_14;
+    u8 pad_18[0x10];
+    u8 m_28;  // +0x28, landlint_m2c owner fold
+    u8 pad_29[0xb];
+    u32 m_34;
+    Unk_DllBattle_struct_00008624_0_38 *m_38;
+    u8 pad_3C[0x4];
+    u32 m_40;
+    u32 m_44;
+    u32 m_48;
+    u8 pad_4C[0x4];
+    u32 m_50;
+    u32 m_54;
+    u8 pad_58[0x20];
+    u32 m_78;
+    u32 m_7c;
+    u8 pad_80[0xc];
+    u32 m_8c;
+    u8 pad_90[0x14];
+    u8 m_a4;
+    u8 pad_A5[0x37];
+    u32 m_dc;
+    u8 pad_E0[0x68];
+    u32 m_148;
+    u8 pad_14C[0x2dc];
+    u8 m_428;  // +0x428, landlint_m2c owner fold
+    u8 pad_429[0x3];
+    u32 m_42c;
+    u8 pad_430[0x14];
+    u8 m_444;
+    u8 pad_445[0x1b];
+    u8 m_460;
+    u8 pad_461[0x367];
+    u32 m_7c8;
+    u32 m_7cc;
+    u32 m_7d0;
+    u32 m_7d4;
+    u8 pad_7D8[0x1];
+    u8 m_7d9;
+    u8 pad_7DA[0x6];
+    u32 m_7e0;
+    u8 pad_7E4[0x4];
+    u32 m_7e8;
+    u8 m_7ec;
+    u8 m_7ed;
+    u8 m_7ee;
+    u8 m_7ef;
+    u8 pad_7F0[0x7];
+    u8 m_7f7;
+    u8 m_7f8;
+    u8 m_7f9;
+    u8 pad_7FA[0xa];
+    u32 m_804;
+    u32 m_808;
+    u8 m_80c;
+    u8 pad_80D[0x1];
+    u16 m_80e;
+    u16 m_810;
+    u8 m_812;
+    u8 m_813;
+    u8 m_814;
+    u8 m_815;
+    u8 m_816;
+    u8 m_817;
+    u8 m_818;
+    u8 pad_819[0x1];
+    u8 m_81a;
+    u8 pad_81B[0x1];
+    u8 m_81c;
+    u8 pad_81D[0x3];
+    Unk_DllBattle_struct_00008624_0_820 *m_820;
+    Unk_DllBattle_struct_00008624_0_824 *m_824;
+    u8 pad_828[0x4];
+    u32 m_82c;
+    u8 pad_830[0x4];
+    u32 m_834;
+    u32 m_838;
+    u8 pad_83C[0x34];
+    u32 m_870;
+    u8 pad_874[0x14];
+    u8 m_888;
+    u8 pad_889[0x1f];
+    u32 m_8a8;
+    u8 pad_8AC[0x68];
+    u32 m_914;
+    u32 m_918;
+    u32 m_91c;
+    u32 m_920;
+    u32 m_924;
+    u32 m_928;
+    u32 m_92c;
+    u8 pad_930[0x112];
+    u16 m_a42;
+    u8 pad_A44[0x2];
+    u8 m_a46;
+    u8 m_a47;
+    u16 m_a48;
+    u16 m_a4a;
+    u16 m_a4c;
+    u16 m_a4e;
+    u8 m_a50;
+    u8 m_a51;
+};
+
+#endif

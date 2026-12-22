@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSTATUS_VTABLE_000113F8_H
 
 #include "types.h"
+struct Unk_DllStatus_vtable_000113F8_88;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_000113F8_Poly {
@@ -54,7 +55,7 @@ public:
     u8 unk_74[0x4];
     void * m_78;  // +0x78, 3 fn
     u8 unk_7C[0xc];
-    u32 m_88;  // +0x88, 1 fn
+    Unk_DllStatus_vtable_000113F8_88 *m_88;  // +0x88, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
