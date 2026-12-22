@@ -37,7 +37,7 @@ public:
     GymFlightBlock m_48[7];  // +0x48
     void * m_b8;  // +0xb8, 3 fn
     u32 m_bc;  // +0xbc, 3 fn
-    u32 m_c0;  // +0xc0, 2 fn
+    s32 m_c0;  // +0xc0, 2 fn
     s16 m_c4;  // +0xc4, 1 fn
     u16 m_c6;  // +0xc6, 1 fn
     u32 m_c8;  // +0xc8, 2 fn

@@ -9,8 +9,19 @@ struct GymFlightCell {
 struct GymFlightBlock {
     s32 m_type;  // +0x0: selects the route table
     s32 m_4;
-    void *m_8;
-    void *m_c;
+    s32 m_8;  // +0x8: the path index, -1 = use m_c
+    s32 m_c;
+};
+struct GymFlightPath {
+    s32 m_count;
+    const u8 *m_cells;  // indices into the block's cell list
+};
+struct GymFlightDirPaths {
+    const GymFlightPath *m_dir[8];  // one path per facing
+};
+struct GymFlightHit {
+    s32 m_hit;
+    u8 unk_4[0xc];
 };
 struct GymFlightCellPair {
     GymFlightCell a, b;
