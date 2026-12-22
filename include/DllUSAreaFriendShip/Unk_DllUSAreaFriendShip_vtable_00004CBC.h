@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLUSAREAFRIENDSHIP_VTABLE_00004CBC_H
 
 #include "types.h"
+struct Unk_DllUSAreaFriendShip_vtable_00004CBC_C;
+struct Unk_DllUSAreaFriendShip_vtable_00004CBC_8;
 
 
 // module DllUSAreaFriendShip; vtable of 14 slots
@@ -25,8 +27,8 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     u32 m_4;  // +0x4, 1 fn
-    void * m_8;  // +0x8, 1 fn
-    void * m_c;  // +0xc, 4 fn
+    Unk_DllUSAreaFriendShip_vtable_00004CBC_8 *m_8;  // +0x8, 1 fn
+    Unk_DllUSAreaFriendShip_vtable_00004CBC_C *m_c;  // +0xc, 4 fn
     void * m_10;  // +0x10, 2 fn
     void * m_14;  // +0x14, 3 fn
     u8 m_18;  // +0x18, 1 fn

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLBOX_STRUCT_00000A2C_H
 
 #include "types.h"
+struct Unk_DllBox_struct_00000A2C_50;
 
 struct Unk_DllBox_struct_00000A2C {
     u32 m_0;  // +0x0, classgrow: game access sites
@@ -27,7 +28,7 @@ struct Unk_DllBox_struct_00000A2C {
     u32 m_44;  // +0x44, classgrow: game access sites
     u32 m_48;  // +0x48, classgrow: game access sites
     void *m_4c;  // +0x4c, classgrow: game access sites
-    s32 *m_50;
+    Unk_DllBox_struct_00000A2C_50 *m_50;
     u8 m_54;
     u8 unk_55[0x3];
     u32 m_58;  // +0x58, classgrow: game access sites

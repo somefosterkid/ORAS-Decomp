@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD86C_H
 
 #include "types.h"
+struct Unk_main_vtable_005DD86C_8;
 
 
 // module code.bin; vtable of 22 slots
@@ -33,7 +34,7 @@ public:
     virtual void vf20(u32 a1);  // slot 20 (parameters: lower bound from code)
     virtual void vf21();  // slot 21
     void * m_4;  // +0x4, 17 fn
-    void * m_8;  // +0x8, 1 fn
+    Unk_main_vtable_005DD86C_8 *m_8;  // +0x8, 1 fn
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

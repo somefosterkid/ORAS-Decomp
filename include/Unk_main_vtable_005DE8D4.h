@@ -2,6 +2,8 @@
 #define UNK_MAIN_VTABLE_005DE8D4_H
 
 #include "types.h"
+struct Unk_main_vtable_005DE8D4_Child_8;
+struct Unk_main_vtable_005DE8D4_Child_4;
 
 // One 0xE8-byte record of a six-record table; its fields are not known.
 struct Unk_main_vtable_005DE8D4_Record {
@@ -17,8 +19,8 @@ struct Unk_main_vtable_005DE8D4_Table {
 // The object held at +0xC: destroyed through its virtual destructor (vtable slot 1 is the deleting one).
 struct Unk_main_vtable_005DE8D4_Child {
     virtual ~Unk_main_vtable_005DE8D4_Child();
-    u32 m_4;  // +0x4, classgrow: game access sites
-    void *m_8;  // +0x8, classgrow: game access sites
+    Unk_main_vtable_005DE8D4_Child_4 *m_4;  // +0x4, classgrow: game access sites
+    Unk_main_vtable_005DE8D4_Child_8 *m_8;  // +0x8, classgrow: game access sites
     u8 m_c;  // +0xc, classgrow: game access sites
     s8 m_d;  // +0xd, classgrow: game access sites
     u8 unk_E[0x2];

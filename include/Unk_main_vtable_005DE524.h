@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_StructorLayouts.h"
+struct Unk_main_vtable_005DE524_1C;
 
 
 // module code.bin; vtable of 28 slots
@@ -24,7 +25,7 @@ public:
     virtual void vf23(u32 a1);  // slot 23
     virtual void vf26();  // slot 26
     virtual void vf27();  // slot 27
-    void * m_1c;  // +0x1c, 6 fn
+    Unk_main_vtable_005DE524_1C *m_1c;  // +0x1c, 6 fn
     u8 unk_20[0x3c];
     u32 m_5c;  // +0x5c, 4 fn
     u32 m_60;  // +0x60, 1 fn

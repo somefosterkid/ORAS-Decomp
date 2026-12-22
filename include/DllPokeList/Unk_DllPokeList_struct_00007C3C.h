@@ -3,15 +3,18 @@
 #define INCLUDE_UNK_DLLPOKELIST_STRUCT_00007C3C_H
 
 #include "types.h"
+struct Unk_DllPokeList_struct_00007C3C_8;
+struct Unk_DllPokeList_struct_00007C3C_4;
+struct Unk_DllPokeList_struct_00007C3C_3C;
 
 struct Unk_DllPokeList_struct_00007C3C {
     u8 unk_0[0x4];
-    void *m_4;  // +0x4, classgrow: game access sites
-    void *m_8;  // +0x8, classgrow: game access sites
+    Unk_DllPokeList_struct_00007C3C_4 *m_4;  // +0x4, classgrow: game access sites
+    Unk_DllPokeList_struct_00007C3C_8 *m_8;  // +0x8, classgrow: game access sites
     u8 unk_C[0x28];
     u32 m_34;  // +0x34, classgrow: game access sites
     u32 m_38;  // +0x38, classgrow: game access sites
-    s32 m_3c;
+    Unk_DllPokeList_struct_00007C3C_3C *m_3c;
     void *m_40;  // +0x40, classgrow: game access sites
     s32 m_44;
     u8 m_48;  // +0x48, classgrow: game access sites

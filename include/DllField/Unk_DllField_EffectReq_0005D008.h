@@ -2,6 +2,9 @@
 #define DLLFIELD_UNK_DLLFIELD_EFFECTREQ_0005D008_H
 #include "types.h"
 #include "DllField/FieldHeap.h"
+struct Unk_DllField_EffectSys48Holder_2C;
+struct Unk_DllField_EffectSys48Holder_1C;
+struct Unk_DllField_EffectSys48Holder_48;
 // g6t991: types used by DllField 0x0005D008 (where-space): it maps an effect kind to a resource id, allocates an
 // 8-byte slot from heap 9, parks it in the field system and sends a 0x28-byte request. Offsets are the game's;
 // names are guesses.
@@ -29,12 +32,19 @@ struct Unk_DllField_EffectArgs {
     s32 m_kind8;
 };
 struct Unk_DllField_EffectSys48Holder {
-    u8 unk_0[0x48];
-    void *m_sys48;
+    u8 unk_0[0x18];
+    void *m_18;  // +0x18, landlint_m2c owner fold
+    Unk_DllField_EffectSys48Holder_1C *m_1c;  // +0x1c, landlint_m2c owner fold
+    u8 unk_20[0xc];
+    Unk_DllField_EffectSys48Holder_2C *m_2c;  // +0x2c, landlint_m2c owner fold
+    u8 unk_30[0x18];
+    Unk_DllField_EffectSys48Holder_48 *m_sys48;
 };
 struct Unk_DllField_EffectPark {
     void *m_00;         // g6t1004: the handle DllField 0x00052798 / 0x000536EC pass to import 0x1030
-    u8 unk_4[0x84];
+    u8 unk_4[0x4];
+    s32 m_8;  // +0x8, landlint_m2c owner fold
+    u8 unk_C[0x7c];
     Unk_DllField_EffectSlot *m_slot88;
 };
 struct Unk_DllField_EffectWork {

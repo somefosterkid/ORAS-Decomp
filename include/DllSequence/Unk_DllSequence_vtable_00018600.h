@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00018600_H
 
 #include "types.h"
+struct Unk_DllSequence_vtable_00018600_C;
 
 
 // module DllSequence; vtable of 12 slots
@@ -23,7 +24,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     u8 unk_4[0x8];
-    void * m_c;  // +0xc, 3 fn
+    Unk_DllSequence_vtable_00018600_C *m_c;  // +0xc, 3 fn
     u8 unk_10[0x20];
     f32 m_30;  // +0x30, 3 fn
     f32 m_34;  // +0x34, 3 fn
