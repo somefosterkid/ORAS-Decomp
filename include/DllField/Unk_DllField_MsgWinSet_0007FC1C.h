@@ -35,7 +35,7 @@ struct Unk_DllField_MsgWinSet {
 extern "C" void sub_DllField_00000330(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllField_00000718(u8 *area);
 extern "C" bool sub_DllField_00000AE8(u32 *timer);
-extern "C" u32 sub_DllField_00000BD0(void *handle);
+#include "proto/sub_DllField_00000BD0.h"
 extern "C" void sub_DllField_00001E20(u32 *timer, u16 wait);
 extern "C" s32 sub_DllField_00001E48(Unk_DllField_vtable_00107218 *unit);
 extern "C" void sub_DllField_00016BA0(Unk_DllField_vtable_00107218 *unit, Unk_Rec80_DllField_00016BA0 *rec, s32 lang);

@@ -3,7 +3,8 @@
 #define INCLUDE_SUB_DLLFIELD_0008C078_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_Sys48Item.h"
 
-extern "C" s32 sub_DllField_0008C078(void *a0);
+extern "C" Unk_DllField_Sys48Item *sub_DllField_0008C078(void *a0);
 
 #endif

@@ -35,7 +35,7 @@ extern "C" s32 f_DllField_000E62CC(Unk_E62CC_Arg0* self, s32 a1, s8 want, s8* ou
             s32 hit;
             Unk_F36Pair34 buf;
             Unk_E62CC_Src* g = self->m_34->m_10c;
-            sub_DllField_0008F6EC((s32*)&buf, g->m_7c, g);
+            sub_DllField_0008F6EC(&buf, g->m_7c, g);
             if (sub_DllField_00000CA8(self->m_c, t, &buf, 1) != 0
                 && sub_DllField_00000CB0(self->m_c, &buf, &hit) != 0
                 && sub_DllField_00005BC0(hit) != 9) {
