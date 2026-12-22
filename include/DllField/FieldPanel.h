@@ -13,6 +13,7 @@ struct FieldPanelSource {
     virtual void vf2();
     virtual void vf3();
     virtual int vf4();
+    virtual int vf5();
 };
 struct FieldPanelTarget;
 struct FieldPanelFlags {
