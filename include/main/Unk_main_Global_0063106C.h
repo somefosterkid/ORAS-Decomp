@@ -13,7 +13,8 @@ struct Unk_main_Global_0063106C {
     u8 unk_18[0x48];
     s32 m_60;                // +0x60
     s32 m_64;                // +0x64
-    u8 unk_68[0x8];
+    s32 m_68;  // +0x68, landlint_m2c owner fold
+    u8 unk_6C[0x4];
     s32 m_70;                // +0x70
     u8 m_74;                 // +0x74
     u8 unk_75[0x1];

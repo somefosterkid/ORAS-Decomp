@@ -8,6 +8,8 @@
 struct Unk_data_006173D4 {
     u8 unk_0[0x1];
     s8 m_1;
+    s8 m_2;
+    u8 pad_3[0x3];
 };
 
 #endif

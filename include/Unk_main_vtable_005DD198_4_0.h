@@ -7,7 +7,9 @@
 struct Unk_main_vtable_005DD198_4_0 {
     u8 pad_0[4];
     s32 m_4;
-    u8 pad_8[63];
+    u8 pad_8[0x2d];
+    s8 m_35;  // +0x35, landlint_m2c owner fold
+    u8 pad_36[0x11];
     u8 m_47;
     u8 pad_48[0x1];
     u8 m_49;  // +0x49, landlint_m2c owner fold
