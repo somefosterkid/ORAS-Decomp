@@ -120,6 +120,12 @@ struct Btl_RequestDelayed : Btl_RequestBytes {
     u8 unk_18;
 };
 
+struct Btl_RequestSide : Btl_RequestBytes {  // type 0x19
+    Btl_Condition unk_8;
+    u8 unk_C;
+    Btl_Text text;
+};
+
 struct Btl_RequestMessage : Btl_Request {
     Btl_Text text;
     u8 unk_14[0x38];
