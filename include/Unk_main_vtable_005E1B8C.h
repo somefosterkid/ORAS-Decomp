@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (ctor): do not regenerate
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005E1B8C_H
 #define INCLUDE_UNK_MAIN_VTABLE_005E1B8C_H
 
@@ -11,6 +11,7 @@
 //   base ...::DressUpIHeroCore at +0x0 (Unk_main_vtable_005E19E4)
 class Unk_main_vtable_005E1B8C : public Unk_main_vtable_005E19E4 {
 public:
+    Unk_main_vtable_005E1B8C() : Unk_main_vtable_005E19E4(0, 1) {}
     virtual ~Unk_main_vtable_005E1B8C();  // slots 0,1
 };
 

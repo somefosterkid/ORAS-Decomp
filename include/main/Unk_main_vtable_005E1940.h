@@ -2,6 +2,7 @@
 #define MAIN_UNK_MAIN_VTABLE_005E1940_H
 
 #include "types.h"
+#include "main/Unk_main_004A0F50.h"
 #include "DllBattleVideoPlayer/Slots.h"
 
 // The class and its fields are guesses: only the offsets are the game's.
@@ -160,7 +161,8 @@ public:
 
 Unk_main_005E17F0_Buffer sub_0049EF14();
 // g6t912: the record queries of sub_00497610 (outputs through pointers; names are guesses)
-void sub_0049958C(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, u32 zero2);
+// the last argument is a 16-word record passed by value (all zero)
+void sub_0049958C(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, Unk_004A0F50_Params params);
 void sub_00499328(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** list, s32* a, s32* b);
 #include "proto/sub_0038B600.h"
 #include "proto/sub_0038B928.h"
