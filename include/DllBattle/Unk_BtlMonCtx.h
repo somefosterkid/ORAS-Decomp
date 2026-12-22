@@ -6,16 +6,26 @@ typedef Unk_DllBattle_PokeParam Btl_Mon;   // old name, kept for drafts in progr
 
 // Battle context that hands out member records by id (guessed).
 struct Btl_MonCtx {
+    u8 m_unk00[0x20];
+    u8 m_20[4];     // handed to f_DllBattle_000D36F8 and its like; its class is not known
+
+    void* GetM20();     // dropped by armlink (src/DllBattle/removed/Btl_MonCtx.cpp)
     Unk_DllBattle_PokeParam* f_DllBattle_00058C4C(u32 monId);
 };
 
-// Record holding a u16 at 0x38 (guessed).
+// The source of an event: an ability, item, move or field effect; m_38 is its number (guessed).
 struct Btl_Rec38 {
-    u8 m_unk00[0x38];
+    u8 m_unk00[0xc];
+    u32 m_0c;
+    u8 m_unk10[0x28];
     u16 m_38;
+    u8 m_3a;
+    u8 m_3b;
     // g6t294: out of line in its own file (src/DllBattle/removed/): armlink inlined every call (73 'mov r0, rX;
     // ldrh r0, [r0, #0x38]' sites) and dropped the body, so callers must call it, not read m_38
     u16 GetM38() const;
+    u8 GetM3b() const;
+    void SetM0c(u32 value);
 };
 
 // Command record built by f_DllBattle_0006FCC0 (guessed).

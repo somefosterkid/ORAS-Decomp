@@ -11,6 +11,7 @@ struct Unk_Time64 {
 
 void sub_001399F0(Unk_Time64* t);   // code.bin:001399F0, sets both words to 0
 void sub_0012B724(Unk_Time64* t);   // code.bin:0012B724, loads the current value
+void sub_0014EA9C(Unk_Time64* t);   // code.bin:0014EA9C, empty (the linker removes the call)
 u32 sub_0012FBDC(Unk_Time64* t);    // code.bin:0012FBDC, converts the value
 void sub_00126174(Unk_Time64* t);   // code.bin:00126174, bx lr: the destructor call the linker inlined
 
