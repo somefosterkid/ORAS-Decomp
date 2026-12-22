@@ -1,6 +1,7 @@
 // from lovinitvernon/oras-decomp (CC0), src/main/unsorted/SwitchValues.cpp
 #include "types.h"
 #include "main/upstream/SwitchValues.h"
+#include "proto/sub_0014E380.h"
 
 // Small functions that give a value for a value by one `switch`. All names are guesses.
 
@@ -134,7 +135,6 @@ extern "C" u32 sub_005211FC(const Unk_main_Info* info, u32 kind, u32* out) {
 }
 
 extern "C" {
-Unk_main_Game* sub_0014E380();
 s32 sub_004EA220(void*);
 s32 sub_004EA228(void*);
 s32 sub_00176540(void*, u32);
@@ -145,12 +145,12 @@ extern "C" s32 sub_003E5D44(const Unk_main_Kinded2A4* object) {
     switch (object->kind) {
     case 1:
     case 2:
-        return sub_004EA220(*sub_0014E380()->unk_1C + 0x3418);
+        return sub_004EA220(static_cast<Unk_main_Game*>(sub_0014E380())->unk_1C->m_gameData->m_3418);
     case 3:
-        return sub_00176540(*sub_0014E380()->unk_1C + 0x1C8D4, 0x3F);
+        return sub_00176540(static_cast<Unk_main_Game*>(sub_0014E380())->unk_1C->m_gameData->m_1C8D4, 0x3F);
     case 0:
     case 4:
-        return sub_004EA228(*sub_0014E380()->unk_1C + 0x3418);
+        return sub_004EA228(static_cast<Unk_main_Game*>(sub_0014E380())->unk_1C->m_gameData->m_3418);
     }
     return -1;
 }

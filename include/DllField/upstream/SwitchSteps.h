@@ -3,10 +3,11 @@
 
 // from lovinitvernon/oras-decomp (CC0), src/DllField/unsorted/SwitchSteps.cpp: the classes of that file; names are guesses
 #include "types.h"
+#include "game/Unk_GameData3F0E34.h"
 
 struct Unk_DllField_GameData {
     u8 pad_0[0x1c];
-    u8** unk_1C;
+    Unk_GameDataRef3F0E34* unk_1C;
     u8 pad_20[0x28];
     void* unk_48;
 };

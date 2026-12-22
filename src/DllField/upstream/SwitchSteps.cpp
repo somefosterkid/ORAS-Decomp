@@ -20,7 +20,7 @@ extern "C" u32 f_DllField_0005F604(void*, const Unk_DllField_Args* args) {
     u16 id = args->unk_4;
     u8 kind = args->unk_8;
     Unk_DllField_Entry_SwitchSteps entry;
-    f_DllField_000019F0(*f_DllField_00001048()->unk_C->unk_1C + 0x19DDC, id, &entry);
+    f_DllField_000019F0(f_DllField_00001048()->unk_C->unk_1C->m_gameData->m_19DDC, id, &entry);
     switch (kind) {
     case 0:
         return entry.unk_0;
