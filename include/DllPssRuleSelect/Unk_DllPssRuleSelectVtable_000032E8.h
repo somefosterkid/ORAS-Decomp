@@ -28,7 +28,7 @@ public:
     virtual void vf3();  // slot 3, DllPssRuleSelect:0033BC98
     virtual void vf4();  // slot 4, DllPssRuleSelect:0033BC6C
     virtual ~Unk_DllPssRuleSelectVtable_000032E8();  // slots 5,6 (D1,D0), DllPssRuleSelect:0000239C
-    virtual void vf7();  // slot 7, DllPssRuleSelect:004C4ADC
+    virtual bool vf7();  // slot 7, DllPssRuleSelect:004C4ADC
     virtual void vf8();  // slot 8, DllPssRuleSelect:00001F78
     virtual void vf9();  // slot 9, DllPssRuleSelect:00001F4C
     virtual void vf10();  // slot 10, DllPssRuleSelect:0000033C

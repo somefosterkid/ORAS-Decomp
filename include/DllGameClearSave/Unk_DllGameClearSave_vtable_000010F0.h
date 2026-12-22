@@ -23,7 +23,7 @@ public:
     virtual void vf3();  // slot 3, DllGameClearSave:0033BC98
     virtual void vf4();  // slot 4, DllGameClearSave:0033BC6C
     virtual ~Unk_DllGameClearSave_vtable_000010F0();  // slots 5,6 (D1,D0), DllGameClearSave:00000CE4
-    virtual void vf7();  // slot 7, DllGameClearSave:004C4ADC
+    virtual bool vf7();  // slot 7, DllGameClearSave:004C4ADC
     virtual void vf8();  // slot 8, DllGameClearSave:00000BDC
     virtual void vf9();  // slot 9, DllGameClearSave:00000BB4
     virtual void vf10();  // slot 10, DllGameClearSave:00000D44

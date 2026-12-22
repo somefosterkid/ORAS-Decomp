@@ -26,7 +26,7 @@ public:
     virtual ~Unk_DllColosseum_vtable_000069C4();  // slots 5,6
     void f_DllColosseum_000022FC();
     void f_DllColosseum_000024D8(int mode);
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
