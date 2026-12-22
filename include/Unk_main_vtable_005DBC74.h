@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBC74_H
 
 #include "types.h"
+#include "nw_gfx_SceneObject_g6t1180.h"
 #include "Unk_main_vtable_005DB6A0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -20,10 +21,13 @@ struct Unk_main_vtable_005DBC74_Poly {
 // module code.bin; vtable of 11 slots
 // RTTI: nw::gfx::Model
 //   base nw::gfx::TransformNode at +0x0 (Unk_main_vtable_005DB6A0)
+// the type info object slot 2 returns
+extern "C" const nw::ut::RuntimeTypeInfo data_006172DC;
 class Unk_main_vtable_005DBC74 : public Unk_main_vtable_005DB6A0 {
 public:
     virtual ~Unk_main_vtable_005DBC74();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
+    static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_006172DC; }
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
@@ -65,7 +69,8 @@ public:
     void *m_210;  // +0x210, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_214;  // +0x214, 1 fn
     void * m_218;  // +0x218, 3 fn
+    u32 m_21c;  // +0x21c, bit flags, set by 0x00387E88 and its siblings
 };
 
-// 32-bit layout: at least 0x21c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x220 bytes (highest member seen); allocation sites disagree or are absent
 #endif

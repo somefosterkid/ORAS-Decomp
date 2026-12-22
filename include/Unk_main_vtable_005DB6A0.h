@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB6A0_H
 
 #include "types.h"
+#include "nw_gfx_SceneObject_g6t1180.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DB6A0_Poly {
@@ -19,10 +20,10 @@ struct Unk_main_vtable_005DB6A0_Poly {
 // module code.bin; vtable of 11 slots
 // RTTI: nw::gfx::TransformNode
 //   base nw::gfx::SceneNode at +0x0 (Unk_main_vtable_005DBD7C)
-class Unk_main_vtable_005DB6A0 {
+class Unk_main_vtable_005DB6A0 : public nw::gfx::SceneObject {
 public:
     virtual ~Unk_main_vtable_005DB6A0();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
