@@ -120,6 +120,37 @@ struct Btl_RequestDelayed : Btl_RequestBytes {
     u8 unk_18;
 };
 
+struct Btl_RequestSide : Btl_RequestBytes {  // type 0x19
+    Btl_Condition unk_8;
+    u8 unk_C;
+    Btl_Text text;
+};
+
+// a small set of bits: its size in bytes (the count included), then the bits
+struct Btl_BitSet {
+    u8 size;
+    u8 bits[3];
+
+    void Clear() {
+        u8* p = &size;
+        *p = sizeof(Btl_BitSet);
+        u32 n = sizeof(bits);
+        while (n--)
+            *++p = 0;
+    }
+    void Set(u32 bit) {
+        u8 byte = (bit >> 3) + 1;
+        if (byte < size)
+            reinterpret_cast<u8*>(this)[byte] |= 1 << (bit & 7);
+    }
+};
+
+struct Btl_RequestBits : Btl_Request {  // types 0x1a, 0x1b
+    Btl_BitSet set;
+    u8 unk_8;  // the pokemon or side
+    u8 unk_9;
+};
+
 struct Btl_RequestMessage : Btl_Request {
     Btl_Text text;
     u8 unk_14[0x38];
