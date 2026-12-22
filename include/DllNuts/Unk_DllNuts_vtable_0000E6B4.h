@@ -15,7 +15,7 @@ public:
     virtual ~Unk_DllNuts_vtable_0000E6B4();  // slots 0,1
     u32 m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn
-    void * m_14;  // +0x14, 2 fn
+    Unk_main_LytUtil_Res* m_14;  // +0x14, 2 fn
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
