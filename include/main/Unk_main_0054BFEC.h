@@ -5,7 +5,7 @@
 extern "C" f32 sub_main_002DB430(f32 v0, f32 m0, f32 v1, f32 m1, f32 dt, f32 len);
 
 // Packed Hermite key (6 bytes): time, 16-bit value, two 12-bit signed slopes. Names are guesses.
-struct Unk_CurveKey {
+struct Unk_HermiteKey {
     u8 m_time;
     u8 m_value[2];
     u8 m_inLo;
@@ -18,17 +18,17 @@ struct Unk_CurveKey {
     s32 Out() const { return m_outLo + (m_outHi << 4); }
 };
 
-struct Unk_Curve {
+struct Unk_HermiteCurve {
     u16 m_count;
     u8 m_pad2[6];
     f32 m_valueScale;
     f32 m_valueOffset;
     f32 m_timeScale;
-    Unk_CurveKey m_key[1];
+    Unk_HermiteKey m_key[1];
 
-    const Unk_CurveKey* Last() const { return &m_key[m_count - 1]; }
+    const Unk_HermiteKey* Last() const { return &m_key[m_count - 1]; }
 };
 
-extern "C" const Unk_CurveKey* sub_main_0054ADF8(const Unk_Curve* curve, f32 t);
+extern "C" const Unk_HermiteKey* sub_main_0054ADF8(const Unk_HermiteCurve* curve, f32 t);
 
 #endif
