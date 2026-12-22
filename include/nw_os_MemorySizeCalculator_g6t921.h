@@ -7,7 +7,8 @@
 
 namespace nw { namespace os {
 
-inline u32 RoundUpSize(u32 value, u32 alignment) { return (value + alignment - 1) & ~(alignment - 1); }
+// the end minus one from a variable of its own: armcc then computes alignment - 1 for the mask alone, as the game does
+inline u32 RoundUpSize(u32 value, u32 alignment) { u32 end = value + alignment; return (end - 1) & ~(alignment - 1); }
 // the larger value; the arguments by const reference make armcc read a member again after a store (the game's form)
 inline u32 MaxSize(const u32 &a, const u32 &b) { return a >= b ? a : b; }
 
@@ -23,6 +24,14 @@ struct MemorySizeCalculator {
     void ChangeAlignment(u32 alignment) {
         m_Alignment = alignment;
         m_MaxAlignment = MaxSize(m_MaxAlignment, alignment);
+    }
+    // a block with an alignment of its own (code.bin 0x004B2EB4)
+    MemorySizeCalculator &Add(u32 size, u32 alignment) {
+        u32 previous = m_Alignment;
+        ChangeAlignment(alignment);
+        Add(size);
+        ChangeAlignment(previous);
+        return *this;
     }
 };
 
