@@ -10,3 +10,16 @@ void Unk_DllGameSync_vtable_000044F4::PGLConnectorListener_vf13(u32 a1, u32 a2, 
     m_e1 = 4;
     m_138 = 0xF;
 }
+
+//! DllGameSync:0x000011BC _ZN31Unk_DllGameSync_vtable_000044F410InputStateEPvb
+//! DllGameSync:0x00003C34 _ZThn32_N31Unk_DllGameSync_vtable_000044F410InputStateEPvb
+bool Unk_DllGameSync_vtable_000044F4::InputState(void *src, bool busy)
+{
+    if (m_59 != 0x15) {
+        return busy ^ 1;
+    }
+    if ((busy | m_bc) == 0) {
+        m_bc = 1;
+    }
+    return busy ^ 1;
+}

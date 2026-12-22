@@ -1,13 +1,16 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since (g6t1276: the bases), no longer regenerated
 #ifndef INCLUDE_UNK_DLLPOKELISTVTABLE_00012BF4_H
 #define INCLUDE_UNK_DLLPOKELISTVTABLE_00012BF4_H
 
 #include "types.h"
+#include "DllPokeList/Unk_DllPokeListVtable_00012954.h"
+#include "Unk_main_vtable_005DD480.h"
+#include "Unk_main_vtable_005DD470.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPokeListVtable_00012BF4_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2);
+    virtual ~Unk_DllPokeListVtable_00012BF4_Poly();  // slots 0,1
+    virtual void vf2(u32 a1);
 };
 
 // module DllPokeList; vtable of 2 slots
@@ -16,17 +19,11 @@ struct Unk_DllPokeListVtable_00012BF4_Poly {
 //   base ...::DrawerBase at +0x0 (Unk_DllPokeListVtable_00012954)
 //   base ...::G2dLayoutContainer at +0xc (Unk_main_vtable_005DD480)
 // secondary vptr at +0xc (vtable DllPokeList:00012C04, 2 slots)
-class Unk_DllPokeListVtable_00012BF4 {
+class Unk_DllPokeListVtable_00012BF4 : public Unk_DllPokeListVtable_00012954, public Unk_main_vtable_005DD480 {
 public:
-    Unk_DllPokeListVtable_00012BF4();  // ctor DllPokeList:0001065C DllPokeList:000106A4
-    Unk_DllPokeListVtable_00012BF4(u32 a1, u32 a2);  // ctor DllPokeList:0000EDEC
     virtual ~Unk_DllPokeListVtable_00012BF4();  // slots 0,1
-    u8 unk_4[0x8];
-    u32 m_c;  // +0xc, 2 fn
-    u8 unk_10[0x4];
-    Unk_DllPokeListVtable_00012BF4_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
-    u8 unk_18[0x8];
-    Unk_DllPokeListVtable_00012BF4_Poly *m_20;  // +0x20, 2 fn, slots called 0x4
+    Unk_DllPokeListVtable_00012BF4_Poly *m_20;  // +0x20: owned
+    u8 unk_24[0x40];
 };
 
 // allocated with size 0x64 at 1 constructor call site(s) (32-bit layout)

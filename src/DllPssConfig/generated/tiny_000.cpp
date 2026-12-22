@@ -61,13 +61,6 @@ u32 f_DllPssConfig_00000A50(Unk_f_DllPssConfig_00000A50_Arg0 *a0, u32 a1)
     return 1;
 }
 
-//! DllPssConfig:0x00000C64 f_DllPssConfig_00000C64
-u32 f_DllPssConfig_00000C64(Unk_f_DllPssConfig_00000C64_Arg0 *a0, u32 a1, u8 a2)
-{
-    a0->m_78 = a2;
-    return 1;
-}
-
 //! DllPssConfig:0x00001450 f_DllPssConfig_00001450
 void f_DllPssConfig_00001450(u8 *a0)
 {

@@ -27,7 +27,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
+    virtual void PglEvent1(u32 a1, u32 count, const Unk_DllBattleMatch_PglPoke *pokes);  // slot 5: overrides Unk_DllBattleMatch_PGLConnectorListener (its slot 1)
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)

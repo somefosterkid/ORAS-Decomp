@@ -19,12 +19,12 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6();  // slot 6
+    virtual void UiEvent0(s32 choice);  // slot 5: overrides Unk_DllBattleMatch_BattleMatchUIListener (its slot 0)
+    virtual void UiEvent1();  // slot 6: overrides Unk_DllBattleMatch_BattleMatchUIListener (its slot 1)
     virtual void vf7();  // slot 7
     void * m_58;  // +0x58, 2 fn
     void * m_5c;  // +0x5c, 2 fn
-    u32 m_60;  // +0x60, 2 fn
+    void * m_60;  // +0x60, 2 fn
     void * m_64;  // +0x64, 1 fn
 };
 

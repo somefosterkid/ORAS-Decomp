@@ -7,8 +7,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllColosseum_vtable_000069C4_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllColosseum_vtable_000069C4_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
 };

@@ -109,13 +109,6 @@ u32 f_DllPssRuleSelect_00000714(u8 *a0)
     return 3;
 }
 
-//! DllPssRuleSelect:0x00000B20 f_DllPssRuleSelect_00000B20
-u32 f_DllPssRuleSelect_00000B20(Unk_f_DllPssRuleSelect_00000B20_Arg0 *a0, u32 a1, u8 a2)
-{
-    a0->m_28d = a2;
-    return 1;
-}
-
 //! DllPssRuleSelect:0x00001234 f_DllPssRuleSelect_00001234
 void f_DllPssRuleSelect_00001234(u8 *a0)
 {

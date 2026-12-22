@@ -20,7 +20,7 @@ public:
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual void UiEvent0(s32 choice);  // slot 5: overrides Unk_DllBattleMatch_BattleMatchUIListener (its slot 0)
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     Unk_DllBattleMatch_vtable_0001EE64 *m_58;  // classgrow: game access sites: was void *

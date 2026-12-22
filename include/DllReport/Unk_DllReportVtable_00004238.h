@@ -10,8 +10,7 @@
 // Polymorphic helper object reached through members of Unk_DllReportVtable_00004238: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
 struct Unk_DllReportVtable_00004238_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllReportVtable_00004238_Poly();  // slots 0,1 (D1,D0)
 };
 
 class Unk_DllReportVtable_00004238 : public Unk_main_vtable_005DCCE8 {
