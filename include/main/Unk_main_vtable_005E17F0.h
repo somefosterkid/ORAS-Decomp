@@ -1,6 +1,7 @@
 #ifndef MAIN_UNK_MAIN_VTABLE_005E17F0_H
 #define MAIN_UNK_MAIN_VTABLE_005E17F0_H
 #include "types.h"
+#include "main/Unk_main_004A0F50.h"
 
 #include "main/Unk_main_vtable_005E1940.h"
 
@@ -142,7 +143,8 @@ public:
 
 Unk_main_005E17F0_Buffer sub_00498E08();
 // g6t912: the record queries of sub_00493B74 (twins of sub_0049958C / sub_00499328 of Unk_main_vtable_005E1940)
-void sub_00498610(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, u32 zero2);
+// the last argument is a 16-word record passed by value (all zero)
+void sub_00498610(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, Unk_004A0F50_Params params);
 void sub_00498388(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** list, s32* a, s32* b);
 void sub_003BED24(Unk_main_005E17F0_Handle* handle, u32 flag);
 void sub_0039752C(void* object, void* other);

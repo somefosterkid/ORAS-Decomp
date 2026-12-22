@@ -7,8 +7,8 @@ extern "C" void sub_DllContest_0000A244(Unk_ContestStepTask*, int, u32, u32);
 extern "C" u32 sub_DllContest_0000B4D8(u32);
 extern "C" int sub_DllContest_000001F0(void*);
 extern "C" void sub_DllContest_000001F8(void*);
-extern "C" void sub_DllContest_00000248(void*, u32, int);
-#include "proto/sub_DllContest_00000238.h"
+extern "C" void sub_DllContest_00000248(void*, void*, int);
+extern "C" s32 sub_DllContest_00000238(void*, u32, void*);
 extern "C" int sub_DllContest_0000CD74(Unk_ContestStepTask* t)
 {
   switch (t->m_state) {
