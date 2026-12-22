@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+struct Unk_DllStatus_vtable_000113BC_2C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_000113BC_Poly {
@@ -46,7 +47,7 @@ public:
     s8 m_28;  // +0x28, 1 fn
     s8 m_29;  // +0x29, 1 fn
     u8 unk_2A[0x2];
-    void * m_2c;  // typeinfer: +0x2c, 1 fn
+    Unk_DllStatus_vtable_000113BC_2C *m_2c;  // typeinfer: +0x2c, 1 fn
     u8 unk_30[0x14];
     void * m_44;  // typeinfer: +0x44, 3 fn
     Unk_DllStatus_vtable_000113BC_Poly *m_48;  // +0x48, 3 fn, slots called 0x4,0x8
