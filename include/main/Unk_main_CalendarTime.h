@@ -10,6 +10,20 @@ extern "C" void sub_main_001462AC(s32 *year, s32 *month, s32 *day, s32 days);
 extern "C" s32 sub_main_0013EA50(const Unk_main_CalendarTime *t);   // minute
 extern "C" s32 sub_main_0013EAC0(const Unk_main_CalendarTime *t);   // second
 
+// A span of time in nanoseconds
+struct Unk_main_CalendarSpan {
+    s64 m_ns;
+
+    static Unk_main_CalendarSpan FromNs(s64 ns) { Unk_main_CalendarSpan s; s.m_ns = ns; return s; }
+    static Unk_main_CalendarSpan FromMilliSeconds(s64 v) { return FromNs(v * 1000000LL); }
+    static Unk_main_CalendarSpan FromSeconds(s64 v) { return FromNs(v * 1000000000LL); }
+    static Unk_main_CalendarSpan FromMinutes(s64 v) { return FromNs(v * 60000000000LL); }
+    static Unk_main_CalendarSpan FromHours(s64 v) { return FromNs(v * 3600000000000LL); }
+};
+
+// adds the span to *t in place and returns t
+extern "C" Unk_main_CalendarTime *sub_main_00118F04(Unk_main_CalendarTime *t, const Unk_main_CalendarSpan *span);
+
 // A point in time: milliseconds relative to 2000-01-01
 struct Unk_main_CalendarTime {
     s64 m_ms;
@@ -21,6 +35,12 @@ struct Unk_main_CalendarTime {
     s32 GetMinute() const { return sub_main_0013EA50(this); }
     s32 GetSecond() const { return sub_main_0013EAC0(this); }
     s32 GetMilliSecond() const { return GetMsOfDay() % 1000; }
+
+    Unk_main_CalendarTime operator+(const Unk_main_CalendarSpan &span) const
+    {
+        Unk_main_CalendarTime r = *this;
+        return *sub_main_00118F04(&r, &span);
+    }
 };
 
 // builds a time from its calendar parts
