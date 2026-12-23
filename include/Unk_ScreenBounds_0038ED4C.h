@@ -48,9 +48,9 @@ struct Unk_Mtx44Rows_0038ED4C {
 struct Unk_Widen_0038ED4C : public Unk_Mtx44Rows_0038ED4C {
     Unk_Widen_0038ED4C(const Mtx34 &m) {
         sub_001452B4(&upper, &m);
-        lower.x = 0.0f;
-        lower.y = 0.0f;
         lower.z = 0.0f;
+        lower.y = 0.0f;
+        lower.x = 0.0f;
         lower.w = 1.0f;
     }
 };
