@@ -41,7 +41,7 @@ public:
     virtual bool Blend(void *target, void *context, const void *source, const void *weight);  // slot 2 (weight: f32 or Vec3)
     virtual bool PostBlend(void *target, void *context);                                 // slot 3
     virtual void vf4();                                                                  // slot 4
-    virtual void vf5();                                                                  // slot 5
+    virtual void SetValue(void *target, const void *source);                             // slot 5
     virtual void SetOriginalValue(void *target, const void *value);                       // slot 6
     u8 m_4;
     bool m_HasPostBlend;  // +0x05

@@ -50,18 +50,18 @@ public:
     virtual ~GfxObject_00378804();
     os::IAllocator_00378804 *m_allocator;
 };
-class AnimObject : public GfxObject_00378804 {
+class AnimObject_00378804 : public GfxObject_00378804 {
 public:
-    explicit AnimObject(os::IAllocator_00378804 *allocator) : GfxObject_00378804(allocator), m_group(0), m_targetType(2) {}
-    virtual ~AnimObject();
+    explicit AnimObject_00378804(os::IAllocator_00378804 *allocator) : GfxObject_00378804(allocator), m_group(0), m_targetType(2) {}
+    virtual ~AnimObject_00378804();
     void *m_group;
     u32 m_targetType;
 };
-class AnimBlender : public AnimObject {
+class AnimBlender : public AnimObject_00378804 {
 public:
-    explicit AnimBlender(os::IAllocator_00378804 *allocator) : AnimObject(allocator) {}
+    explicit AnimBlender(os::IAllocator_00378804 *allocator) : AnimObject_00378804(allocator) {}
     virtual ~AnimBlender();
-    ut::MoveArray_00378804<AnimObject *> m_anims;
+    ut::MoveArray_00378804<AnimObject_00378804 *> m_anims;
 };
 class AnimAdder : public AnimBlender {
 public:
@@ -99,7 +99,7 @@ public:
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
-    virtual nw::gfx::AnimObject *GetAnimObject();
+    virtual nw::gfx::AnimObject_00378804 *GetAnimObject();
 };
 
 class Unk_Heap_00378804 {

@@ -99,11 +99,21 @@ struct ResAnimGroupData {
     s32 m_TargetType;            // +0x0c: 1 = the group a skeletal model sizes
     s32 m_MemberCount;           // +0x10
     s32 m_MembersDicOffset;      // +0x14: dictionary of ResAnimGroupMemberData
+    u8 m_Pad18[8];
+    s32 m_EvaluationTiming;      // +0x20: the low byte says in which update the group is evaluated
     ResDicData *MembersDic() { return ResOffset<ResDicData>(&m_MembersDicOffset); }
+    s32 EvaluationTiming() const { return m_EvaluationTiming; }
 };
 struct ResAnimGroupMemberData {
     u8 m_Pad00[0xc];
     s32 m_BlendOperationIndex;   // +0x0c
+    s32 m_ObjectType;            // +0x10: which setter takes the value (0x12 kinds, code.bin 0x004C363C)
+    s32 m_ValueOffset;           // +0x14: 0 = the whole object
+};
+// the handle the member functions take
+struct ResAnimGroupMember {
+    ResAnimGroupMemberData *m_Data;
+    explicit ResAnimGroupMember(ResAnimGroupMemberData *data) : m_Data(data) {}
 };
 struct ResSceneNodeData {
     u32 m_Type;                  // +0x00: one bit per class level (ResNodeType, nw_gfx_SceneBuilder.h)
