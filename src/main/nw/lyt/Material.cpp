@@ -140,8 +140,8 @@ void TexCoordArray::Free() {
     }
 }
 
-//! 0x00329C48 _ZN2nw3lyt13TexCoordArray5ResetEv
-void TexCoordArray::Reset() {
+//! 0x00329C48 _ZN2nw3lyt13TexCoordArrayC1Ev
+TexCoordArray::TexCoordArray() {
     m_cap = 0;
     m_num = 0;
     m_data = 0;
