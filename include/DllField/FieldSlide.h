@@ -16,7 +16,10 @@ struct FieldSlideHit {
     u8 m_4;                  // +0x04: nonzero = m_8 is to be applied
     u8 m_5[3];
     Vec3 m_8;                // +0x08: way taken (unit vector)
-    u8 m_14[0x24 - 0x14];
+    f32 m_14;                // +0x14
+    u8 m_18;
+    u8 m_19;                 // +0x19: nonzero = an other model type may be passed
+    u8 m_1a[0x24 - 0x1A];
     Vec3 m_24;               // +0x24
     u32 m_30;                // +0x30
     f32 m_34;                // +0x34: share of the step used
@@ -35,11 +38,6 @@ struct FieldSlideCtx {
 struct FieldSlideOrder {
     u8 m_dir[4];
 };
-struct FieldSlideConst {
-    u8 m_0[8];
-    FieldSlideOrder m_8;     // +0x08
-};
-
 struct FieldSlideOwnerData {
     u8 m_0[0x7C];
     u32 m_7c;                // +0x7C
@@ -54,13 +52,26 @@ class FieldSlide {
 public:
     u8 m_0[0x0C];
     void *m_c;               // +0x0C: the model that is moved
-    u8 m_10[0x34 - 0x10];
+    u8 m_10[0x14 - 0x10];
+    u8 m_14;                 // +0x14: state of the step (switched on by 0x000E8870)
+    u8 m_15[0x34 - 0x15];
     FieldSlideOwner *m_34;   // +0x34
+    u32 m_38;                // +0x38
+    u32 m_3c;                // +0x3C
 };
 
 typedef int (FieldSlide::*FieldSlideResolve)(void *found, FieldSlideCtx *ctx, void *surface, FieldSlideHit *now,
                                              u8 dir, s32 a, s32 kind, FieldSlideHit *out, const FieldSlideHit *in);
 typedef void (FieldSlide::*FieldSlideStep)(s32 kind, const FieldSlideHit *hit, Vec3 *pos, Vec3 *from, Vec3 *step);
+
+struct FieldSlideConst {
+    u8 m_0[8];
+    FieldSlideOrder m_8;     // +0x08
+    u8 m_c[0x38 - 0x0C];
+    FieldSlideResolve m_38;  // +0x38: handlers that 0x000E8870 installs
+    u8 m_40[0xB8 - 0x40];
+    FieldSlideStep m_b8;     // +0xB8
+};
 
 // the two handlers of the mover, kept as pointers to members in the module's data
 struct FieldSlideFuncs {
