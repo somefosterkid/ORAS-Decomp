@@ -2,7 +2,6 @@ DllBattle 0000A374  # scope g6t893 as:btail,prev,ptr,push or:btail,prev,ptr,push
 DllBattle 0000B6B0
 DllBattle 0000BA00
 DllBattle 00010C5C  # scope g6t893 as:btail,prev,ptr,push or:btail,prev,ptr,push
-DllBattle 00011D68  # scope g6t893 as:prev,ptr,push or:prev,ptr,push
 DllBattle 00013610
 DllBattle 00014F1C  # scope g6t893 as:btail,prev or:btail,prev
 DllBattle 0002133C  # scope g6t893 as:prev,push or:prev,push
@@ -20,6 +19,7 @@ DllBattle 00041EB4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 00047214  # scope g6t893 as:btail,prev or:btail,prev
 DllBattle 000483C8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattle 0004C044
+DllBattle 0004C170  # scope g6t1589 call-or-btail
 DllBattle 0004DE0C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 DllBattle 0004EAC4
 DllBattle 0004EF08
