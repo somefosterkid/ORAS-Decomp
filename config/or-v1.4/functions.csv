@@ -5081,8 +5081,7 @@ code.bin,001E70D0,001E70D8,8,arm,-,,,,,game?,001E70D0,same
 code.bin,001E70D8,001E70EC,20,arm,-,,,,,game?,001E70D8,same
 code.bin,001E70EC,001E7178,140,arm,-,,,,,game?,001E70EC,same
 code.bin,001E7178,001E719C,36,arm,-,,,,,game?,001E7178,same
-code.bin,001E719C,001E71D8,60,arm,-,,,,,game?,001E719C,same
-code.bin,001E71D8,001E71DC,4,arm,-,,,,,game?,001E71D8,same
+code.bin,001E719C,001E71DC,64,arm,-,,,,,game?,001E719C,same
 code.bin,001E71DC,001E7210,52,arm,-,,,,,game?,001E71DC,same
 code.bin,001E7210,001E7214,4,arm,-,,,,,game?,001E7210,same
 code.bin,001E7214,001E7268,84,arm,-,,,,,game?,001E7214,same
@@ -8167,12 +8166,7 @@ code.bin,0027FBC4,0027FCEC,296,arm,-,,,,,game?,0027FBC4,same
 code.bin,0027FCEC,0027FE10,292,arm,-,,,,,game?,0027FCEC,same
 code.bin,0027FE10,0027FF80,368,arm,-,,,,,game?,0027FE10,same
 code.bin,0027FF80,0027FFF8,120,arm,-,,,,,game?,0027FF80,same
-code.bin,0027FFF8,0028005C,100,arm,-,,,,,game?,0027FFF8,same
-code.bin,0028005C,00280072,22,thumb,-,,,,,game?,0028005C,same
-code.bin,00280072,00280078,6,thumb,-,,,,,game?,00280072,same
-code.bin,00280078,00280080,8,thumb,-,,,,,game?,00280078,same
-code.bin,00280080,00280102,130,thumb,-,,,,,game?,00280080,same
-code.bin,00280102,0028016C,106,thumb,-,,,,,game?,00280102,same
+code.bin,0027FFF8,0028016C,372,arm,-,,,,,game?,0027FFF8,same
 code.bin,0028016C,002802C4,344,arm,-,,,,,game?,0028016C,same
 code.bin,002802C4,002803F4,304,arm,-,,,,,game?,002802C4,same
 code.bin,002803F4,00280564,368,arm,-,,,,,game?,002803F4,same
@@ -11134,9 +11128,7 @@ code.bin,0030FFD0,0030FFE0,16,arm,-,,,,,game?,0030FFD0,same
 code.bin,0030FFE0,00310010,48,arm,-,,,,,game?,0030FFE0,same
 code.bin,00310010,00310020,16,thumb,-,,,,,game?,00310010,same
 code.bin,00310020,00310028,8,thumb,-,,,,,game?,00310020,same
-code.bin,00310028,00310034,12,arm,-,,,,,game?,00310028,same
-code.bin,00310034,0031003C,8,arm,-,,,,,game?,00310034,same
-code.bin,0031003C,00310070,52,thumb,-,,,,,game?,0031003C,same
+code.bin,00310028,00310070,72,arm,-,,,,,game?,00310028,same
 code.bin,00310070,0031010C,156,arm,-,,,,,game?,00310070,same
 code.bin,0031010C,00310110,4,arm,-,,,,,game?,0031010C,same
 code.bin,00310110,00310184,116,arm,-,,,,,game?,00310110,same
@@ -20140,8 +20132,7 @@ code.bin,0048F5AC,0048F668,188,arm,-,,,,,game?,0048F5A4,moved
 code.bin,0048F668,0048FC80,1560,arm,-,,,,,game?,0048F660,moved
 code.bin,0048FC80,0048FD24,164,arm,-,,,,,game?,0048FC78,moved
 code.bin,0048FD24,0048FFFC,728,arm,-,,,,,game?,0048FD1C,moved
-code.bin,0048FFFC,00490090,148,arm,-,,,,,game?,0048FFF4,moved
-code.bin,00490090,004902B4,,thumb,-,,,,,game?,00490088,differs
+code.bin,0048FFFC,004902B4,696,arm,-,,,,,game?,0048FFF4,moved
 code.bin,004902B4,004902CC,24,arm,-,,,,,game?,004902AC,moved
 code.bin,004902CC,00490594,712,arm,-,,,,,game?,004902C4,moved
 code.bin,00490594,004905F8,100,arm,-,,,,,game?,0049058C,moved
@@ -24183,9 +24174,7 @@ code.bin,0050F2C8,0050F2D4,12,arm,-,,,,,game?,0050F2C0,moved
 code.bin,0050F2D4,0050F5D4,768,arm,-,,,,,game?,0050F2CC,moved
 code.bin,0050F5D4,0050FCE4,1808,arm,-,,,,,game?,0050F5CC,moved
 code.bin,0050FCE4,0050FEB8,468,arm,-,,,,,game?,0050FCDC,moved
-code.bin,0050FEB8,00510078,448,arm,-,,,,,game?,0050FEB0,moved
-code.bin,00510078,00510098,,thumb,-,,,,,game?,00510070,differs
-code.bin,00510098,00510F38,,thumb,-,,,,,game?,00510090,differs
+code.bin,0050FEB8,00510F38,4224,arm,-,,,,,game?,0050FEB0,moved
 code.bin,00510F38,005128DC,6564,arm,-,,,,,game?,00510F30,moved
 code.bin,005128DC,00512928,76,arm,-,,,,,game?,005128D4,moved
 code.bin,00512928,00513090,1896,arm,-,,,,,game?,00512920,moved
@@ -26190,8 +26179,8 @@ DllBattle,00011254,0001131C,200,arm,-,,,,,game?,00011254,same
 DllBattle,0001131C,000114C0,420,arm,-,,,,,game?,0001131C,same
 DllBattle,000114C0,00011BA8,1768,arm,-,,,,,game?,000114C0,same
 DllBattle,00011BA8,00011CA8,256,arm,-,,,,,game?,00011BA8,same
-DllBattle,00011CA8,00011D68,192,arm,-,,,,,game?,00011CA8,same
-DllBattle,00011D68,00011F38,464,arm,-,,,,,game?,00011D68,same
+DllBattle,00011CA8,00011DD8,304,arm,-,,,,,game?,00011CA8,same
+DllBattle,00011DD8,00011F38,352,arm,-,,,,,game?,00011DD8,same
 DllBattle,00011F38,00011FD4,156,arm,-,,,,,game?,00011F38,same
 DllBattle,00011FD4,00011FF0,28,arm,-,,,,,game?,00011FD4,same
 DllBattle,00011FF0,0001208C,156,arm,-,,,,,game?,00011FF0,same

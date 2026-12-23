@@ -5081,8 +5081,7 @@ code.bin,001E70D0,001E70D8,8,arm,-,,,,,game?
 code.bin,001E70D8,001E70EC,20,arm,-,,,,,game?
 code.bin,001E70EC,001E7178,140,arm,-,,,,,game?
 code.bin,001E7178,001E719C,36,arm,-,,,,,game?
-code.bin,001E719C,001E71D8,60,arm,-,,,,,game?
-code.bin,001E71D8,001E71DC,4,arm,-,,,,,game?
+code.bin,001E719C,001E71DC,64,arm,-,,,,,game?
 code.bin,001E71DC,001E7210,52,arm,-,,,,,game?
 code.bin,001E7210,001E7214,4,arm,-,,,,,game?
 code.bin,001E7214,001E7268,84,arm,-,,,,,game?
@@ -8167,12 +8166,7 @@ code.bin,0027FBC4,0027FCEC,296,arm,-,,,,,game?
 code.bin,0027FCEC,0027FE10,292,arm,-,,,,,game?
 code.bin,0027FE10,0027FF80,368,arm,-,,,,,game?
 code.bin,0027FF80,0027FFF8,120,arm,-,,,,,game?
-code.bin,0027FFF8,0028005C,100,arm,-,,,,,game?
-code.bin,0028005C,00280072,22,thumb,-,,,,,game?
-code.bin,00280072,00280078,6,thumb,-,,,,,game?
-code.bin,00280078,00280080,8,thumb,-,,,,,game?
-code.bin,00280080,00280102,130,thumb,-,,,,,game?
-code.bin,00280102,0028016C,106,thumb,-,,,,,game?
+code.bin,0027FFF8,0028016C,372,arm,-,,,,,game?
 code.bin,0028016C,002802C4,344,arm,-,,,,,game?
 code.bin,002802C4,002803F4,304,arm,-,,,,,game?
 code.bin,002803F4,00280564,368,arm,-,,,,,game?
@@ -11134,9 +11128,7 @@ code.bin,0030FFD0,0030FFE0,16,arm,-,,,,,game?
 code.bin,0030FFE0,00310010,48,arm,-,,,,,game?
 code.bin,00310010,00310020,16,thumb,-,,,,,game?
 code.bin,00310020,00310028,8,thumb,-,,,,,game?
-code.bin,00310028,00310034,12,arm,-,,,,,game?
-code.bin,00310034,0031003C,8,arm,-,,,,,game?
-code.bin,0031003C,00310070,52,thumb,-,,,,,game?
+code.bin,00310028,00310070,72,arm,-,,,,,game?
 code.bin,00310070,0031010C,156,arm,-,,,,,game?
 code.bin,0031010C,00310110,4,arm,-,,,,,game?
 code.bin,00310110,00310184,116,arm,-,,,,,game?
@@ -20140,8 +20132,7 @@ code.bin,0048F5A4,0048F660,188,arm,-,,,,,game?
 code.bin,0048F660,0048FC78,1560,arm,-,,,,,game?
 code.bin,0048FC78,0048FD1C,164,arm,-,,,,,game?
 code.bin,0048FD1C,0048FFF4,728,arm,-,,,,,game?
-code.bin,0048FFF4,00490088,148,arm,-,,,,,game?
-code.bin,00490088,004902AC,548,thumb,-,,,,,game?
+code.bin,0048FFF4,004902AC,696,arm,-,,,,,game?
 code.bin,004902AC,004902C4,24,arm,-,,,,,game?
 code.bin,004902C4,0049058C,712,arm,-,,,,,game?
 code.bin,0049058C,004905F0,100,arm,-,,,,,game?
@@ -24183,9 +24174,7 @@ code.bin,0050F2C0,0050F2CC,12,arm,-,,,,,game?
 code.bin,0050F2CC,0050F5CC,768,arm,-,,,,,game?
 code.bin,0050F5CC,0050FCDC,1808,arm,-,,,,,game?
 code.bin,0050FCDC,0050FEB0,468,arm,-,,,,,game?
-code.bin,0050FEB0,00510070,448,arm,-,,,,,game?
-code.bin,00510070,00510090,32,thumb,-,,,,,game?
-code.bin,00510090,00510F30,3744,thumb,-,,,,,game?
+code.bin,0050FEB0,00510F30,4224,arm,-,,,,,game?
 code.bin,00510F30,005128D4,6564,arm,-,,,,,game?
 code.bin,005128D4,00512920,76,arm,-,,,,,game?
 code.bin,00512920,00513088,1896,arm,-,,,,,game?
@@ -27617,8 +27606,8 @@ DllBattle,00011254,0001131C,200,arm,-,,,,,game?
 DllBattle,0001131C,000114C0,420,arm,-,,,,,game?
 DllBattle,000114C0,00011BA8,1768,arm,-,,,,,game?
 DllBattle,00011BA8,00011CA8,256,arm,-,,,,,game?
-DllBattle,00011CA8,00011D68,192,arm,-,,,,,game?
-DllBattle,00011D68,00011F38,464,arm,-,,,,,game?
+DllBattle,00011CA8,00011DD8,304,arm,-,,,,,game?
+DllBattle,00011DD8,00011F38,352,arm,-,,,,,game?
 DllBattle,00011F38,00011FD4,156,arm,-,,,,,game?
 DllBattle,00011FD4,00011FF0,28,arm,-,,,,,game?
 DllBattle,00011FF0,0001208C,156,arm,-,,,,,game?

@@ -683,11 +683,11 @@ code.bin 0030253C  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 00302A38  # scope g6t893 as:call,prev or:call,prev
 code.bin 00302EF4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 00302F9C  # scope g6t893 as:call,prev,push or:call,prev,push
-code.bin 00303AF4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
+code.bin 00303AF4 thumb  # scope g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 00303DA4 thumb  # scope g6t893 as:call,push or:call,push; g6t228: Thumb code (push/bl Thumb encodings)
 code.bin 00303F6C  # scope g6t893 as:call,prev or:call,prev
 code.bin 00304CA4 thumb  # scope g6t893 as:call,push or:call,push; g6t228: Thumb code (push/bl Thumb encodings)
-code.bin 003058F4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
+code.bin 003058F4 thumb  # scope g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 0030C59C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0030D0D8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 0030D1F4  # scope g6t893 as:btail,prev,push or:btail,prev,push

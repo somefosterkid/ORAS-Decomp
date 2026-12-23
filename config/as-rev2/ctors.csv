@@ -2547,7 +2547,7 @@ code.bin,0027F86C,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0027FA58
 code.bin,0027F9D8,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0027FBC4
 code.bin,0027FB00,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0027FCEC
 code.bin,0027FC24,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0027FE10
-code.bin,0027FF16,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00280102
+code.bin,0027FE0C,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0027FFF8
 code.bin,0027FF80,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,0028016C
 code.bin,002800D8,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,002802C4
 code.bin,00280208,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,002803F4

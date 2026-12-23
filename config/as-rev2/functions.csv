@@ -5102,8 +5102,7 @@ code.bin,001E7170,001E7194,36,arm,-,,,,,game?,001E7178,guess
 code.bin,001E7188,001E718C,4,arm,-,,,,,game?,001E7280,moved
 code.bin,001E718C,001E7194,8,arm,-,,,,,game?,001E7284,moved
 code.bin,001E7194,001E71D4,64,arm,-,,Unk_main_vtable_005D4784,1,vf1,game,001E728C,moved
-code.bin,001E7194,001E71D0,60,arm,-,,,,,game?,001E719C,guess
-code.bin,001E71D0,001E71D4,4,arm,-,,,,,game?,001E71D8,guess
+code.bin,001E7194,001E71D4,64,arm,-,,,,,game?,001E719C,guess
 code.bin,001E71D4,001E7210,60,arm,-,,Unk_main_vtable_005D4784,0,vf0,game,001E72CC,moved
 code.bin,001E71D4,001E7210,52,arm,-,,,,,game?,001E71DC,differs
 code.bin,001E7210,001E711C,4,arm,-,,,,,game?,001E7210,differs
@@ -8176,12 +8175,7 @@ code.bin,0027F9D8,0027FB00,296,arm,-,,,,,game?,0027FBC4,moved
 code.bin,0027FB00,0027FC24,292,arm,-,,,,,game?,0027FCEC,moved
 code.bin,0027FC24,0027FD94,368,arm,-,,,,,game?,0027FE10,moved
 code.bin,0027FD94,0027FE0C,120,arm,-,,,,,game?,0027FF80,moved
-code.bin,0027FE0C,0027FE70,100,arm,-,,,,,game?,0027FFF8,moved
-code.bin,0027FE70,0027FE86,22,thumb,-,,,,,game?,0028005C,moved
-code.bin,0027FE86,0027FE8C,6,thumb,-,,,,,game?,00280072,moved
-code.bin,0027FE8C,0027FE94,8,thumb,-,,,,,game?,00280078,moved
-code.bin,0027FE94,0027FF16,130,thumb,-,,,,,game?,00280080,moved
-code.bin,0027FF16,0027FF80,106,thumb,-,,,,,game?,00280102,moved
+code.bin,0027FE0C,0027FF80,372,arm,-,,,,,game?,0027FFF8,moved
 code.bin,0027FF80,002800D8,344,arm,-,,,,,game?,0028016C,moved
 code.bin,002800D8,00280208,304,arm,-,,,,,game?,002802C4,moved
 code.bin,00280208,00280378,368,arm,-,,,,,game?,002803F4,moved
@@ -11132,9 +11126,7 @@ code.bin,0030FDE8,0030FDF8,16,arm,-,,,,,game?,0030FFD0,moved
 code.bin,0030FDF8,0030FE28,48,arm,-,,,,,game?,0030FFE0,moved
 code.bin,0030FE28,0030FE38,16,thumb,-,,,,,game?,00310010,moved
 code.bin,0030FE38,0030FE40,8,thumb,-,,,,,game?,00310020,moved
-code.bin,0030FE40,0030FE4C,12,arm,-,,,,,game?,00310028,moved
-code.bin,0030FE4C,0030FE54,8,arm,-,,,,,game?,00310034,moved
-code.bin,0030FE54,0030FE88,52,thumb,-,,,,,game?,0031003C,moved
+code.bin,0030FE40,0030FE88,72,arm,-,,,,,game?,00310028,moved
 code.bin,0030FE88,0030FF24,156,arm,-,,,,,game?,00310070,moved
 code.bin,0030FF24,0030FF28,4,arm,-,,,,,game?,0031010C,moved
 code.bin,0030FF28,0030FF9C,116,arm,-,,,,,game?,00310110,moved
@@ -20124,8 +20116,7 @@ code.bin,0048F3A0,0048F45C,188,arm,-,,,,,game?,0048F5A4,moved
 code.bin,0048F45C,0048FA74,1560,arm,-,,,,,game?,0048F660,moved
 code.bin,0048FA74,0048FB18,164,arm,-,,,,,game?,0048FC78,moved
 code.bin,0048FB18,0048FDF0,728,arm,-,,,,,game?,0048FD1C,moved
-code.bin,0048FDF0,0048FE84,148,arm,-,,,,,game?,0048FFF4,moved
-code.bin,0048FE84,004900A8,548,thumb,-,,,,,game?,00490088,moved
+code.bin,0048FDF0,004900A8,696,arm,-,,,,,game?,0048FFF4,moved
 code.bin,004900A8,004900C0,24,arm,-,,,,,game?,004902AC,moved
 code.bin,004900C0,00490388,712,arm,-,,,,,game?,004902C4,moved
 code.bin,00490388,004903EC,100,arm,-,,,,,game?,0049058C,moved
@@ -24151,9 +24142,7 @@ code.bin,0050F0B8,0050F0C4,12,arm,-,,,,,game?,0050F2C0,moved
 code.bin,0050F0C4,0050F3C4,768,arm,-,,,,,game?,0050F2CC,moved
 code.bin,0050F3C4,0050FAD4,1808,arm,-,,,,,game?,0050F5CC,moved
 code.bin,0050FAD4,0050FCA8,468,arm,-,,,,,game?,0050FCDC,moved
-code.bin,0050FCA8,0050FE68,448,arm,-,,,,,game?,0050FEB0,moved
-code.bin,0050FE68,0050FE88,32,thumb,-,,,,,game?,00510070,moved
-code.bin,0050FE88,00510D28,3744,thumb,-,,,,,game?,00510090,moved
+code.bin,0050FCA8,00510D28,4224,arm,-,,,,,game?,0050FEB0,moved
 code.bin,00510D28,005126CC,6564,arm,-,,,,,game?,00510F30,moved
 code.bin,005126CC,00512718,76,arm,-,,,,,game?,005128D4,moved
 code.bin,00512718,00512E80,1896,arm,-,,,,,game?,00512920,moved
@@ -27582,7 +27571,7 @@ DllBattle,000112AC,00011450,420,arm,-,,,,,game?,0001131C,moved
 DllBattle,00011450,00011B38,1768,arm,-,,,,,game?,000114C0,moved
 DllBattle,00011B38,00011C38,256,arm,-,,,,,game?,00011BA8,moved
 DllBattle,00011C38,00011D68,304,arm,-,,,,,game?,00011CA8,moved
-DllBattle,00011D68,00011EC8,352,arm,-,,,,,game?,00011D68,moved
+DllBattle,00011D68,00011EC8,352,arm,-,,,,,game?,00011DD8,moved
 DllBattle,00011EC8,00011F64,156,arm,-,,,,,game?,00011F38,moved
 DllBattle,00011F64,00011F80,28,arm,-,,,,,game?,00011FD4,moved
 DllBattle,00011F80,0001201C,156,arm,-,,,,,game?,00011FF0,moved
