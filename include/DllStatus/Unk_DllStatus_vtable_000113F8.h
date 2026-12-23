@@ -3,8 +3,9 @@
 #define INCLUDE_UNK_DLLSTATUS_VTABLE_000113F8_H
 
 #include "types.h"
+#include "HeapNew.h"
 #include "main/Unk_main_vtable_005DCC80.h"
-class Unk_DllStatus_vtable_000113F8;
+struct Unk_DllStatus_vtable_000113F8_88;
 
 // app::...::UITouchBarListener, the secondary base at +0x84 (3 slots)
 struct Unk_DllStatus_vtable_000113F8_Listener {
@@ -12,7 +13,7 @@ struct Unk_DllStatus_vtable_000113F8_Listener {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    u32 m_4;
+    Unk_DllStatus_vtable_000113F8_88 *m_88;  // +0x88
 };
 
 // module DllStatus; vtable of 16 slots

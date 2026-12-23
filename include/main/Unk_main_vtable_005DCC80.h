@@ -35,7 +35,7 @@ struct Unk_main_vtable_005DCC80_Head {
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9(u32 id);
+    virtual void vf9();
     virtual void vf10(u32 id);
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (typeinfer: vtable of 15 slots in the binary)
     virtual void vf12();  // slot 12 (typeinfer: vtable of 15 slots in the binary)
