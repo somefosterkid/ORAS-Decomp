@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllBattle/BtlSlotList.h"
+#include "DllBattle/Unk_DllBattle_this_00005DF4.h"
 
 class Unk_DllBattle_vtable_000E57E0;
 class BtlClientProc;
@@ -17,17 +18,43 @@ struct BtlClientState {
 
 struct BtlClientRule {
     u8 m_kind;
-    u8 unk_1[0x4a];
+    u8 m_1;
+    u8 unk_2[0x3e];
+    u32 m_40;
+    u8 unk_44[0x7];
     u8 m_4b;
     u8 unk_4c[0x34];
     void *m_80;  // handed to the item call together with an item number
+    u8 unk_84[0x24];
+    u32 m_a8;  // flag word, 0x100 and 0x2000 tested by the end-of-battle step
+    u8 unk_ac[0x7];
+    u8 m_b3;
+};
+
+// per side record of the client context; the item number counts only while m_0 is null
+struct BtlClientSideRec {
+    void *m_0;
+    u8 unk_4[0x10];
+    u16 m_14;
+    u16 m_16;
+    u8 unk_18[0x20];
+    u16 Item() const {
+        return m_0 ? 0 : m_14;
+    }
 };
 
 struct BtlClientCtx {
     u8 unk_0[0x10];
     BtlClientRule *m_rule;
-    u8 unk_14[0x801];
+    u8 unk_14[0x7c4];
+    u8 m_7d8;
+    u8 m_7d9;
+    u8 unk_7da[0x6];
+    u32 m_7e0;
+    u8 unk_7e4[0x31];
     u8 m_815;
+    u8 unk_816[0x22];
+    BtlClientSideRec m_838[4];
 };
 
 // a slot list with the bounds-checked getter the command steps inline
@@ -73,6 +100,8 @@ struct BtlClientCounter {
 // view of the object Unk_DllBattle_this_0000CBE0 as the command steps use it
 class BtlClientProc {
 public:
+    // always false in this build (the linker put its two instructions at the calls)
+    static bool IsHeld();
     BtlClientCtx *m_0;
     u8 unk_4[0x4];
     BtlClientParties *m_8;
@@ -93,7 +122,8 @@ public:
     u8 unk_cc[0x28];
     BtlClientAction m_f4[62];
     BtlClientState m_1ec;
-    u8 unk_1f8[0x54];
+    Unk_DllBattle_this_00005DF4 m_1f8;  // message request built by the command steps
+    u8 unk_21c[0x30];
     BtlClientCounter m_24c;
 };
 
