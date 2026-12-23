@@ -49,9 +49,13 @@ struct FieldSlideConst {
 
 // the two handlers of the mover, kept as pointers to members in the module's data
 struct FieldSlideFuncs {
-    u8 m_0[0x2C];
+    u8 m_0[8];
+    u32 m_8;                 // +0x08: microseconds that 0x0009B368 took
+    u8 m_c[0x2C - 0x0C];
     FieldSlideResolve m_2c;  // +0x2C
     FieldSlideStep m_34;     // +0x34
+    u8 m_3c[4];
+    u64 m_40;                // +0x40: system tick that 0x0008B71C measures from
 };
 
 extern "C" FieldSlideFuncs data_DllField_00141690;
