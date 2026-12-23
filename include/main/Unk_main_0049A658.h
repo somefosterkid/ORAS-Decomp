@@ -52,10 +52,20 @@ public:
 // per-player slot table of the game data manager
 struct Unk_main_0049A658_Slots {
     void *m_0[3];
-    void *m_C[4];
+    u32 m_C[4];
     u32 m_1C[9];
     Unk_main_0049A658_Model *m_40;
     Unk_main_0049A658_Model *m_44;
+
+    // cache key of one list item: the player's slot id above the item number
+    u64 GetKey(s32 player, u32 item) const { return ((u64)m_C[player] << 32) | item; }
+    // the model already built for this player
+    Unk_main_0049A658_Model *GetModel(s32 player) const {
+        Unk_main_0049A658_Model *model = 0;
+        if (player == 0) model = m_44;
+        else if (player == 1) model = m_40;
+        return model;
+    }
 };
 
 struct Unk_main_0049A658_Player {
@@ -119,13 +129,13 @@ void *sub_main_001235A8(u32 size, Unk_main_Heap *heap);
 extern Unk_main_0049A658_Slots *data_0062F818;
 extern void *data_0062F81C;
 
-extern "C" s32 sub_main_0036ECC4(s32 a0);
-extern "C" s32 sub_main_004A053C(void *obj, s32 player, s32 index, void *slot, s32 *id);
+extern "C" s32 sub_main_0036ECC4(void *a0);
+extern "C" s32 sub_main_004A053C(void *obj, u64 key, s32 *id);
 extern "C" void *sub_main_0012BB4C(void *heap, s32 id, s32 flag);
-extern "C" void sub_main_004A0304(void *obj, void **dest, s32 index, void *slot, s32 *id, void **out);
+extern "C" void sub_main_004A0304(void *obj, void **dest, u64 key, s32 *id, void **out);
 extern "C" s32 sub_main_0011CA10(void *a0, s32 a1);
 extern "C" void sub_main_0036ED10(void *a0, void *heap, s32 index, void *buffer, s32 a4, s32 a5, s32 a6);
-extern "C" void sub_main_004A03C8(void *obj, s32 id, s32 index, void *slot, s32 id2, s32 flag, void *buffer);
+extern "C" void sub_main_004A03C8(void *obj, s32 id, u64 key, s32 id2, s32 flag, void *buffer);
 // a file request handle that lives on the stack between its constructor and destructor
 struct Unk_main_0049A658_File {
     void *m_0;
