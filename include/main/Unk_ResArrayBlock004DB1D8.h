@@ -108,9 +108,10 @@ struct Unk_ResList004DB1D8 {
     Unk_ResCache004DB1D8 m_cache[32];    // the last lookups, filled round robin
     s32 m_cacheNext;
 
-    bool Cached(u32 id, s32 type, Unk_ResItem004DB1D8 **out) {
+    // type 4 only: the items of table 0x24
+    bool Cached(u32 id, Unk_ResItem004DB1D8 **out) {
         for (u32 i = 0; i < 32; i++) {
-            if (m_cache[i].m_entry != 0 && m_cache[i].m_id == id && m_cache[i].m_type == type) {
+            if (m_cache[i].m_entry != 0 && m_cache[i].m_id == id && m_cache[i].m_type == 4) {
                 if (out != 0) {
                     *out = m_cache[i].m_item;
                 }
