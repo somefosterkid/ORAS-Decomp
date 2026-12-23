@@ -230,6 +230,8 @@ public:
     }
     s32 Size() const { return static_cast<s32>(m_End - m_Elements); }
     T &operator[](s32 i) { return m_Elements[i]; }
+    T *Begin() { return m_Elements; }
+    T *End() { return m_End; }
 
     os::IAllocator *m_Allocator;
     T *m_Elements;

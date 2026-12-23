@@ -2,6 +2,7 @@
 #define MAIN_UNK_RENDERGROUP_H
 
 #include "types.h"
+#include <new>
 #include "nw_gfx_ResPtr.h"
 #include "nw_ut_AllocMoveArray_g6t881.h"
 
@@ -35,6 +36,7 @@ struct Unk_main_RenderGroup {
 
     Unk_main_RenderGroup(u32 id, Unk_main_RenderShaderRes *key, u32 order, Unk_main_RenderItem *item)
         : m_id(id), m_key(key), m_order(order), m_item(item) {}
+    ~Unk_main_RenderGroup() {}
 };
 
 struct Unk_main_RenderGroupRange {
@@ -93,9 +95,8 @@ static inline void Unk_main_UnguardedInsert(Unk_main_RenderGroup *last, Unk_main
 template <typename Order>
 static inline void Unk_main_SortGroups(Unk_main_RenderGroup *first, Unk_main_RenderGroup *last) {
     if (first != last) {
-        s32 count = static_cast<s32>(last - first);
-        Order::SortLoop(first, last, count);
-        if (count > 16) {
+        Order::SortLoop(first, last, static_cast<s32>(last - first));
+        if (last - first > 16) {
             Order::InsertionSort(first, first + 16);
             for (Unk_main_RenderGroup *it = first + 16; it != last; ++it) {
                 Unk_main_UnguardedInsert<Order>(it, *it);
@@ -128,7 +129,7 @@ static inline Unk_main_RenderGroup *Unk_main_UpperBoundId(Unk_main_RenderGroup *
     while (count > 0) {
         s32 half = count / 2;
         Unk_main_RenderGroup *middle = first + half;
-        if (value.m_id < middle->m_id) {
+        if (middle->m_id > value.m_id) {
             count = half;
         } else {
             first = middle + 1;
@@ -148,7 +149,7 @@ static inline Unk_main_RenderGroupRange Unk_main_EqualRangeId(Unk_main_RenderGro
         if (middle->m_id < value.m_id) {
             first = middle + 1;
             count = count - half - 1;
-        } else if (value.m_id < middle->m_id) {
+        } else if (middle->m_id > value.m_id) {
             count = half;
         } else {
             range.first = Unk_main_LowerBoundId(first, middle, value);
