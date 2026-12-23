@@ -387,7 +387,28 @@ struct Unk_DllBattle_Sub190 {
     u8 unk_266[0x1a];
     u32 m_280;
     u8 unk_284[0x4];
-    Unk_DllBattle_vtable_000E51A0 m_288;  // btl::BtlvUiGauge (0x154 bytes)
+    u8 m_288;
+    u8 unk_289[0x3];
+    Unk_DllBattle_vtable_000E57E0 *m_28c;  // the view, member +4 of the gauge at +0x288
+    u8 unk_290[0x28];
+    u32 m_2b8;  // +0x2b8: width from 1 function(s)
+    u8 unk_2BC[0xc];
+    u32 m_2c8;  // +0x2c8: width from 5 function(s)
+    u32 m_2cc;  // +0x2cc: width from 1 function(s)
+    u32 m_2d0;  // +0x2d0: width from 1 function(s)
+    u32 m_2d4;  // +0x2d4: width from 3 function(s)
+    u8 unk_2D8[0xac];
+    u8 m_384;
+    u8 m_385;
+    u8 m_386;  // sub_DllBattle_00082354
+    u8 m_387;
+    BtlPair m_388;  // m_388..m_3a0: set together with m_384..m_387
+    BtlPair m_390;
+    BtlPair m_398;  // set together with m_386
+    BtlPair m_3a0;
+    u8 unk_3A8[0x34];
+    // the gauge (btl::BtlvUiGauge) from m_288 on
+    Unk_DllBattle_vtable_000E51A0 *Gauge() { return reinterpret_cast<Unk_DllBattle_vtable_000E51A0 *>(&m_288); }
     u8 m_3dc;
     u8 unk_3DD[0x3b];
     u32 m_418;  // +0x418: width from 1 function(s)
