@@ -42,18 +42,28 @@ struct Unk_DllBoxSlot {
 struct Unk_DllBoxMenuView {
     Unk_DllBoxUiCtx *m_00;
     Unk_DllBoxSlot *m_04;
-    u8 m_08[0x4FC];
+    u8 m_08[0x4F4];
+    u8 m_4fc;       // box shown (from 30 on: the box minus 30)
+    u8 m_4fd;       // slot, 0xFD none, 0xFE for the boxes from 30 on
+    u8 m_4fe;
+    u8 m_4ff;
+    u8 pad_500[4];
     Unk_DllBoxDispatch m_504;
     Unk_DllBoxSink *m_520;
     u8 pad_524[4];
     u16 m_528;
     u16 m_52a;
-    u8 pad_52c[0xC];
+    u8 pad_52c[8];
+    u8 m_534;
+    u8 pad_535[3];
     u8 m_538;
     u8 m_539;
     u8 pad_53a[2];
     u32 m_53c;
-    u8 pad_540[0x18];
+    u8 pad_540[0xC];
+    f32 m_54c;      // height between the two panes, while m_550 is 1
+    u8 m_550;
+    u8 pad_551[7];
     u32 m_558;
     u8 pad_55c[8];
     s32 m_564;      // g6t900: cleared as one word by AD50
