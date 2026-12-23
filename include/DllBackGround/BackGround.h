@@ -41,7 +41,13 @@ struct BGEntry {
     u8 m_pad01[3];
     BGUnit *m_a; // +0x04
     Unk_Deletable *m_b; // +0x08
-    u8 m_pad0C[0x4C];
+    s32 m_c; // +0x0C frames left
+    Vec3 m_pos; // +0x10
+    Vec3 m_rot; // +0x1C
+    Vec3 m_scale; // +0x28
+    Vec3 m_scaleStep; // +0x34
+    Vec3 m_rotStep; // +0x40
+    Vec3 m_vel; // +0x4C
 };
 
 struct BGSub {
@@ -131,10 +137,10 @@ struct BackGround {
     Unk_Deletable *m_154; // +0x154
     BGEntry *m_158; // +0x158
     s32 m_15c; // +0x15C index
-    u8 m_pad160[4];
+    s32 m_160; // +0x160 frames since the last emission
     Unk_Deletable *m_164[3]; // +0x164
     BGUnit *m_170[3]; // +0x170
-    u8 m_pad17C[1];
+    u8 m_17c; // +0x17C
     u8 m_17d; // +0x17D
     u8 m_pad17E[2];
     s32 m_180[2][16]; // +0x180
