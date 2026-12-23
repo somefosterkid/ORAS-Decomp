@@ -40,7 +40,7 @@ public:
     Unk_main_vtable_005DE60C *m_8;  // +0x8: 0x4000-byte child heap (id 0xE2) of the second set-up heap
     u32 m_c[2];  // +0xc: per slot, 0x57 and 0x58 from the factory
     Unk_main_vtable_005DD6F8 *m_14[2];  // +0x14: per slot, made on demand from m_4's heap (sub_0049521C, sub_00495278)
-    Unk_main_vtable_005E19E4 *m_1c[2][2];  // +0x1c: [slot][kind], made by sub_00495344 (four DressUp*Core classes)
+    Unk_main_vtable_005E1AA8 *m_1c[2][2];  // +0x1c: [slot][kind], made by sub_00495344 (four DressUp*Core classes)
     Unk_main_vtable_005E1BF4 *m_2c[2];  // +0x2c: per slot, set by sub_0049EC38 when free
     s32 m_34;  // +0x34: count of live users (sub_004942AC adds one)
     u8 m_38;  // +0x38

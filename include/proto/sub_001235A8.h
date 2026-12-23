@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_001235A8_H
 
 #include "types.h"
+#include "HeapNew.h"
 
-void* sub_001235A8(u32 size, void* heap);
+void* sub_001235A8(u32 size, Unk_main_Heap* heap);
 
 #endif

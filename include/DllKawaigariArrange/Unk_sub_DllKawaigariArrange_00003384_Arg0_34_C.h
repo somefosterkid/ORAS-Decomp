@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllKawaigariArrange_00003384_Arg0_34_C {
     u8 pad_0[4];
-    u32 m_4;
+    void *m_4;
 };
 
 #endif

@@ -6,12 +6,12 @@
 
 struct Unk_sub_main_00320AFC_Arg0 {
     u8 pad_0[8];
-    u32 m_8;
+    s32 m_8;
     u8 pad_C[336];
-    u32 m_15c;
-    u32 m_160;
+    s32 m_15c;
+    s32 m_160;
     u8 pad_164[56];
-    u32 m_19c;
+    s32 m_19c;
 };
 
 #endif

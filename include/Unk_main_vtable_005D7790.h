@@ -2,8 +2,8 @@
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005D7790_H
 #define INCLUDE_UNK_MAIN_VTABLE_005D7790_H
 
+#include "nn/nex/StepSequenceJob.h"
 #include "types.h"
-#include "Unk_main_vtable_005D6B90.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005D7790_Poly {
@@ -19,35 +19,15 @@ struct Unk_main_vtable_005D7790_Poly {
 //   base nn::nex::NonCopyable at +0x0
 //   base ...::HttpEventListener at +0x68
 // secondary vptr at +0x68 (vtable code.bin:005D75F0, 6 slots)
-class Unk_main_vtable_005D7790 : public Unk_main_vtable_005D6B90 {
+class Unk_main_vtable_005D7790 : public nn::nex::StepSequenceJob {  // nn::nex::JobSimpleHttpClient
 public:
     virtual ~Unk_main_vtable_005D7790();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
-    virtual void vf11();  // slot 11
-    virtual void vf12();  // slot 12
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1, u32 a2, u32 a3);  // slot 15 (parameters: lower bound from code)
     virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
     virtual void vf17(u32 a1, u32 a2);  // slot 17 (parameters: lower bound from code)
-    u8 unk_20[0x2];
-    u8 m_22;  // +0x22, 1 fn
-    u8 unk_23[0x1d];
-    u32 m_40;  // +0x40, 1 fn
-    u32 m_44;  // +0x44, 1 fn
-    u32 m_48;  // +0x48, 1 fn
-    u8 unk_4C[0x4];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
+    void sub_0026A8A0();  // a step
     u8 unk_5C[0x10];
     u32 m_6c;  // +0x6c, 4 fn
     u8 unk_70[0x8];
@@ -60,7 +40,7 @@ public:
     u32 m_b8;  // +0xb8, 1 fn
     u32 m_bc;  // +0xbc, 1 fn
     u32 m_c0;  // +0xc0, 1 fn
-    f32 m_c4;  // +0xc4, 1 fn
+    u32 m_c4;  // +0xc4, 1 fn
     u8 unk_C8[0x1c];
     u32 m_e4;  // +0xe4, 2 fn
     u32 m_e8;  // +0xe8, 2 fn

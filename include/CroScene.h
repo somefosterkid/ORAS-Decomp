@@ -4,13 +4,14 @@
 
 #include "types.h"
 #include "proto/sub_0011F074.h"
+struct Unk_main_Heap;
 
 // heap allocator (same code as sub_main_0012BAFC), typed with a real heap pointer
 void* CroSceneHeapAlloc(void* heap, u32 size);
 
 struct CroSceneOwner {
     u8 m_00[4];
-    void* m_heap;
+    Unk_main_Heap *m_heap;
 };
 
 struct CroScene {

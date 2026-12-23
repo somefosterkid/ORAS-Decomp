@@ -29,13 +29,13 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllRandomTrade_vtable_00005500();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
-    u8 unk_74[0x42];  // typeinfer: highest offset the code touches
+    u8 unk_74[0x14];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

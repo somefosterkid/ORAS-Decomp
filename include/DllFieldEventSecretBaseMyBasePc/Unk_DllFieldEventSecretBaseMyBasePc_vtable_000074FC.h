@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_6C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly {
@@ -42,7 +43,7 @@ public:
     u8 unk_60[0x4];
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_64;  // +0x64, 2 fn, slots called 0x4
     u8 unk_68[0x4];
-    void * m_6c;  // +0x6c, 1 fn
+    Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_6C *m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
     u8 unk_74[0x4];
     void * m_78;  // +0x78, 2 fn

@@ -3,37 +3,13 @@
 #ifndef NW_GFX_MODEL_G6T888_H
 #define NW_GFX_MODEL_G6T888_H
 #include "types.h"
+#include "nw_gfx_Result.h"
 #include "nw_ut_AllocMoveArray_g6t881.h"
+#include "nw_gfx_ResPtr.h"
+#include "nw_gfx_TextureSettings.h"
+#include "nw_gfx_FragmentLighting_g6t996.h"
 
 namespace nw { namespace gfx {
-
-// value of a self-relative offset field
-template <typename T> inline T *ResOffset(const s32 *field) {
-    return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : 0;
-}
-
-// the same value with the null taken by const reference (g6t921): armcc then keeps the null in a register of its own,
-// which gives the game's moveq rX, rZero selects and its ldr rN, [rM, #K]! field loads (code.bin 0x0030F290)
-template <typename T> inline T *ResOffsetOr(const s32 *field, T *const &none) {
-    return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : none;
-}
-
-// set a self-relative offset field to point at target (0 for none)
-template <typename T> inline void SetResOffset(s32 *field, const T *target) {
-    if (target != 0) {
-        *field = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(field));
-    } else {
-        *field = 0;
-    }
-}
-
-// a self-relative pointer word, as resource tables hold them
-template <typename T> struct ResPtr {
-    s32 m_Offset;
-    T *Get() { return ResOffset<T>(&m_Offset); }
-    T *Ptr() { return ResOffsetOr<T>(&m_Offset, 0); }
-    void Set(const T *target) { SetResOffset(&m_Offset, target); }
-};
 
 struct ResMaterialData;
 struct ResModelData;
@@ -46,7 +22,8 @@ struct ResMeshData {
     s32 m_ShapeOffset;           // +0x0c
     u32 m_10;
     u32 m_14;
-    u8 m_Pad18[0x20 - 0x18];
+    s32 m_ShapeIndex;            // +0x18
+    s32 m_MaterialIndex;         // +0x1c
     s32 m_OwnerModelOffset;      // +0x20
     u8 m_IsVisible;              // +0x24
     u8 m_Pad25[0x2c - 0x25];
@@ -103,22 +80,49 @@ struct ResModelData {
 };
 
 // a shape / material of the model resource: +0x18 holds its flags (shape bit 0, material bit 6: already set up)
+// a shape's bounding box (only the centre behind the type word is read)
+struct ResBoundingBoxData {
+    u32 m_TypeInfo;
+    f32 m_Center[3];             // +0x04
+};
+struct ResPrimitiveSetData {
+    s32 m_RelatedBonesCount;     // +0x00
+    s32 m_RelatedBonesOffset;    // +0x04: table of bone indices
+};
 struct ResShapeData {
     u8 m_Pad00[0x18];
     u32 m_Flags;                 // +0x18
+    s32 m_BoundingBoxOffset;     // +0x1c
+    u8 m_Pad20[0x2c - 0x20];
+    s32 m_PrimitiveSetsCount;    // +0x2c
+    s32 m_PrimitiveSetsOffset;   // +0x30: table of self-relative primitive set pointers
+    ResBoundingBoxData *BoundingBox() { return ResOffset<ResBoundingBoxData>(&m_BoundingBoxOffset); }
+    ResPrimitiveSetData *PrimitiveSet(s32 i) { return ResOffset<ResPtr<ResPrimitiveSetData> >(&m_PrimitiveSetsOffset)[i].Get(); }
 };
-struct ResSceneObjectData;      // any separately allocated resource object (freed one by one, code.bin 0x00317DB0; name guessed)
+// ResSceneObjectData (nw_gfx_ResPtr.h): any separately allocated resource object (freed one by one, code.bin 0x00317DB0; name guessed)
 struct ResMaterialData {
     u8 m_Pad00[0x18];
     u32 m_Flags;                 // +0x18
-    u8 m_Pad1C[0x274 - 0x1C];
-    ResPtr<ResSceneObjectData> m_TextureMappers[3];  // +0x274 (names guessed)
+    s32 m_CoordinatorHash;       // +0x1c: cleared when the texture coordinators change (name guessed)
+    u8 m_Pad20[0x24 - 0x20];
+    MaterialColorData m_Color;                       // +0x24
+    u8 m_Pad100[0x168 - 0x100];
+    s32 m_CoordinatorCount;                          // +0x168: 1..3
+    ResTextureCoordinatorData m_Coordinators[3];     // +0x16c
+    ResPtr<ResTextureMapperData> m_TextureMappers[3];  // +0x274 (names guessed)
     ResPtr<ResSceneObjectData> m_Shader;             // +0x280
     u8 m_Pad284[4];
-    ResPtr<ResSceneObjectData> m_FragmentShader;     // +0x288
+    ResPtr<ResFragmentShaderData> m_FragmentShader;  // +0x288
     u8 m_Pad28C[4];
     s32 m_ShaderParametersCount;                     // +0x290
     s32 m_ShaderParametersOffset;                    // +0x294: table of self-relative pointers
+    u8 m_Pad298[0x2a8 - 0x298];
+    s32 m_2A8;                                       // +0x2a8..: words cleared when the textures change (code.bin 0x00376BB4)
+    s32 m_2AC;
+    s32 m_2B0;
+    s32 m_2B4;
+    u8 m_Pad2B8[0x2c8 - 0x2b8];
+    s32 m_2C8;                                       // +0x2c8
     ResPtr<ResSceneObjectData> *ShaderParameters() { return ResOffset<ResPtr<ResSceneObjectData> >(&m_ShaderParametersOffset); }
 };
 
@@ -141,27 +145,8 @@ struct ResFragmentLightingTableData {
     ResPtr<ResReferenceLookupTableData> m_Distribution1Sampler;  // +0x10
     ResPtr<ResReferenceLookupTableData> m_FresnelSampler;        // +0x14
 };
-struct ResFragmentShaderData {
-    u8 m_Pad00[0x28];
-    ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
-};
 struct ResGraphicsFileData;
 struct ResGraphicsFile { ResGraphicsFileData *m_Data; };
-
-// the builders' result word: bit 31 set = failure (the game ORs it in and tests it as a bit)
-struct Result {
-    Result() : m_Code(0) {}
-    union {
-        u32 m_Code;
-        struct {
-            u32 m_Description : 31;
-            u32 m_IsFailure : 1;
-        } m_Bits;
-    };
-    bool IsFailure() const { return m_Bits.m_IsFailure; }
-    Result &operator|=(Result other) { m_Code |= other.m_Code; return *this; }
-    void SetFailure() { m_Bits.m_IsFailure = 1; }
-};
 
 // a heap object owning one allocator-first array (0x14 bytes: the allocator, then the array)
 template <typename T> class ArrayBuffer {
@@ -253,6 +238,14 @@ public:
     Model *m_Owner;                                               // +0x1c
     u8 m_Pad20[4];
     s32 m_BufferCount;                                            // +0x24
+    u8 m_Pad28[0x30 - 0x28];
+    // the resource each group of settings is written to (m_Res or a buffered copy; names guessed)
+    ResMaterialData *m_ColorRes;                                  // +0x30
+    u8 m_Pad34[0x38 - 0x34];
+    ResMaterialData *m_CoordinatorRes;                            // +0x38
+    ResMaterialData *m_MapperRes;                                 // +0x3c
+    u8 m_Pad40[0x48 - 0x40];
+    ResMaterialData *m_FragmentShaderRes;                         // +0x48
 };
 
 class ParticleSet;

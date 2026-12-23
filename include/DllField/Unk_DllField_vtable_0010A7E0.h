@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A7E0_H
 
 #include "types.h"
+#include "HeapNew.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A7E0_Poly {
@@ -63,7 +64,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1, u32 a2, u32 a3);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    virtual void vf16(u32 a1, void *heap);  // slot 16 (parameters: lower bound from code)
+    virtual void vf16(u32 a1, Unk_main_Heap *heap);  // slot 16 (parameters: lower bound from code)
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19

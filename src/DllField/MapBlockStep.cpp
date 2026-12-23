@@ -41,7 +41,7 @@ void Unk_DllField_vtable_0010A7E0::vf12()
 }
 
 //! DllField:0x000A0D80 Unk_DllField_vtable_0010A7E0::vf16
-void Unk_DllField_vtable_0010A7E0::vf16(u32 a1, void *heap)
+void Unk_DllField_vtable_0010A7E0::vf16(u32 a1, Unk_main_Heap *heap)
 {
     void *mem;
     if (m_6) {

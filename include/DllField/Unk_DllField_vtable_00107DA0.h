@@ -20,8 +20,6 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
-    u8 unk_4[0xc];
-    u8 m_10;  // +0x10, 1 fn
 };
 
 // 32-bit layout: at least 0x11 bytes (highest member seen); allocation sites disagree or are absent

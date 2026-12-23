@@ -1,13 +1,6 @@
 #include "DllField/Unk_Field36.h"
 #include "gdata/DllField.h"
 
-//! DllField:0x00082FE4 f_DllField_00082FE4
-void f_DllField_00082FE4(Unk_F36Src20* a, Unk_F36Out4* out)
-{
-    out->m_val = a->m_20;
-    out->m_flag = 1;
-}
-
 // 00090578: no match yet (compare/CSE shape)
 
 //! DllField:0x00088D3C f_DllField_00088D3C
@@ -72,13 +65,6 @@ bool f_DllField_000A25C4(int x)
     return x == 4 || x == 0x1C || x == 0x23;
 }
 
-//! DllField:0x0008A7D8 f_DllField_0008A7D8
-void f_DllField_0008A7D8(Unk_F36Scale8* a, s32* x, s32* y)
-{
-    f32 u = a->m_mode == 0 ? a->m_c : a->m_alt;
-    *x = (s32)u;
-    *y = (s32)a->m_scale;
-}
 
 //! DllField:0x0009018C f_DllField_0009018C
 void f_DllField_0009018C(Unk_F36State23C* a, u16 v)
@@ -243,20 +229,6 @@ s32 f_DllField_00097560(void* self, u32* args)
     if (e)
         return e->m_s1E;
     sub_0014EA9C(0, 0, 0);
-    return 0;
-}
-
-//! DllField:0x00097CC8 f_DllField_00097CC8
-u32 f_DllField_00097CC8(void* self, u32* args)
-{
-    u16 id = args[1];
-    void* o = sub_003FE92C()->m_obj18;
-    if (!sub_004E46F0(o, id)) {
-        sub_0014EA9C(0, 0, 0);
-        return 0;
-    }
-    sub_00400DA0(o, id);
-    sub_00405D9C(o);
     return 0;
 }
 

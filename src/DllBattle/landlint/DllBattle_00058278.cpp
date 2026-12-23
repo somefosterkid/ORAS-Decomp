@@ -9,7 +9,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBattle_00000508(s32, s32, s32);
+extern "C" void *sub_DllBattle_00000508(void *, s32, s32);
 extern "C" s32 sub_DllBattle_00001020(s32, s32);
 
 extern "C" s32 sub_DllBattle_00064AAC(s32, int, s32 *);

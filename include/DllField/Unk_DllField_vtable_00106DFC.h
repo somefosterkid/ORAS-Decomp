@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
+#include "Unk_main_vtable_005DCCE8.h"
 
 class Unk_DllField_Releasable {
 public:
@@ -21,17 +22,6 @@ struct Unk_DllField_Phase {
     u8 m_flagB;
 };
 
-struct Unk_DllField_ReleaseHolder {
-    Unk_DllField_Releasable* m_ptr;
-    void Reset()
-    {
-        if (m_ptr) {
-            delete m_ptr;
-            m_ptr = 0;
-        }
-    }
-};
-
 class Unk_DllField_vtable_00106DFC {
 public:
     virtual ~Unk_DllField_vtable_00106DFC();
@@ -39,11 +29,16 @@ public:
     virtual void vf3_();  // slot 3 (typeinfer: vtable of 6 slots in the binary)
     virtual void vf4_();  // slot 4 (typeinfer: vtable of 6 slots in the binary)
     virtual void vf5_();  // slot 5 (typeinfer: vtable of 6 slots in the binary)
-    void ReleaseOwned()
+    // Deletes the view and gives back its heap. The destructors (D1, D0) and the update function hold the same code.
+    void ReleaseView()
     {
-        m_owned.Reset();
+        if (m_view) {
+            delete m_view;
+            m_view = 0;
+        }
+        m_heap.sub_00361208();
     }
-    Unk_DllField_ReleaseHolder m_owned;
+    Unk_main_vtable_005DCCE8* m_view;  // +0x4: RTTI app::ui::UIView
     Unk_main_vtable_005DD490 m_heap;
     u8 m_unk20[4];
     Unk_DllField_Phase* m_phase;

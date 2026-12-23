@@ -3,13 +3,14 @@
 #define INCLUDE_UNK_DLLSANGOINTRO_THIS_000036DC_H
 
 #include "types.h"
+struct Unk_DllSangoIntro_this_000036DC_8;
 
 // module DllSangoIntro; 2 functions pass this pointer to each other unchanged (1 unmatched), no vtable/ctor seed:
 //   000036DC 000039B4
 class Unk_DllSangoIntro_this_000036DC {
 public:
     u8 unk_0[0x8];
-    void *m_8;  // 2 fn
+    Unk_DllSangoIntro_this_000036DC_8 *m_8;  // 2 fn
     u32 m_C;  // 1 fn
     u32 m_10;  // 1 fn
     u32 m_14;  // 1 fn

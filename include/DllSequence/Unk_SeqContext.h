@@ -10,6 +10,8 @@ struct Unk_SeqContext {
     void* m_handle;
     u8 m_pad10[0x54 - 0x10];
     Vec3* m_positions;
+    u8 m_pad58[0x80 - 0x58];
+    s32 m_80;  // not 0: the particle command starts at rate 0
 };
 
 #endif

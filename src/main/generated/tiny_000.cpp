@@ -1,5 +1,6 @@
 // written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
 
+#include "Unk_main_ColorEntry.h"
 #include "types.h"
 #include "proto/sub_0011F074.h"
 #include "main/Unk_sub_0010BAF4_Arg0.h"
@@ -1173,12 +1174,10 @@ u32 sub_0011D70C()
     return *(u32 *)(data_006173F0 + 240);
 }
 
-//! 0x0011DA5C sub_0011DA5C
-void sub_0011DA5C(Unk_sub_0011DA5C_Arg0 *a0)
+//! 0x0011DA5C _ZN18Unk_main_ThreeOnesC1Ev
+Unk_main_ThreeOnes::Unk_main_ThreeOnes()
+    : m_0(1), m_4(1), m_8(1)
 {
-    a0->m_0 = 1;
-    a0->m_4 = 1;
-    a0->m_8 = 1;
 }
 
 //! 0x0011ED58 sub_0011ED58
@@ -4405,8 +4404,8 @@ void sub_001FB428(u32 a0, u8 *a1)
     sub_001FB438(a0, ((u32)a1 < 0x40 ? (a1 + 4) : (((u32)a1 < 0x40 ? (a1 + 4) : a1) + 5)));
 }
 
-//! 0x001FBB2C sub_001FBB2C
-void sub_001FBB2C()
+//! 0x001FBB2C _ZN20Unk_main_ClearedPairD1Ev
+Unk_main_ClearedPair::~Unk_main_ClearedPair()
 {
 }
 

@@ -14,3 +14,4 @@ DllBox 000100C4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBox 00010748
 DllBox 0001114C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBox 000122D0  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
+DllBox 00017878  # scope g6t893 as:prev,push or:prev,push

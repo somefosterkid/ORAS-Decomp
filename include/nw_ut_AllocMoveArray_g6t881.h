@@ -210,6 +210,13 @@ public:
             *slot = value;
         }
     }
+    // empty the array: destroy each element (for a plain element type only the counting loop stays), keep the storage
+    void Clear() {
+        for (T *it = m_Elements; it < m_End; ++it) {
+            it->~T();
+        }
+        m_End = m_Elements;
+    }
     s32 Size() const { return static_cast<s32>(m_End - m_Elements); }
     T &operator[](s32 i) { return m_Elements[i]; }
 

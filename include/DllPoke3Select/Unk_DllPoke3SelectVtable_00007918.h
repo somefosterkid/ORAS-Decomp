@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPOKE3SELECTVTABLE_00007918_H
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_00007918_H
 
@@ -6,6 +6,7 @@
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_poke3select_lower_ViewListener.h"
 #include "iface/Unk_iface_app_poke3select_upper_ViewListener.h"
+struct Unk_DllPoke3SelectVtable_00007918_Poly_84;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_00007918_Poly {
@@ -16,6 +17,15 @@ struct Unk_DllPoke3SelectVtable_00007918_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6(u32 a1);
+    u8 pad_4[0xc];
+    u32 m_10;  // +0x10, landlint_m2c owner fold
+    u32 m_14;  // +0x14, landlint_m2c owner fold
+    u8 pad_18[0x64];
+    s32 m_7c;  // +0x7c, landlint_m2c owner fold
+    u8 pad_80[0x4];
+    Unk_DllPoke3SelectVtable_00007918_Poly_84 *m_84;  // +0x84, landlint_m2c owner fold
+    u8 pad_88[0x64];
+    s32 m_ec;  // +0xec, landlint_m2c owner fold
 };
 
 // module DllPoke3Select; vtable of 15 slots
@@ -33,7 +43,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllPoke3SelectVtable_00007918();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -46,8 +56,6 @@ public:
     Unk_DllPoke3SelectVtable_00007918_Poly *m_84;  // +0x84, 4 fn, slots called 0x4
     void * m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 2 fn
-    u8 unk_90[0x25];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

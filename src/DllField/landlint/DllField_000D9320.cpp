@@ -8,13 +8,13 @@ typedef unsigned long long u64;
 
 
 
-extern "C" f32 sub_DllField_00090560(s32);
+extern "C" f32 sub_DllField_00090560(FieldEvActor *);
 
 
 extern "C" f32 sub_DllField_000D9320(Unk_DllField_vtable_00107254 *arg0) {
     if (sub_DllField_00000BD0(arg0->m_c) == 0) {
         return 0.0f;
     }
-    s32 afret0 = sub_DllField_00000BD0(arg0->m_c);
+    FieldEvActor *afret0 = sub_DllField_00000BD0(arg0->m_c);
     return sub_DllField_00090560(afret0);
 }

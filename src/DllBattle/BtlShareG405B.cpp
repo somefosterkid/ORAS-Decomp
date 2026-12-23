@@ -227,14 +227,14 @@ extern "C" s32 sub_DllBattle_000013C0(u32 a0);
 extern "C" s32 sub_DllBattle_000015F0(u32 a0, s32 a1, s32 a2);
 extern "C" s32 sub_DllBattle_00001600(u32 a0, s32 a1, s32 a2);
 extern "C" s32 sub_DllBattle_000016B0(void* a0, s32 a1, s32 a2, s32 a3);
-extern "C" s32 sub_DllBattle_00001718(s32 a0, void* a1, s32 a2, s32 a3, s32 a4, s32 a5);
+extern "C" s32 sub_DllBattle_00001718(s32 a0, void* a1, s32 a2, void *a3, s32 a4, s32 a5);
 extern "C" s32 sub_DllBattle_00001728(void* a0, s32 a1, s32 a2, s32 a3);
 extern "C" s32 sub_DllBattle_00056268(void* a0);
 extern "C" s32 sub_DllBattle_00056910(void* a0, s32 a1);
 
 //! DllBattle:0x00098FA4 sub_DllBattle_00098FA4
 extern "C" void sub_DllBattle_00098FA4(u8 *arg0, u8 *arg1) {
-    s32 temp_r6;
+    void *temp_r6;
     s32 var_r0;
     s32 var_r5;
 
@@ -246,7 +246,7 @@ extern "C" void sub_DllBattle_00098FA4(u8 *arg0, u8 *arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x100) != 0) {
         _ZdlPv(sub_DllBattle_000013C0(M2C_FIELD(arg0, u32 *, 0x100)));
     }
-    temp_r6 = M2C_FIELD(arg0, s32 *, 0xC);
+    temp_r6 = M2C_FIELD(arg0, void **, 0xC);
     if ((M2C_FIELD(arg0, u8 *, 0xD5) != 0) && (M2C_FIELD(arg0, u8 *, 0xD7) == 0) && (M2C_FIELD(arg0, u8 *, 0xD6) != 0)) {
         if (M2C_FIELD(arg0, u8 *, 0xD9) != 0) {
             var_r5 = 1;

@@ -13,7 +13,7 @@ typedef unsigned long long u64;
 #include "main/sub_main_00153318.h"
 
 #include "proto/sub_main_00168A28.h"
-extern "C" s32 sub_main_00168EF0(s32, u32, int);
+extern "C" s32 sub_main_00168EF0(void *, u32, void *);
 
 
 

@@ -2,15 +2,9 @@
 #define UNK_MAIN_VTABLE_005DD0E4_H
 
 #include "types.h"
+#include "main/Unk_0014D580.h"
 
-// the object a view hands out; its +4 is the handle sub_0014D580 works on (guess)
 struct Unk_DllField_vtable_00107604;  // classgrow: pointee of a member
-class Unk_0014D580 {
-public:
-    u8 m_unk0[4];
-    void *m_handle;  // +0x4
-    void sub_0014D580(u32 id);
-};
 
 // one row (36 bytes) of the table of ids at data_0057B4D8 (guess: nine ids)
 struct Unk_main_vtable_005DD0E4_Row {
@@ -48,7 +42,7 @@ public:
 
     u8 m_unk4[0x1a8 - 4];
     Unk_DllField_vtable_00107604 *m_1a8;  // classgrow: game access sites: was void *
-    u32 m_1ac;
+    Unk_0014D580 *m_1ac;
     u32 m_1b0;
 
     void sub_0034AB24(int row);

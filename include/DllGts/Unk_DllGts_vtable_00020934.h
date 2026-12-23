@@ -2,6 +2,7 @@
 #ifndef INCLUDE_UNK_DLLGTS_VTABLE_00020934_H
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020934_H
 
+#include "DllGts/Unk_DllGts_ViewListener.h"
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
@@ -27,12 +28,12 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllGts_vtable_00020934();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
+    virtual bool Command(s32 id);  // slot 12: overrides Unk_iface_app_ui_UIInputListener (its slot 2)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
@@ -44,7 +45,7 @@ public:
     u32 m_88;  // +0x88, 1 fn
     u8 m_8c;  // +0x8c, 1 fn
     u8 unk_8D[0x3];
-    u32 m_90;  // +0x90, 1 fn
+    Unk_DllGts_ViewListener *m_90;  // +0x90
     u8 unk_94[0x4];
     Unk_DllGts_vtable_00020934_Poly *m_98;  // +0x98, 2 fn, slots called 0x4
     Unk_DllGts_vtable_00020934_Poly *m_9c;  // +0x9c, 4 fn, slots called 0x4

@@ -52,8 +52,7 @@ public:
     void * m_78;  // +0x78, 2 fn
     u8 unk_7C[0xc];
     u8 m_88;  // +0x88, 1 fn
-    u8 unk_89[0x2c];
-    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_89[0x3];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

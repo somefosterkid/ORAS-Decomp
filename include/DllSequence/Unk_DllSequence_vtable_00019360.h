@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
+struct Unk_DllSequence_vtable_00019360_C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSequence_vtable_00019360_Poly {
@@ -29,7 +30,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x8];
-    void * m_c;  // +0xc, 4 fn
+    Unk_DllSequence_vtable_00019360_C *m_c;  // +0xc, 4 fn
     void *m_10;  // +0x10, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_14[0x4];
     u32 m_18;  // +0x18, 2 fn

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00106CA4_H
 
 #include "types.h"
+struct Unk_DllField_vtable_00106CA4_4;
 
 
 // module DllField; vtable of 2 slots
@@ -11,7 +12,7 @@ class Unk_DllField_vtable_00106CA4 {
 public:
     Unk_DllField_vtable_00106CA4();  // ctor DllField:00008D4C
     virtual ~Unk_DllField_vtable_00106CA4();  // slots 0,1
-    u32 m_4;  // +0x4, 1 fn
+    Unk_DllField_vtable_00106CA4_4 *m_4;  // +0x4, 1 fn
     u32 m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0x10];

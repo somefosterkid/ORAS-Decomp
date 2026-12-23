@@ -36,7 +36,7 @@ public:
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)
+    virtual bool InputState(void *src, bool busy);  // slot 12: overrides Unk_DllGameSync_UIInputListener (its slot 0)
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15(u32 a1, u32 a2, u32 a3);  // slot 15 (parameters: lower bound from code)
@@ -44,7 +44,7 @@ public:
     virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
     virtual void vf18(u32 a1, u32 a2);  // slot 18 (parameters: lower bound from code)
     virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
-    virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
+    virtual void PGLConnectorListener_vf13(u32 a1, u32 a2, u32 a3);  // slot 20: overrides Unk_DllGameSync_PGLConnectorListener (its slot 13)
     u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 2 fn
     u32 m_30;  // +0x30, 1 fn

@@ -6,9 +6,10 @@
 #include "DllField/Unk_FieldEffectTarget.h"
 
 // A field effect command object (name and fields are guesses; offsets are the game's).
+struct FieldGameSys;
 class Unk_FieldEffectCmd {
 public:
-    void* m_0;
+    FieldGameSys* m_0;
     u8 m_unk04[6];
     u8 m_a;
     u8 m_b;

@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (g6t1180), do not re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DBA74_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DBA74_H
 
 #include "types.h"
+#include "nw_gfx_SceneObject.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DBA74_Poly {
@@ -15,10 +16,13 @@ struct Unk_main_vtable_005DBA74_Poly {
 // module code.bin; vtable of 3 slots
 // RTTI: ...::SceneEnvironmentSetting
 //   base nw::gfx::SceneObject at +0x0
-class Unk_main_vtable_005DBA74 {
+// the type info object slot 2 returns
+extern "C" const nw::ut::RuntimeTypeInfo data_0062B120;
+class Unk_main_vtable_005DBA74 : public nw::gfx::SceneObject {
 public:
     virtual ~Unk_main_vtable_005DBA74();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
+    static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B120; }
     u8 unk_4[0x8];
     void *m_c;  // fieldinfer: +0xc, 1 fn (asm)
     void *m_10;  // fieldinfer: +0x10, 1 fn (asm)

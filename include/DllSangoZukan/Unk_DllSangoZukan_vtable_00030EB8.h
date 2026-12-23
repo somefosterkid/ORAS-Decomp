@@ -75,10 +75,7 @@ public:
     u8 m_66;  // +0x66, classgrow: game access sites
     u8 m_67;  // +0x67, classgrow: game access sites
     u8 m_68;  // +0x68, 1 fn
-    u8 unk_69[0x33];
-    f32 m_9c;  // +0x9c, 1 fn
-    u8 unk_A0[0x24];
-    void *m_c4;  // +0xc4, 1 fn
+    u8 unk_69[0x3];
 };
 
 // 32-bit build: the object is at least 0xc8 bytes (highest member seen).

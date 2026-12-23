@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DDC4C.h"
+#include "DllUSGymFlight/GymFlightGrid.h"
 
 
 // module DllUSGymFlight; vtable of 14 slots
@@ -31,12 +32,14 @@ public:
     u32 m_14;  // +0x14, 3 fn
     u8 m_18;  // +0x18, 3 fn
     u8 m_19;  // +0x19, 2 fn
-    u8 unk_1A[0x1e];
+    u8 unk_1A[0x2];
+    void *m_1c[1];  // +0x1c, landlint_m2c owner fold, count unknown (indexed)
+    u8 unk_20[0x18];
     Unk_main_vtable_005DDC4C m_38;  // +0x38: member object (gfl::grp::g3d::H3dResSkeletalAnim); the destructor destroys it
-    u8 unk_48[0x70];
+    GymFlightBlock m_48[7];  // +0x48
     void * m_b8;  // +0xb8, 3 fn
     u32 m_bc;  // +0xbc, 3 fn
-    u32 m_c0;  // +0xc0, 2 fn
+    s32 m_c0;  // +0xc0, 2 fn
     s16 m_c4;  // +0xc4, 1 fn
     u16 m_c6;  // +0xc6, 1 fn
     u32 m_c8;  // +0xc8, 2 fn

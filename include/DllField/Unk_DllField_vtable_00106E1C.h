@@ -2,7 +2,7 @@
 #define DLLFIELD_UNK_DLLFIELD_VTABLE_00106E1C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 #include "DllField/Unk_DllField_vtable_00106DFC.h"
 
 // Second polymorphic base at +0x74 (RTTI: app::ui::UIInputListener; 7 slots in the derived classes' secondary
@@ -11,7 +11,7 @@
 // _ZThn116_ thunks (DllField:0x000E90A4 for 106E1C).
 class Unk_DllField_Interface74 {
 public:
-    virtual void if0();
+    virtual bool InputState(void *src, bool busy);  // slot 0
     virtual void if1();
     virtual bool Command(s32 id);  // slot 2
     virtual void if3();
@@ -20,11 +20,10 @@ public:
     virtual bool Poll(void* src);  // slot 6
 };
 
-class Unk_DllField_vtable_00106E1C : public Unk_main_vtable_005DCC40, public Unk_DllField_Interface74 {
+class Unk_DllField_vtable_00106E1C : public Unk_main_vtable_005DCCE8, public Unk_DllField_Interface74 {
 public:
     virtual ~Unk_DllField_vtable_00106E1C();
-    virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();

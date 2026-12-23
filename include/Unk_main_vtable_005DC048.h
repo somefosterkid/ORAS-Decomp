@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC048_H
 
 #include "types.h"
+struct Unk_main_vtable_005DC048_104;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DC048_Poly {
@@ -63,7 +64,7 @@ public:
     f32 m_3c;  // +0x3c, 1 fn
     f32 m_40;  // +0x40, 1 fn
     f32 m_44;  // +0x44, 1 fn
-    u8 unk_48[0x4];
+    f32 m_48;  // +0x48
     f32 m_4c;  // fieldinfer: +0x4c, 1 fn (asm)
     f32 m_50;  // +0x50, 1 fn
     f32 m_54;  // +0x54, 1 fn
@@ -84,14 +85,14 @@ public:
     u8 m_b7;  // +0xb7, 4 fn
     u32 m_b8;  // +0xb8, 1 fn
     u8 unk_BC[0x18];
-    u32 m_d4;  // +0xd4, 5 fn
+    u8 *m_d4;  // +0xd4, 5 fn
     u32 m_d8;  // +0xd8, 1 fn
     u32 m_dc;  // +0xdc, 1 fn
     void *m_e0;  // +0xe0, 2 fn  // fieldinfer: was u32, 6 fn (asm)
     f32 m_e4;  // +0xe4, 3 fn
     f32 m_e8;  // +0xe8, 3 fn
-    u32 m_ec;  // +0xec, 2 fn
-    u32 m_f0;  // +0xf0, 2 fn
+    f32 m_ec;  // +0xec, 2 fn
+    f32 m_f0;  // +0xf0, 2 fn
     u32 m_f4;  // +0xf4, 2 fn
     u16 m_f8;  // +0xf8, 4 fn
     u16 m_fa;  // +0xfa, 5 fn
@@ -100,7 +101,7 @@ public:
     u8 m_fe;  // +0xfe, 1 fn
     u8 unk_FF[0x1];
     Unk_main_vtable_005DC048_Poly *m_100;  // +0x100, 6 fn, slots called 0x0
-    void * m_104;  // +0x104, 5 fn
+    Unk_main_vtable_005DC048_104 *m_104;  // +0x104, 5 fn
 };
 
 // 32-bit layout: at least 0x108 bytes (highest member seen); allocation sites disagree or are absent

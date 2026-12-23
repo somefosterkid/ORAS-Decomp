@@ -1,5 +1,6 @@
 //! DllBattle:0x0005A35C sub_DllBattle_0005A35C
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "proto/sub_DllBattle_00000828.h"
 #include "DllBattle/sub_DllBattle_0007A934.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -85,13 +86,13 @@ typedef s64 M2C_UNK64;
 
 
 //! DllBattle:0x0005A35C sub_DllBattle_0005A35C
-extern "C" s32 sub_DllBattle_0005A35C(s32 *arg0) {
+extern "C" s32 sub_DllBattle_0005A35C(Unk_DllBattle_PokeParam *arg0) {
     s32 var_r0;
 
-    if (sub_DllBattle_00000828(*arg0, 2) != 0) {
+    if (sub_DllBattle_00000828(arg0->m_0, 2) != 0) {
         return 0;
     }
-    s32* a_97 = arg0;
+    Unk_DllBattle_PokeParam *a_97 = arg0;
     var_r0 = sub_DllBattle_0007A934(a_97, 0xD);
     if (var_r0 != 0) {
         var_r0 = 1;

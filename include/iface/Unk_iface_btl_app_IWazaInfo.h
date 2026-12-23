@@ -6,8 +6,9 @@
 #define INCLUDE_IFACE_UNK_IFACE_BTL_APP_IWAZAINFO_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 
-class Unk_iface_btl_app_IWazaInfo {
+class Unk_iface_btl_app_IWazaInfo : public Unk_DllBattle_vtable_000E5E8C {
 public:
     virtual ~Unk_iface_btl_app_IWazaInfo() {}  // slots 0,1
     virtual void vf2() = 0;  // slot 2

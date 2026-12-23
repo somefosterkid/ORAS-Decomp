@@ -1,18 +1,18 @@
 #include "types.h"
 #include "DllBattle/BtlDamageApply.h"
 
-static void SubtractHp(u32 hp, u32 a, BtlDamageMon *mon)
+static void SubtractHp(u32 hp, u32 a, Unk_DllBattle_PokeParam *mon)
 {
     if (hp > a) {
         mon->m_10 = hp - a;
     } else {
         mon->m_10 = 0;
-        sub_003B4B88(mon->m_00);
+        sub_003B4B88(mon->m_0);
     }
 }
 
 //! DllBattle:0x0006D748 f_DllBattle_0006D748
-void f_DllBattle_0006D748(BtlDamageSideCtx *ctx, BtlDamageMon *mon, u32 amount, int heal)
+void f_DllBattle_0006D748(BtlDamageSideCtx *ctx, Unk_DllBattle_PokeParam *mon, u32 amount, int heal)
 {
     int heal_c = heal;
     if (sub_001DBCF4(ctx->m_04->m_10, 4) != 0) {

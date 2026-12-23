@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLPOROCCASE_VTABLE_0001098C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "main/Unk_004C4E10.h"
 #include "main/Unk_004C4E08.h"
@@ -41,11 +41,11 @@ struct Unk_DllPorocCase_vtable_0001098C_Poly {
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
 // RTTI: ...::View_Lower_Event
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
-class Unk_DllPorocCase_vtable_0001098C : public Unk_main_vtable_005DCC40 {
+class Unk_DllPorocCase_vtable_0001098C : public Unk_main_vtable_005DCCE8 {
 public:
     Unk_DllPorocCase_vtable_0001098C(u32 a1, u32 a2);  // ctor DllPorocCase:00001148
     virtual ~Unk_DllPorocCase_vtable_0001098C();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -53,8 +53,6 @@ public:
     Unk_main_vtable_005DD490 m_74;  // +0x74
     u8 unk_8C[0xc];
     void * m_98;  // +0x98, 1 fn
-    u8 unk_9C[0x19];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation size 0x80 is smaller than the members seen

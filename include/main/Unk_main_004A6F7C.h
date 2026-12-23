@@ -1,6 +1,7 @@
 #ifndef UNK_MAIN_004A6F7C_H
 #define UNK_MAIN_004A6F7C_H
 #include "types.h"
+struct Unk_main_Heap;
 
 class Unk_main_004A6F7C_Heap {
 public:
@@ -29,7 +30,7 @@ public:
     virtual void vf28();
     virtual void vf2C();
     virtual void vf30();
-    virtual void* GetHeap();
+    virtual Unk_main_Heap *GetHeap();
 };
 
 struct Unk_main_004A6F7C_Data {

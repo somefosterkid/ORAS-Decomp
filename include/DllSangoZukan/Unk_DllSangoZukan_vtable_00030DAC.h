@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030DAC_H
 
 #include "types.h"
+#include "HeapNew.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoZukan_vtable_00030DAC_Poly {
@@ -66,7 +67,7 @@ public:
     virtual void vf16();  // slot 16
     u8 m_4;  // +0x4, 13 fn
     u8 unk_5[0x3];
-    void* m_8;  // +0x8, 3 fn
+    Unk_main_Heap* m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 3 fn
     f32 m_10;  // +0x10, 2 fn
     f32 m_14;  // +0x14, 2 fn
@@ -89,8 +90,6 @@ public:
     u32 m_4c;  // +0x4c, 3 fn
     f32 m_50;  // +0x50, 2 fn
     f32 m_54;  // +0x54, 2 fn
-    u8 unk_58[0x5d4];
-    void * m_62c;  // +0x62c, 1 fn
 };
 
 // 32-bit layout: at least 0x630 bytes (highest member seen); allocation sites disagree or are absent

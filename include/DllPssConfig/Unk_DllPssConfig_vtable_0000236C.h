@@ -6,18 +6,17 @@
 
 // The same layout as Unk_DllField_vtable_00106E1C (written by tools/g6/genfamily.py --classes:
 // a family sibling's class, its functions matched with this class's values).
-class Unk_DllPssConfig_vtable_0000236C : public Unk_main_vtable_005DCC40, public Unk_DllField_Interface74 {
+class Unk_DllPssConfig_vtable_0000236C : public Unk_main_vtable_005DCCE8, public Unk_DllField_Interface74 {
 public:
     virtual ~Unk_DllPssConfig_vtable_0000236C();
-    virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11(u32 a1, u32 a2);
     virtual bool Command(s32 id);  // slot 12: the override of Unk_DllField_Interface74::Command (its slot 2)
     virtual bool Poll(void* src);  // slot 13: the override of Unk_DllField_Interface74::Poll (its slot 6)
-    virtual void vf14(u32 a1, u32 a2);
+    virtual bool InputState(void *src, bool busy);  // slot 14: overrides Unk_DllField_Interface74 (its slot 0)
     u8 m_78;  // +0x78, Poll's busy flag (DllPssConfig:0x00000B6C)
     u8 m_79;  // +0x79, Poll: a selection is active
     u8 m_7a;  // +0x7A, Poll: the selected item (0..6)

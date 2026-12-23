@@ -24,8 +24,7 @@ struct Unk_main_vtable_005DCD20 {
     void *m_24;   // +0x24 [ldr]  // fieldinfer: was u32, 1 fn (asm)
     u8 m_28;  // +0x28, classgrow: game access sites
     u8 m_29;   // +0x29 [strb]
-    u8 unk_2a[0x1e];
-    u32 m_48;   // +0x48 [ldr]
+    u8 unk_2a[0x2];
 };
 
 #endif

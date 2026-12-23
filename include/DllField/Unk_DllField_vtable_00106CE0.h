@@ -14,7 +14,7 @@ struct Unk_DllField_vtable_00106CE0 {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -52,7 +52,6 @@ struct Unk_DllField_vtable_00106CE0 {
     f32 m_98;  // +0x98, classgrow: game access sites
     u32 m_9c;  // +0x9c, classgrow: game access sites
     void *m_a0;  // +0xa0, classgrow: game access sites
-    u8 unk_A4[0x12];
 };
 
 #endif

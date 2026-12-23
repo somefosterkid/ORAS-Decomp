@@ -11,7 +11,9 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_main_vtable_005DEB54)
 class Unk_main_vtable_005DEB2C : public Unk_main_vtable_005DEB54 {
 public:
+    explicit Unk_main_vtable_005DEB2C(const Unk_main_vtable_005DE994 &src) : Unk_main_vtable_005DEB54(m_c, sizeof(m_c)) { Assign(src); }
     virtual ~Unk_main_vtable_005DEB2C();  // slots 0,1
+    char m_c[0x80];  // +0xc the storage
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

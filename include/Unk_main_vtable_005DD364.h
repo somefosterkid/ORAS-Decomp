@@ -38,7 +38,7 @@ public:
 
     u8 m_unk4[0x1a8 - 4];
     Unk_DllField_vtable_00107604 *m_1a8;  // classgrow: game access sites: was void *
-    u32 m_1ac;
+    Unk_0014D580 *m_1ac;
     u32 m_1b0;
 
     void sub_00354714(int row);

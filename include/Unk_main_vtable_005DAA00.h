@@ -17,6 +17,12 @@ struct Unk_main_vtable_005DAA00_Poly {
 class Unk_main_vtable_005DAA00 : public Unk_main_vtable_005D6B90 {
 public:
     virtual ~Unk_main_vtable_005DAA00();  // slots 0,1
+    u8 unk_8[0x4];
+    void *m_c;
+    void *m_10;
+    void *m_14;
+    void *m_18;
+    u32 m_1c;
     u8 unk_20[0x80];
     Unk_main_vtable_005DAA00_Poly *m_a0;  // +0xa0, 1 fn, slots called 0x4
     u8 unk_A4[0x2c];

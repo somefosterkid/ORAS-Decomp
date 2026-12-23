@@ -29,11 +29,11 @@ public:
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual void UiEvent0(s32 choice);  // slot 5: overrides Unk_DllBattleMatch_BattleMatchUIListener (its slot 0)
+    virtual void UiEvent1();  // slot 6: overrides Unk_DllBattleMatch_BattleMatchUIListener (its slot 1)
     virtual void vf7();  // slot 7
-    virtual void vf8(u32 a1);  // slot 8 (parameters: lower bound from code)
-    virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
+    virtual void Community1(const Unk_DllBattleMatch_CommunityList *list);  // slot 8: overrides Unk_DllBattleMatch_NexCommunityListener (its slot 1)
+    virtual void Community3(const u32 *id);  // slot 9: overrides Unk_DllBattleMatch_NexCommunityListener (its slot 3)
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11();  // slot 11
     virtual void vf12(u32 a1, u32 a2);  // slot 12 (parameters: lower bound from code)

@@ -1,0 +1,13 @@
+//! DllField:0x000E13B8 sub_DllField_000E13B8
+#include "types.h"
+#include "DllField/FieldEvActor.h"
+
+#include "proto/sub_DllField_00000BD0.h"
+
+extern "C" void sub_DllField_000E13B8(void *self, FieldCmdCtx *ctx)
+{
+    FieldEvActor *actor = sub_DllField_00000BD0(ctx->m_00);
+    if (actor != 0) {
+        actor->SetMotionFrame(0);
+    }
+}

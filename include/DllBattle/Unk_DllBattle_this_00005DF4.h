@@ -10,7 +10,8 @@ class Unk_DllBattle_this_00005DF4 {
 public:
     u16 m_0;  // 1 fn
     u8 m_2;  // 1 fn
-    u8 m_3;  // 2 fn
+    u8 m_3lo : 4;  // 2 fn; +0x3, bit fields (0007A180 clears the high nibble)
+    u8 m_3hi : 4;
     u32 m_4;  // 1 fn
     u32 m_8;  // 1 fn
     u32 m_C;  // 1 fn

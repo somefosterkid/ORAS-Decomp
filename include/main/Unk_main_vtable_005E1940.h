@@ -2,6 +2,7 @@
 #define MAIN_UNK_MAIN_VTABLE_005E1940_H
 
 #include "types.h"
+#include "main/Unk_main_004A0F50.h"
 #include "DllBattleVideoPlayer/Slots.h"
 
 // The class and its fields are guesses: only the offsets are the game's.
@@ -104,6 +105,7 @@ public:
     void sub_00495ADC(u32 on);   // slot 14
     s32 sub_00495B54(s32 index);   // slot 36
     s32 sub_00495C58(s32 id, s32 nth);   // slot 33
+    s32 sub_00495DF0(s32 id);   // counts the records with this id
     s32 sub_004964EC(s32 id, s32 nth);   // slot 35
     Unk_main_005E1940_Device* GetDevice();
     void sub_00497610();
@@ -160,7 +162,8 @@ public:
 
 Unk_main_005E17F0_Buffer sub_0049EF14();
 // g6t912: the record queries of sub_00497610 (outputs through pointers; names are guesses)
-void sub_0049958C(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, u32 zero2);
+// the last argument is a 16-word record passed by value (all zero)
+void sub_0049958C(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, Unk_004A0F50_Params params);
 void sub_00499328(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** list, s32* a, s32* b);
 #include "proto/sub_0038B600.h"
 #include "proto/sub_0038B928.h"

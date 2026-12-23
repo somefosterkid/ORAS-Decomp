@@ -207,7 +207,7 @@ u32 sub_00451364(u32);
 u32 sub_004513E8(u32);
 u32 sub_004517E8(u32);
 u32 sub_00451A1C(u32);
-u32 sub_00139DA4(u32);
+#include "proto/sub_00139DA4.h"
 u32 sub_0014EA9C(u32, u32, u32);
 u32 sub_00139A34(u32);
 u32 sub_00459B78(u32, u32, u32, u32);
@@ -1036,7 +1036,7 @@ void sub_00451A14(Unk_sub_00451A14_Arg0 *a0)
 }
 
 //! 0x004521C8 sub_004521C8
-u32 sub_004521C8(Unk_sub_004521C8_Arg0 *a0)
+void *sub_004521C8(Unk_sub_004521C8_Arg0 *a0)
 {
     if (a0->m_4 == 0) {
         return a0->m_4;

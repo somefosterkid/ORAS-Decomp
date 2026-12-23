@@ -14,7 +14,7 @@ s32 Unk_DllBattle_ActHost::runAction(u32 a, u32 b, s32 c) {
     if (t1->m_84[a_c] == 0) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
-    Unk_DllBattle_ActSlot* sa = t1->m_84[a];
+    Unk_DllBattle_PokeParam* sa = t1->m_84[a];
     Unk_DllBattle_ActTable* t2 = m_8;
     if (b >= 24) {
         sub_DllBattle_000003A8(0, 0, 0);
@@ -22,7 +22,7 @@ s32 Unk_DllBattle_ActHost::runAction(u32 a, u32 b, s32 c) {
     if (t2->m_84[b] == 0) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
-    Unk_DllBattle_ActSlot* sb = t2->m_84[b];
+    Unk_DllBattle_PokeParam* sb = t2->m_84[b];
     m_1080 = m_1080 + 1;
     if (sb->m_1b & 0x40) {
         sb = f_DllBattle_00079530(m_4, m_8, sb);

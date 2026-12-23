@@ -19,7 +19,7 @@ bool Unk_DllPssMessageWindow_vtable_00002264::Poll(void* src)
         case 9:
             if (sub_DllPssMessageWindow_00000220(src, 0x60, 0)) {
                 if (!m_93) {
-                    sub_DllPssMessageWindow_00000228(Unk_main_vtable_005DCC40::m_owned, 0);
+                    sub_DllPssMessageWindow_00000228(m_10, 0);
                 }
                 return false;
             }
@@ -41,23 +41,21 @@ bool Unk_DllPssMessageWindow_vtable_00002264::Poll(void* src)
 }
 
 //! DllPssMessageWindow:0x00000AEC _ZN39Unk_DllPssMessageWindow_vtable_000022647CommandEi
+//! DllPssMessageWindow:0x00001C14 _ZThn116_N39Unk_DllPssMessageWindow_vtable_000022647CommandEi
 bool Unk_DllPssMessageWindow_vtable_00002264::Command(s32 id)
 {
-    Unk_DllField_Releasable* l = m_7c;
-    if (l) {
+    if (m_7c) {
         switch (id) {
         case 0:
         case 0x30:
-            l->vf1();
+            m_7c->vf1();
             return false;
-        case 0x1c: {
-            u8 mode = m_80;
-            if (mode == 3 || mode == 4 || mode == 6 || mode == 8) {
-                l->vf0();
+        case 0x1c:
+            if (m_80 == 3 || m_80 == 4 || m_80 == 6 || m_80 == 8) {
+                m_7c->vf0();
                 return false;
             }
             break;
-        }
         }
     }
     return true;

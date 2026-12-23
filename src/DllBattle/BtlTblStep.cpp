@@ -4,15 +4,15 @@
 #include "proto/sub_DllBattle_00063DCC.h"
 #include "gdata/DllBattle/DllBattle_BtlTblStep.h"
 
-extern "C" void sub_DllBattle_00000A00(s32, s32);
-extern "C" s32 sub_DllBattle_00000A08(s32);
+extern "C" void sub_DllBattle_00000A00(Unk_main_vtable_005DE89C *, s32);
+extern "C" s32 sub_DllBattle_00000A08(Unk_main_vtable_005DE89C *);
 extern "C" void sub_DllBattle_000015E8(void *, u32, u32);
 extern "C" void sub_DllBattle_000015F8(void *, u32, u32);
 extern "C" s32 sub_DllBattle_00001618(void *, s32);
 extern "C" void sub_DllBattle_00001658(void *, u32, u32, s32);
 extern "C" void sub_DllBattle_00058344(Unk_DllBattle_TblStep *, u32, u32, s32, s32);
-extern "C" void sub_DllBattle_000583B8(Unk_DllBattle_TblStep *, s32, u32, u32, s32);
-extern "C" s32 sub_DllBattle_00063F7C(void *);
+extern "C" void sub_DllBattle_000583B8(Unk_DllBattle_TblStep *, s32, u32, u32, Unk_main_vtable_005DE89C *);
+extern "C" Unk_main_vtable_005DE89C *sub_DllBattle_00063F7C(void *);
 
 static void RequireCtl(Unk_DllBattle_TblStep* p);
 //! DllBattle:0x000554C8 sub_DllBattle_000554C8
@@ -29,7 +29,7 @@ extern "C" void sub_DllBattle_000554C8(Unk_DllBattle_TblStep *p, s32 i) {
         sub_DllBattle_000015E8(p->m_04, p->m_e4, r->m_0c);
         return;
     }
-    s32 w = sub_DllBattle_00063F7C(v);
+    Unk_main_vtable_005DE89C *w = sub_DllBattle_00063F7C(v);
     sub_DllBattle_000015F8(p->m_04, p->m_e4, r->m_04);
     sub_DllBattle_000015F8(p->m_04, p->m_e4, r->m_08);
     sub_DllBattle_000015F8(p->m_04, p->m_e4, r->m_0c);
@@ -54,7 +54,7 @@ extern "C" void sub_DllBattle_0005598C(Unk_DllBattle_TblStep *p, s32 i) {
         sub_DllBattle_000015E8(p->m_04, p->m_e4, r->m_0c);
         return;
     }
-    s32 w = sub_DllBattle_00063F7C(v);
+    Unk_main_vtable_005DE89C *w = sub_DllBattle_00063F7C(v);
     sub_DllBattle_000015F8(p->m_04, p->m_e4, r->m_04);
     sub_DllBattle_000015F8(p->m_04, p->m_e4, r->m_08);
     sub_DllBattle_000015F8(p->m_04, p->m_e4, r->m_0c);

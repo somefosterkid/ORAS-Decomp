@@ -4,9 +4,9 @@
 u32 f_DllBattle_00071668(u8 key);
 u32 f_DllBattle_0006B618(u32 key, u32 val);
 void f_DllBattle_00050DC0(u32 key, u32 val);
-Unk_DllBattle_FlagTable* f_DllBattle_00058C4C(u32 a, u32 b);
-bool f_DllBattle_0005BCEC(Unk_DllBattle_FlagTable* t, u32 i);
-u32 f_DllBattle_0007A934(Unk_DllBattle_FlagTable* t, u32 i);
+Unk_DllBattle_PokeParam* f_DllBattle_00058C4C(u32 a, u32 b);
+bool f_DllBattle_0005BCEC(Unk_DllBattle_PokeParam* t, u32 i);
+u32 f_DllBattle_0007A934(Unk_DllBattle_PokeParam* t, u32 i);
 
 //! DllBattle:0x000C9430 f_DllBattle_000C9430
 void f_DllBattle_000C9430(u32 a, u32 b, u32 c)

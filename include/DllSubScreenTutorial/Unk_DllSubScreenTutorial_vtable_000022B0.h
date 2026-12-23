@@ -5,11 +5,12 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllSubScreenTutorial/Unk_DllSubScreenTutorial_UIInputListener.h"
+struct Unk_DllSubScreenTutorial_vtable_000022B0_98;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSubScreenTutorial_vtable_000022B0_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
 };
@@ -30,7 +31,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllSubScreenTutorial_vtable_000022B0();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -48,11 +49,11 @@ public:
     u8 m_94;  // +0x94, 1 fn
     u8 m_95;  // +0x95, classgrow: game access sites
     u8 unk_96[0x2];
-    void *m_98;  // +0x98, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
+    Unk_DllSubScreenTutorial_vtable_000022B0_98 *m_98;  // +0x98, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
     u8 m_9c;  // +0x9c, 1 fn
     s8 m_9d;  // +0x9d, classgrow: game access sites
-    u8 unk_9E[0x17];
-    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_9E[0x2];
+    u8 pad_A0[0x1];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation size 0xa0 is smaller than the members seen

@@ -3,9 +3,10 @@
 #define INCLUDE_PROTO_F_DLLBATTLE_00075DB4_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
-struct Unk_DllBattle_FlagTable;
+struct Unk_DllBattle_PokeParam;
 
-bool f_DllBattle_00075DB4(Unk_DllBattle_FlagTable* t, u32 i);
+bool f_DllBattle_00075DB4(Unk_DllBattle_PokeParam* t, u32 i);
 
 #endif

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A998_H
 
 #include "types.h"
+struct Unk_DllField_vtable_0010A998_4;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A998_Poly {
@@ -33,7 +34,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
-    void *m_4;  // fieldinfer: +0x4, 20 fn (asm)
+    Unk_DllField_vtable_0010A998_4 *m_4;  // fieldinfer: +0x4, 20 fn (asm)
     void *m_8;  // fieldinfer: +0x8, 16 fn (asm)
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites

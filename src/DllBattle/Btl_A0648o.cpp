@@ -8,9 +8,9 @@ u32 f_DllBattle_0006B618(u32 a, u32 b);
 void f_DllBattle_00050DC0(u32 a, u32 b);
 void f_DllBattle_000508A8(u32 a);
 void f_DllBattle_00050884(Btl_MonCtx* a, u32 b, u32 c);
-s32 f_DllBattle_000777A0(Btl_Mon* m);
+s32 f_DllBattle_000777A0(Unk_DllBattle_PokeParam* m);
 u32 f_DllBattle_000504E4(u32 a, u32 b);
-u32 f_DllBattle_0007399C(Btl_Mon* m);
+u32 f_DllBattle_0007399C(Unk_DllBattle_PokeParam* m);
 
 // B4C04/B9C8C/CA1F8/CAD7C: shapes known, only argument register assignment (r4/r5/r6/r7 order) differs
 //! DllBattle:0x000B879C f_DllBattle_000B879C

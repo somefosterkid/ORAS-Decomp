@@ -23,7 +23,7 @@ public:
     u32 m_8;  // +0x8, 2 fn
     void * m_c;  // +0xc, 4 fn
     f32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 4 fn
+    void *m_14;  // +0x14, 4 fn
     void * m_18;  // +0x18, 7 fn
     u16 m_1c;  // +0x1c, 5 fn
 };

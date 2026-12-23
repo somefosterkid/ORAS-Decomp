@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D4B80_H
 
 #include "types.h"
+#include <stddef.h>
 #include "nn/nex/RecursiveMutex.h"
 
 // a 64-bit offset kept as two words (4-aligned)
@@ -59,6 +60,9 @@ extern "C" u32 sub_main_001F764C(Unk_main_vtable_005D4B80_Ctx* a0, u32 a1, unsig
 // module code.bin; vtable of 15 slots
 class Unk_main_vtable_005D4B80 {
 public:
+    static void *operator new(size_t, void *mem) throw() { return mem; }
+    Unk_main_vtable_005D4B80() {}
+    Unk_main_vtable_005D4B80(u32 session, unsigned long long handle) : m_4(session), m_8(handle) {}
     virtual void vf0(u32 a1, u32 a2, u32 a3);  // slot 0 (parameters: lower bound from code)
     virtual void vf1(u32 a1, u32 a2);  // slot 1 (parameters: lower bound from code)
     virtual u32 vf2(const Unk_main_vtable_005D4B80_Req* a1);  // slot 2 (parameters: lower bound from code)

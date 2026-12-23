@@ -1,7 +1,7 @@
 //@flags: fpreg
 #include "Unk_DllBattle_vtable_000E57E0.h"
 #include "proto/f_DllBattle_00063F7C.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 struct Unk_main_vtable_005DE89C;
 extern "C" u32 sub_00168F1C(Unk_main_vtable_005DE89C *a);

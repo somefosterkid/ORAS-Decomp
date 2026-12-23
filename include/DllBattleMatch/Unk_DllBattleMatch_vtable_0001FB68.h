@@ -22,7 +22,7 @@ public:
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
+    virtual void Ranking7(const Unk_DllBattleMatch_RankEntryList *list);  // slot 5: overrides Unk_DllBattleMatch_NexRankingClientListener (its slot 7)
     virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
     u32 m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, 2 fn

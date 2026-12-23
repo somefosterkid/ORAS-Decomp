@@ -1,9 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_0001339C_H
 #define INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_0001339C_H
 
 #include "types.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_000123C4.h"
+struct Unk_DllUSSecretBase_vtable_0001339C_Poly_4;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSSecretBase_vtable_0001339C_Poly {
@@ -21,6 +22,8 @@ struct Unk_DllUSSecretBase_vtable_0001339C_Poly {
     virtual void vf11();
     virtual void vf12();
     virtual void vf13(u32 a1);
+    Unk_DllUSSecretBase_vtable_0001339C_Poly_4 *m_4;  // +0x4, landlint_m2c owner fold
+    u32 m_8;  // +0x8, landlint_m2c owner fold
 };
 
 // module DllUSSecretBase; vtable of 14 slots

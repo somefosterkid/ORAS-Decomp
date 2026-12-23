@@ -1,31 +1,40 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DB940_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DB940_H
 
 #include "types.h"
+#include "nw_ut_MoveArray_g6t697.h"
+#include "iface/Unk_iface_nw_gfx_GfxObject.h"
 
-
-// module code.bin; vtable of 3 slots
-// RTTI: ...::ParticleCollection
-//   base nw::gfx::GfxObject at +0x0
-class Unk_main_vtable_005DB940 {
+// nw::gfx::ParticleCollection (RTTI; base nw::gfx::GfxObject at +0x0). Layout from the destructors and from the factory
+// that ends at 0x00301D14 (Rev 2), names are ours. unk_ pads are bytes neither of them touches.
+class Unk_main_vtable_005DB940 : public Unk_iface_nw_gfx_GfxObject {
 public:
+    enum { STREAM_COUNT = 16 };
+
+    // one bound stream: only the first word is known, it is cleared when the collection dies
+    struct Stream {
+        void *m_data;  // +0x0
+        u32 unk_4[2];  // +0x4
+    };
+    // the front and the back buffer of one stream
+    struct BufferPair {
+        void *m_front;  // +0x0
+        void *m_back;   // +0x4
+    };
+
     virtual ~Unk_main_vtable_005DB940();  // slots 0,1
     virtual void vf2();  // slot 2
-    u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, 1 fn
-    u32 m_c;  // +0xc, 1 fn
-    u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
-    u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
-    u32 m_28;  // +0x28, 1 fn
-    u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
-    u32 m_34;  // +0x34, 1 fn
+
+    u32 unk_4[3];  // +0x4
+    Stream m_streams[STREAM_COUNT];  // +0x10
+    u8 unk_d0;  // +0xd0
+    bool m_isSet[STREAM_COUNT];  // +0xd1
+    BufferPair m_buffers[STREAM_COUNT];  // +0xe4
+    u32 m_strides[STREAM_COUNT];  // +0x164
+    u32 unk_1a4[3];  // +0x1a4
+    void *m_resource;  // +0x1b0
+    nw::os::IAllocator *m_allocator;  // +0x1b4
+    void *m_memory;  // +0x1b8: the memory of all buffers, given back by the destructor
 };
 
-// 32-bit layout: at least 0x38 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -14,7 +14,6 @@ bool f_DllField_000E1724(u32, u32, u32, u32 a3)
     return sub_003F297C() == 3;
 }
 
-// not matched: E0D84/E13B8/DE04C/DE08C: game reads m_23c as ldrb but writes the +0x23d byte via ldrh/bic/orr of the halfword
 
 // not matched (game zeroes through r3, we use r2): DllField:0x000DF0D0
 void f_DllField_000DF0D0(FieldVObj* o, FieldVArg* a)

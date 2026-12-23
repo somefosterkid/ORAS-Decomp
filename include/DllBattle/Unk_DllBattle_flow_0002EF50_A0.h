@@ -10,6 +10,8 @@ struct Unk_DllBattle_flow_0002EF50_A0 {
     u8 m_19;
     u8 m_1a;
     s8 m_1b;
+    // out of line in the original: armlink inlined each call ("mov r0, rX; ldrb r0, [r0, #0x19]")
+    u8 GetM19() const;
 };
 
 #endif

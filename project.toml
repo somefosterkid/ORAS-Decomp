@@ -34,6 +34,11 @@ fpreg = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_s
 O2 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O2 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
 fpregO2 = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O2 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_rtti"
 
+                                 # noai / fpregNoai (g6t1143): without automatic inlining, for files that define the callee
+                                 # next to its callers (armcc_rules.md I4)
+noai = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --no_autoinline --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
+fpregNoai = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --no_autoinline --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_rtti"
+
                                  # fpic / fpicO2 (g6t1024): --apcs=/fpic, position-independent code: globals by
                                  # pc-relative offset, no tail calls. The game has only 27 add rd,pc,rm words (12 fns,
                                  # 3 game-class: 0x004F35DC 0x004F4A20 0x004F4D90); not the build's flag elsewhere

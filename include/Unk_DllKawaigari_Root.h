@@ -2,6 +2,7 @@
 #define UNK_DLLKAWAIGARI_ROOT_H
 
 #include "types.h"
+struct Unk_KawaigariEnv_28;
 
 // The classes, their fields and their names are guesses: only the offsets are the game's.
 
@@ -76,9 +77,13 @@ public:
     Unk_KawaigariTable* m_78;
 };
 
+class KgParam;
 class Unk_KawaigariEnv {
 public:
-    u8 unk_0[0x2C];
+    u8 unk_0[0x20];
+    KgParam *m_20;
+    u8 unk_24[4];
+    Unk_KawaigariEnv_28 *m_28;  // +0x28, landlint_m2c owner fold
     Unk_KawaigariBuf* m_2c;
 };
 
@@ -108,10 +113,23 @@ public:
     u32 m_8;
 };
 
+// the face-reaction values that lie inside the range of the slot table
+struct KgMainFace {
+    u8 unk_0[0xD8];
+    f32 m_d8;  // main +0x134
+    u8 unk_dc[8];
+    u32 m_e4;  // main +0x140
+};
+
 class Unk_KawaigariMain {
 public:
-    u8 unk_0[0x5C];
-    Unk_KawaigariSlotTable m_5c;
+    u8 unk_0[0x4A];
+    u16 m_4a;
+    u8 unk_4c[0x10];
+    union {
+        Unk_KawaigariSlotTable m_5c;
+        KgMainFace m_face;
+    };
     void* m_1b4;
     Unk_KawaigariPart* m_1b8;
     Unk_KawaigariLink* m_1bc;

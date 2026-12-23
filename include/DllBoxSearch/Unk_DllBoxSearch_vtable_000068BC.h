@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
+struct Unk_DllBoxSearch_vtable_000068BC_28;
 
 
 // module DllBoxSearch; vtable of 6 slots
@@ -25,7 +26,7 @@ public:
     u8 unk_8[0x10];
     u32 m_18;  // +0x18
     u8 unk_1c[0xc];
-    void * m_28;  // +0x28, 2 fn
+    Unk_DllBoxSearch_vtable_000068BC_28 *m_28;  // +0x28, 2 fn
     Unk_main_vtable_005DD490 m_2c;  // +0x2c: member object, the destructor destroys it (code.bin:003610B0)
     u8 unk_44[0x8];  // the Proc allocates 0x4c bytes
 };

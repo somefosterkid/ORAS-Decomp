@@ -16,6 +16,11 @@ struct Unk_main_Heap {
     virtual void vf5();
     virtual void vf6();
     virtual int vf7();      // default alignment
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
     void *m_4;
 };
 

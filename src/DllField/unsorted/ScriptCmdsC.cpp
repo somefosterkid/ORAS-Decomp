@@ -26,17 +26,6 @@ u32 f_DllField_000530FC(FieldScriptVm* vm, const FieldScriptArgs* a) {
     return 0;
 }
 
-// (register allocation of x/y swapped vs the game; not matching)
-//! DllField:0x00054D7C f_DllField_00054D7C
-u32 f_DllField_00054D7C(void* vm, const FieldScriptArgs* a) {
-    u32 p = a->m_word[1];
-    u32 q = a->m_word[2];
-    u32 x = p & 0xFF;
-    u32 y = q & 0xFF;
-    sub_0044EA54(sub_003FE92C()->m_0c->m_1c->m_24, x, y);
-    return 0;
-}
-
 //! DllField:0x0004FA28 f_DllField_0004FA28
 u32 f_DllField_0004FA28(void* vm, const FieldScriptArgs* a) {
     u32 id = a->m_word[1] & 0xFF;

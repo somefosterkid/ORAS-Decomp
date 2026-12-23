@@ -11,7 +11,8 @@
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_DllField_vtable_001079C4 : public Unk_main_vtable_005D47C0 {
 public:
-    virtual ~Unk_DllField_vtable_001079C4();  // slots 0,1
+    __forceinline Unk_DllField_vtable_001079C4(void* heap) : Unk_main_vtable_005D47C0(heap) { m_18 = 0; }
+    virtual ~Unk_DllField_vtable_001079C4() {}  // slots 0,1; empty: 00107AB4's destructor (DllField:0x000345B8) calls GameEvent's directly
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
@@ -35,6 +36,7 @@ public:
     s8 m_3e;  // +0x3e, 1 fn
     u8 unk_3F[0x1];
     u8 m_40;  // +0x40, 1 fn
+    u8 unk_41[0x1f];
 };
 
 // 32-bit layout: at least 0x41 bytes (highest member seen); allocation sites disagree or are absent

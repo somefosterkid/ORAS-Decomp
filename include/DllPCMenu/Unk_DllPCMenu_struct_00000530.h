@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLPCMENU_STRUCT_00000530_H
 
 #include "types.h"
+struct Unk_DllPCMenu_struct_00000530_24;
+struct Unk_DllPCMenu_struct_00000530_28;
 
 struct Unk_DllPCMenu_struct_00000530 {
     u8 unk_0[0x4];
@@ -17,9 +19,10 @@ struct Unk_DllPCMenu_struct_00000530 {
     u8 unk_16[0x6];
     u32 m_1c;  // +0x1c, classgrow: game access sites
     s32 m_20;
-    void *m_24;  // +0x24, classgrow: game access sites
-    void *m_28;  // +0x28, classgrow: game access sites
-    u8 unk_2C[0x4];
+    Unk_DllPCMenu_struct_00000530_24 *m_24;  // +0x24, classgrow: game access sites
+    Unk_DllPCMenu_struct_00000530_28 *m_28;  // +0x28, classgrow: game access sites
+    u8 m_2c;  // +0x2c, landlint_m2c owner fold
+    u8 unk_2D[0x3];
     u32 m_30;  // +0x30, classgrow: game access sites
     u8 unk_34[0x8];
     u32 m_3c;  // +0x3c, classgrow: game access sites

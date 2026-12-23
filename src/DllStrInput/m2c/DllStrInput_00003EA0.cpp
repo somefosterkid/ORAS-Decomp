@@ -33,6 +33,6 @@ extern "C" u32 sub_DllStrInput_00003EA0(StrInputScreen *self) {
         b->m_21c = 0;
     }
     sub_DllStrInput_00002294(self);
-    sub_DllStrInput_000003D8(*in->m_0, in->m_48);
+    sub_DllStrInput_000003D8(in->m_0->m_0, in->m_48);
     return in->m_18;
 }

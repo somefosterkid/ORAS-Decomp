@@ -27,7 +27,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllGameSync_vtable_000045B8();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -37,8 +37,7 @@ public:
     u8 unk_79[0x7];
     Unk_DllGameSync_vtable_000045B8_Poly *m_80;  // +0x80, 3 fn, slots called 0x4
     u32 m_84;  // +0x84, 3 fn
-    u8 unk_88[0x2d];
-    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_88[0x20];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

@@ -15784,10 +15784,10 @@ code.bin:0x0033D9FC,sub_0033D9FC,src/main/unsorted/UnkSmallHelpers.cpp,99632917c
 code.bin:0x0033DB80,sub_0033DB80,src/main/unsorted/sub_0033DB80.cpp,2b0cc83aca130ee1
 0x0033DBC8,sub_main_0033DBC8,src/main/landlint/main_0033DBC8.cpp,4bd2f45e492447ec
 0x0033DC44,sub_main_0033DC44,src/main/landlint/main_0033DC44.cpp,7b981425bdb244e3
-0x0033DC80,_ZN24Unk_main_vtable_005DCC408ReleaseBEv,src/main/landlint/main_0033DC80.cpp,a9645fd145f2bffc
+0x0033DC80,_ZN24Unk_main_vtable_005DCCE88ReleaseBEv,src/main/landlint/main_0033DC80.cpp,a9645fd145f2bffc
 0x0033DCAC,sub_0033DCAC,src/main/generated/tiny_002.cpp,f9b922d318e524ac
 0x0033DE24,sub_0033DE24,src/main/generated/tiny_002.cpp,670cc7227844235f
-0x0033E088,_ZN24Unk_main_vtable_005DCC408ReleaseAEv,src/main/landlint/main_0033E088.cpp,803d424b00a1604f
+0x0033E088,_ZN24Unk_main_vtable_005DCCE88ReleaseAEv,src/main/landlint/main_0033E088.cpp,803d424b00a1604f
 code.bin:0x0033E2D8,Unk_main_vtable_005DCC40::~Unk_main_vtable_005DCC40@D1,src/main/unsorted/Unk_main_vtable_005DCC40.cpp,20124bb0d8ddcd05
 code.bin:0x0033E31C,sub_0033E31C,src/main/unsorted/sub_0033E31C.cpp,eefd16bef08401c1
 0x0033E324,sub_main_0033E324,src/main/landlint/main_0033E324.cpp,d18da7734530fc64
@@ -17553,7 +17553,6 @@ code.bin:0x003ECF38,sub_003ECF38,src/main/unsorted/sub_003ECF38.cpp,85f3dbf85a90
 0x003EE09C,sub_003EE09C,src/main/generated/tiny_003.cpp,00b412e23531e7df
 0x003EE0D0,sub_003EE0D0,src/main/unsorted/Chunk3CC7F4e.cpp,852ba43326d0ba39
 0x003EE184,_Z10f_003EE184fff,src/main/SmallCalc_003C.cpp,23c9bb4b86b61dc9
-0x003EE1BC,sub_main_003EE1BC,src/main/landlint/main_003EE1BC.cpp,538911d08eed8e6d
 0x003EE220,sub_003EE220,src/main/generated/tiny_003.cpp,51ada20a5536b17c
 code.bin:0x003EE27C,sub_003EE27C,src/main/unsorted/sub_003EE27C.cpp,0146b3ce91e05745
 0x003EE284,sub_003EE284,src/main/generated/tiny_003.cpp,492aeed369503af2

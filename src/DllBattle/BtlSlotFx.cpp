@@ -12,7 +12,7 @@
 #include "proto/sub_0034B07C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 
-Unk_DllBattle_EntryTable* Unk_DllBattle_SlotFxUser::entryTable() {
+Unk_DllBattle_PokeParam* Unk_DllBattle_SlotFxUser::entryTable() {
     if (m_20 == 0) {
         sub_0014EA9C(0, 0, 0);
     }
@@ -22,8 +22,8 @@ Unk_DllBattle_EntryTable* Unk_DllBattle_SlotFxUser::entryTable() {
 // fill gauge of the entry's HP: pane set 0x28 above half, 0x38 above a quarter, 0x48 above 0, else 0x58
 //! DllBattle:0x0009DD44 Unk_DllBattle_SlotFxUser::showRatio
 void Unk_DllBattle_SlotFxUser::showRatio(u32 slot) {
-    Unk_DllBattle_EntryTable* et = entryTable();
-    et->GetM0();
+    Unk_DllBattle_PokeParam* et = entryTable();
+    et->GetCore();
     u32 id = data_DllBattle_000D9528[slot].m_0;
     f_DllBattle_0005ADD4(et, id);
     u8 cur, max;
@@ -60,8 +60,8 @@ void Unk_DllBattle_SlotFxUser::applySlot(s32 slot) {
 //! DllBattle:0x0009DEE4 Unk_DllBattle_SlotFxUser::showHp
 void Unk_DllBattle_SlotFxUser::showHp(u32 slot) {
     u32 g = g_DllBattle_104AC8.m_4;
-    Unk_DllBattle_EntryTable* et = entryTable();
-    et->GetM0();
+    Unk_DllBattle_PokeParam* et = entryTable();
+    et->GetCore();
     Unk_DllBattle_SlotFx* t = data_DllBattle_000D9528;
     Unk_DllBattle_SlotFx* e = &t[slot];
     u32 id = e->m_0;
@@ -88,7 +88,7 @@ void Unk_DllBattle_SlotFxUser::setSlotPanes(u32 n, bool off) {
 // sub_0014E380() is called with its result discarded (g6t349)
 //! DllBattle:0x0009D734 Unk_DllBattle_SlotFxUser::syncSlots
 void Unk_DllBattle_SlotFxUser::syncSlots() {
-    u32 n = entryTable()->GetCount();
+    u32 n = entryTable()->GetMoveCount();
     u8 d9 = m_d9;   // read once into a local: armcc then loads it before keeping the count (g6t355)
     bool off = false;
     if (d9 == 0) {

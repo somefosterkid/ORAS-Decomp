@@ -3,12 +3,14 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5A78_H
 
 #include "types.h"
+#include "Unk_Tiny65.h"
+#include "main/Unk_0014D580.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 class Unk_main_vtable_005DD154;  // classgrow: pointee of a member
 struct Unk_DllBattle_vtable_000E5A78_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllBattle_vtable_000E5A78_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -26,7 +28,7 @@ struct Unk_DllBattle_vtable_000E5A78_Poly {
 // module DllBattle; vtable of 7 slots
 // RTTI: btl::app::PokeStatus
 //   base btl::app::IPokeStatus at +0x0
-class Unk_DllBattle_vtable_000E5A78 {
+class Unk_DllBattle_vtable_000E5A78 : public Unk_DllBattle_vtable_000E5E8C {
 public:
     virtual ~Unk_DllBattle_vtable_000E5A78();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -34,29 +36,16 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
-    u8 m_4;  // +0x4, landlint_m2c owner fold
-    u8 unk_5[0x7];
-    u32 m_c;  // +0xc, 1 fn
-    u8 unk_10[0xc];
-    u32 m_1c;  // +0x1c, 3 fn
-    Unk_DllBattle_vtable_000E5A78_Poly *m_20;  // +0x20, 1 fn, slots called 0x34
-    u8 m_24;  // +0x24, 2 fn
-    u8 unk_25[0x3];
-    u32 m_28;  // +0x28, 2 fn
-    u32 m_2c;  // +0x2c, 3 fn
-    u32 m_30;  // +0x30, 2 fn
-    u32 m_34;  // +0x34, classgrow: game access sites
-    void * m_38;  // +0x38, 1 fn
-    u8 unk_3C[0x94];
+    u8 unk_CC[0x4];
     Unk_DllBattle_vtable_000E5A78_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
     void * m_d4;  // +0xd4, 1 fn
     f32 m_d8;  // +0xd8, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u8 m_dc;  // +0xdc, 2 fn
     u8 unk_DD[0x3];
-    void * m_e0;  // +0xe0, 6 fn
+    Unk_0014D580 *m_e0;  // +0xe0, 6 fn
     u32 m_e4;  // +0xe4, 2 fn
     Unk_DllBattle_vtable_000E5A78_Poly *m_e8;  // +0xe8, 5 fn, slots called 0x4
-    void * m_ec;  // +0xec, 4 fn
+    Unk_Tiny65_E *m_ec;  // +0xec, 4 fn
     u32 m_f0;  // +0xf0, landlint_m2c owner fold
     u8 m_f4;  // +0xf4, 2 fn
     u8 m_f5;  // +0xf5, 2 fn

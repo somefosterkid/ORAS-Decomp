@@ -44,9 +44,9 @@ public:
     virtual void vf15();  // slot 15
     virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound from code)
     virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
-    virtual void vf18(u32 a1, u32 a2);  // slot 18 (parameters: lower bound from code)
-    virtual void vf19(u32 a1, u32 a2);  // slot 19 (parameters: lower bound from code)
-    virtual void vf20(u32 a1, u32 a2, u32 a3);  // slot 20 (parameters: lower bound from code)
+    virtual void PGLConnectorListener_vf11(u32 a1, u32 a2);  // slot 18: overrides Unk_DllGift_PGLConnectorListener (its slot 11)
+    virtual void PGLConnectorListener_vf12(u32 a1, u32 a2);  // slot 19: overrides Unk_DllGift_PGLConnectorListener (its slot 12)
+    virtual void PGLConnectorListener_vf13(u32 a1, u32 a2, u32 a3);  // slot 20: overrides Unk_DllGift_PGLConnectorListener (its slot 13)
     u8 unk_2C[0x4];
     u32 m_30;  // +0x30, 2 fn
     u32 m_34;  // +0x34, 1 fn

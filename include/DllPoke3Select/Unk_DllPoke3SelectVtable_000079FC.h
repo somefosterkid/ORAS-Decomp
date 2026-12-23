@@ -1,15 +1,16 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPOKE3SELECTVTABLE_000079FC_H
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_000079FC_H
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+#include "DllPoke3Select/Poke3SelectScene.h"
+#include "DllPoke3Select/Unk_DllPoke3Select_struct_00002858.h"
 #include "iface/Unk_iface_app_poke3select_upper_PokeModel_Listener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_000079FC_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2);
+    virtual ~Unk_DllPoke3SelectVtable_000079FC_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
 };
@@ -19,6 +20,8 @@ struct Unk_DllPoke3SelectVtable_000079FC_Poly {
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
 //   base ...::Listener at +0x74
 // secondary vptr at +0x74 (vtable DllPoke3Select:00007A3C, 2 slots)
+struct Unk_main_sub_00371E20;
+class Unk_DllPoke3SelectVtable_00007A4C;
 class Unk_DllPoke3SelectVtable_000079FC : public Unk_main_vtable_005DCCE8, public Unk_iface_app_poke3select_upper_PokeModel_Listener {
 public:
     virtual void vf0();  // slot 0
@@ -27,27 +30,31 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllPoke3SelectVtable_000079FC();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
-    void * m_78;  // +0x78, 1 fn
-    u32 m_7c;  // +0x7c, 1 fn
+    Poke3SelectViewInfo *m_78;
+    Unk_DllPoke3Select_struct_00002858 *m_7c;  // the choice: m_4 = which set of starters
     void * m_80;  // +0x80, 1 fn
-    u8 unk_84[0xc];
+    Unk_DllPoke3SelectVtable_00007A4C *m_84[3];  // +0x84: the three starters
     Unk_DllPoke3SelectVtable_000079FC_Poly *m_90;  // +0x90, 2 fn, slots called 0x4
-    u8 unk_94[0x8];
+    Poke3SelectModel *m_94;
+    Poke3SelectMotion *m_98;
     Unk_DllPoke3SelectVtable_000079FC_Poly *m_9c;  // +0x9c, 2 fn, slots called 0x4
     Unk_DllPoke3SelectVtable_000079FC_Poly *m_a0;  // +0xa0, 3 fn, slots called 0x4
-    u8 unk_A4[0x11];
+    u8 m_a4;  // +0xa4, landlint_m2c owner fold
+    u8 unk_A5[0x10];
     u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x32];
+    u8 unk_B6[0x2a];
+    s32 m_e0;  // +0xe0: the loading step
+    u8 unk_E4[4];
     f32 m_e8;  // +0xe8, 1 fn
     u32 m_ec;  // +0xec, 1 fn
-    u32 m_f0;  // +0xf0, 3 fn
+    Unk_main_sub_00371E20 *m_f0;  // +0xf0, 3 fn
 };
 
 // 32-bit layout: at least 0xf4 bytes (highest member seen); allocation sites disagree or are absent

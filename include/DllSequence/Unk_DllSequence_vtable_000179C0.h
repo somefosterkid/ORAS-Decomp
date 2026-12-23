@@ -32,6 +32,7 @@ public:
     f32 m_34;  // +0x34, 1 fn
     f32 m_38;  // +0x38, 2 fn
     u8 m_3c;  // +0x3c, 2 fn
+    u8 pad_3D[0x3];
 };
 
 // 32-bit layout: at least 0x3d bytes (highest member seen); allocation sites disagree or are absent

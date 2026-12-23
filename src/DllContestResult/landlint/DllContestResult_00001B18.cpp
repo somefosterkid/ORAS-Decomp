@@ -12,8 +12,8 @@ typedef unsigned long long u64;
 
 
 
-extern "C" s32 sub_DllContestResult_00000320(s32, s32, f32);
-extern "C" s32 sub_DllContestResult_00000328(s32, s32, f32);
+extern "C" s32 sub_DllContestResult_00000320(Unk_ContestFx *, s32, f32);
+extern "C" s32 sub_DllContestResult_00000328(Unk_ContestFx *, s32, f32);
 
 
 

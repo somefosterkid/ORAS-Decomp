@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+struct Unk_main_Heap;
 
 struct Unk_main_Owned24 {
     ~Unk_main_Owned24();  // code.bin:001ED894
@@ -34,7 +35,7 @@ struct Unk_main_vtable_005DEE44 : Unk_main_vtable_005D47C0 {
     virtual void vf4(u32 a1, u32 a2, u32 a3);
     virtual void vf5();
 
-    void* m_heap18;
+    Unk_main_Heap *m_heap18;
     void* m_1c;
     u8 m_20;
     u8 m_21[0xA8 - 0x21];

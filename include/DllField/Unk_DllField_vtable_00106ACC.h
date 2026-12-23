@@ -2,7 +2,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00106ACC_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 #include "DllField/FieldA6b.h"
 
 // object released through its virtual slot 1
@@ -14,11 +14,10 @@ struct Unk_DllField_vtable_00106ACC_Poly {
 };
 
 // RTTI: ...::View_Lower (vtable 00106AB4: 6 base slots + 6 own)
-class Unk_DllField_vtable_00106ACC : public Unk_main_vtable_005DCC40 {
+class Unk_DllField_vtable_00106ACC : public Unk_main_vtable_005DCCE8 {
 public:
     virtual ~Unk_DllField_vtable_00106ACC();
-    virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -30,7 +29,7 @@ public:
     u8 m_84;
     u8 m_85;
     u8 m_86;
-    u8 unk_87[0x2e];
+    u8 unk_87[0x11];
 };
 
 #endif

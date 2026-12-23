@@ -4,8 +4,14 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+struct Unk_DllReportVtable_00004270_Poly_48;
+struct Unk_DllReportVtable_00004270_Poly_38;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+struct Unk_DllReportVtable_00004270_Rec {
+    Unk_DllReportVtable_00004270_Poly_48 *m_obj;
+    s32 m_state;  // index into the handler table
+};
 struct Unk_DllReportVtable_00004270_Poly {
     virtual void vf0();
     virtual void vf1();
@@ -24,7 +30,15 @@ struct Unk_DllReportVtable_00004270_Poly {
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
+    u8 pad_4[0x34];
+    Unk_DllReportVtable_00004270_Poly_38 *m_38;  // +0x38, landlint_m2c owner fold
+    u8 pad_3C[0x4];
+    u8 *m_40;  // +0x40, landlint_m2c owner fold
+    u8 pad_44[0x4];
+    Unk_DllReportVtable_00004270_Rec m_48;  // +0x48
 };
+
+// state record at +0x48 of the object m_20 points to: an object and the state number that picks the next step
 
 // module DllReport; vtable of 9 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)

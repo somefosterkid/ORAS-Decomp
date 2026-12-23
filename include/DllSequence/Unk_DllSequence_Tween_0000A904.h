@@ -10,7 +10,9 @@ class Unk_DllSequence_TweenOwner {
 public:
     u8 unk_0[0xC];
     void *m_C;          // the target handed to the setter in 0000B914
-    u8 unk_10[0x2D8 - 0x10];
+    u8 unk_10[0x38 - 0x10];
+    void *m_38;         // target of 0000EAA8
+    u8 unk_3C[0x2D8 - 0x3C];
     s32 m_2D8;          // current frame
 };
 
@@ -30,7 +32,8 @@ public:
     s32 m_18;           // slot index
     s32 m_1C;           // start frame
     s32 m_20;           // end frame
-    u8 unk_24[0xC];
+    u8 unk_24[0x8];
+    s32 m_2C;           // 0000EAA8: first argument for the setter
 };
 
 class Unk_DllSequence_Tween3 : public Unk_DllSequence_TweenBase {
@@ -43,6 +46,13 @@ class Unk_DllSequence_Tween4 : public Unk_DllSequence_TweenBase {
 public:
     f32 m_from[4];      // +0x30
     f32 m_to[4];        // +0x40
+};
+
+class Unk_DllSequence_TweenByte : public Unk_DllSequence_TweenBase {
+public:
+    s32 m_30;           // second argument for the setter
+    s32 m_from34;
+    s32 m_to38;
 };
 
 #endif

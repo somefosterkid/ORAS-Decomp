@@ -92,14 +92,31 @@ public:
 };
 
 struct ResAnimGroupData {
-    u8 m_Pad00[0x10];
+    u8 m_Pad00[4];
+    u32 m_Flags;                 // +0x04: bit 0 tested by the scene builder (code.bin 0x004B2EB4)
+    u8 m_Pad08[4];
+    s32 m_TargetType;            // +0x0c: 1 = the group a skeletal model sizes
     s32 m_MemberCount;           // +0x10
+    s32 m_MembersDicOffset;      // +0x14: dictionary of ResAnimGroupMemberData
+    ResDicData *MembersDic() { return ResOffset<ResDicData>(&m_MembersDicOffset); }
+};
+struct ResAnimGroupMemberData {
+    u8 m_Pad00[0xc];
+    s32 m_BlendOperationIndex;   // +0x0c
 };
 struct ResSceneNodeData {
-    u8 m_Pad00[0x28];
+    u32 m_Type;                  // +0x00: one bit per class level (ResNodeType, nw_gfx_SceneBuilder.h)
+    u8 m_Pad04[0x20 - 0x04];
+    s32 m_ChildrenCount;         // +0x20
+    s32 m_ChildrenOffset;        // +0x24: table of self-relative node pointers
     s32 m_AnimGroupsCount;       // +0x28
     s32 m_AnimGroupsDicOffset;   // +0x2c
+    ResPtr<ResSceneNodeData> *Children() { return ResOffset<ResPtr<ResSceneNodeData> >(&m_ChildrenOffset); }
     ResDicData *AnimGroups() { return ResOffset<ResDicData>(&m_AnimGroupsDicOffset); }
+    ResAnimGroupData *AnimGroup(s32 i) {
+        ResDicData *groups = AnimGroups();
+        return groups != 0 ? groups->Value<ResAnimGroupData>(i) : 0;
+    }
 };
 
 // a node's children: the node they belong to (their parent once attached), then the allocator-first array of child

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DED90_H
 
 #include "types.h"
+struct Unk_main_vtable_005DED90_D8;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DED90_Poly {
@@ -13,6 +14,8 @@ struct Unk_main_vtable_005DED90_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+    u8 pad_4[0xBC];
+    Unk_main_vtable_005DED90_Poly *m_c0;  // +0xc0: next in the m_e0 list
 };
 
 class Unk_main_flow_003AD7E4_A1;
@@ -66,10 +69,10 @@ public:
     u16 m_4e;  // +0x4e, 1 fn
     u8 m_50;  // +0x50, 1 fn
     u8 unk_51[0x3];
-    u32 m_54;  // +0x54, 2 fn
+    u8 *m_54;  // +0x54, 2 fn (delete[])
     u32 m_58;  // +0x58, 2 fn
     u32 m_5c;
-    u32 m_60;  // +0x60, 2 fn
+    u8 *m_60;  // +0x60, 2 fn (delete[])
     u8 unk_64[0x10];
     u8 m_74;  // +0x74, 2 fn
     u8 unk_75[0x2];
@@ -99,10 +102,10 @@ public:
     u32 m_cc;  // +0xcc, 2 fn
     u32 m_d0;  // +0xd0, 3 fn
     u32 m_d4;  // +0xd4, 1 fn
-    void * m_d8;  // +0xd8, 11 fn
+    Unk_main_vtable_005DED90_D8 *m_d8;  // +0xd8, 11 fn
     u32 m_dc;  // +0xdc, 2 fn
     Unk_main_vtable_005DED90_Poly *m_e0;  // +0xe0, 1 fn, slots called 0x18
-    u32 m_e4[8];
+    Unk_main_vtable_005DED90_Poly *m_e4[8];
     u32 m_104;  // +0x104, 1 fn
     u32 m_108;  // +0x108, 1 fn
     u32 m_10c;

@@ -18,4 +18,5 @@ struct BattleMsgWork {
     u8 m_13[3];
     u8 m_16;
     u8 m_17;
+    u8 m_18;
 };

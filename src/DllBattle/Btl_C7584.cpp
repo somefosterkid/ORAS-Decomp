@@ -14,7 +14,7 @@ extern "C" void sub_DllBattle_000C7584(u32 a, void* setup, u32 id) {
     if (sub_DllBattle_00071668(4) == id && sub_DllBattle_00063DCC(sub_DllBattle_00058C4C(setup, id)) &&
         sub_003B5E28((u16)sub_DllBattle_00071668(0x12), 0)) {
         u8 v = sub_DllBattle_00071668(3);
-        Unk_DllBattle_Ret00058C4C* mon = sub_DllBattle_00058C4C(setup, v);
+        Unk_DllBattle_PokeParam* mon = sub_DllBattle_00058C4C(setup, v);
         Btl_CmdKind6* c = (Btl_CmdKind6*)sub_DllBattle_0006FCC0(setup, 6, id);
         c->m_06 = v;
         c->m_00 |= 0x800000;

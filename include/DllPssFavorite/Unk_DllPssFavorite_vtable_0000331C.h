@@ -3,14 +3,13 @@
 #define INCLUDE_UNK_DLLPSSFAVORITE_VTABLE_0000331C_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 #include "DllField/Unk_DllField_vtable_00106E1C.h"
 
 class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPssFavorite_vtable_0000331C_Poly {
-    virtual void vf0(u32 a1);
-    virtual void vf1(u32 a1, u32 a2);
+    virtual ~Unk_DllPssFavorite_vtable_0000331C_Poly();  // slots 0,1: the owner deletes it (g6t1214)
     virtual void vf2(u32 a1, u32 a2);
     virtual void vf3();
 };
@@ -31,12 +30,11 @@ struct Unk_DllPssFavorite_Listener80 {
 // secondary vptr at +0x74 (vtable DllPssFavorite:00003360, 7 slots)
 // g6t774: rebased on the RTTI bases like the sibling GraphicWork classes (Unk_DllPssConfig_vtable_0000236C):
 // the fields below +0x74 are UIView's (m_10 = m_owned), the vptr at +0x74 is UIInputListener's.
-class Unk_DllPssFavorite_vtable_0000331C : public Unk_main_vtable_005DCC40, public Unk_DllField_Interface74 {
+class Unk_DllPssFavorite_vtable_0000331C : public Unk_main_vtable_005DCCE8, public Unk_DllField_Interface74 {
 public:
     Unk_DllPssFavorite_vtable_0000331C(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPssFavorite:00001184
     virtual ~Unk_DllPssFavorite_vtable_0000331C();
-    virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -51,8 +49,6 @@ public:
     Unk_DllPssFavorite_Listener80 *m_80;  // +0x80, slots called 0x0,0x4,0x8
     u32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 1 fn
-    u8 unk_8C[0x29];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

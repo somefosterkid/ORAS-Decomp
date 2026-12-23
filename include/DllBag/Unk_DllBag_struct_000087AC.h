@@ -18,7 +18,8 @@ struct Unk_DllBag_struct_000087AC {
     u8 m_1e;  // +0x1e, classgrow: game access sites
     u8 unk_1F[0x1];
     void *m_20;  // +0x20, classgrow: game access sites
-    u8 unk_24[0x18];
+    s32 m_24[1];  // +0x24, landlint_m2c owner fold, count unknown (indexed)
+    u8 unk_28[0x14];
     void *m_3c;  // +0x3c, classgrow: game access sites
     u32 m_40;  // +0x40, classgrow: game access sites
     u32 m_44;  // +0x44, classgrow: game access sites

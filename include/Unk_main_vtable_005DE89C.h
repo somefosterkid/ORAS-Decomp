@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DE89C_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "Unk_main_vtable_005DE8D4.h"
 
 // pml::pokepara::PokemonParam (the game's RTTI name), single public base pml::pokepara::CoreParam
@@ -11,7 +12,7 @@
 //   member (the base holds +0x4, +0x8 and the +0xc accessor object).
 //   vtable (3 slots, all overridden): 0 = 0012FDC0 (calls the base's slot 0 first), 1 = 003B5B34 and 2 = 003B28CC (the destructor pair).
 // Larger objects that guesses once typed with this class are their own classes now (config/g6/layout_veto.json):
-// the battle object that points to one at +0 is Unk_DllBattle_struct_00005E64_A1, the entry-table object of
+// the battle object that points to one at +0 is Unk_DllBattle_PokeParam, the entry-table object of
 // 0013DA98 is Unk_main_struct_00120D7C.
 struct Unk_main_vtable_005DE89C : public Unk_main_vtable_005DE8D4 {
     virtual void Load(Unk_main_vtable_005DE8D4_Record* record);   // slot 0

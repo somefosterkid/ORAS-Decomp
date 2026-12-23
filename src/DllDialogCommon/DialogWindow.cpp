@@ -15,10 +15,10 @@ void* f_DllDialogCommon_00000200(void* heap, int size, int align, int a, int b);
 
 void f_DllDialogCommon_000001C8(DialogChild* c, int v);
 
-//! DllDialogCommon:0x000005E8 Unk_DllDialogCommon_vtable_00001208D0Ev
-//! DllDialogCommon:0x0000063C Unk_DllDialogCommon_vtable_00001208D2Ev
+//! DllDialogCommon:0x000005E8 _ZN35Unk_DllDialogCommon_vtable_00001208D0Ev
+//! DllDialogCommon:0x0000063C _ZN35Unk_DllDialogCommon_vtable_00001208D1Ev
 Unk_DllDialogCommon_vtable_00001208::~Unk_DllDialogCommon_vtable_00001208() {
-    ReleaseChild();
+    ReleaseView();
 }
 
 //! DllDialogCommon:0x0000058C Unk_DllDialogCommon_vtable_000012087SetFlagEi
@@ -88,9 +88,7 @@ int Unk_DllDialogCommon_vtable_0000121C::vf2() {
 
 //! DllDialogCommon:0x000006C8 Unk_DllDialogCommon_vtable_0000121C3vf3Ev
 int Unk_DllDialogCommon_vtable_0000121C::vf3() {
-    if (m_window) {
-        m_window->vf2();
-    }
+    delete m_window;
     return 1;
 }
 

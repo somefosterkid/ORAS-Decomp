@@ -58,7 +58,7 @@ bool Unk_DllBattle_vtable_000E57E0::f_00039EB4() {
 #include "DllBattle/Unk_DllBattle_Unit517D0.h"
 
 bool f_DllBattle_000D102C(Unk_DllBattle_Ctx *c, u32 i);
-u32 f_DllBattle_000D1840(Unk_DllBattle_Ctx *c, u32 i);
+Unk_main_004E7BA0 *f_DllBattle_000D1840(Unk_DllBattle_Ctx *c, u32 i);
 u8 f_DllBattle_000D1448(Unk_DllBattle_Ctx *c, u32 i);
 u32 f_DllBattle_00076BEC(Unk_DllBattle_SlotTable *t, u32 i);
 
@@ -74,20 +74,20 @@ bool Unk_DllBattle_vtable_000E57E0::vf74() {
 }
 
 // unmatched (same r2/r1 vtable-call register): DllBattle:0x000D2C38 _ZN29Unk_DllBattle_vtable_000E57E04vf16Ev
-Unk_DllBattle_struct_00005E64_A1 *Unk_DllBattle_vtable_000E57E0::vf16(u32 a1) {
+Unk_DllBattle_PokeParam *Unk_DllBattle_vtable_000E57E0::vf16(u32 a1) {
     f_DllBattle_00076BEC(field_14, a1);
     return 0;
 }
 
 //! DllBattle:0x000D2D58 _ZN29Unk_DllBattle_vtable_000E57E04vf23Ej
-u32 Unk_DllBattle_vtable_000E57E0::vf23(u32 a1) {
+Unk_main_004E7BA0 *Unk_DllBattle_vtable_000E57E0::vf23(u32 a1) {
     if (f_DllBattle_000D102C(field_C, a1)) return 0;
     return f_DllBattle_000D1840(field_C, a1);
 }
 
 //! DllBattle:0x000D2D8C _ZN29Unk_DllBattle_vtable_000E57E04vf19Ej
-void Unk_DllBattle_vtable_000E57E0::vf19(u32 a1) {
-    f_DllBattle_0005B8D4(field_14, f_DllBattle_000D1448(field_C, a1 & 0xff));
+Unk_00061A04_0007C71C *Unk_DllBattle_vtable_000E57E0::vf19(u32 a1) {
+    return reinterpret_cast<Unk_00061A04_0007C71C *>(f_DllBattle_0005B8D4(field_14, f_DllBattle_000D1448(field_C, a1 & 0xff)));
 }
 
 // vf84 tail-calls the function that follows it in the game (the linker folded the branch to the next word into a NOP)

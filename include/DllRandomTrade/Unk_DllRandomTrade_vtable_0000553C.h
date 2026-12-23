@@ -27,7 +27,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllRandomTrade_vtable_0000553C();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -37,8 +37,7 @@ public:
     Unk_DllRandomTrade_vtable_0000553C_Poly *m_78;  // +0x78, 3 fn, slots called 0x18
     u8 unk_7C[0x25];
     u8 m_a1;  // +0xa1, 1 fn
-    u8 unk_A2[0x13];
-    u8 m_b5;  // +0xb5, 1 fn
+    u8 unk_A2[0x6];
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

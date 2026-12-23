@@ -31,9 +31,9 @@
 #include "DllBattle/Unk_f_DllBattle_00037880_Arg1.h"
 #include "DllBattle/Unk_f_DllBattle_0003A624_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_0004E4F0_Arg0.h"
-#include "DllBattle/Unk_f_DllBattle_00050160_Arg0.h"
-#include "DllBattle/Unk_f_DllBattle_000501B4_Arg0.h"
-#include "DllBattle/Unk_f_DllBattle_00050738_Arg0.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Unk_f_DllBattle_00071F64_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_00078E80_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_0007AB48_Arg0.h"
@@ -66,7 +66,7 @@
 #include "DllBattle/Unk_f_DllBattle_000D1E6C_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000D2094_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000D20C4_Arg0.h"
-#include "DllBattle/Unk_f_DllBattle_000D2260_Arg0.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Unk_f_DllBattle_000D22EC_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000D2BDC_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_000D2C2C_Arg0.h"
@@ -86,7 +86,7 @@
 #include "DllBattle/Unk_f_DllBattle_0004FE50_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_00050028_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_0005063C_Arg0.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "Unk_main_vtable_005DE89C.h"
 #include "DllBattle/Unk_f_DllBattle_0007C68C_Arg0.h"
 #include "DllBattle/Unk_f_DllBattle_0007C6F8_Arg0.h"
@@ -430,11 +430,6 @@ void f_DllBattle_0001DD38()
 {
 }
 
-//! DllBattle:0x0001E644 f_DllBattle_0001E644
-void f_DllBattle_0001E644(u8 *a0)
-{
-    f_DllBattle_00000848(((a0 + 16384) + 824));
-}
 
 //! DllBattle:0x00028B8C f_DllBattle_00028B8C
 void f_DllBattle_00028B8C()
@@ -913,28 +908,28 @@ bool f_DllBattle_00050034(u32 a0)
 }
 
 //! DllBattle:0x00050160 f_DllBattle_00050160
-u32 f_DllBattle_00050160(Unk_f_DllBattle_00050160_Arg0 *a0, u32 a1)
+u32 f_DllBattle_00050160(Unk_DllBattle_PokeParam *a0, u32 a1)
 {
     if (a1 == 0) {
         return 4;
     }
-    if (a0->m_11c == a1) {
+    if (a0->m_116[0].m_6 == a1) {
         return 0;
     }
-    if (a0->m_12a == a1) {
+    if (a0->m_116[1].m_6 == a1) {
         return 1;
     }
-    if (a0->m_138 == a1) {
+    if (a0->m_116[2].m_6 == a1) {
         return 2;
     }
-    if (a0->m_146 == a1) {
+    if (a0->m_116[3].m_6 == a1) {
         return 3;
     }
     return 4;
 }
 
 //! DllBattle:0x000501B4 f_DllBattle_000501B4
-u16 f_DllBattle_000501B4(Unk_f_DllBattle_000501B4_Arg0 *a0)
+u16 f_DllBattle_000501B4(Unk_DllBattle_PokeParam *a0)
 {
     return a0->m_162;
 }
@@ -964,7 +959,7 @@ void f_DllBattle_000506F8(u32 a0)
 }
 
 //! DllBattle:0x00050738 f_DllBattle_00050738
-u16 f_DllBattle_00050738(Unk_f_DllBattle_00050738_Arg0 *a0)
+u16 f_DllBattle_00050738(Unk_DllBattle_PokeParam *a0)
 {
     return a0->m_160;
 }
@@ -1056,7 +1051,7 @@ void f_DllBattle_00061B9C()
 }
 
 //! DllBattle:0x00063F7C f_DllBattle_00063F7C
-Unk_main_vtable_005DE89C *f_DllBattle_00063F7C(Unk_DllBattle_struct_00005E64_A1 *a0)
+Unk_main_vtable_005DE89C *f_DllBattle_00063F7C(Unk_DllBattle_PokeParam *a0)
 {
     if (a0->m_4 == 0) {
         return a0->m_0;
@@ -2066,7 +2061,7 @@ u32 f_DllBattle_000D2238(Unk_f_DllBattle_000D2238_Arg0 *a0, Unk_f_DllBattle_000D
 }
 
 //! DllBattle:0x000D2260 f_DllBattle_000D2260
-u16 f_DllBattle_000D2260(Unk_f_DllBattle_000D2260_Arg0 *a0)
+u16 f_DllBattle_000D2260(Unk_DllBattle_PokeParam *a0)
 {
     return a0->m_15c;
 }

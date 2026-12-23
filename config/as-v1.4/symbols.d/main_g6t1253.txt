@@ -1,0 +1,2 @@
+_ZN24Unk_main_vtable_005DCCE8D2Ev = code.bin:0x0033E2D8
+_ZN24Unk_main_vtable_005DC1A4D2Ev = code.bin:0x0032A86C

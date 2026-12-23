@@ -2,6 +2,7 @@
 #ifndef INCLUDE_UNK_DLLGTS_VTABLE_00020548_H
 #define INCLUDE_UNK_DLLGTS_VTABLE_00020548_H
 
+#include "DllGts/Unk_DllGts_ViewListener.h"
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllGts/Unk_DllGts_UIInputListener.h"
@@ -30,14 +31,14 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllGts_vtable_00020548();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
-    virtual void vf14();  // slot 14
+    virtual bool Command(s32 id);  // slot 12: overrides Unk_DllGts_UIInputListener (its slot 2)
+    virtual bool Poll(void *src);  // slot 13: overrides Unk_DllGts_UIInputListener (its slot 6)
+    virtual bool InputState(void *src, bool busy);  // slot 14: overrides Unk_DllGts_UIInputListener (its slot 0)
     virtual void vf15();  // slot 15
     u8 unk_78[0x8];
     u32 m_80;  // fieldinfer: +0x80, 3 fn (draft)
@@ -45,7 +46,7 @@ public:
     u32 m_88;  // fieldinfer: +0x88, 3 fn (draft)
     u8 m_8c;  // +0x8c, 1 fn
     u8 unk_8D[0x3];
-    Unk_DllGts_vtable_00020548_Poly *m_90;  // +0x90, 2 fn, slots called 0x8
+    Unk_DllGts_ViewListener *m_90;  // +0x90
     u32 m_94;  // fieldinfer: +0x94, 1 fn (asm)
     void * m_98;  // +0x98, 2 fn
     Unk_DllGts_vtable_00020548_Poly *m_9c;  // +0x9c, 4 fn, slots called 0x4

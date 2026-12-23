@@ -523,19 +523,6 @@ void f_DllBattleMatch_0000569C(Unk_f_DllBattleMatch_0000569C_Arg0 *a0)
     a0->m_70 = (u8)1;
 }
 
-//! DllBattleMatch:0x00005E38 f_DllBattleMatch_00005E38
-u8 *f_DllBattleMatch_00005E38(Unk_f_DllBattleMatch_00005E38_Arg0 *a0)
-{
-    if (a0->m_38 == 0) {
-        a0->m_38 = 1;
-        return (u8 *)a0;
-    }
-    if (a0->m_38 != 2) {
-        return (u8 *)a0;
-    }
-    a0->m_38 = 3;
-    return (u8 *)a0;
-}
 
 //! DllBattleMatch:0x00005E5C f_DllBattleMatch_00005E5C
 void f_DllBattleMatch_00005E5C()
@@ -833,13 +820,6 @@ void f_DllBattleMatch_00012188()
 {
 }
 
-//! DllBattleMatch:0x00012988 f_DllBattleMatch_00012988
-void f_DllBattleMatch_00012988(Unk_f_DllBattleMatch_00012988_Arg0 *a0)
-{
-    if (a0->m_38 == 3) {
-        a0->m_64 = (u8)1;
-    }
-}
 
 //! DllBattleMatch:0x0001299C f_DllBattleMatch_0001299C
 void f_DllBattleMatch_0001299C()

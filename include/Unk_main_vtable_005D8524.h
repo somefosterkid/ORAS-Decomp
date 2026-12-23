@@ -3,12 +3,13 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005D8524_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D525C.h"
 
 
 // module code.bin; vtable of 12 slots
 // RTTI: ...::JobProcessMessageList
 //   base nn::nex::PeriodicJob at +0x0 (Unk_main_vtable_005D525C)
-class Unk_main_vtable_005D8524 {
+class Unk_main_vtable_005D8524 : public Unk_main_vtable_005D525C {
 public:
     virtual ~Unk_main_vtable_005D8524();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -21,8 +22,6 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    u8 unk_4[0x38];
-    u32 m_3c;  // +0x3c, 3 fn
     void * m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn

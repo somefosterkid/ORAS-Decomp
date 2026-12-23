@@ -6,8 +6,12 @@
 
 // global data_00617298: fields at the offsets the code reads/writes
 struct Unk_data_00617298 {
-    u8 unk_0[0x4];
+    s8 m_0;
+    s8 m_1;
+    s8 m_2;
+    u8 unk_3[0x1];
     s8 m_4;
+    u8 pad_5[0x1];
 };
 
 #endif

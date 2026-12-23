@@ -35,6 +35,7 @@ DllField 00075324
 DllField 00075CA0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 00075E84  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000771D4  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllField 000773B8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000775B0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000808A4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 00081DA4
@@ -46,6 +47,8 @@ DllField 00099F48
 DllField 0009F968
 DllField 000A015C
 DllField 000A1048  # scope g6t893 as:prev,push or:prev,push
+DllField 000A5858  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllField 000A58FC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000A6C08
 DllField 000A7050  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000A7388  # scope g6t893 as:btail,prev,push or:btail,prev,push
@@ -56,6 +59,7 @@ DllField 000B3FAC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllField 000B40D4
 DllField 000B8328
 DllField 000C1D84  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllField 000CB0E0  # scope g6t893 as:prev,push or:prev,push
 DllField 000CB21C  # scope g6t893 as:prev,push or:prev,push
 DllField 000CCE78
 DllField 000CD4E4  # scope g6t893 as:btail,prev,push or:btail,prev,push

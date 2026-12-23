@@ -1,8 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD6F8_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD6F8_H
 
 #include "types.h"
+
+struct Unk_main_Heap;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DD6F8_Poly {
@@ -14,8 +16,10 @@ struct Unk_main_vtable_005DD6F8_Poly {
 // RTTI: gfl::fs::ArcFile
 class Unk_main_vtable_005DD6F8 {
 public:
+    Unk_main_vtable_005DD6F8(Unk_main_Heap *heap, u32 arc, u32 mode);     // code.bin 0x0011CA2C: archive number, bit 0 of mode opens it
     virtual ~Unk_main_vtable_005DD6F8();  // slots 0,1
-    u8 unk_4[0x8];
+    Unk_main_Heap *m_4;  // +0x4
+    u8 unk_8[0x4];
     Unk_main_vtable_005DD6F8_Poly *m_c;  // +0xc, 1 fn, slots called 0x4
     u32 m_10;  // +0x10, 1 fn
     u8 unk_14[0x4];

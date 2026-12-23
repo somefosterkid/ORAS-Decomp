@@ -15,7 +15,7 @@ extern "C" void sub_DllBattle_000CAF80(u32 param_1, void *param_2, u32 param_3)
     u32 who = param_3;
     if (sub_DllBattle_00071668(4) != who || sub_DllBattle_00071668(0x1b) != 1 ||
         sub_DllBattle_00071668(0x47) != 0) return;
-    Unk_DllBattle_Ret00058C4C *self = sub_DllBattle_00058C4C(param_2_c, who);
+    Unk_DllBattle_PokeParam *self = sub_DllBattle_00058C4C(param_2_c, who);
     if (sub_DllBattle_00078818(self, 2, -1) == 0 && sub_DllBattle_00078818(self, 5, 1) == 0) return;
     if (sub_DllBattle_00063DCC(self)) return;
     sub_DllBattle_00050884(param_2_c, 1, who);

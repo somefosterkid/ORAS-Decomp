@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC_24;
 
 
 // module DllFieldEventSecretBaseMyBasePc; vtable of 6 slots
@@ -22,7 +23,7 @@ public:
     u32 m_1c;  // +0x1c, 1 fn
     u16 m_20;  // +0x20, 1 fn
     u16 m_22;  // +0x22, 1 fn
-    void * m_24;  // +0x24, 2 fn
+    Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074DC_24 *m_24;  // +0x24, 2 fn
     u32 m_28;  // +0x28, 1 fn
 };
 

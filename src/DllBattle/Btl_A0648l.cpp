@@ -6,8 +6,8 @@
 u32 f_DllBattle_00071668(u8 key);
 u32 f_DllBattle_0006B618(u32 a, u32 b);
 void f_DllBattle_00050DC0(u32 a, u32 b);
-u32 f_DllBattle_00051254(Btl_Mon* m);
-u32 f_DllBattle_0005BCEC(Btl_Mon* m, u32 k);
+u32 f_DllBattle_00051254(Unk_DllBattle_PokeParam* m);
+u32 f_DllBattle_0005BCEC(Unk_DllBattle_PokeParam* m, u32 k);
 void f_DllBattle_000500D4(u32 a, Btl_MonCtx* ctx, u32 c, u32 d, u32 e);
 Btl_Cmd* f_DllBattle_0006FCC0(u32 a, u32 b, u32 c);
 void f_DllBattle_0006D88C(u32 a, Btl_Cmd* c);
@@ -69,7 +69,7 @@ void f_DllBattle_000B4E3C(u32 a, u32 b, u32 c, u32* p) {
 
 //! DllBattle:0x000BA118 f_DllBattle_000BA118
 void f_DllBattle_000BA118(u32 a, Btl_MonCtx* ctx, u32 c) {
-    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_0c != 0x1B9) {
+    if (f_DllBattle_00071668(3) == c && ctx->f_DllBattle_00058C4C(c)->m_c != 0x1B9) {
         f_DllBattle_0006B618(0x42, 1);
     }
 }

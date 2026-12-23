@@ -12,7 +12,7 @@ void Unk_DllBattle_vtable_000E5AC0::vf2() {
     m_fe = 0x1f;
     m_f8->sub_0034D304(0);
     f_DllBattle_0005BB9C(1);
-    f_DllBattle_000584D4(static_cast<gfl::grp::RenderTargetController*>(m_ec), 0x6e);
+    f_DllBattle_000584D4(m_ec, 0x6e);
 }
 
 static inline void SetStateE8(Unk_DllBattle_vtable_000E5AC0* self) {
@@ -27,7 +27,7 @@ void Unk_DllBattle_vtable_000E5AC0::vf3() {
         Begin();
         return;
     case 1:
-        if (m_fe >= 0x1e || sub_004C69D4(&unk_4, m_ec, m_fe)) {
+        if (m_fe >= 0x1e || sub_004C69D4(Lyt(), m_ec, m_fe)) {
             m_fc = m_fd;
         }
         return;

@@ -3,23 +3,24 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5AC0_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5A9C.h"
 #include "Unk_Tiny65.h"
-#include "gfl/grp/RenderTargetController.h"
+#include "main/Unk_0014D580.h"
 
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5AC0_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllBattle_vtable_000E5AC0_Poly();  // slots 0,1 (D1,D0)
 };
 
 // module DllBattle; vtable of 7 slots
 // RTTI: btl::app::PosSelect3
 //   base btl::app::IPosSelect3 at +0x0
-class Unk_DllBattle_vtable_000E5AC0 {
+class Unk_DllBattle_vtable_000E5AC0 : public Unk_DllBattle_vtable_000E5E8C {
 public:
+    virtual ~Unk_DllBattle_vtable_000E5AC0();
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -28,14 +29,7 @@ public:
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     void Begin();
-    u8 unk_4[0x18];
-    u32 m_1c;  // +0x1c, 2 fn
-    u8 unk_20[0x4];
-    u8 m_24;  // +0x24, 2 fn
-    u8 unk_25[0x7];
-    u32 m_2c;  // +0x2c, 2 fn
-    u32 m_30;  // +0x30, 2 fn
-    u8 unk_34[0x9c];
+    u8 unk_CC[0x4];
     Unk_DllBattle_vtable_000E5AC0_Poly *m_d0;  // +0xd0, 2 fn, slots called 0x4
     u32 m_d4;  // +0xd4, 1 fn
     void * m_d8;  // +0xd8, 1 fn
@@ -44,7 +38,7 @@ public:
     u32 m_e4;  // +0xe4, 1 fn
     u8 m_e8;  // +0xe8, 2 fn
     u8 unk_E9[0x3];
-    void * m_ec;  // +0xec, 6 fn
+    Unk_0014D580 *m_ec;  // +0xec, 6 fn
     u32 m_f0;  // +0xf0, 2 fn
     Unk_DllBattle_vtable_000E5AC0_Poly *m_f4;  // +0xf4, 5 fn, slots called 0x4
     Unk_Tiny65_E *m_f8;  // +0xf8, 3 fn

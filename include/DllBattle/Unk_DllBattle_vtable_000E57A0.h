@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DE48C.h"
+struct Unk_DllBattle_vtable_000E57A0_28;
 
 
 // module DllBattle; vtable of 6 slots
@@ -17,8 +18,9 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x24];
-    void * m_28;  // +0x28, 1 fn
+    Unk_DllBattle_vtable_000E57A0_28 *m_28;  // +0x28, 1 fn
     u8 m_2c;  // +0x2c, 1 fn
+    u8 pad_2D[0x3];
 };
 
 // 32-bit layout: at least 0x2d bytes (highest member seen); allocation sites disagree or are absent

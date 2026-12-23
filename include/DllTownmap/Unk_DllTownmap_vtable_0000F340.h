@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F340_H
 
 #include "types.h"
-#include "Unk_main_vtable_005DCC40.h"
+#include "Unk_main_vtable_005DCCE8.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F150.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F518.h"
@@ -30,10 +30,15 @@ struct Unk_DllTownmap_vtable_0000F340_Poly {
 // secondary vptr at +0x78 (vtable DllTownmap:0000F3B4, 4 slots)
 // secondary vptr at +0x7c (vtable DllTownmap:0000F3CC, 3 slots)
 // one marker spot of the secret-base map: 31 of them at +0xB8 (CallBack::Draw, DllTownmap:0x00004CB8)
+// what m_5ac points at: only slot 0 is seen called (g6t1281)
+class Unk_DllTownmap_SpotListener {
+public:
+    virtual void vf0(s32 id);
+};
 struct Unk_DllTownmap_Spot {
     u8 unk_00[4];
     s32 m_04;  // texture id
-    u8 unk_08[2];
+    u16 m_08;  // the id sub_DllTownmap_00000470 gets (g6t1281)
     u8 m_0a;  // shown: 1 = the first layout
     u8 m_0b;
     u8 m_0c;
@@ -50,11 +55,10 @@ struct Unk_DllTownmap_SpotLayout {
 
 // g6t774: on its RTTI bases; the fields below +0x74 are UIView's (Unk_main_vtable_005DCC40), the vptrs at
 // +0x74/+0x78/+0x7C the interfaces'. The primary vtable's slots 12..17 are the overrides (game order).
-class Unk_DllTownmap_vtable_0000F340 : public Unk_main_vtable_005DCC40, public Unk_DllTownmap_vtable_0000F12C,
+class Unk_DllTownmap_vtable_0000F340 : public Unk_main_vtable_005DCCE8, public Unk_DllTownmap_vtable_0000F12C,
                                        public Unk_DllTownmap_vtable_0000F150, public Unk_DllTownmap_vtable_0000F518 {
 public:
     virtual ~Unk_DllTownmap_vtable_0000F340();
-    virtual void view6();  // slot 6
     virtual void view7();  // slot 7
     virtual void view8();  // slot 8
     virtual void view9();  // slot 9
@@ -64,7 +68,7 @@ public:
     virtual void cb1();  // slot 13
     virtual void Draw(s32 a1, Unk_DllTownmap_DrawParam* params, s32 idx, s32 a4);  // slot 14 (DllTownmap:0x00004CB8)
     virtual void cb3();  // slot 15
-    virtual void navi2();  // slot 16
+    virtual void navi2(s32 step);  // slot 16: overrides Unk_DllTownmap_vtable_0000F518 (its slot 2)
     virtual void input6();  // slot 17
     void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F340_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
@@ -92,7 +96,7 @@ public:
     s16 m_59c;  // +0x59c, 2 fn
     u8 unk_59E[0xa];
     Unk_DllTownmap_vtable_0000F340_Poly *m_5a8;  // +0x5a8, 1 fn, slots called 0x0
-    void * m_5ac;  // +0x5ac, 2 fn
+    Unk_DllTownmap_SpotListener *m_5ac;  // +0x5ac, 2 fn
     Unk_DllTownmap_vtable_0000F340_Poly *m_5b0;  // +0x5b0, 3 fn, slots called 0x4
 };
 

@@ -13,6 +13,7 @@ u32 f_DllPssMainMenu_000001E8(u32, u32);
 u32 f_DllPssMainMenu_000002F8(u32, u32, u32, u8);
 u32 f_DllPssMainMenu_00001810(u8 *);
 u32 f_DllPssMainMenu_00000358(u32, u32, u32);
+u32 f_DllPssMainMenu_00000358(void *, u32, u32);
 u32 f_DllPssMainMenu_000003F8(u32);
 
 //! DllPssMainMenu:0x00000438 f_DllPssMainMenu_00000438

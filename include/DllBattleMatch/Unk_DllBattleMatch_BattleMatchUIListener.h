@@ -8,9 +8,9 @@
 // own secondary vtable at its offset). Slot signatures unknown.
 class Unk_DllBattleMatch_BattleMatchUIListener {
 public:
-    virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
+    virtual void UiEvent0(s32 choice) = 0;  // slot 0
+    virtual void UiEvent1() = 0;  // slot 1
+    virtual void UiEvent2() = 0;  // slot 2
     virtual void vf3() = 0;
 };
 

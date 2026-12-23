@@ -2,6 +2,8 @@
 #define DLLBATTLE_UNIT_517D0_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
+typedef Unk_DllBattle_PokeParam Unk_DllBattle_EntryTable;   // old name, kept for drafts in progress
 
 struct Unk_DllBattle_Slot28 {
     u32 m_w[7];
@@ -12,36 +14,8 @@ struct Unk_DllBattle_SlotTable {
     Unk_DllBattle_Slot28 m_slots[4];
 };
 
-struct Unk_DllBattle_FlagTable {
-    u8 m_pad[0x1c];
-    u32 m_flags[0x26];
-};
 
-struct Unk_DllBattle_Entry14 {
-    u16 m_00;
-    u8 m_02;
-    u8 m_03;
-    u16 m_04;
-    u16 m_06;
-    u8 m_08;
-    u8 m_09;
-    u8 m_0a[4];
-};
 
-struct Unk_DllBattle_EntryTable {
-    u32 m_0;
-    u8 m_pad4[0x1B - 4];
-    u8 m_1b_0 : 5; u8 m_flag : 1;
-    u8 m_pad1c[0x116 - 0x1C];
-    Unk_DllBattle_Entry14 m_entries[4];
-    u8 m_pad2[0x152 - 0x116 - 14 * 4];
-    u8 m_count;
-
-    // one-instruction getters armlink inlined at every call and dropped (src/DllBattle/removed/EntryTable.cpp)
-    u32 GetM0() const;
-    u8 GetCount() const;
-    bool f_DllBattle_00056258();   // bit 5 of the byte at +0x1B
-};
 
 struct Unk_DllBattle_Mon {
     u8 m_pad[0x10];

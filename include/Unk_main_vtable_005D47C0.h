@@ -3,6 +3,12 @@
 
 #include "types.h"
 
+// armcc keyword; the host compiler (port, host64 ratchet) has plain inline. A new-expression of an event class
+// needs its constructor inlined even in a large caller, as the game has it.
+#ifndef __ARMCC_VERSION
+#define __forceinline inline
+#endif
+
 // A 6-slot polymorphic base that holds a pointer (+0xC) it was constructed with. Names guessed;
 // only the offsets are the game's.
 struct Unk_main_vtable_005D47C0 {

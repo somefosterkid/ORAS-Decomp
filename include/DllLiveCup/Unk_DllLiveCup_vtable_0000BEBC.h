@@ -25,9 +25,9 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual void UiEvent1();  // slot 6: overrides Unk_DllLiveCup_LiveCupUIListener (its slot 1)
     virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
+    virtual void UiEvent3();  // slot 8: overrides Unk_DllLiveCup_LiveCupUIListener (its slot 3)
     void * m_50;  // +0x50, 2 fn
     void * m_54;  // +0x54, 3 fn
     Unk_DllLiveCup_vtable_0000BEBC_Poly *m_58;  // +0x58, 2 fn, slots called 0x4

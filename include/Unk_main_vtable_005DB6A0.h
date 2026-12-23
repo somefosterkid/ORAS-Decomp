@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB6A0_H
 
 #include "types.h"
+#include "nw_gfx_SceneObject.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DB6A0_Poly {
@@ -19,10 +20,10 @@ struct Unk_main_vtable_005DB6A0_Poly {
 // module code.bin; vtable of 11 slots
 // RTTI: nw::gfx::TransformNode
 //   base nw::gfx::SceneNode at +0x0 (Unk_main_vtable_005DBD7C)
-class Unk_main_vtable_005DB6A0 {
+class Unk_main_vtable_005DB6A0 : public nw::gfx::SceneObject {
 public:
     virtual ~Unk_main_vtable_005DB6A0();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
@@ -68,18 +69,7 @@ public:
     f32 m_80;  // +0x80, classgrow: game access sites
     f32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 2 fn
-    u32 m_8c;  // typeinfer: +0x8c, 1 fn
-    u32 m_90;  // typeinfer: +0x90, 1 fn
-    u32 m_94;  // typeinfer: +0x94, 1 fn
-    u32 m_98;  // typeinfer: +0x98, 1 fn
-    u32 m_9c;  // typeinfer: +0x9c, 1 fn
-    u32 m_a0;  // typeinfer: +0xa0, 1 fn
-    u32 m_a4;  // typeinfer: +0xa4, 1 fn
-    u32 m_a8;  // typeinfer: +0xa8, 1 fn
-    u32 m_ac;  // typeinfer: +0xac, 1 fn
-    u32 m_b0;  // typeinfer: +0xb0, 1 fn
-    u32 m_b4;  // typeinfer: +0xb4, 1 fn
-    u32 m_b8;  // typeinfer: +0xb8, 1 fn
+    f32 m_8c[3][4];  // +0x8c, the world matrix (0x00145214 and 0x002EACAC read it as a 3x4 matrix)
     u8 unk_BC[0x30];
     f32 m_ec;  // +0xec, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_f0;  // +0xf0, 1 fn  // fieldinfer: was u32, 1 fn (asm)

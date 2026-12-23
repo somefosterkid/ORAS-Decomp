@@ -2,16 +2,12 @@
 #define DLLBATTLE_UNK_ACTHOST_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
-// Battle action host: owns a table of 24 action slots (guessed names, offsets from the code).
-struct Unk_DllBattle_ActSlot {
-    u8 m_pad0[0x1b];
-    u8 m_1b;
-};
 
 struct Unk_DllBattle_ActTable {
     u8 m_pad0[0x84];
-    Unk_DllBattle_ActSlot* m_84[24];
+    Unk_DllBattle_PokeParam* m_84[24];
 };
 
 struct Unk_DllBattle_ActHost {
@@ -24,8 +20,8 @@ struct Unk_DllBattle_ActHost {
     s32 runAction(u32 a, u32 b, s32 c);
 };
 
-Unk_DllBattle_ActSlot* f_DllBattle_00079530(void* a, Unk_DllBattle_ActTable* t, Unk_DllBattle_ActSlot* s);
-void f_DllBattle_0006F9A0(Unk_DllBattle_ActHost* h, s32 c, Unk_DllBattle_ActSlot* s, s32* out);
-s32 f_DllBattle_00026018(Unk_DllBattle_ActHost* h, Unk_DllBattle_ActSlot* a, Unk_DllBattle_ActSlot* b, s32* buf, u32 z);
+Unk_DllBattle_PokeParam* f_DllBattle_00079530(void* a, Unk_DllBattle_ActTable* t, Unk_DllBattle_PokeParam* s);
+void f_DllBattle_0006F9A0(Unk_DllBattle_ActHost* h, s32 c, Unk_DllBattle_PokeParam* s, s32* out);
+s32 f_DllBattle_00026018(Unk_DllBattle_ActHost* h, Unk_DllBattle_PokeParam* a, Unk_DllBattle_PokeParam* b, s32* buf, u32 z);
 
 #endif

@@ -5,8 +5,13 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DE1FC.h"
+#include "MainFloat8.h"
 
 class Unk_main_vtable_005E1930;
+struct Unk_main_CameraSrc {
+    u8 _00[0x1A8];
+    MainFloat8Pair m_1A8;
+};
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DDF5C_Poly {
     virtual void vf0();
@@ -42,7 +47,7 @@ public:
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
     virtual void vf20(u32 a1);  // slot 20 (parameters: lower bound from code)
-    virtual s32 vf21();  // slot 21
+    virtual Unk_main_CameraSrc *vf21();  // slot 21
     Vec3 m_4;  // fieldinfer: +0x4, 3 fn (asm, moved as one)
     u8 unk_10[0x10];
     Unk_main_vtable_005DDF5C_Poly *m_20;  // +0x20, 4 fn, slots called 0x8

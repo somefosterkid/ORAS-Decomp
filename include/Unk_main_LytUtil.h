@@ -8,6 +8,7 @@
 struct Unk_main_LytUtil_Res {
     u8 unk_0[0x18];
     void* m_18;
+    void* m_1c;
 };
 
 // RTTI: app::util::LytUtil, a non-polymorphic base (at +0x4 of DllHeading's parts, after
@@ -15,7 +16,10 @@ struct Unk_main_LytUtil_Res {
 // by its users; the fields after it are the derived classes' own (their order differs).
 class Unk_main_LytUtil {
 public:
+    Unk_main_LytUtil();
     ~Unk_main_LytUtil();
+    void sub_00365388();
+    Unk_main_LytUtil *Lyt() { return this; }  // this part of a derived object
     u8 unk_0[0x8];
 };
 

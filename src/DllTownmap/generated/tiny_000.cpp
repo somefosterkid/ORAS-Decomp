@@ -20,6 +20,7 @@ u32 f_DllTownmap_00002BFC(u8 *);
 u32 f_DllTownmap_000004A8(u32);
 u32 f_DllTownmap_000004B0(u32, u32, u32, u32);
 u8 *f_DllTownmap_000004B8(u32, u32, u32);
+u8 *f_DllTownmap_000004B8(void *, u32, u32);
 u32 f_DllTownmap_00004724(u8 *);
 u32 f_DllTownmap_00004E2C(u8 *);
 u32 f_DllTownmap_00004F70(u8 *);

@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllWazaOmoidashi_00000628(s32 a0);
+extern "C" s32 sub_DllWazaOmoidashi_00000628(void *a0);
 
 #endif

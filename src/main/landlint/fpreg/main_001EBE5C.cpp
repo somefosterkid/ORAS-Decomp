@@ -14,7 +14,7 @@ extern "C" u8 sub_main_00465294(void);
 
 
 
-extern "C" u8 sub_main_001EBE5C(Unk_sub_main_001EBE5C_Arg0 *arg0, s16 arg1, void *arg2) {
+extern "C" u8 sub_main_001EBE5C(Unk_sub_main_001EBE5C_Arg0 *arg0, s16 arg1, Unk_main_Heap *arg2) {
     Unk_sub_main_001EBE5C_Arg0 *arg0_c = arg0;
     s32 temp_r5;
     u8 var_r0;

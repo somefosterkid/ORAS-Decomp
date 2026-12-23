@@ -4,6 +4,9 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+#include "RemovedCall.h"
+#include "iface/Unk_iface_field_EventShopBuyCall_IState.h"
+#include "main/Unk_main_ShopItemList.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE89C;  // classgrow: pointee of a member
@@ -14,9 +17,11 @@ struct Unk_main_vtable_005DF24C_Poly {
     virtual void vf3();
     virtual void vf4(u32 a1);
     virtual void vf5(u32 a1);
+    u8 pad_4[0x4];
+    s32 m_8;  // +0x8, landlint_m2c owner fold
 };
 
-class Unk_main_vtable_005E1930;
+struct Unk_main_Heap;
 
 // module code.bin; vtable of 6 slots
 // RTTI: field::EventShopBuyCall
@@ -28,14 +33,23 @@ public:
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
-    u32 m_18;  // +0x18, classgrow: game access sites
-    u32 m_1c;  // +0x1c, classgrow: game access sites
+    // the selected entry: the first row shown (m_1c) plus the cursor row on the screen (m_18)
+    s32 selectedIndex() const { return m_18 + m_1c; }
+    // ends the state shown now; the caller stores the next one
+    void deleteState() {
+        if (m_244 != 0) {
+            sub_removed(0, 0, 0);
+            delete m_244;
+        }
+    }
+
+    s32 m_18;  // +0x18, cursor row on the screen (0..6)
+    s32 m_1c;  // +0x1c, first row shown
     u8 m_20;  // +0x20, classgrow: game access sites
     u8 m_21;  // +0x21, classgrow: game access sites
     u8 unk_22[0x2];
-    u32 m_24;  // +0x24, classgrow: game access sites
-    u8 unk_28[0x1e8];
-    u32 m_210;  // +0x210, classgrow: game access sites
+    s32 m_24;  // +0x24, classgrow: game access sites
+    Unk_main_ShopItemList m_28;  // +0x28, the goods; its count is at +0x210
     u8 unk_214[0x1c];
     void * m_230;  // +0x230, 2 fn
     u8 m_234;  // +0x234, 1 fn
@@ -45,7 +59,7 @@ public:
     u8 m_23c;  // +0x23c, 1 fn
     u8 unk_23D[0x3];
     Unk_main_vtable_005DF24C_Poly *m_240;  // +0x240, 1 fn, slots called 0x4,0x10
-    Unk_main_vtable_005DF24C_Poly *m_244;  // +0x244, 1 fn, slots called 0x8
+    Unk_iface_field_EventShopBuyCall_IState *m_244;  // +0x244, the state running now
     u32 m_248;  // +0x248, 1 fn
     u32 m_24c;  // +0x24c, classgrow: game access sites
     s8 m_250;  // +0x250, classgrow: game access sites
@@ -53,13 +67,13 @@ public:
     void * m_254;  // +0x254, 1 fn
     void * m_258;  // +0x258, 1 fn
     u8 unk_25C[0x4];
-    Unk_main_vtable_005E1930 *m_260;  // +0x260, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    Unk_main_Heap *m_260;  // +0x260, the heap of the states (operator new)
     u32 m_264;  // +0x264, 1 fn
     u8 unk_268[0x4];
     u32 m_26c;  // +0x26c, classgrow: game access sites
     u8 unk_270[0x4];
     Unk_main_vtable_005DF24C_Poly *m_274;  // +0x274, 2 fn, slots called 0x4
-    u32 m_278;  // +0x278, 1 fn
+    void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
     u8 unk_27C[0x10];
     u32 m_28c;  // +0x28c, classgrow: game access sites
     u8 unk_290[0xc];

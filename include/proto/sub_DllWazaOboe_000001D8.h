@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllWazaOboe_000001D8(s32 a0);
+extern "C" s32 sub_DllWazaOboe_000001D8(void *a0);
 
 #endif

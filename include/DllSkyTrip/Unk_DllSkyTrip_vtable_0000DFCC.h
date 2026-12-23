@@ -2,11 +2,12 @@
 #define INCLUDE_UNK_DLLSKYTRIP_VTABLE_0000DFCC_H
 
 #include "types.h"
+#include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DF10.h"
 
 // Unk_DllSkyTrip_vtable_0000DFCC (module DllSkyTrip, as-rev2 vtable): generated from the code of its 6 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
-class Unk_DllSkyTrip_vtable_0000DFCC {
+class Unk_DllSkyTrip_vtable_0000DFCC : public Unk_DllSkyTrip_vtable_0000DF10 {
 public:
     Unk_DllSkyTrip_vtable_0000DFCC();  // constructor, DllSkyTrip:000018E4
     virtual ~Unk_DllSkyTrip_vtable_0000DFCC();  // slots 0,1 (D1,D0), DllSkyTrip:0000C69C
@@ -14,7 +15,7 @@ public:
     virtual void vf3();  // slot 3, DllSkyTrip:0000C254
     virtual void vf4();  // slot 4, DllSkyTrip:0000C078; parameters: lower bound from its code
     virtual void vf5();  // slot 5, DllSkyTrip:0000C088
-    u8 unk_4[0x1c];
+    u8 unk_1c[0x4];
     f32 m_20;  // +0x20, 1 fn
     f32 m_24;  // +0x24, 1 fn
     f32 m_28;  // +0x28, 1 fn

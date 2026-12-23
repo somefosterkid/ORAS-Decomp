@@ -2,21 +2,15 @@
 #define INCLUDE_UNK_DLLPSSRULESELECTVTABLE_000032A0_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "Unk_main_vtable_005DD490.h"
 
 // Unk_DllPssRuleSelectVtable_000032A0 (module DllPssRuleSelect, as-rev2 vtable): generated from the code of its 16 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
 // Polymorphic helper object reached through members of Unk_DllPssRuleSelectVtable_000032A0: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
-struct Unk_DllPssRuleSelectVtable_000032A0_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
+typedef Unk_main_vtable_005DCCE8 Unk_DllPssRuleSelectVtable_000032A0_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
 
 class Unk_DllPssRuleSelectVtable_000032A0 {
 public:
@@ -36,11 +30,17 @@ public:
     virtual void vf12();  // slot 12, DllPssRuleSelect:000006C4
     virtual void vf13();  // slot 13, DllPssRuleSelect:00000704
     virtual ~Unk_DllPssRuleSelectVtable_000032A0();  // slots 14,15 (D1,D0), DllPssRuleSelect:00000898
+    // Deletes the view and gives back its heap. The destructors (D1, D0) and the update function hold the same code.
+    void ReleaseView()
+    {
+        if (m_4) {
+            delete m_4;
+            m_4 = 0;
+        }
+        m_heap.sub_00361208();
+    }
     Unk_DllPssRuleSelectVtable_000032A0_Poly *m_4;  // +0x4, 2 fn, slots called: 0x18
-    u8 unk_8[0x4];
-    u32 m_c;  // typeinfer: +0xc, 1 fn
-    u8 unk_10[0xc];
-    void * m_1c;  // typeinfer: +0x1c, 1 fn
+    Unk_main_vtable_005DD490 m_heap;  // +0x8: the heap the view is made on (app::util::Heap)
     void *m_20;  // +0x20, 3 fn
     u8 m_24;  // typeinfer: +0x24, 1 fn
     u8 m_25;  // +0x25, 3 fn

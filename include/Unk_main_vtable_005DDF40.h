@@ -2,12 +2,114 @@
 #define UNK_MAIN_VTABLE_005DDF40_H
 
 #include "types.h"
+#include <string.h>
 
 struct Unk_main_vtable_005DDF40_Item;
+struct Unk_main_vtable_005DDFFC;
+
+// a set of flags, one bit each
+struct Unk_main_vtable_005DDF40_Flags {
+    u32 m_count;
+    u8* m_bits;
+
+    bool Test(u32 index) const {
+        if (index < m_count) return (m_bits[index >> 3] >> (index & 7)) & 1;
+        return false;
+    }
+    void Set(u32 index) {
+        if (index < m_count) m_bits[index >> 3] |= 1 << (index & 7);
+    }
+    void Clear(u32 index) {
+        if (index < m_count) m_bits[index >> 3] &= ~(1 << (index & 7));
+    }
+    // the first clear flag
+    bool FindClear(u32* found) const {
+        for (u32 i = 0; i < m_count; i++) {
+            if (!Test(i)) {
+                if (found) *found = i;
+                return true;
+            }
+        }
+        return false;
+    }
+    void Copy(const Unk_main_vtable_005DDF40_Flags& other) {
+        if (other.m_count == m_count) memcpy(m_bits, other.m_bits, (m_count + 7) >> 3);
+    }
+};
+
+// one object that is bound to a list
+struct Unk_main_vtable_005DDF40_Node {
+    Unk_main_vtable_005DDFFC* m_object;
+    u32 m_4;
+    u16 m_8;
+    Unk_main_vtable_005DDF40_Flags* m_flags;
+    Unk_main_vtable_005DDF40_Node* m_prev;
+    Unk_main_vtable_005DDF40_Node* m_next;
+};
+
+// a linked list whose nodes come from an array (m_nodes, taken nodes in m_used)
+struct Unk_main_vtable_005DDF40_List {
+    u32 m_0;
+    u32 m_4;
+    s32 m_count;
+    Unk_main_vtable_005DDF40_Node m_end;
+    Unk_main_vtable_005DDF40_Node* m_nodes;
+    Unk_main_vtable_005DDF40_Flags* m_used;
+    u32 m_2c;
+    u32 m_30;
+    void (*m_reset)(Unk_main_vtable_005DDF40_Node* node, void* arg);
+    s32 (*m_compare)(Unk_main_vtable_005DDF40_Node* node, Unk_main_vtable_005DDFFC* object, void* arg);
+    u32 m_3c;
+    void* m_arg;
+
+    Unk_main_vtable_005DDF40_Node* Find(Unk_main_vtable_005DDFFC* object) {
+        for (Unk_main_vtable_005DDF40_Node* node = m_end.m_next; node != &m_end; node = node->m_next) {
+            if (m_compare(node, object, m_arg) == 0) return node;
+        }
+        return NULL;
+    }
+    Unk_main_vtable_005DDF40_Node* Take(u32* index) {
+        Unk_main_vtable_005DDF40_Node* node = NULL;
+        if (m_used->FindClear(index)) {
+            node = &m_nodes[*index];
+            m_reset(node, m_arg);
+            node->m_prev = NULL;
+            node->m_next = NULL;
+        }
+        return node;
+    }
+    void Remove(Unk_main_vtable_005DDF40_Node* node) {
+        Unk_main_vtable_005DDF40_Node* prev = node->m_prev;
+        Unk_main_vtable_005DDF40_Node* next = node->m_next;
+        prev->m_next = next;
+        prev = node->m_prev;
+        next = node->m_next;
+        next->m_prev = prev;
+        u32 index = (u32)((u8*)node - (u8*)m_nodes) / sizeof(Unk_main_vtable_005DDF40_Node);
+        m_reset(node, m_arg);
+        node->m_next = node->m_prev = NULL;
+        m_used->Clear(index);
+        m_count--;
+    }
+    Unk_main_vtable_005DDF40_Node* Append() {
+        u32 index = 0;
+        Unk_main_vtable_005DDF40_Node* node = Take(&index);
+        if (node) {
+            node->m_next = &m_end;
+            node->m_prev = m_end.m_prev;
+            m_end.m_prev->m_next = node;
+            m_end.m_prev = node;
+            m_used->Set(index);
+            m_count++;
+        }
+        return node;
+    }
+};
 
 struct Unk_main_vtable_005DDF40_Entry {
     Unk_main_vtable_005DDF40_Item* m_item;
-    u8 m_unk4[0x18];
+    u8 m_unk4[0x14];
+    Unk_main_vtable_005DDF40_List* m_list;
     u32 m_field1C;
 };
 
@@ -33,6 +135,14 @@ struct Unk_main_vtable_005DDF40 {
     Unk_main_vtable_005DDF40_Entry* m_entries;
 
     void Visit(s32 i, s32 arg);
+    // the entry whose list holds the object, -1 when none does
+    s32 FindEntry(Unk_main_vtable_005DDFFC* object, Unk_main_vtable_005DDF40_Node*& node) {
+        for (s16 i = 0; i < m_count; i++) {
+            node = m_entries[i].m_list->Find(object);
+            if (node) return i;
+        }
+        return -1;
+    }
     void ForEachItem(s32 arg);
     void sub_0038CAF0(Unk_main_vtable_005DDF40_Item* item, s32 arg);
     void SetEntryField1C(s32 index, u32 value);

@@ -2,6 +2,7 @@
 #define UNK_MAIN_SMALL_00353EDC_H
 
 #include "types.h"
+#include "MathTypes.h"
 #include "HeapNew.h"
 
 // small accessor-like functions of code.bin 0x00353EDC..0x0037B9E4 and the
@@ -178,7 +179,11 @@ struct Unk_main_PairQueue {
     u32 *m_a;
     u32 *m_b;
     Unk_main_Parent *m_0c;
-    u8 m_unk10[0xd40 - 0x10];
+    u8 m_unk10[0x540 - 0x10];
+    Mtx44 m_540;  // three matrices the drawing functions set together (code.bin 0x00383608)
+    Mtx44 m_580;
+    Mtx44 m_5c0;
+    u8 m_unk600[0xd40 - 0x600];
     s16 m_d40;
     s16 m_d42;
     s16 m_d44;
@@ -189,9 +194,22 @@ struct Unk_main_PairQueueHolder {
     Unk_main_PairQueue *m_queue;
 };
 struct Unk_main_Globals006173F0 {
-    u8 m_unk0[0x48];
+    u8 m_unk0[0x3];
+    u8 m_3;  // +0x3, landlint_m2c owner fold
+    u8 m_unk4[0x44];
     Unk_main_PairQueueHolder *m_48;
-    u8 m_unk4c[0xc8 - 0x4c];
+    u8 m_unk4C[0x10];
+    s32 m_5c;  // +0x5c, landlint_m2c owner fold
+    s32 m_60;  // +0x60, landlint_m2c owner fold
+    u8 m_unk64[0x8];
+    s32 (*m_6c)(s32 *);  // +0x6c, landlint_m2c owner fold
+    struct Unk_main_0039D3A8Src *m_70;  // +0x70
+    u8 m_unk74[0x4];
+    struct Unk_main_0039D3A8Src *m_78;  // +0x78
+    struct Unk_main_0039D3A8Src *m_7c;  // +0x7c
+    u8 m_unk80[0xc];
+    u32 m_8c;
+    u8 m_unk90[0x38];
     Unk_main_Entry8 *m_c8;
     s32 m_cc;
     Unk_main_Ctl *m_d0;

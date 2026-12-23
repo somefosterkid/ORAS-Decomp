@@ -4,9 +4,10 @@
 #include "types.h"
 
 struct Unk_00061A04_0007C71C {
-    u32 m_values[6];
+    struct Unk_DllBattle_PokeParam *m_values[6];
     u8 m_count;
-    u32 f_DllBattle_0007C71C(u32 i);
+    struct Unk_DllBattle_PokeParam *f_DllBattle_0007C71C(u32 i);
+    u8 GetCount();
 };
 
 #endif

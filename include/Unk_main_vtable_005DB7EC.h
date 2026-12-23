@@ -1,24 +1,22 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// Edited by hand (arrays and bases from the destructors); do not regenerate.
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DB7EC_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DB7EC_H
 
 #include "types.h"
 #include "Unk_main_vtable_005DB46C.h"
 
-
-// module code.bin; vtable of 9 slots
-// RTTI: ...::AnimInterpolator
-//   base nw::gfx::AnimBlender at +0x0 (Unk_main_vtable_005DB46C)
+// nw::gfx::AnimInterpolator (RTTI; base nw::gfx::AnimBlender at +0x0); vtable of 9 slots
 class Unk_main_vtable_005DB7EC : public Unk_main_vtable_005DB46C {
 public:
     virtual ~Unk_main_vtable_005DB7EC();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf6(u32 a1, u32 a2);  // slot 6
-    u8 unk_3C[0x4];
-    u8 m_40;  // +0x40, 1 fn
-    u8 m_41;  // +0x41, 1 fn
-    u8 m_42;  // +0x42, 1 fn
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
+    virtual const void *GetResult(void *target, s32 member);  // slot 6
+
+    nw::ut::AllocMoveArray<f32> m_20;  // +0x20
+    nw::ut::AllocMoveArray<f32> m_30;  // +0x30
+    u8 m_40;  // +0x40
+    u8 m_41;  // +0x41
+    u8 m_42;  // +0x42
 };
 
-// 32-bit layout: at least 0x43 bytes (highest member seen); allocation sites disagree or are absent
 #endif

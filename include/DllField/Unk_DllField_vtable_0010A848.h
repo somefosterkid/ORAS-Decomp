@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A848_H
 
 #include "types.h"
+struct Unk_DllField_vtable_00107254_8;
+struct Unk_DllField_vtable_00107254_34;
 
 
 // module DllField; vtable of 7 slots
@@ -20,7 +22,7 @@ public:
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual void vf6();  // slot 6
     u32 m_4;  // +0x4, 1 fn
-    void *m_8;  // +0x8, classgrow: game access sites
+    Unk_DllField_vtable_00107254_8 *m_8;  // +0x8, classgrow: game access sites
     void * m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, classgrow: game access sites
     u8 m_14;  // +0x14, 2 fn
@@ -40,7 +42,7 @@ public:
     u32 m_2c;  // fieldinfer: +0x2c, 1 fn (asm)
     u8 m_30;  // +0x30, classgrow: game access sites
     u8 unk_31[0x3];
-    void * m_34;  // +0x34, 1 fn
+    Unk_DllField_vtable_00107254_34 *m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 2 fn
     u32 m_3c;  // +0x3c, 2 fn
     f32 m_40;  // +0x40, 1 fn
@@ -86,7 +88,9 @@ public:
     u8 m_f6;  // fieldinfer: +0xf6, 1 fn (asm)
     u8 unk_F7[0x147];
     u16 m_23e;  // fieldinfer: +0x23e, 1 fn (asm)
-    u8 unk_240[0x244];
+    u8 unk_240[0x1c0];
+    u8 m_400;  // +0x400, landlint_m2c owner fold
+    u8 unk_401[0x83];
     u16 m_484;  // fieldinfer: +0x484, 2 fn (asm)
     u16 m_486;  // fieldinfer: +0x486, 2 fn (asm)
     u32 m_488;  // fieldinfer: +0x488, 3 fn (asm)

@@ -15,6 +15,7 @@ struct Unk_main_vtable_005DF058 : Unk_main_vtable_005DE6F4 {
     virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
+    u32 m_value1C;
 
     u32 m_20;  // +0x20, classgrow: game access sites
     u8 unk_24[0x4];

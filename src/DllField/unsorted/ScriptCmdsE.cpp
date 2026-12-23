@@ -70,14 +70,6 @@ u32 f_DllField_00053DE0(void* vm, const FieldScriptArgs* a) {
     return 0;
 }
 
-//! DllField:0x00053E18 f_DllField_00053E18
-u32 f_DllField_00053E18(void* vm, const FieldScriptArgs* a) {
-    u16 x = a->m_word[1];
-    u16 y = a->m_word[2];
-    sub_0046210C(&sub_003FE92C()->m_0c->m_1c->m_work->m_e80, x, y);
-    return 0;
-}
-
 //! DllField:0x00055FCC f_DllField_00055FCC
 u32 f_DllField_00055FCC(void* vm, const FieldScriptArgs* a) {
     u32 id = (u16)a->m_word[1];
@@ -88,18 +80,6 @@ u32 f_DllField_00055FCC(void* vm, const FieldScriptArgs* a) {
     return r;
 }
 
-//! DllField:0x0003A23C f_DllField_0003A23C
-u32 Unk_FieldStepper::f_DllField_0003A23C() {
-    s8 n = m_10 + 1;
-    m_10 = n;
-    if (n < m_11) {
-        return 2;
-    }
-    if (m_0c + 1 >= 0) {
-        m_0c++;
-    }
-    return 1;
-}
 
 //! DllField:0x0004670C f_DllField_0004670C
 u32 Unk_FieldStepper::f_DllField_0004670C() {

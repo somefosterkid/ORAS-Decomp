@@ -2,9 +2,10 @@
 #define DLLBATTLE_BTLSLOTFX_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Unk_00061A04.h"
 
-struct Unk_DllBattle_EntryTable;
+struct Unk_DllBattle_PokeParam;
 struct Unk_KgSlotSet;
 
 // One 0x68-byte entry of the battle slot effect table.
@@ -20,7 +21,7 @@ struct Unk_DllBattle_SlotFx {
     u32 m_1c;
     u32 m_20;
     u8 m_24;
-    u8 m_pad25;
+    u8 m_25;
     u8 m_26;
     u8 m_pad27;
     u32 m_28[4];
@@ -56,15 +57,15 @@ struct Unk_DllBattle_SlotFxUser {
 
     void applySlot(s32 slot);
 
-    Unk_DllBattle_EntryTable* entryTable();
+    Unk_DllBattle_PokeParam* entryTable();
     void showRatio(u32 slot);
     void showHp(u32 slot);
     void syncSlots();
     void setSlotPanes(u32 n, bool off);
 };
 
-u32 f_DllBattle_0005ADD4(Unk_DllBattle_EntryTable* t, u32 i);
-void f_DllBattle_00056148(Unk_DllBattle_EntryTable* t, u32 i, u8* a, u8* b);
+u32 f_DllBattle_0005ADD4(Unk_DllBattle_PokeParam* t, u32 i);
+void f_DllBattle_00056148(Unk_DllBattle_PokeParam* t, u32 i, u8* a, u8* b);
 
 
 #endif

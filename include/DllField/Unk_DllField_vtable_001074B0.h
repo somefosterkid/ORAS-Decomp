@@ -9,28 +9,15 @@
 
 class Unk_DllField_vtable_001074B0 : public Unk_iface_field_EventForceMovingFloor {
 public:
-    Unk_DllField_vtable_001074B0();  // constructor, DllField:00028D5C
-    virtual void vf0();  // slot 0, DllField:00028DA8
-    virtual void vf1();  // slot 1, DllField:00028D98
+    Unk_DllField_vtable_001074B0(void *heap);  // constructor, DllField:00028D5C
+    virtual ~Unk_DllField_vtable_001074B0();  // slots 0,1
     virtual void vf2();  // slot 2, DllField:000012B4
     virtual void vf3(u32 a1);  // slot 3, DllField:00028D44; parameters: lower bound from its code
-    virtual void vf4();  // slot 4, DllField:000012D8
+    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4, DllField:000012D8
     virtual void vf5();  // slot 5, DllField:000012BC
     virtual void vf6();  // slot 6, DllField:00028A40
     virtual void vf7();  // slot 7, DllField:00028660
     virtual void vf8();  // slot 8, DllField:00028930
-    u8 unk_4[0x4];
-    u16 m_8;  // +0x8, classgrow: game access sites
-    u16 m_a;  // +0xa, classgrow: game access sites
-    u8 unk_C[0xc];
-    void *m_18;  // +0x18, 3 fn
-    void *m_1c;  // +0x1c, classgrow: game access sites
-    u32 m_20;  // +0x20, 3 fn
-    u8 unk_24[0x4];
-    u8 m_28;  // typeinfer: +0x28, 1 fn
-    u8 unk_29[0x5];
-    u8 m_2e;  // typeinfer: +0x2e, 1 fn
-    u8 m_2f;  // +0x2f, 1 fn
     void *m_30;  // +0x30, 1 fn
     u8 m_34;  // +0x34, 1 fn
     u8 unk_35[0x1];

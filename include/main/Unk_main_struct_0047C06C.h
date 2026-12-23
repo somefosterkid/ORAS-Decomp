@@ -3,12 +3,21 @@
 #define INCLUDE_UNK_MAIN_STRUCT_0047C06C_H
 
 #include "types.h"
+struct Unk_main_struct_0047C06C_4;
+struct Unk_main_struct_0047C06C_0;
 
 struct Unk_main_struct_0047C06C {
-    u8 unk_0[0xA];
+    Unk_main_struct_0047C06C_0 *m_0;  // +0x0, landlint_m2c owner fold
+    Unk_main_struct_0047C06C_4 *m_4;  // +0x4, landlint_m2c owner fold
+    u8 unk_8[0x2];
     s8 m_a;
     u8 m_b;  // +0xb, classgrow: game access sites
-    u8 unk_C[0x20];
+    u8 unk_C[0x4];
+    s32 m_10;  // +0x10, landlint_m2c owner fold
+    s32 m_14;  // +0x14, landlint_m2c owner fold
+    u8 unk_18[0xc];
+    s32 m_24;  // +0x24, landlint_m2c owner fold
+    s32 m_28;  // +0x28, landlint_m2c owner fold
 };
 
 #endif

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "DllField/Unk_DllField_vtable_00106DFC.h"
+#include "Unk_main_vtable_005DCCE8.h"
 
 // A member with a real destructor (code.bin:003A5E9C); its layout is unknown.
 struct Unk_DllField_Owned8 {
@@ -20,8 +21,17 @@ public:
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
+    // Deletes the view and gives back its heap. The destructors (D1, D0) and the update function hold the same code.
+    void ReleaseView()
+    {
+        if (m_view) {
+            delete m_view;
+            m_view = 0;
+        }
+        m_heap.sub_00361208();
+    }
     u8 m_unk04[0xc];
-    Unk_DllField_ReleaseHolder m_owned;
+    Unk_main_vtable_005DCCE8* m_view;  // +0x10: RTTI app::ui::UIView
     Unk_main_vtable_005DD490 m_heap;
     u8 m_unk2c[4];
     Unk_DllField_Owned8 m_30;

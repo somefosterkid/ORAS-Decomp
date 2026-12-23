@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+struct Unk_DllUSGymElec_vtable_00005138_18;
 
 
 // module DllUSGymElec; vtable of 6 slots
@@ -16,7 +17,7 @@ public:
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
-    void * m_18;  // +0x18, 1 fn
+    Unk_DllUSGymElec_vtable_00005138_18 *m_18;  // +0x18, 1 fn
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

@@ -21,7 +21,6 @@ u32 Unk_DllPssMessageWindow_vtable_000022CC::f_000018E8() {
     return in->m_state84 == 5;
 }
 
-extern u32 sub_0012BCA4(u32 id);
 extern void* sub_001120AC(u32 heap, u32 a, u32 b, u32 c, u32 d);
 extern void sub_00370A48(u32 v);
 extern void sub_0012B724(Unk_DllPssMessageWindow_Pair* p);

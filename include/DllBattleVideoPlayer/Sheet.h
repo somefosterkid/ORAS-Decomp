@@ -2,8 +2,9 @@
 #define DLLBATTLEVIDEOPLAYER_SHEET_H
 
 #include "types.h"
+#include "HeapNew.h"
 
-struct Unk_DllBattleVideoPlayer_Heap;
+typedef Unk_main_Heap Unk_DllBattleVideoPlayer_Heap;
 
 // a 20-byte record: a key at +0xC and two values
 struct Unk_DllBattleVideoPlayer_SheetEntry {

@@ -3,7 +3,7 @@
 #include "proto/sub_0014EA9C.h"
 
 //! DllBattle:0x00020D3C f_DllBattle_00020D3C
-u32 f_DllBattle_00020D3C(Unk_BattleActCtx* ctx, const Unk_BattleRecList* list, Btl_Mon** mons,
+u32 f_DllBattle_00020D3C(Unk_BattleActCtx* ctx, const Unk_BattleRecList* list, Unk_DllBattle_PokeParam** mons,
                          u16* vals, u8* b0, u8* b1, u8* b2) {
     u32 i = 0;
     u32 n = i;

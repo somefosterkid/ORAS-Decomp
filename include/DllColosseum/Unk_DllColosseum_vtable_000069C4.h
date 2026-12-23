@@ -4,11 +4,11 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+struct Unk_DllColosseum_vtable_000069C4_78;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllColosseum_vtable_000069C4_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllColosseum_vtable_000069C4_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
 };
@@ -26,13 +26,13 @@ public:
     virtual ~Unk_DllColosseum_vtable_000069C4();  // slots 5,6
     void f_DllColosseum_000022FC();
     void f_DllColosseum_000024D8(int mode);
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     u8 unk_74[0x4];
-    u32 m_78;
+    Unk_DllColosseum_vtable_000069C4_78 *m_78;
     Unk_DllColosseum_vtable_000069C4_Poly *m_7c;  // +0x7c, 2 fn, slots called 0x4
     Unk_DllColosseum_vtable_000069C4_Poly *m_80;  // +0x80, 2 fn, slots called 0x4
     Unk_DllColosseum_vtable_000069C4_Poly *m_84;  // +0x84, 2 fn, slots called 0x4

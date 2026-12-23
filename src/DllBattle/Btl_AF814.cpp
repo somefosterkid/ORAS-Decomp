@@ -5,7 +5,7 @@
 #include "DllBattle/sub_DllBattle_0006FCC0.h"
 #include "DllBattle/Unk_BtlMonCtx.h"
 #include "DllBattle/Unk_DllBattle_BtlSetup.h"
-#include "DllBattle/Unk_DllBattle_Ret00058C4C.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/sub_DllBattle_0006D88C.h"
 #include "DllBattle/Btl_CmdKind6.h"
 #include "proto/f_DllBattle_00050EB0.h"
@@ -16,7 +16,7 @@ extern u8 data_DllBattle_000DCDF2[];
 
 // unmatched (2w), see giveup: DllBattle:0x000AF988 sub_DllBattle_000AF988
 extern "C" void sub_DllBattle_000AF988(u32 a, Unk_DllBattle_BtlSetup* setup, u32 id) {
-    Unk_DllBattle_Ret00058C4C* mon = sub_DllBattle_00058C4C(setup, id);
+    Unk_DllBattle_PokeParam* mon = sub_DllBattle_00058C4C(setup, id);
     u8* list = setup->f_DllBattle_0005070C(5);
     u32 i = 0;
     u32 n = i;

@@ -27,7 +27,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllFriendEntry_vtable_0000339C();  // slots 5,6
-    virtual void vf7();  // slot 7
+    virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
@@ -36,8 +36,6 @@ public:
     u8 m_78;  // +0x78, 1 fn
     u8 unk_79[0x3];
     Unk_DllFriendEntry_vtable_0000339C_Poly *m_7c;  // +0x7c, 4 fn, slots called 0x4
-    u8 unk_80[0x35];
-    u8 m_b5;  // +0xb5, 1 fn
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent
