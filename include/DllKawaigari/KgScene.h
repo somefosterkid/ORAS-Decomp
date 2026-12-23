@@ -150,10 +150,10 @@ struct KgSceneDesc {
     s32 m_1c;
     s32 m_20;
     s32 m_24;
-    s32 m_28;
+    const void *m_28;  // lens record, 0 when unused
     s32 m_2c;
     s32 m_30;
-    s32 m_34;
+    const void *m_34;  // heap description, 0 when unused
     s32 m_38;
     s32 m_3c;
 };
