@@ -38,7 +38,7 @@ public:
     u8 unk_18[0x4];
     void * m_1c;  // +0x1c, 1 fn
     u8 unk_20[0x4];
-    u32 m_24;  // +0x24, 2 fn
+    void *m_24;  // +0x24, 2 fn
     Unk_Obj361208 m_28;
     u32 m_40;  // +0x40 heap id of the first helper
     u32 m_44;  // +0x44 heap id of the second helper
