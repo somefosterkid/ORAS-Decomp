@@ -162,12 +162,12 @@ public:
     u8 pad_90[0x3c];
     void *m_CC;
     Unk_DllBattle_3CF44_Arc *m_D0;
-    s32 m_D4;
-    s32 m_D8;
-    s32 m_DC;
-    s32 m_E0;
+    void *m_D4;
+    void *m_D8;
+    void *m_DC;
+    void *m_E0;
     u8 pad_E4[0x4];
-    s32 m_E8;
+    void *m_E8;
     u8 pad_EC[0x3c];
     Unk_DllBattle_3CF44_Bg *m_128;
     u8 pad_12C[0x58];
