@@ -1281,9 +1281,7 @@ code.bin,0012FF58,0012FF68,16,arm,-,,,,,game?
 code.bin,0012FF68,0012FF78,16,arm,-,,,,,game?
 code.bin,0012FF78,0012FF84,12,arm,-,,,,,game?
 code.bin,0012FF84,0012FF98,20,arm,-,,,,,game?
-code.bin,0012FF98,00130012,122,arm,-,,,,,game?
-code.bin,00130012,00130014,2,thumb,-,,,,,game?
-code.bin,00130014,00130044,48,thumb,-,,,,,game?
+code.bin,0012FF98,00130044,172,arm,-,,,,,game?
 code.bin,00130044,00130070,44,thumb,-,,,,,game?
 code.bin,00130070,0013007A,10,thumb,-,,,,,game?
 code.bin,0013007A,00130084,10,thumb,-,,,,,game?

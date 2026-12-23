@@ -1279,9 +1279,7 @@ code.bin,0012FE10,0012FE20,16,arm,-,,,,,game?,0012FF58,moved
 code.bin,0012FE20,0012FE30,16,arm,-,,,,,game?,0012FF68,moved
 code.bin,0012FE30,0012FE3C,12,arm,-,,,,,game?,0012FF78,moved
 code.bin,0012FE3C,0012FE50,20,arm,-,,,,,game?,0012FF84,moved
-code.bin,0012FE50,0012FECA,122,arm,-,,,,,game?,0012FF98,moved
-code.bin,0012FECA,0012FECC,2,thumb,-,,,,,game?,00130012,moved
-code.bin,0012FECC,0012FEFC,48,thumb,-,,,,,game?,00130014,moved
+code.bin,0012FE50,0012FEFC,172,arm,-,,,,,game?,0012FF98,moved
 code.bin,0012FEFC,0012FF28,44,thumb,-,,,,,game?,00130044,moved
 code.bin,0012FF28,0012FF32,10,thumb,-,,,,,game?,00130070,moved
 code.bin,0012FF32,0012FF3C,10,thumb,-,,,,,game?,0013007A,moved

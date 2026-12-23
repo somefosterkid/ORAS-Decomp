@@ -1974,7 +1974,7 @@ code.bin,0022DB5C,Unk_main_vtable_005D6A7C,005D688C,0,ctor,,0022DD48
 code.bin,0022DB5C,Unk_main_vtable_005DAD0C,005DAB1C,0,ctor,,0022DD48
 code.bin,0022E79C,Unk_main_vtable_005D961C,005D942C,0,ctor,,0022E988
 code.bin,0022E79C,Unk_main_vtable_005D6524,005D6334,0,ctor,,0022E988
-code.bin,0022FEC0,Unk_main_vtable_005DA7C0,005DA5D0,0,ctor,,002300AC
+code.bin,0022FDEC,Unk_main_vtable_005DA7C0,005DA5D0,0,ctor,,0022FFD8
 code.bin,0022FFA8,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00230194
 code.bin,00230174,Unk_main_vtable_005DAC48,005DAA58,0,ctor,,00230360
 code.bin,00230320,Unk_main_vtable_005D52D4,005D50E4,0,ctor,,0023050C

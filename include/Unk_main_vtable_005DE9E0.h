@@ -15,7 +15,7 @@ public:
     virtual ~Unk_main_vtable_005DE9E0();  // slots 0,1
 };
 
-// A stream and the characters that separate its tokens (constructor 0x003BA270).
+// A stream and the characters that separate its tokens (constructor 0x003BA26C).
 struct Unk_main_TokenReader {
     explicit Unk_main_TokenReader(void *stream);
     void *m_0;
