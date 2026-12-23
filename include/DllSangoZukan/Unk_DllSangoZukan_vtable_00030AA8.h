@@ -29,7 +29,10 @@ struct Unk_DllSangoZukan_vtable_00030AA8_Poly {
 struct Unk_DllSangoZukan_Manager1C {
     u8 unk_0[0x50];
     void* m_50;
+    void* m_54;  // layout object passed to the pane helpers
 };
+struct Unk_DllSangoZukan_EntryPanes;
+struct Unk_DllSangoZukan_SceneParams;
 struct Unk_DllSangoZukan_Owner2C {
     u8 unk_0[0xE0];
     u32 m_e0;
@@ -45,6 +48,9 @@ struct Unk_DllSangoZukan_Owner {
     u8 unk_20[0xC];
     Unk_DllSangoZukan_Owner2C* m_2c;
     Unk_DllSangoZukan_Owner30* m_30;
+    Unk_DllSangoZukan_EntryPanes* m_34;
+    u8 unk_38[0x4];
+    Unk_DllSangoZukan_SceneParams* m_3c;
 };
 
 void sub_003471BC(void* p, s32 a);
