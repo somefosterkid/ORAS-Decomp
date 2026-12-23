@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "MathTypes.h"
+#include "Vec3.h"
 #include "Unk_main_vtable_005DEDE0.h"
 
 // The two amounts 004D4B18 takes by value in s0 and s1.
@@ -14,7 +15,9 @@ struct Unk_RailStep {
 // Only the members its caller 004D4B18 reads are known.
 struct Unk_RailRec {
     f32 m_0;  // compared with the x of the position
-    u8 unk_4[0xc];
+    u8 unk_4[4];
+    u32 m_8;  // point id (004DAF18)
+    u32 m_C;  // point or node id (004DAF18)
     u32 m_10;  // the low byte is the record's kind
 
     u8 GetKind() const { return (u8)m_10; }
@@ -28,7 +31,12 @@ struct Unk_RailRange {
 struct Unk_RailVal {
     u32 m_0;
     Unk_RailRange *m_4;
+    Vec3 m_8;  // offset 004DAF18 adds to its last output
 };
+
+// looked up by id (004D5D90 and 004D7094); only passed on
+class Unk_RailPoint;
+class Unk_RailNode;
 
 extern "C" {
 s32 sub_main_004D7A00(Unk_main_vtable_005DEDE0 *self, Vec4 *pos, Unk_RailRec **rec1, Unk_RailRec **rec2, Unk_RailVal **val);
