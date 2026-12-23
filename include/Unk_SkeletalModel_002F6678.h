@@ -93,6 +93,23 @@ public:
 };
 extern "C" s32 sub_004B9D54(Unk_TransformNode_sub_002F7D04 *node, Unk_TransformNode_sub_002F7D04 *child);
 
+// nw::ut::PushBackRef, forced inline: armcc leaves the template out of line in a function of this size
+__forceinline bool Unk_PushChild_002F6678(nw::ut::AllocMoveArray<Unk_TransformNode_sub_002F7D04 *> *array,
+                                          Unk_TransformNode_sub_002F7D04 *const &child) {
+    bool ok = true;
+    if (!(array->Capacity() > array->Size())) {
+        ok = nw::ut::ReserveRef(array, array->Capacity() != 0 ? array->Capacity() * 2 : 1);
+    }
+    if (ok) {
+        Unk_TransformNode_sub_002F7D04 **slot = array->m_End;
+        if (slot != 0) {
+            *slot = child;
+        }
+        array->m_End = array->m_End + 1;
+    }
+    return ok;
+}
+
 class Unk_Model_002F6678 : public Unk_TransformNode_sub_002F7D04 {
 public:
     Unk_Model_002F6678(nw::os::IAllocator *allocator, const Unk_ResSkeletalModelData *resource,
