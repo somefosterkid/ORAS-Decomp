@@ -7,6 +7,8 @@
 namespace nw {
 namespace lyt {
 
+struct Material;
+
 // nw::lyt::Pane (vtable Unk_main_vtable_005DBF28 for the Picture-like pane that owns the array at +0x160).
 // Offsets are the game's; names follow NintendoWare Layout conventions where the code agrees.
 // Fields of subclasses seen through this vtable (not base fields): +0x138..0x144 floats, +0x159 byte,
@@ -41,8 +43,8 @@ struct Pane {
     virtual void Slot18();
     virtual void Slot1C();
     virtual void SetColorElementImpl(u32 idx, u8 val);                // +0x20
-    virtual void Slot24();
-    virtual void Slot28();
+    virtual u32 GetMaterialNum();                                     // +0x24
+    virtual Material* GetMaterial(u32 idx);                           // +0x28
     virtual void Slot2C();
     virtual void Slot30();
     virtual void Slot34();

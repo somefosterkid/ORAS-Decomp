@@ -1,6 +1,8 @@
 #ifndef G6_UNK_DLLSANGOZUKAN_MOTIONSLOTS_H
 #define G6_UNK_DLLSANGOZUKAN_MOTIONSLOTS_H
 #include "types.h"
+#include "nw/lyt/Pane.h"
+#include "nw/lyt/TexMap.h"
 // g6t900: DllSangoZukan 0x0001177C starts a motion in one of the owner's 0x20-byte slots (+0x68): it unpacks a
 // 4-byte motion entry (id, flags: 0x3f index, bits 6-7 mode, 0x100 loop, 0x200 valid) into a request for
 // 0x0002A5E8 and, for a valid looping entry of the motion table (+0x138), queues a follow-up for 0x00012914.
@@ -8,6 +10,7 @@ struct Unk_DllSangoZukan_MotionEntry {
     u16 m_id;
     u16 m_flags;
 };
+typedef nw::lyt::Pane Unk_DllSangoZukan_MotionResSet;   // what 1177C is handed is the window's pane (26CF0)
 struct Unk_DllSangoZukan_MotionReq {
     u16 m_id;
     u8 m_index;
@@ -24,12 +27,13 @@ struct Unk_DllSangoZukan_MotionQueueReq {
 struct Unk_DllSangoZukan_MotionSlot {
     s32 m_motion;   // +0x0 (owner +0x68)
     u32 m_04;
-    u32 m_08;
-    u8 m_pad0c[0x10];
-    u32 m_playing : 2;  // +0x1c
+    union {                       // +0x8, 0x14 bytes: the texture the motion brings (26CF0)
+        u32 m_08;
+        nw::lyt::TextureInfo m_tex;
+    };
+    u32 m_playing : 2;  // +0x1c, bit 0: to release, bit 1: queued
     u32 m_flags1c : 30;
 };
-class Unk_DllSangoZukan_MotionResSet;
 class Unk_DllSangoZukan_MotionSource {
 public:
     virtual void vf0();
@@ -53,17 +57,30 @@ struct Unk_DllSangoZukan_MotionSys {
     u8 m_pad2c[0xbcc];
     u32 m_heap;     // +0xbf8
 };
+// one of the three panes that show the entry at m_pos on the reel (26CF0)
+struct Unk_DllSangoZukan_MotionWindow {
+    nw::lyt::Pane *m_pane;      // +0x0
+    u32 m_id;                   // +0x4
+    s32 m_index;                // +0x8
+    f32 m_pos;                  // +0xc
+    u8 m_visible;               // +0x10
+    s32 m_slot;                 // +0x14
+};
 struct Unk_DllSangoZukan_MotionOwner {
     u8 m_pad0[0x8];
     Unk_DllSangoZukan_MotionSource *m_source;   // +0x8
     u32 m_0c;
     u8 m_pad10[0x4];
     Unk_DllSangoZukan_MotionSys *m_sys;         // +0x14
-    u8 m_pad18[0x4];
+    u32 m_anim;                                 // +0x18
     u32 m_queue;                                // +0x1c
-    u8 m_pad20[0x48];
+    Unk_DllSangoZukan_MotionWindow m_windows[3];    // +0x20
     Unk_DllSangoZukan_MotionSlot m_slots[6];    // +0x68
-    u8 m_pad128[0x10];
+    f32 m_scroll;                               // +0x128
+    s32 m_current;                              // +0x12c
+    u8 m_pad130[0x4];
+    s16 m_count;                                // +0x134
+    u8 m_pad136[0x2];
     Unk_DllSangoZukan_MotionEntry *m_table;     // +0x138
 };
 extern "C" void sub_DllSangoZukan_0002A5E8(u32 anim, u32 player, u32 model, Unk_DllSangoZukan_MotionReq *req, u32 *out0,
