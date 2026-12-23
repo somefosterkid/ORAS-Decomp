@@ -42,7 +42,10 @@ struct Unk_DllSangoZukan_flow_0000AC48_A0 {
         Unk_ZukanLink *m_14;
         Unk_DllSangoZukan_Context *m_ctx14;
     };
-    u32 m_18;
+    union {
+        u32 m_18;
+        void *m_handle;
+    };
     u8 m_1c;
     u8 unk_1d[0x3];
     u32 m_20;
