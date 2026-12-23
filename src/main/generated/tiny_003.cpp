@@ -1449,10 +1449,11 @@ void sub_003B82E0(u8 *a0)
 }
 
 //! 0x003B8330 sub_003B8330
-void sub_003B8330(u8 *a0)
+extern "C" void sub_003B8330(void *a0)
 {
-    *(u8 **)a0 = data_005DE9BC;
-    sub_003BD3B0(a0, data_005DE9BC);
+    u8 *self = static_cast<u8 *>(a0);
+    *(u8 **)self = data_005DE9BC;
+    sub_003BD3B0(self, data_005DE9BC);
 }
 
 //! 0x003B8344 sub_003B8344
@@ -1533,15 +1534,16 @@ void sub_003BB1F4(Unk_sub_003BB1F4_Arg0 *a0)
 }
 
 //! 0x003BB214 sub_003BB214
-void sub_003BB214(Unk_sub_003BB214_Arg0 *a0)
+extern "C" Unk_sub_003BB214_Arg0 *sub_003BB214(Unk_sub_003BB214_Arg0 *a0)
 {
     a0->m_0 = 0;
     a0->m_4 = 0;
     a0->m_8 = (u8)0;
+    return a0;
 }
 
 //! 0x003BB228 sub_003BB228
-void sub_003BB228()
+extern "C" void sub_003BB228(void *self)
 {
 }
 
@@ -1568,7 +1570,7 @@ void sub_003BD050()
 }
 
 //! 0x003BD054 sub_003BD054
-void sub_003BD054()
+extern "C" void sub_003BD054(void *self)
 {
 }
 

@@ -1,0 +1,75 @@
+#ifndef UNK_DLLSKYTRIP_0000A7E8_H
+#define UNK_DLLSKYTRIP_0000A7E8_H
+#include "types.h"
+#include "Vec3.h"
+#include "main/Unk_sub_001E7CDC_Arg0.h"
+
+// records used by sub_DllSkyTrip_0000A7E8; meanings unknown, named by the row
+struct Unk_DllSkyTrip_0000A7E8_Data {
+    u8 pad_0[2];
+    u16 m_2;
+    u8 pad_4[4];
+    f32 m_8;
+    const Vec3 *m_C;
+    Vec3 m_10;
+};
+
+struct Unk_DllSkyTrip_0000A7E8_View {
+    u8 pad_0[8];
+    Vec3 m_8;
+    Vec3 m_14;
+    u8 pad_20[0x18];
+    u16 m_38;
+    u8 pad_3A[2];
+    s32 m_3C;
+};
+
+struct Unk_DllSkyTrip_0000A7E8_Mgr {
+    u8 m_0;
+    u8 m_1;
+    u8 m_2;
+    u8 pad_3[9];
+    Vec3 m_C;
+    u8 pad_18[0xC];
+    Vec3 m_24;
+    u8 pad_30[0x78];
+    Vec3 m_A8;
+    void *m_B4[2];
+    u8 pad_BC[0xAC];
+    Unk_DllSkyTrip_0000A7E8_Data *m_168;
+};
+
+struct Unk_DllSkyTrip_0000A7E8_Save {
+    u8 pad_0[0x129A0];
+    u8 m_129A0;
+};
+
+struct Unk_DllSkyTrip_0000A7E8_SaveRef {
+    Unk_DllSkyTrip_0000A7E8_Save *m_0;
+};
+
+struct Unk_DllSkyTrip_0000A7E8_Game {
+    u8 pad_0[0x1C];
+    Unk_DllSkyTrip_0000A7E8_SaveRef *m_1C;
+};
+
+struct Unk_DllSkyTrip_0000A7E8_Self {
+    u8 pad_0[0x20];
+    Unk_DllSkyTrip_0000A7E8_View *m_20;
+    u8 pad_24[0x80];
+    u8 m_A4;
+    u8 m_A5;
+    u8 m_A6;
+    u8 pad_A7[9];
+    Unk_DllSkyTrip_0000A7E8_Mgr *m_B0;
+    u8 pad_B4[4];
+    void *m_B8;
+    u8 pad_BC[0x80];
+    void *m_13C;
+    Unk_sub_001E7CDC_Arg0 *m_140;
+    u8 pad_144[0x14];
+    Unk_DllSkyTrip_0000A7E8_Data *m_158;
+    u8 pad_15C[0x24];
+    Vec3 m_180;
+};
+#endif
