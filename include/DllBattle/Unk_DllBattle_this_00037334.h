@@ -8,13 +8,30 @@
 
 // module DllBattle; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   00037334 00037418
+class Unk_DllBattle_vtable_000E57E0;
+
+// the member at +0xc (0x90 bytes), built by code.bin 0x00394A44
+class Unk_DllBattle_Part00394A44 {
+public:
+    Unk_DllBattle_Part00394A44();
+    u8 unk_0[0x90];
+};
+
 class Unk_DllBattle_this_00037334 {
 public:
+    // inlined in 0x00038E18
+    Unk_DllBattle_this_00037334(Unk_DllBattle_vtable_000E57E0 *owner)
+        : m_0(owner)
+    {
+        m_4 = 0;
+        m_8 = 0;
+    }
+
     void *m_0;  // 2 fn
     u8 m_4;  // 2 fn
     u8 unk_5[0x3];
     void *m_8;  // 2 fn
-    u8 unk_C[0x90];
+    Unk_DllBattle_Part00394A44 m_c;  // +0xc
     Unk_main_0037858C m_9c;  // +0x9c: built by 0x0037858C (a camera)
     Vec3 m_14c;
     Vec3 m_158;
