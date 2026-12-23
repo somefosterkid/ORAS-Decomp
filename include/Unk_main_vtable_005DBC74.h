@@ -43,9 +43,9 @@ public:
     void *m_13c;  // fieldinfer: +0x13c, 1 fn (asm)
     u8 unk_140[0x8];
     Unk_main_vtable_005DBC74_Poly *m_148;  // +0x148, 1 fn, slots called 0x0
-    u8 unk_14C[0x4];
+    s32 m_14c;  // +0x14c, row of m_148 in the bind table (0x0037D6E0)
     Unk_main_vtable_005DBC74_Poly *m_150;  // +0x150, 1 fn, slots called 0x0
-    u8 unk_154[0x4];
+    s32 m_154;  // +0x154, row of m_150 in the bind table (0x0037D6E0)
     void * m_158;  // +0x158, 1 fn
     void * m_15c;  // +0x15c, 1 fn
     Unk_main_vtable_005DBC74_Poly *m_160;  // +0x160, 1 fn, slots called 0xc

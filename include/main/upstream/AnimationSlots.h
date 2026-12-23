@@ -28,18 +28,23 @@ struct Unk_main_Anim {
 };
 
 struct Unk_main_AnimSlot {
-    u8 unk_0[6];
+    u8 unk_0[4];
+    u16 m_4;       // +0x04, not 0 when the slot holds an animation (0x0037D6E0)
     s16 kind;
-    u8 unk_8[8];
+    u8 m_8;        // +0x08, what the slot animates (0x0037D6E0)
+    u8 unk_9[3];
+    s32 m_c;       // +0x0c, column in the bind table
     Unk_main_Anim* anim;
     u8 unk_14[8];
     u32 unk_1C;
     u32 unk_20;
 };
 
+struct Unk_main_AnimOwner;
+
 struct Unk_main_AnimSlots {
     u32 unk_0;
-    u32 unk_4;
+    Unk_main_AnimOwner* owner;   // +0x04
     u32 count;
     Unk_main_AnimSlot* slots;
 };
