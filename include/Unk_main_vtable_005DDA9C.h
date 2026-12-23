@@ -20,7 +20,7 @@ public:
     virtual void vf8();  // slot 8 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf9();  // slot 9 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf10();  // slot 10 (typeinfer: vtable of 27 slots in the binary)
-    virtual void vf11();  // slot 11 (typeinfer: vtable of 27 slots in the binary)
+    virtual void vf11(void *a1, void *a2, void *a3, u32 a4, const struct Unk_DllSkyTrip_SetupOpt *a5);  // slot 11
     virtual void vf12();  // slot 12 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf13(u32 a1);  // slot 13 (typeinfer: vtable of 27 slots in the binary)
     virtual void vf14(u32 a1);  // slot 14 (typeinfer: vtable of 27 slots in the binary)
