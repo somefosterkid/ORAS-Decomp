@@ -16,7 +16,7 @@ struct Unk_BattleActMonTable {
 struct Unk_BattleActCtx {
     u8 m_00[8];
     Unk_BattleActMonTable* m_08;
-    void* m_0C;
+    struct CmdPacketBuf* m_0C;      // the command buffer sub_DllBattle_0007132C appends to
     u8 m_10[0x11FC];
     Unk_DllBattle_00072018 m_120C;
 
