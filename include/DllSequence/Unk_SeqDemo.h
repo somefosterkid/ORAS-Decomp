@@ -31,10 +31,6 @@ struct Unk_SeqDemo_Setup {
         m_3c = 0;
     }
 
-    void SetItem(u32 index, u32 id) {
-        m_item[index].m_id = id;
-    }
-
     Unk_main_Heap *m_heap;
     void *m_4;
     void *m_8;
@@ -85,21 +81,12 @@ struct Unk_SeqDemo_Msg {
     u8 m_e9;
     u8 m_ea[2];
     u32 m_ec;
-    u32 m_f0;
+    const void *m_f0;
     u32 m_f4;
 
     void SetPorts(Unk_SeqDemo_Port *a, Unk_SeqDemo_Port *b) {
         m_1c = a;
         m_20 = b;
-    }
-
-    void Init(void *helper, void *a4, void *a8, void *a24, void *a28, Unk_SeqDemo_Port *a, Unk_SeqDemo_Port *b) {
-        m_helper = helper;
-        m_4 = a4;
-        m_8 = a8;
-        m_24 = a24;
-        m_28 = a28;
-        SetPorts(a, b);
     }
 };
 
