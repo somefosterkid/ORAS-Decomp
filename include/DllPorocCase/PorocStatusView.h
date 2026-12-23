@@ -5,10 +5,7 @@
 #include "types.h"
 #include "main/Unk_004E7AF8.h"
 #include "main/upstream/SwitchValues.h"
-
-struct PorocStat {
-    s8 m_value[5];
-};
+#include "DllPorocCase/PorocScore.h"
 
 struct PorocRadarGraph {
     u8 unk_0[0x308];
