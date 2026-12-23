@@ -3,6 +3,11 @@
 #define INCLUDE_UNK_DLLSKYTRIP_VTABLE_0000DF70_H
 
 #include "types.h"
+#include "Vec3.h"
+
+class Unk_main_vtable_005DDF40;
+struct Unk_DllSkyTrip_vtable_0000DFA0_Poly;
+extern Vec3 data_DllSkyTrip_000000F0;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSkyTrip_vtable_0000DF70_Poly {
@@ -12,13 +17,33 @@ struct Unk_DllSkyTrip_vtable_0000DF70_Poly {
 // module DllSkyTrip; vtable of 2 slots
 class Unk_DllSkyTrip_vtable_0000DF70 {
 public:
+    Unk_DllSkyTrip_vtable_0000DF70() {
+        m_4 = 0;
+        m_5 = 0;
+        m_8.Set(0.0f, 0.0f, 0.0f);
+        m_14 = 0;
+        m_28 = 0;
+        m_2c = 0;
+        m_34.Set(0.0f, 1.0f, 0.0f);
+        m_40 = data_DllSkyTrip_000000F0;
+        m_4c.Set(0.0f, 0.0f, 0.0f);
+    }
     virtual ~Unk_DllSkyTrip_vtable_0000DF70();  // slots 0 (D1) and 1 (D0)
-    u8 unk_4[0x10];
+
+    u8 m_4;  // +0x4
+    u8 m_5;  // +0x5
+    u8 unk_6[0x2];
+    Vec3 m_8;  // +0x8
     Unk_DllSkyTrip_vtable_0000DF70_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DF70_Poly *m_18;  // +0x18, 2 fn, slots called 0x4
     Unk_DllSkyTrip_vtable_0000DF70_Poly *m_1c[3];  // +0x1C
-    u32 m_28;  // +0x28, 2 fn
+    Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_28;  // +0x28, 2 fn: the view it is bound to
     u32 m_2c;  // +0x2c, 2 fn
+    u8 unk_30[0x4];
+    Vec3 m_34;  // +0x34
+    Vec3 m_40;  // +0x40
+    Vec3 m_4c;  // +0x4c
+    u8 unk_58[0x28];
 };
 
 // 32-bit layout: at least 0x30 bytes (highest member seen); allocation sites disagree or are absent
