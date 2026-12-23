@@ -15,8 +15,9 @@ struct Unk_DllTitle_Allocator {
 struct Unk_DllTitle_FileSlot {
     void* m_0;
     void* m_4;
-    u8 unk_08[0x58];
-    u64 m_60;
+    u8 unk_08[0x50];
+    s64 m_58;  // +0x58: position
+    s64 m_60;  // +0x60: size
     u8 unk_68[8];
 };
 

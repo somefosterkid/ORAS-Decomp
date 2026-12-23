@@ -31,8 +31,8 @@ public:
     u32 m_154;  // fieldinfer: +0x154, 1 fn (asm)
     u32 m_158;  // 1 fn
     u8 unk_15C[0x54];
-    u32 m_1B0;  // 4 fn
-    u32 m_1B4;  // 4 fn
+    volatile u32 m_1B0;  // 4 fn; written by another thread
+    volatile u32 m_1B4;  // 4 fn; written by another thread
     u8 unk_1B8[0x8];
     void *m_1C0;  // 1 fn
     u32 m_1C4;  // 1 fn
