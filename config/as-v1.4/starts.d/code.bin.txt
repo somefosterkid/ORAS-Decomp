@@ -84,7 +84,6 @@ code.bin 0012F098
 code.bin 0012F348
 code.bin 0013001C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 00132120  # scope g6t893 as:prev,ptr or:prev,ptr
-code.bin 001323CC  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 001323D4  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 00132590  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 00132AF0  # scope g6t893 as:call,prev,push or:call,prev,push
@@ -914,7 +913,6 @@ code.bin 003BD3B0
 code.bin 003BD4F0
 code.bin 003C00E0
 code.bin 003CCE6C  # scope g6t893 as:btail,prev,push or:btail,prev,push
-code.bin 003D0030
 code.bin 003DBB4C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 code.bin 003E2548  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 003E5BFC  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
@@ -1104,7 +1102,6 @@ code.bin 004BFB3C
 code.bin 004BFC24
 code.bin 004BFD08
 code.bin 004BFD74
-code.bin 004C0088  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 004C045C
 code.bin 004C04A0
 code.bin 004C05B4
