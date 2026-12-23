@@ -13,6 +13,7 @@ struct Material;
 struct WindowFrame {
     u8 m_texFlip;
     Material *m_material;
+    WindowFrame() : m_texFlip(0), m_material(0) {}
 };
 
 // The four widths of a Window's frame.

@@ -3389,7 +3389,7 @@ where,symbol,source,key
 0x003290E8,_ZN2nw3lyt8Material23SetAnimationEnableByResEPvb,src/main/nw/lyt/Material.cpp,862adc4329c292ec
 0x0032910C,_ZN2nw3lyt8Material18UnbindAllAnimationEv,src/main/nw/lyt/Material.cpp,644854a88863e12a
 0x003299D8,_ZN2nw3lyt13TexCoordArray4FreeEv,src/main/nw/lyt/Material.cpp,426304b4891b2b91
-0x00329C48,_ZN2nw3lyt13TexCoordArray5ResetEv,src/main/nw/lyt/Material.cpp,1bbe2cc48113d35f
+0x00329C48,_ZN2nw3lyt13TexCoordArrayC1Ev,src/main/nw/lyt/Material.cpp,5dbc4fd4c31af36e
 0x00329E1C,sub_main_00329E1C,src/main/landlint/main_00329E1C.cpp,6b733d18a56edf80
 0x00329E70,_ZN2nw3lyt6Drawer8DrawQuadEPKNS0_5Vec2fES4_,src/main/nw/lyt/Material.cpp,d88b55268f4c8eb5
 0x00329EA4,sub_main_00329EA4,src/main/landlint/main_00329EA4.cpp,4702d672f3cf3abb

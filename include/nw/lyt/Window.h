@@ -4,6 +4,7 @@
 #include "types.h"
 #include "nw/lyt/PaneConstruct.h"
 #include "nw/lyt/ResBlockSet.h"
+#include "nw/lyt/WindowFrame.h"
 #include "main/TexCoordArray.h"
 
 // nw::lyt::Window (vtable 0x005DBF28), the pane with a content quad and frames around it.
@@ -62,12 +63,6 @@ struct MaterialList {
     u32 offsets[1];  // +0x0C, from the list's start
 };
 }  // namespace res
-
-struct WindowFrame {
-    u8 textureFlip;
-    Material* material;
-    WindowFrame() : textureFlip(0), material(0) {}
-};
 
 struct WindowContent {
     VertexColor vtxColors[4];
