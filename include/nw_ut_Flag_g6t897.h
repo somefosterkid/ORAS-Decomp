@@ -15,6 +15,14 @@ template <typename T> inline bool IsFlagBitOn(const T &value, const T &mask, con
     return (value & mask) >> shift;
 }
 
+// the len bits of value from bit pos on; the const-reference form keeps lsl/lsr apart from the compare behind it
+template <typename T> inline T GetBits(const T &value, const int &pos, const int &len) {
+    return (value >> pos) & ((1 << len) - 1);
+}
+
+// a value with a field cleared and the new field shifted into place, put together
+template <typename T> inline T MaskOr(const T &rest, const T &bits) { return rest | bits; }
+
 }}
 
 #endif
