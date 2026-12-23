@@ -14,6 +14,7 @@ public:
     Unk_DllUSSecretBase_vtable_000130C4() : Unk_DllUSSecretBase_vtable_00012344() {}  // vtctor g6t1008: inline ctor of the game's new sites
     virtual ~Unk_DllUSSecretBase_vtable_000130C4();  // slots 0,1
     virtual void vf8(u32 a1, u32 a2);  // slot 8 (parameters: lower bound from code)
+    u8 unk_54[4];     // +0x54 (allocation size 0x58)
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent

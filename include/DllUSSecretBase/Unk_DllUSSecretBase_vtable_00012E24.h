@@ -19,6 +19,7 @@ public:
     virtual void vf18(u32 a1);  // slot 18
     virtual void vf19(u32 a1);  // slot 19
     virtual void vf20(u32 a1);  // slot 20
+    u8 unk_54[4];     // +0x54 (allocation size 0x58)
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation sites disagree or are absent
