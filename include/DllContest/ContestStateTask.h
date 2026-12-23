@@ -1,5 +1,7 @@
 #pragma once
 #include "types.h"
+#include "DllContest/ContestJudge.h"
+#include "DllContest/Unk_DllContestUi.h"
 
 // The classes and field names are guesses: only the offsets are the game's.
 // A contest step task: Step() runs one state per call and returns 1 when the sequence is done.
@@ -41,22 +43,60 @@ struct Unk_ContestStepOwner {
     Unk_ContestStepValues* m_CF4;
 };
 
+// One 24-byte record per contestant in the table at +0x78.
+struct Unk_ContestStepMove {
+    u16 m_move;      // move id, 1-based; 0 = none
+    u16 m_prevMove;
+    u8 unk_4[0x14];
+};
+
+// Frame counter used between two sub-steps.
+struct Unk_ContestStepWait {
+    u32 m_limit;
+    u32 m_frame;
+
+    void Start(u32 limit) {
+        m_limit = limit;
+        m_frame = 0;
+    }
+    bool Step() {
+        if (m_frame > m_limit) {
+            m_limit = 0;
+            m_frame = 0;
+            return true;
+        }
+        m_frame++;
+        return false;
+    }
+};
+
 struct Unk_ContestStepTask {
-    u8 unk_0[8];
+    u8 unk_0[4];
+    Unk_ContestJudgeOwner* m_4;
     s32 m_state;
     u8 unk_C[8];
     s32 m_14;
     s32 m_18;
-    u8 unk_1C[4];
+    s32 m_points;     // +0x1C
     u32 m_20;
-    u8 unk_24[0x28];
+    u8 unk_24[0xC];
+    s32 m_step;       // +0x30
+    s32 m_first;      // +0x34, first index into the owner's play order
+    u32 m_count;      // +0x38
+    u32 m_base;       // +0x3C
+    u8 unk_40[0xC];
     s32 m_4C;
-    u8 unk_50[0x18];
+    u8 unk_50[4];
+    u8 m_54;
+    u8 unk_55[3];
+    u32 m_58;         // set when an animation was started
+    Unk_ContestStepWait m_wait;  // +0x5C
+    s8 m_64[4];
     Unk_ContestStepOwner* m_68;
-    u32 m_6C;
+    Unk_DllContestUi* m_6C;
     const u8* m_70;
     Unk_ContestStepEntry* m_74;
-    u8 unk_78[4];
+    Unk_ContestStepMove* m_78;
     void* m_7C;
     Unk_ContestStepTarget* m_80;
     Unk_ContestStepFlags* m_84;
