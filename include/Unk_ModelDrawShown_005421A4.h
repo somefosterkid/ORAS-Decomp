@@ -39,6 +39,14 @@ __forceinline void SetModelViewMtx_005421A4(Unk_main_vtable_005DBC74 *model, boo
     }
 }
 
+// std::for_each as the library writes it: the visitor goes in and comes back by value
+template <class It, class Visitor> __forceinline Visitor ForEach_005421A4(It first, It last, Visitor visitor) {
+    for (; first != last; ++first) {
+        visitor(*first);
+    }
+    return visitor;
+}
+
 // the per-model visitor of 0x005421A4: draws the models whose own flags ask for it, without the filter
 struct Unk_ShownModels_005421A4 : public Unk_DrawModels_005418D4 {
     Unk_ShownModels_005421A4(Unk_DrawOwner_005418D4 *owner, Unk_DrawUpdate_005418D4 *update, Unk_DrawQueue_005418D4 *queue,
@@ -62,7 +70,7 @@ struct Unk_ShownModels_005421A4 : public Unk_DrawModels_005418D4 {
             meshes.m_4 = static_cast<ResModelData *>(skinned->m_8);
             meshes.m_8 = m_8;
             meshes.m_C = m_C;
-            meshes.m_10 = m_10.m_0 | model->m_1f4;
+            meshes.m_10 = m_10.m_0 | static_cast<u8>(model->m_1f4);
             ResPtr<ResMeshData> *begin;
             ResPtr<ResMeshData> *end;
             GetMeshes(skinned, meshes.m_4, begin, end);
@@ -77,7 +85,7 @@ struct Unk_ShownModels_005421A4 : public Unk_DrawModels_005418D4 {
             meshes.m_4 = static_cast<ResModelData *>(model->m_8);
             meshes.m_8 = m_8;
             meshes.m_C = m_C;
-            meshes.m_10 = modelForce | model->m_1f4;
+            meshes.m_10 = modelForce | static_cast<u8>(model->m_1f4);
             ResPtr<ResMeshData> *begin;
             ResPtr<ResMeshData> *end;
             GetMeshes(model, meshes.m_4, begin, end);
