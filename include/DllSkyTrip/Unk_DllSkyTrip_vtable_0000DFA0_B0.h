@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSKYTRIP_VTABLE_0000DFA0_B0_H
 
 #include "types.h"
+#include "Vec3.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_Model.h"
 
 struct Unk_DllSkyTrip_vtable_0000DFA0_B0 {
@@ -15,16 +16,10 @@ struct Unk_DllSkyTrip_vtable_0000DFA0_B0 {
     u8 m_6;  // +0x6, sharedmint: other game functions
     u8 pad_7[0x1];
     u32 m_8;  // +0x8, sharedmint: other game functions
-    f32 m_c;  // +0xc, sharedmint: other game functions
-    f32 m_10;  // +0x10, sharedmint: other game functions
-    f32 m_14;  // +0x14, sharedmint: other game functions
+    Vec3 m_c;  // +0xc, position
     u8 pad_18[0xc];
-    f32 m_24;  // +0x24, sharedmint: other game functions
-    f32 m_28;  // +0x28, sharedmint: other game functions
-    f32 m_2c;  // +0x2c, sharedmint: other game functions
-    f32 m_30;  // +0x30, sharedmint: other game functions
-    f32 m_34;  // +0x34, sharedmint: other game functions
-    f32 m_38;  // +0x38, sharedmint: other game functions
+    Vec3 m_24;  // +0x24, rotation
+    Vec3 m_30;  // +0x30
     f32 m_3c;  // +0x3c, sharedmint: other game functions
     f32 m_40;  // +0x40, sharedmint: other game functions
     f32 m_44;  // +0x44, sharedmint: other game functions
