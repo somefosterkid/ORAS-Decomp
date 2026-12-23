@@ -18,7 +18,7 @@ typedef unsigned long long u64;
 
 extern "C" void sub_DllDendouPC_00001B24(Unk_DllDendouPC_struct_0000128C *arg0, s32 arg1, u32 arg2) {
     u32 arg2_c = arg2;
-    s32 temp_r0;
+    void *temp_r0;
 
     temp_r0 = arg0->m_4;
     if (arg2_c > 1U) {

@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllDendouPC_00000268(s32 a0, s32 a1, u32 a2, s32 a3, s32 a4, s32 a5);
+extern "C" s32 sub_DllDendouPC_00000268(void *a0, s32 a1, u32 a2, s32 a3, s32 a4, s32 a5);
 
 #endif

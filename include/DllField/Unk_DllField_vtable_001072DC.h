@@ -4,6 +4,9 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+struct Unk_DllField_vtable_001072DC_28;
+struct Unk_DllField_vtable_001072DC_20;
+struct Unk_DllField_vtable_001072DC_24;
 
 
 // module DllField; vtable of 9 slots
@@ -23,11 +26,12 @@ public:
     virtual void vf8();  // slot 8
     // g6t958: the GameProc base ends at +0x20 (its m_value18/m_value1C are +0x18/+0x1c); the members were declared
     // 8 bytes too early (unk_18/m_1c sat on the base's fields): no source read them
-    void * m_20;  // +0x20, 1 fn
-    void * m_24;  // +0x24, 4 fn
-    void *m_28;  // +0x28, classgrow: game access sites
+    Unk_DllField_vtable_001072DC_20 *m_20;  // +0x20, 1 fn
+    Unk_DllField_vtable_001072DC_24 *m_24;  // +0x24, 4 fn
+    Unk_DllField_vtable_001072DC_28 *m_28;  // +0x28, classgrow: game access sites
     u32 m_2c;  // +0x2c, 2 fn
     u8 m_30;  // +0x30, 2 fn
+    u8 pad_31[0x3];
 };
 
 // 32-bit layout: at least 0x31 bytes (highest member seen); allocation sites disagree or are absent

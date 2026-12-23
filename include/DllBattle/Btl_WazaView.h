@@ -18,7 +18,8 @@ struct Btl_WazaRec {
     u8 m_2;
     u8 m_3;
     u32 m_4;  // message shown when the entry is focused
-    u8 unk_8[8];
+    u8 unk_8[0x4];
+    u8 * m_c;
     u32 m_10;
     u32 m_14;  // sound effect
 };
@@ -66,7 +67,7 @@ void sub_DllBattle_000015E8(Unk_main_LytUtil &lyt, gfl::grp::RenderTargetControl
 void sub_DllBattle_000015F8(Unk_main_LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 a2);
 void sub_DllBattle_00001608(Unk_DllBattle_vtable_000E5BC8_Poly *list);
 void sub_DllBattle_00001610(Unk_DllBattle_vtable_000E5BC8_Poly *list);
-void sub_DllBattle_000016B8(Unk_main_LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 a2, s32 a3, u32 a4);
+void sub_DllBattle_000016B8(Unk_main_LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 a2, void *a3, u32 a4);
 s32 sub_DllBattle_000016D0(Unk_DllBattle_vtable_000E5BC8_Poly *list, u32 i);
 void sub_DllBattle_000016E8(Unk_main_LytUtil &lyt, gfl::grp::RenderTargetController *ctrl, u32 a2, u32 a3, u32 a4);
 void sub_DllBattle_00001708(Unk_Tiny65_E *cursor, u32 i);

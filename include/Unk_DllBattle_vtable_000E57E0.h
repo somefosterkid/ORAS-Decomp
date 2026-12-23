@@ -254,6 +254,8 @@ struct Unk_DllBattle_LayoutSlot {
 };
 
 class Unk_DllBattle_vtable_000E57E0;
+struct Unk_DllBattle_Sub190_84;
+struct Unk_DllBattle_Sub190_80;
 struct Unk_DllBattle_Sub190 {
     Unk_DllBattle_Obj* m_0;
     u8 m_4;  // +0x4: width from 2 function(s)
@@ -284,8 +286,8 @@ struct Unk_DllBattle_Sub190 {
     void* m_74;
     void* m_78;  // +0x78: width from 2 function(s)
     u32 m_7c;  // +0x7c: width from 2 function(s)
-    u32 m_80;  // +0x80: width from 2 function(s)
-    u8 unk_84[0x4];
+    Unk_DllBattle_Sub190_80 *m_80;  // +0x80: width from 2 function(s)
+    Unk_DllBattle_Sub190_84 *m_84;  // +0x84, landlint_m2c owner fold
     Unk_DllBattle_Obj* m_88;
     u32 m_8c;  // +0x8c: width from 3 function(s)
     u8 unk_90[0x3];

@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLTITLE_VTABLE_0001F280_H
 #define INCLUDE_UNK_DLLTITLE_VTABLE_0001F280_H
 
 #include "types.h"
+struct Unk_DllTitle_vtable_0001F280_4;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTitle_vtable_0001F280_Poly {
@@ -22,8 +23,10 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    void * m_4;  // +0x4, 2 fn
-    u8 unk_8[0xc];
+    Unk_DllTitle_vtable_0001F280_4 *m_4;  // +0x4, 2 fn
+    u8 unk_8[0x8];
+    u8 m_10;  // +0x10, landlint_m2c owner fold
+    u8 unk_11[0x3];
     u32 m_14;  // +0x14, 1 fn
     u8 unk_18[0x18];
     u32 m_30;  // +0x30, 1 fn

@@ -35,7 +35,8 @@ public:
     u8 m_2a;  // +0x2a, 1 fn
     u8 unk_2B[0x1];
     u32 m_2c;  // +0x2c, 1 fn
-    u8 unk_30[0x4];
+    u8 m_30;  // +0x30, landlint_m2c owner fold
+    u8 unk_31[0x3];
     u32 m_34;  // +0x34, 1 fn
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 2 fn

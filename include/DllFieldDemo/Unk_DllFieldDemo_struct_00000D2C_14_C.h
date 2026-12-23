@@ -18,7 +18,7 @@ struct Unk_DllFieldDemo_struct_00000D2C_14_C {
     u8 pad_14[0x2c];
     u32 m_40;
     u8 pad_44[0x8];
-    u32 m_4c;
+    void *m_4c;
     u32 m_50;
     u8 pad_54[0x24];
     u32 m_78;
@@ -31,9 +31,11 @@ struct Unk_DllFieldDemo_struct_00000D2C_14_C {
     u8 pad_140[0x4];
     u32 m_144;
     u8 m_148;
-    u8 pad_149[0x17];
+    u8 pad_149[0xf];
+    u32 m_158;
+    u8 pad_15C[0x4];
     Unk_DllFieldDemo_struct_00000D2C_14_C_160 *m_160;
-    u32 m_164;
+    void *m_164;
     u32 m_168;
     u32 m_16c;
     u32 m_170;
@@ -75,9 +77,10 @@ struct Unk_DllFieldDemo_struct_00000D2C_14_C {
     u8 m_28a;
     u8 pad_28B[0x1];
     u32 m_28c;
-    u8 pad_290[0x20];
+    u32 m_290;
+    u8 pad_294[0x1c];
     Unk_DllFieldDemo_struct_00000D2C_14_C_2B0 *m_2b0;
-    u32 m_2b4;
+    void *m_2b4;
     u32 m_2b8;
     u32 m_2bc;
     f32 m_2c0;

@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_00012344.h"
+struct Unk_DllUSSecretBase_vtable_00012FA4_54;
 
 
 // module DllUSSecretBase; vtable of 22 slots
@@ -20,7 +21,7 @@ public:
     virtual void vf18(u32 a1);  // slot 18
     virtual void vf19(u32 a1);  // slot 19
     virtual void vf21(u32 a1, u32 a2);  // slot 21
-    void * m_54;  // +0x54, 5 fn
+    Unk_DllUSSecretBase_vtable_00012FA4_54 *m_54;  // +0x54, 5 fn
     u16 m_58;  // +0x58, 1 fn
     u8 m_5a;  // +0x5a, 1 fn
     u8 m_5b;  // +0x5b, 1 fn

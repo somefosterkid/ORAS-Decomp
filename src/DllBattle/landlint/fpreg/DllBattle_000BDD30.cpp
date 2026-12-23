@@ -1,0 +1,21 @@
+//@flags: fpreg
+#include "types.h"
+#include "DllBattle/BtlEventHandlers.h"
+
+//! DllBattle:0x000BDD30 f_DllBattle_000BDD30
+extern "C" void f_DllBattle_000BDD30(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon) {
+    if (f_DllBattle_00071668(3) != pokemon) {
+        return;
+    }
+    if (f_DllBattle_000502B0(flow, 6)) {
+        Btl_RequestBytes *request = static_cast<Btl_RequestBytes*>(f_DllBattle_0006FCC0(flow, 0x1d, pokemon));
+        request->unk_4 = 6;
+        f_DllBattle_0006D88C(flow, request);
+        return;
+    }
+    Btl_RequestBytesValueText *request = static_cast<Btl_RequestBytesValueText*>(f_DllBattle_0006FCC0(flow, 0x1c, pokemon));
+    request->unk_4 = 6;
+    request->unk_8 = f_DllBattle_0004FD78(5).raw;
+    f_DllBattle_00051210(&request->text, 1, 0xb8);
+    f_DllBattle_0006D88C(flow, request);
+}

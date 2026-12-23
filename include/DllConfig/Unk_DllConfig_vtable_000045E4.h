@@ -6,6 +6,7 @@
 #include "Unk_main_LytUtil.h"
 #include "DllConfig/Unk_DllConfig_vtable_0000463C.h"
 #include "Unk_main_vtable_005DD470.h"
+struct Unk_DllConfig_vtable_000045E4_18;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllConfig_vtable_000045E4_Poly {
@@ -21,7 +22,7 @@ class Unk_DllConfig_vtable_000045E4 : public Unk_DllConfig_vtable_0000463C, publ
 public:
     virtual ~Unk_DllConfig_vtable_000045E4();  // slots 0,1
     virtual void vf2();  // slot 2
-    void * m_18;  // +0x18, 1 fn
+    Unk_DllConfig_vtable_000045E4_18 *m_18;  // +0x18, 1 fn
     Unk_DllConfig_vtable_000045E4_Poly *m_1c;  // +0x1c, 3 fn, slots called 0x4
 };
 
