@@ -23,6 +23,7 @@ struct ResTextureCoordinatorData {
     u8 m_Pad26[2];
     Mtx34 m_Matrix;                 // +0x28
     void SetDirty(bool dirty) { m_IsDirty = dirty; }
+    ResTextureCoordinatorData(const ResTextureCoordinatorData &other);   // code.bin 0x00310C04
 };
 struct ResTextureCoordinator {
     ResTextureCoordinator() : m_Data(0) {}
@@ -105,6 +106,9 @@ struct ResFragmentShaderData : public ResSceneObjectData {
     ResTextureCombinerData m_Combiners[6];  // +0x2c
     u8 m_PadD4[0xe4 - 0xd4];
     u32 m_BufferInputs;                     // +0xe4: stages 1..4 write the combiner buffer: rgb bits 8..11, alpha 12..15
+    u32 m_E8;                               // +0xe8
+    u32 m_EC;                               // +0xec
+    u32 m_F0;                               // +0xf0
 
     u32 BufferInputRgb(s32 stage) const { return (m_BufferInputs >> (stage + 7)) & 1; }
     u32 BufferInputAlpha(s32 stage) const { return (m_BufferInputs >> (stage + 11)) & 1; }

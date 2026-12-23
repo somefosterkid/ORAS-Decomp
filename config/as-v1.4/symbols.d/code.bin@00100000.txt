@@ -26,3 +26,4 @@ _ZN12Unk_NopDtor8D1Ev = code.bin:0x00126174
 _ZN36Unk_DllPssMessageWindow_PairBaseC1Ev = code.bin:0x00126174
 _ZN36Unk_DllPssMessageWindow_PairBaseC2Ev = code.bin:0x00126174
 _ZN9Unk_Obj50D1Ev = code.bin:0x00126174
+__aeabi_vec_cctor_nocookie_nodtor = code.bin:0x001048A0

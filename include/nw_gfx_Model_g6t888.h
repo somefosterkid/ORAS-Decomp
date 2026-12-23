@@ -102,29 +102,83 @@ struct ResShapeData {
     ResPrimitiveSetData *PrimitiveSet(s32 i) { return ResOffset<ResPtr<ResPrimitiveSetData> >(&m_PrimitiveSetsOffset)[i].Get(); }
 };
 // ResSceneObjectData (nw_gfx_ResPtr.h): any separately allocated resource object (freed one by one, code.bin 0x00317DB0; name guessed)
-struct ResMaterialData {
-    u8 m_Pad00[0x18];
+// the scene object words every material resource starts with (names guessed)
+struct ResMaterialObjectData {
+    u32 m_TypeInfo;              // +0x00
+    u32 m_Revision;              // +0x04
+    u32 m_08;
+    s32 m_NameOffset;            // +0x0c
+    s32 m_UserDataCount;         // +0x10
+    s32 m_UserDataOffset;        // +0x14
+};
+struct ResRasterizationData {
+    u32 m_Flags;
+    u32 m_CullingMode;
+    f32 m_PolygonOffsetUnit;
+    u32 m_Command[2];
+};
+struct ResDepthOperationData {
+    u32 m_Flags;
+    u32 m_Command[4];
+};
+struct ResBlendOperationData {
+    u32 m_Mode;
+    f32 m_Color[4];
+    u32 m_Command[6];
+};
+struct ResStencilOperationData {
+    u32 m_Command[4];
+};
+struct ResFragmentOperationData {
+    ResDepthOperationData m_Depth;
+    ResBlendOperationData m_Blend;
+    ResStencilOperationData m_Stencil;
+};
+// a shader parameter as the material copier sees it (variable length; ResShaderParameterData of
+// nw_gfx_ShaderUniform.h is the same record with a full value): a name, the symbol index, the type, the values
+struct ResShaderParameterValue {
+    u32 m_Type;
+    u32 m_Value[1];
+};
+struct ResShaderParameterRecord {
+    s32 m_NameOffset;
+    u32 m_04;
+    ResShaderParameterValue m_Parameter;
+};
+
+struct ResMaterialData : public ResMaterialObjectData {
     u32 m_Flags;                 // +0x18
     s32 m_CoordinatorHash;       // +0x1c: cleared when the texture coordinators change (name guessed)
-    u8 m_Pad20[0x24 - 0x20];
+    u32 m_20;
     MaterialColorData m_Color;                       // +0x24
-    u8 m_Pad100[0x168 - 0x100];
+    ResRasterizationData m_Rasterization;            // +0x104
+    ResFragmentOperationData m_FragmentOperation;    // +0x118
     s32 m_CoordinatorCount;                          // +0x168: 1..3
     ResTextureCoordinatorData m_Coordinators[3];     // +0x16c
     ResPtr<ResTextureMapperData> m_TextureMappers[3];  // +0x274 (names guessed)
     ResPtr<ResSceneObjectData> m_Shader;             // +0x280
-    u8 m_Pad284[4];
+    u32 m_284;
     ResPtr<ResFragmentShaderData> m_FragmentShader;  // +0x288
-    u8 m_Pad28C[4];
+    u32 m_28C;
     s32 m_ShaderParametersCount;                     // +0x290
     s32 m_ShaderParametersOffset;                    // +0x294: table of self-relative pointers
-    u8 m_Pad298[0x2a8 - 0x298];
+    u32 m_298;
+    u32 m_29C;
+    u32 m_2A0;
+    u32 m_2A4;
     s32 m_2A8;                                       // +0x2a8..: words cleared when the textures change (code.bin 0x00376BB4)
     s32 m_2AC;
     s32 m_2B0;
     s32 m_2B4;
-    u8 m_Pad2B8[0x2c8 - 0x2b8];
+    u32 m_2B8;
+    u32 m_2BC;
+    u32 m_2C0;
+    u32 m_2C4;
     s32 m_2C8;                                       // +0x2c8
+    u32 m_2CC;
+    u32 m_2D0;
+    u32 m_2D4;
+    ResPtr<ResShaderParameterRecord> *ParameterTable() { return ResOffset<ResPtr<ResShaderParameterRecord> >(&m_ShaderParametersOffset); }
     ResPtr<ResSceneObjectData> *ShaderParameters() { return ResOffset<ResPtr<ResSceneObjectData> >(&m_ShaderParametersOffset); }
 };
 
@@ -146,6 +200,12 @@ struct ResFragmentLightingTableData {
     ResPtr<ResReferenceLookupTableData> m_Distribution0Sampler;  // +0x0c
     ResPtr<ResReferenceLookupTableData> m_Distribution1Sampler;  // +0x10
     ResPtr<ResReferenceLookupTableData> m_FresnelSampler;        // +0x14
+};
+// a lookup table set made through an allocator, and the result of making it (code.bin 0x003188A0)
+struct ResLightingTableCopy {
+    ResLightingTableCopy(ResFragmentLightingTableData *data, Result result) : m_Data(data), m_Result(result) {}
+    ResFragmentLightingTableData *m_Data;
+    Result m_Result;
 };
 struct ResGraphicsFileData;
 struct ResGraphicsFile { ResGraphicsFileData *m_Data; };
@@ -194,6 +254,7 @@ class Model;
 
 // what the material resource copier (code.bin 0x00317850) hands back: the copy and the result (name guessed)
 struct ResMaterialCopy {
+    ResMaterialCopy(ResMaterialData *data, Result result) { m_Material.m_Data = data; m_Result.m_Code = result.m_Code; }
     ResMaterial m_Material;
     Result m_Result;
 };
