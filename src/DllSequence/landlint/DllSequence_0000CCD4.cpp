@@ -9,8 +9,8 @@ typedef double f64;
 
 
 extern "C" s32 sub_DllSequence_00000220(u32 a, u32 b, u32 c);
-extern "C" void *sub_DllSequence_000008B0(void *, int, s32, s32, int);
-extern "C" Unk_DllSequence_vtable_0001886C_Poly *sub_DllSequence_000008B8(s32, s32, void *);
+extern "C" void *sub_DllSequence_000008B0(void *, int, void *, void *, int);
+extern "C" Unk_DllSequence_vtable_0001886C_Poly *sub_DllSequence_000008B8(void *, void *, void *);
 
 
 
