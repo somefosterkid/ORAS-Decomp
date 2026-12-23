@@ -35,7 +35,8 @@ struct StrOpenEditBuf {
     u8 m_10;
     u16 m_12;
     u16 m_14;
-    u32 unk_18[2];
+    u32 unk_18;
+    u32 unk_1c;
 };
 struct StrOpenEdit {
     u8 unk_0[0x224];
