@@ -4,6 +4,21 @@
 #include "types.h"
 #include "DllKawaigari/Unk_DllKawaigari_00020EE0.h"
 
+// A run of m_c words: m_4 its current position, m_8 one past its last word.
+struct Unk_DllKawaigari_flow_00020600_Span {
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+    s32 m_c;
+
+    void Start(s32 value, s32 n) {
+        m_4 = value;
+        m_0 = value;
+        m_c = n;
+        m_8 = value + n;
+    }
+};
+
 // The state the touch analysers sub_DllKawaigari_00020600 and sub_DllKawaigari_00023B74 fill: two sample
 // rows of 32 words and the ranges picked from their peak searches.
 struct Unk_DllKawaigari_flow_00020600_A4 {
@@ -19,10 +34,8 @@ struct Unk_DllKawaigari_flow_00020600_A4 {
     s32 m_514;
     u8 m_pad3[0x8];
     s32 m_520;
-    s32 m_524;
-    s32 m_528;
-    s32 m_52c;
-    s32 m_530;
+    Unk_DllKawaigari_flow_00020600_Span m_524;
+
 };
 
 #endif
