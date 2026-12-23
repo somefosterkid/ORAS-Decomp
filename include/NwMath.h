@@ -11,6 +11,7 @@
 #include "types.h"
 #include "MathTypes.h"
 #include <math.h>
+#include "proto/sub_00196048.h"
 
 namespace nw {
 namespace math {
@@ -320,6 +321,31 @@ inline void MTX33TransposeSelf(Mtx33f *p)
     p->m[1][0] = a01;
     p->m[2][0] = a02;
     p->m[2][1] = a12;
+}
+
+// inverse of a rigid 3x4 matrix: the transposed rotation and -(transposed rotation * translation); out may be m
+inline Mtx34 *MTX34InverseRigid(Mtx34 *pOut, const Mtx34 *m)
+{
+    Mtx33f r;
+    sub_00196048(&r, m);
+    MTX33TransposeSelf(&r);
+    Vec3 t;
+    t = Vec3Init(-r.m[0][0] * m->m[0][3] - r.m[0][1] * m->m[1][3] - r.m[0][2] * m->m[2][3],
+                 -r.m[1][0] * m->m[0][3] - r.m[1][1] * m->m[1][3] - r.m[1][2] * m->m[2][3],
+                 -r.m[2][0] * m->m[0][3] - r.m[2][1] * m->m[1][3] - r.m[2][2] * m->m[2][3]);
+    pOut->m[0][0] = r.m[0][0];
+    pOut->m[0][1] = r.m[0][1];
+    pOut->m[0][2] = r.m[0][2];
+    pOut->m[0][3] = t.x;
+    pOut->m[1][0] = r.m[1][0];
+    pOut->m[1][1] = r.m[1][1];
+    pOut->m[1][2] = r.m[1][2];
+    pOut->m[1][3] = t.y;
+    pOut->m[2][0] = r.m[2][0];
+    pOut->m[2][1] = r.m[2][1];
+    pOut->m[2][2] = r.m[2][2];
+    pOut->m[2][3] = t.z;
+    return pOut;
 }
 
 // view matrix of a camera at *pos looking at *target with the up vector *up
