@@ -71,6 +71,9 @@ struct Unk_main_0049A658_Slots {
 struct Unk_main_0049A658_Player {
     u32 m_0;
     s8 m_4;
+    u8 unk_5[0x24 - 0x5];
+    void *m_24;  // buffer of the single loaded item
+    class Unk_main_0049A658_Model *m_28;
 };
 
 struct Unk_main_0049A658_Owner {
@@ -105,6 +108,15 @@ struct Unk_main_0049A658_Work {
     s32 m_34;
 };
 
+// loads one item and builds its model (code.bin 0x0049CE30, 0x004A3D10)
+struct Unk_main_0049D034_Work {
+    u32 m_0;
+    Unk_main_0049A658_Owner *m_4;
+    Unk_main_0049A658_Sys *m_8;
+    u32 m_C;  // load state
+    s32 m_10;  // id of the file
+};
+
 // loads a list of items one at a time, then one main model that the others are attached to
 struct Unk_main_0049D4AC_Work {
     u32 m_0;
@@ -130,6 +142,7 @@ extern Unk_main_0049A658_Slots *data_0062F818;
 extern void *data_0062F81C;
 
 extern "C" s32 sub_main_0036ECC4(void *a0);
+extern "C" void *sub_main_0049521C(Unk_main_0049A658_Slots *slots, s32 player);
 extern "C" s32 sub_main_004A053C(void *obj, u64 key, s32 *id);
 extern "C" void *sub_main_0012BB4C(void *heap, s32 id, s32 flag);
 extern "C" void sub_main_004A0304(void *obj, void **dest, u64 key, s32 *id, void **out);
