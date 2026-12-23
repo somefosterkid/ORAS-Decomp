@@ -36,7 +36,7 @@ public:
     virtual void vf18(Vec3 *out);
     virtual Vec3 *vf19();  // 0x4C: the turn (copied whole by sub_DllBattle_0005855C; passed on to sub_DllBattle_0005907C)
     virtual f32 vf20();  // 0x50: a turn angle passed to sub_DllBattle_0007413C (sub_DllBattle_00088194)
-    virtual void vf21();
+    virtual void vf21(s32 a1, s32 a2, struct BtlNodePlace *out);  // 0x54: the place of a node
     virtual void vf22(Vec3 *rot);  // 0x58: set the turn vector at once (g6t1005, sub_DllBattle_00092650)
     virtual void vf23(f32 rot);  // 0x5C: set the turn
     virtual void vf24();

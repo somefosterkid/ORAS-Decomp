@@ -964,7 +964,10 @@ public:
     Unk_DllBattle_Emitter **m_44c[5];
     s32 m_460[5];
     Unk_DllBattle_Gfx *field_474[6];
-    Unk_DllBattle_Gfx *field_48C;  // slots called through it: 0xc4 | +0x48c, a guess: a pointer, from 2 functions
+    union {
+        Unk_DllBattle_Gfx *field_48C;  // slots called through it: 0xc4 | +0x48c, a guess: a pointer, from 2 functions
+        struct Unk_DllBattle_ActorRef *m_48cRef;  // the same word: sub_DllBattle_000351D8 reads an actor at +0xf4
+    };
     u8 field_490;  // +0x490, a guess: from 1 function
     u8 unk_491[0x3];  // +0x491: nothing seen to use it
     Unk_DllBattle_Obj *field_494;  // slots called through it: 0x4 | +0x494, a guess: a pointer, from 2 functions
