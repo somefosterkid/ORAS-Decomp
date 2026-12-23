@@ -86,7 +86,7 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" s32 sub_main_0036BA9C(u8 *arg0, s32 arg1, s32 arg2) {
+extern "C" s32 sub_main_0036BA9C(u8 *arg0, void *arg1, s32 arg2) {
     s32 sp0;
     s32 sp4;
     s32 var_r0;

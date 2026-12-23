@@ -234,7 +234,8 @@ struct LightSet {
 };
 
 struct SceneContext {
-    u8 m_Pad00[0x64];
+    u8 m_Pad00[0x60];
+    const FogNode *m_ActiveFog;                     // +0x60
     CameraNode *m_ActiveCamera;                     // +0x64
     u32 m_Pad68;
     PtrArray<CameraNode> m_Cameras;                 // +0x6c
@@ -249,10 +250,34 @@ struct FogState {
     const FogNode *m_Fog;                           // +0xa0
 };
 
-// the part of the renderer's context that code.bin 0x00319ED8 reads
+// the renderer's context as code.bin 0x00319ED8 and the material activators (0x00309D00, 0x003087C0) read it
+// what the context's current material was made from: a group of settings whose hash is unchanged is not sent again
+struct MaterialHash {
+    u32 m_ShaderParameters;                         // +0x00
+    u32 m_FragmentLighting;                         // +0x04
+    s32 m_MaterialColor;                            // +0x08
+    u32 m_Rasterization;                            // +0x0c
+    s32 m_TextureCoordinators;                      // +0x10
+    s32 m_TextureMappers;                           // +0x14
+    u32 m_18;                                       // +0x18
+    u32 m_1C;                                       // +0x1c
+    s32 m_FragmentShader;                           // +0x20
+    u32 m_FragmentOperation;                        // +0x24
+    u32 m_28;                                       // +0x28
+};
+
+class Material;
+struct ShaderUniformState;
+
 struct RenderContext {
-    u8 m_Pad00[0x40];
+    u8 m_Pad00[8];
+    ShaderUniformState *m_ShaderProgram;            // +0x08
+    u8 m_Pad0C[0x24 - 0x0c];
+    Material *m_Material;                           // +0x24: the material activated last
+    u8 m_Pad28[0x40 - 0x28];
     SceneContext m_SceneContext;                    // +0x40
+    u8 m_PadE0[0x100 - 0xe0];
+    MaterialHash m_MaterialHash;                    // +0x100
 };
 
 } }  // namespace nw::gfx

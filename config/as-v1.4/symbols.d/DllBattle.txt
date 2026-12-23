@@ -12,3 +12,4 @@ _ZTV15Unk_Vec3Stepper = DllBattle:0x000E619C
 _ZTV16Unk_Vec3StepperF = DllBattle:0x000E61C8
 _ZTV23Unk_Vec3FloatTrackBase = DllBattle:0x000E61F4
 g_DllBattle_104AC8 = DllBattle:0x00104AC8
+_ZTV13BtlFloatTrack = DllBattle:0x000E60BC

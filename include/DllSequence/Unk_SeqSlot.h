@@ -4,6 +4,8 @@
 #include "Vec3.h"
 #include "types.h"
 
+struct Unk_SeqActor;
+
 // The object a slot plays with (+0xc of the slot). Only the offsets are the game's.
 struct Unk_SeqSlotObj {
     u8 pad_0[0x228];
@@ -17,7 +19,7 @@ struct Unk_SeqSlotObj {
 // Entry of the slot table of a running sequence (0x18 bytes in the 32-bit game). Names are guesses.
 struct Unk_SeqSlot {
     void *m_0;
-    u8 pad_4[0x4];
+    Unk_SeqActor *m_4;
     void *m_8;  // the created model
     Unk_SeqSlotObj *m_c;
     void *m_particle;  // +0x10, set by the particle command

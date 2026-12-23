@@ -1,6 +1,6 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	33	33	4188	0	0	0	0
-DllBag	80	80	7372	0	0	0	0
+DllBag	81	81	7592	0	0	0	0
 DllBattle	2788	2788	198508	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
@@ -39,7 +39,7 @@ DllFieldEventPokeRideAction	5	5	376	0	0	0	0
 DllFieldEventScreenEffect	8	8	396	0	0	0	0
 DllFieldEventSecretBaseMyBasePc	50	50	2828	0	0	0	0
 DllFieldEventSecretBaseOthersBasePc	18	18	1108	0	0	0	0
-DllFieldEventSkatePipe	36	36	1820	0	0	0	0
+DllFieldEventSkatePipe	37	37	1908	0	0	0	0
 DllFieldEventSlopeSlip	20	20	1016	0	0	0	0
 DllFieldEventTakinobori	8	8	760	0	0	0	0
 DllFriendEntry	24	24	1576	0	0	0	0
@@ -49,13 +49,13 @@ DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
 DllHeading	53	53	4360	0	0	0	0
 DllHologramMail	185	185	8068	0	0	0	0
-DllKawaigari	237	237	126608	0	0	0	0
+DllKawaigari	238	238	127384	0	0	0	0
 DllKawaigariArrange	28	28	3488	0	0	0	0
 DllLangSelect	15	15	1052	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
 DllNumberInput	20	20	1952	0	0	0	0
 DllNuts	40	40	3644	0	0	0	0
-DllPCMenu	27	27	2432	0	0	0	0
+DllPCMenu	28	28	2752	0	0	0	0
 DllPhotoSaver	3	3	360	0	0	0	0
 DllPhotoSaverSecretBase	45	45	2388	0	0	0	0
 DllPhotoViewer	53	53	2560	0	0	0	0
@@ -79,7 +79,7 @@ DllSangoIntro	51	51	3032	0	0	0	0
 DllSangoStaffroll	42	42	2132	0	0	0	0
 DllSangoZukan	288	288	19456	0	0	0	0
 DllSecretBaseQR	58	58	1976	0	0	0	0
-DllSequence	729	729	22092	0	0	0	0
+DllSequence	732	732	22916	0	0	0	0
 DllShinkaDemo	24	24	2260	0	0	0	0
 DllSkyTrip	69	69	4768	0	0	0	0
 DllSparring	180	180	8984	0	0	0	0
@@ -138,10 +138,10 @@ DllUSMirror	15	15	292	0	0	0	0
 DllUSPassage	39	39	1136	0	0	0	0
 DllUSPokecen	15	15	736	0	0	0	0
 DllUSR113	11	11	280	0	0	0	0
-DllUSSecretBase	320	320	15436	0	0	0	0
+DllUSSecretBase	321	321	15700	0	0	0	0
 DllUSShrine	15	15	588	0	0	0	0
 DllVSDemo	48	48	2072	0	0	0	0
 DllWazaOboe	53	53	3308	0	0	0	0
-DllWazaOmoidashi	64	64	4336	0	0	0	0
+DllWazaOmoidashi	65	65	4784	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	10833	10829	417880	0	4	0	0
+code.bin	10839	10835	418692	0	4	0	0
