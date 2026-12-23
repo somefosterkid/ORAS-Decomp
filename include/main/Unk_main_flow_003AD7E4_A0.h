@@ -2,6 +2,8 @@
 #define G6_UNK_MAIN_FLOW_003AD7E4_A0_H
 
 #include "types.h"
+#include "MathTypes.h"
+#include "main/Unk_main_flow_Motion.h"
 
 class Unk_main_flow_003A84CC_A0;
 
@@ -25,26 +27,20 @@ struct Unk_main_flow_003AD7E4_A0 {
     u16 m_4e;
     s8 m_50;
     u8 m_pad5[0x3B];
-    u32 m_8c;
-    u32 m_90;
-    u32 m_94;
-    u32 m_98;
-    u32 m_9c;
-    u32 m_a0;
-    u32 m_a4;
-    u32 m_a8;
-    u32 m_ac;
-    u32 m_b0;
-    u32 m_b4;
-    u32 m_b8;
+    union {
+        Mtx34 m_8c;
+        Vec4 m_8cr[3];
+    };
     u32 m_bc;
     u32 m_c0;
     u32 m_c4;
-    u32 m_c8;
+    f32 m_c8;
     u32 m_cc;
-    u32 m_d0;
+    f32 m_d0;
     s32 m_d4;
-    u8 m_pad6[0x40];
+    u8 m_pad6[0xC];
+    Unk_main_flow_Motion *m_e4[8];
+    u8 m_pad11[0x14];
     u32 m_118;
     f32 m_11c;  // fieldinfer: was u32, 2 fn (asm)
     f32 m_120;  // fieldinfer: was u32, 3 fn (asm)
@@ -54,7 +50,7 @@ struct Unk_main_flow_003AD7E4_A0 {
     f32 m_130;  // fieldinfer: was u32, 2 fn (asm)
     u8 m_pad7[0x8];
     u32 m_13c;
-    void *m_140;  // fieldinfer: was u32, 4 fn (asm)
+    u32 m_140;  // flag bits
     u16 m_144;
     u8 m_pad8[0x2];
     u8 m_148;
