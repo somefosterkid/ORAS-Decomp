@@ -35,9 +35,17 @@ public:
     u32 m_34c;
 };
 
+// read through FieldMgr48::m_164
+struct FieldMgr164 {
+    u8 m_00[0xc];
+    void* m_c;                  // passed to the calls through DllField stubs 00001B40 and 00000BE0
+};
+
 class FieldMgr100 {
 public:
-    u8 m_unk00[0xAA0];
+    u8 m_unk00[0x34];
+    void* m_34;                 // scene (DllField 00030670)
+    u8 m_unk38[0xAA0 - 0x38];
     FieldMgrAA0* m_aa0;
     void* m_aa4;
     u8 m_unkAA8[0xBC0 - 0xAA8];
@@ -54,7 +62,11 @@ public:
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp);
     // "mov r0, rX; ldr r0, [r0, #0x100]; ldr r0, [r0, #0xaa0]" is Get100()->GetAA0()
     FieldMgr100* Get100() const;
-    u8 m_unk104[0x170 - 0x104];
+    u8 m_unk104[0x164 - 0x104];
+    struct FieldMgr164* m_164;
+    // armlink inlined and dropped it (src/DllField/removed/FieldSysChain.cpp)
+    struct FieldMgr164* Get164() const;
+    u8 m_unk168[0x170 - 0x168];
     void* m_170;
     u8 m_unk174[0x19C - 0x174];
     void* m_19c;
