@@ -115,6 +115,9 @@ struct Unk_DllBattle_Ctx {
 };
 struct Unk_DllBattle_SlotTable;
 
+class Unk_main_Heap;
+class Unk_DllBattle_Actor;
+struct BtlEffectMgr;
 class Unk_main_0037858C;
 class Unk_main_vtable_005DECDC;
 class Unk_main_vtable_005DDA20;
@@ -808,7 +811,10 @@ public:
     Unk_DllBattle_SlotTable *field_14;  // +0x14
     u8 field_18;  // +0x18, a guess: from 2 functions
     u8 unk_19[0x3];  // +0x19: nothing seen to use it
-    Unk_DllBattle_Gfx *field_1C;  // slots called through it: 0x34 | +0x1c, a guess: a pointer, from 4 functions
+    union {
+        Unk_DllBattle_Gfx *field_1C;  // slots called through it: 0x34 | +0x1c, a guess: a pointer, from 4 functions
+        Unk_main_Heap *m_heap;        // the same word as sub_DllBattle_00084818 passes it on
+    };
     Unk_DllBattle_Gfx *m_20;  // the second heap: slot 0x34
     u8 unk_24[0x4];
     void* m_28;  // +0x28: width from 1 function(s)
@@ -853,7 +859,10 @@ public:
     f32 field_F8;
     u16 field_FC;  // +0xfc, a guess: from 1 function
     u8 unk_FE[0x2];  // +0xfe: nothing seen to use it
-    Unk_DllBattle_Gfx *field_100[2];  // slots called through it: 0x4,0x8,0xc,0x1c,0x60,0x7c,0x98,0xc4,0xc8,0xcc,0x120; a stride-4 array (index = a side) | +0x100
+    union {
+        Unk_DllBattle_Gfx *field_100[2];  // slots called through it: 0x4,0x8,0xc,0x1c,0x60,0x7c,0x98,0xc4,0xc8,0xcc,0x120; a stride-4 array (index = a side) | +0x100
+        Unk_DllBattle_Actor *m_actors[2];  // the models, indexed by place
+    };
     void* m_108;  // +0x108: width from 1 function(s)
     Unk_DllBattle_Gfx *field_10C;  // slots called through it: 0x8 | +0x10c, a guess: a pointer, from 2 functions
     void* m_110;  // +0x110: width from 1 function(s)
@@ -933,7 +942,10 @@ public:
     s32 field_2C8;  // +0x2c8, a guess: from 4 functions
     u32 m_2cc;  // +0x2cc: width from 1 function(s)
     u32 m_2d0;  // +0x2d0: width from 1 function(s)
-    u32 field_2D4;  // +0x2d4, a guess: from 2 functions
+    union {
+        u32 field_2D4;  // +0x2d4, a guess: from 2 functions
+        BtlEffectMgr *m_effects;  // the effect manager (sub_DllBattle_00084818)
+    };
     s32 m_2d8[10];  // +0x2d8: per group, the number of actors in m_300 (g6t999, sub_DllBattle_00091FE0)
     Unk_DllBattle_Actor **m_300[10];  // +0x300: per group, its actors
     s32 m_328[10];  // +0x328: per group, the number of actors in m_350 (g6t999, sub_DllBattle_0008E0D8)
