@@ -8,10 +8,10 @@
 extern "C" s32 sub_main_002FF220(const char *name);
 extern "C" s32 sub_main_004B9FBC(const u32 *dic, const char *name, s32 length);
 
-struct Unk_ResNameEntry;
+struct Unk_ResSetItem;
 
 struct Unk_ResNameSet {
-    const Unk_ResNameEntry *m_0;   // the entries
+    const Unk_ResSetItem *m_0;   // the entries
     u32 m_4[1];   // the dictionary
     // returns 0xffff when the name is not in the set
     s32 Find(const char *name) const {

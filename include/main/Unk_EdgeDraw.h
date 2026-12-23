@@ -9,7 +9,7 @@
 // Classes read by the edge-map draw callback 0x00385170 (vtable 0x005DDD00, slot 3). Offsets only.
 
 // A user-data entry: 0xc bytes, found by name in a material's set.
-struct Unk_ResNameEntry {
+struct Unk_ResSetItem {
     u8 m_0[0xc];
 };
 
@@ -23,7 +23,7 @@ struct Unk_ResKey {
 
 struct Unk_UserDataView {
     const u8 *m_vtbl;
-    const Unk_ResNameEntry *m_data;
+    const Unk_ResSetItem *m_data;
 };
 
 struct Unk_EdgeMaterialRes {
