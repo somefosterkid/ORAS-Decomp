@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBEB4_H
 
 #include "types.h"
+#include "MathTypes.h"
 
 
 class Unk_DllField_vtable_00107604;
@@ -53,14 +54,11 @@ public:
     u32 m_450;  // +0x450, 2 fn
     u32 m_454;  // +0x454, 2 fn
     u8 unk_458[0x200];
-    f32 m_658;  // +0x658, 2 fn
-    f32 m_65c;  // +0x65c, 1 fn
-    f32 m_660;  // fieldinfer: +0x660, 2 fn (asm)
-    f32 m_664;  // +0x664, 2 fn
-    u32 m_668;  // +0x668, 1 fn
+    Vec4 m_658;  // +0x658, the record the glyph loop copies whole (x..w = +0x658..+0x664)
+    Vec4 *m_668;  // +0x668, one m_658 per glyph
     void *m_66c;  // +0x66c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
-    u32 m_670;  // +0x670, 2 fn
-    void * m_674;  // +0x674, 2 fn
+    Unk_Vec4f *m_670;  // +0x670, two rectangles per glyph
+    Unk_Vec4f *m_674;  // +0x674, four colours per colour change
     void *m_678;  // +0x678, 2 fn  // fieldinfer: was u32, 3 fn (asm)
     u32 m_67c;  // +0x67c, 1 fn
     u32 m_680;  // +0x680, 2 fn
