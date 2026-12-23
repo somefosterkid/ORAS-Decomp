@@ -7,6 +7,7 @@
 #include "Unk_main_vtable_005DB6A0.h"
 #include "Unk_ModelMaterial_g6t1190.h"
 #include "nw_gfx_ResPtr.h"
+#include "MathTypes.h"
 namespace nw { namespace gfx { struct ResMeshData; } }
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -62,7 +63,9 @@ public:
     u32 m_180;  // +0x180, 1 fn
     void *m_184;  // +0x184, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_188;  // +0x188, 1 fn
-    u8 unk_18C[0x68];
+    u8 unk_18C[0x30];
+    Mtx34 m_1bc;  // +0x1bc, the model-view matrix (0x00145214)
+    u8 unk_1EC[0x8];
     s8 m_1f4;  // +0x1f4, set by 0x00387DD0
     u8 m_1f5;  // +0x1f5, 1 fn
     s8 m_1f6;  // +0x1f6, a flag set by 0x00387AC4, read signed by 0x004CB6F0

@@ -5,6 +5,7 @@
 #include "types.h"
 #include "nw_gfx_SceneObject.h"
 #include "Vec3.h"
+#include "MathTypes.h"
 
 #include "Unk_AnimBindTable.h"
 
@@ -82,7 +83,10 @@ public:
     f32 m_80;  // +0x80, classgrow: game access sites
     f32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 2 fn
-    f32 m_8c[3][4];  // +0x8c, the world matrix (0x00145214 and 0x002EACAC read it as a 3x4 matrix)
+    union {
+        f32 m_8c[3][4];  // +0x8c, the world matrix (0x00145214 and 0x002EACAC read it as a 3x4 matrix)
+        Mtx34 m_World;   // +0x8c, the same matrix as the matrix library takes it
+    };
     u8 unk_BC[0x30];
     f32 m_ec;  // +0xec, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_f0;  // +0xf0, 1 fn  // fieldinfer: was u32, 1 fn (asm)
