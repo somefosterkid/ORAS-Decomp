@@ -125,7 +125,7 @@ struct SparringScreen {
     s32 m_a8;               // +0xA8
     SparringActor *m_actor;  // +0xAC
 
-    __forceinline void Play(const s32 &group, const s32 &anim) {
+    __forceinline void Play(s32 group, s32 anim) {
         sub_DllSparring_00000228(m_layout, group, anim, 0);
         sub_DllSparring_00000230(m_layout, group, anim, 1, 1);
     }
@@ -193,7 +193,10 @@ public:
         m_114 = 0.0f;
         m_118 = 0.0f;
         m_f4 = 0;
-        Vec3Init zero(0.0f, 0.0f, 0.0f);
+        Vec3 zero;
+        zero.x = 0.0f;
+        zero.y = 0.0f;
+        zero.z = 0.0f;
         m_node->SetOffset(&zero);
     }
 };
