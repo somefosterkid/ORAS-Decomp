@@ -21,35 +21,6 @@ struct Unk_main_005E17F0_Info {
     const s16* m_table2C;
 };
 
-// a sub-object of the screen object (virtual call only)
-class Unk_main_005E17F0_Part {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18(u32 flag);
-    virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22();
-    virtual void vf23(); virtual void vf24(); virtual void vf25();
-    virtual u32 vf26();
-    virtual void vf27();
-    virtual void vf28(s32 a, u32 b);
-};
-
 // object released through sub_003BED24; owns a child at +0xE0
 struct Unk_main_005E17F0_Handle {
     u8 unk_0[0xE0];
@@ -57,7 +28,7 @@ struct Unk_main_005E17F0_Handle {
 };
 
 struct Unk_main_005E17F0_Slot {
-    Unk_main_005E17F0_Part* m_object0;
+    Unk_main_005E1940_SlotObject* m_object0;
     u8 unk_4[0xA0];
     s32 m_valueA4;
     s32 m_valueA8;
@@ -132,10 +103,7 @@ public:
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E17F0_Slot m_slots78[13];
-    u16 m_934;  // fieldinfer: +0x934, 1 fn (asm)
-    u16 m_936;  // fieldinfer: +0x936, 1 fn (asm)
-    s16 m_938;  // fieldinfer: +0x938, 2 fn (asm)
-    s16 m_93a;  // fieldinfer: +0x93a, 2 fn (asm)
+    s16 m_pos934[2][2];
     Unk_main_005E17F0_Handle* m_handle93C;
     s32 m_value940;
     Unk_main_005E17F0_Handle* m_handle944;
