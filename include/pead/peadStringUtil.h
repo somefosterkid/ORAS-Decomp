@@ -33,24 +33,22 @@ public:
         return mStringTop;
     }
     __forceinline s32 calcLength() const {
-        const T* str = cstr();
-        s32 length;
-        for (length = 0; length <= cMaximumLength; length++) {
-            if (str[length] == 0) {
-                break;
-            }
+        assureTerminationImpl_();
+        s32 length = 0;
+        while (length <= cMaximumLength && mStringTop[length] != 0) {
+            ++length;
         }
         if (length > cMaximumLength) {
-            length = 0;
+            return 0;
         }
         return length;
     }
     __forceinline const T& at(s32 index) const {
         s32 length = calcLength();
-        if (index < 0 || length < index) {
-            return data_005BFF38;
+        if (index >= 0 && index <= length) {
+            return mStringTop[index];
         }
-        return mStringTop[index];
+        return data_005BFF38;
     }
 
 protected:
@@ -122,6 +120,8 @@ public:
 private:
     template <typename U>
     static bool tryParseDigits(U* out, SafeString::iterator& it, s32 radix);
+    template <typename T>
+    static bool tryParseDecimal(T* out, SafeString::iterator& it, s32 sign);
 };
 
 template <typename U>
@@ -164,27 +164,13 @@ bool StringUtil::tryParseDigits(U* out, SafeString::iterator& it, s32 radix) {
 }
 
 template <typename T>
-bool StringUtil::tryParseNumber(T* out, const SafeString& str, s32 radix) {
-    s32 sign;
-    SafeString::iterator it = str.begin();
-    sub_main_003B7C7C(&sign, &it);
-    if (radix <= 0 && !sub_main_003B7D1C(&radix, &it, str)) {
-        return false;
-    }
-    if (radix != 10) {
-        typename IntegerInfo<T>::Unsigned value;
-        if (!tryParseDigits(&value, it, radix)) {
-            return false;
-        }
-        *out = value * sign;
-        return true;
-    }
-    T value = 0;
-    bool found = false;
+__forceinline bool StringUtil::tryParseDecimal(T* out, SafeString::iterator& it, s32 sign) {
     const T min = IntegerInfo<T>::min();
     const T max = IntegerInfo<T>::max();
     const T minLimit = min / 10;
     const T maxLimit = max / 10;
+    T value = 0;
+    bool found = false;
     for (;;) {
         char c = *it;
         if (c > '9') {
@@ -207,9 +193,9 @@ bool StringUtil::tryParseNumber(T* out, const SafeString& str, s32 radix) {
                 return false;
             }
         }
+        found = true;
         ++it;
         value = scaled + sign * digit;
-        found = true;
     }
     if (!found) {
         return false;
@@ -218,6 +204,25 @@ bool StringUtil::tryParseNumber(T* out, const SafeString& str, s32 radix) {
         *out = value;
     }
     return true;
+}
+
+template <typename T>
+bool StringUtil::tryParseNumber(T* out, const SafeString& str, s32 radix) {
+    s32 sign;
+    SafeString::iterator it = str.begin();
+    sub_main_003B7C7C(&sign, &it);
+    if (radix <= 0 && !sub_main_003B7D1C(&radix, &it, str)) {
+        return false;
+    }
+    if (radix != 10) {
+        typename IntegerInfo<T>::Unsigned value;
+        if (!tryParseDigits(&value, it, radix)) {
+            return false;
+        }
+        *out = value * sign;
+        return true;
+    }
+    return tryParseDecimal(out, it, sign);
 }
 
 }  // namespace pead
