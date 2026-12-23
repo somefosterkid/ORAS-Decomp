@@ -25,6 +25,12 @@ struct Unk_00496C78_Blocks {
     f32 m_b[8];
 };
 
+// the 64-byte block seen as the u16 codes that sub_00498D64 and sub_004959A8 copy
+union Unk_00496C78_Codes {
+    Unk_00496C78_Blocks m_blocks;
+    u16 m_codes[32];
+};
+
 struct Unk_00496C78_Obj {
     u8 m_pad0[4];
     s8 m_04;
@@ -51,5 +57,8 @@ struct Unk_00496C78_Obj {
 extern "C" void sub_main_00496F7C(Unk_00496C78_Obj* obj);
 extern "C" void sub_main_00497144(Unk_00496C78_Obj* obj, s32 kind, u8* work);
 extern "C" void sub_0049EF14(Unk_00496C78_Blocks* out);
+extern "C" void sub_00498E08(Unk_00496C78_Blocks* out);
+extern "C" void sub_main_00498D64(Unk_00496C78_Codes* dst, const Unk_00496C78_Codes* src);
+extern "C" void sub_main_004959A8(Unk_00496C78_Codes* dst, const Unk_00496C78_Codes* src);
 
 #endif
