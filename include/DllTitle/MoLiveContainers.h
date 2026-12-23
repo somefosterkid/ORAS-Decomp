@@ -64,6 +64,11 @@ public:
         }
         m_ptr = 0;
     }
+    __forceinline void Clear()
+    {
+        Release();
+        m_prev = m_next = this;
+    }
 
     Allocator *m_alloc;
     T *m_ptr;
