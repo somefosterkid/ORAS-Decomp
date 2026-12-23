@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include "types.h"
+#include "Vec3.h"
 #include "DllBattle/BtlXform.h"
 #include "DllBattle/BtlLeafMisc.h"
 #include "DllBattle/BtlEffObj.h"
@@ -24,7 +25,11 @@ struct Unk_DllBattle_ArgCtx {
 };
 
 struct Unk_DllBattle_FxTarget {
-    u8 m_pad0[0x1fc];
+    u8 m_pad0[0x1bc];
+    u8 m_1bc;
+    u8 m_pad1bd[0x1e4 - 0x1bd];
+    Vec3 m_1e4;
+    Vec3 m_1f0;
     float m_1fc;
     u8 m_200;
     u8 m_201;
@@ -113,7 +118,8 @@ struct Unk_DllBattle_FxObj {
     u32 m_80;
     u8 m_pad84[0xc8 - 0x84];
     void* m_c8;
-    u8 m_padcc[0xdc - 0xcc];
+    u8 m_padcc[0xd8 - 0xcc];
+    u32 m_d8;
     u32 m_dc;
     u8 m_pade0[0xed - 0xe0];
     u8 m_ed;
