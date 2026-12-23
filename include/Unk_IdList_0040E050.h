@@ -21,6 +21,15 @@ struct Unk_IdListHead_0040E050 {
     Unk_IdListHead_0040E050(u32 a) : m_4(a), m_8(0) {}
 };
 
+// the order the list is sorted in: the ids compare as signed words
+struct Unk_IdLess_0040E050 {
+    bool operator()(u32 a, u32 b) const { return static_cast<s32>(b) > static_cast<s32>(a); }
+};
+
+struct Unk_IdList_0040E050;
+extern "C" void sub_main_0056B758(Unk_IdList_0040E050 *list);         // gives back spare capacity
+extern "C" void sub_main_0056B7F4(Unk_IdList_0040E050 *list, u32 n);  // grows the buffer
+
 struct Unk_IdList_0040E050 {
     u8 m_0[4];
     Unk_IdListHead_0040E050 h;
@@ -41,6 +50,25 @@ struct Unk_IdList_0040E050 {
         }
     }
     u32 Size() const { return m_14 - m_10; }
+    // drops the elements from n on (n is 0 in the only use)
+    void Truncate(u32 n) {
+        if (n < Size()) {
+            m_14 -= Size() - n;
+            sub_main_0056B758(this);
+        }
+    }
+    void Insert(u32 pos, const u32 &value) {
+        if (Size() + 1 > h.m_8) {
+            sub_main_0056B7F4(this, Size() + 1);
+        }
+        u32 count = Size() - pos;
+        for (u32 i = 0; i < count; ++i) {
+            m_10[Size() - i] = m_10[Size() - i - 1];
+        }
+        ++m_14;
+        m_10[pos] = value;
+    }
+    void PushBack(const u32 &value) { Insert(Size(), value); }
 };
 
 // the four byte record of sub_main_00417988 / 004179BC, cleared as one word by sub_0041797C
