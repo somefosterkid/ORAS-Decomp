@@ -3,15 +3,19 @@
 #define INCLUDE_UNK_DLLBOX_THIS_0000CF28_H
 
 #include "types.h"
+#include "DllBox/Unk_DllBoxSlotRec.h"
+class Unk_main_LytHolder;
 
 // module DllBox; 8 functions pass this pointer to each other unchanged (7 unmatched), no vtable/ctor seed:
 //   0000CF28 000107D4 00011928 000125DC 00017998 0001860C 00019A24 0001A014
 class Unk_DllBox_this_0000CF28 {
 public:
     u8 unk_0[0x4];
-    u32 m_4;  // 6 fn
+    Unk_main_LytHolder *m_4;  // 6 fn
     u8 unk_8[0xc];
     void *m_14;  // 2 fn
+    u8 unk_18[0x440];
+    Unk_DllBoxSlotRec m_458[30];
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation size unknown
