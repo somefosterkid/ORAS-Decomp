@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include <Vec2f.h>   // not main/Vec2f.h (nw::lyt), which sits beside this header
 
 // g6t943: the 0x78-byte camera description the four demo modules (DllFieldDemo 0x1134, DllPorocCase 0x2008,
 // DllSangoIntro 0xDF4, DllSangoStaffroll 0xD28) build on the stack, fill through code.bin 0x003940D4 (their import)
@@ -18,10 +19,10 @@ struct Unk_DemoCameraDesc {
         m_38 = 0.0f;
         m_3c = 0;
         m_48 = 240.0f;
-        m_4c = 0.0f;
+        m_offset.x = 0.0f;
         m_fovy = 0.6597344f;
         m_aspect = 1.6666666f;
-        m_50 = 0.0f;
+        m_offset.y = 0.0f;
         m_54 = 1.0f;
         m_58 = 10000.0f;
         m_5c = 0;
@@ -44,8 +45,7 @@ struct Unk_DemoCameraDesc {
     f32 m_fovy;
     f32 m_aspect;
     f32 m_48;
-    f32 m_4c;
-    f32 m_50;
+    Vec2f m_offset;     // g6t1978: 0x00393FFC copies both words from a Vec2f argument
     f32 m_54;
     f32 m_58;
     u8 m_5c;
