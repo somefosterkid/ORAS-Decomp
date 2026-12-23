@@ -90,6 +90,20 @@ __forceinline f32 PuzzleTanFIdx(f32 fidx)
 
 __forceinline f32 PuzzleAbs(f32 x) { return x >= 0.0f ? x : -x; }
 
+// transpose in place, the upper triangle kept aside
+__forceinline void PuzzleMtx33TransposeSelf(Mtx33f *p)
+{
+    f32 a01 = p->m[0][1];
+    f32 a02 = p->m[0][2];
+    f32 a12 = p->m[1][2];
+    p->m[0][1] = p->m[1][0];
+    p->m[0][2] = p->m[2][0];
+    p->m[1][2] = p->m[2][1];
+    p->m[1][0] = a01;
+    p->m[2][0] = a02;
+    p->m[2][1] = a12;
+}
+
 __forceinline void PuzzleMtx34Set(Mtx34 *out, const Mtx33f *r, const Vec3 *t)
 {
     out->m[0][0] = r->m[0][0];
@@ -106,12 +120,23 @@ __forceinline void PuzzleMtx34Set(Mtx34 *out, const Mtx33f *r, const Vec3 *t)
     out->m[2][3] = t->z;
 }
 
+// copy written out member by member
+__forceinline void PuzzleBoxCopy(PuzzleBox *out, const PuzzleBox *in)
+{
+    out->m_min[0] = in->m_min[0];
+    out->m_min[1] = in->m_min[1];
+    out->m_min[2] = in->m_min[2];
+    out->m_max[0] = in->m_max[0];
+    out->m_max[1] = in->m_max[1];
+    out->m_max[2] = in->m_max[2];
+}
+
 // inverse of a rigid matrix (NwMath.h MTX34InverseRigid, with this module's import)
 __forceinline void PuzzleMtx34InverseRigid(Mtx34 *out, const Mtx34 *m)
 {
     Mtx33f r;
     sub_DllPuzzle_00000890(&r, m);
-    nw::math::MTX33TransposeSelf(&r);
+    PuzzleMtx33TransposeSelf(&r);
     Vec3Init t(-r.m[0][0] * m->m[0][3] - r.m[0][1] * m->m[1][3] - r.m[0][2] * m->m[2][3],
                -r.m[1][0] * m->m[0][3] - r.m[1][1] * m->m[1][3] - r.m[1][2] * m->m[2][3],
                -r.m[2][0] * m->m[0][3] - r.m[2][1] * m->m[1][3] - r.m[2][2] * m->m[2][3]);
@@ -121,12 +146,12 @@ __forceinline void PuzzleMtx34InverseRigid(Mtx34 *out, const Mtx34 *m)
 // the axis-aligned box around a transformed box
 __forceinline void PuzzleBoxTransform(PuzzleBox *box, const Mtx34 *m)
 {
-    f32 loX = box->m_min[0];
-    f32 loY = box->m_min[1];
-    f32 loZ = box->m_min[2];
     f32 hiX = box->m_max[0];
     f32 hiY = box->m_max[1];
     f32 hiZ = box->m_max[2];
+    f32 loX = box->m_min[0];
+    f32 loY = box->m_min[1];
+    f32 loZ = box->m_min[2];
     for (s32 i = 0; i < 3; i++) {
         box->m_min[i] = box->m_max[i] = m->m[i][3];
         f32 a = m->m[i][0] * loX;
