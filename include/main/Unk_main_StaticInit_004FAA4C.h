@@ -15,7 +15,7 @@ struct Unk_main_Point {
     void Set(f32 x_, f32 y_) { x = x_; y = y_; }
 };
 
-struct Unk_main_Rect {
+struct Unk_main_UnitRect {
     Unk_main_Point m_0;
     Unk_main_Point m_8;
     void Init()
@@ -108,7 +108,7 @@ extern void *__dso_handle;
 }
 
 // the parts of the initializer that fill objects other files share
-extern Unk_main_Rect data_00617500;
+extern Unk_main_UnitRect data_00617500;
 extern Vec3 data_00672DA0;
 extern Vec3 data_00672DAC;
 extern Vec3 data_00672DB8;
