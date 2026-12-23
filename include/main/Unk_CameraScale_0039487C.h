@@ -17,6 +17,12 @@ public:
     virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
     virtual void vf20();
     virtual Unk_CameraRes_0039487C *vf21();
+
+    u8 unk_4[0x9c];
+    void *m_a0;  // the object 0x002DC0B0 advances
+    s32 m_a4;
+    f32 m_a8;    // blend rate, 0..1
+    s32 m_ac;
 };
 
 #endif
