@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllSkyTrip_0000751C(void *a0);
+extern "C" void sub_DllSkyTrip_0000751C(void *a0);
 
 #endif
