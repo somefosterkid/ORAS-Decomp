@@ -51,4 +51,23 @@ struct Unk_DllField_000493FC_VecInit : public Vec3 {
     __forceinline Unk_DllField_000493FC_VecInit(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
 };
 
+struct Unk_DllField_0004AAF8_Move {
+    u16 m_0;
+    u16 m_2;
+    Unk_DllField_000493FC_Area m_4;
+    Unk_DllField_000493FC_Area m_30;
+};
+
+struct Unk_DllField_0004AAF8_State {
+    Unk_DllField_000493FC_Obj *m_0;
+    u8 pad_4[8];
+    s32 m_c;
+    Unk_DllField_0004AAF8_Move m_10;
+};
+
+struct Unk_DllField_0004AAF8_Speed {
+    f32 x;
+    f32 z;
+};
+
 #endif
