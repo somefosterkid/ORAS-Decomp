@@ -18,10 +18,11 @@ __forceinline s64 MulHigh64(s64 u, s64 v)
 __forceinline s64 MulFix32(s64 a, s64 b)
 {
     u32 al = (u32)a, bl = (u32)b;
-    s64 ah = a >> 32, bh = b >> 32;
-    u64 r = (((u64)al * bl) >> 32) + ((u64)((u32)ah * (u32)bh) << 32);
+    s64 ah = a >> 32;
+    u32 bh = (u32)(b >> 32);
+    u64 r = (((u64)al * bl) >> 32) + ((u64)(ah * bh) << 32);
     r += ah * (u64)bl;
-    r += (u64)al * (u32)bh;
+    r += al * (u64)bh;
     return r;
 }
 
