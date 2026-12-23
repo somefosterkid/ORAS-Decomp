@@ -19,6 +19,14 @@ struct Unk_main_00472324Res {
     u32 m_14;
 };
 
+// the last arguments of sub_main_00472324, passed by value (r2, r3 and the stack)
+struct Unk_main_00472324Args {
+    void *sink;
+    u32 a3;
+    u32 a4;
+    s32 a5;
+};
+
 struct Unk_main_00472324Obj {
     u8 unk_000[0xC];
     Unk_main_00395220Env *m_00c;
