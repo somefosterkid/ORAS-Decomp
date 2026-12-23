@@ -97,6 +97,12 @@ struct ResAnimGroupData {
     u8 m_Pad08[4];
     s32 m_TargetType;            // +0x0c: 1 = the group a skeletal model sizes
     s32 m_MemberCount;           // +0x10
+    s32 m_MembersDicOffset;      // +0x14: dictionary of ResAnimGroupMemberData
+    ResDicData *MembersDic() { return ResOffset<ResDicData>(&m_MembersDicOffset); }
+};
+struct ResAnimGroupMemberData {
+    u8 m_Pad00[0xc];
+    s32 m_BlendOperationIndex;   // +0x0c
 };
 struct ResSceneNodeData {
     u32 m_Type;                  // +0x00: one bit per class level (ResNodeType, nw_gfx_SceneBuilder.h)

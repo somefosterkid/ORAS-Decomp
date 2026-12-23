@@ -10,8 +10,8 @@ class Unk_main_vtable_005DBD40 : public Unk_main_vtable_005DB46C {
 public:
     Unk_main_vtable_005DBD40(u32 a1, u32 a2);  // ctor code.bin:00302A30
     virtual ~Unk_main_vtable_005DBD40();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
-    virtual void vf6(u32 a1, u32 a2);  // slot 6 (overrides the base)
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2 (overrides the base)
+    virtual const void *GetResult(void *target, s32 member);  // slot 6 (overrides the base)
 
     nw::ut::AllocMoveArray<f32> m_20;  // +0x20
 };
