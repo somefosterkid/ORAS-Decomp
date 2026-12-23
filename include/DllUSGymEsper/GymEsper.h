@@ -217,6 +217,8 @@ void f_DllUSGymEsper_00000198(void* a0, GymEsperActor* a1, u32 a2);
 void f_DllUSGymEsper_000001A0(void* a0, GymEsperActor* a1, u32 a2);
 void f_DllUSGymEsper_000001A8(GymEsperActor* a0, GymEsperQuat* a1);
 void f_DllUSGymEsper_000001D0(void* a0, GymEsperActor* a1);
+// GymEsperMain::Hide passes its zero on in r2
+void f_DllUSGymEsper_000001D0(void* a0, GymEsperActor* a1, u32 a2);
 void f_DllUSGymEsper_000001C0(u32 id, u32 a1, s32 a2, u32 a3);
 void f_DllUSGymEsper_000001C8(s32 a0, s32 a1, s32 frames, s32 a3);
 bool f_DllUSGymEsper_000001B0(void* a0, u32 flag);
