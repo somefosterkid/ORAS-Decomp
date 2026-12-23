@@ -30,5 +30,5 @@ struct Unk_DllSparring_PlaceCmd {
     u8 unk_4f;
 };
 extern "C" void sub_DllSparring_00000238(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllSparring_0000C260(void *self, s32 kind, Unk_DllSparring_PlaceCmd *cmd);
+extern "C" s32 sub_DllSparring_0000C260(void *self, s32 kind, const void *cmd);  // cmd: the record of that kind
 #endif
