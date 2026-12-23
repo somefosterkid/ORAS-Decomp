@@ -286,7 +286,7 @@ where,symbol,source,key
 0x0011CC40,sub_0011CC40,src/main/generated/tiny_000.cpp,3e4041af5b1b9338
 0x0011CF24,sub_0011CF24,src/main/generated/tiny_000.cpp,0ec0bc4b78c027b0
 0x0011D70C,sub_0011D70C,src/main/generated/tiny_000.cpp,73c747fc4ecd0f65
-0x0011DA5C,sub_0011DA5C,src/main/generated/tiny_000.cpp,570e7a58f52656c4
+0x0011DA5C,_ZN18Unk_main_ThreeOnesC1Ev,src/main/generated/tiny_000.cpp,b6d91f84e58d1a07
 0x0011DA70,sub_main_0011DA70,src/main/autoport/main_0011D990.cpp,8dfbbe3f63b723ce
 0x0011DC1C,sub_main_0011DC1C,src/main/landlint/main_0011DC1C.cpp,982263eef3f59b60
 0x0011E1D0,sub_main_0011E1D0,src/main/landlint/main_0011E1D0.cpp,b00e6d3abff60859
@@ -1479,7 +1479,7 @@ where,symbol,source,key
 0x001FB1C4,sub_001FB1C4,src/main/generated/fwd_001FB1C4.cpp,af8132c56d8258bc
 0x001FB428,sub_001FB428,src/main/generated/tiny_000.cpp,90bc52c17a8dedfb
 0x001FBAB4,sub_001FBAB4,src/main/generated/fwd_001FBAB4.cpp,5061791917934368
-0x001FBB2C,sub_001FBB2C,src/main/generated/tiny_000.cpp,5790b6f8789eab56
+0x001FBB2C,_ZN20Unk_main_ClearedPairD1Ev,src/main/generated/tiny_000.cpp,18d63b12bce3a8c9
 0x001FBC40,sub_001FBC40,src/main/generated/tiny_000.cpp,7f1880344253c53f
 0x001FBCE8,sub_main_001FBCE8,src/main/landlint/main_001FBCE8.cpp,98b42ade54c6539e
 0x001FBD1C,sub_001FBD1C,src/main/generated/tiny_000.cpp,f7fb9f60f6bee5b8
