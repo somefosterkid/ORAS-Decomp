@@ -49,6 +49,14 @@ struct CurveVec2 {
     f32 x, y;
 };
 
+struct CurveAnimVec2 {
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;        // target slot
+    s32 m_0C;        // self-relative offset of CurveKeyData
+    CurveVec2 m_10;  // value of the components without a curve
+};
+
 // Cell index of a sprite sheet with m_10 columns and m_14 rows.
 struct CurveAnimPattern {
     u32 m_00;
