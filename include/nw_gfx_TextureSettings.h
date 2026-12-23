@@ -22,8 +22,29 @@ struct ResTextureCoordinatorData {
     u8 m_IsEnabled;                 // +0x25
     u8 m_Pad26[2];
     Mtx34 m_Matrix;                 // +0x28
+    void SetDirty(bool dirty) { m_IsDirty = dirty; }
 };
-struct ResTextureCoordinator { ResTextureCoordinatorData *m_Data; };
+struct ResTextureCoordinator {
+    ResTextureCoordinator() : m_Data(0) {}
+    explicit ResTextureCoordinator(ResTextureCoordinatorData *data) : m_Data(data) {}
+    void SetScale(nw::lyt::Vec2 v) {
+        nw::lyt::Vec2 &current = m_Data->m_Scale;
+        if (current.x != v.x || current.y != v.y) {
+            current.x = v.x;
+            current.y = v.y;
+            m_Data->SetDirty(true);
+        }
+    }
+    void SetTranslate(nw::lyt::Vec2 v) {
+        nw::lyt::Vec2 &current = m_Data->m_Translate;
+        if (current.x != v.x || current.y != v.y) {
+            current.x = v.x;
+            current.y = v.y;
+            m_Data->SetDirty(true);
+        }
+    }
+    ResTextureCoordinatorData *m_Data;
+};
 
 // a texture; the reference kind points at the texture to use
 struct ResTextureData {
