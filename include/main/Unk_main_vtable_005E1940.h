@@ -59,19 +59,25 @@ struct Unk_main_005E1940_DeviceRecord {
     u8 unk_A0[0xCC];
 };
 
+// what sub_00496D40 gets: a source object whose +4 is the heap to use
+struct Unk_main_005E1940_Arg {
+    u32 unk_0;
+    Unk_main_Heap* m_heap4;
+};
+
 // the device a screen object talks through (virtual calls only)
 class Unk_main_005E1940_Device {
 public:
     virtual void vf0();
     virtual void vf1();
-    virtual bool vf2(u32 a, u32 b, u32 flag, void* buffer);
+    virtual bool vf2(const Unk_main_005E1940_Arg* a, u32 b, u32 flag, void* buffer);
     virtual void vf3();
     virtual void vf4();
     virtual s32 vf5();
     virtual void vf6();
     virtual Unk_main_005E17F0_Info* vf7();
     u8 unk_4[8];
-    u32 m_valueC;
+    const Unk_main_005E1940_Arg* m_valueC;
     u32 m_value10;
     Unk_main_005E1940_DeviceRecord m_records14[1];  // g6t978: indexed by a record number (count unknown)
 };
@@ -121,15 +127,9 @@ inline void* Unk_sub_0039BAA4::operator new(size_t size, Unk_main_Heap* heap) th
 extern "C" void sub_00396570(Unk_Rec8_00396570* rec);
 extern "C" const s32 data_005F4180[];
 
-// what sub_00496D40 gets: a source object whose +4 is the heap to use
-struct Unk_main_005E1940_Arg {
-    u32 unk_0;
-    Unk_main_Heap* m_heap4;
-};
-
 class Unk_main_vtable_005E1940 {
 public:
-    void sub_00496AF4(u32 b, u32 c, const Unk_main_005E1940_Source* src);   // slot 2
+    void sub_00496AF4(const Unk_main_005E1940_Arg* b, u32 c, const Unk_main_005E1940_Source* src);   // slot 2
     void sub_00497B38(u32 flag);   // slot 15
     void sub_00496ED0(const void* data);   // slot 7
     bool sub_00497554(const void* data);   // slot 8
@@ -138,8 +138,8 @@ public:
     void sub_00496FF4();   // slot 9
     void sub_00496F7C();
     void sub_00497144(u32 count, void* slots);
-    void sub_00496D40(u32 a, u32 b);   // code.bin:00496D40
-    void sub_004971D0(u32 a, u32 b);   // code.bin:004971D0
+    void sub_00496D40(const Unk_main_005E1940_Arg* a, u32 b);   // code.bin:00496D40
+    void sub_004971D0(const Unk_main_005E1940_Arg* a, u32 b);   // code.bin:004971D0
     void sub_00496ADC();
     void sub_00495A54(void* p, u32 b, u32 c);   // slot 10
     void sub_00495ADC(u32 on);   // slot 14
