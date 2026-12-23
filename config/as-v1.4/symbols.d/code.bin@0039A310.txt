@@ -1,0 +1,4 @@
+# g6t1519: constructors of the arrays the model instance setup 0x0039A310 allocates (addresses from its vec_ctor calls)
+_ZN10ModelColorC1Ev = code.bin:0x002E7000
+_ZN18Unk_00399A70_SheetC1Ev = code.bin:0x00381ADC
+_ZN15ModelTextureSetC1Ev = code.bin:0x00396598

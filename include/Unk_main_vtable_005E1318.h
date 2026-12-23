@@ -3,6 +3,10 @@
 #include "MathTypes.h"
 
 #include "types.h"
+#include "main/ModelInstanceData.h"
+
+struct Unk_main_vtable_005DDFEC;
+class Unk_00399A70_Sheet;
 
 // Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
 // widths are the game's, names are guesses (m_unkXX). void* = loaded then dereferenced.
@@ -92,12 +96,12 @@ public:
     void* m_14;  // +0x14
     u8 m_pad18[0x4];  // +0x18
     u32 m_1c;  // +0x1C
-    u32 m_20;  // +0x20
-    u32 m_24;  // +0x24
-    void* m_28;  // +0x28
-    void* m_2c;  // +0x2C
-    void* m_30;  // +0x30
-    u8 m_pad34[0x10];  // +0x34
+    ModelResRef m_20;  // +0x20
+    ModelRes *m_28;  // +0x28
+    Unk_main_vtable_005DDFEC *m_2c;  // +0x2C
+    ModelMaterialState *m_30;  // +0x30, two words filled by 0x004BBD24
+    u32 m_34;  // +0x34
+    u8 m_38[0xC];  // +0x38, the block filled by 0x004BB64C starts here
     void* m_44;  // +0x44
     u8 m_pad48[0x4];  // +0x48
     void* m_4c;  // +0x4C
@@ -105,36 +109,28 @@ public:
     u32 m_58;  // +0x58
     void* m_5c;  // +0x5C
     u8 m_pad60[0x8];  // +0x60
-    void* m_68;  // +0x68
-    void* m_6c;  // +0x6C
-    void* m_70;  // +0x70
+    ModelColor **m_68;  // +0x68, six per material
+    Unk_00399A70_Sheet *m_6c;  // +0x6C, one per material
+    ModelDrawEntry *m_70;  // +0x70
     u32 m_74;  // +0x74
-    u32 m_78;  // +0x78
-    void *m_7c;  // +0x7C  // fieldinfer: was u32, 2 fn (asm)
-    void* m_80;  // +0x80
-    u32 m_84;  // +0x84
-    u8 m_pad88[0x8];  // +0x88
-    u32 m_90;  // +0x90
-    u8 m_pad94[0x4];  // +0x94
-    u32 m_98;  // +0x98
-    u8 m_pad9C[0x4];  // +0x9C
-    u32 m_a0;  // +0xA0
-    u8 m_padA4[0x8];  // +0xA4
-    u32 m_ac;  // +0xAC
-    u32 m_b0;  // +0xB0
+    u8 *m_78;  // +0x78, the layer of each material
+    void **m_7c;  // +0x7C, one per material
+    ModelTextureSet *m_80;  // +0x80, one per material
+    Mtx34 m_84;  // +0x84
     u8 m_padB4[0x8];  // +0xB4
     u32 m_bc;  // +0xBC
     u8 m_padC0[0x18];  // +0xC0
     u32 m_d8;  // +0xD8
     u8 m_padDC[0x8];  // +0xDC
-    void* m_e4;  // +0xE4
+    u32 m_e4;  // +0xE4, flags
     u8 m_padE8[0x14];  // +0xE8
     f32 m_fc;  // +0xFC
-    u8 m_pad100[0x3C];  // +0x100
+    Mtx34 m_100;  // +0x100, m_84 without its translation
+    Vec3 m_130;  // +0x130, the translation of m_84
     void* m_13c;  // +0x13C
     u8 m_pad140[0x14];  // +0x140
     void* m_154;  // +0x154
-    u32 m_158;  // +0x158
+    void **m_158;  // +0x158, one per material
     u8 m_pad15C[0x4];  // +0x15C
     void* m_160;  // +0x160
     void* m_164;  // +0x164
