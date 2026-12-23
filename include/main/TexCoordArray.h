@@ -11,8 +11,9 @@ struct TexCoordArray {
     u16 m_pad2;
     void* m_data; // +0x04
 
+    TexCoordArray();  // code.bin:00329C48
+
     void Free();
-    void Reset();
 };
 }
 }
