@@ -12,6 +12,11 @@
 #include "MathTypes.h"
 #include <math.h>
 
+// a row whose game code carries these expanded in a large body defines it __forceinline before the include
+#ifndef NW_MATH_INLINE
+#define NW_MATH_INLINE inline
+#endif
+
 namespace nw {
 namespace math {
 
@@ -63,7 +68,7 @@ inline void SinCosFIdx(f32 *pSin, f32 *pCos, f32 fidx)
 // sine and cosine of three FIdx angles at once, stage by stage (signs and abs, wrap, index, lerp, sign): the game's
 // RotXYZ code runs the three lookups interleaved this way (0x00482594: three vcmpe/vabs, then three wrap loops,
 // then three vcvt.u32), not as three SinCosFIdx in a row
-inline void SinCos3FIdx(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, f32 *pSinZ, f32 *pCosZ, f32 fx, f32 fy, f32 fz)
+NW_MATH_INLINE void SinCos3FIdx(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, f32 *pSinZ, f32 *pCosZ, f32 fx, f32 fy, f32 fz)
 {
     bool negx = fx < 0.0f;
     f32 ax = FAbs(fx);
@@ -145,7 +150,7 @@ inline Mtx44 *MTX44RotXYZRad(Mtx44 *pOut, f32 x, f32 y, f32 z)
 }
 
 // pOut = rotation by fx about X, then fy about Y, then fz about Z (FIdx angles), no translation
-inline Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, f32 fx, f32 fy, f32 fz)
+NW_MATH_INLINE Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, f32 fx, f32 fy, f32 fz)
 {
     f32 sinx, cosx, siny, cosy, sinz, cosz;
     SinCos3FIdx(&sinx, &cosx, &siny, &cosy, &sinz, &cosz, fx, fy, fz);
@@ -173,7 +178,7 @@ inline Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, f32 fx, f32 fy, f32 fz)
 }
 
 // the same with radian angles
-inline Mtx34 *MTX34RotXYZRad(Mtx34 *pOut, f32 x, f32 y, f32 z)
+NW_MATH_INLINE Mtx34 *MTX34RotXYZRad(Mtx34 *pOut, f32 x, f32 y, f32 z)
 {
     return MTX34RotXYZFIdx(pOut, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
 }

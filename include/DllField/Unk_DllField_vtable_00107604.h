@@ -33,7 +33,9 @@ struct Unk_DllField_Base {
     virtual Unk_DllField_Base* vf21() = 0;
     u8 m_unk04[0x90];
     Unk_DllField_Base* m_94;
-    u8 m_unk98[0xc];
+    Unk_DllField_Base* m_98;
+    Unk_DllField_Base* m_9c;
+    u8 m_unka0[0x4];
     u32 m_a4;
     u32 m_a8;
     u8 m_unkac[0x4];
