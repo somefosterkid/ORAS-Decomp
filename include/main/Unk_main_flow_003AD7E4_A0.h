@@ -7,6 +7,21 @@
 
 class Unk_main_flow_003A84CC_A0;
 
+// g6t1662: the object behind +0xD8 as 0x003C1CDC tests it (current and end frame, forced flag); names are guesses.
+struct Unk_main_flow_Playback {
+    u8 m_pad0[0x18];
+    f32 m_18;
+    f32 m_1c;
+    u8 m_20;
+    u8 m_21;
+
+    bool IsActive() const {
+        if (m_21)
+            return true;
+        return m_18 < m_1c;
+    }
+};
+
 // g6t272 typeclus.py: the argument class of 10 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 3BEF4C/1 3AE874/0 3C09BC/0 3AD7E4/0 3AEC48/0 3C25CC/0 3C12A8/0 3C15E8/0 ...
 struct Unk_main_flow_003AD7E4_A0 {
@@ -38,7 +53,8 @@ struct Unk_main_flow_003AD7E4_A0 {
     u32 m_cc;
     f32 m_d0;
     s32 m_d4;
-    u8 m_pad6[0xC];
+    Unk_main_flow_Playback *m_d8;
+    u8 m_pad6[0x8];
     Unk_main_flow_Motion *m_e4[8];
     u8 m_pad11[0x14];
     u32 m_118;
