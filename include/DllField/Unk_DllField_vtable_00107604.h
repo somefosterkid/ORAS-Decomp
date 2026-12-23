@@ -4,6 +4,8 @@
 #include "types.h"
 
 // Names are guesses; only the offsets and vtable slots are the game's.
+struct Vec3;
+
 struct Unk_DllField_TypeInfo {
     const Unk_DllField_TypeInfo* m_parent;
 };
@@ -24,7 +26,7 @@ struct Unk_DllField_Base {
     virtual void vf12() = 0;
     virtual void vf13() = 0;
     virtual void vf14() = 0;
-    virtual void vf15() = 0;
+    virtual void vf15(const Vec3& pos, const Vec3& target) = 0;  // sub_DllSkyTrip_00003054
     virtual void vf16() = 0;
     virtual void vf17() = 0;
     virtual void vf18() = 0;
