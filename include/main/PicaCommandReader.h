@@ -4,12 +4,7 @@
 #define MAIN_PICACOMMANDREADER_H
 
 #include "types.h"
-
-// a word of a command buffer: most registers take bits, the uniforms take floats
-union PicaWord {
-    u32 m_bits;
-    f32 m_float;
-};
+#include "main/PicaUniform.h"
 
 // one decoded command
 struct PicaCommand {
@@ -40,7 +35,7 @@ public:
             command.m_isValid = 0;
         } else {
             command.m_param = m_current++;
-            u32 header = m_current++->m_bits;
+            u32 header = m_current++->m_U32;
             command.m_register = header;
             command.m_isValid = 1;
             command.m_mask = (header >> 16) & 0xf;
