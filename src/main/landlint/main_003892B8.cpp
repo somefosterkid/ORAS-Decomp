@@ -88,7 +88,7 @@ typedef s64 M2C_UNK64;
 
 // the function after this one (a tail call the linker made a NOP)
 
-extern "C" s32 sub_main_003892B8(s32 arg0, s32 af_p1, s32 af_p2) {
+extern "C" s32 sub_main_003892B8(u8 *arg0, s32 af_p1, s32 af_p2) {
     sub_main_0047B454(arg0, af_p1, af_p2);
     return sub_main_003892D0(arg0);
 }

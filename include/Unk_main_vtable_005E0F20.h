@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005E0F20_H
 
 #include "types.h"
+struct Unk_main_vtable_005E0F20_B0;
 
 // Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
 // widths are the game's, names are guesses (m_unkXX). void* = loaded then dereferenced.
@@ -65,7 +66,7 @@ public:
     u8 m_95;  // +0x95
     u8 m_96;  // +0x96
     u8 m_pad97[0x19];  // +0x97
-    void* m_b0;  // +0xB0
+    Unk_main_vtable_005E0F20_B0 *m_b0;  // +0xB0
     void* m_b4;  // +0xB4
     void *m_b8;  // +0xB8  // fieldinfer: was u32, 2 fn (asm)
     u32 m_bc;  // +0xBC

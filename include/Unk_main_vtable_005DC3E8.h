@@ -62,25 +62,36 @@ public:
     f32 m_dc;  // fieldinfer: +0xdc, 1 fn (asm)
     f32 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
     f32 m_e4;  // +0xe4, classgrow: game access sites
-    u8 unk_E8[0x1cd8];
+    u8 unk_E8[0xc];
+    u8 m_f4;  // +0xf4, landlint_m2c owner fold
+    u8 unk_F5[0x1cb7];
+    u8 m_1dac;  // +0x1dac, landlint_m2c owner fold
+    u8 unk_1DAD[0x13];
     u32 m_1dc0;  // +0x1dc0, 1 fn
     u8 unk_1DC4[0xc1c];
     u32 m_29e0;  // +0x29e0, 2 fn
-    u8 unk_29E4[0xc];
+    s32 m_29e4;  // +0x29e4, landlint_m2c owner fold
+    u8 m_29e8;  // +0x29e8, landlint_m2c owner fold
+    u8 unk_29E9[0x7];
     u32 m_29f0;  // +0x29f0, 1 fn
     u32 m_29f4;  // +0x29f4, 1 fn
-    u8 unk_29F8[0x8];
+    u8 m_29f8;  // +0x29f8, landlint_m2c owner fold
+    u8 unk_29F9[0x7];
     u32 m_2a00;  // +0x2a00, 1 fn
     u32 m_2a04;  // +0x2a04, 1 fn
-    u8 unk_2A08[0x8];
+    u8 m_2a08;  // +0x2a08, landlint_m2c owner fold
+    u8 unk_2A09[0x7];
     u32 m_2a10;  // +0x2a10, 1 fn
     u32 m_2a14;  // +0x2a14, 1 fn
-    u8 unk_2A18[0x8];
+    u8 m_2a18;  // +0x2a18, landlint_m2c owner fold
+    u8 unk_2A19[0x7];
     u32 m_2a20;  // +0x2a20, 1 fn
     u32 m_2a24;  // +0x2a24, 1 fn
     u8 unk_2A28[0x204];
     u16 m_2c2c;  // fieldinfer: +0x2c2c, 3 fn (draft)
     u8 m_2c2e;  // +0x2c2e, 2 fn
+    u8 pad_2C2F[0x1];
+    u8 pad_2C30[0x2];
 };
 
 // 32-bit layout: at least 0x2c2f bytes (highest member seen); allocation sites disagree or are absent

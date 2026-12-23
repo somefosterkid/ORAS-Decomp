@@ -8,7 +8,7 @@ typedef unsigned long long u64;
 
 
 #include "DllField/sub_DllField_000016F0.h"
-extern "C" s32 sub_DllField_00003990(s32, s32);
+extern "C" s32 sub_DllField_00003990(void *, s32);
 extern "C" u16 *sub_DllField_00003A68(void *);
 extern "C" u32 sub_DllField_00003E70(s32, u16);
 extern "C" s32 sub_DllField_00074630(u8 *, int, u16, int);

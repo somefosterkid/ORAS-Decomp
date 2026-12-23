@@ -148,7 +148,8 @@ struct Unk_RenderGlobals {
     u32 m_3c;
     u8 m_40[0x2c];
     void (*m_halt)(const void* arg);
-    u8 pad_6C[0x64];
+    s32 (*m_6c)(s32 *);  // +0x6c, landlint_m2c owner fold
+    u8 pad_70[0x60];
     s32 m_d0;  // +0xd0, landlint_m2c owner fold
 };
 

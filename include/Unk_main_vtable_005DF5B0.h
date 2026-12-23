@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF5B0_H
 
 #include "types.h"
+struct Unk_main_vtable_005DF5B0_90;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DF5B0_Poly {
@@ -33,7 +34,7 @@ public:
     u32 m_88;  // +0x88, 1 fn
     u16 m_8c;  // +0x8c, 1 fn
     u16 m_8e;  // +0x8e, 1 fn
-    void * m_90;  // +0x90, 2 fn
+    Unk_main_vtable_005DF5B0_90 *m_90;  // +0x90, 2 fn
     Unk_main_vtable_005DF560 *m_94;  // +0x94, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_98;  // +0x98, 2 fn
 };

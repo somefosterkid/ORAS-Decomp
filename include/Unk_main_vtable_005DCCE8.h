@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCC40.h"
+struct Unk_main_vtable_005DCFC0_40;
 
 // the view's layout system (+0x5c): only the slot called on release is known
 struct Unk_main_vtable_005DCC80_Target {
@@ -35,7 +36,7 @@ public:
     Unk_main_vtable_005DCCE8* m_34;  // the view itself
     u32 m_38;
     u32 m_3c;
-    u32 m_40;  // +0x40, 1 fn
+    Unk_main_vtable_005DCFC0_40 *m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
     Unk_main_vtable_005DCC40_List m_48;
     u32 m_50;  // +0x50, 1 fn

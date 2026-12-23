@@ -8,7 +8,7 @@ struct Unk_DllKawaigariArrange_struct_00000648_34;
 
 struct Unk_DllKawaigariArrange_struct_00000648 {
     u8 pad_0[0xc];
-    u32 m_c;
+    void *m_c;
     u32 m_10;
     u32 m_14;
     u32 m_18;

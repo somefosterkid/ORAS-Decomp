@@ -59,7 +59,9 @@ public:
     u8 unk_10A8[0x8];
     u8 m_10b0;  // fieldinfer: +0x10b0, 1 fn (asm)
     u8 m_10b1;  // fieldinfer: +0x10b1, 1 fn (asm)
-    u8 unk_10B2[0x16];
+    u8 unk_10B2[0x2];
+    s32 m_10b4;  // +0x10b4, landlint_m2c owner fold
+    u8 unk_10B8[0x10];
     u32 m_10c8;  // +0x10c8, 2 fn
     void * m_10cc;  // +0x10cc, 6 fn
     u8 *m_10d0;  // +0x10d0, 2 fn: byte table indexed by the caller (0x0046B5F4, 0x004F0EB4)

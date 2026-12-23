@@ -85,9 +85,9 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" void sub_DllStatus_00008E98(u8 *arg0, s32 arg1, u8 *arg2) {
-    s32 temp_r5;
+    void *temp_r5;
 
-    temp_r5 = M2C_FIELD(arg2, s32 *, 0x1DC);
-    sub_DllStatus_00000900(M2C_FIELD(arg0, s32 *, 0x58), temp_r5, 0);
-    sub_DllStatus_00000908(M2C_FIELD(arg0, s32 *, 0x58), temp_r5, 1);
+    temp_r5 = M2C_FIELD(arg2, void **, 0x1DC);
+    sub_DllStatus_00000900(M2C_FIELD(arg0, void **, 0x58), temp_r5, 0);
+    sub_DllStatus_00000908(M2C_FIELD(arg0, void **, 0x58), temp_r5, 1);
 }

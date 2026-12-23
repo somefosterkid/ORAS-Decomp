@@ -12,7 +12,7 @@ struct Unk_DllField_struct_00068A04 {
     u32 m_18;  // +0x18, classgrow: game access sites
     u32 m_1c;  // +0x1c, classgrow: game access sites
     u8 unk_20[0x8];
-    u32 m_28;
+    void *m_28;
     u8 unk_2C[0x4];
     void *m_30;  // +0x30, classgrow: game access sites
     u32 m_34;  // +0x34, classgrow: game access sites

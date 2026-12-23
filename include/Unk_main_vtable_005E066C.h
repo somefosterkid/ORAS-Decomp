@@ -40,6 +40,7 @@ public:
     u32 m_68;  // +0x68, 1 fn
     u8 m_6c;  // +0x6c, 1 fn
     u8 m_6d;  // +0x6d, 1 fn
+    u8 pad_6E[0x3];
 };
 
 // 32-bit layout: at least 0x6e bytes (highest member seen); allocation sites disagree or are absent

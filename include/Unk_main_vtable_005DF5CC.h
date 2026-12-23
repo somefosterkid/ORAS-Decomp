@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "iface/Unk_iface_field_script_ScriptObject.h"
+struct Unk_main_vtable_005DF5CC_90;
 
 
 // module code.bin; vtable of 6 slots
@@ -17,12 +18,12 @@ public:
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
     u8 unk_4[0x44];
-    u32 m_48;  // +0x48, 1 fn
+    Unk_main_vtable_005DF5CC *m_48;  // +0x48, 1 fn
     u8 unk_4C[0x3c];
     u32 m_88;  // +0x88, 1 fn
     u16 m_8c;  // +0x8c, 1 fn
     u16 m_8e;  // +0x8e, 1 fn
-    void * m_90;  // +0x90, 2 fn
+    Unk_main_vtable_005DF5CC_90 *m_90;  // +0x90, 2 fn
     u8 unk_94[0x4];
     u32 m_98;  // +0x98, 1 fn
     u32 m_9c;  // +0x9c, 2 fn
