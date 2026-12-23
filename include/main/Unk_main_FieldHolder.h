@@ -3,15 +3,38 @@
 #define INCLUDE_UNK_MAIN_FIELDHOLDER_H
 
 #include "types.h"
+#include "main/Unk_main_UnitRecordList.h"
+#include "proto/sub_0014E380.h"
 
 struct Unk_main_FieldWorld {
-    u8 m_pad00[0x1c8d4];
+    u8 m_pad00[0x3f10];
+    Unk_main_UnitRecordList m_3f10;
+    Unk_main_UnitRecordList m_8d40;
+    Unk_main_UnitRecordList m_db70;
+    Unk_main_UnitOwnData m_129a0;
+    u8 m_pad129d0[0x1c8d4 - 0x129d0];
     u8 m_1c8d4;   // first byte of the object handed to sub_main_00176540
+};
+
+struct Unk_main_FieldRefs {
+    Unk_main_FieldWorld **m_00;
+    u8 m_pad04[0x18];
+    Unk_FieldUnitSet_00441A7C *m_1c;   // the live units of the field
 };
 
 struct Unk_main_FieldHolder {
     u8 m_pad00[0x1c];
-    Unk_main_FieldWorld **m_1c;
+    Unk_main_FieldRefs m_1c;
 };
+
+// the list at +0xDB70 of the world block: look a key up, take its record out
+static inline bool Unk_main_UnitRecords_Has(const Unk_Key16_0016BD7C* key) {
+    Unk_main_FieldWorld* world = *static_cast<Unk_main_FieldHolder*>(sub_0014E380())->m_1c.m_00;
+    return sub_main_0016A664(&world->m_db70, key) != 0;
+}
+static inline bool Unk_main_UnitRecords_Remove(const Unk_Key16_0016BD7C* key) {
+    Unk_main_FieldWorld* world = *static_cast<Unk_main_FieldHolder*>(sub_0014E380())->m_1c.m_00;
+    return sub_main_0016A4B4(&world->m_db70, key);
+}
 
 #endif
