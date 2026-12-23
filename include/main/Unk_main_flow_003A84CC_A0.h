@@ -2,20 +2,27 @@
 #define G6_UNK_MAIN_FLOW_003A84CC_A0_H
 
 #include "types.h"
+#include "MathTypes.h"
+#include "main/Unk_main_flow_Motion.h"
 
 // g6t272 typeclus.py: the argument class of 15 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 3A8998/0 3BDF74/1 3A8934/0 3BDF3C/1 3A89FC/0 3BDFAC/1 3A84CC/0 4CFB44/0 ...
+// g6t1582: one 0x120-byte joint node of an array (0x003C28C4 indexes it).
 struct Unk_main_flow_003A84CC_A0 {
-    f32 m_0;
-    f32 m_4;
-    u8 m_pad0[0x8];
-    f32 m_10;
-    f32 m_14;
-    f32 m_18;
-    u8 m_pad1[0x4];
-    f32 m_20;
-    f32 m_24;
-    f32 m_28;
+    Mtx34 m_0;                               // world matrix
+    union {
+        Mtx34 m_30;                          // local matrix
+        Vec4 m_30r[3];                       // the same, copied row by row
+    };
+    Vec4 m_60;                               // local rotation (quaternion)
+    u8 m_pad0[0x3C];
+    const Vec3 *m_ac;                        // next translation target
+    const Vec3 *m_b0;                        // current translation target
+    Unk_main_flow_003A84CC_A0 *m_b4;         // parent
+    u8 m_pad1[0x50];
+    Vec3 m_108;                              // blended translation
+    Unk_main_flow_Motion *m_114;
+    u8 m_pad2[0x8];
 };
 
 #endif
