@@ -11,9 +11,16 @@ struct field_RailPoint {
     u32 m_0[4];
     Vec3 pos;           // +0x10
     Vec3 up;            // +0x1c
-    u32 m_28[15];
+    Vec3 m_28;          // +0x28: the segment end the other record's corner offsets are added to
+    u32 m_34[12];
     Vec3 edgeA;         // +0x64: corner offset on the side the line's up vector points away from
     Vec3 edgeB;         // +0x70: the other side
+};
+
+// Two opposite corners, as sub_main_003AAF64 returns them for a set of points.
+struct field_RailBox {
+    Vec3 min;
+    Vec3 max;
 };
 
 // A rail line: the two point ids, its layer and its length and width.
