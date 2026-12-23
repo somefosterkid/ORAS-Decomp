@@ -1,0 +1,87 @@
+#ifndef DLLBATTLE_BTLACTORDER_H
+#define DLLBATTLE_BTLACTORDER_H
+#include "types.h"
+#include "DllBattle/Unk_DllBattle_Bits_00070FD0.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
+
+union BtlActOrderAction {
+    u32 m_raw;
+    struct {
+        u32 m_cmd : 4;
+        u32 m_target : 4;
+        u32 m_waza : 16;
+        u32 m_rest : 8;
+    } m_fight;
+    struct {
+        u32 m_cmd : 4;
+        u32 m_pos : 3;
+        u32 m_member : 3;
+        u32 m_flag : 1;
+        u32 m_rest : 21;
+    } m_change;
+    struct {
+        u32 m_cmd : 4;
+        u32 m_dir : 3;
+        u32 m_rest : 25;
+    } m_kind6;
+    struct {
+        u32 m_cmd : 4;
+        u32 m_index : 4;
+        u32 m_rest : 24;
+    } m_kind8;
+};
+
+struct BtlActOrderInput {
+    u32 m_action[4][6];
+    u8 m_num[4];
+};
+
+struct BtlActOrderRecord {
+    Unk_DllBattle_PokeParam *m_mon;
+    BtlActOrderAction m_action;
+    u32 m_priority;
+    u8 m_client;
+    u8 m_0d;
+    u8 m_0e;
+};
+
+struct BtlActOrderParty {
+    Unk_DllBattle_PokeParam *m_member[6];
+    u8 m_count;
+    Unk_DllBattle_PokeParam *Get(u32 i) const {
+        return i < m_count ? m_member[i] : 0;
+    }
+};
+
+struct BtlActOrderClient {
+    void *m_00;
+    BtlActOrderParty *m_party;
+    u8 m_08;
+    u8 m_09;
+    u8 m_0a;
+    u8 m_0b;
+};
+
+struct BtlActOrderMain {
+    u8 m_00[0x1c];
+    BtlActOrderClient m_client[4];
+    BtlActOrderClient *GetClient(u32 i) {
+        if (i < 4 && m_client[i].m_0b != 0xff) {
+            return &m_client[i];
+        }
+        return 0;
+    }
+};
+
+struct BtlActOrderSetup {
+    u8 m_00[0x10];
+    u8 *m_10;
+};
+
+struct BtlActOrderWork {
+    BtlActOrderMain *m_main;
+    BtlActOrderSetup *m_setup;
+    u8 m_008[0x437c - 8];
+    Unk_DllBattle_Bits_00070FD0 m_437c;
+};
+#endif
