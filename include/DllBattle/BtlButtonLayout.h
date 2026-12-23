@@ -7,7 +7,7 @@
 // The button tables of the battle panels, read from the game's data (the class and member names are guesses).
 
 // one button of a panel: the pane and its animations; an unused button is a copy of the panel's empty button
-struct BtlButton {
+struct BtlPanelButton {
     u8 m_used;
     u8 m_slot;
     u8 m_02;
@@ -21,7 +21,7 @@ struct BtlButton {
 };
 
 // where the cursor goes from one button (one target button for each direction)
-struct BtlButtonMove {
+struct BtlPanelButtonMove {
     s32 m_from;
     u8 m_to[4];
 };
@@ -30,8 +30,8 @@ struct BtlButtonMove {
 template <int COUNT>
 struct BtlButtonLayout {
     u8 m_order[8];
-    BtlButton m_buttons[COUNT + 1];
-    BtlButtonMove m_moves[COUNT + 1];
+    BtlPanelButton m_buttons[COUNT + 1];
+    BtlPanelButtonMove m_moves[COUNT + 1];
 };
 
 typedef BtlButtonLayout<8> BtlButtonLayout8;
@@ -41,11 +41,11 @@ typedef BtlButtonLayout<10> BtlButtonLayout10;
 // group (read by the panels' own functions), then its empty button
 struct BtlButtonConsts {
     s32 m_commandNumbers[73];
-    BtlButton m_commandEmpty;
+    BtlPanelButton m_commandEmpty;
     s32 m_targetNumbers[101];
-    BtlButton m_targetEmpty;
+    BtlPanelButton m_targetEmpty;
     s32 m_itemNumbers[71];
-    BtlButton m_itemEmpty;
+    BtlPanelButton m_itemEmpty;
 };
 
 // a scale: 1 without arguments; the two-float constructor is out of line (src/DllBattle/removed/BtlScale.cpp)
