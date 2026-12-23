@@ -11,6 +11,7 @@
 #include "types.h"
 #include "MathTypes.h"
 #include <math.h>
+#include <string.h>
 #include "proto/sub_00196048.h"
 
 // a row whose game code carries these expanded in a large body defines it __forceinline before the include
@@ -21,12 +22,16 @@
 namespace nw {
 namespace math {
 
+// a sine and a cosine
+struct SinCosPair {
+    f32 sin;
+    f32 cos;
+};
+
 // one row of the sine/cosine sample table: the values at the row's angle and the deltas to the next row
 struct SinCosSample {
-    f32 sin_val;
-    f32 cos_val;
-    f32 sin_delta;
-    f32 cos_delta;
+    SinCosPair val;
+    SinCosPair delta;
 };
 
 }  // namespace math
@@ -59,8 +64,8 @@ inline void SinCosFIdx(f32 *pSin, f32 *pCos, f32 fidx)
     u16 idx = F32ToU16(abs_fidx);
     f32 r = abs_fidx - U16ToF32(idx);
     const SinCosSample &s = data_005A2B48[idx & 0xff];
-    *pSin = s.sin_val + r * s.sin_delta;
-    *pCos = s.cos_val + r * s.cos_delta;
+    *pSin = s.val.sin + r * s.delta.sin;
+    *pCos = s.val.cos + r * s.delta.cos;
     if (fidx < 0.0f) {
         *pSin = -*pSin;
     }
@@ -95,12 +100,12 @@ NW_MATH_INLINE void SinCos3FIdx(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, 
     const SinCosSample &sx = data_005A2B48[ix & 0xff];
     const SinCosSample &sy = data_005A2B48[iy & 0xff];
     const SinCosSample &sz = data_005A2B48[iz & 0xff];
-    *pSinX = sx.sin_val + rx * sx.sin_delta;
-    *pCosX = sx.cos_val + rx * sx.cos_delta;
-    *pSinY = sy.sin_val + ry * sy.sin_delta;
-    *pCosY = sy.cos_val + ry * sy.cos_delta;
-    *pSinZ = sz.sin_val + rz * sz.sin_delta;
-    *pCosZ = sz.cos_val + rz * sz.cos_delta;
+    *pSinX = sx.val.sin + rx * sx.delta.sin;
+    *pCosX = sx.val.cos + rx * sx.delta.cos;
+    *pSinY = sy.val.sin + ry * sy.delta.sin;
+    *pCosY = sy.val.cos + ry * sy.delta.cos;
+    *pSinZ = sz.val.sin + rz * sz.delta.sin;
+    *pCosZ = sz.val.cos + rz * sz.delta.cos;
     if (negx) {
         *pSinX = -*pSinX;
     }
@@ -182,6 +187,107 @@ NW_MATH_INLINE Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, f32 fx, f32 fy, f32 fz)
 NW_MATH_INLINE Mtx34 *MTX34RotXYZRad(Mtx34 *pOut, f32 x, f32 y, f32 z)
 {
     return MTX34RotXYZFIdx(pOut, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
+}
+
+// sine and cosine of three FIdx angles as SinCos3FIdx, with the three delta pairs copied out before the interpolation
+// (DllField 0x00085FFC, 0x00083BD4: each delta pair is one vldmia)
+NW_MATH_INLINE void SinCos3FIdxPair(f32 *pSinX, f32 *pCosX, f32 *pSinY, f32 *pCosY, f32 *pSinZ, f32 *pCosZ, f32 fx, f32 fy, f32 fz)
+{
+    bool negx;
+    if (fx < 0.0f) {
+        negx = true;
+    } else {
+        negx = false;
+    }
+    f32 ax = FAbs(fx);
+    bool negy;
+    if (fy < 0.0f) {
+        negy = true;
+    } else {
+        negy = false;
+    }
+    f32 ay = FAbs(fy);
+    bool negz;
+    if (fz < 0.0f) {
+        negz = true;
+    } else {
+        negz = false;
+    }
+    f32 az = FAbs(fz);
+    while (ax >= 65536.0f) {
+        ax -= 65536.0f;
+    }
+    while (ay >= 65536.0f) {
+        ay -= 65536.0f;
+    }
+    while (az >= 65536.0f) {
+        az -= 65536.0f;
+    }
+    u16 ix = F32ToU16(ax);
+    u16 iy = F32ToU16(ay);
+    u16 iz = F32ToU16(az);
+    f32 rx = ax - U16ToF32(ix);
+    f32 ry = ay - U16ToF32(iy);
+    f32 rz = az - U16ToF32(iz);
+    const SinCosSample &sx = data_005A2B48[ix & 0xff];
+    const SinCosSample &sy = data_005A2B48[iy & 0xff];
+    const SinCosSample &sz = data_005A2B48[iz & 0xff];
+    SinCosPair dx = sx.delta;
+    SinCosPair dy = sy.delta;
+    SinCosPair dz = sz.delta;
+    *pSinX = sx.val.sin + rx * dx.sin;
+    *pCosX = sx.val.cos + rx * dx.cos;
+    *pSinY = sy.val.sin + ry * dy.sin;
+    *pCosY = sy.val.cos + ry * dy.cos;
+    *pSinZ = sz.val.sin + rz * dz.sin;
+    *pCosZ = sz.val.cos + rz * dz.cos;
+    if (negx) {
+        *pSinX = -*pSinX;
+    }
+    if (negy) {
+        *pSinY = -*pSinY;
+    }
+    if (negz) {
+        *pSinZ = -*pSinZ;
+    }
+}
+
+// pOut = rotation by fx about X, then fy about Y, then fz about Z (FIdx angles); clearTrans: also zero the
+// translation column. The parameter is DllField 0x00083BD4's (the out-of-line copy: beq over the three stores); the zeros are
+// integer words there and in the inlined copies (mov r, #0; str), never the 0.0f the sign tests hold in a register
+NW_MATH_INLINE Mtx34 *MTX34RotXYZFIdx(Mtx34 *pOut, bool clearTrans, f32 fx, f32 fy, f32 fz)
+{
+    f32 sinx, cosx, siny, cosy, sinz, cosz;
+    SinCos3FIdxPair(&sinx, &cosx, &siny, &cosy, &sinz, &cosz, fx, fy, fz);
+    pOut->m[2][0] = -siny;
+    pOut->m[0][0] = cosz * cosy;
+    pOut->m[1][0] = sinz * cosy;
+    pOut->m[2][1] = cosy * sinx;
+    pOut->m[2][2] = cosy * cosx;
+    {
+        f32 f1 = cosx * sinz;
+        f32 f2 = sinx * cosz;
+        pOut->m[0][1] = f2 * siny - f1;
+        pOut->m[1][2] = f1 * siny - f2;
+    }
+    {
+        f32 f1 = sinx * sinz;
+        f32 f2 = cosx * cosz;
+        pOut->m[0][2] = f2 * siny + f1;
+        pOut->m[1][1] = f1 * siny + f2;
+    }
+    if (clearTrans) {
+        memset(&pOut->m[0][3], 0, sizeof(f32));
+        memset(&pOut->m[1][3], 0, sizeof(f32));
+        memset(&pOut->m[2][3], 0, sizeof(f32));
+    }
+    return pOut;
+}
+
+// the same with radian angles, translation column zeroed
+NW_MATH_INLINE Mtx34 *MTX34RotXYZRadNoTrans(Mtx34 *pOut, f32 x, f32 y, f32 z)
+{
+    return MTX34RotXYZFIdx(pOut, true, NW_MATH_RAD_TO_FIDX(x), NW_MATH_RAD_TO_FIDX(y), NW_MATH_RAD_TO_FIDX(z));
 }
 
 // pOut = pM * (pV, 1), divided by the resulting w
