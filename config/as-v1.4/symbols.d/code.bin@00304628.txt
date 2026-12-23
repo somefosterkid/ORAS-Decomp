@@ -3,3 +3,6 @@ _ZN23Unk_main_005DBDFC_Sub24D1Ev = code.bin:0x00320898
 _ZN24Unk_main_005DBDFC_Handle12sub_00320E5CEP23Unk_main_005DBDFC_Sub30 = code.bin:0x00320E5C
 _ZN23Unk_main_005DBDFC_Sub30D1Ev = code.bin:0x00320EEC
 _ZN2nw3lyt4Pane12SetTranslateEPK4Vec3 = code.bin:0x00322628
+_ZN2nw3lyt8PaneImplC1EPKNS0_3res9PaneBlockEb = code.bin:0x00322DD8
+_ZN2nw3lyt8MaterialC1ERKNS0_3res8MaterialERKNS0_11ResBlockSetEb = code.bin:0x003291A0
+_ZN2nw3lyt13TexCoordArrayC1Ev = code.bin:0x00329C48
