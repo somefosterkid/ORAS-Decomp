@@ -24,7 +24,7 @@ bool Unk_main_vtable_005DCDF8::Command(s32 id)
 //! 0x00341AD0 _ZN24Unk_main_vtable_005DCDF86SelectEi
 void Unk_main_vtable_005DCDF8::Select(s32 id)
 {
-    Unk_main_vtable_005DCF84 *page = m_80;
+    Unk_main_ProfileCursor *page = m_80;
     if (page->m_30) {
         for (u32 i = 0; i < 7; i++) {
             const Unk_main_ProfileButton *row = data_0058BD50[page->m_31];

@@ -5,6 +5,9 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
 #include "Unk_main_vtable_005DCCE8.h"
+#include "Unk_main_ProfileLink.h"
+#include "Unk_main_vtable_005DCEC4.h"
+#include "Unk_main_vtable_005DCEFC.h"
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
 #include "iface/Unk_iface_app_pss_pss_profile_PssProfileMenuBarListener.h"
 
@@ -60,14 +63,14 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
-    Unk_main_vtable_005DCDF8_Poly *m_7c;  // +0x7c, 5 fn, slots called 0x4
-    Unk_main_vtable_005DCF84 *m_80;  // +0x80, 6 fn, slots called 0x4
-    Unk_main_vtable_005DCDF8_Poly *m_84;  // +0x84, 2 fn, slots called 0x4
+    Unk_main_vtable_005DCEC4 *m_7c;  // +0x7c, 5 fn, slots called 0x4
+    Unk_main_ProfileCursor *m_80;  // +0x80, 6 fn, slots called 0x4
+    Unk_main_vtable_005DCEFC *m_84;  // +0x84, 2 fn, slots called 0x4
     void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
     u8 unk_8C[0x29];
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0xfde];
-    Unk_main_vtable_005DCDF8_Poly *m_1094;  // +0x1094, 3 fn, slots called 0x18
+    Unk_main_vtable_005DCCE8 *m_1094;  // +0x1094, the page view (slot 6 deletes it)
     void * m_1098;  // +0x1098, 2 fn
     Unk_main_vtable_005DCDF8_Closer *m_109c;  // +0x109c, 4 fn, slots called 0x0
     u8 m_10a0;  // +0x10a0, 1 fn
