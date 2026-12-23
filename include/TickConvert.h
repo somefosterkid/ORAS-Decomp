@@ -20,7 +20,8 @@ __forceinline s64 MulFix32(s64 a, s64 b)
     u64 al = (u32)a, bl = (u32)b;
     s64 ah = a >> 32, bh = b >> 32;
     u64 r = ((al * bl) >> 32) + ((ah * bh) << 32);
-    r += ah * bl + al * bh;
+    r += ah * bl;
+    r += al * bh;
     return r;
 }
 
