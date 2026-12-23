@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF984_H
 
 #include "types.h"
+#include "main/Unk_main_ArcFlags.h"
 #include "Unk_main_vtable_005D47C0.h"
 
 
@@ -21,10 +22,7 @@ struct Unk_main_ArcSlot {
 };
 class Unk_main_vtable_005DF984 : public Unk_main_vtable_005D47C0 {
 public:
-    Unk_main_vtable_005DF984(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_4d(0), m_4e(0) {
-        m_1c = 0;
-        m_1d = 0;
-        m_1e = 0;
+    Unk_main_vtable_005DF984(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_1c(), m_4d(0), m_4e(0) {
     }
     virtual ~Unk_main_vtable_005DF984();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
@@ -32,9 +30,7 @@ public:
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;
-    u8 m_1c;
-    u8 m_1d;
-    u8 m_1e;
+    Unk_main_ArcFlags m_1c;
     u8 unk_1F[0x15];
     Unk_main_ArcSlot m_34;
     u8 unk_44[8];

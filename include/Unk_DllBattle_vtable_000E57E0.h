@@ -505,6 +505,7 @@ extern const Unk_DllBattle_Tbl_E0BA4 data_DllBattle_000E0BA4;
 extern const Unk_DllBattle_Pair data_DllBattle_000E0C80;
 
 class Unk_DllBattle_vtable_000E57E0;
+class Unk_DllBattle_ActorBase;
 class Unk_DllBattle_Actor;  // DllBattle/Unk_DllBattle_Actor.h
 int f_DllBattle_0005D954(Unk_DllBattle_vtable_000E57E0 *self, int a);
 void f_DllBattle_0005E740(void *p);
@@ -678,7 +679,7 @@ public:
     u8 field_4;  // +0x4, a guess: from 1 function
     u8 field_5;  // +0x5, a guess: from 2 functions
     u8 m_6;  // +0x6: width from 1 function(s)
-    u8 unk_7[0x1];
+    u8 m_7;
     u32 field_8;  // +0x8, a guess: from 2 functions
     Unk_DllBattle_Ctx *field_C;  // +0xc, a guess: a pointer, from 58 functions
     void *field_10;  // +0x10, a guess: a pointer, from 6 functions
@@ -734,7 +735,7 @@ public:
     void* m_110;  // +0x110: width from 1 function(s)
     void *m_114;  // fieldinfer: +0x114, 1 fn (asm)
     u32 m_118;  // fieldinfer: +0x118, 1 fn (asm)
-    u32 m_11c;  // fieldinfer: +0x11c, 2 fn (asm)
+    Unk_DllBattle_ActorBase *m_11c;  // +0x11c: a model with a joint "pSphere1"
     u32 m_120;  // fieldinfer: +0x120, 1 fn (asm)
     u32 m_124;  // fieldinfer: +0x124, 2 fn (asm)
     Unk_DllBattle_Obj *field_128;  // slots called through it: 0x4 | +0x128, a guess: a pointer, from 3 functions

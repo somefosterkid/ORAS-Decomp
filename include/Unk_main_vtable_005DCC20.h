@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DCC20_H
 
 #include "types.h"
+#include "main/Unk_main_ArcFlags.h"
 #include "Unk_main_vtable_005D47C0.h"
 
 
@@ -10,15 +11,9 @@
 // module code.bin; vtable of 6 slots
 // RTTI: ...::EventLangSelect
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
-// three flags cleared together
-struct Unk_main_ArcFlags {
-    u8 m_00;
-    u8 m_01;
-    u8 m_02;
-    Unk_main_ArcFlags() : m_00(0), m_01(0), m_02(0) {}
-};
 class Unk_main_vtable_005DCC20 : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DCC20(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0) {}
     virtual ~Unk_main_vtable_005DCC20();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
