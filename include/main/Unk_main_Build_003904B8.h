@@ -146,7 +146,7 @@ void sub_main_003913A4(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904
 void sub_main_0038FB78(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904B8_Tag *arg);
 }
 
-#define UNK_BUILD_003904B8_POOL(NAME, CTOR)                                                                       \
+#define UNK_BUILD_003904B8_POOL(NAME, CTOR, INIT)                                                                       \
     class NAME {                                                                                                  \
     public:                                                                                                       \
         static void *operator new(size_t size, Unk_main_Heap *heap) throw() {                                     \
@@ -160,7 +160,7 @@ void sub_main_0038FB78(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904
             if (!m_2c.m_8) Unk_Halt_003904B8();                                                                            \
             if (!m_2c.m_c) Unk_Halt_003904B8();                                                                            \
             if (!m_2c.m_10) Unk_Halt_003904B8();                                                                            \
-            m_2c.m_0(&m_c, m_2c.m_14);                                                                                     \
+            INIT(&m_c, m_2c.m_14);                                                                                           \
             m_2c.m_8(&m_c, m_2c.m_14);                                                                                     \
             m_c.m_10 = &m_c;                                                                                      \
             m_c.m_14 = &m_c;                                                                                      \
@@ -189,8 +189,8 @@ void sub_main_0038FB78(Unk_main_Build_003904B8_Node *node, Unk_main_Build_003904
         Unk_main_Build_003904B8_Funcs m_2c;                                                                       \
     }
 
-UNK_BUILD_003904B8_POOL(Unk_main_vtable_005DE46C, sub_main_003A7FB4);
-UNK_BUILD_003904B8_POOL(Unk_main_vtable_005DE45C, sub_main_003A7F98);
+UNK_BUILD_003904B8_POOL(Unk_main_vtable_005DE46C, sub_main_003A7FB4, sub_main_003913BC);
+UNK_BUILD_003904B8_POOL(Unk_main_vtable_005DE45C, sub_main_003A7F98, sub_main_0039102C);
 
 // the object allocated for each entry, built by sub_main_00382794
 struct Unk_main_Build_003904B8_Item {
