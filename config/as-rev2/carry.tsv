@@ -1,13 +1,13 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	33	33	4188	0	0	0	0
 DllBag	80	80	7372	0	0	0	0
-DllBattle	2785	2785	198084	0	0	0	0
+DllBattle	2788	2788	198508	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	30	30	1788	0	0	0	0
 DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	35	35	1684	0	0	0	0
-DllBox	75	75	7000	0	0	0	0
+DllBox	76	76	7136	0	0	0	0
 DllBoxSearch	34	34	2220	0	0	0	0
 DllColosseum	32	32	4256	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
@@ -49,7 +49,7 @@ DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
 DllHeading	53	53	4360	0	0	0	0
 DllHologramMail	185	185	8068	0	0	0	0
-DllKawaigari	236	236	126256	0	0	0	0
+DllKawaigari	237	237	126608	0	0	0	0
 DllKawaigariArrange	28	28	3488	0	0	0	0
 DllLangSelect	15	15	1052	0	0	0	0
 DllLiveCup	139	139	4740	0	0	0	0
@@ -81,7 +81,7 @@ DllSangoZukan	288	288	19456	0	0	0	0
 DllSecretBaseQR	58	58	1976	0	0	0	0
 DllSequence	729	729	22092	0	0	0	0
 DllShinkaDemo	24	24	2260	0	0	0	0
-DllSkyTrip	68	68	4640	0	0	0	0
+DllSkyTrip	69	69	4768	0	0	0	0
 DllSparring	180	180	8984	0	0	0	0
 DllSparringMenu	38	38	2204	0	0	0	0
 DllStartMenu	37	37	1304	0	0	0	0
@@ -138,10 +138,10 @@ DllUSMirror	15	15	292	0	0	0	0
 DllUSPassage	39	39	1136	0	0	0	0
 DllUSPokecen	15	15	736	0	0	0	0
 DllUSR113	11	11	280	0	0	0	0
-DllUSSecretBase	319	319	15232	0	0	0	0
+DllUSSecretBase	320	320	15436	0	0	0	0
 DllUSShrine	15	15	588	0	0	0	0
 DllVSDemo	48	48	2072	0	0	0	0
 DllWazaOboe	53	53	3308	0	0	0	0
 DllWazaOmoidashi	64	64	4336	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	10823	10823	416832	0	0	0	0
+code.bin	10833	10833	417916	0	0	0	0
