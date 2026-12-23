@@ -33,7 +33,7 @@ public:
     virtual Vec3 *vf15();  // 0x3C: the size scale (g6t1005, sub_DllBattle_0005AA20)
     virtual void vf16();
     virtual void vf17(Vec3 *v, s32 n);  // 0x44
-    virtual void vf18();
+    virtual void vf18(Vec3 *out);
     virtual Vec3 *vf19();  // 0x4C: the turn (copied whole by sub_DllBattle_0005855C; passed on to sub_DllBattle_0005907C)
     virtual f32 vf20();  // 0x50: a turn angle passed to sub_DllBattle_0007413C (sub_DllBattle_00088194)
     virtual void vf21();
@@ -44,13 +44,13 @@ public:
     virtual void vf26();
     virtual void vf27();
     virtual void vf28();
-    virtual void vf29();
+    virtual void vf29(Vec3 *out);
     virtual void vf30();
     virtual bool vf31();  // 0x7C
     virtual void vf32(s32 on);  // 0x80: shown or not (sub_DllBattle_00082354)
     virtual void vf33();
     virtual void vf34(s32 on);  // 0x88: called with 1 when the field is mirrored (self m_261) (g6t1005, sub_DllBattle_000588F0)
-    virtual void vf35();
+    virtual s32 vf35();
     virtual void vf36();
     virtual void vf37();
     virtual s32 vf38();  // 0x98
@@ -86,7 +86,11 @@ public:
     void *m_f4;  // +0xf4: the model resource (sub_DllBattle_00082354)
     u8 unk_F8[0x10];
     void *m_108;  // +0x108: the motion player
-    u8 unk_10C[0x31];
+    u8 unk_10C[0x8];
+    void *m_114;
+    u8 unk_118[0x8];
+    Vec3 m_120;
+    u8 unk_12C[0x11];
     u8 m_13d;    // +0x13d: nonzero: motion 5, else 6 at the start of the throw
     u8 unk_13E[0x22];
 

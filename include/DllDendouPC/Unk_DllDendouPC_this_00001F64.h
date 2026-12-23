@@ -20,7 +20,7 @@ struct Unk_DllDendouPC_arg_00001F64 {
     u8 pad_0[0x4];
     Unk_main_Heap *m_4;
     u8 pad_8[0x8];
-    s32 m_10;
+    void *m_10;
 };
 
 #endif
