@@ -5,6 +5,9 @@
 #include "types.h"
 #include "MathTypes.h"
 #include "HeapNew.h"
+#include "main/PicaCommandReader.h"
+
+struct Unk_ShaderBoolMesh;
 
 struct ModelColorBits {
     u32 r : 8;
@@ -73,6 +76,8 @@ struct ModelShaderRes {
     ModelShaderProgram *m_8;
     u8 m_unk0C[0x7C];
     f32 m_88;
+    u8 m_unk8C[0x3C];
+    PicaCommandList m_commands;  // +0xC8, sets the material's uniforms
 };
 
 struct ModelMaterialRes {
@@ -87,17 +92,26 @@ struct ModelMeshRes {
     u16 m_materialIndex;
     u8 m_unk2[4];
     u16 m_flags;  // +0x6, bits 8 and 9: the layer
-    u8 m_unk8[0x30];
+    u8 m_unk8[8];
+    Unk_ShaderBoolMesh *m_parts;  // +0x10
+    u32 m_partNum;  // +0x14
+    u8 m_unk18[0x20];
 };
 
-struct ModelRes {
+struct ModelResHead {
     u8 m_unk00[4];
     Mtx34 m_transform;  // +0x4
     ModelMaterialRes *m_materials;  // +0x34
     u16 m_materialNum;  // +0x38
     u8 m_unk3A[6];
-    ModelMeshRes *m_meshes;  // +0x40
-    u32 m_meshNum;  // +0x44
+};
+
+struct ModelMeshList {
+    ModelMeshRes *m_meshes;
+    u32 m_meshNum;
+};
+
+struct ModelRes : ModelResHead, ModelMeshList {  // the meshes: +0x40
 };
 
 struct ModelResTable {
@@ -126,6 +140,31 @@ struct ModelResRef {
     }
 };
 
+// how one texture unit gets its coordinates
+struct ModelTextureCoord {
+    u8 m_flags;    // bit 0: changed
+    u8 m_unk1;
+    u8 m_mapping;  // 0: from the vertices, 1 and 2: generated
+    u8 m_unk3;
+    nw::lyt::Vec2 m_scale;
+    f32 m_rotation;
+    nw::lyt::Vec2 m_translation;
+};
+
+struct ModelMaterialParams {
+    u8 m_unk00[0x94];
+    ModelTextureCoord m_coords[3];  // +0x94
+    __forceinline void SetCoord(s32 unit, const ModelTextureCoord &coord) { m_coords[unit] = coord; }
+    __forceinline void SetScale(s32 unit, const nw::lyt::Vec2 &scale) {
+        m_coords[unit].m_scale.x = scale.x;
+        m_coords[unit].m_scale.y = scale.y;
+    }
+    __forceinline void SetTranslation(s32 unit, const nw::lyt::Vec2 &translation) {
+        m_coords[unit].m_translation.x = translation.x;
+        m_coords[unit].m_translation.y = translation.y;
+    }
+};
+
 struct ModelMaterialState {
     u16 m_flags;  // which of the values below the commands have to set
     u8 m_unk02[0x22];
@@ -135,7 +174,7 @@ struct ModelMaterialState {
     ModelColorU8 m_ambient;  // +0x44
     u8 m_unk48[8];
     ModelColorBits m_blendColor;  // +0x50
-    u8 m_unk54[0xDC];
+    ModelMaterialParams m_params;  // +0x54
     ModelColorBits m_borderColors[3];  // +0x130
     u8 m_unk13C[0x18];
 };
