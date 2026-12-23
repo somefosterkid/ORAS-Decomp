@@ -39,7 +39,7 @@ bool Unk_0000CC38_000111B0::f_DllBattle_000111B0(u32 value) { return !m_a ? true
 
 // Twin of DllBattle:0x00061A04 (20 bytes); class/field names are guesses.
 //! DllBattle:0x0007C71C f_DllBattle_0007C71C
-u32 Unk_00061A04_0007C71C::f_DllBattle_0007C71C(u32 i) { return i < m_count ? m_values[i] : 0; }
+Unk_DllBattle_PokeParam *Unk_00061A04_0007C71C::f_DllBattle_0007C71C(u32 i) { return i < m_count ? m_values[i] : 0; }
 
 #include "DllBattle/Unk_0007EB48_A_0007F580.h"
 #include "DllBattle/Unk_0007EB48_0007F580.h"
