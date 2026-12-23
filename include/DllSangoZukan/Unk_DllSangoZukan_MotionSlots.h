@@ -29,6 +29,7 @@ struct Unk_DllSangoZukan_MotionSlot {
     u32 m_playing : 2;  // +0x1c
     u32 m_flags1c : 30;
 };
+class Unk_DllSangoZukan_MotionResSet;
 class Unk_DllSangoZukan_MotionSource {
 public:
     virtual void vf0();
@@ -65,4 +66,7 @@ struct Unk_DllSangoZukan_MotionOwner {
     u8 m_pad128[0x10];
     Unk_DllSangoZukan_MotionEntry *m_table;     // +0x138
 };
+extern "C" void sub_DllSangoZukan_0002A5E8(u32 anim, u32 player, u32 model, Unk_DllSangoZukan_MotionReq *req, u32 *out0,
+                                           u32 *out1, Unk_DllSangoZukan_MotionResSet *res, int index, int frame);
+extern "C" void sub_DllSangoZukan_00012914(u32 queue, Unk_DllSangoZukan_MotionQueueReq *req);
 #endif
