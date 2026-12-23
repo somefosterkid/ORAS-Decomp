@@ -15,6 +15,14 @@ struct Unk_DllSangoZukan_EntryPanes {
     u32 CurrentId() const { return m_ids[m_current]; }
 };
 
+// the digit count and padding mode a number pane is written with
+struct Unk_DllSangoZukan_NumberForm {
+    s32 m_digits;
+    s32 m_mode;
+
+    Unk_DllSangoZukan_NumberForm(const s32 &digits, const s32 &mode) : m_digits(digits), m_mode(mode) {}
+};
+
 struct Unk_DllSangoZukan_GameBlocks {
     u8 unk_0[0x13648];
     Unk_main_struct_0046D9B8_A1 m_zukan;
