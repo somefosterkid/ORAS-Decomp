@@ -16,10 +16,19 @@ struct Unk_DllHeading_Context {
 // Heap sizes and counts the 3D scene is built with (pointed at by KgSceneDesc + 0x34).
 struct Unk_DllHeading_HeapDesc {
     Unk_DllHeading_HeapDesc()
-        : m_0(0x400), m_4(0x400), m_8(0xc0), m_c(0x400), m_10(0x40), m_14(0x40), m_18(0x40), m_1c(0x40), m_20(0x40),
-          m_24(0x40), m_28(4), m_2c(0x40), m_30(0x40), m_34(0x40), m_38(0x40), m_3c(0x400), m_40(true), m_44(4),
-          m_48(0x200), m_4c(true), m_50(1000), m_54(1000), m_58(0), m_5c(1), m_60(8)
+        : m_28(4), m_2c(0x40), m_30(0x40), m_34(0x40), m_38(0x40), m_3c(0x400), m_40(true), m_44(4), m_48(0x200),
+          m_4c(true), m_50(1000), m_54(1000), m_58(0), m_5c(1), m_60(8)
     {
+        m_0 = 0x400;
+        m_4 = 0x400;
+        m_8 = 0xc0;
+        m_c = 0x400;
+        m_10 = 0x40;
+        m_14 = 0x40;
+        m_18 = 0x40;
+        m_1c = 0x40;
+        m_20 = 0x40;
+        m_24 = 0x40;
     }
 
     u32 m_0;
