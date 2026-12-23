@@ -149,18 +149,7 @@ extern "C" void sub_main_004A0304(void *obj, void **dest, u64 key, s32 *id, void
 extern "C" s32 sub_main_0011CA10(void *a0, s32 a1);
 extern "C" void sub_main_0036ED10(void *a0, void *heap, s32 index, void *buffer, s32 a4, s32 a5, s32 a6);
 extern "C" void sub_main_004A03C8(void *obj, s32 id, u64 key, s32 id2, s32 flag, void *buffer);
-// a file request handle that lives on the stack between its constructor and destructor
-struct Unk_main_0049A658_File {
-    void *m_0;
-    void *m_4;
-    u32 m_8;
-    u32 m_C;
-    void *m_10;
-    u32 m_14;
-    void *m_18;
-    u32 m_1C;
-    u32 m_20;
-};
+#include "main/Unk_main_0049A658_File.h"
 
 extern "C" void sub_main_0036B7BC(Unk_main_0049A658_File *file);
 extern "C" void sub_main_0036B674(Unk_main_0049A658_File *file, void *heap, void *buffer, s32 id, void **dest);
