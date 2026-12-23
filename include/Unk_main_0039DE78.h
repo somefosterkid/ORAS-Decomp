@@ -5,12 +5,17 @@
 #include "HeapNew.h"
 #include "Unk_Rec12_0039D3A8.h"
 #include "Unk_main_small_00353EDC.h"
+#include "nw_gfx_Model_g6t888.h"
+#include "nw_gfx_Result.h"
 
 // The 0x40-byte object built by sub_main_0039DE78 (code.bin v1.4), with the calls its users make on it.
 struct Unk_main_0039DE78Obj {
     u8 m_unk0[0x20];
-    int m_20;
-    u8 m_unk24[0x1c];
+    nw::gfx::ResGraphicsFile *m_20;  // the file's graphics file
+    nw::gfx::Result m_24;            // result of the last Setup
+    u8 m_28;                         // m_20 set up against itself
+    s8 m_29;                         // set up successfully
+    u8 m_unk2a[0x16];
 };
 // opaque source handed to sub_main_0039D3A8 / sub_main_0039D9BC
 struct Unk_main_0039D3A8Src;
@@ -20,10 +25,13 @@ struct Unk_main_00395220Env {
     Unk_main_Heap *m_4;
 };
 
+// nw::gfx::ResGraphicsFile::Setup; env is what the callee takes as its allocator
+extern "C" nw::gfx::Result sub_main_0030E680(nw::gfx::ResGraphicsFile *file, Unk_main_00395220Env *env,
+                                             nw::gfx::ResGraphicsFile shaderFile);
 extern "C" Unk_main_0039DE78Obj *sub_main_0039DE78(Unk_main_0039DE78Obj *obj, int a1, int a2, int a3, int a4, int a5);
 extern "C" int sub_main_0039D3A8(Unk_main_0039DE78Obj *obj, Unk_main_00395220Env *env, Unk_main_0039D3A8Src *src,
                                  const Unk_Rec12_0039D3A8 *rec, int a4);
-extern "C" void sub_main_0039DBC4(Unk_main_0039DE78Obj *obj, Unk_main_00395220Env *env, int a2, int a3);
+extern "C" s8 sub_main_0039DBC4(Unk_main_0039DE78Obj *obj, Unk_main_00395220Env *env, Unk_main_0039DE78Obj *shader, u32 flags);
 extern "C" int sub_main_0039D9BC(Unk_main_0039DE78Obj *obj, Unk_main_00395220Env *env, Unk_main_0039D3A8Src *src, int a3);
 
 struct Unk_main_Globals0066EBE8 {
