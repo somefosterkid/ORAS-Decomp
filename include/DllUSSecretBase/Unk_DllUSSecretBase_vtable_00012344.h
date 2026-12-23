@@ -4,6 +4,10 @@
 
 #include "types.h"
 struct Unk_DllUSSecretBase_vtable_00012FA4_44;
+struct Vec3;
+struct SBField;
+struct SBSpawn;
+struct SBSoundHandle;
 
 
 // module DllUSSecretBase; vtable of 22 slots
@@ -12,7 +16,7 @@ class Unk_DllUSSecretBase_vtable_00012344 {
 public:
     Unk_DllUSSecretBase_vtable_00012344();  // ctor DllUSSecretBase:000083EC
     virtual ~Unk_DllUSSecretBase_vtable_00012344();  // slots 0,1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
+    virtual void vf2(const Vec3 *a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5(u32 a1, u32 a2);  // slot 5 (parameters: lower bound from code)
@@ -25,8 +29,8 @@ public:
     virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13
     virtual void vf14();  // slot 14
-    virtual void vf15(u32 a1, u32 a2);  // slot 15
-    virtual void vf16(u32 a1);  // slot 16
+    virtual void vf15(SBField **a1, u32 a2);  // slot 15
+    virtual void vf16(const SBSpawn *a1);  // slot 16
     virtual void vf17(u32 a1);  // slot 17
     virtual void vf18(u32 a1);  // slot 18
     virtual void vf19(u32 a1);  // slot 19
@@ -49,7 +53,8 @@ public:
     f32 m_30;  // +0x30, 2 fn
     u16 m_34;  // +0x34, 2 fn
     u16 m_36;  // +0x36, 2 fn
-    u16 m_38;  // fieldinfer: +0x38, 1 fn (asm)
+    u8 m_38;  // +0x38: stored as a byte by 0000B9BC
+    u8 unk_39;
     u16 m_3a;  // +0x3a, 3 fn
     u16 m_3c;  // +0x3c, 3 fn
     u16 m_3e;  // +0x3e, 3 fn
@@ -57,7 +62,7 @@ public:
     u8 unk_42[0x2];
     Unk_DllUSSecretBase_vtable_00012FA4_44 *m_44;  // +0x44, 81 fn
     u32 m_48;  // +0x48, 80 fn
-    u32 m_4c;  // +0x4c, 80 fn
+    SBSoundHandle *m_4c;  // +0x4c, 80 fn
     u32 m_50;  // +0x50, 80 fn
 };
 

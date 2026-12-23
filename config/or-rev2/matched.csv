@@ -5540,6 +5540,7 @@ where,symbol,source,key
 0x003E5BF0,sub_main_003E5BF0,src/main/landlint/main_003E5BF0.cpp,0641251e90cef6a4
 0x003E5D44,sub_003E5D44,src/main/upstream/SwitchValues.cpp,bc31b446e867b908
 0x003E5DD8,_Z10f_003E5DD8P18Unk_main_SceneTask,src/main/SceneTasks_003C.cpp,d1d2dfbdd777b2f0
+0x003E5E10,sub_main_003E5E10,src/main/EventShopBuySelect.cpp,50f7e5bf3450de0d
 0x003E6534,sub_003E6534,src/main/generated/tiny_003.cpp,4182493e2f8ab604
 0x003E6538,sub_003E6538,src/main/generated/tiny_003.cpp,6ed8f319326746b0
 0x003E653C,sub_main_003E653C,src/main/landlint/main_003E653C.cpp,325bb9c024a431aa

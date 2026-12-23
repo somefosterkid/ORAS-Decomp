@@ -14,15 +14,15 @@ class Unk_main_vtable_005E0348;
 // loaded by command 6
 struct Unk_main_005E1C5C_Tint {
     void *m_0[8];
-    Unk_main_005E1C5C_Owned *m_20[8];
-    Unk_main_005E1C5C_Owned *m_40[8];
+    void *m_20[8];
+    void *m_40[8];
 };
 
 // loaded by command 7
 struct Unk_main_005E1C5C_Extra {
     void *m_0;
-    Unk_main_005E1C5C_Owned *m_4;
-    Unk_main_005E1C5C_Owned *m_8;
+    void *m_4;
+    void *m_8;
     s32 m_c;
 };
 

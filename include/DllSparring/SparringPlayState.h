@@ -121,6 +121,13 @@ struct SparringPlane {
 
 class SparringActor;
 
+// one damage number that floats off a marker
+struct SparringDamagePop {
+    bool m_on;
+    s32 m_state;
+    s32 m_frames;
+};
+
 // lower screen: layout, number displays
 struct SparringScreen {
     void *m_0;
@@ -128,7 +135,7 @@ struct SparringScreen {
     SparringPlane *m_plane;  // +0x8
     u8 unk_C[0x30];
     s32 m_digitOffset;      // +0x3C
-    u8 unk_40[0x60];
+    SparringDamagePop m_pops[8];  // +0x40
     bool m_showDamage;      // +0xA0
     u8 unk_A1[0x3];
     s32 m_a4;               // +0xA4
@@ -285,7 +292,12 @@ struct SparringShotCounts {
 struct SparringMemberRecord {
     u8 unk_0[0x2];
     u16 m_maxHp;
-    u8 unk_4[0x4C44];
+    u8 unk_4[0xBA];
+    u16 m_motions[0x241];  // +0xBE
+    u16 m_downMotion;      // +0x540, index into m_motions
+    u8 unk_542[0x22];
+    u16 m_hitMotion;       // +0x564, index into m_motions
+    u8 unk_566[0x46E2];
 };
 
 struct SparringMemberTable {
@@ -483,5 +495,7 @@ extern const SparringShotParam data_DllSparring_0001833C[6];
 extern const SparringShotScale data_DllSparring_0001841C[9];
 extern const s32 data_DllSparring_00018464[6];
 extern const SparringDigitTable data_DllSparring_00018614;
+extern const SparringDigitPanes data_DllSparring_00018644[8];  // digits of the marker damage numbers
+extern const SparringDigitPanes data_DllSparring_000186F4[8];
 
 #endif

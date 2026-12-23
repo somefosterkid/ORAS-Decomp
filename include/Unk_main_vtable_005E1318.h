@@ -4,8 +4,8 @@
 
 #include "types.h"
 #include "main/ModelInstanceData.h"
+#include "Unk_main_vtable_005DDFEC.h"
 
-struct Unk_main_vtable_005DDFEC;
 class Unk_00399A70_Sheet;
 
 // Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
@@ -88,6 +88,15 @@ public:
     virtual void vf70(u32 a1) = 0;  // code.bin:004822CC
     virtual void vf71(u32 a1) = 0;  // code.bin:00482280
     virtual void vf72(u32 a1, u32 a2, u32 a3) = 0;  // code.bin:00489B2C
+
+    s32 GetMaterialNum() const {
+        s32 num = 0;
+        if (m_28 != 0) {
+            num = m_28->m_materialNum;
+        }
+        return num;
+    }
+    ModelCommand *GetCommands() const { return m_2c != 0 ? m_2c->m_c : 0; }
 
     void* m_4;  // +0x4
     void* m_8;  // +0x8

@@ -4,6 +4,8 @@
 #include "Vec3.h"
 #include "Unk_StructorLayouts.h"
 
+class Unk_main_vtable_005DD6F8;
+
 // Shared by the twin classes Unk_main_vtable_005E1C5C (14 slots at +0x2c) and Unk_main_vtable_005E1BAC (13 slots at +0x2c):
 // their teardowns (code.bin 0x004A0BD8 / 0x0049A010) walk the same 0x16c-byte slot layout.
 // an owned polymorphic object: only the virtual destructor (slots 0,1) is known
@@ -36,8 +38,8 @@ struct Unk_main_005E1C5C_Slot {
 // one 0x58-byte entry of the 32-entry command ring (1C5C +0x145c, 1BAC +0x12f0); m_0 selects the handler (1..7)
 // 0x40-byte request copied in by memcpy (code.bin 0x004A0A34): s16 part ids per kind slot from +4 (-1 none)
 struct Unk_main_DressUpParam {
-    s16 m_0;  // index of the first colour (sub_main_004A210C)
-    s16 m_2;  // index of the second colour
+    s16 m_0;  // colour indices
+    s16 m_2;
     s16 m_4[30];
 };
 
@@ -57,8 +59,6 @@ struct Unk_main_005E1C5C_CmdLoad {
 };
 
 // payload of command type 4 (stores of code.bin 0x004A2018 / 0x0049B284)
-class Unk_main_vtable_005DD6F8;
-
 struct Unk_main_005E1C5C_CmdPart {
     Unk_main_vtable_005DD6F8 *m_0;      // +0xc of the command
     s16 m_4;      // +0x10 of the command
@@ -82,31 +82,31 @@ struct Unk_main_005E1C5C_CmdPart {
     u32 m_48;     // +0x54
 };
 
-// command 6: a tinted texture of a part
-struct Unk_main_005E1C5C_CmdTint {
-    Unk_main_vtable_005DD6F8 *m_0;      // +0xc of the command
-    s16 m_4;      // +0x10
-    void **m_8;   // +0x14
-    Unk_main_005E1C5C_Owned **m_c;
-    Unk_main_005E1C5C_Owned **m_10;
-    Unk_main_DressUpColor m_14;  // +0x20
+// payload of command type 5 (queued by code.bin 0x0049B378)
+struct Unk_main_005E1C5C_CmdTex {
+    Unk_main_vtable_005DD6F8 *m_0;  // +0xc of the command
+    s16 m_4;                        // +0x10
+    void **m_8;                     // +0x14: three result slots of the object
+    void **m_c;
+    void **m_10;
+    Unk_main_DressUpColor m_14;     // +0x20
     Unk_main_005E1C5C_Owned **m_18;  // +0x24
     Unk_main_005E1C5C_Owned **m_1c;  // +0x28
-    s16 m_20;     // +0x2c
-    u32 m_24;     // +0x30
-    u32 m_28;     // +0x34
+    s16 m_20;                       // +0x2c
+    u32 m_24;                       // +0x30
+    u32 m_28;                       // +0x34
 };
 
-// command 7: one of the two extra textures
-struct Unk_main_005E1C5C_CmdExtra {
-    Unk_main_vtable_005DD6F8 *m_0;      // +0xc of the command
-    s16 m_4;      // +0x10
-    void **m_8;   // +0x14
-    Unk_main_005E1C5C_Owned **m_c;
-    Unk_main_005E1C5C_Owned **m_10;
-    u8 unk_14[0x4];
-    u32 m_18;     // +0x24
-    u32 m_1c;     // +0x28
+// payload of command type 6 (queued by code.bin 0x0049B378)
+struct Unk_main_005E1C5C_CmdModel {
+    Unk_main_vtable_005DD6F8 *m_0;  // +0xc of the command
+    s16 m_4;                        // +0x10
+    void **m_8;                     // +0x14
+    void **m_c;
+    void **m_10;
+    u32 unk_14;
+    u32 m_18;                       // +0x24
+    u32 m_1c;                       // +0x28
 };
 
 // one 0x58-byte entry of the 32-entry command ring; m_0 selects the handler (1..7) and the payload
@@ -117,8 +117,8 @@ struct Unk_main_005E1C5C_Command {
     union {
         Unk_main_005E1C5C_CmdLoad load;
         Unk_main_005E1C5C_CmdPart part;
-        Unk_main_005E1C5C_CmdTint tint;
-        Unk_main_005E1C5C_CmdExtra extra;
+        Unk_main_005E1C5C_CmdTex tex;
+        Unk_main_005E1C5C_CmdModel model;
     } m_c;
 };
 

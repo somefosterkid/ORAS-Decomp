@@ -2,7 +2,7 @@
 #include "types.h"
 #include "main/sub_main_003E6550.h"
 #include "Unk_main_vtable_005DF1A4.h"
-#include "Unk_main_vtable_005DF1A4_4.h"
+#include "Unk_main_vtable_005DF24C.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
