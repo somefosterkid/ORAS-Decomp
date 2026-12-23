@@ -7,8 +7,8 @@
 // Fields are the caller's stack words behind the pointer that it initialises for the callee or reads after
 // the call, typed as that draft's locals; the name and the field meanings are unknown: named by the callee.
 struct Unk_Rec44_003C5D10 {
-    s32 m_0;
-    s32 m_4;
+    void *m_0;  // 16-bit tiled pixel data (003C5D10)
+    u8 m_4;     // format id (003C6348 passes it to 003C5804)
     s32 m_8;
     s32 m_C;
     s32 m_10;
