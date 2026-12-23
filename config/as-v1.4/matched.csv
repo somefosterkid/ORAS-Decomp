@@ -5268,6 +5268,7 @@ where,symbol,source,key
 0x003C4E04,sub_main_003C4E04,src/main/landlint/fpreg/main_003C4E04.cpp,e3ed2aff1eafe9d5
 0x003C4FC4,sub_main_003C4FC4,src/main/autoport/main_003C4FC4.cpp,e9dfaaabc3c04ee4
 0x003C57CC,sub_main_003C57CC,src/main/autoport/main_003C550C.cpp,e9b71cb6fca2ce2c
+0x003C5F18,sub_main_003C5F18,src/main/PixelRead.cpp,2a3c042aacc7b111
 0x003C6408,sub_003C6408,src/main/generated/tiny_003.cpp,c4d2b99e2559d475
 0x003C6C94,sub_main_003C6C94,src/main/autoport/main_003C69D4.cpp,50e15550335ce844
 0x003C6CCC,sub_main_003C6CCC,src/main/autoport/main_003C6A0C.cpp,514859c6f9d59235
