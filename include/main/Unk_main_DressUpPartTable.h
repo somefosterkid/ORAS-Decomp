@@ -12,13 +12,44 @@ struct Unk_main_DressUpPartEntry {
     s16 m_4;
 };
 
+// section of 0x1c-byte records after the offsets table of m_2c: u16 byte size, then records from +4
+struct Unk_main_DressUpTexRecord {
+    s16 m_0;
+    s16 m_2;
+    s8 m_4;
+    u8 m_5[6];    // three unaligned s16
+    u8 unk_B[0x11];
+};
+
+// 4-byte record of the last section
+struct Unk_main_DressUpModelRecord {
+    u8 m_0;
+    s8 m_1;
+    s16 m_2;
+};
+
+// the parts picked from a range of the table (code.bin 0x00498444)
+struct Unk_main_DressUpPartList {
+    s16 m_0;       // count
+    s16 m_2[8];
+    s16 m_12[8];
+    s16 m_22[8];
+};
+
 // table used by the Unk_main_vtable_005E1C5C methods (lookup code.bin 0x00499080)
 struct Unk_main_DressUpPartTable {
-    u8 unk_0[0x10];
+    u8 unk_0[0x4];
+    u8 m_4;                              // +0x4: sex
+    u8 m_5;                              // +0x5
+    u8 unk_6[0xa];
     void *m_10;                          // +0x10: must be set before m_14 is read
     Unk_main_DressUpPartEntry *m_14;     // +0x14
-    u8 unk_18[0x10];
+    u8 unk_18[0x4];
+    s16 *m_1c;                           // +0x1c: range starts per record (code.bin 0x0049B378)
+    s16 *m_20;                           // +0x20: id lists (count, ids, ranges)
+    s16 *m_24;                           // +0x24
     s16 *m_28;                           // +0x28: s16 offsets table read by 0x00499080
+    s16 *m_2c;                           // +0x2c: offsets table followed by the record sections
 };
 
 // the twin class Unk_main_vtable_005E1BAC reads the same table type (lookup code.bin 0x00498128; the one code.bin 0x00494F8C hands
