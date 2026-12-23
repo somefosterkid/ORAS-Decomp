@@ -9,7 +9,8 @@ struct Unk_GameData3F0E34 {
     u8 m_00[8];
     u8 m_08[0x70 - 8];
     u32 m_70;
-    u8 m_74[0xEB0 - 0x74];
+    u8 m_74[0x2D4 - 0x74];
+    u8 m_2D4[0xEB0 - 0x2D4];
     u8 m_EB0[0x1044 - 0xEB0];
     u8 m_1044[0x3418 - 0x1044];
     u8 m_3418[0x129A0 - 0x3418];

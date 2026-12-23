@@ -1,0 +1,4 @@
+# constructors and destructor of the per-material command records 0x00397F38 builds (its vec_ctor call, 0x00396610's vec_delete)
+_ZN14ModelCmdStreamC1EPv = code.bin:0x001F9948
+_ZN12ModelCommandC1Ev = code.bin:0x003A3228
+_ZN12ModelCommandD1Ev = code.bin:0x003A323C

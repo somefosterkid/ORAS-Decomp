@@ -5,7 +5,7 @@
 // g6t991: DllKawaigari 0x0000D548 (where-space) answers the unit normal (Q14 s16) of a closed contour at one point
 // from its two neighbours. Offsets are the game's; names are guesses.
 struct Unk_DllKawaigari_ContourLink {
-    u8 unk_0[4];
+    s32 m_type0;            // 0x000061E8: low nibble 3 needs the second image plane
     s32 m_id4;              // 0x0000EC28 checks entries 27..36 against fixed values
     s32 m_prev8;
     s32 m_nextC;

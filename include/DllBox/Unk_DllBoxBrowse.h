@@ -4,7 +4,6 @@
 #include "types.h"
 #include "DllBox/Unk_DllBoxMenu.h"
 #include "DllBox/Unk_DllBoxMenuRename.h"
-#include "main/Unk_004D3620.h"
 
 // object at work->m_04->m_28; its slot 8 (+0x20) is run once a frame
 class Unk_DllBoxBrowseTask {
@@ -29,14 +28,16 @@ struct Unk_DllBoxBrowseUi : Unk_DllBoxUiCtx {
     void *m_14;     // layout the panes are set on
     u8 pad_18[0x1C];
     void *m_34;
+    u8 pad_38[0xDFC];
+    u8 m_e34;
 };
 
 // loader of the tray icons (the dispatcher of DllBox/Unk_DllBoxDispatch.h with
 // the two words at +0xC named; fold the two together)
 struct Unk_DllBoxBrowseIcons {
-    Unk_004D3620 *m_00;
+    void *m_00;     // the party (sub_DllBox_000001B0 counts it)
     void *m_04;
-    void *m_08;
+    void *m_08;     // the boxes (sub_DllBox_000003D8 counts one)
     s32 m_0c;       // tray being loaded
     u32 m_10;       // slots still to load, 5 bits each (slot + 1)
     Unk_DllBoxHost *m_14;
@@ -48,23 +49,43 @@ struct Unk_DllBoxBrowseRec {
     u32 m_04;       // pane
 };
 
+// pane table of the icons, with the picked place at its end
+struct Unk_DllBoxBrowsePanes {
+    u8 m_00[0x4F4];
+    u8 m_4f4;       // picked slot
+    u8 m_4f5;       // picked tray
+    u8 m_4f6;
+    u8 m_4f7;
+    u8 pad_4f8;
+    u8 m_4f9;
+    u8 pad_4fa[2];
+
+    void ClearPick() {
+        m_4f4 = 0xFF;
+        m_4f5 = 0xFF;
+        m_4f6 = 0;
+        m_4f7 = 0;
+        m_4f9 = 0xFF;
+    }
+};
+
 struct Unk_DllBoxBrowseWork {
     Unk_DllBoxBrowseUi *m_00;
     Unk_DllBoxBrowseParent *m_04;
-    u8 m_08[0x4F4];
-    u8 m_4fc;       // picked slot
-    u8 m_4fd;       // picked tray
-    u8 pad_4fe[3];
-    u8 m_501;
-    u8 pad_502[2];
+    Unk_DllBoxBrowsePanes m_08;
     Unk_DllBoxBrowseIcons m_504;
     Unk_DllBoxSink *m_520;
     u8 pad_524[4];
     u16 m_528;      // cursor tray
     u16 m_52a;      // cursor slot
-    u8 pad_52c[8];
+    u8 pad_52c[6];
+    u8 m_532;       // chosen tray (0xFD, 0xFE: party)
+    u8 m_533;       // chosen slot
     u8 m_534;       // holding
-    u8 pad_535[5];
+    u8 m_535;       // chosen command
+    u8 pad_536[2];
+    u8 m_538;       // tray shown
+    u8 pad_539;
     u8 m_53a;       // wait counter
     u8 pad_53b[9];
     s32 m_544;
@@ -80,7 +101,7 @@ struct Unk_DllBoxBrowseParam {
     u32 m_00;       // owner handle
     void *m_04;
     void *m_08;
-    Unk_004D3620 *m_0c;
+    void *m_0c;
     u8 pad_10[0x14];
     s32 m_24;       // mode
 };

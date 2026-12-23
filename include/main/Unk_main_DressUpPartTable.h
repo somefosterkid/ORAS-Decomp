@@ -59,6 +59,21 @@ typedef Unk_main_DressUpPartTable Unk_main_DressUpPartTableB;
 extern "C" s32 sub_main_00499080(Unk_main_DressUpPartTable *table, s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern "C" s32 sub_main_00498128(Unk_main_DressUpPartTableB *table, s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 
+// Unk_main_DressUpTexRecord::m_5 as the three unaligned archive numbers it holds (-1: none)
+#ifdef __CC_ARM
+#define UNK_DRESSUP_PACKED __packed
+#else
+#define UNK_DRESSUP_PACKED
+#endif
+UNK_DRESSUP_PACKED struct Unk_main_DressUpTexKinds {
+    s16 m_0[3];
+};
+
+extern "C" void sub_main_004993D8(Unk_main_DressUpPartTable *table, const s16 *offsets, s32 start, s32 end, Unk_main_DressUpPartList *out);
+extern "C" void sub_main_004997D0(Unk_main_DressUpPartTable *table, s32 idx, s32 id, s16 *count, s16 *a0, s16 *b0, s16 *a1,
+                                  s16 *b1, s16 *a2, s16 *b2, s16 *a3, s16 *b3, s16 *a4, s16 *b4, s16 *a5, s16 *b5, s16 *a6,
+                                  s16 *b6, s16 *a7, s16 *b7);
+
 class Unk_main_vtable_005E1930;
 // the manager's part table for (m_4, m_5) of the asking object (code.bin 0x00494F8C)
 extern "C" Unk_main_DressUpPartTable *sub_main_00494F8C(Unk_main_vtable_005E1930 *manager, s32 a, s32 b);

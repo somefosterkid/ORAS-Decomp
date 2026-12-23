@@ -4,7 +4,6 @@
 
 #include "types.h"
 #include "iface/Unk_iface_field_EventShopBuyCall_IState.h"
-struct Unk_main_vtable_005DF1C0_4;
 
 
 // module code.bin; vtable of 5 slots
@@ -12,11 +11,11 @@ struct Unk_main_vtable_005DF1C0_4;
 //   base ...::IState at +0x0
 class Unk_main_vtable_005DF1C0 : public Unk_iface_field_EventShopBuyCall_IState {
 public:
+    Unk_main_vtable_005DF1C0(Unk_main_vtable_005DF24C *event) : Unk_iface_field_EventShopBuyCall_IState(event) {}
     virtual ~Unk_main_vtable_005DF1C0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    Unk_main_vtable_005DF1C0_4 *m_4;  // +0x4, 2 fn
     u8 m_8;  // +0x8, 1 fn
     u8 m_9;  // +0x9, 2 fn
     u8 unk_A[0xe];
