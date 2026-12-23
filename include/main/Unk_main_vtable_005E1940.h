@@ -8,6 +8,8 @@
 struct Unk_main_Heap;
 #include "main/Unk_main_004A0F50.h"
 #include "DllBattleVideoPlayer/Slots.h"
+#include "Unk_Rec8_004CDED0.h"
+#include <Vec2f.h>
 
 // The class and its fields are guesses: only the offsets are the game's.
 class Unk_main_005E1940_SlotObject {
@@ -30,6 +32,71 @@ public:
     virtual s32 vf42(s32 id);
     virtual void vf43(); virtual void vf44();
     virtual void vf45(s32 index, u32 flag);
+};
+
+struct Unk_main_005E1940_Arg;
+struct Unk_main_Heap;
+extern "C" void* sub_001235A8(u32 size, Unk_main_Heap* heap);
+
+// the parameter block of the slot object's set-up call (slot 65); names are guesses
+struct Unk_main_005E1940_SetupParam {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+    u32 m_C;
+};
+
+// the 0x3B04-byte object each slot holds (constructor 00489CD8, built on the layout object 0039BAA4)
+class Unk_sub_00489CD8 : public Unk_main_005E1940_SlotObject {
+public:
+    Unk_sub_00489CD8();
+    static void* operator new(size_t size, Unk_main_Heap* heap) throw() { return sub_001235A8(size, heap); }
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65(const Unk_main_005E1940_Arg* a, const Unk_main_005E1940_Arg* b, void* resource, u32 zero,
+                      const Unk_main_005E1940_SetupParam* param);
+    u8 unk_4[0x3B00];
+};
+
+// the pane sheet inside the device object: N cells from +0x30, then the two mirrored-pane records
+struct Unk_main_005E1940_Cell {
+    void* m_resource0;
+    u8 unk_4[0x60];
+    u32 m_ids64[8];
+    s16 m_x84[8];
+    s16 m_y94[8];
+    u8 unk_A4[0xC0];
+    s16 m_slot164;
+    u8 unk_166[6];
+};
+struct Unk_main_005E1940_Flip {
+    u32 m_id0;
+    s32 m_flip4;
+    u8 unk_8[8];
+};
+template <int N>
+struct Unk_main_005E1940_Sheet {
+    u8 unk_0[0x1C];
+    Unk_main_005E1940_Cell m_cells1C[N];
+    u8 unk_end[0xD90];
+    Unk_main_005E1940_Flip m_flips[2];
 };
 
 struct Unk_main_005E1940_Slot {
@@ -79,7 +146,11 @@ public:
     u8 unk_4[8];
     const Unk_main_005E1940_Arg* m_valueC;
     u32 m_value10;
-    Unk_main_005E1940_DeviceRecord m_records14[1];  // g6t978: indexed by a record number (count unknown)
+    union {
+        Unk_main_005E1940_DeviceRecord m_records14[1];  // g6t978: indexed by a record number (count unknown)
+        Unk_main_005E1940_Sheet<14> m_sheet14;
+        Unk_main_005E1940_Sheet<13> m_sheet13;
+    };
 };
 
 struct Unk_main_005E1940_Entry {
@@ -122,7 +193,6 @@ public:
     virtual void vf18(u32 flag);
     u8 unk_4[0x15C];
 };
-extern "C" void* sub_001235A8(u32 size, Unk_main_Heap* heap);
 inline void* Unk_sub_0039BAA4::operator new(size_t size, Unk_main_Heap* heap) throw() { return sub_001235A8(size, heap); }
 extern "C" void sub_00396570(Unk_Rec8_00396570* rec);
 extern "C" const s32 data_005F4180[];
@@ -139,7 +209,7 @@ public:
     void sub_00496F7C();
     void sub_00497144(u32 count, void* slots);
     void sub_00496D40(const Unk_main_005E1940_Arg* a, u32 b);   // code.bin:00496D40
-    void sub_004971D0(const Unk_main_005E1940_Arg* a, u32 b);   // code.bin:004971D0
+    void sub_004971D0(const Unk_main_005E1940_Arg* a, u32 b);   // b is really a heap holder: code at 0x004971D0 reads +4   // code.bin:004971D0
     void sub_00496ADC();
     void sub_00495A54(void* p, u32 b, u32 c);   // slot 10
     void sub_00495ADC(u32 on);   // slot 14
@@ -191,10 +261,7 @@ public:
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E1940_Slot m_slots78[14];
-    u16 m_9e0;  // fieldinfer: +0x9e0, 3 fn (asm)
-    u16 m_9e2;  // fieldinfer: +0x9e2, 3 fn (asm)
-    s16 m_9e4;  // fieldinfer: +0x9e4, 3 fn (asm)
-    s16 m_9e6;  // fieldinfer: +0x9e6, 3 fn (asm)
+    s16 m_pos9E0[2][2];
     Unk_main_005E17F0_Handle* m_handle9E8;
     s32 m_value9EC;
     Unk_main_005E17F0_Handle* m_handle9F0;
@@ -219,6 +286,28 @@ void sub_00498870(Unk_main_005E17F0_Info* info, s32 value, s32 id, s16* count,
                   s16* x4, s16* y4, s16* x5, s16* y5, s16* x6, s16* y6, s16* x7, s16* y7);
 void sub_00300CDC(void* dst, const void* src, u32 n);   // memcpy
 extern "C" Unk_main_005E1940_Manager* data_0062F818;
+extern "C" void (*const data_0058122C[])(Unk_main_005E1940_SlotObject* object);
+extern "C" void sub_main_00397864(Unk_main_005E1940_SlotObject* object, const Unk_main_005E1940_Arg* a, void* other);
+extern "C" void sub_main_0039924C(Unk_main_005E1940_SlotObject* object, s16 x, s16 y, u32 id);
+extern "C" void sub_main_003994EC(Unk_main_005E1940_SlotObject* object, s16 x, s16 y);
+extern "C" void sub_main_003999AC(Unk_main_005E1940_SlotObject* object, s16 x, s16 y, const Vec2f* scale);
+extern "C" s32 sub_main_004CDED0(Unk_main_005E1940_SlotObject* object, s32* x, s32* y, s32 id);
+
+__forceinline void Unk_main_005E1940_FindPos(Unk_main_005E1940_SlotObject* object, s16* x, s16* y,
+                                             s32* px, s32* py, s32 id) {
+    *x = -1;
+    *y = -1;
+    if (sub_main_004CDED0(object, px, py, id) != 0) {
+        *x = *px;
+        *y = *py;
+    }
+}
+__forceinline Vec2f Unk_main_005E1940_Scale(f32 x, f32 y) {
+    Vec2f scale;
+    scale.x = x;
+    scale.y = y;
+    return scale;
+}
 
 inline Unk_main_005E1940_Device* Unk_main_vtable_005E1940::GetDevice() {
     Unk_main_005E1940_Device* device = 0;
