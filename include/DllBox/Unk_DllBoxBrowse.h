@@ -26,7 +26,9 @@ struct Unk_DllBoxBrowseParent : Unk_DllBoxSlot {
 struct Unk_DllBoxBrowseUi : Unk_DllBoxUiCtx {
     u8 pad_08[0xC];
     void *m_14;     // layout the panes are set on
-    u8 pad_18[0xE1C];
+    u8 pad_18[0x1C];
+    void *m_34;
+    u8 pad_38[0xDFC];
     u8 m_e34;
 };
 
@@ -38,7 +40,8 @@ struct Unk_DllBoxBrowseIcons {
     void *m_08;     // the boxes (sub_DllBox_000003D8 counts one)
     s32 m_0c;       // tray being loaded
     u32 m_10;       // slots still to load, 5 bits each (slot + 1)
-    u8 pad_14[8];
+    Unk_DllBoxHost *m_14;
+    u8 pad_18[4];
 };
 
 struct Unk_DllBoxBrowseRec {
@@ -91,14 +94,28 @@ struct Unk_DllBoxBrowseWork {
     u32 m_558;      // state
     u8 pad_55c[4];
     s32 m_560;      // kind of the chosen command
+    s32 m_564;
 };
 
 struct Unk_DllBoxBrowseParam {
     u32 m_00;       // owner handle
-    u8 pad_04[8];
-    u32 m_0c;
+    void *m_04;
+    void *m_08;
+    void *m_0c;
     u8 pad_10[0x14];
     s32 m_24;       // mode
+};
+
+// option bits of the cursor
+struct Unk_DllBoxBrowseFlags {
+    u32 b0 : 1;
+    u32 b1 : 1;
+    u32 b2 : 1;
+    u32 b3 : 1;
+    u32 b4 : 1;
+    u32 b5 : 1;
+    u32 b6 : 1;
+    u32 b7 : 1;
 };
 
 // sub-object at +4 of the screen
@@ -110,7 +127,10 @@ struct Unk_DllBoxBrowseCursor {
     u8 pad_1f;
     s16 m_20;       // current tray
     u8 pad_22[2];
-    u32 m_24;
+    union {
+        u32 m_24;               // the option word
+        Unk_DllBoxBrowseFlags m_opt;    // the same word by bit
+    };
     u8 m_28[0xC];
     u32 m_34;
 };
@@ -123,4 +143,5 @@ struct Unk_DllBoxBrowse {
     u8 pad_44[0xC];
     Unk_DllBoxBrowseWork *m_50;
     u32 m_54;
+    Unk_DllBoxHost *m_58;
 };
