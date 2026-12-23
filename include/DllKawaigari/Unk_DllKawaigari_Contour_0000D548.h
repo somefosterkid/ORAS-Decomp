@@ -10,9 +10,7 @@ struct Unk_DllKawaigari_ContourLink {
     s32 m_prev8;
     s32 m_nextC;
 };
-struct Unk_DllKawaigari_Contour {
-    s32 m_count;
-    Unk_DllKawaigari_Point16 *m_pts;
+struct Unk_DllKawaigari_Contour : Unk_DllKawaigari_PointSet {
     Unk_DllKawaigari_ContourLink *m_links;
 };
 extern "C" s32 sub_DllKawaigari_0000D548(const Unk_DllKawaigari_Contour *contour, s32 idx, s16 *nx, s16 *ny);
