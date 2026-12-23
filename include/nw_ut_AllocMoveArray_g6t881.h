@@ -38,6 +38,16 @@ public:
         m_SizeWord = (m_SizeWord & 0xC0000000) | count;
         m_Size.m_Kind = ARRAY_WRAPPER;
     }
+    // for an owner that builds the array in its constructor (code.bin 0x003171E0). The order of these writes is the
+    // game's: with no other write between capacity and kind, armcc folds the two bitfield writes into one constant.
+    struct Empty {};
+    explicit AllocMoveArray(Empty) {
+        m_Elements = 0; m_End = 0; m_Size.m_Capacity = 0; m_Allocator = 0; m_Size.m_Kind = ARRAY_WRAPPER;
+    }
+    // inline storage that belongs to the owner: no allocator
+    AllocMoveArray(T *storage, s32 capacity, ArrayKind kind) : m_Allocator(0), m_Elements(storage) {
+        m_Size.m_Capacity = capacity; m_End = storage; m_Size.m_Kind = kind;
+    }
     // copying moves the storage out of the source
     AllocMoveArray(const AllocMoveArray &other)
         : m_Allocator(other.m_Allocator), m_Elements(other.m_Elements), m_End(other.m_End),
