@@ -7,7 +7,7 @@
 #include "types.h"
 #include "Unk_main_0039DE78.h"
 #include "proto/sub_00145334.h"
-#include "main/Unk_main_vtable_005DDC90.h"
+#include "Unk_main_vtable_005DDC90.h"
 
 extern "C" s32 data_005A55FC[];
 
