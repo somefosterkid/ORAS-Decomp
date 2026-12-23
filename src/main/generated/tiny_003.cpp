@@ -1449,7 +1449,7 @@ void sub_003B82E0(u8 *a0)
 }
 
 //! 0x003B8330 sub_003B8330
-void sub_003B8330(u8 *a0)
+extern "C" void sub_003B8330(void *a0)
 {
     *(u8 **)a0 = data_005DE9BC;
     sub_003BD3B0(a0, data_005DE9BC);
@@ -1569,7 +1569,7 @@ void sub_003BD050()
 }
 
 //! 0x003BD054 sub_003BD054
-void sub_003BD054()
+extern "C" void sub_003BD054(void *self)
 {
 }
 
