@@ -502,10 +502,27 @@ struct Unk_DllBattle_Pair {
     u32 m_second;
 };
 
+#include "DllBattle/BtlPosList.h"
 // the constant table at 0xE0BA4 (rev2 0xE0B88): 8-byte entries from +0x9c
 class Unk_DllBattle_vtable_000E57E0;
 struct Unk_DllBattle_Tbl_E0BA4 {
-    u8 unk_0[0x9c];
+    BtlPosList4 m_0;
+    BtlPosList4 m_4;
+    u8 unk_8[0x14];
+    BtlPosList4 m_1c;
+    BtlPosList4 m_20;
+    BtlPosList4 m_24;
+    BtlPosList4 m_28;
+    u8 unk_2c[8];
+    BtlPosList8 m_34;
+    BtlPosList8 m_3c;
+    BtlPosList8 m_44;
+    BtlPosList8 m_4c;
+    BtlPosList8 m_54;
+    BtlPosList8 m_5c;
+    BtlPosList8 m_64;
+    BtlPosList8 m_6c;
+    u8 unk_74[0x28];
     Unk_DllBattle_Pair m_9c[10];
     u8 unk_ec[8];
     bool (Unk_DllBattle_vtable_000E57E0::*m_f4)();
