@@ -5,9 +5,16 @@
 
 #include "types.h"
 
+// a word of a command buffer: most registers take bits, the uniforms take floats
+union PicaWord {
+    u32 m_bits;
+    f32 m_float;
+};
+
 // one decoded command
 struct PicaCommand {
-    u32 *m_param;  // the first parameter word
+    PicaWord *m_param;  // the first parameter word
+    PicaWord *m_extraParams;  // the words behind the header, 0 when there are none
     u16 m_register;
     u16 m_6;
     s8 m_isValid;
@@ -18,7 +25,7 @@ struct PicaCommand {
 
 // a stored command list
 struct PicaCommandList {
-    u32 *m_data;
+    PicaWord *m_data;
     u32 m_words;
 };
 
@@ -28,32 +35,43 @@ public:
         : m_list(list), m_current(list.m_data) {}
 
     __forceinline void Next(PicaCommand &command) {
-        u32 *end = m_list.m_data + m_list.m_words;
+        PicaWord *end = m_list.m_data + m_list.m_words;
         if (m_current == end) {
             command.m_isValid = 0;
         } else {
-            command.m_param = m_current;
-            u32 header = m_current[1];
+            command.m_param = m_current++;
+            u32 header = m_current++->m_bits;
             command.m_register = header;
             command.m_isValid = 1;
             command.m_mask = (header >> 16) & 0xf;
             command.m_extra = header >> 20;
             command.m_consecutive = header >> 31;
-            u32 *next = m_current + 2;
-            next += command.m_extra;
-            if (next >= end) {
-                next = end;
+            command.m_extraParams = command.m_extra != 0 ? m_current : 0;
+            m_current += command.m_extra;
+            m_current = m_current < end ? m_current : end;
+            if (m_current != end) {
+                u32 odd = (m_current - m_list.m_data) & 1;
+                if (odd != 0) {
+                    m_current++;
+                }
             }
-            if (next != end && ((next - m_list.m_data) & 1)) {
-                next++;
-            }
-            m_current = next;
         }
     }
 
 private:
     PicaCommandList m_list;
-    u32 *m_current;
+    PicaWord *m_current;
+};
+
+// A reader with its current command.
+class PicaCommandIterator {
+public:
+    __forceinline PicaCommandIterator(const PicaCommandList &list) : m_reader(list) { m_reader.Next(m_command); }
+    __forceinline bool IsValid() const { return m_command.m_isValid; }
+    __forceinline void operator++() { m_reader.Next(m_command); }
+
+    PicaCommandReader m_reader;
+    PicaCommand m_command;
 };
 
 #endif
