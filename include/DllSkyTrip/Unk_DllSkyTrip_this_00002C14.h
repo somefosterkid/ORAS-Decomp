@@ -37,7 +37,7 @@ public:
     u32 m_20;  // 1 fn
     u32 m_24;  // 1 fn
     u8 unk_28[0x4];
-    Unk_DllSkyTrip_ViewTarget *m_2C;  // 3 fn
+    void *m_2C;  // 3 fn; 000079F8 reads it as Unk_DllSkyTrip_ViewTarget
     u32 m_30;  // 2 fn
     Vec3 m_34;  // smoothed up vector
     Vec3 m_40;  // smoothed offsets: m_4C + m_40 and m_64 + m_58 go to the camera
