@@ -5,35 +5,13 @@
 #include "HeapNew.h"
 #include "DllBattle/BtlSendOutTask.h"
 #include "Unk_DllBattle_vtable_000E57E0.h"
-#include "Unk_Vec3Stepper.h"
+#include "Unk_Vec3StepperF.h"
 #include "DllBattle/Unk_DllBattle_Actor.h"
 
-// A value moving from m_start to m_end over m_duration frames (the layout of Unk_Vec3LinearTrack, with floats):
-// 0x1c bytes, built by the functions that start the view's tasks. The names are guesses.
-struct BtlFloatTrackBase {
-    BtlFloatTrackBase(const f32 &start, const f32 &end, u32 duration) {
-        m_start = start;
-        m_current = start;
-        m_end = end;
-        m_frame = 0;
-        m_duration = duration;
-        m_done = 0;
-    }
-    virtual ~BtlFloatTrackBase();
-    virtual void vf2();
-    virtual void Step();
-    f32 m_start;     // +0x04
-    f32 m_end;       // +0x08
-    f32 m_current;   // +0x0C
-    s32 m_frame;     // +0x10
-    u32 m_duration;  // +0x14
-    u8 m_done;       // +0x18
-};
-
-struct BtlFloatTrack : public BtlFloatTrackBase {
-    BtlFloatTrack(const f32 &start, const f32 &end, u32 duration) : BtlFloatTrackBase(start, end, duration) {}
-    virtual ~BtlFloatTrack();
-    virtual void Step();
+// The final class of Unk_Vec3FloatTrackBase that the view's tasks build (vtable 0x000E60C4, 0x1c bytes).
+struct BtlFloatTrack : Unk_Vec3FloatTrackBase {
+    BtlFloatTrack(const f32 &from, const f32 &to, u32 frames) : Unk_Vec3FloatTrackBase(&from, &to, frames) {}
+    virtual const Unk_StepValue *Step();
 };
 
 // What Unk_DllBattle_Actor::vf21 fills: a position and a scale.
