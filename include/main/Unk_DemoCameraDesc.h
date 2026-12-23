@@ -14,17 +14,9 @@ struct Unk_DemoCameraDesc {
     // the following members from r0: "add r0, r0, #0xc; vstmia", "sub r0, r0, #0x1c; vstr [r0, #0x28]").
     Unk_DemoCameraDesc()
         : m_00(1), m_position(0.0f, 0.0f, 100.0f), m_target(0.0f, 0.0f, 0.0f), m_up(0.0f, 1.0f, 0.0f), m_28(0.0f),
-          m_2c(0.0f, 0.0f, 0.0f)
+          m_2c(0.0f, 0.0f, 0.0f), m_38(0.0f), m_3c(0), m_fovy(0.6597344f), m_aspect(1.6666666f), m_48(240.0f),
+          m_offset(), m_54(1.0f), m_58(10000.0f)
     {
-        m_38 = 0.0f;
-        m_3c = 0;
-        m_48 = 240.0f;
-        m_offset.x = 0.0f;
-        m_fovy = 0.6597344f;
-        m_aspect = 1.6666666f;
-        m_offset.y = 0.0f;
-        m_54 = 1.0f;
-        m_58 = 10000.0f;
         m_5c = 0;
         m_60 = 0;
         m_64 = 0;
@@ -45,7 +37,13 @@ struct Unk_DemoCameraDesc {
     f32 m_fovy;
     f32 m_aspect;
     f32 m_48;
-    Vec2f m_offset;     // g6t1978: 0x00393FFC copies both words from a Vec2f argument
+    // zeroed as floats by the default constructor (an integer zero would be "str r7", the game has "vstr s16")
+    struct Offset : public Vec2f {
+        Offset() {
+            x = 0.0f;
+            y = 0.0f;
+        }
+    } m_offset;       // g6t1978: 0x00393FFC copies both words from a Vec2f argument
     f32 m_54;
     f32 m_58;
     u8 m_5c;
