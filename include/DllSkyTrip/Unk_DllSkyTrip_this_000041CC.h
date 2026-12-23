@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLSKYTRIP_THIS_000041CC_H
 
 #include "types.h"
-#include "Vec3.h"
+#include "MathTypes.h"
 #include "proto/sub_DllSkyTrip_0000751C.h"
 
 // A SkyTrip model controller: slot 61 (+0xf4) polls whether animation number "which" has finished.
@@ -70,6 +70,28 @@ struct SkyTripModelCtl {
     virtual void vf59();
     virtual void vf60();
     virtual bool IsAnimDone(u32 which);
+
+    u8 unk_4[0xe0];
+    u32 m_E4;    // bit 2 cleared when a new matrix is written
+    u8 unk_E8[0x18];
+    Mtx34 m_100;
+
+    __forceinline void SetRotation(const Mtx33f &r) {
+        u32 &flags = m_E4;
+        m_100.m[0][0] = r.m[0][0];
+        m_100.m[0][1] = r.m[0][1];
+        m_100.m[0][2] = r.m[0][2];
+        m_100.m[0][3] = 0.0f;
+        m_100.m[1][0] = r.m[1][0];
+        m_100.m[1][1] = r.m[1][1];
+        m_100.m[1][2] = r.m[1][2];
+        m_100.m[1][3] = 0.0f;
+        m_100.m[2][0] = r.m[2][0];
+        m_100.m[2][1] = r.m[2][1];
+        m_100.m[2][2] = r.m[2][2];
+        m_100.m[2][3] = 0.0f;
+        flags &= ~4;
+    }
 };
 
 // module DllSkyTrip; 17 functions pass this pointer to each other unchanged (15 unmatched), no vtable/ctor seed:
@@ -87,24 +109,16 @@ public:
     u32 m_1C;  // 1 fn
     u32 m_20;  // 1 fn
     f32 m_24;  // 10 fn
-    u32 m_28;  // 4 fn
+    f32 m_28;  // 4 fn
     f32 m_2C;  // 1 fn
     f32 m_30;  // 2 fn
     f32 m_34;  // 2 fn
     f32 m_38;  // 8 fn
-    u32 m_3C;  // 1 fn
-    u32 m_40;  // 1 fn
-    u32 m_44;  // 1 fn
-    u32 m_48;  // 1 fn
-    u32 m_4C;  // 1 fn
-    u32 m_50;  // 1 fn
-    u32 m_54;  // 1 fn
-    u32 m_58;  // 1 fn
-    u32 m_5C;  // 1 fn
+    Mtx33f m_3C;  // orientation
     f32 m_60;  // 11 fn
     u32 m_64;  // 2 fn
     f32 m_68;  // 1 fn
-    u8 unk_6C[0xc];
+    Vec3 m_6C;  // up direction
     u8 m_78;  // 1 fn
     u8 unk_79[0xb];
     u8 m_84;  // 6 fn

@@ -9,7 +9,9 @@ typedef long long __attribute__((aligned(4))) Unk_Time_0056B920;
 struct Unk_Record_0056B920 {
     u32 m_0[5];
     Unk_Time_0056B920 m_14;
-    u32 m_1c[4];
+    Unk_Time_0056B920 m_1c;
+    u32 m_24;
+    u32 m_28;          // +0x28: bit 0 read by 0x004E6AF0
     u32 m_2c;           // +0x2c: bit fields read by 0x004E6AE4 / 0x004E6BC8
 };
 
