@@ -27,6 +27,8 @@ struct Unk_DllBox_struct_00000A2C_50 {
     u8 m_534;
     u8 pad_535[35];
     s32 m_558;
+    u8 pad_55C[0x4];
+    s32 m_560;  // +0x560, landlint_m2c owner fold
 };
 
 #endif

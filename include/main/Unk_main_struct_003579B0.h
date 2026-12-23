@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_MAIN_STRUCT_003579B0_H
 
 #include "types.h"
+struct Unk_main_struct_003579B0_7C;
+struct Unk_0014D580;
 
 struct Unk_main_struct_003579B0 {
     void *m_0;  // +0x0, classgrow: game access sites
@@ -32,9 +34,9 @@ struct Unk_main_struct_003579B0 {
     void *m_6c;  // +0x6c, classgrow: game access sites
     u8 m_70;  // +0x70, classgrow: game access sites
     u8 unk_71[0x3];
-    s32 m_74;
+    Unk_0014D580 *m_74;
     void *m_78;  // +0x78, classgrow: game access sites
-    u32 m_7c;  // +0x7c, classgrow: game access sites
+    Unk_main_struct_003579B0_7C *m_7c;  // +0x7c, classgrow: game access sites
     u32 m_80;  // +0x80, classgrow: game access sites
     u32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, classgrow: game access sites

@@ -2,6 +2,8 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030F04_H
 
 #include "types.h"
+struct Unk_DllSangoZukan_vtable_00030F04_18;
+struct Unk_main_Heap;
 
 // Unk_DllSangoZukan_vtable_00030F04 (module DllSangoZukan, as-rev2 vtable): generated from the code of its 17 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -41,11 +43,11 @@ public:
     virtual void vf16();  // slot 16, DllSangoZukan:000289A0
     u8 m_4;  // +0x4, 9 fn
     u8 unk_5[0x3];
-    void *m_8;  // +0x8, 2 fn  // fieldinfer: was u32, 7 fn (asm)
+    Unk_main_Heap *m_8;  // +0x8, 2 fn  // fieldinfer: was u32, 7 fn (asm)
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
     u32 m_14;  // +0x14, 1 fn
-    void *m_18;  // +0x18, 6 fn
+    Unk_DllSangoZukan_vtable_00030F04_18 *m_18;  // +0x18, 6 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // typeinfer: +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn

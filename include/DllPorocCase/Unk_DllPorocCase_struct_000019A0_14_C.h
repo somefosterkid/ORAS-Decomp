@@ -1,0 +1,101 @@
+// shared layout: one object of 0 game functions, fields = the union of their accesses, size = a lower bound (g6t1154 sharedmint)
+#ifndef INCLUDE_UNK_DLLPOROCCASE_STRUCT_000019A0_14_C_H
+#define INCLUDE_UNK_DLLPOROCCASE_STRUCT_000019A0_14_C_H
+
+#include "types.h"
+
+struct Unk_DllPorocCase_struct_000019A0_14_C_13C;
+struct Unk_DllPorocCase_struct_000019A0_14_C_160;
+struct Unk_DllPorocCase_struct_000019A0_14_C_1F0;
+struct Unk_DllPorocCase_struct_000019A0_14_C_2B0;
+
+struct Unk_DllPorocCase_struct_000019A0_14_C {
+    u8 pad_0[0x4];
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+    u8 pad_14[0x2c];
+    u32 m_40;
+    u8 pad_44[0x8];
+    void *m_4c;
+    u32 m_50;
+    u8 pad_54[0x24];
+    u32 m_78;
+    u32 m_7c;
+    u32 m_80;
+    u8 pad_84[0xa5];
+    u8 m_129;
+    u8 pad_12A[0x12];
+    Unk_DllPorocCase_struct_000019A0_14_C_13C *m_13c;
+    u8 pad_140[0x4];
+    u32 m_144;
+    u8 m_148;
+    u8 pad_149[0xf];
+    u32 m_158;
+    u8 pad_15C[0x4];
+    Unk_DllPorocCase_struct_000019A0_14_C_160 *m_160;
+    void *m_164;
+    u32 m_168;
+    u32 m_16c;
+    u32 m_170;
+    u32 m_174;
+    u8 pad_178[0x78];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_1f0;
+    u8 pad_1F4[0x8];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_1fc;
+    u8 pad_200[0x8];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_208;
+    u32 m_20c;
+    u32 m_210;
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_214;
+    u8 pad_218[0x8];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_220;
+    u8 pad_224[0x8];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_22c;
+    u8 pad_230[0x8];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_238;
+    u8 pad_23C[0x8];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_244;
+    u8 pad_248[0x8];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_250;
+    u8 pad_254[0x8];
+    Unk_DllPorocCase_struct_000019A0_14_C_1F0 *m_25c;
+    u32 m_260;
+    u32 m_264;
+    u32 m_268;
+    u8 m_26c;
+    u8 m_26d;
+    u8 m_26e;
+    u8 m_26f;
+    u8 pad_270[0xc];
+    u32 m_27c;
+    u32 m_280;
+    u32 m_284;
+    u8 m_288;
+    u8 m_289;
+    u8 m_28a;
+    u8 pad_28B[0x1];
+    u32 m_28c;
+    u32 m_290;
+    u8 pad_294[0x1c];
+    Unk_DllPorocCase_struct_000019A0_14_C_2B0 *m_2b0;
+    void *m_2b4;
+    u32 m_2b8;
+    u32 m_2bc;
+    f32 m_2c0;
+    u8 pad_2C4[0x10];
+    u32 m_2d4;
+    u32 m_2d8;
+    u8 pad_2DC[0xc];
+    u32 m_2e8;
+    u8 pad_2EC[0x4];
+    u32 m_2f0;
+    u8 pad_2F4[0x4];
+    u32 m_2f8;
+    u8 m_2fc;
+    u8 pad_2FD[0x9];
+    u8 m_306;
+};
+
+#endif
