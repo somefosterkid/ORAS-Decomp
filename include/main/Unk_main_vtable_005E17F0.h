@@ -68,7 +68,7 @@ public:
     void sub_00493448(const void* data);   // slot 7
     bool sub_00493AB8(const void* data);   // slot 8
 
-    void sub_004932B8(u32 a, u32 b);   // code.bin:004932B8
+    void sub_004932B8(const Unk_main_005E1940_Arg* a, u32 b);   // code.bin:004932B8
     Unk_main_005E1940_Device* GetDevice();
 
     void sub_004926F8(void* arg, u32 flag, u32 extra);   // slot 13
