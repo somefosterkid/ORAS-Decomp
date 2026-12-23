@@ -124,9 +124,4 @@ inline void FieldSpawnAdvance(FieldPoolState* pool, u32 type)
     }
 }
 
-inline s64 FieldSpawnTickToNs(s64 t)
-{
-    return t * 3 + (t >> 32) * 0xBAD34AEELL + (s64)(((u64)(u32)t * 0xBAD34AEEULL) >> 32);
-}
-
 #endif
