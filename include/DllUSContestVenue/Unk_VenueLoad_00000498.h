@@ -28,10 +28,11 @@ struct Unk_VenueRecord {
     u8 m_2;
     u8 m_3;
     u32 m_4;
-    u8 pad_8[0x1a];
+    u64 m_8; // 64-bit: from the alignment of the record on the stack
+    u8 pad_10[0x12];
     u8 m_22;
     u8 m_23;
-    u8 pad_24[8];
+    u8 pad_24[4];
 };
 struct Unk_VenueCreateArg {
     u16 m_0;
@@ -41,19 +42,7 @@ struct Unk_VenueCreateArg {
     u32 m_8;
 };
 struct Unk_VenueLoadReq {
-    Unk_VenueLoadReq(s32 id)
-    {
-        m_0 = 0x10;
-        m_4 = id;
-        m_8 = 0;
-        m_c = 0;
-        m_10 = 0;
-        m_14 = 0;
-        m_18 = 0;
-        m_1c.m_0 = 0;
-        m_1c.m_4 = 0;
-        m_1c.m_8 = 0;
-    }
+    Unk_VenueLoadReq() : m_0(0x10), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0) { m_1c.m_0 = 0; m_1c.m_4 = 0; m_1c.m_8 = 0; }
     u8 m_0;
     s32 m_4;
     u32 m_8;
