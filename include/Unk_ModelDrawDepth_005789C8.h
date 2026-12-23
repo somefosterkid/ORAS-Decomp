@@ -58,20 +58,32 @@ __forceinline f32 ClampDepth_005418D4(f32 depth) {
 __forceinline f32 ModelDepth_005418D4(Unk_main_vtable_005DBC74 *model, const Unk_DrawView_005418D4 *view) {
     Vec3Init pos(model->m_8c[0][3], model->m_8c[1][3], model->m_8c[2][3]);
     sub_001452D4(&pos.x, &view->m_148[0][0], &pos.x);
-    f32 z = view->m_1a8[2][0] * pos.x + view->m_1a8[2][1] * pos.y + view->m_1a8[2][2] * pos.z + view->m_1a8[2][3];
-    f32 w = view->m_1a8[3][0] * pos.x + view->m_1a8[3][1] * pos.y + view->m_1a8[3][2] * pos.z + view->m_1a8[3][3];
+    const f32 (*m)[4] = view->m_1a8;
+    f32 zx = m[2][0] * pos.x + m[2][3];
+    f32 wx = m[3][0] * pos.x + m[3][3];
+    f32 z = m[2][1] * pos.y + m[2][2] * pos.z + zx;
+    f32 w = m[3][1] * pos.y + m[3][2] * pos.z + wx;
     return ClampDepth_005418D4(-z / w);
 }
 
+__forceinline void GetModelMeshes_005789C8(Unk_main_vtable_005DBC74 *model, ResPtr<ResMeshData> *&begin, ResPtr<ResMeshData> *&end) {
+    begin = static_cast<ResPtr<ResMeshData> *>(model->m_170);
+    end = model->m_MeshesEnd;
+    if (begin == end) {
+        ResModelData *res = static_cast<ResModelData *>(model->m_8);
+        begin = ResOffset<ResPtr<ResMeshData> >(&res->m_MeshesOffset);
+        end = begin + res->m_MeshesCount;
+    }
+}
 template <bool kCall> struct Unk_RangeOf_005418D4 {
-    static __forceinline Unk_MeshRange_005418D4 Get(Unk_main_vtable_005DBC74 *model, ResModelData *res) {
+    static __forceinline Unk_MeshRange_005418D4 Get(Unk_main_vtable_005DBC74 *model) {
         Unk_MeshRange_005418D4 range;
-        GetMeshes(model, res, range.m_Begin, range.m_End);
+        GetModelMeshes_005789C8(model, range.m_Begin, range.m_End);
         return range;
     }
 };
 template <> struct Unk_RangeOf_005418D4<true> {
-    static __forceinline Unk_MeshRange_005418D4 Get(Unk_main_vtable_005DBC74 *model, ResModelData *) {
+    static __forceinline Unk_MeshRange_005418D4 Get(Unk_main_vtable_005DBC74 *model) {
         return sub_main_00313118(model);
     }
 };
@@ -80,14 +92,20 @@ template <bool kSkinned> __forceinline void DrawDepthMesh_005418D4(Unk_DepthMesh
     ResMeshData *mesh = entry.Get();
     if (sub_main_00313158(meshes.m_0, mesh)) {
         u8 layer = GetLayer(meshes.m_0, mesh);
-        f32 depth = layer ? meshes.m_10 :
-            kSkinned ? sub_main_0056D414(reinterpret_cast<Unk_DrawMeshes_005418D4 *>(&meshes), mesh, meshes.m_C) :
-            sub_main_002EACAC(meshes.m_4->Shape(mesh->m_ShapeIndex)->BoundingBox()->m_Center, meshes.m_0->m_8c, meshes.m_C);
+        f32 depth = !layer ?
+            (kSkinned ? sub_main_0056D414(reinterpret_cast<Unk_DrawMeshes_005418D4 *>(&meshes), mesh, meshes.m_C) :
+             sub_main_002EACAC(meshes.m_4->Shape(mesh->m_ShapeIndex)->BoundingBox()->m_Center, meshes.m_0->m_8c, meshes.m_C)) :
+            meshes.m_10;
         Unk_DrawKey_005418D4 key(mesh, meshes.m_0);
         sub_main_00541498(meshes.m_8, &key, layer, meshes.m_14.m_0, depth);
     }
 }
 
+template <bool kSkinned> __forceinline void DrawDepthRange_005418D4(ResPtr<ResMeshData> *it, ResPtr<ResMeshData> *end, Unk_DepthMeshes_005418D4 meshes) {
+    for (; it != end; ++it) {
+        DrawDepthMesh_005418D4<kSkinned>(meshes, *it);
+    }
+}
 template <bool kRangeCall, class Visitor> __forceinline void DrawDepthModel_005418D4(Visitor &visitor, Unk_main_vtable_005DBC74 *model) {
     Unk_main_vtable_005DB66C *skinned = nw::ut::DynamicCast<Unk_main_vtable_005DB66C>(model);
     if (skinned) {
@@ -102,22 +120,14 @@ template <bool kRangeCall, class Visitor> __forceinline void DrawDepthModel_0054
         }
         sub_main_00145214(model, visitor.m_C->m_148, nw::ut::CheckFlag<u32>(skinned->m_220->m_8->m_28, 1));
         u8 force = visitor.m_10.m_0 | static_cast<u8>(model->m_1f4);
-        ResModelData *res = static_cast<ResModelData *>(skinned->m_8);
-        Unk_MeshRange_005418D4 range = Unk_RangeOf_005418D4<kRangeCall>::Get(skinned, res);
-        Unk_DepthMeshes_005418D4 meshes(skinned, res, visitor.m_8, visitor.m_C, ModelDepth_005418D4(skinned, visitor.m_C), force);
-        for (ResPtr<ResMeshData> *it = range.m_Begin; it != range.m_End; ++it) {
-            DrawDepthMesh_005418D4<true>(meshes, *it);
-        }
+        Unk_MeshRange_005418D4 range = Unk_RangeOf_005418D4<kRangeCall>::Get(skinned);
+        DrawDepthRange_005418D4<true>(range.m_Begin, range.m_End, Unk_DepthMeshes_005418D4(skinned, static_cast<ResModelData *>(skinned->m_8), visitor.m_8, visitor.m_C, ModelDepth_005418D4(skinned, visitor.m_C), force));
     } else {
         sub_main_00145214(model, visitor.m_C->m_148, false);
         u8 particle = Unk_IsExactly_005418D4<Unk_main_vtable_005DB604>(model) ? visitor.m_10.m_1 : visitor.m_10.m_0;
         u8 force = static_cast<u8>(model->m_1f4) | particle;
-        ResModelData *res = static_cast<ResModelData *>(model->m_8);
-        Unk_MeshRange_005418D4 range = Unk_RangeOf_005418D4<kRangeCall>::Get(model, res);
-        Unk_DepthMeshes_005418D4 meshes(model, res, visitor.m_8, visitor.m_C, ModelDepth_005418D4(model, visitor.m_C), force);
-        for (ResPtr<ResMeshData> *it = range.m_Begin; it != range.m_End; ++it) {
-            DrawDepthMesh_005418D4<false>(meshes, *it);
-        }
+        Unk_MeshRange_005418D4 range = Unk_RangeOf_005418D4<kRangeCall>::Get(model);
+        DrawDepthRange_005418D4<false>(range.m_Begin, range.m_End, Unk_DepthMeshes_005418D4(model, static_cast<ResModelData *>(model->m_8), visitor.m_8, visitor.m_C, ModelDepth_005418D4(model, visitor.m_C), force));
     }
 }
 
