@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_main_003BD310(s32 a0);
+struct Unk_main_struct_002BC9E4;
+
+extern "C" Unk_main_struct_002BC9E4 *sub_main_003BD310(Unk_main_struct_002BC9E4 *a0);
 
 #endif

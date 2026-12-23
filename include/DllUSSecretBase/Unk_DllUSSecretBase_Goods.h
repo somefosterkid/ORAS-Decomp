@@ -17,6 +17,7 @@ struct Unk_SBOwner1;
 class Unk_sub_00374E7C {
 public:
     Unk_sub_00374E7C();
+    ~Unk_sub_00374E7C();
     u8 unk_0[0x4c];
 };
 

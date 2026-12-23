@@ -39,13 +39,17 @@ struct Unk_DllStatus_vtable_000113BC_Touch {
 };
 
 struct Unk_DllStatus_vtable_000113BC_Child68 : Unk_DllStatus_vtable_000113BC_Poly {
+    typedef bool (Unk_DllStatus_vtable_000113BC_Child68::*Callback)();
     u8 unk_5[0x53];
     void* m_58;  // +0x58
     u32 m_5c;  // +0x5c
-    u8 unk_60[0x10];
+    void* m_60;  // +0x60
+    u8 unk_64[0xc];
     Unk_DllStatus_vtable_000113BC_Touch m_70;  // +0x70
     bool m_a0;  // +0xa0
-    u8 unk_a1[0x7b];
+    u8 unk_a1[0x6f];
+    Callback m_110;  // +0x110: pending action, replaced once it returns true
+    u8 unk_118[0x4];
     bool m_11c;  // +0x11c
 };
 
@@ -86,8 +90,7 @@ public:
     u8 m_7c;  // typeinfer: +0x7c, 4 fn
     u8 unk_7D[0x3];
     Unk_DllStatus_vtable_000113BC_Callback m_80;  // +0x80: the current state (table DllStatus:00010000)
-    u32 m_88;  // typeinfer: +0x88, 3 fn
-    u32 m_8c;  // typeinfer: +0x8c, 3 fn
+    Unk_DllStatus_vtable_000113BC_Callback m_88;  // +0x88: the state to return to
     u32 m_90;  // +0x90, 1 fn
     u8 unk_94[0x38];
     void * m_cc;  // typeinfer: +0xcc, 1 fn

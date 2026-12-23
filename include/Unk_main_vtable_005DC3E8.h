@@ -50,7 +50,9 @@ public:
     s8 m_9a;  // +0x9a, classgrow: game access sites
     u8 unk_9B[0x3];
     u8 m_9e;  // +0x9e, classgrow: game access sites
-    u8 unk_9F[0x1d];
+    u8 unk_9F[0xd];
+    u32 m_ac;  // +0xac, item id
+    u8 unk_B0[0xc];
     u32 m_bc;  // +0xbc, classgrow: game access sites
     u32 m_c0;  // +0xc0, classgrow: game access sites
     f32 m_c4;  // +0xc4, classgrow: game access sites
@@ -78,10 +80,13 @@ public:
     u8 unk_2A18[0x8];
     u32 m_2a20;  // +0x2a20, 1 fn
     u32 m_2a24;  // +0x2a24, 1 fn
-    u8 unk_2A28[0x204];
+    u8 unk_2A28[0x4];
+    char m_2a2c[0x200];  // +0x2a2c, stream file path
     u16 m_2c2c;  // fieldinfer: +0x2c2c, 3 fn (draft)
     u8 m_2c2e;  // +0x2c2e, 2 fn
+    u32 m_2c30;  // +0x2c30
+    u32 m_2c34;  // +0x2c34
 };
 
-// 32-bit layout: at least 0x2c2f bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2c38 bytes (highest member seen); allocation sites disagree or are absent
 #endif

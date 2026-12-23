@@ -7,7 +7,15 @@
 struct Unk_DllNuts_Words3 { s32 a, b, c; };
 struct Unk_DllNuts_Floats8 { f32 v[8]; };
 struct Unk_DllNuts_Rec2C { Unk_DllNuts_Floats8 f; Unk_DllNuts_Words3 w; };
-struct Unk_DllNuts_0000E400 { u8 m_00[0x48]; Unk_DllNuts_Rec2C m_48; };
+struct Unk_DllNuts_Frames3 { f32 v[3]; };  // start frame of each of the three models' bounce
+struct Unk_DllNuts_Frames4 { f32 v[4]; };  // frame of the cry by screen mode
+struct Unk_DllNuts_0000E400 {
+    u8 m_00[0x48];
+    Unk_DllNuts_Rec2C m_48;
+    Unk_DllNuts_Frames3 m_74;
+    Unk_DllNuts_Frames4 m_80;
+};
+extern const u8 data_DllNuts_00009000[];  // animation id by screen mode
 extern Unk_DllNuts_0000E400 data_DllNuts_0000E400;
 
 #endif

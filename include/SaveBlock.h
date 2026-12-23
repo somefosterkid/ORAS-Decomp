@@ -17,6 +17,7 @@ struct SaveBlock {
     u64 m_flagB;  // +0x10
     u32 m_magic;  // +0x18: 0x42454546 when filled, 0 when empty
     SaveBlockEntry m_entries[0x3A];  // +0x1C
+    u64 m_trash;  // +0x1F0: the value m_flagB had before the last renewal (log: "SecureValue:trash")
 };
 
 // a source object of the save data: two virtual getters at +0xC / +0x10

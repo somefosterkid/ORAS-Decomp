@@ -25,6 +25,7 @@ class ParticleContext {
 public:
     // what Create reads of its builder
     struct Description {
+        Description() : m_HasArrays(true), m_SetCount(1000), m_EmitterCount(1000), m_HasSecond(false) {}
         u8 m_HasArrays;     // +0x00
         s32 m_SetCount;     // +0x04
         s32 m_EmitterCount; // +0x08

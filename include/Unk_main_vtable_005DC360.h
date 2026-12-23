@@ -8,14 +8,15 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 class Unk_SlotCall;
+class Unk_main_vtable_005DC1FC;
+struct Unk_SoundFileHook;
 
 struct Unk_main_vtable_005DC360 {
     virtual ~Unk_main_vtable_005DC360();   // slots 0 and 1
     virtual void vf2(u32 a1, u32 a2, u32 a3);
     virtual void vf3(u32 a1, u32 a2);
 
-    u8 m_4;   // +0x4 [ldr,ldrb]
-    u8 unk_5[0x3];
+    Unk_main_vtable_005DC1FC *m_4;   // +0x4 [ldr,ldrb]
     u32 m_8;   // +0x8 [ldr]
     u32 m_c;   // +0xc [str]
     u32 m_10;   // +0x10 [str]
@@ -61,7 +62,7 @@ struct Unk_main_vtable_005DC360 {
     u32 m_c8;  // fieldinfer: +0xc8, 1 fn (asm)
     u8 unk_CC[0x8];
     u32 m_d4;   // +0xd4 [str]
-    u8 unk_d8[0x18];
+    u8 m_d8[0x18];   // +0xd8, stream buffer pool (address passed on)
     u32 m_f0;   // +0xf0 [str]
     u32 m_f4;  // fieldinfer: +0xf4, 1 fn (asm)
     u32 m_f8;   // +0xf8 [str]
@@ -71,7 +72,7 @@ struct Unk_main_vtable_005DC360 {
     u32 m_108;   // +0x108 [str]
     u32 m_10c;   // +0x10c [str]
     Unk_SlotCall *m_110;   // +0x110 [str]  // fieldinfer: was u32, 3 fn (asm)
-    void *m_114;   // +0x114 [str]  // fieldinfer: was u32, 4 fn (asm)
+    Unk_SoundFileHook *m_114;   // +0x114 [str]  // external file opener
 };
 
 #endif

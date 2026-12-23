@@ -14,6 +14,13 @@ struct Unk_QuadVertex {
     f32 m_24[3];
 };
 
+// Two opposite corners of an axis-aligned box, 16 bytes apart (the box drawer 0x003A2E2C).
+struct Unk_QuadBox {
+    Vec3 m_min;
+    f32 m_c;
+    Vec3 m_max;
+};
+
 struct Unk_QuadCameraData {
     u8 m_0[0x540];
     Mtx44 m_proj;   // +0x540

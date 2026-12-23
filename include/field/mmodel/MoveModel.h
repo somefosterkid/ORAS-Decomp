@@ -27,14 +27,19 @@ struct Unk_MoveModel_Link89C {
 };
 
 // the 0x2C-byte floor probe held twice by the model (0x003F23D4 copies the new one over the old one member by member)
+// a 0x2C orientation record as the move model stores it (0x003F1A58, 0x003F8E7C): eight floats, then a vector
 struct Unk_MoveModel_Probe {
-    f32 m_0[2];                  // +0x00
-    f32 m_8;                     // +0x08
-    struct { f32 v[7]; } m_c;    // +0x0C
-    f32 m_28;                    // +0x28
+    f32 m_0[8];                  // +0x00
+    Vec3 m_20;                   // +0x20
 };
 
 // the object behind MoveModelBase::ptr_8a0: +0x7C is the id its queries take (0x003EF460 / 0x003F23D4)
+struct Unk_GameDataRef3F0E34;
+struct Unk_MoveModel_Owner8B4 {
+    u8 unk_0[4];
+    Unk_GameDataRef3F0E34* m_4;  // +0x04
+};
+
 struct Unk_MoveModel_Target8A0 {
     u8 unk_0[0x7C];
     s32 m_7c;                    // +0x7C
@@ -64,7 +69,8 @@ public:
     u8 pad_4c[0x0C];             // +0x4C..+0x57
     u8 unk_58;                   // +0x58: written by 0x003F1C20
     u8 unk_59;                   // +0x59: callback table index (<0x17) in 0x003F1C20
-    u8 pad_5a[0x36];             // +0x5A..+0x8F
+    u8 pad_5a[0xA];              // +0x5A..+0x63
+    Unk_MoveModel_Probe sub_64;  // +0x64..+0x8F (written by 0x003F8E7C)
     Unk_MoveModel_Probe sub_90;  // +0x90..+0xBB (used in 0x003F1C54)
     Unk_MoveModel_Probe sub_bc;  // +0xBC..+0xE7 (used in 0x003F1644)
     u16 unk_e8;                  // +0xE8: checked == 1 in 0x003F1BD8 / 0x003F48BC
@@ -117,7 +123,8 @@ public:
 class MoveModel : public MoveModelBase {
 public:
     virtual f32 vf1();           // 0x004E4194
-    u8 pad_8b4[0xB8];            // +0x8B4..+0x96B
+    Unk_MoveModel_Owner8B4* ptr_8b4;  // +0x8B4: leads to the game data (0x003F8E7C)
+    u8 pad_8b8[0xB4];            // +0x8B8..+0x96B
     u8 sub_96c[0xAC];            // +0x96C..+0xA17 (Unk_DrawWork passed to iface_a18 vtable slots)
     DrawCodeBase* iface_a18;     // +0xA18: borrowed field::mmodel::DrawCodeBase* (DllField .bss+0x87C)
     u8 pad_a1c[0x94];            // +0xA1C..+0xAAF (includes 4x0x20 subarray at +0xA30)

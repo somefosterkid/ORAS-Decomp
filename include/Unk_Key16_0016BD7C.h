@@ -13,6 +13,7 @@ struct Unk_Key16_0016BD7C {
 
     Unk_Key16_0016BD7C() {}
     explicit Unk_Key16_0016BD7C(u64 id) : m_0(0), m_8(id) {}
+    void Set(u32 word, u64 id) { m_0 = word; m_8 = id; }
 };
 
 #endif

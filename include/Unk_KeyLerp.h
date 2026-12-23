@@ -40,7 +40,8 @@ struct Unk_KeyAnim : Unk_KeyRange {
     u8 m_entry;   // +d
 };
 
-typedef void (*Unk_KeyAnimFn)(Unk_KeyAnim *anim, f32 t);
+// the samplers return the value at t
+typedef f32 (*Unk_KeyAnimFn)(Unk_KeyAnim *anim, f32 t);
 extern "C" Unk_KeyAnimFn const data_0061730C[][8];
 
 struct Unk_KeyLerp4 : Unk_KeyRange {

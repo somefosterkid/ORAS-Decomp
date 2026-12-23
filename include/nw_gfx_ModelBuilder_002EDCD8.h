@@ -6,6 +6,7 @@
 #include "nw_gfx_Model_g6t888.h"
 #include "nw_gfx_ResGraphicsFile_g6t921.h"
 #include "Unk_main_vtable_005E0F20.h"
+#include "Unk_ModelBuilder_002F6678.h"
 
 // The builder of an nw::gfx::Model as its callers fill it on the stack (layout from the stores before the
 // call to v1.4 0x002EDCD8; member names are guesses).
@@ -23,22 +24,6 @@ struct Unk_ModelBuilder_002EDCD8 {
     Unk_ModelBuilder_002EDCD8()
         : m_IsFixedSizeMemory(true), m_8(0), m_C(0), m_BufferOption(0), m_SharedSkeleton(0), m_SharedMaterial(0),
           m_1C(1), m_20(0), m_24(true) {}
-};
-
-// the builder of the model with a skeleton (stores before the call to v1.4 0x002F6678)
-struct Unk_ModelBuilder_002F6678 {
-    bool m_IsFixedSizeMemory;
-    bool m_1;
-    s32 m_4;
-    s32 m_8;
-    s32 m_C;
-    u32 m_BufferOption;
-    nw::gfx::SceneObject *m_SharedSkeleton;
-    nw::gfx::SceneObject *m_SharedMaterial;
-    Unk_Shared_0038827C *m_1C;
-    Unk_ModelBuilder_002F6678()
-        : m_IsFixedSizeMemory(true), m_1(true), m_4(0), m_8(0), m_C(1), m_BufferOption(0), m_SharedSkeleton(0),
-          m_SharedMaterial(0), m_1C(0) {}
 };
 
 extern "C" nw::gfx::SceneObject *sub_main_002F6678(Unk_ModelBuilder_002F6678 *builder, u32 parent, const void *resource,
