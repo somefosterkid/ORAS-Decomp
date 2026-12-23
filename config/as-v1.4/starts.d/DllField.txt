@@ -10,6 +10,7 @@ DllField 00016100  # scope g6t893 as:btail,mparent,prev or:btail,mparent,prev
 DllField 0001DEE4  # scope g6t893 as:prev,push or:prev,push
 DllField 0001E110  # scope g6t893 as:prev,push or:prev,push
 DllField 0002050C  # scope g6t893 as:btail,prev,push or:btail,prev,push
+DllField 00021AE4  # scope g6t893 as:prev,ptr or:prev,ptr
 DllField 00021B20  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 DllField 00025350  # scope g6t893 as:prev,push or:prev,push
 DllField 0002C1B8  # scope g6t893 as:btail,prev,push or:btail,prev,push
