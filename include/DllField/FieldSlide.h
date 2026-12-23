@@ -69,14 +69,14 @@ struct FieldSlideFuncs {
     FieldSlideStep m_34;     // +0x34
 };
 
-extern "C" const FieldSlideFuncs data_DllField_00141690;
+extern "C" FieldSlideFuncs data_DllField_00141690;
 extern "C" const FieldSlideConst data_DllField_000F1000;
 extern "C" Vec3 data_DllField_00000048;      // saved by 0x00002EC8, restored by 0x00000C68
 extern "C" Vec3 data_DllField_00000054;      // saved by 0x00003F88, restored by 0x00000C70
 extern "C" Vec3 data_DllField_00000060;      // saved position
 
 extern "C" const Vec3 *sub_DllField_00000B78(u8 dir);
-extern "C" void sub_DllField_00000B80(Vec3 *out, const Mtx34 *m, const Vec3 *v);
+extern "C" void sub_DllField_00000B80(Vec3 *out, const Mtx33f *m, const Vec3 *v);
 extern "C" u8 sub_DllField_00000B88(const Vec3 *v);
 extern "C" void sub_DllField_00000C68(void *model, const Vec3 *v);
 extern "C" void sub_DllField_00000C70(void *model, const Vec3 *v);
@@ -84,12 +84,12 @@ extern "C" void sub_DllField_00000E50(const Vec3 *v, u8 *dir);
 extern "C" bool sub_DllField_00000E80(void *model, u32 mask);
 extern "C" void sub_DllField_00001F98(void *model, const Vec3 *pos);
 extern "C" void sub_DllField_00002EC8(void *model, Vec3 *out);
-extern "C" void sub_DllField_000038B8(void *model, Mtx34 *out);
+extern "C" void sub_DllField_000038B8(void *model, Mtx33f *out);
 extern "C" void sub_DllField_000038E8(void *model, Vec3 *pos);
 extern "C" void sub_DllField_00003F88(void *model, Vec3 *out);
 extern "C" void *sub_DllField_00062C58(FieldSlide *self, FieldSlideOwner *owner, void *model, u8 dir, f32 len,
                                        const Vec3 *way, void **surface, FieldSlideCtx *ctx, Vec3 *normal, s32 a,
                                        u32 *found, FieldSlideOrder *order, Vec3 *reflected);
 extern "C" void sub_DllField_0008F9DC(void *model, const Vec3 *way, Vec3 *out);
-extern "C" void sub_DllField_0008FA40(Mtx34 *out, const Mtx34 *in);
+extern "C" void sub_DllField_0008FA40(Mtx33f *out, const Mtx33f *in);
 extern "C" void sub_DllField_00090314(FieldSlideCtx *ctx, u32 a, FieldSlideOwnerData *data);
