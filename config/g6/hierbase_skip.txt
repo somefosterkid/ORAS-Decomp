@@ -5,3 +5,7 @@ Unk_DllPuzzle_vtable_0000F458
 # g6t925 12-19: best drafts got worse (D1/D0 drafts call the base dtor by hand; m_74 at the interface offset is used by 2 drafts)
 Unk_DllCommWaitVtable_0000115C
 Unk_DllGts_vtable_00020780
+# g6t1346 12-22: kept drafts DllWazaOboe 25E4, 4484, 48F8 use the members that move into the base
+Unk_DllWazaOboe_vtable_0000797C
+Unk_DllWazaOboe_vtable_000079AC
+Unk_DllWazaOboe_vtable_00007A08

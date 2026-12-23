@@ -75,6 +75,53 @@
 "secondary": [],
 "vtable": "00015C9C"
 },
+"Unk_DllBag_vtable_00015CC8": {
+"ancestors": [
+"app::ui::UITouchBarView",
+"app::ui::UITouchBarListener",
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCC80",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UITouchBarView",
+"virtual": false,
+"vtable": "code.bin:005DCA90"
+},
+{
+"cls": null,
+"off": 132,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBag",
+"rtti": "app::bag::TouchBar",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllBag:00015D10"
+},
+{
+"nslot": 3,
+"off": 132,
+"thunks": 0,
+"vtable": "DllBag:00015D34"
+}
+],
+"vtable": "00015CC8"
+},
 "Unk_DllBag_vtable_00015D48": {
 "ancestors": [],
 "bases": [],
@@ -2580,6 +2627,45 @@
 "secondary": [],
 "vtable": "00002394"
 },
+"Unk_DllBattlePartySelectVtable_000023C0": {
+"ancestors": [
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::ui::UIInputListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattlePartySelect",
+"rtti": "app::battle_party_select::ViewWork",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllBattlePartySelect:00002408"
+}
+],
+"vtable": "000023C0"
+},
 "Unk_DllBattlePartySelectVtable_0000242C": {
 "ancestors": [],
 "bases": [],
@@ -2871,6 +2957,43 @@
 "secondary": [],
 "vtable": "0000FE68"
 },
+"Unk_DllBattleVideoPlayer_vtable_0000FE78": {
+"ancestors": [
+"gflnet::nex::NexDataStoreClientListener",
+"netapp::validation::PokemonValidationListener"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "gflnet::nex::NexDataStoreClientListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 4,
+"public": true,
+"rtti": "netapp::validation::PokemonValidationListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattleVideoPlayer",
+"rtti": "app::battle_video_player::MainSystem",
+"secondary": [
+{
+"nslot": 4,
+"off": 4,
+"thunks": 0,
+"vtable": "DllBattleVideoPlayer:0000FECC"
+}
+],
+"vtable": "0000FE78"
+},
 "Unk_DllBattleVideoPlayer_vtable_0000FEE4": {
 "ancestors": [
 "gamesystem::GameProc",
@@ -2894,6 +3017,53 @@
 "rtti": "app::battle_video_player::Proc",
 "secondary": [],
 "vtable": "0000FEE4"
+},
+"Unk_DllBattleVideoPlayer_vtable_0000FF10": {
+"ancestors": [
+"app::ui::UITouchBarView",
+"app::ui::UITouchBarListener",
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCC80",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UITouchBarView",
+"virtual": false,
+"vtable": "code.bin:005DCA90"
+},
+{
+"cls": null,
+"off": 132,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattleVideoPlayer",
+"rtti": "app::battle_video_player::TouchBar",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllBattleVideoPlayer:0000FF58"
+},
+{
+"nslot": 3,
+"off": 132,
+"thunks": 0,
+"vtable": "DllBattleVideoPlayer:0000FF7C"
+}
+],
+"vtable": "0000FF10"
 },
 "Unk_DllBattleVideoPlayer_vtable_0000FF90": {
 "ancestors": [],
@@ -3326,6 +3496,43 @@
 "secondary": [],
 "vtable": "000E51D8"
 },
+"Unk_DllBattle_vtable_000E52C4": {
+"ancestors": [
+"btl::BtlvUiWork",
+"print::MsgCallback"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "btl::BtlvUiWork",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 12,
+"public": true,
+"rtti": "print::MsgCallback",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::BtlvUiMsgWin",
+"secondary": [
+{
+"nslot": 1,
+"off": 12,
+"thunks": 0,
+"vtable": "DllBattle:000E52C4"
+}
+],
+"vtable": "000E52A0"
+},
 "Unk_DllBattle_vtable_000E52F4": {
 "ancestors": [
 "btl::BtlvUiWork"
@@ -3743,7 +3950,7 @@
 ],
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -3757,6 +3964,45 @@
 "rtti": "btl::app::IWazaSelect",
 "secondary": [],
 "vtable": "000E5AC0"
+},
+"Unk_DllBattle_vtable_000E5B10": {
+"ancestors": [
+"btl::app::IActionSelect",
+"btl::app::BallIcon",
+"btl::app::AppBase",
+"app::util::LytUtil"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "btl::app::IActionSelect",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": "Unk_DllBattle_vtable_000E5EAC",
+"off": 256,
+"public": true,
+"rtti": "btl::app::BallIcon",
+"virtual": false,
+"vtable": "DllBattle:000E5E88"
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::app::ActionSelect",
+"secondary": [
+{
+"nslot": 2,
+"off": 256,
+"thunks": 0,
+"vtable": "DllBattle:000E5B18"
+}
+],
+"vtable": "000E5AEC"
 },
 "Unk_DllBattle_vtable_000E5B4C": {
 "ancestors": [],
@@ -3883,6 +4129,285 @@
 "secondary": [],
 "vtable": "000E5BC8"
 },
+"Unk_DllBattle_vtable_000E5C10": {
+"ancestors": [
+"btl::app::IWazaSelect",
+"btl::app::BallIcon",
+"app::tool::ButtonManager::IButtonCallback",
+"btl::app::AppBase",
+"app::util::LytUtil"
+],
+"bases": [
+{
+"cls": "Unk_DllBattle_vtable_000E5AE4",
+"off": 0,
+"public": true,
+"rtti": "btl::app::IWazaSelect",
+"virtual": false,
+"vtable": "DllBattle:000E5AC0"
+},
+{
+"cls": "Unk_DllBattle_vtable_000E5EAC",
+"off": 232,
+"public": true,
+"rtti": "btl::app::BallIcon",
+"virtual": false,
+"vtable": "DllBattle:000E5E88"
+},
+{
+"cls": null,
+"off": 240,
+"public": true,
+"rtti": "app::tool::ButtonManager::IButtonCallback",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::app::SingleWazaSelect",
+"secondary": [
+{
+"nslot": 2,
+"off": 232,
+"thunks": 0,
+"vtable": "DllBattle:000E5C1C"
+},
+{
+"nslot": 5,
+"off": 240,
+"thunks": 0,
+"vtable": "DllBattle:000E5C2C"
+}
+],
+"vtable": "000E5BEC"
+},
+"Unk_DllBattle_vtable_000E5C6C": {
+"ancestors": [
+"btl::app::ITargetSelect",
+"btl::app::BallIcon",
+"btl::app::AppBase",
+"app::util::LytUtil"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "btl::app::ITargetSelect",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": "Unk_DllBattle_vtable_000E5EAC",
+"off": 220,
+"public": true,
+"rtti": "btl::app::BallIcon",
+"virtual": false,
+"vtable": "DllBattle:000E5E88"
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::app::TargetSelect1vs5",
+"secondary": [
+{
+"nslot": 2,
+"off": 220,
+"thunks": 0,
+"vtable": "DllBattle:000E5C7C"
+}
+],
+"vtable": "000E5C48"
+},
+"Unk_DllBattle_vtable_000E5CB0": {
+"ancestors": [
+"btl::app::ITargetSelect",
+"btl::app::BallIcon",
+"btl::app::AppBase",
+"app::util::LytUtil"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "btl::app::ITargetSelect",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": "Unk_DllBattle_vtable_000E5EAC",
+"off": 220,
+"public": true,
+"rtti": "btl::app::BallIcon",
+"virtual": false,
+"vtable": "DllBattle:000E5E88"
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::app::TargetSelect2vs2",
+"secondary": [
+{
+"nslot": 2,
+"off": 220,
+"thunks": 0,
+"vtable": "DllBattle:000E5CC0"
+}
+],
+"vtable": "000E5C8C"
+},
+"Unk_DllBattle_vtable_000E5CF4": {
+"ancestors": [
+"btl::app::ITargetSelect",
+"btl::app::BallIcon",
+"btl::app::AppBase",
+"app::util::LytUtil"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "btl::app::ITargetSelect",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": "Unk_DllBattle_vtable_000E5EAC",
+"off": 220,
+"public": true,
+"rtti": "btl::app::BallIcon",
+"virtual": false,
+"vtable": "DllBattle:000E5E88"
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::app::TargetSelect3vs3",
+"secondary": [
+{
+"nslot": 2,
+"off": 220,
+"thunks": 0,
+"vtable": "DllBattle:000E5D04"
+}
+],
+"vtable": "000E5CD0"
+},
+"Unk_DllBattle_vtable_000E5D38": {
+"ancestors": [
+"btl::app::IWazaSelect",
+"btl::app::BallIcon",
+"app::tool::ButtonManager::IButtonCallback",
+"btl::app::AppBase",
+"app::util::LytUtil"
+],
+"bases": [
+{
+"cls": "Unk_DllBattle_vtable_000E5AE4",
+"off": 0,
+"public": true,
+"rtti": "btl::app::IWazaSelect",
+"virtual": false,
+"vtable": "DllBattle:000E5AC0"
+},
+{
+"cls": "Unk_DllBattle_vtable_000E5EAC",
+"off": 232,
+"public": true,
+"rtti": "btl::app::BallIcon",
+"virtual": false,
+"vtable": "DllBattle:000E5E88"
+},
+{
+"cls": null,
+"off": 240,
+"public": true,
+"rtti": "app::tool::ButtonManager::IButtonCallback",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::app::TripleWazaSelect",
+"secondary": [
+{
+"nslot": 2,
+"off": 232,
+"thunks": 0,
+"vtable": "DllBattle:000E5D44"
+},
+{
+"nslot": 5,
+"off": 240,
+"thunks": 0,
+"vtable": "DllBattle:000E5D54"
+}
+],
+"vtable": "000E5D14"
+},
+"Unk_DllBattle_vtable_000E5D94": {
+"ancestors": [
+"btl::app::IWazaSelect",
+"btl::app::BallIcon",
+"app::tool::ButtonManager::IButtonCallback",
+"btl::app::AppBase",
+"app::util::LytUtil"
+],
+"bases": [
+{
+"cls": "Unk_DllBattle_vtable_000E5AE4",
+"off": 0,
+"public": true,
+"rtti": "btl::app::IWazaSelect",
+"virtual": false,
+"vtable": "DllBattle:000E5AC0"
+},
+{
+"cls": "Unk_DllBattle_vtable_000E5EAC",
+"off": 232,
+"public": true,
+"rtti": "btl::app::BallIcon",
+"virtual": false,
+"vtable": "DllBattle:000E5E88"
+},
+{
+"cls": null,
+"off": 240,
+"public": true,
+"rtti": "app::tool::ButtonManager::IButtonCallback",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::app::RotationWazaSelect",
+"secondary": [
+{
+"nslot": 2,
+"off": 232,
+"thunks": 0,
+"vtable": "DllBattle:000E5DA0"
+},
+{
+"nslot": 5,
+"off": 240,
+"thunks": 0,
+"vtable": "DllBattle:000E5DB0"
+}
+],
+"vtable": "000E5D70"
+},
 "Unk_DllBattle_vtable_000E5DF0": {
 "ancestors": [
 "btl::app::IWazaInfo",
@@ -3949,6 +4474,27 @@
 "rtti": "btl::app::YesNo",
 "secondary": [],
 "vtable": "000E5E44"
+},
+"Unk_DllBattle_vtable_000E5E8C": {
+"ancestors": [
+"app::util::LytUtil"
+],
+"bases": [
+{
+"cls": null,
+"off": 4,
+"public": true,
+"rtti": "app::util::LytUtil",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBattle",
+"rtti": "btl::app::AppBase",
+"secondary": [],
+"vtable": "000E5E68"
 },
 "Unk_DllBattle_vtable_000E5EAC": {
 "ancestors": [],
@@ -4105,7 +4651,7 @@
 ],
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -4439,6 +4985,53 @@
 "secondary": [],
 "vtable": "000068DC"
 },
+"Unk_DllBoxSearch_vtable_00006908": {
+"ancestors": [
+"app::ui::UITouchBarView",
+"app::ui::UITouchBarListener",
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCC80",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UITouchBarView",
+"virtual": false,
+"vtable": "code.bin:005DCA90"
+},
+{
+"cls": null,
+"off": 132,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBoxSearch",
+"rtti": "app::box_search::TouchBar",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllBoxSearch:00006950"
+},
+{
+"nslot": 3,
+"off": 132,
+"thunks": 0,
+"vtable": "DllBoxSearch:00006974"
+}
+],
+"vtable": "00006908"
+},
 "Unk_DllBoxSearch_vtable_00006988": {
 "ancestors": [],
 "bases": [],
@@ -4472,6 +5065,53 @@
 "rtti": "app::box::Proc",
 "secondary": [],
 "vtable": "0002637C"
+},
+"Unk_DllBox_vtable_000263A8": {
+"ancestors": [
+"app::ui::UITouchBarView",
+"app::ui::UITouchBarListener",
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCC80",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UITouchBarView",
+"virtual": false,
+"vtable": "code.bin:005DCA90"
+},
+{
+"cls": null,
+"off": 132,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllBox",
+"rtti": "app::box::TouchBar",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllBox:000263F0"
+},
+{
+"nslot": 3,
+"off": 132,
+"thunks": 0,
+"vtable": "DllBox:00026414"
+}
+],
+"vtable": "000263A8"
 },
 "Unk_DllBox_vtable_00026428": {
 "ancestors": [],
@@ -5025,6 +5665,45 @@
 "secondary": [],
 "vtable": "000032A8"
 },
+"Unk_DllContestPhoto_vtable_000032C8": {
+"ancestors": [
+"app::ui::UIView",
+"app::tool::PaneList::CallBack",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::tool::PaneList::CallBack",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllContestPhoto",
+"rtti": "contest::photo::View_Lower",
+"secondary": [
+{
+"nslot": 4,
+"off": 116,
+"thunks": 0,
+"vtable": "DllContestPhoto:00003310"
+}
+],
+"vtable": "000032C8"
+},
 "Unk_DllContestPhoto_vtable_00003328": {
 "ancestors": [
 "app::ui::UIView",
@@ -5072,6 +5751,44 @@
 "rtti": "contest::photo::View_Root",
 "secondary": [],
 "vtable": "00003360"
+},
+"Unk_DllContestPhoto_vtable_00003398": {
+"ancestors": [
+"gamesystem::GameProc",
+"contest::photo::View_Lower::SaveInterface",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+},
+{
+"cls": null,
+"off": 32,
+"public": true,
+"rtti": "contest::photo::View_Lower::SaveInterface",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllContestPhoto",
+"rtti": "contest::PhotoProc",
+"secondary": [
+{
+"nslot": 3,
+"off": 32,
+"thunks": 0,
+"vtable": "DllContestPhoto:000033D0"
+}
+],
+"vtable": "00003398"
 },
 "Unk_DllContestResultVtable_000044F0": {
 "ancestors": [],
@@ -5577,6 +6294,53 @@
 "rtti": "app::dendou_pc::Proc",
 "secondary": [],
 "vtable": "00004290"
+},
+"Unk_DllDendouPC_vtable_000042BC": {
+"ancestors": [
+"app::ui::UITouchBarView",
+"app::ui::UITouchBarListener",
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCC80",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UITouchBarView",
+"virtual": false,
+"vtable": "code.bin:005DCA90"
+},
+{
+"cls": null,
+"off": 132,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllDendouPC",
+"rtti": "app::dendou_pc::TouchBar",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllDendouPC:00004304"
+},
+{
+"nslot": 3,
+"off": 132,
+"thunks": 0,
+"vtable": "DllDendouPC:00004328"
+}
+],
+"vtable": "000042BC"
 },
 "Unk_DllDendouPC_vtable_0000433C": {
 "ancestors": [],
@@ -18557,6 +19321,43 @@
 "secondary": [],
 "vtable": "00003340"
 },
+"Unk_DllFriendEntry_vtable_00003360": {
+"ancestors": [
+"app::ui::UIInputListener",
+"gflnet::friends::FriendAddListener"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIInputListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 4,
+"public": true,
+"rtti": "gflnet::friends::FriendAddListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllFriendEntry",
+"rtti": "netapp::friend_entry::MainSystem",
+"secondary": [
+{
+"nslot": 1,
+"off": 4,
+"thunks": 0,
+"vtable": "DllFriendEntry:00003390"
+}
+],
+"vtable": "00003360"
+},
 "Unk_DllFriendEntry_vtable_0000339C": {
 "ancestors": [
 "app::ui::UIView",
@@ -18909,6 +19710,29 @@
 }
 ],
 "vtable": "0000AAD8"
+},
+"Unk_DllGiftVtable_0000AB30": {
+"ancestors": [
+"app::ui::UIView",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllGift",
+"rtti": "netapp::gift::WonderGiftView",
+"secondary": [],
+"vtable": "0000AB30"
 },
 "Unk_DllGts_vtable_00020008": {
 "ancestors": [
@@ -23199,6 +24023,83 @@
 "secondary": [],
 "vtable": "00003478"
 },
+"Unk_DllPhotoSaverSecretBase_vtable_000032D0": {
+"ancestors": [
+"gamesystem::GameProc",
+"app::PhotoSaverViewLower::SaveInterface",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+},
+{
+"cls": null,
+"off": 32,
+"public": true,
+"rtti": "app::PhotoSaverViewLower::SaveInterface",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllPhotoSaverSecretBase",
+"rtti": "app::PhotoSaverProc",
+"secondary": [
+{
+"nslot": 3,
+"off": 32,
+"thunks": 0,
+"vtable": "DllPhotoSaverSecretBase:0000330C"
+}
+],
+"vtable": "000032D0"
+},
+"Unk_DllPhotoSaverSecretBase_vtable_00003320": {
+"ancestors": [
+"app::ui::UIView",
+"app::tool::PaneList::CallBack",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::tool::PaneList::CallBack",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllPhotoSaverSecretBase",
+"rtti": "app::PhotoSaverViewLower",
+"secondary": [
+{
+"nslot": 4,
+"off": 116,
+"thunks": 0,
+"vtable": "DllPhotoSaverSecretBase:0000337C"
+}
+],
+"vtable": "00003320"
+},
 "Unk_DllPhotoSaverSecretBase_vtable_00003394": {
 "ancestors": [
 "app::ui::UIView",
@@ -23231,7 +24132,7 @@
 ],
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllPhotoSaverSecretBase_vtable_000032D0",
 "off": 0,
 "public": true,
 "rtti": "app::PhotoSaverProc",
@@ -23263,7 +24164,7 @@
 ],
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllPhotoSaverSecretBase_vtable_00003320",
 "off": 0,
 "public": true,
 "rtti": "app::PhotoSaverViewLower",
@@ -24530,6 +25431,144 @@
 "secondary": [],
 "vtable": "00010CB8"
 },
+"Unk_DllPssAssistPower_vtable_00004560": {
+"ancestors": [
+"app::pss::assist_power::PssAssistPowerUIListener",
+"xy_system::event::SystemEventListener"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "app::pss::assist_power::PssAssistPowerUIListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 4,
+"public": true,
+"rtti": "xy_system::event::SystemEventListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllPssAssistPower",
+"rtti": "app::pss::assist_power::MainSystem",
+"secondary": [
+{
+"nslot": 8,
+"off": 4,
+"thunks": 0,
+"vtable": "DllPssAssistPower:00004584"
+}
+],
+"vtable": "00004560"
+},
+"Unk_DllPssAssistPower_vtable_000045D8": {
+"ancestors": [
+"app::ui::UITouchBarView",
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCC80",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UITouchBarView",
+"virtual": false,
+"vtable": "code.bin:005DCA90"
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllPssAssistPower",
+"rtti": "app::pss::assist_power::Touchbar",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllPssAssistPower:0000461C"
+}
+],
+"vtable": "000045D8"
+},
+"Unk_DllPssAssistPower_vtable_00004640": {
+"ancestors": [
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UITouchBarListener",
+"app::tool::PaneList::CallBack",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::ui::UIInputListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 120,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 124,
+"public": true,
+"rtti": "app::tool::PaneList::CallBack",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllPssAssistPower",
+"rtti": "app::pss::assist_power::ViewWork",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllPssAssistPower:00004698"
+},
+{
+"nslot": 3,
+"off": 120,
+"thunks": 0,
+"vtable": "DllPssAssistPower:000046BC"
+},
+{
+"nslot": 4,
+"off": 124,
+"thunks": 0,
+"vtable": "DllPssAssistPower:000046D0"
+}
+],
+"vtable": "00004640"
+},
 "Unk_DllPssAssistPower_vtable_000046E8": {
 "ancestors": [],
 "bases": [],
@@ -24562,6 +25601,45 @@
 "rtti": "app::pss::pss_charamenu::MainSystem",
 "secondary": [],
 "vtable": "000042BC"
+},
+"Unk_DllPssCharaMenu_vtable_000042F4": {
+"ancestors": [
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::ui::UIInputListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllPssCharaMenu",
+"rtti": "app::pss::pss_charamenu::GraphicWork",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllPssCharaMenu:0000433C"
+}
+],
+"vtable": "000042F4"
 },
 "Unk_DllPssCharaMenu_vtable_00004360": {
 "ancestors": [
@@ -24672,6 +25750,28 @@
 }
 ],
 "vtable": "0000236C"
+},
+"Unk_DllPssConfig_vtable_000023D4": {
+"ancestors": [
+"gamesystem::GameProc",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllPssConfig",
+"rtti": "app::pss::pss_config::Proc",
+"secondary": [],
+"vtable": "000023D4"
 },
 "Unk_DllPssConfig_vtable_00002400": {
 "ancestors": [],
@@ -24799,6 +25899,104 @@
 "secondary": [],
 "vtable": "000033D0"
 },
+"Unk_DllPssIconSelectVtable_000044C8": {
+"ancestors": [
+"app::pss::pss_icon_select::PssIconSelectMenuUIListener",
+"xy_system::event::SystemEventListener"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "app::pss::pss_icon_select::PssIconSelectMenuUIListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 4,
+"public": true,
+"rtti": "xy_system::event::SystemEventListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllPssIconSelect",
+"rtti": "app::pss::pss_icon_select::MainSystem",
+"secondary": [
+{
+"nslot": 8,
+"off": 4,
+"thunks": 0,
+"vtable": "DllPssIconSelect:000044F0"
+}
+],
+"vtable": "000044C8"
+},
+"Unk_DllPssIconSelectVtable_00004518": {
+"ancestors": [
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::ui::UIInputListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllPssIconSelect",
+"rtti": "app::pss::pss_icon_select::GraphicWork",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllPssIconSelect:0000455C"
+}
+],
+"vtable": "00004518"
+},
+"Unk_DllPssIconSelectVtable_00004580": {
+"ancestors": [
+"gamesystem::GameProc",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllPssIconSelect",
+"rtti": "app::pss::pss_icon_select::Proc",
+"secondary": [],
+"vtable": "00004580"
+},
 "Unk_DllPssIconSelectVtable_000045AC": {
 "ancestors": [],
 "bases": [],
@@ -24905,6 +26103,27 @@
 "secondary": [],
 "vtable": "000034AC"
 },
+"Unk_DllPssMessageWindow_vtable_0000224C": {
+"ancestors": [
+"app::pss::pss_message_window::PssMessageWindowUIListener"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "app::pss::pss_message_window::PssMessageWindowUIListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllPssMessageWindow",
+"rtti": "app::pss::pss_message_window::MainSystem",
+"secondary": [],
+"vtable": "0000224C"
+},
 "Unk_DllPssMessageWindow_vtable_00002264": {
 "ancestors": [
 "app::ui::UIView",
@@ -24945,6 +26164,28 @@
 }
 ],
 "vtable": "00002264"
+},
+"Unk_DllPssMessageWindow_vtable_000022CC": {
+"ancestors": [
+"gamesystem::GameProc",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllPssMessageWindow",
+"rtti": "app::pss::pss_message_window::Proc",
+"secondary": [],
+"vtable": "000022CC"
 },
 "Unk_DllPssMessageWindow_vtable_000022F8": {
 "ancestors": [],
@@ -25634,6 +26875,70 @@
 "secondary": [],
 "vtable": "00008320"
 },
+"Unk_DllSangoIntro_vtable_00008330": {
+"ancestors": [
+"zk_util::WaitFlowBase"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "zk_util::WaitFlowBase",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllSangoIntro",
+"rtti": "app::sango_intro::IntroSeq",
+"secondary": [],
+"vtable": "00008330"
+},
+"Unk_DllSangoIntro_vtable_0000837C": {
+"ancestors": [
+"zk_util::WaitFlowBase"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "zk_util::WaitFlowBase",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllSangoIntro",
+"rtti": "app::sango_intro::IntroNavi",
+"secondary": [],
+"vtable": "0000837C"
+},
+"Unk_DllSangoIntro_vtable_000083C8": {
+"ancestors": [
+"gamesystem::GameProc",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllSangoIntro",
+"rtti": "app::sango_intro::IntroProc",
+"secondary": [],
+"vtable": "000083C8"
+},
 "Unk_DllSangoIntro_vtable_000083F4": {
 "ancestors": [],
 "bases": [],
@@ -25977,6 +27282,53 @@
 "rtti": "app::sango_zukan::ZukanSearchThread",
 "secondary": [],
 "vtable": "00030D00"
+},
+"Unk_DllSangoZukan_vtable_00030D20": {
+"ancestors": [
+"app::ui::UITouchBarView",
+"app::ui::UITouchBarListener",
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCC80",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UITouchBarView",
+"virtual": false,
+"vtable": "code.bin:005DCA90"
+},
+{
+"cls": null,
+"off": 132,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllSangoZukan",
+"rtti": "app::sango_zukan::ZukanTouchBarView",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllSangoZukan:00030D74"
+},
+{
+"nslot": 3,
+"off": 132,
+"thunks": 0,
+"vtable": "DllSangoZukan:00030D98"
+}
+],
+"vtable": "00030D20"
 },
 "Unk_DllSangoZukan_vtable_00030DAC": {
 "ancestors": [
@@ -26555,6 +27907,27 @@
 "secondary": [],
 "vtable": "000312C8"
 },
+"Unk_DllSecretBaseQR_vtable_000054A0": {
+"ancestors": [
+"nn::crypto::PublicKeyContextBase"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "nn::crypto::PublicKeyContextBase",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllSecretBaseQR",
+"rtti": "nn::crypto::RsaContext",
+"secondary": [],
+"vtable": "000054A0"
+},
 "Unk_DllSecretBaseQR_vtable_000054B8": {
 "ancestors": [],
 "bases": [],
@@ -26673,6 +28046,26 @@
 }
 ],
 "vtable": "00005558"
+},
+"Unk_DllSequence_vtable_00017790": {
+"ancestors": [],
+"bases": [],
+"ctor_bases": [],
+"kind": "class",
+"module": "DllSequence",
+"rtti": "xy_system::DrawUtil::H3dShaderChangeFn",
+"secondary": [],
+"vtable": "00017790"
+},
+"Unk_DllSequence_vtable_000177A0": {
+"ancestors": [],
+"bases": [],
+"ctor_bases": [],
+"kind": "class",
+"module": "DllSequence",
+"rtti": "xy_system::DrawUtil::H3dToonShadeChangeFn",
+"secondary": [],
+"vtable": "000177A0"
 },
 "Unk_DllSequence_vtable_000177B0": {
 "ancestors": [
@@ -29790,6 +31183,53 @@
 "secondary": [],
 "vtable": "00006AF0"
 },
+"Unk_DllSparringMenu_vtable_00006B1C": {
+"ancestors": [
+"app::ui::UITouchBarView",
+"app::ui::UITouchBarListener",
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCC80",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UITouchBarView",
+"virtual": false,
+"vtable": "code.bin:005DCA90"
+},
+{
+"cls": null,
+"off": 132,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllSparringMenu",
+"rtti": "app::sparring_menu::TouchBar",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllSparringMenu:00006B68"
+},
+{
+"nslot": 3,
+"off": 132,
+"thunks": 0,
+"vtable": "DllSparringMenu:00006B8C"
+}
+],
+"vtable": "00006B1C"
+},
 "Unk_DllSparringMenu_vtable_00006BA0": {
 "ancestors": [],
 "bases": [],
@@ -31027,6 +32467,48 @@
 "secondary": [],
 "vtable": "0001F184"
 },
+"Unk_DllTitle_vtable_0001F1E0": {
+"ancestors": [
+"nn::fs::IInputStream",
+"nn::fs::detail::FileBase",
+"N2nn4util11ADLFireWall11NonCopyableINS_2fs15FileInputStreamEEE",
+"nn::fs::IPositionable",
+"nn::fs::detail::FileBaseImpl",
+"N2nn4util11ADLFireWall11NonCopyableINS_2fs6detail12FileBaseImplEEE"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "nn::fs::IInputStream",
+"virtual": false,
+"vtable": "DllTitle:0001E954"
+},
+{
+"cls": null,
+"off": 4,
+"public": true,
+"rtti": "nn::fs::detail::FileBase",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 0,
+"public": false,
+"rtti": "N2nn4util11ADLFireWall11NonCopyableINS_2fs15FileInputStreamEEE",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllTitle",
+"rtti": "nn::fs::FileInputStream",
+"secondary": [],
+"vtable": "0001F1E0"
+},
 "Unk_DllTitle_vtable_0001F218": {
 "ancestors": [],
 "bases": [],
@@ -31955,6 +33437,75 @@
 "secondary": [],
 "vtable": "0000DB94"
 },
+"Unk_DllTradelistVtable_0000DBBC": {
+"ancestors": [
+"app::ui::UIView",
+"app::ui::UIInputListener",
+"app::ui::UITouchBarListener",
+"app::tool::BoxPokeModelListener",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::ui::UIInputListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 120,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 124,
+"public": true,
+"rtti": "app::tool::BoxPokeModelListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllTradelist",
+"rtti": "netapp::tradelist::GraphicWork",
+"secondary": [
+{
+"nslot": 7,
+"off": 116,
+"thunks": 0,
+"vtable": "DllTradelist:0000DC14"
+},
+{
+"nslot": 3,
+"off": 120,
+"thunks": 0,
+"vtable": "DllTradelist:0000DC38"
+},
+{
+"nslot": 5,
+"off": 124,
+"thunks": 0,
+"vtable": "DllTradelist:0000DC4C"
+}
+],
+"vtable": "0000DBBC"
+},
 "Unk_DllTradelistVtable_0000DC68": {
 "ancestors": [
 "netapp::validation::PokemonValidationListener"
@@ -32043,6 +33594,44 @@
 "rtti": "app::trainercase::TrainerViewController",
 "secondary": [],
 "vtable": "00004620"
+},
+"Unk_DllTrainerCase_vtable_0000465C": {
+"ancestors": [
+"gamesystem::GameProc",
+"app::util::Heap",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+},
+{
+"cls": "Unk_main_vtable_005DD490",
+"off": 32,
+"public": true,
+"rtti": "app::util::Heap",
+"virtual": false,
+"vtable": "code.bin:005DD2A0"
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllTrainerCase",
+"rtti": "app::trainercase::Proc",
+"secondary": [
+{
+"nslot": 2,
+"off": 32,
+"thunks": 0,
+"vtable": "DllTrainerCase:00004688"
+}
+],
+"vtable": "0000465C"
 },
 "Unk_DllTrainerCase_vtable_00004698": {
 "ancestors": [
@@ -32184,6 +33773,49 @@
 "rtti": "gfl::proc::BaseProcess",
 "secondary": [],
 "vtable": "000047CC"
+},
+"Unk_DllTrainingAppManager_vtable_000010A4": {
+"ancestors": [
+"xynet::XyNetInterface"
+],
+"bases": [
+{
+"cls": null,
+"off": 0,
+"public": true,
+"rtti": "xynet::XyNetInterface",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllTrainingAppManager",
+"rtti": "app::sparring::SparringNet",
+"secondary": [],
+"vtable": "000010A4"
+},
+"Unk_DllTrainingAppManager_vtable_000010C0": {
+"ancestors": [
+"gamesystem::GameProc",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+}
+],
+"ctor_bases": [],
+"kind": "si",
+"module": "DllTrainingAppManager",
+"rtti": "app::training::app_manager::Proc",
+"secondary": [],
+"vtable": "000010C0"
 },
 "Unk_DllTrainingAppManager_vtable_000010EC": {
 "ancestors": [],
@@ -34034,6 +35666,60 @@
 "secondary": [],
 "vtable": "00013304"
 },
+"Unk_DllUSSecretBase_vtable_00013314": {
+"ancestors": [
+"app::ui::UIView",
+"app::tool::PaneList::CallBack",
+"print::MsgCallback",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::tool::PaneList::CallBack",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 120,
+"public": true,
+"rtti": "print::MsgCallback",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllUSSecretBase",
+"rtti": "field::secret_base::SecretBaseView",
+"secondary": [
+{
+"nslot": 4,
+"off": 116,
+"thunks": 0,
+"vtable": "DllUSSecretBase:00013360"
+},
+{
+"nslot": 1,
+"off": 120,
+"thunks": 0,
+"vtable": "DllUSSecretBase:00013378"
+}
+],
+"vtable": "00013314"
+},
 "Unk_DllUSSecretBase_vtable_00013384": {
 "ancestors": [
 "field::CCameraGameTargetInterface"
@@ -34528,6 +36214,128 @@
 "secondary": [],
 "vtable": "000069F8"
 },
+"Unk_DllWazaOmoidashi_vtable_00006A30": {
+"ancestors": [
+"gamesystem::GameProc",
+"app::util::Heap",
+"app::wazaomoidashi::LowerViewListener",
+"gfl::proc::BaseProcess"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005D4794",
+"off": 0,
+"public": true,
+"rtti": "gamesystem::GameProc",
+"virtual": false,
+"vtable": "code.bin:005D45A4"
+},
+{
+"cls": "Unk_main_vtable_005DD490",
+"off": 32,
+"public": true,
+"rtti": "app::util::Heap",
+"virtual": false,
+"vtable": "code.bin:005DD2A0"
+},
+{
+"cls": null,
+"off": 56,
+"public": true,
+"rtti": "app::wazaomoidashi::LowerViewListener",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllWazaOmoidashi",
+"rtti": "app::wazaomoidashi::SelectWazaProc",
+"secondary": [
+{
+"nslot": 2,
+"off": 32,
+"thunks": 0,
+"vtable": "DllWazaOmoidashi:00006A68"
+},
+{
+"nslot": 3,
+"off": 56,
+"thunks": 0,
+"vtable": "DllWazaOmoidashi:00006A78"
+}
+],
+"vtable": "00006A30"
+},
+"Unk_DllWazaOmoidashi_vtable_00006A8C": {
+"ancestors": [
+"app::ui::UIView",
+"app::tool::PaneList::CallBack",
+"app::ui::UITouchBarListener",
+"print::MsgCallback",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::tool::PaneList::CallBack",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 120,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 124,
+"public": true,
+"rtti": "print::MsgCallback",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllWazaOmoidashi",
+"rtti": "app::wazaomoidashi::LowerContestView",
+"secondary": [
+{
+"nslot": 4,
+"off": 116,
+"thunks": 0,
+"vtable": "DllWazaOmoidashi:00006ADC"
+},
+{
+"nslot": 3,
+"off": 120,
+"thunks": 0,
+"vtable": "DllWazaOmoidashi:00006AF4"
+},
+{
+"nslot": 1,
+"off": 124,
+"thunks": 0,
+"vtable": "DllWazaOmoidashi:00006B08"
+}
+],
+"vtable": "00006A8C"
+},
 "Unk_DllWazaOmoidashi_vtable_00006B14": {
 "ancestors": [
 "app::ui::UIView",
@@ -34576,6 +36384,75 @@
 "rtti": "app::wazaomoidashi::Proc",
 "secondary": [],
 "vtable": "00006B4C"
+},
+"Unk_DllWazaOmoidashi_vtable_00006B78": {
+"ancestors": [
+"app::ui::UIView",
+"app::tool::PaneList::CallBack",
+"app::ui::UITouchBarListener",
+"print::MsgCallback",
+"app::ui::UIResponder",
+"app::tool::ButtonManager::IButtonCallback"
+],
+"bases": [
+{
+"cls": "Unk_main_vtable_005DCCE8",
+"off": 0,
+"public": true,
+"rtti": "app::ui::UIView",
+"virtual": false,
+"vtable": "code.bin:005DCAF8"
+},
+{
+"cls": null,
+"off": 116,
+"public": true,
+"rtti": "app::tool::PaneList::CallBack",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 120,
+"public": true,
+"rtti": "app::ui::UITouchBarListener",
+"virtual": false,
+"vtable": null
+},
+{
+"cls": null,
+"off": 124,
+"public": true,
+"rtti": "print::MsgCallback",
+"virtual": false,
+"vtable": null
+}
+],
+"ctor_bases": [],
+"kind": "vmi",
+"module": "DllWazaOmoidashi",
+"rtti": "app::wazaomoidashi::LowerView",
+"secondary": [
+{
+"nslot": 4,
+"off": 116,
+"thunks": 0,
+"vtable": "DllWazaOmoidashi:00006BC8"
+},
+{
+"nslot": 3,
+"off": 120,
+"thunks": 0,
+"vtable": "DllWazaOmoidashi:00006BE0"
+},
+{
+"nslot": 1,
+"off": 124,
+"thunks": 0,
+"vtable": "DllWazaOmoidashi:00006BF4"
+}
+],
+"vtable": "00006B78"
 },
 "Unk_DllWazaOmoidashi_vtable_00006C00": {
 "ancestors": [

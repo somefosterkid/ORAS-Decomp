@@ -1,6 +1,18 @@
 {
+"sub_DllBag_000001E0": [
+0
+],
 "sub_DllBag_000001E8": [
 0
+],
+"sub_DllBag_00000548": [
+0
+],
+"sub_DllBag_00000768": [
+1
+],
+"sub_DllBag_00000770": [
+1
 ],
 "sub_DllBag_0000A608": [
 0
@@ -38,6 +50,9 @@
 "sub_DllBattle_00001668": [
 1
 ],
+"sub_DllBattle_00025F9C": [
+0
+],
 "sub_DllBattle_0004EE28": [
 0
 ],
@@ -59,6 +74,9 @@
 "sub_DllBattle_000501B4": [
 0
 ],
+"sub_DllBattle_00050374": [
+1
+],
 "sub_DllBattle_00050780": [
 0
 ],
@@ -69,6 +87,9 @@
 0
 ],
 "sub_DllBattle_00050AB4": [
+0
+],
+"sub_DllBattle_0005D48C": [
 0
 ],
 "sub_DllBattle_00063DCC": [
@@ -96,10 +117,56 @@
 "sub_DllBattle_00076E3C": [
 1
 ],
+"sub_DllBattle_000C4D28": [
+0
+],
+"sub_DllBox_000001D8": [
+0
+],
+"sub_DllBox_00000348": [
+0
+],
+"sub_DllBox_00000350": [
+0
+],
+"sub_DllBox_00000390": [
+1
+],
+"sub_DllBox_00000398": [
+0
+],
+"sub_DllBox_00000410": [
+0
+],
+"sub_DllContestResult_000002F0": [
+0
+],
+"sub_DllContestResult_00000310": [
+0
+],
+"sub_DllContestResult_00000318": [
+0
+],
+"sub_DllContest_000004B0": [
+0
+],
 "sub_DllField_000001F8": [
 1
 ],
+"sub_DllField_00000208": [
+0,
+3
+],
+"sub_DllField_00000290": [
+2
+],
+"sub_DllField_000004F0": [
+0
+],
 "sub_DllField_00000808": [
+0
+],
+"sub_DllField_000008A0": [
 0
 ],
 "sub_DllField_00000B28": [
@@ -119,13 +186,64 @@
 0,
 1
 ],
+"sub_DllField_00000DC0": [
+0
+],
+"sub_DllField_00000FF0": [
+0
+],
 "sub_DllField_000010B0": [
 0
 ],
 "sub_DllField_000010B8": [
 0
 ],
+"sub_DllField_000010C0": [
+0
+],
+"sub_DllField_000010E0": [
+0
+],
+"sub_DllField_000011B8": [
+0
+],
+"sub_DllField_000011C0": [
+0
+],
+"sub_DllField_00001260": [
+0
+],
+"sub_DllField_000012C8": [
+0
+],
+"sub_DllField_000012D8": [
+0
+],
+"sub_DllField_000012E0": [
+0
+],
+"sub_DllField_000012F0": [
+0
+],
+"sub_DllField_000012F8": [
+0
+],
+"sub_DllField_00001340": [
+0
+],
+"sub_DllField_00001360": [
+0
+],
+"sub_DllField_000013E0": [
+0
+],
 "sub_DllField_00001548": [
+0
+],
+"sub_DllField_000016F0": [
+0
+],
+"sub_DllField_00001768": [
 0
 ],
 "sub_DllField_00001F78": [
@@ -133,32 +251,40 @@
 ],
 "sub_DllField_00001F80": [
 0,
-3
+3,
+2
 ],
 "sub_DllField_00001F88": [
 0
 ],
 "sub_DllField_00001FA0": [
 0,
-3
+3,
+2,
+5
 ],
 "sub_DllField_00001FF8": [
 0,
-3
+3,
+2
 ],
 "sub_DllField_000020E8": [
 0
 ],
 "sub_DllField_00002108": [
 0,
-3
+3,
+2
 ],
 "sub_DllField_00002160": [
 0,
-3
+3,
+2
 ],
 "sub_DllField_00002168": [
-3
+3,
+2,
+5
 ],
 "sub_DllField_00002188": [
 0,
@@ -166,15 +292,27 @@
 ],
 "sub_DllField_000021A8": [
 0,
-3
+3,
+2
 ],
 "sub_DllField_000021B0": [
 0,
-3
+3,
+2,
+5
 ],
 "sub_DllField_000021B8": [
 0,
-3
+3,
+2,
+5
+],
+"sub_DllField_00002278": [
+0,
+1
+],
+"sub_DllField_00002280": [
+1
 ],
 "sub_DllField_00002308": [
 1
@@ -230,6 +368,12 @@
 "sub_DllField_000025D8": [
 0
 ],
+"sub_DllField_000025E0": [
+0
+],
+"sub_DllField_000025F0": [
+0
+],
 "sub_DllField_00002600": [
 0
 ],
@@ -254,6 +398,12 @@
 "sub_DllField_00002638": [
 0
 ],
+"sub_DllField_00002640": [
+0
+],
+"sub_DllField_000026E0": [
+0
+],
 "sub_DllField_000027F0": [
 0
 ],
@@ -265,6 +415,13 @@
 ],
 "sub_DllField_00002A60": [
 0
+],
+"sub_DllField_00002B20": [
+0,
+1
+],
+"sub_DllField_00002B28": [
+1
 ],
 "sub_DllField_00002D10": [
 0
@@ -281,6 +438,15 @@
 "sub_DllField_00003430": [
 0
 ],
+"sub_DllField_00003990": [
+0
+],
+"sub_DllField_00003A00": [
+0
+],
+"sub_DllField_00003FA0": [
+0
+],
 "sub_DllField_00005AD0": [
 1
 ],
@@ -291,6 +457,9 @@
 2
 ],
 "sub_DllField_00082328": [
+0
+],
+"sub_DllField_00087088": [
 0
 ],
 "sub_DllGts_000003E4": [
@@ -305,6 +474,12 @@
 "sub_DllHologramMail_00000CE0": [
 0
 ],
+"sub_DllKawaigariArrange_00000188": [
+0
+],
+"sub_DllKawaigariArrange_00006268": [
+0
+],
 "sub_DllKawaigari_000002E8": [
 0
 ],
@@ -314,10 +489,42 @@
 "sub_DllPssAssistPower_00000370": [
 0
 ],
+"sub_DllSangoZukan_00000210": [
+1
+],
+"sub_DllSangoZukan_00000AC0": [
+0
+],
 "sub_DllSecretBaseQR_00000420": [
 1
 ],
+"sub_DllSequence_00000248": [
+1
+],
+"sub_DllShinkaDemo_000001D0": [
+1
+],
+"sub_DllShinkaDemo_00000238": [
+0
+],
+"sub_DllStatus_00000900": [
+0,
+1
+],
+"sub_DllStatus_00000908": [
+0,
+1
+],
 "sub_DllSubScreenTutorial_00000220": [
+0
+],
+"sub_DllSubScreenTutorial_00000280": [
+0
+],
+"sub_DllSubScreenTutorial_00000288": [
+0
+],
+"sub_DllSubScreenTutorial_00000290": [
 0
 ],
 "sub_DllTitle_00011F84": [
@@ -341,6 +548,9 @@
 "sub_DllUSGymFighting_000001B8": [
 0
 ],
+"sub_DllUSSecretBase_000003D0": [
+0
+],
 "sub_DllUSSecretBase_00008290": [
 0
 ],
@@ -350,6 +560,17 @@
 "sub_DllVSDemo_00000300": [
 1
 ],
+"sub_DllWazaOboe_00000560": [
+0,
+1
+],
+"sub_DllWazaOboe_00000568": [
+0,
+1
+],
+"sub_DllWazaOmoidashi_000003A0": [
+0
+],
 "sub_DllWazaOmoidashi_00000418": [
 0
 ],
@@ -358,6 +579,9 @@
 ],
 "sub_main_001027F0": [
 1
+],
+"sub_main_001088B0": [
+0
 ],
 "sub_main_00108D40": [
 0
@@ -394,7 +618,13 @@
 "sub_main_00141C6C": [
 1
 ],
+"sub_main_001532E0": [
+0
+],
 "sub_main_00153310": [
+0
+],
+"sub_main_00153318": [
 0
 ],
 "sub_main_0015EBB0": [
@@ -427,6 +657,9 @@
 "sub_main_0017A828": [
 1
 ],
+"sub_main_0017A868": [
+2
+],
 "sub_main_0017CECC": [
 0
 ],
@@ -436,6 +669,9 @@
 ],
 "sub_main_0018F378": [
 0
+],
+"sub_main_0019BFA0": [
+2
 ],
 "sub_main_0019C360": [
 0
@@ -520,6 +756,12 @@
 "sub_main_0036BD98": [
 0
 ],
+"sub_main_0039DE78": [
+0
+],
+"sub_main_003AB088": [
+1
+],
 "sub_main_003B2F34": [
 0
 ],
@@ -528,6 +770,15 @@
 ],
 "sub_main_003B3BFC": [
 0
+],
+"sub_main_003B3C7C": [
+0
+],
+"sub_main_003B7B9C": [
+0
+],
+"sub_main_003DB7E0": [
+1
 ],
 "sub_main_003FD1A8": [
 0
@@ -542,7 +793,8 @@
 1
 ],
 "sub_main_0041E8A4": [
-0
+0,
+1
 ],
 "sub_main_0042192C": [
 0
@@ -554,9 +806,34 @@
 0
 ],
 "sub_main_004427AC": [
-0
+0,
+1
 ],
 "sub_main_004427F0": [
+0
+],
+"sub_main_0044BCE0": [
+0
+],
+"sub_main_0044BE98": [
+0
+],
+"sub_main_0044BF7C": [
+0
+],
+"sub_main_0044C0D0": [
+0
+],
+"sub_main_0044C114": [
+0
+],
+"sub_main_0044C330": [
+0
+],
+"sub_main_0044C434": [
+0
+],
+"sub_main_0044C494": [
 0
 ],
 "sub_main_00464B20": [
@@ -567,6 +844,13 @@
 ],
 "sub_main_0046EA30": [
 0
+],
+"sub_main_0047B454": [
+0
+],
+"sub_main_0047D36C": [
+0,
+3
 ],
 "sub_main_0049F820": [
 0
@@ -605,7 +889,19 @@
 0,
 1
 ],
+"sub_main_004D3024": [
+0
+],
+"sub_main_004E43CC": [
+0
+],
 "sub_main_004E6A90": [
+0
+],
+"sub_main_004E6B10": [
+1
+],
+"sub_main_00506390": [
 0
 ]
 }

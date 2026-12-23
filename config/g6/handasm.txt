@@ -344,3 +344,25 @@ DllTitle:0x0000C8E8	dlltitle_filter	entry reads r3,r4,r6,r7,r8,sl before any wri
 0x001BC674	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
 0x001BC688	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
 0x001BC69C	thunk_calleesaved	str lr,[sp,#-4]! ; mov r5/r6,#imm ; bl ; pop {pc}: args in callee-saved r5,r6, never saved (armcc cannot); shape mov.mov.bl
+0x00123920	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123950	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123980	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x001239B0	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x001239E4	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123A28	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123A6C	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123AB0	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123AF8	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123B50	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123BA8	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123C00	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123C5C	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x00123CC8	blockcopy_asm	push {r4,r5,sb,sl,fp} whatever is used, pld between ldm r1!/stm r0! groups: fixed-size copy template armcc cannot emit (g6t1425 listing)
+0x001238AC	blockcopy_asm	push {r4,r5,sb,sl,fp} with ldm r1!/stm r0! (1238AC saves five registers and uses only r2,r3): armcc cannot (g6t1425)
+0x001238C8	blockcopy_asm	push {r4,r5,sb,sl,fp} with ldm r1!/stm r0! (1238AC saves five registers and uses only r2,r3): armcc cannot (g6t1425)
+0x001238E4	blockcopy_asm	push {r4,r5,sb,sl,fp} with ldm r1!/stm r0! (1238AC saves five registers and uses only r2,r3): armcc cannot (g6t1425)
+0x00123900	blockcopy_asm	push {r4,r5,sb,sl,fp} with ldm r1!/stm r0! (1238AC saves five registers and uses only r2,r3): armcc cannot (g6t1425)
+0x00123870	vfp_asm	whole body vstmia r0,{d0-d15}; bx lr: stores registers no C signature supplies (g6t1425)
+0x001236DC	vfp_asm	matrix multiply: vldmia r2!,{s16-s23} with writeback, s24/s25 reloaded alternately between vmla rows, hand-scheduled VFP (g6t1425)
+0x00183EF0	crt_asm	first insn ldr r4,[lr],#4 (reads the word after the caller's bl and returns past it); armcc C cannot read through lr
+0x00184328	crt_asm	C library memmove: subs r3,r0,r1; cmphs r2,r3; bls <memcpy entry>, leaf cases with own bx lr ahead of two separate push/pop blocks, pld [r1,#-0x40]

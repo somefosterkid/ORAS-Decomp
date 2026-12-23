@@ -9665,7 +9665,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPhotoSaverSecretBase_vtable_000032D0",
 "evidence": "vtable",
 "nslot": 13,
 "pbase": "gamesystem::GameProc",
@@ -9696,7 +9696,7 @@
 "app::PhotoSaverProc_SecretBase": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllPhotoSaverSecretBase_vtable_000032D0",
 "off": 0,
 "public": true,
 "rtti": "app::PhotoSaverProc",
@@ -9748,7 +9748,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPhotoSaverSecretBase_vtable_00003320",
 "evidence": "vtable",
 "nslot": 21,
 "pbase": "app::ui::UIView",
@@ -9797,7 +9797,7 @@
 "app::PhotoSaverViewLower_SecretBase": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllPhotoSaverSecretBase_vtable_00003320",
 "off": 0,
 "public": true,
 "rtti": "app::PhotoSaverViewLower",
@@ -9998,7 +9998,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBag_vtable_00015CC8",
 "evidence": "vtable",
 "nslot": 16,
 "pbase": "app::ui::UITouchBarView",
@@ -10284,7 +10284,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattlePartySelectVtable_000023C0",
 "evidence": "vtable",
 "nslot": 16,
 "pbase": "app::ui::UIView",
@@ -10336,7 +10336,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattleVideoPlayer_vtable_0000FE78",
 "evidence": "vtable",
 "nslot": 19,
 "pbase": "gflnet::nex::NexDataStoreClientListener",
@@ -10415,7 +10415,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattleVideoPlayer_vtable_0000FF10",
 "evidence": "vtable",
 "nslot": 16,
 "pbase": "app::ui::UITouchBarView",
@@ -10583,7 +10583,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBox_vtable_000263A8",
 "evidence": "vtable",
 "nslot": 16,
 "pbase": "app::ui::UITouchBarView",
@@ -10642,8 +10642,8 @@
 "app::tool::PaneList::CallBack||fn",
 "app::tool::PaneList::CallBack||fn",
 "app::tool::PaneList::CallBack||fn",
-"||fn",
-"||fn"
+"||D1",
+"||D0"
 ],
 "vtable": "DllBoxSearch:000068BC"
 },
@@ -10691,7 +10691,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBoxSearch_vtable_00006908",
 "evidence": "vtable",
 "nslot": 16,
 "pbase": "app::ui::UITouchBarView",
@@ -11417,7 +11417,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllDendouPC_vtable_000042BC",
 "evidence": "vtable",
 "nslot": 16,
 "pbase": "app::ui::UITouchBarView",
@@ -11766,8 +11766,8 @@
 "nslot": 2,
 "pbase": null,
 "slots": [
-"||fn",
-"||fn"
+"||D1",
+"||D0"
 ],
 "vtable": "DllHeading:00015280"
 },
@@ -12884,8 +12884,8 @@
 "nslot": 2,
 "pbase": null,
 "slots": [
-"||fn",
-"||fn"
+"||D1",
+"||D0"
 ],
 "vtable": "DllNuts:0000E694"
 },
@@ -14523,7 +14523,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssAssistPower_vtable_00004560",
 "evidence": "vtable",
 "nslot": 7,
 "pbase": null,
@@ -14596,7 +14596,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssAssistPower_vtable_000045D8",
 "evidence": "vtable",
 "nslot": 15,
 "pbase": "app::ui::UITouchBarView",
@@ -14661,7 +14661,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssAssistPower_vtable_00004640",
 "evidence": "vtable",
 "nslot": 20,
 "pbase": "app::ui::UIView",
@@ -14839,7 +14839,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssCharaMenu_vtable_000042F4",
 "evidence": "vtable",
 "nslot": 16,
 "pbase": "app::ui::UIView",
@@ -15050,7 +15050,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssConfig_vtable_000023D4",
 "evidence": "vtable",
 "nslot": 9,
 "pbase": "gamesystem::GameProc",
@@ -15227,7 +15227,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssIconSelectVtable_00004518",
 "evidence": "vtable",
 "nslot": 15,
 "pbase": "app::ui::UIView",
@@ -15278,7 +15278,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssIconSelectVtable_000044C8",
 "evidence": "vtable",
 "nslot": 8,
 "pbase": null,
@@ -15316,7 +15316,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssIconSelectVtable_00004580",
 "evidence": "vtable",
 "nslot": 9,
 "pbase": "gamesystem::GameProc",
@@ -15851,7 +15851,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssMessageWindow_vtable_0000224C",
 "evidence": "vtable",
 "nslot": 4,
 "pbase": null,
@@ -15873,7 +15873,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllPssMessageWindow_vtable_000022CC",
 "evidence": "vtable",
 "nslot": 9,
 "pbase": "gamesystem::GameProc",
@@ -17292,8 +17292,8 @@
 "netapp::pgl::PGLConnectorListener||fn",
 "netapp::pgl::PGLConnectorListener||fn",
 "netapp::pgl::PGLConnectorListener||fn",
-"||fn",
-"||fn"
+"||D1",
+"||D0"
 ],
 "vtable": "DllReport:000041EC"
 },
@@ -17346,7 +17346,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllSangoIntro_vtable_0000837C",
 "evidence": "vtable",
 "nslot": 17,
 "pbase": "zk_util::WaitFlowBase",
@@ -17381,7 +17381,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllSangoIntro_vtable_000083C8",
 "evidence": "vtable",
 "nslot": 9,
 "pbase": "gamesystem::GameProc",
@@ -17408,7 +17408,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllSangoIntro_vtable_00008330",
 "evidence": "vtable",
 "nslot": 17,
 "pbase": "zk_util::WaitFlowBase",
@@ -18332,7 +18332,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllSangoZukan_vtable_00030D20",
 "evidence": "vtable",
 "nslot": 19,
 "pbase": "app::ui::UITouchBarView",
@@ -18702,7 +18702,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllTrainingAppManager_vtable_000010A4",
 "evidence": "vtable",
 "nslot": 5,
 "pbase": null,
@@ -18759,7 +18759,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllSparringMenu_vtable_00006B1C",
 "evidence": "vtable",
 "nslot": 17,
 "pbase": "app::ui::UITouchBarView",
@@ -21050,7 +21050,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllTrainerCase_vtable_0000465C",
 "evidence": "vtable",
 "nslot": 9,
 "pbase": "gamesystem::GameProc",
@@ -21229,7 +21229,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllTrainingAppManager_vtable_000010C0",
 "evidence": "vtable",
 "nslot": 9,
 "pbase": "gamesystem::GameProc",
@@ -22231,7 +22231,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllWazaOmoidashi_vtable_00006A8C",
 "evidence": "vtable",
 "nslot": 18,
 "pbase": "app::ui::UIView",
@@ -22304,7 +22304,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllWazaOmoidashi_vtable_00006B78",
 "evidence": "vtable",
 "nslot": 18,
 "pbase": "app::ui::UIView",
@@ -22436,7 +22436,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllWazaOmoidashi_vtable_00006A30",
 "evidence": "vtable",
 "nslot": 12,
 "pbase": "gamesystem::GameProc",
@@ -23619,7 +23619,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E52C4",
 "evidence": "vtable",
 "nslot": 7,
 "pbase": null,
@@ -23808,7 +23808,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5B10",
 "evidence": "vtable",
 "nslot": 9,
 "pbase": null,
@@ -23841,7 +23841,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "evidence": "vtable",
 "nslot": 6,
 "pbase": null,
@@ -23944,7 +23944,7 @@
 "btl::app::IActionSelect": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -23970,7 +23970,7 @@
 "btl::app::ICommandSelect": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -23987,7 +23987,7 @@
 "btl::app::IItemCategory": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24004,7 +24004,7 @@
 "btl::app::IItemInfo": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24021,7 +24021,7 @@
 "btl::app::IItemList": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24038,7 +24038,7 @@
 "btl::app::IPPSelect": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24055,7 +24055,7 @@
 "btl::app::IPokeList": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24081,7 +24081,7 @@
 "btl::app::IPokeStatus": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24098,7 +24098,7 @@
 "btl::app::IPosSelect2": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24115,7 +24115,7 @@
 "btl::app::IPosSelect3": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24132,7 +24132,7 @@
 "btl::app::IRepairCommand": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24149,7 +24149,7 @@
 "btl::app::ITargetSelect": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24166,7 +24166,7 @@
 "btl::app::IWazaInfo": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24183,7 +24183,7 @@
 "btl::app::IWazaList": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24200,7 +24200,7 @@
 "btl::app::IWazaSelect": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24227,7 +24227,7 @@
 "btl::app::IYesNo": {
 "bases": [
 {
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5E8C",
 "off": 0,
 "public": true,
 "rtti": "btl::app::AppBase",
@@ -24491,7 +24491,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5D94",
 "evidence": "vtable",
 "nslot": 10,
 "pbase": "btl::app::IWazaSelect",
@@ -24546,7 +24546,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5C10",
 "evidence": "vtable",
 "nslot": 10,
 "pbase": "btl::app::IWazaSelect",
@@ -24594,7 +24594,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5C6C",
 "evidence": "vtable",
 "nslot": 11,
 "pbase": "btl::app::ITargetSelect",
@@ -24636,7 +24636,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5CB0",
 "evidence": "vtable",
 "nslot": 11,
 "pbase": "btl::app::ITargetSelect",
@@ -24678,7 +24678,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5CF4",
 "evidence": "vtable",
 "nslot": 11,
 "pbase": "btl::app::ITargetSelect",
@@ -24727,7 +24727,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllBattle_vtable_000E5D38",
 "evidence": "vtable",
 "nslot": 10,
 "pbase": "btl::app::IWazaSelect",
@@ -25498,7 +25498,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllContestPhoto_vtable_00003398",
 "evidence": "vtable",
 "nslot": 12,
 "pbase": "gamesystem::GameProc",
@@ -26032,7 +26032,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllContestPhoto_vtable_000032C8",
 "evidence": "vtable",
 "nslot": 16,
 "pbase": "app::ui::UIView",
@@ -40003,7 +40003,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllUSSecretBase_vtable_00013314",
 "evidence": "vtable",
 "nslot": 17,
 "pbase": "app::ui::UIView",
@@ -40059,8 +40059,8 @@
 "app::tool::ButtonManager::IButtonCallback||fn",
 "app::tool::ButtonManager::IButtonCallback||fn",
 "app::tool::ButtonManager::IButtonCallback||fn",
-"||fn",
-"||fn"
+"||D1",
+"||D0"
 ],
 "vtable": "DllField:00107428"
 },
@@ -44236,8 +44236,8 @@
 "nslot": 2,
 "pbase": null,
 "slots": [
-"||fn",
-"||fn"
+"||D1",
+"||D0"
 ],
 "vtable": "code.bin:005DE5FC"
 },
@@ -51052,7 +51052,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllFriendEntry_vtable_00003360",
 "evidence": "vtable",
 "nslot": 10,
 "pbase": "app::ui::UIInputListener",
@@ -51400,7 +51400,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllGiftVtable_0000AB30",
 "evidence": "vtable",
 "nslot": 12,
 "pbase": "app::ui::UIView",
@@ -54383,7 +54383,7 @@
 "virtual": false
 }
 ],
-"cls": null,
+"cls": "Unk_DllTradelistVtable_0000DBBC",
 "evidence": "vtable",
 "nslot": 20,
 "pbase": "app::ui::UIView",

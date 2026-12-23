@@ -5,14 +5,92 @@
 "DllBackGround:660": {
 "0": "Unk_DllBackGround_struct_00000660"
 },
+"DllBag:1013C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:1019C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:101F0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:1025C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:104D4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10718": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:1077C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10864": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10888": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10A0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10C78": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10CB4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10CE0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10EF8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:10F40": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:111D0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:11228": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:1127C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:11388": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:11414": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:114B4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:11758": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:11898": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:11AD8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
 "DllBag:11DC8": {
 "0": "Unk_DllBag_struct_000087AC"
+},
+"DllBag:11E4": {
+"0": "Unk_DllBag_vtable_00015C68"
 },
 "DllBag:11F6C": {
 "0": "Unk_DllBag_struct_000087AC"
 },
 "DllBag:11FF8": {
 "0": "Unk_DllBag_struct_000087AC"
+},
+"DllBag:1200": {
+"0": "Unk_DllBag_vtable_00015C68"
 },
 "DllBag:121BC": {
 "0": "Unk_DllBag_struct_000087AC"
@@ -27,7 +105,11 @@
 "0": "Unk_DllBag_struct_000087AC"
 },
 "DllBag:127D8": {
-"0": "Unk_DllBag_struct_000087AC"
+"0": "Unk_DllBag_struct_000087AC",
+"2": "Unk_main_vtable_005DE8D4"
+},
+"DllBag:1280": {
+"0": "Unk_DllBag_vtable_00015C68"
 },
 "DllBag:12A30": {
 "0": "Unk_DllBag_struct_000087AC"
@@ -59,17 +141,191 @@
 "DllBag:13A30": {
 "0": "Unk_DllBag_struct_000087AC"
 },
+"DllBag:1890": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:1EF0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:2044": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:2158": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:24A4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:255C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:2734": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:2800": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:2930": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:29B4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:2A40": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:2B38": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:32A4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:335C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:37D4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:3978": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:3C14": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:3E50": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:3EC4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:3FA0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:4014": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:4794": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:4964": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:4B18": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:4D40": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:4E88": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:51F0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:57B4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:5810": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:618C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6464": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:66EC": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6838": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6930": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6C1C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6E44": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6F18": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6F58": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:6FC0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:7098": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:7470": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:75D0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:780C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:8038": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:8144": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:8274": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:8284": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:8374": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:842C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:84F0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
 "DllBag:87AC": {
 "0": "Unk_DllBag_struct_000087AC"
+},
+"DllBag:890C": {
+"0": "Unk_DllBag_vtable_00015C68"
 },
 "DllBag:8C58": {
 "0": "Unk_DllBag_struct_000087AC"
 },
+"DllBag:8CF4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:8DEC": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
 "DllBag:8E74": {
 "0": "Unk_DllBag_struct_000087AC"
 },
+"DllBag:90F0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
 "DllBag:9628": {
 "0": "Unk_DllBag_struct_000087AC"
+},
+"DllBag:9C9C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:9D10": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:9D78": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:9DD0": {
+"0": "Unk_DllBag_vtable_00015C68"
 },
 "DllBag:A04C": {
 "0": "Unk_DllBag_struct_000087AC"
@@ -83,11 +339,26 @@
 "DllBag:A710": {
 "0": "Unk_DllBag_struct_000087AC"
 },
+"DllBag:A7BC": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:AAC0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
 "DllBag:AB98": {
 "0": "Unk_DllBag_struct_000087AC"
 },
 "DllBag:AC10": {
 "0": "Unk_DllBag_struct_000087AC"
+},
+"DllBag:AC64": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:ACAC": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:AE28": {
+"0": "Unk_DllBag_vtable_00015C68"
 },
 "DllBag:AFAC": {
 "0": "Unk_DllBag_struct_000087AC"
@@ -95,8 +366,20 @@
 "DllBag:B150": {
 "0": "Unk_DllBag_struct_000087AC"
 },
+"DllBag:B43C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:B4B4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
 "DllBag:B688": {
 "0": "Unk_DllBag_struct_000087AC"
+},
+"DllBag:B6E0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:BCB0": {
+"0": "Unk_DllBag_vtable_00015C68"
 },
 "DllBag:BEFC": {
 "0": "Unk_DllBag_struct_000087AC"
@@ -104,14 +387,125 @@
 "DllBag:BF74": {
 "0": "Unk_DllBag_struct_000087AC"
 },
+"DllBag:BFC8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:C0A0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:C104": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:C7B4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:C824": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:C8C4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
 "DllBag:C990": {
 "0": "Unk_DllBag_struct_000087AC"
 },
 "DllBag:CA08": {
 "0": "Unk_DllBag_struct_000087AC"
 },
+"DllBag:CA88": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
 "DllBag:CC90": {
 "0": "Unk_DllBag_struct_000087AC"
+},
+"DllBag:CF30": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:CFC": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D098": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D12C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D1EC": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D210": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D4B8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D590": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D904": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D9AC": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:D9E8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:DB64": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:E0C": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:E420": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:E788": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:EBD8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:EC0": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:ECF8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:ED78": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:F1F4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:F298": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:F2F4": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:F510": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:F648": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:F7D8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:F98": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:FAD8": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:FC90": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:FCEC": {
+"0": "Unk_DllBag_vtable_00015C68"
+},
+"DllBag:FE78": {
+"0": "Unk_DllBag_vtable_00015C68"
 },
 "DllBattle:100AC": {
 "1": "Unk_DllBattle_struct_00005E64_A1",
@@ -324,6 +718,9 @@
 },
 "DllBattle:4F908": {
 "0": "Unk_DllBattle_struct_0004EEFC"
+},
+"DllBattle:5040C": {
+"0": "Unk_DllBattle_struct_0004FA00"
 },
 "DllBattle:50A6C": {
 "0": "Unk_DllBattle_struct_00005E64_A1"
@@ -860,6 +1257,9 @@
 "DllBattle:79E60": {
 "0": "Unk_DllBattle_struct_00005E64_A1"
 },
+"DllBattle:79E94": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "DllBattle:7A1CC": {
 "0": "Unk_DllBattle_vtable_000E57E0"
 },
@@ -916,6 +1316,9 @@
 },
 "DllBattle:7C300": {
 "0": "Unk_DllBattle_vtable_000E57E0"
+},
+"DllBattle:7C3CC": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "DllBattle:7C7F4": {
 "0": "Unk_DllBattle_struct_000367EC"
@@ -1483,6 +1886,9 @@
 },
 "DllBattle:9FA4": {
 "1": "Unk_DllBattle_struct_00005E64_A1"
+},
+"DllBattle:A1564": {
+"0": "Unk_DllBattle_vtable_000E5EE0"
 },
 "DllBattle:A2E64": {
 "1": "Unk_DllBattle_struct_000A30DC_A1",
@@ -2156,8 +2562,14 @@
 "DllBattle:D1B4C": {
 "0": "Unk_DllBattle_struct_00005E64_A1"
 },
+"DllBattle:D1B58": {
+"0": "Unk_DllBattle_struct_0004FA00"
+},
 "DllBattle:D1B98": {
 "0": "Unk_DllBattle_struct_00005E64_A1"
+},
+"DllBattle:D6918": {
+"0": "Unk_DllBattle_vtable_000E60C4"
 },
 "DllBattle:E044": {
 "1": "Unk_DllBattle_struct_00005E64_A1"
@@ -2174,6 +2586,21 @@
 },
 "DllBattleHouseConnect:F54": {
 "0": "Unk_DllBattleHouseConnectVtable_00002184"
+},
+"DllBattleMatch:1868": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllBattleMatch:276C": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllBattleMatch:2E88": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllBattleMatch:3180": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllBattleMatch:34E0": {
+"1": "Unk_main_vtable_005DD490"
 },
 "DllBattleMatch:C608": {
 "0": "Unk_DllBattleMatch_vtable_0001FB68"
@@ -2322,6 +2749,9 @@
 "DllBattleVideoPlayer:C338": {
 "0": "Unk_DllBattleVideoPlayer_vtable_0000FEE4_Poly"
 },
+"DllBattleVideoPlayer:CE7C": {
+"1": "Unk_main_vtable_005DD490"
+},
 "DllBattleVideoSave:1108": {
 "0": "Unk_DllBattleVideoSave_vtable_00003320"
 },
@@ -2435,6 +2865,9 @@
 },
 "DllBox:131F4": {
 "0": "Unk_DllBox_struct_0000CE78"
+},
+"DllBox:132B4": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "DllBox:13384": {
 "0": "Unk_DllBox_struct_00000A2C"
@@ -2649,6 +3082,12 @@
 },
 "DllBox:1CD0": {
 "0": "Unk_DllBox_struct_00000A2C"
+},
+"DllBox:1E118": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"DllBox:1E230": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "DllBox:1EF8": {
 "0": "Unk_DllBox_struct_00000A2C"
@@ -2875,6 +3314,9 @@
 "DllBox:CCC": {
 "0": "Unk_DllBox_struct_00000A2C"
 },
+"DllBox:CDBC": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "DllBox:CE78": {
 "0": "Unk_DllBox_struct_0000CE78"
 },
@@ -2973,6 +3415,9 @@
 "DllBoxSearch:314C": {
 "0": "Unk_DllBoxSearch_struct_00002D8C"
 },
+"DllBoxSearch:491C": {
+"0": "Unk_DllBoxSearch_struct_0000491C"
+},
 "DllBoxSearch:4D20": {
 "0": "Unk_DllBoxSearch_struct_00002D8C"
 },
@@ -3023,6 +3468,9 @@
 },
 "DllContest:102E4": {
 "0": "Unk_DllContestVtable_000150D0"
+},
+"DllContest:11D08": {
+"0": "Unk_DllContestVtable_000152F0"
 },
 "DllContest:11E40": {
 "0": "Unk_DllContestVtable_000150D0"
@@ -3120,6 +3568,24 @@
 "DllContest:12C34": {
 "0": "Unk_DllContestVtable_000150D0"
 },
+"DllContest:9400": {
+"0": "Unk_DllContestVtable_000150D0"
+},
+"DllContest:94D4": {
+"0": "Unk_DllContestVtable_000150D0"
+},
+"DllContest:994": {
+"3": "Unk_main_vtable_005DE8D4"
+},
+"DllContest:B15C": {
+"0": "Unk_DllContestVtable_000150D0"
+},
+"DllContest:BCB8": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"DllContest:DD3C": {
+"0": "Unk_DllContestVtable_00015110"
+},
 "DllContest:FA20": {
 "0": "Unk_DllContestVtable_000150D0"
 },
@@ -3131,6 +3597,15 @@
 },
 "DllContest:FF10": {
 "0": "Unk_DllContestVtable_000150D0"
+},
+"DllContestOhirome:8B4": {
+"0": "Unk_DllContestOhirome_vtable_00003304"
+},
+"DllContestPhoto:15D4": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllContestPhoto:7D0": {
+"1": "Unk_main_vtable_005DD490"
 },
 "DllContestPhoto:E68": {
 "0": "Unk_DllContestPhoto_struct_00000E68"
@@ -3155,6 +3630,9 @@
 },
 "DllDendouDemo:2BE4": {
 "0": "Unk_DllDendouDemo_struct_00001D04"
+},
+"DllDendouDemo:3608": {
+"0": "Unk_DllDendouDemo_vtable_00004334"
 },
 "DllDendouPC:128C": {
 "0": "Unk_DllDendouPC_struct_0000128C"
@@ -3186,8 +3664,50 @@
 "DllDendouPC:2B2C": {
 "0": "Unk_DllDendouPC_struct_0000128C"
 },
+"DllDendouPC:2FD4": {
+"1": "Unk_DllDendouPC_struct_00002FD4"
+},
+"DllDendouPC:30E0": {
+"1": "Unk_DllDendouPC_struct_00002FD4"
+},
+"DllEggDemo:568": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
+"DllEggDemo:584": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
+"DllEggDemo:65C": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
+"DllEggDemo:680": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
+"DllEggDemo:72C": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
+"DllEggDemo:780": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
+"DllEggDemo:810": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
+"DllEggDemo:8A8": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
+"DllEggDemo:8C0": {
+"0": "Unk_DllEggDemo_struct_00000568"
+},
 "DllField:114B0": {
 "0": "Unk_DllField_vtable_00106E1C"
+},
+"DllField:12818": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllField:135BC": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllField:14BF4": {
+"1": "Unk_main_vtable_005DD490"
 },
 "DllField:16B50": {
 "0": "Unk_DllField_vtable_00107218"
@@ -3218,6 +3738,9 @@
 "0": "Unk_DllField_vtable_00107440"
 },
 "DllField:201D8": {
+"0": "Unk_DllField_vtable_00107440"
+},
+"DllField:20CC4": {
 "0": "Unk_DllField_vtable_00107440"
 },
 "DllField:26388": {
@@ -3305,6 +3828,9 @@
 "DllField:37798": {
 "0": "Unk_DllField_vtable_00107804"
 },
+"DllField:3B0DC": {
+"0": "Unk_DllField_struct_0003B140"
+},
 "DllField:3B17C": {
 "0": "Unk_DllField_struct_0003B1E0"
 },
@@ -3317,6 +3843,9 @@
 "DllField:3B1D0": {
 "0": "Unk_DllField_struct_0003B1E0"
 },
+"DllField:402E4": {
+"0": "Unk_DllField_struct_0003B140"
+},
 "DllField:40384": {
 "0": "Unk_DllField_struct_0003B1E0"
 },
@@ -3326,8 +3855,65 @@
 "DllField:403BC": {
 "0": "Unk_DllField_struct_0003B1E0"
 },
+"DllField:414D0": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:41550": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:41600": {
+"0": "Unk_DllField_struct_0003B140"
+},
 "DllField:4331C": {
 "0": "Unk_DllField_vtable_00109150"
+},
+"DllField:45AB4": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:45B00": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:45B4C": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:45B98": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:45BE4": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:45C30": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:462EC": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:46310": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:46334": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:46358": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:4637C": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:46E8C": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:47E30": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:47FE8": {
+"0": "Unk_DllField_struct_0003B140"
+},
+"DllField:4A0E8": {
+"0": "Unk_DllField_struct_0004A14C"
+},
+"DllField:65F80": {
+"1": "Unk_main_vtable_005DD86C"
 },
 "DllField:6895C": {
 "0": "Unk_DllField_struct_00068A04"
@@ -3353,7 +3939,16 @@
 "DllField:6A3A4": {
 "0": "Unk_DllField_vtable_0010B094"
 },
+"DllField:6A6AC": {
+"0": "Unk_DllField_vtable_0010B094"
+},
 "DllField:6A944": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6AF88": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6B120": {
 "0": "Unk_DllField_vtable_0010B094"
 },
 "DllField:6B3EC": {
@@ -3362,14 +3957,50 @@
 "DllField:6B4C8": {
 "0": "Unk_DllField_vtable_0010B094"
 },
+"DllField:6B5C8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
 "DllField:6B8D4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6B998": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6BA14": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6BE9C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6BFE0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6C03C": {
 "0": "Unk_DllField_vtable_0010B094"
 },
 "DllField:6C0B0": {
 "0": "Unk_DllField_vtable_0010A998"
 },
+"DllField:6C260": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6C904": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6CED0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
 "DllField:6D1D8": {
 "0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:6D354": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6D518": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:6D5A8": {
+"0": "Unk_DllField_vtable_0010B094"
 },
 "DllField:705BC": {
 "0": "Unk_DllField_vtable_00106F2C"
@@ -3499,6 +4130,15 @@
 "DllField:7E6E8": {
 "0": "Unk_DllField_vtable_00107754"
 },
+"DllField:7EBB8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:7ECDC": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:7F258": {
+"0": "Unk_DllField_struct_0007F300"
+},
 "DllField:804B4": {
 "0": "Unk_DllField_vtable_00109150"
 },
@@ -3507,6 +4147,9 @@
 },
 "DllField:82468": {
 "0": "Unk_DllField_struct_0003B1E0"
+},
+"DllField:8248C": {
+"0": "Unk_DllField_struct_0003B140"
 },
 "DllField:83F40": {
 "1": "Unk_DllField_struct_00083FE8_A1"
@@ -3578,6 +4221,12 @@
 "DllField:8AEDC": {
 "0": "Unk_DllField_vtable_00107440"
 },
+"DllField:8B8C0": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"DllField:8BDFC": {
+"0": "Unk_DllField_struct_0007F300"
+},
 "DllField:8C2D8": {
 "1": "Unk_DllField_struct_0002D5D8"
 },
@@ -3617,8 +4266,14 @@
 "DllField:92E00": {
 "0": "Unk_DllField_struct_000099D8"
 },
+"DllField:92EE0": {
+"0": "Unk_DllField_vtable_00106CE0"
+},
 "DllField:93520": {
 "0": "Unk_DllField_struct_000935C8"
+},
+"DllField:94BBC": {
+"0": "Unk_DllField_struct_00094C64"
 },
 "DllField:99D0": {
 "0": "Unk_DllField_struct_000099D8"
@@ -3675,7 +4330,25 @@
 "DllField:A333C": {
 "0": "Unk_DllField_vtable_0010A848"
 },
+"DllField:A5014": {
+"0": "Unk_DllField_vtable_0010A848"
+},
+"DllField:A5138": {
+"0": "Unk_DllField_vtable_0010A848"
+},
+"DllField:A5278": {
+"0": "Unk_DllField_vtable_0010A848"
+},
+"DllField:A53A0": {
+"0": "Unk_DllField_vtable_0010A848"
+},
 "DllField:A6C30": {
+"0": "Unk_DllField_vtable_0010A848"
+},
+"DllField:A6C3C": {
+"0": "Unk_DllField_vtable_0010A848"
+},
+"DllField:A6C84": {
 "0": "Unk_DllField_vtable_0010A848"
 },
 "DllField:A6E48": {
@@ -3708,11 +4381,242 @@
 "DllField:C3CAC": {
 "0": "Unk_DllField_vtable_0010AFBC"
 },
+"DllField:C5CCC": {
+"0": "Unk_DllField_vtable_0010B040"
+},
 "DllField:C6124": {
 "1": "Unk_DllField_struct_00073794_A1"
 },
 "DllField:C9E64": {
 "0": "Unk_DllField_vtable_0010A998"
+},
+"DllField:CA2A0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CA388": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CA508": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CAB5C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CADC8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CB29C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CB2C4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CB3A4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CB5F4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CB8B8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CBB78": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CBF18": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CC130": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CC318": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CC41C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CC884": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CCA2C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CCBA4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CCC68": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CCDCC": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CCEB4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CCEF0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CCFC4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CD090": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CD4E0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CD61C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CD778": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CD93C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CDAB8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CDD30": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CDF54": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CE2F0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CE3D0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CE3E8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CE46C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CE524": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CE5E0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CE7B8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CEAC8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CEC94": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CED94": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CEE1C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CEED8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CEF5C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF020": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF094": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF278": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF2EC": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF348": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF3D8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF4E8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF58C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF644": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF734": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF844": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF8FC": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CF98C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CFA38": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CFBC0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CFC3C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CFCE8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CFF08": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:CFFB4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D0028": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D0064": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D00F4": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D02A8": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D039C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D049C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D0654": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D07E0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D087C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D08E0": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D0A2C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D0B8C": {
+"0": "Unk_DllField_vtable_0010B094"
+},
+"DllField:D0E8C": {
+"0": "Unk_DllField_vtable_0010B094"
 },
 "DllField:D5AA4": {
 "0": "Unk_DllField_vtable_0010A998"
@@ -3819,6 +4723,33 @@
 "DllField:E64B4": {
 "0": "Unk_DllField_vtable_00107254"
 },
+"DllField:F770": {
+"0": "Unk_DllField_vtable_00106CE0"
+},
+"DllField:F95C": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllField:FCE0": {
+"0": "Unk_DllField_vtable_00106CE0"
+},
+"DllField:FD10": {
+"0": "Unk_DllField_vtable_00106CE0"
+},
+"DllFieldDemo:5D8": {
+"0": "Unk_DllFieldDemo_struct_000005D8"
+},
+"DllFieldDemo:6B0": {
+"0": "Unk_DllFieldDemo_struct_000005D8"
+},
+"DllFieldDemo:6D4": {
+"0": "Unk_DllFieldDemo_struct_000005D8"
+},
+"DllFieldDemo:6F0": {
+"0": "Unk_DllFieldDemo_struct_000005D8"
+},
+"DllFieldDemo:744": {
+"0": "Unk_DllFieldDemo_struct_000005D8"
+},
 "DllFieldDemo:774": {
 "0": "Unk_DllFieldDemo_Holder"
 },
@@ -3839,6 +4770,9 @@
 },
 "DllFieldEventPlayer:830": {
 "0": "Unk_DllFieldEventPlayer_struct_00000804"
+},
+"DllFieldEventSecretBaseMyBasePc:2748": {
+"0": "Unk_DllFieldEventSecretBaseMyBasePc_vtable_0000745C"
 },
 "DllFieldEventSkatePipe:123C": {
 "0": "Unk_DllField_vtable_001074B0"
@@ -3951,6 +4885,9 @@
 "DllGts:170B4": {
 "0": "Unk_DllGts_vtable_000208F4"
 },
+"DllGts:17AA8": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "DllGts:2A30": {
 "0": "Unk_DllGts_vtable_00020780_Poly"
 },
@@ -3996,6 +4933,9 @@
 "DllHeading:1778": {
 "2": "Unk_DllHeading_struct_00001778_A2"
 },
+"DllHeading:2434": {
+"2": "Unk_main_vtable_005DE8D4"
+},
 "DllHeading:46D8": {
 "0": "Unk_DllHeading_vtable_000152B0"
 },
@@ -4008,11 +4948,32 @@
 "DllHeading:4B74": {
 "0": "Unk_DllHeading_struct_000048C4"
 },
+"DllHeading:4EEC": {
+"0": "Unk_DllHeading_vtable_000152B0"
+},
 "DllHeading:5370": {
 "0": "Unk_DllHeading_struct_000048C4"
 },
 "DllHeading:55DC": {
 "0": "Unk_DllHeading_struct_00001778_A2"
+},
+"DllHeading:61B4": {
+"0": "Unk_DllHeading_vtable_000152B0"
+},
+"DllHeading:64B4": {
+"0": "Unk_DllHeading_vtable_000152B0"
+},
+"DllHeading:6868": {
+"0": "Unk_DllHeading_vtable_000152B0"
+},
+"DllHeading:6F9C": {
+"0": "Unk_DllHeading_vtable_000152B0"
+},
+"DllHeading:7344": {
+"0": "Unk_DllHeading_vtable_000152B0"
+},
+"DllHeading:77F4": {
+"0": "Unk_DllHeading_vtable_000152B0"
 },
 "DllHologramMail:1E2C": {
 "0": "Unk_DllHologramMail_vtable_0000EDA4"
@@ -4035,6 +4996,9 @@
 "DllHologramMail:9810": {
 "0": "Unk_DllHologramMail_vtable_0000F1E0"
 },
+"DllHologramMail:DB20": {
+"0": "Unk_DllHologramMail_vtable_0000F3B0"
+},
 "DllKawaigari:1D7C8": {
 "0": "Unk_DllKawaigari_struct_0001D7C8"
 },
@@ -4043,6 +5007,9 @@
 },
 "DllKawaigari:37DE4": {
 "0": "Unk_DllKawaigari_struct_00037C74_A1"
+},
+"DllKawaigari:3FFEC": {
+"1": "Unk_DllKawaigari_struct_0003FFEC"
 },
 "DllKawaigari:400B0": {
 "0": "Unk_DllKawaigari_vtable_000E2118"
@@ -4152,6 +5119,15 @@
 "DllKawaigariArrange:72C0": {
 "0": "Unk_DllKawaigariArrange_struct_00003A74"
 },
+"DllLiveCup:10CC": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllLiveCup:27AC": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllLiveCup:2A50": {
+"1": "Unk_main_vtable_005DD490"
+},
 "DllNuts:4354": {
 "0": "Unk_DllNuts_vtable_0000E704"
 },
@@ -4224,6 +5200,18 @@
 "DllPCMenu:FE4": {
 "0": "Unk_DllPCMenu_struct_00000530"
 },
+"DllPhotoSaverSecretBase:1390": {
+"0": "Unk_DllPhotoSaverSecretBase_vtable_000033DC"
+},
+"DllPhotoSaverSecretBase:1718": {
+"0": "Unk_DllPhotoSaverSecretBase_vtable_000033DC"
+},
+"DllPhotoSaverSecretBase:4B0": {
+"0": "Unk_DllPhotoSaverSecretBase_vtable_000033DC"
+},
+"DllPhotoSaverSecretBase:5FC": {
+"0": "Unk_DllPhotoSaverSecretBase_vtable_000033DC"
+},
 "DllPhotoViewer:370": {
 "0": "Unk_DllPhotoViewer_vtable_000022D8"
 },
@@ -4245,6 +5233,18 @@
 "DllPhotoViewer:9C8": {
 "0": "Unk_DllPhotoViewer_vtable_000022D8"
 },
+"DllPoke3Select:1474": {
+"0": "Unk_DllPoke3SelectVtable_00007988"
+},
+"DllPoke3Select:1A7C": {
+"0": "Unk_DllPoke3SelectVtable_00007988"
+},
+"DllPoke3Select:28F0": {
+"0": "Unk_DllPoke3SelectVtable_00007988"
+},
+"DllPoke3Select:2A40": {
+"0": "Unk_DllPoke3SelectVtable_00007988"
+},
 "DllPoke3Select:2EA8": {
 "0": "Unk_DllPoke3SelectVtable_00007988_Poly"
 },
@@ -4259,6 +5259,12 @@
 },
 "DllPoke3Select:CA8": {
 "0": "Unk_DllPoke3SelectVtable_000078DC_Poly"
+},
+"DllPoke3Select:EDC": {
+"0": "Unk_DllPoke3SelectVtable_00007918"
+},
+"DllPoke3Select:F98": {
+"0": "Unk_DllPoke3SelectVtable_00007918"
 },
 "DllPokeList:47BC": {
 "0": "Unk_DllPokeListVtable_00012ADC"
@@ -4401,6 +5407,9 @@
 "DllPokeList:F62C": {
 "0": "Unk_DllPokeListVtable_00012B08_Poly"
 },
+"DllPorocCase:E818": {
+"0": "Unk_DllPorocCase_vtable_00010C74"
+},
 "DllPssAssistPower:1064": {
 "0": "Unk_main_vtable_005DCC40"
 },
@@ -4411,7 +5420,8 @@
 "0": "Unk_main_vtable_005DCC40"
 },
 "DllPssAssistPower:18F4": {
-"0": "Unk_main_vtable_005DCC40"
+"0": "Unk_main_vtable_005DCC40",
+"1": "Unk_main_vtable_005DD490"
 },
 "DllPssAssistPower:1A24": {
 "0": "Unk_main_vtable_005DCC40"
@@ -4433,6 +5443,9 @@
 },
 "DllPssAssistPower:2388": {
 "0": "Unk_main_vtable_005DCC40"
+},
+"DllPssAssistPower:2694": {
+"1": "Unk_main_vtable_005DD490"
 },
 "DllPssAssistPower:BB8": {
 "0": "Unk_DllPssAssistPower_vtable_000046E8"
@@ -4506,6 +5519,9 @@
 "DllPssCharaMenu:7C4": {
 "0": "Unk_DllPssCharaMenu_vtable_000042BC"
 },
+"DllPssConfig:1744": {
+"1": "Unk_main_vtable_005DD490"
+},
 "DllPssConfig:19CC": {
 "0": "Unk_DllPssConfig_vtable_00002400"
 },
@@ -4518,11 +5534,20 @@
 "DllPssConfig:C70": {
 "0": "Unk_DllPssConfig_vtable_0000236C"
 },
+"DllPssFavorite:1184": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllPssFavorite:1BFC": {
+"2": "Unk_main_vtable_005DD490"
+},
 "DllPssFavorite:8F4": {
 "0": "Unk_DllPssFavorite_vtable_0000331C"
 },
 "DllPssFavorite:D4C": {
 "1": "Unk_DllPssFavorite_vtable_0000331C_Poly"
+},
+"DllPssFavorite:F14": {
+"1": "Unk_main_vtable_005DD490"
 },
 "DllPssIconSelect:1D80": {
 "0": "Unk_main_vtable_005DCC40"
@@ -4544,6 +5569,15 @@
 },
 "DllPssMainMenu:1590": {
 "0": "Unk_DllPssMainMenu_vtable_00003414"
+},
+"DllPssMainMenu:16E4": {
+"0": "Unk_DllPssMainMenu_vtable_00003414"
+},
+"DllPssMainMenu:1A74": {
+"0": "Unk_DllPssMainMenu_vtable_00003414"
+},
+"DllPssMainMenu:1BC4": {
+"1": "Unk_main_vtable_005DD490"
 },
 "DllPssMessageWindow:15DC": {
 "0": "Unk_DllPssMessageWindow_vtable_000022F8"
@@ -4569,8 +5603,14 @@
 "DllPssMessageWindow:B64": {
 "0": "Unk_DllPssMessageWindow_vtable_00002264"
 },
+"DllPssMessageWindow:E2C": {
+"1": "Unk_main_vtable_005DD490"
+},
 "DllPssPlaySelect:4D8": {
 "0": "Unk_DllPssPlaySelectVtable_00002280"
+},
+"DllPssPlaySelect:A20": {
+"1": "Unk_main_vtable_005DD490"
 },
 "DllPuzzle:1AC4": {
 "0": "Unk_DllPuzzle_vtable_0000F530_Poly"
@@ -4707,6 +5747,15 @@
 "DllReport:2298": {
 "0": "Unk_DllReportVtable_000041EC"
 },
+"DllReport:2558": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllReport:2A78": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllReport:2E58": {
+"0": "Unk_DllReportVtable_00004270"
+},
 "DllReport:758": {
 "0": "Unk_DllReportVtable_000041EC"
 },
@@ -4730,6 +5779,9 @@
 },
 "DllReport:E60": {
 "0": "Unk_DllReportVtable_000041EC"
+},
+"DllSangoIntro:4C10": {
+"0": "Unk_DllSangoIntro_struct_00004C10"
 },
 "DllSangoStaffroll:1398": {
 "2": "Unk_DllSangoStaffroll_struct_0000092C_A1"
@@ -4845,6 +5897,9 @@
 "DllSangoZukan:1FE8": {
 "0": "Unk_DllSangoZukan_vtable_00030B8C_Poly"
 },
+"DllSangoZukan:25E74": {
+"0": "Unk_DllSangoZukan_vtable_00031044"
+},
 "DllSangoZukan:27F00": {
 "0": "Unk_DllSangoZukan_vtable_00031070_Poly"
 },
@@ -4868,6 +5923,9 @@
 },
 "DllSangoZukan:2AB8": {
 "0": "Unk_DllSangoZukan_vtable_00030AA8"
+},
+"DllSangoZukan:2B260": {
+"0": "Unk_DllSangoZukan_vtable_000310BC"
 },
 "DllSangoZukan:482C": {
 "0": "Unk_DllSangoZukan_vtable_00030B40"
@@ -4907,6 +5965,9 @@
 },
 "DllSecretBaseQR:7D0": {
 "0": "Unk_DllSecretBaseQR_vtable_000054D8"
+},
+"DllSequence:1221C": {
+"0": "Unk_DllSequence_vtable_00019360"
 },
 "DllSequence:133C4": {
 "0": "Unk_DllSequence_vtable_00019558"
@@ -4964,6 +6025,12 @@
 },
 "DllSequence:16E4": {
 "0": "Unk_DllSequence_vtable_00019558"
+},
+"DllSequence:D5EC": {
+"0": "Unk_DllSequence_vtable_00018984"
+},
+"DllSequence:EC80": {
+"0": "Unk_DllSequence_vtable_00018CCC"
 },
 "DllShinkaDemo:143C": {
 "1": "Unk_DllField_vtable_00107604"
@@ -5169,6 +6236,9 @@
 "DllSkyTrip:AEF4": {
 "0": "Unk_DllSkyTrip_vtable_0000DFA0"
 },
+"DllSparring:170AC": {
+"0": "Unk_DllSparring_vtable_000198A8"
+},
 "DllSparring:1A68": {
 "0": "Unk_DllSparring_vtable_00019188"
 },
@@ -5316,6 +6386,9 @@
 "DllStartMenu:958": {
 "0": "Unk_DllStartMenu_vtable_000021F4"
 },
+"DllStartMenu:A68": {
+"0": "Unk_DllStartMenu_vtable_000021F4"
+},
 "DllStatus:3934": {
 "0": "Unk_DllStatus_vtable_00011310"
 },
@@ -5382,6 +6455,12 @@
 "DllStrInput:54B0": {
 "0": "Unk_DllStrInput_struct_00002E9C"
 },
+"DllStrInput:58B4": {
+"1": "Unk_main_vtable_005DD490"
+},
+"DllStrInput:66B0": {
+"1": "Unk_main_vtable_005DD490"
+},
 "DllTitle:11F84": {
 "0": "Unk_DllTitle_vtable_0001F238"
 },
@@ -5405,6 +6484,9 @@
 },
 "DllTitle:152D8": {
 "0": "Unk_DllTitle_struct_00014080"
+},
+"DllTitle:16AD4": {
+"0": "Unk_DllTitle_vtable_0001F280"
 },
 "DllTitle:172FC": {
 "0": "Unk_DllTitle_vtable_0001F2A8"
@@ -5482,6 +6564,21 @@
 "0": "Unk_DllTownmap_vtable_0000F4B4",
 "1": "Unk_DllTownmap_vtable_0000F4B4_Poly"
 },
+"DllTownmap:A1B0": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:A1D4": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:A498": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:A530": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTownmap:A580": {
+"0": "Unk_DllTownmap_vtable_0000F4B4"
+},
 "DllTownmap:A6C": {
 "0": "Unk_DllTownmap_vtable_0000F168"
 },
@@ -5499,6 +6596,24 @@
 },
 "DllTownmap:C824": {
 "0": "Unk_DllTownmap_vtable_0000F1A4"
+},
+"DllTradeDemo:558": {
+"0": "Unk_DllTradeDemo_struct_00000558"
+},
+"DllTradeDemo:574": {
+"0": "Unk_DllTradeDemo_struct_00000558"
+},
+"DllTradeDemo:64C": {
+"0": "Unk_DllTradeDemo_struct_00000558"
+},
+"DllTradeDemo:670": {
+"0": "Unk_DllTradeDemo_struct_00000558"
+},
+"DllTradeDemo:6C4": {
+"0": "Unk_DllTradeDemo_struct_00000558"
+},
+"DllTradeDemo:748": {
+"0": "Unk_DllTradeDemo_struct_00000748"
 },
 "DllTradelist:5718": {
 "0": "Unk_DllTownmap_vtable_0000F4B4"
@@ -5520,6 +6635,9 @@
 },
 "DllTradelist:6500": {
 "0": "Unk_DllTownmap_vtable_0000F4B4"
+},
+"DllTradelist:6B58": {
+"2": "Unk_main_vtable_005DE8D4"
 },
 "DllTradelist:6D9C": {
 "0": "Unk_DllTownmap_vtable_0000F4B4"
@@ -5614,6 +6732,9 @@
 "DllTrainerCase:3498": {
 "0": "Unk_DllTrainerCase_vtable_00004698"
 },
+"DllTrainerCase:3D80": {
+"0": "Unk_DllTrainerCase_vtable_00004758"
+},
 "DllTrainerCase:C74": {
 "0": "Unk_DllTrainerCase_vtable_00004698"
 },
@@ -5634,6 +6755,18 @@
 },
 "DllTrialDownload:794": {
 "0": "Unk_DllTrialDownload_vtable_00008670"
+},
+"DllUSAreaFriendShip:1CD0": {
+"0": "Unk_DllUSAreaFriendShip_vtable_00004C98"
+},
+"DllUSAreaFriendShip:1DBC": {
+"0": "Unk_DllUSAreaFriendShip_vtable_00004C98"
+},
+"DllUSAreaFriendShip:2C88": {
+"0": "Unk_DllUSAreaFriendShip_vtable_00004C98"
+},
+"DllUSAreaFriendShip:CC4": {
+"0": "Unk_DllUSAreaFriendShip_vtable_00004C98"
 },
 "DllUSAreaWaterSurface:6F0": {
 "1": "Unk_DllUSAreaWaterSurface_vtable_000010B4_Poly"
@@ -5710,6 +6843,57 @@
 "DllUSSecretBase:1E1C": {
 "0": "Unk_DllUSSecretBase_vtable_00012494"
 },
+"DllUSSecretBase:2C94": {
+"0": "Unk_DllUSSecretBase_struct_00002C94"
+},
+"DllUSSecretBase:3584": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3634": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:36DC": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3764": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3CA8": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3D08": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3DB0": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3E38": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3EBC": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3EEC": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:3F94": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:401C": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:40F4": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:42B4": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:4368": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:441C": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
 "DllUSSecretBase:4C38": {
 "0": "Unk_DllUSSecretBase_vtable_0001339C_Poly"
 },
@@ -5722,11 +6906,77 @@
 "DllUSSecretBase:5468": {
 "0": "Unk_DllUSSecretBase_vtable_0001339C_Poly"
 },
+"DllUSSecretBase:5768": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:582C": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:5898": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:58BC": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:5964": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:59EC": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:5B30": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:5BAC": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:5C54": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:5CDC": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:5D64": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:5EC0": {
+"0": "Unk_DllUSSecretBase_vtable_00012FA4"
+},
+"DllUSSecretBase:6020": {
+"0": "Unk_DllUSSecretBase_vtable_00013004"
+},
+"DllUSSecretBase:60C4": {
+"0": "Unk_DllUSSecretBase_vtable_00013004"
+},
+"DllUSSecretBase:60D4": {
+"0": "Unk_DllUSSecretBase_vtable_00013004"
+},
+"DllUSSecretBase:654C": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:6BC0": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:6C44": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
+"DllUSSecretBase:6CC0": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
+},
 "DllUSSecretBase:702C": {
 "0": "Unk_DllUSSecretBase_struct_0000702C"
 },
 "DllUSSecretBase:70C0": {
 "0": "Unk_DllUSSecretBase_vtable_0001339C_Poly"
+},
+"DllUSSecretBase:73F8": {
+"0": "Unk_DllUSSecretBase_vtable_00013004"
+},
+"DllUSSecretBase:7420": {
+"0": "Unk_DllUSSecretBase_vtable_00013004"
+},
+"DllUSSecretBase:74E8": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
 },
 "DllUSSecretBase:7718": {
 "0": "Unk_DllUSSecretBase_struct_0000702C"
@@ -5742,6 +6992,9 @@
 },
 "DllUSSecretBase:80C0": {
 "0": "Unk_DllUSSecretBase_vtable_0001339C_Poly"
+},
+"DllUSSecretBase:8290": {
+"0": "Unk_DllUSSecretBase_vtable_00012344"
 },
 "DllUSSecretBase:8900": {
 "0": "Unk_DllUSSecretBase_vtable_00012494"
@@ -5761,8 +7014,17 @@
 "DllVSDemo:1654": {
 "1": "Unk_DllField_vtable_00107604"
 },
+"DllVSDemo:176C": {
+"0": "Unk_DllVSDemo_vtable_000033F4"
+},
 "DllVSDemo:1834": {
 "1": "Unk_DllField_vtable_00107604"
+},
+"DllVSDemo:1A70": {
+"0": "Unk_DllVSDemo_vtable_000033F4"
+},
+"DllVSDemo:1A94": {
+"0": "Unk_DllVSDemo_vtable_000033F4"
 },
 "DllWazaOboe:1DC8": {
 "0": "Unk_DllWazaOboe_struct_00001DC8"
@@ -5775,6 +7037,9 @@
 },
 "DllWazaOboe:34AC": {
 "0": "Unk_DllWazaOboe_struct_00001DC8"
+},
+"DllWazaOboe:5EC0": {
+"0": "Unk_DllWazaOboe_vtable_00007A38"
 },
 "DllWazaOmoidashi:1D44": {
 "0": "Unk_DllWazaOmoidashi_vtable_00006C38"
@@ -5818,6 +7083,9 @@
 "DllWazaOmoidashi:3934": {
 "0": "Unk_DllWazaOmoidashi_vtable_00006C00"
 },
+"DllWazaOmoidashi:3944": {
+"0": "Unk_DllWazaOmoidashi_vtable_00006C00"
+},
 "DllWazaOmoidashi:43A4": {
 "0": "Unk_DllWazaOmoidashi_vtable_00006C00"
 },
@@ -5836,11 +7104,17 @@
 "DllWazaOmoidashi:4C30": {
 "0": "Unk_DllWazaOmoidashi_vtable_00006C00"
 },
+"DllWazaOmoidashi:4C40": {
+"0": "Unk_DllWazaOmoidashi_vtable_00006C00"
+},
 "DllWazaOmoidashi:53B8": {
 "0": "Unk_DllWazaOmoidashi_vtable_00006C00"
 },
 "DllWazaOmoidashi:53F8": {
 "0": "Unk_DllWazaOmoidashi_vtable_00006C00"
+},
+"DllWazaOmoidashi:70C": {
+"0": "Unk_DllWazaOmoidashi_vtable_000069F8"
 },
 "DllWazaOmoidashi:C68": {
 "0": "Unk_DllWazaOmoidashi_vtable_00006C38"
@@ -5874,6 +7148,9 @@
 "1": "Unk_VfObj7"
 },
 "code.bin:10A4B0": {
+"1": "Unk_VfObj7"
+},
+"code.bin:10A6EC": {
 "1": "Unk_VfObj7"
 },
 "code.bin:10A850": {
@@ -5940,6 +7217,9 @@
 "0": "Unk_main_vtable_005DD534"
 },
 "code.bin:110E34": {
+"1": "Unk_VfObj7"
+},
+"code.bin:111100": {
 "1": "Unk_VfObj7"
 },
 "code.bin:11153C": {
@@ -6012,6 +7292,9 @@
 },
 "code.bin:115CCC": {
 "0": "Unk_main_vtable_005E0D14"
+},
+"code.bin:11720C": {
+"2": "Unk_VfObj7"
 },
 "code.bin:1175E4": {
 "0": "Unk_DllField_vtable_0010A7E0"
@@ -6141,9 +7424,11 @@
 "0": "Unk_VfObj7"
 },
 "code.bin:11F438": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_VfObj7"
 },
 "code.bin:11F62C": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_VfObj7"
 },
 "code.bin:11F698": {
@@ -6255,11 +7540,18 @@
 "code.bin:12C174": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:12C1B0": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:12C288": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_VfObj7"
 },
 "code.bin:12C888": {
 "1": "Unk_VfObj7"
+},
+"code.bin:12CB14": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:12D108": {
 "0": "Unk_main_vtable_005E0374"
@@ -6300,11 +7592,23 @@
 "code.bin:12FBD0": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:12FC04": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:12FC0C": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
 "code.bin:12FC44": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:12FC78": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:12FCBC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:12FCE8": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:132ACC": {
 "0": "Unk_main_vtable_005DE410"
@@ -6408,6 +7712,12 @@
 "code.bin:139BC8": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:139C00": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:139D1C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:13ADA8": {
 "0": "Unk_main_struct_0013B394"
 },
@@ -6450,6 +7760,9 @@
 },
 "code.bin:13E9C4": {
 "0": "Unk_main_vtable_005DECDC"
+},
+"code.bin:13F33C": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:13F48C": {
 "1": "Unk_VfObj7"
@@ -6536,6 +7849,9 @@
 "code.bin:14F350": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:14F388": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:14F3A4": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
@@ -6548,17 +7864,29 @@
 "code.bin:14F4F8": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:14F54C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:14F5D0": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:14F620": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:14F6A4": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:14F6F4": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:14F778": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
 "code.bin:14F7C8": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:14F808": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:14F814": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -6569,8 +7897,14 @@
 "code.bin:14F8B4": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:14F904": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:14F988": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:14F9D8": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:14FA5C": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -6586,6 +7920,12 @@
 },
 "code.bin:14FB50": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:14FD1C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:14FFA4": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:150200": {
 "0": "Unk_main_vtable_005DFBF4"
@@ -6650,11 +7990,17 @@
 "code.bin:1530E0": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:153114": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:15311C": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
 "code.bin:153174": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:1531C0": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:1531C8": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -6665,14 +8011,26 @@
 "code.bin:153254": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:1532A0": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:1532A8": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:1532D8": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:1532E0": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:15330C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:153314": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:15336C": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:158484": {
 "1": "Unk_main_vtable_005DE410"
@@ -6694,6 +8052,12 @@
 },
 "code.bin:168130": {
 "1": "Unk_VfObj7"
+},
+"code.bin:168A40": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:168A68": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:168B10": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -6731,6 +8095,9 @@
 "code.bin:168DD4": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:168DEC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:168DF4": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
@@ -6743,11 +8110,17 @@
 "code.bin:168EC0": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:168F40": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:168F48": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
 "code.bin:168F74": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:168FA0": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:16999C": {
 "0": "Unk_main_vtable_005DFBF4"
@@ -7203,7 +8576,8 @@
 "0": "Unk_VfObj7"
 },
 "code.bin:1E8C4C": {
-"0": "Unk_main_vtable_005D47E0"
+"0": "Unk_main_vtable_005D47E0",
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:1E8E2C": {
 "0": "Unk_main_vtable_005D47E0"
@@ -7216,6 +8590,9 @@
 },
 "code.bin:1E92A4": {
 "0": "Unk_main_vtable_005D47E0"
+},
+"code.bin:1E95A0": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:1E9A08": {
 "0": "Unk_main_vtable_005D47E0"
@@ -7238,8 +8615,14 @@
 "code.bin:1EC984": {
 "2": "Unk_main_vtable_005E0B54"
 },
+"code.bin:1ECEA4": {
+"0": "Unk_main_struct_001ED090"
+},
 "code.bin:1ED650": {
 "1": "Unk_VfObj7"
+},
+"code.bin:1EF688": {
+"0": "Unk_main_struct_001EF874"
 },
 "code.bin:1F019C": {
 "0": "Unk_main_struct_001E3620_A2",
@@ -7294,6 +8677,30 @@
 },
 "code.bin:1FED34": {
 "0": "Unk_main_vtable_005D4C40"
+},
+"code.bin:2021E4": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:202200": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:202214": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:202228": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:20223C": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:2022CC": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:202308": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:2025E0": {
+"0": "Unk_main_vtable_005DD86C"
 },
 "code.bin:20476C": {
 "2": "Unk_main_vtable_005DAC48"
@@ -7759,6 +9166,15 @@
 "code.bin:2B3F1C": {
 "0": "Unk_main_struct_002B3E08"
 },
+"code.bin:2B45C0": {
+"0": "Unk_main_struct_002B47AC"
+},
+"code.bin:2B64C8": {
+"0": "Unk_main_struct_002B66B4"
+},
+"code.bin:2B7364": {
+"0": "Unk_main_struct_002B7550"
+},
 "code.bin:2BA490": {
 "0": "Unk_main_vtable_005DADCC"
 },
@@ -7818,6 +9234,9 @@
 },
 "code.bin:303204": {
 "0": "Unk_main_vtable_005DBA14"
+},
+"code.bin:31518C": {
+"0": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:316B6C": {
 "0": "Unk_main_vtable_005DB6A0"
@@ -7934,6 +9353,15 @@
 "code.bin:331464": {
 "2": "Unk_main_vtable_005DC32C"
 },
+"code.bin:332FDC": {
+"0": "Unk_main_struct_003331C4"
+},
+"code.bin:333098": {
+"2": "Unk_main_struct_00333280"
+},
+"code.bin:334098": {
+"0": "Unk_main_vtable_005DC6A4"
+},
 "code.bin:33695C": {
 "0": "Unk_main_struct_00180360"
 },
@@ -7961,14 +9389,26 @@
 "code.bin:339684": {
 "0": "Unk_main_vtable_005DC9E8"
 },
+"code.bin:339BB8": {
+"0": "Unk_main_vtable_005DCB70"
+},
+"code.bin:33A418": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:33A440": {
 "1": "Unk_VfObj7"
 },
 "code.bin:33B740": {
 "1": "Unk_main_struct_0033B928_A1"
 },
+"code.bin:33B840": {
+"1": "Unk_main_vtable_005DD490"
+},
 "code.bin:33D580": {
 "1": "Unk_main_vtable_005DCFC0"
+},
+"code.bin:33D5F0": {
+"1": "Unk_main_struct_0033D7D8"
 },
 "code.bin:33D6F8": {
 "1": "Unk_main_vtable_005DECDC"
@@ -7979,8 +9419,32 @@
 "code.bin:33D958": {
 "1": "Unk_main_vtable_005DECDC"
 },
+"code.bin:33DA5C": {
+"1": "Unk_main_vtable_005DD490"
+},
+"code.bin:33DDAC": {
+"1": "Unk_main_vtable_005DD490"
+},
 "code.bin:33E1A0": {
 "0": "Unk_main_vtable_005DCD20"
+},
+"code.bin:33EA80": {
+"1": "Unk_main_vtable_005DD490"
+},
+"code.bin:34031C": {
+"1": "Unk_main_vtable_005DD490"
+},
+"code.bin:340B14": {
+"1": "Unk_main_vtable_005DD490"
+},
+"code.bin:340C30": {
+"1": "Unk_main_vtable_005DD490"
+},
+"code.bin:340F28": {
+"1": "Unk_main_vtable_005DD490"
+},
+"code.bin:341C90": {
+"1": "Unk_main_vtable_005DD490"
 },
 "code.bin:3420C4": {
 "2": "Unk_VfObj7"
@@ -7988,11 +9452,23 @@
 "code.bin:3424D8": {
 "0": "Unk_main_vtable_005DCDF8_Poly"
 },
+"code.bin:342768": {
+"2": "Unk_main_vtable_005DD490"
+},
 "code.bin:3430D0": {
 "1": "Unk_main_vtable_005DE33C"
 },
 "code.bin:3438F0": {
 "0": "Unk_main_vtable_005DCF84"
+},
+"code.bin:343CBC": {
+"0": "Unk_main_vtable_005DD490"
+},
+"code.bin:343E14": {
+"2": "Unk_main_vtable_005DD490"
+},
+"code.bin:344994": {
+"1": "Unk_main_vtable_005DD490"
 },
 "code.bin:34544C": {
 "1": "Unk_VfObj7"
@@ -8064,6 +9540,9 @@
 "code.bin:34A4A4": {
 "2": "Unk_main_vtable_005E0EF0"
 },
+"code.bin:34A554": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:34A934": {
 "2": "Unk_VfObj7"
 },
@@ -8096,6 +9575,9 @@
 },
 "code.bin:34B10C": {
 "0": "Unk_main_struct_0034B0D0"
+},
+"code.bin:34B318": {
+"0": "Unk_main_vtable_005DD154"
 },
 "code.bin:34B888": {
 "2": "Unk_VfObj7"
@@ -8191,6 +9673,9 @@
 "code.bin:354930": {
 "0": "Unk_main_struct_00346D34"
 },
+"code.bin:354ABC": {
+"0": "Unk_main_struct_00354CF4"
+},
 "code.bin:354AFC": {
 "0": "Unk_main_struct_00346D34"
 },
@@ -8204,13 +9689,24 @@
 "0": "Unk_main_struct_00346D34"
 },
 "code.bin:3563D8": {
-"0": "Unk_main_struct_00356610"
+"0": "Unk_main_struct_00356610",
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:356884": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:356998": {
-"0": "Unk_main_struct_00356610"
+"0": "Unk_main_struct_00356610",
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:356D88": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:356E50": {
 "0": "Unk_main_struct_00357088"
+},
+"code.bin:357184": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3571C0": {
 "0": "Unk_main_struct_00356610"
@@ -8219,7 +9715,8 @@
 "1": "Unk_main_vtable_005DECDC"
 },
 "code.bin:3574BC": {
-"0": "Unk_main_struct_00356610"
+"0": "Unk_main_struct_00356610",
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:357778": {
 "0": "Unk_main_struct_003579B0"
@@ -8388,8 +9885,21 @@
 "1": "Unk_VfObj7"
 },
 "code.bin:360E78": {
+"0": "Unk_main_vtable_005DD490",
 "1": "Unk_VfObj7",
 "2": "Unk_VfObj7"
+},
+"code.bin:360F18": {
+"0": "Unk_main_vtable_005DD490"
+},
+"code.bin:360FD0": {
+"0": "Unk_main_vtable_005DD490"
+},
+"code.bin:36108C": {
+"0": "Unk_main_vtable_005DD490"
+},
+"code.bin:3610B0": {
+"0": "Unk_main_vtable_005DD490"
 },
 "code.bin:3610EC": {
 "0": "Unk_main_vtable_005DF24C_Poly"
@@ -8413,7 +9923,8 @@
 "0": "Unk_main_vtable_005DF24C_Poly"
 },
 "code.bin:361824": {
-"0": "Unk_main_vtable_005DF24C_Poly"
+"0": "Unk_main_vtable_005DF24C_Poly",
+"1": "Unk_main_struct_0033D7D8"
 },
 "code.bin:3619F0": {
 "0": "Unk_DllShinkaDemo_vtable_000042D8_Poly"
@@ -8440,13 +9951,18 @@
 "0": "Unk_main_vtable_005DF24C_Poly"
 },
 "code.bin:3621F8": {
-"0": "Unk_main_vtable_005DF24C_Poly"
+"0": "Unk_main_vtable_005DF24C_Poly",
+"3": "Unk_main_vtable_005DD490"
 },
 "code.bin:3622E4": {
 "0": "Unk_main_vtable_005DF24C_Poly"
 },
 "code.bin:362348": {
 "0": "Unk_main_vtable_005DF24C_Poly"
+},
+"code.bin:36236C": {
+"0": "Unk_main_struct_003625A4",
+"1": "Unk_main_struct_0033D7D8"
 },
 "code.bin:3623A8": {
 "0": "Unk_main_vtable_005DF24C_Poly"
@@ -8465,6 +9981,9 @@
 },
 "code.bin:36277C": {
 "0": "Unk_main_vtable_005DF24C_Poly"
+},
+"code.bin:3628B4": {
+"0": "Unk_main_struct_00362AEC"
 },
 "code.bin:3628C8": {
 "0": "Unk_main_vtable_005DF24C_Poly"
@@ -8538,6 +10057,9 @@
 "0": "Unk_main_vtable_005DF910"
 },
 "code.bin:367DA4": {
+"0": "Unk_main_vtable_005DF910"
+},
+"code.bin:367E04": {
 "0": "Unk_main_vtable_005DF910"
 },
 "code.bin:367E7C": {
@@ -8816,6 +10338,15 @@
 "code.bin:36F5D4": {
 "0": "Unk_main_vtable_005DD758"
 },
+"code.bin:36FD04": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:36FD50": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:36FD9C": {
+"1": "Unk_VfObj7"
+},
 "code.bin:36FDAC": {
 "1": "Unk_VfObj7"
 },
@@ -8827,6 +10358,9 @@
 },
 "code.bin:37102C": {
 "0": "Unk_main_vtable_005DE33C"
+},
+"code.bin:3714A8": {
+"0": "Unk_main_struct_00371734"
 },
 "code.bin:371554": {
 "1": "Unk_main_vtable_005DE33C"
@@ -8896,11 +10430,17 @@
 "code.bin:375EA8": {
 "1": "Unk_main_vtable_005DECDC"
 },
+"code.bin:377984": {
+"0": "Unk_main_vtable_005DDF5C"
+},
 "code.bin:379244": {
 "0": "Unk_main_vtable_005DE154"
 },
 "code.bin:37A340": {
 "1": "Unk_VfObj7"
+},
+"code.bin:37AF1C": {
+"1": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:37DA00": {
 "0": "Unk_main_vtable_005DDBD0"
@@ -8913,6 +10453,9 @@
 },
 "code.bin:382A18": {
 "1": "Unk_main_vtable_005DECDC"
+},
+"code.bin:385D44": {
+"1": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:386A1C": {
 "0": "Unk_main_vtable_005DDDFC"
@@ -8933,30 +10476,35 @@
 "0": "Unk_main_vtable_005DDF40"
 },
 "code.bin:389358": {
-"0": "Unk_main_vtable_005DECDC"
+"0": "Unk_main_vtable_005DECDC",
+"1": "Unk_main_vtable_005DECDC"
 },
 "code.bin:389448": {
 "0": "Unk_main_vtable_005DECDC",
 "1": "Unk_main_vtable_005DECDC"
 },
 "code.bin:389530": {
-"0": "Unk_main_vtable_005DECDC"
+"0": "Unk_main_vtable_005DECDC",
+"1": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:3899AC": {
 "0": "Unk_main_vtable_005DECDC",
-"1": "Unk_main_vtable_005DECDC"
+"1": "Unk_main_vtable_005DECDC",
+"3": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:389B1C": {
 "0": "Unk_main_vtable_005DECDC",
 "1": "Unk_main_vtable_005DECDC",
-"2": "Unk_main_vtable_005DE33C"
+"2": "Unk_main_vtable_005DE33C",
+"3": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:389D60": {
 "0": "Unk_main_vtable_005DDF40"
 },
 "code.bin:389D8C": {
 "1": "Unk_main_vtable_005DECDC",
-"2": "Unk_main_vtable_005DE33C"
+"2": "Unk_main_vtable_005DE33C",
+"3": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:389ED0": {
 "0": "Unk_main_vtable_005DDF40"
@@ -8983,14 +10531,19 @@
 "code.bin:38AC78": {
 "0": "Unk_main_vtable_005DDF40"
 },
+"code.bin:38AECC": {
+"1": "Unk_main_vtable_005DDF5C"
+},
 "code.bin:38B060": {
 "0": "Unk_main_vtable_005DDF40"
 },
 "code.bin:38B294": {
-"0": "Unk_main_vtable_005DECDC"
+"0": "Unk_main_vtable_005DECDC",
+"1": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:38B308": {
-"0": "Unk_main_vtable_005DECDC"
+"0": "Unk_main_vtable_005DECDC",
+"1": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:38B374": {
 "0": "Unk_main_vtable_005DDF40"
@@ -9057,14 +10610,17 @@
 },
 "code.bin:38D080": {
 "0": "Unk_main_vtable_005DECDC",
-"1": "Unk_main_vtable_005DECDC"
+"1": "Unk_main_vtable_005DECDC",
+"2": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:38D174": {
 "0": "Unk_main_vtable_005DECDC",
-"1": "Unk_main_vtable_005DECDC"
+"1": "Unk_main_vtable_005DECDC",
+"2": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:38D29C": {
-"0": "Unk_main_vtable_005DDF40"
+"0": "Unk_main_vtable_005DDF40",
+"2": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:38D2EC": {
 "0": "Unk_main_vtable_005DDF40"
@@ -9097,6 +10653,9 @@
 "0": "Unk_main_vtable_005DDF40",
 "3": "Unk_main_vtable_005DECDC"
 },
+"code.bin:38EAC0": {
+"2": "Unk_main_vtable_005DDF5C"
+},
 "code.bin:38F2FC": {
 "0": "Unk_main_vtable_005DDF40"
 },
@@ -9111,6 +10670,9 @@
 },
 "code.bin:38F934": {
 "0": "Unk_main_vtable_005DDF40"
+},
+"code.bin:390048": {
+"2": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:3900E4": {
 "0": "Unk_main_vtable_005DDF40"
@@ -9146,16 +10708,48 @@
 "0": "Unk_main_vtable_005DDF40"
 },
 "code.bin:391D50": {
-"1": "Unk_main_vtable_005DECDC"
+"1": "Unk_main_vtable_005DECDC",
+"3": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:391E0C": {
-"0": "Unk_main_vtable_005DECDC"
+"0": "Unk_main_vtable_005DECDC",
+"1": "Unk_main_vtable_005DECDC",
+"2": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:392540": {
-"0": "Unk_main_vtable_005DDF40"
+"0": "Unk_main_vtable_005DDF40",
+"2": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:392984": {
-"0": "Unk_main_vtable_005DECDC"
+"0": "Unk_main_vtable_005DECDC",
+"1": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:392C74": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:392F20": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:392F90": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:39317C": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:3932A4": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:393740": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:3944E4": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:394578": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:3945F0": {
+"0": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:394BD0": {
 "0": "Unk_main_vtable_005DDA20"
@@ -9187,8 +10781,20 @@
 "code.bin:3A0BB4": {
 "2": "Unk_VfObj7"
 },
+"code.bin:3A0EB0": {
+"0": "Unk_main_vtable_005DE230"
+},
+"code.bin:3A0F14": {
+"0": "Unk_main_vtable_005DE230"
+},
 "code.bin:3A1034": {
 "2": "Unk_VfObj7"
+},
+"code.bin:3A11AC": {
+"0": "Unk_main_vtable_005DE230"
+},
+"code.bin:3A11D0": {
+"0": "Unk_main_vtable_005DE230"
 },
 "code.bin:3A4658": {
 "1": "Unk_VfObj7"
@@ -9307,6 +10913,9 @@
 "code.bin:3A9FAC": {
 "0": "Unk_VfObj7"
 },
+"code.bin:3AA3A4": {
+"0": "Unk_main_struct_003AA630"
+},
 "code.bin:3AB314": {
 "0": "Unk_main_vtable_005DF910"
 },
@@ -9332,23 +10941,44 @@
 "code.bin:3AF9D8": {
 "0": "Unk_main_struct_003ADD38_A1"
 },
+"code.bin:3B1D9C": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B2124": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B23C4": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B2444": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:3B2470": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_VfObj7"
 },
 "code.bin:3B24C0": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_VfObj7"
 },
 "code.bin:3B2540": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_VfObj7"
 },
 "code.bin:3B25D0": {
-"1": "Unk_VfObj7"
+"0": "Unk_main_vtable_005DE8D4",
+"1": "Unk_VfObj7",
+"2": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3B265C": {
-"0": "Unk_VfObj7"
+"0": "Unk_VfObj7",
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3B278C": {
 "0": "Unk_VfObj7"
+},
+"code.bin:3B282C": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3B2850": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -9358,6 +10988,9 @@
 },
 "code.bin:3B2930": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:3B2988": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3B2A44": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -9374,8 +11007,20 @@
 "code.bin:3B2BEC": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:3B2CA8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:3B2DD0": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:3B2E24": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B2FE4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B3018": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3B3084": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -9392,11 +11037,17 @@
 "code.bin:3B32CC": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:3B3380": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:3B33AC": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
 "code.bin:3B3430": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:3B345C": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3B34CC": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -9416,14 +11067,91 @@
 "code.bin:3B3684": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:3B36F8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B3970": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B3A1C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B3A64": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B3B48": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B3F6C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B4160": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B41CC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B44BC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B46C8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B47EC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B48FC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:3B493C": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_main_struct_003B4BC8_A1"
 },
+"code.bin:3B4F74": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B50EC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B52FC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B53AC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B5408": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B54C8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B54D0": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B54D8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B560C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B5640": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B56CC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:3B5758": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_VfObj7"
 },
 "code.bin:3B57B8": {
 "1": "Unk_VfObj7"
+},
+"code.bin:3B5F70": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:3B645C": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3B7254": {
 "1": "Unk_VfObj7"
@@ -9451,6 +11179,13 @@
 },
 "code.bin:3BCAEC": {
 "1": "Unk_main_vtable_005DEC34"
+},
+"code.bin:3BCE2C": {
+"0": "Unk_main_struct_003BD124"
+},
+"code.bin:3BCE64": {
+"0": "Unk_main_struct_003BD124",
+"1": "Unk_main_struct_003BD124"
 },
 "code.bin:3BD1F4": {
 "0": "Unk_main_struct_003BD4EC"
@@ -9488,8 +11223,23 @@
 "code.bin:3C3414": {
 "1": "Unk_main_struct_003A8480"
 },
+"code.bin:3C7720": {
+"0": "Unk_main_struct_003C79E0"
+},
+"code.bin:3C8988": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:3C8BC4": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:3C9A30": {
+"0": "Unk_main_vtable_005DEDE0"
+},
 "code.bin:3CA6B0": {
 "1": "Unk_VfObj7"
+},
+"code.bin:3CBFD8": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:3CF81C": {
 "1": "Unk_VfObj7"
@@ -9530,6 +11280,9 @@
 "code.bin:3E4898": {
 "1": "Unk_VfObj7"
 },
+"code.bin:3E4A80": {
+"0": "Unk_main_vtable_005DF24C"
+},
 "code.bin:3E4FA0": {
 "0": "Unk_main_vtable_005DF24C"
 },
@@ -9557,6 +11310,12 @@
 "code.bin:3E7474": {
 "0": "Unk_main_vtable_005DF24C"
 },
+"code.bin:3E7514": {
+"0": "Unk_main_vtable_005DF24C"
+},
+"code.bin:3E762C": {
+"0": "Unk_main_vtable_005DF24C"
+},
 "code.bin:3E7D5C": {
 "0": "Unk_main_vtable_005DF24C"
 },
@@ -9578,10 +11337,22 @@
 "code.bin:3EEAC8": {
 "1": "Unk_VfObj7"
 },
+"code.bin:3EF0F4": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3EF168": {
+"1": "Unk_main_struct_003AA630"
+},
 "code.bin:3F13FC": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:3F16EC": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F179C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F191C": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:3F1A00": {
@@ -9591,13 +11362,37 @@
 "code.bin:3F1F1C": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:3F2068": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:3F234C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F2AFC": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F2CA8": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:3F2ED0": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:3F37F8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F3D40": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:3F3DD0": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F3F48": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F43A4": {
+"1": "Unk_main_struct_003AA630"
+},
+"code.bin:3F4550": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:3F483C": {
@@ -9617,6 +11412,9 @@
 },
 "code.bin:3F5828": {
 "0": "Unk_main_struct_003F584C"
+},
+"code.bin:3F58C0": {
+"1": "Unk_main_vtable_005DF560"
 },
 "code.bin:3F5A2C": {
 "0": "Unk_main_struct_003F5B1C"
@@ -9702,7 +11500,16 @@
 "code.bin:3F8354": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:3F843C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F856C": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:3F87B8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F88EC": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:3F8B10": {
@@ -9720,6 +11527,12 @@
 "code.bin:3F9178": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:3F945C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F95A8": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:3F9614": {
 "0": "Unk_main_vtable_005DF560"
 },
@@ -9729,10 +11542,19 @@
 "code.bin:3F97DC": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:3F98A4": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:3F9948": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:3F9A08": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:3F9BCC": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3F9C24": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:3F9C98": {
@@ -9750,14 +11572,34 @@
 "code.bin:3FA3E0": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:3FA4A4": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3FA524": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3FA814": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:3FA984": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:3FAC24": {
+"0": "Unk_main_vtable_005DF560",
+"1": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:3FAE48": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:3FAED8": {
-"0": "Unk_main_vtable_005DF560"
+"0": "Unk_main_vtable_005DF560",
+"1": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:3FB228": {
 "3": "Unk_main_Resource_003D9F08"
+},
+"code.bin:3FC048": {
+"0": "Unk_main_struct_003FC3B4"
 },
 "code.bin:3FE340": {
 "2": "Unk_VfObj7"
@@ -9807,10 +11649,23 @@
 "2": "Unk_main_struct_00402734_A1"
 },
 "code.bin:4078F4": {
+"1": "Unk_main_vtable_005DE8D4",
 "2": "Unk_main_struct_00407C60_A2"
 },
 "code.bin:407A4C": {
 "2": "Unk_main_struct_00407C60_A2"
+},
+"code.bin:408544": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:408F80": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:408FC8": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:409060": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:409E00": {
 "0": "Unk_main_vtable_005DF6A8"
@@ -9822,6 +11677,12 @@
 "0": "Unk_main_vtable_005DF6A8"
 },
 "code.bin:40A568": {
+"0": "Unk_main_vtable_005DF6B8"
+},
+"code.bin:40A930": {
+"0": "Unk_main_vtable_005DF6B8"
+},
+"code.bin:40AA4C": {
 "0": "Unk_main_vtable_005DF6B8"
 },
 "code.bin:40B068": {
@@ -10112,6 +11973,9 @@
 "code.bin:41CF28": {
 "1": "Unk_VfObj7"
 },
+"code.bin:41D09C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:41D720": {
 "1": "Unk_VfObj7"
 },
@@ -10143,8 +12007,23 @@
 "code.bin:41E534": {
 "1": "Unk_VfObj7"
 },
+"code.bin:41EB64": {
+"0": "Unk_main_vtable_005DD490"
+},
+"code.bin:41EBC4": {
+"0": "Unk_main_vtable_005DD490"
+},
+"code.bin:41EC74": {
+"0": "Unk_main_vtable_005DD490"
+},
+"code.bin:41EE24": {
+"0": "Unk_main_vtable_005DD490"
+},
 "code.bin:41F048": {
 "1": "Unk_VfObj7"
+},
+"code.bin:41F4A4": {
+"0": "Unk_main_struct_0041F814"
 },
 "code.bin:41F6B4": {
 "1": "Unk_VfObj7"
@@ -10484,11 +12363,29 @@
 "code.bin:443470": {
 "0": "Unk_main_struct_00443658"
 },
+"code.bin:444EDC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4464A4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:44F40C": {
 "0": "Unk_VfObj7"
 },
+"code.bin:4500F0": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:450704": {
 "0": "Unk_main_vtable_005DF24C_Poly"
+},
+"code.bin:450D90": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:451064": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4510C8": {
+"2": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:451E58": {
 "1": "Unk_VfObj7",
@@ -10529,11 +12426,50 @@
 "1": "Unk_main_vtable_005DD5D4",
 "2": "Unk_VfObj7"
 },
+"code.bin:458E4C": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:458EC8": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:459010": {
+"3": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4594D0": {
+"3": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:459640": {
+"3": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:459788": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:45979C": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:459814": {
 "1": "Unk_VfObj7"
 },
+"code.bin:459974": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:459C4C": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:459CB0": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:459D24": {
+"1": "Unk_main_vtable_005DE8D4",
+"3": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:459DF8": {
+"1": "Unk_main_vtable_005DE8D4",
 "3": "Unk_VfObj7"
+},
+"code.bin:459F00": {
+"1": "Unk_main_vtable_005DE8D4",
+"3": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:459FC8": {
 "1": "Unk_VfObj7"
@@ -10572,6 +12508,9 @@
 },
 "code.bin:45E27C": {
 "2": "Unk_main_struct_00407C60_A2"
+},
+"code.bin:45EA1C": {
+"2": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:45EC3C": {
 "0": "Unk_main_struct_0045EE40"
@@ -10618,35 +12557,63 @@
 "code.bin:464138": {
 "1": "Unk_main_struct_00443658"
 },
+"code.bin:464168": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4649D0": {
 "1": "Unk_main_struct_00443658"
 },
 "code.bin:464B74": {
 "1": "Unk_main_struct_00443658"
 },
+"code.bin:4656C4": {
+"3": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:465900": {
+"1": "Unk_main_vtable_005DE8D4",
 "2": "Unk_VfObj7"
+},
+"code.bin:465A14": {
+"1": "Unk_main_vtable_005DE8D4",
+"2": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:465B28": {
 "2": "Unk_VfObj7"
 },
+"code.bin:465BF4": {
+"2": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:465C54": {
 "1": "Unk_VfObj7"
 },
+"code.bin:465ED0": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:465FE4": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:466034": {
 "1": "Unk_VfObj7"
+},
+"code.bin:4660E4": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:466154": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:466188": {
 "1": "Unk_VfObj7"
 },
 "code.bin:466F38": {
-"0": "Unk_main_struct_00402734_A1"
+"0": "Unk_main_struct_00402734_A1",
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:466FD8": {
 "0": "Unk_main_struct_00402734_A1"
 },
 "code.bin:4671C4": {
-"0": "Unk_main_struct_00402734_A1"
+"0": "Unk_main_struct_00402734_A1",
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:467254": {
 "0": "Unk_main_struct_00402734_A1"
@@ -10654,14 +12621,45 @@
 "code.bin:468C04": {
 "1": "Unk_VfObj7"
 },
+"code.bin:4690B4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:469538": {
+"2": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:469758": {
 "2": "Unk_main_vtable_005E0D68"
 },
 "code.bin:46B1D0": {
 "1": "Unk_VfObj7"
 },
+"code.bin:46B5C0": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46B7D8": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46B898": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:46B978": {
-"0": "Unk_main_struct_00407C60_A2"
+"0": "Unk_main_struct_00407C60_A2",
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46B9D4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46B9E4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46BA8C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46BAA8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46BB7C": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:46BEC0": {
 "3": "Unk_main_vtable_005DD5D4"
@@ -10672,30 +12670,104 @@
 "code.bin:46C1FC": {
 "1": "Unk_main_vtable_005E0EF0"
 },
+"code.bin:46C5FC": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:46C6A0": {
 "1": "Unk_VfObj7"
 },
 "code.bin:46C9A8": {
-"1": "Unk_main_vtable_005DECDC"
+"1": "Unk_main_vtable_005DECDC",
+"2": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:46CA00": {
+"1": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:46CAA4": {
 "1": "Unk_main_vtable_005DECDC"
 },
 "code.bin:46CB64": {
 "1": "Unk_main_vtable_005DECDC",
-"2": "Unk_main_vtable_005DECDC"
+"2": "Unk_main_vtable_005DECDC",
+"3": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:46CC68": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46D5DC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46D620": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:46D748": {
 "1": "Unk_main_struct_00407C60_A2"
 },
 "code.bin:46D7B4": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_main_struct_0046D9B8_A1"
+},
+"code.bin:46D858": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:46D900": {
 "0": "Unk_main_struct_0046DB04"
 },
+"code.bin:46D9C4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46DA94": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:46E2A8": {
+"0": "Unk_main_vtable_005DE8D4",
+"1": "Unk_main_vtable_005DE8D4",
 "2": "Unk_main_struct_00402734_A1"
+},
+"code.bin:46E36C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46E4D8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46E520": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46E584": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46E71C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46E7A4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46E82C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46ED90": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46F0D8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46F2F4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46F3C0": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46F484": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46F568": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46F5E8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:46F69C": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:46F74C": {
 "0": "Unk_main_vtable_005E0EF0"
@@ -10737,6 +12809,9 @@
 "code.bin:4716F4": {
 "0": "Unk_main_vtable_005E0EF0"
 },
+"code.bin:4717A0": {
+"0": "Unk_main_vtable_005E0EF0"
+},
 "code.bin:471BF0": {
 "0": "Unk_main_vtable_005E0EF0"
 },
@@ -10761,11 +12836,89 @@
 "code.bin:472814": {
 "0": "Unk_main_vtable_005E0EF0"
 },
+"code.bin:472D44": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:472E28": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:474C58": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:474DFC": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:475590": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:475A74": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:475C58": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:475DB4": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:475E00": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:4760BC": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:4761E8": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:476234": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:476280": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:4763E0": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:4765B4": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:476600": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:47677C": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:4767CC": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:476A40": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:476E44": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:476EC8": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:477288": {
+"0": "Unk_main_vtable_005E0EF0"
+},
 "code.bin:477B20": {
 "1": "Unk_main_vtable_005DDF40"
 },
+"code.bin:477C88": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:477FBC": {
+"0": "Unk_main_vtable_005E0EF0"
+},
+"code.bin:478000": {
+"0": "Unk_main_vtable_005E0EF0"
+},
 "code.bin:4780C0": {
 "0": "Unk_VfObj7"
+},
+"code.bin:478720": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:479224": {
 "0": "Unk_main_struct_00479428"
@@ -10825,6 +12978,9 @@
 "code.bin:47DED8": {
 "0": "Unk_main_struct_0047C06C"
 },
+"code.bin:480238": {
+"2": "Unk_main_vtable_005DDF5C"
+},
 "code.bin:480A6C": {
 "0": "Unk_main_vtable_005E118C"
 },
@@ -10856,17 +13012,32 @@
 "code.bin:482C98": {
 "0": "Unk_main_struct_004824E8"
 },
+"code.bin:483AC4": {
+"3": "Unk_main_vtable_005DDF5C"
+},
 "code.bin:484B6C": {
 "0": "Unk_main_struct_004824E8"
 },
 "code.bin:485278": {
 "0": "Unk_main_struct_004824E8"
 },
+"code.bin:485C98": {
+"1": "Unk_main_vtable_005DDF5C"
+},
 "code.bin:486B14": {
 "1": "Unk_VfObj7"
 },
 "code.bin:486D58": {
 "1": "Unk_VfObj7"
+},
+"code.bin:487590": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:487780": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:489E90": {
+"1": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:48A304": {
 "1": "Unk_VfObj7"
@@ -10882,28 +13053,33 @@
 },
 "code.bin:48CC2C": {
 "1": "Unk_main_vtable_005DECDC",
-"2": "Unk_main_vtable_005DECDC"
+"2": "Unk_main_vtable_005DECDC",
+"3": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:48D3CC": {
 "1": "Unk_main_vtable_005DDF40"
 },
 "code.bin:48D67C": {
 "1": "Unk_main_vtable_005DECDC",
-"2": "Unk_main_vtable_005DECDC"
+"2": "Unk_main_vtable_005DECDC",
+"3": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:48DEE8": {
 "0": "Unk_main_struct_0048E0EC"
 },
 "code.bin:48E578": {
 "1": "Unk_main_vtable_005DECDC",
-"2": "Unk_main_vtable_005DECDC"
+"2": "Unk_main_vtable_005DECDC",
+"3": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:48E60C": {
-"1": "Unk_main_vtable_005DECDC"
+"1": "Unk_main_vtable_005DECDC",
+"2": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:48E864": {
 "1": "Unk_main_vtable_005DECDC",
-"2": "Unk_main_vtable_005DECDC"
+"2": "Unk_main_vtable_005DECDC",
+"3": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:48EBF4": {
 "0": "Unk_main_struct_0048E0EC"
@@ -10912,7 +13088,11 @@
 "0": "Unk_main_struct_0048E0EC"
 },
 "code.bin:48F45C": {
-"0": "Unk_main_struct_0048E0EC"
+"0": "Unk_main_struct_0048E0EC",
+"1": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:48FA74": {
+"1": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:4900A8": {
 "0": "Unk_main_struct_0048E0EC"
@@ -11113,6 +13293,15 @@
 "code.bin:4A9968": {
 "0": "Unk_main_vtable_005D4C40"
 },
+"code.bin:4AA76C": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:4AA77C": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:4AA78C": {
+"0": "Unk_main_vtable_005DD86C"
+},
 "code.bin:4AACB4": {
 "0": "Unk_main_vtable_005D50E0"
 },
@@ -11183,6 +13372,12 @@
 },
 "code.bin:4B5D90": {
 "1": "Unk_main_struct_002FD140"
+},
+"code.bin:4B97DC": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4B9810": {
+"0": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:4BCD0C": {
 "1": "Unk_main_vtable_005DBFBC_Poly"
@@ -11311,6 +13506,18 @@
 "code.bin:4C7CCC": {
 "0": "Unk_main_struct_0033B928_A1"
 },
+"code.bin:4C7F7C": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:4C7F88": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:4C7F94": {
+"0": "Unk_main_vtable_005DD86C"
+},
+"code.bin:4C8028": {
+"0": "Unk_main_vtable_005DD86C"
+},
 "code.bin:4C860C": {
 "0": "Unk_main_vtable_005DE33C"
 },
@@ -11354,11 +13561,44 @@
 "code.bin:4CAFE8": {
 "3": "Unk_main_vtable_005DE168"
 },
+"code.bin:4CB634": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CB69C": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CB748": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CB79C": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CB830": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CB850": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CB880": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CB970": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CB9D4": {
+"0": "Unk_main_vtable_005DDF5C"
+},
 "code.bin:4CBB74": {
 "0": "Unk_DllField_vtable_00107604"
 },
 "code.bin:4CBC40": {
 "3": "Unk_main_vtable_005DE33C"
+},
+"code.bin:4CC1AC": {
+"0": "Unk_main_vtable_005DDF5C"
+},
+"code.bin:4CC218": {
+"0": "Unk_main_vtable_005DDF5C"
 },
 "code.bin:4CC334": {
 "2": "Unk_main_vtable_005DE168"
@@ -11460,23 +13700,68 @@
 "0": "Unk_main_struct_004D0188",
 "1": "Unk_main_struct_004D0188_A1"
 },
+"code.bin:4D0720": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D07E4": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D08C4": {
+"1": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D0A3C": {
+"1": "Unk_main_vtable_005DE8D4",
+"2": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D0BF0": {
+"1": "Unk_main_vtable_005DE8D4",
 "3": "Unk_main_struct_0046DB04"
 },
 "code.bin:4D0CCC": {
+"1": "Unk_main_vtable_005DE8D4",
 "3": "Unk_main_struct_0046DB04"
 },
 "code.bin:4D1248": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:4D1274": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D12A8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D12E4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D1330": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:4D135C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D13F8": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:4D1400": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:4D1454": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D14E0": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D14F4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D14FC": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:4D1584": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D15EC": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:4D15F4": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -11484,8 +13769,14 @@
 "code.bin:4D1680": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:4D1728": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D1730": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:4D17B4": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:4D17E8": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -11493,8 +13784,35 @@
 "code.bin:4D17FC": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:4D1834": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D183C": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:4D18BC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D18F4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D19F8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D1AF0": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D1C18": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D1C4C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D1C80": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D1DA4": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:4D1DD8": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -11508,8 +13826,14 @@
 "code.bin:4D1F64": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:4D1F90": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D2050": {
 "0": "Unk_main_vtable_005DE8D4_Child"
+},
+"code.bin:4D20E4": {
+"0": "Unk_main_vtable_005DE8D4"
 },
 "code.bin:4D20EC": {
 "0": "Unk_main_vtable_005DE8D4_Child"
@@ -11526,17 +13850,155 @@
 "code.bin:4D244C": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:4D2478": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D24AC": {
 "0": "Unk_main_vtable_005DE8D4_Child"
 },
+"code.bin:4D2508": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D26FC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2710": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D276C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2938": {
+"2": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2994": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D299C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D29EC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2A30": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2A64": {
+"0": "Unk_main_vtable_005DE8D4",
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D2AB4": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_main_struct_003B4BC8_A1"
 },
+"code.bin:4D2B3C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2B68": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2B80": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2BA8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2C30": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2D44": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2D8C": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2E20": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2E74": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2E90": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2EA4": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D2EB8": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D31FC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D3260": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D3278": {
+"0": "Unk_main_vtable_005DE8D4"
+},
+"code.bin:4D32BC": {
+"0": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4D32EC": {
+"0": "Unk_main_vtable_005DE8D4",
 "1": "Unk_main_struct_0046DB04"
 },
 "code.bin:4D37B4": {
 "0": "Unk_main_vtable_005D6184"
+},
+"code.bin:4D48C8": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D4914": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D4E50": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D52D4": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D5318": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D5528": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D5B8C": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D5C5C": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D5F10": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D63E8": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D6698": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D68D8": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D6C80": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D6E90": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D72F4": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D77FC": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D7BA4": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D7BDC": {
+"0": "Unk_main_vtable_005DEDE0"
 },
 "code.bin:4D83B0": {
 "0": "Unk_main_Resource_003D9F08"
@@ -11646,10 +14108,55 @@
 "code.bin:4D8D90": {
 "2": "Unk_DllSparring_vtable_00019638"
 },
+"code.bin:4D943C": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D98E8": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4D9CD8": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DA234": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DA8F4": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DAB68": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DAD14": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DAFD4": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DB148": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DB6C0": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DB750": {
+"0": "Unk_main_vtable_005DEDE0"
+},
+"code.bin:4DB780": {
+"0": "Unk_main_vtable_005DEDE0"
+},
 "code.bin:4DBE24": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4DBEC0": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4DBF94": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DC22C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DC514": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4DC79C": {
@@ -11658,16 +14165,31 @@
 "code.bin:4DC7F4": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4DC8D0": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DC940": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4DCAEC": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4DCB64": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4DCD04": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DCF20": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4DCF6C": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4DD0D8": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4DD278": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4DD318": {
@@ -11700,6 +14222,9 @@
 "code.bin:4DE8FC": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4DE954": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4DE9A0": {
 "0": "Unk_main_vtable_005DF560"
 },
@@ -11718,6 +14243,9 @@
 "code.bin:4DF19C": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4DF2A4": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4DF654": {
 "0": "Unk_main_vtable_005DF560"
 },
@@ -11733,10 +14261,22 @@
 "code.bin:4DF9B8": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4DFB78": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4DFEE0": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4E02AC": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E0458": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4E067C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E075C": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4E0928": {
@@ -11763,6 +14303,12 @@
 "code.bin:4E0CD4": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4E0D3C": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E0E8C": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4E10D8": {
 "0": "Unk_main_vtable_005DF560"
 },
@@ -11775,13 +14321,28 @@
 "code.bin:4E1650": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4E1724": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E1A60": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E1CE4": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4E1E80": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4E21E8": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4E22F8": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4E25A4": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E2724": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4E2A8C": {
@@ -11790,7 +14351,13 @@
 "code.bin:4E2B1C": {
 "0": "Unk_main_vtable_005DF560"
 },
+"code.bin:4E2C74": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4E2FD4": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E3048": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4E30AC": {
@@ -11808,7 +14375,13 @@
 "code.bin:4E366C": {
 "0": "Unk_main_struct_003F5B1C"
 },
+"code.bin:4E3D8C": {
+"0": "Unk_main_vtable_005DF560"
+},
 "code.bin:4E3E44": {
+"0": "Unk_main_vtable_005DF560"
+},
+"code.bin:4E3F90": {
 "0": "Unk_main_vtable_005DF560"
 },
 "code.bin:4E3FB4": {
@@ -11907,6 +14480,9 @@
 "code.bin:4EA690": {
 "0": "Unk_main_vtable_005E0C94"
 },
+"code.bin:4EA708": {
+"1": "Unk_main_vtable_005DE8D4"
+},
 "code.bin:4EA834": {
 "1": "Unk_main_struct_003B4BC8_A1"
 },
@@ -11954,6 +14530,9 @@
 },
 "code.bin:4EC124": {
 "0": "Unk_main_struct_00402734_A1"
+},
+"code.bin:4EC488": {
+"0": "Unk_main_struct_004EC68C"
 },
 "code.bin:4EDA64": {
 "0": "Unk_main_struct_004EDC68"
