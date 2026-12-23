@@ -146,9 +146,22 @@ struct Unk_RenderPass {
 struct Unk_RenderGlobals {
     u8 m_0[0x3c];
     u32 m_3c;
-    u8 m_40[0x2c];
+    u8 m_40[8];
+    struct Unk_QuadSurface* m_48;  // the surface code.bin 0x00382FD4 draws its quad into
+    u8 m_4c[0x20];
     void (*m_halt)(const void* arg);
-    u8 pad_6C[0x64];
+    u8 pad_70[0x20];
+    s32 m_90;  // +0x90: clear the texture first
+    s32 m_94;  // +0x94..0xa0: guards of the four values below (code.bin 0x00382FD4 keeps them here)
+    s32 m_98;
+    s32 m_9c;
+    s32 m_a0;
+    f32 m_a4;  // rectangle width
+    f32 m_a8;  // rectangle height
+    f32 m_ac;  // width over texture width
+    f32 m_b0;  // height over texture height
+    s32 m_b4;
+    u8 pad_b8[0x18];
     s32 m_d0;  // +0xd0, landlint_m2c owner fold
 };
 
