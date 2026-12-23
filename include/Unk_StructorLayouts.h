@@ -365,6 +365,7 @@ struct Unk_main_vtable_005DE60C {
     union {
         u32 m_4;  // as the constructor takes it
         class Unk_main_Heap *m_childHeap;  // the child heap it owns (DressUp core factories)
+        struct Unk_main_Heap13 *m_heap13;  // the same heap where slot 13 is called (0x0049F088)
     };
     u8 m_8;
 };
