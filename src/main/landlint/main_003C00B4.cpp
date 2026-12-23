@@ -10,7 +10,7 @@ extern "C" void sub_main_003C00B4(Unk_main_vtable_005DED60 *param_1) {
   
   if ((param_1->m_140 & 0x100) == 0) {
     iVar1 = 0;
-    while (iVar1 < (int)(u32)param_1->m_26) {
+    while (iVar1 < (int)(u32)param_1->m_4.m_22) {
         iVar1 = iVar1 + 1;
       }
   }
