@@ -24,7 +24,9 @@ struct SBInitColorEntry {
     SBInitColor m_20;
 };
 
-// A point of the tables, filled through the out-of-line Vec3::Set (inlined by armlink).
+// A point of the tables, filled through the out-of-line Vec3::Set (inlined by armlink). The arguments are
+// taken by reference: by value the game's three "vmov" per point are not all emitted. The default constructor
+// (only used to build the rows without an initializer) is out of line.
 struct SBInitPoint : public Vec3 {
     SBInitPoint();
     SBInitPoint(const f32 &x_, const f32 &y_, const f32 &z_) { Set(x_, y_, z_); }
