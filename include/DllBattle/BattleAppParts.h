@@ -23,7 +23,7 @@ public:
     virtual void vf2(u32 a);
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual s32 vf5();
     u8 unk_4[0xec];
 };
 
