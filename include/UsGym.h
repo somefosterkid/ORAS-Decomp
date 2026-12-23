@@ -64,7 +64,9 @@ struct UsGymModel {
     virtual void SetSpeed(s32 index, f32 speed);  // slot 53
     virtual void vf54(); virtual void vf55(); virtual void vf56(); virtual void vf57();
     virtual f32 GetFrameMax(s32 index);  // slot 58
-    virtual void vf59(); virtual void vf60(); virtual void vf61(); virtual void vf62(); virtual void vf63();
+    virtual void vf59(); virtual void vf60();
+    virtual bool IsAnimEnd(s32 index);  // slot 61 (name guess)
+    virtual void vf62(); virtual void vf63();
     virtual void SetLoop(bool loop, s32 index);  // slot 64
     virtual void Init(UsGymHeap *heap, UsGymAlloc *alloc, UsGymFile *file, s32 a3, const UsGymOption &opt);  // slot 65
     virtual void Bind(UsGymAlloc *alloc, UsGymAnim *anim, s32 a2, s32 index, s32 a4, s32 a5);  // slot 66
