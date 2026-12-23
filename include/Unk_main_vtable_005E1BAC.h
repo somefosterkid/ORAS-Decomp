@@ -16,6 +16,21 @@ struct Unk_main_vtable_005E1BAC_Poly {
     virtual void vf1();
 };
 
+// result slots filled by command type 5, one set per part kind
+struct Unk_main_005E1BAC_Textures {
+    void *m_0[8];
+    void *m_20[8];
+    void *m_40[8];
+};
+
+// result slots filled by command type 6
+struct Unk_main_005E1BAC_Model {
+    void *m_0;
+    void *m_4;
+    void *m_8;
+    s32 m_c;
+};
+
 // module code.bin; vtable of 8 slots
 class Unk_main_vtable_005E1BAC : public Unk_main_vtable_005E1BF4 {
 public:
@@ -49,15 +64,9 @@ public:
     Unk_main_005E1C5C_Command m_12F0[32];  // +0x12f0: command ring (twin of Unk_main_vtable_005E1C5C::m_145C)
     s8 m_1DF0;  // ring head
     s8 m_1DF1;  // ring count
-    u8 unk_1DF2[0x242];
-    u32 m_2034;  // +0x2034, 1 fn
-    u32 m_2038;  // +0x2038, 1 fn
-    u32 m_203c;  // +0x203c, 1 fn
-    u32 m_2040;  // +0x2040, 1 fn
-    u32 m_2044;  // +0x2044, 1 fn
-    u32 m_2048;  // +0x2048, 1 fn
-    u32 m_204c;  // +0x204c, 1 fn
-    u32 m_2050;  // +0x2050, 1 fn
+    u8 unk_1DF2[0x2];
+    Unk_main_005E1BAC_Textures m_1DF4[6];
+    Unk_main_005E1BAC_Model m_2034[2];  // +0x2034
 };
 
 // allocated with size 0x2054 at 2 constructor call site(s) (32-bit layout)
@@ -66,7 +75,7 @@ typedef char Unk_main_vtable_005E1BAC_size_check[(sizeof(Unk_main_vtable_005E1BA
 #endif
 class Unk_main_vtable_005E1930;
 extern "C" void sub_main_0049ABA8(Unk_main_vtable_005E1BAC *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 part, s32 kind);
-extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
+extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 id, s32 a4, s32 part, s32 kind, s16 slotNo);
 extern "C" s32 sub_main_0049D034(Unk_main_vtable_005E1BAC *self);
 extern "C" s32 sub_main_0049D4AC(Unk_main_vtable_005E1BAC *self);
 extern "C" s32 sub_main_0049DA2C(Unk_main_vtable_005E1BAC *self);
