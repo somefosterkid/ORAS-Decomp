@@ -61,8 +61,6 @@ struct Unk_SaveLog {
     Unk_SaveLogEntry m_16C[10];
     Unk_SaveLogEntry m_1E4[50];
     Unk_SaveLogPlace m_43C[30];
-
-    Unk_SaveLogPlace *GetPlace(u32 no) { return &m_43C[no - 1]; }
 };
 
 // code.bin:0045F5DC, the slot for a new entry in a list of count entries
