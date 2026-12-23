@@ -14,6 +14,9 @@ struct Unk_DllPhotoViewer_vtable_000022D8_Poly {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+    u8 pad_4[0x80];
+    u8 m_84;  // +0x84, landlint_m2c owner fold
+    u8 pad_85[0x3];
 };
 
 // module DllPhotoViewer; vtable of 15 slots

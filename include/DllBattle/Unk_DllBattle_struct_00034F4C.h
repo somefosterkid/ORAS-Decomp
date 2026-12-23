@@ -3,9 +3,10 @@
 #define INCLUDE_UNK_DLLBATTLE_STRUCT_00034F4C_H
 
 #include "types.h"
+struct Unk_DllBattle_struct_00034F4C_0;
 
 struct Unk_DllBattle_struct_00034F4C {
-    s32 m_0;
+    Unk_DllBattle_struct_00034F4C_0 *m_0;
     u8 m_4;
     u8 unk_5[0x37];
     s32 m_3c;

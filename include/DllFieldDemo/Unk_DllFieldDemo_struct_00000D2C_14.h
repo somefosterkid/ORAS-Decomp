@@ -1,4 +1,4 @@
-// shared layout: one object of 22 game functions, fields = the union of their accesses, size = a lower bound (g6t1154 sharedmint)
+// shared layout: one object of 25 game functions, fields = the union of their accesses, size = a lower bound (g6t1154 sharedmint)
 #ifndef INCLUDE_UNK_DLLFIELDDEMO_STRUCT_00000D2C_14_H
 #define INCLUDE_UNK_DLLFIELDDEMO_STRUCT_00000D2C_14_H
 

@@ -11,6 +11,9 @@ struct Unk_DllFieldEventPlayer_vtable_000042A0_Poly {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(u32 a1, u32 a2, u32 a3);
+    u8 pad_4[0x20];
+    s8 m_24;  // +0x24, landlint_m2c owner fold
+    u8 pad_25[0x3];
 };
 
 // module DllFieldEventPlayer; vtable of 6 slots

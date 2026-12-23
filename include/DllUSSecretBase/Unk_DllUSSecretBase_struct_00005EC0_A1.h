@@ -4,10 +4,11 @@
 
 #include "types.h"
 
+struct Unk_DllUSSecretBase_vtable_00012FA4_54;
 struct Unk_DllUSSecretBase_struct_00005EC0_A1_4;
 
 struct Unk_DllUSSecretBase_struct_00005EC0_A1 {
-    void *m_0;
+    Unk_DllUSSecretBase_vtable_00012FA4_54 *m_0;
     Unk_DllUSSecretBase_struct_00005EC0_A1_4 *m_4;
 };
 

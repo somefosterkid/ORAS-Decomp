@@ -10,7 +10,7 @@ class Unk_DllSparring_this_0000A5A4 {
 public:
     void *m_0;  // 1 fn
     u8 unk_4[0x8];
-    u32 m_C;  // 2 fn
+    void *m_C;  // 2 fn
     void *m_10;  // 1 fn
 };
 

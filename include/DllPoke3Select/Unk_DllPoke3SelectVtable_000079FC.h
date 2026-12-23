@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLPOKE3SELECTVTABLE_000079FC_H
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_000079FC_H
 
@@ -46,7 +46,8 @@ public:
     Poke3SelectMotion *m_98;
     Unk_DllPoke3SelectVtable_000079FC_Poly *m_9c;  // +0x9c, 2 fn, slots called 0x4
     Unk_DllPoke3SelectVtable_000079FC_Poly *m_a0;  // +0xa0, 3 fn, slots called 0x4
-    u8 unk_A4[0x11];
+    u8 m_a4;  // +0xa4, landlint_m2c owner fold
+    u8 unk_A5[0x10];
     u8 m_b5;  // +0xb5, 1 fn
     u8 unk_B6[0x2a];
     s32 m_e0;  // +0xe0: the loading step

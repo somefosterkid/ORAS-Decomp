@@ -6,6 +6,7 @@
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_poke3select_lower_ViewListener.h"
 #include "iface/Unk_iface_app_poke3select_upper_ViewListener.h"
+struct Unk_DllPoke3SelectVtable_00007918_Poly_84;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_00007918_Poly {
@@ -19,6 +20,12 @@ struct Unk_DllPoke3SelectVtable_00007918_Poly {
     u8 pad_4[0xc];
     u32 m_10;  // +0x10, landlint_m2c owner fold
     u32 m_14;  // +0x14, landlint_m2c owner fold
+    u8 pad_18[0x64];
+    s32 m_7c;  // +0x7c, landlint_m2c owner fold
+    u8 pad_80[0x4];
+    Unk_DllPoke3SelectVtable_00007918_Poly_84 *m_84;  // +0x84, landlint_m2c owner fold
+    u8 pad_88[0x64];
+    s32 m_ec;  // +0xec, landlint_m2c owner fold
 };
 
 // module DllPoke3Select; vtable of 15 slots
