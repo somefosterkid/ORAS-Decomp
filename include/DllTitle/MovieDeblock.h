@@ -137,8 +137,6 @@ __forceinline void MovieRowsWeak(u32 *q, u32 alpha, u32 beta) {
     q[0] = newQ;
 }
 
-// same steps, written in the order of the game's code; reads and writes the rows itself
-
 template <int Pitch>
 inline void MovieRowsStrong(u32 *q, u32 alpha, u32 beta) {
     enum { kRow = Pitch / 4 };
