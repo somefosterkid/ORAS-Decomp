@@ -1085,7 +1085,7 @@ public:
     u8 unk_AB0[0x10];
     Unk_DllBattle_StopWatch m_ac0[30];
     u8 unk_CA0[0x4];
-    Unk_DllBattle_RecCA4 *field_CA4;
+    void *field_CA4;
     u8 unk_CA8[0x4];  // typeinfer: highest offset the code touches
 };
 
