@@ -1,77 +1,92 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030D20_H
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00030D20_H
 
 #include "types.h"
+#include "HeapNew.h"
 
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllSangoZukan_vtable_00030D20_Poly {
-    virtual void vf0(u32 a1, u32 a2);
+class Unk_DllSangoZukan_vtable_00030D20;
+struct Unk_DllSangoZukan_ListenerC;
+struct Unk_DllSangoZukan_ListenerB;
+
+extern "C" void *sub_DllSangoZukan_00000210(u32 size, Unk_main_Heap *heap);
+extern "C" void *sub_DllSangoZukan_00000DA0(void *storage, u8 *work, u32 arg);  // the base constructor
+extern "C" void sub_DllSangoZukan_00000DA8(Unk_DllSangoZukan_vtable_00030D20 *self, Unk_DllSangoZukan_ListenerC *listener);
+extern "C" void sub_DllSangoZukan_00000DB0(Unk_DllSangoZukan_vtable_00030D20 *self, Unk_DllSangoZukan_ListenerB *listener);
+
+// the 0x74-byte primary base (constructor code.bin 0x0033D5BC)
+struct Unk_DllSangoZukan_ViewBase {
+    Unk_DllSangoZukan_ViewBase() {}  // the storage is initialised by sub_DllSangoZukan_00000DA0 before this
+    virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
+    virtual void vf4();
+    virtual ~Unk_DllSangoZukan_ViewBase();  // slots 5,6
+    virtual void vf7();
+    virtual void vf8();  // slot 8: per frame update
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11(u32 a1, u32 a2);
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17(u32 a1);
+    virtual void vf18();
+    u8 unk_4[0x70];
 };
 
-// module DllSangoZukan; vtable of 19 slots
-// RTTI: ...::ZukanTouchBarView
-//   base app::ui::UITouchBarView at +0x0 (Unk_main_vtable_005DCC80)
-//   base ...::UITouchBarListener at +0x84
-// secondary vptr at +0x74 (vtable DllSangoZukan:00030D74, 7 slots)
-// secondary vptr at +0x84 (vtable DllSangoZukan:00030D98, 3 slots)
-class Unk_DllSangoZukan_vtable_00030D20 {
-public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual ~Unk_DllSangoZukan_vtable_00030D20();  // slots 5,6
-    virtual void vf7();  // slot 7
-    virtual void vf8();  // slot 8
-    virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
-    virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12();  // slot 12
-    virtual void vf13();  // slot 13
-    virtual void vf14();  // slot 14
-    virtual void vf15();  // slot 15
-    virtual void vf16();  // slot 16
-    virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
-    virtual void vf18();  // slot 18
+struct Unk_DllSangoZukan_ListenerB {
+    virtual void vfB0();
     u8 unk_4[0xc];
-    u32 m_10;  // +0x10, 3 fn
-    Unk_DllSangoZukan_vtable_00030D20_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    u8 unk_18[0x14];
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x22];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 2 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 2 fn
-    void * m_78;  // +0x78, 3 fn
-    u8 unk_7C[0x8];
-    u32 m_84;  // +0x84, 2 fn
-    u8 unk_88[0x4];
-    u8 m_8c;  // +0x8c, 1 fn
-    u8 unk_8D[0x28];
-    u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0xe];
-    Unk_DllSangoZukan_vtable_00030D20_Poly *m_c4;  // +0xc4, 2 fn, slots called 0x4
-    Unk_DllSangoZukan_vtable_00030D20_Poly *m_c8;  // +0xc8, 2 fn, slots called 0x4
-    Unk_DllSangoZukan_vtable_00030D20_Poly *m_cc;  // +0xcc, 2 fn, slots called 0x4
-    u8 unk_D0[0x10];
-    Unk_DllSangoZukan_vtable_00030D20_Poly *m_e0;  // +0xe0, 4 fn, slots called 0x0
-    u32 m_e4;  // +0xe4, 3 fn
-    u32 m_e8;  // +0xe8, 3 fn
-    u32 m_ec;  // +0xec, 2 fn
 };
 
-// 32-bit layout: at least 0xf0 bytes (highest member seen); allocation sites disagree or are absent
+struct Unk_DllSangoZukan_ListenerC {
+    Unk_DllSangoZukan_ListenerC(u8 *work) : m_4(work), m_8(0x12) {}
+    virtual void vfC0();
+    u8 *m_4;
+    u8 m_8;
+};
+
+struct Unk_DllSangoZukan_Member90 {
+    Unk_DllSangoZukan_Member90() : m_28(0), m_30(1) {}
+    virtual void vfM0();
+    u8 unk_4[0x24];
+    u32 m_28;
+    u8 unk_2c[0x4];
+    u8 m_30;
+};
+
+struct Unk_DllSangoZukan_Vec12 {
+    u32 m_0;
+    u32 m_4;
+    u32 m_8;
+};
+
+extern const Unk_DllSangoZukan_Vec12 data_DllSangoZukan_00000064;
+
+class Unk_DllSangoZukan_vtable_00030D20 : public Unk_DllSangoZukan_ViewBase, public Unk_DllSangoZukan_ListenerB, public Unk_DllSangoZukan_ListenerC {
+public:
+    Unk_DllSangoZukan_vtable_00030D20(u8 *work)
+        : Unk_DllSangoZukan_ListenerC(work), m_c4(0), m_c8(0), m_cc(0), m_d0(0),
+          m_d4(data_DllSangoZukan_00000064), m_e0(0), m_e4(0), m_e8(0), m_ec(0) {
+        sub_DllSangoZukan_00000DA8(this, this);
+        sub_DllSangoZukan_00000DB0(this, this);
+    }
+    static void *operator new(size_t, void *storage) { return storage; }
+    virtual void vf7();  // slot 7
+    Unk_DllSangoZukan_Member90 m_90;
+    u32 m_c4;
+    u32 m_c8;
+    u32 m_cc;
+    u8 m_d0;
+    Unk_DllSangoZukan_Vec12 m_d4;
+    u32 m_e0;
+    u32 m_e4;
+    u32 m_e8;
+    u32 m_ec;
+    u32 m_f0;
+};
+
 #endif

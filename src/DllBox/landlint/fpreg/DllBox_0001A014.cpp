@@ -4,8 +4,8 @@
 #include "nw/lyt/Material.h"
 #include "DllBox/Unk_DllBox_this_0000CF28.h"
 using nw::lyt::ColorRgba;
-extern "C" ColorRgba* sub_DllBox_00000560(u32 lyt, u32 a, u32 b, s32 c);
-extern "C" void sub_DllBox_00000568(u32 lyt, u32 a, u32 b, s32 c, ColorRgba* col);
+extern "C" ColorRgba* sub_DllBox_00000560(Unk_main_LytHolder* lyt, u32 a, u32 b, s32 c);
+extern "C" void sub_DllBox_00000568(Unk_main_LytHolder* lyt, u32 a, u32 b, s32 c, ColorRgba* col);
 extern "C" s32 sub_DllBox_0000CF28(Unk_DllBox_this_0000CF28* self, u32 a, u32 b);
 // tint a pane colour: full white when the slot is selectable, dark grey otherwise (alpha kept)
 extern "C" void sub_DllBox_0001A014(Unk_DllBox_this_0000CF28* self, u32 a, u32 b, u32 c, s32 mode, u32 d)

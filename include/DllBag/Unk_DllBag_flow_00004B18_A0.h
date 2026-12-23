@@ -12,6 +12,7 @@ struct Unk_DllBag_flow_00004B18_A0 {
     u32 m_3c;
     u8 m_pad2[0x18];
     void *m_58;  // fieldinfer: was s32, 3 fn (asm)
+    u32 m_5c;  // address passed on (DllBag:0x0000780C)
 };
 
 #endif

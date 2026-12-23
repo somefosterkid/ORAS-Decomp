@@ -1,4 +1,4 @@
-DllBattleMatch 00000184
+DllBattleMatch 00000184  # scope g6t893 as:btail,mparent,prev or:btail,mparent,prev
 DllBattleMatch 0000C124  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattleMatch 0000C36C  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBattleMatch 0000C478  # scope g6t893 as:btail,prev,push or:btail,prev,push

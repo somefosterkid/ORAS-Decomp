@@ -28,6 +28,13 @@ struct KgMtx33 {
     s32 m[3][3];
 };
 
+// a matrix under construction and the point it anchors to (00012EE4 keeps the pair on the stack)
+struct KgWarpTarget {
+    KgMtx33 *m_mtx;
+    KgPoint16 m_point;
+    KgWarpTarget(KgMtx33 *mtx, const KgPoint16 &point) : m_mtx(mtx), m_point(point) {}
+};
+
 // face landmarks, image coordinates
 struct KgLandmarks {
     KgPoint16 m_points[76];

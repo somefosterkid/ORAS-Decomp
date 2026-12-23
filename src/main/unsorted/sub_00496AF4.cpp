@@ -8,7 +8,7 @@ static void InitDevice(Unk_main_vtable_005E1940* self_, Unk_main_005E1940_Manage
         if ((s32)self_->m_index20< 0) sub_0011F074(0, 0, 0);
     } }
 //! code.bin:0x00496AF4 sub_00496AF4
-void Unk_main_vtable_005E1940::sub_00496AF4(u32 b, u32 c, const Unk_main_005E1940_Source* src) {
+void Unk_main_vtable_005E1940::sub_00496AF4(const Unk_main_005E1940_Arg* b, u32 c, const Unk_main_005E1940_Source* src) {
     Unk_main_005E1940_Manager* manager = data_0062F818;
     InitDevice(this, manager, src);
     if (src->m_index4 != -1) {

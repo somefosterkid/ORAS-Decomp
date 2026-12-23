@@ -50,6 +50,8 @@ struct FieldMoveAttr {
     u16 m_0;
     u16 m_2;
     u32 m_4;
+    u8 pad_8[0x18];
+    Vec3 m_20;
 };
 
 // set up by sub_DllField_0008F730; two of them sit at 0x740 and 0x77C

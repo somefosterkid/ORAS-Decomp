@@ -21,6 +21,16 @@ struct StreamTable {
     StreamInfo m_infos[256];
 };
 
+// one buffered packet of a stream
+struct PacketInfo {
+    u64 m_time;
+    u32 m_size;
+    u32 m_total;
+    u8 m_kind;
+};
+
+typedef LinkedPtr<PacketInfo> PacketPtr;
+
 // what one stream index has buffered
 class StreamBuffer {
 public:
@@ -32,8 +42,8 @@ public:
     Allocator *m_alloc;
     RingBuffer<u8> m_4;
     Vector<u32> m_1C;
-    RingBuffer<u32> m_2C;
-    LinkedPtr<Allocator> m_44;
+    RingBuffer<PacketPtr> m_2C;
+    PacketPtr m_44;  // the packet being filled
     Vector<u32> m_54;
     u32 m_64;
     bool m_68;  // the stream was declared by the packet read last
@@ -56,8 +66,33 @@ public:
 };
 
 typedef LinkedPtr<Stream> StreamPtr;
+}  // namespace MoLive
+
+extern "C" void *sub_DllTitle_0000F03C(void *ptr);  // the StreamPtr destructor where the game did not inline it
+
+namespace MoLive {
+
+// a StreamPtr as the stream map holds it: the same layout, its destructor is called
+class MapStreamPtr {
+public:
+    __forceinline MapStreamPtr(Allocator *alloc, Stream *p) : m_alloc(alloc), m_ptr(p), m_prev(this), m_next(this) {}
+    __forceinline MapStreamPtr(const MapStreamPtr &o) : m_alloc(o.m_alloc), m_ptr(o.m_ptr)
+    {
+        m_next = o.m_next;
+        m_next->m_prev = this;
+        m_prev = &o;
+        o.m_next = this;
+    }
+    __forceinline ~MapStreamPtr() { sub_DllTitle_0000F03C(this); }
+
+    Allocator *m_alloc;
+    Stream *m_ptr;
+    mutable const MapStreamPtr *m_prev;
+    mutable const MapStreamPtr *m_next;
+};
+
 typedef Tree<u32, StreamPtr> StreamTree;
-typedef Map<u32, StreamPtr> StreamMap;
+typedef Map<u32, MapStreamPtr> StreamMap;
 typedef Buffer<StreamPtr> StreamPtrBuffer;
 typedef Vector<StreamPtr> StreamPtrVector;
 

@@ -8,6 +8,7 @@
 #include "MemberRecords.h"
 
 struct Unk_DllBattle_SlotTable;
+struct Unk_DllBattle_flow_00033140_A0;
 struct Unk_DllBattle_Ctx2 {
     void* m_0;  // +0x0: width from 35 function(s)
     u8 m_4;  // +0x4: width from 2 function(s)
@@ -114,6 +115,17 @@ struct Unk_DllBattle_Ctx {
 };
 struct Unk_DllBattle_SlotTable;
 
+class Unk_main_Heap;
+class Unk_DllBattle_Actor;
+struct BtlEffectMgr;
+class Unk_main_0037858C;
+class Unk_main_vtable_005DECDC;
+class Unk_main_vtable_005DDA20;
+struct Unk_DllBattle_Obj80;
+struct Unk_DllBattle_Obj1D8;
+struct Unk_DllBattle_Obj1DC;
+struct Unk_DllBattle_Vf14Res;
+
 // Unknown polymorphic helper object (slot count guessed from the slots the battle controller calls).
 struct Unk_DllBattle_Obj {
     virtual void vf0();
@@ -142,16 +154,66 @@ struct Unk_DllBattle_Obj {
     virtual void vf23();
     virtual void vf24();
     virtual s32 vf25();
+    struct Unk_DllBattle_Gfx *m_4;  // +0x4: the heap its users allocate from (0x00038E18)
+    u8 unk_8[0x204];
+    Vec3 m_20c;
 };
 
 // Polymorphic graphics-node-like object seen through several members (vtable slot offsets 0x4..0x120 are called;
 // all members typed with it are ASSUMED to share one base class: only the called slot set differs).
+// g6t1646: the records sub_DllBattle_0004860C walks each frame (roles from its accesses)
+class Unk_DllBattle_vtable_000E57E0;
+struct Unk_DllBattle_Gfx;
+struct Unk_DllBattle_EmitterRec {
+    u32 m_0;
+    u8 m_4;
+    u8 unk_5[0x1f];
+};
+struct Unk_DllBattle_Emitter {
+    virtual ~Unk_DllBattle_Emitter();
+    u8 unk_4[0x49];
+    u8 m_4d;
+    u8 unk_4E[0x66];
+    Unk_DllBattle_EmitterRec *m_b4;
+    u8 unk_B8[0x20];
+    s32 m_d8;
+    s32 m_dc;
+    s32 m_e0;
+    s32 m_e4;
+    u32 m_e8;
+    u8 unk_EC[0x150];
+    s32 m_23c;
+};
+struct Unk_DllBattle_Rec418 {
+    Unk_DllBattle_vtable_000E57E0 *m_0;
+    u32 m_4;
+    void *m_8;
+    void *m_c;
+    void *m_10;
+    u8 unk_14[0x90];
+    f32 m_a4;
+    f32 m_a8;
+};
+struct Unk_DllBattle_Rec444Sub {
+    u8 unk_0[0x14];
+    u32 m_14;
+};
+struct Unk_DllBattle_Rec444 {
+    u8 unk_0[0xc];
+    void *m_c;
+    Unk_DllBattle_Rec444Sub *m_10;
+    u8 m_14;
+};
+struct Unk_DllBattle_RecCA4 {
+    u8 unk_0[0x24];
+    void *m_24;
+};
 struct Unk_DllBattle_Gfx {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(s32 on);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -162,7 +224,7 @@ struct Unk_DllBattle_Gfx {
     virtual void vf12();
     virtual void* vf13();  // g6t999: returns the heap the caller allocates from (0x000817CC)
     virtual void vf14();
-    virtual void vf15();
+    virtual void vf15(const Vec3 *pos, const Vec3 *target);
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
@@ -220,8 +282,30 @@ struct Unk_DllBattle_Gfx {
     virtual void vf70();
     virtual void vf71();
     virtual void vf72();
-    u8 unk_4[0x190];
+    u8 unk_4[0xb4];
+    Unk_DllBattle_vtable_000E57E0 *m_b8;  // +0xb8: the battle screen
+    s32 m_bc;
+    u8 unk_C0[0x38];
+    void *m_f8;
+    u8 unk_FC[0x60];
+    Unk_main_0037858C *m_15c;  // +0x15c: a camera
+    u8 unk_160[0x4];
+    void *m_164;
+    u8 unk_168[0xc];
+    s32 m_174;
+    u8 unk_178[0x4];
+    u8 m_17c;
+    u8 unk_17D;
+    u8 m_17e;
+    u8 unk_17F[0x11];
+    u8 m_190;
+    u8 unk_191[0x2];
+    s8 m_193;
     u8 m_194;  // +0x194
+    u8 unk_195[0x7];
+    s32 m_19c;
+    s32 m_1a0;
+    s32 m_1a4;
 };
 
 struct Unk_DllBattle_Rec234 {
@@ -502,10 +586,27 @@ struct Unk_DllBattle_Pair {
     u32 m_second;
 };
 
+#include "DllBattle/BtlPosList.h"
 // the constant table at 0xE0BA4 (rev2 0xE0B88): 8-byte entries from +0x9c
 class Unk_DllBattle_vtable_000E57E0;
 struct Unk_DllBattle_Tbl_E0BA4 {
-    u8 unk_0[0x9c];
+    BtlPosList4 m_0;
+    BtlPosList4 m_4;
+    u8 unk_8[0x14];
+    BtlPosList4 m_1c;
+    BtlPosList4 m_20;
+    BtlPosList4 m_24;
+    BtlPosList4 m_28;
+    u8 unk_2c[8];
+    BtlPosList8 m_34;
+    BtlPosList8 m_3c;
+    BtlPosList8 m_44;
+    BtlPosList8 m_4c;
+    BtlPosList8 m_54;
+    BtlPosList8 m_5c;
+    BtlPosList8 m_64;
+    BtlPosList8 m_6c;
+    u8 unk_74[0x28];
     Unk_DllBattle_Pair m_9c[10];
     u8 unk_ec[8];
     bool (Unk_DllBattle_vtable_000E57E0::*m_f4)();
@@ -576,7 +677,7 @@ public:
     virtual bool vf11();  // slot 11, DllBattle:00049B50; the return type is a guess from its code
     virtual void vf12();  // slot 12, DllBattle:0003A200
     virtual void vf13();  // slot 13, DllBattle:0004860C
-    virtual void vf14();  // slot 14, DllBattle:0003A448
+    virtual struct Unk_DllBattle_Vf14Res *vf14();  // slot 14, DllBattle:0003A448
     virtual void* vf15();  // slot 15, DllBattle:00038DFC
     virtual struct Unk_DllBattle_PokeParam *vf16(u32 a1);  // slot 16, DllBattle:000D2C38
     virtual Unk_00061A04_0007C71C *vf17();  // slot 17, DllBattle:0005B8B0
@@ -666,6 +767,7 @@ public:
     virtual s32 vf100();  // slot 100, DllBattle:000471EC; the return type is a guess from its code
     virtual void vf101();  // slot 101, DllBattle:00041388
 
+    bool IsBusy() const { return m_738.m_first != 0 || ((m_738.m_second & 1) && m_738.m_second != 0) || (field_754 && field_758 < 0 && !field_750); }
     void f_000456C4();
     void f_00042448();
     u8 f_00046DE0();
@@ -709,7 +811,10 @@ public:
     Unk_DllBattle_SlotTable *field_14;  // +0x14
     u8 field_18;  // +0x18, a guess: from 2 functions
     u8 unk_19[0x3];  // +0x19: nothing seen to use it
-    Unk_DllBattle_Gfx *field_1C;  // slots called through it: 0x34 | +0x1c, a guess: a pointer, from 4 functions
+    union {
+        Unk_DllBattle_Gfx *field_1C;  // slots called through it: 0x34 | +0x1c, a guess: a pointer, from 4 functions
+        Unk_main_Heap *m_heap;        // the same word as sub_DllBattle_00084818 passes it on
+    };
     Unk_DllBattle_Gfx *m_20;  // the second heap: slot 0x34
     u8 unk_24[0x4];
     void* m_28;  // +0x28: width from 1 function(s)
@@ -724,18 +829,20 @@ public:
     Unk_DllBattle_Obj *field_70;  // slots called through it: 0x4 | +0x70, a guess: a pointer, from 2 functions
     Unk_DllBattle_Obj *field_74;  // slots called through it: 0x4 | +0x74, a guess: a pointer, from 2 functions
     Unk_DllBattle_Obj *field_78;  // slots called through it: 0x4 | +0x78, a guess: a pointer, from 2 functions
-    u32 field_7C;  // +0x7c, a guess: from 2 functions
-    u32 field_80;  // +0x80, a guess: from 2 functions
+    Unk_main_vtable_005DECDC *field_7C;  // +0x7c, a guess: from 2 functions
+    Unk_DllBattle_Obj80 *field_80;  // +0x80, a guess: from 2 functions
     u8 unk_84[0x4];  // +0x84: nothing seen to use it
-    u32 field_88;  // +0x88, a guess: from 1 function
+    Unk_main_vtable_005DDA20 *field_88;  // +0x88, a guess: from 1 function
     Unk_DllBattle_ViewPlayer *field_8C;  // +0x8c, a guess: from 2 functions
     void *field_90;  // +0x90, a guess: from 2 functions
     u8 field_94;  // +0x94, a guess: from 2 functions
-    u8 unk_95[0xf];  // +0x95: nothing seen to use it
+    u8 unk_95[0xb];
+    u32 field_A0;
     u8 field_A4;  // +0xa4, a guess: from 1 function
     u8 unk_A5[0x7];  // +0xa5: nothing seen to use it
     Unk_DllBattle_Obj *field_AC;  // slots called through it: 0x4 | +0xac, a guess: a pointer, from 2 functions
-    u8 unk_B0[0x1c];  // +0xb0: nothing seen to use it
+    u8 *m_b0[6];  // +0xb0: model nodes looked up by name (0x00038E18)
+    u8 *m_c8;
     Unk_main_vtable_005E1930 *field_CC;  // +0xcc, a guess: from 1 function
     Unk_main_vtable_005DD6AC *m_d0;  // fieldinfer: +0xd0, 2 fn (asm)
     u32 m_d4;  // fieldinfer: +0xd4, 2 fn (asm)
@@ -749,10 +856,13 @@ public:
     u8 unk_EE[0x2];
     u32 m_f0;  // +0xf0
     f32 field_F4;  // +0xf4, a guess: from 1 function
-    u32 field_F8;  // +0xf8, a guess: from 1 function
+    f32 field_F8;
     u16 field_FC;  // +0xfc, a guess: from 1 function
     u8 unk_FE[0x2];  // +0xfe: nothing seen to use it
-    Unk_DllBattle_Gfx *field_100[2];  // slots called through it: 0x4,0x8,0xc,0x1c,0x60,0x7c,0x98,0xc4,0xc8,0xcc,0x120; a stride-4 array (index = a side) | +0x100
+    union {
+        Unk_DllBattle_Gfx *field_100[2];  // slots called through it: 0x4,0x8,0xc,0x1c,0x60,0x7c,0x98,0xc4,0xc8,0xcc,0x120; a stride-4 array (index = a side) | +0x100
+        Unk_DllBattle_Actor *m_actors[2];  // the models, indexed by place
+    };
     void* m_108;  // +0x108: width from 1 function(s)
     Unk_DllBattle_Gfx *field_10C;  // slots called through it: 0x8 | +0x10c, a guess: a pointer, from 2 functions
     void* m_110;  // +0x110: width from 1 function(s)
@@ -770,23 +880,17 @@ public:
     u32 m_148;  // fieldinfer: +0x148, 1 fn (asm)
     u32 m_14c;  // fieldinfer: +0x14c, 1 fn (asm)
     u32 m_150;  // fieldinfer: +0x150, 1 fn (asm)
-    Unk_DllBattle_Gfx *field_154[2];  // slots called through it: 0x4,0xc,0x60,0xc4,0xc8
-    void *m_15c;  // +0x15c: width from 1 function(s)  // fieldinfer: was u32, 5 fn (asm)
-    void *m_160;  // +0x160: width from 1 function(s)  // fieldinfer: was u32, 5 fn (asm)
-    void *m_164;  // +0x164: width from 1 function(s)  // fieldinfer: was u32, 5 fn (asm)
-    void *m_168;  // +0x168: width from 1 function(s)  // fieldinfer: was u32, 5 fn (asm)
-    Unk_DllBattle_Obj *field_16C;  // slots called through it: 0x4 | +0x16c, a guess: a pointer, from 2 functions
-    Unk_DllBattle_Obj *field_170;  // slots called through it: 0x4 | +0x170, a guess: a pointer, from 2 functions
-    void *m_174;  // +0x174: width from 1 function(s)  // fieldinfer: was u32, 2 fn (asm)
-    void *m_178;  // +0x178: width from 1 function(s)  // fieldinfer: was u32, 2 fn (asm)
-    void *m_17c;  // +0x17c: width from 1 function(s)  // fieldinfer: was u32, 2 fn (asm)
-    void *m_180;  // +0x180: width from 1 function(s)  // fieldinfer: was u32, 2 fn (asm)
+    Unk_DllBattle_Gfx *field_154[6];
+    Unk_DllBattle_Obj *field_16C;
+    Unk_DllBattle_Obj *field_170;
+    Unk_DllBattle_Gfx *field_174[2];
+    Unk_DllBattle_Gfx *field_17C[2];
     Unk_DllBattle_Obj *field_184;  // slots called through it: 0x4 | +0x184, a guess: a pointer, from 2 functions
     Unk_DllBattle_Gfx *field_188;  // slots called through it: 0x4,0xc4 | +0x188, a guess: a pointer, from 3 functions
     Unk_DllBattle_Gfx *field_18C;  // slots called through it: 0x4,0xc4 | +0x18c, a guess: a pointer, from 3 functions
     Unk_DllBattle_Sub190 *m_190;  // +0x190, a guess: a pointer, from 5 functions
     void *field_194;  // +0x194, a guess: a pointer, from 3 functions
-    void *field_198;  // +0x198, a guess: a pointer, from 4 functions
+    Unk_DllBattle_flow_00033140_A0 *field_198;
     Unk_DllBattle_VoiceStep *field_19C;  // +0x19c, a guess: a pointer, from 4 functions
     BtlEffectRes *field_1A0;  // +0x1a0, a guess: from 1 function
     Unk_DllBattle_Obj *field_1A4;  // slots called through it: 0x4 | +0x1a4, a guess: a pointer, from 2 functions
@@ -803,32 +907,26 @@ public:
     u32 m_1cc;  // +0x1cc: width from 1 function(s)
     u32 m_1d0;  // +0x1d0: width from 1 function(s)
     u32 m_1d4;  // +0x1d4: width from 1 function(s)
-    Unk_DllBattle_Obj *field_1D8;  // slots called through it: 0x4 | +0x1d8, a guess: a pointer, from 2 functions
-    Unk_DllBattle_Obj *field_1DC;  // slots called through it: 0x4 | +0x1dc, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj1D8 *field_1D8;  // slots called through it: 0x4 | +0x1d8, a guess: a pointer, from 2 functions
+    Unk_DllBattle_Obj1DC *field_1DC;  // slots called through it: 0x4 | +0x1dc, a guess: a pointer, from 2 functions
     u32 m_1e0;  // fieldinfer: +0x1e0, 1 fn (asm)
     u8 unk_1E4[0x4];
     u32 field_1E8;  // +0x1e8, a guess: from 1 function
     Unk_DllBattle_Gfx *field_1EC;  // slots called through it: 0x4,0x10 | +0x1ec, a guess: a pointer, from 4 functions
-    Unk_DllBattle_Gfx *field_1F0;  // slots called through it: 0x48 | +0x1f0, a guess: a pointer, from 2 functions
-    u32 field_1F4;  // +0x1f4, a guess: from 1 function
-    Unk_DllBattle_Gfx *field_1F8;  // slots called through it: 0x48 | +0x1f8, a guess: a pointer, from 2 functions
-    Unk_DllBattle_Obj *field_1FC;  // slots called through it: 0x4 | +0x1fc, a guess: a pointer, from 4 functions
-    u8 unk_200[0x4];  // +0x200: nothing seen to use it
-    u32 field_204;  // +0x204, a guess: from 1 function
-    Vec3 m_208;  // +0x208: a position (copied whole by sub_DllBattle_0009245C; the actors face it, sub_DllBattle_0008E0D8)
-    u8 unk_214[0xc];  // +0x214: nothing seen to use it
-    f32 field_220;  // +0x220, a guess: from 1 function
-    f32 field_224;  // +0x224, a guess: from 1 function
-    f32 field_228;  // +0x228, a guess: from 1 function
-    u8 unk_22C[0xc];  // +0x22c: nothing seen to use it
-    Vec3 m_238;  // +0x238: a rotation copied whole by sub_DllBattle_0009245C
-    u8 unk_244[0xc];
-    u8 m_250;  // fieldinfer: +0x250, 1 fn (asm)
-    u8 unk_251[0x3];
+    Unk_main_0037858C *field_1F0;  // +0x1f0: the camera in use
+    Unk_main_0037858C *m_1f4[2];   // +0x1f4: the two cameras (0x00038E18)
+    Unk_main_0037858C *field_1FC;
+    u8 field_200;
+    u8 unk_201[0x3];
+    Unk_main_0037858C *field_204;
+    Vec3 m_208[2];  // +0x208: camera eyes (the actors face [0], sub_DllBattle_0008E0D8)
+    Vec3 m_220[2];  // +0x220: added to both eye and target (sub_DllBattle_0004860C)
+    Vec3 m_238[2];  // +0x238: camera targets
+    u8 m_250[2];
+    u8 unk_252[0x2];
     Unk_DllBattle_Obj *field_254;  // slots called through it: 0x4 | +0x254, a guess: a pointer, from 2 functions
-    void *m_258;  // fieldinfer: +0x258, 1 fn (asm)
-    void *m_25c;  // fieldinfer: +0x25c, 1 fn (asm)
-    u8 unk_260[0x1];
+    Unk_DllBattle_Gfx *field_258[2];
+    u8 m_260;
     u8 m_261;  // +0x261
     u8 m_262;  // +0x262
     s8 m_263;  // +0x263: width from 1 function(s)
@@ -838,24 +936,22 @@ public:
     Unk_DllBattle_LayoutSlot m_26c;
     Unk_DllBattle_LayoutSlot m_284;
     u8 unk_29C[0x14];
-    Unk_DllBattle_this_00037334 *m_2b0;  // fieldinfer: +0x2b0, 3 fn (asm)
-    u8 unk_2B4[0x4];
+    Unk_DllBattle_this_00037334 *m_2b0[2];
     u32 m_2b8;  // +0x2b8: width from 1 function(s)
     u8 unk_2BC[0xc];
     s32 field_2C8;  // +0x2c8, a guess: from 4 functions
     u32 m_2cc;  // +0x2cc: width from 1 function(s)
     u32 m_2d0;  // +0x2d0: width from 1 function(s)
-    u32 field_2D4;  // +0x2d4, a guess: from 2 functions
+    union {
+        u32 field_2D4;  // +0x2d4, a guess: from 2 functions
+        BtlEffectMgr *m_effects;  // the effect manager (sub_DllBattle_00084818)
+    };
     s32 m_2d8[10];  // +0x2d8: per group, the number of actors in m_300 (g6t999, sub_DllBattle_00091FE0)
     Unk_DllBattle_Actor **m_300[10];  // +0x300: per group, its actors
     s32 m_328[10];  // +0x328: per group, the number of actors in m_350 (g6t999, sub_DllBattle_0008E0D8)
     Unk_DllBattle_Actor **m_350[10];  // +0x350: per group, its actors
     u8 unk_378[0x418 - 0x378];
-    u32 m_418;  // +0x418: width from 1 function(s)
-    u32 m_41c;  // +0x41c: width from 1 function(s)
-    u32 m_420;  // +0x420: width from 1 function(s)
-    u32 m_424;  // +0x424: width from 1 function(s)
-    u32 m_428;  // +0x428: width from 1 function(s)
+    Unk_DllBattle_Rec418 *m_418[5];
     u32 m_42c;  // +0x42c: width from 1 function(s)
     u32 m_430;  // +0x430: width from 1 function(s)
     u32 m_434;  // +0x434: width from 1 function(s)
@@ -863,19 +959,11 @@ public:
     u32 m_43c;  // +0x43c: width from 1 function(s)
     u8 m_440;  // fieldinfer: +0x440, 1 fn (asm)
     u8 unk_441[0x3];
-    Unk_DllBattle_Obj *field_444;  // slots called through it: 0x4 | +0x444, a guess: a pointer, from 4 functions
+    Unk_DllBattle_Rec444 *field_444;
     void *m_448;  // fieldinfer: +0x448, 1 fn (asm)
-    u32 m_44c;  // +0x44c: width from 1 function(s)
-    u32 m_450;  // +0x450: width from 1 function(s)
-    u32 m_454;  // +0x454: width from 1 function(s)
-    u32 m_458;  // +0x458: width from 1 function(s)
-    u32 m_45c;  // +0x45c: width from 1 function(s)
-    u32 m_460;  // +0x460: width from 1 function(s)
-    u32 m_464;  // +0x464: width from 1 function(s)
-    u32 m_468;  // +0x468: width from 1 function(s)
-    u32 m_46c;  // +0x46c: width from 1 function(s)
-    u32 m_470;  // +0x470: width from 1 function(s)
-    u8 unk_474[0x18];
+    Unk_DllBattle_Emitter **m_44c[5];
+    s32 m_460[5];
+    Unk_DllBattle_Gfx *field_474[6];
     Unk_DllBattle_Gfx *field_48C;  // slots called through it: 0xc4 | +0x48c, a guess: a pointer, from 2 functions
     u8 field_490;  // +0x490, a guess: from 1 function
     u8 unk_491[0x3];  // +0x491: nothing seen to use it
@@ -885,10 +973,8 @@ public:
     u8 m_49a;  // +0x49a: width from 1 function(s)
     u8 unk_49B[0x19];
     u8 field_4B4;  // +0x4b4, a guess: from 1 function
-    u8 field_4B5;  // +0x4b5, a guess: from 1 function
-    u8 field_4B6;  // +0x4b6, a guess: from 1 function
-    u8 field_4B7;  // +0x4b7, a guess: from 1 function
-    u8 unk_4B8[0x3];  // +0x4b8: nothing seen to use it
+    u8 field_4B5[3];
+    u8 field_4B8[3];  // +0x4b8: nothing seen to use it
     u8 field_4BB;  // +0x4bb, a guess: from 1 function
     u8 m_4bc;  // +0x4bc: width from 1 function(s)
     u8 m_4bd;  // +0x4bd: width from 1 function(s)
@@ -896,7 +982,7 @@ public:
     u8 unk_4BF[0x75];
     u32 m_534;  // fieldinfer: +0x534, 1 fn (asm)
     u8 unk_538[0x15c];
-    void *field_694;  // +0x694, a guess: a pointer, from 4 functions
+    Unk_main_0037858C *field_694;
     u8 unk_698[0x4];  // +0x698: nothing seen to use it
     u32 field_69C;  // +0x69c, a guess: from 1 function
     u32 field_6A0;  // +0x6a0, a guess: from 1 function
@@ -960,7 +1046,7 @@ public:
     u8 field_754;  // +0x754, a guess: from 1 function
     u8 m_755;  // fieldinfer: +0x755, 1 fn (asm)
     u8 unk_756[0x2];
-    u32 field_758;  // +0x758, a guess: from 1 function
+    s32 field_758;
     u8 unk_75C[0x4];
     u32 m_760;  // +0x760
     u32 m_764;  // +0x764
@@ -1019,20 +1105,24 @@ public:
     u32 m_a10;  // fieldinfer: +0xa10, 1 fn (asm)
     u8 unk_A14[0xc];
     Unk_DllBattle_StopWatch m_a20;
-    u8 unk_A30[0x20];
+    u8 unk_A30[0x10];
+    Unk_DllBattle_StopWatch m_a40;
     Unk_DllBattle_StopWatch m_a50;
     Unk_DllBattle_StopWatch m_a60;
     u8 unk_A70[0x30];
     Unk_DllBattle_StopWatch m_aa0;
-    u8 unk_AB0[0x1f4];
-    void *field_CA4;  // +0xca4, a guess: a pointer, from 4 functions
+    u8 unk_AB0[0x10];
+    Unk_DllBattle_StopWatch m_ac0[30];
+    u8 unk_CA0[0x4];
+    void *field_CA4;
     u8 unk_CA8[0x4];  // typeinfer: highest offset the code touches
 };
 
 // the voice line of the opening (+0x19c)
 struct Unk_DllBattle_VoiceStep {
     Unk_DllBattle_vtable_000E57E0 *m_0;
-    u8 unk_4[0x18];
+    void *m_4;
+    u8 unk_8[0x14];
     u8 m_1c;
     u8 unk_1D;
     u8 m_1e;  // the line was started

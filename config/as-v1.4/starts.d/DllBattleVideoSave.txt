@@ -1,1 +1,1 @@
-DllBattleVideoSave 00001200
+DllBattleVideoSave 00001200  # scope g6t893 as:btail,call,mparent,prev,push or:btail,call,mparent,prev,push

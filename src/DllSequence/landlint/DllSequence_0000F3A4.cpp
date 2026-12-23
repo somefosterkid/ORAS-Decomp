@@ -10,9 +10,9 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void sub_DllSequence_0000F3A4(Unk_DllSequence_vtable_00018DAC *param_1)
 {
-  int iVar1;
+  Unk_SeqSlotObj *iVar1;
   
-  iVar1 = *(int *)(param_1->m_10 + param_1->m_18 * 0x18 + 0xc);
+  iVar1 = param_1->m_10[param_1->m_18].m_c;
   if ((iVar1 != 0) && (param_1->m_1c != param_1->m_20)) {
     sub_DllSequence_00000968(iVar1);
     return;

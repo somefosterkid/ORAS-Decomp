@@ -1,2 +1,2 @@
-DllSequence 00001068
-DllSequence 000016F0
+DllSequence 00001068  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
+DllSequence 000016F0  # scope g6t893 as:mparent,prev,push or:mparent,prev,push

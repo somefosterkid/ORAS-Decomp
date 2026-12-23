@@ -13,7 +13,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllSangoZukan_0002B670(Unk_DllSangoZukan_vtable_000310E0 *param_1,undefined4 *param_2,undefined4 *param_3, uint param_4)
 {
   uint uVar1;
-  Unk_DllSangoZukan_vtable_000310E0_Poly *pUVar2;
+  Unk_DllSangoZukan_ParentHeap *pUVar2;
   uint uVar3;
   
   uVar1 = param_2[1];
@@ -21,7 +21,7 @@ extern "C" void sub_DllSangoZukan_0002B670(Unk_DllSangoZukan_vtable_000310E0 *pa
   param_1->m_4 = *param_2;
   param_1->m_8 = uVar1;
   param_1->m_c = uVar3;
-  pUVar2 = (Unk_DllSangoZukan_vtable_000310E0_Poly *)param_2[1];
+  pUVar2 = (Unk_DllSangoZukan_ParentHeap *)param_2[1];
   uVar1 = param_2[2];
   param_1->m_1c = *param_2;
   param_1->m_20 = pUVar2;

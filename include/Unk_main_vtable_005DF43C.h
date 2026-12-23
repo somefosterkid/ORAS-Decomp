@@ -14,9 +14,9 @@ public:
     virtual ~Unk_main_vtable_005DF43C();  // slots 0,1
     virtual void vf2(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1);  // slot 3 (parameters: lower bound from code)
-    virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (parameters: lower bound from code)
+    virtual void vf4(Vec4 *pos, s32 a2, Vec3 *a3, Vec3 *a4, Vec3 *a5, Vec3 *a6);  // slot 4
     virtual void vf5(u32 a1, u32 a2, u32 a3);  // slot 5 (parameters: lower bound from code)
-    virtual void vf6(u32 a1, u32 a2, u32 a3, f32 f0, f32 f1);  // slot 6 (parameters: lower bound from code)
+    virtual void vf6(f32 *w, f32 *z, u32 from, u32 to, f32 wv, f32 zv);  // slot 6
 };
 
 // 32-bit layout: at least 0xa14 bytes (highest member seen); allocation sites disagree or are absent

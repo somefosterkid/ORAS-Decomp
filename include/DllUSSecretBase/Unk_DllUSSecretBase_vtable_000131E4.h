@@ -22,6 +22,7 @@ public:
     u16 m_58;  // +0x58, 1 fn
     u8 m_5a;  // +0x5a, 1 fn
     u8 m_5b;  // +0x5b, 1 fn
+    u8 unk_5c[0x28];  // +0x5c (allocation size 0x84)
 };
 
 // 32-bit layout: at least 0x5c bytes (highest member seen); allocation sites disagree or are absent

@@ -1,2 +1,2 @@
-DllPoke3Select 00002B4C
-DllPoke3Select 00003FE0
+DllPoke3Select 00002B4C  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+DllPoke3Select 00003FE0  # scope g6t893 as:mparent,prev,push or:mparent,prev,push

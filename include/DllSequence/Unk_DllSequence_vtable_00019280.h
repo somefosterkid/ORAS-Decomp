@@ -16,8 +16,7 @@ struct Unk_DllSequence_vtable_00019280_Poly {
 //   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00019280 : public Unk_iface_xy_system_sequence_ICommand {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSequence_vtable_00019280();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -28,12 +27,6 @@ public:
     virtual void vf9();  // slot 9 (parameters: lower bound of the slot family)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
-    u8 unk_4[0x8];
-    void * m_c;  // +0xc, 2 fn
-    void *m_10;  // +0x10, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_14[0x4];
-    u32 m_18;  // +0x18, 1 fn
-    u8 unk_1C[0x10];
     f32 m_2c;  // +0x2c, 1 fn
     u8 unk_30[0x14];
     u32 m_44;  // +0x44, 1 fn
@@ -53,5 +46,5 @@ public:
     void * m_7c;  // +0x7c, 2 fn
 };
 
-// 32-bit layout: at least 0x80 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x80 bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x2A)
 #endif
