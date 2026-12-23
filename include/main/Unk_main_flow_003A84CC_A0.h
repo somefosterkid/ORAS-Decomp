@@ -15,16 +15,21 @@ struct Unk_main_flow_003A84CC_A0 {
         Vec4 m_30r[3];                       // the same, copied row by row
     };
     Vec4 m_60;                               // local rotation (quaternion)
-    u8 m_pad0[0x24];
+    u8 m_pad0[0x18];
+    Vec3 m_88;                               // local rotation (angles)
     Vec3 m_94;                               // rotation (angles) rebuilt from the matrices
     Vec3 m_a0;                               // animated scale
     const Vec3 *m_ac;                        // next translation target
     const Vec3 *m_b0;                        // current translation target
     Unk_main_flow_003A84CC_A0 *m_b4;         // parent
-    u8 m_pad1[0xF];
+    u8 m_pad1[0xE];
+    u8 m_c6;                                 // child count of the run that starts here
     u8 m_c7;                                 // the scale is animated
-    u8 m_pad3[0x30];
-    Vec4 m_f8;                               // rotation blended from
+    union {
+        Mtx34 m_c8;                          // last frame's local matrix
+        Vec4 m_c8r[3];
+    };
+    Vec4 m_f8;                               // last frame's rotation, blended from
     Vec3 m_108;                              // blended translation
     Unk_main_flow_Motion *m_114;
     u8 m_pad2[0x8];
