@@ -36,10 +36,7 @@ public:
     u32 m_34;  // +0x34, classgrow: game access sites
     u8 unk_38[0x4c];
     u32 m_84;  // +0x84, classgrow: game access sites
-    u8 unk_88[0x8];
-    u32 m_90;  // +0x90, 2 fn
-    Unk_DllField_vtable_00107604 *m_94;  // +0x94, 2 fn  // fieldinfer: was u32, 2 fn (asm)
-    u8 unk_98[0x1a8];
+    u32 m_88[0x6e];  // +0x88, PICA command words of a uniform load: [2] first data word, [3] the header
     u32 m_240;  // +0x240, 1 fn
     u32 m_244;  // +0x244, 1 fn
     u8 unk_248[0x2c];
@@ -50,10 +47,8 @@ public:
     u32 m_284;  // +0x284, 1 fn
     u8 unk_288[0x3c];
     u32 m_2c4;  // +0x2c4, 1 fn
-    u8 unk_2C8[0x188];
-    u32 m_450;  // +0x450, 2 fn
-    u32 m_454;  // +0x454, 2 fn
-    u8 unk_458[0x200];
+    u8 unk_2C8[0x180];
+    u32 m_448[0x84];  // +0x448, the second uniform load, same layout as m_88
     Vec4 m_658;  // +0x658, the record the glyph loop copies whole (x..w = +0x658..+0x664)
     Vec4 *m_668;  // +0x668, one m_658 per glyph
     void *m_66c;  // +0x66c, 2 fn  // fieldinfer: was u32, 4 fn (asm)
