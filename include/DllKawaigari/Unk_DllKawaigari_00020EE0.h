@@ -37,9 +37,9 @@ struct Unk_DllKawaigari_00020EE0_Self {
 
 // What sub_DllKawaigari_00021188 fills (the two stack objects of sub_DllKawaigari_000201F4).
 struct Unk_DllKawaigari_00021188_Result {
-    s32 m_0;
-    s32 m_4;   // number of ranges
-    s32 unk_8[0xf0];
+    s32 m_0;   // number of ranges in m_8
+    s32 m_4;   // number of ranges in m_3c8
+    Unk_DllKawaigari_00020EE0_Self m_8[20];   // m_0 of them are used (sub_DllKawaigari_00020600)
     Unk_DllKawaigari_00020EE0_Self m_3c8[20];
 };
 
