@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSEQUENCE_VTABLE_00018D74_H
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00018D74_H
 
@@ -11,8 +11,7 @@
 //   base ...::ICommand at +0x0
 class Unk_DllSequence_vtable_00018D74 : public Unk_iface_xy_system_sequence_ICommand {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSequence_vtable_00018D74();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound of the slot family)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -25,5 +24,5 @@ public:
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x2c bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x6A)
 #endif

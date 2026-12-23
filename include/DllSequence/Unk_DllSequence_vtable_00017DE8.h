@@ -1,17 +1,17 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017DE8_H
 #define INCLUDE_UNK_DLLSEQUENCE_VTABLE_00017DE8_H
 
 #include "types.h"
+#include "iface/Unk_iface_xy_system_sequence_ICommand.h"
 
 
 // module DllSequence; vtable of 12 slots
 // RTTI: ...::CommandMovePaneAbs
 //   base ...::ICommand at +0x0
-class Unk_DllSequence_vtable_00017DE8 {
+class Unk_DllSequence_vtable_00017DE8 : public Unk_iface_xy_system_sequence_ICommand {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllSequence_vtable_00017DE8();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -22,13 +22,6 @@ public:
     virtual void vf9();  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound from code)
-    u8 unk_4[0x8];
-    void * m_c;  // +0xc, 3 fn
-    u8 unk_10[0xc];
-    u32 m_1c;  // +0x1c, 2 fn
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x4];
     u32 m_2c;  // +0x2c, 2 fn
     u32 m_30;  // +0x30, 2 fn
     f32 m_34;  // +0x34, 1 fn
@@ -42,5 +35,5 @@ public:
     f32 m_54;  // +0x54, 2 fn  // fieldinfer: was u32, 1 fn (asm)
 };
 
-// 32-bit layout: at least 0x58 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x58 bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x5A)
 #endif

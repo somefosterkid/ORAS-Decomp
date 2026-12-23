@@ -5,7 +5,7 @@ void f_DllSequence_0000EE74(Unk_SeqGatedCommand3C* self) {
     if (self->m_skip) {
         return;
     }
-    if (!self->m_range.IsEmpty()) {
+    if (!self->IsEmpty()) {
         self->StartOnce();
     }
 }
