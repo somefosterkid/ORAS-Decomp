@@ -11,6 +11,21 @@ void sub_004A55D4(void *obj);
 class Unk_main_vtable_005E0348;
 
 // Names are guesses: only the offsets are the game's.
+// loaded by command 6
+struct Unk_main_005E1C5C_Tint {
+    void *m_0[8];
+    void *m_20[8];
+    void *m_40[8];
+};
+
+// loaded by command 7
+struct Unk_main_005E1C5C_Extra {
+    void *m_0;
+    void *m_4;
+    void *m_8;
+    s32 m_c;
+};
+
 struct Unk_main_vtable_005E1C5C : Unk_main_vtable_005E1BF4 {
     virtual ~Unk_main_vtable_005E1C5C();
     s8 m_4;  // +0x4: 1 selects the alternate part lookups (ldrsb in 0x004A210C)
@@ -35,13 +50,22 @@ struct Unk_main_vtable_005E1C5C : Unk_main_vtable_005E1BF4 {
     Unk_main_005E1C5C_Command m_145C[32];  // +0x145c: command ring
     s8 m_1F5C;  // ring head
     s8 m_1F5D;  // ring count
-    u8 unk_1F5E[0x21cc - 0x1f5e];  // typeinfer: object size from the allocation sites
+    u8 unk_1F5E[0x2];
+    Unk_main_005E1C5C_Tint m_1F60[6];    // +0x1f60: one per tinted colour of the parameters
+    Unk_main_005E1C5C_Extra m_21A0[2];   // +0x21a0
+    u8 unk_21C0[0x21cc - 0x21c0];  // typeinfer: object size from the allocation sites
 };
 
 class Unk_main_vtable_005E1930;
 extern "C" void sub_main_004A178C(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 part, s32 kind);
-extern "C" void sub_main_004A210C(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 id, s32 a4, s32 part, s32 kind, s32 kind2);
+extern "C" void sub_main_004A210C(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 id, s32 a4, s32 part, s16 kind, s16 kind2);
 extern "C" Unk_main_005E1C5C_Command *sub_main_004A0EE0(Unk_main_vtable_005E1C5C *self);
+extern "C" void sub_main_004A2018(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2,
+                                  Unk_main_vtable_005DD6F8 *arc, s16 idA, void **a0, Unk_main_005E1C5C_Owned **a1o,
+                                  Unk_main_005E1C5C_Owned **a2o, s16 idB, void **b0, Unk_main_005E1C5C_Owned **b1,
+                                  Unk_main_005E1C5C_Owned **b2, s16 idC, void **c0, Unk_main_005E1C5C_Owned **c1,
+                                  Unk_main_005E1C5C_Owned **c2, const Unk_main_DressUpColor *color, s32 mode,
+                                  const Unk_main_DressUpColor *color2, s16 kind, s16 group);
 extern "C" void sub_main_004A0DA8(Unk_main_vtable_005E1C5C *self);
 extern "C" void sub_main_004A34DC(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2);
 extern "C" s32 sub_main_004A3F14(Unk_main_vtable_005E1C5C *self);

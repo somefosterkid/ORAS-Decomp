@@ -22,7 +22,8 @@ struct ResMeshData {
     s32 m_ShapeOffset;           // +0x0c
     u32 m_10;
     u32 m_14;
-    u8 m_Pad18[0x20 - 0x18];
+    s32 m_ShapeIndex;            // +0x18
+    s32 m_MaterialIndex;         // +0x1c
     s32 m_OwnerModelOffset;      // +0x20
     u8 m_IsVisible;              // +0x24
     u8 m_Pad25[0x2c - 0x25];
@@ -79,9 +80,24 @@ struct ResModelData {
 };
 
 // a shape / material of the model resource: +0x18 holds its flags (shape bit 0, material bit 6: already set up)
+// a shape's bounding box (only the centre behind the type word is read)
+struct ResBoundingBoxData {
+    u32 m_TypeInfo;
+    f32 m_Center[3];             // +0x04
+};
+struct ResPrimitiveSetData {
+    s32 m_RelatedBonesCount;     // +0x00
+    s32 m_RelatedBonesOffset;    // +0x04: table of bone indices
+};
 struct ResShapeData {
     u8 m_Pad00[0x18];
     u32 m_Flags;                 // +0x18
+    s32 m_BoundingBoxOffset;     // +0x1c
+    u8 m_Pad20[0x2c - 0x20];
+    s32 m_PrimitiveSetsCount;    // +0x2c
+    s32 m_PrimitiveSetsOffset;   // +0x30: table of self-relative primitive set pointers
+    ResBoundingBoxData *BoundingBox() { return ResOffset<ResBoundingBoxData>(&m_BoundingBoxOffset); }
+    ResPrimitiveSetData *PrimitiveSet(s32 i) { return ResOffset<ResPtr<ResPrimitiveSetData> >(&m_PrimitiveSetsOffset)[i].Get(); }
 };
 // ResSceneObjectData (nw_gfx_ResPtr.h): any separately allocated resource object (freed one by one, code.bin 0x00317DB0; name guessed)
 struct ResMaterialData {

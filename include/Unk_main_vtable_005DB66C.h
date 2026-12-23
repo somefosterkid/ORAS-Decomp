@@ -34,6 +34,8 @@ struct Unk_main_vtable_005DB66C_Poly {
 
     u32 unk_4;
     Unk_ModelMaterialRes_g6t1190 *m_8;   // +0x8, read by 0x004CAF10
+    u8 unk_C[0xc];
+    u8 m_18;   // +0x18, cleared by 0x005418D4 before the draw
 };
 
 // module code.bin; vtable of 11 slots

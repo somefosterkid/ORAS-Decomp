@@ -37,7 +37,6 @@ struct Unk_004A0F50_Params {
 // The longer view of the part table that sub_main_004A3160 reads (0x30 and 0x44 lie past Unk_main_DressUpPartTable's
 // last known member).
 struct Unk_004A3160_PartTable : Unk_main_DressUpPartTable {
-    u8 unk_2C[0x4];
     s32 m_30;
     u8 unk_34[0x10];
     s32 m_44;

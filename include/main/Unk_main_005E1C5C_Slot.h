@@ -60,15 +60,21 @@ struct Unk_main_005E1C5C_CmdLoad {
 
 // payload of command type 4 (stores of code.bin 0x004A2018 / 0x0049B284)
 struct Unk_main_005E1C5C_CmdPart {
-    s32 m_0;      // +0xc of the command
+    Unk_main_vtable_005DD6F8 *m_0;      // +0xc of the command
     s16 m_4;      // +0x10 of the command
-    Vec3 m_8;     // +0x14
+    void **m_8;   // +0x14: the slot members that receive the results
+    Unk_main_005E1C5C_Owned **m_c;
+    Unk_main_005E1C5C_Owned **m_10;
     s16 m_14;     // +0x20
-    Vec3 m_18;    // +0x24
+    void **m_18;  // +0x24
+    Unk_main_005E1C5C_Owned **m_1c;
+    Unk_main_005E1C5C_Owned **m_20;
     s16 m_24;     // +0x30
-    Vec3 m_28;    // +0x34
+    void **m_28;  // +0x34
+    Unk_main_005E1C5C_Owned **m_2c;
+    Unk_main_005E1C5C_Owned **m_30;
     Unk_main_DressUpColor m_34;  // +0x40
-    f32 m_38;     // +0x44
+    s32 m_38;     // +0x44
     Unk_main_DressUpColor m_3c;  // +0x48
     s16 m_40;     // +0x4c
     s16 m_42;     // +0x4e

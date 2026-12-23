@@ -5,7 +5,9 @@
 
 // The big work area the module allocates. The names are guesses.
 struct KgWork {
-    u8 m_unk00[0xa37bc];
+    u8 m_unk00[0x8bfb4];
+    u8 m_eyeTemplate[95 * 38];   // 0x8bfb4: 95 x 38 image of the template
+    u8 m_unk8cdce[0xa37bc - 0x8bfb4 - 95 * 38];
     u16 m_selected;       // 0xa37bc
     u8 m_unka37be[0xee7e0 - 0xa37be];
     s16 m_count;          // 0xee7e0

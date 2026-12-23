@@ -13,6 +13,11 @@ template <typename T> struct ResOffset {
     const T *ToPtr() const {
         return m_Offset != 0 ? reinterpret_cast<const T *>(reinterpret_cast<const u8 *>(this) + m_Offset) : 0;
     }
+    // the same with the null taken by const reference: armcc keeps that null in a register of its own
+    const T *ToPtrOr(const T *const &none) const {
+        return m_Offset != 0 ? reinterpret_cast<const T *>(reinterpret_cast<const u8 *>(this) + m_Offset) : none;
+    }
+    const T *Get() const { return ToPtrOr(0); }
 };
 
 // four 8-bit channels
@@ -57,6 +62,16 @@ struct ResLookupTable {
         }
         return 0;
     }
+    // Dereference with the reference's null taken by const reference
+    const ResLookupTable *Resolve() const {
+        if (m_Type == TYPE_IMAGE) {
+            return this;
+        }
+        if (m_Type == TYPE_REFERENCE) {
+            return m_Target.Get();
+        }
+        return 0;
+    }
 };
 
 struct ResLightingLookupTable {
@@ -94,6 +109,8 @@ struct ResFragmentLight {
     ResOffset<ResLightingLookupTable> m_AngleSampler;   // +0x11c
     f32 m_AttenuationStart;                     // +0x120
     f32 m_AttenuationEnd;                       // +0x124
+    u32 m_AttenuationBiasWord;                  // +0x128: as written to the command list
+    u32 m_AttenuationScaleWord;                 // +0x12c
 };
 
 struct ResVertexLight {
@@ -163,7 +180,8 @@ public:
     void *m_Res;                                // +0x08
     u8 m_Pad0c[0x40];
     Mtx34 m_LocalMatrix;                        // +0x4c
-    u8 m_Pad7c[0x40];
+    u8 m_Pad7c[0x10];
+    Mtx34 m_Matrix8c;                           // +0x8c: its last column is the node's position
     Mtx34 m_WorldMatrix;                        // +0xbc
     u8 m_Padec[0x5c];
 };
