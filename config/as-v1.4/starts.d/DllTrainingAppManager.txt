@@ -1,2 +1,2 @@
-DllTrainingAppManager 000002C8
-DllTrainingAppManager 00000484
+DllTrainingAppManager 000002C8  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+DllTrainingAppManager 00000484  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push

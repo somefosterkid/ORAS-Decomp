@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "nw_gfx_SceneObject.h"
+#include "Vec3.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DB6A0_Poly {
@@ -32,6 +33,13 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
+    // the translation column of the local matrix at +0x4c; +0x88 bit 0x800 marks it changed
+    void SetTranslate(Vec3 v) {
+        m_58 = v.x;
+        m_68 = v.y;
+        m_78 = v.z;
+        m_88 |= 0x800;
+    }
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
     void *m_8;  // +0x8, classgrow: game access sites
@@ -56,15 +64,15 @@ public:
     f32 m_4c;  // +0x4c, classgrow: game access sites
     f32 m_50;  // +0x50, classgrow: game access sites
     f32 m_54;  // +0x54, classgrow: game access sites
-    u32 m_58;  // +0x58, classgrow: game access sites
+    f32 m_58;  // +0x58, classgrow: game access sites
     f32 m_5c;  // +0x5c, classgrow: game access sites
     f32 m_60;  // +0x60, classgrow: game access sites
     f32 m_64;  // +0x64, classgrow: game access sites
-    u32 m_68;  // +0x68, classgrow: game access sites
+    f32 m_68;  // +0x68, classgrow: game access sites
     f32 m_6c;  // +0x6c, classgrow: game access sites
     f32 m_70;  // +0x70, classgrow: game access sites
     f32 m_74;  // +0x74, classgrow: game access sites
-    u32 m_78;  // +0x78, classgrow: game access sites
+    f32 m_78;  // +0x78, classgrow: game access sites
     f32 m_7c;  // +0x7c, classgrow: game access sites
     f32 m_80;  // +0x80, classgrow: game access sites
     f32 m_84;  // +0x84, classgrow: game access sites

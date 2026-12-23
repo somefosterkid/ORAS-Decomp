@@ -1,5 +1,5 @@
 DllPssIconSelect 00000598  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPssIconSelect 000009B8  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPssIconSelect 00000C00  # scope g6t893 as:btail,prev,push or:btail,prev,push
-DllPssIconSelect 000018B8
+DllPssIconSelect 000018B8  # scope g6t893 as:btail,call,mparent,prev,push or:btail,call,mparent,prev,push
 DllPssIconSelect 000025D8  # scope g6t893 as:btail,prev,push or:btail,prev,push

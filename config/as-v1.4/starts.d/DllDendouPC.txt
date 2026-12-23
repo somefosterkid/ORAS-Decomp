@@ -1,3 +1,3 @@
-DllDendouPC 000011AC
+DllDendouPC 000011AC  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 DllDendouPC 000015D8  # scope g6t893 as:btail,prev,push or:btail,prev,push
-DllDendouPC 00002088
+DllDendouPC 00002088  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push

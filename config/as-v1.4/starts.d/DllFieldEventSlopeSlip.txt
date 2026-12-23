@@ -1,1 +1,1 @@
-DllFieldEventSlopeSlip 00000488
+DllFieldEventSlopeSlip 00000488  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
