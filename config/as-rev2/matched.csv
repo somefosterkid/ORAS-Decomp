@@ -4761,6 +4761,7 @@ where,symbol,source,key
 0x003A2E08,sub_003A2E08,src/main/generated/tiny_003.cpp,716a79b5dce1a4ac
 0x003A2E0C,sub_003A2E0C,src/main/generated/tiny_003.cpp,bf898d19c5cf38a4
 0x003A2E10,sub_main_003A2E10,src/main/autoport/main_003A2B84.cpp,da5e822fbf3a4a97
+0x003A2E2C,sub_main_003A2E2C,src/main/QuadBoxDraw.cpp,a54bbb30edc4406a
 0x003A30A8,sub_003A30A8,src/main/ScreenRect.cpp,06158776e2b49e65
 0x003A3228,sub_003A3228,src/main/generated/tiny_003.cpp,671684161edf4cca
 0x003A323C,sub_main_003A323C,src/main/landlint/main_003A323C.cpp,232b2140d5af3adf
