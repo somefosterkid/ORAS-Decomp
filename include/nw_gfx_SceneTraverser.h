@@ -1,4 +1,5 @@
-// nw::gfx::SceneTraverser and the SceneContext it fills (code.bin 0x002F7xxx..0x002F9xxx, vtable 0x005DB6F0). The
+// nw::gfx::SceneTraverser and the per-class node lists it fills (our name; possibly the
+// SceneContext of nw_gfx_SceneContext.h, whose member offsets do not agree with these, so it is kept apart) (code.bin 0x002F7xxx..0x002F9xxx, vtable 0x005DB6F0). The
 // layout is the game's: fifteen allocator-first arrays of 0x10 bytes from +0x08 to +0xf7. Each Visit appends its node
 // to the arrays of every class level it has. Members are named by offset until the node classes are known.
 #ifndef NW_GFX_SCENETRAVERSER_H
@@ -12,7 +13,7 @@ namespace nw { namespace gfx {
 
 typedef nw::ut::AllocMoveArray<SceneNode *> SceneNodeArray;
 
-class SceneContext {
+class SceneNodeLists {
 public:
     enum { ALL_NODES = 0, ANIMATABLE_NODES = 14 };
     u8 m_Pad00[8];
@@ -20,7 +21,7 @@ public:
     SceneNodeArray m_Arrays[15];
 };
 
-template <int N> inline SceneNodeArray &ArrayAt(SceneContext *context) {
+template <int N> inline SceneNodeArray &ArrayAt(SceneNodeLists *context) {
     return context->m_Arrays[N];
 }
 
@@ -28,7 +29,7 @@ class SceneTraverser {
 public:
     virtual ~SceneTraverser();
     u8 m_Pad04[0x08 - 0x04];
-    SceneContext *m_SceneContext;   // +0x08
+    SceneNodeLists *m_Lists;   // +0x08
 };
 
 } }
