@@ -21,8 +21,8 @@ struct Unk_DllHeading_HeapDesc {
     {
         m_0 = 0x400;
         m_4 = 0x400;
-        m_8 = 0xc0;
         m_c = 0x400;
+        m_8 = 0xc0;
         m_10 = 0x40;
         m_14 = 0x40;
         m_18 = 0x40;
