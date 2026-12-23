@@ -117,15 +117,9 @@ public:
     u32 m_21c;  // fieldinfer: +0x21c, 1 fn (asm)
     u8 unk_220[0x8];
     Vec3 m_228;  // fieldinfer: +0x228, 6 fn (asm, moved as one)
-    f32 m_234;  // typeinfer: +0x234, 1 fn
-    f32 m_238;  // typeinfer: +0x238, 1 fn
-    f32 m_23c;  // typeinfer: +0x23c, 1 fn
-    f32 m_240;  // typeinfer: +0x240, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    Unk_main_flow_003979D4_A0 *m_244;  // typeinfer: +0x244, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_248;  // typeinfer: +0x248, 1 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_24c;  // typeinfer: +0x24c, 1 fn
-    f32 m_250;  // typeinfer: +0x250, 1 fn
-    f32 m_254;  // typeinfer: +0x254, 1 fn
+    Vec3 m_234;  // +0x234, translation: copied as one vector (0x00485E9C)
+    Vec3 m_240;  // +0x240, rotation: three float stores (0x00485E9C)
+    Vec3 m_24c;  // +0x24c, scale
     u32 m_258;  // fieldinfer: +0x258, 1 fn (asm)
     u32 m_25c;  // fieldinfer: +0x25c, 1 fn (asm)
     u32 m_260;  // fieldinfer: +0x260, 1 fn (asm)
