@@ -35,8 +35,10 @@ struct ResMeshData {
 // a mesh node's initial visibility (8 bytes: self-relative name offset, flag)
 struct ResMeshNodeVisibilityData {
     s32 m_NameOffset;            // +0x00
-    bool m_IsVisible;            // +0x04
+    u8 m_IsVisible;              // +0x04
     u8 m_Pad05[3];
+    // code.bin 0x003144CC destroys the elements one by one (an empty body, the loop stays)
+    ~ResMeshNodeVisibilityData() {}
 };
 struct MeshBuffer {
     ResMeshData m_Data;
