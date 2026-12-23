@@ -41,6 +41,7 @@ struct ColorBits {
 union ColorWord {
     Color8 m_Bytes;
     ColorBits m_Bits;
+    u32 m_Value;
 };
 
 // ---- lookup tables
@@ -80,8 +81,8 @@ struct ResLightingLookupTable {
     ResField<ResLookupTable> m_Sampler;        // +0x08
 };
 
-struct ResFogSampler {
-    u8 m_Pad00[0x10];
+// an image lookup table with one more field
+struct ResFogSampler : public ResLookupTable {
     ResField<u8> m_LookupTable;                // +0x10
 };
 
@@ -240,6 +241,12 @@ struct SceneContext {
     u8 m_Pad7c[4];
     PtrArray<FogNode> m_Fogs;                       // +0x80
     PtrArray<LightSet> m_LightSets;             // +0x90
+};
+
+// the holder of the current fog node that code.bin 0x002F3F24 activates
+struct FogState {
+    u8 m_Pad00[0xa0];
+    const FogNode *m_Fog;                           // +0xa0
 };
 
 // the part of the renderer's context that code.bin 0x00319ED8 reads
