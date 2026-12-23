@@ -13,7 +13,7 @@ extern Unk_DllFieldSlotRow5 data_DllField_000FD670[];
 extern "C" void sub_DllField_0000A930(Unk_DllFieldSlots *a0, Unk_DllFieldSlotArg *a1)
 {
     void *h = a0->m_08;
-    if (h != 0 && (a1->m_38 & 0x80000)) {
+    if (h != 0 && a1->m_38_19) {
         u16 id = a1->m_24;
         if (id < 10) {
             Unk_DllFieldSlotRow *row = &data_DllField_000FD0D0[a0->m_391C][id];
