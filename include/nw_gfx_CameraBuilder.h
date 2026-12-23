@@ -92,32 +92,40 @@ public:
     virtual Unk_CameraFrustumData *GetData();
 };
 
-// an owning pointer that can give its ownership away
-template <typename T> struct Unk_GfxPtr {
-    T *m_ptr;
-    bool m_owns;
-
-    explicit Unk_GfxPtr(T *ptr) : m_ptr(ptr), m_owns(true) {}
-    ~Unk_GfxPtr() {
-        if (m_ptr && m_owns) {
-            m_ptr->Destroy();
-        }
-    }
-};
+template <typename T> struct Unk_GfxPtr;
 
 // the same two members without the destructor: the builder record is destroyed by 0x00315AD4
 template <typename T> struct Unk_GfxPtrBox {
     T *m_ptr;
     bool m_owns;
+    void Release(T *ptr) {
+        if (m_owns) {
+            ptr->Destroy();
+        }
+    }
     void Reset(T *ptr) {
         Unk_GfxPtr<T> tmp(ptr);
-        if (&m_ptr != &tmp.m_ptr) {
-            T *next = tmp.m_ptr;
-            bool owns = tmp.m_owns;
-            tmp.m_ptr = m_ptr;
-            tmp.m_owns = m_owns;
-            m_owns = owns;
-            m_ptr = next;
+        if (this != &tmp.m_box) {
+            Unk_GfxPtrBox<T> saved = tmp.m_box;
+            tmp.m_box.m_ptr = m_ptr;
+            tmp.m_box.m_owns = m_owns;
+            m_owns = saved.m_owns;
+            m_ptr = saved.m_ptr;
+        }
+    }
+};
+
+// an owning pointer that can give its ownership away
+template <typename T> struct Unk_GfxPtr {
+    Unk_GfxPtrBox<T> m_box;
+
+    explicit Unk_GfxPtr(T *ptr) {
+        m_box.m_ptr = ptr;
+        m_box.m_owns = true;
+    }
+    ~Unk_GfxPtr() {
+        if (m_box.m_ptr) {
+            m_box.Release(m_box.m_ptr);
         }
     }
 };
@@ -134,11 +142,11 @@ struct Unk_CameraBuilder {
 // what the game asks for: the view and projection kinds with their values
 struct Unk_CameraDesc {
     u8 viewType;         // +0x00, 0 aim target, 1 look at, 2 rotate
-    Vec3 position;       // +0x04
-    Vec3 target;         // +0x10
-    Vec3 upward;         // +0x1c
+    Vec3Init position;       // +0x04
+    Vec3Init target;         // +0x10
+    Vec3Init upward;         // +0x1c
     f32 twist;           // +0x28
-    Vec3 rotate;         // +0x2c
+    Vec3Init rotate;         // +0x2c
     f32 m_38;            // +0x38
     u8 projType;         // +0x3c, 0 perspective, 1 frustum, 2 orthographic
     Vec3 persp;          // +0x40, fovy / aspect (+0x44) / height (+0x48)
@@ -153,16 +161,15 @@ struct Unk_CameraDesc {
     u32 m_70;            // +0x70
     u32 m_74;            // +0x74
 
-    Unk_CameraDesc() : viewType(1) {
-        position.Set(0.0f, 0.0f, 100.0f);
-        target.Set(0.0f, 0.0f, 0.0f);
-        upward.Set(0.0f, 1.0f, 0.0f);
-        twist = 0.0f;
-        rotate.Set(0.0f, 0.0f, 0.0f);
+    Unk_CameraDesc()
+        : viewType(1), position(0.0f, 0.0f, 100.0f), target(0.0f, 0.0f, 0.0f), upward(0.0f, 1.0f, 0.0f), twist(0.0f),
+          rotate(0.0f, 0.0f, 0.0f) {
         m_38 = 0.0f;
         projType = 0;
         center.x = 0.0f;
-        persp.Set(0.659734428f, 1.66666663f, 240.0f);
+        persp.x = 0.659734428f;
+        persp.y = 1.66666663f;
+        persp.z = 240.0f;
         center.y = 0.0f;
         near = 1.0f;
         far = 10000.0f;
