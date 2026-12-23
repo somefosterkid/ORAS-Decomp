@@ -13,6 +13,12 @@ struct ModelColorBits {
     u32 a : 8;
 };
 
+// the register word of a colour
+union ModelColorWord {
+    ModelColorBits m_bits;
+    u32 m_word;
+};
+
 // one colour register; its constructor is the folded 0x002E7000
 class ModelColor {
 public:
@@ -41,9 +47,24 @@ struct ModelTextureRes {
     u8 m_levelNum;  // +0x19
 };
 
+// uniform registers of a material's shader
+struct ModelUniformMap {
+    u8 m_unk00[0xF6];
+    u8 m_diffuse;  // +0xF6
+    u8 m_unkF7[7];
+    u8 m_ambient;  // +0xFE
+};
+
+struct ModelShaderProgram {
+    u8 m_unk00[0x24];
+    ModelUniformMap *m_uniforms;  // +0x24
+};
+
 struct ModelShaderRes {
     u8 m_unk00[8];
-    void *m_8;
+    ModelShaderProgram *m_8;
+    u8 m_unk0C[0x7C];
+    f32 m_88;
 };
 
 struct ModelMaterialRes {
@@ -98,9 +119,17 @@ struct ModelResRef {
 };
 
 struct ModelMaterialState {
-    u8 m_unk00[0x24];
+    u16 m_flags;  // which of the values below the commands have to set
+    u8 m_unk02[0x22];
     ModelColorBits m_colors[6];  // +0x24
-    u8 m_unk3C[0x118];
+    u8 m_unk3C[4];
+    ModelColorBits m_diffuse;  // +0x40
+    ModelColorBits m_ambient;  // +0x44
+    u8 m_unk48[8];
+    ModelColorBits m_blendColor;  // +0x50
+    u8 m_unk54[0xDC];
+    ModelColorBits m_borderColors[3];  // +0x130
+    u8 m_unk13C[0x18];
 };
 
 // the textures of a material and which of them are set, one byte each
@@ -134,8 +163,45 @@ struct ModelDrawEntry {
 
 // the heap for the model's data and the one its buffers come from
 struct ModelHeapRef {
-    void *m_0;
+    virtual void vf0();
+    virtual void vf1();
+    virtual void *Alloc(u32 size, u32 align);
     Unk_main_Heap *m_heap;
+};
+
+// GPU commands being written: value and register header words
+class ModelCmdStream {
+public:
+    ModelCmdStream(void *buffer);  // code.bin 0x001F9948
+    ~ModelCmdStream();
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_0012BB30(heap, size, heap->vf7(), 1); }
+    static void operator delete(void *p) { ::operator delete(p); }
+    s32 GetSize() const { return (m_cur - m_begin) * sizeof(u32); }
+    void Put(u32 value, u32 header) {
+        u32 *p = m_cur;
+        *p++ = value;
+        *p++ = header;
+        m_cur = p;
+    }
+    u32 *m_cur;
+    u32 *m_begin;
+    u32 *m_8;
+    u32 *m_c;
+    u32 m_10;
+};
+
+// the recorded commands of one material
+class ModelCommand {
+public:
+    ModelCommand();   // code.bin 0x003A3228
+    ~ModelCommand();  // code.bin 0x003A323C
+    static void *operator new[](size_t size, Unk_main_Heap *heap) throw() { return sub_0012BB30(heap, size, heap->vf7(), 1); }
+    static void operator delete[](void *, Unk_main_Heap *) {}
+    ModelCmdStream *m_stream;
+    void *m_buffer;
+    s32 m_valid;
+    s32 m_capacity;
+    s32 m_size;
 };
 
 struct ModelSetupOpt {
