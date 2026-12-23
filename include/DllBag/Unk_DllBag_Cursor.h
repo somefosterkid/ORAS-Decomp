@@ -16,7 +16,7 @@ struct Unk_DllBag_CursorFlow {
     void *m_14;
 };
 
-struct Unk_DllBag_Cursor {
+struct Unk_DllBag_CursorState {
     u8 m_0;  // selected pocket
     u8 m_1;  // shown pocket
     u8 m_2;  // process step
@@ -28,7 +28,7 @@ struct Unk_DllBag_CursorWork {
     Unk_DllBag_struct_000087AC *m_0;
     Unk_DllBag_CursorFlow *m_4;
     u8 m_pad8[0x58];
-    Unk_DllBag_Cursor m_60;
+    Unk_DllBag_CursorState m_60;
 };
 
 struct Unk_DllBag_CursorMain {
