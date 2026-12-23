@@ -102,17 +102,6 @@ struct Unk_DllSkyTrip_WorkCC {
     }
 };
 
-// MainProc::m_b4
-struct Unk_DllSkyTrip_Scene {
-    u32 m_0[5];
-    u32 m_14;
-    Unk_main_vtable_005DDA9C *m_18;
-    Unk_main_vtable_005DDFBC *m_1c[3];
-    void *m_28;
-    Unk_DllSkyTrip_vtable_0000DFA0_B0 *m_2c;
-    void *m_30;
-};
-
 // MainProc::m_20: the entry of the trip
 struct Unk_DllSkyTrip_Entry {
     u16 m_0;

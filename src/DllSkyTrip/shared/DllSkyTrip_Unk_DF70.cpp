@@ -1,4 +1,6 @@
 //@flags: fpreg
+#include "Unk_main_vtable_005DDA9C.h"
+#include "Unk_main_vtable_005DDFBC.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_vtable_0000DF70.h"
 
 //! DllSkyTrip:0x000038F0 Unk_DllSkyTrip_vtable_0000DF70::~Unk_DllSkyTrip_vtable_0000DF70@D1
