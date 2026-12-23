@@ -63,6 +63,8 @@ extern const u8 data_DllField_000F4948[3];
 void sub_DllField_00000330(u32 a, u32 b, u32 c);
 s64 sub_DllField_00002170(void);
 void sub_DllField_00080A1C(FieldPoolState* pool, FieldSpawnObj* obj);
+// caller loads the XY pair with ldrd r2,r3
+//softfp-evidence: 0x00067AA4
 __softfp void sub_DllField_00080B04(FieldSpawnObj* obj, void* shadow, FieldPoolXY xy, bool flag);
 s32 sub_DllField_0008097C(s64* value, s32 shift, s64 magic, s32 count);
 FieldSpawnRes* sub_DllField_00081040(FieldPoolState* pool, u32 id);
