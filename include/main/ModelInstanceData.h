@@ -98,19 +98,20 @@ struct ModelMeshRes {
     u8 m_unk18[0x20];
 };
 
-struct ModelMeshList {
-    ModelMeshRes *m_data;
-    u32 m_num;
-    ModelMeshRes &Get(u32 index) { return m_data[index]; }
-};
-
-struct ModelRes {
+struct ModelResHead {
     u8 m_unk00[4];
     Mtx34 m_transform;  // +0x4
     ModelMaterialRes *m_materials;  // +0x34
     u16 m_materialNum;  // +0x38
     u8 m_unk3A[6];
-    ModelMeshList m_meshes;  // +0x40
+};
+
+struct ModelMeshList {
+    ModelMeshRes *m_meshes;
+    u32 m_meshNum;
+};
+
+struct ModelRes : ModelResHead, ModelMeshList {  // the meshes: +0x40
 };
 
 struct ModelResTable {
