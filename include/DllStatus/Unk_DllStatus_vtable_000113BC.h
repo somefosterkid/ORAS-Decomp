@@ -5,6 +5,16 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
 struct Unk_DllStatus_vtable_000113BC_2C;
+struct Unk_sub_004521C8_Arg0;
+struct Unk_main_vtable_005DE89C;
+class Unk_DllStatus_vtable_000112AC;
+class Unk_DllStatus_vtable_00011384;
+class Unk_DllStatus_vtable_000113F8;
+struct StatusTopPanel;
+struct StatusTopMain;
+struct StatusTopList;
+class Unk_DllStatus_vtable_000113BC;
+typedef bool (Unk_DllStatus_vtable_000113BC::*Unk_DllStatus_vtable_000113BC_Callback)();
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_000113BC_Poly {
@@ -22,11 +32,20 @@ struct Unk_DllStatus_vtable_000113BC_Poly {
 };
 
 // the child at +0x68 (guessed layout: only the offsets are the game's)
+// the touch area inside the child at +0x68 (only its address is taken here)
+struct Unk_DllStatus_vtable_000113BC_Touch {
+    u32 m_0;
+    u8 unk_4[0x2c];
+};
+
 struct Unk_DllStatus_vtable_000113BC_Child68 : Unk_DllStatus_vtable_000113BC_Poly {
     u8 unk_5[0x53];
     void* m_58;  // +0x58
     u32 m_5c;  // +0x5c
-    u8 unk_60[0xbc];
+    u8 unk_60[0x10];
+    Unk_DllStatus_vtable_000113BC_Touch m_70;  // +0x70
+    bool m_a0;  // +0xa0
+    u8 unk_a1[0x7b];
     bool m_11c;  // +0x11c
 };
 
@@ -42,7 +61,7 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_20[0x4];
+    u32 m_20;  // +0x20
     u32 m_24;  // +0x24, 1 fn
     s8 m_28;  // +0x28, 1 fn
     s8 m_29;  // +0x29, 1 fn
@@ -50,24 +69,23 @@ public:
     Unk_DllStatus_vtable_000113BC_2C *m_2c;  // typeinfer: +0x2c, 1 fn
     u8 unk_30[0x14];
     void * m_44;  // typeinfer: +0x44, 3 fn
-    Unk_DllStatus_vtable_000113BC_Poly *m_48;  // +0x48, 3 fn, slots called 0x4,0x8
-    Unk_DllStatus_vtable_000113BC_Poly *m_4c;  // +0x4c, 3 fn, slots called 0x4,0x8
+    StatusTopPanel *m_48;  // +0x48, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_vtable_00011384 *m_4c;  // +0x4c, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_50;  // +0x50, 3 fn, slots called 0x4,0x8
-    u32 m_54;  // +0x54, 2 fn
-    Unk_DllStatus_vtable_000113BC_Poly *m_58;  // +0x58, 3 fn, slots called 0x4,0x8
-    Unk_DllStatus_vtable_000113BC_Poly *m_5c;  // +0x5c, 3 fn, slots called 0x4,0x8
+    Unk_sub_004521C8_Arg0 *m_54;  // +0x54, 2 fn
+    StatusTopMain *m_58;  // +0x58, 3 fn, slots called 0x4,0x8
+    StatusTopList *m_5c;  // +0x5c, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Child68 *m_68;  // +0x68, 3 fn, slots called 0x4,0x8
-    Unk_DllStatus_vtable_000113BC_Poly *m_6c;  // +0x6c, 3 fn, slots called 0x18
+    Unk_DllStatus_vtable_000113F8 *m_6c;  // +0x6c, 3 fn, slots called 0x18
     s8 m_70;  // typeinfer: +0x70, 3 fn
     u8 unk_71[0x3];
-    Unk_DllStatus_vtable_000113BC_Poly *m_74;  // +0x74, 2 fn, slots called 0x4
-    Unk_DllStatus_vtable_000113BC_Poly *m_78;  // +0x78, 2 fn, slots called 0x8
+    Unk_DllStatus_vtable_000112AC *m_74;  // +0x74, 2 fn, slots called 0x4
+    Unk_main_vtable_005DE89C *m_78;  // +0x78, 2 fn, slots called 0x8
     u8 m_7c;  // typeinfer: +0x7c, 4 fn
     u8 unk_7D[0x3];
-    u32 m_80;  // +0x80, 2 fn
-    u32 m_84;  // +0x84, 2 fn
+    Unk_DllStatus_vtable_000113BC_Callback m_80;  // +0x80: the current state (table DllStatus:00010000)
     u32 m_88;  // typeinfer: +0x88, 3 fn
     u32 m_8c;  // typeinfer: +0x8c, 3 fn
     u32 m_90;  // +0x90, 1 fn
@@ -76,6 +94,8 @@ public:
     u8 unk_D0[0x28];
     u32 m_f8;  // typeinfer: +0xf8, 1 fn
 };
+
+#include "DllStatus/StatusTop.h"
 
 // 32-bit layout: at least 0x94 bytes (highest member seen); allocation sites disagree or are absent
 #endif

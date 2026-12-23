@@ -14,8 +14,20 @@ struct Unk_main_vtable_005DCC80_Listener {
 
 class Unk_main_vtable_005E0348;
 
-struct Unk_main_vtable_005DCC80 {
-    virtual ~Unk_main_vtable_005DCC80();
+// secondary base of app::ui::UITouchBarView at +0x74 (7 slots; only the vptr)
+struct Unk_main_vtable_005DCC80_Buttons {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+};
+
+// the part before +0x74 (primary vptr and members)
+struct Unk_main_vtable_005DCC80_Head {
+    virtual ~Unk_main_vtable_005DCC80_Head();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -41,11 +53,17 @@ struct Unk_main_vtable_005DCC80 {
     u8 m_66;  // fieldinfer: +0x66, 1 fn (asm)
     u8 m_67;  // fieldinfer: +0x67, 1 fn (asm)
     u8 unk_68[0xc];
-    u32 m_74;  // fieldinfer: +0x74, 2 fn (asm)
+    virtual void vf15();
+};
+
+// app::ui::UITouchBarView: 0x84 bytes
+struct Unk_main_vtable_005DCC80 : public Unk_main_vtable_005DCC80_Head, public Unk_main_vtable_005DCC80_Buttons {
+    Unk_main_vtable_005DCC80(const void *statics, void *res);
+    virtual ~Unk_main_vtable_005DCC80();
+    virtual void vf5();
     Unk_main_vtable_005DCC80_Listener* m_listener78;
     Unk_main_vtable_005E0348 *m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
     u8 unk_80[0x4];
-    u8 unk_84[0x32];  // typeinfer: highest offset the code touches
 };
 
 // 46 entries of five words (the table at data_00580400)
