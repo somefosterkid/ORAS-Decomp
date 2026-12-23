@@ -45,6 +45,8 @@ struct ResTextureCoordinator {
     }
     ResTextureCoordinatorData *m_Data;
 };
+// the texture unit configuration words of the six coordinate settings (code.bin 0x005B9CB0)
+struct TextureUnitConfigTable { u32 m_Value[6]; };
 
 // a texture; the reference kind points at the texture to use
 struct ResTextureData {
@@ -112,4 +114,6 @@ struct ResFragmentShaderData : public ResSceneObjectData {
 struct ResFragmentShader { ResFragmentShaderData *m_Data; };
 
 } }
+
+extern const nw::gfx::TextureUnitConfigTable data_005B9CB0;
 #endif

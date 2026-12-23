@@ -16,6 +16,11 @@ extern "C" void sub_main_0019B8E8(u32 *cmd, const u32 *value);
 extern "C" void sub_main_0019B738(u32 *cmd, const u32 *value);
 extern "C" void sub_main_0019B5A8(u32 *cmd, const u32 *value);
 
+// write 8, 12 or 16 value words
+extern "C" void sub_main_0019B5DC(u32 *cmd, const u32 *value);
+extern "C" void sub_main_0019B668(u32 *cmd, const u32 *value, u32 header);
+extern "C" void sub_main_0019B6EC(u32 *cmd, const u32 *value, u32 header);
+
 namespace nw { namespace gfx {
 
 enum ShaderUniformKind {
@@ -118,6 +123,37 @@ inline void PutShaderUniform(ShaderUniformState *state, const ResShaderSymbolDat
         } else if ((value.m_Kind & 0xff) == SHADER_UNIFORM_FLOAT4) {
             PutShaderFloats(kVertexFloatIndexHeader, reg, sub_main_0019B5A8, value);
         }
+    }
+}
+
+// write rows 1..4 of a matrix into the vertex shader float uniforms from register reg
+inline void PutVertexMatrix(u32 index, const u32 *value, s32 rows) {
+    u32 *cmd = data_0061E0BC;
+    switch (rows) {
+    case 1:
+        cmd[0] = index;
+        cmd[1] = kVertexFloatIndexHeader;
+        sub_main_0019B5A8(cmd + 2, value);
+        data_0061E0BC += 6;
+        break;
+    case 2:
+        cmd[0] = index;
+        cmd[1] = 0x808f02c0;
+        sub_main_0019B5DC(cmd + 2, value);
+        data_0061E0BC += 10;
+        break;
+    case 3:
+        cmd[0] = index;
+        cmd[1] = 0x000f02c0;
+        sub_main_0019B668(cmd + 2, value, 0x00bf02c1);
+        data_0061E0BC += 16;
+        break;
+    case 4:
+        cmd[0] = index;
+        cmd[1] = 0x000f02c0;
+        sub_main_0019B6EC(cmd + 2, value, 0x00ff02c1);
+        data_0061E0BC += 20;
+        break;
     }
 }
 
