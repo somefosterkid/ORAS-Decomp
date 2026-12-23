@@ -4,6 +4,7 @@
 // The global game data block, as far as its parts are used. Names are guesses; offsets are from the binary.
 // Each member runs up to the next one known; only its start is meaningful.
 #include "types.h"
+#include "main/Unk_FieldRockData.h"
 
 struct Unk_GameData3F0E34 {
     u8 m_00[8];
@@ -16,7 +17,9 @@ struct Unk_GameData3F0E34 {
     u8 m_3418[0x129A0 - 0x3418];
     u8 m_129A0[0x13140 - 0x129A0];
     u8 m_13140[0x14F68 - 0x13140];
-    u8 m_14F68[0x16AD0 - 0x14F68];
+    u8 m_14F68[0x15400 - 0x14F68];
+    Unk_FieldRockData m_15400;               // savedata::FieldRockData (RTTI, vtable 0x005E081C); index bound 0x54 at 0x0045C1FC
+    u8 m_157F4[0x16AD0 - 0x157F4];
     u8 m_16AD0[0x16B1C - 0x16AD0];
     u8 m_16B1C[0x19DDC - 0x16B1C];
     u8 m_19DDC[0x1C8D4 - 0x19DDC];
