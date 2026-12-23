@@ -27,10 +27,10 @@ extern "C" void sub_DllSangoIntro_000046BC(u8 *param_1)
     *(byte *)(iVar1 + 0xb7) = *(byte *)(iVar1 + 0xb7) & 0xfe;
     iVar1 = sub_DllSangoIntro_00000438(*(undefined4 *)(param_1 + 0x74),0x47);
     *(byte *)(iVar1 + 0xb7) = *(byte *)(iVar1 + 0xb7) & 0xfe;
-    iVar1 = sub_DllSangoIntro_00000440(*(undefined4 *)(param_1 + 0x74),0xd);
+    iVar1 = sub_DllSangoIntro_00000440(*(Unk_DllBattle_Obj8 **)(param_1 + 0x74),0xd);
     if (iVar1 == 0) {
-      sub_DllSangoIntro_00000450(*(undefined4 *)(param_1 + 0x74),0xd,0);
-      sub_DllSangoIntro_00000458(*(undefined4 *)(param_1 + 0x74),0xd,1);
+      sub_DllSangoIntro_00000450(*(Unk_DllBattle_Obj8 **)(param_1 + 0x74),0xd,0);
+      sub_DllSangoIntro_00000458(*(Unk_DllBattle_Obj8 **)(param_1 + 0x74),0xd,1);
     }
     iVar1 = sub_DllSangoIntro_00000438(*(undefined4 *)(param_1 + 0x74),0x59);
     *(byte *)(iVar1 + 0xb7) = *(byte *)(iVar1 + 0xb7) & 0xfe;
