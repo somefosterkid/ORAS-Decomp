@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_DLLFIELD_THIS_00062BB0_H
 
 #include "types.h"
+#include "DllField/Unk_DllField_0009224C.h"
+
+struct Unk_DllField_Work34;
 
 class Unk_main_vtable_005DF560;
 
@@ -21,7 +24,7 @@ public:
     u8 unk_1E[0x6];
     u8 m_24;  // 1 fn
     u8 unk_25[0xf];
-    void *m_34;  // 2 fn
+    Unk_DllField_Work34 *m_34;  // 2 fn
     u8 unk_38[0x1c];
     u32 m_54;  // 1 fn
     u8 unk_58[0x40];
@@ -29,9 +32,7 @@ public:
     u8 unk_99[0x1];
     u16 m_9A;  // 1 fn
     u8 unk_9C[0x4];
-    u32 m_A0;  // 1 fn
-    u32 m_A4;  // 1 fn
-    u32 m_A8;  // 1 fn
+    Unk_DllField_0009224C m_A0;  // 1 fn
     u8 m_AC;  // 1 fn
 };
 
