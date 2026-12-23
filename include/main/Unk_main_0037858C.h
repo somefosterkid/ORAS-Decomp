@@ -48,7 +48,8 @@ public:
     u8 pad_98[0xa4 - 0x98];
     f32 m_a4;
     f32 m_a8;  // blend rate, 0..1
-    u8 pad_ac[0xB0 - 0xac];
+    u32 m_ac;
+
 
     void SetRate(f32 v) {
         if (v < 0.0f)
