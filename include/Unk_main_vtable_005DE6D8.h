@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DE6D8_H
 
 #include "types.h"
+#include "Pawn/amx.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
@@ -13,12 +14,16 @@ struct Unk_main_vtable_005DE6D8 {
     virtual void vf3(u32 a1);
     virtual void vf4();
 
-    u32 *m_4;   // +0x4 [ldr,str]: array, freed with delete[] (D0 at 0x003AB470)
-    u8 unk_8[0x4];
-    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
-    u8 unk_10[0x38];
-    u32 m_48;  // +0x48, classgrow: game access sites
-    u8 unk_4C[0x30];
+    union {
+        AMX m_amx;  // +0x4: the Pawn machine of the script
+        struct {
+            u32 *m_4;   // +0x4 [ldr,str]: array, freed with delete[] (D0 at 0x003AB470)
+            u8 unk_8[0x4];
+            u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
+            u8 unk_10[0x38];
+            u32 m_48;  // +0x48, classgrow: game access sites
+        };
+    };
     u32 m_7c;   // +0x7c [str]
     u32 m_80;   // +0x80 [str]
     void *m_84;   // +0x84 [ldr]  // fieldinfer: was u32, 4 fn (asm)

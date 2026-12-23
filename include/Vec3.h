@@ -40,4 +40,10 @@ struct Vec3Copy : public Vec3 {
     Vec3Copy(const Vec3Copy &o) : Vec3(o) {}
 };
 
+// A Vec3 with a user-declared default constructor that is out of line and empty (the game's copy is the "bx lr" at
+// code.bin 0x001236CC): arrays of it are built through __aeabi_vec_ctor_nocookie_nodtor (0x0037B1A8).
+struct Vec3Ctor : public Vec3 {
+    Vec3Ctor();
+};
+
 #endif
