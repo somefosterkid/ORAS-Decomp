@@ -6,6 +6,8 @@
 #include "nw_gfx_SceneObject.h"
 #include "Unk_main_vtable_005DB6A0.h"
 #include "Unk_ModelMaterial_g6t1190.h"
+#include "nw_gfx_ResPtr.h"
+namespace nw { namespace gfx { struct ResMeshData; } }
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DBC74_Poly {
@@ -50,8 +52,11 @@ public:
     Unk_ModelMaterial_g6t1190 **m_164;  // +0x164, indexed by 0x004CB304 and 0x003881EC
     void *m_168;  // +0x168, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u32 m_16c;  // +0x16c, 1 fn
-    void * m_170;  // +0x170, 1 fn
-    u32 m_174;  // +0x174, 1 fn
+    void * m_170;  // +0x170, the meshes to draw (begin, ResPtr<ResMeshData>); empty: the resource's list
+    union {
+        u32 m_174;  // +0x174, 1 fn
+        nw::gfx::ResPtr<nw::gfx::ResMeshData> *m_MeshesEnd;  // +0x174, the same word as the end of that list
+    };
     Unk_main_vtable_005DBC74_Poly *m_178;  // +0x178, 1 fn, slots called 0xc
     u32 m_17c;  // +0x17c, 1 fn
     u32 m_180;  // +0x180, 1 fn
