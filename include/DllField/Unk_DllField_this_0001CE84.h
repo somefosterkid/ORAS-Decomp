@@ -3,44 +3,40 @@
 #define INCLUDE_UNK_DLLFIELD_THIS_0001CE84_H
 
 #include "types.h"
+#include "MathTypes.h"
 
 // module DllField; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   0001CE84 0001D0B4
+// the camera state DllField:0x0001D104 keeps at +0x8 (and copies before an update); names are guesses
+struct Unk_DllField_CamState {
+    Vec3Copy m_pos;     // +0x0 (this +0x8)
+    Vec3Copy m_14;      // +0xC
+    Vec3Copy m_20;      // +0x18
+    f32 m_2C;       // this +0x2C
+    f32 m_30;
+    f32 m_34;
+    f32 m_38;
+    Mtx33f m_rot;   // this +0x3C
+    f32 m_fovy;     // this +0x60
+    f32 m_64;
+};
+
 class Unk_DllField_this_0001CE84 {
 public:
     u8 unk_0[0x4];
     s8 m_4;  // 2 fn
     u8 m_5;  // 1 fn
     u8 unk_6[0x2];
-    u32 m_8;  // 1 fn
-    u32 m_C;  // 1 fn
-    u32 m_10;  // 1 fn
-    u32 m_14;  // 1 fn
-    u32 m_18;  // 1 fn
-    u32 m_1C;  // 1 fn
-    u32 m_20;  // 1 fn
-    u32 m_24;  // 1 fn
-    u32 m_28;  // 1 fn
-    u32 m_2C;  // 2 fn
-    u32 m_30;  // 2 fn
-    u32 m_34;  // 1 fn
-    u32 m_38;  // 1 fn
-    u32 m_3C;  // 1 fn
-    u32 m_40;  // 1 fn
-    u32 m_44;  // 1 fn
-    u32 m_48;  // 1 fn
-    u32 m_4C;  // 1 fn
-    u32 m_50;  // 1 fn
-    u32 m_54;  // 1 fn
-    u32 m_58;  // 1 fn
-    u32 m_5C;  // 1 fn
-    u32 m_60;  // 1 fn
-    u32 m_64;  // 1 fn
+    Unk_DllField_CamState m_state;  // +0x8
     f32 m_68;  // fieldinfer: +0x68, 1 fn (asm)
     f32 m_6c;  // fieldinfer: +0x6c, 1 fn (asm)
-    u8 unk_70[0x70];
+    u8 unk_70[0x38];
+    f32 m_A8;
+    u8 unk_AC[0x34];
     f32 m_E0;  // 1 fn
-    u8 unk_E4[0x48];
+    u8 unk_E4[0x4];
+    f32 m_E8;
+    u8 unk_EC[0x40];
     u32 m_12C;  // 1 fn
     u8 unk_130[0x28];
     f32 m_158;  // 1 fn
@@ -49,13 +45,25 @@ public:
     u8 unk_179[0x3];
     f32 m_17C;  // 1 fn
     f32 m_180;  // 1 fn
-    u8 unk_184[0x30];
+    u8 unk_184[0x8];
+    f32 m_18C;
+    u8 unk_190[0x24];
     f32 m_1B4;  // 1 fn
-    f32 m_1B8;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_1BC;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    f32 m_1C0;  // 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_1C4[0x224];
-    u8 m_3E8;  // 1 fn
+    Vec3 m_1B8;  // 2 fn
+    u8 unk_1C4[0x58];
+    f32 m_21C;
+    u8 unk_220[0x28];
+    Vec3 m_248;
+    u8 unk_254[0x1c];
+    Vec3 m_270;
+    u8 unk_27C[0x44];
+    f32 m_2C0;
+    u8 unk_2C4[0x90];
+    f32 m_354;
+    u8 unk_358[0x70];
+    f32 m_3C8;
+    u8 unk_3CC[0x1c];
+    s8 m_3E8;  // 1 fn
     u8 unk_3E9[0x3];
     f32 m_3EC;  // 1 fn
     f32 m_3F0;  // 1 fn

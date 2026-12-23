@@ -6,22 +6,25 @@
 #include "iface/Unk_iface_nw_gfx_GfxObject.h"
 #include "nw_ut_AllocMoveArray_g6t881.h"
 
+namespace nw { namespace ut { struct RuntimeTypeInfo; } }
+class Unk_main_vtable_005DBD6C;
+
 // nw::gfx::AnimBlender (RTTI; base nw::gfx::AnimObject at +0x0, which derives from nw::gfx::GfxObject); vtable of 9 slots
 class Unk_main_vtable_005DB46C : public Unk_iface_nw_gfx_GfxObject {
 public:
     Unk_main_vtable_005DB46C();  // ctor code.bin:0030A354
     Unk_main_vtable_005DB46C(u32 a1, u32 a2);  // ctor code.bin:00302A30
     virtual ~Unk_main_vtable_005DB46C();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, u32 a2);  // slot 6
-    virtual void vf7(u32 a1);  // slot 7 (parameters: lower bound from code)
+    virtual const void *GetResult(void *target, s32 member);  // slot 6
+    virtual bool HasMemberAnim(s32 member);  // slot 7
     virtual void vf8();  // slot 8
 
     u32 m_4;  // +0x4
-    u32 m_8;  // +0x8
+    Unk_main_vtable_005DBD6C *m_8;  // +0x8: the anim group
     u8 unk_C[0x4];
     // the animations it blends (really nw::gfx::AnimObject, whose slots these are)
     nw::ut::AllocMoveArray<Unk_main_vtable_005DB46C *> m_10;  // +0x10
