@@ -1,0 +1,5 @@
+# constructors of classes that functions build on their stack, for calls inside code.bin (tools/g6/symbols.py format)
+_ZN24Unk_main_vtable_005DE3BCC1EjP13Unk_main_Heap = 0x0012B740
+_ZN24Unk_main_vtable_005DE3BCC1EPKwP13Unk_main_Heap = 0x003A5F30
+_ZN24Unk_main_vtable_005DE3BCC1ERKS_P13Unk_main_Heap = 0x003A5FBC
+_ZN24Unk_main_vtable_005DD6F8C1EP13Unk_main_Heapjj = 0x0011CA2C
