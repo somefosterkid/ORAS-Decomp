@@ -35,8 +35,39 @@ struct CmdItem {
     f32 m_weight;
 };
 
+struct CmdTargetSize {
+    f32 m_width;
+    f32 m_height;
+    u8 m_pad[2];
+    u16 m_a;
+};
+
+struct CmdTargetBuffer;
+
+// NaN passes through
+__forceinline f32 Clamp(f32 v, f32 lo, f32 hi) {
+    if (v > hi) {
+        return hi;
+    } else if (v < lo) {
+        return lo;
+    }
+    return v;
+}
+
+// the render target a command block draws into
+class CmdTarget {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual const CmdTargetSize *GetSize();
+    virtual CmdTargetBuffer *GetBuffer();
+};
+
 struct CmdHost {
-    u8 m_pad[0xa4];
+    u8 m_pad0[0x18];
+    CmdTarget *m_target;
+    u8 m_pad[0x88];
     CmdItem *m_cur;
     u8 m_pad2[4];
     CmdItem **m_items;
