@@ -18,6 +18,24 @@ struct Unk_main_vtable_005DED90_Poly {
     Unk_main_vtable_005DED90_Poly *m_c0;  // +0xc0: next in the m_e0 list
 };
 
+// the member at +0x4 of proj::motion::Motion: cleared by its own constructor (DllSequence 0x00000D64..0x00000D88)
+struct Unk_main_vtable_005DED90_4 {
+    Unk_main_vtable_005DED90_4()
+    {
+        m_0 = 0; m_c = 0; m_10 = 0.0f; m_14 = 0.0f; m_18 = 0.0f; m_1c = 1.0f; m_20 = 0;
+    }
+    u16 m_0;
+    u8 unk_2[0xA];
+    u32 m_c;
+    f32 m_10;
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;  // 1.0f
+    u16 m_20;
+    u8 m_22;  // typeinfer: 3 fn
+    u8 unk_23[0x1];
+};
+
 class Unk_main_flow_003AD7E4_A1;
 class Unk_main_vtable_005E1930;
 
@@ -29,7 +47,6 @@ public:
     // g6t1001: inlined at its allocations (code.bin 0x0047302C), in the game's store order
     Unk_main_vtable_005DED90()
     {
-        m_4 = 0; m_10 = 0; m_14 = 0.0f; m_18 = 0.0f; m_1c = 0.0f; m_20 = 1.0f; m_24 = 0;
         m_28 = 0; m_2c = 0; m_30 = 0; m_40 = 0; m_44 = 0; m_4a = 0; m_50 = 0; m_54 = 0; m_5c = 0; m_60 = 0;
         m_77 = 0; m_78 = 0; m_7c = 0; m_80 = 0; m_84 = 0; m_d8 = 0; m_dc = 0; m_e0 = 0;
         m_104 = 0; m_108 = 0; m_10c = 0; m_134 = 0.0f; m_138 = 0.0f; m_14b = 0; m_14c = 0; m_14d = 0;
@@ -45,16 +62,7 @@ public:
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
-    u16 m_4;  // +0x4 (g6t1001: the members the inlined constructor clears, code.bin 0x0047302C)
-    u8 unk_6[0xA];
-    u32 m_10;
-    f32 m_14;
-    f32 m_18;
-    f32 m_1c;
-    f32 m_20;  // 1.0f
-    u16 m_24;
-    u8 m_26;  // typeinfer: +0x26, 3 fn
-    u8 unk_27[0x1];
+    Unk_main_vtable_005DED90_4 m_4;  // +0x4: its own constructor runs on the address of the member (DllSequence 0x00000D64)
     u32 m_28;
     u32 m_2c;
     Unk_main_flow_003AD7E4_A1 *m_30;  // fieldinfer: was u32, 1 fn (asm)
