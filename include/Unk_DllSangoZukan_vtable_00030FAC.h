@@ -3,8 +3,12 @@
 #include "types.h"
 
 #include "Unk_ZukanLink.h"
+#include "Unk_ZukanScreenHost.h"
 
-class Unk_DllSangoZukan_flow_0000AC48_A0;
+struct Unk_DllSangoZukan_flow_0000AC48_A0;
+class Unk_DllSangoZukan_vtable_00031070;
+struct Unk_DllSangoZukan_vtable_00030A5C;
+struct Unk_DllBattle_Obj8;
 
 class Unk_DllSangoZukan_vtable_00030AF4;
 
@@ -30,20 +34,22 @@ struct Unk_DllSangoZukan_vtable_00030FAC {
     u8 unk_5[0x3];
     u32 m_8;  // fieldinfer: +0x8, 2 fn (asm)
     u32 m_c;  // fieldinfer: +0xc, 2 fn (asm)
-    u8 unk_10[0x268];
-    f32 m_278;  // fieldinfer: +0x278, 3 fn (asm)
-    f32 m_27c;  // fieldinfer: +0x27c, 2 fn (asm)
-    f32 m_280;  // fieldinfer: +0x280, 3 fn (asm)
+    u8 unk_10[0x264];
+    Unk_ZukanScreenHost *m_274;  // +0x274: the screen heap
+    Unk_main_Heap *m_278;  // +0x278: second heap
+    u32 m_27c;  // +0x27c
+    u32 m_280;  // +0x280
     Unk_ZukanLink* m_link284;  // +0x284
     u32 m_288;  // +0x288, classgrow: game access sites
     u32 m_28c;  // +0x28c, classgrow: game access sites
-    u8 unk_290[0x8];
+    u32 m_290;  // +0x290
+    u32 m_294;  // +0x294
     u8 m_298;  // +0x298, classgrow: game access sites
     u8 unk_299[0x3];
     void *m_29c;  // +0x29c, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
     u32 m_2a0;  // +0x2a0, classgrow: game access sites
     u32 m_2a4;  // +0x2a4, classgrow: game access sites
-    u32 m_2a8;  // fieldinfer: +0x2a8, 13 fn (asm)
+    Unk_DllBattle_Obj8 *m_2a8;  // fieldinfer: +0x2a8, 13 fn (asm)
     u32 m_2ac;  // +0x2ac, classgrow: game access sites
     void *m_2b0;  // fieldinfer: +0x2b0, 3 fn (asm)
     void *m_2b4;  // fieldinfer: +0x2b4, 3 fn (asm)
@@ -55,11 +61,11 @@ struct Unk_DllSangoZukan_vtable_00030FAC {
     Unk_DllSangoZukan_vtable_00030AF4 *m_2cc;  // fieldinfer: +0x2cc, 3 fn (asm)
     u32 m_2d0;  // +0x2d0, classgrow: game access sites
     u32 m_2d4;  // +0x2d4, classgrow: game access sites
-    u32 m_2d8;  // +0x2d8, classgrow: game access sites
-    u32 m_2dc;  // +0x2dc, classgrow: game access sites
+    Unk_main_Heap *m_2d8;  // +0x2d8, classgrow: game access sites
+    Unk_main_Heap *m_2dc;  // +0x2dc, classgrow: game access sites
     u32 m_2e0;  // +0x2e0, classgrow: game access sites
-    void *m_2e4;  // fieldinfer: +0x2e4, 4 fn (asm)
-    void *m_2e8;  // fieldinfer: +0x2e8, 4 fn (asm)
+    Unk_DllSangoZukan_vtable_00031070 *m_2e4;  // fieldinfer: +0x2e4, 4 fn (asm)
+    Unk_DllSangoZukan_vtable_00030A5C *m_2e8;  // fieldinfer: +0x2e8, 4 fn (asm)
     s16 m_2ec;  // +0x2ec, classgrow: game access sites
     s16 m_2ee;  // +0x2ee, classgrow: game access sites
     s16 m_2f0;  // +0x2f0, classgrow: game access sites
