@@ -6,6 +6,7 @@
 
 #include "types.h"
 #include "main/Unk_main_ToggleIface.h"
+#include "Unk_004713FC.h"
 
 
 class Unk_main_flow_003979D4_A0;
@@ -106,6 +107,9 @@ public:
     void *m_1e4;  // fieldinfer: +0x1e4, 9 fn (asm)
     void *m_1e8;  // fieldinfer: +0x1e8, 3 fn (asm)
     void *m_1ec;  // fieldinfer: +0x1ec, 2 fn (asm)
+    union {
+    u32 m_1f0v[7];  // +0x1f0
+    struct {
     u32 m_1f0;  // fieldinfer: +0x1f0, 1 fn (asm)
     u32 m_1f4;  // +0x1f4, classgrow: game access sites
     u32 m_1f8;  // +0x1f8, classgrow: game access sites
@@ -113,9 +117,16 @@ public:
     u32 m_200;  // fieldinfer: +0x200, 3 fn (asm)
     u32 m_204;  // +0x204, classgrow: game access sites
     u32 m_208;  // fieldinfer: +0x208, 1 fn (asm)
+    };
+    };
+    union {
+    u32 m_20cv[7];  // +0x20c
+    struct {
     u8 unk_20C[0x10];
     u32 m_21c;  // fieldinfer: +0x21c, 1 fn (asm)
     u8 unk_220[0x8];
+    };
+    };
     Vec3 m_228;  // fieldinfer: +0x228, 6 fn (asm, moved as one)
     Vec3 m_234;  // +0x234, translation: copied as one vector (0x00485E9C)
     Vec3 m_240;  // +0x240, rotation: three float stores (0x00485E9C)
@@ -203,10 +214,14 @@ public:
     u8 m_352;  // typeinfer: +0x352, 2 fn
     u8 m_353;  // typeinfer: +0x353, 1 fn
     u8 m_354;  // typeinfer: +0x354, 1 fn
-    u8 unk_355[0xf];
+    u8 unk_355[0x7];
+    union {
+    Unk_004713FC_ParamData m_35c;
+    struct {
+    u8 unk_35c[0x8];
     u32 m_364;  // typeinfer: +0x364, 1 fn
     u8 unk_368[0x4];
-    u8 m_36c;  // fieldinfer: +0x36c, 1 fn (asm)
+    s8 m_36c;  // fieldinfer: +0x36c, 1 fn (asm)
     u8 m_36d;  // fieldinfer: +0x36d, 2 fn (asm)
     u8 unk_36E[0x6];
     u32 m_374;  // +0x374, classgrow: game access sites
@@ -220,6 +235,11 @@ public:
     u32 m_390;  // fieldinfer: +0x390, 1 fn (asm)
     u8 m_394;  // +0x394, classgrow: game access sites
     u8 unk_395[0x3];
+    };
+    };
+    union {
+    Unk_004713FC_ResourceData m_398v;  // +0x398
+    struct {
     f32 m_398;  // fieldinfer: +0x398, 1 fn (asm)
     f32 m_39c;  // fieldinfer: +0x39c, 1 fn (asm)
     f32 m_3a0;  // fieldinfer: +0x3a0, 1 fn (asm)
@@ -235,6 +255,8 @@ public:
     f32 m_3c8;  // fieldinfer: +0x3c8, 1 fn (asm)
     f32 m_3cc;  // fieldinfer: +0x3cc, 1 fn (asm)
     f32 m_3d0;  // fieldinfer: +0x3d0, 1 fn (asm)
+    };
+    };
     u8 m_3d4;  // fieldinfer: +0x3d4, 1 fn (asm)
     u8 unk_3D5[0x3];
     u32 m_3d8;  // typeinfer: +0x3d8, 1 fn
