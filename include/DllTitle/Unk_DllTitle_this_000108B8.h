@@ -44,7 +44,10 @@ public:
     u32 m_147C;  // 2 fn
     u32 m_1480;  // 3 fn
     u32 m_1484;  // 3 fn
-    void (*m_1488)(const char *format, u32 value);  // +0x1488 the message function, may be null
+    union {
+        u32 m_1488;  // the name the draft of 0x0001ADE8 uses; type it as m_message there
+        void (*m_message)(const char *format, ...);  // +0x1488 the message function, may be null
+    };
     u8 unk_148C[0x1];
     u8 m_148D;  // 1 fn
     u8 unk_148E[0x1];

@@ -79,7 +79,6 @@ extern "C" int sub_DllTitle_0000F860(MoLive::StreamFactory *factory, u32 id, MoL
 extern "C" void sub_DllTitle_0000F1E0(MoLive::StreamFactory *factory, MoLive::Stream *to, const MoLive::Stream *from);
 extern "C" int sub_DllTitle_0001BEE0(MoLive::StreamFactory *factory, const MoLive::Stream *a, const MoLive::Stream *b);
 extern "C" void sub_DllTitle_0000F220(MoLive::StreamBuffer *buffer, u32 index, const MoLive::StreamTable *table);
-extern "C" u32 sub_DllTitle_0000F008(u32 capacity, u32 needed);
 extern "C" MoLive::Pair<MoLive::StreamMap::Node *, bool> sub_DllTitle_0000F0A8(MoLive::StreamMap *map, const MoLive::StreamMap::Value &value);
 extern "C" void sub_DllTitle_00010738(MoLive::StreamPtrBuffer *buffer, u32 from, u32 to);
 extern "C" void sub_DllTitle_00010B34(MoLive::StreamTree *tree, MoLive::StreamTree::Node *node);
