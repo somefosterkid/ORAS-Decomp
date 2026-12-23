@@ -10,8 +10,9 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_DllUSAreaFriendShip_00001550(u8 *, void *);
-extern "C" void sub_DllUSAreaFriendShip_00001834(u8 *, void *);
+struct Unk_Rec24_Group;
+extern "C" void sub_DllUSAreaFriendShip_00001550(Unk_DllUSAreaFriendShip_vtable_00004CBC_C *, Unk_Rec24_Group *);
+extern "C" void sub_DllUSAreaFriendShip_00001834(Unk_DllUSAreaFriendShip_vtable_00004CBC_C *, Unk_Rec24_Group *);
 
 
 
@@ -23,9 +24,9 @@ extern "C" void sub_DllUSAreaFriendShip_00001188(Unk_DllUSAreaFriendShip_vtable_
         sub_DllUSAreaFriendShip_00000208(arg0->m_14, 0, temp_r0->m_2c, -1, temp_r0->m_24);
         Unk_DllUSAreaFriendShip_vtable_00004CBC_C *c = arg0->m_c;
         if (c->m_34 != 0) {
-            sub_DllUSAreaFriendShip_00001550((u8 *)c, arg0->m_10);
+            sub_DllUSAreaFriendShip_00001550(c, arg0->m_10);
             return;
         }
-        sub_DllUSAreaFriendShip_00001834((u8 *)c, arg0->m_10);
+        sub_DllUSAreaFriendShip_00001834(c, arg0->m_10);
     }
 }
