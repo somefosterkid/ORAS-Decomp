@@ -6,6 +6,8 @@
 #include "nw_gfx_SceneObject.h"
 #include "Vec3.h"
 
+#include "Unk_AnimBindTable.h"
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DB6A0_Poly {
     virtual void vf0();
@@ -50,7 +52,10 @@ public:
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, classgrow: game access sites
     u8 unk_24[0x4];
-    u32 m_28;  // +0x28, classgrow: game access sites
+    union {
+        u32 m_28;  // +0x28, classgrow: game access sites
+        Unk_AnimBindTable *m_BindTable;  // +0x28, the same word: the bound animations (0x0037D6E0)
+    };
     u8 m_2c;  // +0x2c, classgrow: game access sites
     u8 unk_2D[0x3];
     s8 m_30;  // +0x30, 1 fn
