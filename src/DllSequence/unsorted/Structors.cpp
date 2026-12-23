@@ -1,4 +1,4 @@
-#include "Unk_StructorLayouts.h"
+#include "DllSequence/Unk_DllSequence_vtable_00019398.h"
 
 //! DllSequence:0x00012500 Unk_DllSequence_vtable_00019398D2Ev
 //! DllSequence:0x000124F0 Unk_DllSequence_vtable_00019398D0Ev

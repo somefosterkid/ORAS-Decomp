@@ -225,22 +225,6 @@ struct Unk_main_vtable_005D57A8 {
     Unk_DestructibleMember m_member;
 };
 
-// 12 slots
-struct Unk_DllSequence_vtable_00019398 {
-    virtual ~Unk_DllSequence_vtable_00019398();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    Unk_DestructibleMember m_member;
-};
-
 // 13 slots
 struct Unk_main_vtable_005D6C50 : public Unk_main_RootObject {
     virtual ~Unk_main_vtable_005D6C50();

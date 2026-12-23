@@ -2,7 +2,6 @@
 #include "types.h"
 #include "DllSequence/sub_DllSequence_000005E0.h"
 #include "DllSequence/Unk_DllSequence_vtable_000182F0.h"
-#include "DllSequence/Unk_DllSequence_vtable_000182F0_C.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
@@ -16,7 +15,7 @@ extern "C" void sub_DllSequence_00009444(Unk_DllSequence_vtable_000182F0 *param_
       param_1->m_34 = param_1->m_c->m_18;
     }
     sub_DllSequence_000005E0
-              (param_1->m_3c,param_1->m_c->m_c,
+              (param_1->m_3c,param_1->m_c->m_handle,
                param_1->m_c->m_1c,param_1->m_34,1,
                0xffffffff);
     if (param_1->m_30 == 4 || param_1->m_30 == 5) {
