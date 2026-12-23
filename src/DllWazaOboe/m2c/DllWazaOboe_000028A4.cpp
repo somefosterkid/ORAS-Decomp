@@ -85,9 +85,9 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" void sub_DllWazaOboe_000028A4(u8 *arg0, s32 arg1, u8 *arg2) {
-    void *temp_r5;
+    s32 temp_r5;
 
-    temp_r5 = M2C_FIELD(arg2, void **, 0x1DC);
-    sub_DllWazaOboe_00000560(M2C_FIELD(arg0, void **, 0x20), temp_r5, 0);
-    sub_DllWazaOboe_00000568(M2C_FIELD(arg0, void **, 0x20), temp_r5, 3);
+    temp_r5 = M2C_FIELD(arg2, s32 *, 0x1DC);
+    sub_DllWazaOboe_00000560(M2C_FIELD(arg0, s32 *, 0x20), temp_r5, 0);
+    sub_DllWazaOboe_00000568(M2C_FIELD(arg0, s32 *, 0x20), temp_r5, 3);
 }

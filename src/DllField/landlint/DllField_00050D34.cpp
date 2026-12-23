@@ -16,7 +16,7 @@ typedef unsigned long long u64;
 
 
 extern "C" u32 sub_DllField_00000B28(...);
-extern "C" void *sub_DllField_000010A8(...);
+extern "C" s32 sub_DllField_000010A8(...);
 
 
 
@@ -26,7 +26,7 @@ extern "C" void *sub_DllField_000010A8(...);
 
 
 extern "C" s32 sub_DllField_00050D34(s32 arg0, Unk_sub_DllField_00050D34_Arg1 *arg1) {
-    void *temp_r0;
+    s32 temp_r0;
     s32 temp_r8;
     u16 temp_r5;
     u16 temp_r6;
