@@ -89,8 +89,8 @@ namespace Unk_ModelDrawNs_005418D4 {
 using namespace nw::gfx;
 
 __forceinline void GetMeshes(Unk_main_vtable_005DBC74 *model, ResModelData *res, ResPtr<ResMeshData> *&begin, ResPtr<ResMeshData> *&end) {
-    begin = model->m_170;
-    end = model->m_174;
+    begin = static_cast<ResPtr<ResMeshData> *>(model->m_170);
+    end = model->m_MeshesEnd;
     if (begin == end) {
         begin = ResOffset<ResPtr<ResMeshData> >(&res->m_MeshesOffset);
         end = begin + res->m_MeshesCount;
