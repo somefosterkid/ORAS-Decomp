@@ -3,10 +3,11 @@
 
 #include "types.h"
 #include "Unk_Deletable.h"
+#include "Vec3.h"
 
 // Names guessed; only offsets are from the binary. Generated field list: see mkhdr.py (not committed).
-struct BGHelper {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+struct BGHelper : Unk_Deletable {
+    virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
@@ -40,14 +41,20 @@ struct BGEntry {
     u8 m_pad01[3];
     BGUnit *m_a; // +0x04
     Unk_Deletable *m_b; // +0x08
-    u8 m_pad0C[0x4C];
+    s32 m_c; // +0x0C frames left
+    Vec3 m_pos; // +0x10
+    Vec3 m_rot; // +0x1C
+    Vec3 m_scale; // +0x28
+    Vec3 m_scaleStep; // +0x34
+    Vec3 m_rotStep; // +0x40
+    Vec3 m_vel; // +0x4C
 };
 
 struct BGSub {
     u8 m_flag[2]; // +0x00 per-slot state
     u8 m_pad02[2];
-    f32 m_f[3]; // +0x04
-    f32 m_g[2]; // +0x10
+    f32 m_f[2]; // +0x04
+    Vec3 m_ref; // +0x0C the point the object is shown around
     u8 m_18; // +0x18
     s8 m_19; // +0x19
     u8 m_pad1A[2];
@@ -59,27 +66,48 @@ struct BGVec8 {
     u32 m_idx; // +0x1C of the vector, 0x138 in the object
 };
 
+struct Unk_Rec28_Source;
+
+struct BGResOwner {
+    u32 m_0;
+    Unk_Rec28_Source *m_4; // +0x04
+};
+
 struct BackGround {
     virtual ~BackGround();
-    u8 m_pad04[12];
+    s32 m_04; // +0x04 a handle, handed to file requests
+    u8 m_pad08[4];
+    struct BGResOwner *m_0c; // +0x0C
     void *m_10; // +0x10
     u8 m_pad14[4];
     void *m_18; // +0x18
     u32 m_1c; // +0x1C
     void *m_20; // +0x20
-    u8 m_pad24[12];
+    u8 m_pad24[4];
+    void *m_28; // +0x28 a slot released through its address
+    Unk_Deletable *m_2c; // +0x2C
     BGHelper *m_30; // +0x30
-    u8 m_pad34[36];
+    Unk_Deletable *m_34[4]; // +0x34
+    Unk_Deletable *m_44[4]; // +0x44
+    Unk_Deletable *m_54; // +0x54
     BGHelper *m_58; // +0x58
-    u8 m_pad5C[4];
+    Unk_Deletable *m_5c; // +0x5C
     BGHelper *m_60; // +0x60
-    u8 m_pad64[8];
+    void *m_64; // +0x64 a slot released through its address
+    Unk_Deletable *m_68; // +0x68
     BGHelper *m_6c; // +0x6C
-    u8 m_pad70[44];
-    void *m_9c[3]; // +0x9C
-    u8 m_padA8[20];
-    f32 m_bc[3]; // +0xBC
-    u8 m_padC8[14];
+    Unk_Deletable *m_70[4]; // +0x70
+    Unk_Deletable *m_80[4]; // +0x80
+    Unk_Deletable *m_90; // +0x90
+    Unk_Deletable *m_94[2]; // +0x94
+    Unk_Deletable *m_9c[2]; // +0x9C
+    Unk_Deletable *m_a4; // +0xA4
+    Unk_Deletable *m_a8; // +0xA8
+    u8 m_padAC[16];
+    Vec3 m_bc; // +0xBC position
+    u8 m_padC8[12];
+    u8 m_d4; // +0xD4
+    u8 m_padD5[1];
     u8 m_d6; // +0xD6
     s8 m_d7; // +0xD7
     s8 m_d8; // +0xD8
@@ -87,7 +115,9 @@ struct BackGround {
     u8 m_da; // +0xDA
     u8 m_padDB[1];
     void *m_dc; // +0xDC
-    u8 m_padE0[12];
+    void *m_e0; // +0xE0
+    void *m_e4; // +0xE4
+    u8 m_padE8[4];
     void *m_ec; // +0xEC
     u8 m_padF0[4];
     u32 m_f4; // +0xF4
@@ -107,18 +137,21 @@ struct BackGround {
     Unk_Deletable *m_154; // +0x154
     BGEntry *m_158; // +0x158
     s32 m_15c; // +0x15C index
-    u8 m_pad160[4];
+    s32 m_160; // +0x160 frames since the last emission
     Unk_Deletable *m_164[3]; // +0x164
     BGUnit *m_170[3]; // +0x170
-    u8 m_pad17C[1];
+    u8 m_17c; // +0x17C
     u8 m_17d; // +0x17D
     u8 m_pad17E[2];
     s32 m_180[2][16]; // +0x180
     BGSub m_200; // +0x200
     s32 m_21c; // +0x21C
-    u32 m_220[12]; // +0x220
+    u32 m_220[6]; // +0x220
+    void *m_238[6]; // +0x238 heap blocks
     u8 m_250; // +0x250
     u8 m_251; // +0x251
+    u8 m_pad252[6];
+    u8 m_258; // +0x258
 
     void SetVec(const BGVec8 *p);
     void f_000006AC(u32 a);
@@ -146,6 +179,8 @@ struct BackGround {
     void f_00000834();
     void SetD4One(s32 i);
     void SetD9();
+    void f_00001C7C();
+    void f_00003674(s32 all);
 };
 
 #endif
