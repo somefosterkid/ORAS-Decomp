@@ -38,4 +38,23 @@ struct Unk_DllKawaigari_00012438_Self {
     Unk_DllKawaigari_00012438_Pair m_5a8;
 };
 
+// Data of sub_DllKawaigari_00011BE4: the same edge search with another result slot.
+struct Unk_DllKawaigari_00011BE4_Self {
+    u8 m_pad0[0x180];
+    s32 m_180[32]; // weight per position
+    u8 m_pad200[0x310];
+    s32 m_510;     // expected center
+    u8 m_pad514[0x20];
+    s32 m_534;     // left edge position
+    s32 m_538;     // right edge position
+    s32 m_53c;     // left height
+    s32 m_540;     // right height
+    s32 m_544;     // left depth
+    s32 m_548;     // right depth
+    s32 m_54c;     // left highest value
+    s32 m_550;     // right highest value
+    u8 m_pad554[0x10];
+    Unk_DllKawaigari_00012438_Pair m_564;
+};
+
 #endif
