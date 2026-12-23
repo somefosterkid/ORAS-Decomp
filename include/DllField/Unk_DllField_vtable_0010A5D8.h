@@ -11,6 +11,8 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_DllField_vtable_0010A5D8 : public Unk_iface_field_mmodel_FieldMoveModelEffectUnderFootBase {
 public:
+    Unk_DllField_vtable_0010A5D8() {}
+    Unk_DllField_vtable_0010A5D8(u8 a4) : m_4(a4) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
