@@ -1,37 +1,103 @@
 #ifndef UNK_MAIN_VTABLE_005DEE24_H
 #define UNK_MAIN_VTABLE_005DEE24_H
-
 #include "types.h"
+#include "HeapNew.h"
+#include "Unk_main_vtable_005D47C0.h"
 
-// Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
-// unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
-// from what the code does with them (loaded and dereferenced; the class of the function called with it).
+typedef void (*Unk_main_EventCallback)(void *self, void *ctx);
 
-struct Unk_main_vtable_005DEE24 {
+// the 0x54 bytes the event of request 5 works on
+struct Unk_main_EventWork54 {
+    u8 m_00;
+    void *m_04;
+    u8 unk_08[0x38];
+    u8 m_40[0x14];
+};
+// the two kinds of block an event owns through m_20 (only their sizes are known)
+struct Unk_main_EventBlockC {
+    u32 m_00[3];
+};
+struct Unk_main_EventBlock1 {
+    u8 m_00;
+};
+
+extern "C" void *sub_main_003AA200(u32 heapId, u32 size);
+void sub_00126174(u32 a, u32 b, u32 c);
+
+// An event that runs callbacks; built by sub_main_003D098C.
+class Unk_main_vtable_005DEE24 : public Unk_main_vtable_005D47C0 {
+public:
     virtual ~Unk_main_vtable_005DEE24();   // slots 0 and 1
-    virtual bool vf2();
-    virtual void vf3();
-    virtual void vf4(u32 a1);
+    virtual void vf2();
+    virtual void vf3(u32 a1);
+    virtual void vf4(u32 a1, u32 a2, u32 a3);
     virtual void vf5();
 
-    u8 unk_4[0x4];
-    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
-    u8 unk_C[0x10];
-    u8 m_1c;   // +0x1c [ldrb]
-    u8 m_1d;   // +0x1d [ldrb]
-    u8 unk_1e[0x2];
-    void* m_20;   // +0x20 [ldr,str]
-    u8 m_24;   // +0x24 [ldrb,strb]
-    u8 unk_25[0x7];
-    u32 m_2c;   // +0x2c [ldr]
-    u32 m_30;   // +0x30 [ldr]
-    u8 unk_34[0x14];
-    u8 m_48;   // +0x48 [ldrb]
-    u8 m_49;   // +0x49 [ldrb]
-    u8 m_4a;   // +0x4a [ldrb]
-    u8 unk_4b[0x1];
-    void* m_4c;   // +0x4c [ldr,str]
-    u8 unk_1C[0x44];  // typeinfer: object size from the allocation sites
+    void* m_18;   // the heap it was built on
+    u8 m_1c;
+    u8 m_1d;
+    void* m_20;   // block owned by the event
+    u8 m_24;
+    void* m_28;
+    Unk_main_EventCallback m_2c;
+    Unk_main_EventCallback m_30;
+    Unk_main_vtable_005DEE24* m_34;   // itself
+    void* m_38;   // the block of m_20 again
+    void* m_3c;
+    u16 m_40;
+    u16 m_42[3];
+    u8 m_48;
+    u8 m_49;
+    u8 m_4a;
+    void* m_4c;
+    u8 unk_50[0x10];
+
+    __forceinline void OwnBlock(void *block) {
+        if (m_20 == 0) {
+            m_20 = block;
+        } else {
+            sub_00126174(0, 0, 0);
+        }
+    }
+    __forceinline void SetStep(u8 kind, Unk_main_EventCallback a, Unk_main_EventCallback b, void *block, u16 first) {
+        OwnBlock(block);
+        m_1c = kind;
+        m_49 = 1;
+        m_2c = a;
+        m_30 = b;
+        m_34 = this;
+        m_38 = block;
+        m_40 = first;
+        for (s32 i = 0; i < 3; i++) {
+            m_42[i] = 0;
+        }
+    }
+    __forceinline void SetStepWork(u8 kind, Unk_main_EventCallback a, Unk_main_EventCallback b, void *block, Unk_main_EventWork54 *work, u16 first) {
+        OwnBlock(block);
+        m_1c = kind;
+        m_49 = 1;
+        m_28 = work;
+        m_2c = a;
+        m_30 = b;
+        m_34 = this;
+        m_38 = block;
+        m_3c = work;
+        m_40 = first;
+        for (s32 i = 0; i < 3; i++) {
+            m_42[i] = 0;
+        }
+    }
+    __forceinline void SetEmptyStep(u8 kind, Unk_main_EventCallback a, Unk_main_EventCallback b, void *block) {
+        if (m_20 != 0) {
+            sub_00126174(0, 0, 0);
+        }
+        m_1c = kind;
+        m_49 = 1;
+        m_2c = a;
+        m_30 = b;
+        m_34 = this;
+        m_38 = block;
+    }
 };
 
 #endif
