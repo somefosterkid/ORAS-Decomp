@@ -18,4 +18,21 @@ inline Vec3 Unk_SeqVec3Value(const Vec3 &s) {
     return r;
 }
 
+// Difference of two vectors, and a vector divided by a scalar (one division, three products). The scale commands use them.
+static inline Vec3 Unk_SeqVec3Sub(const Vec3 &a, const Vec3 &b) {
+    Vec3 r;
+    r.x = a.x - b.x;
+    r.y = a.y - b.y;
+    r.z = a.z - b.z;
+    return r;
+}
+static inline Vec3 Unk_SeqVec3Div(const Vec3 &a, f32 s) {
+    f32 k = 1.0f / s;
+    Vec3 r;
+    r.x = a.x * k;
+    r.y = a.y * k;
+    r.z = a.z * k;
+    return r;
+}
+
 #endif
