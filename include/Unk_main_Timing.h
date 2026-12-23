@@ -6,5 +6,6 @@
 struct Unk_main_Timing {
     u8 m_00[4];
     u8 m_04;
+    u8 m_05;
 };
 #endif
