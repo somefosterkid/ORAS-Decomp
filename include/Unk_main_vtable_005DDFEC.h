@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+class ModelCommand;
+
 // The buffers of a model instance: made by 0x0039A310 (0x10 bytes, constructor inlined there), freed by the destructor.
 struct Unk_main_vtable_005DDFEC {
     Unk_main_vtable_005DDFEC() : m_4(0), m_8(0), m_c(0) {}
@@ -10,7 +12,7 @@ struct Unk_main_vtable_005DDFEC {
 
     void *m_4;   // +0x4
     void *m_8;   // +0x8
-    void *m_c;   // +0xc
+    ModelCommand *m_c;   // +0xc, one per material
 };
 
 #endif

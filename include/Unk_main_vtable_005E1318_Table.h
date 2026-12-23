@@ -4,17 +4,20 @@
 
 // Tables reached through Unk_main_vtable_005E1318::m_6c, read by sub_00399A70 (shape from its index math)
 struct Unk_00399A70_Slot {
-    u8 m_unk0[7];
+    u32 m_dirty;
+    u8 m_unk4[3];
     u8 m_07;
 };
 struct Unk_00399A70_Row {
-    u8 m_unk00[8];
+    u32 m_dirty;
+    u8 m_unk04[4];
     Unk_00399A70_Slot m_slots[3];
     u8 m_unk20[4];
 };
 // parameters of one texture unit
 struct ModelSampler {
-    u32 m_0 : 4;
+    u32 m_dirty : 3;
+    u32 m_3 : 1;
     u32 m_wrap0 : 3;
     u32 m_wrap1 : 2;
     u32 m_wrap2 : 2;
@@ -43,8 +46,33 @@ public:
         m_samplers[unit].m_4 = res.m_8;
         m_samplers[unit].m_levelNum = levelNum;
     }
+    void ClearDirty() {
+        for (s32 i = 0; i < 6; i++) {
+            m_rows[i].m_slots[0].m_dirty = 0;
+            m_rows[i].m_slots[1].m_dirty = 0;
+            m_rows[i].m_slots[2].m_dirty = 0;
+            m_rows[i].m_dirty = 0;
+        }
+        m_d8 = 0;
+        m_e4 = 0;
+        m_110 = 0;
+        m_ec = 0;
+        m_f0Dirty = 0;
+        for (s32 i = 0; i < 3; i++) {
+            m_samplers[i].m_dirty = 0;
+        }
+    }
     Unk_00399A70_Row m_rows[6];
-    u8 m_unkD8[0x20];
+    u32 m_d8;
+    u8 m_unkDC[8];
+    u32 m_e4;
+    u8 m_unkE8[4];
+    u8 m_ec;
+    u8 m_unkED[3];
+    u32 m_f0Dirty : 3;
+    u32 m_f0 : 29;
+    u8 m_unkF4[4];
     ModelSampler m_samplers[3];  // +0xF8
-    u8 m_unk110[0x64];
+    u32 m_110;
+    u8 m_unk114[0x60];
 };
