@@ -12,7 +12,9 @@ struct Unk_DllSkyTrip_struct_00002BEC {
     u8 m_4;  // +0x4, classgrow: game access sites
     u8 m_5;  // +0x5, classgrow: game access sites
     u8 m_6;  // +0x6, classgrow: game access sites
-    u8 unk_7[0x71];
+    u8 unk_7[0x25];
+    u8 *m_2c;  // +0x2c, landlint_m2c owner fold
+    u8 unk_30[0x48];
     u8 m_78;  // +0x78, classgrow: game access sites
     u8 unk_79[0xb];
     u8 m_84;  // +0x84, classgrow: game access sites
