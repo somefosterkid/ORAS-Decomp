@@ -3,15 +3,13 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "Unk_TriMesh_004EE128.h"
 
 // Records of DllField:0x000259F0 (a swept probe from one point towards another); names are guesses.
 // Passed by value on the stack (the game loads it from there), so not a float aggregate: a word shares the first slot.
 struct Unk_DllField_000259F0_Range {
-    union {
-        f32 m_0;
-        u32 m_w0;
-    };
-    f32 m_4;
+    const Unk_TriHit_004EE128<Vec3> *m_tris;
+    s32 m_num;
 };
 
 static inline void Unk_DllField_000259F0_Sub(Vec3 *out, const Vec3 *a, const Vec3 *b) {
@@ -28,7 +26,7 @@ struct Unk_DllField_000259F0_Obj {
 
 struct Unk_DllField_000259F0_Target {
     Vec3 m_0;
-    u8 unk_C[0xc];
+    Vec3 m_C;
     Vec3 m_18;
 };
 
