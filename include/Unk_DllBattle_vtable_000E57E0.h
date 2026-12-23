@@ -598,7 +598,7 @@ public:
     virtual void vf57();  // slot 57, DllBattle:000D2D50
     virtual void vf58();  // slot 58, DllBattle:0003CF30
     virtual void vf59();  // slot 59, DllBattle:0003A254
-    virtual void vf60();  // slot 60, DllBattle:0003BAB4
+    virtual u8 vf60();  // slot 60, DllBattle:0003BAB4
     virtual s32 vf61();  // slot 61, DllBattle:0003A26C
     virtual void vf62();  // slot 62, DllBattle:000D2EA4
     virtual void vf63();  // slot 63, DllBattle:0003E6F0
