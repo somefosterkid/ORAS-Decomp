@@ -9,7 +9,8 @@ struct Unk_main_flow_003C8D58_A2 {
     u32 m_0;
     u8 m_pad0[0xC];
     u32 m_10;
-    u8 m_pad1[0x2A];
+    u8 m_pad1[0x28];
+    u16 m_3c;
     u16 m_3e;
     u8 m_pad2[0x2];
     s8 m_42;
