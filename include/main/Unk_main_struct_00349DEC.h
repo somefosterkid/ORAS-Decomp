@@ -20,13 +20,19 @@ struct Unk_main_struct_00349DEC {
     u8 unk_91[0x3];
     f32 m_94;
     f32 m_98;
-    u8 unk_9C[0x8];
+    f32 m_9c;  // +0x9c, deceleration
+    u8 m_a0;  // +0xa0
+    u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, classgrow: game access sites
     u8 m_a8;
     u8 m_a9;
-    u8 unk_AA[0xa];
+    u8 unk_AA[0x2];
+    u32 m_ac;  // +0xac, frames elapsed
+    u32 m_b0;  // +0xb0, frames to run
     f32 m_b4;  // +0xb4, classgrow: game access sites
-    u8 unk_B8[0xc];
+    f32 m_b8;  // +0xb8, start value
+    f32 m_bc;  // +0xbc, velocity
+    f32 m_c0;  // +0xc0, acceleration
     f32 m_c4;
     f32 m_c8;  // +0xc8, classgrow: game access sites
     u8 m_cc;  // +0xcc, classgrow: game access sites
