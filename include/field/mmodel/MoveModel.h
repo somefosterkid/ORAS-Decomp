@@ -26,6 +26,20 @@ struct Unk_MoveModel_Link89C {
     Unk_MoveModel_Target89C* m_target14;   // +0x14
 };
 
+// the 0x2C-byte floor probe held twice by the model (0x003F23D4 copies the new one over the old one member by member)
+struct Unk_MoveModel_Probe {
+    f32 m_0[2];                  // +0x00
+    f32 m_8;                     // +0x08
+    struct { f32 v[7]; } m_c;    // +0x0C
+    f32 m_28;                    // +0x28
+};
+
+// the object behind MoveModelBase::ptr_8a0: +0x7C is the id its queries take (0x003EF460 / 0x003F23D4)
+struct Unk_MoveModel_Target8A0 {
+    u8 unk_0[0x7C];
+    s32 m_7c;                    // +0x7C
+};
+
 namespace field { namespace mmodel {
 
 // the game's classes (type_info 0x005C443C, vtable 0x005DF550). fields +0x04..+0x8B3 are
@@ -51,8 +65,8 @@ public:
     u8 unk_58;                   // +0x58: written by 0x003F1C20
     u8 unk_59;                   // +0x59: callback table index (<0x17) in 0x003F1C20
     u8 pad_5a[0x36];             // +0x5A..+0x8F
-    u8 sub_90[0x2C];             // +0x90..+0xBB (used in 0x003F1C54)
-    u8 sub_bc[0x2C];             // +0xBC..+0xE7 (used in 0x003F1644)
+    Unk_MoveModel_Probe sub_90;  // +0x90..+0xBB (used in 0x003F1C54)
+    Unk_MoveModel_Probe sub_bc;  // +0xBC..+0xE7 (used in 0x003F1644)
     u16 unk_e8;                  // +0xE8: checked == 1 in 0x003F1BD8 / 0x003F48BC
     u16 unk_ea;                  // +0xEA
     f32 f_ec;                    // +0xEC..+0x107: floats
@@ -93,7 +107,7 @@ public:
     s32 unk_894;                 // +0x894
     s32 unk_898;                 // +0x898
     Unk_MoveModel_Link89C* ptr_89c;   // +0x89C: object pointer, its +0x08 passed to 0x004E436C / 0x004E43CC
-    void* ptr_8a0;               // +0x8A0: used in 0x003EF460 (+0x7C)
+    Unk_MoveModel_Target8A0* ptr_8a0; // +0x8A0: used in 0x003EF460 (+0x7C)
     u8* ptr_8a4;                 // +0x8A4: cleared in 0x0012C578 / 0x004E3BBC
     Unk_Vec3f vec_8a8;           // +0x8A8: override position (x == the 0x005A573C sentinel: unset), 0x003F40AC
 };
