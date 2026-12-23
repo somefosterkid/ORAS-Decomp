@@ -12,6 +12,15 @@ struct Unk_DllBoxSlotRec {
     u8 m_10;
     u8 m_11;
 };
+// one cell of the box grid: its layout pane and its slot record index
+struct Unk_DllBoxPaneSlot {
+    u32 m_pane;
+    u32 m_slot;
+};
+struct Unk_DllBoxPaneList {
+    const Unk_DllBoxPaneSlot *m_rows;
+    u32 m_num;
+};
 // selection rectangle of the box grid
 struct Unk_DllBoxSelection {
     u8 pad_000[0x4F4];
@@ -22,7 +31,7 @@ struct Unk_DllBoxSelection {
 };
 // which slots are greyed out
 struct Unk_DllBoxSlotFilter {
-    s32 m_00;
+    s32 m_00;  // 0: no search
     u8 m_04;
 };
 // box number and position inside the box, decoded from the cursor
