@@ -1,6 +1,7 @@
 #ifndef DLLBATTLE_UNK_ARGREADER_H
 #define DLLBATTLE_UNK_ARGREADER_H
 
+#include <stddef.h>
 #include "types.h"
 #include "DllBattle/BtlXform.h"
 #include "DllBattle/BtlLeafMisc.h"
@@ -31,8 +32,11 @@ struct Unk_DllBattle_FxTarget {
 struct Unk_DllBattle_FxObj;
 struct Unk_DllBattle_Gfx;
 
+extern "C" void *sub_DllBattle_000001E8(u32 size, void *heap);
+
 // one 0x14-byte part of an FxLink (built by the array constructor sub_DllBattle_00002168, g6t999)
 struct Unk_DllBattle_FxLinkPart {
+    Unk_DllBattle_FxLinkPart();     // DllBattle:00002168
     u32 m_0;
     u32 m_4;
     u32 m_8;
@@ -42,6 +46,9 @@ struct Unk_DllBattle_FxLinkPart {
 
 // the 0xb0-byte link object FxObj::m_418[] points to (built in 0x000817CC; released with sub_DllBattle_000648E8)
 struct Unk_DllBattle_FxLink {
+    Unk_DllBattle_FxLink() : m_4(0xFFFF), m_8(0) { m_ac = -1; }
+    static void *operator new(size_t size, Unk_DllBattle_Gfx *gfx) throw() { return sub_DllBattle_000001E8(size, gfx); }
+
     Unk_DllBattle_FxObj* m_0;
     u32 m_4;
     void* m_8;
