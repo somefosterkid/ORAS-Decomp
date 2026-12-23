@@ -4243,6 +4243,7 @@ where,symbol,source,key
 0x0036855C,sub_main_0036855C,src/main/autoport/main_0036855C.cpp,9b030c4ee29f6072
 0x00368654,sub_main_00368654,src/main/landlint/main_00368654.cpp,d0de95962ffab5c9
 0x003686A0,sub_main_003686A0,src/main/autoport/main_00368458.cpp,6017d3838ddd828d
+0x00368A44,sub_main_00368A44,src/main/g6w396/CroSceneMake.cpp,ef0e0f27f68845d4
 0x00368C58,sub_00368C58,src/main/unsorted/sub_00368C58.cpp,37ef863432909383
 0x00368CE8,sub_main_00368CE8,src/main/autoport/main_00368CE8.cpp,c728127de12dd6c0
 0x00368D4C,sub_main_00368D4C,src/main/autoport/main_00368D4C.cpp,3cff52c4cb7fb36c
@@ -4253,9 +4254,13 @@ where,symbol,source,key
 0x003695F4,sub_main_003695F4,src/main/autoport/main_003695F4.cpp,ed6ae7de019904c9
 0x00369964,sub_main_00369964,src/main/autoport/main_00369964.cpp,cc05bc00abd9d468
 0x00369A20,sub_00369A20,src/main/unsorted/Unk_main_small_00353EDC.cpp,8bd1e6b82bdc4fb1
+0x00369BD8,sub_main_00369BD8,src/main/g6w396/CroSceneMake.cpp,1f5834846ff3f44e
+0x00369C3C,sub_main_00369C3C,src/main/g6w396/CroSceneMake.cpp,a7e99a0f2d861d16
+0x00369CA0,sub_main_00369CA0,src/main/g6w396/CroSceneMake.cpp,587fa5984f2133e7
+0x00369D04,sub_main_00369D04,src/main/g6w396/CroSceneMake.cpp,37b119e624408283
 0x00369F00,sub_main_00369F00,src/main/autoport/main_00369F00.cpp,96baf05b8483c978
 0x00369F68,sub_main_00369F68,src/main/g6w396/CroSceneMake.cpp,e2484c7be2152dc8
-0x0036A03C,sub_main_0036A03C,src/main/g6w396/CroSceneMake.cpp,f6670bbbe73c5a07
+0x0036A03C,sub_main_0036A03C,src/main/g6w396/CroSceneMake.cpp,94e6b3c77bf1edd9
 0x0036A0A4,sub_main_0036A0A4,src/main/autoport/main_0036A0A4.cpp,9e5bbd5f7a3a87d5
 0x0036A10C,sub_main_0036A10C,src/main/autoport/main_0036A10C.cpp,6b2d2471fdfefa95
 0x0036A174,sub_main_0036A174,src/main/landlint/main_0036A174.cpp,9692c75a7c7b144e

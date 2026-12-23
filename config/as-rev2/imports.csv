@@ -2200,7 +2200,7 @@ DllBattleVideoPlayer,00000A10,code.bin,003626C8,00362900,sub_00362900,anon,moved
 DllBattleVideoPlayer,00000A18,code.bin,00362288,003624C0,sub_main_003624C0,anon,moved
 DllBattleVideoPlayer,00000A20,code.bin,00361BE8,00361E20,sub_main_00361E20,anon,moved
 DllBattleVideoPlayer,00000A28,code.bin,003623A8,003625E0,sub_003625E0,anon,moved
-DllBattleVideoPlayer,00000A30,code.bin,003699C0,00369C3C,sub_00369C3C,anon,aligned
+DllBattleVideoPlayer,00000A30,code.bin,003699C0,00369C3C,sub_main_00369C3C,anon,aligned
 DllBattleVideoPlayer,00000A38,code.bin,00367FAC,003681F4,sub_003681F4,anon,guess
 DllBattleVideoPlayer,00000A40,code.bin,0011C368,0011C448,sub_0011C448,anon,moved
 DllBattleVideoPlayer,00000A48,code.bin,00362EB0,003630E8,sub_main_003630E8,anon,moved
@@ -8424,7 +8424,7 @@ DllGift,00000400,code.bin,00448BB8,00448DBC,sub_00448DBC,anon,moved
 DllGift,00000408,code.bin,00448890,00448A94,sub_00448A94,anon,moved
 DllGift,00000410,code.bin,004E78EC,004E7AF0,sub_004E7AF0,anon,moved
 DllGift,00000418,code.bin,003716C4,00371950,sub_00371950,anon,moved
-DllGift,00000420,code.bin,003699C0,00369C3C,sub_00369C3C,anon,aligned
+DllGift,00000420,code.bin,003699C0,00369C3C,sub_main_00369C3C,anon,aligned
 DllGift,00000428,code.bin,001E7554,001E764C,sub_001E764C,anon,moved
 DllGift,00000430,code.bin,001E74E4,001E75DC,sub_001E75DC,anon,moved
 DllGift,00000438,code.bin,0010D544,0010D53C,sub_0010D53C,anon,moved

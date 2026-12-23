@@ -45,6 +45,76 @@ extern "C" void sub_main_0036A03C(CroSceneOwner* owner, u32 arg)
   sub_main_003AB610(owner, scene);
 }
 
+extern "C" CroScene* sub_main_0019C090(void*, u32);
+//! 0x00368A44 sub_main_00368A44
+extern "C" void sub_main_00368A44(CroSceneOwner* owner, u32 arg)
+{
+  const void* path = "rom:/DllLiveCup.cro";
+  u32 a = arg;
+  u32 cro = sub_main_0036F518(path, 0);
+  void* mem = sub_001235A8(0x2c, owner->m_heap);
+  CroScene* scene = mem ? sub_main_0019C090(mem, a) : 0;
+  scene->m_owner = owner;
+  scene->m_cro = cro;
+  sub_main_003AB610(owner, scene);
+}
+
+extern "C" CroScene* sub_main_0019C158(void*, u32);
+//! 0x00369BD8 sub_main_00369BD8
+extern "C" void sub_main_00369BD8(CroSceneOwner* owner, u32 arg)
+{
+  const void* path = "rom:/DllFriendEntry.cro";
+  u32 a = arg;
+  u32 cro = sub_main_0036F518(path, 0);
+  void* mem = sub_001235A8(0x2c, owner->m_heap);
+  CroScene* scene = mem ? sub_main_0019C158(mem, a) : 0;
+  scene->m_owner = owner;
+  scene->m_cro = cro;
+  sub_main_003AB610(owner, scene);
+}
+
+extern "C" CroScene* sub_main_0019C160(void*, u32);
+//! 0x00369C3C sub_main_00369C3C
+extern "C" void sub_main_00369C3C(CroSceneOwner* owner, u32 arg)
+{
+  const void* path = "rom:/DllNumberInput.cro";
+  u32 a = arg;
+  u32 cro = sub_main_0036F518(path, 0);
+  void* mem = sub_001235A8(0x28, owner->m_heap);
+  CroScene* scene = mem ? sub_main_0019C160(mem, a) : 0;
+  scene->m_owner = owner;
+  scene->m_cro = cro;
+  sub_main_003AB610(owner, scene);
+}
+
+extern "C" CroScene* sub_main_0019C168(void*, u32);
+//! 0x00369CA0 sub_main_00369CA0
+extern "C" void sub_main_00369CA0(CroSceneOwner* owner, u32 arg)
+{
+  const void* path = "rom:/DllPhotoViewer.cro";
+  u32 a = arg;
+  u32 cro = sub_main_0036F518(path, 0);
+  void* mem = sub_001235A8(0x180, owner->m_heap);
+  CroScene* scene = mem ? sub_main_0019C168(mem, a) : 0;
+  scene->m_owner = owner;
+  scene->m_cro = cro;
+  sub_main_003AB610(owner, scene);
+}
+
+extern "C" CroScene* sub_main_0019C170(void*, u32);
+//! 0x00369D04 sub_main_00369D04
+extern "C" void sub_main_00369D04(CroSceneOwner* owner, u32 arg)
+{
+  const void* path = "rom:/DllPoke3Select.cro";
+  u32 a = arg;
+  u32 cro = sub_main_0036F518(path, 0);
+  void* mem = sub_001235A8(0x50, owner->m_heap);
+  CroScene* scene = mem ? sub_main_0019C170(mem, a) : 0;
+  scene->m_owner = owner;
+  scene->m_cro = cro;
+  sub_main_003AB610(owner, scene);
+}
+
 inline void CroScene::AllocCros(void* heap, u32 count)
 {
   m_cros = (u32*)CroSceneHeapAlloc(heap, count * 4);
