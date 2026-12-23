@@ -60,7 +60,7 @@ void sub_main_0039F0A4(Unk_main_RenderGroup *first, Unk_main_RenderGroup *last);
 }
 
 struct Unk_main_RenderGroupByKey {
-    static bool Less(const Unk_main_RenderGroup &a, const Unk_main_RenderGroup &b) { return a.m_key < b.m_key; }
+    static bool Less(const Unk_main_RenderGroup &a, const Unk_main_RenderGroup &b) { return b.m_key > a.m_key; }
     static void SortLoop(Unk_main_RenderGroup *first, Unk_main_RenderGroup *last, s32 count) {
         sub_main_005765BC(first, last, count);
     }
