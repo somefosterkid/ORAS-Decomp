@@ -18,7 +18,7 @@ struct BtlAreaBox {
 
 // A colour: three components and alpha.
 struct BtlColor {
-    Vec3 m_rgb;
+    Vec3Copy m_rgb;
     f32 m_a;
     void Set(f32 r, f32 g, f32 b, f32 a);
 };
