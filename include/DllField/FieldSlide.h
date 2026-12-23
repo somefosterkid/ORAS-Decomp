@@ -4,26 +4,9 @@
 #include "types.h"
 #include "Vec3.h"
 #include "MathTypes.h"
+#include "DllField/FieldSlideHit.h"
 
 class FieldSlide;
-
-// what a move ended on; copied whole (0x38 bytes)
-struct FieldSlideHit {
-    u8 m_0;                  // +0x00: direction code of the way taken
-    u8 m_1;
-    u8 m_2;
-    u8 m_3;                  // +0x03
-    u8 m_4;                  // +0x04: nonzero = m_8 is to be applied
-    u8 m_5[3];
-    Vec3 m_8;                // +0x08: way taken (unit vector)
-    f32 m_14;                // +0x14
-    u8 m_18;
-    u8 m_19;                 // +0x19: nonzero = an other model type may be passed
-    u8 m_1a[0x24 - 0x1A];
-    Vec3 m_24;               // +0x24
-    u32 m_30;                // +0x30
-    f32 m_34;                // +0x34: share of the step used
-};
 
 // the query context built on the stack for one slide (constructor at 0x00090314)
 struct FieldSlideCtx {
@@ -38,15 +21,6 @@ struct FieldSlideCtx {
 struct FieldSlideOrder {
     u8 m_dir[4];
 };
-struct FieldSlideOwnerData {
-    u8 m_0[0x7C];
-    u32 m_7c;                // +0x7C
-};
-struct FieldSlideOwner {
-    u8 m_0[0x10C];
-    FieldSlideOwnerData *m_10c;  // +0x10C
-};
-
 // the mover (13 functions from 0x00062BB0 pass it on unchanged; used members only)
 class FieldSlide {
 public:
