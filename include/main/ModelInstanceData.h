@@ -214,6 +214,7 @@ struct ModelBuildResult {
     void *m_next;
     u32 m_num : 31;
     u32 m_failed : 1;
+    u32 Failed() const { return m_failed; }
 };
 
 #endif

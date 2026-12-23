@@ -4,8 +4,9 @@
 
 #include "types.h"
 
+struct Unk_DllFieldDemo_Holder_14_0;
 struct Unk_DllFieldDemo_Holder_14 {
-    s32 m_0;
+    Unk_DllFieldDemo_Holder_14_0 *m_0;
     void *m_4;
 };
 
