@@ -62,6 +62,7 @@ struct Unk_DllStatus_Page {
     s32 Update4874();
     s32 UpdateCC2C();
     s32 UpdateD8BC();
+    s32 UpdateD0B8();
 };
 
 #endif
