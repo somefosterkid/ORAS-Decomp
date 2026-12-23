@@ -1,0 +1,37 @@
+#ifndef INCLUDE_DLLFIELD_FIELDMOVEPROBE_H
+#define INCLUDE_DLLFIELD_FIELDMOVEPROBE_H
+
+#include "types.h"
+#include "DllField/FieldMoveCtrl.h"
+
+// a step on the grid
+struct FieldMoveStep {
+    s32 x;
+    s32 y;
+};
+
+// one byte per side: still to be tried / found free
+struct FieldMoveSides {
+    s8 m_side[4];
+};
+
+// the head of the constant block of the mover (FieldSlideConst in FieldSlide.h covers the whole block)
+struct FieldMoveProbeData {
+    u8 m_0[4];
+    FieldMoveSides m_4;  // both sides enabled
+};
+
+extern "C" const FieldMoveProbeData data_DllField_000F1000;
+
+extern "C" FieldMoveQuery *sub_DllField_0008F6EC(FieldMoveQuery *query, FieldMoveGrid *grid, FieldMoveMapData *map);
+extern "C" void sub_DllField_0008F50C(FieldMoveQuery *dst, const FieldMoveQuery *src);
+extern "C" s32 sub_DllField_0008F450(FieldMoveQuery *query, s32 x, s32 y);
+extern "C" u32 sub_DllField_00075C1C(u8 *rec, FieldMoveActor *actor);
+extern "C" void sub_DllField_00000DC0(FieldMoveActor *actor, FieldMoveQuery *query);
+extern "C" s32 sub_DllField_00000CB0(FieldMoveActor *actor, FieldMoveQuery *query, u32 *out);
+extern "C" bool sub_DllField_00000D68(u32 v);
+extern "C" u32 sub_DllField_00000C30(FieldMoveActor *actor);
+extern "C" u32 sub_DllField_00002D90(u32 dir);
+extern "C" s32 sub_DllField_00064698(FieldMoveCtrl *self, u32 mode, s32 *out, FieldMoveQuery *query, s32 a, s32 b);
+
+#endif
