@@ -25,6 +25,12 @@ struct Vec4 {
     void Set(f32 x_, f32 y_, f32 z_, f32 w_);
 };
 
+// A Vec4 built by an out-of-line constructor that armlink inlined at every call and dropped (Vec3Init's twin):
+// "vstmia r0, {s0-s3}" with the four values in s0-s3 (src/<program>/removed/Vec4Init.cpp).
+struct Vec4Init : public Vec4 {
+    Vec4Init(f32 x_, f32 y_, f32 z_, f32 w_);
+};
+
 // A 3x4 float matrix (rows of four: a 3x3 rotation and a translation column).
 struct Mtx34 {
     f32 m[3][4];
