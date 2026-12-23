@@ -21,7 +21,7 @@ struct Unk_ZukanLinkList {
     u8 unk_7c[0x60];
     Unk_main_vtable_005DE89C *m_dc;  // +0xdc
     u8 m_e0;  // +0xe0
-    u32 Msg() const { return m_c[0][m_e0]; }
+    u32 Msg() const { return (*m_c)[m_e0]; }
     u32 Msg(u32 table) const { return m_c[table][m_e0]; }
 };
 
