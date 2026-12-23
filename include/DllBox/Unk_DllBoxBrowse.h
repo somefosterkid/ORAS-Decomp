@@ -127,7 +127,10 @@ struct Unk_DllBoxBrowseCursor {
     u8 pad_1f;
     s16 m_20;       // current tray
     u8 pad_22[2];
-    Unk_DllBoxBrowseFlags m_24;
+    union {
+        u32 m_24;               // the option word
+        Unk_DllBoxBrowseFlags m_opt;    // the same word by bit
+    };
     u8 m_28[0xC];
     u32 m_34;
 };
