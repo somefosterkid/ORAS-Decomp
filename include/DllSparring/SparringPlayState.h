@@ -72,7 +72,7 @@ struct SparringInput {
     void *m_touch;   // +0x10
 
     // number of the touched area, -1: none (the lists have one area)
-    __forceinline s32 TriggerIn(const SparringRect *const &rects) {
+    __forceinline s32 TriggerIn(const SparringRect *rects) {
         if (sub_DllSparring_00000280(m_touch)) {
             s32 i = 0;
             u16 x;
@@ -85,7 +85,7 @@ struct SparringInput {
         }
         return -1;
     }
-    __forceinline s32 HoldIn(const SparringRect *const &rects) {
+    __forceinline s32 HoldIn(const SparringRect *rects) {
         if (sub_DllSparring_000002B8(m_touch)) {
             s32 i = 0;
             u16 x;
