@@ -3,10 +3,19 @@
 
 #include "types.h"
 #include "proto/sub_001235A8.h"
+#include "DllBattle/Unk_DllBattle_NodeList.h"
+#include "DllBattle/Unk_Obj_000754B8.h"
 
 // g6t1096: the object f_DllBattle_00017D68 scans; every field is read by that function (offset and width from the game).
 // Its set-up state functions (0x00015A7C and the look-alikes) build the members below.
 class Unk_DllBattle_00017D68;
+
+extern "C" void sub_DllBattle_000003A8(int a, int b, int c);  // assert (code.bin 0x0014EA9C)
+extern "C" void *sub_DllBattle_000006D0();                     // code.bin 0x00139C3C
+extern "C" int sub_DllBattle_000006D8(void *a);                // code.bin 0x00421684
+extern "C" int sub_DllBattle_000006E0(void *a);                // code.bin 0x0012C924
+extern "C" Unk_DllBattle_Obj_000754B8 *sub_DllBattle_000754B8(Unk_DllBattle_Obj_000754B8 **slots, int flag, u32 index,
+                                                             Unk_main_Heap *heap);
 
 class Unk_DllBattle_00017D68Slot {
 public:
@@ -16,7 +25,42 @@ public:
                                u32 flag, void *work, Unk_main_Heap *heap);
     u8 unk_0[0x54];
     void *m_54;   // +0x54: passed on as the second argument of the 0x73110 import
-    u8 unk_58[0xC40 - 0x58];
+    u8 unk_58[0x9F - 0x58];
+    u8 m_9f;      // +0x9F: bit 3 set when m_c4 is attached
+    u8 unk_a0[0xC4 - 0xA0];
+    class Unk_DllBattle_00017D68View *m_c4;  // +0xC4
+    u8 unk_c8[0xC40 - 0xC8];
+    void SetView(class Unk_DllBattle_00017D68View *view) {
+        m_c4 = view;
+        m_9f |= 8;
+    }
+};
+
+// 0x1C bytes each
+struct Unk_DllBattle_00017D68Move {
+    u8 unk_0[0x18];
+    u8 m_18;
+    u8 unk_19[3];
+};
+
+struct Unk_DllBattle_00017D68MoveTable {
+    u32 unk_0;
+    Unk_DllBattle_00017D68Move m_move[4];
+    const Unk_DllBattle_00017D68Move &Get(u32 i) const {
+        if (i >= 4) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        return m_move[i];
+    }
+};
+
+struct Unk_DllBattle_00017D68Button {
+    Unk_DllBattle_Obj_000754B8 *m_0;
+    const Unk_DllBattle_00017D68Move *m_move;
+    u8 m_8;
+    u8 m_9;
+    u8 m_a;
+    u8 m_b;
 };
 
 // +0x820
@@ -26,7 +70,44 @@ public:
     Unk_DllBattle_00017D68View(Unk_DllBattle_00017D68 *owner, void *work, void *group, Unk_main_Heap *heap);  // 0x0007377C
     void f_DllBattle_00073110(void *item, u32 a, u32 b);
     void f_DllBattle_000739EC();
-    u8 unk_0[0x18AC];
+    void f_DllBattle_00072A44(u32 a, u32 flag, u32 c);
+    void SetButton(u32 i, u32 type) {
+        if (i >= 4) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        if (m_button[i].m_0 != 0) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        const Unk_DllBattle_00017D68Move &move = m_18->Get(i);
+        m_button[i].m_b = i;
+        m_button[i].m_0 = 0;
+        m_button[i].m_a = 0;
+        m_button[i].m_move = &move;
+        m_button[i].m_8 = move.m_18;
+        m_button[i].m_9 = type;
+    }
+    void SetButtonObj(u32 i, u8 type, int flag) {
+        if (i >= 4) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        if (m_button[i].m_0 != 0) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        Unk_DllBattle_Obj_000754B8 **slots = data_DllBattle_001092B0.m_8;
+        const Unk_DllBattle_00017D68Move &move = m_18->Get(i);
+        Unk_DllBattle_Obj_000754B8 *obj = sub_DllBattle_000754B8(slots, flag, i, m_14);
+        m_button[i].m_b = i;
+        m_button[i].m_0 = obj;
+        m_button[i].m_a = 0;
+        m_button[i].m_move = &move;
+        m_button[i].m_8 = move.m_18;
+        m_button[i].m_9 = type;
+    }
+    u8 unk_0[0x14];
+    Unk_main_Heap *m_14;                      // +0x14
+    Unk_DllBattle_00017D68MoveTable *m_18;    // +0x18
+    Unk_DllBattle_00017D68Button m_button[4]; // +0x1C
+    u8 unk_4c[0x18AC - 0x4C];
 };
 
 // +0x88, two of them
@@ -40,7 +121,10 @@ public:
 // +0x10
 struct Unk_DllBattle_00017D68Setup {
     u8 m_0;
-    u8 unk_1[0x4A];
+    u8 unk_1[0x47];
+    u8 m_48;
+    u8 m_49;
+    u8 unk_4a;
     u8 m_4b;
 };
 
@@ -52,6 +136,22 @@ public:
     bool f_DllBattle_0001656C(u32 *step);
     bool f_DllBattle_0001684C(u32 *step);
     bool f_DllBattle_00017288(u32 *step);
+    bool f_DllBattle_000196D4();
+    bool f_DllBattle_00019988();
+    bool f_DllBattle_00019228();
+    bool f_DllBattle_00019C48();
+    u8 f_DllBattle_00075B9C(u32 id);
+    // inline copy of f_DllBattle_00076784 (same object, m_list at +0x7EC)
+    bool HasId(u32 id) const {
+        if (id < 4) {
+            for (u32 i = 0; i < 10; i += 2) {
+                if (m_list[i] == id || m_list[i + 1] == id) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     void f_DllBattle_00073DB0(Unk_DllBattle_00017D68Setup *setup);
     void f_DllBattle_0007388C(Unk_DllBattle_00017D68Setup *setup);
     void f_DllBattle_00073254(Unk_DllBattle_00017D68Setup *setup);
@@ -73,9 +173,11 @@ public:
     u8 m_815;
     u8 m_816;
     u8 m_817;
-    u8 unk_818[8];
+    u8 unk_818[4];
+    u8 m_81c;
+    u8 unk_81d[3];
     Unk_DllBattle_00017D68View *m_820;     // +0x820: first argument of the 0x73110 import
-    u8 unk_824[4];
+    Unk_DllBattle_00017D68View *m_824;     // +0x824
     Unk_DllBattle_00017D68Slot *m_slot[4];   // +0x828
 };
 
