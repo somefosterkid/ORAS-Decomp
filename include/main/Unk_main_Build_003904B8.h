@@ -7,6 +7,7 @@
 #include "types.h"
 #include "Unk_main_0039DE78.h"
 #include "proto/sub_00145334.h"
+#include "Unk_main_vtable_005DDC90.h"
 
 extern "C" s32 data_005A55FC[];
 
@@ -21,7 +22,7 @@ static __forceinline void Unk_Halt_003904B8() {
 
 struct Unk_main_Build_003904B8;
 // what sub_main_00382794 takes besides the record
-struct Unk_main_Build_003904B8_Src;
+typedef nw::os::IAllocator Unk_main_Build_003904B8_Src;
 
 // the 100-byte record read for each entry
 struct Unk_main_Build_003904B8_Rec {
@@ -193,14 +194,7 @@ UNK_BUILD_003904B8_POOL(Unk_main_vtable_005DE46C, sub_main_003A7FB4, sub_main_00
 UNK_BUILD_003904B8_POOL(Unk_main_vtable_005DE45C, sub_main_003A7F98, sub_main_0039102C);
 
 // the object allocated for each entry, built by sub_main_00382794
-struct Unk_main_Build_003904B8_Item {
-    static void *operator new(size_t size, Unk_main_Heap *heap) throw() {
-        return sub_0012BB30(heap, size, heap->vf7(), 1);
-    }
-    u8 m_0[0x1a];
-    s16 m_1a;
-    Unk_main_Build_003904B8 *m_1c;
-};
+typedef Unk_main_vtable_005DDC90 Unk_main_Build_003904B8_Item;
 // the 0x3c-byte objects, built by sub_main_0054E7F8
 struct Unk_main_Build_003904B8_Obj {
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() {
