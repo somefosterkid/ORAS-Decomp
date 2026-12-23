@@ -43,6 +43,7 @@ struct Unk_main_vtable_005D66D0_Poly {
 
 class Unk_main_vtable_005DAC48;
 class Unk_main_vtable_005E1930;
+namespace nw { namespace gfx { class CameraNode; } }
 
 // module code.bin; vtable of 2 slots
 // base object Unk_main_vtable_005D52E4 at +0x0 (its constructor is called on this before the vptr store)
@@ -104,7 +105,7 @@ public:
     void * m_98;  // +0x98, 6 fn
     void *m_9c;  // fieldinfer: +0x9c, 2 fn (asm)
     u32 m_a0;  // +0xa0, 12 fn
-    u32 m_a4;  // +0xa4, 3 fn
+    nw::gfx::CameraNode *m_a4;  // +0xa4, 3 fn
     u32 m_a8;  // +0xa8, 5 fn
     u32 m_ac;  // fieldinfer: +0xac, 1 fn (asm)
     u8 m_b0;  // +0xb0, 2 fn

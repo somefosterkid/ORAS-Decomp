@@ -40,6 +40,42 @@ inline u32 ToFloat20(f32 x) {
     return ((bits << 9) >> 20) | (exponent << 12) | ((bits >> 31) << 19);
 }
 
+// float16 that saturates to infinity (without the sign) when the exponent does not fit
+__forceinline u16 ToFloat16Sat(f32 x) {
+    u32 bits = FloatBits(x);
+    u32 mantissa = (bits << 9) >> 9;
+    s32 exponent = (bits << 1) >> 24;
+    u32 sign = bits & 0x80000000;
+    if (sign) {
+        sign = 0x8000;
+    }
+    if ((bits & 0x7fffffff) == 0) {
+        mantissa >>= 13;
+        exponent = 0;
+    } else {
+        mantissa >>= 13;
+        exponent -= 0x70;
+        if (exponent < 0) {
+            return sign;
+        }
+        if (exponent > 0x1f) {
+            return 0x7c00;
+        }
+    }
+    return mantissa | sign | (exponent & 0x1f) << 10;
+}
+
+// signed 1.1.11 fixed of a value in [-2, 2)
+inline u32 ToFixed13Clamped(f32 x) {
+    f32 v = (x + 2.0f) * 2048.0f;
+    if (v < 0.0f) {
+        v = 0.0f;
+    } else if (v >= 8192.0f) {
+        v = 8191.0f;
+    }
+    return static_cast<s32>(v - 4096.0f) & 0x1fff;
+}
+
 inline u32 ToFixed13(f32 x) {
     u32 bits = FloatBits(x);
     if (x == 0.0f || (bits << 1) >> 24 == 0xff) {
