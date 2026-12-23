@@ -4,6 +4,7 @@
 #include "types.h"
 #include "nw_gfx_SceneObject.h"
 #include "nw_gfx_Model_g6t888.h"
+#include "nw_gfx_ResGraphicsFile_g6t921.h"
 #include "Unk_main_vtable_005E0F20.h"
 
 // The builder of an nw::gfx::Model as its callers fill it on the stack (layout from the stores before the
@@ -56,12 +57,5 @@ struct Unk_GfxModelResource {
     u8 m_pad8[0x18];
     nw::gfx::ResGraphicsFile *m_20;
 };
-
-namespace nw { namespace gfx {
-struct ResGraphicsFileData {
-    u8 m_Pad00[0x20];
-    s32 m_ModelsDicOffset;
-};
-}}
 
 #endif
