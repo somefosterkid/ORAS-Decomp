@@ -39,7 +39,8 @@ class FieldMgr100 {
 public:
     u8 m_unk00[0xAA0];
     FieldMgrAA0* m_aa0;
-    u8 m_unkAA4[0xBC0 - 0xAA4];
+    void* m_aa4;
+    u8 m_unkAA8[0xBC0 - 0xAA8];
     void* m_bc0;
 
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp)
