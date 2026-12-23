@@ -24,6 +24,9 @@ struct Unk_RailItem {
     u8 unk_14[0x28];
     u16 m_length;   // in steps of the caller's range
     u16 m_width;
+
+    u8 GetKind() const { return (u8)m_kind; }
+    f32 GetLength(f32 range) const { return m_length * range; }
 };
 
 // The node between two pieces (004D5D90).
