@@ -16,6 +16,8 @@ struct Unk_ModelMaterialRes_g6t1190 {
 struct Unk_ModelMaterialColor_g6t1190 {
     u8 unk_000[0x158];
     u32 m_158;       // +0x158, 0x0047A81C replaces bits 16..23
+    u8 unk_15C[0x10];
+    nw::gfx::ResTextureCoordinatorData m_Coordinators[3];  // +0x16c, set by 0x00379E3C
 };
 struct Unk_ModelMaterialState_g6t1190 {
     u8 unk_000[0x298];
