@@ -54,6 +54,7 @@ struct SparringDigitTable {
 };
 
 extern "C" void sub_DllSparring_000001D0(u32 a, u32 b, u32 c);
+extern "C" void sub_DllSparring_000002B0(s32 a, s32 b, s32 c, s32 d);
 extern "C" bool sub_DllSparring_00000280(void *touch);
 extern "C" bool sub_DllSparring_000002B8(void *touch);
 extern "C" void sub_DllSparring_00000288(void *touch, u16 *x, u16 *y);
@@ -68,27 +69,24 @@ struct SparringInput {
     void *m_button;  // +0xC
     void *m_touch;   // +0x10
 
-    __forceinline s32 TriggerIn(const SparringRect &rect) {
+    // 0: the area is touched, -1: not
+    __forceinline s32 TriggerIn(const SparringRect *rects) {
         if (sub_DllSparring_00000280(m_touch)) {
             u16 x;
             u16 y;
             sub_DllSparring_00000288(m_touch, &x, &y);
-            if (rect.left <= x && x <= rect.right && rect.top <= y && y <= rect.bottom) {
-                return 0;
-            }
+            if (rects->left <= x && x <= rects->right && rects->top <= y && rects->bottom >= y) return 0;
         }
         return -1;
     }
-    __forceinline bool HoldIn(const SparringRect &rect) {
+    __forceinline s32 HoldIn(const SparringRect *rects) {
         if (sub_DllSparring_000002B8(m_touch)) {
             u16 x;
             u16 y;
             sub_DllSparring_00000288(m_touch, &x, &y);
-            if (rect.left <= x && x <= rect.right && rect.top <= y && y <= rect.bottom) {
-                return true;
-            }
+            if (rects->left <= x && x <= rects->right && rects->top <= y && rects->bottom >= y) return 0;
         }
-        return false;
+        return -1;
     }
     __forceinline bool Trigger(u16 *x, u16 *y) {
         bool on = sub_DllSparring_00000280(m_touch);
@@ -127,7 +125,7 @@ struct SparringScreen {
     s32 m_a8;               // +0xA8
     SparringActor *m_actor;  // +0xAC
 
-    __forceinline void Play(s32 group, s32 anim) {
+    __forceinline void Play(const s32 &group, const s32 &anim) {
         sub_DllSparring_00000228(m_layout, group, anim, 0);
         sub_DllSparring_00000230(m_layout, group, anim, 1, 1);
     }
@@ -195,10 +193,7 @@ public:
         m_114 = 0.0f;
         m_118 = 0.0f;
         m_f4 = 0;
-        Vec3 zero;
-        zero.x = 0.0f;
-        zero.y = 0.0f;
-        zero.z = 0.0f;
+        Vec3Init zero(0.0f, 0.0f, 0.0f);
         m_node->SetOffset(&zero);
     }
 };
@@ -403,14 +398,20 @@ struct SparringPlayState {
     u8 unk_2B0[0x4];
     s32 m_limitFrames;         // +0x2B4
 
-    __forceinline bool IsGuard() const { return (m_guardFrames != 0) | m_guardOn; }
+    __forceinline bool IsGuard() const {
+        return (m_guardFrames != 0) | m_guardOn; }
+    __forceinline s32 Leave(s32 next, s32 result) {
+        m_8 = 0xD;
+        sub_DllSparring_000002B0(next, 0, 8, 0);
+        m_c = next;
+        return result;
+    }
     __forceinline bool IsStrong() const { return m_charged || m_rapid; }
 };
 
 extern "C" void sub_DllSparring_00000290(s32 sound, s32 a, s32 b, s32 c);
 extern "C" void sub_DllSparring_000002A0();
 extern "C" void sub_DllSparring_000002A8(s32 frames);
-extern "C" void sub_DllSparring_000002B0(s32 a, s32 b, s32 c, s32 d);
 extern "C" void sub_DllSparring_000002C0(void *layout, s32 group, s32 anim, f32 frame);
 extern "C" void sub_DllSparring_000002C8(void *stick, f32 *x, f32 *y);
 extern "C" void sub_DllSparring_000002D0(s32 sound, s32 a);
@@ -434,8 +435,8 @@ extern "C" void sub_DllSparring_0000C738(SparringScreen *screen, s32 visible, f3
 extern "C" void sub_DllSparring_0000CAF0(SparringPlayState *self, f32 x, f32 y);
 extern "C" void sub_DllSparring_0000CF5C(void *gauges, s32 index, u32 value, s32 max, s32 frames);
 
-extern const SparringRect data_DllSparring_00018010;
-extern const SparringRect data_DllSparring_00018018;
+extern const SparringRect data_DllSparring_00018010[1];
+extern const SparringRect data_DllSparring_00018018[1];
 extern const SparringShotParam data_DllSparring_00018234[6];
 extern const SparringRecoil data_DllSparring_000182AC[2][6];
 extern const SparringShotParam data_DllSparring_0001833C[6];
