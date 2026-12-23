@@ -47,6 +47,11 @@ struct Unk_ZukanLink {
     u8 m_bd3;  // +0xbd3
     u8 unk_bd4[0x20];
     u8 m_bf4;  // +0xbf4
+    u8 unk_bf5[0x3];
+    u32 m_bf8;  // +0xbf8: heap id
+    u32 unk_bfc;
+    u32 m_c00;  // +0xc00: state the screen selector reports back
+    u32 m_c04;  // +0xc04: result flags
 };
 
 #endif
