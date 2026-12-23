@@ -22,9 +22,9 @@ void sub_main_002CDAA0(Unk_JpegEncoder* enc, const void* data, u32 size);
 u32 sub_main_002CDACC(Unk_JpegEncoder* enc, void* dst, u32 dstSize, const void* src, s32 width, s32 height,
                       s32 quality, u8 pattern, u8 sampling, s32 flag);                // encode
 s32 sub_main_004B2A1C(Unk_JpegEncoder* enc);                                           // last error
-u32 sub_main_002CDB2C(Unk_JpegEncoder* enc, void* dst, u32 dstSize, const void* src, s32 width, s32 height,
+u32 sub_main_002CDD18(Unk_JpegEncoder* enc, void* dst, u32 dstSize, const void* src, s32 width, s32 height,
                       s32 quality, u8 pattern, u8 sampling, s32 flag, s32 count, u32 type, u32 a, u32 b);  // encode first
-u32 sub_main_002CD978(Unk_JpegEncoder* enc, const void* src, s32 width, s32 height, s32 quality, u8 pattern,
+u32 sub_main_002CDB64(Unk_JpegEncoder* enc, const void* src, s32 width, s32 height, s32 quality, u8 pattern,
                       u8 sampling, s32 flag, u32 type, u32 a);                          // encode next
 void sub_main_004E5E14(const PointerStamp* date, char* out, u32 size);
 }
