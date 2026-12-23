@@ -2746,15 +2746,15 @@ u32 sub_003F2948(u32 a0)
 }
 
 //! 0x003F2E08 sub_003F2E08
-u32 sub_003F2E08(u32 a0, u32 a1)
+u32 sub_003F2E08(u32 a0)
 {
-    return (a0 < 8 ? *(s16 *)((u8 *)(a0 < 8 ? ((a0 < 8 ? (u32)data_00586EA8 : a1) + (a0 << 1)) : a0)) : 0);
+    return a0 < 8 ? reinterpret_cast<const s16 *>(data_00586EA8)[a0] : 0;
 }
 
 //! 0x003F2E24 sub_003F2E24
-u32 sub_003F2E24(u32 a0, u32 a1)
+u32 sub_003F2E24(u32 a0)
 {
-    return (a0 < 8 ? *(s16 *)((u8 *)(a0 < 8 ? ((a0 < 8 ? (u32)data_00586EB8 : a1) + (a0 << 1)) : a0)) : 0);
+    return a0 < 8 ? reinterpret_cast<const s16 *>(data_00586EB8)[a0] : 0;
 }
 
 //! 0x003F300C sub_003F300C
