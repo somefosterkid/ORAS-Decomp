@@ -9,8 +9,8 @@
 class Unk_main_vtable_005DB7EC : public Unk_main_vtable_005DB46C {
 public:
     virtual ~Unk_main_vtable_005DB7EC();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf6(u32 a1, u32 a2);  // slot 6
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
+    virtual const void *GetResult(void *target, s32 member);  // slot 6
 
     nw::ut::AllocMoveArray<f32> m_20;  // +0x20
     nw::ut::AllocMoveArray<f32> m_30;  // +0x30

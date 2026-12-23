@@ -9,12 +9,14 @@
 class Unk_main_vtable_005DBB00 : public Unk_main_vtable_005DB46C {
 public:
     virtual ~Unk_main_vtable_005DBB00();  // slots 0,1
-    virtual void vf2();  // slot 2
-    virtual void vf6(u32 a1, u32 a2);  // slot 6
+    virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
+    virtual const void *GetResult(void *target, s32 member);  // slot 6
 
     nw::ut::AllocMoveArray<f32> m_20;  // +0x20
     nw::ut::AllocMoveArray<f32> m_30;  // +0x30
-    u8 m_40;  // +0x40
+    u8 m_40;  // +0x40: weight mode
+    u8 m_41;  // +0x41: the normalized weights are stale
+    u8 m_42;  // +0x42: normalize them here
 };
 
 #endif
