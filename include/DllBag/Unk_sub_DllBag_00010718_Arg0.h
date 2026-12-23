@@ -24,7 +24,9 @@ public:
 // DllBag:000153A4: 6 entries of 0x28 bytes
 struct Unk_DllBag_Entry153A4 {
     s32 m_0;
-    u8 unk_4[0x24];
+    u8 unk_4[4];
+    s32 m_8;  // the pane whose position is the icon's
+    u8 unk_C[0x1c];
 };
 
 extern Unk_DllBag_Entry153A4 data_DllBag_000153A4[6];
