@@ -13,3 +13,9 @@ FieldMgrAA0* FieldMgr100::GetAA0() const
 {
     return m_aa0;
 }
+
+//!removed _ZNK10FieldMgr486Get164Ev
+FieldMgr164* FieldMgr48::Get164() const
+{
+    return m_164;
+}
