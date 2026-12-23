@@ -25,14 +25,24 @@ struct Unk_main_flow_004852EC_A0 {
     u8 m_pad2[0x3];
     f32 m_34;
     s32 m_38;
-    f32 m_3c;
+    union {
+        u8 m_pad3[0x4];  // the name the earlier kept drafts read
+        f32 m_3c;
+    };
     u8 m_40;
     u8 m_41;
     u8 m_pad4[0x32];
     f32 m_74;
     u8 m_78;
     u8 m_pad5[0xF];
-    Vec3 m_88;  // +0x88, scale at full size (0x00485E9C)
+    union {
+        Vec3 m_scale88;  // +0x88, the model scale at full size (0x00485E9C)
+        struct {         // the names the earlier kept drafts read
+            f32 m_88;
+            f32 m_8c;
+            f32 m_90;
+        };
+    };
 };
 
 #endif
