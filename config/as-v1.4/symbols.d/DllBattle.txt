@@ -1,9 +1,11 @@
 # DllBattle: names for match.py (tools/g6/symbols.py add)
 _ZnwjP13Unk_main_Heap = DllBattle:0x000001E8
+_ZN17Unk_main_0037858CC1Ev = DllBattle:0x00000F40
+_ZN26Unk_DllBattle_Part00394A44C1Ev = DllBattle:0x00000F78
+_ZN12Unk_Tiny65_EC1EPKvjP13Unk_main_Heapjj = DllBattle:0x00001718
+_ZN22Unk_main_Sheet0034CE9CC1EP13Unk_main_HeapPvjj = DllBattle:0x000017A0
 _ZTV25Unk_Vec3FloatLinearTrack = DllBattle:0x000E6128
 _ZTV15Unk_Vec3Stepper = DllBattle:0x000E619C
 _ZTV16Unk_Vec3StepperF = DllBattle:0x000E61C8
 _ZTV23Unk_Vec3FloatTrackBase = DllBattle:0x000E61F4
 g_DllBattle_104AC8 = DllBattle:0x00104AC8
-_ZN26Unk_DllBattle_Part00394A44C1Ev = DllBattle:0x00000F78
-_ZN17Unk_main_0037858CC1Ev = DllBattle:0x00000F40

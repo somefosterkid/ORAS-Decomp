@@ -11,8 +11,12 @@ struct Unk_DllBattle_CategoryRow {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 m_c;
-    u32 m_10;
+    u8 m_c;
+    u8 m_d;
+    u8 m_e;
+    u8 m_f;
+    u8 m_10;
+    u8 unk_11[3];
     u32 m_14;
 };
 extern const Unk_DllBattle_CategoryRow data_DllBattle_000D809C[];

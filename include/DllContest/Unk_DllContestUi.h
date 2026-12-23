@@ -43,6 +43,20 @@ struct Unk_ContestSlot {
     u8 unk_10[100 - 0x10];
 };
 
+// Two words copied as one value into the screen object.
+struct Unk_ContestUiPair {
+    u32 a;
+    u32 b;
+};
+
+// Constant block at data_DllContest_00014000: the screen slot of each entry, then two word pairs.
+struct Unk_ContestSlotData {
+    u8 m_slot[0x2c];
+    Unk_ContestUiPair m_up;
+    Unk_ContestUiPair m_down;
+};
+extern const Unk_ContestSlotData data_DllContest_00014000;
+
 // The contest screen object; the field names are guesses, only the offsets are the game's.
 class Unk_DllContestUi {
     u8 unk_0[0x18];
@@ -64,7 +78,28 @@ class Unk_DllContestUi {
     s32 m_2b0;
     u8 unk_2b4[0x2d8 - 0x2b4];
     s32 m_2d8;
+    u8 unk_2dc[0x2e0 - 0x2dc];
+    Unk_ContestUiPair m_2e0;
 public:
+    // Queues a point change for the lowest slot set in mask.
+    void AddPoints(u8 mask, s32 points) {
+        s32 n = 0;
+        if (mask & 1) {
+        } else if (mask & 2) {
+            n = 1;
+        } else if (mask & 4) {
+            n = 2;
+        } else if (mask & 8) {
+            n = 3;
+        }
+        m_264 |= mask;
+        m_268[n] = points;
+        m_278[n] = points;
+        m_28c = 0;
+        m_288 = 0;
+        m_2d8 = 2;
+        m_2e0 = points > 0 ? data_DllContest_00014000.m_up : data_DllContest_00014000.m_down;
+    }
     void f_DllContest_0000B830(u32 idx, s32 mode);
     void f_DllContest_0000BA58(s32 mode);
     void f_DllContest_0000BB54(s32 kind, bool flag);
