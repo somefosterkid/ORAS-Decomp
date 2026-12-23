@@ -7,9 +7,8 @@
 // offsets and widths their drafts read: 323810/2 4BE764/0 323F2C/2 32446C/2 324584/2 32473C/2 4BE6FC/0 4BE6B0/0
 struct Unk_main_flow_00323810_A2 {
     u8 m_pad0[0x10];
-    s32 m_10;
-    s32 m_14;
-    u8 m_pad1[0x14];
+    u32 m_10[6];  // packed colors, picked by the nibbles of a combiner stage record
+    u8 m_pad1[0x4];
     u32 m_2c;
     u32 m_30;
     s32 m_34;
