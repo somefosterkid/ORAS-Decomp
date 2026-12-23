@@ -743,6 +743,9 @@ code.bin 00343C94  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,pus
 code.bin 00344898  # scope g6t893 as:btail,call,mparent,prev,push or:btail,call,mparent,prev,push
 code.bin 00345B98  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 003477A4
+code.bin 0034A078  # scope: own entry/return, checked on the Rev 2 bytes
+code.bin 0034A180  # scope: own entry/return, checked on the Rev 2 bytes
+code.bin 0034A23C  # scope: own entry/return, checked on the Rev 2 bytes
 code.bin 0034A2DC  # scope g6t893 as:prev,push or:prev,push
 code.bin 0034A454
 code.bin 0034BC08  # scope g6t893 as:btail,prev,push or:btail,prev,push
