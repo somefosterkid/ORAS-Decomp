@@ -97,16 +97,44 @@ inline void MovieFilterStrong(u32 p2, u32 &p1, u32 &p0, u32 &q0, u32 &q1, u32 q2
 }
 
 // ---- horizontal edges: q points at the first row below the edge ----
+// The filter is written out here in the order of the game's code.
 template <int Pitch>
-inline void MovieRowsWeak(u32 *q, u32 alpha, u32 beta) {
+__forceinline void MovieRowsWeak(u32 *q, u32 alpha, u32 beta) {
     enum { kRow = Pitch / 4 };
     u32 p1 = q[-2 * kRow];
     u32 q1 = q[kRow];
     u32 p0 = q[-kRow];
     u32 q0 = q[0];
-    MovieFilterWeak(p1, p0, q0, q1, alpha, beta);
-    q[-kRow] = p0;
-    q[0] = q0;
+    u32 diff = __uhadd8(~q1, p1);
+    diff = __uhadd8(diff, 0x01010101);
+    u32 mean = __uhadd8(p0, q0);
+    u32 rise = __uqsub8(p1, p0);
+    diff = __uhadd8(diff, 0x01010101);
+    u32 fall = __uqsub8(p0, p1);
+    u32 up = __uqsub8(diff, 0x20202020);
+    u32 down = __uqsub8(0x20202020, diff);
+    u32 newP = __uqadd8(mean, up);
+    u32 stepP = __uadd8(fall, rise);
+    newP = __uqsub8(newP, down);
+    u32 newQ = __uqsub8(mean, up);
+    u32 riseQ = __uqsub8(q0, q1);
+    newQ = __uqadd8(newQ, down);
+    u32 fallQ = __uqsub8(q1, q0);
+    __ssub8(stepP, beta);
+    newP = __sel(p0, newP);
+    newQ = __sel(q0, newQ);
+    u32 stepQ = __uadd8(fallQ, riseQ);
+    u32 fallE = __uqsub8(p0, q0);
+    u32 riseE = __uqsub8(q0, p0);
+    __ssub8(stepQ, beta);
+    newP = __sel(p0, newP);
+    newQ = __sel(q0, newQ);
+    u32 edge = __uadd8(fallE, riseE);
+    __ssub8(edge, alpha);
+    newP = __sel(p0, newP);
+    newQ = __sel(q0, newQ);
+    q[-kRow] = newP;
+    q[0] = newQ;
 }
 
 template <int Pitch>
