@@ -4,6 +4,11 @@
 #include "Vec3.h"
 
 struct BtlFxTarget;
+// the model resource record behind an actor; m_90 is the id of its loading job
+struct Unk_DllBattle_ActorRes {
+    u8 unk_0[0x90];
+    u32 m_90;
+};
 
 // g6t999: an object sub_DllBattle_0008E0D8 places (Unk_DllBattle_vtable_000E57E0::m_350), from its virtual calls.
 // Slot meanings are guesses from the arguments.
@@ -73,7 +78,9 @@ public:
     virtual void vf60();
     virtual void vf61(s32 kind, Vec3 *pos);  // 0xF4: the position of attach point kind (g6t1005, sub_DllBattle_0005AA20)
 
-    u8 unk_4[0xbc];
+    u8 unk_4[0xac];
+    Unk_DllBattle_ActorRes *m_b0;  // +0xb0
+    u8 unk_B4[0xc];
     u32 m_c0;    // +0xc0: a state in the low byte
     u8 unk_C4[0x30];
     void *m_f4;  // +0xf4: the model resource (sub_DllBattle_00082354)
