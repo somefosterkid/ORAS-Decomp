@@ -13,7 +13,7 @@ Unk_DllBattle_vtable_000E5F74::~Unk_DllBattle_vtable_000E5F74() {
         delete self->m_ec;
     }
     if (m_e8 != 0) {
-        m_e8->~Unk_DllBattle_vtable_000E5F74_Poly();
+        delete m_e8;
     }
     if (m_d0 != 0) {
         m_d0->~Unk_DllBattle_vtable_000E5F74_Poly();

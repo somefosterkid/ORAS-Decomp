@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
+#include "DllBattle/Sheet0034CE9C.h"
 #include "main/Unk_0014D580.h"
 #include "Unk_Tiny65.h"
 
@@ -40,6 +41,8 @@ struct Unk_DllBattle_vtable_000E5E68_Poly {
 // module DllBattle; vtable of 7 slots
 class Unk_DllBattle_vtable_000E5E68 : public Unk_DllBattle_vtable_000E5E8C {
 public:
+    //softfp-evidence: the callers move the position in r3 and stack words; DllBattle:00057FA8 loads it with vldmia
+    __softfp Unk_DllBattle_vtable_000E5E68(Unk_main_Heap *heap0, Unk_main_Heap *heap1, Unk_DllBattle_ScreenPos pos);
     virtual ~Unk_DllBattle_vtable_000E5E68();
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -55,7 +58,7 @@ public:
     u8 unk_D6[0x2];
     Unk_0014D580 *m_d8;  // +0xd8, 6 fn
     u32 m_dc;  // +0xdc, 2 fn
-    Unk_DllBattle_vtable_000E5E68_Poly *m_e0;  // +0xe0, 4 fn, slots called 0x4
+    Unk_main_Sheet0034CE9C *m_e0;  // +0xe0, 4 fn, slots called 0x4
     Unk_Tiny65_E *m_e4;  // +0xe4, 4 fn
     u8 m_e8;  // +0xe8, 2 fn
     u8 m_e9;  // +0xe9, 2 fn

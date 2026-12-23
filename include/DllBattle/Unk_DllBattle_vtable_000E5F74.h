@@ -6,6 +6,7 @@
 #include "Unk_Tiny65.h"
 #include "main/Unk_0014D580.h"
 #include "iface/Unk_iface_btl_app_IWazaList.h"
+#include "DllBattle/Sheet0034CE9C.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5F74_Poly {
@@ -29,6 +30,8 @@ struct Unk_DllBattle_vtable_000E5F74_Poly {
 //   base btl::app::IWazaList at +0x0
 class Unk_DllBattle_vtable_000E5F74 : public Unk_DllBattle_vtable_000E5E8C {
 public:
+    //softfp-evidence: the callers move the position in r3 and stack words; DllBattle:00057FA8 loads it with vldmia
+    __softfp Unk_DllBattle_vtable_000E5F74(Unk_main_Heap *heap0, Unk_main_Heap *heap1, Unk_DllBattle_ScreenPos pos);
     virtual ~Unk_DllBattle_vtable_000E5F74();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -44,7 +47,7 @@ public:
     u8 unk_DE[0x2];
     Unk_0014D580 *m_e0;  // +0xe0, 6 fn
     u32 m_e4;  // +0xe4, 2 fn
-    Unk_DllBattle_vtable_000E5F74_Poly *m_e8;  // +0xe8, 5 fn, slots called 0x4
+    Unk_main_Sheet0034CE9C *m_e8;  // +0xe8, 5 fn, slots called 0x4
     Unk_Tiny65_E *m_ec;  // +0xec, 4 fn
     u8 m_f0;  // +0xf0, 2 fn
     u8 m_f1;  // +0xf1, 2 fn

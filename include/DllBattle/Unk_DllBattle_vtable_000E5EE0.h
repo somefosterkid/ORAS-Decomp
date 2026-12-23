@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
+#include "DllBattle/Sheet0034CE9C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E68.h"
 #include "Unk_main_small_00353EDC.h"
 #include "DllField/Unk_DllField_Misc3.h"
@@ -13,7 +14,14 @@ struct Unk_DllBattle_CategoryRow28 {
     u32 m_0;
     u32 m_4;
     u32 m_8;
-    u32 unk_c[4];
+    u8 m_c;
+    u8 m_d;
+    u8 m_e;
+    u8 m_f;
+    u8 m_10;
+    u8 unk_11[3];
+    u32 m_14;
+    u32 m_18;
 };
 extern const Unk_DllBattle_CategoryRow28 data_DllBattle_000D81C0[];
 
@@ -54,6 +62,8 @@ struct Unk_DllBattle_vtable_000E5EE0_Poly {
 //   base btl::app::IItemList at +0x0
 class Unk_DllBattle_vtable_000E5EE0 : public Unk_DllBattle_vtable_000E5E8C {
 public:
+    //softfp-evidence: the callers move the position in r3 and stack words; DllBattle:00057FA8 loads it with vldmia
+    __softfp Unk_DllBattle_vtable_000E5EE0(Unk_main_Heap *heap0, Unk_main_Heap *heap1, Unk_DllBattle_ScreenPos pos);
     virtual ~Unk_DllBattle_vtable_000E5EE0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -68,7 +78,7 @@ public:
     u32 m_e4;  // +0xe4, 1 fn
     Unk_0014D580 *m_e8;  // +0xe8, 6 fn
     u32 m_ec;  // +0xec, 2 fn
-    Unk_DllBattle_vtable_000E5EE0_Poly *m_f0;  // +0xf0, 4 fn, slots called 0x4
+    Unk_main_Sheet0034CE9C *m_f0;  // +0xf0, 4 fn, slots called 0x4
     Unk_Tiny65_E *m_f4;  // +0xf4, 3 fn
     u8 m_f8[0x210];
     u32 m_308;  // +0x308, 2 fn
