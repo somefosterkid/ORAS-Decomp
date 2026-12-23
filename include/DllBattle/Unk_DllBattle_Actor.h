@@ -21,10 +21,10 @@ public:
     virtual void vf3(Vec3 *pos);  // 0xC: set the position
     virtual void vf4();
     virtual Vec3 *vf5();  // 0x14: an offset added to the position (sub_DllBattle_00082354)
-    virtual void vf6();
-    virtual void vf7();
+    virtual void vf6(const Vec3 *pos);  // 0x18: set the position (sub_DllBattle_00084818)
+    virtual void vf7(f32 x, f32 y, f32 z);  // 0x1C: an offset to the position (sub_DllBattle_00084818)
     virtual void vf8();
-    virtual void vf9();
+    virtual void vf9(f32 scale);  // 0x24: set the size (sub_DllBattle_00084818)
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
@@ -70,13 +70,20 @@ public:
     virtual void vf52();
     virtual void vf53();
     virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
+    virtual void vf55(s32 on);    // 0xDC (sub_DllBattle_00084818)
+    virtual void vf56(s32 no);    // 0xE0: start a motion
+    virtual u32 vf57();           // 0xE4: nonzero: the motion ended
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
     virtual void vf61(s32 kind, Vec3 *pos);  // 0xF4: the position of attach point kind (g6t1005, sub_DllBattle_0005AA20)
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67(f32 speed);  // 0x10C (sub_DllBattle_00084818)
+    virtual void vf68(s32 a, s32 b);  // 0x110 (sub_DllBattle_00084818)
 
     u8 unk_4[0xac];
     Unk_DllBattle_ActorRes *m_b0;  // +0xb0
