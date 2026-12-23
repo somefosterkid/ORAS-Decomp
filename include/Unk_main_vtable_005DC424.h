@@ -6,7 +6,19 @@
 #include "FsFileHandle.h"
 
 
-class Unk_main_vtable_005DADA0;
+// A read window over a file: its length and the current position (code.bin 0x00126BF4 moves it).
+struct Unk_FsRegion {
+    u32 m_size;
+    u32 m_position;
+    Unk_FsRegion() : m_size(0), m_position(0) {}
+};
+
+extern "C" void sub_00126BF4(Unk_FsRegion *region, s32 offset, s32 origin);
+
+struct Unk_FsErrorCallback {
+    void (*func)(s32 result, void *arg);
+    void *arg;
+};
 
 // module code.bin; vtable of 22 slots
 // RTTI: ...::FsFileStream
@@ -35,29 +47,28 @@ public:
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
-    u32 m_4;  // +0x4, 1 fn
+    u8 m_4;  // +0x4
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites
-    void *m_14;  // +0x14, classgrow: game access sites
-    Unk_main_vtable_005DADA0 *m_18;  // +0x18, classgrow: game access sites  // fieldinfer: was u32, 3 fn (asm)
-    u32 m_1c;  // +0x1c, classgrow: game access sites
-    u32 m_20;  // +0x20, classgrow: game access sites
-    u32 m_24;  // +0x24, classgrow: game access sites
-    u32 m_28;  // +0x28, classgrow: game access sites
-    u32 m_2c;  // +0x2c, classgrow: game access sites
-    u8 m_30;  // +0x30, classgrow: game access sites
-    u8 unk_31[0x3];
-    FsFileHandle * m_34;  // +0x34, 3 fn
-    u8 m_38[0x4];  // +0x38 lock
-    u32 m_3c;  // +0x3c, 2 fn
-    u32 m_40;  // +0x40, 2 fn
-    u32 m_44;  // +0x44, 2 fn
-    void (*m_48)(void *, void *);  // +0x48 error callback
-    void * m_4c;  // +0x4c callback argument
-    u8 m_50;  // +0x50, 2 fn
-    u8 m_51;  // +0x51, 2 fn
-    u8 m_52;  // +0x52, 1 fn
+    FsFileHandle m_file;  // +0x14, the handle a stream opened by path owns
+    FsFileHandle *m_handle;  // +0x34, the handle in use
+    Unk_FsRegion m_region;  // +0x38
+    u32 m_offset;  // +0x40, where the window starts in the file
+    u32 m_length;  // +0x44, its length (0 at open = the whole file)
+    Unk_FsErrorCallback m_errorCallback;  // +0x48
+    bool m_isAvailable;  // +0x50
+    bool m_closeOnDestroy;  // +0x51
+    bool m_isOwner;  // +0x52
+
+    Unk_main_vtable_005DC424(const wchar_t *path, u32 offset, u32 length, u32 mode, Unk_FsErrorCallback callback);
+    Unk_main_vtable_005DC424(FsFileHandle *handle, u32 offset, u32 length, Unk_FsErrorCallback callback);
+
+    void Close();
+    void Initialize(u32 size, bool isOwner);
+    void OnError(s32 result) {
+        if (m_errorCallback.func) m_errorCallback.func(result, m_errorCallback.arg);
+    }
 };
 
 // 32-bit layout: at least 0x53 bytes (highest member seen); allocation sites disagree or are absent
