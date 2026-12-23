@@ -2,6 +2,7 @@
 #define DLLKAWAIGARI_UNK_DLLKAWAIGARI_SHAPEFIT_0000C5CC_H
 #include "types.h"
 #include "DllKawaigari/Unk_DllKawaigari_LineProfile_0000E464.h"
+#include "DllKawaigari/Unk_DllKawaigari_Contour_0000D548.h"
 // g6t1000: DllKawaigari 0x0000C5CC (where-space) scores a window of a difference profile against template idx: the
 // window is normalised by its absolute sum (Q11), the template mean is subtracted and the quadratic form with the
 // template's symmetric Q11 matrix is returned. Offsets are the game's; names are guesses.
@@ -51,7 +52,13 @@ struct Unk_DllKawaigari_PeakList {
 };
 struct Unk_DllKawaigari_ShapeWork {
     Unk_DllKawaigari_GreyImage m_image;              // the crop buffer (0x0000EC28 takes its data pointer and stride)
-    s32 unk_28[(0x368A8 - 0x28) / 4];  // (words: the game clears m_centered with word stores, so it is 4-aligned)
+    s32 unk_28[(0x9C68 - 0x28) / 4];  // (words: the game clears m_centered with word stores, so it is 4-aligned)
+    Unk_DllKawaigari_GreyImage m_levelImage;        // +0x9C68: the crop shrunk to one pyramid level
+    s32 unk_9C90[(0x27150 - 0x9C90) / 4];
+    Unk_DllKawaigari_PointListD m_shape;            // +0x27150 (0x000061E8)
+    s32 unk_2715C[(0x277A0 - 0x2715C) / 4];
+    Unk_DllKawaigari_Contour m_contour;             // +0x277A0: the shape in Q7 at one level
+    s32 unk_277AC[(0x368A8 - 0x277AC) / 4];
     s16 m_centered[400];    // +0x368A8: the window minus the template mean (a profile uses 20, a 20x20 patch 400)
     s32 unk_36BC8[(0x36DA8 - 0x36BC8) / 4];
     Unk_DllKawaigari_EyePoint m_eye[5];              // +0x36DA8
@@ -59,6 +66,18 @@ struct Unk_DllKawaigari_ShapeWork {
     Unk_DllKawaigari_PeakList m_maxima;              // +0x36E14
     Unk_DllKawaigari_PeakList m_minima;              // +0x36E90
     f32 m_response[10000];                           // +0x36F0C
+};
+// g6t1571: 0x000061E8's face (rectangle, the two eye points and a pose flag)
+struct Unk_DllKawaigari_FaceRect {
+    s32 m_x;
+    s32 m_y;
+    s32 m_w;
+    s32 m_h;
+    s32 m_eye0X;
+    s32 m_eye0Y;
+    s32 m_eye1X;
+    s32 m_eye1Y;
+    const s32 *m_pose;      // +0x20
 };
 extern "C" s32 sub_DllKawaigari_000001B0(s32 num, s32 den);
 extern "C" s32 sub_DllKawaigari_0000C5CC(const Unk_DllKawaigari_ShapeModel *m, s32 idx, s32 pos,
