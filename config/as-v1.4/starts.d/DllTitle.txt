@@ -1,12 +1,12 @@
 DllTitle 0000CAC4  # scope g6t893 as:btail,prev,push or:btail,prev,push
-DllTitle 00010D40
+DllTitle 00010D40  # scope g6t893 as:btail,call,mparent,prev,ptr,push or:btail,call,mparent,prev,ptr,push
 DllTitle 00015030  # scope g6t893 as:prev,push or:prev,push
-DllTitle 00016074
-DllTitle 0001C434
+DllTitle 00016074  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
+DllTitle 0001C434  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 DllTitle 0001C568
 DllTitle 0001C5BC
-DllTitle 0001C5C8
-DllTitle 0001C958
+DllTitle 0001C5C8  # scope g6t893 as:epush,mparent,prev or:epush,mparent,prev
+DllTitle 0001C958  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 DllTitle 0001C9E0
 DllTitle 0001CA4C
-DllTitle 0001CA58
+DllTitle 0001CA58  # scope g6t893 as:epush,mparent,prev or:epush,mparent,prev

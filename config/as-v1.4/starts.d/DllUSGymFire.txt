@@ -1,2 +1,2 @@
-DllUSGymFire 0000034C
+DllUSGymFire 0000034C  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 DllUSGymFire 00000848  # scope g6t893 as:prev,push or:prev,push

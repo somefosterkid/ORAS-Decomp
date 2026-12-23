@@ -1,1 +1,1 @@
-DllTrainerCase 000020F4
+DllTrainerCase 000020F4  # scope g6t893 as:btail,call,mparent,prev,push or:btail,call,mparent,prev,push
