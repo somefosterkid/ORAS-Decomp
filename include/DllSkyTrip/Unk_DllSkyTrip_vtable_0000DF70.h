@@ -6,6 +6,9 @@
 #include "Vec3.h"
 
 class Unk_main_vtable_005DDF40;
+class Unk_main_vtable_005DDA9C;
+struct Unk_main_vtable_005DDFBC;
+struct Unk_DllSkyTrip_vtable_0000DFA0_B0;
 struct Unk_DllSkyTrip_vtable_0000DFA0_Poly;
 extern Vec3 data_DllSkyTrip_000000F0;
 
@@ -35,11 +38,11 @@ public:
     u8 unk_6[0x2];
     Vec3 m_8;  // +0x8
     Unk_DllSkyTrip_vtable_0000DF70_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
-    Unk_DllSkyTrip_vtable_0000DF70_Poly *m_18;  // +0x18, 2 fn, slots called 0x4
-    Unk_DllSkyTrip_vtable_0000DF70_Poly *m_1c[3];  // +0x1C
+    Unk_main_vtable_005DDA9C *m_18;  // +0x18, the model holder
+    Unk_main_vtable_005DDFBC *m_1c[3];  // +0x1C
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_28;  // +0x28, 2 fn: the view it is bound to
-    u32 m_2c;  // +0x2c, 2 fn
-    u8 unk_30[0x4];
+    Unk_DllSkyTrip_vtable_0000DFA0_B0 *m_2c;  // +0x2c, the flyer
+    Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_30;  // +0x30
     Vec3 m_34;  // +0x34
     Vec3 m_40;  // +0x40
     Vec3 m_4c;  // +0x4c
