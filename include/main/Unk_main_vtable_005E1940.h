@@ -269,8 +269,10 @@ public:
 
 Unk_main_005E17F0_Buffer sub_0049EF14();
 // g6t912: the record queries of sub_00497610 (outputs through pointers; names are guesses)
-// the last argument is a 16-word record passed by value (all zero)
-void sub_0049958C(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, Unk_004A0F50_Params params);
+// the last 16 words are separate zero arguments (the callee block-loads them)
+void sub_0049958C(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub,
+                  s32 m0, s32 m1, s32 m2, s32 m3, s32 m4, s32 m5, s32 m6, s32 m7,
+                  s32 m8, s32 m9, s32 m10, s32 m11, s32 m12, s32 m13, s32 m14, s32 m15);
 void sub_00499328(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** list, s32* a, s32* b);
 #include "proto/sub_0038B600.h"
 #include "proto/sub_0038B928.h"
