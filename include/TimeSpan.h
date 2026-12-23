@@ -5,4 +5,6 @@
 struct TimeSpan {
     s64 m_ns;
 
+    TimeSpan() {}
+    TimeSpan(s64 ns) : m_ns(ns) {}
 };
