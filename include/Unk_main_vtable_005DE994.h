@@ -19,11 +19,23 @@ public:
     s32 Length() const {
         const char *text = Text();
         s32 n = 0;
-        while (n <= 0x40000 && text[n] != 0)
-            ++n;
+        while (text[n] != 0 && ++n <= 0x40000) {
+        }
         if (n > 0x40000)
-            n = 0;
+            return 0;
         return n;
+    }
+    bool IsEmpty() const { return m_4[0] == 0; }
+    // whether the text has the character
+    bool Contains(const char &c) const {
+        const char *text = Text();
+        for (s32 i = 0; i <= 0x40000; ++i) {
+            if (text[i] == 0)
+                break;
+            if (text[i] == c)
+                return true;
+        }
+        return false;
     }
     char *m_4;  // +0x4 the characters
 };

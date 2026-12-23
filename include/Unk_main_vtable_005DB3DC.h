@@ -38,19 +38,19 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2, u32 a3);  // slot 9 (parameters: lower bound of the slot family)
+    virtual s32 vf9(void *dst, u32 size);  // slot 9, reads: the number of bytes read
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    virtual void vf16(u32 a1, u32 a2);  // slot 16 (parameters: lower bound of the slot family)
+    virtual void vf16(s32 offset, u32 origin);  // slot 16, seeks
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
-    virtual void vf21();  // slot 21
+    virtual s32 vf21();  // slot 21, the position
     u8 m_4;  // +0x4, 3 fn
     u8 unk_5[0x7];
     u32 m_c;  // +0xc, classgrow: game access sites
