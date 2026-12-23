@@ -25,9 +25,7 @@ public:
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // tagged handle (bit 0 = flag)
-    u8 m_unk14[0x8];
-    u8 m_1c;  // +0x1c, landlint_m2c owner fold
-    u8 m_unk1D[0x7];
+    u8 m_unk14[0x24 - 0x14];
     u32 m_24;
 };
 

@@ -7,8 +7,6 @@
 #include "RemovedCall.h"
 #include "iface/Unk_iface_field_EventShopBuyCall_IState.h"
 #include "main/Unk_main_ShopItemList.h"
-struct Unk_main_vtable_005DF24C_Poly_4;
-struct Unk_main_vtable_005DF24C_Poly_1C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE89C;  // classgrow: pointee of a member
@@ -19,14 +17,8 @@ struct Unk_main_vtable_005DF24C_Poly {
     virtual void vf3();
     virtual void vf4(u32 a1);
     virtual void vf5(u32 a1);
-    Unk_main_vtable_005DF24C_Poly_4 *m_4;  // +0x4, landlint_m2c owner fold
+    u8 pad_4[0x4];
     s32 m_8;  // +0x8, landlint_m2c owner fold
-    u8 pad_C[0x10];
-    Unk_main_vtable_005DF24C_Poly_1C *m_1c;  // +0x1c, landlint_m2c owner fold
-    u8 pad_20[0x8];
-    s32 m_28;  // +0x28, landlint_m2c owner fold
-    u8 pad_2C[0x4];
-    s32 m_30;  // +0x30, landlint_m2c owner fold
 };
 
 struct Unk_main_Heap;

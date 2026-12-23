@@ -119,7 +119,7 @@ public:
     Unk_DllBattle_vtable_000E52C4_Poly *m_10;  // +0x10, 3 fn, slots called 0x4,0x8,0x14
     Unk_DllBattle_vtable_000E52C4_Poly *m_14;  // +0x14, 2 fn, slots called 0x4
     u8 unk_18[0x8];
-    void *m_20;  // +0x20, 2 fn
+    u32 m_20;  // +0x20, 2 fn
     u8 unk_24[0xa4];
     u8 m_c8;  // +0xc8, 1 fn
     u8 m_c9;  // +0xc9, 1 fn

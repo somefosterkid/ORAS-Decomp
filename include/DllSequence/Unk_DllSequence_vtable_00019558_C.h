@@ -76,7 +76,7 @@ struct Unk_DllSequence_vtable_00019558_C {
     void *m_2b0;  // +0x2b0, sharedmint: other game functions
     u32 m_2b4;  // +0x2b4, sharedmint: other game functions
     u32 m_2b8;  // +0x2b8, sharedmint: other game functions
-    u8 **m_2bc;  // +0x2bc, sharedmint: other game functions
+    u32 m_2bc;  // +0x2bc, sharedmint: other game functions
     f32 m_2c0;  // +0x2c0, sharedmint: other game functions
     u8 pad_2C4[0x10];
     u32 m_2d4;  // +0x2d4, sharedmint: other game functions

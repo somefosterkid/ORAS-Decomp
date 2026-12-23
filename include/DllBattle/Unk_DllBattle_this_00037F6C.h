@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLBATTLE_THIS_00037F6C_H
 
 #include "types.h"
-struct Unk_DllBattle_this_00037F6C_20;
 
 class Unk_DllBattle_flow_0005F5DC_A0;
 
@@ -18,7 +17,7 @@ public:
     u8 m_1D;  // 1 fn
     u8 m_1E;  // 1 fn
     u8 m_1F;  // 1 fn
-    Unk_DllBattle_this_00037F6C_20 *m_20;  // 1 fn
+    void *m_20;  // 1 fn
     void *m_24;  // 1 fn
     void *m_28;  // 1 fn
     u32 m_2C;  // 1 fn

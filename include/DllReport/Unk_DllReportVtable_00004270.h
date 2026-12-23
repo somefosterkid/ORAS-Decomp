@@ -4,8 +4,6 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
-struct Unk_DllReportVtable_00004270_Poly_8;
-struct Unk_DllReportVtable_00004270_Poly_4;
 struct Unk_DllReportVtable_00004270_Poly_48;
 struct Unk_DllReportVtable_00004270_Poly_38;
 
@@ -32,20 +30,7 @@ struct Unk_DllReportVtable_00004270_Poly {
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    Unk_DllReportVtable_00004270_Poly_4 *m_4;  // +0x4, landlint_m2c owner fold
-    Unk_DllReportVtable_00004270_Poly_8 *m_8;  // +0x8, landlint_m2c owner fold
-    s32 m_c;  // +0xc, landlint_m2c owner fold
-    s32 m_10;  // +0x10, landlint_m2c owner fold
-    s32 m_14;  // +0x14, landlint_m2c owner fold
-    s32 m_18;  // +0x18, landlint_m2c owner fold
-    s32 m_1c;  // +0x1c, landlint_m2c owner fold
-    s32 m_20;  // +0x20, landlint_m2c owner fold
-    s32 m_24;  // +0x24, landlint_m2c owner fold
-    s32 m_28;  // +0x28, landlint_m2c owner fold
-    s32 m_2c;  // +0x2c, landlint_m2c owner fold
-    s32 m_30;  // +0x30, landlint_m2c owner fold
-    s8 m_34;  // +0x34, landlint_m2c owner fold
-    u8 pad_35[0x3];
+    u8 pad_4[0x34];
     Unk_DllReportVtable_00004270_Poly_38 *m_38;  // +0x38, landlint_m2c owner fold
     u8 pad_3C[0x4];
     u8 *m_40;  // +0x40, landlint_m2c owner fold

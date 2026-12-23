@@ -6,8 +6,7 @@
 
 struct Unk_data_0057A710 {
     f32 m_0;
-    u8 pad_4[0x4];
-    s32 m_8;  // +0x8, landlint_m2c owner fold
+    u8 pad_4[8];
 };
 
 #endif

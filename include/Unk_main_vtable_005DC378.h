@@ -60,7 +60,6 @@ public:
     u8 m_10c;  // +0x10c, 1 fn
     u8 m_10d;  // +0x10d, 5 fn
     u8 m_10e;  // +0x10e, 5 fn
-    u8 pad_10F[0x3];
 };
 
 // 32-bit layout: at least 0x10f bytes (highest member seen); allocation sites disagree or are absent

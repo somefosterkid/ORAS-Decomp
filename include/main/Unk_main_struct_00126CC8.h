@@ -7,8 +7,7 @@
 struct Unk_main_struct_00126CC8 {
     void *m_0;  // +0x0, classgrow: game access sites
     u32 m_4;  // +0x4, classgrow: game access sites
-    u8 m_8;  // +0x8, landlint_m2c owner fold
-    u8 unk_9[0x12f];
+    u8 unk_8[0x130];
     u32 m_138;  // +0x138, classgrow: game access sites
     u8 unk_13C[0x20];
     u32 m_15c;  // +0x15c, classgrow: game access sites

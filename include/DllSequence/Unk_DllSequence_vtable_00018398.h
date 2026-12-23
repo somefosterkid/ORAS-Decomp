@@ -5,7 +5,6 @@
 #include "types.h"
 #include "Unk_main_vtable_005E14A8.h"
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
-struct Unk_DllSequence_vtable_00018398_C;
 
 
 // module DllSequence; vtable of 12 slots
@@ -26,7 +25,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u8 unk_4[0x8];
-    Unk_DllSequence_vtable_00018398_C *m_c;  // +0xc, 5 fn
+    void * m_c;  // +0xc, 5 fn
     u8 unk_10[0xc];
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn

@@ -1,4 +1,4 @@
-// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DC238_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DC238_H
 
@@ -26,8 +26,7 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     u32 m_4;  // +0x4, 2 fn
-    u8 m_8;  // +0x8, landlint_m2c owner fold
-    u8 unk_9[0x3];
+    u8 unk_8[0x4];
     u32 m_c;  // +0xc, 1 fn
     u8 unk_10[0x4];
     u32 m_14;  // +0x14, 1 fn
@@ -40,7 +39,6 @@ public:
     u32 m_30;  // +0x30, 1 fn
     u32 m_34;  // +0x34, 1 fn
     u8 m_38;  // +0x38, 1 fn
-    u8 pad_39[0x3];
 };
 
 // 32-bit layout: at least 0x39 bytes (highest member seen); allocation sites disagree or are absent

@@ -2,7 +2,6 @@
 #define UNK_MAIN_VTABLE_005DF938_H
 
 #include "types.h"
-struct Unk_001F6628;
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
@@ -22,7 +21,7 @@ struct Unk_main_vtable_005DF938 {
     virtual void vf10(u32 a1);
 
     void* m_4;   // +0x4 [ldr]
-    Unk_001F6628 *m_8;   // +0x8 [ldr]
+    void* m_8;   // +0x8 [ldr]
     u8 unk_C[0x17];
     u8 m_23;  // fieldinfer: +0x23, 2 fn (asm)
     u8 unk_24[0x6];

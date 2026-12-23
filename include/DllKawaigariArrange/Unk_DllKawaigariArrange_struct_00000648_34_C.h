@@ -11,11 +11,10 @@ struct Unk_DllKawaigariArrange_struct_00000648_34_C_4;
 struct Unk_DllKawaigariArrange_struct_00000648_34_C {
     u32 m_0;
     Unk_DllKawaigariArrange_struct_00000648_34_C_4 *m_4;
-    void *m_8;
-    void *m_c;
-    void *m_10;
-    void *m_14;  // +0x14, landlint_m2c owner fold
-    u8 pad_18[0x14];
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+    u8 pad_14[0x18];
     Unk_DllKawaigariArrange_struct_00000648_34_C_2C *m_2c;
     u32 m_30;
     u32 m_34;

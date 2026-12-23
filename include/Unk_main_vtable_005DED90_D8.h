@@ -12,16 +12,12 @@ struct Unk_main_vtable_005DED90_D8_Item {
 };
 
 struct Unk_main_vtable_005DED90_D8 {
-    s32 m_0;  // +0x0, landlint_m2c owner fold
-    s32 m_4;  // +0x4, landlint_m2c owner fold
-    s32 m_8;  // +0x8, landlint_m2c owner fold
-    u8 pad_C[0x4];
+    u8 pad_0[0x10];
     Unk_main_vtable_005DED90_D8_Item **m_10;  // +0x10: m_20 entries
     u8 pad_14[0xC];
     u8 m_20;
     u8 m_21;
-    s8 m_22;  // +0x22, landlint_m2c owner fold
-    u8 pad_23[0x2];
+    u8 pad_22[0x3];
     // g6t1343: inlined in code.bin 0x003C45A0
     ~Unk_main_vtable_005DED90_D8()
     {
@@ -30,7 +26,6 @@ struct Unk_main_vtable_005DED90_D8 {
         }
         delete[] m_10;
     }
-    u8 pad_25[0x1];
 };
 
 #endif

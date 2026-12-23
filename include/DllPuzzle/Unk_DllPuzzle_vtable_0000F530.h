@@ -4,10 +4,6 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
-#include "DllPuzzle/Unk_DllPuzzle_vtable_0000F530_Poly_44.h"
-struct Unk_DllPuzzle_vtable_0000F530_Poly_34;
-struct Unk_sub_DllPuzzle_0000513C_Arg0_10;
-struct Unk_DllPuzzle_vtable_0000F530_Poly_4;
 
 void sub_003016E0(void* dst, u32 size);  // clears size bytes (code.bin:003016E0)
 
@@ -15,23 +11,6 @@ void sub_003016E0(void* dst, u32 size);  // clears size bytes (code.bin:003016E0
 struct Unk_DllPuzzle_vtable_0000F530_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
-    Unk_DllPuzzle_vtable_0000F530_Poly_4 *m_4;  // +0x4, landlint_m2c owner fold
-    u8 pad_8[0x8];
-    Unk_sub_DllPuzzle_0000513C_Arg0_10 *m_10[2];  // +0x10, landlint_m2c owner fold
-    u8 pad_18[0x1c];
-    Unk_DllPuzzle_vtable_0000F530_Poly_34 *m_34;  // +0x34, landlint_m2c owner fold
-    u8 pad_38[0x4];
-    s32 m_3c;  // +0x3c, landlint_m2c owner fold
-    u8 pad_40[0x4];
-    Unk_DllPuzzle_vtable_0000F530_Poly_44 m_44[2];  // +0x44, landlint_m2c owner fold
-    u8 pad_74[0x58];
-    s8 m_cc;  // +0xcc, landlint_m2c owner fold
-    u8 pad_CD[0x3];
-    u8 pad_D0[0x1568];
-    u32 m_1638;  // +0x1638, landlint_m2c owner fold
-    u32 m_163c;  // +0x163c, landlint_m2c owner fold
-    u8 m_1640;  // +0x1640, landlint_m2c owner fold
-    u8 pad_1641[0x3];
 };
 
 // module DllPuzzle; vtable of 9 slots

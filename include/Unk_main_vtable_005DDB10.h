@@ -3,8 +3,6 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DDB10_H
 
 #include "types.h"
-struct Unk_main_vtable_005DDB10_18;
-struct Unk_main_vtable_005DDB10_10;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DDB10_Poly {
@@ -28,9 +26,9 @@ public:
     u8 m_8;  // +0x8, 4 fn
     u8 unk_9[0x3];
     u32 m_c;  // +0xc, 1 fn
-    Unk_main_vtable_005DDB10_10 *m_10;  // +0x10, 5 fn
+    void * m_10;  // +0x10, 5 fn
     u32 m_14;  // +0x14, 5 fn
-    Unk_main_vtable_005DDB10_18 *m_18;  // +0x18, 5 fn
+    void * m_18;  // +0x18, 5 fn
     Unk_main_vtable_005DDB10_Poly *m_1c;  // +0x1c, 5 fn, slots called 0x0,0x10
     u32 m_20;  // +0x20, 4 fn
 };

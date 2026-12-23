@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLFIELD_THIS_00075638_H
 
 #include "types.h"
-struct Unk_DllField_this_00075638_34;
 
 // module DllField; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   00075638 0008F08C
@@ -18,7 +17,7 @@ public:
     u8 unk_17[0xd];
     u8 m_24;  // 1 fn
     u8 unk_25[0xf];
-    Unk_DllField_this_00075638_34 *m_34;  // 2 fn
+    void *m_34;  // 2 fn
     u8 unk_38[0x78];
     u32 m_B0;  // 1 fn
     u32 m_B4;  // 1 fn

@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLBOX_THIS_00001464_H
 
 #include "types.h"
-struct Unk_DllBox_this_00001464_50;
 
 // module DllBox; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   00001464 00001EF8
@@ -14,7 +13,7 @@ public:
     u8 unk_44[0x4];
     u32 m_48;  // 1 fn
     u8 unk_4C[0x4];
-    Unk_DllBox_this_00001464_50 *m_50;  // 2 fn
+    void *m_50;  // 2 fn
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation size unknown

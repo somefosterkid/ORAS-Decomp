@@ -3,7 +3,6 @@
 #define INCLUDE_UNK_DLLTITLE_VTABLE_0001F218_H
 
 #include "types.h"
-struct Unk_DllTitle_vtable_0001F320_20;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTitle_vtable_0001F218_Poly {
@@ -24,7 +23,7 @@ public:
     u8 unk_4[0x10];
     void * m_14;  // +0x14, 8 fn
     u8 unk_18[0x8];
-    Unk_DllTitle_vtable_0001F320_20 *m_20;  // +0x20, classgrow: game access sites
+    void *m_20;  // +0x20, classgrow: game access sites
     void *m_24;  // +0x24, classgrow: game access sites
     u32 m_28;  // +0x28, classgrow: game access sites
     u32 m_2c;  // +0x2c, classgrow: game access sites
