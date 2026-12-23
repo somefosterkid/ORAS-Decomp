@@ -50,7 +50,7 @@ public:
 };
 
 // what the flow's +0x190 object points to first
-class BtlFlowRule {
+class BtlFlowSystemQuery {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -63,7 +63,7 @@ public:
 };
 
 struct BtlFlowSystem {
-    BtlFlowRule *m_0;
+    BtlFlowSystemQuery *m_0;
 };
 
 // g6t272 typeclus.py: the argument class of 7 functions linked by argument flow (typelink.py); fields at the
