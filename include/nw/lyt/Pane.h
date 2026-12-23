@@ -40,7 +40,7 @@ struct Pane {
     virtual void Slot0C();
     virtual void Slot10();
     virtual void Slot14();
-    virtual void Slot18();
+    virtual void SetVtxColorElement(u32 idx, u8 value);               // +0x18
     virtual void Slot1C();
     virtual void SetColorElementImpl(u32 idx, u8 val);                // +0x20
     virtual u32 GetMaterialNum();                                     // +0x24
@@ -62,6 +62,15 @@ struct Pane {
     virtual void Slot64();
     virtual void Draw(void* drawInfo);                                // +0x68
 
+    // translate, rotate, scale and size as one row of ten floats (the order the animation curves use)
+    void SetSRTElement(u32 idx, f32 value) {
+        f32* srt = &m_translate.x;
+        srt[idx] = value;
+        if (idx < 8) {
+            m_flag &= 0xCF;
+        }
+    }
+    void SetVisible(bool visible) { m_flag = (m_flag & 0xFE) | (visible ? 1 : 0); }
     void SetTranslate(const Vec3* v);
     void SetColorElement(u32 idx, u8 val);
     void UnbindAnimationOne(bool bRecur);
