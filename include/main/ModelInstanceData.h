@@ -14,7 +14,15 @@ struct ModelColorBits {
 };
 
 // the register word of a colour
+// a colour whose channels are read one by one as bytes (converted to float as int, not u32)
+struct ModelColorU8 {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+};
 union ModelColorWord {
+    ModelColorU8 m_bytes;
     ModelColorBits m_bits;
     u32 m_word;
 };
@@ -123,8 +131,8 @@ struct ModelMaterialState {
     u8 m_unk02[0x22];
     ModelColorBits m_colors[6];  // +0x24
     u8 m_unk3C[4];
-    ModelColorBits m_diffuse;  // +0x40
-    ModelColorBits m_ambient;  // +0x44
+    ModelColorU8 m_diffuse;  // +0x40
+    ModelColorU8 m_ambient;  // +0x44
     u8 m_unk48[8];
     ModelColorBits m_blendColor;  // +0x50
     u8 m_unk54[0xDC];
