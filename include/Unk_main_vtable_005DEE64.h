@@ -23,8 +23,7 @@ public:
     u32 m_1c;  // +0x1c, sub_main_003D6C64
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x8];
-    Unk_main_vtable_005DEF4C *m_30;  // +0x30, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    u32 m_28;  // the allocation is 0x2C bytes
 };
 
 // 32-bit layout: at least 0x34 bytes (highest member seen); allocation sites disagree or are absent
