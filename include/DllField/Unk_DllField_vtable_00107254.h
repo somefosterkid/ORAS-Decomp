@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLFIELD_VTABLE_00107254_H
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00107254_H
 
@@ -6,6 +6,19 @@
 #include "DllField/Unk_DllField_vtable_0010A848.h"
 #include "DllField/Unk_DllField_CCameraGameTargetInterface.h"
 
+
+// What DllField:0x0008A7D8 takes its grid position from (the fields it reads; the rest unknown).
+struct Unk_DllField_GridSrc_6F8 {
+    u8 m_0;
+    u8 unk_1[7];
+    u16 m_8;
+    u8 unk_A[2];
+    f32 m_c;
+    f32 m_10;
+    f32 m_14;
+    f32 m_18;
+    u8 unk_1C[0x1c];
+};
 
 // module DllField; vtable of 11 slots
 // RTTI: field::PlayerGrid
@@ -36,7 +49,8 @@ public:
     u8 m_6bd;  // +0x6bd, 2 fn
     u8 m_6be;  // +0x6be, 1 fn
     u8 m_6bf;  // +0x6bf, 2 fn
-    u8 unk_6C0[0x70];
+    u8 unk_6C0[0x38];
+    Unk_DllField_GridSrc_6F8 m_6f8;  // +0x6f8, read by DllField:0x0008A7D8
     u32 m_730;  // +0x730, 1 fn
     u8 m_734;  // +0x734, 1 fn
     u8 unk_735[0x3];
