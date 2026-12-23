@@ -15,10 +15,10 @@ typedef unsigned long long u64;
 
 extern s32 data_005DE9BC;
 
-extern "C" Unk_main_struct_002BC9E4 *sub_main_003B82E8(s32 af_p0) {
+extern "C" Unk_main_struct_002BC9E4 *sub_main_003B82E8(Unk_main_struct_002BC9E4 *self) {
     Unk_main_struct_002BC9E4 *temp_r0;
 
-    temp_r0 = (Unk_main_struct_002BC9E4 *)sub_main_003BD310(af_p0);
+    temp_r0 = sub_main_003BD310(self);
     temp_r0->m_0 = &data_005DE9BC;
     {
         s32 *at_1 = (s32 *)(&temp_r0->m_10);

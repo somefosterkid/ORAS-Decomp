@@ -1533,15 +1533,16 @@ void sub_003BB1F4(Unk_sub_003BB1F4_Arg0 *a0)
 }
 
 //! 0x003BB214 sub_003BB214
-void sub_003BB214(Unk_sub_003BB214_Arg0 *a0)
+extern "C" Unk_sub_003BB214_Arg0 *sub_003BB214(Unk_sub_003BB214_Arg0 *a0)
 {
     a0->m_0 = 0;
     a0->m_4 = 0;
     a0->m_8 = (u8)0;
+    return a0;
 }
 
 //! 0x003BB228 sub_003BB228
-void sub_003BB228()
+extern "C" void sub_003BB228(void *self)
 {
 }
 
