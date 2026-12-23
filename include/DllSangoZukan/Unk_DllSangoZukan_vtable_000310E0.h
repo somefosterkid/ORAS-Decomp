@@ -6,6 +6,24 @@
 #include "iface/Unk_iface_N3gfl4math9TransBaseINS0_22ExtendedVectorTemplateINS0_33SpecializedExtendedVectorTemplateIN2nn4math4VEC3EEEEEEE.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
+#include "HeapNew.h"
+class Unk_main_vtable_005DD6F8;
+class Unk_main_vtable_005DE3BC;
+class Unk_DllSangoZukan_vtable_00030D20;
+struct Unk_DllSangoZukan_Proc0000F930;
+struct Unk_DllSangoZukan_Proc0000AAA0;
+struct Unk_DllSangoZukan_Proc00029E30;
+struct Unk_DllSangoZukan_ProcC4;
+struct Unk_DllSangoZukan_ProcCC;
+struct Unk_DllSangoZukan_InputRequest;
+struct Unk_DllSangoZukan_Data58;
+struct Unk_DllSangoZukan_Work5C;
+
+// the screen's heap: slot 13 gives the heap the archive is read on
+struct Unk_DllSangoZukan_ParentHeap : Unk_main_Heap {
+    virtual Unk_main_Heap *vf13();
+};
+
 struct Unk_DllSangoZukan_vtable_000310E0_Poly {
     virtual ~Unk_DllSangoZukan_vtable_000310E0_Poly();  // slots 0,1: the owner's destructor deletes it (slot 1 called with the object only)
     virtual void vf2();
@@ -20,6 +38,7 @@ struct Unk_DllSangoZukan_vtable_000310E0_Poly {
     virtual void vf11();
     virtual void vf12();
     virtual void vf13(u32 a1, u32 a2, u32 a3);
+    u8 m_4;  // +0x4: the state of a sub process (1 opening, 5 open, 6 closing, 0 closed)
 };
 
 // module DllSangoZukan; vtable of 9 slots
@@ -47,7 +66,7 @@ public:
     u32 m_14;  // +0x14, 3 fn
     u32 m_18;  // +0x18, 3 fn
     u32 m_1c;  // +0x1c, 4 fn
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_20;  // +0x20, 4 fn, slots called 0x34
+    Unk_DllSangoZukan_ParentHeap *m_20;  // +0x20, 4 fn, slots called 0x34
     u32 m_24;  // +0x24, 4 fn
     u32 m_28;  // +0x28, 4 fn
     u32 m_2c;  // +0x2c, 4 fn
@@ -61,8 +80,8 @@ public:
     void * m_4c;  // +0x4c, 3 fn
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
-    void * m_58;  // +0x58, 1 fn
-    void * m_5c;  // +0x5c, 1 fn
+    Unk_DllSangoZukan_Data58 *m_58;  // +0x58, 1 fn
+    Unk_DllSangoZukan_Work5C *m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 1 fn
     u8 m_68;  // +0x68, 1 fn
@@ -79,30 +98,30 @@ public:
     u8 m_81;  // +0x81, 1 fn
     u8 m_82;  // +0x82, 1 fn
     u8 m_83;  // +0x83, 1 fn
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_84;  // +0x84, 3 fn, slots called 0x4
+    Unk_main_vtable_005DD6F8 *m_84;  // +0x84, 3 fn, slots called 0x4
     s16 m_88;  // +0x88, 1 fn
     s16 m_8a;  // +0x8a, 2 fn
     void * m_8c;  // +0x8c, 1 fn
     void *m_90;  // +0x90, classgrow: game access sites  // fieldinfer: was u32, 4 fn (asm)
     u32 m_94;  // +0x94, 1 fn
     u8 unk_98[0x4];
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x4
+    Unk_DllSangoZukan_Proc00029E30 *m_9c;  // +0x9c, 1 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_a0;  // +0xa0, 1 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_a4;  // +0xa4, 1 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_ac;  // +0xac, 1 fn, slots called 0x4
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_b0;  // +0xb0, 1 fn, slots called 0x18,0x20
+    Unk_DllSangoZukan_vtable_00030D20 *m_b0;  // +0xb0, 1 fn, slots called 0x18,0x20
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_b4;  // +0xb4, 1 fn, slots called 0x4
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_b8;  // +0xb8, 1 fn, slots called 0x4
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_bc;  // +0xbc, 1 fn, slots called 0x4
+    Unk_DllSangoZukan_Proc0000F930 *m_b8;  // +0xb8, 1 fn, slots called 0x4
+    Unk_DllSangoZukan_Proc0000AAA0 *m_bc;  // +0xbc, 1 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_c0;  // +0xc0, 1 fn, slots called 0x4
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_c4;  // +0xc4, 3 fn, slots called 0x4
+    Unk_DllSangoZukan_ProcC4 *m_c4;  // +0xc4, 3 fn, slots called 0x4
     Unk_DllSangoZukan_vtable_000310E0_Poly *m_c8;  // +0xc8, 3 fn, slots called 0x4
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_cc;  // +0xcc, 3 fn, slots called 0x4
+    Unk_DllSangoZukan_ProcCC *m_cc;  // +0xcc, 3 fn, slots called 0x4
     u32 m_d0;  // +0xd0, 1 fn
     u32 m_d4;  // +0xd4, 2 fn
-    void * m_d8;  // +0xd8, 1 fn
-    Unk_DllSangoZukan_vtable_000310E0_Poly *m_dc;  // +0xdc, 1 fn, slots called 0x4
+    Unk_DllSangoZukan_InputRequest *m_d8;  // +0xd8, 1 fn
+    Unk_main_vtable_005DE3BC *m_dc;  // +0xdc, 1 fn, slots called 0x4
     u8 m_e0;  // +0xe0, 1 fn
     u8 m_e1;  // +0xe1, 1 fn
 };
