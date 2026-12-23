@@ -12,6 +12,15 @@ class Unk_main_vtable_005DDA9C;
 struct Unk_main_vtable_005DDFBC;
 struct Unk_DllSkyTrip_vtable_0000DFA0_B0;
 
+// a vector built from its three coordinates
+struct Unk_DllSkyTrip_Vec3 : public Vec3 {
+    Unk_DllSkyTrip_Vec3(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+};
+
 // element types of the two resource tables; only their sizes are known
 struct Unk_DllSkyTrip_Res4C {
     u8 pad_0[0x4c];
