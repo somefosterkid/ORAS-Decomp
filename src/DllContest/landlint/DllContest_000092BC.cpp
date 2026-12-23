@@ -11,7 +11,7 @@ extern "C" void sub_DllContest_00000248(void*, void*, u32);
 extern "C" int sub_DllContest_00009E94(Task*);
 extern "C" void sub_DllContest_00009F38(Task*, u32, u32);
 extern "C" void sub_DllContest_0000A244(Task*, int, u32, u32);
-extern "C" u32 sub_DllContest_0000B4D8(u32);
+extern "C" u32 sub_DllContest_0000B4D8(Unk_DllContestUi*);
 
 extern "C" int sub_DllContest_000092BC(Task* t)
 {
