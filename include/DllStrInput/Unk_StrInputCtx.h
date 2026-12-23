@@ -48,8 +48,10 @@ struct StrInputPage {
 // (0x3000 = the empty slot)
 struct StrInputComboEntry {
     u16 m_from[3];
-    u16 m_to[3];
-    u8 m_0c[0x18 - 0x0C];
+    u16 m_to[3];             // +0x06
+    u16 m_toKana[3];         // +0x0C: replaces m_to on the pages with m_4c != 0 (see 0x00004C88)
+    u16 m_more;              // +0x12: character queued after a result with an empty slot
+    u8 m_14[0x18 - 0x14];
 };
 struct StrInputCombo {
     u16 m_count;
@@ -57,7 +59,7 @@ struct StrInputCombo {
 };
 struct StrInputTables {
     StrInputPage *m_pages[8];    // indexed by the page number (see 0x00002F90)
-    StrInputCombo *m_combo[2];   // +0x20: [0] dakuten (U+309B), [1] handakuten (U+309C)
+    StrInputCombo *m_combo[3];   // +0x20: [0] dakuten (U+309B), [1] handakuten (U+309C), [2] tried after each key (0x00004C88)
 };
 struct StrInputHolder {
     StrInputBufA *m_a;       // +0x00
