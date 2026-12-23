@@ -83,7 +83,7 @@ public:
     virtual void vf50(u32 a1) = 0;
     virtual void vf51(u32 a1) = 0;
     virtual void vf52(u32 a1) = 0;
-    virtual void vf53(u32 a1) = 0;
+    virtual void vf53(u32 a1, f32 a2) = 0;
     virtual void vf54(u32 a1) = 0;
     virtual void vf55() = 0;
     virtual void vf56(u32 a1) = 0;
@@ -95,8 +95,8 @@ public:
     virtual void vf62(u32 a1) = 0;
     virtual void vf63(u32 a1) = 0;
     virtual void vf64(u32 a1, u32 a2) = 0;
-    virtual void vf65(u32 a1, u32 a2, u32 a3) = 0;
-    virtual void vf66(u32 a1, u32 a2, u32 a3) = 0;
+    virtual void vf65(void* a1, void* a2, void* a3, s32 a4, const void* a5) = 0;
+    virtual void vf66(void* a1, void* a2, s32 a3, s32 a4, s32 a5, s32 a6) = 0;
     virtual void vf67(u32 a1) = 0;
     virtual void vf68(u32 a1, u32 a2) = 0;
     virtual void vf69() = 0;

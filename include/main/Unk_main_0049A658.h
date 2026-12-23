@@ -36,6 +36,9 @@ public:
     virtual void v0();
     virtual void Destroy();   // slot 1
     virtual void v2();
+    u8 m_4[0x3C];
+    void *m_40;
+    u8 m_44[0x8];
 };
 
 class Unk_main_0049A658_View {
@@ -150,7 +153,7 @@ extern "C" u8 sub_main_004C9C00(const void *p);
 extern "C" s32 sub_main_004C9AA4(const void *p);
 extern "C" s32 sub_main_004C9C18(const void *p);
 extern "C" s32 sub_main_004C9C64(const void *p);
-extern "C" void sub_main_00374C80(Unk_main_0049A658_Model *model, Unk_main_0049A658_Owner *owner, Unk_main_0049A658_Sys *sys, Unk_main_0049A658_Model *child, s32 a4);
+extern "C" bool sub_main_00374C80(Unk_main_0049A658_Model *model, Unk_main_0049A658_Owner *owner, Unk_main_0049A658_Sys *sys, Unk_main_0049A658_Model *child, s32 a4);
 extern "C" void sub_main_003744B4(Unk_main_0049A658_Model *model);
 extern "C" void sub_main_003C57CC(Unk_main_0049A658_Simple *a, Unk_main_0049A658_Simple *b, s32 c, s32 d, s32 e);
 extern "C" void sub_main_003C6C94(Unk_main_0049A658_Simple *a, Unk_main_0049A658_Simple *b, s32 c, s32 d, s32 e);
