@@ -37,8 +37,20 @@ struct Unk_DllBattle_vtable_000E5E8C_Slot {
     u8 unk_2[10];
 };
 
+struct Unk_main_Heap;
+
+// a screen position, passed by value to the constructors
+struct Unk_DllBattle_ScreenPos {
+    f32 m_x;
+    f32 m_y;
+};
+
 class Unk_DllBattle_vtable_000E5E8C : public Unk_main_LytUtil {
 public:
+    // DllBattle:00057FA8: two child heaps (id, size) and the screen position
+    //softfp-evidence: the callers move the position in r3 and stack words; DllBattle:00057FA8 loads it with vldmia
+    __softfp Unk_DllBattle_vtable_000E5E8C(Unk_main_Heap *heap0, u32 id0, u32 size0, Unk_main_Heap *heap1, u32 id1,
+                                           u32 size1, Unk_DllBattle_ScreenPos pos);
     virtual ~Unk_DllBattle_vtable_000E5E8C();  // slots 0,1
     // releases the handle at +0x30; inlined in the destructors of the derived classes
     void ReleaseHandle30() {
@@ -47,8 +59,8 @@ public:
             m_30 = 0xFFFF;
         }
     }
-    void *m_c;   // +0xc, released with sub_003AA244
-    void *m_10;  // +0x10, released with sub_003AA244
+    Unk_main_Heap *m_c;   // +0xc, released with sub_003AA244
+    Unk_main_Heap *m_10;  // +0x10, released with sub_003AA244
     Unk_DllBattle_vtable_000E5E8C_Part *m_14;  // +0x14
     Unk_DllBattle_vtable_000E5E8C_Part *m_18;  // +0x18
     void *m_1c;  // +0x1c, the manager the handles are released with

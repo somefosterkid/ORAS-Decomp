@@ -1,6 +1,7 @@
 # DllBattle@000517D0: names for match.py (tools/g6/symbols.py add)
 _Z20f_DllBattle_00056148P24Unk_DllBattle_EntryTablejPhS1_ = DllBattle:0x00056148
 _ZN29Unk_DllBattle_vtable_000E5E8CD2Ev = DllBattle:0x00057B54
+_ZN29Unk_DllBattle_vtable_000E5E8CC2EP13Unk_main_HeapjjS1_jj23Unk_DllBattle_ScreenPos = DllBattle:0x00057FA8
 f_DllBattle_0006302C = DllBattle:0x0006302C
 f_DllBattle_00063610 = DllBattle:0x00063610
 _ZN26Unk_DllBattle_00017D68SlotC1EP22Unk_DllBattle_00017D68PvS2_jjjjjjS2_P13Unk_main_Heap = DllBattle:0x000732E0
