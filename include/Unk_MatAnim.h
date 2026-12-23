@@ -51,6 +51,7 @@ struct Unk_MatTexState {
     Unk_MatTexRef m_tex[3];     // +e8 (state +13c)
 
     void SetScale(int n, const Unk_MatVec2 &v) { m_xf[n].m_scale = v; }
+    Unk_MatTexXf *GetXf(int n) { return &m_xf[n]; }
     void SetRotate(int n, f32 v) { m_xf[n].m_rotate = v; }
     void SetTrans(int n, const Unk_MatVec2 &v) { m_xf[n].m_trans = v; }
 };
@@ -60,6 +61,33 @@ struct Unk_MatState {
     u8 m_flags;                 // +2 one bit per texture unit
     u8 m_03[0x54 - 3];
     Unk_MatTexState m_texState; // +54
+
+    void SetTexture(int n, bool alpha, const Unk_MatTexRef &ref)
+    {
+        SetTexture(n, ref.m_addr, ref.m_size, alpha);
+    }
+
+    void SetFormat(int n, u8 format, const Unk_MatTexRef &ref)
+    {
+        bool alpha = format == 0xc;
+        m_texState.m_tex[n] = ref;
+        if (alpha) {
+            m_flags |= 1 << n;
+        } else {
+            m_flags &= ~(1 << n);
+        }
+    }
+
+    void SetFormat(int n, u8 format, u32 addr, u32 size)
+    {
+        SetTexture(n, addr, size, format == 0xc);
+    }
+
+    void SetEntry(int n, const Unk_MatTexEntry *tex)
+    {
+        bool alpha = tex->IsFormatC();
+        SetTexture(n, tex->m_ref[n].m_addr, tex->m_ref[n].m_size, alpha);
+    }
 
     void SetTexture(int n, u32 addr, u32 size, bool alpha)
     {
