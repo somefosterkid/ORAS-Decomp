@@ -237,6 +237,7 @@ struct Unk_DllBattle_Rec234 {
 };
 
 #include "DllBattle/BtlPair.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E51A0.h"
 // the stopwatches of the view (0x0005EAF0 starts, 0x0005EA04 stops)
 struct Unk_DllBattle_StopWatch {
     u32 m_start[2];
@@ -406,6 +407,8 @@ struct Unk_DllBattle_Sub190 {
     BtlPair m_398;  // set together with m_386
     BtlPair m_3a0;
     u8 unk_3A8[0x34];
+    // the gauge (btl::BtlvUiGauge) from m_288 on
+    Unk_DllBattle_vtable_000E51A0 *Gauge() { return reinterpret_cast<Unk_DllBattle_vtable_000E51A0 *>(&m_288); }
     u8 m_3dc;
     u8 unk_3DD[0x3b];
     u32 m_418;  // +0x418: width from 1 function(s)
