@@ -19,6 +19,15 @@ struct Unk_FieldUnit_Group_004E73AC {
 // The same block as sub_004E7428 returns it (kind 19).
 struct Unk_FieldUnit_Item_004E7428 {
     u32 m_0;
+    u32 m_4;
+    u64 m_8;
+};
+
+// The block as sub_004E7554 returns it (kind 17): the same shape, read one word later.
+struct Unk_FieldUnit_Item_004E7554 {
+    u32 m_0;
+    u32 m_4;
+    u64 m_8;
 };
 
 // The object whose key sub_0016BD7C returns, and the object at +0x68 of the field code's state.
@@ -32,6 +41,9 @@ bool sub_DllField_00000768(Unk_FieldUnit_0016BD7C* unit, const Unk_Key16_0016BD7
 u32 sub_DllField_000005C0(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Group_004E73AC* sub_DllField_00003D08(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_Item_004E7428* sub_DllField_000050A8(Unk_FieldUnit_0016BD7C* unit);
+Unk_FieldUnit_Item_004E7554* sub_DllField_000050B0(Unk_FieldUnit_0016BD7C* unit);
+bool sub_DllField_000005B0(Unk_FieldUnit_0016BD7C* unit);
+void sub_DllField_00000880(Unk_FieldUnit_0016BD7C* unit);
 void sub_DllField_00000890(Unk_FieldUnit_0016BD7C* unit);
 Unk_FieldUnit_0016BD7C* sub_DllField_000005C8(Unk_FieldUnitSet_00441A7C* set);
 Unk_FieldUnit_0016BD7C* sub_DllField_00000878(Unk_FieldUnitSet_00441A7C* set, const Unk_Key16_0016BD7C& key);
