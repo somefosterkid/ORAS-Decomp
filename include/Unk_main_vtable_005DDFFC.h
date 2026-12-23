@@ -4,6 +4,8 @@
 #include "types.h"
 #include "main/Unk_Obj17C.h"
 
+struct Unk_main_vtable_005DDF40;
+
 // The class, its functions and names are guesses.
 struct Unk_main_vtable_005DDFFC {
     virtual ~Unk_main_vtable_005DDFFC();
@@ -35,7 +37,7 @@ struct Unk_main_vtable_005DDFFC {
     f32 m_134;
     f32 m_138;
     u32 m_13c;
-    u32 m_140;
+    Unk_main_vtable_005DDF40* m_140;  // the manager it is bound to
     u32 m_144;
     u32 m_148;
     u8 m_14c;

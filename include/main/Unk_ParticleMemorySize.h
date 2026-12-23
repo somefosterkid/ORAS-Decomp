@@ -12,6 +12,32 @@ struct Unk_MemoryArrayInfo {
 struct Unk_ParticleMemorySize {
     u32 m_total[6];
     Unk_MemoryArrayInfo m_array[9];
+    void Clear() {
+        m_total[0] = 0;
+        m_total[1] = 0;
+        m_total[2] = 0;
+        m_total[3] = 0;
+        m_total[4] = 0;
+        m_total[5] = 0;
+        m_array[0].m_num = 0;
+        m_array[0].m_size = 0;
+        m_array[1].m_num = 0;
+        m_array[1].m_size = 0;
+        m_array[2].m_num = 0;
+        m_array[2].m_size = 0;
+        m_array[3].m_num = 0;
+        m_array[3].m_size = 0;
+        m_array[4].m_num = 0;
+        m_array[4].m_size = 0;
+        m_array[5].m_num = 0;
+        m_array[5].m_size = 0;
+        m_array[6].m_num = 0;
+        m_array[6].m_size = 0;
+        m_array[7].m_num = 0;
+        m_array[7].m_size = 0;
+        m_array[8].m_num = 0;
+        m_array[8].m_size = 0;
+    }
 };
 
 struct Unk_ParticleEntry {

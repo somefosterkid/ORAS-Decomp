@@ -8,7 +8,7 @@ extern "C" s32 sub_main_00300BDC(...);
 extern s32 sub_main_003A323C;
 
 Unk_main_vtable_005DDFEC::~Unk_main_vtable_005DDFEC() {
-    s32 temp_r0;
+    void *temp_r0;
     if (m_4 != 0) {
         sub_main_00139DA4();
     }
