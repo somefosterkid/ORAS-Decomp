@@ -11,9 +11,9 @@ void Unk_DllBattle_vtable_000E5BA4::vf2() {
     m_f1 = 3;
     m_f2 = 0x16;
     u32 i = 2;
-    if (m_d8 == 0) {
+    if (static_cast<u8>(m_d8) == 0) {
         i = 0;
-    } else if (m_d8 == 1) {
+    } else if (static_cast<u8>(m_d8) == 1) {
         i = 1;
     }
     m_ec->sub_0034D304(i);
