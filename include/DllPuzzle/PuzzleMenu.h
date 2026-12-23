@@ -33,7 +33,7 @@ struct PuzzleMenuMsgRow {
 struct PuzzleMenuColor {
     u8 r, g, b, a;
     PuzzleMenuColor() {}
-    PuzzleMenuColor(u8 r_, u8 g_, u8 b_, u8 a_) : r(r_), g(g_), b(b_), a(a_) {}
+    PuzzleMenuColor(int r_, int g_, int b_, int a_) : r(r_), g(g_), b(b_), a(a_) {}
 };
 
 struct PuzzleMenu {
