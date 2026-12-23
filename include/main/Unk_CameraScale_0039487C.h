@@ -1,0 +1,20 @@
+#ifndef INCLUDE_MAIN_UNK_CAMERASCALE_0039487C_H
+#define INCLUDE_MAIN_UNK_CAMERASCALE_0039487C_H
+
+#include "types.h"
+
+struct Unk_CameraRes_0039487C;
+
+// The object 0x0039487C and 0x004CBA84 take: slot 21 (+0x54) returns the camera. Names are guesses.
+class Unk_CameraOwner_0039487C {
+public:
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
+    virtual void vf20();
+    virtual Unk_CameraRes_0039487C *vf21();
+};
+
+#endif
