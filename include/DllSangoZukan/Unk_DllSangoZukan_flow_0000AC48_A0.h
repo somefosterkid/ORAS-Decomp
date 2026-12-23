@@ -5,8 +5,8 @@
 #include "HeapNew.h"
 
 struct Unk_ZukanLink;
-struct Unk_main_sub_00366324;
-extern "C" void sub_00365E68(Unk_main_sub_00366324 *p, u8 v);
+// m_18 is a handle of the text object; still u32 as in the kept draft of 0x0000AC48 (TODO: pointer type)
+extern "C" void sub_00365E68(u32 p, u8 v);
 
 // g6t272 typeclus.py: the argument class of 3 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 1745C/0 AC48/0 17A60/0
@@ -28,7 +28,7 @@ struct Unk_DllSangoZukan_flow_0000AC48_A0 {
     u32 m_c;
     u32 m_10;
     Unk_ZukanLink *m_14;
-    Unk_main_sub_00366324 *m_18;
+    u32 m_18;
     u8 m_1c;
     u8 unk_1d[0x3];
     u32 m_20;
