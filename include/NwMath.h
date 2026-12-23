@@ -267,6 +267,93 @@ inline Vec4 *VEC4Normalize(Vec4 *pOut, const Vec4 *p)
     return pOut;
 }
 
+// component-wise difference, sum and scale: the three values are computed before the first store
+inline Vec3 *VEC3Sub(Vec3 *pOut, const Vec3 *a, const Vec3 *b)
+{
+    f32 x = a->x - b->x;
+    f32 y = a->y - b->y;
+    f32 z = a->z - b->z;
+    pOut->x = x;
+    pOut->y = y;
+    pOut->z = z;
+    return pOut;
+}
+inline Vec3 *VEC3Add(Vec3 *pOut, const Vec3 *a, const Vec3 *b)
+{
+    f32 x = a->x + b->x;
+    f32 y = a->y + b->y;
+    f32 z = a->z + b->z;
+    pOut->x = x;
+    pOut->y = y;
+    pOut->z = z;
+    return pOut;
+}
+inline Vec3 *VEC3Scale(Vec3 *pOut, const Vec3 *p, f32 scale)
+{
+    f32 x = p->x * scale;
+    f32 y = p->y * scale;
+    f32 z = p->z * scale;
+    pOut->x = x;
+    pOut->y = y;
+    pOut->z = z;
+    return pOut;
+}
+inline void VEC3Set(Vec3 *pOut, f32 x, f32 y, f32 z)
+{
+    pOut->x = x;
+    pOut->y = y;
+    pOut->z = z;
+}
+
+// transpose of the 3x3, in place (swaps of the three pairs)
+inline void MTX33TransposeSelf(Mtx33f *p)
+{
+    f32 a10 = p->m[1][0];
+    f32 a02 = p->m[0][2];
+    f32 a12 = p->m[1][2];
+    f32 a01 = p->m[0][1];
+    f32 a20 = p->m[2][0];
+    f32 a21 = p->m[2][1];
+    p->m[0][1] = a10;
+    p->m[0][2] = a20;
+    p->m[1][2] = a21;
+    p->m[1][0] = a01;
+    p->m[2][0] = a02;
+    p->m[2][1] = a12;
+}
+
+// view matrix of a camera at *pos looking at *target with the up vector *up
+inline Mtx34 *MTX34LookAt(Mtx34 *pOut, const Vec3 *pos, const Vec3 *up, const Vec3 *target)
+{
+    Vec3 look;
+    look.x = pos->x - target->x;
+    look.y = pos->y - target->y;
+    look.z = pos->z - target->z;
+    VEC3Normalize(&look, &look);
+    Vec3 right;
+    right.x = up->y * look.z - up->z * look.y;
+    right.y = up->z * look.x - up->x * look.z;
+    right.z = up->x * look.y - up->y * look.x;
+    VEC3Normalize(&right, &right);
+    Vec3 newUp;
+    newUp.x = look.y * right.z - look.z * right.y;
+    newUp.y = look.z * right.x - look.x * right.z;
+    newUp.z = look.x * right.y - look.y * right.x;
+    pOut->m[0][0] = right.x;
+    pOut->m[0][1] = right.y;
+    pOut->m[0][2] = right.z;
+    pOut->m[0][3] = -(pos->x * right.x + pos->y * right.y + pos->z * right.z);
+    pOut->m[1][0] = newUp.x;
+    pOut->m[1][1] = newUp.y;
+    pOut->m[1][2] = newUp.z;
+    pOut->m[1][3] = -(pos->x * newUp.x + pos->y * newUp.y + pos->z * newUp.z);
+    pOut->m[2][0] = look.x;
+    pOut->m[2][1] = look.y;
+    pOut->m[2][2] = look.z;
+    pOut->m[2][3] = -(pos->x * look.x + pos->y * look.y + pos->z * look.z);
+    return pOut;
+}
+
 }  // namespace math
 }  // namespace nw
 

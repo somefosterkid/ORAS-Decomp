@@ -4,6 +4,7 @@
 #include "types.h"
 
 #include "Vec3.h"
+#include "MathTypes.h"
 struct H3dMaterialState;
 
 namespace gfl {
@@ -18,7 +19,7 @@ struct H3dModel {
     u32 m_dirtyFlags;            // +0xE4
     Vec3 m_posE8;                // +0xE8..+0xF3
     Vec3 m_translate;            // +0xF4..+0xFF
-    u8 m_pad100[0x30];
+    Mtx34 m_rotate;              // +0x100..+0x12F
     Vec3 m_scale;                // +0x130..+0x13B
     void* m_animMgr;             // +0x13C
 
@@ -37,6 +38,22 @@ struct H3dModel {
     void SetMatFieldE2(u32 matIdx, u8 val);
     u8 GetTevCombineAlpha(u32 matIdx, u32 stageIdx) const;
     void SetPosE8(const Vec3* v);
+    // the rotation of a 3x4 matrix (the translation column is zero)
+    void SetRotate(const Mtx34& m) {
+        m_rotate.m[0][0] = m.m[0][0];
+        m_rotate.m[0][1] = m.m[0][1];
+        m_rotate.m[0][2] = m.m[0][2];
+        m_rotate.m[0][3] = 0.0f;
+        m_rotate.m[1][0] = m.m[1][0];
+        m_rotate.m[1][1] = m.m[1][1];
+        m_rotate.m[1][2] = m.m[1][2];
+        m_rotate.m[1][3] = 0.0f;
+        m_rotate.m[2][0] = m.m[2][0];
+        m_rotate.m[2][1] = m.m[2][1];
+        m_rotate.m[2][2] = m.m[2][2];
+        m_rotate.m[2][3] = 0.0f;
+        m_dirtyFlags &= ~4;
+    }
 };
 }
 }
