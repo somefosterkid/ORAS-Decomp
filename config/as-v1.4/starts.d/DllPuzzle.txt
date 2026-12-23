@@ -2,9 +2,9 @@ DllPuzzle 00001468  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPuzzle 000039A0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPuzzle 00003EE0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPuzzle 0000419C  # scope g6t893 as:btail,prev,push or:btail,prev,push
-DllPuzzle 00004B30
-DllPuzzle 00004F44
-DllPuzzle 0000615C
+DllPuzzle 00004B30  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+DllPuzzle 00004F44  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+DllPuzzle 0000615C  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 DllPuzzle 00007434  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPuzzle 000078AC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllPuzzle 00007A0C  # scope g6t893 as:btail,prev,push or:btail,prev,push

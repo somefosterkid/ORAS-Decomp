@@ -1,2 +1,2 @@
-DllShinkaDemo 00001058
+DllShinkaDemo 00001058  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 DllShinkaDemo 00001FE8  # scope g6t893 as:btail,prev,push or:btail,prev,push
