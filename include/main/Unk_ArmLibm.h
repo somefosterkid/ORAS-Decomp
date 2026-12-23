@@ -22,8 +22,11 @@ union Unk_FloatWord {
     u32 bits;
 };
 
+// softfp-evidence: 0x004F3978 (x in r0:r1, result read from r0:r1)
 extern "C" __softfp double sub_main_00509F50(double x); // fabs
+// softfp-evidence: 0x004F3978 (x in r0:r1, result read from r0:r1)
 extern "C" __softfp double sub_main_00507014(double x); // atan
+// softfp-evidence: 0x004F3BB0 (vmov r0,s16 before the bl)
 extern "C" __softfp s32 sub_main_0018848C(f32 x); // classify (4: subnormal)
 extern "C" void sub_main_001884B8(void);          // raise underflow
 
