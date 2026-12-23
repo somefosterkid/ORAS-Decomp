@@ -32,7 +32,7 @@ struct Pane {
     u8 m_globalAlpha;    // +0xB5
     u8 m_flagB6;         // +0xB6
     u8 m_flag;           // +0xB7
-    void* m_ptrB8;       // +0xB8
+    char m_name[24];     // +0xB8
 
     virtual void Slot00();
     virtual void Slot04();
@@ -46,7 +46,7 @@ struct Pane {
     virtual u32 GetMaterialNum();                                     // +0x24
     virtual Material* GetMaterial(u32 idx);                           // +0x28
     virtual void Slot2C();
-    virtual void Slot30();
+    virtual Pane* FindPaneByName(const char* name, bool bRecursive); // +0x30
     virtual void Slot34();
     virtual void Slot38();
     virtual void CalculateMtx(void* drawInfo);                        // +0x3C
