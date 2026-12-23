@@ -18,19 +18,19 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    virtual void vf9(u32 a1, u32 a2, u32 a3) = 0;  // slot 9
+    virtual s32 vf9(void *dst, u32 size) = 0;  // slot 9, reads: the number of bytes read
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14() = 0;  // slot 14
     virtual void vf15() = 0;  // slot 15
-    virtual void vf16(u32 a1, u32 a2) = 0;  // slot 16
+    virtual void vf16(s32 offset, u32 origin) = 0;  // slot 16, seeks
     virtual void vf17();  // slot 17
     virtual void vf18();  // slot 18
     virtual void vf19() = 0;  // slot 19
     virtual void vf20() = 0;  // slot 20
-    virtual void vf21() = 0;  // slot 21
+    virtual s32 vf21() = 0;  // slot 21, the position
 };
 
 #endif
