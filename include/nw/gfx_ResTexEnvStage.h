@@ -6,7 +6,9 @@
 // One texture-combiner stage as 0x00324924 reads it (12 bytes): two packed words, one for RGB and one for
 // alpha (nibbles: 3 sources, 3 operands, combine, scale; bit 30: write the combiner buffer), then the
 // indices of the two constant colors.
-struct Unk_TexEnvStageWord {
+union Unk_TexEnvStageWord {
+    u32 raw;
+    struct {
     u32 source0 : 4;
     u32 source1 : 4;
     u32 source2 : 4;
@@ -16,6 +18,7 @@ struct Unk_TexEnvStageWord {
     u32 combine : 4;
     u32 scale : 2;
     u32 writeBuffer : 1;
+    };
 };
 
 struct Unk_TexEnvStage {
