@@ -63,7 +63,6 @@
 #include "Unk_main_vtable_005DBD40.h"
 #include "Unk_main_vtable_005DBD6C.h"
 #include "Unk_main_vtable_005DBD7C.h"
-#include "Unk_main_vtable_005DBDAC.h"
 #include "Unk_main_vtable_005DBDD0.h"
 #include "Unk_main_vtable_005DBDFC.h"
 #include "Unk_main_vtable_005DBEA4.h"
@@ -213,7 +212,6 @@ typedef ::Unk_main_vtable_005DBEB4 Drawer;
 typedef ::Unk_main_vtable_005DBEA4 Group;
 typedef ::Unk_main_vtable_005DBED8 Layout;
 typedef ::Unk_main_vtable_005DBFBC Picture;
-typedef ::Unk_main_vtable_005DBDAC ResourceAccessor;
 typedef ::Unk_main_vtable_005DC048 TextBox;
 typedef ::Unk_main_vtable_005DBF28 Window;
 }  // namespace lyt
