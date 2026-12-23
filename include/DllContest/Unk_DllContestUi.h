@@ -51,7 +51,8 @@ struct Unk_ContestUiPair {
 
 // Constant block at data_DllContest_00014000: the screen slot of each entry, then two word pairs.
 struct Unk_ContestSlotData {
-    u8 m_slot[0x2c];
+    u8 m_slot[0x24];
+    Unk_ContestUiPair m_all;  // +0x24, used when all four gauges are filled at once
     Unk_ContestUiPair m_up;
     Unk_ContestUiPair m_down;
 };
