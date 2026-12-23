@@ -3,6 +3,22 @@
 
 #include "types.h"
 
+#include "MathTypes.h"
+#include "Vec3.h"
+
+// the object at +0x134: slot 14 returns its position, slot 22 its matrix (both through a hidden pointer)
+class Unk_DllSparring_Mover_000092CC {
+public:
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void vf12(); virtual void vf13();
+    virtual Vec3Ret vf14();
+    virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18();
+    virtual void vf19(); virtual void vf20(); virtual void vf21();
+    virtual Mtx34 vf22();
+};
+
 // g6t272 typeclus.py: the argument class of 3 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 15900/0 92CC/0 155EC/0
 struct Unk_DllSparring_flow_000092CC_A0 {
@@ -45,8 +61,9 @@ struct Unk_DllSparring_flow_000092CC_A0 {
     f32 m_120;
     f32 m_124;
     f32 m_128;
-    s32 m_12c;
+    f32 m_12c;
     s32 m_130;
+    Unk_DllSparring_Mover_000092CC *m_134;
 };
 
 #endif

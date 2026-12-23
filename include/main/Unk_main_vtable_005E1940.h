@@ -105,6 +105,7 @@ public:
     void sub_00495ADC(u32 on);   // slot 14
     s32 sub_00495B54(s32 index);   // slot 36
     s32 sub_00495C58(s32 id, s32 nth);   // slot 33
+    s32 sub_00495DF0(s32 id);   // counts the records with this id
     s32 sub_004964EC(s32 id, s32 nth);   // slot 35
     Unk_main_005E1940_Device* GetDevice();
     void sub_00497610();
