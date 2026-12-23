@@ -12,6 +12,8 @@ struct SparringRect {
     u16 top;
     u16 right;
     u16 bottom;
+
+    __forceinline bool Contains(u16 x, u16 y) const { return left <= x && x <= right && top <= y && bottom >= y; }
 };
 
 // one row of the shot tables 0x18234 (normal) and 0x1833C (charged)
@@ -69,22 +71,30 @@ struct SparringInput {
     void *m_button;  // +0xC
     void *m_touch;   // +0x10
 
-    // 0: the area is touched, -1: not
-    __forceinline s32 TriggerIn(const SparringRect *rects) {
+    // number of the touched area, -1: none (the lists have one area)
+    __forceinline s32 TriggerIn(const SparringRect *const &rects) {
         if (sub_DllSparring_00000280(m_touch)) {
+            s32 i = 0;
             u16 x;
             u16 y;
             sub_DllSparring_00000288(m_touch, &x, &y);
-            if (rects->left <= x && x <= rects->right && rects->top <= y && rects->bottom >= y) return 0;
+            do {
+                if (rects[i].Contains(x, y)) return i;
+                i++;
+            } while (i < 1);
         }
         return -1;
     }
-    __forceinline s32 HoldIn(const SparringRect *rects) {
+    __forceinline s32 HoldIn(const SparringRect *const &rects) {
         if (sub_DllSparring_000002B8(m_touch)) {
+            s32 i = 0;
             u16 x;
             u16 y;
             sub_DllSparring_00000288(m_touch, &x, &y);
-            if (rects->left <= x && x <= rects->right && rects->top <= y && rects->bottom >= y) return 0;
+            do {
+                if (rects[i].Contains(x, y)) return i;
+                i++;
+            } while (i < 1);
         }
         return -1;
     }
@@ -125,7 +135,7 @@ struct SparringScreen {
     s32 m_a8;               // +0xA8
     SparringActor *m_actor;  // +0xAC
 
-    __forceinline void Play(s32 group, s32 anim) {
+    __forceinline void Play(const s32 &group, const s32 &anim) {
         sub_DllSparring_00000228(m_layout, group, anim, 0);
         sub_DllSparring_00000230(m_layout, group, anim, 1, 1);
     }
@@ -291,25 +301,14 @@ struct SparringMemberTable {
 };
 
 struct SparringDamageCount {
-    s32 m_0;
-    s32 m_4;
-    s32 m_8;
-    s32 m_c;
-    s32 m_10;
+    s32 m_count[5];
 
-    __forceinline s32 Total() const { return m_0 + m_4 + m_8 + m_c + m_10; }
-};
-
-struct SparringEffectQueue {
-    u8 unk_0[0x28];
-    u32 m_serial;  // +0x28, bits 8..15
-    u32 m_owner;   // +0x2C
-    u8 unk_30[0xB94];
-    SparringDamageCount m_damage[4];  // +0xBC4
-
-    __forceinline u32 NextId() {
-        m_serial = (m_serial + 0x100) & 0xff00;
-        return m_serial | m_owner;
+    __forceinline s32 Total() const {
+        s32 total = 0;
+        for (s32 i = 0; i < 5; i++) {
+            total += m_count[i];
+        }
+        return total;
     }
 };
 
@@ -329,6 +328,39 @@ struct SparringShotCmd {
     f32 m_scale;
     bool m_charged;
     s32 m_index;
+};
+
+struct SparringEffectQueue {
+    u8 unk_0[0x28];
+    u32 m_serial;  // +0x28, bits 8..15
+    u32 m_owner;   // +0x2C
+    u8 unk_30[0xB94];
+    SparringDamageCount m_damage[4];  // +0xBC4
+
+    __forceinline s32 TotalDamage(s32 index) const { return m_damage[index].Total(); }
+    __forceinline u32 NextId() {
+        m_serial = (m_serial + 0x100) & 0xff00;
+        return m_serial | m_owner;
+    }
+    __forceinline void Shoot(const Vec3 &from, const Vec3 &to, f32 time, f32 speed, f32 size, s32 power, s32 kind, s32 a, s32 effect,
+                             s32 b, f32 scale, bool charged, s32 index) {
+        SparringShotCmd cmd;
+        cmd.m_id = NextId();
+        cmd.m_from = from;
+        cmd.m_to = to;
+        cmd.m_1c = time;
+        cmd.m_speed = speed;
+        cmd.m_size = size;
+        cmd.m_power = power;
+        cmd.m_kind = kind;
+        cmd.m_30 = a;
+        cmd.m_effect = effect;
+        cmd.m_38 = b;
+        cmd.m_scale = scale;
+        cmd.m_charged = charged;
+        cmd.m_index = index;
+        sub_DllSparring_0000C260(this, 0, &cmd);
+    }
 };
 
 struct SparringResult {
@@ -403,11 +435,16 @@ struct SparringPlayState {
 
     __forceinline bool IsGuard() const {
         return (m_guardFrames != 0) | m_guardOn; }
-    __forceinline s32 Leave(s32 next, s32 result) {
+    __forceinline s32 Leave(const s32 &next, const s32 &result) {
         m_8 = 0xD;
         sub_DllSparring_000002B0(next, 0, 8, 0);
         m_c = next;
         return result;
+    }
+    __forceinline void SetRecoil(s32 frames, f32 speed, s32 back) {
+        m_recoilFrames = frames;
+        m_recoilBack = back;
+        m_recoilSpeed = speed;
     }
     __forceinline bool IsStrong() const { return m_charged || m_rapid; }
 };
