@@ -2,6 +2,7 @@
 #define UNK_MAIN_SMALL_00353EDC_H
 
 #include "types.h"
+#include "MathTypes.h"
 #include "HeapNew.h"
 
 // small accessor-like functions of code.bin 0x00353EDC..0x0037B9E4 and the
@@ -178,7 +179,11 @@ struct Unk_main_PairQueue {
     u32 *m_a;
     u32 *m_b;
     Unk_main_Parent *m_0c;
-    u8 m_unk10[0xd40 - 0x10];
+    u8 m_unk10[0x540 - 0x10];
+    Mtx44 m_540;  // three matrices the drawing functions set together (code.bin 0x00383608)
+    Mtx44 m_580;
+    Mtx44 m_5c0;
+    u8 m_unk600[0xd40 - 0x600];
     s16 m_d40;
     s16 m_d42;
     s16 m_d44;
