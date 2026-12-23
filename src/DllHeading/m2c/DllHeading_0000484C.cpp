@@ -98,10 +98,10 @@ extern "C" void sub_DllHeading_0000484C(s32 arg0, s32 arg1) {
     u8 *temp_r4;
 
     temp_r4 = (u8 *) (arg0 + (arg1 * 0x34));
-    temp_r5 = sub_DllHeading_000003B0(M2C_FIELD(temp_r4, s32 *, 0x10));
-    sub_DllHeading_000005B0(0, temp_r5, sub_DllHeading_000003B8(M2C_FIELD(temp_r4, s32 *, 0x10)), 0, 0);
+    temp_r5 = sub_DllHeading_000003B0(M2C_FIELD(temp_r4, const void **, 0x10));
+    sub_DllHeading_000005B0(0, temp_r5, sub_DllHeading_000003B8(M2C_FIELD(temp_r4, const void **, 0x10)), 0, 0);
     if (sub_DllHeading_000005B8(M2C_FIELD(temp_r4, s32 *, 0xC), 0xC) != 0) {
-        sub_DllHeading_00000368(M2C_FIELD(temp_r4, s32 *, 0xC), 0xC, 0);
-        sub_DllHeading_00000370(M2C_FIELD(temp_r4, s32 *, 0xC), 0);
+        sub_DllHeading_00000368(M2C_FIELD(temp_r4, Unk_DllHeading_2434_Model **, 0xC), 0xC, 0);
+        sub_DllHeading_00000370(M2C_FIELD(temp_r4, Unk_DllHeading_2434_Model **, 0xC), 0);
     }
 }
