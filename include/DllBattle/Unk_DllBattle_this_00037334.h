@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLBATTLE_THIS_00037334_H
 
 #include "types.h"
+#include "Vec3.h"
+#include "main/Unk_main_0037858C.h"
 
 // module DllBattle; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   00037334 00037418
@@ -12,7 +14,11 @@ public:
     u8 m_4;  // 2 fn
     u8 unk_5[0x3];
     void *m_8;  // 2 fn
-    u8 unk_C[0x1a4];
+    u8 unk_C[0x90];
+    Unk_main_0037858C m_9c;  // +0x9c: built by 0x0037858C (a camera)
+    Vec3 m_14c;
+    Vec3 m_158;
+    u8 unk_164[0x4c];
     f32 m_1B0;  // 1 fn
     f32 m_1B4;  // 1 fn
     f32 m_1B8;  // 1 fn
