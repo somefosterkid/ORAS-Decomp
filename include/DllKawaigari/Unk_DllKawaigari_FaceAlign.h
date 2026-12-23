@@ -2,14 +2,10 @@
 #define DLLKAWAIGARI_UNK_DLLKAWAIGARI_FACEALIGN_H
 
 #include "types.h"
+#include "DllKawaigari/Unk_DllKawaigari_PointFit_00009290.h"  // Unk_DllKawaigari_Point16
 
 // The types around DllKawaigari 0x000088A8 (face part alignment), 0x00022160 (warp) and 0x00002D90 (search).
 // Names are guesses from the use.
-
-struct Unk_DllKawaigari_Point16 {
-    s16 x;
-    s16 y;
-};
 
 struct Unk_DllKawaigari_Point32 {
     s32 x;
