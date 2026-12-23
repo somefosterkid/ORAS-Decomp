@@ -8,6 +8,7 @@
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
 class Unk_main_vtable_005E1930;
+struct Unk_DList;
 // the two objects the destructor deletes through their vtable (class unknown; only the virtual destructor is seen)
 class Unk_main_005DCF34_Owned {
 public:
@@ -35,10 +36,16 @@ struct Unk_main_vtable_005DCF34 {
     Unk_main_005DCF34_Owned* m_24;   // +0x24 [ldr,str] deleted by the destructor
     Unk_main_vtable_005E1930 *m_28;   // +0x28 [ldr]  // fieldinfer: was u32, 1 fn (asm)
     u32 m_2c;   // +0x2c [ldr]
-    u16 m_30;   // +0x30 [ldr,ldrsh,strh,strhlt]
-    u16 m_32;   // +0x32 [strh,strhgt]
+    union {
+        struct {
+            u16 m_30;   // +0x30 [ldr,ldrsh,strh,strhlt]
+            u16 m_32;   // +0x32 [strh,strhgt]
+        };
+        u32 m_30pair;   // the two as one word: the line size (0x00340E18)
+    };
     u8 m_34;   // +0x34 [ldrb,strb]
     u8 unk_35[0x3];
+    Unk_DList *m_38;  // +0x38 [ldr] the list that 0x00340E18 appends to
 };
 
 #endif
