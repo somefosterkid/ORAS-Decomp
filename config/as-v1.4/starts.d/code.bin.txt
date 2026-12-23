@@ -682,6 +682,7 @@ code.bin 00301FDC  # scope g6t893 as:call,prev or:call,prev
 code.bin 0030253C  # scope g6t893 as:btail,prev or:btail,prev
 code.bin 00302A38  # scope g6t893 as:call,prev or:call,prev
 code.bin 00302EF4 thumb  # g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
+code.bin 00302F08  # scope g6t893 as:call,push or:call,push
 code.bin 00302F9C  # scope g6t893 as:call,prev,push or:call,prev,push
 code.bin 00303AF4 thumb  # scope g6t228: Thumb code (Thumb push/bx lr encodings; ARM decoding fails)
 code.bin 00303DA4 thumb  # scope g6t893 as:call,push or:call,push; g6t228: Thumb code (push/bl Thumb encodings)
@@ -742,6 +743,7 @@ code.bin 00342F4C  # scope g6t893 as:prev,push or:prev,push
 code.bin 00343C94  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 code.bin 00344898  # scope g6t893 as:btail,call,mparent,prev,push or:btail,call,mparent,prev,push
 code.bin 00345B98  # scope g6t893 as:call,prev,push or:call,prev,push
+code.bin 00346310  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push
 code.bin 003477A4
 code.bin 0034A078  # scope: own entry/return, checked on the Rev 2 bytes
 code.bin 0034A180  # scope: own entry/return, checked on the Rev 2 bytes
