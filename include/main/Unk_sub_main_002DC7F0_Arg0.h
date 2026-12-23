@@ -11,4 +11,6 @@ struct Unk_sub_main_002DC7F0_Arg0 {
     f32 m_5c;
 };
 
+extern "C" Unk_sub_main_002DC7F0_Arg0 *sub_main_002DC7F0(Unk_sub_main_002DC7F0_Arg0 *arg0);
+
 #endif
