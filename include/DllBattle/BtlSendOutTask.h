@@ -12,6 +12,7 @@ struct BtlTaskMgr {
     Unk_DllBattle_vtable_000E57E0 *m_view;
     u32 m_4[14];  // +0x4: the task system the static module's add/delete functions take
     s32 m_count;  // +0x3c
+    u8 m_busy;    // +0x40: the scene start waits until it is 0
 };
 
 // Every task's work record starts with its view and its list.
@@ -25,6 +26,15 @@ struct BtlTask {
     BtlTaskWork *m_work;  // +0x10
 };
 
+// The scene loader at view +0x444: its request is done when m_8 is 0.
+struct BtlSceneRequest {
+    u8 unk_0[8];
+    void *m_8;
+};
+struct BtlSceneLoader {
+    u8 unk_0[0xc];
+    BtlSceneRequest *m_c;
+};
 // What the send-out scene is started with (copied to the stack by each step).
 struct BtlSendOutParam {
     u8 m_pos[8];                      // five places, 0xff = empty
@@ -150,7 +160,7 @@ struct BtlSoundConst {
 struct BtlSendOutStatic {
     u8 unk_0[0x64];
     s32 m_64;
-    s32 m_guard[4];
+    s32 m_guard[6];  // [4], [5]: sub_DllBattle_00090310
 };
 
 // The ball model in a trainer's hand (constructor sub_DllBattle_00063B34).

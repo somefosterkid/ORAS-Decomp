@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "Unk_main_small_00353EDC.h"
+#include "DllPoke3Select/Poke3SelectScene.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_00007988_Poly {
@@ -45,12 +46,11 @@ public:
     virtual void vf12(u32 a1);
     virtual void vf13(u32 a1);
     virtual void vf14();
-    u8 m_unk7C[0x88 - 0x7c];
+    Poke3SelectViewInfo *m_7c;
+    u8 unk_80[8];
     Unk_DllPoke3SelectVtable_00007988_Poly *m_88;
-    u8 unk_8C[0xc];
-    void *m_98;  // +0x98, classgrow: game access sites
-    void *m_9c;  // +0x9c, classgrow: game access sites
-    void *m_a0;  // +0xa0, classgrow: game access sites
+    Poke3SelectModel *m_8c[5];  // +0x8c: the three balls and two more models
+    Poke3SelectMotion *m_a0;  // +0xa0: the balls' motions
     Unk_DllPoke3SelectVtable_00007988_Poly *m_a4;
     Unk_DllPoke3SelectVtable_00007988_Poly *m_a8;
     u32 m_ac;  // +0xac, classgrow: game access sites
