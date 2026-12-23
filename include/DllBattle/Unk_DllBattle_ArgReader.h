@@ -1,9 +1,11 @@
 #ifndef DLLBATTLE_UNK_ARGREADER_H
 #define DLLBATTLE_UNK_ARGREADER_H
 
+#include <stddef.h>
 #include "types.h"
 #include "DllBattle/BtlXform.h"
 #include "DllBattle/BtlLeafMisc.h"
+#include "DllBattle/BtlEffObj.h"
 
 // Script argument stream: sub_003C4Exx/4Fxx read typed values out of it.
 struct Unk_DllBattle_ArgReader;
@@ -31,8 +33,11 @@ struct Unk_DllBattle_FxTarget {
 struct Unk_DllBattle_FxObj;
 struct Unk_DllBattle_Gfx;
 
+extern "C" void *sub_DllBattle_000001E8(u32 size, void *heap);
+
 // one 0x14-byte part of an FxLink (built by the array constructor sub_DllBattle_00002168, g6t999)
 struct Unk_DllBattle_FxLinkPart {
+    Unk_DllBattle_FxLinkPart();     // DllBattle:00002168
     u32 m_0;
     u32 m_4;
     u32 m_8;
@@ -42,6 +47,9 @@ struct Unk_DllBattle_FxLinkPart {
 
 // the 0xb0-byte link object FxObj::m_418[] points to (built in 0x000817CC; released with sub_DllBattle_000648E8)
 struct Unk_DllBattle_FxLink {
+    Unk_DllBattle_FxLink() : m_4(0xFFFF), m_8(0) { m_ac = -1; }
+    static void *operator new(size_t size, Unk_DllBattle_Gfx *gfx) throw() { return sub_DllBattle_000001E8(size, gfx); }
+
     Unk_DllBattle_FxObj* m_0;
     u32 m_4;
     void* m_8;
@@ -164,13 +172,13 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual void vf17();
+    virtual void vf17(const Unk_DllBattle_EffRot* rot, int flag);
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void vf23(float scale);
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
@@ -223,6 +231,7 @@ struct Unk_DllBattle_FxEntity {
 Unk_DllBattle_FxEntity* f_DllBattle_00074614(Unk_DllBattle_FxObj* o, u32 id);
 void f_DllBattle_0005D04C(void* host, Unk_DllBattle_FxEntity* e, const float* pos, float* v, s32 range);
 s32 f_DllBattle_0005BA64(Unk_DllBattle_FxObj* o, u32 a);
+void f_DllBattle_0005AA20(Unk_DllBattle_FxObj* o, u32 id, u32 a, const float* off, float* pos, float* scale, Unk_DllBattle_EffRot* rot, u32 flags, u32 b);
 
 struct Unk_DllBattle_ArgReader {
     void argFlag(Unk_DllBattle_FxObj* o);
@@ -239,6 +248,7 @@ struct Unk_DllBattle_ArgReader {
     void argAddPos(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
     void argFxFloat(Unk_DllBattle_FxObj* o);
     void argFxFlag2(Unk_DllBattle_FxObj* o);
+    void argAttach(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
 };
 
 #endif

@@ -5,10 +5,31 @@
 #include "main/Unk_Obj17C.h"
 
 struct Unk_main_vtable_005DDF40;
+struct Unk_Env_00488A38;
+struct Unk_Gfx_00488A38;
+struct Unk_Rec8_00396570;
 
 // The class, its functions and names are guesses.
 struct Unk_main_vtable_005DDFFC {
     virtual ~Unk_main_vtable_005DDFFC();
+    // slots 2..18, typed from the calls of code.bin 0x00488A38 (slots 4 and 18); the others are placeholders
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(const Unk_Env_00488A38 *env, Unk_Gfx_00488A38 *gfx, u32 res, u32 a4, Unk_Rec8_00396570 *rec);
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18(u32 a1);
     void sub_0039AED4();
     void sub_0039B9CC();
     u8 unk_4[0x1c];

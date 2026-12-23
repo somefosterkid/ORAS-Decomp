@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "iface/Unk_iface_xy_system_sequence_ICommand.h"
+#include "DllSequence/Unk_SeqModelLoad.h"
 
 
 // module DllSequence; vtable of 12 slots
@@ -24,7 +25,10 @@ public:
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u32 m_2c;  // +0x2c, 1 fn
     u32 m_30;  // +0x30, 1 fn
-    u8 unk_34[0x70];
+    u8 unk_34[0x4];
+    u32 m_38[3];  // file numbers of the models
+    Unk_SeqModelLoad m_44[3];
+    Unk_main_0049A658_Model *m_98[3];
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 1 fn

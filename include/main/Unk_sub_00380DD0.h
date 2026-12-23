@@ -59,7 +59,9 @@ struct Unk_sub_00380DD0_Nibbles {
     u8 m_1;
     u8 m_2;
     u8 m_3;
-    u8 unk_4[4];
+    u8 m_4;  // used in m_8[2] of stages 1..4 only: two one-bit switches
+    u8 m_5;
+    u8 unk_6[2];
 };
 
 struct Unk_sub_00380DD0_Stage {
@@ -69,9 +71,7 @@ struct Unk_sub_00380DD0_Stage {
     u8 m_3;
     u8 unk_4[4];
     Unk_sub_00380DD0_Nibbles m_8[3];
-    u8 m_20;
-    u8 m_21;
-    u8 unk_22[2];
+    u8 unk_20[4];
 };
 
 class Unk_sub_00380DD0 {

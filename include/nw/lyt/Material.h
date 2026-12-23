@@ -101,7 +101,7 @@ struct Material {
     virtual AnimLink* FindAnimLink2(void* res);      // +0x1C
     virtual void SetAnimationEnable(void* anim, bool enable);      // +0x20
     virtual void SetAnimationEnableByRes(void* res, bool enable);  // +0x24
-    virtual void Slot28(void* drawer, u32 a, u32 b, u32 c);        // +0x28 (0x1220-byte draw setup)
+    virtual void Slot28(void* drawer, u32 a, u32 b);               // +0x28 (0x1220-byte draw setup)
 
     void InitFields();
     void ReserveMem(u8 texMapNum, u8 texSrtNum, u8 texCoordGenNum, u8 tevStageNum, bool alphaCompare, bool blendMode);

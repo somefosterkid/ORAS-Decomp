@@ -49,6 +49,11 @@ public:
 
     // the builder's description: grow on demand, or allocate every list once with these capacities
     struct Description {
+        // the defaults sub_main_00382794 starts from; it overwrites every field but m_Max08
+        Description()
+            : m_IsFixedSizeMemory(true), m_Max04(0), m_Max08(0), m_Max0C(0), m_Max10(0), m_Max14(0), m_Max18(0),
+              m_Max1C(0), m_Max20(0), m_Max24(0), m_Max28(0), m_Max2C(0), m_Max30(0), m_Max34(0), m_Max38(0),
+              m_Max3C(0) {}
         bool m_IsFixedSizeMemory;   // +0x00
         s32 m_Max04;                // +0x04
         s32 m_Max08;                // +0x08

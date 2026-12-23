@@ -1,11 +1,16 @@
 #ifndef DLLSEQUENCE_UNK_SEQSLOT_H
 #define DLLSEQUENCE_UNK_SEQSLOT_H
 
+#include "Vec3.h"
 #include "types.h"
 
-// The object a slot plays with (+0xc of the slot). Only the offset is the game's.
+// The object a slot plays with (+0xc of the slot). Only the offsets are the game's.
 struct Unk_SeqSlotObj {
-    u8 pad_0[0x3ec];
+    u8 pad_0[0x228];
+    Vec3 m_228;
+    u8 pad_234[0x24c - 0x234];
+    Vec3 m_24c;
+    u8 pad_258[0x3ec - 0x258];
     u32 m_3ec;
 };
 

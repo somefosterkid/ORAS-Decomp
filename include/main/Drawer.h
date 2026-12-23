@@ -4,11 +4,11 @@
 #include "types.h"
 
 
+namespace nw {
+namespace lyt {
 struct DrawerState;
 struct Vec2f;
 
-namespace nw {
-namespace lyt {
 struct Drawer {
     u8 m_pad0[0x80];
     DrawerState* m_state; // +0x80

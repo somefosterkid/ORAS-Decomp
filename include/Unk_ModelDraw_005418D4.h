@@ -14,7 +14,10 @@ struct Unk_DrawQueue_005418D4;   // the queue 0x00541498 appends to
 
 struct Unk_DrawView_005418D4 {
     u8 unk_000[0x148];
-    f32 m_148[3][4];             // +0x148, the view matrix
+    union {
+        f32 m_148[3][4];         // +0x148, the view matrix
+        Mtx34 m_View;            // +0x148, the same matrix as the matrix library takes it
+    };
     u8 unk_178[0x30];
     f32 m_1a8[4][4];             // +0x1a8, the projection matrix
 };

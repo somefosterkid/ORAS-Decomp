@@ -3,37 +3,42 @@
 #include "types.h"
 #include "Vec3.h"
 
-// an owned part: deleted through its virtual destructor (vtable slot 1, the deleting destructor)
-class Unk_SBPart {
-public:
-    virtual ~Unk_SBPart();
-};
+#include <stddef.h>
 
+class Unk_SBPiece;
+class Unk_main_Heap;
+extern "C" void *sub_DllUSSecretBase_000001C8(u32 size, Unk_main_Heap *heap);
+
+// one cell of the secret base grid; its parts are deleted through their virtual destructor
 class Unk_DllUSSecretBase_vtable_00012494 {
 public:
-    Unk_DllUSSecretBase_vtable_00012494();  // a constructor, DllUSSecretBase:00001694: it reads nothing but this (ctors.csv)
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllUSSecretBase_000001C8(size, heap); }
+    Unk_DllUSSecretBase_vtable_00012494() {}
+    Unk_DllUSSecretBase_vtable_00012494(u8 state) : m_04(state), m_08(0) {
+        m_0c.Set(0.0f, 0.0f, 0.0f);
+        m_18.Set(0.0f, 0.0f, 0.0f);
+        m_24.Set(0.0f, 0.0f, 0.0f);
+        m_30 = 0;
+        m_32 = 0;
+        m_34 = 0;
+        m_38 = 0;
+        m_48 = 0;
+        Unk_SBPiece **p = m_3c;
+        for (u32 i = 0; i < 3; i++) *p++ = 0;
+    }
     virtual ~Unk_DllUSSecretBase_vtable_00012494();
     void clear();   // DllUSSecretBase:0x81C8: deletes the parts, resets the state (the destructor's body)
-    u8 m_4;  // typeinfer: +0x4, 1 fn
-    u8 unk_5[0x3];
-    u32 m_8;
-    Vec3 m_c;
-    f32 m_18;  // fieldinfer: +0x18, 1 fn (asm)
-    f32 m_1c;  // fieldinfer: +0x1c, 1 fn (asm)
-    f32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
-    u8 unk_24[0xc];
+    u8 m_04;
+    u32 m_08;
+    Vec3 m_0c;
+    Vec3 m_18;
+    Vec3 m_24;
     u16 m_30;
     u16 m_32;
-    Unk_SBPart *m_34;
-    Unk_SBPart *m_38;
-    Unk_SBPart *m_3c[3];
+    Unk_SBPiece *m_34;
+    Unk_SBPiece *m_38;
+    Unk_SBPiece *m_3c[3];
     u32 m_48;
-    u8 unk_4C[0x50];
-    void *m_9c;  // fieldinfer: +0x9c, 5 fn (asm)
-    u32 m_a0;  // typeinfer: +0xa0, 1 fn
-    u32 m_a4;  // typeinfer: +0xa4, 1 fn
-    u32 m_a8;  // typeinfer: +0xa8, 1 fn
-    u8 unk_AC[0xc];
 };
 
 #endif

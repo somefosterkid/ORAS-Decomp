@@ -104,7 +104,7 @@ class ResourceAccessor {
 public:
     virtual void Slot00();
     virtual void Slot04();
-    virtual void Slot08();
+    virtual const void* GetResource(u32 resType, const char* name, u32* pSize); // +0x08
     virtual void Slot0C();
     virtual TextureInfo GetTexture(const char *name);  // +0x10
 };

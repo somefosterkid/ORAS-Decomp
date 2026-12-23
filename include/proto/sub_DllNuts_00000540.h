@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllNuts_00000540(s32 a0);
+extern "C" s32 sub_DllNuts_00000540(void *a0);
 
 #endif

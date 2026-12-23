@@ -14,11 +14,19 @@ struct Unk_DllSangoZukan_GridPane {
     u8 unk_48[0x6f];
     u8 m_flags;
 
+    const Vec3 &GetTranslate() const { return m_translate; }
+    void SetVisible(bool on) { m_flags = (m_flags & 0xfe) | (on ? 1 : 0); }
     void SetTranslate(f32 x, f32 y, f32 z) {
         m_translate.x = x;
         m_translate.y = y;
         m_translate.z = z;
         m_flags &= ~0x30;
+    }
+    void MoveTo(const Vec3 &at) {
+        m_translate.x = at.x;
+        m_translate.y = at.y;
+        m_translate.z = at.z;
+        m_flags &= 0xcf;
     }
     void SetScale(f32 x, f32 y) {
         m_scaleX = x;

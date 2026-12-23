@@ -55,6 +55,7 @@ struct MaterialColorData {
     u32 m_Specular0;           // +0xbc
     u32 m_Specular1;           // +0xc0
     u32 m_ConstantWords[6];    // +0xc4: m_Constants packed to 8-bit RGBA
+    u32 m_DC;
 };
 
 // one 8-bit channel times another, as the hardware's 10-bit fraction: (2a + 1)(2b + 1) / 1024
