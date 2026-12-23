@@ -13,3 +13,5 @@ _ZTV16Unk_Vec3StepperF = DllBattle:0x000E61C8
 _ZTV23Unk_Vec3FloatTrackBase = DllBattle:0x000E61F4
 g_DllBattle_104AC8 = DllBattle:0x00104AC8
 _ZTV13BtlFloatTrack = DllBattle:0x000E60BC
+__cxa_guard_acquire = DllBattle:0x00000B60
+__cxa_guard_release = DllBattle:0x00000B68
