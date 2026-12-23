@@ -1451,8 +1451,9 @@ void sub_003B82E0(u8 *a0)
 //! 0x003B8330 sub_003B8330
 extern "C" void sub_003B8330(void *a0)
 {
-    *(u8 **)a0 = data_005DE9BC;
-    sub_003BD3B0(a0, data_005DE9BC);
+    u8 *self = static_cast<u8 *>(a0);
+    *(u8 **)self = data_005DE9BC;
+    sub_003BD3B0(self, data_005DE9BC);
 }
 
 //! 0x003B8344 sub_003B8344
