@@ -33,6 +33,9 @@ struct Unk_DllBattle_LayoutTable {
 template <int N, int M>
 __forceinline void Unk_DllBattle_SetPanes(Unk_0014D580 *const &ctrl, const Unk_DllBattle_LayoutTable<N, M> &table);
 
+extern "C" void sub_DllBattle_00000858(void *dst, u32 size);
+extern "C" void sub_DllBattle_000016B8(Unk_main_LytUtil *self, Unk_0014D580 *ctrl, u32 n, u32 g, u32 id);
+extern "C" void sub_DllBattle_00057E3C(Unk_DllBattle_vtable_000E5E8C *self, u32 handle);
 extern "C" void sub_DllBattle_00000190(void);
 extern "C" void *sub_DllBattle_00000200(void);
 extern "C" u32 sub_DllBattle_00000B70(void *mgr, Unk_DllBattle_vtable_000E5E8C_Part *part, Unk_main_vtable_005DD6F8 *arc,

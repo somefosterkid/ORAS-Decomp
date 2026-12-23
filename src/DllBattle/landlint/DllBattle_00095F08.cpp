@@ -8,7 +8,7 @@ typedef unsigned long long u64;
 
 
 extern "C" s32 sub_DllBattle_00001B90(void* p);
-extern "C" s32 sub_DllBattle_00001DA0(Unk_DllBattle_vtable_000E5B5C_Poly *, s8);
+extern "C" s32 sub_DllBattle_00001DA0(Unk_main_Sheet0034CE9C *, s8);
 extern "C" s32 sub_DllBattle_00095F30(u8 *);
 
 
