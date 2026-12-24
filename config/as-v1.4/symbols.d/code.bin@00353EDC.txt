@@ -14,6 +14,7 @@ _ZN34Unk_DllPuzzle_vtable_0000F500_PairD2Ev = code.bin:0x00365CF8
 _ZN15Unk_Field75Sink6AcceptEj = code.bin:0x00366D34
 _Z12sub_00370A48j = code.bin:0x00370A48
 _ZN19Unk_main_Pair371E20D1Ev = code.bin:0x00371E20
+_ZN16Unk_sub_00374E7CD1Ev = code.bin:0x00374EE0
 _ZN17Unk_main_0037858CC1Ev = code.bin:0x0037858C
 _ZN17Unk_DllField_BaseD1Ev = code.bin:0x0037865C
 _ZN17Unk_DllField_BaseD2Ev = code.bin:0x0037865C

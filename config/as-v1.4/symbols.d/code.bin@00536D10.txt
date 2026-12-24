@@ -1,4 +1,10 @@
 # code.bin@00536D10: names for match.py (tools/g6/symbols.py add)
 _ZN12Unk_RingBodyC1Ev = code.bin:0x0053FEC0
 _ZN2nw2ut14AllocMoveArrayI18SortingMaterialKeyED1Ev = code.bin:0x00540CB8
+_ZN31Unk_main_vtable_005DC360_Base8CD0Ev = code.bin:0x0054ABE0
+_ZN31Unk_main_vtable_005DC360_Base8CD1Ev = code.bin:0x0054ABF0
+_ZN31Unk_main_vtable_005DC360_Base40D0Ev = code.bin:0x0054AC64
+_ZN31Unk_main_vtable_005DC360_Base40D1Ev = code.bin:0x0054AC74
+_ZN4__rw9__rb_treeIxxNS_7__identIxxEESt4lessIxESaIxEE5eraseENS_14__rw_tree_iterIxiPxRxNS_17__rw_rb_tree_nodeIS5_xxS2_EEEE = code.bin:0x0055A590
+_ZN4__rw9__rb_treeIxxNS_7__identIxxEESt4lessIxESaIxEE8_C_eraseEPNS_17__rw_rb_tree_nodeIS5_xxS2_EE = code.bin:0x0055AD40
 __aeabi_f2ulz = code.bin:0x00579798

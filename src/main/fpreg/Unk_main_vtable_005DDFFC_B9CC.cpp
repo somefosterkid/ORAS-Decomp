@@ -5,8 +5,8 @@
 //! 0x0039B9CC Unk_main_vtable_005DDFFC::sub_0039B9CC
 void Unk_main_vtable_005DDFFC::sub_0039B9CC() {
     u32 kind = 7;
-    m_20 = 0;
-    m_24 = -1;
+    m_20.m_file = 0;
+    m_20.m_index = -1;
     m_28 = 0;
     m_2c = 0;
     m_68 = 0;
@@ -21,9 +21,9 @@ void Unk_main_vtable_005DDFFC::sub_0039B9CC() {
     m_f4 = 0.0f;
     m_f8 = 0.0f;
     m_fc = 0.0f;
-    m_130 = 0.0f;
-    m_134 = 0.0f;
-    m_138 = 0.0f;
+    m_130.x = 0.0f;
+    m_130.y = 0.0f;
+    m_130.z = 0.0f;
     m_13c = 0;
     m_140 = 0;
     m_144 = 0;
@@ -34,7 +34,7 @@ void Unk_main_vtable_005DDFFC::sub_0039B9CC() {
     m_158 = 0;
     m_15c = 1;
     {
-        Unk_Mtx34* d = &m_84;
+        Unk_Mtx34* d = reinterpret_cast<Unk_Mtx34*>(&m_block84);
         const Unk_Mtx34* src = sub_0017A428();
         *d = *src;
     }
