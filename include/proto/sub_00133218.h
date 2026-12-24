@@ -5,7 +5,8 @@
 #define INCLUDE_PROTO_SUB_00133218_H
 
 #include "types.h"
+#include "TimeSpan.h"
 
-void sub_00133218(s64 ns);
+void sub_00133218(TimeSpan span);
 
 #endif
