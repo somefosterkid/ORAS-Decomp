@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DEC34_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005DEB68.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DEC34_Poly {
@@ -29,7 +30,7 @@ struct Unk_main_vtable_005DEC34_Poly {
 // module code.bin; vtable of 24 slots
 // RTTI: pead::ExpHeap
 //   base pead::Heap at +0x0 (Unk_main_vtable_005DEB68)
-class Unk_main_vtable_005DEC34 {
+class Unk_main_vtable_005DEC34 : public Unk_main_vtable_005DEB68 {
 public:
     virtual ~Unk_main_vtable_005DEC34();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
@@ -54,19 +55,8 @@ public:
     virtual void vf21();  // slot 21
     virtual void vf22(u32 a1);  // slot 22 (parameters: lower bound from code)
     virtual void vf23();  // slot 23
-    u32 m_4;  // +0x4, classgrow: game access sites
-    u32 m_8;  // fieldinfer: +0x8, 1 fn (asm)
-    u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
-    u8 unk_10[0x8];
-    void *m_18;  // +0x18, 5 fn  // fieldinfer: was u32, 5 fn (asm)
-    u32 m_1c;  // +0x1c, 5 fn
-    Unk_main_vtable_005DEC34_Poly *m_20;  // +0x20, 2 fn, slots called 0x1c,0x20,0x24,0x44
-    u8 unk_24[0x1c];
-    u32 m_40;  // +0x40, 1 fn
-    u8 unk_44[0x4];
-    u32 m_48;  // +0x48, 1 fn
-    s8 m_4c;  // +0x4c, 4 fn
-    u8 unk_4D[0x1f];
+    // members up to +0x58 are those of pead::Heap (the base)
+    u8 unk_58[0x14];
     u32 m_6c;  // +0x6c, 9 fn
     u8 m_70;  // +0x70, 3 fn
     u8 unk_71[0x3];
