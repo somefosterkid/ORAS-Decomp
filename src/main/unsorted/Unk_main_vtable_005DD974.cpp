@@ -1,5 +1,6 @@
 #include "Unk_main_vtable_005DD974.h"
 
+//! 0x00371B18 _ZN24Unk_main_vtable_005DD974D0Ev
 //! 0x00371B2C Unk_main_vtable_005DD974D1Ev
 Unk_main_vtable_005DD974::~Unk_main_vtable_005DD974() {
     sub_0018014C(&m_8, 0);
