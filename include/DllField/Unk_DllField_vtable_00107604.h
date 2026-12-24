@@ -2,10 +2,9 @@
 #define DLLFIELD_UNK_DLLFIELD_VTABLE_00107604_H
 
 #include "types.h"
+#include "Vec3.h"
 
 // Names are guesses; only the offsets and vtable slots are the game's.
-struct Vec3;
-
 struct Unk_DllField_TypeInfo {
     const Unk_DllField_TypeInfo* m_parent;
 };
@@ -51,7 +50,7 @@ struct Unk_DllField_Base {
 // RTTI one; today that header derives from the hand-made Unk_main_vtable_00394884).
 // Own members: the game's accesses to the one object of sub_DllField_000263D8 #1 (20 DllField functions, layoutunify
 // cluster), a member only where 2+ functions agree on width and int/float; single-user offsets stay in the pads
-// (+0xb0 u32, +0xb8 u32, +0xdc f32, +0xfc f32, +0x100 f32, +0x108 f32, +0x10c u32, +0x110 f32, +0x130..+0x13c u32).
+// (+0xb0 u32, +0xb8 u32, +0x130..+0x13c u32).
 // Highest access +0x140; no allocation site names the size.
 struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     virtual ~Unk_DllField_vtable_00107604();
@@ -63,35 +62,25 @@ struct Unk_DllField_vtable_00107604 : Unk_DllField_Base {
     virtual void vf27();  // slot 27 (typeinfer: vtable of 28 slots in the binary)
 
     u8 m_unkb0[0xc];
-    f32 m_bc;    // 3 functions
-    f32 m_c0;    // 2
-    f32 m_c4;    // 3
-    f32 m_c8;    // 2
-    f32 m_cc;    // 4
-    f32 m_d0;    // 2
-    f32 m_d4;    // 2
-    f32 m_d8;    // 2
-    f32 m_dc;
-    f32 m_e0;    // 9
+    // current view, computed by DllField:0x000893AC from the camera's position and target
+    Vec3 m_bc;   // target - m_c8
+    Vec3 m_c8;   // the point the view is relative to (893AC subtracts it from position and target)
+    Vec3 m_d4;   // angles in degrees: asin(-dir.y), atan2(-dir.x, dir.z), 0
+    f32 m_e0;    // distance position..target, at least 0.01
     u32 m_e4;    // 2
     u8 m_e8;     // 2
     u8 m_unke9[0x7];
     void* m_f0;  // 5: dereferenced by the game
     u32 m_f4;    // 2
     f32 m_f8;    // 2
-    f32 m_fc;
-    f32 m_100;
-    f32 m_104;   // 2
-    f32 m_108;
-    f32 m_10c;
-    f32 m_110;
-    f32 m_114;
-    f32 m_118;
-    f32 m_11c;   // 2
-    f32 m_120;   // 2
-    f32 m_124;   // 2
-    f32 m_128;   // 2
-    f32 m_12c;   // 2
+    // the view to move to, same fields as +0xbc..+0xe0 (29194 copies them; 891D0 fills them from a parameter record)
+    Vec3 m_fc;
+    Vec3 m_108;
+    Vec3 m_114;
+    f32 m_120;   // distance
+    f32 m_124;   // field of view in radians (891D0: degrees * 0.0174533)
+    f32 m_128;   // near clip
+    f32 m_12c;   // far clip
     u32 m_130;
     u32 m_134;
     u32 m_138;

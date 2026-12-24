@@ -29,7 +29,9 @@ struct Unk_main_flow_003A84CC_A0 {
     const Vec3 *m_ac;                        // next translation target
     const Vec3 *m_b0;                        // current translation target
     Unk_main_flow_003A84CC_A0 *m_b4;         // parent
-    u8 m_pad1[0xE];
+    u8 m_pad1[0x4];
+    const Vec4 *m_bc;                        // rest rotation (quaternion), 0x003BD9C0
+    u8 m_pad3[0x6];
     u8 m_c6;                                 // child count of the run that starts here
     u8 m_c7;                                 // the scale is animated
     union {
