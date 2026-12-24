@@ -77,7 +77,10 @@ struct Pane : PaneNode { // links at +0x04
     u8 m_globalAlpha;    // +0xB5
     u8 m_flagB6;         // +0xB6
     u8 m_flag;           // +0xB7 (PaneFlag; bits 4 and 5: PaneMtxKind)
-    char m_name[24];     // +0xB8
+    union {
+        char m_name[24];  // +0xB8
+        u32 m_nameTag;    // the first word, as the ByTag lookups compare it
+    };
 
     virtual void Slot00();
     virtual void Slot04();
@@ -90,17 +93,18 @@ struct Pane : PaneNode { // links at +0x04
     virtual void SetColorElementImpl(u32 idx, u8 val);                // +0x20
     virtual u32 GetMaterialNum();                                     // +0x24
     virtual Material* GetMaterial(u32 idx);                           // +0x28
-    virtual void Slot2C();
-    virtual Pane* FindPaneByName(const char* name, bool bRecursive); // +0x30
-    virtual void Slot34();
-    virtual void Slot38();
+    virtual Pane* FindPaneByName(const char* name, bool bRecursive);  // +0x2C (0x00322668)
+    // the two "ByTag" lookups compare one word of the name / material id (names guessed)
+    virtual Pane* FindPaneByTag(const u32* tag, bool bRecursive);             // +0x30 (0x003229D8)
+    virtual Material* FindMaterialByName(const char* name, bool bRecursive);  // +0x34 (0x0032276C)
+    virtual Material* FindMaterialByTag(const u32* tag, bool bRecursive);     // +0x38 (0x00322AEC)
     virtual void CalculateMtx(void* drawInfo);                        // +0x3C
     virtual void Slot40();
     virtual void BindAnimation(void* anim, bool bRecur, bool bDis);   // +0x44
     virtual void Slot48();
     virtual void UnbindAnimation(void* anim, bool bRecur);            // +0x4C
     virtual void Slot50();
-    virtual void Slot54();
+    virtual void UnbindAnimationSelf(void* anim);                     // +0x54
     virtual void Slot58();
     virtual void Slot5C();
     virtual void SetAnimationEnable(void* anim, bool en, bool bRec);  // +0x60
