@@ -15,7 +15,7 @@ struct Unk_DllField_vtable_00106CE0 : public Unk_main_vtable_005DCCE8, public Un
     virtual void vf12(u32 a1);
     virtual void vf13(u32 a1);
     virtual void vf14(u32 a1, u32 a2);
-    virtual void vf15(u32 a1);
+    virtual bool vf3(s32 id);  // slot 15: the UIInputListener override
 
     u8 m_78;   // +0x78 [ldrb,strb]
     u8 m_79;   // +0x79 [ldrb,strb]

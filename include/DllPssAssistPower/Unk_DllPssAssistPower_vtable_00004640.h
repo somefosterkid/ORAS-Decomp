@@ -53,7 +53,7 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17
     virtual void vf18(u32 a1, u32 a2, u32 a3);  // slot 18 (parameters: lower bound from code)
-    virtual void vf19();  // slot 19
+    virtual bool vf0(s32 id);  // slot 19: the UITouchBarListener override (DllPssAssistPower:0x00002DFC)
     u32 m_80;  // +0x80, 1 fn
     u8 unk_84[0x4];
     Unk_main_sub_00120D7C *m_88;  // +0x88, 2 fn
