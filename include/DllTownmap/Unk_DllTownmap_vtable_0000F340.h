@@ -8,12 +8,12 @@
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F150.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F518.h"
-#include "DllTownmap/Unk_DllTownmap_vtable_0000F52C.h"
+#include "DllTownmap/Unk_DllTownmap_View94.h"
+#include "main/Unk_main_PlainOwners.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F340_Poly {
-    virtual void vf0(u32 a1, u32 a2);
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllTownmap_vtable_0000F340_Poly();  // slots 0,1
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -95,7 +95,7 @@ public:
     u8 unk_59E[0xa];
     Unk_DllTownmap_vtable_0000F340_Poly *m_5a8;  // +0x5a8, 1 fn, slots called 0x0
     Unk_DllTownmap_SpotListener *m_5ac;  // +0x5ac, 2 fn
-    Unk_DllTownmap_vtable_0000F52C_View94 *m_5b0;  // +0x5b0, 3 fn, slots called 0x4
+    Unk_DllTownmap_vtable_0000F340_Poly *m_5b0;  // +0x5b0, 3 fn, slots called 0x4
 };
 
 // 32-bit layout: at least 0x5b4 bytes (highest member seen); allocation sites disagree or are absent
