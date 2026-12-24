@@ -28,6 +28,8 @@ struct Unk_ContestStepEntry {
     u32 m_flags;
     u8 m_C;
     u8 unk_D[3];
+
+    static bool Test(u32 flags, const u32& bit) { return (flags & bit) != 0; }
 };
 
 // The table of values the step task's owner keeps at +0xCF4; one word per entry index from +0x2C.
@@ -41,6 +43,8 @@ struct Unk_ContestStepOwner {
     u8 m_CE9[5];    // entry indices in play order
     u8 unk_CEE[6];
     Unk_ContestStepValues* m_CF4;
+
+    u8 GetOrder(u32 n) const { return m_CE9[n]; }
 };
 
 // One 24-byte record per contestant in the table at +0x78.
@@ -68,6 +72,14 @@ struct Unk_ContestStepWait {
         m_frame++;
         return false;
     }
+};
+
+// A set of entry flag bits, built once and tested against each entry (the game keeps it in a register per loop).
+struct Unk_ContestFlagMask {
+    u32 m_bits;
+
+    Unk_ContestFlagMask(u32 bits) : m_bits(bits) {}
+    bool Any(u32 flags) const { return (flags & m_bits) != 0; }
 };
 
 struct Unk_ContestStepTask {
@@ -100,4 +112,14 @@ struct Unk_ContestStepTask {
     void* m_7C;
     Unk_ContestStepTarget* m_80;
     Unk_ContestStepFlags* m_84;
+
+    void SetStep(const s32& step) { m_step = step; }
+    void SetStarted(const u32& started) { m_58 = started; }
+    void StartWait(u32 limit) {
+        Unk_ContestStepWait wait;
+        wait.Start(limit);
+        m_wait = wait;
+    }
+    u32 GetEntryIndex(u32 i) const { return m_68->GetOrder(m_first + i); }
+    const Unk_ContestStepEntry& GetEntry(u32 index) const { return m_74[index]; }
 };
