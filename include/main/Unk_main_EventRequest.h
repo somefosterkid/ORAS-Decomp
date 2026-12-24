@@ -46,6 +46,11 @@ struct Unk_main_EventWorld {
     u8 unk_1E8[8];
     Unk_main_EventScreen *m_1f0;
 };
+// what the context's +0x4c points to: only the value handed back on close is known
+struct Unk_main_EventTask {
+    u8 unk_00[0x74];
+    s32 m_74;
+};
 struct Unk_main_EventContext {
     u8 unk_00[0x14];
     void *m_14;
@@ -53,6 +58,7 @@ struct Unk_main_EventContext {
     Unk_main_EventWorld *m_1c;
     u8 unk_20[0x28];
     void *m_48;
+    Unk_main_EventTask *m_4c;
 };
 
 // events built by constructors that are not inline (sizes from the allocations)
