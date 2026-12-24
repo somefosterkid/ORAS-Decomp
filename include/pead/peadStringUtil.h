@@ -50,7 +50,10 @@ public:
     }
     __forceinline const T& at(s32 index) const {
         s32 length = calcLength();
-        return index >= 0 && index <= length ? mStringTop[index] : data_005BFF38;
+        if (index < 0 || index > length) {
+            return data_005BFF38;
+        }
+        return mStringTop[index];
     }
 
 protected:
