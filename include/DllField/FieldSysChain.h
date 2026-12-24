@@ -31,7 +31,10 @@ class FieldMgrAA0 {
 public:
     u8 m_unk00[0xE8];
     u8 m_e8;
-    u8 m_unkE9[0x34C - 0xE9];
+    u8 m_unkE9[0xF4 - 0xE9];
+    u32 m_f4;
+    f32 m_f8;
+    u8 m_unkFC[0x34C - 0xFC];
     u32 m_34c;
 };
 

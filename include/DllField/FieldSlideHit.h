@@ -3,6 +3,8 @@
 #include "types.h"
 #include "Vec3.h"
 
+class FieldMgr100;
+
 // what a move ended on; copied whole (0x38 bytes)
 struct FieldSlideHit {
     u8 m_0;                  // +0x00: direction code of the way taken
@@ -27,7 +29,9 @@ struct FieldSlideOwnerData {
     u32 m_7c;                // +0x7C
 };
 struct FieldSlideOwner {
-    u8 m_0[0x10C];
+    u8 m_0[0x100];
+    FieldMgr100 *m_100;          // +0x100
+    u8 m_104[0x10C - 0x104];
     FieldSlideOwnerData *m_10c;  // +0x10C
 };
 
