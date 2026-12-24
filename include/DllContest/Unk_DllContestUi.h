@@ -49,12 +49,18 @@ struct Unk_ContestUiPair {
     u32 b;
 };
 
-// Constant block at data_DllContest_00014000: the screen slot of each entry, then two word pairs.
+// Step function of the points display: a member function of the appeal screen (contest::AppealUi).
+class Unk_DllContestVtable_000152D0;
+typedef void (Unk_DllContestVtable_000152D0::*Unk_ContestUiStep)();
+
+// Constant block at data_DllContest_00014000: the screen slot of each entry, then the step functions.
 struct Unk_ContestSlotData {
     u8 m_slot[0x24];
     Unk_ContestUiPair m_all;  // +0x24, used when all four gauges are filled at once
     Unk_ContestUiPair m_up;
     Unk_ContestUiPair m_down;
+    Unk_ContestUiStep m_step3c;
+    Unk_ContestUiStep m_none;  // +0x44, no step function (the constructor's value)
 };
 extern const Unk_ContestSlotData data_DllContest_00014000;
 
