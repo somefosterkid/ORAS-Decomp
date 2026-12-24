@@ -2,18 +2,25 @@
 #define UNK_MAIN_VTABLE_005DC704_H
 
 #include "types.h"
-#include "Unk_DestructibleMember.h"
+
+// The member at +4: its destructor ends in an empty inline call, so the player's destructor keeps its own vtable
+// store also where it is inlined into a derived destructor (003346EC, 00336240). Name and type are not known.
+struct Unk_SoundPlayerMember {
+    u8 m_0;
+    void Finalize() {}
+    ~Unk_SoundPlayerMember() { Finalize(); }
+};
 
 class Unk_main_vtable_005DC704 {
 public:
-    virtual ~Unk_main_vtable_005DC704();
+    virtual ~Unk_main_vtable_005DC704() {}
     virtual void vf2();  // resets the state
     virtual void vf3();  // slot 3, code.bin:00170484 (rev2)
     virtual void vf4();  // slot 4, the pure stub code.bin:001048D6 in the game
     virtual void vf5();  // slot 5, the pure stub (slot 6 too: its derived classes disagree on vf6's parameters)
     virtual void vf6(bool state) = 0;  // slot 6, code.bin:001048D6 (typeinfer: g6t788)
 
-    Unk_DestructibleMember m_4;  // a member with a destructor: the D2 stores the vtable (the game's 003347A4 does)
+    Unk_SoundPlayerMember m_4;  // +0x4
     u8 m_unk5[7];
     u8 m_c;
     u8 m_d;
