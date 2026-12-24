@@ -9,8 +9,15 @@
 // module DllReport; vtable of 17 slots
 // RTTI: app::report::MainSystem
 //   base ...::PGLConnectorListener at +0x0
+// what the report Proc is started with: its parent heap at +4
+struct Unk_DllReportProcParam {
+    u32 m_0;
+    Unk_main_Heap *m_4;
+};
+
 class Unk_DllReportVtable_000041EC {
 public:
+    Unk_DllReportVtable_000041EC(Unk_DllReportProcParam *param);  // DllReport:00002450
     virtual void vf0();  // slot 0
     virtual void vf1(u32 a1, u32 a2, u32 a3);  // slot 1 (parameters: lower bound from code)
     virtual void vf2();  // slot 2
