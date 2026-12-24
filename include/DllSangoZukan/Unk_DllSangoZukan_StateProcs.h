@@ -92,11 +92,16 @@ struct Unk_DllSangoZukan_Param0000AAA0 {
     Unk_DllSangoZukan_ProcC4 *m_14;
 };
 
+// the message data and the index of the text it shows
+struct Unk_DllSangoZukan_TextSource {
+    Unk_DllSangoZukan_Text *m_0;
+    u8 unk_4[0x24];
+    u32 m_28;
+};
+
 struct Unk_DllSangoZukan_Proc0000AAA0 : Unk_DllSangoZukan_vtable_000310E0_Poly {
     u8 unk_8[0x10];
-    Unk_DllSangoZukan_Text *m_18;
-    u8 unk_1c[0x24];
-    u32 m_40;
+    Unk_DllSangoZukan_TextSource m_18;
     u8 unk_44[0x54];
 };
 

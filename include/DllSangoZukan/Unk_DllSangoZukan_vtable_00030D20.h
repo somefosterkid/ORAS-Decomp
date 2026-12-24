@@ -9,19 +9,18 @@ struct Unk_DllSangoZukan_ListenerC;
 struct Unk_DllSangoZukan_ListenerB;
 
 extern "C" void *sub_DllSangoZukan_00000210(u32 size, Unk_main_Heap *heap);
-extern "C" void *sub_DllSangoZukan_00000DA0(void *storage, u8 *work, u32 arg);  // the base constructor
 extern "C" void sub_DllSangoZukan_00000DA8(Unk_DllSangoZukan_vtable_00030D20 *self, Unk_DllSangoZukan_ListenerC *listener);
 extern "C" void sub_DllSangoZukan_00000DB0(Unk_DllSangoZukan_vtable_00030D20 *self, Unk_DllSangoZukan_ListenerB *listener);
 
-// the 0x74-byte primary base (constructor code.bin 0x0033D5BC)
-struct Unk_DllSangoZukan_ViewBase {
-    Unk_DllSangoZukan_ViewBase() {}  // the storage is initialised by sub_DllSangoZukan_00000DA0 before this
+// the 0x74-byte primary base, named after its constructor: the import stub 0x00000DA0 of code.bin 0x0033D5BC
+struct Unk_f_DllSangoZukan_00000DA0 {
+    Unk_f_DllSangoZukan_00000DA0(u8 *work, u32 arg);
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual ~Unk_DllSangoZukan_ViewBase();  // slots 5,6
+    virtual ~Unk_f_DllSangoZukan_00000DA0();  // slots 5,6
     virtual void vf7();
     virtual void vf8();  // slot 8: per frame update
     virtual void vf9();
@@ -85,15 +84,15 @@ struct Unk_DllSangoZukan_Vec12 {
 
 extern const Unk_DllSangoZukan_Vec12 data_DllSangoZukan_00000064;
 
-class Unk_DllSangoZukan_vtable_00030D20 : public Unk_DllSangoZukan_ViewBase, public Unk_DllSangoZukan_ListenerB, public Unk_DllSangoZukan_ListenerC {
+class Unk_DllSangoZukan_vtable_00030D20 : public Unk_f_DllSangoZukan_00000DA0, public Unk_DllSangoZukan_ListenerB, public Unk_DllSangoZukan_ListenerC {
 public:
-    Unk_DllSangoZukan_vtable_00030D20(u8 *work)
-        : Unk_DllSangoZukan_ListenerC(work), m_d0(0),
+    Unk_DllSangoZukan_vtable_00030D20(u8 *work, u32 arg)
+        : Unk_f_DllSangoZukan_00000DA0(work, arg), Unk_DllSangoZukan_ListenerC(work), m_d0(0),
           m_d4(data_DllSangoZukan_00000064), m_e0(0), m_e4(0), m_e8(0), m_ec(0) {
         sub_DllSangoZukan_00000DA8(this, this);
         sub_DllSangoZukan_00000DB0(this, this);
     }
-    static void *operator new(size_t, void *storage) { return storage; }
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllSangoZukan_00000210(size, heap); }
     virtual void vf7();  // slot 7
     virtual ~Unk_DllSangoZukan_vtable_00030D20();
     Unk_DllSangoZukan_Member90 m_90;
