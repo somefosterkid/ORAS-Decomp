@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllBox_00000180(s32 a0);
+extern "C" s32 sub_DllBox_00000180(void *a0);
 
 #endif

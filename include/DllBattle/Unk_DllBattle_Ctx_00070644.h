@@ -123,6 +123,8 @@ private:
 struct Unk_DllBattle_Data_001092B0_00070644 {
     u8 m_00[0x54];
     s32 m_54;
+    u8 pad_58[0x4];
+    s32 m_5c;  // +0x5c, landlint_m2c owner fold
 };
 extern "C" Unk_DllBattle_Data_001092B0_00070644 data_DllBattle_001092B0;
 

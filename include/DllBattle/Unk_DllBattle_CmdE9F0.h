@@ -28,8 +28,14 @@ struct Unk_DllBattle_E9F0Self {
 };
 
 struct Unk_DllBattle_E9F0Work {
-    u8 unk_0[0x30];
+    u8 unk_0[0x1];
+    s8 m_1;  // +0x1, landlint_m2c owner fold
+    u8 unk_2[0x2e];
     u32 m_30;
+    u8 pad_34[0x20];
+    s32 m_54;  // +0x54, landlint_m2c owner fold
+    s32 m_58;  // +0x58, landlint_m2c owner fold
+    s32 m_5c;  // +0x5c, landlint_m2c owner fold
 };
 
 extern "C" Unk_DllBattle_E9F0Work data_DllBattle_001092B0;
