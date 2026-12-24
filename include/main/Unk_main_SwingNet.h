@@ -30,6 +30,17 @@ struct Unk_main_SwingArray {
         }
         return m_data[index];
     }
+
+    // The same access with the storage read into a local first: 0x003CD3BC matches only with this one, 0x003CCE6C
+    // only with At().
+    __forceinline T &operator[](s32 index)
+    {
+        if (index < 0 || index >= m_size) {
+            sub_00126174(0, 0, 0);
+        }
+        T *data = m_data;
+        return data[index];
+    }
 };
 
 // The constants of one node; 0x003CD3BC gives a node the entry of its place in the chain.
@@ -134,19 +145,55 @@ struct Unk_main_SwingStep {
     Vec3Val m_wind;
 };
 
-// The joint table of the model's resource.
+extern "C" u32 sub_main_002FF220(const char *text);
+extern "C" s32 sub_main_004B9FBC(const u32 *dic, const char *name, u32 length);
+
+// The joint table of the model's resource, read through small handles that hold one pointer (the game keeps the
+// table's address in a register before it calls the length of the name).
 struct Unk_main_SwingJoint {
     const char *m_name;
     u16 m_parent;         // 0xFFFF: none
     u8 m_6[0x64 - 0x6];
 };
-struct Unk_main_SwingJointDic {
-    Unk_main_SwingJoint *m_joints;
-    u32 m_4;
+struct Unk_main_SwingJointTable {
+    const Unk_main_SwingJoint *m_joints;
+    u32 m_dic;            // start of the name dictionary
+
+    __forceinline s32 FindJoint(const char *name) const
+    {
+        s32 joint = sub_main_004B9FBC(&m_dic, name, sub_main_002FF220(name));
+        if (joint == 0xFFFF) {
+            joint = -1;
+        }
+        return joint;
+    }
+};
+struct Unk_main_SwingJointRef {
+    const Unk_main_SwingJoint *m_joint;
+
+    __forceinline Unk_main_SwingJointRef(const Unk_main_SwingJoint *joint) : m_joint(joint) {}
+    __forceinline s32 GetParent() const
+    {
+        s32 parent = m_joint->m_parent;
+        if (parent == 0xFFFF) {
+            parent = -1;
+        }
+        return parent;
+    }
+};
+struct Unk_main_SwingSkeletonRef {
+    const Unk_main_SwingJointTable *m_table;
+
+    __forceinline Unk_main_SwingSkeletonRef(const Unk_main_SwingJointTable *table) : m_table(table) {}
+    __forceinline Unk_main_SwingJointRef GetJoint(s32 index) const
+    {
+        return Unk_main_SwingJointRef(&m_table->m_joints[index]);
+    }
+    __forceinline s32 FindJoint(const char *name) const { return m_table->FindJoint(name); }
 };
 struct Unk_main_SwingModelRes {
     u8 m_0[0x70];
-    Unk_main_SwingJointDic m_70;
+    Unk_main_SwingJointTable m_70;
 };
 struct Unk_main_SwingModel {
     u8 m_0[0x28];
@@ -166,6 +213,15 @@ struct Unk_main_SwingOwner {
     Unk_main_SwingArray<Unk_main_SwingJointChild> m_children;
     Unk_main_SwingNet *m_net;
     u8 m_18;
+
+    inline s32 FindJoint(const char *name) const
+    {
+        return Unk_main_SwingSkeletonRef(&m_model->m_res->m_70).FindJoint(name);
+    }
+    inline s32 GetParentJoint(s32 joint) const
+    {
+        return Unk_main_SwingSkeletonRef(&m_model->m_res->m_70).GetJoint(joint).GetParent();
+    }
 };
 
 #endif
