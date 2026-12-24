@@ -126,10 +126,12 @@ struct ResAnimGroupData {
     s32 m_TargetType;            // +0x0c: 1 = the group a skeletal model sizes
     s32 m_MemberCount;           // +0x10
     s32 m_MembersDicOffset;      // +0x14: dictionary of ResAnimGroupMemberData
-    u8 m_Pad18[8];
+    s32 m_BlendOperationCount;   // +0x18
+    s32 m_BlendOperationsOffset; // +0x1c: the kind of each operation (AnimBlendOperationType, s32 each)
     s32 m_EvaluationTiming;      // +0x20: the low byte says in which update the group is evaluated
     ResDicData *MembersDic() { return ResOffset<ResDicData>(&m_MembersDicOffset); }
     s32 EvaluationTiming() const { return m_EvaluationTiming; }
+    const s32 *BlendOperations() { return ResOffset<const s32>(&m_BlendOperationsOffset); }
 };
 struct ResAnimGroupMemberData {
     u32 m_00;
