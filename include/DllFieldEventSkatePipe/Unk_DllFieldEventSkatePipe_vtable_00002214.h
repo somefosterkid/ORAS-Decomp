@@ -11,12 +11,13 @@
 //   base ...::EventForceMovingFloor at +0x0
 class Unk_DllFieldEventSkatePipe_vtable_00002214 : public Unk_iface_field_EventForceMovingFloor {
 public:
+    __forceinline Unk_DllFieldEventSkatePipe_vtable_00002214(void *heap) : Unk_iface_field_EventForceMovingFloor(heap), m_30(0), m_34(0), m_3c(9), m_44(0) {}
     virtual ~Unk_DllFieldEventSkatePipe_vtable_00002214();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6();  // slot 6
+    virtual bool vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     u8 m_30;  // +0x30, 1 fn
