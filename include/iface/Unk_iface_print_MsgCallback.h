@@ -7,7 +7,7 @@
 
 class Unk_iface_print_MsgCallback {
 public:
-    virtual void vf0(); // slot 0
+    virtual u32 OnMessage(s32 message);  // slot 0
 };
 
 #endif
