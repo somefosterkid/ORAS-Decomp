@@ -13,12 +13,16 @@ extern "C" void sub_main_001452B4(Mtx34 *dst, const Mtx34 *src);  // out-of-line
 // a 3x4 matrix copied through the out-of-line routine
 struct Unk_CopiedMtx34 : public Mtx34 {
     Unk_CopiedMtx34() {}
+    Unk_CopiedMtx34(const Mtx34 &other) { sub_main_001452B4(this, &other); }
     Unk_CopiedMtx34(const Unk_CopiedMtx34 &other) { sub_main_001452B4(this, &other); }
     Unk_CopiedMtx34 &operator=(const Unk_CopiedMtx34 &other) { sub_main_001452B4(this, &other); return *this; }
 };
 
 // one joint's local transform (the 0x40-byte layout of nw::gfx::CalculatedTransform)
 struct Unk_PoseTransform {
+    Unk_PoseTransform() {}
+    // copied by assignment: 0x002FD268 moves the scale with ldm/stm also into its temporary
+    Unk_PoseTransform(const Unk_PoseTransform &o) { *this = o; }
     // code.bin 0x002F6678 destroys the elements one by one (an empty body, the loop stays)
     ~Unk_PoseTransform() {}
     Unk_CopiedMtx34 m_Matrix;   // +0x00
