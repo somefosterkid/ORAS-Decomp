@@ -24,23 +24,6 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    u8 unk_9C[0x2];
-    u8 m_9e;  // +0x9e, classgrow: game access sites
-    u8 unk_9F[0xd];
-    u32 m_ac;  // +0xac, item id
-    u8 unk_B0[0xc];
-    u32 m_bc;  // +0xbc, classgrow: game access sites
-    u32 m_c0;  // +0xc0, classgrow: game access sites
-    f32 m_c4;  // +0xc4, classgrow: game access sites
-    f32 m_c8;  // +0xc8, classgrow: game access sites
-    f32 m_cc;  // +0xcc, classgrow: game access sites
-    f32 m_d0;  // +0xd0, classgrow: game access sites
-    f32 m_d4;  // +0xd4, classgrow: game access sites
-    f32 m_d8;  // +0xd8, classgrow: game access sites
-    f32 m_dc;  // fieldinfer: +0xdc, 1 fn (asm)
-    f32 m_e0;  // fieldinfer: +0xe0, 1 fn (asm)
-    f32 m_e4;  // +0xe4, classgrow: game access sites
-    u8 unk_E8[0x2c];
     Unk_sub_main_00335374 m_member114;   // +0x114
     u8 unk_115[0x1c97];
     Unk_sub_main_00332F4C m_member1dac;  // +0x1dac
