@@ -44,9 +44,7 @@ struct Unk_DllField_vtable_00106CE0 {
     u8 unk_7B[0x1];
     f32 m_7c;  // +0x7c, classgrow: game access sites
     void* m_80;   // +0x80 [ldr]
-    void* m_84;   // +0x84 [ldr]
-    void *m_88;  // +0x88, classgrow: game access sites
-    u8 unk_8C[0x4];
+    struct Unk_DllField_Zone7* m_zones[3];  // +0x84
     void* m_90;   // +0x90 [ldr,str]
     void* m_94;   // +0x94 [ldr]
     f32 m_98;  // +0x98, classgrow: game access sites
