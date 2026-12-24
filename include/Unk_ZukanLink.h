@@ -10,7 +10,8 @@ class Unk_main_vtable_005DE89C;
 struct Unk_ZukanLinkTarget {
     u8 unk_0[0x31];
     u8 m_mode;  // +0x31
-    u8 unk_32[0x22];
+    u8 unk_32[0x1e];
+    void *m_50;  // +0x50: the screen's resource file
     void *m_54;  // +0x54
 };
 
@@ -86,10 +87,17 @@ struct Unk_ZukanLinkEntries {
     const Unk_ZukanLinkEntry &Current() const { return m_1c[m_b84]; }
 };
 
+struct ZukanModeScreen;
+
 struct Unk_ZukanLink {
-    u8 unk_0[0x1C];
+    void *m_0;  // +0x0: passed to the list cursor constructor
+    u8 unk_4[0x4];
+    void *m_8;  // +0x8: message archive of the list screen
+    u8 unk_c[0x10];
     Unk_ZukanLinkTarget* m_target;  // +0x1c
-    u8 unk_20[0x14];
+    u8 unk_20[0xc];
+    ZukanModeScreen *m_2c;  // +0x2c: the window
+    u8 unk_30[0x4];
     Unk_ZukanLinkList* m_34;  // +0x34
     Unk_ZukanLinkIcons* m_38;  // +0x38
     Unk_ZukanLinkData* m_3c;  // +0x3c
