@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DDBF8_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DDBF8_H
 
@@ -14,11 +14,11 @@ public:
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, 1 fn
-    u32 m_14;  // +0x14, 1 fn
+    s32 m_14;  // +0x14, entry count
     u32 m_18;  // +0x18, 1 fn
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
-    void * m_24;  // +0x24, 1 fn
+    void ** m_24;  // +0x24, entries
     u32 m_28;  // +0x28, 1 fn
 };
 
