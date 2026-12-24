@@ -1334,7 +1334,7 @@ DllBattle,00001C68,code.bin,0044EC64,0044EE60,sub_0044EE60,anon,moved
 DllBattle,00001C70,code.bin,003C4D04,003C4FC4,sub_main_003C4FC4,anon,moved
 DllBattle,00001C78,code.bin,004D27AC,004D29A8,sub_main_004D29A8,anon,moved
 DllBattle,00001C80,code.bin,0013899C,00138F88,sub_00138F88,anon,moved
-DllBattle,00001C88,code.bin,0039C150,0039C3DC,sub_0039C3DC,anon,moved
+DllBattle,00001C88,code.bin,0039C150,0039C3DC,_Z12sub_0039C3DCP18Unk_0039C3DC_Ownerf,anon,moved
 DllBattle,00001C90,code.bin,00457910,00457B0C,sub_00457B0C,anon,moved
 DllBattle,00001C98,code.bin,00476A0C,00476C08,sub_main_00476C08,anon,moved
 DllBattle,00001CA0,code.bin,0044C5FC,0044C7F8,sub_0044C7F8,anon,moved
@@ -14427,7 +14427,7 @@ DllSequence,00000508,code.bin,001383B0,0013899C,sub_0013899C,anon,moved
 DllSequence,00000510,code.bin,002FF10C,002FF2F8,sub_002FF2F8,anon,moved
 DllSequence,00000518,code.bin,0047F368,0047F564,sub_0047F564,anon,moved
 DllSequence,00000520,code.bin,003964E8,00396774,_ZN3gfl3grp3g3d8H3dModel8SetScaleEPK4Vec3,anon,moved
-DllSequence,00000528,code.bin,0039C150,0039C3DC,sub_0039C3DC,anon,moved
+DllSequence,00000528,code.bin,0039C150,0039C3DC,_Z12sub_0039C3DCP18Unk_0039C3DC_Ownerf,anon,moved
 DllSequence,00000530,code.bin,0044C93C,0044CB38,sub_main_0044CB38,anon,moved
 DllSequence,00000538,code.bin,0011EF4C,0011F074,sub_0011F074,anon,moved
 DllSequence,00000540,code.bin,0011EB78,0011EC58,sub_0011EC58,anon,moved
