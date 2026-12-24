@@ -135,6 +135,21 @@ public:
     PositionRecord m_c;
 };
 
+class GridVector : public GridBase {
+public:
+    GridVector(PositionContext ctx, const PositionRecord &rec);         // DllField 0x00086AF4
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+};
+
 class GridRail : public GridBase {
 public:
     GridRail(PositionContext ctx, const PositionRecord &rec);           // DllField 0x00091614

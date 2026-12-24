@@ -7,7 +7,7 @@
 
 class Unk_iface_gflnet_boss_BossEventListener {
 public:
-    virtual void vf0(); // slot 0
+    virtual void vf0(s32 a1, s32 a2); // slot 0 (slot unknown: the one signature DllHologramMail:0x0000D2E8 needs)
     virtual void vf1(); // slot 1
     virtual void vf2(); // slot 2
     virtual void vf3(); // slot 3

@@ -125,7 +125,9 @@ struct Unk_FSSysB {
 struct Unk_FSRec18 {
     u8 m_pad0[6];
     u8 m_b6;           // +0x06
-    u8 m_pad7[0x16 - 7];
+    u8 m_pad7[0x14 - 7];
+    u8 m_b14;          // +0x14, bit 0 read by DllField:0x0004DE14
+    u8 m_pad15;
     u16 m_h16;         // +0x16
 };
 
