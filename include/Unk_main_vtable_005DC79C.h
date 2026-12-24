@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC79C_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DC704.h"
+#include "Unk_main_vtable_005DC67C.h"
+#include "Unk_SoundThread_PlayerCallback.h"
 
 
 class Unk_main_struct_00187D20;
@@ -14,29 +17,19 @@ class Unk_main_struct_00187D20;
 //   base ...::PlayerCallback at +0x50
 // secondary vptr at +0x44 (vtable code.bin:005DC5E0, 3 slots)
 // secondary vptr at +0x50 (vtable code.bin:005DC5F4, 5 slots)
-class Unk_main_vtable_005DC79C {
+class Unk_main_vtable_005DC79C : public Unk_main_vtable_005DC704, public Unk_main_vtable_005DC67C,
+                                 public Unk_SoundThread_PlayerCallback {
 public:
     virtual ~Unk_main_vtable_005DC79C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
+    virtual void vf6(bool state);  // slot 6
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x4];
-    u8 m_c;  // +0xc, 4 fn
-    u8 m_d;  // +0xd, 3 fn
-    u8 m_e;  // +0xe, 2 fn
-    u8 m_f;  // +0xf, 1 fn
-    u8 unk_10[0x34];
-    u32 m_44;  // +0x44, 2 fn
-    u8 unk_48[0x8];
-    u32 m_50;  // +0x50, 2 fn
-    u8 unk_54[0x8];
     u8 m_5c;  // +0x5c, 1 fn
     u8 unk_5D[0x3];
     f32 m_60;  // +0x60, 1 fn

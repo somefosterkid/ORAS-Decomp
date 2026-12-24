@@ -115,10 +115,6 @@ Unk_main_vtable_005DC5AC::~Unk_main_vtable_005DC5AC() { m_4 = 0; }
 //! code.bin:0x00331490 Unk_main_vtable_005DC62CD0Ev
 Unk_main_vtable_005DC62C::~Unk_main_vtable_005DC62C() {}
 
-//! code.bin:0x003347A4 Unk_main_vtable_005DC704D2Ev
-//! code.bin:0x00334794 Unk_main_vtable_005DC704D0Ev
-Unk_main_vtable_005DC704::~Unk_main_vtable_005DC704() {}
-
 //! code.bin:0x003372D8 Unk_main_vtable_005DC980D2Ev
 //! code.bin:0x003372C8 Unk_main_vtable_005DC980D0Ev
 Unk_main_vtable_005DC980::~Unk_main_vtable_005DC980() {}
