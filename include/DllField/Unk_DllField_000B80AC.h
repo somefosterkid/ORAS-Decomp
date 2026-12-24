@@ -9,7 +9,8 @@ public:
     virtual Unk_Key16_0016BD7C v0();
     virtual Unk_Key16_0016BD7C v4(u32 index);
     virtual u32 v8();
-    virtual void vC();
+    bool Has(u32 index) { return index < v8(); }
+    virtual u32 vC();
     virtual void v10();
     virtual void v14();
     virtual void v18();
