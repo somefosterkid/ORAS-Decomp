@@ -3,10 +3,10 @@
 
 #include "types.h"
 #include "MathTypes.h"
+#include "Unk_Entry3BE.h"
 #include "main/Unk_main_flow_Motion.h"
 
 class Unk_main_flow_003A84CC_A0;
-struct Unk_Entry3BE;                     // one deferred call (Unk_ModelNode3AF.h)
 
 // the object at +0x5C (sub_main_003BF9BC): its owner, key count and on flag
 struct Unk_main_flow_Morph {
@@ -80,9 +80,10 @@ struct Unk_main_flow_003AD7E4_A0 {
         Mtx34 m_8c;
         Vec4 m_8cr[3];
     };
-    u32 m_bc;
+    Unk_Owner3BE *m_bc;
     u32 m_c0;
-    u32 m_c4;
+    u8 m_c4;
+    u8 m_c5[3];
     union {
         struct {
             f32 m_c8;
