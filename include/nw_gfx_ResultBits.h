@@ -7,7 +7,8 @@ namespace nw { namespace gfx {
 struct EvaluatorResult {
     EvaluatorResult() : code(0) { }
     void SetFailure() { code |= 0x80000000; }
-    bool IsFailure() const { s32 e = code & 0x80000000; return e < 0; }
+    // the masked word compared signed: armcc keeps the game's ands + bmi (a local for the word gives lsrs + bne)
+    bool IsFailure() const { return static_cast<s32>(code & 0x80000000) < 0; }
     s32 code;
 };
 
