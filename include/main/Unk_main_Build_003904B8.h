@@ -112,7 +112,12 @@ struct Unk_main_Build_003904B8_Node {
     Unk_main_Build_003904B8_Node *m_prev;
     Unk_main_Build_003904B8_Node *m_next;
 
-    Unk_main_Build_003904B8_Node() : m_0(0), m_4(2), m_8(-1), m_c(0) {}
+    Unk_main_Build_003904B8_Node() {   // the state is written first (0x003904B8)
+        m_4 = 2;
+        m_0 = 0;
+        m_8 = -1;
+        m_c = 0;
+    }
 };
 
 // the node without bits (the pool of vtable 005DE47C)
@@ -122,7 +127,10 @@ struct Unk_main_Build_003904B8_Node10 {
     Unk_main_Build_003904B8_Node10 *m_prev;
     Unk_main_Build_003904B8_Node10 *m_next;
 
-    Unk_main_Build_003904B8_Node10() : m_0(0), m_4(2) {}
+    Unk_main_Build_003904B8_Node10() {
+        m_4 = 2;
+        m_0 = 0;
+    }
 };
 
 // the callbacks of a pool over nodes of type Node, and their argument
