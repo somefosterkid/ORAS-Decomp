@@ -29,6 +29,12 @@ struct FieldEventMotionStep {
     f32 m_20;
 };
 
+// a delayed step (DllField:0x00047FA4, 0x0004815C): frames left, counted down past 0
+struct FieldEventDelayStep {
+    u8 m_00[0x1e];
+    s8 m_wait;
+};
+
 struct FieldEventState {
     void *m_0;
     u8 m_pad04[6];
@@ -39,6 +45,7 @@ struct FieldEventState {
         FieldEventStep m_step;          // +0x10
         FieldEventMotionStep m_motion;  // +0x10
         f32 m_range[2];                 // +0x10: a from/to pair (DllField:0x0003B250)
+        FieldEventDelayStep m_delay;    // +0x10
     };
 };
 
