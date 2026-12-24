@@ -27,7 +27,7 @@ DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	22	22	2164	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	11	11	884	0	0	0	0
-DllField	3570	3569	160880	0	1	0	0
+DllField	3573	3572	161272	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	33	33	2972	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -48,7 +48,7 @@ DllGameSync	52	52	1696	0	0	0	0
 DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
 DllHeading	58	58	6736	0	0	0	0
-DllHologramMail	192	192	8760	0	0	0	0
+DllHologramMail	193	193	8844	0	0	0	0
 DllKawaigari	248	248	128440	0	0	0	0
 DllKawaigariArrange	28	28	3488	0	0	0	0
 DllLangSelect	16	16	1140	0	0	0	0
@@ -63,7 +63,7 @@ DllPoke3Select	53	53	3384	0	0	0	0
 DllPokeList	135	135	10212	0	0	0	0
 DllPokeViewer	1	1	172	0	0	0	0
 DllPorocCase	120	120	7928	0	0	0	0
-DllPssAssistPower	51	51	2860	0	0	0	0
+DllPssAssistPower	52	52	2956	0	0	0	0
 DllPssCharaMenu	38	38	3152	0	0	0	0
 DllPssConfig	47	47	2776	0	0	0	0
 DllPssFavorite	37	37	2384	0	0	0	0
@@ -87,7 +87,7 @@ DllSparringMenu	38	37	2200	0	1	0	0
 DllStartMenu	38	38	1472	0	0	0	0
 DllStatus	103	103	7504	0	0	0	0
 DllStrInput	24	24	3404	0	0	0	0
-DllSubScreenTutorial	25	25	1512	0	0	0	0
+DllSubScreenTutorial	26	26	1660	0	0	0	0
 DllTestAriizumi	1	1	172	0	0	0	0
 DllTestHosaka	1	1	172	0	0	0	0
 DllTestIchiraku	2	2	216	0	0	0	0
@@ -114,7 +114,7 @@ DllTestTamada	1	1	172	0	0	0	0
 DllTestTaya	1	1	172	0	0	0	0
 DllTestTomoya	1	1	172	0	0	0	0
 DllTitle	179	179	6812	0	0	0	0
-DllTownmap	122	122	7512	0	0	0	0
+DllTownmap	124	124	7596	0	0	0	0
 DllTradeDemo	19	19	1436	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0
 DllTrainerCase	62	62	3292	0	0	0	0
@@ -142,6 +142,6 @@ DllUSSecretBase	326	326	16076	0	0	0	0
 DllUSShrine	15	15	588	0	0	0	0
 DllVSDemo	49	49	2136	0	0	0	0
 DllWazaOboe	54	54	3412	0	0	0	0
-DllWazaOmoidashi	65	65	4784	0	0	0	0
+DllWazaOmoidashi	66	66	4968	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
 code.bin	11307	11303	480740	0	4	0	0
