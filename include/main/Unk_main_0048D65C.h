@@ -30,23 +30,14 @@ struct Unk_main_0048D65C_Holder {
 };
 
 struct Unk_main_0048D65C_Param {
-    s32 m_0;
+    u32 m_0;
     Vec3 m_4;
     f32 m_10;
     u32 m_14;
 };
 
-struct Unk_main_0048D65C_Self {
-    u8 m_0[0x10];
-    s8 m_10;
-    u8 m_11[0x28 - 0x11];
-    Unk_main_0048D65C_Param m_28;
-    s32 m_40;
-    u8 m_44;
-    Unk_main_0048D65C_Holder *m_48;
-    Unk_main_0048D65C_Holder *m_4c;
-    Unk_main_0048D65C_Holder *m_50;
-    void *m_54;
-    s32 m_58;
-};
+// the object is the Skybox
+struct Unk_main_Skybox;
+typedef Unk_main_Skybox Unk_main_0048D65C_Self;
+#include "main/Unk_main_Skybox.h"
 #endif
