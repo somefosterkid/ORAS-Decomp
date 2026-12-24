@@ -5,6 +5,7 @@
 #include "types.h"
 #include "main/Unk_0014D580.h"
 #include "iface/Unk_iface_app_tool_ButtonManager_IButtonCallback.h"
+struct Unk_DllField_vtable_00107440_8;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00107440_Poly {
@@ -35,7 +36,7 @@ public:
     virtual void vf4();  // slot 4
     virtual ~Unk_DllField_vtable_00107440();  // slots 5,6 (D1,D0)
     Unk_DllField_vtable_00107440_Poly *m_4;  // +0x4, 2 fn, slots called 0x34
-    void * m_8;  // +0x8, 2 fn
+    Unk_DllField_vtable_00107440_8 *m_8;  // +0x8, 2 fn
     void *m_c;  // +0xc, 1 fn
     void * m_10;  // +0x10, 2 fn
     u32 m_14;  // +0x14, 1 fn
@@ -62,6 +63,7 @@ public:
     Unk_DllField_vtable_00107440_Poly *m_58;  // +0x58, 1 fn, slots called 0x4
     u16 m_5c;  // +0x5c, 1 fn
     u16 m_5e;  // +0x5e, 1 fn
+    u8 pad_60[0x2];
 };
 
 // 32-bit layout: at least 0x60 bytes (highest member seen); allocation sites disagree or are absent
