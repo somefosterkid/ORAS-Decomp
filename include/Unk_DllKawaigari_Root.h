@@ -55,6 +55,8 @@ public:
     Unk_KawaigariNode* GetNode40(s32 i) const { return m_40[i]; }
     u8 unk_6c[0x8C];
     Unk_DllBattle_Child* m_f8;
+    u8 unk_fc[0x42];
+    u8 m_13e;                       // reaction state (sub_DllKawaigari_00040EEC)
 };
 
 class Unk_KawaigariBufInfo {
