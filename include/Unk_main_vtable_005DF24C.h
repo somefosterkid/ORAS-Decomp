@@ -34,6 +34,7 @@ struct Unk_main_Heap;
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF24C : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DF24C(Unk_main_Heap *heap);
     virtual ~Unk_main_vtable_005DF24C();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
@@ -87,7 +88,8 @@ public:
     Unk_main_vtable_005DF24C_Poly *m_2b0;  // +0x2b0, 2 fn, slots called 0x4
     Unk_main_vtable_005DE89C *m_2b4;  // classgrow: game access sites: was void *
     void *m_2b8;  // +0x2b8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    void *m_2bc;  // +0x2bc, cleared by the constructor
 };
 
-// 32-bit layout: at least 0x2bc bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2c0 bytes (highest member seen); allocation sites disagree or are absent
 #endif
