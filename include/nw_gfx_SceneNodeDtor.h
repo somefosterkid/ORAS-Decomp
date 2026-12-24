@@ -5,6 +5,7 @@
 #include <algorithm>
 #include "types.h"
 #include "nw_gfx_SceneNode_g6t888.h"
+#include "nw_gfx_ParticleSetLink.h"
 
 namespace nw { namespace anim {
 // held by value in the particle nodes: only its vtable is put back on destruction
@@ -142,18 +143,12 @@ public:
     bool m_IsResourceOwner;          // +0x298
 };
 
-// nw::gfx::ParticleSet (vtable 0x005DB498): per-emitter work memory in two arrays (names are ours)
+// nw::gfx::ParticleSet (vtable 0x005DB498): work memory in two arrays (names are ours)
 struct ParticleSetWorkA {
     ~ParticleSetWorkA() {}
     bool m_IsAllocated;   // +0x00
     void *m_Memory;       // +0x04
     u8 m_Pad08[0x18 - 0x08];
-};
-struct ParticleSetWorkB {
-    ~ParticleSetWorkB() {}
-    bool m_IsAllocated;   // +0x00
-    void *m_Memory;       // +0x04
-    u8 m_Pad08[0x1c - 0x08];
 };
 
 } }
@@ -166,7 +161,7 @@ template <> __forceinline AllocMoveArray<nw::gfx::ParticleSetWorkA>::~AllocMoveA
         m_Allocator->Free(m_Elements);
     }
 }
-template <> __forceinline AllocMoveArray<nw::gfx::ParticleSetWorkB>::~AllocMoveArray() {
+template <> __forceinline AllocMoveArray<nw::gfx::ParticleSetReference>::~AllocMoveArray() {
     Clear();
     if (m_Allocator != 0 && m_Elements != 0) {
         m_Allocator->Free(m_Elements);
@@ -176,13 +171,14 @@ template <> __forceinline AllocMoveArray<nw::gfx::ParticleSetWorkB>::~AllocMoveA
 
 namespace nw { namespace gfx {
 
-class ParticleSet : public SceneNode {
+// the same object nw_gfx_ParticleSetLink.h reads as ParticleSet (name lookup); the two layouts are not merged yet
+class ParticleSetDtorView : public SceneNode {
 public:
-    virtual ~ParticleSet();
+    virtual ~ParticleSetDtorView();
     GfxObject *m_Object4C;                               // +0x4c
     u8 m_Pad50[0x54 - 0x50];
     nw::ut::AllocMoveArray<ParticleSetWorkA> m_WorkA;    // +0x54
-    nw::ut::AllocMoveArray<ParticleSetWorkB> m_WorkB;    // +0x64
+    nw::ut::AllocMoveArray<ParticleSetReference> m_WorkB;    // +0x64
 };
 
 } }
