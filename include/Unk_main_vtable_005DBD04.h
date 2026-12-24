@@ -3,6 +3,15 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DBD04_H
 
 #include "types.h"
+#include <algorithm>
+#include "nw_gfx_SceneNodeDtor.h"
+
+typedef nw::gfx::ArrayBuffer<nw::gfx::SceneNodeResource *> Unk_SkeletonBuffer;
+
+// the element functor the skeleton's buffer teardown walks its array with (names are ours)
+struct Unk_SkipElement {
+    void operator()(nw::gfx::SceneNodeResource *) const {}
+};
 
 
 // module code.bin; vtable of 13 slots
@@ -25,8 +34,8 @@ public:
     u8 unk_4[0x4];
     u32 m_8;  // +0x8, classgrow: game access sites
     u8 unk_C[0x4];
-    void * m_10;  // +0x10, 1 fn
-    void * m_14;  // +0x14, 1 fn
+    Unk_SkeletonBuffer *m_10;  // +0x10
+    Unk_SkeletonBuffer *m_14;  // +0x14
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
