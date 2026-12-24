@@ -28,8 +28,8 @@ public:
     virtual s32 vf13(s32 a1, s32 a2, s32 a3) = 0;  // DllHologramMail:00002520
     virtual s32 vf14(s32 a1, s32 a2, s32 a3) = 0;  // DllHologramMail:0000202C
     virtual void vf15(u32 a1, u32 a2) = 0;  // DllHologramMail:0000273C
-    virtual s32 vf16() = 0;  // DllHologramMail:00007458
-    virtual void vf17() = 0;  // DllHologramMail:00002BD8
+    virtual s32 vf16(u32 a1, u32 a2, u32 a3) = 0;  // DllHologramMail:00007458
+    virtual s32 vf17(u32 id) = 0;  // DllHologramMail:00002BD8
     virtual void vf18() = 0;  // DllHologramMail:0000298C
     virtual s32 vf19(s32 a1, u8 a2, u8 a3, s32 a4, s32 a5) = 0;  // DllHologramMail:00002210
     virtual void vf20(u32 a1) = 0;  // DllHologramMail:00002CF8
@@ -47,7 +47,7 @@ public:
     void* m_90;  // +0x90
     u32 m_94;  // +0x94
     u32 m_98;  // +0x98
-    void* m_9c;  // +0x9C
+    s32 m_9c;  // +0x9C, state
     u32 m_a0;  // +0xA0
     f32 m_a4;  // +0xA4
     f32 m_a8;  // +0xA8
