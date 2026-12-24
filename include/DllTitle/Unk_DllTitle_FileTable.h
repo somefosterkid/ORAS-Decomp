@@ -28,6 +28,8 @@ struct Unk_DllTitle_FileTable {
     Unk_DllTitle_FileSlot* m_slots;   // +0xc
     u8 unk_10[0x20];
     u32 m_count;  // +0x30
+    u8 unk_34[0x14];
+    double m_readTime;  // +0x48: ticks the read thread's last piece took
 };
 
 extern Unk_DllTitle_FileTable data_DllTitle_00022DA0;
