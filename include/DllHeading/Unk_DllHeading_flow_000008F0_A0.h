@@ -18,6 +18,15 @@ struct Unk_DllHeading_Entry_000059C0 {
     u32 m_4;
     Unk_DllHeading_Params_000059C0 m_8[8];
 };
+// the same six words as the falling slot of DllHeading:000008F0 uses them
+struct Unk_DllHeading_Fall_000008F0 {
+    f32 m_0;
+    f32 m_4;
+    f32 m_8;   // height offset of a hit slot (state bit 0x80)
+    f32 m_c;   // its step per frame
+    f32 m_10;  // height offset of a missed slot (state bit 0x100)
+    f32 m_14;  // its step per frame
+};
 // one of the heading slots at +0x1c (stride 0x3c), from DllHeading:000058FC
 struct Unk_DllHeading_Slot_000058FC {
     s32 m_0;
@@ -29,6 +38,7 @@ struct Unk_DllHeading_Slot_000058FC {
     union {
         f32 m_10;
         Unk_DllHeading_Params_000059C0 m_params;  // the six words DllHeading:000059C0 copies from its table
+        Unk_DllHeading_Fall_000008F0 m_fall;
     };
     Vec3 m_28;
     u16 m_34;
