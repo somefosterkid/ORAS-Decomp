@@ -19,6 +19,8 @@ struct Unk_RecordCollection {
     u16 count_36a0;              // +0x36A0: record count (default 0x20)
     u8 pad_36a2[0xE];            // +0x36A2..+0x36AF
     Unk_BitFlag flags_36b0;      // +0x36B0: collection flag word (0x004E35A4 / 0x003FB3A0)
+    u8 pad_36b4[8];              // +0x36B4..+0x36BB
+    void* m_36bc;                // +0x36BC: handed to sub_0019C658 (0x003F6114)
 };
 
 // Exact size 0x6C (allocated in 0x00106B24, published to 0x005F46FC by 0x0010AE5C).
