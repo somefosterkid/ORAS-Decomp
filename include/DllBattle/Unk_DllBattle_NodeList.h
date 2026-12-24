@@ -9,7 +9,10 @@ struct Unk_DllBattle_Node {
     u8 m_pad08[8];
     u8 m_10;
     u8 m_pad11[7];
-    u32 m_flags;
+    union {
+        u32 m_flags;
+        u16 m_flagsLow;   // +0x18: cleared alone when the outermost event ends
+    };
     u8 m_pad1c[0x38 - 0x1c];
     u16 m_38;
     u8 m_3a;
@@ -32,6 +35,7 @@ struct Unk_DllBattle_NodeMgr {
     Unk_DllBattle_ItemTable *m_items;   // +0x5c (g6t963): first argument of the 0x3C0 item-attribute import
     Unk_DllBattle_Node *m_head;
     s32 m_freeCount;
+    s32 m_eventDepth;    // +0x68: events running inside each other
 };
 extern Unk_DllBattle_NodeMgr data_DllBattle_001092B0;
 

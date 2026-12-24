@@ -17,14 +17,16 @@ struct FieldCmdsBEnt {
 };
 
 struct FieldCmdsBEnt244 {
-    u8 m_pad0[0x78];
+    u8 m_pad0[0x20];
+    u32 m_20;   // timer
+    u8 m_pad24[0x78 - 0x24];
     u32 m_78;
     u8 m_pad7C[244 - 0x7C];
 };
 
 struct FieldCmdsBEntTable {
     u8 m_pad0[0x13C];
-    FieldCmdsBEnt244 m_ents[1];
+    FieldCmdsBEnt244 m_ents[6];
 };
 
 struct FieldCmdsBSlot244 {
