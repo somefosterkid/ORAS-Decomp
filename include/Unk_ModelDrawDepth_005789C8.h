@@ -33,10 +33,6 @@ struct Unk_DepthMeshes_005418D4 {
         m_14 = Unk_MakeDrawForce_005418D4(force);
     }
 };
-struct Unk_MeshRange_005418D4 {
-    nw::gfx::ResPtr<nw::gfx::ResMeshData> *m_Begin;
-    nw::gfx::ResPtr<nw::gfx::ResMeshData> *m_End;
-};
 
 extern "C" {
 Unk_MeshRange_005418D4 sub_main_00313118(Unk_main_vtable_005DBC74 *model);
