@@ -16,7 +16,9 @@ struct Unk_sub_00263E24_Arg0 {
 };
 // Fields of the object at data_006124E0 that sub_main_00263E24 reads.
 struct Unk_sub_00263E24_Data {
-    u8 pad_0[0x138];
+    u8 pad_0[0x5c];
+    u32 m_5c;  // +0x5c, landlint_m2c owner fold
+    u8 pad_60[0xd8];
     s32 m_138;
     u8 pad_13c[8];
     s32 m_144;
