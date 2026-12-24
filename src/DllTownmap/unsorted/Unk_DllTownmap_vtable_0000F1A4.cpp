@@ -1,8 +1,8 @@
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F1A4.h"
 
-//! DllTownmap:0x00002E70 _ZN30Unk_DllTownmap_vtable_0000F1A45l88_0Ej
-//! DllTownmap:0x0000D120 _ZThn136_N30Unk_DllTownmap_vtable_0000F1A45l88_0Ej
-void Unk_DllTownmap_vtable_0000F1A4::l88_0(u32 n) {
+//! DllTownmap:0x00002E70 _ZN30Unk_DllTownmap_vtable_0000F1A410f_00002E70Ej
+//! DllTownmap:0x0000D120 _ZThn136_N30Unk_DllTownmap_vtable_0000F1A410f_00002E70Ej
+void Unk_DllTownmap_vtable_0000F1A4::f_00002E70(u32 n) {
     u32 days = n / 1440;
     u32 hour = (n / 60) % 24;
     u32 sec = n % 60;
