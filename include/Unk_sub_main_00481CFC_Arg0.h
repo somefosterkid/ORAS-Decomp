@@ -17,9 +17,8 @@ struct Unk_sub_main_00481CFC_Arg0 {
 struct Unk_sub_main_00481CFC_Rec {
     s32 m_0[6][4];
     s32 m_60;
-    s32 m_64[8];
-    s32 m_84[8];
-    s32 m_a4;             // used entries of m_64 / m_84
+    s32 m_64[2][8];       // the matched entries: [0] index in the name list, [1] number of the combiner input (1..0x6c)
+    s32 m_a4;             // used columns of m_64
 };
 
 struct Unk_sub_main_00481CFC_Arg2 {
