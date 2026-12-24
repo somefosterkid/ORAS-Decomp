@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSECRETBASEQR_VTABLE_00005558_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005DCC80.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_print_MsgCallback.h"
 #include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
@@ -18,17 +19,6 @@ struct Unk_DllSecretBaseQR_vtable_00005558_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
 };
-// +0x1f4: deleted through slot 6 (destructor at slots 5,6)
-class Unk_main_vtable_005DCC80 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual ~Unk_main_vtable_005DCC80();
-};
-
 struct Unk_SecretBaseQR_Pair {
     u32 m_0;
     u32 m_4;
