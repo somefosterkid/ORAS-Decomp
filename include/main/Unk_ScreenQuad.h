@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "MathTypes.h"
+#include "main/Unk_BlendState.h"
 #include "main/Unk_RenderDispatch.h"
 
 namespace nw { namespace gfx { struct ResTexture; } }
@@ -34,12 +35,28 @@ struct Unk_QuadSurface {
     Unk_QuadCameraData *m_camera;
 };
 
+// The texture object an image owns and the slot that hands it out (code.bin 0x00382CA4, 0x00383608).
+struct Unk_QuadTexture {
+    u8 m_0[0x14];
+    void *m_14;  // +0x14: the texel data
+    s32 m_18;
+};
+
+struct Unk_QuadTextureOwner {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual Unk_QuadTexture *GetTexture();
+};
+
 struct Unk_QuadImage {
     u32 m_0;
     u8 m_4;
     u8 m_5[3];
     s32 m_8;
-    u8 m_c[0x14];
+    u8 m_c[0x10];
+    Unk_QuadTextureOwner *m_1c;
     nw::gfx::ResTexture *m_20;  // +0x20: the texture drawn into it (code.bin 0x00372C84)
     u8 m_24[0x1c];
 };
@@ -48,6 +65,17 @@ struct Unk_QuadImageList {
     Unk_QuadImage *m_images;
     u16 m_count;
 };
+
+// the image of a slot, or 0 when it is out of range or unused
+static inline Unk_QuadImage *Unk_FindQuadImage(const Unk_QuadImageList *list, u32 index) {
+    if (index < list->m_count) {
+        Unk_QuadImage *image = &list->m_images[index];
+        if (image->m_4 != 0) {
+            return image;
+        }
+    }
+    return 0;
+}
 
 struct Unk_QuadImageTable {
     u8 m_0[0x28];
@@ -59,19 +87,27 @@ struct Unk_QuadScene {
     Unk_QuadImageTable *m_table;
 };
 
+// One copy of the quad 0x00383608 draws at its own distance and opacity.
+struct Unk_QuadLayer {
+    f32 m_distance;
+    f32 m_alpha;
+    s32 m_active;
+};
+
+// The object of code.bin 0x00382CA4 (setup), 0x00382FD4 (scrolling quad) and 0x00383608 (layers).
 struct Unk_QuadSource {
-    u8 m_0[0x1c];
+    Unk_QuadImage *m_targets[3];
+    u8 m_c[0xc];
+    Unk_QuadScene *m_scene;
     void *m_buffer;
     f32 m_distance;
     u8 m_24;
-    u8 m_25[0x33];
+    u8 m_25[3];
+    Unk_QuadLayer m_layers[4];
     f32 m_scroll;
 };
 
-struct Unk_QuadSamplerDesc {
-    s32 m_mode;
-    u8 m_4[0x54];
-};
+typedef Unk_main_BlendState Unk_QuadSamplerDesc;
 
 struct Unk_QuadCamera;
 struct Unk_QuadViewSource;
@@ -108,6 +144,16 @@ extern s32 data_00617490;
 extern const f32 data_005A4C84[4][2];
 extern const u8 data_005A4CA4[];
 extern const u8 data_005A4CC4[];
+// code.bin 0x00383608
+void sub_main_0017C2E0(Unk_QuadSurface *surface, const Unk_QuadVertex *vertices, s32 count);
+void sub_main_00157FF4();
+void sub_main_0050D390(const void *source, void *target, s32 width, s32 height, s32 format);
+extern const f32 data_005A4C24[4][2];
+extern const Unk_main_GpuCommandTail data_005A4C48;
+extern const u8 data_005A4C64[];
+extern const u8 data_005A4E94[];
+extern const u8 data_005A4EA4[];
+extern const u8 data_005A4ED4[];
 }
 
 #endif
