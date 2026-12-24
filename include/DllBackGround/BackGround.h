@@ -4,6 +4,8 @@
 #include "types.h"
 #include "Unk_Deletable.h"
 #include "Vec3.h"
+#include "Unk_Time64.h"
+#include "DllBackGround/BackGroundView.h"
 
 // Names guessed; only offsets are from the binary. Generated field list: see mkhdr.py (not committed).
 struct BGHelper : Unk_Deletable {
@@ -12,8 +14,8 @@ struct BGHelper : Unk_Deletable {
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(s32 a); virtual void v17(); virtual void v18(s32 a); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual s32 v23(const char *name); // +0x5C index of a node
+    virtual void v24(); virtual bool v25(s32 i, Mtx34 *out); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
@@ -76,7 +78,7 @@ struct BGResOwner {
 struct BackGround {
     virtual ~BackGround();
     s32 m_04; // +0x04 a handle, handed to file requests
-    u8 m_pad08[4];
+    struct BGResOwner *m_08; // +0x08
     struct BGResOwner *m_0c; // +0x0C
     void *m_10; // +0x10
     u8 m_pad14[4];
@@ -98,16 +100,19 @@ struct BackGround {
     BGHelper *m_6c; // +0x6C
     Unk_Deletable *m_70[4]; // +0x70
     Unk_Deletable *m_80[4]; // +0x80
-    Unk_Deletable *m_90; // +0x90
+    BGLayer *m_90; // +0x90
     Unk_Deletable *m_94[2]; // +0x94
     Unk_Deletable *m_9c[2]; // +0x9C
     Unk_Deletable *m_a4; // +0xA4
     Unk_Deletable *m_a8; // +0xA8
-    u8 m_padAC[16];
+    u8 m_ac; // +0xAC positions changed
+    u8 m_ad; // +0xAD
+    u8 m_padAE[2];
+    Vec3 m_b0; // +0xB0
     Vec3 m_bc; // +0xBC position
     u8 m_padC8[12];
     u8 m_d4; // +0xD4
-    u8 m_padD5[1];
+    u8 m_d5; // +0xD5
     u8 m_d6; // +0xD6
     s8 m_d7; // +0xD7
     s8 m_d8; // +0xD8
@@ -117,14 +122,21 @@ struct BackGround {
     void *m_dc; // +0xDC
     void *m_e0; // +0xE0
     void *m_e4; // +0xE4
-    u8 m_padE8[4];
+    BGCamInfo *m_e8; // +0xE8
     void *m_ec; // +0xEC
     u8 m_padF0[4];
     u32 m_f4; // +0xF4
-    u8 m_padF8[8];
+    void *m_f8; // +0xF8
+    void *m_fc; // +0xFC
     void *m_100; // +0x100
     void *m_104; // +0x104
-    u8 m_pad108[18];
+    u8 m_108; // +0x108
+    u8 m_109; // +0x109
+    u8 m_pad10A[2];
+    f32 m_10c; // +0x10C
+    Unk_Time64 m_110; // +0x110
+    u8 m_118; // +0x118
+    u8 m_119; // +0x119
     u8 m_11a; // +0x11A
     u8 m_pad11B[1];
     BGVec8 m_11c; // +0x11C
@@ -150,8 +162,13 @@ struct BackGround {
     void *m_238[6]; // +0x238 heap blocks
     u8 m_250; // +0x250
     u8 m_251; // +0x251
-    u8 m_pad252[6];
+    u8 m_pad252[2];
+    u32 m_254; // +0x254 load state
     u8 m_258; // +0x258
+    u8 m_pad259[11];
+    u8 m_264; // +0x264
+    u8 m_pad265[3];
+    u32 m_268; // +0x268
 
     void SetVec(const BGVec8 *p);
     void f_000006AC(u32 a);

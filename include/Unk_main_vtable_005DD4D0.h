@@ -11,13 +11,17 @@
 class Unk_main_Resource_003D9F08 {
 public:
     ~Unk_main_Resource_003D9F08();
+    u8 unk_0[0xdfa4];
 };
 class Unk_main_vtable_005E1930;
+struct Unk_main_Heap;
+extern "C" Unk_main_Resource_003D9F08 *sub_main_00112C08(void *mem, Unk_main_Heap *heap, int a2);
 
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DD4D0 {
 public:
     Unk_main_vtable_005DD4D0(Unk_main_vtable_005E1930 *a1);  // ctor code.bin:00366CE4
+    Unk_main_vtable_005DD4D0(Unk_main_Heap *heap, u32 a2);
     virtual ~Unk_main_vtable_005DD4D0();  // slots 0,1
     void* m_4;  // +0x4, 3 fn
     u8 unk_8[0x4];

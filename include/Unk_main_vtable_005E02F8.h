@@ -5,8 +5,13 @@
 #include "Unk_Deletable.h"
 
 // Names are guesses; offsets are the game's.
+struct Unk_main_Heap;
+extern "C" void *sub_main_0012BB4C(Unk_main_Heap *heap, u32 size, int align);
+extern "C" void sub_00126174(int a, int b, int c);
+
 class Unk_main_vtable_005E02F8 {
 public:
+    Unk_main_vtable_005E02F8(Unk_main_Heap *heap, u32 a2, u32 size);
     virtual ~Unk_main_vtable_005E02F8();
     virtual void vf2();
     virtual void vf3();
@@ -20,8 +25,8 @@ public:
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, classgrow: game access sites
     u32 m_18;  // +0x18, classgrow: game access sites
-    u32 m_1c;  // +0x1c, classgrow: game access sites
-    u8 m_pad20[0x4];
+    Unk_main_Heap *m_1c;  // +0x1c, classgrow: game access sites
+    u32 m_20;
     Unk_Deletable* m_24;
     void *m_28;  // fieldinfer: +0x28, 3 fn (asm)
 };

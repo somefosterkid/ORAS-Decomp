@@ -21,14 +21,19 @@ struct Unk_ZukanSrc10 {
 };
 
 // Setup block the init builds on the stack for the object it stores at +0x1c.
-struct Unk_ZukanSetup1C {
-    void *m_a;
+// the words behind the heap, copied as one block (DllSangoZukan:000179FC)
+struct Unk_ZukanSetupBody {
     void *m_b;
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_p28;
     Unk_DllSangoZukan_vtable_00030B8C_Poly *m_p2c;
     u8 m_flag;
     u32 m_src20;
     u32 m_14;
+};
+
+struct Unk_ZukanSetup1C {
+    void *m_a;
+    Unk_ZukanSetupBody m_body;
 };
 
 class Unk_DllSangoZukan_vtable_00030B8C {

@@ -24,7 +24,8 @@ struct Unk_main_struct_0048EC18_Slot {
     u8 m_1;
 };
 struct Unk_main_struct_0048EC18 {
-    u8 pad_0[0xC];
+    u8 pad_0[0x8];
+    s32 m_8; // set while the two slots are live
     s32 m_c;
     Unk_main_struct_0048EC18_Slot m_10;
     Unk_main_struct_0048EC18_Slot m_12;

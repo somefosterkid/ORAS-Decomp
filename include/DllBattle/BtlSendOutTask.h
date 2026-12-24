@@ -128,6 +128,11 @@ struct BtlDelaySoundWork : public BtlTaskWork {
     u32 m_player;
 };
 
+// Task sub_DllBattle_0007F83C: after a delay, delete the object in a view slot.
+struct BtlDelayDeleteWork : public BtlTaskWork {
+    s32 m_delay;
+    struct Unk_DllBattle_FxLink **m_slot;
+};
 typedef void (*BtlTaskFunc)(void *task, void *work);
 
 extern "C" BtlTask *sub_DllBattle_00000CB0(void *system, BtlTaskFunc func, u32 size, s32 priority);
@@ -136,6 +141,20 @@ extern "C" void sub_DllBattle_000003B8(u32 a, u32 b, u32 c);
 template <class T>
 __forceinline T *AddBtlTask(BtlTaskMgr *mgr, BtlTaskFunc func) {
     BtlTask *task = sub_DllBattle_00000CB0(mgr->m_4, func, sizeof(T), 10);
+    if (task == 0) {
+        sub_DllBattle_000003B8(0, 0, 0);
+    }
+    mgr->m_count++;
+    T *work = static_cast<T *>(task->m_work);
+    work->m_mgr = mgr;
+    work->m_view = mgr->m_view;
+    return work;
+}
+
+// AddBtlTask with another priority.
+template <class T>
+__forceinline T *AddBtlTask(BtlTaskMgr *mgr, BtlTaskFunc func, s32 priority) {
+    BtlTask *task = sub_DllBattle_00000CB0(mgr->m_4, func, sizeof(T), priority);
     if (task == 0) {
         sub_DllBattle_000003B8(0, 0, 0);
     }

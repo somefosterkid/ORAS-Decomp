@@ -50,7 +50,7 @@ class CameraSceneNode : public SceneNode {
 public:
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual void Accept(ISceneVisitor *visitor);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();

@@ -10,6 +10,8 @@
 // The destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does.
 struct Unk_DllField_vtable_00107190 {
     Unk_DllField_vtable_00107190();
+    Unk_DllField_vtable_00107190(u8 *value1C)
+        : m_value4(0), m_value8(0), m_valueC(0), m_value10(0), m_allocation(0), m_value18(0), m_value1C(value1C) {}
     virtual ~Unk_DllField_vtable_00107190() {
         if (m_allocation) {
             f_DllField_000002D8(m_allocation);

@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD6F8_H
 
 #include "types.h"
+#include "proto/sub_main_0013FA78.h"
 
 struct Unk_main_Heap;
 
@@ -18,6 +19,8 @@ class Unk_main_vtable_005DD6F8 {
 public:
     Unk_main_vtable_005DD6F8(Unk_main_Heap *heap, u32 arc, u32 mode);     // code.bin 0x0011CA2C: archive number, bit 0 of mode opens it
     virtual ~Unk_main_vtable_005DD6F8();  // slots 0,1
+    // g6t2830: the heap operator new, sub_main_0013FA78 (null-checked: throw())
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_main_0013FA78(size, heap, 1); }
     Unk_main_Heap *m_4;  // +0x4
     u8 unk_8[0x4];
     Unk_main_vtable_005DD6F8_Poly *m_c;  // +0xc, 1 fn, slots called 0x4

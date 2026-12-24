@@ -31,9 +31,19 @@ struct Unk_PssAction2 {
     u8 m_20;
 };
 
+// The head word as bit fields: a 7-bit kind and a flag above 24 low bits.
+struct Unk_PssHead {
+    u32 m_low : 24;
+    u32 m_kind : 7;
+    u32 m_flag : 1;
+};
+
 // Action record: kind in the top byte of m_head, stamp time in m_time.
 struct Unk_PssTimedAction {
-    u32 m_head;
+    union {
+        u32 m_head;
+        Unk_PssHead m_bits;
+    };
     u32 m_time;
     u8 unk_08[0x3C];
     u32 m_44;

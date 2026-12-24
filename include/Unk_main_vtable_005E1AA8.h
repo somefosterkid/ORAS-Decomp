@@ -25,7 +25,22 @@ public:
     u32 m_8;  // +0x8
     u32 m_c;  // +0xc, 6 fn
     u32 m_10;  // +0x10, 2 fn
-    void *m_14[10];  // +0x14, allocations released with sub_00139DA4
+    union {
+        void *m_14[10];  // +0x14, allocations released with sub_00139DA4
+        // the hero cores keep the arguments of the load request in the same words (slot 4)
+        struct {
+            u32 m_14_arg;
+            f32 m_18;
+            f32 m_1c;
+            f32 m_20;
+            f32 m_24;
+            f32 m_28;
+            f32 m_2c;
+            f32 m_30;
+            f32 m_34;
+            f32 m_38;
+        } m_request;
+    };
     u8 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 2 fn

@@ -17,14 +17,16 @@ struct FieldCmdsBEnt {
 };
 
 struct FieldCmdsBEnt244 {
-    u8 m_pad0[0x78];
+    u8 m_pad0[0x20];
+    u32 m_20;   // timer
+    u8 m_pad24[0x78 - 0x24];
     u32 m_78;
     u8 m_pad7C[244 - 0x7C];
 };
 
 struct FieldCmdsBEntTable {
     u8 m_pad0[0x13C];
-    FieldCmdsBEnt244 m_ents[1];
+    FieldCmdsBEnt244 m_ents[6];
 };
 
 struct FieldCmdsBSlot244 {
@@ -102,7 +104,11 @@ struct FieldCmdsBLoop {
 
 struct FieldCmdsB28 {
     u8 m_pad0[0x28];
-    void* m_28;
+    void* m_28;   // +0x28: the animated target
+    u8 m_pad2C[0x50 - 0x2C];
+    s32 m_50;     // +0x50, g6t2830
+    u8 m_pad54[0x58 - 0x54];
+    s16 m_58;     // +0x58, g6t2830
 };
 
 class FieldCmdsBSvc {

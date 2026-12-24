@@ -8,6 +8,7 @@
 // 0x004EFB18 is the thunk of its Poll. Names are guesses.
 class Unk_main_sub_004EFB18_Page : public Unk_main_vtable_005DCCE8, public Unk_DllField_Interface74 {
 public:
+    virtual bool InputState(void *src, bool busy);
     virtual bool Poll(void *src);
     u8 unk_78[0x4];
     void *m_7c;

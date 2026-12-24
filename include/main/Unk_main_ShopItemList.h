@@ -12,6 +12,7 @@ struct Unk_main_ShopItem {
 struct Unk_main_ShopItemList {
     // a function of its own: armlink put its one load in place of the call (003E5E10) and dropped the body
     s32 getCount() const;
+    Unk_main_ShopItemList();   // armlink removed the call (bx lr)
     ~Unk_main_ShopItemList();  // armlink removed the call (bx lr)
 
     u32 m_0;

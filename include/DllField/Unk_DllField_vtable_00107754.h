@@ -4,6 +4,7 @@
 
 #include "DllField/Unk_DllField_struct_000881A4.h"
 #include "types.h"
+#include "Vec3.h"
 #include "Unk_main_vtable_005D47C0.h"
 
 
@@ -23,7 +24,7 @@ public:
     u32 m_78;  // +0x78, 2 fn
     u32 m_7c;  // +0x7c, 1 fn
     u32 m_80;  // +0x80, 1 fn
-    u8 unk_84[0xc];
+    Vec3 m_84;  // +0x84
     u8 m_90;  // +0x90, 1 fn
     s8 m_91;  // +0x91, 1 fn
     u8 m_92;  // +0x92, 1 fn

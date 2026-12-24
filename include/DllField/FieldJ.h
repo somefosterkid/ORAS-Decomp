@@ -105,6 +105,14 @@ struct FieldEvCtx
     FieldResSlot m_1c;
 };
 
+// command context that receives the found partner at +0xc
+struct FieldCmdFound
+{
+    FieldGameSys* m_00;
+    u8 m_04[8];
+    FieldGameSys* m_0c;
+};
+
 void sub_004E3B48(FieldEvMgr* mgr, FieldGameSys* g);
 
 u16 sub_0048AF80(u32 a);

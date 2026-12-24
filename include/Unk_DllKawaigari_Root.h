@@ -55,6 +55,8 @@ public:
     Unk_KawaigariNode* GetNode40(s32 i) const { return m_40[i]; }
     u8 unk_6c[0x8C];
     Unk_DllBattle_Child* m_f8;
+    u8 unk_fc[0x42];
+    u8 m_13e;                       // reaction state (sub_DllKawaigari_00040EEC)
 };
 
 class Unk_KawaigariBufInfo {
@@ -122,6 +124,8 @@ struct KgMainFace {
     f32 m_d8;  // main +0x134
     u8 unk_dc[8];
     u32 m_e4;  // main +0x140
+    u8 unk_e8[0x20];
+    f32 m_108;  // main +0x164: radians
 };
 
 class Unk_KawaigariMain {

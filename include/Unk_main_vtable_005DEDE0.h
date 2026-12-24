@@ -4,6 +4,17 @@
 #include "types.h"
 #include "MathTypes.h"
 
+// a position on a rail: a copied key pair, then the two values vf6 updates (names are guesses)
+struct Unk_main_RailKey {
+    u32 m_0;
+    u32 m_4;
+};
+struct Unk_main_RailPos {
+    Unk_main_RailKey m_key;
+    f32 m_8;
+    f32 m_c;
+};
+
 class Unk_main_vtable_005DEDE0 {
 public:
     Unk_main_vtable_005DEDE0();  // a constructor, code.bin:003EDACC: it reads nothing but this (ctors.csv)

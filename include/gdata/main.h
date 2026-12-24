@@ -270,7 +270,7 @@ extern "C" u8 data_0062C460[];
 extern "C" u8 data_0062C468[];
 extern "C" u8 data_0062C46C[];
 extern "C" u8 data_0062C484[];
-extern s32 data_0062C488;
+extern struct Unk_ExpHeap003BCA00 *data_0062C488;
 extern const u8 data_0062C4DC[];
 extern const u8 data_0062C4F0[];
 extern const u8 data_0062C504[];

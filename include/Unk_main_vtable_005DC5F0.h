@@ -13,12 +13,15 @@ struct Unk_main_vtable_005DC5F0_Slot {
 // the first base: a vtable and two words, nothing to destroy
 class Unk_main_vtable_005DC5F0_Base {
 public:
+    Unk_main_vtable_005DC5F0_Base() : m_4(0), m_8(0) {}
     virtual ~Unk_main_vtable_005DC5F0_Base() {}
-    u8 m_unk4[0x8];
+    u32 m_4;
+    u32 m_8;
 };
 // the loader base stands at +0xc (the destructor stores both vtables, then runs ~Unk_main_vtable_005DC5AC)
 class Unk_main_vtable_005DC5F0 : public Unk_main_vtable_005DC5F0_Base, public Unk_main_vtable_005DC5AC {
 public:
+    Unk_main_vtable_005DC5F0();
     virtual ~Unk_main_vtable_005DC5F0();
     virtual void vf4();
     virtual void vf5();

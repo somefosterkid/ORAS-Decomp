@@ -11,7 +11,7 @@ public:
     virtual void vf0() = 0;
     virtual void vf1() = 0;
     virtual void vf2() = 0;
-    virtual void vf3() = 0;
+    virtual bool vf3(s32 id) = 0;  // DllField:0x000E8E98
     virtual void vf4() = 0;
     virtual void vf5() = 0;
     virtual void vf6() = 0;

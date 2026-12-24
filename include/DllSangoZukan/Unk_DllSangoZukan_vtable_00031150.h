@@ -13,9 +13,17 @@ struct Unk_DllSangoZukan_vtable_00031150_Poly {
     virtual void vf1();
 };
 
-class Unk_DllSangoZukan_vtable_00031150 {
+// base of the object: the constructor (00027AB8) stores its members before the final vtable pointer
+struct Unk_DllSangoZukan_vtable_00031150_State {
+    Unk_DllSangoZukan_vtable_00031150_State() : m_4(0) {}
+    virtual ~Unk_DllSangoZukan_vtable_00031150_State() {}
+    u8 m_4;  // +0x4, 7 fn
+    u8 unk_5[0x3];
+    u32 m_8;  // +0x8, 2 fn
+};
+class Unk_DllSangoZukan_vtable_00031150 : public Unk_DllSangoZukan_vtable_00031150_State {
 public:
-    Unk_DllSangoZukan_vtable_00031150();  // constructor, DllSangoZukan:00027AB8
+    Unk_DllSangoZukan_vtable_00031150(u32 a1, u32 a2);  // constructor, DllSangoZukan:00027AB8
     virtual ~Unk_DllSangoZukan_vtable_00031150();  // slots 0,1 (D1,D0), DllSangoZukan:00027B3C
     virtual void vf2();  // slot 2, DllSangoZukan:00028868
     virtual void vf3();  // slot 3, DllSangoZukan:00028860
@@ -32,9 +40,6 @@ public:
     virtual void vf14();  // slot 14, DllSangoZukan:000289CC
     virtual void vf15();  // slot 15, DllSangoZukan:00027A38
     virtual void vf16();  // slot 16, DllSangoZukan:00027A8C
-    u8 m_4;  // +0x4, 7 fn
-    u8 unk_5[0x3];
-    u32 m_8;  // +0x8, 2 fn
     u32 m_c;  // +0xc, 1 fn
     Unk_DllSangoZukan_vtable_00031150_Poly *m_10;  // +0x10, 5 fn, slots called: 0x4
 };

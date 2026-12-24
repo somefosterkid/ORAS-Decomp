@@ -90,12 +90,12 @@ public:
     virtual void vf37(u32 a1);  // slot 37 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf38();  // slot 38 (typeinfer: vtable of 39 slots in the binary)
 
-    u8 m_4;  // fieldinfer: +0x4, 2 fn (asm)
-    u8 m_5;  // fieldinfer: +0x5, 1 fn (asm)
+    s8 m_4;  // fieldinfer: +0x4, 2 fn (asm)
+    s8 m_5;  // fieldinfer: +0x5, 1 fn (asm)
     u8 unk_6[0x2];
     Unk_main_005E17F0_Info* m_info8;
     u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
-    u8 unk_10[0x4];
+    s32 m_10;
     s32 m_value14;
     u32 m_flags18;
     u32 m_valid1C;
