@@ -14,6 +14,13 @@ struct Unk_DllTitle_CriticalSection {
     s32 m_lockCount;  // +0x8
 };
 
+// Event without a kernel object: the calls behind stubs 430, 438 and 2D8 take the state word with
+// exclusive loads (-1 and -2 are its cleared states) and lock the second word.
+struct Unk_DllTitle_LightEvent {
+    s32 m_state;  // +0x0
+    s32 m_lock;   // +0x4
+};
+
 struct Unk_DllTitle_Handle {
     u32 m_value;
     Unk_DllTitle_Handle() : m_value(0) {}

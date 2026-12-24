@@ -31,8 +31,7 @@ struct Unk_DllTitle_00015594 {
     void *m_14;                                      // +0x014
     Unk_DllTitle_struct_00012608 **m_18;             // +0x018
     s32 m_1c;                                        // +0x01c: frames shown
-    Unk_DllTitle_Event m_event;                      // +0x020
-    u32 m_24;                                        // +0x024
+    Unk_DllTitle_LightEvent m_event;                 // +0x020
     Unk_DllTitle_Thread m_thread;                    // +0x028
     s64 m_frameTimes[2][16];                         // +0x030: ring of time stamps per video stream
     s64 m_130;                                       // +0x130
