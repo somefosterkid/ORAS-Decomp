@@ -55,6 +55,11 @@ struct PokeListCursor {
             u32 m_join38;
             Unk_DllPokeList_WordPair m_joinPair;  // +0x3c: the join operator keeps its pair one word later
         };
+        struct {
+            u32 m_pos38;
+            Unk_DllPokeList_Pair m_pos3c;  // +0x3c: state start 0x2830 keeps a float pair one word later
+            s32 m_44;                      // +0x44: its step counter
+        };
     };
 };
 
