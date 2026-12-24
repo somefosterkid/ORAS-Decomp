@@ -7,6 +7,7 @@
 #include "Unk_BitFlag.h"
 #include "nw_gfx_SceneObject.h"
 #include "Unk_main_vtable_005DB46C.h"
+#include "iface/Unk_iface_nw_anim_AnimBlendOp.h"
 #include "Unk_main_vtable_005DC898.h"
 #include "proto/sub_001452B4.h"
 
@@ -32,19 +33,6 @@ struct ResTransform {
     Vec3 m_Scale;      // +0x00
     Vec3 m_Rotate;     // +0x0c, radians
     Vec3 m_Translate;  // +0x18
-};
-
-// how one kind of member value is blended
-class AnimBlendOperation {
-public:
-    virtual ~AnimBlendOperation();                                                       // slots 0,1
-    virtual bool Blend(void *target, void *context, const void *source, const void *weight);  // slot 2 (weight: f32 or Vec3)
-    virtual bool PostBlend(void *target, void *context);                                 // slot 3
-    virtual void vf4();                                                                  // slot 4
-    virtual void SetValue(void *target, const void *source);                             // slot 5
-    virtual void SetOriginalValue(void *target, const void *value);                       // slot 6
-    u8 m_4;
-    bool m_HasPostBlend;  // +0x05
 };
 
 // room for the result of any member: the head and the largest value behind it

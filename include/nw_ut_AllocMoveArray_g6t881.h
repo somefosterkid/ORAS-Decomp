@@ -78,6 +78,24 @@ public:
         }
         return *this;
     }
+    // g6t3417: the same swap with the size read as one word and the allocator stored last: closer in code.bin 0x0031B154
+    // (aligned 33 -> 27) and 0x0031B448 (197 -> 188), farther in the 15 kept drafts that use operator= above
+    void MoveFrom(AllocMoveArray other) {
+        if (this != &other) {
+            u32 size = other.m_SizeWord;
+            os::IAllocator *allocator = other.m_Allocator;
+            T *end = other.m_End;
+            T *elements = other.m_Elements;
+            other.m_Elements = m_Elements;
+            other.m_End = m_End;
+            other.m_Size = m_Size;
+            other.m_Allocator = m_Allocator;
+            m_Elements = elements;
+            m_End = end;
+            m_SizeWord = size;
+            m_Allocator = allocator;
+        }
+    }
     void Release() { m_Elements = 0; m_End = 0; m_Size.m_Capacity = 0; }
     // g6t888: the game's inline re-seat after a successful Alloc (code.bin 0x00313468): clear, free the old storage
     // through the old allocator, then take the new buffer as an empty array of capacity count, kind cleared

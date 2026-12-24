@@ -161,6 +161,7 @@ struct Unk_SoundStartInfo {
     s32 m_30;  // stream file index (bit 5)
     Unk_StrmData m_34;  // (bit 9)
     Unk_WaveStartInfo m_74;  // (bit 6)
+    u32 m_80;  // (bit 7, the one bit 0x0032C1A4 does not read)
     u32 m_84;  // (bit 8)
 };
 

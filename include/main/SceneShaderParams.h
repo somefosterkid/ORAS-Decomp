@@ -250,13 +250,42 @@ struct VertexLightParams {
     VertexLightSetParam *m_Sets;                // +0x00
 };
 
+// a command list: its words and how many (or, for a source, its size in bytes)
+struct CommandSpan {
+    const void *m_Data;
+    s32 m_Size;
+};
+
+// which of the light tables are loaded, one bit each
+struct LightTableBits {
+    u32 m_Count;
+    u8 *m_Bits;
+
+    void Set(u32 i) {
+        if (i < m_Count) {
+            m_Bits[i >> 3] |= 1 << (i & 7);
+        }
+    }
+    void Clear(u32 i) {
+        if (i < m_Count) {
+            m_Bits[i >> 3] &= ~(1 << (i & 7));
+        }
+    }
+};
+
+// the resource a light's table was loaded from
+struct LightTableSource {
+    u8 m_Flags;                                 // +0x00: bit 0 = absolute input
+    CommandSpan m_Commands;                     // +0x04
+    u32 m_0c;
+};
+
 // one light's lookup table: 0x410 bytes of values, then the command that loads them
 struct LightTable {
-    u8 m_Values[0x410];
+    u32 m_Values[0x104];
     bool m_IsAbs;                               // +0x410: start of the part the shader is given
     u8 m_Pad411[3];
-    void *m_Commands;                           // +0x414
-    s32 m_CommandCount;                         // +0x418
+    CommandSpan m_Commands;                     // +0x414: into m_Values, the size in words
     u32 m_41c;
 };
 
@@ -270,7 +299,9 @@ public:
     CameraParam *m_Cameras;                     // +0x48: entry 0 is not the scene's
     u8 m_Pad4c[0x24];
     VertexLightParams *m_VertexLights;          // +0x70
-    u8 m_Pad74[0x18];
+    u8 m_Pad74[0x10];
+    LightTableBits *m_LightTableBits;           // +0x84
+    LightTableSource **m_LightTableSources;     // +0x88: by light set, then light
     LightTable ***m_LightTables;                // +0x8c: by light set, then light
     const u8 **m_FogTables;                     // +0x90
 
@@ -281,6 +312,8 @@ public:
 }  // namespace SceneParam
 
 extern "C" {
+void sub_main_00183FA0(void *dst, const void *src, u32 size);   // copies words
+u32 *sub_main_001F9854(u32 *command, s32 count);                // ends a command list, returns its end
 // loads a light's lookup table; false when there is none
 bool sub_main_0037B9E4(SceneParam::SceneParams *self, const nw::gfx::ResLookupTable *table, s32 set, s32 light);
 void sub_main_0037BC64(SceneParam::SceneParams *self, nw::gfx::SceneContext *scene, nw::gfx::CameraNode *camera,

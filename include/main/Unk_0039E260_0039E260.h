@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <new>
+#include <algorithm>
 #include "types.h"
 
 extern "C" void *sub_main_0012BB30(void *heap, s32 size, s32 align, s32 flag);
@@ -98,6 +99,10 @@ public:
         return true;
     }
 
+    __forceinline void Remove(T *value) {
+        m_end = std::remove(m_begin, m_end, value);
+    }
+
     __forceinline void PushBack(T *value) {
         typedef T *Ptr;
         if (Capacity() <= Size()) {
@@ -141,8 +146,17 @@ public:
     Unk_0039E260_Skeleton *m_220;
 };
 
+// what a record points at: the destructor releases the handle it holds
+struct Unk_0039E260_Item {
+    u8 unk_00[0x2C];
+    void *m_2c;
+    s32 m_30;
+};
+extern "C" s32 sub_main_003883A8(void *a, Unk_0039E260_Item *item, s32 id);
+
 struct Unk_0039E260_Record {
-    u32 unk_0[4];
+    Unk_0039E260_Item *m_0;
+    u32 unk_4[3];
 };
 
 struct Unk_0039E260_Group {
@@ -155,7 +169,7 @@ struct Unk_0039E260_Group {
 class Unk_0039E260_Base {
 public:
     Unk_0039E260_Base(void *a) : m_4(a) {}
-    virtual void vf00();
+    virtual ~Unk_0039E260_Base() {}
 
     void *m_4;
 };
@@ -182,7 +196,7 @@ public:
             m_14[i].m_8 = 0;
         }
     }
-    virtual void vf00();
+    virtual ~Unk_main_vtable_005DE178_0039E260();  // D1 0x0039EAE4
 
     Unk_0039E260_Skeleton *m_8;
     u32 m_c;

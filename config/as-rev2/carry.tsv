@@ -7,7 +7,7 @@ DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	30	30	1788	0	0	0	0
 DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	37	37	2080	0	0	0	0
-DllBox	94	94	12512	0	0	0	0
+DllBox	104	104	17328	0	0	0	0
 DllBoxSearch	35	35	2432	0	0	0	0
 DllColosseum	34	34	4420	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
@@ -47,7 +47,7 @@ DllGameClearSave	17	17	1252	0	0	0	0
 DllGameSync	52	52	1696	0	0	0	0
 DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
-DllHeading	59	59	7352	0	0	0	0
+DllHeading	62	62	9396	0	0	0	0
 DllHologramMail	201	201	11672	0	0	0	0
 DllKawaigari	248	248	128440	0	0	0	0
 DllKawaigariArrange	30	30	3748	0	0	0	0

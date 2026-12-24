@@ -1,5 +1,7 @@
 #pragma once
 #include "types.h"
+
+class Unk_Tiny65_E;
 #include "DllBox/Unk_DllBoxDispatch.h"
 #include "DllBox/Unk_DllBoxTriple.h"
 class Unk_main_vtable_005E0D68;
@@ -59,7 +61,7 @@ struct Unk_DllBoxSlot {
     u8 pad_00[0x14];
     u32 m_14;
     void *m_18;     // g6t900: the state object 0x2A0 reads (AD50)
-    u32 m_1c;
+    Unk_Tiny65_E *m_1c;  // the cursor
     u8 pad_20[4];
     Unk_DllBoxSlotTable *m_24;
     Unk_DllBoxSlotListener *m_28;
