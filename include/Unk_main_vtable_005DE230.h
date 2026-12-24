@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "Unk_main_vtable_005DD6F8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE230_Poly {
@@ -18,6 +19,39 @@ struct Unk_main_vtable_005DE230_Poly {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
+};
+
+// the object at +0x48: shown through slot 4, hidden through slot 5 (offsets only)
+struct Unk_main_vtable_005DE230_Node {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual struct Unk_main_vtable_005DE230_Xform *vf10();
+    virtual __softfp void vf11(struct Unk_main_00395220Env *a1, struct Unk_main_00395220Env *a2,
+                      struct Unk_main_0039DE78Obj *a3, s32 a4, f32 a5);
+};
+
+// what slot 10 of the node returns (offsets only)
+struct Unk_main_vtable_005DE230_Xform {
+    u8 unk_0[0x4c];
+    f32 m_4c[3][4];  // +0x4c, the local matrix
+    u8 unk_7c[0xc];
+    u32 m_88;        // +0x88, 0x800: the matrix changed
+};
+
+// the block's part object at +0x50 (offsets only)
+struct Unk_main_vtable_005DE230_Part : public Unk_main_vtable_005DE230_Poly {
+    u8 unk_4[0x25];
+    u8 m_29;  // +0x29
+    u8 unk_2a[0x1a];
+    u32 m_44;  // +0x44, flags
 };
 
 // module code.bin; vtable of 23 slots
@@ -53,7 +87,7 @@ public:
     u8 m_7;  // +0x7, 2 fn
     void * m_8;  // +0x8, 4 fn
     Vec3 m_c;  // +0xc, 4 fn (m_c, m_10, m_14 as floats)
-    Unk_main_vtable_005DE230_Poly* m_18;  // +0x18, 3 fn
+    Unk_main_vtable_005DD6F8 *m_18;  // +0x18, 3 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
     u32 m_20;  // +0x20, 1 fn
@@ -66,17 +100,10 @@ public:
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 3 fn
     u32 m_44;  // +0x44
-    Unk_main_vtable_005DE230_Poly *m_48;  // +0x48, 5 fn, slots called 0x4,0x10,0x14,0x28
+    Unk_main_vtable_005DE230_Node *m_48;  // +0x48, 5 fn, slots called 0x4,0x10,0x14,0x28
     Unk_main_vtable_005DE230_Poly *m_4c;  // +0x4c, 5 fn, slots called 0x4
-    Unk_main_vtable_005DE230_Poly *m_50;  // +0x50, 5 fn, slots called 0x4
-    u32 m_54;  // +0x54, 1 fn
-    u32 m_58;  // +0x58, 1 fn
-    u32 m_5c;  // +0x5c, 1 fn
-    u32 m_60;  // +0x60, 1 fn
-    u32 m_64;  // +0x64, 1 fn
-    u32 m_68;  // +0x68
-    u32 m_6c;  // +0x6c
-    u32 m_70;  // +0x70
+    Unk_main_vtable_005DE230_Part *m_50;  // +0x50, 5 fn, slots called 0x4
+    struct Unk_main_0039DE78Obj *m_54[8];  // +0x54, shaders of the part object
     u8 m_74;  // +0x74, 1 fn
     u8 m_75;  // +0x75
     u8 unk_76[0x2];

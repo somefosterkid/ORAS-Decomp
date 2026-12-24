@@ -7,9 +7,33 @@
 // The 0x64-byte object built by sub_main_0054CF08 (it writes up to +0x60) and destroyed by sub_main_00338AD0.
 // Name and field meanings are unknown.
 struct Unk_Obj_0054CF08 {
-    u8 unk_00[0x44];
+    u8 unk_00[0x24];
+    u32 m_24;
+    u32 m_28;
+    u8 unk_2c[0x10];
+    const void *m_3c;  // the font
+    u8 unk_40[4];
     Unk_main_vtable_005DC048_104 *m_44;
     u8 unk_48[0x1c];
+};
+
+// what the measure function 0x003A36D8 copies into the object (offsets only)
+struct Unk_main_TextSource {
+    u8 unk_0[0x670];
+    const void *m_670;  // the default font
+    u8 unk_674[0x6b0];
+    Unk_main_vtable_005DC048_104 *m_d24;
+    u8 unk_d28[0x10];
+    u32 m_d38;
+    u32 m_d3c;
+};
+struct Unk_main_TextSourceRef {
+    Unk_main_TextSource *m_0;
+};
+// the fields of data_006173F0 this object reads
+struct Unk_main_TextGlobals {
+    u8 unk_0[0x48];
+    Unk_main_TextSourceRef *m_48;
 };
 
 #endif
