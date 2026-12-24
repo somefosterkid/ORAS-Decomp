@@ -18,7 +18,13 @@ struct ColorRgba {
 // One register colour of a Material. Its constructor is the folded empty one (0x002E7000).
 struct MaterialColor : ColorRgba {
     MaterialColor();
-    MaterialColor &operator=(ColorRgba c) {
+    MaterialColor(u32 r_, u32 g_, u32 b_, u32 a_) {
+        r = r_;
+        g = g_;
+        b = b_;
+        a = a_;
+    }
+    MaterialColor &operator=(const ColorRgba &c) {
         static_cast<ColorRgba &>(*this) = c;
         return *this;
     }

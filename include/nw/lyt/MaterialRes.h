@@ -117,7 +117,7 @@ public:
     virtual void Slot00();
     virtual void Slot04();
     virtual const void* GetResource(u32 resType, const char* name, u32* pSize); // +0x08
-    virtual void Slot0C();
+    virtual const void* GetFont(const char* name);     // +0x0C, called from TextBox::TextBox
     virtual TextureInfo GetTexture(const char *name);  // +0x10
 };
 
