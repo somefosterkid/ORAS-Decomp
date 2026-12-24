@@ -34,7 +34,7 @@ public:
     virtual void vf0(u32 a1);  // slot 0
     virtual void vf12(u32 a1);  // slot 12
     Unk_DllField_vtable_0010A998 *m_10;  // +0x10, the menu (FM_Pmn) that owns this navi
-    Unk_DllField_PmnListeners *m_14;  // +0x14, owner + 0x148
+    Unk_DllField_vtable_0010A9DC *m_14;  // +0x14, the owner's PMN_Ui member (+0x148)
     s8 m_18;  // +0x18, owner's m_144
     void *m_1c;  // +0x1c, save data +0x3418 (0x00004E40, 0x00004E48)
     void *m_20;  // +0x20, save data +0x129A0

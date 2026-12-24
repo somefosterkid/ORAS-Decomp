@@ -12,7 +12,7 @@ extern "C" u8 sub_main_003A1080(Unk_main_vtable_005DE230 *param_1)
   param_1->m_8 = (void *)0x0;
   param_1->m_7 = 1;
   param_1->m_c = Vec3Init(0.0f, 0.0f, 0.0f);
-  param_1->m_18 = (Unk_main_vtable_005DE230_Poly *)0x0;
+  param_1->m_18 = 0;
   param_1->m_1c = 0;
   param_1->m_20 = 0;
   param_1->m_24 = (void *)0x0;

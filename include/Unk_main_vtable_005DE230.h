@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "Unk_main_vtable_005DD6F8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE230_Poly {
@@ -53,7 +54,7 @@ public:
     u8 m_7;  // +0x7, 2 fn
     void * m_8;  // +0x8, 4 fn
     Vec3 m_c;  // +0xc, 4 fn (m_c, m_10, m_14 as floats)
-    Unk_main_vtable_005DE230_Poly* m_18;  // +0x18, 3 fn
+    Unk_main_vtable_005DD6F8 *m_18;  // +0x18, 3 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
     u32 m_20;  // +0x20, 1 fn

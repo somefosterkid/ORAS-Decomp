@@ -4,7 +4,7 @@
 #include "gdata/DllSangoZukan.h"
 
 void* Zukan_BufferInit(void* mem, u32 a, void* heap);
-void Zukan_BufferBind(u32 a, u32 b, void* c);
+void Zukan_BufferBind(Unk_ZukanLinkMsg *a, u32 b, void* c);
 void* sub_00352478(void* mem);
 void sub_00347E48(void* obj, void* heap, void* a, void* host, void* b, void* c);
 void sub_00352194(void* obj, void* a, u32 b, void* data);

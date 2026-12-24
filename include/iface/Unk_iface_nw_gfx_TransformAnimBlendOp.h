@@ -6,15 +6,15 @@
 #define INCLUDE_IFACE_UNK_IFACE_NW_GFX_TRANSFORMANIMBLENDOP_H
 
 #include "types.h"
+#include "iface/Unk_iface_nw_anim_AnimBlendOp.h"
 
-class Unk_iface_nw_gfx_TransformAnimBlendOp {
+// g6t3417: edited by hand; it derives from AnimBlendOp (same slots, same two bytes)
+class Unk_iface_nw_gfx_TransformAnimBlendOp : public Unk_iface_nw_anim_AnimBlendOp {
 public:
     virtual ~Unk_iface_nw_gfx_TransformAnimBlendOp() {}  // slots 0,1
-    virtual void vf2(u32 a1, u32 a2, u32 a3) = 0;  // slot 2
-    virtual void vf3(u32 a1) = 0;  // slot 3
-    virtual void vf4() = 0;  // slot 4
-    virtual void vf5(u32 a1, u32 a2);  // slot 5
-    virtual void vf6(u32 a1, u32 a2);  // slot 6
+
+protected:
+    Unk_iface_nw_gfx_TransformAnimBlendOp() : Unk_iface_nw_anim_AnimBlendOp(true, true) {}
 };
 
 #endif
