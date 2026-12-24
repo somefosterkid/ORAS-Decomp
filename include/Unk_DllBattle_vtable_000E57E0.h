@@ -119,6 +119,9 @@ class Unk_main_Heap;
 class Unk_DllBattle_Actor;
 struct BtlEffectMgr;
 class Unk_main_0037858C;
+class Unk_main_vtable_005DDC80;
+class Unk_main_vtable_005E1318;
+class Unk_main_vtable_005E0EF0;
 class Unk_main_vtable_005DECDC;
 class Unk_main_vtable_005DDA20;
 struct Unk_DllBattle_Obj80;
@@ -229,7 +232,7 @@ struct Unk_DllBattle_Gfx {
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
-    virtual void vf20();
+    virtual f32 vf20();
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
@@ -241,7 +244,7 @@ struct Unk_DllBattle_Gfx {
     virtual void vf29();
     virtual void vf30();
     virtual bool vf31();
-    virtual void vf32();
+    virtual void vf32(s32 on);
     virtual void vf33();
     virtual void vf34();
     virtual void vf35();
@@ -264,13 +267,13 @@ struct Unk_DllBattle_Gfx {
     virtual void vf52();
     virtual void vf53();
     virtual void vf54();
-    virtual void vf55();
+    virtual void vf55(s32 a1);
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
     virtual void vf59(u8 a1);
     virtual void vf60();
-    virtual void vf61();
+    virtual void vf61(s32 a1, Vec3 *out);
     virtual void vf62();
     virtual void vf63();
     virtual void vf64();
@@ -285,15 +288,19 @@ struct Unk_DllBattle_Gfx {
     u8 unk_4[0xb4];
     Unk_DllBattle_vtable_000E57E0 *m_b8;  // +0xb8: the battle screen
     s32 m_bc;
-    u8 unk_C0[0x38];
+    u32 m_c0;  // +0xc0: the low byte is tested (0x00031DE0)
+    u8 unk_C4[0x30];
+    Unk_main_vtable_005DDC80 *m_f4;  // +0xf4
     void *m_f8;
-    u8 unk_FC[0x60];
+    u8 unk_FC[0x4];
+    Unk_main_vtable_005E1318 *m_100;  // +0x100
+    u8 unk_104[0x58];
     Unk_main_0037858C *m_15c;  // +0x15c: a camera
     u8 unk_160[0x4];
-    void *m_164;
+    Unk_main_vtable_005E0EF0 *m_164;
     u8 unk_168[0xc];
     s32 m_174;
-    u8 unk_178[0x4];
+    f32 m_178;  // +0x178: the scale of an actor without a size class
     u8 m_17c;
     u8 unk_17D;
     u8 m_17e;

@@ -2,6 +2,7 @@
 #define G6_UNK_DLLBATTLE_FLOW_00033140_A0_H
 
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_struct_000648E8.h"
 
 class Unk_DllBattle_vtable_000E57E0;
 
@@ -34,7 +35,8 @@ struct Unk_DllBattle_flow_00033140_A0 {
     s32 m_54;
     u8 m_pad3[0xA];
     u8 m_62;
-    u8 m_pad4[0x125];
+    u8 m_pad4[0x75];
+    Unk_DllBattle_struct_000648E8 m_d8;  // +0xd8: the placement worker (0x00031DE0)
     u8 m_188;
 };
 
