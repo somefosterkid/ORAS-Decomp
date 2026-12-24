@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005E0620_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DF084.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005E0620_Poly {
@@ -10,10 +11,6 @@ struct Unk_main_vtable_005E0620_Poly {
     virtual void vf2(u32 a1);
 };
 
-// member object with an out-of-line destructor (code.bin:0x003B68C0)
-struct Unk_main_sub_003B68C0 {
-    ~Unk_main_sub_003B68C0();
-};
 
 // RTTI: ...::IrConnectListener (second base, 5 slots; names guessed)
 struct Unk_main_vtable_005E0620_Listener {
