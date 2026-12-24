@@ -3,16 +3,27 @@
 
 struct FieldAnimTarget;
 
+/* data +0xdc of the object; m_c selects the direction (DllField:0x000D4984) */
+struct FieldAnimData {
+    u8 pad_0[0xc];
+    s32 m_c;
+};
+
 /* step-machine object of the DllField 0x000D2EA4 family (six twin update functions) */
 struct FieldAnimStep {
     u8 m_0[0x98];
     FieldAnimTarget *m_98;
-    u8 pad_9C[0x8e];
+    u8 pad_9C[0x40];
+    FieldAnimData *m_dc;  // +0xdc
+    u8 pad_E0[0x4a];
     u16 m_12A;
-    u8 m_12C;
+    bool m_12C;
     u8 pad_12D[0x3];
     f32 m_130;  // +0x130, landlint_m2c owner fold
-    u8 pad_134[0xa];
+    f32 m_134;    // +0x134 x speed
+    f32 m_138;    // +0x138
+    bool m_13c;     // +0x13c inside the range
+    u8 m_13d;     // +0x13d animation to return to
     u8 m_13e;  // +0x13e, landlint_m2c owner fold
     u8 m_13f;  // +0x13f, landlint_m2c owner fold
     u8 pad_140[0x1];
