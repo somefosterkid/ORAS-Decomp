@@ -58,7 +58,8 @@ struct Unk_DllKawaigari_ShapeWork {
     Unk_DllKawaigari_DiffProfile m_diffProfile;     // +0x27E28
     Unk_DllKawaigari_SumProfile m_sumProfile;       // +0x2CC58
     s16 m_centered[400];    // +0x368A8: the window minus the template mean (a profile uses 20, a 20x20 patch 400)
-    s32 unk_36BC8[(0x36DA8 - 0x36BC8) / 4];
+    s32 unk_36BC8[(0x36D58 - 0x36BC8) / 4];
+    Unk_DllKawaigari_PointD m_axisPoints[5];                      // +0x36D58: the points 0x0000CD08 fits a line to
     Unk_DllKawaigari_EyePoint m_eye[5];              // +0x36DA8
     Unk_DllKawaigari_EyePoint m_lid[4];              // +0x36DE4: between two eye points
     Unk_DllKawaigari_PeakList m_maxima;              // +0x36E14

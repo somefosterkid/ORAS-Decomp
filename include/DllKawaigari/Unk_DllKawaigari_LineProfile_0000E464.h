@@ -30,9 +30,14 @@ struct Unk_DllKawaigari_SumProfile {
 };
 // g6t997: a point list (x, y pairs) and the owner of 0x0000EA18 (only +0xE4 known: the crop size)
 struct Unk_DllKawaigari_ContourLink;
+// g6t2439: one (x, y) point; 0x0000CD08 reads list entries 37..67 (ids in m_links->m_id4) and appends two
+struct Unk_DllKawaigari_PointD {
+    double x;
+    double y;
+};
 struct Unk_DllKawaigari_PointListD {
     s32 m_count;
-    double *m_xy;
+    Unk_DllKawaigari_PointD *m_xy;
     const Unk_DllKawaigari_ContourLink *m_links;     // +0x8 (0x0000EC28)
 };
 // g6t1571: one pyramid level of a shape model (0x000061E8 reads the count and links; 56 bytes)
