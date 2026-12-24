@@ -1,6 +1,8 @@
 #ifndef DLLBOX_UNK_DLLBOXMENUSTEP_H
 #define DLLBOX_UNK_DLLBOXMENUSTEP_H
 #include "types.h"
+
+class Unk_Tiny65_E;
 #include "DllBox/Unk_DllBoxMenu.h"
 #include "DllBox/Unk_DllBoxDispatch.h"
 struct Unk_DllBoxStepHolder {
@@ -9,7 +11,7 @@ struct Unk_DllBoxStepHolder {
 };
 struct Unk_DllBoxStepSlot {
     u8 m_00[0x1c];
-    u32 m_1c;
+    Unk_Tiny65_E *m_1c;  // the cursor
 };
 struct Unk_DllBoxStepCursor {
     Unk_DllBoxStepHolder *m_00;
