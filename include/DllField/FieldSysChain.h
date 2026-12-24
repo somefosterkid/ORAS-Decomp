@@ -51,7 +51,9 @@ public:
     u8 m_unk38[0xAA0 - 0x38];
     FieldMgrAA0* m_aa0;
     void* m_aa4;
-    u8 m_unkAA8[0xBC0 - 0xAA8];
+    u8 m_unkAA8[0xB7C - 0xAA8];
+    void* m_b7c;                // fade target (DllField 0004F440)
+    u8 m_unkB80[0xBC0 - 0xB80];
     void* m_bc0;
     u8 m_unkBC4[0xE54 - 0xBC4];
     s8 m_e54;                   // -1 = none (DllField 0008747C, 00030FE8, 00032824)
