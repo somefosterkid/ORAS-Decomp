@@ -15,3 +15,5 @@ g_DllBattle_104AC8 = DllBattle:0x00104AC8
 _ZTV13BtlFloatTrack = DllBattle:0x000E60BC
 __cxa_guard_acquire = DllBattle:0x00000B60
 __cxa_guard_release = DllBattle:0x00000B68
+_ZN29Unk_DllBattle_vtable_000E5BC8C1EP13Unk_main_HeapS1_PvP34Unk_DllBattle_vtable_000E5E8C_PolyjPPKvtS2_ah = DllBattle:0x00059AD8
+_ZN29Unk_DllBattle_vtable_000E5DF0C1EP13Unk_main_HeapS1_PvP34Unk_DllBattle_vtable_000E5E8C_PolyjPPKvtS2_ah = DllBattle:0x00059CBC
