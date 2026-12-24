@@ -25,6 +25,13 @@ template <typename T> inline T *ResOffsetShared(const s32 *field, u8 *const &non
     return reinterpret_cast<T *>(offset != 0 ? base + offset : none);
 }
 
+// the same with a literal null (code.bin 0x002F6278)
+template <typename T> inline T *ResOffsetOnce(const s32 *field) {
+    u8 *base = const_cast<u8 *>(reinterpret_cast<const u8 *>(field));
+    s32 offset = *field;
+    return offset != 0 ? reinterpret_cast<T *>(base + offset) : 0;
+}
+
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
     if (target != 0) {
