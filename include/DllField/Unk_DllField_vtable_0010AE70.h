@@ -3,16 +3,17 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010AE70_H
 
 #include "types.h"
+#include "Unk_PssTimedAction.h"
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
 #include "DllField/Unk_DllField_vtable_0010ABCC.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010AE70_Poly {
-    virtual void vf0(u32 a1, u32 a2);
+    virtual Unk_PssVec vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(u32 a1, u32 a2);
-    virtual void vf4(u32 a1);
+    virtual u32 vf4();
 };
 
 class Unk_DllField_flow_0006ECF8_A0;
