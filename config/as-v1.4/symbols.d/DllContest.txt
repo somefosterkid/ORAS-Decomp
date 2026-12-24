@@ -1,0 +1,3 @@
+# DllContest: names for match.py (tools/g6/symbols.py add)
+__cxa_guard_acquire = DllContest:0x00000468
+__cxa_guard_release = DllContest:0x00000470
