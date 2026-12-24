@@ -1,6 +1,7 @@
 #ifndef DLLCOMMENDATION_COMMENDATIONSTEP_H
 #define DLLCOMMENDATION_COMMENDATIONSTEP_H
 #include "types.h"
+#include "PtmfWords.h"
 
 struct CommendationHeapRef {
     void *m_0;
@@ -28,7 +29,12 @@ struct CommendationWorkListener {
 
 // 0xA8-byte object; only the offsets are the game's
 struct CommendationWork : CommendationWorkHead, CommendationWorkListener {
-    u64 m_78;
+    typedef s32 (CommendationWork::*Step)();
+    union {
+        u64 m_78;
+        Step m_step;               // +0x78, run while m_80 is set; true moves on
+        Unk_PtmfWords m_stepWords;
+    };
     u8 m_80;
     u8 unk_81[3];
     u32 m_84;
