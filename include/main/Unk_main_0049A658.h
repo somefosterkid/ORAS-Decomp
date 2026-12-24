@@ -162,10 +162,16 @@ extern "C" s32 sub_main_0036ECC4(void *a0);
 extern "C" void *sub_main_0049521C(Unk_main_0049A658_Slots *slots, s32 player);
 extern "C" s32 sub_main_004A053C(void *obj, u64 key, s32 *id);
 extern "C" void *sub_main_0012BB4C(void *heap, s32 id, s32 flag);
+// Unk_main_0049A658_Load.h declares the two cache calls as their callees read them (no r1 argument);
+// the drafts of this file's older loaders still pass the extra one
+#ifndef UNK_MAIN_0049A658_CACHE_BY_KEY
 extern "C" void sub_main_004A0304(void *obj, void **dest, u64 key, s32 *id, void **out);
+#endif
 extern "C" s32 sub_main_0011CA10(void *a0, s32 a1);
-extern "C" void sub_main_0036ED10(void *a0, void *heap, s32 index, void *buffer, s32 a4, s32 a5, s32 a6);
+extern "C" s32 sub_main_0036ED10(void *a0, void *heap, s32 index, void *buffer, s32 a4, s32 a5, s32 a6);
+#ifndef UNK_MAIN_0049A658_CACHE_BY_KEY
 extern "C" void sub_main_004A03C8(void *obj, s32 id, u64 key, s32 id2, s32 flag, void *buffer);
+#endif
 #include "main/Unk_main_0049A658_File.h"
 
 extern "C" void sub_main_0036B7BC(Unk_main_0049A658_File *file);
