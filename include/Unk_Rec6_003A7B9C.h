@@ -9,7 +9,16 @@
 struct Unk_Rec6_003A7B9C {
     u8 *m_0;
     u8 m_4;
-    u8 m_5;
+    u8 m_5;    // sort key of the queue
+    f32 m_8[3]; // sub_main_003A7B9C copies 0x14 bytes
+};
+
+// Fixed-capacity queue of those records, kept sorted by m_5 (sub_main_003A7B9C).
+struct Unk_Queue_003A7B9C {
+    u8 m_0[8];
+    Unk_Rec6_003A7B9C *m_items;
+    u32 m_count;
+    u32 m_max;
 };
 
 #endif
