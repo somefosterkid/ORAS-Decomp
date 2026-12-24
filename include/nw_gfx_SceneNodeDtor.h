@@ -76,14 +76,15 @@ __forceinline SceneNode::~SceneNode() {
     DestroyNodeBuffer(m_Buffer34);
 }
 
-class TransformNode : public SceneNode {
+// the destructor layout of nw::gfx::TransformNode (nw_gfx_SceneContext.h declares its matrices; the two layouts are not merged yet)
+class TransformNodeDtorView : public SceneNode {
 public:
-    __forceinline virtual ~TransformNode() { DestroyNodeBuffer(m_Buffer130); }
+    __forceinline virtual ~TransformNodeDtorView() { DestroyNodeBuffer(m_Buffer130); }
     u8 m_Pad4C[0x130 - 0x4C];
     ArrayBuffer<SceneNodeResource *> *m_Buffer130;   // +0x130
 };
 
-class ParticleEmitter : public TransformNode {
+class ParticleEmitter : public TransformNodeDtorView {
 public:
     virtual ~ParticleEmitter();
     u8 m_Pad134[0x15c - 0x134];
@@ -121,7 +122,7 @@ struct NodeHandleMemory {
 };
 
 // class not named yet: its vtable is at 0x005DBC04
-class SceneNode005DBC04 : public TransformNode {
+class SceneNode005DBC04 : public TransformNodeDtorView {
 public:
     virtual ~SceneNode005DBC04();
     u8 m_Pad134[0x148 - 0x134];
@@ -133,7 +134,7 @@ public:
 };
 
 // class not named yet: its vtable is at 0x005DBCA8
-class SceneNode005DBCA8 : public TransformNode {
+class SceneNode005DBCA8 : public TransformNodeDtorView {
 public:
     virtual ~SceneNode005DBCA8();
     u8 m_Pad134[0x258 - 0x134];
