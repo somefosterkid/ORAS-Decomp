@@ -263,7 +263,7 @@ u32 sub_003BD790(u8 *);
 u32 sub_003FBFE4(u8 *, u32);
 u8 *sub_003FC27C(u32, u32);
 u32 sub_003FD378(u32, bool);
-u32 sub_main_0015EBE0(u32, u32);
+u32 sub_main_0015EBE0(void *, u32);
 u8 *sub_0011FBB8(u32, u32);
 u32 sub_001E7214(u32, u32);
 u32 sub_0050630C(u8 *, u32);
