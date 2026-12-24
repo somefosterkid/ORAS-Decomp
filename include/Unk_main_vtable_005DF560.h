@@ -16,7 +16,10 @@ public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
     virtual u32 vf1();  // slot 1
     u32 m_4;  // +0x4, 1 fn
-    u32 m_8;  // +0x8, flag word
+    union {
+        u32 m_8;  // +0x8, flag word
+        u8 unk_8[0x4];
+    };
     u16 m_c;  // fieldinfer: +0xc, 5 fn (asm)
     u16 m_e;  // fieldinfer: +0xe, 2 fn (asm)
     u16 m_10;  // +0x10 (g6t397: was u32; +0x12 is a u16 in every user)
