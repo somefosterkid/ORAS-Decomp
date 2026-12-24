@@ -30,6 +30,7 @@ struct StrInputLangEntry {
 };
 struct StrInputLangTable {
     StrInputLangEntry *m_0;
+    u32 m_4;                 // +0x04: number of entries (0x000035D0 looks a language up by m_4 of the entry)
 };
 struct StrInputBufB {
     u8 m_00[0x18];

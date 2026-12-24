@@ -77,11 +77,16 @@ struct Unk_MatAnimState {
 
     void SetFormatFlag(u32 bit, bool on)
     {
-        if (on) {
-            m_formatFlags02 |= bit;
-        } else {
-            m_formatFlags02 &= ~bit;
-        }
+        m_formatFlags02 = on ? (m_formatFlags02 | bit) : (m_formatFlags02 & ~bit);
+    }
+
+    void SetTexture(u32 index, u32 bit, const nw::lyt::Vec2 &size, u8 format)
+    {
+        f32 x = size.x;
+        f32 y = size.y;
+        m_texSize[index].x = x;
+        m_texSize[index].y = y;
+        SetFormatFlag(bit, format == 0xc);
     }
 };
 

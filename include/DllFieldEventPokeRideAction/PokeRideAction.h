@@ -2,6 +2,10 @@
 #define POKERIDEACTION_H
 
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
+#include "Unk_main_vtable_005DDFBC.h"
+#include "Unk_main_vtable_005DE154.h"
+#include "Unk_main_Member3A7FF0.h"
 
 // Field event "Pokemon ride" action. Layout derived from the init/cleanup/update methods; names guessed.
 struct RideHeap;
@@ -9,12 +13,15 @@ struct RideContext { u8 m_unk00[0x48]; void* m48; };
 struct RideSystem { u8 m_unk00[0x34]; void* m34; };
 struct RideResource;
 struct RideOwned { virtual ~RideOwned(); u8 m_unk04[8]; };
-struct RideSlot { u8 m_unk00[0x24]; };
-struct RideModel { u8 m_unk00[0x40]; };
-struct RideAnimCtrl { u8 m_unk00[0xD4]; };
+// slots and models are code.bin classes (destructors 0x00395FB8 and 0x0039E1B8)
+typedef Unk_main_vtable_005DDFBC RideSlot;
+typedef Unk_main_vtable_005DE154 RideModel;
+// destructor is code.bin 0x0047C044
+struct RideAnimCtrl { ~RideAnimCtrl(); u8 m_unk00[0xD4]; };
 
-struct PokeRideAction {
-    u8 m_unk00[0x1c];
+// RTTI EventPokeRideAction (vtable 0x104C); base gamesystem::GameEvent
+struct PokeRideAction : public Unk_main_vtable_005D47C0 {
+    u8 m_unk18[4];
     RideSystem* m_system;     // 1c
     RideResource* m_resource; // 20
     u8 m_unk24[8];
@@ -27,7 +34,8 @@ struct PokeRideAction {
     RideOwned* m_ownedA;      // 38
     RideOwned* m_ownedB;      // 3c
     u32 m_40;
-    u8 m_unk44[4];
+    Unk_main_Member3A7FF0 m_44;
+    u8 m_unk45[3];
     RideModel m_models[6];    // 48
     RideSlot m_slots[5];      // 1c8
     u8 m_flags[5];            // 27c
@@ -36,6 +44,7 @@ struct PokeRideAction {
     f32 m_timeA;              // 358
     f32 m_timeB;              // 35c
 
+    virtual ~PokeRideAction();
     void Init(RideContext* ctx);
     void Cleanup();
     bool StepAnim(u32 i);

@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllSequence_00000968(s32 a0);
+extern "C" int sub_DllSequence_00000968(void *a0);
 
 #endif

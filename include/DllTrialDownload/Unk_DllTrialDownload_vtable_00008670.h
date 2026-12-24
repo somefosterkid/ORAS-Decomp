@@ -27,7 +27,7 @@ public:
     virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
+    virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     virtual void vf9();  // slot 9
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)

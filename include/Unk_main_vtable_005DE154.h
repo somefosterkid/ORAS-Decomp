@@ -2,6 +2,12 @@
 #define UNK_MAIN_VTABLE_005DE154_H
 
 #include "types.h"
+#include "Unk_Vec12f_0039D3A8.h"
+
+namespace nw { namespace gfx {
+struct ResGraphicsFile;
+struct ResGraphicsFileData;
+} }
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
@@ -20,15 +26,13 @@ struct Unk_main_vtable_005DE154 {
     u32 m_18;   // +0x18 [str]
     u8 m_1c;   // +0x1c [strb]
     u8 unk_1d[0x3];
-    void** m_20;   // +0x20 [ldr,str]
+    nw::gfx::ResGraphicsFile* m_20;   // +0x20 [ldr,str]: heap-allocated handle of m_38
     u32 m_24;   // +0x24 [str]
     u8 m_28;   // +0x28 [strb]
     u8 m_29;   // +0x29 [strb]
     u8 unk_2a[0x2];
-    u32 m_2c;   // +0x2c [str]
-    void* m_30;   // +0x30 [ldr,str]
-    u32 m_34;   // +0x34 [str]
-    u32 m_38;   // +0x38 [ldr,str]
+    Unk_Vec12f_0039D3A8 m_2c;   // +0x2c..0x37: the three location flags given to 0x0039D3A8
+    nw::gfx::ResGraphicsFileData* m_38;   // +0x38 [ldr,str]: the file's data
     u8 m_3c;   // +0x3c [ldrb,strb]
 };
 

@@ -3,6 +3,34 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_00031070_H
 
 #include "types.h"
+#include "Unk_ZukanScreenHost.h"
+
+struct Unk_ZukanLink;
+struct Unk_DllBattle_Obj8;
+
+// (message id, pane id) rows of the three list panes
+struct Unk_ZukanPaneIds {
+    u32 m_msg;
+    u32 m_pane;
+};
+extern "C" const Unk_ZukanPaneIds data_DllSangoZukan_0002C2C0[3];
+
+// what the list screen's constructor takes
+struct Unk_DllSangoZukan_vtable_00031070_Arg {
+    Unk_main_Heap *m_0;
+    Unk_main_Heap *m_4;
+    u32 m_8;
+    Unk_ZukanLink *m_c;
+    u32 m_10[3];
+    u32 m_1c[3];
+    Unk_DllBattle_Obj8 *m_28;
+    Unk_DllSangoZukan_vtable_00031070_Arg() : m_0(0), m_4(0), m_8(0), m_c(0), m_28(0) {
+        for (int i = 0; i < 3; i++) {
+            m_10[i] = 0;
+            m_1c[i] = 0;
+        }
+    }
+};
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSangoZukan_vtable_00031070_Poly {
@@ -15,7 +43,7 @@ struct Unk_DllSangoZukan_vtable_00031070_Poly {
 //   base zk_util::WaitFlowBase at +0x0
 class Unk_DllSangoZukan_vtable_00031070 {
 public:
-    Unk_DllSangoZukan_vtable_00031070();  // ctor DllSangoZukan:000275A4
+    Unk_DllSangoZukan_vtable_00031070(const Unk_DllSangoZukan_vtable_00031070_Arg &arg);  // ctor DllSangoZukan:000275A4
     virtual ~Unk_DllSangoZukan_vtable_00031070();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

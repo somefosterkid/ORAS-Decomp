@@ -11,9 +11,11 @@ class Unk_main_vtable_005DE85C {
 public:
     Unk_main_vtable_005DE85C(u32 a1);  // ctor code.bin:0011F26C
     virtual ~Unk_main_vtable_005DE85C();  // slots 0,1
-    void *m_4;  // +0x4, 3 fn  // fieldinfer: was u32, 3 fn (asm)
+    void **m_4;  // +0x4, 3 fn: owned array of m_8 owned objects (each destroyed by sub_main_003B0BA4)
     u32 m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 1 fn
+
+    void Release(u32 i);
 };
 
 // allocated with size 0x10 at 1 constructor call site(s) (32-bit layout)

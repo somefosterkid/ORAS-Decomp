@@ -87,16 +87,16 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" s32 sub_main_004EA53C(s32 arg0, s32 arg1, u32 arg2) {
+extern "C" Unk_IdEntry *sub_main_004EA53C(s32 arg0, s32 arg1, u32 arg2) {
     u32 sp0;
-    s32 temp_r0;
+    Unk_IdEntry *temp_r0;
 
     temp_r0 = sub_main_004EA3C4(arg0, arg1, &sp0);
     if (temp_r0 == 0) {
         sub_00126174(0, 0, 0);
     }
     if (arg2 < sp0) {
-        return temp_r0 + (arg2 * 4);
+        return &temp_r0[arg2];
     }
     return 0;
 }

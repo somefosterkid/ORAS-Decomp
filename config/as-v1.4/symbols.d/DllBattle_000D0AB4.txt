@@ -1,0 +1,3 @@
+_ZN24Unk_main_vtable_005E118CC2Ev = DllBattle:0x00001990  # import veneer: constructor code.bin:0x00482458
+_ZN28Unk_DllBattle_000D0AB4_EntryC1Ev = DllBattle:0x000D7260  # empty element constructor
+_ZTV22Unk_DllBattle_000D0C28 = DllBattle:0x000E6254  # its vtable (address point 000E625C)

@@ -12,7 +12,9 @@ struct Unk_ContestIds5 {
 };
 
 struct Unk_ContestSeqData {
-    u8 unk_0[0x3B8];
+    u8 unk_0[0x2C4];
+    Unk_ContestIds4 m_2C4;
+    u8 unk_2D4[0x3B8 - 0x2D4];
     u32 m_3B8[3];
     Unk_ContestIds4 m_3C4;
     Unk_ContestIds4 m_3D4;

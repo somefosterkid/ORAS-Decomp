@@ -1,0 +1,2 @@
+# DllFieldEventPokeRideAction: names for match.py (tools/g6/symbols.py add)
+_ZTV14PokeRideAction = DllFieldEventPokeRideAction:0x00001044

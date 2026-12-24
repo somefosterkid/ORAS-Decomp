@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSUBSCREENTUTORIAL_VTABLE_000022B0_H
 
 #include "types.h"
+#include "PtmfWords.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllSubScreenTutorial/Unk_DllSubScreenTutorial_UIInputListener.h"
 struct Unk_DllSubScreenTutorial_vtable_000022B0_98;
@@ -36,11 +37,18 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
+    virtual bool Select(u32 id);  // slot 12: overrides Unk_DllSubScreenTutorial_UIInputListener (its slot 0)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     Unk_DllSubScreenTutorial_vtable_000022B0_Poly *m_78;  // +0x78, 3 fn, slots called 0x4
-    u32 m_7c;  // +0x7c, 3 fn
-    u32 m_80;  // +0x80, 3 fn
+    typedef s32 (Unk_DllSubScreenTutorial_vtable_000022B0::*Step)();
+    union {
+        struct {
+            u32 m_7c;  // +0x7c, 3 fn
+            u32 m_80;  // +0x80, 3 fn
+        };
+        Step m_step;                // +0x7c, run while m_84 is set; true moves on
+        Unk_PtmfWords m_stepWords;
+    };
     u8 m_84;  // +0x84, 1 fn
     u8 unk_85[0x3];
     u32 m_88;  // +0x88, 2 fn

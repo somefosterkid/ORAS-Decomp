@@ -21,21 +21,21 @@ public:
     virtual void vf10();
     virtual void vf11();
     // slot 12 (+0x30): set up from a camera description (g6t943: the demo modules' camera setups)
-    virtual void SetupDesc(u32 arg, const struct Unk_DemoCameraDesc *desc);
+    virtual void SetupDesc(void *gfx, const struct Unk_DemoCameraDesc *desc);
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15();
+    virtual void vf15(const struct Vec3 *pos, const struct Vec3 *target);
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void vf21();
+    virtual u8 *vf21();  // the camera state block
     virtual void vf22();
     virtual void vf23();
     virtual void vf24();
     // slot 25 (+0x64): set up from a resource id, two 3-float vectors, six floats and a count
-    virtual void Setup(s32 id, const f32 *v0, const f32 *v1, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, s32 n);
+    virtual void Setup(void *id, const f32 *v0, const f32 *v1, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, s32 n);
 
     // the part 0x348 works on: m_94 when set, else the object itself
     Unk_main_0037858C *Target() {
@@ -45,7 +45,20 @@ public:
 
     u8 pad_4[0x90];
     Unk_main_0037858C *m_94;
-    u8 pad_98[0xB0 - 0x98];
+    u8 pad_98[0xa4 - 0x98];
+    f32 m_a4;
+    f32 m_a8;  // blend rate, 0..1
+    u32 m_ac;
+
+
+    void SetRate(f32 v) {
+        if (v < 0.0f)
+            m_a8 = 0.0f;
+        else if (v > 1.0f)
+            m_a8 = 1.0f;
+        else
+            m_a8 = v;
+    }
 };
 
 #endif

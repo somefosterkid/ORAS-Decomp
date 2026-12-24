@@ -12,9 +12,9 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllSequence_0000F3E0(Unk_DllSequence_vtable_00018DAC *param_1)
 {
   int iVar1;
-  int iVar2;
+  Unk_SeqSlotObj *iVar2;
   
-  iVar2 = *(int *)(param_1->m_10 + param_1->m_18 * 0x18 + 0xc);
+  iVar2 = param_1->m_10[param_1->m_18].m_c;
   if ((iVar2 != 0) && (iVar1 = sub_DllSequence_000009D8(iVar2), iVar1 == 0)) {
     sub_DllSequence_000009E0(iVar2);
     return;

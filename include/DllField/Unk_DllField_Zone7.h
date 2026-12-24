@@ -41,14 +41,27 @@ struct Unk_DllField_Slot7 {
 
 struct Unk_DllField_Zone7 {
     void* m_00;
-    void* m_04;
+    struct Unk_DllField_ZoneHolder* m_holder;
     void* m_08;
-    u8 m_unk0c[0x1c];
+    struct Unk_DllField_vtable_00106CE0* m_owner;
+    u8 m_unk10[4];
+    f32 m_14;
+    u8 m_unk18[8];
+    void* m_20;
+    void* m_24;
     u32 m_28;
     u8 m_unk2c[0xc9c];
     Unk_DllField_Slot7 m_slots[100];
-    u8 m_unk2c08[0x3920 - 0x2c08];
+    u8 m_unk2c08[0x38ea - 0x2c08];
+    u8 m_38ea;
+    u8 m_unk38eb[5];
+    void* m_38f0[10];
+    u8 m_unk3918[2];
+    u16 m_391a;
+    u8 m_391c;
+    u8 m_unk391d[3];
     Unk_DllField_List7 m_list;
+    u8 m_unk392c[0x3948 - 0x392c];
 };
 
 struct Unk_DllField_Fld7 {

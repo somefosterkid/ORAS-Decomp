@@ -4,7 +4,9 @@
 #include "Unk_main_vtable_005DD9BC.h"
 
 struct Unk_main_vtable_005DD9E4 : Unk_main_vtable_005DD9BC {
+    Unk_main_vtable_005DD9E4() : m_c(0) {}
     virtual ~Unk_main_vtable_005DD9E4();
+    void *m_c;
 };
 
 // One definition: derived destructors fold it in; the source emitting D0/D1 includes this header too.

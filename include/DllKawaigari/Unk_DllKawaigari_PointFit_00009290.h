@@ -25,4 +25,6 @@ extern "C" s32 sub_DllKawaigari_00009290(const Unk_DllKawaigari_PointSet *to, co
                                          Unk_DllKawaigari_Similarity *out);
 extern "C" s32 sub_DllKawaigari_0000D860(const Unk_DllKawaigari_Similarity *sim, const Unk_DllKawaigari_PointSet *src,
                                          Unk_DllKawaigari_PointSet *dst);
+extern "C" s32 sub_DllKawaigari_0000DA10(const Unk_DllKawaigari_Similarity *sim, const Unk_DllKawaigari_PointSet *src,
+                                         Unk_DllKawaigari_PointSet *dst);
 #endif

@@ -1,0 +1,1 @@
+_ZN24Unk_main_vtable_005DE48CC2EP13Unk_main_Heapji = 0x0014E424  # the base constructor DllBattle:0x0005C618 calls (heap, stack size, flag)

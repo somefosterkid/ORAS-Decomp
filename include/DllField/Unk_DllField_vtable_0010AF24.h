@@ -34,12 +34,12 @@ public:
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    Unk_DllField_vtable_0010AF24_Poly *m_3c;  // +0x3c, 1 fn, slots called 0x8
     u8 unk_40[0x10];
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u8 m_58;  // +0x58, 1 fn
-    u8 unk_59[0x7];
+    u8 unk_59[0x3];
+    u32 m_5c;
     u8 m_60;  // +0x60, 1 fn
     u8 m_61;  // +0x61, classgrow: game access sites
     s8 m_62;  // +0x62, classgrow: game access sites

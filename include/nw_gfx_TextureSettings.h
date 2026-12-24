@@ -22,8 +22,32 @@ struct ResTextureCoordinatorData {
     u8 m_IsEnabled;                 // +0x25
     u8 m_Pad26[2];
     Mtx34 m_Matrix;                 // +0x28
+    void SetDirty(bool dirty) { m_IsDirty = dirty; }
+    ResTextureCoordinatorData(const ResTextureCoordinatorData &other);   // code.bin 0x00310C04
 };
-struct ResTextureCoordinator { ResTextureCoordinatorData *m_Data; };
+struct ResTextureCoordinator {
+    ResTextureCoordinator() : m_Data(0) {}
+    explicit ResTextureCoordinator(ResTextureCoordinatorData *data) : m_Data(data) {}
+    void SetScale(nw::lyt::Vec2 v) {
+        nw::lyt::Vec2 &current = m_Data->m_Scale;
+        if (current.x != v.x || current.y != v.y) {
+            current.x = v.x;
+            current.y = v.y;
+            m_Data->SetDirty(true);
+        }
+    }
+    void SetTranslate(nw::lyt::Vec2 v) {
+        nw::lyt::Vec2 &current = m_Data->m_Translate;
+        if (current.x != v.x || current.y != v.y) {
+            current.x = v.x;
+            current.y = v.y;
+            m_Data->SetDirty(true);
+        }
+    }
+    ResTextureCoordinatorData *m_Data;
+};
+// the texture unit configuration words of the six coordinate settings (code.bin 0x005B9CB0)
+struct TextureUnitConfigTable { u32 m_Value[6]; };
 
 // a texture; the reference kind points at the texture to use
 struct ResTextureData {
@@ -39,6 +63,8 @@ struct ResTextureMapperData : public ResSceneObjectData {
     u8 m_Pad04[4];
     ResPtr<ResTextureData> m_Texture;   // +0x08: always the reference kind
     ResPtr<ResModeData> m_Sampler;      // +0x0c
+    u32 m_Command[14];                  // +0x10: the texture unit's register commands
+    u32 m_CommandSize;                  // +0x48: their size in bytes
 };
 struct ResTextureMapper { ResTextureMapperData *m_Data; };
 
@@ -50,7 +76,7 @@ struct ResTextureCombinerData {
     u8 m_Pad08[4];
     u32 m_Operands;                 // +0x0c: rgb 4 bits each from bit 0, alpha from bit 12
     u32 m_Combine;                  // +0x10: rgb bits 0..3, alpha bits 16..19
-    u8 m_Pad14[4];
+    u32 m_ConstantColor;            // +0x14: the constant colour, 8-bit RGBA
     u32 m_Scale;                    // +0x18: rgb bits 0..1, alpha bits 16..17
 
     static u32 GetNibble(u32 word, s32 shift) { return (word >> shift) & 0xf; }
@@ -80,8 +106,13 @@ struct ResFragmentShaderData : public ResSceneObjectData {
     u8 m_Pad04[0x28 - 0x04];
     ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
     ResTextureCombinerData m_Combiners[6];  // +0x2c
-    u8 m_PadD4[0xe4 - 0xd4];
+    u32 m_LightingCommand[2];               // +0xd4
+    u32 m_DC;                               // +0xdc: the combiner buffer command starts here (six words)
+    u32 m_E0;
     u32 m_BufferInputs;                     // +0xe4: stages 1..4 write the combiner buffer: rgb bits 8..11, alpha 12..15
+    u32 m_E8;                               // +0xe8
+    u32 m_EC;                               // +0xec
+    u32 m_F0;                               // +0xf0
 
     u32 BufferInputRgb(s32 stage) const { return (m_BufferInputs >> (stage + 7)) & 1; }
     u32 BufferInputAlpha(s32 stage) const { return (m_BufferInputs >> (stage + 11)) & 1; }
@@ -91,4 +122,6 @@ struct ResFragmentShaderData : public ResSceneObjectData {
 struct ResFragmentShader { ResFragmentShaderData *m_Data; };
 
 } }
+
+extern const nw::gfx::TextureUnitConfigTable data_005B9CB0;
 #endif

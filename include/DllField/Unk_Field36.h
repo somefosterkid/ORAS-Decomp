@@ -195,8 +195,16 @@ struct Unk_F57Obj174 {
 };
 
 struct Unk_F57Obj164;
+// +0x60 of Unk_F57Mgr48; m_18 is the object the script event calls take
+struct Unk_F57Obj60 {
+    u8 m_pad0[0x18];
+    void* m_18;              // +0x18
+};
+
 struct Unk_F57Mgr48 {
-    u8 m_pad0[0x100];
+    u8 m_pad0[0x60];
+    Unk_F57Obj60* m_obj60;   // +0x60
+    u8 m_pad64[0x100 - 0x64];
     Unk_F57Obj100* m_obj100; // +0x100
     Unk_F57Obj100* GetObj100() { return m_obj100; }
     u32 Check(void* r, u32 id);

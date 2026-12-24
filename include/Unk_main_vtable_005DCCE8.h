@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCC40.h"
 
+struct Unk_DllTownmap_Window;
 // the view's layout system (+0x5c): only the slot called on release is known
 struct Unk_main_vtable_005DCC80_Target {
     virtual void vf0();
@@ -37,11 +38,14 @@ public:
     u32 m_3c;
     u32 m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
-    Unk_main_vtable_005DCC40_List m_48;
+    Unk_main_vtable_005DCC40_Link m_48;
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, used by the derived views' code (g6t827: was in their headers)
-    Unk_main_vtable_005DCC80_Target* m_5c;  // +0x5c
+    union {
+        Unk_main_vtable_005DCC80_Target* m_5c;  // +0x5c
+        Unk_DllTownmap_Window* m_window5c;  // the same object as the town map view's code names it
+    };
     void* m_60;
     u8 m_64;
     u8 m_65;  // +0x65, 1 fn

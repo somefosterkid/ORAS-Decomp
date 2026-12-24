@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" int sub_DllNumberInput_000001B0(u32 a0, s32 a1, u32 a2, s32 a3, s32 a4);
+extern "C" int sub_DllNumberInput_000001B0(void *a0, s32 a1, u32 a2, s32 a3, s32 a4);
 
 #endif

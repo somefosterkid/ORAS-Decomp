@@ -18,16 +18,16 @@ extern "C" void sub_DllSangoZukan_0001BAEC(Unk_DllSangoZukan_vtable_00030FAC *pa
   undefined4 uVar1;
   undefined4 uVar2;
   
-  uVar1 = sub_DllSangoZukan_000004E0(*(undefined4 *)(param_1->m_link284->unk_0 + 8));
-  uVar2 = sub_DllSangoZukan_000004E8(*(undefined4 *)(param_1->m_link284->unk_0 + 8),0);
+  uVar1 = sub_DllSangoZukan_000004E0(param_1->m_link284->m_8);
+  uVar2 = sub_DllSangoZukan_000004E8(param_1->m_link284->m_8,0);
   sub_DllSangoZukan_000004F0(uVar1,uVar2);
-  uVar2 = sub_DllSangoZukan_000004E8(*(undefined4 *)(param_1->m_link284->unk_0 + 8),2);
+  uVar2 = sub_DllSangoZukan_000004E8(param_1->m_link284->m_8,2);
   sub_DllSangoZukan_000004F0(uVar1,uVar2);
-  uVar2 = sub_DllSangoZukan_000004E8(*(undefined4 *)(param_1->m_link284->unk_0 + 8),1);
+  uVar2 = sub_DllSangoZukan_000004E8(param_1->m_link284->m_8,1);
   uVar1 = sub_DllSangoZukan_000004F0(uVar1,uVar2);
   if (param_1->m_2bc != 0) {
     sub_DllSangoZukan_00000500
-              (param_1->m_2bc,*(undefined4 *)(param_1->m_link284->unk_0 + 8),1,
+              (param_1->m_2bc,param_1->m_link284->m_8,1,
                uVar1,0);
   }
   return;

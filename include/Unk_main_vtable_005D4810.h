@@ -9,7 +9,7 @@
 // RTTI: ...::PlayerPhotoIconSaveData
 class Unk_main_vtable_005D4810 {
 public:
-    Unk_main_vtable_005D4810();  // ctor code.bin:001EE1E4
+    Unk_main_vtable_005D4810(u32 a1);  // ctor code.bin:001EE3D0
     virtual ~Unk_main_vtable_005D4810();  // slots 0,1
     u8 m_4;  // +0x4, 1 fn
     u8 m_5;  // +0x5, 1 fn
@@ -23,6 +23,10 @@ public:
     u32 m_358;  // +0x358, 1 fn
     u32 m_35c;  // +0x35c, 1 fn
     u32 m_360;  // +0x360, 1 fn
+    u8 unk_364[0xdb08 - 0x364];
+    u32 m_db08;  // +0xdb08
+    u8 unk_db0c[0xe130 - 0xdb0c];
+    u8 m_e130;  // +0xe130
 };
 
 // 32-bit layout: at least 0x364 bytes (highest member seen); allocation sites disagree or are absent

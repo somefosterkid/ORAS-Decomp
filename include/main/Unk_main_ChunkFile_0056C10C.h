@@ -11,7 +11,9 @@ struct Unk_main_ChunkHeader_0056C10C {
 };
 
 struct Unk_main_ChunkFile_0056C10C {
-    u8 unk_0[0x10];
+    u64 m_bucketBase;
+    u32 m_bucketCount;
+    void *m_bucketFile;
     u32 m_baseLow;
     u32 m_baseHigh;
     u32 m_18;

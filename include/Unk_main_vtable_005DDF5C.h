@@ -8,6 +8,7 @@
 #include "MainFloat8.h"
 
 class Unk_main_vtable_005E1930;
+class Unk_main_vtable_005DBCA8;
 struct Unk_main_CameraSrc {
     u8 _00[0x1A8];
     MainFloat8Pair m_1A8;
@@ -50,7 +51,7 @@ public:
     virtual Unk_main_CameraSrc *vf21();  // slot 21
     Vec3 m_4;  // fieldinfer: +0x4, 3 fn (asm, moved as one)
     u8 unk_10[0x10];
-    Unk_main_vtable_005DDF5C_Poly *m_20;  // +0x20, 4 fn, slots called 0x8
+    Unk_main_vtable_005DBCA8 *m_20;  // +0x20, the nw::gfx::Camera
     void * m_24;  // +0x24, 1 fn
     f32 m_28;  // +0x28, 2 fn  // fieldinfer: was u32, 2 fn (asm)
     Vec3 m_2c;  // fieldinfer: +0x2c, 2 fn (asm, moved as one)

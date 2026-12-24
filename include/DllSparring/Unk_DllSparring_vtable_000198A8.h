@@ -12,6 +12,7 @@ public:
 // owns one polymorphic object at +0xC and deletes it
 class Unk_DllSparring_vtable_000198A8 {
 public:
+    Unk_DllSparring_vtable_000198A8();  // DllSparring:00009E68
     virtual ~Unk_DllSparring_vtable_000198A8();
     virtual void vf2(u32 a1);  // slot 2, DllSparring:00016F50 (typeinfer: g6t788)
     virtual void vf3();  // slot 3, DllSparring:00017104 (typeinfer: g6t788)
@@ -62,7 +63,7 @@ public:
     virtual void vf48(u32 a1);  // slot 48, DllSparring:000170FC (typeinfer: g6t788)
     virtual void vf49();  // slot 49, DllSparring:00016D34 (typeinfer: g6t788)
 
-    void* m_4;
+    s32 m_4;  // state: index into the per-state member function tables
     u32 m_8;
     Unk_DllSparring_Owned* m_owned0C;
 };

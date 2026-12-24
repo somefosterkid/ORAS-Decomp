@@ -1,0 +1,3 @@
+# DllField@0002DCA8: names for match.py (tools/g6/symbols.py add)
+_ZN22Unk_DllField_Elem4220CD1Ev = DllField:0x0004220C
+_ZN22Unk_DllField_Elem42BB8D1Ev = DllField:0x00042BB8

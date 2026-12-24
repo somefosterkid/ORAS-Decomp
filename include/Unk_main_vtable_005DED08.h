@@ -1,9 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (g6t2639), do not re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DED08_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DED08_H
 
 #include "types.h"
 #include "Unk_main_vtable_005DE798.h"
+#include "gfl_motion_MotionModelBuffers.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DED08_Poly {
@@ -41,19 +42,16 @@ struct Unk_main_vtable_005DED08_Poly {
 //   base gfl::motion::MotionBase at +0x0 (Unk_main_vtable_005DE798)
 class Unk_main_vtable_005DED08 : public Unk_main_vtable_005DE798 {
 public:
-    virtual ~Unk_main_vtable_005DED08();  // slots 0,1
-    virtual u32 vf2(u32 count);  // slot 2 (overrides the base)
-    virtual u32 vf3();  // slot 3 (overrides the base)
-    u32 m_54;  // +0x54, 2 fn
-    u32 m_58;  // +0x58, 2 fn
-    u8 unk_5C[0x4];
-    u32 m_60;  // +0x60, 2 fn
-    u8 unk_64[0x10];
-    u8 m_74;  // +0x74, 2 fn
-    u8 unk_75[0x3];
-    u32 m_78;  // +0x78, 2 fn
-    u8 m_7c;  // +0x7c, 2 fn
-    u8 unk_7D[0x7];
+    virtual ~Unk_main_vtable_005DED08() {  // slots 0,1
+        m_54.Release();
+        m_5C.Release();
+    }
+    virtual void vf2(u32 count);  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    MotionModelList m_54;       // +0x54
+    MotionModelTable m_5C;      // +0x5c
+    MotionModelFlagged m_78;    // +0x78
+    u32 m_80;
     Unk_main_vtable_005DED08_Poly *m_84;  // +0x84, 2 fn, slots called 0x68
 };
 

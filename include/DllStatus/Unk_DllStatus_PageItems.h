@@ -41,6 +41,8 @@ extern "C" s32 sub_DllStatus_00000220();
 extern "C" s32 sub_DllStatus_00000228(s32 a);
 extern "C" void sub_DllStatus_00008588(Unk_DllStatus_PageWork* w, s32 a, s32 b, s32 item);
 extern "C" void sub_DllStatus_0000865C(Unk_DllStatus_PageWork* w, s32 from, s32 to);
+extern "C" void sub_DllStatus_00006FF0(Unk_DllStatus_PageWork* w, s32 a, s32 b, s32 item);
+extern "C" void sub_DllStatus_000087B0(Unk_DllStatus_PageWork* w, s32 from, s32 to);
 extern Unk_DllStatus_PageNext data_DllStatus_00010000[];
 extern void* data_DllStatus_00015530[];
 
@@ -58,10 +60,10 @@ static inline void SetHeld(Unk_DllStatus_PageWork* w, s32 item)
     }
 }
 
-static inline void ShowItems(Unk_DllStatus_PageWork* w, s32 on)
+static inline void ShowItems(Unk_DllStatus_PageWork* w, s32 on, s32 id = 0x4A)
 {
     sub_004C6594(w, 0);
-    sub_00361A10(sub_004C6580(w), 0, 0x4A, on);
+    sub_00361A10(sub_004C6580(w), 0, id, on);
 }
 
 static inline s32 TouchedItem(Unk_DllStatus_PageWork* w)
@@ -94,6 +96,19 @@ static inline void MoveItem(Unk_DllStatus_Page* p, s32 from, s32 to)
     s32 a = sub_DllStatus_00000458(p->m_1C->m_1C, from);
     sub_DllStatus_0000865C(p->m_1C, a, sub_DllStatus_00000458(p->m_1C->m_1C, to));
     ShowItems(p->m_1C, 0);
+    p->m_1C->m_9C = 0;
+    p->m_22 = p->m_1C->m_80[to];
+    sub_0034B2E8(p->m_1C->m_18, to);
+    p->m_34++;
+    sub_0033D590(p->m_28, 1, 0);
+}
+
+// The same for the second list (0xD0B8).
+static inline void MoveItemB(Unk_DllStatus_Page* p, s32 from, s32 to)
+{
+    s32 a = sub_DllStatus_00000458(p->m_1C->m_1C, from);
+    sub_DllStatus_000087B0(p->m_1C, a, sub_DllStatus_00000458(p->m_1C->m_1C, to));
+    ShowItems(p->m_1C, 0, 0x4C);
     p->m_1C->m_9C = 0;
     p->m_22 = p->m_1C->m_80[to];
     sub_0034B2E8(p->m_1C->m_18, to);

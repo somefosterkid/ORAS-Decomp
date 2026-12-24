@@ -3,9 +3,11 @@
 
 #include "types.h"
 
+struct Unk_Vec_004E56B0 { u32 m_0; u32 m_4; };
+// The game moves elements with vldmia and counts the move loop upwards: a user-written operator=.
 struct Unk_Pair_004E56B0 {
-    u32 m_0;
-    u32 m_4;
+    Unk_Vec_004E56B0 v;
+    Unk_Pair_004E56B0 &operator=(const Unk_Pair_004E56B0 &o) { v = o.v; return *this; }
 };
 
 struct Unk_PairArray_004E56B0;
@@ -28,9 +30,8 @@ struct Unk_PairArray_004E56B0 {
             sub_main_0056B474(this, Size() + 1);
         }
         u32 count = Size() - index;
-        for (u32 i = 0; i < count; i++) {
-            s32 k = Size() - i;
-            m_10[k] = m_10[k - 1];
+        for (u32 i = 0; i < count; ++i) {
+            m_10[Size() - i] = m_10[Size() - i - 1];
         }
         m_14++;
         m_10[index] = item;

@@ -16,7 +16,7 @@ public:
     Unk_iface_field_SubWindowProc(void *param) : m_1c(param), m_20(0) {}
     virtual u32 vf2() = 0;  // slot 2
     virtual void vf3() = 0;  // slot 3
-    virtual void vf5() = 0;  // slot 5
+    virtual u32 vf5() = 0;  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8

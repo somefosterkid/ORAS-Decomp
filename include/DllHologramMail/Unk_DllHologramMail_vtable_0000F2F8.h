@@ -8,7 +8,21 @@ struct Unk_DllHologramMail_vtable_0000F2F8_830C;
 // Unk_DllHologramMail_vtable_0000F2F8 (module DllHologramMail, as-rev2 vtable): generated from the code of its 15 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
-class Unk_DllHologramMail_vtable_0000F2F8 {
+// The three bases whose vptrs the destructors (0000B91C, 0000B958) store at +0x0, +0x4 and +0x8; the one at
+// +0x8 is what the destructor takes off the list of sub_0012BADC() (sub_0048AE58). Names are guesses.
+struct Unk_DllHologramMail_F2F8_Base0 {
+    virtual void vf0(u32 a1);
+};
+struct Unk_DllHologramMail_F2F8_Base4 {
+    virtual void vf0();
+};
+struct Unk_DllHologramMail_F2F8_Base8 {
+    virtual void vf0();
+};
+
+class Unk_DllHologramMail_vtable_0000F2F8 : public Unk_DllHologramMail_F2F8_Base0,
+                                            public Unk_DllHologramMail_F2F8_Base4,
+                                            public Unk_DllHologramMail_F2F8_Base8 {
 public:
     Unk_DllHologramMail_vtable_0000F2F8();  // constructor, DllHologramMail:0000116C
     virtual void vf0(u32 a1);  // slot 0, DllHologramMail:0000AC14; parameters: lower bound from its code
@@ -25,8 +39,6 @@ public:
     virtual void vf12(u32 a1);  // slot 12, DllHologramMail:0000A950; parameters: lower bound from its code
     virtual void vf13();  // slot 13, DllHologramMail:0000B870
     virtual void vf14();  // slot 14, DllHologramMail:0000B2EC
-    u32 m_4;  // typeinfer: +0x4, 2 fn
-    u32 m_8;  // typeinfer: +0x8, 2 fn
     u8 unk_C[0x982];
     u8 m_98e;  // +0x98e, landlint_m2c owner fold
     u8 unk_98F[0x7865];

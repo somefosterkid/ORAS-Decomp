@@ -27,7 +27,7 @@ public:
     virtual void vf2(u32 a1);  // slot 2, DllBoxSearch:00005054; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllBoxSearch:00004F2C
     virtual void vf4();  // slot 4, DllBoxSearch:00004FB8
-    virtual void vf5();  // slot 5, DllBoxSearch:00004FB0
+    virtual u32 vf5();  // slot 5, DllBoxSearch:00004FB0
     virtual void vf6();  // slot 6, DllBoxSearch:000052E8
     virtual void vf7();  // slot 7, DllBoxSearch:001E7BF0
     virtual void vf8();  // slot 8, DllBoxSearch:001E7BE0

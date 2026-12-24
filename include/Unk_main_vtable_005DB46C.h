@@ -23,11 +23,17 @@ public:
     virtual bool HasMemberAnim(s32 member);  // slot 7
     virtual void vf8();  // slot 8
 
-    u32 m_4;  // +0x4
+    nw::os::IAllocator *m_4;  // +0x4: allocates the arrays of the derived interpolators
     Unk_main_vtable_005DBD6C *m_8;  // +0x8: the anim group
     u8 unk_C[0x4];
     // the animations it blends (really nw::gfx::AnimObject, whose slots these are)
     nw::ut::AllocMoveArray<Unk_main_vtable_005DB46C *> m_10;  // +0x10
 };
+
+// Inline for the derived destructors (the game's copy folds it in); the source that emits the out-of-line D0/D1
+// defines UNK_MAIN_005DB46C_DTOR_OUT_OF_LINE and writes it itself.
+#ifndef UNK_MAIN_005DB46C_DTOR_OUT_OF_LINE
+inline Unk_main_vtable_005DB46C::~Unk_main_vtable_005DB46C() {}
+#endif
 
 #endif

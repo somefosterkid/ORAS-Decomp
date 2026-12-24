@@ -8,6 +8,8 @@ struct Vec3;
 struct SBField;
 struct SBSpawn;
 struct SBSoundHandle;
+class Unk_SBPartAnim;
+struct Unk_SBModelSystem;
 
 
 // module DllUSSecretBase; vtable of 22 slots
@@ -15,7 +17,21 @@ struct SBSoundHandle;
 class Unk_DllUSSecretBase_vtable_00012344 {
 public:
     Unk_DllUSSecretBase_vtable_00012344();  // ctor DllUSSecretBase:000083EC
+    // a subclass destructor that takes the base's body in defines UNK_DLLUSSB_12344_DTOR_INLINE
+#ifdef UNK_DLLUSSB_12344_DTOR_INLINE
+    virtual ~Unk_DllUSSecretBase_vtable_00012344() {
+        Clear();
+    }
+    __forceinline void Clear() {
+        m_8 = 0;
+        m_4c = 0;
+        m_44 = 0;
+        m_48 = 0;
+        m_50 = 0;
+    }
+#else
     virtual ~Unk_DllUSSecretBase_vtable_00012344();  // slots 0,1
+#endif
     virtual void vf2(const Vec3 *a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
@@ -61,9 +77,9 @@ public:
     u16 m_40;  // +0x40, 3 fn
     u8 unk_42[0x2];
     Unk_DllUSSecretBase_vtable_00012FA4_44 *m_44;  // +0x44, 81 fn
-    u32 m_48;  // +0x48, 80 fn
+    Unk_SBPartAnim *(*m_48)[3];  // +0x48, 80 fn: the entry's animations [4][3]
     SBSoundHandle *m_4c;  // +0x4c, 80 fn
-    u32 m_50;  // +0x50, 80 fn
+    Unk_SBModelSystem *m_50;  // +0x50, 80 fn
 };
 
 // 32-bit layout: at least 0x54 bytes (highest member seen); allocation size 0x54,58,60,e0,ec,5c,6c,84 is smaller than the members seen

@@ -1,4 +1,4 @@
 DllSangoIntro 00001D38  # scope g6t893 as:prev,push or:prev,push
-DllSangoIntro 00003F30
-DllSangoIntro 0000425C
+DllSangoIntro 00003F30  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+DllSangoIntro 0000425C  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 DllSangoIntro 00005910  # scope g6t893 as:btail,prev,push or:btail,prev,push

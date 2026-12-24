@@ -2,6 +2,8 @@
 #define UNK_MAIN_VTABLE_005E118C_H
 
 #include "types.h"
+#include "proto/sub_002FFAAC.h"
+#include "MathTypes.h"
 
 // A class that holds two arrays of fixed-size entries. Names are guesses;
 // slots 0..30 are placeholders except the ones the game's code defines here.
@@ -30,8 +32,9 @@ public:
         u8 m_data[0x30];
     };
 
-    virtual void vf0() = 0;
-    virtual void vf1() = 0;
+    Unk_main_vtable_005E118C();  // code.bin:0x00482458
+    virtual ~Unk_main_vtable_005E118C();  // slots 0,1; code.bin:0x004824C0 (D1)
+    static void operator delete(void* p) { sub_002FFAAC(p); }
     virtual void vf2() = 0;
     virtual void vf3(u32 a1, u32 a2, u32 a3) = 0;
     virtual void vf4() = 0;
@@ -50,8 +53,8 @@ public:
     virtual void vf17() = 0;
     virtual void vf18(u32 a1) = 0;
     virtual void vf19() = 0;
-    virtual void vf20(u32 a1, u32 a2, u32 a3) = 0;
-    virtual void vf21(u32 a1, u32 a2, u32 a3) = 0;
+    virtual void vf20(u32 a1, u32 a2, Vec4 *a3) = 0;  // writes the value vf21 read
+    virtual void vf21(u32 a1, u32 a2, Vec4 *a3) = 0;
     virtual int GetCount() = 0;  // slot 22
     virtual s32 vf23() = 0;
     virtual void vf24(u32 a1) = 0;
@@ -81,14 +84,14 @@ public:
     virtual void vf48(u32 a1, u32 a2) = 0;
     virtual void vf49(u32 a1, u32 a2) = 0;
     virtual void vf50(u32 a1) = 0;
-    virtual void vf51(u32 a1) = 0;
+    virtual void vf51(u32 a1, f32 a2) = 0;
     virtual void vf52(u32 a1) = 0;
     virtual void vf53(u32 a1, f32 a2) = 0;
     virtual void vf54(u32 a1) = 0;
     virtual void vf55() = 0;
     virtual void vf56(u32 a1) = 0;
     virtual void vf57(u32 a1) = 0;
-    virtual void vf58(u32 a1) = 0;
+    virtual f32 vf58(u32 a1) = 0;
     virtual void vf59(s32 a1, f32 a2, f32 a3) = 0;
     virtual void vf60() = 0;
     virtual void vf61(u32 a1) = 0;
@@ -102,6 +105,16 @@ public:
     virtual void vf69() = 0;
     virtual void vf70(u32 a1) = 0;
     virtual void vf71(u32 a1) = 0;
+
+    // Index of id in m_168, or -1.
+    s32 Find(s32 id) const {
+        for (s32 n = 0; n < m_174; n++) {
+            if (m_168[n] == id) {
+                return n;
+            }
+        }
+        return -1;
+    }
 
     void* m_4;  // +0x4
     void* m_8;  // +0x8
@@ -147,11 +160,11 @@ public:
     u32 m_158;  // +0x158
     u8 m_pad15C[0x4];  // +0x15C
     void* m_160;  // +0x160
-    u32 m_164;  // +0x164
-    u32 m_168;  // +0x168
+    s32 m_164;  // +0x164
+    const s32* m_168;  // +0x168  // ids searched by Find
     u32 m_16c;  // +0x16C
     void* m_170;  // +0x170
-    u32 m_174;  // +0x174
+    s32 m_174;  // +0x174  // number of ids at m_168
     void* m_178;  // +0x178
     u32 m_17c;  // +0x17C
 };

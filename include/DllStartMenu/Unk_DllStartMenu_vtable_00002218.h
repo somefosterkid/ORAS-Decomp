@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllStartMenu/Unk_DllStartMenu_UIInputListener.h"
+#include "Unk_main_vtable_005DF96C.h"
 
 class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -43,8 +44,7 @@ public:
     virtual void vf15();  // slot 15
     u8 m_78;  // +0x78, 1 fn
     u8 unk_79[0x3];
-    u32 m_7c;  // +0x7c, classgrow: game access sites
-    u8 unk_80[0x24];
+    Unk_main_vtable_005DF96C m_7c;  // +0x7c, member object (vptr restored by the destructor)
     Unk_DllStartMenu_vtable_00002218_Poly *m_a4;  // +0xa4, 1 fn, slots called 0xc,0x10
     u32 m_a8;  // +0xa8, classgrow: game access sites
     u8 m_ac;  // +0xac, classgrow: game access sites

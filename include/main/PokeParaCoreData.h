@@ -29,7 +29,10 @@ struct PokeParaBlockA {
     u8 contest[6];          // +0x1c
     u8 markings;            // +0x22
     u8 pokerus;             // +0x23
-    u8 unk_24[0x10];
+    u8 unk_24[4];
+    u32 ribbonBits0;        // +0x28  ribbons 0..31
+    u32 ribbonBits1;        // +0x2c  ribbons 32..63
+    u8 unk_30[4];
     u32 formArgument;       // +0x34
 };
 

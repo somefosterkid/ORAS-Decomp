@@ -36,11 +36,28 @@ struct Unk_DllKawaigari_PointListD {
     const Unk_DllKawaigari_ContourLink *m_links;     // +0x8 (0x0000EC28)
 };
 // g6t1571: one pyramid level of a shape model (0x000061E8 reads the count and links; 56 bytes)
+struct Unk_DllKawaigari_ShapeTemplate;
+struct Unk_DllKawaigari_ShapeMatrix;
+struct Unk_DllKawaigari_SparseForm;
+// one pyramid level of the shape model: the mean shape, its mode bases and the per-point search data
 struct Unk_DllKawaigari_ShapeLevel {
     s32 m_count;
-    s32 unk_4;
-    const Unk_DllKawaigari_ContourLink *m_links;    // +0x8
-    s32 unk_C[(56 - 12) / 4];
+    s16 *m_mean;                                    // +0x4: m_count x/y pairs
+    Unk_DllKawaigari_ContourLink *m_links;          // +0x8
+    s32 m_dim;                                      // +0xC: 2 * m_count
+    s32 *m_modes;                                   // +0x10: modes used per search iteration
+    s32 unk_14;
+    s16 **m_synthesis;                              // +0x18: m_dim rows of m_dim
+    s16 **m_analysis;                               // +0x1C: m_dim rows, one weight per mode
+    s16 **m_limits;                                 // +0x20: coefficient limits per iteration
+    Unk_DllKawaigari_ShapeTemplate *m_tmpl;         // +0x24
+    union {
+        Unk_DllKawaigari_ShapeMatrix **m_matrix;    // +0x28: profile templates
+        Unk_DllKawaigari_SparseForm **m_form;       // +0x28: patch templates
+    };
+    s32 *m_range;                                   // +0x2C: per point, the search radius along / across
+    s32 m_iterations;                               // +0x30
+    s32 *m_percent;                                 // +0x34: points that must have settled, per iteration
 };
 struct Unk_DllKawaigari_CropOwner {
     s32 m_levelCount;

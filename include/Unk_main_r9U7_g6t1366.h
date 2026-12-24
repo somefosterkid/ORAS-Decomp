@@ -39,6 +39,11 @@ struct Unk_main_004CE8D0_Block {
         u32 ofs = sizeof(Unk_main_004CE8D0_Block) + i * sizeof(u32);
         return *reinterpret_cast<const u32 *>(reinterpret_cast<const u8 *>(this) + ofs);
     }
+    // 0x004CE908: the same table read as floats, under the flag 0x80000000
+    f32 FloatAt(u32 i) const {
+        u32 ofs = sizeof(Unk_main_004CE8D0_Block) + i * sizeof(u32);
+        return *reinterpret_cast<const f32 *>(reinterpret_cast<const u8 *>(this) + ofs);
+    }
 };
 struct Unk_main_004CE8D0 { u8 m_0[4]; u8 m_4; u8 m_5[3]; Unk_main_004CE8D0_Block *m_8; };
 

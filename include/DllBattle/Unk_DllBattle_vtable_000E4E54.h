@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E4E14.h"
+#include "Unk_main_vtable_005DD490.h"
+extern "C" void sub_DllBattle_00000298(void *p);
 struct Unk_main_Heap;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -19,7 +21,7 @@ struct Unk_DllBattle_vtable_000E4E54_Poly {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual int vf11();
     virtual void vf12();
     virtual void vf13();
 };
@@ -27,8 +29,8 @@ struct Unk_DllBattle_vtable_000E4E54_Poly {
 // module DllBattle; vtable of 6 slots
 class Unk_DllBattle_vtable_000E4E54 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllBattle_vtable_000E4E54();  // slots 0,1
+    void ReleaseStates();  // the body of vf4, which the destructor has inline
     virtual void vf2();  // slot 2
     virtual bool vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -40,9 +42,9 @@ public:
     Unk_DllBattle_vtable_000E4E14 *m_14;  // +0x14, 5 fn, slots called 0x4,0x8
     u8 m_18;  // +0x18, 1 fn
     u8 m_19;  // +0x19, 3 fn
-    u8 unk_1A[0x6];
-    Unk_main_Heap *m_20;  // +0x20, heap
-    u8 unk_24[0x1c];
+    u8 unk_1A[0x2];
+    Unk_main_vtable_005DD490 m_1c;  // +0x1c, its field_4 (+0x20) is the heap
+    u8 unk_34[0xc];
     void *m_40;  // +0x40, 3 fn
 };
 

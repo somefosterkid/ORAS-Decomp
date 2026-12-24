@@ -8,8 +8,10 @@
 extern "C" s32 sub_main_002FF220(const char *name);
 extern "C" s32 sub_main_004B9FBC(const u32 *dic, const char *name, s32 length);
 
+struct Unk_ResSetItem;
+
 struct Unk_ResNameSet {
-    u32 m_0;
+    const Unk_ResSetItem *m_0;   // the entries
     u32 m_4[1];   // the dictionary
     // returns 0xffff when the name is not in the set
     s32 Find(const char *name) const {
@@ -26,6 +28,8 @@ struct Unk_main_004C9300_Sub { u8 m_0[0x14]; Unk_ResNameSet *m_14; };
 struct Unk_main_004C9300 { u8 m_0[0xc]; Unk_main_004C9300_Sub *m_c; };
 struct Unk_main_004C9870_Sub { u8 m_0[0x30]; Unk_ResNameSetBlock *m_30; };
 struct Unk_main_004C9870 { u8 m_0[0x40]; Unk_main_004C9870_Sub *m_40; };
+struct Unk_main_004CCFFC_Sub { u8 m_0[0x70]; Unk_ResNameSet m_70; };
+struct Unk_main_004CCFFC { u8 m_0[0x28]; Unk_main_004CCFFC_Sub *m_28; };
 struct Unk_main_004CD484_Sub { u8 m_0[0x94]; Unk_ResNameSet *m_94; };
 struct Unk_main_004CD484 { u8 m_0[0x28]; Unk_main_004CD484_Sub *m_28; };
 

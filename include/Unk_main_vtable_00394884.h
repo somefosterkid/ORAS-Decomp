@@ -3,13 +3,11 @@
 
 #include "types.h"
 #include "Unk_Deletable.h"
-
-class Unk_main_vtable_00394884;
-void sub_003A00AC(Unk_main_vtable_00394884* p);   // shared base teardown
+#include "Unk_main_vtable_005DE1FC.h"
 
 // Base of the registered resource holders (destructor at code.bin:00394AA0).
 // Names are guesses; the offsets are the game's.
-class Unk_main_vtable_00394884 {
+class Unk_main_vtable_00394884 : public Unk_main_vtable_005DE1FC {
 public:
     virtual ~Unk_main_vtable_00394884();
 

@@ -7,6 +7,8 @@
 #include "RemovedCall.h"
 #include "iface/Unk_iface_field_EventShopBuyCall_IState.h"
 #include "main/Unk_main_ShopItemList.h"
+#include "Unk_main_vtable_005DD490.h"
+struct Unk_main_vtable_005DF24C_Poly_1C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DE89C;  // classgrow: pointee of a member
@@ -19,6 +21,10 @@ struct Unk_main_vtable_005DF24C_Poly {
     virtual void vf5(u32 a1);
     u8 pad_4[0x4];
     s32 m_8;  // +0x8, landlint_m2c owner fold
+    u8 pad_C[0x8];
+    s32 m_14;  // +0x14, landlint_m2c owner fold
+    s32 m_18;  // +0x18, landlint_m2c owner fold
+    Unk_main_vtable_005DF24C_Poly_1C *m_1c;  // +0x1c, landlint_m2c owner fold
 };
 
 struct Unk_main_Heap;
@@ -28,6 +34,7 @@ struct Unk_main_Heap;
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
 class Unk_main_vtable_005DF24C : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DF24C(Unk_main_Heap *heap);
     virtual ~Unk_main_vtable_005DF24C();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
@@ -66,12 +73,7 @@ public:
     u8 unk_251[0x3];
     void * m_254;  // +0x254, 1 fn
     void * m_258;  // +0x258, 1 fn
-    u8 unk_25C[0x4];
-    Unk_main_Heap *m_260;  // +0x260, the heap of the states (operator new)
-    u32 m_264;  // +0x264, 1 fn
-    u8 unk_268[0x4];
-    u32 m_26c;  // +0x26c, classgrow: game access sites
-    u8 unk_270[0x4];
+    Unk_main_vtable_005DD490 m_25c;  // +0x25c, the heaps; field_4 (+0x260) is the heap of the states
     Unk_main_vtable_005DF24C_Poly *m_274;  // +0x274, 2 fn, slots called 0x4
     void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
     u8 unk_27C[0x10];
@@ -86,7 +88,8 @@ public:
     Unk_main_vtable_005DF24C_Poly *m_2b0;  // +0x2b0, 2 fn, slots called 0x4
     Unk_main_vtable_005DE89C *m_2b4;  // classgrow: game access sites: was void *
     void *m_2b8;  // +0x2b8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
+    void *m_2bc;  // +0x2bc, cleared by the constructor
 };
 
-// 32-bit layout: at least 0x2bc bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x2c0 bytes (highest member seen); allocation sites disagree or are absent
 #endif

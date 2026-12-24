@@ -3,26 +3,23 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "HeapNew.h"
+#include "DllPssPlaySelect/Unk_DllPssPlaySelectVtable_00002258.h"
 
 // The state record at +0x24 of the object: names are guesses, the offsets are the game's.
-struct Unk_DllPssPlaySelect_State {
-    u8 unk_0[0x24];
-    u8 m_state;
-    u8 m_25;
-};
-
-// vtable 0x22E8 (slots 0-6 of the class): derives from the 0x2314 base, which ends at +0x20
 class Unk_DllPssPlaySelectVtable_000022E8 : public Unk_main_vtable_005D4794 {
 public:
+    explicit Unk_DllPssPlaySelectVtable_000022E8(Unk_DllPssPlaySelect_Cursor *cursor);  // DllPssPlaySelect:00000D9C
     virtual ~Unk_DllPssPlaySelectVtable_000022E8();
     virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     virtual u32 vf2() {}
     virtual void vf3() {}
-    virtual void vf5() {}
-    Unk_DllPssPlaySelect_State* m_24;
-    u8 unk_24[0x4];  // typeinfer: highest offset the code touches
+    virtual u32 vf5() {}
+    Unk_main_Heap *m_20;                      // +0x20: the proc's heap
+    Unk_DllPssPlaySelectVtable_00002258 *m_24;  // +0x24: the view, made on m_20
+    Unk_DllPssPlaySelect_Cursor *m_28;        // +0x28
 };
 
 #endif

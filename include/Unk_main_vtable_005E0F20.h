@@ -2,14 +2,50 @@
 #define UNK_MAIN_VTABLE_005E0F20_H
 
 #include "types.h"
+#include "Unk_sub_main_00389530.h"
+#include "proto/sub_002FFAAC.h"
+#include "Vec3.h"
+#include "nw_gfx_SceneObject.h"
 
 // Typed by g6w167 from the methods of vtable slots and the ctors: field offsets and access
 // widths are the game's, names are guesses (m_unkXX). void* = loaded then dereferenced.
 // Slots 0 and 1 are the destructors; slot N sits at vtable +4*N.
-class Unk_main_vtable_005E0F20 {
+struct Unk_main_Heap;
+// what the setup functions take as allocators: the game's heap is at +4
+struct Unk_GfxAllocator {
+    u32 m_0;
+    Unk_main_Heap *m_4;
+};
+// the resource object a model is made from: +4 is kept by the model, +0x20 its graphics file
+struct Unk_GfxModelResource;
+// the three counts the animation setup (v1.4 0x0039E260) takes by value
+struct Unk_AnimSetupCounts {
+    s32 m_Count[3];
+    Unk_AnimSetupCounts() { m_Count[0] = 0; m_Count[1] = 0; m_Count[2] = 0; }
+};
+struct Unk_AnimSlot_0039E260;
+struct Unk_Shared_0038827C;
+
+class Unk_main_vtable_005E0F20 : public Unk_sub_main_00389530 {
 public:
-    virtual void vf0() = 0;  // code.bin:0047C044
-    virtual void vf1() = 0;  // code.bin:0047C018
+    // how the model is set up; the defaults are the ones the setup functions fill in when none is given
+    struct Description {
+        u8 m_BufferOption;
+        Unk_main_vtable_005E0F20 *m_SkeletonModel;
+        Unk_main_vtable_005E0F20 *m_MaterialModel;
+        s32 m_C;
+        Unk_AnimSetupCounts m_AnimCounts;
+        s32 m_1C;
+        s32 m_20;
+        s32 m_24;
+        u32 m_28;
+        Description()
+            : m_BufferOption(0), m_SkeletonModel(0), m_MaterialModel(0), m_C(4), m_1C(0), m_20(0), m_24(0), m_28(1) {
+        }
+    };
+
+    virtual ~Unk_main_vtable_005E0F20();  // slots 0,1: code.bin:0047C044 (D1), 0047C018 (D0)
+    static void operator delete(void* p) { sub_002FFAAC(p); }
     virtual void vf2() = 0;  // code.bin:0047BF00
     virtual void vf3() = 0;  // code.bin:003A0024
     virtual void vf4() = 0;  // code.bin:003892B8
@@ -17,7 +53,7 @@ public:
     virtual void vf6() = 0;  // code.bin:004CEE38
     virtual void vf7(u32 a1) = 0;  // code.bin:00387AC4
     virtual void vf8() = 0;  // code.bin:004CB6F0
-    virtual void vf9() = 0;  // code.bin:004CEE44
+    virtual nw::gfx::SceneObject *vf9() = 0;  // code.bin:004CEE44
     virtual void vf10() = 0;  // code.bin:004CEE4C
     virtual void vf11(u32 a1) = 0;  // code.bin:0047A5C8
     virtual void vf12(u32 a1, u32 a2, u32 a3) = 0;  // code.bin:003888C4
@@ -51,25 +87,37 @@ public:
     virtual void vf40(u32 a1) = 0;  // code.bin:0047BEC8
     virtual void vf41(u32 a1, u32 a2, u32 a3) = 0;  // code.bin:0047AAD4
 
-    u8 m_pad4[0x14];  // +0x4
+    u8 m_pad4[0x4];  // +0x4
+    u32 m_8;  // +0x8
+    u32 m_C;  // +0xC
+    u8 m_pad10[0x8];
     u32 m_18;  // +0x18
     u8 m_pad1C[0x4];  // +0x1C
-    void* m_20;  // +0x20
-    void* m_24;  // +0x24
+    nw::gfx::SceneObject *m_20;  // +0x20
+    void *m_24;  // +0x24
     u32 m_28;  // +0x28
-    u8 m_pad2C[0x50];  // +0x2C
-    f32 m_7c;  // +0x7C  // fieldinfer: was u32, 2 fn (asm)
-    u8 m_pad80[0x10];  // +0x80
-    void* m_90;  // +0x90
+    u8 m_pad2C[0x48];  // +0x2C
+    Vec3 m_74;  // +0x74
+    u8 m_pad80[0x4];  // +0x80
+    s32 m_84;  // +0x84
+    s32 m_88;  // +0x88
+    s32 m_8C;  // +0x8C
+    void *m_90;  // +0x90
     u8 m_94;  // +0x94
     u8 m_95;  // +0x95
     u8 m_96;  // +0x96
-    u8 m_pad97[0x19];  // +0x97
-    void* m_b0;  // +0xB0
-    void* m_b4;  // +0xB4
+    u8 m_97;  // +0x97
+    u32 m_98;  // +0x98
+    u32 *m_9C;  // +0x9C
+    u32 *m_A0;  // +0xA0
+    Unk_AnimSlot_0039E260 *m_A4;  // +0xA4
+    Unk_AnimSlot_0039E260 *m_A8;  // +0xA8
+    u8 m_padAC[0x4];
+    void *m_b0;  // +0xB0
+    void *m_b4;  // +0xB4
     void *m_b8;  // +0xB8  // fieldinfer: was u32, 2 fn (asm)
     u32 m_bc;  // +0xBC
-    void* m_c0;  // +0xC0
+    void *m_c0;  // +0xC0
     u32 m_c4;  // +0xC4
 };
 

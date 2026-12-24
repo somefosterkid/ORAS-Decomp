@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
+#include "Unk_sub_00349BE8.h"
 
 class Unk_DllField_vtable_00107604;
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -32,7 +33,9 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    u8 unk_B6[0x5d2];
+    Unk_sub_00349BE8 m_74;  // +0x74
+    Unk_sub_00349BE8 m_37c;  // +0x37c
+    u8 unk_684[0x4];
     u32 m_688;  // +0x688, 1 fn
     u8 unk_68C[0x20];
 };

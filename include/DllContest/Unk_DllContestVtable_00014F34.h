@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "DllBattle/SmallOwned.h"
+#include "DllBattle/Unk_DllBattle_ActorB8.h"
+#include "Vec3.h"
 
 
 // module DllContest; vtable of 73 slots
@@ -11,8 +13,9 @@
 //   base btl::BtlvModelPoke at +0x0 (Unk_DllBattle_vtable_000E5474)
 class Unk_DllContestVtable_00014F34 : public Unk_DllBattle_vtable_000E5474 {
 public:
+    Unk_DllContestVtable_00014F34();  // DllContest:0x00000AA0
     virtual ~Unk_DllContestVtable_00014F34();  // slots 0,1
-    virtual void vf2();  // slot 2 (overrides the base)
+    virtual const Vec3* vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1);  // slot 3 (overrides the base)
     virtual void vf4(f32 f0, f32 f1, f32 f2);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
@@ -23,7 +26,7 @@ public:
     virtual void vf10(u32 a1);  // slot 10 (overrides the base)
     virtual void vf11(f32 f0, f32 f1, f32 f2);  // slot 11 (overrides the base)
     virtual void vf19();  // slot 19 (overrides the base)
-    virtual void vf20();  // slot 20 (overrides the base)
+    virtual f32 vf20();  // slot 20 (overrides the base)
     virtual void vf21(f32 f0, f32 f1, f32 f2);  // slot 21 (overrides the base)
     virtual void vf22(u32 a1);  // slot 22 (overrides the base)
     virtual void vf23(f32 f0);  // slot 23 (overrides the base)

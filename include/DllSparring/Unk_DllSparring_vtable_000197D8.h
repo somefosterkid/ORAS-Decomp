@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_DLLSPARRING_VTABLE_000197D8_H
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_000197D8_H
 
 #include "types.h"
+#include <stddef.h>
 #include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -52,20 +53,24 @@ struct Unk_DllSparring_vtable_000197D8_Poly {
     virtual void vf42(u32 a1, u32 a2, u32 a3);
 };
 
+extern "C" u8 *sub_DllSparring_00000180(u32 size, void *heap);
 // module DllSparring; vtable of 50 slots
 // RTTI: ...::SparringParticleActor
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_000197D8 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    Unk_DllSparring_vtable_000197D8(u32 a1);  // ctor DllSparring:00010FCC
+    static void *operator new(size_t size, void *heap) throw() { return sub_DllSparring_00000180(size, heap); }
+    // inlined into the factory DllSparring:00010FCC
+    Unk_DllSparring_vtable_000197D8() : m_a4(0x3c), m_a8(0), m_ac(-1), m_b0(-1), m_b4(0) {}
     virtual ~Unk_DllSparring_vtable_000197D8();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     virtual void vf37();  // slot 37 (overrides the base)
+    u8 unk_10[0x94];  // the rest of actor::ActorBase (set by its constructor)
+    s32 m_a4;         // +0xa4
     Unk_DllSparring_vtable_000197D8_Poly *m_a8;  // +0xa8, 1 fn, slots called 0x34,0x48,0x58,0x60,0xa8
-    u32 m_ac;  // +0xac, 1 fn
-    u8 unk_B0[0x4];
-    u8 m_b4;  // +0xb4, 1 fn
-    u8 unk_20[0x95];  // typeinfer: highest offset the code touches
+    s32 m_ac;  // +0xac, 1 fn
+    s32 m_b0;  // +0xb0
+    u8 m_b4;   // +0xb4, 1 fn
 };
 
 // 32-bit layout: at least 0xb5 bytes (highest member seen); allocation sites disagree or are absent

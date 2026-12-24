@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "Unk_main_vtable_005DD490.h"
+#include "DllStartMenu/Unk_DllStartMenu_vtable_000021F4_Objects.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 typedef Unk_main_vtable_005DCCE8 Unk_DllStartMenu_vtable_000021F4_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
@@ -30,7 +31,7 @@ public:
         }
         m_heap.sub_00361208();
     }
-    void * m_4;  // +0x4, 1 fn
+    Unk_DllStartMenu_vtable_000021F4_Owner *m_4;  // +0x4, 1 fn
     u8 unk_8[0x4];
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites

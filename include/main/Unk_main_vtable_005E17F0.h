@@ -1,6 +1,7 @@
 #ifndef MAIN_UNK_MAIN_VTABLE_005E17F0_H
 #define MAIN_UNK_MAIN_VTABLE_005E17F0_H
 #include "types.h"
+#include "main/Unk_00494C08.h"
 #include "main/Unk_main_004A0F50.h"
 
 #include "main/Unk_main_vtable_005E1940.h"
@@ -21,35 +22,6 @@ struct Unk_main_005E17F0_Info {
     const s16* m_table2C;
 };
 
-// a sub-object of the screen object (virtual call only)
-class Unk_main_005E17F0_Part {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18(u32 flag);
-    virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22();
-    virtual void vf23(); virtual void vf24(); virtual void vf25();
-    virtual u32 vf26();
-    virtual void vf27();
-    virtual void vf28(s32 a, u32 b);
-};
-
 // object released through sub_003BED24; owns a child at +0xE0
 struct Unk_main_005E17F0_Handle {
     u8 unk_0[0xE0];
@@ -57,18 +29,19 @@ struct Unk_main_005E17F0_Handle {
 };
 
 struct Unk_main_005E17F0_Slot {
-    Unk_main_005E17F0_Part* m_object0;
+    Unk_main_005E1940_SlotObject* m_object0;
     u8 unk_4[0xA0];
     s32 m_valueA4;
     s32 m_valueA8;
 };
 
-class Unk_main_vtable_005E17F0 {
+class Unk_main_vtable_005E17F0 : public Unk_Base00494C08 {
 public:
+    void sub_004931F0();
     void sub_00493448(const void* data);   // slot 7
     bool sub_00493AB8(const void* data);   // slot 8
 
-    void sub_004932B8(u32 a, u32 b);   // code.bin:004932B8
+    void sub_004932B8(const Unk_main_005E1940_Arg* a, u32 b);   // code.bin:004932B8
     Unk_main_005E1940_Device* GetDevice();
 
     void sub_004926F8(void* arg, u32 flag, u32 extra);   // slot 13
@@ -90,7 +63,8 @@ public:
     void sub_004936BC(s32 kind, void* arg);
 
 
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual ~Unk_main_vtable_005E17F0();  // slots 0,1
+    virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
     virtual void vf12(u32 a1); virtual void vf13(); virtual void vf14(); virtual void vf15();
@@ -116,12 +90,12 @@ public:
     virtual void vf37(u32 a1);  // slot 37 (typeinfer: vtable of 39 slots in the binary)
     virtual void vf38();  // slot 38 (typeinfer: vtable of 39 slots in the binary)
 
-    u8 m_4;  // fieldinfer: +0x4, 2 fn (asm)
-    u8 m_5;  // fieldinfer: +0x5, 1 fn (asm)
+    s8 m_4;  // fieldinfer: +0x4, 2 fn (asm)
+    s8 m_5;  // fieldinfer: +0x5, 1 fn (asm)
     u8 unk_6[0x2];
     Unk_main_005E17F0_Info* m_info8;
     u32 m_c;  // fieldinfer: +0xc, 1 fn (asm)
-    u8 unk_10[0x4];
+    s32 m_10;
     s32 m_value14;
     u32 m_flags18;
     u32 m_valid1C;
@@ -132,10 +106,7 @@ public:
     void* m_object6C;
     u8 unk_70[8];
     Unk_main_005E17F0_Slot m_slots78[13];
-    u16 m_934;  // fieldinfer: +0x934, 1 fn (asm)
-    u16 m_936;  // fieldinfer: +0x936, 1 fn (asm)
-    s16 m_938;  // fieldinfer: +0x938, 2 fn (asm)
-    s16 m_93a;  // fieldinfer: +0x93a, 2 fn (asm)
+    s16 m_pos934[2][2];
     Unk_main_005E17F0_Handle* m_handle93C;
     s32 m_value940;
     Unk_main_005E17F0_Handle* m_handle944;
@@ -143,8 +114,10 @@ public:
 
 Unk_main_005E17F0_Buffer sub_00498E08();
 // g6t912: the record queries of sub_00493B74 (twins of sub_0049958C / sub_00499328 of Unk_main_vtable_005E1940)
-// the last argument is a 16-word record passed by value (all zero)
-void sub_00498610(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub, Unk_004A0F50_Params params);
+// the last 16 words are separate zero arguments (the callee block-loads them)
+void sub_00498610(Unk_main_005E17F0_Info* info, s32 value, u32 zero, s16* id, s16* sub,
+                  s32 m0, s32 m1, s32 m2, s32 m3, s32 m4, s32 m5, s32 m6, s32 m7,
+                  s32 m8, s32 m9, s32 m10, s32 m11, s32 m12, s32 m13, s32 m14, s32 m15);
 void sub_00498388(Unk_main_005E17F0_Info* info, s32 id, s16* count, const s16** list, s32* a, s32* b);
 void sub_003BED24(Unk_main_005E17F0_Handle* handle, u32 flag);
 void sub_0039752C(void* object, void* other);

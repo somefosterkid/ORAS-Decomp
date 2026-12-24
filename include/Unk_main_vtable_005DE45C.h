@@ -2,11 +2,7 @@
 #define UNK_MAIN_VTABLE_005DE45C_H
 
 #include "types.h"
-
-struct Unk_ArrayBlock {
-    u32 m_0;
-    void* m_4;
-};
+#include "Unk_ArrayBlock.h"
 
 // An array of 0x18-byte elements, destroyed through a function pointer (m_30) with a context (m_40).
 class Unk_main_vtable_005DE45C {

@@ -1,15 +1,29 @@
 #ifndef DLLSEQUENCE_UNK_SEQSLOT_H
 #define DLLSEQUENCE_UNK_SEQSLOT_H
 
+#include "Vec3.h"
 #include "types.h"
 
-// One 0x18-byte slot of a sequence's command table. Names are guesses; only the size and the
-// pointer at +0x0C are the game's.
+struct Unk_SeqActor;
+
+// The object a slot plays with (+0xc of the slot). Only the offsets are the game's.
+struct Unk_SeqSlotObj {
+    u8 pad_0[0x228];
+    Vec3 m_228;
+    u8 pad_234[0x24c - 0x234];
+    Vec3 m_24c;
+    u8 pad_258[0x3ec - 0x258];
+    u32 m_3ec;
+};
+
+// Entry of the slot table of a running sequence (0x18 bytes in the 32-bit game). Names are guesses.
 struct Unk_SeqSlot {
-    u8 m_pad0[0x0C];
-    void* m_owner;
-    void* m_particle;  // +0x10, set by the particle command
-    u8 m_pad14[0x18 - 0x14];
+    void *m_0;
+    Unk_SeqActor *m_4;
+    void *m_8;  // the created model
+    Unk_SeqSlotObj *m_c;
+    void *m_particle;  // +0x10, set by the particle command
+    s32 m_14;
 };
 
 #endif

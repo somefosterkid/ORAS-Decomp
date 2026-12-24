@@ -1,6 +1,7 @@
 #ifndef DLLKAWAIGARI_KGSCENE_H
 #define DLLKAWAIGARI_KGSCENE_H
 
+#include "main/Unk_TargetDesc.h"
 #include "types.h"
 #include <stddef.h>
 #include "HeapNew.h"
@@ -150,47 +151,12 @@ struct KgSceneDesc {
     s32 m_1c;
     s32 m_20;
     s32 m_24;
-    s32 m_28;
+    const void *m_28;  // lens record, 0 when unused
     s32 m_2c;
     s32 m_30;
-    s32 m_34;
+    const void *m_34;  // heap description, 0 when unused
     s32 m_38;
     s32 m_3c;
-};
-
-// The 0x4c-byte render target description, two of them.
-struct KgTargetDesc {
-    KgTargetDesc()
-        : m_0(2), m_c(0x8058), m_10(0), m_14(0x20000), m_18(0), m_1c(0), m_20(0), m_24(0), m_28(1), m_2c(0x2000000),
-          m_30(0), m_34(0), m_38(1)
-    {
-        m_4 = 0x200;
-        m_8 = 0x100;
-        m_3c = 0.0f;
-        m_40 = 1.0f;
-        m_44 = 4;
-        m_48 = 0;
-    }
-
-    u8 m_0;
-    s32 m_4;
-    s32 m_8;
-    u32 m_c;
-    s32 m_10;
-    s32 m_14;
-    s32 m_18;
-    s32 m_1c;
-    s32 m_20;
-    s32 m_24;
-    s32 m_28;
-    s32 m_2c;
-    s32 m_30;
-    s32 m_34;
-    s32 m_38;
-    f32 m_3c;
-    f32 m_40;
-    s32 m_44;
-    s32 m_48;
 };
 
 struct KgStencilDesc {

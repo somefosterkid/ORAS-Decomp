@@ -21,6 +21,19 @@ struct StreamTable {
     StreamInfo m_infos[256];
 };
 
+// one buffered packet of a stream
+struct PacketInfo {
+    __forceinline PacketInfo() : m_size(0), m_total(0), m_11(0) {}
+
+    u64 m_time;
+    u32 m_size;
+    u32 m_total;
+    u8 m_kind;
+    u8 m_11;
+};
+
+typedef LinkedPtr<PacketInfo> PacketPtr;
+
 // what one stream index has buffered
 class StreamBuffer {
 public:
@@ -31,10 +44,10 @@ public:
 
     Allocator *m_alloc;
     RingBuffer<u8> m_4;
-    Vector<u32> m_1C;
-    RingBuffer<u32> m_2C;
-    LinkedPtr<Allocator> m_44;
-    Vector<u32> m_54;
+    Vector<PacketPtr> m_1C;
+    RingBuffer<PacketPtr> m_2C;
+    PacketPtr m_44;  // the packet being filled
+    Vector<u8> m_54;
     u32 m_64;
     bool m_68;  // the stream was declared by the packet read last
 };
@@ -56,8 +69,33 @@ public:
 };
 
 typedef LinkedPtr<Stream> StreamPtr;
+}  // namespace MoLive
+
+extern "C" void *sub_DllTitle_0000F03C(void *ptr);  // the StreamPtr destructor where the game did not inline it
+
+namespace MoLive {
+
+// a StreamPtr as the stream map holds it: the same layout, its destructor is called
+class MapStreamPtr {
+public:
+    __forceinline MapStreamPtr(Allocator *alloc, Stream *p) : m_alloc(alloc), m_ptr(p), m_prev(this), m_next(this) {}
+    __forceinline MapStreamPtr(const MapStreamPtr &o) : m_alloc(o.m_alloc), m_ptr(o.m_ptr)
+    {
+        m_next = o.m_next;
+        m_next->m_prev = this;
+        m_prev = &o;
+        o.m_next = this;
+    }
+    __forceinline ~MapStreamPtr() { sub_DllTitle_0000F03C(this); }
+
+    Allocator *m_alloc;
+    Stream *m_ptr;
+    mutable const MapStreamPtr *m_prev;
+    mutable const MapStreamPtr *m_next;
+};
+
 typedef Tree<u32, StreamPtr> StreamTree;
-typedef Map<u32, StreamPtr> StreamMap;
+typedef Map<u32, MapStreamPtr> StreamMap;
 typedef Buffer<StreamPtr> StreamPtrBuffer;
 typedef Vector<StreamPtr> StreamPtrVector;
 
@@ -78,8 +116,10 @@ extern "C" int sub_DllTitle_0000F8EC(const u8 *from, u32 *value, u32 *pos, u32 e
 extern "C" int sub_DllTitle_0000F860(MoLive::StreamFactory *factory, u32 id, MoLive::Stream **stream, MoLive::StreamBuffer *buffer);
 extern "C" void sub_DllTitle_0000F1E0(MoLive::StreamFactory *factory, MoLive::Stream *to, const MoLive::Stream *from);
 extern "C" int sub_DllTitle_0001BEE0(MoLive::StreamFactory *factory, const MoLive::Stream *a, const MoLive::Stream *b);
-extern "C" void sub_DllTitle_0000F220(MoLive::StreamBuffer *buffer, u32 index, const MoLive::StreamTable *table);
+extern "C" bool sub_DllTitle_0000F220(MoLive::StreamBuffer *buffer, u32 index, const MoLive::StreamTable *table);
 extern "C" MoLive::Pair<MoLive::StreamMap::Node *, bool> sub_DllTitle_0000F0A8(MoLive::StreamMap *map, const MoLive::StreamMap::Value &value);
+extern "C" bool sub_DllTitle_000113F4(MoLive::Vector<MoLive::PacketPtr> *vector, const MoLive::PacketPtr &value);
+extern "C" void sub_DllTitle_000116FC(MoLive::Buffer<MoLive::PacketPtr> *buffer, u32 from, u32 to);
 extern "C" void sub_DllTitle_00010738(MoLive::StreamPtrBuffer *buffer, u32 from, u32 to);
 extern "C" void sub_DllTitle_00010B34(MoLive::StreamTree *tree, MoLive::StreamTree::Node *node);
 extern "C" MoLive::StreamTree::Node *sub_DllTitle_0001B7C0(MoLive::StreamTree::Node *node);

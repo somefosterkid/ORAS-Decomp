@@ -14,7 +14,8 @@ class Unk_DllField_vtable_001072CC {
 public:
     Unk_DllField_vtable_001072CC(u32 a1);  // ctor DllField:0009F0B8
     virtual ~Unk_DllField_vtable_001072CC();  // slots 0,1
-    u32 m_4;  // +0x4, 3 fn
+    u8 m_4;  // +0x4, 3 fn: the dtor clears it with strb
+    u8 unk_5[0x3];
     u32 m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 3 fn
     u32 m_10;  // +0x10, 3 fn

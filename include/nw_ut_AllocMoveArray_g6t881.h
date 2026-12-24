@@ -23,10 +23,11 @@ public:
     explicit AllocMoveArray(os::IAllocator *allocator)
         : m_Allocator(allocator), m_Elements(0), m_End(0) { m_Size.m_Capacity = 0; m_Size.m_Kind = ARRAY_VARIABILITY; }
     AllocMoveArray(s32 count, os::IAllocator *allocator) : m_Allocator(allocator) {
-        if (count != 0) {
-            m_Elements = static_cast<T *>(allocator->Alloc(sizeof(T) * count, 0x20));
-        } else {
+        // 0x002FA0B8: the null arm first (words 338 -> 245 against the other order)
+        if (count == 0) {
             m_Elements = 0;
+        } else {
+            m_Elements = static_cast<T *>(allocator->Alloc(sizeof(T) * count, 0x20));
         }
         m_End = m_Elements;
         m_SizeWord = (m_SizeWord & 0xC0000000) | count;
@@ -37,6 +38,16 @@ public:
         : m_Allocator(allocator), m_Elements(elements), m_End(elements) {
         m_SizeWord = (m_SizeWord & 0xC0000000) | count;
         m_Size.m_Kind = ARRAY_WRAPPER;
+    }
+    // for an owner that builds the array in its constructor (code.bin 0x003171E0). The order of these writes is the
+    // game's: with no other write between capacity and kind, armcc folds the two bitfield writes into one constant.
+    struct Empty {};
+    explicit AllocMoveArray(Empty) {
+        m_Elements = 0; m_End = 0; m_Size.m_Capacity = 0; m_Allocator = 0; m_Size.m_Kind = ARRAY_WRAPPER;
+    }
+    // inline storage that belongs to the owner: no allocator
+    AllocMoveArray(T *storage, s32 capacity, ArrayKind kind) : m_Allocator(0), m_Elements(storage) {
+        m_Size.m_Capacity = capacity; m_End = storage; m_Size.m_Kind = kind;
     }
     // copying moves the storage out of the source
     AllocMoveArray(const AllocMoveArray &other)
@@ -210,15 +221,20 @@ public:
             *slot = value;
         }
     }
-    // empty the array: destroy each element (for a plain element type only the counting loop stays), keep the storage
+    // empty the array: destroy each element, keep the storage. The walk reaches the element through m_Elements: with an
+    // element type that has an empty destructor armcc then leaves the game's counting loop unrolled by two
+    // (code.bin 0x00540CB8 word for word, 0x00384534)
     void Clear() {
-        for (T *it = m_Elements; it < m_End; ++it) {
-            it->~T();
+        T *end = m_End;
+        for (T *it = m_Elements; it < end; ++it) {
+            m_Elements[it - m_Elements].~T();
         }
         m_End = m_Elements;
     }
     s32 Size() const { return static_cast<s32>(m_End - m_Elements); }
     T &operator[](s32 i) { return m_Elements[i]; }
+    T *Begin() { return m_Elements; }
+    T *End() { return m_End; }
 
     os::IAllocator *m_Allocator;
     T *m_Elements;
@@ -232,6 +248,102 @@ public:
         u32 m_SizeWord;
     };
 };
+
+// The append that code.bin instantiates out of line (0x0054104C, 0x00541170, 0x00541374) and inlines into the scene
+// visitors. Free functions on array N of an owner (ArrayAt<N>(owner): the visitors keep the owner's address and
+// reach the array by its offset), the value taken by reference; the grow path copies the elements with
+// placement new and counts them only when there were any (the game joins that branch before reading the old buffer).
+template <typename T> inline void CopyRange(T *from, T *end, T *to) {
+    if (from != end) {
+        do {
+            new (to) T(*from);
+            ++from;
+            ++to;
+        } while (from != end);
+    }
+}
+template <int N, typename T> inline AllocMoveArray<T> &ArrayAt(AllocMoveArray<T> *arrays) {
+    return arrays[N];
+}
+template <int N, typename T, typename Owner> inline bool ReserveAt(Owner *owner, s32 capacity) {
+    if (ArrayAt<N>(owner).Capacity() >= capacity) {
+        return true;
+    }
+    if (ArrayAt<N>(owner).m_Allocator == 0 || (ArrayAt<N>(owner).m_SizeWord & 0xC0000000) != (static_cast<u32>(ARRAY_VARIABILITY) << 30)) {
+        return false;
+    }
+    T *elements = static_cast<T *>(ArrayAt<N>(owner).m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
+    if (elements == 0) {
+        return false;
+    }
+    s32 size = 0;
+    if (ArrayAt<N>(owner).m_Elements != ArrayAt<N>(owner).m_End) {
+        CopyRange(ArrayAt<N>(owner).m_Elements, ArrayAt<N>(owner).m_End, elements);
+        size = static_cast<s32>(ArrayAt<N>(owner).m_End - ArrayAt<N>(owner).m_Elements);
+    }
+    if (ArrayAt<N>(owner).m_Elements != 0) {
+        ArrayAt<N>(owner).m_Allocator->Free(ArrayAt<N>(owner).m_Elements);
+    }
+    ArrayAt<N>(owner).m_End = elements + size;
+    ArrayAt<N>(owner).m_Elements = elements;
+    u32 *word = &ArrayAt<N>(owner).m_SizeWord;
+    *word = (*word & 0xC0000000) | capacity;
+    return true;
+}
+template <int N, typename Owner, typename T> inline bool PushBackAt(Owner *owner, const T &value) {
+    bool ok = true;
+    if (!(ArrayAt<N>(owner).Capacity() > static_cast<s32>(ArrayAt<N>(owner).m_End - ArrayAt<N>(owner).m_Elements))) {
+        ok = ReserveAt<N, T>(owner, ArrayAt<N>(owner).Capacity() != 0 ? ArrayAt<N>(owner).Capacity() * 2 : 1);
+    }
+    if (ok) {
+        T *slot = ArrayAt<N>(owner).m_End;
+        if (slot != 0) {
+            *slot = value;
+        }
+        ArrayAt<N>(owner).m_End = ArrayAt<N>(owner).m_End + 1;
+    }
+    return ok;
+}
+
+// the append on one array (0x0054104C, 0x00541170, 0x00541374): the same source on a plain array argument
+template <typename T> inline bool ReserveRef(AllocMoveArray<T> *array, s32 capacity) {
+    if (array->Capacity() >= capacity) {
+        return true;
+    }
+    if (array->m_Allocator == 0 || (array->m_SizeWord & 0xC0000000) != (static_cast<u32>(ARRAY_VARIABILITY) << 30)) {
+        return false;
+    }
+    T *elements = static_cast<T *>(array->m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
+    if (elements == 0) {
+        return false;
+    }
+    s32 size = 0;
+    if (array->m_Elements != array->m_End) {
+        CopyRange(array->m_Elements, array->m_End, elements);
+        size = array->Size();
+    }
+    if (array->m_Elements != 0) {
+        array->m_Allocator->Free(array->m_Elements);
+    }
+    array->m_End = elements + size;
+    array->m_Elements = elements;
+    array->m_Size.m_Capacity = static_cast<u32>(capacity);
+    return true;
+}
+template <typename T> inline bool PushBackRef(AllocMoveArray<T> *array, const T &value) {
+    bool ok = true;
+    if (!(array->Capacity() > array->Size())) {
+        ok = ReserveRef(array, array->Capacity() != 0 ? array->Capacity() * 2 : 1);
+    }
+    if (ok) {
+        T *slot = array->m_End;
+        if (slot != 0) {
+            *slot = value;
+        }
+        array->m_End = array->m_End + 1;
+    }
+    return ok;
+}
 
 } }
 #endif

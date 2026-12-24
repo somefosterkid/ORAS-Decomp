@@ -6,7 +6,7 @@
 
 struct Unk_DllNumberInput_struct_00000F30 {
     u8 pad_0[0x4];
-    u32 m_4;
+    void *m_4;
 };
 
 #endif

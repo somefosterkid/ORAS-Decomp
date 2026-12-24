@@ -6,6 +6,19 @@
 
 #include "Unk_ZukanLink.h"
 
+// an entry of the array at +0x1c (DllSangoZukan 0x00011F4C counts those with either flag set)
+struct Unk_DllSangoZukan_Entry20 {
+    u8 unk_0[0x10];
+    u8 m_10;
+    u8 m_11;
+    u8 unk_12[0xE];
+};
+
+// the object owned at +0x62c, deleted through its virtual destructor; nothing else is known
+struct Unk_DllSangoZukan_Part62C {
+    virtual ~Unk_DllSangoZukan_Part62C();
+};
+
 // Guessed class: only the offsets are the game's. Slots 0 and 1 are the destructors.
 struct Unk_DllSangoZukan_vtable_00030FF8 {
     virtual ~Unk_DllSangoZukan_vtable_00030FF8();
@@ -31,7 +44,7 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, classgrow: game access sites
     Unk_ZukanLink* m_link18;  // +0x18
-    u32 m_1c;  // +0x1c, classgrow: game access sites
+    Unk_DllSangoZukan_Entry20 *m_entries;  // +0x1c, m_10 entries of 0x20 bytes
     u32 m_20;  // +0x20, classgrow: game access sites
     u32 m_24;  // +0x24, classgrow: game access sites
     u8 unk_28[0x4];
@@ -46,7 +59,9 @@ struct Unk_DllSangoZukan_vtable_00030FF8 {
     Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_4c;  // fieldinfer: +0x4c, 2 fn (membertypes: game copies 3 words as one object)
     u8 unk_58[0x5bc];
     Unk_Rec_DllSangoZukan_vtable_00030FF8_4C m_614;  // fieldinfer: +0x614, 2 fn (membertypes: game copies 3 words as one object)
-    u8 unk_620[0x3c];
+    u8 unk_620[0xc];
+    Unk_DllSangoZukan_Part62C *m_62c;  // +0x62c, owned: the destructor deletes it
+    u8 unk_630[0x2c];
     u32 m_clear65C;  // +0x65C
     u8 unk_660[0x50];  // typeinfer: highest offset the code touches
 };

@@ -27,7 +27,7 @@ public:
     virtual u32 vf2();  // slot 2, DllSparring:00010998
     virtual void vf3();  // slot 3, DllSparring:00010938
     virtual void vf4();  // slot 4, DllSparring:00010970
-    virtual void vf5();  // slot 5, DllSparring:00010968
+    virtual u32 vf5();  // slot 5, DllSparring:00010968
     virtual void vf6();  // slot 6, DllSparring:00017194
     virtual void vf7();  // slot 7, DllSparring:001E7BF0
     virtual void vf8();  // slot 8, DllSparring:001E7BE0

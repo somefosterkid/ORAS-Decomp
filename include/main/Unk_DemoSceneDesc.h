@@ -88,7 +88,7 @@ struct Unk_DemoSceneDesc {
 // The 0x54-byte object built from the description (constructor code.bin 0x00392D40; the modules' import).
 class Unk_main_00392D40 {
 public:
-    Unk_main_00392D40(u32 arg, const Unk_DemoSceneDesc* desc, u32 flags);
+    Unk_main_00392D40(void *gfx, const Unk_DemoSceneDesc* desc, u32 flags);
     virtual ~Unk_main_00392D40();      // the constructor stores a vtable (code.bin data 0x005DDD50); slots not known
 
     s32 m_04;       // the constructor's stores (code.bin 0x00392D40)

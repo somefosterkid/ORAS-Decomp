@@ -75,13 +75,23 @@ void Material::SetColorElement(u32 idx, u8 val) {
 // 0x0032911C: not matched (armcc merges the two bit-field words into an ldm/stm pair; game stores them separately)
 // _ZN2nw3lyt8Material10InitFieldsEv
 void Material::InitFields() {
-    m_colorsU32[0] = 0;
-    m_colorsU32[1] = 0xFFFFFFFF;
-    m_colorsU32[2] = 0xFFFFFFFF;
-    m_texMapCap = 0;
-    m_texSrtCap = 0;
-    m_capLow = 0;
-    m_memNum &= 0xFFFFF800;
+    const ColorRgba black = { 0, 0, 0, 0 };
+    const ColorRgba white = { 0xFF, 0xFF, 0xFF, 0xFF };
+    m_colors[0] = black;
+    m_colors[1] = white;
+    m_colors[2] = white;
+    m_cap.texMap = 0;
+    m_cap.texSrt = 0;
+    m_cap.texCoordGen = 0;
+    m_cap.tevStage = 0;
+    m_cap.alphaCompare = 0;
+    m_cap.blendMode = 0;
+    m_memNum.texMap = 0;
+    m_memNum.texSrt = 0;
+    m_memNum.texCoordGen = 0;
+    m_memNum.tevStage = 0;
+    m_memNum.alphaCompare = 0;
+    m_memNum.blendMode = 0;
     m_flags4D = 0;
     m_mem = 0;
 }
@@ -130,8 +140,8 @@ void TexCoordArray::Free() {
     }
 }
 
-//! 0x00329C48 _ZN2nw3lyt13TexCoordArray5ResetEv
-void TexCoordArray::Reset() {
+//! 0x00329C48 _ZN2nw3lyt13TexCoordArrayC1Ev
+TexCoordArray::TexCoordArray() {
     m_cap = 0;
     m_num = 0;
     m_data = 0;

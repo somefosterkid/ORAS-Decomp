@@ -4,8 +4,11 @@
 
 #include "types.h"
 
+class Unk_main_00217304_Owner;
+
 struct Unk_data_0059890C {
-    s32 m_0;
+    // a pointer to a member function (two words: code address 0x00217304, adjustment 0); its parameters are not known
+    void (Unk_main_00217304_Owner::*m_0)();
 };
 
 #endif

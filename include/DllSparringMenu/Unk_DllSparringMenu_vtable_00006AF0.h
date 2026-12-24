@@ -61,7 +61,7 @@ struct Unk_DllSparringMenu_vtable_00006AF0 : public Unk_main_vtable_005D4794 {
     virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual u32 vf5();
     virtual void vf6_();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf7_();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf8_();  // slot 8 (typeinfer: vtable of 9 slots in the binary)

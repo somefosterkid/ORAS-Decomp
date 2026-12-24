@@ -4,6 +4,10 @@
 
 #include "types.h"
 #include "nw_gfx_SceneObject.h"
+#include "Vec3.h"
+#include "MathTypes.h"
+
+#include "Unk_AnimBindTable.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DB6A0_Poly {
@@ -32,6 +36,13 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9(u32 a1);  // slot 9 (parameters: lower bound from code)
     virtual void vf10();  // slot 10
+    // the translation column of the local matrix at +0x4c; +0x88 bit 0x800 marks it changed
+    void SetTranslate(Vec3 v) {
+        m_58 = v.x;
+        m_68 = v.y;
+        m_78 = v.z;
+        m_88 |= 0x800;
+    }
     u8 m_4;  // +0x4, 1 fn
     u8 unk_5[0x3];
     void *m_8;  // +0x8, classgrow: game access sites
@@ -42,7 +53,10 @@ public:
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, classgrow: game access sites
     u8 unk_24[0x4];
-    u32 m_28;  // +0x28, classgrow: game access sites
+    union {
+        u32 m_28;  // +0x28, classgrow: game access sites
+        Unk_AnimBindTable *m_BindTable;  // +0x28, the same word: the bound animations (0x0037D6E0)
+    };
     u8 m_2c;  // +0x2c, classgrow: game access sites
     u8 unk_2D[0x3];
     s8 m_30;  // +0x30, 1 fn
@@ -56,20 +70,23 @@ public:
     f32 m_4c;  // +0x4c, classgrow: game access sites
     f32 m_50;  // +0x50, classgrow: game access sites
     f32 m_54;  // +0x54, classgrow: game access sites
-    u32 m_58;  // +0x58, classgrow: game access sites
+    f32 m_58;  // +0x58, classgrow: game access sites
     f32 m_5c;  // +0x5c, classgrow: game access sites
     f32 m_60;  // +0x60, classgrow: game access sites
     f32 m_64;  // +0x64, classgrow: game access sites
-    u32 m_68;  // +0x68, classgrow: game access sites
+    f32 m_68;  // +0x68, classgrow: game access sites
     f32 m_6c;  // +0x6c, classgrow: game access sites
     f32 m_70;  // +0x70, classgrow: game access sites
     f32 m_74;  // +0x74, classgrow: game access sites
-    u32 m_78;  // +0x78, classgrow: game access sites
+    f32 m_78;  // +0x78, classgrow: game access sites
     f32 m_7c;  // +0x7c, classgrow: game access sites
     f32 m_80;  // +0x80, classgrow: game access sites
     f32 m_84;  // +0x84, classgrow: game access sites
     u32 m_88;  // +0x88, 2 fn
-    f32 m_8c[3][4];  // +0x8c, the world matrix (0x00145214 and 0x002EACAC read it as a 3x4 matrix)
+    union {
+        f32 m_8c[3][4];  // +0x8c, the world matrix (0x00145214 and 0x002EACAC read it as a 3x4 matrix)
+        Mtx34 m_World;   // +0x8c, the same matrix as the matrix library takes it
+    };
     u8 unk_BC[0x30];
     f32 m_ec;  // +0xec, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     f32 m_f0;  // +0xf0, 1 fn  // fieldinfer: was u32, 1 fn (asm)

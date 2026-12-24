@@ -7,9 +7,7 @@
 #include "main/BloomFilter.h"
 
 // Host object at +8: only its vtable slot 13 (+0x34) is used here.
-struct Unk_ZukanScreenHost : public Unk_main_Heap {
-    virtual u32 vf13();
-};
+#include "Unk_ZukanScreenHost.h"
 
 // Temporary created on the stack by the init (only its first word is written).
 struct Unk_ZukanLayerArg {

@@ -21,13 +21,13 @@ class Unk_DllField_vtable_0010ADEC : public Unk_DllField_vtable_0010AA50, public
 public:
     virtual ~Unk_DllField_vtable_0010ADEC();  // slots 0,1
     virtual void vf3();  // slot 3 (overrides the base)
-    u8 unk_3C[0xc];
+    u8 unk_40[0x8];
     void * m_48;  // +0x48, 1 fn
     u8 unk_4C[0x4];
     u8 m_50;  // +0x50, 1 fn
     u8 m_51;  // +0x51, 1 fn
     u8 unk_52[0x2];
-    f32 m_54;  // +0x54, classgrow: game access sites
+    u32 m_54;  // +0x54, copied into the request (0x000BC63C)
     u32 m_58;  // +0x58, 1 fn
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn

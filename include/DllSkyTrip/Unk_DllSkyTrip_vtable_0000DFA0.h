@@ -19,6 +19,8 @@ struct Unk_DllSkyTrip_vtable_0000DFA0_Poly {
 };
 
 class Unk_main_vtable_005E1930;
+class Unk_main_vtable_005DECDC;
+class Unk_DllSkyTrip_vtable_0000DF70;
 
 // module DllSkyTrip; vtable of 9 slots
 // RTTI: app::skyTrip::MainProc
@@ -29,7 +31,7 @@ public:
     virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
+    virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     Unk_DllSkyTrip_vtable_0000DFA0_20 *m_20;  // +0x20, classgrow: game access sites
     u8 unk_24[0x6c];
@@ -46,7 +48,7 @@ public:
     u8 unk_A9[0x3];
     Unk_DllSkyTrip_vtable_0000DFA0_AC *m_ac;  // +0xac, classgrow: game access sites
     Unk_DllSkyTrip_vtable_0000DFA0_B0 *m_b0;  // +0xb0, 1 fn
-    void * m_b4;  // +0xb4, 2 fn
+    Unk_DllSkyTrip_vtable_0000DF70 *m_b4;  // +0xb4, 2 fn
     void * m_b8;  // +0xb8, 2 fn
     Unk_main_vtable_005E1930 *m_bc;  // +0xbc, 2 fn  // fieldinfer: was u32, 8 fn (asm)
     u32 m_c0;  // +0xc0, 1 fn
@@ -75,7 +77,7 @@ public:
     u8 unk_11C[0x20];
     Unk_DllSkyTrip_vtable_0000DFA0_Poly *m_13c;  // +0x13c, 2 fn, slots called 0x4
     void *m_140;  // +0x140, 2 fn  // fieldinfer: was u32, 6 fn (asm)
-    u32 m_144;  // +0x144, 2 fn
+    Unk_main_vtable_005DECDC *m_144;  // +0x144, 2 fn
     u32 m_148;  // +0x148, 1 fn
     u32 m_14c;  // +0x14c, 1 fn
     void * m_150;  // +0x150, 2 fn

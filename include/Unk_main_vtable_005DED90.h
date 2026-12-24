@@ -3,7 +3,12 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DED90_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DED08.h"
 struct Unk_main_vtable_005DED90_D8;
+struct Unk_main_Heap;
+struct Unk_main_JointData_003ADA70;
+struct Unk_main_Joint_005DED90;
+class Unk_main_vtable_005DED34;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DED90_Poly {
@@ -18,20 +23,21 @@ struct Unk_main_vtable_005DED90_Poly {
     Unk_main_vtable_005DED90_Poly *m_c0;  // +0xc0: next in the m_e0 list
 };
 
-class Unk_main_flow_003AD7E4_A1;
 class Unk_main_vtable_005E1930;
 
 // module code.bin; vtable of 10 slots
 // RTTI: proj::motion::Motion
 //   base ...::MotionModel at +0x0 (Unk_main_vtable_005DED08)
-class Unk_main_vtable_005DED90 {
+class Unk_main_vtable_005DED90;
+extern "C" void sub_main_003C45A0(Unk_main_vtable_005DED90 *self);
+
+class Unk_main_vtable_005DED90 : public Unk_main_vtable_005DED08 {
 public:
     // g6t1001: inlined at its allocations (code.bin 0x0047302C), in the game's store order
     Unk_main_vtable_005DED90()
     {
-        m_4 = 0; m_10 = 0; m_14 = 0.0f; m_18 = 0.0f; m_1c = 0.0f; m_20 = 1.0f; m_24 = 0;
-        m_28 = 0; m_2c = 0; m_30 = 0; m_40 = 0; m_44 = 0; m_4a = 0; m_50 = 0; m_54 = 0; m_5c = 0; m_60 = 0;
-        m_77 = 0; m_78 = 0; m_7c = 0; m_80 = 0; m_84 = 0; m_d8 = 0; m_dc = 0; m_e0 = 0;
+        m_28 = 0; m_2c = 0; m_30 = 0; m_40 = 0; m_44 = 0; m_4a = 0; m_50 = 0; m_54.m_Elements = 0; m_5C.unk_00 = 0; m_5C.m_Elements = 0;
+        m_5C.unk_1B = 0; m_78.m_Elements = 0; m_78.m_IsValid = 0; m_80 = 0; m_84 = 0; m_d8 = 0; m_dc = 0; m_e0 = 0;
         m_104 = 0; m_108 = 0; m_10c = 0; m_134 = 0.0f; m_138 = 0.0f; m_14b = 0; m_14c = 0; m_14d = 0;
         m_88 = 0;
         m_e4[0] = 0; m_e4[1] = 0; m_e4[2] = 0; m_e4[3] = 0; m_e4[4] = 0; m_e4[5] = 0; m_e4[6] = 0; m_e4[7] = 0;
@@ -45,43 +51,6 @@ public:
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8(u32 a1, u32 a2, u32 a3);  // slot 8 (parameters: lower bound from code)
     virtual void vf9();  // slot 9
-    u16 m_4;  // +0x4 (g6t1001: the members the inlined constructor clears, code.bin 0x0047302C)
-    u8 unk_6[0xA];
-    u32 m_10;
-    f32 m_14;
-    f32 m_18;
-    f32 m_1c;
-    f32 m_20;  // 1.0f
-    u16 m_24;
-    u8 m_26;  // typeinfer: +0x26, 3 fn
-    u8 unk_27[0x1];
-    u32 m_28;
-    u32 m_2c;
-    Unk_main_flow_003AD7E4_A1 *m_30;  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_34[0x8];
-    Unk_main_vtable_005E1930 *m_3c;  // +0x3c, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    void *m_40;  // +0x40, 1 fn  // fieldinfer: was u32, 4 fn (asm)
-    u32 m_44;  // +0x44, 1 fn
-    u8 m_48;  // +0x48, classgrow: game access sites
-    u8 unk_49[0x1];
-    u16 m_4a;  // +0x4a, 1 fn
-    u16 m_4c;  // +0x4c, 2 fn
-    u16 m_4e;  // +0x4e, 1 fn
-    u8 m_50;  // +0x50, 1 fn
-    u8 unk_51[0x3];
-    u8 *m_54;  // +0x54, 2 fn (delete[])
-    u32 m_58;  // +0x58, 2 fn
-    u32 m_5c;
-    u8 *m_60;  // +0x60, 2 fn (delete[])
-    u8 unk_64[0x10];
-    u8 m_74;  // +0x74, 2 fn
-    u8 unk_75[0x2];
-    u8 m_77;
-    u32 m_78;  // +0x78, 2 fn
-    u8 m_7c;  // +0x7c, 2 fn
-    u8 unk_7D[0x3];
-    u32 m_80;
-    u32 m_84;  // +0x84, 1 fn
     u32 m_88;
     u32 m_8c;  // +0x8c, 1 fn
     u32 m_90;  // +0x90, 1 fn
@@ -105,7 +74,7 @@ public:
     Unk_main_vtable_005DED90_D8 *m_d8;  // +0xd8, 11 fn
     u32 m_dc;  // +0xdc, 2 fn
     Unk_main_vtable_005DED90_Poly *m_e0;  // +0xe0, 1 fn, slots called 0x18
-    Unk_main_vtable_005DED90_Poly *m_e4[8];
+    Unk_main_vtable_005DED34 *m_e4[8];
     u32 m_104;  // +0x104, 1 fn
     u32 m_108;  // +0x108, 1 fn
     u32 m_10c;
@@ -131,6 +100,13 @@ public:
     u8 m_14c;  // +0x14c, 3 fn
     u8 m_14d;  // +0x14d, 3 fn
 };
+
+#ifndef UNK_MAIN_005DED90_DTOR_OUT_OF_LINE
+inline Unk_main_vtable_005DED90::~Unk_main_vtable_005DED90()
+{
+    sub_main_003C45A0(this);
+}
+#endif
 
 // 32-bit layout: at least 0x14e bytes (highest member seen); allocation sites disagree or are absent
 #endif

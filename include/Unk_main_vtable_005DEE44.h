@@ -25,10 +25,23 @@ struct Unk_main_Ctx {
 
 struct Unk_main_Sub003B68C0 {
     ~Unk_main_Sub003B68C0();  // code.bin:003B68C0
+    void sub_003B662C();
+    u8 m_data[0x1c];
 };
+// built by the constructor at code.bin:001129FC
+struct Unk_sub_001129FC : Unk_main_Sub003B68C0 {
+    Unk_sub_001129FC(Unk_main_Heap* heap);
+};
+// 10-byte records, two runs of six in Unk_main_vtable_005DEE44
+struct Unk_main_Rec001823D8 {
+    u16 m_0[5];
+};
+void sub_001823D8(Unk_main_Rec001823D8* rec);
+void* sub_001E8CC4(Unk_main_Heap* heap);
 
 // A 6-slot class on the 005D47C0 base. Names guessed; offsets are the game's.
 struct Unk_main_vtable_005DEE44 : Unk_main_vtable_005D47C0 {
+    Unk_main_vtable_005DEE44(Unk_main_Heap* heap);  // code.bin:003D1240
     virtual ~Unk_main_vtable_005DEE44();
     virtual void vf2();
     virtual void vf3(Unk_main_Ctx* ctx);
@@ -38,7 +51,15 @@ struct Unk_main_vtable_005DEE44 : Unk_main_vtable_005D47C0 {
     Unk_main_Heap *m_heap18;
     void* m_1c;
     u8 m_20;
-    u8 m_21[0xA8 - 0x21];
+    u8 m_21[3];
+    u32 m_24;
+    u8 m_28;
+    u8 m_29;
+    u8 m_2a[2];
+    Unk_main_Rec001823D8 m_2c[6];
+    Unk_main_Rec001823D8 m_68[6];
+    u8 m_a4;
+    u8 m_a5[3];
     Unk_main_Sub003B68C0* m_a8;
     Unk_main_Sub003B68C0* m_ac;
     void* m_b0;

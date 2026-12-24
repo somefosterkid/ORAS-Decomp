@@ -4,7 +4,11 @@
 
 class Unk_main_vtable_005DF8E0 {
 public:
+#ifdef UNK_MAIN_005DF8E0_INLINE_CTOR
+    Unk_main_vtable_005DF8E0() {}
+#else
     Unk_main_vtable_005DF8E0();  // a constructor, code.bin:00410B9C: it reads nothing but this (ctors.csv)
+#endif
     virtual ~Unk_main_vtable_005DF8E0();
 };
 

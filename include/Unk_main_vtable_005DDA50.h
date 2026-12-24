@@ -15,7 +15,6 @@ struct Unk_main_vtable_005DDA50 : public Unk_main_vtable_005DD9BC {
     virtual int v6(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, int d);
     virtual void v7();
 
-    u32 m_8;   // +0x8 [str]
     u32 m_c;   // +0xc [str]
 };
 

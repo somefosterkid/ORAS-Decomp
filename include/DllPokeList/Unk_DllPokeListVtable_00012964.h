@@ -13,6 +13,12 @@ struct Unk_DllPokeListVtable_00012964_Poly {
     virtual void vf2(u32 a1);
 };
 
+static __forceinline void Unk_DllPokeList_Delete(Unk_DllPokeListVtable_00012964_Poly *p) {
+    if (p) {
+        delete p;
+    }
+}
+
 // module DllPokeList; vtable of 2 slots
 // member object Unk_main_vtable_005DD480 at +0xc (constructed after the vptr store)
 // RTTI: ...::InfoDrawer

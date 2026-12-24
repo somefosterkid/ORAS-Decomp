@@ -7,10 +7,12 @@
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
 #include "iface/Unk_iface_app_ui_UITouchBarListener.h"
 #include "iface/Unk_iface_app_tool_ScrollPaneManager_Listener.h"
+#include "main/Unk_main_PlainOwners.h"
+#include "Unk_Deletable.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00106B4C_Poly {
-    virtual void vf0(u32 a1, u32 a2);
+    virtual void vf0(u32 a1);
     virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
@@ -46,12 +48,12 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllField_vtable_00106B4C();  // slots 5,6
-    virtual bool vf7();  // slot 7
+    // slot 7: the view's bool vf7() (not redeclared: the Listener base has a void vf7 of its own)
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
+    virtual bool Command(s32 id);  // slot 12: overrides Unk_iface_app_ui_UIInputListener (its slot 2)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1, u32 a2);  // slot 15 (parameters: lower bound from code)
@@ -62,16 +64,16 @@ public:
     Unk_DllField_vtable_00106B4C_Poly *m_80;  // +0x80, 4 fn, slots called 0x0,0x4
     u32 m_84;  // +0x84, 1 fn
     u32 m_88;  // +0x88, 5 fn
-    Unk_DllField_vtable_00106B4C_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x4
+    Unk_Deletable *m_8c;  // +0x8c, 2 fn, slots called 0x4
     u8 unk_90[0xc];
-    Unk_DllField_vtable_00106B4C_Poly *m_9c;  // +0x9c, 1 fn, slots called 0x18
+    Unk_main_vtable_005DCCE8 *m_9c;  // a view  // +0x9c, 1 fn, slots called 0x18
     u8 unk_A0[0x4];
-    Unk_DllField_vtable_00106B4C_Poly *m_a4;  // +0xa4, 3 fn, slots called 0x18
-    void * m_a8;  // +0xa8, 2 fn
+    Unk_main_vtable_005DCCE8 *m_a4;  // a view  // +0xa4, 3 fn, slots called 0x18
+    Unk_main_sub_00366324 *m_a8;  // +0xa8, 2 fn
     u8 m_ac;  // +0xac, 1 fn
     u8 unk_AD[0x7];
-    u32 m_b4;  // +0xb4, 1 fn
-    Unk_DllField_vtable_00106B4C_Poly *m_b8;  // +0xb8, 1 fn, slots called 0x4
+    void *m_b4;  // +0xb4, 1 fn
+    Unk_Deletable *m_b8;  // +0xb8, 1 fn, slots called 0x4
     u8 unk_BC[8];
     s32 m_c4[16][3];  // +0xc4, [0] = item index
     u8 unk_184[0x3c];
@@ -79,11 +81,11 @@ public:
     u8 m_1c1;  // +0x1c1, 4 fn
     u8 m_1c2;  // +0x1c2, 2 fn
     u8 unk_1C3[0x1];
-    Unk_DllField_vtable_00106B4C_Poly *m_1c4;  // +0x1c4, 3 fn, slots called 0x4
+    Unk_Deletable *m_1c4;  // +0x1c4, 3 fn, slots called 0x4
     u8 unk_1C8[0xc];
     DFItem m_1d4[103];  // +0x1d4
     u8 unk_11EC[0x1c];
-    Unk_DllField_vtable_00106B4C_Poly *m_1208;  // +0x1208, 2 fn, slots called 0x4
+    Unk_Deletable *m_1208;  // +0x1208, 2 fn, slots called 0x4
     u16 m_120c;  // +0x120c, 2 fn
     u8 unk_120E[2];
     DFSlot m_1210[16];  // +0x1210

@@ -1,0 +1,43 @@
+#ifndef DLLBATTLE_UNK_DLLBATTLE_CMDE9F0_H
+#define DLLBATTLE_UNK_DLLBATTLE_CMDE9F0_H
+#include "types.h"
+#include "DllBattle/Unk_DllBattle_Cmd.h"
+
+struct Unk_DllBattle_E9F0Main;
+struct Unk_DllBattle_E9F0Event;
+struct Unk_DllBattle_E9F0Target;
+
+struct Unk_DllBattle_E9F0Poke {
+    u8 unk_0[0x14e];
+    u16 m_14e;
+};
+
+struct Unk_DllBattle_E9F0Ctx {
+    u8 unk_0[0x84];
+    Unk_DllBattle_E9F0Poke *m_84[0x18];
+};
+
+struct Unk_DllBattle_E9F0Self {
+    Unk_DllBattle_E9F0Main *m_0;
+    u32 unk_4;
+    Unk_DllBattle_E9F0Ctx *m_8;
+    u8 unk_c[0x30 - 0xc];
+    bool (Unk_DllBattle_Cmd::*m_30)(int *, const u32 *);
+    u8 unk_38[0xc8 - 0x38];
+    Unk_DllBattle_E9F0Target *m_c8;
+};
+
+struct Unk_DllBattle_E9F0Work {
+    u8 unk_0[0x1];
+    s8 m_1;  // +0x1, landlint_m2c owner fold
+    u8 unk_2[0x2e];
+    u32 m_30;
+    u8 pad_34[0x20];
+    s32 m_54;  // +0x54, landlint_m2c owner fold
+    s32 m_58;  // +0x58, landlint_m2c owner fold
+    s32 m_5c;  // +0x5c, landlint_m2c owner fold
+};
+
+extern "C" Unk_DllBattle_E9F0Work data_DllBattle_001092B0;
+extern "C" u8 data_DllBattle_00007B12[];
+#endif

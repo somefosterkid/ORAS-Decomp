@@ -21,7 +21,7 @@ public:
     virtual u32 vf2();  // slot 2, DllWazaOmoidashi:00004130 (overrides the base)
     virtual void vf3();  // slot 3, DllWazaOmoidashi:00003EB0
     virtual void vf4();  // slot 4, DllWazaOmoidashi:0000412C
-    virtual void vf5();  // slot 5, DllWazaOmoidashi:00004124
+    virtual u32 vf5();  // slot 5, DllWazaOmoidashi:00004124
     virtual void vf6();  // slot 6, DllWazaOmoidashi:000053B0
     u8 m_20;  // +0x20, 1 fn
     u8 unk_21[0x3];

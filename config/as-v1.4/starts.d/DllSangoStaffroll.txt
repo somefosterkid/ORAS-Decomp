@@ -1,4 +1,4 @@
-DllSangoStaffroll 00002228
+DllSangoStaffroll 00002228  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 DllSangoStaffroll 00002410  # scope g6t893 as:prev,push or:prev,push
 DllSangoStaffroll 00002BCC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllSangoStaffroll 0000305C  # scope g6t893 as:btail,call,prev,push or:btail,call,prev,push

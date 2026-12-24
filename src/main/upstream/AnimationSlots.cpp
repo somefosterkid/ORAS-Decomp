@@ -305,3 +305,8 @@ extern "C" bool sub_004CB4BC(Unk_main_Object90* model, u32 index) {
 extern "C" bool sub_004CB5EC(Unk_main_Object90* model, u32 index) {
     return AskAt16(model, index);
 }
+
+//! 0x004CB458 sub_main_004CB458
+extern "C" bool sub_main_004CB458(Unk_main_Object90* model, u32 index) {
+    return AskAt15(model, index);
+}

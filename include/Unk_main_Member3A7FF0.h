@@ -10,4 +10,10 @@ struct Unk_main_Member3A7FF0 {
     ~Unk_main_Member3A7FF0();
 };
 
+// The same destructor on 4-byte array elements (Unk_main_vtable_005E0EF0 +0x20c, seven of them).
+struct Unk_main_Elem3A7FF0 {
+    u32 m_v;
+    ~Unk_main_Elem3A7FF0();
+};
+
 #endif

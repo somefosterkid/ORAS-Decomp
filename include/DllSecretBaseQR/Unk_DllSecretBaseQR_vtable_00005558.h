@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since (g6t2511), no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSECRETBASEQR_VTABLE_00005558_H
 #define INCLUDE_UNK_DLLSECRETBASEQR_VTABLE_00005558_H
 
@@ -7,18 +7,22 @@
 #include "iface/Unk_iface_print_MsgCallback.h"
 #include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
 
+struct Unk_SecretBaseQRParam;
+struct Unk_Obj80_0035C680;
+struct Unk_SecretBaseQR_Obj18;
+class Unk_main_vtable_005DCC80;
+struct Unk_sub_0041DE4C_List;
+class Unk_sub_0041DE4C_Obj;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllSecretBaseQR_vtable_00005558_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6(u32 a1);
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9(u32 a1);
+};
+
+struct Unk_SecretBaseQR_Pair {
+    u32 m_0;
+    u32 m_4;
+    Unk_SecretBaseQR_Pair() : m_0(0), m_4(0) {}
 };
 
 // module DllSecretBaseQR; vtable of 14 slots
@@ -30,39 +34,46 @@ struct Unk_DllSecretBaseQR_vtable_00005558_Poly {
 // secondary vptr at +0x78 (vtable DllSecretBaseQR:000055A4, 8 slots)
 class Unk_DllSecretBaseQR_vtable_00005558 : public Unk_main_vtable_005DCCE8, public Unk_iface_print_MsgCallback, public Unk_iface_xy_system_event_SystemEventListener {
 public:
-    virtual void vf0();  // slot 0
+    explicit Unk_DllSecretBaseQR_vtable_00005558(Unk_SecretBaseQRParam *param);  // 0x0000378C
+    virtual u32 OnMessage(s32 message);  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_DllSecretBaseQR_vtable_00005558();  // slots 5,6
-    virtual bool vf7();  // slot 7
+    // slot 7 is the inherited bool vf7(); redeclaring it clashes with the listener base's void vf7()
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u8 unk_7C[0x4];
-    u8 m_80;  // +0x80, 1 fn
+    Unk_SecretBaseQRParam *m_7c;  // +0x7c
+    u8 m_80;  // +0x80
     u8 unk_81[0x7];
-    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_88;  // +0x88, 2 fn, slots called 0x4
-    u32 m_8c;  // +0x8c, 2 fn
-    u8 unk_90[0x4];
-    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_94;  // +0x94, 1 fn, slots called 0x4
-    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_98;  // +0x98, 2 fn, slots called 0x4
-    u8 unk_9C[0x19];
-    u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x13e];
-    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_1f4;  // +0x1f4, 2 fn, slots called 0x18,0x24
-    u8 unk_1F8[0x4];
-    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_1fc;  // +0x1fc, 1 fn, slots called 0x4
-    u8 unk_200[0x4];
-    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_204;  // +0x204, 1 fn, slots called 0x4
-    u32 m_208;  // +0x208, 2 fn
-    void * m_20c;  // +0x20c, 2 fn
-    u32 m_210;  // +0x210, 1 fn
-    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_214;  // +0x214, 2 fn, slots called 0x4
+    Unk_Obj80_0035C680 *m_88;  // +0x88
+    u32 m_8c;  // +0x8c
+    u8 m_90;  // +0x90
+    u8 m_91;  // +0x91
+    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_94;  // +0x94
+    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_98;  // +0x98
+    u8 m_9c;  // +0x9c
+    u8 unk_9D;
+    u8 m_9e[0x94];  // +0x9e, cleared as one block
+    u32 m_134;
+    u32 m_138;
+    u32 m_13c[0x2a];  // +0x13c, cleared as one block
+    Unk_SecretBaseQR_Pair m_1e4;
+    Unk_SecretBaseQR_Pair m_1ec;
+    Unk_main_vtable_005DCC80 *m_1f4;  // +0x1f4, made on first use
+    u32 unk_1F8;
+    Unk_sub_0041DE4C_List *m_1fc;  // +0x1fc
+    Unk_sub_0041DE4C_Obj *m_200;  // +0x200
+    Unk_DllSecretBaseQR_vtable_00005558_Poly *m_204;  // +0x204
+    u32 m_208;
+    void *m_20c;
+    u32 m_210;
+    Unk_SecretBaseQR_Obj18 *m_214;  // +0x214
 };
 
 // 32-bit layout: at least 0x218 bytes (highest member seen); allocation sites disagree or are absent

@@ -40,8 +40,7 @@ struct Unk_00496C78_Obj {
     s32 m_0C;
     Unk_00496C78_Pair m_10;
     Unk_00496C78_Triple m_18;
-    f32 m_24[8];
-    f32 m_44[8];
+    Unk_00496C78_Blocks m_24;  // +0x24..0x64
     s32 m_64;
     s32 m_68;
     s32 m_6C;

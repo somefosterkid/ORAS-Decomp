@@ -64,6 +64,11 @@ public:
         }
         m_ptr = 0;
     }
+    __forceinline void Clear()
+    {
+        Release();
+        m_prev = m_next = this;
+    }
 
     Allocator *m_alloc;
     T *m_ptr;
@@ -97,11 +102,14 @@ public:
     __forceinline bool Allocate(u32 n)
     {
         if (n != 0) {
-            m_data = static_cast<T *>(m_alloc->AllocOrReport(n * sizeof(T)));
+            m_data = static_cast<T *>(m_alloc->Alloc(n * sizeof(T)));
             if (m_data == 0) {
-                return false;
+                m_alloc->Report("MoLive::Allocator: not enough memory to allocate %d bytes !!!\n", n * sizeof(T));
             }
-            m_capacity = n;
+            if (m_data != 0) {
+                m_capacity = n;
+            }
+            return m_data != 0;
         }
         return true;
     }

@@ -1,20 +1,16 @@
 #include "DllUSShrine/Shrine.h"
 
-// 0x520: DIFFERS (base-class ctor order of stores not found)
-Unk_DllUSShrine_vtable_00001074::Unk_DllUSShrine_vtable_00001074(ShrineParam* param) {
-    m_param4 = param;
-    m_state = 0;
-    m_param = param;
+// 0x520 (matches with flag set fpregO2: its own draft)
+Unk_DllUSShrine_vtable_00001074::Unk_DllUSShrine_vtable_00001074(ShrineParam* param) : ShrineSequence(param) {
     m_18 = 0;
-    u32 r5 = param->m_10;
     void* heap = param->m_heap;
+    u32 arg = param->m_10;
     void* p = f_DllUSShrine_000001B0(0x40, heap);
     if (p) {
-        p = f_DllUSShrine_00000218(p, heap, r5, 6, &data_DllUSShrine_00001000, 8);
+        p = f_DllUSShrine_00000218(p, heap, arg, 6, &data_DllUSShrine_00001000, 8);
     }
     m_c = (ShrineOwned*)p;
 }
-
 //! DllUSShrine:0x000004A0 _ZN31Unk_DllUSShrine_vtable_000010743vf2Ev
 u32 Unk_DllUSShrine_vtable_00001074::vf2() {
     switch (m_state) {

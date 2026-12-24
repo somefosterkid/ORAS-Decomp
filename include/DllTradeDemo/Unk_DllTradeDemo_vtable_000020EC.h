@@ -28,7 +28,7 @@ public:
     virtual void vf2(u32 a1);  // slot 2, DllTradeDemo:000018C8; parameters: lower bound from its code
     virtual void vf3();  // slot 3, DllTradeDemo:00001874
     virtual void vf4();  // slot 4, DllTradeDemo:000018AC
-    virtual void vf5();  // slot 5, DllTradeDemo:000018A4
+    virtual u32 vf5();  // slot 5, DllTradeDemo:000018A4
     virtual void vf6();  // slot 6, DllTradeDemo:00001AE4
     virtual void vf7();  // slot 7, DllTradeDemo:001E7BF0
     virtual void vf8();  // slot 8, DllTradeDemo:001E7BE0

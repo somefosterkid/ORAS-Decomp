@@ -1,9 +1,11 @@
 # code.bin@00127DC4: names for match.py (tools/g6/symbols.py add)
+_ZN23Unk_main_Entry_004DC718C1Ev = code.bin:0x0012ADF8
 _Z16Zukan_BufferInitPvjS_ = code.bin:0x0012B740
 _Z12sub_0012BADCv = code.bin:0x0012BADC
 _Z17CroSceneHeapAllocPvj = code.bin:0x0012BAFC
 _Z12sub_0012BCA4j = code.bin:0x0012BCA4
 _Z12sub_0012EF50PvPKv = code.bin:0x0012F098
+_ZN24Unk_main_vtable_005DC5ACC2Ev = code.bin:0x001364F0
 _ZN28Unk_DllPssMessageWindow_PairC1Ev = code.bin:0x001399F0
 _ZN31Unk_DllPssMessageWindow_PairC2Ev = code.bin:0x001399F0
 _Z14Btl_Call139A34Pvjj = code.bin:0x00139A34

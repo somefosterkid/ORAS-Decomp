@@ -1,12 +1,12 @@
 DllKawaigari 00002140  # scope g6t893 as:btail,prev,push or:btail,prev,push
-DllKawaigari 00003830
-DllKawaigari 00004240
+DllKawaigari 00003830  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
+DllKawaigari 00004240  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 DllKawaigari 00005C44  # scope g6t893 as:prev,push or:prev,push
-DllKawaigari 00010B54
-DllKawaigari 00011464
+DllKawaigari 00010B54  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
+DllKawaigari 00011464  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 DllKawaigari 00011760
 DllKawaigari 00013948
-DllKawaigari 00013A9C
+DllKawaigari 00013A9C  # scope g6t893 as:mparent,prev,push or:mparent,prev,push
 DllKawaigari 0003C0F0  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllKawaigari 000416C4  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllKawaigari 00041824  # scope g6t893 as:btail,prev,push or:btail,prev,push

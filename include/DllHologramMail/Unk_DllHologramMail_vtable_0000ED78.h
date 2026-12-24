@@ -26,19 +26,20 @@ struct Unk_DllHologramMail_vtable_0000ED78_Poly {
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllHologramMail_vtable_0000ED78 : public Unk_main_vtable_005D4794 {
 public:
-    Unk_DllHologramMail_vtable_0000ED78();  // ctor DllHologramMail:00001CFC
+    explicit Unk_DllHologramMail_vtable_0000ED78(void *param);  // ctor DllHologramMail:00001CFC
     virtual ~Unk_DllHologramMail_vtable_0000ED78();  // slots 0,1
     virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
+    virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_20;  // +0x20, 4 fn, slots called 0x18
     void * m_24;  // +0x24, 2 fn
     u8 m_28;  // fieldinfer: +0x28, 2 fn (asm)
     u8 m_29;  // fieldinfer: +0x29, 1 fn (asm)
     u8 m_2a;  // +0x2a, 2 fn
-    u8 unk_2B[0x5];
+    u8 unk_2B[0x1];
+    void *m_2c;  // +0x2c, the constructor argument
     Unk_main_vtable_005DD490 m_30;  // +0x30, its destructor is called by ours (vtproc)
     Unk_DllHologramMail_vtable_0000ED78_Poly *m_48;  // +0x48, 2 fn, slots called 0x24
     void * m_4c;  // +0x4c, 1 fn

@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLSTATUS_VTABLE_000112DC_H
 #define INCLUDE_UNK_DLLSTATUS_VTABLE_000112DC_H
 
@@ -9,8 +9,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllStatus_vtable_000112DC_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllStatus_vtable_000112DC_Poly();  // slots 0,1
 };
 
 // module DllStatus; vtable of 3 slots
@@ -26,6 +25,7 @@ public:
     virtual void vf2();  // slot 2
     u8 unk_21[0x3];
     Unk_DllStatus_vtable_000112DC_Poly *m_24;  // +0x24, 1 fn, slots called 0x4
+    Unk_DllStatus_vtable_000112DC_Poly *m_28[6];  // +0x28
 };
 
 // 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent

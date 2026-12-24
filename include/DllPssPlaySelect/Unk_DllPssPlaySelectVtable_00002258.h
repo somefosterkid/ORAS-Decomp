@@ -16,11 +16,19 @@ struct Unk_DllPssPlaySelect_Cursor {
 
 // Polymorphic helper object reached through members of Unk_DllPssPlaySelectVtable_00002258: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
+extern "C" void sub_DllPssPlaySelect_000007D8(void *view);
 typedef Unk_main_vtable_005DCCE8 Unk_DllPssPlaySelectVtable_00002258_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
 
 class Unk_DllPssPlaySelectVtable_00002258 {
 public:
-    Unk_DllPssPlaySelectVtable_00002258();  // constructor, DllPssPlaySelect:00000D9C
+    // inlined in the proc's constructor (DllPssPlaySelect:00000D9C)
+    explicit Unk_DllPssPlaySelectVtable_00002258(Unk_DllPssPlaySelect_Cursor *cursor)
+    {
+        m_4 = 0;
+        m_25 = 0;
+        m_20 = cursor;
+        sub_DllPssPlaySelect_000007D8(this);
+    }
     virtual void vf0();  // slot 0, DllPssPlaySelect:000002E4
     virtual void vf1();  // slot 1, DllPssPlaySelect:00000324
     virtual void vf2();  // slot 2, DllPssPlaySelect:00000180

@@ -41,7 +41,7 @@ struct FieldSlotHost {
     Unk_DllField_vtable_001074DC* m_2c;
     FieldSlotObj* m_30[16];
     u8 m_70[16];
-    u8 unk_80[0x40];
+    f32 m_80[16];     // +0x80, per slot
     FieldSlotHostRes* m_c0;
     FieldSlotHostBuf* m_c4;
 };

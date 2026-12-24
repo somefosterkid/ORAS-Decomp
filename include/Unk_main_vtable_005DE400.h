@@ -12,17 +12,31 @@ public:
     virtual ~Unk_main_Obj_005DE400();
 };
 
+// the data the object plays: entry offsets are in bytes from the start of the block
+struct Unk_main_Res_005DE400 {
+    u16 m_num;   // +0x0
+    u8 unk_2[0xa];
+    u32 m_ofs[1];   // +0xc
+};
+
+// code.bin 0x006173F0: only the field used here
+struct Unk_main_Global_006173F0 {
+    u8 unk_0[0x64];
+    u32 m_64;
+};
+
 struct Unk_main_vtable_005DE400 {
+    Unk_main_vtable_005DE400(Unk_main_Res_005DE400* res, u32 arg);
     virtual ~Unk_main_vtable_005DE400();   // slots 0 and 1
 
-    u8 unk_4[0x4];
+    u32 m_4;   // +0x4 [str]
     Unk_main_Obj_005DE400* m_8;   // +0x8 [ldr,str]
     u8 m_c;   // +0xc [strb]
     u8 unk_d[0x3];
     u32 m_10;   // +0x10 [str]
     u32 m_14;   // +0x14 [str]
     void* m_18;   // +0x18 [ldr,str]
-    void* m_1c;   // +0x1c [ldr,str]
+    u8* m_1c;   // +0x1c [ldr,str]
     u32 m_20;  // +0x20, classgrow: game access sites
     u16 m_24;  // +0x24, classgrow: game access sites
     u16 m_26;  // +0x26, classgrow: game access sites

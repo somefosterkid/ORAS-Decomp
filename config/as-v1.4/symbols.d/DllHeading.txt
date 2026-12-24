@@ -1,0 +1,3 @@
+# DllHeading: names for match.py (tools/g6/symbols.py add)
+_ZnwjP13Unk_main_Heap = DllHeading:0x000003D0
+_ZN17Unk_main_003947B8C1Ev = DllHeading:0x000003D8

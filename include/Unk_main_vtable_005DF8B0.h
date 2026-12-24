@@ -3,22 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF8B0_H
 
 #include "types.h"
-
-
-class Unk_main_vtable_005DF6A8;
+#include "Unk_main_vtable_005DF6A8.h"  // the shared decoder base
 
 // module code.bin; vtable of 2 slots
 // RTTI: imgdb::MpDecoder
 //   base ...::JpegMpBaseDecoder at +0x0
 //   base (long name, see classgraph.json) at +0x0
-class Unk_main_vtable_005DF8B0 {
+class Unk_main_vtable_005DF8B0 : public Unk_main_vtable_005DF6A8_Base {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    u8 unk_4[0x8];
-    u8 m_c;  // +0xc, 2 fn
-    u8 unk_D[0xb];
-    u32 m_18;  // +0x18, 2 fn
+    virtual ~Unk_main_vtable_005DF8B0();  // slots 0,1
+    void* m_18;  // +0x18, the block given back to the pool
     u8 unk_1C[0x10];
     u32 m_2c;  // +0x2c, classgrow: game access sites
     u32 m_30;  // +0x30, classgrow: game access sites
@@ -30,8 +24,8 @@ public:
     s8 m_51;  // +0x51, classgrow: game access sites
     u8 m_52;  // +0x52, 2 fn
     u8 unk_53[0x1];
-    Unk_main_vtable_005DF6A8 *m_54;  // +0x54, 2 fn  // fieldinfer: was u32, 1 fn (asm)
-    Unk_main_vtable_005DF6A8 *m_58;  // +0x58, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    void* m_54;  // +0x54, 2 fn
+    void* m_58;  // +0x58, 2 fn
     u32 m_5c;  // +0x5c, classgrow: game access sites
     u32 m_60;  // +0x60, classgrow: game access sites
     u32 m_64;  // +0x64, classgrow: game access sites

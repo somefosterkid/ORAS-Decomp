@@ -13,6 +13,8 @@ struct Unk_f_DllKawaigari_0000EBC8_Arg1 {
     u16 m_1c;
     u8 pad_1E[8];
     u16 m_26;
+    u8 pad_28[0x2a];
+    s16 m_52;  // angle in degrees
 };
 
 #endif

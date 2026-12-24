@@ -13,7 +13,7 @@ extern "C" void sub_DllPokeList_00000424(u32 a0, u32 a1, u32 a2);
 // the page shown in slot k (+0x40 of the page state); 9 = none
 inline void PokeListSetSlotPage(PokeListCursor *c, u32 k, u8 page)
 {
-    c->m_1c->m_bytes[0x40 + k] = page;
+    c->m_1c->m_slotPage[k] = page;
     if (page != 9) {
         sub_DllPokeList_00000414(c->m_c, page);
     }
@@ -41,5 +41,15 @@ inline void PokeListOpen(PokeListCursor *c, Unk_DllPokeList_ListParam param)
     sub_DllPokeList_00008C88(c, &param);
 }
 
+
+// the same, copying the record part by part
+inline void PokeListOpenParts(PokeListCursor *c, const Unk_DllPokeList_ListParam &src)
+{
+    Unk_DllPokeList_ListParam param;
+    param.m_parts.m_head = src.m_parts.m_head;
+    param.m_parts.m_body = src.m_parts.m_body;
+    param.m_parts.m_tail = src.m_parts.m_tail;
+    sub_DllPokeList_00008C88(c, &param);
+}
 
 #endif

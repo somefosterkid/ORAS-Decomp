@@ -10,6 +10,11 @@
 #include <stddef.h>
 struct Unk_main_Heap;
 
+// an element of the m_174 table: only its virtual destructor is known
+struct Unk_main_vtable_005DED60_Elem {
+    virtual ~Unk_main_vtable_005DED60_Elem();
+};
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DED60_Poly {
     virtual void vf0();
@@ -28,18 +33,7 @@ class Unk_main_vtable_005DED60 : public Unk_main_vtable_005DED90 {
 public:
     // g6t1001: the heap operator new (null-checked: throw()) and the constructor inlined at code.bin 0x0047302C
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
-    Unk_main_vtable_005DED60()
-    {
-        m_174 = 0;
-        m_178 = 0.0f;
-        { const Vec3 &z = Vec3Zero(); m_150.x = z.x; m_150.y = z.y; m_150.z = z.z; }
-        { const Vec3 &z = Vec3Zero(); m_15c.x = z.x; m_15c.y = z.y; m_15c.z = z.z; }
-        m_168.x = 1.0f; m_168.y = 1.0f; m_168.z = 1.0f;
-        m_180 = 0;
-        { const Vec3 &z = Vec3Zero(); m_184.x = z.x; m_184.y = z.y; m_184.z = z.z; }
-        { const Vec3 &z = Vec3Zero(); m_190.x = z.x; m_190.y = z.y; m_190.z = z.z; }
-        m_19c.x = 1.0f; m_19c.y = 1.0f; m_19c.z = 1.0f;
-    }
+    Unk_main_vtable_005DED60();  // main inlines it (main/Unk_main_vtable_005DED60_inl.h); DllSequence 0x00000D54 is its own copy
     virtual ~Unk_main_vtable_005DED60();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3();  // slot 3
@@ -53,7 +47,7 @@ public:
     Vec3 m_150;  // +0x150 g6t1001: two zero, zero, one vector sets (a transform: translate, rotate, scale?)
     Vec3 m_15c;
     Vec3 m_168;
-    u32 m_174;  // +0x174, 2 fn
+    Unk_main_vtable_005DED60_Elem **m_174;  // +0x174: m_4.m_22 entries
     f32 m_178;
     u8 unk_17C[0x4];
     u8 m_180;
@@ -62,6 +56,22 @@ public:
     Vec3 m_190;
     Vec3 m_19c;
 };
+
+#ifndef UNK_MAIN_005DED60_DTOR_OUT_OF_LINE
+inline Unk_main_vtable_005DED60::~Unk_main_vtable_005DED60()
+{
+    if (m_174 != 0) {
+        for (int i = 0; i < m_4.m_22; i++) {
+            if (m_174[i] != 0) {
+                delete m_174[i];
+                m_174[i] = 0;
+            }
+        }
+        delete[] m_174;
+        m_174 = 0;
+    }
+}
+#endif
 
 // 32-bit layout: 0x1A8 bytes (g6t1001: code.bin 0x0047302C allocates 0x1A8); was: at least 0x178 bytes (highest member seen); allocation sites disagree or are absent
 #endif

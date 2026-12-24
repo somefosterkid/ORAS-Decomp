@@ -12,7 +12,7 @@ public:
     virtual bool Command(s32 id); // slot 2: a button command; false when it was handled
     virtual void vf3(); // slot 3
     virtual void Select(s32 id); // slot 4: the pressed button changed
-    virtual void vf5(); // slot 5
+    virtual u32 vf5(); // slot 5
     virtual bool Poll(void *src); // slot 6: the key state; false when it was handled
 };
 

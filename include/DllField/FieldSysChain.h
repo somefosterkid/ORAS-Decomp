@@ -31,7 +31,10 @@ class FieldMgrAA0 {
 public:
     u8 m_unk00[0xE8];
     u8 m_e8;
-    u8 m_unkE9[0x34C - 0xE9];
+    u8 m_unkE9[0xF4 - 0xE9];
+    u32 m_f4;
+    f32 m_f8;
+    u8 m_unkFC[0x34C - 0xFC];
     u32 m_34c;
 };
 
@@ -48,8 +51,12 @@ public:
     u8 m_unk38[0xAA0 - 0x38];
     FieldMgrAA0* m_aa0;
     void* m_aa4;
-    u8 m_unkAA8[0xBC0 - 0xAA8];
+    u8 m_unkAA8[0xB7C - 0xAA8];
+    void* m_b7c;                // fade target (DllField 0004F440)
+    u8 m_unkB80[0xBC0 - 0xB80];
     void* m_bc0;
+    u8 m_unkBC4[0xE54 - 0xBC4];
+    s8 m_e54;                   // -1 = none (DllField 0008747C, 00030FE8, 00032824)
 
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp)
     FieldMgrAA0* GetAA0() const;
@@ -74,7 +81,8 @@ public:
 
 class FieldSysMgr {
 public:
-    u8 m_unk00[0x1C];
+    u8 m_unk00[0x18];
+    void* m_18;                 // parent of the field event players' work heap
     FieldSysSub1C* m_1c;
     u8 m_unk20[0x20];
     void* m_40;

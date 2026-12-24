@@ -83,7 +83,8 @@ struct TownmapIconSlot {
 
 // One 0xA0-byte page, at +0xb0 of the menu (second view of the same area).
 struct TownmapPage {
-    u8 m_pad0[6];
+    u8 m_pad0[4];
+    u16 m_4;
     u16 m_6;
     u32 m_8;
     TownmapIcon m_icons[6];
@@ -106,7 +107,7 @@ struct TownmapMenuB {
     TownmapMenuPart m_78;
     u8 m_pad79[0x37];
     TownmapPage m_pages[80];
-    u32 m_32b0_pad;
+    u32 m_32b0;
     u32 m_32b4[4];
     u8 m_pad32c4[6];
     u16 m_32ca;
@@ -121,7 +122,7 @@ inline TownmapMenuB *GetTownmapMenuB(TownmapMenuPart *part)
 }
 
 extern const TownmapPageText g_TownmapPageTexts[];
-extern "C" void *sub_DllTownmap_000003F0(void *a0);
+extern "C" void *sub_DllTownmap_000003F0(void *a0, s32 a1);
 extern "C" void *sub_DllTownmap_00000858(void *a0, u32 a1);
 extern "C" void sub_DllTownmap_00000880(void *a0, void *a1, u32 a2, u32 a3);
 extern "C" int sub_DllTownmap_000006E0(void *a0, s32 a1, u32 a2, void *a3);

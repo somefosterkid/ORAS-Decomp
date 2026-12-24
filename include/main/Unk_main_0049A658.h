@@ -52,15 +52,28 @@ public:
 // per-player slot table of the game data manager
 struct Unk_main_0049A658_Slots {
     void *m_0[3];
-    void *m_C[4];
+    u32 m_C[4];
     u32 m_1C[9];
     Unk_main_0049A658_Model *m_40;
     Unk_main_0049A658_Model *m_44;
+
+    // cache key of one list item: the player's slot id above the item number
+    u64 GetKey(s32 player, u32 item) const { return ((u64)m_C[player] << 32) | item; }
+    // the model already built for this player
+    Unk_main_0049A658_Model *GetModel(s32 player) const {
+        Unk_main_0049A658_Model *model = 0;
+        if (player == 0) model = m_44;
+        else if (player == 1) model = m_40;
+        return model;
+    }
 };
 
 struct Unk_main_0049A658_Player {
     u32 m_0;
     s8 m_4;
+    u8 unk_5[0x24 - 0x5];
+    void *m_24;  // buffer of the single loaded item
+    class Unk_main_0049A658_Model *m_28;
 };
 
 struct Unk_main_0049A658_Owner {
@@ -95,6 +108,32 @@ struct Unk_main_0049A658_Work {
     s32 m_34;
 };
 
+// loads a single item (file id found from the item number) and builds its model and view
+// (code.bin 0x0049ADEC, 0x004A1B80)
+struct Unk_main_0049ADEC_Work {
+    u32 m_0;
+    Unk_main_0049A658_Owner *m_4;
+    Unk_main_0049A658_Sys *m_8;
+    void *m_C;
+    s16 m_10;  // item number, -1 = none
+    s16 m_12;
+    void **m_14;
+    Unk_main_0049A658_Model **m_18;
+    Unk_main_0049A658_View **m_1C;
+    u32 m_20;
+    u32 m_24;  // load state
+    s32 m_28;  // id of the file
+};
+
+// loads one item and builds its model (code.bin 0x0049CE30, 0x004A3D10)
+struct Unk_main_0049D034_Work {
+    u32 m_0;
+    Unk_main_0049A658_Owner *m_4;
+    Unk_main_0049A658_Sys *m_8;
+    u32 m_C;  // load state
+    s32 m_10;  // id of the file
+};
+
 // loads a list of items one at a time, then one main model that the others are attached to
 struct Unk_main_0049D4AC_Work {
     u32 m_0;
@@ -119,25 +158,21 @@ void *sub_main_001235A8(u32 size, Unk_main_Heap *heap);
 extern Unk_main_0049A658_Slots *data_0062F818;
 extern void *data_0062F81C;
 
-extern "C" s32 sub_main_0036ECC4(s32 a0);
-extern "C" s32 sub_main_004A053C(void *obj, s32 player, s32 index, void *slot, s32 *id);
+extern "C" s32 sub_main_0036ECC4(void *a0);
+extern "C" void *sub_main_0049521C(Unk_main_0049A658_Slots *slots, s32 player);
+extern "C" s32 sub_main_004A053C(void *obj, u64 key, s32 *id);
 extern "C" void *sub_main_0012BB4C(void *heap, s32 id, s32 flag);
-extern "C" void sub_main_004A0304(void *obj, void **dest, s32 index, void *slot, s32 *id, void **out);
+// Unk_main_0049A658_Load.h declares the two cache calls as their callees read them (no r1 argument);
+// the drafts of this file's older loaders still pass the extra one
+#ifndef UNK_MAIN_0049A658_CACHE_BY_KEY
+extern "C" void sub_main_004A0304(void *obj, void **dest, u64 key, s32 *id, void **out);
+#endif
 extern "C" s32 sub_main_0011CA10(void *a0, s32 a1);
-extern "C" void sub_main_0036ED10(void *a0, void *heap, s32 index, void *buffer, s32 a4, s32 a5, s32 a6);
-extern "C" void sub_main_004A03C8(void *obj, s32 id, s32 index, void *slot, s32 id2, s32 flag, void *buffer);
-// a file request handle that lives on the stack between its constructor and destructor
-struct Unk_main_0049A658_File {
-    void *m_0;
-    void *m_4;
-    u32 m_8;
-    u32 m_C;
-    void *m_10;
-    u32 m_14;
-    void *m_18;
-    u32 m_1C;
-    u32 m_20;
-};
+extern "C" s32 sub_main_0036ED10(void *a0, void *heap, s32 index, void *buffer, s32 a4, s32 a5, s32 a6);
+#ifndef UNK_MAIN_0049A658_CACHE_BY_KEY
+extern "C" void sub_main_004A03C8(void *obj, s32 id, u64 key, s32 id2, s32 flag, void *buffer);
+#endif
+#include "main/Unk_main_0049A658_File.h"
 
 extern "C" void sub_main_0036B7BC(Unk_main_0049A658_File *file);
 extern "C" void sub_main_0036B674(Unk_main_0049A658_File *file, void *heap, void *buffer, s32 id, void **dest);

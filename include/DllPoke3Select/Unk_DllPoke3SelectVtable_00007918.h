@@ -11,12 +11,12 @@ struct Unk_DllPoke3SelectVtable_00007918_Poly_84;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_00007918_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(u32 a1);
+    virtual void vf6();
     u8 pad_4[0xc];
     u32 m_10;  // +0x10, landlint_m2c owner fold
     u32 m_14;  // +0x14, landlint_m2c owner fold

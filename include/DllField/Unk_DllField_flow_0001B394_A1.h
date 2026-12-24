@@ -9,7 +9,7 @@ class Unk_DllField_flow_000781B8_A0;
 // offsets and widths their drafts read: 1B394/1 A7B08/0 9DB10/0 26BEC/1 9BC84/0 9CE2C/0
 struct Unk_DllField_flow_0001B394_A1 {
     u8 m_pad0[0x4];
-    f32 m_4;  // fieldinfer: was u32, 1 fn (asm)
+    struct Unk_main_Heap *m_4;  // heap the children are allocated from
     u8 m_pad1[0x4];
     s32 m_c;
     u32 m_10;

@@ -21,13 +21,13 @@ bool Unk_DllPhotoViewer_vtable_000022D8::vf2(u32 a1) {
     sub_00371518(2, 8);
     Unk_main_Heap *x = sub_0012BCA4(0x17);
     Unk_main_Heap *y = sub_0012BCA4(0x16);
-    sub_003610B0(&unk_28, y, x, 0x177 & ~(0x400000 >> 22), 0x400000, 0x177, 0x1000000);
+    sub_003610B0(&m_28, y, x, 0x177 & ~(0x400000 >> 22), 0x400000, 0x177, 0x1000000);
     m_54 = a1;
     m_50 = 1;
-    Unk_DllPhotoViewer_vtable_000022D8_Poly *p = (Unk_DllPhotoViewer_vtable_000022D8_Poly *)sub_001235A8(0xC, m_2c);
-    if (p) p = sub_001EBE38(p, m_2c);
+    Unk_DllPhotoViewer_vtable_000022D8_Poly *p = (Unk_DllPhotoViewer_vtable_000022D8_Poly *)sub_001235A8(0xC, m_28.field_4);
+    if (p) p = sub_001EBE38(p, m_28.field_4);
     m_174 = p;
-    m_178 = sub_001235A8(0xE058, m_2c);
+    m_178 = sub_001235A8(0xE058, m_28.field_4);
     sub_001EBD94(m_174, m_178);
     return 1;
 }

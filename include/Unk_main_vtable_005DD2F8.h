@@ -21,6 +21,11 @@ struct Unk_main_vtable_005DD2F8_Poly {
 
 class Unk_main_vtable_005D66D0;
 class Unk_main_vtable_005E0348;
+// element of the array at +0x11c (destructor code.bin 0x00347DA0)
+struct Unk_sub_main_00347DA0 {
+    ~Unk_sub_main_00347DA0();
+    u32 m_0;
+};
 
 // module code.bin; vtable of 16 slots
 // base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
@@ -41,7 +46,9 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
-    virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
+    // slot 15 is Poll: the primary table has 16 slots (0x003546C4 reaches the second one at +0x48)
+
+    virtual bool Poll(void *src);  // UIInputListener slot 6
 
     typedef void (Unk_main_vtable_005DD2F8::*State)();
     void sub_0033DE28();
@@ -99,8 +106,8 @@ public:
     void *m_110;  // +0x110, 2 fn  // fieldinfer: was u32, 4 fn (asm)
     u8 unk_114[0x4];
     Unk_main_vtable_005E0348 *m_118;  // +0x118, 2 fn  // fieldinfer: was u32, 5 fn (asm)
-    u32 m_11c;  // +0x11c, 2 fn
-    u32 m_120;  // +0x120, 2 fn
+    Unk_sub_main_00347DA0 *m_11c;  // +0x11c, new[] array
+    void *m_120;  // +0x120, stored by Poll
     s16 m_124;  // fieldinfer: +0x124, 2 fn (asm)
 };
 

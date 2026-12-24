@@ -1,13 +1,13 @@
 DllBag 00002368  # scope g6t893 as:btail,prev,push or:btail,prev,push
-DllBag 00002560
-DllBag 00002A80
-DllBag 00002B48
-DllBag 0000316C
-DllBag 00004798
+DllBag 00002560  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+DllBag 00002A80  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+DllBag 00002B48  # scope g6t893 as:btail,call,mparent,prev,push or:btail,call,mparent,prev,push
+DllBag 0000316C  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
+DllBag 00004798  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 DllBag 00004BCC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBag 000054CC  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBag 0000628C  # scope g6t893 as:btail,prev,push or:btail,prev,push
-DllBag 000072BC
+DllBag 000072BC  # scope g6t893 as:btail,mparent,prev,push or:btail,mparent,prev,push
 DllBag 0000B630  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBag 0000EA18  # scope g6t893 as:btail,prev,push or:btail,prev,push
 DllBag 0001179C  # scope g6t893 as:prev,push or:prev,push

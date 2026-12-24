@@ -19,6 +19,17 @@ struct Unk_DllPssCharaMenu_vtable_000042F4_Poly {
     virtual void vf8(u32 a1);
 };
 
+// objects the destructor releases: only the slot called is known
+struct Unk_DllPssCharaMenu_Release1 {
+    virtual ~Unk_DllPssCharaMenu_Release1();  // slots 0,1 (D1,D0)
+};
+struct Unk_DllPssCharaMenu_Release3 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+
 // module DllPssCharaMenu; vtable of 16 slots
 // RTTI: ...::GraphicWork
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
@@ -42,12 +53,12 @@ public:
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
     u32 m_78;  // +0x78, 1 fn
-    Unk_DllPssCharaMenu_vtable_000042F4_Poly *m_7c;  // +0x7c, 2 fn, slots called 0x4
-    Unk_DllPssCharaMenu_vtable_000042F4_Poly *m_80;  // +0x80, 2 fn, slots called 0x4
+    Unk_DllPssCharaMenu_Release1 *m_7c;  // +0x7c, 2 fn, slots called 0x4
+    Unk_DllPssCharaMenu_Release1 *m_80;  // +0x80, 2 fn, slots called 0x4
     Unk_DllPssCharaMenu_vtable_000042F4_Poly *m_84;  // +0x84, 1 fn, slots called 0x0,0x4,0x8,0xc,0x10,0x14,0x18,0x20
     u32 m_88;  // +0x88, 1 fn
     u8 unk_8C[0x4];
-    Unk_DllPssCharaMenu_vtable_000042F4_Poly *m_90;  // +0x90, 3 fn, slots called 0xc
+    Unk_DllPssCharaMenu_Release3 *m_90;  // +0x90, 3 fn, slots called 0xc
     f32 m_94;  // +0x94, 1 fn
     u8 unk_98[0x4];
     f32 m_9c;  // +0x9c, 1 fn
@@ -74,7 +85,7 @@ public:
     f32 m_e0;  // +0xe0, 1 fn
     f32 m_e4;  // +0xe4, 1 fn
     f32 m_e8;  // +0xe8, 1 fn
-    Unk_DllPssCharaMenu_vtable_000042F4_Poly *m_ec;  // +0xec, 5 fn, slots called 0x4
+    Unk_DllPssCharaMenu_Release1 *m_ec;  // +0xec, 5 fn, slots called 0x4
     void * m_f0;  // +0xf0, 3 fn
     u32 m_f4;  // +0xf4, 1 fn
     u32 m_f8;  // +0xf8, 1 fn

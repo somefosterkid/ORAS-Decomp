@@ -10,6 +10,8 @@ struct Unk_DllWazaOmoidashi_struct_00002A70 {
     u8 unk_60[0x28];
     s32 m_88;
     u32 *m_8c;
+    u8 pad_90[0x18];
+    s32 m_a8;  // +0xa8, landlint_m2c owner fold
 };
 
 #endif

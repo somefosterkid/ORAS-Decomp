@@ -7,5 +7,5 @@ void f_DllSequence_000001D8(void* src, s32* dst, u32 count);
 void f_DllSequence_000087B0(Unk_SeqPosCommand* self, void* src) {
     s32 index = 0;
     f_DllSequence_000001D8(src, &index, 1);
-    self->m_pos2C = self->m_ctx->m_positions[index];
+    self->m_pos2C = self->m_c->m_positions[index];
 }

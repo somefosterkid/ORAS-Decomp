@@ -1,5 +1,9 @@
 #include "Unk_main_vtable_005DC704.h"
 
+// the destructor is inline in the header (the players inline it); this file has the vtable, so it emits these
+//! code.bin:0x003347A4 Unk_main_vtable_005DC704D2Ev
+//! code.bin:0x00334794 Unk_main_vtable_005DC704D0Ev
+
 //! 0x0033472C 24Unk_main_vtable_005DC7043vf2Ev
 void Unk_main_vtable_005DC704::vf2() {
     m_c = 0;

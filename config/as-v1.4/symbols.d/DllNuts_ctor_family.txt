@@ -1,0 +1,4 @@
+_ZN16Unk_main_LytUtilC2Ev = code.bin:0x00365CD0
+_ZN19Unk_main_Pair371E20C1Ev = code.bin:0x00138C78
+_ZN20Unk_DllNuts_Elem8A44C1Ev = DllNuts:0x00008A44
+_ZN20Unk_DllNuts_Elem0728C1Ev = DllNuts:0x00000728

@@ -5,6 +5,33 @@
 #include "types.h"
 #include "iface/Unk_iface_nw_io_FileStream.h"
 
+#include "proto/sub_00146078.h"
+extern void sub_0012403C(u32 handle);
+
+// a tagged handle (bit 0 = flag), given back by Free (name guessed)
+struct Unk_main_vtable_005DB3DC_Handle {
+    u32 m_0;
+    __forceinline void Free() {
+        if ((m_0 & ~1u) != 0) {
+            if (m_0 & 1)
+                sub_00146078();
+            sub_0012403C(m_0 & ~1u);
+            m_0 = 0;
+        }
+    }
+    ~Unk_main_vtable_005DB3DC_Handle() { Free(); }
+};
+
+// member at +0x1c: a word and the handle that is freed with it (names guessed)
+struct Unk_main_vtable_005DB3DC_Inner {
+    void *m_0;
+    Unk_main_vtable_005DB3DC_Handle m_4;
+};
+struct Unk_main_vtable_005DB3DC_Buffer {
+    Unk_main_vtable_005DB3DC_Inner m_0;
+    ~Unk_main_vtable_005DB3DC_Buffer() {}
+};
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DB3DC_Poly {
     virtual void vf0();
@@ -19,9 +46,8 @@ struct Unk_main_vtable_005DB3DC_Poly {
     virtual void vf9();
     virtual void vf10();
     virtual void vf11(u32 a1, u32 a2, u32 a3);
+    Unk_main_vtable_005DB3DC_Handle m_4;
 };
-
-class Unk_main_vtable_005DADA0;
 
 // module code.bin; vtable of 22 slots
 // RTTI: nw::io::RomFileStream
@@ -51,14 +77,14 @@ public:
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
     virtual s32 vf21();  // slot 21, the position
+    virtual ~Unk_main_vtable_005DB3DC();  // the game's slots 1,2 (FileStream's, not yet named in the base)
     u8 m_4;  // +0x4, 3 fn
     u8 unk_5[0x7];
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites
     u32 m_14;  // +0x14, 1 fn
     u32 m_18;  // +0x18, 2 fn
-    void *m_1c;  // +0x1c, classgrow: game access sites
-    Unk_main_vtable_005DADA0 *m_20;  // +0x20, 1 fn  // fieldinfer: was u32, 1 fn (asm)
+    Unk_main_vtable_005DB3DC_Buffer m_1c;  // +0x1c
     u32 m_24;  // +0x24, classgrow: game access sites
     u32 m_28;  // +0x28, classgrow: game access sites
     u32 m_2c;  // +0x2c, classgrow: game access sites

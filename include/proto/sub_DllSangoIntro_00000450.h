@@ -3,7 +3,8 @@
 #define INCLUDE_PROTO_SUB_DLLSANGOINTRO_00000450_H
 
 #include "types.h"
+struct Unk_DllBattle_Obj8;
 
-extern "C" int sub_DllSangoIntro_00000450(s32 a0, s32 a1, s32 a2);
+extern "C" int sub_DllSangoIntro_00000450(Unk_DllBattle_Obj8* a0, u32 a1, u32 a2);
 
 #endif

@@ -4,6 +4,24 @@
 #include "types.h"
 #include "Vec3.h"
 
+struct FieldPoolXY
+{
+    f32 x;
+    f32 y;
+};
+
+struct FieldPoolOwner
+{
+    u8 unk_00[0x34];
+    u32 m_34;
+};
+
+struct FieldPoolSource
+{
+    u8 unk_00[8];
+    u32 m_08;
+};
+
 // Reset state of a field helper: a 33 entry table, a 34 entry table, 20 slots (id bytes plus a
 // 12 byte record) and some scalars. Names unknown, the offsets are the game's.
 struct FieldPoolA
@@ -54,11 +72,13 @@ struct FieldPoolState
     s32 m_04;
     s32 m_08;
     s32 m_0c;
-    u8 unk_10[0x14];
+    u8 unk_10[0xC];
+    FieldPoolXY m_1c;
     u8 m_24;
     u8 unk_25[3];
-    s32 m_28;
-    u8 unk_2c[0xC];
+    f32 m_28;
+    FieldPoolOwner* m_2c;
+    u8 unk_30[8];
     s32 m_38;
     s32 m_3c;
     FieldPoolA m_a[33];             // 0x40
@@ -67,16 +87,17 @@ struct FieldPoolState
     s32 m_2e90;
     s32 m_2e94;
     u8 unk_2e98[8];
-    s32 m_2ea0;
-    u8 m_2ea4;
-    u8 m_2ea5;
-    u8 m_2ea6;
+    FieldPoolSource* m_2ea0;
+    u8 m_2ea4[3];
     u8 unk_2ea7[5];
     Vec3 m_2eac;
     f32 m_2eb8;
-    u8 unk_2ebc[4];
+    s8 m_2ebc;
+    u8 unk_2ebd[3];
     s32 m_2ec0;
-    u8 unk_2ec4[0x60];
+    u16 m_2ec4;
+    u16 m_2ec6;
+    u8 unk_2ec8[0x5C];
     u16 m_2f24;
     u16 m_2f26;
 };

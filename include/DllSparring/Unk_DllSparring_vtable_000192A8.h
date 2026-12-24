@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_000192A8_H
 
 #include "types.h"
+#include <stddef.h>
+
+extern "C" void *sub_DllSparring_00000180(u32 size);
 #include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
 
 
@@ -11,7 +14,8 @@
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_000192A8 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    Unk_DllSparring_vtable_000192A8(u32 a1);  // ctor DllSparring:00010C48
+    static void *operator new(size_t size) throw() { return sub_DllSparring_00000180(size); }
+    Unk_DllSparring_vtable_000192A8() {}  // inlined into its factory DllSparring:00010C48
     virtual ~Unk_DllSparring_vtable_000192A8();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
     f32 m_a8;  // +0xa8, 1 fn

@@ -4,17 +4,15 @@
 #include "proto/sub_DllSequence_00000970.h"
 #include "DllSequence/sub_DllSequence_00000A18.h"
 #include "DllSequence/Unk_DllSequence_vtable_00018F6C.h"
-#include "DllSequence/Unk_DllSequence_vtable_00018F6C_10.h"
-#include "DllSequence/Unk_DllSequence_vtable_00018F6C_C.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
 
-extern "C" float sub_DllSequence_00000978(u32);
+extern "C" float sub_DllSequence_00000978(void *);
 
 extern "C" void sub_DllSequence_00010204(Unk_DllSequence_vtable_00018F6C *param_1) {
-  u32 uVar1;
+  Unk_SeqSlotObj *uVar1;
   float fVar2;
   float fVar2_c;
   

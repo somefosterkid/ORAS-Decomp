@@ -336,6 +336,7 @@ Btl_Condition f_DllBattle_000502EC(u32 value);
 u32 f_DllBattle_000504E4(u8 first, u8 second);
 u32 f_DllBattle_00050EB0(u32 item, u8 param);  // a parameter of an item (guess)
 Btl_Condition f_DllBattle_000657BC(u32 condition);
+Btl_Condition Btl_ConditionTurns15();  // inlined by the linker (removed/BtlConditionTurns.cpp)
 u32 f_DllBattle_0007A770(u32 pokemon);
 Btl_Condition f_DllBattle_0007CD74(u32 pokemon);
 u32 f_DllBattle_000AD970(u16 move);
@@ -370,6 +371,9 @@ u32 f_DllBattle_00078818(Unk_DllBattle_PokeParam* pokemon, u32 a, u32 b);
 u32 f_DllBattle_0005CCC4(Unk_DllBattle_PokeParam* pokemon);
 u32 f_DllBattle_0005066C(Btl_MonCtx* flow, u8 pokemon, u32 value);
 u32 f_DllBattle_0004F7EC(Btl_MonCtx* flow);
+// armlink inlined it at every call (src/DllBattle/removed/BtlDefaultFlag.cpp); name is a guess
+bool BtlDefaultFlag();
+bool f_DllBattle_0004F9DC(u32 value);
 void f_DllBattle_0004FBEC(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work, u32, u32, u32, u32);
 u32 f_DllBattle_0004F328(Btl_MonCtx* flow, u8 pokemon, u32 value);
 u32 f_DllBattle_0004F6B4(Btl_MonCtx* flow, u8 pokemon, u32* out);

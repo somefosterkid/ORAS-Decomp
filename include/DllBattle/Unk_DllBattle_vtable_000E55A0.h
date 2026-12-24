@@ -16,7 +16,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual void vf5();  // slot 5
-    u32 m_4;  // +0x4, 1 fn
+    void *m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 1 fn
     u8 unk_C[0x4];
     u8 m_10;  // +0x10, landlint_m2c owner fold

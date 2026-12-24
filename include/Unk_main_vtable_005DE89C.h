@@ -4,6 +4,7 @@
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "Unk_main_vtable_005DE8D4.h"
+struct Unk_main_Heap;
 
 // pml::pokepara::PokemonParam (the game's RTTI name), single public base pml::pokepara::CoreParam
 // (Unk_main_vtable_005DE8D4) at +0.  g6t879, fused from the game:
@@ -15,6 +16,10 @@
 // the battle object that points to one at +0 is Unk_DllBattle_PokeParam, the entry-table object of
 // 0013DA98 is Unk_main_struct_00120D7C.
 struct Unk_main_vtable_005DE89C : public Unk_main_vtable_005DE8D4 {
+    explicit Unk_main_vtable_005DE89C(Unk_main_Heap* heap);                          // as-rev2 003B2470
+    Unk_main_vtable_005DE89C(Unk_main_Heap* heap, const Unk_main_vtable_005DE89C* src);  // as-rev2 003B25D0
+    Unk_main_vtable_005DE89C(Unk_main_Heap* heap, const void* spec);                      // as-rev2 003B24C0
+    Unk_main_vtable_005DE89C(Unk_main_Heap* heap, const Unk_main_vtable_005DE8D4* src);  // as-rev2 003B2540
     virtual void Load(Unk_main_vtable_005DE8D4_Record* record);   // slot 0
     virtual ~Unk_main_vtable_005DE89C();                          // slots 1 and 2 (deleting: what owners call at +0x8)
 };

@@ -15,6 +15,37 @@ struct ColorRgba {
     u8 a;
 };
 
+// One register colour of a Material. Its constructor is the folded empty one (0x002E7000).
+struct MaterialColor : ColorRgba {
+    MaterialColor();
+    MaterialColor &operator=(ColorRgba c) {
+        static_cast<ColorRgba &>(*this) = c;
+        return *this;
+    }
+};
+
+// How many parts of each kind a Material has room for (m_cap) or uses (m_memNum).
+struct MaterialMemNum {
+    u32 texMap : 2;         // bits 0..1
+    u32 texSrt : 2;         // bits 2..3
+    u32 texCoordGen : 2;    // bits 4..5
+    u32 tevStage : 3;       // bits 6..8
+    u32 alphaCompare : 1;   // bit 9
+    u32 blendMode : 1;      // bit 10
+    u32 rest : 21;
+};
+
+namespace res {
+struct Material;
+}
+struct ResBlockSet;
+struct TexMap;
+struct TexSRT;
+struct TexCoordGen;
+struct TevStage;
+struct AlphaCompare;
+struct BlendMode;
+
 // Animation slot of a Material (what AnimTransform::Bind registered). Offsets are the game's.
 struct AnimTransform {
     virtual void Slot00();
@@ -40,27 +71,32 @@ struct AnimLink {
 struct AnimLinkHead {
     AnimLink* m_next;  // +0x00 (first node, or the head itself when empty)
     AnimLink* m_prev;  // +0x04
+
+    AnimLinkHead() {
+        m_next = reinterpret_cast<AnimLink*>(this);
+        m_prev = reinterpret_cast<AnimLink*>(this);
+    }
 };
 
 // nw::lyt::Material, 0x50 bytes in the 32-bit build (the vtable is Unk_main_vtable_005DC170).
 struct Material {
     u32 m_animCount;          // +0x04
     AnimLinkHead m_animList;  // +0x08
-    union {
-        ColorRgba m_colors[7];  // +0x10..+0x2B (0: black, 1 and 2 start white)
-        u32 m_colorsU32[7];
-    };
-    u32 m_texMapCap : 2;      // +0x2C bits 0..1 tex map count
-    u32 m_texSrtCap : 2;      //       bits 2..3 tex SRT count
-    u32 m_capLow : 7;
-    u32 m_capRest : 21;
-    u32 m_memNum;             // +0x30 bit fields: counts of the parts stored in m_mem
+    MaterialColor m_colors[7];  // +0x10..+0x2B (0: black, 1 and 2 start white)
+    MaterialMemNum m_cap;     // +0x2C
+    MaterialMemNum m_memNum;  // +0x30 counts of the parts stored in m_mem
     u8* m_mem;                // +0x34 (heap block of the per-part tables)
-    char m_name[0x15];        // +0x38 (NUL padded, 20 chars + NUL)
-    u8 m_flags4D;             // +0x4D bit 1: from the resource flags (0x800)
-    u8 m_pad4E[2];
+    union {
+        struct {
+            char m_name[0x15];  // +0x38 (NUL padded, 20 chars + NUL)
+            u8 m_flags4D;       // +0x4D bit 1: from the resource flags (0x800); bit 2 cleared when a part count changes
+            u8 m_pad4E[2];
+        };
+        u32 m_nameTag;          // the first word of m_name (Pane::FindMaterialByTag)
+    };
 
     Material();
+    Material(const res::Material &res, const ResBlockSet &set, bool shallowName);
     virtual ~Material();                             // slots 0, 1
     virtual void UnbindAnim(AnimTransform* anim);    // +0x08
     virtual void UnbindVirt(void* anim);             // +0x0C
@@ -70,9 +106,20 @@ struct Material {
     virtual AnimLink* FindAnimLink2(void* res);      // +0x1C
     virtual void SetAnimationEnable(void* anim, bool enable);      // +0x20
     virtual void SetAnimationEnableByRes(void* res, bool enable);  // +0x24
-    virtual void Slot28(void* drawer, u32 a, u32 b, u32 c);        // +0x28 (0x1220-byte draw setup)
+    virtual void Slot28(void* drawer, u32 a, u32 b);               // +0x28 (0x1220-byte draw setup)
 
     void InitFields();
+    void ReserveMem(u8 texMapNum, u8 texSrtNum, u8 texCoordGenNum, u8 tevStageNum, u8 alphaCompare, u8 blendMode);
+    void SetTevStageNum(u8 num);
+    inline void SetTexMapNum(u32 num);
+    inline void SetTexSrtNum(u32 num);
+    inline void SetTexCoordGenNum(u32 num);
+    TexMap *GetTexMapAry() const { return reinterpret_cast<TexMap *>(m_mem); }
+    inline TexSRT *GetTexSrtAry() const;
+    inline TexCoordGen *GetTexCoordGenAry() const;
+    inline AlphaCompare *GetAlphaComparePtr() const;
+    inline BlendMode *GetBlendModePtr() const;
+    inline TevStage *GetTevStageAry() const;
     void SetColorElement(u32 idx, u8 val);
 };
 

@@ -7,6 +7,9 @@
 
 #include "types.h"
 
+struct Unk_DllField_vtable_00109E18_State;
+struct Unk_DllField_vtable_00109E18_Ctx;
+
 class Unk_iface_field_mmodel_FieldMoveModelEffectMoveEffectBase {
 public:
     virtual void vf0() = 0;  // slot 0
@@ -15,11 +18,11 @@ public:
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4
     virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, u32 a2);  // slot 6
+    virtual u32 vf6(Unk_DllField_vtable_00109E18_State* a1, Unk_DllField_vtable_00109E18_Ctx* a2);  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    virtual void vf10() = 0;  // slot 10
+    virtual u32 vf10() = 0;  // slot 10
     virtual void vf11() = 0;  // slot 11
     virtual void vf12(u32 a1) = 0;  // slot 12
     virtual void vf13();  // slot 13

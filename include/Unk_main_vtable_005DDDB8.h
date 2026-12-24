@@ -6,6 +6,7 @@
 
 // The class and its names are guesses; only the offsets and slots are the game's.
 struct Unk_main_vtable_005DDDB8 : Unk_main_vtable_005DE1FC {
+    Unk_main_vtable_005DDDB8();  // ctor code.bin:00386B00
     virtual ~Unk_main_vtable_005DDDB8();
     virtual void vf2();
     virtual void vf3();

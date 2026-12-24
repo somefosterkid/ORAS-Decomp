@@ -2,42 +2,18 @@
 #define UNK_MAIN_VTABLE_005DF938_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE3CC.h"
+#include "Unk_main_vtable_005DF96C.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 // Functions of other classes called with a pointer (probably this or a field): Unk_main_vtable_005DE3CC
 
-struct Unk_main_vtable_005DF938 {
+struct Unk_main_vtable_005DF938 : public Unk_main_vtable_005DE3CC {
     virtual ~Unk_main_vtable_005DF938();   // slots 0 and 1
-    virtual void vf2(s32 a1);
-    virtual void vf3(u32 a1, u32 a2);
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10(u32 a1);
-
-    void* m_4;   // +0x4 [ldr]
-    void* m_8;   // +0x8 [ldr]
-    u8 unk_C[0x17];
-    u8 m_23;  // fieldinfer: +0x23, 2 fn (asm)
-    u8 unk_24[0x6];
-    u8 m_2a;  // fieldinfer: +0x2a, 2 fn (asm)
-    u8 unk_2B[0x6d];
     void* m_98;   // +0x98 [ldr]
-    u32 m_9c;   // +0x9c [str]
-    u32 m_a0;  // fieldinfer: +0xa0, 1 fn (asm)
-    u32 m_a4;  // fieldinfer: +0xa4, 1 fn (asm)
-    u32 m_a8;  // +0xa8, classgrow: game access sites
-    u32 m_ac;   // +0xac [ldr]
-    f32 m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
-    u8 unk_B4[0x4];
-    u8 m_b8;   // +0xb8 [ldrb,strb]
-    u8 unk_b9[0x7];
-    u32 m_c0;   // +0xc0 [str]
+    Unk_main_vtable_005DF96C m_9c;  // +0x9c, ends at +0xc4
     u8 m_c4;   // +0xc4 [ldrb]
     u8 unk_c5[0x3];
     void* m_c8;   // +0xc8 [ldr]

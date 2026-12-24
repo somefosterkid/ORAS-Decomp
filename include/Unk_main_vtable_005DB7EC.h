@@ -19,4 +19,10 @@ public:
     u8 m_42;  // +0x42
 };
 
+// Inline for the derived destructors (the game's copy folds it in); the source that emits the out-of-line D0/D1
+// defines UNK_MAIN_005DB7EC_DTOR_OUT_OF_LINE and writes it itself.
+#ifndef UNK_MAIN_005DB7EC_DTOR_OUT_OF_LINE
+inline Unk_main_vtable_005DB7EC::~Unk_main_vtable_005DB7EC() {}
+#endif
+
 #endif

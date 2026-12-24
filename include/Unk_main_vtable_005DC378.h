@@ -10,8 +10,7 @@
 //   base nw::snd::FxBase at +0x0
 class Unk_main_vtable_005DC378 {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DC378();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -33,7 +32,11 @@ public:
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
-    u8 unk_44[0x60];
+    void *m_44[4];     // +0x44, buffers of the channels, cleared by the destructor
+    void *m_54[4];     // +0x54
+    void *m_64[4][2];  // +0x64, two per channel
+    void *m_84[4];     // +0x84
+    u8 unk_94[0x10];
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn
     u32 m_ac;  // +0xac, 1 fn
@@ -60,6 +63,7 @@ public:
     u8 m_10c;  // +0x10c, 1 fn
     u8 m_10d;  // +0x10d, 5 fn
     u8 m_10e;  // +0x10e, 5 fn
+    u8 pad_10F[0x3];
 };
 
 // 32-bit layout: at least 0x10f bytes (highest member seen); allocation sites disagree or are absent

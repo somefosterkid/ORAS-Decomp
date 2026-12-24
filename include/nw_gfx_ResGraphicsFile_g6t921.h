@@ -14,10 +14,10 @@ struct ResDicRef {
     ResPtr<ResDicData> m_Dic;
 };
 
-// the graphics file's data: after the file and data block headers, 14 dictionaries in the order the file stores them
+// the graphics file's data: after the file and data block headers, 16 dictionaries in the order the file stores them
 struct ResGraphicsFileData {
     u8 m_Header[0x1c];
-    ResDicRef m_Dics[14];       // +0x1c
+    ResDicRef m_Dics[16];       // +0x1c; 15 = the particle emitters (code.bin 0x0039C5F4)
 };
 // the handle (ResGraphicsFile) is declared in nw_gfx_Model_g6t888.h
 

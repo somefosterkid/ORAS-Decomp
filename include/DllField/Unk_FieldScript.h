@@ -26,7 +26,9 @@ struct Unk_FSWorld {
     Unk_FSPart m_part13140;
     u8 m_pad13144[0x197D8 - 0x13144];
     Unk_FSPart m_part197D8;
-    u8 m_pad197DC[0x1C8D4 - 0x197DC];
+    u8 m_pad197DC[0x1BEB4 - 0x197DC];
+    Unk_FSPart m_part1BEB4;
+    u8 m_pad1BEB8[0x1C8D4 - 0x1BEB8];
     Unk_FSPart m_part1C8D4;
     u8 m_pad1C8D8[0x1FFF8 - 0x1C8D8];
     Unk_FSPart m_part1FFF8;
@@ -123,7 +125,9 @@ struct Unk_FSSysB {
 struct Unk_FSRec18 {
     u8 m_pad0[6];
     u8 m_b6;           // +0x06
-    u8 m_pad7[0x16 - 7];
+    u8 m_pad7[0x14 - 7];
+    u8 m_b14;          // +0x14, bit 0 read by DllField:0x0004DE14
+    u8 m_pad15;
     u16 m_h16;         // +0x16
 };
 

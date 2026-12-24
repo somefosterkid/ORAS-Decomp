@@ -13,7 +13,8 @@ struct FieldMoveGrid;
 struct FieldMoveNet;
 
 struct FieldMoveNetRoot {
-    u8 pad_0[0x28];
+    s32 m_0;  // +0x0, landlint_m2c owner fold
+    u8 pad_4[0x24];
     FieldMoveNet *m_28;
 };
 
@@ -50,20 +51,30 @@ struct FieldMoveAttr {
     u16 m_0;
     u16 m_2;
     u32 m_4;
+    u8 pad_8[0x18];
+    Vec3 m_20;
 };
 
 // set up by sub_DllField_0008F730; two of them sit at 0x740 and 0x77C
 struct FieldMoveSlot {
-    u8 pad_0[0x14];
+    u8 pad_0[8];
+    f32 m_8;              // +0x08: stick scale
+    f32 m_C;              // +0x0c: stick scale
+    u8 pad_10[4];
     u32 m_14;
-    u8 pad_18[0x24];
+    u32 m_18;             // +0x18: nonzero = a forced stick
+    f32 m_1C;             // +0x1c
+    f32 m_20;             // +0x20
+    u8 pad_24[0x18];
 };
 
 // what sub_DllField_00090314 builds for sub_DllField_0008DC8C
 struct FieldMoveQuery {
     void *m_0;
     void *m_4;
-    u8 m_8[0x2C];
+    u8 m_8[0x8];
+    f32 m_10;
+    u8 m_14[0x20];
     u8 m_34;
     u8 m_35[3];
 };
@@ -108,8 +119,8 @@ struct FieldMoveCtrl {
     u8 pad_664[0x2C];
     u32 m_690;
     u8 pad_694[8];
-    u32 m_69C;
-    u8 pad_6A0[4];
+    void *m_69C;          // +0x69c: pad read by sub_DllField_00000B98 / BA0
+    void *m_6A0;          // +0x6a0
     void *m_6A4;
     u8 pad_6A8[4];
     u32 m_6AC;
@@ -127,7 +138,11 @@ struct FieldMoveCtrl {
     u8 m_7C2;
     u8 m_7C3;
     Unk_DllField_0009224C m_7C4;
-    u8 pad_7D0[0xC];
+    u8 pad_7D0[4];
+    u32 m_7D4;
+    u8 m_7D8;
+    u8 m_7D9;
+    u8 pad_7DA[2];
     u32 m_7DC;
     u8 m_7E0;
     u8 pad_7E1[8];
@@ -150,7 +165,7 @@ extern "C" u32 sub_003F0440(Unk_DllField_0009224C *, int, const Vec3 *);
 extern "C" u32 sub_004D6114(FieldMoveGrid *, Unk_DllField_0009224C *, void *);
 extern "C" void sub_DllField_0009224C(Unk_DllField_0009224C *out, const Unk_DllField_0009224C *in);
 extern "C" u8 sub_003D41BC(const Unk_DllField_0009224C *);
-extern "C" void sub_DllField_000A6EFC(FieldMoveCtrl *, u32);
+extern "C" void sub_DllField_000A6EFC(FieldMoveCtrl *, void *);
 extern "C" u32 sub_DllField_000E63DC(FieldMoveCtrl *, u32, u32);
 extern "C" void sub_DllField_00090314(FieldMoveQuery *, FieldMoveGrid *, FieldMoveMapData *);
 extern "C" void sub_004DC8A4(FieldMoveActor *, FieldMoveQuery *);

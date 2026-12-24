@@ -1,0 +1,2 @@
+_ZN2nw2ut14AllocMoveArrayI24Unk_ParticleContextEntryED1Ev = code.bin:0x00540BC8
+_ZTVN2nw3gfx15ParticleContextE = code.bin:0x005DB790

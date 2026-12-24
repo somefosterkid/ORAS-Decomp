@@ -1,4 +1,5 @@
 #include "types.h"
+#define UNK_DLLPHOTOSAVER_34E8_DTOR_OUT_OF_LINE
 #include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_000034E8.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.

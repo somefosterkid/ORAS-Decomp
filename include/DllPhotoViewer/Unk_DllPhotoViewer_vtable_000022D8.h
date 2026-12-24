@@ -3,6 +3,10 @@
 #define INCLUDE_UNK_DLLPHOTOVIEWER_VTABLE_000022D8_H
 
 #include "types.h"
+#include "DllPhotoViewer/Unk_DllPhotoViewer_vtable_0000238C.h"
+#include "DllPhotoViewer/Unk_DllPhotoViewer_vtable_0000231C.h"
+#include "DllPhotoViewer/Unk_DllPhotoViewer_vtable_00002340.h"
+#include "Unk_main_vtable_005DD490.h"
 struct Unk_main_Heap;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -21,7 +25,9 @@ struct Unk_DllPhotoViewer_vtable_000022D8_Poly {
 
 // module DllPhotoViewer; vtable of 15 slots
 // base object Unk_main_vtable_005D4794 at +0x0 (its constructor is called on this before the vptr store)
-class Unk_DllPhotoViewer_vtable_000022D8 {
+class Unk_DllPhotoViewer_vtable_000022D8 : public Unk_DllPhotoViewer_vtable_0000238C,
+                                            public Unk_DllPhotoViewer_vtable_0000231C,
+                                            public Unk_DllPhotoViewer_vtable_00002340 {
 public:
     virtual ~Unk_DllPhotoViewer_vtable_000022D8();  // slots 0,1
     virtual bool vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
@@ -37,12 +43,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
-    u8 unk_4[0x1c];
-    u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 2 fn
-    u8 unk_28[0x4];
-    Unk_main_Heap *m_2c;  // +0x2c, 2 fn
-    u8 unk_30[0x10];
+    Unk_main_vtable_005DD490 m_28;  // +0x28, app::util::Heap; its field_4 is the heap at +0x2c
     Unk_DllPhotoViewer_vtable_000022D8_Poly *m_40;  // +0x40, 4 fn, slots called 0x18
     u8 unk_44[0x4];
     u32 m_48;  // +0x48, 1 fn

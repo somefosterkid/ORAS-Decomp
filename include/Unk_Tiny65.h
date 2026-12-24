@@ -67,12 +67,17 @@ public:
 
 
 // a value with a previous value: +0x14 current, +0x15 previous. Its destructor (0034D5E4) frees an array
+struct Unk_main_Heap;
+
 class Unk_Tiny65_E {
 public:
+    // code.bin 0034D4A8: built over an item list
+    Unk_Tiny65_E(const void *items, u32 count, Unk_main_Heap *heap, u32 a, u32 b);
     ~Unk_Tiny65_E();
     u8 m_unk0[0x14];
     u8 m_cur;   // +0x14
     u8 m_prev;  // +0x15
+    u8 m_unk16[0x38 - 0x16];
     bool sub_0034D304(u8 v);
 };
 

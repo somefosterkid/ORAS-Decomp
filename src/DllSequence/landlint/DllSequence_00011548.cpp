@@ -11,11 +11,11 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllSequence_00000220(...);
 extern "C" void sub_DllSequence_00011548(Unk_DllSequence_vtable_000191D8 *param_1)
 {
-  int iVar1;
+  Unk_SeqSlotObj *iVar1;
   
-  iVar1 = *(int *)(param_1->m_10 + param_1->m_18 * 0x18 + 0xc);
+  iVar1 = param_1->m_10[param_1->m_18].m_c;
   if (iVar1 != 0) {
-    sub_DllSequence_00000AB0(iVar1,*(undefined4 *)(iVar1 + 0x3ec));
+    sub_DllSequence_00000AB0(iVar1,iVar1->m_3ec);
     return;
   }
   sub_DllSequence_00000220(0, 0, 0);

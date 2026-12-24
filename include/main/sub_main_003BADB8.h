@@ -4,6 +4,9 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_003BADB8(s32 a0, void *a1);
+struct Unk_ExpHeap003BCA00;
+
+// frees a block of the heap under its lock
+extern "C" void sub_main_003BADB8(Unk_ExpHeap003BCA00 *heap, void *block);
 
 #endif

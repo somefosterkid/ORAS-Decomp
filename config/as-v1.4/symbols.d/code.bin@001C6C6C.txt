@@ -11,3 +11,4 @@ _ZN39Unk_DllBattlePartySelectVtable_0000242CC2Ev = code.bin:0x001E7D04
 _ZN39Unk_DllPssMessageWindow_vtable_000022F8C2Ev = code.bin:0x001E7D04
 _ZN16Unk_main_Owned24D1Ev = code.bin:0x001ED894
 _ZN17Unk_main_Owned24D1Ev = code.bin:0x001ED894
+_ZN15Unk_main_Slot0CD1Ev = code.bin:0x001FBD1C  # unknown identity; the same empty destructor (folded)

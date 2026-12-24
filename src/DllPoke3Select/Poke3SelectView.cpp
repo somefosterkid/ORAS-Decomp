@@ -2,27 +2,16 @@
 #include "types.h"
 #include "DllPoke3Select/Unk_DllPoke3SelectVtable_00007988.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F1A4.h"
+#include "Unk_SafeDelete.h"
 
-// D1 2050 / D0 1F9C: not matching yet (vptr stores scheduled before the m_b8 load in the game)
+//! DllPoke3Select:0x00002050 _ZN33Unk_DllPoke3SelectVtable_00007988D1Ev
+//! DllPoke3Select:0x00001F9C _ZN33Unk_DllPoke3SelectVtable_00007988D0Ev
 Unk_DllPoke3SelectVtable_00007988::~Unk_DllPoke3SelectVtable_00007988()
 {
-    if (m_b8) {
-        sub_0035E5D8(m_b8);
-        delete m_b8;
-        m_b8 = 0;
-    }
-    if (m_a8) {
-        m_a8->vf1();
-        m_a8 = 0;
-    }
-    if (m_a4) {
-        m_a4->vf1();
-        m_a4 = 0;
-    }
-    if (m_88) {
-        m_88->vf1();
-        m_88 = 0;
-    }
+    SafeDelete(m_b8);
+    SafeDelete(m_a8);
+    SafeDelete(m_a4);
+    SafeDelete(m_88);
     ReleaseA();
 }
 

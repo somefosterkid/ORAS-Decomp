@@ -1,6 +1,8 @@
 #ifndef UNK_STRUCTORLAYOUTS_H
 #define UNK_STRUCTORLAYOUTS_H
 
+#include "HeapNew.h"
+#include "proto/sub_002FFAAC.h"
 #include "Unk_main_vtable_005DD470.h"
 #include "types.h"
 #include "Unk_main_RootObject.h"
@@ -225,22 +227,6 @@ struct Unk_main_vtable_005D57A8 {
     Unk_DestructibleMember m_member;
 };
 
-// 12 slots
-struct Unk_DllSequence_vtable_00019398 {
-    virtual ~Unk_DllSequence_vtable_00019398();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    Unk_DestructibleMember m_member;
-};
-
 // 13 slots
 struct Unk_main_vtable_005D6C50 : public Unk_main_RootObject {
     virtual ~Unk_main_vtable_005D6C50();
@@ -262,10 +248,12 @@ struct Unk_main_vtable_005D6C50 : public Unk_main_RootObject {
 
 // 5 slots; m_4 = 0
 struct Unk_main_vtable_005DC5AC {
+    Unk_main_vtable_005DC5AC();
     virtual ~Unk_main_vtable_005DC5AC();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
+    void SetState(u32 value);  // out of line: armlink inlined it at its calls (str r1,[r0,#4])
     u32 m_4;
     u8 unk_8[0x202];
     u8 m_20a;  // +0x20a, classgrow: game access sites
@@ -378,9 +366,12 @@ struct Unk_main_vtable_005DE60C {
     virtual void vf2();
     virtual void vf3(u32 a1);
     Unk_main_vtable_005DE60C(u32 a);
+    Unk_main_vtable_005DE60C(class Unk_main_Heap *heap);  // the same ctor
     union {
         u32 m_4;  // as the constructor takes it
         class Unk_main_Heap *m_childHeap;  // the child heap it owns (DressUp core factories)
+        struct Unk_main_Heap13 *m_heap13;  // the same heap where slot 13 is called (0x0049F088)
+        struct Unk_Rec28_Source *m_source;  // the same heap as a request's source (0x00478EF8)
     };
     u8 m_8;
 };
@@ -390,13 +381,23 @@ struct Unk_main_vtable_005DE60C {
 
 
 // 4 slots; cleared u32
+// the object owned by 005DE108: lives in a heap and goes back to it
+struct Unk_main_vtable_005DE108_Owned {
+    virtual ~Unk_main_vtable_005DE108_Owned();
+    Unk_main_Heap *m_4;  // the heap it was allocated from
+    static __forceinline void Destroy(Unk_main_vtable_005DE108_Owned *p) {
+        p->~Unk_main_vtable_005DE108_Owned();
+        p->m_4->vf3(p);
+    }
+};
+
 struct Unk_main_vtable_005DE108 {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005DE108();  // slots 0,1
+    static void operator delete(void *p) { sub_002FFAAC(p); }
     virtual void vf2(s32 a1, s32 a2);
     virtual void vf3();
     Unk_main_vtable_005DE108();
-    u32 m_4;
+    Unk_main_vtable_005DE108_Owned *m_4;
 };
 
 

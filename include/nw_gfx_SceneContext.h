@@ -8,7 +8,7 @@
 namespace nw { namespace gfx {
 
 // a self-relative offset in resource data: 0 = null
-template <typename T> struct ResOffset {
+template <typename T> struct ResField {
     s32 m_Offset;
     const T *ToPtr() const {
         return m_Offset != 0 ? reinterpret_cast<const T *>(reinterpret_cast<const u8 *>(this) + m_Offset) : 0;
@@ -41,6 +41,7 @@ struct ColorBits {
 union ColorWord {
     Color8 m_Bytes;
     ColorBits m_Bits;
+    u32 m_Value;
 };
 
 // ---- lookup tables
@@ -50,7 +51,7 @@ struct ResLookupTable {
     u8 m_Pad04[4];
     u8 m_IsAbs;                                 // +0x08: of an image table
     u8 m_Pad09[3];
-    ResOffset<ResLookupTable> m_Target;         // +0x0c: of a reference table
+    ResField<ResLookupTable> m_Target;         // +0x0c: of a reference table
 
     // the image table itself, or the one a reference names
     const ResLookupTable *Dereference() const {
@@ -77,12 +78,12 @@ struct ResLookupTable {
 struct ResLightingLookupTable {
     s32 m_Input;                                // +0x00
     s32 m_Scale;                                // +0x04
-    ResOffset<ResLookupTable> m_Sampler;        // +0x08
+    ResField<ResLookupTable> m_Sampler;        // +0x08
 };
 
-struct ResFogSampler {
-    u8 m_Pad00[0x10];
-    ResOffset<u8> m_LookupTable;                // +0x10
+// an image lookup table with one more field
+struct ResFogSampler : public ResLookupTable {
+    ResField<u8> m_LookupTable;                // +0x10
 };
 
 // ---- resources
@@ -105,8 +106,8 @@ struct ResFragmentLight {
     Vec4 m_Specular0;                           // +0xdc
     Vec4 m_Specular1;                           // +0xec
     u8 m_Padfc[0x1c];
-    ResOffset<ResLookupTable> m_DistanceSampler;        // +0x118
-    ResOffset<ResLightingLookupTable> m_AngleSampler;   // +0x11c
+    ResField<ResLookupTable> m_DistanceSampler;        // +0x118
+    ResField<ResLightingLookupTable> m_AngleSampler;   // +0x11c
     f32 m_AttenuationStart;                     // +0x120
     f32 m_AttenuationEnd;                       // +0x124
     u32 m_AttenuationBiasWord;                  // +0x128: as written to the command list
@@ -138,7 +139,7 @@ struct ResFog {
     u32 m_Flags;                                // +0x18
     u8 m_Pad1c[0x98];
     Vec4 m_Color;                               // +0xb4
-    ResOffset<ResFogSampler> m_Sampler;         // +0xc4
+    ResField<ResFogSampler> m_Sampler;         // +0xc4
 };
 
 // ---- camera updaters
@@ -191,7 +192,9 @@ public:
     enum { VIEW_AIM, VIEW_LOOKAT, VIEW_ROTATE };
     enum { PROJECTION_PERSPECTIVE, PROJECTION_ORTHO, PROJECTION_FRUSTUM };
     Mtx34 m_ViewMatrix;                         // +0x148
-    u8 m_Pad178[0xe0];
+    Mtx34 m_InverseViewMatrix;                  // +0x178
+    u8 m_Pad1a8[0x80];
+    Mtx34 m_ProjectionMatrix;                   // +0x228
     CameraUpdater *m_ViewUpdater;               // +0x258
     void *m_Pad25c;
     CameraUpdater *m_ProjectionUpdater;         // +0x260
@@ -231,11 +234,50 @@ struct LightSet {
 };
 
 struct SceneContext {
-    u8 m_Pad00[0x6c];
+    u8 m_Pad00[0x60];
+    const FogNode *m_ActiveFog;                     // +0x60
+    CameraNode *m_ActiveCamera;                     // +0x64
+    u32 m_Pad68;
     PtrArray<CameraNode> m_Cameras;                 // +0x6c
     u8 m_Pad7c[4];
     PtrArray<FogNode> m_Fogs;                       // +0x80
     PtrArray<LightSet> m_LightSets;             // +0x90
+};
+
+// the holder of the current fog node that code.bin 0x002F3F24 activates
+struct FogState {
+    u8 m_Pad00[0xa0];
+    const FogNode *m_Fog;                           // +0xa0
+};
+
+// the renderer's context as code.bin 0x00319ED8 and the material activators (0x00309D00, 0x003087C0) read it
+// what the context's current material was made from: a group of settings whose hash is unchanged is not sent again
+struct MaterialHash {
+    u32 m_ShaderParameters;                         // +0x00
+    u32 m_FragmentLighting;                         // +0x04
+    s32 m_MaterialColor;                            // +0x08
+    u32 m_Rasterization;                            // +0x0c
+    s32 m_TextureCoordinators;                      // +0x10
+    s32 m_TextureMappers;                           // +0x14
+    u32 m_18;                                       // +0x18
+    u32 m_1C;                                       // +0x1c
+    s32 m_FragmentShader;                           // +0x20
+    u32 m_FragmentOperation;                        // +0x24
+    u32 m_28;                                       // +0x28
+};
+
+class Material;
+struct ShaderUniformState;
+
+struct RenderContext {
+    u8 m_Pad00[8];
+    ShaderUniformState *m_ShaderProgram;            // +0x08
+    u8 m_Pad0C[0x24 - 0x0c];
+    Material *m_Material;                           // +0x24: the material activated last
+    u8 m_Pad28[0x40 - 0x28];
+    SceneContext m_SceneContext;                    // +0x40
+    u8 m_PadE0[0x100 - 0xe0];
+    MaterialHash m_MaterialHash;                    // +0x100
 };
 
 } }  // namespace nw::gfx

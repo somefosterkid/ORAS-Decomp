@@ -8,5 +8,6 @@ void sub_removed(int a);
 void sub_removed(const void *object);
 void sub_removed(const void *object, int a);
 void sub_removed(int a, int b, int c);
+void sub_removed(const void *format, const void *file, int line, const void *function);
 
 #endif

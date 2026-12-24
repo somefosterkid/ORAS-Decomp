@@ -6,6 +6,8 @@
 #include "nw_gfx_SceneObject.h"
 #include "Unk_main_vtable_005DB6A0.h"
 
+namespace nw { namespace gfx { class ParticleSet; } }
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DB7A8_Poly {
     virtual void vf0();
@@ -41,7 +43,7 @@ public:
     u8 unk_149[0x3];
     f32 m_14c;  // +0x14c, classgrow: game access sites
     u32 m_150;  // +0x150, classgrow: game access sites
-    u32 m_154;  // +0x154, classgrow: game access sites
+    nw::gfx::ParticleSet *m_154;  // +0x154, the particle set it emits into (0x002ECDD8)
     u8 unk_158[0x4];
     u32 m_15c;  // +0x15c, 1 fn
     u8 unk_160[0x4];

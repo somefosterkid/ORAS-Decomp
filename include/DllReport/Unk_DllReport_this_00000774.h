@@ -1,8 +1,12 @@
-// thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
+// thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); m_38, m_40 and m_5C typed by hand from DllReport 0xAAC: keep them on a re-run
 #ifndef INCLUDE_UNK_DLLREPORT_THIS_00000774_H
 #define INCLUDE_UNK_DLLREPORT_THIS_00000774_H
 
 #include "types.h"
+
+struct Unk_main_Heap;
+struct Unk_Obj80_0035C680;
+struct Unk_PssWindowSource_0035C680;
 
 // module DllReport; 3 functions pass this pointer to each other unchanged (3 unmatched), no vtable/ctor seed:
 //   00000774 0000083C 00000AAC
@@ -21,9 +25,9 @@ public:
     u32 m_30;  // 1 fn
     s8 m_34;  // 1 fn
     u8 unk_35[0x3];
-    u32 m_38;  // 3 fn
+    Unk_PssWindowSource_0035C680 *m_38;  // 3 fn
     u32 m_3C;  // 1 fn
-    u32 m_40;  // 1 fn
+    Unk_Obj80_0035C680 *m_40;  // 1 fn
     u8 m_44;  // 1 fn
     u8 unk_45[0x3];
     void *m_48;  // 2 fn
@@ -31,7 +35,7 @@ public:
     u32 m_50;  // 1 fn
     u32 m_54;  // 1 fn
     u8 unk_58[0x4];
-    u32 m_5C;  // 2 fn
+    Unk_main_Heap *m_5C;  // 2 fn
     u32 m_60;  // 2 fn
     u8 unk_64[0x4];
     u32 m_68;  // 1 fn

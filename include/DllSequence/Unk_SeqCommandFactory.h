@@ -3,19 +3,20 @@
 
 #include "types.h"
 
-struct Unk_SeqCommand;
+struct Unk_main_Heap;
+class Unk_iface_xy_system_sequence_ICommand;
 
 // The class and its names are guesses: only the offsets, ids and sizes are the game's.
 // DllSequence vtable 000179A8 (4 slots; slot 2 = Create, a 0x97-way switch that allocates one command object
 // of the given id from the heap in m_heap and runs its inline constructor). Slots 0/1/3 are empty stubs.
-// Every command shares the base layout of Unk_SeqCommand (+4 and +8 cleared, +0x28..+0x2A flag bytes cleared).
+// Every command shares the base of Unk_iface_xy_system_sequence_ICommand (+4 and +8 cleared, +0x28..+0x2A flag bytes cleared).
 
 struct Unk_SeqCommandFactory {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_SeqCommand* Create(u32 id);   // slot 2: nullptr for an unused id
+    virtual Unk_iface_xy_system_sequence_ICommand* Create(u32 id);   // slot 2: nullptr for an unused id
     virtual void vf3();
-    void* m_heap;   // +4: allocator handle passed to every command allocation
+    Unk_main_Heap* m_heap;   // +4: heap passed to every command allocation
 };
 
 // command ids and the byte size of each command object (the allocation size in Create)

@@ -17973,7 +17973,7 @@ code.bin:0x0040F5E8,Unk_main_vtable_005DF704D0Ev,src/main/unsorted/DeletingDtors
 0x00410188,sub_main_00410188,src/main/autoport/main_00410188.cpp,c5ea9a8e5b1496b5
 0x00410390,sub_main_00410390,src/main/landlint/main_00410390.cpp,f68c53b38948d1f0
 0x00410760,sub_main_00410760,src/main/landlint/main_00410760.cpp,7550dcf95d643456
-0x004107C4,sub_004107C4,src/main/unsorted/sub_004107C4.cpp,f3287b4620ec59e9
+0x004107C4,Unk_sub_main_00410760_Arg0::~Unk_sub_main_00410760_Arg0@D1,src/main/unsorted/sub_004107C4.cpp,f3287b4620ec59e9
 0x004107D8,sub_004107D8,src/main/generated/tiny_003.cpp,93c91d9070cf18b1
 0x004107E4,sub_004107E4,src/main/generated/tiny_003.cpp,d22f99d3abfe86b6
 code.bin:0x004107F0,sub_004107F0,src/main/unsorted/sub_004107F0.cpp,9bde0d8866bd50ef

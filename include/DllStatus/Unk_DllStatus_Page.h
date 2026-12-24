@@ -1,6 +1,7 @@
 #ifndef INCLUDE_DLLSTATUS_UNK_DLLSTATUS_PAGE_H
 #define INCLUDE_DLLSTATUS_UNK_DLLSTATUS_PAGE_H
 #include "types.h"
+#include "DllStatus/Unk_DllStatus_vtable_000113F8.h"
 
 // A status-screen page state machine (DllStatus 0x3BE4/0xCC2C family). Only the offsets are the game's;
 // the names are guesses.
@@ -19,17 +20,8 @@ struct Unk_DllStatus_PageWork {
 };
 
 // The page's menu object (this->m_28); slot 7 (0x1C) is queried on every input.
-class Unk_DllStatus_PageMenu {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual s32 IsBusy();
-};
+// the touch bar view both pages drive (vf7 is true while it is busy)
+typedef Unk_DllStatus_vtable_000113F8 Unk_DllStatus_PageMenu;
 
 // The next state of a page (two words, copied as one value).
 struct Unk_DllStatus_PageNext {
@@ -62,6 +54,7 @@ struct Unk_DllStatus_Page {
     s32 Update4874();
     s32 UpdateCC2C();
     s32 UpdateD8BC();
+    s32 UpdateD0B8();
 };
 
 #endif

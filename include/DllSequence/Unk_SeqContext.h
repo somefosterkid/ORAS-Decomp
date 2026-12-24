@@ -3,15 +3,70 @@
 
 #include "Vec3.h"
 #include "types.h"
+struct Unk_SeqContext_140;
+struct Unk_SeqContext_4C;
+struct Unk_SeqLight;
+
+struct Unk_main_Heap;
+
+struct Unk_SeqContext_40 {
+    u8 m_pad0[0x18];
+    u32 m_18;  // passed on when a ball model is loaded (DllSequence:0x0000AA8C)
+};
 
 // Shared state of a running sequence. Names are guesses; only the offsets are the game's.
 struct Unk_SeqContext {
-    u8 m_pad0[0x0C];
+    Unk_main_Heap *m_0;  // the models of the commands come from it
+    void *m_4;
+    void *m_8;
     void* m_handle;
-    u8 m_pad10[0x54 - 0x10];
+    s32 m_10;
+    u8 m_pad14[0x18 - 0x14];
+    u32 m_18;
+    u32 m_1c;
+    u8 m_pad20[0x18];
+    s32 m_38;  // +0x38, landlint_m2c owner fold
+    u8 m_pad3C[0x4];
+    Unk_SeqContext_40 *m_40;
+    u8 m_pad44[0x8];
+    Unk_SeqContext_4C *m_4c;  // +0x4c, landlint_m2c owner fold
+    u8 m_pad50[0x4];
     Vec3* m_positions;
-    u8 m_pad58[0x80 - 0x58];
+    u8 m_pad58[0x64 - 0x58];
+    s32 m_64;
+    s32 m_68;
+    void* m_6c;
+    u8 m_pad70[0x80 - 0x70];
     s32 m_80;  // not 0: the particle command starts at rate 0
+    u8 m_pad84[0x12c - 0x84];
+    void* m_12c;
+    u8 m_pad130[0x8];
+    s32 m_138;
+    u8 m_pad13C[0x4];
+    Unk_SeqContext_140 *m_140;  // +0x140, landlint_m2c owner fold
+    u8 m_pad144[0x8];
+    u8 m_14c;  // +0x14c, landlint_m2c owner fold
+    u8 m_pad14D[0x13];
+    s32 m_160;  // +0x160, landlint_m2c owner fold
+    Unk_SeqLight **m_164;  // +0x164, landlint_m2c owner fold
+    u8 m_pad168[0x100];
+    s32 m_268;
+    u8 m_pad26C[0x2];
+    u8 m_26e;  // +0x26e, landlint_m2c owner fold
+    u8 m_pad26F[0x2];
+    u8 m_271;  // +0x271, landlint_m2c owner fold
+    u8 m_pad272[0xa];
+    void *m_27c;  // file device of the model loads
+    u32 m_280;  // archive of the plain models
+    u32 m_284;  // archive of the ball models
+    u8 m_pad288[0xc];
+    s32 m_294;  // +0x294, landlint_m2c owner fold
+    u8 m_pad298[0x40];
+    s32 m_2d8;
+    u8 m_pad2DC[0x2e8 - 0x2dc];
+    void* m_2e8;
+    u8 m_pad2EC[0x2f8 - 0x2ec];
+    u32 m_2f8;  // archive of the MM models
 };
 
 #endif

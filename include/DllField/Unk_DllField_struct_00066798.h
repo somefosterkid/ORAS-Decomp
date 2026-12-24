@@ -21,7 +21,9 @@ struct Unk_DllField_struct_00066798 {
     f32 m_128;
     u8 pad_12C[0x14];
     u32 m_140;
-    u8 pad_144[0x94];
+    u8 pad_144[0x70];
+    u8 m_1b4;  // +0x1b4, landlint_m2c owner fold
+    u8 pad_1B5[0x23];
     u8 m_1d8;
     u8 m_1d9;
     u8 pad_1DA[0x2];

@@ -2,6 +2,7 @@
 #define DLLBATTLE_SMALLOWNED_H
 
 #include "types.h"
+#include "Unk_StructorLayouts.h"
 
 // Unknown pointee and allocator identities; destruction dispatches through slot 1.
 struct Unk_DllBattle_Owned {
@@ -20,6 +21,8 @@ void sub_0046FDF8(Unk_DllBattle_Child*, u32, u32);
 void f_DllBattle_00062E60(struct Unk_DllBattle_vtable_000E5474*);
 void f_DllBattle_00062D88(struct Unk_DllBattle_vtable_000E5474*, u32, u32);
 #include "proto/f_DllBattle_000001B8.h"
+struct Vec3;
+struct Unk_DllBattle_ActorB8;
 void f_DllBattle_00000B58(void*, Unk_DllBattle_Heap*);
 
 struct Unk_DllBattle_vtable_000E518C {
@@ -36,8 +39,9 @@ struct Unk_DllBattle_vtable_000E518C {
 // fields up to +0x138) -> Unk_DllBattle_vtable_000E50C4 (ctor f_DllBattle_00064484: six 3-float vectors
 // from +0x4, flags at +0x4c..+0x50, +0x60, +0xa4). Own fields start at +0x164 (the unk_c8 pad is base data).
 struct Unk_DllBattle_vtable_000E5474 {
+    Unk_DllBattle_vtable_000E5474();  // DllBattle:0x0002DDCC
     virtual ~Unk_DllBattle_vtable_000E5474();
-    virtual void vf2();
+    virtual const Vec3* vf2();  // slot 2: position source
     virtual void vf3(u32 a1);
     virtual void vf4(f32 f0, f32 f1, f32 f2);
     virtual void vf5();
@@ -55,7 +59,7 @@ struct Unk_DllBattle_vtable_000E5474 {
     virtual void vf17(u32 a1, u32 a2);
     virtual void vf18(u32 a1);
     virtual void vf19();
-    virtual void vf20();
+    virtual f32 vf20();  // turn angle for sub_DllBattle_0007413C
     virtual void vf21();
     virtual void vf22(u32 a1);
     virtual void vf23(f32 f0);
@@ -74,7 +78,7 @@ struct Unk_DllBattle_vtable_000E5474 {
     virtual void vf36(u32 a1);
     virtual void vf37();
     virtual bool vf38();
-    virtual void vf39(u32 a1, u32 a2, u32 a3);
+    virtual s32 vf39(const s32* table, Vec3* out, s32 a3);
     virtual void vf40(u32 a1, u32 a2);
     virtual void vf41();
     virtual void vf42(u32 a1);
@@ -122,14 +126,18 @@ struct Unk_DllBattle_vtable_000E5474 {
     void f_0002C778(u32 a, u32 b);
     u8 unk_4[0x4a];
     u8 m_4e;
-    u8 unk_4f[0x71];
+    u8 unk_4f[0x69];
+    Unk_DllBattle_ActorB8* m_b8;
+    u8 unk_bc[4];
     u32 m_c0;
     s32 m_c4;
     u8 unk_c8[0x9c];
     Unk_DllBattle_Child* m_child164;
-    Unk_DllBattle_Owned* m_a;
-    Unk_DllBattle_Owned* m_b;
-    u8 unk_170[8];
+    Unk_main_vtable_005DE60C* m_a;
+    Unk_main_vtable_005DE60C* m_b;
+    u16 m_170;
+    u16 m_172;
+    u8 unk_174[4];
     f32 m_178;
     u8 m_17c;
     u8 unk_17d[0xb];

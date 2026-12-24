@@ -5,6 +5,8 @@
 
 struct Unk_DllNuts_Mode {
     s32 m_value;
+    u8 unk_4[0x10];
+    u8 m_14;  // +0x14
 };
 
 struct Unk_DllNuts_Owner {
@@ -12,6 +14,9 @@ struct Unk_DllNuts_Owner {
     u32 m_44;  // +0x44
     u8 unk_48[0x4];
     Unk_DllNuts_Mode *m_4c;  // +0x4c
+
+    bool IsFirst() const { return m_4c->m_value == 0 && m_4c->m_14 == 0; }
+    bool IsLast() const { return m_4c->m_value == 3 && m_4c->m_14 == 1; }
 };
 
 class Unk_f_DllNuts_00004F8C_Arg0 {

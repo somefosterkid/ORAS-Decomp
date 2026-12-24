@@ -11,7 +11,7 @@ struct Unk_main_Heap {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual void vf3(void *p);  // gives a block back
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();

@@ -17,13 +17,7 @@ struct Unk_DllKawaigari_ShapeMatrix {
     s32 m_cols;
     s16 *m_q11;             // +0x8: m_rows x m_cols, row-major
 };
-struct Unk_DllKawaigari_ShapeModel {
-    u8 unk_0[0x24];
-    Unk_DllKawaigari_ShapeTemplate *m_tmpl;        // +0x24
-    Unk_DllKawaigari_ShapeMatrix **m_matrix;       // +0x28
-};
-// g6t1000: 0x0000C884 scores a square patch of a 2-D s16 image (the DiffProfile layout: m_count = width, m_4E24 =
-// height, m_start / m_4E2C = the x / y origin; its integral image in a SumProfile) with a sparse symmetric form
+typedef Unk_DllKawaigari_ShapeLevel Unk_DllKawaigari_ShapeModel;
 struct Unk_DllKawaigari_SparseTerm {
     s32 m_i;
     s32 m_j;
@@ -33,11 +27,7 @@ struct Unk_DllKawaigari_SparseForm {
     s32 m_count;            // the first (template size) terms are the diagonal, the rest pairs i != j
     Unk_DllKawaigari_SparseTerm *m_terms;
 };
-struct Unk_DllKawaigari_PatchModel {
-    u8 unk_0[0x24];
-    Unk_DllKawaigari_ShapeTemplate *m_tmpl;        // +0x24
-    Unk_DllKawaigari_SparseForm **m_form;          // +0x28
-};
+typedef Unk_DllKawaigari_ShapeLevel Unk_DllKawaigari_PatchModel;
 // 0x0000EC28 (eye corners and lids): a landmark in crop pixels, and the strongest responses of the corner filter
 struct Unk_DllKawaigari_EyePoint {
     s32 m_x;
@@ -58,9 +48,18 @@ struct Unk_DllKawaigari_ShapeWork {
     Unk_DllKawaigari_PointListD m_shape;            // +0x27150 (0x000061E8)
     s32 unk_2715C[(0x277A0 - 0x2715C) / 4];
     Unk_DllKawaigari_Contour m_contour;             // +0x277A0: the shape in Q7 at one level
-    s32 unk_277AC[(0x368A8 - 0x277AC) / 4];
+    s32 unk_277AC[(0x2793C - 0x277AC) / 4];
+    Unk_DllKawaigari_Contour m_found;               // +0x2793C: where the search put each point (0x00007D94)
+    s32 unk_27948[(0x27AD8 - 0x27948) / 4];
+    Unk_DllKawaigari_Contour m_current;             // +0x27AD8: the mean shape, then the model-constrained one
+    s32 unk_27AE4[(0x27C78 - 0x27AE4) / 4];
+    Unk_DllKawaigari_Similarity m_similarity;       // +0x27C78
+    s16 m_coeffs[200];                              // +0x27C98: mode coefficients
+    Unk_DllKawaigari_DiffProfile m_diffProfile;     // +0x27E28
+    Unk_DllKawaigari_SumProfile m_sumProfile;       // +0x2CC58
     s16 m_centered[400];    // +0x368A8: the window minus the template mean (a profile uses 20, a 20x20 patch 400)
-    s32 unk_36BC8[(0x36DA8 - 0x36BC8) / 4];
+    s32 unk_36BC8[(0x36D58 - 0x36BC8) / 4];
+    double m_axisPoints[5][2];                      // +0x36D58: the x/y pairs 0x0000CD08 fits a line to
     Unk_DllKawaigari_EyePoint m_eye[5];              // +0x36DA8
     Unk_DllKawaigari_EyePoint m_lid[4];              // +0x36DE4: between two eye points
     Unk_DllKawaigari_PeakList m_maxima;              // +0x36E14
@@ -80,6 +79,9 @@ struct Unk_DllKawaigari_FaceRect {
     const s32 *m_pose;      // +0x20
 };
 extern "C" s32 sub_DllKawaigari_000001B0(s32 num, s32 den);
+extern "C" s32 data_DllKawaigari_0000A5E0[];
+extern "C" s32 sub_DllKawaigari_0000E66C(const Unk_DllKawaigari_GreyImage *img, s16 x, s16 y, s32 halfW, s32 halfH,
+                                         Unk_DllKawaigari_DiffProfile *diff, Unk_DllKawaigari_SumProfile *sum);
 extern "C" s32 sub_DllKawaigari_0000C5CC(const Unk_DllKawaigari_ShapeModel *m, s32 idx, s32 pos,
                                          const Unk_DllKawaigari_DiffProfile *diff, const Unk_DllKawaigari_SumProfile *sum,
                                          Unk_DllKawaigari_ShapeWork *work);

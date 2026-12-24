@@ -1,16 +1,17 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// Layout from the code of code.bin 0x003067F0 (the constructors as inlined there); member names are ours.
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DC9B4_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DC9B4_H
 
 #include "types.h"
 
-
-// module code.bin; vtable of 2 slots
-// RTTI: nw::anim::AnimFrame
+// RTTI nw::anim::AnimFrame
 class Unk_main_vtable_005DC9B4 {
 public:
-    virtual ~Unk_main_vtable_005DC9B4();  // slots 0,1
+    Unk_main_vtable_005DC9B4() : m_Frame(0.0f), m_PreviousFrame(0.0f) { }
+    virtual ~Unk_main_vtable_005DC9B4();
+
+    f32 m_Frame;           // +0x04
+    f32 m_PreviousFrame;   // +0x08
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
 #endif

@@ -5,6 +5,7 @@
 #include "types.h"
 #include "iface/Unk_iface_app_hologrammail_NetworkParentViewListener.h"
 #include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
+struct Unk_DllHologramMail_vtable_0000F184_C;
 
 
 // module DllHologramMail; vtable of 11 slots
@@ -26,7 +27,7 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     u32 m_8;  // +0x8, 1 fn
-    void * m_c;  // +0xc, 2 fn
+    Unk_DllHologramMail_vtable_0000F184_C *m_c;  // +0xc, 2 fn
     u8 unk_10[0x8];
     u8 m_18;  // +0x18, 3 fn
     u8 unk_19[0x7];
