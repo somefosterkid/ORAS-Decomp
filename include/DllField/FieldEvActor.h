@@ -18,6 +18,8 @@ struct FieldEvActor
         u16 m_23cw;     // the kind with the byte above it: 1 = the frame below was set
     };
     u16 m_23e;          // motion frame
+    u8 m_240[0x8b4 - 0x240];
+    struct FieldEvMgr *m_8b4;
 
     void RequestState(s32 state)
     {
