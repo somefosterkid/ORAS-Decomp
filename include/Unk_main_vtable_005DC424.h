@@ -20,6 +20,12 @@ struct Unk_FsErrorCallback {
     void *arg;
 };
 
+// the file handle a stream opened by path owns (name guessed)
+struct Unk_FsOwnedFile {
+    FsFileHandle m_0;
+    ~Unk_FsOwnedFile() {}
+};
+
 // module code.bin; vtable of 22 slots
 // RTTI: ...::FsFileStream
 //   base nw::io::FileStream at +0x0
@@ -47,11 +53,12 @@ public:
     virtual void vf19();  // slot 19
     virtual void vf20();  // slot 20
     virtual void vf21();  // slot 21
+    virtual ~Unk_main_vtable_005DC424();  // the game's slots 1,2 (FileStream's, not yet named)
     u8 m_4;  // +0x4
     u32 m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, classgrow: game access sites
-    FsFileHandle m_file;  // +0x14, the handle a stream opened by path owns
+    Unk_FsOwnedFile m_file;  // +0x14, the handle a stream opened by path owns
     FsFileHandle *m_handle;  // +0x34, the handle in use
     Unk_FsRegion m_region;  // +0x38
     u32 m_offset;  // +0x40, where the window starts in the file
