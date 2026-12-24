@@ -9,6 +9,7 @@
 struct Unk_Rec4_004D0ED0 {
     u8 m_0[2];
     u16 m_2;
+    u16 m_4;  // read back by sub_main_004D0DF4 after the call
 };
 
 #endif

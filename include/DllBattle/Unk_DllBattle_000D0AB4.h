@@ -29,7 +29,7 @@ struct Unk_DllBattle_000D0C28 : Unk_main_vtable_005E118C {
     virtual int GetCount();
     virtual s32 vf23();
     virtual s32 vf47(s32 a1);
-    u32 unk_180;
+    u32 unk_17C[2];
     Unk_DllBattle_000D0AB4 m_184;
 };
 

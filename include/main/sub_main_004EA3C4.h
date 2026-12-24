@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-// the 4-byte records sub_main_004EA3C4 returns, with their number in *count
+// the 4-u8 records sub_main_004EA3C4 returns, with their number in *count
 struct Unk_IdEntry {
     u16 m_id;
     u16 m_2;

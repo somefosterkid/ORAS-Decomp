@@ -61,12 +61,10 @@ public:
         }
         sub_DllField_00012C28(reinterpret_cast<u8 *>(this));
     }
-    ~Unk_DllField_vtable_00106F58();  // DllField:00013338
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
+    virtual ~Unk_DllField_vtable_00106F58();  // slots 3 and 4: DllField:00013338 (D1) and 000132BC (D0)
     virtual void vf5(u32 a1);  // slot 5 (parameters: lower bound from code)
     virtual u32 vf6(const void* key);  // slot 6
     virtual void vf7();  // slot 7

@@ -4,8 +4,32 @@
 
 #include "types.h"
 
-struct Unk_main_struct_003C4E64_24;
-struct Unk_main_struct_003C4E64_28;
+struct Unk_main_struct_003C4E64;
+
+// one script step, filled by sub_003C50B0; m_14 is set before it goes to the listener
+struct Unk_main_ScriptStep {
+    u32 m_0;    // index into the handler offset table
+    u32 m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+    u8 m_14;
+};
+
+// the script's second header record (+0x24)
+struct Unk_main_struct_003C4E64_24 {
+    u32 m_0;
+    const u32 *m_4;   // byte offsets of the step data, by step index
+};
+
+// the script's listener (+0x28)
+struct Unk_main_struct_003C4E64_28 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(Unk_main_struct_003C4E64 *script, Unk_main_ScriptStep *step);
+};
+
+extern "C" void sub_main_003C50B0(Unk_main_struct_003C4E64 *script, Unk_main_ScriptStep *step);
 
 struct Unk_main_struct_003C4E64 {
     u8 pad_0[0x8];

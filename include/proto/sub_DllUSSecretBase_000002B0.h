@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s8 sub_DllUSSecretBase_000002B0(s32 a0);
+extern "C" s8 sub_DllUSSecretBase_000002B0(void *a0);
 
 #endif

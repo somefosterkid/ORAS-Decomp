@@ -89,9 +89,9 @@ extern "C" void sub_DllHologramMail_00004B1C(u8 *arg0) {
     s32 temp_r5;
     s32 temp_r6;
 
-    temp_r5 = sub_DllHologramMail_00000708(M2C_FIELD(arg0, s32 *, 4), 0);
-    temp_r6 = sub_DllHologramMail_00000708(M2C_FIELD(arg0, s32 *, 4), 2);
-    sub_DllHologramMail_00000708(M2C_FIELD(arg0, s32 *, 4), 1);
+    temp_r5 = sub_DllHologramMail_00000708(M2C_FIELD(arg0, void **, 4), 0);
+    temp_r6 = sub_DllHologramMail_00000708(M2C_FIELD(arg0, void **, 4), 2);
+    sub_DllHologramMail_00000708(M2C_FIELD(arg0, void **, 4), 1);
     sub_DllHologramMail_00000710(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 4), 0, temp_r5, 0);
     sub_DllHologramMail_00000710(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 4), 2, temp_r6, 0);
     sub_DllHologramMail_00000710(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 4), 0, temp_r5, 0);

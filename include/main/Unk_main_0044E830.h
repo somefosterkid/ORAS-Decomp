@@ -4,6 +4,8 @@
 #include "types.h"
 #include "Vec3.h"
 
+extern "C" void sub_main_00139DA4(void *allocation);
+
 // the entries of the table 0x0044E830 indexes; only the members it touches are known
 struct Unk_main_0044E830 {
     u8 m_0[0x18];
@@ -15,6 +17,14 @@ struct Unk_main_0044E830 {
     u8 m_24[0x10];
     f32 m_34;
     Vec3 m_38;
+    u8 m_44[0x10];
+    void *m_54;         // +0x54, released with sub_00139DA4
+    u32 m_58[2];
+    void *m_60;         // +0x60, released with sub_00139DA4
+    u32 m_64;
+    u32 m_68;
+    u8 m_6C;
+    u8 m_6D;
 };
 
 #endif

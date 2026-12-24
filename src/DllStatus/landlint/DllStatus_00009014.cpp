@@ -53,7 +53,7 @@ extern "C" void sub_DllStatus_00009014(Unk_DllStatus_vtable_00011310 *arg0) {
                 sub_DllStatus_00000968(temp_r5, 1);
             }
         } else {
-            temp_r0_2 = sub_DllStatus_00000210((u8 *)(&arg0->m_8));
+            temp_r0_2 = sub_DllStatus_00000210((u8 *)arg0->GetController());
             if (sub_DllStatus_00000970(temp_r0_2) != 0) {
                 temp_r5_2 = sub_DllStatus_00000220(temp_r0_2);
                 temp_r0_3 = sub_DllStatus_00000228(temp_r0_2);

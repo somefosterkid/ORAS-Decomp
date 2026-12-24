@@ -10,6 +10,13 @@ struct FieldSeqStep {
     u8 m_state;
 };
 
+// same effect with three owned objects (vtables 0x0010A13C and 0x0010A26C, slot 6)
+struct FieldSeqStep3 {
+    FieldOwnerObj* m_0;
+    FieldOwnerObj* m_4;
+    FieldOwnerObj* m_8;
+    u8 m_state;
+};
 struct FieldSeqSystem;
 
 struct FieldSeqEnv {
@@ -22,6 +29,7 @@ struct FieldSeqContext {
     FieldSeqEnv* m_14;
 };
 
+extern "C" void sub_DllField_00000EB8(FieldSeqSystem* system, FieldOwnerObj* model);
 extern "C" void sub_DllField_00005AA0(FieldSeqSystem* system, FieldOwnerObj* model);
 extern "C" void sub_DllField_00005AA8(FieldSeqSystem* system, FieldOwnerObj* model);
 

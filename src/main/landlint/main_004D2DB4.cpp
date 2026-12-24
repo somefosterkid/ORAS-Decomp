@@ -82,8 +82,8 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" s32 sub_main_004D2DB4(s32 arg0) {
-    s32 arg0_c = arg0;
+extern "C" s32 sub_main_004D2DB4(u8 *arg0) {
+    u8 *arg0_c = arg0;
     s32 temp_r5;
     s32 temp_r5_2;
     s32 temp_r5_3;

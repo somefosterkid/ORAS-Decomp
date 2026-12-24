@@ -13,7 +13,7 @@ struct Unk_DllKawaigariArrange_struct_00000648_34 {
     Unk_DllKawaigariArrange_struct_00000648_34_10 *m_10;
     u32 m_14;
     u32 m_18;
-    u8 pad_1C[0x4];
+    s32 m_1c;
     u32 m_20;
     u8 m_24;
     u8 m_25;

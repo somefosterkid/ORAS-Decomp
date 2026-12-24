@@ -11,6 +11,7 @@
 //   base (long name, see classgraph.json) at +0x0 (Unk_DllField_vtable_001079C4)
 class Unk_DllField_vtable_00107A1C : public Unk_DllField_vtable_001079C4 {
 public:
+    explicit Unk_DllField_vtable_00107A1C(void* heap) : Unk_DllField_vtable_001079C4(heap) {}  // as DllField:0x00026638 constructs it
     virtual ~Unk_DllField_vtable_00107A1C();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1);  // slot 3
@@ -19,13 +20,9 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u8 unk_41[0xf];
-    u32 m_50;  // +0x50, 1 fn
-    u8 unk_54[0x9];
-    u8 m_5d;  // +0x5d, 2 fn
-    u8 unk_5E[0x2];
+    // +0x50 and +0x5d, which this class's methods touch, lie in the base's trailing pad (+0x41..+0x5f)
     u32 m_60;  // +0x60, 1 fn
 };
 
-// 32-bit layout: at least 0x64 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x64 bytes (DllField:0x00026638 allocates it)
 #endif

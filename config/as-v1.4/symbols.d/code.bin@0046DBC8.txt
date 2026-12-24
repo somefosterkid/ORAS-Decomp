@@ -2,6 +2,9 @@
 _Z18BtlFxTarget_FinishP11BtlFxTarget = code.bin:0x004765AC
 _Z18BtlFxTarget_SetPosP11BtlFxTargetPK7BtlVec3f = code.bin:0x00476AF0
 _ZN12RideAnimCtrlD1Ev = code.bin:0x0047C044
+_ZN24Unk_main_vtable_005E0FD03vf3Ev = code.bin:0x0047C084
+_ZN24Unk_main_vtable_005E0FD03vf2Ev = code.bin:0x0047C0C4
+_ZN24Unk_main_vtable_005E10B8D0Ev = code.bin:0x0047E190
 _ZN24Unk_main_vtable_005E11443vf9Ev = code.bin:0x0047F0BC
 _ZN27Unk_sub_main_00488108_EntryD1Ev = code.bin:0x00482E08
 _ZN17Unk_main_00486560C1Ev = code.bin:0x00486560

@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllBox_0000F0F8_temp_r4_0 {
     u8 pad_0[4];
-    s32 m_4;
+    void *m_4;
 };
 
 #endif

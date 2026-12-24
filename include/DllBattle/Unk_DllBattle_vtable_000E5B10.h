@@ -62,7 +62,7 @@ public:
     u8 m_122;
     u8 m_123;
     u8 m_124;
-    f32 m_128;  // +0x128
+    s32 m_128;  // +0x128, passed in r0 to main 0x00371E90 (DllBattle:000952C8)
 };
 
 #endif

@@ -6,3 +6,4 @@ _ZN24Unk_main_vtable_005DCCE8C2EPvjj = DllTownmap:0x000004C8
 _ZN24Unk_main_vtable_005DCCE8D2Ev = DllTownmap:0x00000550
 g_TownmapPageTexts = DllTownmap:0x0000E090
 g_TownmapTextPairs = DllTownmap:0x0000E5F8
+_ZN30Unk_DllTownmap_vtable_0000F1687s_stepsE = DllTownmap:0x0000E728

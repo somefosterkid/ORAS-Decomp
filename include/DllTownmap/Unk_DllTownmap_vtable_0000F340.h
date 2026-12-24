@@ -8,11 +8,12 @@
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F150.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F518.h"
+#include "DllTownmap/Unk_DllTownmap_View94.h"
+#include "main/Unk_main_PlainOwners.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F340_Poly {
-    virtual void vf0(u32 a1, u32 a2);
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllTownmap_vtable_0000F340_Poly();  // slots 0,1
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -60,11 +61,6 @@ class Unk_DllTownmap_vtable_0000F340 : public Unk_main_vtable_005DCCE8, public U
                                        public Unk_DllTownmap_vtable_0000F150, public Unk_DllTownmap_vtable_0000F518 {
 public:
     virtual ~Unk_DllTownmap_vtable_0000F340();
-    virtual void view7();  // slot 7
-    virtual void view8();  // slot 8
-    virtual void view9();  // slot 9
-    virtual void view10();  // slot 10
-    virtual void view11();  // slot 11
     virtual void cb0();  // slot 12 (DllTownmap:0x000079A8)
     virtual void cb1();  // slot 13
     virtual void Draw(s32 a1, Unk_DllTownmap_DrawParam* params, s32 idx, s32 a4);  // slot 14 (DllTownmap:0x00004CB8)
@@ -77,9 +73,9 @@ public:
     Unk_DllTownmap_view_00005394_HeapOwner *m_88;  // +0x88
     u32 m_8c;  // +0x8c, 1 fn
     u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
-    Unk_DllTownmap_vtable_0000F340_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
-    void * m_98;  // +0x98, 4 fn
-    void * m_9c;  // +0x9c, 2 fn
+    Unk_DllTownmap_vtable_0000F52C_View94 *m_94;  // +0x94, 3 fn, slots called 0x4
+    Unk_main_sub_0035C558 *m_98;  // +0x98, 4 fn
+    Unk_main_sub_00366324 *m_9c;  // +0x9c, 2 fn
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn

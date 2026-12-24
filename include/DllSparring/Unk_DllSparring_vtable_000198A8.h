@@ -2,11 +2,24 @@
 #define DLLSPARRING_UNK_DLLSPARRING_VTABLE_000198A8_H
 
 #include "types.h"
+struct SparringQuat;
 
 // The class and its fields are guesses: only the offsets are the game's.
 class Unk_DllSparring_Owned {
 public:
-    virtual ~Unk_DllSparring_Owned();
+    virtual ~Unk_DllSparring_Owned();  // slots 0,1
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13(const SparringQuat *q, f32 t);  // +0x34, DllSparring:00016DBC
 };
 
 // owns one polymorphic object at +0xC and deletes it
@@ -53,7 +66,7 @@ public:
     virtual void vf38(u32 a1);  // slot 38, DllSparring:00016CE4 (typeinfer: g6t788)
     virtual void vf39();  // slot 39, DllSparring:00017220 (typeinfer: g6t788)
     virtual void vf40(u32 a1, u32 a2);  // slot 40, DllSparring:00016ECC (typeinfer: g6t788)
-    virtual void vf41(u32 a1, f32 f0);  // slot 41, DllSparring:00016DBC (typeinfer: g6t788)
+    virtual void vf41(const SparringQuat *q, f32 t);  // slot 41, DllSparring:00016DBC (typeinfer: g6t788)
     virtual void vf42();  // slot 42, DllSparring:00016E28 (typeinfer: g6t788)
     virtual void vf43();  // slot 43, DllSparring:00016F38 (typeinfer: g6t788)
     virtual void vf44(u32 a1);  // slot 44, DllSparring:00016F48 (typeinfer: g6t788)

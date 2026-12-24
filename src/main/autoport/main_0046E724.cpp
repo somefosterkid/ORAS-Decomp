@@ -14,7 +14,7 @@ extern "C" uint sub_main_004EA8E0(...);
 extern "C" int sub_main_004EAA38(...);
 extern "C" uint sub_main_004EAB28(...);
 //! 0x0046E724 sub_main_0046E724
-extern "C" void sub_main_0046E724(undefined4 param_1,byte *param_2)
+extern "C" void sub_main_0046E724(u8 *param_1,byte *param_2)
 {
   byte* param_2_c72 = param_2;
   int iVar1;

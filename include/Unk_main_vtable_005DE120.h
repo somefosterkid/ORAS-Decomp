@@ -9,6 +9,12 @@
 struct Unk_main_vtable_005DE120 : Unk_main_vtable_005DE1FC {
     Unk_main_vtable_005DE120();
     virtual ~Unk_main_vtable_005DE120();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7(int state);  // slot +0x1c: DllField 0x000E10A8 calls it with 0 then 1
     void sub_0039CEC8();
     u8 unk_4[0x1c];
     u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)

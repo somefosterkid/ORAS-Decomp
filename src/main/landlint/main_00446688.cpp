@@ -86,7 +86,7 @@ extern "C" s32 sub_main_003B4458(...);
 
 
 
-extern "C" s32 sub_main_00446688(s32 arg0) {
+extern "C" s32 sub_main_00446688(u8 *arg0) {
     if ((sub_main_00153310(arg0) == 0x2D0) && (sub_main_001532D8(arg0) != 0)) {
         sub_main_003B4458(arg0, 0);
         return 1;

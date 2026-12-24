@@ -5,8 +5,19 @@
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
 struct Unk_DllField_vtable_001072DC_28;
-struct Unk_DllField_vtable_001072DC_20;
-struct Unk_DllField_vtable_001072DC_24;
+struct Unk_DllField_vtable_001072DC_20 {
+    u8 unk_0[0x50];
+    void *m_50;  // the window
+};
+struct Unk_DllField_vtable_001072DC_24 {
+    u8 unk_0[0x1dc];
+    u8 m_1dc;
+};
+// what m_value1C points to
+struct Unk_DllField_vtable_001072DC_Work {
+    u8 unk_0[0x14];
+    void *m_14;
+};
 
 
 // module DllField; vtable of 9 slots

@@ -2,11 +2,15 @@
 #define DLLBATTLE_UNK_DLLBATTLE_0004BA78_OBJ_H
 
 #include "types.h"
+#include "proto/sub_001235A8.h"
 
+class Unk_DllBattle_00017D68;
+class Unk_DllBattle_00017D68Slot;
+class Unk_DllBattle_00017D68Group;
 struct Unk_DllBattle_0004BA78_Param {
-    u32 m_0;
-    u32 m_4;
-    u32 m_8;
+    Unk_DllBattle_00017D68 *m_0;
+    Unk_DllBattle_00017D68Slot *m_4;
+    Unk_DllBattle_00017D68Group *m_8;
     u8 m_C;
     u8 m_D;
 };
@@ -105,11 +109,22 @@ class Unk_DllBattle_0004BA78_Obj {
 public:
     Unk_DllBattle_0004BA78_Obj(const Unk_DllBattle_0004BA78_Param &param);
     virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10(Unk_main_Heap *heap, void *work);
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
 
     u8 unk_4[8];
-    u32 m_C;
-    u32 m_10;
-    u32 m_14;
+    Unk_DllBattle_00017D68 *m_C;
+    Unk_DllBattle_00017D68Slot *m_10;
+    Unk_DllBattle_00017D68Group *m_14;
     u8 m_18;
     u8 unk_19[0x11B];
     Unk_DllBattle_0004BA78_Elem4 m_134;
@@ -141,6 +156,7 @@ public:
     Unk_DllBattle_0004BA78_Sub890 m_94C;
     u8 unk_A08[0x298];
     u8 m_CA0;
+    u8 unk_CA1[0xF];
 };
 
 #endif

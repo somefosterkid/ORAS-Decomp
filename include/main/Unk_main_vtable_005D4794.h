@@ -37,7 +37,7 @@ struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    u32 m_value1C;
+    void *m_value1C;  // the parent's work
 };
 
 // a second class on the same base, its destructor does nothing of its own

@@ -8,6 +8,7 @@
 #include "iface/Unk_iface_field_EventShopBuyCall_IState.h"
 #include "main/Unk_main_ShopItemList.h"
 #include "Unk_main_vtable_005DD490.h"
+struct Unk_main_vtable_005DF24C_Poly_4;
 struct Unk_main_vtable_005DF24C_Poly_1C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -19,12 +20,16 @@ struct Unk_main_vtable_005DF24C_Poly {
     virtual void vf3();
     virtual void vf4(u32 a1);
     virtual void vf5(u32 a1);
-    u8 pad_4[0x4];
+    Unk_main_vtable_005DF24C_Poly_4 *m_4;  // +0x4, landlint_m2c owner fold
     s32 m_8;  // +0x8, landlint_m2c owner fold
     u8 pad_C[0x8];
     s32 m_14;  // +0x14, landlint_m2c owner fold
     s32 m_18;  // +0x18, landlint_m2c owner fold
     Unk_main_vtable_005DF24C_Poly_1C *m_1c;  // +0x1c, landlint_m2c owner fold
+    u8 pad_20[0x8];
+    s32 m_28;  // +0x28, landlint_m2c owner fold
+    u8 pad_2C[0x4];
+    s32 m_30;  // +0x30, landlint_m2c owner fold
 };
 
 struct Unk_main_Heap;
@@ -78,7 +83,8 @@ public:
     void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
     u8 unk_27C[0x10];
     u32 m_28c;  // +0x28c, classgrow: game access sites
-    u8 unk_290[0xc];
+    u8 unk_290[0x8];
+    s32 m_298;  // +0x298, ThankYouState hands it to 003E5BFC
     u32 m_29c;  // +0x29c, classgrow: game access sites
     u8 unk_2A0[0x4];
     u8 m_2a4;  // +0x2a4, 1 fn
