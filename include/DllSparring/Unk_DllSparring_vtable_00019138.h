@@ -33,7 +33,10 @@ public:
     void * m_4;  // +0x4, 4 fn
     void * m_8;  // +0x8, 14 fn
     void * m_c;  // +0xc, 3 fn
-    void * m_10;  // +0x10, 15 fn
+    union {
+        void *m_10;  // +0x10, 15 fn
+        s32 m_10_id;  // the same word as the destructor reads it (-1 = none)
+    };
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent

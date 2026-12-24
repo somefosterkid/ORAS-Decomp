@@ -13,6 +13,14 @@ struct Unk_DllPuzzle_vtable_0000F4A8_Poly {
     virtual void vf4();
 };
 
+// the object at +0x4 (offsets only)
+struct Unk_DllPuzzle_vtable_0000F4A8_Env {
+    u8 unk_0[0x14];
+    void *m_14;  // +0x14
+    u8 unk_18[0x10];
+    void *m_28;  // +0x28
+};
+
 // module DllPuzzle; vtable of 8 slots
 // RTTI: ...::ContingencyObject
 class Unk_DllPuzzle_vtable_0000F4A8 {
@@ -25,7 +33,7 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    void * m_4;  // +0x4, 7 fn
+    Unk_DllPuzzle_vtable_0000F4A8_Env *m_4;  // +0x4, 7 fn
     u32 m_8;  // +0x8, 1 fn
     void * m_c;  // +0xc, 1 fn
     u32 m_10;  // +0x10, classgrow: game access sites

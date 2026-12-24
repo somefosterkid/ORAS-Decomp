@@ -9,7 +9,7 @@
 struct Unk_ContestRankRec {
     u8 unk_0[4];
     s32 m_4;   // +0x04, the score
-    u8 unk_8[4];
+    u32 m_8;   // +0x08, flags tested by DllContest:0x000126E8
     u8 m_c;    // +0x0c, summed by DllContest:0x000129E0
     u8 unk_d[3];
 };
