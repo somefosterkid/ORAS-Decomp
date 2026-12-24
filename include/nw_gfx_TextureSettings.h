@@ -117,7 +117,7 @@ struct ResFragmentShaderData : public ResSceneObjectData {
     ResFragmentLightingData m_FragmentLighting;                     // +0x10
     ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
     ResTextureCombinerData m_Combiners[6];  // +0x2c
-    u32 m_LightingCommand[2];               // +0xd4
+    u32 m_LightingCommand[2];               // +0xd4: [0] is register 0x104, the alpha test (0x00384CC0)
     u32 m_DC;                               // +0xdc: the combiner buffer command starts here (six words)
     u32 m_E0;
     u32 m_BufferInputs;                     // +0xe4: stages 1..4 write the combiner buffer: rgb bits 8..11, alpha 12..15

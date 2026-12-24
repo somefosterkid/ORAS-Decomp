@@ -292,7 +292,9 @@ struct RenderContext {
     ShaderUniformState *m_ShaderProgram;            // +0x08
     u8 m_Pad0C[0x13 - 0x0c];
     bool m_IsShaderProgramChanged;                  // +0x13: the parameters of the last material are not in the program
-    u8 m_Pad14[0x24 - 0x14];
+    u32 m_RenderMode;                               // +0x14: bit 0: no shader program parameters, bit 1: no shader program (0x002F4150)
+    u8 m_Pad18[0x20 - 0x18];
+    Material *m_ActiveMaterial;                     // +0x20: the material 0x002F4150 activates
     Material *m_Material;                           // +0x24: the material activated last
     u8 m_Pad28[0x40 - 0x28];
     SceneContext m_SceneContext;                    // +0x40

@@ -377,5 +377,53 @@ template <typename T> inline bool PushBackRef(AllocMoveArray<T> *array, const T 
     return ok;
 }
 
+// The append inlined whole into its caller (g6t3421: code.bin 0x0038408C word for word). It differs from ReserveRef /
+// PushBackRef in what the game shows: the capacity is read once per function, the target of the copy is named before
+// the source, the loop is a guarded for, and the capacity is stored through a reference to its word without a mask.
+template <typename T> __forceinline bool ReserveInlined(AllocMoveArray<T> *array, s32 capacity) {
+    if (array->Capacity() >= capacity) {
+        return true;
+    }
+    if (array->m_Allocator == 0 || (array->m_SizeWord & 0xC0000000) != (static_cast<u32>(ARRAY_VARIABILITY) << 30)) {
+        return false;
+    }
+    T *elements = static_cast<T *>(array->m_Allocator->Alloc(sizeof(T) * capacity, 0x20));
+    if (elements == 0) {
+        return false;
+    }
+    s32 size = 0;
+    T *to = elements;
+    T *from = array->m_Elements;
+    T *end = array->m_End;
+    if (from != end) {
+        for (; from != end; ++from, ++to) {
+            new (to) T(*from);
+        }
+        size = array->Size();
+    }
+    if (array->m_Elements != 0) {
+        array->m_Allocator->Free(array->m_Elements);
+    }
+    array->m_End = elements + size;
+    array->m_Elements = elements;
+    AllocMoveArray<T>::SetCapacityBits(array->m_SizeWord, capacity);
+    return true;
+}
+template <typename T> __forceinline bool PushBackInlined(AllocMoveArray<T> *array, const T &value) {
+    bool ok = true;
+    s32 capacity = array->Capacity();
+    if (!(capacity > array->Size())) {
+        ok = ReserveInlined(array, capacity != 0 ? capacity * 2 : 1);
+    }
+    if (ok) {
+        T *slot = array->m_End;
+        if (slot != 0) {
+            *slot = value;
+        }
+        array->m_End = array->m_End + 1;
+    }
+    return ok;
+}
+
 } }
 #endif

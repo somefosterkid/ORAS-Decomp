@@ -4,15 +4,19 @@
 
 #include "types.h"
 #include "nw_gfx_SceneNode_g6t888.h"
+#include "nw_gfx_Model_g6t888.h"
 
 // g6t996: RTTI gfl::grp::g3d::SortingMaterialIdGenerator (bases nw::gfx::IMaterialIdGenerator, nw::gfx::GfxObject).
 // Layout from its builder (code.bin 0x003841B0): vtable, the GfxObject allocator, then two allocator-first move arrays
 // of 16-byte records (both destroyed through the out-of-line array destructor sub_main_00540CB8). Names are ours.
-// one sort record: a 32-bit sort key and the material it orders (the remaining words are not read by the builder)
+// one sort record (code.bin 0x0038408C appends one per material)
 struct SortingMaterialKey {
-    u32 m_Key;        // +0x0
-    u32 m_Words[3];   // +0x4, not read by the builder
+    u32 m_Key;                         // +0x0, 0 until the materials are compared
+    nw::gfx::ResMaterialData *m_Res;   // +0x4, the material's resource
+    u32 m_Id;                          // +0x8, 0 until the identifiers are given out (name guessed)
+    nw::gfx::Material *m_Material;     // +0xc
     ~SortingMaterialKey() {}
+    static void *operator new(size_t, void *memory) throw() { return memory; }
 };
 typedef nw::ut::AllocMoveArray<SortingMaterialKey> SortingMaterialKeyArray;
 
