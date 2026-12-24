@@ -18,6 +18,7 @@ extern "C" int sub_DllContest_00006738(Unk_ContestStepTask *t)
 {
     switch (t->m_step) {
     case 0:
+    {
         const u8* kind = t->m_70;
         if (*kind != t->m_54) {
             Unk_ContestFlagMask mask(0x4c);
@@ -35,6 +36,7 @@ extern "C" int sub_DllContest_00006738(Unk_ContestStepTask *t)
         t->StartWait(10);
         t->SetStep(t->m_step + 1);
         break;
+    }
     case 1:
         if (t->m_wait.Step()) t->SetStep(2);
         break;
