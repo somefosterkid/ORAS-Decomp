@@ -76,8 +76,28 @@ struct Unk_DllUSPassage_vtable_00003520_Poly {
 };
 
 // module DllUSPassage; vtable of 14 slots
-class Unk_DllUSPassage_vtable_00003520 {
+// what the sequence's constructor gets
+struct Unk_DllUSPassage_vtable_00003520_Param {
+    u32 unk_0;
+    void *m_heap;  // +0x4
+    u32 unk_8;
+    u32 unk_C;
+    u32 m_10;  // +0x10
+};
+
+// the part of the object built before the vptr is set (not polymorphic: it sits after the vptr)
+struct Unk_DllUSPassage_vtable_00003520_Base {
+    virtual void vf0();  // slot 0
+    Unk_DllUSPassage_vtable_00003520_Base(Unk_DllUSPassage_vtable_00003520_Param *param) : m_4(param), m_c(0) {}
+    Unk_DllUSPassage_vtable_00003520_Base() {}
+    Unk_DllUSPassage_vtable_00003520_Param *m_4;  // +0x4
+    void * m_8;  // +0x8, 3 fn
+    Unk_DllUSPassage_vtable_00003520_Poly *m_c;  // +0xc, 4 fn, slots called 0x4,0xcc,0xd0,0xd4,0xe4,0xe8,0xf4,0x100,0x108
+};
+
+class Unk_DllUSPassage_vtable_00003520 : public Unk_DllUSPassage_vtable_00003520_Base {
 public:
+    Unk_DllUSPassage_vtable_00003520(Unk_DllUSPassage_vtable_00003520_Param *param);
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -92,9 +112,6 @@ public:
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
-    u8 unk_4[0x4];
-    void * m_8;  // +0x8, 3 fn
-    Unk_DllUSPassage_vtable_00003520_Poly *m_c;  // +0xc, 4 fn, slots called 0x4,0xcc,0xd0,0xd4,0xe4,0xe8,0xf4,0x100,0x108
     Unk_DllUSPassage_vtable_00003520_Poly *m_10;  // +0x10, 2 fn, slots called 0x4,0x10
     Unk_DllUSPassage_vtable_00003520_Poly *m_14;  // +0x14, 2 fn, slots called 0x4,0x10
     Unk_DllUSPassage_vtable_00003520_Poly *m_18;  // +0x18, 2 fn, slots called 0x4,0x10
@@ -105,7 +122,7 @@ public:
     f32 m_2c;  // +0x2c, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_30;  // +0x30, 3 fn
     u32 m_34;  // +0x34, 4 fn
-    f32 m_38;  // +0x38, 1 fn
+    u32 m_38;  // +0x38, 1 fn: the ctor stores an integer 0
     u32 m_3c;  // +0x3c, 2 fn
     f32 m_40;  // +0x40, 2 fn
     u8 m_44;  // +0x44, 1 fn
