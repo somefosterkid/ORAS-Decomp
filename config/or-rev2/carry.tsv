@@ -27,7 +27,7 @@ DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	22	22	2164	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	11	11	884	0	0	0	0
-DllField	3502	3501	150960	0	1	0	0
+DllField	3504	3503	151056	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	31	31	2020	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -114,7 +114,7 @@ DllTestTamada	1	1	172	0	0	0	0
 DllTestTaya	1	1	172	0	0	0	0
 DllTestTomoya	1	1	172	0	0	0	0
 DllTitle	173	173	6364	0	0	0	0
-DllTownmap	120	120	7212	0	0	0	0
+DllTownmap	121	121	7344	0	0	0	0
 DllTradeDemo	19	19	1436	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0
 DllTrainerCase	57	57	2608	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	48	48	2072	0	0	0	0
 DllWazaOboe	53	53	3308	0	0	0	0
 DllWazaOmoidashi	65	65	4784	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	10854	10850	423492	0	4	0	0
+code.bin	10860	10856	423804	0	4	0	0
