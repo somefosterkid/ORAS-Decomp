@@ -1,13 +1,13 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	36	36	5616	0	0	0	0
 DllBag	85	85	8428	0	0	0	0
-DllBattle	2879	2879	217256	0	0	0	0
+DllBattle	2880	2880	217408	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	30	30	1788	0	0	0	0
 DllBattleVideoPlayer	71	71	2732	0	0	0	0
 DllBattleVideoSave	37	37	2080	0	0	0	0
-DllBox	91	91	11476	0	0	0	0
+DllBox	92	92	12060	0	0	0	0
 DllBoxSearch	35	35	2432	0	0	0	0
 DllColosseum	34	34	4420	0	0	0	0
 DllCommWait	16	16	864	0	0	0	0
@@ -27,7 +27,7 @@ DllDialogCommon	28	28	1144	0	0	0	0
 DllEggDemo	23	23	2308	0	0	0	0
 DllEshop	44	44	920	0	0	0	0
 DllFatalErrorProc	11	11	884	0	0	0	0
-DllField	3595	3594	166328	0	1	0	0
+DllField	3596	3595	166504	0	1	0	0
 DllFieldDebug	2	2	216	0	0	0	0
 DllFieldDemo	33	33	2972	0	0	0	0
 DllFieldEventContactEncount	8	8	476	0	0	0	0
@@ -85,7 +85,7 @@ DllSkyTrip	71	71	5256	0	0	0	0
 DllSparring	191	191	9872	0	0	0	0
 DllSparringMenu	38	37	2200	0	1	0	0
 DllStartMenu	38	38	1472	0	0	0	0
-DllStatus	103	103	7504	0	0	0	0
+DllStatus	104	104	7832	0	0	0	0
 DllStrInput	24	24	3404	0	0	0	0
 DllSubScreenTutorial	27	27	1780	0	0	0	0
 DllTestAriizumi	1	1	172	0	0	0	0
@@ -144,4 +144,4 @@ DllVSDemo	49	49	2136	0	0	0	0
 DllWazaOboe	54	54	3412	0	0	0	0
 DllWazaOmoidashi	67	67	5124	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	11362	11358	487056	0	4	0	0
+code.bin	11365	11361	488148	0	4	0	0
