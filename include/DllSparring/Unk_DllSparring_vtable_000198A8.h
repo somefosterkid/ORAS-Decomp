@@ -10,7 +10,6 @@ public:
 };
 
 // owns one polymorphic object at +0xC and deletes it
-// 0xA4 bytes: the factory DllSparring:00010D54 allocates that for a derived class without members
 class Unk_DllSparring_vtable_000198A8 {
 public:
     Unk_DllSparring_vtable_000198A8();  // DllSparring:00009E68
@@ -67,7 +66,6 @@ public:
     void* m_4;
     u32 m_8;
     Unk_DllSparring_Owned* m_owned0C;
-    u8 unk_10[0x94];
 };
 
 // Inline for the derived destructors (the game's copy folds it in); the sources that

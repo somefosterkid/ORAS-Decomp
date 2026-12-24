@@ -13,7 +13,7 @@ class Unk_DllSparring_vtable_000191D8 : public Unk_DllSparring_vtable_000198A8 {
 public:
     virtual ~Unk_DllSparring_vtable_000191D8();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
-    u8 unk_A4[0x24];
+    u8 unk_A8[0x20];
     f32 m_c8;  // +0xc8, 2 fn
     f32 m_cc;  // +0xcc, 2 fn
     f32 m_d0;  // +0xd0, 2 fn
