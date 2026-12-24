@@ -108,6 +108,23 @@ struct Unk_main_0049A658_Work {
     s32 m_34;
 };
 
+// loads a single item (file id found from the item number) and builds its model and view
+// (code.bin 0x0049ADEC, 0x004A1B80)
+struct Unk_main_0049ADEC_Work {
+    u32 m_0;
+    Unk_main_0049A658_Owner *m_4;
+    Unk_main_0049A658_Sys *m_8;
+    void *m_C;
+    s16 m_10;  // item number, -1 = none
+    s16 m_12;
+    void **m_14;
+    Unk_main_0049A658_Model **m_18;
+    Unk_main_0049A658_View **m_1C;
+    u32 m_20;
+    u32 m_24;  // load state
+    s32 m_28;  // id of the file
+};
+
 // loads one item and builds its model (code.bin 0x0049CE30, 0x004A3D10)
 struct Unk_main_0049D034_Work {
     u32 m_0;
