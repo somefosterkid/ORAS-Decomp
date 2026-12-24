@@ -164,9 +164,7 @@ struct Unk_main_vtable_005DDFFC : public Unk_iface_gfl_grp_g3d_Object {
     f32 m_f8;
     f32 m_fc;
     Unk_Mtx34 m_100;  // +0x100, m_84 without its translation
-    f32 m_130;
-    f32 m_134;
-    f32 m_138;
+    Vec3 m_130;  // +0x130, the translation of the model matrix
     void* m_13c;  // +0x13C
     Unk_main_vtable_005DDF40* m_140;  // the manager it is bound to
     u32 m_144;
