@@ -6,16 +6,25 @@
 // A status-screen page state machine (DllStatus 0x3BE4/0xCC2C family). Only the offsets are the game's;
 // the names are guesses.
 
+struct Unk_DllStatus_PageItem {
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+};
+
 // The page's work data (this->m_1C).
 struct Unk_DllStatus_PageWork {
     u8 m_00[0x18];
     void* m_18;      // passed to sub_004C5278 / sub_0034B2E8
     void* m_1C;
-    u8 m_20[0x60];
+    u8 m_20[0x30];
+    Unk_DllStatus_PageItem m_50[4];
     u16 m_80[4];     // one entry per selectable item
     s32 m_88;        // current item
     s32 m_8C;
-    u8 m_90[0xC];
+    s32 m_90;
+    s32 m_94;       // the m_4 of the item chosen
+    u8 m_98[4];
     u8 m_9C;
 };
 
