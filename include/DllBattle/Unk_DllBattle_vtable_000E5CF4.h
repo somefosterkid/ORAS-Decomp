@@ -7,12 +7,8 @@
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5E8C.h"
 #include "DllBattle/Unk_DllBattle_vtable_000E5EAC.h"
+#include "DllBattle/Unk_DllBattle_WazaBuf.h"
 
-// The object at +0xf0 (destroyed by DllBattle:0x000013C0, then freed).
-class Unk_DllBattle_WazaBuf {
-public:
-    ~Unk_DllBattle_WazaBuf();
-};
 
 // btl::app::ITargetSelect (RTTI): what it adds to AppBase
 class Unk_DllBattle_ITargetSelect000E5CF4 : public Unk_DllBattle_vtable_000E5E8C {
