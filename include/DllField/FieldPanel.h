@@ -25,7 +25,9 @@ struct FieldPanel {
     FieldPanelTarget *m_20;
     u32 m_24;
     FieldPanelFlags *m_28;
-    u8 unk_2c[0x1c];
+    u8 unk_2c[0x10];
+    FieldPanelSource *m_3c;  // the source of the DllField:000B63D0 kind
+    u8 unk_40[8];
     FieldPanelSource *m_48;
     u8 unk_4c[4];
     u8 m_50;
