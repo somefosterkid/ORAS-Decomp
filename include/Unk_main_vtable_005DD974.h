@@ -15,6 +15,8 @@ public:
     virtual void vf3();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf4();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
 
+    static void operator delete(void*) {}  // empty: slot 1 only runs the destructor body
+
     u32 m_4;
     u32 m_8;
     u32 m_c;  // fieldinfer: +0xc, 4 fn (asm)

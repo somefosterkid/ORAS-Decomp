@@ -122,6 +122,8 @@ struct KgMainFace {
     f32 m_d8;  // main +0x134
     u8 unk_dc[8];
     u32 m_e4;  // main +0x140
+    u8 unk_e8[0x20];
+    f32 m_108;  // main +0x164: radians
 };
 
 class Unk_KawaigariMain {
