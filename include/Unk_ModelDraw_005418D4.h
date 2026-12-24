@@ -132,6 +132,7 @@ template <class T> __forceinline bool Unk_IsExactly_005418D4(Unk_main_vtable_005
 }
 
 template <bool kSortedOnly> struct Unk_SkinnedMesh_005418D4 : public Unk_DrawMeshes_005418D4 {
+    Unk_SkinnedMesh_005418D4() {}
     __forceinline Unk_SkinnedMesh_005418D4(Unk_main_vtable_005DBC74 *model, ResModelData *res, Unk_DrawQueue_005418D4 *queue, const Unk_DrawView_005418D4 *view, u8 force) {
         m_0 = model;
         m_4 = res;
@@ -165,6 +166,7 @@ template <bool kSortedOnly> struct Unk_SkinnedMesh_005418D4 : public Unk_DrawMes
 };
 
 template <bool kSortedOnly> struct Unk_PlainMesh_005418D4 : public Unk_DrawMeshes_005418D4 {
+    Unk_PlainMesh_005418D4() {}
     __forceinline Unk_PlainMesh_005418D4(Unk_main_vtable_005DBC74 *model, ResModelData *res, Unk_DrawQueue_005418D4 *queue, const Unk_DrawView_005418D4 *view, u8 force) {
         m_0 = model;
         m_4 = res;
