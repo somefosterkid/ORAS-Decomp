@@ -16,7 +16,7 @@ public:
         virtual ~iterator() {}
         __forceinline const T& operator*() const { return mString->at(mIndex); }
         iterator& operator++() {
-            ++mIndex;
+            mIndex = mIndex + 1;
             return *this;
         }
 
@@ -233,13 +233,14 @@ bool StringUtil::tryParseNumber(T* out, const SafeString& str, s32 radix) {
     }
     if (radix == 10) {
         return tryParseDecimal(out, it, sign);
+    } else {
+        typename IntegerInfo<T>::Unsigned value;
+        if (!tryParseDigits(&value, it, radix)) {
+            return false;
+        }
+        *out = value * sign;
+        return true;
     }
-    typename IntegerInfo<T>::Unsigned value;
-    if (!tryParseDigits(&value, it, radix)) {
-        return false;
-    }
-    *out = value * sign;
-    return true;
 }
 
 }  // namespace pead
