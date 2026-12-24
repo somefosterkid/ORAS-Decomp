@@ -6,12 +6,11 @@
 
 struct Unk_main_struct_003C4E64_24;
 struct Unk_main_struct_003C4E64_28;
-struct Unk_main_struct_003C4E64_C;
 
 struct Unk_main_struct_003C4E64 {
     u8 pad_0[0x8];
     void *m_8;
-    Unk_main_struct_003C4E64_C *m_c;
+    const u32 *m_c;                 // the script argument cursor (sub_003C4Exx read words from it)
     u8 m_10;
     u8 pad_11[0x3];
     u32 m_14;
