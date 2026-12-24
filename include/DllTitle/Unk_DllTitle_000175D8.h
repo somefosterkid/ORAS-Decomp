@@ -70,7 +70,7 @@ struct Unk_DllTitle_SequenceSetup {
 
     Unk_main_Heap *m_heap;
     void *m_4;
-    u32 m_8;
+    void *m_8;
     void *m_renderer;
     s32 m_10;
     Unk_Rec64 *m_record;
