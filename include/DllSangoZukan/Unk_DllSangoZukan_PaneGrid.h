@@ -20,7 +20,7 @@ struct Unk_DllSangoZukan_GridPane {
         m_translate.x = x;
         m_translate.y = y;
         m_translate.z = z;
-        m_flags &= ~0x30;
+        m_flags &= 0xcf;
     }
     void MoveTo(const Vec3 &at) {
         m_translate.x = at.x;
@@ -31,7 +31,7 @@ struct Unk_DllSangoZukan_GridPane {
     void SetScale(f32 x, f32 y) {
         m_scaleX = x;
         m_scaleY = y;
-        m_flags &= ~0x30;
+        m_flags &= 0xcf;
     }
 };
 
