@@ -38,7 +38,7 @@ struct Unk_DllSangoZukan_ScreenOwner000263BC {
     u8 unk_0[0x20];
     Unk_main_Heap *m_20;
     Unk_main_Heap *m_24;
-    u32 m_28;
+    void *m_28;
     u32 m_2c;
     u8 unk_30[0x20];
     Unk_ZukanLink *m_50;
