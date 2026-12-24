@@ -14,7 +14,9 @@ struct Unk_sub_003D3C3C_Map {
     s32 m_7c;
 };
 struct Unk_sub_003D3C3C_Owner : public Unk_sub_003D2D78_Owner {
-    u8 pad_64[0x10C - 0x64];
+    u8 pad_64[0xF0 - 0x64];
+    u16 m_f0;
+    u8 pad_f2[0x10C - 0xF2];
     Unk_sub_003D3C3C_Map *m_10c;
 };
 struct Unk_sub_003D3C3C_Model {
@@ -26,7 +28,8 @@ struct Unk_sub_003D3C3C_Model {
     Unk_sub_003D3C3C_Vec m_34;
     Unk_sub_003D3C3C_Vec m_40;
     u8 pad_4c[0xBC - 0x4C];
-    u8 m_bc[0x8A0 - 0xBC];
+    u8 m_bc[0xE8 - 0xBC]; // position handed to sub_main_0019C3F0
+    u8 m_e8[0x8A0 - 0xE8]; // position handed to sub_main_0019C2D0
     Unk_sub_003D3C3C_Map *m_8a0;
 };
 // the object returned by sub_0019C360
@@ -36,8 +39,15 @@ struct Unk_sub_003D3C3C_Actor {
     u8 pad_10[0x24 - 0x10];
     u8 m_24;
 };
-// 0x38-byte stack record filled by sub_main_0019C2C8 / sub_main_0019C2E8
+// 0x38-byte map position. The two derived types are the two constructors (out of line, imports of the main program:
+// the caller loads the map before it takes the record's address, which a header-inline constructor does not do).
 struct Unk_sub_003D3C3C_Record {
     u32 m_0[14];
+};
+struct Unk_sub_0019C2C8_Record : public Unk_sub_003D3C3C_Record {
+    Unk_sub_0019C2C8_Record(s32 id, Unk_sub_003D3C3C_Map *map);
+};
+struct Unk_sub_0019C2E8_Record : public Unk_sub_003D3C3C_Record {
+    Unk_sub_0019C2E8_Record(s32 id, Unk_sub_003D3C3C_Map *map);
 };
 #endif
