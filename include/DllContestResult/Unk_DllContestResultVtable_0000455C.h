@@ -2,6 +2,9 @@
 #include "types.h"
 
 // Contest result screen class (vtable 0x455C). Only the offsets are the game's; names are guesses.
+struct Unk_ContestResultContext;
+struct Unk_ContestResultScores;
+
 struct Unk_DllContestResultActor {
     virtual void vf0();
     virtual void vf1();
@@ -72,7 +75,9 @@ struct Unk_DllContestResultActor {
     virtual void vf66();  // slot 66 (slotsig g6t956: game call sites)
     virtual void vf67();  // slot 67 (slotsig g6t956: game call sites)
     virtual void vf68(s32 a1, s32 a2);  // slot 68 (slotsig g6t956: game call sites)
-    u8 unk_4[0x178];
+    u8 unk_4[0xb8];
+    s32 m_bc;  // +0xbc, kept with the actor when the ranks are shuffled
+    u8 unk_c0[0xbc];
     u8 m_type;
 };
 
@@ -194,7 +199,7 @@ struct Unk_DllContestResultVtable_0000455C {
     u8 unk_882[0x6];
     u32 m_888;  // +0x888, classgrow: game access sites
     u8 unk_88C[0x420];
-    void *m_cac;  // +0xcac, classgrow: game access sites
+    Unk_ContestResultContext *m_cac;  // +0xcac
     u8 unk_CB0[0x10];
     u32 m_cc0;  // +0xcc0, classgrow: game access sites
     u32 m_cc4;  // +0xcc4, classgrow: game access sites
@@ -209,15 +214,9 @@ struct Unk_DllContestResultVtable_0000455C {
     void *m_ce4;  // fieldinfer: +0xce4, 3 fn (asm)
     void *m_ce8;  // fieldinfer: +0xce8, 3 fn (asm)
     u32 m_cec;  // +0xcec, classgrow: game access sites
-    u8 m_cf0;  // +0xcf0, classgrow: game access sites
-    u8 m_cf1;  // +0xcf1, classgrow: game access sites
-    u8 m_cf2;  // +0xcf2, classgrow: game access sites
-    u8 m_cf3;  // +0xcf3, classgrow: game access sites
-    u8 m_cf4;  // +0xcf4, classgrow: game access sites
-    u8 m_cf5;  // +0xcf5, classgrow: game access sites
-    u8 m_cf6;  // +0xcf6, classgrow: game access sites
-    u8 m_cf7;  // +0xcf7, classgrow: game access sites
-    void *m_cf8;  // fieldinfer: +0xcf8, 4 fn (asm)
+    u8 m_cf0[4];  // +0xcf0, contestant index by rank
+    u8 m_cf4[4];  // +0xcf4, entry id by slot
+    Unk_ContestResultScores *m_cf8;  // +0xcf8
     u8 unk_CFC[0x30];
     u8 m_d2c;  // fieldinfer: +0xd2c, 1 fn (asm)
     u8 unk_D2D[0x3];

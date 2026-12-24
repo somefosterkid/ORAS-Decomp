@@ -8,12 +8,30 @@
 // Scores of the four contestants, two categories.
 struct Unk_ContestResultMon;  // a contestant's Pokemon
 
+// First score of one contestant.
+struct Unk_ContestResultPoint {
+    u32 m_0;
+    u32 m_4;
+};
+
+struct Unk_ContestResultEntry {
+    u8 m_0;  // kind + 1
+    u8 m_1;
+    u8 pad_2[10];
+};
+
 struct Unk_ContestResultScores {
-    u8 pad_0[0x30];
+    u8 pad_0[4];
+    u8 m_4;  // mode
+    u8 pad_5[0xb];
+    Unk_ContestResultPoint m_10[4];
     Unk_ContestResultMon* m_30[4];
-    u8 pad_40[0x78 - 0x40];
+    Unk_ContestResultEntry m_40[4];
+    u8 pad_70[8];
     s32 m_78[4];
-    s32 m_88[4];
+    u32 m_88[4];
+    u8 pad_98[4];
+    u8 m_9c[4];  // rank by contestant index
 };
 
 // Per rank timing record; m_8 - first m_4 is the length of the rank's gauge.
@@ -34,13 +52,12 @@ struct Unk_ContestResultData {
     f32 m_d30;
 };
 
-struct Unk_ContestResultEntry {
-    u8 m_0;  // kind + 1
-    u8 pad_1[11];
-};
+class Unk_main_vtable_005DDA20;
 
 struct Unk_ContestResultEntries {
-    u8 pad_0[0x41];
+    u8 pad_0[8];
+    Unk_main_vtable_005DDA20* m_8;  // random source
+    u8 pad_c[0x41 - 0xc];
     Unk_ContestResultEntry m_41[4];
 };
 
