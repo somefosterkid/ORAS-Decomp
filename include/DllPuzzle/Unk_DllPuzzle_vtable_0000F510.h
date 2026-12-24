@@ -20,7 +20,11 @@ public:
     Unk_DllPuzzle_vtable_0000F510_Poly *m_10;  // +0x10, 1 fn, slots called 0x4
     u8 unk_14[0x14];
     Unk_DllPuzzle_vtable_0000F510_Poly *m_28;  // +0x28, 1 fn, slots called 0x4
+    u8 unk_2c[0x4];
+    Unk_DllPuzzle_vtable_0000F510_Poly *m_30[2];  // +0x30
+    Unk_DllPuzzle_vtable_0000F510_Poly *m_38[2];  // +0x38
+    Unk_DllPuzzle_vtable_0000F510_Poly *m_40[1];  // +0x40
 };
 
-// 32-bit layout: at least 0x2c bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x44 bytes (highest member seen); allocation sites disagree or are absent
 #endif
