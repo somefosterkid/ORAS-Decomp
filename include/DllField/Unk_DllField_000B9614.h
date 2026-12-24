@@ -4,16 +4,17 @@
 #include <string.h>
 #include "types.h"
 #include "main/Vec2.h"
+#include "Unk_PssTimedAction.h"
 
 // The types DllField 0x000B9614 works on (names unknown; offsets are the game's).
 struct Unk_000C3168_Src;
 
 struct Unk_DllField_000B9614_Camera {
-    virtual void vf0();
+    virtual Unk_PssVec vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual u32 vf4();
     virtual void vf5();
     virtual void vf6();
     virtual bool vf7();

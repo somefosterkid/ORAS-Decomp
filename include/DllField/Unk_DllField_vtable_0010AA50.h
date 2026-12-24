@@ -6,6 +6,7 @@
 class Unk_DllField_vtable_0010AA50;
 #include "proto/f_DllField_000708C4.h"
 #include "Unk_Key16_0016BD7C.h"
+#include "MathTypes.h"
 
 // Member at +0x8 with a real destructor (code.bin:003A5E9C, empty); layout unknown past 8 bytes.
 struct Unk_DllField_AA50Member08 {
@@ -16,7 +17,7 @@ struct Unk_DllField_AA50Member08 {
 
 // request record at m_28 of the base (0x38 bytes, cleared then filled by the sub-process setup)
 struct Unk_DllField_AA50Req {
-    u32 m_00;
+    f32 m_00;
     u32 m_04;
     u32 m_08;
     u32 m_0c;
