@@ -156,7 +156,7 @@ public:
     // g6t888: Reserve / Resize for an element class with its own placement new (code.bin 0x00307DE0): elements are
     // copy-constructed (moved) into the new storage; shrinking destroys the cut elements, growing default-constructs
     bool ReserveObjects(s32 capacity) {
-        if (Capacity() >= capacity) {
+        if (!(capacity > Capacity())) {
             return true;
         }
         if (m_Allocator == 0 || (m_SizeWord & 0xC0000000) != (static_cast<u32>(ARRAY_VARIABILITY) << 30)) {
@@ -166,18 +166,17 @@ public:
         if (elements == 0) {
             return false;
         }
-        T *to = elements;
-        T *end = m_End;
-        for (T *from = m_Elements; from != end; ++from, ++to) {
-            new (to) T(*from);
+        s32 size = 0;
+        if (m_Elements != m_End) {
+            MoveRange(m_Elements, m_End, elements);
+            size = Size();
         }
-        s32 size = Size();
         if (m_Elements != 0) {
             m_Allocator->Free(m_Elements);
         }
         m_Elements = elements;
         m_End = elements + size;
-        m_SizeWord = (m_SizeWord & 0xC0000000) | capacity;
+        SetCapacityBits(m_SizeWord, capacity);
         return true;
     }
     void ResizeObjects(s32 count) {
@@ -192,11 +191,26 @@ public:
             if (!ReserveObjects(count)) {
                 count = Capacity();
             }
-            for (s32 i = Size(); i < count; i++) {
-                new (&m_Elements[i]) T();
+            s32 i = Size();
+            if (count > i) {
+                do {
+                    new (&m_Elements[i]) T();
+                    i++;
+                } while (i < count);
             }
         }
         m_End = m_Elements + count;
+    }
+    static void MoveRange(T *from, T *end, T *to) {
+        do {
+            new (to) T(*from);
+            ++from;
+            ++to;
+        } while (from != end);
+    }
+    // write the capacity into the shared word, keeping the kind bits
+    static void SetCapacityBits(u32 &word, s32 capacity) {
+        word = (word & 0xC0000000) | capacity;
     }
     // append, doubling the capacity when full; false when the array cannot grow
     bool PushBack(T value) {
