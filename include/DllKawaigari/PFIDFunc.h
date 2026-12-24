@@ -33,18 +33,26 @@ struct PfidMode {
     s16 m_2;
 };
 
+struct PfidPoint {
+    s16 x;
+    s16 y;
+};
+
+// One detected face (0x0000B398: bit 3 of the flags = the rectangle is valid, bit 4 = the eye points are)
 struct PfidFace {
-    s16 m_0[11];
+    u16 flags;
+    s16 m_2;
+    s16 m_4;
+    s16 left;            // +0x6
+    s16 right;           // +0x8
+    s16 top;             // +0xa
+    s16 bottom;          // +0xc
+    PfidPoint eye[2];    // +0xe
 };
 
 struct PfidDetectResult {
     s16 num;
     PfidFace face[20];
-};
-
-struct PfidPoint {
-    s16 x;
-    s16 y;
 };
 
 struct PfidPointS32 {
