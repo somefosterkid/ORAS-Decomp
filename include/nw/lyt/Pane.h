@@ -83,8 +83,7 @@ struct Pane : PaneNode { // links at +0x04
         u32 m_nameTag;    // the first word, as the ByTag lookups compare it
     };
 
-    virtual void Slot00();
-    virtual void Slot04();
+    virtual ~Pane();                                                  // slots 0, 1 (D1 0x00323038)
     virtual const ut::RuntimeTypeInfo* GetRuntimeTypeInfo() const;    // +0x08
     virtual void Slot0C();
     virtual void Slot10();
