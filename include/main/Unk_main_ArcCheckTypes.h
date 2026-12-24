@@ -7,14 +7,7 @@
 #include "main/Unk_main_EventRequest.h"
 #include "Unk_main_vtable_005DCC20.h"
 #include "Unk_main_vtable_005DF984.h"
-
-struct Unk_main_ExtArcInfo {
-    u8 unk_00[0x468];
-    u32 m_468;
-};
-struct Unk_main_ExtArc {
-    Unk_main_ExtArcInfo *m_00;
-};
+#include "main/Unk_main_ExtArc.h"
 
 extern "C" Unk_main_ExtArc *sub_main_0010E090(Unk_main_EventContext *ctx);
 extern "C" void *sub_main_0010E080(Unk_main_EventContext *ctx);
