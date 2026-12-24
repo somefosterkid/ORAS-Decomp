@@ -3,8 +3,10 @@
 
 #include "types.h"
 
+
 class Unk_main_vtable_005DD22C {
 public:
+    Unk_main_vtable_005DD22C(void *source, u32 count);   // code.bin 0x0034FF20
     virtual ~Unk_main_vtable_005DD22C();
 
     void *m_handle;  // +0x4

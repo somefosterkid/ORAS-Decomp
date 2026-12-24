@@ -14,11 +14,30 @@ struct Unk_SlotSource_003988C8 {
     Unk_SlotColor_003988C8 m_colors[6];
     u8 m_unk3C[0x154 - 0x3c];
 };
+struct Unk_SlotEntry_003988C8 {   // 8 bytes
+    u32 m_flags;            // 4: m_value was set
+    u8 m_unk4[2];
+    u8 m_value;             // +0x6
+    u8 m_unk7;
+};
+struct Unk_SlotRow_003988C8 {     // 0x24 bytes
+    u32 m_unk0[2];
+    Unk_SlotEntry_003988C8 m_entries[3];
+    u32 m_unk20;
+
+    void SetEntry(s32 entry, u8 value) {
+        m_entries[entry].m_value = value;
+        m_entries[entry].m_flags |= 4;
+    }
+};
 struct Unk_SlotState_003988C8 {
-    u8 m_unk0[0x118];
+    Unk_SlotRow_003988C8 m_rows[7];
+    u8 m_unkFC[0x118 - 0xfc];
     s32 m_slots[6];
     Unk_SlotColor_003988C8 m_colors[6];
     u8 m_unk148[0x174 - 0x148];
+
+    void SetEntry(s32 row, s32 entry, u8 value) { m_rows[row].SetEntry(entry, value); }
 };
 struct Unk_SlotColors_003988C8 {
     u8 m_unk0[0x30];
