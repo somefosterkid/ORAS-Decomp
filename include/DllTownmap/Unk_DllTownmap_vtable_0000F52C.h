@@ -9,6 +9,12 @@
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F150.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F518.h"
+#include "main/Unk_main_PlainOwners.h"
+
+// what +0x94 owns: finalized by sub_00347608, then deleted through slot 1
+struct Unk_DllTownmap_vtable_0000F52C_View94 {
+    virtual ~Unk_DllTownmap_vtable_0000F52C_View94();  // slots 0,1
+};
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F52C_Poly {
@@ -56,9 +62,9 @@ public:
     Unk_DllTownmap_view_00005394_HeapOwner *m_88;  // +0x88
     u32 m_8c;  // +0x8c, 1 fn
     u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
-    Unk_DllTownmap_vtable_0000F52C_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
-    void * m_98;  // +0x98, 4 fn
-    void * m_9c;  // +0x9c, 2 fn
+    Unk_DllTownmap_vtable_0000F52C_View94 *m_94;  // +0x94
+    Unk_main_sub_0035C558 *m_98;  // +0x98
+    Unk_main_sub_00366324 *m_9c;  // +0x9c
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn

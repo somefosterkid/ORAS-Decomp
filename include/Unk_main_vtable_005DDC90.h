@@ -21,9 +21,11 @@ struct Unk_main_vtable_005DB6A0_Description {
     s32 m_c;
 };
 
-// helper type of members only known by the vtable slots called through them (offsets only)
+// what the destructor knows of the three contexts: a virtual destructor in slot 0 and, at +4, the allocator that
+// gets the memory back
 struct Unk_main_vtable_005DDC90_Poly {
-    virtual void vf0(u32 a1);
+    virtual ~Unk_main_vtable_005DDC90_Poly();
+    nw::os::IAllocator *m_4;
 };
 
 // module code.bin; vtable of 2 slots
@@ -36,8 +38,7 @@ public:
     // 0x00382794: builds the three contexts from a settings record
     Unk_main_vtable_005DDC90(nw::os::IAllocator *allocator, const Unk_main_Build_003904B8_Rec *rec);
     Unk_main_vtable_005DDC90();  // ctorgen g6t1011: code.bin:00382A4C (stores the vptr, in no vtable slot)
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_main_vtable_005DDC90();  // slots 0,1
     u32 m_4;
     s32 m_8;
     // each context twice: as built, and as the release code (0x00382A4C) calls it

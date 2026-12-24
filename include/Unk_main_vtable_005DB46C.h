@@ -30,4 +30,10 @@ public:
     nw::ut::AllocMoveArray<Unk_main_vtable_005DB46C *> m_10;  // +0x10
 };
 
+// Inline for the derived destructors (the game's copy folds it in); the source that emits the out-of-line D0/D1
+// defines UNK_MAIN_005DB46C_DTOR_OUT_OF_LINE and writes it itself.
+#ifndef UNK_MAIN_005DB46C_DTOR_OUT_OF_LINE
+inline Unk_main_vtable_005DB46C::~Unk_main_vtable_005DB46C() {}
+#endif
+
 #endif
