@@ -1,3 +1,4 @@
+//@flags: fpreg
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F1A4.h"
 
 //! DllTownmap:0x00002E70 _ZN30Unk_DllTownmap_vtable_0000F1A410f_00002E70Ej
