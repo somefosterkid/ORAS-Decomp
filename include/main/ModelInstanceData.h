@@ -155,13 +155,16 @@ struct ModelMaterialParams {
     u8 m_unk00[0x94];
     ModelTextureCoord m_coords[3];  // +0x94
     __forceinline void SetCoord(s32 unit, const ModelTextureCoord &coord) { m_coords[unit] = coord; }
-    __forceinline void SetScale(s32 unit, const nw::lyt::Vec2 &scale) {
-        m_coords[unit].m_scale.x = scale.x;
-        m_coords[unit].m_scale.y = scale.y;
-    }
+    __forceinline void SetScale(s32 unit, const nw::lyt::Vec2 &scale) { CopyVec2(m_coords[unit].m_scale, scale); }
     __forceinline void SetTranslation(s32 unit, const nw::lyt::Vec2 &translation) {
-        m_coords[unit].m_translation.x = translation.x;
-        m_coords[unit].m_translation.y = translation.y;
+        CopyVec2(m_coords[unit].m_translation, translation);
+    }
+    // both members are read before either is written (the game copies them with vldmia / vstmia)
+    static __forceinline void CopyVec2(nw::lyt::Vec2 &d, const nw::lyt::Vec2 &s) {
+        f32 x = s.x;
+        f32 y = s.y;
+        d.x = x;
+        d.y = y;
     }
 };
 
@@ -177,6 +180,10 @@ struct ModelMaterialState {
     ModelMaterialParams m_params;  // +0x54
     ModelColorBits m_borderColors[3];  // +0x130
     u8 m_unk13C[0x18];
+    __forceinline void SetScale(s32 unit, const nw::lyt::Vec2 &scale) { m_params.SetScale(unit, scale); }
+    __forceinline void SetTranslation(s32 unit, const nw::lyt::Vec2 &translation) {
+        m_params.SetTranslation(unit, translation);
+    }
 };
 
 // the textures of a material and which of them are set, one byte each
