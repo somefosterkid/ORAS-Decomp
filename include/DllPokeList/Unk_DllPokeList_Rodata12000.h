@@ -15,7 +15,11 @@ struct Unk_DllPokeList_Rodata12000 {
     Unk_DllPokeList_ListParam m_150;    // 0x2FB8
     u8 m_170[0x100];
     Unk_DllPokeList_ListParam m_270;    // 0x5314
-    u8 m_290[0xa0];
+    Unk_DllPokeList_ListParam m_290;    // 0x493C
+    Unk_DllPokeList_ListParam m_2b0;    // 0x493C
+    Unk_DllPokeList_ListParam m_2d0;    // 0xB174
+    Unk_DllPokeList_ListParam m_2f0;    // 0xAA28
+    Unk_DllPokeList_ListParam m_310;    // 0xAA28
     Unk_DllPokeList_ListParam m_330;
     Unk_DllPokeList_ListParam m_350;
 };
