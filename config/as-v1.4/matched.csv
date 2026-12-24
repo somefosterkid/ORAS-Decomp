@@ -10940,6 +10940,7 @@ DllBag:0x00010EF8,sub_DllBag_00010EF8,src/DllBag/landlint/DllBag_00010EF8.cpp,d1
 DllBag:0x00011388,sub_DllBag_00011388,src/DllBag/landlint/DllBag_00011388.cpp,2ab5e9bb9b5cf296
 DllBag:0x00011758,sub_DllBag_00011758,src/DllBag/landlint/DllBag_00011758.cpp,f64838bf5ac3ea68
 DllBag:0x00011794,sub_DllBag_00011794,src/DllBag/landlint/fpreg/DllBag_00011794.cpp,bd5161c609ca8654
+DllBag:0x0001179C,sub_DllBag_0001179C,src/DllBag/landlint/DllBag_0001179C.cpp,7330806d7c124db4
 DllBag:0x00011D64,Unk_DllBag_vtable_00015C68::~Unk_DllBag_vtable_00015C68@D0,src/DllBag/Unk_DllBag_vtable_00015C68.cpp,c99ba813ba0a18dc
 DllBag:0x00011D98,_ZN26Unk_DllBag_vtable_00015C68D1Ev,src/DllBag/landlint/DllBag_00011D98.cpp,0329511635bc6427
 DllBag:0x000124D8,f_DllBag_000124D8,src/DllBag/upstream/SwitchSteps.cpp,de3f21cae76eeac5
@@ -20004,6 +20005,7 @@ DllKawaigari:0x00040478,f_DllKawaigari_00040478,src/DllKawaigari/unsorted/f_DllK
 DllKawaigari:0x000404B8,f_DllKawaigari_000404B8,src/DllKawaigari/unsorted/f_DllKawaigari_000404B8.cpp,4e05a2f1a54a5b41
 DllKawaigari:0x0004053C,sub_DllKawaigari_0004053C,src/DllKawaigari/landlint/DllKawaigari_0004053C.cpp,8faeaddb3d38fce0
 DllKawaigari:0x000406E4,f_DllKawaigari_000406E4,src/DllKawaigari/generated/tiny_000.cpp,fa182ee4edb86fc6
+DllKawaigari:0x000407B0,sub_DllKawaigari_000407B0,src/DllKawaigari/landlint/fpreg/DllKawaigari_000407B0.cpp,c4371a398c998fab
 DllKawaigari:0x00040858,sub_DllKawaigari_00040858,src/DllKawaigari/autoport/DllKawaigari_00040858.cpp,ced7212562cd4fbf
 DllKawaigari:0x00040C78,f_DllKawaigari_00040C78,src/DllKawaigari/unsorted/f_DllKawaigari_00040C78.cpp,508ad93f3db9a118
 DllKawaigari:0x00040CBC,f_DllKawaigari_00040CBC,src/DllKawaigari/unsorted/f_DllKawaigari_00040CBC.cpp,5c85a7672883e9a2
