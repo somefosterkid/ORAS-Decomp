@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "DllTitle/Unk_DllTitle_vtable_0001F258.h"
 
 
 // module DllTitle; vtable of 11 slots
@@ -21,9 +22,9 @@ public:
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
-    u8 unk_50[0x4];
-    void * m_54;  // +0x54, 1 fn
-    u8 unk_28[0x30];  // typeinfer: highest offset the code touches
+    u8 unk_20[0x18];
+    Unk_DllTitle_vtable_0001F258 m_38;  // +0x38: the movie view (its destructor is inlined)
+    u8 unk_88[0x4];
 };
 
 // 32-bit layout: at least 0x58 bytes (highest member seen); allocation sites disagree or are absent

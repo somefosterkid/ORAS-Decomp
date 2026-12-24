@@ -2,6 +2,7 @@
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E4EA0_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DD490.h"
 
 class Unk_DllBattle_vtable_000E5084;
 
@@ -11,8 +12,7 @@ class Unk_DllBattle_vtable_000E5084;
 // Polymorphic helper object reached through members of Unk_DllBattle_vtable_000E4EA0: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
 struct Unk_DllBattle_vtable_000E4EA0_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllBattle_vtable_000E4EA0_Poly();  // slots 0,1
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -41,11 +41,8 @@ public:
     Unk_DllBattle_vtable_000E5084 *m_10;  // +0x10, 2 fn, slots called: 0x8
     u8 m_14;  // +0x14, 1 fn
     u8 m_15;  // +0x15, 1 fn
-    u8 unk_16[0x6];
-    void *m_1c;  // +0x1c, the heap the scene is allocated on
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0x8];
+    u8 unk_16[0x2];
+    Unk_main_vtable_005DD490 m_heap;  // +0x18: the heap the scene is allocated on (m_heap.field_4)
     u32 m_30;  // +0x30, 1 fn
     u8 unk_34[0x4];
     u32 m_38;  // +0x38, 3 fn

@@ -9,8 +9,7 @@
 // Polymorphic helper object reached through members of Unk_DllTitle_vtable_0001F258: only the slot offsets seen called are known
 // (members typed with it are assumed to share one base class).
 struct Unk_DllTitle_vtable_0001F258_Poly {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllTitle_vtable_0001F258_Poly();  // slots 0,1
     virtual void vf2();
 };
 
