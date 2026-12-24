@@ -90,8 +90,24 @@ Unk_DrawModels_005418D4 sub_main_005789C8(Unk_main_vtable_005DBC74 **begin, Unk_
                                            Unk_DrawModels_005418D4 visitor);
 }
 
+struct Unk_MeshRange_005418D4 {
+    nw::gfx::ResPtr<nw::gfx::ResMeshData> *m_Begin;
+    nw::gfx::ResPtr<nw::gfx::ResMeshData> *m_End;
+};
+
 namespace Unk_ModelDrawNs_005418D4 {
 using namespace nw::gfx;
+
+__forceinline Unk_MeshRange_005418D4 GetMeshes(Unk_main_vtable_005DBC74 *model, ResModelData *res) {
+    Unk_MeshRange_005418D4 r;
+    r.m_Begin = static_cast<ResPtr<ResMeshData> *>(model->m_170);
+    r.m_End = model->m_MeshesEnd;
+    if (r.m_Begin == r.m_End) {
+        r.m_Begin = ResOffset<ResPtr<ResMeshData> >(&res->m_MeshesOffset);
+        r.m_End = r.m_Begin + res->m_MeshesCount;
+    }
+    return r;
+}
 
 __forceinline void GetMeshes(Unk_main_vtable_005DBC74 *model, ResModelData *res, ResPtr<ResMeshData> *&begin, ResPtr<ResMeshData> *&end) {
     begin = static_cast<ResPtr<ResMeshData> *>(model->m_170);
@@ -116,6 +132,14 @@ template <class T> __forceinline bool Unk_IsExactly_005418D4(Unk_main_vtable_005
 }
 
 template <bool kSortedOnly> struct Unk_SkinnedMesh_005418D4 : public Unk_DrawMeshes_005418D4 {
+    Unk_SkinnedMesh_005418D4() {}
+    __forceinline Unk_SkinnedMesh_005418D4(Unk_main_vtable_005DBC74 *model, ResModelData *res, Unk_DrawQueue_005418D4 *queue, const Unk_DrawView_005418D4 *view, u8 force) {
+        m_0 = model;
+        m_4 = res;
+        m_8 = queue;
+        m_C = view;
+        m_10 = force;
+    }
     __forceinline void operator()(ResPtr<ResMeshData> &entry) {
         ResMeshData *mesh = entry.Get();
         if (sub_main_00313158(m_0, mesh)) {
@@ -142,6 +166,14 @@ template <bool kSortedOnly> struct Unk_SkinnedMesh_005418D4 : public Unk_DrawMes
 };
 
 template <bool kSortedOnly> struct Unk_PlainMesh_005418D4 : public Unk_DrawMeshes_005418D4 {
+    Unk_PlainMesh_005418D4() {}
+    __forceinline Unk_PlainMesh_005418D4(Unk_main_vtable_005DBC74 *model, ResModelData *res, Unk_DrawQueue_005418D4 *queue, const Unk_DrawView_005418D4 *view, u8 force) {
+        m_0 = model;
+        m_4 = res;
+        m_8 = queue;
+        m_C = view;
+        m_10 = force;
+    }
     __forceinline void operator()(ResPtr<ResMeshData> &entry) {
         ResMeshData *mesh = entry.Get();
         if (sub_main_00313158(m_0, mesh)) {
@@ -153,6 +185,12 @@ template <bool kSortedOnly> struct Unk_PlainMesh_005418D4 : public Unk_DrawMeshe
     }
 };
 
+
+template <class F> __forceinline void Unk_Each_005418D4(ResPtr<ResMeshData> *begin, ResPtr<ResMeshData> *end, F meshes) {
+    for (ResPtr<ResMeshData> *last = end; begin != last; ++begin) {
+        meshes(*begin);
+    }
+}
 
 template <bool kSortedOnly> struct Unk_Models_005418D4 : public Unk_DrawModels_005418D4 {
     Unk_Models_005418D4(Unk_DrawOwner_005418D4 *owner, Unk_DrawUpdate_005418D4 *update, Unk_DrawQueue_005418D4 *queue,
@@ -171,37 +209,23 @@ template <bool kSortedOnly> struct Unk_Models_005418D4 : public Unk_DrawModels_0
                 sub_main_004B4248(m_0, skinned->m_220, m_4, m_C);
             }
             sub_main_00145214(model, m_C->m_148, nw::ut::CheckFlag<u32>(skinned->m_220->m_8->m_28, 1));
-            Unk_SkinnedMesh_005418D4<kSortedOnly> meshes;
-            meshes.m_0 = skinned;
-            meshes.m_4 = static_cast<ResModelData *>(skinned->m_8);
-            meshes.m_8 = m_8;
-            meshes.m_C = m_C;
-            meshes.m_10 = m_10.m_0 | model->m_1f4;
-            ResPtr<ResMeshData> *begin;
-            ResPtr<ResMeshData> *end;
-            GetMeshes(skinned, meshes.m_4, begin, end);
-            for (; begin != end; ++begin) {
-                meshes(*begin);
-            }
+            Unk_MeshRange_005418D4 r = GetMeshes(skinned, static_cast<ResModelData *>(skinned->m_8));
+            Unk_Each_005418D4(r.m_Begin, r.m_End, Unk_SkinnedMesh_005418D4<kSortedOnly>(skinned, static_cast<ResModelData *>(skinned->m_8), m_8, m_C, m_10.m_0 | static_cast<u8>(model->m_1f4)));
         } else {
             sub_main_00145214(model, m_C->m_148, false);
             u8 force = Unk_IsExactly_005418D4<Unk_main_vtable_005DB604>(model) ? m_10.m_1 : m_10.m_0;
-            Unk_PlainMesh_005418D4<kSortedOnly> meshes;
-            meshes.m_0 = model;
-            meshes.m_4 = static_cast<ResModelData *>(model->m_8);
-            meshes.m_8 = m_8;
-            meshes.m_C = m_C;
-            meshes.m_10 = force | model->m_1f4;
-            ResPtr<ResMeshData> *begin;
-            ResPtr<ResMeshData> *end;
-            GetMeshes(model, meshes.m_4, begin, end);
-            for (; begin != end; ++begin) {
-                meshes(*begin);
-            }
+            Unk_MeshRange_005418D4 r = GetMeshes(model, static_cast<ResModelData *>(model->m_8));
+            Unk_Each_005418D4(r.m_Begin, r.m_End, Unk_PlainMesh_005418D4<kSortedOnly>(model, static_cast<ResModelData *>(model->m_8), m_8, m_C, force | static_cast<u8>(model->m_1f4)));
         }
     }
 };
 
 
+template <class F> __forceinline F Unk_ForEachModel_005418D4(Unk_main_vtable_005DBC74 **it, Unk_main_vtable_005DBC74 **end, F f) {
+    for (; it != end; ++it) {
+        f(*it);
+    }
+    return f;
+}
 }  // namespace Unk_ModelDrawNs_005418D4
 #endif
