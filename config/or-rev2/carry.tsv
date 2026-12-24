@@ -1,7 +1,7 @@
 module	v14_matched	match	match_bytes	match?	differ	error	hack
 DllBackGround	33	33	4188	0	0	0	0
 DllBag	81	81	7592	0	0	0	0
-DllBattle	2788	2788	198508	0	0	0	0
+DllBattle	2789	2789	198872	0	0	0	0
 DllBattleHouseConnect	31	31	1056	0	0	0	0
 DllBattleMatch	579	579	22436	0	0	0	0
 DllBattlePartySelect	30	30	1788	0	0	0	0
@@ -60,7 +60,7 @@ DllPhotoSaver	3	3	360	0	0	0	0
 DllPhotoSaverSecretBase	45	45	2388	0	0	0	0
 DllPhotoViewer	53	53	2560	0	0	0	0
 DllPoke3Select	49	49	2660	0	0	0	0
-DllPokeList	122	122	8376	0	0	0	0
+DllPokeList	123	123	8516	0	0	0	0
 DllPokeViewer	1	1	172	0	0	0	0
 DllPorocCase	109	109	5624	0	0	0	0
 DllPssAssistPower	49	49	2752	0	0	0	0
@@ -77,7 +77,7 @@ DllRandomTrade	38	38	1292	0	0	0	0
 DllReport	39	39	2408	0	0	0	0
 DllSangoIntro	51	51	3032	0	0	0	0
 DllSangoStaffroll	42	42	2132	0	0	0	0
-DllSangoZukan	288	288	19456	0	0	0	0
+DllSangoZukan	289	289	19616	0	0	0	0
 DllSecretBaseQR	58	58	1976	0	0	0	0
 DllSequence	732	732	22916	0	0	0	0
 DllShinkaDemo	24	24	2260	0	0	0	0
@@ -138,10 +138,10 @@ DllUSMirror	15	15	292	0	0	0	0
 DllUSPassage	39	39	1136	0	0	0	0
 DllUSPokecen	15	15	736	0	0	0	0
 DllUSR113	11	11	280	0	0	0	0
-DllUSSecretBase	321	321	15700	0	0	0	0
+DllUSSecretBase	322	322	15792	0	0	0	0
 DllUSShrine	15	15	588	0	0	0	0
 DllVSDemo	48	48	2072	0	0	0	0
 DllWazaOboe	53	53	3308	0	0	0	0
 DllWazaOmoidashi	65	65	4784	0	0	0	0
 DllZkUtil	2	2	216	0	0	0	0
-code.bin	10841	10837	420516	0	4	0	0
+code.bin	10845	10841	421380	0	4	0	0
