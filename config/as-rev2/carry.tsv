@@ -48,7 +48,7 @@ DllGameSync	52	52	1696	0	0	0	0
 DllGift	53	53	1408	0	0	0	0
 DllGts	319	319	12060	0	0	0	0
 DllHeading	58	58	6736	0	0	0	0
-DllHologramMail	193	193	8844	0	0	0	0
+DllHologramMail	199	199	10756	0	0	0	0
 DllKawaigari	248	248	128440	0	0	0	0
 DllKawaigariArrange	29	29	3580	0	0	0	0
 DllLangSelect	16	16	1140	0	0	0	0
@@ -114,7 +114,7 @@ DllTestTamada	1	1	172	0	0	0	0
 DllTestTaya	1	1	172	0	0	0	0
 DllTestTomoya	1	1	172	0	0	0	0
 DllTitle	180	180	6976	0	0	0	0
-DllTownmap	125	125	7700	0	0	0	0
+DllTownmap	127	127	8244	0	0	0	0
 DllTradeDemo	19	19	1436	0	0	0	0
 DllTradelist	48	48	1876	0	0	0	0
 DllTrainerCase	62	62	3292	0	0	0	0
