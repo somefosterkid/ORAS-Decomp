@@ -12,13 +12,23 @@
 
 class Unk_DllField_vtable_00107604;
 
+// objects the destructor releases: only the slot called is known
+struct Unk_main_vtable_005DCFC0_Release3 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_main_vtable_005DCFC0_Owned {
+    virtual ~Unk_main_vtable_005DCFC0_Owned();
+};
+
 struct Unk_main_vtable_005DCFC0 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
     virtual ~Unk_main_vtable_005DCFC0();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual u32 vf5();
-    virtual void vf6();
+    // slots 5,6 are the destructor
     virtual bool vf7();
     virtual void vf8();
     virtual void vf9();
@@ -27,8 +37,8 @@ struct Unk_main_vtable_005DCFC0 : public Unk_main_vtable_005DCCE8, public Unk_if
     virtual void vf12(u32 a1);
     virtual void vf13(u32 a1);
     u8 unk_78[0x4];
-    void* m_7c;   // +0x7c [ldr,str]
-    void *m_80;   // +0x80 [ldr,str]  // fieldinfer: was u32, 2 fn (asm)
+    Unk_main_vtable_005DCFC0_Release3 *m_7c;   // +0x7c [ldr,str]
+    Unk_main_vtable_005DCFC0_Owned *m_80;   // +0x80 [ldr,str]  // fieldinfer: was u32, 2 fn (asm)
     void* m_84;   // +0x84 [ldr]
     Unk_DllField_vtable_00107604 *m_88;   // +0x88 [ldr]  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8c;   // +0x8c [ldr,str]

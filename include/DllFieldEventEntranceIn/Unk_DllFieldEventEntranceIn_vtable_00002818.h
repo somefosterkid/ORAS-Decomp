@@ -36,7 +36,11 @@ public:
     s8 m_3e;  // +0x3e, 1 fn
     u8 unk_3F[0x1];
     u8 m_40;  // +0x40, 1 fn
+    // the event is 0x64 bytes itself (factory 00000470 allocates it); no method of the derived classes reads these yet
+    u8 unk_41[0x13];
+    u32 m_54;  // +0x54
+    u8 unk_58[0xc];
 };
 
-// 32-bit layout: at least 0x41 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x64 bytes (factory 00000470)
 #endif

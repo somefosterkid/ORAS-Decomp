@@ -19,7 +19,6 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u8 unk_tail[0x20];  // up to the 0x64 bytes the factory allocates
 };
 
 // 32-bit layout: at least 0x41 bytes (highest member seen); allocation sites disagree or are absent
