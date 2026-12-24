@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// edited by hand (g6t2636), do not regenerate; was typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD964_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD964_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DE33C.h"
 
 
 // module code.bin; vtable of 2 slots
@@ -22,13 +23,7 @@ public:
     u32 m_18;  // +0x18, 2 fn
     u32 m_1c;  // +0x1c, 2 fn
     u32 m_20;  // +0x20, 2 fn
-    u32 m_24;  // +0x24, 4 fn
-    f32 m_28;  // +0x28, 2 fn
-    f32 m_2c;  // +0x2c, 2 fn
-    f32 m_30;  // +0x30, 2 fn
-    f32 m_34;  // +0x34, 2 fn
-    f32 m_38;  // +0x38, 2 fn
-    f32 m_3c;  // +0x3c, 2 fn
+    Unk_main_vtable_005DE33C m_24;  // +0x24, gfl::grp::Viewport
 };
 
 // allocated with size 0x40 at 2 constructor call site(s) (32-bit layout)
