@@ -8,11 +8,15 @@ struct Unk_SeqActor;
 
 // The object a slot plays with (+0xc of the slot). Only the offsets are the game's.
 struct Unk_SeqSlotObj {
-    u8 pad_0[0x228];
+    u8 pad_0[0x1d4];
+    void *m_1d4;  // g6t3021: told the position's height when a move command ends
+    u8 pad_1d8[0x228 - 0x1d8];
     Vec3 m_228;
     u8 pad_234[0x24c - 0x234];
     Vec3 m_24c;
-    u8 pad_258[0x3ec - 0x258];
+    u8 pad_258[0x337 - 0x258];
+    u8 m_337;     // g6t3021: set with m_228
+    u8 pad_338[0x3ec - 0x338];
     u32 m_3ec;
 };
 
