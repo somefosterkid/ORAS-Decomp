@@ -26,3 +26,5 @@ _ZN24Unk_main_vtable_005DD2F812sub_003535D8Ev = code.bin:0x003535D8
 _ZN24Unk_main_vtable_005DD2F812sub_00353A2CEv = code.bin:0x00353A2C
 _ZN19Unk_main_Part349BE8D1Ev = code.bin:0x00349BE8
 _ZN19Unk_main_Part34A5ACD1Ev = code.bin:0x0034A5AC
+_ZN24Unk_main_vtable_005DCCE8C1EPvjj = DllSecretBaseQR:0x000005E0
+_ZN24Unk_main_vtable_005DCCE8C2EPvjj = DllSecretBaseQR:0x000005E0

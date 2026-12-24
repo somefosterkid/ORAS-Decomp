@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllSecretBaseQR_00000440(s32 a0, s32 a1, s32 a2);
+class Unk_main_vtable_005DCC80;
+
+extern "C" s32 sub_DllSecretBaseQR_00000440(Unk_main_vtable_005DCC80 *a0, s32 a1, s32 a2);
 
 #endif

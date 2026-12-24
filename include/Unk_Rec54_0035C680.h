@@ -35,8 +35,14 @@ struct Unk_Rec54_0035C680 {
     Unk_Placement_0035C680 m_8;
     Vec3 m_2C;
     Unk_main_Heap *m_38;
-    u32 m_3C;
-    u32 m_40;
+    union {
+        u32 m_3C;
+        Unk_main_Heap *m_heap3C;  // the same word where a caller hands on a heap
+    };
+    union {
+        u32 m_40;
+        Unk_main_Heap *m_heap40;
+    };
     u32 m_44;
     u8 m_48;
     s32 m_4C;
