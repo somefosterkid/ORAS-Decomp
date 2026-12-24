@@ -10,8 +10,7 @@ struct Unk_DllPoke3SelectVtable_00007918_Poly_84;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPoke3SelectVtable_00007918_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllPoke3SelectVtable_00007918_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -35,6 +34,8 @@ struct Unk_DllPoke3SelectVtable_00007918_Poly {
 //   base ...::ViewListener at +0x78
 // secondary vptr at +0x74 (vtable DllPoke3Select:0000795C, 2 slots)
 // secondary vptr at +0x78 (vtable DllPoke3Select:0000796C, 1 slots)
+class Unk_main_vtable_005DCCE8;
+class Unk_main_vtable_005DCCE8;
 class Unk_DllPoke3SelectVtable_00007918 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_poke3select_lower_ViewListener, public Unk_iface_app_poke3select_upper_ViewListener {
 public:
     virtual void vf0();  // slot 0
@@ -51,8 +52,8 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
-    Unk_DllPoke3SelectVtable_00007918_Poly *m_7c;  // +0x7c, 4 fn, slots called 0x18
-    Unk_DllPoke3SelectVtable_00007918_Poly *m_80;  // +0x80, 2 fn, slots called 0x18
+    Unk_main_vtable_005DCCE8 *m_7c;  // +0x7c, 4 fn, slots called 0x18
+    Unk_main_vtable_005DCCE8 *m_80;  // +0x80, 2 fn, slots called 0x18
     Unk_DllPoke3SelectVtable_00007918_Poly *m_84;  // +0x84, 4 fn, slots called 0x4
     void * m_88;  // +0x88, 1 fn
     u32 m_8c;  // +0x8c, 2 fn
