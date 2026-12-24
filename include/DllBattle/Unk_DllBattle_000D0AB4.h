@@ -21,6 +21,7 @@ struct Unk_DllBattle_000D0AB4 {
 // vtable DllBattle:0x000E625C and holds the table above at +0x184. Unk_DllBattle_vtable_000E625C.h
 // describes the same vtable as a flat layout on another base (000E623C, another imported constructor):
 // to be folded into one class when that header's base is corrected.
+// import-constructor Unk_main_vtable_005E118C DllBattle:0x00001970
 struct Unk_DllBattle_000D0C28 : Unk_main_vtable_005E118C {
     Unk_DllBattle_000D0C28();
     virtual Unk_main_vtable_005E118C* vf5();
