@@ -14,7 +14,7 @@ struct Unk_DllField_vtable_00107728_18;
 class Unk_iface_field_EventForceMovingFloor : public Unk_main_vtable_005D47C0 {
 public:
     Unk_iface_field_EventForceMovingFloor(void *heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_1c(0), m_20(0), m_28(0), m_2e(0) {}
-    virtual void vf6() = 0;  // slot 6
+    virtual bool vf6() = 0;  // slot 6
     virtual void vf7() = 0;  // slot 7
     virtual void vf8() = 0;  // slot 8
     Unk_DllField_vtable_00107728_18 *m_18;  // +0x18

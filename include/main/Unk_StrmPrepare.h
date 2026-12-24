@@ -2,6 +2,7 @@
 #define UNK_STRMPREPARE_H
 
 #include "types.h"
+#include <string.h>
 
 // argument structures of the stream-sound preparation at code.bin:0x0032D130
 
@@ -63,14 +64,26 @@ struct Unk_StrmTrack {
 };
 
 // the same track as the archive stores it; its constructor is 0x001351E0
-struct Unk_StrmInfoTrack : Unk_StrmTrack {
+struct Unk_StrmInfoTrack {
     Unk_StrmInfoTrack();
+    u8 m_0;
+    u8 m_1;
+    u8 m_2;
+    u8 m_3;
+    u8 m_4;
+    u8 m_5;
+    u8 m_6;
+    u8 m_7;
+    u8 m_8;
+    u8 m_9;
+    u8 m_a;
+    u8 m_b;
+    u8 m_c;
 };
 
 struct Unk_StrmData {
     Unk_StrmData() : m_0(0), m_2(0), m_38(1.0f), m_3c(127), m_3f(0) {
-        m_3d[0] = 0;
-        m_3d[1] = 0;
+        memset(m_3d, 0, sizeof(m_3d));
     }
     u16 m_0;
     u16 m_2;

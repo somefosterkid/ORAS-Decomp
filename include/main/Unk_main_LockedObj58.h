@@ -7,5 +7,6 @@ struct Unk_main_LockedObj58 {
     u8 unk_0[0x58];
     nn::nex::RecursiveMutex m_58;
     s32 IsKind(s32 kind);  // inlined by the linker (removed/Unk_main_LockedObj58.cpp)
+    s32 Free(void *p, s32 kind);  // inlined by the linker (removed/Unk_main_LockedObj58.cpp)
 };
 #endif

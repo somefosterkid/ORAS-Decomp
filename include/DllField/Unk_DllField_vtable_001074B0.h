@@ -15,7 +15,7 @@ public:
     virtual void vf3(u32 a1);  // slot 3, DllField:00028D44; parameters: lower bound from its code
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4, DllField:000012D8
     virtual void vf5();  // slot 5, DllField:000012BC
-    virtual void vf6();  // slot 6, DllField:00028A40
+    virtual bool vf6();  // slot 6, DllField:00028A40
     virtual void vf7();  // slot 7, DllField:00028660
     virtual void vf8();  // slot 8, DllField:00028930
     void *m_30;  // +0x30, 1 fn

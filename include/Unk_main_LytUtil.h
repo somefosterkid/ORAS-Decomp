@@ -7,9 +7,11 @@
 // manager, passed to sub_00139404 / sub_00372174). Only that field is known.
 struct Unk_main_LytUtil_Res {
     struct Unk_main_Heap* m_0;
-    u8 unk_4[0x8];
+    struct Unk_main_Heap* m_4;   // the second heap (DllHeading:00003750)
+    void* m_8;
     u32 m_c;
-    u8 unk_10[0x8];
+    void* m_10;                  // the graphics system, sub_DllHeading_000002C8 gives its render manager
+    void* m_14;
     void* m_18;
     void* m_1c;
     void* Sys() { return m_18; }
