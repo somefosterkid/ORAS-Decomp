@@ -7,7 +7,8 @@
 
 
 class Unk_DllField_flow_000781B8_A0;
-class Unk_main_flow_0019C348_A2;
+struct Unk_main_flow_0019C348_A2;
+struct Unk_main_Nearby_003F323C;
 
 // module code.bin; vtable of 2 slots
 class Unk_main_vtable_005DF560 {
@@ -15,7 +16,7 @@ public:
     virtual void vf0(u32 a1, u32 a2);  // slot 0 (parameters: lower bound from code)
     virtual u32 vf1();  // slot 1
     u32 m_4;  // +0x4, 1 fn
-    u8 unk_8[0x4];
+    u32 m_8;  // +0x8, flag word
     u16 m_c;  // fieldinfer: +0xc, 5 fn (asm)
     u16 m_e;  // fieldinfer: +0xe, 2 fn (asm)
     u16 m_10;  // +0x10 (g6t397: was u32; +0x12 is a u16 in every user)
@@ -28,11 +29,17 @@ public:
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
-    u8 unk_28[0xc0];
+    u8 unk_28[0x94];
+    u16 m_bc;  // +0xbc
+    u8 unk_BE[0x2];
+    f32 m_c0;  // +0xc0, position x, y, z
+    f32 m_c4;
+    f32 m_c8;
+    u8 unk_CC[0x1c];
     u16 m_e8;  // +0xe8, 1 fn
     u8 unk_EA[0x2];
-    u32 m_ec;  // +0xec, 1 fn
-    u32 m_f0;  // +0xf0, 1 fn
+    f32 m_ec;  // +0xec
+    f32 m_f0;  // +0xf0
     f32 m_f4;  // +0xf4, 1 fn  // fieldinfer: was u32, 1 fn (asm)
     u32 m_f8;  // +0xf8, 1 fn
     u32 m_fc;  // +0xfc, 1 fn
@@ -109,8 +116,8 @@ public:
     s8 m_892;  // fieldinfer: +0x892, 1 fn (asm)
     u8 unk_893[0x9];
     void *m_89c;  // fieldinfer: +0x89c, 2 fn (asm)
-    void * m_8a0;  // typeinfer: +0x8a0, 3 fn
-    void * m_8a4;  // typeinfer: +0x8a4, 2 fn
+    Unk_main_flow_0019C348_A2 *m_8a0;  // +0x8a0
+    Unk_main_Nearby_003F323C *m_8a4;  // +0x8a4
     f32 m_8a8;  // +0x8a8 (g6t397)  // fieldinfer: was u32, 1 fn (asm)
     u8 unk_8AC[0x8];
     void *m_8b4;  // fieldinfer: +0x8b4, 16 fn (asm)
