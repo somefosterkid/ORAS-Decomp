@@ -44,7 +44,7 @@ public:
     u8 unk_19[0x3];
     u32 m_1c;  // +0x1c, 1 fn
     u32 m_20;  // fieldinfer: +0x20, 1 fn (asm)
-    u32 m_24;  // +0x24, 1 fn
+    u8 *m_24;  // +0x24, 1 fn (pointer: +0x63ba s8 flag)
     u8 unk_28[0x4];
     void * m_2c;  // +0x2c, 1 fn
     void * m_30;  // +0x30, 2 fn
