@@ -84,7 +84,7 @@ public:
     Unk_DllSangoZukan_Work5C *m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
     u32 m_64;  // +0x64, 1 fn
-    u8 m_68;  // +0x68, 1 fn
+    bool m_68;  // +0x68, 1 fn
     u8 unk_69[0x3];
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
