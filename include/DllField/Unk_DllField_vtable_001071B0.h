@@ -13,9 +13,9 @@
 class Unk_DllField_vtable_001071B0 : public Unk_main_vtable_005DE798 {
 public:
     virtual ~Unk_DllField_vtable_001071B0();  // slots 0,1
-    virtual u32 vf2(u32 count);  // slot 2 (overrides the base)
-    virtual u32 vf3();  // slot 3 (overrides the base)
-    virtual u32 vf4(u32 count);  // slot 4 (overrides the base)
+    virtual void vf2(u32 count);  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
+    virtual void vf4(u32 count);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     MotionModelList m_54;       // +0x54
     MotionModelTable m_5C;      // +0x5c
