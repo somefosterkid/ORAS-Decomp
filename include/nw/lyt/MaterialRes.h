@@ -31,6 +31,8 @@ struct TexSRT {
     f32 rotate;
     TexSrtVec scale;
     TexSRT() { memset(this, 0, sizeof(*this)); }
+    // index into translate.x, translate.y, rotate, scale.x, scale.y (the animation target)
+    void SetElement(u32 i, f32 value) { (&translate.x)[i] = value; }
 };
 
 struct TexCoordGen {
