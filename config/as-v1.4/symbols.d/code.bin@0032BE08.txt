@@ -1,4 +1,6 @@
 # code.bin@0032BE08: names for match.py (tools/g6/symbols.py add)
+_ZN24Unk_main_vtable_005DCCE8C1EPvjj = DllSecretBaseQR:0x000005E0
+_ZN24Unk_main_vtable_005DCCE8C2EPvjj = DllSecretBaseQR:0x000005E0
 sub_0032EE98 = code.bin:0x0032EE98
 _Z28Unk_main_vtable_005DC62CD2EvPv = code.bin:0x003314A4
 _ZN24Unk_main_vtable_005DC668C1Ev = code.bin:0x003338D4
@@ -15,16 +17,15 @@ _ZN24Unk_main_vtable_005DD2F812sub_0033DE28Ev = code.bin:0x0033DE28
 _ZN23Unk_DllBattleMatch_Base7CleanupEv = code.bin:0x0033E088
 _ZN23Unk_DllBattleMatch_BaseD1Ev = code.bin:0x0033E2D8
 sub_0033E970 = code.bin:0x0033E970
+_ZN19Unk_main_Part349BE8D1Ev = code.bin:0x00349BE8
 _ZN22Unk_DllStatus_Member24D1Ev = code.bin:0x00349BE8
 _ZN27Unk_DllWazaOmoidashi_Part74D1Ev = code.bin:0x00349BE8
 _ZN31Unk_DllWazaOmoidashi_Part74D1Ev = code.bin:0x00349BE8
+_ZN19Unk_main_Part34A5ACD1Ev = code.bin:0x0034A5AC
 _ZN10Unk_Widget12sub_0034BDB4Eaj = code.bin:0x0034BDB4
 _ZN24Unk_main_vtable_005DD1ECD1Ev = code.bin:0x0034D040
 _ZN12Unk_Tiny65_ED1Ev = code.bin:0x0034D5E4
+_ZN21Unk_DllBattle_WazaBufD1Ev = code.bin:0x0034D5E4
 _ZN29Unk_main_vtable_005DD23C_SlotC1Ev = code.bin:0x0035037C
 _ZN24Unk_main_vtable_005DD2F812sub_003535D8Ev = code.bin:0x003535D8
 _ZN24Unk_main_vtable_005DD2F812sub_00353A2CEv = code.bin:0x00353A2C
-_ZN19Unk_main_Part349BE8D1Ev = code.bin:0x00349BE8
-_ZN19Unk_main_Part34A5ACD1Ev = code.bin:0x0034A5AC
-_ZN24Unk_main_vtable_005DCCE8C1EPvjj = DllSecretBaseQR:0x000005E0
-_ZN24Unk_main_vtable_005DCCE8C2EPvjj = DllSecretBaseQR:0x000005E0
