@@ -12,8 +12,8 @@ void f_DllField_00091C08(FieldSlotHost* host, u32 idx, f32 value)
             host_c->m_2c->vf66(host_c->m_c, host_c->m_30[tmp], 0, tmp, -1, 0);
             Unk_DllField_vtable_001074DC* p = host_c->m_2c;
             Unk_DllField_vtable_001074DC* p2 = p;
-            p->vf58(tmp);
-            p2->vf51(tmp);
+            f32 v = p->vf58(tmp);
+            p2->vf51(tmp, v);
             host_c->m_2c->vf53(tmp, -value);
         }
     } else {
@@ -31,8 +31,8 @@ void f_DllField_00091CE4(FieldSlotHost* host, u32 idx)
             host_c->m_2c->vf66(host_c->m_c, host_c->m_30[tmp], 0, tmp, -1, 0);
             Unk_DllField_vtable_001074DC* p = host_c->m_2c;
             Unk_DllField_vtable_001074DC* p2 = p;
-            p->vf58(tmp);
-            p2->vf51(tmp);
+            f32 v = p->vf58(tmp);
+            p2->vf51(tmp, v);
             host_c->m_2c->vf53(tmp, 0.0f);
         }
     } else {

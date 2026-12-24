@@ -84,14 +84,14 @@ public:
     virtual void vf48(u32 a1, u32 a2) = 0;
     virtual void vf49(u32 a1, u32 a2) = 0;
     virtual void vf50(u32 a1) = 0;
-    virtual void vf51(u32 a1) = 0;
+    virtual void vf51(u32 a1, f32 a2) = 0;
     virtual void vf52(u32 a1) = 0;
     virtual void vf53(u32 a1, f32 a2) = 0;
     virtual void vf54(u32 a1) = 0;
     virtual void vf55() = 0;
     virtual void vf56(u32 a1) = 0;
     virtual void vf57(u32 a1) = 0;
-    virtual void vf58(u32 a1) = 0;
+    virtual f32 vf58(u32 a1) = 0;
     virtual void vf59(s32 a1, f32 a2, f32 a3) = 0;
     virtual void vf60() = 0;
     virtual void vf61(u32 a1) = 0;
