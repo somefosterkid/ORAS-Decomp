@@ -198,6 +198,19 @@ inline void* Unk_sub_0039BAA4::operator new(size_t size, Unk_main_Heap* heap) th
 extern "C" void sub_00396570(Unk_Rec8_00396570* rec);
 extern "C" const s32 data_005F4180[];
 
+// one of the model entries cleared by code.bin:004936BC (13, at +0x70 of 005E17F0) and 00497144 (14): 0xac bytes
+struct Unk_main_00497144_Entry {
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+    s32 m_C[4];
+    s32 m_1C[4];
+    s32 m_2C[8];
+    s32 m_4C[8];
+    s32 m_6C[8];
+    s32 m_8C[8];
+};
+
 class Unk_main_vtable_005E1940 : public Unk_Base00494C08 {
 public:
     void sub_00496C78();
