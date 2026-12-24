@@ -28,7 +28,7 @@ struct Unk_DllSangoZukan_Screen {
 
 struct Unk_DllSangoZukan_ScreenSelector {
     u8 unk_0[0x20];
-    Unk_main_Heap *m_20;
+    Unk_ZukanScreenHost *m_20;
     Unk_main_Heap *m_24;
     u32 m_28;
     void *m_2c;

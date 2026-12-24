@@ -1,5 +1,6 @@
 #pragma once
 #include "types.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_vtable_00030E24.h"
 #include "DllSangoZukan/Unk_ZukanPair.h"
 struct Unk_DllBattle_Obj8;
 
