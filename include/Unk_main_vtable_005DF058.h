@@ -11,7 +11,7 @@ struct Unk_main_vtable_005DF058 : Unk_main_vtable_005DE6F4 {
     virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual u32 vf5();
     virtual void vf6();  // slot 6 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf7();  // slot 7 (typeinfer: vtable of 9 slots in the binary)
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)

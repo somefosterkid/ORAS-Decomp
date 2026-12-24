@@ -31,7 +31,7 @@ public:
     virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
+    virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     Unk_DllSkyTrip_vtable_0000DFA0_20 *m_20;  // +0x20, classgrow: game access sites
     u8 unk_24[0x6c];

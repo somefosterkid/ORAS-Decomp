@@ -44,7 +44,7 @@ public:
     virtual u32 vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual u32 vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();

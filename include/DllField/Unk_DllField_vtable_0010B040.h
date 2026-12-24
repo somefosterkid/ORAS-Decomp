@@ -25,7 +25,7 @@ public:
     virtual u32 vf2();  // slot 2, DllField:000C5E3C (its code also reads r1)
     virtual void vf3();  // slot 3, DllField:000C5D54
     virtual void vf4();  // slot 4, DllField:000C5E20
-    virtual void vf5();  // slot 5, DllField:000C5D74
+    virtual u32 vf5();  // slot 5, DllField:000C5D74
     virtual void vf6();  // slot 6, DllField:000D9E98
     virtual void vf7();  // slot 7, DllField:0001EE28
     virtual void vf8();  // slot 8, DllField:0001EE2C

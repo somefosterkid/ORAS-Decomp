@@ -17,7 +17,7 @@ struct Unk_main_vtable_005DCFC0 : public Unk_main_vtable_005DCCE8, public Unk_if
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual u32 vf5();
     virtual void vf6();
     virtual bool vf7();
     virtual void vf8();
