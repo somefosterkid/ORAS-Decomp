@@ -28,6 +28,12 @@ public:
     virtual void vf18(u32 a1);
 };
 
+// what vf33 and vf35 hand out (sub_main_00387324 reads its state)
+struct Unk_main_vtable_005DDDFC_State {
+    u8 m_unk0[0xb8];
+    s32 m_b8;
+};
+
 struct Unk_main_vtable_005DDDFC_Entry {
     u8 m_unk0[6];
     s16 m_type;
@@ -77,9 +83,9 @@ public:
     virtual s32 vf30();
     virtual s32 vf31();
     virtual void vf32();
-    virtual void vf33();
+    virtual Unk_main_vtable_005DDDFC_State *vf33();
     virtual void vf34();
-    virtual void vf35();
+    virtual Unk_main_vtable_005DDDFC_State *vf35();
     virtual void vf36();
 
     u32 m_4;  // +0x4, classgrow: game access sites
