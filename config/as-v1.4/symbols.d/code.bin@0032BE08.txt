@@ -2,6 +2,7 @@
 _ZN24Unk_main_vtable_005DCCE8C1EPvjj = DllSecretBaseQR:0x000005E0
 _ZN24Unk_main_vtable_005DCCE8C2EPvjj = DllSecretBaseQR:0x000005E0
 sub_0032EE98 = code.bin:0x0032EE98
+_ZN24Unk_main_vtable_005DC58CD1Ev = code.bin:0x00330B44
 _Z28Unk_main_vtable_005DC62CD2EvPv = code.bin:0x003314A4
 _ZN24Unk_main_vtable_005DC668C1Ev = code.bin:0x003338D4
 _ZN24Unk_main_vtable_005DC668C2Ev = code.bin:0x003338D4
