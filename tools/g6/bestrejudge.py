@@ -34,6 +34,9 @@ def child():
     sys.path[:0] = [str(ROOT / "tools"), str(HERE)]
     import match
     import poolsize
+    if os.environ.get("G6_NOCHECKCACHE") == "1":     # g6t1323
+        import hdrfresh
+        hdrfresh.nocache()
     rows = json.loads(sys.stdin.read())
     jobs, meta = [], []
     for path, where in rows:
@@ -64,7 +67,7 @@ def stamp():
         import hashlib
         h = hashlib.sha1(("judge_epoch=%s|" % getattr(match, "JUDGE_EPOCH", 0)).encode())
         for name, b in match.judge_stamp_parts():
-            if name != "match.py":
+            if name not in ("match.py", "functions") + match.EPOCH_CODE:     # functions: stale_spans() sees the moved rows
                 h.update(("%s|%s\n" % (name, hashlib.sha1(b).hexdigest())).encode())
         return h.hexdigest()
     except Exception:
@@ -137,18 +140,28 @@ def read_judged():
         return {}
 
 
+def run_child(rows, version):
+    """[(where, path)] -> {where: result} of one child. g6t2747: a draft the judge raises on (0x0056A0F4: a symbol
+    destructor_address cannot read) used to lose the result of every row sent with it; a child that died is split until
+    only that draft is left without one."""
+    p = subprocess.run(["nice", "-n", "19", sys.executable, "-I", str(HERE / "bestrejudge.py"), "--child"],
+                       input=json.dumps([[pa, w] for w, pa in rows]), capture_output=True, text=True, cwd=str(ROOT),
+                       env=dict(os.environ, MATCH_VERSION=version, MATCH_PROJECT=str(ROOT)))   # g6t787: headers of ROOT (G6_WT), never of the tools' checkout
+    try:
+        return json.loads(p.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        if len(rows) < 2:
+            print("bestrejudge: no result %s %s: %s" % (version, rows[0][0] if rows else "-",
+                                                      (p.stderr.strip().splitlines() or ["?"])[-1][:200]), file=sys.stderr)
+            return {}
+        n = len(rows) // 2
+        return {**run_child(rows[:n], version), **run_child(rows[n:], version)}
+
+
 def judge_chunk(rows):
     """[(where, path)] -> {where: (status, diffs, size)} worst of both games"""
     import bestof
-    per = []
-    for v in ("as-rev2", "or-rev2"):
-        p = subprocess.run(["nice", "-n", "19", sys.executable, "-I", str(HERE / "bestrejudge.py"), "--child"],
-                           input=json.dumps([[pa, w] for w, pa in rows]), capture_output=True, text=True, cwd=str(ROOT),
-                           env=dict(os.environ, MATCH_VERSION=v, MATCH_PROJECT=str(ROOT)))   # g6t787: headers of ROOT (G6_WT), never of the tools' checkout
-        try:
-            per.append(json.loads(p.stdout.strip().splitlines()[-1]))
-        except (ValueError, IndexError):
-            per.append({})
+    per = [run_child(rows, v) for v in ("as-rev2", "or-rev2")]
     out = {}
     for w, _ in rows:
         a, b = per[0].get(w), per[1].get(w)

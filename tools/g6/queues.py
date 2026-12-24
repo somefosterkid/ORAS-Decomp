@@ -1,4 +1,4 @@
-"""the work queues: every unmatched game function of Rev 2, cut into units one worker can own.
+"""the open functions: every unmatched game function of Rev 2, cut into units of a size one person can work through.
 
   python -I tools/g6/queues.py [--out DIR] [--chunk BYTES]     # default $G6_ROOT/queues, 160000
 
@@ -10,7 +10,7 @@ unit: a module, or for a module with more than --chunk queued bytes, a run of wh
 of about --chunk bytes: `DllField@0001A2C0` (from that main address to the next unit's).
 writes battle.tsv, field.tsv, main.tsv (unit, where, rev2, body, mode, class, name, status),
 sorted by unit, then class, then size, and units.tsv (queue, unit, first, last, funcs, bytes)
-that tools/g6/claim.py hands out in that order (biggest queues' small modules first).
+(match.py show --unit reads it).
 """
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
@@ -42,6 +42,13 @@ def canon(where):
 
 def where_of(module, main):
     return ("" if module == "code.bin" else module + ":") + "0x" + main
+
+
+def units():
+    """the rows of units.tsv"""
+    d = Path(os.environ.get("G6_QUEUES", os.environ.get("G6_ROOT", f"{_G6_ROOT}") + "/queues"))
+    with open(d / "units.tsv", encoding="utf-8") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
 
 
 def main():

@@ -17,15 +17,11 @@ nothing while the game keeps the bl (put the call back).
 variants judged before/after on both games (bestof.judge_pool, nice 19, memory-sized; already-judged texts skipped);
 per-callee closer counts in farm/callfix_trial.tsv; --offer gives each draft's best closer variant to bestof (rule C,
 origin retcall: bestof's meaning guard drops the //retcall lines; calltax's own fixes use origin callfix).
-Stage (trigger, no timer): python3 -I tools/g6/trigger.py callfix --files tools/g6/callfix.py
-  $G6_ROOT/cache/sweep/best.tsv include -- python3 -I tools/g6/callfix.py --trial --offer
-(keyed on the drafts, the headers and this tool; an unchanged key costs a stat walk.)
 g6t432 round 2: --inline (EXTRA calls to matched callees: the callee's matched body is defined inline in each user draft,
 the effect of a header definition; per callee closer/worse/same/failed in farm/callfix_inline.tsv; offers origin callinl)
 and --spell (MISSING calls to matched callees of 1-3 plain statements: the draft's longhand copy of the body becomes the
 call; farm/callfix_spell.tsv; origin callspell, bestof's guard restores the original statements from the marker).
-Stages: trigger.py callfix_inline --files tools/g6/callfix.py cache/sweep/best.tsv include -- callfix.py --inline --offer
-(and callfix_spell likewise with --spell --offer). Timings g6t432: --inline 290 s (variants 137 s, judge 146 s, 1507
+Timings g6t432: --inline 290 s (variants 137 s, judge 146 s, 1507
 variants); --spell variants 0.2 s.
 Timings (g6t418, 24.1k drafts): collect 33 s cold / 2-3 s warm (9 workers, 124 MB RSS), bl scan 0.4 s,
 availability 2.5 s.

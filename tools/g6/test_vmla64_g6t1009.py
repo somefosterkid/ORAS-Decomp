@@ -31,7 +31,7 @@ def m2c(asm):
     if m2c_arm.ON:
         m2c_arm.install()
     import m2c.main as mm
-    with tempfile.NamedTemporaryFile("w", suffix=".s", delete=False, dir=os.environ.get("TMPDIR", f"{_G6_ROOT}/tmp")) as f:
+    with tempfile.NamedTemporaryFile("w", suffix=".s", delete=False) as f:
         f.write(asm)
     out = io.StringIO()
     try:

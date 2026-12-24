@@ -6,6 +6,9 @@
 # redraft.pending and the running one goes round once more. Log: $LOGS/redraft.log, timings in logs/timings.tsv.
 R=${G6_ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}; REPO=${G6_REPO:-$R/oras}; LOGS=${G6_LOGS:-$R/logs}
 mkdir -p "$LOGS"
+H=${G6_GHIDRA:-$R/ext/ghidra/ghidra_12.1.4_PUBLIC}/support/analyzeHeadless
+# g6t1293 (g6t1277): without Ghidra every program fails and autoport gets 0 functions: stop at once
+[ -x "$H" ] || { echo "redraft $(date '+%F %T'): no $H here: nothing run (install Ghidra or set G6_GHIDRA)" >> "$LOGS/redraft.log"; echo "redraft: no analyzeHeadless ($H): set G6_GHIDRA" >&2; exit 0; }
 echo 1 >> "$LOGS/redraft.pending"
 exec 8>"$LOGS/redraft.lock"
 flock -n 8 || { echo "redraft: running already, marked pending"; exit 0; }

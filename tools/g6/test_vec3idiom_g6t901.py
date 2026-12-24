@@ -74,3 +74,10 @@ def test_alias_triple():
 def test_copy_triple():
     t = dict(v.variants(COPY))["v3copy"]
     assert "M2C_FIELD(self, Vec3 *, 0xB0) = M2C_FIELD(sp0, Vec3 *, 0x0);" in t and "f32 *" not in t.split("{", 1)[1]
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

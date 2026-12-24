@@ -84,8 +84,6 @@ def source_name(image, v):
     """g6t1070: the name a draft must write for this version's data address V: data_<Mod>_<MAIN address> (match.py
     translates the name's v1.4 address; writing the Rev 2 address points 0x1C off in DllBattle rodata). None when no
     main address maps to V."""
-    if image.name == "code.bin":
-        return None
     import config
     mod = image.name[:-4] if image.name.endswith(".cro") else image.name
     seen = set()
@@ -95,7 +93,7 @@ def source_name(image, v):
             continue
         seen.add(a)
         if image.translate(a) == v:
-            return "data_%s_%08X" % (mod, a)
+            return "data_%08X" % a if mod == "code.bin" else "data_%s_%08X" % (mod, a)
     return None
 
 
@@ -109,6 +107,10 @@ def describe(image, names, pool):
         sym = None
         if image.name == "code.bin":
             sym = funcs.near(word) if image.in_text(word) else syms.near(word) if word >= image.text else None
+            # g6t1293 (g6t1258): code.bin data moved too; name what the draft must write
+            src = source_name(image, word) if word >= image.text and not image.in_text(word) else None
+            if src and src != "data_%08X" % word:
+                sym = "%s write %s" % (sym or "", src)
         return {"word": word, "kind": "literal", "target": sym or "", "f32": f}
     k, v = r
     if k == "here":
@@ -131,7 +133,10 @@ def rows(where):
     if ent:
         n = image.translate_end(ent[0]) - addr
     else:
-        n = match.next_start(image, addr) - addr if hasattr(match, "next_start") else 0x400
+        end = match.next_start(image, addr)        # g6t1305: None after the last called function of the text
+        if end is None:
+            end = min(addr + 0x400, image.text + image.text_size)
+        n = end - addr
     n = max(4, min(n, 1 << 16))
     data = image.bytes(addr, n)
     words = [int.from_bytes(data[i:i + 4], "little") for i in range(0, len(data) - 3, 4)]

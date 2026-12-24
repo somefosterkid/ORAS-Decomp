@@ -31,6 +31,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 sys.path.insert(0, str(ROOT / "tools"))
 import timing
 
@@ -153,23 +154,6 @@ def marker_body(path, where, symbol):
     sp = [span(at) for at in ats]
     at, end = next((se for se in sp if has_code(se)), sp[0])
     return "\n".join(lines[at:end]).rstrip(), lines
-
-
-def tried_before(where):
-    """what earlier workers left on this function: claim.py giveup rows of the attempts table (ladder)."""
-    import sqlite3
-    p = Path(os.environ.get("G6_QUEUES", G6 / "queues")) / "claims.sqlite"
-    if not p.exists():
-        return []
-    import ladder
-    w = ladder.where_of(*ladder.canon(where))
-    try:
-        c = sqlite3.connect(p, timeout=30)
-        rows = c.execute("SELECT tier, worker, reason FROM attempts WHERE fn=? AND kind='giveup' ORDER BY t", (w,)).fetchall()
-        c.close()
-    except sqlite3.OperationalError:
-        return []
-    return [f"-- tried by {ladder.MODEL.get(t, t)} {wk}: {r}" for t, wk, r in rows]
 
 
 COND = "eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le"
@@ -444,7 +428,6 @@ def main():
     if cls:
         head += f"  class {cls['class']} slot {cls['slot']} of {vcount} (vtable {cls['vtable']})"
     out.append(head)
-    out.extend(tried_before(a.where))
     import bestof
     brow = bestof.get(match.canon_where(a.where))
     t_fl = time.time()

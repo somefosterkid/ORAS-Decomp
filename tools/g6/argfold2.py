@@ -6,9 +6,6 @@ extra fields merge into the class).  Every edited class header is probed with g+
 offsetof(C, field) == offset for every per-function field; a class that fails keeps its text and its candidates stay unfolded.
 --write then edits the class headers and rewrites each folded per-function header to  #include class; typedef C Unk_..._ArgN;
 originals go to cache/argfold_orig_<wt>.json (argfold.py --revert H... puts back what the gate refused)."""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import re, sys, os, json, subprocess, tempfile, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -90,7 +87,7 @@ def offmap(c, ch, txt):
 
 def probe(hdr_rel, c, fields, txt):
     """-> {name: size/offset} via g++ -S"""
-    d = Path(tempfile.mkdtemp(prefix='g6t204_', dir=f'{_G6_ROOT}/cache'))
+    d = Path(tempfile.mkdtemp(prefix='g6t204_'))
     (d / 'c.h').write_text(txt)
     src = '#include "types.h"\n#include "c.h"\nchar P_sz[sizeof(%s)];\n' % c
     for off, ty, name, sz in fields: src += 'char P_%s[__builtin_offsetof(%s, %s)];\nchar S_%s[sizeof(((%s*)0)->%s)];\n' % (name, c, name, name, c, name)

@@ -1,18 +1,18 @@
-# Agent quickstart (g6t1050): the exact commands, so nobody rediscovers them
+# Quickstart: the exact commands
 
-Every agent shell starts with:  cd $G6_ROOT/wt-ID && export G6_AGENT=ID   (create the tree once, from the main checkout: bash tools/g6/wt_new.sh ID)
+Every shell starts with:  cd $G6_ROOT/wt-ID && export G6_AGENT=ID   (create the tree once, from the main checkout: bash tools/g6/wt_new.sh ID)
 Run tools with nice -n 19. No rm globs.
 
 ## Where things live (do not ls around for them)
-- Row table: $G6_ROOT/cache/sweep/best.tsv (ABSOLUTE path; a worktree has NO cache/ dir and cache is only a small side cache).
+- Row table: $G6_ROOT/cache/sweep/best.tsv (absolute path; a worktree has NO cache/ dir and cache is only a small side cache).
   Columns: where origin status diffs size key path aligned. WHERE = Module:0xADDR (e.g. DllPokeList:0x00008AB8), code.bin rows are bare 0x00xxxxxx.
 - Kept draft of a row: the path column, i.e. $G6_ROOT/cache/sweep/best/<Module>_<addr>.cpp.  Header per class: include/<Module>/*.h.
 - Previous tries of a row: python3 tools/g6/hand_judge.py --notes WHERE
 - Work-scope rows not in best.tsv: config/scope.tsv.  Reports: $G6_ROOT/reports/ID.txt, lessons: $G6_ROOT/reports/lessons/ID.tsv
 
-## Picking rows (hand workers, g6t1070)
+## Picking rows
 - python3 tools/g6/handpick.py --module DllBattle --n 20   ranked by predicted fixability (aligned 8-80, work scope, differ,
-  not claimed, not in cache/sweep/stale_rows.tsv); --why WHERE shows the feature contributions; fit refits on hand_attempts.
+  not in cache/sweep/stale_rows.tsv); --why WHERE shows the feature contributions; fit refits on hand_attempts.
   Pilot check: top-20 precision 0.65 vs 0.53 base (held out). Notes column: goto/dots/unk/mw:KIND/frameN/cmpchainN/triedN.
 
 ## The loop on one row (about 4 calls)
@@ -40,13 +40,8 @@ Run tools with nice -n 19. No rm globs.
 - quick gate in the worktree, then merge.sh ID (full gate once). Never git stash/reset; never push.
 - Pool size: python3 tools/g6/poolsize.py (never nproc by hand).
 
-## Output discipline (measured, 33 agents 12-19)
-- fm_show full = median 3 KB, max 15 KB: use --diff --nosrc. playbook docs are up to 29 KB: pipe to head -40.
-- Do not cat reports/*.txt of earlier agents in bulk (10-25 KB each): grep the line you need.
-
-## Session discipline (wa2, 12-19, 21 agents g6t1051-1069)
-- STOP in hand_judge = skip THAT ROW, not the session. 5 of 6 hand pilots ended at 58-78k tokens ("rest not attempted (context)"), the cap is 130k: keep going down the row list; stop only when the list is done or you really are near the cap.
-- "No shared header for class X" is not a blocker: create include/<Module>/<Class>.h from the game's own accesses (g6t1052 did, gate PASS), then continue.
-- A GAME VERDICT refusal on a typed draft (typed field f:m_9c vs game raw f:m_18+0x9c) is a known guard gap: log the row in your rows tsv, go on to the next row.
-- Do not wait with sleep loops on background jobs (each notification costs 1-2 empty turns): run the judge in the foreground (tail -6).
-- fm_show --help dumps its docstring (3 KB): use the usage line above, not --help.
+## Good to know
+- fm_show.py --diff --nosrc prints only the differing lines; the full listing is up to 15 KB. Pipe playbook.py to head -40.
+- STOP in hand_judge means: leave that row and take the next one.
+- "No shared header for class X": create include/<Module>/<Class>.h from the game's own accesses, then go on.
+- A GAME VERDICT refusal on a typed draft (typed field f:m_9c against the game's raw f:m_18+0x9c) is a known gap of the guard: note the row and go on.

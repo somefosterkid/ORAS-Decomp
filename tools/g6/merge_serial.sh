@@ -11,7 +11,9 @@ exec 9>"$LOGS/merge.lock"
 flock 9 || exit 2
 n=1; while [ -e "$LOGS/merge-$n.log" ]; do n=$((n+1)); done
 LOG=$LOGS/merge-$n.log
+case "$0" in /*) JR=${0%/*}/judgereview.py ;; */*) JR=$PWD/${0%/*}/judgereview.py ;; *) JR=$PWD/judgereview.py ;; esac
 cd "$REPO" || exit 2
+[ -f tools/g6/judgereview.py ] && JR=$PWD/tools/g6/judgereview.py
 export GIT_AUTHOR_NAME=merge GIT_COMMITTER_NAME=merge GIT_AUTHOR_EMAIL=merge@gen6.local GIT_COMMITTER_EMAIL=merge@gen6.local
 set -o pipefail
 {
@@ -22,6 +24,7 @@ set -o pipefail
   for b in "$@"; do
     before=$(git rev-parse HEAD); t=$(date +%s.%N)
     if ! git rev-parse -q --verify "$b^{commit}" >/dev/null; then echo "DROP $b: no such branch"; dropped=1; continue; fi
+    if ! python3 -I "$JR" check --base HEAD --branch "$b"; then echo "DROP $b: judge review (FAIL line above)"; dropped=1; continue; fi
     if ! git merge -q --no-ff --no-edit -m "Merge $b into oras" "$b"; then
       git merge --abort; echo "DROP $b: conflicts"; dropped=1; continue
     fi

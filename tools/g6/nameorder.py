@@ -31,6 +31,9 @@ import re
 import sys
 import time
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ramdir  # noqa: E402
+import ledger  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = Path(os.environ.get('G6_CACHE', f'{_G6_ROOT}/cache'))
@@ -149,8 +152,7 @@ def _key(ver):
     h = hashlib.sha1()
     for p in (ROOT / 'config' / ver / 'functions.csv', ROOT / 'config' / ver / 'vtables.csv',
               ROOT / 'config' / 'g6' / 'classgraph.json', Path(__file__)):
-        st = p.stat()
-        h.update(('%s %d %d;' % (p, st.st_size, int(st.st_mtime))).encode())
+        h.update(hashlib.sha1(p.read_bytes()).digest())       # g6t1452: by content (20 ms), one table for all worktrees
     return h.hexdigest()[:12]
 
 
@@ -169,15 +171,14 @@ def table(ver='as-rev2', W=4):
     """cached build() of config/<ver>"""
     if (ver, W) in _tab:
         return _tab[(ver, W)]
-    cp = CACHE / ('nameorder_%s_w%d_%s.pkl' % (ver, W, _key(ver)))
+    cp = ramdir.cache(CACHE / ('nameorder_%s_w%d_%s.pkl' % (ver, W, _key(ver))))
     try:
         t = pickle.load(open(cp, 'rb'))
     except Exception:     # missing / stale / unreadable cache: rebuild
         t = build(*inputs(ver), W=W)
         try:
             CACHE.mkdir(parents=True, exist_ok=True)
-            with open(cp, 'wb') as f:
-                pickle.dump({k: tuple(v) for k, v in t.items()}, f)   # plain tuples: loadable from any __main__
+            ledger.atomic(cp, pickle.dumps({k: tuple(v) for k, v in t.items()}))   # plain tuples: loadable from any __main__
         except OSError:
             pass
     t = {k: Bracket(v) for k, v in t.items()}

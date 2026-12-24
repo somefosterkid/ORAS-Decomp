@@ -11,6 +11,9 @@ headers are never compiled twice. a miss is compiled in batches (one armcc per <
 sources of one folder, --output_dir), JOBS batches at a time; a batch that fails is redone
 file by file so one broken source does not poison the others. entries are written to a temp
 name and os.replace()d in, so concurrent readers never see half an object.
+g6t1329: an object is stored only under the key its files on DISK have, before and after the compile (disk_key). match.py
+remembers header hashes for the run: a tool that edited a header, judged, took the edit back and judged again stored the
+OLD header's object under the NEW header's key, and every gate on every branch then read a match that was none.
 """
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
@@ -30,8 +33,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config
 import match
+import ramdir
 import timing
 
+KEY_VERSION = 2     # g6t1329: objects stored before disk_key (and by worktrees that still run the old code) are not trusted
+CHANGED = "objcache: the source or a header changed while it compiled"
 G6_ROOT = os.environ.get("G6_ROOT", f"{_G6_ROOT}")
 CACHE = Path(os.environ.get("G6_OBJCACHE", G6_ROOT + "/cache/obj"))
 WIBO = os.environ.get("WIBO") or os.environ.get("G6_WIBO") or G6_ROOT + "/work/wibo"
@@ -77,7 +83,7 @@ def uses_version(path, stack=()):
     if path in stack or path == _VERSION_H:
         return False
     try:
-        data = open(path, "rb").read().decode("utf-8", errors="replace")
+        data = Path(path).read_bytes().decode("utf-8", errors="replace")
     except OSError:
         return False
     r = bool(_VERSION_TOKEN.search(data))
@@ -97,8 +103,61 @@ def key(source, cc=None, flags=None, version=None):
     cc, flags = cc or config.DEFAULT_CC, config.source_flags(source, flags)
     path = os.path.normcase(os.path.abspath(str(source)))
     define = config.version_define(version) if uses_version(path) else "any"
-    h = hashlib.sha1(f"{compiler_stamp(cc)}|{lang_flags(source)}|{flags}|{define}|".encode())
+    h = hashlib.sha1(f"{KEY_VERSION}|{compiler_stamp(cc)}|{lang_flags(source)}|{flags}|{define}|".encode())
     h.update(match.header_key(path, (), ()).encode())
+    return h.hexdigest()
+
+
+def disk_key(source, memo, cc=None, flags=None, version=None):
+    """key() read from the disk: nothing match.py or _uses remember about a header counts (g6t1329). memo {}: one per
+    batch, so a header 50 sources include is read once."""
+    root = str(config.ROOT / "include")
+
+    def find(inc, folder):
+        for base in (folder, root):
+            p = os.path.join(base, inc)
+            if os.path.isfile(p):
+                return os.path.normcase(os.path.normpath(os.path.abspath(p)))
+        return None
+
+    def data(path):
+        if ("data", path) not in memo:
+            try:
+                with open(path, "rb") as f:
+                    memo["data", path] = f.read()
+            except OSError:
+                memo["data", path] = None
+        return memo["data", path]
+
+    def header_key(path, stack):        # the same hash as match.header_key (test_objcache_g6t1329 compares them)
+        if ("key", path) in memo:
+            return memo["key", path]
+        if path in stack or data(path) is None:
+            return "-"
+        h = hashlib.sha1(data(path))
+        for inc in match._INCLUDE.findall(data(path).decode("utf-8", errors="replace")):
+            found = find(inc, os.path.dirname(path))
+            if found:
+                h.update(header_key(found, stack + (path,)).encode())
+        memo["key", path] = h.hexdigest()
+        return memo["key", path]
+
+    def versioned(path, stack):
+        if ("version", path) in memo:
+            return memo["version", path]
+        if path in stack or path == _VERSION_H or data(path) is None:
+            return False
+        text = data(path).decode("utf-8", errors="replace")
+        r = bool(_VERSION_TOKEN.search(text)) or any(
+            versioned(p, stack + (path,)) for p in (find(i, os.path.dirname(path)) for i in _ANY_INCLUDE.findall(text)) if p)
+        memo["version", path] = r
+        return r
+
+    cc, flags = cc or config.DEFAULT_CC, config.source_flags(source, flags)
+    path = os.path.normcase(os.path.abspath(str(source)))
+    define = config.version_define(version) if versioned(path, ()) else "any"
+    h = hashlib.sha1(f"{KEY_VERSION}|{compiler_stamp(cc)}|{lang_flags(source)}|{flags}|{define}|".encode())
+    h.update(header_key(path, ()).encode())
     return h.hexdigest()
 
 
@@ -143,7 +202,8 @@ def _compile_locked(cc, flags, batch, version=None):
     if all(path_of(k).exists() for _, k in batch):
         return [(s, True, (path_of(k).with_suffix(".log").read_text(encoding="utf-8") if path_of(k).with_suffix(".log").exists() else "")) for s, k in batch]
     stripes = sorted({k for _, k in batch})
-    ld = CACHE / ".lock"
+    # g6t1377: lock files in RAM (made and removed for every compile; both were journalled on the disk)
+    ld = Path(ramdir.cache(str(CACHE.parent / "objlock"))) if "G6_OBJCACHE" not in os.environ else CACHE / ".lock"
     ld.mkdir(parents=True, exist_ok=True)
     fds = []
     try:
@@ -176,9 +236,23 @@ def _compile_locked(cc, flags, batch, version=None):
             os.close(fd)
 
 
+def _mine(log, name):
+    """the lines of a shared batch log that are about one file: those naming it, each with the source line and the
+    caret armcc prints below a diagnostic (g6t1137: they were dropped, so no repair pass could see the column)"""
+    out, keep = [], False
+    for l in log.splitlines():
+        if name in l:
+            out.append(l); keep = True
+        elif keep and l[:1] in (" ", "\t"):
+            out.append(l)
+        else:
+            keep = False
+    return "\n".join(out)
+
 def _compile_batch(cc, flags, batch, version=None):
     """batch: [(source, key)] of one folder, unique base names. -> [(source, ok, log)]"""
-    out = []
+    out, memo = [], {}
+    same = lambda s, k: disk_key(s, memo, cc, flags, version) == k      # asked after the compile: what the compiler read
     with tempfile.TemporaryDirectory(prefix="g6oc") as tmp:
         cmd, env = _cmd(cc, flags, [s for s, _ in batch], tmp, version)
         r = subprocess.run(cmd, env=env, capture_output=True, text=True)
@@ -191,9 +265,12 @@ def _compile_batch(cc, flags, batch, version=None):
             for s, k in batch:
                 o = os.path.join(tmp, Path(s).stem + ".o")
                 if Path(s).name in blamed:
-                    res.append((s, False, "\n".join(l for l in log.splitlines() if Path(s).name in l)))
+                    res.append((s, False, _mine(log, Path(s).name)))
                 elif os.path.exists(o) and len(blamed) > 0:
-                    mine = "\n".join(l for l in log.splitlines() if Path(s).name in l)
+                    mine = _mine(log, Path(s).name)
+                    if not same(s, k):
+                        res.append((s, False, CHANGED))
+                        continue
                     _store(o, k, mine)
                     res.append((s, True, mine))
                 else:
@@ -208,7 +285,10 @@ def _compile_batch(cc, flags, batch, version=None):
             o = os.path.join(tmp, Path(s).stem + ".o")
             if r.returncode == 0 and os.path.exists(o):
                 # the batch log is shared: keep only the lines naming this file (warnings)
-                mine = "\n".join(l for l in log.splitlines() if Path(s).name in l) if len(batch) > 1 else log
+                mine = _mine(log, Path(s).name) if len(batch) > 1 else log
+                if not same(s, k):
+                    out.append((s, False, CHANGED))
+                    continue
                 _store(o, k, mine)
                 out.append((s, True, mine))
             else:
@@ -222,7 +302,7 @@ _DROP = getattr(os, "un" + "link")  # cache trim only
 
 
 def _flush_agg():
-    if _AGG[0]:
+    if _AGG[0] and (_AGG[1] >= 0.2 or _AGG[0] > 1):   # g6t1377: 47,000 rows an hour were single 20 ms compiles
         timing.log("objcache.build", _AGG[1], _AGG[2], _AGG[3], f"calls={_AGG[0]} miss={_AGG[4]} batches={_AGG[5]}")
         _AGG[:] = [0, 0.0, 0.0, 0, 0, 0]
 
@@ -278,7 +358,7 @@ def trim(budget_gb=None, apply=True):
     return gone, freed, total - freed
 
 
-def build(sources, cc=None, flags=None, jobs=None, batch=None, log=True, version=None):
+def build(sources, cc=None, flags=None, jobs=None, batch=None, log=True, version=None, _tries=3):
     """{source: (object path or None, compile log)} for every source; compiles only the misses.
     version: the game the sources are built for (default: the judged one); it only matters to a
     source that uses GAME_VERSION (uses_version): the others have one object for every game."""
@@ -297,13 +377,19 @@ def build(sources, cc=None, flags=None, jobs=None, batch=None, log=True, version
         if st:
             if t0 - st.st_mtime > 86400:        # LRU stamp for trim(): mtime = last use, written at most once a day per object
                 try:
-                    os.utime(p)
+                    if time.time() - os.stat(p).st_mtime > 3600:     # g6t1377: the trim works in days, not seconds
+                        os.utime(p)
                 except OSError:
                     pass
             lp = p.with_suffix(".log")
             result[s] = (p, lp.read_text(encoding="utf-8") if lp.exists() else "")
         else:
             miss.setdefault((str(Path(s).parent), fs), []).append((s, k))
+    memo = {}
+    if _tries and any(disk_key(s, memo, cc, fs, version) != k for (_, fs), items in miss.items() for s, k in items):
+        import hdrfresh         # a header changed since match.py hashed it: every key of this call is suspect
+        hdrfresh.forget()
+        return build(sources, cc, flags, jobs, batch, want_log, version, _tries - 1)
     batches = []
     for (folder, fs), items in miss.items():
         cur, names = [], set()
@@ -322,6 +408,11 @@ def build(sources, cc=None, flags=None, jobs=None, batch=None, log=True, version
             for res in pool.map(lambda fb: _compile_locked(cc, fb[0], fb[1], version), batches):
                 for s, ok, log in res:
                     result[s] = (path_of(keys[s]) if ok else None, log)
+        again = [s for s in keys if result[s] == (None, CHANGED)]
+        if again and _tries:
+            import hdrfresh
+            hdrfresh.forget()
+            result.update(build(again, cc, flags, jobs, batch, want_log, version, _tries - 1))
     if want_log:
         _agg(time.time() - t0, time.process_time() - c0, len(result), nmiss, len(batches))
     build.last = (len(result), nmiss)

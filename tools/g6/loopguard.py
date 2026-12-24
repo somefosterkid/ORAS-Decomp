@@ -465,11 +465,54 @@ def applies(text):
     return ("while" in text or "goto" in text) and bool(MARK.search(text))
 
 
+CMP0 = r"(?:!\((?P<n%d>[^;{}\n]+?) <= 0U?\)|(?P<p%d>[^;{}\n]+?) > 0U?)"
+GAP = r"(?P<gap>(?:[ \t]*[^\n;{}]+;\n){0,3}?)"            # statements between the counter's 0 and the guard
+POSITIVE = [re.compile(r"(?m)^(?P<ind>[ \t]*)(?P<i>\w+) = 0;\n" + GAP + r"[ \t]*if \(" + CMP0 % (k, k) + r"\) \{\n" + tail, re.S) for k, tail in enumerate((
+    r"(?P<lab>\w+):\n(?P<body>(?:(?!\n\}).)*?)[ \t]*(?P=i) \+= 1;\n[ \t]*if \((?P<end>[^;{}\n]+?) > (?:\(u32\) ?)?(?P=i)\) (?:\{\s*goto (?P=lab);\s*\}|goto (?P=lab);)\n[ \t]*\}\n",
+    r"[ \t]*do \{\n(?P<body>(?:(?!\n\}).)*?)[ \t]*(?P=i) \+= 1;\n[ \t]*\} while \((?P<end>[^;{}\n]+?) > (?:\(u32\) ?)?(?P=i)\);\n[ \t]*\}\n"))]
+
+
+def positive(text, only=None):
+    """g6t2787: i = 0; if (!(N <= 0U)) { loop_1: B; i += 1; if (N > i) goto loop_1; }  (or do { B; i += 1; } while (N > i);)
+    ->  for (i = 0; N > i; i += 1) { B }.  Only when N is the same text in both tests, the counter is not touched between its 0 and the
+    guard, and B neither closes a brace it did not open nor uses the loop's label, break or continue.
+    ONLY: just the n-th such loop."""
+    if " = 0;\n" not in text or " += 1;\n" not in text:
+        return text
+    seen = [0]
+    for rx in POSITIVE:
+        def sub(m):
+            g = m.groupdict()
+            n = next(v for k, v in g.items() if v and re.match(r"[np]\d", k))
+            i, b = g["i"], g["body"]
+            word = lambda w, s: re.search(r"\b%s\b" % re.escape(w), s)
+            if core(n) != core(g["end"]) or word(i, n) or word(i, g["gap"]) or word("break", b) or word("continue", b):
+                return m.group(0)
+            if g.get("lab") and word(g["lab"], b) or re.search(r"\b(?:if|while|for|do|else)\b", g["gap"]):
+                return m.group(0)
+            depth = 0
+            for c in b:
+                depth += (c == "{") - (c == "}")
+                if depth < 0:
+                    return m.group(0)
+            if depth:
+                return m.group(0)
+            seen[0] += 1
+            if only is not None and seen[0] != only + 1:
+                return m.group(0)
+            return "%s%sfor (%s = 0; %s > %s; %s += 1) {\n%s%s}\n" % (g["gap"], g["ind"], i, n, i, i, b, g["ind"])
+        text = rx.sub(sub, text)
+    return text
+
+
 def variants(text):
     m = MARK.search(text)
     if not m or not game_has(m.group(1)):
         return []
     out = []
+    pos = positive(text)
+    if pos != text:
+        out.append(("lpos", pos))
     ws = sorted(wsites(text) + gsites(text) + csites(text))
     if ws:
         out.append(("lwall", wrewrite(text, ws)))

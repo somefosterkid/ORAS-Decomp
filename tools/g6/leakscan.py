@@ -26,6 +26,9 @@ import time
 import numpy as np
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ramdir  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 DUMP = Path(os.environ.get("G6_DUMP", os.environ.get("G6_ROOT", f"{_G6_ROOT}") + "/dump"))
 CACHE = Path(os.environ.get("G6_CACHE", os.environ.get("G6_ROOT", f"{_G6_ROOT}") + "/cache"))
@@ -176,7 +179,7 @@ def cache_sig(dfiles):
 
 def load_results(sig):
     try:
-        s, ent = pickle.loads((CACHE / "leakscan_files.pkl").read_bytes())
+        s, ent = pickle.loads(ramdir.cache(CACHE / "leakscan_files.pkl").read_bytes())
         return ent if s == sig else {}
     except Exception:
         return {}
@@ -194,7 +197,7 @@ def save_results(sig, new, used):
     if len(ent) > CAP:
         ent = dict(sorted(ent.items(), key=lambda kv: kv[1][1])[-CAP:])
     CACHE.mkdir(parents=True, exist_ok=True)
-    pk = CACHE / "leakscan_files.pkl"
+    pk = ramdir.cache(CACHE / "leakscan_files.pkl")
     tmp = pk.with_suffix(f".{os.getpid()}.tmp")
     tmp.write_bytes(pickle.dumps((sig, ent)))
     os.replace(tmp, pk)

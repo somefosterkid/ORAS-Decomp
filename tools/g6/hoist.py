@@ -162,9 +162,14 @@ def deps_of(n, body, names, placed):
 FORCE = "--force" in sys.argv
 
 
-def run(mod, limit):
+def run(mod, limit, only=None):
+    """only (g6t1153, landlint fix): rewrite just these source paths; the shape vote still sees all of src/"""
     defs = collect(mod)
     alldefs = collect() if mod else defs
+    if only is not None:
+        only = {Path(p).resolve() for p in only}
+        defs = {n: [(p, d) for p, d in v if p.resolve() in only] for n, v in defs.items()}
+        defs = {n: v for n, v in defs.items() if v}
     inc = header_names()
     # chosen shape per name: majority over ALL src defs
     chosen = {}

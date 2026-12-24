@@ -1,10 +1,11 @@
-"""g6t800 workscope: the ONE rule for which rows get new work (owner 12-18: only what the PC port needs).
+"""g6t800 workscope: the ONE rule for which rows get new work (only what the PC port needs).
 
     from workscope import in_work_scope, WORK_CLASSES, work_set
     python3 -I tools/g6/workscope.py [WHERE ...]        # class + verdict of rows; no args: per-class counts
 
 Needed (in work scope): config/scope.tsv class
   game     the game's own code
+  lib-pead pead (Nintendo's base library): the needed part (SafeString, Heap, Thread ..), worked on, its own line (g6t2873)
   lib-nw   NintendoWare middleware (nw::gfx/lyt/snd/ut/math/font/...): decompiled for the port
 Not needed (no new drafting / rescoring / census work; existing drafts stay):
   sdk sdk-svc sdk-ipc   CTR SDK nn:: (a native host layer replaces it; keep prototypes/headers only)
@@ -12,6 +13,8 @@ Not needed (no new drafting / rescoring / census work; existing drafts stay):
   online online-touch   nn::nex / netapp / gflnet and its glue
   thumb-runtime         CRT / compiler runtime (host provided)
   veneer fragment       linker stubs, Ghidra cut functions (no source of their own)
+  handasm               game / lib-nw rows of config/g6/handasm.txt (hand-written assembly: no C++ matches them;
+                        g6t1537: laid over scope.tsv here, so a new list row counts at once)
 A row scope.tsv does not list (matched, or not a function start) is out of work scope.
 Matched rows: learn_class / in_learn_scope (config/scope_matched.tsv, scope.py --matched; g6t852).
 Every row-picking path (sweep stages, batch job makers, bucketrun, judge/reoffer passes, trigger drafters, census
@@ -23,9 +26,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORK_CLASSES = frozenset(("game", "lib-nw"))
-SKIP_CLASSES = frozenset(("sdk", "sdk-svc", "sdk-ipc", "pawn", "online", "online-touch", "thumb-runtime", "veneer", "fragment"))
-LIB_SKIP = frozenset(("sdk", "sdk-svc", "sdk-ipc", "pawn", "thumb-runtime"))     # words.py LIB: library code we skip
+WORK_CLASSES = frozenset(("game", "lib-nw", "lib-pead"))
+SKIP_CLASSES = frozenset(("sdk", "sdk-svc", "sdk-ipc", "pawn", "online", "online-touch", "thumb-runtime", "veneer", "fragment", "handasm", "pead-unused", "compiler-runtime"))
+LIB_SKIP = frozenset(("sdk", "sdk-svc", "sdk-ipc", "pawn", "thumb-runtime", "pead-unused", "compiler-runtime"))     # library code we skip
 
 _cache = {}
 
@@ -44,17 +47,28 @@ def _load(root, name="scope.tsv"):
         st = p.stat()
     except OSError:
         return {}, {}
-    k = (str(p), st.st_size, st.st_mtime_ns)
+    asm = Path(root or ROOT) / "config" / "g6" / "handasm.txt"
+    try:
+        a = asm.stat()
+        k = (str(p), st.st_size, st.st_mtime_ns, a.st_size, a.st_mtime_ns)
+    except OSError:
+        asm, k = None, (str(p), st.st_size, st.st_mtime_ns)
     if k not in _cache:
         for x in [x for x in _cache if x[0] == str(p)]:
             del _cache[x]
         by_where, by_rev2 = {}, {}
+        hand = set()
+        if asm:
+            for line in open(asm, encoding="utf-8"):
+                if line.strip() and not line.startswith("#"):
+                    hand.add(canon(line.split("\t")[0]))
         with open(p, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f, delimiter="\t"):
                 w = canon(r["where"])
-                by_where[w] = r["class"]
+                c = "handasm" if w in hand and r["class"] in WORK_CLASSES else r["class"]
+                by_where[w] = c
                 m = w.rpartition(":")[0] or "code.bin"
-                by_rev2[(m, int(r["rev2"], 16))] = r["class"]
+                by_rev2[(m, int(r["rev2"], 16))] = c
         _cache[k] = (by_where, by_rev2)
     return _cache[k]
 
@@ -89,6 +103,19 @@ def is_work_class(cls):
 def in_work_scope(where, root=None):
     """True when the row is code the port needs (scope.tsv class game or lib-nw)"""
     return scope_class(where, root) in WORK_CLASSES
+
+
+def worth_work(where, root=None):
+    """g6t1537: is the row worth work? In work scope (game / lib-nw) and not hand-written assembly, a Ghidra fragment or
+    a linker veneer (each of the three is a class of its own, so this is in_work_scope under the name choosers ask for).
+    Tools reading config/scope.tsv themselves see the same: scope.py writes the class handasm into the file."""
+    return in_work_scope(where, root)
+
+
+def short_draft(size, body):
+    """g6t1565: a draft object under half of the game function's body (10+ instructions) stands for no draft at all: tools that
+    pick rows to repair by status=error take such a row too. size/body in bytes (best.tsv / scope.tsv, decimal)."""
+    return str(size).isdigit() and str(body).isdigit() and int(body) >= 40 and int(size) * 2 < int(body)
 
 
 def work_set(root=None):

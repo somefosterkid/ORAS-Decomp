@@ -21,3 +21,10 @@ def test_fconv_correction():
     prev = {"a": ["scope", 10, 10, 8, "k1", "beam"]}
     cur = {"a": ["scope", 14, 14, 9, "k9", "fconv"]}
     assert wl.ledger(prev, cur)["fconv"] == [4, 4, 1]
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

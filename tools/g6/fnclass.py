@@ -20,7 +20,7 @@ def _load():
     if _mem:
         return _mem["a"], _mem["p"]
     import typeinfer
-    p = Path(os.environ.get("G6_CACHE", f"{_G6_ROOT}/cache")) / "fnclass.json"
+    p = typeinfer.ramdir.cache(Path(os.environ.get("G6_CACHE", f"{_G6_ROOT}/cache")) / "fnclass.json")
     key = "%d:%s" % (typeinfer.CACHE.stat().st_mtime if typeinfer.CACHE.exists() else 0, typeinfer.pyhash())
     c = json.loads(p.read_text()) if p.exists() else None
     if not c or c.get("key") != key:

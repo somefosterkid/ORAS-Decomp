@@ -73,7 +73,7 @@ def aligned_of(obj, where, path):
         if func is None:
             return -1
         code, relocs, thumb = o.body(func)
-        return aligned.distance(where, code, thumb)
+        return aligned.distance(where, code, thumb, relocs)
     except (Exception, SystemExit):     # match.Object.function exits when the object has no such function
         return -1
 

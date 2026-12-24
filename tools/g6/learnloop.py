@@ -48,7 +48,7 @@ def run(args, timeout=3600):
 
 
 def trig(name, files, force):
-    """True (and the key stored) when the key of FILES differs from NAME's last finished key (trigger.py's table)."""
+    """True (and the key stored) when the key of FILES differs from NAME's last finished key."""
     h = hashlib.sha1()
     for f in files:
         p = Path(f)

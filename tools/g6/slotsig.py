@@ -264,7 +264,7 @@ def plan_impl(ot, texts):
         if r['top'] == '0' and r['class']:
             vt[r['class']][int(r['slot'])] = r['target']
     try:
-        pk = pickle.load(open(f'{_G6_ROOT}/cache/typeinfer.pkl', 'rb'))
+        pk = pickle.load(open(__import__('ramdir').cache(f'{_G6_ROOT}/cache/typeinfer.pkl'), 'rb'))
     except OSError:
         pk = {}
     def old(t):

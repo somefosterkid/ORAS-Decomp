@@ -8,8 +8,8 @@ stale = not a g6t* worker branch (those are somebody's work in progress) and wit
 (wt-<branch>) younger than a day. New files only: a file oras has (modified in the branch) is never overwritten,
 it is listed for a human/worker ("modified"). pfarm branches' ledger line went to config/as-v1.4 (the record-path
 bug): record.py rewrites the rows from the judge, the config/ part of a branch is never taken.
-After landing: gate full, merge.sh, then tools/g6/wt_gc.py removes the harvested branches (they are merged
-content-wise but not by ancestry: pass --harvested to wt_gc, see its docstring).
+After landing: gate full, merge.sh, then drop the harvested branches by hand (they are merged
+content-wise but not by ancestry).
 """
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))

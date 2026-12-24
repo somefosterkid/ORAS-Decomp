@@ -1,0 +1,2322 @@
+where	kind	old	new	evidence
+DllBag:126E4	core	4	5	callee reads stack word 0
+DllBag:7098	core	4	5	callee reads stack word 0
+DllBag:A0B4	core	4	5	callee reads stack word 0
+DllBag:A414	core	4	3	r3 dead at call site DllBag:7130 (9 sites), callee reads 3
+DllBattle:12BA4	core	4	5	callee reads stack word 0
+DllBattle:1A4F4	core	4	8	callee reads stack word 3
+DllBattle:1BC48	core	4	5	callee reads stack word 0
+DllBattle:1CE88	core	4	6	callee reads stack word 1
+DllBattle:1D92C	core	4	5	callee reads stack word 0
+DllBattle:1E650	core	2	1	r1 dead at call site DllBattle:6BF54 (1 sites), callee reads 1
+DllBattle:1E750	core	4	5	callee reads stack word 0
+DllBattle:1F0C4	core	4	5	callee reads stack word 0
+DllBattle:1FBD4	core	4	5	callee reads stack word 0
+DllBattle:20E9C	core	4	5	callee reads stack word 0
+DllBattle:210EC	core	4	6	callee reads stack word 1
+DllBattle:2141C	core	4	6	callee reads stack word 1
+DllBattle:21EDC	core	3	2	r2 dead at call site DllBattle:221D4 (1 sites), callee reads 2
+DllBattle:22084	core	4	7	callee reads stack word 2
+DllBattle:230D8	core	4	5	callee reads stack word 0
+DllBattle:2469C	core	4	6	callee reads stack word 1
+DllBattle:25700	core	4	6	callee reads stack word 1
+DllBattle:2632C	core	4	5	callee reads stack word 0
+DllBattle:26760	core	4	6	callee reads stack word 1
+DllBattle:26CB0	core	4	7	callee reads stack word 2
+DllBattle:278D8	core	3	4	callee reads r3
+DllBattle:2813C	core	4	6	callee reads stack word 1
+DllBattle:2CF0C	core	4	5	callee reads stack word 0
+DllBattle:2E14C	core	4	8	callee reads stack word 3
+DllBattle:2EA58	core	4	6	callee reads stack word 1
+DllBattle:2ED6C	core	4	7	callee reads stack word 2
+DllBattle:2F430	core	4	7	callee reads stack word 2
+DllBattle:2F678	core	3	5	callee reads stack word 0
+DllBattle:2F778	core	4	7	callee reads stack word 2
+DllBattle:2FDC0	core	4	6	callee reads stack word 1
+DllBattle:302E4	core	4	5	callee reads stack word 0
+DllBattle:30680	core	4	7	callee reads stack word 2
+DllBattle:30B64	core	4	7	callee reads stack word 2
+DllBattle:30D48	core	4	7	callee reads stack word 2
+DllBattle:311F0	core	4	6	callee reads stack word 1
+DllBattle:31424	core	4	6	callee reads stack word 1
+DllBattle:317C8	core	4	6	callee reads stack word 1
+DllBattle:34F4C	core	4	5	callee reads stack word 0
+DllBattle:35158	f32	0	4	callee reads s3
+DllBattle:3DA50	core	4	5	callee reads stack word 0
+DllBattle:4175C	core	4	6	callee reads stack word 1
+DllBattle:46E08	core	4	5	callee reads stack word 0
+DllBattle:4E2A0	core	4	6	callee reads stack word 1
+DllBattle:501C0	core	4	5	callee reads stack word 0
+DllBattle:50374	core	4	3	r3 dead at call site DllBattle:C6424 (5 sites), callee reads 3
+DllBattle:5051C	core	4	5	callee reads stack word 0
+DllBattle:516FC	core	5	7	callee reads stack word 2
+DllBattle:53500	core	3	2	r2 dead at call site DllBattle:A1D08 (1 sites), callee reads 1
+DllBattle:54A60	core	3	2	r2 dead at call site DllBattle:9D7B8 (4 sites), callee reads 2
+DllBattle:57FA8	core	4	9	callee reads stack word 4
+DllBattle:5855C	core	4	13	callee reads stack word 8
+DllBattle:59AD8	core	9	11	callee reads stack word 6
+DllBattle:59CBC	core	4	11	callee reads stack word 6
+DllBattle:5AA20	core	4	9	callee reads stack word 4
+DllBattle:5D1F0	core	4	3	r3 dead at call site DllBattle:3BC24 (1 sites), callee reads 3
+DllBattle:616C4	f32	0	1	callee reads s0
+DllBattle:6260C	core	3	6	callee reads stack word 1
+DllBattle:64094	core	3	2	r2 dead at call site DllBattle:7C5B4 (5 sites), callee reads 2
+DllBattle:64BE0	core	4	8	callee reads stack word 3
+DllBattle:65830	core	4	12	callee reads stack word 7
+DllBattle:67C90	core	4	8	callee reads stack word 3
+DllBattle:67DD8	core	4	7	callee reads stack word 2
+DllBattle:68120	core	4	8	callee reads stack word 3
+DllBattle:68568	core	4	8	callee reads stack word 3
+DllBattle:6BD08	core	4	2	r2 dead at call site DllBattle:7704C (2 sites), callee reads 2
+DllBattle:6FF24	core	4	10	callee reads stack word 5
+DllBattle:70644	core	4	8	callee reads stack word 3
+DllBattle:715CC	core	4	1	r1 dead at call site DllBattle:1BBF0 (209 sites), callee reads 0
+DllBattle:732E0	core	4	12	callee reads stack word 7
+DllBattle:73D28	core	2	1	r1 dead at call site DllBattle:1A2E4 (5 sites), callee reads 1
+DllBattle:759D8	core	3	2	r2 dead at call site DllBattle:11008 (3 sites), callee reads 2
+DllBattle:75C4C	core	4	3	r3 dead at call site DllBattle:25974 (3 sites), callee reads 3
+DllBattle:76DB0	core	4	1	r1 dead at call site DllBattle:CC20 (24 sites), callee reads 1
+DllBattle:7C0D8	core	4	2	r2 dead at call site DllBattle:8DB94 (6 sites), callee reads 2
+DllBattle:93B34	core	4	5	callee reads stack word 0
+DllBattle:94558	core	4	5	callee reads stack word 0
+DllBattle:949C4	core	1	2	callee reads r1
+DllBattle:95B88	core	4	7	callee reads stack word 2
+DllBattle:9637C	core	4	5	callee reads stack word 0
+DllBattle:98C5C	core	4	8	callee reads stack word 3
+DllBattle:994C8	core	3	2	r2 dead at call site DllBattle:574A0 (1 sites), callee reads 2
+DllBattle:99E0C	core	4	6	callee reads stack word 1
+DllBattle:9ADA0	core	4	6	callee reads stack word 1
+DllBattle:9BB5C	core	4	6	callee reads stack word 1
+DllBattle:9CF80	core	4	6	callee reads stack word 1
+DllBattle:9E25C	core	4	6	callee reads stack word 1
+DllBattle:9F4A0	core	4	6	callee reads stack word 1
+DllBattle:A046C	core	4	5	callee reads stack word 0
+DllBattle:A0C50	core	4	7	callee reads stack word 2
+DllBattle:A3398	core	4	5	callee reads stack word 0
+DllBattle:A5E30	core	4	5	callee reads stack word 0
+DllBattle:A97BC	core	4	2	r2 dead at call site DllBattle:A8E40 (2 sites), callee reads 1
+DllBattle:A9BFC	core	4	7	callee reads stack word 2
+DllBattle:AB7B8	core	4	3	r3 dead at call site DllBattle:7A214 (2 sites), callee reads 3
+DllBattle:AE314	core	4	5	callee reads stack word 0
+DllBattle:AE4F4	core	1	2	callee reads r1
+DllBattle:AEC28	core	4	5	callee reads stack word 0
+DllBattle:B2FAC	core	4	5	callee reads stack word 0
+DllBattle:BEAA8	core	3	4	callee reads r3
+DllBattle:C6B28	core	2	3	callee reads r2
+DllBattle:C8AD8	core	2	3	callee reads r2
+DllBattle:CCF84	core	4	6	callee reads stack word 1
+DllBattle:CE8D8	core	3	6	callee reads stack word 1
+DllBattle:D0B04	core	2	6	callee reads stack word 1
+DllBattle:D1E9C	core	3	2	r2 dead at call site DllBattle:AB68 (2 sites), callee reads 2
+DllBattle:D2A3C	core	3	2	r2 dead at call site DllBattle:5B098 (2 sites), callee reads 2
+DllBattle:D736C	core	4	5	callee reads stack word 0
+DllBattleMatch:1A894	core	4	6	callee reads stack word 1
+DllBattleMatch:1B200	core	4	5	callee reads stack word 0
+DllBattleMatch:47FC	core	4	5	callee reads stack word 0
+DllBattleMatch:C2C0	core	4	5	callee reads stack word 0
+DllBattleMatch:D264	core	4	6	callee reads stack word 1
+DllBattleVideoPlayer:9A78	core	4	7	callee reads stack word 2
+DllBattleVideoPlayer:C754	core	4	5	callee reads stack word 0
+DllBattleVideoPlayer:E650	core	4	5	callee reads stack word 0
+DllBox:107D4	core	4	9	callee reads stack word 4
+DllBox:125DC	core	8	12	callee reads stack word 7
+DllBox:17998	core	5	9	callee reads stack word 4
+DllBox:1860C	core	4	11	callee reads stack word 6
+DllBox:19A24	core	4	8	callee reads stack word 3
+DllBox:1A2DC	core	4	9	callee reads stack word 4
+DllBox:1A970	core	4	7	callee reads stack word 2
+DllBox:1B1E8	core	4	6	callee reads stack word 1
+DllBox:1B40C	core	4	7	callee reads stack word 2
+DllBox:1B5E8	core	4	6	callee reads stack word 1
+DllBox:1D08C	core	4	5	callee reads stack word 0
+DllBox:1E230	core	4	6	callee reads stack word 1
+DllBox:1E9B8	core	4	8	callee reads stack word 3
+DllBox:1F1C4	core	4	8	callee reads stack word 3
+DllBox:CE78	core	4	7	callee reads stack word 2
+DllBox:E914	core	4	9	callee reads stack word 4
+DllBox:F140	core	3	2	r2 dead at call site DllBox:C65C (3 sites), callee reads 1
+DllBoxSearch:237C	core	4	5	callee reads stack word 0
+DllBoxSearch:2520	core	1	5	callee reads stack word 0
+DllColosseum:4B94	core	4	6	callee reads stack word 1
+DllColosseum:9C4	core	4	5	callee reads stack word 0
+DllCommWait:BAC	core	4	5	callee reads stack word 0
+DllCommendation:AE4	core	4	10	callee reads stack word 5
+DllConfig:21F0	core	3	2	r2 dead at call site DllConfig:1BC4 (2 sites), callee reads 1
+DllConfig:2A54	core	4	5	callee reads stack word 0
+DllContest:1242C	core	1	2	callee reads r1
+DllContest:124D8	core	1	2	callee reads r1
+DllContest:12530	core	1	2	callee reads r1
+DllContest:126E8	core	1	2	callee reads r1
+DllContest:127B0	core	1	2	callee reads r1
+DllContest:12808	core	1	2	callee reads r1
+DllContest:129E0	core	1	2	callee reads r1
+DllContest:12A70	core	1	2	callee reads r1
+DllContest:994	core	4	5	callee reads stack word 0
+DllContest:AC0C	core	4	2	r2 dead at call site DllContest:118F0 (1 sites), callee reads 1
+DllContest:CBC4	core	1	2	callee reads r1
+DllContestPhoto:15D4	core	4	5	callee reads stack word 0
+DllContestResult:1360	core	3	2	r2 dead at call site DllContestResult:1EA8 (1 sites), callee reads 1
+DllDendouDemo:2074	core	4	2	r2 dead at call site DllDendouDemo:3904 (3 sites), callee reads 2
+DllDialogCommon:900	core	4	5	callee reads stack word 0
+DllEshop:180	core	2	1	r1 dead at call site DllEshop:1CDC (4 sites), callee reads 0
+DllEshop:300	core	3	2	r2 dead at call site DllEshop:11E0 (1 sites), callee reads 0
+DllEshop:308	core	2	1	r1 dead at call site DllEshop:1218 (1 sites), callee reads 0
+DllEshop:328	core	4	2	r2 dead at call site DllEshop:14E4 (4 sites), callee reads 0
+DllField:10160	core	3	6	callee reads stack word 1
+DllField:107B8	core	4	12	callee reads stack word 7
+DllField:117D0	core	4	9	callee reads stack word 4
+DllField:12820	core	4	5	callee reads stack word 0
+DllField:135C4	core	4	6	callee reads stack word 1
+DllField:141A8	core	4	7	callee reads stack word 2
+DllField:14C44	core	4	9	callee reads stack word 4
+DllField:15768	core	4	6	callee reads stack word 1
+DllField:17614	core	4	6	callee reads stack word 1
+DllField:17D04	core	4	5	callee reads stack word 0
+DllField:18BD0	core	4	5	callee reads stack word 0
+DllField:19564	core	4	5	callee reads stack word 0
+DllField:1A810	core	4	7	callee reads stack word 2
+DllField:1B6FC	core	4	6	callee reads stack word 1
+DllField:1BC4C	f32	0	1	callee reads s0
+DllField:1D104	core	4	5	callee reads stack word 0
+DllField:1D974	core	4	5	callee reads stack word 0
+DllField:1E57C	core	4	7	callee reads stack word 2
+DllField:1E7F4	core	4	5	callee reads stack word 0
+DllField:1E91C	core	1	2	callee reads r1
+DllField:1ED50	core	4	5	callee reads stack word 0
+DllField:1FDE8	core	4	5	callee reads stack word 0
+DllField:20D14	core	4	8	callee reads stack word 3
+DllField:21580	core	4	6	callee reads stack word 1
+DllField:217D8	core	4	6	callee reads stack word 1
+DllField:253CC	core	4	8	callee reads stack word 3
+DllField:25504	core	4	6	callee reads stack word 1
+DllField:256CC	core	4	5	callee reads stack word 0
+DllField:259F0	core	4	7	callee reads stack word 2
+DllField:25B8C	core	4	9	callee reads stack word 4
+DllField:260F8	core	4	9	callee reads stack word 4
+DllField:271F8	core	4	7	callee reads stack word 2
+DllField:2791C	core	4	6	callee reads stack word 1
+DllField:27E10	core	4	7	callee reads stack word 2
+DllField:28DAC	core	4	6	callee reads stack word 1
+DllField:29194	core	1	5	callee reads stack word 0
+DllField:29194	f32	0	6	callee reads s5
+DllField:29F54	core	4	7	callee reads stack word 2
+DllField:2A328	core	4	5	callee reads stack word 0
+DllField:2A444	core	4	7	callee reads stack word 2
+DllField:2B678	core	3	5	callee reads stack word 0
+DllField:2BCA8	core	4	6	callee reads stack word 1
+DllField:2D6C0	core	4	7	callee reads stack word 2
+DllField:2DAE8	core	4	7	callee reads stack word 2
+DllField:2DCA8	core	4	6	callee reads stack word 1
+DllField:34B24	core	4	7	callee reads stack word 2
+DllField:34FD8	core	4	8	callee reads stack word 3
+DllField:352B0	core	4	5	callee reads stack word 0
+DllField:35774	core	4	6	callee reads stack word 1
+DllField:36770	core	1	3	callee reads r2
+DllField:37080	core	1	4	callee reads r3
+DllField:39E00	core	4	7	callee reads stack word 2
+DllField:3A28C	core	4	5	callee reads stack word 0
+DllField:3A2E0	core	4	10	callee reads stack word 5
+DllField:3A2E0	f32	0	1	callee reads s0
+DllField:3A500	core	4	8	callee reads stack word 3
+DllField:3AC84	core	4	6	callee reads stack word 1
+DllField:3B330	core	4	14	callee reads stack word 9
+DllField:40F3C	core	4	6	callee reads stack word 1
+DllField:418F0	core	4	11	callee reads stack word 6
+DllField:422AC	core	4	5	callee reads stack word 0
+DllField:43B68	core	4	11	callee reads stack word 6
+DllField:43FB0	core	4	10	callee reads stack word 5
+DllField:46F98	core	4	6	callee reads stack word 1
+DllField:49C94	core	4	5	callee reads stack word 0
+DllField:4B630	core	4	5	callee reads stack word 0
+DllField:62C58	core	4	12	callee reads stack word 7
+DllField:644B8	core	6	10	callee reads stack word 5
+DllField:68590	core	4	6	callee reads stack word 1
+DllField:6872C	core	4	7	callee reads stack word 2
+DllField:69100	core	4	8	callee reads stack word 3
+DllField:691D8	core	3	2	r2 dead at call site DllField:D6290 (2 sites), callee reads 2
+DllField:69378	core	4	3	r3 dead at call site DllField:69998 (9 sites), callee reads 3
+DllField:698DC	core	4	2	r2 dead at call site DllField:D3040 (3 sites), callee reads 1
+DllField:6D74	core	4	6	callee reads stack word 1
+DllField:6D970	core	4	1	r1 dead at call site DllField:C9C28 (2 sites), callee reads 1
+DllField:6F574	core	2	1	r1 dead at call site DllField:C377C (2 sites), callee reads 1
+DllField:70B80	core	4	12	callee reads stack word 7
+DllField:724F4	core	2	1	r1 dead at call site DllField:B0344 (4 sites), callee reads 1
+DllField:73720	core	4	7	callee reads stack word 2
+DllField:73E1C	core	4	9	callee reads stack word 4
+DllField:75040	f32	3	4	callee reads s3
+DllField:76598	core	4	7	callee reads stack word 2
+DllField:76A4C	core	4	5	callee reads stack word 0
+DllField:79240	core	2	1	r1 dead at call site DllField:9D674 (2 sites), callee reads 1
+DllField:798EC	core	4	3	r3 dead at call site DllField:78874 (2 sites), callee reads 2
+DllField:7AFC4	core	3	2	r2 dead at call site DllField:6F3EC (4 sites), callee reads 2
+DllField:7D340	core	4	9	callee reads stack word 4
+DllField:7D5F4	core	4	11	callee reads stack word 6
+DllField:80090	f32	0	2	callee reads s1
+DllField:80738	core	3	1	r1 dead at call site DllField:438EC (2 sites), callee reads 1
+DllField:80B04	core	4	5	callee reads stack word 0
+DllField:80C78	core	6	18	callee reads stack word 13
+DllField:82FF8	core	4	5	callee reads stack word 0
+DllField:846B8	core	4	2	r2 dead at call site DllField:83F30 (2 sites), callee reads 2
+DllField:86C80	core	5	8	callee reads stack word 3
+DllField:87A38	f32	0	1	callee reads s0
+DllField:87B28	core	4	8	callee reads stack word 3
+DllField:89264	core	4	2	r2 dead at call site DllField:894C0 (9 sites), callee reads 1
+DllField:8DB00	core	3	2	r2 dead at call site DllField:9B994 (2 sites), callee reads 1
+DllField:8E67C	core	4	10	callee reads stack word 5
+DllField:8F530	f32	0	2	callee reads s1
+DllField:8FD50	core	4	7	callee reads stack word 2
+DllField:9058C	core	2	1	r1 dead at call site DllField:1B220 (2 sites), callee reads 1
+DllField:915B4	core	3	2	r2 dead at call site DllField:2F9EC (3 sites), callee reads 2
+DllField:92BE0	core	4	3	r3 dead at call site DllField:A8C8 (7 sites), callee reads 3
+DllField:93204	core	4	2	r2 dead at call site DllField:CCFC (5 sites), callee reads 2
+DllField:95C4	core	4	5	callee reads stack word 0
+DllField:97EA0	core	4	5	callee reads stack word 0
+DllField:98078	core	4	15	callee reads stack word 10
+DllField:988D8	core	4	8	callee reads stack word 3
+DllField:99D8	core	4	9	callee reads stack word 4
+DllField:9E3D4	core	4	7	callee reads stack word 2
+DllField:A0BF8	core	4	6	callee reads stack word 1
+DllField:A0E70	core	4	6	callee reads stack word 1
+DllField:A1048	core	1	2	callee reads r1
+DllField:A15A0	core	3	5	callee reads stack word 0
+DllField:A67C4	core	3	10	callee reads stack word 5
+DllField:A67C4	f32	0	2	callee reads s1
+DllField:B0C44	core	4	8	callee reads stack word 3
+DllField:B2160	core	4	6	callee reads stack word 1
+DllField:B4840	core	4	10	callee reads stack word 5
+DllField:B587C	core	4	10	callee reads stack word 5
+DllField:B6174	core	4	10	callee reads stack word 5
+DllField:B6F54	core	4	9	callee reads stack word 4
+DllField:B9614	core	4	11	callee reads stack word 6
+DllField:BA4A8	core	4	11	callee reads stack word 6
+DllField:BB070	core	4	10	callee reads stack word 5
+DllField:BB37C	core	4	9	callee reads stack word 4
+DllField:BB764	core	4	10	callee reads stack word 5
+DllField:BBC2C	core	4	14	callee reads stack word 9
+DllField:BC6E4	core	4	10	callee reads stack word 5
+DllField:BDA1C	core	4	10	callee reads stack word 5
+DllField:BE5FC	core	4	10	callee reads stack word 5
+DllField:BF504	core	4	10	callee reads stack word 5
+DllField:BF8D4	core	4	11	callee reads stack word 6
+DllField:C0544	core	4	9	callee reads stack word 4
+DllField:C2614	core	4	10	callee reads stack word 5
+DllField:C3168	core	4	10	callee reads stack word 5
+DllField:C3D54	core	4	11	callee reads stack word 6
+DllField:C4E98	core	4	11	callee reads stack word 6
+DllField:C58D8	core	4	10	callee reads stack word 5
+DllField:C5F64	core	4	5	callee reads stack word 0
+DllField:C9F0C	core	4	6	callee reads stack word 1
+DllField:CF1C0	core	4	10	callee reads stack word 5
+DllField:CF234	core	4	10	callee reads stack word 5
+DllField:D0E18	core	1	3	callee reads r2
+DllField:D1A18	core	4	5	callee reads stack word 0
+DllField:D2254	core	3	2	r2 dead at call site DllField:D2168 (1 sites), callee reads 2
+DllField:D2EC	core	4	9	callee reads stack word 4
+DllField:D5B4C	core	4	8	callee reads stack word 3
+DllField:D9DD4	core	4	5	callee reads stack word 0
+DllField:DAF50	core	4	6	callee reads stack word 1
+DllField:DB988	core	4	6	callee reads stack word 1
+DllField:DC090	core	3	4	callee reads r3
+DllField:DC4BC	core	3	6	callee reads stack word 1
+DllField:DCD70	core	3	6	callee reads stack word 1
+DllField:DD3D0	core	4	6	callee reads stack word 1
+DllField:DDC80	core	3	6	callee reads stack word 1
+DllField:DE7C0	core	4	6	callee reads stack word 1
+DllField:DEB4C	core	4	6	callee reads stack word 1
+DllField:DFBB4	core	3	6	callee reads stack word 1
+DllField:E0658	core	4	6	callee reads stack word 1
+DllField:E10A8	core	3	6	callee reads stack word 1
+DllField:E1214	core	3	6	callee reads stack word 1
+DllField:E1750	core	4	6	callee reads stack word 1
+DllField:E24F0	core	4	6	callee reads stack word 1
+DllField:E2B1C	core	4	6	callee reads stack word 1
+DllField:E2FDC	core	4	6	callee reads stack word 1
+DllField:E34CC	core	2	6	callee reads stack word 1
+DllField:E35F0	core	3	6	callee reads stack word 1
+DllField:E3C4C	core	4	6	callee reads stack word 1
+DllField:E473C	core	3	6	callee reads stack word 1
+DllField:E49F8	core	3	6	callee reads stack word 1
+DllField:E5728	core	4	7	callee reads stack word 2
+DllField:E5FC8	core	4	5	callee reads stack word 0
+DllField:E6100	f32	0	2	callee reads s1
+DllField:E6584	core	4	6	callee reads stack word 1
+DllField:E6A6C	core	4	6	callee reads stack word 1
+DllField:E7054	core	4	6	callee reads stack word 1
+DllField:E7240	core	4	6	callee reads stack word 1
+DllField:E86BC	core	4	6	callee reads stack word 1
+DllField:E8ABC	core	4	9	callee reads stack word 4
+DllField:F964	core	4	11	callee reads stack word 6
+DllFieldEventContactEncount:180	core	4	7	callee reads stack word 2
+DllFieldEventPlayer:2180	core	4	5	callee reads stack word 0
+DllFriendEntry:18A4	core	4	3	r3 dead at call site DllFriendEntry:14D0 (2 sites), callee reads 3
+DllGts:10E2C	core	4	3	r3 dead at call site DllGts:11FA0 (4 sites), callee reads 3
+DllGts:14ACC	core	4	5	callee reads stack word 0
+DllGts:14C70	core	4	7	callee reads stack word 2
+DllGts:17D3C	core	4	5	callee reads stack word 0
+DllGts:17F20	core	4	5	callee reads stack word 0
+DllGts:19BD8	core	4	10	callee reads stack word 5
+DllGts:1A064	core	4	7	callee reads stack word 2
+DllGts:2408	core	4	5	callee reads stack word 0
+DllGts:2D68	core	4	5	callee reads stack word 0
+DllGts:C148	core	4	3	r3 dead at call site DllGts:D698 (8 sites), callee reads 3
+DllGts:D324	core	4	3	r3 dead at call site DllGts:156B0 (2 sites), callee reads 3
+DllGts:D5FC	core	4	7	callee reads stack word 2
+DllGts:ECA0	core	3	2	r2 dead at call site DllGts:8D70 (2 sites), callee reads 2
+DllHeading:3750	core	4	5	callee reads stack word 0
+DllHeading:43D0	core	2	1	r1 dead at call site DllHeading:76D0 (2 sites), callee reads 1
+DllHologramMail:202C	core	1	5	callee reads stack word 0
+DllHologramMail:2210	core	4	6	callee reads stack word 1
+DllHologramMail:2520	core	1	5	callee reads stack word 0
+DllHologramMail:298C	core	1	2	callee reads r1
+DllHologramMail:2BD8	core	1	2	callee reads r1
+DllHologramMail:39CC	core	4	6	callee reads stack word 1
+DllHologramMail:4690	core	4	6	callee reads stack word 1
+DllHologramMail:546C	core	4	13	callee reads stack word 8
+DllHologramMail:5A74	core	4	5	callee reads stack word 0
+DllHologramMail:C43C	core	1	5	callee reads stack word 0
+DllHologramMail:C624	core	4	6	callee reads stack word 1
+DllHologramMail:C93C	core	1	5	callee reads stack word 0
+DllHologramMail:CB50	core	1	2	callee reads r1
+DllHologramMail:CC50	core	1	2	callee reads r1
+DllHologramMail:DC9C	core	4	5	callee reads stack word 0
+DllKawaigari:102F8	core	4	8	callee reads stack word 3
+DllKawaigari:10EAC	core	4	8	callee reads stack word 3
+DllKawaigari:11548	core	4	5	callee reads stack word 0
+DllKawaigari:12EE4	core	4	6	callee reads stack word 1
+DllKawaigari:13804	core	4	2	r2 dead at call site DllKawaigari:13DBC (1 sites), callee reads 2
+DllKawaigari:13C44	core	4	5	callee reads stack word 0
+DllKawaigari:14088	core	4	8	callee reads stack word 3
+DllKawaigari:1E574	core	4	5	callee reads stack word 0
+DllKawaigari:1FA9C	core	2	1	r1 dead at call site DllKawaigari:1F258 (9 sites), callee reads 0
+DllKawaigari:20E14	core	4	3	r3 dead at call site DllKawaigari:2029C (4 sites), callee reads 3
+DllKawaigari:2154C	core	4	3	r3 dead at call site DllKawaigari:204CC (2 sites), callee reads 3
+DllKawaigari:216EC	core	6	8	callee reads stack word 3
+DllKawaigari:21790	f32	0	2	callee reads s1
+DllKawaigari:21994	core	4	13	callee reads stack word 8
+DllKawaigari:22160	core	4	6	callee reads stack word 1
+DllKawaigari:22614	core	4	9	callee reads stack word 4
+DllKawaigari:23324	core	6	10	callee reads stack word 5
+DllKawaigari:23E60	core	4	3	r3 dead at call site DllKawaigari:235AC (4 sites), callee reads 3
+DllKawaigari:2A18	core	4	5	callee reads stack word 0
+DllKawaigari:30BC	core	4	5	callee reads stack word 0
+DllKawaigari:385D4	core	1	2	callee reads r1
+DllKawaigari:38AB4	core	4	5	callee reads stack word 0
+DllKawaigari:39174	core	4	5	callee reads stack word 0
+DllKawaigari:39C8	core	4	8	callee reads stack word 3
+DllKawaigari:3A510	core	1	2	callee reads r1
+DllKawaigari:417C	core	4	6	callee reads stack word 1
+DllKawaigari:438B0	core	4	9	callee reads stack word 4
+DllKawaigari:4430	core	4	6	callee reads stack word 1
+DllKawaigari:4DCC	core	4	6	callee reads stack word 1
+DllKawaigari:5EB4	core	3	6	callee reads stack word 1
+DllKawaigari:61E8	core	4	11	callee reads stack word 6
+DllKawaigari:88A8	core	4	6	callee reads stack word 1
+DllKawaigari:8C38	core	4	6	callee reads stack word 1
+DllKawaigari:904C	core	4	6	callee reads stack word 1
+DllKawaigari:9BC8	core	4	6	callee reads stack word 1
+DllKawaigari:A430	core	4	5	callee reads stack word 0
+DllKawaigari:B2CC	core	4	6	callee reads stack word 1
+DllKawaigari:B398	core	3	6	callee reads stack word 1
+DllKawaigari:C5CC	core	4	6	callee reads stack word 1
+DllKawaigari:C884	core	4	7	callee reads stack word 2
+DllKawaigari:D0E8	core	4	8	callee reads stack word 3
+DllKawaigari:DEF0	core	4	10	callee reads stack word 5
+DllKawaigari:E464	core	4	9	callee reads stack word 4
+DllKawaigari:E66C	core	4	7	callee reads stack word 2
+DllKawaigari:EA18	core	4	9	callee reads stack word 4
+DllKawaigariArrange:25AC	core	3	2	r2 dead at call site DllKawaigariArrange:5414 (2 sites), callee reads 1
+DllKawaigariArrange:3A74	core	3	2	r2 dead at call site DllKawaigariArrange:2230 (3 sites), callee reads 2
+DllKawaigariArrange:4E84	core	4	3	r3 dead at call site DllKawaigariArrange:7D8 (4 sites), callee reads 3
+DllLangSelect:F54	core	3	1	r1 dead at call site DllLangSelect:F50 (2 sites), callee reads 1
+DllNuts:22CC	core	3	2	r2 dead at call site DllNuts:2788 (1 sites), callee reads 1
+DllNuts:5180	core	4	5	callee reads stack word 0
+DllPCMenu:2778	core	4	5	callee reads stack word 0
+DllPoke3Select:1060	core	4	5	callee reads stack word 0
+DllPoke3Select:2558	core	3	1	r1 dead at call site DllPoke3Select:3574 (6 sites), callee reads 1
+DllPokeList:15E8	core	4	5	callee reads stack word 0
+DllPokeList:19CC	core	4	7	callee reads stack word 2
+DllPokeList:2288	core	4	6	callee reads stack word 1
+DllPokeList:6568	core	4	5	callee reads stack word 0
+DllPokeList:6B70	core	3	2	r2 dead at call site DllPokeList:5F7C (3 sites), callee reads 1
+DllPokeList:9164	core	4	3	r3 dead at call site DllPokeList:16FC (3 sites), callee reads 3
+DllPokeList:918	core	4	6	callee reads stack word 1
+DllPokeList:B0C	core	4	5	callee reads stack word 0
+DllPorocCase:1148	core	4	5	callee reads stack word 0
+DllPorocCase:441C	core	4	6	callee reads stack word 1
+DllPorocCase:470C	core	4	6	callee reads stack word 1
+DllPorocCase:4E90	core	4	5	callee reads stack word 0
+DllPorocCase:96B0	core	4	2	r2 dead at call site DllPorocCase:37A0 (2 sites), callee reads 2
+DllPorocCase:DDE8	core	1	2	callee reads r1
+DllPorocCase:E458	core	4	5	callee reads stack word 0
+DllPssAssistPower:2138	core	4	5	callee reads stack word 0
+DllPssAssistPower:2694	core	4	8	callee reads stack word 3
+DllPssAssistPower:2ED0	core	4	5	callee reads stack word 0
+DllPssCharaMenu:1B24	core	4	3	r3 dead at call site DllPssCharaMenu:1F90 (5 sites), callee reads 3
+DllPssCharaMenu:2EF4	core	4	9	callee reads stack word 4
+DllPssConfig:1744	core	4	5	callee reads stack word 0
+DllPssFavorite:1184	core	4	7	callee reads stack word 2
+DllPssFavorite:1BFC	core	4	8	callee reads stack word 3
+DllPssIconSelect:14BC	core	3	2	r2 dead at call site DllPssIconSelect:1448 (2 sites), callee reads 1
+DllPssIconSelect:1ECC	core	4	5	callee reads stack word 0
+DllPssMainMenu:1BC4	core	4	7	callee reads stack word 2
+DllPssMessageWindow:E2C	core	4	11	callee reads stack word 6
+DllPssPlaySelect:A20	core	4	7	callee reads stack word 2
+DllPssRuleSelect:1FEC	core	4	7	callee reads stack word 2
+DllPuzzle:7D08	core	2	1	r1 dead at call site DllPuzzle:A4D0 (1 sites), callee reads 1
+DllPuzzle:9650	core	4	8	callee reads stack word 3
+DllRandomTrade:13C0	core	4	7	callee reads stack word 2
+DllRandomTrade:3004	core	4	9	callee reads stack word 4
+DllRandomTrade:BFC	core	4	9	callee reads stack word 4
+DllReport:2558	core	4	8	callee reads stack word 3
+DllReport:2A78	core	4	11	callee reads stack word 6
+DllSangoStaffroll:391C	core	4	7	callee reads stack word 2
+DllSangoStaffroll:4B84	core	3	8	callee reads stack word 3
+DllSangoStaffroll:51A8	core	4	9	callee reads stack word 4
+DllSangoZukan:12914	core	4	3	r3 dead at call site DllSangoZukan:118D0 (4 sites), callee reads 2
+DllSangoZukan:144C4	core	2	1	r1 dead at call site DllSangoZukan:12CBC (3 sites), callee reads 1
+DllSangoZukan:15BB0	core	2	1	r1 dead at call site DllSangoZukan:24974 (21 sites), callee reads 1
+DllSangoZukan:17670	core	4	2	r2 dead at call site DllSangoZukan:98E0 (2 sites), callee reads 1
+DllSangoZukan:17B7C	core	3	2	r2 dead at call site DllSangoZukan:6D60 (2 sites), callee reads 1
+DllSangoZukan:189B0	core	4	2	r2 dead at call site DllSangoZukan:8A8C (2 sites), callee reads 2
+DllSangoZukan:189C	core	4	2	r2 dead at call site DllSangoZukan:19280 (2 sites), callee reads 2
+DllSangoZukan:18A60	core	3	1	r1 dead at call site DllSangoZukan:182BC (2 sites), callee reads 1
+DllSangoZukan:18B30	core	2	1	r1 dead at call site DllSangoZukan:182B4 (3 sites), callee reads 1
+DllSangoZukan:1A140	core	5	8	callee reads stack word 3
+DllSangoZukan:28758	core	4	9	callee reads stack word 4
+DllSangoZukan:2A5E8	core	4	9	callee reads stack word 4
+DllSangoZukan:2B3DC	core	4	5	callee reads stack word 0
+DllSangoZukan:CA74	core	4	5	callee reads stack word 0
+DllSangoZukan:FB84	core	4	7	callee reads stack word 2
+DllSequence:17A8	core	4	6	callee reads stack word 1
+DllSequence:A3A4	core	3	2	r2 dead at call site DllSequence:CDD4 (2 sites), callee reads 2
+DllSequence:A7A0	core	4	9	callee reads stack word 4
+DllShinkaDemo:1688	core	4	11	callee reads stack word 6
+DllSkyTrip:12C4	core	4	11	callee reads stack word 6
+DllSkyTrip:16FC	core	4	6	callee reads stack word 1
+DllSkyTrip:1C30	core	3	5	callee reads stack word 0
+DllSkyTrip:3980	core	4	5	callee reads stack word 0
+DllSkyTrip:5F58	core	3	2	r2 dead at call site DllSkyTrip:A128 (1 sites), callee reads 2
+DllSkyTrip:6FC0	core	4	2	r2 dead at call site DllSkyTrip:6810 (2 sites), callee reads 1
+DllSkyTrip:A9C	core	4	9	callee reads stack word 4
+DllSkyTrip:EA8	core	4	7	callee reads stack word 2
+DllSparring:11844	core	1	4	callee reads r3
+DllSparring:15354	core	1	2	callee reads r1
+DllSparring:1634C	core	4	5	callee reads stack word 0
+DllSparring:16430	core	4	6	callee reads stack word 1
+DllSparring:170AC	core	4	5	callee reads stack word 0
+DllSparring:8094	core	4	5	callee reads stack word 0
+DllSparring:8300	core	4	13	callee reads stack word 8
+DllSparring:8E78	core	4	5	callee reads stack word 0
+DllSparring:8F9C	core	4	7	callee reads stack word 2
+DllSparring:9228	core	4	5	callee reads stack word 0
+DllSparring:A5A4	core	4	5	callee reads stack word 0
+DllSparring:ADCC	core	3	2	r2 dead at call site DllSparring:6E3C (4 sites), callee reads 2
+DllSparring:AF50	core	4	3	r3 dead at call site DllSparring:396C (23 sites), callee reads 3
+DllSparring:C574	core	6	12	callee reads stack word 7
+DllSparring:CAF0	f32	0	2	callee reads s1
+DllSparring:D690	core	4	7	callee reads stack word 2
+DllSparring:D858	core	4	8	callee reads stack word 3
+DllStartMenu:1214	core	4	8	callee reads stack word 3
+DllStatus:34A0	core	4	5	callee reads stack word 0
+DllStatus:57A8	core	4	6	callee reads stack word 1
+DllStatus:613C	core	4	7	callee reads stack word 2
+DllStatus:70C4	core	3	2	r2 dead at call site DllStatus:AC1C (3 sites), callee reads 1
+DllStatus:72B4	core	4	3	r3 dead at call site DllStatus:AC3C (4 sites), callee reads 3
+DllStatus:7A18	core	4	6	callee reads stack word 1
+DllStatus:9154	core	1	3	callee reads r2
+DllStatus:A688	core	1	2	callee reads r1
+DllStrInput:2D84	core	4	3	r3 dead at call site DllStrInput:3BD0 (4 sites), callee reads 3
+DllTitle:116FC	core	4	3	r3 dead at call site DllTitle:F750 (11 sites), callee reads 3
+DllTitle:11A30	core	2	1	r1 dead at call site DllTitle:12148 (2 sites), callee reads 1
+DllTitle:12BE8	core	2	1	r1 dead at call site DllTitle:167E0 (3 sites), callee reads 1
+DllTitle:13820	core	2	5	callee reads stack word 0
+DllTitle:14E28	core	4	1	r1 dead at call site DllTitle:16C34 (1 sites), callee reads 1
+DllTitle:15594	core	4	6	callee reads stack word 1
+DllTitle:15C80	core	1	5	callee reads stack word 0
+DllTitle:15E28	core	4	5	callee reads stack word 0
+DllTitle:1D110	core	4	5	callee reads stack word 0
+DllTitle:D464	core	4	5	callee reads stack word 0
+DllTitle:E27C	core	4	5	callee reads stack word 0
+DllTitle:E560	core	2	1	r1 dead at call site DllTitle:1CC44 (2 sites), callee reads 1
+DllTownmap:17E8	core	1	2	callee reads r1
+DllTownmap:3510	core	4	6	callee reads stack word 1
+DllTownmap:42A4	core	4	5	callee reads stack word 0
+DllTownmap:5A20	core	3	2	r2 dead at call site DllTownmap:31E0 (3 sites), callee reads 2
+DllTownmap:5A80	core	3	2	r2 dead at call site DllTownmap:338C (3 sites), callee reads 2
+DllTownmap:5AE8	core	4	3	r3 dead at call site DllTownmap:ADB0 (4 sites), callee reads 3
+DllTownmap:79A8	core	1	5	callee reads stack word 0
+DllTownmap:7BFC	core	4	5	callee reads stack word 0
+DllTownmap:8BAC	core	4	5	callee reads stack word 0
+DllTownmap:8D90	core	1	5	callee reads stack word 0
+DllTownmap:9258	core	4	5	callee reads stack word 0
+DllTownmap:9DA0	f32	0	3	callee reads s2
+DllTownmap:A770	core	4	6	callee reads stack word 1
+DllTownmap:B258	core	1	5	callee reads stack word 0
+DllTownmap:B484	core	4	5	callee reads stack word 0
+DllTownmap:BFC0	core	4	6	callee reads stack word 1
+DllTownmap:C9D8	core	1	5	callee reads stack word 0
+DllTownmap:CADC	core	4	5	callee reads stack word 0
+DllTownmap:CCC8	core	1	5	callee reads stack word 0
+DllTownmap:CEA0	core	1	5	callee reads stack word 0
+DllTradeDemo:E3C	core	4	6	callee reads stack word 1
+DllTradelist:7B4C	core	1	14	callee reads stack word 9
+DllTradelist:9B9C	core	4	5	callee reads stack word 0
+DllTradelist:9E1C	core	4	5	callee reads stack word 0
+DllTradelist:B438	core	4	5	callee reads stack word 0
+DllTrainerCase:C74	core	4	6	callee reads stack word 1
+DllTrialDownload:5CCC	core	4	2	r2 dead at call site DllTrialDownload:6088 (3 sites), callee reads 1
+DllTrialDownload:65C0	core	4	7	callee reads stack word 2
+DllTrialHouseResult:101C	core	4	5	callee reads stack word 0
+DllUSAreaFriendShip:1C8C	core	4	9	callee reads stack word 4
+DllUSAreaFriendShip:20B8	core	1	5	callee reads stack word 0
+DllUSAreaFriendShip:255C	core	1	6	callee reads stack word 1
+DllUSAreaFriendShip:2A04	core	1	2	callee reads r1
+DllUSAreaFriendShip:2F8	core	1	5	callee reads stack word 0
+DllUSAreaFriendShip:6F8	core	1	6	callee reads stack word 1
+DllUSGymWater:1904	core	4	2	r2 dead at call site DllUSGymWater:10D4 (4 sites), callee reads 2
+DllUSSecretBase:10794	core	4	5	callee reads stack word 0
+DllUSSecretBase:1694	core	3	5	callee reads stack word 0
+DllUSSecretBase:30E4	core	4	5	callee reads stack word 0
+DllUSSecretBase:7C38	core	4	2	r2 dead at call site DllUSSecretBase:BDEC (3 sites), callee reads 2
+DllUSSecretBase:80C0	core	4	2	r2 dead at call site DllUSSecretBase:C020 (2 sites), callee reads 1
+DllUSSecretBase:8D40	core	4	1	r1 dead at call site DllUSSecretBase:1574 (5 sites), callee reads 1
+DllUSSecretBase:9180	core	4	9	callee reads stack word 4
+DllUSSecretBase:98B0	core	4	5	callee reads stack word 0
+DllUSSecretBase:A4D4	core	4	5	callee reads stack word 0
+DllUSSecretBase:EC4	core	4	5	callee reads stack word 0
+DllUSSecretBase:F1FC	core	4	5	callee reads stack word 0
+DllUSSecretBase:F338	core	4	6	callee reads stack word 1
+DllUSSecretBase:F828	core	4	5	callee reads stack word 0
+DllUSSecretBase:F95C	core	4	6	callee reads stack word 1
+DllUSSecretBase:FC88	core	4	5	callee reads stack word 0
+DllUSSecretBase:FDE8	core	4	6	callee reads stack word 1
+DllUSSecretBase:FF4	core	4	5	callee reads stack word 0
+DllWazaOboe:1704	core	4	10	callee reads stack word 5
+DllWazaOboe:22C8	core	4	7	callee reads stack word 2
+DllWazaOboe:2CC8	core	4	8	callee reads stack word 3
+DllWazaOboe:3A98	core	5	8	callee reads stack word 3
+DllWazaOboe:48F8	core	4	9	callee reads stack word 4
+DllWazaOmoidashi:2344	core	4	5	callee reads stack word 0
+DllWazaOmoidashi:25D0	core	4	6	callee reads stack word 1
+DllWazaOmoidashi:2CD4	core	4	5	callee reads stack word 0
+DllWazaOmoidashi:3C48	core	4	7	callee reads stack word 2
+DllWazaOmoidashi:45BC	core	4	5	callee reads stack word 0
+DllWazaOmoidashi:48AC	core	4	5	callee reads stack word 0
+DllWazaOmoidashi:543C	core	4	5	callee reads stack word 0
+DllWazaOmoidashi:5518	core	4	5	callee reads stack word 0
+DllWazaOmoidashi:5550	core	4	5	callee reads stack word 0
+DllWazaOmoidashi:5694	core	4	5	callee reads stack word 0
+code.bin:100100	core	3	4	callee reads r3
+code.bin:109D04	core	4	5	callee reads stack word 0
+code.bin:10A610	core	4	5	callee reads stack word 0
+code.bin:10C638	core	1	10	callee reads stack word 5
+code.bin:10C810	core	4	5	callee reads stack word 0
+code.bin:10CAA0	core	4	6	callee reads stack word 1
+code.bin:10D018	core	3	2	r2 dead at call site code.bin:107A28 (5 sites), callee reads 2
+code.bin:10D5AC	core	4	7	callee reads stack word 2
+code.bin:10DCA4	core	4	5	callee reads stack word 0
+code.bin:10DF4C	core	4	6	callee reads stack word 1
+code.bin:10E070	core	3	2	r2 dead at call site DllPokeList:1B20 (7 sites), callee reads 0
+code.bin:10EE38	core	4	1	r1 dead at call site code.bin:420D58 (3 sites), callee reads 1
+code.bin:10F85C	core	3	1	r1 dead at call site code.bin:109618 (1 sites), callee reads 1
+code.bin:10FE74	core	3	1	r1 dead at call site code.bin:109B0C (1 sites), callee reads 0
+code.bin:11036C	core	4	5	callee reads stack word 0
+code.bin:1106C8	core	4	5	callee reads stack word 0
+code.bin:110D94	core	4	6	callee reads stack word 1
+code.bin:1119C8	core	4	7	callee reads stack word 2
+code.bin:111CA4	core	4	5	callee reads stack word 0
+code.bin:113AFC	core	1	2	callee reads r1
+code.bin:113EB8	core	1	2	callee reads r1
+code.bin:11523C	core	4	2	r2 dead at call site code.bin:10CED8 (8 sites), callee reads 2
+code.bin:117804	core	4	6	callee reads stack word 1
+code.bin:1178C8	f32	0	16	callee reads s15
+code.bin:118424	core	4	6	callee reads stack word 1
+code.bin:118C74	core	3	1	r1 dead at call site code.bin:10F070 (2 sites), callee reads 1
+code.bin:1191FC	core	4	1	r1 dead at call site code.bin:228308 (34 sites), callee reads 1
+code.bin:11981C	core	4	3	r3 dead at call site code.bin:10F5D0 (4 sites), callee reads 3
+code.bin:11A100	core	4	7	callee reads stack word 2
+code.bin:11A148	core	4	5	callee reads stack word 0
+code.bin:11A298	core	4	7	callee reads stack word 2
+code.bin:11AFFC	core	4	7	callee reads stack word 2
+code.bin:11B3C0	core	5	8	callee reads stack word 3
+code.bin:11BF44	core	4	3	r3 dead at call site code.bin:107988 (11 sites), callee reads 3
+code.bin:11CC50	core	5	7	callee reads stack word 2
+code.bin:11D3C8	core	4	7	callee reads stack word 2
+code.bin:11DB6C	core	4	10	callee reads stack word 5
+code.bin:11FD38	core	2	1	r1 dead at call site code.bin:428274 (5 sites), callee reads 1
+code.bin:123040	core	4	1	r1 dead at call site DllDendouDemo:3520 (2 sites), callee reads 1
+code.bin:123240	core	4	1	r1 dead at call site DllDendouDemo:3454 (2 sites), callee reads 1
+code.bin:123274	core	2	1	r1 dead at call site code.bin:3F6AD4 (10 sites), callee reads 1
+code.bin:123870	f32	0	16	callee reads s15
+code.bin:1238E4	core	4	2	r2 dead at call site code.bin:2F40A0 (12 sites), callee reads 2
+code.bin:123EE8	core	4	10	callee reads stack word 5
+code.bin:124054	core	4	7	callee reads stack word 2
+code.bin:124348	core	2	4	callee reads r3
+code.bin:12450C	core	4	1	r1 dead at call site DllPssConfig:904 (4 sites), callee reads 0
+code.bin:1251A8	core	4	6	callee reads stack word 1
+code.bin:1262CC	core	4	5	callee reads stack word 0
+code.bin:1267C8	core	4	6	callee reads stack word 1
+code.bin:1269DC	core	4	6	callee reads stack word 1
+code.bin:126DA8	core	4	5	callee reads stack word 0
+code.bin:12BFF4	core	1	2	callee reads r1
+code.bin:12C034	core	1	2	callee reads r1
+code.bin:12C458	core	1	2	callee reads r1
+code.bin:12D95C	core	4	5	callee reads stack word 0
+code.bin:12FF98	core	4	2	r2 dead at call site code.bin:117D84 (2 sites), callee reads 1
+code.bin:13015C	core	2	3	callee reads r2
+code.bin:131AC8	core	4	9	callee reads stack word 4
+code.bin:13352C	core	4	6	callee reads stack word 1
+code.bin:1335C4	core	4	8	callee reads stack word 3
+code.bin:133704	core	2	10	callee reads stack word 5
+code.bin:133878	core	3	2	r2 dead at call site code.bin:133214 (5 sites), callee reads 1
+code.bin:1341FC	core	4	6	callee reads stack word 1
+code.bin:1342A8	core	4	5	callee reads stack word 0
+code.bin:134304	core	4	7	callee reads stack word 2
+code.bin:1344F0	core	4	8	callee reads stack word 3
+code.bin:135D44	core	4	5	callee reads stack word 0
+code.bin:135EF4	core	4	5	callee reads stack word 0
+code.bin:136960	core	4	9	callee reads stack word 4
+code.bin:1371C8	core	4	5	callee reads stack word 0
+code.bin:138884	core	4	2	r2 dead at call site code.bin:1295F8 (2 sites), callee reads 2
+code.bin:138E34	core	4	9	callee reads stack word 4
+code.bin:13927C	core	4	8	callee reads stack word 3
+code.bin:139FBC	core	3	6	callee reads stack word 1
+code.bin:13A624	core	4	6	callee reads stack word 1
+code.bin:13ADB8	core	4	8	callee reads stack word 3
+code.bin:13CB34	core	4	7	callee reads stack word 2
+code.bin:13CD54	core	4	7	callee reads stack word 2
+code.bin:13DB2C	core	4	6	callee reads stack word 1
+code.bin:13DCC4	core	4	7	callee reads stack word 2
+code.bin:13DEF4	core	4	10	callee reads stack word 5
+code.bin:13E238	core	4	10	callee reads stack word 5
+code.bin:13E67C	core	4	3	r3 dead at call site code.bin:12EBE8 (2 sites), callee reads 3
+code.bin:13F020	core	4	6	callee reads stack word 1
+code.bin:141DE4	core	4	9	callee reads stack word 4
+code.bin:14293C	core	2	1	r1 dead at call site code.bin:106818 (9 sites), callee reads 0
+code.bin:14298C	core	2	1	r1 dead at call site DllKawaigari:3CF1C (9 sites), callee reads 0
+code.bin:142CAC	core	4	7	callee reads stack word 2
+code.bin:1453A8	core	4	6	callee reads stack word 1
+code.bin:145D50	core	3	5	callee reads stack word 0
+code.bin:146078	core	3	1	r1 dead at call site DllKawaigari:3C030 (191 sites), callee reads 0
+code.bin:146E18	core	4	6	callee reads stack word 1
+code.bin:147190	core	3	2	r2 dead at call site DllGts:FBC8 (34 sites), callee reads 2
+code.bin:1471EC	core	4	10	callee reads stack word 5
+code.bin:148758	core	4	7	callee reads stack word 2
+code.bin:148D40	core	4	2	r2 dead at call site code.bin:165050 (2 sites), callee reads 1
+code.bin:148F8C	core	5	8	callee reads stack word 3
+code.bin:149BE0	core	3	2	r2 dead at call site code.bin:14CAA0 (10 sites), callee reads 1
+code.bin:149CE8	core	3	1	r1 dead at call site code.bin:3961D4 (2 sites), callee reads 1
+code.bin:14A280	core	4	5	callee reads stack word 0
+code.bin:14A630	core	4	6	callee reads stack word 1
+code.bin:14ADE4	core	3	2	r2 dead at call site code.bin:136004 (2 sites), callee reads 2
+code.bin:14AFE0	core	4	6	callee reads stack word 1
+code.bin:14B8B4	core	3	1	r1 dead at call site code.bin:16680C (2 sites), callee reads 1
+code.bin:14CE1C	core	4	7	callee reads stack word 2
+code.bin:14D278	core	4	9	callee reads stack word 4
+code.bin:14D474	core	4	3	r3 dead at call site code.bin:138D60 (3 sites), callee reads 2
+code.bin:14DCA4	core	4	2	r2 dead at call site code.bin:14DF88 (2 sites), callee reads 1
+code.bin:14F488	core	3	2	r2 dead at call site code.bin:14F44C (3 sites), callee reads 2
+code.bin:15064C	core	3	1	r1 dead at call site code.bin:438D34 (2 sites), callee reads 1
+code.bin:1506E4	core	4	7	callee reads stack word 2
+code.bin:150AAC	core	3	1	r1 dead at call site code.bin:13B3B0 (4 sites), callee reads 1
+code.bin:1521A0	core	4	10	callee reads stack word 5
+code.bin:152EFC	core	3	2	r2 dead at call site code.bin:127ECC (11 sites), callee reads 2
+code.bin:1534C4	core	3	2	r2 dead at call site code.bin:1402AC (8 sites), callee reads 1
+code.bin:154814	core	4	8	callee reads stack word 3
+code.bin:154AEC	core	4	1	r1 dead at call site code.bin:126C60 (3 sites), callee reads 1
+code.bin:157C3C	core	4	7	callee reads stack word 2
+code.bin:15D5B8	core	4	12	callee reads stack word 7
+code.bin:15FA3C	core	2	3	callee reads r2
+code.bin:160014	f32	0	2	callee reads s1
+code.bin:160208	core	3	2	r2 dead at call site code.bin:15E300 (5 sites), callee reads 2
+code.bin:16037C	core	2	1	r1 dead at call site code.bin:1FBBB4 (199 sites), callee reads 1
+code.bin:160FB0	core	2	1	r1 dead at call site code.bin:1473F0 (3 sites), callee reads 0
+code.bin:1619AC	core	4	6	callee reads stack word 1
+code.bin:164084	core	4	8	callee reads stack word 3
+code.bin:164810	core	4	5	callee reads stack word 0
+code.bin:164890	core	4	8	callee reads stack word 3
+code.bin:1649D0	core	4	8	callee reads stack word 3
+code.bin:164CA8	core	4	7	callee reads stack word 2
+code.bin:164E60	core	4	5	callee reads stack word 0
+code.bin:1654E8	core	4	2	r2 dead at call site code.bin:1491B4 (1 sites), callee reads 0
+code.bin:165B00	core	4	2	r2 dead at call site code.bin:1494E4 (2 sites), callee reads 1
+code.bin:165E68	core	4	5	callee reads stack word 0
+code.bin:166004	core	4	2	r2 dead at call site code.bin:38ADA4 (3 sites), callee reads 2
+code.bin:16669C	core	4	5	callee reads stack word 0
+code.bin:167CC0	core	4	5	callee reads stack word 0
+code.bin:16A394	core	4	2	r2 dead at call site code.bin:3400F8 (1 sites), callee reads 1
+code.bin:16A4B4	core	3	2	r2 dead at call site code.bin:152164 (6 sites), callee reads 2
+code.bin:16B6B8	core	4	2	r2 dead at call site code.bin:1524A8 (2 sites), callee reads 1
+code.bin:16BA90	core	3	2	r2 dead at call site code.bin:46B70C (3 sites), callee reads 2
+code.bin:16BD98	core	3	2	r2 dead at call site DllField:B7900 (31 sites), callee reads 2
+code.bin:16C020	core	4	1	r1 dead at call site code.bin:4B7884 (5 sites), callee reads 0
+code.bin:16E604	core	5	11	callee reads stack word 6
+code.bin:16F1E0	core	3	2	r2 dead at call site code.bin:1403AC (1 sites), callee reads 0
+code.bin:16F538	core	4	5	callee reads stack word 0
+code.bin:16F8D0	core	4	3	r3 dead at call site code.bin:18896C (16 sites), callee reads 3
+code.bin:17018C	core	4	2	r2 dead at call site code.bin:1F1AA0 (4 sites), callee reads 2
+code.bin:170714	core	4	5	callee reads stack word 0
+code.bin:1708DC	core	4	6	callee reads stack word 1
+code.bin:170BF8	core	3	2	r2 dead at call site code.bin:169600 (6 sites), callee reads 2
+code.bin:1713D0	core	3	2	r2 dead at call site code.bin:169A2C (26 sites), callee reads 1
+code.bin:1730B8	core	3	2	r2 dead at call site code.bin:1617C8 (2 sites), callee reads 1
+code.bin:173A74	core	4	7	callee reads stack word 2
+code.bin:173EB0	core	2	1	r1 dead at call site DllField:2BDD8 (66 sites), callee reads 0
+code.bin:1743D8	core	4	5	callee reads stack word 0
+code.bin:1746F8	core	4	6	callee reads stack word 1
+code.bin:174BB0	core	4	8	callee reads stack word 3
+code.bin:175378	core	4	1	r1 dead at call site code.bin:1675A8 (4 sites), callee reads 0
+code.bin:1757F8	core	4	8	callee reads stack word 3
+code.bin:175900	core	4	5	callee reads stack word 0
+code.bin:17601C	core	3	1	r1 dead at call site DllPssAssistPower:148C (10 sites), callee reads 1
+code.bin:1760D4	core	4	2	r2 dead at call site DllField:12F8C (49 sites), callee reads 2
+code.bin:177220	core	4	2	r2 dead at call site code.bin:343784 (8 sites), callee reads 2
+code.bin:177250	core	3	2	r2 dead at call site code.bin:343968 (7 sites), callee reads 2
+code.bin:1772D8	core	4	3	r3 dead at call site code.bin:16C8A0 (8 sites), callee reads 3
+code.bin:177610	core	4	5	callee reads stack word 0
+code.bin:177E0C	core	4	2	r2 dead at call site code.bin:2160FC (3 sites), callee reads 2
+code.bin:177E64	core	2	5	callee reads stack word 0
+code.bin:1780D4	core	4	5	callee reads stack word 0
+code.bin:1783D0	core	4	5	callee reads stack word 0
+code.bin:178C44	core	3	1	r1 dead at call site code.bin:22D530 (9 sites), callee reads 0
+code.bin:178DF4	core	4	3	r3 dead at call site code.bin:287F5C (4 sites), callee reads 3
+code.bin:178FC0	core	4	2	r2 dead at call site code.bin:269C78 (284 sites), callee reads 2
+code.bin:17991C	core	4	2	r2 dead at call site code.bin:2419EC (11 sites), callee reads 2
+code.bin:17A090	core	4	3	r3 dead at call site code.bin:147A94 (3 sites), callee reads 3
+code.bin:17A294	core	4	7	callee reads stack word 2
+code.bin:17A3F0	core	2	3	callee reads r2
+code.bin:17A428	core	4	1	r1 dead at call site code.bin:3969C8 (51 sites), callee reads 0
+code.bin:17B3BC	core	3	1	r1 dead at call site code.bin:1754C4 (5 sites), callee reads 1
+code.bin:17BE2C	core	4	5	callee reads stack word 0
+code.bin:17C808	core	4	6	callee reads stack word 1
+code.bin:17CAA0	f32	0	2	callee reads s1
+code.bin:17D700	core	4	5	callee reads stack word 0
+code.bin:17E30C	core	4	8	callee reads stack word 3
+code.bin:17E5DC	core	4	5	callee reads stack word 0
+code.bin:17E9BC	core	3	1	r1 dead at call site code.bin:26E5D4 (295 sites), callee reads 1
+code.bin:17F2DC	core	2	1	r1 dead at call site code.bin:178B2C (2 sites), callee reads 1
+code.bin:1807DC	core	3	2	r2 dead at call site code.bin:334C1C (2 sites), callee reads 2
+code.bin:181444	core	4	9	callee reads stack word 4
+code.bin:181678	core	4	11	callee reads stack word 6
+code.bin:182BE0	core	3	2	r2 dead at call site code.bin:180A04 (7 sites), callee reads 2
+code.bin:185DB8	core	4	3	r3 dead at call site code.bin:211BF8 (15 sites), callee reads 3
+code.bin:18686C	core	2	4	callee reads r3
+code.bin:186ED8	core	2	4	callee reads r3
+code.bin:187828	core	3	2	r2 dead at call site code.bin:33624C (4 sites), callee reads 2
+code.bin:187C28	core	4	5	callee reads stack word 0
+code.bin:188010	core	4	5	callee reads stack word 0
+code.bin:188828	core	2	1	r1 dead at call site code.bin:17F5D0 (57 sites), callee reads 1
+code.bin:18B934	core	3	2	r2 dead at call site code.bin:18B9B0 (27 sites), callee reads 2
+code.bin:18C860	core	4	1	r1 dead at call site code.bin:187B28 (5 sites), callee reads 1
+code.bin:18CADC	core	4	5	callee reads stack word 0
+code.bin:18FBEC	core	4	5	callee reads stack word 0
+code.bin:1930EC	core	4	5	callee reads stack word 0
+code.bin:194CF8	core	4	6	callee reads stack word 1
+code.bin:19B6A4	core	1	2	callee reads r1
+code.bin:19B774	core	1	2	callee reads r1
+code.bin:19B7D0	core	1	2	callee reads r1
+code.bin:19B84C	core	1	2	callee reads r1
+code.bin:19B924	core	1	2	callee reads r1
+code.bin:19B980	core	1	2	callee reads r1
+code.bin:19B9FC	core	1	2	callee reads r1
+code.bin:19BAD4	core	1	2	callee reads r1
+code.bin:19BB30	core	1	2	callee reads r1
+code.bin:19BBAC	core	1	2	callee reads r1
+code.bin:19BE84	core	1	2	callee reads r1
+code.bin:19BF50	core	4	1	r1 dead at call site DllKawaigari:1F628 (9 sites), callee reads 0
+code.bin:19C588	core	3	2	r2 dead at call site code.bin:4DCBC4 (2 sites), callee reads 0
+code.bin:19C5F0	core	2	1	r1 dead at call site code.bin:3F8998 (3 sites), callee reads 0
+code.bin:19C5F8	core	3	2	r2 dead at call site code.bin:3F5890 (2 sites), callee reads 0
+code.bin:19C768	core	2	1	r1 dead at call site code.bin:3F910C (9 sites), callee reads 0
+code.bin:19C790	core	3	2	r2 dead at call site code.bin:3FAB34 (2 sites), callee reads 0
+code.bin:19C7C0	core	3	2	r2 dead at call site code.bin:4E3FA8 (2 sites), callee reads 0
+code.bin:19C7D0	core	4	3	r3 dead at call site code.bin:3F9404 (3 sites), callee reads 0
+code.bin:19C848	core	2	1	r1 dead at call site code.bin:50611C (2 sites), callee reads 0
+code.bin:1A460C	core	4	5	callee reads stack word 0
+code.bin:1A47DC	core	4	8	callee reads stack word 3
+code.bin:1A5D64	core	4	5	callee reads stack word 0
+code.bin:1A610C	core	4	5	callee reads stack word 0
+code.bin:1A8458	core	4	5	callee reads stack word 0
+code.bin:1A8D10	core	4	7	callee reads stack word 2
+code.bin:1A9E8C	core	4	7	callee reads stack word 2
+code.bin:1AB574	core	4	1	r1 dead at call site code.bin:1A5884 (2 sites), callee reads 1
+code.bin:1ABB00	core	4	2	r2 dead at call site code.bin:1A8854 (2 sites), callee reads 1
+code.bin:1ABFFC	core	4	2	r2 dead at call site code.bin:1A8BA8 (2 sites), callee reads 1
+code.bin:1AE618	core	4	5	callee reads stack word 0
+code.bin:1B260C	core	1	6	callee reads stack word 1
+code.bin:1B27BC	core	1	6	callee reads stack word 1
+code.bin:1B28E0	core	1	6	callee reads stack word 1
+code.bin:1B2A68	core	1	8	callee reads stack word 3
+code.bin:1B4C18	core	4	5	callee reads stack word 0
+code.bin:1B8C0C	core	1	6	callee reads stack word 1
+code.bin:1B8DBC	core	1	6	callee reads stack word 1
+code.bin:1B8EE0	core	1	6	callee reads stack word 1
+code.bin:1B9068	core	1	8	callee reads stack word 3
+code.bin:1BB218	core	4	5	callee reads stack word 0
+code.bin:1BF20C	core	1	6	callee reads stack word 1
+code.bin:1BF3BC	core	1	6	callee reads stack word 1
+code.bin:1BF4E0	core	1	6	callee reads stack word 1
+code.bin:1BF668	core	1	8	callee reads stack word 3
+code.bin:1C0000	core	1	4	callee reads r3
+code.bin:1C2708	core	3	4	callee reads r3
+code.bin:1C3758	core	3	2	r2 dead at call site code.bin:1D6484 (10 sites), callee reads 1
+code.bin:1C3E24	core	4	6	callee reads stack word 1
+code.bin:1C54C8	core	4	7	callee reads stack word 2
+code.bin:1C780C	core	3	7	callee reads stack word 2
+code.bin:1CA1C8	core	3	2	r2 dead at call site code.bin:51D85C (9 sites), callee reads 2
+code.bin:1CB7F4	core	4	5	callee reads stack word 0
+code.bin:1CC12C	core	4	5	callee reads stack word 0
+code.bin:1CC1EC	core	4	5	callee reads stack word 0
+code.bin:1CCA3C	core	4	5	callee reads stack word 0
+code.bin:1CEF28	core	4	7	callee reads stack word 2
+code.bin:1CEFB8	core	4	7	callee reads stack word 2
+code.bin:1CF188	core	4	5	callee reads stack word 0
+code.bin:1CF214	core	4	5	callee reads stack word 0
+code.bin:1CF6D8	core	4	3	r3 dead at call site code.bin:50E7C4 (5 sites), callee reads 3
+code.bin:1CFD04	core	1	3	callee reads r2
+code.bin:1D02F8	core	3	6	callee reads stack word 1
+code.bin:1D07E0	core	2	3	callee reads r2
+code.bin:1D1088	core	4	7	callee reads stack word 2
+code.bin:1D10FC	core	4	7	callee reads stack word 2
+code.bin:1D1BF8	core	4	3	r3 dead at call site code.bin:1D02E4 (1 sites), callee reads 3
+code.bin:1D3C9C	core	4	5	callee reads stack word 0
+code.bin:1D5414	core	4	6	callee reads stack word 1
+code.bin:1D5844	core	4	2	r2 dead at call site code.bin:1DFFF4 (17 sites), callee reads 1
+code.bin:1D6AF4	core	5	8	callee reads stack word 3
+code.bin:1D6CD8	core	4	7	callee reads stack word 2
+code.bin:1D6E0C	core	4	6	callee reads stack word 1
+code.bin:1D6F48	core	4	5	callee reads stack word 0
+code.bin:1D7AA4	core	4	3	r3 dead at call site code.bin:1C5E8C (4 sites), callee reads 3
+code.bin:1D8B94	core	4	7	callee reads stack word 2
+code.bin:1DA178	core	4	6	callee reads stack word 1
+code.bin:1DA178	f32	0	2	callee reads s1
+code.bin:1DBD18	core	4	6	callee reads stack word 1
+code.bin:1DBE74	core	4	8	callee reads stack word 3
+code.bin:1DE654	core	4	6	callee reads stack word 1
+code.bin:1E04F8	core	3	2	r2 dead at call site code.bin:3D9FD0 (2 sites), callee reads 2
+code.bin:1E0524	core	4	8	callee reads stack word 3
+code.bin:1E0634	core	4	6	callee reads stack word 1
+code.bin:1E0A50	core	4	6	callee reads stack word 1
+code.bin:1E0F74	f32	0	2	callee reads s1
+code.bin:1E1308	core	4	6	callee reads stack word 1
+code.bin:1E16D8	f32	0	2	callee reads s1
+code.bin:1E4048	core	4	6	callee reads stack word 1
+code.bin:1E4A94	core	6	9	callee reads stack word 4
+code.bin:1E4EBC	core	4	6	callee reads stack word 1
+code.bin:1E70EC	core	1	6	callee reads stack word 1
+code.bin:1E71C8	core	1	8	callee reads stack word 3
+code.bin:1E8334	core	3	1	r1 dead at call site code.bin:46EA70 (2 sites), callee reads 1
+code.bin:1E89F8	core	4	3	r3 dead at call site DllTrialDownload:2DA0 (13 sites), callee reads 3
+code.bin:1EF3B4	core	4	6	callee reads stack word 1
+code.bin:1EFA04	core	4	6	callee reads stack word 1
+code.bin:1EFE74	core	4	6	callee reads stack word 1
+code.bin:1F0848	core	4	5	callee reads stack word 0
+code.bin:1F46D8	core	3	4	callee reads r3
+code.bin:1F4774	core	4	6	callee reads stack word 1
+code.bin:1F4A38	core	3	4	callee reads r3
+code.bin:1F5050	core	1	6	callee reads stack word 1
+code.bin:1F5348	core	4	6	callee reads stack word 1
+code.bin:1F53D0	core	4	6	callee reads stack word 1
+code.bin:1F5BE0	core	4	7	callee reads stack word 2
+code.bin:1F67F8	core	4	7	callee reads stack word 2
+code.bin:1F6F24	core	4	10	callee reads stack word 5
+code.bin:1F6F80	core	4	7	callee reads stack word 2
+code.bin:1F6FD0	core	4	13	callee reads stack word 8
+code.bin:1F712C	core	6	9	callee reads stack word 4
+code.bin:1F71B8	core	4	7	callee reads stack word 2
+code.bin:1F721C	core	4	9	callee reads stack word 4
+code.bin:1F7288	core	4	11	callee reads stack word 6
+code.bin:1F7350	core	4	8	callee reads stack word 3
+code.bin:1F73A4	core	4	7	callee reads stack word 2
+code.bin:1F73F4	core	4	13	callee reads stack word 8
+code.bin:1F7484	core	4	8	callee reads stack word 3
+code.bin:1F75A8	core	4	5	callee reads stack word 0
+code.bin:1F75E0	core	4	5	callee reads stack word 0
+code.bin:1F764C	core	4	7	callee reads stack word 2
+code.bin:1F769C	core	4	5	callee reads stack word 0
+code.bin:1F76F4	core	4	11	callee reads stack word 6
+code.bin:1F77A0	core	4	6	callee reads stack word 1
+code.bin:1F7854	core	4	6	callee reads stack word 1
+code.bin:1F7938	core	4	6	callee reads stack word 1
+code.bin:1F7D68	core	4	6	callee reads stack word 1
+code.bin:1F825C	core	4	5	callee reads stack word 0
+code.bin:1F9D80	core	4	7	callee reads stack word 2
+code.bin:1F9F4C	core	4	6	callee reads stack word 1
+code.bin:1FA020	core	4	6	callee reads stack word 1
+code.bin:1FAED0	core	4	2	r2 dead at call site code.bin:1FB7DC (2 sites), callee reads 2
+code.bin:1FAF30	core	4	6	callee reads stack word 1
+code.bin:1FAF94	core	4	5	callee reads stack word 0
+code.bin:1FB218	core	4	5	callee reads stack word 0
+code.bin:1FB664	core	4	12	callee reads stack word 7
+code.bin:1FB7A4	core	4	7	callee reads stack word 2
+code.bin:1FBDFC	core	4	3	r3 dead at call site code.bin:4FF930 (2 sites), callee reads 1
+code.bin:1FC854	core	4	13	callee reads stack word 8
+code.bin:1FCD90	core	3	2	r2 dead at call site code.bin:4A9834 (12 sites), callee reads 2
+code.bin:1FD568	core	4	5	callee reads stack word 0
+code.bin:1FD620	core	4	6	callee reads stack word 1
+code.bin:1FD75C	core	3	5	callee reads stack word 0
+code.bin:1FE128	core	4	8	callee reads stack word 3
+code.bin:1FE414	core	4	13	callee reads stack word 8
+code.bin:1FE980	core	4	7	callee reads stack word 2
+code.bin:1FEE90	core	4	9	callee reads stack word 4
+code.bin:1FF000	core	4	8	callee reads stack word 3
+code.bin:1FF090	core	4	6	callee reads stack word 1
+code.bin:1FF114	core	4	5	callee reads stack word 0
+code.bin:1FF7DC	core	4	7	callee reads stack word 2
+code.bin:1FF898	core	4	6	callee reads stack word 1
+code.bin:1FF908	core	4	6	callee reads stack word 1
+code.bin:1FF978	core	4	5	callee reads stack word 0
+code.bin:1FF9D0	core	4	8	callee reads stack word 3
+code.bin:1FFA64	core	4	7	callee reads stack word 2
+code.bin:1FFC78	core	4	5	callee reads stack word 0
+code.bin:1FFD1C	core	4	5	callee reads stack word 0
+code.bin:1FFEA4	core	4	7	callee reads stack word 2
+code.bin:1FFF60	core	4	6	callee reads stack word 1
+code.bin:1FFFD0	core	3	6	callee reads stack word 1
+code.bin:200020	core	1	8	callee reads stack word 3
+code.bin:20012C	core	4	7	callee reads stack word 2
+code.bin:200340	core	4	5	callee reads stack word 0
+code.bin:2003E4	core	4	5	callee reads stack word 0
+code.bin:200514	core	4	7	callee reads stack word 2
+code.bin:200D18	core	4	2	r2 dead at call site code.bin:2BB3C0 (3 sites), callee reads 0
+code.bin:200DFC	core	4	5	callee reads stack word 0
+code.bin:200FD4	core	4	7	callee reads stack word 2
+code.bin:202278	core	4	5	callee reads stack word 0
+code.bin:202EB4	core	2	1	r1 dead at call site code.bin:202F88 (2 sites), callee reads 0
+code.bin:202F94	core	4	5	callee reads stack word 0
+code.bin:203624	core	3	5	callee reads stack word 0
+code.bin:204794	core	4	5	callee reads stack word 0
+code.bin:206510	core	3	2	r2 dead at call site code.bin:20631C (2 sites), callee reads 1
+code.bin:2078C8	core	4	5	callee reads stack word 0
+code.bin:20AAAC	core	4	3	r3 dead at call site code.bin:2706D4 (2 sites), callee reads 3
+code.bin:20ADE0	core	3	2	r2 dead at call site code.bin:44A144 (2 sites), callee reads 2
+code.bin:20BEA8	core	4	5	callee reads stack word 0
+code.bin:20D224	core	4	5	callee reads stack word 0
+code.bin:20FD24	core	4	5	callee reads stack word 0
+code.bin:20FF38	core	5	8	callee reads stack word 3
+code.bin:211510	core	4	3	r3 dead at call site code.bin:245C98 (1 sites), callee reads 2
+code.bin:211990	core	4	5	callee reads stack word 0
+code.bin:212F24	core	4	2	r2 dead at call site code.bin:2388C4 (2 sites), callee reads 1
+code.bin:213918	core	4	5	callee reads stack word 0
+code.bin:213C0C	core	4	5	callee reads stack word 0
+code.bin:216A20	core	4	2	r2 dead at call site code.bin:2444B8 (2 sites), callee reads 2
+code.bin:216AF4	core	3	2	r2 dead at call site code.bin:247494 (1 sites), callee reads 1
+code.bin:217CD4	core	4	5	callee reads stack word 0
+code.bin:21A0EC	core	4	9	callee reads stack word 4
+code.bin:21A864	core	4	1	r1 dead at call site code.bin:24FF78 (1 sites), callee reads 1
+code.bin:21B24C	core	4	5	callee reads stack word 0
+code.bin:21EDD4	core	4	2	r2 dead at call site code.bin:21D904 (2 sites), callee reads 2
+code.bin:21F79C	core	4	10	callee reads stack word 5
+code.bin:21FDA0	core	4	7	callee reads stack word 2
+code.bin:220240	core	4	2	r2 dead at call site code.bin:220590 (1 sites), callee reads 2
+code.bin:22042C	core	4	3	r3 dead at call site code.bin:21D5C8 (1 sites), callee reads 2
+code.bin:2209B8	core	3	7	callee reads stack word 2
+code.bin:220E18	core	4	5	callee reads stack word 0
+code.bin:222E24	core	4	5	callee reads stack word 0
+code.bin:224488	core	4	6	callee reads stack word 1
+code.bin:224604	core	4	2	r2 dead at call site code.bin:294FC4 (2 sites), callee reads 1
+code.bin:224AC8	core	4	6	callee reads stack word 1
+code.bin:2251AC	core	4	3	r3 dead at call site code.bin:27D100 (2 sites), callee reads 3
+code.bin:228434	core	4	5	callee reads stack word 0
+code.bin:2285B4	core	4	7	callee reads stack word 2
+code.bin:229978	core	4	1	r1 dead at call site code.bin:257370 (63 sites), callee reads 1
+code.bin:22BEB8	core	4	5	callee reads stack word 0
+code.bin:22C428	core	4	5	callee reads stack word 0
+code.bin:22CC6C	core	4	5	callee reads stack word 0
+code.bin:22DAAC	core	4	7	callee reads stack word 2
+code.bin:22DD48	core	4	6	callee reads stack word 1
+code.bin:22F888	core	4	7	callee reads stack word 2
+code.bin:230AAC	core	4	7	callee reads stack word 2
+code.bin:230E0C	core	4	6	callee reads stack word 1
+code.bin:231720	core	4	8	callee reads stack word 3
+code.bin:231748	core	4	8	callee reads stack word 3
+code.bin:231774	core	4	7	callee reads stack word 2
+code.bin:231AD8	core	4	7	callee reads stack word 2
+code.bin:2327A8	core	4	8	callee reads stack word 3
+code.bin:232BE8	core	4	7	callee reads stack word 2
+code.bin:233008	core	4	7	callee reads stack word 2
+code.bin:233678	core	4	5	callee reads stack word 0
+code.bin:233AE0	core	2	7	callee reads stack word 2
+code.bin:233B3C	core	4	7	callee reads stack word 2
+code.bin:233D88	core	4	5	callee reads stack word 0
+code.bin:233FB4	core	4	2	r2 dead at call site code.bin:2343AC (2 sites), callee reads 2
+code.bin:235964	core	2	1	r1 dead at call site code.bin:530364 (2 sites), callee reads 1
+code.bin:235EBC	core	4	2	r2 dead at call site code.bin:21B608 (6 sites), callee reads 2
+code.bin:236D24	core	4	3	r3 dead at call site code.bin:20A12C (1 sites), callee reads 1
+code.bin:237378	core	4	10	callee reads stack word 5
+code.bin:23870C	core	2	8	callee reads stack word 3
+code.bin:238E8C	core	3	2	r2 dead at call site code.bin:1D8D8C (13 sites), callee reads 2
+code.bin:23B078	core	4	1	r1 dead at call site code.bin:23B534 (3 sites), callee reads 0
+code.bin:23D620	core	4	5	callee reads stack word 0
+code.bin:23DEC0	core	2	6	callee reads stack word 1
+code.bin:23DF30	core	2	7	callee reads stack word 2
+code.bin:23E62C	core	2	6	callee reads stack word 1
+code.bin:24035C	core	4	6	callee reads stack word 1
+code.bin:241EB8	core	4	5	callee reads stack word 0
+code.bin:242078	core	4	5	callee reads stack word 0
+code.bin:24906C	core	4	5	callee reads stack word 0
+code.bin:24C6E0	core	4	14	callee reads stack word 9
+code.bin:24CCE4	core	4	5	callee reads stack word 0
+code.bin:24CF04	core	4	6	callee reads stack word 1
+code.bin:24E6A0	core	4	9	callee reads stack word 4
+code.bin:24EE78	core	4	7	callee reads stack word 2
+code.bin:24FB2C	core	4	6	callee reads stack word 1
+code.bin:24FB58	core	4	7	callee reads stack word 2
+code.bin:251970	core	4	5	callee reads stack word 0
+code.bin:252B24	core	4	5	callee reads stack word 0
+code.bin:2537AC	core	6	9	callee reads stack word 4
+code.bin:2539B4	core	4	5	callee reads stack word 0
+code.bin:254184	core	3	2	r2 dead at call site code.bin:2806F4 (8 sites), callee reads 2
+code.bin:257FE0	core	4	8	callee reads stack word 3
+code.bin:258180	core	4	5	callee reads stack word 0
+code.bin:259C90	core	4	10	callee reads stack word 5
+code.bin:25C094	core	4	3	r3 dead at call site code.bin:25C164 (3 sites), callee reads 2
+code.bin:25FA5C	core	4	5	callee reads stack word 0
+code.bin:263F4C	core	4	5	callee reads stack word 0
+code.bin:264194	core	4	5	callee reads stack word 0
+code.bin:26471C	core	2	1	r1 dead at call site code.bin:27942C (2 sites), callee reads 1
+code.bin:265D04	core	2	3	callee reads r2
+code.bin:26807C	core	4	7	callee reads stack word 2
+code.bin:2683A0	core	4	5	callee reads stack word 0
+code.bin:26A5A0	core	4	7	callee reads stack word 2
+code.bin:26A66C	core	4	2	r2 dead at call site code.bin:26A768 (13 sites), callee reads 2
+code.bin:26A800	core	4	5	callee reads stack word 0
+code.bin:26B310	core	4	3	r3 dead at call site code.bin:26AFB8 (1 sites), callee reads 3
+code.bin:26C400	core	2	1	r1 dead at call site code.bin:2A67B8 (5 sites), callee reads 1
+code.bin:26CD7C	core	4	2	r2 dead at call site code.bin:28CD60 (6 sites), callee reads 1
+code.bin:26CE8C	core	2	6	callee reads stack word 1
+code.bin:26CF40	core	4	1	r1 dead at call site DllGts:7750 (36 sites), callee reads 1
+code.bin:26D1D8	core	3	4	callee reads r3
+code.bin:26D4FC	core	3	6	callee reads stack word 1
+code.bin:26DCD8	core	4	5	callee reads stack word 0
+code.bin:26DFE4	core	4	6	callee reads stack word 1
+code.bin:26EB20	core	4	1	r1 dead at call site code.bin:23AC9C (2 sites), callee reads 1
+code.bin:26F944	core	2	8	callee reads stack word 3
+code.bin:26F978	core	2	8	callee reads stack word 3
+code.bin:26F9AC	core	2	7	callee reads stack word 2
+code.bin:270A10	core	4	6	callee reads stack word 1
+code.bin:271944	core	4	10	callee reads stack word 5
+code.bin:2741B4	core	4	7	callee reads stack word 2
+code.bin:2742A0	core	4	8	callee reads stack word 3
+code.bin:277F00	core	4	10	callee reads stack word 5
+code.bin:2784A4	core	4	8	callee reads stack word 3
+code.bin:279B8C	core	1	3	callee reads r2
+code.bin:27B69C	core	4	3	r3 dead at call site code.bin:27B470 (3 sites), callee reads 2
+code.bin:27BA8C	core	4	7	callee reads stack word 2
+code.bin:27BE44	core	4	5	callee reads stack word 0
+code.bin:27C4D8	core	4	5	callee reads stack word 0
+code.bin:27CA84	core	4	3	r3 dead at call site code.bin:2539F4 (1 sites), callee reads 3
+code.bin:27D778	core	3	2	r2 dead at call site code.bin:27FDC4 (6 sites), callee reads 2
+code.bin:27DBB8	core	3	2	r2 dead at call site code.bin:280714 (11 sites), callee reads 1
+code.bin:27DF48	core	4	6	callee reads stack word 1
+code.bin:27E110	core	4	5	callee reads stack word 0
+code.bin:27E368	core	3	6	callee reads stack word 1
+code.bin:27E4E8	core	4	5	callee reads stack word 0
+code.bin:27FFF8	core	4	5	callee reads stack word 0
+code.bin:28016C	core	4	6	callee reads stack word 1
+code.bin:28245C	core	4	6	callee reads stack word 1
+code.bin:2837B0	core	3	5	callee reads stack word 0
+code.bin:285D34	core	4	5	callee reads stack word 0
+code.bin:286AF0	core	4	5	callee reads stack word 0
+code.bin:286C34	core	4	5	callee reads stack word 0
+code.bin:2891B8	core	4	13	callee reads stack word 8
+code.bin:289A5C	core	4	6	callee reads stack word 1
+code.bin:28A23C	core	4	2	r2 dead at call site code.bin:5707C4 (4 sites), callee reads 2
+code.bin:28B678	core	4	8	callee reads stack word 3
+code.bin:28BA10	core	4	14	callee reads stack word 9
+code.bin:28C4C8	core	4	7	callee reads stack word 2
+code.bin:28C864	core	4	6	callee reads stack word 1
+code.bin:28C888	core	4	5	callee reads stack word 0
+code.bin:28CAB4	core	4	5	callee reads stack word 0
+code.bin:28CBF0	core	4	5	callee reads stack word 0
+code.bin:28CD34	core	4	6	callee reads stack word 1
+code.bin:28CD5C	core	4	5	callee reads stack word 0
+code.bin:28D440	core	4	5	callee reads stack word 0
+code.bin:28E078	core	4	2	r2 dead at call site code.bin:24ED94 (5 sites), callee reads 2
+code.bin:28E648	core	4	3	r3 dead at call site code.bin:24EFEC (4 sites), callee reads 3
+code.bin:2903C0	core	3	5	callee reads stack word 0
+code.bin:290410	core	3	5	callee reads stack word 0
+code.bin:290460	core	4	6	callee reads stack word 1
+code.bin:290500	core	4	6	callee reads stack word 1
+code.bin:2905B8	core	1	5	callee reads stack word 0
+code.bin:290640	core	1	5	callee reads stack word 0
+code.bin:290664	core	3	5	callee reads stack word 0
+code.bin:290800	core	1	5	callee reads stack word 0
+code.bin:29081C	core	1	5	callee reads stack word 0
+code.bin:290868	core	1	6	callee reads stack word 1
+code.bin:290890	core	1	5	callee reads stack word 0
+code.bin:290AB8	core	1	6	callee reads stack word 1
+code.bin:290AF4	core	1	5	callee reads stack word 0
+code.bin:290E18	core	4	8	callee reads stack word 3
+code.bin:2918E4	core	1	2	callee reads r1
+code.bin:2933B4	core	4	6	callee reads stack word 1
+code.bin:2940D4	core	4	7	callee reads stack word 2
+code.bin:2948AC	core	4	5	callee reads stack word 0
+code.bin:294F18	core	4	9	callee reads stack word 4
+code.bin:2951B8	core	4	9	callee reads stack word 4
+code.bin:2959A4	core	4	7	callee reads stack word 2
+code.bin:296060	core	4	6	callee reads stack word 1
+code.bin:296164	core	4	8	callee reads stack word 3
+code.bin:296354	core	3	2	r2 dead at call site code.bin:571BEC (6 sites), callee reads 2
+code.bin:2965CC	core	4	16	callee reads stack word 11
+code.bin:298674	core	3	5	callee reads stack word 0
+code.bin:298948	core	7	10	callee reads stack word 5
+code.bin:2989F8	core	4	5	callee reads stack word 0
+code.bin:299CF0	core	4	6	callee reads stack word 1
+code.bin:29A870	core	4	7	callee reads stack word 2
+code.bin:29A9BC	core	4	6	callee reads stack word 1
+code.bin:29AB14	core	4	8	callee reads stack word 3
+code.bin:29AC84	core	4	9	callee reads stack word 4
+code.bin:29AEA0	core	4	8	callee reads stack word 3
+code.bin:29C484	core	4	5	callee reads stack word 0
+code.bin:29C650	core	4	6	callee reads stack word 1
+code.bin:29D6F4	core	3	6	callee reads stack word 1
+code.bin:29DD28	core	3	2	r2 dead at call site code.bin:29DB80 (3 sites), callee reads 2
+code.bin:2A0C20	core	3	2	r2 dead at call site code.bin:288CFC (5 sites), callee reads 1
+code.bin:2A0C64	core	4	2	r2 dead at call site code.bin:274E6C (5 sites), callee reads 2
+code.bin:2A0EC4	core	3	1	r1 dead at call site code.bin:24F830 (2 sites), callee reads 1
+code.bin:2A1348	core	3	2	r2 dead at call site DllField:BDE10 (109 sites), callee reads 2
+code.bin:2A1E88	core	2	1	r1 dead at call site code.bin:2A9CC8 (2 sites), callee reads 1
+code.bin:2A41E8	core	4	2	r2 dead at call site code.bin:4AE10C (2 sites), callee reads 2
+code.bin:2A46B8	core	4	6	callee reads stack word 1
+code.bin:2A4F0C	core	4	7	callee reads stack word 2
+code.bin:2A9DB0	core	3	1	r1 dead at call site code.bin:25D2E0 (3 sites), callee reads 1
+code.bin:2ACA50	core	4	5	callee reads stack word 0
+code.bin:2AD080	core	3	2	r2 dead at call site code.bin:435210 (2 sites), callee reads 2
+code.bin:2AD5D8	core	4	2	r2 dead at call site code.bin:53D3D4 (4 sites), callee reads 1
+code.bin:2AD6C8	core	4	2	r2 dead at call site code.bin:53EE30 (5 sites), callee reads 1
+code.bin:2B00D4	core	1	2	callee reads r1
+code.bin:2B0ACC	core	4	2	r2 dead at call site code.bin:2103D0 (8 sites), callee reads 1
+code.bin:2B16A0	core	4	5	callee reads stack word 0
+code.bin:2B2B88	core	3	1	r1 dead at call site code.bin:20A258 (2 sites), callee reads 1
+code.bin:2B32E0	core	4	7	callee reads stack word 2
+code.bin:2B42D4	core	1	2	callee reads r1
+code.bin:2B7964	core	3	2	r2 dead at call site code.bin:2B5070 (4 sites), callee reads 1
+code.bin:2B87FC	core	4	5	callee reads stack word 0
+code.bin:2B8ADC	core	3	5	callee reads stack word 0
+code.bin:2B91D4	core	3	4	callee reads r3
+code.bin:2B95D4	core	4	7	callee reads stack word 2
+code.bin:2BAFA0	core	4	7	callee reads stack word 2
+code.bin:2BB8D4	core	4	7	callee reads stack word 2
+code.bin:2BBA58	core	4	9	callee reads stack word 4
+code.bin:2BC9E4	core	4	5	callee reads stack word 0
+code.bin:2BCB60	core	4	6	callee reads stack word 1
+code.bin:2BCEF8	core	4	5	callee reads stack word 0
+code.bin:2BD1D4	core	4	3	r3 dead at call site code.bin:2BD3E8 (6 sites), callee reads 3
+code.bin:2BD348	core	4	6	callee reads stack word 1
+code.bin:2BDB28	core	4	5	callee reads stack word 0
+code.bin:2BE494	core	4	5	callee reads stack word 0
+code.bin:2BF4C4	core	4	7	callee reads stack word 2
+code.bin:2BF664	core	4	5	callee reads stack word 0
+code.bin:2BFC14	core	1	9	callee reads stack word 4
+code.bin:2C0078	core	4	5	callee reads stack word 0
+code.bin:2C18A8	core	4	6	callee reads stack word 1
+code.bin:2C2D88	core	3	2	r2 dead at call site code.bin:2BF980 (4 sites), callee reads 2
+code.bin:2C3184	core	4	5	callee reads stack word 0
+code.bin:2C35F0	core	3	2	r2 dead at call site code.bin:2C4DC0 (4 sites), callee reads 0
+code.bin:2C3D8C	core	4	7	callee reads stack word 2
+code.bin:2C3DC0	core	2	9	callee reads stack word 4
+code.bin:2C3F38	core	4	8	callee reads stack word 3
+code.bin:2C4260	core	4	7	callee reads stack word 2
+code.bin:2C43A0	core	4	6	callee reads stack word 1
+code.bin:2C4560	core	4	7	callee reads stack word 2
+code.bin:2C4B24	core	4	6	callee reads stack word 1
+code.bin:2C539C	core	4	5	callee reads stack word 0
+code.bin:2C54D8	core	4	2	r2 dead at call site code.bin:448EBC (1 sites), callee reads 2
+code.bin:2C5694	core	4	5	callee reads stack word 0
+code.bin:2C5734	core	4	7	callee reads stack word 2
+code.bin:2C5854	core	4	5	callee reads stack word 0
+code.bin:2C58B8	core	4	6	callee reads stack word 1
+code.bin:2C5A9C	core	4	6	callee reads stack word 1
+code.bin:2C5B98	core	4	5	callee reads stack word 0
+code.bin:2C5C40	core	4	6	callee reads stack word 1
+code.bin:2C5C8C	core	4	8	callee reads stack word 3
+code.bin:2C632C	core	4	5	callee reads stack word 0
+code.bin:2C6388	core	4	5	callee reads stack word 0
+code.bin:2C63E4	core	4	5	callee reads stack word 0
+code.bin:2C6440	core	4	5	callee reads stack word 0
+code.bin:2C64D8	core	4	5	callee reads stack word 0
+code.bin:2C6F68	core	4	5	callee reads stack word 0
+code.bin:2C72F4	core	1	2	callee reads r1
+code.bin:2C7D48	core	4	5	callee reads stack word 0
+code.bin:2C8510	core	2	1	r1 dead at call site code.bin:42E680 (7 sites), callee reads 1
+code.bin:2C859C	core	4	5	callee reads stack word 0
+code.bin:2C8DFC	core	3	2	r2 dead at call site code.bin:4325C4 (2 sites), callee reads 1
+code.bin:2C8F4C	core	4	8	callee reads stack word 3
+code.bin:2C9040	core	4	5	callee reads stack word 0
+code.bin:2C9094	core	4	7	callee reads stack word 2
+code.bin:2C90FC	core	4	5	callee reads stack word 0
+code.bin:2C919C	core	4	5	callee reads stack word 0
+code.bin:2C9218	core	4	6	callee reads stack word 1
+code.bin:2C9278	core	4	6	callee reads stack word 1
+code.bin:2C9324	core	4	5	callee reads stack word 0
+code.bin:2C9520	core	4	12	callee reads stack word 7
+code.bin:2C95D4	core	4	5	callee reads stack word 0
+code.bin:2C9628	core	4	8	callee reads stack word 3
+code.bin:2C9694	core	4	8	callee reads stack word 3
+code.bin:2C9708	core	4	8	callee reads stack word 3
+code.bin:2C9C18	core	3	1	r1 dead at call site code.bin:2C7CD0 (2 sites), callee reads 1
+code.bin:2CA2FC	core	3	1	r1 dead at call site code.bin:2C7BD0 (2 sites), callee reads 1
+code.bin:2CA3F0	core	3	1	r1 dead at call site code.bin:2C7BEC (2 sites), callee reads 1
+code.bin:2CA7B8	core	4	8	callee reads stack word 3
+code.bin:2CA8AC	core	4	5	callee reads stack word 0
+code.bin:2CA900	core	4	7	callee reads stack word 2
+code.bin:2CA968	core	4	5	callee reads stack word 0
+code.bin:2CAA08	core	4	5	callee reads stack word 0
+code.bin:2CAA84	core	4	6	callee reads stack word 1
+code.bin:2CAAE4	core	4	6	callee reads stack word 1
+code.bin:2CAB90	core	4	5	callee reads stack word 0
+code.bin:2CADCC	core	4	5	callee reads stack word 0
+code.bin:2CAE20	core	4	8	callee reads stack word 3
+code.bin:2CB5E4	core	4	7	callee reads stack word 2
+code.bin:2CCC7C	core	4	6	callee reads stack word 1
+code.bin:2CCD20	core	4	7	callee reads stack word 2
+code.bin:2CCE00	core	4	6	callee reads stack word 1
+code.bin:2CCE90	core	4	5	callee reads stack word 0
+code.bin:2CCEE8	core	4	6	callee reads stack word 1
+code.bin:2CD61C	core	4	9	callee reads stack word 4
+code.bin:2CD6C4	core	4	10	callee reads stack word 5
+code.bin:2CDACC	core	8	10	callee reads stack word 5
+code.bin:2CDB64	core	4	10	callee reads stack word 5
+code.bin:2CDD18	core	4	14	callee reads stack word 9
+code.bin:2CDF08	core	8	11	callee reads stack word 6
+code.bin:2CE434	core	1	11	callee reads stack word 6
+code.bin:2CE874	core	1	3	callee reads r2
+code.bin:2CEA44	core	1	3	callee reads r2
+code.bin:2CEC0C	core	1	3	callee reads r2
+code.bin:2CEDF4	core	1	3	callee reads r2
+code.bin:2CEFD8	core	1	3	callee reads r2
+code.bin:2CF14C	core	4	10	callee reads stack word 5
+code.bin:2CF464	core	1	3	callee reads r2
+code.bin:2CF5EC	core	1	3	callee reads r2
+code.bin:2CF824	core	1	3	callee reads r2
+code.bin:2CFA54	core	1	3	callee reads r2
+code.bin:2D295C	core	4	9	callee reads stack word 4
+code.bin:2D35D8	core	2	3	callee reads r2
+code.bin:2D36DC	core	2	3	callee reads r2
+code.bin:2D37E0	core	2	3	callee reads r2
+code.bin:2D3950	core	2	3	callee reads r2
+code.bin:2D3AC0	core	1	3	callee reads r2
+code.bin:2D3C34	core	1	3	callee reads r2
+code.bin:2D3DA8	core	1	3	callee reads r2
+code.bin:2D3F70	core	1	3	callee reads r2
+code.bin:2D4138	core	2	3	callee reads r2
+code.bin:2D429C	core	2	3	callee reads r2
+code.bin:2D4400	core	2	3	callee reads r2
+code.bin:2D4598	core	2	3	callee reads r2
+code.bin:2D4730	core	1	3	callee reads r2
+code.bin:2D48EC	core	1	3	callee reads r2
+code.bin:2D4AA8	core	1	3	callee reads r2
+code.bin:2D4CAC	core	1	3	callee reads r2
+code.bin:2D4EB0	core	2	3	callee reads r2
+code.bin:2D4FB4	core	2	3	callee reads r2
+code.bin:2D5178	core	2	3	callee reads r2
+code.bin:2D52E8	core	2	3	callee reads r2
+code.bin:2D5454	core	2	3	callee reads r2
+code.bin:2D5550	core	1	3	callee reads r2
+code.bin:2D56C4	core	1	3	callee reads r2
+code.bin:2D592C	core	1	3	callee reads r2
+code.bin:2D5AF8	core	1	3	callee reads r2
+code.bin:2D5CC0	core	1	3	callee reads r2
+code.bin:2D5E10	core	2	3	callee reads r2
+code.bin:2D5F80	core	2	3	callee reads r2
+code.bin:2D61E8	core	2	3	callee reads r2
+code.bin:2D639C	core	2	3	callee reads r2
+code.bin:2D6550	core	2	3	callee reads r2
+code.bin:2D6694	core	1	3	callee reads r2
+code.bin:2D6850	core	1	3	callee reads r2
+code.bin:2D6A0C	core	1	3	callee reads r2
+code.bin:2D6B50	core	1	3	callee reads r2
+code.bin:2D6D54	core	1	3	callee reads r2
+code.bin:2D6F58	core	1	3	callee reads r2
+code.bin:2D70E4	core	4	11	callee reads stack word 6
+code.bin:2D731C	core	2	3	callee reads r2
+code.bin:2D7424	core	2	3	callee reads r2
+code.bin:2D7584	core	1	3	callee reads r2
+code.bin:2D76E8	core	1	3	callee reads r2
+code.bin:2D78A4	core	2	3	callee reads r2
+code.bin:2D7A0C	core	2	3	callee reads r2
+code.bin:2D7BAC	core	1	3	callee reads r2
+code.bin:2D7D58	core	1	3	callee reads r2
+code.bin:2D82A8	core	2	3	callee reads r2
+code.bin:2D83E4	core	2	3	callee reads r2
+code.bin:2D858C	core	1	3	callee reads r2
+code.bin:2D8724	core	1	3	callee reads r2
+code.bin:2D8940	core	2	3	callee reads r2
+code.bin:2D8AE8	core	2	3	callee reads r2
+code.bin:2D8CF0	core	1	3	callee reads r2
+code.bin:2D8F08	core	1	3	callee reads r2
+code.bin:2D9164	core	2	3	callee reads r2
+code.bin:2D92B8	core	1	3	callee reads r2
+code.bin:2D9494	core	1	3	callee reads r2
+code.bin:2D965C	core	1	3	callee reads r2
+code.bin:2D9894	core	2	3	callee reads r2
+code.bin:2D9A50	core	2	3	callee reads r2
+code.bin:2D9C54	core	1	3	callee reads r2
+code.bin:2D9E64	core	1	3	callee reads r2
+code.bin:2DA0EC	core	2	3	callee reads r2
+code.bin:2DA200	core	2	3	callee reads r2
+code.bin:2DA388	core	1	3	callee reads r2
+code.bin:2DA4E4	core	1	3	callee reads r2
+code.bin:2DA6BC	core	2	3	callee reads r2
+code.bin:2DA84C	core	2	3	callee reads r2
+code.bin:2DAA18	core	1	3	callee reads r2
+code.bin:2DABF0	core	1	3	callee reads r2
+code.bin:2DB430	core	4	3	r3 dead at call site code.bin:54BCCC (12 sites), callee reads 0
+code.bin:2DC0B0	core	3	2	r2 dead at call site DllSangoZukan:BBBC (6 sites), callee reads 1
+code.bin:2DC0E0	core	4	8	callee reads stack word 3
+code.bin:2DC4B8	core	4	6	callee reads stack word 1
+code.bin:2DCBAC	core	4	7	callee reads stack word 2
+code.bin:2DCEE8	core	4	9	callee reads stack word 4
+code.bin:2DD268	core	3	2	r2 dead at call site DllTitle:13B04 (2 sites), callee reads 1
+code.bin:2DDA24	core	2	1	r1 dead at call site code.bin:2DD320 (5 sites), callee reads 0
+code.bin:2DDBB0	core	4	6	callee reads stack word 1
+code.bin:2DE5B8	core	4	5	callee reads stack word 0
+code.bin:2DE9C0	core	4	6	callee reads stack word 1
+code.bin:2DEC6C	core	2	4	callee reads r3
+code.bin:2DEDA8	core	4	5	callee reads stack word 0
+code.bin:2DEE08	core	1	2	callee reads r1
+code.bin:2DEEB4	core	4	5	callee reads stack word 0
+code.bin:2DEF14	core	1	2	callee reads r1
+code.bin:2DF8E4	core	4	5	callee reads stack word 0
+code.bin:2E0080	core	3	5	callee reads stack word 0
+code.bin:2E0DCC	core	4	9	callee reads stack word 4
+code.bin:2E0ED0	core	4	9	callee reads stack word 4
+code.bin:2E1280	core	5	7	callee reads stack word 2
+code.bin:2E14F0	core	4	5	callee reads stack word 0
+code.bin:2E1640	core	4	5	callee reads stack word 0
+code.bin:2E1970	core	4	6	callee reads stack word 1
+code.bin:2E1A74	core	4	6	callee reads stack word 1
+code.bin:2E1B58	core	4	6	callee reads stack word 1
+code.bin:2E1DF8	core	4	6	callee reads stack word 1
+code.bin:2E1FCC	core	4	6	callee reads stack word 1
+code.bin:2E26D4	core	4	6	callee reads stack word 1
+code.bin:2E279C	core	4	7	callee reads stack word 2
+code.bin:2E2C64	core	4	7	callee reads stack word 2
+code.bin:2E324C	core	4	8	callee reads stack word 3
+code.bin:2E4028	core	4	7	callee reads stack word 2
+code.bin:2E4090	core	4	5	callee reads stack word 0
+code.bin:2E40FC	core	4	8	callee reads stack word 3
+code.bin:2E4180	core	4	8	callee reads stack word 3
+code.bin:2E4224	core	4	9	callee reads stack word 4
+code.bin:2E429C	core	4	5	callee reads stack word 0
+code.bin:2E42FC	core	4	6	callee reads stack word 1
+code.bin:2E43CC	core	4	5	callee reads stack word 0
+code.bin:2E4418	core	4	8	callee reads stack word 3
+code.bin:2E449C	core	4	5	callee reads stack word 0
+code.bin:2E44E8	core	4	5	callee reads stack word 0
+code.bin:2E4548	core	4	8	callee reads stack word 3
+code.bin:2E4B4C	core	1	7	callee reads stack word 2
+code.bin:2E63E8	core	4	2	r2 dead at call site code.bin:430A3C (4 sites), callee reads 0
+code.bin:2E652C	core	4	6	callee reads stack word 1
+code.bin:2E66C0	core	3	2	r2 dead at call site code.bin:2068D8 (3 sites), callee reads 1
+code.bin:2E6734	core	4	5	callee reads stack word 0
+code.bin:2E68DC	core	4	6	callee reads stack word 1
+code.bin:2E69A8	core	4	5	callee reads stack word 0
+code.bin:2E81AC	core	2	3	callee reads r2
+code.bin:2E8E24	f32	0	1	callee reads s0
+code.bin:2E9C78	core	4	6	callee reads stack word 1
+code.bin:2EACAC	core	4	3	r3 dead at call site code.bin:541A40 (15 sites), callee reads 3
+code.bin:2EB40C	core	4	6	callee reads stack word 1
+code.bin:2EBE98	core	4	6	callee reads stack word 1
+code.bin:2EFAA8	core	4	6	callee reads stack word 1
+code.bin:2EFAFC	core	4	7	callee reads stack word 2
+code.bin:2EFB50	core	4	8	callee reads stack word 3
+code.bin:2F03E0	core	4	5	callee reads stack word 0
+code.bin:2F10F4	core	4	6	callee reads stack word 1
+code.bin:2F24A0	core	4	5	callee reads stack word 0
+code.bin:2F5738	core	4	2	r2 dead at call site code.bin:2EC9B4 (1 sites), callee reads 2
+code.bin:2F7938	core	4	6	callee reads stack word 1
+code.bin:2F8434	core	3	2	r2 dead at call site code.bin:2F4BD4 (2 sites), callee reads 2
+code.bin:2F9848	core	4	6	callee reads stack word 1
+code.bin:2FD268	core	4	5	callee reads stack word 0
+code.bin:2FF220	core	3	1	r1 dead at call site DllPssFavorite:1288 (166 sites), callee reads 1
+code.bin:2FF4D0	core	1	2	callee reads r1
+code.bin:2FFE48	f32	0	4	callee reads s3
+code.bin:300004	core	1	2	callee reads r1
+code.bin:3000A8	core	4	43	callee reads stack word 38
+code.bin:3010C8	core	4	20	callee reads stack word 15
+code.bin:301350	core	4	38	callee reads stack word 33
+code.bin:30182C	core	2	1	r1 dead at call site code.bin:301F98 (420 sites), callee reads 1
+code.bin:302DD0	core	2	6	callee reads stack word 1
+code.bin:303628	f32	0	9	callee reads s8
+code.bin:303CA4	f32	0	3	callee reads s2
+code.bin:303E0C	f32	0	2	callee reads s1
+code.bin:303E10	core	1	2	callee reads r1
+code.bin:304110	f32	0	4	callee reads s3
+code.bin:30425C	f32	0	9	callee reads s8
+code.bin:30426C	f32	0	13	callee reads s12
+code.bin:304300	core	2	13	callee reads stack word 8
+code.bin:304684	f32	0	1	callee reads s0
+code.bin:30469C	f32	0	1	callee reads s0
+code.bin:3046C4	core	2	10	callee reads stack word 5
+code.bin:3049A8	f32	0	13	callee reads s12
+code.bin:3049E0	f32	0	14	callee reads s13
+code.bin:304C74	core	4	8	callee reads stack word 3
+code.bin:3051AC	core	2	10	callee reads stack word 5
+code.bin:3051AC	f32	0	2	callee reads s1
+code.bin:305994	core	4	5	callee reads stack word 0
+code.bin:305994	f32	0	4	callee reads s3
+code.bin:309958	core	4	5	callee reads stack word 0
+code.bin:30AFA8	core	2	3	callee reads r2
+code.bin:30AFA8	f32	0	1	callee reads s0
+code.bin:30B284	f32	0	2	callee reads s1
+code.bin:30B56C	f32	0	1	callee reads s0
+code.bin:30B808	f32	0	1	callee reads s0
+code.bin:30BF60	f32	0	2	callee reads s1
+code.bin:30C8D8	core	3	6	callee reads stack word 1
+code.bin:30E530	core	2	1	r1 dead at call site code.bin:31200C (9 sites), callee reads 1
+code.bin:310028	core	1	2	callee reads r1
+code.bin:310BC0	core	3	6	callee reads stack word 1
+code.bin:3141CC	core	4	8	callee reads stack word 3
+code.bin:3144CC	core	3	2	r2 dead at call site code.bin:312DF4 (1 sites), callee reads 2
+code.bin:316428	core	4	6	callee reads stack word 1
+code.bin:316D54	core	5	7	callee reads stack word 2
+code.bin:317F38	core	2	3	callee reads r2
+code.bin:318CD8	core	4	5	callee reads stack word 0
+code.bin:319550	core	3	4	callee reads r3
+code.bin:31C5B4	core	3	2	r2 dead at call site code.bin:2F1458 (13 sites), callee reads 2
+code.bin:31DF44	core	4	5	callee reads stack word 0
+code.bin:31EE10	core	4	5	callee reads stack word 0
+code.bin:31F3BC	core	4	5	callee reads stack word 0
+code.bin:31F9F0	core	4	5	callee reads stack word 0
+code.bin:31FFC4	core	4	7	callee reads stack word 2
+code.bin:3210BC	core	4	5	callee reads stack word 0
+code.bin:321D40	core	4	2	r2 dead at call site code.bin:322FE8 (5 sites), callee reads 2
+code.bin:323128	core	4	5	callee reads stack word 0
+code.bin:3233D8	core	4	5	callee reads stack word 0
+code.bin:323E74	core	4	5	callee reads stack word 0
+code.bin:3244F4	core	3	2	r2 dead at call site code.bin:323BBC (22 sites), callee reads 2
+code.bin:324E30	core	4	5	callee reads stack word 0
+code.bin:32506C	core	2	1	r1 dead at call site code.bin:324E80 (5 sites), callee reads 1
+code.bin:3255E0	core	3	4	callee reads r3
+code.bin:325A64	core	4	2	r2 dead at call site DllBattle:3A8D8 (28 sites), callee reads 1
+code.bin:325CAC	core	4	6	callee reads stack word 1
+code.bin:325EA0	core	4	6	callee reads stack word 1
+code.bin:326064	core	4	5	callee reads stack word 0
+code.bin:326350	core	4	6	callee reads stack word 1
+code.bin:3275BC	core	4	5	callee reads stack word 0
+code.bin:327908	core	4	7	callee reads stack word 2
+code.bin:32A068	core	4	5	callee reads stack word 0
+code.bin:32A0CC	core	4	5	callee reads stack word 0
+code.bin:32A274	core	4	5	callee reads stack word 0
+code.bin:32A370	core	4	5	callee reads stack word 0
+code.bin:32A72C	core	4	6	callee reads stack word 1
+code.bin:32AC20	core	4	5	callee reads stack word 0
+code.bin:32B020	core	3	6	callee reads stack word 1
+code.bin:32B210	core	3	5	callee reads stack word 0
+code.bin:32BAE8	core	4	5	callee reads stack word 0
+code.bin:32BBA8	core	4	6	callee reads stack word 1
+code.bin:32BC0C	core	4	5	callee reads stack word 0
+code.bin:32BE08	core	4	5	callee reads stack word 0
+code.bin:32BF40	core	4	7	callee reads stack word 2
+code.bin:32C1A4	core	4	7	callee reads stack word 2
+code.bin:32D130	core	4	8	callee reads stack word 3
+code.bin:32D664	core	4	7	callee reads stack word 2
+code.bin:32E10C	core	3	4	callee reads r3
+code.bin:32F5D0	core	2	3	callee reads r2
+code.bin:32F804	core	4	11	callee reads stack word 6
+code.bin:32FCE8	core	4	7	callee reads stack word 2
+code.bin:32FE70	core	4	6	callee reads stack word 1
+code.bin:330408	core	4	8	callee reads stack word 3
+code.bin:330780	core	3	4	callee reads r3
+code.bin:3309B4	core	4	5	callee reads stack word 0
+code.bin:331324	core	4	5	callee reads stack word 0
+code.bin:3314B4	core	4	3	r3 dead at call site code.bin:336628 (2 sites), callee reads 2
+code.bin:332334	core	4	5	callee reads stack word 0
+code.bin:332AE4	core	4	5	callee reads stack word 0
+code.bin:333378	core	4	5	callee reads stack word 0
+code.bin:3356E4	core	4	6	callee reads stack word 1
+code.bin:336794	core	2	3	callee reads r2
+code.bin:336E6C	core	4	5	callee reads stack word 0
+code.bin:3373B8	f32	0	1	callee reads s0
+code.bin:3377A8	f32	0	1	callee reads s0
+code.bin:338B84	core	4	2	r2 dead at call site code.bin:3A4360 (2 sites), callee reads 2
+code.bin:33A628	core	2	3	callee reads r2
+code.bin:33A728	core	4	5	callee reads stack word 0
+code.bin:33A848	core	4	5	callee reads stack word 0
+code.bin:33BAE0	core	4	5	callee reads stack word 0
+code.bin:33BC94	core	4	5	callee reads stack word 0
+code.bin:33D7D8	core	3	10	callee reads stack word 5
+code.bin:33DF28	core	4	12	callee reads stack word 7
+code.bin:33DF94	core	4	12	callee reads stack word 7
+code.bin:33E014	core	4	8	callee reads stack word 3
+code.bin:33EC68	core	4	6	callee reads stack word 1
+code.bin:341E78	core	4	7	callee reads stack word 2
+code.bin:342950	core	4	7	callee reads stack word 2
+code.bin:343FFC	core	4	7	callee reads stack word 2
+code.bin:344B7C	core	4	7	callee reads stack word 2
+code.bin:346554	core	4	5	callee reads stack word 0
+code.bin:346E28	core	4	5	callee reads stack word 0
+code.bin:34903C	core	4	8	callee reads stack word 3
+code.bin:3495C0	core	4	13	callee reads stack word 8
+code.bin:349AD4	core	2	1	r1 dead at call site DllPorocCase:4EC8 (5 sites), callee reads 1
+code.bin:34AA0C	core	4	6	callee reads stack word 1
+code.bin:34AB6C	core	4	6	callee reads stack word 1
+code.bin:34BE98	core	4	3	r3 dead at call site code.bin:34B810 (2 sites), callee reads 1
+code.bin:34CD14	core	4	9	callee reads stack word 4
+code.bin:34CD4C	core	4	11	callee reads stack word 6
+code.bin:34CD74	core	4	12	callee reads stack word 7
+code.bin:34D8AC	core	4	2	r2 dead at call site DllField:90984 (4 sites), callee reads 2
+code.bin:34E38C	core	4	7	callee reads stack word 2
+code.bin:351370	core	4	10	callee reads stack word 5
+code.bin:351A50	core	4	13	callee reads stack word 8
+code.bin:351C54	core	4	5	callee reads stack word 0
+code.bin:354D34	core	4	7	callee reads stack word 2
+code.bin:354DCC	core	4	7	callee reads stack word 2
+code.bin:3578A4	core	4	6	callee reads stack word 1
+code.bin:35BE58	core	3	2	r2 dead at call site code.bin:3595EC (3 sites), callee reads 2
+code.bin:35C6C0	f32	0	4	callee reads s3
+code.bin:35E084	core	4	7	callee reads stack word 2
+code.bin:35E3E0	core	4	14	callee reads stack word 9
+code.bin:360B68	core	4	11	callee reads stack word 6
+code.bin:360F68	core	4	11	callee reads stack word 6
+code.bin:36154C	core	4	5	callee reads stack word 0
+code.bin:36183C	core	4	8	callee reads stack word 3
+code.bin:361C28	core	4	7	callee reads stack word 2
+code.bin:3629B4	core	4	9	callee reads stack word 4
+code.bin:363CE4	core	4	8	callee reads stack word 3
+code.bin:3648B0	core	4	6	callee reads stack word 1
+code.bin:364BC0	core	4	8	callee reads stack word 3
+code.bin:364FF4	core	3	2	r2 dead at call site DllBag:11810 (13 sites), callee reads 2
+code.bin:365520	core	4	5	callee reads stack word 0
+code.bin:3655A4	core	4	11	callee reads stack word 6
+code.bin:3657A4	core	4	5	callee reads stack word 0
+code.bin:365DD8	core	3	2	r2 dead at call site DllBag:C100 (17 sites), callee reads 2
+code.bin:366200	core	4	8	callee reads stack word 3
+code.bin:36680C	core	2	1	r1 dead at call site code.bin:3F0BC4 (2 sites), callee reads 1
+code.bin:367574	core	1	2	callee reads r1
+code.bin:3678EC	core	4	7	callee reads stack word 2
+code.bin:367AB0	core	4	7	callee reads stack word 2
+code.bin:36A894	core	4	2	r2 dead at call site DllField:6EDA8 (59 sites), callee reads 2
+code.bin:36B3D0	core	4	7	callee reads stack word 2
+code.bin:36D834	core	4	7	callee reads stack word 2
+code.bin:36DC68	core	4	2	r2 dead at call site DllBackGround:7E0 (63 sites), callee reads 2
+code.bin:36E920	core	4	10	callee reads stack word 5
+code.bin:36EA14	core	4	11	callee reads stack word 6
+code.bin:36ED74	core	4	9	callee reads stack word 4
+code.bin:36EE2C	core	4	6	callee reads stack word 1
+code.bin:36EF58	core	4	3	r3 dead at call site DllField:41A68 (15 sites), callee reads 3
+code.bin:370A94	core	4	3	r3 dead at call site code.bin:370C18 (2 sites), callee reads 2
+code.bin:3711FC	core	4	10	callee reads stack word 5
+code.bin:37125C	core	4	12	callee reads stack word 7
+code.bin:371478	core	3	2	r2 dead at call site DllDendouDemo:A30 (60 sites), callee reads 2
+code.bin:3715A8	core	4	7	callee reads stack word 2
+code.bin:372020	core	4	7	callee reads stack word 2
+code.bin:3720D0	core	4	12	callee reads stack word 7
+code.bin:3724C4	core	4	7	callee reads stack word 2
+code.bin:372C14	core	4	16	callee reads stack word 11
+code.bin:3730F0	core	4	6	callee reads stack word 1
+code.bin:375B68	core	4	6	callee reads stack word 1
+code.bin:376134	core	4	9	callee reads stack word 4
+code.bin:376BB4	core	4	5	callee reads stack word 0
+code.bin:377ADC	core	4	7	callee reads stack word 2
+code.bin:377ADC	f32	0	6	callee reads s5
+code.bin:377E54	f32	0	2	callee reads s1
+code.bin:377F00	core	4	5	callee reads stack word 0
+code.bin:377F00	f32	0	2	callee reads s1
+code.bin:3780A8	core	4	5	callee reads stack word 0
+code.bin:3781C4	core	1	6	callee reads stack word 1
+code.bin:378208	core	4	7	callee reads stack word 2
+code.bin:378208	f32	0	2	callee reads s1
+code.bin:378804	core	4	7	callee reads stack word 2
+code.bin:378E30	core	4	9	callee reads stack word 4
+code.bin:37A504	core	3	2	r2 dead at call site code.bin:37370C (25 sites), callee reads 2
+code.bin:37BC64	core	4	6	callee reads stack word 1
+code.bin:37E5A0	core	4	8	callee reads stack word 3
+code.bin:37EEC8	core	4	5	callee reads stack word 0
+code.bin:37F550	core	4	6	callee reads stack word 1
+code.bin:3805FC	core	4	5	callee reads stack word 0
+code.bin:381C48	core	1	5	callee reads stack word 0
+code.bin:382030	core	4	6	callee reads stack word 1
+code.bin:3822C0	core	4	5	callee reads stack word 0
+code.bin:38244C	core	4	5	callee reads stack word 0
+code.bin:382CA4	core	4	5	callee reads stack word 0
+code.bin:383E48	core	4	5	callee reads stack word 0
+code.bin:385170	core	3	5	callee reads stack word 0
+code.bin:385778	core	3	5	callee reads stack word 0
+code.bin:386354	core	4	5	callee reads stack word 0
+code.bin:3864B8	core	4	6	callee reads stack word 1
+code.bin:3865F4	core	4	8	callee reads stack word 3
+code.bin:386848	core	4	5	callee reads stack word 0
+code.bin:386D78	f32	0	3	callee reads s2
+code.bin:386EE4	f32	0	3	callee reads s2
+code.bin:38745C	core	1	2	callee reads r1
+code.bin:3877D0	core	4	6	callee reads stack word 1
+code.bin:387B4C	f32	0	3	callee reads s2
+code.bin:387D1C	core	4	9	callee reads stack word 4
+code.bin:387F94	core	4	9	callee reads stack word 4
+code.bin:3888C4	core	4	7	callee reads stack word 2
+code.bin:388DFC	core	4	6	callee reads stack word 1
+code.bin:3893C8	f32	0	3	callee reads s2
+code.bin:3895E4	core	4	7	callee reads stack word 2
+code.bin:389DA8	core	4	6	callee reads stack word 1
+code.bin:389F78	core	1	4	callee reads r3
+code.bin:38A328	core	3	2	r2 dead at call site DllPoke3Select:35B8 (3 sites), callee reads 2
+code.bin:38CDCC	core	4	7	callee reads stack word 2
+code.bin:38D30C	core	4	7	callee reads stack word 2
+code.bin:38D400	core	4	9	callee reads stack word 4
+code.bin:38EFFC	core	4	5	callee reads stack word 0
+code.bin:39155C	core	1	3	callee reads r2
+code.bin:392F54	f32	0	4	callee reads s3
+code.bin:393658	core	4	5	callee reads stack word 0
+code.bin:39385C	core	4	6	callee reads stack word 1
+code.bin:393B50	core	2	1	r1 dead at call site DllBattle:62A08 (10 sites), callee reads 1
+code.bin:393E58	core	4	8	callee reads stack word 3
+code.bin:3940D4	f32	0	5	callee reads s4
+code.bin:39463C	core	4	6	callee reads stack word 1
+code.bin:39487C	core	2	1	r1 dead at call site DllKawaigari:3DAF4 (14 sites), callee reads 1
+code.bin:395DAC	core	3	5	callee reads stack word 0
+code.bin:396D44	core	4	5	callee reads stack word 0
+code.bin:398A0C	f32	0	2	callee reads s1
+code.bin:39A284	core	4	6	callee reads stack word 1
+code.bin:39C104	f32	0	3	callee reads s2
+code.bin:39C240	f32	0	3	callee reads s2
+code.bin:39C2A0	f32	0	9	callee reads s8
+code.bin:39D8A8	core	4	7	callee reads stack word 2
+code.bin:39DF50	core	4	7	callee reads stack word 2
+code.bin:39E040	core	4	8	callee reads stack word 3
+code.bin:39E260	core	3	8	callee reads stack word 3
+code.bin:39EC70	core	1	2	callee reads r1
+code.bin:39FAAC	f32	0	2	callee reads s1
+code.bin:3A070C	core	4	7	callee reads stack word 2
+code.bin:3A0AA0	core	4	5	callee reads stack word 0
+code.bin:3A1480	core	4	6	callee reads stack word 1
+code.bin:3A17E0	core	4	5	callee reads stack word 0
+code.bin:3A1A44	core	4	5	callee reads stack word 0
+code.bin:3A3188	f32	0	2	callee reads s1
+code.bin:3A3284	core	2	1	r1 dead at call site DllField:939D4 (4 sites), callee reads 0
+code.bin:3A3804	core	4	2	r2 dead at call site code.bin:35C630 (4 sites), callee reads 1
+code.bin:3A385C	core	4	5	callee reads stack word 0
+code.bin:3A48E4	core	4	6	callee reads stack word 1
+code.bin:3A531C	core	4	6	callee reads stack word 1
+code.bin:3A72FC	core	4	7	callee reads stack word 2
+code.bin:3A754C	core	3	2	r2 dead at call site code.bin:41A40C (3 sites), callee reads 2
+code.bin:3A7A00	core	4	5	callee reads stack word 0
+code.bin:3A8278	core	4	3	r3 dead at call site code.bin:3BD7C4 (6 sites), callee reads 3
+code.bin:3A9464	core	4	1	r1 dead at call site DllField:17658 (6 sites), callee reads 0
+code.bin:3A951C	core	3	1	r1 dead at call site DllFieldDemo:A98 (6 sites), callee reads 0
+code.bin:3A951C	f32	1	2	callee reads s1
+code.bin:3A9654	core	3	2	r2 dead at call site DllKawaigari:3F7A0 (2 sites), callee reads 1
+code.bin:3AA898	core	4	1	r1 dead at call site DllField:61204 (1 sites), callee reads 1
+code.bin:3AAA3C	core	4	6	callee reads stack word 1
+code.bin:3AACC4	core	4	5	callee reads stack word 0
+code.bin:3AAE84	core	4	5	callee reads stack word 0
+code.bin:3AE2F8	core	4	6	callee reads stack word 1
+code.bin:3B06B0	core	4	5	callee reads stack word 0
+code.bin:3B0CF0	core	3	2	r2 dead at call site DllWazaOmoidashi:4ED8 (2 sites), callee reads 2
+code.bin:3B3AFC	core	4	2	r2 dead at call site DllField:4E5CC (2 sites), callee reads 2
+code.bin:3B3F74	core	4	6	callee reads stack word 1
+code.bin:3B6A38	core	4	5	callee reads stack word 0
+code.bin:3B80D0	core	4	3	r3 dead at call site code.bin:3BB9A4 (2 sites), callee reads 1
+code.bin:3B82E8	core	4	1	r1 dead at call site code.bin:4FBED4 (2 sites), callee reads 1
+code.bin:3B9F14	core	2	6	callee reads stack word 1
+code.bin:3BA190	core	2	6	callee reads stack word 1
+code.bin:3BAB54	core	3	6	callee reads stack word 1
+code.bin:3BAC4C	core	3	6	callee reads stack word 1
+code.bin:3BB064	core	4	7	callee reads stack word 2
+code.bin:3BB3E0	core	4	5	callee reads stack word 0
+code.bin:3BBC54	core	4	8	callee reads stack word 3
+code.bin:3BCCD8	core	4	5	callee reads stack word 0
+code.bin:3BCDE4	core	4	7	callee reads stack word 2
+code.bin:3BD1C0	core	2	1	r1 dead at call site code.bin:2BEE34 (1 sites), callee reads 0
+code.bin:3BD22C	core	4	2	r2 dead at call site code.bin:2BAD74 (3 sites), callee reads 2
+code.bin:3BF508	core	4	6	callee reads stack word 1
+code.bin:3BF56C	core	4	5	callee reads stack word 0
+code.bin:3BF69C	core	4	8	callee reads stack word 3
+code.bin:3C10A8	core	3	2	r2 dead at call site code.bin:471A18 (3 sites), callee reads 2
+code.bin:3C2514	core	2	3	callee reads r2
+code.bin:3C4D04	f32	2	4	callee reads s3
+code.bin:3C5604	core	4	6	callee reads stack word 1
+code.bin:3C6150	core	4	8	callee reads stack word 3
+code.bin:3C681C	core	4	6	callee reads stack word 1
+code.bin:3C7364	core	3	2	r2 dead at call site code.bin:3C6B04 (4 sites), callee reads 2
+code.bin:3C9018	f32	0	3	callee reads s2
+code.bin:3C9284	core	4	5	callee reads stack word 0
+code.bin:3C95F4	core	4	9	callee reads stack word 4
+code.bin:3C9C00	core	4	5	callee reads stack word 0
+code.bin:3CA244	core	4	6	callee reads stack word 1
+code.bin:3CA5DC	core	4	6	callee reads stack word 1
+code.bin:3CA710	core	4	6	callee reads stack word 1
+code.bin:3CC02C	core	4	5	callee reads stack word 0
+code.bin:3CC86C	core	4	2	r2 dead at call site DllUSSecretBase:1FC8 (2 sites), callee reads 2
+code.bin:3CD8F4	core	4	5	callee reads stack word 0
+code.bin:3CDA78	core	4	6	callee reads stack word 1
+code.bin:3CDE64	core	4	5	callee reads stack word 0
+code.bin:3CE26C	core	4	5	callee reads stack word 0
+code.bin:3CEED8	core	4	7	callee reads stack word 2
+code.bin:3CF2FC	core	4	10	callee reads stack word 5
+code.bin:3CF9E8	core	4	7	callee reads stack word 2
+code.bin:3D1CB8	core	3	2	r2 dead at call site DllField:55990 (2 sites), callee reads 2
+code.bin:3D2140	core	4	2	r2 dead at call site code.bin:3D2358 (2 sites), callee reads 2
+code.bin:3D6188	core	4	10	callee reads stack word 5
+code.bin:3D6258	core	4	10	callee reads stack word 5
+code.bin:3D808C	core	2	3	callee reads r2
+code.bin:3D9BD4	core	2	1	r1 dead at call site DllField:9BAF4 (4 sites), callee reads 1
+code.bin:3D9F98	core	4	6	callee reads stack word 1
+code.bin:3DA028	core	4	5	callee reads stack word 0
+code.bin:3DB8B0	core	4	6	callee reads stack word 1
+code.bin:3DBA30	core	4	5	callee reads stack word 0
+code.bin:3DBAA0	f32	0	2	callee reads s1
+code.bin:3DC32C	core	4	7	callee reads stack word 2
+code.bin:3E5308	core	3	2	r2 dead at call site code.bin:3E5C48 (3 sites), callee reads 2
+code.bin:3E6764	core	3	2	r2 dead at call site code.bin:3E5E70 (2 sites), callee reads 1
+code.bin:3E80C4	core	3	2	r2 dead at call site code.bin:3E5CB0 (3 sites), callee reads 2
+code.bin:3EA21C	core	4	1	r1 dead at call site code.bin:3EDD58 (2 sites), callee reads 1
+code.bin:3EAA3C	core	4	6	callee reads stack word 1
+code.bin:3EC580	core	3	1	r1 dead at call site code.bin:3ED1DC (1 sites), callee reads 1
+code.bin:3EE1BC	core	3	2	r2 dead at call site code.bin:3EAE5C (5 sites), callee reads 0
+code.bin:3EF460	core	4	2	r2 dead at call site DllField:64240 (45 sites), callee reads 2
+code.bin:3F0510	f32	0	2	callee reads s1
+code.bin:3F1768	f32	0	2	callee reads s1
+code.bin:3F48BC	f32	0	2	callee reads s1
+code.bin:3F4D0C	core	4	7	callee reads stack word 2
+code.bin:3F5524	core	4	6	callee reads stack word 1
+code.bin:3F6504	core	1	4	callee reads r3
+code.bin:3F663C	core	4	3	r3 dead at call site code.bin:3F9554 (2 sites), callee reads 3
+code.bin:3F7F5C	f32	0	1	callee reads s0
+code.bin:3F99E0	f32	0	3	callee reads s2
+code.bin:401258	core	4	6	callee reads stack word 1
+code.bin:4013A4	core	4	6	callee reads stack word 1
+code.bin:402AD4	core	4	5	callee reads stack word 0
+code.bin:4041D0	core	4	9	callee reads stack word 4
+code.bin:405DF0	core	4	6	callee reads stack word 1
+code.bin:405F80	core	4	6	callee reads stack word 1
+code.bin:406A64	core	4	5	callee reads stack word 0
+code.bin:406F0C	core	2	1	r1 dead at call site code.bin:3F0BE8 (1 sites), callee reads 1
+code.bin:4071E4	core	2	1	r1 dead at call site code.bin:3D51DC (2 sites), callee reads 1
+code.bin:407A74	core	4	5	callee reads stack word 0
+code.bin:408E94	core	1	6	callee reads stack word 1
+code.bin:408EB8	core	3	2	r2 dead at call site code.bin:3F1084 (1 sites), callee reads 2
+code.bin:40A720	core	4	5	callee reads stack word 0
+code.bin:40A8D4	core	3	2	r2 dead at call site code.bin:4177AC (2 sites), callee reads 2
+code.bin:40AE08	core	4	5	callee reads stack word 0
+code.bin:40B00C	core	4	7	callee reads stack word 2
+code.bin:40BF84	core	4	7	callee reads stack word 2
+code.bin:4107FC	core	4	5	callee reads stack word 0
+code.bin:41143C	core	3	7	callee reads stack word 2
+code.bin:412108	core	4	6	callee reads stack word 1
+code.bin:41392C	core	4	5	callee reads stack word 0
+code.bin:418010	core	4	5	callee reads stack word 0
+code.bin:418168	core	4	11	callee reads stack word 6
+code.bin:4189A4	core	4	6	callee reads stack word 1
+code.bin:418FD8	core	4	6	callee reads stack word 1
+code.bin:41953C	core	4	10	callee reads stack word 5
+code.bin:41D218	core	4	5	callee reads stack word 0
+code.bin:41D298	core	4	5	callee reads stack word 0
+code.bin:41DE4C	core	4	9	callee reads stack word 4
+code.bin:41DFD4	core	6	9	callee reads stack word 4
+code.bin:41EED4	core	4	11	callee reads stack word 6
+code.bin:421084	core	3	6	callee reads stack word 1
+code.bin:421ECC	core	4	2	r2 dead at call site code.bin:4394A4 (1 sites), callee reads 1
+code.bin:4223CC	core	4	5	callee reads stack word 0
+code.bin:424268	core	4	6	callee reads stack word 1
+code.bin:426534	core	4	7	callee reads stack word 2
+code.bin:4266B8	core	4	7	callee reads stack word 2
+code.bin:42681C	core	4	5	callee reads stack word 0
+code.bin:426C38	core	4	7	callee reads stack word 2
+code.bin:4290D0	core	2	1	r1 dead at call site code.bin:435678 (2 sites), callee reads 0
+code.bin:42A0B4	core	4	3	r3 dead at call site code.bin:42A5A4 (2 sites), callee reads 3
+code.bin:42A60C	core	4	2	r2 dead at call site code.bin:42B410 (4 sites), callee reads 1
+code.bin:42AC30	core	4	7	callee reads stack word 2
+code.bin:42C69C	core	4	8	callee reads stack word 3
+code.bin:42DBDC	core	3	5	callee reads stack word 0
+code.bin:42EE6C	core	4	5	callee reads stack word 0
+code.bin:42FE14	core	4	6	callee reads stack word 1
+code.bin:4308D0	core	4	6	callee reads stack word 1
+code.bin:4320F4	core	4	6	callee reads stack word 1
+code.bin:432D64	core	4	6	callee reads stack word 1
+code.bin:434728	core	4	9	callee reads stack word 4
+code.bin:437624	core	4	5	callee reads stack word 0
+code.bin:4376DC	core	4	5	callee reads stack word 0
+code.bin:437C90	core	4	2	r2 dead at call site code.bin:3466A0 (2 sites), callee reads 2
+code.bin:437D20	core	4	2	r2 dead at call site DllField:22D74 (1 sites), callee reads 2
+code.bin:4386BC	core	4	20	callee reads stack word 15
+code.bin:439344	core	3	2	r2 dead at call site code.bin:3E3890 (2 sites), callee reads 2
+code.bin:43A508	core	4	5	callee reads stack word 0
+code.bin:43B040	core	4	5	callee reads stack word 0
+code.bin:43C4F8	core	4	10	callee reads stack word 5
+code.bin:43E394	core	4	7	callee reads stack word 2
+code.bin:43E45C	core	4	5	callee reads stack word 0
+code.bin:43E8EC	core	4	6	callee reads stack word 1
+code.bin:43ED70	core	4	6	callee reads stack word 1
+code.bin:43F298	core	4	6	callee reads stack word 1
+code.bin:43F39C	core	4	6	callee reads stack word 1
+code.bin:43F824	core	4	6	callee reads stack word 1
+code.bin:43FF50	core	4	5	callee reads stack word 0
+code.bin:440CA0	core	4	13	callee reads stack word 8
+code.bin:44196C	core	4	3	r3 dead at call site DllFriendEntry:11DC (6 sites), callee reads 3
+code.bin:441B64	core	4	2	r2 dead at call site code.bin:45B730 (2 sites), callee reads 2
+code.bin:4450C4	core	4	2	r2 dead at call site DllTradelist:634C (1 sites), callee reads 1
+code.bin:446620	core	4	1	r1 dead at call site DllField:53E20 (3 sites), callee reads 1
+code.bin:448420	core	4	5	callee reads stack word 0
+code.bin:4486FC	core	4	7	callee reads stack word 2
+code.bin:448774	core	4	7	callee reads stack word 2
+code.bin:448840	core	4	9	callee reads stack word 4
+code.bin:44893C	core	4	5	callee reads stack word 0
+code.bin:449230	core	4	5	callee reads stack word 0
+code.bin:44A298	core	4	11	callee reads stack word 6
+code.bin:44B8F8	core	3	2	r2 dead at call site code.bin:44BEB4 (3 sites), callee reads 2
+code.bin:44DF20	core	3	1	r1 dead at call site DllNuts:6318 (2 sites), callee reads 0
+code.bin:44E898	f32	0	1	callee reads s0
+code.bin:44EB4C	f32	0	1	callee reads s0
+code.bin:44FFC4	core	3	2	r2 dead at call site DllUSGymElec:151C (9 sites), callee reads 1
+code.bin:451008	core	4	3	r3 dead at call site DllField:58B08 (3 sites), callee reads 3
+code.bin:4523E0	core	6	8	callee reads stack word 3
+code.bin:452F88	core	4	5	callee reads stack word 0
+code.bin:453394	core	4	7	callee reads stack word 2
+code.bin:454630	core	4	5	callee reads stack word 0
+code.bin:454F90	core	4	5	callee reads stack word 0
+code.bin:455898	core	4	5	callee reads stack word 0
+code.bin:455EA4	core	4	3	r3 dead at call site DllBattle:5BB98 (3 sites), callee reads 3
+code.bin:456F74	core	4	16	callee reads stack word 11
+code.bin:458310	core	4	5	callee reads stack word 0
+code.bin:458C3C	core	4	5	callee reads stack word 0
+code.bin:4594B4	core	4	9	callee reads stack word 4
+code.bin:4598AC	core	4	6	callee reads stack word 1
+code.bin:45A9F4	core	4	2	r2 dead at call site DllField:60DD8 (2 sites), callee reads 2
+code.bin:45AC9C	core	3	2	r2 dead at call site code.bin:45B098 (3 sites), callee reads 2
+code.bin:45B554	core	4	6	callee reads stack word 1
+code.bin:45D74C	core	4	5	callee reads stack word 0
+code.bin:45D908	core	3	2	r2 dead at call site DllGameSync:1128 (11 sites), callee reads 2
+code.bin:45EE90	core	2	3	callee reads r2
+code.bin:45EE90	f32	0	1	callee reads s0
+code.bin:45EF90	core	2	6	callee reads stack word 1
+code.bin:45F9B8	core	4	3	r3 dead at call site DllGift:1B3C (1 sites), callee reads 3
+code.bin:45FAA8	core	3	2	r2 dead at call site DllGift:1EFC (2 sites), callee reads 2
+code.bin:462F5C	core	4	5	callee reads stack word 0
+code.bin:464660	core	1	2	callee reads r1
+code.bin:464A7C	core	4	12	callee reads stack word 7
+code.bin:46594C	core	4	5	callee reads stack word 0
+code.bin:467C48	core	4	5	callee reads stack word 0
+code.bin:467FA4	core	4	6	callee reads stack word 1
+code.bin:46933C	core	4	9	callee reads stack word 4
+code.bin:4696A0	core	4	5	callee reads stack word 0
+code.bin:46995C	core	4	6	callee reads stack word 1
+code.bin:469F1C	core	3	4	callee reads r3
+code.bin:46BEA0	core	4	3	r3 dead at call site DllKawaigari:3CDC0 (9 sites), callee reads 3
+code.bin:46CC04	core	4	5	callee reads stack word 0
+code.bin:46E920	core	3	2	r2 dead at call site DllField:1E3D8 (2 sites), callee reads 2
+code.bin:4711F4	core	3	2	r2 dead at call site code.bin:47774C (3 sites), callee reads 1
+code.bin:47171C	core	4	5	callee reads stack word 0
+code.bin:47201C	core	4	6	callee reads stack word 1
+code.bin:472324	core	4	6	callee reads stack word 1
+code.bin:476980	core	2	1	r1 dead at call site DllPuzzle:E54 (22 sites), callee reads 1
+code.bin:478EF8	core	5	7	callee reads stack word 2
+code.bin:47A8E4	core	4	7	callee reads stack word 2
+code.bin:47AAD4	core	4	9	callee reads stack word 4
+code.bin:47ACD4	core	4	5	callee reads stack word 0
+code.bin:47B27C	core	4	5	callee reads stack word 0
+code.bin:47C084	core	4	6	callee reads stack word 1
+code.bin:47C280	core	4	5	callee reads stack word 0
+code.bin:47CF00	core	4	6	callee reads stack word 1
+code.bin:47D1BC	core	4	6	callee reads stack word 1
+code.bin:47D4E4	core	4	7	callee reads stack word 2
+code.bin:47DD98	core	4	8	callee reads stack word 3
+code.bin:47E340	core	4	6	callee reads stack word 1
+code.bin:47E624	core	3	1	r1 dead at call site code.bin:47ED0C (2 sites), callee reads 1
+code.bin:47EACC	core	4	9	callee reads stack word 4
+code.bin:47EFA4	core	4	7	callee reads stack word 2
+code.bin:47FB18	core	4	12	callee reads stack word 7
+code.bin:48030C	core	4	8	callee reads stack word 3
+code.bin:48096C	core	4	5	callee reads stack word 0
+code.bin:480C70	core	3	7	callee reads stack word 2
+code.bin:480DC8	core	4	5	callee reads stack word 0
+code.bin:482804	core	4	8	callee reads stack word 3
+code.bin:483114	f32	0	2	callee reads s1
+code.bin:484114	core	4	10	callee reads stack word 5
+code.bin:484114	f32	0	1	callee reads s0
+code.bin:4847FC	f32	0	3	callee reads s2
+code.bin:484954	core	4	5	callee reads stack word 0
+code.bin:484DE8	core	4	5	callee reads stack word 0
+code.bin:484DE8	f32	0	1	callee reads s0
+code.bin:4854F0	core	4	6	callee reads stack word 1
+code.bin:4859A8	core	2	1	r1 dead at call site DllSangoZukan:126C0 (1 sites), callee reads 1
+code.bin:4859E4	core	4	7	callee reads stack word 2
+code.bin:486560	core	3	1	r1 dead at call site DllStatus:9434 (14 sites), callee reads 1
+code.bin:486938	core	4	8	callee reads stack word 3
+code.bin:486F5C	core	4	6	callee reads stack word 1
+code.bin:487984	core	4	5	callee reads stack word 0
+code.bin:488384	core	4	2	r2 dead at call site DllBattle:631CC (4 sites), callee reads 2
+code.bin:488578	core	4	6	callee reads stack word 1
+code.bin:489994	core	4	1	r1 dead at call site DllSangoZukan:BF34 (15 sites), callee reads 1
+code.bin:489B2C	core	4	5	callee reads stack word 0
+code.bin:48BAD8	core	4	5	callee reads stack word 0
+code.bin:48C684	core	4	6	callee reads stack word 1
+code.bin:48C7F0	core	4	5	callee reads stack word 0
+code.bin:48C97C	core	4	9	callee reads stack word 4
+code.bin:48D880	core	4	6	callee reads stack word 1
+code.bin:48EA68	core	4	5	callee reads stack word 0
+code.bin:491370	core	4	9	callee reads stack word 4
+code.bin:492148	core	4	5	callee reads stack word 0
+code.bin:49461C	core	7	9	callee reads stack word 4
+code.bin:49487C	core	2	9	callee reads stack word 4
+code.bin:4949C0	core	4	7	callee reads stack word 2
+code.bin:495344	core	4	15	callee reads stack word 10
+code.bin:4987FC	core	4	15	callee reads stack word 10
+code.bin:498870	core	4	20	callee reads stack word 15
+code.bin:49975C	core	4	15	callee reads stack word 10
+code.bin:4997D0	core	4	20	callee reads stack word 15
+code.bin:499E78	core	4	5	callee reads stack word 0
+code.bin:49B284	core	5	21	callee reads stack word 16
+code.bin:49B378	core	4	8	callee reads stack word 3
+code.bin:49EF14	core	2	1	r1 dead at call site code.bin:496AC0 (7 sites), callee reads 1
+code.bin:4A0A34	core	4	5	callee reads stack word 0
+code.bin:4A2018	core	5	21	callee reads stack word 16
+code.bin:4A210C	core	5	8	callee reads stack word 3
+code.bin:4A7288	core	3	1	r1 dead at call site DllField:7DE1C (2 sites), callee reads 1
+code.bin:4A7B64	core	3	2	r2 dead at call site code.bin:1F4C24 (20 sites), callee reads 1
+code.bin:4A99E8	core	2	7	callee reads stack word 2
+code.bin:4A9A60	core	3	6	callee reads stack word 1
+code.bin:4A9C3C	core	4	5	callee reads stack word 0
+code.bin:4A9CBC	core	4	6	callee reads stack word 1
+code.bin:4AB40C	core	4	5	callee reads stack word 0
+code.bin:4AB7C4	core	4	5	callee reads stack word 0
+code.bin:4ACD60	core	4	1	r1 dead at call site code.bin:2ACAB0 (2 sites), callee reads 1
+code.bin:4ADA30	core	4	5	callee reads stack word 0
+code.bin:4ADB44	core	4	5	callee reads stack word 0
+code.bin:4B26BC	core	4	3	r3 dead at call site code.bin:2527E0 (1 sites), callee reads 3
+code.bin:4B2D98	core	4	8	callee reads stack word 3
+code.bin:4B2EB4	core	4	9	callee reads stack word 4
+code.bin:4B554C	core	4	8	callee reads stack word 3
+code.bin:4B5988	core	3	4	callee reads r3
+code.bin:4B6234	core	4	5	callee reads stack word 0
+code.bin:4B6468	core	1	3	callee reads r2
+code.bin:4B6994	core	4	5	callee reads stack word 0
+code.bin:4B6B2C	core	4	6	callee reads stack word 1
+code.bin:4B6EA8	core	4	6	callee reads stack word 1
+code.bin:4B71BC	core	4	5	callee reads stack word 0
+code.bin:4B7CE0	core	4	5	callee reads stack word 0
+code.bin:4B8298	core	4	5	callee reads stack word 0
+code.bin:4B8640	core	1	3	callee reads r2
+code.bin:4B9A84	core	4	2	r2 dead at call site code.bin:31399C (3 sites), callee reads 2
+code.bin:4B9B38	core	2	3	callee reads r2
+code.bin:4BA21C	core	4	3	r3 dead at call site code.bin:4BA8DC (1 sites), callee reads 3
+code.bin:4BAFB4	core	4	3	r3 dead at call site code.bin:397128 (3 sites), callee reads 3
+code.bin:4BB64C	core	4	5	callee reads stack word 0
+code.bin:4BB9D0	core	4	5	callee reads stack word 0
+code.bin:4BBD24	core	4	6	callee reads stack word 1
+code.bin:4BC490	core	1	3	callee reads r2
+code.bin:4BCCB0	core	4	2	r2 dead at call site code.bin:4BE7F8 (1 sites), callee reads 2
+code.bin:4BF2D8	core	4	5	callee reads stack word 0
+code.bin:4BFE60	core	4	7	callee reads stack word 2
+code.bin:4C0BF0	core	4	5	callee reads stack word 0
+code.bin:4C259C	core	4	5	callee reads stack word 0
+code.bin:4C2840	core	4	5	callee reads stack word 0
+code.bin:4C2A20	core	4	5	callee reads stack word 0
+code.bin:4C3AC4	core	2	3	callee reads r2
+code.bin:4C3D60	core	2	3	callee reads r2
+code.bin:4C5C20	core	4	6	callee reads stack word 1
+code.bin:4C7BA4	core	4	0	r0 dead at call site code.bin:4C7A34 (5 sites), callee reads 0
+code.bin:4C8304	core	3	4	callee reads r3
+code.bin:4C8914	core	4	2	r2 dead at call site DllBattle:39A68 (2 sites), callee reads 0
+code.bin:4C8D38	core	4	5	callee reads stack word 0
+code.bin:4C9F20	core	4	7	callee reads stack word 2
+code.bin:4CB110	core	4	3	r3 dead at call site DllPuzzle:3918 (2 sites), callee reads 2
+code.bin:4CBE44	f32	0	2	callee reads s1
+code.bin:4CC164	core	3	5	callee reads stack word 0
+code.bin:4CCAF8	core	4	5	callee reads stack word 0
+code.bin:4CD878	core	3	2	r2 dead at call site code.bin:48A410 (3 sites), callee reads 2
+code.bin:4CD8CC	core	3	2	r2 dead at call site code.bin:48A420 (3 sites), callee reads 2
+code.bin:4CF890	core	2	3	callee reads r2
+code.bin:4CFB78	core	4	8	callee reads stack word 3
+code.bin:4CFC68	core	4	8	callee reads stack word 3
+code.bin:4CFD48	core	4	8	callee reads stack word 3
+code.bin:4CFE28	core	4	8	callee reads stack word 3
+code.bin:4CFF14	core	4	8	callee reads stack word 3
+code.bin:4D0DF4	core	4	5	callee reads stack word 0
+code.bin:4D0ED0	core	4	5	callee reads stack word 0
+code.bin:4D4B18	core	4	7	callee reads stack word 2
+code.bin:4D54D8	core	4	2	r2 dead at call site code.bin:4DB834 (3 sites), callee reads 2
+code.bin:4D572C	f32	1	3	callee reads s2
+code.bin:4D61B8	core	4	9	callee reads stack word 4
+code.bin:4D66E0	core	3	8	callee reads stack word 3
+code.bin:4D6718	core	4	5	callee reads stack word 0
+code.bin:4D689C	core	4	6	callee reads stack word 1
+code.bin:4D7164	core	4	7	callee reads stack word 2
+code.bin:4D74F8	core	3	7	callee reads stack word 2
+code.bin:4D8B84	core	4	9	callee reads stack word 4
+code.bin:4D8ED0	core	4	6	callee reads stack word 1
+code.bin:4D9138	core	4	6	callee reads stack word 1
+code.bin:4D9684	core	4	9	callee reads stack word 4
+code.bin:4D9684	f32	0	2	callee reads s1
+code.bin:4D9EDC	core	4	7	callee reads stack word 2
+code.bin:4DA314	core	4	5	callee reads stack word 0
+code.bin:4DAD6C	core	4	6	callee reads stack word 1
+code.bin:4DB8C4	core	4	7	callee reads stack word 2
+code.bin:4DBB54	core	4	9	callee reads stack word 4
+code.bin:4DDDF4	core	4	8	callee reads stack word 3
+code.bin:4DE34C	core	4	7	callee reads stack word 2
+code.bin:4DF3A0	core	4	5	callee reads stack word 0
+code.bin:4DF4A8	core	4	6	callee reads stack word 1
+code.bin:4DF858	core	4	6	callee reads stack word 1
+code.bin:4DF9F8	core	4	5	callee reads stack word 0
+code.bin:4DFBBC	core	5	6	callee reads stack word 1
+code.bin:4DFD7C	core	4	7	callee reads stack word 2
+code.bin:4E00E4	core	5	7	callee reads stack word 2
+code.bin:4E0184	f32	0	2	callee reads s1
+code.bin:4E065C	core	4	5	callee reads stack word 0
+code.bin:4E0960	core	4	5	callee reads stack word 0
+code.bin:4E0B2C	core	4	5	callee reads stack word 0
+code.bin:4E0C48	core	4	6	callee reads stack word 1
+code.bin:4E0CF4	core	4	5	callee reads stack word 0
+code.bin:4E0DC4	core	4	6	callee reads stack word 1
+code.bin:4E0E70	core	4	5	callee reads stack word 0
+code.bin:4E1090	core	4	6	callee reads stack word 1
+code.bin:4E12DC	core	4	5	callee reads stack word 0
+code.bin:4E13D8	core	4	6	callee reads stack word 1
+code.bin:4E1784	core	4	5	callee reads stack word 0
+code.bin:4E1928	core	4	6	callee reads stack word 1
+code.bin:4E1C64	core	4	7	callee reads stack word 2
+code.bin:4E24FC	core	4	7	callee reads stack word 2
+code.bin:4E2928	core	4	7	callee reads stack word 2
+code.bin:4E2C90	core	4	7	callee reads stack word 2
+code.bin:4E2D20	core	4	7	callee reads stack word 2
+code.bin:4E2E78	core	4	6	callee reads stack word 1
+code.bin:4E31D8	core	4	7	callee reads stack word 2
+code.bin:4E32B0	core	4	7	callee reads stack word 2
+code.bin:4E35C4	f32	0	3	callee reads s2
+code.bin:4E3900	core	4	5	callee reads stack word 0
+code.bin:4E3BD8	f32	0	3	callee reads s2
+code.bin:4E3FCC	core	3	2	r2 dead at call site DllField:647AC (2 sites), callee reads 1
+code.bin:4E42BC	core	3	2	r2 dead at call site code.bin:3FFB34 (7 sites), callee reads 2
+code.bin:4E49FC	core	4	9	callee reads stack word 4
+code.bin:4E4BE0	core	4	9	callee reads stack word 4
+code.bin:4E4E04	core	4	6	callee reads stack word 1
+code.bin:4E64B8	core	4	5	callee reads stack word 0
+code.bin:4E7450	core	4	2	r2 dead at call site DllField:6F82C (3 sites), callee reads 2
+code.bin:4E74B0	core	4	3	r3 dead at call site DllField:6F7DC (4 sites), callee reads 3
+code.bin:4E7F3C	core	4	5	callee reads stack word 0
+code.bin:4E8790	core	4	2	r2 dead at call site DllField:61E08 (5 sites), callee reads 1
+code.bin:4E88C8	core	4	2	r2 dead at call site DllField:61E24 (3 sites), callee reads 2
+code.bin:4E8DE0	core	4	2	r2 dead at call site DllGift:1D88 (4 sites), callee reads 1
+code.bin:4E9E7C	core	3	2	r2 dead at call site DllField:22C54 (1 sites), callee reads 1
+code.bin:4EBA34	core	4	3	r3 dead at call site DllField:4E118 (2 sites), callee reads 2
+code.bin:4ECBBC	core	4	5	callee reads stack word 0
+code.bin:4ECDB8	core	4	5	callee reads stack word 0
+code.bin:4ED318	core	4	7	callee reads stack word 2
+code.bin:4EE654	core	4	7	callee reads stack word 2
+code.bin:4EEC94	core	4	5	callee reads stack word 0
+code.bin:4EF49C	core	4	5	callee reads stack word 0
+code.bin:4F01B0	core	1	6	callee reads stack word 1
+code.bin:4F01E0	core	1	8	callee reads stack word 3
+code.bin:4F0318	core	1	5	callee reads stack word 0
+code.bin:4F0400	core	1	5	callee reads stack word 0
+code.bin:4F042C	core	1	5	callee reads stack word 0
+code.bin:4F04B8	core	1	6	callee reads stack word 1
+code.bin:4F04E0	core	1	5	callee reads stack word 0
+code.bin:4F06D4	core	1	6	callee reads stack word 1
+code.bin:4F0710	core	1	5	callee reads stack word 0
+code.bin:4F0BC8	core	4	5	callee reads stack word 0
+code.bin:4F13D0	core	4	5	callee reads stack word 0
+code.bin:4F1DA0	core	3	5	callee reads stack word 0
+code.bin:4F22E0	core	3	5	callee reads stack word 0
+code.bin:4F2654	core	1	6	callee reads stack word 1
+code.bin:4F2684	core	1	5	callee reads stack word 0
+code.bin:4F26DC	core	1	5	callee reads stack word 0
+code.bin:4F2750	core	1	12	callee reads stack word 7
+code.bin:4F27FC	core	4	7	callee reads stack word 2
+code.bin:4F2870	core	4	7	callee reads stack word 2
+code.bin:4F2948	core	1	8	callee reads stack word 3
+code.bin:4F2980	core	1	6	callee reads stack word 1
+code.bin:4F29B0	core	1	5	callee reads stack word 0
+code.bin:4F29C8	core	1	8	callee reads stack word 3
+code.bin:4F2A00	core	1	8	callee reads stack word 3
+code.bin:4F2BA0	core	1	5	callee reads stack word 0
+code.bin:4F2BC4	core	1	5	callee reads stack word 0
+code.bin:4F2D0C	core	4	5	callee reads stack word 0
+code.bin:4F2E8C	core	4	2	r2 dead at call site code.bin:4F51D0 (4 sites), callee reads 2
+code.bin:4F2EEC	core	4	3	r3 dead at call site code.bin:5288C0 (13 sites), callee reads 3
+code.bin:4F34B0	core	2	1	r1 dead at call site DllSkyTrip:5020 (52 sites), callee reads 0
+code.bin:4F4520	core	1	5	callee reads stack word 0
+code.bin:4F46A8	core	2	5	callee reads stack word 0
+code.bin:4F4870	core	1	5	callee reads stack word 0
+code.bin:4F4D90	f32	0	4	callee reads s3
+code.bin:4F4E98	f32	0	2	callee reads s1
+code.bin:4F4F28	f32	0	4	callee reads s3
+code.bin:4F5214	f32	0	3	callee reads s2
+code.bin:502F04	core	4	8	callee reads stack word 3
+code.bin:50330C	f32	0	3	callee reads s2
+code.bin:505454	core	1	8	callee reads stack word 3
+code.bin:505488	core	1	8	callee reads stack word 3
+code.bin:5054C4	core	1	8	callee reads stack word 3
+code.bin:505500	core	1	8	callee reads stack word 3
+code.bin:50554C	core	1	34	callee reads stack word 29
+code.bin:5055A8	core	1	8	callee reads stack word 3
+code.bin:5055CC	core	1	8	callee reads stack word 3
+code.bin:505684	core	1	34	callee reads stack word 29
+code.bin:5056FC	core	1	34	callee reads stack word 29
+code.bin:505774	core	1	8	callee reads stack word 3
+code.bin:5057B4	core	1	8	callee reads stack word 3
+code.bin:5057F4	core	1	8	callee reads stack word 3
+code.bin:505814	core	1	8	callee reads stack word 3
+code.bin:505874	core	1	8	callee reads stack word 3
+code.bin:505978	core	1	34	callee reads stack word 29
+code.bin:507014	core	4	2	r2 dead at call site code.bin:4F3918 (2 sites), callee reads 2
+code.bin:507954	core	4	3	r3 dead at call site code.bin:50F968 (2 sites), callee reads 3
+code.bin:507EC4	core	1	2	callee reads r1
+code.bin:5084C4	core	1	2	callee reads r1
+code.bin:5094E4	core	3	2	r2 dead at call site code.bin:509530 (2 sites), callee reads 1
+code.bin:50A5F8	core	4	6	callee reads stack word 1
+code.bin:50AE68	f32	0	3	callee reads s2
+code.bin:50C0A8	f32	1	3	callee reads s2
+code.bin:50C0FC	core	2	1	r1 dead at call site code.bin:327AB0 (22 sites), callee reads 1
+code.bin:50C130	f32	0	3	callee reads s2
+code.bin:50D390	core	4	5	callee reads stack word 0
+code.bin:50D918	core	2	5	callee reads stack word 0
+code.bin:50DFD4	core	1	5	callee reads stack word 0
+code.bin:50E1A8	core	4	5	callee reads stack word 0
+code.bin:50E580	core	1	5	callee reads stack word 0
+code.bin:50E6A0	core	4	5	callee reads stack word 0
+code.bin:50E81C	core	4	6	callee reads stack word 1
+code.bin:50EB98	core	4	5	callee reads stack word 0
+code.bin:50EE9C	core	4	5	callee reads stack word 0
+code.bin:50F000	core	4	5	callee reads stack word 0
+code.bin:50F050	core	4	5	callee reads stack word 0
+code.bin:50F140	core	4	5	callee reads stack word 0
+code.bin:50F1C0	core	4	5	callee reads stack word 0
+code.bin:513088	core	3	6	callee reads stack word 1
+code.bin:51387C	core	5	7	callee reads stack word 2
+code.bin:513C30	core	4	6	callee reads stack word 1
+code.bin:5142A4	core	4	6	callee reads stack word 1
+code.bin:5147BC	core	4	6	callee reads stack word 1
+code.bin:514D30	core	4	6	callee reads stack word 1
+code.bin:5152A4	core	4	6	callee reads stack word 1
+code.bin:515818	core	4	6	callee reads stack word 1
+code.bin:515D8C	core	4	6	callee reads stack word 1
+code.bin:516384	core	3	5	callee reads stack word 0
+code.bin:51658C	core	4	5	callee reads stack word 0
+code.bin:516680	core	4	5	callee reads stack word 0
+code.bin:516744	core	4	5	callee reads stack word 0
+code.bin:517F68	core	4	6	callee reads stack word 1
+code.bin:518064	core	4	7	callee reads stack word 2
+code.bin:51BA88	core	4	5	callee reads stack word 0
+code.bin:51C050	core	4	6	callee reads stack word 1
+code.bin:51C108	core	4	6	callee reads stack word 1
+code.bin:51C1E0	core	4	6	callee reads stack word 1
+code.bin:51D3D4	core	3	8	callee reads stack word 3
+code.bin:51D628	core	3	7	callee reads stack word 2
+code.bin:51D650	core	3	7	callee reads stack word 2
+code.bin:51D678	core	3	8	callee reads stack word 3
+code.bin:51D8DC	core	3	7	callee reads stack word 2
+code.bin:51D904	core	3	7	callee reads stack word 2
+code.bin:51D950	core	4	6	callee reads stack word 1
+code.bin:51DA0C	core	1	6	callee reads stack word 1
+code.bin:51DB44	core	4	5	callee reads stack word 0
+code.bin:51E274	core	4	5	callee reads stack word 0
+code.bin:51E358	core	3	6	callee reads stack word 1
+code.bin:51E6E4	core	4	5	callee reads stack word 0
+code.bin:51E95C	core	4	6	callee reads stack word 1
+code.bin:51EB8C	core	4	5	callee reads stack word 0
+code.bin:51ED88	core	4	5	callee reads stack word 0
+code.bin:51F24C	core	4	5	callee reads stack word 0
+code.bin:51FE08	core	4	5	callee reads stack word 0
+code.bin:5202B8	core	3	5	callee reads stack word 0
+code.bin:5207B4	core	4	6	callee reads stack word 1
+code.bin:520E84	core	4	6	callee reads stack word 1
+code.bin:520FF8	core	4	7	callee reads stack word 2
+code.bin:521278	core	3	4	callee reads r3
+code.bin:52178C	core	4	7	callee reads stack word 2
+code.bin:521890	core	4	7	callee reads stack word 2
+code.bin:52260C	core	4	5	callee reads stack word 0
+code.bin:5227CC	core	4	3	r3 dead at call site code.bin:50F958 (2 sites), callee reads 3
+code.bin:52787C	core	4	7	callee reads stack word 2
+code.bin:527A1C	core	4	6	callee reads stack word 1
+code.bin:529DE4	core	4	6	callee reads stack word 1
+code.bin:52E698	core	4	2	r2 dead at call site code.bin:24DBD4 (2 sites), callee reads 2
+code.bin:52F60C	core	3	6	callee reads stack word 1
+code.bin:52F664	core	3	5	callee reads stack word 0
+code.bin:52F6C8	core	3	6	callee reads stack word 1
+code.bin:52F710	core	3	5	callee reads stack word 0
+code.bin:52F794	core	3	5	callee reads stack word 0
+code.bin:52F804	core	3	5	callee reads stack word 0
+code.bin:52F844	core	3	6	callee reads stack word 1
+code.bin:52F9C8	core	3	5	callee reads stack word 0
+code.bin:52FA38	core	3	5	callee reads stack word 0
+code.bin:52FB2C	core	3	5	callee reads stack word 0
+code.bin:52FC40	core	3	6	callee reads stack word 1
+code.bin:52FC80	core	3	5	callee reads stack word 0
+code.bin:536284	core	4	16	callee reads stack word 11
+code.bin:53715C	core	4	16	callee reads stack word 11
+code.bin:5380DC	core	4	15	callee reads stack word 10
+code.bin:538C48	core	4	15	callee reads stack word 10
+code.bin:5397D4	core	4	6	callee reads stack word 1
+code.bin:539800	core	4	5	callee reads stack word 0
+code.bin:539850	core	4	5	callee reads stack word 0
+code.bin:5398B8	core	4	8	callee reads stack word 3
+code.bin:539BB8	core	4	5	callee reads stack word 0
+code.bin:539E74	core	4	7	callee reads stack word 2
+code.bin:53A000	core	4	7	callee reads stack word 2
+code.bin:53A308	core	4	12	callee reads stack word 7
+code.bin:53A34C	core	4	6	callee reads stack word 1
+code.bin:53A378	core	4	12	callee reads stack word 7
+code.bin:53A51C	core	5	7	callee reads stack word 2
+code.bin:53A6A4	core	4	7	callee reads stack word 2
+code.bin:53A714	core	4	7	callee reads stack word 2
+code.bin:53A784	core	5	7	callee reads stack word 2
+code.bin:53A99C	core	5	7	callee reads stack word 2
+code.bin:53ABDC	core	4	6	callee reads stack word 1
+code.bin:53AC10	core	1	8	callee reads stack word 3
+code.bin:53AC48	core	1	6	callee reads stack word 1
+code.bin:53AC8C	core	1	8	callee reads stack word 3
+code.bin:53ACC4	core	2	8	callee reads stack word 3
+code.bin:53AFD8	core	3	2	r2 dead at call site code.bin:237B18 (6 sites), callee reads 2
+code.bin:53B104	core	4	15	callee reads stack word 10
+code.bin:53BAE8	core	4	12	callee reads stack word 7
+code.bin:53D63C	core	4	12	callee reads stack word 7
+code.bin:53F168	core	3	7	callee reads stack word 2
+code.bin:53F1F0	core	1	9	callee reads stack word 4
+code.bin:53FEE4	core	3	2	r2 dead at call site code.bin:2B6E20 (8 sites), callee reads 1
+code.bin:540800	core	4	12	callee reads stack word 7
+code.bin:540C40	core	2	1	r1 dead at call site code.bin:2FD5B8 (8 sites), callee reads 1
+code.bin:5418D4	core	4	10	callee reads stack word 5
+code.bin:5421A4	core	6	10	callee reads stack word 5
+code.bin:542C10	core	4	5	callee reads stack word 0
+code.bin:542CD0	core	4	5	callee reads stack word 0
+code.bin:542DAC	core	4	5	callee reads stack word 0
+code.bin:54594C	core	4	6	callee reads stack word 1
+code.bin:54600C	f32	0	1	callee reads s0
+code.bin:54C2E8	core	4	5	callee reads stack word 0
+code.bin:54DC6C	core	4	6	callee reads stack word 1
+code.bin:54DF58	core	4	6	callee reads stack word 1
+code.bin:54E7F8	core	7	9	callee reads stack word 4
+code.bin:54FB6C	core	4	5	callee reads stack word 0
+code.bin:550EF0	core	4	5	callee reads stack word 0
+code.bin:5524C0	core	4	5	callee reads stack word 0
+code.bin:552F10	core	4	5	callee reads stack word 0
+code.bin:553AD0	core	4	5	callee reads stack word 0
+code.bin:556950	core	4	5	callee reads stack word 0
+code.bin:55749C	core	4	5	callee reads stack word 0
+code.bin:557EB4	core	4	5	callee reads stack word 0
+code.bin:559680	core	4	5	callee reads stack word 0
+code.bin:55A224	core	4	5	callee reads stack word 0
+code.bin:55B524	core	4	5	callee reads stack word 0
+code.bin:55C038	core	4	5	callee reads stack word 0
+code.bin:55D72C	core	4	5	callee reads stack word 0
+code.bin:5601BC	core	4	5	callee reads stack word 0
+code.bin:560CE0	core	4	5	callee reads stack word 0
+code.bin:561064	core	4	5	callee reads stack word 0
+code.bin:5613E0	core	4	3	r3 dead at call site code.bin:52DC8C (5 sites), callee reads 3
+code.bin:561A94	core	4	5	callee reads stack word 0
+code.bin:562864	core	4	3	r3 dead at call site code.bin:52E204 (5 sites), callee reads 3
+code.bin:5678E4	core	4	5	callee reads stack word 0
+code.bin:56B474	core	4	2	r2 dead at call site code.bin:56B77C (7 sites), callee reads 2
+code.bin:56BBB8	core	4	8	callee reads stack word 3
+code.bin:56BE68	core	4	5	callee reads stack word 0
+code.bin:56BEA8	core	4	5	callee reads stack word 0
+code.bin:56C344	core	4	8	callee reads stack word 3
+code.bin:56D6CC	f32	1	2	callee reads s1
+code.bin:56DDD4	core	4	3	r3 dead at call site code.bin:3A34C0 (3 sites), callee reads 3
+code.bin:56F35C	core	2	3	callee reads r2
+code.bin:570208	core	4	3	r3 dead at call site code.bin:287668 (2 sites), callee reads 3
+code.bin:570458	core	4	3	r3 dead at call site code.bin:284D18 (2 sites), callee reads 3
+code.bin:57069C	core	4	3	r3 dead at call site code.bin:287A58 (2 sites), callee reads 3
+code.bin:570AC4	core	4	3	r3 dead at call site code.bin:2860A8 (2 sites), callee reads 3
+code.bin:570D20	core	4	3	r3 dead at call site code.bin:284940 (2 sites), callee reads 3
+code.bin:571354	core	4	3	r3 dead at call site code.bin:27D8BC (3 sites), callee reads 3
+code.bin:572BBC	core	4	3	r3 dead at call site code.bin:2808E0 (18 sites), callee reads 3
+code.bin:575280	core	3	2	r2 dead at call site code.bin:28EDD4 (19 sites), callee reads 2
+code.bin:577A14	core	4	3	r3 dead at call site code.bin:412F08 (3 sites), callee reads 3
+code.bin:578430	core	4	9	callee reads stack word 4
+code.bin:5789C8	core	4	9	callee reads stack word 4
+code.bin:578EDC	core	4	9	callee reads stack word 4

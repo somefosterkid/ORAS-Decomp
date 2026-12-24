@@ -1,0 +1,4 @@
+class	header	ctor	params	dtor
+Unk_main_vtable_005DE3BC	Unk_main_vtable_005DE3BC.h	0x0012B740	u32,Unk_main_Heap *	0x0012B7B4
+Unk_main_vtable_005DE3BC	Unk_main_vtable_005DE3BC.h	0x003A5F30	const wchar_t *,Unk_main_Heap *	0x0012B7B4
+Unk_main_vtable_005DD6F8	Unk_main_vtable_005DD6F8.h	0x0011CA2C	Unk_main_Heap *,u32,u32	0x0036F060

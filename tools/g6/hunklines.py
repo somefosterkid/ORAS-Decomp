@@ -26,6 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent)); sys.path.insert(0, str(HERE))
+import ramdir
 READELF = "arm-none-eabi-readelf"
 
 
@@ -73,7 +74,7 @@ def hunks(where, path):
     import match, functable, aligned, farclass, objcache, config
     sym = match.marker_symbol(path, where)
     fl = config.source_flags(str(path), config.DEFAULT_FLAGS)
-    d = tempfile.mkdtemp(prefix="hl", dir=str(Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "tmp"))
+    d = tempfile.mkdtemp(prefix="hl", dir=ramdir.tmp())
     cmd, env = objcache._cmd(config.DEFAULT_CC, fl + " -g", [str(path)], d)
     r = subprocess.run(cmd, env=env, capture_output=True, text=True)
     obj = Path(d) / (Path(path).stem + ".o")

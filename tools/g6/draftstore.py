@@ -31,7 +31,14 @@ def _con():
     c = sqlite3.connect(str(DB), timeout=60)
     c.execute("create table if not exists d(w text, fam text, key text, origin text, status text, diffs int, "
               "words int, aligned int, t text, text text, primary key(w, fam))")
+    # g6t2887: which version of the scorer measured d.aligned: a table of its own, an older tool writes d with exactly ten values
+    c.execute("create table if not exists dv(w text, fam text, stamp text, primary key(w, fam))")
     return c
+
+
+def _stamp(key, al):
+    import aligned as m
+    return "%d:%s:%s" % (m.VERSION, key, al)
 
 
 def _ccon():
@@ -114,12 +121,16 @@ def record(rows, origin, aligned=None):
             al = _int(aligned.get((where, key), al))
         d = _int(diffs) or 0
         if fam == "ladder":     # g6t646: every judged ladder try is stored, but only a better one (words, aligned) replaces the stored alternative
-            old = c.execute("select words, aligned from d where w=? and fam=?", (where, fam)).fetchone()
+            old = c.execute("select words, aligned, key, (select stamp from dv where dv.w=d.w and dv.fam=d.fam) from d "
+                            "where w=? and fam=?", (where, fam)).fetchone()
+            if old and old[3] != _stamp(old[2], old[1]):
+                old = (old[0], None)        # another version's number is unknown here: words decide
             nw = (d if status == "differ" else 0, al if al is not None else 10 ** 9)
             if old and (old[0] if old[0] is not None else 10 ** 9, old[1] if old[1] is not None else 10 ** 9) <= nw:
                 continue
         c.execute("insert or replace into d values(?,?,?,?,?,?,?,?,?,?)",
                   (where, fam, key, origin, status, d, d if status == "differ" else 0, al, t, text))
+        c.execute("insert or replace into dv values(?,?,?)", (where, fam, _stamp(key, al)))
         n += 1
     c.commit()
     c.close()

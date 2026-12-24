@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("bestof_t1109t", HERE / "bestof.py")
 bestof = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bestof)
+bestof._game_fresh = lambda *a, **k: None       # g6t1482: argshift only; these snippets do not compile (g is undeclared), which is NOT JUDGED now
 
 W = "DllPokeList:0x00003588"
 WRONG = '//! %s sub_DllPokeList_00003588\nextern "C" void sub_DllPokeList_00003588(s32 unused1, s32 unused, u8 *arg0) { g(arg0); }\n' % W

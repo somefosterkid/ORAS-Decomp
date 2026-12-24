@@ -260,6 +260,163 @@ def report(a, meta, res, origin, t0):
     Path(a.dir, origin + "_matched.txt").write_text("".join(w + "\n" for w in matched))
 
 
+NUMLIT = re.compile(r"(?<![\w.])(0[xX][0-9a-fA-F]+|[1-9][0-9]{3,})[uU]?[lL]{0,2}(?![\w.])")
+MEMLV = r"(?:\*[^=;{}]+|[^=;{}]*\]|[^=;{}]*(?:->|\.)\w+)"      # a memory lvalue: its pointer cast converts no int
+
+
+INTTY = r"(?:int|s32|u32|uint|long|unsigned int|undefined4)"
+
+
+def _retype_locals(text, names):
+    """a plain local that only holds a symbol's address (int k60 = data_X;) is a pointer: retype it, and make its stores
+    into memory through pointer-typed lvalues."""
+    lines = text.split("\n")
+    held = set()
+    sym = r"\(?(?:%s)(?: \+ 0x[0-9A-F]+\))?" % "|".join(names)
+    for i, line in enumerate(lines):
+        line = re.sub(r"\b%s (const ?&)?(?=(\w+) = %s;)" % (INTTY, sym),
+                      lambda m: held.add(m.group(2)) or "u8 *" + ("const &" if m.group(1) else ""), line)
+        m = re.match(r"\s*(\w+) = %s;" % sym, line)
+        if m:
+            for j in range(i - 1, -1, -1):
+                d = re.match(r"(\s*)%s %s;\s*$" % (INTTY, m.group(1)), lines[j])
+                if d:
+                    lines[j] = "%su8 *%s;" % (d.group(1), m.group(1))
+                    held.add(m.group(1))
+                    break
+        lines[i] = line
+    for i, line in enumerate(lines):
+        for v in held:
+            m = re.match(r"(\s*)(%s) = %s;\s*$" % (MEMLV, v), line)
+            if m:
+                lv = m.group(2).strip()
+                c = re.match(r"\*\s*\([\w ]+ \*\)\s*(.+)$", lv)
+                lv = "*(const void **)(%s)" % c.group(1) if c else "*(const void **)&(%s)" % lv
+                lines[i] = "%s%s = %s;" % (m.group(1), lv, v)
+    return "\n".join(lines)
+
+
+def _swap_field(line, names):
+    """M2C_FIELD(INDEX, T, data_X) -> M2C_FIELD(data_X, T, INDEX): m2c's base and offset the wrong way round."""
+    at = 0
+    while True:
+        at = line.find("M2C_FIELD(", at)
+        if at < 0:
+            return line
+        args, depth, last, i = [], 0, at + 10, at + 10
+        while i < len(line):
+            c = line[i]
+            if c in "([":
+                depth += 1
+            elif c in ")]":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif c == "," and depth == 0:
+                args.append(line[last:i])
+                last = i + 1
+            i += 1
+        args.append(line[last:i])
+        if len(args) == 3 and re.match(r"\s*\(?(?:%s)\b" % "|".join(names), args[2]) and "data_" not in args[0]:
+            line = line[:at + 10] + "%s,%s, %s" % (args[2].strip(), args[1], args[0].strip()) + line[i:]
+        at += 10
+
+
+def reloc_targets(where):
+    """{address: draft name} of the DATA addresses the GAME's pool words of a CRO row are relocated to (g6t1613)."""
+    import poolref
+    out = {}
+    for d in poolref.rows(where):
+        m, n = re.match(r"0x([0-9A-F]+)", d["target"]), re.search(r"write (data_\w+)", d["target"])
+        if d["kind"].startswith("here") and not d["kind"].endswith("code") and m and n:
+            out[int(m.group(1), 16)] = n.group(1)
+    return out
+
+
+def relocate_text(text, targets, reach=0x200):
+    """TEXT with every integer literal that is a relocated data address (a target, or less than REACH past one) written
+    as that symbol; None when there is none. A store of it into memory is made through a pointer-typed lvalue: the
+    address is never converted to an integer (a use that needs an integer then does not compile)."""
+    used = set()
+
+    def name_of(tok):
+        v = int(tok, 0)
+        best = max((a for a in targets if 0 <= v - a < reach), default=None)
+        if v < 0x1000 or best is None:
+            return None
+        n, off = targets[best], v - best
+        declared = re.search(r"(?m)^extern\b[^;(]*\b%s\b" % n, text)
+        if declared and not re.search(r"(?m)^extern (?:const )?(?:u8|char) %s\[" % n, text):
+            base = "((u8 *)&%s)" % n
+        else:
+            base = n
+        used.add(n)
+        return "(%s + 0x%X)" % (base, off) if off else base
+
+    def sub(s):
+        return NUMLIT.sub(lambda m: name_of(m.group(1)) or m.group(0), s)
+
+    out = []
+    for line in text.split("\n"):
+        if re.match(r"\s*(//|#|extern\b|typedef\b|case\b|(?:u8|u16|s8|s16|char|short)\s+\w+\s*=)", line) or not NUMLIT.search(line):
+            out.append(line)
+            continue
+        m = re.match(r"(\s*)M2C_FIELD\((.*), [\w ]+ \*+, ([^,()]+)\) = (%s);\s*$" % NUMLIT.pattern, line)
+        if m and name_of(m.group(5)):
+            out.append("%sM2C_FIELD(%s, const void **, %s) = %s;" % (m.group(1), m.group(2), m.group(3), name_of(m.group(5))))
+            continue
+        m = re.match(r"(\s*)(%s?) = (?:\([\w ]+\*?\))?(%s);\s*$" % (MEMLV, NUMLIT.pattern), line)
+        if m and name_of(m.group(4)):
+            lv = m.group(2).strip()
+            c = re.match(r"\*\s*\([\w ]+ \*\)\s*(.+)$", lv)
+            lv = "*(const void **)(%s)" % c.group(1) if c else "*(const void **)&(%s)" % lv
+            out.append("%s%s = %s;" % (m.group(1), lv, name_of(m.group(3 + 1))))
+            continue
+        out.append(sub(line))
+    if not used:
+        return None
+    names = sorted(used)
+    out = [_swap_field(l, names) for l in out]
+    decl = "".join("extern u8 %s[];\n" % n for n in sorted(used)
+                   if not re.search(r"(?m)^extern\b[^;(]*\b%s\b" % n, text))
+    new = _retype_locals("\n".join(out), names)
+    if decl:
+        at = [m.end() for m in re.finditer(r"(?m)^(?:#include[^\n]*|typedef [^\n]*;[^\n]*)\n", new)]
+        at = at[-1] if at else new.index("extern")
+        new = new[:at] + decl + new[at:]
+    return new
+
+
+def _reloc_job(row):
+    where, path, diffs = row
+    if ":" not in where:
+        return None
+    try:
+        import match
+        targets = reloc_targets(where)
+        if not targets:
+            return None
+        text = relocate_text(Path(path).read_text(encoding="utf-8"), targets)
+        return (where, diffs, text, match.marker_symbol(path, where)) if text else None
+    except (Exception, SystemExit):     # noqa  an unreadable row is skipped
+        return None
+
+
+def reloc(a):
+    """a literal in the draft where the game's pool word is a relocated data address (g6t1613): write the symbol."""
+    import multiprocessing
+    import match
+    t0 = time.time()
+    with multiprocessing.get_context("fork").Pool(10) as pool:
+        got = [x for x in pool.map(_reloc_job, best_rows(), chunksize=16) if x]
+    d = Path(a.dir) / "reloc"
+    d.mkdir(parents=True, exist_ok=True)
+    jobs = [(str(d / (w.replace(":", "_") + ".cpp")), [(w, sym)], text) for w, _, text, sym in got]
+    print(f"symfix reloc: {len(jobs)} drafts rewritten ({time.time() - t0:.1f} s)", file=sys.stderr)
+    res = match.check_parallel(jobs)
+    report(a, [(w, old, text) for w, old, text, _ in got], res, "symfix-reloc", t0)
+
+
 FLAGLINE = re.compile(r"(?m)^//@flags:[^\n]*\n?")
 
 
@@ -300,6 +457,9 @@ def main():
     s.add_argument("--out", default=str(G6 / "farm/symfix.tsv"))
     s.add_argument("--jobs", type=int, default=0)
     s.add_argument("--limit", type=int, default=0)
+    s = sp.add_parser("reloc")
+    s.add_argument("--dir", default=str(G6 / "farm/symfix"))
+    s.add_argument("--offer", action="store_true")
     s = sp.add_parser("fix")
     s.add_argument("--scan", default=str(G6 / "farm/symfix.tsv"))
     s.add_argument("--dir", default=str(G6 / "farm/symfix"))
@@ -320,7 +480,7 @@ def main():
         for f in (scan, fix, thumb):
             f(a)
         return
-    {"scan": scan, "fix": fix, "thumb": thumb}[a.cmd](a)
+    {"scan": scan, "fix": fix, "thumb": thumb, "reloc": reloc}[a.cmd](a)
 
 
 if __name__ == "__main__":

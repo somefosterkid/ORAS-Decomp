@@ -1,6 +1,6 @@
 # Lesson sweeps: one hand fix tried on every row it could help (g6t1108)
 
-Owner rule: a fix pattern found on one function is tried across all functions it could help. Each pattern below is a
+Project rule: a fix pattern found on one function is tried across all functions it could help. Each pattern below is a
 game-gated variant generator (a variants(text) module, run by tools/g6/bucketrun.py MODULE --where ... --offer),
 with a detector that fires only when the GAME function shows the asm signature. Results go through bestof (rule A/C,
 meaning guard); nothing is landed by hand. Numbers: game-scope differ rows of best.tsv, 12-19.
@@ -14,6 +14,12 @@ meaning guard); nothing is landed by hand. Numbers: game-scope differ rows of be
    (bucketrun --jobs 4 --offer), drop it (OFF set) when better-rate < 1% or aligned gain is 0; full set > ~300 rows ->
 4. Add a line to the table: rows detected (game sig / draft fires), candidates, kept, matches, aligned / words.
 
+## Before believing a lever (g6t2869, g6t2877, g6t2884, g6t2885)
+- Measure a change on the drafts from before the landing (best_history) before calling it the cause: of 12 changes named twice or more, 5 gained as a single edit. A landed row's cause rarely carries to a large function.
+- Diff old and new drafts first: many small landings are a wrong string, constant or missing class include, not statement order.
+- A sample of the richest rows says nothing about the rest: give the rate without the largest row and take a chance sample beside it.
+- Build packs from the full best_history; keep computed distances under cache/, not /dev/shm.
+
 ## Header fixes (shared header changed)
 Already automatic: mergeq.py starts tools/g6/bestrejudge.py after every KEEP (g6t663); a row's judge key includes the
 header-closure hash of every header its draft includes, so exactly the dependents of a moved header are re-judged and
@@ -26,6 +32,11 @@ the best is not re-offered when the kept row did not get worse.
 | tailscope: address-taken stack locals in a { } block ending before the final call (DllBag 1127C) | add sp; pop; b callee | ON | 191 / 98 | 89 | 17 rows | 2 | aligned 64 closer, words 19 closer |
 | condstore: L = c ? a : b -> if/else stores (DllPokeList 8C88) | strXcc + strXcc' pair | ON (rare) | 359 / 5 | 9 | 0 (1 better on words, refused on aligned) | 0 | 0 / 0 |
 | fzero: named f32 zero local for 0.0f operands (DllBox 198A4) | vmla/vmls | ON | 754 / 40 | 38 | 4 rows (aligned-aware near offer) | 0 | aligned 14 closer, words 19 closer |
+| bool from if/else 0/1 to v = !(c) or (c) != 0 (DllHologramMail C3C0; scout_g6t1168_addrbool) | moveq/movne #0/#1 pair order | ON | 1,670 | 1,123 drafts | 20 better, 19 kept | 2 (1 by hand) | words 235 |
+| argorder all.k<j>: literal j named in every call at once (DllKawaigariArrange 3940); run argorder repeatedly | mov rK,# order before bl | ON | 123 | | 27 rows | 3 (1 by hand) | aligned 49, words 114 |
+| inline member wrapper to load a constant before the receiver (g6t1168) | mov r1,#; ldr r0 | DEAD: wrappers never move the load (11 forms) | | | | | |
+| global address into a local before the call (g6t1168) | ldr r4,=g before bl | OFF | 220 | | 0 | 0 | |
+| flags --forceinline / --inlinemax=0 / --no_data_reorder / --no_split_sections / --retain / --exceptions / -Ospace on 300 near rows (g6t1168) | | DEAD (--exceptions 4 better, 72 worse) | 300 | | | | |
 | decl order: top locals reversed / one to front / end (DllField 6D970, D5F20) | push >= 2 callee-saved | OFF (0.7%, 0 aligned) | 15540 / 6504 | 1613 (300 rows) | 0 | 0 | 0 / 0 |
 | constant in a callee-saved reg before a call (0x004011B0) | game mov rK,#C kept | covered: scout_g6t702_kreg | | | | | |
 | local copy of a param / this (DllTradeDemo E3C, 0x003B0D1C) | callee-saved order | covered: regfix2 pcopy/rcopy | | | | | |

@@ -1,8 +1,8 @@
-"""g6t579: rerun the paying bucketrun scouts (config/rerun_scouts.txt) on the drafts whose kept key changed.
+"""g6t579: rerun the paying bucketrun scouts (config/g6/rerun_scouts.txt) on the drafts whose kept key changed.
 
   python3 -I tools/g6/rerun_changed.py [--min N] [--dry] [--jobs N] [--sample N] [--local]   
 
-A line of config/rerun_scouts.txt is "module" or "module BUCKET" (g6t601: bucket-restricted scouts, e.g. the sign-flip scout
+A line of config/g6/rerun_scouts.txt is "module" or "module BUCKET" (g6t601: bucket-restricted scouts, e.g. the sign-flip scout
 only pays on ALC); a restricted module's pending rows are cut to that bucket. --sample N judges only N of the pending drafts
 (stratified, bucketrun --sample).
 
@@ -10,8 +10,7 @@ The per-label 'last run' key is bucketrun's own record in cache/beam/variants_st
 stamp; written after an offered run). A game-scope differ draft is pending for a module when that 4-tuple is missing, so a
 changed draft (new key) or an edited scout (new stamp) retriggers by itself; nothing runs on a timer. Pending rows of all
 modules are united into one bucketrun --offer call (done pairs skip inside bucketrun). Runs only when at least --min rows
-are pending (default 40), under flock so one rerun at a time. Hooked from mergeq (after a KEEP) and callable via
-trigger.py NAME --files cache/sweep/best.tsv -- rerun_changed.py."""
+are pending (default 40), under flock so one rerun at a time. Hooked from mergeq (after a KEEP)."""
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
@@ -38,10 +37,10 @@ def stamp(name):
 
 
 def baselines(mods):
-    """module -> ISO time of its last judged run before variants_state covered it (config/rerun_baseline.tsv, measured from
+    """module -> ISO time of its last judged run before variants_state covered it (config/g6/rerun_baseline.tsv, measured from
     the farm/bucketrun_*.tsv mtimes of 12-16/17); rows unchanged since then count as judged"""
     out = {m: "" for m in mods}
-    for l in open(ROOT / "config" / "rerun_baseline.tsv", encoding="utf-8"):
+    for l in open(ROOT / "config" / "g6" / "rerun_baseline.tsv", encoding="utf-8"):
         p = l.rstrip("\n").split("\t")
         if len(p) == 2 and p[0] in out:
             out[p[0]] = p[1]
@@ -131,7 +130,7 @@ def main():
     ap.add_argument("--sample", type=int, default=0, help="judge only N of the pending drafts (stratified)")
     ap.add_argument("--local", action="store_true", help="bucketrun locally (default since g6t824: node variants jobs)")
     a = ap.parse_args()
-    mods, bk = parse_scouts(ROOT / "config" / "rerun_scouts.txt")
+    mods, bk = parse_scouts(ROOT / "config" / "g6" / "rerun_scouts.txt")
     t0 = time.time()
     per = pending(mods, bk)
     rows = sorted(set(w for v in per.values() for w in v))

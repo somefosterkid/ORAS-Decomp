@@ -1,6 +1,10 @@
 """tests for hostslice bucketing (loads the tool by path)."""
 import importlib.util
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import importmap
 
 spec = importlib.util.spec_from_file_location("hostslice", Path(__file__).with_name("hostslice.py"))
 hs = importlib.util.module_from_spec(spec)
@@ -17,9 +21,12 @@ def b(sym, dem, mod=""):
     return hs.bucket_undef(sym, dem, mod, SDK, MARK, IMP)[0]
 
 
-def test_import_stubs():
+def test_import_stubs(monkeypatch):
+    # g6t1544: a symbol carries the stub's MAIN offset, imports.csv is keyed on the Rev 2 one (bucket_undef translates)
+    monkeypatch.setattr(importmap, "stub_rev2", lambda version, module, main: {("DllBag", 0x228): 0x228,
+                        ("DllBox", 0x268): 0x260, ("DllX", 0x1E0): 0x1E0}.get((module, main)))
     assert b("_Z17f_DllBag_00000228Pv", "f_DllBag_00000228(void*)") == "import_stub:sdk:compile-as-is"
-    assert b("_Z17f_DllBox_00000260Pv", "f_DllBox_00000260(void*)") == "import_stub:runtime"
+    assert b("_Z17f_DllBox_00000268Pv", "f_DllBox_00000268(void*)") == "import_stub:runtime"
     assert b("_Z15f_DllX_000001e0v", "f_DllX_000001e0()") == "import_stub:cro"   # lowercase hex name
 
 
@@ -45,3 +52,10 @@ def test_errors():
     assert hs.bucket_error("'operator new' takes type size_t ('unsigned long') as 1st parameter") == "lp64_size_t"
     assert hs.bucket_error("cast from pointer to smaller type 'u32' (aka 'unsigned int') loses information") == "lp64_ptr_int"
     assert hs.bucket_error("unknown type name 'Foo'") == "missing_decl"
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

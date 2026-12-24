@@ -1,8 +1,5 @@
 """g6t816: landlint land keeps work-scope rows only; landlint_glob splits its own u8 unk_ padding and appends past the
 end of a glob/Unk_data_* struct (scalar members only, never a struct something takes sizeof of)"""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import importlib.util, subprocess, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -21,7 +18,7 @@ def test_scope_split():
 HDR = ('#ifndef G\n#define G\n\n#include "types.h"\n\nstruct Unk_data_00001000 {\n    u8 unk_0[0x4];\n    s8 m_4;\n};\n\n#endif\n')
 
 def _tree(extra=""):
-    d = Path(tempfile.mkdtemp(prefix="t816_", dir=f"{_G6_ROOT}/tmp" if Path(f"{_G6_ROOT}/tmp").is_dir() else None))
+    d = Path(tempfile.mkdtemp(prefix="t816_"))
     (d / "include" / "glob").mkdir(parents=True); (d / "src").mkdir()
     (d / "include" / "glob" / "Unk_data_00001000.h").write_text(HDR)
     (d / "src" / "a.cpp").write_text('#include "glob/Unk_data_00001000.h"\nextern Unk_data_00001000 data_00001000;\n' + extra)
@@ -80,3 +77,10 @@ def test_typed_tables():
                   "M2C_FIELD(((u8 *)&data_00002000 + (arg1 * 0x24)), s32 *, 0x18) = 1; return 0;")
     out, bad = G.typed_tables({"x.cpp": s}, d)  # a store through the other signedness is not cast-wrapped
     assert not out
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

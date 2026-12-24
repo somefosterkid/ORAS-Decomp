@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 os.environ.setdefault("MATCH_VERSION", "as-rev2")
 import ledger as ledgers   # noqa: E402
 import report              # noqa: E402
+import statedb             # noqa: E402
 import timing              # noqa: E402
 
 G6_ROOT = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
@@ -117,6 +118,18 @@ def cause_of(src, where, sym):
     return classify(r.stdout)
 
 
+def add_causes(rows, cache, jobs):
+    """g6t2050: the cause class of a row is its cache entry's 5th field: one match.py check per new (source hash, where), not one
+    per row and run (~100 checks, each with its git greps over include/, after every refresh). {key: entry} of the new ones"""
+    need = [r for r in rows if len(cache[r["key"]]) < 5]
+    with ThreadPoolExecutor(jobs) as ex:
+        got = list(ex.map(lambda r: cause_of(r["source"], r["where"], r["symbol"]), need))
+    new = {}
+    for r, c in zip(need, got):
+        new[r["key"]] = cache[r["key"]] = cache[r["key"]][:4] + [c]
+    return new
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(FARM / "nearmiss.tsv"))
@@ -131,10 +144,12 @@ def main():
     cf = carry_fail()
     srcs = tree_sources() + ([] if a.no_worktrees else worker_sources())
     cache_p = FARM / "nearmiss_cache.json"
-    try:
-        cache = json.loads(cache_p.read_text())
-    except (OSError, ValueError):
-        cache = {}
+    def oldfile():
+        try:
+            return json.loads(cache_p.read_text())
+        except (OSError, ValueError):
+            return {}
+    cache, new = statedb.load("nearmiss", oldfile), {}
     cands = {}       # (where, symbol) -> best candidate record (tree first; a worker file adds)
     todo = []
     for path, rel, origin in srcs:
@@ -157,21 +172,21 @@ def main():
                                    workers=a.jobs)
         for (p, need, h), (results, tricks) in zip(fresh, res):
             for (w, s), r in zip(need, results):
-                cache[f"{h}|{w}"] = list(r[:4])
-        cache_p.write_text(json.dumps(cache))
+                cache[f"{h}|{w}"] = new[f"{h}|{w}"] = list(r[:4])
+        statedb.put("nearmiss", new)       # g6t1423: the new rows only
     rows = []
     every = {}       # where -> (status, diffs, size): every current attempt, for closeness.py
     for path, rel, origin, un, giveup in todo:
         h = hashlib.sha1(path.read_bytes()).hexdigest()[:16]
         for w, s in un:
-            status, diffs, opens, size = cache[f"{h}|{w}"]
+            status, diffs, opens, size = cache[f"{h}|{w}"][:4]
             cw = match.canon_where(w)
             if cw not in every or (status, diffs) < every[cw][:2]:
                 every[cw] = (status, diffs, size)
             if status != "differ" or diffs > a.max_diffs:
                 continue
             rows.append({"where": match.canon_where(w), "symbol": s, "source": str(path), "diffs": diffs,
-                         "size": size, "origin": origin, "giveup": int(giveup), "rel": rel})
+                         "size": size, "origin": origin, "giveup": int(giveup), "rel": rel, "key": f"{h}|{w}"})
     # a function in several attempt files: keep the one with the fewest diffs
     best = {}
     for r in rows:
@@ -183,10 +198,11 @@ def main():
         for w, (st, d, sz) in sorted(every.items()):
             f.write(f"{w}\t{st}\t{d}\t{sz}\n")
     rows = sorted(best.values(), key=lambda r: r["diffs"])
-    with ThreadPoolExecutor(a.jobs) as ex:
-        causes = list(ex.map(lambda r: cause_of(r["source"], r["where"], r["symbol"]), rows))
-    for r, c in zip(rows, causes):
-        r["cause"] = c
+    causes = add_causes(rows, cache, a.jobs)
+    if causes:
+        statedb.put("nearmiss", causes)
+    for r in rows:
+        c = r["cause"] = cache[r["key"]][4]
         r["regs_only"] = int(c == "REGS-ONLY")
     flags = [r["regs_only"] for r in rows]
     rows.sort(key=lambda r: (CAUSES.index(r["cause"]), r["diffs"], r["size"]))
@@ -195,7 +211,7 @@ def main():
         for i, r in enumerate(rows, 1):
             r["rank"] = i
             f.write("\t".join(str(r[k]) for k in FIELDS) + "\n")
-    # routes: permfarm (REGS-ONLY/SCHED, <= 6 diff lines), struct audits (IMM), Opus class agents (SHAPE)
+    # routes: permfarm (REGS-ONLY/SCHED, <= 6 diff lines), struct audits (IMM), struct audits by hand (SHAPE)
     routes = {"route_permfarm.tsv": lambda r: r["cause"] in PERMUTABLE and r["diffs"] <= PERM_MAX_DIFFS,
               "route_imm.tsv": lambda r: r["cause"] == "IMM",
               "route_shape.tsv": lambda r: r["cause"] == "SHAPE" or (r["cause"] in PERMUTABLE and r["diffs"] > PERM_MAX_DIFFS)}

@@ -37,3 +37,10 @@ def test_other_alias_spellings():
         t = "\\n".join(v._fields(src.split("\\n"), "set"))
         assert "M2C_FIELD(&data_A, Vec3 *, 0x18).Set(45.0f, 1.0f, 2.0f);" in t, al
         assert "temp_r0_2" not in t, al
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

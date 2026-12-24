@@ -491,7 +491,7 @@ def _cpu():
 
 
 def pool_size(rss_mb, cap=None):
-    """workers = min(nproc, half of MemAvailable / (per-worker RSS x 1.5)) (owner rule)."""
+    """workers = min(nproc, half of MemAvailable / (per-worker RSS x 1.5)) (project rule)."""
     avail = 0
     for line in open("/proc/meminfo"):
         if line.startswith("MemAvailable:"):

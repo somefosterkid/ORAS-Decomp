@@ -1,4 +1,4 @@
-"""shared pool sizing (owner rule): jobs = min(nproc, share of MemAvailable / (per-worker RSS x headroom)).
+"""shared pool sizing (project rule): jobs = min(nproc, share of MemAvailable / (per-worker RSS x headroom)).
 
   import poolsize
   n = poolsize.workers(300)                      # 300 MB per worker, all cores, half of MemAvailable
@@ -6,7 +6,12 @@
   g = poolsize.budget_gb()                       # GB this run may use (share of MemAvailable)
   poolsize.measured(rss_kb)  /  poolsize.rss_mb(default)   # largest RSS seen so far in this process
 
-  poolsize.free_cores()                          # 32 - loadavg(1), min 2: the CPU share every pool starts from (g6t661)
+  n = poolsize.cap(a.jobs, 400)                  # a --jobs number, cut to what free memory holds (and G6_POOL_MAX)
+  pool.imap_unordered(poolsize.gated(one, 400), items)   # looked at again while it runs: no new task while memory is short
+Every size obeys workers <= (MemAvailable - reserve_mb()) / (RSS per worker x headroom), at least 1.
+reserve_mb(): a quarter of the machine's memory, 2.5 GB at least, 6 GB at most.
+
+  poolsize.free_cores()                          # cores - loadavg(1), min 2: the CPU share every pool starts from (g6t661)
 
 CLI: python3 -I tools/g6/poolsize.py MB   prints the worker count.
 """
@@ -15,18 +20,30 @@ import sys
 
 SHARE = 0.5        # several agents run bulk jobs at once: a run assumes at most half of what is free
 HEADROOM = 1.5
+RESERVE_MB = 6144  # never planned for on a machine of 24 GB or more: its own use and other programs
+RESERVE_MIN_MB = 2560
 _seen = {"mb": 0.0}
 
 
-def mem_available_mb():
+def _meminfo_mb(name, default):
     try:
         with open("/proc/meminfo") as f:
             for line in f:
-                if line.startswith("MemAvailable"):
+                if line.startswith(name + ":"):
                     return int(line.split()[1]) // 1024
     except OSError:
         pass
-    return 8192
+    return default
+
+
+def mem_available_mb():
+    return _meminfo_mb("MemAvailable", 8192)
+
+
+def reserve_mb(total=None):
+    """what a pool leaves free, by the size of the machine; an unknown size counts as a big one"""
+    total = total or _meminfo_mb("MemTotal", 4 * RESERVE_MB)
+    return min(RESERVE_MB, max(RESERVE_MIN_MB, total // 4))
 
 
 def budget_gb(share=SHARE):
@@ -58,14 +75,57 @@ def free_cores(floor=2):
     return max(min(floor, total), min(total, int(total - load)))
 
 
-def workers(per_worker_mb, items=None, share=SHARE, headroom=HEADROOM, cores=None, floor=2):
-    cores = cores or free_cores(floor)
-    n = min(cores, int(mem_available_mb() * share / (rss_mb(per_worker_mb) * headroom)))
-    if items is not None:
-        n = min(n, items)
+def _env_cap(n):
     if os.environ.get("G6_POOL_MAX", "").isdigit():     # g6t980: a local sample run is capped (wave-2 CPU rule: <=4 workers per agent)
         n = min(n, int(os.environ["G6_POOL_MAX"]))
     return max(1, n)
+
+
+def workers(per_worker_mb, items=None, share=SHARE, headroom=HEADROOM, cores=None, floor=2):
+    cores = cores or free_cores(floor)
+    avail = mem_available_mb()
+    n = min(cores, int(max(0, min(avail * share, avail - reserve_mb())) / (rss_mb(per_worker_mb) * headroom)))
+    if items is not None:
+        n = min(n, items)
+    return _env_cap(n)
+
+
+def cap(jobs, per_worker_mb, items=None, headroom=HEADROOM):
+    """a pool size the caller asked for (--jobs), cut to what free memory holds; at least 1"""
+    n = min(jobs, int(max(0, mem_available_mb() - reserve_mb()) / (rss_mb(per_worker_mb) * headroom)))
+    if items is not None:
+        n = min(n, items)
+    return _env_cap(n)
+
+
+class gated:
+    """fn for a process pool (picklable when fn is): a task starts only while MemAvailable holds the reserve + one worker.
+    One task of the pool always runs (who holds the lock file), so a pool never waits forever. Make it in the parent."""
+
+    def __init__(self, fn, per_worker_mb, step=2.0):
+        self.fn, self.step = fn, step
+        self.need = reserve_mb() + per_worker_mb
+        d = "/dev/shm" if os.path.isdir("/dev/shm") else "/tmp"
+        self.lock = "%s/g6pool-%d.one" % (d, os.getpid())
+
+    def __call__(self, *args, **kw):
+        import fcntl
+        import time
+        with open(self.lock, "a") as f:
+            told = False
+            while True:
+                try:
+                    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break                                # the one that always runs
+                except OSError:
+                    pass
+                if mem_available_mb() >= self.need:
+                    break
+                if not told:
+                    print("poolsize: %d MB free, a task waits for %d MB" % (mem_available_mb(), self.need), file=sys.stderr, flush=True)
+                    told = True
+                time.sleep(self.step)
+            return self.fn(*args, **kw)                  # closing f drops the lock
 
 
 if __name__ == "__main__":

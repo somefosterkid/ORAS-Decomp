@@ -17,14 +17,17 @@ library: decls_of(text) -> [(name, rt, line, span)], calls_of(text, name) -> [ar
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
-import json, os, re, sys, time, collections
+import hashlib, json, os, re, sys, time, collections
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+import ramdir
+import hdrfresh  # noqa: E402
 import honesty
 BASELINE = HERE / "varext_baseline.json"
-CACHE = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "cache" / "varext.json"
+# one file per tree: the entries are keyed by path + mtime, and every tree threw the others' entries out of the shared file (g6t1377)
+CACHE = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "cache" / f"varext_{hashlib.sha1(str(ROOT).encode()).hexdigest()[:12]}.json"
 VAR = re.compile(r"^[ \t]*(?:extern[ \t]+\"C\"[ \t]+)?(?:static[ \t]+)?([\w:<>\*&]+(?:[ \t]+[\w:<>\*&]+)*?[ \t\*&]+)(\w+)[ \t]*\([ \t]*\.\.\.[ \t]*\)[ \t]*;[ \t]*\n?", re.M)
 
 
@@ -194,7 +197,7 @@ def files(root=ROOT):
 def scan_tree(root=ROOT):
     """{rel: [[name, rt, line, [argc...]]]} for files with variadic decls, cached by (mtime,size)"""
     try:
-        cache = json.loads(CACHE.read_text())
+        cache = json.loads(ramdir.cache(CACHE).read_text())
     except Exception:
         cache = {}
     new, out = {}, {}
@@ -215,7 +218,8 @@ def scan_tree(root=ROOT):
         if c[1]:
             out[os.path.relpath(p, root)] = c[1]
     try:
-        CACHE.parent.mkdir(parents=True, exist_ok=True); CACHE.write_text(json.dumps(new))
+        if new != cache:
+            CACHE.parent.mkdir(parents=True, exist_ok=True); ramdir.cache(CACHE).write_text(json.dumps(new))
     except Exception:
         pass
     return out
@@ -413,6 +417,8 @@ E167 = re.compile(r'^"([^"]+)", line (\d+): Error:\s+#167: argument of type "([^
 E513 = re.compile(r'^"([^"]+)", line (\d+): Error:\s+#(?:513|144): a value of type "([^"]*\*)" cannot be (?:assigned to|used to initialize) an entity of type "(?:s32|u32|int|uint|undefined4|unsigned int)"\n(.*)\n([ \t]*)\^', re.M)
 EPP = re.compile(r'^"[^"]+", line (\d+): Error:\s+#(?:513|144): a value of type "[^"]*\*" cannot be (?:assigned to|used to initialize) an entity of type "u8 \*"', re.M)
 RETYPE = False
+FREE = False    # g6t1319: hdrusers judges every user of every header repair() moves: no game evidence needed per parameter
+EIP = re.compile(r'^"[^"]+", line (\d+): Error:\s+#(?:513|144): a value of type "%s" cannot be (?:assigned to|used to initialize) an entity of type "([^"]*\*)"' % INTT, re.M)
 
 
 def _retype_decl(lines, ln, name, typ):
@@ -725,6 +731,7 @@ def repair(fs, rounds=6, log=None):
     for _ in range(rounds):
         if not todo:
             break
+        hdrfresh.forget()
         res = objcache.build(todo, log=False)
         nxt = []
         for f in todo:
@@ -753,7 +760,7 @@ def repair(fs, rounds=6, log=None):
                     # g6t326: only a parameter the game uses as a pointer (protoinfer -> ptrparams.json) becomes void *;
                     # g6t318's "void * on the first pointer caller" broke every matched caller passing the integer
                     # (9 shared headers refused). Any other stays the integer: the draft stays refused (counted)
-                    if name and name.startswith(("sub_", "f_")) and idx in _ptrp(name):
+                    if name and name.startswith(("sub_", "f_")) and (FREE or idx in _ptrp(name)):
                         ed += _retype_param("\n".join(lines), lines, name, idx)
                     elif name:
                         WHY["pointer into an int param without game pointer evidence"] += 1
@@ -782,6 +789,21 @@ def repair(fs, rounds=6, log=None):
                 if a and not a.group(2).startswith("(" + typ + ")"):
                     lines[ln - 1] = a.group(1) + "(%s)(%s);" % (typ, a.group(2))
                     ed += 1
+            for m in EIP.finditer(lg) if FREE else ():     # g6t1319: an int-returning callee kept in a pointer variable
+                c = re.search(r"=[ \t]*(sub_\w+)[ \t]*\(.*\);[ \t]*\Z", lines[int(m.group(1)) - 1])
+                if c:
+                    ed += _retype_return("\n".join(lines), lines, c.group(1), "void *")
+            for m in re.finditer(r'^"[^"]+", line (\d+): Error:\s+#(167|513|144|42): ([^\n]*)', lg, re.M) if FREE else ():
+                s = lines[int(m.group(1)) - 1]     # g6t1319: the landed source's own word access holds the pointer; an int * null
+                if m.group(2) == "42":
+                    new = re.sub(r"\((?:int|s32|u32|uint) \*\)0x0\b", "0", s)
+                elif re.search(r'type "%s" (?:is incompatible with|cannot be)[^"]*"[^"]*\*"' % INTT, m.group(3)) and s.count("M2C_FIELD(") == 1 \
+                        and re.search(r"[(,=][ \t]*M2C_FIELD\(\w+, %s \*, 0x[0-9A-Fa-f]+\)[ \t]*[,);]" % INTT, s):
+                    new = re.sub(r"(M2C_FIELD\(\w+, )%s \*," % INTT, r"\1void **,", s)
+                else:
+                    continue
+                if new != s:
+                    lines[int(m.group(1)) - 1] = new; ed += 1
             for m in E513.finditer(lg):
                 ln, line = int(m.group(2)), m.group(4)
                 lhs = re.match(r"[ \t]*(?:%s[ \t]+)?(\w+)[ \t]*=" % INTT, line)
@@ -957,6 +979,7 @@ def variants(text):
     p = d / rel
     p.write_text(new, encoding="utf-8", newline="\n")
     try:
+        hdrfresh.forget()
         o, lg = objcache.build([str(p)], log=False)[str(p)]
         if o is None or "Error:" in lg:
             rd = repair([str(p)], log=None)

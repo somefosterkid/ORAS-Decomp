@@ -189,6 +189,21 @@ def near_neighbours(fns, have, tg, nb, near, margin=0.05):
     return out
 
 
+SIM_FLOOR, SIZE_FLOOR = 0.3, 0.5   # g6t1565: see below_floor
+
+
+def below_floor(sim, status, size, body):
+    """g6t1565: a clone that is no draft of this function: a twin under SIM_FLOOR similar, or an object under SIZE_FLOOR of the
+    game body (10+ instructions). Such stubs became kept rows over error rows (no size guard there) and hid the real drafts
+    from the error repairers. Of 72 kept fuzzytwin rows under half size none matched (10,824 aligned); of 27 keeps under
+    similarity 0.3 one later matched. A match is never below the floor."""
+    if status == "match":
+        return False
+    if sim < SIM_FLOOR:
+        return True
+    return str(size).isdigit() and bool(body) and int(body) >= 40 and int(size) < SIZE_FLOOR * int(body)
+
+
 def band(s):
     return next(n for lo, n in BANDS if s >= lo)
 
@@ -584,6 +599,7 @@ def cmd_draft(a):
     log = open(logpath, "w", encoding="utf-8")
     log.write("where\tsim\ttwin\tvariant\tstatus\tdiffs\told_status\told_diffs\n")
     why_c = collections.Counter()
+    gsize = sizes()
     for u, (k, r) in sorted(best.items()):
         tag, text, s, m = meta[k]
         ost, od = tg[u]
@@ -597,6 +613,9 @@ def cmd_draft(a):
             if ost == "differ" and r[0] == "differ":
                 words += od - r[1]
                 b[3] += od - r[1]
+        if below_floor(s, r[0], r[2], gsize.get(u)):
+            why_c["floor"] += 1
+            continue
         if r[0] == "differ" and bestof.rank(r[0], r[1]) < bestof.rank(ost, od):
             # g6t882: a twin clone keeps the twin's constants/callees; one the game's own immediates/callees contradict (cwrong)
             # is a draft that can never match and only sits as a wrong-meaning kept row: do not offer it (measured only for rows

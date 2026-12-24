@@ -48,6 +48,8 @@ import match       # noqa: E402
 import objcache    # noqa: E402
 import timing      # noqa: E402
 
+PASS_VERSION = 1     # passrecord.py: raise only when this tool can find something new (not for speed/log/disk fixes)
+
 RESERVE = 14
 # g6t198: bumped when the operator set changes; permbest keys its REG/SCHED queue rows by it (a draft is run
 # again under a new version, never twice under the same one)
@@ -577,6 +579,7 @@ def main():
     p.add_argument("--jobs", type=int, default=8)
     p.add_argument("--per-gen", type=int, default=0, help="candidates per generation (default 25 x jobs)")
     p.add_argument("--seed", type=int)
+    p.add_argument("--cands", type=int, default=0, help="stop the search after this many candidates (work limit; 0 = time only)")
     p.add_argument("--keep-errors", action="store_true", help="keep 3 candidates of each mutation that did not build")
     p.add_argument("--no-prune", action="store_true", help="compile the whole file for every candidate")
     p.add_argument("--no-sweep", action="store_true", help="no deterministic sweep in generation 1 (random only)")
@@ -628,7 +631,8 @@ def main():
         cxxmut.MUTATIONS = cxxmut.MUTATIONS[:13]
         cxxmut.SWEEP = []
     tag = re.sub(r"\W", "_", sym)[-40:]
-    out = G6_ROOT / "tmp" / f"permute-{tag}-{os.getpid()}"
+    import ramdir    # g6t1378: candidates never go to disk
+    out = Path(os.environ.get("G6_PERMUTE_TMP") or ramdir.tmp()) / f"permute-{tag}-{os.getpid()}"
     work = out / "c"
     work.mkdir(parents=True, exist_ok=True)
     marker, pmark, tmark = "\x00BODY\x00", "\x00PRE\x00", "\x00TAIL\x00"
@@ -784,7 +788,7 @@ def main():
     first_hit = None
     hacks = []                  # best-scoring form refused as a hack: (score, why, mutations)
     stalled = 0
-    while not found and time.time() + longest * 1.15 < deadline:
+    while not found and time.time() + longest * 1.15 < deadline and not (a.cands and tried >= a.cands):
         gen += 1
         tg, cg = time.time(), time.process_time()
         cands = []

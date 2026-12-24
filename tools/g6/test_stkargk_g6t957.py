@@ -152,3 +152,10 @@ def test_float_pointer_parameters_are_core_words():
     text = 'extern "C" void sub_00200000(s32, f32 *, f32 *, f32 *);\n'
     c = v._call("    sub_00200000(1, &spA, &spB, &spC);", text, {"spA": "f32"})
     assert c and c[3] == 4, c
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

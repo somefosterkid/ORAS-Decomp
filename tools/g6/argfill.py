@@ -172,19 +172,64 @@ def _scount(mod, addr):
     return 4 + _stackargs()[k] if n == 4 and k in _stackargs() else n
 
 
+def _frame(g):
+    """bytes the prologue puts below the caller's sp (push + vpush + sub sp): past it lie the incoming stack args"""
+    n = 0
+    for x in g["ins"][:_entry_end(g)]:
+        if x.op == "push":
+            n += 4 * len(_reglist(", ".join(x.ops)))
+        elif x.op == "vpush":
+            regs = re.findall(r"([sd])(\d+)", ", ".join(x.ops))
+            if regs:
+                n += (int(regs[-1][1]) - int(regs[0][1]) + 1) * (8 if regs[0][0] == "d" else 4)
+        elif x.op == "sub" and len(x.ops) == 3 and x.ops[:2] == ["sp", "sp"] and _imm(x.ops[2]) is not None:
+            n += _imm(x.ops[2])
+    return n
+
+
+def _spoff(mem):
+    m = re.fullmatch(r"\[sp(?:,\s*#(\d+|0x[0-9a-f]+))?\]", mem.strip())
+    return None if not m else int(m.group(1), 0) if m.group(1) else 0
+
+
 def stack_value(g, k, s):
-    """descriptor of the stack argument s (word at [sp,#4s]) stored before the bl ins[k]: the register it stores, traced"""
-    ins = g["ins"]
-    j = k - 1
-    while j >= 0:
+    """descriptor of the stack argument s (word at [sp,#4s]) stored before the bl ins[k]: what the str / strd / stm /
+    vstr stores, traced (g6t1187: the multi-word and float forms)"""
+    ins, want = g["ins"], 4 * s
+    for j in range(k - 1, -1, -1):
         x = ins[j]
         if x.op in ("bl", "blx") or x.branch:
             return UNK
-        if x.op == "str" and not x.cond and len(x.ops) == 2 and _reg(x.ops[0]) is not None:
-            m = re.fullmatch(r"\[sp(?:,\s*#(\d+|0x[0-9a-f]+))?\]", x.ops[1].strip())
-            if m and (int(m.group(1), 0) if m.group(1) else 0) == 4 * s:
-                return value(g, j, _reg(x.ops[0]))
-        j -= 1
+        if not x.op or not x.ops:
+            continue
+        reg = off = None
+        if x.op == "str" and len(x.ops) == 2 and _spoff(x.ops[1]) == want:
+            reg = _reg(x.ops[0])
+        elif x.op == "strd" and len(x.ops) == 3 and _spoff(x.ops[2]) in (want, want - 4):
+            reg = _reg(x.ops[(want - _spoff(x.ops[2])) // 4])
+        elif x.op in ("stm", "stmia", "stmib") and x.ops[0].rstrip("!") == "sp":
+            regs = sorted(_reglist(", ".join(x.ops[1:])))
+            off = want - (4 if x.op == "stmib" else 0)
+            if 0 <= off < 4 * len(regs):
+                reg = regs[off // 4]
+        elif x.op == "vstr" and len(x.ops) == 2 and _spoff(x.ops[1]) == want:
+            return UNK if x.cond else _vsource(g, j, x.ops[0])
+        if reg is not None:
+            return UNK if x.cond else value(g, j, reg)
+    return UNK
+
+
+def _vsource(g, j, sreg):
+    """the float register vstr'd by ins[j], when the last thing that wrote it is a vldr from the stack"""
+    m = re.fullmatch(r"([sd])(\d+)", sreg)
+    saved = m and int(m.group(2)) >= (16 if m.group(1) == "s" else 8)     # s16+ / d8+ live through calls
+    for x in reversed(g["ins"][:j]):
+        if x.op in ("bl", "blx") and not saved or x.branch and x.op not in ("bl", "blx"):
+            break
+        if x.ops and x.ops[0] == sreg and x.op != "vstr":
+            if x.op == "vldr" and not x.cond and len(x.ops) == 2 and _spoff(x.ops[1]) is not None:
+                return ("ld", "ldr", ("sp", 0), _spoff(x.ops[1]))
+            break
     return UNK
 
 
@@ -430,6 +475,8 @@ def _synth(desc, own, ld):
         return _lit(desc[1])
     if desc[0] == "param":
         return own[0][desc[1]] if desc[1] < len(own[0]) else None
+    if desc[0] == "sparam":                   # g6t1187: the caller's own incoming stack argument passed on
+        return own[0][4 + desc[1]] if 4 + desc[1] < len(own[0]) else None
     if ld and desc[0] == "ld" and desc[2] and desc[2][0] == "param" and desc[2][1] < len(own[0]):
         return "*(%s *)((u8 *)%s + 0x%X)" % (LDT[desc[1]], own[0][desc[2][1]], desc[3])
     return None
@@ -511,6 +558,10 @@ def fill(text, ld=False, stats=None, zero=False, widen_own=False, fields=False, 
                 learned.setdefault(d, set()).add(a)
 
     def spell(d, at_call=None):
+        if stack and d is not UNK and d[0] == "ld" and d[1] == "ldr" and d[2] == ("sp", 0):
+            k = d[3] - _frame(g)
+            if k >= 0 and k % 4 == 0:
+                return _synth(("sparam", k // 4), own, False)
         if d is not UNK and d[0] == "ret":
             same = [c for c in calls if site_of(c) == [d[1]]]   # the draft call aligned with that bl
             if len(same) != 1 or at_call is None or same[0][2] > at_call[2]:
@@ -574,7 +625,8 @@ def fill(text, ld=False, stats=None, zero=False, widen_own=False, fields=False, 
                 got = None
                 break
             got = fills
-        if not got or all(f == "0" for f in got) and not zero:
+        # g6t1170: zeros the game stores in the stack argument area are proven arguments too (no padding pass adds them)
+        if not got or all(f == "0" for f in got) and not zero and not (stack and n > 4):
             if stats is not None:
                 stats["why:" + ("nosite" if not ks else "zero" if got else "nofill")] += 1
             continue

@@ -1,7 +1,4 @@
 """g6t887: gate quick flags a staged/tracked source that includes an untracked header (the merge tree would not compile)"""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import importlib.util, subprocess, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -15,7 +12,7 @@ def _gate():
 
 
 def _repo():
-    d = Path(tempfile.mkdtemp(dir=f"{_G6_ROOT}/tmp"))
+    d = Path(tempfile.mkdtemp())
     run = lambda *a: subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@t", *a], capture_output=True, text=True)
     run("init", "-q")
     (d / "src").mkdir(); (d / "include").mkdir()

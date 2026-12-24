@@ -1,9 +1,6 @@
 """g6t1003: honest.py flags a vtable stored by hand through a literal-pool word of the game (the kept draft of
 0x0047302C: *(undefined4 **)p = data_00473468, whose word is a vtable's address point) or as a number; a real
 constructor (a class with virtual functions, inline ctor in its shared header) stays clean."""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import sys
 import tempfile
 from pathlib import Path
@@ -57,7 +54,7 @@ def test_other_pool_word_clean(monkeypatch):
 
 def test_header_ctor_legal(monkeypatch):
     setup(monkeypatch)
-    with tempfile.TemporaryDirectory(dir=f"{_G6_ROOT}/tmp" if Path(f"{_G6_ROOT}/tmp").is_dir() else None) as d:
+    with tempfile.TemporaryDirectory() as d:
         write(d, "motion_g6t1003.h", CTOR)
         src = write(d, "use.cpp", USE)
         assert "vtable" not in honest.reasons(src)
@@ -74,29 +71,20 @@ def test_real_pool_word():
     assert not honest.pool_vtable("data_0047302C")
 
 
-class _Patch:
-    """the part of pytest's monkeypatch these tests use (no pytest locally)"""
-    def __init__(self):
-        self.saved = []
-
-    def setattr(self, obj, name, value):
-        self.saved.append((obj, name, getattr(obj, name)))
-        setattr(obj, name, value)
-
-    def undo(self):
-        for obj, name, value in reversed(self.saved):
-            setattr(obj, name, value)
+def test_wrong_address_vtable_store_flagged(monkeypatch):
+    """g6t1159: a hand vtable store that misses the address point is flagged; other first-word stores are not"""
+    setup(monkeypatch)
+    monkeypatch.setattr(honest, "_judge_image", lambda m: type("I", (), {"translate": lambda s, a: a, "word": lambda s, a: 0x1000 if a == 0x5DED68 else 0,
+                                                                 "in_code": lambda s, a: a == 0x1000})())
+    assert honest.wrong_vtable_store("    *(void **)p = data_005DED58;\n")
+    assert honest.wrong_vtable_store("    M2C_FIELD(arg0, s32 **, 0) = &data_005DED68;\n")
+    assert not honest.wrong_vtable_store("    *(void **)p = data_00600000;\n")
+    assert not honest.wrong_vtable_store("    *(void **)p = data_005DED64;\n")     # past the table: other data
+    assert not honest.wrong_vtable_store("    x = data_005DED58;\n")
 
 
 if __name__ == "__main__":
-    import inspect
-    n = 0
-    for name, fn in sorted(globals().items()):
-        if name.startswith("test_") and callable(fn):
-            mp = _Patch()
-            try:
-                fn(mp) if inspect.signature(fn).parameters else fn()
-            finally:
-                mp.undo()
-            n += 1
-    print(n, "tests passed")
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

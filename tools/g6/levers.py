@@ -125,10 +125,11 @@ def regq(out):
     import pickle
     sys.path.insert(0, str(HERE))
     import diffcluster
+    import workscope
     t0 = time.time()
     sw = G6 / "cache" / "sweep"
     best = {r["where"]: r for r in csv.DictReader(open(sw / "best.tsv", encoding="utf-8"), delimiter="\t")
-            if r["status"] == "differ"}
+            if r["status"] == "differ" and workscope.worth_work(r["where"])}      # g6t1537
     with open(G6 / "cache" / "diffcluster" / "hunks.pkl", "rb") as f:
         hk = pickle.load(f)
     t1 = time.time()

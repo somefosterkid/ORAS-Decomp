@@ -9,7 +9,7 @@ ldr/str and the frame loses the address-taken temporary.  Edits (variants; stage
         becomes argK.fOFF; 'sN argK_c = argK;' dropped.
   spac  as spa, and a call whose trailing args are exactly argK.f0, argK.f4, .. passes 'argK' (the callee's extern
         decl, when it has a prototype of that arity, takes the struct for its last words; (...) stays).
-g6t452: no draft-local struct (owner rule): the aggregate takes the SHARED header type of its size when every word
+g6t452: no draft-local struct (project rule): the aggregate takes the SHARED header type of its size when every word
 is a float (nw::lyt::Vec2 / Vec3 / Vec4, include/MathTypes.h; fields .x .y .z .w); int or pointer words have no
 shared type yet (blkcopy.py typing backlog) and get no variant.
   python3 -I tools/g6/scout_g6t447_sparg.py --test | WHERE...     (print the diff)

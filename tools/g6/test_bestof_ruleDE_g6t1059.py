@@ -1,5 +1,7 @@
 """g6t1059: keep rule D (correction margin max(5, 10%) over a meaning-wrong kept draft) and rule E (clean tie-break at
-exactly equal aligned and words), owner 12-19.  python3 -I tools/g6/test_bestof_ruleDE_g6t1059.py"""
+exactly equal aligned and words).  python3 -I tools/g6/test_bestof_ruleDE_g6t1059.py"""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "../..", "tools", "g6")); import _needs; _needs.require("m2c")  # skip cleanly without the prerequisites
+import hashlib
 import os
 import sys
 import tempfile
@@ -11,6 +13,7 @@ from unittest import mock
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import bestof      # noqa: E402
+bestof._stale = lambda row: False       # g6t2874: the rows here carry no scorer stamp (test_wrongref.py tests it)
 
 DIRTY = "void f(int *p) { *(float *)&p = 1; M2C_FIELD(p, int *, 4) = 0; undefined4 x; }\n"
 CLEAN = "void f(Foo *p) { p->m_4 = 0; }\n"
@@ -53,7 +56,10 @@ class Base(unittest.TestCase):
         bestof.header_types = lambda: HDR
         self.flag = {}
         bestof._mw_flagged = lambda: self.flag
-        self.wrong = []
+        self.wrong, self.kept, self.oldwrong = [], None, "flag"
+        self.real_flagged = lambda: {(w, self.t["w"]["key"] if k == "k0" else k): v for (w, k), v in self.flag.items()}
+        bestof._mw_flagged = self.real_flagged
+        bestof._MW_OLD.clear()
         self.bv = {"old": None, "new": None}
         os.environ["BESTOF_NO_ALFILL"] = "1"
         os.environ["G6_OFFER_ALIGNED"] = "0"
@@ -61,9 +67,15 @@ class Base(unittest.TestCase):
         self.ds = draftstore.record
         draftstore.record = lambda *a, **k: None
         self.mods = mock.patch.dict(sys.modules, {
-            "gamemeaning": types.SimpleNamespace(wrong_new=lambda w, t: list(self.wrong)),
+            "gamemeaning": types.SimpleNamespace(wrong_new=self.wrong_new),
             "behaverule": types.SimpleNamespace(promote=lambda *a: None, block=self.block)})
         self.mods.start()
+
+    def wrong_new(self, w, t):
+        """the kept draft's own measure (g6t1197): its flag unless a test says otherwise; the offer's: self.wrong"""
+        if t == self.kept:
+            return self.oldwrong if self.oldwrong != "flag" else [x for x in self.flag.get(("w", "k0"), "").split(",") if x]
+        return list(self.wrong)
 
     def block(self, old, where, status, aligned, text):
         return "behave-unequal" if self.bv["new"] == "unequal" and self.bv["old"] in ("equal", "weak") else None
@@ -81,7 +93,9 @@ class Base(unittest.TestCase):
         p = self.d / "old.cpp"
         p.write_text(text, encoding="utf-8")
         self.t.clear()
-        self.t["w"] = {"where": "w", "origin": origin, "status": status, "diffs": str(diffs), "size": "400", "key": "k0",
+        self.kept = text
+        bestof._MW_OLD.clear()
+        self.t["w"] = {"where": "w", "origin": origin, "status": status, "diffs": str(diffs), "size": "400", "key": hashlib.sha1(text.encode()).hexdigest()[:16],
                        "path": str(p), "aligned": str(aligned)}
 
     def offer(self, diffs, aligned, text=CLEAN, origin="argfix", status="differ"):
@@ -108,6 +122,32 @@ class RuleD(Base):
             self.assertEqual(self.offer(80, 109, origin=o), 1, o)
             self.row(50, 100)
             self.assertEqual(self.offer(40, 140, origin=o), 0, o)     # argfix's old unbounded path is gone
+
+    def test_kept_measured_like_the_new(self):
+        for ow, want in ((["argshift"], 1), ([], 0), (None, 0)):     # g6t1197: the batch flag alone is no proof
+            self.row(50, 100)
+            self.flag, self.oldwrong = {("w", "k0"): "argshift"}, ow
+            self.assertEqual(self.offer(80, 105), want, ow)
+
+    def test_same_program(self):
+        old = "void f(u8 *arg0) {\n    u8 *arg0_s = arg0;\n    g(arg0);\n%s    h(arg0_s + 4);\n}\n"
+        new = "void f(u8 *arg0) {\n    g(arg0);\n%s    h(arg0 + 4);\n}\n"
+        for mid, want in (("", 0), ("    *arg0 = 1;\n", 0), ("    if (x) y(); else arg0 = z;\n", 1), ("    k(&arg0);\n", 1), ("    arg0++;\n", 1)):
+            self.row(50, 100, text=old % mid)
+            self.flag = {("w", "k0"): "owrong"}
+            self.assertEqual(self.offer(80, 105, text=new % mid), want, mid)
+        self.row(50, 100, text=old % "")
+        self.assertEqual(self.offer(80, 105, text="//@flags: fpreg\n" + new % ""), 1)      # another flag set is another build
+
+    def test_swap_logged_once_kept(self):
+        self.row(50, 100)
+        self.flag = {("w", "k0"): "dropped"}
+        bestof.guard = lambda *a, **k: ["GAME VERDICT: x"]
+        self.assertEqual(self.offer(80, 105), 0)
+        self.assertFalse(bestof.MW_LOG.exists())
+        bestof.guard = lambda *a, **k: None
+        self.assertEqual(self.offer(80, 105), 1)
+        self.assertEqual(bestof.MW_LOG.read_text().count("dropped"), 1)
 
     def test_not_flagged_or_still_wrong(self):
         self.row(50, 100)

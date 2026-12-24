@@ -47,6 +47,7 @@ import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the d
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import os as _ws_os, sys as _ws_sys; _ws_sys.path.insert(0, _ws_os.path.dirname(_ws_os.path.abspath(__file__))); from workscope import WORK_CLASSES  # g6t800: one work-scope rule (game + lib-nw)
+import ramdir
 import argparse
 import bisect
 import collections
@@ -536,7 +537,7 @@ def line_table(dobj, path, clen):
 def plan(where, path, text=None):
     """(wanted branches with 'line' and 'site' (kind, edit) or None, stats dict) or None"""
     t0 = time.time()
-    with tempfile.TemporaryDirectory(prefix="bf", dir=str(G6 / "tmp" / "blockfix")) as d:
+    with tempfile.TemporaryDirectory(prefix="bf", dir=ramdir.tmp()) as d:
         r = load(where, path, debug=d)
         if r is None:
             return None
@@ -597,7 +598,7 @@ def variants(text, where=None, cap=8):
     if not where:
         return []
     (G6 / "tmp" / "blockfix").mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="bv", dir=str(G6 / "tmp" / "blockfix")) as d:
+    with tempfile.TemporaryDirectory(prefix="bv", dir=ramdir.tmp()) as d:
         src = Path(d) / "v.cpp"
         src.write_text(text)
         p = plan(where, src, text)
@@ -887,7 +888,7 @@ def validate_one(job):
     res = []
     try:
         text = Path(path).read_text(encoding="utf-8", errors="replace")
-        with tempfile.TemporaryDirectory(prefix="bw", dir=str(G6 / "tmp" / "blockfix")) as d:
+        with tempfile.TemporaryDirectory(prefix="bw", dir=ramdir.tmp()) as d:
             r = load(where, path, debug=d)
             if r is None:
                 return where, res

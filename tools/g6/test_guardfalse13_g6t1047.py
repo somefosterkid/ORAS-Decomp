@@ -48,7 +48,7 @@ class T(unittest.TestCase):
     LDR_R5_R4 = 0xE59450AC      # ldr r5, [r4, #0xac]
 
     def immarg(self, ws):
-        return [sorted(x, key=repr) for x in gm.decode(b"".join(w.to_bytes(4, "little") for w in ws))[6]]
+        return [sorted(gm._kregs(x), key=repr) for x in gm.decode(b"".join(w.to_bytes(4, "little") for w in ws))[6]]
 
     def test_return_block_constant_not_an_argument(self):
         # DllField:0x7C8F0: the game's early-return 'mov r0, #0; pop' sits right before the loop's first call

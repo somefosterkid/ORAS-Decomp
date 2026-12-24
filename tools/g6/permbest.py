@@ -10,10 +10,10 @@ Queue: every best.tsv row with status differ and 1..max-diffs diff words (tier 1
 function = 0.5 + size/256 min (clamped 0.5..6, x1.5 in tier 2). Pool: W functions at a time x --jobs 2
 permute workers; W = min(nproc/2, half of MemAvailable / (measured max RSS x 1.5)), re-sized at every launch.
 A win (match.py both versions) goes through landguard, a fresh pfarmN worktree (autoport.commit: portlint +
-host64, lint-clean only), gate quick, commit, merge.sh. --out-dir (a batch job): no landing, the
-base/best/meta files are left in DIR and --land-dir lands them on the main host. Never edits a draft.
+host64, lint-clean only), gate quick, commit, merge.sh. --out-dir: no landing, the
+base/best/meta files are left in DIR and --land-dir lands them later. Never edits a draft.
 --rows FILE (g6t288): the queue is FILE's JSON rows instead ([{where, key, size, diffs, path | text, box}], in that
-order; make-permbest writes them): no best.tsv/prio/levers filters, the box (minutes) from the row, and a
+order; a list made beforehand): no best.tsv/prio/levers filters, the box (minutes) from the row, and a
 win is offered to bestof like a closer draft (near-kept / near-shipped), never landed here: matches land through
 landlint. With --out-dir the dir also gets list.tsv (rows run) so the landing step takes it.
 --loop keeps going between sweeps (re-reads best.tsv when the queue is empty, waits 10 min).
@@ -22,6 +22,12 @@ import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the d
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import os as _ws_os, sys as _ws_sys; _ws_sys.path.insert(0, _ws_os.path.dirname(_ws_os.path.abspath(__file__))); from workscope import WORK_CLASSES, in_work_scope  # g6t800: one work-scope rule (game + lib-nw)
+import os
+if __name__ == "__main__":     # first thing, before any import can start a thread: the class belongs to ONE thread,
+    try:                       # later threads and children inherit it from their creator
+        os.sched_setscheduler(0, os.SCHED_IDLE, os.sched_param(0))
+    except OSError:
+        pass
 import argparse
 import csv
 import json
@@ -40,13 +46,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent.parent / "scripts"), str(HERE)]
 import landguard   # noqa: E402
+import passrecord  # noqa: E402
 import levers      # noqa: E402
 import permfarm    # noqa: E402
 
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 ROOT = HERE.parent.parent
 SW = G6 / "cache" / "sweep"
-STATE = SW / "permbest_state.tsv"
+STATE = Path(os.environ.get("G6_PB_STATE") or SW / "permbest_state.tsv")
 PRIOFILE = SW / "permbest_prio.tsv"
 LOCK = threading.Lock()
 LANDLOCK = threading.Lock()
@@ -125,6 +132,7 @@ def taxonomy():
 def rows_queue(a):
     """g6t288: --rows FILE, in its order; a row with text (a batch job) gets its draft written under tmp/permbest_rows/"""
     st = read_state(STATE)
+    done, ver = passrecord.load(), passrecord.version("permbest")
     td = G6 / "tmp" / "permbest_rows"
     out = []
     for i, r in enumerate(json.load(open(a.rows, encoding="utf-8"))):
@@ -137,7 +145,7 @@ def rows_queue(a):
         r["key"] = str(r.get("key", "")) + "/rows"
         r["d"], r["sz"] = int(r.get("diffs") or 0), int(r.get("size") or 0)
         r["prio"], r["rank"], r["tier"] = -1, i, 2
-        if (r["where"], r["key"]) not in st and Path(r["path"]).exists():
+        if (r["where"], r["key"]) not in st and not passrecord.tried(done, r, "permbest", ver) and Path(r["path"]).exists():
             out.append(r)
     return out
 
@@ -195,7 +203,8 @@ def queue(a):
         # every index and let two runs do the same row; g6t132: 132 duplicate runs in 3 h). Every run still walks
         # the best-priority rows first; cut before the state filter
         rows = [r for r in rows if zlib.crc32(r["where"].encode()) % n == k]
-    return [r for r in rows if (r["where"], r["key"]) not in st]
+    done, ver = passrecord.load(), passrecord.version("permbest")     # any suffix (g6t1424)
+    return [r for r in rows if (r["where"], r["key"]) not in st and not passrecord.tried(done, r, "permbest", ver)]
 
 
 def permute_version():
@@ -220,6 +229,8 @@ def modstart(where):
 
 
 def land(a, r, sym, base, best, score, merge=True):
+    if not a.out_dir:
+        passrecord.idle_class(False)
     # whole files: permute moves the //! marker of a draft next to the function, so block_of slices differ
     why = landguard.review(base, best)
     if why:
@@ -277,6 +288,7 @@ def low_yield(a):
 
 
 def run_one(a, r, i, n):
+    passrecord.idle_class()     # per thread: land() or near() on this pool thread left the class
     t0 = time.time()
     text = Path(r["path"]).read_text(encoding="utf-8")
     m = re.search(r"^//! \S+ (\S+)", text, re.M)
@@ -286,7 +298,8 @@ def run_one(a, r, i, n):
     mins = minutes_for(r)
     with open(log, "w") as lf:
         p = subprocess.Popen(["nice", "-n", "19", sys.executable, "-I", str(HERE / "permute.py"), r["path"], r["where"], "--sym", sym,
-                              "--minutes", "%.2f" % mins, "--jobs", str(a.jobs), "--no-helper", "--no-write-flags"], stdout=lf, stderr=subprocess.STDOUT, cwd=ROOT,
+                              "--minutes", "%.2f" % mins, "--jobs", str(a.jobs), "--no-helper", "--no-write-flags"]
+                             + (["--cands", str(r["cands"])] if r.get("cands") else []), stdout=lf, stderr=subprocess.STDOUT, cwd=ROOT,
                              start_new_session=True)
         GROUPS.add(p.pid)
         _, status, ru = os.wait4(p.pid, 0)
@@ -326,12 +339,15 @@ def run_one(a, r, i, n):
         with open(STATE, "a", encoding="utf-8") as f:
             f.write("%s\t%s\t%s\t%d\t%.0f\t%.0f\t%d\t%d\t%s\n" % (r["where"], r["key"], res.split(" ")[0] if res.startswith("WIN") and False else res[:60],
                                                                      r["tier"], wall, cpu, ru.ru_maxrss, time.time(), os.uname().nodename))
+        passrecord.add([r], "permbest", res[:60])
     say("[%d/%d] t%d %s %s d=%d sz=%d: %s (%.0f s wall, %.0f s cpu, rss %d MB, box %.1f min)" %
         (i, n, r["tier"], r["where"], sym, r["d"], r["sz"], res[:90], wall, cpu, ru.ru_maxrss // 1024, mins))
 
 
 def near(a, r, sym, tag, text):
     """closer but not matched: offered to bestof (judged on both games); a batch job ships it in out-dir instead."""
+    if not a.out_dir:
+        passrecord.idle_class(False)
     if a.out_dir:
         od = Path(a.out_dir); od.mkdir(parents=True, exist_ok=True)
         (od / (tag + ".near.cpp")).write_text(text, encoding="utf-8", newline="\n")
@@ -363,6 +379,7 @@ def land_near(d):
 
 
 def land_dir(d):
+    passrecord.idle_class(False)
     land_near(d)
     ready = []
     for m in sorted(d.glob("*.meta")):
@@ -404,7 +421,7 @@ def main():
     ap.add_argument("--stats", action="store_true")
     ap.add_argument("--rows", default="", help="g6t288: JSON rows to run instead of the best.tsv queue (see the docstring)")
     ap.add_argument("--min-rate", type=float, default=300.0, help="g6t411: stop when the last 40 rows (>= 0.5 CPU-h) kept fewer words/CPU-h than this (0 = never)")
-    ap.add_argument("--mem-frac", type=float, default=0.5, help="share of MemAvailable the pool may use (owner: 0.25 on shared runs)")
+    ap.add_argument("--mem-frac", type=float, default=0.5, help="share of MemAvailable the pool may use (0.25 on shared runs)")
     ap.add_argument("--prio", default="", help="the priority list (default cache/sweep/permbest_prio.tsv; levers.py regq writes it)")
     a = ap.parse_args()
     (G6 / "logs" / "permbest").mkdir(parents=True, exist_ok=True)

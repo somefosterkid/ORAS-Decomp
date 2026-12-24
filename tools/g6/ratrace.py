@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """ratrace.py - armcc 4.1 b1049 register-allocator trace: run + parse (g6t849).
 
-The compiler holds its graph-colouring trace behind a client method that returns a constant 0
-(main allocator: vtable 0xe0d2bc slot 0x30 = VA 0xa5db50; slot colourer: VA 0x412cd0).  An ANALYSIS COPY
-with that getter patched to a level (1..3) lives OUTSIDE the tree in $G6_ROOT/work/armcc_trace
-(mkpatch.py there builds it from the real exe).  It is never used to build, judge or gate:
-real_compiler_ok() checks the tree's compiler still has the recorded hash and the copy is not the tree's exe.
+The trace comes from a separate analysis setup OUTSIDE the tree ($G6_ROOT/work/armcc_trace), which is not part of this
+repository; without it nothing can be traced.  It is never used to build, judge or gate: real_compiler_ok() checks that
+the tree's compiler still has the recorded hash and that the trace setup is not the tree's compiler.
 
   ratrace.py run FILE.cpp [--level N]     print the parsed trace of every function in FILE
   ratrace.py check                        compiler-hash guard (exit 1 when the gate's compiler changed)
@@ -28,7 +26,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
+import ramdir
 G6_ROOT = os.environ.get("G6_ROOT", f"{_G6_ROOT}")
 TRACE_DIR = Path(G6_ROOT) / "work" / "armcc_trace"
 REAL_SHA = "5745fb42751369231782a806205f17c5cd5e00daa929a9143f64032849c49aef"      # armcc 4.1 b1049 armcc.exe
@@ -180,7 +179,7 @@ def main():
     if a[0] == "run":
         import tempfile
         lvl = int(a[a.index("--level") + 1]) if "--level" in a else 1
-        with tempfile.TemporaryDirectory(dir=str(Path(G6_ROOT) / "tmp")) as td:
+        with tempfile.TemporaryDirectory(dir=ramdir.tmp()) as td:
             ok, text = run(a[1], Path(td) / "t.o", lvl)
         for i, f in enumerate(parse(text)):
             print("function %d:" % i, summary(f))

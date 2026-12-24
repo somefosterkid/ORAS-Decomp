@@ -206,6 +206,32 @@ def canon(where):
         return where
 
 
+def key_hits(draft='', rows=(), n=5, keys=None):
+    """g6t1169: advice of docs/g6/lesson_keys.tsv whose symptom this row shows.  A plain regex is searched in the DRAFT
+    text; 'asm:REGEX' must occur more often in the GAME column than in ours, over the differing lines of fm_rows()."""
+    keys = Path(keys) if keys else ROOT / 'docs' / 'g6' / 'lesson_keys.tsv'
+    diff = [(a, b) for _, a, b in rows if a != b]
+    game, ours = '\n'.join(a for a, _ in diff), '\n'.join(b for _, b in diff)
+    out = []
+    for ln in (keys.read_text().splitlines()[1:] if keys.is_file() else []):
+        f = ln.split('\t')
+        if len(f) < 3:
+            continue
+        try:
+            if f[1].startswith('asm:'):
+                rx = re.compile(f[1][4:], re.M)
+                extra = len(rx.findall(game)) - len(rx.findall(ours))
+            else:
+                extra = 1 if draft and re.search(f[1], draft) else 0
+        except re.error:
+            continue
+        if extra > 0:
+            alone = len(set(re.findall(r'g6[tw]\d+', f[2]))) < 2
+            out.append(((alone, not f[1].startswith('asm:')), '%s: %s' % (f[0], f[2])))
+    out.sort(key=lambda x: x[0])     # g6t1206: forms that worked for 2+ agents first, then game-asm symptoms (specific)
+    return [s for _, s in out[:n]]
+
+
 def main(argv):
     if not argv or argv[0] in ('-h', '--help'):    # g6t1050: --help was read as a row (printed 'no cause known for --help')
         print(__doc__); return 0 if argv else 2
@@ -230,6 +256,15 @@ def main(argv):
             print('asm --> %s/%s.md  (score %d)' % (PLAY, NAMES[c], s))
             for ln in lines:
                 print('      %s' % ln)
+        draft = ''
+        try:
+            p = path or next(ln.split('\t')[6] for ln in open(ROOT.parent / 'cache' / 'sweep' / 'best.tsv')
+                             if ln.startswith(where + '\t'))
+            draft = Path(p).read_text(errors='replace')
+        except (OSError, StopIteration, IndexError):
+            pass
+        for h in key_hits(draft, fr):
+            print('lesson %s' % h)
         if fr:
             return 0
     if not cs:

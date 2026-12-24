@@ -1,9 +1,12 @@
 """tests of gapclass (run: python3 -I tools/g6/test_gapclass.py)"""
 import importlib.util
+import sys
 import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import _needs  # noqa: E402
 spec = importlib.util.spec_from_file_location("gapclass", HERE / "gapclass.py")
 G = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(G)
@@ -11,6 +14,7 @@ spec.loader.exec_module(G)
 
 class GapClass(unittest.TestCase):
     def test_align_pairs_same_mnemonic_and_keeps_runs(self):
+        _needs.need("numpy")
         g = ["push {R}", "mov R, R", "vmov.f32 R, R", "vmov.f32 R, R", "vstmia R, {R, R, R}", "bl L", "pop {R}"]
         m = ["push {R}", "mov R, #0", "vstr R, [R]", "bl L", "pop {R}"]
         ops = G.align(g, m)
@@ -20,6 +24,7 @@ class GapClass(unittest.TestCase):
         self.assertEqual((len(bl[0]["G"]), len(bl[0]["M"]), len(bl[0]["P"])), (3, 1, 1))
 
     def test_identical_has_no_block(self):
+        _needs.need("numpy")
         a = ["push {R}", "bl L", "pop {R}"]
         self.assertEqual(G.blocks(G.align(a, a)), [])
 

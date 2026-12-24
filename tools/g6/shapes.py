@@ -27,6 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 import config
 import functable
 import match
@@ -94,9 +95,8 @@ def shape(image, start, entry, loose):
 def index(loose):
     """{shape: [(module, start)]} of every function of the game, cached."""
     table = functable.table()
-    st = functable.PATH.stat()
-    stamp = f"{SHAPE_VERSION}|{functable.PATH.resolve()}|{st.st_size}|{st.st_mtime_ns}|{config.VERSION}|{loose}"
-    path = CACHE / f"shapes_{hashlib.sha1(stamp.encode()).hexdigest()[:16]}.pkl"
+    stamp = f"{SHAPE_VERSION}|{hashlib.sha1(functable.PATH.read_bytes()).hexdigest()}|{config.VERSION}|{loose}"
+    path = ramdir.cache(CACHE / f"shapes_{hashlib.sha1(stamp.encode()).hexdigest()[:16]}.pkl")
     try:
         return pickle.loads(path.read_bytes())
     except (OSError, EOFError, pickle.UnpicklingError):

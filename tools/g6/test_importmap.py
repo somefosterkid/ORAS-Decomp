@@ -28,3 +28,10 @@ def test_write_text_only_when_changed():
         assert im.write_text(p, im.render(ROWS)) is False       # same bytes: untouched
         assert p.stat().st_mtime_ns == m
         assert im.write_text(p, im.render(ROWS[:1])) is True
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

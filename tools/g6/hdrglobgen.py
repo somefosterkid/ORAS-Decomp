@@ -31,7 +31,7 @@ SIG = [(0, 0x0, 0.7), (0, 0x4, 0.7), (0, 0x8, 1.0), (0, 0xC, 1.0), (0, 0x10, 0.0
        (0, 0x1C, 0.0), (0, 0x20, -0.8), (0, 0x24, 0.95), (0, 0x28, -45.0), (0, 0x2C, 30.0), (0, 0x30, 90.0),
        (1, 0xC, 0.0), (1, 0x10, 30.0), (1, 0x14, 120.0), (1, 0x18, 45.0), (1, 0x1C, 30.0), (1, 0x20, 90.0)]
 SET_AT = 0x28        # the set follows the quad and the two triples (base 2 == base 1 + 0x28 in every member)
-# g6w429: (triple 1, triple 2, set) offsets from the quad. Layout 2 (famselect family 8, 7 modules): the module's data
+# g6w429: (triple 1, triple 2, set) offsets from the quad. Layout 2 (7 modules): the module's data
 # holds the two triples and the set first and the quad after them (the stores are the same, from base quad - 0x3c).
 LAYOUTS = [(0x10, 0x1C, SET_AT), (-0x3C, -0x30, -0x24)]
 

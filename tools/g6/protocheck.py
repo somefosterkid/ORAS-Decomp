@@ -12,11 +12,15 @@ library: scan(root) -> (decls, conflicts, dups); check(root) -> (fails, line)"""
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
-import json, os, re, sys, time
+import hashlib, json, os, re, sys, time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ramdir  # noqa: E402
+
 ROOT = Path(os.environ.get("G6_ROOT_REPO", Path(__file__).resolve().parents[2]))
-CACHE = Path(os.environ.get("G6_CACHE", os.environ.get("G6_ROOT", f"{_G6_ROOT}") + "/cache")) / "protocheck.json"
+# one file per tree: entries are keyed by path + mtime, every tree threw the others' out of the shared 6 MB file (g6t1377)
+CACHE = Path(os.environ.get("G6_CACHE", os.environ.get("G6_ROOT", f"{_G6_ROOT}") + "/cache")) / f"protocheck_{hashlib.sha1(str(ROOT).encode()).hexdigest()[:12]}.json"
 BASE = Path(__file__).resolve().parent / "protocheck_baseline.json"
 DECL = re.compile(r'^(?:extern[ \t]+"C"[ \t]+|extern[ \t]+)?((?:const[ \t]+|struct[ \t]+|unsigned[ \t]+)*[A-Za-z_][\w:]*(?:<[^>;{}]*>)?[ \t]*[*&]*(?:[ \t]*const)?[ \t*&]+)'
                   r'([A-Za-z_]\w*)[ \t]*\(([^;(){}]*(?:\([^()]*\)[^;(){}]*)*)\)[ \t]*(const)?[ \t]*(;|\{|$)', re.M)
@@ -68,9 +72,10 @@ def parse(text):
 
 def scan(root=ROOT, use_cache=True):
     cache = {}
-    if use_cache and CACHE.exists():
+    at = ramdir.cache(CACHE)
+    if use_cache and at.exists():
         try:
-            cache = json.loads(CACHE.read_text())
+            cache = json.loads(at.read_text())
         except Exception:
             cache = {}
     new = {}
@@ -98,10 +103,10 @@ def scan(root=ROOT, use_cache=True):
                 incs[rel] = inc
                 for d in ds:
                     decls.setdefault(d[0], []).append((rel, *d[1:]))
-    if use_cache:
+    if use_cache and new != cache:
         try:
-            CACHE.parent.mkdir(parents=True, exist_ok=True)
-            CACHE.write_text(json.dumps(new))
+            at.parent.mkdir(parents=True, exist_ok=True)
+            at.write_text(json.dumps(new))
         except Exception:
             pass
     scan.incs = incs

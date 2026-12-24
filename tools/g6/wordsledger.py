@@ -14,7 +14,11 @@ capped-words sum (and raw words, aligned) is booked to exactly one cause, so the
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
-import json, os, time
+import json, os, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ledger as ledgers  # noqa: E402
+import statedb  # noqa: E402
 
 NOP_CORRECTION = {"nopO3", "nopflags"}      # g6t792: origins of the rule-A swaps (bestof nopkeep), booked as nop_o3
 
@@ -56,7 +60,7 @@ def ledger(prev, cur):
             else:
                 c = "kept" if n[1] < p[1] or (n[1] == p[1] and n[3] < p[3]) else "swap_worse"
                 if c == "swap_worse" and len(n) > 5 and n[5] in NOP_CORRECTION:
-                    c = "nop_o3"        # g6t792 keep rule A: an -O3 draft forced over a low-flag one (owner-booked correction)
+                    c = "nop_o3"        # g6t792 keep rule A: an -O3 draft forced over a low-flag one (correction)
                 if c == "swap_worse" and len(n) > 5 and n[5] in FCONV_CORRECTION:
                     c = "fconv"         # g6t821: float->int conversion the game lacks, replaced by the bit move (correction)
         elif nc == "scope":
@@ -68,7 +72,7 @@ def ledger(prev, cur):
     return {k: v for k, v in out.items() if any(v)}
 
 def fmt(led, dt):
-    # g6t729 (owner 12-18, aligned first): printed aligned/capped/raw (stored [capped, raw, aligned])
+    # g6t729 (, aligned first): printed aligned/capped/raw (stored [capped, raw, aligned])
     return " LEDGER %ds " % dt + " ".join("%s %+d/%+d/%+d" % (k, v[2], v[0], v[1]) for k, v in sorted(led.items())) if led else ""
 
 def run(rows, done, hand, canon, snap=f"{_G6_ROOT}/cache/sweep/words_snap.json", hist=f"{_G6_ROOT}/logs/words_ledger.tsv", totals=None):
@@ -77,15 +81,22 @@ def run(rows, done, hand, canon, snap=f"{_G6_ROOT}/cache/sweep/words_snap.json",
     cur = {}
     for r in rows:
         cur[canon(r["where"])] = row_state(r, classify(r, done, hand, canon))
-    try:
+    db = snap == os.path.join(os.environ.get("G6_ROOT", f"{_G6_ROOT}"), "cache/sweep/words_snap.json")      # else a test's own file
+
+    def oldfile():
         s = json.load(open(snap))
-        prev, t0 = s["rows"], s["t"]
+        return dict(s["rows"], **{"": s["t"]})
+    try:
+        old = statedb.load("words_snap", oldfile) if db else oldfile()
+        prev = dict(old)
+        t0 = prev.pop("")
     except Exception:
-        prev, t0 = None, now
+        old, prev, t0 = None, None, now
     led = ledger(prev, cur) if prev is not None else {}
-    tmp = snap + ".tmp"
-    json.dump({"t": now, "rows": cur}, open(tmp, "w"))
-    os.replace(tmp, snap)
+    if db:
+        statedb.save("words_snap", dict(cur, **{"": now}), old)     # g6t1423: only the rows that moved (was 1.5 MB each time)
+    else:
+        ledgers.atomic(snap, json.dumps({"t": now, "rows": cur}).encode())
     try:
         with open(hist, "a") as f:
             f.write("%d\t%s\t%s\n" % (now, "\t".join(str(x) for x in (totals or [])), fmt(led, now - t0).strip()))

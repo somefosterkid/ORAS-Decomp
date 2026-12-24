@@ -1,4 +1,5 @@
-"""g6t795: aligned is primary (owner 12-18): a draft aligned-closer by >= SLACK is kept whatever its words did."""
+"""g6t795: aligned is primary (): a draft aligned-closer by >= SLACK is kept whatever its words did."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "../..", "tools", "g6")); import _needs; _needs.require("m2c")  # skip cleanly without the prerequisites
 import os
 import sys
 import unittest
@@ -6,6 +7,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import bestof      # noqa: E402
+bestof._stale = lambda row: False       # g6t2874: the rows here carry no scorer stamp (test_wrongref.py tests it)
 import test_g6t792 as t792      # noqa: E402
 
 
@@ -17,8 +19,11 @@ class Keeps(unittest.TestCase):
     def test_aligned_closer_words_farther_kept(self):
         self.assertTrue(bestof.keeps(row(20, 30), "y", "differ", "200", "10"))
 
-    def test_aligned_closer_below_slack_words_farther_refused(self):
-        self.assertFalse(bestof.keeps(row(20, 30), "y", "differ", "40", str(30 - bestof.SLACK + 1)))
+    def test_one_aligned_closer_words_farther_kept(self):
+        self.assertTrue(bestof.keeps(row(20, 30), "y", "differ", "40", "29"))
+
+    def test_equal_aligned_words_farther_refused(self):
+        self.assertFalse(bestof.keeps(row(20, 30), "y", "differ", "21", "30"))
 
     def test_aligned_farther_refused(self):
         self.assertFalse(bestof.keeps(row(20, 30), "y", "differ", "5", "31"))

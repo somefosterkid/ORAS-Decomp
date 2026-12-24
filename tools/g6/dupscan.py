@@ -1,7 +1,7 @@
 """find classes/structs that are the same object under two names or layouts.
 
   python3 -I tools/g6/dupscan.py [-n N] [--all]      # ranked list (by matched functions in files that use them)
-signals (all from the headers, one parse, cached in $G6_CACHE/dupscan.json keyed by file mtime+size):
+signals (all from the headers, cached in $G6_CACHE/dupscan4*.json by file content + tool code):
   same_name   one name defined with a body in two headers
   vtable      two names carrying the same vtable address (Unk_X_vtable_000E57E0 / '//vtable 000E57E0')
   layout      two types whose named members agree at every shared offset (>=3 shared, none in conflict,
@@ -14,11 +14,15 @@ library: scan(root) -> list of dict(kind, a, b, evidence, score); lint_warn(root
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
+import hashlib
 import json
 import os
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ramdir  # noqa: E402
 
 ROOT = Path(os.environ.get("G6_ROOT_REPO", Path(__file__).resolve().parents[2]))
 CACHE = Path(os.environ.get("G6_CACHE", os.environ.get("G6_ROOT", f"{_G6_ROOT}") + "/cache"))
@@ -98,43 +102,84 @@ def parse_header(path, text):
     return out
 
 
-def load(root):
-    inc = root / "include"
-    cache = CACHE / "dupscan3.json"
-    old = {}
+def tree(top, ext):
+    """paths of the EXT files under TOP, in the order sorted(Path.rglob) gives"""
+    out = []
+    for d, _, names in os.walk(top):
+        out += [os.path.join(d, n) for n in names if n.endswith(ext)]
+    out.sort(key=lambda p: p.split(os.sep))
+    return out
+
+
+def read_tree(root):
+    """-> (key, headers, srcs): each a list of (rel, sha1, bytes). KEY hashes this tool and every name + content, so it is
+    the same in every worktree that holds the same files, whatever their dates."""
+    h = hashlib.sha1(Path(__file__).read_bytes())
+    out, pre = [], len(os.path.join(str(root), ""))
+    for sub, ext in (("include", ".h"), ("src", ".cpp")):
+        files = []
+        for p in tree(os.path.join(str(root), sub), ext):
+            with open(p, "rb") as f:
+                b = f.read()
+            s = hashlib.sha1(b).hexdigest()
+            rel = p[pre:]
+            h.update(f"{rel}\0{s}\n".encode())
+            files.append((rel, s, b))
+        out.append(files)
+    return h.hexdigest(), out[0], out[1]
+
+
+def read_json(path):
     try:
-        old = json.loads(cache.read_text())
+        return json.loads(path.read_text())
     except Exception:
-        pass
-    new, types, uses = {}, {}, {}
-    files = sorted(inc.rglob("*.h"))
-    srcs = sorted((root / "src").rglob("*.cpp"))
-    for p in files:
-        st = p.stat()
-        key = f"{st.st_mtime_ns}:{st.st_size}"
-        rel = str(p.relative_to(root))
-        e = old.get("h", {}).get(rel)
-        if not e or e["key"] != key:
-            e = {"key": key, "types": parse_header(rel, p.read_text(encoding="utf-8", errors="replace"))}
-        new[rel] = e
-    srcnew = {}
-    for p in srcs:
-        st = p.stat()
-        key = f"{st.st_mtime_ns}:{st.st_size}"
-        rel = str(p.relative_to(root))
-        e = old.get("s", {}).get(rel)
-        if not e or e["key"] != key:
-            t = p.read_text(encoding="utf-8", errors="replace")
-            e = {"key": key, "marks": len(re.findall(r"^//!", t, re.M)), "ids": sorted(set(re.findall(r"\b[A-Za-z_]\w*_\w+\b", t)))}
-        srcnew[rel] = e
+        return {}
+
+
+def write_json(path, data):
+    """whole file or nothing: other worktrees read and write the same cache at the same time"""
     try:
-        CACHE.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps({"h": new, "s": srcnew}))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}")
+        tmp.write_text(json.dumps(data))
+        tmp.replace(path)
     except OSError:
         pass
+
+
+def text_of(b):
+    return b.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def load(root, snap=None):
+    """-> (defs, srcs). Parsed files are cached by content hash (+ this tool's), shared by all worktrees."""
+    _, heads, sources = snap or read_tree(root)
+    cache = ramdir.cache(CACHE / "dupscan4.json")
+    old = read_json(cache)
+    tool = hashlib.sha1(Path(__file__).read_bytes()).hexdigest()
+    if old.get("tool") != tool:
+        old = {}
+    new, types, srcnew, fresh = {}, {}, {}, 0
+    for rel, s, b in heads:
+        e = old.get("h", {}).get(s)
+        if e is None:
+            e = parse_header(rel, text_of(b))
+            fresh += 1
+        new[s] = e
+        types[rel] = {n: dict(d, file=rel) for n, d in e.items()}
+    parsed = {}
+    for rel, s, b in sources:
+        e = old.get("s", {}).get(s)
+        if e is None:
+            t = text_of(b)
+            e = {"marks": len(re.findall(r"^//!", t, re.M)), "ids": sorted(set(re.findall(r"\b[A-Za-z_]\w*_\w+\b", t)))}
+            fresh += 1
+        parsed[s] = srcnew[rel] = e
+    if fresh:
+        write_json(cache, {"tool": tool, "h": new, "s": parsed})
     defs = {}
-    for rel, e in new.items():
-        for n, d in e["types"].items():
+    for rel, ts in types.items():
+        for n, d in ts.items():
             defs.setdefault(n, []).append(d)
     return defs, srcnew
 
@@ -234,7 +279,20 @@ def compat(la, lb):
 
 
 def scan(root=ROOT):
-    defs, srcs = load(root)
+    """the ranked candidates; the last 6 results are kept by content key, so an unchanged tree is only read and hashed"""
+    snap = read_tree(root)
+    cache = ramdir.cache(CACHE / "dupscan4_res.json")
+    old = read_json(cache)
+    if snap[0] in old:
+        return old[snap[0]]
+    out = find(*load(root, snap))
+    old = read_json(cache)      # another worktree may have written while this one scanned
+    keep = list(old.items())[-5:]
+    write_json(cache, dict(keep + [(snap[0], out)]))
+    return out
+
+
+def find(defs, srcs):
     out, seen = [], set()
 
     def add(kind, a, b, ev):
@@ -297,22 +355,26 @@ def scan(root=ROOT):
                 if ta in defs and tb in defs and ta != tb and tuple(sorted((ta, tb))) not in seen:
                     add("pointee", ta, tb, f"{a}+0x{o:x} / {b}+0x{o:x}")
                     work.append((ta, tb))
-    # rank
-    idx = {}
-    for rel, e in srcs.items():
-        for i in e["ids"]:
-            idx.setdefault(i, []).append(e["marks"])
+    # rank = marks of the sources that mention either name (g6t1302: a set per source per pair was most of the run).
+    # A name's sources are the bits of one int; the marks are split into bit planes, so a pair costs ~10 int ops.
+    names = {n for x in out for n in (x["a"], x["b"])}
+    size = len(srcs) // 8 + 1
+    bits = {n: bytearray(size) for n in names}
+    planes = {}
+    for i, e in enumerate(srcs.values()):
+        byte, bit = i >> 3, 1 << (i & 7)
+        for n in names.intersection(e["ids"]):
+            bits[n][byte] |= bit
+        m, k = e["marks"], 0
+        while m:
+            if m & 1:
+                planes.setdefault(k, bytearray(size))[byte] |= bit
+            m, k = m >> 1, k + 1
+    mask = {n: int.from_bytes(v, "little") for n, v in bits.items()}
+    weights = [(k, int.from_bytes(v, "little")) for k, v in planes.items()]
     for x in out:
-        files = set()
-        for n in (x["a"], x["b"]):
-            files.update(id(0) and () or ())
-        sc = 0
-        # marks of the files that mention either name (per file counted once)
-        names = {x["a"], x["b"]}
-        for rel, e in srcs.items():
-            if names & set(e["ids"]):
-                sc += e["marks"]
-        x["score"] = sc
+        u = mask[x["a"]] | mask[x["b"]]
+        x["score"] = sum((u & w).bit_count() << k for k, w in weights)
     out.sort(key=lambda x: (-x["score"], x["kind"], x["a"]))
     return out
 

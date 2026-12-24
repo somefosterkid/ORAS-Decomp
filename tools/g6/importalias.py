@@ -61,12 +61,26 @@ def stub_key(demangled):
     return (m.group(1), m.group(2).upper()) if m else None
 
 
-def resolve(missing, dem, defined_by_where, table):
+def table_key(demangled, game="as"):
+    """g6t1544: the key of load(game) a stub name means: the name has the MAIN (v1.4) offset, the table Rev 2 ones;
+    None if not a stub name."""
+    k = stub_key(demangled)
+    if not k:
+        return None
+    import importmap
+    v = "%s-rev2" % game
+    if not any(m == k[0] for m, _ in importmap.load(v)):
+        return k                                    # a module without an import table: nothing to translate
+    s = importmap.stub_rev2(v, k[0], int(k[1], 16))
+    return None if s is None else (k[0], "%08X" % s)
+
+
+def resolve(missing, dem, defined_by_where, table, game="as"):
     """missing: undefined mangled symbols; dem: symbol -> demangled; defined_by_where: where-key -> a defined
     symbol of the tree (from //! markers); returns {stub_symbol: (target_symbol, how)}, how in host|tree."""
     out = {}
     for s in missing:
-        k = stub_key(dem.get(s, s))
+        k = table_key(dem.get(s, s), game)
         if not k or k not in table:
             continue
         where, host = table[k]

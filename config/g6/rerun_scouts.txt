@@ -1,0 +1,8 @@
+# bucketrun modules rerun_changed.py runs again on the drafts whose kept key changed: "module" or "module BUCKET"
+scout_g6t423_ifswap
+scout_g6t424
+fltfix
+regfix2
+scout_g6t426
+scout_g6t445_width
+scout_g6t705_fltproto

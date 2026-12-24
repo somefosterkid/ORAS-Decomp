@@ -59,12 +59,7 @@ class Keys:
 
     def __init__(self):
         import functable
-        judge = hashlib.sha1()
-        tools = Path(__file__).resolve().parent
-        for f in (tools / "match.py", tools / "honest.py", tools / "config.py",
-                  config.CONFIG / "flagsets.txt", config.CONFIG / "honest_allow.txt", *match.symbol_files(),
-                  config.ROOT / "config" / config.VERSION / "map.csv"):
-            judge.update(f.read_bytes() if f.exists() else b"-")
+        judge = hashlib.sha1(match.judge_stamp().encode())      # g6t1322: was a shorter list of its own (no datamap, vtables, ...)
         judge.update(f"{config.DEFAULT_CC}|{config.DEFAULT_FLAGS}|{config.compiler(config.DEFAULT_CC)[0]}".encode())
         self.judge = judge.hexdigest()
         self.table = functable.table()

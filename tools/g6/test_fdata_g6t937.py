@@ -54,3 +54,10 @@ def test_fixup_moves_and_restores():
     out = f.fixup(src, plan, {'data_00600100': 'extern s32 data_00600100;'})
     assert '#include "gdata/main/Unk_X.h.h"\nextern s32 data_00600100;\n' in out and 'gdata/main.h"' not in out
     assert f.hname('code.bin', 'DllField/FieldW73.h') == 'gdata/main/DllField_FieldW73.h'
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

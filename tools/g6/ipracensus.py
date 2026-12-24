@@ -75,7 +75,7 @@ def rw(mn, op):
 def scan(lines, starts):
     """lines = [(addr, mn, op)]; starts = set of same-module function starts. -> [(callee, regs)]"""
     hits = []
-    written = set()
+    written = {"r2", "r3"}      # g6t1143: a parameter in r2/r3 read after a bl (0x004C7D9C) counts too
     for i, (a, mn, op) in enumerate(lines):
         if mn == "bl":
             m = re.match(r"#(0x[0-9a-f]+|\d+)", op)
@@ -117,7 +117,9 @@ def main():
         if len(p) > 2:
             status[p[0]] = p[2]
     bymod = {}
+    name = {}       # g6t1143: (module, rev2 address) -> WHERE key, so the callee column can be looked up in best.tsv
     for w, (s, body, _) in fm.items():
+        name[w.rpartition(":")[0], s] = w
         bymod.setdefault(w.rpartition(":")[0], set()).add(s)
     imgs = {}
     todo = [shapeclust.canon(w) for w in a.where] or sorted(fm)
@@ -137,7 +139,7 @@ def main():
             st = status.get(w, "-")
             count[st] = count.get(st, 0) + 1
             regs_ = sorted(set().union(*[k for _, k in hits]))
-            rows.append((w, st, ",".join(f"0x{t:X}" for t, _ in hits), ",".join(regs_)))
+            rows.append((w, st, ",".join(dict.fromkeys(name[mod, t] for t, _ in hits)), ",".join(regs_)))
     for k in sorted(count):
         print(f"{k}\t{count[k]}")
     if a.out:

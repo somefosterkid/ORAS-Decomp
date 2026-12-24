@@ -1,7 +1,4 @@
 """tests of tools/g6/vtstructor.py (g6t769): run with python3 tools/g6/test_vtstructor.py"""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import sys, importlib.util, tempfile
 from pathlib import Path
 spec = importlib.util.spec_from_file_location("vtstructor", str(Path(__file__).resolve().parent / "vtstructor.py"))
@@ -29,7 +26,7 @@ public:
 
 
 def run():
-    root = Path(tempfile.mkdtemp(dir=f"{_G6_ROOT}/tmp"))
+    root = Path(tempfile.mkdtemp())
     inc = root / "include"; (inc / "M").mkdir(parents=True)
     v.ROOT = root
     p = inc / "M" / "Unk_M_vtable_00000100.h"; p.write_text(HDR)

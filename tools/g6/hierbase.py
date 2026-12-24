@@ -1,6 +1,6 @@
 """hierbase: write the RTTI class hierarchy into the shared class headers (g6t279).
 
-  python3 -I tools/g6/hierbase.py plan  [--only CLASS,...]   # what would change, rejects counted by reason
+  python3 -I tools/g6/hierbase.py plan  [--only CLASS,...] [--why]   # what would change, rejects counted by reason
   python3 -I tools/g6/hierbase.py apply [--only CLASS,...] [--drop FILE]  # rewrite headers (clang-verified layout)
   config/g6/hierbase_skip.txt: classes never rewritten (a best draft got worse)
   python3 -I tools/g6/hierbase.py unify [--write]   # g6t925: slot families of RTTI-only primary bases take the longest
@@ -235,6 +235,7 @@ def plan_one(cls, info, hdrs, lay):
         regions.append((x["off"], x["off"] + bds, names, x["cls"]))
     for r0, r1 in zip(regions, regions[1:]):
         if r0[1] > r1[0]:
+            DETAIL[cls] = "%s ends +0x%x, %s starts +0x%x" % (r0[3], r0[1], r1[3], r1[0])
             return None, "bases_overlap"
     bslots = {} if extra else slots_of(rd(hdrs[use[0]["cls"]]), use[0]["cls"], hdrs)
     if bslots is None:
@@ -244,16 +245,18 @@ def plan_one(cls, info, hdrs, lay):
         return None, "base_slots_gap"
     if extra:   # the declared bases stay as they are: only the new interface regions are carved out of the body
         regions = regions[extra:]
-    out = []
+    out, at = [], 0
     for line in text[a:b].splitlines(keepends=True):
         if "virtual" in line and extra:
             out.append(line)
             continue
         if "virtual" in line:
             sm = SLOT.search(line)
-            if not sm:
-                return None, "derived_slot_unparsed"
-            ss = [int(s) for s in sm.group(1).split(",") if s]
+            if sm:
+                ss = [int(s) for s in sm.group(1).split(",") if s]
+            else:       # g6t1358: no slot comment: the next slot(s) in declaration order, as slots_of counts them
+                ss = [at, at + 1] if "~" in line else [at]
+            at = max(ss) + (2 if "~" in line and len(ss) == 1 else 1)
             if all(s >= nb for s in ss):
                 out.append(line)
                 continue
@@ -267,6 +270,13 @@ def plan_one(cls, info, hdrs, lay):
                 # g6t925: the base (slot family) declares more parameters: this class's lower bound is extended
                 out.append("    %s  // slot %d (parameters: lower bound of the slot family)\n" % (bslots[ss[0]], ss[0]))
                 continue
+            brow = [bslots.get(s) for s in ss]
+            if len(ss) == 1 and re.search(r"\bvf%d\(" % ss[0], n) and brow[0] and brow[0] != "~" and "@" not in brow[0] and n.count(",") + ("()" not in n) <= brow[0].count(",") + ("()" not in brow[0]):
+                # g6t1358: typeinfer's placeholder name; an overrider has the declaration of the slot it overrides.
+                # Not when this class reads more parameters: then the base's list is too short (drafts pass them: 0x00362740)
+                out.append("    %s  // slot %d (as the base declares it; read from this class's code: %s)\n" % (brow[0], ss[0], n[8:-1]))
+                continue
+            DETAIL[cls] = "slot %s: %s | base %s: %s" % (ss, n, use[0]["cls"], [bslots.get(s) for s in ss])
             return None, "slot_differs"
         pm = PAD.match(line)
         nm = member_name(line)
@@ -275,6 +285,7 @@ def plan_one(cls, info, hdrs, lay):
             continue
         off = doff.get(nm)
         if off is None:
+            DETAIL[cls] = line.strip()
             return None, "member_offset_unknown"
         reg = None
         for r in regions:
@@ -302,8 +313,9 @@ def plan_one(cls, info, hdrs, lay):
             continue
         if off in reg[2].get(nm, ()):
             continue
-        if reg[3].startswith("Unk_iface_") and off == reg[0] and VPTRM.match(line):
+        if off == reg[0] > 0 and VPTRM.match(line) and any(o == 0 and "vtable pointer" in t for o, d, t in lay[str(hdrs[reg[3]])][reg[3]][2]):
             continue   # g6t358: typeinfer's word at an interface's offset is that interface's vptr (ctor store)
+        DETAIL[cls] = "+0x%x %s in %s" % (off, line.strip(), reg[3])
         return None, "member_in_base"
     bases = ", ".join("public " + x["cls"] for x in use[extra:])
     new = text[:m.start()] + m.group(0)[:-1].rstrip() + (", " if extra else " : ") + bases + " {" + "".join(out) + text[b:]
@@ -317,6 +329,9 @@ def plan_one(cls, info, hdrs, lay):
         at = im[-1].end() if im else new.index("\n", new.index("#define")) + 1
         new = new[:at] + incs + new[at:]
     return (new, use), None
+
+
+DETAIL = {}     # class -> what the reason is about (g6t1358; plan --why prints it)
 
 
 PRIM_MARK = "// hierbase (g6t925): primary base known only from RTTI"
@@ -789,6 +804,8 @@ def main():
             plans[c] = p
         else:
             st[why] += 1
+            if "--why" in sys.argv:
+                print("  no %s %s  %s  bases %s" % (c, why, DETAIL.get(c, ""), ["+%x %s" % (x["off"], x["cls"] or x.get("rtti") or x) for x in g[c]["bases"]]))
     print("plan:", dict(st.most_common()))
     log_time("hierbase_plan", time.time() - t0, len(plans))
     if mode != "apply":

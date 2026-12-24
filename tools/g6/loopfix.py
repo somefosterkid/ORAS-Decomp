@@ -833,10 +833,11 @@ def ptr_rows(out_file):
     import json
     import time
     import bestof
+    import workscope
     t0 = time.time()
     rows, n = [], 0
     for w, r in sorted(bestof.table().items()):
-        if r.get("status") != "differ":
+        if r.get("status") != "differ" or not workscope.worth_work(w):     # g6t1537
             continue
         n += 1
         try:

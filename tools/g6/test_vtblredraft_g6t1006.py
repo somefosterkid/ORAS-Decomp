@@ -1,8 +1,5 @@
 """g6t1006: bestof refuses any offer whose text stores a vtable by hand (honest.py 'vtable', g6t1003), and an honest
 compiling draft replaces a kept hand-vtable row (honest_over_vtable). Runner: python3 tools/g6/test_vtblredraft_g6t1006.py"""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import importlib.util
 import sys
 import tempfile
@@ -41,7 +38,7 @@ def test_trick_flagged():
 
 def test_honest_over_vtable():
     fake()
-    with tempfile.TemporaryDirectory(dir=f"{_G6_ROOT}/tmp" if Path(f"{_G6_ROOT}/tmp").is_dir() else None) as d:
+    with tempfile.TemporaryDirectory() as d:
         bad, good = Path(d) / "bad.cpp", Path(d) / "good.cpp"
         bad.write_text(POOL, encoding="utf-8")
         good.write_text(CTOR, encoding="utf-8")
@@ -57,6 +54,8 @@ def test_honest_over_vtable():
         assert not bestof.honest_over_vtable(old_bad, "error", "40")
         assert not bestof.honest_over_vtable(old_good, "differ", "1")     # honest kept row: normal rules
         assert not bestof.honest_over_vtable(None, "differ", "1")
+        assert bestof.honest_over_vtable(old_bad, "differ", "7", CTOR)
+        assert not bestof.honest_over_vtable(old_bad, "differ", "7", POOL)     # g6t1197: a trick draft over a trick draft: normal rules
 
 
 def test_judged_version_names():

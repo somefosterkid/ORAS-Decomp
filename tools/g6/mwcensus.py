@@ -11,6 +11,7 @@ import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the d
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import os as _ws_os, sys as _ws_sys; _ws_sys.path.insert(0, _ws_os.path.dirname(_ws_os.path.abspath(__file__))); from workscope import WORK_CLASSES  # g6t800: one work-scope rule (game + lib-nw)
+import ramdir
 import argparse
 import csv
 import json
@@ -46,7 +47,7 @@ def run(rs, njobs, chunk=40):
             continue
         jobs.append({"id": i, "where": r["where"], "text": text})
     res = {}
-    with tempfile.TemporaryDirectory(dir=str(G6 / "tmp")) as td:
+    with tempfile.TemporaryDirectory(dir=ramdir.tmp()) as td:
         todo = []
         for v in ("as-rev2", "or-rev2"):
             for c in range(0, len(jobs), chunk):

@@ -46,6 +46,7 @@ sys.path.insert(0, str(HERE))
 import levers
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
+import closeness
 os.environ.setdefault("MATCH_VERSION", "as-rev2")
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 CACHE = G6 / "cache" / "nearfix_scan.pkl"
@@ -60,7 +61,7 @@ def tsv(p):
 
 def near_rows(maxd):
     from closeness import canon
-    seen = json.load(open(G6 / "farm" / "closeness_seen_words2.json"))
+    seen = closeness.load_seen()
     matched = set()
     for v in ("as-rev2", "or-rev2"):
         matched |= {canon(r["where"]) for r in csv.DictReader(open(ROOT / "config" / v / "matched.csv"))}

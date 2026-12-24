@@ -19,6 +19,15 @@ OLD = """void f(S *p, int v)
 
 
 class StoreOffsets(unittest.TestCase):
+    def setUp(self):
+        # g6t2478: not the real include tree (a landed "u32 unk_18[10]" anywhere makes the name wide everywhere)
+        meaning._WIDEPADS = set()
+
+    def test_wide_pad_refused(self):
+        meaning._WIDEPADS = {"unk_18"}
+        old = OLD.replace("int v", "int w").replace("= v", "= w").replace(")v", ")w")     # compare caches by text
+        self.assertEqual(meaning.compare(old, old.replace("p->unk_18 + 8", "p->unk_20"), None)[0], "differ")
+
     def cmp(self, new):
         return meaning.compare(OLD, new, None)
 

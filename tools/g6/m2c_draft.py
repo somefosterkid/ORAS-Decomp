@@ -21,6 +21,7 @@ import collections
 import os as _ws_os, sys as _ws_sys; _ws_sys.path.insert(0, _ws_os.path.dirname(_ws_os.path.abspath(__file__))); from workscope import WORK_CLASSES  # g6t800: one work-scope rule (game + lib-nw)
 import argparse
 import contextlib
+import functools
 import hashlib
 import io
 import json
@@ -34,6 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 os.environ.setdefault("MATCH_VERSION", "as-rev2")
 import autoport
 import draftrules
@@ -54,6 +56,7 @@ CTX_GB = float(os.environ.get("M2C_CTX_GB", "1.8"))     # RSS of a context worke
 WORK = G6 / "farm" / "m2c_drafts"
 KEEP = G6 / "farm" / "attempts" / "m2c"
 M2C = f"{_G6_ROOT}/ref/m2c"
+PASS_VERSION = 2     # passrecord.py "m2cgoto": raise only when the +go drafts can differ for the same row
 GOTOS = os.environ.get("M2C_GOTOS", "0") != "0"     # g6t804: the +go (address-order goto) variants
 
 CTXU8 = os.environ.get("G6_CTXU8", "1") != "0"     # g6t874: unknown pointer members as u8 * in the m2c types context
@@ -75,8 +78,12 @@ PRE_C = ("typedef unsigned char u8; typedef signed char s8; typedef unsigned sho
          "typedef float f32; typedef double f64;\n")
 
 
+LOG_SUM = {}        # step -> seconds (summed over the worker processes of one run)
+
+
 def log(step, t0, n, note=""):
     timing.log("m2c_draft_" + step, time.time() - t0, 0, n, note)
+    LOG_SUM[step] = LOG_SUM.get(step, 0.0) + time.time() - t0
     print("%-8s %7.1f s  %s %s" % (step, time.time() - t0, n, note), flush=True)
 
 
@@ -166,7 +173,9 @@ def layouts():
         import json
         heads = ghidra_types.headers()
         key = hashlib.sha1(b"m2c1" + b"".join(p.read_bytes() for p in heads)).hexdigest()
-        p = CDIR / "layouts.json"
+        import ledger as ledgers
+        import ramdir
+        p = ramdir.cache(CDIR.parent / ("m2c_layouts_%s.json" % key[:12]))      # g6t1423: one per header state, in RAM: trees with other headers rewrote one 3.3 MB file in turn
         try:
             c = json.loads(p.read_text())
             if c["key"] == key:
@@ -176,7 +185,7 @@ def layouts():
             pass
         _lay = {k: v for k, v in ghidra_types.parse(ghidra_types.dump(heads)).items() if v[0]}
         CDIR.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps({"key": key, "lay": _lay}))
+        ledgers.atomic(p, json.dumps({"key": key, "lay": _lay}).encode())
     return _lay
 
 
@@ -216,7 +225,8 @@ def write_types():
     for g in sorted(ts):
         visit(g)
     text = PRE_C + "".join("typedef struct %s %s;\n" % (g, g) for g in sorted(ts)) + "".join(ts[g][1] for g in order)
-    return _write(CDIR / "types.c", text)
+    import ramdir
+    return _write(ramdir.cache(CDIR / "types.c"), text)      # g6t1452: 3.8 MB, rewritten whenever a tree with other headers drafts
 
 
 def _write(p, text):
@@ -359,6 +369,7 @@ def layoutunify():
     return _LU["d"]
 
 
+@functools.lru_cache(maxsize=None)     # g6t1778: protos() asks once per program and context (read only)
 def this_all():
     """vtable owners / ctors (ghidra_types.this_classes) over layoutunify's parameter-0 classes."""
     return {**layoutunify()[0], **ghidra_types.this_classes()}
@@ -414,9 +425,11 @@ def protos(mod, names, mode="full"):
         pc = _paramcount().get(_pckey(mod, start))      # g6t141: g6t134's parameter count (unused ones too)
         pstk = pc.get("stk", 0) if pc and pc["src"] == "call" else 0     # g6t1025: paramcount's game stack words
         pcn = pc["count"] + (_abipieces().receiver(_pckey(mod, start)) if pc and pc["src"] == "matched" else 0) if pc else 0
-        if pc and not var and pc["src"] in ("matched", "call", "home") and pcn - pstk > len(ps):
+        if pc and not var and (pc["src"] in ("matched", "call", "home") or pc.get("ev")) and pcn - pstk > len(ps):
             # g6t1037: + the implicit this a matched head's count leaves out (abipieces.json receiver, DWARF evidence)
             ps = ps + ["s32"] * (pcn - pstk - len(ps))
+        if pc and not var and pc.get("ev") and pc["count"] < len(ps) and not any("f32" in x for x in ps):
+            ps = ps[:pc["count"]]       # sigcheck.tsv: the words above are dead at a call site
         if (pc and not var and pc["src"] == "call" and pc.get("sites", 0) >= 2 and 0 < pc["count"] < len(ps)
                 and os.environ.get("G6_TRIMPS", "1") != "0"):
             # g6t525: Ghidra's signature is longer than every call site sets AND the callee reads (paramcount: count =
@@ -481,6 +494,10 @@ def protos(mod, names, mode="full"):
         # g6t894: the none context + ONLY the callees whose prototype carries game float evidence (protofuse: f32
         # parameters / float return); m2c's own inference passes no s registers, so their calls lose the vmovs
         out = {k: v for k, v in out.items() if FLTWORD.search(v)}
+    # g6t1727: the empty check call takes three zeros in the game (mov r2,#0; mov r1,r2; mov r0,r2); without a prototype
+    # m2c drops the trailing ones and the draft misses that set-up
+    if "sub_00126174" in names.values():
+        out["sub_00126174"] = "s32 sub_00126174(s32, s32, s32);"
     return out
 
 
@@ -724,6 +741,9 @@ VPUSH = re.compile(r"^\tvpush \{[ds]\d+(?:, [ds]\d+)*\}$")
 SUBSP = re.compile(r"^\tsub sp, sp, #(0x[0-9a-fA-F]+|\d+)$")
 
 
+HOISTABLE = re.compile(r"^\t(?:mov|mvn|movw|movt|ldr|add|sub|rsb|and|orr|eor|bic|lsl|lsr|asr)s? r(?:\d|1[0-2]), ")
+
+
 def homes_late(lines, i):
     """g6t1009: homes() stores the argument registers right after the push, but a vpush {d8..} and/or a second
     sub sp that follow move sp again, so m2c (which names slots by the final sp) saw the home slots as sp0..sp8 and
@@ -731,6 +751,13 @@ def homes_late(lines, i):
     Returns (prologue lines, number of asm lines consumed, home base offset) with the stores moved after the last sp
     move at the final-sp offsets base + 4i, or None when no vpush / sub sp follows."""
     extra, n, j = [], 0, i
+    # g6t1139: armcc schedules plain register setup (mov r2, #2; ldr r3, =k) between the push and the vpush (60 far
+    # rows / 9.2k aligned read their homed arguments as uninitialised spNN). Those lines do not touch sp and are no
+    # branch, so the sp moves are hoisted above them and they follow the home stores (which still see r0-r3 intact).
+    between = []
+    while j < len(lines) and len(between) < 8 and HOISTABLE.match(lines[j]) and "sp" not in lines[j]:
+        between.append(lines[j])
+        j += 1
     while j < len(lines) and (VPUSH.match(lines[j]) or SUBSP.match(lines[j])):
         v = VPUSH.match(lines[j])
         if v:
@@ -740,7 +767,7 @@ def homes_late(lines, i):
             n += int(SUBSP.match(lines[j]).group(1), 0)
         extra.append(lines[j])
         j += 1
-    return (extra, j - i, n) if extra else None
+    return (extra, j - i, n, between) if extra else None
 
 
 def home_base(asm):
@@ -765,23 +792,23 @@ def home_params(c, base=0):
     """g6t290: m2c's copy of a parameter into its home slot (spN = argI; with N = 4 I) read back as the parameter
     itself: &spN becomes &argI (C++ takes the parameter's address; armcc keeps it in the same home slot)
     g6t1009: base = the home slots' final-sp offset when a vpush / second sub sp follows the push (homes_late)"""
-    for m in list(re.finditer(r"(?m)^\s*sp([0-9A-F]+) = (arg[0-3]|this|self);\s*$", c)):
+    for m in list(re.finditer(r"(?m)^\s*((?:unk)?sp([0-9A-F]+)) = (arg[0-3]|this|self);\s*$", c)):
         # g6t1009: m2c names a method's r0 'this' (EC28: sp178 = this): the slot of arg0 too, unless its address
         # is taken (&this is not C++)
-        n, nm = int(m.group(1), 16), m.group(2)
+        slot, n, nm = m.group(1), int(m.group(2), 16), m.group(3)
         i = int(nm[3]) if nm.startswith("arg") else 0
-        if not nm.startswith("arg") and re.search(r"&\s*sp%s\b" % m.group(1), c):
+        if not nm.startswith("arg") and re.search(r"&\s*%s\b" % slot, c):
             continue
-        uses = [u.start() for u in re.finditer(r"\bsp%s\b" % m.group(1), c)]
-        decl = re.search(r"(?m)^[ \t]*[\w \*]+\bsp%s;" % m.group(1), c)     # g6t911: pointer slots too
+        uses = [u.start() for u in re.finditer(r"\b%s\b" % slot, c)]
+        decl = re.search(r"(?m)^[ \t]*[\w \*]+\b%s;" % slot, c)     # g6t911: pointer slots too
         at = c.find(m.group(0))     # g6t1009: m.start() is stale once an earlier home was rewritten (arg1/arg2 kept)
         if at < 0 or n != base + 4 * i or [u for u in uses if u < at and not (decl and decl.start() <= u < decl.end())]:
             continue        # not the slot of argI, or read before the store
         c = c.replace(m.group(0), "", 1)
         # g6t911: the declaration may be a pointer and carry m2c's "/* compiler-managed */" comment; left in place it
         # became a second declaration of argI (#101 "arg1" has already been declared: 11 of 300 sampled drafts)
-        c = re.sub(r"(?m)^[ \t]*[\w \*]+\bsp%s;[ \t]*(?:/\*[^\n]*\*/)?[ \t]*\n" % m.group(1), "", c, count=1)
-        c = re.sub(r"\bsp%s\b" % m.group(1), nm, c)
+        c = re.sub(r"(?m)^[ \t]*[\w \*]+\b%s;[ \t]*(?:/\*[^\n]*\*/)?[ \t]*\n" % slot, "", c, count=1)
+        c = re.sub(r"\b%s\b" % slot, nm, c)
     return c
 
 
@@ -884,10 +911,10 @@ def lower(asm):
             if h:
                 late = homes_late(lines, k + 1) if os.environ.get("G6_HOMELATE", "1") != "0" else None
                 if late:
-                    extra, skip, base = late
+                    extra, skip, base, between = late
                     nst = len(h) - 1 - (1 if h[0].startswith("\tpush") else 0)
                     out += h[:len(h) - nst] + extra + ["\tstr %s, [sp, #%d]" % (s.split()[1].rstrip(","), base + 4 * q)
-                                                       for q, s in enumerate(h[len(h) - nst:])]
+                                                       for q, s in enumerate(h[len(h) - nst:])] + between
                 else:
                     out += h
                 continue
@@ -1256,6 +1283,18 @@ def goto_late(text, rounds=200):
         if not hit:
             break
     return "\n".join(lines)
+
+
+CHAIN = re.compile(r"\(\((\w+) - (0x[0-9A-Fa-f]+|\d+)\) - (0x[0-9A-Fa-f]+|\d+)\) (==|!=) 0\b")
+
+
+def fold_chain(text):
+    """g6t1357 (g6t1342): m2c writes 'id == 0x17E' as '((x - 0x100) - 0x7E) == 0'; armcc then pools the second constant"""
+    def one(m):
+        if re.search(r"\*\s*%s\s*[;=,)]" % m.group(1), text):      # a pointer local: '!= 0x12D' would not compile
+            return m.group(0)
+        return "%s %s 0x%X" % (m.group(1), m.group(4), int(m.group(2), 0) + int(m.group(3), 0))
+    return CHAIN.sub(one, text)
 
 
 def goto_structure(src, diamonds=False):
@@ -2031,6 +2070,103 @@ def word24(c):
     return WORD24.sub(lambda m: "%s%s32%s" % (m.group(1), m.group(2), m.group(3)), c)
 
 
+_WIDE = re.compile(r"/ (0x[0-9A-Fa-f]{9,}|[0-9]{10,})(?:U?L{0,2})(?![\w.])")
+
+
+def _operand(text, end):
+    """start of the primary expression that ends at text[end] (a parenthesized group or a name / member chain), or -1"""
+    i = end
+    while i > 0:
+        c = text[i - 1]
+        if c in ")]":
+            depth = 0
+            while i > 0:
+                i -= 1
+                depth += (text[i] in ")]") - (text[i] in "([")
+                if not depth:
+                    break
+            if depth:
+                return -1
+        elif c.isalnum() or c in "_.":
+            i -= 1
+        elif text[i - 2:i] == "->":
+            i -= 2
+        else:
+            break
+    return i if i < end else -1
+
+
+_MULHI = re.compile(r"\(\(u32\) MULTU_HI\(([^,;]+), (0x[0-9A-Fa-f]+|\d+)\) >> (\d+)\)")
+
+
+def udiv_magic(text):
+    """g6t1517: MULTU_HI(x, M) >> s that m2c left (a cast or an umlal in the way) is x / d when M is the rounded-up
+    2^(32+s) / d armcc uses"""
+    def one(m):
+        x, mul, s = m.group(1), int(m.group(2), 0), int(m.group(3))
+        top = 1 << (32 + s)
+        d = round(top / mul) if mul else 0
+        return "((u32) (%s) / %d)" % (x, d) if d > 2 and s < 32 and (top + d - 1) // d == mul else m.group(0)
+    return _MULHI.sub(one, text)
+
+
+def sdiv32(text):
+    """g6t1517: m2c reads the sign correction of a signed 32-bit magic divide, q - (x >> 31), as x / K - x / H with H over
+    32 bits: armcc then calls the 64-bit division helper.  (x / K) - (x / H) is (s32) x / K, (x / H) - (x / K) is
+    (s32) x / -K, a lone x / H is the sign x >> 31.  A dividend that is itself 64-bit stays."""
+    pos = 0
+    while True:
+        m = _WIDE.search(text, pos)
+        if not m:
+            return text
+        pos = m.end()
+        a = _operand(text, m.start() - 1)
+        if a < 0 or int(m.group(1), 0) <= 0xFFFFFFFF:
+            continue
+        while True:                                           # casts bind tighter than the divide
+            c = re.search(r"\((?:[su](?:8|16|32|64)|f32|[\w ]+ \*+)\) $", text[:a])
+            if not c:
+                break
+            a = c.start()
+        x = text[a:m.start() - 1]
+        if re.search(r"\b[su]64\b", x):
+            continue
+        start, end, new = a, m.end(), None
+        if text[a - 1:a] == "(" and text[end:end + 1] == ")":
+            start, end = a - 1, end + 1
+            tail = " / " + m.group(1)
+            left = re.compile(re.escape("(%s / " % x) + r"(0x[0-9A-Fa-f]+|\d+)\) - $")
+            right = re.compile(re.escape(" - (%s / " % x) + r"(0x[0-9A-Fa-f]+|\d+)\)")
+            l, r = left.search(text[:start]), right.match(text, end)
+            s = x if x.startswith("(") else "(%s)" % x
+            if l and int(l.group(1), 0) <= 0xFFFFFFFF:
+                start, new = l.start(), "((s32) %s / %s)" % (s, l.group(1))
+            elif r and int(r.group(1), 0) <= 0xFFFFFFFF:
+                end, new = r.end(), "((s32) %s / -%s)" % (s, r.group(1))
+        if new is None:
+            s = x if x.startswith("(") else "(%s)" % x
+            new = "((s32) %s >> 31)" % s
+            if start == a:
+                end = m.end()
+        text = text[:start] + new + text[end:]
+        pos = 0
+
+
+def byte_s32(src):
+    """g6t1517: a u8 local that only ever holds a loaded byte but is ordered or shifted: the game may hold it as an int
+    (bge / asr where u8 gives bhs / lsr).  Judged as a twin of the draft, never instead of it."""
+    out = src
+    for v in re.findall(r"(?m)^    u8 ((?:var|temp)_\w+);$", src):
+        sets = re.findall(r"(?<![\w.>])%s = ([^;]*);" % v, src)
+        if not sets or not all(re.search(r"->|\bM2C_FIELD\(|^\*|\]$|^\d{1,2}$", r) for r in sets):
+            continue
+        if re.search(r"(\+\+|--|&)%s\b|\b%s\s*(\+\+|--|[-+*/|&^]=|<<=|>>=)" % (v, v), src):
+            continue
+        if re.search(r"(?<![\w.>])%s\)* *(<=|>=|<(?!<)|>>|>(?!>))" % v, src):
+            out = re.sub(r"(?m)^    u8 %s;$" % v, "    s32 %s;" % v, out)
+    return out
+
+
 def cxx(out, name, protos_of, asm=None):
     """C++ source of m2c's C, or (None, reason)."""
     # g6t477: a typed context spells the vtable load X->__vptr; the untyped spelling is the raw word at offset 0
@@ -2142,6 +2278,16 @@ def cxx(out, name, protos_of, asm=None):
         try:
             import stackobj
             text = stackobj.apply(text, module=(re.match(r"(?:sub|FUN|f)_(\w+?)_[0-9A-Fa-f]{6,8}$", name) or [None, None])[1])
+        except Exception:
+            pass
+    if os.environ.get("G6_UNDEFHOME") != "0" and re.search(r"\bsp[0-9A-F]+;", text):
+        # g6t1161: a stack word the draft reads and never writes, in the slot of an argument register pushed at entry,
+        # is that parameter (home_params misses slots read under another name); before this the draft read garbage
+        try:
+            import undeflocal
+            ins = [re.sub(r"\s+", " ", l.split("@")[0].strip()) for l in (asm if isinstance(asm, str) else "\n".join(asm)).splitlines()]
+            ins = [l for l in ins if l and not l.startswith(".") and not l.endswith(":")]
+            text = undeflocal.fix_home(text, undeflocal.homes(ins)[0], undeflocal.undefined(text))
         except Exception:
             pass
     return text, None
@@ -2332,60 +2478,41 @@ def pick(a, queue, funcs):
 SDK = re.compile(r"_ZN\d*(nn|nnsh|gl)|_ZN2nn|_ZN3nn|^svc|^nn_|^_Z\d*nn")
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=300)
-    ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--min", type=int, default=12)
-    ap.add_argument("--max", type=int, default=1 << 20, help="body bytes (g6t468: no upper bound; m2c runs <= 1 s and ~50 MB on 800 B..16 KB bodies, limits M2C_TIMEOUT/M2C_AS_GB per function)")
-    ap.add_argument("--all", action="store_true", help="every unmatched game-scope queue function of min..max bytes")
-    ap.add_argument("--where", help="WHERE, or @FILE (one WHERE per line, or a JSON [[module, start], ...])")
-    ap.add_argument("--where-file", dest="where_file", help="alias of --where @FILE (g6t136)")
-    ap.add_argument("--jobs", type=int, default=__import__("poolsize").workers(300), help="m2c, judge and REGS-ONLY workers (nproc, memory-sized: poolsize.py)")
-    ap.add_argument("--show", action="store_true", help="print asm, m2c output, C++ and verdict (with --where)")
-    ap.add_argument("--errors", type=int, default=0, help="print the first N compile errors")
-    ap.add_argument("--err-grep", help="only errors whose class has this text")
-    ap.add_argument("--ctx", choices=("best", "full", "this", "types", "none", "stk", "flt"), default="best",
-                    help="context m2c gets: best = none for all and this for this-functions, the better draft kept / "
-                         "types + every Ghidra prototype / types + this-function prototypes / types only / nothing")
-    ap.add_argument("--commit", help="MATCHes (no M2C_ macro left, port-clean) into src/<Module>/m2c/ of worktree BRANCH")
-    ap.add_argument("--no-typefix", dest="typefix", action="store_false", help="keep M2C_FIELD spellings (not landable)")
-    ap.add_argument("--pending-out", dest="pending_out", help="write the WHEREs whose m2c output is not cached (asm or context slice changed) and stop (redraft_changed.py)")
-    ap.add_argument("--near", action="store_true", help="append near misses (<= 8 words) to farm/nearmiss.tsv")
-    ap.add_argument("--learn-dump", dest="learn_dump", help="g6t842 draftlearn: draft the --where rows even when they are MATCHED (not in the queue), write every judged variant + DIR/index.tsv (where, mode, status, words, file) and stop: no quirks, no bestof offer")
-    ap.add_argument("--no-rules", dest="rules", action="store_false",
-                    help="leave the asm as it is (no config/g6/rules: idiom-7 nops stay nops)")
-    ap.add_argument("--gotos", action="store_true",
-                    help="also draft the +go variants (m2c --gotos-only: blocks in game address order; same as M2C_GOTOS=1)")
-    a = ap.parse_args()
-    if a.where_file:
-        a.where = "@" + a.where_file
-    if a.gotos:
-        global GOTOS
-        GOTOS = True
-    t0 = time.time()
-    queue = ghidra_run.queue_rows()
-    funcs = ghidra_run.functions()
-    picked = pick(a, queue, funcs)
-    if a.learn_dump:        # g6t842: matched functions have no queue row; a synthetic one carries where + body
-        for m_, rs_ in funcs.items():
-            for r_ in rs_:
-                k_ = (m_, int(r_["start"], 16))
-                if r_["main"] and k_ not in queue:
-                    queue[k_] = {"where": "%s:0x%08X" % (m_, int(r_["main"], 16)), "body": r_["body"]}
-    if a.all:
-        picked = [k for k in picked if k in game_scope(queue)]
-    rows = {(m, int(r["start"], 16)): r for m, rs in funcs.items() for r in rs}
-    tpath, thash = write_types()
-    modes = ["none", "this"] + (["stk"] if STACKARGS else []) + (["flt"] if FLTCTX else []) if a.ctx == "best" else [a.ctx]
-    this = this_all()
-    lay = layouts()
-    names, prot, ctxs, why, todo, ctx_files = {}, {}, {}, {}, [], {}
-    stat = {}       # g6t440: the best m2c status per picked function (M2C_STATUS_TSV; m2c_cover.py)
+def shared_tables(a, queue, funcs):
+    """the tables every row reads, made once (before the fork when worker processes draft)."""
+    sh = argparse.Namespace(queue=queue, funcs=funcs)
+    sh.rows = {(m, int(r["start"], 16)): r for m, rs in funcs.items() for r in rs}
+    sh.tpath, sh.thash = write_types()
+    sh.modes = ["none", "this"] + (["stk"] if STACKARGS else []) + (["flt"] if FLTCTX else []) if a.ctx == "best" else [a.ctx]
+    sh.this = this_all()
+    sh.lay = layouts()
+    sh.names, sh.prot, sh.ctxs, sh.ctx_files = {}, {}, {}, {}
+    sh.work = None
+    return sh
+
+
+def mod_ctx(sh, base, mod):
+    """the context files of one program and context kind, made once"""
+    if (base, mod) not in sh.ctxs:
+        sh.prot[base, mod] = protos(mod, sh.names[mod], base) if base in ("full", "this", "stk", "flt") else {}
+        sh.ctxs[base, mod] = _write(CDIR / "protos" / ("%s_%s.c" % (base, mod)),
+                                    "".join(p + "\n" for p in sorted(sh.prot[base, mod].values())))
+        sh.ctx_files[base, mod] = {"none": [], "types": [sh.tpath]}.get(base, [sh.tpath, sh.ctxs[base, mod][0]])
+
+
+def mod_names(sh, mod):
+    if mod not in sh.names:
+        sh.names[mod] = {int(v, 16): k for k, v in autoport.names_of(mod).items()}
+    return sh.names[mod]
+
+
+def prep_rows(a, picked, sh):
+    """asm, context slice and m2c key of every variant of the picked rows."""
+    queue, rows, tpath, thash, modes, this, lay = sh.queue, sh.rows, sh.tpath, sh.thash, sh.modes, sh.this, sh.lay
+    prot, ctxs, ctx_files = sh.prot, sh.ctxs, sh.ctx_files
+    why, todo, stat = {}, [], {}
     for mod, start in picked:
-        if mod not in names:
-            names[mod] = {int(v, 16): k for k, v in autoport.names_of(mod).items()}
-        nm = names[mod]
+        nm = mod_names(sh, mod)
         name = nm.get(start)
         if not name or SDK.search(name):
             why["sdk/unnamed"] = why.get("sdk/unnamed", 0) + 1
@@ -2419,11 +2546,7 @@ def main():
                     and not (TYPEDGLOB and typed_globals(mod, nm) & set(re.findall(r"\bdata_\w+", asm))):
                 continue        # g6t485: a function that reads a typed global (header extern) gets the typed context too
             base = mode.split("+")[0]
-            if (base, mod) not in ctxs:
-                prot[base, mod] = protos(mod, nm, base) if base in ("full", "this", "stk", "flt") else {}
-                ctxs[base, mod] = _write(CDIR / "protos" / ("%s_%s.c" % (base, mod)),
-                                         "".join(p + "\n" for p in sorted(prot[base, mod].values())))
-                ctx_files[base, mod] = {"none": [], "types": [tpath]}.get(base, [tpath, ctxs[base, mod][0]])
+            mod_ctx(sh, base, mod)
             for d in (prot, ctxs, ctx_files):
                 d[mode, mod] = d[base, mod]
             if base in ("full", "this", "stk", "flt"):    # g6t98: only the context this function can see (its own + callees'
@@ -2436,6 +2559,7 @@ def main():
             ver = "m2c2" + (m2c_arm.VERSION if m2c_arm.ON and m2c_arm.TOUCH.search(asm) else "") + (m2c_arm.VTHIS_VER if m2c_arm.ON and m2c_arm.VTHIS_RE.search(asm) else "") + (m2c_arm.ARGCOUNT_VER if m2c_arm.ON and m2c_arm.ARGCOUNT_RE.search(asm) else "") + (m2c_arm.CARRY_VER if m2c_arm.ON and m2c_arm.CARRY.search(asm) else "") + (m2c_arm.XT_VER if m2c_arm.ON and m2c_arm.XT.search(asm) else "") + (m2c_arm.DEREFW_VER if m2c_arm.ON and m2c_arm.DEREFW_RE.search(asm) else "")
             ver += m2c_arm.MAC64_VER if m2c_arm.ON and m2c_arm.MAC64_RE.search(asm) else ""      # g6t1009
             ver += m2c_arm.FCC_VER if m2c_arm.ON and m2c_arm.FCC_RE.search(asm) else ""      # g6t1018
+            ver += m2c_arm.MLAL_VER if m2c_arm.ON and m2c_arm.MLAL_RE.search(asm) else ""      # g6t1517
             go = mode.endswith("+go")
             key = hashlib.sha1(("%s\0%s\0%s" % (ver + ("go" if go else ""), asm, ckey)).encode()).hexdigest()
             cf = ctx_files[mode, mod]
@@ -2444,13 +2568,22 @@ def main():
             if go:
                 cf = list(cf) + ["--gotos-only"]
             todo.append((mod, start, name, asm, key, mode, cf))
+    return todo, why, stat
+
+
+def draft_rows(a, picked, sh):
+    """draft, judge and rank the picked rows: (best, why, stat, errs, drafts judged, {path: aligned}); None when a
+    census/dump option ended the run early. One call for all rows, or one per chunk in a worker process."""
+    t0 = time.time()
+    queue, rows, this, prot = sh.queue, sh.rows, sh.this, sh.prot
+    todo, why, stat = prep_rows(a, picked, sh)
     log("prep", t0, len(todo), "picked %d" % len(picked))
     if a.pending_out:       # g6t626: redraft-pending = the rows whose m2c key (asm + the context slice they see) has no cached output
         pend = sorted({match.canon_where(queue[(mod, start)]["where"]) for mod, start, name, asm, key, mode, cf in todo
                        if not cached_ok(CDIR / "out" / key[:2] / (key + ".c"))})
         Path(a.pending_out).write_text("".join(w + "\n" for w in pend))
         log("pending", t0, len(pend), "of %d drafts" % len(todo))
-        return
+        return None
     t1 = time.time()
     outs, ran = run_m2c([(k, asm, cf) for mod, start, name, asm, k, mode, cf in todo], a.jobs)
     log("m2c", t1, ran, "of %d (rest cached)" % len(todo))
@@ -2511,6 +2644,11 @@ def main():
             out = orphan_labels(out)
         elif "switch (" in out:
             out = orphan_untagged(out)      # g6t979: untagged labels outside the one switch (#121/#122)
+        out = fold_chain(out)
+        wide = udiv_magic(sdiv32(out)) if isinstance(out, str) else out
+        if wide != out:
+            print("sdiv32 %s %s" % (mod, name))
+            out = wide
         src, err = cxx(out, name, pfp.get(key, prot[mode, mod]), asm)
         if src is None:
             why[err] = why.get(err, 0) + 1
@@ -2535,14 +2673,20 @@ def main():
                 meta.append((mod, start, name, where, mode + "+st"))
         jobs.append((str(path), [(where, name)], src))
         meta.append((mod, start, name, where, mode))
+        if byte_s32(src) != src:
+            print("byte_s32 %s %s" % (mod, name))
+            jobs.append((str(path)[:-4] + "_b32.cpp", [(where, name)], byte_s32(src)))
+            meta.append((mod, start, name, where, mode + "+b32"))
     for mod, start, name, where, mode in meta:      # g6t440: reached C++ (judged below)
         status(stat, (mod, start), 5, "cxx_ok", "")
     if os.environ.get("M2C_STATUS_ONLY"):       # g6t440: the stage census without the judge (m2c output cached)
         write_status(stat, picked)
         log("total", t0, len(picked), "status only")
-        return
-    import rundir           # g6t98: a work dir per run, removed at exit (sources are kept in memory / KEEP)
-    work = rundir.make("m2c_drafts")
+        return None
+    if sh.work is None:
+        import rundir           # g6t98: a work dir per run, removed at exit (sources are kept in memory / KEEP)
+        sh.work = rundir.make("m2c_drafts", base=os.environ.get("M2C_WORK") or None)     # M2C_WORK=/dev/shm/...: candidates in RAM
+    work = sh.work
     jobs = [(str(work / Path(pth).name), items, src) for pth, items, src in jobs]
     res = match.check_parallel(jobs, workers=a.jobs) if jobs else []
     res = fix_errors(jobs, res, a.jobs)
@@ -2557,7 +2701,7 @@ def main():
                 (dd / (Path(job[0]).name + ".err")).write_text("\n".join(rr[1] or []))
                 nerr += 1
         log("errdump", t2, nerr, "error drafts dumped (errdump only)")
-        return
+        return None
     jobs, meta, res = quirk_pass(jobs, meta, res, a.jobs, work)
     if a.learn_dump:        # g6t842: the supervised pairs of draftlearn.py (draft text + verdict), nothing offered
         dd = Path(a.learn_dump)
@@ -2568,7 +2712,7 @@ def main():
                 (dd / fn_).write_text(job[2], encoding="utf-8")
                 fh.write("%s\t%s\t%s\t%s\t%s\n" % (mt[3], mt[4], rr[0][0][0], rr[0][0][1], fn_))
         log("learn_dump", t2, len(jobs), "variants -> %s" % dd)
-        return
+        return None
     # g6t796: a function's differ variants (contexts, +r7 removed calls, quirks) are ranked by aligned first (the
     # project's primary metric), words second. Words saturate on far rows (every word differs), so the first variant
     # won every tie and the +r7 draft with the game's removed assert calls was never offered (0x003CE2CC: aligned 54
@@ -2631,6 +2775,239 @@ def main():
         status(stat, k, rank[0] * 2, s, err_class(tricks) if s == "error" else str(diffs))
         if k not in best or rank < best[k][0]:
             best[k] = (rank, s, diffs, size, path, src, mt)
+    return best, why, stat, errs, len(jobs), {b[4]: al_of.get(b[4]) for b in best.values()}
+
+
+# ---------------------------------------------------------------- worker processes (g6t1778)
+WORKER_MB = 900         # private memory of one drafting worker with its m2c child (the tables are shared by the fork)
+_SHARED = None
+
+
+def _init_worker(procs):
+    import objcache
+    objcache.JOBS = max(1, min(4, 16 // procs, objcache.JOBS))     # at most 16 compiles at once over the workers
+
+
+def _run_chunk(job):
+    fn, a, part = job
+    out = io.StringIO()
+    LOG_SUM.clear()
+    with contextlib.redirect_stdout(out):
+        r = fn(a, part, _SHARED)
+    return r, dict(LOG_SUM), "".join(x for x in out.getvalue().splitlines(True) if x.startswith(("byte_s32", "sdiv32")) or "no function named" in x)
+
+
+def n_procs(a, n_rows):
+    want = a.procs if a.procs >= 0 else min(10, a.jobs)
+    if want < 2 or n_rows < 16 or a.show or a.errors or a.learn_dump or a.pending_out or any(
+            os.environ.get(v) for v in ("M2C_STATUS_ONLY", "M2C_ERRDUMP_ONLY", "M2C_VARIANTS_TSV", "M2C_WHYLOG")):
+        return 1
+    import poolsize
+    return poolsize.cap(want, WORKER_MB, n_rows // 8)
+
+
+def fan_out(fn, a, picked, sh, procs, size=0):
+    """fn(a, chunk, sh) over forked workers; results in the order of PICKED. The parent's tables are shared."""
+    global _SHARED
+    import gc
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+    size = size or max(1, min(12, len(picked) // (procs * 4) or 1))
+    for mod in dict.fromkeys(m for m, s in picked):
+        mod_names(sh, mod)
+        for base in sh.modes:
+            mod_ctx(sh, base, mod)
+    if sh.work is None:
+        import rundir
+        sh.work = rundir.make("m2c_drafts", base=os.environ.get("M2C_WORK") or None)
+    w = argparse.Namespace(**vars(a))
+    w.jobs = 1
+    _SHARED = sh
+    gc.freeze()
+    try:
+        with ProcessPoolExecutor(procs, mp_context=multiprocessing.get_context("fork"), initializer=_init_worker, initargs=(procs,)) as ex:
+            for r, secs, text in ex.map(_run_chunk, [(fn, w, picked[i:i + size]) for i in range(0, len(picked), size)]):
+                for k, v in secs.items():
+                    LOG_SUM[k] = LOG_SUM.get(k, 0.0) + v
+                sys.stdout.write(text)
+                yield r
+    finally:
+        gc.unfreeze()
+        _SHARED = None
+
+
+def draft_all(a, picked, sh):
+    procs = n_procs(a, len(picked))
+    if procs < 2:
+        return draft_rows(a, picked, sh)
+    t = time.time()
+    best, why, stat, errs, n, al = {}, {}, {}, {}, 0, {}
+    for b, wy, st, er, nj, al_ in fan_out(draft_rows, a, picked, sh, procs):
+        best.update(b)
+        stat.update(st)
+        al.update(al_)
+        n += nj
+        for d, x in ((why, wy), (errs, er)):
+            for k, v in x.items():
+                d[k] = d.get(k, 0) + v
+    print("steps (seconds summed over %d workers): %s" % (procs, " ".join("%s %.0f" % (k, v) for k, v in LOG_SUM.items() if k != "total")))
+    log("draft", t, len(picked), "%d worker processes" % procs)
+    return best, why, stat, errs, n, al
+
+
+# ---------------------------------------------------------------- redraft the rows whose inputs changed (g6t1778)
+REDRAFT = "m2credraft"      # passrecord.py tool name: one record per row and input hash
+
+
+def _hash_rows(a, part, sh):
+    todo, why, stat = prep_rows(a, part, sh)
+    keys, cached = {}, {}
+    for mod, start, name, asm, key, mode, cf in todo:
+        k = (mod, start)
+        keys.setdefault(k, []).append(key)
+        cached[k] = cached.get(k, True) and cached_ok(CDIR / "out" / key[:2] / (key + ".c"))
+    return {k: (hashlib.sha1("".join(sorted(v)).encode()).hexdigest(), cached[k]) for k, v in keys.items()}
+
+
+def best_now():
+    """{where: (aligned, status, diffs, size)} of best.tsv as it is on disk"""
+    d = {}
+    p = G6 / "cache" / "sweep" / "best.tsv"
+    lines = p.read_text(errors="replace").splitlines() if p.exists() else []
+    cols = lines[0].split("\t") if lines else []
+    for ln in lines[1:]:
+        r = dict(zip(cols, ln.split("\t")))
+        al = r.get("aligned", "")
+        d[r.get("where", "")] = (int(al) if al.isdigit() else None, r.get("status", ""), r.get("diffs", ""), r.get("size", ""))
+    return d
+
+
+def stale_rows(a, queue, funcs, sh):
+    """[(key, where, input hash)] of the unmatched work rows to redraft: recorded with other inputs (or an older
+    PASS_VERSION), or never recorded and some m2c output of its inputs is not cached."""
+    import passrecord
+    rows = [(m, int(r["start"], 16)) for m, rs in funcs.items() for r in rs]
+    scope = game_scope(queue)
+    picked = [k for k in rows if k in scope and k in queue]
+    procs = n_procs(a, len(picked))
+    got = {}
+    if procs < 2:
+        with contextlib.redirect_stdout(io.StringIO()):
+            got = _hash_rows(a, picked, sh)
+    else:
+        for part in fan_out(_hash_rows, a, picked, sh, procs, size=200):
+            got.update(part)
+    done, ver = passrecord.load(), passrecord.version(REDRAFT)
+    recorded = {k[0] for k in done if k[2] == REDRAFT}
+    out = []
+    for k in picked:
+        if k not in got:
+            continue
+        where, (h, cached) = match.canon_where(queue[k]["where"]), got[k]
+        if (where, h, REDRAFT, ver) in done:
+            continue
+        if where in recorded or not cached:
+            out.append((k, where, h))
+    return out, len(picked)
+
+
+def redraft(a, queue, funcs):
+    import passrecord
+    t0 = time.time()
+    if (G6 / "locks" / "bg.pause").exists():
+        print("redraft: locks/bg.pause is set and this hand-run redraft runs anyway (bg.pause stops background triggers only)")
+    sh = shared_tables(a, queue, funcs)
+    todo, total = stale_rows(a, queue, funcs, sh)
+    print("redraft: %d of %d unmatched work rows are stale (%.0f s)" % (len(todo), total, time.time() - t0), flush=True)
+    if a.count:
+        return
+    if a.limit:
+        todo = todo[:a.limit]
+    gain_all = closer_all = 0
+    for i in range(0, len(todo), a.batch):
+        t, part = time.time(), todo[i:i + a.batch]
+        before = best_now()
+        with contextlib.redirect_stdout(io.StringIO()):
+            best, why, stat, errs, njobs, al_of = draft_all(a, [k for k, w, h in part], sh)
+        vals = list(best.values())
+        rows_o = [(match.canon_where(mt[3]), s, diffs, size, src) for rank, s, diffs, size, path, src, mt in vals]
+        als = [al_of.get(v[4]) for v in vals]
+        als = [None if x in (None, -1) else x for x in als]
+        import bestof
+        bestof.offer([r + (x,) for r, x in zip(rows_o, als)], "m2c")
+        after = best_now()
+        g = [before[w][0] - after[w][0] for k, w, h in part
+             if w in before and w in after and None not in (before[w][0], after[w][0]) and after[w][0] < before[w][0]]
+        closer, gain = len(g), sum(g)
+        now = best_now()
+        passrecord.add([{"where": w, "key": h, "diffs": now.get(w, (0, "", "", ""))[2], "size": now.get(w, (0, "", "", ""))[3]}
+                        for k, w, h in part], REDRAFT)
+        closer_all, gain_all = closer_all + closer, gain_all + gain
+        log("redraft", t, len(part), "rows %d-%d of %d: closer %d gain %d" % (
+            i + 1, i + len(part), len(todo), closer, gain))
+    print("redraft: done, %d rows, closer %d, gain %d, %.0f s" % (len(todo), closer_all, gain_all, time.time() - t0))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=300)
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--min", type=int, default=12)
+    ap.add_argument("--max", type=int, default=1 << 20, help="body bytes (g6t468: no upper bound; m2c runs <= 1 s and ~50 MB on 800 B..16 KB bodies, limits M2C_TIMEOUT/M2C_AS_GB per function)")
+    ap.add_argument("--all", action="store_true", help="every unmatched game-scope queue function of min..max bytes")
+    ap.add_argument("--where", help="WHERE, or @FILE (one WHERE per line, or a JSON [[module, start], ...])")
+    ap.add_argument("--where-file", dest="where_file", help="alias of --where @FILE (g6t136)")
+    ap.add_argument("--jobs", type=int, default=__import__("poolsize").workers(300), help="m2c, judge and REGS-ONLY workers (nproc, memory-sized: poolsize.py)")
+    ap.add_argument("--show", action="store_true", help="print asm, m2c output, C++ and verdict (with --where)")
+    ap.add_argument("--errors", type=int, default=0, help="print the first N compile errors")
+    ap.add_argument("--err-grep", help="only errors whose class has this text")
+    ap.add_argument("--ctx", choices=("best", "full", "this", "types", "none", "stk", "flt"), default="best",
+                    help="context m2c gets: best = none for all and this for this-functions, the better draft kept / "
+                         "types + every Ghidra prototype / types + this-function prototypes / types only / nothing")
+    ap.add_argument("--commit", help="MATCHes (no M2C_ macro left, port-clean) into src/<Module>/m2c/ of worktree BRANCH")
+    ap.add_argument("--no-typefix", dest="typefix", action="store_false", help="keep M2C_FIELD spellings (not landable)")
+    ap.add_argument("--pending-out", dest="pending_out", help="write the WHEREs whose m2c output is not cached (asm or context slice changed) and stop (redraft_changed.py)")
+    ap.add_argument("--near", action="store_true", help="append near misses (<= 8 words) to farm/nearmiss.tsv")
+    ap.add_argument("--learn-dump", dest="learn_dump", help="g6t842 draftlearn: draft the --where rows even when they are MATCHED (not in the queue), write every judged variant + DIR/index.tsv (where, mode, status, words, file) and stop: no quirks, no bestof offer")
+    ap.add_argument("--no-rules", dest="rules", action="store_false",
+                    help="leave the asm as it is (no config/g6/rules: idiom-7 nops stay nops)")
+    ap.add_argument("--gotos", action="store_true",
+                    help="also draft the +go variants (m2c --gotos-only: blocks in game address order; same as M2C_GOTOS=1)")
+    ap.add_argument("--procs", type=int, default=-1, help="g6t1778: drafting worker processes (tables loaded once, then forked); -1 = up to 10 by free memory, 0/1 = one process")
+    ap.add_argument("cmd", nargs="?", choices=("redraft",), help="redraft: draft the rows whose inputs changed (--changed)")
+    ap.add_argument("--changed", action="store_true", help="redraft: every unmatched work row whose drafter inputs changed since its last redraft")
+    ap.add_argument("--limit", type=int, default=0, help="redraft: at most N rows")
+    ap.add_argument("--batch", type=int, default=200, help="redraft: rows per offer batch")
+    ap.add_argument("--count", action="store_true", help="redraft: print how many rows are stale and stop")
+    a = ap.parse_args()
+    if a.cmd == "redraft":
+        if not a.changed:
+            ap.error("redraft needs --changed")
+        a.gotos = True
+    if a.where_file:
+        a.where = "@" + a.where_file
+    if a.gotos:
+        global GOTOS
+        GOTOS = True
+    t0 = time.time()
+    queue = ghidra_run.queue_rows()
+    funcs = ghidra_run.functions()
+    if a.cmd == "redraft":
+        return redraft(a, queue, funcs)
+    picked = pick(a, queue, funcs)
+    if a.learn_dump:        # g6t842: matched functions have no queue row; a synthetic one carries where + body
+        for m_, rs_ in funcs.items():
+            for r_ in rs_:
+                k_ = (m_, int(r_["start"], 16))
+                if r_["main"] and k_ not in queue:
+                    queue[k_] = {"where": "%s:0x%08X" % (m_, int(r_["main"], 16)), "body": r_["body"]}
+    if a.all:
+        picked = [k for k in picked if k in game_scope(queue)]
+    sh = shared_tables(a, queue, funcs)
+    got = draft_all(a, picked, sh)
+    if got is None:
+        return
+    best, why, stat, errs, njobs, al_of = got
     import bestof       # best candidate per function over all drafters (ctxpack, sweep verdicts, landing)
     tb = time.time()
     rows_o = [(match.canon_where(mt[3]), s, diffs, size, src) for rank, s, diffs, size, path, src, mt in best.values()]
@@ -2654,10 +3031,10 @@ def main():
         matches = typefix_matches(matches, a.jobs)
     print("errors: %s" % sorted(errs.items(), key=lambda x: -x[1])[:10])
     print("m2c_draft: %d picked, %d drafts judged (%d functions), verdicts %s, near<=8w %d" %
-          (len(picked), len(jobs), len(best), st, len(near)))
+          (len(picked), njobs, len(best), st, len(near)))
     print("best by context: %s" % dict(sorted(by_mode.items())))
     print("not judged: %s" % dict(sorted(why.items(), key=lambda x: -x[1])[:12]))
-    # g6t109: the owner's metric: min(diffs, 64) per picked function (64 = no draft / error / unconverted)
+    # g6t109: the project metric: min(diffs, 64) per picked function (64 = no draft / error / unconverted)
     w = {k: (0 if s == "match" else min(diffs, 64) if s == "differ" else 64)
          for k, (rank, s, diffs, size, path, src, mt) in best.items()}
     wsum = sum(w.get(k, 64) for k in picked)
@@ -2747,6 +3124,10 @@ def quirk_pass(jobs, meta, res, workers, work, max_diffs=40):
                 import stkobj, stackagg
                 have = {t for _, t in vs}
                 more = stkobj.variants(src) + [("stk" + l.replace(":", ""), n_) for l, n_, _ in stackagg.variants(src, strict=True, known_only=True)[:2]]
+                # g6t1161: struct copies m2c split over two bases (aliascopy), objects behind a word nobody writes (undeflocal)
+                import aliascopy, undeflocal
+                more += [("stkalc%d" % q, v_[1]) for q, v_ in enumerate(aliascopy.variants(src)[:3])]
+                more += [("stkund%d" % q, v_[1]) for q, v_ in enumerate(undeflocal.variants(src)) if not v_[2]]
                 for lab, new in more:
                     if new not in have:
                         have.add(new)
@@ -2848,12 +3229,8 @@ def game_scope(queue):
     """the queue keys whose function config/scope.tsv classes game."""
     global _scope
     if _scope is None:
-        import csv
-        game = set()
-        with open(HERE.parent.parent / "config" / "scope.tsv", encoding="utf-8") as f:
-            for r in csv.DictReader(f, delimiter="\t"):
-                if r.get("class") in WORK_CLASSES:
-                    game.add(match.canon_where(r["where"]).upper())
+        import workscope       # g6t1537: the one rule (hand-written assembly, fragments, veneers out)
+        game = {match.canon_where(w).upper() for w in workscope.work_set()}
         _scope = {k for k, r in queue.items() if match.canon_where(r["where"]).upper() in game}
     return _scope
 

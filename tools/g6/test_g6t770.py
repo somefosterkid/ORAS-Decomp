@@ -1,5 +1,6 @@
 """g6t770: register-distance tiebreak in bestof, vthis applied at draft time."""
 import sys
+import tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bestof
@@ -20,9 +21,13 @@ def _with(dists, monkey=None):
     import regrule
     o2 = regrule.regdist
     regrule.regdist = lambda g, m: next(seq)
+    keep = bestof.DIR
     try:
-        return bestof._reg_tie(_old(), "M:0x1", "vthis", "differ", "10", "4", "text")
+        with tempfile.TemporaryDirectory() as td:       # a fresh workspace has no folder of kept drafts yet
+            bestof.DIR = Path(td)
+            return bestof._reg_tie(_old(), "M:0x1", "vthis", "differ", "10", "4", "text")
     finally:
+        bestof.DIR = keep
         bucketcause.lines = orig
         regrule.regdist = o2
 
@@ -44,3 +49,10 @@ def test_unequal_words_or_aligned_refused():
 
 def test_vthis_always():
     assert draftrules.RULES["vthis"][1] == "always"
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

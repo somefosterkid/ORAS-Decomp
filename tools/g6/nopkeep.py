@@ -1,4 +1,4 @@
-"""g6t792 (owner-approved keep rule A, 12-18): a game function with a v6K NOP inside its code (armcc -O3 -Otime
+"""g6t792 (keep rule A, 12-18): a game function with a v6K NOP inside its code (armcc -O3 -Otime
 branch padding; reports/g6t772_nop.md: 0 of 508 matched -O2/-O1 rows have one, -O2 drops it 503 of 503 times) is
 built at -O3. bestof.offer then keeps only -O3 drafts there: an -O2/-O1/-O0 draft is refused, and an -O3 draft
 replaces a kept low-flag one whatever words/aligned say (the booked correction, ~+13.6k words on 1,055 rows).

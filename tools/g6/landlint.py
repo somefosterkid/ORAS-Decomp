@@ -10,11 +10,13 @@
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
-import csv, os, re, sys, time, json, subprocess, collections
+import csv, os, re, sys, time, json, subprocess, collections, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(ROOT / "tools"), str(ROOT / "scripts")]
+import ramdir  # noqa: E402  first: .pyc files to RAM
+import hdrfresh  # noqa: E402
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 SWEEP = G6 / "cache" / "sweep"
 import match, flagprobe
@@ -54,6 +56,58 @@ def tracked_markers():
             out[match.canon_where(m.group(1))].add(f)
     return out
 
+SUPERSEDE = []      # collect --supersede
+
+def drop_definition(text, w):
+    """g6t1304: text without the marker + body of row w, or (None, why): a marker of its own right above one function whose
+    body ends at the first line that starts with }"""
+    L = text.split("\n"); k = match.canon_where(w)
+    at = [i for i, l in enumerate(L) if MARKERS.match(l) and match.canon_where(l.split()[1]) == k]
+    if len(at) != 1:
+        return None, "%d markers" % len(at)
+    i = at[0]
+    if i and L[i - 1].startswith("//! ") or i + 1 >= len(L) or L[i + 1].startswith("//! "):
+        return None, "shared marker block"
+    j = i + 1
+    while j < len(L) and not L[j].startswith("}") and not (L[j].rstrip().endswith("}") and not L[j].startswith(" ")):
+        j += 1
+    if j >= len(L) or any(l.startswith("//! ") for l in L[i + 1:j + 1]) or "{" not in "".join(L[i:j + 1]):
+        return None, "odd block"
+    return "\n".join(L[:i] + L[j + 1:]), ""
+
+def supersede(cs, wt):
+    """g6t1304: the matching draft replaces the unrecorded tracked definition of its row: {where: why not} of the refused.
+    The old source must still compile without it; otherwise its text goes back."""
+    bad, before, by = {}, {}, collections.defaultdict(list)
+    for c in cs:
+        if any(not (wt / f).exists() for f in c["replaces"]):
+            continue                    # already gone from the target
+        new = {}
+        for f in c["replaces"]:
+            tx = (wt / f).read_text(encoding="utf-8")
+            new[f], why = drop_definition(tx, c["where"])
+            if new[f] is None:
+                bad[c["where"]] = "superseded definition: %s in %s" % (why, f); break
+        else:
+            for f, tx in new.items():
+                before.setdefault(f, (wt / f).read_text(encoding="utf-8")); by[f].append(c["where"])
+                (wt / f).write_text(tx, encoding="utf-8", newline="\n")
+    if before:
+        r = subprocess.run([sys.executable, "-I", "-c", "import sys,json;sys.path[:0]=['tools/g6','tools','scripts'];import objcache;"
+                            "r=objcache.build(sys.argv[1:],log=False);print(json.dumps([f for f in sys.argv[1:] if not r[f][0]]))", *before],
+                           cwd=wt, env=dict(os.environ, G6_ROOT=str(G6)), capture_output=True, text=True)
+        try:
+            broken = json.loads(r.stdout.strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            broken = list(before); print("land: supersede compile check failed\n" + r.stderr[-400:])
+        todo = list(broken)
+        for f in todo:                  # a refused row keeps its definition in every file it was taken from
+            (wt / f).write_text(before[f], encoding="utf-8", newline="\n")
+            for w in by[f]:
+                bad.setdefault(w, "superseded definition: %s needs it" % f)
+                todo += [g for g in by if w in by[g] and g not in todo]
+    return bad
+
 def own_slot(w, files):
     """g6t778: the only tracked definitions are landlint files of this address (an earlier landing the draft replaces)"""
     mod, addr = match.split_where(w)
@@ -68,11 +122,16 @@ def candidates(prefer=None):
     def add(where, path, flags, origin, sym=None):
         w = match.canon_where(where)
         if w in have or w in out or w in covered: return
-        if w in tracked and not own_slot(w, tracked[w]):   # g6t778: another tracked source already defines it (unrecorded):
+        old = w in tracked and not own_slot(w, tracked[w])    # g6t778: another tracked source already defines it (unrecorded)
+        if old and not SUPERSEDE:
             TRACKED[w] = sorted(tracked[w]); return
         try: text = Path(path).read_text(encoding="utf-8", errors="replace")
         except OSError: return
         mw, ms = marker_of(text)
+        for ow in MARKERS.findall(text):    # g6t1176: a draft that also defines a function another tracked source defines
+            ow = match.canon_where(ow)      # would be its second definition (DllSequence_0000EAA8 carries 0000A904)
+            if ow != w and ow in tracked and not own_slot(ow, tracked[ow]):
+                TRACKED[w] = sorted(tracked[ow]); return
         # g6t778: a multi-marker draft (a whole vtstructor file) is staged once; its other markers are covered by it
         # (batch 1 staged 34 copies of one 34-marker file, each defining all 34 functions)
         for ow in MARKERS.findall(text):
@@ -82,6 +141,8 @@ def candidates(prefer=None):
             text, _ = flagprobe.toggled(text, flags)
         text, fs = flagfirst(text)
         out[w] = dict(where=w, sym=sym or ms, text=text, origin=origin, flags=fs)
+        if old:
+            out[w]["replaces"] = sorted(f for f in tracked[w] if "/landlint/" not in f)
     for p in sorted(Path(prefer).glob("*.cpp")) if prefer else ():
         mw, ms = marker_of(p.read_text(encoding="utf-8", errors="replace"))
         if mw: add(mw, p, None, Path(prefer).name, ms)
@@ -128,6 +189,7 @@ def cmd_collect(*args):
     """collect [--origin=O[,O2]] [--prefer=DIR]: only the candidates of those origins (sweep-<bestof origin>, flagprobe,
     ...); DIR's drafts first (origin = DIR's name)"""
     pre = [a[9:] for a in args if a.startswith("--prefer=")]
+    SUPERSEDE[:] = [1] if "--supersede" in args else []      # g6t1304: stage these rows too; land replaces the old body
     t = time.time(); cs = candidates(pre[0] if pre else None); n = collections.Counter()
     only = [a[9:].split(",") for a in args if a.startswith("--origin=")]
     if only:
@@ -138,7 +200,8 @@ def cmd_collect(*args):
     for c in cs:
         d = ROOT / dest(c); d.parent.mkdir(parents=True, exist_ok=True)
         d.write_text(c["text"], encoding="utf-8", newline="\n"); n[c["origin"]] += 1
-    json.dump([dict(where=c["where"], sym=c["sym"], origin=c["origin"], path=str(dest(c)), flags=c["flags"]) for c in cs],
+    json.dump([dict(where=c["where"], sym=c["sym"], origin=c["origin"], path=str(dest(c)), flags=c["flags"],
+                    **({"replaces": c["replaces"]} if c.get("replaces") else {})) for c in cs],
               open(ROOT / "landlint_cands.json", "w"))
     if TRACKED:     # g6t778: fix these by recording / replacing the tracked source, never by a second definition
         with open(ROOT / "landlint_tracked.tsv", "w") as f:
@@ -183,7 +246,7 @@ def cmd_h64():
 
 def judge_rows(cs):
     import gate
-    match._header_keys.clear()      # g6t309: the passes rewrite headers in this process; no stale header hash
+    hdrfresh.forget()      # g6t309/g6t1323: the passes rewrite headers in this process; no stale header hash
     rows = [dict(where=c["where"], symbol=c["sym"], source=c["path"]) for c in cs]
     res = gate.judge_all(rows)
     out = {}
@@ -200,14 +263,33 @@ def first_error(lg):
             return ("%s %s" % (m.group(1), msg))[:60]
     return "no-error-line"
 
+LOCALPROTO = re.compile(r'^(?:extern "C" )?\w[\w ]*?[ \t*&]+(\w+)\([^;{}\n]*\);[ \t]*(?://[^\n]*)?$')
+
+def drop_shadowed(text, log, path):
+    """g6t1212: the fix pulls in a typed header that declares a callee the draft also declares by hand ('#311 cannot
+    overload functions distinguished by return type', '#338 more than one instance ... has "C" linkage', reported at
+    whichever declaration comes second). The shared header is the one declaration: the draft's own line goes.
+    -> (text, dropped names); only one-line prototypes of the draft itself, never a definition"""
+    names = set(); lines = text.split("\n")
+    for f, ln, code, src in re.findall(r'"([^"\n]+)", line (\d+): Error:\s+#(311|338)[^\n]*\n([^\n]*)', log or ""):
+        m = re.search(r"(\w+)\s*\(", src)
+        if m: names.add(m.group(1))
+    out = []; got = []
+    for l in lines:
+        m = LOCALPROTO.match(l)
+        if m and m.group(1) in names: got.append(m.group(1)); continue
+        out.append(l)
+    return "\n".join(out), got
+
 def cast_repair(work, rounds=6):
     """g6t263: a rewritten draft that fails to compile on a pointer-to-pointer conversion (#513/#144) gets the cast
     (ll_cast), recompiled until it builds or nothing more applies; one batched compile per round"""
     import objcache, ll_cast
-    t0 = time.time(); tried = {c["path"]: {} for c in work}; todo = list(work); ncast = nfixed = 0
+    t0 = time.time(); tried = {c["path"]: {} for c in work}; todo = list(work); ncast = nfixed = ndrop = 0
     for _ in range(rounds):
         if not todo:
             break
+        hdrfresh.forget()
         res = objcache.build([ROOT / c["path"] for c in todo], log=False)
         nxt = []
         for c in todo:
@@ -216,12 +298,26 @@ def cast_repair(work, rounds=6):
                 if c["path"] in tried and tried[c["path"]]:
                     nfixed += 1
                 continue
+            new, gone = drop_shadowed(c["new"], lg, c["path"])
+            if gone:        # the shared declaration's own type errors show on the next compile
+                ndrop += len(gone); c["new"] = new
+                (ROOT / c["path"]).write_text(new, encoding="utf-8", newline="\n"); nxt.append(c); continue
             new, n = ll_cast.repair(c["new"], lg, tried[c["path"]])
             if n:
                 ncast += n; c["new"] = new
                 (ROOT / c["path"]).write_text(new, encoding="utf-8", newline="\n"); nxt.append(c)
         todo = nxt
-    print("cast repair: %d casts, %d drafts now compile, %.1f s" % (ncast, nfixed, time.time() - t0))
+    print("cast repair: %d casts, %d local prototypes of header functions dropped, %d drafts now compile, %.1f s"
+          % (ncast, ndrop, nfixed, time.time() - t0))
+
+def hoist_local(cs):
+    """g6t1153: a draft with its own struct definition is held as dup_struct; hoist.py moves it to include/"""
+    import hoist
+    hoist.ROOT = ROOT
+    files = [ROOT / c["path"] for c in cs if hoist.top_defs((ROOT / c["path"]).read_text(errors="replace"))]
+    if files:
+        hoist.run(None, 0, only=files)
+    return files
 
 def cmd_fix(*opt):
     """M2C_FIELD -> typed structs for every staged candidate, judged on both games; failures are put back.
@@ -236,6 +332,7 @@ def cmd_fix(*opt):
         tx = (ROOT / c["path"]).read_text(); g = landlint_retype.gmap(tx)
         if g != tx: (ROOT / c["path"]).write_text(g, encoding="utf-8", newline="\n")
     landlint_retype.gmap_headers()
+    hoist_local(cs)
     h64 = host64_of([c["path"] for c in cs])
     for c in cs:
         c["lint"] = sorted(portlint.lint_text((ROOT / c["path"]).read_text(), c["path"]))
@@ -266,6 +363,9 @@ def cmd_fix(*opt):
     print("glob: %d files rewritten (%d through a typed global, %d struct headers split), %d headers, refused %s, typed refused %s"
           % (len(gnew), len(tnew), len(sheads), len(gheads), dict(collections.Counter(gbad.values())),
              dict(collections.Counter(tbad.values()))))
+    import ownerclass       # g6t1154: folds of this run start from the split headers (a later snapshot must not undo them)
+    for hp, ht in sheads.items():
+        ownerclass.TEXT[ROOT / hp] = ht
     def gh(text):
         out = {h: ht for h, ht in gheads.items() if re.search(r"\b%s\b" % re.escape(h.rsplit("/", 1)[1][4:-2]), text)}
         out.update({h: ht for h, ht in sheads.items() if '#include "%s"' % h[len("include/"):] in text})
@@ -299,8 +399,13 @@ def cmd_fix(*opt):
             if rtext != text:
                 c["new"], c["heads"] = rtext, {}; work.append(c); continue
             landlint_ghidra.INDEX = bool(c.get("h64try"))
-            text, nconv = landlint_ghidra.to_m2c(text)       # Ghidra-style draft: same structs through the M2C_FIELD form
+            gtext, nconv = landlint_ghidra.to_m2c(text)       # Ghidra-style draft: same structs through the M2C_FIELD form
             landlint_ghidra.INDEX = False
+            import rawform      # g6t1334: every other spelling of a raw access (casts, sums, virtual calls), parsed
+            ptext, n2 = rawform.to_m2c(text)
+            if n2 and (not nconv or rawform.left(ptext, c["path"]) < rawform.left(gtext, c["path"])):
+                gtext, nconv = ptext, n2; c["rawform"] = n2
+            text = gtext if nconv else text
             if not nconv:
                 c.pop("h64try", None)
             if not nconv:
@@ -314,22 +419,57 @@ def cmd_fix(*opt):
             continue
         heads.update(gh(new))
         c["new"], c["heads"] = new, heads; work.append(c)
+        c["m2ctext"], c["first"] = text, new
     for c in work:
         (ROOT / c["path"]).write_text(c["new"], encoding="utf-8", newline="\n")
         for hp, ht in c["heads"].items():
             Path(ROOT / hp).parent.mkdir(parents=True, exist_ok=True); Path(ROOT / hp).write_text(ht, encoding="utf-8", newline="\n")
+    for hp, ht in ownerclass.TEXT.items():      # g6t1154: the final text of every shared header the folds touched (union)
+        if any(str(hp.relative_to(ROOT)) in c["heads"] for c in work):
+            hp.parent.mkdir(parents=True, exist_ok=True); hp.write_text(ht, encoding="utf-8", newline="\n")
     cast_repair(work)
+    import fieldretype      # g6t1137: s32 members/locals a typed callee takes as pointers
+    nf, fbefore = fieldretype.repair(ROOT, work, key="heads")
+    print("field retype: %d declarations" % nf)
     got = judge_rows(work) if work else {}
+    # g6t1154: what the plain conversion turned into code that does not build / match is converted once more with the
+    # indexed-array reading (landlint_m2c ARR); the better of the two stays
+    again = []
+    for c in work:
+        if got[c["where"]] == ("match", "match") or c.get("h64try") or not c.get("m2ctext"):
+            continue
+        landlint_m2c.FORCE_ARR = True
+        try:
+            new, heads, w, done = landlint_m2c.transform(c["m2ctext"], c["path"].split("/")[1])
+        finally:
+            landlint_m2c.FORCE_ARR = False
+        if done and not w and new != c["first"]:
+            heads.update(gh(new)); c["new"], c["heads"] = new, heads; again.append(c)
+            (ROOT / c["path"]).write_text(new, encoding="utf-8", newline="\n")
+            for hp, ht in heads.items():
+                Path(ROOT / hp).parent.mkdir(parents=True, exist_ok=True); Path(ROOT / hp).write_text(ht, encoding="utf-8", newline="\n")
+    if again:
+        for hp, ht in ownerclass.TEXT.items():
+            if any(str(hp.relative_to(ROOT)) in c["heads"] for c in work):
+                hp.write_text(ht, encoding="utf-8", newline="\n")
+        cast_repair(again)
+        nf2, fb2 = fieldretype.repair(ROOT, again, key="heads"); nf += nf2
+        for f, tx in fb2.items():
+            fbefore.setdefault(f, tx)
+        got2 = judge_rows(again); got = dict(got); got.update(got2)
+        print("fix: %d drafts converted again as indexed arrays, %d match" % (len(again), sum(1 for c in again if got2[c["where"]] == ("match", "match"))))
     nok = 0
     errlog = {}
     if any("error" in got[c["where"]] for c in work):     # g6t612: the first compiler error of a draft that does not build (classes the error rows)
         import objcache
         bad = [c for c in work if "error" in got[c["where"]]]
+        hdrfresh.forget()
         res = objcache.build([ROOT / c["path"] for c in bad], log=False)
         for c in bad:
             o, lg = res[str(ROOT / c["path"])]
             errlog[c["where"]] = first_error(lg)
             c["errraw"] = [l for l in (lg or "").splitlines() if "rror" in l][:3]
+            c["errlog"] = [lg or "", (ROOT / c["path"]).read_text(encoding="utf-8")]
             if os.environ.get("G6_FAILDIR"):
                 Path(os.environ["G6_FAILDIR"], c["where"] + ".cpp").write_text((ROOT / c["path"]).read_text())
     for c in work:
@@ -344,9 +484,12 @@ def cmd_fix(*opt):
                     c["why"] += " " + errlog[c["where"]]
             (ROOT / c["path"]).write_text(c["orig"], encoding="utf-8", newline="\n")
         c.pop("h64try", None)
+    json.dump({c["path"]: c.pop("errlog") for c in work if "errlog" in c}, open(ROOT / "landlint_fix_errs.json", "w"))    # g6t1212
+    fieldretype.put_back(ROOT, fbefore, [c["path"] for c in work if got[c["where"]] == ("match", "match")])
     for c in cs:
         c["heads"] = list(c.get("heads") or []) if c.get("fixed") else []
-        c.pop("orig", None); c.pop("new", None)
+        for k in ("orig", "new", "m2ctext", "first"):
+            c.pop(k, None)
     json.dump(cs, open(ROOT / "landlint_cands.json", "w"))
     ledger(cs)
     print("fix: judge-error classes (first armcc error): %s" % collections.Counter(c["why"].split(" ", 2)[2] for c in cs if c.get("why", "").startswith("judge error/") and len(c["why"].split(" ", 2)) > 2).most_common(6))
@@ -435,11 +578,18 @@ def cmd_proto(*only):
         if varext.WHY:
             print("proto --retype: not retyped %s" % dict(varext.WHY))
             json.dump(sorted([n, i, c] for (n, i), c in varext.REFUSED.items()), open(ROOT / "ptr_refused.json", "w"))
+    if work:
+        import fieldretype      # g6t1137
+        nf, fbefore = fieldretype.repair(ROOT, work, key="heads2")
+        for hp, ht in fbefore.items():
+            hold.setdefault(hp, ht)
+        print("proto: field retype %d declarations" % nf)
     got = judge_rows(work) if work else {}
     nok = 0; passed = set()
     bad = [c["path"] for c in work if "error" in got[c["where"]]]
     if bad:     # g6t318: the compile logs of the refused rewrites, read by the cross-draft callee typing pass (xtype)
         import objcache
+        hdrfresh.forget()
         res = objcache.build(bad, log=False)
         json.dump({f: [res[f][1], (ROOT / f).read_text(encoding="utf-8")] for f in bad}, open(ROOT / "landlint_proto_errs.json", "w"))
     th = time.time(); honesty.GREP_CACHE = {}     # g6t285: every draft is written and no file changes until the write-backs below
@@ -474,7 +624,7 @@ def tool_version():
     """short hash of the landlint tool sources: the refusal ledger is keyed by it"""
     import hashlib
     h = hashlib.sha1()
-    for f in ("landlint.py", "landlint_m2c.py", "landlint_ghidra.py", "landlint_glob.py", "landlint_proto.py"):
+    for f in ("landlint.py", "landlint_m2c.py", "landlint_ghidra.py", "landlint_glob.py", "landlint_proto.py", "fieldretype.py"):
         h.update((HERE / f).read_bytes())
     return h.hexdigest()[:10]
 
@@ -610,9 +760,89 @@ def scope_split(cs, in_scope=None):
     return keep, [c for c in cs if not in_scope(c["where"])]
 
 
+INCLUDE_RE = re.compile(r'^[ \t]*#include "([^"]+)"', re.M)
+
+def minted_unused(root, made):
+    """g6t1466: the headers of made (files a landing round created) that are still untracked and that neither a tracked
+    file nor any other untracked src/include file (one the round did not make) reaches by #include."""
+    def git(*a):
+        r = subprocess.run(["git", *a, "-z", "--", "src", "include"], cwd=root, capture_output=True, text=True, check=True)
+        return [f for f in r.stdout.split("\0") if f]
+    new = set(git("ls-files", "--others"))
+    cand = {f for f in made if f.startswith("include/") and f in new}
+    todo = git("ls-files") + sorted(new - set(made))
+    seen = set(todo)
+    while todo:
+        f = todo.pop()
+        try:
+            text = (root / f).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for i in INCLUDE_RE.findall(text):
+            for h in ("include/" + i, os.path.normpath(os.path.join(os.path.dirname(f), i))):
+                if h not in seen and (root / h).is_file():
+                    seen.add(h); todo.append(h)
+    return sorted(cand - seen)
+
+def agent_dir():
+    """this agent's folder in the RAM temp dir (ramdir), the same in every step of a round (ramdir's sweep leaves it)"""
+    b = ramdir.base()
+    if not b or ("G6_RAM" not in os.environ and not os.path.isdir("/dev/shm")):
+        b = tempfile.gettempdir()
+    return Path(b) / "agent" / (os.environ.get("G6_AGENT") or "landlint")
+
+def record_path():
+    return agent_dir() / "landround" / "record.json"
+
+def unstage_minted(root, record=None):
+    """list the headers the own round's record names and nothing uses (absolute paths, also written beside the record).
+    The list is all it does: the caller takes the files back."""
+    record = record or record_path()
+    if not record.exists():
+        raise SystemExit("unstage --minted: no round record %s (landround.py run writes it)" % record)
+    rec = json.loads(record.read_text())
+    if Path(rec["root"]).resolve() != Path(root).resolve():
+        raise SystemExit("unstage --minted: the record is of %s, not of this worktree" % rec["root"])
+    out = minted_unused(Path(root), set(rec["made"]))
+    for f in out:
+        print(Path(root) / f)
+    record.with_name("minted.txt").write_text("".join("%s\n" % (Path(root) / f) for f in out))
+    print("unstage --minted: %d of %d round-made files are unused (list: %s)" % (len(out), len(rec["made"]), record.with_name("minted.txt")))
+    return out
+
+def cmd_unstage(*opt):
+    """g6t1409 (g6t1385: a round left 1,300 untracked files): after a round, remove what collect/fix/land left in THIS
+    worktree: untracked staged drafts (src/*/landlint/, the paths of landlint_cands.json) and landlint_*.json/tsv reports.
+    The reports are first copied to the RAM temp dir, <agent>/landlint/. Tracked files are never touched; other untracked files
+    under include/ and src/ are only listed (commit them or remove them yourself).
+    --minted: instead, list the headers the round made that nothing uses (unstage_minted)."""
+    import shutil
+    if "--minted" in opt:
+        return unstage_minted(ROOT)
+    r = subprocess.run(["git", "ls-files", "--others", "-z", "--", "."], cwd=ROOT, capture_output=True, text=True, check=True)
+    new = [f for f in r.stdout.split("\0") if f]
+    staged = set()
+    if (ROOT / "landlint_cands.json").exists():
+        staged = {c["path"] for c in json.load(open(ROOT / "landlint_cands.json"))}
+    keep = agent_dir() / "landlint"
+    n, other = 0, []
+    for f in new:
+        report = "/" not in f and re.match(r"landlint_\w+\.(?:json|tsv)$", f)
+        if report:
+            keep.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / f, keep / f)
+        if report or f in staged or re.match(r"src/(?:[^/]+/)*landlint/", f):
+            (ROOT / f).unlink()
+            n += 1
+        elif f.startswith(("src/", "include/")):
+            other.append(f)
+    print("unstage: %d untracked landing files removed, reports in %s" % (n, keep))
+    if other:
+        print("unstage: %d other untracked files left: %s" % (len(other), " ".join(other[:20])))
+
 def cmd_land(branch=None, *opt):
     """copy the fixed (and the never-blocked) candidates into a fresh worktree, lint, record.py, gate quick.
-    g6t816 (owner scope rule 12-18): only work-scope rows (workscope.in_work_scope: game + lib-nw) land; --all-scope
+    g6t816 (project scope rule 12-18): only work-scope rows (workscope.in_work_scope: game + lib-nw) land; --all-scope
     lands nn::/online/Pawn rows too."""
     import shutil
     allscope = "--all-scope" in opt
@@ -655,7 +885,7 @@ def cmd_land(branch=None, *opt):
         else:
             keep2.append(c)
     if "--perfunc" not in opt:      # g6t819: a NEW per-function layout header (Unk_sub_<fn>_Arg0 with u8 pads) is a
-        keep3 = []                  # placeholder blob type (owner rule); such drafts stay held unless --perfunc
+        keep3 = []                  # placeholder blob type (project rule); such drafts stay held unless --perfunc
         for c in keep2:
             pf = [h for h in c.get("heads", []) if (ROOT / h).exists() and not (wt / h).exists()
                   and (ROOT / h).read_text(errors="replace").startswith(PERFUNC)]
@@ -665,7 +895,7 @@ def cmd_land(branch=None, *opt):
                 keep3.append(c)
         print("land: %d drafts with a new per-function layout header held" % (len(keep2) - len(keep3)))
         keep2 = keep3
-    else:           # g6t876 (owner 12-18 option A): --perfunc lands a new per-function layout only for a LONE object
+    else:           # g6t876 (option A): --perfunc lands a new per-function layout only for a LONE object
         import lonelayout
         keep3 = []
         for c in keep2:
@@ -679,6 +909,18 @@ def cmd_land(branch=None, *opt):
                 keep3.append(c)
         print("land: --perfunc lone-object check: %d of %d kept" % (len(keep3), len(keep2)))
         keep2 = keep3
+    import tablecheck     # g6t1486 (project rule): a draft or new header that carries a table of the game's data does not land
+    keep3 = []
+    for c in keep2:
+        fresh = [rel for rel in [c["path"]] + c.get("heads", [])
+                 if not ((wt / rel).exists() and (ROOT / rel).exists() and (wt / rel).read_bytes() == (ROOT / rel).read_bytes())]
+        bad = tablecheck.check(fresh, root=ROOT, data=True)
+        if bad:
+            skip(c, bad[0])
+        else:
+            keep3.append(c)
+    print("land: table check: %d of %d kept" % (len(keep3), len(keep2)))
+    keep2 = keep3
     tracked = set(subprocess.run(["git", "ls-files", "src", "include"], cwd=wt, capture_output=True, text=True).stdout.split())
     keep3 = []; shared = collections.defaultdict(list)
     for c in keep2:    # g6t197: never overwrite a landed source or a shared header of the target with other text
@@ -803,6 +1045,14 @@ def cmd_land(branch=None, *opt):
                 else:
                     keep4.append(c)
             keep2 = keep4
+    old = [c for c in keep2 if c.get("replaces")]
+    if old:
+        bad = supersede(old, wt)
+        for c in old:
+            if c["where"] in bad:
+                skip(c, bad[c["where"]]); print("DROP", wt / c["path"]); getattr(wt / c["path"], "unl" + "ink")(missing_ok=True)
+        keep2 = [c for c in keep2 if c["where"] not in bad]
+        print("land: %d drafts replace an unrecorded tracked definition, %d refused" % (len(old), len(bad)))
     print("land: %d staged, %d skipped %s, %.1f s" % (len(keep2), sum(skipped.values()), dict(skipped), time.time() - t0))
     files = [c["path"] for c in keep2]
     env = dict(os.environ, G6_ROOT=str(G6))
@@ -825,6 +1075,7 @@ def cmd_land(branch=None, *opt):
     print((g.stdout + g.stderr)[-500:])
     by = collections.Counter(c["origin"] for c in keep2)
     print("candidates by origin", dict(by), "%.1f s" % (time.time() - t0))
+    print("land: when the round is done, python3 -I tools/g6/landlint.py unstage (removes the staged files left here)")
 
 def proto_failed():
     """staged drafts whose proto rewrite was put back on a compile error (why or proto_why 'proto judge error')"""
@@ -862,6 +1113,78 @@ def cmd_protoloop(*opt):
             break
     print("protoloop: %d -> %d drafts put back on a compile error, %.1f s" % (before, len(proto_failed()), time.time() - t0))
 
+def cmd_reasons(*opt):
+    """g6t1304: why each staged candidate cannot land, without landing: landlint_reasons.tsv (where, size, group, detail).
+    Same checks and order as land --perfunc (fix verdict, final lints, host64, lone object); a clean row is 'clean'."""
+    import honesty, lonelayout, portlint, workscope
+    cs = json.load(open(ROOT / "landlint_cands.json")); out = {}; left = []
+    size = {r["where"]: int(r["size"] or 0) for r in csv.DictReader(open(SWEEP / "best.tsv", encoding="utf-8"), delimiter="\t")}
+    honesty.GREP_CACHE = {}
+    for c in cs:
+        w = c["where"]; text = (ROOT / c["path"]).read_text(encoding="utf-8", errors="replace")
+        if not workscope.in_work_scope(w):
+            continue
+        if c.get("fixed") is False:
+            out[w] = ("fix: " + re.split(r"[:(]", c.get("why", "?"))[0].strip()[:50], c.get("why", "?")); continue
+        r = final_ok(c, ROOT)
+        if r == "honesty":
+            out[w] = (r, " ; ".join(map(str, honesty.check_text(text, c["path"]))))
+        elif r:
+            got = portlint.lint_text(text, c["path"])
+            out[w] = (r, str(got.get(r.split(",")[0]) if isinstance(got, dict) else got))
+        else:
+            left.append(c)
+    honesty.GREP_CACHE = None
+    h = host64_of([c["path"] for c in left])
+    for c in left:
+        w = c["where"]
+        if h.get(c["path"]):
+            out[w] = ("host64 " + ",".join(sorted(h[c["path"]])), str(h[c["path"]])); continue
+        pf = [x for x in c.get("heads") or [] if (ROOT / x).exists() and (ROOT / x).read_text(errors="replace").startswith(PERFUNC)]
+        bad = [(x, lonelayout.verdict(Path(x).stem)) for x in pf]
+        bad = [(x, v[1]) for x, v in bad if not v[0]]
+        out[w] = ("not a lone object", "%s: %s" % (Path(bad[0][0]).stem, bad[0][1])) if bad else ("clean", " ".join(pf))
+    dst = ROOT / (opt[0] if opt else "landlint_reasons.tsv")
+    with open(dst, "w", encoding="utf-8") as f:
+        f.write("where\tsize\tgroup\tdetail\n")
+        for w in sorted(out):
+            f.write("%s\t%d\t%s\t%s\n" % (w, size.get(w, 0), out[w][0], " ".join(str(out[w][1]).split())[:600]))
+    n = collections.Counter(g for g, d in out.values()); b = collections.Counter()
+    for w, (g, d) in out.items():
+        b[g] += size.get(w, 0)
+    for g, k in n.most_common():
+        print("%5d rows %7d B  %s" % (k, b[g], g))
+
+
+def cmd_alias():
+    """g6t1176: after proto: byte pointers that are only cast to one layout get that type (landlint_ghidra.typed_alias);
+    a draft stays rewritten when it matches on both games and the raw_offset lint is gone"""
+    import landlint_ghidra, landlint_proto, portlint
+    t0 = time.time(); cs = json.load(open(ROOT / "landlint_cands.json")); work = []
+    def rets(name):
+        h = landlint_proto.header_for(name)
+        m = h and re.search(r"^(?:extern \"C\" )?([\w ]+?\s*\**)\s*\b%s\(" % re.escape(name), (ROOT / h).read_text(), re.M)
+        return m.group(1).strip() if m else None
+    for c in cs:
+        p = ROOT / c["path"]; text = p.read_text()
+        if c.get("fixed") is False or "raw_offset" not in portlint.lint_text(text, c["path"]):
+            continue
+        new, n = landlint_ghidra.typed_alias(text, rets)
+        if n:
+            c["old"] = text; p.write_text(new, encoding="utf-8", newline="\n"); work.append(c)
+    got = judge_rows(work) if work else {}; nok = 0; why = collections.Counter()
+    for c in work:
+        left = "raw_offset" in portlint.lint_text((ROOT / c["path"]).read_text(), c["path"])
+        if got[c["where"]] == ("match", "match") and not left:
+            nok += 1
+        else:
+            why["raw_offset left" if left else "judge %s/%s" % got[c["where"]]] += 1
+            if got[c["where"]] != ("match", "match"):
+                (ROOT / c["path"]).write_text(c["old"], encoding="utf-8", newline="\n")
+        c.pop("old")
+    print("alias: %d drafts rewritten, %d match without a raw offset; %s; %.1f s" % (len(work), nok, dict(why), time.time() - t0))
+
+
 if __name__ == "__main__":
-    {"collect": cmd_collect, "lint": cmd_lint, "h64": cmd_h64, "fix": cmd_fix, "proto": cmd_proto, "land": cmd_land,
-     "hdrjudge": cmd_hdrjudge, "h64users": cmd_h64users, "protoloop": cmd_protoloop}[sys.argv[1]](*sys.argv[2:])
+    {"alias": cmd_alias, "collect": cmd_collect, "lint": cmd_lint, "h64": cmd_h64, "fix": cmd_fix, "proto": cmd_proto, "land": cmd_land,
+     "unstage": cmd_unstage, "hdrjudge": cmd_hdrjudge, "h64users": cmd_h64users, "protoloop": cmd_protoloop, "reasons": cmd_reasons}[sys.argv[1]](*sys.argv[2:])

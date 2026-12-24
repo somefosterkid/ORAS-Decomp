@@ -5,6 +5,7 @@ code.bin:0x... is the old spelling of a code.bin row: read as the same place. or
 the modules by name, each by address (= plain string order of the canonical where).
 """
 import csv
+import io
 import os
 
 FIELDS = ("where", "symbol", "source", "key")
@@ -39,15 +40,29 @@ def read(path):
 
 
 def write(path, rows):
-    """rows: dicts or 4-tuples; deduped by place (last wins), canonical, sorted; atomic."""
+    """rows: dicts or 4-tuples; deduped by place (last wins), canonical, sorted; atomic. A file that already holds
+    exactly these rows is left alone (g6t1400: every full gate wrote 2 x 2.3 MB again)."""
     byp = {}
     for r in rows:
         r = [r[k] for k in FIELDS] if isinstance(r, dict) else list(r)
         r[0] = canon_where(r[0])
         byp[place(r[0])] = r
+    buf = io.StringIO(newline="")
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(FIELDS)
+    w.writerows(byp[p] for p in sorted(byp, key=_order))
+    atomic(path, buf.getvalue().encode("utf-8"))
+
+
+def atomic(path, data):
+    """PATH holds DATA (bytes) afterwards: whole file or nothing, untouched when it already does"""
+    try:
+        with open(path, "rb") as f:
+            if f.read() == data:
+                return
+    except OSError:
+        pass
     tmp = f"{path}.{os.getpid()}.tmp"
-    with open(tmp, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(FIELDS)
-        w.writerows(byp[p] for p in sorted(byp, key=_order))
+    with open(tmp, "wb") as f:
+        f.write(data)
     os.replace(tmp, path)

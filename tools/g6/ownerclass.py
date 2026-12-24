@@ -1,7 +1,7 @@
 """ownerclass.py (g6t819): the OWNING CLASS of a pointer parameter, and its fields folded into that class's shared header.
 
 landlint_m2c used to mint a per-function layout struct (Unk_sub_<fn>_Arg<i>, u8 pads between the touched offsets) for
-every pointer parameter it typed: a placeholder blob type (owner rule: no blob types, no local struct copies).  Before
+every pointer parameter it typed: a placeholder blob type (project rule: no blob types, no local struct copies).  Before
 that, ask for the class the parameter really is, from game-derived evidence only (never the draft's guesses):
   methods   config/g6/typeinfer_methods.json: the function is a method of C by call flow (arg 0 = this)
   params    config/g6/typeinfer_params.json / classmap_params.json: callers pass a C * in that argument
@@ -23,16 +23,24 @@ SCALAR = {"u8": 1, "s8": 1, "char": 1, "bool": 1, "u16": 2, "s16": 2, "u32": 4, 
 CANON = {"int": "s32", "uint": "u32", "ulong": "u32", "undefined4": "u32", "char": "u8", "byte": "u8", "undefined1": "u8",
          "undefined": "u8", "short": "s16", "ushort": "u16", "undefined2": "u16", "float": "f32"}
 GENPTR = re.compile(r"^(?:const )?(?:void|u8|s8|u16|s16|u32|s32|int|uint|char|undefined\d?|byte|f32|code)\s*\*+$")
-MEMB = re.compile(r"^[ \t]*((?:const\s+)?[A-Za-z_][\w:]*)\s*(\*+)?\s*\bm_([0-9A-Fa-f]+)\s*(?:\[(0[xX][0-9A-Fa-f]+|\d+)\])?\s*;"
+def count(text):
+    """an array count as written: N, 0xN or a difference 0x12A - 0x9C (g6t1212: 38 refusals)"""
+    if not text:
+        return 0
+    a, _, b = text.partition(" - ")
+    return int(a, 0) - (int(b, 0) if b else 0)
+
+
+MEMB = re.compile(r"^[ \t]*((?:const\s+)?[A-Za-z_][\w:]*)\s*(\*+)?\s*\bm_([0-9A-Fa-f]+)\s*(?:\[(0[xX][0-9A-Fa-f]+(?: - 0[xX][0-9A-Fa-f]+)?|\d+)\])?\s*;"
                   r"(?:[ \t]*//[ \t]*\+0x([0-9A-Fa-f]+))?", re.M)
-NAMED = re.compile(r"^[ \t]*((?:const\s+)?[A-Za-z_][\w:]*)\s*(\*+)?\s*\b([A-Za-z_]\w*)\s*(?:\[(0[xX][0-9A-Fa-f]+|\d+)\])?\s*;", re.M)
+NAMED = re.compile(r"^[ \t]*((?:const\s+)?[A-Za-z_][\w:]*)\s*(\*+)?\s*\b([A-Za-z_]\w*)\s*(?:\[(0[xX][0-9A-Fa-f]+(?: - 0[xX][0-9A-Fa-f]+)?|\d+)\])?\s*;", re.M)
 KEYW = {"return", "delete", "goto", "break", "continue", "throw", "case", "using", "typedef", "friend", "static", "virtual",
         "enum", "else", "public", "private", "protected", "struct", "class", "union", "operator", "new"}
 # g6t875: hand headers name scalar members m_unk6C / m_unk_6C (596 declarations in 119 headers); they hold the layout
 # like m_6c does (the ARM walk checks the offset), only a draft spelling m_6c cannot fold into them
 HAND = re.compile(r"^[ \t]*((?:const\s+)?[A-Za-z_][\w:]*)\s*(\*+)?\s*\b(m_unk_?([0-9A-Fa-f]+))\s*;", re.M)
 # g6t866: hand headers spell their pads m_unk04 / m_unk_4 / m_pad1C (2,789 declarations); group 2 is the whole prefix
-PAD = re.compile(r"^([ \t]*)u8\s+(unk_|pad_|m_unk_?|m_pad_?)([0-9A-Fa-f]+)\s*\[(0[xX][0-9A-Fa-f]+|\d+)\]\s*;[^\n]*$", re.M)
+PAD = re.compile(r"^([ \t]*)u8\s+(unk_|pad_|m_unk_?|m_pad_?)([0-9A-Fa-f]+)\s*\[(0[xX][0-9A-Fa-f]+(?: - 0[xX][0-9A-Fa-f]+)?|\d+)\]\s*;[^\n]*$", re.M)
 
 
 PMF = re.compile(r"^[ \t]*[\w: ]+?\(\s*\w+::\*\s*m_([0-9A-Fa-f]+)\s*\)\s*\([^;]*\)\s*;", re.M)
@@ -153,7 +161,8 @@ def header_of(cls):
         _DEF = None
         _HDR = collections.defaultdict(list)
         for p in (ROOT / "include").rglob("*.h"):
-            _HDR[p.stem].append(p)
+            if p.stat().st_size:        # g6t1611: sharedobj leaves the headers it gave up empty
+                _HDR[p.stem].append(p)
     hs = _HDR.get(cls) or []
     if not hs:      # g6t819: a class defined in a family header (one definition anywhere under include/)
         if _DEF is None:
@@ -198,22 +207,47 @@ def ctor_owner():
     return {k: v for k, v in _CT.items() if v}
 
 
+def argregs(sig):
+    """g6t1304: the core register / stack-word index of each parameter of a C++ parameter list (hard float: a float or
+    double goes to s0.. and takes none -> None; a 64-bit integer takes an even pair)"""
+    out, r = [], 0
+    for p in ([x.strip() for x in sig.split(",")] if sig.strip() not in ("", "void") else []):
+        ty = re.sub(r"\b(?:const|volatile|register)\b", "", p).strip()
+        if "*" not in p and "&" not in p and re.match(r"(?:f32|f64|float|double)\b", ty):
+            out.append(None); continue
+        wide = "*" not in p and "&" not in p and re.match(r"(?:u64|s64|(?:unsigned |signed )?long long)\b", ty)
+        if wide:
+            r += r & 1
+        out.append(r); r += 2 if wide else 1
+    return out
+
+
+def param_of_reg(fn, body):
+    """{register index: parameter index} of fn as the text defines it; None when the text has no plain definition"""
+    m = re.search(r"^([^\n;]*)\b%s\(([^()]*)\)\s*\{" % re.escape(fn), body, re.M)
+    if not m or "__softfp" in m.group(1):
+        return None
+    return {r: i for i, r in enumerate(argregs(m.group(2))) if r is not None}
+
+
 def owners(fn, body, pnames, protos=None):
     """{param index: class} for the function fn; body = its text; pnames = parameter names in order;
     protos(name) -> list of parameter type strings of a tracked prototype (or None)"""
     k0 = fkey(fn); k = vkey(k0); out = {}; votes = collections.defaultdict(set)
+    regs = param_of_reg(fn, body)           # g6t1304: the tables count registers, the draft counts parameters
+    at = lambda i: int(i) if regs is None else regs.get(int(i), -1)
     if k:
         if k0 in ctor_owner():
             votes[0].add(ctor_owner()[k0])
         for i, c in (_json("layoutunify.json").get(k) or {}).items():    # g6t833: the class of the object's cluster
-            votes[int(i)].add(c)
+            votes[at(i)].add(c)
         if slot_owner().get(k):     # g6t837: a vtable slot's function is a method of its class (this = arg 0)
             votes[0].add(slot_owner()[k])
         if k in _json("typeinfer_methods.json"):
             votes[0].add(_json("typeinfer_methods.json")[k])
         for nm in ("typeinfer_params.json", "classmap_params.json"):
             for i, c in (_json(nm).get(k) or {}).items():
-                votes[int(i)].add(c)
+                votes[at(i)].add(c)
     if protos:
         own = protos(fn) or []
         for i, t in enumerate(own):
@@ -242,7 +276,7 @@ def owners(fn, body, pnames, protos=None):
                     if a_i < len(q) and classy(q[a_i]):
                         votes[idx[a]].add(ptype_name(q[a_i]))
     for i, cs in votes.items():
-        if len(cs) == 1:
+        if len(cs) == 1 and i >= 0:
             c = next(iter(cs))
             if header_of(c) is not None:
                 out[i] = c
@@ -283,6 +317,10 @@ def ret_class(name):
             m = re.match(r'^\s*(?:extern "C"\s+)?(?:static\s+)?(?:inline\s+)?([\w:]+(?:\s*\*)+)\s*%s\s*\(' % re.escape(name), line)
             if m and classy(m.group(1)) and header_of(ptype_name(m.group(1))) is not None:
                 res = ptype_name(m.group(1)) if res in (None, ptype_name(m.group(1))) else False
+    if res is None:         # g6t1154: the class of the object every followed call site gets back (sharedmint)
+        p = ROOT / "config" / "g6" / "layoutunify_ret.json"
+        res = (_json("layoutunify_ret.json") if p.exists() else {}).get(name)
+        res = res if res and header_of(res) is not None else None
     _RT[name] = res or None
     return _RT[name]
 
@@ -315,10 +353,43 @@ def _body(t, cls):
     return m.group(1), m.end(), i - 1
 
 
+def cnt(s):
+    a, _, b = s.partition(" - ")
+    return int(a, 0) - (int(b, 0) if b else 0)
+
+
 def width(ty, star):
     if star:
         return 4
     return SCALAR.get(ty.replace("const ", "").strip())
+
+
+# g6t1154: a plain function pointer member: s32 (*m_6c)(s32 *);
+FPM = re.compile(r"^[ \t]*((?:const\s+)?[A-Za-z_]\w*(?:\s*\*+)?)\s*\(\*\s*m_([0-9A-Fa-f]+)\)\(([^;]*)\)\s*;", re.M)
+FPT = re.compile(r"(.+?) ?\(\*\)\((.*)\)")
+ANYNAME = False     # g6t1154: the caller spells members by member_name(), so m_2C / m_heap are as good as m_2c
+GROW = set()        # g6t1154: classes that may get members past their last known one (a global object: nothing allocates it)
+
+def member_name(cls, off):
+    kind, v, o = View(cls).lookup(off)
+    if kind == "mem" and o == off:
+        return v.mem[o][1]
+    raise Refuse("0x%X: no member of %s" % (off, cls))
+
+_DISK = {}
+_MEASURED = {}
+def _measure(cls, path, names):
+    """{member: offset} of a class hdrlayout cannot walk, from armcc itself, {} when it does not build"""
+    import match, tempfile
+    with tempfile.TemporaryDirectory(dir="/dev/shm") as tmp:
+        src = Path(tmp) / "off.cpp"
+        src.write_text('#define private public\n#define protected public\n#include <stddef.h>\n#include "%s"\n' % path.relative_to(ROOT / "include")
+                       + "".join("char g6_%d[__builtin_offsetof(%s, %s) + 1];\n" % (k, cls, n) for k, n in enumerate(names)))
+        ok, _log = match.compile_source(src, match.config.DEFAULT_CC, match.config.DEFAULT_FLAGS, src.with_suffix(".o"))
+        if not ok:
+            return {}
+        size = {s["name"]: s["size"] for s in match.Object(src.with_suffix(".o")).symbols}
+    return {n: size["g6_%d" % k] - 1 for k, n in enumerate(names) if size.get("g6_%d" % k)}
 
 
 class View:
@@ -338,17 +409,19 @@ class View:
             off = int(m.group(3), 16)
             if m.group(5) and int(m.group(5), 16) != off:
                 raise Refuse("name/offset disagree in %s" % cls)
-            n = int(m.group(4), 0) if m.group(4) else 0
+            n = count(m.group(4))
             ty = m.group(1).strip() + (" " + m.group(2) if m.group(2) else "")
             self.mem[off] = (ty, "m_" + m.group(3), width(m.group(1), m.group(2)), n)
         for m in HAND.finditer(body):
             off = int(m.group(4), 16)
             if off not in self.mem:
                 self.mem[off] = (m.group(1).strip() + (" " + m.group(2) if m.group(2) else ""), m.group(3), width(m.group(1), m.group(2)), 0)
+        for m in FPM.finditer(body):
+            self.mem[int(m.group(2), 16)] = ("%s (*)(%s)" % (" ".join(m.group(1).split()), m.group(3)), "m_" + m.group(2), 4, 0)
         for m in PMF.finditer(body):    # g6t866: a pointer to member function is {ptr, adj} = 8 bytes, align 4 (ARM)
             self.mem[int(m.group(1), 16)] = ("<pmf>", "m_" + m.group(1), 8, 0)
         for m in PAD.finditer(body):
-            self.pads[int(m.group(3), 16)] = (int(m.group(4), 0), (s + m.start(), s + m.end()), m.group(1), m.group(2))
+            self.pads[int(m.group(3), 16)] = (cnt(m.group(4)), (s + m.start(), s + m.end()), m.group(1), m.group(2))
         bases = [x.strip() for x in head.split(":", 1)[1].split(",")] if ":" in head else []
         self.base0 = None
         if bases:
@@ -370,10 +443,11 @@ class View:
                 if w is None:
                     continue
                 named.append((m.start(), m.end(), m.group(1).strip() + (" " + m.group(2) if m.group(2) else ""), nm, w,
-                              int(m.group(4), 0) if m.group(4) else 0))
+                              count(m.group(4))))
         spans = [(s0, e0) for s0, e0, *_ in named]
         decl = sorted([(m.start(), int(m.group(3), 16), None) for m in MEMB.finditer(body)] +
                       [(m.start(), int(m.group(1), 16), None) for m in PMF.finditer(body)] +
+                      [(m.start(), int(m.group(2), 16), None) for m in FPM.finditer(body)] +
                       [(m.start(), int(m.group(4), 16), None) for m in HAND.finditer(body)] +
                       [(m.start(), int(m.group(3), 16), None) for m in PAD.finditer(body)] +
                       [(x[0], None, x) for x in named], key=lambda d: d[0])
@@ -439,6 +513,26 @@ class View:
     def base(self):
         return View(self.base0, self.depth + 1) if self.base0 else None
 
+    def trusted(self, o):
+        """g6t1611: hdrlayout walks the whole ARM layout (bases, by-value members of other headers) that the line walk above
+        cannot; it answers only for a class whose every offset-named member sits where its name says.  Valid here while
+        this run has not changed the member's declaration."""
+        import hdrlayout
+        if self.path in TEXT:
+            if self.path not in _DISK:
+                _DISK[self.path] = self.path.read_text(encoding="utf-8", errors="replace") if self.path.exists() else ""
+            b = _body(_DISK[self.path], self.cls)
+            if b is None:
+                return False
+        if o not in self.mem or not self.path.exists():
+            return False
+        f = hdrlayout.field(self.cls, self.mem[o][1])
+        if f:
+            return f[0] == o
+        if self.cls not in _MEASURED:
+            _MEASURED[self.cls] = _measure(self.cls, self.path, [x[1] for x in self.mem.values()])
+        return _MEASURED[self.cls].get(self.mem[o][1]) == o
+
     def lookup(self, off):
         """('mem', view, member off) | ('pad', view, pad off) | Refuse"""
         if self.start is None or off < self.start:
@@ -454,7 +548,7 @@ class View:
                         return ("mem", self, o)
                     raise Refuse("0x%X inside a member of unknown size %s::%s" % (off, self.cls, self.mem[o][1]))
                 if off < e:
-                    if o not in self.ok:
+                    if o not in self.ok and not self.trusted(o):
                         raise Refuse("0x%X: %s %s_%X: its name disagrees with the ARM layout" % (off, self.cls, "m" if o in self.mem else "unk", o))
                     return ("mem" if o in self.mem else "pad", self, o)
                 break
@@ -476,6 +570,8 @@ STRICT = False      # g6t819: True for already-matching tracked users (census/fo
 def compatible(want, have):
     if want == "?":
         return True
+    if "(*)" in want or "(*)" in have:      # g6t1154: function pointers: the same signature, or one side unknown (...)
+        return "(*)" in want and "(*)" in have and (want.split("(*)")[1] == have.split("(*)")[1] or "(...)" in (want.split("(*)")[1], have.split("(*)")[1]))
     if STRICT:
         if " ".join(want.split()) == " ".join(have.split()) or {want, have} in ({"int", "s32"}, {"uint", "u32"}):
             return True
@@ -484,6 +580,11 @@ def compatible(want, have):
         if PTRFLEX and canon(want) in ("u32", "s32") and have.endswith("*"):
             return True     # g6t837 (OWNERCLASS_PTRFLEX=1): the class (game evidence) says pointer, the draft spelled a word
         return SIGNFLEX and {canon(want), canon(have)} in ({"u32", "s32"}, {"u16", "s16"}, {"u8", "s8"})
+    if ANYNAME:     # g6t1154: the draft's word / sign is a guess when the class (the game's accesses) says more; judged after
+        if canon(want) in ("u32", "s32") and have.endswith("*"):
+            return True
+        if {canon(want), canon(have)} in ({"u8", "s8"}, {"u16", "s16"}):
+            return True
     if {canon(want), canon(have)} in ({"u32", "s32"},):
         return True             # same 32-bit load/store; a signedness difference in use shows in the judge
     if want.endswith("*") or have.endswith("*"):
@@ -503,7 +604,178 @@ def member_class(cls, off):
     return ptype_name(ty) if classy(ty) and header_of(ptype_name(ty)) is not None else None
 
 
+SHARED = "// shared layout:"      # g6t1154: layouts reached through a class member; their size is a lower bound, so they may grow
+
+def register(path, name, text):
+    """a header made in this run (not on disk yet) is seen by header_of / View like a tracked one"""
+    header_of(name)
+    p = ROOT / path
+    TEXT[p] = text
+    if p not in _HDR[name]:
+        _HDR[name].append(p)
+
+
+class Arr:
+    """g6t1154: a wanted array member: element type text, element size, count, element header (or None), note"""
+    def __init__(self, el, size, n, head=None, note=""):
+        self.el, self.size, self.n, self.head, self.note = el, size, n, head, note
+
+
+def _known_struct(ty):
+    return ty.endswith("*") and ptype_name(ty).startswith("Unk_")
+
+
 def fold(cls, fields, tag="landlint_m2c owner fold"):
+    """fold_new for plain fields; arrays (Arr) and pointers to layouts (Unk_X *) are added in pads, a generic pointer / word
+    member that the code uses as a pointer to such a layout takes that type (every user of the header is judged at land)"""
+    plain = {o: w for o, w in fields.items() if isinstance(w, str) and not (_known_struct(w) and w not in ("Unk_",))}
+    rich = {o: w for o, w in fields.items() if o not in plain}
+    if not rich:
+        out = {}
+        soften(cls, plain, out)
+        out.update(fold_plain(cls, grow(cls, plain), tag))
+        return out
+    out = {}
+    soften(cls, plain, out)
+    if plain:
+        out.update(fold_plain(cls, grow(cls, plain), tag))
+    for off, w in sorted(rich.items()):
+        size = w.size * w.n if isinstance(w, Arr) else 4
+        al = min(w.size & -w.size, 4) if isinstance(w, Arr) else 4
+        el = w.el if isinstance(w, Arr) else w
+        grow(cls, {off: el}, size)
+        kind, v, o = View(cls).lookup(off)
+        decl = el if el.endswith("*") else el + " "
+        if kind == "mem":
+            ty, nm, mw, n = v.mem[o]
+            if o != off or nm != "m_%x" % off and not ANYNAME:
+                raise Refuse("0x%X: %s %s::%s, draft %s" % (off, ty, v.cls, nm, el))
+            if isinstance(w, Arr):
+                if not n or not compatible(el, ty):
+                    raise Refuse("0x%X: %s %s::%s, draft array of %s" % (off, ty, v.cls, nm, el))
+                continue
+            if canon(ty) == canon(el) or " ".join(ty.split()) == " ".join(el.split()):
+                continue
+            if n or not (GENPTR.match(ty) or canon(ty) in ("u32", "s32")):
+                raise Refuse("0x%X: %s %s::%s, draft %s" % (off, ty, v.cls, nm, el))
+            s, e = v.span
+            new, k = re.subn(r"(?m)^([ \t]*)(?:const\s+)?\w[\w:]*\s*\**\s*\b%s\s*;" % nm, lambda m: "%s%s%s;" % (m.group(1), decl, nm), v.text[s:e])
+            if k != 1:
+                raise Refuse("0x%X: declaration of %s::%s" % (off, v.cls, nm))
+            t = v.text[:s] + new + v.text[e:]
+        else:
+            n, sp, ind, pre = v.pads[o]
+            if off % al or al > v.align and not raisable(v, al) or off + size > o + n:
+                raise Refuse("0x%X %s does not fit the pad %s%X[%d] of %s" % (off, el, pre, o, n, v.cls))
+            if re.search(r"\bm_%x\b" % off, v.text[v.span[0]:v.span[1]]):
+                raise Refuse("name m_%x already used in %s" % (off, v.cls))
+            ls = ["%su8 %s%X[0x%x];" % (ind, pre, o, off - o)] if off > o else []
+            ls.append("%s%sm_%x%s;  // +0x%x, %s%s" % (ind, decl, off, "[%d]" % w.n if isinstance(w, Arr) else "", off, tag,
+                                                      ", " + w.note if isinstance(w, Arr) and w.note else ""))
+            if off + size < o + n:
+                ls.append("%su8 %s%X[0x%x];" % (ind, pre, off + size, o + n - off - size))
+            t = v.text[:sp[0]] + "\n".join(ls) + v.text[sp[1]:]
+        # what the new member needs: the element's header by value, a forward declaration for a pointer
+        nm = ptype_name(el)
+        if el.endswith("*") and _known_struct(el):
+            if not re.search(r"^(?:struct|class) %s\b" % nm, t, re.M):
+                t = _after_includes(t, "struct %s;" % nm)
+        elif isinstance(w, Arr) and w.head and '#include "%s"' % w.head not in t:
+            t = _after_includes(t, '#include "%s"' % w.head)
+        TEXT[v.path] = t; out[v.path] = t
+    return out
+
+
+def soften(cls, fields, out):
+    """a SHARED layout typed a word from its load width alone: the draft that uses it as a pointer / function / float says what it is"""
+    p = header_of(cls)
+    if p is None:
+        return
+    shared = _text(p).startswith(SHARED)
+    for off, w in fields.items():
+        try:
+            kind, v, o = View(cls).lookup(off)
+        except Refuse:
+            continue
+        if kind != "mem" or o != off or v.path != p:
+            continue
+        ty, nm, mw, n = v.mem[o]; fp = FPT.fullmatch(w)
+        if n or canon(ty) not in ("u32", "s32") or not (fp or w.endswith("*") or canon(w) == "f32"):
+            continue
+        s, e = v.span
+        if not shared and not re.search(r"(?m)^[ \t]*\w+\s+%s\s*;[ \t]*// \+0x[0-9a-f]+, (?:\d+ fn\b|landlint_m2c|classgrow|sharedmint)" % nm, v.text[s:e]):
+            continue        # g6t1164: a tracked class: only a word whose comment says its type is a load width (every user is judged at land)
+        decl = "%s (*%s)(%s);" % (fp.group(1), nm, fp.group(2)) if fp else "%s%s%s;" % (w, "" if w.endswith("*") else " ", nm)
+        new, k = re.subn(r"(?m)^([ \t]*)\w+\s+%s\s*;" % nm, lambda m: m.group(1) + decl, v.text[s:e])
+        if k == 1:
+            TEXT[p] = out[p] = v.text[:s] + new + v.text[e:]
+
+
+def enrich(cls, fields):
+    """the game's other accesses of the object a SHARED layout describes (offset -> type): new offsets become members; an
+    access that straddles or splits a member the draft gave it refuses"""
+    for off, ty in sorted(fields.items()):
+        w = 4 if ty.endswith("*") else SCALAR[ty]
+        grow(cls, {off: ty}, w)
+        kind, v, o = View(cls).lookup(off)
+        if kind == "mem":
+            if o == off and v.mem[o][2] == w or v.mem[o][3]:
+                continue
+            raise Refuse("0x%X: other game functions access %s of %s" % (off, ty, cls))
+        fold_plain(cls, {off: ty}, "sharedmint: other game functions")
+
+
+def _after_includes(t, line):
+    inc = list(re.finditer(r"^#include [^\n]*\n", t, re.M))
+    at = inc[-1].end() if inc else (re.search(r"^#define \w+[ \t]*\n", t, re.M) or re.match("", t)).end()
+    return t[:at] + line + "\n" + t[at:]
+
+
+_FIXED = None
+
+def open_end(cls):
+    """g6t1164: a tracked class may get members after its last known one: no size check, no derived class, not held by value"""
+    global _FIXED
+    if _FIXED is None:
+        _FIXED = set()
+        for p in (ROOT / "include").rglob("*.h"):
+            t = p.read_text(errors="replace")
+            _FIXED.update(re.findall(r"sizeof\((\w+)\)", t))
+            for m in re.finditer(r"^(?:struct|class)\s+\w+\s*:\s*([^{;\n]*)", t, re.M):
+                _FIXED.update(re.findall(r"\w+", m.group(1)))
+            _FIXED.update(re.findall(r"^[ \t]+(?:struct )?([A-Z]\w+)[ \t]+\w+[ \t]*(?:\[[^\]]*\])?;", t, re.M))
+    return cls not in _FIXED
+
+
+def raisable(v, w):
+    """g6t1304: a class of byte pads / narrow members at +0 has alignment 1 or 2 only because no draft typed a wider member
+    yet; one may raise it when nothing sees the size or the alignment (no base, not by value, no sizeof: open_end)"""
+    return w <= 4 and v.base0 is None and v.start == 0 and open_end(v.cls)
+
+
+def grow(cls, fields, size=4):
+    """a SHARED layout (size = a lower bound) that a draft reads past its end gets a trailing pad for the fold"""
+    p = header_of(cls)
+    if p is None:
+        return fields
+    shared = cls in GROW or _text(p).startswith((SHARED, "// landlint_glob:"))
+    if not shared and not ("32-bit layout: at least 0x" in _text(p) and open_end(cls)):    # its header says the size is a lower bound
+        return fields
+    v = View(cls)
+    if not v.ends and not shared and v.base0 is None and re.search(r"\bvirtual\b", v.text[v.span[0]:v.span[1]]):
+        end = 4             # only a vtable pointer so far (g6t1164)
+    elif not v.ends or v.base0 and shared or None in v.ends.values():
+        return fields
+    else:
+        end = max(v.ends.values())
+    need = max([o + max(size, 4) for o in fields] + [0])
+    if need > end:
+        s, e = v.span
+        TEXT[p] = v.text[:s] + v.text[s:e].rstrip() + "\n    u8 pad_%X[0x%x];\n" % (end, need - end) + v.text[e:]
+    return fields
+
+
+def fold_plain(cls, fields, tag="landlint_m2c owner fold"):
     """fields {off: pointee type ('?' = unknown, 'T *' = pointer)}; -> {header path: new text} (pad splits; {} when the
     class already has every member).  Raises Refuse when an offset does not resolve to a compatible member/pad."""
     view = View(cls)
@@ -511,7 +783,7 @@ def fold(cls, fields, tag="landlint_m2c owner fold"):
     views = {}
     for off in sorted(fields):
         want = fields[off]
-        w = 4 if want.endswith("*") else SCALAR.get(canon(want) if want != "?" else "u8")
+        w = 4 if want.endswith("*") or FPT.fullmatch(want) else SCALAR.get(canon(want) if want != "?" else "u8")
         if w is None:
             raise Refuse("type " + want)
         kind, v, o = view.lookup(off)
@@ -521,18 +793,18 @@ def fold(cls, fields, tag="landlint_m2c owner fold"):
                 if mw and (off - o) % mw == 0 and compatible(want, ty):
                     raise Refuse("array member %s::%s" % (v.cls, nm))      # the draft spells m_<off>, not m_<o>[i]
                 raise Refuse("array member %s::%s" % (v.cls, nm))
-            if o != off or (want != "?" and mw != w) or not compatible(want, ty) or nm != "m_%x" % off:
+            if o != off or (want != "?" and mw != w) or not compatible(want, ty) or nm != "m_%x" % off and not ANYNAME:
                 raise Refuse("0x%X: %s %s::%s, draft %s" % (off, ty, v.cls, nm, want))
             continue
         n, sp, ind, pre = v.pads[o]
         if want == "?":
             want, w = "u8", 1
-        if off % w or w > v.align or off + w > o + n:
+        if off % w or w > v.align and not raisable(v, w) or off + w > o + n:
             raise Refuse("0x%X %s does not fit the pad %s%X[%d] of %s" % (off, want, pre, o, n, v.cls))
         if re.search(r"\bm_%x\b" % off, v.text[v.span[0]:v.span[1]]):
             raise Refuse("name m_%x already used in %s" % (off, v.cls))
         for o2, t2 in plan[v.path].items():
-            w2 = 4 if t2.endswith("*") else SCALAR[canon(t2)]
+            w2 = 4 if t2.endswith("*") or FPT.fullmatch(t2) else SCALAR[canon(t2)]
             if o2 < off + w and off < o2 + w2 and (o2, t2) != (off, want):
                 raise Refuse("two draft fields overlap at 0x%X" % off)
         plan[v.path][off] = want; views[v.path] = v
@@ -545,9 +817,13 @@ def fold(cls, fields, tag="landlint_m2c owner fold"):
                 continue
             lines, pos = [], po
             for o in inside:
-                ty = new[o]; w = 4 if ty.endswith("*") else SCALAR[canon(ty)]
+                ty = new[o]; w = 4 if ty.endswith("*") or FPT.fullmatch(ty) else SCALAR[canon(ty)]
                 if o > pos:
                     lines.append("%su8 %s%X[0x%x];" % (ind, pre, pos, o - pos))
+                fp = FPT.fullmatch(ty)
+                if fp:
+                    lines.append("%s%s (*m_%x)(%s);  // +0x%x, %s" % (ind, fp.group(1), o, fp.group(2), o, tag)); pos = o + w
+                    continue
                 decl = ty if ty.endswith("*") else ty + " "
                 decl = decl.replace(" *", " *") if decl.endswith("*") else decl
                 lines.append("%s%sm_%x;  // +0x%x, %s" % (ind, decl if decl.endswith((" ", "*")) else decl + " ", o, o, tag))

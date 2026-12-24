@@ -17,6 +17,9 @@ not an import stub, has a v1.4 address, not in config/as-rev2/matched.csv) gets 
   online-touch   game code in another module that calls an online function (glue; held back)
   lib-nw         g6t800: NintendoWare (nw::) by vtable RTTI / name order, or between two nw:: functions: NEEDED
   pawn           g6t800: a Pawn/AMX C function (matched source or kept draft defines amx_* / n_*): not needed
+  lib-pead       g6t2873: pead (Nintendo's base library, address runs below): NEEDED, its own library line
+  pead-unused    g6t2873: pead's stream formats and number parser: not needed
+  compiler-runtime  g6t2873: the body is armcc's own helper (ARMCC_HELPERS): the compiler emits it, no source is written
   game           port-relevant game code: what workers get
 
 Features (bytes of every function, calls, pool strings) are parsed once and cached in
@@ -26,9 +29,11 @@ import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the d
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import bisect
+import bisect
 import collections
 import csv
 import hashlib
+import io
 import os
 import pickle
 import re
@@ -41,7 +46,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
+import ledger as ledgers
+import ramdir
 import timing
+from workscope import WORK_CLASSES
 
 VER = "as-rev2"
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
@@ -82,19 +90,66 @@ def starts_overlay(rows):
         for at, mode in extra.get(mod, []):                 # first the re-marks (the split below shifts the indexes)
             if at in have and mode == "thumb":
                 rs[have[at]] = dict(rs[have[at]], mode="thumb")
+        # g6t1610: the split is made in Rev 2 space. The place of a start is Image.translate (what match.py judges), not row start
+        # + offset (wrong for "differs" rows); a place where a row already starts is no new function; one in a gap gets its own row.
+        im = None
+        starts = {int(r["start"], 16) for r in rs}
+        # g6t2071: AT mirrors the start of each row of RS; the row below a place was found by parsing every row for every start
+        # (starts x rows: 5 s of CPU on code.bin)
+        ats = [int(r["start"], 16) for r in rs]
+        ordered = all(a <= b for a, b in zip(ats, ats[1:]))
+
+        def last_below(p, keep=lambda i: True):
+            """the index of the row with the highest start under P (the last of equal starts), -1 when none"""
+            if ordered:
+                return next((i for i in range(bisect.bisect_left(ats, p) - 1, -1, -1) if keep(i)), -1)
+            return max(((v, i) for i, v in enumerate(ats) if v < p and keep(i)), default=(0, -1))[1]
         for at, mode in sorted(extra.get(mod, [])):
             if at in have:
                 continue
-            for i, r in enumerate(rs):
-                if not r["main"] or r["kind"] == "stub":
+            try:
+                import config
+                im = im or config.Image(mod, VER)
+                p = im.translate(at)
+            except Exception:
+                continue
+            if p in starts:
+                continue
+            i = last_below(p)
+            r = rs[i] if i >= 0 else next(x for x in rs if x["main"])
+            s, e, body = int(r["start"], 16), int(r["end"], 16), int(r["body"])
+            if p >= e and (r["kind"] == "stub" or not r["main"]):     # a gap behind a linker stub: template = the last real row
+                j = last_below(p, lambda k: rs[k]["kind"] != "stub" and rs[k]["main"])
+                t = rs[j] if j >= 0 else next((x for x in rs if x["kind"] != "stub" and x["main"]), None)
+                if t is None:
                     continue
-                m, s, e, body = int(r["main"], 16), int(r["start"], 16), int(r["end"], 16), int(r["body"])
-                if m < at < m + (e - s):
-                    cut = at - m
-                    rs[i] = dict(r, end="%08X" % (s + cut), body=str(min(body, cut)))
-                    rs.insert(i + 1, dict(r, start="%08X" % (s + cut), main="%08X" % at, body=str(body - cut if body > cut else e - s - cut),
-                                          mode=mode, name="", status=r["status"]))
-                    break
+                r = t
+            elif p < e and r["kind"] == "stub" and r["main"]:     # functions behind a veneer inside its (too long) row: their own, game?
+                rs[i] = dict(r, end="%08X" % p, body=str(min(body, p - s)))
+                r, body = dict(r, kind="-", library="game?"), 0
+                entry = functable.table().get(mod, {}).get(at)
+                if not entry:
+                    continue
+                size = min([entry[0] - at, e - p] + [x - p for x in starts if x > p])
+                starts.add(p)
+                rs.insert(i + 1, dict(r, start="%08X" % p, end="%08X" % e, main="%08X" % at, body=str(size), mode=mode, name=""))
+                ats.insert(i + 1, p)
+                continue
+            elif p < e and not r["main"]:
+                continue
+            if p < e and p >= s:
+                cut = p - s
+                rs[i] = dict(r, end="%08X" % p, body=str(min(body, cut)))
+                size = body - cut if body > cut else e - p
+            else:
+                entry = functable.table().get(mod, {}).get(at)
+                if not entry:
+                    continue
+                size = min([entry[0] - at] + [x - p for x in starts if x > p])
+                e = p + size
+            starts.add(p)
+            rs.insert(i + 1, dict(r, start="%08X" % p, end="%08X" % e, main="%08X" % at, body=str(size), mode=mode, name=""))
+            ats.insert(i + 1, p)
         out += rs
     return out
 
@@ -126,7 +181,7 @@ def features():
     srcs = [ROOT / "config" / VER / "functions.csv", ROOT / "config" / VER / "imports.csv", ROOT / "orig" / VER / "exefs" / "code.bin"] \
         + (sorted(functable.STARTS_D.glob("*.txt")) if functable.STARTS_D.is_dir() else [])
     key = hashlib.sha1("|".join(f"{p.stat().st_size}:{int(p.stat().st_mtime)}" for p in srcs).encode() + b"v6").hexdigest()[:12]
-    cache = G6 / "cache" / f"scope_feat_{key}.pkl"
+    cache = ramdir.cache(G6 / "cache" / f"scope_feat_{key}.pkl")
     if cache.exists():
         return pickle.load(open(cache, "rb"))
     stubs = {(r["module"], int(r["stub"], 16)): (r["tmodule"], int(r["target"], 16)) for r in imports}
@@ -273,7 +328,35 @@ def universe(matched=False):
     return rows
 
 
-def classify(feat, rows):
+def read_anchors(path=None):
+    """g6t1529: {(module, start)} of config/g6/scope_anchors.txt: places inside library code that anchor rule 2 although the function
+    table lists no library row there any more (joined into the function before, or re-marked ARM)."""
+    path = path or ROOT / "config" / "g6" / "scope_anchors.txt"
+    if not path.exists():
+        return set()
+    parts = (line.partition("#")[0].split() for line in path.read_text(encoding="utf-8").splitlines())
+    return {(p[0], int(p[1], 16)) for p in parts if p}
+
+
+def between(order, cls, barrier, fam):
+    """rule 2, the linker keeps a library together: unclassified code between two seeds of one family gets that family."""
+    last, run = None, []
+    for k in order:
+        c = cls.get(k)
+        if k in barrier and not c:
+            last, run = None, []
+        elif c and fam(c[0]):
+            if last == fam(c[0]):
+                for j in run:
+                    cls[j] = (last, "between two " + last + " functions")
+            last, run = fam(c[0]), []
+        elif c:
+            last, run = None, []
+        else:
+            run.append(k)
+
+
+def classify(feat, rows, anchors=None):
     """{(module, start): (class, why)} for every function in rows (and the seeds of the rest)."""
     todo = {(r["module"], int(r["start"], 16)) for r in rows}
     cls = {}
@@ -319,21 +402,13 @@ def classify(feat, rows):
         if r["library"] == "game":
             barrier.add(k)
     # 2. the linker keeps a library together: unclassified code between two seeds of one family
-    order = sorted(k for k in feat if k[0] == "code.bin" and feat[k]["kind"] != "stub")
-    last, run = None, []
-    for k in order:
-        c = cls.get(k)
-        if k in barrier and not c:
-            last, run = None, []
-        elif c and fam(c[0]):
-            if last == fam(c[0]):
-                for j in run:
-                    cls[j] = (last, "between two " + last + " functions")
-            last, run = fam(c[0]), []
-        elif c:
-            last, run = None, []
-        else:
-            run.append(k)
+    anchors = read_anchors() if anchors is None else anchors
+    virtual = {k for k in anchors if k not in feat}          # g6t1529: an address inside a joined function still anchors
+    for k in anchors:
+        if k not in cls:
+            cls[k] = ("sdk", "library anchor (scope_anchors.txt)")
+    order = sorted({k for k in feat if k[0] == "code.bin" and feat[k]["kind"] != "stub"} | {k for k in virtual if k[0] == "code.bin"})
+    between(order, cls, barrier, fam)
     # 3. callers: code only library code calls is library code (to a fixed point)
     callers = collections.defaultdict(set)
     for k, f in feat.items():
@@ -379,6 +454,8 @@ def classify(feat, rows):
             cls[k] = ("online", f"module {k[0]}: {len(o)}/{n} type_info names online")
         elif any(cls.get(c, ("",))[0] == "online" for c in feat[k]["calls"]):
             cls[k] = ("online-touch", "calls an online function")
+    for k in virtual:
+        cls.pop(k, None)
     cls["__modev__"] = (modev, onmods)
     cls["__netapp__"] = netapp
     return cls
@@ -452,7 +529,7 @@ def evidence(cls, table=None, vt=None, G=None):
 
 
 def lib_split(cls, rows, ev, pawn=()):
-    """g6t800 (owner 12-18: NintendoWare is needed, the CTR SDK / Pawn are not): split the library code.
+    """g6t800 (NintendoWare is needed, the CTR SDK / Pawn are not): split the library code.
       lib-nw  a code.bin function whose own evidence is nw::, or whose nearest evidence below AND above are both
               nw:: (the linker keeps the nw objects together: bands 0x2E6E40-0x339B4C, 0x4B28D8-0x4C4470, ...)
       pawn    a function a matched source / kept draft defines as a Pawn/AMX C function (amx_*, n_*; g6t779)
@@ -528,9 +605,57 @@ def veneers(match, rows):
     return out
 
 
+# pead (Nintendo's base library, RTTI N4pead..): address runs in code.bin (as-rev2) around its vtables, a library line
+# of its own. pead-unused: the text/binary stream formats and the number parser, built only by one static initializer
+PEAD_UNUSED = ((0x3B8060, 0x3BA9C0), (0x569B9C, 0x56AF48))
+# The third run ends behind its last pead vtable slot (g6t2873): the rows from 0x56AFC8 on have no pead evidence,
+# call game functions and are used by game classes: they stay game
+PEAD = ((0x3B7928, 0x3BD458), (0x4D3E28, 0x4D4668), (0x569B9C, 0x56AFC8))
+
+
+def pead_split(cls, rows):
+    """g6t2873 (): pead rows leave class game: lib-pead (worked on) / pead-unused (not)"""
+    for r in rows:
+        k = (r["module"], int(r["start"], 16))
+        if k[0] != "code.bin" or cls.get(k, ("game",))[0] != "game":
+            continue
+        if any(a <= k[1] < b for a, b in PEAD_UNUSED):
+            cls[k] = ("pead-unused", "pead stream format / number parser")
+        elif any(a <= k[1] < b for a, b in PEAD):
+            cls[k] = ("lib-pead", "pead address run")
+
+
+# g6t2873: whole function bodies armcc 4.1 b1049 -O3 -Otime emits itself (one copy per image, called by bl)
+ARMCC_HELPERS = {bytes.fromhex("002091e5043091e5002080e5043080e51eff2fe1"):     # ldr r2; ldr r3; str r2; str r3; bx lr
+                 "__ARM_common_memcpy4_8"}
+
+
+def compiler_helpers(match, rows):
+    """{where: helper name}: rows whose whole body is one of ARMCC_HELPERS"""
+    out = {}
+    sizes = {len(b) for b in ARMCC_HELPERS}
+    for r in rows:
+        if r["mode"] != "arm" or int(r["body"]) not in sizes:
+            continue
+        try:
+            image, addr, main = match.locate(r["where"])
+            name = ARMCC_HELPERS.get(image.bytes(addr, int(r["body"])))
+        except BaseException:
+            continue
+        if name:
+            out[r["where"]] = name
+    return out
+
+
+# g6t2873 (g6t1776 / g6t1741): one NintendoWare float-curve template, include/Unk_FloatCurve.h
+NW_FLOAT_CURVE = frozenset("0x" + a for a in (
+    "00543EEC 005440CC 00544208 00544430 00544614 00544758 00544978 00544B70 "
+    "0054703C 00547204 00547334 0054755C 00547740 0054787C 00547A9C 00547C94").split())
+
+
 def input_key():
     """g6t654: sha1 of what scope.tsv is a function of: the function table (functions.csv, imports.csv) and the matched ledger, both games"""
-    h = hashlib.sha1(b"scope-key-v4")       # g6t800: lib-nw / pawn split; g6t889: + starts.d
+    h = hashlib.sha1(b"scope-key-v7")       # g6t800: lib-nw / pawn split; g6t889: + starts.d; g6t2873: pead, runtime
     import functable
     for p in sorted(functable.STARTS_D.glob("*.txt")) if functable.STARTS_D.is_dir() else []:
         h.update(p.name.encode() + p.read_bytes())
@@ -538,9 +663,58 @@ def input_key():
         for n in ("functions.csv", "imports.csv", "matched.csv", "vtables.csv"):
             p = ROOT / "config" / v / n
             h.update(p.read_bytes() if p.exists() else b"-")
+    p = ROOT / "config" / "g6" / "scope_anchors.txt"           # g6t1529
+    h.update(p.read_bytes() if p.exists() else b"-")
+    p = ROOT / "config" / "g6" / "runtime_ranges.tsv"   # g6t2873
+    h.update(p.read_bytes() if p.exists() else b"-")
+    p = ROOT / "config" / "g6" / "handasm.txt"          # g6t1537
+    h.update(p.read_bytes() if p.exists() else b"-")
     p = ROOT / "config" / "g6" / "classgraph.json"     # g6t771: name-order rule
     h.update(p.read_bytes() if p.exists() else b"-")
     return h.hexdigest()
+
+
+def fragments(match, rows):
+    """{where: reason} of the queued ARM functions that jump (b, beq...) from their listed body to
+    an address past it that is no function start: Ghidra cut one function in two, the listed size
+    is shorter than the code that runs on (the judge wants the whole function). a function that
+    ends in a tail call to a real function start is no fragment."""
+    import functable
+    out, images, starts = {}, {}, {}
+    for r in rows:
+        module, _ = match.split_where(r["where"])
+        body = int(r["body"])
+        if body < 8 or r["mode"] == "thumb":
+            continue
+        if module not in images:
+            image = images[module] = match.config.Image(module, match.config.VERSION)
+            table = functable.table().get(module[:-4] if module.endswith(".cro") else module, {})
+            starts[module] = {image.translate(a) for a in table}
+        image, known = images[module], starts[module]
+        start = int(r["rev2"], 16)
+        try:
+            words = struct.unpack(f"<{body // 4}I", image.bytes(start, body // 4 * 4))
+        except struct.error:
+            continue
+        for i, w in enumerate(words):
+            if (w >> 24) & 0xF != 0xA or w >> 28 == 0xF:
+                continue
+            imm = w & 0xFFFFFF
+            imm = imm - 0x1000000 if imm & 0x800000 else imm
+            target = start + i * 4 + 8 + (imm << 2)
+            if start + body <= target < start + body + 0x1000 and target not in known:
+                out[r["where"]] = f"fragment (branches to {target:08X} past its listed end {start + body:08X}, no function start there)"
+                break
+    return out
+
+
+def out_of_scope():
+    """g6t310: canonical wheres config/scope.tsv classes as online / online-touch / SDK (tools/g6/scope.py). """
+    p = ROOT / "config" / "scope.tsv"
+    if not p.exists():
+        return set()
+    with open(p, encoding="utf-8", newline="") as f:
+        return {canon(r["where"]) for r in csv.DictReader(f, delimiter="\t") if r["class"] not in WORK_CLASSES}   # g6t800: workscope (veneer/fragment/pawn too)
 
 
 def main():
@@ -565,15 +739,20 @@ def main():
     netapp = cls.pop("__netapp__")
     moved = name_order(cls, rows)
     split = lib_split(cls, rows, evidence(cls), pawn_defs())     # g6t800: lib-nw (needed) / pawn split
+    pead_split(cls, rows)
     t2 = time.time()
-    # fragments: of what is left as game code (claim.py's rule)
-    import claim
+    # fragments: of what is left as game code 
     import match
     q = [dict(where=r["where"], body=r["body"], mode=r["mode"], rev2=r["start"]) for r in rows
-         if cls.get((r["module"], int(r["start"], 16)), ("game",))[0] in ("game", "lib-nw")]     # g6t800: work scope
-    frag = claim.fragments(match, q)
+         if cls.get((r["module"], int(r["start"], 16)), ("game",))[0] in WORK_CLASSES]     # g6t800: work scope
+    frag = fragments(match, q)
     venr = veneers(match, rows)
     t3 = time.time()
+    import handasm
+    hand = set(handasm.load())
+    import runtimelib
+    rt = runtimelib.ranges()
+    helpers = compiler_helpers(match, rows)
     cnt, size = collections.Counter(), collections.Counter()
     for r in rows:
         k = (r["module"], int(r["start"], 16))
@@ -582,6 +761,14 @@ def main():
             c = ("veneer", "linker stub: ldr pc, [pc, #-4]")
         elif r["where"] in frag:
             c = ("fragment", frag[r["where"]][:60])
+        if c[0] in WORK_CLASSES and r["where"] in hand:      # g6t1537: no C++ can match it: out of every work list
+            c = ("handasm", "config/g6/handasm.txt")
+        if c[0] == "game" and runtimelib.label(r["where"], rt):   # g6t2873: armcc libm / software AES
+            c = ("sdk", runtimelib.label(r["where"], rt))
+        if c[0] == "game" and r["where"] in NW_FLOAT_CURVE:       # g6t2873: stays in work scope
+            c = ("lib-nw", "NintendoWare float-curve template (include/Unk_FloatCurve.h)")
+        if c[0] == "game" and r["where"] in helpers:              # g6t2873
+            c = ("compiler-runtime", "body is armcc's " + helpers[r["where"]])
         if r["name"].startswith("_ZN2nw"):
             c = ("lib-nw", "nw:: symbol")     # g6t852: named rows (matched only reach here)
         elif r["name"].startswith("_ZN2nn"):
@@ -591,12 +778,13 @@ def main():
         size[c[0]] += int(r["body"])
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with open(out, "w", encoding="utf-8", newline="") as f:
+    with io.StringIO() as f:            # g6t1423: written only when it changed
         f.write("where\trev2\tbody\tmode\tstatus\tclass\twhy\n")
         for r in sorted(rows, key=lambda r: (r["module"], int(r["start"], 16))):
             if a.matched and not r["matched"]:
                 continue
             f.write("\t".join((r["where"], r["start"], r["body"], r["mode"], r["status"], r["cls"][0], r["cls"][1])) + "\n")
+        ledgers.atomic(out, f.getvalue().encode())
     lines = [f"scope of {len(rows)} {'game-table (matched + unmatched)' if a.matched else 'unmatched'} functions, {sum(size.values())} bytes (Rev 2)", f"{'class':14} {'functions':>9} {'bytes':>9}"]
     lines += [f"{c:14} {cnt[c]:9} {size[c]:9}" for c in sorted(cnt, key=lambda c: -size[c])]
     ev = collections.Counter()
@@ -622,13 +810,13 @@ def main():
     lines.append("library split (g6t800) moved: " + ", ".join(f"{a}->{b} {n}" for (a, b), n in sorted(sv.items())))
     lines.append(f"features {t1 - t0:.1f} s, classify {t2 - t1:.1f} s, fragments {t3 - t2:.1f} s")
     if Path(a.out) == ROOT / "config" / "scope.tsv":
-        (ROOT / "config" / "scope.key").write_text(input_key() + "\n")
+        ledgers.atomic(ROOT / "config" / "scope.key", (input_key() + "\n").encode())
         try:
             import importmap      # g6t977: imports.csv follows scope/function-table changes
             importmap.refresh()
         except Exception as e:
             print("importmap refresh skipped:", str(e)[:100])
-    (out.parent / ("scope_matched_summary.txt" if a.matched else "scope_summary.txt")).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    ledgers.atomic(out.parent / ("scope_matched_summary.txt" if a.matched else "scope_summary.txt"), ("\n".join(lines) + "\n").encode())
     print("\n".join(lines))
     timing.log("scope", time.time() - t0, time.process_time() - c0, len(rows), f"game {cnt['game']} fns {size['game']} B")
     globals()["_rows"] = rows

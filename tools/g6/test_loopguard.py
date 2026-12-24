@@ -178,6 +178,23 @@ def test_helpers():
     assert lg.core("*(int *)(p + 8)") == lg.core("*(uint *)(p + 8)") != lg.core("*(char *)(p + 8)")
 
 
+def test_positive_g6t2787():
+    goto = ("    i = 0;\n    n = p[7];\n    if (!(n <= 0U)) {\nloop_1:\n        if (p[i] == id) {\n            goto found;\n        }\n"
+            "        i += 1;\n        if (n > i) {\n            goto loop_1;\n        }\n    }\n")
+    out = lg.positive(goto)
+    assert "for (i = 0; n > i; i += 1) {" in out and "loop_1" not in out and out.index("n = p[7]") < out.index("for (")
+    do = "    i = 0;\n    if (n > 0U) {\n        do {\n            f(i);\n            i += 1;\n        } while (n > i);\n    }\n"
+    assert "for (i = 0; n > i; i += 1) {" in lg.positive(do)
+    two = do + do.replace("i ", "j ").replace("(i)", "(j)").replace("> i)", "> j)")
+    assert lg.positive(two).count("for (") == 2 and [lg.positive(two, n).count("for (") for n in range(3)] == [1, 1, 0]
+    import widthmoves
+    assert [l for l, _ in widthmoves.variants("lpos", two, None, None)] == ["all", "loop 0", "loop 1"]
+    assert widthmoves.variants("lpos", "x = 1;\n", None, None) == []
+    for bad in (do.replace("while (n > i)", "while (m > i)"), do.replace("f(i);", "if (f(i)) break;"), goto.replace("n = p[7]", "n = p[i]"),
+                do.replace("f(i);", "if (f(i)) continue;")):
+        assert lg.positive(bad) == bad
+
+
 if __name__ == "__main__":
     for n, f in sorted(globals().items()):
         if n.startswith("test_"):

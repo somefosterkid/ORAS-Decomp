@@ -2,7 +2,7 @@
 
   python3 -I tools/g6/sweep.py [run] [--no-land] [--farm-min 10] [--jobs 12] [--force]   # one pass (lockfile)
   python3 -I tools/g6/sweep.py why [VERDICTS.tsv]        # failure categories of the autoport verdicts
-  tools/g6/sweep.sh [--cron]                        # nice 19 + ionice idle; --cron: skip when nothing moved
+  python3 tools/g6/sweep.py [--cron]                        # nice 19 + ionice idle; --cron: skip when nothing moved
 
 stages (each logged as sweep_<stage> in logs/timings.tsv; a stage whose inputs did not change is skipped):
   redraft   tools/g6/redraft.sh (g6t55: incremental Ghidra sync of changed functions + autoport --redrafted)
@@ -74,13 +74,14 @@ WT = G6 / ("wt-" + BRANCH)
 PY = [sys.executable, "-I"]
 COLS = ["where", "mod", "start", "key", "name", "status", "diffs", "size", "why", "src", "run", "origin"]
 sys.path.insert(0, str(HERE))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 
 
 WORKER_MB = 300     # measured peak RSS of one judge worker (python + armcc under wibo), x1.5 headroom below
 
 
 def mem_jobs():
-    """all cores at nice 19, but sized to memory: min(nproc, half of MemAvailable / (WORKER_MB x 1.5)) (owner 12-15:
+    """all cores at nice 19, but sized to memory: min(nproc, half of MemAvailable / (WORKER_MB x 1.5)) (
     several agents run bulk jobs at once, so a run assumes at most half of what is free)."""
     try:
         avail = next(int(l.split()[1]) for l in open("/proc/meminfo") if l.startswith("MemAvailable")) // 1024
@@ -94,7 +95,7 @@ def mem_jobs():
 
 
 def gate(name, key, min_s=None):
-    """g6t411 (owner 12-16: NO timers). True when the stage should run: its input key (tool version + the inputs it
+    """g6t411 (NO timers). True when the stage should run: its input key (tool version + the inputs it
     reads) differs from the key of its last COMPLETED run here. min_s is ignored (kept so old callers read the same).
     The key is stored at once; gate_reset(name) forgets it when the run was cut short (it resumes on the next trigger)."""
     p = SW / "stage_gate.tsv"
@@ -396,7 +397,7 @@ def tool_key(autoport):
     h = hashlib.sha1(("judge_epoch=%s|autoport=%s|" % (getattr(match, "JUDGE_EPOCH", 0),
                                                        getattr(autoport, "AUTOPORT_VERSION", 0))).encode())
     for name, b in match.judge_stamp_parts():
-        if name not in ("match.py", "symbols") + MODULE_PARTS:
+        if name not in ("match.py", "symbols") + MODULE_PARTS + match.EPOCH_CODE + match.EPOCH_DATA:   # g6t1322: see there
             h.update(("%s|%s\n" % (name, hashlib.sha1(b).hexdigest())).encode())
     return h.hexdigest()
 
@@ -828,7 +829,7 @@ def split_branches():
     return names
 
 
-STAGE = G6 / ("wt-" + BRANCH + "S")     # landlint's staging tree (detached; wt_gc keeps detached worktrees)
+STAGE = G6 / ("wt-" + BRANCH + "S")     # landlint's staging tree (detached)
 
 
 def landlint_steps(branch):
@@ -1157,14 +1158,12 @@ def cron_stamp():
 
 
 def st_housekeeping():
-    """every run: drop merged / abandoned idle worktrees (wt_gc.py) and trim the object cache to its budget (objcache.py trim).
+    """every run: trim the object cache to its budget (objcache.py trim).
     Runs after every gate of this run, never inside one (trim also refuses while any gate or merge process exists)."""
     t = time.time()
     tools = REPO / "tools" / "g6"
-    r = sh([sys.executable, "-I", str(tools / "wt_gc.py"), "--apply", "--minutes", "360", "--abandoned-hours", "6"], timeout=3600)
-    dropped = next((l for l in r.stdout.splitlines() if l.startswith("dropped ")), "wt_gc failed: " + r.stderr[-120:])
     r2 = sh([sys.executable, "-I", str(tools / "objcache.py"), "trim"], timeout=3600)
-    note = "%s; %s; %.0f s" % (dropped, (r2.stdout.strip().splitlines() or ["objcache trim failed"])[-1], time.time() - t)
+    note = "%s; %.0f s" % ((r2.stdout.strip().splitlines() or ["objcache trim failed"])[-1], time.time() - t)
     print("[sweep] housekeeping:", note, flush=True)
     return 0, note
 

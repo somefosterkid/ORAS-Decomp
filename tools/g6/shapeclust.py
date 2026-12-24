@@ -40,6 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 sys.path.insert(0, str(ROOT / "tools"))
 import timing
 
@@ -188,8 +189,8 @@ def canon(w):
 def all_markers():
     """{where: (rev2, body, markers)} of every game ARM function of scope.tsv, cached."""
     sp = ROOT / "config" / "scope.tsv"
-    stamp = f"{FP_VERSION}|{sp.stat().st_size}|{sp.stat().st_mtime_ns}"
-    path = CACHE / f"shapeclust_{hashlib.sha1(stamp.encode()).hexdigest()[:16]}.pkl"
+    stamp = f"{FP_VERSION}|{hashlib.sha1(sp.read_bytes()).hexdigest()}"
+    path = ramdir.cache(CACHE / f"shapeclust_{hashlib.sha1(stamp.encode()).hexdigest()[:16]}.pkl")
     try:
         return pickle.loads(path.read_bytes())
     except (OSError, EOFError, pickle.UnpicklingError):
@@ -222,8 +223,8 @@ def done_and_tried():
     with open(ROOT / "config" / VER / "matched.csv", encoding="utf-8", newline="") as f:
         done = {canon(r["where"]) for r in csv.DictReader(f)}
     try:
-        p = G6 / "farm" / "closeness_seen_words2.json"      # g6t125 metric; the older file until closeness.py runs
-        seen = set(json.loads((p if p.exists() else G6 / "farm" / "closeness_seen.json").read_text()))
+        import closeness                    # g6t125 metric; the older file until closeness.py runs
+        seen = set(closeness.load_seen() or json.loads((G6 / "farm" / "closeness_seen.json").read_text()))
     except (OSError, ValueError):
         seen = set()
     return done, seen

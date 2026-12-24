@@ -13,7 +13,10 @@ _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.joi
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import argparse
 import csv
+import hashlib
+import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -43,6 +46,22 @@ QUEUED = SW / "flag_queued.tsv"     # g6t838: (draft key, set) pairs in batch jo
 
 
 
+SLACK = 4       # = bestof.SLACK: words a draft may be farther when it is closer in aligned
+
+
+def judge(check, jobs, n):
+    """check(jobs, workers=n); when the judge itself crashes on one source (g6t2333: match.destructor_address on an odd
+    symbol name), halve until it is alone: that one is an "error", the others are judged"""
+    try:
+        return check(jobs, workers=n) if jobs else []
+    except Exception as e:
+        if len(jobs) == 1:
+            print("flagrescore: judge crashed on %s: %r" % (jobs[0][1], e), flush=True)
+            return [([("error", 0)], [])]
+        half = len(jobs) // 2
+        return judge(check, jobs[:half], n) + judge(check, jobs[half:], n)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sets", default="fpreg,O2,fpregO2")
@@ -51,6 +70,7 @@ def main():
     ap.add_argument("--chunk", type=int, default=2500)
     ap.add_argument("--where-file", default="")
     ap.add_argument("--force", action="store_true", help="g6t721: judge the where-file rows under every set even when flag_cache marks the (draft, set) pair covered (a range found later, k3_g6t706 form)")
+    ap.add_argument("--jobs", type=int, default=0)
     a = ap.parse_args()
     sets = a.sets.split(",")
     cache = SW / "flag_cache.tsv"
@@ -71,7 +91,7 @@ def main():
     if a.count:
         return
     import poolsize
-    # g6t281: at most a quarter of MemAvailable (owner cap) and the cores this process may run on (taskset)
+    # g6t281: at most a quarter of MemAvailable and the cores this process may run on
     jobs = poolsize.workers(400, share=0.25, cores=len(os.sched_getaffinity(0)))
     print("jobs", jobs, flush=True)
     T0 = time.time()
@@ -100,4 +120,6 @@ def main():
     print("total %.0fs, %.0f CPU-s (children)" % (time.time() - T0, tc[2] + tc[3]))
 
 
-main()
+
+if __name__ == "__main__":
+    main()

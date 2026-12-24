@@ -20,3 +20,10 @@
 
 ## Tools
 fm_show.py, hand_judge.py; allocator effects need source-shape probes, there is no tool lever.
+
+## Aligned 0, only registers left: wordsearch.py (g6t2740)
+Census of 1456 such rows (aligned0census.py, aligned0regs.py): 1304 registers only, 105 a wrong callee, constant or data address that aligned hides,
+33 a branch to another block, 11 pool order. structsearch.py stopped at aligned 0; wordsearch.py searches on (aligned, words), best state first, over the
+structural moves and the regtrace/regfix2/regflow rewrites together: 1438 rows, 190 drafts equal to the game, 73 honest matches, 55 rows closer (598 words).
+The other equal drafts still hold a goto or store a vtable address by hand: the registers are solved, write the loop or the class.
+A move that reads another parameter (paramsub, paramperm) counts only when the draft ends equal: it wins words by luck. The sweep runs it (kind word).

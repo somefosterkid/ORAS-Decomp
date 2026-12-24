@@ -30,6 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 WORK = G6 / "cache" / "bucketrun"
 
@@ -37,6 +38,19 @@ WORK = G6 / "cache" / "bucketrun"
 def tsv(p):
     with open(p, encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
+
+
+def where_list(args):
+    """--where values: row names, @FILE or the path of a list file (first column of each line; g6t1187: a list file
+    was read as a row name and gave 0 drafts without an error)"""
+    out = set()
+    for a in args:
+        f = Path(a[1:] if a.startswith("@") else a)
+        if a.startswith("@") or f.is_file():
+            out.update(ln.split()[0] for ln in f.read_text().splitlines() if ln.strip() and not ln.startswith("#"))
+        else:
+            out.add(a)
+    return out
 
 
 def bucket_rows(name):
@@ -218,7 +232,12 @@ def main():
         a.bucket = "ALL" if a.where else "ALA"
     rows = bucket_rows(a.bucket)
     if a.where:
-        rows = [r for r in rows if r["where"] in set(a.where)]
+        want = where_list(a.where)
+        rows = [r for r in rows if r["where"] in want]
+        out = want - {r["where"] for r in rows}
+        if out:     # g6t1187: rows were dropped silently; only the draft count showed it
+            print("bucketrun: %d of %d --where rows skipped (not an open row of the work scope in bucket %s): %s%s" % (
+                len(out), len(want), a.bucket, " ".join(sorted(out)[:8]), " ..." if len(out) > 8 else ""))
     if a.sample and len(rows) > a.sample:
         by_b = collections.defaultdict(list)
         for r in rows:

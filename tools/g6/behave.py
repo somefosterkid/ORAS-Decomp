@@ -60,7 +60,8 @@ LIMIT = 20000           # instructions per run and side
 MAXPAGES = 3000
 JUNK = 0xDEAD0000
 NOP = 0xE1A00000
-VERSION = 5             # g6t1000: a call to a __declspec(noreturn) callee ends the run on both sides; a (void) one compares
+VERSION = 7             # g6t2779: a data_<addr> the draft defines stands at its address (section_place)
+                        # v6: g6t1000: a call to a __declspec(noreturn) callee ends the run on both sides; a (void) one compares
                         # no argument registers (v4: no void rule; v2: g6t993 Arity)
 
 
@@ -207,6 +208,35 @@ def game_side(image, addr, glen):
     return Side(OWN + addr, code, canon=canon, name="game")
 
 
+DEFINED = re.compile(r"data_[0-9A-Fa-f]{8}")
+
+
+def section_place(image, obj, index):
+    """g6t2779: (address, [(start, end)]) of an object's zero-initialised section in the executable, or None. A static
+    initialiser reaches the globals its file DEFINES through the section symbol (.bss + offset), so they had no address.
+    The section stands where its symbols data_<addr> say, each address read as a declared one's is (match.symbol_address);
+    only when every data symbol of the section has such a name, all of them give the same section address (one linker
+    placement), and the game has writable, zero-initialised memory there. The ranges are the proven symbols' own."""
+    import match
+    sec = obj.sections[index]
+    if image is None or image.name != "code.bin" or sec["kind"] != 8:       # SHT_NOBITS: no bytes of ours to compare
+        return None
+    base, spans = None, []
+    for y in obj.symbols:
+        if y["section"] != index or y["kind"] != 1:                         # STT_OBJECT
+            continue
+        at = match.symbol_address(y["name"], image) if DEFINED.fullmatch(y["name"]) else None
+        if at is None or at[0] is not None or not y["size"]:
+            return None
+        lo, hi = at[1], at[1] + y["size"]
+        if base not in (None, lo - y["value"]) or not image.rw <= lo < hi <= image.rw + image.rw_size + image.bss_size \
+                or any(image.bytes(lo, y["size"])):
+            return None
+        base = lo - y["value"]
+        spans.append((y["value"], y["value"] + y["size"]))
+    return (base, spans) if spans else None
+
+
 def our_side(image, base, code, relocs, obj, canon=None):
     """our body linked at base: calls go to slots (base + 0x200000 + 4*i) that stand for the symbol"""
     import match
@@ -214,6 +244,7 @@ def our_side(image, base, code, relocs, obj, canon=None):
     code = bytearray(code)
     targets, unresolved = {}, []
     secoff, blob = {}, bytearray()
+    places = {}
     subst = calltax.inline_words(image, bytes(code), relocs)
     for off in calltax.nop_offsets(image, bytes(code), relocs):
         subst.setdefault(off, (int.from_bytes(code[off:off + 4], "little") & 0xF0000000) | (NOP & 0x0FFFFFFF))
@@ -242,6 +273,11 @@ def our_side(image, base, code, relocs, obj, canon=None):
         if at is not None:
             return canon_addr(image, at[0], at[1]) + mine
         if 0 < sym["section"] < len(obj.sections):
+            s, off = sym["section"], sym["value"] + mine
+            if s not in places:
+                places[s] = section_place(image, obj, s)
+            if places[s] and any(lo <= off < hi for lo, hi in places[s][1]):
+                return places[s][0] + off
             return local(sym) + mine
         unresolved.append(name)
         return syn(name) + mine
@@ -464,7 +500,7 @@ class Memory:
 
 
 def need_unicorn():
-    """unicorn is a venv package (local $G6_ROOT/venv; a batch job's venv gets it here on first use)"""
+    """unicorn is a venv package ($G6_ROOT/venv; installed on first use)"""
     try:
         import unicorn  # noqa
         return
@@ -668,7 +704,10 @@ ARGS = frozenset(["r0", "r1", "r2", "r3"] + ["s%d" % i for i in range(16)])
 
 class Arity:
     """which of r0-r3 / s0-s15 a game function reads before it writes them (its register arguments, a lower bound):
-    a short path walk over the callee's own code; nested direct calls pass on what is still unwritten"""
+    a short path walk over the callee's own code; nested direct calls pass on what is still unwritten.
+    maybe() = the registers the walk could not follow to a read or a write (a tail call through a register or an import stub, a
+    switch table, a virtual call, the depth or step limit, a pushed argument register when the stack is read); a register in
+    neither set is proven unread on every path. What capstone does not report as read is in maybe() too (_unreported)"""
 
     def __init__(self, image, listed=True):
         import capstone
@@ -696,12 +735,19 @@ class Arity:
         return (self.code_bin, addr) if self.code_bin.in_text(addr) else None
 
     def live(self, addr, thumb=False, depth=0):
+        return self.reads(addr, thumb, depth)[0]
+
+    def maybe(self, addr, thumb=False, depth=0):
+        return self.reads(addr, thumb, depth)[1]
+
+    def reads(self, addr, thumb=False, depth=0):
+        """(registers read before they are written, registers that may be read)"""
         key = (addr, thumb)
         if key in self.memo:
             return self.memo[key]
-        self.memo[key] = frozenset()
+        self.memo[key] = (frozenset(), ARGS)        # a cycle of calls: not followed
         at = self.where(addr)
-        out = self._walk(at[0], at[1], addr, thumb, depth) if at else frozenset()
+        out = self._walk(at[0], at[1], addr, thumb, depth) if at else (frozenset(), ARGS)
         self.memo[key] = out
         return out
 
@@ -730,37 +776,76 @@ class Arity:
         A = self.cs.arm
         return self._names(ins, [o.reg for o in ops if o.type == A.ARM_OP_REG])
 
+    def _unreported(self, ins, rd, wr):
+        """g6t1509: argument registers this instruction may read although capstone's regs_access does not say so: a shift amount
+        (add r1, r1, r2, lsl r0), the list of vstm / a conditional stmdb, uxtab / pkhbt / usat's operand, the accumulator of a
+        long multiply, the arguments of an svc"""
+        m = ins.mnemonic
+        if m.startswith("svc"):
+            return ARGS
+        named = set()
+        for r in re.findall(r"\b[rsd]\d+\b", ins.op_str):
+            named |= {"s%d" % (2 * int(r[1:])), "s%d" % (2 * int(r[1:]) + 1)} if r[0] == "d" else {r}
+        if not m.startswith(("smlal", "umlal", "umaal", "smlsl", "vmla", "vmls", "vnmla", "vnmls")):
+            named -= wr
+        return (named - rd) & ARGS
+
+    def proven(self, addr):
+        """is addr the start of an ARM function? An import stub's target has lost its Thumb bit: walked as ARM it proves nothing"""
+        import functable
+        import match
+        if ("proven", addr) in self.memo:
+            return self.memo["proven", addr]
+        at = self.where(addr)
+        main = match.untranslate(*at) if at else None       # the table is keyed by the v1.4 address
+        e = functable.table().get(prog_of(at[0]), {}).get(main) if main is not None else None
+        self.memo["proven", addr] = e is not None and e[2] == "arm"
+        return self.memo["proven", addr]
+
     def _walk(self, im, a0, c0, thumb, depth):
         cs = self.cs
         md = self.thumb if thumb else self.arm
-        live, seen, budget = set(), set(), 300
-        work = [(a0, frozenset())]
+        live, maybe, pushed, stack, seen, budget = set(), set(), set(), False, set(), 1000
+        work = [(a0, frozenset(), frozenset())]     # cw: (register, condition) written since the flags last changed
         A = cs.arm
         while work and budget > 0:
-            pc, written = work.pop()
+            pc, written, cw = work.pop()
             while budget > 0:
-                if (pc, written) in seen:
+                if (pc, written, cw) in seen:
                     break
-                seen.add((pc, written))
+                seen.add((pc, written, cw))
                 budget -= 1
                 try:
                     ins = next(md.disasm(im.bytes(pc, 4), pc), None)
                 except Exception:       # noqa
                     ins = None
                 if ins is None:
+                    maybe |= ARGS - written     # left the code we can read (a tail call out of the image)
                     break
                 try:
                     rd, wr = ins.regs_access()
                 except Exception:       # noqa
+                    maybe |= ARGS - written
                     break
                 rd, wr = self._names(ins, rd), self._names(ins, wr)
                 wr |= self._listed(ins)
-                if not ins.mnemonic.startswith(("push", "stmdb", "vpush")):
-                    live |= (rd & ARGS) - written
                 always = ins.cc in (A.ARM_CC_AL, A.ARM_CC_INVALID)
+                # vldrge s1 / blge f, ldrhs r3 / strhs r3: written under this same condition, so not the caller's value
+                done = written if always else written | {r for r, c in cw if c == ins.cc}
+                maybe |= self._unreported(ins, rd, wr) - done
+                if not ins.mnemonic.startswith(("push", "stmdb", "vpush")):
+                    live |= (rd & ARGS) - done
+                elif "sp" not in wr:
+                    maybe |= (rd & ARGS) - done     # stmdb r4!, {r0, r1}: a store, not a push
+                else:
+                    pushed |= (rd & ARGS) - done
+                # the stack is read (or its address taken): a pushed argument register may be a variadic or spilled argument;
+                # without such a read it is only a filler (push {r3, lr})
+                if "sp" in rd and "sp" not in wr and "pc" not in wr or ins.mnemonic.startswith("pop") and "pc" not in wr and wr & ARGS:
+                    stack = True
                 nxt = pc + ins.size
                 if ins.id in (A.ARM_INS_B, A.ARM_INS_CBZ, A.ARM_INS_CBNZ) and ins.operands and ins.operands[-1].type == A.ARM_OP_IMM:
-                    work.append((ins.operands[-1].imm & 0xFFFFFFFF, written))
+                    work.append((ins.operands[-1].imm & 0xFFFFFFFF, frozenset(done), cw))
                     if always and ins.id == A.ARM_INS_B:
                         break
                     pc = nxt
@@ -769,20 +854,38 @@ class Arity:
                     if ins.operands and ins.operands[0].type == A.ARM_OP_IMM and depth < 2:
                         t = ins.operands[0].imm & 0xFFFFFFFF
                         sub_thumb = thumb != (ins.id == A.ARM_INS_BLX)
-                        live |= self.live(t + (c0 - a0), sub_thumb, depth + 1) - written
+                        if (t + (c0 - a0), sub_thumb) != (c0, thumb):       # a call of itself reads what the walk reads
+                            sub, sub_maybe = self.reads(t + (c0 - a0), sub_thumb, depth + 1)
+                            live |= sub - done
+                            maybe |= sub_maybe - done
+                    else:
+                        maybe |= ARGS - done
                     if always:
-                        break
-                    pc = nxt
+                        if not pushed or stack:
+                            break
+                        written = ARGS      # the call used them up; walk on only to see whether a pushed one is read back
+                    pc, cw = nxt, frozenset()
                     continue
                 if "pc" in wr or ins.id == A.ARM_INS_BX:
+                    if not ((ins.mnemonic.startswith(("pop", "ldm")) and "sp" in rd) or (ins.id == A.ARM_INS_BX and ins.op_str == "lr")
+                            or (ins.id == A.ARM_INS_MOV and "lr" in rd)):      # not a return
+                        maybe |= ARGS - done        # a tail call through a register or an import stub, a switch table
                     if always:
                         break
                     pc = nxt
                     continue
                 if always:
                     written = written | (wr & ARGS)
+                else:
+                    cw = cw | {(r, ins.cc) for r in wr & ARGS}
+                if ins.update_flags or wr & {"cpsr", "apsr_nzcv"} or ins.mnemonic.startswith("msr"):
+                    cw = frozenset()
                 pc = nxt
-        return frozenset(live)
+        if stack:
+            maybe |= pushed
+        if budget <= 0:
+            maybe = ARGS
+        return frozenset(live), frozenset(maybe - live)
 
 
 class Compare:
@@ -854,12 +957,13 @@ class Compare:
                 return (i, "calltarget", "%08X / %08X" % (g[1][0], o[1][0]))
             # a register is an argument only when the game's callee reads it before writing it; any other
             # difference (a leftover temporary, or an argument we could not prove) is a weak flag, never equal
-            live = frozenset()
+            live, unread = frozenset(), frozenset()       # unread: proven, not only "no read seen"
             if self.arity:
                 direct = g[1][0] if g[1][0] != g[7][0] else None       # an import stub: the function it imports
-                live = self.arity.live(direct, False) if direct is not None else self.arity.live(g[7][0], g[7][1])
+                live, maybe = self.arity.reads(direct, False) if direct is not None else self.arity.reads(g[7][0], g[7][1])
+                unread = ARGS - live - maybe if direct is None or self.arity.proven(direct) else frozenset()
                 if len(g[1]) == 1 and self.arity.where(g[7][0]) is None:
-                    live = frozenset(["r0"])        # an indirect call (a virtual method, a callback): r0 is its object
+                    live, unread = frozenset(["r0"]), frozenset()       # an indirect call (a virtual method, a callback): r0 is its object
             gw = struct.unpack_from("<I", self.g.code, g[9])[0] if 0 <= g[9] <= len(self.g.code) - 4 else 0
             ind = (gw >> 25) & 7 != 5       # the game's call instruction is not b/bl imm: through a register (virtual, callback)
             self.at = "callee=%08X%s live=%s g+%X o+%X" % (g[1][0], "*" if ind else "", "".join(sorted(x for x in live if x[0] == "r")) + "".join(sorted(x for x in live if x[0] == "s")), g[9], o[9])
@@ -879,7 +983,8 @@ class Compare:
                 if a is None or b is None:
                     continue
                 da, db = dict(a), dict(b)
-                if all(k in da and k in db for k in range(4)) and not all(self.beq(da[k], db[k]) for k in range(4)):
+                # a leftover stack address in a register the callee never reads (g6t1467) is a weak flag, like a leftover scalar
+                if "r%d" % n not in unread and all(k in da and k in db for k in range(4)) and not all(self.beq(da[k], db[k]) for k in range(4)):
                     return (i, "stackobj", "r%d -> %s / %s" % (n, _run([da[k] for k in range(4)]), _run([db[k] for k in range(4)])))
                 if da.keys() != db.keys() or not all(self.beq(da[k], db[k]) for k in da):
                     self.flags.add("stackobj")

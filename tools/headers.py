@@ -95,7 +95,7 @@ BUILTIN = {"void", "bool", "char", "signed char", "unsigned char", "short", "uns
 
 def demangle(names):
     """{mangled: demangled} by llvm-cxxfilt; empty when it is not installed."""
-    exe = shutil.which("llvm-cxxfilt") or r"C:\Program Files\LLVM\bin\llvm-cxxfilt.exe"
+    exe = shutil.which("llvm-cxxfilt") or "llvm-cxxfilt"
     if not Path(exe).exists() and not shutil.which("llvm-cxxfilt"):
         print("llvm-cxxfilt not found: no parameter types")
         return {}

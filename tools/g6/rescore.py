@@ -22,6 +22,8 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.append(str(Path(__file__).resolve().parent))
+import besttable
 import functable  # noqa: E402
 import match  # noqa: E402
 
@@ -61,7 +63,10 @@ def rescore(path, dry=False):
             r["diffs"] = str(int(r["diffs"]) + x)
             n += 1
             added += x
-    if not dry:
+    if not dry and path.name == "best.tsv" and besttable.active(path):      # g6t1417
+        besttable.write(path, {r["where"]: r for r in rows}, cols)
+        stamp.write_text(METRIC + "\n")
+    elif not dry:
         tmp = path.with_name(path.name + ".rescore.tmp")
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             f.write("\t".join(cols) + "\n")

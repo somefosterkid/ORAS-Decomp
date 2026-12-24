@@ -27,6 +27,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
+import ramdir
 
 BEST = Path(f"{_G6_ROOT}/cache/sweep/best.tsv")
 CACHE = Path(os.environ.get("EXEMPLAR_CACHE", f"{_G6_ROOT}/cache/exemplar"))
@@ -226,7 +227,7 @@ def _compile_batch(batch):
     for b in batch:
         groups[config.source_flags(b[1], None)].append(b)
     for flags, items in groups.items():
-        with tempfile.TemporaryDirectory(dir=f"{_G6_ROOT}/tmp") as td:
+        with tempfile.TemporaryDirectory(dir=ramdir.tmp()) as td:
             cmd, env = objcache._cmd(config.DEFAULT_CC, flags + " -g --asm --interleave", [b[1] for b in items], td)
             subprocess.run(cmd, env=env, capture_output=True, text=True)
             for where, path, sym, h, part in items:

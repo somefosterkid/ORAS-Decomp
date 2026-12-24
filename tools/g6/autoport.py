@@ -422,8 +422,10 @@ CRO_GLOB = re.compile(r"\b_?(?:DAT|UNK|[a-z]{1,3}Ram)_?0000[0-9a-f]{4}\b|\b_?(?:
 
 
 def _main_name(module, d):
-    """data_<name> of a Ghidra global at Rev 2 address d: code-image addresses map to the main version's address
-    (m2c_bake.main_addr, as cl_g6t178.datamain did after the fact); .data/.bss names are main already."""
+    """data_<name> of a Ghidra global at Rev 2 address d: the main version's address (m2c_bake.main_addr). g6t1159:
+    data outside .text moves between the versions too (rodata, vtables: datamap.csv); only code addresses were
+    translated, so DAT_005D4A24 became data_005D4A24, a name that resolves 0x1F0 away. Kept as it is when the
+    translation does not come back to d."""
     if os.environ.get("G6_DATAMAIN") == "0":
         return d.upper()
     v = int(d, 16)
@@ -432,9 +434,9 @@ def _main_name(module, d):
         img = m2c_bake._IMGS.get(module)
         if img is None:
             img = m2c_bake._IMGS[module] = config.Image(module, "as-rev2")
-        if not img.in_code(v):
-            return d.upper()
         mv = m2c_bake.main_addr(module, v)
+        if mv != v and not img.in_code(v) and img.translate(mv) != v:
+            mv = v
     except Exception:
         return d.upper()
     return "%08X" % (v if mv is None else mv)

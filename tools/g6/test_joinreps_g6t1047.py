@@ -47,7 +47,7 @@ class T(unittest.TestCase):
         self.assertEqual(list(dec[6].joins), [8])
         reps = ct.loop_reps(c)
         d2, ks = gm._expand_dec(dec, gm._call_offs(c), reps, {8: "f"})
-        self.assertEqual([sorted(x) for x in d2[6]], [[1], [1, 3]])
+        self.assertEqual([sorted(gm._kregs(x)) for x in d2[6]], [[1], [1, 3]])
         self.assertEqual(ks, ["f", "f"])
 
 

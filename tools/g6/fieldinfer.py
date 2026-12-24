@@ -672,6 +672,9 @@ def apply(cls, fields, hdrs, write):
     if hp is None:
         return 'no-header', 0, 0, ''
     rel = str(hp.relative_to(ROOT))
+    import growcap
+    # g6t1179: accesses past the game's object size (or where a subclass starts) are another object's
+    fields = [f for f in fields if growcap.fits(cls, f[0] + f[2])]
     old = hp.read_text(errors='replace')
     new, n, nb, nr = rewrite(old, cls, fields, hdrs)
     NRET[0] += nr

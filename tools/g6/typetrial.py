@@ -233,11 +233,14 @@ def main():
     done_f = SW / "typetrial_seen.tsv"
     seen = set(l.split("\t")[0] for l in open(done_f)) if done_f.exists() and not a.retry else set()
     matched = bestof.matched()
+    import workscope
     rows = []
     for w, r in sorted(bestof.table().items()):
         if r["status"] != "differ" or w in matched or not r["diffs"] or r["key"] in seen:
             continue
         if a.rows and w not in a.rows:
+            continue
+        if not a.rows and not workscope.worth_work(w):         # g6t1537
             continue
         d = int(r["diffs"])
         if not a.rows and not (a.min_diffs <= d <= a.max_diffs):

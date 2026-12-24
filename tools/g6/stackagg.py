@@ -721,6 +721,7 @@ def main():
     ap.add_argument("--land", default="", help="offer the drafts of a --save directory (judged again, origin stackagg)")
     ap.add_argument("--arrays", action="store_true", help="g6t928: the array-form stack objects of the kept drafts (stkobj's 'T spK[N]') as typed records (from_array); a draft no farther in words and aligned is saved / offered too (bestof._typed_tie keeps the typed text)")
     ap.add_argument("--wholecopy", action="store_true", help="g6t1031: member-by-member copies covering a whole shared-header struct -> one assignment (wholecopy)")
+    ap.add_argument("--undef", action="store_true", help="g6t1161: undeflocal.py's variants (stack words read but never written)")
     ap.add_argument("--out", default="")
     ap.add_argument("-j", type=int, default=4)
     a = ap.parse_args()
@@ -767,6 +768,9 @@ def main():
         if a.wholecopy:
             new, k = wholecopy(text)
             vs = [("whole", new, {})] if k else []
+        elif a.undef:
+            import undeflocal
+            vs = undeflocal.variants(text)
         elif a.arrays:
             new, hd = from_array(text) if ARR.search(text) else (text, {})
             vs = [("rec", new, hd)] if new != text else []

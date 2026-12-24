@@ -22,3 +22,10 @@ def test_two_slot_temps():
     t = v.slot_temps(SRC)
     assert "  (*p->vtbl->vf1)(p);\n  g();\n  (*p->vtbl->vf2)(p, 3);\n  return;\n" in t, t
     assert "pcVar" not in t, t
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

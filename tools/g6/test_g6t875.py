@@ -1,7 +1,4 @@
 """g6t875: classgrow tail pads (offsets past the known members), pad-index rewrites of landed users, forward decls"""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import collections, importlib.util, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -16,7 +13,7 @@ def _load(name):
 
 def _setup(text):
     cg = _load("classgrow")
-    d = Path(tempfile.mkdtemp(dir=f"{_G6_ROOT}/tmp"))
+    d = Path(tempfile.mkdtemp())
     h = d / "A.h"; h.write_text(text)
     cg.O.header_of = lambda c: h if c in ("A", "Base") else None
     cg.O.TEXT.clear()

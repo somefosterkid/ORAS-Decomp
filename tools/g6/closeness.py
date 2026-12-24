@@ -22,6 +22,8 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+import ledger as ledgers
+import statedb
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # g6t632: python3 -I drops the script dir; scopecheck import failed
 
@@ -66,14 +68,22 @@ def refresh():
                      start_new_session=True)
 
 
+def load_seen():
+    """{where: fewest differing words seen}: the state table; a table never stored before starts from the file farm/closeness_seen_words2.json"""
+    def f():
+        try:
+            return json.loads((FARM / "closeness_seen_words2.json").read_text())
+        except (OSError, ValueError):
+            return {}
+    return statedb.load("closeness_seen", f)
+
+
 def main():
     if "--refresh" in sys.argv:
         refresh()
     seen_p = FARM / "closeness_seen_words2.json"    # g6t125: length-aware word counts (old file: the short-only metric)
-    try:
-        seen = json.loads(seen_p.read_text())
-    except (OSError, ValueError):
-        seen = {}
+    seen = load_seen()
+    before = dict(seen)
     def put(w, d):
         if d < seen.get(w, FAR + 1):
             seen[w] = d
@@ -99,7 +109,7 @@ def main():
                 matched |= {canon(r["where"]) for r in csv.DictReader(f)}
         except OSError:
             pass
-    b = {"near": [0, 0], "close": [0, 0], "far": [0, 0], "vfar": [0, 0], "untried": [0, 0]}   # owner 12-16: far split 11-40 / >40 (or no compiling draft)
+    b = {"near": [0, 0], "close": [0, 0], "far": [0, 0], "vfar": [0, 0], "untried": [0, 0]}   #: far split 11-40 / >40 (or no compiling draft)
     for r in scope_rows():
         if r["class"] not in WORK_CLASSES:
             continue
@@ -110,9 +120,9 @@ def main():
         k = "untried" if d is None else "near" if d <= 2 else "close" if d <= 10 else "far" if d <= 40 else "vfar"
         b[k][0] += 1
         b[k][1] += int(r["body"])
-    tmp = seen_p.with_suffix(".tmp")
-    tmp.write_text(json.dumps(seen))
-    os.replace(tmp, seen_p)
+    statedb.save("closeness_seen", seen, before)       # g6t1423: only changed rows; the file once a day
+    if not seen_p.exists() or time.time() - seen_p.stat().st_mtime > 86400:
+        ledgers.atomic(seen_p, json.dumps(seen).encode())
     line = " ".join(f"{k.upper()} {v[0]} {v[1]}" for k, v in b.items()) + " " + pct_line(matched, seen)
     if "--append" in sys.argv:       # --append FILE: add the fields to FILE's one line (status line, old fields first)
         p = Path(sys.argv[sys.argv.index("--append") + 1])
@@ -126,13 +136,15 @@ def main():
 
 
 def pct_line(matched, seen):
-    """owner 12-16: status-line buckets by percent of the game function that differs, aligned distance
+    """status-line buckets by percent of the game function that differs, aligned distance
     (best.tsv aligned, else words) over the game body's words (scope.tsv body / 4): ALA <=10% ALB 10-25%
-    ALC 25-50% ALD >50% ALN no compiling draft. Fields "KEY n bytes" like the word buckets."""
+    ALC 25-50% ALD >50% ALN no compiling draft, ALM draft matches (not in src/ yet). Fields "KEY n bytes" like the word buckets."""
     best = {}
     for r in tsv(G6 / "cache" / "sweep" / "best.tsv"):
         w = canon(r["where"])
-        if r["status"] in ("match", "hack"):
+        if r["status"] == "match":
+            d = -1          # g6t2716: matches, its source file is not in src/ yet
+        elif r["status"] == "hack":
             d = 0
         elif r["status"] == "differ":
             a = r.get("aligned") or ""
@@ -141,9 +153,9 @@ def pct_line(matched, seen):
             d = None
         if d is not None and d < best.get(w, 10**9):
             best[w] = d
-    b = {"ALA": [0, 0], "ALB": [0, 0], "ALC": [0, 0], "ALD": [0, 0], "ALN": [0, 0]}
+    b = {"ALA": [0, 0], "ALB": [0, 0], "ALC": [0, 0], "ALD": [0, 0], "ALN": [0, 0], "ALM": [0, 0]}
     for r in scope_rows():
-        if r["class"] not in WORK_CLASSES:
+        if r["class"] != "game":        # g6t2716: shares are of the game's bytes; lib-nw has its own field (NW)
             continue
         w = canon(r["where"])
         if w in matched:
@@ -155,6 +167,8 @@ def pct_line(matched, seen):
             d = s0 if s0 is not None and s0 < FAR else None
         if d is None:
             k = "ALN"
+        elif d < 0:
+            k = "ALM"
         else:
             p = 100.0 * min(d, max(body // 4, 1)) / max(body // 4, 1)
             k = "ALA" if p <= 10 else "ALB" if p <= 25 else "ALC" if p <= 50 else "ALD"

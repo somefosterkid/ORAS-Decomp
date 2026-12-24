@@ -1,0 +1,10 @@
+unset	0x002B9A98	e68bcdbad6353428	1c0e2af45e5d0c48	unset
+unset	DllConfig:0x00002634	0945d7eb114bfce6	174723c7352b8c76	unset
+unset	0x0015DD44	c9eb954d81636c48	d972cd2cf65ebbc6	unset
+unset	DllField:0x000B994C	1a77b3c898a846cc	c175511572313695	unset
+unset	0x00541498	f4eac51f8eabeabe	1229a52632e654d8	unset
+unset	0x003F8D30	5db3f015709ee164	b270839be1614fc5	accept
+unset	DllBattleMatch:0x0000E53C	5f54ef4a0839208b	e526f36d02e510fa	accept
+unset	DllBattle:0x000A1A24	294318ffcb0bf82c	24f5428b02a16c47	accept
+unset	0x00413414	ebf8312c271919ab	be7c3f4974a6735d	accept
+unset	0x002F906C	7a10831221a781ab	67c748c52f851e01	accept

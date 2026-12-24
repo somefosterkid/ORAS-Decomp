@@ -146,6 +146,7 @@ def override(prog, d, k, thunk):
     """the override: a function of D's primary vtable or within 0x4000 bytes of the thunk whose body is the thunk's
     with 'mov rX, r0' for 'sub rX, r0, #K'"""
     import match
+    import basethunk
     tb = _norm(thunk)
     if not tb:
         return None
@@ -157,7 +158,8 @@ def override(prog, d, k, thunk):
     ta = int(thunk.rpartition(":")[2], 16)
     near = [a for a in match.functable.table().get(prog, {}) if abs(a - ta) <= 0x4000 and a != ta]
     for a in [a for a in _ST["slots"].get(pv) or [] if a is not None] + sorted(near, key=lambda a: abs(a - ta)):
-        w = ("%s:0x%08X" % (prog, a)) if prog != "code.bin" else "0x%08X" % a
+        # g6t1293 (g6t1275): slot and table addresses are the dump's (Rev 2), a WHERE is v1.4 (moved code was missed)
+        w = basethunk.where(prog, a)
         ob = _norm(w)
         if ob and len(ob) == len(tb) and ob[si] == want and ob[:si] == tb[:si] and ob[si + 1:] == tb[si + 1:]:
             return w

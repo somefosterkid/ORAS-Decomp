@@ -26,3 +26,10 @@ def test_sig_hash_follows_prototype_not_body():
 def test_stamp_includes_sigs(monkeypatch=None):
     a = rc.stamp(sigs=False)
     assert a == rc.stamp(sigs=False)
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

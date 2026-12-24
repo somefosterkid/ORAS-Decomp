@@ -30,7 +30,7 @@ class T(unittest.TestCase):
             self.assertEqual(pr.source_name(Img(), 0x2000), "data_DllX_0000201C")
             self.assertEqual(pr.source_name(Img(), 0x10), "data_DllX_00000010")
             img = Img(); img.name = "code.bin"
-            self.assertIsNone(pr.source_name(img, 0x2000))
+            self.assertEqual(pr.source_name(img, 0x2000), "data_0000201C")     # g6t1293: code.bin data moved too
         finally:
             config.datamap = old
 

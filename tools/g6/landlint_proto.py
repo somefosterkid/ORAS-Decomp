@@ -117,7 +117,7 @@ def split_args(s):
 
 def calls(text, name):
     res = []
-    for m in re.finditer(r"(?<![\w>.])%s\(" % re.escape(name), text):
+    for m in re.finditer(r"(?<![\w>.])%s\s*\(" % re.escape(name), text):     # g6t1201: Ghidra breaks a long call after the name ("f\n  (a,b);"): was read as no call, so a header of fewer parameters was taken (#140)
         i, d = m.end(), 1
         while i < len(text) and d:
             d += {"(": 1, ")": -1}.get(text[i], 0); i += 1
@@ -289,6 +289,36 @@ def reads_at(where, depth=0):
     return _RD[where]
 
 
+def va_named(mod, addr):
+    """g6t1164: named parameters of a C variadic game function: its first instruction pushes argument registers only, and
+    va_start takes the address of a slot in that area (add rX, sp, #K); 0 = not one"""
+    import argfill
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
+    g = argfill.game(_where(mod, addr))
+    if not g or _thumb(_where(mod, addr)):
+        return 0
+    down = 0
+    for k, x in enumerate(Cs(CS_ARCH_ARM, CS_MODE_ARM).disasm(g["image"].bytes(g["start"], min(g["end"] - g["start"], 96)), g["start"])):
+        regs = re.findall(r"r\d+|lr", x.op_str) if x.mnemonic == "push" else []
+        if k == 0:
+            if not regs or regs[-1] != "r3" or set(regs) - {"r0", "r1", "r2", "r3"}:
+                return 0
+            top = 4 - len(regs)
+        if x.mnemonic == "push":
+            down += 4 * len(regs)
+        elif x.mnemonic == "vpush":
+            return 0
+        elif (m := re.fullmatch(r"sp, sp, #(\w+)", x.op_str)) and x.mnemonic == "sub":
+            down += int(m.group(1), 0)
+        elif x.mnemonic == "add" and (m := re.fullmatch(r"\w+, sp, #(\w+)", x.op_str)):
+            n = int(m.group(1), 0) - down + 16
+            if n in (4, 8, 12, 16) and n >= 4 * top:
+                return n // 4
+        elif x.mnemonic.startswith("b"):
+            continue
+    return 0
+
+
 def reads(name):
     """number of leading parameters callee NAME can read (max register read + 1), None when unknown"""
     m = re.fullmatch(r"sub_(?:(\w+?)_)?([0-9A-Fa-f]{8})", name)
@@ -315,6 +345,8 @@ def call_counts(texts):
     # trailing arguments are dropped (trim_long) and the judge decides
     _LOW.clear()
     for name, n in out.items():
+        if n > 4:       # g6t1164: reads() knows r0-r3 only; a draft that passes stack arguments and matches is right
+            continue    # (every 5+ argument callee was cut to 4: "proto judge differ" / #140 on 60+ held drafts)
         m = re.fullmatch(r"sub_(?:(\w+?)_)?([0-9A-Fa-f]{8})", name)
         e = paramcount(m.group(1), int(m.group(2), 16)) if m else None
         r = reads(name)
@@ -361,9 +393,9 @@ def tail_fill(text, need):
     ps = [] if hm.group(2).strip() in ("", "void") else split_args(hm.group(2))
     names = [re.findall(r"\w+", x)[-1] for x in ps]
     for name, n in need.items():
-        for m in list(re.finditer(r"(?<![\w>.])return\s+%s\(" % re.escape(name), text)):
+        for m in list(re.finditer(r"(?<![\w>.])return\s+%s\s*\(" % re.escape(name), text)):
             pass
-        m = re.search(r"(?<![\w>.])return\s+%s\(" % re.escape(name), text)
+        m = re.search(r"(?<![\w>.])return\s+%s\s*\(" % re.escape(name), text)
         if not m:
             continue
         j = m.end(); d = 1
@@ -565,6 +597,35 @@ def short_included(text, rel, skip=()):
             out[name] = k
     return out
 
+def header_arity(text, rel):
+    """g6t1176: {callee: count} for the variadic callees whose committed headers all state one arity that covers every
+    register the callee's game code reads: that header is right and its count wins over call_counts.  One draft that
+    passes leftover registers raised the count of sub_DllBattle_00071668 (reads r0 only) to 3, rewrote the shared header,
+    and every other draft of the batch then failed to compile against it (#165, 25 drafts)."""
+    out = {}
+    for m in DECL.finditer(text):
+        name = m.group(2)
+        header_for(name, rel)
+        ns = {header_count(h, name) for h in _HF.get(name, ()) if h != rel and tracked(h)}
+        if len(ns) != 1 or None in ns or not min(ns) <= 4:
+            continue
+        n = ns.pop(); r = reads_at(_where(m.group(3), int(m.group(4), 16))); e = paramcount(m.group(3), int(m.group(4), 16))
+        head = next((k for k in range(5) if k not in r), 5) if r is not None else None   # {0,3}: r3 is a leftover its
+        if (head is not None and head <= n) or (e and max(e["count"], e.get("use", 9)) <= n and e.get("sites", 0) >= 20):     # callee reads
+            out[name] = n
+    return out
+
+
+_TRACKED = {}
+
+def tracked(h):
+    """h is committed (a header this staging run wrote itself is only a guess from the drafts)"""
+    if ROOT not in _TRACKED:
+        r = subprocess.run(["git", "ls-files", "include"], cwd=ROOT, capture_output=True, text=True)
+        _TRACKED[ROOT] = set(r.stdout.split("\n"))
+    return h in _TRACKED[ROOT]
+
+
 def _transform(text, rel, counts=None):
     """(new text, {header path: text}, {callee: reason}); counts {callee: most arguments a draft passes} raises the
     paramcount.json count (call_counts), calls short of the count are filled from the game (fill_short)"""
@@ -582,6 +643,8 @@ def _transform(text, rel, counts=None):
         hh = header_for(nm, rel, n0)
         if n0 and hh and header_count(hh, nm) == n0:
             del low[nm]
+    kept = header_arity(text, rel)
+    low.update(kept)
     if low:
         text = trim_long(text, low)
     for m in DECL.finditer(text):
@@ -614,6 +677,8 @@ def _transform(text, rel, counts=None):
     for m in list(DECL.finditer(text)):
         ret, name, mod, addr = m.group(1).strip(), m.group(2), m.group(3), int(m.group(4), 16)
         h = header_for(name, rel, max(map(len, calls(text, name)), default=None))
+        if not h and name in kept:      # a call longer than the header even after trim_long: never a second prototype
+            why[name] = "longer than its header"; continue
         if h:
             incs.append(h[len("include/"):]); continue
         e = paramcount(mod, addr)
@@ -647,6 +712,9 @@ def _transform(text, rel, counts=None):
             ret, types = SOLVED[name][0], list(SOLVED[name][1])
         types = [("void *" if t == "void*" or (t == "?" and i in ptr_params(name)) else ("const char *" if t == "const char*" else (t if t != "?" else "s32"))) for i, t in enumerate(types)]
         sig = ", ".join("%s a%d" % (t, i) if not t.endswith("*") else "%sa%d" % (t, i) for i, t in enumerate(types)) or "void"
+        k = va_named(mod, addr)
+        if k and n > k and (types[k - 1] == "const char *" or any(x in ("f32", "f64", "float", "double") for x in types[k:])):
+            sig = ", ".join(sig.split(", ")[:k]) + ", ..."      # a real C variadic: the callee stores its argument registers
         folder = "main" if mod in (None, "main") else mod
         hp = "include/%s/%s.h" % (folder, name)
         g = "INCLUDE_%s_H" % name.upper()

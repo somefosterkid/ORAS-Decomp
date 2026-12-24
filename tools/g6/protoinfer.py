@@ -26,6 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(ROOT / "tools"), str(ROOT / "scripts")]
+import hdrfresh  # noqa: E402
 import argfill  # noqa: E402
 import landlint_proto as P  # noqa: E402
 import protoretype as R  # noqa: E402
@@ -58,7 +59,8 @@ def rebuild(cands):
             p.write_text(n)
             work.append((c, p, t, n, set(h)))
         import match
-        match._header_keys.clear()
+        hdrfresh.forget()
+        hdrfresh.forget()
         res = objcache.build([str(p) for c, p, t, n, h in work], log=False, batch=1)    # a batched armcc log has no source echo
     finally:
         for c, p, t, n, h in work:
@@ -69,7 +71,7 @@ def rebuild(cands):
             else:
                 (ROOT / hp).write_text(ht)
     import match
-    match._header_keys.clear()      # the headers were rewritten and put back: no stale hash for later builds/judges
+    hdrfresh.forget()      # the headers were rewritten and put back: no stale hash for later builds/judges
     votes = collections.defaultdict(collections.Counter)
     users = collections.defaultdict(set)
     other = collections.Counter()

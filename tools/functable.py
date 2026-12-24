@@ -21,11 +21,10 @@ that Ghidra misses go in config/<version>/extra_starts.txt (module address
 discovered_starts.txt (same form): a start merged so has body 0 until Ghidra
 analyses it.
 """
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), ".."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
+import bisect
 import csv
 import json
+import marshal
 import re
 import socket
 import struct
@@ -34,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config
+import tablestore
 
 PORT = 18970
 PATH = config.CONFIG / "functions.csv"
@@ -48,7 +48,7 @@ def query(args):
             while chunk := conn.recv(65536):
                 data += chunk
     except ConnectionRefusedError:
-        raise SystemExit("no Ghidra server: start tools/local/ghidra_server.py serve (see CLAUDE.md)")
+        raise SystemExit("no Ghidra server: start tools/local/ghidra_server.py serve")
     return data.decode("utf-8", "replace")
 
 
@@ -130,22 +130,21 @@ def library(module, start):
     global _library
     if _library is None:
         _library = {}
-        if PATH.exists():
-            with open(PATH, encoding="utf-8", newline="") as f:
-                for r in csv.DictReader(f):
-                    _library[(r["module"], int(r["start"], 16))] = r.get("library") or ""
+        for r in tablestore.table_rows(PATH):
+            _library[(r["module"], int(r["start"], 16))] = r.get("library") or ""
     return _library.get((module, start), "")
 
 
 STARTS_D = config.CONFIG / "starts.d"
 
 
-def worker_starts():
+def worker_starts(now=True):
     """{module: [(address, mode)]} of config/<main>/starts.d/*.txt (tools/g6/addstart.py): function
-    starts a worker adds without a Ghidra run; lines `module address [thumb]`, # comments."""
+    starts a worker adds without a Ghidra run; lines `module address [thumb]`, # comments.
+    now: as on the disk, not as this process read them first (tablestore.data)."""
     out = {}
-    for path in sorted(STARTS_D.glob("*.txt")) if STARTS_D.is_dir() else []:
-        for line in path.read_text(encoding="utf-8").splitlines():
+    for path in tablestore.names(STARTS_D, "*.txt", now):
+        for line in (tablestore.text(path, now) or "").splitlines():
             parts = line.split("#")[0].split()
             if len(parts) >= 2:
                 out.setdefault(parts[0], []).append((int(parts[1], 16), "thumb" if "thumb" in parts[2:] else "arm"))
@@ -157,12 +156,12 @@ def split_entries(funcs, starts):
     holds it: that entry ends there (its body no longer than that), the new one runs to the old end
     with the body the holder had past the cut (Ghidra's exact body is not known, as for extra_starts.txt)."""
     import bisect
+    keys = sorted(funcs)        # g6t1293 (g6t1277): sorted once; sorting per start was 0.45 of 0.98 CPU-s per check
     for at, mode in sorted(starts):
         if at in funcs:
             if mode == "thumb" and funcs[at][2] != "thumb":     # g6t228: a "thumb" line re-marks a row Ghidra read as ARM
                 funcs[at] = funcs[at][:2] + ("thumb",) + funcs[at][3:]
             continue
-        keys = sorted(funcs)
         i = bisect.bisect_right(keys, at) - 1
         if i < 0 or not (keys[i] < at < funcs[keys[i]][0]):
             continue
@@ -171,18 +170,17 @@ def split_entries(funcs, starts):
         # the new entry's code length: what the holder's body had past the cut (else the whole range, pool included)
         cut = at - keys[i]
         funcs[at] = (end, body - cut if body > cut else end - at, mode, "-", "")
+        keys.insert(i + 1, at)
 
 
-def worker_merges():
+def worker_merges(now=True):
     """{module: [address]} of config/<main>/merges.txt: function starts that lie inside the entry
     before them (g6t500); lines: module address, # comments."""
     out = {}
-    path = config.CONFIG / "merges.txt"
-    if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            parts = line.split("#")[0].split()
-            if len(parts) >= 2:
-                out.setdefault(parts[0], []).append(int(parts[1], 16))
+    for line in (tablestore.text(config.CONFIG / "merges.txt", now) or "").splitlines():
+        parts = line.split("#")[0].split()
+        if len(parts) >= 2:
+            out.setdefault(parts[0], []).append(int(parts[1], 16))
     return out
 
 
@@ -209,52 +207,176 @@ def table():
     or {} when there is none."""
     global _table2
     if _table2 is None:
-        base = _csv_table()
-        extra = worker_starts()
-        if extra and base:
-            base = {m: dict(f) for m, f in base.items()}
-            for module, starts in extra.items():
-                if module in base:
-                    split_entries(base[module], starts)
-        merges = worker_merges()
-        if merges and base:
-            base = {m: dict(f) for m, f in base.items()}
-            for module, drops in merges.items():
-                if module in base:
-                    merge_entries(base[module], drops)
-        _table2 = base
+        _table2 = tablestore.made(tablestore.by_module("functable", inputs(), _build, [__file__], _entries, _Modules))
     return _table2
 
 
 _table2 = None
 
 
+def reload():
+    """for a tool that wrote one of the table's files: table() is made of them anew (and nothing is kept any more: tablestore.forget)."""
+    global _table, _table2, _library
+    tablestore.forget()
+    _table = _table2 = _library = None
+    _modes.clear()
+
+
+def _build():
+    base = _csv_table()
+    extra = worker_starts(now=False)
+    if extra and base:
+        base = {m: dict(f) for m, f in base.items()}
+        for module, starts in extra.items():
+            if module in base:
+                split_entries(base[module], starts)
+    merges = worker_merges(now=False)
+    if merges and base:
+        base = {m: dict(f) for m, f in base.items()}
+        for module, drops in merges.items():
+            if module in base:
+                merge_entries(base[module], drops)
+    return base
+
+
+def inputs(now=False):
+    """every file table() is made of, for tablestore and the judge's stamp: [(name, content)]."""
+    files = [PATH, config.CONFIG / "merges.txt", *tablestore.names(STARTS_D, "*.txt", now)]
+    return [(f.name, tablestore.data(f, now)) for f in files]
+
+
+def _entries(t):
+    """sections "e:M" of the kept table: a module's entries for one lookup (sorted starts, offsets, marshalled entries)."""
+    out = {}
+    for m, funcs in t.items():
+        starts, offs, blob = sorted(funcs), [0], bytearray()
+        for s in starts:
+            blob += marshal.dumps(funcs[s])
+            offs.append(len(blob))
+        n = len(starts)
+        out["e:" + m] = struct.pack(f"<I{n}I{n + 1}I", n, *starts, *offs) + blob
+    return out
+
+
+class _Modules(tablestore.ByModule):
+    """table() in the child that judges one source (tablestore.ONE_CHECK); one() reads a single entry."""
+
+    def one(self, module, start):
+        if module in self.got or module not in self.names:
+            return self.got.get(module, {}).get(start)
+        try:
+            b = self.e.section("e:" + module)
+            n, = struct.unpack_from("<I", b)
+            i = bisect.bisect_left(range(n), start, key=lambda k: struct.unpack_from("<I", b, 4 + 4 * k)[0])
+            if i == n or struct.unpack_from("<I", b, 4 + 4 * i)[0] != start:
+                return None
+            at, end = struct.unpack_from("<II", b, 4 + 4 * n + 4 * i)
+            blob = 8 + 8 * n
+            return marshal.loads(b[blob + at:blob + end])
+        except tablestore.BAD:
+            self.full()
+            return self.got.get(module, {}).get(start)
+
+
+def one(module, start):
+    """table().get(module, {}).get(start), without the rest of the table when the store has it."""
+    t = table()
+    return t.one(module, start) if isinstance(t, _Modules) else t.get(module, {}).get(start)
+
+
+def _version_inputs(version, *names):
+    """the files of config/<version> named, for tablestore, and the version (its name decides what translate does)."""
+    return [("version", version.encode())] + [(n, tablestore.data(config.ROOT / "config" / version / n)) for n in names]
+
+
+def keep_map(version):
+    """config.version_map's parsed map.csv of a version from the store (0.15 s by csv), put where version_map looks for it."""
+    path = config.ROOT / "config" / version / "map.csv"
+    if version == config.MAIN or version in config._maps or tablestore.data(path) is None:
+        return
+
+    def build():            # config.py opens the file itself
+        config._maps.pop(version, None)
+        config.version_map(version, "")
+        if not tablestore.same([path]):
+            tablestore.taint()
+        return config._maps[version]
+    config._maps[version] = tablestore.made(tablestore.by_module(
+        "map", _version_inputs(version, "map.csv"), build, [__file__, config.__file__]))
+
+
+_READERS = config.Image, config.version_map, config.datamap, config.dataspans
+
+
+def maps_ours(version):
+    """True when config's tables of a version's map.csv and datamap.csv are of the bytes tablestore.data() has, the ones keys and
+    stamps hash. config.py opens the files itself (it is in sweep.tool_key: an edit of it re-judges the whole pool), so a table
+    it read before is compared with one read now, while the files are untouched since data()."""
+    if _READERS != (config.Image, config.version_map, config.datamap, config.dataspans):       # a test's
+        return False
+    if version == config.MAIN:
+        return True
+    folder = config.ROOT / "config" / version
+    keep_map(version)
+    todo = []
+    for memo, read, name in ((config._maps, config.version_map, "map.csv"), (config._datamaps, config.datamap, "datamap.csv"),
+                             (config._dataspans, config.dataspans, "datamap.csv")):
+        was = memo.get(version)
+        if was is not None and tablestore.is_made(was) or tablestore.data(folder / name) is None and was is None and name == "map.csv":
+            continue
+        tablestore.data(folder / name)
+        memo.pop(version, None)
+        read(version, "")
+        now = memo[version]
+        if was is not None:
+            memo[version] = was         # images hold parts of it
+            if was != now:
+                return False
+        todo.append((memo[version], folder / name))
+    if not tablestore.same(p for _, p in todo):
+        return False
+    for t, _ in todo:
+        tablestore.made(t)
+    return True
+
+
+_modes = {}
+
+
+def modes(image):
+    """{function start at the image's own address: 'arm' / 'thumb'} of a program."""
+    module = image.name[:-4] if image.name.endswith(".cro") else image.name
+
+    def make(m, im):
+        return {im.translate(start): entry[2] for start, entry in table().get(m, {}).items()}
+    if image.version == config.MAIN or config.ORIG.exists():    # translate reads the main version's files: not an input here
+        return make(module, image)
+    if not tablestore.is_made(table()) or not maps_ours(image.version):
+        return make(module, image)
+    if image.version not in _modes:
+        def build():
+            return {m: make(m, config.Image(m, image.version)) for m in table()}
+        try:
+            _modes[image.version] = tablestore.by_module(
+                "modes", inputs() + _version_inputs(image.version, "map.csv", "datamap.csv"), build, [__file__, config.__file__])
+        except OSError:         # a module of the table with no file in this dump
+            _modes[image.version] = {}
+    got = _modes[image.version].get(module)
+    return make(module, image) if got is None else got
+
+
+def destructors(now=True):
+    """the destructors' names (functions.csv) as the slow caches' stamps have them: MODULE:START:CLASS| each."""
+    return "".join(f"{r['module']}:{r['start']}:{r['class']}|" for r in tablestore.table_rows(PATH, now)
+                   if r["method"].startswith("~")).encode()
+
+
 def _csv_table():
     global _table
     if _table is None:
         _table = {}
-        if PATH.exists():
-            # parsed once per csv version: a pickle beside the caches, keyed by the csv's path,
-            # size and mtime (67k rows: 0.145 s by csv, ~0.02 s from the pickle)
-            import hashlib, os, pickle
-            st = PATH.stat()
-            stamp = f"{PATH.resolve()}|{st.st_size}|{st.st_mtime_ns}"
-            cache = Path(os.environ.get("G6_CACHE", f"{_G6_ROOT}/cache")) / f"functable_{hashlib.sha1(stamp.encode()).hexdigest()[:16]}.pkl"
-            try:
-                _table = pickle.loads(cache.read_bytes())
-                return _table
-            except (OSError, pickle.UnpicklingError, EOFError):
-                pass
-            with open(PATH, encoding="utf-8", newline="") as f:
-                for r in csv.DictReader(f):
-                    _table.setdefault(r["module"], {})[int(r["start"], 16)] = (int(r["end"], 16), int(r["body"]), r["mode"], r["kind"], r["name"])
-            try:
-                cache.parent.mkdir(parents=True, exist_ok=True)
-                tmp = cache.with_suffix(f".{os.getpid()}.tmp")
-                tmp.write_bytes(pickle.dumps(_table, protocol=5))
-                os.replace(tmp, cache)
-            except OSError:
-                pass
+        for r in tablestore.table_rows(PATH):
+            _table.setdefault(r["module"], {})[int(r["start"], 16)] = (int(r["end"], 16), int(r["body"]), r["mode"], r["kind"], r["name"])
     return _table
 
 

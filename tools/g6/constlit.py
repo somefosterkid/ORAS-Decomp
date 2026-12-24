@@ -11,6 +11,7 @@ import sys, re, os, tempfile, json
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
+import ramdir
 ROOT = HERE.parent.parent
 BEST = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "cache/sweep/best"
 LIT = re.compile(r"(?<![\w.])0x([0-9a-fA-F]{4,8})(?![\w.])")
@@ -94,7 +95,7 @@ def main():
         if not p.exists():
             print(w, "nobest"); continue
         t = p.read_text()
-        with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR", f"{_G6_ROOT}/tmp")) as td:
+        with tempfile.TemporaryDirectory(dir=ramdir.tmp()) as td:
             w0 = judge(w, t, td, "a")
             if w0 is None:
                 print(w, "basefail"); continue

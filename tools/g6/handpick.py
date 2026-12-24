@@ -22,6 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 SWEEP = Path(f"{_G6_ROOT}/cache/sweep")
 CACHE = Path(f"{_G6_ROOT}/cache/handpick")
 WEIGHTS = ROOT / "config" / "g6" / "handpick_weights.json"
@@ -272,7 +273,7 @@ def rowfile_where(m):
     return "%s0x%08X" % (m.group(1), int(m.group(2), 16))
 
 
-def pilot_labels(everyone=False):
+def pilot_labels(everyone=False, more=()):
     """{where: (label 0/1, first attempt epoch or None)} from hand_attempts (pilot agents, or every agent when EVERYONE) and pilot *_rows.tsv"""
     lab = {}
     with open(SWEEP / "hand_attempts.tsv") as f:
@@ -283,7 +284,7 @@ def pilot_labels(everyone=False):
                 al = int(r["aligned"]) if k and (r.get("aligned") or "").isdigit() else None
                 ma = al if ma is None else (ma if al is None else min(ma, al))
                 lab[r["where"]] = (max(y, int(k)), min(t, float(r["time"] or 0)), ma)
-    for a in PILOTS + ROUND67:
+    for a in PILOTS + ROUND67 + list(more):
         p = REPORTS / "lessons" / ("%s_rows.tsv" % a)
         if not p.exists():
             continue
@@ -359,9 +360,9 @@ def pre_meta(where, t0, hist):
     return origin, size
 
 
-def labeled_rows(everyone=False):
+def labeled_rows(everyone=False, more=()):
     best = load_best()
-    lab = pilot_labels(everyone)
+    lab = pilot_labels(everyone, more)
     pil = pilot_labels() if everyone else lab
     wheres = [w for w in lab if w in best]
     hist = load_hist(set(wheres))
@@ -462,6 +463,40 @@ def cmd_fit():
                                     time.time() - t))
 
 
+def round_wheres(lo, hi):
+    """rows the hand agents g6tLO..g6tHI listed: judged (hand_attempts) or in their rows file (skipped ones too)"""
+    agents = ["g6t%d" % i for i in range(lo, hi + 1)]
+    out = set()
+    with open(SWEEP / "hand_attempts.tsv") as f:
+        out.update(r["where"] for r in csv.DictReader(f, delimiter="\t") if r["agent"] in agents)
+    for a in agents:
+        p = REPORTS / "lessons" / ("%s_rows.tsv" % a)
+        if p.exists():
+            out.update(rowfile_where(m) for m in map(ROWFILE.match, p.read_text(errors="replace").splitlines()) if m)
+    return out, agents
+
+
+def backtest(rows, test, weights_, top):
+    """rank the TEST rows by WEIGHTS_ (None: fit on every row outside TEST): (rows kept, rows listed) in the first TOP"""
+    w = weights_ or fit([r for r in rows if r["where"] not in test])
+    te = sorted((r for r in rows if r["where"] in test), key=lambda r: -score(r, w))[:top]
+    return sum(r["kept"] for r in te), len(te)
+
+
+def cmd_backtest(lo, hi):
+    """g6t1169: would the ranking have picked better rows in hand rounds LO..HI?  Run it after adding a feature: fit
+    on the other rows, score rows kept per rows listed (an m2cf/blx/frag/midal set gave +-2 rows of 138: not added)"""
+    test, agents = round_wheres(lo, hi)
+    rows = labeled_rows(everyone=True, more=agents)
+    te = [r for r in rows if r["where"] in test]
+    print("handpick backtest g6t%d..%d: %d listed rows with a row in best.tsv, %d kept" % (
+        lo, hi, len(te), sum(r["kept"] for r in te)))
+    for top in (len(te) // 4, len(te) // 2):
+        for name, w in (("hand prior", PRIOR), ("fit on the other rows", None)):
+            k, m = backtest(rows, test, w, top)
+            print("  top %d, %s: %d kept / %d listed = %.2f" % (top, name, k, m, k / max(m, 1)))
+
+
 def cmd_rank(module, n, skipf, why, lo=8, hi=80):
     t = time.time()
     best, mw, att = load_best(), load_mw(), load_attempts()
@@ -498,7 +533,8 @@ def cmd_rank(module, n, skipf, why, lo=8, hi=80):
 def main(argv):
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", nargs="?", default="rank", choices=("rank", "fit"))
+    ap.add_argument("cmd", nargs="?", default="rank", choices=("rank", "fit", "backtest"))
+    ap.add_argument("--rounds", default="1140-1166", help="backtest: hand agents LO-HI")
     ap.add_argument("--module")
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--skip", help="file of stale/excluded rows (first column where)")
@@ -506,6 +542,8 @@ def main(argv):
     ap.add_argument("--min-al", type=int, default=8, help="aligned floor (default 8: smaller rows close little)")
     ap.add_argument("--max-al", type=int, default=80)
     a = ap.parse_args(argv)
+    if a.cmd == "backtest":
+        return cmd_backtest(*map(int, a.rounds.split("-")))
     if a.cmd == "fit":
         return cmd_fit()
     return cmd_rank(a.module, a.n, a.skip, a.why, a.min_al, a.max_al)

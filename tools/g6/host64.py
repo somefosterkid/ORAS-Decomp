@@ -28,6 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+import ramdir
 import timing
 
 CACHE = Path(os.environ.get("G6_CACHE", os.environ.get("G6_ROOT", f"{_G6_ROOT}") + "/cache"))
@@ -36,7 +37,7 @@ VERSION = "3"
 JOBS = int(os.environ.get("G6_JOBS") or 16)
 COMMON = ["-std=gnu++98", "-fsyntax-only", "-ferror-limit=0", "-fno-caret-diagnostics", "-fno-color-diagnostics",
           "-I", "include", "-include", "types.h", "-DGAME_VERSION=0",
-          "-D__packed=__attribute__((packed))", "-D__softfp=", "-D__irq=",
+          "-D__packed=__attribute__((packed))", "-D__softfp=", "-D__forceinline=inline", "-D__irq=",
           "-Wno-everything"]   # -w silences every warning; only WARN is re-enabled below (-w would win over -W, hence -Wno-everything)
 # only int-to-pointer-cast is live: (Sys *)(u32)x->m_1c (g6w310); the others were inert under -w and stay so
 WARN = ["-Wint-to-pointer-cast"]
@@ -260,7 +261,7 @@ def parse_layouts(text):
 
 def layout_one(rel):
     base = ["-std=gnu++98", "-fsyntax-only", "-w", "-ferror-limit=0", "-Xclang", "-fdump-record-layouts-complete",
-            "-I", "include", "-include", "types.h", "-DGAME_VERSION=0", "-D__packed=__attribute__((packed))", "-D__softfp="]
+            "-I", "include", "-include", "types.h", "-DGAME_VERSION=0", "-D__packed=__attribute__((packed))", "-D__softfp=", "-D__forceinline=inline"]
     a = subprocess.run(["clang++", "--target=arm-none-eabi", "-mfloat-abi=soft", *base, rel], capture_output=True, text=True, cwd=ROOT).stdout
     b = subprocess.run(["clang++", "-m64", *base, rel], capture_output=True, text=True, cwd=ROOT).stdout
     return rel, parse_layouts(a), parse_layouts(b)
@@ -305,7 +306,7 @@ def layout(top=30):
     import portlint
     t0 = time.time()
     heads = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "include").rglob("*.h"))
-    pk = CACHE / f"host64layout2_{hashlib.sha1(str(ROOT).encode()).hexdigest()[:12]}.json"
+    pk = ramdir.cache(CACHE / f"host64layout2_{hashlib.sha1(str(ROOT).encode()).hexdigest()[:12]}.json")
     tool = hashlib.sha1((VERSION + (HERE / "host64.py").read_text()).encode()).hexdigest()[:8]
     ckeys = {h: closure_key(h, tool) for h in heads}
     try:

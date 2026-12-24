@@ -22,3 +22,10 @@ def test_scan_and_ratchet():
         assert len(fails) == 1 and 'new 1' in line
         od.BASE.write_text('["Dup"]')
         assert od.check(r)[0] == []
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

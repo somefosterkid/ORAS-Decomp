@@ -1,7 +1,4 @@
 """g6t1082: undod swap/candidate selection and argproto's float-parameter skip (no compiles)."""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import importlib.util
 import sys
 import tempfile
@@ -38,7 +35,7 @@ def test_swaps_join_and_correction_origins():
 
 
 def test_candidates_closer_only():
-    tmp_path = Path(tempfile.mkdtemp(dir=f"{_G6_ROOT}/tmp"))
+    tmp_path = Path(tempfile.mkdtemp())
     for k in ("k1", "k2", "k3"):
         (tmp_path / (k + ".cpp")).write_text("x")
     tab = {"W1": {"key": "n1", "status": "differ", "aligned": "5", "diffs": "20"},

@@ -28,7 +28,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+import ramdir
 import ratrace                                              # noqa: E402
+
+PASS_VERSION = 1     # passrecord.py: raise only when this tool can find something new (not for speed/log/disk fixes)
 
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 OUT = G6 / "cache" / "regtrace"
@@ -94,7 +97,7 @@ def judge_text(where, text, td, name):
     if ALIGNED_SCREEN[0]:       # g6t857: all-rows screening ranks by aligned first (the keep rule), words second
         import aligned
         try:
-            info["aligned"] = aligned.distance(where, aligned.linked(image, addr, code, relocs, thumb)[0], thumb)
+            info["aligned"] = aligned.distance(where, aligned.linked(image, addr, code, relocs, thumb)[0], thumb, relocs)
         except Exception:       # noqa
             info["aligned"] = -1
     if thumb or other or not offs:
@@ -294,26 +297,55 @@ def _castlike(t):
     return re.fullmatch(r"\((?:const |unsigned |signed )*\w+\s*\**\)", t) is not None
 
 
+def col0_blocks(lines):
+    """[(head, open, end)] of the column-0 functions: head = first line of the signature (it may take several),
+    open = the line whose "{" starts the body; classes, namespaces and prototypes are not functions"""
+    code = lambda l: re.sub(r"//.*|/\*.*?\*/|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'", "", l).rstrip()
+    out, i, n = [], 0, len(lines)
+    while i < n:
+        l, head, o = lines[i], None, None
+        if l.rstrip() == "{":
+            head, o = max(0, i - 1), i
+        elif l[:1] not in ("", " ", "\t", "#", "/", "}", "{") and "(" in l and not l.startswith(
+                ("struct", "class", "namespace", "union", "enum", "typedef", "extern \"C\" {")):
+            par = 0
+            for j in range(i, min(n, i + 12)):
+                c = code(lines[j])
+                par += c.count("(") - c.count(")")
+                if par <= 0 and (c.endswith("{") or (c.endswith("}") and "{" in c)):
+                    head, o = i, j
+                    break
+                if par <= 0 and c.endswith(";"):
+                    break
+        if o is None:
+            i += 1
+            continue
+        depth, end = 0, None
+        for j in range(o, n):
+            c = code(lines[j])
+            depth += c.count("{") - c.count("}")
+            if depth <= 0 and "}" in c:     # g6t1223: brace-match (the closing brace need not be at column 0)
+                end = j
+                break
+        if end is None:
+            break
+        out.append((head, o, end))
+        i = end + 1
+    return out
+
+
 def body_span(text, sym):
-    """(start, end) line indexes of the body of the target function: the column-0 brace block that follows the
+    """(start, end) line indexes of the body of the target function: the column-0 function whose signature has the
     symbol's name, else the last one in the file"""
     lines = text.split("\n")
-    blocks, open_at = [], None
-    for i, l in enumerate(lines):
-        if open_at is None and (l.rstrip() == "{" or (l[:1] not in (" ", "\t", "#", "/", "}") and l.rstrip().endswith("{") and "(" in l
-                                                         and not l.startswith(("struct", "class", "namespace", "union", "enum", "extern \"C\" {")))):
-            open_at = i
-        elif l.startswith("}") and open_at is not None:
-            blocks.append((open_at, i))
-            open_at = None
+    blocks = col0_blocks(lines)
     if not blocks:
         return None
     plain = re.sub(r"^.*::", "", sym)
-    for s, e in blocks:
-        head = " ".join(lines[max(0, s - 3):s + 1])
-        if re.search(r"\b%s\s*\(" % re.escape(plain), head):
+    for h, s, e in blocks:
+        if re.search(r"\b%s\s*\(" % re.escape(plain), " ".join(lines[max(0, min(h, s - 3)):s + 1])):
             return s, e
-    return blocks[-1]
+    return blocks[-1][1:]
 
 
 def is_decl(line):
@@ -736,10 +768,36 @@ def chain_candidates(text, sym, cap=16):
 
 
 
+DEAD_DECL = re.compile(r"^[ \t]+[\w:]+(?:[ \t]+|[ \t]*\*+[ \t]*)((?:temp|var)_\w+);[ \t]*\n", re.M)
+
+
+def drop_unused_decls(text):
+    """g6t1189: a rewrite that removes every use of an m2c local leaves its declaration; armcc #177 then reads the
+    byte-equal draft as a 'dummy' hack"""
+    return DEAD_DECL.sub(lambda m: m.group(0) if len(re.findall(r"\b%s\b" % m.group(1), text)) > 1 else "", text)
+
+
+def drop_dead_hacks(got):
+    """re-judge the 'hack' entries whose unused locals can be deleted; a clean match replaces the hack entry"""
+    redo = []
+    for g in got:
+        if g and g[1] == "hack":
+            t = drop_unused_decls(g[4])
+            m = re.match(r"//! \S+ (\S+)", t)
+            if t != g[4] and m:
+                redo.append((g[0], m.group(1), t))
+    if not redo:
+        return got
+    import bestof
+    fixed = {r[0]: r for r in bestof.judge(redo, "g6t1189") if r and r[1] == "match"}
+    return [fixed.get(g[0], g) if g and g[1] == "hack" else g for g in got]
+
+
 def tidy_hacks(got, jobs=4):
     """g6t929: a byte-equal winner whose draft still has gotos is judged 'hack' and bestof never keeps it over an honest
     row (hack_over_honest), so 12 of 38 sample matches were dropped silently.  Those texts go through gototidy (each
     step must stay byte-equal); a text that ends without a trick is judged 'match' and replaces the hack entry."""
+    got = drop_dead_hacks(got)
     import gototidy
     hk = [g for g in got if g and g[1] == "hack" and gototidy.ngotos(g[4])]
     if not hk:
@@ -773,7 +831,7 @@ def offer_reasons(items, got):
         old = bestof.get(g[0])
         head = "  %s: %s words %s aligned %s vs kept %s" % (g[0], g[1], g[2], al, old and "%s/%s/%s" % (old.get("status"), old.get("diffs"), old.get("aligned")))
         if g[1] == "hack":
-            why = "hack: %s left after gototidy" % ",".join(sorted(text_tricks(g[4]))) or "hack"
+            why = "hack: %s left after gototidy" % (",".join(sorted(text_tricks(g[4]))) or "dummy/flags")
         elif old is None:
             why = "no kept row"
         elif bestof.keeps(old, "regtrace", g[1], g[2], al):
@@ -788,7 +846,7 @@ def text_tricks(text):
     """g6t1117: the honest.py source tricks of a draft (goto, vtable, ...): a byte-equal draft with one is judged 'hack'"""
     import tempfile as _tf
     import honest
-    with _tf.TemporaryDirectory(dir=str(G6 / "tmp"), prefix="regtrace-tr-") as td:
+    with _tf.TemporaryDirectory(dir=ramdir.tmp(), prefix="regtrace-tr-") as td:
         src = Path(td) / "draft.cpp"
         src.write_text(text, encoding="utf-8", newline="\n")
         try:
@@ -889,6 +947,13 @@ def work(job):
     return res
 
 
+def all_errors(res):
+    """g6t1206: the first error text when EVERY row of a run errored (the class summary hid it), else ''"""
+    if res and all(r["cls"].startswith("error:") for r in res):
+        return res[0]["cls"]
+    return ""
+
+
 COLS = ["where", "base", "regonly", "consistent", "cls", "ncand", "best", "kind", "secs", "al0", "al1", "diag"]
 
 
@@ -910,7 +975,7 @@ def run_pool(jobs, njobs):
 def main():
     global OUT
     a = sys.argv[1:]
-    if not a or a[0] in ("-h", "--help"):
+    if not a or "-h" in a or "--help" in a:     # g6t1206: "fix --help" started a real run
         print(__doc__)
         return
     ok, msg = ratrace.real_compiler_ok()
@@ -933,7 +998,7 @@ def main():
         if not row:
             sys.exit("not a best.tsv row: " + where)
         text = Path(row["path"]).read_text()
-        with tempfile.TemporaryDirectory(dir=str(G6 / "tmp"), prefix="regtrace-") as td:
+        with tempfile.TemporaryDirectory(dir=ramdir.tmp(), prefix="regtrace-") as td:
             words, regmap, info = judge_text(row["where"], text, td, "base")
             print("words", words, "regmap (ours->game)", regmap, "consistent", info.get("consistent"), "push", info.get("push"))
             if regmap is None:
@@ -962,7 +1027,7 @@ def main():
         same = bad = skip = 0
         t0 = time.time()
         for r in rs:
-            with tempfile.TemporaryDirectory(dir=str(G6 / "tmp"), prefix="regtrace-") as td:
+            with tempfile.TemporaryDirectory(dir=ramdir.tmp(), prefix="regtrace-") as td:
                 text = Path(r["path"]).read_text()
                 words, _, info = judge_text(r["where"], text, td, "base")
                 if words is None:
@@ -991,6 +1056,9 @@ def main():
     t0 = time.time()
     alg = {r["where"]: r.get("aligned", "") for r in rs}
     res = run_pool([(r["where"], r["path"], fix, cap) for r in rs], int(opt("--jobs", "4")))
+    why = all_errors(res)
+    if why:
+        sys.exit("regtrace: every one of %d rows errored (broken tree or missing orig link?): %s" % (len(res), why))
     tag = opt("--tag", a[0])
     if "--job-rows" in a:
         OUT = Path(opt("--offer-dir")).parent / "regtrace_work"

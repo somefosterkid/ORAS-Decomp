@@ -1,7 +1,4 @@
 """g6t992: gate.merged_away accepts a removed matched row only when ledger_merges lists it AND the table changed."""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import importlib.util, os, tempfile
 from pathlib import Path
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gate.py")
@@ -15,7 +12,7 @@ NEW = HDR + "M,00001000,00001018,24,arm,-,,,,,,00001000,\nM,00001018,00001020,8,
 
 
 def run(listed, gone):
-    d = Path(tempfile.mkdtemp(prefix="g6t992_gate_", dir=f"{_G6_ROOT}/tmp"))
+    d = Path(tempfile.mkdtemp(prefix="g6t992_gate_"))
     (d / "config" / "as-v1.4").mkdir(parents=True)
     (d / "config" / "as-rev2").mkdir(parents=True)
     (d / "config" / "as-rev2" / "functions.csv").write_text(NEW)

@@ -39,6 +39,10 @@ import re
 import sys
 from pathlib import Path
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.append(str(Path(__file__).resolve().parent))
+import besttable      # g6t1417: the table lives in cache/sweep/best.db when that file exists
+
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 DIR = G6 / "cache" / "sweep"
 
@@ -57,8 +61,9 @@ def main_checkout_guard(tool, argv0=None):
     print("WARNING: " + msg, file=sys.stderr)
 
 TSV = DIR / "best.tsv"
+besttable.ensure(str(TSV))      # after a reboot the copy in RAM (and best.lock beside it) is rebuilt here
 SRC = DIR / "best"
-COLS = ["where", "origin", "status", "diffs", "size", "key", "path", "aligned"]
+COLS = ["where", "origin", "status", "diffs", "size", "key", "path", "aligned", "alv"]     # alv: aligned.stamp (g6t2874)
 HIST = DIR / "best_history.tsv"
 HSRC = DIR / "best_hist"
 HCOLS = ["time", "where", "old_origin", "old_status", "old_diffs", "old_size", "old_key", "new_origin", "new_status",
@@ -66,10 +71,9 @@ HCOLS = ["time", "where", "old_origin", "old_status", "old_diffs", "old_size", "
 REFUSED = DIR / "best_refused.tsv"
 FRESH = {"ghidra", "variants", "m2c", "ctorgen", "giveup"}     # drafters that re-derive from the binary
 # keep rule between two differing drafts whose aligned distance is known (aligned.py, the worse game):
-#   BESTOF_RULE=either (default, g6t354 = rule C of reports/KEEPRULE_1216.txt): kept when aligned strictly
-#     closer and words at most SLACK worse, OR words strictly closer and aligned not worse (g6t792 rule B, owner
-#     12-18: the words path had SLACK aligned slack, lost 7,672 aligned for 17,008 words since 12-17 16:44 and cycled);
-#     g6t715 (owner 12-18, aligned first): also kept when aligned is closer by >= SLACK whatever the words did;
+#   BESTOF_RULE=either (default, rule C): aligned is the primary measure, words only break ties: kept when aligned is
+#     strictly closer, OR aligned is equal and words are closer. keeps() is the strict order (aligned, words), so keeps()
+#     alone cannot cycle (before: 1-3 aligned closer with more than SLACK more words was refused);
 #   =aligned (g6t316): aligned strictly closer and words at most SLACK worse, or words closer and aligned not worse;
 #   =words: the old rule (rank only).
 # Equal on both = the old same-origin refresh. A match always wins; unknown aligned or a hack = the old rule.
@@ -87,6 +91,7 @@ def _row_why(where, snap):
     if d:
         ROW_WHY[where] = ",".join(sorted(d))
 MLEN = {}           # g6t409: (where, text key) -> our instruction count judge() saw
+OLD_SCORER = set()  # g6t2887: (where, text key) judge() saw with a worktree's scorer of another version: offer() measures them itself
 ALIGNED = {}        # (where, text key) -> aligned distance judge() saw (worse game), read by offer()
 
 
@@ -116,6 +121,7 @@ def _history(entries):
             f.write("\t".join(HCOLS) + "\n")
         for e in entries:
             f.write("\t".join("" if e.get(c) is None else str(e.get(c)) for c in HCOLS) + "\n")
+    _alm().sign([(e.get("time") or "", e.get("where") or "", e.get("new_key") or "") for e in entries if not e.get("old_numbers")])
 
 
 def _keep_old(old):
@@ -134,6 +140,19 @@ def _keep_old(old):
 GUARD_MEMO = {}     # g6t606: (where, old key, text key, origin, status, slack) -> guard result, filled before best.lock is taken
 
 
+NOT_JUDGED = "NOT JUDGED: "     # gamemeaning.NOT_JUDGED
+UNJUDGED = {}       # g6t1482: where -> why the last offer() of it had no verdict (a check without a result): not kept, offer it again
+_NO_RESULT = {}     # (where, text key) -> a check of this offer that broke before the guard (cleared by every offer())
+
+
+def _no_result(where, text, what):
+    _NO_RESULT.setdefault((where, hashlib.sha1((text or "").encode()).hexdigest()[:16]), what)
+
+
+def _unjudged(why):
+    return bool(why) and str(why[0]).startswith(NOT_JUDGED)
+
+
 def guard(old, where, text, origin, status, slack=0):
     """memoised _guard: offer() pre-computes the (slow, compiling) verdicts outside best.lock"""
     if old is None:
@@ -144,7 +163,40 @@ def guard(old, where, text, origin, status, slack=0):
     return GUARD_MEMO[k]
 
 
+def _game_fresh(where, prev, text, slack=0):
+    """the game check of an offer whose source is not compared with the kept draft's: never farther from the game than it"""
+    if os.environ.get("BESTOF_GAMEGUARD", "1") == "0":
+        return None
+    import gamemeaning
+    return _game_reason(gamemeaning.accept_fresh(where, prev, text, slack=slack))
+
+
+def _game_reason(why, more=()):
+    """the guard's reason list of a gamemeaning verdict; a missing result (g6t1482) keeps its own first word"""
+    return [why if why.startswith(NOT_JUDGED) else "GAME VERDICT: %s" % why] + list(more) if why else None
+
+
+def _guard_status(why, status):
+    """an offer judged 'error' (it does not compile) has no code to check: that the check cannot compile it either is no missing result"""
+    return None if status == "error" and _unjudged(why) and "the new draft does not compile" in why[0] else why
+
+
 def _guard(old, where, text, origin, status, slack=0):
+    """_guard_source, and before it the fact it cannot see (g6t2539, g6t2561): a path of the new draft reads a local before it is set and none
+    did in the kept one. The check only adds a refusal; when it breaks or cannot parse a draft, that draft is judged as without it"""
+    if old is not None and text is not None and status in ("differ", "match?", "hack") and "0" not in (os.environ.get("BESTOF_GUARD", "1"), os.environ.get("BESTOF_GAMEGUARD", "1")):
+        try:
+            import gamemeaning
+            why = gamemeaning.unset_new(Path(old["path"]).read_text(encoding="utf-8", errors="replace"), text)
+        except Exception as e:      # noqa: g6t2579: it ends no offer
+            why = None
+            print("bestof: unset check skipped for %s: %s: %s" % (where, type(e).__name__, " ".join(str(e).split())[:120]), file=sys.stderr)
+        if why:
+            return _game_reason(why)            # before the compiles of the source comparison
+    return _guard_source(old, where, text, origin, status, slack)
+
+
+def _guard_source(old, where, text, origin, status, slack=0):
     """None if the offer may replace OLD, else the meaning guard's reasons"""
     if old is None or status == "match" or os.environ.get("BESTOF_GUARD", "1") == "0":
         return None
@@ -153,29 +205,29 @@ def _guard(old, where, text, origin, status, slack=0):
             return None
         try:
             prev = Path(old["path"]).read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            return None
+        except OSError as e:
+            return ["%sthe kept draft's file cannot be read (%s)" % (NOT_JUDGED, e)]
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import gamemeaning
-        why = gamemeaning.accept_fresh(where, prev, text, slack=slack)
-        return ["GAME VERDICT: %s" % why] if why else None
+        return _guard_status(_game_fresh(where, prev, text, slack), status)
     try:
         prev = Path(old["path"]).read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return None
+    except OSError as e:
+        return ["%sthe kept draft's file cannot be read (%s)" % (NOT_JUDGED, e)]
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     if origin == "callfix":     # g6t306: callee names moved to the game's aligned callees, checked against the binary
         import calltax
-        return calltax.guard(prev, text, where)
+        return calltax.guard(prev, text, where) or _game_fresh(where, prev, text, slack)
     if origin == "deadgetter":  # g6t352: the only change allowed is the inlined dead getter call (marked lines)
         text = "\n".join(ln for ln in text.split("\n") if "//deadgetter" not in ln)
     if origin == "retcall":     # g6t418: a call to a return-only game function put back (callfix.py; marked lines)
         text = "\n".join(ln for ln in text.split("\n") if "//retcall" not in ln)
     if origin == "callspell":   # g6t432: statements spelled out longhand became the callee's call (callfix.py; the original rides on the marker)
         text = "\n".join(re.sub(r"^(\s*).*//callspell @ ", r"\1", ln) for ln in text.split("\n") if "//callspell" not in ln or "//callspell @ " in ln)
-    if origin in ("twindraft", "twinxfer", "fuzzytwin"):     # g6t413: a twin's own accepted draft (same code, references retargeted): nothing to compare
+    if origin in ("twindraft", "twinxfer", "fuzzytwin"):     # g6t413: a twin's own accepted draft: its source text is another function's, so nothing to compare with
+        # g6t1152: ... the kept draft's text, but the GAME check always applies: g6t413's 'same code, references retargeted'
+        # never held for fuzzytwin (similar code, 0.7+), and a donor's own mistake or a missed reference travels with any twin
         r = _twin_argshift(where, prev, text) if origin == "twindraft" else None
-        return r or _twin_datasym(where, prev, text)
+        return r or _twin_datasym(where, prev, text) or _game_fresh(where, prev, text, slack)
     if origin == "spframe":     # g6t428: the stack-slot frame structs expand back to the slots they group
         import scout_spframe
         text = scout_spframe.expand(text)
@@ -187,7 +239,7 @@ def _guard(old, where, text, origin, status, slack=0):
         text = regfix2.ihvc_expand(text)
     if origin == "thisadj":     # g6t350: the scK re-basing (offsets +K through the D pointer) names the same memory
         import thisadj
-        return thisadj.guard(prev, text, where)
+        return thisadj.guard(prev, text, where) or _game_fresh(where, prev, text, slack)
     import meaning
     v, why = meaning.compare(prev, text, where)
     if v == "same" and meaning.LAST_FRAME and os.environ.get("BESTOF_GAMEGUARD", "1") != "0":
@@ -195,7 +247,7 @@ def _guard(old, where, text, origin, status, slack=0):
         # draft must still be no farther from the game on any kind (a real VFP-arity / constant regression stays refused)
         import gamemeaning
         gv = gamemeaning.accept_fresh(where, prev, text, slack=slack)
-        return ["GAME VERDICT: %s" % gv] + list(meaning.LAST_FRAME) if gv else None
+        return _game_reason(gv, meaning.LAST_FRAME)
     if v != "differ":
         return None
     if os.environ.get("BESTOF_GAMEGUARD", "1") != "0":      # g6t508: the old draft may itself be wrong: ask the game's code
@@ -203,7 +255,7 @@ def _guard(old, where, text, origin, status, slack=0):
         gv = gamemeaning.accept(where, prev, text, "; ".join(why), slack=slack)
         if gv is None:
             return None
-        why = ["GAME VERDICT: %s" % gv] + list(why)       # g6t573: the real verdict first (the call/store lists are the old-draft comparison)
+        why = _game_reason(gv, why)       # g6t573: the real verdict first (the call/store lists are the old-draft comparison)
     return why
 
 
@@ -218,6 +270,10 @@ def _extra_cols():
 
 
 def _write(t):
+    _alm().start()          # g6t2887: the first write of this scorer's version marks the switch in best_alv.tsv
+    if besttable.active(TSV):
+        besttable.write(TSV, t, COLS + _extra_cols())      # g6t1417: only the changed rows; under best.lock, as before
+        return
     tmp = TSV.with_suffix(".tmp")
     cols = COLS + _extra_cols()
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
@@ -255,6 +311,8 @@ def set_rows_table(tab):
 def table():
     if ROWS_TABLE[0] is not None:
         return ROWS_TABLE[0]
+    if besttable.active(TSV):
+        return besttable.table(TSV)     # an unreadable table is an error there, never {}
     try:
         with open(TSV, encoding="utf-8", newline="") as f:
             return {r["where"]: r for r in csv.DictReader(f, delimiter="\t")}
@@ -325,6 +383,9 @@ LAST_ERR = [""]
 MISSING = []     # g6t780: (where, sym) markers the last judge calls found missing from the object
 
 
+JUDGE_MISSING = {}      # g6t1482: (where, text key) -> what judge() was missing for its None
+
+
 def judge(items, workers_tag="bestof"):
     """items [(where, sym, text)] -> [(where, status, diffs, size, text) or None]: each judged on BOTH games
     (one match.py _table child per game); the worse game counts (status differ if either differs, larger diffs)."""
@@ -352,21 +413,26 @@ def judge(items, workers_tag="bestof"):
                 try:
                     g = json.loads(o.strip().splitlines()[-1])
                 except (ValueError, IndexError):
+                    JUDGE_MISSING[(where, _key(text))] = "a judge child gave no result (exit code %s)" % pr.returncode
                     res.append(None)
                     continue
                 # g6t267: combine --offer-dir rows carry no symbol (sym == where): match those by the function's address
+                if g.get("al_v") != _alm().VERSION:        # g6t2874: a worktree with another scorer: its number is unknown here
+                    g["aligned"] = None
+                    OLD_SCORER.add((where, _key(text)))
                 r = [(i[0], x, a) for i, x, a in zip(g["items"], g["results"], g.get("aligned") or [-1] * len(g["items"]))
                      if i[1] == sym or (sym == where and i[0] == where)]
                 res.append(r[0][1] if r else None)
                 al.append(r[0][2] if r else -1)
                 ml.append(next((m for i, m in zip(g["items"], g.get("mlen") or [-1] * len(g["items"])) if i[1] == sym or (sym == where and i[0] == where)), -1))
                 if r and r[0][1][0] == "error" and g.get("tricks"):
-                    LAST_ERR[0] = str(g["tricks"][0])[:300]      # g6t190: the compile error, for offer_giveup to print
+                    LAST_ERR[0] = "\n".join(str(t) for t in g["tricks"])[:8000]      # g6t190: the compile error, for offer_giveup to print
                 canon = r[0][0] if r else where
                 for w_, s_ in g.get("missing") or []:      # g6t780: a marker whose symbol the object lacks: the row is judged, the marker named
                     if (w_, s_) not in MISSING:
                         MISSING.append((w_, s_))
         if not all(res):
+            JUDGE_MISSING.setdefault((where, _key(text)), "symbol %s not found in the judged object" % sym)
             out.append(None)
             continue
         worst = list(max(res, key=lambda r: rank(r[0], r[1])))
@@ -382,6 +448,41 @@ def judge(items, workers_tag="bestof"):
 
 def _key(text):
     return hashlib.sha1(text.encode()).hexdigest()[:16]
+
+
+def _alm():
+    d = str(Path(__file__).resolve().parent)
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import aligned as m
+    return m
+
+
+def symbol_of(path, where):
+    """the symbol of the marker line of WHERE in PATH; without one WHERE itself (judge() then takes the function's address)"""
+    import match
+    try:
+        return match.marker_symbol(str(path), where) or where
+    except (Exception, SystemExit):
+        return where
+
+
+def _stale(row):
+    """g6t2874: an unmatched kept row whose aligned distance another version of the scorer measured (or an old tool wrote)"""
+    return row is not None and row["status"] in ("differ", "match?") and _al(row.get("aligned")) is not None and not _alm().stamped(row)
+
+
+def _on_words(old, status, diffs, aligned):
+    """g6t2887: why an offer on a row with an older scorer's number is refused, or None. Only a row marked as not measurable is
+    compared at all, on words: strictly fewer. Its old number stays a bar, never an argument for an offer: this version's number of a draft
+    is never below the old one's, so whatever passes the bar an old tool would have taken too"""
+    if not _alm().on_words(old):
+        return "kept-aligned-old-version"       # replaced or not measured since offer() looked: offer again
+    if rank(status, diffs) >= rank(old["status"], old["diffs"]):
+        return "kept-unmeasurable-words"
+    if _al(aligned) is not None and _al(aligned) > _al(old["aligned"]):
+        return "kept-unmeasurable-farther"
+    return None
 
 
 def _al(v):
@@ -527,8 +628,18 @@ def vtable_trick(text):
             _VT[k] = bool(honest.vtable_store(honest.strip(text), honest.where_modules(text)))
         except Exception as e:
             print("vtable_trick:", e, file=sys.stderr)
-            _VT[k] = False
+            _VT_ERR[k] = "%s: %s" % (type(e).__name__, str(e)[:100])
+            return False        # not memoised; _offer_locked asks vtable_error (g6t1482)
+        _VT_ERR.pop(k, None)
     return _VT[k]
+
+
+_VT_ERR = {}
+
+
+def vtable_error(text):
+    e = _VT_ERR.get(hashlib.sha1((text or "").encode()).hexdigest())
+    return "vtable check broke (%s)" % e if e else ""
 
 
 def _old_vtable_trick(old):
@@ -539,7 +650,7 @@ def _old_vtable_trick(old):
         return False
 
 
-def honest_over_vtable(old, status, aligned):
+def honest_over_vtable(old, status, aligned, text=None):
     """g6t1006: an honest compiling draft (aligned measured) replaces a kept row whose text stores a vtable by hand,
     whatever the words/aligned cost (the cost is booked in history); the meaning guard still runs."""
     if not (status in ("differ", "match?", "match") and old is not None
@@ -550,10 +661,27 @@ def honest_over_vtable(old, status, aligned):
     # 43k aligned), so an honest draft may cost at most max(5, a quarter of the kept aligned) more aligned
     if a_o is not None and _al(aligned) > a_o + max(VTBL_SLACK, a_o // 4):
         return False
+    # g6t1197: the OFFER has to be the honest one. g6t1038 lets a trick draft be offered over a trick draft; it then took this
+    # path and replaced a better one at up to VTBL_SLACK worse (1,048 swaps 12-19 to 12-22)
+    if text is not None and vtable_trick(text):
+        return False
     return _old_vtable_trick(old)
 
 
 VTBL_SLACK = int(os.environ.get("BESTOF_VTBL_SLACK", "5"))
+
+
+def pads(old, text):
+    """does TEXT only enlarge a local array beyond what it uses, against the kept draft? (a dynamic index or an unknown cast proves
+    nothing; neither does an array a game callee gets whole and reaches to its last word: that size is real)"""
+    import localsize
+    try:
+        kept = Path(old["path"]).read_text(encoding="utf-8")
+    except OSError:
+        return False
+    known = lambda t: t.endswith("*") or localsize.SZ.get(t)       # a class array counts 1 byte per element: a callee's bytes prove nothing there
+    return any(not any(f == "dynamic" or f.startswith("cast") for f in x[5]) and (localsize.reached(text, x[0]) if known(x[1]) else 0) + 3 < x[3]
+               for x in localsize.padded(kept, text))
 
 
 def hack_over_honest(old, status):
@@ -576,12 +704,10 @@ def keeps(old, origin, status, diffs, aligned, rule=None):
     if rule in ("aligned", "either") and new_r[0] == old_r[0] == 1 and a_o is not None and a_n is not None \
             and status != "hack" and old["status"] != "hack":
         w_o, w_n = old_r[1], new_r[1]
-        if rule == "either" and a_n <= a_o - SLACK:
-            return True         # g6t715/g6t795 (owner 12-18, aligned primary): aligned clearly closer keeps whatever the words did
-        if a_n < a_o and w_n <= w_o + SLACK:
+        if a_n < a_o and (rule == "either" or w_n <= w_o + SLACK):
             return True
         if w_n < w_o and a_n <= a_o:
-            return True         # g6t792 (owner 12-18, rule B): the words path never trades aligned away (no SLACK: 7.7k aligned lost per 17k words, cyclic)
+            return True         # g6t792 (, rule B): the words path never trades aligned away (no SLACK: 7.7k aligned lost per 17k words, cyclic)
         return w_n == w_o and a_n == a_o and old["origin"] == origin
     return not (new_r > old_r or (new_r == old_r and old["origin"] != origin))
 
@@ -600,6 +726,7 @@ def pick_close(old, cands, origin):
     ok = [c for c in cands if keeps(old, origin, c[0], c[1], c[2])
           or (isinstance(c[3], tuple) and len(c[3]) > 4 and isinstance(c[3][4], str) and _pool_tie(old, c[3][0], origin, c[0], c[1], c[2], c[3][4]))
           or (isinstance(c[3], tuple) and len(c[3]) > 4 and isinstance(c[3][4], str) and _clean_tie(old, c[3][0], origin, c[0], c[1], c[2], c[3][4]))
+          or (isinstance(c[3], tuple) and len(c[3]) > 4 and isinstance(c[3][4], str) and _ref_tie(old, c[3][0], origin, c[0], c[1], c[2], c[3][4], count=False))
           or _d_window(old, c[0], c[2])]
     if not ok:
         return None
@@ -654,7 +781,7 @@ def _verdict_same(a, b):
 
 
 def _judge_cores(poolsize):
-    """g6t838: the detached lander (nice 19, G6_JUDGE_ALLCORES=1) sizes its judge pool by memory over ALL cores (owner 12-15:
+    """g6t838: the detached lander (nice 19, G6_JUDGE_ALLCORES=1) sizes its judge pool by memory over ALL cores (
     nice 19 + all cores, memory-sized); free_cores (total - load) gave it 5 workers at load 29: land rows/s followed local load"""
     return poolsize.total_cores() if os.environ.get("G6_JUDGE_ALLCORES") == "1" else None
 
@@ -684,7 +811,7 @@ def judge_pool(items, tag="bestof", workers=None, force=(), known=None):
     JUDGE_STATS.update(total=len(items), skipped=len(items) - len(todo), outscope=n0 - len(todo))
     if not todo:
         return [None] * len(items)
-    # g6t838: KNOWN = batch verdicts with our fingerprint (nodeverdict.py): taken without compiling, a sample re-judged
+    # g6t838: KNOWN = batch verdicts with our fingerprint: taken without compiling, a sample re-judged
     known = known or {}
     took = [it for it in todo if id(it) in known]
     step = max(1, int(round(1 / VERDICT_CHECK))) if VERDICT_CHECK > 0 else 0
@@ -809,7 +936,7 @@ def offer_giveup(where, src, origin="giveup", root=""):
     k, n = offer_near(items, origin)
     if not n:
         print("giveup --src: the draft did not judge (status error) under %s: %s" % (root or "the main repo", LAST_ERR[0] or "no compiler message"))
-        print("  (headers/classes the draft needs must exist in that tree: commit them, run claim.py from that worktree, or pass --root DIR)")
+        print("  (headers/classes the draft needs must exist in that tree: commit them, or pass --root DIR)")
     return k, n
 
 
@@ -985,7 +1112,7 @@ def _why_not(old, origin, status, diffs, aligned):
 
 
 def _nop_verdict(where, status, text, old):
-    """g6t792 keep rule A (owner 12-18, reports/g6t772_nop.md): None / 'refuse' / 'force' (nopkeep.verdict) for an
+    """g6t792 keep rule A: None / 'refuse' / 'force' (nopkeep.verdict) for an
     honest differ/match? offer against a kept differ/match? row"""
     if status not in ("differ", "match?") or old["status"] not in ("differ", "match?"):
         return None
@@ -1021,18 +1148,20 @@ def prewarm_aligned(rows, origin):
         key = hashlib.sha1(text.encode()).hexdigest()[:16]
         if old["key"] == key or (len(row) > 5 and row[5] is not None) or ALIGNED.get((where, key)) is not None:
             continue
-        if keeps(old, origin, status, diffs, None) or _mw_kinds(where, old):     # g6t787: meaning-replace rows too (g6t1109: + live argshift)
+        if (where, key) in OLD_SCORER or keeps(old, origin, status, diffs, None) or _mw_kinds(where, old):     # g6t787: meaning-replace rows too (g6t1109: + live argshift)
             todo.append((where, where, text))
     if not todo:
         return 0
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(min(4, len(todo))) as ex:
-        list(ex.map(lambda it: judge([it], "bestof-al"), todo))
+        for it, r in zip(todo, ex.map(lambda it: judge([it], "bestof-al"), todo)):
+            if r[0] is None:        # g6t1482: without it keeps() took the draft on words alone
+                _no_result(it[0], it[2], "aligned distance: %s" % JUDGE_MISSING.get((it[0], _key(it[2])), "no judge result"))
     return len(todo)
 
 
 def _aligned_first_ok(old, where, origin, status, diffs, key, text, aligned):
-    """g6t806 (owner 12-18, aligned first): every keep that raises the words of a kept row with a known aligned distance needs a
+    """g6t806 (, aligned first): every keep that raises the words of a kept row with a known aligned distance needs a
     MEASURED aligned that is closer. Paths other than keeps() reach a keep without one (meaning-replace, stub/fuller, reg-tie:
     8 m2c node keeps stored with aligned unknown, 13:05 batch 12 keeps 8-100 aligned farther). Measured here when the offer
     carried none (judge() fills ALIGNED); unmeasurable (no game length) = the old words rule stays."""
@@ -1051,6 +1180,13 @@ def _aligned_first_ok(old, where, origin, status, diffs, key, text, aligned):
     return a_n < a_o
 
 
+def guard_slack(old, status, diffs):
+    """g6t556: a draft far fewer words than the kept one may sit one const/arity step off on the game's features. The one
+    calculation for the offer, its prewarm and hand_judge's advisory guard (which used 0 and warned of drafts the offer took)"""
+    a, b = rank(old["status"], old["diffs"])[1], rank(status, diffs)[1]
+    return 1 if a is not None and b is not None and a - b >= 8 and b * 4 <= a * 3 else 0
+
+
 def prewarm_guard(rows, origin):
     """g6t606: run the meaning guard for every row that would reach it, on an unlocked snapshot of the table, so the
     locked pass in offer() only reads the memo (best.lock was held across thousands of guard compiles)"""
@@ -1064,8 +1200,7 @@ def prewarm_guard(rows, origin):
         key = hashlib.sha1(text.encode()).hexdigest()[:16]
         aligned = row[5] if len(row) > 5 else ALIGNED.get((where, key))
         if old["key"] != key and keeps(old, origin, status, diffs, aligned):
-            old_r, new_r = rank(old["status"], old["diffs"]), rank(status, diffs)
-            slack = 1 if (new_r[1] is not None and old_r[1] is not None and old_r[1] - new_r[1] >= 8 and new_r[1] * 4 <= old_r[1] * 3) else 0
+            slack = guard_slack(old, status, diffs)
             k = (where, old.get("key"), key, origin, status, slack)
             if k not in GUARD_MEMO and (old, where, text, origin, status, slack) not in todo:
                 todo.append((old, where, text, origin, status, slack))
@@ -1074,10 +1209,11 @@ def prewarm_guard(rows, origin):
     n = min(len(todo), int(os.environ.get("G6_GUARD_PROCS", "6")))
     if n >= 2 and len(todo) >= 4:
         import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor      # a killed worker raises here; multiprocessing.Pool.map waits for ever
         try:
-            with multiprocessing.get_context("fork").Pool(n) as pool:
-                res = pool.map(_guard_call, todo, chunksize=1)
-        except Exception as e:      # a pool that cannot start: the serial path below
+            with ProcessPoolExecutor(n, mp_context=multiprocessing.get_context("fork")) as pool:
+                res = list(pool.map(_guard_call, todo, chunksize=1))
+        except Exception as e:      # a pool that cannot start or lost a worker: the serial path below
             print("bestof: guard pool: %s" % e, file=sys.stderr)
             res = None
         if res is not None:
@@ -1115,8 +1251,8 @@ def _twin_datasym(where, prev, text):
         import datasym
         if datasym.wrong(where, text) and not datasym.wrong(where, prev or ""):
             return ["twin draft: a data symbol is not a game pool target of this function (datasym)"]
-    except Exception:       # noqa: an unreadable image is no evidence
-        return None
+    except Exception as e:      # noqa: g6t1482: a broken check is no pass
+        return ["%sdatasym check broke (%s: %s)" % (NOT_JUDGED, type(e).__name__, str(e)[:100])]
     return None
 
 
@@ -1132,8 +1268,8 @@ def _twin_argshift(where, prev, text):
         n = regfix.argshift(where, text)
         if n and n > regfix.argshift(where, prev or ""):
             return ["twindraft: the twin's draft has %d argument(s) off the game's registers (argshift)" % n]
-    except Exception:       # noqa: an unreadable image is no evidence
-        return None
+    except Exception as e:      # noqa: g6t1482: a broken check is no pass
+        return ["%sargshift check broke (%s: %s)" % (NOT_JUDGED, type(e).__name__, str(e)[:100])]
     return None
 
 
@@ -1169,11 +1305,11 @@ def _mw_flagged():
         return {}
 
 
-def _behave_promote(old, where, key, status, aligned, text, bprom):
+def _behave_promote(old, where, key, status, aligned, text, bprom, diffs=None):
     """g6t930 keep rule A (b/c): a behaviour-right draft rule C refused; recorded in BPROM as (where, key)"""
     import behaverule
     try:
-        why = behaverule.promote(old, where, status, aligned, text)
+        why = behaverule.promote(old, where, status, aligned, text, diffs=diffs)
     except Exception as e:      # noqa: a broken verdict store is rule C, never a keep
         print("bestof: behaverule: %s" % e, file=sys.stderr)
         return False
@@ -1190,8 +1326,7 @@ def _behave_block(old, where, status, aligned, text):
     try:
         return behaverule.block(old, where, status, aligned, text)
     except Exception as e:      # noqa
-        print("bestof: behaverule: %s" % e, file=sys.stderr)
-        return None
+        return "%sbehaviour check broke (%s: %s)" % (NOT_JUDGED, type(e).__name__, str(e)[:100])
 
 
 def _reg_tie(old, where, origin, status, diffs, aligned, text):
@@ -1326,23 +1461,28 @@ def clean_issues(text, hdr=None):
     if not HONEST:
         HONEST.append(_honest_mod())
     hdr = header_types() if hdr is None else hdr
+    import localtype
     return {"pun": len(HONEST[0].type_puns(text)),
             "raw": text.count("M2C_FIELD(") + len(_RAW_OFF.findall(text)),
             "undef": len(_UNDEF.findall(text)),
             "cast": len(_PTR_CAST.findall(text)) + len(_INT_PTR.findall(text)),
-            "hdr": len(set(re.findall(r"\b[A-Za-z_]\w*\b", text)) & hdr)}
+            # g6t2672: a name the text defines itself is not a shared-header type
+            "hdr": len(set(re.findall(r"\b[A-Za-z_]\w*\b", text)) & hdr - {n for n, _ in localtype.types(text)}),
+            "local": len(localtype.local_defs(text))}
 
 
 def cleaner(a, b):
     """True when clean_issues A dominates B: no issue count higher, no fewer header types, and one strictly better"""
-    ks = ("pun", "raw", "undef", "cast")
+    ks = ("pun", "raw", "undef", "cast", "local")
     if any(a[k] > b[k] for k in ks) or a["hdr"] < b["hdr"]:
+        return False
+    if a["local"] < b["local"] and a["hdr"] <= b["hdr"]:      # g6t2675: the type must have gone to a shared header, not away
         return False
     return any(a[k] < b[k] for k in ks) or a["hdr"] > b["hdr"]
 
 
 def _clean_tie(old, where, origin, status, diffs, aligned, text, dirtier=False, count=True):
-    """g6t1059 keep rule E (owner 12-19): aligned AND words exactly equal to the kept row (both measured; two matches tie too):
+    """g6t1059 keep rule E (): aligned AND words exactly equal to the kept row (both measured; two matches tie too):
     the draft with fewer honesty issues wins (cleaner(): puns, raw offsets/M2C_FIELD, undefined types, casts; more shared-header
     types). dirtier=True asks the reverse (a same-origin refresh that keeps() allowed at a tie is refused when the kept text
     is cleaner). Rule A (behaverule.block) and the meaning guard still run after a True."""
@@ -1356,7 +1496,9 @@ def _clean_tie(old, where, origin, status, diffs, aligned, text, dirtier=False, 
     try:
         t_old = Path(old["path"]).read_text(encoding="utf-8", errors="replace")
         c_o, c_n = clean_issues(t_old), clean_issues(text)
-    except Exception:       # noqa: an unmeasurable text never wins or loses a tie
+    except Exception as e:      # noqa: an unmeasurable text never wins a tie
+        if dirtier:
+            _no_result(where, text, "clean check broke (%s: %s)" % (type(e).__name__, str(e)[:100]))
         return False
     if cleaner(c_o, c_n) if dirtier else cleaner(c_n, c_o):
         k = "clean-tie-dirtier" if dirtier else "cleantie"
@@ -1364,6 +1506,80 @@ def _clean_tie(old, where, origin, status, diffs, aligned, text, dirtier=False, 
             REASONS[k] = REASONS.get(k, 0) + 1
         return True
     return False
+
+
+# wrong symbol, a plain number for an address, a switch case running another case's code, a wrong callee, a name for a place that
+# does not exist (data_000D8008 in a module's draft is a code.bin name below its base: data_DllBattle_000D8008 is meant)
+REFS = ("psym", "pnum", "cases", "calls", "noplace")
+_NOPLACE = re.compile(r"\b(?:data|sub)_(000[0-9A-Fa-f]{5})\b")
+_REFTOK = re.compile(r"\b(?:0[xX][0-9a-fA-F]+|\d{4,}|\w*_[0-9A-Fa-f]{5,8}\w*)")
+_REFM = {}
+_REFM_ERR = {}
+
+
+def _ref_measure(where, text):
+    """the guard's distance dict of TEXT (gamemeaning.features + the source facts), None when it cannot be measured"""
+    k = (where, hashlib.sha1(text.encode()).hexdigest()[:16])
+    if k not in _REFM:
+        import tempfile
+        import gamemeaning
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                d = gamemeaning.features(where, text, td)
+            if isinstance(d, tuple):
+                gamemeaning._text_facts(d[0], text)
+                d[0]["noplace"] = len(set(_NOPLACE.findall(re.sub(r"//[^\n]*", "", text))))
+            _REFM[k] = d[0] if isinstance(d, tuple) else None
+            _REFM_ERR[k] = "" if isinstance(d, tuple) or d in ("thumb", "compile") else d
+        except Exception as e:      # noqa: an unmeasurable text never wins a tie
+            _REFM[k] = None
+            _REFM_ERR[k] = "%s: %s" % (type(e).__name__, str(e)[:100])
+    return _REFM[k]
+
+
+def refs_better(o, n):
+    """g6t1165: True when distance dict N has strictly fewer wrong references (REFS) than O, none of the three kinds more, and
+    every other meaning measure equal or nearer the game"""
+    import gamemeaning
+    g = lambda d, k: d.get(k) or 0
+    if any(g(n, k) > g(o, k) for k in REFS) or not any(g(n, k) < g(o, k) for k in REFS):
+        return False
+    if any(g(n, k) > g(o, k) for k in gamemeaning.KINDS + ("argshift", "narrowcmp", "oscale", "case_d", "r0d")) or g(n, "smatch") < g(o, "smatch"):
+        return False
+    if (o.get("arity_known") and not n.get("arity_known")) or set(n.get("dropped") or ()) - set(o.get("dropped") or ()):
+        return False
+    return not set(n.get("vf_extra") or ()) - set(o.get("vf_extra") or ())
+
+
+def _ref_tie(old, where, origin, status, diffs, aligned, text, worse=False, count=True):
+    """g6t1165 keep rule E (): at equal aligned AND equal words the draft with strictly fewer wrong references
+    replaces the kept one (refs_better). worse=True asks the reverse: the kept row wins, so no other tie rule takes a draft
+    with more of them back. Rule A and the meaning guard still run after a True."""
+    if text is None or status not in ("differ", "match?") or status != old.get("status") \
+            or old.get("key") == hashlib.sha1(text.encode()).hexdigest()[:16]:
+        return False
+    a_o, a_n = _al(old.get("aligned")), _al(aligned)
+    if a_o is None or a_n is None or a_o != a_n or rank(status, diffs) != rank(old["status"], old["diffs"]):
+        return False
+    try:
+        prev = Path(old["path"]).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    lo, hi = (text, prev) if worse else (prev, text)
+    if "switch" not in lo and not set(_REFTOK.findall(lo)) - set(_REFTOK.findall(hi)):
+        return False            # the losing text spells no number / address-named symbol the other lacks: nothing to compile for
+    d_o, d_n = _ref_measure(where, prev), _ref_measure(where, text)
+    if worse:       # g6t1482: 'not worse' needs both measures
+        for x in (prev, text):
+            e = _REFM_ERR.get((where, _key(x)))
+            if e:
+                _no_result(where, text, "reference check broke (%s)" % e)
+    if d_o is None or d_n is None or not (refs_better(d_n, d_o) if worse else refs_better(d_o, d_n)):
+        return False
+    if count:
+        k = "reftie-worse" if worse else "reftie"
+        REASONS[k] = REASONS.get(k, 0) + 1
+    return True
 
 
 def _typed_closer(old_path, text):
@@ -1408,12 +1624,50 @@ CALLEE_CLOSER = [_callee_closer]        # a test swaps it (no game data there)
 
 
 def d_margin(a_o):
-    """g6t1059 keep rule D (owner 12-19): the aligned a correction may lose, max(5, 10% of the kept aligned) (behaverule's b)"""
+    """g6t1059 keep rule D (): the aligned a correction may lose, max(5, 10% of the kept aligned) (behaverule's b)"""
     return max(5, a_o // 10)
 
 
+_ARGCOPY = re.compile(r"^[ \t]*[\w ]+?[ \t]*\**[ \t]*(\w+)_s[ \t]*=[ \t]*(\w+);[ \t]*\n", re.M)
+
+
+def _fold_argcopy(text):
+    """g6t1197: TEXT with m2c's argument copies ('u8 *arg0_s = arg0;') folded into the parameter when neither name is written
+    or has its address taken, white space normalised: two drafts equal here are the same program (the //@flags line stays)"""
+    text = text or ""
+    for m in list(_ARGCOPY.finditer(text)):
+        v = m.group(1)
+        if m.group(2) != v:
+            continue
+        rest = text.replace(m.group(0), "", 1)
+        w = r"(?<![\w.>])(?:%s|%s_s)\b" % (re.escape(v), re.escape(v))
+        if re.search(r"(?<!\*)" + w + r"\s*(?:=(?!=)|[-+*/|&^%]=|<<=|>>=|\+\+|--)|(?:\+\+|--)\s*" + w + r"|(?<!&)&\s*" + w + r"(?!\s*(?:->|\[))", rest):
+            continue
+        text = re.sub(r"\b%s_s\b" % re.escape(v), v, rest)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+_MW_OLD = {}            # g6t1197: (where, key) -> gamemeaning.wrong_new of the kept draft
+_MR_WHY = {}            # g6t1197: (where, key of the new draft) -> the checks that proved the kept draft wrong
+
+
+def _swap_log(old, where, origin, status, diffs, aligned, why):
+    """g6t1197: one line per booked swap (keep rule D, honest over vtable), written when the draft is really kept"""
+    print("bestof: SWAP %s words %s>%s aligned %s>%s (%s > %s) because the kept draft is: %s" % (
+        where, old.get("diffs"), diffs, old.get("aligned") or "?", aligned, old.get("origin"), origin, why), file=sys.stderr)
+    try:
+        MW_LOG.parent.mkdir(parents=True, exist_ok=True)
+        new = not MW_LOG.exists()
+        with open(MW_LOG, "a", encoding="utf-8") as f:
+            if new:
+                f.write("time\twhere\told_origin\told_diffs\told_aligned\told_wrong\tnew_origin\tnew_diffs\tnew_aligned\n")
+            f.write("\t".join((_now(), where, str(old["origin"]), str(old["diffs"]), str(old.get("aligned") or ""), why, origin, str(diffs), str(aligned))) + "\n")
+    except OSError:
+        pass
+
+
 def _meaning_replace(old, where, origin, status, diffs, key, text, aligned=None, mrep=None):
-    """g6t1059 keep rule D (owner 12-19, replaces g6t654/g6t787/g6t821/g6t1026's paths): the KEPT draft is meaning-wrong
+    """g6t1059 keep rule D (, replaces g6t654/g6t787/g6t821/g6t1026's paths): the KEPT draft is meaning-wrong
     (meaning_wrong.tsv: dropped, argshift, narrow, fconv...) and this one is not (gamemeaning.wrong_new empty: the flagged
     problem is gone, no new one): it replaces it when its aligned is worse by at most d_margin(kept aligned), both measured;
     words may be worse. The same rule for every origin (argfix/fconv were unbounded before). Rule A and the guard still run
@@ -1435,18 +1689,34 @@ def _meaning_replace(old, where, origin, status, diffs, key, text, aligned=None,
         return False            # rule D: beyond the margin a correction does not replace
     import gamemeaning
     w = gamemeaning.wrong_new(where, text)
+    if w is None and getattr(gamemeaning, "WRONG_MISSING", [""])[0]:
+        _no_result(where, text, "rule D: %s" % gamemeaning.WRONG_MISSING[0])
     if w is None or w:
         REASONS["meaning-replace-still-wrong"] = REASONS.get("meaning-replace-still-wrong", 0) + 1
         return False
+    # g6t1197: the kept draft has to fail the SAME measure the new one passes. _mw_kinds is a batch file or the text-only
+    # argshift, which g6t1178 made weaker inside gamemeaning: both drafts had the flag, only the new one was cleared
+    # (DllBattle:0x00090F28, DllField:0x000DE968, 0x000DDDB0)
     try:
-        MW_LOG.parent.mkdir(parents=True, exist_ok=True)
-        new = not MW_LOG.exists()
-        with open(MW_LOG, "a", encoding="utf-8") as f:
-            if new:
-                f.write("time\twhere\told_origin\told_diffs\told_aligned\told_wrong\tnew_origin\tnew_diffs\tnew_aligned\n")
-            f.write("\t".join((_now(), where, str(old["origin"]), str(old["diffs"]), str(old.get("aligned") or ""), kinds, origin, str(diffs), str(a_n))) + "\n")
-    except OSError:
-        pass
+        otext = Path(old["path"]).read_text(encoding="utf-8")
+    except (OSError, KeyError, TypeError):
+        otext = None
+    if otext is None or hashlib.sha1(otext.encode()).hexdigest()[:16] != old["key"]:
+        REASONS["meaning-replace-old-unmeasured"] = REASONS.get("meaning-replace-old-unmeasured", 0) + 1
+        return False
+    if _fold_argcopy(otext) == _fold_argcopy(text):
+        REASONS["meaning-replace-same-program"] = REASONS.get("meaning-replace-same-program", 0) + 1
+        return False            # one program in two spellings: a flag on one of them proves nothing
+    k = (where, old["key"])
+    if _MW_OLD.get(k) is None:
+        _MW_OLD[k] = gamemeaning.wrong_new(where, otext)
+        if _MW_OLD[k] is None and getattr(gamemeaning, "WRONG_MISSING", [""])[0]:
+            _no_result(where, text, "rule D, kept draft: %s" % gamemeaning.WRONG_MISSING[0])
+    if not _MW_OLD[k]:
+        r = "meaning-replace-old-unmeasured" if _MW_OLD[k] is None else "meaning-replace-old-not-wrong"
+        REASONS[r] = REASONS.get(r, 0) + 1
+        return False
+    _MR_WHY[(where, key)] = ",".join(_MW_OLD[k])
     REASONS["meaning-replace"] = REASONS.get("meaning-replace", 0) + 1
     if mrep is not None:
         mrep.append((where, key))
@@ -1455,7 +1725,7 @@ def _meaning_replace(old, where, origin, status, diffs, key, text, aligned=None,
 
 def offer(rows, origin):
     """keep each row that beats the kept one (or refreshes the same origin's draft); returns the number kept."""
-    if OFFER_DIR[0]:        # g6t841: a batch job ships its drafts back; the landing step judges and keeps them
+    if OFFER_DIR[0]:        # g6t841: a batch job writes its drafts to files; the landing step judges and keeps them
         dump_offer([r for r in rows if r and r[1] in ("differ", "match", "match?")], str(Path(OFFER_DIR[0]) / origin),
                    [r[0] for r in rows if r and r[1] in ("differ", "match", "match?")])
         return 0
@@ -1469,15 +1739,32 @@ def offer(rows, origin):
         print("draftstore:", e, file=sys.stderr)
     import time as _t
     t0 = _t.time()
+    _NO_RESULT.clear()
+    if not ROWS_TABLE[0]:       # g6t2874: kept rows with a number of an older scorer are measured before anything is compared
+        t_ = table()
+        old_ = {r[0] for r in rows if r and _stale(t_.get(r[0]))}
+        if old_:
+            try:
+                _alm().fill(wheres=old_)
+            except Exception as e:      # noqa: not measured = refused below, never compared
+                print("bestof: aligned fill of older rows: %s" % e, file=sys.stderr)
     prewarm_aligned(rows, origin)
     t1 = _t.time()
     prewarm_guard(rows, origin)
+    try:
+        import behaverule       # rule A's verdicts before best.lock, not under it
+        behaverule.prewarm([(r[0], r[1], r[2], r[5] if len(r) > 5 and r[5] is not None else ALIGNED.get((r[0], _key(r[4]))), r[4])
+                            for r in rows if r and r[4] is not None], table(), lambda o, s, d, a: keeps(o, origin, s, d, a))
+    except Exception as e:      # noqa: as in _behave_block: a broken verdict store is rule C
+        print("bestof: behaverule prewarm: %s" % e, file=sys.stderr)
     t2 = _t.time()
     LAND_T["aligned"] = LAND_T.get("aligned", 0.0) + t1 - t0
     LAND_T["guard"] = LAND_T.get("guard", 0.0) + t2 - t1
     try:
         return _offer_locked(rows, origin)
     finally:
+        for k in [k for k, v in GUARD_MEMO.items() if _unjudged(v)]:        # g6t1482: a missing result is no verdict for a later offer
+            del GUARD_MEMO[k]
         LAND_T["write"] = LAND_T.get("write", 0.0) + _t.time() - t2
 
 
@@ -1507,6 +1794,33 @@ def _lock_offer(lk, out=None):
     return w
 
 
+def bad_include(text):
+    """g6t1393 (g6t1387, g6t1361): "absolute-include" or "outside-include" for a draft whose #include names a host path
+    or climbs with "..": the compiler also searches the draft's own folder, so both can reach a header that is not in
+    include/ (a $G6_ROOT/tmp file, a worker's scratch tree). "" when neither."""
+    for h in re.findall(r'^\s*#\s*include\s*["<]([^">\n]+)[">]', text, re.M):
+        h = h.strip().replace("\\", "/")
+        if h.startswith("/") or re.match(r"[A-Za-z]:", h):
+            return "absolute-include"
+        if ".." in h.split("/"):
+            return "outside-include"
+    return ""
+
+
+def local_type(text, old):
+    """g6t2646: {name: definition} of the struct/class/union definitions of TEXT that the kept draft OLD does not have
+    with the same text (g6t2672: a changed layout under a kept name is refused too)"""
+    import localtype
+    new = localtype.local_defs(text)
+    if new and old and old.get("path"):
+        try:
+            kept = set(localtype.defs(Path(old["path"]).read_text(encoding="utf-8", errors="replace")))
+            new = [d for d in new if d not in kept]
+        except OSError:
+            pass
+    return {n or "(unnamed)": d for n, d in new}
+
+
 def _offer_locked(rows, origin):
     with open(DIR / "best.lock", "w") as lk:
         _lock_offer(lk)
@@ -1525,6 +1839,27 @@ def _offer_locked(rows, origin):
             if status != "match" and where in matched():
                 REASONS["matched-since"] = REASONS.get("matched-since", 0) + 1
                 continue                    # stale base: the function has matched since
+            if status != "match" and _stale(old):       # g6t2874: numbers of two versions are never compared
+                no = _on_words(old, status, diffs, row[5] if len(row) > 5 and row[5] is not None else ALIGNED.get((where, _key(text))))
+                if no:
+                    REASONS[no] = REASONS.get(no, 0) + 1
+                    print("REFUSED %s: the kept row's aligned distance is an older scorer's (%s)" % (where, no), file=sys.stderr)
+                    continue
+            why = bad_include(text)
+            if why:
+                REASONS[why] = REASONS.get(why, 0) + 1
+                continue                    # g6t1393: a kept draft names headers under include/ only
+            local = local_type(text, old)
+            if local:
+                import localtype
+                what = "local-type: " + "; ".join("the draft defines %s (%s)" % (n, localtype.place(n, d, where))
+                                                  for n, d in sorted(local.items()))
+                key = hashlib.sha1(text.encode()).hexdigest()[:16]
+                REASONS["local-type"] = REASONS.get("local-type", 0) + 1
+                text_by_key[key] = text     # g6t2672: kept in refused_txt like the other refusals
+                refused.append((where, origin, status, diffs, key, what[:300].replace("\t", " ").replace("\n", " ")))
+                print("REFUSED %s: %s" % (where, what), file=sys.stderr)
+                continue                    # g6t2646
             if status in ("differ", "match?", "match", "hack") and vtable_trick(text) and not _old_trick(old):
                 REASONS["vtable-trick"] = REASONS.get("vtable-trick", 0) + 1
                 continue                    # g6t1006: a hand vtable store (honest.py 'vtable') is never kept
@@ -1533,6 +1868,18 @@ def _offer_locked(rows, origin):
             w_old = 64 if old is None else _words(old["status"], old["diffs"], None)
             new_r = rank(status, diffs)
             key = hashlib.sha1(text.encode()).hexdigest()[:16]
+            UNJUDGED.pop(where, None)
+
+            def unjudged(what):     # g6t1482: a check of this offer has no result: not kept, named, written down like a refusal
+                what = what if what.startswith(NOT_JUDGED) else NOT_JUDGED + what
+                REASONS["not-judged"] = REASONS.get("not-judged", 0) + 1
+                UNJUDGED[where] = what
+                text_by_key[key] = text
+                refused.append((where, origin, status, diffs, key, what[:300].replace("\t", " ").replace("\n", " ")))
+                print("bestof: %s %s; the kept draft stays, offer it again" % (where, what[:300]), file=sys.stderr)
+            if status in ("differ", "match?", "match", "hack") and vtable_error(text):
+                unjudged(vtable_error(text))
+                continue
             aligned = row[5] if len(row) > 5 and row[5] is not None else ALIGNED.get((where, key))
             # g6t992: the offer's own object size measures it like _osize(old) measures the kept row. Without it a draft
             # whose length judge() did not record (MLEN) read 'unknown = not thin/stub' while the kept row's stored size
@@ -1544,6 +1891,9 @@ def _offer_locked(rows, origin):
                 if hack_over_honest(old, status):
                     REASONS["hack-over-honest"] = REASONS.get("hack-over-honest", 0) + 1
                     continue                    # g6t853: also closes the meaning-replace / reg-tie / stub paths
+                if old["key"] != key and (status != "match" or origin == "framesearch") and pads(old, text):    # equal bytes prove the frame
+                    REASONS["padding-array"] = REASONS.get("padding-array", 0) + 1
+                    continue                    # g6t1541: a local array bigger than its used elements and than the kept draft has it
                 if status in ("differ", "match?") and old["key"] != key and broke_here(where, key, text):
                     REASONS["broke-here"] = REASONS.get("broke-here", 0) + 1
                     continue                    # g6t995: rejudge found this text does not compile at these headers
@@ -1566,7 +1916,8 @@ def _offer_locked(rows, origin):
                 structural = False              # g6t806: a keep by a structural exception (not the aligned/words rule) that may raise words
                 bprom = []                      # g6t930: (where, key) of a keep rule A promotion
                 mrep = []                       # g6t1059: (where, key) of a keep rule D correction
-                if honest_over_vtable(old, status, aligned):
+                vt_swap = honest_over_vtable(old, status, aligned, text)
+                if vt_swap:
                     structural = True           # g6t1006: an honest draft replaces a kept hand-vtable-store row (cost booked; the guard still runs)
                 elif nv == "force":
                     structural = True
@@ -1579,33 +1930,41 @@ def _offer_locked(rows, origin):
                     structural = True
                     pass                        # g6t567: a draft of at least half the game's length replaces a tail-call stub; words may rise
                 elif fuller and not stub(where, key, nsize) and status != "hack":
-                    # g6t409: a stub (kept) loses to any fuller draft that is not clearly worse in words or aligned
+                    # g6t409: a stub (kept) loses to a fuller draft with no more words, or a closer aligned
                     a_o, a_n = _al(old.get("aligned")), _al(aligned)
-                    ok = new_r[1] <= old_r[1] + SLACK or (a_o is not None and a_n is not None and a_n < a_o)
+                    ok = new_r[1] <= old_r[1] or (a_o is not None and a_n is not None and a_n < a_o)   # g6t1219: no extra words
                     if not ok:
                         REASONS["stub-replace"] = REASONS.get("stub-replace", 0) + 1
                         continue
                 elif status != "match" and stub(where, key, nsize) and not stub(where, old["key"], _osize(old)) and old["status"] in ("differ", "match?", "match"):
                     REASONS["stub-never"] = REASONS.get("stub-never", 0) + 1
                     continue                    # g6t409: a stub never replaces a fuller kept draft
-                elif not keeps(old, origin, status, diffs, aligned) and not _behave_promote(old, where, key, status, aligned, text, bprom) \
+                elif not keeps(old, origin, status, diffs, aligned) and not _behave_promote(old, where, key, status, aligned, text, bprom, diffs) \
                         and not _meaning_replace(old, where, origin, status, diffs, key, text, aligned, mrep) \
                         and not _reg_tie(old, where, origin, status, diffs, aligned, text) \
                         and not _pool_tie(old, where, origin, status, diffs, aligned, text) \
                         and not _callee_tie(old, where, origin, status, diffs, aligned, text) \
                         and not _typed_tie(old, where, origin, status, diffs, aligned, text) \
-                        and not _clean_tie(old, where, origin, status, diffs, aligned, text):
+                        and not _clean_tie(old, where, origin, status, diffs, aligned, text) \
+                        and not _ref_tie(old, where, origin, status, diffs, aligned, text):
                     if old["key"] == key and _al(old.get("aligned")) is None and _al(aligned) is not None:
-                        old["aligned"] = aligned        # the same draft judged again: its aligned distance is filled in
+                        old["aligned"] = aligned
+                        old["alv"] = _alm().stamp(old)      # the same draft judged again: its aligned distance is filled in
                         kept_al = True
                     REASONS[_why_not(old, origin, status, diffs, aligned)] = REASONS.get(_why_not(old, origin, status, diffs, aligned), 0) + 1
+                    if (where, key) in _NO_RESULT:      # rule D could not measure it
+                        unjudged(_NO_RESULT[(where, key)])
                     continue
                 if old["key"] == key and new_r == old_r:
                     REASONS["same-draft"] = REASONS.get("same-draft", 0) + 1
                     continue
-                if not structural and not mrep and not bprom and _clean_tie(old, where, origin, status, diffs, aligned, text, dirtier=True):
+                if not structural and _ref_tie(old, where, origin, status, diffs, aligned, text, worse=True):
+                    continue                # g6t1165 rule E: no tie rule brings a wrong symbol / number for an address back
+                if not structural and not mrep and not bprom and _clean_tie(old, where, origin, status, diffs, aligned, text, dirtier=True) \
+                        and not _ref_tie(old, where, origin, status, diffs, aligned, text, count=False):
                     continue                # g6t1059 rule E: an exact tie (a same-origin refresh) never takes a dirtier text
-                if not structural and not _clean_tie(old, where, origin, status, diffs, aligned, text, count=False) and (
+                if not structural and not _clean_tie(old, where, origin, status, diffs, aligned, text, count=False) \
+                        and not _ref_tie(old, where, origin, status, diffs, aligned, text, count=False) and (
                         tie_return(old, where, key, status, diffs, aligned) or tie_return(
                         old, where, key, status, diffs, aligned, {h.get("old_key") for h in hist if h["where"] == where})):
                     REASONS["tie-return"] = REASONS.get("tie-return", 0) + 1
@@ -1614,6 +1973,9 @@ def _offer_locked(rows, origin):
                     structural = True           # g6t930 keep rule A (b/c): behaviour-right over unequal within max(5, 10%) aligned (the guard still runs)
                 else:
                     bwhy = _behave_block(old, where, status, aligned, text)
+                    if bwhy and bwhy.startswith(NOT_JUDGED):
+                        unjudged(bwhy)
+                        continue
                     if bwhy:
                         REASONS[bwhy] = REASONS.get(bwhy, 0) + 1
                         continue                # g6t930 keep rule A (a/c): an unequal draft never replaces an equal/weak kept one
@@ -1623,8 +1985,14 @@ def _offer_locked(rows, origin):
                     REASONS["aligned-unmeasured-farther"] = REASONS.get("aligned-unmeasured-farther", 0) + 1
                     continue
                 # g6t556: a draft far fewer words than the kept one may sit one const/arity step off on the game's features
-                slack = 1 if (new_r[1] is not None and old_r[1] is not None and old_r[1] - new_r[1] >= 8 and new_r[1] * 4 <= old_r[1] * 3) else 0
+                slack = guard_slack(old, status, diffs)
+                if (where, key) in _NO_RESULT and status != "match":
+                    unjudged(_NO_RESULT[(where, key)])
+                    continue
                 why = guard(old, where, text, origin, status, slack)
+                if _unjudged(why):
+                    unjudged("; ".join(why))
+                    continue
                 if why:
                     k2 = "guard:" + why[0].replace("GAME VERDICT: gamecheck as-rev2: ", "")[:12].split(" ")[0]
                     REASONS[k2] = REASONS.get(k2, 0) + 1
@@ -1632,6 +2000,10 @@ def _offer_locked(rows, origin):
                     refused.append((where, origin, status, diffs, key, "; ".join(why)[:300]))
                     continue
                 _keep_old(old)
+                if mrep and mrep[-1] == (where, key):
+                    _swap_log(old, where, origin, status, diffs, aligned, _MR_WHY.get((where, key), "?"))
+                elif vt_swap and not keeps(old, origin, status, diffs, aligned):
+                    _swap_log(old, where, origin, status, diffs, aligned, "vtable stored by hand")
                 hist.append({"time": _now(), "where": where, "old_origin": old["origin"], "old_status": old["status"],
                              "old_diffs": old["diffs"], "old_size": old["size"], "old_key": old["key"],
                              "new_origin": origin, "new_status": status, "new_diffs": diffs, "new_key": key,
@@ -1648,6 +2020,7 @@ def _offer_locked(rows, origin):
             p.write_text(text, encoding="utf-8")
             t[where] = {"where": where, "origin": origin, "status": status, "diffs": diffs if status == "differ" else "",
                         "size": size, "key": key, "path": str(p), "aligned": "" if _al(aligned) is None else aligned}
+            t[where]["alv"] = "" if _al(aligned) is None else _alm().stamp(t[where])
             kept += 1
             GAINS.append((where, w_old, _words(status, diffs, None)))
             AGAINS.append((where, _al(old.get("aligned")) if old else None, _al(aligned)))
@@ -1677,16 +2050,21 @@ def _offer_locked(rows, origin):
     return kept
 
 
-def set_aligned(vals):
+def set_aligned(vals, words=()):
     """g6t316: fill the aligned column of kept rows: vals {where: (key, aligned)}; a row whose draft changed (other
-    key) is left alone. -> rows written"""
+    key) is left alone. WORDS {where: key}: not measurable, the row is marked (aligned.on_words). -> rows written"""
     with open(DIR / "best.lock", "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         t = table()
         n = 0
         for w, (k, a) in vals.items():
-            if w in t and t[w]["key"] == k and _al(a) is not None and str(t[w].get("aligned") or "") != str(a):
+            if w in t and t[w]["key"] == k and _al(a) is not None and (str(t[w].get("aligned") or "") != str(a) or not _alm().stamped(t[w])):
                 t[w]["aligned"] = a
+                t[w]["alv"] = _alm().stamp(t[w])
+                n += 1
+        for w in words:
+            if w in t and t[w]["key"] == words[w] and _stale(t[w]) and not _alm().on_words(t[w]):
+                t[w]["alv"] = _alm().stamp(t[w], "words")
                 n += 1
         if n:
             _write(t)
@@ -1726,7 +2104,7 @@ def rejudge(rows, origin="rejudge", keys=None):
                                         " worse" if rank(status, diffs) > rank(old["status"], old["diffs"]) else "")
             # g6t751: the aligned value belonged to the old object (236 same-key rejudged rows: 2 stale, 18 unknown);
             # clear it and fill it for the rejudged differ rows below, so keep rule C compares the current object
-            t[where] = dict(old, status=status, diffs=nd, size=size, aligned="")
+            t[where] = dict(old, status=status, diffs=nd, size=size, aligned="", alv="")
         if broke:
             _log_broke(broke)
         if hist:
@@ -1769,6 +2147,12 @@ def history():
     return [dict(r) for r in _hist_rows()]
 
 
+def _interned(rows):
+    """the same rows with one string object per distinct value (221k rows repeat where/origin/status/size): 373 -> 180 MB"""
+    for r in rows:
+        yield {k: sys.intern(v) if type(v) is str else v for k, v in r.items()}
+
+
 def _hist_rows():
     """the cached parsed history rows themselves (no copies: callers must not modify them)"""
     try:
@@ -1779,7 +2163,7 @@ def _hist_rows():
     if c is None or c["ino"] != st.st_ino or st.st_size < c["size"]:
         try:
             with open(HIST, encoding="utf-8", newline="") as f:
-                rows = list(csv.DictReader(f, delimiter="\t"))
+                rows = list(_interned(csv.DictReader(f, delimiter="\t")))
                 f.seek(0, 2)
                 size = f.tell()
             with open(HIST, encoding="utf-8", newline="") as f:
@@ -1795,7 +2179,7 @@ def _hist_rows():
         if cut:
             import io
             txt = tail[:cut].decode("utf-8")
-            c["rows"].extend(csv.DictReader(io.StringIO(txt, newline=""), fieldnames=c["fields"], delimiter="\t"))
+            c["rows"].extend(_interned(csv.DictReader(io.StringIO(txt, newline=""), fieldnames=c["fields"], delimiter="\t")))
             c["size"] += cut
     return c["rows"]
 
@@ -1825,9 +2209,46 @@ def restore(t, where, prev, tag, hist):
     t[where] = {"where": where, "origin": prev["old_origin"], "status": prev["old_status"], "diffs": prev["old_diffs"],
                 "size": prev["old_size"], "key": prev["old_key"], "path": str(p), "aligned": prev.get("old_aligned") or ""}
     e.update(new_origin=tag + ":" + prev["old_origin"], new_status=prev["old_status"], new_diffs=prev["old_diffs"],
-             new_key=prev["old_key"], old_aligned=(cur or {}).get("aligned") or "", new_aligned=prev.get("old_aligned") or "")
+             new_key=prev["old_key"], old_aligned=(cur or {}).get("aligned") or "", new_aligned=prev.get("old_aligned") or "",
+             old_numbers=not (prev.get("time") and _alm().signed(prev)))      # g6t2887: such a line is not signed as this version's
     hist.append(e)
     return True
+
+
+def restore_keys(items, why, dry=False):
+    """g6t1152: put named earlier drafts back after a wrong pass. ITEMS = [(where, current key, key to restore)] (key prefixes allowed),
+    each checked against the game by the caller. A row whose current key is not the expected one is left alone (a later offer
+    improved it), so is one whose old draft was never in its history. Under best.lock, logged 'restore-WHY:origin'.
+    -> [(where, result, old words, new words, old aligned, new aligned)] (old = the draft leaving)"""
+    out, hist = [], []
+    DIR.mkdir(parents=True, exist_ok=True)
+    with open(DIR / "best.lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        t = table()
+        by = {}
+        for h in history():
+            by.setdefault(h["where"], []).append(h)
+        for where, cur, key in items:
+            row = t.get(where)
+            if row is None or not cur or not row["key"].startswith(cur):
+                out.append((where, "moved", "", "", "", ""))
+                continue
+            prev = next((h for h in reversed(by.get(where, [])) if key and (h.get("old_key") or "").startswith(key)), None)
+            if prev is None or not (HSRC / (prev["old_key"] + ".cpp")).exists():
+                out.append((where, "lost", "", "", "", ""))
+                continue
+            rec = (where, "restored", row["diffs"], prev["old_diffs"], row.get("aligned") or "", prev.get("old_aligned") or "")
+            if dry or restore(t, where, prev, "restore-" + why, hist):
+                out.append(rec)
+        if hist:
+            _history(hist)
+            _write(t)
+    # g6t1501: a restored draft comes back with its history aligned, which may be blank: fill it (outside the lock)
+    blank = {o[0] for o in out if o[1] == "restored" and not str(o[5]).isdigit()}
+    if blank and not dry:
+        import aligned
+        aligned.fill(wheres=blank)
+    return out
 
 
 def revert(origin, since="", dry=False):
@@ -1894,6 +2315,8 @@ def restore_bound(since, dry=False, words=False):
                 if h["time"] < since or not h.get("old_key") or h["old_status"] != "differ" or h["new_status"] != "differ" \
                         or h["new_origin"].split(":")[0] in ("demote", "revert", "restore-bound", "purge"):
                     break
+                if not _alm().signed(h):
+                    break           # g6t2874: numbers of an older scorer are not compared with today's
                 old = {"status": "differ", "diffs": h["old_diffs"], "aligned": h.get("old_aligned"), "origin": h["old_origin"]}
                 # g6t787: a keep whose aligned was unknown (history) and still is (or was filled in later: the table's value) with
                 # words risen is out of bounds too: it never proved the aligned side
@@ -1932,65 +2355,74 @@ def restore_bound(since, dry=False, words=False):
     return done, lost, out
 
 
-def audit_fresh(since, dry=False, rounds=4):
+def audit_fresh(since, dry=False, rounds=4, origins=None):
     """g6t758: rows whose kept draft came in from a FRESH origin at/after SINCE (the source guard skipped them): check each against the
     draft it replaced on the game's features (gamemeaning.fresh_batch); where it is farther from the game, the old draft goes back
     (logged 'restore-game'), stepping on while that one (a FRESH accept too) fails against ITS predecessor.
-    -> (checked, [(where, old words, new words, old aligned, new aligned)], lost)"""
+    g6t1152: ORIGINS = the origins to audit instead of FRESH ("all" = every one but the restores). The compiles run on an unlocked
+    snapshot; the lock is taken for the restores only and a row that moved meanwhile is left alone.
+    -> (checked, [(where, old words, new words, old aligned, new aligned, reason)], lost)"""
     import gamemeaning
     DIR.mkdir(parents=True, exist_ok=True)
-    out = []
+    out, whys = [], {}
     lost = 0
+    mine = (lambda o: not o.startswith("restore")) if origins == "all" else (lambda o: o in (origins or FRESH))
+    t = table()
+    by = {}
+    for h in history():
+        by.setdefault(h["where"], []).append(h)
+    state = {}      # where -> [cur_key, last failing history entry, first (words, aligned), chain]
+    for where, row in sorted(t.items()):
+        if mine(row["origin"]) and row["status"] in ("differ", "match?"):
+            state[where] = [row["key"], None, None, by.get(where, [])]
+    checked = len(state)
+    UNJUDGED.clear()
+    active = sorted(state)
+    for _ in range(rounds):
+        jobs, meta = [], []
+        for where in active:
+            st = state[where]
+            chain = st[3]
+            i = next((k for k in range(len(chain) - 1, -1, -1) if chain[k]["new_key"] == st[0]), None)
+            if i is None:
+                continue
+            h = chain[i]
+            if h["time"] < since or not h.get("old_key") or not mine(h["new_origin"]) or h["old_status"] not in ("differ", "match?"):
+                continue
+            hp = HSRC / (h["old_key"] + ".cpp")
+            cp = Path(t[where]["path"]) if st[0] == t[where]["key"] else HSRC / (st[0] + ".cpp")
+            try:
+                jobs.append({"where": where, "old": hp.read_text(encoding="utf-8", errors="replace"),
+                             "new": cp.read_text(encoding="utf-8", errors="replace")})
+            except OSError:
+                continue
+            meta.append((where, h, i))
+        if not jobs:
+            break
+        verdicts = gamemeaning.fresh_batch(jobs)
+        active = []
+        for (where, h, i), why in zip(meta, verdicts):
+            if not why:
+                continue
+            if why.startswith(NOT_JUDGED):      # g6t1482: no verdict: nothing goes back for it
+                UNJUDGED[where] = why
+                continue
+            st = state[where]
+            if st[2] is None:
+                st[2] = (t[where]["diffs"], t[where].get("aligned"))
+            st[1], st[0], st[3] = h, h["old_key"], st[3][:i]
+            whys.setdefault(where, why)
+            active.append(where)
     with open(DIR / "best.lock", "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
-        t = table()
-        by = {}
-        for h in history():
-            by.setdefault(h["where"], []).append(h)
-        state = {}      # where -> [cur_key, last failing history entry, first (words, aligned), chain]
-        for where, row in sorted(t.items()):
-            if row["origin"] in FRESH and row["status"] in ("differ", "match?"):
-                state[where] = [row["key"], None, None, by.get(where, [])]
-        checked = len(state)
-        active = sorted(state)
-        for _ in range(rounds):
-            jobs, meta = [], []
-            for where in active:
-                st = state[where]
-                chain = st[3]
-                i = next((k for k in range(len(chain) - 1, -1, -1) if chain[k]["new_key"] == st[0]), None)
-                if i is None:
-                    continue
-                h = chain[i]
-                if h["time"] < since or not h.get("old_key") or h["new_origin"] not in FRESH or h["old_status"] not in ("differ", "match?"):
-                    continue
-                hp = HSRC / (h["old_key"] + ".cpp")
-                cp = Path(t[where]["path"]) if st[0] == t[where]["key"] else HSRC / (st[0] + ".cpp")
-                try:
-                    jobs.append({"where": where, "old": hp.read_text(encoding="utf-8", errors="replace"),
-                                 "new": cp.read_text(encoding="utf-8", errors="replace")})
-                except OSError:
-                    continue
-                meta.append((where, h, i))
-            if not jobs:
-                break
-            verdicts = gamemeaning.fresh_batch(jobs)
-            active = []
-            for (where, h, i), why in zip(meta, verdicts):
-                if not why:
-                    continue
-                st = state[where]
-                if st[2] is None:
-                    st[2] = (t[where]["diffs"], t[where].get("aligned"))
-                st[1], st[0], st[3] = h, h["old_key"], st[3][:i]
-                active.append(where)
+        snap, t = t, table()
         hist = []
         for where in sorted(state):
             st = state[where]
-            if st[1] is None:
+            if st[1] is None or where not in t or t[where]["key"] != snap[where]["key"]:
                 continue
             if dry or restore(t, where, st[1], "restore-game", hist):
-                out.append((where, st[1]["old_diffs"], st[2][0], st[1].get("old_aligned"), st[2][1]))
+                out.append((where, st[1]["old_diffs"], st[2][0], st[1].get("old_aligned"), st[2][1], whys.get(where, "")))
             else:
                 lost += 1
         if hist:
@@ -2146,7 +2578,7 @@ def purge(wheres, origin, why=""):
 
 def dump_offer(rows, outdir, syms):
     """g6t176: write rows (where, status, diffs, size, text) + their symbols to OUTDIR (offer.tsv + n.cpp) instead of
-    offering them: a drafting batch job has no authoritative table; local runs offer_dir on what comes back."""
+    offering them: a drafting batch job keeps nothing itself; offer_dir does that afterwards."""
     d = Path(outdir)
     d.mkdir(parents=True, exist_ok=True)
     with open(d / "offer.tsv", "a", encoding="utf-8", newline="\n") as f:
@@ -2159,7 +2591,7 @@ def dump_offer(rows, outdir, syms):
 
 
 def offer_dir(outdir, origin="m2c", rejudge=True):
-    """g6t176: offer the drafts a batch job returned (OUTDIR/offer.tsv). rejudge: both games judge them again here (a batch job's
+    """g6t176: offer the drafts a batch job wrote (OUTDIR/offer.tsv). rejudge: both games judge them again here (a batch job's
     verdict is not trusted: its tree may be older). returns (kept, rows, words closer than the kept best before, kept rows only; gains.tsv per row)."""
     d = Path(outdir)
     items, claim = [], {}
@@ -2202,10 +2634,11 @@ def main():
     if sys.argv[1:2] == ["audit-fresh"]:
         import argparse
         ap = argparse.ArgumentParser(prog="bestof.py audit-fresh")
+        ap.add_argument("--origins", help="g6t1152: audit these origins (comma list, or 'all') instead of FRESH")
         ap.add_argument("--since", default="2026-12-16")
         ap.add_argument("--dry", action="store_true")
         a = ap.parse_args(sys.argv[2:])
-        c, rows, lost = audit_fresh(a.since, a.dry)
+        c, rows, lost = audit_fresh(a.since, a.dry, origins="all" if a.origins == "all" else set(a.origins.split(",")) if a.origins else None)
         for r in rows:
             print("restore-game", *r)
         dn = lambda x: int(x) if str(x).lstrip("-").isdigit() else None
@@ -2213,6 +2646,10 @@ def main():
             c, len(rows), "would go back" if a.dry else "restored", lost,
             sum(dn(r[1]) - dn(r[2]) for r in rows if dn(r[1]) is not None and dn(r[2]) is not None),
             sum(dn(r[3]) - dn(r[4]) for r in rows if dn(r[3]) is not None and dn(r[4]) is not None)))
+        for w, why in sorted(UNJUDGED.items()):
+            print("%s %s" % (w, why))
+        if UNJUDGED:
+            sys.exit("audit-fresh: %d rows NOT JUDGED (kept as they are)" % len(UNJUDGED))
         return
     if sys.argv[1:2] == ["audit-reoffer"]:
         import argparse
@@ -2228,6 +2665,24 @@ def main():
             c, len(rows), "would go back" if a.dry else "restored", lost,
             sum(dn(r[1]) - dn(r[2]) for r in rows if dn(r[1]) is not None and dn(r[2]) is not None),
             sum(dn(r[3]) - dn(r[4]) for r in rows if dn(r[3]) is not None and dn(r[4]) is not None)))
+        return
+    if sys.argv[1:2] == ["restore-keys"]:       # g6t1152: FILE = lines 'WHERE current-key old-key' (each checked against the game)
+        import argparse
+        ap = argparse.ArgumentParser(prog="bestof.py restore-keys")
+        ap.add_argument("file")
+        ap.add_argument("--why", required=True, help="tag of the pass (agent id)")
+        ap.add_argument("--dry", action="store_true")
+        a = ap.parse_args(sys.argv[2:])
+        items = [tuple(ln.split()[:3]) for ln in Path(a.file).read_text().splitlines() if len(ln.split()) >= 3]
+        rows = restore_keys(items, a.why, a.dry)
+        for r in rows:
+            print("restore-keys", *r)
+        dn = lambda x: int(x) if str(x).lstrip("-").isdigit() else None
+        ok = [r for r in rows if r[1] == "restored"]
+        print("restore-keys: %d asked, %d %s; aligned %+d words %+d" % (
+            len(items), len(ok), "would go back" if a.dry else "restored",
+            sum(dn(r[5]) - dn(r[4]) for r in ok if dn(r[4]) is not None and dn(r[5]) is not None),
+            sum(dn(r[3]) - dn(r[2]) for r in ok if dn(r[2]) is not None and dn(r[3]) is not None)))
         return
     if sys.argv[1:2] == ["restore-bound"]:
         import argparse

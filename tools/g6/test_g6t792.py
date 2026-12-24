@@ -1,5 +1,6 @@
-"""g6t792: owner-approved keep rules (12-18): A = game v6K body NOPs -> only -O3 drafts kept; B = rule C's words
+"""g6t792: keep rules (12-18): A = game v6K body NOPs -> only -O3 drafts kept; B = rule C's words
 path never trades aligned away (no SLACK)."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "../..", "tools", "g6")); import _needs; _needs.require("m2c")  # skip cleanly without the prerequisites
 import os
 import sys
 import tempfile
@@ -9,6 +10,7 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import bestof      # noqa: E402
+bestof._stale = lambda row: False       # g6t2874: the rows here carry no scorer stamp (test_wrongref.py tests it)
 import nopkeep     # noqa: E402
 
 NOP = 0xE320F000

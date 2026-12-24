@@ -131,7 +131,7 @@ def build(res, quiet=False):
     # live parameters: touched as an object in the function, or handed to a live parameter
     live = set(); pend = []
     def base(r):
-        while r[0] == 'f': r = r[1]
+        while r[0] in 'fx': r = r[1]
         return r
     for mod, d in res.items():
         for fn, s in d.items():
@@ -160,6 +160,7 @@ def build(res, quiet=False):
         if r[0] == 'r': return U.node(('R', mod, fn, r[1]))
         if r[0] == 's': return U.node(('S', mod, fn, r[1]))
         if r[0] == 'f': return U.child(nd(mod, fn, r[1]), r[2])
+        if r[0] == 'x': return U.child(nd(mod, fn, r[1]), 'x')      # g6t1274: the elements seen through an index
         return None
     edges = []; fan = collections.Counter(); embeds = []; nalloc = 0
     retdef = {}
@@ -181,7 +182,7 @@ def build(res, quiet=False):
                 t = real(mod, T)
                 if t is None or t + (j,) not in live or t in alloc: continue
                 fan[t + (j,)] += 1
-                if o:        # a member object: the subobject at +o of the root is one object too
+                if o or r[0] == 'x':        # a member object: the subobject at +o of the root is one object too
                     if o < 0 or r[0] == 's': continue
                     embeds.append(((mod, fn, r), o, t + (j,)))
                     edges.append((t + (j,), U.child(nd(mod, fn, r), ('e', o)), U.node(('P',) + t + (j,)), 'member-arg'))

@@ -187,6 +187,9 @@ def argshift(where, text, live=None):
     live = entry_reads(where) if live is None else live
     if not live:
         return 0
+    # g6t1929: with the entry's live set the arguments the game reads from their home slots count as read (DllSangoIntro:0x00000938:
+    # push {r0, r1, ..}, r0 only read as ldr r1, [sp, #0x54]); a homed argument nobody reads stays dead
+    home = frozenset() if explicit else home_reads(where)
     n = 0
     for w, sym in MARK.findall(text):
         if w != where:
@@ -195,11 +198,76 @@ def argshift(where, text, live=None):
         if not h:
             continue
         ps = h[2]
-        n += sum(1 for p, r in zip(ps, slots(ps)) if FILLER.fullmatch(pname(p)) and "r%d" % r in live)
-    return n + argdead(where, text, live, homed=False if explicit else None)
+        n += sum(1 for p, r in zip(ps, slots(ps)) if FILLER.fullmatch(pname(p)) and ("r%d" % r in live or "r%d" % r in home))
+    return n + argdead(where, text, live, homed=False, home=home)
+
+
+_HOMEREAD = {}
+
+
+def home_words(words):
+    """the argument registers of an entry 'push {r0, ..}' that the function loads back from the slot the push gave them and never
+    stores to. Empty when sp moves after the first branch (the slot's offset is not known then)"""
+    if not words or words[0] & 0xFFFF0001 != 0xE92D0001:
+        return frozenset()
+    home, k = {}, 0
+    for r in range(16):
+        if words[0] >> r & 1:
+            if r < 4:
+                home[4 * k] = r
+            k += 1
+    depth, entry, read, written = 0, True, set(), set()
+    for w in words[1:]:
+        cls, load, off = (w >> 25) & 7, (w >> 20) & 1, None
+        if w >> 28 == 15:
+            continue
+        if cls == 5 or (w & 0x0FFFFFD0) == 0x012FFF10:
+            entry = False
+            continue
+        down = 4 * bin(w & 0xFFFF).count("1") if (w & 0x0FFF0000) == 0x092D0000 else 4 * (w & 0xFF) if (w & 0x0FBF0E00) == 0x0D2D0A00 else \
+            (w & 0xFF) << 32 - 2 * (w >> 8 & 15) & 0xFFFFFFFF | (w & 0xFF) >> 2 * (w >> 8 & 15) if (w & 0x0FFFF000) == 0x024DD000 else 0
+        if down:
+            if not entry:
+                return frozenset()
+            depth += down
+            continue
+        if (w >> 16) & 15 != 13:
+            continue
+        n = 1
+        if cls == 2 and (w >> 23) & 3 == 3 and not (w >> 21) & 1:                  # ldr / str [sp, #k]
+            off = w & 0xFFF
+        elif cls == 6 and (w & 0x0F200E00) == 0x0D000A00 and (w >> 23) & 1:        # vldr / vstr
+            off, n = 4 * (w & 0xFF), 2 if (w >> 8) & 1 else 1
+        elif cls == 0 and (w & 0x01E00090) == 0x01C00090 and w & 0x60:              # ldrd / strd / ldrh / strh with an immediate
+            off = (w >> 4 & 0xF0) | w & 15
+            if not load and w & 0x40:
+                n, load = 2, not w & 0x20
+        if off is None:
+            continue
+        for q in range(n):
+            r = home.get((off & ~3) + 4 * q - depth)
+            if r is not None:
+                (read if load else written).add("r%d" % r)
+    return frozenset(read - written)
+
+
+def home_reads(where):
+    """g6t1929: home_words of WHERE's game function; empty when it cannot be read"""
+    if where not in _HOMEREAD:
+        try:
+            import functable
+            import match
+            image, addr, main = match.locate(where)
+            tab = functable.table().get(image.name[:-4] if image.name.endswith(".cro") else image.name, {})
+            code = image.bytes(addr, image.translate_end(tab[main][0]) - addr) if main in tab and not addr & 3 else b""
+            _HOMEREAD[where] = home_words([int.from_bytes(code[i:i + 4], "little") for i in range(0, len(code) - 3, 4)])
+        except (Exception, SystemExit):     # noqa: outside the images
+            _HOMEREAD[where] = frozenset()
+    return _HOMEREAD[where]
 
 
 _HOMED = {}
+VOIDED = re.compile(r"(?<=[;{}])\s*\(void\)\s*\w+\s*;")     # g6t1929: '(void)arg0;' reads nothing (0x004B510C)
 
 
 NOWRITE = re.compile(r"^(?:cmp|cmn|tst|teq|str|push|stm|vstr|vpush|nop|pld)")
@@ -239,7 +307,7 @@ def entry_homed(where):
     return _HOMED[where]
 
 
-def argdead(where, text, live=None, homed=None):
+def argdead(where, text, live=None, homed=None, home=frozenset()):
     """g6t1083 (the other argshift direction, DllBattle 0x31648): parameters the draft USES on argument registers below
     the lowest one the game reads (the game ignores r0 and takes the object in r1; the draft reads it from r0): every
     argument is one register off. Fillers are not counted (argshift does those); a homed entry push (push {r0..})
@@ -251,7 +319,7 @@ def argdead(where, text, live=None, homed=None):
     if homed is None:
         homed, unwritten = (False, frozenset()) if explicit else entry_homed(where)
     else:
-        unwritten = frozenset()
+        unwritten = home        # read from its home slot: not dead; the other registers below lo stay dead
     if homed:
         return 0
     lo = min(int(r[1:]) for r in live)
@@ -262,7 +330,7 @@ def argdead(where, text, live=None, homed=None):
         h = head(text, sym)
         if not h:
             continue
-        body = text[h[1]:]
+        body = VOIDED.sub(";", text[h[1]:])
         n += sum(1 for p, r in zip(h[2], slots(h[2])) if r < lo and "r%d" % r not in unwritten and not FILLER.fullmatch(pname(p)) and pname(p)
                  and re.search(r"\b%s\b" % re.escape(pname(p)), body))
     return n

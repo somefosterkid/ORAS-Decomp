@@ -21,3 +21,7 @@
 
 ## Tools
 rotables, aggregate-initialiser census (126 work rows / 8.6k aligned, g6t1019), gamemeaning const check, fm_show.
+- Static init (g6t1465-86): write //! WHERE __sti__ with file-scope definitions (objects with initialisers), not a void function of stores. vstmia of 3/4 floats = Vec3Init/Vec4Init.
+- Order: class statics in class order (definitions give init order); unnamed-namespace globals last and each gets its own pool word; plain globals in definition order.
+- ldr =base then add rX,#K before EVERY copy = one constant object with the constant at its real offset. Check pool-address strides before trusting a kept draft.
+- mov r0,r0 after (object, empty fn, 0x00100000) = atexit of a static object with a destructor. 0010018C(array, ctor, size, n) = partly initialised array tail (non-empty ctor).

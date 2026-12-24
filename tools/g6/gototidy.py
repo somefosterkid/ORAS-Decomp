@@ -4,6 +4,11 @@ a time, and keeps a rewrite only when the compiled code does not get farther (al
 must stay byte-equal), so hack rows whose only trick is goto (tools/honest.py) become landable matches.
 
 Rewrites (each removes one label; the compiler decides, every candidate is judged):
+  switch  a switch of 'case K: goto L;' (or a compare chain 'if (v == K) goto L;') + the labelled blocks after it ->
+          the blocks as case bodies, fall-through kept, one candidate per join label (g6t1194; + return labels copied)
+  dupelse shared label after nested ifs -> else-if chain with the last arm duplicated
+  midloop loop with its exit in the middle -> do { ..; if (!C) break; ..; } while (D);
+  skipelse 'if (C) goto L; S; L:' -> 'if (C) {} else { S }'
   dead    'goto L;' whose fall-through point is L anyway -> dropped
   tail    'goto L;' -> a copy of what runs from L to the function's end (no loop on the way, <= 16 statements,
           no label inside); armcc tail-merges the copies, so the layout often stays
@@ -47,7 +52,7 @@ def logical(lines):
         cur = (cur + " " + s) if cur else s
         if cur.startswith("//") or cur.startswith("/*") and cur.endswith("*/") or cur.endswith((";", "{", "}", ":")) \
                 or cur.startswith("#"):
-            out.append(cur)
+            out.append(re.sub(r"^(\w+):\s*;$", r"\1:", cur))     # 'label:;' is a label
             cur = ""
     if cur:
         out.append(cur)
@@ -89,9 +94,18 @@ def parse_block(ls, i):
                 node["close"] = c
                 i = j + 1
                 break
-            nodes.append(node)
+            h, b0 = node["arms"][0]
+            if (len(node["arms"]) == 1 and h.startswith("if (") and h.endswith(") {") and node["close"] == "}"
+                    and len(b0) == 1 and isinstance(b0[0], str) and GOTO.match(b0[0])):
+                nodes.append("if (%s) %s" % (h[4:-3], b0[0]))     # g6t1194: one form for the rewrites
+            else:
+                nodes.append(node)
             continue
-        nodes.append(s)
+        m = CASE.match(s)
+        if m and m.group(2) and GOTO.match(m.group(2)):     # 'default: goto L;' -> a goto the rewrites see
+            nodes += [m.group(1) + ":", m.group(2)]
+        else:
+            nodes.append(s)
         i += 1
     return nodes, i
 
@@ -101,7 +115,7 @@ def render(nodes, d=1):
     ind = "    " * d
     for n in nodes:
         if isinstance(n, str):
-            out.append(("" if LABEL.match(n) else ind) + n)
+            out.append(("" if LABEL.match(n) and not n.startswith("default") else ind) + n)
             continue
         for k, (h, body) in enumerate(n["arms"]):
             out.append(ind + (h if k == 0 else "} " + h))
@@ -115,7 +129,7 @@ def split_func(text):
     lines = text.split("\n")
     gi = max(i for i, l in enumerate(lines) if re.search(r"\bgoto\b", l))
     op = gi
-    while op >= 0 and not (lines[op].strip() == "{" or (not lines[op].startswith((" ", "\t")) and lines[op].rstrip().endswith("{"))):
+    while op >= 0 and not (lines[op].rstrip() == "{" or (not lines[op].startswith((" ", "\t")) and lines[op].rstrip().endswith("{"))):
         op -= 1
     if op < 0:
         raise ValueError("no function opener")
@@ -164,17 +178,23 @@ def find_label(body, L):
     return None
 
 
+def _cut(out):
+    """nothing runs past a return (g6t1194: a label inside a switch case is followed by the other cases)"""
+    for k, x in enumerate(out):
+        if isinstance(x, str) and x.startswith("return"):
+            return out[:k + 1], True
+    return out, False
+
+
 def continuation(body, b, i, anc):
     """the statements that run after position i of block b to the function end, or None (a loop/switch on the way)"""
-    out = list(b[i + 1:])
+    out, done = _cut(list(b[i + 1:]))
     for node, pb, pi in reversed(anc):
-        if node["kind"] != "if":
-            if out and isinstance(out[-1], str) and out[-1].startswith("return"):
-                return out
-            return None
-        if out and isinstance(out[-1], str) and out[-1].startswith("return"):
+        if done:
             return out
-        out += pb[pi + 1:]
+        if node["kind"] != "if":
+            return None
+        out, done = _cut(out + pb[pi + 1:])
     return out
 
 
@@ -377,6 +397,16 @@ def rw_skip(body, L):
         return 0
     gb, gi, ganc = gs[0]
     b, j, anc = lb
+    m = IFGOTO.match(gb[gi]) if isinstance(gb[gi], str) else None
+    if m and len(ganc) > len(anc) and not labels_in(gb[gi:]):     # g6t1194: the label follows the enclosing if
+        node, nb, ni = ganc[len(anc)]
+        if nb is b and ni == j - 1 and all(n["kind"] == "if" and k == len(q) - 1 for n, q, k in ganc[len(anc) + 1:]) \
+                and all(a_[0]["kind"] == "if" for a_ in ganc[len(anc):]) and gi + 1 < len(gb):
+            # a float compare keeps its condition code only as 'if (a > b) {} else { .. }'
+            gb[gi:] = [mkif(m.group(1), [], gb[gi + 1:]) if re.search(r" [<>]=? ", m.group(1))
+                       else mkif(neg(m.group(1)), gb[gi + 1:])]
+            drop_label(body, L)
+            return 1
     cond = None
     if gb is b and gi < j:
         m = IFGOTO.match(gb[gi])
@@ -456,6 +486,423 @@ def whole_text(text):
     return [(L, nm, strip_helpers(t)) for L, nm, t in out if t != text and ngotos(t) < ngotos(text)]
 
 
+# ---------------------------------------------------------------- g6t1194: forms g6t1192 did by hand
+CASE = re.compile(r"^(case .+?(?<!:)|default):(?!:)\s*(.*)$")
+CMP = re.compile(r"^(\w+(?:(?:->|\.)\w+)*) (==|!=) (-?(?:0x[0-9A-Fa-f]+|\d+)[uU]?)$")
+
+
+def neg(c):
+    """the negated condition (only ==/!= are inverted: !(a > b) is not a <= b for floats)"""
+    if c.startswith("!(") and c.endswith(")") and _balanced(c[2:-1]):
+        return c[2:-1]
+    m = re.match(r"^([^&|?=!<>]+) (==|!=) ([^&|?=!<>]+)$", c)
+    if m and _balanced(m.group(1)) and _balanced(m.group(3)):
+        return "%s %s %s" % (m.group(1), "!=" if m.group(2) == "==" else "==", m.group(3))
+    return "!(%s)" % c
+
+
+def _balanced(s):
+    d = 0
+    for ch in s:
+        d += 1 if ch == "(" else -1 if ch == ")" else 0
+        if d < 0:
+            return False
+    return d == 0
+
+
+def _if(n):
+    """(condition, arm) of a one-arm if node or an 'if (C) goto L;' line, else None"""
+    if isinstance(n, str):
+        m = IFGOTO.match(n)
+        return (m.group(1), ["goto %s;" % m.group(2)]) if m else None
+    if n.get("kind") == "if" and len(n["arms"]) == 1 and n.get("close") == "}":
+        h = n["arms"][0][0]
+        if h.startswith("if (") and h.endswith(") {"):
+            return h[4:-3], n["arms"][0][1]
+    return None
+
+
+def mkif(cond, then, other=None):
+    arms = [["if (%s) {" % cond, then]]
+    if other is not None:
+        arms.append(["else {", other])
+    return {"kind": "if", "arms": arms, "close": "}"}
+
+
+def terminal(stmts):
+    """control never runs off the end of stmts"""
+    if not stmts:
+        return False
+    n = stmts[-1]
+    if isinstance(n, str):
+        return bool(JUMP.match(n))
+    if n["kind"] == "if" and n["arms"][-1][0].startswith("else {"):
+        return all(terminal(b) for h, b in n["arms"])
+    return n["kind"] == "other" and len(n["arms"]) == 1 and terminal(n["arms"][0][1])
+
+
+def _retarget(stmts, old, new):
+    """replace the jump 'old' by 'new' in stmts and its if blocks (a loop / switch inside keeps its own breaks)"""
+    for i, n in enumerate(stmts):
+        if isinstance(n, str):
+            if n == old:
+                stmts[i] = new
+            elif IFGOTO.match(n) and n.endswith(") " + old):
+                stmts[i] = n[:-len(old)] + new
+        elif n["kind"] in ("if", "other"):
+            for h, b in n["arms"]:
+                _retarget(b, old, new)
+
+
+def chain(stmts):
+    """a dispatch written as compares of one variable: -> (var, [(const, label or None=falls on)], default label,
+    statements consumed) or None. 'if (v == K) goto L;', 'if (v != K) goto D; goto L;',
+    'if (v != K) { <chain ending in goto> } <body of K>', closing 'goto D;'"""
+    var, cases, i = None, [], 0
+    while i < len(stmts):
+        n = stmts[i]
+        g = GOTO.match(n) if isinstance(n, str) else None
+        if g and var:
+            return var, cases, g.group(1), i + 1
+        c = _if(n)
+        m = CMP.match(neg(neg(c[0]))) if c else None
+        if c and c[0].startswith("!("):
+            m = CMP.match(c[0][2:-1])
+            if m:
+                m = CMP.match("%s %s %s" % (m.group(1), "!=" if m.group(2) == "==" else "==", m.group(3)))
+        if not m or (var and m.group(1) != var):
+            break
+        var, op, k = m.group(1), m.group(2), m.group(3)
+        arm = c[1]
+        if op == "==" and len(arm) == 1 and isinstance(arm[0], str) and GOTO.match(arm[0]):
+            cases.append((k, goto_target(arm[0])))
+            i += 1
+            continue
+        if op != "!=":
+            break
+        if len(arm) == 1 and isinstance(arm[0], str) and GOTO.match(arm[0]):
+            d = goto_target(arm[0])
+            nxt = GOTO.match(stmts[i + 1]) if i + 1 < len(stmts) and isinstance(stmts[i + 1], str) else None
+            cases.append((k, nxt.group(1) if nxt else None))
+            return var, cases, d, i + (2 if nxt else 1)
+        sub = chain(arm)
+        if sub and sub[0] == var and sub[3] == len(arm) and all(t for _, t in sub[1]):
+            cases.append((k, None))
+            return var, sub[1] + cases, sub[2], i + 1
+        break
+    return (var, cases, None, i) if var and len(cases) > 1 else None
+
+
+def _arms(sw):
+    """switch node -> [[case heads], statements] in text order, 'break' rewritten to 'goto sw_after;'"""
+    if len(sw["arms"]) != 1:
+        return None
+    units = []
+
+    def add(s):
+        m = CASE.match(s) if isinstance(s, str) else None
+        if m:
+            if not units or units[-1][1]:
+                units.append([[], []])
+            units[-1][0].append(m.group(1))
+            if m.group(2):
+                add(m.group(2))
+            return True
+        if not units:
+            return False
+        if isinstance(s, dict) and s["kind"] == "other" and s["arms"][0][0] == "{" \
+                and all(isinstance(x, str) and JUMP.match(x) for x in s["arms"][0][1]):
+            return all([add(x) for x in s["arms"][0][1]])
+        if not terminal(units[-1][1]):     # 'goto X; break;': the break is dead
+            units[-1][1].append(s)
+        return True
+
+    if not all([add(s) for s in sw["arms"][0][1]]):
+        return None
+    for heads, st in units:
+        _retarget(st, "break;", "goto sw_after;")
+    if units and not terminal(units[-1][1]):
+        units[-1][1].append("goto sw_after;")
+    return units
+
+
+def _units(rest):
+    """the statements after the dispatch -> [[labels], statements] split at this block's labels"""
+    out = [[["sw_after"], []]]
+    for n in rest:
+        if isinstance(n, str) and LABEL.match(n) and not CASE.match(n):
+            if out[-1][1]:
+                out.append([[], []])
+            out[-1][0].append(n[:-1])
+        else:
+            out[-1][1].append(n)
+    return out
+
+
+def switch_forms(body):
+    """g6t1194: each dispatch (a switch of gotos, or a compare chain with gotos) + the labelled blocks after it ->
+    a switch with the blocks as case bodies, one candidate body per choice of the join label. Blocks keep their text
+    order, tests and stores are unchanged."""
+    def blocks(nodes):
+        yield nodes
+        for n in nodes:
+            if isinstance(n, dict):
+                for h, sub in n["arms"]:
+                    yield from blocks(sub)
+
+    sites = []
+    for bi, b in enumerate(blocks(body)):
+        for i, n in enumerate(b):
+            if isinstance(n, dict) and n["kind"] == "switch":
+                sites.append((bi, i, "switch"))
+            elif chain(b[i:]):
+                sites.append((bi, i, "chain"))
+    done = set()
+    for bi, i, kind in sites:
+        if len(done) >= 4:
+            break
+        root = clone(body)
+        b = list(blocks(root))[bi]
+        if kind == "switch":
+            var = b[i]["arms"][0][0]
+            var = var[var.index("(") + 1:var.rindex(")")]
+            arms = _arms(b[i])
+            after = i + 1
+            if arms is None:
+                continue
+            cases, default = [], None
+            have = any("default" in h for h, s in arms)
+            c = chain(b[after:])
+            if c and c[0] == var and not have:
+                var, cases, default, used = c[0], c[1], c[2], c[3]
+                after += used
+        else:
+            var, cases, default, used = chain(b[i:])
+            arms, have, after = [], False, i + used
+        units = _units(b[after:])
+        lab = {x: u for u in units for x in u[0]}
+        heads = {id(u): [] for u in units}
+        ok = True
+        for k, t in cases:
+            u = lab.get(t or "sw_after")
+            if u is None:
+                ok = False
+            else:
+                heads[id(u)].append("case %s" % k)
+        if not have:
+            u = lab.get(default or "sw_after")
+            if u is None:
+                ok = False
+            else:
+                heads[id(u)].append("default")
+        if not ok or not (arms or cases):
+            continue
+        for h, s in arms:
+            u = [[], s]
+            units.insert(len([x for x in units if x[0] == []]), u)
+            heads[id(u)] = h
+        # forward pure 'goto L;' and empty blocks that nothing runs into
+        changed = True
+        while changed:
+            changed = False
+            for k, u in enumerate(units):
+                entered = k > 0 and not terminal(units[k - 1][1])
+                if not u[1] and k + 1 < len(units):
+                    nxt = units[k + 1]
+                elif len(u[1]) == 1 and isinstance(u[1][0], str) and GOTO.match(u[1][0]) and not entered:
+                    nxt = lab.get(goto_target(u[1][0]))
+                else:
+                    continue
+                if nxt is None or nxt is u:
+                    continue
+                heads[id(nxt)] += heads[id(u)]
+                for x in u[0]:
+                    lab[x] = nxt
+                nxt[0] += u[0]
+                del units[k]
+                changed = True
+                break
+        ends_ = [len(units)] + [k for k in range(1, len(units)) if units[k][0]]
+        for e in ends_:
+            if any(heads[id(u)] for u in units[e + 1:]) or not heads[id(units[0])]:
+                continue
+            rt = clone(root)
+            us = clone(units)
+            join = us[e] if e < len(us) else None
+            grp, sw = us[:e], []
+            if join is not None:
+                for u, orig in zip(grp, units):
+                    for x in join[0]:
+                        _retarget(u[1], "goto %s;" % x, "break;")
+                if grp and not terminal(grp[-1][1]):
+                    grp[-1][1].append("break;")
+            for u, orig in zip(grp, units):
+                sw += ["%s:" % h for h in heads[id(orig)]]
+                sw += ["%s:" % x for x in u[0]] + u[1]
+            if join is not None:
+                jh = [h for h in heads[id(units[e])] if h != "default"]
+                if jh:
+                    sw += ["%s:" % h for h in jh] + ["break;"]
+            node = {"kind": "switch", "arms": [["switch (%s) {" % var, sw]], "close": "}"}
+            tail = []
+            for u in us[e:]:
+                tail += ["%s:" % x for x in u[0]] + u[1]
+            nb = list(blocks(rt))[bi]
+            nb[i:] = [node] + tail
+            used = {goto_target(q[j]) for q, j, a in walk(rt) if goto_target(q[j])}
+            for q in list(blocks(rt)):
+                q[:] = [s for s in q if not (isinstance(s, str) and LABEL.match(s) and not CASE.match(s)
+                                             and s[:-1] not in used)]
+            if any(goto_target(q[j]) == "sw_after" for q, j, a in walk(rt)):
+                continue
+            done.add((bi, i))
+            yield "sw%d.%d" % (len(done), e), rt
+
+
+def rw_dupelse(body, L):
+    """'if (A) { if (B1) { S1; goto L; } .. } SD; L:' -> 'if (!A) { SD } else if (B1) { S1 } .. else { SD }'
+    (the duplicated arm keeps armcc's code: DllBattle 0x0036C060)"""
+    lb = find_label(body, L)
+    if not lb:
+        return 0
+    b, j, anc = lb
+    for i in range(j):
+        c = _if(b[i])
+        if not c or labels_in(b[i:j]):
+            continue
+        arms, inner, k = [], c[1], 0
+        while k < len(inner):
+            a = _if(inner[k])
+            if a and a[1] and a[1][-1] == "goto %s;" % L:
+                arms.append((a[0], a[1][:-1]))
+                k += 1
+                continue
+            D0 = b[i + 1:j][0] if j > i + 1 else None      # 'if (C) goto D; S; goto L;' (D: the default block)
+            if a and isinstance(D0, str) and a[1] == ["goto %s;" % D0[:-1]] and "goto %s;" % L in inner[k + 1:]:
+                e = inner.index("goto %s;" % L, k + 1)
+                arms.append((neg(a[0]), inner[k + 1:e]))
+                k = e + 1
+                continue
+            arms = []
+            break
+        sd = b[i + 1:j]
+        D = sd[0][:-1] if sd and isinstance(sd[0], str) and LABEL.match(sd[0]) else None
+        if D:
+            sd = sd[1:]
+        if not arms or len(gotos_to(body, L)) != len(arms) or any(goto_target(q[m]) for q, m, a in walk(sd)) \
+                or (D and len(gotos_to(body, D)) > sum(1 for n in inner if _if(n) and _if(n)[1] == ["goto %s;" % D])):
+            continue
+        node = {"kind": "if", "arms": [["if (%s) {" % neg(c[0]), sd]], "close": "}"}
+        node["arms"] += [["else if (%s) {" % a, s] for a, s in arms] + [["else {", clone(sd)]]
+        b[i:j + 1] = [node]
+        return 1
+    return 0
+
+
+def rw_elsechain(body, L):
+    """'if (B1) { S1; goto L; } .. SD; L:' -> 'if (B1) { S1 } else if .. else { SD }' (same tests, same order)"""
+    lb = find_label(body, L)
+    if not lb:
+        return 0
+    b, j, anc = lb
+    for i in range(j):
+        arms, k = [], i
+        while k < j:
+            a = _if(b[k])
+            if not a or not a[1] or a[1][-1] != "goto %s;" % L:
+                break
+            arms.append((a[0], a[1][:-1]))
+            k += 1
+        sd = b[k:j]
+        if not arms or len(arms) != len(gotos_to(body, L)) or labels_in(b[i:j]):
+            continue
+        node = {"kind": "if", "arms": [["if (%s) {" % arms[0][0], arms[0][1]]], "close": "}"}
+        node["arms"] += [["else if (%s) {" % c, s] for c, s in arms[1:]] + [["else {", sd]]
+        b[i:j + 1] = [node]
+        return 1
+    return 0
+
+
+def rw_midloop(body, L, void):
+    """'L: P; if (C) { S; if (D) goto L; }' -> 'do { P; if (!C) break; S; } while (D);' and
+    'L: P; if (C) { S; if (D) { T; return; } goto L; } R' -> 'do { P; if (!C) { R } S; } while (!D); T; return;'"""
+    lb = find_label(body, L)
+    if not lb or len(gotos_to(body, L)) != 1:
+        return 0
+    b, j, anc = lb
+    for i in range(j + 1, len(b)):
+        c = _if(b[i])
+        if c and c[1]:
+            arm, rest = c[1], b[i + 1:]
+            pre = b[j + 1:i]
+            if any(goto_target(q[k]) for q, k, a in walk(pre)) or labels_in(pre) or labels_in(arm):
+                return 0
+            last = _if(arm[-1])
+            if last and last[1] == ["goto %s;" % L] and not rest:
+                loop = pre + [mkif(neg(c[0]), ["break;"])] + arm[:-1]
+                b[j:] = [{"kind": "do", "arms": [["do {", loop]], "close": "} while (%s);" % last[0]}]
+                return 1
+            if arm[-1] == "goto %s;" % L and len(arm) > 1:
+                last = _if(arm[-2])
+                if not last or not terminal(last[1]):
+                    continue
+                after = continuation(body, b, len(b) - 1, anc)
+                out = rest if terminal(rest) else (rest + ["return;"] if void and after == [] else None)
+                if out is None:
+                    return 0
+                loop = pre + [mkif(neg(c[0]), out)] + arm[:-2]
+                b[j:] = [{"kind": "do", "arms": [["do {", loop]], "close": "} while (%s);" % neg(last[0])}] + last[1]
+                return 1
+    return 0
+
+
+def rw_skipelse(body, L, rel=False):
+    """'if (C) goto L; S; L:' -> 'if (C) {} else { S }' (float compares keep their condition code: 0x0034DE90).
+    Every such skip of the function at once."""
+    n = 0
+    for L2 in sorted({goto_target(q[k]) for q, k, a in walk(body) if goto_target(q[k])}):
+        gs, lb = gotos_to(body, L2), find_label(body, L2)
+        if len(gs) != 1 or not lb or gs[0][0] is not lb[0] or gs[0][1] >= lb[1]:
+            continue
+        b, at, j = lb[0], gs[0][1], lb[1]
+        m = IFGOTO.match(b[at]) if isinstance(b[at], str) else None
+        if not m or (rel and not re.search(r" [<>]=? ", m.group(1))) or labels_in(b[at + 1:j]):
+            continue
+        b[at:j + 1] = [mkif(m.group(1), [], b[at + 1:j])]
+        n += 1
+    return n
+
+
+def form_candidates(text, pre, body, suf, void):
+    """[(label, name, text)] of the g6t1194 forms, each also with the return labels copied into their gotos"""
+    def emit(brow):
+        return strip_helpers("\n".join(pre + render(brow) + suf))
+
+    out = []
+    for name, brow in switch_forms(body):
+        out.append(("*", name, emit(brow)))
+        b2, n = clone(brow), 0
+        for _ in range(12):
+            for L in sorted({goto_target(q[k]) for q, k, a in walk(b2) if goto_target(q[k])}):
+                if rw_dead(b2, L) or rw_tail(b2, L, void, cap=48) or rw_skip(b2, L):
+                    n += 1
+                    break
+            else:
+                break
+        if n:
+            out.append(("*", name + "+tail", emit(b2)))
+    for L in sorted({goto_target(q[k]) for q, k, a in walk(body) if goto_target(q[k])}):
+        for name, fn in (("dupelse", lambda brow: rw_dupelse(brow, L)), ("elsechain", lambda brow: rw_elsechain(brow, L)), ("midloop", lambda brow: rw_midloop(brow, L, void))):
+            brow = clone(body)
+            if fn(brow):
+                out.append((L, name, emit(brow)))
+    for rel in (False, True):
+        brow = clone(body)
+        if rw_skipelse(brow, None, rel):
+            out.append(("*", "skipelse-rel" if rel else "skipelse", emit(brow)))
+    return [c for c in out if c[2] != text]
+
+
 def candidates(text):
     """-> [(label, rewrite, text)] one label rewritten each (no goto left: the unused helpers dropped)"""
     if not ngotos(text):
@@ -488,6 +935,7 @@ def candidates(text):
                         t2 = strip_helpers("\n".join(pre + render(b2) + suf))
                         if t2 != text:
                             out.append((L, name + "+flip%d" % k, t2))
+    out += form_candidates(text, pre, body, suf, void)
     seen = {t for L, nm, t in out}
     return out + [c for c in whole_text(text) if c[2] not in seen]
 
@@ -556,8 +1004,19 @@ def judge_all(items, jobs):
             f.write("\t".join(map(str, k + v)) + "\n")
         return v
     CACHE.parent.mkdir(parents=True, exist_ok=True)
+    left, n, out, t0 = {}, 0, [], time.time()     # progress per 50 rows (all candidates of a row judged)
+    for it in items:
+        left[it[0]] = left.get(it[0], 0) + 1
     with ThreadPoolExecutor(jobs) as ex:
-        return list(ex.map(one, items))
+        for it, v in zip(items, ex.map(one, items)):
+            out.append(v)
+            left[it[0]] -= 1
+            if not left[it[0]]:
+                n += 1
+                if n % 50 == 0:
+                    print("  %d/%d rows, %d/%d candidates, %.0f s" % (n, len(left), len(out), len(items), time.time() - t0),
+                          flush=True)
+    return out
 
 
 FRESH = [False]
@@ -574,6 +1033,10 @@ def better(new, old):
     return new[1] <= old[1] or new[2] < old[2]
 
 
+def gains(new, old):
+    return (new[2] >= 0 and new[2] < old[2]) or new[1] < old[1]
+
+
 def tidy(rows, rounds, jobs, log=print):
     """rows [(where, sym, text, (status, words, aligned))] -> {where: (text, verdict, gotos before)}"""
     cur = {w: [t, v, ngotos(t)] for w, s, t, v in rows}
@@ -587,7 +1050,7 @@ def tidy(rows, rounds, jobs, log=print):
         moved = 0
         best = {}
         for (w, L, nm, t), r in zip(cands, res):
-            if not better(r, cur[w][1]):
+            if not better(r, cur[w][1]) or (ngotos(t) >= ngotos(cur[w][0]) and ngotos(t) and not gains(r, cur[w][1])):
                 continue
             k = (r[2] if r[2] >= 0 else 1 << 30, r[1], ngotos(t))
             if w not in best or k < best[w][0]:
@@ -610,7 +1073,7 @@ def load_rows(wheres):
         if not r or not r.get("path"):
             continue
         t = Path(r["path"]).read_text(encoding="utf-8", errors="replace")
-        m = re.match(r"//! \S+ (\S+)", t)
+        m = re.search(r"^//! \S+ (\S+)", t, re.M)     # a '//@flags:' line may come first (g6t1194)
         if not m or not (ngotos(t) or strip_helpers(t) != t):
             continue
         al = int(r["aligned"]) if (r.get("aligned") or "").lstrip("-").isdigit() else -1

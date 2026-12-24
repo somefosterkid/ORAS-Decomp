@@ -24,6 +24,7 @@ the fragments are dropped from cache/sweep/best.tsv and farm/{sweep_verdicts,nea
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
+import os as _ws_os, sys as _ws_sys; _ws_sys.path.insert(0, _ws_os.path.dirname(_ws_os.path.abspath(__file__))); from workscope import WORK_CLASSES  # g6t2873
 import argparse
 import collections
 import csv
@@ -39,6 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import besttable
 import config  # noqa: E402
 
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
@@ -113,10 +115,10 @@ LIFT = {"matched", "src"}
 
 
 def liftable(reasons, head, cls):
-    """g6t992 (owner 12-18): a matched case piece is not a function; scan --unmatch lifts a claim made only by a
+    """g6t992 (): a matched case piece is not a function; scan --unmatch lifts a claim made only by a
     matched.csv row / //! source line when the group's head is work-scope code (class game or lib-nw, or fragment:
     scope.py tags a head 'fragment' only among work-scope rows when its body jumps past its listed end)"""
-    return bool(reasons) and reasons <= LIFT and cls in ("game", "lib-nw", "fragment")
+    return bool(reasons) and reasons <= LIFT and cls in (*WORK_CLASSES, "fragment")
 
 
 def refs_of_game(version):
@@ -435,7 +437,7 @@ def cmd_scan(a):
             # outside the group reaches it: scan_game checked) is a bad start, a case label or shared epilogue
             evs = [games[0][key][0].split("+")[0], games[1][key][0].split("+")[0]]
             badstart = fwh in keep and "start" in why[fwh] and why[fwh] <= LIFT | {"start"}
-            if badstart and fwh not in lifted and cls in ("game", "lib-nw", "fragment") and set(evs) <= {"pop", "reg"}:
+            if badstart and fwh not in lifted and cls in (*WORK_CLASSES, "fragment") and set(evs) <= {"pop", "reg"}:
                 lifted[fwh] = "+".join(sorted(why[fwh]))
         if (hw in keep and hw not in lifted) or (module, hm) in bad_head:
             if os.environ.get("FNMERGE_WHY") and hw in keep and (module, hm) not in bad_head:
@@ -451,10 +453,10 @@ def cmd_scan(a):
             continue
         rows.append((hw, fwh, games[0][key][0], games[0][key][1], ",".join(w for w in (hw, fwh) if w in lifted)))
     dropped["one game only"] = len(set(games[0]) ^ set(games[1]))
-    if a.work:                                    # g6t992: owner 12-18 scope rule, game + nw heads only
+    if a.work:                                    # g6t992: scope rule, game + nw heads only
         import workscope
         n0 = len(rows)
-        rows = [r for r in rows if workscope.learn_class(r[0]) in ("game", "lib-nw", "fragment")]
+        rows = [r for r in rows if workscope.learn_class(r[0]) in (*WORK_CLASSES, "fragment")]
         dropped["head out of work scope"] = n0 - len(rows)
     out = Path(a.out) if a.out else None
     lines = ["head\tfragment\tevidence\tsize\tunmatch"] + [f"{h}\t{f}\t{e}\t{s}\t{u}" for h, f, e, s, u in rows]
@@ -628,6 +630,12 @@ def cmd_apply(a):
         fcntl.flock(lk, fcntl.LOCK_EX)
         for path, col in files:
             if not path.exists():
+                continue
+            if path.name == "best.tsv" and besttable.active(path):      # g6t1417
+                t = besttable.table(path)
+                keep = {w: r for w, r in t.items() if w.strip() not in wheres}
+                besttable.write(path, keep, next(iter(t.values())))
+                print(f"{path}: {len(t) - len(keep)} stale verdict rows dropped")
                 continue
             text = path.read_text(encoding="utf-8").splitlines(True)
             keep = text[:1] + [l for l in text[1:] if l.split("\t")[col:col + 1][0].strip() not in wheres]

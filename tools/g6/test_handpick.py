@@ -1,6 +1,9 @@
 """tests for handpick.py (g6t1070): features, cmp chains, model fit, ranking (synthetic data only)"""
-import importlib.util, random
+import importlib.util, random, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _needs  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("handpick", str(Path(__file__).resolve().parent / "handpick.py"))
 hp = importlib.util.module_from_spec(_spec)
@@ -38,6 +41,7 @@ def test_vector_band_and_arity():
 
 
 def test_fit_learns_signal():
+    _needs.need("numpy")
     random.seed(1)
     rows = []
     for i in range(400):
@@ -54,15 +58,6 @@ def test_fit_learns_signal():
 def test_module_of():
     assert hp.module_of("DllBattle:0x0008B300") == "DllBattle"
     assert hp.module_of("0x00100000") == "code.bin"
-
-
-if __name__ == "__main__":
-    n = 0
-    for k, f in sorted(globals().items()):
-        if k.startswith("test_") and callable(f):
-            f()
-            n += 1
-    print("test_handpick: %d tests OK" % n)
 
 
 def test_v2_feats_g6t1083():
@@ -87,3 +82,10 @@ def test_v2_vector_g6t1083():
     m = hp.ROWFILE.match("0x10E20\tskipped")
     assert hp.rowfile_where(m) == "0x00010E20"
     assert set(hp.FEATS) == set(hp.PRIOR)
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

@@ -47,6 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config
 import functable
 import honest
+import tablestore
 
 R_ARM_PC24, R_ARM_ABS32, R_ARM_REL32, R_ARM_CALL, R_ARM_JUMP24 = 1, 2, 3, 28, 29
 BRANCHES = (R_ARM_PC24, R_ARM_CALL, R_ARM_JUMP24)
@@ -215,7 +216,7 @@ ABS_SYMBOLS = {"DllQuery_NoObject": 0, **{"DllQuery_TraceStr%03X" % o: 0x3000000
 def split_where(text):
     """(module, address) of a <where> in any of its spellings: 0x00431FE0, 00431FE0,
     code.bin:0x00431FE0, DllBattle:0x00013308, DllBattle:13308, DllBattle.cro:0x13308,
-    DllBattle@00013308 (claim.py's units), f_DllBattle_00013308, sub_00431FE0. module is
+    DllBattle@00013308 (the units of queues.py), f_DllBattle_00013308, sub_00431FE0. module is
     'code.bin' for the executable, else the CRO's name without .cro."""
     t = text.strip()
     m = _NAMED.fullmatch(t)
@@ -314,32 +315,31 @@ _exports = None
 SYMBOL_LINE = re.compile(r"\s*([^#\s=]+)\s*=\s*(?:([\w.]+):)?(?:0x)?([0-9A-Fa-f]+)")
 
 
-def symbol_files():
+def symbol_files(now=True):
     """config/<main>/symbols.txt, then config/<main>/symbols.d/*.txt (one file per unit, so
     workers add names without touching one shared file: tools/g6/symbols.py)."""
-    folder = config.CONFIG / "symbols.d"
-    return [config.CONFIG / "symbols.txt", *(sorted(folder.glob("*.txt")) if folder.is_dir() else [])]
+    return [config.CONFIG / "symbols.txt", *tablestore.names(config.CONFIG / "symbols.d", "*.txt", now)]
 
 
-def symbols_bytes():
+def symbols_bytes(now=True):
     """every symbol file's bytes, for the judges' stamps."""
-    return b"".join(f.name.encode() + b"\0" + f.read_bytes() for f in symbol_files() if f.exists())
+    return b"".join(f.name.encode() + b"\0" + b for f in symbol_files(now) if (b := tablestore.data(f, now)) is not None)
 
 
-def read_symbols():
-    """{(module or None, name): main version's address} of every symbol file."""
+def read_symbols(now=True):
+    """{(module or None, name): main version's address} of every symbol file. now: as on the disk; the judge itself works
+    with the bytes this process read first, the ones its stamp hashes (tablestore.data)."""
     out = {}
-    for path in symbol_files():
-        if path.exists():
-            for line in path.read_text(encoding="utf-8").splitlines():
-                m = SYMBOL_LINE.match(line)
-                if m:
-                    module = m.group(2)
-                    if module and module.endswith(".cro"):
-                        module = module[:-4]
-                    if module == "code.bin":      # the same as the bare 0x... spelling
-                        module = None
-                    out[(module, m.group(1))] = int(m.group(3), 16)
+    for path in symbol_files(now):
+        for line in (tablestore.text(path, now) or "").splitlines():
+            m = SYMBOL_LINE.match(line)
+            if m:
+                module = m.group(2)
+                if module and module.endswith(".cro"):
+                    module = module[:-4]
+                if module == "code.bin":      # the same as the bare 0x... spelling
+                    module = None
+                out[(module, m.group(1))] = int(m.group(3), 16)
     return out
 
 
@@ -379,12 +379,9 @@ def rev2_stubs(image):
     version = getattr(image, "version", None)
     if version not in _stubs:
         table = {}
-        path = config.ROOT / "config" / str(version) / "stubs.csv"
-        if version != config.MAIN and path.exists():
-            import csv
-            with open(path, encoding="utf-8", newline="") as f:
-                for r in csv.DictReader(f):
-                    table[(r["module"], r["name"])] = int(r["address"], 16)
+        if version != config.MAIN:
+            for r in tablestore.table_rows(config.ROOT / "config" / str(version) / "stubs.csv"):
+                table[(r["module"], r["name"])] = int(r["address"], 16)
         _stubs[version] = table
     return _stubs[version]
 
@@ -393,7 +390,7 @@ def symbol_address(name, image):
     """(module or None, address) of a symbol, or None when it has none."""
     global _symbols
     if _symbols is None:
-        _symbols = read_symbols()
+        _symbols = read_symbols(now=False)
     prog = image.name[:-4] if image.name.endswith(".cro") else image.name
     # a Rev 2-only call target (stub, mid-function entry; no v1.4 map entry): config/<version>/stubs.csv binds the
     # name straight to the Rev 2 address (tools/g6/stubmap.py)
@@ -467,14 +464,10 @@ def vtable_address(mangled, module):
     global _vtables
     if _vtables is None:
         _vtables = {}
-        path = config.CONFIG / "vtables.csv"
-        if path.exists():
-            import csv
-            with open(path, encoding="utf-8", newline="") as f:
-                for r in csv.DictReader(f):
-                    key = mangle_class(r["class"])
-                    if key and r["top"] == "0":
-                        _vtables.setdefault((r["module"], key), set()).add(int(r["vtable"], 16))
+        for r in tablestore.table_rows(config.CONFIG / "vtables.csv"):
+            key = mangle_class(r["class"])
+            if key and r["top"] == "0":
+                _vtables.setdefault((r["module"], key), set()).add(int(r["vtable"], 16))
     found = _vtables.get((module, mangled), set())
     if not found:
         # g6t873: a class whose virtuals are all inline has a weak copy of its vtable in every program that
@@ -495,11 +488,11 @@ def rtti_alias():
     global _rtti_alias
     if _rtti_alias is None:
         _rtti_alias = {}
-        path = Path(config.CONFIG).parent / "g6" / "classgraph.json"
-        if path.exists():
+        got = tablestore.text(Path(config.CONFIG).parent / "g6" / "classgraph.json")
+        if got is not None:
             import json
             by = {}
-            g = json.loads(path.read_text(encoding="utf-8"))
+            g = json.loads(got)
             for c, e in g.items():
                 if e.get("rtti") and e.get("module"):
                     by.setdefault(e["rtti"], {}).setdefault(e["module"], []).append(c)
@@ -524,37 +517,35 @@ def destructor_address(name, module):
     bases), slot 1 the deleting one (D0). only when the table names that slot's function a
     destructor of the class (functions.csv's method `~<class>`)."""
     global _dtor_slots
-    m = re.fullmatch(r"_ZN((?:\d+[A-Za-z_]\w*?)+)D([012])Ev", name)
+    m = re.fullmatch(r"_ZN(\d\w*)D([012])Ev", name)      # g6t2779: the loop reads the parts; a pattern for them never ended on __rw names
     if not m:
         return None
     parts, pos, body = [], 0, m.group(1)
     while pos < len(body):
         n = re.match(r"\d+", body[pos:])
+        if n is None:       # g6t2729: template arguments (SafeStringBaseIcE) or anything else this cannot read
+            return None
         length = int(n.group(0))
         pos += len(n.group(0))
-        parts.append(body[pos:pos + length])
+        part = body[pos:pos + length]
+        if len(part) != length or not re.fullmatch(r"[A-Za-z_]\w*", part):
+            return None
+        parts.append(part)
         pos += length
-    if pos != len(body):
-        return None
     cls = "::".join(parts)
     if _dtor_slots is None:
         _dtor_slots = {}
-        import csv
-        methods = {}
-        with open(config.CONFIG / "functions.csv", encoding="utf-8", newline="") as f:
-            for r in csv.DictReader(f):
-                methods[(r["module"], int(r["start"], 16))] = r["method"]
-        with open(config.CONFIG / "vtables.csv", encoding="utf-8", newline="") as f:
-            for r in csv.DictReader(f):
-                if r["top"] != "0" or r["slot"] not in ("0", "1"):
-                    continue
-                target_module, _, addr = r["target"].rpartition(":")
-                if target_module != r["module"] or not re.fullmatch(r"[0-9A-Fa-f]+", addr):
-                    continue
-                at = int(addr, 16)
-                if not methods.get((target_module, at), "").startswith("~"):
-                    continue
-                _dtor_slots.setdefault((r["module"], r["class"], int(r["slot"])), set()).add(at)
+        methods = {(r["module"], int(r["start"], 16)): r["method"] for r in tablestore.table_rows(config.CONFIG / "functions.csv")}
+        for r in tablestore.table_rows(config.CONFIG / "vtables.csv"):
+            if r["top"] != "0" or r["slot"] not in ("0", "1"):
+                continue
+            target_module, _, addr = r["target"].rpartition(":")
+            if target_module != r["module"] or not re.fullmatch(r"[0-9A-Fa-f]+", addr):
+                continue
+            at = int(addr, 16)
+            if not methods.get((target_module, at), "").startswith("~"):
+                continue
+            _dtor_slots.setdefault((r["module"], r["class"], int(r["slot"])), set()).add(at)
     found = _dtor_slots.get((module, cls, 1 if m.group(2) == "0" else 0), set())
     return next(iter(found)) if len(found) == 1 else None
 
@@ -701,8 +692,7 @@ def code_mode(image, addr):
     """'arm' or 'thumb' for a function start of this image (at its own address), else None."""
     key = (image.name, image.version)
     if key not in _modes:
-        module = image.name[:-4] if image.name.endswith(".cro") else image.name
-        _modes[key] = {image.translate(start): entry[2] for start, entry in functable.table().get(module, {}).items()}
+        _modes[key] = functable.modes(image)
     return _modes[key].get(addr)
 
 
@@ -751,6 +741,11 @@ def inlined(image, target):
 _removed = {}
 
 
+def removed_files(prog="*", now=False):
+    """src/PROGRAM/removed/*.cpp (every program's: "*")."""
+    return tablestore.names(config.ROOT / "src", ("main" if prog == "code.bin" else prog) + "/removed/*.cpp", now)
+
+
 def removed_inline(image, name):
     """g6t294: the word armlink wrote for a bl to NAME when NAME is a one-instruction function the linker inlined
     at every call and then dropped (--split_sections: nothing refers to it), so it has no address in the game
@@ -761,8 +756,8 @@ def removed_inline(image, name):
     prog = image.name[:-4] if image.name.endswith(".cro") else image.name
     if prog not in _removed:
         _removed[prog] = {}
-        for src in sorted((config.ROOT / "src" / ("main" if prog == "code.bin" else prog) / "removed").glob("*.cpp")):
-            for sym in re.findall(r"^//!removed\s+(\S+)", src.read_text(encoding="utf-8", errors="replace"), re.M):
+        for src in removed_files(prog):
+            for sym in re.findall(r"^//!removed\s+(\S+)", tablestore.data(src).decode("utf-8", "replace"), re.M):
                 _removed[prog][sym] = src
     src = _removed[prog].get(name)
     if src is None:
@@ -828,6 +823,44 @@ def compare(image, addr, code, relocs, obj):
             if rev.setdefault(loaded[1], ref) != ref:
                 out.append((off, "diff", f"two different statics ({sec}) share the game's address {loaded[1]:08X}"))
     return out
+
+
+def constant_words(image, at, obj, section, start, data):
+    """g6t1179: this object's constant data at section+start (its first len(data) bytes) against the game's at address
+    at.  -> (kind, text) or None when equal.  A word the object relocates (a pointer to member function, a table of
+    functions or strings) holds only its addend here: it must be the address the linker (code.bin) or the loader
+    (a module) puts there.  Every other byte must be the game's; an address nobody knows stays open, never equal."""
+    rel = {o - start: r for o, r in obj.relocs.get(section, {}).items() if start - 3 <= o < start + len(data)}
+    skip = {o + i for o in rel for i in range(4)}
+    theirs = image.bytes(at, len(data))
+    if len(theirs) != len(data) or any(data[i] != theirs[i] for i in range(len(data)) if i not in skip):
+        return "diff", "bytes"
+    unknown = None
+    for o, (kind, sym) in sorted(rel.items()):
+        if kind != R_ARM_ABS32 or o < 0 or o + 4 > len(data):
+            unknown = unknown or f"a relocation of kind {kind} at +{o:#x}"
+            continue
+        mine, = struct.unpack_from("<I", data, o)
+        if image.name == "code.bin":
+            got = image.word(at + o)
+        else:
+            loaded = image.reloc(at + o)
+            if loaded is None:
+                return "diff", f"+{o:#x} is an address here, a plain number in the game"
+            if loaded[0] == "name":
+                if (sym["name"], mine) != loaded[1]:
+                    return "diff", f"+{o:#x} address of {sym['name']}, the game imports {loaded[1][0]}"
+                continue
+            if loaded[0] != "here":
+                unknown = unknown or f"+{o:#x} {sym['name']}: another module's address"
+                continue
+            got = loaded[1]
+        where = symbol_address(sym["name"], image) if sym["name"] else None
+        if where is None or where[0] not in (None, image.name, image.name[:-4]):
+            unknown = unknown or f"+{o:#x} address of {sym['name'] or 'local data'}: the game's is {got:08X}"
+        elif (where[1] + mine) & 0xFFFFFFFF != got:
+            return "diff", f"+{o:#x} address of {sym['name']} = {(where[1] + mine) & 0xFFFFFFFF:08X}, the game's is {got:08X}"
+    return ("open", unknown) if unknown else None
 
 
 def _compare(image, addr, code, relocs, obj):
@@ -930,9 +963,12 @@ def _compare(image, addr, code, relocs, obj):
                         # constant data (a string): the game's bytes there must be ours
                         data = obj.content(sym["section"])[sym["value"] + mine:]
                         end = data.find(b"\0")
-                        data = data[:end + 1] if 0 <= end < 256 else data[:16]
-                        if image.bytes(loaded[1], len(data)) != data:
-                            out.append((off, "diff", f"constant data of this file differs from the game's at {loaded[1]:08X}"))
+                        base = sym["value"] + mine
+                        near = [o for o in obj.relocs.get(sym["section"], {}) if base <= o < base + 16]
+                        data = data[:16] if near else data[:end + 1] if 0 <= end < 256 else data[:16]
+                        bad = constant_words(image, loaded[1], obj, sym["section"], base, data)
+                        if bad:
+                            out.append((off, bad[0], f"constant data of this file differs from the game's at {loaded[1]:08X} ({bad[1]})"))
                 elif where is None:
                     out.append((off, "open", f"address of {name}: the game's is {loaded[1]:08X}"))
                 elif (where[1] + mine) & 0xFFFFFFFF != loaded[1]:
@@ -958,8 +994,9 @@ def _compare(image, addr, code, relocs, obj):
             elif sym["section"] and 0 < sym["section"] < len(obj.sections) and obj.content(sym["section"]) and image.name == "code.bin":
                 # data of this object (a string, a constant): the game's bytes there must be the same
                 data = obj.content(sym["section"])[sym["value"] + mine:][:16]
-                if image.bytes(theirs, len(data)) != data:
-                    out.append((off, "diff", f"data of {name} differs from the game's at {theirs:08X}"))
+                bad = constant_words(image, theirs, obj, sym["section"], sym["value"] + mine, data)
+                if bad:
+                    out.append((off, bad[0], f"data of {name} differs from the game's at {theirs:08X} ({bad[1]})"))
             else:
                 out.append((off, "open", f"address of {name}: the game's is {theirs:08X}"))
         else:
@@ -975,11 +1012,9 @@ def inserted_starts(module):
     written by tools/g6/remap.py where a matched function holds and a function of its own follows)."""
     if not _INSERTED:
         _INSERTED[None] = {}
-        path = config.ROOT / "config" / config.VERSION / "inserted_starts.txt"
-        if path.exists():
-            for line in path.read_text().splitlines()[1:]:
-                m, _, a = line.partition(",")
-                _INSERTED[None].setdefault(m, []).append(int(a, 16))
+        for line in (tablestore.text(config.ROOT / "config" / config.VERSION / "inserted_starts.txt") or "").splitlines()[1:]:
+            m, _, a = line.partition(",")
+            _INSERTED[None].setdefault(m, []).append(int(a, 16))
     return _INSERTED[None].get(module, [])
 
 
@@ -1397,43 +1432,76 @@ def header_epoch(now=None, tree_of=None):
 # candidate. judge_stamp() hashes this whole file anyway (the check cache must be exact); slower caches that
 # key on judge_stamp_parts() without "match.py" (tools/g6/sweep.py pool_keys) rely on the epoch instead.
 JUDGE_EPOCH = 1
+# g6t1322: the same holds for the other files of the judge's code, and for the tables that were read but in no stamp before:
+# sweep.tool_key leaves both out (one more name in it re-judges the whole pool once, and again with every change of it: imports.csv
+# and functions.csv change several times a day), bestrejudge leaves out the code and the function table (it has stale_spans()).
+EPOCH_CODE = ("functable.py", "tablestore.py", "cro.py", "importmap.py")
+EPOCH_DATA = ("classgraph.json", "inserted_starts.txt", "imports.csv", "honest_vtable_ratchet.txt", "functions")
+TOOLS = Path(__file__).resolve().parent
+CODE = tuple(TOOLS / n for n in ("match.py", "honest.py", "config.py", "functable.py", "tablestore.py", "cro.py", "g6/importmap.py"))
 
 
-def judge_stamp_parts():
-    """[(name, bytes)] of everything the judge reads besides the candidate: the judge's own files, config, the
-    symbol files ("symbols"), removed_inline bodies and the destructors' names. judge_stamp hashes them all."""
-    tools = Path(__file__).resolve().parent
+def _data_parts(now):
+    version = config.ROOT / "config" / config.VERSION
     out = []
-    for f in (tools / "match.py", tools / "honest.py", tools / "config.py",
-              config.CONFIG / "flagsets.txt", config.CONFIG / "honest_allow.txt", config.ROOT / "project.toml",
-              config.CONFIG / "vtables.csv", config.ROOT / "config" / config.VERSION / "map.csv",
-              config.ROOT / "config" / config.VERSION / "datamap.csv",
-              config.ROOT / "config" / config.VERSION / "stubs.csv"):
-        out.append((f.name, f.read_bytes() if f.exists() else b"-"))
-    out.append(("symbols", symbols_bytes()))
-    rm = b"".join(f.read_bytes() for f in sorted((config.ROOT / "src").glob("*/removed/*.cpp")))  # g6t294: removed_inline()
-    path = config.CONFIG / "functions.csv"
-    dt = []
-    if path.exists():                       # the destructors' names (destructor_address)
-        import csv
-        with open(path, encoding="utf-8", newline="") as f:
-            for r in csv.DictReader(f):
-                if r["method"].startswith("~"):
-                    dt.append(f"{r['module']}:{r['start']}:{r['class']}|")
-    out.append(("removed", rm))
-    out.append(("dtors", "".join(dt).encode()))
+    for f in (config.CONFIG / "flagsets.txt", config.CONFIG / "honest_allow.txt", config.ROOT / "project.toml",
+              config.CONFIG / "vtables.csv", version / "map.csv", version / "datamap.csv", version / "stubs.csv",
+              version / "inserted_starts.txt", version / "imports.csv",
+              config.CONFIG.parent / "g6" / "classgraph.json", config.CONFIG.parent / "g6" / "honest_vtable_ratchet.txt"):
+        b = tablestore.data(f, now)
+        out.append((f.name, b"-" if b is None else b))
+    out.append(("symbols", symbols_bytes(now)))
+    out.append(("removed", b"".join(tablestore.data(f, now) or b"" for f in removed_files(now=now))))     # g6t294: removed_inline()
+    table = functable.inputs(now)
+    out += [("functions", b or b"") for _, b in table[:2]]          # functions.csv, merges.txt
+    out.append(("functions", b"".join(n.encode() + b"\0" + (b or b"") for n, b in table[2:])))
     return out
 
 
+def judge_stamp_parts():
+    """[(name, bytes)] of everything the judge reads besides the candidate, as on the disk now: the judge's own files, config, the
+    symbol files ("symbols"), removed_inline bodies, the function table and the destructors' names. for the slow caches; the
+    names they skip: EPOCH_CODE, EPOCH_DATA."""
+    return [(f.name, tablestore.data(f, now=True) or b"-") for f in CODE] + _data_parts(True) + [("dtors", functable.destructors())]
+
+
 def judge_stamp():
+    """a hash of everything the judge reads besides the candidate, as THIS process has it: the bytes its tables are made of
+    (tablestore.data; the destructors' names are functions.csv's) and the code it runs. when the code in memory is not surely
+    the files' (edited since the process started) it is a stamp of this process alone, and no result is kept (keepable)."""
     global _stamp
     if _stamp is None:
         import hashlib
-        h = hashlib.sha1()
-        for _, b in judge_stamp_parts():
-            h.update(b)
-        _stamp = h.hexdigest()
+        sys.path.insert(0, str(TOOLS / "g6"))
+        import cro          # noqa: F401    the judge imports both at their first use: now, before their files are hashed
+        import importmap    # noqa: F401
+        code = tablestore.code_hash([*CODE, config.ROOT / "project.toml"])
+        if code is None or tablestore.mixed() or not functable.maps_ours(config.VERSION):
+            _stamp = f"unstable-{os.getpid()}-{os.urandom(8).hex()}"
+        else:
+            h = hashlib.sha1(code.encode())
+            # honest.py opens its tables itself: what it read before this moment is read again (then keepable() watches the files)
+            honest._vtables = honest._points = honest._allow = honest._flagsets = None
+            for name, b in _data_parts(False):
+                h.update(f"{name}|{tablestore.digest(b)}|".encode())
+            _stamp = h.hexdigest()
     return _stamp
+
+
+def keepable():
+    """False when a result of this process may not belong to its stamp: the stamp is of this process alone, a tool wrote tables
+    and read them again (tablestore.forget), or a file that is read by the reader's own open() (honest.py; objcache compiles
+    the removed bodies) was touched since the stamp's bytes were read."""
+    return not judge_stamp().startswith("unstable") and not tablestore.mixed() and tablestore.same(
+        [config.CONFIG / "vtables.csv", config.CONFIG / "honest_allow.txt", config.CONFIG / "flagsets.txt",
+         config.CONFIG.parent / "g6" / "honest_vtable_ratchet.txt", *removed_files()])
+
+
+def forget_headers():
+    """the headers' hashes are remembered for the run: before a result is kept they are read again (one edited in this tree while
+    the source compiled, not only one a merge changed)."""
+    _header_keys.clear()
+    _found_includes.clear()
 
 
 _found_includes = {}
@@ -1503,11 +1571,13 @@ def cache_key(source, items, cc, flags, lint, text=None):
         h.update(header_key(path, (), extra).encode())
     else:
         h.update(text_key(text, os.path.dirname(path), extra).encode())
-    table = functable.table()
+    for prog in sorted({w.rpartition(":")[0] or "code.bin" for w, _ in items}):    # the headers of the removed bodies
+        for f in removed_files(prog[:-4] if prog.endswith(".cro") else prog):
+            h.update(header_key(os.path.normcase(str(f)), ("<removed>",)).encode())
     for where, sym in items:
         module, _, addr = where.rpartition(":")
         try:
-            entry = table.get(module or "code.bin", {}).get(int(addr, 16))
+            entry = functable.one(module or "code.bin", int(addr, 16))
         except ValueError:
             entry = None
         h.update(f"{where}|{sym}|{entry!r}|".encode())
@@ -1532,8 +1602,19 @@ def cache_db():
     if _db is None:
         import sqlite3
         config.BUILD.mkdir(parents=True, exist_ok=True)
+        # g6t1483: with no checkpoint on close every process copies the WHOLE log into the database at its first commit,
+        # and the log only grows (35 MB: 33 MB written per put). Fold it while it is short.
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "g6"))
+        import checkcache_trim
+        checkcache_trim.fold(str(config.BUILD / "check_cache.sqlite"), 2, 0)
         _db = sqlite3.connect(str(config.BUILD / "check_cache.sqlite"), timeout=60)
         _db.execute("PRAGMA journal_mode=WAL")
+        # g6t1377: a cache. Every process of a judge run (13 a second on a busy day) synced the log, copied it into the file, synced
+        # that and removed the log when it closed: 30 forced journal commits a second. Now the log stays and is copied back every
+        # 1000 pages; WAL + NORMAL stays whole after a crash or power cut (only the last results may be missing, they are judged again)
+        _db.execute("PRAGMA synchronous=NORMAL")
+        if hasattr(sqlite3, "SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE"):
+            _db.setconfig(sqlite3.SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, True)
         _db.execute("CREATE TABLE IF NOT EXISTS kept (key TEXT PRIMARY KEY, value TEXT)")
     return _db
 
@@ -1549,6 +1630,8 @@ def cache_get(key):
 
 def cache_put(key, results, hacks):
     import json
+    if not keepable():
+        return
     db = cache_db()
     db.execute("INSERT OR REPLACE INTO kept VALUES (?, ?)", (key, json.dumps({"results": results, "hacks": hacks})))
     db.commit()
@@ -1568,6 +1651,7 @@ def check_many(source, items, cc=None, flags=None, lint=True):
     results = check_many_compiled(source, items, cc, flags, lint)
     # a source or header edited while it compiled: the result belongs to another key, never keep it (g6t172: 13
     # stale 'error' results kept for good under the key of the text before the edit failed or2 gates cold)
+    forget_headers()
     if cache_key(source, items, cc, flags, lint) == key:
         cache_put(key, results, last_hacks)
     return results
@@ -1585,6 +1669,8 @@ def cache_put_many(rows):
     """[(key, results, tricks)] kept in one transaction."""
     import json
     import sqlite3
+    if not keepable():
+        return
     db = cache_db()
     data = [(k, json.dumps({"results": r, "hacks": h})) for k, r, h in rows]
     for attempt in range(3):    # g6t288: a busy shared cache (other sessions' judges) must not kill a finished batch
@@ -1634,6 +1720,9 @@ def check_parallel(jobs, cc=None, flags=None, lint=True, workers=None):
         with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
             for n, result in zip(todo, pool.map(_check_job, prepared, chunksize=1)):
                 out[n] = result
+        if ctx is None:     # workers that are no forks read the tables themselves: perhaps not the bytes of this stamp
+            return out
+    forget_headers()
     cache_put_many([(job[5], out[n][0], out[n][1]) for n, job, k2 in
                     ((n, job, cache_key(job[0], job[1], cc_, flags_, lint, jobs[n][2] if len(jobs[n]) > 2 else None))
                      for n, job in zip(todo, prepared)) if k2 == job[5]])   # a source edited while it compiled is not kept
@@ -1734,13 +1823,13 @@ def _cache_key():
 
 
 def unit_functions(unit):
-    """[(module, start)] of every function of a claim.py unit NAME@FIRST (queues/units.tsv: first..last)."""
+    """[(module, start)] of every function of a unit NAME@FIRST (queues/units.tsv: first..last)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent / "g6"))
-    import claim
+    import queues
     name, _, first = unit.partition("@")
-    rows = [r for r in claim.units() if r["unit"] == unit or (r["unit"].partition("@")[0] == name and not first)]
+    rows = [r for r in queues.units() if r["unit"] == unit or (r["unit"].partition("@")[0] == name and not first)]
     if not rows:
-        known = sorted({r["unit"] for r in claim.units() if r["unit"].partition("@")[0] == name})
+        known = sorted({r["unit"] for r in queues.units() if r["unit"].partition("@")[0] == name})
         raise SystemExit(f"{unit}: not a unit of queues/units.tsv" + (f" (units of {name}: {', '.join(known[:8])})" if known else ""))
     out = []
     for r in rows:
@@ -1931,6 +2020,8 @@ def missing_markers(source, items, results):
 def _table(source):
     """(child of check_file) one version's results of every marker of a source, as json."""
     import json
+    tablestore.ONE_CHECK = True
+    functable.keep_map(config.VERSION)
     items = [(canon_where(w), y) for w, y in markers(source) if y]
     (results, tricks), = check_parallel([(Path(source), items)], workers=1)
     got = {"items": items, "results": results, "tricks": tricks, "missing": missing_markers(source, items, results)}
@@ -1938,6 +2029,7 @@ def _table(source):
         sys.path.insert(0, str(Path(__file__).resolve().parent / "g6"))
         import aligned
         got["aligned"] = aligned.of_items(source, items)
+        got["al_v"] = aligned.VERSION       # g6t2874: numbers of two versions are never compared
         got["mlen"] = list(aligned.LENS)
     print(json.dumps(got))
 
@@ -2027,7 +2119,7 @@ def main():
     s = sub.add_parser("show")
     s.add_argument("where", nargs="?")
     s.add_argument("words", nargs="?", type=int)
-    s.add_argument("--unit", help="every function of a claim.py unit (DllField@0002DCA8): one process, cached file")
+    s.add_argument("--unit", help="every function of a unit of queues.py (DllField@0002DCA8): one process, cached file")
     s.add_argument("--addrs", nargs="+", metavar="WHERE", help="these functions: one process, cached file")
     s.add_argument("--again", action="store_true", help="print a function this worktree showed already (default: one line)")
     for name in ("check", "sweep"):

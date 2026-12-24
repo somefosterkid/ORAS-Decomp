@@ -229,7 +229,7 @@ def ascan(d, th, tol, frac, shard):
             lo = bisect.bisect_left(sizes, int(n * (1 - tol)))
             hi = bisect.bisect_right(sizes, int(n * (1 + tol)) + 1)
             for gn, w in rows[lo:hi]:
-                al = aligned.distance(w, code, False)
+                al = aligned.distance(w, code, False, None)
                 kal = best[w]['aligned']
                 if al < 0 or al > max(1, int(gn * frac)) or (kal.isdigit() and al >= int(kal)):
                     continue

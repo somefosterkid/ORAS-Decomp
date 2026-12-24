@@ -30,3 +30,10 @@ def test_greedy_aligned_first(tmp_path):
     finally:
         combine.judge_al = old
     assert out["f"][3] == "y+x" and out["f"][0] == (1, 3, 20), out
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

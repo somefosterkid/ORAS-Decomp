@@ -39,3 +39,10 @@ def test_big_fast():
     t = time.time()
     assert aligned.lines_distance(a, b) <= 300
     assert time.time() - t < 2
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

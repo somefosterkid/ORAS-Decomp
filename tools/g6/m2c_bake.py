@@ -207,7 +207,7 @@ def _jump_tables(img, data, start, end, base):
             if b[1] == "cmp" and b[2].startswith(m.group(1) + ", #"):
                 n = int(b[2].split("#")[1], 0) + (1 if mn == "ldrls" else 0)
                 break
-            if re.fullmatch(r"b(l|x|lx)?(eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)?", b[1]) or b[1] in ("pop", "ldm", "ldmia") or b[2].startswith(m.group(1) + ","):
+            if re.fullmatch(r"b(l|x|lx)?(eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)?", b[1]) or b[1] in ("pop", "ldm", "ldmia") or (b[2].startswith(m.group(1) + ",") and not b[1].startswith("str")):   # g6t1673: a store of the index does not redefine it
                 break           # a branch or a redefinition of the index register ends the search
         if not n or n > 512 or a + 8 + 4 * n > end:
             continue

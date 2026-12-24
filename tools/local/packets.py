@@ -377,10 +377,10 @@ def main():
     p.add_argument("--list", help="a file of <where>, one a line: these functions instead of a sample")
     p.add_argument("--decompiler", action="store_true",
                    help="add a decompiler's C (Hex-Rays, else Ghidra, with the project's types): off by default, "
-                        "two A/B batches of 2026-11-12 found it no help to Haiku on small functions")
+                        "two A/B batches of 2026-11-12 found it no help to the drafter on small functions")
     p.add_argument("--m2c", action="store_true",
                    help="add m2c's C (local/m2cref.py) to each function: off by default, an A/B batch of "
-                        "2026-11-12 found it no help to Haiku and two forced sources where it was given")
+                        "2026-11-12 found it no help to the drafter and two forced sources where it was given")
     p.add_argument("--ready", action="store_true",
                    help="only functions of classes that are ready: built on a header a person wrote (theirs or a base's)")
     a = p.parse_args()

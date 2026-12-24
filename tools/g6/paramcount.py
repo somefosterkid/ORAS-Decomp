@@ -391,13 +391,15 @@ def from_code(skip):
                 passon[(mod, s)] = [(t, u) for t, u in pend_l if u]
     # g6t185: a CRO import stub only jumps to its target (code.bin or another module): its calls are the target's
     # calls, so every stub of a target and the target pool their call sites (all modules) and share one count
-    stubs, bytgt = {}, collections.defaultdict(list)
+    stubs, bytgt, tmain = {}, collections.defaultdict(list), {}
     for r in csv.DictReader(open(CFG / "imports.csv")):
         try:
             s, t = (r["module"], int(r["stub"], 16)), (r["tmodule"], int(r["target"], 16))
         except ValueError:
             continue
         stubs[s] = t
+        if r["main"]:       # g6t1544: a target inside a function has no functions.csv row; r2m kept its Rev 2 address
+            tmain[t] = int(r["main"], 16)
         bytgt[t].append(s)
     # g6t1077: a parameter the function only passes on (straight into a call or a tail branch) is read by that callee:
     # add the callee's use (through import stubs) for the registers still undefined there; 3 rounds = 3 levels deep
@@ -459,7 +461,7 @@ def from_code(skip):
             continue
         if k in stubs:
             t = stubs[k]
-            out[kk]["stub"] = "%s:%X" % (t[0], r2m.get(t, t[1]))
+            out[kk]["stub"] = "%s:%X" % (t[0], tmain.get(t, r2m.get(t, t[1])))
             nstub += 1
     print("paramcount: code evidence %d functions (%d with call sites, %d import stubs pooled with their target), %.1f s" % (
         len(out), sum(1 for v in out.values() if v["src"] == "call"), nstub, time.time() - t0), flush=True)
@@ -543,6 +545,9 @@ def main():
         print("paramcount: stack words vs matched heads (5+ params or stk evidence): agree %d, differ %d" % (hit, miss), flush=True)
         print("paramcount: %d matched heads whose game call sites set a different register count" % nconf, flush=True)
         spill_follow(out, set(m))
+    sys.path.insert(0, str(ROOT / "tools" / "g6"))
+    import sigcheck
+    print("paramcount: %d entries take sigcheck.tsv's checked words" % sigcheck.patch(out), flush=True)
     c = collections.Counter(v["src"] for v in out.values())
     print("paramcount: %d functions %s, %.1f s" % (len(out), dict(c), time.time() - t0))
     if "--write" in sys.argv:

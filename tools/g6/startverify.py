@@ -14,9 +14,6 @@ REAL = ((call or ptr or btail from outside the parent) and (prev or push)) or (p
 rejected); THUMB starts need call/ptr evidence in both games and a Thumb push. --apply tags REAL lines with
 "# scope g6t893 <evidence>" so scope.py (starts_overlay) cuts the rows. Rejected lines are left alone.
 """
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import argparse, collections, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -24,12 +21,26 @@ sys.path.insert(0, str(HERE.parent)); sys.path.insert(0, str(HERE))
 import config, fnmerge, tailscan, functable  # noqa
 
 
+def early_push(words):
+    """g6t1610: the first words are a condition test and conditional returns, then a push that saves lr (armcc's early exit in
+    front of the prologue); any unconditional branch or return before the push ends it."""
+    ret = False
+    for w in words:
+        if fnmerge.is_push(w) and w & 0x4000:
+            return ret
+        if fnmerge.is_end(w):
+            return False
+        if (w & 0x0FFFFFFF) == 0x012FFF1E and w >> 28 != 0xE:      # bx<cond> lr
+            ret = True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--recheck", action="store_true", help="g6t992: also judge lines tagged scope g6t893; --apply then "
                     "only strips the tag from the ones now rejected (tags nothing new)")
-    ap.add_argument("--out", default=f"{_G6_ROOT}/wt-g6t893/scratch/startverify.tsv")
+    ap.add_argument("--out", default="/dev/shm/startverify.tsv")
     a = ap.parse_args()
     import cro
     lines = collections.defaultdict(list)       # module -> [(line index, addr, thumb, note)]
@@ -68,9 +79,9 @@ def main():
             flow = tailscan.ModFlow(im, None if mod == "code.bin" or mod not in crom else crom[mod].internal())
             fr = [ (int(r["start"], 16), int(r["end"], 16)) for r in []]
             for i, at, thumb, note in items:
-                if any(a0 < at < a1 for a0, a1 in mrows.get(mod, ())):
-                    ev.setdefault((mod, at), {})[g] = {"matched-parent"}
-                    continue
+                # g6t1610: a start inside a MATCHED functions.csv row is judged like any other. The match was made on the row cut here
+                # (functable.table), so the matched source ends before this address: the csv row is too long, not the source.
+                minside = any(a0 < at < a1 for a0, a1 in mrows.get(mod, ()))
                 try:
                     s = im.translate(at)
                 except Exception:
@@ -85,7 +96,9 @@ def main():
                 if k in flow.ptr:
                     e.add("ptr")
                 par = [(ps, pe) for ps, pe in rowsof.get(mod, ()) if ps <= s < pe]
-                if par and any(not (par[0][0] <= flow.base + 4 * j < par[0][1]) for j in flow.b.get(k, ())):
+                hi = s if minside else (par[0][1] if par else s)     # g6t1610: a b from the matched function itself is a tail call
+                if par and any(not (par[0][0] <= flow.base + 4 * j < hi) and not (minside and s <= flow.base + 4 * j < par[0][1])
+                               for j in flow.b.get(k, ())):
                     e.add("btail")
                 w = flow.words[k]
                 if thumb:
@@ -94,12 +107,16 @@ def main():
                 else:
                     if fnmerge.is_push(w) or fnmerge.is_push(flow.words[k + 1] if k + 1 < len(flow.words) else 0):
                         e.add("push")
+                    if minside and early_push(flow.words[k:k + 12]):    # g6t1610: cmp; bxne lr; push
+                        e.add("epush")
                     if fnmerge.fragment_shape(flow.words[k:k + 64], s):
                         e.add("frag")
                     if k and (fnmerge.is_end(flow.words[k - 1]) or flow.data.get(k - 1) or flow.words[k - 1] in (0, 0xE1A00000)):
                         e.add("prev")
                     elif k and (k - 1) in flow.ptr:
                         e.add("prev")
+                if minside:
+                    e.add("mparent")
                 ev.setdefault((mod, at), {})[g] = e
     out = []
     stat = collections.Counter()
@@ -116,7 +133,7 @@ def main():
                     if thumb:
                         good = ("call" in e or "ptr" in e) and "push" in e
                     else:
-                        good = bool(("call" in e or "ptr" in e or "btail" in e) and ("prev" in e or "push" in e)) or ("prev" in e and "push" in e)
+                        good = bool(("call" in e or "ptr" in e or "btail" in e) and ("prev" in e or "push" in e)) or ("prev" in e and "push" in e) or ("prev" in e and "epush" in e)
 
                     ok &= good
                     why.append(g[:2] + ":" + ",".join(sorted(e)))
@@ -146,4 +163,5 @@ def main():
                 path.write_text("\n".join(txt) + "\n", encoding="utf-8")
 
 
-main()
+if __name__ == "__main__":
+    main()

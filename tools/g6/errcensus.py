@@ -22,7 +22,7 @@ def main():
     lim = int(a[a.index('--limit') + 1]) if '--limit' in a else None
     out = a[a.index('--out') + 1] if '--out' in a else f'{_G6_ROOT}/cache/sweep/errcensus.tsv'
     rows = [r for r in csv.DictReader(open(f'{_G6_ROOT}/cache/sweep/best.tsv', newline=''), delimiter='\t') if r['status'] == 'error']
-    if '--work' in a:   # g6t922: game + nw rows only (owner scope rule 12-18)
+    if '--work' in a:   # g6t922: game + nw rows only (project scope rule 12-18)
         import workscope
         rows = [r for r in rows if workscope.in_work_scope(r['where'])]
     rows = rows[:lim] if lim else rows

@@ -1,7 +1,4 @@
 """g6t926: sdk_surface (SDK edge census, generated prototype headers) and ret2check (no u64 for callees that never set r1)."""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import csv, importlib.util, struct, sys, tempfile, unittest
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -89,7 +86,7 @@ class Surface(unittest.TestCase):
 
     def test_header_roundtrip(self):
         import protos
-        with tempfile.TemporaryDirectory(dir=f"{_G6_ROOT}/tmp") as d:
+        with tempfile.TemporaryDirectory() as d:
             d = Path(d); (d / "include" / "proto").mkdir(parents=True)
             names = d / "names.tsv"
             names.write_text("rev2\tmain\tname\tfamily\tproto\theader\tdoes\taction\tevidence\n"

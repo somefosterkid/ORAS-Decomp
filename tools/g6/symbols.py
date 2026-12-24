@@ -176,6 +176,8 @@ def main():
             a[1] = mp.group(1)
             flags.add("--vtable")
             print(f"{a[1]}+8: the address is the first slot; stored as {a[1]} at first slot - 8")
+        if a[1].startswith("__aeabi_"):      # g6t2246 (g6t2147): a runtime helper is extern "C" without saying so
+            flags.add("--c")
         if not a[1].startswith("_Z") and "--c" not in flags:   # g6t934: --c = an extern "C" name (runtime helpers such as __aeabi_memcpy4): stored as given
             import mangle
             if "--data" in flags:       # g6w230: a data symbol is not a function: no parameter list

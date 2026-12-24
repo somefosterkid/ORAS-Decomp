@@ -23,7 +23,7 @@ so pool words rarely look like code):
 Tags are cached per function table + image ($G6_CACHE/shapetag_*.pkl); the matched filter is
 applied after the cache. Writes $G6_ROOT/queues/shape_<class>.tsv (where, rev2, body, tags) and
 shape_all.tsv (one row per tagged function); tagged() gives {(module, v1.4 start): tags} of
-the SKIP classes to shares.py / claim.py nextshare, which skip them (ldrd is listed, not skipped).
+the SKIP classes, the shapes no ordinary source gives (ldrd is listed, not skipped).
 """
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
@@ -252,8 +252,7 @@ def tagged(skip=SKIP):
 
 
 def read_queues(qdir=QUEUES, skip=SKIP):
-    """{(module, v1.4 start): tags} with a tag in skip, from the shape_all.tsv a run wrote
-    (claim.py: no image reads)."""
+    """{(module, v1.4 start): tags} with a tag in skip, from the shape_all.tsv a run wrote (no image reads)."""
     p = Path(qdir) / "shape_all.tsv"
     out = {}
     if p.exists():

@@ -37,7 +37,7 @@ CONSTANT = "gfl2/renderingengine/scenegraph/UnitConstant.h"
 
 
 def demangle(names):
-    exe = shutil.which("llvm-cxxfilt") or r"C:\Program Files\LLVM\bin\llvm-cxxfilt.exe"
+    exe = shutil.which("llvm-cxxfilt") or "llvm-cxxfilt"
     names = sorted(names)
     r = subprocess.run([exe], input="\n".join(names) + "\n", capture_output=True, text=True)
     return dict(zip(names, r.stdout.split("\n")))

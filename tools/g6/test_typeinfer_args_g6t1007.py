@@ -33,3 +33,10 @@ def test_callee_saved_float_store_is_not_a_param():
 
 def test_int_params_still_seen():
     assert A('str r1, [r0]', 'str r3, [r0, #4]', 'bx lr') == (3, 0)
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

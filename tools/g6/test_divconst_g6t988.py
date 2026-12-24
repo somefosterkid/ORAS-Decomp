@@ -35,3 +35,10 @@ def test_honest_placeholder():
     assert "placeholder" in r('void f() { u32 *p = (u32 *)""; }')
     assert "placeholder" in r('void f() { g((Unk_Words<4> *)""); }')
     assert "placeholder" not in r('void f() { const char *p = (const char *)"x"; g("abc"); }')
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

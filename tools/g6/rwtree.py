@@ -167,7 +167,7 @@ def score_file(p):
             lcode, n = aligned.linked(image, addr, code, relocs, thumb)
             ml = [norm(t) for _, t, _ in farclass.items(match.disasm(lcode, addr, thumb), addr, thumb)]
             g = [x for x, _ in gl]
-            al = aligned.distance(w, lcode, thumb)
+            al = aligned.distance(w, lcode, thumb, relocs)
             # words: positional when the counts agree, else the aligned count (lower bound)
             wd = sum(1 for a, b in zip(g, ml) if a != b) if len(g) == len(ml) else -1
             units = al * 1000 + (wd if wd >= 0 else 999)
@@ -240,7 +240,7 @@ def draft_text(w, f, sym, st, verbose=False):
             ccode, crel, cth = o.body(o.function(name, '%08X' % gm))
             caddr = image.translate(gm)
             lc, _ = aligned.linked(image, caddr, ccode, crel, cth)
-            al = aligned.distance(wh, lc, cth)
+            al = aligned.distance(wh, lc, cth, crel)
             if verbose: print('   callee', wh, name[:60], 'our insns', len(ccode) // 4, 'aligned', al)
             if 0 <= al <= len(ccode) // 8: marks.append('//! %s %s\n' % (wh, name))
     except Exception as e:

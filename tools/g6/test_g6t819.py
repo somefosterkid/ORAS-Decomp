@@ -1,8 +1,5 @@
 """g6t819: ownerclass resolves a pointer parameter's touched offsets to members of its owning class (pad splits are
 layout-neutral), refuses incompatible members, and the evidence vote needs one class"""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import importlib.util, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -20,10 +17,12 @@ SUB = ('#ifndef Y\n#define Y\nclass Unk_T_vtable_3 {\npublic:\n    virtual void 
 
 def _mod():
     oc = _load()
-    d = Path(tempfile.mkdtemp(prefix="t819_", dir=f"{_G6_ROOT}/tmp" if Path(f"{_G6_ROOT}/tmp").is_dir() else None))
+    d = Path(tempfile.mkdtemp(prefix="t819_"))
     (d / "include" / "T").mkdir(parents=True)
     (d / "include" / "T" / "Unk_T_vtable_2.h").write_text(CLS)
     (d / "include" / "T" / "Unk_T_vtable_3.h").write_text(SUB)
+    (d / "config" / "as-rev2").mkdir(parents=True)     # g6t833: vkey translates main -> Rev 2 starts through it
+    (d / "config" / "as-rev2" / "functions.csv").write_text("module,start,main\n")
     oc.ROOT = d; oc._HDR = None; oc.TEXT.clear(); oc._J.clear()
     return oc
 
@@ -116,3 +115,10 @@ def test_ptrcascade_local_copy():
     src = 'extern "C" void sub_X_00000030(s32 arg0, s32 arg1) {\n    s32 arg0_c5 = arg0;\n    sub_X_00000010(arg0_c5, 1);\n}\n'
     t, what, casc, hed = pc.repair(src, "sub_X_00000010", 0)
     assert "sub_X_00000030(void *arg0, s32 arg1)" in t and "void *arg0_c5 = arg0;" in t and casc == [("sub_X_00000030", 0)]
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

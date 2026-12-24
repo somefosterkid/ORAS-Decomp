@@ -66,7 +66,7 @@ def main():
     rows = sorted(set(lines + [line]), key=lambda l: (l.split("#")[0].split() or ["", "0"])[1])
     file_of(module).write_text("".join(l + "\n" for l in rows), encoding="utf-8")
     funcs = None
-    functable._table2 = None
+    functable.reload()
     entry = functable.table()[module]
     print(f"{module}:{at:08X} added to {file_of(module).relative_to(config.ROOT)}: "
           f"{holder:08X} now ends at {entry[holder][0]:08X} ({entry[holder][1]} B of code), "

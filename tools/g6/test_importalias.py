@@ -36,3 +36,10 @@ def test_host_names():
 def test_table_current():
     for g in ia.GAMES:
         assert ia.table_path(g).read_text() == ia.render(g)
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

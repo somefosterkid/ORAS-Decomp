@@ -56,7 +56,7 @@ def find_root():
     found = next((f for f in (here, *here.parents) if (f / "project.toml").exists()), None)
     if (mine / "project.toml").exists() and found != mine:
         # g6t542: a tool run from a worktree (or from the main tree) must read AND write its own checkout, never the
-        # tree of the shell's cwd: ladder agents left config/*/matched.csv, symbols.d/* and include/* edits in .
+        # tree of the shell's cwd (edits landed in the wrong checkout)
         if found is not None:
             print("config: cwd project %s differs from the tools' checkout %s: using the tools' checkout (set MATCH_PROJECT to override)"
                   % (found, mine), file=sys.stderr)
@@ -100,7 +100,7 @@ def own(library):
 
 
 # compilers: decomp.me's set (toolchain/armcc/<version>/<build>/bin/armcc.exe), and nothing
-# else (the owner, 2026-11-12: no compiler that came with a console's SDK)
+# else (no compiler that came with a console's SDK)
 ARMCC_SET = TOOLCHAIN / "armcc"
 
 # the compiler and options that give the game's bytes: project.toml's [compiler], found by
@@ -133,6 +133,8 @@ def flagset_of(source):
     with open(path, "rb") as f:
         m = _FLAGS_LINE.search(f.read(1024))
     name = m.group(1).decode() if m else None
+    if name == "default" and name not in FLAGSETS:     # g6t1187: "//@flags: default" says what no line says
+        name = None
     if name is not None and name not in FLAGSETS:
         raise SystemExit(f"{source}: //@flags: {name} is not a [flagsets] entry of project.toml ({', '.join(FLAGSETS) or 'none'})")
     _flagset_seen[path] = (stamp, name)

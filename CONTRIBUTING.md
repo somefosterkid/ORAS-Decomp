@@ -38,7 +38,7 @@ The pipeline keeps caches, logs and per-agent worktrees next to the checkout, in
     WORKSPACE/                 $G6_ROOT
       oras/                    this repository (clone it under that name; $G6_REPO)
       cache/  tmp/  logs/      written by the tools (best.tsv lives in cache/sweep/)
-      queues/  farm/           claim database and permuter state (created by the tools that use them)
+      queues/  farm/           unit lists and permuter state (created by the tools that use them)
       work/wibo                the wibo binary (or set WIBO)
       reports/                 per-task reports and lessons
       wt-ID/                   one git worktree per agent or task (tools/g6/wt_new.sh ID)
@@ -60,6 +60,42 @@ row table (cache/sweep/best.tsv) are described in docs/agent_quickstart.md; why 
 them is in docs/playbook/ (python3 tools/g6/playbook.py WHERE). The tool tests (tools/g6/test_*.py) use
 synthetic data only; most other tools need your dump and the compiler.
 
+## One function, from start to pull request
+
+1. Make a worktree: bash tools/g6/wt_new.sh ID (ID: any short name), then cd to wt-ID and export G6_AGENT=ID.
+2. Look at the function with fm_show.py (left the game, right the draft); python3 tools/g6/playbook.py WHERE
+   names the likely cause of the difference.
+3. Write the C++ in a file that starts with the line "//! WHERE MANGLED_SYMBOL" and judge it with hand_judge.py.
+   A draft that is closer than the kept one and passes the guards is kept.
+4. Put a matching function into src/MODULE/ and its class into include/MODULE/.
+5. Run the quick gate and commit.
+6. Push the branch to your fork and open a pull request against main. Say which functions match and in which games.
+
+The commands of steps 2, 3 and 5 are under "Checking your work"; docs/agent_quickstart.md has them in more detail.
+
+## Searching on many functions
+
+The searches change the kept drafts (cache/sweep/best.tsv) step by step, compile every change and keep what comes
+closer to the game. Put one WHERE per line in a file, pack it and run the search:
+
+    python3 -I tools/g6/structsearch.py pack OUT.json --rows LIST.txt
+    nice -n 19 python3 -I tools/g6/structsearch.py run OUT.json OUTDIR --jobs 4
+
+A third subcommand of the same tool then judges the results in OUTDIR and keeps the closer drafts (--help lists it).
+
+- structsearch.py: the structure of the source (blocks, conditions, statement order); run --front N lets the first
+  place where draft and game part lead the search (frontsearch.py).
+- wordsearch.py: every instruction is in its place, only registers differ.
+- lookahead.py: temporaries moved to where they are used.
+- hunkmix.py: the best mixture of several drafts of one function.
+
+Try a small list first, and keep --jobs at or below the number that python3 -I tools/g6/poolsize.py 400 prints.
+
+## Tests
+
+- One test: python3 -I tools/g6/test_NAME.py. The tests a change needs are part of the quick gate.
+- A change of a tool comes with a test, on synthetic data, never with bytes of the game.
+
 ## Rules for code
 
 - Honest matches only: no inline asm, no #pragma tricks, no raw .word emission; tools/honest.py must stay clean.
@@ -73,8 +109,7 @@ synthetic data only; most other tools need your dump and the compiler.
 
 ## Using the agent types
 
-.claude/agents/ holds three agent types for Claude Code (project-level, picked up automatically when you run
-Claude Code in this repository): g6-worker (writes matching C++ for the functions its task names),
+.claude/agents/ holds three agent types for coding agents that read that folder: g6-worker (writes matching C++ for the functions its task names),
 g6-tool (builds or fixes one pipeline tool) and g6-reviewer (read-only review of a branch). Give each an id
 and one task; the agent makes its own worktree with tools/g6/wt_new.sh ID, works there, runs the quick gate
 and merges with tools/g6/merge.sh. Their tool lists are deliberately minimal (Bash only).

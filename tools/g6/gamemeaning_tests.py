@@ -1,7 +1,4 @@
 """g6t556: gamemeaning.verdict cases: python3 -I tools/g6/gamemeaning_tests.py (prints FAIL lines, exit 1 on any)"""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import os
 import sys
 from pathlib import Path
@@ -101,7 +98,8 @@ if gm.dist(gm.decode(code(LDR_R1, BL)), gm.decode(code(MOV_R1, BL)))["immarg"] !
     print("FAIL literal for loaded core argument"); bad += 1
 if gm.dist(gm.decode(code(VLDR_S0, BL)), gm.decode(code(VLDR_PC, BL)))["immarg"] != 1:
     print("FAIL 0.0f literal for loaded float argument"); bad += 1
-if gm.dist(gm.decode(code(MOV_R1, BL)), gm.decode(code(LDR_R1, BL)))["immarg"] != 0 or gm.dist(gm.decode(code(LDR_R1, BL)), gm.decode(code(LDR_R1, BL)))["immarg"] != 0:
+# g6t1178 (_kother): a loaded value where the game passes a constant is a difference too
+if gm.dist(gm.decode(code(MOV_R1, BL)), gm.decode(code(LDR_R1, BL)))["immarg"] != 1 or gm.dist(gm.decode(code(LDR_R1, BL)), gm.decode(code(LDR_R1, BL)))["immarg"] != 0:
     print("FAIL immarg false positive"); bad += 1
 if gm.verdict(d(), d(immarg=1), ("calls",)) is None:
     print("FAIL immarg regression accepted"); bad += 1
@@ -141,7 +139,7 @@ if gm.dist(gm.decode(code(CMP0, BEQ_4, BLX_, B_5, STR_R1_R4_8, BXLR)), gm.decode
 # g6t757: a kept draft that rotted against the headers is repaired (draftfix) before it is the baseline; a clean draft is returned as is
 import tempfile
 try:
-    with tempfile.TemporaryDirectory(dir=str(gm.Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "tmp")) as td:
+    with tempfile.TemporaryDirectory() as td:
         rot = 'extern "C" void ext_f(int a);\nvoid g(int *p) {\n    ext_f(1, 2);\n}\n'
         ok_ = 'void h(int *p) {\n    *p = 1;\n}\n'
         if gm._repaired(ok_, td) != ok_:

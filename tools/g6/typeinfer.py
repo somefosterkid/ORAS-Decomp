@@ -1,4 +1,4 @@
-"""whole-program class typing by CPU: python3 -I tools/g6/typeinfer.py [--write] [--jobs N]
+"""whole-program class typing by CPU: python3 -I tools/g6/typeinfer.py [--write [--new-only]] [--jobs N]
 
 For every vtable class of config/as-rev2 (code.bin and every CRO) it reads the code of the
 class's vtable slots, constructors and destructors and recovers, from the code alone:
@@ -28,7 +28,9 @@ import ctorthis
 ROOT = Path(__file__).resolve().parents[2]
 VER = os.environ.get('G6_TI_VER', 'as-rev2')   # G6_TI_VER=or-rev2: analysis only, see crosscheck()
 CFG = ROOT / 'config' / VER
-CACHE = Path(os.environ.get('G6_CACHE', f'{_G6_ROOT}/cache')) / ('typeinfer.pkl' if VER == 'as-rev2' else 'typeinfer_%s.pkl' % VER)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ramdir
+CACHE = ramdir.cache(Path(os.environ.get('G6_CACHE', f'{_G6_ROOT}/cache')) / ('typeinfer.pkl' if VER == 'as-rev2' else 'typeinfer_%s.pkl' % VER))     # g6t1423: 10 MB, made again in 7 s
 MARK = '// typeinfer: generated'
 HAND = '// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)'
 GENJ = ROOT / 'config' / 'g6' / 'typeinfer_gen.json'   # header path -> sha1 of what the last generation wrote
@@ -708,6 +710,12 @@ def main():
     t0 = time.time()
     jobs = int(sys.argv[sys.argv.index('--jobs') + 1]) if '--jobs' in sys.argv else 12
     write = '--write' in sys.argv
+    if '--new-only' in sys.argv:        # g6t1357 (g6t1346): only new headers; do not rewrite 600+ older ones
+        keep = Path.write_text
+        def new_only(p, *a, **k):
+            if p.suffix != '.h' or not p.exists():
+                return keep(p, *a, **k)
+        Path.write_text = new_only
     TM = {}
     def lap(s):
         TM[s] = round(time.time() - t0, 1); print('[%6.1fs] %s' % (time.time() - t0, s), flush=True)
@@ -1738,7 +1746,7 @@ def run():
         (outp / 'typeinfer_methods.json').write_text(json.dumps({'%s:%X' % k: c for k, c in sorted(FOLDED.items())}, indent=0, sort_keys=True) + '\n')   # g6t192: non-virtual methods folded into their class
     if os.environ.get('G6_TI_DUMP'):   # g6t878: parameters + folded methods of a dry run
         Path(os.environ['G6_TI_DUMP']).write_text(json.dumps({'params': {'%s:%X' % k: {str(i): c for i, c in sorted(v.items())} for k, v in sorted(PARAMS.items())}, 'methods': {'%s:%X' % k: c for k, c in sorted(FOLDED.items())}, 'stat': {k: v for k, v in STAT.items() if isinstance(v, int)}, 'prov': PROV, 'seeds': SEEDS_OUT}, sort_keys=True))
-    json.dump(GROWN, open(os.environ.get('G6_GROWN', f'{_G6_ROOT}/g6t87/grown.json'), 'w'))
+    json.dump(GROWN, open(os.environ.get('G6_GROWN', f'{_G6_ROOT}/tmp/typeinfer_grown.json'), 'w'))
     print('hand-edited generated headers left alone (%d): %s' % (len(HANDED), ' '.join(HANDED[:12])))
     print('human headers grown: %d classes, +%d vtable slots, +%d bytes (%d exact sizes)' % (len(GROWN), sum(v[0] for v in GROWN.values()), sum(v[1] for v in GROWN.values()), sum(1 for v in GROWN.values() if v[2])))
     print('existing headers extended %d (%d fields); ' % (nadd, nfadd), end=''); print('classes %d, headers new %d updated %d, fields %d, with base %d, with sizeof %d, json: %d classes sized %d, write %.1fs' % (len(res), nnew, nup, nfield, nbase, nsize, len(js), sum(1 for v in js.values() if v['size']), time.time() - t0))

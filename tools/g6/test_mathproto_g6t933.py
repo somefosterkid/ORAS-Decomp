@@ -53,3 +53,10 @@ def test_local_passed_to_other_callee_not_retyped():
     src = SRC.replace("    sp0 = 1;\n", "    sub_main_004CBDD4(&spC8);\n")
     t, _ = v.rewrite(src)
     assert "    s32 spC8;" in t
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

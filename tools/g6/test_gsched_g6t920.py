@@ -31,16 +31,16 @@ def test_moved_lines_give_anchors():
     assert gs.moved_lines(gl, gl) == ([], [])
 
 
-if __name__ == "__main__":
-    for k, v in sorted(globals().items()):
-        if k.startswith("test_") and callable(v):
-            v()
-    print("test_gsched_g6t920 ok")
-
-
 def test_budget_is_real():
     import time
     t = "int f(int a, int b) {\n    int c = a + b;\n    return c;\n}\n"
     t0 = time.monotonic()
     gs.variants(t, ops=gs.FULL_OPS, seeds=64, budget=0.0)
     assert time.monotonic() - t0 < 2
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

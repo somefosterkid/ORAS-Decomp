@@ -18,6 +18,8 @@ import re
 import sys
 import time
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ramdir  # noqa: E402
 
 INC = Path(__file__).resolve().parent.parent.parent / "include"
 SCALAR = {}
@@ -174,7 +176,7 @@ def build():
                 for fn, (fo, ft) in lb["fields"].items():
                     fields.setdefault(fn, (off + fo, ft))
                 poly = poly or lb["poly"]
-                off += lb["size"]
+                off += lb["dsize"]     # g6t1167: armcc puts derived members in a non-POD base's tail padding
                 al = max(al, lb["align"])
             if ok and not poly and re.search(r"\bvirtual\b", body):
                 off, al, poly = 4, 4, True      # the vptr of a polymorphic root
@@ -202,7 +204,11 @@ def build():
                         ok = False      # the header's own offset names disagree with this layout: not trusted
                         break
             if ok:
-                res = {"size": -(-off // al) * al if off else (4 if poly else 1), "align": al, "fields": fields, "poly": poly}
+                size = -(-off // al) * al if off else (4 if poly else 1)
+                # non-POD for layout (ARM C++ ABI): its tail padding is reused by a derived class (not by a member)
+                nonpod = bool(bases) or poly or bool(re.search(r"\b(private|protected)\s*:|(?<![\w.>])~?%s\s*\(" % re.escape(name), body))
+                res = {"size": size, "align": al, "fields": fields, "poly": poly,
+                       "dsize": off if nonpod and off else (size if bases == [] else off)}
         busy.discard(name)
         done[name] = res
         return res
@@ -213,7 +219,7 @@ def build():
 
 def _stamp():
     import hashlib
-    h = hashlib.sha1()
+    h = hashlib.sha1(b"dsize1")
     for f in sorted(INC.rglob("*.h")) if INC.is_dir() else ():
         st = f.stat()
         h.update(("%s %d %d\n" % (f, st.st_mtime_ns, st.st_size)).encode())
@@ -227,7 +233,7 @@ def layout():
     if _LAYOUT is None:
         import pickle
         import hashlib
-        cf = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "cache" / ("hdrlayout_%s.pkl" % hashlib.sha1(str(INC).encode()).hexdigest()[:10])
+        cf = ramdir.cache(Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "cache" / ("hdrlayout_%s.pkl" % hashlib.sha1(str(INC).encode()).hexdigest()[:10]))
         st = _stamp()
         try:
             with open(cf, "rb") as f:

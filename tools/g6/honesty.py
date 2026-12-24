@@ -10,6 +10,9 @@ check_text(text, rel) returns the refusals for one source (empty = clean):
     .cpp: inline in some TUs, out of line in another = two definitions, ODR), and the .cpp that #defines such a key
 dup_symbols(sources) uses oracle.dups: a global function defined in more than one matched source of a module.
 """
+import hashlib
+import os
+import pickle
 import re
 import subprocess
 import sys
@@ -48,13 +51,14 @@ _PTAIL = re.compile(r"\)[ \t]*(const)?[ \t]*$")
 
 
 def proto_headers(name, skip):
-    """tracked include/ files with a line  NAME(...) [const];  -- git grep of that regex per name, or (GREP_CACHE on,
+    """tracked include/ files with a line  NAME(...) [const];  -- git grep of that regex per name, or (c on,
     g6t285) one index of every such name built in one pass over the headers (same matches and file order)"""
-    if GREP_CACHE is None or not re.fullmatch(r"\w+", name):
+    c = _cache()
+    if c is None or not re.fullmatch(r"\w+", name):
         return git_grep(r"\b%s[ \t]*\([^;{]*\)[ \t]*(const)?[ \t]*;" % re.escape(name), ["include"], skip)
-    if "proto index" not in GREP_CACHE:
+    if "proto index" not in c:
         idx = {}
-        for f, t in _texts("include"):
+        for f, t in _texts(c, "include"):
             seen = set()
             for line in t.split("\n"):
                 if ";" not in line or "(" not in line:
@@ -64,8 +68,63 @@ def proto_headers(name, skip):
                     k = min((i for i in (rest.find(";"), rest.find("{")) if i >= 0), default=-1)
                     if k >= 0 and rest[k] == ";" and _PTAIL.search(rest[:k]) and m.group(1) not in seen:
                         seen.add(m.group(1)); idx.setdefault(m.group(1), []).append(f)
-        GREP_CACHE["proto index"] = idx
-    return [f for f in GREP_CACHE["proto index"].get(name, ()) if f != skip]
+        c["proto index"] = idx
+    return [f for f in c["proto index"].get(name, ()) if f != skip]
+
+
+# g6t2050: a match.py check ran up to 247 git greps (~0.4 s each; 107 near misses: 2478 greps, 939 s). One check_text call now builds the
+# four indexes after SHARED_AFTER greps and keeps them in RAM for every later process, valid while include/ and src/ are unchanged
+# (path, mtime, size of every tracked file). Only inside check_text: no file changes during one call.
+SHARED_DIR, SHARED_AFTER = Path("/dev/shm/g6"), 3
+INDEXES = ("proto index", "call index", "class index", "cond index")
+_shared = None      # inside check_text: {"greps": uncached greps so far, "cache": the indexes or None, "key": the tree's}
+
+
+def _tree_key():
+    h = hashlib.sha1()
+    for f in _tracked(["include", "src"]):
+        try:
+            s = os.stat(ROOT / f)
+        except OSError:
+            continue
+        h.update(("%s %d %d\n" % (f, s.st_mtime_ns, s.st_size)).encode())
+    return h.hexdigest()
+
+
+def _shared_file():
+    return SHARED_DIR / ("honesty_%s.pickle" % hashlib.sha1(str(ROOT).encode()).hexdigest()[:12])
+
+
+def _build(key):
+    c = {}
+    _shared["cache"] = c
+    proto_headers("x", ""), call_files("x"), class_files("x", ""), cond_files("x", "")
+    if SHARED_DIR.is_dir():
+        try:        # a reader that meets a half written file fails to load it and builds its own
+            _shared_file().write_bytes(pickle.dumps((key, {k: c[k] for k in INDEXES}), pickle.HIGHEST_PROTOCOL))
+        except OSError:
+            pass
+    return c
+
+
+def _cache():
+    """the dict the indexes are looked up in: the caller's GREP_CACHE, else (inside check_text) the shared one, else None: git grep"""
+    if GREP_CACHE is not None or _shared is None:
+        return GREP_CACHE
+    if _shared["cache"] is None:
+        if _shared["key"] is None:
+            _shared["key"] = _tree_key()
+            try:
+                key, c = pickle.loads(_shared_file().read_bytes())
+                if key == _shared["key"]:
+                    _shared["cache"] = c
+                    return c
+            except Exception:       # absent, half written or another format
+                pass
+        _shared["greps"] += 1
+        if _shared["greps"] > SHARED_AFTER:
+            return _build(_shared["key"])
+    return _shared["cache"]
 
 
 def git_grep(pattern, paths, skip):
@@ -94,31 +153,32 @@ def _read(f):
         return None
 
 
-def _texts(d):
-    """(GREP_CACHE on) [(path, text)] of the tracked files under d, read once per cache and shared by the indexes"""
+def _texts(cache, d):
+    """(with a cache) [(path, text)] of the tracked files under d, read once per cache and shared by the indexes"""
     key = "texts " + d
-    if key not in GREP_CACHE:
+    if key not in cache:
         out = []
         for f in _tracked([d]):
             t = _read(f)
             if t is not None:
                 out.append((f, t))
-        GREP_CACHE[key] = out
-    return GREP_CACHE[key]
+        cache[key] = out
+    return cache[key]
 
 
 def call_files(name):
-    """tracked include/ files with NAME[A-Za-z0-9_]{0,8}[ \\t]*\\( -- one git grep per name, or (GREP_CACHE on, g6t293)
+    """tracked include/ files with NAME[A-Za-z0-9_]{0,8}[ \\t]*\\( -- one git grep per name, or (c on, g6t293)
     one index of every word that precedes '(' in include/ (built once, 0.6 s) and a regex over the joined words"""
-    if GREP_CACHE is None or not re.fullmatch(r"\w+", name):
+    c = _cache()
+    if c is None or not re.fullmatch(r"\w+", name):
         return git_grep(r"%s[A-Za-z0-9_]{0,8}[ \t]*\(" % re.escape(name), ["include"], "")
-    if "call index" not in GREP_CACHE:
+    if "call index" not in c:
         idx = {}
-        for f, t in _texts("include"):
+        for f, t in _texts(c, "include"):
             for w in set(_CALLTOK.findall(t)):
                 idx.setdefault(w, []).append(f)
-        GREP_CACHE["call index"] = (idx, "\n".join(idx) + "\n")
-    idx, blob = GREP_CACHE["call index"]
+        c["call index"] = (idx, "\n".join(idx) + "\n")
+    idx, blob = c["call index"]
     out = set()
     for m in re.finditer(r"%s\w{0,8}\n" % re.escape(name), blob):
         a = blob.rfind("\n", 0, m.start()) + 1
@@ -127,13 +187,14 @@ def call_files(name):
 
 
 def class_files(name, skip):
-    """tracked include/ and src/ files defining class/struct NAME { -- git grep per name, or (GREP_CACHE on, g6t293) one
+    """tracked include/ and src/ files defining class/struct NAME { -- git grep per name, or (c on, g6t293) one
     index of every class/struct definition line"""
-    if GREP_CACHE is None or not re.fullmatch(r"\w+", name):
+    c = _cache()
+    if c is None or not re.fullmatch(r"\w+", name):
         return git_grep(r"^[ \t]*(class|struct)[ \t]+%s[ \t]*(final[ \t]*)?(:[^;{]*)?\{" % re.escape(name), ["include", "src"], skip)
-    if "class index" not in GREP_CACHE:
+    if "class index" not in c:
         idx = {}
-        for f, t in _texts("include") + _texts("src"):
+        for f, t in _texts(c, "include") + _texts(c, "src"):
             seen = set()
             for line in t.split("\n"):
                 m = _CLASSLINE.match(line) if ("class" in line or "struct" in line) else None
@@ -141,8 +202,8 @@ def class_files(name, skip):
                     for k in {m.group(1)} | ({m.group(1)[:-5]} if m.group(1).endswith("final") and len(m.group(1)) > 5 else set()):
                         if k not in seen:
                             seen.add(k); idx.setdefault(k, []).append(f)
-        GREP_CACHE["class index"] = idx
-    return [f for f in GREP_CACHE["class index"].get(name, ()) if f != skip]
+        c["class index"] = idx
+    return [f for f in c["class index"].get(name, ()) if f != skip]
 
 
 _CONDLINE = re.compile(r"^[ \t]*#[ \t]*(?:if|ifdef|ifndef|elif)\b(.*)$", re.M)
@@ -150,12 +211,13 @@ _CONDLINE = re.compile(r"^[ \t]*#[ \t]*(?:if|ifdef|ifndef|elif)\b(.*)$", re.M)
 
 def cond_files(mac, skip):
     """tracked include/ and src/ files with an #if/#ifdef/#ifndef/#elif line naming MAC -- git grep per macro, or
-    (GREP_CACHE on, g6t293) one index of the words on every such line"""
-    if GREP_CACHE is None or not re.fullmatch(r"\w+", mac):
+    (c on, g6t293) one index of the words on every such line"""
+    c = _cache()
+    if c is None or not re.fullmatch(r"\w+", mac):
         return git_grep(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif)\b.*\b%s\b" % re.escape(mac), ["include", "src"], skip)
-    if "cond index" not in GREP_CACHE:
+    if "cond index" not in c:
         idx = {}
-        for f, t in _texts("include") + _texts("src"):
+        for f, t in _texts(c, "include") + _texts(c, "src"):
             if "#" not in t:
                 continue
             ws = set()
@@ -163,8 +225,8 @@ def cond_files(mac, skip):
                 ws.update(re.findall(r"\w+", m.group(1)))
             for w in ws:
                 idx.setdefault(w, []).append(f)
-        GREP_CACHE["cond index"] = idx
-    return [f for f in GREP_CACHE["cond index"].get(mac, ()) if f != skip]
+        c["cond index"] = idx
+    return [f for f in c["cond index"].get(mac, ()) if f != skip]
 
 
 def declaring_headers(name, skip=""):
@@ -225,6 +287,15 @@ def tu_macro_switches(code):
 
 
 def check_text(text, rel=""):
+    global _shared
+    outer, _shared = _shared, _shared or {"greps": 0, "cache": None, "key": None}
+    try:
+        return _check_text(text, rel)
+    finally:
+        _shared = outer
+
+
+def _check_text(text, rel):
     why = []
     code = strip(text)
     if rel.endswith((".h", ".hpp")):
@@ -286,7 +357,7 @@ def alias_headers(name, skip):
     elif len(name) >= 6 and not name.startswith("_Z"):
         pre = "include/proto/_Z%d%s" % (len(name), name)
         hh = [h for h in (_tracked(["include/proto"]) if GREP_CACHE is None else
-                          [f for f, _ in _texts("include/proto")]) if h.startswith(pre) and h != skip]
+                          [f for f, _ in _texts(GREP_CACHE, "include/proto")]) if h.startswith(pre) and h != skip]
         if hh:
             out.append(("_Z%d%s" % (len(name), name), hh))
     return out

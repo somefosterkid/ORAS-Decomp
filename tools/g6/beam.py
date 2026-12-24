@@ -31,9 +31,12 @@ import time
 import zlib
 from pathlib import Path
 
+PASS_VERSION = 1     # passrecord.py: raise only when this tool can find something new (not for speed/log/disk fixes)
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 WORK = G6 / "cache" / "beam"
 STATE = WORK / "state.tsv"
@@ -477,7 +480,7 @@ def main():
         t2 = time.time()
         better = [(x.where, "match" if x.best[0] == (0, 0) else "differ", x.best[0][1], int(x.row.get("size") or 0), x.best[1])
                   for x in fns if isbetter(x, x.best)]
-        if a.offer_dir:         # g6t628: batch job: the winners go to DIR/<origin>/offer.tsv, landed and re-judged locally
+        if a.offer_dir:         # g6t628: batch job: the winners go to DIR/<origin>/offer.tsv, landed and judged again later
             import combine
             kept = combine._dir_offer(Path(a.offer_dir))(better, name) if better else 0
             (Path(a.offer_dir)).mkdir(parents=True, exist_ok=True)

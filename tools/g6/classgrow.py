@@ -23,6 +23,7 @@ sys.path[:0] = [str(HERE), str(ROOT / "tools"), str(ROOT / "scripts")]
 CACHE = Path(os.environ.get("G6_CACHE", f"{_G6_ROOT}/cache")) / "layoutunify"
 TAG = "classgrow: game access sites"
 import ownerclass as O
+import growcap
 
 
 def class_fields(info, lu):
@@ -87,6 +88,8 @@ def plan(cls, fields, stat):
             else:
                 stat["clusters disagree"] += 1; continue
         ty = next(iter(tys))
+        if not growcap.fits(cls, off + (4 if ty.endswith("*") else O.SCALAR.get(O.canon(ty), 4))):
+            stat["refused: past the game's object size (growcap)"] += 1; continue
         before = dict(O.TEXT)
         try:
             hs = O.fold(cls, {off: ty}, TAG)
@@ -202,6 +205,8 @@ def tail(cls, fields, uses, stat):
         why = "a base class"
     elif exact is None and cls in byval:
         why = "held by value / sizeof"
+    elif not growcap.fits(cls, need):
+        why = "past the game's object size (growcap)"
     elif exact is not None and need > exact or bound is not None and need > bound:
         why = "accesses past the allocation size"
     elif acc and acc[-1] != "public" or end % 1:
@@ -234,6 +239,12 @@ ACC = re.compile(r"\*\s*\(\s*((?:unsigned |signed )?[A-Za-z_]\w*)\s*\*\s*\)\s*\(
                  r"|(?<![\w>.])([A-Za-z_]\w*)\s*->\s*([A-Za-z_]\w*)\s*\[\s*" + K + r"\s*\]")
 
 
+def pad_len(s):
+    """a pad's length: a number, or END - START as the hand-written headers spell it (g6t1179)"""
+    a, _, b = s.partition("-")
+    return int(a.strip(), 0) - (int(b.strip(), 0) if b.strip() else 0)
+
+
 def owner_pads(texts):
     """{pad name: [(class owning the pad, pad off, size)]} of every class defined in the given header texts"""
     out = collections.defaultdict(list)
@@ -242,7 +253,7 @@ def owner_pads(texts):
             b = O._body(t, m.group(1))
             if b:
                 for pm in O.PAD.finditer(t[b[1]:b[2]]):
-                    out[pm.group(2) + pm.group(3)].append((m.group(1), int(pm.group(3), 16), int(pm.group(4), 0)))
+                    out[pm.group(2) + pm.group(3)].append((m.group(1), int(pm.group(3), 16), pad_len(pm.group(4))))
     return out
 
 

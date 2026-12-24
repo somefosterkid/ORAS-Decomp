@@ -55,6 +55,8 @@ def landed_ids():
     ids = []
     for d in sorted(R.glob("wt-*")):
         i = d.name[3:]
+        if i.startswith("gq-pool"):    # g6t1310: shared gate trees
+            continue
         if time.time() - d.stat().st_mtime < 3600:
             continue
         g = lambda *a: subprocess.run(["git", "-C", str(d)] + list(a), capture_output=True, text=True)
@@ -71,7 +73,7 @@ def reap(ids, dry):
     allp = procs()
     by = {p["pid"]: p for p in allp}
     for p in allp:   # a running merge/mergeq caller and everything above it stays alive
-        if re.search(r"mergeq\.py|merge\.sh|merge_serial|wt_gc|reaper\.py", p["cmd"]):
+        if re.search(r"mergeq\.py|merge\.sh|merge_serial|reaper\.py", p["cmd"]):
             q = p["pid"]
             while q in by and q > 1:
                 me.add(q)

@@ -9,6 +9,9 @@ mains: the joined range holds a return, no inner clean boundary is followed by p
 row of the chain is a matched ledger row, and the chain has at least one halfword-start row.
 
   python3 tools/g6/thumbjoin.py            census -> tmp file list (stdout summary)
+  python3 tools/g6/thumbjoin.py --respan F rows proved by the bytes: F = lines "module main start end" (Rev 2 addresses) or
+                                           "module main -" (its Rev 2 row is a piece of another function); both rev2 tables
+  python3 tools/g6/thumbjoin.py --slots    vtable slots of code.bin whose Rev 2 bytes name another start than map.csv
   python3 tools/g6/thumbjoin.py --apply    + merges.txt lines, join_rev2 on both rev2 tables, moved wheres to --out
 Then: tools/g6/scope.py, scope.py --matched, importmap.py, bestrejudge --only OUT (see the commit)."""
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
@@ -149,12 +152,108 @@ def matched_mains():
     return out
 
 
+def respan(fixes, root=ROOT, versions=("as-rev2", "or-rev2")):
+    """fixes {(module, main): (start, end) or None}: the Rev 2 row of a main function gets this span (body: the main
+    body, never past the span; status 'moved' when its start moves), None takes its row out of functions.csv and map.csv. Rows of one module
+    stay sorted; an overlap with a row that no fix names is an error (name that row too)."""
+    done = 0
+    for v in versions:
+        fp, mp = Path(root) / "config" / v / "functions.csv", Path(root) / "config" / v / "map.csv"
+        with open(str(fp), newline="", encoding="utf-8") as f:
+            rd = csv.DictReader(f); head = rd.fieldnames; rows = list(rd)
+        main_body = dict(((r["module"], r["start"]), int(r["body"])) for r in csv.DictReader(
+            open(str(Path(root) / "config" / "as-v1.4" / "functions.csv"), encoding="utf-8", newline="")))
+        out, touched, found, moved = [], set(), set(), {}
+        for r in rows:
+            k = (r["module"], r["main"])
+            if k in fixes:
+                found.add(k); touched.add(k[0]); done += 1
+                if fixes[k] is None:
+                    continue
+                s, e = fixes[k]
+                moved["%s:%s" % (k[0], r["start"])] = "%s:%08X" % (k[0], s)
+                r.update(start="%08X" % s, end="%08X" % e, body=str(min(main_body[k], e - s)),
+                         status=r["status"] if int(r["start"], 16) == s else "moved")
+            out.append(r)
+        if set(fixes) - found:
+            raise SystemExit("respan: no row in %s: %s" % (v, sorted(set(fixes) - found)))
+        for m in touched:
+            at = [i for i, r in enumerate(out) if r["module"] == m]
+            new = sorted((out[i] for i in at), key=lambda r: int(r["start"], 16))
+            for a, b in zip(new, new[1:]):
+                if ((m, a["main"]) in fixes or (m, b["main"]) in fixes) and int(a["end"], 16) > int(b["start"], 16):
+                    raise SystemExit("respan: %s %s-%s runs into %s (main %s)" % (m, a["start"], a["end"], b["start"], b["main"]))
+            for i, r in zip(at, new):
+                out[i] = r
+        with open(str(fp), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, head, lineterminator="\n"); w.writeheader(); w.writerows(out)
+        with open(str(mp), newline="", encoding="utf-8") as f:
+            rd = csv.reader(f); mhead = next(rd); mrows = []
+            for r in rd:
+                k = (r[0], r[1])
+                if k in fixes:
+                    if fixes[k] is None:
+                        continue
+                    s = "%08X" % fixes[k][0]
+                    r = [r[0], r[1], s, r[3] if r[2] == s else "moved"]
+                mrows.append(r)
+        with open(str(mp), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n"); w.writerow(mhead); w.writerows(mrows)
+        vp = Path(root) / "config" / v / "vtables.csv"       # its targets are map.csv's starts
+        lines = vp.read_text(encoding="utf-8").split("\n")
+        for i, ln in enumerate(lines):
+            x = ln.split(",")
+            if len(x) > 5 and moved.get(x[5], x[5]) != x[5]:
+                x[5] = moved[x[5]]; lines[i] = ",".join(x)
+        with open(str(vp), "w", newline="", encoding="utf-8") as f:
+            f.write("\n".join(lines))
+    return done
+
+
+def slots():
+    """[(main function, map start, status, start in the vtable's bytes, main vtable, slot)] where the two differ, both games"""
+    import struct
+    res = []
+    rd = lambda p: csv.DictReader(open(str(ROOT / "config" / p), encoding="utf-8", newline=""))
+    main_vt = [r for r in rd("as-v1.4/vtables.csv") if r["module"] == "code.bin" and r["target"].startswith("code.bin:")]
+    for v, dump in DUMP.items():
+        d = Path(f"{_G6_ROOT}/dump/%s/code.bin" % dump).read_bytes()
+        mp = dict((r["start"], (r["other"], r["status"])) for r in rd(v + "/map.csv") if r["module"] == "code.bin")
+        at = dict(((r["main"], r["top"]), int(r["vtable"], 16)) for r in rd(v + "/vtables.csv") if r["module"] == "code.bin" and r["main"])
+        bad = set()
+        for r in main_vt:
+            t, vt = r["target"][9:], at.get((r["vtable"], r["top"]))
+            if vt is None or t not in mp:
+                continue
+            b = "%08X" % (struct.unpack_from("<I", d, vt - BASE + 4 * int(r["slot"]))[0] & ~1)
+            if b != mp[t][0]:
+                bad.add((t,) + mp[t] + (b, r["vtable"], int(r["slot"])))
+        res.append(bad)
+    return sorted(res[0] & res[1])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "build" / "thumbjoin_moved.txt"))
+    ap.add_argument("--respan", metavar="FILE")
+    ap.add_argument("--slots", action="store_true")
     a = ap.parse_args()
     t0 = time.time()
+    if a.slots:
+        bad = slots()
+        for x in bad:
+            print("%s map %s (%s), vtable bytes %s: %s slot %d" % x)
+        print("slots: %d differ; %.1f s" % (len(bad), time.time() - t0))
+        return
+    if a.respan:
+        fixes = {}
+        for ln in Path(a.respan).read_text().splitlines():
+            x = ln.split("#")[0].split()
+            if x:
+                fixes[x[0], x[1].upper()] = None if x[2] == "-" else (int(x[2], 16), int(x[3], 16))
+        print("respan: %d rows changed in both tables; %.1f s" % (respan(fixes), time.time() - t0))
+        return
     matched = matched_mains()
     res = {}
     for v, dump in DUMP.items():

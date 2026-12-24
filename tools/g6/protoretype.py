@@ -7,6 +7,7 @@ header is rejudged, and the whole retype is put back when any row is lost."""
 import re, subprocess, time, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..")]
+import hdrfresh  # noqa: E402
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 E167 = re.compile(r'^"([^"]+)", line (\d+): (?:Error|Warning):\s+#167(?:-D)?: argument of type "([^"]*)" is incompatible with parameter of type "([^"]*)"\n(.*)\n(\s*)\^', re.M)
 EANY = re.compile(r'^"([^"]+)", line (\d+): Error:.*$', re.M)
@@ -154,7 +155,8 @@ def run(sym, idx, ty, judge, dry=False, rounds=4, members=True, nocast=False):
     callers = sorted(f for f in srcs if re.search(r"\b%s\s*\(" % re.escape(sym), open(os.path.join(ROOT, f)).read()))
     fixes, errs = [], []
     for rnd in range(rounds):
-        match._header_keys.clear()      # g6t309: header hashes are kept per process; this run rewrites headers
+        hdrfresh.forget()      # g6t309: header hashes are kept per process; this run rewrites headers
+        hdrfresh.forget()
         res = objcache.build([os.path.join(ROOT, f) for f in callers], log=False, batch=1)    # g6t309: a batched log has no source echo for E167
         bad, nfix = [], 0
         for s, (o, lg) in res.items():
@@ -230,7 +232,7 @@ def run(sym, idx, ty, judge, dry=False, rounds=4, members=True, nocast=False):
         return "REVERTED: %d callers need an integer cast (%s: %s)" % (len(casts), casts[0][0], casts[0][3]), fixes
     rows = pf.rows_of(srcs | {f for f in texts if f.startswith("src/")})
     t = time.time()
-    match._header_keys.clear()
+    hdrfresh.forget()
     got = judge(rows) if rows else {}
     lost = [r for r in rows if any(got[r["where"]][i] != "match" for i, v in enumerate(("as-rev2", "or-rev2")) if v in r["v"])]
     print("protofix --retype %s: %d rows judged, %d lost (%.1f s)" % (sym, len(rows), len(lost), time.time() - t), flush=True)

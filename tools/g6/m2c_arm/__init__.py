@@ -7,6 +7,7 @@ Installed at run time into m2c's ArmArch (m2c_draft workers call install() after
   as 64-bit values), vcmp/vcmpe set the flags as float compares, vmrs APSR_nzcv ignored (vpush/vpop already are)
 - hard-float ABI: s0-s15/d0-d7 are argument registers (named arg_s0...), s0/d0 return values
 """
+import dataclasses
 import os
 import re
 from dataclasses import replace
@@ -269,6 +270,10 @@ def _nonfin_install():
     Literal.format = fmt_
 
 
+MLAL_RE = re.compile(r"\b[us]mlal")
+MLAL_VER = "+mlal5"      # g6t1517: magic divides through mlal
+
+
 def install():
     global _done
     if _done:
@@ -482,8 +487,38 @@ def install():
 
     orig_parse = A.parse.__func__
 
+    def magic_mlal(ins, signed):
+        """g6t1517: armcc's divide by a constant through mlal.  umlal with lo = M and hi = 0 is ((x + 1) * M) >> 32,
+        which floors to the same quotient as MULTU_HI(x, M) after the shift; smlal with lo = 0 and hi = x is
+        MULT_HI(x, M) + x.  m2c folds both into x / d; as a plain 64-bit sum it printed 0 or a 64-bit divide."""
+        from m2c.evaluate import fold_divmod
+        from m2c.translate import early_unwrap_ints
+        plain = ins.eval_fn
+
+        def eval_fn(s, a):
+            lo, hi, x, m = (early_unwrap_ints(a.reg(i)) for i in range(4))
+            if isinstance(x, Literal) and not isinstance(m, Literal):
+                x, m = m, x
+            zero = lambda e: isinstance(e, Literal) and e.value == 0
+            if isinstance(m, Literal) and not isinstance(x, Literal):
+                if not signed and zero(hi) and isinstance(getattr(lo, "left", lo), Literal) and getattr(lo, "left", lo).value == m.value:
+                    # the magic is rounded down (hence x + 1); m2c wants the rounded-up one
+                    q = BinaryOp.int(x, "MULTU_HI", Literal(m.value + 1))
+                    s.set_reg(a.reg_ref(0), BinaryOp.int(x, "*", m))
+                    s.set_reg(a.reg_ref(1), q)
+                    return
+                if signed and zero(lo) and hi == x:
+                    q = BinaryOp.int(BinaryOp.int(a.reg(2), "MULT_HI", a.reg(3)), "+", a.reg(1))
+                    s.set_reg(a.reg_ref(0), BinaryOp.int(a.reg(2), "*", a.reg(3)))
+                    s.set_reg(a.reg_ref(1), q)
+                    return
+            plain(s, a)
+        return dataclasses.replace(ins, eval_fn=eval_fn)
+
     def parse(cls, mnemonic, args, meta):
         base, cc, _, _ = aa.parse_suffix(mnemonic)
+        if base in ("umlal", "smlal"):
+            return magic_mlal(orig_parse(cls, mnemonic, args, meta), base == "smlal")
         if base != "fcmp.fictive":
             return orig_parse(cls, mnemonic, args, meta)
         inputs = [r for r in args if isinstance(r, Register)]

@@ -1,4 +1,4 @@
-"""ruledeoffer.py (g6t1059): re-offer stored drafts under keep rules D and E (bestof, owner 12-19).
+"""ruledeoffer.py (g6t1059): re-offer stored drafts under keep rules D and E (bestof).
 
 D: kept draft listed in meaning_wrong.tsv; a stored alternative (drafts.db families, best_hist/ texts of the row's history)
    whose recorded aligned is within bestof.d_margin of the kept aligned.

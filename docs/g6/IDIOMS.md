@@ -97,10 +97,15 @@ as static/free/mixin/member-of-member, new/delete in the TU; all give the late s
 4.1 b713..b1454 and 5.04 alike. The matched early-ldr D0s (Owned40) are those whose first act
 after the store is a call on r0; with a member load first, our armcc always copies this to r4.
 
-**`str lr, [sp, #-4]!` with no other frame** (DllBattle 5CCC4, DllField 3B1E0): the frame is 4
-bytes, so the game did not keep 8-byte stack alignment there. Every 4.1 build pushes `{r4, lr}`;
-a callee defined in the same TU is inlined instead. The 12 matched `str lr` functions all also
-`sub sp, #0xc` (4+12=16). Unresolved (likely files built without PRESERVE8; no source form).
+**"str lr, [sp, #-4]!" with no other frame: the callee was defined in the same file** (solved,
+g6t2679/g6t2697). armcc then knows the callee needs no 8-byte stack alignment and saves lr alone.
+Form: the callee's body above the caller, comment "// kept for its caller", "//@flags: noai" (or
+fpregNoai) so that it is not inlined. 2 -> 0 by hand for DllBattle 5CCC4, A73AC, 4FEDC and 1234B0.
+The same knowledge shows as a value kept in r1-r3/r12 across a bl, an argument register not set
+again, or fewer saved registers. structsearch.py does it (move "callee", calleemoves.py; census
+12-24: 326 open rows, lr 23 / kept 108 / unset 11 / fewer 205). Still open: a callee draft with other
+parameter types than the caller's declaration (no variant compiles: 189 of 316 rows), a callee draft
+that reads an unset local (guard: 004C88EC, 004C8914), a bl to a function that is no row (DllField 3B1E0).
 
 **Float arguments on the stack** (code.bin 539800/539850, DllFieldEventScreenEffect 280): the
 callee (53A000) `vldmia`s three floats from its stack arguments, and the forwarder reads its float
@@ -118,8 +123,6 @@ written in its own tool-made file src/<module>/generated/fwd_<ADDR>.cpp (callee 
 file, called with the forwarder's own arguments; the argument count is read from the callee's
 first instructions, it does not change the code). All 147 MATCH on both games. The callees are
 ordinary functions: write them in another file (trivial ones: src/main/FwdCallees.cpp).
-claim.py funcs now cuts its queue rows at those starts (split_rows), so the forwarder (4 B) and
-the callee are listed as two rows.
 
 **__softfp rule.** Allowed only where the game's own call sites pass that function's float
 arguments in core registers or on the stack. The check: pick a caller of the function (calls.csv
@@ -186,7 +189,7 @@ call cannot be deleted by the compiler: the source called a getter and ignored i
 the v6K `nop` is armcc's padding before that bl, and armlink inlined the bl to the getter's one
 instruction and dropped the getter (no `ldr r0, [r0]; bx lr` in DllBattle). Same for the live
 `bl 61A04; nop; nop; ldrb r0, [r0, #0x152]; mov r6, r0` (GetCount). Write the call; bodies in
-src/DllBattle/removed/EntryTable.cpp (the g6t294 judge path; checked on 9EF2C: those words pass).
+src/DllBattle/removed/PokeParamCore.cpp (the g6t294 judge path; checked on 9EF2C: those words pass).
 `linkinline.py --dead N` lists every dead r0 definition (as-rev2: 241 in 141 functions, 216 of a
 callee no function has; DllBattle 23, 14 of them `ldr r0, [r0]`; DllField 10 `ldr r0, [r0, #0x164]`
 whose `op; bx lr` still exists). Noise: DllKawaigari `ldr r0, [sp, #n]` (43) and code.bin `mov r0, r4` (74) are other things.
@@ -235,8 +238,8 @@ through an import stub and is never inlined. Test: test_g6tools.py LinkInline.
 ## g6t47: the shape queues (tools/g6/shapetag.py) and what each shape is
 
 **Shape queues.** `python3 -I tools/g6/shapetag.py` (0.6 s, cached) tags every unmatched game ARM
-function by bit masks over its words and writes $G6_ROOT/queues/shape_<class>.tsv; shares.py
-and claim.py nextshare do not hand out vldm/pmf/d0early/lronly/vptrld/nopnolr (ldrd is listed
+function by bit masks over its words and writes $G6_ROOT/queues/shape_<class>.tsv; no ordinary
+source gives vldm/pmf/d0early/lronly/vptrld/nopnolr (ldrd is listed
 only). Counts at 2026-12-15: vldm 1192, ldrd 2940, pmf 156, d0early 1018, vptrld 517, lronly 41,
 nopnolr 46 (5267 functions; 4818 of them 32-1500 B).
 
@@ -251,7 +254,7 @@ struct Unk_Vec4f { f32 x, y, z, w; void Set(f32 a, f32 b, f32 c, f32 d) { x = a;
 code.bin 12EDB0, 3CC784, 3CC790 MATCH (src/main/Vec4Copies.cpp). One `vldmia {s0-s7}` is a class of
 8 floats whose operator= reads all 8 into locals first (two Vec4 members give two vldmia).
 
-**FLAG FINDING (owner decision): `--no_allow_fpreg_for_nonfpdata`** (project.toml, "not yet
+**FLAG FINDING (project decision): `--no_allow_fpreg_for_nonfpdata`** (project.toml, "not yet
 constrained") is wrong for part of the game. Without it, armcc 4.1 b1049 gives the game's shapes
 from plain C++: the implicit copy of *any* 4-8 word struct is vldmia/vstmia (int data too;
 `*d = *s` gives 3C8B24's `vldmia {s0-s4}; add r0, #0x3c; vstmia`), 004CD914's tail order
@@ -261,7 +264,7 @@ on the ledger (gate full with the flag removed, 60 s): 125 of 17105 rows stop ma
 r4/r5 swaps in D0s, SetName, script commands; spread over code.bin, DllBattle, DllField and 20
 modules), 7 failing rows start matching. So the game mixes both settings per TU: a per-file flag
 set (config/as-v1.4/flagsets.txt, which honest.py already reads, plus a way for a source to pick
-it) would open vldm (non-float copies) and d0early. Not done here: needs the owner's OK.
+it) would open vldm (non-float copies) and d0early. Not done here: not yet decided.
 
 **ldrd/strd: register allocation, not a source form.** armcc pairs two adjacent words when they
 land in an even/odd register pair at base+imm (`strd r0, r1, [r4, #0x38]` where a leaf with `this`
@@ -303,8 +306,8 @@ module in address order, each run of fpreg evidence with no default evidence ins
 (start..end, rev2) with lo..hi the default rows around it. Result (2026-12-15): 108 regions in
 74 modules, 6.5 MB: most game code was built WITHOUT the flag; the default-flag objects are the
 exceptions (the 126 rows: D0s with the late vtable load, SetName, script commands, nex).
-ctxpack prints the region and the line to add; shapetag/shares/claim hand out d0early and vldm
-functions inside a region again (2117 functions; shares 1590 -> 1819), the rest stay skipped.
+ctxpack prints the region and the line to add; shapetag no longer skips d0early and vldm
+functions inside a region (2117 functions), the rest stay skipped.
 
 **Proofs (MATCH both games).** Int word-block copies, src/main/FpregCopies.cpp: `self->m_3c =
 *src` with `Unk_Words<5>` (include/Unk_Words.h, a template of N u32) gives `vldmia r1, {s0-s4};
@@ -882,6 +885,11 @@ variant's listing against the game's: 76% of compiled steps change nothing; "reg
 ## g6t791: the word-equal rows with other instructions are mostly wrong ADDRESSES, not integer types (ptrscale.py, entryadj.py)
 Census of the 7,437 differ rows with the game's word count that are neither register-only nor a reorder (94.5k
 aligned; game line paired with ours inside every diff block, tmp/g6t791/classify.py, 1 s on cached lines):
+- **ldrsb; cmp #0; beq/bne** (g6t2796, g6t2664): armcc loads a byte that is only tested == 0 / != 0 by ldrb, also an s8, a getter,
+  a bool or a bitfield. (v < 0 || v > 0) keeps ldrsb (move "signzero", widthmoves.py).
+- **Last test of a dispatch** (g6t2796): "beq case; b end" = if / else if, "bne end; b case" = switch without default code (move
+  "swfield"). In a switch, two cases that share their last store while another case has its own: case 3: case 4: *p = k == 3 ? a() : b();
+  Locals declared inside the case that uses them can bring back an ldrd at the function's start (0x003DC97C).
 - Integer width/sign is small: load sign (ldrb/ldrsb, ldrh/ldrsh) 165 lines in 138 rows, load width 618 / 480,
   store width 280 / 228, extension present or not (uxth/sxtb/and #0xff against mov) 493 / 429, signed against
   unsigned condition 225 / 159, asr/lsr 16 / 9, mul forms 49 / 32: about 1.9k of 94k aligned lines. The blind
@@ -943,10 +951,8 @@ rows (diffs <= max(4, words/4), stratified by module, no //@flags line) judged w
   allocator. We treat it as a hack. `weak` callees to stop tail calls are a hack in Solstice's list too.
 
 ## g6t849: the allocator's own trace (tools/g6/ratrace.py, regtrace.py)
-- armcc 4.1 b1049 still contains its graph-colouring trace; the client method that returns the trace level is a
-  constant 0 (main allocator VA 0xa5db50, slot colourer VA 0x412cd0). An ANALYSIS copy with that constant patched lives
-  outside the tree ($G6_ROOT/work/armcc_trace, mkpatch.py); it emits the same function bytes as the real compiler
-  (regtrace.py fidelity: 60 of 60 rows). It never builds or judges: ratrace.py check guards the real compiler's hash.
+- These tools read the allocator's trace from a separate analysis setup that is not part of this repository. Drafts are
+  built and judged by the unmodified compiler only (ratrace.py check guards its hash).
 - What the trace shows (regtrace.py explain WHERE): nodes 0-15 are r0-r15, 198 and up are virtual registers numbered in
   creation order (parameters first, then locals as declared). Values that live across a call clash with r0-r3, r12, lr
   and take the LOWEST free register from r4 up, in colouring order. Colouring order is the reverse of the simplify
@@ -980,3 +986,118 @@ sample of the 4,713 work-scope rows with >= 4 sched units (farclass):
 - Guided search result: order steps picked at the sites the game's moved lines name (their immediates = field
   offsets): 14 of 300 rows better with all operators (41 words, 38 aligned), 7 kept by bestof in the lean set. One
   order step is rarely the whole distance; expect 0.03-0.13 aligned a row.
+
+## g6t2517: constants, slots and predicated values near a match (tools/g6/nearvalues.py, moves of structsearch.py)
+- **r = K; if (C) r = E;** gives mov r, #K before or beside the compare; **if (C) r = E; else r = K;** and **C ? E : K** give movhs / movne r, #K.
+- **Slots**: larger objects lie lower, objects of one size lie in declaration order (scope does not matter): swap two declarations.
+- **An int constant held in a local** gives the same code as the literal in the small cases tried; a known 0 (return r after r == 0) does not.
+- **u8 *b = p + C; b[i * n + K]** keeps the separate add of C; the sum in one expression, or p + i * n + C, folds C into the offset.
+- **stm of constants**: a pointer parameter of an inline function gives add + stm, a local pointer gives single stores.
+- **Not reproduced**: cmp; ldrne; beq; bl (13 source forms, default flags): they give ldrne; blne or beq; ldr; bl.
+- **Do not**: put the number of the game into a statement, or widen a u8 / s16 whose address is passed on, to win points. Both passed the
+  meaning guard of the search and changed what the draft computes.
+
+## g6t2577: forms from hand reports, each with the aligned (or word) change of its pair
+- **if (m == 2) {loop} else if (!call) {..}** gave the game's block order; **if (m != 2)** first did not (words 246 -> 218).
+- **__forceinline square-sum** with an inner p[x] and p += stride: aligned 133 -> 112.
+- **Decoding one index into two** with assignments in every if/else arm from two source locals, not adjusting them in place: 159 -> 138.
+- **Float clamps as vcmpe + predicated vmov**: a __forceinline ClampF(v, lo, hi); open if/else gave integer compares (75 -> 51).
+- **Vec3 temporaries** declared at case scope, not per block: aligned 83 -> 77; member statements beat an inline AddVec returning Vec3 (92 -> 83).
+- **Declaration order of a local array against another aggregate** moves the frame: aligned 83 -> 69.
+- **A container's members stored elements, end, size, allocator** (allocator last): aligned 65 -> 35.
+- **A row that stores vptrs and returns r0** is a constructor: a real ctor with typed members, not stored vtables (76 -> 45).
+- **A test of -1 that armcc jump-threads away**: move the if/switch into a __forceinline that takes the value (aligned 96 -> 65).
+- **Vtable loaded after the argument**: put the argument in a local first, then e->vf(t, name) (aligned 18 -> 6).
+
+## g6t2799: forms from g6t2749-2792 (landing, family, signature and tool agents)
+- **Two similar case blocks** may declare their two records in opposite order (src,dst / dst,src); that alone made armcc merge the two calls and ended "calls 2 > 0" (004A4AE0 191 -> 47). Read each case's sp offsets.
+- **State-machine loaders**: repeated load/build/release steps are static __forceinline helpers with reference parameters (0049DA2C 188 -> 46). Loop constants passed as parameters of the helper holding new[] + loop load before the call.
+- **Scene node factory**: new T(heap, res, arg); Initialize; parent->AttachChild(node) (node array at +0x14).
+- **Outgoing stack-arg words** are overlaid by locals; an inline helper around a local record moves it down to the game offset. **Spill slots** are coloured like registers: operand order in a sum moves them; parameter order, local order, else/switch and pointer/reference do not.
+- **By-value struct in a __forceinline** can cost words (KgPoint16: aligned 56 -> 80); const reference parameters restore it.
+- **Unused local holding a load order**: use it (float k = 0.3f; if (c) v = k;) and the HACK mark goes away.
+- **An arc-cosine clamp** as a __forceinline with early returns: three twins 37-39 -> 16-17.
+- **ldr r1,=0x30000000 for a mov-able constant** is an absolute trace-string symbol (DllQuery_TraceStr000).
+- **Number parsers**: declaration order value, min, max, found, minLimit, maxLimit and value = .. before ++it; u64: value *= radix; const U scaled = value; if (max - digit < value) return false; value = scaled + digit (0056B000, fpreg).
+- **A copy helper __ARM_common_memcpy4_8** is armcc's own, emitted for assigning an 8-byte struct of alignment 1 or 2: not a source row. A struct of 3 halfwords: element copies, not memcpy or a packed copy (that spills self).
+- **By-value load of an align-1/2 struct** (T a = p->m) can look like a call in the callee list (four u16, DllUSSecretBase).
+- **Frequent globals**: one u64 store gives strd; a callee with a u64 in r2:r3 has no r1 argument.
+- Not found (leave): dead ldrb kept before mov (003AA098), uxth after clz (DllKawaigari:2203C), shared tail kept in a middle case (cross-jump), vldr/vstr for float members of a typed copy, locals inside the outgoing argument area.
+- Tools, open when folded: match.py name regex can hang on long __rw names; (-g changes no code, checked on 800 drafts); gamemeaning lets ties pass against a kept draft that no longer compiles; a callee declared as a new C1 symbol or globals in a module's .bss can read NOT JUDGED / unequal; fm_show name-differs crash with several rows.
+
+## g6t2821: forms from g6t2793-2813
+- **Argument move order** (add r2; mov r0; mov r1): an inline with u32 *const & parameters. **Virtual base + 8**: put the vbase pointer in a local u8 *b, pass b + 8. **Pool word order**: data_X[1] instead of the symbol at X + 4, the constant passed through a const int & inline.
+- **push {r4,r5} on a forwarding virtual call**: the function takes and passes on r2,r3 too. **mov r1,sp; mov r2,#n**: copy(dst, (load(buf), buf), n) with the comma.
+- **uxthhi in a binary search on u16 bounds**: s32 lo/hi, three-way if with the < arm first. **ldrgt, not ldrbgt**: a while/for loop reading o = arr[i] before the compare.
+- **do { m = 0; .. } while (m)** jump-threaded where the game reloads the flag: the member is bool. **Two floats read from the stack**: a struct that is no VFP homogeneous aggregate (union member).
+- **subs; cmp r0,#0**: s64 d = (s64)a - b; if ((s32)d >= 0). **Single loop instead of an if pair**: for (i < 2) if (mode == i || mode == 2) f(a[i]) with a local pointer to the global.
+- **ldrne/vldrne where the game branches**: typed member struct returning f32 does this; open. **A long state machine**: one inline next-state step (m = (m + 1) % n, flags, step = 0) also gives the constant-propagated smlal forms.
+- Not found: command records of an inline helper sharing one stack slot; 0xFFFF compare split (sub #0xff00; subs #0xff); mul+add where armcc forms mla; mov r1,sp before mvn r3; vstr before vstmia; a u64 by one strd out of a real ctor.
+- Screening stored drafts in one armcc batch per row plus aligned.distance is far cheaper than bestof.judge per draft; judge both games only for winners.
+- Tools, open when folded: a kept goto draft rewrite is skipped when a comment follows { (gototidy); a new dtor/ctor symbol can resolve by regex to a wrong address (add it in config symbols.d); a //@flags set missing from project.toml stops the whole batch; a BEHAVE change from partial to unequal on a kept offer needs a look; local auto placement can move a plain script or refuse once (name the machine).
+- Scripts: ProcessPoolExecutor needs a fork context when the script comes from stdin; never name a scratch script after a standard module (copy.py).
+
+## g6t2837: forms from g6t2813-2826 (nearly finished rows; counts in LANDING_NEARLY.md)
+- **SceneNode::Accept shape** (add r0,r5,#0x10; ldrd of begin/end; b to the test; ldrne in the test): a child range plus a functor by const ref,
+  loop for (Node *n; n = At(it, end), it != end; ++it). At() returns an uninitialised local at the end; the loop is not rotated at -O3 -Otime
+  (nw::gfx::AcceptChildren). A guarded do-while on raw offsets stays at 1-2. A variant with ldrne at the latch only came near with -Ospace.
+- **Indexed u16 pair** ((u16*)p)[i*4] -> array of struct {u16 id; u16 x;} (add ip; ldrh [ip]). **index / 8**: s32 byte = i / 8; s32 bit = i % 8.
+- **Int struct built from helper parameters** (mov r2,r1; mov r3,r1; stm): __forceinline Set(o, x, y, z) { T t = {x,y,z}; *o = t; }.
+- **ctor-like zeroing before the test**: the stores in the outer function, the test in a static __forceinline Setup(self, data).
+- **Self-relative offsets** (ldr r1,[r0,#8]!; addne): CurveOffsetPtr<u8>(self->m_8) (code_CurveAnim.h).
+- **Typed records, one inline Set per level** (table.SetEntry -> row.SetEntry) for the add chain of a nested index.
+- **Copy helper returning the end** (add r0,r0,r5): dst = Copy(self, dst), Copy returns dst + (size & ~3).
+- **Bit test** (ands r0,r0,r2,lsl r1): u32 v = ..; return (v & (1 << i)) ? 1 : 0;. **Pointer result** (add r0,#4 last): return the pointer, not a bool.
+- **switch for state chains** (moveq for states 0..3, fall-through into return): case 3: if (!f()) break; ++; case 4: return 2;. tst r1,#1; cmpne r1,#0: the && form in a fall-through case.
+- **Constructor constants**: check the bits (0.19999999f is not 0.2f). A second vtable offset one word off shows a header slot too many.
+- Screening: compile the variants with match.compile_source and print the asm per file; this finds a loop form far faster than hand_judge rounds.
+- Scripts: no file named like a standard module (copy.py, dis.py); ProcessPoolExecutor from stdin needs mp_context=get_context("fork").
+- Guard and tools, open when folded: distance 0 from the game on every kind does not prove equal meaning; a compile error alone does not prove a kept draft broken (a shared header breaks both); a //@flags set missing from project.toml stops a whole batch; hand_judge --offer refuses new headers until they are merged.
+
+## g6t2858: forms from g6t2827-2846 (open kinds solved: see LANDING_NEARLY.md)
+- **Cold assert block** (beq end; .. b back): while (key == 0 || key == 1) { assert(); break; }. **Loop bne to i++ at the end**: assert then break inside the loop.
+- **sub r4,r1,#0x20; ldrh [r4,#4]** (header before a block): const Header &h = ((const Header*)p)[-1]; h.m_4.
+- **ldm sp where ours ldm r0**: Vec3 v; v.Set(..); then copy (not v = Vec3Init(..)). **Stack object with zeroing and a 0x64 copy**: inside one __forceinline, fields zeroed x, y, z, w.
+- **strb of an mvn register**: the byte member is s8 = -1. **ptmf constant** (ldr, ldr, str!, str!): copy it through a local, then assign.
+- **Pointer-to-member list search**: for (;;) in a __forceinline Find(cmd, g) reading cmd->m_00 each time, out reference bound first.
+- **sxth/uxth**: the callee parameter is s16, the local s32. **and r1,r0,#0xff before a call**: callee return u32 and next parameter u8.
+- **Chunk walk**: keep a u32 *c header pointer beside u8 *p, size = c[1] + 0x10; a one-case switch gives subs.
+- **bic/orr with lsl pairs**: bit fields, the kind set by a static __forceinline SetKind(head, flag). **vcvt u32**: (f32)(u32)x.
+- **Hand __aeabi_vec_ctor call** (arguments out of order, wrong frame): class Hit { Hit(); }; in an array member. Never call the helper by hand.
+- **table[i] then +8**: an ldr without the add loads a member (row pointer). **String walk** (add #2; str lsl #1): the step in a static __forceinline Skip(str, line).
+- **movhs r1,#0 before blo**: s32 index = -1; set 0 inside the test; if (index >= 0). **moveq before bne**: bool local of the condition, used in the if.
+- **Same switch arm**: the game has one bl site -> keep ?: ; two bl sites -> if/else calls (DllHeading:8F0 got worse with if/else).
+- Guard and offer, open when folded: a ctor result is not equated with the game ctor address; a constant in r1 at a zero-argument call counts as argument; a veneer call can fail arity; real buffers passed with their size can read as padding; bl words inside a string span are taken as data.
+- Before blaming the draft for a refusal: a main function reached through an import stub needs its symbols.py add line (config/g6/import_alias_as.tsv; DllSequence:1B70 508->165); a function-local static needs its symbol name (_ZZ..; 00319ED8). Commit headers with the draft; offer the header first.
+- unlanded.tsv: local-type hides the meaning verdict (77 of 91 refused after the header move); write //<header> blocks into include/ and re-judge. A goto to a shared tail in if chains = nested if. Swapping operand order in a shared header (pead string) breaks other instantiations.
+- g6t2875, dead load (ldrne r0,[r0,#0x468] with the value unused): first try a getter armlink inlined (g6t294/g6t321; a conditional blne leaves a conditional ldrne): 001EAB1C/EABA4/ECAB4/ED174/EEB5C match with Unk_main_ExtArcInfo::GetM468(). Project rule: volatile only on a member/global the game loads and does not use, with a comment naming the row and instructions, never to steer registers or order (honest.py still judges any such source hack).
+
+## g6t2877: forms from g6t2844-2872 (landed unless marked open)
+- **Position of a load decided by an inline**: IsSlotUsed(u32 slot, Sub *p) with the slot first loads the global before the range check (0044FC88); int i as parameter and u8 idx = i inside the if keeps and #0xff behind the branch (DllBattle); Get() as if (m_c >= m_8) return m_4; loads m_c first (0032F5D0).
+- **mov r1,r5; mov r2,r6; mov r3,#0 before a bl**: { u32 s = slot, a = anim; f(p, s, a, 0); } (0033E87C). **Late mov r5,r1**: the allocation in a helper Alloc(u8 *&out, n, heap) (003A8064).
+- **vldr s0,[pc] before vstmia**: the factor is a local, f32 rad = 0.017453292f (move floatk). **Constant loaded as an int**: Add(f32 &d, const f32 &s) for vec += (DllBattle:8BD8).
+- **bhi/bls against blo/bhs**: bool InRange(u32 i, u32 n) { return i < n; } and if (!InRange(..)) (DllTitle). Floats bgt/bls against bhi/ble: an early return inside an inline helper, no spelling of the condition does it (0054B228).
+- **ldrb above strb**: store through u8 &w = m_19c, bound for that store only (DllPssAssistPower). **strh between two str of one value**: write the array element before the u16 store (DllUSSecretBase).
+- **Shared strb or call of two arms**: a flag set in the arms and one if after them (00464BE8, 00484114: 87 -> 22).
+- **Tail call after f(&local)**: the local lives in a static __forceinline Query(obj, u8 &out) (DllLangSelect). **bxeq/thunk predication**: a return per id, no else chain (DllField:E8DAC).
+- **ldm r1,{r1,r3}; ldrb r2**: Check(sub, const Pair &q) { Pair p = q; .. } and the flag as an argument (DllKawaigariArrange). **ldrd/strd, then the data pointer**: p->SetSlot(*src), the pair copied in the member inline.
+- **mov r1,#0; mov r0,r1; str r1 in the default arm**: Give(list, num, count) { *count = num; return list; } called in every case (004EA3C4). **ldreq/streq of a float value**: copy the u32 of the union (004C3F24).
+- **m2c numbers**: MULTU_HI(0xCCCCCCCD, x*255) << 22 >> 24 is (x * 0xFF) / 5 as u8; + 4 on a u32 * is + 1; compare every call argument with the pool words (002BE84C passed 0x2ED1 for &data_00695820).
+- **add r5,r4,#4; str [r5,#4]**: the two members are a struct member at +4 (DllTownmap). **new (alloc) T with mov r1,#0; str r1,[r0,#4] before the vtable**: real ctor with field_4(0) and a class operator new(size_t, A *) throw().
+- **One-step count loop**: two counters summed at the end are one plain for over i < n; armcc unrolls by 2 itself (004E8FF0).
+- **Traversal**: nw::gfx::AcceptChildren(node, visitor) exists in a header (14 rows): grep include/ for a helper before writing the loop.
+- Kept drafts that are wrong and score well: return -1 at the entry (001F4058), one constant for two data pointers (0041942C). Correct them first, the count goes up.
+- Headers: test -e before creating one (Unk_FloatCurve.h was overwritten); renaming a base slot breaks other overriders; a new virtual goes in the place of the last placeholder slot.
+- Not source rows: DllTitle 4-byte span, 0014FFDC (span ends at a bl), veneers.
+
+## g6t2892: forms from g6t2863-2883 (landed unless marked open)
+- **Thunk and partner** (DllPssAssistPower:2CC4): one body must fit both: early if (x == 1) return true; then one && chain; judge both markers for every variant.
+- **moveq r5,#0; beq; ctor; mov r5,r0** before the vtable store, result used later: subclass with an inline ctor, ev = new (heap) E(heap); Add(ev); E *made = ev; made->m_18 = .. (DllField:95CE8).
+- **Saved registers of two parameters swapped**: copy them (s32 first = a; second = b) before the first data load (0044F834).
+- **ldrb [r6,#8]! and a second self copy**: Obj *s = self; declared before the assert and used in the else arm only (DllBattle:5F938).
+- **Field address tested, then loaded** (adds #0x40; beq; ldr [r0]): T **pp = &field; if (pp == 0) return 0; e = *pp; (DllField:8114C).
+- **switch gives bne/b where the game has beq/b**: if (n == 0) .. else if (n == 1) (DllField:E92F0). **bge end; b on a thunk handler**: if/else with returns, one trailing store for both arms (DllPorocCase:E1F4).
+- **One find loop unrolled, the same one not**: armcc unrolls a __forceinline find once a file holds two users of it: one method per callbacks file (DllHologramMail:2BD8/298C). The loop test written count > i, not i < count, keeps four inlined finds matching (DllHologramMail:202C).
+- **Vtable symbol missing**: a one-word difference shown as andeq r0,r0,r8 can be _ZTV..+8 of a module class that lives in static.crs; symbols.py add .. static_tag(TAG)+8 --rev2.
+- **Stack buffer sizes**: the frame alone proves no size (alignment padding, holes, fields written through a returned pointer). armcc stores one word for char a[4] = {0}, two for a[5] or a[8]; screen the next smaller size before keeping one.
+- **Flag store keeping r0/r1** (DllTownmap:C664): a local view pointer, then view->m_7c = 1.

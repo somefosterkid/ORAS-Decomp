@@ -26,7 +26,7 @@ import bestof  # noqa: E402
 import meaning  # noqa: E402
 
 G6 = bestof.G6
-REWRITE = ("fit", "minedrules", "farfix", "scout", "quirk", "loopfix", "nearfix", "typetrial", "segmine", "fuzzytwin", "llm")
+REWRITE = ("fit", "minedrules", "farfix", "scout", "quirk", "loopfix", "nearfix", "typetrial", "segmine", "fuzzytwin")
 MAX_TOKENS = 4000
 
 

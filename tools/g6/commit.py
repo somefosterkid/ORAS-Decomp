@@ -1,6 +1,6 @@
 """commit.py [ID] -m MESSAGE [-a] [paths...]: the commit step (g6w238: a worker committed on a FAIL).
 Runs gate.sh quick (shared caches, so an unchanged tree is cheap); REFUSES to commit unless its last line
-ends in PASS; adds the 'Worker: ID' trailer, drops Co-Authored-By / Generated-with lines; stages the given paths
+ends in PASS; adds the 'Worker: ID' trailer, drops co-author and generator lines; stages the given paths
 (or commits what is already staged). Never pushes.   --full runs the full gate instead.
 """
 import argparse

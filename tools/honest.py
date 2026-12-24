@@ -32,7 +32,7 @@ what is looked for (the list ALBW ended with, plus what armcc itself reports):
               signedness-only change (int/unsigned) are not puns.
 
 an entry of config/<version>/honest_allow.txt (<source path> <reason>  # why)
-lifts one reason for one file. only the owner adds to it: a real hardware
+lifts one reason for one file. only a maintainer adds to it: a real hardware
 register is volatile, a system call is an svc. sources never excuse themselves.
 """
 import re
@@ -142,7 +142,7 @@ def _judge_image(module):
     if module not in _judged:
         try:
             _judged[module] = config.Image(module if module == "code.bin" else module + ".cro", config.VERSION)
-        except (OSError, ValueError):
+        except FileNotFoundError:       # g6t1482: a file that is there but cannot be read is an error, not 'no vtable store'
             _judged[module] = None
     return _judged[module]
 
@@ -209,7 +209,51 @@ def pool_vtable(name):
     return _pooled[name]
 
 
+# an assignment to an object's first word: the vptr slot
+VPTR_SYM = re.compile(r"(?:M2C_FIELD\(\w+, [\w ]+\*+, 0\)|\*\s*\((?:[^()=;]*)\)\s*\w+|(?<![\w\])] )\*\w+|\w+\[0\])"
+                      r"\s*=\s*(?:\([^()=;]*\)\s*)*&?\s*data_(?:([A-Za-z]\w*?)_)?([0-9A-Fa-f]{8})(?![A-Za-z0-9])(?!\s*\[)")
+
+
+def near_vtable(module, at, image=None):
+    """g6t1159: the address misses a vtable's address point by up to 8 bytes: the RTTI words before it, or a slot
+    inside the table after it (a word after the table's end is other data). A hand vtable store with a wrong
+    address is the same trick and was passed"""
+    pts = _vtable_points().get(module, ())
+    if any(0 < p - at <= 8 for p in pts):
+        return True
+    if not any(0 < at - p <= 8 for p in pts) or image is None:
+        return False
+    try:
+        if module == "code.bin":
+            return image.in_code(image.word(at) & ~1)
+        got = image.reloc(at)
+    except Exception:   # noqa
+        return False
+    return bool(got) and (got[0] == "far" or (got[0] == "here" and image.in_code(got[1])))
+
+
+def wrong_vtable_store(text):
+    for m in VPTR_SYM.finditer(text):
+        module = m.group(1) or "code.bin"
+        image = _judge_image(module)
+        if image is None:
+            continue
+        try:
+            at = image.translate(int(m.group(2), 16))
+        except Exception:   # noqa
+            continue
+        if near_vtable(module, at, image):     # the judged address only: the name itself is a v1.4 address
+            return True
+    return False
+
+
 def vtable_store(text, modules=None):
+    if wrong_vtable_store(text):
+        return True
+    return _vtable_store(text, modules)
+
+
+def _vtable_store(text, modules=None):
     """a vtable's address assigned by hand: the vtable symbol, its address as a number, or a
     literal-pool word holding it."""
     for m in re.finditer(r"=\s*(?:\([^()=;]*\)\s*)?(&?)\s*(data_\w+|_ZTV\w+)", text):

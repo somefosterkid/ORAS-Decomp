@@ -22,7 +22,9 @@ Honest drafts refused by gamemeaning/meaning.py (g6t1019, g6t1020, g6t1027). Nev
 ## Tools
 gamemeaning.py, meaning.py, calltax, reoffer_refused; add a test for accepted and refused cases with any guard change.
 
-## Guard counts static inline helpers (g6t1035, fixed g6t1038)
-- meaning.py now reads the draft's own static inline helpers (and header inlines with locals) as their inlined body, not as calls; a helper that adds a call or drops an argument is still refused (a correct refusal when armcc merged two arms into one bl).
-- BEHAVE unequal vs unequal: rule C refuses only when aligned is farther or tied (g6t1038); not a harness bug.
-- hand_judge --offer refuses a //@flags set main's project.toml lacks.
+## Known false refusals (g6t1451, open: report the row, do not edit around)
+- ret(sub_<Mod>_000001xx) vs ret(its code.bin name); `strd` counted as another store than two `str`; a `b` over a literal pool read as a second path into the next call.
+- A static inline helper from a shared header counted as a new call (calls [] -> X): write it __forceinline or call directly. Draft-local helpers are read inline (g6t1038).
+- Check the source first: stores 2 > 0 was real once (++m_token placed before a list destructor in a case block).
+- hand_judge now WARNS at PENDING time when the guard would refuse the draft at merge.
+- Changing a guard (its own reviewed job): first re-judge every matched function with the touched pattern (must stay at distance 0), and extend a rule only where the game shows a site (g6t1468).

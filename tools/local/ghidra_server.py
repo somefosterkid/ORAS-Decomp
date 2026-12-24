@@ -72,7 +72,7 @@ GHIDRA = os.environ.get("GHIDRA_INSTALL_DIR", str(_PATHS.get("ghidra_install", "
 PROJECT_DIR = os.path.join(str(PROJECT_ROOT), "build", "ghidra")
 PROJECT = config.PROJECT.get("ghidra", {}).get("name", "project")
 EXECUTABLE = "code.bin"
-DEFAULT_JAVA = r"C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot"
+DEFAULT_JAVA = os.environ.get("JAVA_HOME", "")
 
 
 # --- the client ---

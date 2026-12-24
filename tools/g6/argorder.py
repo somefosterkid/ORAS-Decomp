@@ -315,6 +315,18 @@ def hoists(body, pro):
         new = b.edits(allch)
         if new:
             out.append(("all.asc", new))
+    # all.k<j> (g6t1168, DllKawaigariArrange:0x00003940): literal j alone named in EVERY call at once (the source
+    # passed the same kind of id through a variable / wrapper at all of them; one call at a time does not show it)
+    for j in range(3):
+        ch, used_k, n = [], set(), 0
+        for s in sites:
+            r = hoist_edit(b, s, pro, [j], used_k)
+            if r and r[1] > j:
+                ch += r[0]
+                n += 1
+        new = n >= 2 and b.edits(ch)
+        if new:
+            out.append(("all.k%d" % j, new))
     return out
 
 

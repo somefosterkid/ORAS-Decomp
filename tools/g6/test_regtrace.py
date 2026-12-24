@@ -234,6 +234,11 @@ def test_moves_g6t1111():
     assert ratrace.parse(lv3)[0]["order"] == [199, 198]       # level 3 prints the clash graph between the two starts
 
 
+def test_drop_unused_decls():
+    t = "void f() {\n    u8 **temp_r0_3;\n    s32 var_r1;\n    s32 x;\n    var_r1 = 0;\n}\n"
+    assert regtrace.drop_unused_decls(t) == "void f() {\n    s32 var_r1;\n    s32 x;\n    var_r1 = 0;\n}\n"
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):

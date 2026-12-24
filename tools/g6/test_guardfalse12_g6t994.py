@@ -29,11 +29,11 @@ def code(ws):
 class T(unittest.TestCase):
     def test_pic_address_is_constant(self):
         imm = gm.decode(code([LDR_R0_PC, MOV_R1_5, ADD_R0_PC, BL, BX_LR]))[6]
-        self.assertEqual(sorted(imm[0]), [0, 1])
+        self.assertEqual(sorted(gm._kregs(imm[0])), [0, 1])
 
     def test_pc_add_of_loaded_value_is_not_constant(self):
         imm = gm.decode(code([LDR_R0_R4, MOV_R1_5, ADD_R0_PC, BL, BX_LR]))[6]
-        self.assertEqual(sorted(imm[0]), [1])
+        self.assertEqual(sorted(gm._kregs(imm[0])), [1])
 
     def test_sp_mark_cleared_by_reload(self):
         got = gm._arity_cfg([ADD_R0_SP8, STM_R0_R2_R8, MOV_R2_37, LDR_R0_R6, BL, BX_LR], sp=True)

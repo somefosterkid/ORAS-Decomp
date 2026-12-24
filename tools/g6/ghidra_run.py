@@ -33,6 +33,7 @@ import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the d
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import argparse
+import bisect
 import csv
 import os
 import re
@@ -77,9 +78,14 @@ def fresh_queues():
     if stamp.exists() and stamp.read_text().strip() == h.hexdigest() and (QUEUES_AUTO / "main.tsv").exists():
         return QUEUES_AUTO
     QUEUES_AUTO.mkdir(parents=True, exist_ok=True)
-    subprocess.run([sys.executable, "-I", str(Path(__file__).resolve().parent / "queues.py"), "--out", str(QUEUES_AUTO)],
-                   check=True, stdout=subprocess.DEVNULL)
-    stamp.write_text(h.hexdigest() + "\n")
+    import fcntl
+    with open(str(QUEUES_AUTO) + ".lock", "w") as lock:      # g6t1776: several processes on one copy raced here
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if stamp.exists() and stamp.read_text().strip() == h.hexdigest() and (QUEUES_AUTO / "main.tsv").exists():
+            return QUEUES_AUTO
+        subprocess.run([sys.executable, "-I", str(Path(__file__).resolve().parent / "queues.py"), "--out",
+                        str(QUEUES_AUTO)], check=True, stdout=subprocess.DEVNULL)
+        stamp.write_text(h.hexdigest() + "\n")
     return QUEUES_AUTO
 VERSION = "as-rev2"
 BSS = 0x40000000
@@ -131,7 +137,30 @@ def queue_rows():
                             q[k] = ""
                     q["body"] = r["body"]
                     rows[(mod, st)] = q
+    _queue_left(rows)
     return rows
+
+
+def _queue_left(rows):
+    """g6t1673: a starts.d cut with no queued holder below it (the first function of a module, or the holder is
+    matched) was in no queue: m2c_draft said "no asm" and it never got a draft. Queue it like any queued row of
+    its module; matched rows stay out."""
+    left = [(mod, r) for mod, fr in functions().items() for r in fr
+            if (mod, int(r["start"], 16)) in WORKER_ROWS and (mod, int(r["start"], 16)) not in rows and r["main"]]
+    if not left:
+        return
+    with open(config.ROOT / "config" / VERSION / "matched.csv", encoding="utf-8") as f:
+        done = {match.canon_where(r["where"]) for r in csv.DictReader(f)}
+    for mod, r in left:
+        st, main = int(r["start"], 16), int(r["main"], 16)
+        where = match.canon_where(("%s:0x%08X" % (mod, main)) if mod != "code.bin" else "0x%08X" % main)
+        near = min((k for k in rows if k[0] == mod), key=lambda k: abs(k[1] - st), default=None)
+        if where in done or near is None:
+            continue
+        q = dict(rows[near])
+        q.update({k: "" for k in ("name", "size") if k in q})
+        q.update(where=where, rev2="%08X" % st, body=r["body"])
+        rows[(mod, st)] = q
 
 
 def functions():
@@ -158,19 +187,20 @@ def with_worker_starts(out):
         except Exception:
             continue
         rows.sort(key=lambda r: int(r["start"], 16))
+        ks = [int(r["start"], 16) for r in rows]        # g6t1778: kept in step with rows (was rebuilt per start: 12 s a call)
         for at, mode in sorted(starts):
             try:
                 a = img.translate(at)
             except Exception:
                 continue
-            ks = [int(r["start"], 16) for r in rows]
-            if a in ks:
-                if mode == "thumb" and rows[ks.index(a)]["mode"] != "thumb":    # g6t228: re-marked Thumb
-                    rows[ks.index(a)]["mode"] = "thumb"
+            x = bisect.bisect_left(ks, a)
+            if x < len(ks) and ks[x] == a:
+                if mode == "thumb" and rows[x]["mode"] != "thumb":    # g6t228: re-marked Thumb
+                    rows[x]["mode"] = "thumb"
                     WORKER_ROWS.add((mod, a))
                 continue
-            i = max((j for j, k in enumerate(ks) if k <= a), default=None)
-            if i is None or a >= int(rows[i]["end"], 16):
+            i = x - 1
+            if i < 0 or a >= int(rows[i]["end"], 16):
                 continue
             h = rows[i]
             hs, he, hb = int(h["start"], 16), int(h["end"], 16), int(h["body"])
@@ -180,6 +210,7 @@ def with_worker_starts(out):
                      kind="-", name="", main="%08X" % at)
             n.update({k: "" for k in ("class", "slot", "method", "library") if k in n})
             rows.insert(i + 1, n)
+            ks.insert(i + 1, a)
             WORKER_ROWS.add((mod, a))
     return out
 
@@ -476,7 +507,7 @@ def sync(mods, jobs, dry=False):
             print("  %-28s %6d" % (p[0], len(p[3])))
         return
     done = []
-    # memory-sized (owner rule): at most half of MemAvailable; a JVM 3 GB, a decompiler process ~350 MB, x1.5
+    # memory-sized (project rule): at most half of MemAvailable; a JVM 3 GB, a decompiler process ~350 MB, x1.5
     budget = mem_available() * float(os.environ.get("G6_MEM_FRAC", "0.5"))   # a worker's brief may cap it lower
     # g6t283: G6_JVM_GB = measured JVM RSS (CRO sessions peak ~0.5 GB; code.bin more), default the old 3 GB
     jvm = float(os.environ.get("G6_JVM_GB", "3")) * 2 ** 30

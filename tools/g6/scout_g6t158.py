@@ -174,7 +174,7 @@ def variants(text):
 
 
 def _workers():
-    """memory-sized (owner rule): half of MemAvailable / (measured compile RSS 120 MB x 1.5), at most nproc."""
+    """memory-sized (project rule): half of MemAvailable / (measured compile RSS 120 MB x 1.5), at most nproc."""
     import os
     avail = 0
     try:

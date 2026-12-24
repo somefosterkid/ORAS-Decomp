@@ -147,7 +147,8 @@ def _arity():
     import json
     import bestof
     G6 = Path(f"{_G6_ROOT}")
-    cp = G6 / "cache" / "scout159_arity.json"
+    import ramdir
+    cp = ramdir.cache(G6 / "cache" / "scout159_arity.json")
     src = Path(bestof.TSV)
     stamp = src.stat().st_mtime if src.exists() else 0
     try:

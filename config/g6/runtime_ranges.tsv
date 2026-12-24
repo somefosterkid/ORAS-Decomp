@@ -1,0 +1,5 @@
+# Address ranges of the main module that are likely runtime library code (armcc libm, software AES), not game C++.
+# scope.py classes the game rows inside these ranges as sdk.
+# columns (tab): lo (inclusive), hi (exclusive), label, evidence
+0x004F34B0	0x004F513C	libm (fdlibm)	fdlibm constants (pi/2 words, 2/pi, 1e30f); callees are soft-double helpers and rows of this range; sdk-classed rows interleaved
+0x00540150	0x00540824	software AES	byte-wise GF(2^8) masks 0x80808080/0x7f7f7f00 and tables; no direct callers; sdk-classed row at each end

@@ -28,3 +28,10 @@ def test_same_flag_as_kept_allowed():
 def test_new_trick_over_flagged_kept_refused():
     why = h.honest_refusal(VOL, GOTO)
     assert "volatile" in why and "kept row has: goto" in why
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

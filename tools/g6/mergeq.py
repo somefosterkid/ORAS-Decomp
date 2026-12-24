@@ -11,7 +11,7 @@ Env: G6_ROOT G6_REPO G6_LOGS, G6_GATE (gate command, default tools/g6/gate.sh), 
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
-import fcntl, os, subprocess, sys, time, glob, uuid, shlex
+import fcntl, os, subprocess, sys, time, glob, uuid, shlex, importlib.util
 
 R = os.environ.get("G6_ROOT", f"{_G6_ROOT}")
 REPO = os.environ.get("G6_REPO", R + "/oras")
@@ -37,7 +37,7 @@ def stage_tree():
     if os.environ.get("G6_NO_STAGE"):
         return REPO
     wt = R + "/wt-mergeqS"
-    if not os.path.isdir(wt):
+    if not os.path.exists(wt + "/.git"):      # g6t1462: also the empty folder a RAM tree leaves after a restart
         r = subprocess.run(["bash", HERE + "/wt_new.sh", "mergeqS"], capture_output=True, text=True,
                            env=dict(os.environ, G6_ROOT=R, G6_REPO=REPO))
         if r.returncode or not os.path.isdir(wt):
@@ -72,6 +72,20 @@ def gate(base):
     return any(l.startswith("GATE full PASS") for l in out.splitlines()), out
 
 
+def judge_review(b):
+    """judging files need an independent review (judgereview.py). The checker is the one of oras (REPO), not of the caller's tree."""
+    path = REPO + "/tools/g6/judgereview.py"
+    if not os.path.exists(path):
+        path = HERE + "/judgereview.py"
+    try:
+        spec = importlib.util.spec_from_file_location("judgereview", path)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m.check(WORK, "HEAD", b, name=b)
+    except Exception as e:
+        return "judge review check failed: %s: %s" % (type(e).__name__, str(e)[-300:])
+
+
 class Batch:
     def __init__(self, log):
         self.log = log; self.verdict = {}
@@ -83,6 +97,9 @@ class Batch:
         """merge b onto HEAD; None when merged, else a DROP reason."""
         if git("rev-parse", "-q", "--verify", b + "^{commit}").returncode:
             return "no such branch"
+        why = judge_review(b)
+        if why:
+            return why
         if git("merge", "-q", "--no-ff", "--no-edit", "-m", "Merge %s into oras" % b, b).returncode:
             git("merge", "--abort"); return "conflicts"
         return None
@@ -110,9 +127,11 @@ class Batch:
                 self.say(self.verdict[b])
             return
         self.say("\n".join(out.splitlines()[-8:]))
+        why = [l[:200] for l in out.splitlines() if l.startswith(("FAIL ", "Traceback"))][:4] or out.splitlines()[-3:]
         git(*UNDO, base)
         if len(merged) == 1:
-            b = merged[0][0]; self.verdict[b] = "DROP %s: gate failed (%.1f s)" % (b, w); self.say(self.verdict[b]); return
+            b = merged[0][0]; self.verdict[b] = "\n".join(["DROP %s: gate failed (%.1f s)" % (b, w)] + ["  " + l for l in why])
+            self.say(self.verdict[b]); return
         names = [b for b, _ in merged]; h = len(names) // 2
         self.say("bisect: %s | %s" % (" ".join(names[:h]), " ".join(names[h:])))
         self.settle(names[:h]); self.settle(names[h:])
@@ -163,16 +182,11 @@ def lead():
         open(base + ".tmp", "w").write("\n".join(lines) + "\n%d\n" % rc); os.rename(base + ".tmp", base + ".out")
     kept = [b for b, v in B.verdict.items() if v.startswith("KEEP")]
     if kept and not os.environ.get("G6_NO_REAPER"):
-        # g6t572: an agent's leftover scout (11.7 h at nice 0 in wt-ID) also kept its worktree "alive" for wt_gc: kill it once the work landed
+        # g6t572: an agent's leftover scout (11.7 h at nice 0 in wt-ID) also kept its worktree busy: kill it once the work landed
         subprocess.run(["python3", "-I", REPO + "/tools/g6/reaper.py", "--ids", ",".join(kept)], stdout=open(LOGS + "/reaper.log", "a"),
                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
-    if kept and not os.environ.get("G6_NO_WT_GC"):
-        # g6t439: trigger, not only cron: drop the merged branches' idle worktrees (untracked files are tarred first); idle window 120 min
-        subprocess.Popen(["flock", "-n", f"{_G6_ROOT}/cache/wt_gc.lock", "nice", "-n", "10", "python3", "-I", REPO + "/tools/g6/wt_gc.py",
-                          "--apply", "--only", ",".join(kept)], stdout=open(LOGS + "/wt_gc.log", "a"), stderr=subprocess.STDOUT,
-                         stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
     if kept and not os.path.exists(f"{_G6_ROOT}/locks/bg.pause") and not os.environ.get("G6_NO_RERUN"):
-        # g6t579: trigger, not a timer: the paying scouts (config/rerun_scouts.txt) rerun on drafts whose key changed (>= 40 rows pending)
+        # g6t579: trigger, not a timer: the paying scouts (config/g6/rerun_scouts.txt) rerun on drafts whose key changed (>= 40 rows pending)
         subprocess.Popen(["bash", "-c", f"flock -n {_G6_ROOT}/locks/rerun_changed.lock python3 -I %s/tools/g6/rerun_changed.py; exec flock -n {_G6_ROOT}/locks/reoffer_aligned.lock nice -n 19 python3 -I %s/tools/g6/reoffer_aligned.py" % (REPO, REPO)], stdout=open(LOGS + "/rerun_changed.log", "a"),
                          stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
     if kept and not os.path.exists(f"{_G6_ROOT}/locks/bg.pause") and not os.environ.get("G6_NO_RERUN_FIXERS"):
@@ -202,14 +216,16 @@ def lead():
         os.makedirs(f"{_G6_ROOT}/locks", exist_ok=True)      # g6t665: bestrejudge has no lock; a skipped run is fine (stamp-incremental, the next KEEP catches up)
         subprocess.Popen(["flock", "-n", f"{_G6_ROOT}/locks/bestrejudge.lock", "nice", "-n", "19", "python3", "-I", REPO + "/tools/g6/bestrejudge.py"], stdout=open(LOGS + "/bestrejudge_merge.log", "a"),
                          stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
+    if kept and not os.path.exists(R + "/locks/hdrcheck.pause") and not os.environ.get("G6_NO_HDRCHECK"):
+        # g6t1361: trigger, not a timer: a merge moved include/ -> compile the kept drafts that use the moved headers, respell the
+        # ones that broke, list the rest in logs/hdr_broken.tsv (one line each). Own switch, not bg.pause: a git
+        # diff when include/ did not move, else about 11 s; one copy at a time, the running one covers a later merge (hook()).
+        subprocess.Popen(["nice", "-n", "19", "python3", "-I", REPO + "/tools/g6/hdrmend.py", "--hook"], stdout=open(LOGS + "/hdrcheck.log", "a"),
+                         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
     if any(v.startswith("KEEP") for v in B.verdict.values()) and not os.environ.get("G6_NO_REDRAFT_CHANGED"):
         # g6t626: trigger, not a timer: include/ or a drafter tool changed -> the m2c redraft of the rows whose key (asm + the
         # context they see) has no cached output; returns at once when the input stamp is recorded (cache/redraft_state.txt)
         subprocess.Popen(["nice", "-n", "19", "python3", "-I", REPO + "/tools/g6/redraft_changed.py"], stdout=open(LOGS + "/redraft_changed.log", "a"),
-                         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
-    if any(v.startswith("KEEP") for v in B.verdict.values()) and not os.environ.get("G6_NO_GHIDRAVAR"):
-        # g6t836: trigger, not a timer: the Ghidra cproto variant's inputs moved -> a request for the Ghidra variant (returns at once when the stamp is unchanged)
-        subprocess.Popen(["nice", "-n", "19", "python3", "-I", REPO + "/tools/g6/ghidra_variant.py", "stamp"], stdout=open(LOGS + "/ghidravar.log", "a"),
                          stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
     if kept and not os.path.exists(f"{_G6_ROOT}/locks/bg.pause") and not os.environ.get("G6_NO_DTORDRAFT"):
         # g6t794: trigger, not a timer: the structor drafter ('~C() {}' / DEBUG_OUT on unmatched slot 0/1 rows) judges only the
@@ -217,6 +233,26 @@ def lead():
         os.makedirs(f"{_G6_ROOT}/locks", exist_ok=True)
         subprocess.Popen(["flock", "-n", f"{_G6_ROOT}/locks/dtordraft.lock", "nice", "-n", "19", "python3", "-I", REPO + "/tools/g6/dtordraft.py", "--changed", "--workers", "4"],
                          stdout=open(LOGS + "/dtordraft.log", "a"), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True, close_fds=True)
+
+
+def dirty(branches, repo=None):
+    """g6t1222: a branch whose worktree still holds uncommitted work under src/include/config/tools would merge without it and
+    say KEEP (landlint land leaves its files uncommitted). One REFUSED line per such branch."""
+    out = subprocess.run(["git", "worktree", "list", "--porcelain"], cwd=repo or REPO, capture_output=True, text=True).stdout
+    where = {}
+    for block in out.split("\n\n"):
+        d = dict(l.split(" ", 1) for l in block.splitlines() if " " in l)
+        if d.get("branch", "").startswith("refs/heads/"): where[d["branch"][11:]] = d["worktree"]
+    bad = []
+    for b in branches:
+        w = where.get(b)
+        if not w or not os.path.isdir(w): continue
+        st = subprocess.run(["git", "status", "--porcelain", "--", "src", "include", "config", "tools"], cwd=w, capture_output=True, text=True).stdout.splitlines()
+        st = [l for l in st if not (l[3:].startswith("config/") and l.endswith("/imports.csv"))]   # g6t1337: the gate regenerates it, the queue commits it
+        if st:
+            bad.append("REFUSED %s: %d uncommitted file(s) in %s would be left out of the merge (e.g. %s). Commit them (git add + commit) or remove them, then merge again; "
+                       "G6_DIRTY_OK=1 merges without them." % (b, len(st), w, ", ".join(l[3:] for l in st[:3])))
+    return bad
 
 
 def main():
@@ -228,10 +264,18 @@ def main():
     except Exception:
         pass
     a = sys.argv[1:]
+    if not [x for x in a if x != "--dry-run"]:     # g6t1174: no id = the current branch
+        r = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True)
+        b = r.stdout.strip()
+        if r.returncode or b in ("oras", "HEAD", ""):
+            print("usage: merge.sh [--dry-run] [BRANCH...]  (no BRANCH = current branch, not oras)"); return 2
+        a = a + [b]
+        print("merge.sh: branch %s" % b, flush=True)
     if (a and a[0] == "--dry-run") or os.environ.get("G6_NO_BATCH"):
         os.execv("/bin/bash", ["bash", HERE + "/merge_serial.sh", *a])
-    if not a:
-        print("usage: merge.sh [--dry-run] BRANCH..."); return 2
+    bad = dirty(a)
+    if bad and not os.environ.get("G6_DIRTY_OK"):
+        print("\n".join(bad)); return 2
     os.makedirs(Q, exist_ok=True)
     base = "%s/%d-%s" % (Q, time.time_ns(), uuid.uuid4().hex[:6])
     open(base + ".tmp", "w").write(" ".join(a) + "\n"); os.rename(base + ".tmp", base + ".req")
@@ -250,7 +294,20 @@ def main():
     for e in (".out", ".run", ".req"):
         try: os.unlink(base + e)
         except OSError: pass
+    pending_offers(a, txt[:-1])
     return rc
+
+
+def pending_offers(branches, lines):
+    """g6t1174: the offers that waited for these branches' headers; outside the merge lock. Never changes the exit code."""
+    tool = REPO + "/tools/g6/pendoffer.py"
+    if os.environ.get("G6_NO_PENDOFFER") or not os.path.exists(tool):
+        return
+    kept = [b for b in branches if any(l.startswith("KEEP %s " % b) for l in lines)]
+    sys.stdout.flush()
+    for cmd, bs in (("run", kept), ("list", [b for b in branches if b not in kept])):
+        if bs:
+            subprocess.run(["nice", "-n", "19", sys.executable, tool, cmd, *bs], cwd=REPO)
 
 
 if __name__ == "__main__":

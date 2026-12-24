@@ -24,6 +24,7 @@ the public kernel call numbers. No SDK source is used. Nothing here decompiles a
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
 _G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
+import os as _ws_os, sys as _ws_sys; _ws_sys.path.insert(0, _ws_os.path.dirname(_ws_os.path.abspath(__file__))); from workscope import WORK_CLASSES  # g6t2873
 import collections, csv, hashlib, pickle, re, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -34,8 +35,8 @@ OUT = ROOT / "config" / "g6" / "sdk_surface.tsv"
 NAMES = ROOT / "config" / "g6" / "sdk_names.tsv"
 HEADER = ROOT / "include" / "sdk" / "sdk_surface.h"
 VER = "as-rev2"
-WORK = ("game", "lib-nw")
-EDGE = ("sdk", "sdk-svc", "sdk-ipc", "thumb-runtime", "online", "online-touch")
+WORK = tuple(sorted(WORK_CLASSES))
+EDGE = ("sdk", "sdk-svc", "sdk-ipc", "thumb-runtime", "online", "online-touch", "pead-unused", "compiler-runtime")
 # public kernel call numbers (the svc instruction's immediate): the port's kernel layer
 SVC = {0x01: "ControlMemory", 0x02: "QueryMemory", 0x03: "ExitProcess", 0x08: "CreateThread", 0x09: "ExitThread",
        0x0A: "SleepThread", 0x0B: "GetThreadPriority", 0x0C: "SetThreadPriority", 0x13: "CreateMutex",
@@ -422,6 +423,8 @@ def write_headers():
         inc = "types.h"
         if re.search(r"\b(Vec[234]|Mtx3[34]f?|Mtx44)\b", r["proto"]):
             inc = "MathTypes.h"     # g6t933: the float math helpers take the shared vector/matrix types
+        elif re.search(r"\bTimeSpan\b", r["proto"]):
+            inc = "TimeSpan.h"      # g6t2727: by value, an s64 parameter makes armcc keep a literal span in a saved register
         text = "%s\n// %s: %s\n// evidence: %s\n#ifndef %s\n#define %s\n\n#include \"%s\"\n\n%s\n\n#endif\n" % (
             MARK, r["name"], r["does"], r["evidence"], g, g, inc, r["proto"])
         if p.exists() and MARK not in p.read_text():

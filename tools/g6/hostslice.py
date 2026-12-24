@@ -139,8 +139,13 @@ RUNTIME = re.compile(r"^(_Znw|_Zna|_Zdl|_Zda|__cxa_|__gxx_|__dso_handle|_GLOBAL_
 
 def bucket_undef(sym, dem, mod, sdk, markers, imports=None):
     m = MODSYM.search(dem)
-    if imports and m and (m.group(1), m.group(2).upper()) in imports:
-        tm, ta, tn = imports[(m.group(1), m.group(2).upper())]
+    k = None
+    if imports and m:       # g6t1544: the symbol has the main offset of the stub, imports.csv the Rev 2 one
+        import importmap
+        at = importmap.stub_rev2("as-rev2", m.group(1), int(m.group(2), 16))
+        k = None if at is None else (m.group(1), "%08X" % at)
+    if k in (imports or {}):
+        tm, ta, tn = imports[k]
         if tn and RUNTIME.match(tn):
             return "import_stub:runtime", tn
         if ta in sdk:
@@ -254,9 +259,9 @@ def run(files, label, mods, out=None):
     ahow = collections.Counter(how for t, how in amap.values())
     mvals = set(markers.values())
     tab = importalias.load("as")
-    intree = sum(1 for s in missing if (importalias.stub_key(dem.get(s, s)) in tab
-                                        and tab[importalias.stub_key(dem.get(s, s))][1] == ""
-                                        and tab[importalias.stub_key(dem.get(s, s))][0] in mvals))
+    intree = sum(1 for s in missing if (importalias.table_key(dem.get(s, s)) in tab
+                                        and tab[importalias.table_key(dem.get(s, s))][1] == ""
+                                        and tab[importalias.table_key(dem.get(s, s))][0] in mvals))
     trapped = collections.Counter(b for sym, d, b, x, n in rows if sym not in alias)
     rsp.write_text("\n".join(["-Wl,--defsym=" + s + "=" + alias.get(s, "hostslice_trap") for s in missing] + [str(o) for o in objs]))
     exe = OUT / ("slice_" + label)

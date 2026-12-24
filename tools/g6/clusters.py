@@ -50,4 +50,5 @@ def main():
             fh.write("%d\t%d\t%d\t%d\t%s\t%s\n" % (i, len(c), tw, tw - W(best), best, ",".join(sorted(c))))
     print("clusters %d rows %d -> %s (%.0fs)" % (len(multi), sum(map(len, multi)), out, time.time() - t0))
 
-main()
+if __name__ == "__main__":      # g6t1425: a forkserver pool worker imports this file again
+    main()

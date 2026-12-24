@@ -1,4 +1,4 @@
-"""fragflags: cheap structural flags of a function's words, shared by ctxpack and claim.py nextshare (g6t93).
+"""fragflags: cheap structural flags of a function's words, used by ctxpack (g6t93).
 
   fragment    no prologue (no push with lr first) but it pops pc or reads r4-r11 before writing it: the tail of
               another function, or a body starting inside one; do not write a function for it (addstart.py first)

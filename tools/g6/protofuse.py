@@ -19,6 +19,7 @@ core count above Ghidra's) keep the evidence-backed minimum and are listed by th
 pair signatures are left alone. G6_PROTOFUSE=0: off (m2c_draft.protos).
   python3 -I tools/g6/protofuse.py [--list N]       # census: how many Ghidra signatures change, conflicts
 """
+import functools
 import csv, json, re, signal, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -69,7 +70,7 @@ def intparams():
     return _EV["i"]
 
 
-def nfloat(key):
+def _nfloat(key):
     """(evidence float parameter count, conflict text or '') for a paramcount-style key"""
     e = evidence().get(key)
     if not e:
@@ -82,6 +83,21 @@ def nfloat(key):
         # past what every caller sets is a call-site scan that stopped early -> the larger, listed
         return max(v, own), "vfp %d own %d" % (v, own)
     return v, ""
+
+
+def nfloat(key):
+    """_nfloat, raised to the float arguments the callee's own code was proven to read (config/g6/sigcheck.tsv)"""
+    nf, conf = _nfloat(key)
+    hit = checked().get((key, "f32"))
+    if hit and hit[1] > nf:
+        return hit[1], "sigcheck: " + hit[2]
+    return nf, conf
+
+
+@functools.lru_cache(maxsize=None)
+def checked():
+    import sigcheck
+    return sigcheck.read_table()
 
 
 def fuse(key, ret, ps, var, pc=None):

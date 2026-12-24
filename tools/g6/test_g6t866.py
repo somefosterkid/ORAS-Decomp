@@ -1,7 +1,4 @@
 """g6t866: ownerclass folds into hand-named pads (m_unk04 / m_pad_1C); classgrow types each accessed offset on its own"""
-import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
-_G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
-_G6_ROOT = _g6_os.environ.get("G6_ROOT") or _g6_os.path.dirname(_G6_REPO)
 import importlib.util, tempfile, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -16,7 +13,7 @@ HAND = ('#ifndef X\n#define X\n#include "types.h"\nstruct Unk_T_vtable_9 {\n    
 
 def _mod():
     oc = _load("ownerclass")
-    d = Path(tempfile.mkdtemp(prefix="t866_", dir=f"{_G6_ROOT}/tmp" if Path(f"{_G6_ROOT}/tmp").is_dir() else None))
+    d = Path(tempfile.mkdtemp(prefix="t866_"))
     (d / "include" / "T").mkdir(parents=True)
     (d / "include" / "T" / "Unk_T_vtable_9.h").write_text(HAND)
     oc.ROOT = d; oc._HDR = None; oc.TEXT.clear(); oc._J.clear()

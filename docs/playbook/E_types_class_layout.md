@@ -33,3 +33,14 @@ stackagg/paramstk, rotables, vtctor.py/ctorgen (ctors), typeinfer, m2c_draft wit
 ## Locals first, sub-object pointer (g6t1035)
 - Load into int/float locals before the float math, and keep one local pointer to the sub-object (Ctx34 style) instead of repeated this->m_x.y: DllSangoZukan 0x29F54 aligned 56->17, 0x18B30 59->49 (words rose 2-6; aligned is primary).
 - A ring/array header field (m_ring276) typed in the shared header beat raw offsets.
+
+## Destructor forms (folded g6t1337)
+- Own vptr store missing and base vtable stored first = empty destructor plus inlined base destructor. vtable loaded before push = body is one inline function taking this.
+- Keep the destructor inline in the header and define the first non-inline virtual as a member in the owner file: vtable, D1, D0 come out there. No owner object: markers go in a derived class's file.
+- Inline Base::~Base() plus a file-local static inline Terminate(self) keeps the vtable load (a direct virtual call in a destructor is devirtualised).
+- A deleting destructor often needs only a marker line beside the D1 (try all flag sets). Second-base slots 0/1 may be _ZThn copies: inline virtual dtor in the interface.
+- Declare a virtual in a derived class only when its slot address differs. Two back-to-back operator delete calls with mov r6,r0 + nop: a real inline dtor.
+- Vec3 shapes (g6t1465-80): vstmia r0,{s0-s2} (+ldm) = Vec3Init(x,y,z); ldr x3 + stm to an out pointer = local Vec3 then *out = local; vldr/vstr pairs = member-wise; vldmia/vstmia = all three read, then a ctor.
+- ldm pairs mixed with single ldr = plain struct assignment a = b, not a member-wise Assign. Game computes all, then stores: a forced inline Shoot(from, to, ...) fills the struct.
+- ldm/stm of 8 = CopyBlock<s32,8> x = reinterpret_cast<const CopyBlock<s32,8>&>(table[k]) as the initialiser. Typed s64 members give ldrd/strd.
+- Out-pointer and stack locals: try declaration order = ascending game slots. Variadic callees (sub_DllBattle_00064200) need ... and int args.

@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import closeness  # noqa: E402
 from closeness import canon, tsv  # noqa: E402
 
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
@@ -210,7 +211,7 @@ def main():
     def step(name):
         T.append(time.time())
         print(f"{name}: {T[-1] - T[-2]:.1f} s", file=sys.stderr)
-    seen = json.loads((G6 / "farm/closeness_seen_words2.json").read_text())
+    seen = closeness.load_seen()
     matched = set()
     for v in ("as-rev2", "or-rev2"):
         matched |= {canon(r["where"]) for r in csv.DictReader(open(ROOT / "config" / v / "matched.csv", newline=""))}

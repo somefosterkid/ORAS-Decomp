@@ -25,11 +25,19 @@ import os
 import re
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+import ramdir
+
+NOT_JUDGED = "NOT JUDGED: "      # g6t1482: a check without a result; never an accept (bestof keeps the old draft, pendoffer the offer)
+SOURCE_ERROR = re.compile(r"line \d+: (?:Fatal error|Error)\b")
+NO_ROOM = re.compile(r"No space left|out of memory|Cannot allocate|virtual memory|I/O error|(?:write|writing) (?:error|failed)", re.I)
+CANT_OPEN = re.compile(r'cannot open source input file "([^"]+)"(.*)')
+WRONG_MISSING = [""]            # why the last wrong_new() has no result ('' = it has one, or the draft is thumb / does not compile)
 
 ARITY_CARRY = True      # g6t869 (see decode)
 VFP_CONSTS = True       # g6t976: VFP literal constants are compared like mov / pool ones
@@ -47,7 +55,7 @@ SHORT_WORDS = 0.80
 SHORT_WORK = 0.75
 SHORT_GAP = 3           # and at least this many calls+stores fewer (a 1->0 store is the width/stores kinds' business)
 IMM_ALL = os.environ.get("G6_GM_IMMALL") == "1"      # g6t1072 debug: the pre-g6t1072 immarg (temporaries counted)
-KINDS = ("calls", "arity", "farity", "consts", "stores", "width", "order", "immarg", "fconv", "cwrong", "owrong")
+KINDS = ("calls", "arity", "farity", "consts", "stores", "width", "order", "immarg", "fconv", "cwrong", "owrong", "argshift")
 REASON_KIND = {"calls": ("calls", "arity", "farity"), "arity": ("arity", "farity"), "stores": ("stores", "width"), "return": ("consts",),
                "tests": ("consts",)}
 
@@ -146,7 +154,10 @@ def _vfp_reads_s(w):
     'vstmia r2, {s2, s3}' of a local Vec2 read as 2 VFP arguments of the next call: 'farity 1 > 0', DllSparring:0xCAF0)"""
     cp, top = (w >> 8) & 0xF, (w >> 24) & 0xF
     if cp in (10, 11) and not (w >> 20) & 1 and ((top == 0xC and (w >> 23) & 1) or (top == 0xD and (w >> 21) & 1)):
-        first, n = _sregs(w, 12, 22)[0], w & 0xFF
+        sr = _sregs(w, 12, 22)
+        if not sr:              # g6t1152: a list that starts at d16+ (vstmia of NEON registers) has no s-register (0x00138C78)
+            return ()
+        first, n = sr[0], w & 0xFF
         return tuple(range(first, min(first + n, 32)))      # imm8 counts words: n s-registers, n/2 d-registers
     rd = _vfp_reads(w)
     if not rd:
@@ -159,12 +170,61 @@ def _vfp_reads_s(w):
     return _sregs(w, 12, 22) + _sregs(w, 16, 7) + _sregs(w, 0, 5)
 
 
+NOP_HINT = 0xE320F000
+
+
 class _Imm(list):
     """g6t1047: decode's per-call immarg list, with .joins {call offset: [(offset of a b that cross-jumps into it, the
     constant argument registers on that path)]}"""
     def __init__(self, *a):
         list.__init__(self, *a)
         self.joins = {}
+
+
+def _kargs(kst, written=None, sel=()):
+    """a call's constant argument registers of KST {register: False | True | ("v" | "h", register, value)}: the registers, plus
+    (g6t1160) the value triples ('v' an immediate, 'h' computed from constants held in registers), see _imdist. g6t1178:
+    ("nc", r, None) marks an argument register last set from no constant, ("sel", r, None) one whose last write was
+    predicated (SEL: it holds one of two values)"""
+    out = set()
+    for r, c in kst.items():
+        if isinstance(r, int) and r < 4 and (written is None or r in written):
+            if r in sel:
+                out.add(("sel", r, None))
+            elif not c:
+                out.add(("nc", r, None))
+        if c and (r in (0, 1, 2, 3) and (written is None or r in written or IMM_ALL) or isinstance(r, tuple)):
+            out.add(r)
+            if isinstance(c, tuple) and not isinstance(r, tuple):
+                out.add(c)
+    return frozenset(out)
+
+
+def _kregs(x):
+    """the registers of a _kargs set, without the value triples"""
+    return {e for e in x if not (isinstance(e, tuple) and len(e) == 3)}
+
+
+def _kwrong(x, y):
+    """g6t1160: the registers both sides pass a constant in where the game's (X) value is only known through a held register
+    and the draft's (Y) is another one: the old reading refused those as 'const, the game loads it'"""
+    gv = {e[1]: e[2] for e in x if isinstance(e, tuple) and len(e) == 3 and e[0] == "h"}
+    mv = {e[1]: e[2] for e in y if isinstance(e, tuple) and len(e) == 3 and e[0] in ("h", "v")}
+    return {r for r in gv if r in mv and mv[r] != gv[r]}
+
+
+def _kother(x, y):
+    """g6t1178: the registers the game (X) passes a constant in and the draft (Y) another constant or a value that is none.
+    A register whose last write is predicated on either side holds one of two values: not judged"""
+    sel = {e[1] for q in (x, y) for e in q if isinstance(e, tuple) and len(e) == 3 and e[0] == "sel"}
+    gv, mv = ({e[1]: e[2] for e in q if isinstance(e, tuple) and len(e) == 3 and e[0] in ("h", "v")} for q in (x, y))
+    nc = {e[1] for e in y if isinstance(e, tuple) and len(e) == 3 and e[0] == "nc"}
+    return {r for r in gv if r not in sel and (r in nc or r in mv and mv[r] != gv[r])}
+
+
+def _imdist(x, y):
+    """registers of one call the draft (Y) sets from a constant where the game (X) passes a loaded value or another constant"""
+    return (_kregs(y) - _kregs(x)) | _kwrong(x, y) | _kother(x, y)
 
 
 def decode(code, relocs=(), nops=(), subst=None, pools=None):
@@ -179,6 +239,11 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
     for off_ in nops:
         if 0 <= off_ // 4 < n:
             words[off_ // 4] = (words[off_ // 4] & 0xF0000000) | 0x01A00000
+    import calltax
+    data = calltax.data_words(code)
+    for off_ in data:       # g6t1160: literal pools and inline data are no instructions (game_calls skips them too)
+        words[off_ // 4] = NOP_HINT
+    kc = calltax.konst(words)                   # g6t1160: the constants registers hold (see calltax.konst)
     consts, stores, arity = set(), collections.Counter(), []
     farity, fwritten = [], set()        # g6t654: per call, the VFP argument registers (d0-d7 as s0-s15) written since the previous branch
     order = collections.Counter()
@@ -187,20 +252,18 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
     # g6t662: per call, the argument registers (core r0-r3, ("f", n) for d/s) whose last write since the previous branch
     # is a constant (mov/mvn immediate, pc-literal ldr/vldr, vmov immediate); a draft that passes a literal where the game passes a loaded value differs here
     kst, immarg = {}, _Imm()
-    try:
-        import calltax
-        jpath = dict(calltax.join_paths(words))
-    except ImportError:
-        jpath = {}
+    kcp = set()
+    ksel = set()        # g6t1178: the registers whose last write was predicated
+    jpath = dict(calltax.join_paths(words))
     joins = immarg.joins
-    wb = {}     # g6t694: base register -> bytes it has moved through writeback stores (str rX,[rN,#k]! then [rN,#4] is offset k+4)
     # g6t722: registers holding sp+K ('add rX, sp, #K' / 'mov rX, sp'): a store through one writes a local, exactly as a
     # store off sp does (not counted). The game keeps such a copy for an aggregate local (add r4, sp, #K; str r0, [r4]),
     # a typed local in a draft compiles sp-direct: without this the honest retype read as 'stores [o:0, o:4, o:8] -> []'.
     spal = set()
     spc = {}        # g6t972: rD -> condition of a predicated 'addCC rD, sp, #K' (an sp copy for the stores of that condition)
-    ab = _aliases(words)
     ga = _gabs(words, pools) or [None] * n       # g6t945: absolute store addresses off pool-loaded globals
+    # g6t1516: the base of every word: its address where the flow knows the global (or that it moved on one path only), else _gabs'
+    ab = [a if a >= GABS or ga[i] is None else GABS + ga[i] for i, a in enumerate(_aliases(words, pools))]
     sev = []        # g6t756: (word index, store key); order is keyed by the calls on the shortest path from entry (see _callpath)
     for i, w in enumerate(words):
         off = i * 4
@@ -212,25 +275,24 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
             spal.difference_update((0, 1, 2, 3, 12))
             for r_ in (0, 1, 2, 3, 12):
                 spc.pop(r_, None)       # a call clobbers the caller-saved copies
-                wb.pop(r_, None)        # g6t1078: and their writeback bias ('str r1, [r0], #0x20; bl; strb r5, [r0, #0x18]!' is r0 = the return value + 0x18)
         if off in nops:     # g6t807: a bl the linker wrote as the NOP (return-only callee): the game has mov r0,r0 here, not a call
             continue
         if (w & 0x0F000000) == 0x0B000000 or (w >> 25) == 0x7D:        # bl / blx imm
             arity.append(len(written))
             farity.append(len({r_ // 2 for r_ in fwritten}))     # g6t1047: s-precise set, counted per d-register as before
             # g6t1072: a core register read since it was set (a temporary: arity drops it from WRITTEN) is no argument either
-            immarg.append(frozenset(r for r, c in kst.items() if c and ((r in (0, 1, 2, 3) and (r in written or IMM_ALL)) or isinstance(r, tuple))))
+            immarg.append(_kargs(kst, written | kcp, ksel))
             kst = {}
-            written, fwritten = set(), set()
+            written, fwritten, kcp = set(), set(), set()
             ncalls += 1
             continue
         if (w & 0x0FFFFFF0) == 0x012FFF30:      # blx reg: an indirect (virtual) call, one call like a typed vtable-slot call (g6t516)
             arity.append(len(written))
             farity.append(len({r_ // 2 for r_ in fwritten}))     # g6t1047: s-precise set, counted per d-register as before
             # g6t1072: a core register read since it was set (a temporary: arity drops it from WRITTEN) is no argument either
-            immarg.append(frozenset(r for r, c in kst.items() if c and ((r in (0, 1, 2, 3) and (r in written or IMM_ALL)) or isinstance(r, tuple))))
+            immarg.append(_kargs(kst, written | kcp, ksel))
             kst = {}
-            written, fwritten = set(), set()
+            written, fwritten, kcp = set(), set(), set()
             ncalls += 1
             continue
         if (w & 0x0F000000) == 0x0A000000 or (w & 0x0FFFFFF0) == 0x012FFF10:
@@ -239,7 +301,7 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
             # block (same call, same arguments): resetting here read arity 0 vs 2 (0x0014B854). Unconditional branches and
             # returns still reset (the next block is another path).
             if i in jpath:      # g6t1047: a cross-jump into a shared call: this path's constant arguments (_expand_dec)
-                joins.setdefault(jpath[i] * 4, []).append((off, frozenset(r for r, c in kst.items() if c and (r in (0, 1, 2, 3) or isinstance(r, tuple)))))
+                joins.setdefault(jpath[i] * 4, []).append((off, _kargs(kst, None, ksel)))
             if not (ARITY_CARRY and cond != 14 and cond != 15 and (w & 0x0F000000) == 0x0A000000 and not (w >> 23) & 1):
                 written = set()
             fwritten = set()
@@ -267,7 +329,14 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
                 # g6t994: 'ldr rX, [pc, #k]; add rX, pc, rX' is the game's position-independent form of an address literal
                 # (fdlibm __kernel_sin's coefficient table, 0x004F4F28): a constant, as our relocated 'ldr rX, =table'
                 isc = bool(kst.get((w >> 16) & 0xF if (w & 0xF) == 15 else w & 0xF))
-            if cls in (0, 1) and not 8 <= ((w >> 21) & 0xF) <= 11 and (w & 0x90) != 0x90:
+            kv = calltax.kval(w, kc[i]) if not isc or cls == 1 else None
+            if kv is not None:
+                isc = ("h" if not isc else "v", (w >> 12) & 0xF, kv)      # g6t1160: 'moveq r0, r9' with r9 = 0 passes the constant 0 as 'moveq r0, #0' does (0x0039C320)
+            if (w & 0x0FFF0000) == 0x028F0000 and off + 8 + _imm(w) in data:
+                isc = True          # g6t1160: 'add r0, pc, #k' of inline data: an address constant as 'ldr r0, =text' (0x003E98F8)
+            (ksel.add if cond != 14 else ksel.discard)((w >> 12) & 0xF)
+            kcp.discard((w >> 12) & 0xF)
+            if cls in (0, 1) and not 8 <= ((w >> 21) & 0xF) <= 11 and (cls == 1 or (w & 0x90) != 0x90):       # g6t1165: 'add r2, r4, #0xb0' has bits 7 and 4 set in its immediate, it is no multiply (0x003EE5A8)
                 kst[(w >> 12) & 0xF] = isc
             elif cls in (2, 3) and (w >> 20) & 1:
                 kst[(w >> 12) & 0xF] = isc
@@ -286,12 +355,15 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
                 nm = relocs[t][1].get("name") or ""
                 if nm.startswith("abs_") and len(nm) == 12:
                     try:
-                        consts.add(("pool", int(nm[4:], 16)))
+                        if int(nm[4:], 16):       # g6t1152: as for the game's own words below, 0 is no constant (pool_syms judges it)
+                            consts.add(("pool", int(nm[4:], 16)))
                     except ValueError:
                         pass
             if 0 <= t < len(code) - 3 and t not in relocs:
                 v = int.from_bytes(code[t:t + 4], "little")
-                if v < 0x00100000 or v >= 0x10000000:
+                # g6t1144: 0 is an unrelocated address word of the dump (the game's CRO pool words the loader fills), never a
+                # constant (armcc materialises 0 with mov): the same convention as _ctokens (DllField:0x000BC3B0)
+                if v and (v < 0x00100000 or v >= 0x10000000):
                     consts.add(("pool", v))
         rn = (w >> 16) & 0xF
         spx = rn in spal or spc.get(rn) == cond      # g6t972: 'addeq r0, sp, #8; stmeq r0, {r7, r8}' stores to the stack
@@ -299,23 +371,18 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
             off12 = w & 0xFFF if cls == 2 else None
             if off12 is not None:
                 so = off12 if (w >> 23) & 1 else -off12
-                pre, wback = (w >> 24) & 1, (w >> 21) & 1
-                at = (GABS + ga[i] if ga[i] is not None else ab[i]) + wb.get(rn, 0) + (so if pre else 0)       # a post-indexed store writes at the base, then moves it
-                if not pre or wback:
-                    wb[rn] = wb.get(rn, 0) + so
+                at = ab[i] + (so if (w >> 24) & 1 else 0)       # a post-indexed store writes at the base, then moves it (_moved)
                 stores[("s", at, (w >> 22) & 1)] += 1
                 sev.append((i, ("s", at, (w >> 22) & 1)))
         elif cls == 0 and (w & 0x90) == 0x90 and ((w >> 5) & 3) in (1, 3) and (w >> 22) & 1 and not (w >> 20) & 1 and rn not in (13, 15) and not spx:      # strh / strd (SH=2 is ldrd: g6t516)
-            hb = (GABS + ga[i] if ga[i] is not None else ab[i]) + wb.get(rn, 0)     # g6t1078: the writeback bias of word stores applies here too
+            hb = ab[i]
             ho = ((w >> 4) & 0xF0) | (w & 0xF)
             ho = ho if (w >> 23) & 1 else -ho
             hpre = (w >> 24) & 1
-            if not hpre or (w >> 21) & 1:
-                wb[rn] = wb.get(rn, 0) + ho
             stores[("h", hb + (ho if hpre else 0), (w >> 5) & 3)] += 1
             sev.append((i, ("h", hb + (ho if hpre else 0), (w >> 5) & 3)))
         elif (w & 0x0F300E00) == 0x0D000A00 and rn not in (13, 15) and not spx:    # vstr
-            vb = GABS + ga[i] if ga[i] is not None else ab[i]
+            vb = ab[i]
             stores[("v", vb + (w & 0xFF) * 4, (w >> 8) & 1)] += 1
             sev.append((i, ("v", vb + (w & 0xFF) * 4, (w >> 8) & 1)))
         elif cls == 4 and not (w >> 20) & 1 and not (w >> 22) & 1 and rn not in (13, 15) and not spx and cond != 15 and w & 0xFFFF:
@@ -323,13 +390,11 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
             # word store per register at rising offsets; it read as 'stores 2 > 0' on the honest 0x002F3BC0 rebuild
             n = bin(w & 0xFFFF).count("1")
             up, pre = (w >> 23) & 1, (w >> 24) & 1
-            base = (GABS + ga[i] if ga[i] is not None else ab[i]) + wb.get(rn, 0)
+            base = ab[i]
             first = base + (4 if pre else 0) if up else base - 4 * n + (0 if pre else 4)
             for k in range(n):
                 stores[("s", first + 4 * k, 0)] += 1
                 sev.append((i, ("s", first + 4 * k, 0)))
-            if (w >> 21) & 1:
-                wb[rn] = wb.get(rn, 0) + (4 * n if up else -4 * n)
         if cond != 15 and fd is None:           # g6t722: sp copies (see spal)
             if cls in (0, 1) and (w & 0x0FC000F0) != 0x90 and (cls == 1 or (w & 0x90) != 0x90) and not 8 <= ((w >> 21) & 0xF) <= 11:
                 rd_ = (w >> 12) & 0xF
@@ -367,6 +432,12 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
                 rds.add((w >> 16) & 0xF)
                 if cls == 3:
                     rds.add(w & 0xF)
+            # g6t1177: 'mov r3, #0; mov r5, r3' keeps a constant ARGUMENT for later use (0x00395220 'flag' passed to
+            # two calls): the copy into a callee-saved register does not make the constant r3 a temporary.
+            if (w & 0x0FEF0FF0) == 0x01A00000 and 4 <= ((w >> 12) & 0xF) <= 11 and kst.get(w & 0xF):
+                rds.discard(w & 0xF)
+            elif (w & 0x0FEF0FF0) == 0x01A00000 and 4 <= ((w >> 12) & 0xF) <= 11 and (w & 0xF) in written:
+                kcp.add(w & 0xF)        # g6t1178: the same copy of a value that is no constant: judged against a constant of the game's
             written.difference_update(rds)
         elif written and cls == 4:
             # g6t939: stm / ldm READ their base register, exactly as str / ldr do above: the game's 'add r2, r0, #0x308; stm r2, {..}'
@@ -387,22 +458,14 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
         # (g6t945: 'and r1, r0, #0xff' has bits 7 and 4 set in its immediate: no multiply / halfword pattern for cls 1)
         if cls == 1 or cls == 0 and not ((w & 0x0FC000F0) == 0x90) and (w & 0x90) != 0x90:
             op = (w >> 21) & 0xF
-            rd_, rn_ = (w >> 12) & 0xF, (w >> 16) & 0xF
-            if cls == 0 and op == 13 and (w & 0xFF0) == 0 and rd_ < 13 and cond == 14 and (w & 0xF) in wb:
-                wb[rd_] = wb[w & 0xF]               # mov rD, rM: rD inherits rM's bias
-            elif not 8 <= op <= 11:
-                wb.pop((w >> 12) & 0xF, None)       # the base was given a new value: its writeback bias is over
+            if not 8 <= op <= 11:
                 rd = (w >> 12) & 0xF
                 if rd < 4:
                     written.add(rd)
         elif cls in (2, 3) and (w >> 20) & 1 and ((w >> 12) & 0xF) < 4:
             written.add((w >> 12) & 0xF)
-        if cls in (2, 3) and (w >> 20) & 1:
-            wb.pop((w >> 12) & 0xF, None)           # a load into the base register ends its writeback bias too
-        if cls == 5:
-            wb.clear()                              # a branch or call: do not carry a bias across it
     vev = []
-    for k, n in _vstm_stores(words, vev, ga).items():
+    for k, n in _vstm_stores(words, vev, ab).items():
         stores[k] += n
     sev += vev
     sev = [(i, ("s",) + k[1:] if k[0] == "v" and not k[2] else k) for i, k in sev]      # g6t898: a float word store is the word store of the same field
@@ -414,7 +477,7 @@ def decode(code, relocs=(), nops=(), subst=None, pools=None):
     if ARITY_CFG:
         cfg = _arity_cfg(words, nops)
         if len(cfg) == len(arity):
-            arity = [_Ar(a, e, p) for a, e, p in zip(cfg, _arity_ext(words, nops), _arity_cfg(words, nops, sp=True))] if ARITY_EXT else cfg
+            arity = [_Ar(a, e, p, q) for a, e, p, q in zip(cfg, _arity_ext(words, nops), _arity_cfg(words, nops, sp=True), _arity_cfg(words, nops, regs=True))] if ARITY_EXT else cfg
     return consts, stores, arity, order, ncalls, farity, immarg
 
 
@@ -457,13 +520,14 @@ def _wstep(w, written):
     return written
 
 
-def _arity_cfg(words, nops=(), ext=False, sp=False):
+def _arity_cfg(words, nops=(), ext=False, sp=False, regs=False):
     """g6t945: per call (address order, as decode counts them) the number of pending argument registers along the
     function's control flow, not its address order: a block's state is the union of what its predecessors pass (a
     conditional branch passes to both successors, b only to its target, a call resets, bx / pop pc / ldr pc end the path).
     The game sets 'mov r0, r6' in the call's block, armcc put ours in the predecessor that branches there (DllBox:0x00005100,
     jump-table arms laid out in another order): the linear scan read 'arity 7 > 0' with the same argument per call. Words
-    no direct branch or fall-through reaches (jump-table arms, pools) start with nothing pending, as after a b in decode."""
+    no direct branch or fall-through reaches (jump-table arms, pools) start with nothing pending, as after a b in decode.
+    REGS (g6t1165): the registers themselves per call (r pending, 16 + r base-read) instead of their number"""
     n = len(words)
     nop = {o // 4 for o in nops}
 
@@ -509,6 +573,8 @@ def _arity_cfg(words, nops=(), ext=False, sp=False):
             if iscall(w):
                 if sp:
                     out[i] = out.get(i, frozenset()) | {r - 32 for r in st if 32 <= r < 36}
+                elif regs:
+                    out[i] = frozenset(r for r in st if r < 32)         # st only grows: the last visit holds the union
                 else:
                     out[i] = max(out.get(i, 0), len([r for r in st if r < (32 if ext else 16)]))
                 work.append((i + 1, frozenset(r for r in st if r >= 36)))      # a call keeps r4-r11 (g6t976 stack addresses)
@@ -524,7 +590,7 @@ def _arity_cfg(words, nops=(), ext=False, sp=False):
             nxt += 1
         if nxt < n:
             seeds.append(nxt)
-    return [out.get(i, frozenset() if sp else 0) for i in range(n) if i not in nop and iscall(words[i])]
+    return [out.get(i, frozenset() if sp or regs else 0) for i in range(n) if i not in nop and iscall(words[i])]
 
 
 def _baseuse(w):
@@ -700,8 +766,11 @@ def _nind(code, reps=None):
 
 def _call_offs(code, nops=(), subst=None):
     """offsets of the calls decode() counts (bl / blx imm / blx reg, not the linker's NOPs), in address order"""
-    out = []
+    import calltax
+    out, data = [], calltax.data_words(code)
     for off in range(0, len(code) & ~3, 4):
+        if off in data:
+            continue
         w = int.from_bytes(code[off:off + 4], "little")
         if subst and off in subst:
             w = subst[off]
@@ -714,16 +783,20 @@ def _call_offs(code, nops=(), subst=None):
 
 def _jt_count(words, i):
     """g6t1095: the entry count of the ARM jump table dispatched at word I ('ldrlo pc, [pc, rX, lsl #2]' / 'addls pc, pc,
-    rX, lsl #2'): the 'cmp rX, #N' just before it gives N (lo/cc) or N + 1 (ls); None when no such compare"""
+    rX, lsl #2'): the 'cmp rX, #N' just before it gives N (lo/cc) or N + 1 (ls); None when no such compare. g6t1144: up
+    to 8 words back past instructions that keep the flags (DllBattle:0x0002D68C: 'cmp r1, #0xf; mov; vpush; mov; ldrlo')"""
     w = words[i]
     rx, cond = w & 0xF, w >> 28
-    for j in range(i - 1, max(-1, i - 4), -1):
+    for j in range(i - 1, max(-1, i - 9), -1):
         c = words[j]
         if (c & 0x0FF0F000) == 0x03500000 and ((c >> 16) & 0xF) == rx:
             n = _imm(c)
             return n if cond == 3 else n + 1 if cond == 9 else None
         if ((c >> 12) & 0xF) == rx and ((c >> 25) & 7) in (0, 1) and not 8 <= ((c >> 21) & 0xF) <= 11:
             return None
+        if (c & 0x0C100000) == 0x00100000 and (c & 0x02000090) != 0x00000090 or (c & 0x0E000000) == 0x0A000000 \
+                and (c >> 24) & 1 or (c & 0x0FFFFFF0) == 0x012FFF30 or (c & 0x0FFFFFFF) == 0x0EF1FA10:
+            return None         # another flag setter (S bit, bl / blx, vmrs APSR) before the compare was found
     return None
 
 
@@ -776,13 +849,294 @@ def same_call_paths(gks, mks, ge, me, gcyc, mcyc):
     return None if gcyc or mcyc else "multi"
 
 
-def _call_edges(code, keys, jt=None, cyc=None):
+def _switches(words, jt):
+    """g6t1152: [(tag, [target byte offset or None per case])] of the ARM jump tables in WORDS; the tag names the table by its
+    entry count and its rank among the tables of that count, so two switches of one function are not mixed up"""
+    out, seen = [], collections.Counter()
+    for i, w in enumerate(words):
+        ldr = (w & 0x0FFFFFF0) == 0x079FF100
+        if ldr or (w & 0x0FFFFFF0) == 0x008FF100:
+            n = _jt_count(words, i) or 0
+            if n:
+                out.append(("%d.%d" % (n, seen[n]), [jt.get((i + 2 + k) * 4) if ldr else (i + 2 + k) * 4 for k in range(n)]))
+                seen[n] += 1
+    return out
+
+
+def _branch_pairs(code, keys, jt, pred=False, eq=None):
+    """g6t1152: the multiset, over the conditional branches of CODE, of what each side reaches first (call keys / '<exit>'), as
+    an unordered pair (the compiler may negate the test); a branch both sides of which reach the same is left out.
+    EQ (a dict, g6t1165) gets {pair: {(what is compared, the side taken when equal)}}, see _same_sense"""
+    words = _words(code)
+    pairs = collections.Counter()
+    jt_at = {i for i, w in enumerate(words) if (w & 0x0FFFFFF0) in (0x079FF100, 0x008FF100)}
+    for i, w in enumerate(words):
+        if (w & 0x0F000000) == 0x0A000000 and w >> 28 < 14 and i * 4 not in keys and not {i - 1, i - 2} & jt_at:
+            imm = w & 0xFFFFFF
+            sides = [_reach(words, t, keys, jt) for t in (i + 2 + (imm - 0x1000000 if imm & 0x800000 else imm), i + 1)]
+            if sides[0] != sides[1]:
+                pairs[frozenset(sides)] += 1
+                if eq is not None:
+                    eq.setdefault(frozenset(sides), set()).add((_tested(words, i), sides[w >> 28]) if w >> 28 < 2 else None)
+        elif pred and w >> 28 < 14 and (i * 4 in keys or (w & 0x0FFFFFF0) == 0x012FFF30):
+            sides = [frozenset([keys.get(i * 4, "<ind>")]), _reach(words, i + 1, keys, jt)]     # g6t1160: 'blne f' = 'beq past; bl f'
+            if sides[0] != sides[1]:
+                pairs[frozenset(sides)] += 1
+                if eq is not None:
+                    eq.setdefault(frozenset(sides), set()).add((_tested(words, i), sides[w >> 28]) if w >> 28 < 2 else None)
+    return pairs
+
+
+def _tested(words, i):
+    """g6t1165: what the flags at word I compare: K for 'cmp rN, #K' (0 for arithmetic that sets the flags), ("tst", K),
+    "reg" for two registers, None when it is not in the straight line before I"""
+    for j in range(i - 1, max(-1, i - 9), -1):
+        w = words[j]
+        cls, op = (w >> 25) & 7, (w >> 21) & 0xF
+        if w >> 28 != 14 or (w & 0x0E000000) == 0x0A000000 or (w & 0x0FFFFFF0) == 0x012FFF30:
+            return None
+        if cls in (0, 1) and (w >> 20) & 1 and not (cls == 0 and (w & 0x90) == 0x90):
+            if op == 10:
+                return _imm(w) if cls == 1 else "reg"
+            return ("tst", _imm(w) if cls == 1 else None) if op in (8, 9) else None if op == 11 else 0
+    return None
+
+
+def _same_sense(ge, me):
+    """g6t1165: False when an 'equal / not equal' branch pair is taken the other way round: the pairs themselves are unordered
+    (the compiler negates tests freely), so 'if (a) p(); else q();' passed for 'if (a) q(); else p();'. Judged only where every
+    branch of the pair is an eq / ne one on both sides and they compare with the same constants (a truth value may be tested
+    against 0 on one side and 1 on the other)"""
+    for p in set(ge) & set(me):
+        a, b_ = ge[p], me[p]
+        if any(x is None or x[0] is None for x in a | b_) or {x[0] for x in a} != {x[0] for x in b_}:
+            continue
+        if a != b_:
+            return False
+    return True
+
+
+def _reach(words, t, keys, jt):
+    """the first calls (or '<exit>') the code from word T reaches: frozenset, '?' where the walk cannot follow"""
+    n, seen, work, out = len(words), set(), [t], set()
+    while work:
+        i = work.pop()
+        if i in seen:
+            continue
+        seen.add(i)
+        if not 0 <= i < n:
+            out.add("<exit>")
+            continue
+        w = words[i]
+        cond, cls = w >> 28, (w >> 25) & 7
+        if i * 4 in keys or (w & 0x0FFFFFF0) == 0x012FFF30:
+            out.add(keys.get(i * 4, "<ind>"))
+            if cond < 14:
+                work.append(i + 1)
+        elif (w & 0x0F000000) == 0x0A000000 and cond != 15:
+            imm = w & 0xFFFFFF
+            work.append(i + 2 + (imm - 0x1000000 if imm & 0x800000 else imm))
+            if cond != 14:
+                work.append(i + 1)
+        elif (w & 0x0FFFFFF0) in (0x079FF100, 0x008FF100):
+            ldr = (w & 0x0FFFFFF0) == 0x079FF100
+            for k in range(_jt_count(words, i) or 0):
+                a = jt.get((i + 2 + k) * 4) if ldr else (i + 2 + k) * 4
+                work.append(a // 4) if a is not None else out.add("?")
+            work.append(i + 1)
+        else:
+            ret = (w & 0x0FFFFFF0) == 0x012FFF10 or cls == 4 and (w >> 20) & 1 and (w >> 15) & 1 \
+                or cls == 2 and (w >> 20) & 1 and (w >> 12) & 15 == 15
+            if ret and cond != 15:
+                out.add("<exit>")
+            if not ret or cond != 14:
+                work.append(i + 1)
+    return frozenset(out)
+
+
+def _case_edges(gcode, code, gmap, mmap, gjt, mjt, gc=None, mc=None):
+    """g6t1152: the two _call_edges sets, with one start per switch case when both sides have jump tables: the bare edges
+    are the same for a switch whose cases are routed to each other's arms (DllField:0x000E7240 with case 1 and 3 swapped).
+    A side without a table (a compare chain) has no cases to compare: bare edges for both."""
+    c = bool(_switches(_words(gcode), gjt)) and bool(_switches(_words(code), mjt))
+    return _call_edges(gcode, gmap, gjt, gc, c), _call_edges(code, mmap, mjt, mc, c)
+
+
+def _arm_prints(code, keys, jt, pools):
+    """g6t1152: {switch tag: [per case: frozenset of what the code reachable from that case does]}: callees, mov/cmp
+    immediates, load/store offsets with width (not on sp) and pool addresses; no registers, no order, no repeat counts, so
+    layout and tail-merging do not change it. None for a case whose walk meets something it cannot follow"""
+    words = _words(code)
+    sw = _switches(words, jt)
+    n = len(words)
+
+    def arm(t):
+        seen, work, out = set(), [t // 4], set()
+        while work:
+            i = work.pop()
+            if i in seen or not 0 <= i < n:
+                continue
+            seen.add(i)
+            w = words[i]
+            cond, cls = w >> 28, (w >> 25) & 7
+            if (w & 0x0FFFFFF0) in (0x079FF100, 0x008FF100):
+                return None             # another switch in the arm
+            if i * 4 in keys:
+                out.add(("call", keys[i * 4]))
+            elif (w & 0x0FFFFFF0) == 0x012FFF30:
+                out.add(("call", "<ind>"))
+            if cond == 15:
+                work.append(i + 1)
+                continue
+            if cls == 5:
+                imm = w & 0xFFFFFF
+                if not (w >> 24) & 1 and i * 4 not in keys:
+                    work.append(i + 2 + (imm - 0x1000000 if imm & 0x800000 else imm))
+                if (w >> 24) & 1 or cond != 14:
+                    work.append(i + 1)
+                continue
+            rn, rd = (w >> 16) & 0xF, (w >> 12) & 0xF
+            ret = (w & 0x0FFFFFF0) == 0x012FFF10 or cls == 4 and (w >> 20) & 1 and (w >> 15) & 1 \
+                or cls == 2 and (w >> 20) & 1 and rd == 15
+            if cls == 1 and ((w >> 21) & 0xF) in (10, 11, 13, 15):
+                out.add(("imm", (w >> 21) & 0xF, _imm(w)))
+            elif cls == 2 and rn == 15:
+                p = i * 4 + 8 + (w & 0xFFF) * (1 if (w >> 23) & 1 else -1)
+                if not 0 <= p <= len(code) - 4:
+                    return None         # a literal past the end of what we have: unknown
+                out.add(("pool", pools.get(p, int.from_bytes(code[p:p + 4], "little"))))
+            elif cls == 2 and rn != 13:
+                out.add(("mem", (w >> 20) & 1, (w >> 22) & 1, w & 0xFFF))
+            elif cls == 0 and (w & 0x90) == 0x90 and w & 0x60 and rn != 13 and (w >> 22) & 1:
+                out.add(("memh", (w >> 20) & 1, (w >> 5) & 3, ((w >> 4) & 0xF0) | (w & 0xF)))
+            if not ret or cond != 14:
+                work.append(i + 1)
+        return frozenset(out)
+    return {tag: [None if t is None else arm(t) for t in tg] for tag, tg in sw}
+
+
+def case_dist(gp, mp):
+    """g6t1152: (distance, prints): how many facts the draft's switch cases have off the game's same case, and a short hash per case"""
+    import hashlib
+    n, pr = 0, {}
+    for tag, ma in mp.items():
+        pr[tag] = [None if m is None else hashlib.sha1(repr(sorted(m, key=repr)).encode()).hexdigest()[:8] for m in ma]
+        ga = gp.get(tag) or []
+        n += sum(len(g ^ m) for g, m in zip(ga, ma) if g is not None and m is not None)
+    return n, pr
+
+
+def rerouted(do, dn):
+    """g6t1152: the number of switch cases of the new draft that run what ANOTHER case of the kept draft runs, when that takes the
+    cases farther from the game's (entries swapped or duplicated in a draft whose arms are not yet word for word the game's)"""
+    po, pn = do.get("case_p") or {}, dn.get("case_p") or {}
+    if dn.get("case_d", 0) <= do.get("case_d", 0):
+        return 0
+    return sum(1 for tag, a in pn.items() if len(po.get(tag) or ()) == len(a)
+               for x, y in zip(po[tag], a) if x and y and x != y and y in po[tag])
+
+
+def case_swaps(gp, mp):
+    """g6t1152: the number of switch cases of the draft (MP = _arm_prints) that do exactly what ANOTHER case of the game's
+    switch (GP) does and not what the game does for that case: table entries swapped or duplicated. An arm that differs from
+    every game arm is no evidence (that is the other kinds' business)"""
+    bad = 0
+    for tag, ga in gp.items():
+        ma = mp.get(tag)
+        if not ma or len(ma) != len(ga) or None in ga:
+            continue
+        bad += sum(1 for g, m in zip(ga, ma) if m is not None and m != g and m in ga)
+    return bad
+
+
+def _imm_offsets(code):
+    """g6t1152: every byte distance an instruction of CODE can add to a base: add/sub immediates, load/store offsets, 0"""
+    out = {0}
+    for w in _words(code):
+        cls, op = (w >> 25) & 7, (w >> 21) & 0xF
+        if w >> 28 == 15:
+            continue
+        if cls == 1 and op in (2, 4):
+            out.add(_imm(w) if op == 4 else -_imm(w))
+        elif cls == 2:
+            out.add((w & 0xFFF) * (1 if (w >> 23) & 1 else -1))
+        elif cls == 0 and (w & 0x90) == 0x90 and w & 0x60 and (w >> 22) & 1:
+            out.add((((w >> 4) & 0xF0) | (w & 0xF)) * (1 if (w >> 23) & 1 else -1))
+        elif cls == 6 and (w >> 24) & 1:
+            out.add((w & 0xFF) * 4 * (1 if (w >> 23) & 1 else -1))
+    return out
+
+
+def pool_syms(image, addr, gcode, code, relocs):
+    """g6t1152: (psym, detail, pnum): psym = literal pool words of the draft that name an address the game's function does not load,
+    while the game loads one the draft lacks: a wrong SYMBOL (the judge and the constants see only 'a relocation').
+    An address reached from another loaded one by an offset of the code itself (base + #k, the two sides may anchor at
+    different members of one object) is explained, and so is a word of ours that cannot be resolved (a string or static of
+    our own object), or that lies in the function itself (Ghidra's DAT_ label of the pool slot). In a CRO the game's
+    unrelocated 0 word is an absolute 0 (the abs_00000000 table limit). pnum = plain numbers of the draft's pool the game's
+    pool does not have, as far as the game has addresses the draft lacks: an address written as a number, or a wrong one."""
+    import match
+    if not isinstance(relocs, dict):
+        return 0, None, 0
+    cro = image.name != "code.bin"
+    prog = image.name[:-4] if image.name.endswith(".cro") else image.name       # g6t1165: a module's image may be named without '.cro'
+    game, ours, unknown, glit, mlit = set(), set(), 0, set(), set()
+    for t in _ldr_pools(gcode):
+        v = int.from_bytes(gcode[t:t + 4], "little")
+        r = image.reloc(addr + t) if cro else None
+        if r:
+            if r[0] == "here" and isinstance(r[1], int) and r[1]:
+                game.add(r[1])
+            else:
+                unknown += 1        # an imported address: not compared
+        elif v == 0:
+            game.add("abs0")
+        elif not cro and image.base <= v < image.base + len(image.data) + 0x800000:
+            game.add(v)
+        else:
+            glit.add(v)
+    for t in _ldr_pools(code):
+        r = relocs.get(t)
+        v = int.from_bytes(code[t:t + 4], "little")
+        if not r:
+            if v:
+                mlit.add(v)
+            else:
+                ours.add("abs0")
+            continue
+        nm = r[1].get("name") or "" if isinstance(r[1], dict) else ""
+        if nm.startswith("abs_"):
+            if nm == "abs_00000000" and not v:
+                ours.add("abs0")
+            continue
+        try:
+            at = match.symbol_address(nm, image) if nm and r[0] == 2 else None
+        except Exception:       # noqa
+            at = None
+        if not at or at[0] not in (None, prog) or not isinstance(at[1], int):
+            unknown += 1
+            continue
+        ours.add((at[1] + v) & 0xFFFFFFFF)
+    go, mo = _imm_offsets(gcode), _imm_offsets(code)
+    near = lambda x, base, off: x != "abs0" and any(b != "abs0" and x - b in off for b in base)
+    extra = [x for x in ours - game if not near(x, game, go) and not (x != "abs0" and addr <= x < addr + len(gcode))]
+    miss = [x for x in game - ours if not near(x, ours, mo)]
+    n = min(len(extra), max(0, len(miss) - unknown))
+    f = lambda xs: " ".join(sorted(x if x == "abs0" else "%X" % x for x in xs))
+    num = min(len(mlit - glit), max(0, len([x for x in miss if x != "abs0"]) - unknown - n))
+    return n, ("ours %s game %s" % (f(extra), f(miss)) if n else None), num
+
+
+def _call_edges(code, keys, jt=None, cyc=None, cases=False, graph=None, pred=False):
     """g6t972: the layout-free call structure of ARM CODE: the set of (key, next key) pairs, one per call node KEYS
     {offset: callee key} (blx reg = '<ind>') and each call or return a path from the entry or from a call reaches
     first ('<entry>' / '<exit>'). None when the code has a computed jump (jump table, add/ldr pc) the walk cannot follow.
     g6t1095: JT {table entry offset: target offset} (jt_game / jt_ours) lets the walk follow 'ldr pc, [pc, rX, lsl #2]'
     tables; 'add pc, pc, rX, lsl #2' + b-word tables are followed from the cmp bound. CYC (a list) gets True appended when
-    some call node lies on a cycle (a loop around a call: call multiplicity is then not path-determined)."""
+    some call node lies on a cycle (a loop around a call: call multiplicity is then not path-determined). CASES (g6t1144):
+    also one start '<case k>' per jump-table entry, so two switches with the same edges but another case routing differ.
+    PRED (g6t1160): a predicated call ('blxne r2') is also passed by, as 'beq past; blx r2' is (else it reads as a plain call).
+    GRAPH (a dict, g6t1160) gets {start name or call offset: set of call offsets / '<exit>'} and {'labels': nodes}."""
     words = [int.from_bytes(code[i:i + 4], "little") for i in range(0, len(code) & ~3, 4)]
     n = len(words)
     jt = jt or {}
@@ -792,13 +1146,20 @@ def _call_edges(code, keys, jt=None, cyc=None):
             nodes.setdefault(i * 4, "<ind>")
     edges = set()
     starts = [("<entry>", 0, -1)] + [(k, o // 4 + 1, o) for o, k in nodes.items()]
+    if cases:
+        for tag, tg in _switches(words, jt):
+            starts.extend(("<case %s:%d>" % (tag, k), t // 4, -1) for k, t in enumerate(tg) if t is not None)
     onext = collections.defaultdict(set)      # g6t1095: call offset -> call offsets it reaches first (cycle test)
+    graph = {} if graph is None else graph
+    graph["labels"] = nodes
     for src, i0, so in starts:
+        gs = graph.setdefault(so if so >= 0 else src, set())
         seen, work = set(), [i0]
         if so >= 0 and 0 < i0 <= n and (words[i0 - 1] & 0x0F000000) == 0x0A000000:
             # g6t1095: a tail call ('b callee', key from game_calls 'a'): it returns to our caller; only a conditional
             # one also falls through (the game's else-arm laid out after 'pop; b f' is no successor of f)
             edges.add((src, "<exit>"))
+            gs.add("<exit>")
             if words[i0 - 1] >> 28 == 14:
                 continue
         while work:
@@ -808,10 +1169,14 @@ def _call_edges(code, keys, jt=None, cyc=None):
             seen.add(i)
             if not 0 <= i < n:
                 edges.add((src, "<exit>"))
+                gs.add("<exit>")
                 continue
             if i * 4 in nodes:
                 edges.add((src, nodes[i * 4]))
+                gs.add(i * 4)
                 onext[so].add(i * 4)
+                if pred and words[i] >> 28 < 14:
+                    work.append(i + 1)
                 continue
             w = words[i]
             cond = w >> 28
@@ -853,6 +1218,7 @@ def _call_edges(code, keys, jt=None, cyc=None):
                 ret = True
             if ret:
                 edges.add((src, "<exit>"))
+                gs.add("<exit>")
                 if cond != 14:
                     work.append(i + 1)
                 continue
@@ -871,6 +1237,77 @@ def _call_edges(code, keys, jt=None, cyc=None):
             if cyc:
                 break
     return edges
+
+
+def same_call_tree(gcode, code, gmap, mmap, gjt, mjt):
+    """g6t1160: True when the two sides run the same call sequences on the same branchings, whatever the number of call sites:
+    from the entry and from every switch case the next calls agree, from each of those the next ones, and so on to the exits
+    (a bisimulation of the two call graphs: call SITES are the nodes, not callee names, so a dropped, added, moved or
+    retargeted call shows even where the (callee, next callee) edge sets of _call_edges agree), and the same if-pairs
+    (_branch_pairs). armcc shares or duplicates 'ldr ip, [r1, #0x18]; blx ip' between arms (0x003D06B4: 7 sites in the
+    game, 6 in the draft). None for code with a call on a loop (its count is not decided by the path) or a jump it cannot follow"""
+    c = bool(_switches(_words(gcode), gjt)) and bool(_switches(_words(code), mjt))
+    gg, mg, gc, mc = {}, {}, [], []
+    if _call_edges(gcode, gmap, gjt, gc, c, gg, True) is None or _call_edges(code, mmap, mjt, mc, c, mg, True) is None or gc or mc:
+        return False
+    gl, ml = gg.pop("labels"), mg.pop("labels")
+    cls = {}
+    for t, g, lab in ((0, gg, gl), (1, mg, ml)):
+        for k in g:
+            cls[(t, k)] = (repr(lab[k]) if isinstance(k, int) else "",)
+        cls[(t, "<exit>")] = ("<exit>",)
+    n = len(set(cls.values()))
+    while True:
+        nxt = {}
+        for t, k in cls:
+            su = (gg, mg)[t].get(k, ())
+            nxt[(t, k)] = (cls[(t, k)], frozenset(cls[(t, x)] for x in su))
+        ids = {}
+        cls = {k: ids.setdefault(v, len(ids)) for k, v in nxt.items()}
+        if len(ids) == n:
+            break
+        n = len(ids)
+    starts = [{k for k in g if not isinstance(k, int)} for g in (gg, mg)]
+    if starts[0] != starts[1] or any(cls[(0, k)] != cls[(1, k)] for k in starts[0]):
+        return False
+    # every if by what each side goes on to do (the class of the call it reaches, not only its callee): 'if (a) f = p(); else
+    # f = q(); r()' with p() dropped still has <ind> on both sides, but no longer the same continuation (0x00479428)
+    eg, em = {}, {}
+    pg, pm = (set(_branch_pairs(c_, {o: cls[(t, o)] for o in lab}, j, True, e)) for t, c_, lab, j, e in ((0, gcode, gl, gjt, eg), (1, code, ml, mjt, em)))
+    return pg == pm and _same_sense(eg, em)
+
+
+def path_args(dg, dm, gks, mks):
+    """g6t1160: (arity, immarg) distance when both sides make the same calls from another number of call sites (samepath): a
+    call site against the game's nearest site of the same callee, the worst site per callee"""
+    ar = im = 0
+    for k in set(gks) & set(mks):
+        g = [(dg[2][i], dg[6][i]) for i, x in enumerate(gks) if x == k]
+        m = [(dm[2][i], dm[6][i]) for i, x in enumerate(mks) if x == k]
+        ar += max(max(min(_ardist(a, b) for a, _ in g) for b, _ in m), max(min(_ardist(a, b) for b, _ in m) for a, _ in g))
+        im += max(min(len(_imdist(a, b)) for _, a in g) for _, b in m)
+    return ar, im
+
+
+def join_only_layout(gcode, code, greps, mreps, gmap, mmap, gjt, mjt):
+    """g6t1144: True when the two sides' call repeat counts come from nothing but static 'b to a shared call' edges
+    (calltax.join_reps: no counted loop) and the calls themselves are the same: GMAP / MMAP {call offset: callee} with the
+    same callees as often, the same number of blx, and the same next call(s) from the entry, from every call and from every
+    switch case (_call_edges). How many arms branch into one shared call is tail-merging layout then
+    (DllBattle:0x0002D68C: game 3 b's into its vf call, the draft 8), not a number of calls made"""
+    import calltax
+    if not (greps or mreps) or collections.Counter(gmap.values()) != collections.Counter(mmap.values()) or _nind(gcode) != _nind(code):
+        return False
+    for c, reps in ((gcode, greps), (code, mreps)):
+        j = calltax.join_reps(_words(c))
+        if set(reps) - set(j) or any(reps[o] != 1 + j[o] for o in reps):
+            return False        # a counted loop: its count is a real number of calls
+    gc, mc = [], []
+    es, ms = {}, {}
+    if _branch_pairs(gcode, gmap, gjt, eq=es) != _branch_pairs(code, mmap, mjt, eq=ms) or not _same_sense(es, ms):
+        return False            # g6t1152: an if whose arm goes past (or to another) shared call: the edge sets can still agree
+    ge, me = _case_edges(gcode, code, gmap, mmap, gjt, mjt, gc, mc)
+    return ge is not None and ge == me and not gc and not mc
 
 
 def _expand_dec(dec, offs, reps, keys):
@@ -906,6 +1343,20 @@ AEABI_SLOTS = {"__aeabi_idiv": 2, "__aeabi_uidiv": 2, "__aeabi_idivmod": 2, "__a
                "__aeabi_memclr4": 2, "__aeabi_memclr8": 2}
 
 
+def _in_class(text, pos):
+    """g6t1188: True when POS lies directly in a struct / class body (a member declaration: its callee also takes 'this')"""
+    t = re.sub(r"/\*.*?\*/|//[^\n]*|\"[^\"\n]*\"", lambda m: " " * len(m.group(0)), text[:pos], flags=re.S)
+    depth = 0
+    for i in range(len(t) - 1, -1, -1):
+        if t[i] == "}":
+            depth += 1
+        elif t[i] == "{":
+            if not depth:
+                return bool(re.search(r"\b(?:struct|class|union)\b[^;{}()]*$", t[:i]))
+            depth -= 1
+    return False
+
+
 def _proto_text(name):
     """the parameter list of NAME's prototype in the shared headers (include/), None without one (built once per process,
     only when a call's arity is in dispute)"""
@@ -921,12 +1372,21 @@ def _proto_text(name):
         except OSError:
             continue
         for m in re.finditer(r"^[^\n(]*?([\w:<>*& ]+?)\b%s[ \t]*\(([^;{()]*)\)[ \t]*;" % re.escape(name), t, re.M):
-            texts.add((m.group(1).strip(), m.group(2).strip()))
+            ret, par = m.group(1).strip(), m.group(2).strip()
+            if not re.search(r"\bstatic\b", m.group(0).split(name)[0]) and _in_class(t, m.start()):
+                par = "void *" + ("" if par in ("", "void") else ", " + par)      # g6t1188: 'this' is the first argument word
+            texts.add((ret, par))
     return texts.pop() if len(texts) == 1 else None       # two different prototypes: no authority
 
 
 def proto_slots(ret, params):
-    """g6t1003: the argument registers (r0-r3) a C prototype fills: 64-bit scalars take an even-aligned pair (AAPCS),
+    """the argument registers (r0-r3) a C prototype fills, None when it cannot be counted: proto_words, at most 4"""
+    n = proto_words(ret, params)
+    return n if n is None else min(n, 4)
+
+
+def proto_words(ret, params):
+    """g6t1003: the argument words (r0-r3, then the stack) a C prototype fills: 64-bit scalars take an even-aligned pair (AAPCS),
     a by-value struct return or parameter makes it unknown (None); variadic is unknown"""
     if "..." in params:
         return None
@@ -946,11 +1406,17 @@ def proto_slots(ret, params):
             n += 1
         else:
             return None
-    return min(n, 4)
+    return n
 
 
 def callee_slots(image, addr):
-    """g6t1003: the r0-r3 count of the callee at ADDR (the compared version's address) from its shared-header prototype
+    """callee_words, the registers only (at most 4)"""
+    n = callee_words(image, addr)
+    return n if n is None else min(n, 4)
+
+
+def callee_words(image, addr):
+    """g6t1003: the argument words of the callee at ADDR (the compared version's address) from its shared-header prototype
     (sub_<addr> / sub_<Module>_<addr>), None when it has none, two, or one this cannot count"""
     key = (image.name, image.version, addr)
     if key not in _slots:
@@ -972,13 +1438,20 @@ def callee_slots(image, addr):
                 name = "sub_%08X" % main if mod == "code.bin" else "sub_%s_%08X" % (mod, main)
                 pt = _proto_text(name)
                 if pt is not None:
-                    got = proto_slots(*pt)
+                    got = proto_words(*pt)
         _slots[key] = got
     return _slots[key]
 
 
 def _clamp(x, n):
+    """X cut to a callee taking r0..r(N-1). g6t1165: by register, not by count: with r1 dropped, a scratch r3 stood in for it
+    (0x001EBE5C 'mov r1, r2' before the 2-argument 0x00123480: the game's r0 r1 r3 and the draft's r0 r3 both read as 2)"""
     sp = getattr(x, "sp", None)
+    q = getattr(x, "regs", None)
+    if q is not None:
+        q = frozenset(r for r in q if r % 16 < n)
+        a = sum(r < 16 for r in q)
+        return _Ar(a, max(a, len(q)), None if sp is None else type(sp)(r for r in sp if r < n), q)
     return _Ar(min(int(x), n), min(getattr(x, "ext", int(x)), n), None if sp is None else type(sp)(r for r in sp if r < n))
 
 
@@ -991,7 +1464,7 @@ def _proto_clamp(image, dg, dm, gks, mks, slots=None):
     ga, ma = dg[2], dm[2]
     if not (len(ga) == len(ma) == len(gks)):
         return dg, dm
-    slots = slots or (lambda a: callee_slots(image, a))
+    slots = slots or (lambda a: callee_slots(image, a) if isinstance(a, int) else None)
     ga, ma = list(ga), list(ma)
     changed = False
     gi, mi = dg[6], dm[6]
@@ -1001,22 +1474,23 @@ def _proto_clamp(image, dg, dm, gks, mks, slots=None):
         gi, mi = list(gi), list(mi)
         for i, k in enumerate(gks):
             hi = [r for r in gi[i] | mi[i] if isinstance(r, int)]
-            if not isinstance(k, int) or not hi:
+            if not isinstance(k, (int, str)) or not hi:
                 continue
             n = slots(k)
             if n is None or max(hi) < n:
                 continue
-            gi[i] = frozenset(r for r in gi[i] if not isinstance(r, int) or r < n)
-            mi[i] = frozenset(r for r in mi[i] if not isinstance(r, int) or r < n)
+            gi[i], mi[i] = (frozenset(r for r in q if not (isinstance(r, int) and r >= n or isinstance(r, tuple) and len(r) == 3 and r[1] >= n))
+                            for q in (gi[i], mi[i]))
             changed = True
     for i, k in enumerate(gks):         # after _pair_calls the draft's lists are in the game's call order
-        if not isinstance(k, int) or max(int(ga[i]), int(ma[i])) <= 0:
+        if not isinstance(k, (int, str)) or max(int(ga[i]), int(ma[i])) <= 0:
             continue
         hi = max(getattr(ga[i], "ext", int(ga[i])), getattr(ma[i], "ext", int(ma[i])))
-        if hi <= 3 and int(ga[i]) == int(ma[i]):
+        gq, mq = getattr(ga[i], "regs", None), getattr(ma[i], "regs", None)
+        if hi <= 3 and int(ga[i]) == int(ma[i]) and gq == mq:
             continue
         n = slots(k)
-        if n is None or hi <= n:
+        if n is None or (hi <= n if gq is None or mq is None else all(r % 16 < n for r in gq | mq)):
             continue
         ga[i], ma[i] = _clamp(ga[i], n), _clamp(ma[i], n)
         changed = True
@@ -1050,49 +1524,153 @@ def _order(gs, ms, go, mo, gn, mn):
     return max(0, sum(((go - mo) + (mo - go)).values()) - sum(((gs - ms) + (ms - gs)).values()))
 
 
-def _aliases(words):
+def _aliases(words, pools=None):
     """g6t898: per word index, the byte bias of its base register from 'add rD, rN, #imm' (rN not sp/pc) seen earlier
     (a call clears r0-r3/r12): the game's 'add r0, r4, #0x228; str r7, [r0]' stores at 0x228 like a draft's str [r4,#0x228].
     g6t1109: along the control flow, not the address order: a join keeps only the biases every predecessor agrees on.
     DllBox 0x9448: r6 = self + 4 at the entry, one switch arm reuses r6 = r4 + 0x400, a later arm stores 'str [r6, #0x3c]'
     with r6 still self + 4; the address-order scan read 0x43C there ('stores 4 > 2'). Words no branch or fall-through
     reaches (jump-table arms) start from the state every reached jump-table dispatch agrees on ('ldr pc, [pc, rX, lsl #2]'
-    / 'add pc, pc, rX'), else from their address-order predecessor's state (the old reading)."""
+    / 'add pc, pc, rX'), else from their address-order predecessor's state (the old reading).
+
+    g6t1516: a load or store that moves its base ('ldr r0, [r4, #4]!', 'vstmia r0!, {s4}', 'str r2, [r1, #0x5c0]!; add r1, r1, #4')
+    moves the bias with it (_moved). A register state is (root, bias): the root names the value the bias counts from, so a base that
+    two forward paths moved differently is 'one of these biases' (_onepath, a key of its own) and not 0. A pool-loaded global (POOLS)
+    is a root with an address. A loop header keeps a bias only when the way round the loop brings the same one (else 0)."""
     if os.environ.get("G6_ALIAS_FLOW", "1") == "0":
         return _aliases_linear(words)
+    import calltax
+    kc = calltax.konst(words)
     n = len(words)
-    inn = [None] * n
-    nxt = 0
-    while True:
-        while nxt < n and inn[nxt] is not None:
-            nxt += 1
-        if nxt >= n:
+    order, preds, back = _flow_order(words)
+    lost, out = {}, [None] * n
+    while True:         # a pass per round of loop headers that lose a bias: LOST only grows
+        inn, more = [None] * n, False
+        for t in order:
+            st = _alias_join(t, [_alias_edge(words, p, t, out_) for p, out_ in ((p, out[p]) for p in preds[t] if (p, t) not in back)])
+            for r, zero in lost.get(t, {}).items():
+                # g6t1522: what loads and stores moved the base by before the loop stays in the bias (an add does not: it is a new value there, as before): 'strbne r2, [r1, #8]!' before an unrolled loop
+                st[r] = (("h", t), _bias(st, ("w", r))[1] if zero and _bias(st, r)[0][0] != "j" else 0 if zero else _bias(st, r)[1])
+            inn[t] = st
+            out[t] = _alias_step(words[t], st, kc[t], t, pools)
+        for p, t in back:
+            e = _alias_edge(words, p, t, out[p])
+            for r in {r for r in {*e, *inn[t]} if isinstance(r, int)}:
+                (ra, va), (rb, vb) = _bias(inn[t], r), _bias(e, r)
+                have = lost.setdefault(t, {})
+                if (va != vb and not have.get(r)) or (ra != rb and r not in have):
+                    have[r], more = va != vb, True
+        if not more:
             break
-        disp = [inn[i] for i in range(n) if inn[i] is not None and _dispatch(words[i])]
-        if nxt == 0:
-            inn[0] = {}
-        elif disp:
-            inn[nxt] = {r: v for r, v in disp[0].items() if all(d.get(r) == v for d in disp[1:])}
+    res = []
+    for i, w in enumerate(words):
+        root, v = _bias(inn[i], (w >> 16) & 0xF)
+        v = _held(v, w >> 28)
+        v = v if isinstance(v, int) else _onepath(v)
+        res.append(GABS + root[1] + v if root[0] == "g" else v)
+    return res
+
+
+ONEPATH = 1 << 64       # g6t1516: store keys off a base that only some paths moved, above every address
+
+
+def _onepath(vs):
+    """the key base of a register that holds one of the biases VS: the smallest one, in a number range of its own for each pattern"""
+    lo = min(vs)
+    return ONEPATH * (1 + zlib.crc32(repr(sorted(v - lo for v in vs)).encode())) + lo
+
+
+def _bias(st, r):
+    """g6t1516: register R's (root, bias) in ST; a register never written holds its value at the entry"""
+    return st.get(r) or (("e", r), 0)
+
+
+def _held(v, cond):
+    """g6t1516: a bias as an instruction of condition COND sees it: an int, or the frozenset of the possible ones. A predicated move
+    ('strne r0, [r1], #4') leaves (condition, bias if it held, bias if not) until the flags change"""
+    if not isinstance(v, tuple):
+        return v
+    return v[1] if cond == v[0] else v[2] if cond == v[0] ^ 1 else _any(v[1:])
+
+
+def _any(vs):
+    """g6t1516: one of the biases VS: an int when they are all the same"""
+    out = set()
+    for v in vs:
+        v = _any(v[1:]) if isinstance(v, tuple) else v
+        out |= {v} if isinstance(v, int) else v
+    return out.pop() if len(out) == 1 else frozenset(out)
+
+
+def _plus(v, k):
+    return v + k if isinstance(v, int) else frozenset(x + k for x in v) if isinstance(v, frozenset) else (v[0], _plus(v[1], k), _plus(v[2], k))
+
+
+def _alias_edge(words, p, t, st):
+    """g6t1516: the state ST after word P on its edge to T: a conditional branch settles the predicated moves of its condition"""
+    w = words[p]
+    if (w & 0x0F000000) != 0x0A000000 or w >> 28 >= 14 or not any(isinstance(v, tuple) for _, v in st.values()):
+        return st
+    c = w >> 28 if t != p + 1 else (w >> 28) ^ 1
+    return {r: (q, _held(v, c)) for r, (q, v) in st.items()}
+
+
+def _alias_join(t, sts):
+    """g6t1516: the state at word T from its forward predecessors: a bias all agree on stays; different ones of the same root are
+    'one of them' (at most 8), of different roots nothing is known (0, as before)"""
+    if len(sts) < 2:
+        return dict(sts[0]) if sts else {}
+    out = {}
+    for r in {r for st in sts for r in st}:
+        qs = [_bias(st, r) for st in sts]
+        if all(q == qs[0] for q in qs):
+            out[r] = qs[0]
+            continue
+        same, vs = all(q[0] == qs[0][0] for q in qs), _any([q[1] for q in qs])
+        if isinstance(vs, int) or same and len(vs) <= 8:
+            out[r] = (qs[0][0] if same else ("j", t), vs)
         else:
-            k = nxt - 1
-            inn[nxt] = _alias_step(words[k], inn[k]) if inn[k] is not None else {}
+            out[r] = (("j", t), 0)
+    return out
+
+
+def _flow_order(words):
+    """g6t1516: (word indexes so that every forward predecessor comes first, predecessors per word, the edges that close a loop)"""
+    n = len(words)
+    succ = [[t for t in _flow_succ(words, i) if 0 <= t < n] for i in range(n)]
+    seen = [False] * n
+    for nxt in range(n):
+        if seen[nxt]:
+            continue
+        if nxt:         # a word nothing reaches: the arms of a jump table, else the old reading (see _aliases)
+            for d in [i for i in range(n) if seen[i] and _dispatch(words[i])] or [nxt - 1]:
+                succ[d].append(nxt)
         work = [nxt]
         while work:
             i = work.pop()
-            w = words[i]
-            o = _alias_step(w, inn[i])
-            for t in _flow_succ(words, i):
-                if not 0 <= t < n:
-                    continue
-                if inn[t] is None:
-                    inn[t] = dict(o)
-                    work.append(t)
-                else:
-                    m = {r: v for r, v in inn[t].items() if o.get(r) == v}
-                    if m != inn[t]:
-                        inn[t] = m
-                        work.append(t)
-    return [inn[i].get((w >> 16) & 0xF, 0) for i, w in enumerate(words)]
+            if not seen[i]:
+                seen[i] = True
+                work += succ[i]
+    path, back, post = [0] * n, set(), []       # PATH: 1 = on the search path, 2 = done
+    stack = [(0, iter(succ[0]))] if n else []
+    while stack:
+        i, it = stack[-1]
+        path[i] = 1
+        for t in it:
+            if path[t] == 1:
+                back.add((i, t))
+            elif not path[t]:
+                stack.append((t, iter(succ[t])))
+                break
+        else:
+            path[i] = 2
+            post.append(i)
+            stack.pop()
+    preds = [[] for _ in range(n)]
+    for i in range(n):
+        for t in dict.fromkeys(succ[i]):
+            preds[t].append(i)
+    return post[::-1], preds, back
 
 
 def _dispatch(w):
@@ -1125,23 +1703,123 @@ def _flow_succ(words, i):
     return [i + 1]
 
 
-def _alias_step(w, alias):
-    """g6t1109: _aliases' transfer function: the bias map after word W (a new dict)"""
-    alias = dict(alias)
-    rn = (w >> 16) & 0xF
-    if (w >> 28) == 15:
-        return alias
+def _alias_step(w, st, kc, i=0, pools=None):
+    """g6t1109: _aliases' transfer function: the state after word W at index I (a new dict). KC (g6t1160): the constants the
+    registers hold before W; the bias then follows the whole linear address: 'mov r3, #0x18; add ip, r3, i, lsl #4; add r2, base, ip'
+    is base + i * 16 + 0x18, as 'add r1, base, i, lsl #4; add r1, r1, #0x18' (0x00492960)"""
+    import calltax
+    cond, cls = w >> 28, (w >> 25) & 7
+    rn, rd = (w >> 16) & 0xF, (w >> 12) & 0xF
+    dests = calltax.kdests(w)
+    mv = _moved(w, kc)
+    if not dests and not _sets_flags(w):
+        return st
+    st = dict(st)
+    new = {}
+    if mv is not None:
+        for r in (rn, ("w", rn)):       # g6t1522: ("w", rN) = the bytes loads and stores moved rN by since it got its value
+            q, v = _bias(st, r)
+            new[r] = (q, _plus(v, mv) if cond == 14 else _cplus(v, cond, mv))
+    elif cond == 14 and (w & 0x0F7F0000) == 0x051F0000 and cls == 2 and pools:
+        t = i * 4 + 8 + (w & 0xFFF) * (1 if (w >> 23) & 1 else -1)
+        if t in pools:
+            new[rd] = (("g", pools[t]), 0)
+    elif cond != 15 and rd in dests:
+        rm = None if cls == 1 else w & 0xF
+        if cond == 14:
+            vs = {r: _bias(st, r)[1] for r in {rn, rm} - {None}}
+            var = [r for r in vs if not isinstance(vs[r], int)]
+            if not var:
+                v = _linear(w, vs, kc)
+            elif len(var) == 1 and var[0] not in kc:
+                k = _linear(w, {**vs, var[0]: 0}, kc)
+                one = _linear(w, {**vs, var[0]: 1}, kc)
+                v = _plus(vs[var[0]], k) if k is not None and one == k + 1 else None
+            else:
+                v = None
+            if v is not None:
+                op = (w >> 21) & 0xF
+                roots = [r for r in ((rm,) if op == 13 else (rn, rm)) if r is not None and r not in kc]
+                new[rd] = (_bias(st, roots[0])[0] if len(roots) == 1 and not (cls == 0 and (w >> 7) & 31 and roots[0] == rm) else (i, rd), v)
+                if cls == 0 and op == 13 and not (w & 0xFF0) and ("w", rm) in st:
+                    new["w", rd] = st["w", rm]
+        elif cls == 1 and rd == rn and rn != 13 and ((w >> 21) & 0xF) in (2, 4) and not (w >> 20) & 1:       # 'addne r1, r1, #4'
+            q, v = _bias(st, rn)
+            new[rd] = (q, _cplus(v, cond, _imm(w) if ((w >> 21) & 0xF) == 4 else -_imm(w)))
+    for r in dests:
+        st[r] = ((i, r), 0)
+        st.pop(("w", r), None)
+    st.update(new)
+    if mv is not None and (w >> 20) & 1 and (cls in (0, 2, 3) and rn == rd or cls == 4 and (w >> rn) & 1):
+        st[rn] = ((i, rn), 0)           # loaded over its own base
+        st.pop(("w", rn), None)
+    if _sets_flags(w):
+        for r, (q, v) in list(st.items()):
+            if isinstance(v, tuple):
+                st[r] = (q, _any(v[1:]))
+    return st
+
+
+def _cplus(v, cond, k):
+    """g6t1516: bias V after a move by K under condition COND"""
+    if isinstance(v, tuple) and v[0] in (cond, cond ^ 1):
+        t = (v[0], _plus(v[1], k), v[2]) if v[0] == cond else (v[0], v[1], _plus(v[2], k))
+        return t if t[1] != t[2] else t[1]
+    v = _held(v, 14)
+    return (cond, _plus(v, k), v) if k else v
+
+
+def _sets_flags(w):
+    """g6t1516: W may change the condition flags (a call does)"""
     cls = (w >> 25) & 7
-    if (w & 0x0F000000) == 0x0B000000 or (w & 0x0FFFFFF0) == 0x012FFF30:
-        for r in (0, 1, 2, 3, 12):
-            alias.pop(r, None)
-    elif cls in (0, 1, 2, 3):
-        rd = (w >> 12) & 0xF
-        if cls == 1 and ((w >> 21) & 0xF) == 4 and rn not in (13, 15) and (w >> 28) == 14:
-            alias[rd] = alias.get(rn, 0) + _imm(w)
-        elif not (cls in (2, 3) and not (w >> 20) & 1) and not (cls in (0, 1) and 8 <= ((w >> 21) & 0xF) <= 11):
-            alias.pop(rd, None)
-    return alias
+    if (w >> 28) == 15:
+        return cls == 5
+    if cls in (0, 1):
+        return bool((w >> 20) & 1) and (cls == 1 or (w & 0x90) != 0x90 or not (w >> 5) & 3) or (w & 0x0FB00000) == 0x03200000 and bool(w & 0xF0000) or \
+            (w & 0x0FFFFFF0) == 0x012FFF30 or (w & 0x0FB0FFF0) == 0x0120F000
+    return (w & 0x0F000000) == 0x0B000000 or (w & 0x0FFFFFFF) == 0x0EF1FA10
+
+
+def _moved(w, kc):
+    """g6t1516: the bytes a load or store moves its base register by (writeback or post-index), None when it does not or when
+    a register of unknown value gives the distance"""
+    if (w >> 28) == 15 or ((w >> 16) & 0xF) in (13, 15):
+        return None
+    cls, pre, up, wb = (w >> 25) & 7, (w >> 24) & 1, (w >> 23) & 1, (w >> 21) & 1
+    k = None
+    if cls == 2 and (wb or not pre):
+        k = w & 0xFFF
+    elif cls == 3 and not (w >> 4) & 1 and (wb or not pre):
+        if (w & 0xF) in kc and not (w >> 5) & 3:
+            k = kc[w & 0xF] << ((w >> 7) & 31)
+    elif cls == 0 and (w & 0x90) == 0x90 and (w >> 5) & 3 and (wb or not pre):
+        k = (w >> 4) & 0xF0 | w & 0xF if (w >> 22) & 1 else kc.get(w & 0xF)
+    elif cls == 4 and wb:
+        k = 4 * bin(w & 0xFFFF).count("1")
+    elif cls == 6 and wb and (w & 0x0E00) == 0x0A00:
+        k = 4 * (w & 0xFF)
+    return None if k is None else k if up else -k
+
+
+def _linear(w, alias, kc):
+    """g6t1160: the byte bias of the address a mov / add / sub W computes, or None"""
+    cls, op = (w >> 25) & 7, (w >> 21) & 0xF
+    rn, rd = (w >> 16) & 0xF, (w >> 12) & 0xF
+    if rd == 15 or not (cls == 1 or cls == 0 and not w & 0x10 and not (w >> 5) & 3) or op not in (2, 4, 13) or op != 13 and rn in (13, 15):
+        return None
+    if cls == 1:
+        if op == 13:
+            return None         # a constant is looked up in KC where an address is built from it, never a base of its own
+        v = _imm(w)
+    else:
+        rm = w & 0xF
+        if rm in (13, 15):
+            return None
+        v = (kc[rm] if rm in kc else alias.get(rm, 0)) << ((w >> 7) & 31)
+        if op == 13:
+            return v if rm not in kc else None
+    v = (kc[rn] if rn in kc else alias.get(rn, 0)) + (v if op == 4 else -v)
+    return v if -0x100000 < v < 0x100000 else None
 
 
 def _aliases_linear(words):
@@ -1201,7 +1879,7 @@ def _gabs(words, pools):
             reg[rd] = reg[w & 0xF]
             continue
         if cls in (0, 1):
-            if not 8 <= ((w >> 21) & 0xF) <= 11 or (w & 0x90) == 0x90:
+            if not 8 <= ((w >> 21) & 0xF) <= 11 or cls == 0 and (w & 0x90) == 0x90:
                 reg.pop(rd, None)
                 if (w & 0x0FC000F0) == 0x90:        # mul: rd is bits 16-19
                     reg.pop(rn, None)
@@ -1297,6 +1975,75 @@ def vmovs(gcode, code, gconsts, mconsts):
     return len(vmov_keys(gcode, code, gconsts, mconsts))
 
 
+def _reads(w):
+    """g6t1160: the core registers ARM word W reads (a call: r0-r3)"""
+    cls, op = (w >> 25) & 7, (w >> 21) & 0xF
+    rn, rd, rs, rm = (w >> 16) & 0xF, (w >> 12) & 0xF, (w >> 8) & 0xF, w & 0xF
+    if (w & 0x0F000000) == 0x0B000000 or (w >> 25) == 0x7D:
+        return {0, 1, 2, 3}
+    if (w & 0x0FFFFFF0) == 0x012FFF30:
+        return {0, 1, 2, 3, rm}
+    if (w >> 28) == 15 or cls == 5:
+        return set()
+    if cls == 0 and (w & 0x90) == 0x90:
+        return {rn, rm, rs, rd} if not (w >> 5) & 3 else {rn, rm, rd, rd + 1}
+    if cls in (0, 1):
+        return ({rn} if op not in (13, 15) else set()) | (({rm} | ({rs} if (w >> 4) & 1 else set())) if cls == 0 else set())
+    if cls in (2, 3):
+        return {rn} | ({rm} if cls == 3 else set()) | (set() if (w >> 20) & 1 and not (cls == 3 and (w >> 4) & 1) else {rd}) | ({rs, rd} if cls == 3 and (w >> 4) & 1 else set())
+    if cls == 4:
+        return {rn} | (set() if (w >> 20) & 1 else {r for r in range(16) if (w >> r) & 1})
+    return {rn, rd}
+
+
+def addend_keys(gcode, code, gconsts, mconsts):
+    """g6t1160: the ('mov', K) constants only one side has where that side holds K in a register whose every use is a plain
+    operand of an add (an address or sum built as 'mov r3, #0x18; add ip, r3, i, lsl #4') and the other side adds the immediate
+    K itself, at least as many times more often ('add r1, r1, #0x18': 0x00492960): one addend, no wrong constant. Where the
+    sum is stored through, the store offsets still compare (_linear)."""
+    import calltax
+    out = set()
+    side = []
+    for c in (gcode, code):
+        words = _words(c)
+        for o in calltax.data_words(c):
+            words[o // 4] = NOP_HINT
+        side.append(words)
+
+    def addk(words, k):
+        return sum(1 for w in words if ((w >> 25) & 7) == 1 and ((w >> 21) & 0xF) == 4 and (w >> 28) != 15 and (w >> 16) & 0xF not in (13, 15) and _imm(w) == k)
+    for keys, words, other in ((mconsts - gconsts, side[1], side[0]), (gconsts - mconsts, side[0], side[1])):
+        for t, k in keys:
+            if t != "mov" or not k:
+                continue
+            defs = [i for i, w in enumerate(words) if ((w >> 25) & 7) == 1 and ((w >> 21) & 0xF) in (13, 15) and (w >> 28) != 15 and calltax.kval(w, {}) == k]
+            if defs and all(_only_added(words, i) for i in defs) and addk(other, k) - addk(words, k) >= len(defs):
+                out.add((t, k))
+    return out
+
+
+def _only_added(words, i):
+    """every use of the register word I sets, until it is written again, is an unshifted operand of an add; at least one is"""
+    import calltax
+    r = (words[i] >> 12) & 0xF
+    seen, work, uses = set(), [i + 1], 0
+    while work:
+        j = work.pop()
+        if j in seen or not 0 <= j < len(words):
+            continue
+        seen.add(j)
+        w = words[j]
+        if r in _reads(w):
+            if not (((w >> 25) & 7) == 0 and ((w >> 21) & 0xF) == 4 and not w & 0x10 and not (w & 0x90) == 0x90
+                    and (((w >> 16) & 0xF) == r or (w & 0xFF0) == 0) and not ((w & 0xF) == r and w & 0xFF0)):
+                return False
+            uses += 1
+        if r in calltax.kdests(w) and (w >> 28) == 14 or r in (0, 1, 2, 3, 12) and ((w & 0x0F000000) == 0x0B000000 or (w & 0x0FFFFFF0) == 0x012FFF30):
+            continue
+        work.extend(_flow_succ(words, j))
+    return uses > 0
+
+
 def vmov_keys(gcode, code, gconsts, mconsts):
     """g6t976: the residual keys vmovs cancels: ('mov', K) only one side has, with ('vf', K) only the other side has (both
     keys); without VFP_CONSTS the ('mov', K) alone when the other side loads K into a VFP register"""
@@ -1382,7 +2129,7 @@ def _paramcount():
     if _PC is None:
         try:
             _PC = json.load(open(HERE.parent.parent / "config" / "g6" / "paramcount.json"))
-        except (OSError, ValueError):
+        except FileNotFoundError:       # a tree without the table; an unreadable or cut one is a missing result (g6t1482)
             _PC = {}
     return _PC
 
@@ -1487,6 +2234,8 @@ def _stub_key(mod, addr):
     try:
         import importmap
         r = importmap.resolve_main(mod, addr)
+    except (OSError, MemoryError):
+        raise           # g6t1482: no answer, not 'no such stub'
     except Exception:
         return None
     if not r:
@@ -1639,13 +2388,15 @@ def twin_warnings(gstores, mstores, gcode, code):
 def maskmovs(gcode, gconsts, mconsts):
     """g6t898: how many 'mov rX, #K' consts only the draft has whose K is a mask of the game's own bit operations"""
     bits = _bitimms(gcode)
-    return len({c for c in mconsts - gconsts if c[0] == "mov" and c[1] in bits})
+    # g6t1144: not 'mov #0': dist() discounts that one already, a second discount would hide one other wrong constant
+    return len({c for c in mconsts - gconsts if c[0] == "mov" and c[1] and c[1] in bits})
 
 
-def _vstm_stores(words, ev=None, ga=None):
+def _vstm_stores(words, ev=None, ab=None):
     """g6t898: word stores of the block float stores (vstmia rN, {sA-sB}) as ('v', byte offset, 0) keys, the base resolved through
     'add rD, rN, #imm' like _vfields (the game stores a vector's tail as add r3, r0, #4; vstmia r3, {s0-s2}: the fields at 4, 8, 12 of
-    r0). A store through sp or an sp copy writes a local (not counted, as for str)."""
+    r0). A store through sp or an sp copy writes a local (not counted, as for str). AB (g6t1516): the bases decode() uses for str / stm,
+    so that a moved base ('vstmia r0!, {s4}; vstmia r0, {s2, s3}': 0, 4, 8) reads the same in both."""
     alias, out, local = {}, collections.Counter(), {13}
     ev.clear() if ev is not None else None
     for i, w in enumerate(words):
@@ -1655,7 +2406,7 @@ def _vstm_stores(words, ev=None, ga=None):
         rn = (w >> 16) & 0xF
         if (w & 0x0E000E00) == 0x0C000A00 and (w & 0x0FE00E00) != 0x0C400A00 and (w >> 23) & 1 and not (w >> 24) & 1 and not (w >> 20) & 1 \
                 and rn not in local and rn != 15 and not (w >> 8) & 1:
-            b0 = GABS + ga[i] if ga and ga[i] is not None else alias.get(rn, 0)
+            b0 = ab[i] if ab else alias.get(rn, 0)
             for k in range(w & 0xFF):
                 out[("v", b0 + 4 * k, 0)] += 1
                 if ev is not None:
@@ -1690,6 +2441,35 @@ def _vstm_stores(words, ev=None, ga=None):
                 alias.pop(rd, None)
                 local.discard(rd)
     return out
+
+
+def _strd_words(counts):
+    """g6t1528: a store or store-order counter with each strd and double vstr as the two word stores it does (as an stm is)"""
+    out = collections.Counter()
+    for k, n in counts.items():
+        if k[0] == "h" and k[2] == 3 or k[0] == "v" and k[2]:
+            out[("s", k[1], 0) + k[3:]] += n
+            out[("s", k[1] + 4, 0) + k[3:]] += n
+        else:
+            out[k] += n
+    return out
+
+
+def _word_dist(dg, dm):
+    """g6t1528: the store features of dist() with strd / double vstr counted as words, from the same decode; {} when neither side
+    has one. 'As today' (one key) hides a dropped word next to a strd (DllField:0x0003986C); 'as words' alone accepted 8 wrong
+    drafts that today's count refuses (g6t1526), so check() accepts only what both counts accept."""
+    g, m = [d[:1] + (_strd_words(d[1]), d[2], _strd_words(d[3])) + d[4:] for d in (dg, dm)]
+    if g[1] == dg[1] and m[1] == dm[1]:
+        return {}
+    w = dist(g, m)
+    return {"stores": w["stores"], "order": w["order"], "smatch": w["smatch"], "stores_x": _stores_x(g[1], m[1])}
+
+
+def _stores_x(gs, ms):
+    """the store residual itself: (game-only, draft-only) stores"""
+    gw, mw = _wstores(gs), _wstores(ms)
+    return repr((sorted((gw - mw).items(), key=repr), sorted((mw - gw).items(), key=repr)))
 
 
 def _wstores(stores):
@@ -1909,6 +2689,161 @@ def _same_sink(gw, mw, gi, mi):
     return gs[gi] in set(ms.values()) and ms[mi] in set(gs.values())
 
 
+def _gabs_at(w, base):
+    """g6t1165: _ctokens' key of field access / add / sub W off the absolute address BASE"""
+    if ((w >> 25) & 7) == 1:
+        return GABS + base + (_imm(w) if ((w >> 21) & 0xF) == 4 else -_imm(w))
+    return GABS + base + (w & 0xFFF) * (1 if (w >> 23) & 1 else -1)
+
+
+def _use_sig(words, i, r):
+    """g6t1165: what happens to the value word I leaves in register R, whatever the register is called: per later word that
+    reads it (address order, up to its next unconditional write) the word without its register fields and the operand
+    positions reading it; a call ends it, naming the argument register it is passed in"""
+    import calltax
+    out = []
+    for w in words[i + 1:]:
+        cls, rn, rd, rs, rm = (w >> 25) & 7, (w >> 16) & 0xF, (w >> 12) & 0xF, (w >> 8) & 0xF, w & 0xF
+        if (w & 0x0F000000) == 0x0B000000 or (w >> 25) == 0x7D or (w & 0x0FFFFFF0) == 0x012FFF30:
+            if r < 4 or r == 12 or (w & 0x0FFFFFF0) == 0x012FFF30 and rm == r:
+                out.append(("call", r))
+                if r < 4 or r == 12:
+                    return out
+            continue
+        if (w & 0x0F000000) == 0x0A000000 and (w >> 28) != 15:
+            continue
+        extra = cls == 0 and (w & 0x90) == 0x90                 # mul / halfword forms
+        half = extra and (w & 0x60)
+        pos, mask = [], 0
+        if cls in (0, 1, 2, 3):
+            op = (w >> 21) & 0xF
+            store = cls in (2, 3) and not (w >> 20) & 1 or half and not (w >> 20) & 1
+            if rn == r and not (cls in (0, 1) and not extra and op in (13, 15)):
+                pos.append("n")
+            if rd == r and (store or extra and not half):
+                pos.append("d")
+            if (cls in (0, 3) and not (half and (w >> 22) & 1)) and rm == r:
+                pos.append("m")
+            if cls == 0 and rs == r and (w >> 4) & 1 and not half:
+                pos.append("s")
+            mask = 0xFF000 | (0xF if cls in (0, 3) and not (half and (w >> 22) & 1) else 0) | (0xF00 if cls == 0 and (w >> 4) & 1 and not half else 0)
+        elif cls == 4:
+            if rn == r:
+                pos.append("n")
+            if not (w >> 20) & 1 and (w >> r) & 1:
+                pos.append("l%d" % bin(w & ((1 << r) - 1)).count("1"))
+            mask = 0xFFFFF
+        elif r in (rn, rd, rm):
+            pos.append("x%d%d%d" % (rn == r, rd == r, rm == r))
+            mask = 0xFF00F
+        if pos:
+            out.append((w & ~mask, "".join(pos)))
+        if r in calltax.kdests(w):
+            if (w >> 28) == 14:
+                return out
+            out.append(("cond def", w >> 28))
+    return out
+
+
+def _swapped_loads(gw, mw, a, b, n, k):
+    """g6t1165: pair K of the matching block (A, B, N) is one of two field loads off one unchanged base whose results sit in
+    each other's register (game 'ldr r4, [r0, #8]; ldr ip, [r0, #0x34]', ours r4 = #0x34, ip = #8: DllContest:0x000129E0)
+    and every later use follows its value: field #8 is used in ours exactly as in the game, and so is #0x34. Two fields
+    with the same uses tell nothing: still counted"""
+    import calltax
+    load = lambda w: (w & 0x0E100000) == 0x04100000 and (w >> 28) == 14 and (w >> 24) & 1 and not (w >> 21) & 1
+    lo = lambda w: w & 0x00C00FFF                               # offset, its sign, the byte bit
+    x, y = gw[a + k], mw[b + k]
+    if not load(x) or not load(y) or (x ^ y) & 0x00C00000:
+        return False
+    rn = (x >> 16) & 0xF
+    for q in range(n):
+        u, v = gw[a + q], mw[b + q]
+        if q == k or not load(u) or not load(v) or (u >> 16) & 0xF != rn or lo(u) != lo(y) or lo(v) != lo(x):
+            continue
+        i, j = min(k, q), max(k, q)
+        if any(rn in calltax.kdests(s) for s in gw[a + i:a + j] + mw[b + i:b + j]):
+            continue
+        r = lambda w: (w >> 12) & 0xF
+        g1, g2 = _use_sig(gw, a + k, r(x)), _use_sig(gw, a + q, r(u))
+        if g1 and g2 and g1 != g2 and g1 == _use_sig(mw, b + q, r(v)) and g2 == _use_sig(mw, b + k, r(y)):
+            return True
+    return False
+
+
+def _split_bases(words):
+    """g6t1144: {word index: effective offsets} for an address split over two instructions: 'add rD, rN, #a' (rN not sp/pc)
+    whose rD is only ever the base of immediate-offset loads / stores afterwards maps the add to the set of (a + k, load,
+    kind) it reaches, and each such access to a + k. armcc's split of one address is free (game 'add r5, r4, #0x200;
+    ldrsb r1, [r5, #0x50]', draft '#0x250' + '[r5]'). An rD read any other way (an argument, a stored value, arithmetic) is
+    a value of its own: no entry, the add immediate is compared as written"""
+    out = {}
+    for i, w in enumerate(words):
+        if (w >> 28) != 14 or (w & 0x0FF00000) != 0x02800000:       # add rD, rN, #imm, no flags
+            continue
+        rn, rd, a = (w >> 16) & 0xF, (w >> 12) & 0xF, _imm(w)
+        if rn in (13, 15) or rd in (13, 15):
+            continue
+        eff, at, ok = set(), {}, True
+        for j in range(i + 1, len(words)):
+            x = words[j]
+            xn, xd, xm, xs = (x >> 16) & 0xF, (x >> 12) & 0xF, x & 0xF, (x >> 8) & 0xF
+            cls, al = (x >> 25) & 7, (x >> 28) == 14
+            half = cls == 0 and (x & 0x90) == 0x90 and (x & 0x60) and (x >> 22) & 1
+            vfp = (x & 0x0F200E00) == 0x0D000A00
+            if (x >> 28) == 15:
+                ok = False
+                break
+            if (x & 0x0FFFFFF0) in (0x012FFF10, 0x012FFF30) or (x & 0x0F000000) in (0x0A000000, 0x0B000000):
+                call = (x & 0x0F000000) == 0x0B000000 or (x & 0x0FFFFFF0) == 0x012FFF30
+                if xm == rd and (x & 0x0FFFFFF0) in (0x012FFF10, 0x012FFF30) or (call and rd in (0, 1, 2, 3, 12, 14)):
+                    ok = False      # rD called / returned through, or an argument register at a call
+                    break
+                continue
+            if cls == 2 or half or vfp:
+                load = (x >> 20) & 1
+                if xn == rd:
+                    if not (x >> 24) & 1 or (not vfp and (x >> 21) & 1) or (not load and not vfp and xd == rd):
+                        ok = False
+                        break
+                    k = (x & 0xFF) * 4 if vfp else (((x >> 4) & 0xF0) | (x & 0xF)) if half else x & 0xFFF
+                    k = a + (k if (x >> 23) & 1 else -k)
+                    eff.add((k, load, x & (0x00100100 if vfp else 0x00100060 if half else 0x04500000)))     # load, size / sign
+                    at[j] = k
+                elif not load and not vfp and xd == rd:
+                    ok = False
+                    break
+                if load and not vfp and xd == rd:
+                    if al:
+                        break
+                continue
+            if cls == 4:            # ldm / stm
+                if xn == rd or (not (x >> 20) & 1 and (x >> rd) & 1):
+                    ok = False
+                    break
+                if (x >> 20) & 1 and (x >> rd) & 1 and al:
+                    break
+                continue
+            if cls in (0, 1):
+                op = (x >> 21) & 0xF
+                wide = cls == 1 and (x & 0x0FB00000) == 0x03000000      # movw / movt
+                reads = (not wide and op not in (13, 15) and xn == rd) or (cls == 0 and (xm == rd or ((x >> 4) & 1 and xs == rd)))
+                if reads or (wide and (x >> 22) & 1 and xd == rd):
+                    ok = False
+                    break
+                if (wide or not 8 <= op <= 11) and xd == rd:
+                    if al:
+                        break
+                continue
+            if rd in (xn, xd, xm):      # anything else naming rD (register offset, coprocessor move): not followed
+                ok = False
+                break
+        if ok and eff:
+            out[i] = frozenset(eff)
+            out.update(at)
+    return out
+
+
 def cwrong(gcode, code, relocs=(), minblock=4, gpools=None, mpools=None):
     """g6t863: constants that differ between instructions that otherwise align with the game's (same skeleton, same registers,
     paired by a difflib alignment of the skeleton streams): a twin's copied constant (0x169 where the game has 0x166). A
@@ -1921,12 +2856,25 @@ def cwrong(gcode, code, relocs=(), minblock=4, gpools=None, mpools=None):
     oskel = []      # g6t918: the skeleton of every counted field-offset pair, in LAST_PAIRS order
     cskel = []      # g6t945: the same for the constant pairs
     gw, mw, same = _words(gcode), _words(code), None
+    gsp, msp = _split_bases(gw), _split_bases(mw)
+    num = None
     for a, b, n in sm.get_matching_blocks():
         if n < minblock:
             continue
         for k in range(n):
             gv, mv = g[a + k][1], m[b + k][1]
             if gv is not None and mv is not None and gv != mv:
+                # g6t1144: the same effective address, split differently between an add and the access offsets
+                if g[a + k][2:] == ("o",) and (a + k in gsp or b + k in msp) and gsp.get(a + k, gv) == msp.get(b + k, mv):
+                    continue
+                # g6t1165: the same instruction off the game's address, which the draft's pool spells as that very number (an
+                # address written as a number: pnum counts the word): the same field. Any other number, a zero or an unknown
+                # base stays counted: only this pair shows it (DllBattle:0x0005526C 0xE5C8C, the game's table is at 0xE5CD0)
+                if gw[a + k] == mw[b + k] and gv > GABS >> 1 > mv:
+                    if num is None:
+                        num = _gabs(mw, {q: mw[q // 4] for q in _ldr_pools(code) if q not in relocs and mw[q // 4]}) or [None] * len(mw)
+                    if num[b + k] is not None and _gabs_at(gw[a + k], num[b + k]) == gv:
+                        continue
                 # g6t890: the add that sets up a block float load (add r2, r0, #0x40; vldmia r2) where the draft block-loads
                 # the OTHER vector of the same expression (game vldm 0x40 + vldr 0x4c.., ours vldr 0x40.. + vldm 0x4c): not a
                 # wrong field when both read the same multiset of float fields (DllSequence:0x00006D34, 0x00006EB0)
@@ -1936,6 +2884,8 @@ def cwrong(gcode, code, relocs=(), minblock=4, gpools=None, mpools=None):
                     if same:
                         continue
                 if g[a + k][2:] == ("o",) and _same_sink(gw, mw, a + k, b + k):
+                    continue
+                if g[a + k][2:] == ("o",) and _swapped_loads(gw, mw, a, b, n, k):
                     continue
                 bad["o" if g[a + k][2:] == ("o",) else "c"] += 1
                 LAST_PAIRS.append((g[a + k][2:] == ("o",), gv, mv))
@@ -2063,10 +3013,11 @@ def _oseq(toks):
 class _Ar(int):
     """g6t976: a call's arity (pending argument registers along the flow) carrying .ext, the count with the base-read
     registers still holding their value (_cfgstep)"""
-    def __new__(cls, n, ext, sp=None):
+    def __new__(cls, n, ext, sp=None, regs=None):
         o = int.__new__(cls, n)
         o.ext = max(n, ext)
         o.sp = sp           # the argument registers holding a stack address (a local object passed by pointer)
+        o.regs = regs       # g6t1165: the registers counted: r pending, 16 + r base-read (None: only the counts are known)
         return o
 
 
@@ -2091,7 +3042,7 @@ def dist(g, m):
     width = _width(gs, ms)          # g6t654: this-offsets stored in both with a different width (strb vs str, strh)
     ar = sum(_ardist(x, y) for x, y in zip(ga, ma)) if len(ga) == len(ma) else 0
     # g6t662: an argument register the draft sets from a constant where the game loaded it (call counts must agree)
-    im = sum(len(y - x) for x, y in zip(gi, mi)) if len(gi) == len(mi) else 0
+    im = sum(len(_imdist(x, y)) for x, y in zip(gi, mi)) if len(gi) == len(mi) else 0
     # g6t556: a mov #0 only the draft has is register-allocation noise (zero materialised where the game reuses a register), not a meaning change
     return {"consts": len(gc ^ mc) - (1 if ("mov", 0) in mc - gc else 0), "stores": sum(((_wstores(gs) - _wstores(ms)) + (_wstores(ms) - _wstores(gs))).values()), "order": _order(gs, ms, go, mo, gn, mn), "arity": ar, "farity": fa, "immarg": im, "width": width, "arity_known": len(ga) == len(ma),
             "smatch": sum((_wstores(gs) & _wstores(ms)).values())}      # g6t927: stores of the game the draft also performs
@@ -2109,6 +3060,8 @@ def _repaired(text, tmp):
         ok, log = match.compile_source(src, match.config.DEFAULT_CC, match.config.DEFAULT_FLAGS, Path(tmp) / ("fix%d.o" % rnd))
         if ok:
             return cur
+        if not source_error(log):
+            raise OSError(no_object(log))
         new, fx = draftfix.repair(cur, draftfix.errors(log))
         if new == cur or not fx:
             return None
@@ -2187,8 +3140,104 @@ def our_pools(image, code, relocs, unresolved=None):
     return out
 
 
-def features(where, text, tmp, repair=False):
-    """-> (calls_rows_count, feature dist dict, ncalls_ours, ncalls_game) or an error string"""
+def argpool(code, pools, relocs=()):
+    """g6t1178: {literal byte offset: argsrc source} of the pool words of CODE: an address or a constant; a word the loader or the
+    linker fills and nobody could name is left out"""
+    out = {}
+    for t in _ldr_pools(code):
+        v = int.from_bytes(code[t:t + 4], "little")
+        if t in pools:
+            out[t] = ("g", pools[t])
+        elif t not in relocs and v:
+            out[t] = ("g" if 0x00100000 <= v < 0x10000000 else "k", v)
+    return out
+
+
+def _br_tokens(toks, words):
+    """g6t1178: _ctokens with every conditional branch one skeleton: branches() compares the conditions itself"""
+    return [("b?" if (w & 0x0F000000) == 0x0A000000 and w >> 28 < 14 else t[0], None if len(t) > 2 else t[1]) for t, w in zip(toks, words)]
+
+
+BR_ZERO = {9: 0, 0: 9, 8: 1, 1: 8, 11: 4, 4: 11, 10: 5, 5: 10}     # after 'cmp rX, #0': ls = eq, hi = ne, lt = mi, ge = pl
+
+
+def branches(gcode, code, gpools=None, mpools=None, relocs=(), minblock=4):
+    """g6t1178: conditional branches of the draft that test another condition than the game's: the same compare before both
+    (paired, equal constant), the same two ways on (branch target and next instruction paired by the same alignment) and another
+    condition ('beq' for 'bne'). A draft that swapped the arms has its targets swapped too: not counted. -> (count, texts)"""
+    import difflib
+    gw, mw = _words(gcode), _words(code)
+    isb = lambda w: (w & 0x0F000000) == 0x0A000000 and w >> 28 < 14
+    if sorted(w >> 28 for w in gw if isb(w)) == sorted(w >> 28 for w in mw if isb(w)) and [w >> 28 for w in gw if isb(w)] == [w >> 28 for w in mw if isb(w)]:
+        return 0, []
+    g, m = _br_tokens(_ctokens(gcode, (), gpools), gw), _br_tokens(_ctokens(code, relocs, mpools), mw)
+    pair = {}
+    for a, b, n in difflib.SequenceMatcher(None, [x[0] for x in g], [x[0] for x in m], autojunk=False).get_matching_blocks():
+        if n >= minblock:
+            pair.update((a + k, b + k) for k in range(n))
+    import calltax
+
+    def setter(ws, i):
+        for k in range(i - 1, max(i - 9, -1), -1):
+            if calltax._kflags(ws[k]):
+                return k
+            if (ws[k] & 0x0E000000) == 0x0A000000 and ws[k] >> 28 == 14:
+                return None
+        return None
+    out = []
+    for i, j in pair.items():
+        if not isb(gw[i]) or not isb(mw[j]):
+            continue
+        cg, cm = gw[i] >> 28, mw[j] >> 28
+        if cg == cm:
+            continue
+        ti, tj = (_flow_succ(ws, k)[0] for ws, k in ((gw, i), (mw, j)))
+        if pair.get(ti) != tj or pair.get(i + 1) != j + 1 or ti == i + 1:
+            continue
+        si, sj = setter(gw, i), setter(mw, j)
+        if si is None or sj is None or pair.get(si) != sj or g[si] != m[sj]:
+            continue
+        if BR_ZERO.get(cg) == cm and (gw[si] & 0x0FF00FFF) == 0x03500000:
+            continue
+        out.append("@%X b%s for b%s" % (4 * i, COND[cm], COND[cg]))
+    return len(out), out
+
+
+COND = ("eq", "ne", "hs", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "", "")
+
+
+def source_error(log):
+    """does the compile log blame the source? A compile that failed without such a line (killed, no space, no output) has no result"""
+    for name, why in CANT_OPEN.findall(log or ""):      # a header that is there (or fails for another reason) was only unreadable just now
+        if "No such file" not in why or (HERE.parent.parent / "include" / name).exists():
+            return False
+    return bool(SOURCE_ERROR.search(log or "")) and not NO_ROOM.search(log or "")
+
+
+def no_object(log):
+    return "the compiler gave no object and no source error (%s)" % ((log or "").strip().split("\n")[-1][:80] or "empty log")
+
+
+def unset_new(old, new):
+    """g6t2561: None, or why NEW may not replace OLD: a path reads a local before it is set and none did in OLD. bestof._guard asks this about
+    every offer, also when the source comparison says 'same' (it said so of all 81 rows of g6t2530). Text only, about 2 ms. Raises when a
+    draft that matters has a body that does not parse: then nothing is known"""
+    import setflow
+    n, broken = setflow.survey(new)
+    if not n and not broken:
+        return None
+    o, was = setflow.survey(old)
+    if broken or was:
+        raise ValueError("a body does not parse: %s" % (broken or was)[0][:80])
+    if n and not o:
+        return "unset: a path reads %s before it is set" % ", ".join(sorted({v for _, v in n})[:3])
+    return None
+
+
+def features(where, text, tmp, repair=False, decl=None):
+    """DECL (g6t1178): {callee name: argument words} the kept and the new draft both declare (agreed_words): the callee takes no
+    more, so a value left in a later register is no argument on either side; a missing or wrong one still counts
+    -> (calls_rows_count, feature dist dict, ncalls_ours, ncalls_game) or an error string"""
     import match
     import calltax
     import difftax
@@ -2197,11 +3246,15 @@ def features(where, text, tmp, repair=False):
     out = Path(tmp) / "near.o"
     ok, log = match.compile_source(src, match.config.DEFAULT_CC, match.config.DEFAULT_FLAGS, out)
     if not ok:
+        if not source_error(log):
+            return no_object(log)
         if repair:
             fixed = _repaired(text, tmp)
             if fixed is not None:
-                return features(where, fixed, tmp)
+                return features(where, fixed, tmp, decl=decl)
         return "compile"
+    # g6t1188: locals armcc says are read before they are set (C3017W): none in 417 sampled matched drafts, in 10% of the others
+    uninit = sorted(set(re.findall(r"C3017W: (\w+) may be used before being set", log or "")))
     try:
         image, addr, main, code, relocs, thumb, tcode, found = difftax.pair(where, str(src), str(out))
     except BaseException as e:      # noqa
@@ -2222,7 +3275,7 @@ def features(where, text, tmp, repair=False):
     if rows and rows[0][0] in ("error", "thumb"):
         return "calltax"
     gl = calltax.game_calls(image, gcode, addr, True)
-    ml = calltax.our_calls(image, code, relocs, None, True)
+    ml = calltax.our_calls(image, code, relocs, None, True, gcode)
     nops = calltax.nop_offsets(image, code, relocs) if isinstance(relocs, dict) else set()
     # g6t808: a bl to a removed one-instruction function (Vec3::Set, the pair setters) is that instruction in the linked
     # code, as in the game: decoded as the instruction, not as a call with arguments (a removed return-only one is a NOP)
@@ -2242,12 +3295,53 @@ def features(where, text, tmp, repair=False):
     gkey = {o: (k[2] if k[0] == "i" else k[1]) for o, k in gl}
     mkey = {o: (a if a is not None else n) for o, n, a in ml}
     gl0, ml0 = gl, ml
+    if (greps or mreps) and join_only_layout(gcode, code, greps, mreps, {o: (k[2] if k[0] == "i" else k[1]) for o, k in gl},
+                                             {o: (a if a is not None else n) for o, n, a in ml}, jt_game(image, addr, gcode), jt_ours(code, relocs)):
+        greps, mreps = {}, {}      # g6t1144: the same calls, tail-merged differently
     gl, ml = calltax.expand(gl, greps), calltax.expand(ml, mreps)
+    kname = {(a if a is not None else nm): nm for _, nm, a in ml0}
+
+    def words_of(k):
+        n = callee_words(image, k) if isinstance(k, int) else None
+        return n if n is not None or not decl else decl.get(kname.get(k))
+
+    def slots_of(k):
+        n = words_of(k)
+        return n if n is None else min(n, 4)
+    import argsrc       # g6t1178: where each argument's value comes from
+    gwl, mwl = _words(gcode), _words(code)
+    for o, w in subst.items():
+        mwl[o // 4] = w
+    for o in nops:
+        mwl[o // 4] = 0xE1A00000
+    grg, mrg = ({o: frozenset(r for r in (getattr(a, "regs", None) or ()) if r < 16) for o, a in zip(offs, d_[2])} if len(offs) == len(d_[2]) else {}
+                for offs, d_ in ((goffs, dg), (moffs, dm)))
+    gjt, mjt = jt_game(image, addr, gcode), jt_ours(code, relocs)
+    gside = argsrc.side(gwl, argpool(gcode, gp), gkey, gjt)
+    mside = argsrc.side(mwl, argpool(code, mp, relocs), {o: k for o, k in mkey.items() if o not in nops and o not in subst}, mjt)
+    srcs = argsrc.compare(gside, mside, words_of, grg, mrg)
+    # g6t1211: a bl to a live one-instruction function is that instruction in the linked code (for the two new counts only: argsrc
+    # and the lists above keep reading it as a call)
+    lside, live = mside, calltax.live_inline_words(image, code, relocs) if isinstance(relocs, dict) else {}
+    live = {o: w for o, w in live.items() if o not in nops and o not in subst}
+    if live:
+        lwl = list(mwl)
+        for o, w in live.items():
+            lwl[o // 4] = w
+        lside = argsrc.side(lwl, argpool(code, mp, relocs), {o: k for o, k in mkey.items() if o not in nops and o not in subst and o not in live}, mjt)
+    stk = argsrc.stackargs(gside, lside, words_of, grg, mrg, argsrc.compare(gside, lside, words_of, grg, mrg) if live else srcs)
     dg, gks = _expand_dec(dg, goffs, greps, gkey)
     dm, mks = _expand_dec(dm, moffs, mreps, mkey)
     dm = _pair_calls(dg, dm, gks, mks)
-    dg, dm = _proto_clamp(image, dg, dm, gks, mks)
+    dg, dm = _proto_clamp(image, dg, dm, gks, mks, slots_of)
     d = dist(dg, dm)
+    d["argsrc"], d["argsrc_at"] = srcs
+    d["argstk"], d["argstk_at"] = stk
+    d["field"], d["field_at"] = argsrc.field_text(argsrc.wrong_fields(gside[4], lside[4], True, gside[0], lside[0], gside[5]))
+    if addr & 3:        # Thumb code / data at a table entry: these are no ARM words
+        d["field"], d["field_at"], d["argstk"], d["argstk_at"] = 0, [], {}, []
+    d["uninit"] = uninit
+    d["brneg"], d["brneg_at"] = branches(gcode, code, gp, mp, relocs)
     d["twin"] = twin_warnings(dg[1], dm[1], gcode, code)     # g6t1037: warnings only (verdict never reads them)
     # g6t898: a 'mov rX, #K' the draft has and the game lacks is no wrong constant when the game's bit ops use the mask K itself
     d["consts"] -= maskmovs(gcode, dg[0], dm[0])
@@ -2255,7 +3349,10 @@ def features(where, text, tmp, repair=False):
     rk = recip_keys(gcode, code, dg[0], dm[0]) - vk
     fk = (fcmp_keys(gcode, code, dg[0], dm[0]) - vk - rk) if FCMP_INT else set()
     d["consts"] -= len(vk) + len(rk) + len(fk)
-    vk = vk | rk | fk
+    ak = addend_keys(gcode, code, dg[0], dm[0]) - vk - rk - fk
+    if ak and d["consts"] >= len(ak):
+        d["consts"] -= len(ak)
+    vk = vk | rk | fk | ak
     # g6t976: the residual sets themselves (not only their sizes): two drafts with the same residual on a kind are the same
     # distance from the game there (verdict's shared-residual rule), a different wrong constant of the same count is not
     d["consts_x"] = repr(sorted((dg[0] ^ dm[0]) - vk, key=repr))
@@ -2264,10 +3361,17 @@ def features(where, text, tmp, repair=False):
     # g6t1072: the store residual itself (game-only and draft-only (kind, offset, width) stores): two drafts whose compiled
     # stores miss / add exactly the same stores are the same distance from the game there, however the source spells them
     gw, mw = _wstores(dg[1]), _wstores(dm[1])
-    d["stores_x"] = repr((sorted((gw - mw).items(), key=repr), sorted((mw - gw).items(), key=repr)))
+    d["stores_x"] = _stores_x(dg[1], dm[1])
+    d["words"] = _word_dist(dg, dm)
     # g6t1094: size + work (calls and stores) of both sides for kind 'short' (an incomplete draft)
     d["gwords"], d["mwords"] = len(gcode) // 4, len(code) // 4
     d["gwork"], d["mwork"] = len(gl) + sum(gw.values()), len(ml) + sum(mw.values())
+    d["psym"], d["psym_x"], d["pnum"] = pool_syms(image, addr, gcode, code, relocs)
+    gj, mj = jt_game(image, addr, gcode), jt_ours(code, relocs)
+    ga = _arm_prints(gcode, {o: (k[2] if k[0] == "i" else k[1]) for o, k in gl0}, gj, gp)
+    ma = _arm_prints(code, {o: (a if a is not None else nm) for o, nm, a in ml0}, mj, mp)
+    d["cases"] = case_swaps(ga, ma)
+    d["case_d"], d["case_p"] = case_dist(ga, ma)
     d["short"] = short_kind(d["gwords"], d["mwords"], d["gwork"], d["mwork"])
     d["at"] = call_detail(dg, dm, gks)
     d["fp"] = fp
@@ -2279,11 +3383,11 @@ def features(where, text, tmp, repair=False):
     d["fconv"] = fconv(gcode, code)
     d["oscale"] = oscale(gcode, code)       # g6t1095: wrong pointer scaling (meaning-wrong kind, census + rule D)
     d["cwrong"], d["owrong"] = cwrong(gcode, code, relocs if isinstance(relocs, dict) else set(relocs), gpools=gp, mpools=mp)
-    try:
-        import regfix       # g6t1026: a filler parameter on an argument register the game reads (arguments one register off)
-        d["argshift"] = regfix.argshift(where, text)
-    except Exception:       # noqa
-        d["argshift"] = 0
+    import regfix           # g6t1026: a filler parameter on an argument register the game reads (arguments one register off)
+    # g6t1178: read from the source text; the compiled draft that uses exactly the argument registers the game uses has no
+    # argument one register off (66 matched functions counted: a parameter written over, or read only by a removed call)
+    # g6t1482: an exception here is a missing result (check() reports it), not 'no argument shifted'
+    d["argshift"] = regfix.argshift(where, text) if gside[3] != mside[3] else 0
     nrows = len(rows)
     samepath = False
     if nrows and gks is not None and mks is not None and set(gks) == set(mks) and all(c == "count" for c, *_ in rows):
@@ -2294,11 +3398,17 @@ def features(where, text, tmp, repair=False):
         # argument: DllBag:0x0000D9E8 'calls 7 > 0') - every path still runs the same call sequence. Jump tables are
         # followed on both sides (DllBag:0x0000B004: a default arm that skips a call is a different edge set)
         gc, mc = [], []
-        ge = _call_edges(gcode, {o: (k[2] if k[0] == "i" else k[1]) for o, k in gl0}, jt_game(image, addr, gcode), gc)
-        me = _call_edges(code, {o: (a if a is not None else nm) for o, nm, a in ml0}, jt_ours(code, relocs), mc)
+        ge, me = _case_edges(gcode, code, {o: (k[2] if k[0] == "i" else k[1]) for o, k in gl0},
+                             {o: (a if a is not None else nm) for o, nm, a in ml0}, jt_game(image, addr, gcode), jt_ours(code, relocs), gc, mc)
         v = same_call_paths(gks, mks, ge, me, bool(gc), bool(mc))
         if v:
             nrows, samepath = 0, v == "multi"
+    gmap, mmap = {o: (k[2] if k[0] == "i" else k[1]) for o, k in gl0}, {o: (a if a is not None else nm) for o, nm, a in ml0}
+    if not samepath and (not rows or all(c == "count" for c, *_ in rows)) and (nrows or _nind(gcode, greps) != _nind(code, mreps)) \
+            and gks is not None and mks is not None and set(gks) == set(mks) and same_call_tree(gcode, code, gmap, mmap, jt_game(image, addr, gcode), jt_ours(code, relocs)):
+        nrows, samepath = 0, True       # g6t1160: another number of (indirect) call sites, the same calls on every path
+    if samepath and len(gks) != len(mks) and len(dg[2]) == len(gks) and len(dm[2]) == len(mks):
+        d["arity"], d["immarg"] = path_args(dg, dm, gks, mks)       # not measured by dist(): the lists differ in length
     d["samepath"] = samepath
     d["calls"] = nrows + (0 if samepath else abs(len(gl) - len(ml)) * 3 + abs(_nind(gcode, greps) - _nind(code, mreps)) * 3)      # indirect calls compared with the game's (g6t516)
     # g6t561: a game function with no calls at all (inlined by armlink) is a readable empty call list; its length comes from functable
@@ -2324,8 +3434,9 @@ def call_detail(dg, dm, gks):
         out["farity"] = ["#%d %s fargs %s->%s" % (i, callee(i), x, y) for i, (x, y) in enumerate(zip(gf, mf)) if x != y]
     if len(gi) == len(mi):
         ar = (lambda i: " args %s/%s" % (int(ga[i]), int(ma[i])) if len(ga) == len(ma) == len(gi) else "")
-        out["immarg"] = ["#%d %s %s const (game loads it)%s" % (i, callee(i), ",".join(_reg(r) for r in sorted(y - x, key=repr)), ar(i))
-                         for i, (x, y) in enumerate(zip(gi, mi)) if y - x]
+        out["immarg"] = ["#%d %s %s const (game loads it)%s" % (i, callee(i), ",".join(_reg(r) for r in sorted(_imdist(x, y) - _kother(x, y), key=repr)), ar(i))
+                         if _imdist(x, y) - _kother(x, y) else "#%d %s %s game passes another constant%s" % (i, callee(i), ",".join(_reg(r) for r in sorted(_kother(x, y))), ar(i))
+                         for i, (x, y) in enumerate(zip(gi, mi)) if _imdist(x, y)]
     return out
 
 
@@ -2370,6 +3481,32 @@ def text_verdict(do, dn):
         dnew = sorted(set(dn["dropped"]) - set(do["dropped"]))
         if dnew:        # a callee now declared with fewer arguments than its head / register reads take
             return "dropped args %s" % " ".join(dnew)
+    for k, what in (("psym", "wrong pool symbol"), ("cases", "switch cases routed to another case's code")):
+        if dn.get(k, 0) > do.get(k, 0):     # g6t1152: certain against the game's own words, so no other gain excuses it
+            return "%s: %s %d > %d%s" % (k, what, dn[k], do.get(k, 0), " (%s)" % dn["psym_x"] if k == "psym" else "")
+    # g6t1178: certain against the game's words, so nothing excuses them: a parameter list one register off, a branch on another
+    # condition, an argument whose value comes from another place (per callee both drafts call as often as the game does)
+    if dn.get("argshift", 0) > do.get("argshift", 0):
+        return "argshift %d > %d (arguments one register off)" % (dn["argshift"], do.get("argshift", 0))
+    # g6t1188: only against a kept draft that reads none: the drafters name one lost register once or once per use
+    if dn.get("uninit") and do.get("uninit") == []:
+        return "uninit: reads %s before it is set" % ", ".join(dn["uninit"][:3])
+    if dn.get("brneg", 0) > do.get("brneg", 0):
+        return "brneg %d > %d (%s)" % (dn["brneg"], do.get("brneg", 0), "; ".join(dn.get("brneg_at", ())[:3]))
+    for kind in ("argsrc", "argstk"):       # argstk (g6t1211): a stack argument the callee's header does not name
+        so, sn = do.get(kind), dn.get(kind)
+        if so is not None and sn is not None:
+            ks = [k for k in sn if k in so]
+            a, b = sum(so[k] for k in ks), sum(sn[k] for k in ks)
+            if b > a:
+                return "%s %d > %d [%s]" % (kind, b, a, "; ".join([x for x in dn.get(kind + "_at", ()) if x not in do.get(kind + "_at", ())][:3]))
+    # g6t1207: a place in an argument's object (or behind a pointer in it), measured from the incoming argument, that only one side
+    # reads or writes; 0 of 400 behaviour-equal drafts have one
+    if dn.get("field", 0) > do.get("field", 0):
+        return "field %d > %d (%s)" % (dn["field"], do.get("field", 0), "; ".join([x for x in dn.get("field_at", ()) if x not in do.get("field_at", ())][:3]))
+    rr = rerouted(do, dn)
+    if rr:
+        return "cases: %d switch cases run another case's code (case distance %d > %d)" % (rr, dn["case_d"], do.get("case_d", 0))
     if dn.get("narrowcmp", 0) > do.get("narrowcmp", 0):
         return "narrowcmp %d > %d" % (dn["narrowcmp"], do.get("narrowcmp", 0))      # a dead compare of a narrow local
     return None
@@ -2421,14 +3558,20 @@ def short_kind(gwords, mwords, gwork, mwork):
 def wrongkinds(d):
     """g6t654: the meaning-wrong kinds of one draft's distance dict D to the game: float/VFP argument registers set before a call
     that differ from the game's, and a this-offset stored with another width than the game's (a byte where the game stores a word)"""
-    return [k for k in ("farity", "width", "fconv", "cwrong", "owrong", "oscale", "narrowcmp", "dropped", "argshift", "short") if d.get(k, 0)]
+    return [k for k in ("farity", "width", "fconv", "cwrong", "owrong", "oscale", "narrowcmp", "dropped", "argshift", "short", "psym", "pnum", "cases") if d.get(k, 0)]
+
+
+def newkinds(d):
+    """g6t1211: the kinds a new draft is refused for but which do not make a kept draft 'wrong' (rule D reads wrongkinds only):
+    places in the argument's object, stack arguments of a callee without a full header"""
+    return [k for k, n in (("field", d.get("field", 0)), ("argstk", sum((d.get("argstk") or {}).values()))) if n]
 
 
 def wrong_check(jobs):
     """[{id, where, text}] -> [{id, wrong: [kinds], d}] or {id, err}"""
     out = []
     for j in jobs:
-        with tempfile.TemporaryDirectory(dir=str(Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "tmp")) as td:
+        with tempfile.TemporaryDirectory(dir=ramdir.tmp()) as td:
             try:
                 f = features(j["where"], j["text"], td)
             except BaseException as e:      # noqa
@@ -2439,29 +3582,72 @@ def wrong_check(jobs):
         else:
             if TEXT_CHECKS:
                 _text_facts(f[0], j["text"])
-            out.append({"id": j["id"], "wrong": wrongkinds(f[0]), "d": {k: f[0].get(k, 0) for k in ("farity", "width", "stores", "calls", "fconv", "cwrong", "owrong", "oscale", "narrowcmp", "dropped", "argshift", "short", "gwords", "mwords", "gwork", "mwork")}})
+            out.append({"id": j["id"], "wrong": wrongkinds(f[0]), "soft": newkinds(f[0]), "soft_at": list(f[0].get("field_at", ()))[:4] + list(f[0].get("argstk_at", ()))[:4], "d": {k: f[0].get(k, 0) for k in ("farity", "width", "stores", "calls", "fconv", "cwrong", "owrong", "oscale", "narrowcmp", "dropped", "argshift", "short", "psym", "psym_x", "pnum", "cases", "gwords", "mwords", "gwork", "mwork")}})
     return out
 
 
+def _spawn(mode, jf, of, v):
+    """one check child of this file on one game; its stderr goes next to the answer (see _answer)"""
+    import subprocess
+    with open(str(of) + ".err", "wb") as ef:
+        return subprocess.Popen(["nice", "-n", "19", sys.executable, "-I", str(Path(__file__).resolve()), mode, str(jf), str(of)],
+                                env=dict(os.environ, MATCH_VERSION=v), stdout=subprocess.DEVNULL, stderr=ef, cwd=str(HERE.parent.parent))
+
+
+def _answer(pr, of, ids):
+    """g6t1482: wait for a check child -> ({id: row}, "") or (None, what is missing): only an ended child (exit code 0) with one
+    readable row for every id has a result"""
+    rc = pr.wait()
+    try:
+        got, bad = {r["id"]: r for r in json.loads(Path(of).read_text())}, ""
+    except FileNotFoundError:
+        got, bad = None, "no answer file"
+    except (OSError, ValueError, TypeError, KeyError) as e:
+        got, bad = None, "answer file not readable (%s)" % type(e).__name__
+    if got is not None and set(got) != set(ids):
+        bad = "answer lacks %d of %d rows" % (len(set(ids) - set(got)), len(ids))
+    if not rc and not bad:
+        return got, ""
+    what = ["child killed by signal %d" % -rc if rc < 0 else "child exit code %d" % rc] if rc else []
+    what += [bad] if bad else []
+    try:
+        what += [ln[:160] for ln in Path(str(of) + ".err").read_text(errors="replace").strip().split("\n")[-1:] if ln]
+        st = os.statvfs(Path(of).parent)
+        if st.f_bavail * st.f_frsize < 1 << 20:
+            what.append("temp folder full: %d KB free" % (st.f_bavail * st.f_frsize >> 10))
+    except OSError:
+        pass
+    return None, "; ".join(what)
+
+
+def not_judged(why):
+    """is this verdict (a reason, or bestof's list of them) a missing result?"""
+    return str(why[0] if isinstance(why, (list, tuple)) and why else why or "").startswith(NOT_JUDGED)
+
+
 def wrong_new(where, text):
+    """_wrong_new; a temp folder or child that cannot be made is a missing result as well (WRONG_MISSING says why)"""
+    WRONG_MISSING[0] = ""
+    try:
+        return _wrong_new(where, text)
+    except OSError as e:
+        WRONG_MISSING[0] = "%s: %s" % (type(e).__name__, e)
+        return None
+
+
+def _wrong_new(where, text):
     """bestof.offer: the meaning-wrong kinds of TEXT on both games (union), [] = passes, None = could not be measured"""
     import subprocess
-    tmpd = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "tmp"
-    tmpd.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=str(tmpd), prefix="gmw-") as td:
+    with tempfile.TemporaryDirectory(dir=ramdir.tmp(), prefix="gmw-") as td:
         jf = Path(td) / "j.json"
         jf.write_text(json.dumps([{"id": 0, "where": where, "text": text}]))
-        procs = [(v, subprocess.Popen(["nice", "-n", "19", sys.executable, "-I", str(Path(__file__).resolve()), "wrong", str(jf), str(Path(td) / (v + ".json"))],
-                 env=dict(os.environ, MATCH_VERSION=v), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(HERE.parent.parent)))
-                 for v in ("as-rev2", "or-rev2")]
+        procs = [(v, _spawn("wrong", jf, Path(td) / (v + ".json"), v)) for v in ("as-rev2", "or-rev2")]
         kinds = set()
-        for v, pr in procs:
-            pr.wait()
-            try:
-                r = json.loads((Path(td) / (v + ".json")).read_text())[0]
-            except (OSError, ValueError, IndexError):
-                return None
+        for v, (got, bad) in [(v, _answer(pr, Path(td) / (v + ".json"), [0])) for v, pr in procs]:
+            r = got[0] if got else {"err": bad}
             if "err" in r:
+                if r["err"] not in ("thumb", "compile"):
+                    WRONG_MISSING[0] = "%s: %s" % (v, r["err"])
                 return None
             kinds.update(r["wrong"])
         return sorted(kinds)
@@ -2563,13 +3749,62 @@ def inlined_only(do, dn, reasons):
     return all(dn.get(k, 0) <= do.get(k, 0) for k in KINDS)
 
 
+_DECL = re.compile(r"^\s*extern\b([^;{}()]*?)\b(\w+)\s*\(([^;{}]*)\)\s*;", re.M)
+
+
+def decl_words(text):
+    """g6t1160: {callee: argument words its declaration in the draft's own TEXT passes}; variadic, unprototyped or
+    twice-declared callees are left out"""
+    out = {}
+    for ret, name, params in _DECL.findall(_strip_comments(text)):
+        n = None if "..." in params or not params.strip() else proto_words(re.sub(r'"C(?:\+\+)?"', "", ret).strip(), params.strip())
+        out[name] = n if name not in out or out[name] == n else None
+    return {k: v for k, v in out.items() if v is not None}
+
+
+# g6t1178: off. With it on, a review's test harness still showed 54 wrong-argument edits the guard before
+# g6t1160 refused and this one accepts (15 of them unrelated to the rule); turn it on only when that list is explained
+AGREED_DECL = False
+
+
+def agreed_words(old, new):
+    """g6t1178: {callee: argument words} both drafts declare alike (decl_words). Replaces g6t1160's shared_protos, which raised
+    both arity distances to the larger one and so let a dropped or a wrong argument pass: features() cuts both sides to these
+    words instead (0x003EE5A8: r3 of an inlined copy read as the 4th argument of a 3-argument call) and counts what is left."""
+    a, b = decl_words(old), decl_words(new)
+    return {k: n for k, n in a.items() if b.get(k) == n}
+
+
+def _judge(do, dn, j):
+    """verdict() of one pair of distance dicts for job J, with the accepts that override it: None or the reason"""
+    reasons = j.get("reasons", "")
+    why = verdict(do, dn, kinds_of(reasons), j.get("slack", 0))
+    if why and (nop_only(do, dn, reasons) or inlined_only(do, dn, reasons) or same_linked(do, dn, reasons) or return_game(do, dn, reasons)):
+        why = None
+    if TEXT_CHECKS and not why:
+        why = text_verdict(do, dn)    # g6t1027: the same linked code with a dropped argument is still a dropped argument
+    return why
+
+
+def _judge_both(do, dn, j):
+    """g6t1528: _judge() as today; an accept (also accept_fresh's equal distance) must hold with strd counted as words too.
+    Refuses only more than today's count: a refusal of it stands."""
+    why = _judge(do, dn, j)
+    if (do.get("words") or dn.get("words")) and (not why or "no refused kind nearer" in why):
+        w2 = _judge(dict(do, **do.get("words", {})), dict(dn, **dn.get("words", {})), j)
+        if w2 and (not why or "no refused kind nearer" not in w2):
+            why = w2 + " (strd as words)"
+    return why
+
+
 def check(jobs):
     out = []
     for j in jobs:
-        with tempfile.TemporaryDirectory(dir=str(Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "tmp")) as td:
+        with tempfile.TemporaryDirectory(dir=ramdir.tmp()) as td:
             try:
-                fo = features(j["where"], j["old"], td, repair=True)
-                fn = features(j["where"], j["new"], td)
+                decl = agreed_words(j["old"], j["new"]) if AGREED_DECL else None
+                fo = features(j["where"], j["old"], td, repair=True, decl=decl)
+                fn = features(j["where"], j["new"], td, decl=decl)
             except BaseException as e:      # noqa
                 out.append({"id": j["id"], "err": "%s: %s" % (type(e).__name__, str(e)[:80])})
                 continue
@@ -2583,44 +3818,65 @@ def check(jobs):
         if TEXT_CHECKS:
             _text_facts(fo[0], j["old"])
             _text_facts(fn[0], j["new"])
-        why = verdict(fo[0], fn[0], kinds_of(j.get("reasons", "")), j.get("slack", 0))
-        if why and (nop_only(fo[0], fn[0], j.get("reasons", "")) or inlined_only(fo[0], fn[0], j.get("reasons", ""))
-                    or same_linked(fo[0], fn[0], j.get("reasons", "")) or return_game(fo[0], fn[0], j.get("reasons", ""))):
-            why = None
-        if TEXT_CHECKS and not why:
-            why = text_verdict(fo[0], fn[0])    # g6t1027: the same linked code with a dropped argument is still a dropped argument
+        why = _judge_both(fo[0], fn[0], j)
         out.append({"id": j["id"], "old": fo[0], "new": fn[0], "n": [fo[1], fn[1], fo[2]], "why": why})
     return out
 
 
+LOG_LIMIT = 20_000_000
+
+
+def only_changed(rec):
+    """a check record for the log: the features in which the two drafts differ, as [old, new] (g6t1462: 3.5 KB -> 1 KB a record)"""
+    o, n = rec.get("old"), rec.get("new")
+    if not isinstance(o, dict) or not isinstance(n, dict):
+        return rec
+    out = {k: v for k, v in rec.items() if k not in ("old", "new")}
+    out["changed"] = {k: [o.get(k), n.get(k)] for k in sorted({*o, *n}) if o.get(k) != n.get(k)}
+    return out
+
+
+def log_verdict(rec):
+    """one line in cache/sweep/gamemeaning.log, read by people only; at LOG_LIMIT it becomes gamemeaning.log.1 (it was 163 MB)"""
+    import fcntl
+    p = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "cache" / "sweep" / "gamemeaning.log"
+    with open(p, "a") as f:
+        f.write(json.dumps(rec) + "\n")
+        f.flush()
+        if f.tell() > LOG_LIMIT:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            if os.path.exists(p) and os.path.samestat(os.fstat(f.fileno()), os.stat(p)):       # nobody else did it meanwhile
+                os.replace(p, str(p) + ".1")
+
+
 def accept(where, old, new, reasons, tag="gm", slack=0):
+    """_accept; a temp folder, job file or child that cannot be made is NOT JUDGED (g6t1482), like a child without an answer"""
+    try:
+        return _accept(where, old, new, reasons, tag, slack)
+    except OSError as e:
+        return "%s%s: %s" % (NOT_JUDGED, type(e).__name__, e)
+
+
+def _accept(where, old, new, reasons, tag="gm", slack=0):
     """bestof.guard fallback: None when the new draft is game-nearer on both games (see the module doc), else why not"""
     import subprocess
-    tmpd = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "tmp"
-    tmpd.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=str(tmpd), prefix=tag + "-") as td:
+    with tempfile.TemporaryDirectory(dir=ramdir.tmp(), prefix=tag + "-") as td:
         jf = Path(td) / "j.json"
         jf.write_text(json.dumps([{"id": 0, "where": where, "old": old, "new": new, "reasons": reasons, "slack": slack}]))
         procs = []
         for v in ("as-rev2", "or-rev2"):
-            procs.append((v, Path(td) / (v + ".json"), subprocess.Popen(
-                ["nice", "-n", "19", sys.executable, "-I", str(Path(__file__).resolve()), "check", str(jf), str(Path(td) / (v + ".json"))],
-                env=dict(os.environ, MATCH_VERSION=v), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(HERE.parent.parent))))
+            procs.append((v, _spawn("check", jf, Path(td) / (v + ".json"), v)))
         why, rec = None, {}
-        for v, of, pr in procs:
-            pr.wait()
-            try:
-                r = json.loads(of.read_text())[0]
-            except (OSError, ValueError, IndexError):
-                return "gamecheck %s: no result" % v
-            rec[v] = r
+        for v, (got, bad) in [(v, _answer(pr, Path(td) / (v + ".json"), [0])) for v, pr in procs]:      # both children end first
+            if got is None:
+                return "%sgamecheck %s: %s" % (NOT_JUDGED, v, bad)
+            r = rec[v] = got[0]
             if "err" in r:
-                return "gamecheck %s: %s" % (v, r["err"])
+                return "%sgamecheck %s: %s" % ("" if r["err"] == "thumb" else NOT_JUDGED, v, NEW_COMPILE if r["err"] == "compile" else r["err"])
             if r["why"]:
                 why = why or "gamecheck %s: %s" % (v, r["why"])
         try:
-            with open(Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "cache" / "sweep" / "gamemeaning.log", "a") as f:
-                f.write(json.dumps({"where": where, "reasons": reasons[:200], "ok": why is None, "why": why, "res": rec}) + "\n")
+            log_verdict({"where": where, "reasons": reasons[:200], "ok": why is None, "why": why, "res": {v: only_changed(r) for v, r in rec.items()}})
             tw = {v: r["new"].get("twin") for v, r in rec.items() if r.get("new") and r["new"].get("twin")}
             if tw:
                 # g6t1037 (codex1 #7/#10): twin-field / stride WARNINGS of the offered draft (never a refusal): a wrong
@@ -2632,45 +3888,45 @@ def accept(where, old, new, reasons, tag="gm", slack=0):
         return why
 
 
+NEW_COMPILE = "the new draft does not compile in the check"
+
+
 def accept_fresh(where, old, new, slack=0):
     """g6t758: a FRESH-origin offer (re-derived from the binary, so no source comparison with the kept draft) must still not be
     FARTHER from the game than the kept draft on any feature (the same verdict thresholds as accept(); an equal distance passes,
-    since a re-derived draft owes the kept one nothing but not losing game meaning). None = ok, else the reason."""
+    since a re-derived draft owes the kept one nothing but not losing game meaning). None = ok, else the reason.
+    g6t1482: a check without a result passed here; it is NOT JUDGED now. A kept draft that no longer compiles (the compiler
+    blames its source) still holds the new one to nothing."""
     why = accept(where, old, new, "", tag="gmf", slack=slack)
-    if why is None or "no refused kind nearer" in why:
+    if why is None or not_judged(why):
+        return why
+    if "no refused kind nearer" in why or "(old draft does not compile)" in why:
         return None
-    if "no result" in why or ": compile" in why or "does not compile" in why:
-        return None         # unmeasurable (a draft that cannot be decoded): nothing to hold it to
     return why
 
 
 def fresh_batch(jobs, shards=8):
-    """g6t758: accept_fresh for many [{where, old, new}] at once (shards x 2 games in parallel, nice 19): -> [None | reason] in order"""
+    """g6t758: accept_fresh for many [{where, old, new}] at once (shards x 2 games in parallel, nice 19): -> [None | reason] in order;
+    a reason that starts with NOT_JUDGED is a missing result (g6t1482), no verdict: the caller must not act on it"""
     import subprocess
-    tmpd = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}")) / "tmp"
-    tmpd.mkdir(parents=True, exist_ok=True)
     jobs = [dict(j, id=i, reasons="", slack=j.get("slack", 0)) for i, j in enumerate(jobs)]
     res = [None] * len(jobs)
     if not jobs:
         return res
     shards = max(1, min(shards, len(jobs)))
-    with tempfile.TemporaryDirectory(dir=str(tmpd), prefix="gmb-") as td:
+    with tempfile.TemporaryDirectory(dir=ramdir.tmp(), prefix="gmb-") as td:
         procs = []
         for s in range(shards):
             (Path(td) / ("j%d.json" % s)).write_text(json.dumps(jobs[s::shards]))
             for v in ("as-rev2", "or-rev2"):
-                procs.append((s, v, subprocess.Popen(
-                    ["nice", "-n", "19", sys.executable, "-I", str(Path(__file__).resolve()), "check", str(Path(td) / ("j%d.json" % s)),
-                     str(Path(td) / ("o%d.%s.json" % (s, v)))],
-                    env=dict(os.environ, MATCH_VERSION=v), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(HERE.parent.parent))))
+                procs.append((s, v, _spawn("check", Path(td) / ("j%d.json" % s), Path(td) / ("o%d.%s.json" % (s, v)), v)))
         for s, v, pr in procs:
-            pr.wait()
-            try:
-                out = json.loads((Path(td) / ("o%d.%s.json" % (s, v))).read_text())
-            except (OSError, ValueError):
-                continue        # unmeasurable: passes
-            for o in out:
+            ids = [j["id"] for j in jobs[s::shards]]
+            got, bad = _answer(pr, Path(td) / ("o%d.%s.json" % (s, v)), ids)
+            for o in got.values() if got is not None else [{"id": i, "err": bad} for i in ids]:
                 w = o.get("why")
+                if o.get("err") and o["err"] != "thumb":
+                    res[o["id"]] = "%sgamecheck %s: %s" % (NOT_JUDGED, v, NEW_COMPILE if o["err"] == "compile" else o["err"])
                 if w and "no refused kind" not in w and not res[o["id"]]:
                     res[o["id"]] = "gamecheck %s: %s" % (v, w)
     return res
@@ -2679,11 +3935,13 @@ def fresh_batch(jobs, shards=8):
 def main():
     if len(sys.argv) == 4 and sys.argv[1] == "check":
         jobs = json.load(open(sys.argv[2]))
-        json.dump(check(jobs), open(sys.argv[3], "w"))
+        with open(sys.argv[3], "w") as f:       # closed here: a full folder is an exit code, not a warning at exit
+            json.dump(check(jobs), f)
         return
     if len(sys.argv) == 4 and sys.argv[1] == "wrong":
         jobs = json.load(open(sys.argv[2]))
-        json.dump(wrong_check(jobs), open(sys.argv[3], "w"))
+        with open(sys.argv[3], "w") as f:
+            json.dump(wrong_check(jobs), f)
         return
     print(__doc__)
 

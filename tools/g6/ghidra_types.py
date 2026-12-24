@@ -28,6 +28,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import ramdir  # noqa: E402  first: .pyc files to RAM
+import ledger  # noqa: E402
 import config
 import ctorthis
 import timing
@@ -56,7 +58,7 @@ def cache_path(kind, key):
     """g6t143: caches are named by version AND header hash (layouts.v4.<key12>.json): an older tool that still writes
     its own name or an older version cannot poison this one, and worktrees with different headers do not fight.
     Content is deterministic per name; a reader that meets a half-written file rebuilds."""
-    return TYPES / ("%s.%s.%s.json" % (kind, LAYOUT_VERSION, key[:12]))
+    return ramdir.cache(TYPES / ("%s.%s.%s.json" % (kind, LAYOUT_VERSION, key[:12])))      # g6t1452: 6 MB per header state, about 1 s to make
 
 
 def headers():
@@ -65,7 +67,7 @@ def headers():
 
 def dump(heads):
     text = "".join('#include "%s"\n' % p.relative_to(config.ROOT / "include") for p in heads)
-    tu = TYPES / ("all_headers_%s.cpp" % hashlib.sha1(text.encode()).hexdigest()[:12])      # content-addressed: no shared file to race on
+    tu = ramdir.cache(TYPES / ("all_headers_%s.cpp" % hashlib.sha1(text.encode()).hexdigest()[:12]))      # content-addressed: no shared file to race on
     if not tu.exists() or tu.read_text() != text:
         tu.write_text(text)
     r = subprocess.run(["clang++", "--target=arm-none-eabi", "-mfloat-abi=soft", "-std=gnu++98", "-fsyntax-only", "-w",
@@ -175,7 +177,7 @@ def _build(force=False):
         short = name.rpartition("::")[2]
         structs[name] = {"g": gname(name), "size": size, "fields": out,
                          "header": where.get(short) if "<" not in name else None}
-    cache.write_text(json.dumps({"key": key, "structs": structs, "where": where}))
+    ledger.atomic(cache, json.dumps({"key": key, "structs": structs, "where": where}).encode())
     timing.log("ghidra_types", time.time() - t0, 0, len(structs), "layouts")
     return structs, where
 
@@ -566,7 +568,7 @@ def vtables(force=False):
         for out, rc in ex.map(_vt_header, jobs):
             bad += rc != 0
             vt.update(parse_vtables(out, names))
-    cache.write_text(json.dumps({"key": key, "vt": vt}))
+    ledger.atomic(cache, json.dumps({"key": key, "vt": vt}).encode())
     timing.log("ghidra_vtables", time.time() - t0, 0, len(vt), "%d headers, %d failed" % (len(jobs), bad))
     return vt
 

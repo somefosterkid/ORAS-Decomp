@@ -21,7 +21,9 @@ import sys, os, time, json, pickle, csv, collections, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'tools' / 'g6'), str(ROOT / 'tools'), str(ROOT / 'scripts')]
-CACHE = Path(os.environ.get('G6_CACHE', f'{_G6_ROOT}/cache')) / 'typeinfer.pkl'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ramdir
+CACHE = ramdir.cache(Path(os.environ.get('G6_CACHE', f'{_G6_ROOT}/cache')) / 'typeinfer.pkl')
 MARK = '// thisflow: generated'
 W = {'ldr': 4, 'str': 4, 'ldrb': 1, 'strb': 1, 'ldrh': 2, 'strh': 2, 'ldrsb': 1, 'ldrsh': 2, 'vldr': 4, 'vstr': 4}
 t0 = time.time()

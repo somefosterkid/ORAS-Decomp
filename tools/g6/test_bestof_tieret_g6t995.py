@@ -1,5 +1,6 @@
 """g6t995 flip audit: a tie (same status/words, aligned equal or unknown) never brings back a draft the row held
 before; strict gains still do. No game data: a temp history file."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "../..", "tools", "g6")); import _needs; _needs.require("cache")  # skip cleanly without the prerequisites
 import importlib.util, os, sys, tempfile
 from pathlib import Path
 

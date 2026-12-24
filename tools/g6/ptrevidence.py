@@ -21,7 +21,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(ROOT / "tools"), str(ROOT / "scripts")]
-import argfill, match, protoinfer as PI   # noqa: E402
+import ramdir  # noqa: E402
+import ledger, argfill, match, protoinfer as PI   # noqa: E402
 
 CACHE = Path(f"{_G6_ROOT}/cache/ptrev")
 PTRP = ROOT / "config" / "g6" / "ptrparams.json"
@@ -31,7 +32,7 @@ def sites_index():
     """{(module, callee address): [(where, instruction index)]} over every game function, parsed once and cached"""
     import config
     key = (config.CONFIG / "functions.csv").stat()
-    f = CACHE / ("sites_%d_%d.pkl" % (key.st_size, int(key.st_mtime)))
+    f = ramdir.cache(CACHE / ("sites_%d_%d.pkl" % (key.st_size, int(key.st_mtime))))
     if f.exists():
         return pickle.loads(f.read_bytes())
     t = time.time(); idx = collections.defaultdict(list); n = 0
@@ -49,7 +50,7 @@ def sites_index():
             argfill._GAME.pop(where, None)    # memory: parsed once here, reparsed per query
     idx = dict(idx)
     CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_bytes(pickle.dumps(idx))
+    ledger.atomic(f, pickle.dumps(idx))
     print("ptrevidence: sites index %d functions, %d callees, %.1f s" % (n, len(idx), time.time() - t), flush=True)
     return idx
 

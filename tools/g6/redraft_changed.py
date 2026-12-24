@@ -1,6 +1,6 @@
 """g6t626: redraft the differ rows whose drafter inputs changed (include/ headers, drafter tools, callee prototypes).
 
-  python3 -I tools/g6/redraft_changed.py [--min N] [--dry] [--jobs N] [--force] [--local]   
+  python3 -I tools/g6/redraft_changed.py [--min N] [--dry] [--jobs N] [--force]
 
 m2c_draft keys every draft on (asm, the prototypes and type definitions its asm can see, drafter version) and caches the
 m2c output by that key. A header or callee change therefore moves the key of exactly the rows that can see it. This tool
@@ -9,7 +9,7 @@ the redraft-pending rows), and runs m2c_draft on them (offers go through bestof 
 is called from mergeq after a KEEP, and only does the (minutes-long) pending scan when the stamp of its inputs (git tree
 ids of include/ and config/g6, content of the drafter tools) differs from the one recorded in cache/redraft_state.txt;
 under flock so one run at a time. The Ghidra half is redraft.sh (ghidra_run.py sync + autoport --redrafted), which has
-its own changed-callee detection. g6t626 sample: a plain redraft of 300 stale rows kept ~0.3% real gains, so --min
+its own changed-callee detection. g6t1302: nothing runs while locks/bg.pause exists. g6t626 sample: a plain redraft of 300 stale rows kept ~0.3% real gains, so --min
 defaults to 40 pending rows: below it nothing runs (the rows stay pending, the stamp is not recorded)."""
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
@@ -116,8 +116,11 @@ def main():
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--force", action="store_true", help="scan even when the input stamp is recorded")
     ap.add_argument("--jobs", type=int, default=0)
-    ap.add_argument("--local", action="store_true", help="draft locally (default since g6t824: the default)")
     a = ap.parse_args()
+    # g6t1302 (g6t1277: 495 CPU-s per 15 min for jobs nobody ran): stop before the stamp and the scan while paused
+    if not a.force and (G6 / "locks" / "bg.pause").exists():
+        print("redraft_changed: locks/bg.pause exists: nothing run")
+        return 0
     st = stamp()
     if not a.force and STATE.is_file() and STATE.read_text().strip() == st:
         print("redraft_changed: inputs unchanged (%s)" % st)

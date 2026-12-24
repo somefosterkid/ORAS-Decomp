@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config
 import cro
+import tablestore
 
 STATIC = "|static|"
 LDR_PC = 0xE51FF004
@@ -143,6 +144,8 @@ def refresh(versions=("as-rev2", "or-rev2")):
     so no agent regenerates it by hand); write-if-changed, deterministic; returns the versions that were rewritten."""
     out = []
     for v in versions:
+        if not (config.ROOT / "orig" / v / "romfs").is_dir():
+            continue        # no dump: keep the table as it is
         rows, stale = write(v, check=True)
         if stale:
             write(v)
@@ -154,13 +157,10 @@ def load(version):
     """{(module, stub): (tmodule, target, main, name)} of config/<version>/imports.csv; {} when absent."""
     if version not in _loaded:
         table = {}
-        path = config.ROOT / "config" / version / "imports.csv"
-        if path.exists():
-            with open(path, encoding="utf-8", newline="") as f:
-                for r in csv.DictReader(f):
-                    if r["tmodule"]:
-                        table[(r["module"], int(r["stub"], 16))] = (
-                            r["tmodule"], int(r["target"], 16), int(r["main"], 16) if r["main"] else None, r["name"])
+        for r in tablestore.table_rows(config.ROOT / "config" / version / "imports.csv"):
+            if r["tmodule"]:
+                table[(r["module"], int(r["stub"], 16))] = (
+                    r["tmodule"], int(r["target"], 16), int(r["main"], 16) if r["main"] else None, r["name"])
         _loaded[version] = table
     return _loaded[version]
 
@@ -210,6 +210,18 @@ def stub_main(version, module, stub):
     return _stubmain[version].get((module[:-4] if module.endswith(".cro") else module, stub))
 
 
+_stubrev = {}
+
+
+def stub_rev2(version, module, main):
+    """g6t1544: Rev 2 offset of the stub a name sub_<module>_<main> / f_<module>_<main> means (the key of load(), imports.csv
+    and import_alias_<game>.tsv), or None. A name's offset is NEVER a key of those tables: ~18% of the stubs moved."""
+    if version not in _stubrev:
+        by_main(version)
+        _stubrev[version] = {(m, a): s for (m, s), a in _stubmain[version].items()}
+    return _stubrev[version].get((module[:-4] if module.endswith(".cro") else module, main))
+
+
 def resolve_main(module, addr, version="as-rev2"):
     """(tmodule, target, main, name) of the import stub a draft name sub_<module>_<addr> (addr = MAIN offset) means,
     or None (not a stub, or untranslatable)."""
@@ -225,6 +237,9 @@ def main():
     rc = 0
     versions = [a for a in args if not a.startswith("--")] or ["as-rev2", "or-rev2"]
     for v in versions:
+        if not (config.ROOT / "orig" / v / "romfs").is_dir():
+            print(f"{v}: skipped: needs the game dumps (orig/{v}/romfs)")
+            continue
         with timing.step(f"imports {v}") as s:
             if "--check" in args:
                 rows, stale = write(v, check=True)

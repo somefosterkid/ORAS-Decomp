@@ -26,7 +26,7 @@ Audit of the 12-16 lessons (a = deterministic at draft time, here; b = needs jud
   b  CARRY4 -> u64 (g6t405/g6t413)           Ghidra's carry chains vary by shape: media64 beam module
   b  floats typed int (g6t403/g6t408)        fltfix (per-site, judged); f32 params at entry: fparamadd (g6t412)
   b  Vec3 inlined setter (g6t404/g6t412)     vec3set needs the class header per site
-  b  struct copies ldm/stm (g6t403/404/408)  structcopy/stcgame: needs class headers (owner ruling on word runs)
+  b  struct copies ldm/stm (g6t403/404/408)  structcopy/stcgame: needs class headers (project ruling on word runs)
   b  callee targets (g6t402/g6t410)          calltax --fix (44 of 497 closer)
   b  stubs/full boundary (g6t409)            bestof.stub + wrapfold (judged)
   -  signature-only retypes (g6t394)         do nothing: no rule; (float)(ulonglong) casts (g6t404/410): net ~0

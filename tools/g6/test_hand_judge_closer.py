@@ -28,3 +28,10 @@ def test_stop_rule_c_kept_row():
     run, streak = h.stop_streak(worse, 138, 79)
     assert streak == 3 and run == (136, 55), (run, streak)
     assert not h.beats_row(None, 70, 138, 79) and not h.beats_row(100, 70, None, None)
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

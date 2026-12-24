@@ -37,6 +37,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import ramdir  # noqa: E402  first: .pyc files to RAM
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 CACHE = G6 / "cache"
 VER = "as-rev2"
@@ -194,7 +195,7 @@ def load_all(jobs=None):
     rows = pool_rows()
     src = "".join(inspect.getsource(f) for f in (norm_fn, role, imm, base_mn))
     stamp = "%d|%s" % (VERSION, hashlib.sha1(src.encode()).hexdigest())
-    path = CACHE / ("twins_all_%s.pkl" % hashlib.sha1(stamp.encode()).hexdigest()[:16])
+    path = ramdir.cache(CACHE / ("twins_all_%s.pkl" % hashlib.sha1(stamp.encode()).hexdigest()[:16]))      # 44 MB, written again for every new row
     try:
         have = pickle.loads(path.read_bytes())
     except (OSError, EOFError, pickle.UnpicklingError):

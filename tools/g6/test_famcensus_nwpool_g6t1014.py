@@ -22,7 +22,7 @@ def test_pool_has_unmatched_nw_rows():
     fc = load("famcensus")
     ws = load("workscope")
     best, pool, have = fc.load_state()
-    nw = [w for w, r in best.items() if r["status"] == "differ" and ws.scope_class(w) == "lib-nw"]
+    nw = [w for w, r in best.items() if r["status"] == "differ" and w not in have and ws.scope_class(w) == "lib-nw"]   # a fresh ledger row stays "differ" in best.tsv until its merge
     assert nw, "no lib-nw differ rows in best.tsv"
     missing = [w for w in nw if w not in pool]
     assert not missing, missing[:5]

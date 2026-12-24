@@ -92,6 +92,211 @@ def drafts_for(wheres, best, have=()):
     return out
 
 
+TRIED = G6 / "cache" / "reoffer_refused_tried.tsv"  # g6t1533: where, key, guard version, kept key, status, diffs, aligned, outcome
+NEVER = (       # g6t1533: drafts a review refused for good; (where, key prefix), "" = every draft of the row
+    ("DllBattle:0x0000E9F0", "6ee83520"), ("DllBattle:0x0000E9F0", "dfc19c08"), ("DllBattle:0x0000E9F0", "50105408"),   # wrong stride
+    ("DllField:0x0001A5C8", ""),                                                                                        # stand-in vtable
+)
+
+
+def never(w, k):
+    return any(w == nw and k.startswith(p) for nw, p in NEVER)
+
+
+def may_be_closer(b, n, al):
+    """g6t1533: can a refused draft (logged words N, logged aligned AL, None unknown) be closer than the kept row B?
+    aligned is primary: yes when AL is lower or unknown (it is judged then); equal aligned: only by words (wanted)"""
+    if b.get("status") == "match":
+        return False
+    if b.get("status") == "hack":
+        return True
+    ka = bestof._al(b.get("aligned"))
+    if al is None or ka is None or al < ka:
+        return True
+    return al == ka and n is not None and wanted(b, n)
+
+
+def load_tried(path=None):
+    """{(where, key): (guard version, kept key, status, diffs, aligned or None, outcome)}, the latest line wins"""
+    out = {}
+    try:
+        for ln in open(str(path or TRIED), encoding="utf-8"):
+            c = ln.rstrip("\n").split("\t")
+            if len(c) == 8:
+                out[(c[0], c[1])] = (c[2], c[3], c[4], c[5], bestof._al(c[6]), c[7])
+    except OSError:
+        pass
+    return out
+
+
+def save_tried(rows, path=None):
+    """ROWS [(where, key, guard version, kept key, status, diffs, aligned or None, outcome)]"""
+    with open(str(path or TRIED), "a", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write("\t".join("" if x is None else str(x) for x in r) + "\n")
+
+
+def settled(t, ver, kept_key):
+    """g6t1533: a tried record T that a new run cannot change: the guard answered this draft against this kept row under this
+    guard version (a new guard or a new kept row retries it; a farther aligned is dropped by may_be_closer)"""
+    return bool(t) and t[5] != "unjudged" and t[0] == ver and t[1] == kept_key
+
+
+def logged_aligned(tried):
+    """{(where, key): aligned} from drafts.db (d, cand), best_history and the tried record: the lowest logged value"""
+    out = {}
+
+    def put(k, a):
+        a = bestof._al(a)
+        if a is not None and (k not in out or a < out[k]):
+            out[k] = a
+    if (S / "drafts.db").is_file():
+        try:
+            c = sqlite3.connect("file:%s?mode=ro" % (S / "drafts.db"), uri=True)
+            for t in ("d", "cand"):
+                for w, k, a in c.execute("select w, key, aligned from %s where aligned is not null" % t):
+                    put((w, k), a)
+        except sqlite3.Error as e:
+            print("reoffer_refused: drafts.db aligned unreadable (%s)" % e, flush=True)
+    for h in bestof.history():
+        for x in ("old", "new"):
+            if h.get(x + "_key"):
+                put((h["where"], h[x + "_key"]), h.get(x + "_aligned"))
+    for k, t in tried.items():
+        if t[4] is not None:
+            out[k] = t[4]           # judged by this tool: newer than the other logs
+    return out
+
+
+def symbol(where, text):
+    import re
+    m = re.search(r"^//! (\S+) (\S+)", text, re.M)
+    return m.group(2) if m else where
+
+
+def judge_list(cands, jobs, shm):
+    """CANDS [{where, origin, key, text}] judged on both games (JOBS at a time, temp files under SHM): each gets status,
+    diffs, size, canon, al, ml (status None: no verdict)"""
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor
+    orig = tempfile.TemporaryDirectory
+
+    def in_ram(*x, **kw):
+        if str(kw.get("prefix", "")).startswith("reoffer"):
+            kw["dir"] = shm
+        return orig(*x, **kw)
+    os.makedirs(shm, exist_ok=True)
+    done = [0]
+    t0 = time.time()
+
+    def one(c):
+        g = bestof.judge([(c["where"], symbol(c["where"], c["text"]), c["text"])], "reoffer508")[0]
+        k = bestof._key(c["text"])
+        c["status"] = None
+        if g:
+            c.update(canon=g[0], status=g[1], diffs=g[2], size=g[3], al=bestof.ALIGNED.get((g[0], k)), ml=bestof.MLEN.get((g[0], k)))
+        done[0] += 1
+        if done[0] % 500 == 0:
+            print("judged %d/%d in %.0fs" % (done[0], len(cands), time.time() - t0), flush=True)
+    tempfile.TemporaryDirectory = in_ram
+    try:
+        with ThreadPoolExecutor(jobs) as ex:
+            list(ex.map(one, cands))
+    finally:
+        tempfile.TemporaryDirectory = orig
+    return cands
+
+
+def offer_rounds(cands, ver):
+    """g6t1533: offer judged CANDS, per row the closest first (aligned, then words); a refused row gets its next candidate
+    until none is left that keeps() would take. Records every candidate in TRIED. -> Counter of outcomes"""
+    out = collections.Counter()
+    record = []
+    os.environ.setdefault("BESTOF_BEHAVE_MAX", "100000")  # the default 40 per process left 316 drafts NOT JUDGED in one run
+    held = {w: r["key"] for w, r in bestof.table().items()}
+    left = collections.defaultdict(list)
+    for c in cands:
+        if c.get("status") in ("differ", "match", "match?") and c.get("al") is not None:
+            left[c["where"]].append(c)
+        else:
+            out["no verdict" if not c.get("status") else "status " + c["status"]] += 1
+            record.append((c["where"], c["key"], ver, held.get(c["where"], ""), c.get("status"), c.get("diffs"), c.get("al"), "error"))
+    for w in left:
+        left[w].sort(key=lambda c: (c["al"], bestof.rank(c["status"], c["diffs"])))
+    rnd = 0
+    while left:
+        rnd += 1
+        tab = bestof.table()
+        per = collections.defaultdict(list)
+        for w in list(left):
+            old = tab.get(w)
+            pick = None
+            while left[w] and pick is None:
+                c = left[w].pop(0)
+                row = (c["canon"], c["status"], c["diffs"], c["size"], c["text"])
+                if old and bestof.pick_close(old, [(c["status"], c["diffs"], c["al"], row)], c["origin"]):
+                    pick = c
+                else:
+                    out["not closer"] += 1
+                    record.append((w, c["key"], ver, old["key"] if old else "", c["status"], c["diffs"], c["al"], "far"))
+            if pick:
+                per[pick["origin"]].append((pick, old))
+            if not left[w]:
+                del left[w]
+        for o, cs in sorted(per.items()):
+            rows = []
+            for c, _ in cs:
+                k = bestof._key(c["text"])
+                bestof.ALIGNED[(c["canon"], k)] = c["al"]
+                if c.get("ml") is not None:
+                    bestof.MLEN[(c["canon"], k)] = c["ml"]
+                rows.append((c["canon"], c["status"], c["diffs"], c["size"], c["text"]))
+            bestof.offer(rows, o)
+        after = bestof.table()
+        why = {}
+        for ln in open(bestof.REFUSED, encoding="utf-8"):
+            r = ln.rstrip("\n").split("\t")
+            if len(r) >= 7:
+                why[(r[1], r[5])] = r[6]
+        n = k = 0
+        for cs in per.values():
+            for c, old in cs:
+                n += 1
+                w = c["canon"]
+                now = after.get(w, {})
+                got = now.get("key") == bestof._key(c["text"])
+                reason = ""
+                if got:
+                    k += 1
+                    a0, a1 = bestof._al(old.get("aligned")), bestof._al(now.get("aligned"))
+                    out["kept"] += 1
+                    out["aligned gained"] += (a0 - a1) if a0 is not None and a1 is not None else 0
+                    out["words gained"] += bestof._words(old["status"], old["diffs"], None) - bestof._words(now["status"], now["diffs"], None)
+                    out["matches"] += now["status"] == "match"
+                    left.pop(c["where"], None)
+                    print("KEPT %s aligned %s -> %s words %s -> %s %s %s" % (w, a0, a1, old["diffs"], now["diffs"], c["key"], c["origin"]))
+                else:
+                    reason = why.get((w, bestof._key(c["text"]))) or bestof.ROW_WHY.get(w) or "no refusal line"
+                    out["refused"] += 1
+                    out["why: " + reason_kind(str(reason))] += 1
+                    print("REFUSED %s %s al %s (kept %s): %s" % (w, c["key"], c["al"], old.get("aligned"), str(reason)[:120]))
+                res = "kept" if got else "unjudged" if "NOT JUDGED" in str(reason) else "refused"   # no verdict: offer again
+                record.append((c["where"], c["key"], ver, old["key"], c["status"], c["diffs"], c["al"], res))
+        save_tried(record)
+        record = []
+        print("round %d: offered %d kept %d" % (rnd, n, k), flush=True)
+    save_tried(record)
+    return out
+
+
+def reason_kind(why):
+    """'GAME VERDICT: gamecheck as-rev2: argsrc 6 > 4 [..' -> 'argsrc'"""
+    import re
+    s = re.sub(r"^GAME VERDICT: (gamecheck \S+: )?", "", why)
+    s = re.split(r" \[|;|:| \d| \(|@", s)[0]
+    return s.strip()[:40] or "?"
+
+
 
 
 def job_rows(rows):
@@ -149,11 +354,34 @@ def main():
     ap.add_argument("--job-rows", default="", help="g6t981, batch job: where.json rows (where, origin, text); judged here, offers go "
                     "to --offer-dir/<origin>/offer.tsv, the landing step offers them through the full guard")
     ap.add_argument("--offer-dir", default="")
+    ap.add_argument("--jobs", type=int, default=3, help="drafts judged at a time (two match.py processes each)")
+    ap.add_argument("--list", default="", help="g6t1533: only write the chosen drafts to this jsonl")
+    ap.add_argument("--judge", default="", help="g6t1533: judge a --list file (compute only) into --out")
+    ap.add_argument("--out", default="")
+    ap.add_argument("--offer", default="", help="g6t1533: offer the drafts of a --judge output")
     a = ap.parse_args()
     t0 = time.time()
     if a.job_rows:
         return job_judge(a.job_rows, a.offer_dir)
+    shm = "/dev/shm/reoffer_%d" % os.getpid()
     st = stamp()
+    if a.judge:
+        cs = [json.loads(ln) for ln in open(a.judge, encoding="utf-8")]
+        judge_list(cs, a.jobs, shm)
+        with open(a.out, "w", encoding="utf-8") as f:
+            for c in cs:
+                c.pop("text")
+                f.write(json.dumps(c) + "\n")
+        print("judged %d in %.0fs" % (len(cs), time.time() - t0))
+        return
+    if a.offer:
+        cs = [json.loads(ln) for ln in open(a.offer, encoding="utf-8")]
+        db = {}
+        for c in cs:        # --judge drops the text: fetched again by key
+            if "text" not in c:
+                c["text"] = text_of(c["key"], {}, DbTexts(db)) or ""
+        report(offer_rounds([c for c in cs if c["text"]], st), t0)
+        return
     if a.changed:
         if STATE.is_file() and STATE.read_text().strip() == st:
             print("reoffer_refused: guard tools unchanged (%s)" % st)
@@ -174,14 +402,7 @@ def main():
             print("reoffer_refused: stamp recorded (%s)" % st)
             return
     extra = json.load(open(a.texts)) if a.texts else {}
-    db = {}
-    if (S / "drafts.db").is_file():     # g6t636: a scratch root has no drafts.db (sqlite would create an empty one, "no such table: d")
-        try:
-            db = dict(sqlite3.connect("file:%s?mode=ro" % (S / "drafts.db"), uri=True).execute("select key, text from d"))
-        except sqlite3.Error as e:
-            print("reoffer_refused: drafts.db unreadable (%s); only --texts drafts are used" % e, flush=True)
-    else:
-        print("reoffer_refused: no drafts.db under %s; only --texts drafts are used" % S, flush=True)
+    db = DbTexts({})
     best = bestof.table()
     latest = {}
     for l in open(bestof.REFUSED, encoding="utf-8"):
@@ -193,6 +414,9 @@ def main():
     if a.keys:
         only = {tuple(ln.split()[:2]) for ln in open(a.keys) if len(ln.split()) >= 2}
     wset = {ln.split()[0] for ln in open(a.wheres) if ln.split()} if a.wheres else None
+    tried = load_tried()
+    alog = logged_aligned(tried)
+    skip = collections.Counter()
     for (w, k), r in latest.items():
         if only is not None and (w, k) not in only:
             continue
@@ -200,22 +424,31 @@ def main():
             continue
         b = best.get(w)
         if not in_work_scope(w):      # g6t800: work scope only
+            skip["scope"] += 1
             continue
-        if not b or b["key"] == k or r[3] != "differ" or not str(r[4]).isdigit():
+        if not b or b["key"] == k:
+            skip["no row/kept"] += 1
             continue
-        # g6t737: the kept row's TRUE words (bestof._words caps at 64: 1173 refusals of rows over 64 words were dropped
-        # although they beat the kept draft) and, for a differ row, offers within SLACK words too: keeps() takes an
-        # aligned-closer one (2600 refusals were words-equal/near and never got their aligned judged)
-        if not wanted(b, int(r[4])):
+        if never(w, k):
+            skip["never"] += 1
+            continue
+        if settled(tried.get((w, k)), st, b["key"]):
+            skip["tried"] += 1
+            continue
+        # g6t1533: by aligned (words alone left out 10 of 17 confirmed drafts, the largest gains among them)
+        if not may_be_closer(b, int(r[4]) if str(r[4]).isdigit() else None, alog.get((w, k))):
+            skip["farther"] += 1
             continue
         txt = text_of(k, extra, db)
         if txt is None:
+            skip["no text"] += 1
             notext += 1
             continue
         rows.append((w, r[2], txt, r))
+    print("left out:", dict(skip))
     if a.wheres:
         rows += drafts_for([ln.split()[0] for ln in open(a.wheres) if ln.split()], best, {(w, r[5]) for w, _, _, r in rows})
-    print("refused (where,key) %d; beating kept %d with text, %d without (%.0fs)" % (len(latest), len(rows), notext, time.time() - t0), flush=True)
+    print("refused (where,key) %d; may be closer %d with text, %d without (%.0fs)" % (len(latest), len(rows), notext, time.time() - t0), flush=True)
     if a.sample:
         random.Random(508).shuffle(rows)
         rows = rows[:a.sample]
@@ -225,46 +458,46 @@ def main():
         return
     if not rows and a.changed:
         STATE.write_text(st)
-    import re
-    items = []
-    for w, o, txt, r in rows:
-        m = re.search(r"^//! (\S+) (\S+)", txt, re.M)
-        items.append((w, m.group(2) if m else w, txt))
-    t1 = time.time()
-    got = bestof.judge_pool(items, "reoffer508")
-    print("judged %d in %.0fs" % (len(items), time.time() - t1), flush=True)
-    per = collections.defaultdict(dict)
-    for (w, o, txt, r), g in zip(rows, got):
-        if g and g[1] in ("differ", "match", "match?"):
-            al = bestof.ALIGNED.get((g[0], bestof._key(g[4])))
-            per[o].setdefault(w, []).append(g + (al,))
-    before = {w: (bestof._words(b["status"], b["diffs"], None), bestof._al(b.get("aligned"))) for w, b in bestof.table().items()}
-    kept = 0
-    t2 = time.time()
-    for o, ws in per.items():
-        rs = [min(c, key=lambda g: (bestof.rank(g[1], g[2]), bestof._al(g[-1]) if bestof._al(g[-1]) is not None else 1 << 30))
-              for c in ws.values()]
-        kept += bestof.offer(rs, o)
-    after = bestof.table()
-    dw = da = 0
-    chg = []
-    offered = {w for ws in per.values() for w in ws}
-    for w, (wo, ao) in before.items():
-        if w not in offered:        # g6t756: rows other sweeps changed meanwhile are not this run's (a ghidra sweep read as -1215 aligned)
-            continue
-        b = after[w]
-        wn, an = bestof._words(b["status"], b["diffs"], None), bestof._al(b.get("aligned"))
-        if (wn, an) != (wo, ao):
-            chg.append((w, wo, wn, ao, an, b["origin"]))
-            dw += wo - wn
-            if ao is not None and an is not None:
-                da += ao - an
-    print("offered %d kept %d words closer %d aligned closer %d matches %d (%.0fs)" % (
-        sum(len(v) for v in per.values()), kept, dw, da, sum(1 for c in chg if c[2] == 0), time.time() - t2))
-    for c in chg[:200]:
-        print("CHG", *c)
-    if a.changed and not a.dry:
+    cs = [{"where": w, "origin": o, "key": r[5], "text": txt} for w, o, txt, r in rows]
+    if a.list:
+        with open(a.list, "w", encoding="utf-8") as f:
+            for c in cs:
+                f.write(json.dumps(c) + "\n")
+        return
+    judge_list(cs, a.jobs, shm)
+    report(offer_rounds(cs, st), t0)
+    if a.changed:
         STATE.write_text(st)
+
+
+class DbTexts:
+    """g6t1533: drafts.db texts by key on demand (d, then cand)"""
+
+    def __init__(self, memo):
+        self.memo, self.c = memo, None
+
+    def get(self, key):
+        if not self.memo and (S / "drafts.db").is_file():
+            try:
+                self.c = sqlite3.connect("file:%s?mode=ro" % (S / "drafts.db"), uri=True)
+                for t in ("cand", "d"):
+                    for k, rid in self.c.execute("select key, rowid from %s" % t):
+                        self.memo[k] = (t, rid)
+            except sqlite3.Error as e:
+                print("reoffer_refused: drafts.db unreadable (%s)" % e, flush=True)
+        at = self.memo.get(key)
+        if not at or not self.c:
+            return None
+        got = self.c.execute("select text from %s where rowid=?" % at[0], (at[1],)).fetchone()
+        return got[0] if got else None
+
+
+def report(out, t0):
+    print("reoffer_refused: kept %d refused %d not closer %d; aligned gained %d words %d matches %d (%.0fs)" % (
+        out["kept"], out["refused"], out["not closer"], out["aligned gained"], out["words gained"], out["matches"], time.time() - t0))
+    for k, n in out.most_common():
+        if k.startswith(("why: ", "status", "no verdict")):
+            print("  %d %s" % (n, k))
 
 
 if __name__ == "__main__":

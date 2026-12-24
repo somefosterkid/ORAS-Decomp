@@ -4,7 +4,7 @@ ownerclass (g6t819) found an owning class for 51 of 1,654 per-function parameter
 so no method/ctor evidence names them.  This is the missing evidence source.  It follows every pointer through the game:
   scan    per function (capstone, cached per module in $G6_ROOT/cache/layoutunify/): the roots a register can hold
           (a<k> = parameter k, s<k> = the stack object at sp+k, r<site> = the value a call returned, g<addr> = a code.bin literal-pool data address,
-          f(root, off) = a pointer loaded from a member), every [root, #off] access with width / sign / float,
+          f(root, off) = a pointer loaded from a member, x(root) = the object seen through a variable index: element accesses of its arrays, g6t1274), every [root, #off] access with width / sign / float,
           every root passed in r0-r3 to a call (and tail call), stored into a member, or returned, and the constant
           in r0 at each call (allocation sizes).  r4-r11 written once hold one root for the whole function; other
           registers are tracked inside a block only (cleared at every branch target and call).
@@ -40,7 +40,7 @@ MEM = re.compile(r'^(ldr|ldrb|ldrh|ldrsb|ldrsh|str|strb|strh|vldr|vstr) (\w+), \
 NODEST = ('cmp', 'tst', 'teq', 'cmn', 'str', 'strb', 'strh', 'strd', 'vstr', 'vcmp', 'vcmpe', 'push', 'vpush', 'stm',
           'stmdb', 'stmib', 'stmda', 'stmia', 'vstmia', 'vstmdb', 'bx', 'b', 'bl', 'blx', 'svc', 'nop', 'vmrs', 'pld')
 TWO = ('umull', 'smull', 'umlal', 'smlal', 'ldrd')
-MAXDEPTH = 3
+MAXDEPTH = 5
 
 
 def load_image(mod):
@@ -93,16 +93,40 @@ def dests(mn, ops):
 
 def depth(root):
     d = 0
-    while root[0] == 'f':
-        root = root[1]; d += 1
+    while root[0] in 'fx':
+        d += root[0] == 'f'; root = root[1]
     return d
+
+
+def view(root):
+    """g6t1274: root seen through a variable index; its element accesses never count as plain fields of root"""
+    return root if root[0] == 'x' else ('x', root)
+
+
+INV = {'eq': 'ne', 'ne': 'eq', 'cs': 'cc', 'cc': 'cs', 'mi': 'pl', 'pl': 'mi', 'vs': 'vc', 'vc': 'vs', 'hi': 'ls', 'ls': 'hi',
+       'ge': 'lt', 'lt': 'ge', 'gt': 'le', 'le': 'gt'}
+
+
+def cc_of(t):
+    c = t.split(' ')[0].split('.')[0][-2:]
+    return {'hs': 'cs', 'lo': 'cc'}.get(c, c)
+
+
+def join(x, y):
+    """the value both paths agree on: the same root, or one object walked in steps (a loop over its elements)"""
+    if x == y:
+        return x
+    if x and y and isinstance(x[0], tuple) and isinstance(y[0], tuple) and x[0][0] != 's' and view(x[0]) == view(y[0]):
+        return (view(x[0]), min(x[1], y[1]))
+    return None
 
 
 def meet(a, b):
     """registers that hold the same root on both paths (None = no path seen yet)"""
     if a is None:
         return dict(b)
-    return {k: v for k, v in a.items() if b.get(k) == v}
+    out = {k: join(v, b.get(k)) for k, v in a.items()}
+    return {k: v for k, v in out.items() if v}
 
 
 def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
@@ -132,13 +156,62 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
             while j >= 0 and ins[j][2] and ins[j][4].split(' ')[0].split('.')[0][-2:] == cc and ins[j][1] not in ('bl', 'blx', 'b'):
                 skip.add(j); j -= 1
     stable = {r for r in ('r4', 'r5', 'r6', 'r7', 'r8', 'sb', 'sl', 'fp') if nwr[r] == 1}
+    # g6t1274: stack slots written once (spilled registers, pushed parameters) and never reachable through a taken address
+    dep = [0] * len(ins); d_ = body = 0; swr = collections.Counter(); taken = []; spush = {}
+    for i, (a, mn, cond, ops, t) in enumerate(ins):
+        if i and (ins[i - 1][1] in ('bx', 'b') and not ins[i - 1][2] or ins[i - 1][1] == 'pop' and 'pc' in ins[i - 1][3]) or a in labels:
+            d_ = body
+        dep[i] = d_
+        if mn in ('push', 'vpush'):
+            rs = [x.strip(' {}') for x in ops.split(',')]; n = 4 * len(rs) * (2 if rs[0][0] == 'd' else 1)
+            for k, x in enumerate(rs):
+                if mn == 'push' and x in ('r0', 'r1', 'r2', 'r3') and i < 3:
+                    spush[d_ + n - 4 * k] = (('a', int(x[1])), 0)
+                    swr[d_ + n - 4 * k] += 1
+            d_ += n; body = max(body, d_)
+        elif mn in ('sub', 'add') and ops.startswith('sp, sp, #'):
+            d_ += int(ops.split('#')[1], 0) * (1 if mn == 'sub' else -1)
+            if mn == 'sub': body = max(body, d_)
+        elif mn == 'pop' or (mn == 'mov' and ops.endswith(', sp')) or (mn == 'add' and ', sp' in ops):
+            if mn == 'pop':
+                d_ -= 4 * len(ops.split(','))
+            else:
+                m = re.search(r'sp, #(\w+)$', ops); taken.append(dep[i] - (int(m.group(1), 0) if m else 0))
+        elif mn[:3] == 'str' or mn in ('vstr', 'stm', 'stmib', 'vstmia', 'stmia'):
+            m = re.search(r'\[sp(?:, #(-?\w+))?\]', ops)
+            if m:
+                swr[d_ - int(m.group(1) or '0', 0)] += 1
+                if mn == 'strd': swr[d_ - int(m.group(1) or '0', 0) - 4] += 1
+            elif re.match(r'sp\b', ops) or '[sp' in ops:
+                taken.append(1 << 30)
+    def slot(i, off):
+        k = dep[i] - off
+        return k if swr[k] == 1 and not any(x >= k for x in taken) else None
+    sslot = dict(spush)
     sreg = {}                      # registers written once: one root for the whole function
     inl = {}
     acc = collections.defaultdict(set); passes = []; stores = []; rets = []; consts = []; idx = set()
+    lost = set()            # g6t1274: (site, off, width) of every access whose base register no root explains
     cbs = []; cbst = []     # g6t837: (site, callee, callback, context root) of a bl; (object root, off, callback) of a str
     CL = ('r0', 'r1', 'r2', 'r3', 'ip', 'lr', 'r12')
     def run(rec):
         reg = {'r%d' % k: (('a', k), 0) for k in range(4)}; fall = True; changed = False
+        cw = {}        # g6t1274: {condition: {register: (value before, value after)}} since the flags were last set
+        def path(cc):
+            """the registers on the path where cc holds: what cc wrote is there, what the inverse condition wrote is not"""
+            o = dict(reg)
+            for c_, k in ((INV.get(cc), 0), (cc, 1)):
+                for r, v in cw.get(c_, {}).items():
+                    if sum(r in q for q in cw.values()) > 1: continue
+                    if v[k]: o[r] = v[k]
+                    else: o.pop(r, None)
+            return o
+        def wrote(rs, cc, new):
+            for r in rs:
+                if cc:
+                    cw.setdefault(cc, {})[r] = (cw.get(cc, {}).get(r, (reg.get(r),))[0], new)
+                else:
+                    for q in cw.values(): q.pop(r, None)
         def get(r):
             return sreg.get(r) or reg.get(r)
         for i, (a, mn, cond, ops, t) in enumerate(ins):
@@ -146,9 +219,12 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
                 if fall:
                     n = meet(inl.get(a), reg)
                     if n != inl.get(a): inl[a] = n; changed = True
-                reg = dict(inl.get(a) or {}); fall = True
+                reg = dict(inl.get(a) or {}); fall = True; cw.clear()
             if not fall or i in skip:
                 continue
+            cc = cc_of(t) if cond else None
+            if mn in ('cmp', 'cmn', 'tst', 'teq', 'vmrs') or (mn[-1] == 's' and not cond and mn[0] != 'b' and mn not in ('mls', 'vmls', 'vnmls')):
+                cw.clear()
             if mn in ('bl', 'b') or (mn[0] == 'b' and cond and mn not in ('bl', 'blx', 'bx')):
                 m = re.match(r'#0x([0-9a-f]+)$', ops)
                 T = int(m.group(1), 16) if m else None
@@ -173,16 +249,19 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
                     if mn != 'bl' and not cond:
                         rets.append((('t', T), 0))
                 if mn == 'bl':
+                    wrote(CL, cc, None)
                     for r in CL: reg.pop(r, None)
                     if not cond and T is not None:
                         reg['r0'] = (('r', a), 0)
                 else:
                     if T is not None and start <= T < end:
-                        n = meet(inl.get(T), reg)
+                        n = meet(inl.get(T), path(cc) if cond else reg)
                         if n != inl.get(T): inl[T] = n; changed = True
                     if not cond: fall = False
+                    else: reg = path(INV.get(cc))
                 continue
             if mn == 'blx':
+                wrote(CL, cc, None)
                 for r in CL: reg.pop(r, None)
                 continue
             if mn == 'bx' or (mn in ('pop', 'ldm', 'ldmia') and 'pc' in ops):
@@ -190,8 +269,9 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
                 if v and isinstance(v[0], tuple) and rec:
                     rets.append(v)
                 if not cond: fall = False
+                else: reg = path(INV.get(cc))
                 continue
-            new = None; ds = dests(mn, ops)
+            new = step = None; ds = dests(mn, ops)
             m = MEM.match(mn + ' ' + ops)
             if m:
                 op, rt, rb, off = m.groups(); off = int(off, 0) if off else 0
@@ -207,6 +287,15 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
                         elif v in fstarts:
                             new = ('fn', v)
                 b = get(rb)
+                if rb == 'sp' and slot(i, off) is not None:
+                    if op == 'ldr':
+                        new = sslot.get(slot(i, off))
+                    elif op == 'str' and not cond:
+                        v = get(rt); k = slot(i, off)
+                        if v and isinstance(v[0], tuple) and sslot.get(k) != v:
+                            sslot[k] = v; changed = True
+                if rec and rb not in ('sp', 'pc') and not (b and isinstance(b[0], tuple) and off + b[1] >= 0):
+                    lost.add((a, off, 8 if op[0] == 'v' and rt[0] == 'd' else 4 if op[0] == 'v' else W[op][0]))
                 if b and isinstance(b[0], tuple) and off + b[1] >= 0:
                     o = off + b[1]
                     if op in ('vldr', 'vstr'):
@@ -217,7 +306,7 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
                             new = (('f', b[0], o), 0)
                         elif op == 'str' and rec:
                             s = get(rt)
-                            if s and isinstance(s[0], tuple) and s[1] == 0 and s[0] != b[0]:
+                            if s and isinstance(s[0], tuple) and s[1] == 0 and s[0] != b[0] and s[0][0] != 'x':
                                 stores.append((b[0], o, s[0]))
                             elif s and s[0] == 'fn':
                                 cbst.append((b[0], o, s[1]))
@@ -226,7 +315,43 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
                 if mm and rec and '#' not in mm.group(2):
                     v = get(mm.group(1))
                     if v and isinstance(v[0], tuple): idx.add(v)
-            elif mn == 'mov':
+                if mm:      # g6t1274: [object, constant] is a field, [object, index] an element of one of its arrays
+                    v = get(mm.group(1)); w = get(mm.group(2)); o = None; plain_ = ops.endswith(mm.group(2) + ']')
+                    if v and w and v[0] == 'k' and isinstance(w[0], tuple) and plain_:
+                        v, w = w, v
+                    if v and isinstance(v[0], tuple) and v[0][0] != 's' and v[1] >= 0:
+                        if w and w[0] == 'k' and plain_:
+                            o = (v[0], v[1] + w[1])
+                        elif not plain_ or (w and w[0] == 'n'):
+                            o = (view(v[0]), v[1])
+                    if o:
+                        if rec: acc[o].add(W[mn])
+                        s = get(ops.split(',')[0])
+                        if mn == 'ldr' and depth(o[0]) < MAXDEPTH:
+                            new = (('f',) + o, 0)
+                        elif mn == 'str' and rec and s and isinstance(s[0], tuple) and s[1] == 0 and s[0] != v[0] and s[0][0] != 'x':
+                            stores.append(o + (s[0],))
+                    elif rec:
+                        lost.add((a, None, W[mn][0]))
+                else:       # g6t1274: [p], #step and [p, #off]!: one access, then the base moves (a loop joins the steps to a view)
+                    mm = re.search(r'\[(\w+)\], #(-?\w+)$|\[(\w+), #(-?\w+)\]!$', ops)
+                    b_ = mm and (mm.group(1) or mm.group(3)); v = b_ and get(b_)
+                    if v and isinstance(v[0], tuple) and v[0][0] != 's' and not cond:
+                        d = int(mm.group(2) or mm.group(4), 0); o = (v[0], v[1] + (0 if mm.group(1) else d)); step = (b_, (v[0], v[1] + d))
+                        if o[1] >= 0:
+                            if rec: acc[o].add(W[mn])
+                            if mn == 'ldr' and depth(o[0]) < MAXDEPTH:
+                                new = (('f',) + o, 0)
+                    elif rec and mm and b_ != 'sp':
+                        lost.add((a, 0 if mm.group(1) else int(mm.group(4), 0), W[mn][0]))
+            elif rec and mn in ('ldrd', 'strd'):
+                mm = re.search(r'\[(\w+)(?:, #(-?0x[0-9a-f]+|-?\d+))?\]', ops)
+                if mm and mm.group(1) != 'sp' and not get(mm.group(1)):
+                    k = int(mm.group(2) or '0', 0); lost.add((a, k, 4)); lost.add((a, k + 4, 4))
+            elif rec and mn in ('ldm', 'stm', 'ldmia', 'stmia', 'vldmia', 'vstmia') and ops.split(',')[0].strip(' !') != 'sp' and not get(ops.split(',')[0].strip(' !')):
+                for k in range(ops.count(',')):
+                    lost.add((a, 4 * k, 4))
+            elif mn in ('mov', 'movs'):
                 p = ops.split(', ')
                 if len(p) == 2:
                     if p[1][0] == '#':
@@ -236,18 +361,37 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
                         new = (('s', 0), 0)
                     else:
                         new = get(p[1])
-            elif mn == 'add':
+            elif mn in ('add', 'adds', 'sub', 'subs'):
                 p = ops.split(', ')
-                v = get(p[1]) if len(p) == 3 else get(p[0]) if len(p) == 2 else None
+                v = get(p[1]) if len(p) >= 3 else get(p[0]) if len(p) == 2 else None
                 if len(p) == 3 and p[1] == 'sp' and p[2][0] == '#':        # the address of a stack object
                     v = (('s', 0), 0)
-                if v and isinstance(v[0], tuple) and p[-1][0] == '#':
-                    try: new = (v[0], v[1] + int(p[-1][1:], 0))
-                    except ValueError: pass
-                    if new and new[0][0] == 's':
-                        new = (('s', new[0][1] + new[1]), 0)
+                sg = -1 if mn[0] == 's' else 1; w = get(p[2]) if len(p) >= 3 and p[2][0] != '#' else None
+                if p[-1][0] == '#' and len(p) <= 3:
+                    if v and isinstance(v[0], tuple):
+                        try: new = (v[0], v[1] + sg * int(p[-1][1:], 0))
+                        except ValueError: pass
+                        if new and new[0][0] == 's':
+                            new = (('s', new[0][1] + new[1]), 0)
+                elif len(p) >= 3 and sg == 1:        # g6t1274: object + constant, object + index * size
+                    if len(p) == 3 and w and isinstance(w[0], tuple) and v and v[0] in ('k', 'n'):
+                        v, w = w, v
+                    if p[1] == p[2]:
+                        new = ('n', 0)
+                    elif v and isinstance(v[0], tuple) and v[0][0] != 's':
+                        if len(p) == 3 and w and w[0] == 'k':
+                            new = (v[0], v[1] + w[1])
+                        elif len(p) == 4 or (w and w[0] == 'n'):
+                            new = (view(v[0]), v[1])
+                elif len(p) >= 3:
+                    new = ('n', 0)
+            elif mn in ('mul', 'lsl', 'mla', 'rsb', 'smulbb'):
+                new = ('n', 0)
+            wrote(ds, cc, new)
             for r in ds:
                 reg.pop(r, None)
+            if step:
+                reg[step[0]] = step[1]
             if new and not cond and ds and ds[0] != 'pc':
                 r = m.group(2) if m else ds[0]
                 if r in stable and isinstance(new[0], tuple):
@@ -260,7 +404,7 @@ def analyze(md, data, base, start, end, glo, ghi, fstarts=(), pool=None):
             break
     run(True)
     return dict(acc={k: sorted(v) for k, v in acc.items()}, passes=sorted(set(passes)), stores=sorted(set(stores), key=repr),
-                rets=sorted(set(rets), key=repr), consts=consts, idx=sorted(idx, key=repr),
+                rets=sorted(set(rets), key=repr), consts=consts, lost=sorted(lost), idx=sorted(idx, key=repr),
                 cbs=sorted(set(cbs), key=repr), cbst=sorted(set(cbst), key=repr))
 
 
@@ -353,7 +497,7 @@ def scan(jobs=None):
     ph = pyhash(); res = {}; todo = []
     for mod, items in sorted(functions().items()):
         sig = "%s_%s_%d" % (ph, hashlib.sha1(repr(items).encode()).hexdigest()[:10], len(items))
-        f = CACHE / ("%s.pkl" % mod)
+        f = CACHE / ("%s.%s.pkl" % (mod, ph))     # g6t1274: one file per tool version, worktrees do not undo each other's scan
         if f.exists():
             s, d = pickle.loads(f.read_bytes())
             if s == sig:
@@ -370,7 +514,7 @@ def scan(jobs=None):
             for mod, out in p.imap_unordered(work, todo):
                 res[mod].update(out)
         for mod in [k for k in res if isinstance(k, str) and (k, 'sig') in res]:
-            (CACHE / ("%s.pkl" % mod)).write_bytes(pickle.dumps((res.pop((mod, 'sig')), res[mod])))
+            (CACHE / ("%s.%s.pkl" % (mod, ph))).write_bytes(pickle.dumps((res.pop((mod, 'sig')), res[mod])))
     nf = sum(len(v) for v in res.values()); bad = sum(1 for v in res.values() for x in v.values() if x is None)
     print("layoutunify scan: %d modules, %d functions (%d unparsed), %d chunks redone, %.1f s" % (len(res), nf, bad, len(todo), time.time() - t0), flush=True)
     return res

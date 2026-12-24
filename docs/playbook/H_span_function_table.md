@@ -18,3 +18,4 @@ Few rows but huge distances: 1 row 134 aligned in fc3 (g6t1020); lessons g6t593,
 
 ## Tools
 fm_show.py, bodyfix.py, fnmerge, bestrejudge, scopecheck (best.tsv size is OUR size).
+- Code falling through past the last word = the span is cut (no return after the last arm): report it, do not draft it.

@@ -75,3 +75,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# g6t1168: all.k<j> names literal j in every call at once
+_S = '//! 0x00100000 g\nextern "C" void f190(void *, int, int);\nextern "C" void g(void *p)\n{\n    f190(p, 3, 1);\n    f190(p, 4, 1);\n}\n'
+_D = dict(argorder._variants(_S))
+assert _D["all.k0"].count("= 3;") == 1 and _D["all.k0"].count("= 4;") == 1 and "= 1;" not in _D["all.k0"], _D.get("all.k0")
+print("all.k ok")

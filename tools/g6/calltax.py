@@ -80,6 +80,31 @@ def pool_words(code):
     return out
 
 
+def data_words(code):
+    """g6t1160: pool_words plus the data the code addresses with 'add rD, pc, #k' (an inline string or table laid out after
+    the return: 0x003E98F8's text word reads as 'bllt'): from the address to the next word the code branches to or loads,
+    only where the word before it ends the flow (or is data itself)"""
+    pool = pool_words(code)
+    words = [int.from_bytes(code[i * 4:i * 4 + 4], "little") for i in range(len(code) // 4)]
+    adr = {i * 4 + 8 + _rimm(w) for i, w in enumerate(words) if (w & 0x0FFF0000) == 0x028F0000 and (w >> 28) != 15 and ((w >> 12) & 0xF) != 15}
+    adr = {t for t in adr if not t & 3 and t < len(words) * 4 and t not in pool}
+    if not adr:
+        return pool
+    tg = set()
+    for i, w in enumerate(words):
+        if (w & 0x0E000000) == 0x0A000000 and i * 4 not in pool:
+            im = w & 0xFFFFFF
+            tg.add((i + 2 + (im - 0x1000000 if im & 0x800000 else im)) * 4)
+    out = set(pool)
+    for t in sorted(adr):
+        if t < 4 or not (t - 4 in out or _is_return(words[t // 4 - 1])):
+            continue
+        while t < len(words) * 4 and t not in pool and t not in tg:
+            out.add(t)
+            t += 4
+    return out
+
+
 def game_calls(image, code, addr, tails=False):
     """[(offset, key)] of the game's ARM bl / blx in order; key ("i", name) for a module's import stub with a known
     symbol, else ("a", target). TAILS (g6t909): also a b (any condition but 0xF) leaving the function = a tail call (the
@@ -87,7 +112,7 @@ def game_calls(image, code, addr, tails=False):
     import match
     import importmap
     out = []
-    pool = pool_words(code)
+    pool = data_words(code)
     for off in range(0, len(code) & ~3, 4):
         w = int.from_bytes(code[off:off + 4], "little")
         if off in pool:
@@ -132,6 +157,148 @@ def _rimm(w):
     return ((v >> rot) | (v << (32 - rot))) & 0xFFFFFFFF if rot else v
 
 
+def konst(words):
+    """g6t1160: per word index, {register: constant} it holds on every path to that word (forward along the control flow,
+    a join keeps what all predecessors agree on). armcc keeps a small constant in a register across a loop ('mov r5, #2'
+    before it, 'cmp r4, r5' in it; 'movne r9, #0' above 'beq exit', then 'moveq r0, r9'; 'movgt r3, #0x18' above 'ble exit',
+    then 'add ip, r3, ...'): the same value as the immediate the other side spells. A predicated mov counts on the edges
+    where its condition is known to hold (the conditional branch right after it, flags unchanged)."""
+    return [{r: v[1] for r, v in (st or {}).items() if v[0] == "c"} for st in kflow(words)]
+
+
+def kflow(words):
+    """g6t1160: konst's states: {register: ("c", K) | ("p", cond, K)} or None (not reached by a branch or fall-through)"""
+    n = len(words)
+    inn = [None] * n
+    if not n:
+        return inn
+    inn[0] = {}
+    work = [0]
+    while work:
+        i = work.pop()
+        for t, st in kedges(words, i, kstep(words[i], inn[i])):
+            if not 0 <= t < n:
+                continue
+            if inn[t] is None:
+                inn[t] = st
+                work.append(t)
+            else:
+                m = {r: v for r, v in inn[t].items() if st.get(r) == v}
+                if m != inn[t]:
+                    inn[t] = m
+                    work.append(t)
+    return inn
+
+
+def kedges(words, i, st):
+    """g6t1160: [(successor index, state)] of words[i]: a conditional branch settles the predicated movs of its condition"""
+    w = words[i]
+    cond = w >> 28
+    if cond == 15 or (w & 0x0F000000) == 0x0B000000 or (w & 0x0FFFFFF0) == 0x012FFF30:
+        return [(i + 1, st)]
+    if (w & 0x0F000000) == 0x0A000000:
+        imm = w & 0xFFFFFF
+        t = i + 2 + (imm - 0x1000000 if imm & 0x800000 else imm)
+        if cond == 14:
+            return [(t, st)]
+        return [(t, _ksettle(st, cond)), (i + 1, _ksettle(st, cond ^ 1))]
+    end = (w & 0x0FFFFFF0) == 0x012FFF10 or ((w >> 25) & 7) == 4 and (w >> 20) & 1 and (w >> 15) & 1 or \
+        ((w >> 25) & 7) in (2, 3) and (w >> 20) & 1 and ((w >> 12) & 0xF) == 15 and not (((w >> 25) & 7) == 3 and (w >> 4) & 1) or \
+        ((w >> 25) & 7) in (0, 1) and ((w >> 12) & 0xF) == 15 and not 8 <= ((w >> 21) & 0xF) <= 11
+    if end:
+        return [] if cond == 14 else [(i + 1, _ksettle(st, cond ^ 1))]
+    return [(i + 1, st)]
+
+
+def _ksettle(st, cond):
+    """the state where COND holds: its predicated movs are done, those of the opposite condition were not"""
+    out = {}
+    for r, v in st.items():
+        if v[0] == "p" and v[1] == cond:
+            out[r] = ("c", v[2])
+        elif not (v[0] == "p" and v[1] == cond ^ 1):
+            out[r] = v
+    return out
+
+
+def kdests(w):
+    """g6t1160: the core registers ARM word W writes (a call: r0-r3, r12, lr), writeback included"""
+    cls = (w >> 25) & 7
+    if (w >> 28) == 15:
+        return (0, 1, 2, 3, 12, 14) if cls == 5 else ()
+    if (w & 0x0F000000) == 0x0B000000 or (w & 0x0FFFFFF0) == 0x012FFF30:
+        return (0, 1, 2, 3, 12, 14)
+    rd, rn = (w >> 12) & 0xF, (w >> 16) & 0xF
+    if cls == 0 and (w & 0x90) == 0x90:
+        if not (w >> 5) & 3:                                  # mul family (rd in 16-19, long forms both), swp / ldrex
+            return (rn, rd)
+        load = (w >> 20) & 1 or ((w >> 5) & 3) == 2           # ldrh / ldrsb / ldrsh, ldrd (a pair)
+        out = (rd, rd + 1) if load and not (w >> 20) & 1 else (rd,) if load else ()
+        return out + ((rn,) if not (w >> 24) & 1 or (w >> 21) & 1 else ())
+    if cls in (0, 1):
+        return () if 8 <= ((w >> 21) & 0xF) <= 11 and (w >> 20) & 1 else (rd,)
+    if cls == 3 and (w >> 4) & 1:
+        return (rd, rn)                                       # media: sxt / uxt / pkh / ssat / smul
+    if cls in (2, 3):
+        return ((rd,) if (w >> 20) & 1 else ()) + ((rn,) if not (w >> 24) & 1 or (w >> 21) & 1 else ())
+    if cls == 4:
+        return tuple(r for r in range(16) if (w >> r) & 1 and (w >> 20) & 1) + ((rn,) if (w >> 21) & 1 else ())
+    if cls == 6:
+        if (w & 0x0FE00000) == 0x0C400000:                    # vmov rT, rT2, dN (to core: bit 20)
+            return (rd, rn) if (w >> 20) & 1 else ()
+        return (rn,) if (w >> 21) & 1 else ()                 # vldm / vstm / vpush writeback
+    if cls == 7 and (w >> 20) & 1 and (w >> 4) & 1:
+        return (rd,)                                          # vmov rT, sN / mrc
+    return ()
+
+
+def _kflags(w):
+    """does ARM word W change the condition flags"""
+    cls = (w >> 25) & 7
+    if (w >> 28) == 15:
+        return cls == 5
+    if (w & 0x0F000000) == 0x0B000000 or (w & 0x0FFFFFF0) == 0x012FFF30:
+        return True
+    return cls in (0, 1) and (w >> 20) & 1 and not (cls == 0 and (w & 0x90) == 0x90 and (w >> 5) & 3) or (w & 0x0FFF0FFF) == 0x0EF10A10
+
+
+def kval(w, kc):
+    """g6t1160: the constant a mov / mvn / add / sub / rsb / orr W computes when every operand is an immediate or a register
+    of KC {register: constant} ('lsl r1, r5, #2' with r5 = 2 is 8, as the other side's 'mov r1, #8': 0x003E8808), else None"""
+    cls, op, rn = (w >> 25) & 7, (w >> 21) & 0xF, (w >> 16) & 0xF
+    if (w >> 28) == 15 or op not in (2, 3, 4, 12, 13, 15) or not (cls == 1 or cls == 0 and not w & 0x10 and not (w >> 5) & 3):
+        return None
+    if cls == 1:
+        b = _rimm(w)
+    elif (w & 0xF) in kc:
+        b = kc[w & 0xF] << ((w >> 7) & 31)
+    else:
+        return None
+    if op in (13, 15):
+        return (b if op == 13 else ~b) & 0xFFFFFFFF
+    if rn not in kc:
+        return None
+    a = kc[rn]
+    return (a - b if op == 2 else b - a if op == 3 else a + b if op == 4 else a | b) & 0xFFFFFFFF
+
+
+def kstep(w, st):
+    """g6t1160: kflow's transfer function (a new dict)"""
+    cond, rd = w >> 28, (w >> 12) & 0xF
+    val = kval(w, {r: v[1] for r, v in st.items() if v[0] == "c"})
+    out = dict(st)
+    if _kflags(w):
+        out = {r: v for r, v in out.items() if v[0] == "c"}
+    for r in kdests(w):
+        out.pop(r, None)
+    if val is not None and rd != 15:
+        if cond == 14 or st.get(rd) == ("c", val):
+            out[rd] = ("c", val)
+        elif not (w >> 20) & 1:
+            out[rd] = ("p", cond, val)
+    return out
+
+
 def loop_reps(code):
     """g6t972: {offset: times} for the call words (bl / blx) inside a counted loop of ARM CODE: 'mov rX, #0' before the
     loop, one 'add rX, rX, #1' in it, 'cmp rX, #N' + a backward blt / blo / bne closing it, rX callee-saved, no branch
@@ -140,18 +307,30 @@ def loop_reps(code):
     n = len(code) // 4
     words = [int.from_bytes(code[i * 4:i * 4 + 4], "little") for i in range(n)]
     reps = {}
+    kc = None
     for j, w in enumerate(words):
         cond = w >> 28
-        if (w & 0x0F000000) != 0x0A000000 or cond not in (1, 3, 0xB) or j < 2:
+        if (w & 0x0F000000) != 0x0A000000 or cond not in (1, 3, 8, 0xB, 0xC) or j < 2:
             continue
         imm = w & 0xFFFFFF
         t = j + 2 + (imm - 0x1000000 if imm & 0x800000 else imm)
         if not 0 < t < j:
             continue
         c = words[j - 1]
-        if (c & 0x0FF0F000) != 0x03500000:
-            continue        # cmp rX, #N right before the branch
-        rx, cnt = (c >> 16) & 0xF, _rimm(c)
+        if (c & 0x0FF0F000) == 0x03500000 and cond in (1, 3, 0xB):
+            rx, cnt = (c >> 16) & 0xF, _rimm(c)     # cmp rX, #N right before the branch
+        elif (c & 0x0FF0FFF0) == 0x01500000:
+            # g6t1160: cmp rX, rK (blt / blo / bne) or cmp rK, rX (bgt / bhi / bne) with rK holding N there (0x003E8808)
+            kc = konst(words) if kc is None else kc
+            a, b = (c >> 16) & 0xF, c & 0xF
+            if cond in (1, 3, 0xB) and b in kc[j - 1] and a not in kc[j - 1]:
+                rx, cnt = a, kc[j - 1][b]
+            elif cond in (1, 8, 0xC) and a in kc[j - 1] and b not in kc[j - 1]:
+                rx, cnt = b, kc[j - 1][a]
+            else:
+                continue
+        else:
+            continue
         if not 4 <= rx <= 11 or not 0 < cnt <= 64:
             continue
         body = range(t, j - 1)
@@ -170,11 +349,15 @@ def loop_reps(code):
                 ok = False
         if not ok:
             continue
-        init = None
+        init = at = None
         for i in range(t - 1, max(-1, t - 24), -1):
             if _writes(words[i], rx):
-                init = words[i]
+                init, at = words[i], i
                 break
+        if init is not None and init != (0xE3A00000 | (rx << 12)) and (init & 0xFFFFFFF0) == (0xE1A00000 | (rx << 12)):
+            kc = konst(words) if kc is None else kc         # g6t1160: mov rX, rK with rK = 0
+            if kc[at].get(init & 0xF) == 0:
+                init = 0xE3A00000 | (rx << 12)
         if init != (0xE3A00000 | (rx << 12)):
             continue        # mov rX, #0
         for i in range(t, j - 1):
@@ -239,12 +422,36 @@ def fallthrough(code):
     """g6t961: the body ends in the linker's NOP (mov r0, r0) after a non-return: armlink removed the tail-call b into
     the function that follows (0x00391440, 0x00179058, 0x00488578: 'pop {.., lr}; mov r0, r0'). That is a tail call."""
     n = len(code) & ~3
-    if n < 8 or int.from_bytes(code[n - 4:n], "little") != 0xE1A00000:
+    if n < 4 or int.from_bytes(code[n - 4:n], "little") != 0xE1A00000:
         return False
+    if n == 4:
+        return True     # g6t1468: the whole function is that NOP ('void f() { next(); }', 0x001E8388): 17 of our matched functions
     return not _is_return(int.from_bytes(code[n - 8:n - 4], "little"))
 
 
-def our_calls(image, code, relocs, keep=None, tails=False):
+def return_nops(words):
+    """g6t1491: the linker's NOPs with nothing but the epilogue between them and a return (add sp / vpop / pop, b to such a tail):
+    a bl to an empty function as the last thing on a path (0x0044BB10: 'mov r0, r0; add sp, sp, #0x1c; pop {r4, r5, pc}')"""
+    n = 0
+    for i, w in enumerate(words):
+        if (w & 0x0FFFFFFF) != 0x01A00000:
+            continue
+        j, hops = i + 1, 0
+        while 0 <= j < len(words):
+            x = words[j]
+            if x == 0xE12FFF1E or (x & 0xFFFF8000) == 0xE8BD8000 or x == 0xE49DF004:
+                n += 1
+                break
+            if (x & 0xFF000000) == 0xEA000000 and hops < 4:
+                j, hops = j + 2 + ((x & 0xFFFFFF) ^ 0x800000) - 0x800000, hops + 1
+            elif (x & 0xFFFFF000) == 0xE28DD000 or (x & 0xFFFF8000) == 0xE8BD0000 or (x & 0xFFBF0E00) == 0xECBD0A00:
+                j += 1
+            else:
+                break
+    return n
+
+
+def our_calls(image, code, relocs, keep=None, tails=False, gcode=None):
     """[(offset, name, address or None)] of our bl / blx in order (TAILS: also our relocated b to another symbol, g6t909)"""
     import match
     out = []
@@ -261,11 +468,27 @@ def our_calls(image, code, relocs, keep=None, tails=False):
                 continue
             at = match.symbol_address(sym["name"], image)
             ok = at is not None and at[0] in (None, image.name, image.name[:-4])
-            if ok and match.inlined(image, at[1] & ~1) is not None:
+            # g6t1468: armlink rewrites a bl only, a b (tail call) to such a function stays a b: 644 bl sites of our matched functions are
+            # NOPs in the game, 184 b sites are still a b; the game has 423 such b and no such bl (0x0045C4D0: b 0014EA64)
+            tail = (w & 0x0F000000) == 0x0A000000 and (w >> 28) != 0xF
+            if ok and not tail and match.inlined(image, at[1] & ~1) is not None:
                 continue        # g6t629: a bl to a function that only returns is a NOP once linked (not a call of the game's)
             if at is None and match.removed_inline(image, sym["name"]) is not None:
                 continue        # g6w427: a src/MODULE/removed one-instruction getter: armlink wrote its word, no call
             out.append((off, sym["name"], at[1] & ~1 if ok else None))
+    if gcode is not None and tails:
+        # g6t1491: the game's bl to an empty function right before its return is a NOP (no call); armcc made ours a b: the same call. One
+        # such b is dropped per NOP of the game that our own code does not have; any further one still counts
+        lw = {**{o: 0xE1A00000 for o in nop_offsets(image, code, relocs)}, **inline_words(image, code, relocs)}
+        gw = [int.from_bytes(gcode[o:o + 4], "little") for o in range(0, len(gcode) & ~3, 4)]
+        mw = [lw.get(o, int.from_bytes(code[o:o + 4], "little")) for o in range(0, len(code) & ~3, 4)]
+        left, kept = return_nops(gw) - return_nops(mw), []
+        for c in out:
+            if left > 0 and mw[c[0] // 4] >> 24 == 0xEA and c[2] is not None and match.inlined(image, c[2]) == match.NOP:
+                left -= 1
+            else:
+                kept.append(c)
+        out = kept
     return out
 
 
@@ -297,6 +520,22 @@ def inline_words(image, code, relocs):
             if match.symbol_address(sym["name"], image) is None:
                 r = match.removed_inline(image, sym["name"])
                 if r is not None:
+                    out[off] = (w & 0xF0000000) | (r & 0x0FFFFFFF)
+    return out
+
+
+def live_inline_words(image, code, relocs):
+    """g6t1211: {offset: word} of our bl to a function of the game that is one plain instruction and a return: armlink writes the
+    instruction there (match.inlined), so 'bl getter' is the getter's load in the linked code (0x0033DCB4: ldr r0, [r0, #0x5c])"""
+    import match
+    out = {}
+    for off, (kind, sym) in relocs.items():
+        w = int.from_bytes(code[off:off + 4], "little")
+        if kind in match.BRANCHES and sym["name"] and (w & 0x0F000000) == 0x0B000000:
+            at = match.symbol_address(sym["name"], image)
+            if at is not None and at[0] in (None, image.name, image.name[:-4]):
+                r = match.inlined(image, at[1] & ~1)
+                if r is not None and r != match.NOP:
                     out[off] = (w & 0xF0000000) | (r & 0x0FFFFFFF)
     return out
 
@@ -401,7 +640,7 @@ def work(job):
                     return True
         return False
 
-    ml = our_calls(image, code, relocs, own_rw, tails)
+    ml = our_calls(image, code, relocs, own_rw, tails, gcode)
     if tails:     # g6t972: the meaning guard compares the calls each loop runs (an unrolled loop is the same calls)
         gl, ml = expand(gl, loop_reps(gcode)), expand(ml, loop_reps(code))
 

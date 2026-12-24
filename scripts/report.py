@@ -38,7 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPORT_VERSION = 2
 # as tools/progress.py: //! <where> <symbol or part of it> [cc=...] [flags=...]
-LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(?!removed\b)(\S+)(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
+LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(?!removed\b)((?:[\w.]+:)?(?:0[xX])?[0-9A-Fa-f]+(?!\S))(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
 LEDGER_FIELDS = ("where", "symbol", "source", "key")
 

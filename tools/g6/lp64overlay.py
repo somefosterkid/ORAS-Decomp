@@ -40,7 +40,7 @@ SLOT = re.compile(r"\((?:[\w ]+)\*+\)\s*\(?\s*(\w+)\s*->\s*(\w+)")
 def layouts():
     host64.layout(0)
     import hashlib
-    pk = host64.CACHE / f"host64layout2_{hashlib.sha1(str(ROOT).encode()).hexdigest()[:12]}.json"
+    pk = host64.ramdir.cache(host64.CACHE / f"host64layout2_{hashlib.sha1(str(ROOT).encode()).hexdigest()[:12]}.json")
     cache = json.loads(pk.read_text())
     diff = {}
     for h in sorted(cache):

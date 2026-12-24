@@ -1,4 +1,5 @@
 """tests of bestof.retire_matched (g6t1069, no game data).  python3 -I tools/g6/test_bestof_retire_g6t1069.py"""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "../..", "tools", "g6")); import _needs; _needs.require("cache")  # skip cleanly without the prerequisites
 import importlib.util
 import sys
 import tempfile

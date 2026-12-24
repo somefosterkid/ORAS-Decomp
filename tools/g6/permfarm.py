@@ -14,7 +14,7 @@ On a MATCH of permute.py that matches (no tricks, honest.py clean) on as-rev2 AN
 winning change goes into a fresh branch pfarmN cut from the CURRENT oras tip (3-way merge of the
 function-body change into the file as it is now, record.py for that file, re-judge, gate quick), then
 merge.sh pfarmN lands it (KEEP/DROP in logs/permfarm/landed.txt); one retry, else logged and skipped. Run it through
-bin/permfarm.sh (nice -n 15).
+permfarm.py (nice -n 15).
 """
 import os as _g6_os  # workspace paths: G6_REPO = this checkout, G6_ROOT = the directory that holds it (env overrides)
 _G6_REPO = _g6_os.environ.get("G6_REPO") or _g6_os.path.normpath(_g6_os.path.join(_g6_os.path.dirname(_g6_os.path.abspath(__file__)), "../.."))
@@ -293,8 +293,10 @@ def main():
     BEST.mkdir(parents=True, exist_ok=True)
     skipped_cause = [r for r in rows if not permutable(r, a.max_diffs)]
     rows = [r for r in rows if permutable(r, a.max_diffs)]
+    import workscope                                                 # g6t1537: hand-written assembly, sdk, veneers out
+    rows = [r for r in rows if workscope.worth_work(r["where"])]
     if a.out_dir or a.skip_state or a.reverse:
-        rows = [r for r in rows if Path(r["source"]).exists()]       # worktree/attempt sources of the main host
+        rows = [r for r in rows if Path(r["source"]).exists()]
     if a.skip_state:
         done = state_rows(Path(a.skip_state))
         rows = [r for r in rows if "p1" not in done.get((r["where"], r["symbol"]), {})]

@@ -44,3 +44,10 @@ def test_inverse_reused_kept():
 def test_scalar_untouched():
     src = "void f(f32 a, f32 b, f32 c) { f32 i = 1.0f / sqrtf(a * a + b * b + c * c); }\n"
     assert n.variants(src) == []
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

@@ -84,7 +84,7 @@ UNKNOWN = 1 << 30
 
 
 def score3(st, d, al):
-    """g6t793 aligned first (owner rule), words the tiebreak: (not a match, aligned, words). Unknown aligned sorts last, so
+    """g6t793 aligned first (project rule), words the tiebreak: (not a match, aligned, words). Unknown aligned sorts last, so
     two unknowns fall back to words and a known one always beats an unknown."""
     if st == "match":
         return (0, 0, 0)
@@ -532,9 +532,8 @@ def main():
     rows = [r for r in rows if r["where"] in keep]
     if "rows" not in opt:           # g6t310: game scope only (config/scope.tsv); --diffs=LO-HI: bests that many words off
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-        import claim
         import scope
-        oos = claim.out_of_scope()
+        oos = scope.out_of_scope()
         rows = [r for r in rows if scope.canon(r["where"]) not in oos]
     if "diffs" in opt:
         lo, hi = map(int, opt["diffs"].split("-"))

@@ -1,6 +1,6 @@
 """vtables the code loads from a literal pool but config/<main>/vtables.csv lacks (g6t31).
 
-  python3 -I tools/g6/missvt.py [--write] [--versions as-rev2 or-rev2]
+  python3 -I tools/g6/missvt.py [--write] [--only MODULE:V14 ...] [--versions as-rev2 or-rev2]
 
 scripts/battle_vtables.py took a vtable only when a small function (<= 128 bytes) stored it
 through its object; destructors and constructors of bigger functions were left out, so their
@@ -109,12 +109,14 @@ def scan(version):
         starts = {int(r["start"], 16) for r in funcs[module]}
         programs[module] = Exe(starts, version) if module == "code.bin" else Crom(module, modules)
         kinds[module] = {programs[module].kind(v) for (m, v) in known if m == module} - {None}
-    # a module with no known vtable: the type_info kinds the other modules' vtables use
+    # the type_info kinds the other modules' vtables use
     cro_kinds = set().union(*(k for m, k in kinds.items() if m != "code.bin"))
     for module, program in programs.items():
         rows = funcs[module]
         main_of = {int(r["start"], 16): int(r["main"], 16) for r in rows if r["main"]}
-        kinds_here = kinds[module] or cro_kinds
+        # g6t1316: every type_info kind (class, si, vmi) counts, not only those the module's known vtables have:
+        # btl::app::AppBase (two bases: vmi) was left out because all known DllBattle vtables are class or si
+        kinds_here = kinds[module] if module == "code.bin" else kinds[module] | cro_kinds
         image = config.Image(module if module == "code.bin" else module + ".cro", version)
         cache = {}
         for r in rows + [None]:
@@ -167,6 +169,7 @@ def main():
     p.add_argument("--versions", nargs="+", default=["as-rev2", "or-rev2"])
     p.add_argument("--write", action="store_true")
     p.add_argument("--rtti", action="store_true", help="also every primary vtable of the RTTI scan (classgraph.scan_all), not only the ones an ARM literal pool loads")
+    p.add_argument("--only", nargs="+", metavar="MODULE:V14", help="only these vtables, e.g. DllBattle:000E5E8C")
     a = p.parse_args()
     global RTTI
     RTTI = a.rtti
@@ -179,6 +182,11 @@ def main():
         print(f"{version}: {raw} vtables loaded by code and absent from vtables.csv, {len(got)} with v1.4 "
               f"addresses ({time.time() - t:.1f} s)")
     agree = {k: v for k, v in per[0].items() if all(o.get(k) == v for o in per[1:])}
+    if a.only:
+        want = {(w.rpartition(":")[0], int(w.rpartition(":")[2], 16)) for w in a.only}
+        for m, v in sorted(want - set(agree)):
+            print(f"not found in both games: {m}:{v:08X}")
+        agree = {k: v for k, v in agree.items() if k in want}
     print(f"both games agree on {len(agree)} (address and slots); "
           + ", ".join(f"{m}: {sum(1 for k in agree if k[0] == m)}" for m in sorted({k[0] for k in agree})))
     for (module, main_v), slots in sorted(agree.items())[:400]:

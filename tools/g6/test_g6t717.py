@@ -31,3 +31,10 @@ def test_header_gap():
             assert bestof.header_gap('#include "c.h"\n', t) == ["c.h"]
         finally:
             del os.environ["G6_REPO"]
+
+
+if __name__ == "__main__":
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runtests
+    runtests.main()

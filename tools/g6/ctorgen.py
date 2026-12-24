@@ -32,6 +32,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
+import hdrfresh  # noqa: E402
 os.environ.setdefault("MATCH_VERSION", "as-rev2")
 G6 = Path(os.environ.get("G6_ROOT", f"{_G6_ROOT}"))
 
@@ -94,6 +95,31 @@ def class_text(name):
 _lay = {}
 
 
+_pinned = {}
+
+
+def pin(name):
+    """g6t1358: read NAME's bases from the header NAME itself uses. A few classes are written in two headers
+    (gfl::proc::BaseProcess: main/Unk_main_vtable_005D4794.h and Unk_main_vtable_005DE6F4.h); the index knows only one."""
+    H = header_index()
+    for b, p in _pinned.items():
+        H[b] = p
+        _lay.clear()
+    _pinned.clear()
+    seen = set()
+    while name in H and name not in seen:
+        seen.add(name)
+        m = class_text(name)[1]
+        b = m and re.match(r"\s*(?:final\s*)?:\s*(?:public\s+)?(\w+)", m.group(1))
+        if not b:
+            return
+        name, p = b.group(1), H[name]
+        if H.get(name) not in (None, p) and re.search(r"^(?:class|struct) %s\b[^;{]*\{" % name, p.read_text(errors="replace"), re.M):
+            _pinned[name] = H[name]
+            H[name] = p
+            _lay.clear()
+
+
 def layout(name, depth=0):
     """{fields: {off: (member, type, width, count)}, base, virt, size, decls [(params, comment)], path}; None if unknown.
     parsed once per class (g6t155: the base lookups of the member collection re-parsed every header chain)."""
@@ -109,7 +135,7 @@ def _layout(name, depth=0):
     head, body = m.group(1), m.group(2)
     fields, off, virt = {}, 0, False
     base = None
-    bm = re.search(r":\s*public\s+(\w+)", head)
+    bm = re.search(r":\s*public\s+(\w+)", head) or re.match(r"\s*:\s*(\w+)\s*$", head)  # struct X : B is public
     if bm:
         base = bm.group(1)
         bl = layout(base, depth + 1)
@@ -287,6 +313,7 @@ def split_pads(stores_by_class):
             a = m.start(2) + pm[0].start()
             b = m.start(2) + pm[0].end()
             p.write_text(t[:a] + "\n".join(rep) + t[b:], encoding="utf-8")
+            hdrfresh.forget()
             done.append((cls, off, decl.strip()))
     _lay.clear()
     return done
@@ -320,6 +347,7 @@ def declare_ctor(cls, extra, tag):
     ins = line if pub or struct else "public:\n" + line + "private:\n"
     t = t[:j] + ("\n" if not t[j - 1:j] == "\n" else "") + ins + t[j:]
     p.write_text(t, encoding="utf-8")
+    hdrfresh.forget()
     _lay.clear()
     DECLARED.append((cls, str(p), line.strip()))
     return params
@@ -767,6 +795,7 @@ def repair_types(paths, rounds=5):
     for _ in range(rounds):
         if not todo:
             break
+        hdrfresh.forget()
         res = objcache.build(todo, config.DEFAULT_CC, config.DEFAULT_FLAGS, log=False)
         nxt = []
         for p in todo:

@@ -22,6 +22,7 @@ Test: tools/g6/test_g6t873.py."""
 import sys, re, csv, json, collections, importlib.util
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = HERE.parent.parent
 sp = importlib.util.spec_from_file_location('vtdtor', str(HERE / 'vtdtor.py'))
 V = importlib.util.module_from_spec(sp); sp.loader.exec_module(V)
@@ -54,11 +55,11 @@ MCALL = re.compile(r'^\s*sub_(\w+?)_([0-9A-Fa-f]{8})\((\w+) \+ (0x[0-9a-f]+|\d+)
 _imports = {}
 
 
-def import_name(mod, stub):
-    if not _imports:
-        for r in csv.DictReader(open(ROOT / 'config/as-rev2/imports.csv')):
-            _imports[(r['module'], int(r['stub'], 16))] = r['name']
-    return _imports.get((mod, stub), '')
+def import_name(mod, addr):
+    """the import behind the stub a draft names sub_<mod>_<addr> (main offset; g6t1544: not imports.csv's Rev 2 key)"""
+    import importmap
+    r = importmap.resolve_main(mod, addr)
+    return r[3] if r else ''
 
 
 def member_layout(mcls):

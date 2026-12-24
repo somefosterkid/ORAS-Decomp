@@ -35,6 +35,26 @@ import report
 import timing
 
 
+def stray_markers(text):
+    """(line number, first word) of each //! line that is neither a marker nor //!removed"""
+    out = []
+    for n, l in enumerate(text.split("\n"), 1):
+        m = re.match(r"[ \t]*(?://|/\*)![ \t]*(?!removed\b)(\S+)", l)
+        if m and not report.LINE.match(l):
+            out.append((n, m.group(1)))
+    return out
+
+
+def honesty_notes(marks, root):
+    """g6t1223: (source, reason) for each recorded source honesty.py flags (15 rows looked landed until final_ok ran)"""
+    import honesty
+    out = []
+    for s in dict.fromkeys(m["source"] for m in marks if m["touched"]):
+        for why in honesty.check_text((root / s).read_text(encoding="utf-8", errors="replace"), s):
+            out.append((s, why))
+    return out
+
+
 def touched_lines(src, base):
     """the line numbers of src (as it is now) that differ from base; None = the whole file (new or not in base)."""
     if not gate.git("ls-tree", base, "--", src).strip():
@@ -83,6 +103,8 @@ def main():
     for s in srcs:
         text = (ROOT / s).read_text(encoding="utf-8", errors="replace")
         hits = list(report.LINE.finditer(text))
+        for n, what in stray_markers(text):      # g6t1223: '//! element: ...' used to crash record and the gate judge
+            print(f"record: {s}:{n}: '//! {what}' names no address: read as a comment (a marker is //! WHERE SYMBOL)")
         tl = None if all_rows else touched_lines(s, base)
         for i, m in enumerate(hits):
             if m.group(2):
@@ -93,6 +115,8 @@ def main():
     if not marks:
         print("record: no //! markers in", " ".join(srcs) or "(no changed sources)")
         return 0
+    for s, why in honesty_notes(marks, ROOT)[:20]:
+        print(f"HONESTY {s}: {str(why)[:200]} -- fix before counting this row (rows are still recorded)")
     got = gate.judge_all(marks)
     ledger = report.LEDGER
     rows = {report.parse_where(r["where"]): r for r in ledgers.read(ledger)}
@@ -137,9 +161,12 @@ def main():
         print("importmap refresh skipped:", str(e)[:100])
     wall = time.time() - t0
     timing.log("record", wall, time.process_time() - c0, len(marks), f"sources={len(srcs)}")
-    print(f"record: {len(srcs)} sources, {len(marks)} markers: {added} new rows, {kept} kept, {bad} not matching; "
+    print(f"record: {len(srcs)} sources, {len(marks)} markers: {added} new rows, {kept} kept, {bad} not matching{' (DO NOT COMMIT: fix or drop those markers)' if bad else ''}; "
           f"{ledger.relative_to(ROOT).as_posix()} {len(rows)} rows; {wall:.1f} s"
           + (f"; {stale_left} untouched rows keep a stale key (--all-rows refreshes them)" if stale_left else ""))
+    if added and any(m["symbol"].endswith(("D0Ev", "D1Ev")) for m in marks):
+        print("record: a destructor marker added rows; if it replaced a thunk row the gate fails until you run "
+              "tools/g6/ledgermoves.py --write before the commit")
     return 1 if bad else 0
 
 

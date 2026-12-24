@@ -126,3 +126,37 @@ def residual(text, root):
             return "%s->m_%x" % (m.group(2), int(m.group(3), 0))
         return m.group(0)
     return RESID.sub(rep, text)
+
+
+# g6t1176: 28 held drafts (5.1 KB) keep a byte pointer only to cast it: u8 *t; t = f(); t_c = (Unk_X *)t;  The variable
+# is that object: it gets the type, the cast goes.  A variable with any byte use (t + 4, t[4], *t) or two types stays.
+ALIAS = re.compile(r"\(\s*((?:Unk|Btl)\w*) \*\s*\)\s*\(?\s*(\w+)\b(?!\s*(?:\[|->|\.|\(|[+*/%-]))\s*(\)?)")
+
+
+def typed_alias(text, rets):
+    """(new text, variables retyped); rets(callee) -> its declared result type: only a call returning u8 * / void * is
+    given the cast to the object's type"""
+    n = 0
+    types = {}
+    for m in ALIAS.finditer(text):
+        types.setdefault(m.group(2), set()).add(m.group(1))
+    for v, ts in sorted(types.items()):
+        d = re.compile(r"(?<![\w*])u8 \*\s*%s\b(?=\s*[;,=)])" % re.escape(v))
+        if len(ts) != 1 or len(d.findall(text)) != 1:
+            continue
+        ty = next(iter(ts)); body = d.sub("", text)
+        if re.search(r"(?<![\w.>])%s\s*(?:\[|[+-]|\+\+|->)|\*\s*%s\b|[+-]\s*%s\b" % ((re.escape(v),) * 3), body):
+            continue
+        new = re.sub(r"\(\s*%s \*\s*\)\s*(?:\(\s*%s\s*\)|%s\b)" % (ty, re.escape(v), re.escape(v)), v, text)
+        ok = True
+        def call(m):
+            nonlocal ok
+            r = rets(m.group(2))
+            if r is None or r.replace(" ", "") not in ("u8*", "void*"):
+                ok = ok and r is not None and r.replace(" ", "") == ty + "*"
+                return m.group(0)
+            return "%s(%s *)%s(" % (m.group(1), ty, m.group(2))
+        new = re.sub(r"((?<![\w.>])%s = )(\w+)\(" % re.escape(v), call, new)
+        if ok and new != text:
+            text = d.sub("%s *%s" % (ty, v), new); n += 1
+    return text, n

@@ -1,4 +1,4 @@
-"""g6t715: the one ordering every candidate picker uses (owner decision 12-18): ALIGNED distance first, positional words
+"""g6t715: the one ordering every candidate picker uses (project decision 12-18): ALIGNED distance first, positional words
 as the tiebreaker. An unknown aligned (None or < 0: no object, no game length) stands in with the words, which are an
 upper bound of it, so a known-aligned candidate is never ranked behind an unknown one by accident.
 The keep rule (bestof.keeps, rule C, SLACK 4) is separate and unchanged: this only chooses WHICH candidate to offer."""
