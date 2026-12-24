@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLPOROCCASE_VTABLE_00010ADC_H
 
 #include "types.h"
+#include "Unk_main_vtable_005DCCE8.h"
+#include "iface/Unk_iface_app_ui_UIInputListener.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPorocCase_vtable_00010ADC_Poly {
@@ -32,9 +34,8 @@ struct Unk_PorocItem_Base {
 class Unk_PorocItem : public Unk_PorocItem_Base, public Unk_PorocLink {};
 
 // module DllPorocCase; vtable of 16 slots
-// base object Unk_main_vtable_005DCC40 at +0x0 (its constructor is called on this before the vptr store)
-// member object Unk_main_vtable_005DCC40 at +0x0 (constructed after the vptr store)
-class Unk_DllPorocCase_vtable_00010ADC {
+// bases: the view Unk_main_vtable_005DCCE8 at +0x0 and UIInputListener at +0x74 (the destructor stores both vptrs)
+class Unk_DllPorocCase_vtable_00010ADC : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
 public:
     Unk_DllPorocCase_vtable_00010ADC();  // ctor DllPorocCase:0000ABB8
     typedef void (Unk_DllPorocCase_vtable_00010ADC::*PorocCaseFn)();
@@ -53,31 +54,6 @@ public:
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1);  // slot 15 (parameters: lower bound from code)
-    u8 unk_4[0x4];
-    u32 m_8;  // +0x8, classgrow: game access sites
-    u8 unk_C[0x4];
-    void *m_10;  // +0x10, 1 fn; passed to code.bin:0034B2E8
-    Unk_DllPorocCase_vtable_00010ADC_Poly *m_14;  // +0x14, 4 fn, slots called 0x8,0xc
-    void *m_18;  // +0x18, classgrow: game access sites  // fieldinfer: was u32, 1 fn (asm)
-    u8 unk_1C[0x4];
-    u8 m_20;  // +0x20, classgrow: game access sites
-    u8 m_21;  // +0x21, classgrow: game access sites
-    u8 unk_22[0xa];
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 m_2d;  // +0x2d, 4 fn
-    u8 unk_2E[0x2];
-    u32 m_30;  // +0x30, classgrow: game access sites
-    u8 unk_34[0x1c];
-    u32 m_50;  // +0x50, 1 fn
-    u32 m_54;  // +0x54, 1 fn
-    u8 unk_58[0x4];
-    u32 m_5c;  // +0x5c, 1 fn
-    u8 unk_60[0x5];
-    u8 m_65;  // +0x65, 1 fn
-    u8 m_66;  // +0x66, 1 fn
-    u8 unk_67[0x9];
-    f32 m_70;  // +0x70, 1 fn
-    u32 m_74;  // +0x74, 2 fn
     u8 unk_78[0x4];
     u32 m_7c;  // +0x7c, 1 fn
     u8 unk_80[0x4];
