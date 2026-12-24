@@ -1,36 +1,49 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// btl::app::ActionSelect (RTTI): btl::app::IActionSelect (an AppBase) at +0x0, btl::app::BallIcon at +0x100.
+// Fields from its constructor (DllBattle:00095B88).
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E5B10_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5B10_H
 
 #include "types.h"
+#include "iface/Unk_iface_btl_app_IActionSelect.h"
+#include "DllBattle/Unk_DllBattle_vtable_000E5EAC.h"
+#include "DllBattle/Sheet0034CE9C.h"
+#include "Unk_Tiny65.h"
+
+// 20-byte rows of the category table at data_DllBattle_000D8E6C
+struct Unk_DllBattle_CategoryRow20 {
+    u32 m_0;
+    u8 unk_4[4];
+    u8 m_8;
+    u8 m_9;
+    u8 m_a;
+    u8 m_b;
+    u8 m_c;
+    u8 unk_d[3];
+    u32 m_10;
+};
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllBattle_vtable_000E5B10_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1);
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11(u32 a1);
-    virtual void vf12();
-    virtual void vf13(u32 a1);
 };
 
+// the position the constructor hands to its base, built from the two coordinates
+inline Unk_DllBattle_ScreenPos Unk_DllBattle_MakePos(f32 x, f32 y)
+{
+    Unk_DllBattle_ScreenPos p;
+    p.m_x = x;
+    p.m_y = y;
+    return p;
+}
+
 // module DllBattle; vtable of 9 slots
-// RTTI: btl::app::ActionSelect
-//   base btl::app::IActionSelect at +0x0
-//   base btl::app::BallIcon at +0x100 (Unk_DllBattle_vtable_000E5EAC)
-// secondary vptr at +0x100 (vtable DllBattle:000E5B18, 2 slots)
-class Unk_DllBattle_vtable_000E5B10 {
+class Unk_DllBattle_vtable_000E5B10 : public Unk_iface_btl_app_IActionSelect, public Unk_DllBattle_vtable_000E5EAC {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    //softfp-evidence: the callers move the position in r3 and stack words; DllBattle:00057FA8 loads it with vldmia
+    __softfp Unk_DllBattle_vtable_000E5B10(Unk_main_Heap *heap0, Unk_main_Heap *heap1, f32 x, f32 y, f32 value,
+                                           u32 arg);
+    virtual ~Unk_DllBattle_vtable_000E5B10();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -38,42 +51,18 @@ public:
     virtual void vf6(u32 a1);  // slot 6 (parameters: lower bound from code)
     virtual void vf7(u32 a1, u32 a2);  // slot 7 (parameters: lower bound from code)
     virtual void vf8();  // slot 8
-    u8 unk_4[0x18];
-    u32 m_1c;  // +0x1c, 2 fn
-    Unk_DllBattle_vtable_000E5B10_Poly *m_20;  // +0x20, 2 fn, slots called 0x2c,0x34
-    u8 m_24;  // +0x24, 4 fn
-    u8 unk_25[0xf];
-    u32 m_34;  // +0x34, 1 fn
-    u8 unk_38[0x98];
-    Unk_DllBattle_vtable_000E5B10_Poly *m_d0;  // +0xd0, 1 fn, slots called 0x4
-    f32 m_d4;  // +0xd4, 1 fn
-    f32 m_d8;  // +0xd8, 1 fn
-    f32 m_dc;  // +0xdc, 1 fn
-    f32 m_e0;  // +0xe0, 1 fn
-    f32 m_e4;  // +0xe4, 1 fn
-    f32 m_e8;  // +0xe8, 1 fn
-    f32 m_ec;  // +0xec, 1 fn
-    f32 m_f0;  // +0xf0, 1 fn
-    u32 m_f4;  // +0xf4, 1 fn
-    u32 m_f8;  // +0xf8, 1 fn
-    u8 m_fc;  // +0xfc, 4 fn
-    u8 unk_FD[0x3];
-    u32 m_100;  // +0x100, 1 fn
-    u8 unk_104[0x4];
-    u32 m_108;  // +0x108, 1 fn
-    u8 unk_10C[0x4];
-    void * m_110;  // +0x110, 6 fn
-    u32 m_114;  // +0x114, 1 fn
-    Unk_DllBattle_vtable_000E5B10_Poly *m_118;  // +0x118, 6 fn, slots called 0x4
-    u32 m_11c;  // +0x11c, 4 fn
-    u8 m_120;  // +0x120, 4 fn
-    u8 m_121;  // +0x121, 3 fn
-    u8 m_122;  // +0x122, 3 fn
-    u8 m_123;  // +0x123, 3 fn
-    u8 m_124;  // +0x124, 1 fn
-    u8 unk_125[0x3];
-    void * m_128;  // +0x128, 1 fn
+    u32 m_108;
+    u32 m_10c;
+    Unk_0014D580 *m_110;  // +0x110
+    u32 m_114;
+    Unk_main_Sheet0034CE9C *m_118;  // +0x118
+    Unk_Tiny65_E *m_11c;  // +0x11c
+    u8 m_120;
+    u8 m_121;
+    u8 m_122;
+    u8 m_123;
+    u8 m_124;
+    f32 m_128;  // +0x128
 };
 
-// 32-bit layout: at least 0x12c bytes (highest member seen); allocation sites disagree or are absent
 #endif
