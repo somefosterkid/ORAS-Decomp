@@ -3,16 +3,9 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_000094FC.h"
 
 // Data of the Zukan list screen's setup (DllSangoZukan:0x00010980). Only offsets and widths are the game's.
-
-// a layout pane: the setup walks to the topmost parent and clears the visible bit
-struct Unk_ZukanPane {
-    u8 unk_0[0xc];
-    Unk_ZukanPane *m_parent;  // +0xc
-    u8 unk_10[0xa7];
-    u8 m_flags;  // +0xb7: bit 0 = visible
-};
 
 // text window settings, read from the window, changed and written back (0x4c bytes)
 struct Unk_ZukanWindowParam {
