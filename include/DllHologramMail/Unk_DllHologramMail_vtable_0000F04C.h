@@ -66,13 +66,13 @@ public:
     u32 m_d8;  // +0xD8
     u8 m_dc;  // +0xDC
     u8 m_padDD[0x3];  // +0xDD
-    u32 m_e0;  // +0xE0
-    u32 m_e4;  // +0xE4
+    void* m_e0;  // +0xE0
+    void* m_e4;  // +0xE4
     u8 m_e8;  // +0xE8
     u8 m_padE9[0x3];  // +0xE9
     Unk_DllHologramMail_Deletable* m_ec;  // +0xEC, deleted by the destructor
     void* m_f0;  // +0xF0, allocation freed by the destructor
-    u32 m_f4;  // +0xf4, classgrow: game access sites
+    void* m_f4;  // +0xf4, classgrow: game access sites
     u32 m_f8;  // +0xF8
 };
 
