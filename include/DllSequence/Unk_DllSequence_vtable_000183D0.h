@@ -93,7 +93,8 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u32 m_2c;  // file number of the model, +0x2c, 1 fn
-    u8 unk_30[0x4];
+    u8 m_30;  // +0x30, landlint_m2c owner fold
+    u8 unk_31[0x3];
     u32 m_34;  // +0x34, 1 fn
     Unk_main_0049A658_Model *m_38;  // +0x38, 3 fn, slots called 0x4
     Unk_DllSequence_vtable_000183D0_Poly *m_3c;  // +0x3c, 4 fn, slots called 0x4,0x48,0x104
