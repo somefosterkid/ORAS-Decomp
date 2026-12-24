@@ -8,15 +8,20 @@
 #include "iface/Unk_iface_xy_system_event_SystemEventListener.h"
 
 struct Unk_SecretBaseQRParam;
-struct Unk_Obj80_0035C680;
 struct Unk_SecretBaseQR_Obj18;
-class Unk_main_vtable_005DCC80;
+struct Unk_main_sub_0035E5D8;
 struct Unk_sub_0041DE4C_List;
+struct Unk_Obj80_0035C680;
 class Unk_sub_0041DE4C_Obj;
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllSecretBaseQR_vtable_00005558_Poly {
+// +0x1f4: deleted through slot 6 (destructor at slots 5,6)
+class Unk_main_vtable_005DCC80 {
+public:
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual ~Unk_main_vtable_005DCC80();
 };
 
 struct Unk_SecretBaseQR_Pair {
@@ -35,7 +40,7 @@ struct Unk_SecretBaseQR_Pair {
 class Unk_DllSecretBaseQR_vtable_00005558 : public Unk_main_vtable_005DCCE8, public Unk_iface_print_MsgCallback, public Unk_iface_xy_system_event_SystemEventListener {
 public:
     explicit Unk_DllSecretBaseQR_vtable_00005558(Unk_SecretBaseQRParam *param);  // 0x0000378C
-    virtual u32 OnMessage(s32 message);  // slot 0
+    // print::MsgCallback's one function is overridden at +0x74 only: declaring it here would add a primary slot
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -52,7 +57,7 @@ public:
     u8 m_80;  // +0x80
     u8 unk_81[0x7];
     Unk_Obj80_0035C680 *m_88;  // +0x88
-    u32 m_8c;  // +0x8c
+    Unk_main_sub_0035E5D8 *m_8c;  // +0x8c
     u8 m_90;  // +0x90
     u8 m_91;  // +0x91
     Unk_DllSecretBaseQR_vtable_00005558_Poly *m_94;  // +0x94
