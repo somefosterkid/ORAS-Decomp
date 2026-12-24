@@ -35,7 +35,7 @@ extern "C" const s16 data_DllKawaigari_000D9EE0[16];
 extern "C" const s16 data_DllKawaigari_000D9F20[16];
 extern "C" const s8 data_DllKawaigari_000F79FC[0x230][32][2];
 extern "C" void sub_DllKawaigari_00004C90(Unk_DllKawaigari_ScanImage *img, s32 a, s32 b);
-extern "C" void sub_DllKawaigari_000031BC(Unk_DllKawaigari_ScanImage *img, s32 scale, s32 c);
+extern "C" void sub_DllKawaigari_000031BC(Unk_DllKawaigari_ScanImage *img, s32 scale);
 extern "C" void sub_DllKawaigari_00010B68(const Unk_DllKawaigari_Cascade *cas, Unk_DllKawaigari_ScanImage *img,
                                          Unk_DllKawaigari_FaceHits *out, s32 minLimit);
 #endif
