@@ -7,6 +7,6 @@ struct Unk_00463BA0_Items {
     u32 m_4[100];
     u16 m_194[100];
     u8 unk_25C[0x4];
-    u8 m_260;
+    bool m_260;
 };
 #endif
