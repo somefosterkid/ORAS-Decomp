@@ -382,7 +382,7 @@ u32 f_DllBattle_0004F7EC(Btl_MonCtx* flow);
 // armlink inlined it at every call (src/DllBattle/removed/BtlDefaultFlag.cpp); name is a guess
 bool BtlDefaultFlag();
 bool f_DllBattle_0004F9DC(u32 value);
-void f_DllBattle_0004FBEC(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work, u8 side, u8 effect, Btl_Condition condition, u16 strid);
+void f_DllBattle_0004FBEC(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work, u32, u32, u32, u32);
 u32 f_DllBattle_0004F328(Btl_MonCtx* flow, u8 pokemon, u32 value);
 u32 f_DllBattle_0004F6B4(Btl_MonCtx* flow, u8 pokemon, u32* out);
 u32 f_DllBattle_0001D8D8(Btl_MonCtx* flow, u8 pokemon);
