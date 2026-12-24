@@ -82,6 +82,12 @@ struct Unk_ContestFlagMask {
     bool Any(u32 flags) const { return (flags & m_bits) != 0; }
 };
 
+// The step functions test the pressed buttons against a reference: the game keeps that 0 as a value,
+// so its register is loaded before the case that tests it.
+static inline bool Unk_ContestDiffers(u32 bits, const u32& none) {
+    return bits != none;
+}
+
 struct Unk_ContestStepTask {
     u8 unk_0[4];
     Unk_ContestJudgeOwner* m_4;
