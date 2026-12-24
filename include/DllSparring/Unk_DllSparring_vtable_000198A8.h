@@ -63,7 +63,7 @@ public:
     virtual void vf48(u32 a1);  // slot 48, DllSparring:000170FC (typeinfer: g6t788)
     virtual void vf49();  // slot 49, DllSparring:00016D34 (typeinfer: g6t788)
 
-    void* m_4;
+    s32 m_4;  // state: index into the per-state member function tables
     u32 m_8;
     Unk_DllSparring_Owned* m_owned0C;
 };
