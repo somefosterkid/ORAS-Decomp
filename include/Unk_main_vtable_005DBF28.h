@@ -1,8 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DBF28_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DBF28_H
 
 #include "types.h"
+#include "nw/lyt/Material.h"
+#include "nw/lyt/WindowFrame.h"
+#include "main/TexCoordArray.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DBF28_Poly {
@@ -19,10 +22,16 @@ struct Unk_main_vtable_005DBF28_Poly {
     virtual void vf10(u32 a1, u32 a2, u32 a3);
 };
 
+// the base class (nw::lyt::Pane): only its destructor (code.bin:00323038) is used here
+class Unk_sub_main_00323038 {
+public:
+    virtual ~Unk_sub_main_00323038();  // slots 0,1
+};
+
 // module code.bin; vtable of 35 slots
 // RTTI: nw::lyt::Window
 //   base nw::lyt::Pane at +0x0 (Unk_main_vtable_005DBE20)
-class Unk_main_vtable_005DBF28 {
+class Unk_main_vtable_005DBF28 : public Unk_sub_main_00323038 {
 public:
     virtual ~Unk_main_vtable_005DBF28();  // slots 0,1
     virtual void vf2();  // slot 2
@@ -100,12 +109,10 @@ public:
     f32 m_13c;  // +0x13c, 2 fn
     f32 m_140;  // +0x140, 2 fn
     f32 m_144;  // +0x144, 2 fn
-    u8 unk_148[0x11];
-    u8 m_159;  // +0x159, 1 fn
-    u8 unk_15A[0x2];
-    u32 m_15c;  // +0x15c, 2 fn
-    void * m_160;  // +0x160, 5 fn
-    Unk_main_vtable_005DBF28_Poly *m_164;  // +0x164, 6 fn, slots called 0x0,0x28
+    u8 unk_148[0x10];
+    nw::lyt::TexCoordArray m_158;  // +0x158
+    nw::lyt::WindowFrame * m_160;  // +0x160, the frame parts
+    nw::lyt::Material *m_164;  // +0x164, the content material
     u8 m_168;  // +0x168, 6 fn
     u8 m_169;  // +0x169, 1 fn
 };
