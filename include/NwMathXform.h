@@ -35,14 +35,14 @@ inline Vec4 *QUATRotAxisRad(Vec4 *pOut, const Vec3 *pAxis, f32 rad)
 
 inline Mtx34 *QUATToMTX34(Mtx34 *pOut, const Vec4 *q)
 {
-    pOut->m[0][3] = 0.0f;
-    pOut->m[1][3] = 0.0f;
-    pOut->m[2][3] = 0.0f;
     const f32 qx = q->x;
     const f32 qy = q->y;
     const f32 qz = q->z;
     const f32 qw = q->w;
     f32 s = 2.0f / (qx * qx + qy * qy + qz * qz + qw * qw);
+    pOut->m[0][3] = 0.0f;
+    pOut->m[1][3] = 0.0f;
+    pOut->m[2][3] = 0.0f;
     f32 xs = qx * s;
     f32 ys = qy * s;
     f32 zs = qz * s;
