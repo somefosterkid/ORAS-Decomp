@@ -23,12 +23,6 @@ struct Unk_DllField_Ctx_000E10A8 {
     u32 m_1c;
 };
 
-// the two stack arguments, passed as one value
-struct Unk_DllField_Param_000E10A8 {
-    Unk_DllField_Args_000E10A8 *m_args;
-    u32 m_res;
-};
-
 struct Unk_DllField_Effect_000E10A8 {
     Unk_DllField_Args_000E10A8 *m_args;
     Unk_main_vtable_005DE120 *m_obj;
