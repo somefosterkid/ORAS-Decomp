@@ -102,15 +102,14 @@ public:
     __forceinline bool Allocate(u32 n)
     {
         if (n != 0) {
-            T *data = static_cast<T *>(m_alloc->Alloc(n * sizeof(T)));
-            if (data == 0) {
+            m_data = static_cast<T *>(m_alloc->Alloc(n * sizeof(T)));
+            if (m_data == 0) {
                 m_alloc->Report("MoLive::Allocator: not enough memory to allocate %d bytes !!!\n", n * sizeof(T));
             }
-            m_data = data;
-            if (data == 0) {
-                return false;
+            if (m_data != 0) {
+                m_capacity = n;
             }
-            m_capacity = n;
+            return m_data != 0;
         }
         return true;
     }
