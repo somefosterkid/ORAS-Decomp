@@ -1,40 +1,33 @@
-// layoutunify (g6t833): one object, seen by 6 game functions (parameter cluster of sub_main_00491420); 32-bit layout: at least 0x130 bytes (highest member any user touches)
+// layoutunify (g6t833), typed by g6t3423: one object, seen by 7 game functions (sub_main_00491370, 00491420, 004914E8,
+// 004917EC, 004918FC, 004919D0); a hinged panel in the world: 004917EC builds the placement matrix (scale, turn about
+// Y, translation), 004914E8 the two half matrices, their pivots and outward normals for an opening angle.
 #ifndef INCLUDE_UNK_MAIN_STRUCT_00491370_H
 #define INCLUDE_UNK_MAIN_STRUCT_00491370_H
 
 #include "types.h"
+#include "MathTypes.h"
 
 struct Unk_main_struct_00491370 {
-    u8 m_0;  // +0x0, classgrow: game access sites
+    u8 m_0;  // +0x0, set to 1 by 004918FC, asserted by the others
     u8 unk_1[0x3];
-    f32 m_4;  // +0x4, classgrow: game access sites
-    u32 m_8;  // +0x8, classgrow: game access sites
-    u32 m_c;  // +0xc, classgrow: game access sites
-    u32 m_10;  // +0x10, classgrow: game access sites
-    u32 m_14;  // +0x14, classgrow: game access sites
-    u32 m_18;  // +0x18, classgrow: game access sites
-    u32 m_1c;  // +0x1c, classgrow: game access sites
-    f32 m_20;  // +0x20, classgrow: game access sites
-    f32 m_24;  // +0x24, classgrow: game access sites
-    u8 unk_28[0x78];
-    u32 m_a0;  // +0xa0, classgrow: game access sites
-    u8 unk_A4[0xc];
-    u32 m_b0;  // +0xb0, classgrow: game access sites
-    u8 unk_B4[0xc];
-    u32 m_c0;  // +0xc0, classgrow: game access sites
-    u8 unk_C4[0xc];
-    u32 m_d0;  // +0xd0, classgrow: game access sites
-    u8 unk_D4[0xc];
-    u32 m_e0;  // +0xe0, classgrow: game access sites
-    u8 unk_E4[0xc];
-    u32 m_f0;  // +0xf0, classgrow: game access sites
-    f32 m_f4;  // +0xf4, classgrow: game access sites
-    u8 unk_F8[0xc];
-    f32 m_104;  // +0x104, classgrow: game access sites
-    u8 unk_108[0x20];
-    s8 m_128;
+    f32 m_4;     // +0x4
+    Vec3 m_8;    // +0x8, position (004918FC copies it, 004917EC translates by it)
+    Vec3 m_14;   // +0x14, scale (diagonal of 004917EC's first matrix)
+    f32 m_20;    // +0x20, turn about Y in degrees
+    f32 m_24;    // +0x24, turn about Y in degrees of the hinge (20.0f)
+    Vec3 m_28;   // +0x28, hinge axis (0, 0, 1)
+    Mtx34 m_34;  // +0x34, placement: translate * turn * scale
+    Mtx34 m_64;  // +0x64, hinge turn * m_24 turn
+    Mtx34 m_94;  // +0x94, m_34 * translate(offset)
+    Mtx34 m_c4;  // +0xc4, m_34 * translate(-offset)
+    f32 m_f4;    // +0xf4, opening angle in degrees (0..360)
+    Vec3 m_f8;   // +0xf8
+    Vec3 m_104;  // +0x104
+    Vec3 m_110;  // +0x110
+    Vec3 m_11c;  // +0x11c
+    s8 m_128;    // +0x128, state picked by 00491420
     u8 unk_129[0x3];
-    f32 m_12c;
+    f32 m_12c;   // +0x12c
 };
 
 #endif
