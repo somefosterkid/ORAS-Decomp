@@ -5,8 +5,8 @@
 //! 0x0039B9CC Unk_main_vtable_005DDFFC::sub_0039B9CC
 void Unk_main_vtable_005DDFFC::sub_0039B9CC() {
     u32 kind = 7;
-    m_20 = 0;
-    m_24 = -1;
+    m_20.m_file = 0;
+    m_20.m_index = -1;
     m_28 = 0;
     m_2c = 0;
     m_68 = 0;

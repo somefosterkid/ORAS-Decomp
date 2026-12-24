@@ -15,6 +15,7 @@ _ZN9Unk_Mtx34aSERKS_ = code.bin:0x001452B4
 __aeabi_memcpy4 = code.bin:0x00145334
 sub_00145334 = code.bin:0x00145334
 _ZN23Unk_main_005DBDFC_Sub3012sub_00149EFCEjP24Unk_main_005DBDFC_Handle = code.bin:0x00149EFC
+_ZN16Unk_sub_00137D54D1Ev = code.bin:0x0014CBCC
 _Z12sub_0014E380v = code.bin:0x0014E380
 _Z12sub_0014E390v = code.bin:0x0014E390
 sub_0014EA9C = code.bin:0x0014EA9C

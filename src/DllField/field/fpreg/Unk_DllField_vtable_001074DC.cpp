@@ -18,7 +18,8 @@ Unk_main_vtable_005E118C* Unk_DllField_vtable_001074DC::vf5()
 //! DllField:0x000D8F50 Unk_DllField_vtable_001074DC::vf15
 int Unk_DllField_vtable_001074DC::vf15(F32Blocks* out)
 {
-    out->a = m_block84;
-    out->b = m_blockA4;
+    const F32Blocks *blocks = reinterpret_cast<const F32Blocks *>(&m_84);
+    out->a = blocks->a;
+    out->b = blocks->b;
     return 1;
 }
