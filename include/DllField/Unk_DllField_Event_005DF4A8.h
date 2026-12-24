@@ -49,6 +49,8 @@ public:
 struct Unk_DllField_World_0005AA68 {
     void *m_00[6];
     void *m_18;
+    void *m_1c[11];
+    void *m_48;
 };
 
 struct Unk_DllField_System_0005AA68 {
