@@ -62,9 +62,17 @@ public:
     FieldMgrAA0* GetAA0() const;
 };
 
+// read through FieldMgr48::m_60 (DllField 00054C4C): the event manager of the player events
+struct FieldMgr60 {
+    u8 m_00[0x18];
+    void* m_18;
+};
+
 class FieldMgr48 {
 public:
-    u8 m_unk00[0x100];
+    u8 m_unk00[0x60];
+    FieldMgr60* m_60;
+    u8 m_unk64[0x100 - 0x64];
     FieldMgr100* m_100;
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp);
     // "mov r0, rX; ldr r0, [r0, #0x100]; ldr r0, [r0, #0xaa0]" is Get100()->GetAA0()
