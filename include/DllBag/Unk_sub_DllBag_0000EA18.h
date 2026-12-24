@@ -24,22 +24,28 @@ struct Unk_sub_DllBag_0000EA18_Work {
 };
 struct Unk_sub_DllBag_0000EA18_Flag {
     u8 m_0;
+    u8 unk_1[0x2b];
+    void *m_2c;
 };
 struct Unk_sub_DllBag_0000EA18_Env {
     Unk_sub_DllBag_0000EA18_Flag *m_0;
     u8 unk_4[0x8];
     void *m_c;
+    u8 unk_10[0x2c];
+    s32 m_3c;
+    s32 m_40;
+    s32 m_44;
+    u8 *m_48;
+    s32 m_4c;
 };
 struct Unk_sub_DllBag_0000EA18_HeapRef {
     void *m_0;
     void *m_4;
 };
 struct Unk_sub_DllBag_0000EA18_Arg0 {
-    u8 unk_0[0x8];
+    u8 unk_0[0x4];
+    void *m_4;
     Unk_sub_DllBag_0000EA18_Env m_8;
-    u8 unk_18[0x2c];
-    s32 m_44;
-    u8 unk_48[0x10];
     Unk_sub_DllBag_0000EA18_Work *m_58;
     Unk_sub_DllBag_0000EA18_HeapRef m_5c;
 };

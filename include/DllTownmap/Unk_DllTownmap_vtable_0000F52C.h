@@ -11,10 +11,7 @@
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F518.h"
 #include "main/Unk_main_PlainOwners.h"
 
-// what +0x94 owns: finalized by sub_00347608, then deleted through slot 1
-struct Unk_DllTownmap_vtable_0000F52C_View94 {
-    virtual ~Unk_DllTownmap_vtable_0000F52C_View94();  // slots 0,1
-};
+#include "DllTownmap/Unk_DllTownmap_View94.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F52C_Poly {
