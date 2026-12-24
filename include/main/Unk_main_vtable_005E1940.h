@@ -200,6 +200,7 @@ extern "C" const s32 data_005F4180[];
 
 class Unk_main_vtable_005E1940 : public Unk_Base00494C08 {
 public:
+    void sub_00496C78();
     void sub_00496AF4(const Unk_main_005E1940_Arg* b, u32 c, const Unk_main_005E1940_Source* src);   // slot 2
     void sub_00497B38(u32 flag);   // slot 15
     void sub_00496ED0(const void* data);   // slot 7

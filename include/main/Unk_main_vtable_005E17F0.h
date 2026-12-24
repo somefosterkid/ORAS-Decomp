@@ -37,6 +37,7 @@ struct Unk_main_005E17F0_Slot {
 
 class Unk_main_vtable_005E17F0 : public Unk_Base00494C08 {
 public:
+    void sub_004931F0();
     void sub_00493448(const void* data);   // slot 7
     bool sub_00493AB8(const void* data);   // slot 8
 
