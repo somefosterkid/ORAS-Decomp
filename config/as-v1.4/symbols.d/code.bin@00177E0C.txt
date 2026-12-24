@@ -7,4 +7,6 @@ _Z12sub_00184910j = code.bin:0x00184910
 _ZN31Unk_main_vtable_005D7688_MemberD1Ev = code.bin:0x00185E1C
 _ZN21Unk_main_Member18627CD1Ev = code.bin:0x0018627C
 _ZN24Unk_main_vtable_005DA894C1ERKS_ = code.bin:0x0018BEE4
+_ZN23Unk_sub_0019C2C8_RecordC1EiP20Unk_sub_003D3C3C_Map = code.bin:0x0019C2C8
+_ZN23Unk_sub_0019C2E8_RecordC1EiP20Unk_sub_003D3C3C_Map = code.bin:0x0019C2E8
 _Z12sub_0019C360P22Unk_sub_003D2D78_Owner = code.bin:0x0019C360

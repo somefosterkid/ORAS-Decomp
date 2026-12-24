@@ -18,9 +18,11 @@ struct Unk_sub_003D2D78_Owner {
 
 u8 *sub_0019C360(Unk_sub_003D2D78_Owner *a0);
 
-// The record found by sub_0019C3D0 (only +0x18 is read).
+// The record found by sub_0019C3D0 (+0x10 is compared with 0x2009, 0x200B, 0x200C and 0x2034 in sub_003D34CC).
 struct Unk_sub_0019C3D0_Entry {
-    u8 pad_0[0x18];
+    u8 pad_0[0x10];
+    u16 m_10;
+    u8 pad_12[0x18 - 0x12];
     u16 m_18;
 };
 
