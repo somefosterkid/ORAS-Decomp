@@ -23,12 +23,22 @@ public:
     virtual void Calc(Mtx34 *out, const Mtx34 *base, const Vec3 *pos);  // +0xc
 };
 
+// what Unk_ProjCalc_00315FBC vf4 returns; flag 0x20000000 marks the kind with the four floats
+struct Unk_ProjParams_00315B5C {
+    u32 m_flags;
+    f32 m_4;
+    f32 m_8;
+    f32 m_c;
+    f32 m_10;
+};
+
 class Unk_ProjCalc_00315FBC {
 public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void Calc(Mtx44 *out, Mtx34 *extra);  // +0xc
+    virtual Unk_ProjParams_00315B5C *GetParams();  // +0x10
 };
 
 struct Unk_Obj_00315FBC {
