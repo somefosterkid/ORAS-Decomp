@@ -7,6 +7,7 @@
 #include "field/mmodel/DrawCodeBase.h"
 
 #include "Vec3.h"
+#include "MathTypes.h"
 
 // lane A's name for the model's 3-float vectors; g6t978: the same type as Vec3, so the vectors copy into the
 // Vec3 locals the math helpers take (0x004E13D8 copies vec_1c / vec_864 with ldm/stm)
@@ -45,6 +46,12 @@ struct Unk_MoveModel_Target8A0 {
     s32 m_7c;                    // +0x7C
 };
 
+namespace field { namespace mmodel { class MoveModelBase; } }
+
+// what GetPos below calls (the same declarations as in proto/sub_003EF460.h and proto/sub_00195BC0.h)
+void sub_003EF460(field::mmodel::MoveModelBase *model, Mtx33f *out);
+void sub_00195BC0(Vec3 *out, const Mtx33f *m, const Vec3 *v);
+
 namespace field { namespace mmodel {
 
 // the game's classes (type_info 0x005C443C, vtable 0x005DF550). fields +0x04..+0x8B3 are
@@ -62,13 +69,13 @@ public:
     u16 unk_16;                  // +0x16
     u16 unk_18;                  // +0x18
     u16 unk_1a;                  // +0x1A
-    Unk_Vec3f vec_1c;            // +0x1C: 3-float vector (0x004DBFB8 / 0x003F1560)
+    Unk_Vec3f vec_1c;            // +0x1C: position; turned by the model rotation when unk_e8 == 1 (GetPos)
     Unk_Vec3f vec_28;            // +0x28: 3-float vector (zeroed in 0x0012C578)
     Unk_Vec3f vec_34;            // +0x34: 3-float vector copy target (0x003F1560)
     Unk_Vec3f vec_40;            // +0x40: 3-float vector copy target (0x003F15D4 / 0x003F1818)
     u8 pad_4c[0x0C];             // +0x4C..+0x57
     u8 unk_58;                   // +0x58: written by 0x003F1C20
-    u8 unk_59;                   // +0x59: callback table index (<0x17) in 0x003F1C20
+    u8 unk_59;                   // +0x59: callback table index (<0x17) in 0x003F1C20; picks the top speed in 0x004E1090 (9, 13, 11..14)
     u8 pad_5a[0xA];              // +0x5A..+0x63
     Unk_MoveModel_Probe sub_64;  // +0x64..+0x8F (written by 0x003F8E7C)
     Unk_MoveModel_Probe sub_90;  // +0x90..+0xBB (used in 0x003F1C54)
@@ -98,7 +105,7 @@ public:
     u8 pad_153[0x6F9];           // +0x153..+0x84B (includes 4x0x1B4 subarray at +0x154)
     Unk_Vec3f vec_84c;           // +0x84C: 3-float vector (0x003F16E8)
     Unk_Vec3f vec_858;           // +0x858: 3-float vector (0x003F16E8)
-    Unk_Vec3f vec_864;           // +0x864: 3-float vector (0x003F1A3C)
+    Unk_Vec3f vec_864;           // +0x864: velocity: its length is the current speed (0x004E1090, 0x004E1C64, 0x004E24FC, 0x004E2D20)
     Unk_Vec3f vec_870;           // +0x870: 3-float vector (0x003F19C4)
     f32 f_87c;                   // +0x87C: float (0x003F16E8)
     f32 f_880;                   // +0x880: float (0x003F16E8)
@@ -106,7 +113,7 @@ public:
     u8 drawCode_887;             // +0x887: DrawCodeBase table index (< 7, name is a guess)
     s32 unk_888;                 // +0x888
     s32 unk_88c;                 // +0x88C
-    s8 unk_890;                  // +0x890: bytes read in 0x004DE818
+    s8 unk_890;                  // +0x890..+0x892: signed x, y, z offset added to the floor offset (0x004DE818)
     s8 unk_891;                  // +0x891
     s8 unk_892;                  // +0x892
     u8 unk_893;                  // +0x893
@@ -116,6 +123,19 @@ public:
     Unk_MoveModel_Target8A0* ptr_8a0; // +0x8A0: used in 0x003EF460 (+0x7C)
     u8* ptr_8a4;                 // +0x8A4: cleared in 0x0012C578 / 0x004E3BBC
     Unk_Vec3f vec_8a8;           // +0x8A8: override position (x == the 0x005A573C sentinel: unset), 0x003F40AC
+
+    // the position with the model rotation applied; inlined with its null check in 0x004DD47C, 0x004DE818,
+    // 0x004E065C, 0x004E1090, 0x004E1C64 and 0x004E24FC (self in r0, out in ip and a saved register)
+    __forceinline void GetPos(Vec3 *out) {
+        if (out) {
+            *out = vec_1c;
+            if (unk_e8 == 1) {
+                Mtx33f mtx;
+                sub_003EF460(this, &mtx);
+                sub_00195BC0(out, &mtx, out);
+            }
+        }
+    }
 };
 
 // type_info 0x005C4448, vtable 0x005DF560. size 0xAB0: fields from +0x8B4 are written by
