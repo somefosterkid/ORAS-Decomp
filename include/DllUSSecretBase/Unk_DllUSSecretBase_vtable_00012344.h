@@ -7,6 +7,7 @@
 struct Unk_DllUSSecretBase_vtable_00012FA4_44;
 struct SBField;
 struct SBSpawn;
+struct SBGroundHit;
 struct SBSoundHandle;
 class Unk_SBPartAnim;
 struct Unk_SBModelSystem;
@@ -42,8 +43,8 @@ public:
     virtual void vf9(u32 a1, u32 a2);  // slot 9 (parameters: lower bound from code)
     virtual void vf10(u32 a1);  // slot 10 (parameters: lower bound from code)
     virtual void vf11(u32 a1);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1, u32 a2, u32 a3);  // slot 12 (parameters: lower bound from code)
-    virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13
+    virtual s32 vf12(Vec3 *pos, s32 x, s32 z, SBGroundHit *hit);  // slot 12: ground at a point (0000FC88)
+    virtual s32 vf13(Vec3 *pos, s32 x, s32 z, f32 *pHeight, Vec3 *pNormal);  // slot 13: height and normal (0000F338, 0000FDE8)
     virtual void vf14();  // slot 14
     virtual void vf15(SBField **a1, u32 a2);  // slot 15
     virtual void vf16(const SBSpawn *a1);  // slot 16

@@ -2,6 +2,7 @@
 #define DLLUSSECRETBASE_SECRETBASEEVENT_H
 
 #include "types.h"
+#include "DllUSSecretBase/SBGroundHit.h"
 #include "Vec3.h"
 #include "DllField/FieldA6b.h"
 #include "DllField/Unk_DllField_Placement_00003028.h"
@@ -93,13 +94,6 @@ struct SBFloor {
     SBHeightWork *m_24;
     u32 m_28;
     SBCursor *m_2C;
-};
-
-// the ground query result (element size and count from the array constructor call)
-struct SBGroundHit {
-    u8 unk_0[0x10];
-    f32 m_10;
-    u32 m_14;
 };
 
 struct SBSaveBlock {
