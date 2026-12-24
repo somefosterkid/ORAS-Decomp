@@ -23,7 +23,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound from code)
     u32 m_2c;  // +0x2c, 1 fn
-    f32 m_30;  // +0x30, 2 fn  // fieldinfer: was u32, 1 fn (asm)
+    s32 m_30;  // +0x30: 0..127, slot 9 converts it (g6t3056)
     f32 m_34;  // +0x34, 2 fn
     f32 m_38;  // +0x38, 2 fn
 };
