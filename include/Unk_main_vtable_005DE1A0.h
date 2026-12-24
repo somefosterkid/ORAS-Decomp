@@ -21,7 +21,7 @@ public:
     nw::os::IAllocator *m_Allocator;  // +0x4
 };
 
-typedef float (*Unk_main_TweenFn)(void *ctx, float a, float b, float t);
+typedef float (*Unk_main_TweenFn)(float a, float b, float t, void *ctx);   // nw::anim play policy
 
 // the object the owner is cast to (a value tweened between two ends by a callback)
 class Unk_main_Tween : public Unk_main_Owner {
