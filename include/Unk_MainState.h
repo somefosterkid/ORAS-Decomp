@@ -29,7 +29,27 @@ void sub_003A518C(void *obj, u32 slot, u32 a, u32 b, float f);
 void sub_003A5080(void *obj, u32 slot, float f);
 extern "C" u32 data_0058E014[14];
 
-struct Unk_MainScene { u8 m_00[8]; u32 m_08; u32 m_0c; float m_10; u32 m_14; float m_18; };
+struct Unk_MainSceneSlot { s32 m_00; float m_04; };
+struct Unk_MainScene
+{
+    u8 m_00[4];
+    s32 m_04;
+    u32 m_08;
+    union
+    {
+        struct { u32 m_0c; float m_10; u32 m_14; float m_18; };
+        Unk_MainSceneSlot m_slots[2];
+    };
+    void Reset()
+    {
+        for (u32 i = 0; i < 2; i++) {
+            m_slots[i].m_00 = -1;
+            m_slots[i].m_04 = 1.0f;
+        }
+        m_04 = 0;
+        m_08 = 0;
+    }
+};
 
 // a list of 0x9C byte entries with the current index; names are guesses
 struct Unk_MainEntry { u8 m_00[0x10]; u32 m_slot; u8 m_14[0x88]; };

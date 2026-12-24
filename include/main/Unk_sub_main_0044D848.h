@@ -33,7 +33,8 @@ struct Unk_sub_main_0044D848_Table {
     }
 };
 
-struct Unk_sub_main_0044D848_Owner;
+namespace gfl { namespace snd { struct SoundSystem; } }
+typedef gfl::snd::SoundSystem Unk_sub_main_0044D848_Owner;
 
 struct Unk_sub_main_0044D848_Obj {
     u8 m_0;
