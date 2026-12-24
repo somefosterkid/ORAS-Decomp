@@ -17,7 +17,9 @@ class Unk_DllField_this_000D634C;
 class Unk_DllField_vtable_0010A8CC;
 class Unk_DllField_vtable_0010A910;
 
+struct FieldAnimTarget;
 class Unk_main_vtable_005DE89C;
+class Unk_main_vtable_005DE3BC;
 struct Unk_main_00407A74;
 
 // what FM_Base +0x8 points to
@@ -44,18 +46,18 @@ public:
     u8 unk_1C[0x7c];
     u32 m_98;  // fieldinfer: +0x98, 40 fn (asm)
     u8 unk_9C[0x4];
-    f32 m_a0;  // fieldinfer: +0xa0, 10 fn (asm)
+    FieldAnimTarget *m_a0;  // +0xa0, layout 1 (0x00001300, 0x000016F0, 0x00001260)
     u8 unk_A4[0x4];
-    u32 m_a8;  // fieldinfer: +0xa8, 2 fn (asm)
+    FieldAnimTarget *m_a8;  // +0xa8, layout 2 (0x000A82B4)
     u8 unk_AC[0x4];
     u32 m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
     u8 unk_B4[0xc];
     Unk_DllField_vtable_0010A998_Poly *m_c0;  // +0xc0, 4 fn, slots called 0x4
-    f32 m_c4;  // fieldinfer: +0xc4, 4 fn (asm)
+    void *m_c4;  // +0xc4, message data (0x000002B8 in 0x000A82B4)
     u32 m_c8;  // fieldinfer: +0xc8, 2 fn (asm)
     u8 unk_CC[0x4];
-    f32 m_d0;  // fieldinfer: +0xd0, 11 fn (asm)
-    void *m_d4;  // +0xd4, third argument of the constructor
+    void *m_d0;  // +0xd0, the word set (0x00002BE0, 0x00003E18 in 0x000AA880)
+    Unk_main_vtable_005DE3BC *m_d4;  // +0xd4, third argument of the constructor, text buffer to expand into (0x000AA880)
     u8 unk_D8[0x4];
 };
 

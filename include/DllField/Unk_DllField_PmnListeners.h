@@ -9,7 +9,7 @@ struct Unk_DllField_PMN_UiListener {
     virtual void onUi();
 };
 struct Unk_DllField_PMN_UiRequest {
-    virtual void onRequest();
+    virtual void onRequest(u32 request);
 };
 struct Unk_DllField_TvNaviListener {
     virtual void onTvNavi();
