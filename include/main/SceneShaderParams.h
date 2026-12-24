@@ -173,7 +173,7 @@ struct FragmentLightParam {
         m_SpotDirectionXY = ToFixed13(-v.x) | ToFixed13(-v.y) << 16;
         m_SpotDirectionZ = ToFixed13(-v.z);
     }
-    void SetAttenuation(f32 start, f32 end) {
+    void SetAttenuation(const f32 &start, const f32 &end) {
         f32 scale = 1.0f / (end - start);
         f32 bias = -(start * scale);
         m_AttenuationScale = ToFloat20(scale);

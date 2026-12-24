@@ -11,6 +11,7 @@
 #include "DllTownmap/Unk_DllTownmap_View94.h"
 #include "main/Unk_main_PlainOwners.h"
 
+struct Unk_DllTownmap_vtable_0000F2E0_Poly;
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F340_Poly {
     virtual ~Unk_DllTownmap_vtable_0000F340_Poly();  // slots 0,1
@@ -69,7 +70,7 @@ public:
     virtual void input6();  // slot 17
     Unk_DllTownmap_vtable_0000F150 *callBack() { return this; }
     void * m_80;  // +0x80, 2 fn
-    Unk_DllTownmap_vtable_0000F340_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
+    Unk_DllTownmap_vtable_0000F2E0_Poly *m_84;  // +0x84, the open sub view (vf7: busy)
     Unk_DllTownmap_view_00005394_HeapOwner *m_88;  // +0x88
     u32 m_8c;  // +0x8c, 1 fn
     u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
@@ -93,7 +94,7 @@ public:
     u16 m_59a;  // +0x59a, 2 fn
     s16 m_59c;  // +0x59c, 2 fn
     u8 unk_59E[0xa];
-    Unk_DllTownmap_vtable_0000F340_Poly *m_5a8;  // +0x5a8, 1 fn, slots called 0x0
+    Unk_DllTownmap_SpotListener *m_5a8;  // +0x5a8, told the entry chosen
     Unk_DllTownmap_SpotListener *m_5ac;  // +0x5ac, 2 fn
     Unk_DllTownmap_vtable_0000F340_Poly *m_5b0;  // +0x5b0, 3 fn, slots called 0x4
 };

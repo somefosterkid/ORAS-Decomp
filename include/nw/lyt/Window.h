@@ -2,6 +2,7 @@
 #define NW_LYT_WINDOW_H
 
 #include "types.h"
+#include "nw/lyt/Material.h"
 #include "nw/lyt/PaneConstruct.h"
 #include "nw/lyt/ResBlockSet.h"
 #include "nw/lyt/WindowFrame.h"
@@ -11,7 +12,6 @@
 namespace nw {
 namespace lyt {
 
-struct Material;
 
 struct InflationLRTB {
     f32 l, r, t, b;
@@ -28,12 +28,6 @@ struct ColorBits {
     u32 a : 8;
     ColorBits() {}
     ColorBits(u8 r_, u8 g_, u8 b_, u8 a_) { r = r_; g = g_; b = b_; a = a_; }
-};
-
-// Its default constructor is the folded one at 0x002E7000.
-struct VertexColor {
-    VertexColor();
-    ColorBits m_bits;
 };
 
 namespace res {
@@ -65,7 +59,7 @@ struct MaterialList {
 }  // namespace res
 
 struct WindowContent {
-    VertexColor vtxColors[4];
+    MaterialColor vtxColors[4];
     TexCoordArray texCoords;
 };
 
@@ -74,6 +68,8 @@ public:
     Window(const res::Window* block, const ResBlockSet& blockSet, bool shallowName);
     virtual void Slot00();
 
+    u8 m_d4;                    // +0xD4, 0x00326BE8 clears it
+    u8 m_unkD5[0x63];
     InflationLRTB m_inflation;  // +0x138
     WindowContent m_content;    // +0x148
     WindowFrame* m_frames;      // +0x160

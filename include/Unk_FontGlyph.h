@@ -35,7 +35,8 @@ struct Unk_FontTextureGlyph {
 };
 
 struct Unk_FontInfo {
-    u32 m_0;
+    u16 m_0;
+    u16 m_2;    // glyph used for characters the font lacks
     Unk_FontCharWidths m_4;   // default widths
     u8 m_7;
     Unk_FontTextureGlyph* m_8;
