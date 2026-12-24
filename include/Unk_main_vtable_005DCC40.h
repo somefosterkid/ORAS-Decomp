@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DCC40_H
 
 #include "types.h"
+#include "proto/sub_002FFAAC.h"
 
 // RTTI: app::ui::UIResponder (base app::tool::ButtonManager::IButtonCallback at +0x0, never constructed on its own).
 // 0x34 bytes: the constructor inlined in UIView's (code.bin:0x0033E184) writes +0x4..+0x31 before UIView's vptr store.
@@ -50,6 +51,7 @@ public:
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
     virtual ~Unk_main_vtable_005DCC40();  // slots 5,6
+    static void operator delete(void *p) { sub_002FFAAC(p); }
     virtual bool vf7();  // slot 7
     void* m_4;
     Unk_main_vtable_005DCC40_List m_8;
