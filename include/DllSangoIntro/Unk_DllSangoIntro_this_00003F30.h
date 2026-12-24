@@ -8,9 +8,12 @@
 
 // a layout pane as handed out by sub_DllSangoIntro_00000438 (only the touched field; bit 0 of m_B7 looks like "visible")
 struct Unk_DllSangoIntro_Pane {
-    u8 unk_0[0xb7];
+    u8 unk_0[0xb4];
+    u8 m_B4;
+    u8 unk_b5[2];
     u8 m_B7;
     void SetVisible() { m_B7 = (u8)((m_B7 & 0xFE) | 1); }
+    void SetShown(bool shown) { m_B7 = (u8)((m_B7 & 0xFE) | shown); }
 };
 
 extern "C" {
@@ -25,7 +28,9 @@ public:
     u8 unk_0[0x20];
     s32 m_20;
     s32 m_24;
-    u8 unk_28[0x4c];
+    u8 unk_28[0x1c];
+    s32 m_44;
+    u8 unk_48[0x2c];
     Unk_DllBattle_Obj8 *m_74;
 
     void SetState(s32 state, s32 step) {
