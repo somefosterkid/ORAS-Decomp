@@ -5,6 +5,7 @@
 #include "Unk_BitFlag.h"
 #include "proj/motion/TerrainInterface.h"
 #include "field/mmodel/DrawCodeBase.h"
+#include "field/mmodel/MoveCodeBase.h"
 
 #include "Vec3.h"
 
@@ -35,9 +36,18 @@ struct Unk_MoveModel_Probe {
 
 // the object behind MoveModelBase::ptr_8a0: +0x7C is the id its queries take (0x003EF460 / 0x003F23D4)
 struct Unk_GameDataRef3F0E34;
+struct Unk_main_003F8154_Part;   // the effect owner DllField fills in at +0x36C0 (freed by sub_main_0019C708)
 struct Unk_MoveModel_Owner8B4 {
     u8 unk_0[4];
     Unk_GameDataRef3F0E34* m_4;  // +0x04
+    u8 unk_8[0x36B8];
+    Unk_main_003F8154_Part* m_36c0;  // +0x36C0: asked for a running effect by id and model (0x003FA74C)
+};
+
+// the object behind MoveModel::ptr_8b8: its +0x2C goes to the action command setup (0x003F86C0)
+struct Unk_MoveModel_Link8B8 {
+    u8 unk_0[0x2C];
+    s32 m_2c;                    // +0x2C
 };
 
 struct Unk_MoveModel_Target8A0 {
@@ -124,8 +134,14 @@ class MoveModel : public MoveModelBase {
 public:
     virtual f32 vf1();           // 0x004E4194
     Unk_MoveModel_Owner8B4* ptr_8b4;  // +0x8B4: leads to the game data (0x003F8E7C)
-    u8 pad_8b8[0xB4];            // +0x8B8..+0x96B
-    u8 sub_96c[0xAC];            // +0x96C..+0xA17 (Unk_DrawWork passed to iface_a18 vtable slots)
+    Unk_MoveModel_Link8B8* ptr_8b8;   // +0x8B8: read in 0x003F86C0
+    void* ptr_8bc;               // +0x8BC
+    MoveCodeWork moveWork_8c0;   // +0x8C0..+0x8DB: state of moveCode_a10 (0x003F86C0)
+    EvTypeWork evWork_8dc;       // +0x8DC..+0x8FB: state of evType_a14 (0x003F86C0)
+    u8 sub_8fc[0x70];            // +0x8FC..+0x96B: set up by sub_main_0019C748, handed to both work inits (0x003F86C0)
+    u8 sub_96c[0xA4];            // +0x96C..+0xA0F (Unk_DrawWork passed to iface_a18 vtable slots)
+    MoveCodeBase* moveCode_a10;  // +0xA10: looked up by unk_12 (0x003F86C0)
+    EvTypeBase* evType_a14;      // +0xA14: looked up by unk_14 (0x003F86C0)
     DrawCodeBase* iface_a18;     // +0xA18: borrowed field::mmodel::DrawCodeBase* (DllField .bss+0x87C)
     u8 pad_a1c[0x94];            // +0xA1C..+0xAAF (includes 4x0x20 subarray at +0xA30)
 };
