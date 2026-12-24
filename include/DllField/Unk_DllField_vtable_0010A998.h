@@ -7,8 +7,7 @@ struct Unk_DllField_vtable_0010A998_4;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A998_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2, u32 a3);
+    virtual ~Unk_DllField_vtable_0010A998_Poly();
 };
 
 class Unk_DllField_flow_00072EE4_A0;
@@ -17,19 +16,10 @@ class Unk_DllField_vtable_0010A8CC;
 
 class Unk_main_vtable_005DE89C;
 
-// module DllField; vtable of 6 slots
-// RTTI: ...::FM_Pmn
-//   base ...::FM_Base at +0x0 (Unk_DllField_vtable_0010B06C)
-//   base ...::PMN_UiListener at +0xdc
-//   base ...::PMN_UiRequest at +0xe0
-//   base ...::TvNaviListener at +0xe4
-// secondary vptr at +0xdc (vtable DllField:0010A9A0, 1 slots)
-// secondary vptr at +0xe0 (vtable DllField:0010A9AC, 1 slots)
-// secondary vptr at +0xe4 (vtable DllField:0010A9B8, 1 slots)
-class Unk_DllField_vtable_0010A998 {
+// ...::FM_Base, the first base (+0x0 .. +0xdc); its destructor does nothing
+class Unk_DllField_vtable_0010A998_Base {
 public:
-    Unk_DllField_vtable_0010A998(u32 a1, u32 a2);  // ctor DllField:000B0B9C
-    virtual ~Unk_DllField_vtable_0010A998();  // slots 0,1
+    virtual ~Unk_DllField_vtable_0010A998_Base() {}  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u32 a1);  // slot 4 (parameters: lower bound from code)
@@ -56,9 +46,33 @@ public:
     f32 m_d0;  // fieldinfer: +0xd0, 11 fn (asm)
     u32 m_d4;  // fieldinfer: +0xd4, 2 fn (asm)
     u8 unk_D8[0x4];
-    void *m_dc;  // +0xdc, 2 fn  // fieldinfer: was u32, 3 fn (asm)
-    u32 m_e0;  // +0xe0, 2 fn
-    f32 m_e4;  // +0xe4, 2 fn  // fieldinfer: was u32, 4 fn (asm)
+};
+
+// the three listener interfaces (RTTI names; one slot each)
+struct Unk_DllField_PMN_UiListener {
+    virtual void onUi();
+};
+struct Unk_DllField_PMN_UiRequest {
+    virtual void onRequest();
+};
+struct Unk_DllField_TvNaviListener {
+    virtual void onTvNavi();
+};
+
+// module DllField; vtable of 6 slots
+// RTTI: ...::FM_Pmn
+//   base ...::FM_Base at +0x0 (Unk_DllField_vtable_0010B06C)
+//   base ...::PMN_UiListener at +0xdc
+//   base ...::PMN_UiRequest at +0xe0
+//   base ...::TvNaviListener at +0xe4
+// secondary vptr at +0xdc (vtable DllField:0010A9A0, 1 slots)
+// secondary vptr at +0xe0 (vtable DllField:0010A9AC, 1 slots)
+// secondary vptr at +0xe4 (vtable DllField:0010A9B8, 1 slots)
+class Unk_DllField_vtable_0010A998 : public Unk_DllField_vtable_0010A998_Base, public Unk_DllField_PMN_UiListener,
+                                     public Unk_DllField_PMN_UiRequest, public Unk_DllField_TvNaviListener {
+public:
+    Unk_DllField_vtable_0010A998(u32 a1, u32 a2);  // ctor DllField:000B0B9C
+    virtual ~Unk_DllField_vtable_0010A998();  // slots 0,1
     void *m_e8;  // fieldinfer: +0xe8, 6 fn (asm)
     void *m_ec;  // fieldinfer: +0xec, 9 fn (asm)
     u16 m_f0;  // +0xf0, classgrow: game access sites

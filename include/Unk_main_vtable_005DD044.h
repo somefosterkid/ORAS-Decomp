@@ -1,9 +1,11 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DD044_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DD044_H
 
 #include "types.h"
-
+#include "proto/sub_002FFAAC.h"
+#include "proto/sub_00139DA4.h"
+extern "C" void sub_main_00174A14(void *);
 
 // module code.bin; vtable of 2 slots
 // RTTI: app::tool::LytTexData
@@ -11,9 +13,10 @@ class Unk_main_vtable_005DD044 {
 public:
     Unk_main_vtable_005DD044(u32 a1, u32 a2);  // ctor code.bin:00354D94
     virtual ~Unk_main_vtable_005DD044();  // slots 0,1
-    u32 m_4;  // +0x4, 3 fn
-    u32 m_8;  // +0x8, 1 fn
-    u8 unk_C[0x10];
+    static void operator delete(void *p) { sub_002FFAAC(p); }
+    u8 m_4;  // +0x4, 3 fn
+    u8 unk_5[3];
+    u8 m_8[0x14];  // +0x8, released by sub_00174A14 while m_1c is 1
     u8 m_1c;  // +0x1c, 2 fn
     u8 unk_1D[0x3];
     void * m_20;  // +0x20, 2 fn
