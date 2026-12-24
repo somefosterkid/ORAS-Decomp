@@ -2,11 +2,19 @@
 #define UNK_COLLDATA_H
 
 #include "types.h"
+#include "Vec3.h"
 
 // Chunked collision-tree file read by sub_main_0048667C ('coll' chunks, 'term' ends the list). Names are guesses.
 struct Unk_CollBox {
-    f32 min[3];
-    f32 max[3];
+    Vec3 min;
+    Vec3 max;
+    // the first five floats are loaded before the stores
+    Unk_CollBox &operator=(const Unk_CollBox &o)
+    {
+        f32 a = o.min.x; f32 b = o.min.y; f32 c = o.min.z; f32 d = o.max.x; f32 e = o.max.y;
+        min.x = a; min.y = b; min.z = c; max.x = d; max.y = e; max.z = o.max.z;
+        return *this;
+    }
 };
 
 struct Unk_CollLeaf {
