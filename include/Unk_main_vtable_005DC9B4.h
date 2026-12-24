@@ -14,4 +14,9 @@ public:
     f32 m_PreviousFrame;   // +0x08
 };
 
+// opt-in with the controller's inline destructor (code.bin 0x002FDFAC stores no AnimFrame vptr)
+#ifdef UNK_MAIN_005DC980_INLINE_DTOR
+inline Unk_main_vtable_005DC9B4::~Unk_main_vtable_005DC9B4() {}
+#endif
+
 #endif
