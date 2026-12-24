@@ -7,6 +7,7 @@
 #include "RemovedCall.h"
 #include "iface/Unk_iface_field_EventShopBuyCall_IState.h"
 #include "main/Unk_main_ShopItemList.h"
+#include "Unk_main_vtable_005DD490.h"
 struct Unk_main_vtable_005DF24C_Poly_1C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -71,12 +72,7 @@ public:
     u8 unk_251[0x3];
     void * m_254;  // +0x254, 1 fn
     void * m_258;  // +0x258, 1 fn
-    u8 unk_25C[0x4];
-    Unk_main_Heap *m_260;  // +0x260, the heap of the states (operator new)
-    u32 m_264;  // +0x264, 1 fn
-    u8 unk_268[0x4];
-    u32 m_26c;  // +0x26c, classgrow: game access sites
-    u8 unk_270[0x4];
+    Unk_main_vtable_005DD490 m_25c;  // +0x25c, the heaps; field_4 (+0x260) is the heap of the states
     Unk_main_vtable_005DF24C_Poly *m_274;  // +0x274, 2 fn, slots called 0x4
     void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
     u8 unk_27C[0x10];

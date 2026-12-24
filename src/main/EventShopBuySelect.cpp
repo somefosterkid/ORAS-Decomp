@@ -33,23 +33,23 @@ u16 sub_main_004E81CC(const u8 *items, u32 item);
 
 static inline void toNotEnough(ShopEvent *event) {
     event->deleteState();
-    event->m_244 = new (event->m_260) Unk_main_vtable_005DF214(event);
+    event->m_244 = new (event->m_25c.field_4) Unk_main_vtable_005DF214(event);
 }
 static inline void toAlreadyHave(ShopEvent *event) {
     event->deleteState();
-    event->m_244 = new (event->m_260) Unk_main_vtable_005DF1F8(event);
+    event->m_244 = new (event->m_25c.field_4) Unk_main_vtable_005DF1F8(event);
 }
 static inline void toHaveMaxNum(ShopEvent *event) {
     event->deleteState();
-    event->m_244 = new (event->m_260) Unk_main_vtable_005DF1DC(event);
+    event->m_244 = new (event->m_25c.field_4) Unk_main_vtable_005DF1DC(event);
 }
 static inline void toYesNo(ShopEvent *event, u8 a) {
     event->deleteState();
-    event->m_244 = new (event->m_260) Unk_main_vtable_005DF188(event, a);
+    event->m_244 = new (event->m_25c.field_4) Unk_main_vtable_005DF188(event, a);
 }
 static inline void toNum(ShopEvent *event) {
     event->deleteState();
-    event->m_244 = new (event->m_260) Unk_main_vtable_005DF230(event);
+    event->m_244 = new (event->m_25c.field_4) Unk_main_vtable_005DF230(event);
 }
 
 static inline s32 selectedPrice(ShopEvent *event) { return sub_main_00346BB8(&event->m_28, event->m_1c + event->m_18); }
