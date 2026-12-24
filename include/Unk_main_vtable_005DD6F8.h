@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD6F8_H
 
 #include "types.h"
+#include "HeapNew.h"
 #include "proto/sub_main_0013FA78.h"
 
 struct Unk_main_Heap;
@@ -21,6 +22,8 @@ public:
     virtual ~Unk_main_vtable_005DD6F8();  // slots 0,1
     // g6t2830: the heap operator new, sub_main_0013FA78 (null-checked: throw())
     static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_main_0013FA78(size, heap, 1); }
+    // the same allocation inline (code.bin 0x003A12C0): the heap's default alignment, flag 1
+    static __forceinline void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap, bool) throw();
     Unk_main_Heap *m_4;  // +0x4
     u8 unk_8[0x4];
     Unk_main_vtable_005DD6F8_Poly *m_c;  // +0xc, 1 fn, slots called 0x4
@@ -41,6 +44,12 @@ public:
     u8 unk_6C[0x8];
     u32 m_74;  // +0x74, 1 fn
 };
+
+inline void *Unk_main_vtable_005DD6F8::operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap, bool) throw() {
+    u32 n = size;   // the size stays in a register across the alignment call
+    int align = heap->vf7();
+    return sub_0012BB30(heap, n, align, 1);
+}
 
 // 32-bit layout: at least 0x78 bytes (highest member seen); allocation sites disagree or are absent
 #endif

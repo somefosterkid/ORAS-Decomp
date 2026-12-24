@@ -25,7 +25,7 @@ extern "C" void sub_main_003A11A0(Unk_main_vtable_005DE230 *arg0) {
                 }
             }
         }
-        temp_r0 = arg0->m_18;
+        temp_r0 = reinterpret_cast<Unk_main_vtable_005DE230_Poly *>(arg0->m_18);
         if (temp_r0 != 0) {
             if (arg0->m_1c != 0) {
                 temp_r0->vf1();
