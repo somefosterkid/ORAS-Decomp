@@ -19,6 +19,11 @@ public:
             mIndex = mIndex + 1;
             return *this;
         }
+        iterator& operator+=(s32 n) {
+            mIndex = mIndex + n;
+            return *this;
+        }
+        __forceinline s32 getIndex() const { return mIndex; }
 
     private:
         const SafeStringBase* mString;
