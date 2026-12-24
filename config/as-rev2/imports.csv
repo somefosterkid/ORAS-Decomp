@@ -4606,7 +4606,7 @@ DllField,00000C90,DllFieldEventPlayer,00003700,00003700,sub_DllFieldEventPlayer_
 DllField,00000C98,code.bin,0040303C,004033A8,sub_004033A8,anon,moved
 DllField,00000CA0,code.bin,004DC6D0,004DC8D4,sub_004DC8D4,anon,moved
 DllField,00000CA8,code.bin,004DCAEC,004DCCF0,sub_004DCCF0,anon,moved
-DllField,00000CB0,code.bin,00402D00,0040306C,sub_0040306C,anon,moved
+DllField,00000CB0,code.bin,00402D00,0040306C,sub_main_0040306C,anon,moved
 DllField,00000CB8,code.bin,00403024,00403390,sub_00403390,anon,moved
 DllField,00000CC0,code.bin,00403698,00403A04,sub_00403A04,anon,moved
 DllField,00000CC8,code.bin,003F15AC,003F1918,sub_003F1918,anon,moved
@@ -7506,7 +7506,7 @@ DllFieldEventPlayer,00000268,DllField,0008F00C,0008F0B4,f_DllField_0008F0B4,anon
 DllFieldEventPlayer,00000270,DllField,00027D70,00027DC0,f_DllField_00027DC0,anon,moved
 DllFieldEventPlayer,00000278,code.bin,004DBDEC,004DBFF0,sub_004DBFF0,anon,moved
 DllFieldEventPlayer,00000280,code.bin,004DCAEC,004DCCF0,sub_004DCCF0,anon,moved
-DllFieldEventPlayer,00000288,code.bin,00402D00,0040306C,sub_0040306C,anon,moved
+DllFieldEventPlayer,00000288,code.bin,00402D00,0040306C,sub_main_0040306C,anon,moved
 DllFieldEventPlayer,00000290,DllField,00019DC0,00019E10,f_DllField_00019E10,anon,moved
 DllFieldEventPlayer,00000298,DllField,00027D34,00027D84,f_DllField_00027D84,anon,moved
 DllFieldEventPlayer,000002A0,DllField,0008BFD0,0008C078,f_DllField_0008C078,anon,moved
@@ -8434,7 +8434,7 @@ DllGift,00000450,code.bin,004EA7B0,004EA9B4,sub_004EA9B4,anon,moved
 DllGift,00000458,code.bin,0043B6E8,0043B8D0,sub_0043B8D0,anon,moved
 DllGift,00000460,code.bin,0043C5A0,0043C788,_ZN6netapp3pgl12PGLConnector11SetListenerEPNS0_11PGLListenerE,anon,moved
 DllGift,00000468,code.bin,004EA8B0,004EAAB4,sub_004EAAB4,anon,moved
-DllGift,00000470,code.bin,0043BC48,0043BE30,sub_0043BE30,anon,moved
+DllGift,00000470,code.bin,0043BC48,0043BE30,sub_main_0043BE30,anon,moved
 DllGift,00000478,code.bin,00115C90,00115C10,sub_main_00115C10,anon,moved
 DllGift,00000480,code.bin,0045D704,0045D908,sub_main_0045D908,anon,moved
 DllGift,00000488,code.bin,001E72D8,001E73D0,sub_main_001E73D0,anon,moved
