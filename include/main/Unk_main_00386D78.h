@@ -10,7 +10,7 @@ struct Unk_Colour_00386D78 {
     Unk_Colour_00386D78(const Vec3 &v, f32 nw) : x(v.x), y(v.y), z(v.z), w(nw) {}
 };
 
-extern "C" u32 sub_main_00152510(const f32 *colour);
+extern "C" s32 sub_main_00152510(Unk_Colour_00386D78 *colour);
 extern "C" void sub_main_00371AB4(Unk_Colour_00386D78 *out);
 
 struct Unk_TargetB8_00386D78 {
@@ -18,7 +18,7 @@ struct Unk_TargetB8_00386D78 {
     Unk_Colour_00386D78 m_B8;
     s32 m_C8;
     void SetColourPacked(const Unk_Colour_00386D78 &c) {
-        f32 *packed = &m_B8.x;
+        Unk_Colour_00386D78 *packed = &m_B8;
         m_B8 = c;
         m_C8 = sub_main_00152510(packed);
     }
@@ -31,7 +31,7 @@ struct Unk_TargetBC_00386D78 {
     s32 m_FC;
     void SetColour(const Unk_Colour_00386D78 &c) { m_BC = c; }
     void SetColourPacked(const Unk_Colour_00386D78 &c) {
-        f32 *packed = &m_BC.x;
+        Unk_Colour_00386D78 *packed = &m_BC;
         m_BC = c;
         m_FC = sub_main_00152510(packed);
     }
@@ -65,7 +65,7 @@ struct Unk_TargetCC_00386E3C {
     s32 m_100;
     void SetColour(const Unk_Colour_00386D78 &c) { m_CC = c; }
     void SetColourPacked(const Unk_Colour_00386D78 &c) {
-        f32 *packed = &m_CC.x;
+        Unk_Colour_00386D78 *packed = &m_CC;
         m_CC = c;
         m_100 = sub_main_00152510(packed);
     }
@@ -77,7 +77,7 @@ struct Unk_TargetDC_00386F90 {
     u8 pad_EC[0x104 - 0xEC];
     s32 m_104;
     void SetColourPacked(const Unk_Colour_00386D78 &c) {
-        f32 *packed = &m_DC.x;
+        Unk_Colour_00386D78 *packed = &m_DC;
         m_DC = c;
         m_104 = sub_main_00152510(packed);
     }
@@ -89,7 +89,7 @@ struct Unk_TargetEC_003870E0 {
     u8 pad_FC[0x108 - 0xFC];
     s32 m_108;
     void SetColourPacked(const Unk_Colour_00386D78 &c) {
-        f32 *packed = &m_EC.x;
+        Unk_Colour_00386D78 *packed = &m_EC;
         m_EC = c;
         m_108 = sub_main_00152510(packed);
     }
