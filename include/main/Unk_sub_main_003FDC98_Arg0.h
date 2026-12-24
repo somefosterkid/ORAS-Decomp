@@ -14,7 +14,7 @@ struct Unk_sub_main_003FDC98_Arg0 {
     s8 m_11;
     u8 pad_12[10];
     s32 m_1c;
-    u8 m_20;
+    u8 m_20[0x100];  // +0x20, sub_003016E0(m_20, 0x100); the object is 0x120 bytes
 };
 
 #endif
