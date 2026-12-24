@@ -5,10 +5,18 @@
 #include "types.h"
 #include "DllKawaigariArrange/Unk_sub_DllKawaigariArrange_00003384_Arg0_34.h"
 
+struct Unk_DllKawaigariArrange_Pair10 {
+    s32 m_0;
+    s32 m_4;
+};
+
 struct Unk_sub_DllKawaigariArrange_00003384_Arg0 {
-    u8 pad_0[40];
+    u8 pad_0[16];
+    Unk_DllKawaigariArrange_Pair10 m_10;
+    u8 pad_18[16];
     u32 m_28;
-    u8 pad_2C[8];
+    u32 m_2C;
+    u8 pad_30[4];
     Unk_sub_DllKawaigariArrange_00003384_Arg0_34 *m_34;
 };
 
