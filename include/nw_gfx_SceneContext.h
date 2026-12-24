@@ -90,6 +90,7 @@ struct ResFogSampler : public ResLookupTable {
 struct ResAmbientLight {
     u8 m_Pad00[0xb8];
     Vec4 m_Ambient;                             // +0xb8
+    u32 m_AmbientWord;                          // +0xc8: m_Ambient packed to 8-bit RGBA
 };
 
 struct ResFragmentLight {
@@ -105,7 +106,11 @@ struct ResFragmentLight {
     Vec4 m_Diffuse;                             // +0xcc
     Vec4 m_Specular0;                           // +0xdc
     Vec4 m_Specular1;                           // +0xec
-    u8 m_Padfc[0x1c];
+    u32 m_AmbientWord;                          // +0xfc: the four colours packed to 8-bit RGBA
+    u32 m_DiffuseWord;                          // +0x100
+    u32 m_Specular0Word;                        // +0x104
+    u32 m_Specular1Word;                        // +0x108
+    u8 m_Pad10c[0xc];
     ResField<ResLookupTable> m_DistanceSampler;        // +0x118
     ResField<ResLightingLookupTable> m_AngleSampler;   // +0x11c
     f32 m_AttenuationStart;                     // +0x120
@@ -234,7 +239,11 @@ struct LightSet {
 };
 
 struct SceneContext {
-    u8 m_Pad00[0x60];
+    AmbientLightNode *m_AmbientLight;               // +0x00
+    HemiSphereLightNode *m_HemiSphereLight;         // +0x04
+    u8 m_Pad08[0x1c];
+    FragmentLightNode **m_FragmentLights;           // +0x24
+    u8 m_Pad28[0x38];
     const FogNode *m_ActiveFog;                     // +0x60
     CameraNode *m_ActiveCamera;                     // +0x64
     u32 m_Pad68;
@@ -242,6 +251,12 @@ struct SceneContext {
     u8 m_Pad7c[4];
     PtrArray<FogNode> m_Fogs;                       // +0x80
     PtrArray<LightSet> m_LightSets;             // +0x90
+    s32 m_VertexLightCount;                         // +0xa0
+    s32 m_FragmentLightCount;                       // +0xa4
+    bool m_IsAmbientLightChanged;                   // +0xa8 (0xa8..0xab: which lights the last material did not see; names guessed)
+    bool m_IsFragmentLightChanged;                  // +0xa9
+    bool m_IsVertexLightChanged;                    // +0xaa
+    bool m_IsHemiSphereLightChanged;                // +0xab
 };
 
 // the holder of the current fog node that code.bin 0x002F3F24 activates
@@ -272,11 +287,13 @@ struct ShaderUniformState;
 struct RenderContext {
     u8 m_Pad00[8];
     ShaderUniformState *m_ShaderProgram;            // +0x08
-    u8 m_Pad0C[0x24 - 0x0c];
+    u8 m_Pad0C[0x13 - 0x0c];
+    bool m_IsShaderProgramChanged;                  // +0x13: the parameters of the last material are not in the program
+    u8 m_Pad14[0x24 - 0x14];
     Material *m_Material;                           // +0x24: the material activated last
     u8 m_Pad28[0x40 - 0x28];
     SceneContext m_SceneContext;                    // +0x40
-    u8 m_PadE0[0x100 - 0xe0];
+    u8 m_PadEC[0x100 - 0xec];
     MaterialHash m_MaterialHash;                    // +0x100
 };
 

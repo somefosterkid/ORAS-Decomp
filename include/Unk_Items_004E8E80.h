@@ -20,6 +20,14 @@ struct Unk_Items_004E8E80 {
         }
         return 0;
     }
+    // m_51 of entry i; 0 outside the table (0x004E8E40/EBC/EFC)
+    s32 GetKind(u32 i) {
+        Unk_Item_004E8E80* item = Get(i);
+        if (item) {
+            return item->m_51;
+        }
+        return 0;
+    }
 };
 
 #endif

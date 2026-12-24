@@ -64,6 +64,15 @@ struct Unk_DllBoxSlot {
     Unk_DllBoxSlotTable *m_24;
     Unk_DllBoxSlotListener *m_28;
 };
+// what the touch pen is over while the box list is dragged; cleared to {3, -1} as one value (67A4)
+struct Unk_DllBoxTouchPick {
+    s32 m_00;       // drop pane 0..2, 3 none
+    s32 m_04;       // handle under the pen, -1 none
+    void Set(s32 pane, s32 handle) {
+        m_00 = pane;
+        m_04 = handle;
+    }
+};
 struct Unk_DllBoxMenuView {
     Unk_DllBoxUiCtx *m_00;
     Unk_DllBoxSlot *m_04;
@@ -85,20 +94,23 @@ struct Unk_DllBoxMenuView {
     u8 pad_524[4];
     u16 m_528;
     u16 m_52a;
-    u8 pad_52c[8];
+    u8 pad_52c[4];
+    u8 m_530;       // C308: tray slot the pane was opened on
+    u8 m_531;       // C308: box the pane was opened on
+    u8 pad_532[2];
     u8 m_534;
-    u8 pad_535[3];
+    u8 pad_535[2];
+    u8 m_537;       // D78C
     u8 m_538;
     u8 m_539;
     u8 pad_53a[2];
     u32 m_53c;
     u8 pad_540[4];
-    s32 m_544;
-    s32 m_548;
+    Unk_DllBoxTouchPick m_544;
     f32 m_54c;      // height between the two panes, while m_550 is 1
     u8 m_550;
     u8 pad_551[7];
-    u32 m_558;
+    s32 m_558;      // step of the running state (C308, C7B8 switch on it)
     u8 pad_55c[8];
     s32 m_564;      // g6t900: cleared as one word by AD50
 };
