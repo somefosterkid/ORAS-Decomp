@@ -11,8 +11,7 @@
 //   base kawaigari::LoveFoodBase at +0x0
 class Unk_DllKawaigari_vtable_000E1F64 : public Unk_iface_kawaigari_LoveFoodBase {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    virtual ~Unk_DllKawaigari_vtable_000E1F64();  // slots 0 and 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     u32 m_4;  // +0x4, 1 fn

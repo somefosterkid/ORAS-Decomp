@@ -48,8 +48,11 @@ public:
     u8 unk_0[0x14];
     void* m_14;
     void* m_18;
-    u8 unk_1c[0x4C];
+    u8 unk_1c[0x24];
+    Unk_KawaigariNode* m_40[3];     // released by ~LoveFoodEat (vf_1c(0)), count at Root::m_34
+    u8 unk_4c[0x1C];
     Unk_KawaigariNode* m_68;
+    Unk_KawaigariNode* GetNode40(s32 i) const { return m_40[i]; }
     u8 unk_6c[0x8C];
     Unk_DllBattle_Child* m_f8;
 };
@@ -142,8 +145,12 @@ public:
     Unk_KawaigariSub* m_4;
     u8 unk_8[8];
     Unk_KawaigariMain* m_10;
-    u8 unk_14[0x34];
+    u8 unk_14[0x1C];
+    u32 m_30;                       // guard word of m_34 (sub_00000458 / sub_00000460)
+    s32 m_34;                       // entries of Sub::m_40
+    u8 unk_38[0x10];
     Unk_KawaigariEnv* m_48;
+    s32 GetNum40() const { return m_34; }
 };
 
 extern "C" Unk_KawaigariRoot data_DllKawaigari_0010CD64;
