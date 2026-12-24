@@ -42,4 +42,14 @@ inline void PokeListOpen(PokeListCursor *c, Unk_DllPokeList_ListParam param)
 }
 
 
+// the same, copying the record part by part
+inline void PokeListOpenParts(PokeListCursor *c, const Unk_DllPokeList_ListParam &src)
+{
+    Unk_DllPokeList_ListParam param;
+    param.m_parts.m_head = src.m_parts.m_head;
+    param.m_parts.m_body = src.m_parts.m_body;
+    param.m_parts.m_tail = src.m_parts.m_tail;
+    sub_DllPokeList_00008C88(c, &param);
+}
+
 #endif
