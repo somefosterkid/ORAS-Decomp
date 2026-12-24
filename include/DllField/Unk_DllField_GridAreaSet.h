@@ -8,18 +8,27 @@ union Unk_DllField_GridAreaStep {       // kind 2 reads the two steps, kind 1 pa
     u16 m_value;
     u8 m_xz[2];
 };
-struct Unk_DllField_GridAreaRect {      // +0x34 of an area record (passed on by address)
-    u16 m_a;        // +0x0
-    u16 m_b;        // +0x2
-    u16 m_c;        // +0x4
-    u16 m_d;        // +0x6
-    u16 m_e;        // +0x8 (radius for kind 0, height test on for kind 1)
+struct Unk_DllField_GridAreaRect {      // +0x34 of a kind 1/2 area (passed on by address)
+    u16 m_zMin;     // +0x0
+    u16 m_zMax;     // +0x2
+    u16 m_xMin;     // +0x4
+    u16 m_xMax;     // +0x6
+    u16 m_heightOn; // +0x8
     s16 m_height;   // +0xa
-    u16 m_rule;     // +0xc (low byte: edge rule for kind 1; height test on for kind 0)
-    s16 m_height0;  // +0xe (height for kind 0)
-    u8 m_10;        // +0x10
-    u8 m_11;        // +0x11
-    Unk_DllField_GridAreaStep m_step;   // +0x12
+    u16 m_rule;     // +0xc (low byte: edge rule)
+
+    // the test DllField 0x0002D6C0 does; 0x0008C560 has it inline for kind 1
+    __forceinline bool Contains(s32 x, s32 z, s32 y, s32 index, s32 prev) const;
+};
+struct Unk_DllField_GridAreaCircle {    // +0x34 of a kind 0 area
+    u16 m_x;        // +0x0
+    u16 m_z;        // +0x2
+    u16 m_w;        // +0x4
+    u16 m_d;        // +0x6
+    u16 m_radius;   // +0x8
+    u16 m_0a;
+    u16 m_heightOn; // +0xc
+    s16 m_height;   // +0xe
 };
 struct Unk_DllField_GridArea {          // 100 bytes
     u8 m_00[0x11];
@@ -29,8 +38,22 @@ struct Unk_DllField_GridArea {          // 100 bytes
     u8 m_15[2];
     u8 m_17;        // +0x17
     u8 m_18[0x1c];
-    Unk_DllField_GridAreaRect m_rect;   // +0x34
+    union {
+        Unk_DllField_GridAreaRect m_rect;       // +0x34
+        Unk_DllField_GridAreaCircle m_circle;   // +0x34
+    };
+    u8 m_44[2];
+    Unk_DllField_GridAreaStep m_step;   // +0x46
     u8 m_48[0x1c];
+};
+struct Unk_DllField_GridAreaOut {       // what 0x000879FC copies out of the set (0x1c bytes), read by 0x00087CA0
+    u32 m_00;
+    u32 m_04;
+    u32 m_08;
+    u32 m_0c;
+    u32 m_10;
+    u32 m_14;
+    u32 m_18;
 };
 struct Unk_DllField_GridAreaArg {
     u8 m_00[0xc];
