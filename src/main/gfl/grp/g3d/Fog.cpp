@@ -13,13 +13,13 @@ static inline f32 GetNear(Unk_main_vtable_005DDDB8 *self) {
     if (self->m_80 == 0) {
         return self->m_84;
     }
-    return nw::gfx::GetFogUpdater(GetFog(self), 0)->m_MinDepth;
+    return nw::gfx::GetFogUpdaterOnce(GetFog(self), 0)->m_MinDepth;
 }
 static inline f32 GetFar(Unk_main_vtable_005DDDB8 *self) {
     if (self->m_80 == 0) {
         return self->m_88;
     }
-    return nw::gfx::GetFogUpdater(GetFog(self), 0)->m_MaxDepth;
+    return nw::gfx::GetFogUpdaterOnce(GetFog(self), 0)->m_MaxDepth;
 }
 
 //! 0x003869A4 _ZN24Unk_main_vtable_005DDDB810SetEnabledEb

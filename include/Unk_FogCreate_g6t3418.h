@@ -13,12 +13,7 @@
 extern "C" Unk_main_vtable_005DBD7C *sub_main_0039D904(Unk_HeapAllocator *allocator, nw::os::IAllocator *deviceAllocator,
     nw::gfx::ResSceneNodeData *resource, bool a3, u32 a4, u32 a5);
 
-// a dictionary of the file, and the value of a dictionary entry; the two test their offset the other way round
-static __forceinline void *FileDic(const s32 *field, void *const &none) {
-    u8 *base = const_cast<u8 *>(reinterpret_cast<const u8 *>(field));
-    const s32 offset = *field;
-    return offset != 0 ? base + offset : none;
-}
+// the value of a dictionary entry
 template <typename T> static __forceinline T *EntryValue(const s32 *field) {
     u8 *base = const_cast<u8 *>(reinterpret_cast<const u8 *>(field));
     const s32 offset = *field;
@@ -30,8 +25,7 @@ template <typename T> static __forceinline T *EntryValue(const s32 *field) {
 
 // a resource's fog number index
 static __forceinline nw::gfx::ResSceneNodeData *GetFogData(const Unk_main_vtable_005DE154 *resource, s32 index) {
-    const s32 *field = &resource->m_20->m_Data->m_Dics[7].m_Dic.m_Offset;
-    nw::gfx::ResDicData *fogs = static_cast<nw::gfx::ResDicData *>(FileDic(field, 0));
+    nw::gfx::ResDicData *fogs = resource->m_20->m_Data->m_Dics[7].m_Dic.Ptr();
     return fogs != 0 ? EntryValue<nw::gfx::ResSceneNodeData>(&fogs->m_Entries[index].m_ValueOffset) : 0;
 }
 
