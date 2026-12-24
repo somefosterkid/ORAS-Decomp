@@ -27,6 +27,20 @@ struct Unk_lyt_PaneLink : Unk_lyt_LinkNode {
 };
 
 struct Unk_lyt_PaneList {
+    class Iterator {
+    public:
+        explicit Iterator(Unk_lyt_LinkNode *node) : m_it(node) {}
+        Iterator &operator++() { m_it = m_it->m_next; return *this; }
+        Unk_lyt_PaneLink *operator->() const { return static_cast<Unk_lyt_PaneLink *>(m_it); }
+        Unk_lyt_PaneLink *Get() const { return static_cast<Unk_lyt_PaneLink *>(m_it); }
+        friend bool operator==(Iterator a, Iterator b) { return a.m_it == b.m_it; }
+        friend bool operator!=(Iterator a, Iterator b) { return !(a == b); }
+    private:
+        Unk_lyt_LinkNode *m_it;
+    };
+    Iterator GetBeginIter() { return Iterator(m_node.m_next); }
+    Iterator GetEndIter() { return Iterator(&m_node); }
+
     u32 m_size;
     Unk_lyt_LinkNode m_node;        // sentinel
 };
