@@ -27,6 +27,7 @@ void sub_00126174(u32 a, u32 b, u32 c);
 // An event that runs callbacks; built by sub_main_003D098C.
 class Unk_main_vtable_005DEE24 : public Unk_main_vtable_005D47C0 {
 public:
+    Unk_main_vtable_005DEE24(void *heap);
     virtual ~Unk_main_vtable_005DEE24();   // slots 0 and 1
     virtual void vf2();
     virtual void vf3(u32 a1);
