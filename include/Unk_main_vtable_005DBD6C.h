@@ -17,7 +17,7 @@ class Unk_main_vtable_005DBD6C : public Unk_iface_nw_gfx_GfxObject {
 public:
     virtual ~Unk_main_vtable_005DBD6C();  // slots 0,1
 
-    u32 m_4;  // +0x4
+    nw::os::IAllocator *m_4;  // +0x4: the allocator the group was made with
     nw::gfx::ResAnimGroupData *m_8;  // +0x8
     nw::ut::AllocMoveArray<nw::gfx::AnimBlendOperation *> m_c;  // +0xc
     u32 m_1c;  // +0x1c
@@ -26,6 +26,7 @@ public:
     nw::ut::AllocMoveArray<void *> m_40;  // +0x40: per member, where the value goes
     nw::ut::AllocMoveArray<const nw::gfx::ResTransform *> m_50;  // +0x50
     bool (*m_60)(Unk_main_vtable_005DBD6C *group, s32 objectIndex);  // +0x60: optional filter, false = do not animate
+    u8 m_64;  // +0x64: the object is 0x68 bytes (code.bin 0x002F6278)
 };
 
 #endif

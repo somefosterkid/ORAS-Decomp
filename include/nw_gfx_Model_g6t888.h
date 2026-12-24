@@ -66,7 +66,10 @@ struct ResDicData {
 
 struct ResModelData {
     u32 m_TypeInfo;              // +0x00, resource type bits
-    u8 m_Pad04[0xb4 - 4];
+    u8 m_Pad04[0x28 - 4];
+    s32 m_AnimGroupsCount;       // +0x28
+    s32 m_AnimGroupsDicOffset;   // +0x2c
+    u8 m_Pad30[0xb4 - 0x30];
     s32 m_MeshesCount;           // +0xb4
     s32 m_MeshesOffset;          // +0xb8: table of self-relative mesh pointers
     s32 m_MaterialsCount;        // +0xbc

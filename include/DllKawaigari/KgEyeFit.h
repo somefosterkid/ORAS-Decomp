@@ -15,9 +15,10 @@ struct KgPoint {
     s32 y;
 };
 
+// 8-bit picture; the size is unsigned (0000D0E8 multiplies the row by an ldrh of the width)
 struct KgImage {
-    s16 m_width;
-    s16 m_height;
+    u16 m_width;
+    u16 m_height;
     u8 *m_data;
     KgImage() {}
     KgImage(s32 width, s32 height, u8 *data) : m_width(width), m_height(height), m_data(data) {}
