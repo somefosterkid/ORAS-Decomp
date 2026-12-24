@@ -144,7 +144,7 @@ extern Btl_SeqGlobal data_DllBattle_00109364;
 
 struct Btl_WaitRec {
     u32 m_0;
-    s32 m_4;
+    void *m_4;
     u8 m_pad08[8];
     u32 m_10;
 };
