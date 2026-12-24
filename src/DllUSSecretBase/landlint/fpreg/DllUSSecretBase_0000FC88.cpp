@@ -31,6 +31,6 @@ extern "C" s32 sub_DllUSSecretBase_0000FC88(Unk_DllUSSecretBase_vtable_00012344 
         sub_DllUSSecretBase_000008C8(flags, &attr);
     }
     hit->m_attr = attr;
-    self->vf13(pos, x, z, &hit->m_height, &hit->m_normal);
+    self->vf13(pos, x, z, &hit->m_10, &hit->m_normal);
     return 1;
 }
