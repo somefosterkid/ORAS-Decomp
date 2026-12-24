@@ -3,6 +3,7 @@
 // nw::font text writer (UTF-16 instance), the layout 0x0054C534 (CalcLineRectImpl) reads; scale/cursor/limit
 // members carry the SDK's names, unread ranges are pads.
 #include "types.h"
+#include "Unk_FontGlyph.h"
 #include <stddef.h>
 #include "NwRect.h"
 #include "RemovedCall.h"
@@ -36,6 +37,7 @@ struct Font {
     virtual void vf12();
     virtual void vf13();
     virtual int GetCharWidth(u16 code) const;  // +0x38
+    virtual Unk_FontCharWidths GetCharWidths(u16 code) const;  // +0x3c
 };
 
 struct TextWriter;
