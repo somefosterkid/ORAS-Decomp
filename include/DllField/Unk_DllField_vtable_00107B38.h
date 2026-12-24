@@ -23,8 +23,7 @@ public:
     static __forceinline void *operator new(size_t size, Unk_main_Heap *heap) throw() {
         return sub_DllField_000001F8(size, heap);
     }
-    Unk_DllField_vtable_00107B38() : m_4(0) {
-        m_8.Set(0.0f, 0.0f, 0.0f);
+    Unk_DllField_vtable_00107B38() : m_4(0), m_8(0.0f, 0.0f, 0.0f) {
         m_14 = 0;
         m_18.min = data_00672DA0;
         m_18.max = data_00672DA0;
@@ -36,7 +35,7 @@ public:
     }
     virtual ~Unk_DllField_vtable_00107B38();  // slots 0,1
     u32 m_4;  // +0x4
-    Vec3 m_8;  // +0x8: position
+    Vec3Init m_8;  // +0x8: position
     u8 m_14;  // +0x14
     BBox3 m_18;  // +0x18: world box of the model
     Unk_DllField_vtable_00107B38_Poly *m_30;  // +0x30, slots called 0x4

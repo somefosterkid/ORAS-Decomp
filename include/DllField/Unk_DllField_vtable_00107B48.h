@@ -28,8 +28,7 @@ public:
     static __forceinline void *operator new(size_t size, Unk_main_Heap *heap) throw() {
         return sub_DllField_000001F8(size, heap);
     }
-    Unk_DllField_vtable_00107B48() : m_4(0), m_8(0), m_c(0.0f) {
-        m_10.Set(0.0f, 0.0f, 0.0f);
+    Unk_DllField_vtable_00107B48() : m_4(0), m_8(0), m_c(0.0f), m_10(0.0f, 0.0f, 0.0f) {
         m_1c.min = data_00672DA0;
         m_1c.max = data_00672DA0;
         m_34 = 0;
@@ -42,7 +41,7 @@ public:
     u8 m_4;  // +0x4
     u32 m_8;  // +0x8: animation frame
     f32 m_c;  // +0xc
-    Vec3 m_10;  // +0x10: position
+    Vec3Init m_10;  // +0x10: position
     BBox3 m_1c;  // +0x1c: world box of the model
     Unk_main_vtable_005E118C *m_34;  // +0x34: model
     Unk_DllField_NutsAnim *m_38;  // +0x38
