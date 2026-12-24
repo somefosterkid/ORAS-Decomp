@@ -1,5 +1,6 @@
 #pragma once
 #include "types.h"
+#include "Unk_main_vtable_005D47C0.h"
 
 // Esper gym module. Names and fields are guesses from the code.
 #include "Vec3f.h"
@@ -32,8 +33,16 @@ struct GymEsperHost {
     s8 m_1250;
 };
 
+// what the field's +0x60 points at
+struct GymEsperFieldWorld {
+    u8 unk_0[0x18];
+    void* m_18;
+};
+
 struct GymEsperField {
-    u8 unk_0[0x1a0];
+    u8 unk_0[0x60];
+    GymEsperFieldWorld* m_60;
+    u8 unk_64[0x13c];
     GymEsperMain* m_1a0;
 };
 
@@ -53,6 +62,11 @@ struct GymEsperCamParam {
     u8 m_24;
     u8 m_25;
     GymEsperCamParam();
+    // only the two flags; the step's constructor builds its parameters this way
+    __forceinline explicit GymEsperCamParam(u8 flags) {
+        m_24 = flags;
+        m_25 = flags;
+    }
 };
 
 // how to move between two views
@@ -102,8 +116,10 @@ struct GymEsperPos : public Vec3 {
 };
 
 // small state machine (steps 0 and 1)
-struct GymEsperStep {
-    u8 unk_0[0x18];
+// the object is a GameEvent (made by DllField:0x0005DC48)
+struct GymEsperStep : public Unk_main_vtable_005D47C0 {
+    __forceinline GymEsperStep(void* heap) : Unk_main_vtable_005D47C0(heap), m_18(0), m_state(0), m_20(0), m_28(0), m_5c(0) {}
+    virtual ~GymEsperStep();
     GymEsperField* m_18;
     s32 m_state;                // +0x1c
     GymEsperMain* m_20;
