@@ -12,13 +12,22 @@ struct CommendationWorkSub {
     u8 unk_0[0x10];
 };
 
-// 0xA8-byte object; only the offsets are the game's
-struct CommendationWork {
+// The first 0x74 bytes of CommendationWork.
+struct CommendationWorkHead {
     const u8 *m_vtbl;
     u8 unk_4[0x58];
     void *m_5c;
     u8 unk_60[0x14];
+};
+
+// The second base of CommendationWork, at +0x74: the functions at DllCommendation 0x00001204 and 0x00001234 are
+// reached through it (they step back 0x74 bytes to the object).
+struct CommendationWorkListener {
     const u8 *m_vtbl2;
+};
+
+// 0xA8-byte object; only the offsets are the game's
+struct CommendationWork : CommendationWorkHead, CommendationWorkListener {
     u64 m_78;
     u8 m_80;
     u8 unk_81[3];
