@@ -26,7 +26,9 @@ struct Unk_FSWorld {
     Unk_FSPart m_part13140;
     u8 m_pad13144[0x197D8 - 0x13144];
     Unk_FSPart m_part197D8;
-    u8 m_pad197DC[0x1C8D4 - 0x197DC];
+    u8 m_pad197DC[0x1BEB4 - 0x197DC];
+    Unk_FSPart m_part1BEB4;
+    u8 m_pad1BEB8[0x1C8D4 - 0x1BEB8];
     Unk_FSPart m_part1C8D4;
     u8 m_pad1C8D8[0x1FFF8 - 0x1C8D8];
     Unk_FSPart m_part1FFF8;
