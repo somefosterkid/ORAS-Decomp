@@ -55,14 +55,14 @@ struct Unk_main_PosBox {
     Vec3 m_14;
     s32 m_20;
     Unk_main_PosBox() {}
-    void Init(f32 x_, f32 y_, f32 z_)
+    void Init(const f32 &x_, const f32 &y_, const f32 &z_)
     {
         m_0.Set(x_, y_, z_);
         m_c = 1.0f;
         m_10 = 1.0f;
         m_14.Set(0.0f, 0.0f, 0.0f);
     }
-    Unk_main_PosBox(f32 x_, f32 y_, f32 z_) : m_c(1.0f), m_10(1.0f) { m_0.Set(x_, y_, z_); m_14.Set(0.0f, 0.0f, 0.0f); }
+    Unk_main_PosBox(const f32 &x_, const f32 &y_, const f32 &z_) { Init(x_, y_, z_); }
 };
 
 struct Unk_main_Srt {
