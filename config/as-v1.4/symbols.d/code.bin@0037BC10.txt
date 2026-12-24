@@ -10,6 +10,7 @@ _ZN10Unk_KeyMap5ApplyEP15Unk_KeyMapEntryhi = code.bin:0x0038FC0C
 _ZN17Unk_main_00392D40C1EPvPK17Unk_DemoSceneDescj = code.bin:0x00392D40
 _ZN24Unk_main_vtable_00394884D1Ev = code.bin:0x00394AA0
 _ZN24Unk_main_vtable_00394884D2Ev = code.bin:0x00394AA0
+_ZN24Unk_main_vtable_005DDFBCC1Ev = code.bin:0x00395F0C
 sub_003976F4 = code.bin:0x003976F4
 sub_00397980 = code.bin:0x00397980
 _Z12sub_003A00AC24Unk_main_vtable_005DDA9C = code.bin:0x003A00AC

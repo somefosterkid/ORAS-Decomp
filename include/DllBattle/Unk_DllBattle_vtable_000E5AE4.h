@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_DLLBATTLE_VTABLE_000E5AE4_H
 #define INCLUDE_UNK_DLLBATTLE_VTABLE_000E5AE4_H
 
@@ -11,8 +11,7 @@
 //   base btl::app::AppBase at +0x0
 class Unk_DllBattle_vtable_000E5AE4 : public Unk_DllBattle_vtable_000E5E8C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    // slots 0,1: the destructor (inherited)
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4(u8 a1);  // slot 4
@@ -20,7 +19,18 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
+    u8 unk_CC[0x4];
+    Unk_DllBattle_vtable_000E5E8C_Part *m_d0;  // +0xd0
+    u32 m_d4;
+    u32 m_d8;
+    u32 m_dc;
+    u16 m_e0;
+    u8 m_e2;  // signed in SingleWazaSelect's readers
+    u8 m_e3;
+    u8 unk_E4;
+    s8 m_e5;
+    u8 unk_E6[0x2];
 };
 
-// 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0xe8 bytes (BallIcon of the derived classes follows)
 #endif

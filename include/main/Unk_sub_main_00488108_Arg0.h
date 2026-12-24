@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_SUB_MAIN_00488108_ARG0_H
 
 #include "types.h"
+#include "Vec3.h"
+#include "Unk_main_vtable_005DDFBC.h"
 
 // an owned polymorphic object: only the virtual destructor (slots 0,1) is known
 class Unk_sub_main_00488108_Owned {
@@ -42,7 +44,24 @@ public:
     u8 pad_7D[0x11C - 0x7D];
 };
 
+// the object at +0x60 of the class below: four Vec3 triples that need their constructor
+struct Unk_sub_main_00488108_Part60 {
+    Unk_sub_main_00488108_Part60() : m_0(0), m_2F0(0), m_2F4(0) {}
+    s32 m_0;
+    u8 m_4;
+    u8 pad_5[0x98 - 0x5];
+    Vec3Ctor m_98[3];
+    u8 pad_BC[0x14C - 0xBC];
+    Vec3Ctor m_14C[3];
+    u8 pad_170[0x2F0 - 0x170];
+    s32 m_2F0;
+    s32 m_2F4;
+    u8 pad_2F8[0x388 - 0x2F8];
+    Vec3Ctor m_388[3];
+};
+
 struct Unk_sub_main_00488108_Arg0 {
+    Unk_sub_main_00488108_Arg0();   // 0x00488244
     u8 m_0;   // set up
     u8 pad_1[0x3];
     s32 m_4;
@@ -55,16 +74,13 @@ struct Unk_sub_main_00488108_Arg0 {
     u8 m_20;
     u8 pad_21[0x3];
     s32 m_24;
-    u8 pad_28[0x28];
+    Unk_main_vtable_005DDFBC m_28;
+    u8 pad_4C[0x4];
     f32 m_50;
-    u8 pad_54[0x4];
+    f32 m_54;
     s32 m_58;
     s32 m_5C;     // id of the current entry
-    s32 m_60;
-    u8 m_64;
-    u8 pad_65[0x350 - 0x65];
-    s32 m_350;
-    s32 m_354;
+    Unk_sub_main_00488108_Part60 m_60;
 };
 
 #endif
