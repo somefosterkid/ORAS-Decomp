@@ -7,6 +7,7 @@
 #include "types.h"
 #include "main/Unk_main_ToggleIface.h"
 #include "Unk_004713FC.h"
+#include "Unk_main_Member3A7FF0.h"
 
 
 class Unk_main_flow_003979D4_A0;
@@ -119,14 +120,7 @@ public:
     u32 m_208;  // fieldinfer: +0x208, 1 fn (asm)
     };
     };
-    union {
-    u32 m_20cv[7];  // +0x20c
-    struct {
-    u8 unk_20C[0x10];
-    u32 m_21c;  // fieldinfer: +0x21c, 1 fn (asm)
-    u8 unk_220[0x8];
-    };
-    };
+    Unk_main_Elem3A7FF0 m_20c[7];  // +0x20c, destroyed by the destructor
     Vec3 m_228;  // fieldinfer: +0x228, 6 fn (asm, moved as one)
     Vec3 m_234;  // +0x234, translation: copied as one vector (0x00485E9C)
     Vec3 m_240;  // +0x240, rotation: three float stores (0x00485E9C)
