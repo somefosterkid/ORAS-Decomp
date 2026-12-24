@@ -6,13 +6,23 @@
 struct Unk_data_DllBattle_00104AC8_C;
 struct Unk_data_DllBattle_00104AC8_4;
 
+// +0xc of the object at m_c: the pane set the waza view looks panes up in
+struct Unk_data_DllBattle_00104AC8_C {
+    u8 unk_0[0xc];
+    void *m_c;
+};
+
 struct Unk_data_DllBattle_00104AC8 {
-    u8 unk_0[0x4];
+    bool m_0;
+    u8 unk_1[0x3];
     Unk_data_DllBattle_00104AC8_4 *m_4;
     void *m_8;  // +0x8, landlint_m2c owner fold
     Unk_data_DllBattle_00104AC8_C *m_c;  // +0xc, landlint_m2c owner fold
     s32 m_10;
     s32 m_14;
 };
+
+extern Unk_data_DllBattle_00104AC8 data_DllBattle_00104AC8;
+static __forceinline Unk_data_DllBattle_00104AC8 *Get_data_DllBattle_00104AC8() { return &data_DllBattle_00104AC8; }
 
 #endif
