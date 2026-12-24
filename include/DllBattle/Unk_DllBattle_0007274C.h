@@ -1,8 +1,9 @@
 #ifndef DLLBATTLE_UNK_DLLBATTLE_0007274C_H
 #define DLLBATTLE_UNK_DLLBATTLE_0007274C_H
 #include "types.h"
+#include "DllBattle/Unk_DllBattle_flow_00053150_A0.h"
 
-// Layouts limited to what sub_DllBattle_0007274C touches.
+// Layouts limited to what sub_DllBattle_0007274C and sub_DllBattle_000770D4 touch (self is their first argument).
 struct Unk_DllBattle_0007274C_Mon {
     u8 unk_000[0x19];
     u8 m_19;
@@ -60,15 +61,68 @@ struct Unk_DllBattle_0007274C_Slots {
     Unk_DllBattle_0007274C_Table m_table;
 };
 
+struct Unk_DllBattle_0007274C_Owner {
+    u8 unk_0000[0x18a6];
+    u8 m_18a6;
+    u8 unk_18a7[4];
+    u8 m_18ab;
+};
+
+struct Unk_DllBattle_0007274C_IdList {
+    u8 m_count;
+    u8 m_ids[1];
+};
+
+struct Unk_DllBattle_0007274C_Pos {
+    u32 m_0;
+    u32 m_4;
+    Unk_DllBattle_0007274C_Pos() {}
+    Unk_DllBattle_0007274C_Pos(u32 a, u32 b) : m_0(a), m_4(b) {}
+};
+
+// one entry of the member list sub_DllBattle_000770D4 walks (names guessed)
+struct Unk_DllBattle_0007274C_Flags {
+    u32 m_type : 4;
+    u32 m_4 : 3;
+    u32 m_7 : 3;
+    u32 m_10 : 1;
+    bool IsType(u32 type) const { return m_type == type; }
+    bool IsDone() const { return m_10; }
+};
+
+struct Unk_DllBattle_0007274C_Member {
+    Unk_DllBattle_0007274C_Mon *m_mon;
+    Unk_DllBattle_0007274C_Flags m_flags;
+    u32 m_08;
+    u8 m_0c;
+    u8 m_0d;
+    u16 m_0e;
+    bool IsType(u32 type) const { return m_flags.IsType(type); }
+    bool IsDone() const { return m_flags.IsDone(); }
+};
+
 struct Unk_DllBattle_0007274C_Self {
-    u8 unk_0000[4];
+    Unk_DllBattle_0007274C_Owner *m_00;
     Unk_DllBattle_0007274C_Main *m_04;
     Unk_DllBattle_0007274C_Parties *m_08;
-    void *m_0c;
+    Unk_DllBattle_flow_00053150_A0 *m_0c;
     u8 unk_0010[4];
     u32 m_14;
-    u8 unk_0018[0x109e - 0x18];
-    u8 m_109e[0x120c - 0x109e];
+    u8 m_18;
+    u8 unk_0019[0xca4 - 0x19];
+    u8 m_ca4;
+    u8 unk_0ca5[0xdda - 0xca5];
+    Unk_DllBattle_0007274C_IdList m_dda;
+    u8 unk_0ddc[0x1088 - 0xddc];
+    u8 m_1088;
+    u8 unk_1089[3];
+    u8 m_108c;
+    u8 m_108d;
+    u8 unk_108e[0x109e - 0x108e];
+    u8 m_109e[0x10b6 - 0x109e];
+    u8 m_10b6[6];
+    Unk_DllBattle_0007274C_Member m_entries[20];
+    Unk_DllBattle_0007274C_Member m_work;
     Unk_DllBattle_0007274C_Slots m_120c;
 };
 #endif
