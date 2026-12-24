@@ -21,7 +21,7 @@ struct Unk_main_vtable_005DD9BC {
     virtual int v6(int a, int b, Unk_main_vtable_005DD9BC_Owner *c, int d);
     virtual void v7();
     Unk_main_vtable_005DD9BC_Owner *m_4;
-    u32 m_8;
+    int m_8;                                        // H3dContent: resource index, -1 = none
 };
 
 #endif
