@@ -68,7 +68,7 @@ public:
         m_180 = y;
         m_184 = z;
     }
-    virtual void vf9(nw::os::IAllocator *allocator);
+    virtual u32 vf9(nw::os::IAllocator *allocator);
 
     u32 m_148;
     u8 m_Pad14C[0x170 - 0x14c];
