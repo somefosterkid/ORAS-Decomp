@@ -30,7 +30,8 @@ struct Unk_DllField_vtable_001078B8 : public Unk_main_vtable_005D47C0 {
     void* m_3c;   // +0x3c [ldr,str]
     Unk_main_vtable_005DDFBC* m_40;   // +0x40 [ldr,str]
     Unk_main_vtable_005DDFBC m_44[3];  // +0x44..0xb0: g3d::Object array, the destructor destroys it (g6t958)
-    u32 m_b0;  // +0xb0, classgrow: game access sites
+    void *m_b0;  // +0xb0, classgrow: game access sites
+    void SetMB0(void *v);  // out of line, armlink inlined every call (src/DllField/removed)
 };
 
 #endif
