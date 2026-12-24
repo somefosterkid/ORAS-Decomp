@@ -11,6 +11,7 @@ struct Unk_DllNuts_3A68_Info {
     u32 m_index;    // +0x0, selects the threshold record and the pane row
     u8 unk_4[8];
     u16 m_count;    // +0xc
+    u8 m_e;         // +0xe
 };
 
 struct Unk_DllNuts_3A68_Owner {
@@ -55,9 +56,9 @@ struct Unk_DllNuts_D498 {
 // data_DllNuts_0000D594, records of 0x318 bytes by m_index
 struct Unk_DllNuts_D594 {
     s32 m_0[7];          // thresholds
-    u8 unk_1c[0x1c];
-    s8 m_38[9];          // by m_32
-    u8 unk_41[0x2d7];
+    s32 m_1c[7];         // by m_32
+    s8 m_38[8];          // by m_32
+    s32 m_40[7][26];     // by m_32, count of each item
 };
 
 #endif
