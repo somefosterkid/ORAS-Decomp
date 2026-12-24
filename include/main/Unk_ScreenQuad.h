@@ -6,6 +6,8 @@
 #include "MathTypes.h"
 #include "main/Unk_RenderDispatch.h"
 
+namespace nw { namespace gfx { struct ResTexture; } }
+
 struct Unk_QuadVertex {
     Vec3 m_pos;
     Vec4 m_color;
@@ -37,7 +39,9 @@ struct Unk_QuadImage {
     u8 m_4;
     u8 m_5[3];
     s32 m_8;
-    u8 m_c[0x34];
+    u8 m_c[0x14];
+    nw::gfx::ResTexture *m_20;  // +0x20: the texture drawn into it (code.bin 0x00372C84)
+    u8 m_24[0x1c];
 };
 
 struct Unk_QuadImageList {
