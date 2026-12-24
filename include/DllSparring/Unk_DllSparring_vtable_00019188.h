@@ -81,7 +81,10 @@ public:
     virtual void vf15(u32 a1);  // slot 15, DllSparring:00011430
     virtual void vf16();  // slot 16, DllSparring:000114C0
     virtual void vf17();  // slot 17, DllSparring:00011438
-    s32 m_4;  // +0x4: state (index into the state handler table)
+    union {
+        s32 m_4;      // +0x4: state (index into the state handler table)
+        s8 m_4_byte;  // the same field, as vf8 reads it (ldrsb)
+    };
     u32 m_8;  // +0x8, 2 fn
     void *m_c;  // +0xc, 5 fn
     Unk_DllSparring_vtable_00019188_Target *m_10;  // +0x10, 15 fn
