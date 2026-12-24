@@ -5,8 +5,12 @@
 
 // The class of 0x78568, which calls the object at +0xCA4 with the signed byte at +0x882.
 // Names guessed.
+struct Unk_DllTownmap_Window;
 struct Unk_DllBattle_00078568_A {
     u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    Unk_DllTownmap_Window *m_c;
     void f_DllBattle_0007DBA8(u32 b, s32 value);
 };
 
