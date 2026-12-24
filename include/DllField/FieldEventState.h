@@ -38,6 +38,7 @@ struct FieldEventState {
     union {
         FieldEventStep m_step;          // +0x10
         FieldEventMotionStep m_motion;  // +0x10
+        f32 m_range[2];                 // +0x10: a from/to pair (DllField:0x0003B250)
     };
 };
 
