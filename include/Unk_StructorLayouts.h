@@ -366,6 +366,7 @@ struct Unk_main_vtable_005DE60C {
     virtual void vf2();
     virtual void vf3(u32 a1);
     Unk_main_vtable_005DE60C(u32 a);
+    Unk_main_vtable_005DE60C(class Unk_main_Heap *heap);  // the same constructor, given the heap it holds
     union {
         u32 m_4;  // as the constructor takes it
         class Unk_main_Heap *m_childHeap;  // the child heap it owns (DressUp core factories)
