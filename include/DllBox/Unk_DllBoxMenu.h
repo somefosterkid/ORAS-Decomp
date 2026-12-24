@@ -2,6 +2,7 @@
 #include "types.h"
 #include "DllBox/Unk_DllBoxDispatch.h"
 #include "DllBox/Unk_DllBoxTriple.h"
+class Unk_main_vtable_005E0D68;
 struct Unk_DllBoxUiCtx {
     u8 pad_00[4];
     void *m_04;
@@ -25,7 +26,7 @@ struct Unk_DllBoxMenuHolder {
 struct Unk_DllBoxMenuOwner {
     u32 m_00;
     u32 m_04;
-    u32 m_08;
+    Unk_main_vtable_005E0D68 *m_08;
     u8 pad_0c[0x18];
     u32 m_24;
     u8 pad_28[8];
