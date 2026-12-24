@@ -2,10 +2,21 @@
 #define INCLUDE_DLLPOKELIST_UNK_DLLPOKELIST_RODATA12000_H
 #include "types.h"
 #include "DllPokeList/Unk_DllPokeList_ListParam.h"
-// the const block at 0x00012000: 0x2CF0 addresses its list setup record at +0x130 from this base
+// the const block at 0x00012000: the steps address their list setup records from this base
+// (+0x10 by 0xC0C4, +0x70 by 0xC804, +0x130 by 0x2CF0)
 struct Unk_DllPokeList_Rodata12000 {
-    u8 m_000[0x130];
+    u8 m_000[0x10];
+    Unk_DllPokeList_ListParam m_010;
+    u8 m_030[0x40];
+    Unk_DllPokeList_ListParam m_070;
+    u8 m_090[0xa0];
     Unk_DllPokeList_ListParam m_130;
 };
 extern const Unk_DllPokeList_Rodata12000 data_DllPokeList_00012000;
+// the same for the records around 0x00012400 (+0xf0 by 0xCF5C)
+struct Unk_DllPokeList_Rodata12400 {
+    u8 m_000[0xf0];
+    Unk_DllPokeList_ListParam m_0f0;
+};
+extern const Unk_DllPokeList_Rodata12400 data_DllPokeList_00012400;
 #endif
