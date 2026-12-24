@@ -30,4 +30,19 @@ struct Unk_DllBattle_000D1150_Ctx {
     u8 unk_14[0x815 - 0x14];
     u8 m_815;
 };
+// 0x00009C24: the 24 Pokemon slots the command looks its target and source up in
+struct Unk_DllBattle_00009C24_Party {
+    u8 unk_0[0x84];
+    Unk_DllBattle_000D1150_Poke *m_84[0x18];
+};
+struct Unk_DllBattle_00009C24_Obj {
+    Unk_DllBattle_000D1150_Ctx *m_0;
+    u32 m_4;
+    Unk_DllBattle_00009C24_Party *m_8;
+};
+struct Unk_DllBattle_00009C24_Args {
+    u32 m_0;
+    u32 m_4;
+    s32 m_8;
+};
 #endif
