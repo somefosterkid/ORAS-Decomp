@@ -1,0 +1,23 @@
+//! 0x004E6BD8 sub_main_004E6BD8
+#include "types.h"
+static inline s32 ToUpper(s32 c) {
+    if ((u32)(c - 'a') <= 'z' - 'a') {
+        c -= 0x20;
+    }
+    return c;
+}
+static __forceinline s32 CopyUpper(u16 *dst, const signed char *src, s32 n) {
+    s32 i;
+    for (i = 0; i < n; i++) {
+        signed char c = src[i];
+        if (!c) {
+            break;
+        }
+        dst[i] = (signed char)ToUpper(c);
+    }
+    dst[i] = 0;
+    return i;
+}
+extern "C" s32 sub_main_004E6BD8(const signed char *self, u16 *dst) {
+    return CopyUpper(dst, self, 4);
+}
