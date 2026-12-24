@@ -3,14 +3,15 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DC848_H
 
 #include "types.h"
+#include "main/Unk_main_vtable_005DC398.h"
+#include "main/Unk_sub_main_003346EC.h"
 
 
 // module code.bin; vtable of 13 slots
 // RTTI: ...::WaveSound
 //   base ...::BasicSound at +0x0 (Unk_main_vtable_005DC398)
-class Unk_main_vtable_005DC848 {
+class Unk_main_vtable_005DC848 : public Unk_main_vtable_005DC398 {
 public:
-    virtual void vf0();  // slot 0
     virtual ~Unk_main_vtable_005DC848();  // slots 1,2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
@@ -22,33 +23,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12();  // slot 12
-    u8 unk_4[0xc];
-    void * m_10;  // +0x10, 1 fn
-    u8 unk_14[0x1c];
-    f32 m_30;  // +0x30, 1 fn
-    f32 m_34;  // +0x34, 1 fn
-    f32 m_38;  // +0x38, 1 fn
-    f32 m_3c;  // +0x3c, 1 fn
-    f32 m_40;  // +0x40, 1 fn
-    f32 m_44;  // +0x44, 1 fn
-    f32 m_48;  // +0x48, 1 fn
-    u32 m_4c;  // +0x4c, 1 fn
-    u32 m_50;  // +0x50, 1 fn
-    u8 unk_54[0x4];
-    f32 m_58;  // +0x58, 1 fn
-    f32 m_5c;  // +0x5c, 1 fn
-    f32 m_60;  // +0x60, 1 fn
-    u8 unk_64[0x8];
-    u32 m_6c;  // +0x6c, 1 fn
-    u32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x18];
-    u32 m_8c;  // +0x8c, 1 fn
-    u32 m_90;  // +0x90, 1 fn
-    u8 unk_94[0x4];
-    u8 m_98;  // +0x98, 1 fn
-    u8 m_99;  // +0x99, 1 fn
-    s8 m_9a;  // +0x9a, 1 fn
-    u8 unk_9B[0x3];
+    u8 unk_9C[0x2];
     u8 m_9e;  // +0x9e, 1 fn
     u8 unk_9F[0xd];
     u32 m_ac;  // +0xac, classgrow: game access sites
@@ -69,7 +44,9 @@ public:
     void * m_118;  // +0x118, 2 fn
     u8 m_11c;  // +0x11c, 2 fn
     u8 m_11d;  // +0x11d, 3 fn
-    u8 unk_11E[0xa2];
+    u8 unk_11E[0x2];
+    Unk_sub_main_003346EC m_member120;  // +0x120
+    u8 unk_121[0x9f];
     u8 m_1c0;  // +0x1c0, 1 fn
 };
 
