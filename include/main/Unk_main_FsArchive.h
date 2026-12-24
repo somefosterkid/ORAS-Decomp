@@ -26,7 +26,7 @@ public:
     virtual void vf3();
     virtual s32 vf4(const Unk_main_FsPath &path);
     virtual void vf5();
-    virtual s32 vf6(const Unk_main_FsPath &path, u32 a, u32 b);
+    virtual s32 vf6(const Unk_main_FsPath &path, s64 size);
     virtual s32 vf7(const Unk_main_FsPath &path);
 };
 extern "C" Unk_main_FsArchive *sub_main_00143DC8(const u16 *path);
