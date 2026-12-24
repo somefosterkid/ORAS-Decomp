@@ -32,6 +32,29 @@ struct Unk_DllBoxMenuOwner {
     u8 pad_28[8];
     u16 m_30;
 };
+// object at +0x28 of the slot state; only vtable slot 8 (+0x20) is called
+class Unk_DllBoxSlotListener {
+public:
+    virtual void Slot00();
+    virtual void Slot04();
+    virtual void Slot08();
+    virtual void Slot0C();
+    virtual void Slot10();
+    virtual void Slot14();
+    virtual void Slot18();
+    virtual void Slot1C();
+    virtual void Slot20();
+};
+// the box data at view+8 that is handed on as one object
+struct Unk_DllBoxHeld {
+    u8 m_000[0x4F4];
+    u8 m_4f4;
+    u8 m_4f5;
+    u8 m_4f6;       // width
+    u8 m_4f7;       // height
+    u8 m_4f8;
+    u8 m_4f9;
+};
 struct Unk_DllBoxSlot {
     u8 pad_00[0x14];
     u32 m_14;
@@ -39,16 +62,24 @@ struct Unk_DllBoxSlot {
     u32 m_1c;
     u8 pad_20[4];
     Unk_DllBoxSlotTable *m_24;
+    Unk_DllBoxSlotListener *m_28;
 };
 struct Unk_DllBoxMenuView {
     Unk_DllBoxUiCtx *m_00;
     Unk_DllBoxSlot *m_04;
-    u8 m_08[0x4F4];
-    u8 m_4fc;       // box shown (from 30 on: the box minus 30)
-    u8 m_4fd;       // slot, 0xFD none, 0xFE for the boxes from 30 on
-    u8 m_4fe;
-    u8 m_4ff;
-    u8 pad_500[4];
+    union {
+        struct {
+            u8 m_08[0x4F4];
+            u8 m_4fc;       // box shown (from 30 on: the box minus 30)
+            u8 m_4fd;       // slot, 0xFD none, 0xFE for the boxes from 30 on
+            u8 m_4fe;
+            u8 m_4ff;
+            u8 pad_500;
+            u8 m_501;
+            u8 pad_502[2];
+        };
+        Unk_DllBoxHeld m_held;  // +0x8
+    };
     Unk_DllBoxDispatch m_504;
     Unk_DllBoxSink *m_520;
     u8 pad_524[4];
@@ -61,7 +92,9 @@ struct Unk_DllBoxMenuView {
     u8 m_539;
     u8 pad_53a[2];
     u32 m_53c;
-    u8 pad_540[0xC];
+    u8 pad_540[4];
+    s32 m_544;
+    s32 m_548;
     f32 m_54c;      // height between the two panes, while m_550 is 1
     u8 m_550;
     u8 pad_551[7];
