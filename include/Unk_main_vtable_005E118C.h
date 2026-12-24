@@ -12,7 +12,12 @@ void sub_00481C44(Unk_main_vtable_005E118C* self);
 // RTTI: xy_system::H3dShaderModel : gfl::grp::g3d::H3dModel (vtable 005E118C, 0x17C bytes, constructor 0x00482458).
 class Unk_main_vtable_005E118C : public Unk_main_vtable_005DDFFC {
 public:
+#ifdef UNK_MAIN_VTABLE_005E118C_CTOR_INLINE
+    // code.bin:0x00482458, inlined into the constructor of the subclass
+    Unk_main_vtable_005E118C() : m_160(0), m_164(0), m_168(0), m_16c(0), m_170(0), m_174(0x31), m_178(0) {}
+#else
     Unk_main_vtable_005E118C();  // code.bin:0x00482458
+#endif
 #ifdef UNK_MAIN_VTABLE_005E118C_DTOR_OUT_OF_LINE
     virtual ~Unk_main_vtable_005E118C();  // slots 0,1; code.bin:0x004824C0 (D1)
 #else
