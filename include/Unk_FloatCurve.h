@@ -23,6 +23,15 @@ struct Unk_FloatSegment {
         coef[2] = c2;
         coef[3] = c3;
     }
+    // the line through (start, v0) and (end, v1); 0x005440CC and 0x00547204 match with both values as arguments
+    void SetLinear(f32 start, f32 end, f32 v0, f32 v1) {
+        startFrame = start;
+        endFrame = end;
+        coef[0] = v0;
+        coef[1] = (v1 - v0) / (end - start);
+        coef[2] = 0.0f;
+        coef[3] = 0.0f;
+    }
     // the cubic through (start, v0) and (end, v1) with slopes m0 and m1
     void SetHermite(f32 start, f32 end, f32 v0, f32 v1, f32 m0, f32 m1) {
         startFrame = start;
