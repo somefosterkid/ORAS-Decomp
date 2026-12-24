@@ -14,7 +14,8 @@ extern "C" void sub_DllBattle_000716F0(void *flow, u32 event);
 // the value is an int or a pointer (the record at +0x433c is passed by address), so it is not typed here
 extern "C" void sub_DllBattle_0007180C(int key, ...);
 extern "C" void sub_DllBattle_00071748(int key, int value);
-extern "C" void sub_DllBattle_0007126C(u32 key, u32 value);
+// as above: 00065B34 passes the address of the move number under key 0x40
+extern "C" void sub_DllBattle_0007126C(u32 key, ...);
 
 // the record at flow +0x433c: nine words, a 7 bit count in its second halfword
 union BtlHandRecord {
@@ -48,7 +49,42 @@ struct BtlFlowRule {
     u8 m_3;
 };
 
-struct BtlWork1260;
+// the used move handed through the damage code: its number and its type
+struct BtlWazaRef {
+    u16 m_waza;
+    u16 m_2;
+    u16 m_4;
+    u8 m_type;                             // +6: event variable 0x16
+};
+
+// one hit of a damage record (stride 6)
+struct BtlHitEntry {
+    u16 m_damage;                          // +0: summed over all entries by 000259FC (Rev 2)
+    u8 m_pokeId;                           // +2: index into BtlPartyList::m_member
+    u8 m_3;
+    u16 m_4;
+};
+
+// the damage record of one hit list (flow +0x126c, +0x1270): 00064B20 deals nothing while it has no entry
+struct BtlDamageRec {
+    u16 m_0;
+    u8 m_count;                            // +2: entries filled
+    u8 m_3;
+    u32 m_4;                               // +4: handed on by 00064B20
+    BtlHitEntry m_entry[1];                // +8: m_count of them
+};
+
+// the flag word 00064B20 hands on by value
+union BtlHitOption {
+    u32 m_raw;
+    struct {
+        u32 m_0 : 1;
+        u32 m_1 : 1;
+    };
+};
+
+struct BtlPokeSet;
+typedef BtlPokeSet BtlWork1260;            // older name of the list at +0x1260 (draft of 00068D64)
 // the parties of the four clients (flow +8)
 struct BtlPartyList_Party {
     Unk_DllBattle_PokeParam *m_member[6];
@@ -61,6 +97,8 @@ extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
 struct BtlPartyList {
     u32 m_0;
     BtlPartyList_Party m_party[4];         // +4
+    u8 m_74[0x84 - 0x74];
+    Unk_DllBattle_PokeParam *m_member[24]; // +0x84: every pokemon by its id (000259FC, 00069A1C)
 
     BtlPartyList_Party *Get(u32 id)
     {
@@ -68,6 +106,18 @@ struct BtlPartyList {
             sub_DllBattle_000003A8(0, 0, 0);
         }
         return &m_party[id];
+    }
+
+    // the pokemon with this id (asserts the range and that it is there: 0001ECE4, 000259FC)
+    Unk_DllBattle_PokeParam *GetMember(u32 id)
+    {
+        if (id >= 24) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        if (m_member[id] == 0) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        return m_member[id];
     }
 };
 
@@ -137,14 +187,31 @@ struct BtlServerFlow {
     BtlActEntry m_actions[20];             // +0x10bc
     u8 m_11fc[0x120c - 0x11fc];
     Unk_DllBattle_EntryList10 m_120c;
-    u8 m_122a[0x1260 - 0x122a];
-    BtlWork1260 *m_1260;                  // +0x1260
-    u8 m_1264[0x433c - 0x1264];
+    u8 m_122a[0x1258 - 0x122a];
+    BtlPokeSet *m_1258;                    // +0x1258: first hit list (rate m_126c)
+    BtlPokeSet *m_125c;                    // +0x125c: second hit list (rate m_1270)
+    BtlPokeSet *m_1260;                    // +0x1260
+    u8 m_1264[4];
+    BtlPokeSet *m_1268;                    // +0x1268
+    BtlDamageRec *m_126c;                   // +0x126c
+    BtlDamageRec *m_1270;                   // +0x1270
+    u8 m_1274[0x433c - 0x1274];
     BtlHandRecord m_record;               // +0x433c
     u8 m_4360[0x437c - 0x4360];
     Unk_DllBattle_Bits_00070FD0 m_state;  // +0x437c
     u8 m_4380[0x4677 - 0x4380];
     u8 m_4677;
+};
+
+// saves the state word of the flow for one event and puts it back at the end of the block (0001ECE4, 00064B20)
+class BtlStateSave {
+public:
+    explicit BtlStateSave(Unk_DllBattle_Bits_00070FD0 *state) : m_state(state), m_saved(sub_DllBattle_00070FD0(state)) {}
+    ~BtlStateSave() { m_state->m_raw = m_saved; }
+
+private:
+    Unk_DllBattle_Bits_00070FD0 *m_state;
+    u32 m_saved;
 };
 
 static inline void BtlEventVar_SetPoke(int key, const Unk_DllBattle_PokeParam *poke)
@@ -161,6 +228,14 @@ struct BtlPokeSet {
     u8 m_cursor;          // +0x70
 
     void rewind() { m_cursor = 0; }
+    // the i-th pokemon, 0 past the end
+    Unk_DllBattle_PokeParam *at(u32 i)
+    {
+        if (i < m_count) {
+            return m_poke[i];
+        }
+        return 0;
+    }
     Unk_DllBattle_PokeParam *next()
     {
         if (m_cursor < m_count) {

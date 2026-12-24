@@ -6,43 +6,9 @@
 #include "Vec3.h"
 #include "HeapNew.h"
 #include "DllField/FieldUnitOwner.h"
+#include "DllField/FieldStickCommand.h"
 struct Unk_DllField_vtable_00107254_8;
 class Unk_DllField_vtable_0010A848;
-
-// the module's allocation stub: (size, heap)
-extern "C" void *sub_DllField_000004B0(u32 size, Unk_main_Heap *heap);
-
-// a heap table: pointer, capacity, two counters cleared
-struct Unk_DllField_FieldUnitList {
-    void **m_data;
-    u32 m_capacity;
-    u32 m_count;
-    u32 m_c;
-    Unk_DllField_FieldUnitList(u32 capacity, Unk_main_Heap *heap)
-    {
-        m_data = static_cast<void **>(sub_DllField_000004B0(capacity * sizeof(void *), heap));
-        m_capacity = capacity;
-        m_count = 0;
-        m_c = 0;
-    }
-};
-
-// m_owner points back at the unit (set at the end of its constructor); the rest is not read by it
-struct Unk_DllField_FieldUnitRef {
-    u32 m_0;
-    Unk_DllField_vtable_0010A848 *m_owner;
-    u32 m_8;
-    u32 m_c;
-    Unk_DllField_FieldUnitRef() : m_0(0x20), m_owner(0), m_8(0), m_c(0) {}
-};
-
-// the two tables of the unit (16 and 2 entries) and the back reference
-struct Unk_DllField_FieldUnitTables {
-    Unk_DllField_FieldUnitList m_0;   // unit +0x58
-    Unk_DllField_FieldUnitList m_10;  // unit +0x68
-    Unk_DllField_FieldUnitRef m_20;   // unit +0x78
-    Unk_DllField_FieldUnitTables(Unk_main_Heap *heap) : m_0(16, heap), m_10(2, heap) {}
-};
 
 // position and two axes behind a u16
 struct Unk_DllField_FieldUnitBasis {
@@ -81,7 +47,7 @@ public:
 
 // the unit's primary vtable (7 slots) and the AttrCheckInterface vtable at +4
 struct Unk_DllField_FieldUnitVt {
-    virtual void vf0(u32 a1);
+    virtual s32 vf0(u32 command);
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(u32 a1, u32 a2);
@@ -102,7 +68,7 @@ struct Unk_DllField_FieldUnitAttrCheck {
 class Unk_DllField_vtable_0010A848 : public Unk_DllField_FieldUnitVt, public Unk_DllField_FieldUnitAttrCheck {
 public:
     Unk_DllField_vtable_0010A848(Unk_DllField_vtable_00107254_34 *src);
-    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
+    virtual s32 vf0(u32 command);  // slot 0: whether the unit takes this stick command (0x00029530)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
@@ -138,7 +104,7 @@ public:
     u8 m_52;  // fieldinfer: +0x52, 1 fn (asm)
     u8 unk_53[0x1];
     u32 m_54;  // fieldinfer: +0x54, 2 fn (asm)
-    Unk_DllField_FieldUnitTables m_58;  // +0x58..+0x87
+    FieldStickCommand m_58;  // +0x58..+0x87
     u16 m_88;  // fieldinfer: +0x88, 2 fn (asm)
     u8 unk_8A[0x2];
     u32 m_8c;  // fieldinfer: +0x8c, 2 fn (asm)

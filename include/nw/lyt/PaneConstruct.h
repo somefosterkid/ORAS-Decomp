@@ -69,16 +69,16 @@ public:
     Vec3 m_rotate;         // +0x34
     Float2 m_scale;        // +0x40
     PaneSize m_paneSize;   // +0x48
-    u8 m_unk50[0x64];
+    f32 m_localMtx[12];    // +0x50, the two 3x4 matrices sub_00322C18 resets
+    f32 m_globalMtx[12];   // +0x80
+    u32 m_unkB0;           // +0xB0, sub_00322C18 clears it
     u8 m_alpha;            // +0xB4
     u8 m_globalAlpha;      // +0xB5
     u8 m_flagB6;           // +0xB6
     u8 m_flag;             // +0xB7
     char m_name[17];       // +0xB8
     char m_userData[9];    // +0xC9
-    f32 m_mtx[12];         // +0xD4, the two 3x4 matrices sub_00322C18 resets
-    f32 m_globalMtx[12];   // +0x104
-    u32 m_unk134;          // +0x134
+    u8 m_padD2[2];         // the derived classes start at +0xD4 (TextBox::m_textBuf)
 };
 
 }  // namespace lyt

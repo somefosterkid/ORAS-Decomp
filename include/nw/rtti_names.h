@@ -69,7 +69,6 @@
 #include "Unk_main_vtable_005DBEB4.h"
 #include "Unk_main_vtable_005DBED8.h"
 #include "Unk_main_vtable_005DBFBC.h"
-#include "Unk_main_vtable_005DC048.h"
 #include "Unk_main_vtable_005DC0DC.h"
 #include "Unk_main_vtable_005DC1A4.h"
 #include "Unk_main_vtable_005DC1FC.h"
@@ -209,7 +208,6 @@ typedef ::Unk_main_vtable_005DBEB4 Drawer;
 typedef ::Unk_main_vtable_005DBEA4 Group;
 typedef ::Unk_main_vtable_005DBED8 Layout;
 typedef ::Unk_main_vtable_005DBFBC Picture;
-typedef ::Unk_main_vtable_005DC048 TextBox;
 }  // namespace lyt
 namespace snd {
 typedef ::Unk_main_vtable_005DC378 FxReverb;

@@ -5,39 +5,15 @@
 #include "types.h"
 #include <new>
 #include "MathTypes.h"
+#include "main/Mtx34Identity.h"
 #include "main/Unk_SkeletonPose.h"
 #include "nw_gfx_SceneNode_g6t888.h"
 #include "proto/sub_001452B4.h"
 #include "Unk_ModelBuilder_002F6678.h"
 
-extern "C" s32 data_0062F878;
-extern "C" Unk_CopiedMtx34 data_006AD54C;
-extern "C" void sub_00126174(s32 *guard);
-extern "C" s32 sub_003031FE(s32 *guard);
-
-inline const Mtx34 &Unk_IdentityMtx34() {
-    if (!(data_0062F878 & 1) && sub_003031FE(&data_0062F878) != 0) {
-        f32 one = 1.0f;
-        data_006AD54C.m[0][0] = one;
-        data_006AD54C.m[0][1] = 0.0f;
-        data_006AD54C.m[0][2] = 0.0f;
-        data_006AD54C.m[0][3] = 0.0f;
-        data_006AD54C.m[1][0] = 0.0f;
-        data_006AD54C.m[1][1] = 1.0f;
-        data_006AD54C.m[1][2] = 0.0f;
-        data_006AD54C.m[1][3] = 0.0f;
-        data_006AD54C.m[2][0] = 0.0f;
-        data_006AD54C.m[2][1] = 0.0f;
-        data_006AD54C.m[2][2] = 1.0f;
-        data_006AD54C.m[2][3] = 0.0f;
-        sub_00126174(&data_0062F878);
-    }
-    return data_006AD54C;
-}
-
 // a matrix that starts as the identity
 struct Unk_InitMtx34 : public Mtx34 {
-    Unk_InitMtx34() { sub_001452B4(this, &Unk_IdentityMtx34()); }
+    Unk_InitMtx34() { sub_001452B4(this, &Mtx34Identity()); }
 };
 
 // an allocator-first array as the model holds it empty (allocator, elements, end, 30-bit capacity, 2-bit kind):
@@ -88,6 +64,7 @@ public:
     virtual void vf7();
     virtual void vf8();
     virtual u32 vf9(nw::os::IAllocator *allocator);    // slot 9: allocates what the object needs; bit 31: failed
+    void AttachChild(Unk_TransformNode_sub_002F7D04 *child);
     nw::os::IAllocator *m_Allocator;                   // +0x04
     void *m_Res;                                       // +0x08
     Unk_TransformNode_sub_002F7D04 *m_Parent;          // +0x0c
@@ -97,21 +74,59 @@ public:
 };
 extern "C" s32 sub_004B9D54(Unk_TransformNode_sub_002F7D04 *node, Unk_TransformNode_sub_002F7D04 *child);
 
-// nw::ut::PushBackRef, forced inline: armcc leaves the template out of line in a function of this size
+// room for capacity children: the elements move into the new storage, the old storage is freed
+__forceinline bool Unk_ReserveChildren_002F6678(nw::ut::AllocMoveArray<Unk_TransformNode_sub_002F7D04 *> *array, s32 capacity) {
+    if (array->Capacity() >= capacity) {
+        return true;
+    }
+    if (array->m_Allocator == 0 || (array->m_SizeWord & 0xC0000000) != (static_cast<u32>(nw::ut::ARRAY_VARIABILITY) << 30)) {
+        return false;
+    }
+    Unk_TransformNode_sub_002F7D04 **elements = static_cast<Unk_TransformNode_sub_002F7D04 **>(
+        array->m_Allocator->Alloc(sizeof(Unk_TransformNode_sub_002F7D04 *) * capacity, 0x20));
+    if (elements == 0) {
+        return false;
+    }
+    s32 size = 0;
+    if (array->m_Elements != array->m_End) {
+        nw::ut::CopyRange(array->m_Elements, array->m_End, elements);
+        size = array->Size();
+    }
+    if (array->m_Elements != 0) {
+        array->m_Allocator->Free(array->m_Elements);
+    }
+    array->m_End = elements + size;
+    array->m_Elements = elements;
+    array->m_SizeWord = (array->m_SizeWord & 0xC0000000) | capacity;
+    return true;
+}
+
+// append a child; true when the array took it
 __forceinline bool Unk_PushChild_002F6678(nw::ut::AllocMoveArray<Unk_TransformNode_sub_002F7D04 *> *array,
                                           Unk_TransformNode_sub_002F7D04 *const &child) {
     bool ok = true;
-    if (!(array->Capacity() > array->Size())) {
-        ok = nw::ut::ReserveRef(array, array->Capacity() != 0 ? array->Capacity() * 2 : 1);
+    s32 capacity = array->Capacity();
+    if (array->Size() >= capacity) {
+        ok = Unk_ReserveChildren_002F6678(array, capacity != 0 ? capacity * 2 : 1);
     }
     if (ok) {
         Unk_TransformNode_sub_002F7D04 **slot = array->m_End;
         if (slot != 0) {
             *slot = child;
         }
-        array->m_End = array->m_End + 1;
+        ++array->m_End;
     }
     return ok;
+}
+
+// make child a child of this node: not when it is an ancestor of the node or already has a parent
+__forceinline void Unk_TransformNode_sub_002F7D04::AttachChild(Unk_TransformNode_sub_002F7D04 *child) {
+    if (m_Parent != 0 && (m_Parent == child || sub_004B9D54(m_Parent, child))) {
+        return;
+    }
+    if (child->m_Parent == 0 && Unk_PushChild_002F6678(&m_Children, child)) {
+        child->m_Parent = m_Owner;
+    }
 }
 
 class Unk_Model_002F6678 : public Unk_TransformNode_sub_002F7D04 {

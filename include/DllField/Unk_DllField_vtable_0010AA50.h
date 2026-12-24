@@ -6,6 +6,7 @@
 class Unk_DllField_vtable_0010AA50;
 #include "proto/f_DllField_000708C4.h"
 #include "Unk_Key16_0016BD7C.h"
+#include "MathTypes.h"
 
 // Member at +0x8 with a real destructor (code.bin:003A5E9C, empty); layout unknown past 8 bytes.
 struct Unk_DllField_AA50Member08 {
@@ -16,18 +17,46 @@ struct Unk_DllField_AA50Member08 {
 
 // request record at m_28 of the base (0x38 bytes, cleared then filled by the sub-process setup)
 struct Unk_DllField_AA50Req {
-    u32 m_00;
+    union {
+        f32 m_00;
+        u32 m_00word;  // the same word where a setup copies it as an integer
+    };
     u32 m_04;
-    u32 m_08;
-    u32 m_0c;
+    union {
+        u32 m_08;
+        f32 m_08f;
+    };
+    union {
+        u32 m_0c;
+        f32 m_0cf;
+    };
     u8 m_10;
-    u8 unk_11[0x17];
+    u8 unk_11[0x7];
+    Unk_Key16_0016BD7C m_18;
     u32 m_28;
     u8 m_2c;
     u8 m_2d;
     u8 unk_2E[0x2];
     u32 m_30;
     u32 m_34;
+
+    void Clear() {
+        u32 *words = reinterpret_cast<u32 *>(this);
+        words[0] = 0;
+        words[1] = 0;
+        words[2] = 0;
+        words[3] = 0;
+        words[4] = 0;
+        words[5] = 0;
+        words[6] = 0;
+        words[7] = 0;
+        words[8] = 0;
+        words[9] = 0;
+        words[10] = 0;
+        words[11] = 0;
+        words[12] = 0;
+        words[13] = 0;
+    }
 };
 
 // the same work buffer while the sub-process picks: the four picked keys and their slots

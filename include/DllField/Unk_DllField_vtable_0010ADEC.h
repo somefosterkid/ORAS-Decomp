@@ -6,6 +6,8 @@
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
 #include "DllField/Unk_DllField_vtable_0010ABCC.h"
 
+struct Unk_FieldUnit_0016BD7C;
+
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010ADEC_Poly {
     virtual void vf0(u32 a1, u32 a2);
@@ -53,13 +55,13 @@ public:
     u8 m_51;  // +0x51, 1 fn
     u8 unk_52[0x2];
     u32 m_54;  // +0x54, copied into the request (0x000BC63C)
-    u32 m_58;  // +0x58, 1 fn
+    u32 m_58;  // +0x58, handle
     u32 m_5c;  // +0x5c, 1 fn
     u32 m_60;  // +0x60, 1 fn
     Unk_DllField_vtable_0010ADEC_Poly *m_64;  // +0x64, 1 fn, slots called 0x4,0x8
     u8 unk_68[0x4];
-    u32 m_6c;  // +0x6c, 1 fn
-    u32 m_70;  // +0x70, 1 fn
+    Unk_FieldUnit_0016BD7C *m_6c;  // +0x6c, the unit whose key is requested
+    Unk_DllField_AA50Sub *m_70;    // +0x70, the object created from the request
     u8 unk_74[0x18c];
     Unk_DllField_0010ADEC_Panel m_200;  // +0x200
 };
