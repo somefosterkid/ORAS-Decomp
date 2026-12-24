@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_00109E90_H
 
 #include "types.h"
+
+struct Unk_DllField_vtable_00109E18_State;
+struct Unk_DllField_vtable_00109E18_Ctx;
 #include "iface/Unk_iface_field_mmodel_FieldMoveModelEffectMoveEffectBase.h"
 
 
@@ -17,11 +20,11 @@ public:
     virtual void vf3(u32 a1, u32 a2, u32 a3);  // slot 3 (parameters: lower bound from code)
     virtual void vf4(u32 a1, u32 a2, u32 a3);  // slot 4 (parameters: lower bound from code)
     virtual void vf5();  // slot 5
-    virtual void vf6(u32 a1, u32 a2);  // slot 6 (parameters: lower bound from code)
+    virtual u32 vf6(Unk_DllField_vtable_00109E18_State* a1, Unk_DllField_vtable_00109E18_Ctx* a2);  // slot 6 (parameters: lower bound from code)
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
-    virtual void vf10();  // slot 10
+    virtual u32 vf10();  // slot 10
     virtual void vf11();  // slot 11
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     virtual void vf13();  // slot 13
