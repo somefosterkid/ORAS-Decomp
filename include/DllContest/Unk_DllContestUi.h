@@ -58,6 +58,12 @@ struct Unk_ContestSlotData {
 };
 extern const Unk_ContestSlotData data_DllContest_00014000;
 
+// Screen slot of the n-th contestant.
+inline const u8& Unk_ContestScreenSlot(s32 n) {
+    const Unk_ContestSlotData& table = data_DllContest_00014000;
+    return table.m_slot[n];
+}
+
 // The contest screen object; the field names are guesses, only the offsets are the game's.
 class Unk_DllContestUi {
     u8 unk_0[0x18];
