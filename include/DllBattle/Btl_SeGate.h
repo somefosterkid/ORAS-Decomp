@@ -85,12 +85,6 @@ struct Btl_SeSkip {
 };
 
 // sound request made unless the gate object says no; callers pass the whole argument trio
-static __forceinline void Btl_PlaySeIfIdle(Btl_SeBusy *gate, int id) {
-    if (gate == 0 || gate->IsBusy() == 0) {
-        sub_DllBattle_00000240(id, 0, -1, 0);
-    }
-}
-
 static __forceinline void Btl_PlaySeIfNotSkipped(Btl_SeSkip *gate, int id, int c, int b) {
     if (gate->IsSkipped() == 0) {
         sub_DllBattle_00000240(id, 0, b, c);
@@ -106,6 +100,19 @@ struct Btl_SelToggle {
     s8 m_e5;
     u8 m_pade6[0xa];
 };
+
+// what the gate object says, 0 without one
+static __forceinline int Btl_AskBusy(Btl_SeBusy *gate) {
+    return gate != 0 ? gate->IsBusy() : 0;
+}
+
+// the answer is read through a reference: armcc then keeps the second test of the joined value, as the game has it
+static __forceinline void Btl_PlaySeIfIdle(Btl_SelToggle *self, int id) {
+    const int &busy = Btl_AskBusy(self->m_20);
+    if (busy == 0) {
+        sub_DllBattle_00000240(id, 0, -1, 0);
+    }
+}
 
 struct Btl_SelListener {
     virtual void OnSel(int msg) = 0;
