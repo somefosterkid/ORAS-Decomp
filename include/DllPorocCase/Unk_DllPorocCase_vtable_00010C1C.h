@@ -9,7 +9,7 @@ class Unk_DllField_vtable_00107604;
 // second base (print::MsgCallback) whose vptr sits at +0x74
 class Unk_PorocCaseMsgCallback {
 public:
-    virtual void vfCb0();
+    virtual s32 vfCb0(s32 step);  // DllPorocCase:0x0000E3EC
 };
 struct Unk_PorocCaseBuf {
     u8 unk_0[4];
@@ -38,6 +38,7 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
+    virtual s32 vfCb0(s32 step);  // DllPorocCase:0x0000E3EC (MsgCallback)
     virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
     u8 unk_78[0x8];
     Unk_PorocCaseBuf *m_80;  // +0x80, 2 fn

@@ -36,6 +36,7 @@ struct Unk_main_sub_00120D7C;
 class Unk_DllPssAssistPower_vtable_00004640 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener, public Unk_iface_app_ui_UITouchBarListener, public Unk_iface_app_tool_PaneList_CallBack {
 public:
     virtual void vf0();  // slot 0
+    virtual bool vf0(s32 id);  // UITouchBarListener, DllPssAssistPower:0x00002DFC
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

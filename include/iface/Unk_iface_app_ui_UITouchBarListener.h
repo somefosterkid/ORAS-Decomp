@@ -7,7 +7,7 @@
 
 class Unk_iface_app_ui_UITouchBarListener {
 public:
-    virtual void vf0(); // slot 0
+    virtual bool vf0(s32 id); // slot 0
     virtual void vf1(); // slot 1
     virtual void vf2(); // slot 2
 };
