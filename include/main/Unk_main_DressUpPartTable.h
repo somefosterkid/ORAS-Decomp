@@ -78,6 +78,7 @@ class Unk_main_vtable_005E1930;
 // the manager's part table for (m_4, m_5) of the asking object (code.bin 0x00494F8C)
 extern "C" Unk_main_DressUpPartTable *sub_main_00494F8C(Unk_main_vtable_005E1930 *manager, s32 a, s32 b);
 // registers the asking object with the manager (code.bin 0x0049EC38)
-extern "C" s32 sub_main_0049EC38(void *self, u32 heap1, u32 heap2);
+struct Unk_main_Heap;
+extern "C" void sub_main_0049EC38(void *self, Unk_main_Heap *heap1, Unk_main_Heap *heap2);
 
 #endif
