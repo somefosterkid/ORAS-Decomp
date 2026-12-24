@@ -1,16 +1,17 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); edited by hand since (g6t2639), do not re-run the tool
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DDB10_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DDB10_H
 
 #include "types.h"
+#include "gfl_anim_ReleaseAnimation.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_main_vtable_005DDB10_Poly {
-    virtual void vf0(u32 a1);
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005DDB10_Poly();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(u32 a1);
+    virtual void vf4();
+    nw::os::IAllocator *m_Allocator;  // +0x4
 };
 
 // module code.bin; vtable of 4 slots

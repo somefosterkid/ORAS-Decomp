@@ -1,7 +1,7 @@
 #ifndef MAIN_UNK_MAIN_VTABLE_005E17F0_H
 #define MAIN_UNK_MAIN_VTABLE_005E17F0_H
 #include "types.h"
-#include "main/Unk_Base00494C08.h"
+#include "main/Unk_00494C08.h"
 #include "main/Unk_main_004A0F50.h"
 
 #include "main/Unk_main_vtable_005E1940.h"
@@ -63,7 +63,7 @@ public:
     void sub_004936BC(s32 kind, void* arg);
 
 
-    virtual ~Unk_main_vtable_005E17F0();   // slots 0, 1
+    virtual ~Unk_main_vtable_005E17F0();  // slots 0,1
     virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();

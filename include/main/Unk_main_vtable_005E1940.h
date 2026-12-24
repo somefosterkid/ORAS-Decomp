@@ -2,7 +2,7 @@
 #define MAIN_UNK_MAIN_VTABLE_005E1940_H
 
 #include "types.h"
-#include "main/Unk_Base00494C08.h"
+#include "main/Unk_00494C08.h"
 #include <stddef.h>
 #include "Unk_Rec8_00396570.h"
 #include "main/Unk_main_vtable_005E17E0.h"
@@ -223,7 +223,7 @@ public:
     void sub_00497610();
     void sub_004979B8(s16 record, s16 slot, s32 value, s32 id);
 
-    virtual ~Unk_main_vtable_005E1940();   // slots 0, 1
+    virtual ~Unk_main_vtable_005E1940();  // slots 0,1
     virtual void vf2(); virtual void vf3();
     virtual void vf4(); virtual s32 vf5(); virtual s32 vf6(u32 arg); virtual void vf7();
     virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();

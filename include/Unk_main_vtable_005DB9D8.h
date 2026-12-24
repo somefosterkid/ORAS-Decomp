@@ -3,17 +3,16 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DB9D8_H
 
 #include "types.h"
+#include "nw_gfx_SceneNode_g6t888.h"
 
 
 // module code.bin; vtable of 4 slots
 // RTTI: ...::ParticleSceneUpdater
 //   base nw::gfx::GfxObject at +0x0
-class Unk_main_vtable_005DB9D8 {
+class Unk_main_vtable_005DB9D8 : public nw::gfx::GfxObject {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
-    virtual void vf3();  // slot 3
+    explicit Unk_main_vtable_005DB9D8(nw::os::IAllocator* allocator) : nw::gfx::GfxObject(allocator) {}
+    virtual ~Unk_main_vtable_005DB9D8();  // slots 0 and 1
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
