@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DC360_H
 
 #include "types.h"
+#include "proto/sub_002FFAAC.h"
 
 // Typed by g6w176 from the vtable, the constructor and the methods of this class (offsets: 32-bit ARM).
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
@@ -11,10 +12,10 @@ class Unk_SlotCall;
 class Unk_main_vtable_005DC1FC;
 struct Unk_SoundFileHook;
 
-struct Unk_main_vtable_005DC360 {
-    virtual ~Unk_main_vtable_005DC360();   // slots 0 and 1
-    virtual void vf2(u32 a1, u32 a2, u32 a3);
-    virtual void vf3(u32 a1, u32 a2);
+// Three vtables in one object (+0x0, +0x40, +0x8C), as its deleting destructor stores them. The bases whose destructors
+// have a body (empty after inlining) are the ones whose vtables survive there.
+struct Unk_main_vtable_005DC360_Base0 {
+    virtual ~Unk_main_vtable_005DC360_Base0() {}
 
     Unk_main_vtable_005DC1FC *m_4;   // +0x4 [ldr,ldrb]
     u32 m_8;   // +0x8 [ldr]
@@ -29,7 +30,12 @@ struct Unk_main_vtable_005DC360 {
     u32 m_30;  // fieldinfer: +0x30, 1 fn (asm)
     u8 unk_34[0x8];
     u32 m_3c;   // +0x3c [str]
-    u32 m_40;   // +0x40 [str]
+};
+
+struct Unk_main_vtable_005DC360_Base40 {
+    virtual ~Unk_main_vtable_005DC360_Base40() { Finalize(); }
+    void Finalize() {}
+
     u32 m_44;   // +0x44 [str]
     u32 m_48;   // +0x48 [str]
     u32 m_4c;   // +0x4c [str]
@@ -46,7 +52,12 @@ struct Unk_main_vtable_005DC360 {
     u32 m_7c;  // fieldinfer: +0x7c, 1 fn (asm)
     u8 unk_80[0x8];
     u32 m_88;   // +0x88 [str]
-    u32 m_8c;   // +0x8c [str]
+};
+
+struct Unk_main_vtable_005DC360_Base8C {
+    virtual ~Unk_main_vtable_005DC360_Base8C() { Finalize(); }
+    void Finalize() {}
+
     u32 m_90;   // +0x90 [str]
     u32 m_94;   // +0x94 [str]
     u32 m_98;   // +0x98 [str]
@@ -73,6 +84,15 @@ struct Unk_main_vtable_005DC360 {
     u32 m_10c;   // +0x10c [str]
     Unk_SlotCall *m_110;   // +0x110 [str]  // fieldinfer: was u32, 3 fn (asm)
     Unk_SoundFileHook *m_114;   // +0x114 [str]  // external file opener
+};
+
+struct Unk_main_vtable_005DC360 : Unk_main_vtable_005DC360_Base0, Unk_main_vtable_005DC360_Base40,
+                                  Unk_main_vtable_005DC360_Base8C {
+    virtual ~Unk_main_vtable_005DC360();   // slots 0 and 1
+    virtual void vf2(u32 a1, u32 a2, u32 a3);
+    virtual void vf3(u32 a1, u32 a2);
+    void Finalize() {}
+    static void operator delete(void* p) { sub_002FFAAC(p); }
 };
 
 #endif
