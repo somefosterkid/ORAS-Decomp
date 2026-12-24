@@ -10,7 +10,8 @@ struct Unk_SeqActor;
 struct Unk_SeqSlotObj {
     u8 pad_0[0x228];
     Vec3 m_228;
-    u8 pad_234[0x24c - 0x234];
+    u8 pad_234[0x240 - 0x234];
+    Vec3 m_240;
     Vec3 m_24c;
     u8 pad_258[0x3ec - 0x258];
     u32 m_3ec;
