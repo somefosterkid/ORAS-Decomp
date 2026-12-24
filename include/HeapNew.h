@@ -21,6 +21,7 @@ struct Unk_main_Heap {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
+    virtual u32 vf13();     // the heap's id
     void *m_4;
 };
 

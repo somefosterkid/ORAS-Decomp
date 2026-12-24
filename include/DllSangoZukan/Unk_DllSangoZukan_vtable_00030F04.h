@@ -9,7 +9,8 @@
 #include "DllSangoZukan/Unk_ZukanPair.h"
 struct Unk_main_Heap;
 struct Unk_DllBattle_Obj8;
-class Unk_DllSangoZukan_vtable_00030E24;
+class Unk_DllSangoZukan_vtable_00030DF8;
+class Unk_DllSangoZukan_vtable_00030E90;
 
 extern "C" void sub_DllSangoZukan_000002B0(u32 a, u32 b, u32 c);
 
@@ -146,8 +147,8 @@ public:
     bool m_168;
     Unk_ZukanEntryExit m_exit;  // +0x16c
     u32 m_174;
-    Unk_DllSangoZukan_vtable_00030E24 *m_178;  // +0x178: touch bar listener
-    Unk_DllSangoZukan_vtable_00030E24 *m_17c;  // +0x17c: touch bar listener of the area page
+    Unk_DllSangoZukan_vtable_00030DF8 *m_178;  // +0x178: touch bar listener
+    Unk_DllSangoZukan_vtable_00030E90 *m_17c;  // +0x17c: touch bar listener of the area page
     bool m_180;
 };
 
