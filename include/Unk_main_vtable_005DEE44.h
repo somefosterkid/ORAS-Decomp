@@ -24,10 +24,13 @@ struct Unk_main_Ctx {
 };
 
 struct Unk_main_Sub003B68C0 {
-    Unk_main_Sub003B68C0(Unk_main_Heap* heap);  // code.bin:001129FC
     ~Unk_main_Sub003B68C0();  // code.bin:003B68C0
     void sub_003B662C();
     u8 m_data[0x1c];
+};
+// built by the constructor at code.bin:001129FC
+struct Unk_sub_001129FC : Unk_main_Sub003B68C0 {
+    Unk_sub_001129FC(Unk_main_Heap* heap);
 };
 // 10-byte records, two runs of six in Unk_main_vtable_005DEE44
 struct Unk_main_Rec001823D8 {
