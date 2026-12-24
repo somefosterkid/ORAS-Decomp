@@ -89,6 +89,19 @@ struct Unk_DllField_FM_Slot {
     u8 unk_5[3];
 };
 
+struct Unk_DllField_FM_Entry {
+    s32 m_0;
+    u32 unk_4;
+    u32 m_8;
+    u32 unk_c;
+    s32 m_10;
+};
+
+struct Unk_DllField_FM_Word {
+    u32 m_0;
+    u32 unk_4;
+};
+
 class Unk_DllField_sub_00071524 {
 public:
     Unk_DllField_sub_00071524(Unk_DllField_FM_Env *env, Unk_DllField_FM_Owner *owner, u32 a3);  // DllField:00071524
@@ -96,9 +109,16 @@ public:
     virtual void vf2();
     Unk_DllField_FM_Env *m_4;
     Unk_DllField_FM_Owner *m_8;
-    u8 unk_c[0xc8];
+    Unk_DllField_FM_Entry m_c[7];
+    Unk_DllField_FM_Word m_98[4];
+    u32 unk_b8[2];
+    u32 m_c0;
+    u32 m_c4;
+    u32 m_c8;
+    u32 unk_cc;
+    u32 m_d0;
     u32 m_d4;
-    u8 unk_d8[4];
+    u32 m_d8;
 };
 
 class Unk_DllField_vtable_0010B12C : public Unk_DllField_sub_00071524 {
