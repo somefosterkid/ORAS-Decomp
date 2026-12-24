@@ -71,7 +71,9 @@ struct FieldMoveSlot {
 struct FieldMoveQuery {
     void *m_0;
     void *m_4;
-    u8 m_8[0x2C];
+    u8 m_8[0x8];
+    f32 m_10;
+    u8 m_14[0x20];
     u8 m_34;
     u8 m_35[3];
 };
