@@ -3,11 +3,12 @@
 
 #include "types.h"
 #include "HeapNew.h"
+#include "Unk_ZukanScreenHost.h"
 #include "Unk_ZukanLink.h"
 
 // what every sub-screen's constructor takes
 struct Unk_DllSangoZukan_ScreenArg {
-    Unk_main_Heap *m_0;
+    Unk_ZukanScreenHost *m_0;
     Unk_main_Heap *m_4;
     u32 m_8;
     void *m_c;

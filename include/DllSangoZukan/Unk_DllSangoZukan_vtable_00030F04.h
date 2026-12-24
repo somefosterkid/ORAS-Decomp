@@ -114,7 +114,7 @@ public:
     void CountStep() { m_4 = (m_4 + 1u) % 12; }
 
     // +0x8 .. +0x20: copy of the Unk_DllSangoZukan_ScreenArg
-    Unk_main_Heap *m_8;
+    Unk_ZukanScreenHost *m_8;
     Unk_main_Heap *m_c;
     u32 m_10;
     void *m_14;
