@@ -11,6 +11,7 @@
 //   base ...::H3dMeshListener at +0x8
 // secondary vptr at +0x8 (vtable code.bin:005DDB28, 3 slots)
 struct Unk_EdgeModel;
+namespace gfl { namespace grp { namespace g3d { class SceneNode; } } }
 
 class Unk_main_vtable_005DDD00 {
 public:
@@ -18,7 +19,8 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
-    u8 unk_4[0x24];
+    u8 unk_4[0xc];
+    gfl::grp::g3d::SceneNode *m_10[6];  // +0x10, one nw::gfx edge model per edge kind (0x00384CC0)
     Unk_EdgeModel* m_28[6];  // +0x28, one model per edge kind
     u32 m_40;  // +0x40, 2 fn
 };

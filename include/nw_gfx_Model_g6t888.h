@@ -9,6 +9,9 @@
 #include "nw_gfx_TextureSettings.h"
 #include "nw_gfx_FragmentLighting_g6t996.h"
 
+#include "nw_gfx_SceneObject.h"
+extern "C" const nw::ut::RuntimeTypeInfo data_006172DC;   // the type info of nw::gfx::Model
+
 namespace nw { namespace gfx {
 
 struct ResMaterialData;
@@ -122,8 +125,8 @@ struct ResRasterizationData {
     u32 m_Command[2];
 };
 struct ResDepthOperationData {
-    u32 m_Flags;
-    u32 m_Command[4];
+    u32 m_Flags;      // bit 0: depth test
+    u32 m_Command[4]; // [0]: register 0x107, [2]: register 0x126
 };
 struct ResBlendOperationData {
     u32 m_Mode;
@@ -273,9 +276,10 @@ struct ModelShareInfo {
     Model *m_VisibilityOriginal; // +0x18: mesh node visibility source
 };
 
-class Model {
+class Model : public SceneObject {
 public:
     virtual ~Model();
+    static const ut::RuntimeTypeInfo *GetTypeInfo() { return &data_006172DC; }
     u8 m_Pad04[4];
     ResModelData *m_Res;                          // +0x08
     u8 m_Pad0C[0x158 - 0x0C];
@@ -308,11 +312,13 @@ public:
     u8 m_Pad28[0x30 - 0x28];
     // the resource each group of settings is written to (m_Res or a buffered copy; names guessed)
     ResMaterialData *m_ColorRes;                                  // +0x30
-    u8 m_Pad34[0x38 - 0x34];
+    ResMaterialData *m_RasterizationRes;                          // +0x34
     ResMaterialData *m_CoordinatorRes;                            // +0x38
     ResMaterialData *m_MapperRes;                                 // +0x3c
     u8 m_Pad40[0x48 - 0x40];
     ResMaterialData *m_FragmentShaderRes;                         // +0x48
+    ResMaterialData *m_AlphaTestRes;                              // +0x4c (code.bin 0x00384CC0)
+    ResMaterialData *m_FragmentOperationRes;                      // +0x50 (code.bin 0x00384CC0)
 };
 
 class ParticleSet;
