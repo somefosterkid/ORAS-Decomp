@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005DE1A0_H
 
 #include "types.h"
+#include "gfl_anim_ReleaseAnimation.h"
 
 // Typed by g6w179 from the methods of vtable slots; only the offsets are the game's, names are guesses.
 // Slot N sits at vtable +4*N.
@@ -13,11 +14,11 @@ struct Unk_main_Rtti {
 
 class Unk_main_Owner {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_Owner();  // slots 0,1
     virtual const Unk_main_Rtti *GetRtti();  // slot 2
     virtual void vf3();
     virtual void vf4();
+    nw::os::IAllocator *m_Allocator;  // +0x4
 };
 
 typedef float (*Unk_main_TweenFn)(void *ctx, float a, float b, float t);
@@ -25,7 +26,7 @@ typedef float (*Unk_main_TweenFn)(void *ctx, float a, float b, float t);
 // the object the owner is cast to (a value tweened between two ends by a callback)
 class Unk_main_Tween : public Unk_main_Owner {
 public:
-    u8 m_pad04[0x34];
+    u8 m_pad08[0x30];
     float m_cur;          // 0x38
     float m_prev;         // 0x3c
     float m_40;
@@ -71,9 +72,9 @@ public:
     u32 m_20;
     u32 m_24;
     u32 m_28;
-    u32 m_2c;
+    void *m_2c;           // 0x2c, freed with operator delete
     Unk_main_Owner *m_owner; // 0x30
-    u32 m_34;
+    u32 m_34;             // non-zero: m_owner is bound
 };
 
 #endif
