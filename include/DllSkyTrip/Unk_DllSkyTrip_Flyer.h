@@ -22,15 +22,24 @@ struct Unk_DllSkyTrip_FlyerTarget {
 struct Unk_DllSkyTrip_Flyer {
     u8 m_0[0xc];
     Vec3 m_c;                  // camera offset
-    u8 m_18[0x10];
+    u8 m_18[0xc];
+    f32 m_24;                  // pitch in radians
     f32 m_28;                  // yaw in radians
-    u8 m_2c[0x4d];
+    u8 m_2c[0x4];
+    Vec3 m_30;                 // tilt of the model, eased; z is the bank
+    u8 m_3c[0x24];
+    f32 m_60;                  // climb speed
+    f32 m_64;                  // climb acceleration
+    f32 m_68;                  // highest climb speed
+    u8 m_6c[0xc];
+    bool m_78;                 // steered to the side
     bool m_79[2];              // model slot is blending
     u8 m_7b;
     s32 m_7c;                  // blend time
     s32 m_80;                  // blend length
     u8 m_84;                   // animation number
-    u8 m_85[0x2f];
+    u8 m_85;                   // next animation number
+    u8 m_86[0x2e];
     UsGymModel *m_b4[2];
     UsGymAnim *m_bc[2][15];
     Mtx34 *m_134[2];           // node matrices blended from
