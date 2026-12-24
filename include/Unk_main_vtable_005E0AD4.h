@@ -20,7 +20,10 @@ public:
     virtual void vf5();  // slot 5
     u8 unk_4[0x24];
     void *m_28;  // +0x28: who started the thread
-    f32 m_2c;    // +0x2c
+    union {
+        f32 m_2c;       // +0x2c: a float, handed on as a raw word (0x00461550)
+        u32 m_2cWord;
+    };
     Unk_main_Heap *m_30;  // +0x30
 };
 
