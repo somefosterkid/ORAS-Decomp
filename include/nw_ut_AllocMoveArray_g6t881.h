@@ -56,7 +56,9 @@ public:
         const_cast<AllocMoveArray &>(other).Release();
     }
     ~AllocMoveArray() {
-        m_End = m_Elements;
+        // the end is stored through a reference: the allocator is loaded after that store, as in the game
+        T *&last = m_End;
+        last = m_Elements;
         if (m_Allocator != 0 && m_Elements != 0) {
             m_Allocator->Free(m_Elements);
         }
