@@ -12,9 +12,17 @@
 // (members typed with it are assumed to share one base class).
 typedef Unk_main_vtable_005DCCE8 Unk_DllPssRuleSelectVtable_000032A0_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
 
+// what the Proc hands its constructor: a flag and the three bytes it clears when the flag is set
+struct Unk_DllPssRuleSelect_InitArg {
+    u8 unk_0[0xC];
+    u8 m_c;  // +0xc
+    u8 unk_d[0x11];
+    u8 m_1e[3];  // +0x1e
+};
+
 class Unk_DllPssRuleSelectVtable_000032A0 {
 public:
-    Unk_DllPssRuleSelectVtable_000032A0();  // constructor, DllPssRuleSelect:00002474
+    explicit Unk_DllPssRuleSelectVtable_000032A0(Unk_DllPssRuleSelect_InitArg *arg);  // constructor, DllPssRuleSelect:00002474
     virtual void vf0();  // slot 0, DllPssRuleSelect:00000654
     virtual void vf1();  // slot 1, DllPssRuleSelect:0000066C
     virtual void vf2();  // slot 2, DllPssRuleSelect:00000380
@@ -41,11 +49,11 @@ public:
     }
     Unk_DllPssRuleSelectVtable_000032A0_Poly *m_4;  // +0x4, 2 fn, slots called: 0x18
     Unk_main_vtable_005DD490 m_heap;  // +0x8: the heap the view is made on (app::util::Heap)
-    void *m_20;  // +0x20, 3 fn
+    Unk_DllPssRuleSelect_InitArg *m_20;  // +0x20, 3 fn
     u8 m_24;  // typeinfer: +0x24, 1 fn
     u8 m_25;  // +0x25, 3 fn
     u8 unk_26[0x2];
-    void *m_28;  // +0x28, 11 fn
+    u8 *m_28;  // +0x28, 11 fn
 };
 
 // 32-bit build: the object is at least 0x2c bytes (highest member seen).
