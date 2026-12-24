@@ -5,8 +5,8 @@
 //! DllTownmap:0x000094C4 _ZN30Unk_DllTownmap_vtable_0000F4883vf3EPv
 bool Unk_DllTownmap_vtable_0000F488::vf3(void* ctx) {
     Unk_DllTownmap_vtable_0000F168* w = m_worker24;
-    int r = (w->*Unk_DllTownmap_vtable_0000F168::s_steps[w->m_state])();
-    w->m_state = r;
+    int r = (w->*Unk_DllTownmap_vtable_0000F168::s_steps[w->m_step.m_state])();
+    w->m_step.m_state = r;
     if (r == 7) {
         return true;
     }
