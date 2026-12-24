@@ -5,6 +5,8 @@
 #include "main/Unk_main_Base003BD3B0.h"
 
 // The names are guesses; the vtable at +0 and the layout are the game's.
+struct Unk_main_vtable_005DEC34_Poly;
+
 class Unk_main_Tag005DE818 {
 public:
     virtual void vf0();
@@ -35,7 +37,18 @@ public:
     virtual void vf19();  // slot 19 (typeinfer: vtable of 22 slots in the binary)
     virtual void vf20();  // slot 20 (typeinfer: vtable of 22 slots in the binary)
     virtual void vf21();  // slot 21 (typeinfer: vtable of 22 slots in the binary)
-    u8 unk_8[0x48];
+    u32 m_8;
+    u32 m_c;
+    u8 unk_10[0x8];
+    void *m_18;
+    u32 m_1c;
+    Unk_main_vtable_005DEC34_Poly *m_20;
+    u8 unk_24[0x1c];
+    u32 m_40;
+    u8 unk_44[0x4];
+    u32 m_48;
+    s8 m_4c;
+    u8 unk_4D[0x3];
     Unk_main_Disposer005DE9BC m_50;  // +0x50
 
     static inline Unk_main_Tag005DE818* Tag() {
