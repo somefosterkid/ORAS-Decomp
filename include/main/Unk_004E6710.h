@@ -25,4 +25,18 @@ public:
     s32 m_28;
 };
 
+// The same description without the leading size flag word (0x004E6D94).
+class Unk_004E6D94 {
+public:
+    s32 sub_004E6D94();
+    u8 unk_0[0xc];
+    Unk_004E6710_Info* m_c;
+    u8 m_10;
+    s32 m_14;
+    u8 unk_18[4];
+    s32 m_1c;
+    s32 m_20;
+    s32 m_24;
+};
+
 #endif
