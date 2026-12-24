@@ -16,6 +16,7 @@ namespace nw { namespace gfx {
 
 // handles of the material's parts, passed by value like ResMaterial (names guessed)
 struct ResRasterization { ResRasterizationData *m_Data; };
+struct ResFragmentLighting { ResFragmentLightingData *m_Data; };
 struct ResDepthOperation { ResDepthOperationData *m_Data; };
 struct ResBlendOperation { ResBlendOperationData *m_Data; };
 struct ResStencilOperation { ResStencilOperationData *m_Data; };
@@ -171,9 +172,11 @@ __forceinline void PutDepthRange() {
     PutCommandWords6(s_Command.m_Word);
 }
 
+__forceinline void SetPolygonOffsetUnit(f32 unit) { data_0062B0D0 = unit; }
+
 __forceinline void PutRasterization(ResRasterization raster) {
     data_0062B07A = CheckFlag(raster.m_Data->m_Flags, 1);
-    data_0062B0D0 = raster.m_Data->m_PolygonOffsetUnit;
+    SetPolygonOffsetUnit(raster.m_Data->m_PolygonOffsetUnit);
     PutDepthRange();
     PutCommandWords2(raster.m_Data->m_Command);
 }
@@ -208,8 +211,12 @@ __forceinline void SetFragmentMode(u8 mode) {
 __forceinline void PutDepthOperation(ResDepthOperation depth) {
     SetDepthTest(CheckFlag(depth.m_Data->m_Flags, 1));
     SetDepthWrite(CheckFlag(depth.m_Data->m_Flags, 2));
-    PutCommand(data_0062B07C << 8 | data_0062B079 << 12, 0x20107);
-    PutCommand(data_0062B07B << 8, 0x20105);
+    u32 command[4];
+    command[1] = 0x20107;
+    command[3] = 0x20105;
+    command[0] = data_0062B07C << 8 | data_0062B079 << 12;
+    command[2] = data_0062B07B << 8;
+    PutCommandWords4(command);
     PutCommandWords4(depth.m_Data->m_Command);
 }
 
