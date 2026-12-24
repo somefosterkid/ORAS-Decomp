@@ -16,11 +16,30 @@ struct Unk_DllUSR113_SpotStates {
 };
 
 
+// what the sequence is built for (read by the constructor, DllUSR113:0x00001318)
+struct Unk_DllUSR113_SpotList {
+    u8 unk_0[0x36c0];
+    void* m_36c0;
+};
+struct Unk_DllUSR113_Level1C {
+    u8 unk_0[0x20];
+    Unk_DllUSR113_SpotList* m_20;
+};
+struct Unk_DllUSR113_Level60 {
+    u8 unk_0[0x1c];
+    Unk_DllUSR113_Level1C* m_1c;
+};
+struct Unk_DllUSR113_Owner {
+    u8 unk_0[0x60];
+    Unk_DllUSR113_Level60* m_60;
+};
+
 // module DllUSR113; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSR113_vtable_00002060 {
 public:
+    Unk_DllUSR113_vtable_00002060(Unk_DllUSR113_Owner* owner);  // DllUSR113:0x00001318
     virtual ~Unk_DllUSR113_vtable_00002060();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -52,8 +71,9 @@ public:
     u8 unk_48[0x4];
     f32 m_4c;  // +0x4c, 1 fn
     u16 m_50;  // +0x50, 2 fn
-    u8 unk_52[0x6];
-    void * m_58;  // +0x58, 1 fn
+    u8 unk_52[0x2];
+    Unk_DllUSR113_SpotList* m_54;  // +0x54
+    void* m_58;  // +0x58, 1 fn
 };
 
 // 32-bit layout: at least 0x5c bytes (highest member seen); allocation sites disagree or are absent
