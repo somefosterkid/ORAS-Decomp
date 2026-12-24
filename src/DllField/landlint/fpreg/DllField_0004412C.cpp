@@ -1,9 +1,6 @@
 //@flags: fpreg
 //! DllField:0x0004412C sub_DllField_0004412C
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
 
 extern "C" u32 sub_DllField_000020D8(u32, int);
 
