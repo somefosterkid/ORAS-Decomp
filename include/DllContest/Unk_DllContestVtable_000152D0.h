@@ -55,6 +55,13 @@ struct Unk_DllContest_152D0_Panes {
     void* m_10[21];
 };
 
+// One button of the lower screen (36 bytes): its panes and the animation that shows it unselected.
+struct Unk_DllContest_152D0_Button {
+    u32 m_panes[8];
+    u32 m_idleAnim;  // +0x20
+};
+extern const Unk_DllContest_152D0_Button data_DllContest_000142F0[8];
+
 class Unk_DllContestVtable_000152D0 {
 public:
     Unk_DllContestVtable_000152D0(Unk_ContestAppealViewer* viewer, void* window, Unk_ContestAppealMain* main);
@@ -64,6 +71,9 @@ public:
     virtual void f_DllContest_000119C4();   // slot 3
     virtual void vf4();
     virtual void vf5(u32 a1);
+
+    u8 GetContestantButton() const { return m_contestant24C; }
+    u8 GetMoveButton() const { return m_move250; }
 
     // name text of the contestant at this place on the stage
     const void* GetContestantName(u32 place) const {
