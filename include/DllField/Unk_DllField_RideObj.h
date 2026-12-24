@@ -28,7 +28,7 @@ struct Unk_DllField_RideObj {
     Unk_DllField_RideObj *m_1C4[2];
     u8 m_1CC;
     u8 pad_1CD[0xB];
-    u8 m_1D8;
+    s8 m_1D8;
     u8 pad_1D9[0x1B];
     Unk_DllField_RideTarget m_1F4;
     u8 pad_200[0x4C];
