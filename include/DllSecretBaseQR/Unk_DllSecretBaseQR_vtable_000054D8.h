@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_vtable_005DD490.h"
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
 #include "iface/Unk_iface_app_ui_UITouchBarListener.h"
 
@@ -32,8 +33,7 @@ class Unk_DllSecretBaseQR_vtable_000054D8 : public Unk_main_vtable_005D4794, pub
 public:
     Unk_DllSecretBaseQR_vtable_000054D8();  // ctor DllSecretBaseQR:000032B4
     virtual ~Unk_DllSecretBaseQR_vtable_000054D8();  // slots 0,1
-    virtual void vf2(u32 a1);  // slot 2 (parameters: lower bound from code)
-    virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
+    // slots 2,3 override the vf2/vf3 of the primary base (inherited declarations: no new slot)
     virtual void vf4();  // slot 4
     virtual u32 vf5();  // slot 5
     virtual void vf6();  // slot 6
@@ -46,13 +46,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
-    u8 m_28;  // +0x28, landlint_m2c owner fold
-    u8 unk_29[0x3];
-    Unk_sub_main_004F2D98_Arg1 *m_2c;  // +0x2c, the heap of the scene objects
-    void *m_30;  // +0x30, the device heap
-    u8 unk_34[0x5];
-    u8 m_39;  // fieldinfer: +0x39, 2 fn (asm)
-    u8 unk_3A[0x6];
+    Unk_main_vtable_005DD490 m_28;  // +0x28, app::util::Heap (destructor code.bin:003612E8)
     Unk_DllSecretBaseQR_vtable_000054D8_Poly *m_40;  // +0x40, 6 fn, slots called 0x18
     void * m_44;  // typeinfer: +0x44, 1 fn
     u32 m_48;  // +0x48, 1 fn
