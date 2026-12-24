@@ -124,6 +124,25 @@ struct Unk_ZukanLinkEntries {
     u8 m_b86;
     u8 m_b87;
     const Unk_ZukanLinkEntry &Current() const { return m_1c[m_b84]; }
+    // to the next / previous entry with m_flag9 set, round the end of the list
+    void ToNext() {
+        s16 count = m_1a;
+        for (s16 i = 0; count > i; i++) {
+            m_b84 = (m_b84 + 1) % count;
+            if (m_1c[m_b84].m_flag9) {
+                break;
+            }
+        }
+    }
+    void ToPrevious() {
+        s16 count = m_1a;
+        for (s16 i = 0; count > i; i++) {
+            m_b84 = (count + m_b84 - 1) % count;
+            if (m_1c[m_b84].m_flag9) {
+                break;
+            }
+        }
+    }
 };
 
 struct ZukanModeScreen;

@@ -147,7 +147,7 @@ public:
     Unk_ZukanEntryExit m_exit;  // +0x16c
     u32 m_174;
     Unk_DllSangoZukan_vtable_00030E24 *m_178;  // +0x178: touch bar listener
-    void *m_17c;
+    Unk_DllSangoZukan_vtable_00030E24 *m_17c;  // +0x17c: touch bar listener of the area page
     bool m_180;
 };
 
