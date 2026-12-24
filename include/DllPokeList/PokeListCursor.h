@@ -4,6 +4,7 @@
 #include "types.h"
 #include "proto/sub_DllPokeList_00000264.h"
 #include "DllPokeList/PokeListLayoutView.h"
+#include "DllPokeList/PokeListPageState.h"
 #include "DllPokeList/PokeListWork.h"
 #include "DllPokeList/Unk_DllPokeList_ListParam.h"
 #include "Unk_DllKawaigari_Slots.h"
@@ -12,47 +13,11 @@
 #include "DllBattleMatch/Unk_DllBattleMatch_vtable_0001EEE0.h"
 #include "main/Unk_003B62C8.h"
 
-// the page list state (+0x1c of the cursor)
-struct PokeListPageState {
-    union {
-        u8 m_bytes[0x4b];  // +0x40: page of each slot, +0x43: selection of each page (8 slots)
-        struct {
-            u8 m_00[0x40];
-            u8 m_slotPage[3];  // +0x40
-            u8 m_page[8];      // +0x43: the page of each party slot
-        };
-    };
-    // the page of party slot i (+0x43); an out-of-range slot asserts and reads slot 0
-    u8 &Page(u32 i)
-    {
-        if (i >= 8) {
-            sub_DllPokeList_00000264(0, 0, 0);
-            i = 0;
-        }
-        return m_page[i];
-    }
-    // the party slot showing page p; 9 = none (asserts)
-    void SetSlotPage(u32 k, u8 page)
-    {
-        m_slotPage[k] = page;
-    }
-    u8 FindSlot(u32 p)
-    {
-        for (u8 i = 0; i < 8; i += 1) {
-            if (m_page[i] == p) {
-                return i;
-            }
-        }
-        sub_DllPokeList_00000264(0, 0, 0);
-        return 9;
-    }
-};
-
 // the list cursor / step menu the DllPokeList state steps run on (g6t1104: one class; was also typed
 // Unk_DllPokeList_StepMenu (5724/8C88) and Unk_sub_DllPokeList_00007BDC_Arg0 / 00008A40_Arg0)
 struct PokeListCursor {
     u8 m_pad0[0xc];
-    u32 m_c;                    // +0xc: the list view handle
+    void *m_c;                  // +0xc: the list view (0x38 bytes, owned by the operator)
     u8 m_pad10[0xc];
     PokeListPageState *m_1c;    // +0x1c: the page list state
     u8 m_pad20[4];
