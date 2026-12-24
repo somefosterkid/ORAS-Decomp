@@ -70,6 +70,32 @@ struct Unk_DllBag_MainSystemPick {
     }
 };
 
+// where the list stood when the previous process was started (DllBag:000104D4)
+struct Unk_DllBag_MainSystemCursor {
+    u8 unk_0[0x24];
+    u8 m_24;  // party member, 0xff = none
+    u8 unk_25[0x3];
+    s32 m_28;
+    f32 m_2c;
+};
+
+// a party member whose held item changes; copied as two words (DllBag:000104D4 moves [1] to [0])
+struct Unk_DllBag_MainSystemSlot {
+    void *m_0;  // the party member, 0 = none
+    union {
+        u32 m_4;
+        struct {
+            u16 m_4;
+            u16 m_6;
+        } m_4h;
+    };
+
+    void Clear() {
+        m_0 = 0;
+        m_4 = 0;
+    }
+};
+
 struct Unk_DllBag_MainSystemView {
     Unk_DllBag_vtable_00015C88 *m_0;  // app::bag::GraphicWork (+0x8, +0x58, +0x6c read through it)
     Unk_DllBag_MainSystemPanels *m_4;
@@ -84,8 +110,8 @@ struct Unk_DllBag_MainSystemView {
     u32 m_28;
     u8 m_2c;  // set to 1 with every state change to 4
     u8 unk_2D[0x3];
-    u32 m_30;
-    u8 m_34;
+    void *m_30;  // copy of the open pocket's items while they are being sorted
+    u8 m_34;  // 1: the copy is there
     u8 unk_35[0x1];
     u16 m_36;  // touch x
     u16 m_38;  // touch y
@@ -102,19 +128,14 @@ struct Unk_DllBag_MainSystemView {
     s8 m_5e;  // which party member, 20 signed reads
     u8 m_5f;
     Unk_DllBag_MainSystemPick m_60;
-    u8 unk_8C[0x7c];
+    Unk_DllBag_MainSystemCursor m_8c;
+    u8 unk_BC[0x4c];
     u8 m_108;
     u8 unk_109[0x3];
     s32 m_10c;
     u32 m_110;
-    void *m_114;
-    u16 m_118;
-    u16 m_11a;
-    void *m_11c;
-    u8 unk_120[0x2];
-    u16 m_122;
-    u8 m_124;
-    u8 m_125;
+    Unk_DllBag_MainSystemSlot m_114[2];
+    u8 m_124[2];  // 1: m_114[i] waits to be written back
     u8 unk_126[0x2];
     s32 m_128;
 };
