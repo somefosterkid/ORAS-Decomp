@@ -14,6 +14,31 @@ struct Unk_DllField_vtable_0010ADEC_Poly {
 };
 
 // module DllField; vtable of 5 slots
+// The members from +0x200 form one object: the game addresses them as this+0x200 then +0x1x..+0x5x
+// (0x000BC2DC, 0x000BC3B0). Member names keep the offset from the start of the owning class. Name guessed.
+struct Unk_DllField_0010ADEC_Panel {
+    u8 unk_200[0x10];
+    void * m_210;  // +0x210, 3 fn
+    void * m_214;  // +0x214, 3 fn
+    u8 m_218;  // +0x218, 1 fn
+    u8 unk_219[0x3];
+    f32 m_21c;  // +0x21c, classgrow: game access sites
+    u32 m_220;  // +0x220, 1 fn
+    Unk_DllField_vtable_0010ADEC_Poly *m_224;  // +0x224, 3 fn, slots called 0x4
+    u32 m_228;  // +0x228, 1 fn
+    u8 unk_22C[0x4];
+    u32 m_230;  // +0x230, 1 fn
+    u32 m_234;  // +0x234, 1 fn
+    u32 m_238;  // +0x238, 1 fn
+    u32 m_23c;  // +0x23c, classgrow: game access sites
+    u8 unk_240[0x10];
+    u8 m_250;  // +0x250, 1 fn
+    u8 m_251;  // +0x251, 1 fn
+    u8 m_252;  // +0x252, 1 fn
+    u8 m_253;  // +0x253, 1 fn
+    u8 m_254;  // +0x254, 1 fn
+};
+
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
 //   base ...::PssSubProcMatchingLib at +0x38 (Unk_DllField_vtable_0010ABCC)
@@ -35,26 +60,8 @@ public:
     u8 unk_68[0x4];
     u32 m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
-    u8 unk_74[0x19c];
-    void * m_210;  // +0x210, 3 fn
-    void * m_214;  // +0x214, 3 fn
-    u8 m_218;  // +0x218, 1 fn
-    u8 unk_219[0x3];
-    f32 m_21c;  // +0x21c, classgrow: game access sites
-    u32 m_220;  // +0x220, 1 fn
-    Unk_DllField_vtable_0010ADEC_Poly *m_224;  // +0x224, 3 fn, slots called 0x4
-    u32 m_228;  // +0x228, 1 fn
-    u8 unk_22C[0x4];
-    u32 m_230;  // +0x230, 1 fn
-    u32 m_234;  // +0x234, 1 fn
-    u32 m_238;  // +0x238, 1 fn
-    u32 m_23c;  // +0x23c, classgrow: game access sites
-    u8 unk_240[0x10];
-    u8 m_250;  // +0x250, 1 fn
-    u8 m_251;  // +0x251, 1 fn
-    u8 m_252;  // +0x252, 1 fn
-    u8 m_253;  // +0x253, 1 fn
-    u8 m_254;  // +0x254, 1 fn
+    u8 unk_74[0x18c];
+    Unk_DllField_0010ADEC_Panel m_200;  // +0x200
 };
 
 // 32-bit layout: at least 0x255 bytes (highest member seen); allocation sites disagree or are absent
