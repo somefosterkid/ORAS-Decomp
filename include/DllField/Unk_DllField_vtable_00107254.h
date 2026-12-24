@@ -27,7 +27,7 @@ struct Unk_DllField_GridSrc_6F8 {
 // secondary vptr at +0x4 (vtable DllField:00107270, 1 slots)
 class Unk_DllField_vtable_00107254 : public Unk_DllField_vtable_0010A848, public Unk_DllField_CCameraGameTargetInterface {
 public:
-    virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
+    virtual s32 vf0(u32 command);  // slot 0: whether the unit takes this stick command (0x00029530)
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (overrides the base)
