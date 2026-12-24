@@ -15318,7 +15318,7 @@ DllSparring,00000788,code.bin,0046C930,0046CB34,sub_0046CB34,anon,moved
 DllSparring,00000790,code.bin,00471660,00471864,sub_00471864,anon,moved
 DllSparring,00000798,code.bin,0047573C,00475940,sub_00475940,anon,moved
 DllSparring,000007A0,code.bin,00470C28,00470E2C,sub_00470E2C,anon,moved
-DllSparring,000007A8,code.bin,0036377C,003639B4,sub_003639B4,anon,moved
+DllSparring,000007A8,code.bin,0036377C,003639B4,sub_main_003639B4,anon,moved
 DllSparring,000007B0,code.bin,0039D02C,0039D2B8,sub_0039D2B8,anon,moved
 DllSparring,000007B8,code.bin,0047677C,00476980,sub_00476980,anon,moved
 DllSparring,000007C0,code.bin,00477C68,00477E6C,sub_00477E6C,anon,moved
@@ -17199,7 +17199,7 @@ DllTrainerCase,000003D0,code.bin,0033C5F8,0033C7E0,sub_main_0033C7E0,anon,moved
 DllTrainerCase,000003D8,code.bin,004EA978,004EAB7C,sub_004EAB7C,anon,moved
 DllTrainerCase,000003E0,code.bin,004EA980,004EAB84,sub_004EAB84,anon,moved
 DllTrainerCase,000003E8,code.bin,004C7020,004C7224,sub_004C7224,anon,moved
-DllTrainerCase,000003F0,code.bin,00363AAC,00363CE4,sub_00363CE4,anon,moved
+DllTrainerCase,000003F0,code.bin,00363AAC,00363CE4,sub_main_00363CE4,anon,moved
 DllTrainerCase,000003F8,code.bin,0039B308,0039B594,sub_0039B594,anon,moved
 DllTrainerCase,00000400,code.bin,003964E8,00396774,_ZN3gfl3grp3g3d8H3dModel8SetScaleEPK4Vec3,anon,moved
 DllTrainerCase,00000408,code.bin,00360E24,0036105C,sub_main_0036105C,anon,moved
