@@ -27,6 +27,7 @@ public:
     Unk_DllStatus_vtable_000113F8(const void *statics, void *res0, void *res2, void *pane, void *res3, void *res8);
     virtual ~Unk_DllStatus_vtable_000113F8();
     static void *operator new(size_t size, Unk_main_Heap *heap) throw();
+    s32 IsBusy() { return vf7(); }
 };
 
 // 32-bit layout: at least 0xb6 bytes (highest member seen); allocation sites disagree or are absent

@@ -38,8 +38,8 @@ struct Unk_DllStatus_ListPage : Unk_DllStatus_vtable_000113BC_Poly {
     u8 m_29;
     u8 m_2A[2];
     union {
-        Callback m_2C;              // the current state
-        Unk_DllStatus_PageNext m_next;  // the same pair, as the page tables declare it
+        Unk_DllStatus_PageNext m_2C;    // the current state, as the page tables declare it
+        Callback m_state;               // the same pair as a member pointer
     };
     s32 m_34;                       // sequence step
 
