@@ -8,13 +8,13 @@
 class Unk_DllPokeListLocalWork;
 class Unk_DllPokeListScreen_0000F62C;
 
-extern "C" void *sub_DllPokeList_000001AC(u32 size, u32 heap);
+extern "C" void *sub_DllPokeList_000001AC(u32 size, Unk_main_Heap *heap);
 extern "C" void sub_DllPokeList_000007C4(void *dst, u32 size);
-extern "C" void sub_DllPokeList_00000884(u32 heap, u32 arg);
+extern "C" void sub_DllPokeList_00000884(Unk_main_Heap *heap, u32 arg);
 extern "C" s32 sub_DllPokeList_0000088C(int a);
-extern "C" Unk_DllPokeListVtable_00012BE4_Poly *sub_DllPokeList_00000894(void *mem, s32 handle, int id, u32 heap, int a, int b);
-extern "C" void *sub_DllPokeList_0000089C(void *mem, u32 heap);
-extern "C" void sub_DllPokeList_0000FA3C(Unk_DllPokeListLocalWork *self, u32 heap, s32 a, u32 b);
+extern "C" Unk_DllPokeListVtable_00012BE4_Poly *sub_DllPokeList_00000894(void *mem, s32 handle, int id, Unk_main_Heap *heap, int a, int b);
+extern "C" void *sub_DllPokeList_0000089C(void *mem, Unk_main_Heap *heap);
+extern "C" void sub_DllPokeList_0000FA3C(Unk_DllPokeListLocalWork *self, Unk_main_Heap *heap, s32 a, u32 b);
 
 // size of the two helper objects the work allocates
 struct Unk_DllPokeListPart_0000F62C {
@@ -23,8 +23,8 @@ struct Unk_DllPokeListPart_0000F62C {
 
 class Unk_DllPokeListLocalWork : public Unk_DllPokeListVtable_00012BE4 {
 public:
-    static void *operator new(size_t size, u32 heap) throw() { return sub_DllPokeList_000001AC(size, heap); }
-    Unk_DllPokeListLocalWork(u32 heap, u32 arg, s32 a, u8 b)
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllPokeList_000001AC(size, heap); }
+    Unk_DllPokeListLocalWork(Unk_main_Heap *heap, u32 arg, s32 a, u8 b)
     {
         m_4 = 0;
         m_8 = 0;

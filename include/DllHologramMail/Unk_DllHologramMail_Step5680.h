@@ -4,8 +4,8 @@
 #include "Vec3.h"
 
 struct Unk_DllHologramMail_Pair {
-    u32 m_0;
-    u32 m_4;
+    void *m_0;
+    void *m_4;
 };
 
 struct Unk_DllHologramMail_State {

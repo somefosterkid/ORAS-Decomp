@@ -4,6 +4,8 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "HeapNew.h"
+#include "DllReport/Unk_DllReportVtable_000041EC.h"
 struct Unk_DllReportVtable_00004270_Poly_48;
 struct Unk_DllReportVtable_00004270_Poly_38;
 
@@ -46,7 +48,7 @@ struct Unk_DllReportVtable_00004270_Poly {
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllReportVtable_00004270 : public Unk_main_vtable_005D4794 {
 public:
-    Unk_DllReportVtable_00004270();  // ctor DllReport:00002F18
+    Unk_DllReportVtable_00004270(Unk_DllReportProcParam *param);  // ctor DllReport:00002F18
     virtual ~Unk_DllReportVtable_00004270();  // slots 0,1
     virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)

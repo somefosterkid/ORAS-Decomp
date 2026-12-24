@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DF7D0_H
 
 #include "types.h"
+#define UNK_MAIN_005DF8F0_CTOR_INLINE
 #include "Unk_main_vtable_005DF8F0.h"
 #include "Unk_main_ArchiveMounter.h"
 
@@ -14,6 +15,7 @@
 //   base (long name, see classgraph.json) at +0x0
 class Unk_main_vtable_005DF7D0 : public Unk_main_vtable_005DF8F0, public Unk_main_ArchiveMounter {
 public:
+    Unk_main_vtable_005DF7D0();
     virtual ~Unk_main_vtable_005DF7D0();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3

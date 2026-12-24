@@ -1,5 +1,5 @@
-#define UNK_DLLSANGOINTRO_83F4_DTOR_OUT_OF_LINE
 #include "types.h"
+#define UNK_DLLSANGOINTRO_83F4_DTOR_OUT_OF_LINE
 #include "DllSangoIntro/Unk_DllSangoIntro_vtable_000083F4.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.

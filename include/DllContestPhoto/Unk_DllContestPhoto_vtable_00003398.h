@@ -1,9 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_DLLCONTESTPHOTO_VTABLE_00003398_H
 #define INCLUDE_UNK_DLLCONTESTPHOTO_VTABLE_00003398_H
 
 #include "types.h"
-#include "DllContestPhoto/Unk_DllContestPhoto_vtable_000032A8.h"
+#include "main/Unk_main_vtable_005D4794.h"
+#include "Unk_main_vtable_005DD490.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllContestPhoto_vtable_00003398_Poly {
@@ -16,34 +17,35 @@ struct Unk_DllContestPhoto_vtable_00003398_Poly {
     virtual void vf6(u32 a1);
 };
 
+// SaveInterface: the second base at +0x20 (its name is RTTI's, the members are guesses)
+struct Unk_DllContestPhoto_SaveInterface {
+    virtual void Save0();
+    virtual void Save1();
+    virtual void Save2();
+    u32 m_4;  // +0x24
+    void * m_8;  // +0x28
+    u8 m_c;  // +0x2c
+};
+
 // module DllContestPhoto; vtable of 12 slots
 // RTTI: contest::PhotoProc
 //   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 //   base ...::SaveInterface at +0x20
 // secondary vptr at +0x20 (vtable DllContestPhoto:000033D0, 3 slots)
-class Unk_DllContestPhoto_vtable_00003398 : public Unk_DllContestPhoto_vtable_000032A8 {
+class Unk_DllContestPhoto_vtable_00003398 : public Unk_main_vtable_005D4794, public Unk_DllContestPhoto_SaveInterface {
 public:
     virtual ~Unk_DllContestPhoto_vtable_00003398();  // slots 0,1
-    virtual void vf2();  // slot 2
+    virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
     virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual u32 vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11
-    u8 unk_18[0x4];
-    void * m_1c;  // +0x1c, 1 fn
-    u8 unk_20[0x4];
-    u32 m_24;  // +0x24, 1 fn
-    void * m_28;  // +0x28, 3 fn
-    u8 m_2c;  // +0x2c, 2 fn
-    u8 unk_2D[0x7];
-    u32 m_34;  // +0x34, 2 fn
-    u32 m_38;  // +0x38, 2 fn
-    u8 unk_3C[0xc];
+    Unk_main_vtable_005DD490 m_30;  // +0x30, destroyed by the destructor (code.bin:003612E8)
     u32 m_48;  // +0x48, 1 fn
     u32 m_4c;  // +0x4c, 1 fn
     Unk_DllContestPhoto_vtable_00003398_Poly *m_50;  // +0x50, 2 fn, slots called 0x4
@@ -58,6 +60,5 @@ public:
     u8 m_6d;  // +0x6d, 1 fn
     u8 m_6e;  // +0x6e, 1 fn
 };
-
 // 32-bit layout: at least 0x6f bytes (highest member seen); allocation sites disagree or are absent
 #endif
