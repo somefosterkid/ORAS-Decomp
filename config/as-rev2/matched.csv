@@ -4194,6 +4194,8 @@ where,symbol,source,key
 0x003631FC,sub_003631FC,src/main/unsorted/Unk_main_small_00353EDC.cpp,65c66119ceadb4db
 0x00363278,sub_00363278,src/main/unsorted/sub_00363278.cpp,2be459eb2e4e8e39
 0x00363510,Unk_main_vtable_005DD4A0D1Ev,src/main/unsorted/Unk_main_vtable_005DD3D4.cpp,fc841239edf03c74
+0x003639B4,sub_main_003639B4,src/main/ModelSlots.cpp,1d053fab2178909a
+0x00363CE4,sub_main_00363CE4,src/main/ModelSlots.cpp,564a5aca6c6b4a3e
 0x00364258,sub_00364258,src/main/unsorted/sub_00364258.cpp,d96f399a61999e7a
 0x00364260,sub_00364260,src/main/generated/tiny_002.cpp,9039c3d559d54062
 0x00364270,sub_main_00364270,src/main/landlint/main_00364270.cpp,2d95f0771a6a5065
