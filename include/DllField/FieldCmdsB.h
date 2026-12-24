@@ -104,7 +104,11 @@ struct FieldCmdsBLoop {
 
 struct FieldCmdsB28 {
     u8 m_pad0[0x28];
-    void* m_28;
+    void* m_28;   // +0x28: the animated target
+    u8 m_pad2C[0x50 - 0x2C];
+    s32 m_50;     // +0x50, g6t2830
+    u8 m_pad54[0x58 - 0x54];
+    s16 m_58;     // +0x58, g6t2830
 };
 
 class FieldCmdsBSvc {
