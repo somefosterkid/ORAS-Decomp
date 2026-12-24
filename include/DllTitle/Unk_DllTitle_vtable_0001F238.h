@@ -15,14 +15,16 @@ struct Unk_DllTitle_vtable_0001F238_Poly {
 // module DllTitle; vtable of 6 slots
 // RTTI: movie::Mobiclipper
 //   base ...::AppletInterface at +0x0
-class Unk_DllTitle_vtable_0001F238 {
+// named after its destructor (DllTitle:00011904, slot 4) so that a member's destructor call resolves
+class Unk_sub_DllTitle_00011904;
+typedef Unk_sub_DllTitle_00011904 Unk_DllTitle_vtable_0001F238;
+class Unk_sub_DllTitle_00011904 {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
-    virtual void vf4();  // slot 4
-    virtual void vf5();  // slot 5
+    virtual ~Unk_sub_DllTitle_00011904();  // slots 4,5
     u8 unk_4[0x28];
     void * m_2c;  // +0x2c, 1 fn
     u8 unk_30[0x14];
@@ -45,7 +47,7 @@ public:
     u32 m_9b0;  // +0x9b0, 1 fn
     u8 unk_9B4[0x84];
     u8 m_a38;  // +0xa38, classgrow: game access sites
-    u8 unk_A39[0x3];
+    u8 unk_A39[0x1f];
 };
 
 // 32-bit layout: at least 0x9b4 bytes (highest member seen); allocation sites disagree or are absent

@@ -1,4 +1,5 @@
 #include "types.h"
+#define UNK_DLLPHOTOVIEWER_238C_DTOR_OUT_OF_LINE
 #include "proto/f_DllPhotoViewer_000002B8.h"
 #include "DllPhotoViewer/Unk_DllPhotoViewer_vtable_0000238C.h"
 

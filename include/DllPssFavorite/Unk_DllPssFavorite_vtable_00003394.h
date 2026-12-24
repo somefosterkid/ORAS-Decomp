@@ -10,9 +10,9 @@ extern "C" void sub_DllPssFavorite_000003E8(Unk_DllPssFavorite_List *list, Unk_D
 extern "C" void *sub_DllPssFavorite_000003F0(void *p);                        // code.bin 0x00366324
 
 // one of the 100 panes (0x38 bytes); its destructor is empty (0x000015E0)
-class Unk_DllPssFavorite_PaneElem {
+class Unk_sub_DllPssFavorite_000015E0 {
 public:
-    ~Unk_DllPssFavorite_PaneElem();
+    ~Unk_sub_DllPssFavorite_000015E0();
     u8 unk_0[0x38];
 };
 
@@ -38,7 +38,7 @@ public:
     u8 unk_4[0x10];
     void *m_14;  // +0x14
     u8 unk_18[0x10];
-    Unk_DllPssFavorite_PaneElem m_28[100];
+    Unk_sub_DllPssFavorite_000015E0 m_28[100];
     u8 unk_1608[8];
     Unk_DllPssFavorite_Part *m_1610[8];
     u8 unk_1630[0x10];

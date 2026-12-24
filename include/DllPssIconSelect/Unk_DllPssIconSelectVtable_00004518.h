@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (g6t2739: Command/Poll overrides of UIInputListener)
 #ifndef INCLUDE_UNK_DLLPSSICONSELECTVTABLE_00004518_H
 #define INCLUDE_UNK_DLLPSSICONSELECTVTABLE_00004518_H
 
@@ -9,7 +9,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPssIconSelectVtable_00004518_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4(u32 a1, u32 a2, u32 a3);
@@ -33,8 +33,8 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12();  // slot 12
-    virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
+    virtual bool Command(s32 id);  // slot 12: the override of UIInputListener::Command
+    virtual bool Poll(void *src);  // slot 13: the override of UIInputListener::Poll
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     u8 m_78;  // +0x78, 3 fn
     u8 unk_79[0x3];

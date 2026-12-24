@@ -3,12 +3,12 @@
 #define INCLUDE_UNK_DLLUSSECRETBASE_VTABLE_00012C34_H
 
 #include "types.h"
+#include "Unk_main_Member3AA8B8.h"
 #include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_00012344.h"
 
 // code.bin 0x003AA8B4 constructs it, then 0x001122E4 sets it up
-class Unk_sub_003AA8B4 {
+class Unk_sub_003AA8B4 : public Unk_main_Member3AA8B8 {
 public:
-    Unk_sub_003AA8B4();
     void sub_001122E4();
     u8 unk_0[0x10];
 };

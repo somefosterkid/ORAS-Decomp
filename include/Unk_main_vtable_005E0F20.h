@@ -2,6 +2,8 @@
 #define UNK_MAIN_VTABLE_005E0F20_H
 
 #include "types.h"
+#include "Unk_sub_main_00389530.h"
+#include "proto/sub_002FFAAC.h"
 #include "Vec3.h"
 #include "nw_gfx_SceneObject.h"
 
@@ -24,7 +26,7 @@ struct Unk_AnimSetupCounts {
 struct Unk_AnimSlot_0039E260;
 struct Unk_Shared_0038827C;
 
-class Unk_main_vtable_005E0F20 {
+class Unk_main_vtable_005E0F20 : public Unk_sub_main_00389530 {
 public:
     // how the model is set up; the defaults are the ones the setup functions fill in when none is given
     struct Description {
@@ -42,8 +44,8 @@ public:
         }
     };
 
-    virtual void vf0() = 0;  // code.bin:0047C044
-    virtual void vf1() = 0;  // code.bin:0047C018
+    virtual ~Unk_main_vtable_005E0F20();  // slots 0,1: code.bin:0047C044 (D1), 0047C018 (D0)
+    static void operator delete(void* p) { sub_002FFAAC(p); }
     virtual void vf2() = 0;  // code.bin:0047BF00
     virtual void vf3() = 0;  // code.bin:003A0024
     virtual void vf4() = 0;  // code.bin:003892B8

@@ -28,7 +28,7 @@ extern "C" undefined4 sub_DllPhotoViewer_00000AE8(Unk_DllPhotoViewer_vtable_0000
     pUVar1->vf1();
     param_1->m_174 = (Unk_DllPhotoViewer_vtable_000022D8_Poly *)0x0;
   }
-  sub_DllPhotoViewer_00000220(param_1->unk_28);
+  sub_DllPhotoViewer_00000220(&param_1->m_28);
   return 1;
 }
 

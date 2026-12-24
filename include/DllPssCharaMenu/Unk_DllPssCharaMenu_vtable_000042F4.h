@@ -21,8 +21,7 @@ struct Unk_DllPssCharaMenu_vtable_000042F4_Poly {
 
 // objects the destructor releases: only the slot called is known
 struct Unk_DllPssCharaMenu_Release1 {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_DllPssCharaMenu_Release1();  // slots 0,1 (D1,D0)
 };
 struct Unk_DllPssCharaMenu_Release3 {
     virtual void vf0();

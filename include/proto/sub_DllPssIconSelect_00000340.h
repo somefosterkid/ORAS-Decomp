@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPssIconSelect_00000340(s32 a0, s32 a1, s32 a2);
+extern "C" s32 sub_DllPssIconSelect_00000340(void *src, s32 mask, s32 a2);
 
 #endif
