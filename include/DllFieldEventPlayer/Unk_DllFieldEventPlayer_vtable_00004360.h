@@ -4,14 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
-
-// helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllFieldEventPlayer_vtable_00004360_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(u32 a1, u32 a2, u32 a3);
-};
+#include "DllFieldEventPlayer/Unk_DllFieldEventPlayer_SitDown.h"
 
 // module DllFieldEventPlayer; vtable of 6 slots
 // RTTI: ...::EventPlayerSitDownOff
@@ -27,10 +20,8 @@ public:
     u32 m_18;  // +0x18, 1 fn
     u8 m_1c;  // +0x1c, 1 fn
     u8 unk_1D[0x3];
-    Unk_DllFieldEventPlayer_vtable_00004360_Poly *m_20;  // +0x20, 1 fn, slots called 0xc
-    u16 m_24;  // +0x24, 1 fn
-    u8 m_26;  // +0x26, 1 fn
-    u8 m_27;  // +0x27, 1 fn
+    Unk_DllFieldEventPlayer_Chara *m_20;  // +0x20
+    Unk_DllFieldEventPlayer_Req m_24;  // +0x24
 };
 
 // 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent

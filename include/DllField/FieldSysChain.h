@@ -31,7 +31,10 @@ class FieldMgrAA0 {
 public:
     u8 m_unk00[0xE8];
     u8 m_e8;
-    u8 m_unkE9[0x34C - 0xE9];
+    u8 m_unkE9[0xF4 - 0xE9];
+    u32 m_f4;
+    f32 m_f8;
+    u8 m_unkFC[0x34C - 0xFC];
     u32 m_34c;
 };
 
@@ -50,6 +53,8 @@ public:
     void* m_aa4;
     u8 m_unkAA8[0xBC0 - 0xAA8];
     void* m_bc0;
+    u8 m_unkBC4[0xE54 - 0xBC4];
+    s8 m_e54;                   // -1 = none (DllField 0008747C, 00030FE8, 00032824)
 
     // g6t883: one-instruction getter armlink inlined and dropped (src/DllField/removed/FieldSysChain.cpp)
     FieldMgrAA0* GetAA0() const;

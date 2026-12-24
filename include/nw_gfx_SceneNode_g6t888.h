@@ -9,7 +9,16 @@ namespace nw { namespace gfx {
 
 class SceneNode;
 class AnimGroup;
+// what the node's buffers own: made with an allocator, destroyed through slot 1 before its storage goes back
+class SceneNodeResource;
 class AnimObject;
+
+class SceneNodeResource {
+public:
+    virtual void vf0();
+    virtual void Destroy();
+    os::IAllocator *m_Allocator;   // +0x04
+};
 
 // the gfx object base: vtable, then the allocator the object was made with (its storage goes back there)
 class GfxObject {
@@ -99,11 +108,21 @@ struct ResAnimGroupData {
     s32 m_TargetType;            // +0x0c: 1 = the group a skeletal model sizes
     s32 m_MemberCount;           // +0x10
     s32 m_MembersDicOffset;      // +0x14: dictionary of ResAnimGroupMemberData
+    u8 m_Pad18[8];
+    s32 m_EvaluationTiming;      // +0x20: the low byte says in which update the group is evaluated
     ResDicData *MembersDic() { return ResOffset<ResDicData>(&m_MembersDicOffset); }
+    s32 EvaluationTiming() const { return m_EvaluationTiming; }
 };
 struct ResAnimGroupMemberData {
     u8 m_Pad00[0xc];
     s32 m_BlendOperationIndex;   // +0x0c
+    s32 m_ObjectType;            // +0x10: which setter takes the value (0x12 kinds, code.bin 0x004C363C)
+    s32 m_ValueOffset;           // +0x14: 0 = the whole object
+};
+// the handle the member functions take
+struct ResAnimGroupMember {
+    ResAnimGroupMemberData *m_Data;
+    explicit ResAnimGroupMember(ResAnimGroupMemberData *data) : m_Data(data) {}
 };
 struct ResSceneNodeData {
     u32 m_Type;                  // +0x00: one bit per class level (ResNodeType, nw_gfx_SceneBuilder.h)
@@ -137,14 +156,14 @@ public:
 class SceneNode {
 public:
     virtual ~SceneNode();
-    u8 m_Pad04[0x08 - 0x04];
+    os::IAllocator *m_Allocator;         // +0x04
     ResSceneNodeData *m_Res;             // +0x08
     SceneNode *m_Parent;                 // +0x0c
     SceneNodeChildren m_Children;        // +0x10
     u8 m_Pad24[0x28 - 0x24];
     MovePtr<AnimBinding> m_AnimBinding;  // +0x28
     u8 m_Pad30[0x34 - 0x30];
-    ArrayBuffer<u32> *m_Buffer34;        // +0x34: sized like the children (fixed: m_MaxBuffer34 slots)
+    ArrayBuffer<SceneNodeResource *> *m_Buffer34;// +0x34: sized like the children (fixed: m_MaxBuffer34 slots)
     u8 m_Pad38[0x3c - 0x38];
     bool m_IsFixedSizeChildren;          // +0x3c
     bool m_IsAnimationEnabled;           // +0x3d
@@ -155,9 +174,10 @@ public:
 };
 
 inline SceneNodeChildren::~SceneNodeChildren() {
-    s32 count = m_Array.Size();
-    for (s32 i = 0; i < count; i++) {
-        SceneNode *child = m_Array[i];
+    SceneNode **it = m_Array.m_Elements;
+    s32 end = m_Array.Size() + 1;
+    for (s32 i = 1; i < end; i++) {
+        SceneNode *child = *it++;
         if (child != 0) {
             child->m_Parent = 0;
         }

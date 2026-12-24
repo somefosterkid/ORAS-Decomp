@@ -81,7 +81,8 @@ struct Unk_DllUSAreaFriendShip_000006F8_Self {
     u32 m_18;
     Unk_DllUSAreaFriendShip_000006F8_Data *m_1c;
     u32 m_20;
-    u8 pad_24[0x1e];
+    u8 pad_24[0xc];
+    u8 m_30[0x12];
     u8 m_42;
 };
 

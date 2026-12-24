@@ -13,15 +13,15 @@ extern int sub_0036154C(void* w, u32 a, u32 b, u32 c, u32 d);
 void f_DllTownmap_000075D4(Unk_DllTownmap_vtable_0000F1A4* self, void* key)
 {
     Unk_DllTownmap_ListEntry75D4* e = sub_004C6D04(self->m_list94, key, 0);
-    u32 v = sub_DllTownmap_00000278(self->m_window5c, 0, 0x93, 0);
+    u32 v = sub_DllTownmap_00000278(self->window5c(), 0, 0x93, 0);
     if (e != 0) v = e->m_8;
     if (e != 0 && v != 0 && sub_00366E94(self->m_list94, key) != 0) {
         if (!self->m_a8) {
-            u32 t = sub_00362808((*(Unk_DllTownmap_Holder75D4**)&self->m_b0)->m_c, 1);
-            sub_0036154C(self->m_window5c, 0, 0x93, t, e->m_8);
+            u32 t = sub_00362808(self->m_b0->m_c, 1);
+            sub_0036154C(self->window5c(), 0, 0x93, t, e->m_8);
         } else {
-            sub_00363280(self->m_window5c, 0, 0x93, 0, e->m_8);
+            sub_00363280(self->window5c(), 0, 0x93, 0, e->m_8);
         }
-        sub_DllTownmap_00000278(self->m_window5c, 0, 0x93, 1);
+        sub_DllTownmap_00000278(self->window5c(), 0, 0x93, 1);
     }
 }

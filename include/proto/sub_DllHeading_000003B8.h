@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllHeading_000003B8(s32 a0);
+extern "C" s32 sub_DllHeading_000003B8(const void *poke);
 
 #endif

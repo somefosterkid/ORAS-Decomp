@@ -87,7 +87,7 @@ extern "C" s32 sub_DllBox_00000528(...);
 
 
 
-extern "C" void sub_DllBox_00010BC0(u8 *arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_DllBox_00010BC0(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 temp_r0;
 
     if (arg1 != 0) {

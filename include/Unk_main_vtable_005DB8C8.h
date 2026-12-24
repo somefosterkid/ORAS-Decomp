@@ -6,6 +6,7 @@
 #include "nw_gfx_SceneObject.h"
 #include "nw_ut_AllocMoveArray_g6t881.h"
 #include "Unk_main_vtable_005DC980.h"
+#include "nw_gfx_AnimObject.h"
 
 namespace nw { namespace gfx {
 
@@ -24,19 +25,19 @@ struct ResAnimData {
 extern "C" const nw::ut::RuntimeTypeInfo data_0062B064;
 
 // RTTI nw::gfx::BaseAnimEvaluator
-class Unk_main_vtable_005DB8C8 {
+class Unk_main_vtable_005DB8C8 : public nw::gfx::AnimObject {
 public:
     explicit Unk_main_vtable_005DB8C8(nw::os::IAllocator *allocator)
-        : m_Allocator(allocator), m_8(0), m_C(1), m_Binds(nw::ut::AllocMoveArray<void *>::Empty()), m_Members(nw::ut::AllocMoveArray<void *>::Empty()), m_AnimData(0), m_IsBound(true), m_59(false), m_5a(false) { }
+        : nw::gfx::AnimObject(allocator, TYPE_TRANSFORM_EVALUATOR), m_Binds(nw::ut::AllocMoveArray<s32>::Empty()), m_Members(nw::ut::AllocMoveArray<s32>::Empty()), m_AnimData(0), m_IsBound(true), m_59(false), m_5a(false) { }
     virtual ~Unk_main_vtable_005DB8C8();   // slots 0 and 1
     virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;   // slot 2
     static const nw::ut::RuntimeTypeInfo *GetTypeInfo() { return &data_0062B064; }
     virtual void vf3(s32 a1);
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual const void *GetResult(void *target, s32 member);
+    virtual bool HasMemberAnim(s32 member);
+    virtual void UpdateCache();
     virtual void vf9(u32 a1);
     virtual bool vf10();
     virtual bool vf11();
@@ -48,14 +49,11 @@ public:
         m_IsBound = true;
     }
 
-    nw::os::IAllocator *m_Allocator;              // +0x04
-    u32 m_8;                                      // +0x08
-    u32 m_C;                                      // +0x0c
-    nw::ut::AllocMoveArray<void *> m_Binds;       // +0x10
-    nw::ut::AllocMoveArray<void *> m_Members;     // +0x20
+    nw::ut::AllocMoveArray<s32> m_Binds;          // +0x10: per group member, its animation member or data_005B0D84 (none)
+    nw::ut::AllocMoveArray<s32> m_Members;        // +0x20: per animation member, its group member or data_005B0D84
     Unk_main_vtable_005DC980 m_Controller;        // +0x30
     const nw::gfx::ResAnimData *m_AnimData;       // +0x54
-    bool m_IsBound;                               // +0x58
+    bool m_IsBound;                               // +0x58: the cache has to be evaluated again
     bool m_59;                                    // +0x59
     bool m_5a;                                    // +0x5a
 };

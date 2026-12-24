@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+#include "DllFieldEventPlayer/Unk_DllFieldEventPlayer_SitDown.h"
 
 
 // module DllFieldEventPlayer; vtable of 6 slots
@@ -18,7 +19,7 @@ public:
     virtual void vf4(u32 a1);  // slot 4 (overrides the base)
     virtual void vf5();  // slot 5 (overrides the base)
     u32 m_18;  // +0x18, 1 fn
-    u32 m_1c;  // +0x1c, 1 fn
+    Unk_DllFieldEventPlayer_Chara *m_1c;  // +0x1c
     u8 m_20;  // +0x20, 1 fn
 };
 

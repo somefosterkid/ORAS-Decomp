@@ -1,0 +1,3 @@
+# DllField@0008B278: names for match.py (the ctors of field/Position.h)
+_ZN5field12PositionRailC1ENS_15PositionContextERKNS_14PositionRecordE = DllField:0x0008B278
+_ZN5field14PositionVectorC1ENS_15PositionContextERKNS_14PositionRecordE = DllField:0x00086A0C

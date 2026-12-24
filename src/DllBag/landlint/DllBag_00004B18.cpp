@@ -1,6 +1,7 @@
 //! DllBag:0x00004B18 sub_DllBag_00004B18
 #include "types.h"
 #include "DllBag/Unk_DllBag_flow_00004B18_A0.h"
+#include "DllBag/Unk_DllBag_Cursor.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
@@ -13,8 +14,8 @@ extern "C" u32 sub_DllBag_00004B18(Unk_DllBag_flow_00004B18_A0 *param_1,u32 para
   u32 uVar2;
   
   uVar1 = *(u32 *)param_1->m_58;
-  void** p_850 = &param_1->m_8;
-  switch(*(u8 *)(*p_850)) {
+  Unk_DllBag_CursorMain** p_850 = &param_1->m_8.m_0;
+  switch((*p_850)->m_0) {
   case 0:
   case 5:
     uVar2 = sub_DllBag_0000B688(uVar1,1,1,1,1);

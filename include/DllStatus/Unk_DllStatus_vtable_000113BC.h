@@ -10,6 +10,7 @@ struct Unk_main_vtable_005DE89C;
 class Unk_DllStatus_vtable_000112AC;
 class Unk_DllStatus_vtable_00011384;
 class Unk_DllStatus_vtable_000113F8;
+struct Unk_DllStatus_ListPage;
 struct StatusTopPanel;
 struct StatusTopMain;
 struct StatusTopList;
@@ -79,7 +80,7 @@ public:
     Unk_sub_004521C8_Arg0 *m_54;  // +0x54, 2 fn
     StatusTopMain *m_58;  // +0x58, 3 fn, slots called 0x4,0x8
     StatusTopList *m_5c;  // +0x5c, 3 fn, slots called 0x4,0x8
-    Unk_DllStatus_vtable_000113BC_Poly *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
+    Unk_DllStatus_ListPage *m_60;  // +0x60, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Poly *m_64;  // +0x64, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113BC_Child68 *m_68;  // +0x68, 3 fn, slots called 0x4,0x8
     Unk_DllStatus_vtable_000113F8 *m_6c;  // +0x6c, 3 fn, slots called 0x18
@@ -99,6 +100,7 @@ public:
 };
 
 #include "DllStatus/StatusTop.h"
+#include "DllStatus/Unk_DllStatus_ListPage.h"
 
 // 32-bit layout: at least 0x94 bytes (highest member seen); allocation sites disagree or are absent
 #endif

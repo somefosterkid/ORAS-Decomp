@@ -104,7 +104,7 @@ struct Material {
     virtual void Slot28(void* drawer, u32 a, u32 b);               // +0x28 (0x1220-byte draw setup)
 
     void InitFields();
-    void ReserveMem(u8 texMapNum, u8 texSrtNum, u8 texCoordGenNum, u8 tevStageNum, bool alphaCompare, bool blendMode);
+    void ReserveMem(u8 texMapNum, u8 texSrtNum, u8 texCoordGenNum, u8 tevStageNum, u8 alphaCompare, u8 blendMode);
     void SetTevStageNum(u8 num);
     inline void SetTexMapNum(u32 num);
     inline void SetTexSrtNum(u32 num);

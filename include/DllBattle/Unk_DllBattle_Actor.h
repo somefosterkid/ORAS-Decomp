@@ -95,9 +95,13 @@ public:
     void *m_108;  // +0x108: the motion player
     u8 unk_10C[0x8];
     void *m_114;
-    u8 unk_118[0x8];
+    f32 m_118;  // +0x118: the two turn angles (sub_DllBattle_0001410C)
+    f32 m_11c;
     Vec3 m_120;
-    u8 unk_12C[0x11];
+    u8 unk_12C[0x4];
+    u8 m_130;
+    u8 m_131;
+    u8 unk_132[0xb];
     u8 m_13d;    // +0x13d: nonzero: motion 5, else 6 at the start of the throw
     u8 unk_13E[0x22];
 
@@ -113,10 +117,15 @@ public:
     u8 m_17c;   // +0x17c: a size class: 0 small (0.65), 2 large (1.2), else 1.05
     u8 unk_17d;
     u8 m_17e;   // +0x17e: the value of sub_DllBattle_0007399C (sub_DllBattle_00082354)
-    u8 unk_17f[0x15];
+    u8 unk_17f[0x9];
+    f32 m_188;  // +0x188: the turn angle (sub_DllBattle_0001410C)
+    f32 m_18c;
+    u8 unk_190[0x4];
     s8 m_194;   // +0x194: nonzero: the size comes from m_17c
     u8 unk_195[3];
     s32 m_198;  // +0x198: the length of the command's byte range (sub_DllBattle_00085EF4)
+    u8 unk_19c[0x10];
+    u32 m_1ac;
 
     // g6t1005: the size scale sub_DllBattle_0005855C / 0005AA20 use when asked to size by class (inlined 3x there)
     f32 SizeScale() {

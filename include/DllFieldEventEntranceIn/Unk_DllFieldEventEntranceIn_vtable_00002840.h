@@ -26,12 +26,8 @@ public:
     f32 m_4c;  // +0x4c, 1 fn
     u8 unk_50[0x4];
     u32 m_54;  // +0x54, 1 fn
-    u16 m_58;  // +0x58, 1 fn
-    u8 m_5a;  // +0x5a, 1 fn
-    u8 m_5b;  // +0x5b, 1 fn
-    u16 m_5c;  // +0x5c, 1 fn
-    u8 m_5e;  // +0x5e, 1 fn
-    u8 m_5f;  // +0x5f, 1 fn
+    Unk_DllField_Cell_00033430 m_58;  // +0x58
+    Unk_DllField_Cell_00033430 m_5c;  // +0x5c
     u8 m_60;  // +0x60, 1 fn
 };
 

@@ -121,7 +121,7 @@ inline TownmapMenuB *GetTownmapMenuB(TownmapMenuPart *part)
 }
 
 extern const TownmapPageText g_TownmapPageTexts[];
-extern "C" void *sub_DllTownmap_000003F0(void *a0);
+extern "C" void *sub_DllTownmap_000003F0(void *a0, s32 a1);
 extern "C" void *sub_DllTownmap_00000858(void *a0, u32 a1);
 extern "C" void sub_DllTownmap_00000880(void *a0, void *a1, u32 a2, u32 a3);
 extern "C" int sub_DllTownmap_000006E0(void *a0, s32 a1, u32 a2, void *a3);

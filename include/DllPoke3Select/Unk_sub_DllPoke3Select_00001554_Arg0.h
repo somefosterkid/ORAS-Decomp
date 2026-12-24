@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_main_vtable_005DCC80_Target;
+
 struct Unk_sub_DllPoke3Select_00001554_Arg0 {
     u8 pad_0[92];
-    s32 m_5c;
+    Unk_main_vtable_005DCC80_Target *m_5c;
     u8 pad_60[92];
     u8 m_bc;
 };

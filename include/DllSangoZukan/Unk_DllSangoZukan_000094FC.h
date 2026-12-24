@@ -14,7 +14,9 @@ struct Unk_ZukanPos {
     Unk_ZukanPos(f32 a, f32 b) : x(a), y(b) {}
 };
 struct Unk_ZukanPane {
-    u8 unk_00[0x28];
+    u8 unk_00[0xc];
+    Unk_ZukanPane *m_parent; // +0xc
+    u8 unk_10[0x18];
     Unk_ZukanPos m_pos;   // +0x28
     f32 m_posZ;           // +0x30
     u8 unk_34[0x83];

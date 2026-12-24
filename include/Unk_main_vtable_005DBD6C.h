@@ -21,10 +21,11 @@ public:
     nw::gfx::ResAnimGroupData *m_8;  // +0x8
     nw::ut::AllocMoveArray<nw::gfx::AnimBlendOperation *> m_c;  // +0xc
     u32 m_1c;  // +0x1c
-    nw::ut::AllocMoveArray<void *> m_20;  // +0x20
-    nw::ut::AllocMoveArray<void *> m_30;  // +0x30
-    nw::ut::AllocMoveArray<void *> m_40;  // +0x40
+    nw::ut::AllocMoveArray<s32> m_20;  // +0x20: per member, the index of the object it animates (compared with -1 in 0x002E70A4)
+    nw::ut::AllocMoveArray<void *> m_30;  // +0x30: per member, the object that is told about the new value
+    nw::ut::AllocMoveArray<void *> m_40;  // +0x40: per member, where the value goes
     nw::ut::AllocMoveArray<const nw::gfx::ResTransform *> m_50;  // +0x50
+    bool (*m_60)(Unk_main_vtable_005DBD6C *group, s32 objectIndex);  // +0x60: optional filter, false = do not animate
 };
 
 #endif

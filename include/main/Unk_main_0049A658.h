@@ -71,6 +71,9 @@ struct Unk_main_0049A658_Slots {
 struct Unk_main_0049A658_Player {
     u32 m_0;
     s8 m_4;
+    u8 unk_5[0x24 - 0x5];
+    void *m_24;  // buffer of the single loaded item
+    class Unk_main_0049A658_Model *m_28;
 };
 
 struct Unk_main_0049A658_Owner {
@@ -105,6 +108,32 @@ struct Unk_main_0049A658_Work {
     s32 m_34;
 };
 
+// loads a single item (file id found from the item number) and builds its model and view
+// (code.bin 0x0049ADEC, 0x004A1B80)
+struct Unk_main_0049ADEC_Work {
+    u32 m_0;
+    Unk_main_0049A658_Owner *m_4;
+    Unk_main_0049A658_Sys *m_8;
+    void *m_C;
+    s16 m_10;  // item number, -1 = none
+    s16 m_12;
+    void **m_14;
+    Unk_main_0049A658_Model **m_18;
+    Unk_main_0049A658_View **m_1C;
+    u32 m_20;
+    u32 m_24;  // load state
+    s32 m_28;  // id of the file
+};
+
+// loads one item and builds its model (code.bin 0x0049CE30, 0x004A3D10)
+struct Unk_main_0049D034_Work {
+    u32 m_0;
+    Unk_main_0049A658_Owner *m_4;
+    Unk_main_0049A658_Sys *m_8;
+    u32 m_C;  // load state
+    s32 m_10;  // id of the file
+};
+
 // loads a list of items one at a time, then one main model that the others are attached to
 struct Unk_main_0049D4AC_Work {
     u32 m_0;
@@ -130,24 +159,14 @@ extern Unk_main_0049A658_Slots *data_0062F818;
 extern void *data_0062F81C;
 
 extern "C" s32 sub_main_0036ECC4(void *a0);
+extern "C" void *sub_main_0049521C(Unk_main_0049A658_Slots *slots, s32 player);
 extern "C" s32 sub_main_004A053C(void *obj, u64 key, s32 *id);
 extern "C" void *sub_main_0012BB4C(void *heap, s32 id, s32 flag);
 extern "C" void sub_main_004A0304(void *obj, void **dest, u64 key, s32 *id, void **out);
 extern "C" s32 sub_main_0011CA10(void *a0, s32 a1);
 extern "C" void sub_main_0036ED10(void *a0, void *heap, s32 index, void *buffer, s32 a4, s32 a5, s32 a6);
 extern "C" void sub_main_004A03C8(void *obj, s32 id, u64 key, s32 id2, s32 flag, void *buffer);
-// a file request handle that lives on the stack between its constructor and destructor
-struct Unk_main_0049A658_File {
-    void *m_0;
-    void *m_4;
-    u32 m_8;
-    u32 m_C;
-    void *m_10;
-    u32 m_14;
-    void *m_18;
-    u32 m_1C;
-    u32 m_20;
-};
+#include "main/Unk_main_0049A658_File.h"
 
 extern "C" void sub_main_0036B7BC(Unk_main_0049A658_File *file);
 extern "C" void sub_main_0036B674(Unk_main_0049A658_File *file, void *heap, void *buffer, s32 id, void **dest);

@@ -1,7 +1,10 @@
 // Records shared by the field movers (FieldSlide.h and DllField 0x000773B8). Names are by role.
 #pragma once
+#include "DllField/FieldUnitOwner.h"
 #include "types.h"
 #include "Vec3.h"
+
+class FieldMgr100;
 
 // what a move ended on; copied whole (0x38 bytes)
 struct FieldSlideHit {
@@ -22,14 +25,3 @@ struct FieldSlideHit {
     f32 m_34;                // +0x34: share of the step used
 };
 
-struct FieldSlideOwnerData {
-    u8 m_0[0x7C];
-    u32 m_7c;                // +0x7C
-};
-struct FieldSlideOwner {
-    u8 m_0[0x10C];
-    FieldSlideOwnerData *m_10c;  // +0x10C
-};
-
-// FieldUnit's +0x34 (Unk_DllField_vtable_0010A848::m_34): the mover's owner.
-struct Unk_DllField_vtable_00107254_34 : public FieldSlideOwner {};

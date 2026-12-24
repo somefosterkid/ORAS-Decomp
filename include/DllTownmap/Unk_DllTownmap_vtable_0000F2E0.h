@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
+#include "DllTownmap/TownmapListeners.h"
 
 // Unk_DllTownmap_vtable_0000F2E0 (module DllTownmap, as-rev2 vtable): generated from the code of its 13 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -43,7 +44,7 @@ public:
     Unk_DllTownmap_vtable_0000F2E0_Poly *m_80;  // +0x80, 4 fn, slots called: 0x4
     Unk_Tiny65_E *m_84;  // +0x84, 3 fn
     Unk_DllTownmap_vtable_0000F2E0_Poly *m_88;  // +0x88, 1 fn, slots called: 0x1c
-    Unk_DllTownmap_vtable_0000F2E0_Poly *m_8c;  // +0x8c, 1 fn, slots called: 0x0
+    Unk_DllTownmap_Listener7C *m_8c;  // +0x8c
 };
 
 // 32-bit build: the object is at least 0x90 bytes (highest member seen).

@@ -2,7 +2,7 @@
 #include "types.h"
 
 // pead is the namespace in the game's RTTI (N4pead14SafeStringBaseIcE8iteratorE).
-extern "C" const char data_005BFF38;   // the empty string a SafeString gives past its end
+extern const char data_005BFF38;         // the empty string a SafeString gives past its end
 extern "C" int sub_003018C8(int c);    // tolower
 
 namespace pead {
@@ -58,6 +58,26 @@ protected:
 };
 
 typedef SafeStringBase<char> SafeString;
+
+// A SafeString that owns a writable buffer.
+template <typename T>
+class BufferedSafeStringBase : public SafeStringBase<T> {
+public:
+    BufferedSafeStringBase() {}
+
+protected:
+    s32 mBufferSize;
+};
+
+// The buffer is part of the object.
+template <s32 L>
+class FixedSafeString : public BufferedSafeStringBase<char> {
+public:
+    FixedSafeString();  // out of line: code.bin:0x0056B168 is the 32 character one
+
+private:
+    char mBuffer[L];
+};
 
 }  // namespace pead
 

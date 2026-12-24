@@ -45,32 +45,69 @@ struct Unk_BridgeEntry {
     Unk_BridgeAnim m_8;
     Unk_BridgeAnim m_c;
     Unk_BridgeAnim m_10;
-    u8 pad_14[8];
+    Unk_BridgeAnim m_14;
+    Unk_BridgeAnim m_18;
     Unk_BridgeModel *m_1c;
-    u8 pad_20[4];
+    Unk_BridgeAnim m_20;
     Unk_BridgeModel *m_24;
-    u8 pad_28[4];
+    Unk_BridgeAnim m_28;
     s16 m_2c;
+    u16 m_2e;
     Unk_BridgeCell *m_30;
     u8 *m_34;
     u8 pad_38[0xc];
     u8 m_44;
 };
 
+class Unk_main_Heap;
+class Unk_BridgeScene;
+class Unk_BridgeRes;
+
 struct Unk_BridgeWork {
-    u8 pad_0[0x2c];
+    u8 pad_0[4];
+    Unk_main_Heap *m_4;
+    u8 pad_8[0x1c];
+    void *m_24;
+    u8 pad_28[4];
     void *m_2c;
 };
 
 struct Unk_BridgeFieldObj {
     u8 pad_0[0xc];
     void *m_c;
+    u8 pad_10[0x24];
+    Unk_BridgeScene *m_34;
+};
+
+// one bridge of the table in the module's data: tile position, length, direction, resource indices (-1 = none)
+struct Unk_BridgeDef {
+    s16 m_x;
+    s16 m_z;
+    s16 m_length;
+    u16 m_vertical;
+    s16 m_model;
+    s16 m_anim0;
+    s16 m_anim1;
+    s16 m_anim2;
+    s16 m_anim3;
+    s16 m_anim4;
+    s16 m_anim5;
+    s16 m_modelA;
+    s16 m_animA;
+    s16 m_modelB;
+    s16 m_animB;
+};
+
+struct Unk_BridgeDefTable {
+    Unk_BridgeDef *m_0;
+    u32 m_4;
 };
 
 struct Unk_BridgeOwner {
     u8 pad_0[4];
     Unk_BridgeWork *m_4;
-    u8 pad_8[0x14];
+    Unk_BridgeRes *m_8;
+    u8 pad_c[0x10];
     Unk_BridgeEntry *m_1c;
     u32 m_20;
 };

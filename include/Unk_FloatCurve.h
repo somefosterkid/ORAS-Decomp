@@ -233,4 +233,71 @@ __forceinline bool Unk_CurveSegmentBackward(Unk_FloatSegment* segment, const Unk
     return true;
 }
 
+// The single-value evaluators (0x005463D0..0x00546D3C on float curves, 0x0054BCE0.. on resource key sets):
+// a guess from the mean key density, then a walk to the segment that holds the frame.
+
+extern "C" f32 sub_main_002DB430(f32 v0, f32 m0, f32 v1, f32 m1, f32 dt, f32 len);
+
+// Keys stored behind their count in the resource itself.
+template <typename Key>
+struct Unk_FloatKeySet {
+    u16 keyCount;
+    u8 m_02[2];
+    f32 inverseDuration;
+    Key keys[1];
+
+    const Key* First() const { return keys; }
+    const Key* Last() const { return &keys[keyCount - 1]; }
+};
+
+template <typename Set, typename Key>
+__forceinline const Key* Unk_FindKey(const Set* set, const Key* first, const Key* last, f32 frame) {
+    if (first->frame > frame) {
+        return first;
+    }
+    if (last->frame <= frame) {
+        return last;
+    }
+    const Key* key = &first[(u32)(set->inverseDuration * ((f32)(s32)(set->keyCount - 1) * frame))];
+    if (key->frame > frame) {
+        do {
+            --key;
+        } while (key->frame > frame);
+    } else {
+        do {
+            ++key;
+        } while (key->frame <= frame);
+        --key;
+    }
+    return key;
+}
+
+template <typename Set>
+__forceinline f32 Unk_EvaluateHermite(const Set* set, f32 frame) {
+    const __typeof__(*set->First())* last = set->Last();
+    const __typeof__(*set->First())* key =
+        Unk_FindKey(set, set->First(), last, frame);
+    if (key->frame == frame || key == set->Last()) {
+        return key->value;
+    }
+    const __typeof__(*set->First())* next = key + 1;
+    f32 t = frame - key->frame;
+    f32 length = next->frame - key->frame;
+    return sub_main_002DB430(key->value, key->OutSlope(), next->value, next->InSlope(), t, length);
+}
+
+template <typename Set>
+__forceinline f32 Unk_EvaluateLinear(const Set* set, f32 frame) {
+    const __typeof__(*set->First())* last = set->Last();
+    const __typeof__(*set->First())* key =
+        Unk_FindKey(set, set->First(), last, frame);
+    if (key->frame == frame || key == last) {
+        return key->value;
+    }
+    const __typeof__(*set->First())* next = key + 1;
+    f32 t = frame - key->frame;
+    f32 r = t / (next->frame - key->frame);
+    return key->value * (1.0f - r) + next->value * r;
+}
+
 #endif

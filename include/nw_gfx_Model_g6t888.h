@@ -65,7 +65,8 @@ struct ResDicData {
 };
 
 struct ResModelData {
-    u8 m_Pad00[0xb4];
+    u32 m_TypeInfo;              // +0x00, resource type bits
+    u8 m_Pad04[0xb4 - 4];
     s32 m_MeshesCount;           // +0xb4
     s32 m_MeshesOffset;          // +0xb8: table of self-relative mesh pointers
     s32 m_MaterialsCount;        // +0xbc
@@ -123,8 +124,8 @@ struct ResDepthOperationData {
 };
 struct ResBlendOperationData {
     u32 m_Mode;
-    f32 m_Color[4];
-    u32 m_Command[6];
+    FloatColor4 m_Color;         // +0x04
+    u32 m_Command[6];            // +0x14: [4] is m_Color packed to 8-bit RGBA
 };
 struct ResStencilOperationData {
     u32 m_Command[4];

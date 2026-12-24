@@ -68,11 +68,9 @@
 #include "Unk_main_vtable_005DBEA4.h"
 #include "Unk_main_vtable_005DBEB4.h"
 #include "Unk_main_vtable_005DBED8.h"
-#include "Unk_main_vtable_005DBF28.h"
 #include "Unk_main_vtable_005DBFBC.h"
 #include "Unk_main_vtable_005DC048.h"
 #include "Unk_main_vtable_005DC0DC.h"
-#include "Unk_main_vtable_005DC160.h"
 #include "Unk_main_vtable_005DC1A4.h"
 #include "Unk_main_vtable_005DC1FC.h"
 #include "Unk_main_vtable_005DC21C.h"
@@ -207,13 +205,11 @@ namespace lyt {
 typedef ::Unk_main_vtable_005DBDD0 AnimTransformBasic;
 typedef ::Unk_main_vtable_005DBDFC ArcResourceAccessor;
 typedef ::Unk_main_vtable_005DC0DC Bounding;
-typedef ::Unk_main_vtable_005DC160 DrawInfo;
 typedef ::Unk_main_vtable_005DBEB4 Drawer;
 typedef ::Unk_main_vtable_005DBEA4 Group;
 typedef ::Unk_main_vtable_005DBED8 Layout;
 typedef ::Unk_main_vtable_005DBFBC Picture;
 typedef ::Unk_main_vtable_005DC048 TextBox;
-typedef ::Unk_main_vtable_005DBF28 Window;
 }  // namespace lyt
 namespace snd {
 typedef ::Unk_main_vtable_005DC378 FxReverb;

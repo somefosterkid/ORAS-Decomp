@@ -41,6 +41,8 @@ struct Unk_Entry40 {
     u16 m_20;
     u16 m_22;
     u8 pad_24[4];
+
+    u8 sub_004EAB00() const;    // the u8 at +0xf, read
 };
 
 extern const Unk_Entry40 data_005837DC[0xAE];

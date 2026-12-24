@@ -11,13 +11,34 @@ struct FieldEventStep {
     u16 m_2;
 };
 
+// the step of a character motion (DllField:0x00081718): the motion id, what the start found and the speeds
+struct FieldEventMotionStep {
+    s16 m_id;
+    u16 m_2;
+    u8 m_4;
+    u8 m_5;        // the flag the start was given
+    u8 m_hasX;
+    u8 m_hasZ;
+    f32 m_x;
+    f32 m_z;
+    u16 m_10;
+    u16 m_12;
+    f32 m_stepX;
+    f32 m_stepZ;
+    f32 m_1c;
+    f32 m_20;
+};
+
 struct FieldEventState {
     void *m_0;
     u8 m_pad04[6];
     u8 m_a;
     u8 m_pad0b;
     s32 m_c;
-    FieldEventStep m_step;  // +0x10
+    union {
+        FieldEventStep m_step;          // +0x10
+        FieldEventMotionStep m_motion;  // +0x10
+    };
 };
 
 #endif

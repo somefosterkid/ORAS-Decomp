@@ -4,7 +4,7 @@
 #include "types.h"
 #include "HeapNew.h"
 #include "DllBattle/Unk_DllBattle_Misc78.h"
-#include "DllField/Unk_DllField_PokeSpec.h"
+#include "DllBattle/Unk_DllBattle_PokeSpec.h"
 #include "Unk_main_vtable_005DE89C.h"
 
 // Setup (vtable slot 10) of app::capture::Viewer (Unk_DllBattle_vtable_000E4EC0, DllBattle:00003360):
@@ -68,8 +68,6 @@ struct Unk_CaptureViewer_State {    // +0xcd0
     f32 m_1c;
     __forceinline void Reset() {
         m_0 = 9;
-        m_10 = 0xffff;
-        m_1c = 0.0f;
         m_1 = 0;
         m_2 = 0;
         m_4 = 1;
@@ -84,6 +82,8 @@ struct Unk_CaptureViewer_State {    // +0xcd0
         m_3 = 0;
         m_16 = 0;
         m_19 = 0;
+        m_10 = 0xffff;
+        m_1c = 0.0f;
     }
 };
 
@@ -120,7 +120,7 @@ void sub_DllBattle_000002C8(Unk_CaptureViewer_Lock* lock);
 void sub_DllBattle_000002D0(s32 a0, f32* a1);
 void* _ZnwjP13Unk_main_Heap(u32 size, Unk_main_Heap* heap);
 Unk_DllBattle_Stack6* sub_DllBattle_000CF60C(void* mem);
-Unk_main_vtable_005DE89C* sub_DllBattle_000002D8(void* mem, Unk_main_Heap* heap, const Unk_DllField_PokeSpec* spec);
+Unk_main_vtable_005DE89C* sub_DllBattle_000002D8(void* mem, Unk_main_Heap* heap, const Unk_DllBattle_PokeSpec* spec);
 void sub_DllBattle_000002E0(Unk_main_vtable_005DE89C* p, s32 value);
 void sub_DllBattle_000002E8(Unk_main_vtable_005DE89C* p, u32 index, u32 move);
 void sub_DllBattle_0007C730(Unk_DllBattle_Stack6* stack, Unk_CaptureViewer_Sprite* item);

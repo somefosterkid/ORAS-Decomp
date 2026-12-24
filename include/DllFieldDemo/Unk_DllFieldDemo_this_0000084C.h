@@ -4,6 +4,10 @@
 
 #include "types.h"
 
+struct IntroScene;
+struct IntroWindow;
+struct DemoBoard;
+
 // module DllFieldDemo; 6 functions pass this pointer to each other unchanged (6 unmatched), no vtable/ctor seed:
 //   0000084C 00000D2C 00001134 000015DC 000019FC 00001D2C
 class Unk_DllFieldDemo_this_0000084C {
@@ -11,8 +15,8 @@ public:
     void *m_0;  // 2 fn
     u32 m_4;  // 4 fn
     u32 m_8;  // 2 fn
-    void *m_C;  // 4 fn
-    u32 m_10;  // 2 fn
+    IntroScene *m_C;  // 4 fn
+    IntroWindow *m_10;  // 2 fn
     void *m_14;  // 1 fn
     u32 m_18;  // 2 fn
     u32 m_1C;  // 2 fn
@@ -50,7 +54,7 @@ public:
     u32 m_AC;  // 1 fn
     u8 m_B0;  // 1 fn
     u8 unk_B1[0x7];
-    u32 m_B8;  // 2 fn
+    DemoBoard *m_B8;  // 2 fn
 };
 
 // 32-bit layout: at least 0xbc bytes (highest member seen); allocation size unknown

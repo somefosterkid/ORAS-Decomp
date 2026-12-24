@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllHeading_00000368(s32 a0, s32 a1, s32 a2);
+struct Unk_DllHeading_2434_Model;
+extern "C" s32 sub_DllHeading_00000368(Unk_DllHeading_2434_Model *model, s32 a1, s32 a2);
 
 #endif

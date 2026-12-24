@@ -42,18 +42,30 @@ struct Unk_main_JointPose_003ADA70 {
 
 class Unk_main_JointSet_003ADA70 {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    Unk_main_JointSet_003ADA70() {
+        m_4 = 0; m_10 = 0; m_14 = 0.0f; m_18 = 0.0f; m_1c = 0.0f; m_20 = 1.0f; m_24 = 0; m_28 = 0; m_2c = 0; m_30 = 0;
+        m_40 = 0; m_44 = 0; m_4a = 0; m_50 = 0;
+    }
+    virtual ~Unk_main_JointSet_003ADA70();  // slots 0,1
     virtual Unk_main_Joint_003ADA70 *vf2(s32 count);
     virtual void vf3();
     virtual Unk_main_JointExtra_003ADA70 *vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual s32 vf6(u32 id);
     virtual void vf7(const Unk_main_JointPose_003ADA70 *end, void *arg);
 
-    u8 m_pad4[0x22];
+    u16 m_4;
+    u8 m_pad6[0xA];
+    u32 m_10;
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;
+    f32 m_20;
+    u16 m_24;
     u8 m_26;
-    u8 m_pad27[9];
+    u8 m_pad27[1];
+    u32 m_28;
+    u32 m_2c;
     const Unk_main_JointData_003ADA70 *m_30;
     u32 m_34;
     const u8 *m_38;
@@ -62,9 +74,11 @@ public:
     Unk_main_JointExtra_003ADA70 *m_44;
     u8 m_48;
     u8 m_49;
-    u8 m_pad4a[2];
+    u16 m_4a;
     u16 m_4c;
     u16 m_4e;
+    u8 m_50;
+    u8 m_pad51[3];
 };
 
 #endif

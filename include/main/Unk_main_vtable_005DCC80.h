@@ -61,7 +61,7 @@ struct Unk_main_vtable_005DCC80_Head {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual bool vf7();  // true while it is busy
     virtual void vf8();
     virtual void vf9();
     virtual void vf10(u32 id);

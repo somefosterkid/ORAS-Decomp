@@ -13,7 +13,11 @@ struct Unk_DllHeading_Slot_000058FC {
     u32 m_8;
     u32 m_c;
     f32 m_10;
-    u8 m_pad14[0x14];
+    u8 m_pad14[0x4];
+    f32 m_18;
+    f32 m_1c;
+    f32 m_20;
+    f32 m_24;
     Vec3 m_28;
     u16 m_34;
     u8 m_36;
@@ -22,18 +26,31 @@ struct Unk_DllHeading_Slot_000058FC {
     u8 m_pad3b;
 };
 
+// the table object at +0x4c of the object at +0xc (DllHeading:000008F0 reads it)
+struct Unk_DllHeading_Table_000008F0 {
+    u8 m_pad0[0x50];
+    s8 m_50[3];
+    s8 m_53[3];
+    u8 m_56;
+};
+
+struct Unk_DllHeading_Obj_000008F0 {
+    u8 m_pad0[0x4c];
+    Unk_DllHeading_Table_000008F0 *m_4c;
+};
+
 // g6t272 typeclus.py: the argument class of 5 functions linked by argument flow (typelink.py); fields at the
 // offsets and widths their drafts read: 8F0/0 D18/0 58FC/0 5C9C/0 5208/0
 struct Unk_DllHeading_flow_000008F0_A0 {
-    u8 m_pad0[0x10];
+    u8 m_pad0[0xc];
+    Unk_DllHeading_Obj_000008F0 *m_c;
     s32 m_10;
     u8 m_pad1[0x8];
     Unk_DllHeading_Slot_000058FC m_1c[20];
     u8 m_pad1b[0x4];
-    u32 m_4d0;
-    u8 m_pad2[0x8];
-    u32 m_4dc;
-    u8 m_pad3[0x10];
+    s32 m_4d0[3];
+    s32 m_4dc[3];
+    u8 m_pad3[0x8];
     s8 m_4f0;
     u8 m_pad4[0x3];
 };

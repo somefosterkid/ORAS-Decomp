@@ -18,6 +18,20 @@ public:
     u8 pad_22[2];
     Unk_DllConfig_0000327C_ChildCb m_24;
     u8 m_2c;
+
+    void SetState(const Unk_DllConfig_0000327C_ChildCb &cb, bool flag = false)
+    {
+        m_24 = cb;
+        m_2c = flag;
+    }
+    void Update(const Unk_DllConfig_0000327C_ChildCb &next)
+    {
+        if (m_24) {
+            if ((this->*m_24)()) {
+                m_24 = next;
+            }
+        }
+    }
 };
 
 class Unk_DllConfig_0000327C_List {

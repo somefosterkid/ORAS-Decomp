@@ -21,7 +21,7 @@ public:
     virtual void vf10();
     virtual void vf11();
     // slot 12 (+0x30): set up from a camera description (g6t943: the demo modules' camera setups)
-    virtual void SetupDesc(u32 arg, const struct Unk_DemoCameraDesc *desc);
+    virtual void SetupDesc(void *gfx, const struct Unk_DemoCameraDesc *desc);
     virtual void vf13();
     virtual void vf14();
     virtual void vf15(const struct Vec3 *pos, const struct Vec3 *target);
@@ -48,7 +48,8 @@ public:
     u8 pad_98[0xa4 - 0x98];
     f32 m_a4;
     f32 m_a8;  // blend rate, 0..1
-    u8 pad_ac[0xB0 - 0xac];
+    u32 m_ac;
+
 
     void SetRate(f32 v) {
         if (v < 0.0f)

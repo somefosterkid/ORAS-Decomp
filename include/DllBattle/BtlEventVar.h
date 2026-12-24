@@ -49,18 +49,93 @@ struct BtlFlowRule {
 };
 
 struct BtlWork1260;
+// the parties of the four clients (flow +8)
+struct BtlPartyList_Party {
+    Unk_DllBattle_PokeParam *m_member[6];
+    u8 m_count;
+    u8 m_19[3];
+};
+
+extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+
+struct BtlPartyList {
+    u32 m_0;
+    BtlPartyList_Party m_party[4];         // +4
+
+    BtlPartyList_Party *Get(u32 id)
+    {
+        if (id >= 4) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        return &m_party[id];
+    }
+};
+
+// one turn action (stride 0x10), sorted by the priority word
+union BtlActCode {
+    u32 m_raw;
+    struct {
+        u32 m_kind : 4;
+        u32 m_4 : 4;
+        u32 m_waza : 16;
+    };
+};
+
+union BtlActPri {
+    u32 m_raw;
+    struct {
+        u32 m_agility : 13;
+        u32 m_special : 3;
+        u32 m_waza : 6;
+        u32 m_action : 3;
+    };
+};
+
+struct BtlActEntry {
+    Unk_DllBattle_PokeParam *m_poke;
+    BtlActCode m_code;
+    BtlActPri m_pri;
+    u8 m_c;
+    u8 m_done;
+    u16 m_e;
+};
+
+// the block at flow +0xca4
+struct BtlFlowCa4 {
+    u8 m_0;
+    u8 m_1[0xf4 - 0x1];
+    u8 m_ids[0x18];                        // +0xf4
+    u8 m_count;                            // +0x10c
+};
+
+// the client id list at flow +0xdda
+struct BtlFlowIdList {
+    u8 m_count;
+    u8 m_id[4];
+};
 
 struct BtlServerFlow {
-    u8 m_0[0xc];
+    u8 m_0[4];
+    void *m_4;                             // +4
+    BtlPartyList *m_8;                     // +8
     CmdPacketBuf *m_cmd;                  // +0xc
-    u8 m_10[0xdb4 - 0x10];
+    u8 m_10[0x18 - 0x10];
+    u8 m_18;                               // +0x18: turn result
+    u8 m_19[0xca4 - 0x19];
+    BtlFlowCa4 m_ca4;                      // +0xca4
+    u8 m_db1[0xdb4 - 0xdb1];
     Unk_DllBattle_BtlHitFlags *m_db4;     // +0xdb4
     BtlFlowRule *m_db8;                   // +0xdb8
-    u8 m_dbc[0x108b - 0xdbc];
+    u8 m_dbc[0xdda - 0xdbc];
+    BtlFlowIdList m_dda;                   // +0xdda
+    u8 m_ddf[0x108b - 0xddf];
     u8 m_108b;
-    u8 m_108c[0x1093 - 0x108c];
+    u8 m_108c;                             // +0x108c: number of actions
+    u8 m_108d[0x1093 - 0x108d];
     u8 m_1093;                            // bit 4 set by 00067FC0
-    u8 m_1094[0x120c - 0x1094];
+    u8 m_1094[0x10bc - 0x1094];
+    BtlActEntry m_actions[20];             // +0x10bc
+    u8 m_11fc[0x120c - 0x11fc];
     Unk_DllBattle_EntryList10 m_120c;
     u8 m_122a[0x1260 - 0x122a];
     BtlWork1260 *m_1260;                  // +0x1260

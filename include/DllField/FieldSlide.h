@@ -28,10 +28,16 @@ public:
     void *m_c;               // +0x0C: the model that is moved
     u8 m_10[0x14 - 0x10];
     u8 m_14;                 // +0x14: state of the step (switched on by 0x000E8870)
-    u8 m_15[0x34 - 0x15];
+    u8 m_15[0x24 - 0x15];
+    u8 m_24;                 // +0x24: selects the step handler (DllField 0x000A7050)
+    u8 m_25[0x34 - 0x25];
     FieldSlideOwner *m_34;   // +0x34
     u32 m_38;                // +0x38
     u32 m_3c;                // +0x3C
+    u8 m_40[0x9A - 0x40];
+    s16 m_9a;                // +0x9A: frames the step result was kept (DllField 0x000A7050)
+    u8 m_9c;
+    u8 m_9d;                 // +0x9D
 };
 
 typedef int (FieldSlide::*FieldSlideResolve)(void *found, FieldSlideCtx *ctx, void *surface, FieldSlideHit *now,
@@ -43,7 +49,10 @@ struct FieldSlideConst {
     FieldSlideOrder m_8;     // +0x08
     u8 m_c[0x38 - 0x0C];
     FieldSlideResolve m_38;  // +0x38: handlers that 0x000E8870 installs
-    u8 m_40[0xB8 - 0x40];
+    u8 m_40[0x88 - 0x40];
+    FieldSlideStep m_88;     // +0x88
+    FieldSlideStep m_90;     // +0x90: taken when m_24 of the mover is set
+    u8 m_98[0xB8 - 0x98];
     FieldSlideStep m_b8;     // +0xB8
 };
 

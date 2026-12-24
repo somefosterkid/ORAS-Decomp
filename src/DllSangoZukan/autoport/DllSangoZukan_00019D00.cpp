@@ -3,10 +3,11 @@
 #include "DllSangoZukan/Unk_ZukanPair.h"
 #include "proto/sub_DllSangoZukan_00000490.h"
 #include "proto/sub_DllSangoZukan_00000B20.h"
+struct Unk_DllBattle_Obj8;
 extern "C" s32 sub_DllSangoZukan_00000488(ZukanModeScreen *, int, int);
 extern "C" s32 sub_DllSangoZukan_00000748(ZukanModeScreen *, int);
 extern "C" s32 sub_DllSangoZukan_00000750(ZukanModeScreen *, int, int);
-extern "C" s32 sub_DllSangoZukan_00000BE0(ZukanModeScreen *, s32, s32, s32, ZukanPairEntry *, u32);
+extern "C" s32 sub_DllSangoZukan_00000BE0(ZukanModeScreen *, s32, void *, Unk_DllBattle_Obj8 *, ZukanPairEntry *, u32);
 extern "C" s32 sub_DllSangoZukan_00000BE8(ZukanModeScreen *, int);
 extern "C" s32 sub_DllSangoZukan_00000BF0(ZukanModeScreen *, u8 *);
 extern "C" s32 sub_DllSangoZukan_00000BF8(ZukanModeScreen *, u32, s32, u32);
@@ -17,7 +18,7 @@ extern "C" s32 sub_DllSangoZukan_00000C18(s32 *, s32, int);
 extern "C" ZukanPairEntry *sub_DllSangoZukan_0001633C(ZukanModeScreen *, u32 *);
 
 //! DllSangoZukan:0x00019D00 sub_DllSangoZukan_00019D00
-extern "C" void sub_DllSangoZukan_00019D00(ZukanModeScreen *arg0, s32 arg1, u8 arg2, s32 arg3) {
+extern "C" void sub_DllSangoZukan_00019D00(ZukanModeScreen *arg0, void *arg1, u8 arg2, Unk_DllBattle_Obj8 *arg3) {
     u32 cnt;
     if (arg0->m_mode != arg2) {
         arg0->m_mode = arg2;

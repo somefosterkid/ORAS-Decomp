@@ -76,6 +76,9 @@ public:
     u8 m_flag;             // +0xB7
     char m_name[17];       // +0xB8
     char m_userData[9];    // +0xC9
+    f32 m_mtx[12];         // +0xD4, the two 3x4 matrices sub_00322C18 resets
+    f32 m_globalMtx[12];   // +0x104
+    u32 m_unk134;          // +0x134
 };
 
 }  // namespace lyt

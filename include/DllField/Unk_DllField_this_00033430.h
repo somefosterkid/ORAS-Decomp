@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "Vec3.h"
+#include "DllField/FieldSysChain.h"
 
 // g6t1010: one 4-byte cell of the 41-cell route the 0x31758/0x32334/0x33494 builders fill (m_2: the direction code
 // derived from the previous cell's code)
@@ -52,15 +53,10 @@ struct Unk_DllField_RouteSrc_00033430 {
     u8 unk_0[0x28];
     u32 m_28;
 };
-// g6t1013: +0x48 -> +0x100 -> s8 at +0xe54 (0x32824: -1 = none, else sub_DllField_0008747C decides)
-struct Unk_DllField_RouteGame_00033430 {
-    u8 unk_0[0xe54];
-    s8 m_e54;
-};
-struct Unk_DllField_RouteSys_00033430 {
-    u8 unk_0[0x100];
-    Unk_DllField_RouteGame_00033430 *m_100;
-};
+// +0x48 of the event argument is the field manager: +0x100 -> s8 at +0xe54 (0x32824: -1 = none, else
+// sub_DllField_0008747C decides)
+typedef FieldMgr100 Unk_DllField_RouteGame_00033430;
+typedef FieldMgr48 Unk_DllField_RouteSys_00033430;
 struct Unk_DllField_RouteArg_00033430 {
     u8 unk_0[0x1c];
     Unk_DllField_RouteSrc_00033430 *m_1c;

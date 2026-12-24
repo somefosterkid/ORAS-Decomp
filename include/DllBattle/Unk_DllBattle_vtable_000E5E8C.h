@@ -52,6 +52,11 @@ public:
     __softfp Unk_DllBattle_vtable_000E5E8C(Unk_main_Heap *heap0, u32 id0, u32 size0, Unk_main_Heap *heap1, u32 id1,
                                            u32 size1, Unk_DllBattle_ScreenPos pos);
     virtual ~Unk_DllBattle_vtable_000E5E8C();  // slots 0,1
+    // slots 2..4 are pure in the game's vtable of AppBase. Its slot 5 has a body (DllBattle:000A0C50); the derived
+    // headers still disagree about its parameters, so each of them declares it.
+    virtual void vf2() = 0;  // slot 2
+    virtual void vf3() = 0;  // slot 3
+    virtual void vf4(u8 a1) = 0;  // slot 4, called with 0 and 1 (DllBattle:0005971C)
     // releases the handle at +0x30; inlined in the destructors of the derived classes
     void ReleaseHandle30() {
         if (m_30 != 0xFFFF) {

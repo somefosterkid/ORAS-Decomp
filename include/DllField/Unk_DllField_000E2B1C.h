@@ -19,6 +19,7 @@ struct Unk_E2B1C_LayerArg {
     u8 m_4[0x1c];
 };
 struct Unk_E2B1C_Record {
+    Unk_E2B1C_Record() : m_4(0), m_8(0), m_c(0), m_10(0) {}
     u8 m_0;
     u32 m_4;
     Unk_SBPartAnim *m_8;
@@ -26,8 +27,9 @@ struct Unk_E2B1C_Record {
     u32 m_10;
 };
 // the 0x160-byte object (ctor 0x0039BAA4)
-class Unk_E2B1C_Model {
+class Unk_sub_0039BAA4_Model {
 public:
+    Unk_sub_0039BAA4_Model();
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -74,7 +76,7 @@ public:
     virtual void vf43();
     virtual void vf44();
     virtual void vf45();
-    virtual void vf46();
+    virtual void vf46(Unk_SBOwner0 *a1, s32 kind, Unk_E2B1C_Record *record);
     virtual void vf47();
     virtual void vf48(s32 a1, Unk_SBPartAnim *a2);
     virtual void vf49();
@@ -82,7 +84,9 @@ public:
     virtual void vf51();
     virtual void vf52();
     virtual void vf53(s32 a1, f32 a2);
+    u8 unk_4[0x15c];
 };
+typedef Unk_sub_0039BAA4_Model Unk_E2B1C_Model;
 // the 0x90-byte object (ctor 0x0039D2B8)
 class Unk_E2B1C_Obj90;
 class Unk_E2B1C_Self {

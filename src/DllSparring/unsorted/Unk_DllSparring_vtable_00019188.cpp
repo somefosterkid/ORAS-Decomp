@@ -27,7 +27,7 @@ void Unk_DllSparring_vtable_00019188::vf8() {
             sub_00470F1C(m_10, m_c, v, 0x20000);
             m_1e = 1;
         }
-        sub_0038C980(m_c, m_10->m_1d0, m_4, -1);
+        sub_0038C980(m_c, m_10->m_1d0, m_4_byte, -1);
         m_1c = 1;
     }
 }

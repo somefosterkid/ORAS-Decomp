@@ -1334,7 +1334,7 @@ DllBattle,00001C68,code.bin,0044EC64,0044EE60,sub_0044EE60,anon,moved
 DllBattle,00001C70,code.bin,003C4D04,003C4FC4,sub_main_003C4FC4,anon,moved
 DllBattle,00001C78,code.bin,004D27AC,004D29A8,sub_main_004D29A8,anon,moved
 DllBattle,00001C80,code.bin,0013899C,00138F88,sub_00138F88,anon,moved
-DllBattle,00001C88,code.bin,0039C150,0039C3DC,sub_0039C3DC,anon,moved
+DllBattle,00001C88,code.bin,0039C150,0039C3DC,_Z12sub_0039C3DCP18Unk_0039C3DC_Ownerf,anon,moved
 DllBattle,00001C90,code.bin,00457910,00457B0C,sub_00457B0C,anon,moved
 DllBattle,00001C98,code.bin,00476A0C,00476C08,sub_main_00476C08,anon,moved
 DllBattle,00001CA0,code.bin,0044C5FC,0044C7F8,sub_0044C7F8,anon,moved
@@ -5086,7 +5086,7 @@ DllField,00001B90,code.bin,004CD41C,004CD618,sub_004CD618,anon,moved
 DllField,00001B98,code.bin,004CD454,004CD650,sub_004CD650,anon,moved
 DllField,00001BA0,code.bin,004CD5B4,004CD7B0,sub_004CD7B0,anon,moved
 DllField,00001BA8,code.bin,004CD5EC,004CD7E8,sub_004CD7E8,anon,moved
-DllField,00001BB0,code.bin,004C9D04,004C9F00,sub_004C9F00,anon,moved
+DllField,00001BB0,code.bin,004C9D04,004C9F00,sub_main_004C9F00,anon,moved
 DllField,00001BB8,code.bin,00371828,00371AB4,sub_00371AB4,anon,moved
 DllField,00001BC0,code.bin,004CC158,004CC354,sub_004CC354,anon,moved
 DllField,00001BC8,code.bin,004696DC,004698D8,sub_004698D8,anon,moved
@@ -5204,7 +5204,7 @@ DllField,00001F40,code.bin,00302334,003024B4,sub_003024B4,anon,guess
 DllField,00001F48,code.bin,00195FE8,00195F68,sub_00195F68,anon,moved
 DllField,00001F50,code.bin,002DBD10,002DBEFC,sub_002DBEFC,anon,moved
 DllField,00001F58,code.bin,004CF580,004CF77C,sub_004CF77C,anon,moved
-DllField,00001F60,code.bin,004CFE9C,004D0098,sub_004D0098,anon,moved
+DllField,00001F60,code.bin,004CFE9C,004D0098,sub_main_004D0098,anon,moved
 DllField,00001F68,code.bin,00396724,003969B0,sub_main_003969B0,anon,moved
 DllField,00001F70,code.bin,004DC17C,004DC378,sub_main_004DC378,anon,moved
 DllField,00001F78,code.bin,004DF1A4,004DF3A0,sub_004DF3A0,anon,moved
@@ -13201,7 +13201,7 @@ DllReport,000005F0,code.bin,003D9C4C,003D9F08,sub_main_003D9F08,anon,moved
 DllReport,000005F8,code.bin,00362998,00362BD0,sub_00362BD0,anon,moved
 DllReport,00000600,code.bin,004E9E64,004EA060,sub_004EA060,anon,moved
 DllReport,00000608,code.bin,004EBDAC,004EBFA8,sub_main_004EBFA8,anon,moved
-DllReport,00000610,code.bin,004EB56C,004EB768,sub_004EB768,anon,moved
+DllReport,00000610,code.bin,004EB56C,004EB768,sub_main_004EB768,anon,moved
 DllReport,00000618,code.bin,00468F80,0046917C,sub_0046917C,anon,moved
 DllReport,00000620,code.bin,00468ED4,004690D0,sub_004690D0,anon,moved
 DllReport,00000628,code.bin,004EC000,004EC1FC,sub_main_004EC1FC,anon,moved
@@ -13921,7 +13921,7 @@ DllSangoZukan,00000928,code.bin,004EBF24,004EC120,_ZN18Unk_main_ZukanBits7CountI
 DllSangoZukan,00000930,code.bin,004EC000,004EC1FC,sub_main_004EC1FC,anon,moved
 DllSangoZukan,00000938,code.bin,004EB9D8,004EBBD4,sub_main_004EBBD4,anon,moved
 DllSangoZukan,00000940,code.bin,004EB440,004EB63C,sub_004EB63C,anon,moved
-DllSangoZukan,00000948,code.bin,004EB56C,004EB768,sub_004EB768,anon,moved
+DllSangoZukan,00000948,code.bin,004EB56C,004EB768,sub_main_004EB768,anon,moved
 DllSangoZukan,00000950,code.bin,004EB890,004EBA8C,sub_004EBA8C,anon,moved
 DllSangoZukan,00000958,code.bin,00372104,00372390,sub_00372390,anon,moved
 DllSangoZukan,00000960,code.bin,0013868C,00138C78,sub_00138C78,anon,moved
@@ -14427,7 +14427,7 @@ DllSequence,00000508,code.bin,001383B0,0013899C,sub_0013899C,anon,moved
 DllSequence,00000510,code.bin,002FF10C,002FF2F8,sub_002FF2F8,anon,moved
 DllSequence,00000518,code.bin,0047F368,0047F564,sub_0047F564,anon,moved
 DllSequence,00000520,code.bin,003964E8,00396774,_ZN3gfl3grp3g3d8H3dModel8SetScaleEPK4Vec3,anon,moved
-DllSequence,00000528,code.bin,0039C150,0039C3DC,sub_0039C3DC,anon,moved
+DllSequence,00000528,code.bin,0039C150,0039C3DC,_Z12sub_0039C3DCP18Unk_0039C3DC_Ownerf,anon,moved
 DllSequence,00000530,code.bin,0044C93C,0044CB38,sub_main_0044CB38,anon,moved
 DllSequence,00000538,code.bin,0011EF4C,0011F074,sub_0011F074,anon,moved
 DllSequence,00000540,code.bin,0011EB78,0011EC58,sub_0011EC58,anon,moved
@@ -15000,7 +15000,7 @@ DllSkyTrip,000004E0,code.bin,00164818,00164794,sub_00164794,anon,moved
 DllSkyTrip,000004E8,code.bin,00195C40,00195BC0,sub_00195BC0,anon,moved
 DllSkyTrip,000004F0,code.bin,00302F53,003031FE,sub_003031FE,anon,guess
 DllSkyTrip,000004F8,code.bin,001048D5,001048D4,sub_main_001048D4,anon,same
-DllSkyTrip,00000500,code.bin,0039317C,00393408,sub_00393408,anon,moved
+DllSkyTrip,00000500,code.bin,0039317C,00393408,sub_main_00393408,anon,moved
 DllSkyTrip,00000508,code.bin,004CB9DC,004CBBD8,sub_main_004CBBD8,anon,moved
 DllSkyTrip,00000510,code.bin,004CB7A4,004CB9A0,sub_main_004CB9A0,anon,moved
 DllSkyTrip,00000518,code.bin,00392F90,0039321C,sub_0039321C,anon,moved
@@ -15318,7 +15318,7 @@ DllSparring,00000788,code.bin,0046C938,0046CB34,sub_0046CB34,anon,moved
 DllSparring,00000790,code.bin,00471668,00471864,sub_00471864,anon,moved
 DllSparring,00000798,code.bin,00475744,00475940,sub_00475940,anon,moved
 DllSparring,000007A0,code.bin,00470C30,00470E2C,sub_00470E2C,anon,moved
-DllSparring,000007A8,code.bin,0036377C,003639B4,sub_003639B4,anon,moved
+DllSparring,000007A8,code.bin,0036377C,003639B4,sub_main_003639B4,anon,moved
 DllSparring,000007B0,code.bin,0039D02C,0039D2B8,sub_0039D2B8,anon,moved
 DllSparring,000007B8,code.bin,00476784,00476980,sub_00476980,anon,moved
 DllSparring,000007C0,code.bin,00477C70,00477E6C,sub_00477E6C,anon,moved
@@ -15593,7 +15593,7 @@ DllStartMenu,00000368,code.bin,003D9C4C,003D9F08,sub_main_003D9F08,anon,moved
 DllStartMenu,00000370,code.bin,004E9E64,004EA060,sub_004EA060,anon,moved
 DllStartMenu,00000378,code.bin,00362348,00362580,sub_00362580,anon,moved
 DllStartMenu,00000380,code.bin,004EBDAC,004EBFA8,sub_main_004EBFA8,anon,moved
-DllStartMenu,00000388,code.bin,004EB56C,004EB768,sub_004EB768,anon,moved
+DllStartMenu,00000388,code.bin,004EB56C,004EB768,sub_main_004EB768,anon,moved
 DllStartMenu,00000390,code.bin,00468F80,0046917C,sub_0046917C,anon,moved
 DllStartMenu,00000398,code.bin,00468ED4,004690D0,sub_004690D0,anon,moved
 DllStartMenu,000003A0,code.bin,004EC000,004EC1FC,sub_main_004EC1FC,anon,moved
@@ -17179,7 +17179,7 @@ DllTrainerCase,00000330,code.bin,0012DA28,0012DB70,sub_0012DB70,anon,moved
 DllTrainerCase,00000338,code.bin,0012FD48,0012FE90,sub_0012FE90,anon,moved
 DllTrainerCase,00000340,code.bin,00362998,00362BD0,sub_00362BD0,anon,moved
 DllTrainerCase,00000348,code.bin,004EBDAC,004EBFA8,sub_main_004EBFA8,anon,moved
-DllTrainerCase,00000350,code.bin,004EB56C,004EB768,sub_004EB768,anon,moved
+DllTrainerCase,00000350,code.bin,004EB56C,004EB768,sub_main_004EB768,anon,moved
 DllTrainerCase,00000358,code.bin,004EC000,004EC1FC,sub_main_004EC1FC,anon,moved
 DllTrainerCase,00000360,code.bin,004EA02C,004EA228,sub_004EA228,anon,moved
 DllTrainerCase,00000368,code.bin,001765B8,00176540,sub_00176540,anon,moved
@@ -17199,7 +17199,7 @@ DllTrainerCase,000003D0,code.bin,0033C5F8,0033C7E0,sub_main_0033C7E0,anon,moved
 DllTrainerCase,000003D8,code.bin,004EA980,004EAB7C,sub_004EAB7C,anon,moved
 DllTrainerCase,000003E0,code.bin,004EA988,004EAB84,sub_004EAB84,anon,moved
 DllTrainerCase,000003E8,code.bin,004C7028,004C7224,sub_004C7224,anon,moved
-DllTrainerCase,000003F0,code.bin,00363AAC,00363CE4,sub_00363CE4,anon,moved
+DllTrainerCase,000003F0,code.bin,00363AAC,00363CE4,sub_main_00363CE4,anon,moved
 DllTrainerCase,000003F8,code.bin,0039B308,0039B594,sub_0039B594,anon,moved
 DllTrainerCase,00000400,code.bin,003964E8,00396774,_ZN3gfl3grp3g3d8H3dModel8SetScaleEPK4Vec3,anon,moved
 DllTrainerCase,00000408,code.bin,00360E24,0036105C,sub_main_0036105C,anon,moved

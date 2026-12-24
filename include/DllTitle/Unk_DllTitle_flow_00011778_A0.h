@@ -21,7 +21,7 @@ struct Unk_DllTitle_flow_00011778_A0 {
     struct Unk_main_Heap *m_30;
     struct Unk_main_Heap *m_34;
     void *m_38;                             // 175D8: copied into the sequence setup
-    u32 m_3c;
+    void *m_3c;  // the gfx object the cameras are set up with
     u8 m_pad3[0x4];
     void *m_44;  // fieldinfer: was u32, 2 fn (asm)
     void *m_48;  // fieldinfer: was u32, 5 fn (asm)

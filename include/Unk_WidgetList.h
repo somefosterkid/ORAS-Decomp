@@ -43,6 +43,21 @@ public:
     void Set45ById(u32 id, u8 v);
     void Set46ById(u32 id, u8 v);
     void SetModeById(u32 id, u32 animate);
+    // the two switches below are inlined by their callers
+    void ShowById(u32 id, u32 animate) {
+        for (u32 i = 0; i < m_count; i++) {
+            Unk_Widget *w = m_items[i];
+            if (w->m_id == id)
+                w->sub_0034BDB4(1, animate);
+        }
+    }
+    void HideById(u32 id, u32 animate) {
+        for (u32 i = 0; i < m_count; i++) {
+            Unk_Widget *w = m_items[i];
+            if (w->m_id == id)
+                w->sub_0034BDB4(0, animate);
+        }
+    }
 };
 
 #endif
