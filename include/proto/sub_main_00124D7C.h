@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_main_00124D7C(s32 a0, s32 a1, s32 a2);
+struct Unk_main_Heap;
+
+extern "C" __softfp s32 sub_main_00124D7C(void *a0, Unk_main_Heap *a1, f32 a2);
 
 #endif
