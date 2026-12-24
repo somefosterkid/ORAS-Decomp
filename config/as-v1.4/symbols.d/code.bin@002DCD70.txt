@@ -1,4 +1,5 @@
 # code.bin@002DCD70: names for match.py (tools/g6/symbols.py add)
+_ZN18Unk_main_RingEntryC1Ev = code.bin:0x002E1FA0
 _ZN10Unk_Pair087SetPairEPK11Unk_U32Pair = code.bin:0x002E247C
 _ZN2nw3lyt11VertexColorC1Ev = code.bin:0x002E7000
 _ZN2nw3lyt13MaterialColorC1Ev = code.bin:0x002E7000
