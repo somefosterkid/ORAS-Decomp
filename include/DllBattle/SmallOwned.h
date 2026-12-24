@@ -2,6 +2,7 @@
 #define DLLBATTLE_SMALLOWNED_H
 
 #include "types.h"
+#include "Unk_StructorLayouts.h"
 
 // Unknown pointee and allocator identities; destruction dispatches through slot 1.
 struct Unk_DllBattle_Owned {
@@ -38,6 +39,7 @@ struct Unk_DllBattle_vtable_000E518C {
 // fields up to +0x138) -> Unk_DllBattle_vtable_000E50C4 (ctor f_DllBattle_00064484: six 3-float vectors
 // from +0x4, flags at +0x4c..+0x50, +0x60, +0xa4). Own fields start at +0x164 (the unk_c8 pad is base data).
 struct Unk_DllBattle_vtable_000E5474 {
+    Unk_DllBattle_vtable_000E5474();  // DllBattle:0x0002DDCC
     virtual ~Unk_DllBattle_vtable_000E5474();
     virtual const Vec3* vf2();  // slot 2: position source
     virtual void vf3(u32 a1);
@@ -131,8 +133,8 @@ struct Unk_DllBattle_vtable_000E5474 {
     s32 m_c4;
     u8 unk_c8[0x9c];
     Unk_DllBattle_Child* m_child164;
-    Unk_DllBattle_Owned* m_a;
-    Unk_DllBattle_Owned* m_b;
+    Unk_main_vtable_005DE60C* m_a;
+    Unk_main_vtable_005DE60C* m_b;
     u16 m_170;
     u16 m_172;
     u8 unk_174[4];
