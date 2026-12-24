@@ -102,8 +102,19 @@ struct ResTextureCombinerData {
 };
 
 struct ResFragmentLightingTableData;    // nw_gfx_Model_g6t888.h
+// the fragment lighting settings of the fragment shader resource (0x18 bytes); the words are PICA200 LIGHTING_CONFIG fields
+struct ResFragmentLightingData {
+    // m_Flags: 1 clamp highlight, 2 / 4 distribution 0 / 1, 8 / 0x10 geometry factor 0 / 1, 0x20 reflection
+    u32 m_Flags;                    // +0x00
+    u32 m_LayerConfig;              // +0x04
+    u32 m_FresnelConfig;            // +0x08
+    u32 m_BumpTexture;              // +0x0c
+    u32 m_BumpMode;                 // +0x10
+    u8 m_IsBumpRenormalize;         // +0x14
+};
 struct ResFragmentShaderData : public ResSceneObjectData {
-    u8 m_Pad04[0x28 - 0x04];
+    u8 m_Pad04[0x10 - 0x04];
+    ResFragmentLightingData m_FragmentLighting;                     // +0x10
     ResPtr<ResFragmentLightingTableData> m_FragmentLightingTable;   // +0x28
     ResTextureCombinerData m_Combiners[6];  // +0x2c
     u32 m_LightingCommand[2];               // +0xd4
