@@ -366,3 +366,5 @@ DllTitle:0x0000C8E8	dlltitle_filter	entry reads r3,r4,r6,r7,r8,sl before any wri
 0x001236DC	vfp_asm	matrix multiply: vldmia r2!,{s16-s23} with writeback, s24/s25 reloaded alternately between vmla rows, hand-scheduled VFP (g6t1425)
 0x00183EF0	crt_asm	first insn ldr r4,[lr],#4 (reads the word after the caller's bl and returns past it); armcc C cannot read through lr
 0x00184328	crt_asm	C library memmove: subs r3,r0,r1; cmphs r2,r3; bls <memcpy entry>, leaf cases with own bx lr ahead of two separate push/pop blocks, pld [r1,#-0x40]
+0x0053FF90	sdk_mtx33	SDK 3x3 matrix multiply: mov r3,#0x10; cmp r3,#0xc compared at run time, vldmia r2!, register runs with vmla (nn::math inline asm)
+DllTitle:0x0000C0B8	dlltitle_filter	first instruction b over a table of offsets and data words inside the function; same filter family as 0xC33C/0xC8E8
