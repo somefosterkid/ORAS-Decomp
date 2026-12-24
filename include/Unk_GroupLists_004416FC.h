@@ -16,7 +16,7 @@ struct Unk_GroupElemBody {
 
 struct Unk_GroupElem : Unk_GroupElemBody, Unk_IntrusiveNode {};
 
-struct Unk_GroupList {
+struct Unk_CountedList {
     u32 m_count;
     Unk_IntrusiveList m_list;
     Unk_IntrusiveIterator begin() { return m_list.begin(); }
@@ -25,9 +25,9 @@ struct Unk_GroupList {
 
 struct Unk_GroupLists {
     u8 unk_0[0xCE0];
-    Unk_GroupList m_groups[3];
+    Unk_CountedList m_groups[3];
 
-    Unk_GroupList *Get(u32 i) {
+    Unk_CountedList *Get(u32 i) {
         if (i >= 3U) {
             sub_00126174(0, 0, 0);
             return 0;
