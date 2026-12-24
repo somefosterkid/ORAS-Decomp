@@ -39,7 +39,7 @@ struct Unk_PssConfig_Source {
 };
 
 struct Unk_DllPssConfig_Iface4 {
-    virtual ~Unk_DllPssConfig_Iface4();
+    virtual ~Unk_DllPssConfig_Iface4() {}
     virtual void i1();
     virtual void i2();
     virtual void i3();
@@ -49,7 +49,7 @@ struct Unk_DllPssConfig_Iface4 {
 };
 
 struct Unk_DllPssConfig_Iface0 {
-    virtual ~Unk_DllPssConfig_Iface0();
+    virtual ~Unk_DllPssConfig_Iface0() {}
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -89,6 +89,7 @@ struct Unk_DllPssConfig_vtable_0000230C : Unk_DllPssConfig_Iface0, Unk_DllPssCon
     u32 m_70;
     u8 unk_74[4];
     Unk_DllPssConfig_vtable_0000230C(Unk_PssConfig_Source* src);
+    virtual ~Unk_DllPssConfig_vtable_0000230C();
     void f_DllPssConfig_00000F40();
     bool Update();
 };
