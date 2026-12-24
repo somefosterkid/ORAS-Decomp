@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "MathTypes.h"
+#include "main/Vec2.h"
 
 // module DllField; 2 functions pass this pointer to each other unchanged (2 unmatched), no vtable/ctor seed:
 //   0001CE84 0001D0B4
@@ -37,14 +38,13 @@ public:
     u8 unk_E4[0x4];
     f32 m_E8;
     u8 unk_EC[0x40];
-    u32 m_12C;  // 1 fn
+    f32 m_12C;  // 1 fn
     u8 unk_130[0x28];
     f32 m_158;  // 1 fn
     u8 unk_15C[0x1c];
     u8 m_178;  // 1 fn
     u8 unk_179[0x3];
-    f32 m_17C;  // 1 fn
-    f32 m_180;  // 1 fn
+    nw::lyt::Vec2 m_17C;  // +0x17C, passed by value
     u8 unk_184[0x8];
     f32 m_18C;
     u8 unk_190[0x24];
