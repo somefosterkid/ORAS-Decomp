@@ -28,6 +28,19 @@ struct Unk_main_vtable_005DCC40_List {
     void* m_prev;
 };
 
+// the links of the list of a view's children, as typed nodes
+struct Unk_main_vtable_005DCC40_Link {
+    Unk_main_vtable_005DCC40_Link* m_next;
+    Unk_main_vtable_005DCC40_Link* m_prev;
+};
+
+// a view in its parent's list: the view itself stands in front of the two links (UIView +0x34)
+class Unk_main_vtable_005DCCE8;
+struct Unk_main_vtable_005DCC40_Owner {
+    Unk_main_vtable_005DCCE8* m_owner;
+};
+struct Unk_main_vtable_005DCC40_Child : Unk_main_vtable_005DCC40_Owner, Unk_main_vtable_005DCC40_Link {};
+
 class Unk_main_vtable_005DCC40 {
 public:
     Unk_main_vtable_005DCC40();

@@ -6,6 +6,7 @@
 #include "MathTypes.h"
 #include "main/Vec2.h"
 #include "nw_ut_Flag_g6t897.h"
+#include "nw_gfx_SceneObject.h"  // nw::ut::RuntimeTypeInfo
 
 namespace nw {
 namespace lyt {
@@ -84,7 +85,7 @@ struct Pane : PaneNode { // links at +0x04
 
     virtual void Slot00();
     virtual void Slot04();
-    virtual void Slot08();
+    virtual const ut::RuntimeTypeInfo* GetRuntimeTypeInfo() const;    // +0x08
     virtual void Slot0C();
     virtual void Slot10();
     virtual void Slot14();

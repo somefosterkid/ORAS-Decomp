@@ -38,7 +38,7 @@ public:
     u32 m_3c;
     u32 m_40;  // +0x40, 1 fn
     u32 m_44;  // +0x44, 1 fn
-    Unk_main_vtable_005DCC40_List m_48;
+    Unk_main_vtable_005DCC40_Link m_48;
     u32 m_50;  // +0x50, 1 fn
     u32 m_54;  // +0x54, 1 fn
     u32 m_58;  // +0x58, used by the derived views' code (g6t827: was in their headers)
