@@ -11,10 +11,9 @@
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_00019568 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    Unk_DllSparring_vtable_00019568(u32 a1);  // ctor DllSparring:00010D54
+    Unk_DllSparring_vtable_00019568() {}  // inline in the factory DllSparring:00010D54
     virtual ~Unk_DllSparring_vtable_00019568();  // slots 0,1
     virtual void vf2(u32 a1);  // slot 2 (overrides the base)
-    u8 unk_10[0x86];  // typeinfer: highest offset the code touches
 };
 
 // 32-bit layout: at least 0xa8 bytes (highest member seen); allocation sites disagree or are absent

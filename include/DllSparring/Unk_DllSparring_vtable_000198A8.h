@@ -1,6 +1,7 @@
 #ifndef DLLSPARRING_UNK_DLLSPARRING_VTABLE_000198A8_H
 #define DLLSPARRING_UNK_DLLSPARRING_VTABLE_000198A8_H
 
+#include <stddef.h>
 #include "types.h"
 
 // The class and its fields are guesses: only the offsets are the game's.
@@ -10,8 +11,14 @@ public:
 };
 
 // owns one polymorphic object at +0xC and deletes it
+struct Unk_main_Heap;
+extern "C" void *sub_001235A8(u32 size, Unk_main_Heap *heap);  // the heap alloc (imported from code.bin)
+
+// 0xA4 bytes: the factory DllSparring:00010D54 allocates that for a derived class without members
 class Unk_DllSparring_vtable_000198A8 {
 public:
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
+    Unk_DllSparring_vtable_000198A8();  // ctor DllSparring:00009E68
     virtual ~Unk_DllSparring_vtable_000198A8();
     virtual void vf2(u32 a1);  // slot 2, DllSparring:00016F50 (typeinfer: g6t788)
     virtual void vf3();  // slot 3, DllSparring:00017104 (typeinfer: g6t788)
@@ -65,6 +72,7 @@ public:
     void* m_4;
     u32 m_8;
     Unk_DllSparring_Owned* m_owned0C;
+    u8 unk_10[0x94];
 };
 
 // Inline for the derived destructors (the game's copy folds it in); the sources that
