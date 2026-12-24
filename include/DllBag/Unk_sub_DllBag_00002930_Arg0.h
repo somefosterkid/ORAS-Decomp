@@ -7,6 +7,7 @@
 struct Unk_sub_DllBag_00002930_Source {
     u8 unk_0[0x30];
     void *m_30;
+    void *m_34;
 };
 
 struct Unk_sub_DllBag_00002930_Part {
