@@ -60,7 +60,7 @@ struct Unk_DllContest_152D0_Button {
     u32 m_panes[8];
     u32 m_idleAnim;  // +0x20
 };
-extern const Unk_DllContest_152D0_Button data_DllContest_000142F0[8];
+extern const Unk_DllContest_152D0_Button data_DllContest_000142F0[19];
 
 class Unk_DllContestVtable_000152D0 {
 public:
@@ -88,7 +88,7 @@ public:
     void* m_buffers14[3];                   // layout holders (0xb0 bytes); [1] plays the animations
     Unk_DllContest_152D0_Part* m_part20;    // button manager
     Unk_Tiny65_E* m_object24;               // cursor
-    u8 m_flag28;                            // set when slot 2 has built everything
+    bool m_flag28;                            // set when slot 2 has built everything
     void* m_2c;                             // layout work of the three holders
     void* m_30;
     void* m_34;
@@ -100,13 +100,13 @@ public:
     s32 m_248;
     u32 m_contestant24C;                    // selected button: 4..7, the contestants in stage order
     u32 m_move250;                          // selected button: 0..3, the own moves
-    u8 m_254;
-    u8 m_255;                               // set when a move is decided
-    u8 m_256;
-    u8 m_257;
-    u8 m_258;                               // cursor went to a contestant
-    u8 m_259;                               // cursor went to a move
-    u8 m_25a;
+    bool m_254;
+    bool m_255;                               // set when a move is decided
+    bool m_256;
+    bool m_257;
+    bool m_258;                               // cursor went to a contestant
+    bool m_259;                               // cursor went to a move
+    bool m_25a;
     s32 m_state25C;                         // slot 4: 0 = choose, 1 = show points
     s32 m_260;
     u8 m_264;                               // gauges that move
@@ -124,7 +124,7 @@ public:
     s32 m_2d0;
     s32 m_2d4;
     s32 m_2d8;
-    u8 m_2dc;                               // a button is drawn as pressed
+    bool m_2dc;                               // a button is drawn as pressed
     Unk_ContestUiStep m_step2E0;            // step function of the points display, none at first
 };
 
