@@ -3,7 +3,7 @@
 #define INCLUDE_UNK_DLLFIELD_VTABLE_0010A954_H
 
 #include "types.h"
-#include "DllField/Unk_DllField_PmnListeners.h"
+#include "DllField/Unk_DllField_vtable_0010A9DC.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A954_Poly {
@@ -39,7 +39,7 @@ class Unk_DllField_vtable_0010A954 : public Unk_DllField_PMN_Base, public Unk_Dl
 public:
     f32 m_c;  // +0xc, set by the constructor (DllField:0x000B06B4)
     Unk_DllField_vtable_0010A998 *m_10;  // +0x10, the owner
-    Unk_DllField_PmnListeners *m_14;  // +0x14, the owner's +0x148
+    Unk_DllField_vtable_0010A9DC *m_14;  // +0x14, the owner's +0x148
     s8 m_18;  // +0x18, 1 fn
     s8 m_19;
     u8 m_1a;
