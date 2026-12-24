@@ -12,10 +12,10 @@ struct Unk_ParticleContextEntry {
     u32 m_8;
 };
 
-// these two arrays share the out-of-line destructor code.bin 0x00540BC8
+// these two arrays share the out-of-line destructor code.bin 0x00540BC8 (config symbols.d names it)
 extern "C" void sub_main_00540BC8(nw::ut::AllocMoveArray<Unk_ParticleContextEntry> *array);
 namespace nw { namespace ut {
-template <> inline AllocMoveArray<Unk_ParticleContextEntry>::~AllocMoveArray() { sub_main_00540BC8(this); }
+template <> AllocMoveArray<Unk_ParticleContextEntry>::~AllocMoveArray();
 } }
 
 namespace nw { namespace gfx {
@@ -37,6 +37,8 @@ public:
                     EntryArray d)
         : m_Allocator(allocator), m_A(a), m_B(b), m_C(c), m_D(d), m_48(0) {}
     virtual ~ParticleContext();
+    // the game's deleting destructor releases nothing: the class's operator delete is empty
+    static void operator delete(void *) {}
 
     os::IAllocator *m_Allocator;    // +0x04
     EntryArray m_A;                 // +0x08
