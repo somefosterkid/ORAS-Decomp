@@ -9,7 +9,9 @@ namespace nw { namespace ut {
 // pointers moves that add out of the loop, this one keeps it (code.bin 0x00320848 equals the game with it).
 template <typename Node> class LinkIter {
 public:
+    LinkIter() : m_node(0) {}
     explicit LinkIter(Node *node) : m_node(node) {}
+    Node *Get() const { return m_node; }
     friend bool operator==(LinkIter a, LinkIter b) { return a.m_node == b.m_node; }
     friend bool operator!=(LinkIter a, LinkIter b) { return !(a == b); }
 
