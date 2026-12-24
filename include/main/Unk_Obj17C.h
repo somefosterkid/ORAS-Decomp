@@ -61,7 +61,20 @@ struct Unk_BlockOwner {
     }
 };
 
-// Base of the 0x17C-byte object; constructor is sub_002F7D04. Names are guesses.
+struct Unk_Obj17CBase;
+
+struct Unk_Obj17CBase;
+
+// pointer array: allocator, elements, end, then a word with the 30-bit capacity and a 2-bit kind (1 = may grow)
+template <typename T>
+struct Unk_NodeArray {
+    Unk_Heap *m_heap;
+    T *m_begin;
+    T *m_end;
+    u32 m_word;
+};
+
+// Scene node base (sizeof 0x148); constructor is sub_002F7D04. Names are guesses.
 struct Unk_Obj17CBase {
     Unk_Obj17CBase(Unk_Heap* heap, Unk_Block0D0* src, u32 arg);
     virtual void vf0();
@@ -76,7 +89,11 @@ struct Unk_Obj17CBase {
     virtual u32 CloneSource(Unk_Heap* heap);  // +0x24
     u8 m_pad4[4];
     Unk_Block0D0* m_src;                       // +0x8
-    u8 m_padC[0x13C];
+    Unk_Obj17CBase *m_parent;                  // +0x0C
+    Unk_Obj17CBase *m_childOwner;              // +0x10: what an attached child takes as its parent
+    Unk_NodeArray<Unk_Obj17CBase *> m_children; // +0x14
+    u8 m_pad24[0x124];
+
 };
 
 struct Unk_Obj17C : Unk_Obj17CBase {
