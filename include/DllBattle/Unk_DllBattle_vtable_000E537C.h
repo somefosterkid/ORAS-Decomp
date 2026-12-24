@@ -45,6 +45,45 @@ struct Unk_000E537C_Part {
     virtual u32 vf23(u32);
     virtual void vf24();
     virtual bool vf25(u32, Unk_000E537C_Xform*);
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51(s32 anime, f32 v);  // slot 0xCC
+    virtual void vf52();
+    virtual void vf53(s32 anime, f32 v);  // slot 0xD4
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64(u32 a1, s32 anime);  // slot 0x100
 };
 
 struct Unk_000E537C_Sub {
@@ -135,7 +174,7 @@ struct Unk_DllBattle_vtable_000E537C {
     virtual void vf28(f32 f0);
     virtual void vf29(u32 a1);
     virtual void vf30(u32 a1);
-    virtual void vf31();
+    virtual s32 vf31();
     virtual void vf32(u32 a1);
     virtual void vf33();
     virtual void vf34(u32 a1);
