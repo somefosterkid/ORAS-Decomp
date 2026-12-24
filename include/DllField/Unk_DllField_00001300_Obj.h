@@ -10,7 +10,8 @@
 struct Unk_DllField_00001300_Obj {
     u8 unk_00[0x28];
     Vec3 m_28;                      // +0x28 position
-    u8 unk_34[0x83];
+    u8 unk_34[0x82];
+    u8 m_b6;                        // +0xB6 low 4 bits: animation length in frames of 3 (DllField:0x000D4984)
     u8 m_b7;                        // +0xB7 flags (bit 0 tested)
 };
 
