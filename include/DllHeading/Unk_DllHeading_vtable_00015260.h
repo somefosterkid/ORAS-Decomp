@@ -12,12 +12,14 @@
 //   base app::util::LytUtil at +0x4
 class Unk_DllHeading_vtable_00015260 : public Unk_main_LytUtil {
 public:
-    Unk_DllHeading_vtable_00015260();  // ctor DllHeading:00001AF4
+    Unk_DllHeading_vtable_00015260(Unk_main_LytUtil_Res* res);  // ctor DllHeading:00001AF4
     virtual ~Unk_DllHeading_vtable_00015260();  // slots 0,1
     Unk_main_LytUtil_Res* m_c;  // +0xc
     Unk_0014D580 *m_10;  // +0x10, a handle released with sub_00139404
     s32 m_14;  // +0x14, released with sub_00372174
+    u8 m_18;  // +0x18, cleared by the ctor
+    s32 m_1c;  // +0x1c, -1 from the ctor
 };
 
-// 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: at least 0x20 bytes (highest member seen); allocation sites disagree or are absent
 #endif
