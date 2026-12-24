@@ -4,32 +4,13 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+#include "HeapNew.h"
+#include "DllPssRuleSelect/Unk_DllPssRuleSelectVtable_000032A0.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
-struct Unk_DllPssRuleSelectVtable_00003354_Poly {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15(u32 a1);
-};
-
-// module DllPssRuleSelect; vtable of 9 slots
-// RTTI: ...::Proc
-//   base gamesystem::GameProc at +0x0 (Unk_main_vtable_005D4794)
 class Unk_DllPssRuleSelectVtable_00003354 : public Unk_main_vtable_005D4794 {
 public:
+    explicit Unk_DllPssRuleSelectVtable_00003354(Unk_DllPssRuleSelect_InitArg *arg);  // DllPssRuleSelect:00002474
     virtual ~Unk_DllPssRuleSelectVtable_00003354();  // slots 0,1
     virtual u32 vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -38,8 +19,8 @@ public:
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
     virtual void vf8();  // slot 8
-    u32 m_20;  // +0x20, 1 fn
-    Unk_DllPssRuleSelectVtable_00003354_Poly *m_24;  // +0x24, 3 fn, slots called 0x3c
+    Unk_main_Heap *m_20;  // +0x20, the heap of the view
+    Unk_DllPssRuleSelectVtable_000032A0 *m_24;  // +0x24, 3 fn
 };
 
 // 32-bit layout: at least 0x28 bytes (highest member seen); allocation sites disagree or are absent
