@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "DllBag/Unk_DllBag_vtable_00015C88.h"
+#include "main/Unk_main_PlainOwners.h"
 
 class Unk_DllBag_vtable_00015CC8;
 class Unk_main_Sheet0034CE9C;
@@ -107,7 +108,7 @@ struct Unk_DllBag_MainSystemView {
     u8 unk_1D[0x3];
     u32 m_20;
     u32 m_24;
-    u32 m_28;
+    Unk_main_sub_0035E5D8 *m_28;  // the yes/no window while it is open
     u8 m_2c;  // set to 1 with every state change to 4
     u8 unk_2D[0x3];
     void *m_30;  // copy of the open pocket's items while they are being sorted
@@ -123,7 +124,7 @@ struct Unk_DllBag_MainSystemView {
     u8 unk_45[0x3];
     u32 m_48;
     Unk_DllBag_MainSystemItem m_4c;
-    void *m_58;
+    void *m_58;  // the party member the item goes to
     u16 m_5c;
     s8 m_5e;  // which party member, 20 signed reads
     u8 m_5f;
