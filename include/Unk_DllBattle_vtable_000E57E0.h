@@ -679,6 +679,13 @@ struct Unk_DllBattle_ViewPlayer {
     u32 m_18;
 };
 
+// the object at +0x10: only the byte vf17 reads is known
+struct Unk_DllBattle_Field10_0005B8B0 {
+    u8 unk_00[0x90];
+    u8 m_90;  // +0x90
+    u8 Get90() const;  // src/DllBattle/removed/BtlField10.cpp
+};
+
 class Unk_DllBattle_vtable_000E57E0 {
 public:
     Unk_DllBattle_vtable_000E57E0();  // a constructor, DllBattle:0004BC60: it reads nothing but this (ctors.csv)
@@ -825,7 +832,7 @@ public:
     u8 m_7;
     u32 field_8;  // +0x8, a guess: from 2 functions
     Unk_DllBattle_Ctx *field_C;  // +0xc, a guess: a pointer, from 58 functions
-    void *field_10;  // +0x10, a guess: a pointer, from 6 functions
+    struct Unk_DllBattle_Field10_0005B8B0 *field_10;  // +0x10, vf17 passes its byte at +0x90 as the slot index
     Unk_DllBattle_SlotTable *field_14;  // +0x14
     u8 field_18;  // +0x18, a guess: from 2 functions
     u8 unk_19[0x3];  // +0x19: nothing seen to use it
