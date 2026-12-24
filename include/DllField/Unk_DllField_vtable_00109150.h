@@ -6,7 +6,8 @@
 // element types of the two arrays; destructors DllField:0x0004220C and DllField:0x00042BB8
 struct Unk_DllField_Elem4220C {
     ~Unk_DllField_Elem4220C();
-    u8 m_0[0xA0];
+    int m_0;
+    u8 unk_4[0x9C];
 };
 struct Unk_DllField_Elem42BB8 {
     ~Unk_DllField_Elem42BB8();
