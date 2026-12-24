@@ -1,10 +1,9 @@
-#include "types.h"
+#include "main/Unk_sub_main_00410760_Arg0.h"
 
 void sub_00410694(void* p);
 
-// calls sub_00410694(p) and returns p
-//! 0x004107C4 sub_004107C4
-void* sub_004107C4(void* p) {
-    sub_00410694(p);
-    return p;
+// the element destructor of Unk_main_vtable_005DF6F4 +8
+//! 0x004107C4 _ZN26Unk_sub_main_00410760_Arg0D1Ev
+Unk_sub_main_00410760_Arg0::~Unk_sub_main_00410760_Arg0() {
+    sub_00410694(this);
 }
