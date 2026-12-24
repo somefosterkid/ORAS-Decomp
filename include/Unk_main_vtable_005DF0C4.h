@@ -1,10 +1,16 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DF0C4_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DF0C4_H
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 
+
+// member at +0x5b0; its destructor is empty (StructorBases.cpp), the game still calls it
+struct Unk_main_vtable_005DF0C4_Member5B0 {
+    ~Unk_main_vtable_005DF0C4_Member5B0();
+    u8 m_0;
+};
 
 // module code.bin; vtable of 6 slots
 // RTTI: field::EventContestCall
@@ -46,7 +52,7 @@ public:
     u8 unk_168[0x440];
     u32 m_5a8;  // +0x5a8, 1 fn
     u32 m_5ac;  // +0x5ac, 1 fn
-    u8 m_5b0;  // fieldinfer: +0x5b0, 2 fn (draft)
+    Unk_main_vtable_005DF0C4_Member5B0 m_5b0;  // +0x5b0
     u8 unk_5B1[0xf];
     u8 m_5c0;  // +0x5c0, 1 fn
     u8 unk_5C1[0x3];

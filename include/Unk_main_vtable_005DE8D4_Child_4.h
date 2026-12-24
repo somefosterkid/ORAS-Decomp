@@ -7,7 +7,11 @@
 struct Unk_main_vtable_005DE8D4_Child_4 {
     u8 pad_0[0x4];
     s8 m_4;  // +0x4, landlint_m2c owner fold
-    u8 pad_5[0x7];
+    u8 pad_5[0x2];
+    u8 m_7_0 : 1;  // +0x7 bit 0
+    u8 m_7_1 : 3;  // +0x7 bits 1-3
+    u8 m_7_4 : 4;
+    u8 pad_8[0x4];
     s16 m_c;  // +0xc, landlint_m2c owner fold
     s16 m_e;  // +0xe, landlint_m2c owner fold
     s16 m_10;
