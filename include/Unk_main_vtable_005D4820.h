@@ -19,7 +19,7 @@ public:
     u8 unk_4[0x24];
     void * m_28;  // +0x28, 1 fn
     u8 unk_2C[0x4];
-    u32 m_30;  // +0x30, 1 fn
+    void * m_30;  // +0x30, argument of sub_main_001EA22C (0x0014E3A0)
 };
 
 // 32-bit layout: at least 0x34 bytes (highest member seen); allocation sites disagree or are absent
