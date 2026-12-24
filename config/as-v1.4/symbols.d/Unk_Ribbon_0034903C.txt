@@ -1,0 +1,3 @@
+# Unk_Ribbon_0034903C: names for match.py (tools/g6/symbols.py add)
+_ZN8Vec3CtorC1Ev = code.bin:0x001236CC
+_ZN8Vec4CtorC1Ev = code.bin:0x0054EBE4
