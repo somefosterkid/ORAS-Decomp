@@ -162,9 +162,10 @@ public:
     SceneNodeChildren m_Children;        // +0x10
     u8 m_Pad24[0x28 - 0x24];
     MovePtr<AnimBinding> m_AnimBinding;  // +0x28
-    u8 m_Pad30[0x34 - 0x30];
+    s8 m_Visible;                        // +0x30: read by code.bin 0x0031D134
+    u8 m_Pad31[0x34 - 0x31];
     ArrayBuffer<SceneNodeResource *> *m_Buffer34;// +0x34: sized like the children (fixed: m_MaxBuffer34 slots)
-    u8 m_Pad38[0x3c - 0x38];
+    u32 m_BranchFlags;                   // +0x38: bit 0 visible through the parents, bit 1 cleared with each update
     bool m_IsFixedSizeChildren;          // +0x3c
     bool m_IsAnimationEnabled;           // +0x3d
     u8 m_Pad3E[0x40 - 0x3E];
