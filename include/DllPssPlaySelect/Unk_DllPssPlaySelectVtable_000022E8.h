@@ -20,7 +20,7 @@ public:
     virtual void vf8();  // slot 8 (typeinfer: vtable of 9 slots in the binary)
     virtual u32 vf2() {}
     virtual void vf3() {}
-    virtual void vf5() {}
+    virtual u32 vf5() {}
     Unk_DllPssPlaySelect_State* m_24;
     u8 unk_24[0x4];  // typeinfer: highest offset the code touches
 };

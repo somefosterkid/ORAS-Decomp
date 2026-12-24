@@ -11,7 +11,7 @@ public:
     virtual void vf2();  // slot 2, code.bin:001048D6
     virtual void vf3();  // slot 3, code.bin:001048D6
     virtual void vf4();  // slot 4, code.bin:003AB508
-    virtual void vf5();  // slot 5, code.bin:001048D6
+    virtual u32 vf5();  // slot 5, code.bin:001048D6
 
     // data members, from how the class's functions use this (tools/fields.py)
     u32 m_4;  // +0x4, classgrow: game access sites

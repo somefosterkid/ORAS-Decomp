@@ -23,7 +23,7 @@ public:
     virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
+    virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     u32 m_20;  // +0x20, 2 fn
     Unk_DllStrInputVtable_00009628_Poly *m_24;  // +0x24, 5 fn, slots called 0x8

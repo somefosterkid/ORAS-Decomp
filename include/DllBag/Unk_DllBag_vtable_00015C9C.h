@@ -28,7 +28,7 @@ public:
     virtual u32 vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
     virtual void vf4();  // slot 4 (overrides the base)
-    virtual void vf5();  // slot 5 (overrides the base)
+    virtual u32 vf5();  // slot 5 (overrides the base)
     virtual void vf6();  // slot 6 (overrides the base)
     Unk_main_Heap *m_20;  // +0x20: the Proc's own heap (0x001120AC), deleted by the destructor
     Unk_DllBag_vtable_00015C68 *m_24;  // +0x24: made on m_20, deleted by the destructor (slot 5 = its D0)

@@ -18,7 +18,7 @@ struct Unk_main_vtable_005DE6F4 {
     virtual u32 vf2() = 0;
     virtual void vf3() = 0;
     virtual void vf4() {}
-    virtual void vf5() = 0;
+    virtual u32 vf5() = 0;
     u32 m_value4;
     u8 m_value8;
     u8 unk_9[3];
@@ -33,7 +33,7 @@ struct Unk_main_vtable_005D4794 : Unk_main_vtable_005DE6F4 {
     virtual ~Unk_main_vtable_005D4794() {}
     virtual u32 vf2();
     virtual void vf3();
-    virtual void vf5();
+    virtual u32 vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
@@ -45,7 +45,7 @@ struct Unk_main_vtable_005DCF84 : Unk_main_vtable_005DE6F4 {
     virtual ~Unk_main_vtable_005DCF84();
     virtual u32 vf2();
     virtual void vf3();
-    virtual void vf5();
+    virtual u32 vf5();
     u32 m_value1C;
     u8 unk_20[0xc];
     u16 m_2c;  // +0x2c, classgrow: game access sites

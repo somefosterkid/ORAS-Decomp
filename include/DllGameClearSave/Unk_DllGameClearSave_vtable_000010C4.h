@@ -29,7 +29,7 @@ public:
     virtual u32 vf2();  // slot 2, DllGameClearSave:000006B4
     virtual void vf3();  // slot 3, DllGameClearSave:00000330
     virtual void vf4();  // slot 4, DllGameClearSave:000006A4
-    virtual void vf5();  // slot 5, DllGameClearSave:00000618
+    virtual u32 vf5();  // slot 5, DllGameClearSave:00000618
     virtual void vf6();  // slot 6, DllGameClearSave:00000DBC
     virtual void vf7();  // slot 7, DllGameClearSave:001E7BF0
     virtual void vf8();  // slot 8, DllGameClearSave:001E7BE0
