@@ -15,12 +15,27 @@ struct Unk_HeapHolder_00410694 {
     Unk_Heap_00410694 *m_0;
 };
 
-struct Unk_Obj_0040B288;
+// the object behind m_2c (users counted in m_8 and m_14)
+struct Unk_Obj_0040B288 {
+    u8 pad_0[8];
+    s32 m_8;
+    u8 pad_c[8];
+    u16 m_14;
+};
 
 // a buffer and its size, passed by value
 struct Unk_Buf_00410694 {
     void *m_0;
     s32 m_4;
+};
+
+// the stack object of imgdb::FileWriter (code.bin:00409940) as sub_main_004103F0 uses it through the C entries
+struct Unk_Writer_00409940 {
+    u32 m_0[2];
+    s8 m_8;
+    u8 pad_9[7];
+
+    s8 Result() const;  // linker-inlined (src/main/removed/Writer00409940Result.cpp)
 };
 
 struct Unk_sub_main_00410760_Arg0 {
