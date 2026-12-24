@@ -8991,6 +8991,7 @@ where,symbol,source,key
 0x004C9DF8,sub_004C9DF8,src/main/generated/tiny_005.cpp,006b58ef4d2e190b
 0x004C9E20,sub_004C9E20,src/main/unsorted/sub_004C9E20.cpp,07d49dacbaed2fa0
 0x004C9E28,sub_main_004C9E28,src/main/landlint/main_004C9E28.cpp,c8ee1c3d4d14d5e7
+0x004C9F00,sub_main_004C9F00,src/main/landlint/O2/main_004C9F00.cpp,ca43e0f82f99fb0d
 0x004CA904,sub_004CA904,src/main/unsorted/sub_004CA904.cpp,4297f089c9a23a84
 0x004CA910,sub_main_004CA910,src/main/SceneNodeCast_004CA910.cpp,5b8507a7a2e4eaa5
 0x004CA968,sub_004CA968,src/main/upstream/AnimationSlots.cpp,f5ef62e14324da2e
