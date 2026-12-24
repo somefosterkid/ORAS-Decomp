@@ -83,7 +83,8 @@ public:
     void *m_278;  // +0x278, the pad input 004C86EC / 004C863C test
     u8 unk_27C[0x10];
     u32 m_28c;  // +0x28c, classgrow: game access sites
-    u8 unk_290[0xc];
+    u8 unk_290[0x8];
+    s32 m_298;  // +0x298, ThankYouState hands it to 003E5BFC
     u32 m_29c;  // +0x29c, classgrow: game access sites
     u8 unk_2A0[0x4];
     u8 m_2a4;  // +0x2a4, 1 fn
