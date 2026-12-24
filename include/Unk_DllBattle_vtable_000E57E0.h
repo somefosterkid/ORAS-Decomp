@@ -6,6 +6,7 @@
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "MemberRecords.h"
+#include "DllBattle/BtlTimeDisplay.h"
 
 struct Unk_DllBattle_SlotTable;
 struct Unk_DllBattle_flow_00033140_A0;
@@ -537,37 +538,9 @@ struct Unk_DllBattle_Sub190 {
     u8 m_4be;  // +0x4be: width from 1 function(s)
     u8 unk_4BF[0xdd];
     void* m_59c;
-    u8 unk_5A0[0xf4];
-    void* m_694;  // +0x694: width from 2 function(s)
-    u8 unk_698[0x4];
-    u32 m_69c;  // +0x69c: width from 1 function(s)
-    u32 m_6a0;  // +0x6a0: width from 1 function(s)
-    void* m_6a4;  // +0x6a4: width from 2 function(s)
-    u8 unk_6A8[0xc];
-    u8 m_6b4;  // +0x6b4: width from 1 function(s)
-    u8 unk_6B5[0x17];
-    u8 m_6cc;  // +0x6cc: width from 1 function(s)
-    u8 m_6cd;  // +0x6cd: width from 1 function(s)
-    u8 unk_6CE[0x12];
-    u8 m_6e0;  // +0x6e0: width from 1 function(s)
-    u8 unk_6E1[0x4b];
-    u8 m_72c;  // +0x72c: width from 1 function(s)
-    u8 m_72d;  // +0x72d: width from 1 function(s)
-    u8 unk_72E[0x3];
-    u8 m_731;  // +0x731: width from 1 function(s)
-    u8 unk_732[0x1];
-    u8 m_733;  // +0x733: width from 1 function(s)
-    u8 unk_734[0x4];
-    u32 m_738;  // +0x738: width from 1 function(s)
-    u32 m_73c;  // +0x73c: width from 1 function(s)
-    u8 m_740;  // +0x740: width from 1 function(s)
-    u8 unk_741[0xc];
-    u8 m_74d;  // +0x74d: width from 1 function(s)
-    u8 unk_74E[0x2];
-    u32 m_750;  // +0x750: width from 1 function(s)
-    u8 unk_754[0x4];
-    u32 m_758;  // +0x758: width from 1 function(s)
-    u8 unk_75C[0x18];
+    u8 unk_5A0[0xb0];
+    BtlTimeDisplay m_650;  // the countdown panes (0x00078F30, 0x00078FBC)
+    u8 unk_770[0x4];
     void* m_774;
     u8 unk_778[0xc1];
     u8 m_839;  // +0x839: width from 1 function(s)
@@ -931,8 +904,7 @@ public:
     u32 m_1b0;  // +0x1b0: width from 1 function(s)
     u8 m_1b4;  // +0x1b4: width from 1 function(s)
     u8 unk_1B5[0x3];
-    u32 m_1b8;  // +0x1b8: width from 1 function(s)
-    u32 m_1bc;  // +0x1bc: width from 1 function(s)
+    u32 m_1b8[2];  // +0x1b8: sound handles, m_1b0 is the running one (-1: none); 0x000422A0, both zeroed by the ctor
     u8 unk_1C0[0x8];
     Unk_DllBattle_Obj *field_1C8;  // slots called through it: 0x4 | +0x1c8, a guess: a pointer, from 2 functions
     u32 m_1cc;  // +0x1cc: width from 1 function(s)
@@ -947,13 +919,13 @@ public:
     Unk_main_0037858C *field_1F0;  // +0x1f0: the camera in use
     Unk_main_0037858C *m_1f4[2];   // +0x1f4: the two cameras (0x00038E18)
     Unk_main_0037858C *field_1FC;
-    u8 field_200;
+    bool field_200;
     u8 unk_201[0x3];
     Unk_main_0037858C *field_204;
     Vec3 m_208[2];  // +0x208: camera eyes (the actors face [0], sub_DllBattle_0008E0D8)
     Vec3 m_220[2];  // +0x220: added to both eye and target (sub_DllBattle_0004860C)
     Vec3 m_238[2];  // +0x238: camera targets
-    u8 m_250[2];
+    bool m_250[2];
     u8 unk_252[0x2];
     Unk_DllBattle_Obj *field_254;  // slots called through it: 0x4 | +0x254, a guess: a pointer, from 2 functions
     Unk_DllBattle_Gfx *field_258[2];
@@ -962,7 +934,7 @@ public:
     u8 m_262;  // +0x262
     s8 m_263;  // +0x263: width from 1 function(s)
     u8 m_264;  // +0x264: width from 1 function(s)
-    u8 m_265;  // +0x265: width from 1 function(s)
+    bool m_265;  // +0x265: width from 1 function(s)
     u8 unk_266[0x6];
     Unk_DllBattle_LayoutSlot m_26c;
     Unk_DllBattle_LayoutSlot m_284;
@@ -1006,13 +978,11 @@ public:
     u8 m_499;  // fieldinfer: +0x499, 1 fn (asm)
     u8 m_49a;  // +0x49a: width from 1 function(s)
     u8 unk_49B[0x19];
-    u8 field_4B4;  // +0x4b4, a guess: from 1 function
-    u8 field_4B5[3];
-    u8 field_4B8[3];  // +0x4b8: nothing seen to use it
+    bool field_4B4;  // +0x4b4, a guess: from 1 function
+    bool field_4B5[3];  // +0x4b5: per slot, waited for by 0x0004860C
+    bool field_4B8[3];  // +0x4b8: per slot; which of two waits runs (0x00046C88, 0x0004860C)
     u8 field_4BB;  // +0x4bb, a guess: from 1 function
-    u8 m_4bc;  // +0x4bc: width from 1 function(s)
-    u8 m_4bd;  // +0x4bd: width from 1 function(s)
-    u8 m_4be;  // +0x4be: width from 1 function(s)
+    bool m_4bc[3];  // +0x4bc: per slot, waited for and cleared by 0x00046C88 (bool: loaded with a split offset)
     u8 unk_4BF[0x75];
     u32 m_534;  // fieldinfer: +0x534, 1 fn (asm)
     u8 unk_538[0x15c];
@@ -1066,7 +1036,7 @@ public:
     u8 m_731;  // +0x731: width from 1 function(s)
     u8 unk_732[0x1];
     u8 m_733;  // +0x733: width from 1 function(s)
-    u8 field_734;  // +0x734, a guess: from 1 function
+    bool field_734;  // +0x734, a guess: from 1 function
     u8 unk_735[0x3];  // +0x735: nothing seen to use it
     Unk_DllBattle_Pair m_738;  // +0x738
     u8 m_740;  // +0x740: width from 1 function(s)
@@ -1094,7 +1064,7 @@ public:
     u8 unk_816[0x22];
     u8 m_838;  // +0x838
     u8 m_839;  // +0x839: width from 1 function(s)
-    u8 field_83A;  // +0x83a, a guess: from 1 function
+    bool field_83A;  // +0x83a, a guess: from 1 function
     u8 unk_83B[0x1];
     s32 m_83c;  // +0x83c: a countdown, random 20..29 (sub_DllBattle_000805FC)
     u8 unk_840[0x4];
