@@ -53,7 +53,8 @@ struct PokeListPageState {
 struct PokeListCursor {
     u8 m_pad0[0xc];
     u32 m_c;                    // +0xc: the list view handle
-    u8 m_pad10[0xc];
+    void *m_10;                 // +0x10: the message window the last step waits on (0xC5CC, 0xCD24)
+    u8 m_pad14[8];
     PokeListPageState *m_1c;    // +0x1c: the page list state
     u8 m_pad20[4];
     PokeListWork *m_24;         // +0x24: the work (+0x3c / +0x40 list views)

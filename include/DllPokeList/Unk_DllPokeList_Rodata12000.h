@@ -7,7 +7,8 @@
 struct Unk_DllPokeList_Rodata12000 {
     u8 m_000[0x10];
     Unk_DllPokeList_ListParam m_010;
-    u8 m_030[0x40];
+    u8 m_030[0x20];
+    Unk_DllPokeList_ListParam m_050;    // 0xC5CC
     Unk_DllPokeList_ListParam m_070;
     u8 m_090[0xa0];
     Unk_DllPokeList_ListParam m_130;
@@ -19,7 +20,8 @@ struct Unk_DllPokeList_Rodata12000 {
 extern const Unk_DllPokeList_Rodata12000 data_DllPokeList_00012000;
 // the same for the records around 0x00012400 (+0xf0 by 0xCF5C)
 struct Unk_DllPokeList_Rodata12400 {
-    u8 m_000[0xf0];
+    u8 m_000[0xd0];
+    Unk_DllPokeList_ListParam m_0d0;    // 0xCD24
     Unk_DllPokeList_ListParam m_0f0;
 };
 extern const Unk_DllPokeList_Rodata12400 data_DllPokeList_00012400;

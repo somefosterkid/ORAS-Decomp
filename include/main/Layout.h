@@ -15,7 +15,7 @@ struct Layout {
     virtual void Slot04();
     virtual void Slot08();
     virtual void Slot0C();
-    virtual void Slot10();
+    virtual void Slot10(s32 anim);  // +0x10: nw::lyt::Layout::BindAnimation
     virtual void Slot14();
     virtual void Slot18();
     virtual void Slot1C();
