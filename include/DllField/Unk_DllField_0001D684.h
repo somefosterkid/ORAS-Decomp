@@ -81,11 +81,39 @@ struct Unk_sub_DllField_0002F9DC {
     Unk_sub_DllField_0002F9DC();
 };
 
+// the camera follow parameters filled by DllField:0x0008BA78 (two halves of 0x20 bytes; guessed names)
+struct Unk_DllField_0001D684_Pair {
+    f32 x;
+    f32 y;
+    __forceinline void Set(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+};
+struct Unk_DllField_0001D684_ParamA {
+    Unk_DllField_0001D684_Pair m_0;
+    f32 m_8;
+    f32 m_c;
+    f32 m_10;
+    f32 m_14;
+    f32 m_18;
+    f32 m_1c;
+};
+struct Unk_DllField_0001D684_ParamB {
+    f32 m_20;
+    Unk_DllField_0001D684_Pair m_24;
+    Unk_DllField_0001D684_Pair m_2c;
+    Vec3 m_34;
+};
+struct Unk_DllField_0001D684_Param {
+    Unk_DllField_0001D684_ParamA a;
+    Unk_DllField_0001D684_ParamB b;
+};
 struct Unk_DllField_0001D684_Part94;
 extern "C" void sub_DllField_00000EF8(Unk_sub_DllField_00000EF0 *self, f32 a, f32 b);
 extern "C" void sub_DllField_00000F00(Unk_sub_DllField_00000EF0 *self, f32 a);
 extern "C" void sub_DllField_00000FB8(Unk_sub_DllField_00000FB0 *self, f32 a, f32 b);
-extern "C" void sub_DllField_0008BA78(Unk_DllField_0001D684_Part94 *self, Unk_DllField_0001D684_Floats8 *out, u8 a);
+extern "C" void sub_DllField_0008BA78(Unk_DllField_0001D684_Part94 *self, Unk_DllField_0001D684_Param *out, u8 a);
 
 struct Unk_DllField_0001D684_Head : Unk_sub_DllField_00000E38 {
     u8 m_4;
@@ -115,18 +143,17 @@ struct Unk_DllField_0001D684_Part80 {
 };
 struct Unk_DllField_0001D684_Part94 {
     u8 m_0;
-    Unk_DllField_0001D684_Floats8 m_4;
-    Unk_DllField_0001D684_Floats8 m_24;
-    Unk_DllField_0001D684_Floats8 m_44;
-    Unk_DllField_0001D684_Floats8 m_64;
+    Unk_DllField_0001D684_Param m_4;
+    Unk_DllField_0001D684_ParamA m_44;
+    Unk_DllField_0001D684_ParamB m_64;
     Unk_sub_DllField_00000FA0 m_84;
     u8 m_90;
     u8 m_91;
     u8 m_92;
     __forceinline Unk_DllField_0001D684_Part94() : m_0(0), m_90(0), m_91(0), m_92(0) {
         sub_DllField_0008BA78(this, &m_4, m_0);
-        m_44 = m_4;
-        m_64 = m_24;
+        m_44 = m_4.a;
+        m_64 = m_4.b;
         m_84.Start(0.9f);
     }
 };
