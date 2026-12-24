@@ -43,6 +43,7 @@ public:
     virtual void vf6();  // slot 6
     virtual ~Unk_DllColosseum_vtable_00006998();  // slots 7,8
     void f_DllColosseum_00001048();
+    void f_DllColosseum_00002870();
     bool f_DllColosseum_00002744();
     bool f_DllColosseum_00002938(int limit);
     u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)

@@ -13,7 +13,7 @@ struct Unk_DllField_vtable_00106F58_Poly {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(u32 a1);
+    virtual s32 vf6();  // slot 6: its result is unused by the dtor DllField:00013338
     virtual s32 vf7();  // slot 7 (slotsig g6t956: game call sites)
 };
 
@@ -61,6 +61,7 @@ public:
         }
         sub_DllField_00012C28(reinterpret_cast<u8 *>(this));
     }
+    ~Unk_DllField_vtable_00106F58();  // DllField:00013338
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
