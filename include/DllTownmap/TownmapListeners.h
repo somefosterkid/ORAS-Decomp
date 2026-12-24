@@ -27,7 +27,7 @@ struct Unk_DllTownmap_Listener84 {
     virtual void l84_0();
 };
 struct Unk_DllTownmap_Listener88 {
-    virtual void l88_0();
+    virtual void f_00002E70(u32 n);
 };
 struct Unk_DllTownmap_Listener8C {
     virtual void l8c_0();

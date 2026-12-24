@@ -34,10 +34,6 @@ extern "C" void sub_main_003C45A0(Unk_main_vtable_005DED90 *self)
         sub_main_00300BDC(self->m_d8, sub_main_003C4E04);
     }
     self->m_d8 = 0;
-    delete[] self->m_54;
-    self->m_54 = 0;
-    self->m_58 = 0;
-    delete[] self->m_60;
-    self->m_60 = 0;
-    self->m_74 = 0;
+    self->m_54.Release();
+    self->m_5C.Release();
 }

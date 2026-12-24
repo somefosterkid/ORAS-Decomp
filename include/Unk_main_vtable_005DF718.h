@@ -5,6 +5,7 @@
 
 // The class and its fields are guesses.
 struct Unk_main_vtable_005DF718 {
+    Unk_main_vtable_005DF718();
     virtual ~Unk_main_vtable_005DF718();
 
     u8 unk_4[0x4];

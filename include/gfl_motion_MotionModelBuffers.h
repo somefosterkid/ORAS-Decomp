@@ -21,6 +21,8 @@ struct MotionModelTable {         // 0x1c bytes
     u8 *m_Elements;               // +0x04
     u8 unk_08[0x10];
     u8 m_IsValid;                 // +0x18
+    u8 unk_19[0x2];
+    u8 unk_1B;                    // +0x1b
     ~MotionModelTable() { Release(); }
     void Release() {
         delete[] m_Elements;

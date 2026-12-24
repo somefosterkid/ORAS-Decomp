@@ -42,13 +42,16 @@ struct Unk_main_vtable_005DED08_Poly {
 //   base gfl::motion::MotionBase at +0x0 (Unk_main_vtable_005DE798)
 class Unk_main_vtable_005DED08 : public Unk_main_vtable_005DE798 {
 public:
-    virtual ~Unk_main_vtable_005DED08();  // slots 0,1
-    virtual u32 vf2(u32 count);  // slot 2 (overrides the base)
-    virtual u32 vf3();  // slot 3 (overrides the base)
+    virtual ~Unk_main_vtable_005DED08() {  // slots 0,1
+        m_54.Release();
+        m_5C.Release();
+    }
+    virtual void vf2(u32 count);  // slot 2 (overrides the base)
+    virtual void vf3();  // slot 3 (overrides the base)
     MotionModelList m_54;       // +0x54
     MotionModelTable m_5C;      // +0x5c
     MotionModelFlagged m_78;    // +0x78
-    u8 unk_80[0x4];
+    u32 m_80;
     Unk_main_vtable_005DED08_Poly *m_84;  // +0x84, 2 fn, slots called 0x68
 };
 

@@ -22,7 +22,10 @@ struct PokeListPaneRow {
     u32 m_54[3];
     u8 m_60;
     u8 m_61[3];
-    u32 m_64[2];
+    u8 m_64[2];
+    u8 m_66;
+    u8 m_67;
+    u32 m_68;
     u8 m_6c[2];
     u8 m_6e;
     u8 m_6f;

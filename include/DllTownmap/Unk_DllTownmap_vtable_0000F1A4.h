@@ -177,7 +177,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     u8 unk_E6[2];
     u8 m_e8;  // +0xe8, classgrow: game access sites
     bool m_e9;               // +0xE9
-    void f_00002E70(u32 n);
+    virtual void f_00002E70(u32 n);   // Listener88: show a play time
     void f_000033C4(u32 a, u32 b);
     void f_00003434();
 };

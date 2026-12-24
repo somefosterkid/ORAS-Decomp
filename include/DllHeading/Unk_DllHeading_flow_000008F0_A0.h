@@ -4,6 +4,20 @@
 #include "types.h"
 #include "Vec3.h"
 
+// the parameter table DllHeading:0000D920 (rows of 30 entries, DllHeading:000059C0)
+struct Unk_DllHeading_Params_000059C0 {
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+    s32 m_c;
+    s32 m_10;
+    s32 m_14;
+};
+struct Unk_DllHeading_Entry_000059C0 {
+    u32 m_0;
+    u32 m_4;
+    Unk_DllHeading_Params_000059C0 m_8[8];
+};
 // one of the heading slots at +0x1c (stride 0x3c), from DllHeading:000058FC
 struct Unk_DllHeading_Slot_000058FC {
     s32 m_0;
@@ -12,12 +26,10 @@ struct Unk_DllHeading_Slot_000058FC {
     u8 m_pad6[0x2];
     u32 m_8;
     u32 m_c;
-    f32 m_10;
-    u8 m_pad14[0x4];
-    f32 m_18;
-    f32 m_1c;
-    f32 m_20;
-    f32 m_24;
+    union {
+        f32 m_10;
+        Unk_DllHeading_Params_000059C0 m_params;  // the six words DllHeading:000059C0 copies from its table
+    };
     Vec3 m_28;
     u16 m_34;
     u8 m_36;
@@ -28,7 +40,8 @@ struct Unk_DllHeading_Slot_000058FC {
 
 // the table object at +0x4c of the object at +0xc (DllHeading:000008F0 reads it)
 struct Unk_DllHeading_Table_000008F0 {
-    u8 m_pad0[0x50];
+    s32 m_0;  // kind; 3 takes the row from a remap table (DllHeading:000059C0)
+    u8 m_pad4[0x4c];
     s8 m_50[3];
     s8 m_53[3];
     u8 m_56;
@@ -50,7 +63,8 @@ struct Unk_DllHeading_flow_000008F0_A0 {
     u8 m_pad1b[0x4];
     s32 m_4d0[3];
     s32 m_4dc[3];
-    u8 m_pad3[0x8];
+    u8 m_pad3[0x4];
+    s32 m_4ec;  // column of the parameter table (DllHeading:000059C0)
     s8 m_4f0;
     u8 m_pad4[0x3];
 };
