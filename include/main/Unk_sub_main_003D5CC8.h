@@ -4,13 +4,11 @@
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
 #include "DllField/Unk_FieldScript.h"
-#include "main/Unk_main_flow_00113550_A0.h"
 #include "main/Unk_main_flow_0019BFE0_A0.h"
 
 // Views used by 0x003D5CC8 (a game event of the field module); only the offsets are the game's.
 struct Unk_Pair_003D5CC8 {
-    u32 m_0;
-    u32 m_4;
+    u32 m_v[2];
 };
 
 struct Unk_Src_003D5CC8 {
@@ -23,14 +21,23 @@ struct Unk_Src_003D5CC8 {
     const Unk_Pair_003D5CC8 &Get2c() const { return m_2c; }
 };
 
-// the 0x38-byte record the context keeps three of; copied as words
-struct Unk_Record_003D5CC8 {
+// the 0x38-byte record the context keeps three of; copied as words, in two blocks
+struct Unk_RecordHead_003D5CC8 {
     u8 m_0;
     u16 m_2;
     u16 m_4;
     u16 m_6;
     u16 m_8;
-    u32 m_c[11];
+    u32 m_c[5];
+};
+
+struct Unk_RecordTail_003D5CC8 {
+    u32 m_0[6];
+};
+
+struct Unk_Record_003D5CC8 {
+    Unk_RecordHead_003D5CC8 m_head;
+    Unk_RecordTail_003D5CC8 m_tail;
 };
 
 struct Unk_Msg_003D5CC8;
