@@ -384,6 +384,7 @@ where,symbol,source,key
 0x00128768,sub_00128768,src/main/generated/tiny_000.cpp,8f1f61929d774a0f
 0x0012877C,sub_0012877C,src/main/unsorted/Twins.cpp,47a5801fcad72744
 0x00128B34,sub_main_00128B34,src/main/main_00128B34.cpp,68a1c14c05f4ef64
+0x00128E4C,sub_main_00128E4C,src/main/landlint/fpreg/main_00128E4C.cpp,cc5fb2a682700ef3
 0x001290F0,sub_main_001290F0,src/main/landlint/main_001290F0.cpp,87b889bf0c0d763d
 0x0012A10C,sub_main_0012A10C,src/main/landlint/main_0012A10C.cpp,9b8d6ea8b338c3f3
 0x0012A1B0,sub_main_0012A1B0,src/main/landlint/main_0012A1B0.cpp,0efc09bd02e0c4ad
@@ -3877,6 +3878,7 @@ where,symbol,source,key
 0x0033D764,sub_0033D764,src/main/generated/tiny_002.cpp,55880c64d9a0bfc5
 0x0033D7BC,sub_0033D7BC,src/main/unsorted/sub_0033D7BC.cpp,1f14f121d79cc95a
 0x0033D7C4,sub_0033D7C4,src/main/generated/tiny_002.cpp,3b45c9a8862fa9b5
+0x0033D8E0,sub_main_0033D8E0,src/main/landlint/fpreg/main_0033D8E0.cpp,9dd3d8c9b6a963b2
 0x0033D9F4,sub_0033D9F4,src/main/unsorted/sub_0033D9F4.cpp,665f7294b3b5afcb
 0x0033D9FC,sub_0033D9FC,src/main/unsorted/UnkSmallHelpers.cpp,68b862fc4e24953e
 0x0033DA64,sub_0033DA64,src/main/generated/tiny_002.cpp,e8f2b0ceffd557ed
@@ -4199,6 +4201,7 @@ where,symbol,source,key
 0x00356610,sub_main_00356610,src/main/landlint/fpreg/main_00356610.cpp,4907f94ffae3324b
 0x00356814,sub_main_00356814,src/main/autoport/main_003565DC.cpp,cd38ecc29d6d0a8c
 0x003568FC,sub_main_003568FC,src/main/autoport/main_003566C4.cpp,23f23f978eb12bb1
+0x00356ABC,sub_main_00356ABC,src/main/landlint/main_00356ABC.cpp,5063d9fa1840a311
 0x0035707C,sub_0035707C,src/main/generated/tiny_002.cpp,b933e05470508d16
 0x003571A4,sub_main_003571A4,src/main/landlint/main_003571A4.cpp,5951d8a0c951b891
 0x00357208,sub_main_00357208,src/main/autoport/main_00356FD0.cpp,28b41d2022556b3b
@@ -4226,6 +4229,7 @@ where,symbol,source,key
 0x0035B3C8,sub_0035B3C8,src/main/unsorted/sub_0035B3C8.cpp,fe5ccd7f5bc35b8c
 0x0035B3D0,sub_0035B3D0,src/main/generated/tiny_002.cpp,3865c6048a388dbb
 0x0035B840,sub_0035B840,src/main/upstream/SwitchSteps_fpreg.cpp,d99b56bdf7799f8e
+0x0035BB68,sub_main_0035BB68,src/main/landlint/fpreg/main_0035BB68.cpp,3e7dfc2d9aa9bdbd
 0x0035BEEC,sub_main_0035BEEC,src/main/landlint/main_0035BEEC.cpp,d0d436cada52b4fb
 0x0035BF90,sub_main_0035BF90,src/main/landlint/main_0035BF90.cpp,3242b3238acde9ae
 0x0035C6B8,sub_0035C6B8,src/main/generated/tiny_002.cpp,5090897ef2acbe4f
@@ -6138,6 +6142,7 @@ where,symbol,source,key
 0x003F5E80,sub_main_003F5E80,src/main/landlint/main_003F5E80.cpp,7d3e31362679b488
 0x003F600C,sub_main_003F600C,src/main/landlint/main_003F600C.cpp,92eb089e2e592880
 0x003F6058,sub_main_003F6058,src/main/autoport/main_003F5CEC.cpp,596dd6bf31e402c4
+0x003F6114,sub_main_003F6114,src/main/landlint/main_003F6114.cpp,1757dca7b40bedfe
 0x003F63EC,sub_main_003F63EC,src/main/autoport/main_003F6080.cpp,29945433b09e8e51
 0x003F6460,sub_main_003F6460,src/main/landlint/main_003F6460.cpp,3884c9e895450b19
 0x003F6CDC,sub_003F6CDC,src/main/generated/tiny_003.cpp,70adb57f91161896
@@ -6690,6 +6695,7 @@ where,symbol,source,key
 0x0041EE04,sub_main_0041EE04,src/main/landlint/main_0041EE04.cpp,4d2df5fad10de9fa
 0x0041EE2C,sub_0041EE2C,src/main/generated/tiny_003.cpp,b7f7dc7e0bf52361
 0x0041EECC,sub_0041EECC,src/main/generated/tiny_003.cpp,31d59a3b72e0a6e1
+0x0041EF34,sub_main_0041EF34,src/main/landlint/fpreg/main_0041EF34.cpp,239a0c276f5273bd
 0x0041F04C,sub_0041F04C,src/main/Small432670.cpp,9a85049a6cc9fd94
 0x0041F0F0,sub_main_0041F0F0,src/main/landlint/main_0041F0F0.cpp,e9e7106cfc527ad9
 0x0041F124,sub_main_0041F124,src/main/landlint/main_0041F124.cpp,e08afc424dbab835
@@ -8048,6 +8054,7 @@ where,symbol,source,key
 0x0046E6AC,sub_main_0046E6AC,src/main/m2c/main_0046E4A8.cpp,9689d68f411da451
 0x0046E6DC,sub_main_0046E6DC,src/main/m2c/main_0046E4D8.cpp,1612b9eca18facbc
 0x0046E724,sub_main_0046E724,src/main/autoport/main_0046E724.cpp,1c1e259cbd3edaee
+0x0046E920,sub_main_0046E920,src/main/landlint/main_0046E920.cpp,4ea9dd35d39b8f38
 0x0046EF94,sub_0046EF94,src/main/generated/tiny_004.cpp,6fd99c2351d8dcd9
 0x0046F0A0,sub_main_0046F0A0,src/main/landlint/main_0046F0A0.cpp,0b8321a8f61ceada
 0x0046F8A0,sub_main_0046F8A0,src/main/landlint/fpreg/main_0046F8A0.cpp,5d1b872e895582bf
@@ -8352,6 +8359,7 @@ where,symbol,source,key
 0x0049226C,sub_main_0049226C,src/main/landlint/main_0049226C.cpp,5f7e48467f99a3b4
 0x004922C4,sub_004922C4,src/main/generated/tiny_004.cpp,c95633ff91c97e48
 0x004922C8,sub_004922C8,src/main/generated/tiny_004.cpp,6004e6fce76cfb3e
+0x004922CC,sub_main_004922CC,src/main/landlint/fpregO2/main_004922CC.cpp,4ffd8a17c345baed
 0x004923D0,_ZN24Unk_main_vtable_005E17F012sub_004923D0EPvjj,src/main/landlint/fpreg/main_004923D0.cpp,7c5408b850cc712c
 0x00492458,sub_00492458,src/main/unsorted/sub_004923D0.cpp,a38d3065e4ed2c8a
 0x004924D0,sub_004924D0,src/main/unsorted/sub_004923D0.cpp,d59ebbaea1fea44f
@@ -9409,6 +9417,8 @@ where,symbol,source,key
 0x004C9A80,sub_004C9A80,src/main/generated/tiny_005.cpp,0eb6815de82cbe6f
 0x004C9C00,sub_004C9C00,src/main/generated/tiny_005.cpp,2575bd287b475c07
 0x004C9C0C,sub_004C9C0C,src/main/generated/tiny_005.cpp,ff968ffaa3a4654c
+0x004C9C18,sub_main_004C9C18,src/main/landlint/main_004C9C18.cpp,6f5a1869518d596e
+0x004C9C64,sub_main_004C9C64,src/main/landlint/main_004C9C64.cpp,8990813070b45ac3
 0x004C9CB0,sub_main_004C9CB0,src/main/landlint/main_004C9CB0.cpp,54490ee0e21df569
 0x004C9CDC,sub_main_004C9CDC,src/main/landlint/main_004C9CDC.cpp,951ce4951a80dc8c
 0x004C9D08,sub_main_004C9D08,src/main/landlint/main_004C9D08.cpp,790e312fb583cd50
@@ -9703,6 +9713,7 @@ where,symbol,source,key
 0x004D347C,sub_main_004D347C,src/main/autoport/main_004D3278.cpp,e92ca8f8e4a117fc
 0x004D34C0,sub_004D34C0,src/main/generated/tiny_005.cpp,419132036adc2652
 0x004D3570,sub_main_004D3570,src/main/landlint/main_004D3570.cpp,729d65bcc57ad74d
+0x004D3594,sub_main_004D3594,src/main/landlint/fpreg/main_004D3594.cpp,fd23f2d561a9a0fd
 0x004D3620,sub_004D3620,src/main/unsorted/sub_004D3620.cpp,cd3fd07f113177b2
 0x004D3628,sub_004D3628,src/main/unsorted/sub_004D3628.cpp,d0535263bdcbba00
 0x004D3630,sub_004D3630,src/main/generated/tiny_005.cpp,c2c9b875dd50b3e0
@@ -11452,6 +11463,7 @@ DllBag:0x00013170,sub_DllBag_00013170,src/DllBag/landlint/DllBag_00013170.cpp,a7
 DllBag:0x0001324C,Unk_DllBag_Ui1324C::SetRow,src/DllBag/unsorted/Unk_DllBag_Ui1324C.cpp,56da61e02698ebb3
 DllBag:0x00013A30,sub_DllBag_00013A30,src/DllBag/landlint/DllBag_00013A30.cpp,7bc9e8ef5585b38b
 DllBag:0x00013B80,Unk_DllBag_vtable_00015C88::~Unk_DllBag_vtable_00015C88@D0,src/DllBag/Unk_DllBag_vtable_00015C88.cpp,550769da69b5b46c
+DllBag:0x00013C84,sub_DllBag_00013C84,src/DllBag/landlint/DllBag_00013C84.cpp,b9ef1d82bd821ca1
 DllBag:0x00013DB4,f_DllBag_00013DB4,src/DllBag/unsorted/Unk_DllBag_Flow.cpp,dbaebacf6c0870d7
 DllBag:0x0001409C,f_DllBag_0001409C,src/DllBag/unsorted/f_DllBag_0001409C.cpp,b3d41f4527718b2c
 DllBag:0x000141A0,_ZN26Unk_DllBag_vtable_00015C9CC1EP25Unk_DllBag_MainSystemWork,src/DllBag/unsorted/Unk_DllBag_vtable_00015C9C_ctor.cpp,31aed242334c71da
@@ -12294,6 +12306,7 @@ DllBattle:0x00085474,sub_DllBattle_00085474,src/DllBattle/landlint/DllBattle_000
 DllBattle:0x00085C2C,f_DllBattle_00085C2C,src/DllBattle/generated/tiny_000.cpp,f30e3b29dd7815db
 DllBattle:0x00085C30,f_DllBattle_00085C30,src/DllBattle/generated/tiny_000.cpp,203a929271fdc414
 DllBattle:0x00086274,Unk_DllBattle_ArgReader::argFxAddTurn,src/DllBattle/landlint/DllBattle_00086274.cpp,42708a598f675d23
+DllBattle:0x000863F4,sub_DllBattle_000863F4,src/DllBattle/landlint/DllBattle_000863F4.cpp,15358267fb56ca95
 DllBattle:0x000864D8,sub_DllBattle_000864D8,src/DllBattle/landlint/DllBattle_000864D8.cpp,ebe679f92844c81d
 DllBattle:0x00086588,sub_DllBattle_00086588,src/DllBattle/landlint/DllBattle_00086588.cpp,35866139211ccfd5
 DllBattle:0x00086730,f_DllBattle_00086730,src/DllBattle/generated/tiny_000.cpp,c648f14c3751d2a8
@@ -12332,6 +12345,7 @@ DllBattle:0x0008A32C,f_DllBattle_0008A32C,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x0008A334,f_DllBattle_0008A334,src/DllBattle/generated/tiny_000.cpp,9ef90c944920ae5f
 DllBattle:0x0008A348,Lookup7get_158,src/DllBattle/unsorted/Battle78FBC.cpp,db724aface5d89b9
 DllBattle:0x0008A370,f_DllBattle_0008A370,src/DllBattle/generated/tiny_000.cpp,8ec2d54f237f5ee8
+DllBattle:0x0008A3F8,sub_DllBattle_0008A3F8,src/DllBattle/landlint/fpreg/DllBattle_0008A3F8.cpp,b701f05bca907540
 DllBattle:0x0008A510,sub_DllBattle_0008A510,src/DllBattle/landlint/fpreg/DllBattle_0008A510.cpp,321be0e5d58a24d6
 DllBattle:0x0008B300,sub_DllBattle_0008B300,src/DllBattle/landlint/DllBattle_0008B300.cpp,d1fef7ca07e8fff0
 DllBattle:0x0008B768,ArgReader7argFlag,src/DllBattle/unsorted/BattleArgReader.cpp,044e9e51b2079d16
@@ -15110,12 +15124,14 @@ DllBox:0x00004778,f_DllBox_00004778,src/DllBox/generated/tiny_000.cpp,4294da2d0f
 DllBox:0x00004C04,sub_DllBox_00004C04,src/DllBox/landlint/DllBox_00004C04.cpp,a3ddc15b5fd56071
 DllBox:0x00007BF8,sub_DllBox_00007BF8,src/DllBox/landlint/fpreg/DllBox_00007BF8.cpp,ebb993c8e4606117
 DllBox:0x0000871C,sub_DllBox_0000871C,src/DllBox/landlint/fpreg/DllBox_0000871C.cpp,394b9e6b0924d596
+DllBox:0x00008F28,sub_DllBox_00008F28,src/DllBox/landlint/fpreg/DllBox_00008F28.cpp,6ed9be13583fdf26
 DllBox:0x000093F8,sub_DllBox_000093F8,src/DllBox/autoport/DllBox_000093F8.cpp,86d9af7aa0f13a06
 DllBox:0x00009448,sub_DllBox_00009448,src/DllBox/landlint/fpreg/DllBox_00009448.cpp,26123a91ddb9579a
 DllBox:0x00009F38,sub_DllBox_00009F38,src/DllBox/twins/DllBox_00009F38.cpp,8dbf468d83f6ddd5
 DllBox:0x0000A2D4,sub_DllBox_0000A2D4,src/DllBox/autoport/DllBox_0000A2D4.cpp,1bff49fe564db007
 DllBox:0x0000A324,sub_DllBox_0000A324,src/DllBox/landlint/fpreg/DllBox_0000A324.cpp,e48d867e5396ede5
 DllBox:0x0000A7C0,sub_DllBox_0000A7C0,src/DllBox/landlint/fpreg/DllBox_0000A7C0.cpp,be7f6df082a9f88c
+DllBox:0x0000AED4,sub_DllBox_0000AED4,src/DllBox/landlint/fpreg/DllBox_0000AED4.cpp,a13bdc370e9bfe29
 DllBox:0x0000C6A8,sub_DllBox_0000C6A8,src/DllBox/landlint/fpreg/DllBox_0000C6A8.cpp,d2c9c19ae778f637
 DllBox:0x0000CADC,sub_DllBox_0000CADC,src/DllBox/landlint/DllBox_0000CADC.cpp,4dc970567d0daa9d
 DllBox:0x0000CB34,sub_DllBox_0000CB34,src/DllBox/landlint/DllBox_0000CB34.cpp,3b655650aec1626e
@@ -15407,6 +15423,7 @@ DllContest:0x0000C2B8,sub_DllContest_0000C2B8,src/DllContest/landlint/DllContest
 DllContest:0x0000CD74,sub_DllContest_0000CD74,src/DllContest/landlint/fpreg/DllContest_0000CD74.cpp,c0a0c6385592f963
 DllContest:0x0000CE9C,sub_DllContest_0000CE9C,src/DllContest/landlint/fpreg/DllContest_0000CE9C.cpp,9545918bc8f06e4e
 DllContest:0x0000D4C8,sub_DllContest_0000D4C8,src/DllContest/landlint/DllContest_0000D4C8.cpp,dc2a52b72bf0305b
+DllContest:0x0000D7DC,sub_DllContest_0000D7DC,src/DllContest/landlint/DllContest_0000D7DC.cpp,7bce9f066be212ee
 DllContest:0x0000D940,f_DllContest_0000D940,src/DllContest/unsorted/f_DllContest_0000D940.cpp,f1f2140dfc9d5095
 DllContest:0x0000D948,f_DllContest_0000D948,src/DllContest/generated/tiny_000.cpp,1417f87055f7a01d
 DllContest:0x0000DA28,f_DllContest_0000DA28,src/DllContest/generated/tiny_000.cpp,3b2f9a459ff4950b
@@ -16373,6 +16390,7 @@ DllField:0x0002FE94,_ZN28Unk_DllField_vtable_00107878D1Ev,src/DllField/dtors/Unk
 DllField:0x0002FEB4,f_DllField_0002FEB4,src/DllField/unsorted/f_DllField_0002FEB4.cpp,1d2855472eaf1cb6
 DllField:0x0002FEBC,sub_DllField_0002FEBC,src/DllField/autoport/DllField_0002FE6C.cpp,b661e1a6048c09f8
 DllField:0x0002FF60,sub_DllField_0002FF60,src/DllField/landlint/DllField_0002FF60.cpp,0d4592501cba16fe
+DllField:0x000300E4,sub_DllField_000300E4,src/DllField/landlint/fpreg/DllField_000300E4.cpp,65bebebf70e60750
 DllField:0x000303D0,_ZN28Unk_DllField_vtable_00107898D0Ev,src/DllField/unsorted/Unk_DllField_vtable_00107898.cpp,6cbbf5b9f316561a
 DllField:0x00030408,_ZN28Unk_DllField_vtable_00107898D1Ev,src/DllField/unsorted/Unk_DllField_vtable_00107898.cpp,20671c3ef49de957
 DllField:0x00030440,f_DllField_00030440,src/DllField/unsorted/f_DllField_00030440.cpp,bfa37edc30279853
@@ -16388,6 +16406,7 @@ DllField:0x00030C30,sub_DllField_00030C30,src/DllField/landlint/DllField_00030C3
 DllField:0x00030EB8,f_DllField_00030EB8,src/DllField/unsorted/f_DllField_00030EB8.cpp,1264da29406f7ef0
 DllField:0x00030EC8,f_DllField_00030EC8,src/DllField/generated/tiny_000.cpp,f26e25f96dd28f5f
 DllField:0x00030ECC,FieldDirChain::f_DllField_00030ECC,src/DllField/FieldDirChain.cpp,e08c7a4702a3214e
+DllField:0x00030FE8,sub_DllField_00030FE8,src/DllField/landlint/fpreg/DllField_00030FE8.cpp,5ef0f5b87504518d
 DllField:0x00031100,f_DllField_00031100,src/DllField/generated/tiny_000.cpp,cfdc00a5c365069e
 DllField:0x0003110C,f_DllField_0003110C,src/DllField/unsorted/f_DllField_0003110C.cpp,c94ad9dadb70f790
 DllField:0x00031114,sub_DllField_00031114,src/DllField/autoport/DllField_000310C4.cpp,b87d0a3efefbb5c2
@@ -16417,6 +16436,7 @@ DllField:0x000326A4,f_DllField_000326A4,src/DllField/generated/tiny_000.cpp,b2f0
 DllField:0x000326F4,f_DllField_000326F4,src/DllField/unsorted/f_DllField_000326F4.cpp,1de524afd52c7006
 DllField:0x00032704,f_DllField_00032704,src/DllField/generated/tiny_000.cpp,cc6c4fea85945138
 DllField:0x00032708,Unk_DllField_this_00033430::f_DllField_00032708,src/DllField/share_g6w301_e.cpp,910ffb81310cba94
+DllField:0x00032824,sub_DllField_00032824,src/DllField/landlint/fpreg/DllField_00032824.cpp,b9b6aadb7ad42b72
 DllField:0x0003293C,f_DllField_0003293C,src/DllField/unsorted/f_DllField_0003293C.cpp,30a295e25cc103c1
 DllField:0x00032948,f_DllField_00032948,src/DllField/unsorted/f_DllField_00032948.cpp,f7180ae6f121c941
 DllField:0x00032950,f_DllField_00032950,src/DllField/unsorted/f_DllField_00032950.cpp,83dac0cbb9350437
@@ -17475,6 +17495,7 @@ DllField:0x0005BDF0,f_DllField_0005BDF0,src/DllField/misc/FieldSmall.cpp,2e602c8
 DllField:0x0005BF9C,f_DllField_0005BF9C,src/DllField/unsorted/f_DllField_0005BF9C.cpp,12eedd3b63d161fe
 DllField:0x0005BFC0,f_DllField_0005BFC0,src/DllField/misc/FieldSmall4.cpp,d1673021e5691f78
 DllField:0x0005C014,f_DllField_0005C014,src/DllField/generated/tiny_001.cpp,62d72637744bc2b9
+DllField:0x0005C034,sub_DllField_0005C034,src/DllField/landlint/DllField_0005C034.cpp,d39374c4f515a8a6
 DllField:0x0005C874,f_DllField_0005C874,src/DllField/unsorted/f_DllField_0005C874.cpp,055e619188ad050a
 DllField:0x0005C894,f_DllField_0005C894,src/DllField/misc/FieldSmall.cpp,f831a22973714eb3
 DllField:0x0005C8DC,f_DllField_0005C8DC,src/DllField/field/Field57.cpp,ae5b44289e967100
@@ -17670,6 +17691,7 @@ DllField:0x0007F348,sub_DllField_0007F348,src/DllField/landlint/fpreg/DllField_0
 DllField:0x0007F470,f_DllField_0007F470,src/DllField/misc/FieldW73.cpp,5817a8cee8171b5f
 DllField:0x0007F49C,sub_DllField_0007F49C,src/DllField/landlint/DllField_0007F49C.cpp,e33b8cb76db08d97
 DllField:0x0007F4D4,sub_DllField_0007F4D4,src/DllField/landlint/fpreg/DllField_0007F4D4.cpp,0492c5029618b80a
+DllField:0x00080090,sub_DllField_00080090,src/DllField/landlint/fpreg/DllField_00080090.cpp,295968e97289f9d9
 DllField:0x0008047C,Unk_FieldAttach::f_DllField_0008047C,src/DllField/FieldAttach.cpp,90bfddfdb11be906
 DllField:0x00081040,f_DllField_00081040,src/DllField/misc/FieldW73.cpp,444cab58d65b69c4
 DllField:0x00081D90,f_DllField_00081D90,src/DllField/unsorted/f_DllField_00081D90.cpp,23f14b90ea76fa8b
@@ -17752,6 +17774,7 @@ DllField:0x0008E904,sub_DllField_0008E904,src/DllField/landlint/fpreg/DllField_0
 DllField:0x0008EBAC,f_DllField_0008EBAC,src/DllField/Field36.cpp,dda1575164257a56
 DllField:0x0008F130,f_DllField_0008F130,src/DllField/generated/tiny_001.cpp,1d7f06ba51075bdf
 DllField:0x0008F50C,sub_DllField_0008F50C,src/DllField/landlint/DllField_0008F50C.cpp,0385eddeef632344
+DllField:0x0008F530,sub_DllField_0008F530,src/DllField/landlint/DllField_0008F530.cpp,9c8913ec7fbfac9f
 DllField:0x0008F6EC,f_DllField_0008F6EC,src/DllField/Field36.cpp,54cbfbea19ebc8d2
 DllField:0x0008F710,sub_DllField_0008F710,src/DllField/landlint/DllField_0008F710.cpp,609291a2cbd2168d
 DllField:0x0008F9DC,sub_DllField_0008F9DC,src/DllField/landlint/DllField_0008F9DC.cpp,80da165fa862300f
@@ -17910,6 +17933,7 @@ DllField:0x000A1BCC,f_DllField_000A1BCC,src/DllField/Field36.cpp,434da6a62684a84
 DllField:0x000A25C4,f_DllField_000A25C4,src/DllField/Field36.cpp,01826c2ecc9ede76
 DllField:0x000A2A60,f_DllField_000A2A60,src/DllField/generated/tiny_001.cpp,32ac70bf6a98a3b4
 DllField:0x000A30A0,f_DllField_000A30A0,src/DllField/generated/tiny_001.cpp,7873498db0459cad
+DllField:0x000A320C,sub_DllField_000A320C,src/DllField/landlint/DllField_000A320C.cpp,1fc728df0368492f
 DllField:0x000A37E0,f_DllField_000A37E0,src/DllField/Field36.cpp,5b87d4d8f235099c
 DllField:0x000A5448,sub_DllField_000A5448,src/DllField/landlint/fpreg/DllField_000A5448.cpp,da6844acc64a8786
 DllField:0x000A61D4,f_DllField_000A61D4,src/DllField/generated/tiny_001.cpp,7518bdfe7c5cd0da
@@ -20348,6 +20372,7 @@ DllHologramMail:0x00001DD8,_ZN35Unk_DllHologramMail_vtable_0000ED78D1Ev,src/DllH
 DllHologramMail:0x0000202C,_ZN35Unk_DllHologramMail_vtable_0000EDA48Command2Eiiii,src/DllHologramMail/callbacks/Unk_DllHologramMail_vtable_0000EDA4_Command2.cpp,655cb66e3ffd40ed
 DllHologramMail:0x000024FC,sub_DllHologramMail_000024FC,src/DllHologramMail/landlint/DllHologramMail_000024FC.cpp,4cdf8d314f8f6420
 DllHologramMail:0x00002734,f_DllHologramMail_00002734,src/DllHologramMail/generated/tiny_000.cpp,f1a0eb8ce35ff494
+DllHologramMail:0x0000273C,sub_DllHologramMail_0000273C,src/DllHologramMail/landlint/fpreg/DllHologramMail_0000273C.cpp,ecee99e56ed1a16d
 DllHologramMail:0x0000298C,_ZN35Unk_DllHologramMail_vtable_0000EDA48Command6Ej,src/DllHologramMail/callbacks/Unk_DllHologramMail_vtable_0000EDA4.cpp,92ffb94d8d9f3d63
 DllHologramMail:0x00002A68,f_DllHologramMail_00002A68,src/DllHologramMail/generated/tiny_000.cpp,dab3fc74b2748872
 DllHologramMail:0x00002BB4,sub_DllHologramMail_00002BB4,src/DllHologramMail/autoport/DllHologramMail_00002BB4.cpp,7a1d304a61487ba0
@@ -21019,6 +21044,7 @@ DllNuts:0x00004CCC,f_DllNuts_00004CCC,src/DllNuts/unsorted/f_DllNuts_00004CCC.cp
 DllNuts:0x00004F8C,f_DllNuts_00004F8C,src/DllNuts/unsorted/f_DllNuts_00004F8C.cpp,c5dfd393e28c88a0
 DllNuts:0x000050DC,_ZN27Unk_DllNuts_vtable_0000E6D4D0Ev,src/DllNuts/landlint/fpreg/DllNuts_000050DC.cpp,f52feb99a1316af1
 DllNuts:0x000053B4,f_DllNuts_000053B4,src/DllNuts/unsorted/f_DllNuts_000053B4.cpp,6e7169544ece146b
+DllNuts:0x00005BC0,_ZN27Unk_DllNuts_vtable_0000E6F4C1EP20Unk_main_LytUtil_Res,src/DllNuts/landlint/fpreg/DllNuts_00005BC0.cpp,abc075f5d1b0ecee
 DllNuts:0x00005DC0,_ZN27Unk_DllNuts_vtable_0000E6F4D0Ev,src/DllNuts/landlint/fpreg/DllNuts_00005DC0.cpp,20324520c770b828
 DllNuts:0x00005E74,f_DllNuts_00005E74,src/DllNuts/generated/tiny_000.cpp,76d41b0bf953d2b8
 DllNuts:0x00006830,f_DllNuts_00006830,src/DllNuts/unsorted/f_DllNuts_00006830.cpp,e0fd241a75b4b115
@@ -21026,6 +21052,7 @@ DllNuts:0x00007110,sub_DllNuts_00007110,src/DllNuts/autoport/DllNuts_00007110.cp
 DllNuts:0x00007BEC,_ZN27Unk_DllNuts_vtable_0000E704C1Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E704.cpp,389aee374874a952
 DllNuts:0x00007C58,Unk_DllNuts_vtable_0000E704D0Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E704.cpp,a179434f98920f4a
 DllNuts:0x00007C90,Unk_DllNuts_vtable_0000E704D2Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E704.cpp,76734cf1124ad3ce
+DllNuts:0x00007E14,_ZN27Unk_DllNuts_vtable_0000E730C1EP20Unk_main_LytUtil_Res,src/DllNuts/landlint/fpreg/DllNuts_00007E14.cpp,c71eb69db04cf45e
 DllNuts:0x00007FC0,_ZN27Unk_DllNuts_vtable_0000E730D0Ev,src/DllNuts/landlint/fpreg/DllNuts_00007FC0.cpp,83f499f0c469da1f
 DllNuts:0x00008074,f_DllNuts_00008074,src/DllNuts/generated/tiny_000.cpp,a8644ae51e4323bd
 DllNuts:0x00008078,Unk_DllNuts_vtable_0000E740D0Ev,src/DllNuts/unsorted/Unk_DllNuts_vtable_0000E740.cpp,0a6259e0458f582a
@@ -21245,6 +21272,8 @@ DllPokeList:0x0000222C,sub_DllPokeList_0000222C,src/DllPokeList/landlint/DllPoke
 DllPokeList:0x0000249C,_ZN30Unk_DllPokeListVtable_000129C4D0Ev,src/DllPokeList/dtors/Unk_DllPokeListVtable_000129C4.cpp,5f741998d6cd10fc
 DllPokeList:0x000024DC,_ZN30Unk_DllPokeListVtable_000129C4D1Ev,src/DllPokeList/dtors/Unk_DllPokeListVtable_000129C4.cpp,3acc8897fad89e2f
 DllPokeList:0x00002830,sub_DllPokeList_00002830,src/DllPokeList/landlint/fpregO2/DllPokeList_00002830.cpp,e7f94931799c3bbc
+DllPokeList:0x00002E68,sub_DllPokeList_00002E68,src/DllPokeList/landlint/fpreg/DllPokeList_00002E68.cpp,00cb751a9801bc50
+DllPokeList:0x00003424,sub_DllPokeList_00003424,src/DllPokeList/landlint/fpreg/DllPokeList_00003424.cpp,ac3cd12f8aece150
 DllPokeList:0x00003588,sub_DllPokeList_00003588,src/DllPokeList/CursorEnter.cpp,060664c1566031d1
 DllPokeList:0x000035F0,f_DllPokeList_000035F0,src/DllPokeList/generated/fwd_000035F0.cpp,ae1af5f2ead38f17
 DllPokeList:0x000037E8,f_DllPokeList_000037E8,src/DllPokeList/generated/family_000.cpp,c9d92bb6088e8b43
@@ -21279,6 +21308,7 @@ DllPokeList:0x00008A40,sub_DllPokeList_00008A40,src/DllPokeList/landlint/DllPoke
 DllPokeList:0x00008F98,f_DllPokeList_00008F98,src/DllPokeList/generated/tiny_000.cpp,fba4827f637cbfc6
 DllPokeList:0x00008FA0,Unk_DllPokeListVtable_00012994::~Unk_DllPokeListVtable_00012994@D1,src/DllPokeList/PokeListDtor.cpp,c17e0692924d9bbd
 DllPokeList:0x0000BE34,sub_DllPokeList_0000BE34,src/DllPokeList/twins/DllPokeList_0000BE34.cpp,a1ea452afb529009
+DllPokeList:0x0000BF74,sub_DllPokeList_0000BF74,src/DllPokeList/landlint/fpreg/DllPokeList_0000BF74.cpp,6bb48ccaba2495b9
 DllPokeList:0x0000BFF4,f_DllPokeList_0000BFF4,src/DllPokeList/generated/family_000.cpp,f326232d01cce0f7
 DllPokeList:0x0000C004,f_DllPokeList_0000C004,src/DllPokeList/generated/tiny_000.cpp,1f5b600a547d4124
 DllPokeList:0x0000C008,sub_DllPokeList_0000C008,src/DllPokeList/CursorStartFlag.cpp,c2538f7e256676b7
@@ -21876,6 +21906,7 @@ DllPuzzle:0x0000326C,_ZN29Unk_DllPuzzle_vtable_0000F4F0D0Ev,src/DllPuzzle/landli
 DllPuzzle:0x0000444C,f_DllPuzzle_0000444C,src/DllPuzzle/generated/tiny_000.cpp,422b0fb0a4ff70ad
 DllPuzzle:0x00004AF4,Unk_DllPuzzle_vtable_0000F500::~Unk_DllPuzzle_vtable_0000F500@D0,src/DllPuzzle/unsorted/Unk_DllPuzzle_vtable_0000F500.cpp,797b13023006c32d
 DllPuzzle:0x00004B14,_ZN29Unk_DllPuzzle_vtable_0000F500D1Ev,src/DllPuzzle/landlint/DllPuzzle_00004B14.cpp,4a1ab4b27f359c34
+DllPuzzle:0x00005354,sub_DllPuzzle_00005354,src/DllPuzzle/landlint/DllPuzzle_00005354.cpp,dd46b66b0b295d76
 DllPuzzle:0x00005AC4,sub_DllPuzzle_00005AC4,src/DllPuzzle/landlint/DllPuzzle_00005AC4.cpp,2e7d87cef12b81a9
 DllPuzzle:0x00005E14,sub_DllPuzzle_00005E14,src/DllPuzzle/landlint/DllPuzzle_00005E14.cpp,ffa6221059c036b9
 DllPuzzle:0x00006050,sub_DllPuzzle_00006050,src/DllPuzzle/landlint/DllPuzzle_00006050.cpp,0321337206fad7c6
@@ -22593,6 +22624,7 @@ DllSequence:0x00006520,f_DllSequence_00006520,src/DllSequence/generated/tiny_000
 DllSequence:0x00006524,f_DllSequence_00006524,src/DllSequence/generated/tiny_000.cpp,7c614ae721346b92
 DllSequence:0x00006528,f_DllSequence_00006528,src/DllSequence/unsorted/f_DllSequence_00006528.cpp,04acba75fc98b82a
 DllSequence:0x00006568,f_DllSequence_00006568,src/DllSequence/generated/tiny_000.cpp,f57c25dee51fb056
+DllSequence:0x000066BC,sub_DllSequence_000066BC,src/DllSequence/landlint/O2/DllSequence_000066BC.cpp,6796020d27a3f1f6
 DllSequence:0x00006700,sub_DllSequence_00006700,src/DllSequence/landlint/DllSequence_00006700.cpp,5c3463025ad842f9
 DllSequence:0x0000675C,sub_DllSequence_0000675C,src/DllSequence/autoport/DllSequence_0000675C.cpp,1ab9dede8069c8f6
 DllSequence:0x0000687C,f_DllSequence_0000687C,src/DllSequence/generated/tiny_000.cpp,707e286ea6dfb421
@@ -23389,6 +23421,7 @@ DllSparring:0x000116F8,sub_DllSparring_000116F8,src/DllSparring/landlint/DllSpar
 DllSparring:0x0001178C,sub_DllSparring_0001178C,src/DllSparring/unsorted/DllSparring_0001178C.cpp,86d8a512380dd0e8
 DllSparring:0x00011800,sub_DllSparring_00011800,src/DllSparring/autoport/DllSparring_00011800.cpp,b5e0e269a78449b5
 DllSparring:0x000118A4,sub_DllSparring_000118A4,src/DllSparring/autoport/DllSparring_000118A4.cpp,eb5e15615338e92e
+DllSparring:0x00011908,_ZN31Unk_DllSparring_vtable_00019188D0Ev,src/DllSparring/landlint/fpreg/DllSparring_00011908.cpp,8cdd5b3ef8cd1ad9
 DllSparring:0x00011B04,f_DllSparring_00011B04,src/DllSparring/generated/tiny_000.cpp,072c8187fade9cb9
 DllSparring:0x00011B14,f_DllSparring_00011B14,src/DllSparring/unsorted/Twins.cpp,3c714a456e302e61
 DllSparring:0x00012648,Unk_DllSparring_vtable_000191D8::vf2,src/DllSparring/landlint/DllSparring_00012648.cpp,730535d1b446fa17
@@ -24693,6 +24726,7 @@ DllUSSecretBase:0x00004054,Unk_DllUSSecretBase_vtable_00012344D0Ev,src/DllUSSecr
 DllUSSecretBase:0x0000407C,Unk_DllUSSecretBase_vtable_00012344D1Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,69944515b9dfd598
 DllUSSecretBase:0x000040A4,Unk_DllUSSecretBase_vtable_00012344D0Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,ca93d5a02176fa80
 DllUSSecretBase:0x000040CC,Unk_DllUSSecretBase_vtable_00012344D1Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,30abf85ada3929d4
+DllUSSecretBase:0x000040F4,sub_DllUSSecretBase_000040F4,src/DllUSSecretBase/landlint/fpreg/DllUSSecretBase_000040F4.cpp,9e90c5ba5222c897
 DllUSSecretBase:0x00004358,f_DllUSSecretBase_00004358,src/DllUSSecretBase/generated/tiny_000.cpp,b5b7f68a4196fbda
 DllUSSecretBase:0x0000441C,sub_DllUSSecretBase_0000441C,src/DllUSSecretBase/autoport/DllUSSecretBase_0000441C.cpp,0b6f92524ba02583
 DllUSSecretBase:0x00004448,Unk_DllUSSecretBase_vtable_00012344D0Ev,src/DllUSSecretBase/unsorted/Unk_DllUSSecretBase_vtable_00012344.cpp,ed3f612a90b624ee
