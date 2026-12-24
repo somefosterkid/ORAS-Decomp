@@ -1,0 +1,21 @@
+//! DllTitle:0x000171D8 _ZN28Unk_DllTitle_vtable_0001F2A8D1Ev
+#include "types.h"
+#include "DllTitle/Unk_DllTitle_vtable_0001F2A8.h"
+
+static __forceinline void Release(Unk_DllTitle_vtable_0001F258_Poly *&p) {
+    if (p != 0) {
+        delete p;
+        p = 0;
+    }
+}
+
+__forceinline Unk_DllTitle_vtable_0001F258::~Unk_DllTitle_vtable_0001F258() {
+    if (m_10 != 0) {
+        delete m_10;
+        m_10 = 0;
+    }
+    Release(m_c);
+}
+
+Unk_DllTitle_vtable_0001F2A8::~Unk_DllTitle_vtable_0001F2A8() {
+}

@@ -52,7 +52,7 @@ public:
     virtual void vf16();  // slot 16
     virtual void vf17(int unused, const HmEntry *table, u32 index, int arg);  // slot 17 (parameters: lower bound from code)
     virtual void vf18();  // slot 18
-    virtual void vf19(u32 a1);  // slot 19 (parameters: lower bound from code)
+    virtual s32 OnTouchbar(s32 id);  // slot 19: overrides Unk_iface_app_hologrammail_TouchbarViewListener (its slot 0)
     virtual void vf20();  // slot 20
     virtual void vf21(u32 a1);  // slot 21
     virtual int vf22(int arg);  // slot 22

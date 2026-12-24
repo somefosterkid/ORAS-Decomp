@@ -25,6 +25,12 @@ struct TownmapShared {
     u32 m_1f0;
 };
 
+// the worker's step: what it was made with and which step runs next (the name is a guess)
+struct Unk_DllTownmap_Step {
+    void* m_param;
+    int m_state;
+};
+
 // Object of 0x70 bytes made by Unk_DllTownmap_vtable_0000F488::vf2; only the offsets are the game's.
 struct Unk_DllTownmap_vtable_0000F168 {
     Unk_DllTownmap_vtable_0000F168(void* param, const TownmapShared* shared) {
@@ -42,16 +48,15 @@ struct Unk_DllTownmap_vtable_0000F168 {
         m_54 = 0;
         m_buf18 = 0;
         m_1c = 0;
-        m_param = param;
+        m_step.m_param = param;
         m_38 = 0;
         m_6c = 0;
-        m_state = 0;
+        m_step.m_state = 0;
         m_10 = 1;
     }
     virtual ~Unk_DllTownmap_vtable_0000F168();
     typedef int (Unk_DllTownmap_vtable_0000F168::*StepFn)();
-    void* m_param;
-    int m_state;
+    Unk_DllTownmap_Step m_step;
     u32 m_c;
     u32 m_10;
     u32 m_14;

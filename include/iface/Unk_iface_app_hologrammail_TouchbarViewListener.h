@@ -7,7 +7,7 @@
 
 class Unk_iface_app_hologrammail_TouchbarViewListener {
 public:
-    virtual void vf0(); // slot 0
+    virtual s32 OnTouchbar(s32 id);  // slot 0
 };
 
 #endif

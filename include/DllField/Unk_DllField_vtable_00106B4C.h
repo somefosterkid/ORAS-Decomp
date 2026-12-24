@@ -12,7 +12,7 @@
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_00106B4C_Poly {
-    virtual void vf0(u32 a1, u32 a2);
+    virtual void vf0(u32 a1);
     virtual void vf1(u32 a1);
     virtual void vf2();
     virtual void vf3();
@@ -53,7 +53,7 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
+    virtual bool Command(s32 id);  // slot 12: overrides Unk_iface_app_ui_UIInputListener (its slot 2)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
     virtual void vf15(u32 a1, u32 a2);  // slot 15 (parameters: lower bound from code)
