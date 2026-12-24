@@ -215,6 +215,7 @@ public:
     void sub_00496ADC();
     void sub_00495A54(void* p, u32 b, u32 c);   // slot 10
     void sub_00495ADC(u32 on);   // slot 14
+    void sub_00495D70(void* arg, u32 on, u32 extra);   // code.bin:00495D70
     s32 sub_00495B54(s32 index);   // slot 36
     s32 sub_00495C58(s32 id, s32 nth);   // slot 33
     s32 sub_00495DF0(s32 id);   // counts the records with this id

@@ -4,9 +4,13 @@
 
 #include "types.h"
 
-struct Unk_sub_main_0032B4F4_Arg0 {
-    u8 pad_0[80];
+struct Unk_main_Pos3Holder {
+    u8 pad_0[0x48];
+    f32 m_48;
+    f32 m_4c;
     f32 m_50;
+    void SetX(f32 v);  // linker-inlined (src/main/removed)
+    void SetY(f32 v);  // linker-inlined (src/main/removed)
 };
 
 #endif
