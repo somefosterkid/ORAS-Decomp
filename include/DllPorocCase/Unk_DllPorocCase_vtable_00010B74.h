@@ -19,6 +19,13 @@ struct Unk_DllPorocCase_vtable_00010B74_Poly {
     virtual void vf6(u32 a1);
 };
 
+// the object at +0xb0: has a second object at +0xbc that follows its visibility
+class Unk_DllPorocCase_vtable_00010B74_List : public Unk_DllPorocCase_vtable_00010B74_Poly {
+public:
+    u8 unk_4[0xb8];
+    void *m_bc;  // +0xbc
+};
+
 // module DllPorocCase; vtable of 21 slots
 // RTTI: ...::View_Lower
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
@@ -66,7 +73,7 @@ public:
     u8 unk_A4[0x4];
     Unk_DllPorocCase_vtable_00010B74_Poly *m_a8;  // +0xa8, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B74_Poly *m_ac;  // +0xac, 2 fn, slots called 0x4
-    Unk_DllPorocCase_vtable_00010B74_Poly *m_b0;  // +0xb0, 4 fn, slots called 0x18
+    Unk_DllPorocCase_vtable_00010B74_List *m_b0;  // +0xb0, 4 fn, slots called 0x18
     void * m_b4;  // +0xb4, 2 fn
     u8 unk_B8[0x8];
     u32 m_c0;  // fieldinfer: +0xc0, 1 fn (asm)
