@@ -51,7 +51,8 @@ struct Unk_ContestStepOwner {
 struct Unk_ContestStepMove {
     u16 m_move;      // move id, 1-based; 0 = none
     u16 m_prevMove;
-    u8 unk_4[0x14];
+    u8 unk_4[0x10];
+    u32 m_choice;    // +0x14, the move slot shown in colour (DllContest:00009A94)
 };
 
 // Frame counter used between two sub-steps.
