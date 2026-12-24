@@ -5,16 +5,16 @@
 #include "Vec3.h"
 #include "MathTypes.h"
 #include "DllSparring/Tbl.h"
+#include "DllSparring/Unk_DllSparring_PlaceCmd_0000C574.h"
 
 class Unk_DllSparring_this_0000A460;
 
 // Names are guesses; only the offsets and vtable slots are the game's (DllSparring 0x0001450C).
 
 // four floats returned through a hidden pointer (vtable slot 13 of the view)
-struct Unk_DllSparring_Quat {
-    f32 x, y, z, w;
-    Unk_DllSparring_Quat() {}
-    Unk_DllSparring_Quat(const Unk_DllSparring_Quat &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+struct Unk_DllSparring_QuatRet : Unk_DllSparring_Quat {
+    Unk_DllSparring_QuatRet() {}
+    Unk_DllSparring_QuatRet(const Unk_DllSparring_QuatRet &o) : Unk_DllSparring_Quat(o) {}
 };
 
 // the model the pool hands out for a handle
@@ -91,7 +91,7 @@ struct Unk_DllSparring_DigitView {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual Unk_DllSparring_Quat GetRotate();  // slot 13
+    virtual Unk_DllSparring_QuatRet GetRotate();  // slot 13
     virtual Vec3Ret GetTranslate();            // slot 14
     virtual void vf15();
     virtual void vf16();
