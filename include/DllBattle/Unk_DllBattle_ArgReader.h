@@ -15,6 +15,8 @@ struct Unk_DllBattle_FxEntity;
 struct Unk_DllBattle_Range {
     s32 m_begin;
     s32 m_end;
+
+    s32 length() const { return m_end - m_begin; }
 };
 
 struct Unk_DllBattle_ArgCtx {
@@ -107,9 +109,13 @@ struct Unk_DllBattle_FxSlot {
 struct Unk_DllBattle_FxFlags {
     u8 m_pad0[0x61];
     u8 m_61;
+
+    bool isSet() const { return m_61 != 0; }
 };
 
 struct Unk_DllBattle_FxObj {
+    inline Unk_DllBattle_FxEntity* actorAt(u32 type, s32 i);  // the i-th entity a command's target type names
+
     u8 m_pad0[0x1c];
     Unk_DllBattle_Gfx* m_1c;
     u8 m_pad20[0x6c - 0x20];
@@ -125,7 +131,9 @@ struct Unk_DllBattle_FxObj {
     u8 m_ed;
     u8 m_padee[0xf8 - 0xee];
     float m_f8;
-    u8 m_padfc[0x194 - 0xfc];
+    u8 m_padfc[0x100 - 0xfc];
+    Unk_DllBattle_FxEntity* m_100[6];
+    u8 m_pad118[0x194 - 0x118];
     Unk_sub_DllBattle_0005AD04_Arg0* m_194;
     u8 m_pad198[0x1a0 - 0x198];
     u32 m_1a0;
@@ -169,9 +177,9 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual const float* vf8();             // 0x20: the scale
     virtual void vf9();
-    virtual void vf10();
+    virtual void vf10(const float* v);      // 0x28: sets the scale
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
@@ -180,10 +188,10 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf16();
     virtual void vf17(const Unk_DllBattle_EffRot* rot, int flag);
     virtual void vf18();
-    virtual void vf19();
+    virtual const float* vf19();            // 0x4C: the turn (radians)
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
+    virtual void vf22(const float* v);      // 0x58: sets the turn
     virtual void vf23(float scale);
     virtual void vf24();
     virtual void vf25();
@@ -236,8 +244,14 @@ struct Unk_DllBattle_FxEntity {
 };
 Unk_DllBattle_FxEntity* f_DllBattle_00074614(Unk_DllBattle_FxObj* o, u32 id);
 void f_DllBattle_0005D04C(void* host, Unk_DllBattle_FxEntity* e, const float* pos, float* v, s32 range);
+void f_DllBattle_0005907C(void* host, Unk_DllBattle_FxEntity* e, const float* turn, float* v, s32 range);
+void f_DllBattle_0005D3F0(void* host, Unk_DllBattle_FxEntity* e, const float* scale, float* v, s32 range);
 s32 f_DllBattle_0005BA64(Unk_DllBattle_FxObj* o, u32 a);
 void f_DllBattle_0005AA20(Unk_DllBattle_FxObj* o, u32 id, u32 a, const float* off, float* pos, float* scale, Unk_DllBattle_EffRot* rot, u32 flags, u32 b);
+
+inline Unk_DllBattle_FxEntity* Unk_DllBattle_FxObj::actorAt(u32 type, s32 i) {
+    return f_DllBattle_00074614(this, f_DllBattle_0007466C(this, type, i, 0));
+}
 
 struct Unk_DllBattle_ArgReader {
     void argFlag(Unk_DllBattle_FxObj* o);
@@ -255,6 +269,11 @@ struct Unk_DllBattle_ArgReader {
     void argFxFloat(Unk_DllBattle_FxObj* o);
     void argFxFlag2(Unk_DllBattle_FxObj* o);
     void argAttach(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argFxAddTurn(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argFxAddPos(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argFxScale(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argFxAddTurnAt(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argFxPos(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
 };
 
 #endif
