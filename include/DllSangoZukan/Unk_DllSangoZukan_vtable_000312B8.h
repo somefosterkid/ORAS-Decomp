@@ -3,6 +3,9 @@
 #define INCLUDE_UNK_DLLSANGOZUKAN_VTABLE_000312B8_H
 
 #include "types.h"
+#include "HeapNew.h"
+
+extern "C" void *sub_DllSangoZukan_00000210(u32 size, Unk_main_Heap *heap);
 
 
 // an entry of the list at +0x4 (heap allocated, freed by the destructor)
@@ -15,17 +18,14 @@ struct Unk_DllSangoZukan_vtable_000312B8_Node {
 // RTTI: (long name, see classgraph.json)
 class Unk_DllSangoZukan_vtable_000312B8 {
 public:
-    Unk_DllSangoZukan_vtable_000312B8();  // ctor DllSangoZukan:000179FC
+    // the module import stub of the game's allocating new (sub_001235A8)
+    void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllSangoZukan_00000210(size, heap); }
+    Unk_DllSangoZukan_vtable_000312B8() : m_4(0), m_8(0), m_c(0) {}
     virtual ~Unk_DllSangoZukan_vtable_000312B8();  // slots 0,1
     Unk_DllSangoZukan_vtable_000312B8_Node *m_4;  // +0x4, 3 fn
     u32 m_8;  // +0x8, 3 fn
     u32 m_c;  // +0xc, 3 fn
-    f32 m_10;  // +0x10, 1 fn
-    f32 m_14;  // +0x14, 1 fn
-    f32 m_18;  // +0x18, 1 fn
-    f32 m_1c;  // +0x1c, 1 fn
-    void * m_20;  // +0x20, 1 fn
 };
 
-// 32-bit layout: at least 0x24 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x10 bytes (allocation in DllSangoZukan:000179FC)
 #endif
