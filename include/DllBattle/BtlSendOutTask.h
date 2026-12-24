@@ -158,21 +158,34 @@ struct BtlMessageState {
     void *m_10;
     u8 unk_14[0xb4];
     s8 m_busy;       // +0xc8
-    u8 unk_C9[0xf];
+    u8 unk_C9[2];
+    u8 m_cb;
+    u8 unk_CC[0xc];
     u8 m_d8;
     u8 unk_D9[3];
     BtlMessageWait *m_wait;  // +0xdc
     u8 m_e0;
 
     s32 Update() {
-        if (m_wait != 0) {
-            if (!m_wait->IsEnd(m_e0)) {
-                return 1;
-            }
-            m_wait = 0;
+        if (m_wait == 0) {
+            return m_busy;
         }
+        if (!m_wait->IsEnd(m_e0)) {
+            return 1;
+        }
+        m_wait = 0;
         return m_busy;
     }
+};
+
+// The window record that holds the message state, and a step that shows one of its messages (0x00045034, 0x0007AEAC).
+struct BtlMessageWindow {
+    u8 unk_0[0x3dc];
+    BtlMessageState m_msg;   // +0x3dc
+};
+struct BtlMessageStep {
+    u8 unk_0[0x190];
+    BtlMessageWindow *m_190;
 };
 
 // The constants of the send-out steps in the module's read-only data (data_DllBattle_000E33A4).
