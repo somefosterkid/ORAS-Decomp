@@ -2,10 +2,15 @@
 #include "DllPoke3Select/Poke3SelectTables.h"
 
 extern "C" s32 sub_DllPoke3Select_00000634(s32 a0);
+extern Poke3SelectButton data_DllPoke3Select_0000A5C8[5];
+
+inline Poke3SelectButtonSetup::Poke3SelectButtonSetup() {
+    data_DllPoke3Select_0000A5C8[4].m_4 = sub_DllPoke3Select_00000634(4);
+}
 
 // The static initializer of the "choose one of three" scene: 116 vectors (built by the out-of-line
 // constructor the linker inlined), then per region the three starters, the camera poses, the ball poses
-// and the buttons. Other functions pick the table of a region by a switch, so each region is an array of its own.
+// and one word of the button table. Other functions pick the table of a region by a switch, so each region is an array of its own.
 //! DllPoke3Select:0x000049AC __sti__
 namespace {
 Poke3SelectQuad data_DllPoke3Select_000005E8(0.7f, 0.7f, 1.0f, 1.0f);
@@ -180,10 +185,4 @@ Poke3SelectBallPose data_DllPoke3Select_00000570[5] = {
     { data_DllPoke3Select_000004C8, data_DllPoke3Select_000004D4 },
     { data_DllPoke3Select_000004E0, data_DllPoke3Select_000004EC },
 };
-Poke3SelectButton data_DllPoke3Select_0000A5C8[5] = {
-    { 106, 8, 1, 0, 0, 0 },
-    { 106, 9, 1, 0, 0, 0 },
-    { 106, 5, 1, 0, 0, 0 },
-    { 106, 4, 1, 1, 0, 0 },
-    { 105, sub_DllPoke3Select_00000634(4), 1, 0, 0, 0 },
-};
+static Poke3SelectButtonSetup s_buttonSetup;

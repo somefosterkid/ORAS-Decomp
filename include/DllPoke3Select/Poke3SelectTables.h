@@ -62,4 +62,10 @@ struct Poke3SelectButton {
     s32 m_10;
 };
 
+// Fills the one word of a button that is only known at run time. The table itself is the game's data:
+// it is declared extern and never written out here.
+struct Poke3SelectButtonSetup {
+    Poke3SelectButtonSetup();
+};
+
 #endif
