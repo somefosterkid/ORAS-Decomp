@@ -167,8 +167,8 @@ bool StringUtil::tryParseDigits(U* out, SafeString::iterator& it, s32 radix) {
         if (max - digit < scaled) {
             return false;
         }
-        ++it;
         value = scaled + digit;
+        ++it;
         found = true;
     }
     if (!found) {
@@ -185,9 +185,9 @@ __forceinline bool StringUtil::tryParseDecimal(T* out, SafeString::iterator& it,
     T value = 0;
     const T min = IntegerInfo<T>::min();
     const T max = IntegerInfo<T>::max();
+    bool found = false;
     const T minLimit = min / 10;
     const T maxLimit = max / 10;
-    bool found = false;
     for (;;) {
         char c = *it;
         if (c > '9') {
