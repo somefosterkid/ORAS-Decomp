@@ -28,5 +28,5 @@ void Unk_DllStatus_vtable_000113BC::vf4()
     if (m_48->m_4) m_48->vf2();
     if (m_50->m_4) m_50->vf2();
     if (m_4c->Unk_DllStatus_vtable_000113A8::m_4) m_4c->vf2();
-    m_6c->vf9();
+    m_6c->vf5();
 }
