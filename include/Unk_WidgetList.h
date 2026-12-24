@@ -17,13 +17,15 @@ struct Unk_Widget {
     u32 m_paneB;  // +0x28
     u8 m_unk2C[0x35 - 0x2C];
     s8 m_mode;  // +0x35
-    u8 m_unk36[0x45 - 0x36];
+    u8 m_flag36;  // +0x36
+    u8 m_unk37[0x45 - 0x37];
     u8 m_flag45;  // +0x45
     u8 m_flag46;  // +0x46
     u8 m_unk47[0x5c - 0x47];
     u8 m_flag5c;  // +0x5c
 
     void SetFlag5c(u8 v);
+    void SetFlag36(u8 v) { m_flag36 = v; }
     void SetFlag45(u8 v);
     void SetFlag46(u8 v);
     void sub_0034BDB4(s8 mode, u32 animate);
@@ -37,6 +39,7 @@ public:
     u32 m_count;  // +0x18
 
     void SetAll5c(u8 v);
+    void Sub_0034BD78(u32 id);
     void SetAll45(u8 v);
     void SetAll46(u8 v);
     void Set5cById(u32 id, u8 v);

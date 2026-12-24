@@ -7,6 +7,6 @@ typedef unsigned long long u64;
 
 
 
-extern "C" void sub_main_0032B4F4(Unk_sub_main_0032B4F4_Arg0 *arg0, f32 arg_s0) {
+extern "C" void sub_main_0032B4F4(Unk_main_Pos3Holder *arg0, f32 arg_s0) {
     arg0->m_50 = arg_s0;
 }
