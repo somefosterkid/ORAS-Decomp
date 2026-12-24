@@ -15,6 +15,7 @@ class Unk_DllField_this_000D634C;
 class Unk_DllField_vtable_0010A8CC;
 
 class Unk_main_vtable_005DE89C;
+struct Unk_main_00407A74;
 
 // ...::FM_Base, the first base (+0x0 .. +0xdc); its destructor does nothing
 class Unk_DllField_vtable_0010A998_Base {
@@ -83,10 +84,10 @@ public:
     u8 unk_FA[0x2];
     void *m_fc;  // fieldinfer: +0xfc, 2 fn (asm)
     void * m_100;  // +0x100, 1 fn
-    u32 m_104;  // fieldinfer: +0x104, 11 fn (asm)
+    void *m_104;  // +0x104, owner of the search levels (0x004EBB0C(owner, id) -> level, 0x004EB490)
     u32 m_108;  // fieldinfer: +0x108, 3 fn (asm)
     void *m_10c;  // +0x10c, 1 fn  // fieldinfer: was u32, 10 fn (asm)
-    void *m_110;  // +0x110, 1 fn  // fieldinfer: was u32, 26 fn (asm)
+    Unk_main_00407A74 *m_110;  // +0x110, encounter state (its accessors 0x00407C38 .. 0x00407ED0)
     void *m_114;  // fieldinfer: +0x114, 2 fn (asm)
     u16 m_118;  // +0x118, classgrow: game access sites
     u16 m_11a;  // fieldinfer: +0x11a, 1 fn (asm)
