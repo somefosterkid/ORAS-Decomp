@@ -4,12 +4,11 @@
 
 #include "types.h"
 #include "DllColosseum/Unk_DllColosseum_vtable_000069C4.h"
+#include "Unk_main_vtable_005DD490.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllColosseum_vtable_00006998_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1);
-    u8 unk_4[0x4];
+    virtual ~Unk_DllColosseum_vtable_00006998_Poly();  // slots 0,1 (D1,D0)
     u32 m_8;  // +0x8, classgrow: game access sites
     u32 m_c;  // +0xc, classgrow: game access sites
     u8 unk_10[0x1];
@@ -49,11 +48,7 @@ public:
     u32 m_4;  // fieldinfer: +0x4, 1 fn (asm)
     Unk_DllColosseum_vtable_000069C4 *m_8;  // +0x8, 3 fn
     Unk_DllColosseum_vtable_00006998_Poly *m_c;  // +0xc, 3 fn, slots called 0x4
-    u8 unk_10[0x4];
-    u32 m_14;  // +0x14, 1 fn
-    u8 unk_18[0x8];
-    u32 m_20;  // +0x20, 1 fn
-    u32 m_24;  // +0x24, 1 fn
+    Unk_main_vtable_005DD490 m_10;  // +0x10: an app::util::Heap member (dtor code.bin:003612E8)
     Unk_DllColosseum_vtable_00006998_Sub28 *m_28;  // +0x28, 2 fn
     u8 m_2c;  // +0x2c, 2 fn
     u8 m_2d;  // +0x2d, classgrow: game access sites
