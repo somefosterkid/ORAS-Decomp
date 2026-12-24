@@ -14,7 +14,9 @@ class Unk_DllField_vtable_0010A998;
 
 // What +0x100 points to (DllField:0x0006C308 tests its +0x11).
 struct Unk_DllField_FieldMenu_100 {
-    u8 unk_0[0x11];
+    u8 unk_0[8];
+    s32 m_8;  // chosen command, -1 when taken (DllField:0x000CDC94)
+    u8 unk_C[5];
     s8 m_11;
 };
 
@@ -97,7 +99,9 @@ struct Unk_DllField_vtable_0010B094 : Unk_DllField_SubWindowProc,
     void *m_d8;  // +0xd8
     void *m_dc;  // +0xdc
     void *m_e0;  // +0xe0
-    u8 unk_E4[0x18];
+    u8 unk_E4[4];
+    u8 m_e8;  // +0xe8, start of the data DllField:0x000CDC94 hands to 0x0006C7D0
+    u8 unk_E9[0x13];
     s8 m_fc;  // +0xfc
     u8 unk_FD[0x3];
     Unk_DllField_FieldMenu_100 *m_100;  // +0x100
