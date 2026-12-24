@@ -2,6 +2,7 @@
 #define FIELDSYSCHAIN_H
 
 #include "types.h"
+#include "DllField/FieldSmall.h"
 
 // The chain code.bin:003FE92C() -> m_0c -> m_1c -> m_0 reaches the big field work area
 // (names and sizes are guesses; only the used offsets are the game's).
@@ -27,10 +28,6 @@ public:
 };
 
 // The object at +0xAA0 of the 0x100 sub-object (guessed name).
-struct FieldVec8 {
-    f32 v[8];
-};
-
 // 0x28-byte record: a kind, eight floats and two flags (guessed names)
 struct FieldRec {
     u8 m_kind;
