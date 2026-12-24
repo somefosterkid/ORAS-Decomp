@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 
 extern "C" void sub_main_003BD364(Unk_sub_main_003BD364_Arg0 *arg0) {
     Unk_sub_main_003BD364_Arg0 *arg0_c = arg0;
-    s32 temp_r0;
+    Unk_ExpHeap003BCA00 *temp_r0;
 
     arg0_c->m_0 = &data_005DECAC;
     temp_r0 = arg0_c->m_4;
@@ -23,7 +23,7 @@ extern "C" void sub_main_003BD364(Unk_sub_main_003BD364_Arg0 *arg0) {
         if (temp_r0 != 0) {
             sub_main_003BADB8(temp_r0, arg0_c);
         }
-        arg0_c->m_4 = (s32) data_0062C488;
+        arg0_c->m_4 = data_0062C488;
     }
     operator delete(arg0_c);
 }

@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+struct Unk_ExpHeap003BCA00;
+
 struct Unk_sub_main_003BD364_Arg0 {
     s32 *m_0;
-    s32 m_4;
+    Unk_ExpHeap003BCA00 *m_4;
 };
 
 #endif
