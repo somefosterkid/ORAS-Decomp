@@ -39,6 +39,12 @@ struct Unk_DllSangoZukan_ViewBase {
 
 struct Unk_DllSangoZukan_ListenerB {
     virtual void vfB0();
+    virtual void vfB1();
+    virtual void vfB2();
+    virtual void vfB3();
+    virtual void vfB4();
+    virtual void vfB5();
+    virtual void vfB6();
     u8 unk_4[0xc];
 };
 
@@ -49,13 +55,26 @@ struct Unk_DllSangoZukan_ListenerC {
     u8 m_8;
 };
 
+// an object the screen owns through its member at +0x90 (only its virtual destructor is known)
+struct Unk_DllSangoZukan_Owned90 {
+    virtual ~Unk_DllSangoZukan_Owned90();
+};
+
 struct Unk_DllSangoZukan_Member90 {
-    Unk_DllSangoZukan_Member90() : m_28(0), m_30(1) {}
+    Unk_DllSangoZukan_Member90() : m_28(0), m_30(1), m_34(0), m_38(0), m_3c(0) {}
+    ~Unk_DllSangoZukan_Member90() {
+        delete m_34;
+        delete m_38;
+        delete m_3c;
+    }
     virtual void vfM0();
     u8 unk_4[0x24];
     u32 m_28;
     u8 unk_2c[0x4];
     u8 m_30;
+    Unk_DllSangoZukan_Owned90 *m_34;
+    Unk_DllSangoZukan_Owned90 *m_38;
+    Unk_DllSangoZukan_Owned90 *m_3c;
 };
 
 struct Unk_DllSangoZukan_Vec12 {
@@ -69,17 +88,15 @@ extern const Unk_DllSangoZukan_Vec12 data_DllSangoZukan_00000064;
 class Unk_DllSangoZukan_vtable_00030D20 : public Unk_DllSangoZukan_ViewBase, public Unk_DllSangoZukan_ListenerB, public Unk_DllSangoZukan_ListenerC {
 public:
     Unk_DllSangoZukan_vtable_00030D20(u8 *work)
-        : Unk_DllSangoZukan_ListenerC(work), m_c4(0), m_c8(0), m_cc(0), m_d0(0),
+        : Unk_DllSangoZukan_ListenerC(work), m_d0(0),
           m_d4(data_DllSangoZukan_00000064), m_e0(0), m_e4(0), m_e8(0), m_ec(0) {
         sub_DllSangoZukan_00000DA8(this, this);
         sub_DllSangoZukan_00000DB0(this, this);
     }
     static void *operator new(size_t, void *storage) { return storage; }
     virtual void vf7();  // slot 7
+    virtual ~Unk_DllSangoZukan_vtable_00030D20();
     Unk_DllSangoZukan_Member90 m_90;
-    u32 m_c4;
-    u32 m_c8;
-    u32 m_cc;
     u8 m_d0;
     Unk_DllSangoZukan_Vec12 m_d4;
     u32 m_e0;

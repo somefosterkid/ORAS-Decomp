@@ -23,7 +23,7 @@ void Unk_main_vtable_005DDA9C::vf4() {
     m_80 = 0;
     m_84 = 0;
     m_88 = 0;
-    sub_003A00AC(static_cast<Unk_main_vtable_00394884*>(this));
+    sub_003A00AC();
     m_90 = 0;
     m_94 = 0;
     m_98 = 0;
