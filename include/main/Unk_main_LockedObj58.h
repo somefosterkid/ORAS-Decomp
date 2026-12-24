@@ -1,0 +1,11 @@
+#ifndef INCLUDE_MAIN_UNK_MAIN_LOCKEDOBJ58_H
+#define INCLUDE_MAIN_UNK_MAIN_LOCKEDOBJ58_H
+#include "types.h"
+#include "nn/nex/Unk_ScopedRecursiveMutexLock.h"
+// An object guarded by the mutex at +0x58 (what a heap of vtable 005DE4AC points at with +0x1c). Names are guesses.
+struct Unk_main_LockedObj58 {
+    u8 unk_0[0x58];
+    nn::nex::RecursiveMutex m_58;
+    s32 IsKind(s32 kind);  // inlined by the linker (removed/Unk_main_LockedObj58.cpp)
+};
+#endif
