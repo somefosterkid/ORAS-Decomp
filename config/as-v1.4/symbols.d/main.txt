@@ -38,3 +38,5 @@ g_Unk_main_Instance0062B534 = code.bin:0x0062B534
 g_unk_halt_flag = code.bin:0x0062F824
 _ZGVZ8Vec3ZerovE6s_zero = code.bin:0x0062F86C
 _ZZ8Vec3ZerovE6s_zero = code.bin:0x006AD50C
+_ZGVZ24Unk_GetIdentityTransformvE9sIdentity = code.bin:0x0062F884
+_ZZ24Unk_GetIdentityTransformvE9sIdentity = code.bin:0x006AD5D4
