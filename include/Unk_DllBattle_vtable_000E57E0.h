@@ -376,7 +376,10 @@ struct Unk_DllBattle_Sub190 {
     u8 unk_30[0xc];
     u32 m_3c;
     u8 m_40;
-    u8 unk_41[0x1f];
+    u8 unk_41[0xb];
+    u8 m_4c[6];  // +0x4c: one byte per party member (0004175C)
+    u8 m_52;     // +0x52
+    u8 unk_53[0xd];
     u32 m_60;  // +0x60: width from 2 function(s)
     u32 m_64;  // +0x64: width from 2 function(s)
     void* m_68;  // +0x68: width from 2 function(s)
