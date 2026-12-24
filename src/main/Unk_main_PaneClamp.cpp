@@ -24,8 +24,8 @@ void Unk_main_PaneClamp::ClampTranslate(Vec3* v) {
 
 static void ClampMin(const Unk_Row34* row, f32& x, f32& y) {
     if (row->m_31) {
-        if (!(x > row->m_10)) x = row->m_10;
-        if (!(y > row->m_14)) y = row->m_14;
+        if (!(x > row->m_10.x)) x = row->m_10.x;
+        if (!(y > row->m_10.y)) y = row->m_10.y;
     }
 }
 

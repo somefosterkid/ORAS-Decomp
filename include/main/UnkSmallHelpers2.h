@@ -1,6 +1,7 @@
 #ifndef UNK_SMALL_HELPERS2_H
 #define UNK_SMALL_HELPERS2_H
 #include "types.h"
+#include "../Vec2f.h"
 
 // More small helpers of the 0x0032BE08 chunk; layouts are guesses (only offsets are the game's).
 
@@ -35,8 +36,7 @@ struct Unk_RowInfo {
 struct Unk_Row34 {
     Unk_RowInfo* m_0;
     u8 unk_4[0xC];
-    f32 m_10;
-    f32 m_14;
+    Vec2f m_10;  // +0x10, passed by value (0x0034EA20)
     u8 unk_18;
     s8 m_19;
     u8 unk_1A[0x28 - 0x1A];

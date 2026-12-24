@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+class Unk_DllBattle_vtable_000E5084;
+
 // Unk_DllBattle_vtable_000E4EA0 (module DllBattle, as-rev2 vtable): generated from the code of its 6 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
 
@@ -36,11 +38,11 @@ public:
     u8 unk_4[0x4];
     Unk_DllBattle_vtable_000E4EA0_Poly *m_8;  // +0x8, 2 fn, slots called: 0x34
     Unk_DllBattle_vtable_000E4EA0_Poly *m_c;  // +0xc, 4 fn, slots called: 0x4,0x10
-    Unk_DllBattle_vtable_000E4EA0_Poly *m_10;  // +0x10, 2 fn, slots called: 0x8
+    Unk_DllBattle_vtable_000E5084 *m_10;  // +0x10, 2 fn, slots called: 0x8
     u8 m_14;  // +0x14, 1 fn
     u8 m_15;  // +0x15, 1 fn
     u8 unk_16[0x6];
-    u32 m_1c;  // +0x1c, 1 fn
+    void *m_1c;  // +0x1c, the heap the scene is allocated on
     u32 m_20;  // +0x20, 1 fn
     u32 m_24;  // +0x24, 1 fn
     u8 unk_28[0x8];
