@@ -1,14 +1,19 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (new fields only go into its pads)
 #ifndef INCLUDE_UNK_MAIN_VTABLE_005DF084_H
 #define INCLUDE_UNK_MAIN_VTABLE_005DF084_H
 
 #include "types.h"
 #include "Unk_main_vtable_005D47C0.h"
+#include "main/Unk_main_PlainOwners.h"  // Unk_main_sub_001ED894
 
-// helper type of members only known by the vtable slots called through them (offsets only)
+// the object at +0xfc: deleted through its vtable
 struct Unk_main_vtable_005DF084_Poly {
-    virtual void vf0();
-    virtual void vf1(u32 a1, u32 a2);
+    virtual ~Unk_main_vtable_005DF084_Poly();
+};
+
+// the object at +0xf0: its destructor is code.bin 0x003B68C0
+struct Unk_main_sub_003B68C0 {
+    ~Unk_main_sub_003B68C0();
 };
 
 // module code.bin; vtable of 6 slots
@@ -40,9 +45,9 @@ public:
     u8 unk_B8[0x30];
     u8 m_e8;  // +0xe8, 1 fn
     u8 unk_E9[0x7];
-    void *m_f0;  // +0xf0, 3 fn  // fieldinfer: was u32, 3 fn (asm)
+    Unk_main_sub_003B68C0 *m_f0;  // +0xf0
     void * m_f4;  // +0xf4, 3 fn
-    void * m_f8;  // +0xf8, 4 fn
+    Unk_main_sub_001ED894 *m_f8;  // +0xf8
     Unk_main_vtable_005DF084_Poly *m_fc;  // +0xfc, 3 fn, slots called 0x4
 };
 
