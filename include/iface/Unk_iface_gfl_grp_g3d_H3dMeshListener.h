@@ -5,10 +5,14 @@
 
 #include "types.h"
 
+struct Unk_EdgeModel;
+struct Unk_EdgeContext;
+
 class Unk_iface_gfl_grp_g3d_H3dMeshListener {
 public:
     virtual ~Unk_iface_gfl_grp_g3d_H3dMeshListener() {}  // slots 0, 1
-    virtual void OnMesh(u32 a1, u32 a2, u32 a3);  // slot 2
+    // slot 2: the model drawn, two words and the draw state (0x00489B2C passes a1, a3 and a4 on and writes a4->m_94)
+    virtual void OnMesh(Unk_EdgeModel* model, u32 a2, u32 a3, Unk_EdgeContext* ctx);
 };
 
 #endif

@@ -12,7 +12,7 @@ class Unk_DllField_vtable_00107804 : public Unk_iface_gfl_grp_g3d_H3dMeshListene
 public:
     Unk_DllField_vtable_00107804();  // constructor, DllField:0002F4B0
     virtual ~Unk_DllField_vtable_00107804();  // slots 0, 1: DllField:0002F4D4, 0002F4D0
-    virtual void OnMesh(u32 a1, u32 a2, u32 a3);  // slot 2, DllField:0002EE88
+    virtual void OnMesh(Unk_EdgeModel* model, u32 a2, u32 a3, Unk_EdgeContext* ctx);  // slot 2, DllField:0002EE88
     void *m_4;  // +0x4, 2 fn
     void *m_8;  // +0x8, 2 fn
 };

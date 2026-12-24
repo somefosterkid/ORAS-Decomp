@@ -127,6 +127,7 @@ struct Unk_EdgeModel {
 struct Unk_EdgeContext {
     u8 m_0[0x94];
     u32 m_94;
+    void Set94(u32 value);  // armlink put the body at the calls (src/main/removed/Unk_EdgeContext.cpp)
 };
 
 const Mtx34 *sub_0017A428();
