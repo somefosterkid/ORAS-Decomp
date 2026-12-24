@@ -46,7 +46,7 @@ extern "C" s32 sub_main_0036C630(Unk_main_struct_0036C360 *arg0, s32 arg1) {
             /* Duplicate return node #3. Try simplifying control flow for better match */
             return var_r0;
         }
-        if (arg0_c65->m_10a44 != 0) {
+        if (arg0_c65->m_state10a00.m_44 != 0) {
             s32 res = sub_main_001F4318(&data_005A569C);
             if ((s32) (res & 0x80000000) < 0) {
                 sub_main_0054010C(res);
