@@ -46,7 +46,7 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12();  // slot 12
+    virtual bool InputState(void *src, bool busy);  // slot 12: overrides Unk_iface_app_ui_UIInputListener (its slot 0)
     virtual void vf13();  // slot 13
     virtual bool Poll(void *src);  // slot 14: overrides Unk_iface_app_ui_UIInputListener (its slot 6)
     virtual void vf15();  // slot 15

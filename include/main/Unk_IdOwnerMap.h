@@ -46,6 +46,9 @@ struct Unk_IdOwner {
 struct Unk_IdOwnerEntry {
     u8 m_key;
     Unk_IdOwner *m_owner;
+
+    __forceinline Unk_IdOwnerEntry() {}
+    __forceinline Unk_IdOwnerEntry(const Unk_IdOwnerEntry &o) : m_key(o.m_key), m_owner(o.m_owner) {}
 };
 
 struct Unk_IdOwnerInsertResult {
