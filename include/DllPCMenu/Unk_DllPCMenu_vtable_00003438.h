@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (g6t2739: slots 1,2 are the destructor)
 #ifndef INCLUDE_UNK_DLLPCMENU_VTABLE_00003438_H
 #define INCLUDE_UNK_DLLPCMENU_VTABLE_00003438_H
 
@@ -7,7 +7,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPCMenu_vtable_00003438_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual ~Unk_DllPCMenu_vtable_00003438_Poly();
 };
 
 // module DllPCMenu; vtable of 3 slots
@@ -16,8 +16,7 @@ struct Unk_DllPCMenu_vtable_00003438_Poly {
 class Unk_DllPCMenu_vtable_00003438 {
 public:
     virtual void vf0(u32 a1);  // slot 0 (parameters: lower bound from code)
-    virtual void vf1();  // slot 1
-    virtual void vf2();  // slot 2
+    virtual ~Unk_DllPCMenu_vtable_00003438();  // slots 1,2
     u32 m_4;  // +0x4, 2 fn
     Unk_DllPCMenu_vtable_00003438_Poly *m_8;  // +0x8, 2 fn, slots called 0x4
     Unk_DllPCMenu_vtable_00003438_Poly *m_c;  // +0xc, 2 fn, slots called 0x4
