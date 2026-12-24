@@ -1,4 +1,4 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated
 #ifndef INCLUDE_UNK_DLLSANGOINTRO_VTABLE_000083F4_H
 #define INCLUDE_UNK_DLLSANGOINTRO_VTABLE_000083F4_H
 
@@ -18,6 +18,18 @@ public:
     u8 unk_4[0x10];
     void * m_14;  // +0x14, 2 fn
 };
+
+void f_DllSangoIntro_00000778(void* allocation);
+// Inline for the derived destructors (the game's copy folds it in); the source that emits
+// the out-of-line D0/D2 defines UNK_DLLSANGOINTRO_83F4_DTOR_OUT_OF_LINE and writes it itself.
+#ifndef UNK_DLLSANGOINTRO_83F4_DTOR_OUT_OF_LINE
+inline Unk_DllSangoIntro_vtable_000083F4::~Unk_DllSangoIntro_vtable_000083F4() {
+    if (m_14) {
+        f_DllSangoIntro_00000778(m_14);
+        m_14 = 0;
+    }
+}
+#endif
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent
 #endif
