@@ -1,2 +1,3 @@
 # code.bin@0019F7CC: names for match.py (tools/g6/symbols.py add)
 _ZN20Unk_InterpolationKeyC1Ev = code.bin:0x001C17A4
+_ZN5field23Unk_HermiteKey_003CA35CC1Ev = code.bin:0x001C17B8
