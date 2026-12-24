@@ -11,7 +11,7 @@ struct Unk_DllField_vtable_0010704C_Poly {
     virtual void vf0();
     virtual void vf1(u32 a1, u32 a2, u32 a3);
     virtual void vf2();
-    virtual void vf3(u32 a1);
+    virtual void vf3();
 };
 
 // the object at +0x7c, only seen being deleted (g6t1214)
@@ -41,7 +41,7 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual void vf12();  // slot 12
-    virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
+    virtual bool Poll(void *src);  // slot 13: overrides Unk_DllField_UIInputListener (its slot 6)
     virtual void vf14(u32 a1, u32 a2);  // slot 14 (parameters: lower bound from code)
     u8 unk_78[0x4];
     Unk_DllField_vtable_0010704C_Owned *m_7c;  // +0x7c, 2 fn, slots called 0x4

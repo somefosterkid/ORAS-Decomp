@@ -37,7 +37,7 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
+    virtual bool Select(u32 id);  // slot 12: overrides Unk_DllSubScreenTutorial_UIInputListener (its slot 0)
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     Unk_DllSubScreenTutorial_vtable_000022B0_Poly *m_78;  // +0x78, 3 fn, slots called 0x4
     typedef s32 (Unk_DllSubScreenTutorial_vtable_000022B0::*Step)();
