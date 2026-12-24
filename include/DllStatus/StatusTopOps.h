@@ -13,7 +13,7 @@ typedef Unk_DllStatus_vtable_000113BC StatusTopObj;
 
 extern "C" void sub_DllStatus_00000190(int a, int b, int c);
 extern "C" void sub_DllStatus_000001C8(Unk_DllStatus_vtable_000113F8 *p, int v);
-extern "C" void sub_DllStatus_00000200(Unk_main_vtable_005DD480 *layout, int v);
+extern "C" void *sub_DllStatus_00000200(Unk_main_vtable_005DD480 *layout, int v);
 extern "C" void sub_DllStatus_000002B8(void);
 extern "C" int sub_DllStatus_00000330(Unk_main_vtable_005DE89C *input, int key);
 extern "C" StatusAnim *sub_DllStatus_00000348(Unk_main_vtable_005DD480 *layout);
