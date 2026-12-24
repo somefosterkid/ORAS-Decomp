@@ -32,10 +32,10 @@ public:
     u32 m_38;  // +0x38, 1 fn
     u32 m_3c;  // +0x3c, 1 fn
     u32 m_40;  // +0x40, 1 fn
-    u32 m_44[4];  // +0x44, cleared per entry (m_10d entries)
-    u32 m_54[4];  // +0x54
-    u32 m_64[4][2];  // +0x64
-    u32 m_84[4];  // +0x84
+    void *m_44[4];     // +0x44, buffers of the channels, cleared by the destructor
+    void *m_54[4];     // +0x54
+    void *m_64[4][2];  // +0x64, two per channel
+    void *m_84[4];     // +0x84
     u8 unk_94[0x10];
     u32 m_a4;  // +0xa4, 1 fn
     u32 m_a8;  // +0xa8, 1 fn

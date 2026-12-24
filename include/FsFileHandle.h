@@ -18,10 +18,25 @@ struct Unk_IFsStream {
     virtual void vf8();
 };
 
+#include "proto/sub_00146078.h"
+extern void sub_0012403C(u32 handle);
+
+// the stream handle as the file handle keeps it: tagged (bit 0 = flag), given back on destruction
+struct Unk_FsTaggedStream : Unk_SysFileStream {
+    ~Unk_FsTaggedStream() {
+        if ((m_handle & ~1u) != 0) {
+            if (m_handle & 1)
+                sub_00146078();
+            sub_0012403C(m_handle & ~1u);
+            m_handle = 0;
+        }
+    }
+};
+
 // The system handle at +4 and four words the constructor clears (a base without virtual functions,
 // built before the vtable pointers are stored).
 struct Unk_FsHandleData {
-    Unk_SysFileStream m_handle;  // +0x04
+    Unk_FsTaggedStream m_handle;  // +0x04
     u32 m_8;
     u32 m_c;
     u32 m_10;
