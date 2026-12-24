@@ -7,6 +7,17 @@ extern "C" void sub_main_00164584(f32 *pSin, f32 *pCos, f32 fidx);   // SinCosFI
 
 namespace nw { namespace math {
 
+// Two floats with the constructors of nw::math. The game negates the 0.5f it passes as translation at run time, twice
+// (0x0037BC64: vneg.f32 s2, s16; vneg.f32 s3, s16): armcc folds a literal argument or an aggregate, not a member set
+// by a constructor.
+struct Vec2 {
+    f32 x;
+    f32 y;
+
+    Vec2() {}
+    Vec2(f32 fx, f32 fy) : x(fx), y(fy) {}
+};
+
 #define NW_MATH_RAD_TO_DEG(rad) ((rad) * (180.0f / NW_MATH_PI))
 
 inline Vec3 *VEC3Cross(Vec3 *pOut, const Vec3 *p1, const Vec3 *p2)
@@ -66,6 +77,7 @@ inline Mtx34 *MTX34LookAt(Mtx34 *pOut, const Vec3 *pCamPos, f32 twistDeg, const 
         Vec3 up;
         f32 sine;
         f32 cosine;
+        const f32 fidx = NW_MATH_DEG_TO_FIDX(twistDeg);
         f32 lenXZ = FSqrt(dz * dz + dx * dx);
         f32 inv = 1.0f / FSqrt(dx * dx + dy * dy + dz * dz);
         look.x = dx * inv;
@@ -76,7 +88,7 @@ inline Mtx34 *MTX34LookAt(Mtx34 *pOut, const Vec3 *pCamPos, f32 twistDeg, const 
         right.y = 0.0f;
         right.z = -(dx * invXZ);
         VEC3Cross(&up, &look, &right);
-        sub_main_00164584(&sine, &cosine, NW_MATH_DEG_TO_FIDX(twistDeg));
+        sub_main_00164584(&sine, &cosine, fidx);
         f32 m00 = sine * up.x + cosine * right.x;
         f32 m01 = sine * up.y;
         f32 m02 = sine * up.z + cosine * right.z;
@@ -130,19 +142,19 @@ inline Mtx34 *MTX34CameraRotate(Mtx34 *pOut, const Vec3 *pCamPos, f32 rx, f32 ry
     return pOut;
 }
 
-inline Mtx34 *MTX34TextureProjectionPerspective(Mtx34 *pOut, f32 fovy, f32 aspect, f32 scaleS, f32 scaleT,
-                                                f32 translateS, f32 translateT)
+inline Mtx34 *MTX34TextureProjectionPerspective(Mtx34 *pOut, f32 fovy, f32 aspect, const Vec2 &scale,
+                                                const Vec2 &translate)
 {
     f32 sine, cosine;
     sub_main_00164584(&sine, &cosine, NW_MATH_RAD_TO_FIDX(fovy * 0.5f));
     f32 cot = 1.0f / (sine / cosine);
-    pOut->m[0][0] = cot / aspect * scaleS;
+    pOut->m[0][0] = cot / aspect * scale.x;
     pOut->m[0][1] = 0.0f;
-    pOut->m[0][2] = -translateS;
+    pOut->m[0][2] = -translate.x;
     pOut->m[0][3] = 0.0f;
     pOut->m[1][0] = 0.0f;
-    pOut->m[1][1] = cot * scaleT;
-    pOut->m[1][2] = -translateT;
+    pOut->m[1][1] = cot * scale.y;
+    pOut->m[1][2] = -translate.y;
     pOut->m[1][3] = 0.0f;
     pOut->m[2][0] = 0.0f;
     pOut->m[2][1] = 0.0f;
@@ -151,18 +163,19 @@ inline Mtx34 *MTX34TextureProjectionPerspective(Mtx34 *pOut, f32 fovy, f32 aspec
     return pOut;
 }
 
-inline Mtx34 *MTX34TextureProjectionFrustum(Mtx34 *pOut, f32 l, f32 r, f32 b, f32 t, f32 n, f32 scaleS, f32 scaleT,
-                                            f32 translateS, f32 translateT)
+inline Mtx34 *MTX34TextureProjectionFrustum(Mtx34 *pOut, f32 l, f32 r, f32 b, f32 t, f32 n, const Vec2 &scale,
+                                            const Vec2 &translate)
 {
     f32 invW = 1.0f / (r - l);
     f32 invH = 1.0f / (t - b);
-    pOut->m[0][0] = 2.0f * n * invW * scaleS;
+    f32 n2 = 2.0f * n;
+    pOut->m[0][0] = n2 * invW * scale.x;
     pOut->m[0][1] = 0.0f;
-    pOut->m[0][2] = (r + l) * invW * scaleS - translateS;
+    pOut->m[0][2] = (r + l) * invW * scale.x - translate.x;
     pOut->m[0][3] = 0.0f;
     pOut->m[1][0] = 0.0f;
-    pOut->m[1][1] = 2.0f * n * invH * scaleT;
-    pOut->m[1][2] = (t + b) * invH * scaleT - translateT;
+    pOut->m[1][1] = n2 * invH * scale.y;
+    pOut->m[1][2] = (t + b) * invH * scale.y - translate.y;
     pOut->m[1][3] = 0.0f;
     pOut->m[2][0] = 0.0f;
     pOut->m[2][1] = 0.0f;
@@ -171,19 +184,19 @@ inline Mtx34 *MTX34TextureProjectionFrustum(Mtx34 *pOut, f32 l, f32 r, f32 b, f3
     return pOut;
 }
 
-inline Mtx34 *MTX34TextureProjectionOrtho(Mtx34 *pOut, f32 l, f32 r, f32 b, f32 t, f32 scaleS, f32 scaleT,
-                                          f32 translateS, f32 translateT)
+inline Mtx34 *MTX34TextureProjectionOrtho(Mtx34 *pOut, f32 l, f32 r, f32 b, f32 t, const Vec2 &scale,
+                                          const Vec2 &translate)
 {
     f32 invH = 1.0f / (t - b);
     f32 invW = 1.0f / (r - l);
-    pOut->m[0][0] = 2.0f * invW * scaleS;
+    pOut->m[0][0] = 2.0f * invW * scale.x;
     pOut->m[0][1] = 0.0f;
     pOut->m[0][2] = 0.0f;
-    pOut->m[0][3] = translateS + scaleS * (-(r + l) * invW);
+    pOut->m[0][3] = translate.x + scale.x * (-(r + l) * invW);
     pOut->m[1][0] = 0.0f;
-    pOut->m[1][1] = 2.0f * invH * scaleT;
+    pOut->m[1][1] = 2.0f * invH * scale.y;
     pOut->m[1][2] = 0.0f;
-    pOut->m[1][3] = translateT + scaleT * (-(t + b) * invH);
+    pOut->m[1][3] = translate.y + scale.y * (-(t + b) * invH);
     pOut->m[2][0] = 0.0f;
     pOut->m[2][1] = 0.0f;
     pOut->m[2][2] = 0.0f;
