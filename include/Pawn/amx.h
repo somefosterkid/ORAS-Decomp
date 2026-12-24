@@ -154,4 +154,8 @@ inline cell amx_RaiseError(AMX* amx, int error)
     return 0;
 }
 
+// library cleanup (no extension here, only returns AMX_ERR_NONE); armlink inlined it at every call
+// (src/main/removed/AmxCleanup.cpp)
+int amx_Cleanup(AMX* amx);
+
 #endif
