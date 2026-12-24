@@ -16,6 +16,11 @@ struct Unk_main_vtable_005DF144_Poly {
 };
 
 class Unk_main_vtable_005D508C;
+// owns the validation object of the event (name guessed)
+class Unk_main_vtable_005E015C;
+struct Unk_main_vtable_005DF144_Validation {
+    Unk_main_vtable_005E015C *m_ptr;
+};
 class Unk_main_vtable_005D66D0;
 class Unk_main_vtable_005E015C;
 class Unk_main_vtable_005E1930;
@@ -99,7 +104,7 @@ public:
     u16 m_ac0;  // fieldinfer: +0xac0, 1 fn (asm)
     u8 unk_AC2[0x2];
     void * m_ac4;  // +0xac4, 1 fn
-    Unk_main_vtable_005DF144_Poly *m_ac8;  // +0xac8, 1 fn, slots called 0x10
+    Unk_main_vtable_005DF144_Validation m_ac8;  // +0xac8: netapp::validation::PokemonValidation (deleted through slot 4)
     u32 m_acc;  // fieldinfer: +0xacc, 1 fn (asm)
 };
 
