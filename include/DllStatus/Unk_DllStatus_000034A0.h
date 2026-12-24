@@ -46,6 +46,8 @@ struct Unk_DllStatus_000034A0_Data {
     u32 m_20;
     u32 m_24[4];
     u32 m_34;
+    u32 m_38;
+    u32 m_3c;
 };
 
 struct Unk_DllStatus_000034A0_Placement {
