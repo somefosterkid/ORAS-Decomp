@@ -19,3 +19,15 @@ int Unk_DllSangoZukan_vtable_00030FF8::vf13() {
     m_index = (m_index + 1) % 12;
     return 0;
 }
+
+//! DllSangoZukan:0x00011F4C sub_DllSangoZukan_00011F4C
+extern "C" s32 sub_DllSangoZukan_00011F4C(Unk_DllSangoZukan_vtable_00030FF8 *self) {
+    s32 n = 0;
+    for (s32 i = 0; i < (s32)self->m_10; i++) {
+        const Unk_DllSangoZukan_Entry20 *e = self->m_entries + i;
+        if (e->m_10 || e->m_11) {
+            n++;
+        }
+    }
+    return n;
+}
