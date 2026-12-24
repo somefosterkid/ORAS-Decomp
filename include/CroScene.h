@@ -34,18 +34,4 @@ extern "C" void sub_main_0019C030(CroScene* scene, u32 arg);
 extern "C" CroScene* sub_main_0019C1D0(void* mem);
 extern "C" CroScene* sub_main_0019C1A0(void* mem, u32 arg);
 
-inline void CroScene::AllocCros(void* heap, u32 count)
-{
-  m_cros = (u32*)CroSceneHeapAlloc(heap, count * 4);
-  m_croCount = count;
-}
-
-inline u32& CroScene::Cro(u32 i)
-{
-  if (i >= m_croCount) {
-    sub_0011F074(0, 0, 0);
-  }
-  return m_cros[i];
-}
-
 #endif

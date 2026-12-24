@@ -114,4 +114,4 @@ extern "C" void sub_main_00369D04(CroSceneOwner* owner, u32 arg)
   scene->m_cro = cro;
   sub_main_003AB610(owner, scene);
 }
-
+#include "CroSceneInline.h"
