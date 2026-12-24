@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F52C_H
 
 #include "types.h"
+#include "DllTownmap/Unk_DllTownmap_view_00005394.h"
 #include "DllTownmap/TownmapMenu.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
@@ -49,9 +50,10 @@ public:
     virtual void vf15();  // slot 15
     virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
     virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
+    Unk_DllTownmap_vtable_0000F150 *callBack() { return this; }
     void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F52C_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
-    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    Unk_DllTownmap_view_00005394_HeapOwner *m_88;  // +0x88
     u32 m_8c;  // +0x8c, 1 fn
     u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
     Unk_DllTownmap_vtable_0000F52C_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
@@ -60,7 +62,7 @@ public:
     u8 m_a0;  // +0xa0, 1 fn
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn
-    void *m_a8;  // fieldinfer: +0xa8, 2 fn (asm)
+    Unk_DllTownmap_view_00005394_HeapOwner *m_a8;  // +0xa8
     u8 m_ac;
     u8 m_ad;
     u8 unk_AE[0x2];

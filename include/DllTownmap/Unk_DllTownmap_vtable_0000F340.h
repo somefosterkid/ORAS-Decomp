@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLTOWNMAP_VTABLE_0000F340_H
 
 #include "types.h"
+#include "DllTownmap/Unk_DllTownmap_view_00005394.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F150.h"
@@ -36,7 +37,7 @@ public:
     virtual void vf0(s32 id);
 };
 struct Unk_DllTownmap_Spot {
-    u8 unk_00[4];
+    s32 m_00;
     s32 m_04;  // texture id
     u16 m_08;  // the id sub_DllTownmap_00000470 gets (g6t1281)
     u8 m_0a;  // shown: 1 = the first layout
@@ -70,9 +71,10 @@ public:
     virtual void cb3();  // slot 15
     virtual void navi2(s32 step);  // slot 16: overrides Unk_DllTownmap_vtable_0000F518 (its slot 2)
     virtual void input6();  // slot 17
+    Unk_DllTownmap_vtable_0000F150 *callBack() { return this; }
     void * m_80;  // +0x80, 2 fn
     Unk_DllTownmap_vtable_0000F340_Poly *m_84;  // +0x84, 3 fn, slots called 0x1c
-    void *m_88;  // fieldinfer: +0x88, 1 fn (asm)
+    Unk_DllTownmap_view_00005394_HeapOwner *m_88;  // +0x88
     u32 m_8c;  // +0x8c, 1 fn
     u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)
     Unk_DllTownmap_vtable_0000F340_Poly *m_94;  // +0x94, 3 fn, slots called 0x4
@@ -82,7 +84,7 @@ public:
     u8 unk_A1[0x3];
     u32 m_a4;  // +0xa4, 1 fn
     u8 unk_A8[0x8];
-    void *m_b0;  // fieldinfer: +0xb0, 1 fn (asm)
+    Unk_DllTownmap_view_00005394_HeapOwner *m_b0;  // +0xb0
     u8 m_b4;  // +0xb4, 2 fn
     u8 m_b5;  // +0xb5, 2 fn
     u8 unk_B6[0x2];

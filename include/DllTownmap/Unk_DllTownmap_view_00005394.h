@@ -23,7 +23,7 @@ struct Unk_DllTownmap_view_00005394_Param {
     s32 m_18;
     f32 m_1C;
     u32 unk_20[9];
-    u32 *m_44;
+    void *m_44;  // the view's CallBack part
     u32 unk_48;
     u32 m_4C;
     void *m_50;
