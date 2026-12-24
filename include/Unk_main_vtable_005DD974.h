@@ -47,6 +47,8 @@ public:
     virtual void vf3_();  // slot 3 (typeinfer: vtable of 5 slots in the binary)
     virtual void vf4_();  // slot 4 (typeinfer: vtable of 5 slots in the binary)
 
+    static void operator delete(void*) {}  // empty: slot 1 only runs the destructor body
+
     u8 m_unk4[0x48 - 4];
     u32 m_48;
     u32 m_4c;  // +0x4c, classgrow: game access sites

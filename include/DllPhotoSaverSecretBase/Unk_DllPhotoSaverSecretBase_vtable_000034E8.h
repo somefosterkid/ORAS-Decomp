@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-void f_DllPhotoSaverSecretBase_00000200(void* allocation);
+extern "C" s32 sub_DllPhotoSaverSecretBase_00000200(void* allocation);
 
 
 // module DllPhotoSaverSecretBase; vtable of 6 slots
@@ -12,11 +12,12 @@ void f_DllPhotoSaverSecretBase_00000200(void* allocation);
 class Unk_DllPhotoSaverSecretBase_vtable_000034E8 {
 public:
     Unk_DllPhotoSaverSecretBase_vtable_000034E8();  // ctor DllPhotoSaverSecretBase:000008C4 DllPhotoSaverSecretBase:00000914 DllPhotoSaverSecretBase:0000181C DllPhotoSaverSecretBase:0000186C
-#ifndef UNK_DLLPHOTOSAVERSECRETBASE_34E8_DTOR_OUT_OF_LINE
-    // inline in the subclass destructor (DllPhotoSaverSecretBase:0000181C); own D0/D2 from the src file
+    // inline so that a subclass destructor takes it in; the file that emits the out-of-line D0/D2 defines
+    // UNK_DLLPHOTOSAVER_34E8_DTOR_OUT_OF_LINE and writes it itself.
+#ifndef UNK_DLLPHOTOSAVER_34E8_DTOR_OUT_OF_LINE
     virtual ~Unk_DllPhotoSaverSecretBase_vtable_000034E8() {
         if (m_14) {
-            f_DllPhotoSaverSecretBase_00000200(m_14);
+            sub_DllPhotoSaverSecretBase_00000200(m_14);
             m_14 = 0;
         }
     }
@@ -30,8 +31,8 @@ public:
     u32 m_4;  // step counter of the state machine
     u8 unk_8[0xc];
     void * m_14;  // +0x14, 2 fn
-    u8 unk_18[0x4];
-    void * m_1c;  // +0x1c, 1 fn (subclass)
+    u32 m_18;
+    void * m_1c;  // +0x1c
 };
 
 // 32-bit layout: at least 0x18 bytes (highest member seen); allocation sites disagree or are absent

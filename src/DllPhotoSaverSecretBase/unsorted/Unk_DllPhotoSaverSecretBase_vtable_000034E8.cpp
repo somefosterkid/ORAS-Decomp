@@ -1,8 +1,9 @@
 #include "types.h"
-#define UNK_DLLPHOTOSAVERSECRETBASE_34E8_DTOR_OUT_OF_LINE
+#define UNK_DLLPHOTOSAVER_34E8_DTOR_OUT_OF_LINE
 #include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_000034E8.h"
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
+void f_DllPhotoSaverSecretBase_00000200(void* allocation);
 
 // the destructor frees the allocation at +0x14, as Unk_DllBattle_vtable_000E623C's does
 

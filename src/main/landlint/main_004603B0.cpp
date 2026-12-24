@@ -11,7 +11,7 @@ extern "C" s32 sub_0016035C(...);
 
 
 extern "C" void sub_main_004603B0(Unk_main_vtable_005E0A1C *arg0) {
-    u8 *temp_r5;
+    nn::os::CriticalSection *temp_r5;
 
     temp_r5 = &arg0->m_304;
     sub_main_00160294(temp_r5);

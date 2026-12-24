@@ -17,7 +17,21 @@ struct Unk_SBModelSystem;
 class Unk_DllUSSecretBase_vtable_00012344 {
 public:
     Unk_DllUSSecretBase_vtable_00012344();  // ctor DllUSSecretBase:000083EC
+    // a subclass destructor that takes the base's body in defines UNK_DLLUSSB_12344_DTOR_INLINE
+#ifdef UNK_DLLUSSB_12344_DTOR_INLINE
+    virtual ~Unk_DllUSSecretBase_vtable_00012344() {
+        Clear();
+    }
+    __forceinline void Clear() {
+        m_8 = 0;
+        m_4c = 0;
+        m_44 = 0;
+        m_48 = 0;
+        m_50 = 0;
+    }
+#else
     virtual ~Unk_DllUSSecretBase_vtable_00012344();  // slots 0,1
+#endif
     virtual void vf2(const Vec3 *a1);  // slot 2 (parameters: lower bound from code)
     virtual void vf3(u32 a1);  // slot 3 (parameters: lower bound from code)
     virtual void vf4();  // slot 4
