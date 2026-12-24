@@ -1,0 +1,250 @@
+#ifndef UNK_DLLBATTLE_SETUP4ABE0_H
+#define UNK_DLLBATTLE_SETUP4ABE0_H
+#include "types.h"
+class Unk_main_Heap;
+class Unk_main_vtable_005DD6F8;
+struct Unk_4ABE0_Vec3 {
+    f32 x, y, z;
+    Unk_4ABE0_Vec3() {}
+    Unk_4ABE0_Vec3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+};
+struct Unk_4ABE0_Info {
+    u8 m_0;
+    u8 m_1;
+    u8 m_2;
+    u8 m_3;
+    u8 m_4;
+    u8 m_5;
+    u8 m_6;
+    u8 m_7;
+    u32 m_8;
+};
+struct Unk_4ABE0_Setup {
+    u8 m_0;
+    u8 m_1;
+    u8 m_2;
+    u8 m_3;
+    Unk_4ABE0_Info m_4;
+};
+struct Unk_4ABE0_Pair {
+    u32 m_0;
+    u32 m_4;
+};
+struct Unk_4ABE0_Arc {
+    u32 m_0;
+};
+struct Unk_4ABE0_Model {
+    u8 unk_0[0x4c];
+};
+struct Unk_4ABE0_Tbl {
+    u8 unk_0[0x5a4];
+    u8 m_5a4[1];
+};
+struct Unk_4ABE0_Fade {
+    u8 unk_0[0x10];
+};
+struct Unk_4ABE0_Cfg {
+    u8 unk_0[0x18];
+    u32 m_18;
+};
+struct Unk_4ABE0_Sys {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void vf12();
+    virtual u32 vf13();
+};
+struct Unk_4ABE0_Heap {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6();
+    virtual u32 vf7();
+};
+struct Unk_4ABE0_Rec {
+    u8 m_0;
+    u32 m_4;
+    u32 m_8;
+    u8 m_c;
+    u32 m_10;
+    u32 m_14;
+    Unk_4ABE0_Heap *m_18;
+    u32 m_1c;
+    void *m_20;
+    u32 m_24;
+    Unk_4ABE0_Rec(u8 kind) : m_0(kind), m_4(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_24(0) {}
+};
+struct Unk_4ABE0_NodeData {
+    u8 unk_0[0x20];
+    void *m_20;
+    u8 unk_24[0x8];
+    void *m_2c;
+};
+struct Unk_4ABE0_Node {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(f32 a, f32 b, f32 c);
+    virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8();
+    virtual void vf9(); virtual void vf10();
+    virtual void vf11(f32 a, f32 b, f32 c);
+    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
+    virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
+    virtual void vf24(f32 a);
+    virtual void vf25(); virtual void vf26(); virtual void vf27(); virtual void vf28();
+    virtual void vf29(); virtual void vf30(); virtual void vf31();
+    virtual void vf32(int a);
+    u8 unk_4[0xb4];
+    Unk_4ABE0_NodeData *m_b8;
+    u8 unk_bc[0xc];
+    s32 m_c8;
+    u8 unk_cc[0x28];
+    void *m_f4;
+    u8 unk_f8[0x40];
+    u8 m_138;
+};
+struct Unk_4ABE0_Actor {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
+    virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
+    virtual void vf24(); virtual void vf25(); virtual void vf26(); virtual void vf27();
+    virtual void vf28(); virtual void vf29(); virtual void vf30(); virtual void vf31();
+    virtual void vf32(); virtual void vf33(); virtual void vf34(); virtual void vf35();
+    virtual void vf36(); virtual void vf37(); virtual void vf38(); virtual void vf39();
+    virtual void vf40(); virtual void vf41(); virtual void vf42(); virtual void vf43();
+    virtual void vf44(); virtual void vf45(); virtual void vf46(); virtual void vf47();
+    virtual void vf48(); virtual void vf49(); virtual void vf50(); virtual void vf51();
+    virtual void vf52(); virtual void vf53(); virtual void vf54(); virtual void vf55();
+    virtual void vf56(); virtual void vf57(); virtual void vf58();
+    virtual void vf59(u32 a);
+    virtual void vf60(); virtual void vf61(); virtual void vf62(); virtual void vf63();
+    virtual void vf64(); virtual void vf65(); virtual void vf66(); virtual void vf67();
+    virtual void vf68(int a, int b);
+    u8 unk_4[0xf4];
+    u32 m_f8;
+    u8 unk_fc[0x60];
+    u32 m_15c;
+    u8 unk_160[0x4];
+    void *m_164;
+    u8 unk_168[0xc];
+    s32 m_174;
+};
+struct Unk_4ABE0_BackGround {
+    u8 unk_0[0xac];
+    u8 m_ac;
+    u8 unk_ad[0x3];
+    Unk_4ABE0_Vec3 m_b0;
+    Unk_4ABE0_Vec3 m_bc;
+    u8 unk_c8[0x79];
+    u8 m_141;
+};
+struct Unk_DllBattle_Setup4ABE0 {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
+    virtual u32 vf16(u8 a);
+    virtual void vf17(); virtual void vf18(); virtual void vf19(); virtual void vf20();
+    virtual void vf21(); virtual void vf22(); virtual void vf23(); virtual void vf24();
+    virtual u32 vf25();
+    virtual void vf26(); virtual void vf27(); virtual void vf28(); virtual void vf29();
+    virtual void vf30(); virtual void vf31(); virtual void vf32(); virtual void vf33();
+    virtual void vf34(); virtual void vf35(); virtual void vf36(); virtual void vf37();
+    virtual void vf38(); virtual void vf39(); virtual void vf40(); virtual void vf41();
+    virtual void vf42(); virtual void vf43(); virtual void vf44(); virtual void vf45();
+    virtual void vf46();
+    virtual int vf47();
+    virtual void vf48(); virtual void vf49(); virtual void vf50(); virtual void vf51();
+    virtual void vf52(); virtual void vf53(); virtual void vf54(); virtual void vf55();
+    virtual void vf56(); virtual void vf57(); virtual void vf58(); virtual void vf59();
+    virtual void vf60(); virtual void vf61(); virtual void vf62(); virtual void vf63();
+    virtual void vf64(); virtual void vf65(); virtual void vf66(); virtual void vf67();
+    virtual void vf68(); virtual void vf69(); virtual void vf70(); virtual void vf71();
+    virtual void vf72();
+    virtual Unk_4ABE0_Setup *vf73();
+    virtual void vf74(); virtual void vf75(); virtual void vf76();
+    virtual void vf77();
+    virtual void vf78(u8 i, Unk_4ABE0_Info *a, Unk_4ABE0_Vec3 *b);
+    virtual void vf79(); virtual void vf80();
+    virtual int vf81();
+    virtual void vf82(); virtual void vf83(); virtual void vf84(); virtual void vf85();
+    virtual void vf86(); virtual void vf87(); virtual void vf88(); virtual void vf89();
+    virtual int vf90();
+    virtual void vf91();
+    virtual int vf92();
+    u8 unk_4[0x18];
+    Unk_4ABE0_Heap *m_1c;
+    Unk_main_Heap *m_20;
+    u8 unk_24[0x4];
+    Unk_4ABE0_Sys *m_28;
+    u8 unk_2c[0x3c];
+    Unk_4ABE0_Pair m_68;
+    u8 unk_70[0x1c];
+    Unk_4ABE0_Cfg *m_8c;
+    u8 unk_90[0x20];
+    u32 m_b0[6];
+    u8 unk_c8[0x4];
+    void *m_cc;
+    Unk_main_vtable_005DD6F8 *m_d0;
+    void *m_d4;
+    void *m_d8;
+    void *m_dc;
+    void *m_e0;
+    void *m_e4;
+    void *m_e8;
+    u8 unk_ec[0x14];
+    Unk_4ABE0_Actor *m_100[6];
+    void *m_118;
+    void *m_11c;
+    void *m_120;
+    void *m_124;
+    Unk_4ABE0_BackGround *m_128;
+    u8 m_12c;
+    u8 unk_12d[0x3];
+    void *m_130;
+    Unk_4ABE0_Arc m_134;
+    Unk_4ABE0_Model *m_138;
+    Unk_4ABE0_Model *m_13c;
+    Unk_4ABE0_Model *m_140;
+    Unk_4ABE0_Model *m_144;
+    Unk_4ABE0_Model *m_148;
+    Unk_4ABE0_Model *m_14c;
+    Unk_4ABE0_Model *m_150;
+    u8 unk_154[0x18];
+    Unk_4ABE0_Model *m_16c;
+    Unk_4ABE0_Model *m_170;
+    Unk_4ABE0_Node *m_174[2];
+    Unk_4ABE0_Node *m_17c[2];
+    Unk_4ABE0_Model *m_184;
+    Unk_4ABE0_Node *m_188;
+    Unk_4ABE0_Node *m_18c;
+    u8 unk_190[0x5c];
+    void *m_1ec;
+    u8 unk_1f0[0x4];
+    u32 m_1f4;
+    u8 unk_1f8[0x5c];
+    Unk_4ABE0_Model *m_254;
+    Unk_4ABE0_Node *m_258[2];
+    u8 unk_260[0x68];
+    s32 m_2c8;
+    u8 unk_2cc[0x1c0];
+    Unk_4ABE0_Node *m_48c;
+    u8 m_490;
+    u8 unk_491[0x227];
+    s32 m_6b8;
+    u8 unk_6bc[0x4];
+    u32 m_6c0;
+    u8 unk_6c4[0x184];
+    Unk_4ABE0_Arc m_848;
+    u8 unk_84c[0x4];
+    Unk_4ABE0_Tbl *m_850;
+    Unk_4ABE0_Tbl *m_854;
+    u8 *m_858;
+    u8 unk_85c[0xed];
+    u8 m_949;
+    u8 unk_94a[0x126];
+    Unk_4ABE0_Fade m_a70;
+    Unk_4ABE0_Fade m_a80;
+    Unk_4ABE0_Fade m_a90;
+};
+#endif
