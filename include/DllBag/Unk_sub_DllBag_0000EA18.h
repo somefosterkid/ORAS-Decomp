@@ -27,10 +27,13 @@ struct Unk_sub_DllBag_0000EA18_Flag {
     u8 unk_1[0x2b];
     void *m_2c;
 };
-struct Unk_sub_DllBag_0000EA18_Env {
+// the first four words of the state: DllBag:0000EA18 passes exactly these by value
+struct Unk_sub_DllBag_0000EA18_EnvHead {
     Unk_sub_DllBag_0000EA18_Flag *m_0;
     u8 unk_4[0x8];
     void *m_c;
+};
+struct Unk_sub_DllBag_0000EA18_Env : Unk_sub_DllBag_0000EA18_EnvHead {
     u8 unk_10[0x2c];
     s32 m_3c;
     s32 m_40;
