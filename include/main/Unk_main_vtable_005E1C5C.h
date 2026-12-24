@@ -68,11 +68,11 @@ extern "C" void sub_main_004A2018(Unk_main_vtable_005E1C5C *self, Unk_main_vtabl
                                   const Unk_main_DressUpColor *color2, s16 kind, s16 group);
 extern "C" void sub_main_004A0DA8(Unk_main_vtable_005E1C5C *self);
 extern "C" void sub_main_004A34DC(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2);
-extern "C" s32 sub_main_004A3F14(Unk_main_vtable_005E1C5C *self);
-extern "C" s32 sub_main_004A4560(Unk_main_vtable_005E1C5C *self);
-extern "C" s32 sub_main_004A4AE0(Unk_main_vtable_005E1C5C *self);
-extern "C" s32 sub_main_004A4188(Unk_main_vtable_005E1C5C *self);
-extern "C" s32 sub_main_004A123C(Unk_main_vtable_005E1C5C *self);
-extern "C" s32 sub_main_004A1B80(Unk_main_vtable_005E1C5C *self);
+extern "C" s32 sub_main_004A3F14(Unk_main_vtable_005E1C5C *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_004A4560(Unk_main_vtable_005E1C5C *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_004A4AE0(Unk_main_vtable_005E1C5C *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_004A4188(Unk_main_vtable_005E1C5C *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_004A123C(Unk_main_vtable_005E1C5C *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_004A1B80(Unk_main_vtable_005E1C5C *self, Unk_main_005E1C5C_Command *cmd);
 
 #endif

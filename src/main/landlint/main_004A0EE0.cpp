@@ -13,25 +13,25 @@ extern "C" void sub_main_004A0DA8(Unk_main_vtable_005E1C5C *self) {
         Unk_main_005E1C5C_Command *cmd = &self->m_145C[self->m_1F5C];
         switch (cmd->m_0) {
         case 1:
-            done = sub_main_004A3F14(self);
+            done = sub_main_004A3F14(self, cmd);
             break;
         case 2:
             done = 1;
             break;
         case 3:
-            done = sub_main_004A4560(self);
+            done = sub_main_004A4560(self, cmd);
             break;
         case 4:
-            done = sub_main_004A4AE0(self);
+            done = sub_main_004A4AE0(self, cmd);
             break;
         case 5:
-            done = sub_main_004A4188(self);
+            done = sub_main_004A4188(self, cmd);
             break;
         case 6:
-            done = sub_main_004A123C(self);
+            done = sub_main_004A123C(self, cmd);
             break;
         case 7:
-            done = sub_main_004A1B80(self);
+            done = sub_main_004A1B80(self, cmd);
             break;
         }
         if (done == 0) {

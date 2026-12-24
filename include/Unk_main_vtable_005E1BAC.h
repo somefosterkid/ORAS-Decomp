@@ -76,9 +76,9 @@ typedef char Unk_main_vtable_005E1BAC_size_check[(sizeof(Unk_main_vtable_005E1BA
 class Unk_main_vtable_005E1930;
 extern "C" void sub_main_0049ABA8(Unk_main_vtable_005E1BAC *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 part, s32 kind);
 extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2, s32 id, s32 a4, s32 part, s32 kind, s16 slotNo);
-extern "C" s32 sub_main_0049D034(Unk_main_vtable_005E1BAC *self);
-extern "C" s32 sub_main_0049D4AC(Unk_main_vtable_005E1BAC *self);
-extern "C" s32 sub_main_0049DA2C(Unk_main_vtable_005E1BAC *self);
-extern "C" s32 sub_main_0049A658(Unk_main_vtable_005E1BAC *self);
-extern "C" s32 sub_main_0049ADEC(Unk_main_vtable_005E1BAC *self);
+extern "C" s32 sub_main_0049D034(Unk_main_vtable_005E1BAC *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_0049D4AC(Unk_main_vtable_005E1BAC *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_0049DA2C(Unk_main_vtable_005E1BAC *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_0049A658(Unk_main_vtable_005E1BAC *self, Unk_main_005E1C5C_Command *cmd);
+extern "C" s32 sub_main_0049ADEC(Unk_main_vtable_005E1BAC *self, Unk_main_005E1C5C_Command *cmd);
 #endif

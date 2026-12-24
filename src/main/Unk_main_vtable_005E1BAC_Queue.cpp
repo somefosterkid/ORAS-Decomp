@@ -14,22 +14,22 @@ extern "C" void sub_main_0049A1DC(Unk_main_vtable_005E1BAC *self) {
         Unk_main_005E1C5C_Command *cmd = &self->m_12F0[self->m_1DF0];
         switch (cmd->m_0) {
         case 1:
-            done = sub_main_0049D034(self);
+            done = sub_main_0049D034(self, cmd);
             break;
         case 2:
             done = 1;
             break;
         case 3:
-            done = sub_main_0049D4AC(self);
+            done = sub_main_0049D4AC(self, cmd);
             break;
         case 4:
-            done = sub_main_0049DA2C(self);
+            done = sub_main_0049DA2C(self, cmd);
             break;
         case 5:
-            done = sub_main_0049A658(self);
+            done = sub_main_0049A658(self, cmd);
             break;
         case 6:
-            done = sub_main_0049ADEC(self);
+            done = sub_main_0049ADEC(self, cmd);
             break;
         }
         if (done == 0) {
