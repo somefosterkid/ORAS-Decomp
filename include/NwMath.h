@@ -440,10 +440,10 @@ inline Mtx34 *MTX34InverseRigid(Mtx34 *pOut, const Mtx34 *m)
     Mtx33f r;
     sub_00196048(&r, m);
     MTX33TransposeSelf(&r);
-    Vec3 t;
-    t = Vec3Init(-r.m[0][0] * m->m[0][3] - r.m[0][1] * m->m[1][3] - r.m[0][2] * m->m[2][3],
-                 -r.m[1][0] * m->m[0][3] - r.m[1][1] * m->m[1][3] - r.m[1][2] * m->m[2][3],
-                 -r.m[2][0] * m->m[0][3] - r.m[2][1] * m->m[1][3] - r.m[2][2] * m->m[2][3]);
+    // built in place by the out-of-line constructor (0x0048F660: one vstmia, then every matrix word is read again)
+    Vec3Init t(-r.m[0][0] * m->m[0][3] - r.m[0][1] * m->m[1][3] - r.m[0][2] * m->m[2][3],
+               -r.m[1][0] * m->m[0][3] - r.m[1][1] * m->m[1][3] - r.m[1][2] * m->m[2][3],
+               -r.m[2][0] * m->m[0][3] - r.m[2][1] * m->m[1][3] - r.m[2][2] * m->m[2][3]);
     pOut->m[0][0] = r.m[0][0];
     pOut->m[0][1] = r.m[0][1];
     pOut->m[0][2] = r.m[0][2];
