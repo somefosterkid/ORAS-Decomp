@@ -221,10 +221,13 @@ public:
             *slot = value;
         }
     }
-    // empty the array: destroy each element (for a plain element type only the counting loop stays), keep the storage
+    // empty the array: destroy each element, keep the storage. The walk reaches the element through m_Elements: with an
+    // element type that has an empty destructor armcc then leaves the game's counting loop unrolled by two
+    // (code.bin 0x00540CB8 word for word, 0x00384534)
     void Clear() {
-        for (T *it = m_Elements; it < m_End; ++it) {
-            it->~T();
+        T *end = m_End;
+        for (T *it = m_Elements; it < end; ++it) {
+            m_Elements[it - m_Elements].~T();
         }
         m_End = m_Elements;
     }
