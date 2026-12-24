@@ -1,6 +1,7 @@
 #ifndef UNK_MAIN_VTABLE_005DCC80_H
 #define UNK_MAIN_VTABLE_005DCC80_H
 #include "types.h"
+#include "Unk_main_vtable_005DCC40.h"
 
 // Guessed layout: only the offsets are the game's.
 struct Unk_main_vtable_005DCC80_Target;
@@ -54,16 +55,10 @@ struct Unk_main_TouchBarItem {
 };
 
 // the part before +0x74 (primary vptr and members)
-struct Unk_main_vtable_005DCC80_Head {
-    virtual ~Unk_main_vtable_005DCC80_Head();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual bool vf7();  // true while it is busy
+// vf0..vf4, the destructor (slots 5, 6) and vf7 (true while it is busy) are UIResponder's
+struct Unk_main_vtable_005DCC80_Head : public Unk_main_vtable_005DCC40 {
     virtual void vf8();
-    virtual void vf9();
+    virtual void vf5();  // slot 9 (0x0033D1A4, named vf5 in the match tables)
     virtual void vf10(u32 id);
     // slot 11: sets up the bar (sub_main_0033D1C4 passes three entries and one info record)
     virtual void vf11(void *a1, void *a2, s32 a3, const Unk_main_Entry5 *entries, s32 entryNum,
@@ -71,11 +66,7 @@ struct Unk_main_vtable_005DCC80_Head {
     virtual void vf12();  // slot 12 (typeinfer: vtable of 15 slots in the binary)
     virtual void vf13();  // slot 13 (typeinfer: vtable of 15 slots in the binary)
     virtual void vf14();  // slot 14 (typeinfer: vtable of 15 slots in the binary)
-    u8 unk_4[0xc];
-    void *m_10;  // fieldinfer: +0x10, 4 fn (asm)
-    u8 unk_14[0x19];
-    u8 m_2d;  // +0x2d, classgrow: game access sites
-    u8 unk_2E[0x2a];
+    u8 unk_32[0x26];
     u32 m_param58;
     Unk_main_vtable_005DCC80_Target* m_target5C;
     u8 unk_60[0x5];
@@ -83,7 +74,6 @@ struct Unk_main_vtable_005DCC80_Head {
     u8 m_66;  // fieldinfer: +0x66, 1 fn (asm)
     u8 m_67;  // fieldinfer: +0x67, 1 fn (asm)
     u8 unk_68[0xc];
-    virtual void vf15();
 };
 
 // app::ui::UITouchBarView: 0x84 bytes
