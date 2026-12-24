@@ -126,6 +126,7 @@ struct Unk_DllBattle_SlotTable;
 class Unk_main_Heap;
 class Unk_DllBattle_Actor;
 struct BtlEffectMgr;
+struct BtlTaskMgr;  // DllBattle/BtlSendOutTask.h
 class Unk_main_0037858C;
 class Unk_main_vtable_005DDC80;
 class Unk_main_vtable_005E1318;
@@ -919,7 +920,7 @@ public:
     Unk_DllBattle_Gfx *field_188;  // slots called through it: 0x4,0xc4 | +0x188, a guess: a pointer, from 3 functions
     Unk_DllBattle_Gfx *field_18C;  // slots called through it: 0x4,0xc4 | +0x18c, a guess: a pointer, from 3 functions
     Unk_DllBattle_Sub190 *m_190;  // +0x190, a guess: a pointer, from 5 functions
-    void *field_194;  // +0x194, a guess: a pointer, from 3 functions
+    BtlTaskMgr *field_194;  // +0x194: the running tasks (DllBattle/BtlSendOutTask.h)
     Unk_DllBattle_flow_00033140_A0 *field_198;
     Unk_DllBattle_VoiceStep *field_19C;  // +0x19c, a guess: a pointer, from 4 functions
     BtlEffectRes *field_1A0;  // +0x1a0, a guess: from 1 function
@@ -1094,7 +1095,9 @@ public:
     u8 m_838;  // +0x838
     u8 m_839;  // +0x839: width from 1 function(s)
     u8 field_83A;  // +0x83a, a guess: from 1 function
-    u8 unk_83B[0x9];  // +0x83b: nothing seen to use it
+    u8 unk_83B[0x1];
+    s32 m_83c;  // +0x83c: a countdown, random 20..29 (sub_DllBattle_000805FC)
+    u8 unk_840[0x4];
     u32 field_844;  // +0x844, a guess: from 1 function
     u32 m_848;  // +0x848: nothing seen to use it
     u32 field_84C;  // +0x84c, a guess: from 1 function

@@ -43,12 +43,8 @@ public:
     u8 unk_1BD[0x3];
     u32 m_1C0;  // 1 fn
     u8 unk_1C4[0x20];
-    f32 m_1E4;  // 1 fn
-    f32 m_1E8;  // 1 fn
-    f32 m_1EC;  // 1 fn
-    f32 m_1F0;  // 1 fn
-    f32 m_1F4;  // 1 fn
-    f32 m_1F8;  // 1 fn
+    Vec3 m_1E4;  // +0x1e4: the place (copied whole, sub_DllBattle_0008CA0C)
+    Vec3 m_1F0;  // +0x1f0: the scale, x kept positive (sub_DllBattle_0007C0D8)
     f32 m_1FC;  // 1 fn
     u8 m_200;  // 1 fn
     u8 m_201;  // 1 fn
