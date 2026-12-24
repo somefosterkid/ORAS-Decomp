@@ -1,2 +1,3 @@
 # DllContest: names for match.py (tools/g6/symbols.py add)
+_ZN29Unk_DllBattle_vtable_000E5474C2Ev = DllContest:0x000001B8
 _ZTV29Unk_DllContestVtable_00014F34 = DllContest:0x00014F2C
