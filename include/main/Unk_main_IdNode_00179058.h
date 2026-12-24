@@ -28,7 +28,7 @@ public:
     virtual void vf20() = 0;
     virtual Unk_main_IdNode_00179058 *vf21() = 0;
     virtual void vf22(u32 key) = 0;
-    void SetId(u16 id) { m_id20 = id; }
+    void SetId(u16 id);   // body in src/main/removed/IdNodeSetId.cpp (armlink inlined it)
     u8 unk_4[0x1C];
     u16 m_id20;
 };
