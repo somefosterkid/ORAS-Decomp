@@ -12,8 +12,21 @@ struct Unk_PorocCase_Demo : Unk_SeqDemo_Screen<Unk_PorocCase_Config> {
     u8 m_b0;
 };
 
+// a (kind, value) pair naming one place of the case
+struct Unk_PorocCase_Place {
+    s32 m_kind;
+    s32 m_value;
+};
+// where the cursor stands (the object DllPorocCase:00008F68 reads; its other members are not known)
+struct Unk_PorocCase_Cursor {
+    u8 unk_0[0xd0];
+    s32 m_kind;   // +0xd0
+    s32 m_value;  // +0xd4
+};
+
 struct Unk_PorocCase_HandlerTable {
-    u32 m_0[15];
+    u32 m_0[3];
+    Unk_PorocCase_Place m_place[6];
     void (Unk_PorocCase_Demo::*m_handler[10])();
 };
 extern "C" const Unk_PorocCase_HandlerTable data_DllPorocCase_0000F000;
