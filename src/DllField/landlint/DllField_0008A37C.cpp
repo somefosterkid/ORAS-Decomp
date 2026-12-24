@@ -12,22 +12,22 @@ extern "C" void sub_DllField_0008A37C(Unk_DllField_vtable_0010B094 *param_1,unde
 {
   undefined2 uVar1;
   
-  param_1->unk_20[0xf9] = (byte)param_2;
+  param_1->m_119 = (byte)param_2;
   if (param_3 == 0) {
-    sub_DllField_0006D1EC(param_1,*(void **)(param_1->unk_20 + 0x50),0xa5,param_2);
+    sub_DllField_0006D1EC(param_1,param_1->m_70,0xa5,param_2);
     uVar1 = 0;
-    param_1->unk_20[0xfa] = 0;
+    param_1->m_11a = 0;
   
-  *(undefined2 *)(param_1->unk_20 + 0xfc) = uVar1;
+  param_1->m_11c = uVar1;
   return;
 } else {
-    if (param_1->unk_20[0xfa] != 0) {
+    if (param_1->m_11a != 0) {
       return;
     }
     uVar1 = 2;
-    param_1->unk_20[0xfa] = 1;
+    param_1->m_11a = 1;
   
-  *(undefined2 *)(param_1->unk_20 + 0xfc) = uVar1;
+  param_1->m_11c = uVar1;
   return;
 }}
 
