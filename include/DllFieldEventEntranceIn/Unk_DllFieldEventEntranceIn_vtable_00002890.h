@@ -19,11 +19,6 @@ public:
     virtual void vf5();  // slot 5
     virtual void vf6();  // slot 6
     virtual void vf7();  // slot 7
-    u8 unk_41[0x13];
-    u32 m_54;  // +0x54, 1 fn
-    Unk_DllField_Cell_00033430 m_58;  // +0x58
-    Unk_DllField_Cell_00033430 m_5c;  // +0x5c
-    u8 m_60;  // +0x60, 1 fn
 };
 
 // 32-bit layout: at least 0x61 bytes (highest member seen); allocation sites disagree or are absent
