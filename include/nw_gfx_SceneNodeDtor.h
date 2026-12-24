@@ -60,11 +60,7 @@ __forceinline bool DetachChild(SceneNode *parent, SceneNode *child) {
     SceneNode **kept = std::remove(parent->m_Children.m_Array.m_Elements, parent->m_Children.m_Array.m_End, child);
     SceneNode **end = parent->m_Children.m_Array.m_End;
     parent->m_Children.m_Array.m_End = kept;
-    if (end != kept) {
-        return true;
-    } else {
-        return false;
-    }
+    return end != kept ? true : false;
 }
 __forceinline SceneNode::~SceneNode() {
     if (m_Parent != 0) {
@@ -144,6 +140,49 @@ public:
     void *m_Handle26C;               // +0x26c
     u8 m_Pad270[0x298 - 0x270];
     bool m_IsResourceOwner;          // +0x298
+};
+
+// nw::gfx::ParticleSet (vtable 0x005DB498): per-emitter work memory in two arrays (names are ours)
+struct ParticleSetWorkA {
+    ~ParticleSetWorkA() {}
+    bool m_IsAllocated;   // +0x00
+    void *m_Memory;       // +0x04
+    u8 m_Pad08[0x18 - 0x08];
+};
+struct ParticleSetWorkB {
+    ~ParticleSetWorkB() {}
+    bool m_IsAllocated;   // +0x00
+    void *m_Memory;       // +0x04
+    u8 m_Pad08[0x1c - 0x08];
+};
+
+} }
+
+namespace nw { namespace ut {
+// these two arrays destroy their elements one by one before the storage goes back
+template <> __forceinline AllocMoveArray<nw::gfx::ParticleSetWorkA>::~AllocMoveArray() {
+    Clear();
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+template <> __forceinline AllocMoveArray<nw::gfx::ParticleSetWorkB>::~AllocMoveArray() {
+    Clear();
+    if (m_Allocator != 0 && m_Elements != 0) {
+        m_Allocator->Free(m_Elements);
+    }
+}
+} }
+
+namespace nw { namespace gfx {
+
+class ParticleSet : public SceneNode {
+public:
+    virtual ~ParticleSet();
+    GfxObject *m_Object4C;                               // +0x4c
+    u8 m_Pad50[0x54 - 0x50];
+    nw::ut::AllocMoveArray<ParticleSetWorkA> m_WorkA;    // +0x54
+    nw::ut::AllocMoveArray<ParticleSetWorkB> m_WorkB;    // +0x64
 };
 
 } }
