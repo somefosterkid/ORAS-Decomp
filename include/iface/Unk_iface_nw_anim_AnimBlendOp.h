@@ -7,14 +7,26 @@
 
 #include "types.h"
 
+// g6t3417: edited by hand. The two bytes are set by each derived constructor before its vtable (code.bin 0x0031B448
+// builds all twelve); the slot parameters are the ones nw::gfx::AnimBlendOperation had (now a name of this class).
 class Unk_iface_nw_anim_AnimBlendOp {
 public:
     virtual ~Unk_iface_nw_anim_AnimBlendOp() {}  // slots 0,1
-    virtual void vf2(u32 a1, u32 a2, u32 a3);  // slot 2
-    virtual void vf3();  // slot 3
-    virtual void vf4(u32 a1, u32 a2) = 0;  // slot 4
-    virtual void vf5(u32 a1, u32 a2) = 0;  // slot 5
-    virtual void vf6(u32 a1, u32 a2) = 0;  // slot 6
+    virtual bool Blend(void *target, void *context, const void *source, const void *weight);  // slot 2 (weight: f32 or Vec3)
+    virtual bool PostBlend(void *target, void *context);  // slot 3
+    virtual void vf4() = 0;  // slot 4
+    virtual void SetValue(void *target, const void *source) = 0;  // slot 5
+    virtual void SetOriginalValue(void *target, const void *value) = 0;  // slot 6
+
+    bool m_4;             // +0x04: false only for the integer and texture operations (which cannot be weighted)
+    bool m_HasPostBlend;  // +0x05: true for the transform operations
+
+protected:
+    Unk_iface_nw_anim_AnimBlendOp(bool a1, bool hasPostBlend) : m_4(a1), m_HasPostBlend(hasPostBlend) {}
 };
+
+namespace nw { namespace gfx {
+typedef ::Unk_iface_nw_anim_AnimBlendOp AnimBlendOperation;
+} }
 
 #endif

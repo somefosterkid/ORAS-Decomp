@@ -4,12 +4,12 @@
 
 #include "types.h"
 #include "iface/Unk_iface_nw_gfx_GfxObject.h"
+#include "iface/Unk_iface_nw_anim_AnimBlendOp.h"
 #include "nw_ut_AllocMoveArray_g6t881.h"
 
 // nw::gfx::AnimGroup (RTTI; base nw::gfx::GfxObject at +0x0); vtable of 2 slots
 namespace nw { namespace gfx {
 struct ResAnimGroupData;
-class AnimBlendOperation;
 struct ResTransform;
 } }
 
@@ -17,9 +17,9 @@ class Unk_main_vtable_005DBD6C : public Unk_iface_nw_gfx_GfxObject {
 public:
     virtual ~Unk_main_vtable_005DBD6C();  // slots 0,1
 
-    u32 m_4;  // +0x4
+    nw::os::IAllocator *m_4;  // +0x4: allocates the arrays
     nw::gfx::ResAnimGroupData *m_8;  // +0x8
-    nw::ut::AllocMoveArray<nw::gfx::AnimBlendOperation *> m_c;  // +0xc
+    nw::ut::AllocMoveArray<nw::gfx::AnimBlendOperation *> m_c;  // +0xc: one operation per value kind the resource lists
     u32 m_1c;  // +0x1c
     nw::ut::AllocMoveArray<s32> m_20;  // +0x20: per member, the index of the object it animates (compared with -1 in 0x002E70A4)
     nw::ut::AllocMoveArray<void *> m_30;  // +0x30: per member, the object that is told about the new value
