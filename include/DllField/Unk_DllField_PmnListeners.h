@@ -15,8 +15,6 @@ struct Unk_DllField_TvNaviListener {
     virtual void onTvNavi();
 };
 
-extern "C" s32 sub_DllField_00000330(u32 a0, u32 a1, u32 a2);
-
 // FM_Pmn +0x148: the navis on show (DllField:0x000B06B4 hands its address to each of them)
 struct Unk_DllField_PmnListeners {
     struct Slot {
@@ -35,15 +33,7 @@ struct Unk_DllField_PmnListeners {
         }
         return 0;
     }
-    __forceinline void Close(Unk_DllField_PMN_UiListener *listener) {
-        for (u32 i = 0; i < 8; i++) {
-            if (m_4[i].m_0 == listener) {
-                m_4[i].m_5 = 0;
-                return;
-            }
-        }
-        sub_DllField_00000330(0, 0, 0);
-    }
+    void Close(Unk_DllField_PMN_UiListener *listener);  // inline body: Unk_DllField_PmnListenersClose.h
 };
 
 #endif
