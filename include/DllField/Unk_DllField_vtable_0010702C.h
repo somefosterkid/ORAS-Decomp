@@ -4,6 +4,7 @@
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_0010704C.h"
 #include "Unk_main_vtable_005DD490.h"
+void sub_DllField_0009228C(class Unk_DllField_vtable_0010702C *view);
 
 // Unk_DllField_vtable_0010702C (module DllField, as-rev2 vtable): generated from the code of its 6 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -13,12 +14,13 @@
 typedef Unk_DllField_vtable_0010704C Unk_DllField_vtable_0010702C_Poly;  // the view: RTTI app::ui::UIView, slots 5,6 = its destructor
 
 struct Unk_DllField_Flagged {
-    u8 unk_0[0x1c];
+    u8 unk_0[0xc];
+    u8 m_c[0x10];
     u8 m_1c;
 };
 class Unk_DllField_vtable_0010702C {
 public:
-    Unk_DllField_vtable_0010702C();  // constructor, DllField:00014684
+    Unk_DllField_vtable_0010702C(Unk_DllField_Flagged *owner);  // constructor, inlined in the Proc's (DllField:00014684)
     virtual void vf0();  // slot 0, DllField:00013A08
     bool Check();        // DllField:00013A4C
     virtual void vf1();  // slot 1, DllField:000139CC
@@ -39,8 +41,17 @@ public:
     Unk_DllField_Flagged *m_20;  // +0x20, 4 fn
     u8 m_24;  // +0x24, classgrow: game access sites
     u8 m_25;  // +0x25, 4 fn
-    u32 m_28;  // fieldinfer: +0x28, 1 fn (asm)
+    u8 *m_28;  // +0x28: the owner's +0xc
+    u8 unk_2c[4];  // the Proc allocates 0x30 bytes
 };
 
+inline Unk_DllField_vtable_0010702C::Unk_DllField_vtable_0010702C(Unk_DllField_Flagged *owner)
+{
+    m_4 = 0;
+    m_25 = 0;
+    m_28 = owner->m_c;
+    m_20 = owner;
+    sub_DllField_0009228C(this);
+}
 // 32-bit build: the object is at least 0x26 bytes (highest member seen).
 #endif

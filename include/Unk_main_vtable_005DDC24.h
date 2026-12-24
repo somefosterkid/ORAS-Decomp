@@ -7,6 +7,7 @@
 class Unk_main_vtable_005E0348;
 
 struct Unk_main_vtable_005DDC24 : Unk_main_vtable_005DD9E4 {
+    Unk_main_vtable_005DDC24();  // code.bin:00381D8C
     virtual ~Unk_main_vtable_005DDC24();
     virtual void vf2();
     virtual void vf3();

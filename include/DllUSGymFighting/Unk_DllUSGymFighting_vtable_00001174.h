@@ -1,9 +1,10 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// edited by hand (g6t2761), do not regenerate; was typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
 #ifndef INCLUDE_UNK_DLLUSGYMFIGHTING_VTABLE_00001174_H
 #define INCLUDE_UNK_DLLUSGYMFIGHTING_VTABLE_00001174_H
 
 #include "types.h"
 #include "Unk_main_vtable_005DDC24.h"
+struct Unk_main_Heap;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllUSGymFighting_vtable_00001174_Poly {
@@ -61,12 +62,21 @@ struct Unk_DllUSGymFighting_vtable_00001174_Poly {
     virtual void vf51(u32 a1, u32 a2);
 };
 
+// what m_8 points to: only +0x4 (heap) and +0x10 are seen used
+struct Unk_DllUSGymFighting_00001174_Arg {
+    u32 m_0;
+    Unk_main_Heap *m_4;
+    u32 m_8;
+    u32 m_c;
+    u32 m_10;
+};
+
 // module DllUSGymFighting; vtable of 14 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::FieldUniqueSequence at +0x0
 class Unk_DllUSGymFighting_vtable_00001174 {
 public:
-    Unk_DllUSGymFighting_vtable_00001174();  // ctor DllUSGymFighting:00000B98
+    Unk_DllUSGymFighting_vtable_00001174(Unk_DllUSGymFighting_00001174_Arg *arg);  // ctor DllUSGymFighting:00000B98
     virtual ~Unk_DllUSGymFighting_vtable_00001174();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3();  // slot 3
@@ -81,7 +91,7 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     u32 m_4;  // +0x4, 1 fn
-    void * m_8;  // +0x8, 5 fn
+    Unk_DllUSGymFighting_00001174_Arg *m_8;  // +0x8, 5 fn
     void * m_c;  // +0xc, 3 fn
     void * m_10;  // +0x10, 3 fn
     Unk_main_vtable_005DDC24 m_14[9];  // +0x14..0x110: H3dContent array, the destructor destroys it (g6t958)
