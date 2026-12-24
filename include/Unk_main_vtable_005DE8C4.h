@@ -16,8 +16,13 @@ public:
     virtual ~Unk_main_vtable_005DE8C4();  // slots 0,1
     PokeParaCalcData *m_4;  // +0x4, null for a boxed one
     PokeParaCoreData *m_8;  // +0x8
-    u8 m_c;  // +0xc, the record is encrypted
-    u8 m_d;  // +0xd, stay decrypted (0x00168DCC does nothing)
+    union {
+        u32 m_state;  // +0xc, both flags at once (the constructor clears the word, then each flag)
+        struct {
+            u8 m_c;  // +0xc, the record is encrypted
+            u8 m_d;  // +0xd, stay decrypted (0x00168DCC does nothing)
+        };
+    };
 };
 
 // 32-bit layout: at least 0x10 bytes (highest member seen); allocation sites disagree or are absent
