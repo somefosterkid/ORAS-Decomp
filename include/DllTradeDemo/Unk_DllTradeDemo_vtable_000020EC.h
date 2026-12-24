@@ -33,7 +33,7 @@ public:
     virtual void vf7();  // slot 7, DllTradeDemo:001E7BF0
     virtual void vf8();  // slot 8, DllTradeDemo:001E7BE0
     Unk_main_Heap *m_20;  // +0x20: the Proc's own heap (0x001120AC), deleted by the destructor
-    Unk_DllTradeDemo_Work *m_24;  // +0x24, 5 fn (the destructor deletes it)
+    void *m_24;  // +0x24, 5 fn (an Unk_DllTradeDemo_Work: the destructor deletes it as one)
 };
 
 // 32-bit build: the object is at least 0x28 bytes (highest member seen).
