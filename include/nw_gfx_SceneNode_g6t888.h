@@ -9,7 +9,16 @@ namespace nw { namespace gfx {
 
 class SceneNode;
 class AnimGroup;
+// what the node's buffers own: made with an allocator, destroyed through slot 1 before its storage goes back
+class SceneNodeResource;
 class AnimObject;
+
+class SceneNodeResource {
+public:
+    virtual void vf0();
+    virtual void Destroy();
+    os::IAllocator *m_Allocator;   // +0x04
+};
 
 // the gfx object base: vtable, then the allocator the object was made with (its storage goes back there)
 class GfxObject {
@@ -147,14 +156,14 @@ public:
 class SceneNode {
 public:
     virtual ~SceneNode();
-    u8 m_Pad04[0x08 - 0x04];
+    os::IAllocator *m_Allocator;         // +0x04
     ResSceneNodeData *m_Res;             // +0x08
     SceneNode *m_Parent;                 // +0x0c
     SceneNodeChildren m_Children;        // +0x10
     u8 m_Pad24[0x28 - 0x24];
     MovePtr<AnimBinding> m_AnimBinding;  // +0x28
     u8 m_Pad30[0x34 - 0x30];
-    ArrayBuffer<u32> *m_Buffer34;        // +0x34: sized like the children (fixed: m_MaxBuffer34 slots)
+    ArrayBuffer<SceneNodeResource *> *m_Buffer34;// +0x34: sized like the children (fixed: m_MaxBuffer34 slots)
     u8 m_Pad38[0x3c - 0x38];
     bool m_IsFixedSizeChildren;          // +0x3c
     bool m_IsAnimationEnabled;           // +0x3d
@@ -165,9 +174,10 @@ public:
 };
 
 inline SceneNodeChildren::~SceneNodeChildren() {
-    s32 count = m_Array.Size();
-    for (s32 i = 0; i < count; i++) {
-        SceneNode *child = m_Array[i];
+    SceneNode **it = m_Array.m_Elements;
+    s32 end = m_Array.Size() + 1;
+    for (s32 i = 1; i < end; i++) {
+        SceneNode *child = *it++;
         if (child != 0) {
             child->m_Parent = 0;
         }
