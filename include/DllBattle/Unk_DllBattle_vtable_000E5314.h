@@ -63,7 +63,7 @@ struct Unk_DllBattle_vtable_000E5314_Poly {
     virtual void vf53();
     virtual void vf54();
     virtual void vf55();
-    virtual void vf56();
+    virtual bool vf56();
     virtual void vf57();
     virtual void vf58();
     virtual void vf59();
