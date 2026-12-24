@@ -112,7 +112,7 @@ struct Unk_ZukanColorTarget {
 };
 
 struct Unk_ZukanListEntry {
-    u8 m_0;
+    bool m_0;  // shown
     u8 pad_1[7];
     nw::lyt::Pane *m_8;
     u32 m_c[2];
