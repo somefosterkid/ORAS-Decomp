@@ -11,6 +11,7 @@ __aeabi_vec_dtor = code.bin:0x00100294
 _Z11Unk_WStrLenPKt = code.bin:0x001003E8
 _Z12Unk_WStrLenPKt = code.bin:0x001003E8
 __aeabi_vec_cctor_nocookie_nodtor = code.bin:0x001048A0
+_ZN24Unk_main_vtable_005DE60CC1EP13Unk_main_Heap = code.bin:0x00112090
 _ZN24Unk_main_vtable_005DE60CC1Ej = code.bin:0x00112090
 _Z12sub_001120ACjjjjj = code.bin:0x001120AC
 _ZN24Unk_main_vtable_005DE8D4C1EPvPKv = code.bin:0x0011F754

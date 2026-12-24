@@ -11,7 +11,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPssAssistPower_vtable_00004640_Poly {
     virtual void vf0();
-    virtual void vf1(u32 a1);
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -46,9 +46,9 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual void vf12();  // slot 12
+    virtual bool InputState(void *src, bool busy);  // slot 12: overrides Unk_iface_app_ui_UIInputListener (its slot 0)
     virtual void vf13();  // slot 13
-    virtual void vf14(u32 a1);  // slot 14 (parameters: lower bound from code)
+    virtual bool Poll(void *src);  // slot 14: overrides Unk_iface_app_ui_UIInputListener (its slot 6)
     virtual void vf15();  // slot 15
     virtual void vf16();  // slot 16
     virtual void vf17();  // slot 17

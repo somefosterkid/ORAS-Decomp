@@ -8,7 +8,7 @@
 // own secondary vtable at its offset). Slot signatures unknown.
 class Unk_DllSubScreenTutorial_UIInputListener {
 public:
-    virtual void vf0() = 0;
+    virtual bool Select(u32 id) = 0;  // slot 0
     virtual void vf1() = 0;
     virtual void vf2() = 0;
     virtual void vf3() = 0;

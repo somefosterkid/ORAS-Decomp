@@ -1,14 +1,7 @@
 #ifndef UNK_DLLCONTEST_00005A14_H
 #define UNK_DLLCONTEST_00005A14_H
 #include "types.h"
-
-struct Unk_DllContest_00005A14_Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-    Unk_DllContest_00005A14_Vec3() {}
-    Unk_DllContest_00005A14_Vec3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
-};
+#include "Vec3.h"
 
 struct Unk_DllContest_00005A14_Actor {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -27,7 +20,7 @@ struct Unk_DllContest_00005A14_Actor {
     virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc();
     virtual void ve0(); virtual void ve4(); virtual void ve8(); virtual void vec();
     virtual void vf0();
-    virtual void GetPosition(s32 index, Unk_DllContest_00005A14_Vec3 *out);
+    virtual void GetPosition(s32 index, Vec3 *out);
     u8 unk_4[0x178];
     u8 m_17c;
 };
@@ -35,13 +28,13 @@ struct Unk_DllContest_00005A14_Actor {
 struct Unk_DllContest_00005A14_Effect {
     virtual void v00();
     virtual void v04();
-    virtual const Unk_DllContest_00005A14_Vec3 *GetPosition();
-    virtual void SetPosition(const Unk_DllContest_00005A14_Vec3 &pos);
+    virtual const Vec3 *GetPosition();
+    virtual void SetPosition(const Vec3 &pos);
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void v40();
-    virtual void SetScale(const Unk_DllContest_00005A14_Vec3 &scale, s32 flag);
+    virtual void SetScale(const Vec3 &scale, s32 flag);
     virtual void v48(); virtual void v4c();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
     virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
@@ -91,7 +84,7 @@ struct Unk_DllContest_00005A14_DescTable {
 };
 
 struct Unk_DllContest_00005A14_Point {
-    Unk_DllContest_00005A14_Vec3 pos;
+    Vec3 pos;
     s32 type;
 };
 
@@ -111,7 +104,7 @@ struct Unk_DllContest_00005A14 {
     u32 m_b4;
     u32 m_b8;
     s32 m_bc;
-    Unk_DllContest_00005A14_Vec3 m_c0;
+    Vec3 m_c0;
     u32 m_cc;
     u8 unk_d0[8];
     f32 m_d8;

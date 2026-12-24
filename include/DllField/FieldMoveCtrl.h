@@ -13,7 +13,8 @@ struct FieldMoveGrid;
 struct FieldMoveNet;
 
 struct FieldMoveNetRoot {
-    u8 pad_0[0x28];
+    s32 m_0;  // +0x0, landlint_m2c owner fold
+    u8 pad_4[0x24];
     FieldMoveNet *m_28;
 };
 

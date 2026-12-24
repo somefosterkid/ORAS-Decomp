@@ -11,7 +11,7 @@
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllWazaOmoidashi_vtable_00006A8C_Poly {
     virtual ~Unk_DllWazaOmoidashi_vtable_00006A8C_Poly();  // slots 0,1 (D1,D0)
-    virtual void vf2(u32 a1);
+    virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -52,7 +52,7 @@ public:
     virtual void vf14(u32 a1, u32 a2, u32 a3);  // slot 14 (parameters: lower bound from code)
     virtual void vf15();  // slot 15
     virtual void vf16(u32 a1);  // slot 16 (parameters: lower bound from code)
-    virtual void vf17(u32 a1);  // slot 17 (parameters: lower bound from code)
+    virtual u32 OnMessage(s32 message);  // slot 17: overrides Unk_iface_print_MsgCallback (its slot 0)
     u8 unk_80[0x8];
     u32 m_88;  // +0x88, 2 fn
     Unk_DllWazaOmoidashi_vtable_00006A8C_Poly *m_8c;  // +0x8c, 2 fn, slots called 0x0,0x8

@@ -18,6 +18,7 @@ struct Unk_DllTownmap_Sink {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(u32 a, u32 b);
+    virtual void vf4(const Unk_DllTownmap_Touch *touch);
 };
 
 struct Unk_DllTownmap_Entry00005EE4 {
@@ -139,7 +140,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual void l78_3(const Unk_DllTownmap_Touch *touch);  // slot 16: overrides Unk_DllTownmap_Listener78 (its slot 3)
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
