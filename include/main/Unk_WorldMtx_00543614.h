@@ -13,6 +13,10 @@ struct Unk_JointTransform {
 
 // Builds the world matrices of a skeleton from the joints' local transforms.
 struct Unk_WorldMtxUpdater {
+    void CalcStandard(const Mtx34 *root);       // rule 0
+    void CalcMaya(const Mtx34 *root);           // rule 1
+    void CalcSoftimage(const Mtx34 *root);      // rule 2
+
     u8 m_00;
     u8 m_01;                    // scaling rule: 0, 1, 2
     const u16 *m_04;            // parent index per joint; >= m_08 for a root

@@ -1,6 +1,7 @@
 #ifndef UNK_MAIN_VTABLE_005DC398_H
 #define UNK_MAIN_VTABLE_005DC398_H
 #include "types.h"
+#include "main/Unk_sub_main_001451D8_Arg0.h"
 #include "Unk_DList.h"
 
 class Unk_main_vtable_005DC1A4;
@@ -52,9 +53,8 @@ struct Unk_main_vtable_005DC398 {
     u8 m_9e;  // +0x9e, classgrow: game access sites
     u8 unk_9F[0xd];
     u32 m_ac;  // +0xac, item id
-    u8 unk_B0[0xc];
-    u32 m_bc;  // +0xbc, classgrow: game access sites
-    u32 m_c0;  // +0xc0, classgrow: game access sites
+    u8 unk_B0[0x4];
+    Unk_sub_main_001451D8_Arg0 m_b4;  // +0xb4, moving value (sub_main_001451D8)
     f32 m_c4;  // +0xc4, classgrow: game access sites
     f32 m_c8;  // +0xc8, classgrow: game access sites
     f32 m_cc;  // +0xcc, classgrow: game access sites

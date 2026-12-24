@@ -54,4 +54,18 @@ struct Unk_StreamStartCommand {
     f32 m_34;
     f32 m_38;
 };
+// prepare command (same queue); the four arguments are copied as one block
+struct Unk_StreamPrepareArgs {
+    void *m_0;  // the sound's member at +0x114
+    void *m_4;  // the sound's member at +0x1DAC
+    u32 m_8;
+    u32 m_c;
+};
+struct Unk_StreamPrepareCommand {
+    u8 unk_0[4];
+    u8 m_4;
+    u8 unk_5[7];
+    u32 m_c;
+    Unk_StreamPrepareArgs m_10;
+};
 #endif

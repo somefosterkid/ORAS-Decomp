@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include "NwRect.h"
 #include "RemovedCall.h"
+#include "nw/ut/Color.h"
 
 namespace nw {
 namespace font {
@@ -38,6 +39,15 @@ struct Font {
     virtual void vf13();
     virtual int GetCharWidth(u16 code) const;  // +0x38
     virtual Unk_FontCharWidths GetCharWidths(u16 code) const;  // +0x3c
+    virtual void GetGlyph(Unk_FontGlyph *glyph, u16 code) const;  // +0x40
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual int GetTextureWrap() const;       // +0x5c
+    virtual int GetTextureFilter() const;     // +0x60
 };
 
 struct TextWriter;
@@ -64,17 +74,79 @@ struct TagProcessor {
     virtual Operation CalcRect(ut::Rect *rect, u16 code, PrintContext *context);
 };
 
+// One corner of the quad an immediate glyph is drawn with.
+struct GlyphVertex {
+    f32 m_x;
+    f32 m_y;
+    ut::Color8 m_color;
+    f32 m_u;
+    f32 m_v;
+};
+
+// GL objects of a text writer that draws at once (writer +0x40).
+struct GlyphDrawer {
+    u32 m_00;
+    u32 m_texture;               // +0x4: texture object for sheets without one of their own
+    GlyphVertex m_vertices[4];   // +0x8
+    s32 m_samplerUniforms[8];    // +0x58: locations of the texture settings
+    s32 m_combinerUniforms[26];  // +0x78: locations of the texture combiner settings
+    u32 m_e0;
+    const u8 *m_loadedImage;     // +0xe4: sheet image m_texture holds
+    f32 m_depth;                 // +0xe8
+};
+
+// A finished command list of a string.
+struct StringCommands {
+    const u32 *m_buffer;       // +0x0
+    u32 m_capacity;            // +0x4
+    const u32 *m_deviceBuffer; // +0x8: the same list where the GPU can jump to it
+    u32 m_size;                // +0xc: in words
+};
+
+// One glyph of a buffered string.
+struct GlyphRecord {
+    f32 m_width;
+    f32 m_height;
+    f32 m_x;
+    f32 m_y;
+    ut::Color8 m_colorStart;
+    ut::Color8 m_colorEnd;
+    f32 m_left;                    // texture coordinates
+    f32 m_top;
+    f32 m_right;
+    f32 m_bottom;
+    Unk_FontSheetTex *m_sheet;     // +0x28
+};
+
+// Glyphs collected for one string (writer +0x44).
+struct DispStringBuffer {
+    u32 m_capacity;            // +0x0
+    u16 m_count;               // +0x4
+    u8 m_06[3];
+    u8 m_flags;                // +0x9: 2 = jump to the list, 4 = jump to its device copy
+    u8 m_0a[6];
+    StringCommands m_commands; // +0x10
+    u8 m_20[8];
+    GlyphRecord m_glyphs[1];   // +0x28, m_capacity of them
+};
+
 struct TextWriter {
-    u8 m_00[0x24];
+    ut::Color8 mColorMin;        // +0x0
+    ut::Color8 mColorMax;        // +0x4
+    ut::Color8 mVertexColors[4]; // +0x8
+    ut::Color8 mTextColors[2];   // +0x18: start and end of the gradation
+    u8 mGradationMode;           // +0x20
     f32 mScaleX;       // +0x24
     f32 mScaleY;       // +0x28
     f32 mCursorX;      // +0x2c
     f32 mCursorY;      // +0x30
-    u8 m_34[0x4];
+    f32 mCursorZ;      // +0x34
     f32 mFixedWidth;   // +0x38
     const Font *mFont; // +0x3c
-    u8 m_40[0x8];
+    GlyphDrawer *mDrawer;            // +0x40
+    DispStringBuffer *mStringBuffer; // +0x44
     bool mIsWidthFixed;  // +0x48
+    u8 mAlpha;           // +0x49
     f32 mWidthLimit;     // +0x4c
     f32 mCharSpace;      // +0x50
     f32 mLineSpace;      // +0x54

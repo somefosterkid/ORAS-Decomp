@@ -26,11 +26,17 @@ union Unk_RenderKey {
         u32 type : 2;
         u32 layer : 8;
     } bits;
-    bool IsCommand() const { return value >> 53 & 1; }
+    bool IsCommand() const { return static_cast<u32>(value >> 53 & 1); }
+    // the material part sits at bit 0 for elements sorted by depth (type 1), at bit 27 for the others
     u32 MaterialId() const {
-        u64 v = value;
-        return static_cast<u32>(v >> 54 & 3) == 1 ? static_cast<u32>(v) & 0x1fffff
-                                                  : static_cast<u32>(v >> 27) & 0x3fffff;
+        const u64 v = value;
+        const u32 type = static_cast<u32>(v >> 54 & 3);
+        switch (type) {
+        case 1:
+            return static_cast<u32>(v) & 0x1fffff;
+        default:
+            return static_cast<u32>(v >> 27) & 0x3fffff;
+        }
     }
 };
 
@@ -49,8 +55,12 @@ struct Unk_RenderSignal {
     Unk_RenderListener** m_begin;
     Unk_RenderListener** m_end;
     void operator()(Unk_RenderModel* model, Unk_RenderMesh* mesh, CmdHost* host) const {
-        Unk_RenderListener** end = m_end;
-        for (Unk_RenderListener** it = m_begin; it != end; ++it) {
+        InvokeAll(m_begin, m_end, model, mesh, host);
+    }
+    static void InvokeAll(Unk_RenderListener** it, Unk_RenderListener** end, Unk_RenderModel* const& model,
+                          Unk_RenderMesh* const& meshRef, CmdHost* const& host) {
+        Unk_RenderMesh* mesh = meshRef;
+        for (; it != end; ++it) {
             (*it)->Invoke(model, mesh, host);
         }
     }
@@ -117,7 +127,7 @@ struct Unk_TextureSet {
     u32 m_count;
     u32 m_current;
     u8 m_c[9];
-    u8 m_bound;
+    s8 m_bound;
 };
 
 struct Unk_RenderEnv {
@@ -249,12 +259,133 @@ static inline void Unk_ParticleShaderSetup(Unk_ParticleShader* shader) {
     }
 }
 
-static inline void Unk_DrawParticles(Unk_RenderPass* pass, Unk_RenderElement* e) {
-    Unk_ParticleSystem* particles = pass->m_particles;
-    Unk_RenderModel* model = e->model;
-    Unk_RenderMesh* mesh = e->mesh;
-    sub_main_0039B5C4(model, particles->m_shader, particles->m_3c, mesh, &model->m_worldMtx, &pass->m_viewMtx,
-                      &pass->m_projMtx, pass->m_84);
+// draws one particle batch with the matrices of the running pass
+static inline void Unk_DrawParticles(Unk_RenderModel* model, Unk_RenderMesh* mesh, Unk_ParticleSystem* particles,
+                                     Unk_RenderMtx34& view, Unk_RenderMtx34& proj, void* env) {
+    Unk_ParticleShader* shader = particles->m_shader;
+    void* arg = particles->m_3c;
+    sub_main_0039B5C4(model, shader, arg, mesh, &model->m_worldMtx, &view, &proj, env);
 }
+
+static inline void Unk_DrawParticleElement(Unk_ParticleSystem* particles, Unk_RenderElement& e, Unk_RenderMtx34& view,
+                                           Unk_RenderMtx34& proj, void* env) {
+    Unk_ParticleShader* shader = particles->m_shader;
+    void* arg = particles->m_3c;
+    Unk_RenderMesh* mesh = e.mesh;
+    sub_main_0039B5C4(e.model, shader, arg, mesh, &e.model->m_worldMtx, &view, &proj, env);
+}
+
+// the functor of code.bin 0x0054DC6C
+struct Unk_RenderFunctorA {
+    CmdHost* host;
+    Unk_MeshRenderer* renderer;
+    Unk_RenderPass* pass;
+    void Leave() {
+        if (pass != 0) {
+            if (pass->m_state == 2) {
+                sub_main_003760A8(host, renderer, pass);
+            }
+            if (pass->m_state == 0) {
+                sub_main_00376424(host, renderer, pass);
+            }
+        }
+    }
+    void operator()(Unk_RenderElement& e) {
+        if (e.key.IsCommand()) {
+            Leave();
+            Unk_RenderCommand* command = e.key.command;
+            if (command == 0) {
+                Unk_RenderHalt();
+            }
+            command->Execute(host);
+        } else {
+            if (e.key.MaterialId() & 0x100000) {
+                if (pass->m_state == 1) {
+                    sub_main_00375FDC(host, renderer, pass);
+                }
+                if (pass->m_state == 0) {
+                    Unk_ParticleShaderSetup(pass->m_particles->m_shader);
+                    pass->m_state = 2;
+                }
+                Unk_DrawParticleElement(pass->m_particles, e, pass->m_viewMtx, pass->m_projMtx, pass->m_84);
+                return;
+            }
+            Leave();
+            Unk_RenderModel* model = e.model;
+            Unk_RenderMesh* mesh = e.mesh;
+            (*model->m_preSignal)(model, mesh, host);
+            sub_main_002EC540(renderer, mesh, model);
+            (*model->m_postSignal)(model, mesh, host);
+        }
+        Unk_RenderResetCache();
+    }
+};
+
+
+// binds the command list of the scene's texture set (code.bin 0x0054DF58)
+static inline void Unk_BindTextures(Unk_RenderEnv* env) {
+    Unk_TextureSet* set = env->m_textures;
+    u32 index = env->m_textureIndex;
+    if (set->m_count > index) {
+        if (set->m_bound) {
+            sub_main_00371A18(set);
+        }
+        sub_main_0013015C(set->m_entries[index].m_data);
+        sub_main_0050D7E4();
+        set->m_current = index;
+        set->m_bound = 1;
+    }
+}
+
+// the functor of code.bin 0x0054DF58: also counts the draws of the particle system
+struct Unk_RenderFunctorB {
+    CmdHost* host;
+    Unk_MeshRenderer* renderer;
+    Unk_RenderPass* pass;
+    void Leave() {
+        if (pass != 0) {
+            if (pass->m_state == 2) {
+                sub_main_003766A8(host, renderer, pass);
+            }
+            if (pass->m_state == 0) {
+                sub_main_0037674C(host, renderer, pass);
+            }
+        }
+    }
+    void operator()(Unk_RenderElement& e) {
+        if (e.key.IsCommand()) {
+            Leave();
+            Unk_RenderCommand* command = e.key.command;
+            if (command == 0) {
+                Unk_RenderHalt();
+            }
+            command->Execute(host);
+        } else {
+            if (e.key.MaterialId() & 0x100000) {
+                if (pass->m_state == 1) {
+                    sub_main_003765C8(host, renderer, pass);
+                }
+                if (pass->m_state == 0) {
+                    Unk_BindTextures(pass->m_scene->m_env);
+                    Unk_ParticleShaderSetup(pass->m_particles->m_shader);
+                    pass->m_state = 2;
+                }
+                Unk_DrawParticles(e.model, e.mesh, pass->m_particles, pass->m_viewMtx, pass->m_projMtx, pass->m_84);
+                pass->m_particles->m_drawCount++;
+                return;
+            }
+            Leave();
+            Unk_RenderMesh* mesh = e.mesh;
+            Unk_RenderModel* model = e.model;
+            (*model->m_preSignal)(model, mesh, host);
+            sub_main_002EC540(renderer, mesh, model);
+            (*model->m_postSignal)(model, mesh, host);
+            if (pass != 0) {
+                pass->m_particles->m_drawCount++;
+            }
+        }
+        Unk_RenderResetCache();
+    }
+};
 
 #endif
