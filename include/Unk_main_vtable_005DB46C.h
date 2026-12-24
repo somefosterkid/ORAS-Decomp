@@ -23,7 +23,7 @@ public:
     virtual bool HasMemberAnim(s32 member);  // slot 7
     virtual void vf8();  // slot 8
 
-    u32 m_4;  // +0x4
+    nw::os::IAllocator *m_4;  // +0x4: allocates the arrays of the derived interpolators
     Unk_main_vtable_005DBD6C *m_8;  // +0x8: the anim group
     u8 unk_C[0x4];
     // the animations it blends (really nw::gfx::AnimObject, whose slots these are)
