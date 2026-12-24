@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_DLLSPARRING_VTABLE_000197D8_H
 
 #include "types.h"
+#include <stddef.h>
 #include "DllSparring/Unk_DllSparring_vtable_000198A8.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
@@ -58,7 +59,7 @@ extern "C" u8 *sub_DllSparring_00000180(u32 size, void *heap);
 //   base actor::ActorBase at +0x0 (Unk_DllSparring_vtable_000198A8)
 class Unk_DllSparring_vtable_000197D8 : public Unk_DllSparring_vtable_000198A8 {
 public:
-    static void *operator new(u32 size, void *heap) throw() { return sub_DllSparring_00000180(size, heap); }
+    static void *operator new(size_t size, void *heap) throw() { return sub_DllSparring_00000180(size, heap); }
     // inlined into the factory DllSparring:00010FCC
     Unk_DllSparring_vtable_000197D8() : m_a4(0x3c), m_a8(0), m_ac(-1), m_b0(-1), m_b4(0) {}
     virtual ~Unk_DllSparring_vtable_000197D8();  // slots 0,1
