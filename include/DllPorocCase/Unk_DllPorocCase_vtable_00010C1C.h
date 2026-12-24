@@ -38,8 +38,7 @@ public:
     virtual void vf9();  // slot 9
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
-    virtual s32 vfCb0(s32 step);  // DllPorocCase:0x0000E3EC (MsgCallback)
-    virtual void vf12(u32 a1);  // slot 12 (parameters: lower bound from code)
+    virtual s32 vfCb0(s32 step);  // slot 12: the MsgCallback override (DllPorocCase:0x0000E3EC)
     u8 unk_78[0x8];
     Unk_PorocCaseBuf *m_80;  // +0x80, 2 fn
     u8 unk_84[0x8];
