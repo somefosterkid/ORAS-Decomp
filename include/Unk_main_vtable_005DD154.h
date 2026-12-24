@@ -3,6 +3,7 @@
 #define INCLUDE_UNK_MAIN_VTABLE_005DD154_H
 
 #include "types.h"
+struct Unk_main_vtable_005DD154_8;
 
 
 // module code.bin; vtable of 15 slots
@@ -25,7 +26,7 @@ public:
     virtual void vf13();  // slot 13
     virtual void vf14();  // slot 14
     void *m_4;  // +0x4, 8 fn  // fieldinfer: was u32, 7 fn (asm)
-    void * m_8;  // +0x8, 8 fn
+    Unk_main_vtable_005DD154_8 *m_8;  // +0x8, 8 fn
     u32 m_c;  // +0xc, 9 fn
     u32 m_10;  // +0x10, 8 fn
 };

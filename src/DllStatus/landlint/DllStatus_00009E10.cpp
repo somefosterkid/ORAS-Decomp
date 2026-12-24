@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllStatus_00000348(...);
+extern "C" void *sub_DllStatus_00000348(...);
 
 
 extern "C" void sub_DllStatus_00009E10(s32 arg0) {

@@ -22,7 +22,9 @@ public:
     virtual void vf9();  // slot 9 (parameters: lower bound of the slot family)
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
-    u8 unk_2B[0x9];  // up to the allocation size
+    u8 unk_2B[0x1];
+    s32 m_2c;  // +0x2c, landlint_m2c owner fold
+    s32 m_30;  // +0x30, landlint_m2c owner fold
 };
 
 // 32-bit layout: 0x34 bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x3E)

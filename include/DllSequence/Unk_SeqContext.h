@@ -61,7 +61,9 @@ struct Unk_SeqContext {
     u32 m_284;  // archive of the ball models
     u8 m_pad288[0xc];
     s32 m_294;  // +0x294, landlint_m2c owner fold
-    u8 m_pad298[0x40];
+    u8 m_pad298[0x39];
+    u8 m_2d1;  // +0x2d1, landlint_m2c owner fold
+    u8 m_pad2D2[0x6];
     s32 m_2d8;
     u8 m_pad2DC[0x2e8 - 0x2dc];
     void* m_2e8;

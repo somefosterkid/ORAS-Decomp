@@ -6,7 +6,7 @@
 
 struct Unk_sub_DllContest_0000E3A0_Arg0 {
     u8 pad_0[3292];
-    s32 m_cdc;
+    void *m_cdc;
 };
 
 #endif

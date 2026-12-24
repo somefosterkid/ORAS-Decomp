@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "main/Unk_main_vtable_005D4794.h"
+struct Unk_DllPuzzle_vtable_0000F530_C0;
 
 void sub_003016E0(void* dst, u32 size);  // clears size bytes (code.bin:003016E0)
 
@@ -150,7 +151,7 @@ public:
     u8 m_b9;  // +0xb9, 1 fn
     u8 unk_BA[0x2];
     u32 m_bc;  // +0xbc, 2 fn
-    void * m_c0;  // +0xc0, 3 fn
+    Unk_DllPuzzle_vtable_0000F530_C0 *m_c0;  // +0xc0, 3 fn
     Unk_DllPuzzle_vtable_0000F530_Poly *m_c4;  // +0xc4, 3 fn, slots called 0x4
     PuzzlePartC8 *m_c8;  // +0xc8, 4 fn, slots called 0x4
     PuzzlePartCC *m_cc;  // +0xcc, 4 fn, slots called 0x4

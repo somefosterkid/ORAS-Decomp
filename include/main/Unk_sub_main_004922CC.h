@@ -2,9 +2,10 @@
 #define MAIN_UNK_SUB_MAIN_004922CC_H
 #include "types.h"
 // names are guesses; offsets are the game's
+struct Unk_main_Heap;
 struct Unk_Owner_004922CC {
     u32 m_0;
-    void *m_4;
+    Unk_main_Heap *m_4;
 };
 struct Unk_Image_004922CC {
     u8 pad_0[0x14];

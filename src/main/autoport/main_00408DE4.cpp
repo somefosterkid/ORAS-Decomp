@@ -83,11 +83,11 @@ typedef s64 M2C_UNK64;
 
 
 //! 0x00408DE4 sub_main_00408DE4
-extern "C" s32 sub_main_00408DE4(u8 *arg0, s32 arg1, u8 arg2) {
+extern "C" s32 sub_main_00408DE4(u8 *arg0, u8 *arg1, u8 arg2) {
     u8* arg0_c88 = arg0;
-    s32 arg1_c43 = arg1;
-    s32 arg1_c2 = arg1_c43;
-    s32 arg1_c = arg1_c2;
+    u8 *arg1_c43 = arg1;
+    u8 *arg1_c2 = arg1_c43;
+    u8 *arg1_c = arg1_c2;
     s32 temp_r0;
     u8 var_r4;
     u8 *temp_r1;

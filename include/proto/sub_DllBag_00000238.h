@@ -5,6 +5,6 @@
 #include "types.h"
 #include "DllBag/Unk_sub_DllBag_00003EC4_Arg0.h"
 
-extern "C" s32 sub_DllBag_00000238(s32 a0);
+extern "C" s32 sub_DllBag_00000238(void *a0);
 
 #endif

@@ -6,9 +6,9 @@
 // module DllBag; the state machine object of DllBag:00003EC4 (offsets only: g6t483)
 struct Unk_sub_DllBag_00003EC4_Node {
     u8 unk_0[0x8];
-    s32 m_8;
+    void *m_8;
     u8 unk_C[0x60];
-    s32 m_6C;
+    void *m_6C;
 };
 
 struct Unk_sub_DllBag_00003EC4_Inner {

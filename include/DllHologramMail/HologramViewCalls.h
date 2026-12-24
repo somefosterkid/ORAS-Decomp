@@ -30,7 +30,7 @@ struct Unk_DllHologramMail_PageNode {
 
 extern "C" void sub_DllHologramMail_000001F0(u32 a, u32 b, u32 c);
 extern "C" void sub_DllHologramMail_00000388(int id, int a, int b, int c);
-extern "C" Unk_DllHologramMail_PageNode *sub_DllHologramMail_00000390(u32 handle);
+extern "C" Unk_DllHologramMail_PageNode *sub_DllHologramMail_00000390(void *handle);
 extern "C" void sub_DllHologramMail_00000398(u32 handle, const Unk_DllHologramMail_Vec *pos);
 extern "C" int sub_DllHologramMail_000003B0(Unk_DllHologramMail_Layout *layout);
 extern "C" bool sub_DllHologramMail_000003C0(Unk_DllHologramMail_Layout *layout);
