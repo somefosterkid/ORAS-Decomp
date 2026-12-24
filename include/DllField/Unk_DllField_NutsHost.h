@@ -12,9 +12,6 @@ struct Unk_DllField_NutsModelDesc {
     u32 m_4;
     u32 m_8;
     u32 m_c;
-
-    Unk_DllField_NutsModelDesc() {}
-    explicit Unk_DllField_NutsModelDesc(u32 type) : m_0(type), m_4(0), m_8(4), m_c(0) {}
 };
 
 struct Unk_DllField_NutsSlot {
