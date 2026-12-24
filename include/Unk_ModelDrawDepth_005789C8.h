@@ -32,6 +32,15 @@ struct Unk_DepthMeshes_005418D4 {
         m_10 = depth;
         m_14 = Unk_MakeDrawForce_005418D4(force);
     }
+    Unk_DepthMeshes_005418D4(Unk_main_vtable_005DBC74 *model, nw::gfx::ResModelData *res, Unk_DrawQueue_005418D4 *queue,
+                             const Unk_DrawView_005418D4 *view, f32 depth, Unk_DrawForce_005418D4 force) {
+        m_0 = model;
+        m_4 = res;
+        m_8 = queue;
+        m_C = view;
+        m_10 = depth;
+        m_14 = force;
+    }
 };
 
 extern "C" {
