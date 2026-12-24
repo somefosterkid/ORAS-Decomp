@@ -44,9 +44,18 @@ struct Unk_main_Info {
     u32 unk_10;
 };
 
+struct Unk_Flag57;
+
+struct Unk_main_Game24 {
+    u8 unk_0[0x24];
+    Unk_Flag57* unk_24;
+};
+
 struct Unk_main_Game {
     u8 unk_0[0x1C];
     Unk_GameDataRef3F0E34* unk_1C;
+    u8 unk_20[4];
+    Unk_main_Game24* unk_24;
 };
 
 struct Unk_main_Kinded2A4 {
