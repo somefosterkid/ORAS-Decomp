@@ -1,4 +1,4 @@
-//! DllHeading:0x00007C18 _ZN30Unk_DllHeading_vtable_000152B03vf5Ev
+//! DllHeading:0x00007C18 sub_DllHeading_00007C18
 #include "types.h"
 #include "DllHeading/Unk_DllHeading_vtable_000152B0.h"
 
@@ -6,29 +6,29 @@ extern "C" void sub_DllHeading_00000680(Unk_main_Heap* heap);
 extern "C" void* sub_DllHeading_00003980(Unk_DllHeading_Core* core);   // the core's destructor
 extern "C" void _ZdlPv(void* p);
 
-u32 Unk_DllHeading_vtable_000152B0::vf5()
+extern "C" u32 sub_DllHeading_00007C18(Unk_DllHeading_vtable_000152B0* self)
 {
-    switch (m_value4) {
+    switch (self->m_value4) {
     case 0:
-        m_value4 = 1;
+        self->m_value4 = 1;
         break;
     case 1:
-        delete m_partA4;
-        delete m_partB4;
-        delete m_partA8;
-        delete m_partAC;
-        delete m_partB0;
-        delete m_partB8;
-        delete m_partBC;
-        delete m_partC0;
-        delete m_partC4;
-        delete m_partC8;
-        delete m_part98;
-        if (m_core) {
-            _ZdlPv(sub_DllHeading_00003980(m_core));
+        delete self->m_partA4;
+        delete self->m_partB4;
+        delete self->m_partA8;
+        delete self->m_partAC;
+        delete self->m_partB0;
+        delete self->m_partB8;
+        delete self->m_partBC;
+        delete self->m_partC0;
+        delete self->m_partC4;
+        delete self->m_partC8;
+        delete self->m_part98;
+        if (self->m_core) {
+            _ZdlPv(sub_DllHeading_00003980(self->m_core));
         }
-        sub_DllHeading_00000680(m_heapA);
-        sub_DllHeading_00000680(m_heapB);
+        sub_DllHeading_00000680(self->m_heapA);
+        sub_DllHeading_00000680(self->m_heapB);
         return 1;
     }
     return 0;

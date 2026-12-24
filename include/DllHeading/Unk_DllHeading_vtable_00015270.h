@@ -13,7 +13,9 @@ struct Unk_DllHeading_vtable_00015270_Entry {
     u8 unk_4[0x1c];
     s32 m_20;      // +0x20, frames of the running motion
     s32 m_24;      // +0x24, its last frame
-    u8 unk_28[0xc];
+    s32 m_28;      // +0x28, -1 when a game starts
+    s32 m_2c;      // +0x2c, -1 when a game starts
+    u8 unk_30[0x4];
 };
 
 // module DllHeading; vtable of 2 slots
