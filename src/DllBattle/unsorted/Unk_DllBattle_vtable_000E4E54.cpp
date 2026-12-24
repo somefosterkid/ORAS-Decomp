@@ -17,6 +17,6 @@ void Unk_DllBattle_vtable_000E4E54::vf4() {
 
 //! DllBattle:0x00002BD8 Unk_DllBattle_vtable_000E4E54::vf2
 void Unk_DllBattle_vtable_000E4E54::vf2() {
-    m_14 = new (m_20) Unk_DllBattle_vtable_000E4E14;
+    m_14 = new (m_1c.field_4) Unk_DllBattle_vtable_000E4E14;
     m_14->m_4 = this;
 }
