@@ -1,25 +1,6 @@
 //@flags: fpreg
 #include "Unk_main_vtable_005E02D4.h"
 
-void Unk_main_vtable_005E02D4_List::destroy() {
-    sub_0016FA60(this);
-    if (m_sentinel != 0) {
-        sub_0016FA60(this);
-        Unk_main_vtable_005E02D4_Node* s = m_sentinel;
-        s->m_next = m_free;
-        m_free = s;
-    }
-    while (m_chunks != 0) {
-        Unk_main_vtable_005E02D4_Chunk* ch = m_chunks;
-        m_chunks = ch->m_next;
-        sub_00160F18(ch->m_nodes);
-        sub_00160F18(ch);
-    }
-    m_free = 0;
-    m_cur = 0;
-    m_end = 0;
-}
-
 //! 0x0043A160 Unk_main_vtable_005E02D4::vf2
 void Unk_main_vtable_005E02D4::vf2(const Unk_main_vtable_005D705C* a1) {
     Unk_main_vtable_005E02D4_Node* node = m_4.m_free;
@@ -56,8 +37,8 @@ void Unk_main_vtable_005E02D4::vf2(const Unk_main_vtable_005D705C* a1) {
     m_4.m_count++;
 }
 
-// 0x0043A308 Unk_main_vtable_005E02D4::~Unk_main_vtable_005E02D4@D1 : 7 words differ (r6=this vs game r4=list, in-place add); permute no match
-// 0x0043A270 (D0: also delete this) - Unk_main_vtable_005E02D4::~Unk_main_vtable_005E02D4@D0
+//! 0x0043A308 _ZN24Unk_main_vtable_005E02D4D1Ev
+//! 0x0043A270 _ZN24Unk_main_vtable_005E02D4D0Ev
 Unk_main_vtable_005E02D4::~Unk_main_vtable_005E02D4() {
-    m_4.destroy();
+    sub_0016FA60(&m_4);
 }
