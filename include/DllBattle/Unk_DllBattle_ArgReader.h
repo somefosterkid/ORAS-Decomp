@@ -139,7 +139,7 @@ struct Unk_DllBattle_FxObj {
     float m_f8;
     u8 m_padfc[0x100 - 0xfc];
     Unk_DllBattle_FxEntity* m_100[6];
-    u8 m_pad118[0x194 - 0x118];
+    Unk_DllBattle_FxEntity* m_118[(0x194 - 0x118) / 4];  // indexed by m_6d4 / m_6d8
     Unk_sub_DllBattle_0005AD04_Arg0* m_194;
     u8 m_pad198[0x1a0 - 0x198];
     u32 m_1a0;
@@ -154,17 +154,22 @@ struct Unk_DllBattle_FxObj {
     u8 m_pad2b4[0x2d8 - 0x2b4];
     s32 m_2d8[10];
     Unk_DllBattle_FxEntity** m_300[10];
-    u8 m_pad328[0x28];
-    u32* m_350[50];
+    s32 m_328[10];                       // counts of m_350
+    Unk_DllBattle_FxEntity** m_350[10];
+    u8 m_pad378[0x418 - 0x378];
     Unk_DllBattle_FxLink* m_418[13];
     Unk_DllBattle_FxEntity** m_44c[5];
     s32 m_460[5];
     Unk_DllBattle_FxSlot* m_474[1];
+    u8 m_pad478[0x6d4 - 0x478];
+    s32 m_6d4;                           // m_118 index picked by target 100
+    s32 m_6d8;                           // m_118 index picked by target 101
 };
 
 void sub_003C4E64(Unk_DllBattle_ArgReader* r, float* out, u32 n);
 void sub_003C4E88(Unk_DllBattle_ArgReader* r, u32* out, u32 n);
 void sub_003C4F88(Unk_DllBattle_ArgReader* r, float* out, u32 n);
+void sub_003C4FC4(Unk_DllBattle_ArgReader* r, char* out, u32 size, u32 n);
 void sub_00111B68(void* p, u32 a, float f);
 u32 f_DllBattle_0007466C(Unk_DllBattle_FxObj* o, u32 v, u32 a, u32 b);
 void f_DllBattle_00059258(Unk_DllBattle_FxObj* o, u32 r, u32 a, u32 b);
@@ -220,9 +225,9 @@ struct Unk_DllBattle_FxEntity {
     virtual void vf40();
     virtual void vf41();
     virtual void vf42();
-    virtual void vf43();
+    virtual void vf43(Unk_DllBattle_FxEntity* target, const char* name);
     virtual void vf44();
-    virtual void vf45();
+    virtual void vf45(const float* pos, const float* turn, u32 a);
     virtual void vf46();
     virtual void vf47();
     virtual void vf48();
@@ -282,6 +287,9 @@ struct Unk_DllBattle_ArgReader {
     void argFxScale(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
     void argFxAddTurnAt(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
     void argFxPos(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argSpawnOne(Unk_DllBattle_FxObj* o);
+    void argSpawnList(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
+    void argSpawnList2(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c);
 };
 
 #endif
