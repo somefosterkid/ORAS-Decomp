@@ -15,6 +15,7 @@ extern "C" const nw::ut::RuntimeTypeInfo data_006172DC;   // the type info of nw
 namespace nw { namespace gfx {
 
 struct ResMaterialData;
+struct ResShaderReferenceData;
 struct ResModelData;
 struct ResShapeData;
 struct ResMesh70Data;
@@ -30,10 +31,15 @@ struct ResMeshData {
     s32 m_OwnerModelOffset;      // +0x20
     u8 m_IsVisible;              // +0x24
     u8 m_Pad25[0x2c - 0x25];
-    u32 m_Flags;                 // +0x2c: bit 3 = set up (skipped by ResModel setup)
-    u8 m_Pad30[0x70 - 0x30];
+    u32 m_Flags;                 // +0x2c: bit 3 = set up (skipped by ResModel setup), bit 0 / 1: colours / weights have 4 parts
+    u32 m_AttributeCommand[12];  // +0x30: default values and scales of the vertex attributes (code.bin 0x00311BD8)
+    u8 *m_CommandBuffer;         // +0x60: enable and disable commands, one allocation
+    u32 m_EnableCommandSize;     // +0x64
+    u8 *m_DisableCommand;        // +0x68
+    u32 m_DisableCommandSize;    // +0x6c
     s32 m_70Offset;              // +0x70
-    u8 m_Pad74[0x84 - 0x74];
+    u8 m_Pad74[0x80 - 0x74];
+    nw::os::IAllocator *m_Allocator;  // +0x80: owner of m_CommandBuffer
 };
 // a mesh node's initial visibility (8 bytes: self-relative name offset, flag)
 struct ResMeshNodeVisibilityData {
@@ -164,9 +170,9 @@ struct ResMaterialData : public ResMaterialObjectData {
     ResTextureCoordinatorData m_Coordinators[3];     // +0x16c
     ResPtr<ResTextureMapperData> m_TextureMappers[3];  // +0x274 (names guessed)
     ResPtr<ResSceneObjectData> m_Shader;             // +0x280
-    u32 m_284;
+    ResPtr<ResShaderReferenceData> m_ShaderReference;  // +0x284
     ResPtr<ResFragmentShaderData> m_FragmentShader;  // +0x288
-    u32 m_28C;
+    s32 m_ProgramIndex;                              // +0x28c: description of the shader binary to use
     s32 m_ShaderParametersCount;                     // +0x290
     s32 m_ShaderParametersOffset;                    // +0x294: table of self-relative pointers
     u32 m_298;
