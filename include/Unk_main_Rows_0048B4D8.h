@@ -34,7 +34,10 @@ public:
 struct Unk_main_RowEntry_0048B4D8 {
     s32 m_0;
     Unk_main_RowObj_0048B4D8 *m_4;
-    s32 m_8[7];
+    s32 m_8[6];
+    u8 m_20[2];            // kind shown on each side (0x0048DA7C)
+
+    __forceinline void SetKind(s32 side, u8 kind) { m_20[side] = kind; }
 };
 
 struct Unk_main_RowTexture_0048B4D8 {
@@ -50,6 +53,27 @@ struct Unk_main_Rows_0048B4D8 {
     s32 m_9c;
     Unk_main_RowTexture_0048B4D8 m_a0[8];
     s32 (*m_e0)[4][4];
+    f32 m_e4;              // +0xe4..+0x118: floats of 0x0048B674 and 0x0048BCB4
+    f32 m_e8;
+    f32 m_ec;
+    f32 m_f0;
+    f32 m_f4;
+    f32 m_f8;
+    f32 m_fc;
+    f32 m_100;
+    f32 m_104;
+    f32 m_108;
+    f32 m_10c;
+    f32 m_110;
+    f32 m_114;
+    f32 m_118;
+    u8 m_11c;
+    f32 m_120;             // length and position of a change of kind (0x0048BCB4)
+    f32 m_124;
+    s32 m_128;             // a change runs
+
+    __forceinline u8 &Kind(s32 row, s32 side) { return m_8[row].m_20[side]; }
+    __forceinline s32 OtherSide() const { return (m_98 == 0) ? 1 : 0; }
 };
 
 #endif
