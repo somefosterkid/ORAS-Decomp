@@ -143,6 +143,13 @@ struct Btl_BitSet {
         if (byte < size)
             reinterpret_cast<u8*>(this)[byte] |= 1 << (bit & 7);
     }
+    bool IsSet(u32 bit) const {
+        u8 byte = (bit >> 3) + 1;
+        u8 pos = bit & 7;
+        if (byte < size)
+            return (reinterpret_cast<const u8*>(this)[byte] & (1 << pos)) != 0;
+        return false;
+    }
 };
 
 struct Btl_RequestBits : Btl_Request {  // types 0x1a, 0x1b

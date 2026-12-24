@@ -19,6 +19,8 @@ struct Unk_CopiedMtx34 : public Mtx34 {
 
 // one joint's local transform (the 0x40-byte layout of nw::gfx::CalculatedTransform)
 struct Unk_PoseTransform {
+    // code.bin 0x002F6678 destroys the elements one by one (an empty body, the loop stays)
+    ~Unk_PoseTransform() {}
     Unk_CopiedMtx34 m_Matrix;   // +0x00
     Vec3 m_Scale;               // +0x30
     u32 m_Flags;                // +0x3c

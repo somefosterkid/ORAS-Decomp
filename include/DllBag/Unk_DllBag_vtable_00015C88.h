@@ -34,7 +34,7 @@ public:
     void * m_58;  // +0x58, 1 fn
     u8 unk_5C[0x4];
     Unk_DllBag_vtable_00015C88_Poly *m_60;  // +0x60, 3 fn, slots called 0x4
-    u8 unk_64[0x4];
+    u32 m_64;  // +0x64, read by DllBag:0000ED78
     u32 m_68;  // +0x68, 1 fn
     u32 m_6c;  // +0x6c, 1 fn
 };

@@ -17,6 +17,14 @@ template <typename T> inline T *ResOffsetOr(const s32 *field, T *const &none) {
     return *field != 0 ? reinterpret_cast<T *>(const_cast<u8 *>(reinterpret_cast<const u8 *>(field)) + *field) : none;
 }
 
+// the same value with the field's address and the offset each taken once, and one null shared by all lookups of a
+// function: add rA, rM, #K; ldr; cmp; addne; moveq rX, rZero without a branch (code.bin 0x002F6678)
+template <typename T> inline T *ResOffsetShared(const s32 *field, u8 *const &none) {
+    u8 *base = const_cast<u8 *>(reinterpret_cast<const u8 *>(field));
+    s32 offset = *field;
+    return reinterpret_cast<T *>(offset != 0 ? base + offset : none);
+}
+
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
     if (target != 0) {

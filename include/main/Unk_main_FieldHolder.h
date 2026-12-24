@@ -2,12 +2,15 @@
 #ifndef INCLUDE_UNK_MAIN_FIELDHOLDER_H
 #define INCLUDE_UNK_MAIN_FIELDHOLDER_H
 
+#include "DllField/Unk_FieldScript.h"
 #include "types.h"
 #include "main/Unk_main_UnitRecordList.h"
 #include "proto/sub_0014E380.h"
 
 struct Unk_main_FieldWorld {
-    u8 m_pad00[0x3f10];
+    u8 m_pad00[0x2d4];
+    Unk_FSPart m_2d4;   // the bag sub_00463750 puts an item into
+    u8 m_pad2d8[0x3f10 - 0x2d8];
     Unk_main_UnitRecordList m_3f10;
     Unk_main_UnitRecordList m_8d40;
     Unk_main_UnitRecordList m_db70;

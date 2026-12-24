@@ -19,6 +19,12 @@ struct Unk_main_vtable_005DCFC0_Release3 {
     virtual void vf2();
     virtual void vf3();
 };
+// the object at +0x84: told about the view's page and select commands (sub_main_00344760)
+struct Unk_main_vtable_005DCFC0_Handler {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(u8 on);
+};
 struct Unk_main_vtable_005DCFC0_Owned {
     virtual ~Unk_main_vtable_005DCFC0_Owned();
 };
@@ -39,7 +45,7 @@ struct Unk_main_vtable_005DCFC0 : public Unk_main_vtable_005DCCE8, public Unk_if
     u8 unk_78[0x4];
     Unk_main_vtable_005DCFC0_Release3 *m_7c;   // +0x7c [ldr,str]
     Unk_main_vtable_005DCFC0_Owned *m_80;   // +0x80 [ldr,str]  // fieldinfer: was u32, 2 fn (asm)
-    void* m_84;   // +0x84 [ldr]
+    Unk_main_vtable_005DCFC0_Handler *m_84;   // +0x84 [ldr]
     Unk_DllField_vtable_00107604 *m_88;   // +0x88 [ldr]  // fieldinfer: was u32, 1 fn (asm)
     u32 m_8c;   // +0x8c [ldr,str]
     u8 m_90;  // +0x90, classgrow: game access sites

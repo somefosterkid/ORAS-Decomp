@@ -1,6 +1,6 @@
 //! 0x0043E278 sub_main_0043E278
 #include "types.h"
-#include "Unk_SkeletalModel_002F6678.h"
+#include "Unk_main_WordGuard.h"
 #include "main/sub_main_0012B724.h"
 #include "main/sub_main_0012FBDC.h"
 #include "proto/sub_main_001399F0.h"
