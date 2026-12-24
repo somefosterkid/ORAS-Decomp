@@ -116,7 +116,7 @@ struct Unk_ZukanLinkEntries {
     u8 unk_4[0x8];
     u32 m_c;   // +0xc: the result of the entry screen
     u32 m_10;  // +0x10
-    u8 unk_14[0x4];
+    u32 m_14;  // +0x14: how the entry screen is entered, 2: without the fade
     u8 m_18;   // +0x18
     s16 m_1a;  // +0x1a: entry count
     Unk_ZukanLinkEntry m_1c[0x2da];  // +0x1c
@@ -177,7 +177,7 @@ struct Unk_ZukanLink {
     u8 m_bf4;  // +0xbf4
     u8 unk_bf5[0x3];
     u32 m_bf8;  // +0xbf8: heap id
-    u32 unk_bfc;
+    u32 m_bfc;  // +0xbfc: 1: the entry page takes touches, 2: it is busy
     u32 m_c00;  // +0xc00: state the screen selector reports back
     u32 m_c04;  // +0xc04: result flags
     void SetList(u16 *list) { m_3c->m_50 = list; }

@@ -55,11 +55,13 @@ struct Unk_ZukanEntryInfo {
     u8 m_areas[0xb4];  // +0x34: per zone, bits 0-2: the three encounter kinds
 
     u8 GetArea(u32 zone) const {
+        u8 area = 0;
         if (zone < 0xb4) {
-            return m_areas[zone];
+            area = m_areas[zone];
+        } else {
+            sub_DllSangoZukan_000002B0(0, 0, 0);
         }
-        sub_DllSangoZukan_000002B0(0, 0, 0);
-        return 0;
+        return area;
     }
 };
 
@@ -74,6 +76,7 @@ struct Unk_ZukanEntrySeq {
         m_step = 0;
         m_count = 0;
     }
+    __forceinline void Next() { m_step++; }
 };
 
 // how the page is left and what goes with it: handed to Unk_ZukanLinkEntries m_c, m_10
@@ -129,23 +132,23 @@ public:
     Unk_DllSangoZukan_vtable_00030F04_Poly *m_12c;  // slots called: 0x20
     void *m_130;
     void *m_134;  // +0x134: the zone data of the area page
-    u8 m_138;
-    u8 m_139;
+    bool m_138;
+    bool m_139;
     u32 m_13c;  // step of slots 8-14
-    u8 m_140;
-    u8 m_141;  // +0x141: m_144 is valid
+    bool m_140;
+    bool m_141;  // +0x141: m_144 is valid
     u32 m_144;
-    u8 m_148;
-    u8 m_149;
+    bool m_148;
+    bool m_149;
     u32 m_14c;
     u32 m_150[3];  // +0x150: the marks of the three encounter kinds that are on
     Unk_ZukanEntrySeq m_seq;  // +0x15c
-    u8 m_168;
+    bool m_168;
     Unk_ZukanEntryExit m_exit;  // +0x16c
     u32 m_174;
     Unk_DllSangoZukan_vtable_00030E24 *m_178;  // +0x178: touch bar listener
     void *m_17c;
-    u8 m_180;
+    bool m_180;
 };
 
 // 32-bit build: the object is 0x184 bytes.
