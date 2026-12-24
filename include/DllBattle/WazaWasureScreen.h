@@ -13,7 +13,7 @@ typedef Unk_DllBattle_vtable_000E5BEC Unk_DllBattle_WazaWasureListPage;
 typedef Unk_DllBattle_vtable_000E5BC8 Unk_DllBattle_WazaWasureInfoPage;
 typedef Unk_DllBattle_vtable_000E5DF0 Unk_DllBattle_WazaWasureContestPage;
 
-extern "C" void sub_DllBattle_00059E90(Unk_DllBattle_WazaWasureListPage *list, u8 slot);
+extern "C" void sub_DllBattle_00059E90(Unk_DllBattle_WazaWasureListPage *list, u32 slot);
 extern "C" void sub_DllBattle_00059ECC(Unk_DllBattle_WazaWasureListPage *list, s8 contest);
 
 // what the screen is about: copied as one 8-byte block by DllBattle:0004E2A0
