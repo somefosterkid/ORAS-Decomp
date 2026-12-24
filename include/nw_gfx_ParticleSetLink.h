@@ -27,7 +27,8 @@ struct ResParticleSetReference {
     explicit ResParticleSetReference(const ResParticleSetReferenceData *data) : m_Data(data) {}
 };
 struct ParticleSetReference {
-    u32 m_00;
+    ~ParticleSetReference() {}    // user-declared: the set's destructor keeps its counting walk (0x002EA8AC)
+    bool m_IsResOwner;                    // +0x00: m_Res is freed with the set
     ResParticleSetReferenceData *m_Res;   // +0x04
     ParticleSet *m_Set;                   // +0x08
     u8 unk_0C[0x10];
