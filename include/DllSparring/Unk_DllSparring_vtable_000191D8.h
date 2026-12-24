@@ -71,5 +71,9 @@ public:
     u8 unk_1FC[0x98];  // typeinfer: highest offset the code touches
 };
 
+// per-state update functions of SparringBossActor::vf2, indexed by the state at +0x4
+typedef void (Unk_DllSparring_vtable_000191D8::*Unk_DllSparring_191D8State)(u32);
+extern "C" Unk_DllSparring_191D8State data_DllSparring_0001E3D0[];
+
 // 32-bit layout: at least 0x294 bytes (highest member seen); allocation sites disagree or are absent
 #endif
