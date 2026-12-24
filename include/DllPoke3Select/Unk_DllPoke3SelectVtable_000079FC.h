@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLPOKE3SELECTVTABLE_000079FC_H
 
 #include "types.h"
+#include "Vec3.h"
+#include "DllPoke3Select/Poke3SelectTween.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllPoke3Select/Poke3SelectScene.h"
 #include "DllPoke3Select/Unk_DllPoke3Select_struct_00002858.h"
@@ -13,6 +15,21 @@ struct Unk_DllPoke3SelectVtable_000079FC_Poly {
     virtual ~Unk_DllPoke3SelectVtable_000079FC_Poly();  // slots 0,1 (D1,D0)
     virtual void vf2();
     virtual void vf3();
+};
+
+class Unk_main_vtable_005DDA9C;
+
+// The camera moved by two tweens (view member +0xa0). The name is a guess.
+class Poke3SelectCameraAnim {
+public:
+    virtual ~Poke3SelectCameraAnim();
+    Unk_main_vtable_005DDA9C *m_4;  // +4: the camera
+    Vec3 m_8;   // +8: position
+    Vec3 m_14;  // +0x14: target
+    u8 m_20;    // +0x20: set when the tweens are started
+    u8 unk_21[7];
+    Poke3SelectTween m_28;
+    Poke3SelectTween m_64;
 };
 
 // module DllPoke3Select; vtable of 14 slots
@@ -45,11 +62,8 @@ public:
     Poke3SelectModel *m_94;
     Poke3SelectMotion *m_98;
     Unk_DllPoke3SelectVtable_000079FC_Poly *m_9c;  // +0x9c, 2 fn, slots called 0x4
-    Unk_DllPoke3SelectVtable_000079FC_Poly *m_a0;  // +0xa0, 3 fn, slots called 0x4
-    u8 m_a4;  // +0xa4, landlint_m2c owner fold
-    u8 unk_A5[0x10];
-    u8 m_b5;  // +0xb5, 1 fn
-    u8 unk_B6[0x2a];
+    Poke3SelectCameraAnim *m_a0;  // +0xa0, 3 fn, slots called 0x4
+    Poke3SelectTween m_a4;  // +0xa4
     s32 m_e0;  // +0xe0: the loading step
     u8 unk_E4[4];
     f32 m_e8;  // +0xe8, 1 fn

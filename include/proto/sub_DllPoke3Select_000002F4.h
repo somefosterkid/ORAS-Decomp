@@ -4,6 +4,8 @@
 
 #include "types.h"
 
-extern "C" s32 sub_DllPoke3Select_000002F4(s32 a0, s32 a1, s32 a2, s32 a3);
+struct Unk_main_vtable_005DCC80_Target;
+
+extern "C" s32 sub_DllPoke3Select_000002F4(Unk_main_vtable_005DCC80_Target *a0, s32 a1, s32 a2, s32 a3);
 
 #endif
