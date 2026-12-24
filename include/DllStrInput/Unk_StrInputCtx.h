@@ -58,9 +58,20 @@ struct StrInputCombo {
     u16 m_count;
     StrInputComboEntry m_e[1];   // +0x02
 };
-struct StrInputTables {
+// DllStrInput:0x00002294: the eight pages are a base (or first member) with its own destructor
+extern "C" s32 sub_DllStrInput_000002E8(void *allocation);   // stub of main 0x00139DA4: frees a loaded file
+struct StrInputPageSet {
     StrInputPage *m_pages[8];    // indexed by the page number (see 0x00002F90)
+    void Free() { for (s32 i = 0; i < 8; i++) sub_DllStrInput_000002E8(m_pages[i]); }
+    ~StrInputPageSet() { Free(); }
+};
+struct StrInputTables : StrInputPageSet {
     StrInputCombo *m_combo[3];   // +0x20: [0] dakuten (U+309B), [1] handakuten (U+309C), [2] tried after each key (0x00004C88)
+    void *m_2c;                  // +0x2C: freed with the tables (0x00002294)
+    ~StrInputTables() {
+        sub_DllStrInput_000002E8(m_2c);
+        for (s32 i = 0; i < 3; i++) sub_DllStrInput_000002E8(m_combo[i]);
+    }
 };
 struct StrInputHolder {
     StrInputBufA *m_a;       // +0x00
