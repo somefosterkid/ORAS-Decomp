@@ -13,5 +13,10 @@ struct Unk_Owner48E51C {
     Unk_Params48E51C m_0C;
     u8 m_38;
 };
+// 0x003C8B80: the same block at +0x10
+struct Unk_Owner3C8B80 {
+    u8 m_00[0x10];
+    Unk_Params48E51C m_10;
+};
 
 #endif
