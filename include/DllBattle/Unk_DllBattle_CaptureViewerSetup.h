@@ -120,7 +120,7 @@ void sub_DllBattle_000002C8(Unk_CaptureViewer_Lock* lock);
 void sub_DllBattle_000002D0(s32 a0, f32* a1);
 void* _ZnwjP13Unk_main_Heap(u32 size, Unk_main_Heap* heap);
 Unk_DllBattle_Stack6* sub_DllBattle_000CF60C(void* mem);
-Unk_main_vtable_005DE89C* sub_DllBattle_000002D8(void* mem, Unk_main_Heap* heap, const Unk_DllBattle_PokeSpec* spec);
+Unk_main_vtable_005DE89C* sub_DllBattle_000002D8(void* mem, Unk_main_Heap* heap, const Unk_DllField_PokeSpec* spec);
 void sub_DllBattle_000002E0(Unk_main_vtable_005DE89C* p, s32 value);
 void sub_DllBattle_000002E8(Unk_main_vtable_005DE89C* p, u32 index, u32 move);
 void sub_DllBattle_0007C730(Unk_DllBattle_Stack6* stack, Unk_CaptureViewer_Sprite* item);
