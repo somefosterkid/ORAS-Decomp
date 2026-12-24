@@ -6,9 +6,14 @@
 // What DllHeading's LytUtil users hold a pointer to: a pointer at +0x18 (the layout's resource
 // manager, passed to sub_00139404 / sub_00372174). Only that field is known.
 struct Unk_main_LytUtil_Res {
-    u8 unk_0[0x18];
+    struct Unk_main_Heap* m_0;
+    u8 unk_4[0x8];
+    u32 m_c;
+    u8 unk_10[0x8];
     void* m_18;
     void* m_1c;
+    void* Sys() { return m_18; }
+    u32 Model() { return m_c; }
 };
 
 // RTTI: app::util::LytUtil, a non-polymorphic base (at +0x4 of DllHeading's parts, after

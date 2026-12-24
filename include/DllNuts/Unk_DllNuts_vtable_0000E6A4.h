@@ -13,12 +13,14 @@
 //   base app::util::LytUtil at +0x4
 class Unk_DllNuts_vtable_0000E6A4 : public Unk_main_LytUtil {  // g6t1196: hand-edited, the dtor runs the base dtor on this+4
 public:
-    Unk_DllNuts_vtable_0000E6A4();  // ctor DllNuts:00002054
+    Unk_DllNuts_vtable_0000E6A4(Unk_main_LytUtil_Res* res);  // ctor DllNuts:00002054
     virtual ~Unk_DllNuts_vtable_0000E6A4();  // slots 0,1
     Unk_0014D580 *m_c;  // +0xc, 2 fn
     u32 m_10;  // +0x10, 2 fn
     Unk_main_Pair371E20* m_14;  // +0x14, deleted by the destructor
     Unk_main_LytUtil_Res* m_18;  // +0x18, the dtor releases into m_18->m_18
+    u8 m_1c;   // +0x1c
+    s32 m_20;  // +0x20
 };
 
 // 32-bit layout: at least 0x1c bytes (highest member seen); allocation sites disagree or are absent

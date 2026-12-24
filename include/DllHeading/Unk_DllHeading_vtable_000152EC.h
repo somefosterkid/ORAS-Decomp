@@ -13,7 +13,7 @@
 //   base app::util::LytUtil at +0x4
 class Unk_DllHeading_vtable_000152EC : public Unk_main_LytUtil {
 public:
-    Unk_DllHeading_vtable_000152EC();  // ctor DllHeading:00008D2C
+    Unk_DllHeading_vtable_000152EC(Unk_main_LytUtil_Res* res);  // ctor DllHeading:00008D2C
     virtual ~Unk_DllHeading_vtable_000152EC();  // slots 0,1
     Unk_main_LytUtil_Res* m_c;  // +0xc
     Unk_0014D580 *m_10;  // +0x10, a handle released with sub_00139404

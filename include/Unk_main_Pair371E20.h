@@ -13,8 +13,10 @@ struct Unk_main_Elem3A4738 {
 // Two of them: its destructor (code.bin:00371E20) is __aeabi_vec_dtor over the pair.
 // DllHeading's parts own one through a pointer and delete it.
 struct Unk_main_Pair371E20 {
+    Unk_main_Pair371E20();   // code.bin:00138C78
     ~Unk_main_Pair371E20();
     Unk_main_Elem3A4738 m_items[2];
+    u8 unk_170[0x64];        // allocated with 0x1d4 bytes
 };
 
 #endif
