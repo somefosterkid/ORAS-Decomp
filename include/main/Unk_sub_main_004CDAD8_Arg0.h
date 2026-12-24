@@ -5,10 +5,11 @@
 #include "types.h"
 #include "Unk_main_vtable_005DDD98.h"
 
-// a slot item with a value at +8 (meaning unknown)
+// a slot item with two values at +8 (meaning unknown)
 struct Unk_sub_main_004CDAD8_Value {
     u8 unk_0[8];
     u16 m_8;
+    u16 m_a;
 };
 // what a slot holds: the byte of m_0 with the slot's number says which member it is
 union Unk_sub_main_004CDAD8_Item {
