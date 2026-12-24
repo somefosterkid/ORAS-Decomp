@@ -2,6 +2,7 @@
 #define UNK_MAIN_VTABLE_005E118C_H
 
 #include "types.h"
+#include "proto/sub_002FFAAC.h"
 #include "MathTypes.h"
 
 // A class that holds two arrays of fixed-size entries. Names are guesses;
@@ -33,6 +34,7 @@ public:
 
     Unk_main_vtable_005E118C();  // code.bin:0x00482458
     virtual ~Unk_main_vtable_005E118C();  // slots 0,1; code.bin:0x004824C0 (D1)
+    static void operator delete(void* p) { sub_002FFAAC(p); }
     virtual void vf2() = 0;
     virtual void vf3(u32 a1, u32 a2, u32 a3) = 0;
     virtual void vf4() = 0;
