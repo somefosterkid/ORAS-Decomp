@@ -1,3 +1,4 @@
+//@flags: fpreg
 #include "DllPokeList/Unk_DllPokeListVtable_00012964.h"
 
 //! DllPokeList:0x00000A58 _ZN30Unk_DllPokeListVtable_00012964D0Ev
