@@ -1,0 +1,20 @@
+//@flags: fpreg
+//! DllField:0x000E4B3C sub_DllField_000E4B3C
+#include "types.h"
+#include "DllField/Unk_DllField_struct_000E4B3C_A1.h"
+#include "DllField/Unk_DllField_struct_000E4B3C_A1_0.h"
+#include "DllField/Unk_DllField_struct_000E4B3C_A1_C.h"
+#include "DllField/sub_DllField_00002EA8.h"
+#include "DllField/sub_DllField_00005AD0.h"
+
+extern "C" void sub_DllField_000E4B3C(s32 arg0, Unk_DllField_struct_000E4B3C_A1 *arg1) {
+    
+
+    Unk_DllField_struct_000E4B3C_A1_0 *temp_r6 = arg1->m_0;
+    arg1->m_14 = 0;
+    Unk_DllField_struct_000E4B3C_A1_C *arg1_sC = (Unk_DllField_struct_000E4B3C_A1_C *)(&arg1->m_c);
+    arg1_sC->m_0 = sub_DllField_00002EA8(temp_r6);
+    arg1_sC->m_4 = 0;
+    { s32 ld0 = temp_r6->m_8b4; sub_DllField_00005AD0(ld0, arg1->m_0);
+ }
+}

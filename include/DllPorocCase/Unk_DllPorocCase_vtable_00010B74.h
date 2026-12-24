@@ -6,6 +6,7 @@
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_poroc_case_ScrollPaneManager_Listener.h"
 #include "iface/Unk_iface_app_tool_PaneList_CallBack.h"
+struct Unk_DllPorocCase_vtable_00010B74_7C;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPorocCase_vtable_00010B74_Poly {
@@ -54,7 +55,7 @@ public:
     virtual void vf18();  // slot 18
     virtual void PaneListDraw(u32 a1, u32 a2, s32 item, s32 pane);  // slot 19: overrides Unk_iface_app_tool_PaneList_CallBack (its slot 2)
     virtual void vf20();  // slot 20
-    void *m_7c;  // +0x7c, classgrow: game access sites
+    Unk_DllPorocCase_vtable_00010B74_7C *m_7c;  // +0x7c, classgrow: game access sites
     void *m_80;  // fieldinfer: +0x80, 1 fn (asm)
     u8 unk_84[0xc];
     u32 m_90;  // fieldinfer: +0x90, 1 fn (asm)

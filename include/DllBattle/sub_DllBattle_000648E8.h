@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-extern "C" u8 * sub_DllBattle_000648E8(void *a0, s32 a1);
+extern "C" u8 * sub_DllBattle_000648E8(void *a0, void *a1);
 
 #endif
