@@ -4,7 +4,10 @@
 
 #include "types.h"
 #include "Unk_main_vtable_005DDC4C.h"
+#include "Vec3.h"
 #include "DllUSGymFlight/GymFlightGrid.h"
+#include "DllUSGymFlight/GymFlightLayout.h"
+#include "DllUSGymFlight/Unk_DllUSGymFlight_Rec_00000218.h"
 
 
 // module DllUSGymFlight; vtable of 14 slots
@@ -26,31 +29,29 @@ public:
     virtual void vf12();  // slot 12
     virtual void vf13();  // slot 13
     void * m_4;  // +0x4, 3 fn
-    void * m_8;  // +0x8, 5 fn
+    Unk_DllUSGymFlight_Ctx_00001838 *m_8;  // +0x8: the field context (its +0x10c object goes to every cursor and shape call)
     void * m_c;  // +0xc, 3 fn
-    void * m_10;  // +0x10, 2 fn
+    GymFlightLayout *m_10;  // +0x10: the saved layout; read whole by 0xAA8 and 0x5E8, written back by 0x5E8
     u32 m_14;  // +0x14, 3 fn
     u8 m_18;  // +0x18, 3 fn
     u8 m_19;  // +0x19, 2 fn
     u8 unk_1A[0x2];
-    void *m_1c[1];  // +0x1c, landlint_m2c owner fold, count unknown (indexed)
-    u8 unk_20[0x18];
+    void *m_1c[7];  // +0x1c: the model of each block (0xAA8 indexes 0..6; 0x1C14 reads m_1c[m_c4])
     Unk_main_vtable_005DDC4C m_38;  // +0x38: member object (gfl::grp::g3d::H3dResSkeletalAnim); the destructor destroys it
     GymFlightBlock m_48[7];  // +0x48
-    void * m_b8;  // +0xb8, 3 fn
-    u32 m_bc;  // +0xbc, 3 fn
-    s32 m_c0;  // +0xc0, 2 fn
-    s16 m_c4;  // +0xc4, 1 fn
+    GymFlightBlock *m_b8;  // +0xb8: the block the player stands at (&m_48[m_c4]) or 0
+    s32 m_bc;  // +0xbc: index of the block's cell list, -1 = none
+    s32 m_c0;  // +0xc0: the cell of that list, -1 = none; 16, 17 = the two exits
+    s16 m_c4;  // +0xc4: the block index, -1 = none
     u16 m_c6;  // +0xc6, 1 fn
-    u32 m_c8;  // +0xc8, 2 fn
-    u32 m_cc;  // +0xcc, 2 fn
-    u32 m_d0;  // +0xd0, 1 fn
-    u32 m_d4;  // +0xd4, 1 fn
-    u32 m_d8;  // +0xd8, 1 fn
-    void *m_dc;  // +0xdc, 1 fn  // fieldinfer: was u32, 3 fn (asm)
-    f32 m_e0;  // +0xe0, 2 fn
-    f32 m_e4;  // +0xe4, 2 fn
-    f32 m_e8;  // +0xe8, 2 fn
+    // the turn of one block (0x1C14 starts it, 0x1124 advances it, 0x5E8 ends it)
+    s32 m_c8;  // +0xc8: frame
+    s32 m_cc;  // +0xcc: number of frames (3 or 6)
+    s32 m_d0;  // +0xd0: angle in degrees now
+    s32 m_d4;  // +0xd4: start angle
+    s32 m_d8;  // +0xd8: end angle
+    void *m_dc;  // +0xdc: the model that turns
+    Vec3 m_e0;  // +0xe0: the player's position of the last frame
     u8 unk_EC[0x4];
     u8 m_f0;  // +0xf0, 2 fn
     u8 m_f1;  // +0xf1, 3 fn
