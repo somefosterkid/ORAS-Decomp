@@ -100,6 +100,7 @@ public:
 };
 
 #include "DllStatus/StatusTop.h"
+#include "DllStatus/Unk_DllStatus_ListPage.h"
 
 // 32-bit layout: at least 0x94 bytes (highest member seen); allocation sites disagree or are absent
 #endif
