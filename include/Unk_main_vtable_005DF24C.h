@@ -95,7 +95,8 @@ public:
     Unk_main_vtable_005DE89C *m_2b4;  // classgrow: game access sites: was void *
     void *m_2b8;  // +0x2b8, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void *m_2bc;  // +0x2bc, cleared by the constructor
+    u8 unk_2C0[4];  // the event's allocation is 0x2c4 bytes (DllField:0x00052DE8)
 };
 
-// 32-bit layout: at least 0x2c0 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0x2c4 bytes (DllField allocation sites)
 #endif
