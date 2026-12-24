@@ -47,12 +47,22 @@ struct TevStage {
 };
 
 struct AlphaCompare {
-    u32 func;
-    u32 ref;
+    u8 func;
+    u8 reserve[3];
+    f32 ref;
+    AlphaCompare() {
+        memset(reserve, 0, sizeof(reserve));
+        func = 7;
+        ref = 0.0f;
+    }
 };
 
 struct BlendMode {
-    u32 word;
+    u8 blendOp;
+    u8 srcFactor;
+    u8 dstFactor;
+    u8 logicOp;
+    BlendMode() : blendOp(0), srcFactor(4), dstFactor(5), logicOp(0) {}
 };
 
 namespace res {
