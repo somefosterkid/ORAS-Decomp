@@ -35,6 +35,12 @@ struct FieldEventDelayStep {
     s8 m_wait;
 };
 
+// the sit commands (DllField:0x00045784, 0x000486A8): frame counter and the height of the seat over the ground
+struct FieldEventSitStep {
+    s16 m_0;
+    f32 m_4;
+};
+
 struct FieldEventState {
     void *m_0;
     u8 m_pad04[6];
@@ -43,6 +49,7 @@ struct FieldEventState {
     s32 m_c;
     union {
         FieldEventStep m_step;          // +0x10
+        FieldEventSitStep m_sit;        // +0x10
         FieldEventMotionStep m_motion;  // +0x10
         f32 m_range[2];                 // +0x10: a from/to pair (DllField:0x0003B250)
         FieldEventDelayStep m_delay;    // +0x10
