@@ -45,4 +45,18 @@ struct Unk_00492960_Obj {
     u32 m_940;
 };
 
+// The same object layout with the node 0xAC further on (0x00496338).
+struct Unk_00496338_Obj {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual bool IsReady();             // +0x14
+    u8 m_4;
+    u8 m_pad5[0x9E3];
+    Unk_00492960_Node* m_9E8;
+    u32 m_9EC;
+};
+
 #endif
