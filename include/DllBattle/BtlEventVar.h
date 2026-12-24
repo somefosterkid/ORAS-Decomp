@@ -14,7 +14,8 @@ extern "C" void sub_DllBattle_000716F0(void *flow, u32 event);
 // the value is an int or a pointer (the record at +0x433c is passed by address), so it is not typed here
 extern "C" void sub_DllBattle_0007180C(int key, ...);
 extern "C" void sub_DllBattle_00071748(int key, int value);
-extern "C" void sub_DllBattle_0007126C(u32 key, u32 value);
+// as above: 00065B34 passes the address of the move number under key 0x40
+extern "C" void sub_DllBattle_0007126C(u32 key, ...);
 
 // the record at flow +0x433c: nine words, a 7 bit count in its second halfword
 union BtlHandRecord {
@@ -105,6 +106,18 @@ struct BtlPartyList {
         }
         return &m_party[id];
     }
+
+    // the pokemon with this id (asserts the range and that it is there: 0001ECE4, 000259FC)
+    Unk_DllBattle_PokeParam *GetMember(u32 id)
+    {
+        if (id >= 24) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        if (m_member[id] == 0) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        return m_member[id];
+    }
 };
 
 // one turn action (stride 0x10), sorted by the priority word
@@ -189,6 +202,17 @@ struct BtlServerFlow {
     u8 m_4677;
 };
 
+// saves the state word of the flow for one event and puts it back at the end of the block (0001ECE4, 00064B20)
+class BtlStateSave {
+public:
+    explicit BtlStateSave(Unk_DllBattle_Bits_00070FD0 *state) : m_state(state), m_saved(sub_DllBattle_00070FD0(state)) {}
+    ~BtlStateSave() { m_state->m_raw = m_saved; }
+
+private:
+    Unk_DllBattle_Bits_00070FD0 *m_state;
+    u32 m_saved;
+};
+
 static inline void BtlEventVar_SetPoke(int key, const Unk_DllBattle_PokeParam *poke)
 {
     sub_DllBattle_0007180C(key, poke->m_19);
@@ -203,6 +227,14 @@ struct BtlPokeSet {
     u8 m_cursor;          // +0x70
 
     void rewind() { m_cursor = 0; }
+    // the i-th pokemon, 0 past the end
+    Unk_DllBattle_PokeParam *at(u32 i)
+    {
+        if (i < m_count) {
+            return m_poke[i];
+        }
+        return 0;
+    }
     Unk_DllBattle_PokeParam *next()
     {
         if (m_cursor < m_count) {

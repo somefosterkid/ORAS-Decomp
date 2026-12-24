@@ -48,7 +48,7 @@ struct Unk_DllBattle_PokeParam {
     u8 unk_1A;
     union {
         u8 m_1b;
-        struct { u8 m_0 : 5; u8 m_5 : 1; } m_1b_bits;
+        struct { u8 m_0 : 5; u8 m_5 : 1; u8 m_6 : 1; } m_1b_bits;  // m_6: m_4 stands in for m_0 (00063F7C)
     };
     u32 m_1c[0x26]; // per-condition words, low 3 bits = active (0x00006F18)
     u8 unk_B4[2];
