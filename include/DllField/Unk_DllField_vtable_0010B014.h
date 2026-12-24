@@ -15,7 +15,7 @@ class Unk_DllField_vtable_0010B014 : public Unk_DllField_vtable_0010AA50, public
 public:
     virtual ~Unk_DllField_vtable_0010B014();  // slots 0,1
     virtual void vf3();  // slot 3 (overrides the base)
-    u8 unk_3C[0x8];
+    u8 unk_40[0x4];
     void *m_44;  // +0x44, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     u8 unk_48[0x8];
     u8 m_50;  // +0x50, 1 fn

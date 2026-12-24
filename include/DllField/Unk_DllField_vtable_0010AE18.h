@@ -25,7 +25,7 @@ class Unk_DllField_vtable_0010AE18 : public Unk_DllField_vtable_0010AA50, public
 public:
     virtual ~Unk_DllField_vtable_0010AE18();  // slots 0,1
     virtual void vf3();  // slot 3 (overrides the base)
-    u8 unk_3C[0xc];
+    u8 unk_40[0x8];
     Unk_DllField_vtable_0010AE18_Poly *m_48;  // +0x48, 1 fn, slots called 0x0,0x10
     u8 unk_4C[0x4];
     u8 m_50;  // +0x50, 1 fn

@@ -5,6 +5,7 @@
 
 class Unk_DllField_vtable_0010AA50;
 #include "proto/f_DllField_000708C4.h"
+#include "Unk_Key16_0016BD7C.h"
 
 // Member at +0x8 with a real destructor (code.bin:003A5E9C, empty); layout unknown past 8 bytes.
 struct Unk_DllField_AA50Member08 {
@@ -15,7 +16,7 @@ struct Unk_DllField_AA50Member08 {
 
 // request record at m_28 of the base (0x38 bytes, cleared then filled by the sub-process setup)
 struct Unk_DllField_AA50Req {
-    f32 m_00;
+    u32 m_00;
     u32 m_04;
     u32 m_08;
     u32 m_0c;
@@ -27,6 +28,28 @@ struct Unk_DllField_AA50Req {
     u8 unk_2E[0x2];
     u32 m_30;
     u32 m_34;
+};
+
+// the same work buffer while the sub-process picks: the four picked keys and their slots
+struct Unk_DllField_AA50Pick {
+    u8 unk_00[0x10];
+    Unk_Key16_0016BD7C m_10[4];
+    u32 m_50;
+    s8 m_54[4];
+};
+
+// owner record at m_18
+struct Unk_DllField_AA50Owner {
+    u8 unk_00[0x24];
+    u32 m_24;
+};
+
+// object created from a request and kept in m_20
+class Unk_DllField_AA50Sub {
+public:
+    virtual void v0();
+    virtual void v4();
+    virtual void v8(u32 arg);
 };
 
 // Unknown class: a virtual destructor that releases m_20 through f_DllField_000708C4.
@@ -46,12 +69,20 @@ public:
 
     u32 m_04;
     Unk_DllField_AA50Member08 m_08;
-    u32 m_10[4];
+    u32 m_10[2];
+    Unk_DllField_AA50Owner *m_18;
+    u32 m_1c;
     void *m_20;
     u8 unk_24[0x4];
-    Unk_DllField_AA50Req *m_28;  // fieldinfer: +0x28, 1 fn (asm)
+    union {  // +0x28 work buffer: it holds one of these records at a time
+        Unk_DllField_AA50Req *m_28;
+        Unk_DllField_AA50Pick *m_28pick;
+    };
     u32 m_2c;  // +0x2c, game access
-    u8 unk_30[0x4];
+    union {
+        u8 m_30;
+        u8 unk_30[0x4];
+    };
     void *m_34;  // fieldinfer: +0x34, 2 fn (asm)
 };
 // Inline for the derived destructors and their _ZThn56_ thunks (the game's copies fold it in); the source that
