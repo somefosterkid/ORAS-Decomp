@@ -49,6 +49,11 @@ public:
     AllocMoveArray(T *storage, s32 capacity, ArrayKind kind) : m_Allocator(0), m_Elements(storage) {
         m_Size.m_Capacity = capacity; m_End = storage; m_Size.m_Kind = kind;
     }
+    // capacity only: the derived array sets the kind (FixedMoveArray, code.bin 0x002FCCDC)
+    AllocMoveArray(os::IAllocator *allocator, T *elements, s32 count)
+        : m_Allocator(allocator), m_Elements(elements), m_End(elements) {
+        m_SizeWord = (m_SizeWord & 0xC0000000) | count;
+    }
     // copying moves the storage out of the source
     AllocMoveArray(const AllocMoveArray &other)
         : m_Allocator(other.m_Allocator), m_Elements(other.m_Elements), m_End(other.m_End),

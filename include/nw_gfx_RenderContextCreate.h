@@ -6,6 +6,7 @@
 #include "types.h"
 #include "iface/Unk_iface_nw_gfx_GfxObject.h"
 #include "nw_ut_AllocMoveArray_g6t881.h"
+#include "nw_gfx_SceneEnvironment.h"
 #include "main/Unk_sub_main_002F40C4_Arg0.h"
 
 extern "C" void sub_main_002F40C4(Unk_sub_main_002F40C4_Arg0 *arg0, s32 flags);
@@ -47,25 +48,6 @@ template <typename T> struct OwnedPtr {
             m_Deleter(m_Ptr);
         }
     }
-};
-
-// the four lists hold different element types (the game gives each temporary array its own stack slot)
-class CameraNode;
-class FogNode;
-struct LightSet;
-class SceneNode;
-
-struct SceneEnvironmentArrays {
-    nw::ut::AllocMoveArray<CameraNode *> m_0;
-    nw::ut::AllocMoveArray<LightSet *> m_10;
-    nw::ut::AllocMoveArray<SceneNode *> m_20;
-    nw::ut::AllocMoveArray<FogNode *> m_30;
-};
-
-class Unk_sub_main_002FCCDC {
-public:
-    Unk_sub_main_002FCCDC(SceneEnvironmentArrays &arrays);  // ctor code.bin:002FCCDC
-    u8 m_0[0xC0];
 };
 
 struct MaterialHashSet : public Unk_sub_main_002F40C4_Arg0 {
