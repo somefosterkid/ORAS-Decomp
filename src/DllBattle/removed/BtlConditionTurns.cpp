@@ -4,9 +4,10 @@
 #include "DllBattle/BtlEventHandlers.h"
 
 // a condition of type 1 that lasts 15 turns (0x79: type in bits 0..2, turns from bit 3); the name is ours
-//!removed _Z20Btl_ConditionTurns15v
+//!removed Btl_ConditionTurns15
 Btl_Condition Btl_ConditionTurns15()
 {
-    Btl_Condition condition = { 0x79 };
+    Btl_Condition condition;
+    condition.raw = 0x79;
     return condition;
 }
