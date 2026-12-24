@@ -54,7 +54,12 @@ struct Unk_lyt_GroupContainer;
 
 // The layout at Unk_main_struct_00111AF4_4::m_10.
 struct Unk_main_struct_00111AF4_4_10 {
-    u8 unk_0[0x10];
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual nw::lyt::AnimTransform *CreateAnimTransform();  // +0x10
+    u8 unk_4[0xc];
     nw::lyt::Pane *m_10;            // root pane
     Unk_lyt_GroupContainer *m_14;
 };

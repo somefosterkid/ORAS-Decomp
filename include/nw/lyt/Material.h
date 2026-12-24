@@ -46,6 +46,7 @@ namespace res {
 struct Material;
 }
 struct ResBlockSet;
+class ResourceAccessor;
 struct TexMap;
 struct TexSRT;
 struct TexCoordGen;
@@ -60,7 +61,7 @@ struct AnimTransform {
     virtual void Slot08();
     virtual void Animate(u32 idx, Material* mat); // +0x0C, called from Material::NotifyAnimations
     virtual void Slot10();
-    virtual void Slot14();
+    virtual void SetResource(const void *block, ResourceAccessor *accessor, u16 linkNum); // +0x14
     virtual void Slot18();
     virtual void Slot1C();
     virtual void Unbind(void* target, u32 a); // +0x20
