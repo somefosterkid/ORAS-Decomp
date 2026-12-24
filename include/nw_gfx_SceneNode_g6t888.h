@@ -153,9 +153,35 @@ public:
     nw::ut::AllocMoveArray<SceneNode *> m_Array;
 };
 
+// the visitor a scene graph is walked with (nw::gfx::ISceneVisitor, the base of SceneTraverser): one method per node
+// class, named by its vtable slot; every node's Accept calls its own, then walks the children
+class ISceneVisitor {
+public:
+    virtual ~ISceneVisitor();
+    virtual void vf2();
+    virtual void Visit3(SceneNode *node);
+    virtual void Visit4(SceneNode *node);
+    virtual void Visit5(SceneNode *node);
+    virtual void Visit6(SceneNode *node);
+    virtual void Visit7(SceneNode *node);
+    virtual void Visit8(SceneNode *node);
+    virtual void Visit9(SceneNode *node);
+    virtual void Visit10(SceneNode *node);
+    virtual void Visit11(SceneNode *node);
+    virtual void Visit12(SceneNode *node);
+    virtual void Visit13(SceneNode *node);
+    virtual void Visit14(SceneNode *node);
+    virtual void Visit15(SceneNode *node);
+    virtual void Visit16(SceneNode *node);
+    virtual void Visit17(SceneNode *node);
+};
+
 class SceneNode {
 public:
     virtual ~SceneNode();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void Accept(ISceneVisitor *visitor);   // slot 4
     os::IAllocator *m_Allocator;         // +0x04
     ResSceneNodeData *m_Res;             // +0x08
     SceneNode *m_Parent;                 // +0x0c
@@ -173,6 +199,42 @@ public:
     s32 m_MaxChildren;                   // +0x44
     s32 m_MaxAnimObjectsPerGroup;        // +0x48
 };
+
+// the walk over a node's children (the shape of Accept, 14 node classes from 0x002E9C24 to 0x0031D174): a range over
+// the children and a functor, both by const reference; the loop reads the element as part of its condition
+class SceneNodeRange {
+public:
+    explicit SceneNodeRange(const SceneNodeChildren &children) : m_Children(&children) {}
+    SceneNode **Begin() const { return m_Children->m_Array.m_Elements; }
+    SceneNode **End() const { return m_Children->m_Array.m_End; }
+    const SceneNodeChildren *m_Children;
+};
+class SceneNodeAccepter {
+public:
+    explicit SceneNodeAccepter(ISceneVisitor *visitor) : m_Visitor(visitor) {}
+    void operator()(SceneNode *node) { node->Accept(m_Visitor); }
+    ISceneVisitor *m_Visitor;
+};
+// the child at it, unset at the end (the caller's condition tests that next)
+__forceinline SceneNode *SceneNodeAt(SceneNode **it, SceneNode **end) {
+    SceneNode *node;
+    if (it != end) {
+        node = *it;
+    }
+    return node;
+}
+__forceinline SceneNodeAccepter ForEachSceneNode(SceneNode **it, SceneNode **end, SceneNodeAccepter accept) {
+    for (SceneNode *node; node = SceneNodeAt(it, end), it != end; ++it) {
+        accept(node);
+    }
+    return accept;
+}
+__forceinline void ForEachSceneNode(const SceneNodeRange &range, const SceneNodeAccepter &accept) {
+    ForEachSceneNode(range.Begin(), range.End(), accept);
+}
+__forceinline void AcceptChildren(SceneNode *node, ISceneVisitor *visitor) {
+    ForEachSceneNode(SceneNodeRange(node->m_Children), SceneNodeAccepter(visitor));
+}
 
 inline SceneNodeChildren::~SceneNodeChildren() {
     SceneNode **it = m_Array.m_Elements;
