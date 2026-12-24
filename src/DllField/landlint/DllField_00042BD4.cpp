@@ -12,8 +12,8 @@ extern "C" void sub_DllField_00042BD4(Unk_DllField_vtable_00109150 *param_1, int
   
   uVar1 = 0;
   do {
-    if (*(int *)(param_1[uVar1 * 4 + 1].unk_4 + 0x14) == param_2) {
-      sub_DllField_000808A4(param_1,(int *)(param_1[uVar1 * 4 + 1].unk_4 + 0x14));
+    if (param_1->m_40[uVar1].m_0 == param_2) {
+      sub_DllField_000808A4(param_1,&param_1->m_40[uVar1].m_0);
       return;
     }
     uVar1 = uVar1 + 1;
