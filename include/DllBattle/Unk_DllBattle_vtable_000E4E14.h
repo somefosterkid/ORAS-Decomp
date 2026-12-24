@@ -7,7 +7,8 @@
 
 // module DllBattle; vtable of 6 slots
 class Unk_DllBattle_vtable_000E4E54;
-class Unk_DllBattle_vtable_000E4E14 {
+// base of the states: its constructor clears the members, so the derived vtable is stored after them (DllBattle 0x00002BD8)
+class Unk_DllBattle_StateBase {
 public:
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -17,7 +18,11 @@ public:
     virtual void vf5();  // slot 5
     Unk_DllBattle_vtable_000E4E54 *m_4;  // +0x4 owner
     u32 m_8;  // +0x8
-    Unk_DllBattle_vtable_000E4E14() { m_4 = 0; m_8 = 0; }
+    Unk_DllBattle_StateBase() : m_4(0), m_8(0) {}
+};
+class Unk_DllBattle_vtable_000E4E14 : public Unk_DllBattle_StateBase {
+public:
+    virtual void vf0();  // slot 0, overridden
 };
 
 // 32-bit layout: 0xC bytes; allocation sites disagree or are absent
