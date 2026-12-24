@@ -1,4 +1,4 @@
-// thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); do not edit by hand, re-run the tool
+// thisflow: generated from the arg-0 accesses of a this-pointer flow group (tools/g6/thisflow.py); edited by hand since (m_14 added), do not regenerate
 #ifndef INCLUDE_UNK_DLLLANGSELECT_THIS_000005D4_H
 #define INCLUDE_UNK_DLLLANGSELECT_THIS_000005D4_H
 
@@ -9,7 +9,8 @@
 class Unk_DllLangSelect_this_000005D4 {
 public:
     void *m_0;  // 2 fn
-    u8 unk_4[0x14];
+    u8 unk_4[0x10];
+    u32 m_14;  // the value DllLangSelect:00000E68 stores
     void *m_18;  // 1 fn
 };
 
