@@ -57,7 +57,7 @@ class Unk_main_vtable_005E1318 : public Unk_main_vtable_005E118C, public Unk_ifa
 public:
     Unk_main_vtable_005E1318();
     virtual ~Unk_main_vtable_005E1318();  // D1 0x00489FE8, D0 0x00489F38
-    virtual void OnMesh(u32 a1, u32 a2, u32 a3);  // slot 72, 0x00489B2C; also the listener's slot 2
+    virtual void OnMesh(Unk_EdgeModel* model, u32 a2, u32 a3, Unk_EdgeContext* ctx);  // slot 72, 0x00489B2C; also the listener's slot 2
 
     void* m_180;
     u32 m_184;
