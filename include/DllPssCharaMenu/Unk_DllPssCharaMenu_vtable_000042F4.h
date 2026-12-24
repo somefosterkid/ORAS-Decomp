@@ -1,8 +1,9 @@
-// typeinfer: generated from the code of the vtable slots, constructors and destructors (tools/g6/typeinfer.py); do not edit by hand, re-run the tool
+// typeinfer: was generated; edited by hand since, no longer regenerated (g6t2938: constructor, operator new, size 0xf4 as allocated)
 #ifndef INCLUDE_UNK_DLLPSSCHARAMENU_VTABLE_000042F4_H
 #define INCLUDE_UNK_DLLPSSCHARAMENU_VTABLE_000042F4_H
 
 #include "types.h"
+#include "HeapNew.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
 
@@ -30,6 +31,8 @@ struct Unk_DllPssCharaMenu_Release3 {
     virtual void vf3();
 };
 
+extern "C" void *sub_DllPssCharaMenu_000003B0(u32 size, Unk_main_Heap *heap);
+
 // module DllPssCharaMenu; vtable of 16 slots
 // RTTI: ...::GraphicWork
 //   base app::ui::UIView at +0x0 (Unk_main_vtable_005DCCE8)
@@ -37,6 +40,9 @@ struct Unk_DllPssCharaMenu_Release3 {
 // secondary vptr at +0x74 (vtable DllPssCharaMenu:0000433C, 7 slots)
 class Unk_DllPssCharaMenu_vtable_000042F4 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
 public:
+    // ctor DllPssCharaMenu:00002EF4, allocated by DllPssCharaMenu:00002448
+    Unk_DllPssCharaMenu_vtable_000042F4(void *listener, void *a2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8);
+    static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllPssCharaMenu_000003B0(size, heap); }
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
@@ -87,30 +93,7 @@ public:
     f32 m_e8;  // +0xe8, 1 fn
     Unk_DllPssCharaMenu_Release1 *m_ec;  // +0xec, 5 fn, slots called 0x4
     void * m_f0;  // +0xf0, 3 fn
-    u32 m_f4;  // +0xf4, 1 fn
-    u32 m_f8;  // +0xf8, 1 fn
-    u32 m_fc;  // +0xfc, 1 fn
-    u8 unk_100[0x8];
-    void * m_108;  // +0x108, 1 fn
-    u8 unk_10C[0x24];
-    u8 m_130;  // +0x130, 1 fn
-    u8 unk_131[0x23];
-    u32 m_154;  // +0x154, 1 fn
-    f32 m_158;  // +0x158, 1 fn
-    f32 m_15c;  // +0x15c, 1 fn
-    f32 m_160;  // +0x160, 1 fn
-    f32 m_164;  // +0x164, 1 fn
-    u8 unk_168[0xc];
-    u32 m_174;  // +0x174, 1 fn
-    u32 m_178;  // +0x178, 1 fn
-    u8 unk_17C[0x8];
-    void * m_184;  // +0x184, 1 fn
-    u8 unk_188[0x48];
-    u32 m_1d0;  // +0x1d0, 1 fn
-    u8 unk_1D4[0x1c];
-    u32 m_1f0;  // +0x1f0, 1 fn
-    u32 m_1f4;  // +0x1f4, 1 fn
 };
 
-// 32-bit layout: at least 0x1f8 bytes (highest member seen); allocation sites disagree or are absent
+// 32-bit layout: 0xf4 bytes (the allocation in DllPssCharaMenu:00002448)
 #endif
