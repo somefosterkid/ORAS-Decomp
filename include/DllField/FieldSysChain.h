@@ -79,7 +79,8 @@ public:
 
 class FieldSysMgr {
 public:
-    u8 m_unk00[0x1C];
+    u8 m_unk00[0x18];
+    void* m_18;                 // parent of the field event players' work heap
     FieldSysSub1C* m_1c;
     u8 m_unk20[0x20];
     void* m_40;
