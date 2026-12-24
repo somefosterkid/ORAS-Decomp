@@ -14,8 +14,15 @@ struct Unk_DllField_vtable_00106B04_Pos {
     union { f32 x; u32 xw; };
     f32 y;
 };
-class Unk_DllField_vtable_00106B04 : public Unk_DllField_vtable_00107190 {
+// the level between 00107190 and 00106B04: its byte at +0x20 is stored before 00106B04's vtable
+struct Unk_DllField_vtable_00106B04_Base : public Unk_DllField_vtable_00107190 {
+    Unk_DllField_vtable_00106B04_Base() {}
+    Unk_DllField_vtable_00106B04_Base(u8 *value1C) : Unk_DllField_vtable_00107190(value1C), m_20(0) {}
+    u8 m_20;
+};
+class Unk_DllField_vtable_00106B04 : public Unk_DllField_vtable_00106B04_Base {
 public:
+    Unk_DllField_vtable_00106B04() {}
     Unk_DllField_vtable_00106B04(u8 *a1, u32 a2, u32 a3, Unk_DllField_vtable_00106B04_Pos pos);
     virtual ~Unk_DllField_vtable_00106B04();
     virtual void vf2();
