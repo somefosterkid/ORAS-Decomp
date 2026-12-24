@@ -68,6 +68,18 @@ struct AnimLink {
     u8 m_disabled;               // +0x0E
 };
 
+// Iterator of the animation list (nw::ut::LinkList style: compared by value).
+struct AnimLinkIter {
+    AnimLink* m_node;
+    explicit AnimLinkIter(AnimLink* node) : m_node(node) {}
+    AnimLinkIter& operator++() {
+        m_node = m_node->m_next;
+        return *this;
+    }
+    AnimLink* operator->() const { return m_node; }
+    friend bool operator!=(AnimLinkIter a, AnimLinkIter b) { return a.m_node != b.m_node; }
+};
+
 struct AnimLinkHead {
     AnimLink* m_next;  // +0x00 (first node, or the head itself when empty)
     AnimLink* m_prev;  // +0x04
@@ -76,6 +88,9 @@ struct AnimLinkHead {
         m_next = reinterpret_cast<AnimLink*>(this);
         m_prev = reinterpret_cast<AnimLink*>(this);
     }
+
+    AnimLinkIter Begin() { return AnimLinkIter(m_next); }
+    AnimLinkIter End() { return AnimLinkIter(reinterpret_cast<AnimLink*>(this)); }
 };
 
 // nw::lyt::Material, 0x50 bytes in the 32-bit build (the vtable is Unk_main_vtable_005DC170).
