@@ -18,18 +18,9 @@ struct ResFogData {
     u8 m_Pad04[0xc8 - 4];
     ResPtr<ResFogUpdaterData> m_Updater;   // +0xc8
 };
-inline ResFogUpdaterData *GetFogUpdater(const Unk_main_vtable_005DBC04 *fog) {
-    const s32 *field = &static_cast<ResFogData *>(fog->m_8)->m_Updater.m_Offset;
-    u8 *base = const_cast<u8 *>(reinterpret_cast<const u8 *>(field));
-    const s32 offset = *field;
-    return reinterpret_cast<ResFogUpdaterData *>(offset != 0 ? offset + base : 0);
-}
-// the same for the setters, whose null is shared with the cast's (code.bin 0x001395E4)
-inline ResFogUpdaterData *GetFogUpdaterOr(const Unk_main_vtable_005DBC04 *fog, u8 *const &none) {
-    const s32 *field = &static_cast<ResFogData *>(fog->m_8)->m_Updater.m_Offset;
-    u8 *base = const_cast<u8 *>(reinterpret_cast<const u8 *>(field));
-    const s32 offset = *field;
-    return reinterpret_cast<ResFogUpdaterData *>(offset != 0 ? offset + base : none);
+// none is the null of a fog without updater; the callers go on with it (the game does not test)
+inline ResFogUpdaterData *GetFogUpdater(const Unk_main_vtable_005DBC04 *fog, ResFogUpdaterData *const &none) {
+    return ResOffsetOr<ResFogUpdaterData>(&static_cast<ResFogData *>(fog->m_8)->m_Updater.m_Offset, none);
 }
 
 } }
