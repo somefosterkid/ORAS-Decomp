@@ -54,7 +54,11 @@ struct Unk_DllBattle_FxLinkPart {
 
 // the 0xb0-byte link object FxObj::m_418[] points to (built in 0x000817CC; released with sub_DllBattle_000648E8)
 struct Unk_DllBattle_FxLink {
+#ifdef UNK_DLLBATTLE_FXLINK_CTOR_OUT_OF_LINE
+    Unk_DllBattle_FxLink();   // DllBattle:00012E6C
+#else
     Unk_DllBattle_FxLink() : m_4(0xFFFF), m_8(0) { m_ac = -1; }
+#endif
     static void *operator new(size_t size, Unk_DllBattle_Gfx *gfx) throw() { return sub_DllBattle_000001E8(size, gfx); }
 
     Unk_DllBattle_FxObj* m_0;
