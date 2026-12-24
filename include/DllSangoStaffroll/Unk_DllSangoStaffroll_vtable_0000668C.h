@@ -9,8 +9,17 @@
 // RTTI: ...::StaffrollState
 class Unk_DllSangoStaffroll_vtable_0000668C {
 public:
+    Unk_DllSangoStaffroll_vtable_0000668C() : m_4(0), m_8(0), m_c(0) {}
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
+    void Reset() {
+        m_4 = 0;
+        m_8 = 0;
+        m_c = 0;
+    }
+    u32 m_4;
+    u32 m_8;
+    u8 m_c;
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent
