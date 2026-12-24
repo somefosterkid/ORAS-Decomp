@@ -7,6 +7,7 @@
 
 // The class, its functions and names are guesses.
 struct Unk_main_vtable_005DE120 : Unk_main_vtable_005DE1FC {
+    Unk_main_vtable_005DE120();
     virtual ~Unk_main_vtable_005DE120();
     void sub_0039CEC8();
     u8 unk_4[0x1c];
