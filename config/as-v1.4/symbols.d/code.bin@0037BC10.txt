@@ -15,3 +15,4 @@ sub_00397980 = code.bin:0x00397980
 _Z12sub_003A00AC24Unk_main_vtable_005DDA9C = code.bin:0x003A00AC
 _Z12sub_003A00ACP24Unk_main_vtable_00394884 = code.bin:0x003A00AC
 _Z12sub_003A00ACP24Unk_main_vtable_005DDA9C = code.bin:0x003A00AC
+_ZN24Unk_main_vtable_005DE1FCC1Ev = code.bin:0x003A0200
