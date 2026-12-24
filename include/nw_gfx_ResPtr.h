@@ -25,6 +25,13 @@ template <typename T> inline T *ResOffsetShared(const s32 *field, u8 *const &non
     return reinterpret_cast<T *>(offset != 0 ? base + offset : none);
 }
 
+// the same with a literal null (code.bin 0x002F6278)
+template <typename T> inline T *ResOffsetOnce(const s32 *field) {
+    u8 *base = const_cast<u8 *>(reinterpret_cast<const u8 *>(field));
+    s32 offset = *field;
+    return offset != 0 ? reinterpret_cast<T *>(base + offset) : 0;
+}
+
 // set a self-relative offset field to point at target (0 for none)
 template <typename T> inline void SetResOffset(s32 *field, const T *target) {
     if (target != 0) {
@@ -40,6 +47,10 @@ template <typename T> struct ResPtr {
     T *Get() { return ResOffset<T>(&m_Offset); }
     T *Ptr() { return ResOffsetOr<T>(&m_Offset, 0); }
     void Set(const T *target) { SetResOffset(&m_Offset, target); }
+    // point at a target known not to be null: no test (code.bin 0x00311858: add rN, rX, #K; sub r0, r0, rN; str)
+    void SetNonNull(const T *target) {
+        m_Offset = static_cast<s32>(reinterpret_cast<const u8 *>(target) - reinterpret_cast<u8 *>(this));
+    }
 };
 
 // every separately allocated resource object starts with its type bits
