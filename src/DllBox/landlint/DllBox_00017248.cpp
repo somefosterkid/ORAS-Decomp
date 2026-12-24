@@ -11,7 +11,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 
-extern "C" s32 sub_DllBox_000001E0(s32);
+#include "proto/sub_DllBox_000001E0.h"
 extern "C" s32 sub_DllBox_00011350(u8 *, int);
 extern "C" s32 sub_DllBox_0001145C(s32, u8 *, int, int, int, int);
 extern "C" s32 sub_DllBox_000118B4(u8 *, int, s32);

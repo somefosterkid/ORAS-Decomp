@@ -4,9 +4,11 @@
 
 #include "types.h"
 
+class Unk_Tiny65_E;
+
 struct Unk_sub_DllBox_00014688_temp_r6 {
     u8 pad_0[28];
-    s32 m_1c;
+    Unk_Tiny65_E *m_1c;  // the cursor
 };
 
 #endif

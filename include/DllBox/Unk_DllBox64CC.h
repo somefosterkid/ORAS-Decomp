@@ -1,6 +1,8 @@
 #ifndef DLLBOX_UNK_DLLBOX64CC_H
 #define DLLBOX_UNK_DLLBOX64CC_H
 #include "types.h"
+
+class Unk_Tiny65_E;
 struct Unk_DllBox64CCPane {
     u32 m_00;
     void *m_04;
@@ -9,7 +11,7 @@ struct Unk_DllBox64CCSlot {
     u8 pad_00[0x14];
     u32 m_14;
     u8 pad_18[4];
-    u32 m_1c;
+    Unk_Tiny65_E *m_1c;  // the cursor
 };
 struct Unk_DllBox64CCView {
     Unk_DllBox64CCPane *m_00;
